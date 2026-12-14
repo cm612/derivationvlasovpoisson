@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use or refer to these results, please cite this repository."
+title: "Rigorous derivation of the Vlasov-Poisson system from particle systems"
+abstract: >-
+  Mean-field derivation of the three-dimensional Vlasov-Poisson equation for
+  Coulomb and gravitational particle systems with cutoff N^(-beta), beta >= 1/2
+  (below the square-root scale), with estimates on trajectories, total
+  variation of marginals, close encounters and fluctuations; and propagation of
+  chaos in total variation for repulsive Riesz forces without cutoff.
+type: software
+authors:
+  - family-names: Mouhot
+    given-names: Clément
+    affiliation: "DPMMS, University of Cambridge"
+repository-code: "https://github.com/cm612/derivationvlasovpoisson"
+url: "https://github.com/cm612/derivationvlasovpoisson"
+date-released: 2026-12-14
+keywords:
+  - Vlasov-Poisson
+  - mean-field limit
+  - propagation of chaos
+  - Coulomb interaction
+  - gravitational N-body problem
+  - Riesz interaction
+  - total variation
+  - fluctuations
