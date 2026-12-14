@@ -8,6 +8,7 @@ abstract: >-
   variation of marginals, close encounters and fluctuations; and propagation of
   chaos in total variation for repulsive Riesz forces without cutoff.
 type: software
+license: Apache-2.0
 authors:
   - family-names: Mouhot
     given-names: Clément

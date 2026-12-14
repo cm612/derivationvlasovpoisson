@@ -71,6 +71,10 @@ Vlasov–Poisson; mean-field limit; propagation of chaos; Coulomb interaction; g
 
 ## How to cite
 
-> C. Mouhot (maintainer), *Rigorous derivation of the Vlasov–Poisson system from particle systems*, working manuscripts, December 2026. https://github.com/cm612/derivationvlasovpoisson
+> Open math common, *Rigorous derivation of the Vlasov–Poisson system from particle systems*, working manuscripts, December 2026. https://github.com/cm612/derivationvlasovpoisson
 
 Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
+
+## Licence
+
+Released under the [Apache License 2.0](LICENSE).
