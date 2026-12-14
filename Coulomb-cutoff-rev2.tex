@@ -1,0 +1,1843 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\DF}{\delta F}
+\newcommand{\pc}{\preccurlyeq}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\grad}{\nabla}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Lip}{Lip}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={The three-dimensional Vlasov--Poisson limit below the square-root cutoff}}
+\setlength{\parindent}{1.2em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}}
+
+\begin{document}
+\begin{center}
+{\LARGE The three-dimensional Vlasov--Poisson limit\\[3pt]
+below the square-root cutoff\par}
+\smallskip
+Second revision for Cl\'ement Mouhot
+\end{center}
+\begin{abstract}
+We derive the three-dimensional Vlasov--Poisson equation for repulsion
+and gravitation with a Lipschitz core of radius $\eps=N^{-\beta}$,
+$1/2\le\beta\le11/20$. We propagate chaos by proving approximate
+additivity of the logarithmic density along the particle paths.
+The linearised fluctuations cancel. Two successive time averages
+control the remaining quadratic term. The same estimate gives
+strong convergence of marginals and transfers concentration bounds
+to the interacting configurations at positive times.
+On fixed intervals the maximal trajectory error has sharp order
+$(N\eps)^{-1/2}$ at every polynomial confidence level. For
+$\beta>1/2$ only a vanishing fraction of particles enters a core.
+\end{abstract}
+
+\section{Propagation of chaos and the logarithmic potential}
+
+Let $K(x)=\omega x/|x|^3$, $\omega=\pm1$.
+Take $K_\eps(x)=\omega x/\max(|x|,\eps)^3$, or any odd
+Lipschitz force equal to $K$ outside $B_\eps$ with
+$\Lip(K_\eps)\le C_0\eps^{-3}$. The force need not be conservative inside.
+On $\R^6$ consider
+\begin{align}
+ \dot X_i=V_i,\quad \dot V_i=F_i=\frac1N\sum_{j\ne i}K_\eps(X_i-X_j),
+ &\qquad Z_i=(X_i,V_i),\label{particles}\\
+ \partial_t f+v\cdot\grad_x f+E\cdot\grad_v f=0,\quad
+ E=K*\rho_f,&\qquad \rho_f=\int f\dif v .\label{VP}
+\end{align}
+Write $\phi_{t,s}$ for the characteristic flow of \eqref{VP},
+$d$ for the sum of the Euclidean distances in position and velocity,
+and $\langle z\rangle=(1+|z|^2)^{1/2}$.
+
+\begin{theorem}\label{main}
+Let $f_0$ be a probability density satisfying, for some $n>3$, $0<d_0<1$,
+\begin{equation}\label{data}
+ f_0(x,v)\le C\langle v\rangle^{-n},\qquad
+ f_0^{1-d_0}\in L^1(\R^6),\qquad
+ f_0^s\in C_b^{1,\alpha}(\R^6)\quad(0<s,\alpha<1).
+\end{equation}
+Let the initial marks in \eqref{particles} be independent with density $f_0$.
+Fix $1/2\le\beta\le11/20$, $\eps=N^{-\beta}$ and $0<T<\infty$.
+Put
+\[
+ s_N=(N\eps)^{-1/2},\qquad
+ b_\beta=\min\left(\frac{11-4\beta}{20},\frac57-\frac\beta2\right).
+\]
+For every $D,\nu>0$ there is $C=C(f_0,\beta,T,D,\nu,C_0)$ such that
+\begin{equation}\label{max}
+ \PP(\mathcal E_N>Cs_N)\le C N^{-D},\qquad
+ \mathcal E_N=\max_i\sup_{0\le t\le T}d\big(Z_i(t),\phi_{t,0}(Z_i(0))\big).
+\end{equation}
+Write $F_N(t)$ for the particle density.
+There is a positive probability density $g_t=g_{N,t}$ transported
+by the field $(v,E_t)$ and $\|g_t-f_t\|_1\le C/N$ such that, with
+$\alpha_\beta=1-2b_\beta=\max\{(4\beta-1)/10,\beta-3/7\}$,
+\begin{equation}\label{additive}
+ \PP\left(\sup_{0\le t\le T}\left|\log\frac{F_N(t,Z(t))}
+              {g_t^{\otimes N}(Z(t))}\right|>
+             C_{T,\nu} N^{\alpha_\beta+\nu}\right)\le C N^{-D}.
+\end{equation}
+One can take $g_t=f_t$ when $f_0>0$ has bounded first two
+logarithmic derivatives. The marginals satisfy
+\begin{equation}\label{TV}
+ \sup_{0\le t\le T}\|F_N^{(k)}(t)-f_t^{\otimes k}\|_{\rm TV}
+ \le C_{T,\nu}\sqrt{k}\,N^{-b_\beta+\nu},\qquad 1\le k\le N.
+\end{equation}
+For $\beta>1/2$, except with probability at most $C N^{-D}$, at
+most $C N^2\eps^2$ labels ever come within $\eps$ of another on
+$[0,T]$. For all large $N$ we have
+$\PP(\mathcal E_N\ge c s_N)\ge c N^2\eps^3s_N^3$ for some $c>0$.
+\end{theorem}
+The error prefactor in \eqref{max} must depend on $D$ by \eqref{eq:pathlower}.
+One can use the threshold $N^{-9/40+\nu}$ throughout. Also
+$b_\beta\ge123/280$. The supplement proves the rate in \eqref{TV}
+for the path $W_2$ distance under a finite second moment, proves
+the assertion on visits with a precise asymptotic in Appendix E
+and treats growing time intervals, up to
+$N^{c_\nu}$ for dispersive data with a loss $N^\nu$ in \eqref{max}.
+
+\paragraph{The logarithmic potentials.}
+Independence is additivity of the negative logarithm of the density.
+We propagate approximate additivity along the particle paths.
+For the moment suppose $f_0>0$ with bounded first two logarithmic
+derivatives and take $g_t=f_t$. In general we use the positive
+density $g_t$ constructed in Section~\ref{prelim}. It is transported
+by the same field $E$ and $\|g_t-f_t\|_1=O(N^{-1})$. Write
+\[
+ \Phi_N=-\log F_N,\qquad \ell_t=-\log g_t,\qquad
+ \Lambda(t,Z)=\sum_{i=1}^N\ell_t(z_i)-\Phi_N(t,Z)
+             =\log\frac{F_N(t,Z)}{g_t^{\otimes N}(Z)}.
+\]
+We evaluate $\Phi_N$ where $F_N>0$. These are normalised log densities.
+Their difference is exact, with no smallness assumption on the ratio.
+The potential $\Phi_N$ is unrelated to the existence of a mechanical
+potential for the force.
+Writing $\D_N$ for differentiation along \eqref{particles}, we have
+\[
+ \D_N\Phi_N=0,\qquad
+ (\partial_t+v\cdot\grad_x+E_t\cdot\grad_v)\ell_t=0.
+\]
+Indeed both transports preserve volume. The small quantity will be
+the defect per particle $\Lambda/N$.
+In fact \eqref{additive} controls the total defect well below
+$\sqrt N$ since $\alpha_\beta\le17/140$.
+
+\paragraph{Why the linear fluctuations cancel.}
+Let $\mu_t=g_t\dif z$, $\mu^N=N^{-1}\sum_i\delta_{Z_i(t)}$ and
+$\zeta_N=\sqrt N(\mu^N-\mu_t)$. For $\lambda(t)=\Lambda(t,Z(t))$,
+conservation of the integral of $g_t\log g_t$ gives
+\begin{equation}\label{fluct}
+ \frac{\lambda(t)-\lambda(0)}{\sqrt N}
+ =\langle\zeta_N(t),\ell_t\rangle-\langle\zeta_N(0),\ell_0\rangle .
+\end{equation}
+This form is used when the entropy is finite. The differentiated
+identity below needs no entropy assumption. For $g=f$ we have $\lambda(0)=0$ and the right
+side of \eqref{fluct} vanishes identically if $\zeta_N$ is replaced
+by a smooth, sufficiently decaying solution of the linearised Vlasov equation
+\[
+ (\partial_t+v\cdot\grad_x+E_t\cdot\grad_v)\zeta
+       =-(K*\rho_\zeta)\cdot\grad_v f .
+\]
+Indeed $\int f\grad_v\ell_t\dif v=-\int\grad_v f\dif v=0$ at every
+$x$. This is the first variation of entropy conservation. The
+cancellation is also the separate centring of the kernel appearing
+in the entropy and duality methods \cite[(1.13)]{JW},
+\cite[(1.22)]{DJ}.
+
+Here is its exact finite particle form, valid also for $g\ne f$.
+Set $\psi_t=\grad_v\log g_t=-\grad_v\ell_t$. For an odd force $Q$
+vanishing at zero define $E^Q=Q*\rho_{g_t}$ and
+\[
+ U_t^Q(z,z')=(\psi_t(z)-\psi_t(z'))\cdot Q(x-x')
+            -\psi_t(z)\cdot E^Q(x)-\psi_t(z')\cdot E^Q(x').
+\]
+Then $\int U^Q_t(z,z')\dif\mu_t(z')=0$ by the same velocity identity.
+With $Q=K_\eps$,
+\begin{align}
+ \D_N\Lambda
+ &=-\tfrac12\langle\zeta_N^{\otimes2},U^Q_t\rangle
+           +N\langle\mu^N,\psi_t\cdot(E_t-E^Q)\rangle \label{defquad}\\
+ &=-\frac1N\sum_{i<j}U_t^Q(z_i,z_j)
+           +\sum_i\psi_t(z_i)\cdot\big(E_t-(1-1/N)E^Q\big)(x_i).
+ \nonumber
+\end{align}
+Indeed $\D_N\Lambda=-\sum_i\psi_t(z_i)\cdot(F_i-E_t(x_i))$.
+Expanding the square against the centred kernel leaves only the
+empirical product. Its diagonal gives the factor $1-1/N$ in the
+second line. The one-body remainder there is $N^{o(1)}$ by oddness,
+$N\eps^2\le1$ and the estimates in Section~\ref{prelim}.
+Thus we have to estimate one quadratic fluctuation integrated in time.
+No convergence theorem for the fluctuation field is assumed.
+
+\paragraph{What a likelihood bound gives.}
+Let $P$ be a symmetric probability measure with density relative to
+$Q=q^{\otimes N}$, and write $L=\log(\dd P/\dd Q)$. Then
+$P(L<-u)\le e^{-u}$, so
+\[
+ \Ent(P\mid Q)\le \EE_P|L|\le\Ent(P\mid Q)+2 .
+\]
+Thus approximate additivity in mean at scale $o(N)$ is equivalent
+to vanishing relative entropy per particle. For the relation with
+other notions of chaos see \cite{CCLRV,HM}. The upper tail of $L$
+encodes further information. If $P(L>p)\le\delta\le1/2$, $p\ge0$, then
+\begin{equation}\label{transfer}
+ \|P^{(k)}-q^{\otimes k}\|_{\rm TV}
+ \le C\bigg(\delta+\sqrt{\frac{k}{N}(p+2\delta)}\bigg),
+ \qquad
+ P(A)\le e^p Q(A)+\delta .
+\end{equation}
+To see this, condition on $\{L\le p\}$. The resulting symmetric
+law has relative entropy at most $p-\log(1-\delta)$, so entropy
+superadditivity on $\lfloor N/k\rfloor$ disjoint blocks and
+Pinsker give the first bound. Restricting to the same set gives the
+second. Neither estimate requires an upper bound on $L$ on the
+exceptional set. In contrast, the binary entropy inequality alone
+gives $P(A)\le(\Ent(P\mid Q)+\log 2)/\log(1/Q(A))$ for $0<Q(A)<1$.
+
+For $p\ll q_N$ we may therefore use product estimates with failure
+$e^{-q_N}$ at the cost of the same exceptional set and an error
+$e^{-(1-o(1))q_N}$. This transfers concentration down to the
+exceptional probability. It implies no full large deviation
+principle or convergence of the entire law in total variation.
+
+\paragraph{Returning to the actual positions.}
+Here is why both consequences of \eqref{transfer} matter. The error
+$s_N$ is much larger than $\eps$. Initial independent paths cannot
+locate individual visits to the core at that accuracy. At a deterministic
+time $s$ start reference paths afresh at the actual marks $Z_i(s)$,
+using $\phi_{t,s}(Z_i(s))$. The local position error and its derivative
+start at zero. Over a time $H$ a velocity error $O(s_N)$ now costs
+$O(Hs_N)$ in position. We improve this estimate for most partners in
+Section~\ref{sec:maxlabel}. All dependence among the marks is retained.
+For deterministic starts $s_j$ and tests $A_j$ one has
+\[
+ \PP(\exists j:\ Z(s_j)\in A_j)
+ \le \PP(\sup_{t\le T}\lambda(t)>p)
+       +e^p\sum_j\mu_{s_j}^{\otimes N}(A_j).
+\]
+There is a single likelihood cost, even for many windows.
+The likelihood compares single-time laws along the actual evolution.
+It is not a density ratio on path space. The original data still
+determine $E_t$, the comparison law and the global trajectory error.
+
+\paragraph{How the argument closes.}
+Our correction $P$ replaces the additive potential by
+$\sum_i\ell_t(z_i)-P(t,Z)$, corresponding to the unnormalised
+density $g_t^{\otimes N}e^P$.
+We estimate the derivative of its difference from $\Phi_N$ on
+configurations with controlled occupation numbers. Up to a first
+likelihood stop, the preceding comparison gives the encounter counts
+and hence the trajectory estimates. These imply the required occupation
+bounds, allowing us to exclude the stop by Gronwall. Only the local
+geometric errors are reset.
+
+For a Maxwellian velocity factor at temperature $\vartheta$,
+$\psi=-v/\vartheta$. If $K_\eps=-\grad V_\eps$, the microscopic
+part $-\sum_i\psi_i\cdot F_i$ then equals
+$-(N\vartheta)^{-1}\frac{\dd}{\dd t}\sum_{i<j}V_\eps(X_i-X_j)$.
+In general the difference of the two scores may have a component
+transverse to the relative velocity. This requires a correction in
+phase space. A time integral along a reference pair cancels the
+instantaneous singularity but its velocity derivative brings in
+another force. We first average that force by a backward change of
+velocities (Section~\ref{shift}), then integrate the pair forward
+(Section~\ref{pair}). The two time intervals meet at just one endpoint.
+Section~\ref{third} controls their products. For the encounter counts
+in Section~\ref{sec:maxlabel} we bound how many possible partners
+can make a second encounter with a common third particle.
+
+\paragraph{Data and other consequences.}
+Any positive phase moment implies $f_0^{1-d_0}\in L^1$ for some
+$d_0>0$ by H\"older. Neither spatial moments nor kinetic energy
+are required. Examples include Gaussians, polynomial tails and
+$C\exp[-1/(1-|z|^2)]$ on the unit ball extended by zero.
+For fixed $\beta,n,d_0,\nu$, a single sufficiently small $s>0$
+and a single $\alpha<1$ sufficiently close to one suffice in
+\eqref{data}. This allows high finite orders of vanishing.
+
+Coupling equal labels gives chaos for the uniform metric on paths,
+and the law of large numbers gives empirical convergence in probability
+in $W_1$ under a finite first moment. With a moment of order $q>6/5$
+the expected $W_1$ error has order $N^{-1/6}$.
+Indeed apply \cite[Theorem~1]{FG} at time zero and use Lipschitz
+transport into path space and \eqref{max}. The path error is always
+$O_T(1+\eps^{-2})$. Conversely $N$ balls of radius $cN^{-1/6}$ at
+time zero cover at most half the mass for $c$ small.
+
+\paragraph{Previous results.}
+For weaker singularities Hauray and Jabin \cite{HJ,HJ2} used time
+averages of the force and phase space counts. Boers and Pickl
+\cite{BP} developed the probabilistic comparison of individual paths.
+For either sign of the Coulomb force, Lazarovici and Pickl
+\cite[Theorem~4.2 and Corollary~4.3]{LP} obtained a maximal error
+$N^{-\beta}$ relative to the regularised characteristics for $\beta<1/3$
+and convergence in $W_1$ to the uncut limit.
+
+Gra\ss{} \cite[Theorem~2.0.1(i)]{Grass} reached $\beta=7/18-\sigma$
+with error $N^{-2/9}$ for arbitrarily small $\sigma>0$.
+See \cite[Corollary~2.1.1 and \S2.2]{Grass} for encounter estimates
+and the difficulty of locating close pairs from a maximal error alone. A single neighbour
+at distance $N^{-1/2}$ already contributes order one to the acceleration.
+For weaker singularities \cite[Lemma~3.2.2]{Grass} compares positive-time
+laws on a good set with products at cost $C^m$ on $m$ labels.
+Here \eqref{additive} permits tests on all $N$ labels at a sublinear
+logarithmic cost.
+
+For the linear core and both signs, Feistl-Held and Pickl
+\cite[Theorem~2.1]{FHP} reach $\beta=5/12-\sigma$ with maximal error
+$N^{-1/6}$ relative to the uncut characteristics. We retain their
+$O_D(N^{-D})$ failure probability while reducing both the radius
+and the error. The data classes differ. Their published theorem
+assumes a $C^1$ probability density of finite kinetic energy with
+$f_0+|\nabla f_0|\le C\langle v\rangle^{-3-\delta}$ for some $\delta>0$.
+Their result in \cite[Theorem~1.4]{FHP2} concerns dimension two.
+
+The logarithmic derivative of the product density enters the entropy
+method of Jabin and Wang \cite[Theorems~2--3]{JW} and the duality
+method of Bresch, Duerinckx and Jabin \cite[Remark~1.2(b)]{BDJ}.
+Jackson and Zitridis \cite[Theorem~1.1 and Remark~1.7]{JZ} obtain
+empirical concentration from controlled entropic estimates in a
+stochastic setting. For separate centring see \cite[Theorem~4]{JW2}
+and \cite[following (1.22)]{DJ}. We use the inequality of
+Gin\'e, Lata{\l}a and Zinn \cite[Theorem~3.3]{GLZ} after transport.
+For a different application see \cite[Proposition~3.1]{DGR}.
+
+Without a cutoff Duerinckx and Jabin prove weak convergence of
+fixed marginals in two dimensions \cite[Theorem~1.1]{DJ} and derive
+linearised dynamics around Gibbs equilibrium, including the
+three-dimensional repulsive case at high temperature
+\cite[Theorem~1.1]{DJeq}. The appendix by Duerinckx and Serfaty
+to \cite[Appendix~A, Theorem~2]{Serfaty} treats monokinetic limits.
+With velocity diffusion see \cite[Theorem~1.3]{FW} and
+\cite[Theorem~1.3]{JiangWu} for the repulsive problem.
+
+The likelihood identity, pair averaging, finite group estimates and
+encounter geometry build on the working notes \cite{Notes}.
+All these arguments are given below.
+
+\paragraph{A comparison for bounded forces.}
+There is a useful direct consequence of the exponential estimate
+of Jabin and Wang \cite[Theorem~3]{JW}. Suppose the deterministic
+flows are smooth, the data are positive and factorised, $g=f$,
+and $R=\D_N\Lambda$ satisfies
+$\sup_{t,N}\int e^{c|R|}\dif\mu_t^{\otimes N}\le C$ for some $c>0$.
+This holds under their bounded force and score moment assumptions by
+rescaling the kernel in their estimate. Put
+$Y(t)=(c|R(t,Z(t))|-\lambda(t))_+$. Changing measure gives
+$\EE e^{Y(t)}\le 1+C$. Since $c|\dot\lambda|\le Y+|\lambda|$
+and $\lambda(0)=0$, Gronwall and Jensen give
+$\EE\exp(c_T\sup_{t\le T}|\lambda(t)|)\le1+C$.
+For the Coulomb problem the raw quadratic kernel has, in general,
+a squared $L^2$ norm of order $\eps^{-1}$. The pair correction,
+the velocity change and the stopped comparison replace the
+instantaneous exponential estimate.
+
+\section{Comparison of laws}\label{prelim}
+
+\paragraph{The comparison density.}
+Choose $0<d<\min(1-3/n,d_0)$ and normalise
+$W=c\exp(-\langle\cdot\rangle)*f_0^{1-d}$ to have mass one.
+Then $W\le C\langle v\rangle^{-n'}$ with $n'=n(1-d)>3$, and $|DW|+|D^2W|\le CW$.
+Lipschitz continuity of $f_0^{d/12}$ gives $f_0\ge f_0(z)/2$
+on the ball of radius $c' f_0(z)^{d/12}$ about $z$.
+Hence $W\ge c' f_0^{1-d/2}$ after decreasing $c'$.
+For $0<|z-z'|\le1$, put $F=\max(f_0(z),f_0(z'))$. Then
+\[
+ |Df_0(z)|+
+ \frac{|Df_0(z)-Df_0(z')|}{|z-z'|^\alpha}
+ \le C_{\alpha,\theta} F^{1-\theta} W(z)^\theta
+ \qquad(0<\theta<1).
+\]
+Indeed, differentiating $(f_0^s)^{1/s}$ bounds the left side by
+$C_{\alpha,s}F^{1-2s}$. Take $2s<d\theta/2$ and use $W(z')\le C W(z)$.
+
+Alternatively it suffices to assume directly that $f_0=W a$,
+with $W$ a positive probability density with $W\le C\langle v\rangle^{-n'}$ for any $n'>3$, $|DW|+|D^2W|\le CW$ and $a^s\in C_b^{1,\alpha}$ for $0<s,\alpha<1$. Indeed the
+same estimate follows by the product rule and $W(z')\asymp W(z)$.
+This includes $W=f_0$ with bounded first two logarithmic derivatives
+and the velocity bound, even for arbitrarily slow spatial decay.
+
+In either case $f_0+|Df_0|\le C W$.
+For both signs \cite[Theorem 4.2.1]{Grass} gives a global classical
+solution with bounded spatial density on compact time intervals
+(see also \cite{Horst} for finite energy).
+Time reversal covers negative times. Thus $E$ is bounded, and
+$W_t=W\circ\phi_{0,t}$ is comparable to $W(x-tv,v)$.
+In particular $W_t$ retains a bounded spatial density, the
+velocity envelope and unit mass uniformly on
+$[-1,T+1]$.
+Splitting the field integral at $2r$ and one gives the modulus
+$C_T r(1+|\log r|)$ for $r\le1/2$. Integrating this differential
+inequality gives a common local H\"older exponent $\lambda_T>0$
+for the flow and its inverse. Since inverse velocities differ from
+$v$ by $O_T(1)$, the bound on $Df_0$ gives
+$|f_t(x,v)-f_t(y,v)|\le C_T|x-y|^{\lambda_T}\langle v\rangle^{-n'}$
+for $|x-y|\le1$. Thus $\rho_{f_t}$ is H\"older. Spherical cancellation
+bounds $DE_t$, hence the first flow derivatives and $D\rho_{f_t}$.
+Local Poisson estimates give
+$E_t\in C^{1,\alpha}$ uniformly, so the first flow derivatives
+are uniformly $C^\alpha$. The displayed difference estimate
+transported along the inverse flow now gives $\rho_{f_t}\in C^{1,\alpha}$
+by velocity integration. Another Poisson estimate bounds $D^2E_t$
+and thus both second flow derivatives.
+
+For a standard mollifier of radius $h=N^{-1}$ put
+\[
+ g_0=\frac{\varphi_h*f_0+C h W}{1+C h},
+ \qquad g_t=g_0\circ\phi_{0,t}.
+\]
+Choose $C$ so that $|\varphi_h*f_0-f_0|\le C h W/2$.
+Then $g_0\ge f_0/(1+C h)$, $g_0\asymp f_0+hW$ and
+$|g_t-f_t|\le C_T h W_t$. By $\int D\varphi_h=0$, the difference
+estimate, $\sup_{B_h(z)} f_0\le f_0(z)+ChW(z)$ and the chain rule,
+\[
+ |Dg_t|+h^{1-\alpha}|D^2g_t|
+ \le C_{T,\alpha,\theta} g_t^{1-\theta}W_t^\theta .
+\]
+Thus $\psi_t=\grad_v\log g_t$ satisfies
+\[
+ |\psi_t|^2g_t+g_t+|Dg_t|\le C_T W_t,\qquad
+ \|\psi_t\|_\infty+\|D\psi_t\|_\infty\le N^{o(1)}.
+\]
+Also $\|K*(\rho_{g_t}-\rho_{f_t})\|_\infty\le C_T/N$.
+For fixed $\beta,\nu$ there are only finitely many strict power
+margins below. Given $\theta>4s/d$ and $s<d/12$, the same argument
+for one $s,\alpha$ gives the loss $O(N^{1-\alpha+2\theta})$ instead of
+a subpower. Take this exponent sufficiently small. The bound by $C_T W_t$
+remains uniform.
+
+\paragraph{Evolution of the defect.}
+Write $\mu=\mu_t$, $\DF_i=F_i-E_t(x_i)$ and let $\D_0$ denote
+differentiation along the independent characteristics, including
+$\partial_t$. From Section 1 and the bound on $g_0$,
+\begin{equation}\label{lambda}
+ \lambda(0)\le C,\qquad
+ \D_N\Lambda=-\sum_i\psi_t(z_i)\cdot\DF_i,\qquad
+ |\D_N\Lambda|\le C_T N^{1+o(1)}\eps^{-2}.
+\end{equation}
+Where $\Phi_N$ is infinite we use the right side to define
+$\D_N\Lambda$. The remainder in \eqref{defquad} is at most
+$N^{1+o(1)}O(N^{-1}+\eps^2)$, since subtracting $\rho_{f_t}(x)$
+in the convolution with the odd difference of the forces costs
+$O(\eps^2)$, and replacing $\rho_{f_t}$ by $\rho_{g_t}$ costs
+$O(N^{-1})$.
+
+Put $L=N^{1/42}$ and $\lambda_*=42\beta$. Choose
+$0<\kappa<\min(10^{-5},\nu/10)$ and put
+\begin{equation}\label{powers}
+ \begin{gathered}
+ a_0=\max\{(2\lambda_*-21)/5,\lambda_*-18\},\quad
+ a=a_0+10\kappa,\quad \gamma=a-\kappa,\quad
+ e=4a_0+42-2\lambda_*+10\kappa,\\
+ p=L^a,\quad M=(N\eps^2)^{-1}=L^{2\lambda_*-42},\quad D_0=L^\kappa,\quad
+ \tau=L^{-\gamma},\quad\sigma=L^{-13.75},\quad m=L^{-e},\\
+ \eta=s_N.
+ \end{gathered}
+\end{equation}
+Thus $4.2<a<5.101$, $16<e<16.81$ and
+$L^{-10.5}\le\eta\le L^{-9.45}$.
+To see the choice of powers write $p=N^\alpha$ and take $\tau$
+just above $p^{-1}$. The position error, contraction of the velocity
+change and conditional variance require respectively
+\[
+ N\tau m^2\ll p,\qquad pm^2 M/\eps\ll1,\qquad \tau^3 M/m\ll p.
+\]
+Eliminating $m$ gives $\alpha>\max((4\beta-1)/10,\beta-3/7)$.
+The path argument below
+allows $p\le L^{5.101}$. Counting encounters of each label
+separately would instead require $\alpha<2/3-\beta$ in the simpler
+window argument, which stops at $\beta=23/42$.
+
+Write $u\pc v$ for $u\le L^{o(1)}v$, used with strict power margins.
+A good estimate at a fixed time fails with probability at most
+$e^{-Ap}$ under $\mu^{\otimes N}$, for any fixed $A\ge1$ and all
+sufficiently large $N$, uniformly on $[0,T]$. Constants may depend on $A$.
+Polynomial unions are allowed by increasing $A$.
+
+Require every product of position and velocity
+balls of radii $C\eta$ and $r$, $L^{-5}\le r\le2$, to contain at most
+\begin{equation}\label{occ}
+ C'(\log N+N\eta^3 r^3)
+\end{equation}
+marks. Fixed enlargements of the balls are allowed. The independent
+characteristics satisfy this simultaneously in time with probability
+$1-O_D(N^{-D})$ for suitable constants. Indeed the phase density is
+bounded. Centre doubled balls at a member of each nonempty ball.
+On a mesh of step $\eta$ condition on this member and use binomial
+tails, taking a union over labels, times and dyadic radii.
+The bounds persist with fixed enlargements since a pair with bounded
+relative speed moves by $O(\eta)$ in relative coordinates in one step.
+Consequently \eqref{occ} holds with changed constants for any sample
+within $O(\eta)$ of those paths, even with velocity errors $O(L^{-5})$.
+
+\begin{proposition}\label{fixed}
+There is a locally Lipschitz function $P$ with a polynomial bound
+on $\D_NP$ such that, outside a product exception of size $e^{-Ap}$,
+\begin{equation}\label{fixedest}
+ |P|=o_A(p),\qquad
+ \text{if \eqref{occ} holds},\quad |\D_N(\Lambda-P)|\le CAp+o_A(p).
+\end{equation}
+Here $\D_N\Lambda$ denotes the right side of \eqref{lambda} everywhere.
+The leading constant is independent of $A$ and the constants in
+\eqref{occ}.
+\end{proposition}
+
+\paragraph{One stopping time for the likelihood.}
+Stop at the first time $t_*$ at which $\lambda$ reaches $Bp$, or at
+$T$ if there is none, with $B$ a large fixed constant. Up to this
+time, every fixed-time product test transfers at cost $e^{Bp}$.
+Section~\ref{sec:maxlabel} uses just this comparison to prove
+\eqref{max} on the stopped interval, for every fixed $B$.
+Consequently \eqref{occ} holds throughout that interval except
+with probability $O_D(N^{-D})$.
+
+At each time $t\le t_*$ choose the integer
+$A=2+\lfloor\lambda(t)_+/p\rfloor$. On the event $A=j$,
+the density ratio is at most $e^{(j-1)p}$. Thus the probability
+that \eqref{fixedest} fails at $t$ before stopping for the chosen
+$A$ is at most $(B+2)e^{-p}$, by summing the deterministic tests
+$j=2,\ldots,\lfloor B\rfloor+2$. By Fubini and Markov, outside
+probability $O_{B,T}(e^{-p/2})$ the total exceptional duration is
+$\le e^{-p/2}$. Its contribution is $o(1)$ by the polynomial
+derivative bounds. Testing $|P|$ on a sufficiently fine polynomial
+mesh and interpolating from the preceding point also gives
+$\sup_{t\le t_*}|P(t,Z(t))|=o_B(p)$ with the same probability convention.
+Integrating the corrected equation yields
+\[
+ \lambda(t)_+\le o_B(p)+C\int_0^t(2p+\lambda(s)_+)\dif s
+ \qquad(0\le t\le t_*).
+\]
+Gronwall excludes a hit for $B=4e^{(1+C)T}$ and large $N$.
+The bound $\PP(\lambda(t)<-p)\le e^{-p}$ on the same mesh and
+\eqref{lambda} control the negative part, proving
+\begin{equation}\label{likelihood}
+ \PP\left(\sup_{0\le t\le T}|\lambda(t)|>C_Tp\right)=O_D(N^{-D}).
+\end{equation}
+This proves \eqref{additive}. Apply \eqref{transfer} and use
+$\sqrt{p/N}=N^{-b_\beta+5\kappa/42}$ and
+$\|g_t^{\otimes k}-f_t^{\otimes k}\|_1\le C k/N$ to get \eqref{TV}.
+The polynomial upper bound in \eqref{lambda} also gives
+$\Ent(F_N(t)\mid g_t^{\otimes N})\le C_Tp$.
+
+For $W=f_0$ one may take $g_t=f_t$. The same entropy bound
+$\Ent(F_N(t)\mid f_t^{\otimes N})\le C_Tp$ holds for positive data
+with all moments and $|D\log f_0(z)|\le C\langle z\rangle^m$,
+including Gaussians. Indeed put $y_i=\phi_{0,t}(Z_i(t))$, $z_i=Z_i(0)$.
+Except with probability $O_D(N^{-D})$ we have
+$|y_i-z_i|\le C_D\eta$ and $\max |z_i|\le N^{1/(10+10m)}$.
+Then $\log(g_0/f_0)(y_i)\le Ch(W/f_0)(z_i)$ by local comparability,
+with expected upper bound $Ch$. On the exception use
+$|y_i-z_i|\le C_T(1+\eps^{-2})$ and Cauchy--Schwarz with the
+polynomial upper bound for $-\log f_0(y_i)$. Thus the change of
+reference costs $O_T(1)$ in total.
+
+Both \eqref{max} and \eqref{TV} still hold for symmetric initial laws with
+density $R_N$ relative to $f_0^{\otimes N}$ satisfying
+$\|R_N\|_r\le N^c$ for some fixed $r>1$ and $c$. Indeed H\"older
+transfers every polynomial probability bound, and the extra
+log likelihood $\log R_N$ at the initial point contributes at most
+$r c\log N/(r-1)$ to entropy by Jensen.
+
+\paragraph{Estimates for independent marks.}
+A row $L^q$ norm is the maximal $L^q(\mu)$ norm in one variable,
+uniform in the other, in both orientations. For nonnegative
+summands of cap $b$ and total mean $u$ in an independent sum, Bernstein
+gives $O_A(u+pb)$ as a good estimate. This applies to each sampled
+row by conditioning on its centre. For a bounded symmetric kernel $h$
+centred separately in both variables, Gin\'e--Lata{\l}a--Zinn
+\cite[Theorem 3.3]{GLZ} gives, with $q\ge2$,
+\begin{equation}\label{glz}
+ \left\|\frac1N\sum_{i<j}h_{ij}\right\|_{q}
+ \le C\left(\sqrt q\,\|h\|_2+q\|h\|_{\op}+
+ \frac{q^{3/2}}{\sqrt N}\|h\|_{\mathrm{row},2}
+ +\frac{q^2}{N}\|h\|_\infty\right).
+\end{equation}
+The operator acts on $L^2(\mu)$. Indeed twice the average over independent
+fair two-colourings of the sum across colours equals the full sum.
+Jensen and the decoupled inequality give \eqref{glz}, using
+Cauchy--Schwarz in the label sums for the operator term. Unless otherwise specified we take $q=2Ap$ and apply Markov's inequality.
+
+\begin{lemma}\label{disjoint}
+Let $K_I\ge0$ depend only on an ordered tuple $I$ of $r$ distinct marks,
+and $0\le w_I\le1$ be arbitrary weights. Set $U=\sum_I w_I K_I$,
+$J=\max_i\sum_{I\ni i}w_IK_I$ and $B=\EE\sum_I K_I$. Then
+\[
+ \PP(U\ge u,\ 2rnJ\le u)\le(2B/u)^n\qquad(n\in\mathbb N).
+\]
+\end{lemma}
+\begin{proof}
+On this event the sum of weighted products over ordered lists of $n$ disjoint
+tuples is at least $(u/2)^n$, by successive choice. Dropping weights
+and using independence bounds its expectation by $B^n$.
+\end{proof}
+We use $n=\lceil p\rceil$. Thus $B=o(p)$ and $J=o(1)$ with power
+margins give $U=o(p)$ on the event in question, up to a good exception.
+For a product along a tree, $J$ is bounded by $r$ times the product of
+absolute row bounds, by summing from the leaves for each possible root.
+Identifying vertices only restricts the nonnegative sum.
+
+\begin{lemma}\label{delete}
+Let $0\le H\le1$ with $N\sup_y\int H(y,z)\dif\mu(z)\le C_N=N^{o(1)}$, $C_N\ge1$.
+For any small fixed $\theta>0$ and $P_*\ge N^\theta$, except with
+probability $\le e^{-c P_*\log N}$ one can omit $O(P_*)$ labels so that
+the remaining sum of $H$ is $\le N^\theta$ at every sampled centre and
+every centre in a prescribed polynomial-size list. For symmetric $H$, each retained
+label has \emph{full} row sum $\le N^\theta$. Self terms may be omitted.
+\end{lemma}
+\begin{proof}
+At dyadic levels $t\in[N^{-3},1]$ use groups of
+$k=\lceil N^{\theta/2}/t\rceil$ neighbours with $H\ge t$. Remove
+disjoint groups greedily, allowing removed centres. For a sequence of
+groups of sizes $k_i\le N$ the union bound is at most
+\[
+ N^{C'l}\prod_{i=1}^l(eN\pi_i/k_i)^{k_i},
+ \qquad \pi_i=\min(1,C_N/(Nt_i)).
+\]
+Indeed condition on all sampled centres, losing at most $l$ factors
+$\pi_i$ from leaves which are themselves centres. This and the choice
+of centres cost $N^{O(l)}$. Each base is at most $N^{-\theta/2+o(1)}$.
+Summing over levels and lengths with $\sum k_i\ge P_*$ gives the
+stated exception. Remaining sums are $O(N^{\theta/2}\log N)$.
+If $H$ is symmetric the contribution from removed marks to all remaining rows
+is $O(P_*N^{\theta/2}\log N)$, so omitting the remaining rows with
+full sum $>N^\theta$ suffices.
+\end{proof}
+For $P_*\le N$ the probe bound can also be required outside a set
+of centres of $\mu$-measure $N^{-100}$. Adjoin $N^{102}$ independent
+probes with law $\mu$ and first condition on these. Conversely, given
+the marks, for each of the at most $2^N$ subsets the probability
+of missing a bad set of larger measure is at most $e^{-N^2}$.
+A union bound proves existence with the same exception up to a constant
+factor.
+
+\section{A short change of velocities}\label{shift}
+
+Write $z_s=(x_s,v_s)=\phi_{t+s,t}(z)$, $R_s=x_s-x'_s$,
+$u=v-v'$ and $k_j(s)=(\eps+|R_s|)^{-j}$. We use repeatedly
+\begin{equation}\label{two}
+ \int k_j(s) k_l(s')\dif\mu(z')\pc
+ (\eps+|s-s'|)^{3-j-l},\qquad j,l\in\{2,3\},\quad |s|,|s'|\le\tau .
+\end{equation}
+Indeed the probability of the two visits at radii $r,r'$ is at most
+$C\min(r^3,(r')^3,r^3(r')^3/|s-s'|^3)$. The spatial densities
+give the first two bounds. For the third, at fixed position at time
+$s$, the map from velocity to position at $s'$ has derivative
+$(s'-s)(I+O(|s-s'|^2))$ by the variation equation, so is injective
+for $s'\ne s$ with the required Jacobian. Use the bounded phase density.
+On dyadic shells from $\eps$ to one use the first two bounds if
+$\max(r,r')\ge |s-s'|$ and the third otherwise. Outside one the
+single-time integrals cost at most a logarithm.
+
+Let $\chi$ be a smooth decreasing cutoff, one up to $1$, zero from $2$.
+Put $K^r=\chi(|\cdot|/r)K_\eps$ and define
+\begin{align}
+ d_{ik}&=-\frac1N\int_0^m(1-s/m)K^m(R_{-s})\dif s,\qquad
+ A_{ik}=\frac1{Nm}\int_0^m K^m(R_{-s})\dif s,\label{defshift}\\
+ d_i&=\sum_{k\ne i}d_{ik},\qquad
+ \widetilde Z=\mathcal T Z=(x_i,v_i+d_i)_{i=1}^N.\nonumber
+\end{align}
+Here $R$ refers to marks $i,k$. Translation of the integral gives
+$\D_0 d_{ik}=-K^m(x_i-x_k)/N+A_{ik}$.
+The backward interval in \eqref{defshift} will be disjoint from the
+forward interval in the pair correction.
+
+\paragraph{Change of measure.}
+Good estimates for $Z$ hold also for $\widetilde Z$.
+To prove this, use the two majorants
+\[
+ (B_{ik},J_{ik})=\frac C N\int_0^m
+ \ind_{\{|R_{-s}|\le 4m\}}\big(k_2(-s),s k_3(-s)\big)\dif s .
+\]
+They bound $|d_{ik}|+m|A_{ik}|$ and the corresponding first velocity
+derivatives, since $|\partial_v x_s|\le C|s|$.
+Their caps are $O(mM), O(m^2 M/\eps)$, and both row means are
+$\pc m^2/N$ by spatial integration. Hence, with good estimates,
+\begin{equation}\label{BJsums}
+ \max_i\sum_{k\ne i}B_{ik}\pc b_*:=pmM,\qquad
+ \max_i\sum_{k\ne i}J_{ik}\pc j_*:=pm^2 M/\eps.
+\end{equation}
+Here $b_*\le L^{-6.9}$ and $j_*\le L^{-10\kappa}$.
+Moreover
+\begin{equation}\label{quadratic}
+ \sum_i\left(\sum_{k\ne i}(B_{ik}+J_{ik})\right)^2=o_A(p)
+\end{equation}
+with power slack. Expand the square and apply Lemma~\ref{disjoint}.
+The incident sum is $\pc j_*^2$. Distinct partners give expected sum
+$\pc Nm^4$, and equal partners $\pc m^3/\eps^2\le L^{-2}$ by
+\eqref{two}, integrating $(\eps+|s-s'|)^{-3}$ with weights $ss'$
+on $[0,m]^2$ for the $J^2$ term and using exponents $(2,2)$ for $B^2$.
+Changing all velocities by $O(L^{o(1)}b_*)$ moves the reference
+positions in this integral by $O(L^{o(1)}mb_*)=o(\eps)$.
+For $|R'-R|\le\eps/2$ we have
+\[
+ |K^m(R')-K^m(R)|\le C\ind_{\{|R|\le4m\}}(\eps+|R|)^{-3}|R'-R|.
+\]
+As $|\Delta R_{-s}|\le Cs\|\Delta v\|_\infty$, either endpoint's
+majorants control the kernels and their differences, including at the
+core boundary. Two preimages of the same point would differ in
+velocity by at most $L^{o(1)}b_*$, so the $J$ bound gives a contraction.
+Thus $\mathcal T$ is injective on the good set.
+
+Put $G=g_t^{\otimes N}$. On this set Taylor expansion gives
+\begin{equation}\label{volume}
+ \log\frac{G(\widetilde Z)\det D\mathcal T(Z)}{G(Z)}
+ =\sum_{i\ne k}\big(\psi_i\cdot d_{ik}+\mathrm{div}_{v_i}d_{ik}\big)
+   +o(p),\qquad \psi_i=\psi_t(z_i).
+\end{equation}
+Indeed $D_v d$ has operator norm $\pc j_*$ by the row and column
+bounds, so the determinant is positive. Its squared Hilbert--Schmidt norm is bounded by a constant times
+\eqref{quadratic}. Hence the sum of the trace terms of degree at least
+two in the logarithm is $o_A(p)$, as is the Taylor remainder for the
+density by \eqref{quadratic}. The summand has zero mean in $i$ by integration by parts.
+The other projection has size $\pc m^2/N$ and mean zero,
+so its total is $\pc(\sqrt{Np}+p)m^2$ by Bernstein.
+For the remaining symmetrised canonical kernel times $N$,
+the row $L^1$ norm is $\pc m^2$, the cap $\pc Nm^2M/\eps$
+and the squared row norm is $\pc m^3/\eps^2\le L^{-2}$ by the same
+two-time estimate as in \eqref{quadratic}.
+As $p m^2 M/\eps=j_*=o(1)$, \eqref{glz} makes \eqref{volume} $o_A(p)$ by a good estimate.
+The area formula on the injective set transfers product exceptions
+at cost $e^{o_A(p)}$, proving the assertion after increasing $A$.
+
+\paragraph{Equations in the new variables.}
+From now on all pair estimates are applied at $\widetilde Z$,
+unless specified otherwise. They are proved for independent marks
+and then transferred by \eqref{volume}. Put
+\[
+ Y_{ik}=(K_\eps-K^m)(x_i-x_k)/N-E_t(x_i)/(N-1),
+ \qquad C_{ik}=Y_{ik}+A_{ik}.
+\]
+Along \eqref{particles}, abbreviating $B_i=\sum_{k\ne i}B_{ik}(\widetilde Z)$,
+\begin{align}
+ \dot x_i-\widetilde v_i&=-d_i,\qquad
+ e_i:=\dot{\widetilde v}_i-E_t(x_i)=
+ \sum_{k\ne i}C_{ik}(\widetilde Z)+R_i^*,\label{newvel}\\
+ |R_i^*|&\le C\sum_{k\ne i}J_{ik}(\widetilde Z)(q_i+q_k),
+ \qquad q_i=|\DF_i|+B_i/m.\nonumber
+\end{align}
+Indeed differentiating $d_i$ against the acceleration discrepancy gives
+the $\DF$ terms. Replacing $A(Z)$ by $A(\widetilde Z)$ costs the
+other terms since $|d_i(Z)|\le C B_i$ by the endpoint bounds. Absolute rows and columns of $Y$
+are $O_A(1)$ by Bernstein since $p/(Nm^2)=o(1)$.
+Also $\max q_i\pc pM$ by \eqref{BJsums} and absolute row Bernstein.
+
+\paragraph{The use of \eqref{occ}.}
+Condition \eqref{occ} persists after the shift by \eqref{BJsums}. It gives, outside a good exception,
+\begin{equation}\label{enhance}
+ |e_i|\lesssim 1+B_i/m,\qquad
+ \max_i B_i/m\pc \mathfrak b:=M+\frac{p^{2/3}(N\eta^3)^{1/3}}{Nm\eps}
+ \lesssim L^{5.3}.
+\end{equation}
+Indeed, for a visit to $|R_s|\le Cr$, $|s|\le l\le\tau$,
+\[
+ |R_0|\le C(r+l|u|),\qquad
+ \sup_{|s|\le l}|\dot R_s-u|\le Cl(r+l|u|)
+\]
+by integrating the Lipschitz field twice. For $|u|\ge r$ projection
+onto $u$ bounds the time of visits by $Cr/|u|$.
+Thus $B_{ik}/m\le C\min(M,(Nm\eps|u|)^{-1})$ by summing dyadic
+shells. Above speed one Bernstein gives row bound
+$\pc m+p/(Nm\eps)$. Below speed one a visit requires $|R_0|\le Cm$,
+giving at most $O_A(p)$ neighbours by binomial tails since $Nm^3=o(1)$.
+Up to speed $L^{-5}$ there are $O(\log N)$ by \eqref{occ}.
+Charge the additive logarithm in each bin at the cap $M$.
+On dyadic speeds $r\in[L^{-5},1]$ use
+$\min(p,N\eta^3 r^3)/r\le p^{2/3}(N\eta^3)^{1/3}$.
+This proves the second estimate. Since $J_{ik}\le C(m^2/\eps)B_{ik}/m$,
+\eqref{newvel} gives $|R_i^*|\pc j_* B_i/m$, proving the first.
+All uses of \eqref{occ} are deterministic implications on the
+intersection with the product estimates.
+
+\section{The pair correction}\label{pair}
+
+Use the quadratic identity \eqref{defquad} with the shifted marks.
+Since the shift leaves the positions unchanged, only the scores
+in \eqref{lambda} have to be changed. Thus
+\begin{equation}\label{replace}
+ \D_N\Lambda=-\frac1N\sum_{i<j}U^{K_\eps}_{ij}(\widetilde Z)+o_A(p).
+\end{equation}
+For the score replacement we need $\sum |d_i||\DF_i|=o_A(p)$ with power slack.
+Bernstein on the centred force beyond $\tau$ gives
+$|\DF_i|\le C_A\tau+\sum_{j\ne i}|K^\tau(x_i-x_j)|/N$.
+Bound $|d_i|$ by its $B$-row at $\widetilde Z$.
+The expectation of this majorant summed under the product law is
+$\pc Nm^2\tau+1\lesssim pL^{-39\kappa}$ by independence for distinct indices and
+\eqref{two} integrated in $s$ for equal partners.
+The largest sum incident to one label is $\pc m L^{5.3}pM=o(1)$ by \eqref{enhance}.
+Apply Lemma~\ref{disjoint} separately to the two cases.
+
+\paragraph{Integration along a pair.}
+Set $U=U^{K^\tau}$. For $l=\tau,\sigma$ let
+\[
+ P^l=\frac1N\int_0^l(1-s/l)U_{t+s}(z_s,z'_s)\dif s,\qquad
+ B^l=\frac1{Nl}\int_0^l U_{t+s}(z_s,z'_s)\dif s .
+\]
+Then $\D_0P^l=-U_t/N+B^l$. Both kernels remain centred by transport.
+Write $g^l=\grad_v P^l$, $h^l=\grad_x P^l$ acting on the first mark.
+In particular $\int g^l(z,z')\dif\mu(z')=0$ for almost every $z$.
+
+For a dyadic piece at radius $\eps\le r\le 2\tau$, including a last
+ball, the two-body parts vanish without a visit to $|R_s|\le Cr$ and satisfy
+\begin{equation}\label{paircap}
+ |P^l|+l|B^l|\pc\frac{1}{Nr\langle u\rangle},\qquad
+ |h^l|+l^{-1}|g^l|\pc\frac{1}{Nr^2}
+\end{equation}
+with an extra $\langle u\rangle^{-1}$ in the last bound for $r\le 2l$.
+Indeed the duration estimate in the proof of \eqref{enhance} gives
+$\int_0^l(r+|\dot R_s|)\ind_{\{|R_s|\le Cr\}}\dif s\le Cr$,
+also for $|u|<r$. The score difference is $\pc\min(1,r+|u|)$ there. Use the force
+bounds $Cr^{-2},Cr^{-3}$ for the kernel and its derivative, and
+$|\partial_v x_s|\le Cs$. Each one-body term in $P^l,lB^l,g^l,h^l$
+costs $\pc lr/N$ by transferring derivatives to the density.
+For the whole inner kernel, spatial integration gives
+\begin{equation}\label{rows}
+ N\|\,|P^l|+l|B^l|+|g^l|\,\|_{\mathrm{row},1}\pc l\tau,\qquad
+ N\|h^l\|_{\mathrm{row},1}\pc l .
+\end{equation}
+Indeed the two-body derivatives have integrands bounded, apart from
+$N^{-1+o(1)}$, by $k_2(s)+s k_3(s)$ and $k_2(s)+k_3(s)$ respectively
+inside $2\tau$. On one dyadic scale the first undifferentiated
+row bound is $lr/N$ up to subpowers. Multiplying by the cap and
+summing norms yields
+$N^2\|\,|P^l|+l|B^l|\,\|_{\mathrm{row},2}^2\pc l$.
+
+Apply \eqref{glz} to $NP^\tau/\tau, NB^\tau$ and
+$U^{K_\eps-K^\tau}$. All have squared row norms $\pc1/\tau$ and
+caps $\pc1/(\tau\eps)$. Only the last operator term can reach order $p$,
+since the first two have operator norm $\pc\tau$ by the row bounds.
+For the last use the uniform $L^2(\mu)\to L^1_x\cap L^2_x$ bounds for
+velocity integration against $g_t$ or $\psi_t g_t$ from the estimate
+by $W_t$. The bilinear form is bounded by Young's inequality inside
+the unit ball and boundedness of the force outside. Centring is
+orthogonal projection. As $p\tau\to\infty$ and $p/(N\tau\eps)\to0$,
+we obtain the good estimates
+\begin{equation}\label{pairsums}
+ |\sum_{i<j}P^\tau_{ij}|+|\sum_{i<j}B^\tau_{ij}|=o_A(p),\qquad
+ \frac1N|\sum_{i<j}U^{K_\eps-K^\tau}_{ij}|\le CAp+o_A(p).
+\end{equation}
+
+\paragraph{Adapting the horizon.}
+For $\eps\le r\le l\le\tau$ set
+\[
+ I_{r,l}=\int_{-l\log^2N}^{l\log^2N}
+ e^{-|s|/l}\frac{r^2\dif s}{(r^2+|R_s|^2)^{3/2}},\qquad
+ H_{r,l}=\frac{I_{r,l}}{1+I_{r,l}} .
+\]
+This symmetric count has row mean $\pc lr^2$. A visit to radius
+$R\le Cl$ during $|s|\le l$ gives
+$H_{r,l}\ge c\min(1,r^2/R^2)/\langle u\rangle$ by integrating
+over a length $c\max(r,R)/\langle u\rangle$ around the visit.
+On shifted paths, writing $H=H_{r,l}$,
+\begin{equation}\label{Hder}
+ |\dot H_{ij}|\pc
+ (l^{-1}+b_*/r+l(|e_i|+|e_j|)/r)H_{ij}+N^{-50}.
+\end{equation}
+Indeed translate along the reference flow and integrate by parts
+against the time weight. The endpoints are negligible. The
+logarithmic derivative of the spatial integrand costs $C/r$ and
+the position variations cost $C,C|s|$.
+
+Put $r_0=L^{-21+\gamma/2-\kappa}$, $S=H_{m,m}$, $H=H_{r_0,\tau}$ and
+\[
+ W_i=\chi\left(D_0^{-1}\sum_{j\ne i}(S+H)_{ij}\right).
+\]
+There is a set $\calG$ omitting $O(p)$ labels such that $W_i=1$
+and $q_i\pc D_0 M$ on $\calG$, and the $S+H$ sum over $\calG$
+is at most $D_0$ at every sampled centre and outside a set of probes of $\mu$-measure
+at most $N^{-100}$.
+Indeed $N(m^3+\tau r_0^2+\eps^2)=O(1)$.
+Apply Lemma~\ref{delete} to a third of
+$S+H+\eps^2/(\eps+|R_0|)^2$ with $P_*=p$, $N^\theta=D_0^{1/2}$.
+Fix the first such set in a deterministic ordering before colouring.
+The last term controls the instantaneous absolute force, and
+$B_{ik}/m\le CM S_{ik}$ by the duration bound.
+
+\paragraph{Large averaged impulses.}
+To shorten the horizon on pairs carrying a large impulse put $A_*=L^{0.9}$ and
+\[
+ Z^*_{ik}=\frac{1}{Nm A_*}\int_{-m\log^2N}^{m\log^2N}
+ \frac{e^{-|s|/m}\dif s}{\eps^2+|R_s|^2},\qquad
+ \theta_i=\chi\Big(3\sum_{k\ne i}(1-\chi(Z^*_{ik}))\Big),\qquad
+ w_i=W_i\theta_i.
+\]
+We call a pair large if $Z^*_{ik}\ge1$ and denote its indicator by
+$T_{ik}$. For a large pair some dyadic radius $\eps\le r\pc L^{-21.45}$
+is visited in the integration interval, with
+$|u|\pc U_r:=1/(Nm r A_*)$. Indeed distances over one contribute
+$o(1)$. A contributing shell requires $Nm A_* r^2\pc m$, and
+its residence time is $O(r/|u|)$ for $|u|\ge r$.
+Thus $r/m\pc U_r$ and the relative speed stays $\pc U_r$. A time mesh of step $r/U_r$ up to subpower factors
+gives conditional probability $\pc U_r^3 r^2(r+mU_r)$ given one mark.
+Use the bounded phase density and the fact that, at fixed starting
+velocity, the spatial map has derivative uniformly close to the identity.
+At $r=L^{-v}$ this bound multiplied by $N^2$ is
+$\pc L^{2v+3e-87.6}\le L^{a+2.15-100\kappa}$ since $v\le\lambda_*$.
+By the forest bound in Section~\ref{sec:maxlabel} at most
+$J_*=p L^{2.15}$ labels meet a large pair. These labels remain
+eligible for $\calG$. On a large pair
+\begin{equation}\label{large}
+ |u|\pc L^{-3.55},\qquad |R_0|\pc L^{-21.45}+m|u|,\qquad S_{ik}\ge c .
+\end{equation}
+
+Set $\widehat A_{ik}=A_{ik}\chi(Z^*_{ik}/2)$ and
+$\widehat C_{ik}=Y_{ik}+\widehat A_{ik}$. If $w_i>0$ then
+$\widehat A_{ik}=A_{ik}$ and $B_{ik}/m\le C A_* S_{ik}$ for all $k$.
+Indeed $Z^*_{ik}<2$ gives $B_{ik}/m\le C A_*$, and a visit up to
+radius $C m$ gives $S_{ik}\ge c/\langle u\rangle$. For $|u|>1$
+use also $B_{ik}/m\le C/(Nm\eps |u|)$. The same argument gives
+$|\widehat A_{ik}|\le C A_* S_{ik}$ on every pair. Hence
+\begin{align}
+ W_i>0&\ \Longrightarrow\
+ \sum_{j\ne i}|\widehat C_{ij}|\pc D_0 A_*,\qquad
+ \sum_{j\ne i}(|g^\tau_{ij}|+|g^\tau_{ji}|)\pc D_0\tau M,\label{gactive}\\
+ w_i>0&\ \Longrightarrow\
+ \sum_{k\ne i}J_{ik}\pc D_0(m^2/\eps)A_* .\label{active}
+\end{align}
+The derivative estimate uses \eqref{paircap}, which at a visit gives
+$\pc\tau M H_{ij}$ for the two-body parts, and the field rows cost
+$\pc\tau^2$. The row bounds also hold summing over $\calG$ toward
+any sampled centre, with $w_i>0$ retained in \eqref{active}.
+For $g^\tau$ the column bound holds wherever the $H$ probe bound holds.
+
+\paragraph{The correction.}
+Set, at the shifted marks,
+\[
+ P=\sum_{i<j}\big[w_i w_j P^\tau_{ij}+(1-w_i w_j)P^\sigma_{ij}\big].
+\]
+The chain rule gives the same instantaneous term at both horizons,
+\[
+ \frac{\dd}{\dd t}P^l_{ij}=-U_{ij}/N+B^l_{ij}
+ +g^l_{ij}\cdot e_i+g^l_{ji}\cdot e_j
+ -h^l_{ij}\cdot d_i-h^l_{ji}\cdot d_j .
+\]
+Fix $b=L^{-15}$. For $W_i>0$ and $l=\tau,\sigma$, the signed row satisfies
+\[
+ \left|\sum_{j\ne i}w_jP^l_{ij}\right|
+ \pc D_0\left(\frac1{N\eps}+\frac b{Nr_0^2}\right)
+    +\tau b+\sqrt{p\tau/N}+J_*/(Nb)\le L^{-18.88}.
+\]
+Indeed split smoothly at $b$, centring both pieces. Up to $b$ use the visit lower bound for $H$ and
+\eqref{paircap}, including the separate field bound. Beyond $b$
+apply signed Bernstein to the full centred row using its squared norm,
+then omit $O(J_*)$ summands with their cap.
+By \eqref{Hder} and \eqref{enhance}, $|\dot W_i|\le L^{18.8}$
+with support on $O(p)$ labels. Indeed the costs are $\pc L^{17}$ except for
+$\tau\mathfrak b/r_0\lesssim L^{18.7}$ by \eqref{powers}.
+The same translation argument applied to $Z^*$ costs
+$\pc m^{-1}+b_*/\eps+m L^{5.3}/\eps$ in relative derivative up to
+a negligible endpoint error. Only large pairs with $Z^*\le2$
+enter $\dot \theta_i$, at most $C D_0$ of them for $W_i>0$ by \eqref{large}.
+Such pairs require $\lambda_*\ge21.45-o(1)$ and hence $e<16.65$.
+Thus $W_i|\dot\theta_i|\le L^{16.7}$, supported on at most $J_*$
+labels. Since $2.15+16.7<18.88$, all differentiated weights cost $o_A(p)$.
+
+In the $P^l,B^l$ sums replacing $w_iw_j$ by one on pairs meeting
+$\calG^c$ costs $\pc p(\tau+p/(N\sigma\eps))=o(p)$ by absolute row
+Bernstein. The remaining replacements have both ends retained
+and one of at most $J_*$ labels meeting a large pair. On such rows use
+the same $b$ split as above, now with absolute Bernstein beyond $b$.
+The sum of $|P^l|+|B^l|$ per row is
+\[
+ \pc D_0\left(\frac1{N\sigma\eps}+\frac b{N\sigma r_0^2}\right)
+    +\tau+p/(N\sigma b)\le L^{-4.1}.
+\]
+Thus $P=o_A(p)$ by \eqref{pairsums}.
+
+\paragraph{The short velocity derivative.}
+For a pair with at least one retained label and $w_iw_k\ne1$, sum
+$|g^\sigma_{ik}|+|g^\sigma_{ki}|$ over retained neighbours of an
+omitted or large-pair label. Up to radius $\sigma$ use \eqref{paircap}
+and $H$, beyond it use Bernstein with cap $1/(N\sigma)$. The total
+after multiplication by $\max |e_i|$ is
+$\pc J_* L^{5.3}(D_0\sigma M+\sigma\tau+p/(N\sigma))=o(p)$.
+For $i,k$ both omitted use $|e_i|\lesssim 1+B_i/m$.
+Retained $j$ in $B_i/m$ contribute $\pc D_0 M$ by $S$.
+Together with the constant this costs $\pc p^2\sigma M^2 D_0=o(p)$.
+For the remaining terms it suffices to prove, at arbitrary sampled
+centres $j,k$, possibly equal,
+\begin{equation}\label{joint}
+ \sum_{i\ne j,k}\frac{B_{ij}}{m}\,|g^\sigma_{ik}|
+     \pc \sigma M L^{4.35}.
+\end{equation}
+Indeed there are $O(p^2)$ choices of omitted $j,k$ and
+$p\sigma M L^{4.35}\le L^{-0.09}$.
+
+Set $\rho=L^{-21.9}$. The field terms in
+$g^\sigma$ cost $\pc\sigma\tau/N$, and its two-body terms from
+radii $\ge\rho$ cost $\pc \sigma/(N\rho^2)$ by \eqref{paircap}.
+Both suffice since $\mathfrak b\lesssim M L^{2.2}$ by \eqref{powers}.
+
+For the backward integrals in $B/m$, radii $\ge\rho$ give row sum
+$\pc M+p^{2/3}(N\eta^3)^{1/3}/(Nm\rho)\lesssim L^{4.35}$,
+by the proof of \eqref{enhance} with lower radius $\rho$, since
+$p^{2/3}(N\eta^3)^{1/3}/m\le L^{24.45}$. Speeds below $L^{-5}$ cost $O(M\log N)$ by \eqref{occ},
+and speeds above one cost $\pc m+p/(Nm\eps)$. Use the cap
+$\pc\sigma M$ on $g^\sigma$ in all these terms.
+
+For the remaining dyadic speeds $|v_i-v_j|\asymp U$,
+$L^{-5}\le U\le1$, we have $|x_i-x_j|\le C mU$ since
+$\rho\ll mU$. The backward contribution is at most
+$C/(Nm\eps U)\le CL^{-2.65}/U$. Split the forward integral at
+$h=L^{-12}U$. Up to $\min(h,\sigma)$ its derivative costs
+$\pc h M$ by the proof of \eqref{paircap}. There are $O_A(p)$
+possible $i$ by the spatial count at $Cm$. Thus this part costs
+$\pc p h M L^{-2.65}/U\le\sigma M L^{4.25}$.
+
+A forward visit at $h\le t\le\sigma$ forces
+\[
+ \left|v_i-v_k-\frac{x_k-x_j}{t}\right|
+ \le C\frac{\rho+mU+t^2}{t}\le C L^{-4}
+\]
+by bounded acceleration. Thus $v_i$ lies within $C L^{-4}$
+of a line inside a ball of radius $CU$ about $v_j$. If $U\ge L^{-4}$
+cover by $O(UL^4)$ balls of velocity radius $CL^{-4}$, each
+containing $\pc L^{14-12}$ marks within $Cm$ of $x_j$ by
+\eqref{occ}. If $U<L^{-4}$ use a single ball of radius $CU$.
+In both cases there are $\pc U L^{6}$ choices of $i$, also for $j=k$.
+This gives $\pc\sigma M L^{6-2.65}$ and proves \eqref{joint}.
+
+\section{Products with a common label}\label{third}
+
+Substitution of \eqref{newvel} in the long velocity derivative gives
+the second sum below, with error bounded by a constant times the first
+\[
+ \sum_{i,j,k} w_i w_j |g^\tau_{ij}|J_{ik}(q_i+q_k),
+ \qquad
+ \sum_{i,j,k} w_iw_j g^\tau_{ij}\cdot\widehat C_{ik}.
+\]
+The truncation is exact since
+$w_i>0$ implies $A_{ik}=\widehat A_{ik}$. In each sum restrict $i,j$
+and then $k$ to $\calG$. Indeed, for each omitted label the costs
+by \eqref{gactive}--\eqref{active}, including the reverse sums for
+omitted $k$, are at most, up to subpower factors,
+\[
+ D_0^2\tau M A_*\left(pM m^2/\eps\right),\qquad
+ D_0^2\tau M A_*\le L^{-7\kappa}.
+\]
+The parenthesis is $j_*=o(1)$ and only $O(p)$ labels are omitted.
+
+\paragraph{Absolute estimates.}
+The position error at both horizons and the first sum above
+are now controlled, up to subpower factors, by
+\begin{equation}\label{rem}
+ \sum_{i,j,k} (|h^\tau_{ij}|+|h^\sigma_{ij}|)B_{ik},
+ \qquad
+ D_0M\sum_{i,j,k\in\calG} w_iw_j |g^\tau_{ij}|J_{ik}.
+\end{equation}
+For three distinct labels their expectations without the restrictions
+or weights are $\pc N\tau m^2\le pL^{-39\kappa}$ and
+$\pc D_0M N\tau^2m^2\le L^4$ by \eqref{rows}.
+For $j=k$, use \eqref{two}. The two integrals to bound are
+\[
+ \int_0^m\!\int_0^\tau
+ \frac{\dif t\dif s}{(\eps+s+t)^2},\qquad
+ D_0M\int_0^m\!\int_0^\tau
+ \left(\frac{s}{(\eps+s+t)^2}+\frac{st}{(\eps+s+t)^3}\right)
+ \dif t\dif s .
+\]
+They cost $\pc1$ and $\pc D_0M m$ respectively. Field terms obey
+the same final bounds. The sum incident to one label in the first
+expression of \eqref{rem} is $\pc pM mL^{5.3}=o(1)$ by
+\eqref{enhance} and absolute row Bernstein for $h^l$. In the second
+we have the same incident bounds as for omission. Lemma~\ref{disjoint}
+therefore gives $o_A(p)$.
+
+On $j=k$ the remaining sum with $\widehat C_{ik}$ has unrestricted
+expected absolute sum $\pc1$ by \eqref{two}. Indeed the force at
+time $-s$, $s\ge0$, leads to the uniformly logarithmic integral
+$\int_0^\tau[(\eps+t+s)^{-1}+t(\eps+t+s)^{-2}]\dif t$.
+Apply Lemma~\ref{disjoint} once more.
+
+\paragraph{Removing the switch on large impulses.}
+On $\calG$ we have $w_i=\theta_i$. Replacing these factors by one
+in the remaining sum costs at most, up to subpower factors,
+\[
+ D_0 A_*\sum_{i,j\in\calG}|g^\tau_{ij}|\sum_{k\ne i}T_{ik}
+\]
+and its counterpart with $g^\tau_{ji}$, by \eqref{gactive}.
+Indeed the truncation of $A$ was made before removing these factors.
+By \eqref{large}, each retained $i$ has at most $C D_0$ large
+neighbours and any $k$ has at most $C D_0$ retained large neighbours.
+The incident bound is $\pc D_0^3 A_* \tau M=o(1)$ and the unrestricted
+expectation for three distinct labels is
+$\pc D_0 A_*\tau^2 J_*=o(p)$ by conditioning on the
+shared label.
+
+For $j=k$ use $T_{ij}\le Z^*_{ij}$. On a large pair the relative speed
+stays $\pc L^{-3.55}$ up to $\tau$ by bounded acceleration.
+The score difference thus gives, in both orientations,
+\[
+ N |g^\tau_{ij}|\pc\tau^2+
+ \int_0^\tau (k_2(t)+tL^{-3.55}k_3(t))\dif t .
+\]
+By \eqref{two} and $\int_0^\tau t(\eps+|t-s|)^{-2}\dif t
+\pc 1+|s|/\eps$,
+\[
+ D_0 A_* N^2\EE[|g^\tau_{ij}|T_{ij}]
+ \pc D_0(1+ L^{-3.55}m/\eps)\le C L^{3.5+\kappa}=o(p).
+\]
+Lemma~\ref{disjoint} now allows us to remove the switch. By
+\eqref{replace} and \eqref{pairsums} it remains only to estimate
+$\sum g^\tau_{ij}\cdot\widehat C_{ik}$ over distinct retained labels.
+
+\paragraph{Conditional variance.}
+We work under the independent law before applying \eqref{volume}.
+For a fixed partition into three colours
+and a fixed candidate deletion of at most $C_Ap$ labels let $I,J,K'$
+be the remaining colour classes. Put $a_i=\sum_{k\in K'}\widehat C_{ik}$ for
+$i\in I$. When the retained set is $\calG$ we have
+\begin{equation}\label{a}
+ \max_{i\in I}|a_i|\pc D_0 A_*,\qquad
+ \sum_{i\in I}|a_i|^2\le L^{e+10\kappa}.
+\end{equation}
+The first estimate follows from \eqref{gactive}. For the second let $D(z,y)$
+be the kernel $N\widehat C(z,y)$ centred in $y$. Its subtracted
+mean is $O(m)$ by spatial integration and the field comparison.
+Its row $L^1$ norm is bounded and its squared row norm $\pc 1/m$
+by averaging \eqref{two} over $[-m,0]^2$ for the $A$ term.
+For $a(z)=\sum_{k\in K'}\widehat C(z,z_k)$ we have
+\[
+ N\int |a(z)|^2\dif\mu(z)
+ \le C Nm^2+\frac{2}{N}\sum_{k,l\in K'} h(z_k,z_l),\qquad
+ h(y,y')=\int D(z,y)\cdot D(z,y')\dif\mu(z).
+\]
+Here $h$ is separately centred, bounded by $\pc1/m$ and has
+bounded row $L^1$ norm. Thus its operator norm is bounded and its
+squared row norm $\pc 1/m$. Apply \eqref{glz} off the diagonal
+at $q=L^{a+3\kappa}$ (padding by zero when necessary) and
+bound the diagonal by the cap to get
+$N\int|a|^2\dif\mu\pc 1/m$. Conditional on $K'$, Bernstein at
+the same exponent gives
+\[
+ \sum_{i\in I}\min(|a(z_i)|^2,L^3)\pc 1/m+qL^3.
+\]
+Both tests allow the union over $\exp(O_A(p\log N))$ candidate
+deletions for the fixed colouring. On $\calG$ the minimum does not
+truncate, proving \eqref{a}.
+
+For the fixed candidate condition on the $I,K'$ marks and put
+\[
+ \Omega_I=\{z:\textstyle\sum_{i\in I}H(z_i,z)\le D_0\},\qquad
+ Q(z)=\ind_{\Omega_I}(z)\sum_{i\in I}g^\tau(z_i,z)\cdot a_i.
+\]
+Impose \eqref{a} and $\mu(\Omega_I^c)\le N^{-100}$, testing only
+$I,K'$. On $\Omega_I$, $\sum_{i\in I}|g^\tau(z_i,z)|\pc D_0\tau M$.
+The $Q(z_j)$, $j\in J$, are conditionally independent and their
+total mean is $O(N^{-50})$ by centring and the polynomial cap.
+By weighted Cauchy--Schwarz and \eqref{rows},
+\[
+ \|Q\|_\infty\pc D_0^2\tau M A_*\le L^{-7\kappa},\qquad
+ N\int |Q|^2\dif\mu\pc D_0\tau^3 M L^{e+10\kappa}
+ \le L^{a-16\kappa}.
+\]
+Thus Bernstein at $L^{a-\kappa}=o(p)$ absorbs all candidate deletions.
+We have estimated failure \emph{together with} the conditions on
+$I,K'$, without conditioning on the outcome of deletion.
+For the actual $\calG$ the sampled-centre bound gives $z_j\in\Omega_I$ for all $j\in J$.
+
+Under independent uniform colouring each ordered triple receives
+the specified colours with probability $1/27$. For each partition
+failure together with the common good events has probability at most
+$\exp(-L^{a+2\kappa})$ for large $N$.
+By Fubini and Markov the fraction of failures is at most $N^{-20}$
+up to a good exception. The sums are deterministically bounded by
+$N^{10}$, so averaging with $\calG$ held fixed proves the claim.
+
+All differentiation above is valid almost everywhere. For fixed $N$
+the core is Lipschitz. Fubini and volume preservation justify
+differentiation in the pair integrals. The Lipschitz bounds give
+the same majorants for weak derivatives. The area formula
+applies on the injective set in \eqref{volume}. Along paths all the
+corrections are locally Lipschitz. Their polynomial derivative bounds
+follow by translating the time integrals and using the first variations
+and the force cap, also off the good sets. This proves
+Proposition~\ref{fixed}.\hfill$\square$
+
+\section{Control of all trajectories}\label{sec:maxlabel}
+Write $\bar Z_i(t)=\phi_{t,0}(Z_i(0))$. We prove \eqref{max}
+up to the likelihood stop of Section~\ref{prelim}. In this section put
+\begin{equation}\label{opt:powers}
+ Q=-\log_L\eta\in[9.45,10.5],\quad R=L^{-4.34},\quad
+ P=L^{5.105},\quad \delta=0.001,\quad b=L^{-12.5}.
+\end{equation}
+Since $p\le L^{5.101}$, product exceptions of size $e^{-cP}$ at
+deterministic times transfer on this prefix, even for $\exp(o(P))$
+tests. At time zero we can use $O_D(N^{-D})$ exceptions directly.
+
+\paragraph{Counting partners.}
+Consider independent marks, a set of probability at most $A$ and a
+symmetric relation of conditional probability at most $\pi$ given either
+mark. At most $M$ labels in the set have a distinct partner in this
+relation except with probability
+$e^{-c M}$, provided $N\pi=o(1)$ and $N^2 A\pi=o(M)$.
+Indeed take $\lceil M\rceil$ such labels and one partner apiece.
+A spanning forest on the resulting $v$ vertices has $k\le v/2$
+components, each rooted in the set. Leaf integration and the choice of
+roots and parents cost at most
+\[
+ \binom Nv\binom vk v^{v-k} A^k\pi^{v-k}
+ \le C^v (N^2 A\pi/v)^k(N\pi)^{v-2k}.
+\]
+Sum over $v\ge M$ and $k$.
+
+\paragraph{Reference encounters.}
+Write $x_s(z)$ for the reference position at elapsed time $s$. For
+two marks at phase distance $D_1>0$, the times their reference positions
+are within $r$ lie in a bounded number of intervals of total length
+$O(r/D_1)$. Indeed for $r\ll D_1$ the relative speed at a visit is
+$\gtrsim D_1$ by inverse stability and the relative acceleration is
+$O(D_1)$. On each short interval containing a visit project on that
+velocity. For larger $r$ use the whole interval.
+
+On a window of length $\le C H$ fix a mark $z$ and a path $e$
+with $e(0)=0$, $\Lip(e)\le C\eta$. For $W\ge\eta$, $\ell\lesssim HW$,
+an independent mark $z'$ satisfies
+\begin{equation}\label{opt:tube}
+ d(z,z')\le CW,\qquad
+ \min_s|x_s(z)-x_s(z')+e(s)|\le \ell
+ \quad\text{with probability}\quad
+ \lesssim H W\min(W^3,1)\ell^2 .
+\end{equation}
+Use a mesh of step $\ell/W$ and the phase and spatial density bounds,
+since relative speeds are $O(W)$.
+
+\begin{lemma}\label{opt:common}
+Fix marks $i,k$ at phase distance $D_1>0$. Consider an independent
+mark $j$ within phase distance $CU$ of $i$ whose reference position
+comes within $\rho$ of those of $i,k$ at possibly different times.
+For polynomial scales $\rho\le U$, its probability on a sufficiently
+short interval is $\pc \rho^3U^3\max(1,U/D_1)$.
+On $[0,T]$ with $U=R$ and $\rho=C\eta$ one can use the same bound
+times $R^2/\eta$.
+\end{lemma}
+\begin{proof}
+Mesh the visits to $i,k$ at times $t,t'$ with steps $\rho/U$ and
+$\rho/\max(U,D_1)$, enlarging the balls. On a short interval take
+dyadic $a\asymp\max(\rho/U,|t-t'|)$. At $t'$ the positions of $i,k$
+are within $CaU$, giving $O((aU/\rho)\max(1,U/D_1))$ choices for
+$t'$ by projection, and $O(aU/\rho)$ for $t$ per $t'$. The two visits
+cost $C\rho^6/a^3$ as in \eqref{two}, using $C\rho^3U^3$ from the
+phase bound on the bottom scale. Sum in $a$.
+
+On $[0,T]$ we must allow focusing. Put $d'=|x_i(t')-x_k(t')|$ in
+reference coordinates. For $d'\lesssim R^2$ use only the phase ball
+of probability $O(\eta^3R^3)$ at $t'$ and the
+$O((R^2/\eta)\max(1,R/D_1))$ choices for $t'$. Here $\eta\ll R^2$.
+
+Otherwise fix $t'$. Write $x,v$ for the position and velocity
+differences of $j,i$ there. A visit to $i$ implies, on a coarser
+$t$ mesh of step $R$,
+\[
+ |A(t)x+B(t)v|\le C R^2,\qquad
+ (A(t),B(t))=D_{x,v}X(t;t',z_i(t'))
+\]
+by Taylor expansion of the reference position map. For $d'\gg R^2$,
+$|x|\asymp d'$ and $|v|\lesssim R$, the largest singular value of
+$B$ satisfies $s_1\gtrsim d'/R$. Indeed if $s_1$ is small, $A$ is
+uniformly invertible by the inverse flow bound. For fixed $x$, the
+two leading singular directions thus give a fraction at most
+$C(R^2/d')\min(1,R/s_2)$ of the velocity ball, with $s_2$ the
+middle singular value.
+
+On each sufficiently short interval the set $\{t:s_2(t)\le r\}$
+has diameter $O(r)$. At two such times the two-dimensional right
+singular subspaces for the smaller singular values intersect in a
+unit vector $v_*$. Then $Y=Bv_*$ satisfies $Y''=DE\,Y$ along $i$,
+$|(Y,Y')|\gtrsim1$ and $|Y''|\lesssim1$. At the first time $|Y'|\gtrsim1$
+for small $r$. Projection gives the assertion since $|Y|\le r$ at
+both times. Thus $O(1+r/R)$ mesh times have $s_2\le r$. Dyadic
+summation costs at most logarithms after the second direction gain.
+For $d'\asymp d_1\gg R^2$ the bound per $t'$ is therefore
+$\pc\eta^3R^3(R^2/d_1)$. There are
+$O((d_1/\eta)\max(1,R/D_1))$ choices of $t'$.
+Sum to $d_1\lesssim R$.
+\end{proof}
+
+\paragraph{Finite groups.}
+Let $k$ particles interact by $G/N$, with $G$ odd and
+$|G(y)|\le C\min(\eps^{-2},|y|^{-2})$. Write $b_i$ for the remaining
+accelerations and $\bar b$ for their mean. On any interval $I$ starting
+at $t_0$,
+\begin{equation}\label{opt:group}
+ \max_i\sup_{t\in I}\left|V_i(t)-V_i(t_0)-\int_{t_0}^t\bar b\right|
+ \le C_k B,\qquad B=\eta+\int_I\sum_i|b_i-\bar b|.
+\end{equation}
+Subtract $\bar b$ by translation, so the mean velocity is constant.
+Induct from $k=1$. Until the velocity diameter reaches $kMB$, each
+velocity stays within $kMB$ of the mean. At the first time the diameter
+is at least $kMB$ (possibly $t_0$), join labels whose velocities differ
+by at most $MB$. This graph is disconnected. From then on stop when
+the sum of absolute impulses across components reaches $B$. Each
+component has total integrated absolute external acceleration at most
+$3B$, hence centred sum at most $6B$. Adding back its mean, induction
+bounds subsequent changes by $C'_k B$ independently of $M$.
+For $M>4C'_k$, projection of each cross separation on its relative
+velocity direction at the splitting time has derivative at least $MB/2$.
+The corresponding impulse is at most
+\[
+ \frac{C}{N M B}\int_{\R}\min(\eps^{-2},y^{-2})\dif y
+ \le C\eta^2/(MB).
+\]
+Choosing $M$ large rules out the stop and proves \eqref{opt:group}.
+
+\paragraph{Large distances.}
+Taper $K_\eps$ by a radial cutoff at $b$, writing it as
+$G+F^{\rm far}$ with $G$ the full force for $|y|\le b/2$ and zero
+beyond $b$. At a fixed time Bernstein conditional on a label
+bounds the maximum far field error relative to $E_t(X_i)$ by
+\[
+ C\left(\sqrt{P/(Nb)}+P/(Nb^2)+b+N^{-1}\right)=O(L^{-11.8})
+\]
+outside product probability $e^{-cP}$. Indeed the cap and second
+moment are $O(b^{-2})$ and $O(b^{-1})$ before scaling, the omitted
+field is $O(b)$ and the comparison costs $O(1/N)$. By transfer,
+Fubini and Markov the bad times have length $O(e^{-c'P})$ outside
+probability $O_D(N^{-D})$. Hence the integrated error on any window
+of length $\le CH$ is $O(HL^{-11.8})$ for polynomial $H$.
+
+\paragraph{Stopping the trajectories.}
+Connect initial marks at phase distance $\le N^{-1/5}$. Except with
+probability $O_D(N^{-D})$ all components have size $\le m=m(D)$, since
+a tree on $m$ labels costs $(CN^{-6/5})^{m-1}$ by leaf integration
+and there are at most $N^m m^{m-2}$ choices. Also every initial mark
+has $O(L^{3.6})$ neighbours within $C L^{-6.4}$ by conditional binomial
+tails. 
+
+Divide $[0,T]$ into intervals of fixed length $\Delta$ (shortening the last).
+On interval $a\ge1$ assume the error starts below
+$\eta_a/2$ with $\eta_a=C_*2^a\eta$. In addition to the likelihood stop,
+stop at the first attainment of $\eta_a$. We fix $\Delta,C_*$ below.
+On this prefix the error is $O(\eta)$. By inverse stability each label
+has $O(L^{3.6})$ neighbours within phase distance $L^{-6.4}$ at every time.
+
+On interval $a$ form groups by connecting marks at time zero within
+$200L_T\eta_a$, where $L_T\ge1$ bounds both characteristic Lipschitz
+constants. These groups have size at most $m$ and phase diameter
+$O_m(\eta_a)$ on the prefix in this interval. At any contact $|y|\le b$
+between distinct groups the relative speed $u$ is at least $100\eta_a$
+by inverse stability. Here $y,w$ denote relative position and velocity.
+If $t_c$ is a contact and $D_*=\sup|w(t)-w(t_c)|$ on this interval's
+prefix, then
+\[
+ D_*\le4\eta_a+\|\nabla E\|_\infty\Delta
+                   (b+2\eta_a+\Delta(u+D_*)).
+\]
+This follows by comparison with the two characteristics. For small
+$\Delta$ it gives $D_*\le u/4$. Projection as in \eqref{opt:group}
+bounds the entire absolute impulse by $C\eta^2/u$, and the time
+in $|y|\le l$ by $Cl/u$. Thus on a shell of radius $l$ at speed $W$ a pair costs
+$C/(NlW)$, with a fixed factor for the number of intervals on
+$[0,T]$. We take dyadic $l$ from the ball at $\eps$ up to $b$,
+adjoining $b$ if needed, and dyadic speeds up to $N^2$.
+Faster pairs cost $O(\eta^2/N)$ in total per label.
+
+\paragraph{The slowest contacts.}
+Cross-group contacts at speeds $\le L^\delta\eta$ involve at most $m$
+partners per label. By inverse stability their initial phase distance
+is $O(L^\delta\eta+\eta_a)\le N^{-1/5}$ for $N$ large. They cost at
+most $C_m\eta^2/\eta_a\le C_m\eta$ on this interval. For dyadic
+speeds $L^\delta\eta\lesssim W\le L^{-4.68}$ the original independent
+characteristics come within $C\eta$ at relative speed $\le CW$.
+Conditionally on the first initial mark this event costs $C\eta^2 W^4$
+by \eqref{opt:tube} with $H=1$. Thus by binomial tails and projection
+the total impulse per label is
+\[
+ \lesssim_D\sum_W \frac{\eta^2}W(N\eta^2 W^4+\log N)
+ \lesssim_D\eta\big(L^{13.65-3\cdot4.68}+L^{-\delta}\log N\big)
+ =o(\eta)
+\]
+except with probability $O_D(N^{-D})$. Here $N\eta^3\le L^{13.65}$.
+Constants in terms of strictly smaller order may depend on $C_*,\Delta$.
+
+\paragraph{Windows.}
+Use a global window $J=[0,T]$, with $H=1$, $U=u_0=R$
+to count speeds from $L^{-4.68}$ to $R$ in the initial sample.
+For each dyadic $R\le U\le N^2$, put
+$u_0=\min(U,1)$, $H=R/u_0$. Divide each short interval into
+consecutive closed local windows $J$ of length $H$, shortening the last.
+At its deterministic start $s_0$ take the actual marks
+$z_i=Z_i(s_0)$ and use the stopped comparison. In this window
+$x_s(z_i)$ denotes the position in $\phi_{s_0+s,s_0}(z_i)$.
+The original $\bar Z_i$ still measures the global error.
+For every target $i$, local window and radius $l$, we claim that
+the number of partners visiting $|y|\le l$ at speeds in $[U,2U]$
+stays below
+\begin{equation}\label{opt:count}
+                     L^{-\delta} N l U H\eta .
+\end{equation}
+Stop at a first violation, including the violating instant. The tests
+are closed on finitely many windows. Integrated estimates may use
+the counts on the strictly earlier prefix.
+
+From the starting marks $z_i$ write the positions on the prefix as
+$x_s(z_i)+e_i(s)$ with $e_i(0)=\dot e_i(0)=0$ and $\Lip(e_i)\le C\eta$
+by stability. In both cases set $h=-\log_L H$ and
+\[
+ \theta=0.325+h/2,\qquad \xi=\eta L^{-\theta},\qquad
+ S=\eta L^{\theta+\delta},\qquad
+ V=\begin{cases}
+ L^{-4.68+5h/6}&0\le h<2,\\
+ R L^\theta&2\le h\le4.34.
+ \end{cases}
+\]
+For $l<H\eta$ every visiting partner is a \emph{candidate} by inverse
+stability. This means
+\begin{equation}\label{opt:candidate}
+ cU_-\le d(z_i,z_j)\le CU,\qquad
+ \min_{s\in J}|x_s(z_i)-x_s(z_j)|\le C H\eta,
+\end{equation}
+where $U_-=U$ locally and $U_-=L^{-4.68}$ globally. Here $s$ denotes
+elapsed time on the full window. We claim that, with
+$M_J=PU/u_0$ locally and $M_J=L^{4.74}$ globally,
+\begin{equation}\label{opt:regular}
+ \sup_{J\ \mathrm{on\ the\ prefix}}|e_j|\le C H\xi
+ \qquad\text{for all but }O(M_J\log^2 N)\text{ candidates}.
+\end{equation}
+
+\paragraph{Candidates with a slow partner.}
+A slow partner $k\ne j$ satisfies
+\begin{equation}\label{opt:slow}
+ d(z_j,z_k)\le CS,\qquad
+ \min_{s\in J}|x_s(z_j)-x_s(z_k)|\le C H\eta .
+\end{equation}
+Since $S\ll U_-$ this excludes $i$. Condition on $i$ and use the forest
+estimate on the other marks. By \eqref{opt:tube} take
+$A=C H^3 U u_0^3\eta^2$, $\pi=C H^3 S^4\eta^2$ and $M=M_J$.
+Then $N\pi\lesssim L^{-13.4-h+4\delta}$ and
+$N^2 A\pi/M_J\lesssim L^{84-6h-4(4.34-h)-8Q+4\theta+4\delta-4.74}=o(1)$.
+Thus at most $M_J$ candidates have a slow partner, with failure
+$e^{-cM_J}$ sufficient both globally and locally.
+
+\paragraph{Low speeds for the candidate.}
+Without a slow partner the integrated absolute near force on $j$
+at speeds below $V$ is bounded up to constants by the row sum of
+the following kernel, with $Y_s=x_s(z)-x_s(z')$, $D_1=d(z,z')$,
+\[
+ B(z,z')=\frac1N\int_J
+ \frac{\ind_{\{H\eta\le b,\ |Y_s|\le Cb\}}}{(H\eta+|Y_s|)^2}\dif s
+ +\eta^2\frac{\ind_{\{D_1\le CV,\ \min_J |Y_s|\le C H\eta\}}}
+                   {\max(S,D_1)}.
+\]
+Indeed the first term covers $H\eta\le |y|\le b$ by the coarse
+position bound. At smaller distances in the support of $G$ the
+starting phase distance lies between $CS$ and $CV$ by
+\eqref{opt:slow} and stability, and is comparable to the speed at
+contact. This excludes same-group contacts, so projection gives
+the second term. Spatial integration and \eqref{opt:tube} on dyadic
+distances down to the ball at $S$ give
+\begin{align*}
+ N\sup_z\int B(z,z')\dif\mu(z')&\lesssim Hb+N H^3\eta^4 V^3,\\
+ \|B\|_\infty&\lesssim (NH\eta^2)^{-1}+\eta^2/S .
+\end{align*}
+Both are $O(L^{-\delta}\xi)$. Indeed $Hb/\xi\le L^{-1.675-h/2}$,
+$1/(NH\eta^2\xi)\le L^{-3.665}$ and
+$N H^3\eta^4 V^3/\xi\le L^{13.65-3h+\theta+3\log_L V}$ with exponent
+$-0.065$ for $h<2$ and $1.93-h$ otherwise. Locally, Lemma~\ref{delete}
+on $L^{\delta/2}B/\xi$ with $P_*=P$ and threshold $L^{\delta/4}$
+bounds all but $O(P)$ full rows by $\xi$. Globally Bernstein at
+time zero bounds every row by $\xi$ outside probability $O_D(N^{-D})$
+since the exponent is at least $cL^\delta$.
+
+\paragraph{Higher speeds on the shortest windows.}
+For $h\ge2$ the contribution at speeds $\ge V$ is controlled by
+the earlier counts \eqref{opt:count}. At speed $W\gtrsim V$ the
+current window meets $O(1+H/H_W)$ windows of length
+$H_W=R/\min(W,1)\lesssim L^{-\theta}$. Also $H\le L^{-\theta}$.
+Using the shell impulse $C/(NlW)$ and summing the counts costs
+$O(L^{-\delta}\eta L^{-\theta}\log^2 N)=o(\xi)$, including the
+negligible speeds above $N^2$. The remaining case $h<2$ requires
+the joint count below.
+
+\paragraph{Higher speeds on longer windows.}
+Suppose $h<2$, so $U=L^{-4.34+h}$. We count $k$ visiting a
+candidate $j$ at distance $\le l$ and speed in $[W,2W]$, where
+$V\le W=L^{-w}\le N^2$, hence $w\le4.68-5h/6$.
+These contacts are across groups. Discard $i$ and all $k$ with
+$D_1=d(z_i,z_k)<L^{-6.4}$. Their cost per candidate divided by
+$\xi$ is $O(L^{3.6}\eta^2/(V\xi))=O(L^{-0.845-h/3})$.
+
+For any other $k$, the candidates it meets are common neighbours
+in Lemma~\ref{opt:common} with $\rho=C H\eta$, since $l\le b\le H\eta$.
+If $W>C_1 U$ with $C_1$ large then $D_1\gtrsim W$ by stability and
+the triangle inequality. Otherwise use $D_1\ge L^{-6.4}$. Set
+\[
+\begin{array}{c|cc}
+ d_0 & W>C_1U & W\le C_1U\\ \hline
+ \text{global}&1.4&3.46\\
+ \text{local}&0.63&2.69+h
+\end{array}
+\qquad\qquad D_{\max}=L^{d_0+0.01}.
+\]
+Given $i,k$, the expected number of $j$ passing these reference tests
+is $\pc L^{d_0}$ since $N\eta^2R^5\le L^{1.4}$ globally,
+$N(H\eta)^3 U^3\le L^{0.63}$ locally and $UL^{6.4}=L^{2.06+h}$.
+Globally, binomial tails give multiplicity $\le D_{\max}$ for every
+$i,k$ outside probability $O_D(N^{-D})$. Locally condition on $i$
+and apply Lemma~\ref{delete} with centre $k$, neighbour $j$, $P_*=P$,
+dividing the test indicator by $L^{d_0+0.005}$ and using threshold
+$L^{0.005}$. Removing $O(P)$ candidates gives the same multiplicity
+bound for every $k$, including removed centres. Do this at the
+start of $J$ for each speed band.
+
+\paragraph{Subwindows.}
+For each $l,W$ put
+\[
+ n=\lceil L^c\rceil,\qquad
+ c=\begin{cases}4.74&\text{global},\\5.09&\text{local},\end{cases}
+ \quad
+ K=L^{-b_1},\qquad b_1=7.02-h/4-1.5\max(w,0).
+\]
+Then $b_1\ge h$ and $b_1+w\le7.02$. Partition $J$ into
+$O_T(H/K)$ closed subwindows of length at most $K$. Stability
+requires any visiting pair to have starting phase distance $\le CW$
+and a reference visit from the subwindow start within
+$C(l+K\eta)\lesssim KW$.
+
+For any prescribed $n$ labels $I$, condition on their marks under the
+product law at this start. For each $k\notin I$ count the $j\in I$
+passing this test with $k$, truncating at $D_{\max}$. These counts
+are conditionally independent and have total mean
+$\lesssim n N K W \min(W^3,1)(l+K\eta)^2$ by \eqref{opt:tube}.
+Bernstein bounds their sum by a constant times this bound plus
+$P D_{\max}$, outside probability $e^{-c'P}$. Transfer simultaneously
+for all $I$ since $\binom Nn\le\exp(o(P))$, including on subwindows
+of $[0,T]$. No selection enters the test.
+
+Now choose any $n$ remaining candidates as $I$. Actual distinct
+partners per eligible $k$ are bounded by the truncated count because
+of the multiplicity bound. For $k\in I$ use this same multiplicity
+on the whole window. Summing, the number of ordered visits by
+distinct pairs $(j,k)$ with $j\in I$ and eligible $k$ is at most
+\begin{equation}\label{opt:sum}
+ C n N H W \min(W^3,1)(l+K\eta)^2
+       +C P D_{\max}H/K+C n D_{\max}.
+\end{equation}
+Divide by $nNlW\xi$. The first term costs
+$O(Hb/\xi+L^{13.65+\theta-h-2b_1-3\max(w,0)})=O(L^{-0.065})$.
+Since $N\eps=\eta^{-2}$, the remaining terms have exponent at most
+\[
+ 5.105+d_0+0.01+b_1-h-c-Q+w+\theta
+ \le d_0+3.01-c-0.75h+w-1.5\max(w,0).
+\]
+For $W>C_1U$ this is at most $-0.33$. Otherwise $w\ge4.34-h-o(1)$,
+giving $-0.44+o(1)$ globally and $-1.56+0.75h+o(1)$ locally.
+Hence fewer than $n$ remaining candidates can have over
+$L^{-0.02}NlW\xi$ eligible partners in this test, by choosing
+$I$ from them in \eqref{opt:sum}. Remove these exceptions for each
+of $O(\log^2 N)$ tests. The shell bound $C/(NlW)$ then gives
+high-speed impulse $o(\xi)$.
+
+\paragraph{Improved positions and the target count.}
+Apart from $O(M_J\log^2 N)$ candidates the near impulse on the
+prefix is $O(\xi)$, and the integrated far field error is
+$O(HL^{-11.8})=o(\xi)$. Since $e_j(0)=\dot e_j(0)=0$ and $E$ is
+Lipschitz, Gronwall gives $\sup|\dot e_j|\le C\xi$, hence
+\eqref{opt:regular}.
+
+Condition on $i$ alone at the window start. The errors $e_i$,
+extended constantly after stopping, admit a net at accuracy $H\xi$
+of size $\exp(O(L^\theta\log N))$. Sample at step $cH\xi/\eta$,
+round at scale $cH\xi$ and choose representatives in the class.
+A visit with a regular partner requires a reference visit within
+$C(l+H\xi)$ of $x_s(z_i)+e_i(s)$. For $l\ge H\eta$ this covers
+all partners. Apply \eqref{opt:tube} and binomial tails uniformly
+over the net, since $\theta\le2.495$.
+
+For a local window the resulting total count, including exceptions,
+is bounded by
+\[
+ C N H U u_0^3(l+H\xi)^2+C P(U/u_0)\log^2 N .
+\]
+This test costs at most $e^{-cP}$ under the product law.
+Dividing by $N l U H\eta$ gives at most
+\[
+ C\left(\frac b\eta+
+  N\eta^3 u_0^3 H^2 L^{-2\theta}
+       +\frac{P\eta\log^2 N}{R}\right)
+ \le C\left(L^{-1.5}+L^{-0.02}+L^{-0.005}\log^2 N\right)
+ =o(L^{-\delta}).
+\]
+Here $u_0=R/H$, $N\eps=\eta^{-2}$ and $2\theta=0.65+h$.
+This rules out a first count violation. Polynomially many deterministic
+starts, radii, speed bands and targets suffice, using tests only for
+starts reached before stopping. Summing \eqref{opt:count} times
+$C/(NlU)$ over windows and scales costs
+$O(L^{-\delta}\eta\log^2 N)=o(\eta)$ per label.
+
+For the global window take each dyadic speed $L^{-4.68}\le W\le R$
+and all visits to radius $b$. The reference phase distance is at most
+$CW$ for such a visit, and $b\ll \eta L^{-0.325}=\xi$.
+At time zero the same net test gives at most
+$C N W^4\xi^2+C L^{4.74}\log^2 N$ partners, including exceptions,
+outside probability $O_D(N^{-D})$.
+By projection and summation over $W$, their total impulse is
+\[
+ \lesssim N\eta^2 R^3\xi^2+
+       L^{4.74+4.68}\eta^2\log^2 N
+ \lesssim \eta\left(L^{-0.02}+L^{-0.03}\log^2 N\right)=o(\eta).
+\]
+
+\paragraph{Conclusion.}
+Within each group take as external accelerations the far field and
+the near interactions across groups. On interval $a$ their integrated
+absolute deviations from the respective $E_t(\bar X_i)$ are bounded
+by $C\Delta\eta_a+C_m\eta+o(\eta)$. By the group diameter bound,
+centring these accelerations costs $C_m(\Delta\eta_a+\eta)+o(\eta)$
+in integrated absolute sum, and their mean has the same integrated
+error relative to each $E_t(\bar X_i)$. Thus \eqref{opt:group}
+bounds the increase of the velocity error by
+$C'_m(\Delta\eta_a+\eta)+o(\eta)$, with $C'_m$ independent of
+$a,\Delta,C_*$. The position error increases by at most
+$\Delta\eta_a$. Choose $\Delta$ small and $C_*$ large so that
+$(1+C'_m)(\Delta+1/C_*)<1/4$ and the short-interval estimates hold.
+The number of intervals and all constants in the product tests are
+now fixed. Continuity and induction exclude the coarse error stop,
+proving \eqref{max}.\hfill$\square$
+
+\paragraph{A lower bound for both signs.}
+In the entire range, take $k\ge2$ fixed and $t_k=\eps/(s_N\sqrt k)$.
+Then
+\begin{equation}\label{eq:pathlower}
+ \PP\left(\max_i |V_i(t_k)-\bar V_i(t_k)|
+           >\frac{k-1}{10\sqrt k}s_N\right)
+ \ge c_k N^k(\eps^3s_N^3)^{k-1}
+\end{equation}
+for large $N$. With $k=2$ this gives a lower bound of order
+$N^{(1-3\beta)/2}$ at a fixed multiple of $s_N$. The general power is
+$1-(1+3\beta)(k-1)/2$. Taking $k=1+\lfloor D/(1+3\beta)\rfloor$
+for large $D$ shows that the threshold constant in \eqref{max}
+must grow at least as $\sqrt D$.
+
+Indeed, order a prescribed $k$-set by label and relabel it $1,\ldots,k$.
+Require its first mark to lie in a fixed ball on which $f_0$ is bounded
+below, with the same bound on a slightly larger ball. In units $\eps$
+for position and $s_N$ for velocity, require the remaining marks
+relative to the first to lie within $\delta$ of $(0,0)$ for $i<k$
+and of $(2e_1,0)$ for $i=k$, where $e_1$ is a unit vector.
+For fixed small $\delta>0$ this event has probability comparable to
+$u^{k-1}$, $u=\eps^3s_N^3$. Condition on it. Choosing $D$ large
+in the trajectory upper bound gives, with conditional probability
+$1-o(1)$,
+\[
+ \max_i\sup_{0\le t\le t_k}|X_i(t)-\bar X_i(t)|\le C_k\eps
+\]
+by integration of the velocity error.
+
+For each cluster label the force from the other $N-k$ particles
+differs from $E_t(\bar X_i)$ by $o(s_N)$ in $L^1(0,t_k)$ in conditional
+probability. To see this, first use the independent characteristics
+in this force. Given the cluster marks the mean error is
+$O(\eps+k/N)$ and the variance $O(1/(N\eps))$ by bounded spatial
+density. On the preceding high probability event, returning to the
+true positions costs at most
+\[
+ \frac{C_k}{N}\sum_{j>k}
+       \frac{\eps}{(\eps+|\bar X_i-\bar X_j|)^3}
+\]
+by the force cap within $2C_k\eps$ and differentiation outside.
+The conditional expectation of this majorant is $O_k(\eps|\log\eps|)=o(1)$.
+Integrating proves the claim since $t_k/s_N\le1$.
+
+Use coordinates $Y_i=(X_i-\bar X_1)/\eps$ and time $s=ts_N/\eps$.
+Their equations are
+\[
+ Y_i''=\sum_{j\le k,\ j\ne i}G_\eps(Y_i-Y_j)+o_{L^1_s}(1),
+ \qquad G_\eps(y)=\eps^2 K_\eps(\eps y),
+\]
+in conditional probability, since the cluster reference positions
+stay within $O_k(\eps)$ of one another up to $t_k$.
+The rescaled force is uniformly Lipschitz. With zero perturbation and
+the prescribed central data the first $k-1$ particles coincide by
+oddness and uniqueness. Their separation from the last one is
+$r(s)e_1$, $r(0)=2$, $r'(0)=0$, $r''=\omega k/r^2$ while $r>1$.
+Thus $3/2\le r\le5/2$ up to $s=1/\sqrt k$, by $|r''|\le k$.
+The last particle has speed at least $4(k-1)/(25\sqrt k)$ there.
+Continuous dependence and $|\bar V_k-\bar V_1|/s_N\le\delta+o(1)$
+therefore give the asserted deviation with conditional probability
+$1-o(1)$ for small enough $\delta$.
+
+Finally sum over the $k$-sets, subtracting pairwise intersections.
+Disjoint sets cost $O_k(N^{2k}u^{2k-2})$ in total. Two sets sharing
+$j$ labels, $1\le j<k$, cost $O_k(N^{2k-j}u^{2k-j-1})$, since all
+their marks must be close to one common mark. Both are
+$o(N^ku^{k-1})$ as $N^2u=o(1)$. This proves \eqref{eq:pathlower}.
+
+\section{The square-root threshold and the uncut problem}\label{end}
+
+\paragraph{Counting particles or counting errors.}
+Appendix E gives, on each sufficiently short fixed interval $I$,
+\[
+ \frac{\#\{i<j:\min_{t\in I}|X_i-X_j|\le\eps\}}{N^2\eps^2}
+ \ \longrightarrow\
+ \frac{\pi}{2}\int_I\!\int |v-v'|f_t(x,v)f_t(x,v')
+            \dif x\dif v\dif v'\dif t
+\]
+in probability, with a rate. Thus for $\beta>1/2$ only $o(N)$
+labels see the regularisation, even though the number of visiting
+pairs can diverge. At $\beta=11/20$ their scale is $N^{9/10}$.
+For order-one relative speed the straight-line impulse at impact
+parameter $b$ has order $1/(Nb)$. The corresponding geometric
+count has order $N^2b^2$. At $b=N^{-1}$ both are of order one.
+This last observation is a scaling argument outside our theorem.
+
+The next question suggested by these estimates is whether the effect
+of the labels visiting a core can be kept sublinear, including their
+effect on the other particles. This would fit the tolerance $o(N)$ in
+\eqref{transfer}. For instance, suppose that two volume preserving
+particle systems start from the same product marks, and $\ell_t$
+has bounded gradient. The difference of their two defects at time
+$t$ is exactly
+\[
+  \sum_i\big(\ell_t(Z_i(t))-\ell_t(Z'_i(t))\big).
+\]
+On a set of $m$ labels this sum is bounded in absolute value by
+$C\sqrt{mN}$ if the empirical second moments are bounded. On the
+remaining labels an $o(1)$ mean distance suffices. Large individual
+deflections are therefore compatible with strong marginal chaos.
+The count concerns the regularised dynamics. By itself it provides
+neither this stability estimate nor a bound on visits in the other system.
+
+\paragraph{An exact reduction for repulsion.}
+Take positive data as in Theorem~\ref{main} with finite second
+moment and bounded first two logarithmic derivatives. Let $F^r_N$,
+$\mathcal L_r$ and $S^r_{t,s}$ denote the law, generator on observables
+and particle flow at core radius $r$. Use the linear core, $g=f$, and set
+\[
+ h_r(t)=N^{-1}\Ent(F_N^r(t)\mid f_t^{\otimes N}),\qquad
+ A_t(Z)=N^{-1}\sum_i\ell_t(z_i),\qquad
+ U^\delta(s,Z)=A_t(S^\delta_{t,s}Z).
+\]
+For $0<\delta<\eps$,
+\begin{equation}\label{duhamel}
+ h_\delta(t)-h_\eps(t)=
+ \int_0^t\!\int F_N^\eps(s,Z)
+ \sum_i(F_i^\delta-F_i^\eps)(Z)\cdot\grad_{v_i}U^\delta(s,Z)
+ \dif Z\dif s .
+\end{equation}
+Indeed the microscopic entropies cancel by volume preservation.
+Differentiate $\int F_N^\eps U^\delta$ using
+$(\partial_s+\mathcal L_\delta)U^\delta=0$ and integrate in $s$.
+The Lipschitz flows justify this computation by the chain rule
+almost everywhere and truncation at infinity.
+Only close pairs contribute, through the difference of the two
+velocity derivatives of a \emph{single} backward observable.
+For fixed $N$ the repulsive uncut flow is global off the collision
+diagonals by energy conservation. For each such initial configuration
+it agrees with the $\delta$ flow for all sufficiently small $\delta$.
+Thus an $o(1)$ upper bound on the right of \eqref{duhamel} uniform
+in $\delta$ would give entropic chaos by lower semicontinuity and
+the estimate on $h_\eps$. The sensitivity of the backward observable
+to close scattering is the missing estimate.
+
+\paragraph{Relation with the fluctuation problem.}
+Duerinckx and Jabin \cite[Theorems~1.1 and 1.4]{DJ} treat both
+the nonlinear mean-field limit and the fluctuations. They point
+out after Theorem~1.1 that deterministic velocity averaging in their
+$L^2$ setting can gain at most half a spatial derivative. In three
+dimensions the local Coulomb force just fails to be in
+$H^{-1/2}$, since at high frequency $|\widehat K(\xi)|\asymp|\xi|^{-1}$
+and the squared norm diverges as $\int^\infty \dd r/r$.
+The straight-line calculation has the same logarithm. For $b\perp u$
+the integral of $|K(b+su)|$ over $s\in\R$ equals
+$\pi/(|b||u|)$, whose square integrated in the impact plane
+diverges as $\int_0 \dd r/r$. Logarithmic losses in the final bound
+on $\Lambda$ would be harmless for chaos. This does not resolve
+the uniform estimates on the microscopic dynamics. The cancellation
+in \eqref{fluct} singles out the first variation of entropy.
+It gives no general identification of the fluctuation field.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{BP} N.~Boers and P.~Pickl,
+\emph{On mean field limits for dynamical systems},
+\href{https://arxiv.org/abs/1307.2999}{J. Stat. Phys. \textbf{164} (2016), 1--16}.
+\bibitem{BDJ} D.~Bresch, M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions},
+\href{https://arxiv.org/abs/2402.04695v3}{arXiv:2402.04695v3}.
+\bibitem{CCLRV} E.~A.~Carlen, M.~C.~Carvalho, J.~Le Roux, M.~Loss and C.~Villani,
+\emph{Entropy and chaos in the Kac model},
+\href{https://doi.org/10.3934/krm.2010.3.85}{Kinet. Relat. Models \textbf{3} (2010), 85--122}.
+\bibitem{DGR} M.~G.~Delgadino, R.~Gvalani and M.~Rosenzweig,
+\emph{Sharp mean-field estimates for diffusive log/Riesz gases in the Hilbert--Schmidt regime},
+\href{https://arxiv.org/abs/2609.02743}{arXiv:2609.02743}.
+\bibitem{DJeq} M.~Duerinckx and P.-E.~Jabin,
+\emph{Singular mean-field limits for fluctuations around equilibrium},
+\href{https://arxiv.org/abs/2605.28979}{arXiv:2605.28979}.
+\bibitem{DJ} M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions.
+The 2D Vlasov--Poisson equation and fluctuations},
+\href{https://arxiv.org/abs/2608.04104v3}{arXiv:2608.04104v3}.
+\bibitem{FHP} M.~Feistl-Held and P.~Pickl,
+\emph{On the mean-field limit for the Vlasov--Poisson system},
+\href{https://doi.org/10.1007/s10955-026-03687-y}{J. Stat. Phys. \textbf{193} (2026), article 129}.
+\bibitem{FHP2} M.~Feistl-Held and P.~Pickl,
+\emph{On the mean-field limit for the Vlasov--Poisson system in two dimensions},
+\href{https://arxiv.org/abs/2509.17821v2}{arXiv:2509.17821v2}.
+\bibitem{FW} X.~Feng and Z.~Wang,
+\emph{Modulated Gibbs measure and mean-field limit for 3D Vlasov--Poisson--Fokker--Planck equations},
+\href{https://arxiv.org/abs/2609.08640}{arXiv:2609.08640}.
+\bibitem{FG} N.~Fournier and A.~Guillin,
+\emph{On the rate of convergence in Wasserstein distance of the empirical measure},
+\href{https://doi.org/10.1007/s00440-014-0583-7}{Probab. Theory Related Fields \textbf{162} (2015), 707--738}.
+\bibitem{GLZ} E.~Gin\'e, R.~Lata{\l}a and J.~Zinn,
+\emph{Exponential and moment inequalities for $U$-statistics},
+\href{https://arxiv.org/abs/math/0003228}{in \emph{High Dimensional Probability II}, Progr. Probab. \textbf{47} (2000), 13--38}.
+\bibitem{Grass} P.~Gra\ss{},
+\emph{Microscopic derivation of Vlasov equations with singular potentials},
+\href{https://doi.org/10.5282/edoc.23584}{PhD thesis, LMU M\"unchen (2019)},
+\href{https://arxiv.org/abs/2105.06509}{arXiv:2105.06509}.
+\bibitem{HJ} M.~Hauray and P.-E.~Jabin,
+\emph{$N$-particles approximation of the Vlasov equations with singular potential},
+\href{https://doi.org/10.1007/s00205-006-0021-9}{Arch. Ration. Mech. Anal. \textbf{183} (2007), 489--524}.
+\bibitem{HJ2} M.~Hauray and P.-E.~Jabin,
+\emph{Particle approximation of Vlasov equations with singular forces. Propagation of chaos},
+\href{https://www.numdam.org/articles/10.24033/asens.2261/}{Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{48} (2015), 891--940}.
+\bibitem{HM} M.~Hauray and S.~Mischler, \emph{On Kac's chaos and related problems},
+\href{https://doi.org/10.1016/j.jfa.2014.02.030}{J. Funct. Anal. \textbf{266} (2014), 6055--6157}.
+\bibitem{Horst} E.~Horst,
+\emph{On the asymptotic growth of the solutions of the Vlasov--Poisson system},
+\href{https://doi.org/10.1002/mma.1670160202}{Math. Methods Appl. Sci. \textbf{16} (1993), 75--85}.
+\bibitem{JW} P.-E.~Jabin and Z.~Wang,
+\emph{Mean field limit and propagation of chaos for Vlasov systems with bounded forces},
+\href{https://arxiv.org/abs/1511.03769}{J. Funct. Anal. \textbf{271} (2016), 3588--3627}.
+\bibitem{JW2} P.-E.~Jabin and Z.~Wang,
+\emph{Quantitative estimates of propagation of chaos for stochastic systems
+with $W^{-1,\infty}$ kernels}, \href{https://arxiv.org/abs/1706.09564}{Invent. Math. \textbf{214} (2018), 523--591}.
+\bibitem{JZ} J.~Jackson and A.~Zitridis, \emph{Concentration bounds for stochastic systems with singular kernels},
+\href{https://arxiv.org/abs/2406.02848}{arXiv:2406.02848}.
+\bibitem{JiangWu} N.~Jiang and J.~Wu,
+\emph{Quantitative propagation of chaos on arbitrary finite time intervals for the
+three-dimensional repulsive Vlasov--Poisson--Fokker--Planck equation},
+\href{https://arxiv.org/abs/2610.40422}{arXiv:2610.40422}.
+\bibitem{LP} D.~Lazarovici and P.~Pickl,
+\emph{A mean field limit for the Vlasov--Poisson system},
+\href{https://doi.org/10.1007/s00205-017-1125-0}{Arch. Ration. Mech. Anal. \textbf{225} (2017), 1201--1231}.
+\bibitem{Serfaty} S.~Serfaty, with an appendix by M.~Duerinckx and S.~Serfaty,
+\emph{Mean field limit for Coulomb-type flows},
+\href{https://arxiv.org/abs/1803.08345v5}{Duke Math. J. \textbf{169} (2020), 2887--2935}.
+\bibitem{Notes} Many-particle project, unpublished working notes,
+\emph{Below the square-root cutoff for three-dimensional repulsive Coulomb dynamics}
+(9 December 2026) and \emph{Below the square-root cutoff for 3D repulsive
+Coulomb dynamics with non-equilibrium data} (11 December 2026).
+\end{thebibliography}
+
+\end{document}
