@@ -10,9 +10,7 @@ abstract: >-
 type: software
 license: Apache-2.0
 authors:
-  - family-names: Mouhot
-    given-names: Clément
-    affiliation: "DPMMS, University of Cambridge"
+  - name: "Open math common"
 repository-code: "https://github.com/cm612/derivationvlasovpoisson"
 url: "https://github.com/cm612/derivationvlasovpoisson"
 date-released: 2026-12-14
