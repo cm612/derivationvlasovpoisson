@@ -336,6 +336,45 @@ theorem spatial_kernel_bound :
   rw [Real.rpow_one]
   linarith
 
+/-- `∫_{-X}^{X} e^{-|s|/τ} ds ≤ 2τ`. -/
+theorem exp_abs_integral_le {τ X : ℝ} (hτ : 0 < τ) (hX : 0 ≤ X) :
+    ∫ s in Ioc (-X) X, Real.exp (-|s| / τ) ≤ 2 * τ := by
+  have hc : Continuous fun s : ℝ => Real.exp (-|s| / τ) := by fun_prop
+  have hI : ∫ s in Ioc (-X) X, Real.exp (-|s| / τ) = ∫ s in (-X)..X, Real.exp (-|s| / τ) :=
+    (intervalIntegral.integral_of_le (by linarith)).symm
+  have hpos : ∫ s in (0:ℝ)..X, Real.exp (-|s| / τ) ≤ τ := by
+    rw [intervalIntegral.integral_of_le hX]
+    have e1 : ∫ s in Ioc 0 X, Real.exp (-|s| / τ) = ∫ s in Ioc 0 X, Real.exp (-(1/τ) * s) := by
+      refine setIntegral_congr_fun measurableSet_Ioc fun s hs => ?_
+      simp only [abs_of_pos hs.1]; congr 1; ring
+    rw [e1]
+    have ha : -(1/τ) < 0 := by have : 0 < 1/τ := by positivity
+                               linarith
+    have h2 : ∫ s in Ioc 0 X, Real.exp (-(1/τ) * s) ≤ ∫ s in Ioi (0:ℝ), Real.exp (-(1/τ) * s) :=
+      setIntegral_mono_set (integrableOn_exp_mul_Ioi ha 0)
+        (Filter.Eventually.of_forall fun s => (Real.exp_pos _).le)
+        (Filter.Eventually.of_forall Ioc_subset_Ioi_self)
+    refine h2.trans (le_of_eq ?_)
+    rw [integral_exp_mul_Ioi ha]
+    simp
+  have hneg : ∫ s in (-X)..(0:ℝ), Real.exp (-|s| / τ) = ∫ s in (0:ℝ)..X, Real.exp (-|s| / τ) := by
+    have := intervalIntegral.integral_comp_neg (a := 0) (b := X) (fun s : ℝ => Real.exp (-|s| / τ))
+    simp only [abs_neg] at this
+    rw [this]; simp
+  rw [hI, ← intervalIntegral.integral_add_adjacent_intervals (b := 0)
+    (hc.intervalIntegrable _ _) (hc.intervalIntegrable _ _), hneg]
+  linarith
+
+/-- Local-in-time Liouville transport (NEW black box, sorry'd): `map_characteristic_eq` needs a
+Lipschitz bound of `E_τ` for all `τ ∈ ℝ`, which `VPBounds` on `[-1, T+1]` does not give; the same
+statement with the Lipschitz hypothesis on `[a, b] ∋ s, t` is what is needed (and true). -/
+theorem map_characteristic_eq_local {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {f : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolution ω f) {K : NNReal} {a b : ℝ}
+    (hLip : ∀ t ∈ Icc a b, LipschitzWith K (selfField ω f t)) {φ : ℝ → ℝ → Phase → Phase}
+    (h : IsVlasovCharacteristic ω f φ) {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
+    (vlasovMeasure f t).map (φ s t) = vlasovMeasure f s := by
+  sorry
+
 /-- Tonelli + transport step for `I`: if the spatial kernel integrals are `≤ Bd` at all times
 `σ ∈ [-1, T+1]`, then `I(z, ·)` is `μ_t`-integrable with `∫ I dμ_t ≤ 2 τ r₀² Bd`
 (`τ log²N ≤ 1`).  Hint: `Iint` is the integral over `s ∈ [-X, X]` of a nonnegative function
@@ -353,7 +392,116 @@ theorem Iint_row_of_spatial :
       ∫ w, 1 / (r0Scale N ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ) ∂(vlasovMeasure c.f σ) ≤ Bd) →
     ∀ z : Phase, Integrable (fun z' => c.Iint N t z z') (vlasovMeasure c.f t) ∧
       ∫ z', c.Iint N t z z' ∂(vlasovMeasure c.f t) ≤ 2 * tauScale N * r0Scale N ^ 2 * Bd := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ N hN hXN Bd c hc t ht hB z
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨-, hcω, adm⟩ := hc
+  subst hcω
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  set τ := tauScale N with hτ
+  have hτ0 : 0 < τ := Real.rpow_pos_of_pos hNpos _
+  set r := r0Scale N with hr
+  have hr0 : 0 < r := Real.rpow_pos_of_pos hNpos _
+  set X := τ * Real.log N ^ 2 with hX
+  have hX0 : 0 ≤ X := by positivity
+  have hmem : ∀ s ∈ Ioc (-X) X, t + s ∈ Icc (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  have hb : ∀ σ ∈ Icc (-1 : ℝ) (T + 1), VPBounds c.ω c.f σ c' C := adm.bounds
+  have hP := vlasovMeasure_isProbability (adm.bounds t ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+  set μ := vlasovMeasure c.f t with hμ
+  set ν : Measure ℝ := volume.restrict (Ioc (-X) X) with hν
+  have hBd0 : 0 ≤ Bd := by
+    refine le_trans ?_ (hB 0 ⟨by linarith, by linarith⟩ 0)
+    exact integral_nonneg fun w => by positivity
+  have hcont : Continuous (fun q : ℝ × ℝ × Phase => c.φ q.1 q.2.1 q.2.2) :=
+    IsVlasovCharacteristic.continuous hω' adm.sol adm.char
+  let F : Phase → ℝ → ℝ := fun z' s => Real.exp (-|s| / τ) * r ^ 2 /
+    (r ^ 2 + ‖c.relPos t s z z'‖ ^ 2) ^ (3 / 2 : ℝ)
+  have hIF : ∀ z', c.Iint N t z z' = ∫ s in Ioc (-X) X, F z' s := by
+    intro z'
+    unfold AvgCtx.Iint
+    rw [intervalIntegral.integral_of_le (by linarith)]
+  have hφ1 : Continuous (fun p : Phase × ℝ => c.φ (t + p.2) t p.1) :=
+    hcont.comp (by fun_prop : Continuous fun p : Phase × ℝ => ((t + p.2, t, p.1) : ℝ × ℝ × Phase))
+  have hφ2 : Continuous (fun p : Phase × ℝ => c.φ (t + p.2) t z) :=
+    hcont.comp (by fun_prop : Continuous fun p : Phase × ℝ => ((t + p.2, t, z) : ℝ × ℝ × Phase))
+  have hden : ∀ z' s, 0 < (r ^ 2 + ‖c.relPos t s z z'‖ ^ 2) ^ (3 / 2 : ℝ) := fun z' s =>
+    Real.rpow_pos_of_pos (by positivity) _
+  have hFcont : Continuous (Function.uncurry F) := by
+    have hrel : Continuous (fun p : Phase × ℝ => c.relPos t p.2 z p.1) := by
+      unfold AvgCtx.relPos AvgCtx.pathAt
+      exact (continuous_fst.comp hφ2).sub (continuous_fst.comp hφ1)
+    refine Continuous.div ?_ ?_ (fun p => (hden p.1 p.2).ne')
+    · fun_prop
+    · exact Continuous.rpow_const (by fun_prop) (fun p => Or.inl (by positivity))
+  have hFb : ∀ z' s, ‖F z' s‖ ≤ 1 / r := by
+    intro z' s
+    have h0 : 0 ≤ F z' s := by
+      have := hden z' s
+      positivity
+    rw [Real.norm_eq_abs, abs_of_nonneg h0]
+    have h3 : r ^ 3 ≤ (r ^ 2 + ‖c.relPos t s z z'‖ ^ 2) ^ (3 / 2 : ℝ) := by
+      have h1 : r ^ 3 = (r ^ 2) ^ (3 / 2 : ℝ) := by
+        rw [← Real.rpow_natCast r 2, ← Real.rpow_mul hr0.le, ← Real.rpow_natCast r 3]; norm_num
+      rw [h1]
+      exact Real.rpow_le_rpow (by positivity) (by nlinarith [sq_nonneg ‖c.relPos t s z z'‖])
+        (by norm_num)
+    have hexp : Real.exp (-|s| / τ) ≤ 1 := by
+      apply Real.exp_le_one_iff.2
+      have := abs_nonneg s
+      have : 0 ≤ |s| / τ := by positivity
+      rw [neg_div]; linarith
+    simp only [F]
+    rw [div_le_div_iff₀ (hden z' s) hr0]
+    calc Real.exp (-|s| / τ) * r ^ 2 * r ≤ 1 * r ^ 2 * r := by gcongr
+      _ = r ^ 3 := by ring
+      _ ≤ _ := by rw [one_mul]; exact h3
+  have hint : Integrable (Function.uncurry F) (μ.prod ν) := by
+    have : IsFiniteMeasure ν := ⟨by rw [hν, Measure.restrict_apply_univ]; simp⟩
+    exact Integrable.of_bound hFcont.aestronglyMeasurable (1 / r)
+      (Filter.Eventually.of_forall fun p => hFb p.1 p.2)
+  have hLip : ∀ σ ∈ Icc (-1:ℝ) (T+1),
+      LipschitzWith (Real.toNNReal C) (selfField c.ω c.f σ) := by
+    intro σ hσ
+    have hb := adm.bounds σ hσ
+    refine lipschitzWith_of_nnNorm_fderiv_le (hb.fieldContDiff.differentiable (by norm_num))
+      fun x => ?_
+    rw [← NNReal.coe_le_coe]
+    simpa using Or.inl (hb.fderiv_field_le x)
+  have hslice : ∀ s ∈ Ioc (-X) X, ∫ z', F z' s ∂μ ≤ Real.exp (-|s| / τ) * r ^ 2 * Bd := by
+    intro s hs
+    have hσ := hmem s hs
+    set x := (c.φ (t + s) t z).1 with hx
+    have hm : Continuous (c.φ (t + s) t) :=
+      hcont.comp (by fun_prop : Continuous fun z' : Phase => ((t + s, t, z') : ℝ × ℝ × Phase))
+    have hF : ∀ z', F z' s = (Real.exp (-|s| / τ) * r ^ 2) *
+        (fun w : Phase => 1 / (r ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ)) (c.φ (t + s) t z') := by
+      intro z'
+      simp only [F, AvgCtx.relPos, AvgCtx.pathAt]
+      rw [mul_one_div]
+    simp_rw [hF]
+    rw [integral_const_mul]
+    have hmap := map_characteristic_eq_local hω' adm.sol hLip adm.char hσ
+      (show t ∈ Icc (-1 : ℝ) (T + 1) from ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+    have hG : Continuous (fun w : Phase => 1 / (r ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ)) := by
+      refine continuous_const.div (Continuous.rpow_const (by fun_prop) (fun w => Or.inl (by positivity))) (fun w => (Real.rpow_pos_of_pos (by positivity) _).ne')
+    rw [← integral_map hm.aemeasurable hG.aestronglyMeasurable, hmap]
+    exact mul_le_mul_of_nonneg_left (hB (t + s) hσ x) (by positivity)
+  have hexpc : Continuous fun s : ℝ => Real.exp (-|s| / τ) * r ^ 2 * Bd := by fun_prop
+  constructor
+  · exact (hint.integral_prod_left).congr (Filter.Eventually.of_forall fun z' => (hIF z').symm)
+  · have h1 : ∫ z', c.Iint N t z z' ∂μ = ∫ z', ∫ s, F z' s ∂ν ∂μ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun z' => ?_)
+      exact hIF z'
+    rw [h1, integral_integral_swap hint]
+    calc ∫ s, ∫ z', F z' s ∂μ ∂ν
+        ≤ ∫ s, Real.exp (-|s| / τ) * r ^ 2 * Bd ∂ν :=
+          integral_mono_ae hint.integral_prod_right
+            (hexpc.integrableOn_Ioc) (ae_restrict_of_forall_mem measurableSet_Ioc hslice)
+      _ = (∫ s in Ioc (-X) X, Real.exp (-|s| / τ)) * (r ^ 2 * Bd) := by
+          rw [hν, ← integral_mul_const]; simp_rw [mul_assoc]
+      _ ≤ (2 * τ) * (r ^ 2 * Bd) :=
+          mul_le_mul_of_nonneg_right (exp_abs_integral_le hτ0 hX0) (by positivity)
+      _ = 2 * τ * r ^ 2 * Bd := by ring
 
 /-- Row bound of `I`, `N ∫ I(z, z') dμ_t(z') ≲ (log N)^κ`, together with integrability
 (from `spatial_kernel_bound`, `Iint_row_of_spatial` and `N τ r₀² = 1`). -/
