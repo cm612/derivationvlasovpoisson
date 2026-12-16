@@ -43,6 +43,55 @@ def OmitStatement : Prop :=
 
 /-- Lemma 4 holds (A.S3.8): from A.S3.9-A.S3.13. -/
 theorem omit_labels_holds : OmitStatement := by
-  sorry
+  intro C₁
+  obtain ⟨C', N₂, hC'⟩ := omit_good_card_le
+  obtain ⟨N₃, hN₃⟩ := omit_good_rows_le
+  refine ⟨|C'|, fun A hA => ?_⟩
+  obtain ⟨N₁, hN₁⟩ := omit_failure_prob_le_param (max C₁ 1) A hA
+  refine ⟨max (max N₁ N₂) (max N₃ 3), fun N hN μ hμ H hHm hsymm hH hI => ?_⟩
+  have hN1 : N₁ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have hN2 : N₂ ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have hN3 : N₃ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hN
+  have hN4 : 3 ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hN
+  have hlog1 : 1 ≤ Real.log N := by
+    rw [Real.le_log_iff_exp_le (by positivity)]
+    have : Real.exp 1 < 3 := by
+      have := Real.exp_one_lt_d9; linarith
+    have h3 : (3 : ℝ) ≤ N := by exact_mod_cast hN4
+    linarith
+  have hM1 : 1 ≤ max C₁ 1 := le_max_right _ _
+  set Λ := max C₁ 1 * Real.log N ^ (max C₁ 1) with hΛ
+  have hΛ1 : 1 ≤ Λ := by
+    have : 1 ≤ Real.log N ^ (max C₁ 1) := Real.one_le_rpow hlog1 (by linarith)
+    rw [hΛ]; nlinarith
+  have hI' : ∀ z, (N : ℝ) * ∫ z', H z z' ∂μ ≤ Λ := by
+    intro z
+    refine (hI z).trans ?_
+    rcases le_or_gt 1 C₁ with h | h
+    · rw [hΛ, max_eq_left h]
+    · rcases le_or_gt C₁ 0 with h0 | h0
+      · have : 0 ≤ Real.log N ^ C₁ := Real.rpow_nonneg (by linarith) _
+        nlinarith
+      · have h2 : Real.log N ^ C₁ ≤ Real.log N ^ (max C₁ 1) :=
+          Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_left _ _)
+        have h3 : 0 ≤ Real.log N ^ C₁ := Real.rpow_nonneg (by linarith) _
+        have h4 : 0 ≤ Real.log N ^ (max C₁ 1) := Real.rpow_nonneg (by linarith) _
+        rw [hΛ]
+        nlinarith [le_max_left C₁ 1]
+  have hfail := hN₁ N hN1 μ hμ H hHm hH Λ hΛ1 le_rfl hI'
+  refine le_trans (MeasureTheory.measure_mono ?_) hfail
+  intro Z hZ
+  by_contra hlt
+  simp only [Set.mem_ofPred_eq, not_le] at hlt
+  apply hZ
+  obtain ⟨hr1, hr2⟩ := hN₃ N hN3 H hH Z
+  refine ⟨?_, hr1, hr2⟩
+  have hcard := hC' N hN2 H hsymm hH Z
+  have hp : 0 ≤ pScale N := by unfold pScale; positivity
+  have h0 : (0:ℝ) ≤ ((omitGreedy H (D0Scale N) Z).card : ℝ) := by positivity
+  calc _ ≤ C' * ((omitGreedy H (D0Scale N) Z).card : ℝ) := hcard
+    _ ≤ |C'| * ((omitGreedy H (D0Scale N) Z).card : ℝ) :=
+        mul_le_mul_of_nonneg_right (le_abs_self _) h0
+    _ ≤ |C'| * pScale N := mul_le_mul_of_nonneg_left hlt.le (abs_nonneg _)
 
 end CoulombCutoff

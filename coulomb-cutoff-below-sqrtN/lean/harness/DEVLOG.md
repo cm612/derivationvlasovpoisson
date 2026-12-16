@@ -25,3 +25,5 @@ Phase 2 review (2026-12-16):
 - Remark 7 | one time t for the finitely many pairings | a time t_k per pairing | stronger | FluctuationStatement
 - Remark 6(b) | P(A_{r_N}) → 0 for the tagged particle | sup over all labels → 0 | stronger (equal by exchangeability) | EncounterStatement
 - eq:tv | ‖·‖_TV (undefined in the paper) | Mathlib tvDist = |μ−ν|(univ) | none (L¹ reading) | tvDist
+- eq:glz (3.1) | cites Giné–Latała–Zinn 2000 Thm 3.3 | proved in the library by a different route (Rosenthal in sum form with C = 3 by a leave-one-out argument, Gram kernel, interpolation, absorption; no Talagrand inequality) | different route | glz_decoupled_moment, Infra/Probability/{MomentInequalities,GLZSteps,GLZGram}.lean
+- lem:omit step (4) | levels u ≤ 1 | levels up to u = 2 (H ≤ 2, D8): group sizes k ≥ √D₀/2, constant c = 1/1200 | different form | omit_failure_prob_le

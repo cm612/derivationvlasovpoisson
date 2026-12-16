@@ -1,8 +1,15 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) skeleton not started.
-Counts: 182 open sorry declarations, 68 proved, 121 files
+Counts: 211 open sorry declarations, 81 proved, 123 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
+
+Resume notes (2026-12-16, end of session 1):
+- Proved paper nodes (Stage A): rev4 Lemma 4 complete (A.S3.8–A.S3.13), eq:disjoint (A.S3.1), Pinsker (A.I6.8), Liouville pieces (A.I2.1 shears, A.I2.2 Trotter, A.I2.3 limit), §2 mesh and increment lemmas (A.S2.12–13). Ladder history in harness/ATTEMPTS.md.
+- A.I6.4 (eq:glz) is at L2, decomposed by lean-expert into pieces without Talagrand (harness/notes/A.I6.4.md): next, L1 on each piece; glz_Z_sq_step may need a further split.
+- Queue by risk: GLZ pieces; Liouville assembly A.I2.4–A.I2.6 (needs flows A.I1.1–A.I1.4); §2 deduction (bootstrap_step, sup_P_small_on_mesh, stopped_failure_prob_le, log_bound_of_fixed_time); §3 eq:force (needs bernstein_signed); §4 averaging (H); I3 potential estimates; I4 VP bounds incl. vp_field_apriori_bound (H); I5 existence last.
+- Stage B (rev3) skeleton not started (after Stage A H nodes, PLAN §1).
+- Session constraints met: cache.mathlib.org must stay allowed; provers use private scratch dirs /tmp/w_<node>; this session could not load .claude/agents (roles run as general-purpose agents with explicit models; a fresh session loads them natively).
 
 Project folder: coulomb-cutoff-below-sqrtN/lean/ of cm612/derivationvlasovpoisson, branch lean-formalisation-dev.
 Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (long, "rev3").
@@ -60,13 +67,48 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.I6.10 |  | law_exchangeable | CoulombCutoff/Infra/Probability/Entropy.lean:55 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.10 |  | klDiv_law_eq_integral_logRatio | CoulombCutoff/Infra/Probability/Entropy.lean:65 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.12 |  | measure_exceptional_times_le | CoulombCutoff/Infra/Probability/FubiniMarkov.lean:21 | L | SKELETON | L0 | 0 |  |  |
-|  |  | glz_phi_moment | CoulombCutoff/Infra/Probability/GLZ.lean:349 |  | SKELETON | L0 | 0 |  |  |
-|  |  | glz_max_term | CoulombCutoff/Infra/Probability/GLZ.lean:365 |  | SKELETON | L0 | 0 |  |  |
-|  |  | glz_decoupled_moment_small_q | CoulombCutoff/Infra/Probability/GLZ.lean:380 |  | SKELETON | L0 | 0 |  |  |
+|  |  | measurable_kerGram | CoulombCutoff/Infra/Probability/GLZGram.lean:46 |  | SKELETON | L0 | 0 |  |  |
+|  |  | abs_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:56 |  | SKELETON | L0 | 0 |  |  |
+|  |  | integral_kerGram_eq_zero | CoulombCutoff/Infra/Probability/GLZGram.lean:62 |  | SKELETON | L0 | 0 |  |  |
+|  |  | eLpNorm_sum_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:70 |  | SKELETON | L0 | 0 |  |  |
+|  |  | colMoment_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:78 |  | SKELETON | L0 | 0 |  |  |
+|  |  | colMoment_mono | CoulombCutoff/Infra/Probability/GLZGram.lean:86 |  | SKELETON | L0 | 0 |  |  |
+|  |  | iSup_colMoment_lt_top | CoulombCutoff/Infra/Probability/GLZGram.lean:92 |  | SKELETON | L0 | 0 |  |  |
+|  |  | HNorm2_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:98 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rowNorm_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:104 |  | SKELETON | L0 | 0 |  |  |
+|  |  | supNorm_kerGram_le | CoulombCutoff/Infra/Probability/GLZGram.lean:110 |  | SKELETON | L0 | 0 |  |  |
+|  |  | colMoment_sq_le | CoulombCutoff/Infra/Probability/GLZGram.lean:118 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_diag_moment | CoulombCutoff/Infra/Probability/GLZGram.lean:132 |  | SKELETON | L0 | 0 |  |  |
+|  |  | offdiag_eq_partition | CoulombCutoff/Infra/Probability/GLZGram.lean:145 |  | SKELETON | L0 | 0 |  |  |
+|  |  | eLpNorm_offdiag_le_partition | CoulombCutoff/Infra/Probability/GLZGram.lean:153 |  | SKELETON | L0 | 0 |  |  |
+|  |  | eLpNorm_disjoint_decouple | CoulombCutoff/Infra/Probability/GLZGram.lean:164 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_Z_step_arith | CoulombCutoff/Infra/Probability/GLZGram.lean:175 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_Z_sq_step | CoulombCutoff/Infra/Probability/GLZGram.lean:202 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_absorb_arith | CoulombCutoff/Infra/Probability/GLZGram.lean:219 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_Z_small_arith | CoulombCutoff/Infra/Probability/GLZGram.lean:243 |  | SKELETON | L0 | 0 |  |  |
+| A.I6.4 |  | glz_cond_rosenthal | CoulombCutoff/Infra/Probability/GLZSteps.lean:132 | H | SKELETON | L0 | 0 |  |  |
+|  |  | glz_row_rosenthal | CoulombCutoff/Infra/Probability/GLZSteps.lean:152 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_interp_row | CoulombCutoff/Infra/Probability/GLZSteps.lean:167 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_interp_sup | CoulombCutoff/Infra/Probability/GLZSteps.lean:175 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_young_row | CoulombCutoff/Infra/Probability/GLZSteps.lean:183 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_young_sup | CoulombCutoff/Infra/Probability/GLZSteps.lean:192 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_assembly_arith | CoulombCutoff/Infra/Probability/GLZSteps.lean:201 |  | SKELETON | L0 | 0 |  |  |
+|  |  | glz_normalize | CoulombCutoff/Infra/Probability/GLZSteps.lean:217 |  | SKELETON | L0 | 0 |  |  |
 | A.I6.7 |  | khintchine_rademacher | CoulombCutoff/Infra/Probability/Khintchine.lean:21 | H | SKELETON | L0 | 0 |  |  |
 | A.I6.11 |  | exp_le_one_add_add_two_mul_sq | CoulombCutoff/Infra/Probability/Laplace.lean:17 |  | SKELETON | L0 | 0 |  |  |
-|  |  | rosenthal_pinelis_moment | CoulombCutoff/Infra/Probability/MomentInequalities.lean:33 |  | SKELETON | L0 | 0 |  |  |
-|  |  | talagrand_moment | CoulombCutoff/Infra/Probability/MomentInequalities.lean:48 |  | SKELETON | L0 | 0 |  |  |
+|  |  | abs_rpow_eq_mul_signedPow | CoulombCutoff/Infra/Probability/MomentInequalities.lean:40 |  | SKELETON | L0 | 0 |  |  |
+|  |  | abs_signedPow_sub_le | CoulombCutoff/Infra/Probability/MomentInequalities.lean:46 |  | SKELETON | L0 | 0 |  |  |
+|  |  | add_rpow_le_exp_split | CoulombCutoff/Infra/Probability/MomentInequalities.lean:51 |  | SKELETON | L0 | 0 |  |  |
+|  |  | mul_signedPow_sub_le | CoulombCutoff/Infra/Probability/MomentInequalities.lean:57 |  | SKELETON | L0 | 0 |  |  |
+|  |  | integral_mul_signedPow_erase | CoulombCutoff/Infra/Probability/MomentInequalities.lean:68 |  | SKELETON | L0 | 0 |  |  |
+|  |  | integral_abs_rpow_eq_sum_increments | CoulombCutoff/Infra/Probability/MomentInequalities.lean:74 |  | SKELETON | L0 | 0 |  |  |
+|  |  | integral_abs_rpow_erase_le | CoulombCutoff/Infra/Probability/MomentInequalities.lean:81 |  | SKELETON | L0 | 0 |  |  |
+|  |  | integral_sq_mul_rpow_erase_le | CoulombCutoff/Infra/Probability/MomentInequalities.lean:88 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rosenthal_recursion | CoulombCutoff/Infra/Probability/MomentInequalities.lean:98 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rpow_inv_le_of_le_mul_add | CoulombCutoff/Infra/Probability/MomentInequalities.lean:109 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rosenthal_numeric | CoulombCutoff/Infra/Probability/MomentInequalities.lean:116 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rosenthal_ennreal_of_real | CoulombCutoff/Infra/Probability/MomentInequalities.lean:144 |  | SKELETON | L0 | 0 |  |  |
+|  |  | nonneg_sum_moment | CoulombCutoff/Infra/Probability/MomentInequalities.lean:176 |  | SKELETON | L0 | 0 |  |  |
 | A.I6.3 |  | measure_ge_le_eLpNorm_div | CoulombCutoff/Infra/Probability/MomentTail.lean:21 | L | SKELETON | L0 | 0 |  |  |
 | A.I6.9 |  | klDiv_marginal_blocks_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:27 |  | SKELETON | L0 | 0 |  |  |
 | A.I6.9 |  | klDiv_marginal_mul_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:36 |  | SKELETON | L0 | 0 |  |  |
@@ -106,8 +148,7 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.S1.4 |  | closeEncounterDichotomy | CoulombCutoff/Short/S1Intro/Dichotomy.lean:62 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.16 |  | log_bound_of_fixed_time | CoulombCutoff/Short/S2Log/Assembly.lean:30 | H | SKELETON | L0 | 0 |  |  |
 | A.S1.1 |  | main_of_fixedTime | CoulombCutoff/Short/S2Log/Assembly.lean:39 | H | SKELETON | L0 | 0 |  |  |
-| A.S2.13 |  | increment_bound_of_exceptional_times | CoulombCutoff/Short/S2Log/Bootstrap.lean:40 | H | SKELETON | L0 | 0 |  |  |
-| A.S2.13 |  | bootstrap_step | CoulombCutoff/Short/S2Log/Bootstrap.lean:54 | H | SKELETON | L0 | 0 |  |  |
+| A.S2.13 |  | bootstrap_step | CoulombCutoff/Short/S2Log/Bootstrap.lean:114 | H | SKELETON | L0 | 0 |  |  |
 | A.S2.1 |  | vp_bounds_holds | CoulombCutoff/Short/S2Log/Bounds.lean:62 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.6 |  | score_defect_sub_Rcal_le | CoulombCutoff/Short/S2Log/Centred.lean:26 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.4 |  | projSecond_hQ_score | CoulombCutoff/Short/S2Log/Centring.lean:24 | L | SKELETON | L0 | 0 |  |  |
@@ -120,8 +161,7 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.S2.17 |  | sqrt_pScale_div | CoulombCutoff/Short/S2Log/Exponents.lean:31 | L | SKELETON | L0 | 0 |  |  |
 | A.S2.17 |  | tendsto_rpow_mul_exp_neg_pScale | CoulombCutoff/Short/S2Log/Exponents.lean:36 | L | SKELETON | L0 | 0 |  |  |
 | A.S2.5 |  | selfField_sub_cutoff_le | CoulombCutoff/Short/S2Log/FieldError.lean:24 | L | SKELETON | L0 | 0 |  |  |
-| A.S2.12 |  | abs_le_of_mesh | CoulombCutoff/Short/S2Log/Mesh.lean:36 | H | SKELETON | L0 | 0 |  |  |
-| A.S2.12 |  | sup_P_small_on_mesh | CoulombCutoff/Short/S2Log/Mesh.lean:46 | H | SKELETON | L0 | 0 |  |  |
+| A.S2.12 |  | sup_P_small_on_mesh | CoulombCutoff/Short/S2Log/Mesh.lean:72 | H | SKELETON | L0 | 0 |  |  |
 | A.S2.2 |  | logRatio_deriv | CoulombCutoff/Short/S2Log/Score.lean:25 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.9 |  | stopped_failure_prob_le | CoulombCutoff/Short/S2Log/Stopping.lean:30 | H | SKELETON | L0 | 0 |  |  |
 | A.S2.15 |  | tv_marginal_le | CoulombCutoff/Short/S2Log/TVDeduction.lean:23 | M | SKELETON | L0 | 0 |  |  |
@@ -137,10 +177,6 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.S3.5 |  | force_inner_expectation_le | CoulombCutoff/Short/S3Product/ForceInner.lean:31 | M | SKELETON | L0 | 0 |  |  |
 | A.S3.4 |  | force_outer_part_le | CoulombCutoff/Short/S3Product/ForceOuter.lean:39 |  | SKELETON | L0 | 0 |  |  |
 | A.S3.3 |  | force_row_bound | CoulombCutoff/Short/S3Product/ForceRows.lean:29 |  | SKELETON | L0 | 0 |  |  |
-| A.S3.8 |  | omit_labels_holds | CoulombCutoff/Short/S3Product/Omit.lean:45 | H | SKELETON | L0 | 0 |  |  |
-| A.S3.13 |  | omit_rows_le | CoulombCutoff/Short/S3Product/OmitRows.lean:30 | M | SKELETON | L0 | 0 |  |  |
-| A.S3.13 |  | omit_good_card_le | CoulombCutoff/Short/S3Product/OmitRows.lean:39 | M | SKELETON | L0 | 0 |  |  |
-| A.S3.13 |  | omit_good_rows_le | CoulombCutoff/Short/S3Product/OmitRows.lean:46 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.10 |  | active_bound | CoulombCutoff/Short/S4Average/Active.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | averaging_core | CoulombCutoff/Short/S4Average/Assembly.lean:80 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | fixed_time_of_averaging | CoulombCutoff/Short/S4Average/Assembly.lean:101 | H | SKELETON | L0 | 0 |  |  |

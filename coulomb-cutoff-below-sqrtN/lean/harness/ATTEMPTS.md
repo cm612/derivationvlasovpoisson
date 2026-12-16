@@ -15,4 +15,8 @@
 | 2026-12-16 | A.I6.4 | glz_decoupled_moment | L1 | 2 | PARTIAL | proved from rosenthal_pinelis_moment, talagrand_moment (new file MomentInequalities.lean) and open glz_phi_moment, glz_max_term, glz_decoupled_moment_small_q (q < log N) → L2 |
 | 2026-12-16 | A.S3.11 | omit_base_le | L1 | 1 | PROVED | |
 | 2026-12-16 | A.S3.12 | omit_failure_prob_le, omit_failure_prob_le_param | L1 | 1 | PROVED | minimal subfamily of greedy groups; c = 1/1200 (levels up to 2: k_a ≥ √D₀/2) |
-| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L2 | expert 1 | running | DECOMPOSE |
+| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L2 | expert 1 | DECOMPOSED | no Talagrand: Rosenthal in sum form (bounded summands, leave-one-out, C = 3) + Gram kernel + interpolation/Young + absorption; pieces in MomentInequalities, GLZSteps, GLZGram; notes harness/notes/A.I6.4.md; next: L1 on each piece (glz_Z_sq_step may need a further split) |
+| 2026-12-16 | A.S2.12 | abs_le_of_mesh | L1 | 1 | PROVED | |
+| 2026-12-16 | A.S2.13 | increment_bound_of_exceptional_times | L1 | 1 | PROVED | |
+| 2026-12-16 | A.S3.13 | omit_rows_le, omit_good_card_le, omit_good_rows_le | L1 | 1 | PROVED | C = 18, C' = 2 |
+| 2026-12-16 | A.S3.8 | omit_labels_holds (Lemma 4) | L1 | 1 | PROVED | rev4 Lemma 4 now fully proved |

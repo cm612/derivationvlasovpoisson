@@ -39,7 +39,33 @@ theorem abs_le_of_mesh {g Qt : ℝ → ℝ} {a b h L δ' : ℝ} (hh : 0 < h) (hL
     (hQ : ∀ u ∈ Set.Icc a b, |Qt u| ≤ L)
     (hmesh : ∀ m : ℕ, a + m * h ≤ b → |g (a + m * h)| ≤ δ') :
     ∀ u ∈ Set.Icc a b, |g u| ≤ δ' + L * h := by
-  sorry
+  intro u hu
+  set n : ℕ := ⌊(u - a) / h⌋₊ with hn
+  have h0 : 0 ≤ (u - a) / h := div_nonneg (sub_nonneg.2 hu.1) hh.le
+  have h1 : (n : ℝ) ≤ (u - a) / h := Nat.floor_le h0
+  have h2 : (u - a) / h < n + 1 := Nat.lt_floor_add_one _
+  have hm1 : (n : ℝ) * h ≤ u - a := by rwa [le_div_iff₀ hh] at h1
+  have hm2 : u - a < (n + 1) * h := by rwa [div_lt_iff₀ hh] at h2
+  have hmu : a + n * h ≤ u := by linarith
+  have hmb : a + n * h ≤ b := hmu.trans hu.2
+  have hma : a ≤ a + n * h := by
+    have : (0 : ℝ) ≤ n * h := by positivity
+    linarith
+  obtain ⟨hI, hEq⟩ := hint (a + n * h) ⟨hma, hmb⟩ u ⟨hmu, hu.2⟩
+  have hbd : ‖∫ r in (a + n * h)..u, Qt r‖ ≤ L * |u - (a + n * h)| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro r hr
+    rw [Set.uIoc_of_le hmu] at hr
+    exact hQ r ⟨hma.trans hr.1.le, hr.2.trans hu.2⟩
+  have hlen : |u - (a + n * h)| ≤ h := by
+    rw [abs_of_nonneg (by linarith)]; nlinarith
+  have hm := hmesh n hmb
+  have : |g u| ≤ |g (a + n * h)| + |g u - g (a + n * h)| := by
+    have := abs_add_le (g (a + n * h)) (g u - g (a + n * h))
+    simpa using this
+  rw [hEq] at this
+  rw [Real.norm_eq_abs] at hbd
+  nlinarith [mul_le_mul_of_nonneg_left hlen hL]
 
 /-- rev4 Theorem 1, step 5 (A.S2.12): `sup_{[s,T]} |P| ≤ 2 δ p` up to the stop, except on an
 event of `initialLaw`-measure at most `(⌈(T-s)/h⌉ + 1) e^{(2β - A) p}`. -/
