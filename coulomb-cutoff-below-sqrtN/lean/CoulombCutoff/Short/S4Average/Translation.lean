@@ -1,6 +1,9 @@
 module
 
 public import CoulombCutoff.Short.S4Average.Defs
+public import CoulombCutoff.Short.S4Average.Gamma
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Translation of the integrals: `eq:translation`
@@ -52,6 +55,190 @@ theorem AvgCtx.primP_eq_Rtr (c : AvgCtx) (hsol : IsClassicalVPSolution c.ω c.f)
   rw [hcomp, hcomp, add_assoc t s u]
   rw [add_comm s u]
 
+/-- The doubly centred form of a pair function `H` against a measure `μ`. -/
+noncomputable def UQhat (μ : Measure Phase) (H : Phase → Phase → ℝ) (a b : Phase) : ℝ :=
+  H a b - ∫ w, H w b ∂μ - ∫ w, H a w ∂μ + ∫ w, ∫ w', H w w' ∂μ ∂μ
+
+/-- Pushforward of the doubly centred kernel. -/
+theorem UQ_map_eq (μ μ' : Measure Phase) [IsProbabilityMeasure μ] [IsProbabilityMeasure μ']
+    {Φ : Phase → Phase} (hΦ : Continuous Φ) (hmap : μ' = μ.map Φ) {ψ : Phase → Pos}
+    {Q : Pos → Pos} (hψ : Continuous ψ) (hQc : Continuous Q) (a b : Phase) :
+    UQ μ' ψ Q (Φ a) (Φ b) = UQhat μ (fun a b => hQ ψ Q (Φ a) (Φ b)) a b := by
+  have hh : Continuous (fun p : Phase × Phase => hQ ψ Q p.1 p.2) := by
+    unfold hQ
+    exact ((hψ.comp continuous_fst).sub (hψ.comp continuous_snd)).inner
+      (hQc.comp ((continuous_fst.fst).sub (continuous_snd.fst)))
+  have hm : Measurable (fun p : Phase × Phase => hQ ψ Q p.1 p.2) := hh.measurable
+  have hΦm : AEMeasurable Φ μ := hΦ.measurable.aemeasurable
+  subst hmap
+  unfold UQ UQhat projFirst projSecond
+  have e1 : ∫ w, hQ ψ Q w (Φ b) ∂(μ.map Φ) = ∫ w, hQ ψ Q (Φ w) (Φ b) ∂μ :=
+    integral_map hΦm (hh.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+  have e2 : ∫ w, hQ ψ Q (Φ a) w ∂(μ.map Φ) = ∫ w, hQ ψ Q (Φ a) (Φ w) ∂μ :=
+    integral_map hΦm (hh.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+  have e3 : ∫ w, ∫ w', hQ ψ Q w w' ∂(μ.map Φ) ∂(μ.map Φ) =
+      ∫ w, ∫ w', hQ ψ Q (Φ w) (Φ w') ∂μ ∂μ := by
+    have hs : AEStronglyMeasurable (fun w => ∫ w', hQ ψ Q w w' ∂(μ.map Φ)) (μ.map Φ) :=
+      (MeasureTheory.StronglyMeasurable.integral_prod_right' hm.stronglyMeasurable).aestronglyMeasurable
+    rw [integral_map hΦm hs]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+    exact integral_map hΦm (hh.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+  rw [e1, e2, e3]
+
+/-- Continuity of a parametric integral against a probability measure. -/
+theorem continuous_integral_param {Y : Type*} [TopologicalSpace Y] [FirstCountableTopology Y]
+    (μ : Measure Phase) [IsProbabilityMeasure μ] (F : Y → Phase → ℝ)
+    (hF : Continuous (fun p : Y × Phase => F p.1 p.2)) {M : ℝ} (hM : ∀ y w, |F y w| ≤ M) :
+    Continuous (fun y => ∫ w, F y w ∂μ) := by
+  refine continuous_of_dominated (bound := fun _ => M) (fun y => ?_)
+    (fun y => Filter.Eventually.of_forall fun w => ?_) (integrable_const _)
+    (Filter.Eventually.of_forall fun w => ?_)
+  · exact (hF.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+  · simpa [Real.norm_eq_abs] using hM y w
+  · exact hF.comp (continuous_id.prodMk continuous_const)
+
+/-- Continuity of the doubly centred kernel in a parameter. -/
+theorem continuous_UQhat {X : Type*} [TopologicalSpace X] [FirstCountableTopology X]
+    (μ : Measure Phase) [IsProbabilityMeasure μ] (H : X → Phase → Phase → ℝ)
+    (hH : Continuous (fun p : X × Phase × Phase => H p.1 p.2.1 p.2.2)) {M : ℝ}
+    (hM : ∀ x a b, |H x a b| ≤ M) :
+    Continuous (fun p : X × Phase × Phase => UQhat μ (H p.1) p.2.1 p.2.2) := by
+  have h1 : Continuous (fun q : X × Phase => ∫ w, H q.1 w q.2 ∂μ) :=
+    continuous_integral_param μ (fun (q : X × Phase) w => H q.1 w q.2)
+      (hH.comp ((continuous_fst.fst).prodMk (continuous_snd.prodMk (continuous_fst.snd)))) (M := M)
+      (fun q w => hM _ _ _)
+  have h2 : Continuous (fun q : X × Phase => ∫ w, H q.1 q.2 w ∂μ) :=
+    continuous_integral_param μ (fun (q : X × Phase) w => H q.1 q.2 w)
+      (hH.comp ((continuous_fst.fst).prodMk ((continuous_fst.snd).prodMk continuous_snd))) (M := M)
+      (fun q w => hM _ _ _)
+  have h3i : Continuous (fun q : X × Phase => ∫ w', H q.1 q.2 w' ∂μ) := h2
+  have h3 : Continuous (fun x : X => ∫ w, ∫ w', H x w w' ∂μ ∂μ) := by
+    refine continuous_integral_param μ (fun x w => ∫ w', H x w w' ∂μ) ?_ (M := M) ?_
+    · exact h2
+    · intro x w
+      rw [← Real.norm_eq_abs]
+      refine (norm_integral_le_of_norm_le_const (C := M) (Filter.Eventually.of_forall fun w' => ?_)).trans (by simp)
+      simpa [Real.norm_eq_abs] using hM x w w'
+  unfold UQhat
+  exact ((hH.sub (h1.comp (by fun_prop : Continuous fun p : X × Phase × Phase => (p.1, p.2.2)))).sub
+    (h2.comp (by fun_prop : Continuous fun p : X × Phase × Phase => (p.1, p.2.1)))).add
+    (h3.comp continuous_fst)
+
+/-- The time `τ` clamped to `[-1, T+1]`. -/
+noncomputable def clampT (T τ : ℝ) : ℝ := max (-1) (min (T + 1) τ)
+
+theorem continuous_clampT (T : ℝ) : Continuous (clampT T) := by unfold clampT; fun_prop
+
+theorem clampT_mem {T : ℝ} (hT : -1 ≤ T + 1) (τ : ℝ) : clampT T τ ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+  ⟨le_max_left _ _, max_le hT (min_le_left _ _)⟩
+
+theorem clampT_of_mem {T τ : ℝ} (h : τ ∈ Set.Icc (-1 : ℝ) (T + 1)) : clampT T τ = τ := by
+  unfold clampT; rw [min_eq_right h.2, max_eq_right h.1]
+
+/-- The time-parametrised pulled-back pair function (time clamped to `[-1, T+1]`). -/
+noncomputable def AvgCtx.Hhat (c : AvgCtx) (Q : Pos → Pos) (T t u : ℝ) (a b : Phase) : ℝ :=
+  hQ (c.ψ (clampT T (t + u))) Q (c.φ (t + u) t a) (c.φ (t + u) t b)
+
+/-- The pulled-back kernel `W(u, a, b) = U_{t+u}(φ_{t+u,t} a, φ_{t+u,t} b)`, written against the
+fixed measure `μ_t` (and clamped in time). -/
+noncomputable def AvgCtx.Wtil (c : AvgCtx) (Q : Pos → Pos) (T t u : ℝ) (a b : Phase) : ℝ :=
+  UQhat (vlasovMeasure c.f t) (c.Hhat Q T t u) a b
+
+theorem AvgCtx.continuous_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) {t : ℝ}
+    (ht : t ∈ Set.Icc (-1 : ℝ) (T + 1)) {Q : Pos → Pos} (hQc : Continuous Q) {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) :
+    Continuous (fun p : ℝ × Phase × Phase => c.Wtil Q T t p.1 p.2.1 p.2.2) := by
+  have hT : -1 ≤ T + 1 := ht.1.trans ht.2
+  have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
+  have := vlasovMeasure_isProbability (adm.bounds t ht)
+  have hψc : Continuous (fun p : ℝ × Phase => c.ψ (clampT T (t + p.1)) p.2) := by
+    have h1 : Continuous (fun p : ℝ × Phase => (clampT T (t + p.1), p.2)) :=
+      ((continuous_clampT T).comp (continuous_const.add continuous_fst)).prodMk continuous_snd
+    exact adm.psi.continuousOn.comp_continuous h1 (fun p => ⟨clampT_mem hT _, trivial⟩)
+  have hΘ := IsVlasovCharacteristic.continuous hω' adm.sol adm.char
+  have hφc : Continuous (fun p : ℝ × Phase => c.φ (t + p.1) t p.2) :=
+    hΘ.comp ((continuous_const.add continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
+  have hH : Continuous (fun p : ℝ × Phase × Phase => c.Hhat Q T t p.1 p.2.1 p.2.2) := by
+    unfold AvgCtx.Hhat hQ
+    have hA : Continuous (fun p : ℝ × Phase × Phase => c.φ (t + p.1) t p.2.1) :=
+      hφc.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
+    have hB' : Continuous (fun p : ℝ × Phase × Phase => c.φ (t + p.1) t p.2.2) :=
+      hφc.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
+    have h1 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampT T (t + p.1)) (c.φ (t + p.1) t p.2.1)) :=
+      hψc.comp (continuous_fst.prodMk hA)
+    have h2 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampT T (t + p.1)) (c.φ (t + p.1) t p.2.2)) :=
+      hψc.comp (continuous_fst.prodMk hB')
+    exact (h1.sub h2).inner (hQc.comp ((hA.fst).sub (hB'.fst)))
+  refine continuous_UQhat (vlasovMeasure c.f t) (fun u => c.Hhat Q T t u) hH (M := (Ψ + Ψ) * B)
+    (fun u a b => ?_)
+  exact abs_hQ_le _ _ (fun z => adm.psi.bound _ (clampT_mem hT _) z) hQb _ _
+
+/-- The pulled-back kernel equals `U_{t+u}(φ_{t+u,t} a, φ_{t+u,t} b)` for `t + u ∈ [-1, T+1]`. -/
+theorem AvgCtx.Ukernel_path_eq_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) {t : ℝ}
+    (ht : t ∈ Set.Icc (-1 : ℝ) (T + 1)) {Q : Pos → Pos} (hQc : Continuous Q) {u : ℝ}
+    (hu : t + u ∈ Set.Icc (-1 : ℝ) (T + 1)) (a b : Phase) :
+    c.Ukernel Q (t + u) (c.φ (t + u) t a) (c.φ (t + u) t b) = c.Wtil Q T t u a b := by
+  have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
+  have h1 := vlasovMeasure_isProbability (adm.bounds t ht)
+  have h2 := vlasovMeasure_isProbability (adm.bounds _ hu)
+  have hLip : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), LipschitzWith (Real.toNNReal C) (selfField c.ω c.f τ) := by
+    intro τ hτ
+    have hb := adm.bounds τ hτ
+    refine lipschitzWith_of_nnNorm_fderiv_le
+      ((hb.fieldContDiff.differentiable (by norm_num))) (fun x => ?_)
+    have := hb.fderiv_field_le x
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ ((norm_nonneg _).trans this)]
+    exact this
+  have hmap := map_characteristic_eq_of_lipschitzOn hω' adm.sol hLip adm.char hu ht
+  have hΘ := IsVlasovCharacteristic.continuous hω' adm.sol adm.char
+  have hφc : Continuous (c.φ (t + u) t) :=
+    hΘ.comp (by fun_prop : Continuous fun z : Phase => (t + u, t, z))
+  have := UQ_map_eq (vlasovMeasure c.f t) (vlasovMeasure c.f (t + u)) hφc
+    (by simpa [vlasovMeasure] using hmap.symm) (ψ := c.ψ (t + u)) (Q := Q)
+    (adm.psi.contDiff _ hu).continuous hQc a b
+  unfold AvgCtx.Ukernel AvgCtx.Wtil AvgCtx.Hhat
+  rw [this, clampT_of_mem hu]
+
+/-- Leibniz rule for the sliding weighted window integral. -/
+theorem hasDerivAt_weighted_window {F : ℝ → ℝ} (hF : Continuous F) {l : ℝ} (hl : l ≠ 0) (σ : ℝ) :
+    HasDerivAt (fun s => ∫ u in s..s + l, (1 - (u - s) / l) * F u)
+      (-F σ + l⁻¹ * ∫ u in σ..σ + l, F u) σ := by
+  set J : ℝ → ℝ := fun x => ∫ u in (0:ℝ)..x, F u with hJ
+  set J1 : ℝ → ℝ := fun x => ∫ u in (0:ℝ)..x, u * F u with hJ1
+  have hFc : Continuous (fun u : ℝ => u * F u) := continuous_id.mul hF
+  have hJd : ∀ x, HasDerivAt J (F x) x := fun x => (hF.integral_hasStrictDerivAt 0 x).hasDerivAt
+  have hJ1d : ∀ x, HasDerivAt J1 (x * F x) x := fun x => (hFc.integral_hasStrictDerivAt 0 x).hasDerivAt
+  have e : (fun s => ∫ u in s..s + l, (1 - (u - s) / l) * F u) =
+      fun s => (1 + s / l) * (J (s + l) - J s) - l⁻¹ * (J1 (s + l) - J1 s) := by
+    funext s
+    have i1 : IntervalIntegrable F volume s (s + l) := hF.intervalIntegrable _ _
+    have i2 : IntervalIntegrable (fun u => u * F u) volume s (s + l) := hFc.intervalIntegrable _ _
+    have : ∀ u, (1 - (u - s) / l) * F u = (1 + s / l) * F u - l⁻¹ * (u * F u) := by
+      intro u; field_simp; ring
+    simp_rw [this]
+    rw [intervalIntegral.integral_sub (i1.const_mul _) (i2.const_mul _),
+      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+    simp only [hJ, hJ1]
+    rw [intervalIntegral.integral_interval_sub_left (hF.intervalIntegrable _ _) (hF.intervalIntegrable _ _),
+      intervalIntegral.integral_interval_sub_left (hFc.intervalIntegrable _ _) (hFc.intervalIntegrable _ _)]
+  rw [e]
+  have h1 : HasDerivAt (fun s => J (s + l) - J s) (F (σ + l) - F σ) σ :=
+    HasDerivAt.sub (HasDerivAt.comp_add_const σ l (hJd (σ + l))) (hJd σ)
+  have h2 : HasDerivAt (fun s => J1 (s + l) - J1 s) ((σ + l) * F (σ + l) - σ * F σ) σ :=
+    HasDerivAt.sub (HasDerivAt.comp_add_const σ l (hJ1d (σ + l))) (hJ1d σ)
+  have h3 : HasDerivAt (fun s : ℝ => 1 + s / l) (l⁻¹) σ := by
+    simpa using HasDerivAt.const_add 1 (HasDerivAt.div_const (hasDerivAt_id σ) l)
+  have := HasDerivAt.sub (HasDerivAt.mul h3 h1) (HasDerivAt.const_mul l⁻¹ h2)
+  convert this using 1
+  have hint : ∫ u in σ..σ + l, F u = J (σ + l) - J σ := by
+    simp only [hJ]
+    rw [intervalIntegral.integral_interval_sub_left (hF.intervalIntegrable _ _) (hF.intervalIntegrable _ _)]
+  rw [hint]
+  field_simp
+  ring
+
 /-- Step (b), BLACK BOX (sorry): `∂_s R(s, ζ, ζ')` is jointly continuous in `(s, ζ, ζ')` (joint
 continuity of `(u, z, z') ↦ U_{t+u}(φ_{t+u,t} z, φ_{t+u,t} z')`, as in `Gamma.lean`
 `continuous_weighted_Ukernel` but with the time `u` varying, and `characteristic.continuous`), and
@@ -66,7 +253,115 @@ theorem AvgCtx.Rtr_sub_isLittleO {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {
     (fun s : ℝ => c.Rtr N l t s (ζ s) (ζ' s) - c.Rtr N l t 0 (ζ s) (ζ' s) -
         s * (-(c.Ukernel (c.Ktau N) t z₀ z₀') / N + c.primB N l t z₀ z₀')) =o[nhds 0]
       fun s => s := by
-  sorry
+  have adm := hc.2.2
+  have hcω : c.ω = ω := hc.2.1
+  obtain ⟨hKc, hKb⟩ := Ktau_continuous_bdd hχ hω hc (by omega : 1 ≤ N)
+  have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hWc := AvgCtx.continuous_Wtil hω hcω adm ht' hKc hKb
+  obtain ⟨W, hW⟩ : ∃ W : ℝ → Phase → Phase → ℝ, W = fun u a b => c.Wtil (c.Ktau N) T t u a b :=
+    ⟨_, rfl⟩
+  have hWc' : Continuous (fun p : ℝ × Phase × Phase => W p.1 p.2.1 p.2.2) := by rw [hW]; exact hWc
+  have hWu : ∀ a b, Continuous (fun u => W u a b) := fun a b =>
+    hWc'.comp (by fun_prop : Continuous fun u : ℝ => (u, (a, b)))
+  obtain ⟨δ1, hδ1⟩ : ∃ δ1 : ℝ, δ1 = min (1 / 2) (T + 1 - t - l) := ⟨_, rfl⟩
+  have hδ1pos : 0 < δ1 := by rw [hδ1]; exact lt_min (by norm_num) (by linarith [ht.2])
+  have hmem : ∀ s : ℝ, |s| < δ1 → ∀ u ∈ Set.uIcc s (s + l), t + u ∈ Set.Icc (-1 : ℝ) (T + 1) := by
+    intro s hs u hu
+    have h1 : δ1 ≤ 1 / 2 := by rw [hδ1]; exact min_le_left _ _
+    have h2 : δ1 ≤ T + 1 - t - l := by rw [hδ1]; exact min_le_right _ _
+    rw [Set.uIcc_of_le (by linarith [abs_nonneg s, neg_abs_le s, le_abs_self s])] at hu
+    have := abs_lt.1 hs
+    constructor <;> nlinarith [ht.1, ht.2, hu.1, hu.2]
+  obtain ⟨R, hR⟩ : ∃ R : ℝ → Phase → Phase → ℝ, R = fun s a b =>
+      (N : ℝ)⁻¹ * ∫ u in s..s + l, (1 - (u - s) / l) * W u a b := ⟨_, rfl⟩
+  have hRtr : ∀ s : ℝ, |s| < δ1 → ∀ a b, c.Rtr N l t s a b = R s a b := by
+    intro s hs a b
+    unfold AvgCtx.Rtr
+    simp only [hR]
+    congr 1
+    refine intervalIntegral.integral_congr (fun u hu => ?_)
+    simp only [hW]
+    rw [AvgCtx.Ukernel_path_eq_Wtil hω hcω adm ht' hKc (hmem s hs u hu)]
+  obtain ⟨D, hD⟩ : ∃ D : ℝ → Phase → Phase → ℝ, D = fun σ a b =>
+      (N : ℝ)⁻¹ * (-W σ a b + l⁻¹ * ∫ u in σ..σ + l, W u a b) := ⟨_, rfl⟩
+  have hder : ∀ a b σ, HasDerivAt (fun s => R s a b) (D σ a b) σ := by
+    intro a b σ
+    have := (hasDerivAt_weighted_window (hWu a b) hl.ne' σ).const_mul ((N : ℝ)⁻¹)
+    simpa [hR, hD] using this
+  have hWq : Continuous (Function.uncurry (fun (p : ℝ × Phase × Phase) (u : ℝ) => W u p.2.1 p.2.2)) :=
+    hWc'.comp (continuous_snd.prodMk (continuous_snd.comp continuous_fst))
+  have hDc : Continuous (fun p : ℝ × Phase × Phase => D p.1 p.2.1 p.2.2) := by
+    have h1 : Continuous (fun p : ℝ × Phase × Phase => ∫ u in (0 : ℝ)..p.1 + l, W u p.2.1 p.2.2) :=
+      intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
+        (f := fun (p : ℝ × Phase × Phase) (u : ℝ) => W u p.2.1 p.2.2) (a₀ := 0) (μ := volume)
+        hWq (continuous_fst.add continuous_const)
+    have h2 : Continuous (fun p : ℝ × Phase × Phase => ∫ u in (0 : ℝ)..p.1, W u p.2.1 p.2.2) :=
+      intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
+        (f := fun (p : ℝ × Phase × Phase) (u : ℝ) => W u p.2.1 p.2.2) (a₀ := 0) (μ := volume)
+        hWq continuous_fst
+    have h3 : Continuous (fun p : ℝ × Phase × Phase => ∫ u in p.1..p.1 + l, W u p.2.1 p.2.2) := by
+      convert h1.sub h2 using 2 with p
+      rw [Pi.sub_apply, intervalIntegral.integral_interval_sub_left ((hWu p.2.1 p.2.2).intervalIntegrable _ _)
+        ((hWu p.2.1 p.2.2).intervalIntegrable _ _)]
+    rw [hD]
+    exact continuous_const.mul ((hWc'.neg).add (continuous_const.mul h3))
+  have hA : D 0 z₀ z₀' = -(c.Ukernel (c.Ktau N) t z₀ z₀') / N + c.primB N l t z₀ z₀' := by
+    have h0 : c.Ukernel (c.Ktau N) t z₀ z₀' = W 0 z₀ z₀' := by
+      have := AvgCtx.Ukernel_path_eq_Wtil hω hcω adm ht' hKc (u := 0) (by simpa using ht') z₀ z₀'
+      rw [hW]; simpa [adm.char.self] using this
+    have hB : c.primB N l t z₀ z₀' = ((N : ℝ) * l)⁻¹ * ∫ u in (0 : ℝ)..l, W u z₀ z₀' := by
+      unfold AvgCtx.primB AvgCtx.primBQ
+      congr 1
+      refine intervalIntegral.integral_congr (fun u hu => ?_)
+      have hu' : t + u ∈ Set.Icc (-1 : ℝ) (T + 1) := by
+        rw [Set.uIcc_of_le hl.le] at hu
+        constructor <;> linarith [ht.1, ht.2, hu.1, hu.2]
+      rw [hW]; simpa [AvgCtx.pathAt] using AvgCtx.Ukernel_path_eq_Wtil hω hcω adm ht' hKc hu' z₀ z₀'
+    rw [h0, hB]
+    simp only [hD, zero_add]
+    have hN0 : (N : ℝ) ≠ 0 := by positivity
+    field_simp
+  rw [isLittleO_iff]
+  intro ε hε
+  obtain ⟨δ, hδ, hDδ⟩ := Metric.continuousAt_iff.1 (hDc.continuousAt (x := (0, z₀, z₀'))) ε hε
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), |s| < min δ δ1 ∧ dist (ζ s) z₀ < δ ∧ dist (ζ' s) z₀' < δ := by
+    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), |s| < min δ δ1 := by
+      have : IsOpen {s : ℝ | |s| < min δ δ1} := isOpen_lt continuous_abs continuous_const
+      exact this.mem_nhds (by simp only [Set.mem_ofPred_eq, abs_zero]; exact lt_min hδ hδ1pos)
+    exact h1.and (((Metric.tendsto_nhds.1 hζ) δ hδ).and ((Metric.tendsto_nhds.1 hζ') δ hδ))
+  filter_upwards [hev] with s hs
+  obtain ⟨hs1, hs2, hs3⟩ := hs
+  have hsδ : |s| < δ := hs1.trans_le (min_le_left _ _)
+  have hsδ1 : |s| < δ1 := hs1.trans_le (min_le_right _ _)
+  set A := -(c.Ukernel (c.Ktau N) t z₀ z₀') / N + c.primB N l t z₀ z₀' with hAdef
+  rw [← hA] at hAdef
+  have hg : ∀ σ, HasDerivAt (fun σ => R σ (ζ s) (ζ' s) - σ * A) (D σ (ζ s) (ζ' s) - A) σ := by
+    intro σ
+    exact ((hder (ζ s) (ζ' s) σ).sub ((hasDerivAt_id σ).mul_const A)).congr_deriv (by simp)
+  have hbd : ∀ σ ∈ Set.uIcc 0 s, ‖D σ (ζ s) (ζ' s) - A‖ ≤ ε := by
+    intro σ hσ
+    have hσ' : |σ| ≤ |s| := by
+      have := Set.abs_sub_left_of_mem_uIcc hσ
+      simpa using this
+    have hd : dist ((σ, ζ s, ζ' s) : ℝ × Phase × Phase) (0, z₀, z₀') < δ := by
+      rw [Prod.dist_eq, Prod.dist_eq]
+      refine max_lt ?_ (max_lt hs2 hs3)
+      rw [Real.dist_eq, sub_zero]; exact lt_of_le_of_lt hσ' hsδ
+    have := hDδ hd
+    rw [Real.dist_eq, hAdef] at this
+    simp only at this
+    rw [Real.norm_eq_abs]
+    exact this.le
+  have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f := fun σ => R σ (ζ s) (ζ' s) - σ * A) (f' := fun σ => D σ (ζ s) (ζ' s) - A)
+    (s := Set.uIcc 0 s) (C := ε) (x := 0) (y := s) (fun σ _ => (hg σ).hasDerivWithinAt) hbd
+    (convex_uIcc _ _) (by simp) (by simp)
+  rw [hRtr s hsδ1, hRtr 0 (by simpa using hδ1pos)]
+  have e : R s (ζ s) (ζ' s) - R 0 (ζ s) (ζ' s) - s * A =
+      (R s (ζ s) (ζ' s) - s * A) - (R 0 (ζ s) (ζ' s) - 0 * A) := by ring
+  rw [e]
+  simpa using key
 
 /-- Backward Taylor expansion of the characteristic flow in the starting time. -/
 theorem characteristic_backward_isLittleO {ω : ℝ} {f : ℝ → Phase → ℝ}
