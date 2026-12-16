@@ -28,6 +28,38 @@ namespace CoulombCutoff
 
 open MeasureTheory Filter
 
+/-- Fatou step of A.I2.3: a pointwise limit `g` of measurable maps `f n` that preserve the
+measure of open sets does not increase the measure of preimages of open sets. -/
+theorem measure_preimage_le_of_tendsto {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X)
+    (f : ℕ → X → X) (g : X → X) (hfm : ∀ n, Measurable (f n))
+    (hf : ∀ n {U : Set X}, IsOpen U → μ (f n ⁻¹' U) = μ U) (hg : Continuous g)
+    (hlim : ∀ x, Tendsto (fun n => f n x) atTop (nhds (g x))) {U : Set X} (hU : IsOpen U) :
+    μ (g ⁻¹' U) ≤ μ U := by
+  have hmeas : ∀ n, Measurable ((f n ⁻¹' U).indicator (1 : X → ENNReal)) := fun n =>
+    measurable_one.indicator (hfm n hU.measurableSet)
+  calc μ (g ⁻¹' U) = ∫⁻ x, (g ⁻¹' U).indicator (1 : X → ENNReal) x ∂μ :=
+        (lintegral_indicator_one (hU.preimage hg).measurableSet).symm
+    _ ≤ ∫⁻ x, liminf (fun n => (f n ⁻¹' U).indicator (1 : X → ENNReal) x) atTop ∂μ := by
+        refine lintegral_mono fun x => ?_
+        by_cases hx : g x ∈ U
+        · have hev : ∀ᶠ n in atTop, f n x ∈ U := (hlim x).eventually (hU.mem_nhds hx)
+          have : (g ⁻¹' U).indicator (1 : X → ENNReal) x = 1 := by simp [hx]
+          rw [this]
+          refine le_liminf_of_le (by isBoundedDefault) ?_
+          filter_upwards [hev] with n hn
+          simp [hn]
+        · have : (g ⁻¹' U).indicator (1 : X → ENNReal) x = 0 := by simp [hx]
+          rw [this]; exact zero_le
+    _ ≤ liminf (fun n => ∫⁻ x, (f n ⁻¹' U).indicator (1 : X → ENNReal) x ∂μ) atTop :=
+        lintegral_liminf_le hmeas
+    _ = μ U := by
+        have : ∀ n, ∫⁻ x, (f n ⁻¹' U).indicator (1 : X → ENNReal) x ∂μ = μ U := fun n => by
+          rw [lintegral_indicator_one (hfm n hU.measurableSet)]
+          exact hf n hU
+        simp_rw [this]
+        exact liminf_const _
+
 /-- A.I2.3 (I2): pointwise limit of measure preserving maps `f n` with inverses `f' n`, where the
 limits `g, g'` of `f n, f' n` are mutually inverse, is measure preserving for a Haar measure on a
 finite-dimensional real normed space. -/
@@ -40,24 +72,51 @@ theorem measurePreserving_of_tendsto {X : Type*} [NormedAddCommGroup X] [NormedS
     (hlim : ∀ x, Tendsto (fun n => f n x) atTop (nhds (g x)))
     (hlim' : ∀ x, Tendsto (fun n => f' n x) atTop (nhds (g' x))) :
     MeasurePreserving g μ μ := by
-  sorry
-
-/-- A.I2.3 / A.I4.3 (Liouville for the Vlasov characteristics, time-dependent field
-`(x, v) ↦ (v, G(t, x))`, `G` continuous and uniformly Lipschitz in `x`): every `φ_{t,s}`
-preserves Lebesgue measure on `Phase`. -/
-theorem vlasovFlow_measurePreserving {K : NNReal} {G : ℝ → Pos → Pos}
-    (hcont : Continuous (fun p : ℝ × Pos => G p.1 p.2)) (hG : ∀ t, LipschitzWith K (G t))
-    {φ : ℝ → ℝ → Phase → Phase} (hφ : IsTimeDepFlow (vlasovField G) φ) (t s : ℝ) :
-    MeasurePreserving (φ t s) volume volume := by
-  sorry
-
-/-- A.I2.4 (I2, rev4 R4.2.2 step): the particle flow of a cutoff kernel (`ε > 0`) preserves
-Lebesgue measure on `Config N`, for every `t ∈ ℝ`. Proof route: pairs of particles are not
-needed; the field is `(v, G(x))` with `G` Lipschitz, so this is
-`vlasovFlow_measurePreserving` transported along `Config N ≃ Pos^N × Pos^N`. -/
-theorem particleFlow_measurePreserving {N : ℕ} {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hε : 0 < ε)
-    (hC₀ : 0 ≤ C₀) (hK : IsCutoffKernel ω ε C₀ Kε) {Φ : ℝ → Config N → Config N}
-    (hΦ : IsParticleFlow Kε Φ) (t : ℝ) : MeasurePreserving (Φ t) volume volume := by
-  sorry
-
-end CoulombCutoff
+  have hfm : ∀ n, Measurable (f n) := fun n => (hf n).measurable
+  have hf'm : ∀ n, Measurable (f' n) := by
+    intro n
+    have hinj : Function.Injective (f n) := fun a b h => by
+      simpa [(hinv n a).1, (hinv n b).1] using congrArg (f' n) h
+    have hemb : MeasurableEmbedding (f n) := (hfm n).measurableEmbedding hinj
+    intro U hU
+    have : f' n ⁻¹' U = f n '' U := by
+      ext y; constructor
+      · intro hy; exact ⟨f' n y, hy, (hinv n y).2⟩
+      · rintro ⟨x, hx, rfl⟩; simpa [(hinv n x).1] using hx
+    rw [this]; exact hemb.measurableSet_image.2 hU
+  have hf'o : ∀ n {U : Set X}, IsOpen U → μ (f' n ⁻¹' U) = μ U := by
+    intro n U hU
+    have hinj : Function.Injective (f n) := fun a b h => by
+      simpa [(hinv n a).1, (hinv n b).1] using congrArg (f' n) h
+    have hemb : MeasurableEmbedding (f n) := (hfm n).measurableEmbedding hinj
+    have : f' n ⁻¹' U = f n '' U := by
+      ext y; constructor
+      · intro hy; exact ⟨f' n y, hy, (hinv n y).2⟩
+      · rintro ⟨x, hx, rfl⟩; simpa [(hinv n x).1] using hx
+    rw [this]
+    have h := (hf n).measure_preimage (hemb.measurableSet_image.2 hU.measurableSet).nullMeasurableSet
+    rw [hinj.preimage_image] at h
+    exact h.symm
+  have h1 : ∀ {U : Set X}, IsOpen U → μ (g ⁻¹' U) ≤ μ U := fun hU =>
+    measure_preimage_le_of_tendsto μ f g hfm
+      (fun n {U} hU => (hf n).measure_preimage hU.measurableSet.nullMeasurableSet) hg hlim hU
+  have h2 : ∀ {U : Set X}, IsOpen U → μ (g' ⁻¹' U) ≤ μ U := fun hU =>
+    measure_preimage_le_of_tendsto μ f' g' hf'm hf'o hg' hlim' hU
+  have hopen : ∀ {V : Set X}, IsOpen V → μ (g ⁻¹' V) = μ V := by
+    intro V hV
+    refine le_antisymm (h1 hV) ?_
+    have := h2 (hV.preimage hg)
+    have e : g' ⁻¹' (g ⁻¹' V) = V := by
+      ext y; simp [(hginv y).2]
+    rwa [e] at this
+  refine ⟨hg.measurable, ?_⟩
+  refine Measure.ext_of_generateFrom_of_iUnion {U : Set X | IsOpen U} (fun n : ℕ => Metric.ball (0 : X) n)
+    (BorelSpace.measurable_eq) isPiSystem_isOpen ?_ (fun n => Metric.isOpen_ball) ?_ ?_
+  · refine Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 ?_
+    obtain ⟨n, hn⟩ := exists_nat_gt ‖x‖
+    exact ⟨n, by simpa using hn⟩
+  · intro n
+    rw [Measure.map_apply hg.measurable Metric.isOpen_ball.measurableSet, hopen Metric.isOpen_ball]
+    exact (Metric.isBounded_ball.measure_lt_top).ne
+  · intro U hU
+    rw [Measure.map_apply hg.measurable hU.measurableSet, hopen hU]

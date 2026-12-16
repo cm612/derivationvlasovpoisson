@@ -30,11 +30,23 @@ def vShear (h : ℝ) (G : Pos → Pos) (z : Phase) : Phase := (z.1, z.2 + h • 
 
 /-- A.I2.1 (I2): free streaming preserves Lebesgue measure on `Phase`. -/
 theorem measurePreserving_xShear (h : ℝ) : MeasurePreserving (xShear h) volume volume := by
-  sorry
+  have hk : MeasurePreserving (fun z : Phase => (z.1, z.2 + h • z.1))
+      (volume : Measure Phase) volume := by
+    refine MeasurePreserving.skew_product (g := fun v x : Pos => x + h • v)
+      (MeasurePreserving.id _) ?_ ?_
+    · fun_prop
+    · exact Filter.Eventually.of_forall fun v => map_add_right_eq_self _ _
+  have := (Measure.measurePreserving_swap (μ := (volume : Measure Pos)) (ν := (volume : Measure Pos))).comp
+    (hk.comp (Measure.measurePreserving_swap (μ := (volume : Measure Pos))
+      (ν := (volume : Measure Pos))))
+  exact this
 
 /-- A.I2.1 (I2): a kick by a measurable force field preserves Lebesgue measure on `Phase`. -/
 theorem measurePreserving_vShear (h : ℝ) {G : Pos → Pos} (hG : Measurable G) :
     MeasurePreserving (vShear h G) volume volume := by
-  sorry
+  refine MeasurePreserving.skew_product (g := fun x v : Pos => v + h • G x)
+    (MeasurePreserving.id _) ?_ ?_
+  · exact measurable_snd.add ((hG.comp measurable_fst).const_smul h)
+  · exact Filter.Eventually.of_forall fun x => map_add_right_eq_self _ _
 
 end CoulombCutoff
