@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S4Average.Caps
+public import CoulombCutoff.Short.S4Average.CapsLip
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -271,40 +272,137 @@ theorem rows_core {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabi
       _ ≤ 2 * (25 * L ^ 2) * l * (C₄ * C₇ + 16 * C₄ ^ 2) := by gcongr
       _ = _ := by ring
 
-/-- Uncentred part of `P^l_k + l B^l_k` (shell `k`): `|P_unc| + l |B_unc|`. -/
-noncomputable def rowA (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
-  |c.primPUncQ (c.shellKernel N k) N l t z z'| + l * |c.primBUncQ (c.shellKernel N k) N l t z z'|
-
-/-- Gradient of the uncentred part of shell `k`: `‖∇_v P_unc‖`. -/
-noncomputable def rowG (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
-  ‖gradV (c.primPUncQ (c.shellKernel N k) N l t) z z'‖
-
 /-- Centring cost of shell `k` for `P`, `B`: `|P - P_unc| + l |B - B_unc|`. -/
 noncomputable def rowB (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
   |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| +
     l * |c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z'|
 
-/-- Centring cost of shell `k` for the gradient. -/
-noncomputable def rowGc (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
-  ‖gradV (fun y y' => c.primPQ (c.shellKernel N k) N l t y y' -
-    c.primPUncQ (c.shellKernel N k) N l t y y') z z'‖
-
 /-- Linearity of the primitives in the kernel and the shell decomposition `K^τ = ∑_k S_k`
-(`shellKernel_sum`): `|P^l| + l|B^l| ≤ ∑_k (rowA + rowB)` and `‖g^l‖ ≤ ∑_k (rowG + rowGc)`.
-Remaining: (i) `primP N l t = ∑_k primPQ S_k`, same for `B` (linearity of `UQ` in `Q`, `UQ_add`,
-and of `hQ`, interval integrals; continuity of each `S_k`, `AvgCtx.intervalIntegrable_Ukernel_path`);
-(ii) `gP = ∑_k gradV (primPQ S_k)` and `‖gradV (P_k)‖ ≤ ‖gradV P_unc‖ + ‖gradV (P_k - P_unc)‖`: each
-`v ↦ primPQ S_k (z.1, v) z'` is differentiable (`S_k` is `C²`, characteristics are `C¹` in the
-initial data, `Infra/VP/Characteristics`), so `gradient` is additive.  Then triangle inequality. -/
+(`shellKernel_sum`): `|P^l| + l|B^l| ≤ ∑_k (rowA + rowB)` and `‖g^l‖ ≤ ∑_k (rowG + CG l r_k/N)`.
+(i) `P^l = ∑_k P^l_{S_k}` (`AvgCtx.primPB_eq_sum`, linearity of `UQ` through `UQ_add`, sorry in
+`Defs`), triangle inequality and `unc_le_rowA`; (ii) the function `v ↦ P^l(z.1, v, z')` is
+`∑_k (rowG_k + CG l r_k/N)`-Lipschitz near `z.2` (sum of the explicit Lipschitz bounds
+`caps_g_lip_explicit` and `caps_centre_grad_lip`; `K_ε` has a kink, so the shell primitives need not
+be differentiable and `gradient` is not additive: no derivative is used), then
+`norm_gradient_le_of_lip`. -/
 theorem shell_decomp :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∃ CA CG : ℝ, 0 ≤ CG ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z z' : Phase,
       |c.primP N l t z z'| + l * |c.primB N l t z z'| ≤
-        ∑ k ∈ Finset.range (shellCount N + 1), (rowA c N k l t z z' + rowB c N k l t z z') ∧
+        ∑ k ∈ Finset.range (shellCount N + 1), (rowA c Ψ CA N k l t z z' + rowB c N k l t z z') ∧
       ‖c.gP N l t z z'‖ ≤
-        ∑ k ∈ Finset.range (shellCount N + 1), (rowG c N k l t z z' + rowGc c N k l t z z') := by
-  sorry
+        ∑ k ∈ Finset.range (shellCount N + 1),
+          (rowG c Ψ N k l t z z' + CG * l * shellScale N k / N) := by
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨CG, hCG0, N₁, hCG⟩ := caps_centre_grad_lip χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨CA, N₃, hCA⟩ := caps_P χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨N₂, hlip⟩ := caps_g_lip_explicit χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨CA, CG, hCG0, max (max (max N₁ N₂) N₃) 1, ?_⟩
+  intro N hN c hc t ht l hl z z'
+  have hN1' : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hN))
+  have hN2' : N₂ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hN))
+  have hN3' : N₃ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  have hl1 : l ≤ 1 := by
+    rcases hl with rfl | rfl
+    · exact (mScale_le_tauScale hN1).trans (tauScale_le_one hN1)
+    · exact tauScale_le_one hN1
+  have hsum := AvgCtx.primPB_eq_sum hχ hω hc hN1 ht hl0 hl1
+  constructor
+  · rw [(hsum z z').1, (hsum z z').2]
+    have h1 : |∑ k ∈ Finset.range (shellCount N + 1), c.primPQ (c.shellKernel N k) N l t z z'| ≤
+        ∑ k ∈ Finset.range (shellCount N + 1),
+          (|c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'|) :=
+      (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => by
+        have := abs_add_le (c.primPUncQ (c.shellKernel N k) N l t z z')
+          (c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z')
+        simpa using this)
+    have h2 : |∑ k ∈ Finset.range (shellCount N + 1), c.primBQ (c.shellKernel N k) N l t z z'| ≤
+        ∑ k ∈ Finset.range (shellCount N + 1),
+          (|c.primBUncQ (c.shellKernel N k) N l t z z'| +
+            |c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z'|) :=
+      (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => by
+        have := abs_add_le (c.primBUncQ (c.shellKernel N k) N l t z z')
+          (c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z')
+        simpa using this)
+    have h3 : ∑ k ∈ Finset.range (shellCount N + 1), (rowA c Ψ CA N k l t z z' + rowB c N k l t z z') ≥
+        ∑ k ∈ Finset.range (shellCount N + 1),
+          ((|c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            l * |c.primBUncQ (c.shellKernel N k) N l t z z'|) +
+          (|c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            l * |c.primBQ (c.shellKernel N k) N l t z z' -
+              c.primBUncQ (c.shellKernel N k) N l t z z'|)) :=
+      Finset.sum_le_sum fun k hk => add_le_add
+        (unc_le_rowA hχ hω hc hN1 ht hl0 hl1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) z z'
+          (hCA N hN3' c hc t ht l hl k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) z z'))
+        (le_refl _)
+    refine le_trans ?_ h3
+    have e : ∑ k ∈ Finset.range (shellCount N + 1),
+          ((|c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            l * |c.primBUncQ (c.shellKernel N k) N l t z z'|) +
+          (|c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            l * |c.primBQ (c.shellKernel N k) N l t z z' -
+              c.primBUncQ (c.shellKernel N k) N l t z z'|)) =
+        (∑ k ∈ Finset.range (shellCount N + 1),
+          (|c.primPUncQ (c.shellKernel N k) N l t z z'| +
+            |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'|)) +
+        l * ∑ k ∈ Finset.range (shellCount N + 1),
+          (|c.primBUncQ (c.shellKernel N k) N l t z z'| +
+            |c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z'|) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    rw [e]
+    have := mul_le_mul_of_nonneg_left h2 hl0.le
+    linarith
+  · have hLip : ∀ k ∈ Finset.range (shellCount N + 1), ∀ᶠ v in nhds z.2,
+        ‖c.primPUncQ (c.shellKernel N k) N l t (z.1, v) z' -
+            c.primPUncQ (c.shellKernel N k) N l t (z.1, z.2) z'‖ ≤
+          rowG c Ψ N k l t z z' * ‖v - z.2‖ := by
+      intro k hk
+      have := hlip N hN2' c hc t ht l hl k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) z z'
+      filter_upwards [this] with v hv
+      unfold rowG
+      rw [hc.1]
+      exact hv
+    have hev := (Filter.eventually_all_finset (Finset.range (shellCount N + 1))).2 hLip
+    have hL : 0 ≤ ∑ k ∈ Finset.range (shellCount N + 1),
+        (rowG c Ψ N k l t z z' + CG * l * shellScale N k / N) := by
+      refine Finset.sum_nonneg fun k hk => add_nonneg ?_ ?_
+      · unfold rowG visitTime
+        have := (lipConst_spec hχ).1
+        have := shellScale_pos hN1 k
+        rw [hc.1]
+        positivity
+      · have := shellScale_pos hN1 k
+        positivity
+    unfold AvgCtx.gP gradV
+    refine norm_gradient_le_of_lip hL ?_
+    filter_upwards [hev] with v hv
+    rw [Prod.mk.eta, (hsum (z.1, v) z').1, (hsum z z').1, ← Finset.sum_sub_distrib]
+    rw [Finset.sum_mul]
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k hk => ?_)
+    have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+    have h1 := hv k hk
+    have h2 := hCG N hN1' c hc t ht l hl k hk' z z' v
+    have e : c.primPQ (c.shellKernel N k) N l t (z.1, v) z' - c.primPQ (c.shellKernel N k) N l t z z' =
+        (c.primPUncQ (c.shellKernel N k) N l t (z.1, v) z' -
+          c.primPUncQ (c.shellKernel N k) N l t z z') +
+        ((c.primPQ (c.shellKernel N k) N l t (z.1, v) z' -
+          c.primPUncQ (c.shellKernel N k) N l t (z.1, v) z') -
+        (c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z')) := by
+      ring
+    rw [e]
+    rw [Prod.mk.eta] at h1
+    refine (norm_add_le _ _).trans ?_
+    rw [add_mul]
+    exact add_le_add h1 h2
 
 /-- Spatial integration of the uncentred `P`, `B` of one shell: `N ∫ (|P_unc| + l|B_unc|) dμ_t
 ≲ l r_k`, rows and columns, with integrability.  Hint: `|h^{S_k}_{t+s}(z_s, z'_s)| ≤ 2|Ψ| ‖S_k(x_s
@@ -312,14 +410,14 @@ theorem shell_decomp :
 `μ_t` to `μ_{t+s}` (`Infra/VP/Transport`), whose spatial density is `≤ C₀` (`VPBounds`), so the
 `z'`-mass of the ball is `≲ r³`; total `l · r⁻² r³ = l r`.  Columns: same with `z ↔ z'`. -/
 theorem shell_L1_PB :
-    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ CA : ℝ,
     ∃ C₇ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) →
     ∀ k : ℕ, k ≤ shellCount N →
-      (∀ z, Integrable (fun z' => rowA c N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z', rowA c N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) ∧
-      (∀ z', Integrable (fun z => rowA c N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z, rowA c N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) := by
+      (∀ z, Integrable (fun z' => rowA c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z', rowA c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) ∧
+      (∀ z', Integrable (fun z => rowA c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z, rowA c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) := by
   sorry
 
 /-- Spatial integration of the uncentred gradient of one shell: `N ∫ ‖∇_v P_unc‖ dμ_t ≲ l r_k + l²`,
@@ -332,11 +430,11 @@ theorem shell_L1_g :
     ∃ C₈ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) →
     ∀ k : ℕ, k ≤ shellCount N →
-      (∀ z, Integrable (fun z' => rowG c N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z', rowG c N k l t z z' ∂(vlasovMeasure c.f t) ≤
+      (∀ z, Integrable (fun z' => rowG c Ψ N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z', rowG c Ψ N k l t z z' ∂(vlasovMeasure c.f t) ≤
           C₈ * (l * shellScale N k + l ^ 2)) ∧
-      (∀ z', Integrable (fun z => rowG c N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z, rowG c N k l t z z' ∂(vlasovMeasure c.f t) ≤
+      (∀ z', Integrable (fun z => rowG c Ψ N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z, rowG c Ψ N k l t z z' ∂(vlasovMeasure c.f t) ≤
           C₈ * (l * shellScale N k + l ^ 2)) := by
   sorry
 
@@ -355,10 +453,13 @@ theorem rows_bound :
           ∂(vlasovMeasure c.f t) ≤ C₅ * Real.log N ^ κ * l) := by
   intro χ hχ ω hω T hT c' hc' C Ψ
   obtain ⟨C₄, N₄, h4⟩ := caps_bound χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨N₅, h5⟩ := shell_decomp χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨C₇, N₇, h7⟩ := shell_L1_PB χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨CA, CG, hCG0, N₅, h5⟩ := shell_decomp χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₇, N₇, h7⟩ := shell_L1_PB χ hχ ω hω T hT c' hc' C Ψ CA
   obtain ⟨C₈, N₈, h8⟩ := shell_L1_g χ hχ ω hω T hT c' hc' C Ψ
-  set M₄ := |C₄| with hM₄
+  set M₄ := |C₄| + CG + |CA| with hM₄
+  have hC₄M : |C₄| ≤ M₄ := by rw [hM₄]; linarith [abs_nonneg CA]
+  have hCAM : |CA| ≤ M₄ := by rw [hM₄]; linarith [abs_nonneg C₄]
+  have hCGM : CG ≤ M₄ := by rw [hM₄]; linarith [abs_nonneg C₄, abs_nonneg CA]
   set M₇ := |C₇| with hM₇
   set M₈ := |C₈| with hM₈
   refine ⟨max (16 * (M₄ + M₇ + M₈)) (50 * (M₄ * M₇ + 16 * M₄ ^ 2)), 2,
@@ -410,12 +511,12 @@ theorem rows_bound :
   -- generic row/column step
   have gen : ∀ pr : Phase → Phase × Phase,
       (∀ k ∈ Finset.range (shellCount N + 1),
-        Integrable (fun x => rowA c N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ x, rowA c N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
+        Integrable (fun x => rowA c Ψ CA N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ x, rowA c Ψ CA N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
           M₇ * (l * shellScale N k)) →
       (∀ k ∈ Finset.range (shellCount N + 1),
-        Integrable (fun x => rowG c N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ x, rowG c N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
+        Integrable (fun x => rowG c Ψ N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ x, rowG c Ψ N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
           M₈ * (l * shellScale N k + l ^ 2)) →
       (N : ℝ) * ∫ x, ((|c.primP N l t (pr x).1 (pr x).2| + l * |c.primB N l t (pr x).1 (pr x).2|) +
           ‖c.gP N l t (pr x).1 (pr x).2‖) ∂(vlasovMeasure c.f t) ≤
@@ -427,47 +528,44 @@ theorem rows_bound :
     intro pr hA hG
     have core := rows_core (vlasovMeasure c.f t) (shellCount N + 1) N l (tauScale N) (Real.log N)
       M₄ M₇ M₈ (fun k => shellScale N k)
-      (fun k x => rowA c N k l t (pr x).1 (pr x).2) (fun k x => rowG c N k l t (pr x).1 (pr x).2)
-      (fun k x => rowB c N k l t (pr x).1 (pr x).2) (fun k x => rowGc c N k l t (pr x).1 (pr x).2)
+      (fun k x => rowA c Ψ CA N k l t (pr x).1 (pr x).2) (fun k x => rowG c Ψ N k l t (pr x).1 (pr x).2)
+      (fun k x => rowB c N k l t (pr x).1 (pr x).2) (fun k x => CG * l * shellScale N k / N)
       (fun x => |c.primP N l t (pr x).1 (pr x).2| + l * |c.primB N l t (pr x).1 (pr x).2|)
       (fun x => ‖c.gP N l t (pr x).1 (pr x).2‖)
       hNpos hl0 hlτ hτ1 hK hlog1
       (fun k _ => shellScale_pos hN1 k)
       (fun k hk => shellScale_le_four_tau hN1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)))
-      hrs (abs_nonneg _) (abs_nonneg _) (abs_nonneg _)
-      (fun k x => by unfold rowA; positivity)
+      hrs (by positivity) (abs_nonneg _) (abs_nonneg _)
+      (fun k x => rowA_nonneg c Ψ CA hN1 k l t _ _)
       (fun k hk => (hA k hk).1) (fun k hk => (hA k hk).2)
       (fun k hk x => by
         have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-        have := (hcaps k hk' (pr x).1 (pr x).2).1
         have hr := shellScale_pos hN1 k
         have hu := one_le_angleBr ((pr x).1.2 - (pr x).2.2)
-        refine this.trans ?_
+        refine (min_le_right _ _).trans ?_
         have hNr : 0 < (N : ℝ) * shellScale N k := by positivity
-        calc C₄ / (N * shellScale N k * angleBr ((pr x).1.2 - (pr x).2.2))
-            ≤ |C₄| / (N * shellScale N k * angleBr ((pr x).1.2 - (pr x).2.2)) :=
-              div_le_div_of_nonneg_right (le_abs_self _) (by positivity)
-          _ ≤ |C₄| / (N * shellScale N k) :=
-              div_le_div_of_nonneg_left (abs_nonneg _) hNr (by nlinarith))
-      (fun k x => norm_nonneg _) (fun k hk => (hG k hk).1) (fun k hk => (hG k hk).2)
+        calc |CA| / (N * shellScale N k * angleBr ((pr x).1.2 - (pr x).2.2))
+            ≤ |CA| / (N * shellScale N k) :=
+              div_le_div_of_nonneg_left (abs_nonneg _) hNr (by nlinarith)
+          _ ≤ M₄ / (N * shellScale N k) := div_le_div_of_nonneg_right hCAM hNr.le)
+      (fun k x => rowG_nonneg c Ψ hN1 k l hl0.le t _ _) (fun k hk => (hG k hk).1) (fun k hk => (hG k hk).2)
       (fun k x => by unfold rowB; positivity)
       (fun k hk x => by
         have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
         refine (hcaps k hk' (pr x).1 (pr x).2).2.2.2.1.trans ?_
         have : 0 ≤ l * shellScale N k / N := by have := shellScale_pos hN1 k; positivity
         calc C₄ * l * shellScale N k / N = C₄ * (l * shellScale N k / N) := by ring
-          _ ≤ |C₄| * (l * shellScale N k / N) :=
-              mul_le_mul_of_nonneg_right (le_abs_self _) this
+          _ ≤ M₄ * (l * shellScale N k / N) :=
+              mul_le_mul_of_nonneg_right ((le_abs_self _).trans hC₄M) this
           _ = _ := by ring)
-      (fun k x => norm_nonneg _)
+      (fun k x => by have := shellScale_pos hN1 k; have := hCG0; positivity)
       (fun k hk x => by
-        have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-        refine (hcaps k hk' (pr x).1 (pr x).2).2.2.2.2.trans ?_
         have : 0 ≤ l * shellScale N k / N := by have := shellScale_pos hN1 k; positivity
-        calc C₄ * l * shellScale N k / N = C₄ * (l * shellScale N k / N) := by ring
-          _ ≤ |C₄| * (l * shellScale N k / N) :=
-              mul_le_mul_of_nonneg_right (le_abs_self _) this
-          _ = _ := by ring)
+        show CG * l * shellScale N k / N ≤ M₄ * l * shellScale N k / N
+        have : CG * l * shellScale N k / N = CG * (l * shellScale N k / N) := by ring
+        have h2 : M₄ * l * shellScale N k / N = M₄ * (l * shellScale N k / N) := by ring
+        rw [this, h2]
+        exact mul_le_mul_of_nonneg_right hCGM (by assumption))
       (fun x => by positivity)
       (fun x => (hpt (pr x).1 (pr x).2).1)
       (fun x => norm_nonneg _)

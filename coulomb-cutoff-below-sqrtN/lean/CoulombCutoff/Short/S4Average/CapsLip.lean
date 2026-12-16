@@ -402,10 +402,12 @@ theorem AvgCtx.primPB_eq_sum {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ
   · simp only [AvgCtx.primP, AvgCtx.primPQ, eP, Finset.mul_sum]
   · simp only [AvgCtx.primB, AvgCtx.primBQ, eU, Finset.mul_sum]
 
-/-- Majorant of `|P_unc| + l |B_unc|` of shell `k` (`eq:rows`): `N⁻¹ (16 |Ψ| / r_k²) V`, `V` the
-visit time. -/
-noncomputable def rowA (c : AvgCtx) (Ψ : ℝ) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
-  (N : ℝ)⁻¹ * (16 * |Ψ| / shellScale N k ^ 2) * visitTime c N k l t z z'
+/-- Majorant of `|P_unc| + l |B_unc|` of shell `k` (`eq:rows`): the minimum of the visit-time
+bound `N⁻¹ (16 |Ψ| / r_k²) V` (`V` the visit time; integrable in `z'`, `L¹` norm `≲ l r_k / N`) and
+the pointwise cap `|Cs| / (N r_k ⟨u⟩)` of `caps_P` (sup bound `≲ 1 / (N r_k)`). -/
+noncomputable def rowA (c : AvgCtx) (Ψ Cs : ℝ) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
+  min ((N : ℝ)⁻¹ * (16 * |Ψ| / shellScale N k ^ 2) * visitTime c N k l t z z')
+    (|Cs| / (N * shellScale N k * angleBr (z.2 - z'.2)))
 
 /-- Lipschitz constant of the uncentred shell primitive in `v` (`caps_g_lip_explicit`):
 `N⁻¹ (8|Ψ|/r² + 2 L_Q l (2|Ψ|)/r³) V`. -/
@@ -433,20 +435,24 @@ theorem rowG_nonneg (c : AvgCtx) (Ψ : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (
   positivity
 
 /-- `rowA ≥ 0`. -/
-theorem rowA_nonneg (c : AvgCtx) (Ψ : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (l t : ℝ)
-    (z z' : Phase) : 0 ≤ rowA c Ψ N k l t z z' := by
+theorem rowA_nonneg (c : AvgCtx) (Ψ Cs : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (l t : ℝ)
+    (z z' : Phase) : 0 ≤ rowA c Ψ Cs N k l t z z' := by
   have := visitTime_nonneg c N k l t z z'
   have := shellScale_pos hN k
+  have := one_le_angleBr (z.2 - z'.2)
   unfold rowA
-  positivity
+  exact le_min (by positivity) (by positivity)
 
 /-- The uncentred primitives of a shell are dominated by `rowA`. -/
 theorem unc_le_rowA {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : IsCutoffProfile χ)
     (hω : ω ∈ ({1, -1} : Set ℝ)) (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 1 ≤ N) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) {k : ℕ}
-    (hk : k ≤ shellCount N) (z z' : Phase) :
+    (hk : k ≤ shellCount N) {Cs : ℝ} (z z' : Phase)
+    (hcap : |c.primPUncQ (c.shellKernel N k) N l t z z'| +
+        l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤
+        Cs / (N * shellScale N k * angleBr (z.2 - z'.2))) :
     |c.primPUncQ (c.shellKernel N k) N l t z z'| +
-        l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤ rowA c Ψ N k l t z z' := by
+        l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤ rowA c Ψ Cs N k l t z z' := by
   obtain ⟨hc1, hc2, adm⟩ := hc
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
   set r := shellScale N k with hr
@@ -499,7 +505,10 @@ theorem unc_le_rowA {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : 
       _ = _ := one_mul _)
   have bB := norm_intervalIntegral_le_indicator hl0 S hSm F hFb
   have eV : visitTime c N k l t z z' = (volume (S ∩ Set.Ioc 0 l)).toReal := rfl
-  unfold AvgCtx.primPUncQ AvgCtx.primBUncQ rowA
+  refine le_min ?_ (hcap.trans (div_le_div_of_nonneg_right (le_abs_self _) (by
+    have := one_le_angleBr (z.2 - z'.2)
+    positivity)))
+  unfold AvgCtx.primPUncQ AvgCtx.primBUncQ
   rw [eV, abs_mul, abs_mul, abs_of_pos (inv_pos.2 hNpos), abs_of_pos (inv_pos.2 (mul_pos hNpos hl0))]
   simp only [Real.norm_eq_abs] at bP bB
   have e2 : l * (((N : ℝ) * l)⁻¹ * |∫ s in (0 : ℝ)..l, F s|) =
