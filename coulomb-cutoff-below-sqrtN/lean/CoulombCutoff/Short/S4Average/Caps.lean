@@ -643,8 +643,108 @@ theorem shellScale_le_four_tau {N : ℕ} (hN : 1 ≤ N) {k : ℕ} (hk : k ≤ sh
     rw [div_lt_one hε] at h4
     linarith
 
+/-- `χ` is Lipschitz: `χ'` is continuous with support in `[1,2]`. -/
+theorem profile_lipschitz {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ a b, |χ a - χ b| ≤ M * |a - b| := by
+  have hd : Differentiable ℝ χ := hχ.contDiff.differentiable (by norm_num)
+  have hcont : Continuous (deriv χ) := hχ.contDiff.continuous_deriv (by norm_num)
+  have hzero : ∀ x ∉ Set.Icc (1 : ℝ) 2, deriv χ x = 0 := by
+    intro x hx
+    simp only [Set.mem_Icc, not_and_or, not_le] at hx
+    rcases hx with hx | hx
+    · have : χ =ᶠ[nhds x] fun _ => 1 := by
+        filter_upwards [Iio_mem_nhds hx] with y hy using hχ.eq_one y (le_of_lt hy)
+      rw [this.deriv_eq, deriv_const]
+    · have : χ =ᶠ[nhds x] fun _ => 0 := by
+        filter_upwards [Ioi_mem_nhds hx] with y hy using hχ.eq_zero y (le_of_lt hy)
+      rw [this.deriv_eq, deriv_const]
+  have hcs : HasCompactSupport (deriv χ) := HasCompactSupport.intro isCompact_Icc hzero
+  obtain ⟨M, hM⟩ := hcont.bounded_above_of_compact_support hcs
+  refine ⟨max M 0, le_max_right _ _, fun a b => ?_⟩
+  have := Convex.norm_image_sub_le_of_norm_deriv_le (f := χ) (s := Set.univ) (C := max M 0)
+    (fun x _ => hd x) (fun x _ => (hM x).trans (le_max_left _ _)) convex_univ
+    (Set.mem_univ b) (Set.mem_univ a)
+  simpa [Real.norm_eq_abs] using this
+
+/-- `x ↦ χ(|x|/ρ)` is `M/ρ`-Lipschitz. -/
+theorem radial_profile_lip {χ : ℝ → ℝ} {M ρ : ℝ} (hM : 0 ≤ M) (hρ : 0 < ρ)
+    (h : ∀ a b, |χ a - χ b| ≤ M * |a - b|) (x y : Pos) :
+    |χ (‖x‖ / ρ) - χ (‖y‖ / ρ)| ≤ M / ρ * ‖x - y‖ := by
+  refine (h _ _).trans ?_
+  rw [← sub_div, abs_div, abs_of_pos hρ, mul_div_assoc', div_mul_eq_mul_div]
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (abs_norm_sub_norm_le x y) hM) hρ.le
+
+/-- Product rule for Lipschitz bounds, scalar times vector. -/
+theorem smul_lip_bound {φ : Pos → ℝ} {K : Pos → Pos} {A B D : ℝ} (hφ : ∀ x, |φ x| ≤ 1)
+    (hφl : ∀ x y, |φ x - φ y| ≤ A * ‖x - y‖) (hK : ∀ x, ‖K x‖ ≤ B)
+    (hKl : ∀ x y, ‖K x - K y‖ ≤ D * ‖x - y‖) (x y : Pos) :
+    ‖φ x • K x - φ y • K y‖ ≤ (A * B + D) * ‖x - y‖ := by
+  have e : φ x • K x - φ y • K y = (φ x - φ y) • K x + φ y • (K x - K y) := by
+    rw [sub_smul, smul_sub]; abel
+  rw [e]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+  have h1 : |φ x - φ y| * ‖K x‖ ≤ A * ‖x - y‖ * B :=
+    mul_le_mul (hφl x y) (hK x) (norm_nonneg _) ((abs_nonneg _).trans (hφl x y))
+  have h2 : |φ y| * ‖K x - K y‖ ≤ 1 * (D * ‖x - y‖) :=
+    mul_le_mul (hφ y) (hKl x y) (norm_nonneg _) zero_le_one
+  nlinarith
+
+/-- `‖K_ρ(x)‖ ≤ ρ⁻²`. -/
+theorem maxCutoffKernel_norm_le {ω ρ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hρ : 0 < ρ) (x : Pos) :
+    ‖maxCutoffKernel ω ρ x‖ ≤ 1 / ρ ^ 2 := by
+  have hω1 : |ω| = 1 := by
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hω
+    rcases hω with rfl | rfl <;> simp
+  have hm : 0 < max ‖x‖ ρ := lt_of_lt_of_le hρ (le_max_right _ _)
+  unfold maxCutoffKernel
+  rw [norm_smul, Real.norm_eq_abs, abs_mul, hω1, one_mul, abs_of_pos (by positivity)]
+  calc (max ‖x‖ ρ ^ 3)⁻¹ * ‖x‖ ≤ (max ‖x‖ ρ ^ 3)⁻¹ * max ‖x‖ ρ :=
+        mul_le_mul_of_nonneg_left (le_max_left _ _) (by positivity)
+    _ = 1 / (max ‖x‖ ρ) ^ 2 := by field_simp
+    _ ≤ 1 / ρ ^ 2 := one_div_le_one_div_of_le (by positivity)
+        (pow_le_pow_left₀ hρ.le (le_max_right _ _) 2)
+
+/-- Product rule for Lipschitz bounds of two functions bounded by `1`. -/
+theorem mul_lip_bound {a b : Pos → ℝ} {A B : ℝ} (ha : ∀ x, |a x| ≤ 1) (hb : ∀ x, |b x| ≤ 1)
+    (hal : ∀ x y, |a x - a y| ≤ A * ‖x - y‖) (hbl : ∀ x y, |b x - b y| ≤ B * ‖x - y‖)
+    (x y : Pos) : |a x * b x - a y * b y| ≤ (A + B) * ‖x - y‖ := by
+  have e : a x * b x - a y * b y = (a x - a y) * b x + a y * (b x - b y) := by ring
+  rw [e]
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  have h1 : |a x - a y| * |b x| ≤ A * ‖x - y‖ * 1 :=
+    mul_le_mul (hal x y) (hb x) (abs_nonneg _) ((abs_nonneg _).trans (hal x y))
+  have h2 : |a y| * |b x - b y| ≤ 1 * (B * ‖x - y‖) :=
+    mul_le_mul (ha y) (hbl x y) (abs_nonneg _) zero_le_one
+  nlinarith
+
+/-- Lipschitz bound of `φ • K_ρ` with `|φ| ≤ 1`, `φ` `7M/r`-Lipschitz, `ρ ≥ r/2`. -/
+theorem shell_lip_of_repr {Q : Pos → Pos} {φ : Pos → ℝ} {ω ρ r M C₀ : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) (hr : 0 < r) (hρ : r / 2 ≤ ρ)
+    (hrep : ∀ x, Q x = φ x • maxCutoffKernel ω ρ x) (hφ : ∀ x, |φ x| ≤ 1)
+    (hφl : ∀ x y, |φ x - φ y| ≤ 7 * M / r * ‖x - y‖)
+    (hKl : ∀ x y, ‖maxCutoffKernel ω ρ x - maxCutoffKernel ω ρ y‖ ≤ C₀ * (ρ ^ 3)⁻¹ * ‖x - y‖)
+    (x y : Pos) : ‖Q x - Q y‖ ≤ (28 * M + 8 * |C₀|) / r ^ 3 * ‖x - y‖ := by
+  have hρ0 : 0 < ρ := by linarith
+  rw [hrep, hrep]
+  have hKb : ∀ x, ‖maxCutoffKernel ω ρ x‖ ≤ 4 / r ^ 2 := fun x =>
+    (maxCutoffKernel_norm_le hω hρ0 x).trans (by
+      rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith)
+  refine (smul_lip_bound hφ hφl hKb hKl x y).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+  have hinv : (ρ ^ 3)⁻¹ ≤ 8 / r ^ 3 := by
+    refine (inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) hρ 3)).trans (le_of_eq ?_)
+    field_simp; ring
+  have h1 : C₀ * (ρ ^ 3)⁻¹ ≤ |C₀| * (8 / r ^ 3) :=
+    (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)).trans
+      (mul_le_mul_of_nonneg_left hinv (abs_nonneg _))
+  have h2 : 7 * M / r * (4 / r ^ 2) = 28 * M / r ^ 3 := by field_simp; ring
+  rw [h2]
+  calc 28 * M / r ^ 3 + C₀ * (ρ ^ 3)⁻¹ ≤ 28 * M / r ^ 3 + |C₀| * (8 / r ^ 3) := by linarith
+    _ = _ := by ring
+
 /-- The shell kernel is `L_Q r_k⁻³`-Lipschitz, `L_Q` depending only on `χ`.
-Hint: `Q_k = φ_k • maxCutoffKernel ω ρ_k` with `ρ_0 = ε`, `ρ_k = r_{k-1}` (`k ≥ 1`; where
+Proof: `Q_k = φ_k • maxCutoffKernel ω ρ_k` with `ρ_0 = ε`, `ρ_k = r_{k-1}` (`k ≥ 1`; where
 `φ_k ≠ 0`, `|x| ≥ r_{k-1} ≥ ε`, so `K_ε(x) = K_{ρ_k}(x)`), `φ_k(x) = (χ(|x|/r_k) - χ(|x|/r_{k-1}))
 χ(|x|/τ)` (`φ_0 = χ(|x|/ε) χ(|x|/τ)`); `‖φ_k‖ ≤ 1`, `φ_k` is `3M/r_{k-1}`-Lipschitz with
 `M = sup|χ'|` (`profile_lipschitz`, `r_k ≤ 4τ`); `K_ρ` is `4ρ⁻³`-Lipschitz
@@ -653,7 +753,87 @@ theorem shellKernel_lipschitz {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) :
     ∃ LQ : ℝ, 0 ≤ LQ ∧ ∀ c : AvgCtx, c.χ = χ → ∀ ω ∈ ({1, -1} : Set ℝ), c.ω = ω →
       ∀ N : ℕ, 1 ≤ N → ∀ k : ℕ, k ≤ shellCount N → ∀ x y : Pos,
         ‖c.shellKernel N k x - c.shellKernel N k y‖ ≤ LQ / shellScale N k ^ 3 * ‖x - y‖ := by
-  sorry
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hχ
+  obtain ⟨C₀, hC₀⟩ := maxCutoffKernel_isCutoffKernel
+  refine ⟨28 * M + 8 * |C₀|, by positivity, ?_⟩
+  intro c hc ω hω hcω N hN k hk
+  subst hc hcω
+  have hε := shortCutoff_pos hN
+  have hτ := tauScale_pos hN
+  have hr := shellScale_pos hN k
+  have hrτ := shellScale_le_four_tau hN hk
+  have h01 : ∀ s, |c.χ s| ≤ 1 := fun s => by
+    rw [abs_of_nonneg (profile_nonneg hχ _)]; exact profile_le_one hχ _
+  have hbl : ∀ x y, |c.χ (‖x‖ / tauScale N) - c.χ (‖y‖ / tauScale N)| ≤
+      4 * M / shellScale N k * ‖x - y‖ := fun x y =>
+    (radial_profile_lip hM0 hτ hM x y).trans (mul_le_mul_of_nonneg_right
+      (by rw [div_le_div_iff₀ hτ hr]; nlinarith) (norm_nonneg _))
+  rcases Nat.eq_zero_or_pos k with rfl | hk0
+  · have hr0 : shellScale N 0 = shortCutoff N := by simp [shellScale]
+    refine shell_lip_of_repr (φ := fun x => c.χ (‖x‖ / shellScale N 0) * c.χ (‖x‖ / tauScale N))
+      hω hr (by rw [hr0]; linarith) (fun x => ?_) (fun x => ?_) (fun x y => ?_)
+      (hC₀ c.ω hω _ hε).lipschitz
+    · simp only [AvgCtx.shellKernel, AvgCtx.Ktau, ↓reduceIte, smul_smul]
+    · rw [abs_mul]; exact (mul_le_mul (h01 _) (h01 _) (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
+    · refine (mul_lip_bound (fun x => h01 _) (fun x => h01 _)
+        (radial_profile_lip hM0 hr hM) hbl x y).trans
+        (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+      rw [← add_div]; exact div_le_div_of_nonneg_right (by linarith) hr.le
+  · obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0.ne'
+    have hsj := shellScale_succ N j
+    have hrj := shellScale_pos hN j
+    have hεj : shortCutoff N ≤ shellScale N j := by
+      unfold shellScale
+      exact le_mul_of_one_le_left hε.le (one_le_pow₀ (by norm_num))
+    refine shell_lip_of_repr (ρ := shellScale N j)
+      (φ := fun x => (c.χ (‖x‖ / shellScale N (j + 1)) - c.χ (‖x‖ / shellScale N j)) *
+        c.χ (‖x‖ / tauScale N))
+      hω hr (by rw [Nat.succ_eq_add_one, hsj]; linarith) (fun x => ?_) (fun x => ?_)
+      (fun x y => ?_) (hC₀ c.ω hω _ hrj).lipschitz
+    · simp only [AvgCtx.shellKernel, AvgCtx.Ktau, Nat.succ_ne_zero, ↓reduceIte,
+        Nat.succ_eq_add_one, Nat.add_sub_cancel, smul_smul]
+      by_cases hx : ‖x‖ ≤ shellScale N j
+      · have e1 : c.χ (‖x‖ / shellScale N j) = 1 :=
+          hχ.eq_one _ ((div_le_one hrj).2 hx)
+        have e2 : c.χ (‖x‖ / shellScale N (j + 1)) = 1 :=
+          hχ.eq_one _ ((div_le_one (shellScale_pos hN _)).2 (by linarith))
+        rw [e1, e2]; simp
+      · push_neg at hx
+        congr 1
+        unfold maxCutoffKernel
+        rw [max_eq_left (by linarith), max_eq_left hx.le]
+    · rw [abs_mul]
+      refine (mul_le_mul ?_ (h01 _) (abs_nonneg _) zero_le_one).trans_eq (one_mul 1)
+      rw [abs_le]
+      have := profile_nonneg hχ (‖x‖ / shellScale N (j + 1))
+      have := profile_nonneg hχ (‖x‖ / shellScale N j)
+      have := profile_le_one hχ (‖x‖ / shellScale N (j + 1))
+      have := profile_le_one hχ (‖x‖ / shellScale N j)
+      constructor <;> linarith
+    · have ha : ∀ x : Pos, |c.χ (‖x‖ / shellScale N (j + 1)) - c.χ (‖x‖ / shellScale N j)| ≤ 1 := by
+        intro x
+        rw [abs_le]
+        have := profile_nonneg hχ (‖x‖ / shellScale N (j + 1))
+        have := profile_nonneg hχ (‖x‖ / shellScale N j)
+        have := profile_le_one hχ (‖x‖ / shellScale N (j + 1))
+        have := profile_le_one hχ (‖x‖ / shellScale N j)
+        constructor <;> linarith
+      have hal : ∀ x y : Pos, |(c.χ (‖x‖ / shellScale N (j + 1)) - c.χ (‖x‖ / shellScale N j)) -
+          (c.χ (‖y‖ / shellScale N (j + 1)) - c.χ (‖y‖ / shellScale N j))| ≤
+          3 * M / shellScale N (j + 1) * ‖x - y‖ := by
+        intro x y
+        have g1 := radial_profile_lip hM0 (shellScale_pos hN (j + 1)) hM x y
+        have g2 := radial_profile_lip hM0 hrj hM x y
+        have e : M / shellScale N j = 2 * M / shellScale N (j + 1) := by
+          rw [hsj]; field_simp
+        rw [e] at g2
+        have : 3 * M / shellScale N (j + 1) * ‖x - y‖ =
+            M / shellScale N (j + 1) * ‖x - y‖ + 2 * M / shellScale N (j + 1) * ‖x - y‖ := by ring
+        rw [this]
+        refine le_trans (le_of_eq (by ring_nf)) ((abs_sub _ _).trans (add_le_add g1 g2))
+      refine (mul_lip_bound ha (fun x => h01 _) hal hbl x y).trans
+        (mul_le_mul_of_nonneg_right (le_of_eq ?_) (norm_nonneg _))
+      simp only [Nat.succ_eq_add_one]; ring
 
 /-- Continuity in `s` of `ψ_{t+s}(w_s)` on `[0, l]` (joint continuity of `ψ` on `[-1,T+1] × Phase`). -/
 theorem AvgCtx.continuousOn_psi_path {c : AvgCtx} {T c' C Ψ : ℝ} (adm : c.Admissible T c' C Ψ)
