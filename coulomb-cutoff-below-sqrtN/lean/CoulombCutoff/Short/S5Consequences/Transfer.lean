@@ -4,6 +4,8 @@ public import CoulombCutoff.Short.S2Log.Transfer
 public import CoulombCutoff.Short.S2Log.FixedTime
 public import CoulombCutoff.Short.S1Intro.LogBound
 public import CoulombCutoff.Short.S3Product.Parameter
+public import CoulombCutoff.Short.S2Log.Assembly
+public import CoulombCutoff.Short.S4Average.Assembly
 
 /-!
 # Transfer of the estimates for independent points to positive times
@@ -16,7 +18,8 @@ Lean form: if an event `S ⊆ Config N` is exceptional with parameter `A` for th
 `μ_t^{⊗N}` (mass `≤ e^{-A p}`, `p = N^{7/50}`), then the interacting configuration `Z(t)` lies in
 `S` with probability at most `e^{-(A - C) p} + C_D N^{-D}`, where `C` is the constant of
 `eq:log` and `C_D` the `D`-dependent constant of `eq:log`: split on `{λ(t) ≤ C p}`, apply
-`transfer_bound` there (A.S2.7), and `eq:log` (A.S1.2) off it.
+`transfer_bound` there (A.S2.7), and `eq:log` (A.S1.2) off it; `eq:log` is
+`log_bound_of_fixed_time fixed_time_of_averaging`.
 Differs from the paper (Q5, D10): the threshold `B` of `eq:transfer` is the explicit `C` of
 `eq:log`; the statement is for one fixed deterministic time `t ∈ [0, T]` (the time-uniform
 use in §5 is by integration in `t`, or by the stopping argument of §2); the transferred set is
@@ -47,6 +50,35 @@ theorem transfer_fixed_time_estimates :
             initialLaw fin N {Z₀ | Φ t Z₀ ∈ S} ≤
               ENNReal.ofReal (Real.exp (-((A - C) * pScale N))) +
                 ENNReal.ofReal (C_D * (N : ℝ) ^ (-D)) := by
-  sorry
-
+  intro ω hω T hT c hc M B
+  obtain ⟨C, hC⟩ := log_bound_of_fixed_time fixed_time_of_averaging ω hω T hT c hc M B
+  obtain ⟨c', _, Cb, hVP⟩ := vp_bounds_holds ω hω T hT c hc M B
+  refine ⟨C, fun D hD => ?_⟩
+  obtain ⟨C_D, hCD⟩ := hC D hD
+  refine ⟨C_D, fun fin hfin f hf h0 N hN Φ hΦ t ht A _ S hS => ?_⟩
+  have hsub : {Z₀ | Φ t Z₀ ∈ S} ⊆
+      {Z₀ | Φ t Z₀ ∈ S ∧ logRatio Φ f fin t Z₀ ≤ C * pScale N} ∪ badSet Φ f fin T C := by
+    intro Z₀ hZ
+    by_cases h : logRatio Φ f fin t Z₀ ≤ C * pScale N
+    · exact Or.inl ⟨hZ, h⟩
+    · refine Or.inr ⟨t, ht, ?_⟩
+      push Not at h
+      exact h.trans_le (le_abs_self _)
+  have hfm : Measurable (f t) :=
+    (hf.contDiff.continuous.comp (Continuous.prodMk continuous_const continuous_id)).measurable
+  have hpos : ∀ z, 0 < f t z := (hVP fin hfin f hf h0 t ⟨by linarith [ht.1], by linarith [ht.2]⟩).pos
+  have h1 := transfer_bound hfin (measurable_particleFlow hΦ t) (measurable_particleFlow hΦ (-t))
+    hfm hpos (law_particleFlow hfin hΦ (by omega) t) S C
+  calc initialLaw fin N {Z₀ | Φ t Z₀ ∈ S}
+      ≤ initialLaw fin N ({Z₀ | Φ t Z₀ ∈ S ∧ logRatio Φ f fin t Z₀ ≤ C * pScale N} ∪
+          badSet Φ f fin T C) := measure_mono hsub
+    _ ≤ initialLaw fin N {Z₀ | Φ t Z₀ ∈ S ∧ logRatio Φ f fin t Z₀ ≤ C * pScale N} +
+          initialLaw fin N (badSet Φ f fin T C) := measure_union_le _ _
+    _ ≤ ENNReal.ofReal (Real.exp (C * pScale N)) * ENNReal.ofReal (Real.exp (-(A * pScale N))) +
+          ENNReal.ofReal (C_D * (N : ℝ) ^ (-D)) :=
+        add_le_add (h1.trans (mul_le_mul_right hS _)) (hCD fin hfin f hf h0 N hN Φ hΦ)
+    _ = _ := by
+        rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
+        congr 3
+        ring
 end CoulombCutoff

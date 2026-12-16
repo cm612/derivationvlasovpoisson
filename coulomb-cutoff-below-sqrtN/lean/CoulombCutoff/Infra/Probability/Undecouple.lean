@@ -176,7 +176,7 @@ open MeasureTheory ProbabilityTheory
 open scoped ENNReal
 
 /-- Integral of a function of one coordinate under a product probability measure. -/
-theorem integral_pi_eval {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
+theorem integral_pi_eval_real {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
     {N : ℕ} (j : Fin N) (F : α → ℝ) (hF : Measurable F) :
     ∫ W : Fin N → α, F (W j) ∂(Measure.pi fun _ : Fin N => μ) = ∫ y, F y ∂μ := by
   have := (measurePreserving_eval (fun _ : Fin N => μ) j).map_eq
@@ -260,7 +260,7 @@ theorem colouring_integral {α : Type*} [MeasurableSpace α] (μ : Measure α)
   have hHz' : ∀ z, Measurable (fun y => H y z) := fun z => hm.comp (measurable_id.prodMk measurable_const)
   cases hi : σ i <;> cases hj : σ j
   · simp only [hi, hj, Bool.false_eq_true, ↓reduceIte, true_and, and_false]
-    rw [integral_pi_eval μ j (H (Z i)) (hHz _), hc]
+    rw [integral_pi_eval_real μ j (H (Z i)) (hHz _), hc]
   · simp [hi, hj]
   · simp only [hi, hj, Bool.false_eq_true, ↓reduceIte, reduceCtorEq, false_and, and_false]
     by_cases hij : i = j
@@ -270,7 +270,7 @@ theorem colouring_integral {α : Type*} [MeasurableSpace α] (μ : Measure α)
   · simp only [hi, hj, Bool.false_eq_true, ↓reduceIte, reduceCtorEq, false_and, and_false]
     have : ∀ y, H y (Z j) = H (Z j) y := fun y => hs _ _
     simp only [this]
-    rw [integral_pi_eval μ i (H (Z j)) (hHz _), hc]
+    rw [integral_pi_eval_real μ i (H (Z j)) (hHz _), hc]
 
 /-- The colour-`(0,1)` sum is bounded in `L^q` by the decoupled sum (Jensen over the padding sample). -/
 theorem colouring_moment_le {α : Type*} [MeasurableSpace α] (μ : Measure α)

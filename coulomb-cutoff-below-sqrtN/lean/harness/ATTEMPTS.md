@@ -73,3 +73,4 @@
 | 2026-12-16 | A.S4.22 | lastSum_eq_diag_add_triple | orchestrator | 1 | PROVED | Finset.add_sum_erase at k = j |
 | 2026-12-16 | A.S4.16 | restrict_good_cost | orchestrator | 1 | PROVED | difference = ∑_{j∉𝒢}∑_{i∈𝒢} + ∑_{i∉𝒢}∑_{j≠i}; ActiveBounds at the active label (both orders of g in its second clause); 0 ≤ χ ≤ 1 from antitone + boundary values (new IsCutoffProfile.nonneg/le_one) |
 | 2026-12-16 | A.S5.3 | forceDefect_norm_le | orchestrator | 1 | PROVED | ‖K_ε‖ ≤ ε⁻² inline (Caps.maxCutoffKernel_norm_le not imported here; merge in Phase 4), (N-1)/N ≤ 1 |
+| 2026-12-16 | A.S5.1 | transfer_fixed_time_estimates | orchestrator | 1 | PROVED (modulo open upstream nodes) | split on {λ(t) ≤ C p}: `transfer_bound` with b = C (measurability: `measurable_particleFlow`, `hf.contDiff`; positivity: `vp_bounds_holds`; law: `law_particleFlow`), off it `log_bound_of_fixed_time fixed_time_of_averaging`; imports S2Log.Assembly, S4Average.Assembly |

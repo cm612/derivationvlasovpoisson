@@ -34,3 +34,13 @@
 - 2026-12-16 | The uniform a priori field bound A.I5.1 (`vp_field_apriori_bound`) is on the headline's critical path (velocity_decay → vp_bounds → vp_bounds_holds → bootstrap, entropy), not only non-vacuity: route choice and decomposition by lean-expert now, in parallel with §4, instead of "I5 last" | keep I5 last | it is the largest-cost node; its plan decides whether it can be done in this stage or needs a decision under PLAN §431.
 - 2026-12-16 | A.I5.1 route: Pfaffelmoser–Schaeffer–Horst displacement bootstrap (lean-expert, notes/A.I5.1.md), ≈ 3000 lines, keeps the headline's uniform constants (rev4 L160) | Lions–Perthame (needs HLS/weak Young, absent from Mathlib); constants depending on the solution (contradicts rev4 L160, a weakening) | cheapest route that proves the frozen statement. Split into four files so that up to three provers can work on it in parallel; order: Reduction + Frame, bootstrap, Pfaffelmoser, Energy.
 - 2026-12-16 | The user authorised merging to `main` for the rest of session 2: after each verified batch, fast-forward `main` to `claude/inspiring-albattani-2p5tir` (plain push, never force; merge commit if `main` diverges) | keep work on the session branch only | user instruction.
+
+## 2026-12-16 — Duplicate public names (gate)
+Context: importing S2 Assembly and S4 Assembly together failed: `integral_pi_eval` was public in
+both `Infra/Probability/Undecouple` and `Short/S3Product/ForceRows` with different statements, and
+`shellScale_inv_sum_le` in both `S4Average/Pairs` and `S4Average/TimeChange`. Each module compiles
+alone; the root `CoulombCutoff.lean` (imports everything) would not.
+Decision: renamed Undecouple's to `integral_pi_eval_real`; the §4 prover renamed TimeChange's to
+`shellScale_inv_sum_le_two_inv`. New gate `python3 harness/scripts/dup_names.py` after each batch
+(Lean accepts duplicates only when both are theorems with the same statement; remaining such
+duplicates `measurable_coulombKernel`, `one_le_pScale`, `shortCutoff_pos` are merged in Phase 4).
