@@ -104,16 +104,19 @@ theorem transfer_bound_of_measurable {c M B : ℝ} {fin : Phase → ℝ}
   exact fun Z₀ ⟨h1, h2⟩ => ⟨subset_toMeasurable _ _ h1, h2⟩
 
 /-- rev4 `eq:transfer` (R4.2.7; A.S2.7):
-`P(Z(t) ∈ S, λ(t) ≤ B p) ≤ e^{B p} μ_t^{⊗N}(S)`, `p = N^{7/50}`. -/
+`P(Z(t) ∈ S, λ(t) ≤ B p) ≤ e^{B p} μ_t^{⊗N}(S)`, `p = N^{7/50}`.  The measurability of `Φ t`,
+`Φ (-t)` and `f t` is explicit (DEVLOG, Phase 3 session 2): without it the statement fails
+(non-measurable `f t` makes `μ_t` a lower integral); the paper has it from continuity. -/
 theorem transfer_bound {c M B : ℝ} {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin)
     {f : ℝ → Phase → ℝ} {N : ℕ} {Φ : ℝ → Config N → Config N} {t : ℝ}
+    (hΦm : Measurable (Φ t)) (hΦm' : Measurable (Φ (-t))) (hfm : Measurable (f t))
     (hpos : ∀ z, 0 < f t z)
     (hlaw : (initialLaw fin N).map (Φ t) =
       volume.withDensity (fun Z => ENNReal.ofReal (jointDensity Φ fin t Z)))
     (S : Set (Config N)) (b : ℝ) :
     initialLaw fin N {Z₀ | Φ t Z₀ ∈ S ∧ logRatio Φ f fin t Z₀ ≤ b * pScale N} ≤
       ENNReal.ofReal (Real.exp (b * pScale N)) *
-        Measure.pi (fun _ : Fin N => vlasovMeasure f t) S := by
-  sorry
+        Measure.pi (fun _ : Fin N => vlasovMeasure f t) S :=
+  transfer_bound_of_measurable hfin hΦm hΦm' hfm hpos hlaw S b
 
 end CoulombCutoff

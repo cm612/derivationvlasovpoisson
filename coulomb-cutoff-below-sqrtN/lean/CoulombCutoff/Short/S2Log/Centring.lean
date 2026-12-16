@@ -45,13 +45,13 @@ lemma VPBounds.fderiv_logf_slice (hb : VPBounds ω f t c' C) (x v : Pos) :
   exact this.fderiv
 
 /-- The score is the Riesz representative of the velocity derivative of `log f_t`. -/
-lemma score_eq (x v : Pos) : score f t (x, v) =
+lemma score_eq_toDual_symm (x v : Pos) : score f t (x, v) =
     (InnerProductSpace.toDual ℝ Pos).symm (fderiv ℝ (fun v : Pos => Real.log (f t (x, v))) v) := rfl
 
 /-- `|ψ_t| ≤ C` from `‖∇ log f_t‖ ≤ C`. -/
 lemma VPBounds.norm_score_le (hb : VPBounds ω f t c' C) (z : Phase) : ‖score f t z‖ ≤ C := by
   obtain ⟨x, v⟩ := z
-  rw [score_eq, LinearIsometryEquiv.norm_map, hb.fderiv_logf_slice]
+  rw [score_eq_toDual_symm, LinearIsometryEquiv.norm_map, hb.fderiv_logf_slice]
   refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
   have h2 : ‖ContinuousLinearMap.inr ℝ Pos Pos‖ ≤ 1 := by
     refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => ?_
@@ -69,7 +69,7 @@ lemma VPBounds.continuous_score (hb : VPBounds ω f t c' C) : Continuous (score 
   have : score f t = fun z => (InnerProductSpace.toDual ℝ Pos).symm
       ((fderiv ℝ (fun z => Real.log (f t z)) z).comp (ContinuousLinearMap.inr ℝ Pos Pos)) := by
     funext ⟨x, v⟩
-    rw [score_eq, hb.fderiv_logf_slice]
+    rw [score_eq_toDual_symm, hb.fderiv_logf_slice]
   rw [this]
   exact (InnerProductSpace.toDual ℝ Pos).symm.continuous.comp h2
 
@@ -104,7 +104,7 @@ lemma VPBounds.integral_f_smul_score (hb : VPBounds ω f t c' C) (hc : 0 < c') (
     simpa [hg, hL, ← hb.f_eq_exp] using this
   have hinner : ∀ v (h : Pos), inner ℝ h (f t (x, v) • score f t (x, v)) = fderiv ℝ g v h := by
     intro v h
-    rw [(hgd v).fderiv, inner_smul_right, score_eq, real_inner_comm, InnerProductSpace.toDual_symm_apply]
+    rw [(hgd v).fderiv, inner_smul_right, score_eq_toDual_symm, real_inner_comm, InnerProductSpace.toDual_symm_apply]
     rfl
   have hI := hb.integrable_f_score hc x
   have hint0 : ∀ h : Pos, Integrable (fun v : Pos => fderiv ℝ g v h) := fun h => by
@@ -152,7 +152,7 @@ lemma VPBounds.integral_f_inner_score (hb : VPBounds ω f t c' C) (hc : 0 < c') 
     _ = 0 := by rw [this, hb.integral_f_smul_score hc x]; simp
 
 /-- Integrals against `μ_t = f_t dz` are integrals against `f_t`. -/
-lemma integral_vlasovMeasure (hb : VPBounds ω f t c' C) {E : Type*} [NormedAddCommGroup E]
+lemma integral_vlasovMeasure_eq_smul (hb : VPBounds ω f t c' C) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (g : Phase → E) :
     ∫ z, g z ∂(vlasovMeasure f t) = ∫ z, f t z • g z := by
   unfold vlasovMeasure
@@ -204,7 +204,7 @@ theorem projSecond_hQ_score {ω c' C : ℝ} {f : ℝ → Phase → ℝ} {t : ℝ
           exact mul_le_mul (hb.norm_score_le w) (hCQ _) (norm_nonneg _) hb.C_pos.le
       _ = _ := by ring
   unfold projSecond hQ
-  rw [integral_vlasovMeasure hb]
+  rw [integral_vlasovMeasure_eq_smul hb]
   simp only [smul_eq_mul, inner_sub_left, mul_sub]
   rw [integral_sub hI1 hI2]
   rw [hb.integral_f_inner_score hc hBm (M := CQ) (fun y => hCQ _), sub_zero]
@@ -250,7 +250,7 @@ theorem projFirst_projSecond_hQ_score {ω c' C : ℝ} {f : ℝ → Phase → ℝ
   have h1 : ∀ w, projSecond (vlasovMeasure f t) (hQ (score f t) Q) w =
       inner ℝ (score f t w) (A w.1) := fun w => projSecond_hQ_score hb hc hQodd hQm ⟨CQ, hCQ⟩ w
   simp_rw [h1]
-  rw [integral_vlasovMeasure hb]
+  rw [integral_vlasovMeasure_eq_smul hb]
   simpa using hb.integral_f_inner_score hc hAm hAb
 
 

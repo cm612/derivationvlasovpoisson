@@ -254,7 +254,7 @@ lemma norm_maxCutoffKernel_le {ω ε : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (
     _ ≤ (ε ^ 2)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_left₀ hε.le h2 2)
 
 /-- `K_ε` is continuous. -/
-lemma continuous_maxCutoffKernel (ω : ℝ) {ε : ℝ} (hε : 0 < ε) :
+lemma continuous_maxCutoffKernel_of_pos (ω : ℝ) {ε : ℝ} (hε : 0 < ε) :
     Continuous (maxCutoffKernel ω ε) := by
   unfold maxCutoffKernel
   have h : Continuous (fun x : Pos => ω * (max ‖x‖ ε ^ 3)⁻¹) := by
@@ -309,7 +309,7 @@ lemma field_sub_cutoff_aux {ω ε : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hε
     refine Integrable.mono' (hρi.norm.mul_const (ε ^ 2)⁻¹) ?_ (Filter.Eventually.of_forall fun y => ?_)
     · refine (hρc.aestronglyMeasurable).smul ?_
       refine Continuous.aestronglyMeasurable ?_
-      exact (continuous_maxCutoffKernel ω hε).comp (continuous_const.sub continuous_id)
+      exact (continuous_maxCutoffKernel_of_pos ω hε).comp (continuous_const.sub continuous_id)
     · rw [norm_smul]
       exact mul_le_mul_of_nonneg_left (norm_maxCutoffKernel_le hω hε _) (norm_nonneg _)
   have hGρ : Integrable (fun y => ρ y • G (x - y)) := by
