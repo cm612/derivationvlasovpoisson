@@ -25,7 +25,7 @@ Main declaration: `DN_primitive_eq`.
 
 namespace CoulombCutoff
 
-open MeasureTheory Asymptotics
+open MeasureTheory Asymptotics Filter Topology
 
 /-- The pulled-back primitive `R(s, ζ, ζ') = N⁻¹ ∫_s^{s+l} (1 - (u-s)/l) U_{t+u}(φ_{t+u,t} ζ,
 φ_{t+u,t} ζ') du` (plan step (a)): `P^l(t+s, Φ_s Z_i, Φ_s Z_j) = R(s, ζ_i(s), ζ_j(s))` with
@@ -68,7 +68,83 @@ theorem AvgCtx.Rtr_sub_isLittleO {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {
       fun s => s := by
   sorry
 
-/-- Step (c), BLACK BOX (sorry): `ζ_i(s) = φ_{t,t+s}(Φ_s Z_i)` has derivative
+/-- Backward Taylor expansion of the characteristic flow in the starting time. -/
+theorem characteristic_backward_isLittleO {ω : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
+    (h : IsVlasovCharacteristic ω f φ) (t : ℝ) (z₀ : Phase) (w : ℝ → Phase)
+    (hw : Tendsto w (𝓝 0) (𝓝 z₀)) :
+    (fun s : ℝ => φ t (t + s) (w s) - w s +
+        s • (z₀.2, selfField ω f t z₀.1)) =o[𝓝 0] fun s => s := by
+  set V : ℝ → Phase → Phase := fun r y => (y.2, selfField ω f r y.1) with hV
+  have hVc : Continuous (fun p : ℝ × Phase => V p.1 p.2) :=
+    (continuous_snd.comp continuous_snd).prodMk
+      (hf.field_continuous.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
+  have hΘ := h.continuous_aux hf
+  rw [isLittleO_iff]
+  intro η hη
+  obtain ⟨δ, hδ, hVδ⟩ := Metric.continuousAt_iff.1 (hVc.continuousAt (x := (t, z₀))) η hη
+  have hΘc : ContinuousAt (fun p : ℝ × ℝ × Phase => φ p.1 (t + p.2.1) p.2.2) (t, 0, z₀) := by
+    have : Continuous (fun p : ℝ × ℝ × Phase => φ p.1 (t + p.2.1) p.2.2) :=
+      hΘ.comp (continuous_fst.prodMk ((continuous_const.add (continuous_fst.comp continuous_snd)).prodMk
+        (continuous_snd.comp continuous_snd)))
+    exact this.continuousAt
+  obtain ⟨δ', hδ', hΘδ⟩ := Metric.continuousAt_iff.1 hΘc δ hδ
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), |s| < min δ δ' / 2 ∧ dist (w s) z₀ < min δ δ' / 2 := by
+    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), |s| < min δ δ' / 2 := by
+      have : IsOpen {s : ℝ | |s| < min δ δ' / 2} := isOpen_lt continuous_abs continuous_const
+      exact this.mem_nhds (by simp only [Set.mem_ofPred_eq, abs_zero]; positivity)
+    have h2 : ∀ᶠ s in 𝓝 (0 : ℝ), dist (w s) z₀ < min δ δ' / 2 :=
+      (Metric.tendsto_nhds.1 hw) _ (by positivity)
+    exact h1.and h2
+  filter_upwards [hev] with s hs
+  obtain ⟨hs1, hs2⟩ := hs
+  set V0 := V t z₀ with hV0
+  set γ : ℝ → Phase := fun r => φ r (t + s) (w s) with hγ
+  have hmem : ∀ r ∈ Set.uIcc t (t + s), ‖V r (γ r) - V0‖ ≤ η := by
+    intro r hr
+    have hr' : |r - t| ≤ |s| := by
+      have := Set.abs_sub_left_of_mem_uIcc hr
+      simpa using this
+    have hmn : min δ δ' ≤ δ := min_le_left _ _
+    have hmn' : min δ δ' ≤ δ' := min_le_right _ _
+    have hd : dist ((r, s, w s) : ℝ × ℝ × Phase) (t, 0, z₀) < δ' := by
+      rw [Prod.dist_eq, Prod.dist_eq]
+      refine max_lt ?_ (max_lt ?_ ?_)
+      · rw [Real.dist_eq]; linarith
+      · rw [Real.dist_eq]; simp only [sub_zero]; linarith
+      · linarith
+    have h1 := hΘδ hd
+    simp only [hγ] at *
+    have e0 : φ t (t + 0) z₀ = z₀ := by simp [h.self]
+    rw [e0] at h1
+    have hd2 : dist ((r, φ r (t + s) (w s)) : ℝ × Phase) (t, z₀) < δ := by
+      rw [Prod.dist_eq]
+      refine max_lt ?_ h1
+      rw [Real.dist_eq]; linarith
+    have := hVδ hd2
+    simpa [dist_eq_norm] using this.le
+  have hder : ∀ r, HasDerivAt (fun r => γ r - r • V0) (V r (γ r) - V0) r := by
+    intro r
+    have := (h.deriv (t + s) (w s) r).sub ((hasDerivAt_id r).smul_const V0)
+    convert this using 1
+    · rfl
+    · simp [hV, hγ]
+  have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := fun r => γ r - r • V0)
+    (f' := fun r => V r (γ r) - V0) (s := Set.uIcc t (t + s)) (C := η) (x := t + s) (y := t)
+    (fun r _ => (hder r).hasDerivWithinAt) hmem (convex_uIcc _ _)
+    (by simp) (by simp)
+  have e1 : γ (t + s) = w s := by simp [hγ, h.self]
+  have e2 : (γ t - t • V0) - (γ (t + s) - (t + s) • V0) = φ t (t + s) (w s) - w s + s • V0 := by
+    rw [e1]
+    simp only [hγ, add_smul]
+    abel
+  have e3 : ‖γ t - t • V0 - (γ (t + s) - (t + s) • V0)‖ ≤ η * ‖s‖ := by
+    have := key
+    rwa [show t - (t + s) = -s by ring, norm_neg] at this
+  rw [e2] at e3
+  exact e3
+
+/-- Step (c): `ζ_i(s) = φ_{t,t+s}(Φ_s Z_i)` has derivative
 `(0, ΔF_i)` at `0` (particle field minus Vlasov field).  Hint: `φ_{t,r}(z)` is `C¹` in `z`
 (variation equation, `Infra/Flow/Variation.lean`: `flow_differentiableAt`,
 `flow_fderiv_hasDerivAt`; `characteristic_hasFDerivAt` needs an `IsShortDatum` which
@@ -78,7 +154,22 @@ theorem AvgCtx.zeta_hasDerivAt {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} {c : AvgC
     (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (Φ : ℝ → Config N → Config N)
     (hΦ : IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ) (t : ℝ) (Z : Config N) (i : Fin N) :
     HasDerivAt (fun s : ℝ => c.φ t (t + s) (Φ s Z i)) ((0 : Pos), forceDefect c.ω c.f t Z i) 0 := by
-  sorry
+  have hsol := hc.2.2.sol
+  have hchar := hc.2.2.char
+  have hω : c.ω = ω := hc.2.1
+  have hw : HasDerivAt (fun s => Φ s Z i) ((Z i).2, particleForce (maxCutoffKernel ω (shortCutoff N)) Z i) 0 := by
+    have := (hasDerivAt_pi.1 (hΦ.deriv Z 0)) i
+    simpa [particleField, hΦ.zero] using this
+  have hlo := characteristic_backward_isLittleO hsol hchar t (Φ 0 Z i) (fun s => Φ s Z i)
+    hw.continuousAt.tendsto
+  rw [hasDerivAt_iff_isLittleO_nhds_zero] at hw ⊢
+  have e0 : c.φ t (t + 0) (Φ 0 Z i) = Z i := by simp [hchar.self, hΦ.zero]
+  have hlo' := hlo.add hw
+  refine hlo'.congr_left (fun s => ?_)
+  rw [zero_add, e0]
+  simp only [hΦ.zero, forceDefect, hω]
+  ext <;> simp <;> ring
+
 
 /-- Step (d), BLACK BOX (sorry): for a.e. `(z, z')`, `(z, z') ↦ P^l_t(z, z')` is (jointly)
 differentiable with `v`-partial gradients `g_{zz'}` and `g_{z'z}` (the second by the symmetry

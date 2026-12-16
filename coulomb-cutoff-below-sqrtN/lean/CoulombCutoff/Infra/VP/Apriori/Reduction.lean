@@ -82,7 +82,27 @@ theorem IsClassicalVPSolutionOn.comp_flow_eq {ω : ℝ} {J : Set ℝ} {f : ℝ �
     (hderiv : ∀ t z s, HasDerivAt (fun r => φ r t z) ((φ s t z).2, G s (φ s t z).1) s)
     (hG : ∀ s ∈ Icc 0 T₀, G s = selfField ω f s) (hself : ∀ t z, φ t t z = z) :
     ∀ s ∈ Icc 0 T₀, ∀ t ∈ Icc 0 T₀, ∀ z, f s (φ s t z) = f t z := by
-  sorry
+  intro s hs t ht z
+  have hIJ : Icc 0 T₀ ⊆ J := hf.ordConnected.out h0 hT₀
+  have hd : ∀ r ∈ Icc 0 T₀, HasDerivAt (fun r => f r (φ r t z)) 0 r := fun r hr => by
+    have hrJ : r ∈ J := hIJ hr
+    have hcurve : HasDerivAt (fun r => (r, φ r t z))
+        (1, ((φ r t z).2, selfField ω f r (φ r t z).1)) r := by
+      have := (hasDerivAt_id r).prodMk (hderiv t z r)
+      rwa [hG r hr] at this
+    have hdiff : DifferentiableAt ℝ (fun p : ℝ × Phase => f p.1 p.2) (r, φ r t z) :=
+      (hf.contDiffOn.differentiableOn one_ne_zero _ ⟨hrJ, mem_univ _⟩).differentiableAt
+        ((hf.isOpen.prod isOpen_univ).mem_nhds ⟨hrJ, mem_univ _⟩)
+    have := hdiff.hasFDerivAt.comp_hasDerivAt r hcurve
+    have e := hf.equation r hrJ (φ r t z).1 (φ r t z).2
+    exact this.congr_deriv (by simpa using e)
+  have hconst := constant_of_has_deriv_right_zero (f := fun r => f r (φ r t z)) (a := 0) (b := T₀)
+    (fun r hr => (hd r hr).continuousAt.continuousWithinAt)
+    (fun r hr => (hd r ⟨hr.1, hr.2.le⟩).hasDerivWithinAt)
+  have h1 := hconst s hs
+  have h2 := hconst t ht
+  simp only [hself] at h2
+  rw [h1, ← h2]
 
 /-- A classical solution on `J ∋ 0, T₀` with `f 0 = f_in` has a Lagrangian frame on `[0, T₀]`. -/
 theorem exists_vpFlowOn {ω : ℝ} {J : Set ℝ} {f : ℝ → Phase → ℝ} {fin : Phase → ℝ} {T₀ : ℝ}
