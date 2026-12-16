@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) skeleton not started.
-Counts: 107 open sorry declarations, 517 proved, 124 files
+Counts: 59 open sorry declarations, 904 proved, 129 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 Resume notes (2026-12-16, session 2, checkpoint):
@@ -25,69 +25,33 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | Node | Label | Lean name | File | Risk | State | Level | Attempts | Deviations | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | A.I1.6 |  | ode_unique_of_logLipschitz | CoulombCutoff/Infra/Flow/Osgood.lean:28 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.7 |  | norm_kernelConv_sub_cutoffConv_le | CoulombCutoff/Infra/Potential/CutoffError.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.4 |  | differentiableAt_kernelConv | CoulombCutoff/Infra/Potential/Derivative.lean:25 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.4 |  | fderiv_kernelConv_apply | CoulombCutoff/Infra/Potential/Derivative.lean:33 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.6 |  | norm_iteratedFDeriv_two_kernelConv_le | CoulombCutoff/Infra/Potential/Hessian.lean:29 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.5 |  | holder_fderiv_kernelConv | CoulombCutoff/Infra/Potential/Holder.lean:29 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.1 |  | selfField_eq_kernelConv | CoulombCutoff/Infra/Potential/LocalIntegrability.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.1 |  | integrableOn_rpow_norm_ball | CoulombCutoff/Infra/Potential/LocalIntegrability.lean:37 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.1 |  | integral_rpow_norm_ball | CoulombCutoff/Infra/Potential/LocalIntegrability.lean:42 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.1 |  | integrableOn_coulombKernel_ball | CoulombCutoff/Infra/Potential/LocalIntegrability.lean:47 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.1 |  | integral_norm_coulombKernel_ball | CoulombCutoff/Infra/Potential/LocalIntegrability.lean:52 | M | SKELETON | L0 | 0 |  |  |
+| A.I3.5 |  | exists_regularisation | CoulombCutoff/Infra/Potential/Holder.lean:39 | M | SKELETON | L0 | 0 |  |  |
 | A.I3.3 |  | kernelConv_logLipschitz | CoulombCutoff/Infra/Potential/LogLipschitz.lean:25 |  | SKELETON | L0 | 0 |  |  |
-| A.I3.8 |  | lintegral_sq_schur_le | CoulombCutoff/Infra/Potential/Schur.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.8 |  | eLpNorm_integral_operator_le_of_schur | CoulombCutoff/Infra/Potential/Schur.lean:42 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.2 |  | integrable_kernelConv_integrand | CoulombCutoff/Infra/Potential/SupBound.lean:24 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.2 |  | norm_kernelConv_le | CoulombCutoff/Infra/Potential/SupBound.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| A.I3.2 |  | norm_kernelConv_le_one | CoulombCutoff/Infra/Potential/SupBound.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.2 |  | bernstein_row_conditional | CoulombCutoff/Infra/Probability/BernsteinRow.lean:25 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.10 |  | klDiv_withDensity_eq_integral_log | CoulombCutoff/Infra/Probability/Entropy.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.10 |  | isParticleFlow_comp_perm | CoulombCutoff/Infra/Probability/Entropy.lean:42 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.10 |  | jointDensity_exchangeable | CoulombCutoff/Infra/Probability/Entropy.lean:48 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.10 |  | law_exchangeable | CoulombCutoff/Infra/Probability/Entropy.lean:55 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.10 |  | klDiv_law_eq_integral_logRatio | CoulombCutoff/Infra/Probability/Entropy.lean:65 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.7 |  | khintchine_rademacher | CoulombCutoff/Infra/Probability/Khintchine.lean:21 | H | SKELETON | L0 | 0 |  |  |
-| A.I6.9 |  | klDiv_marginal_blocks_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:27 |  | SKELETON | L0 | 0 |  |  |
-| A.I6.9 |  | klDiv_marginal_mul_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:36 |  | SKELETON | L0 | 0 |  |  |
-| A.I6.5 |  | glz_undecoupled_moment | CoulombCutoff/Infra/Probability/Undecouple.lean:25 | M | SKELETON | L0 | 0 |  |  |
-| A.I5.1 |  | vp_field_apriori_bound | CoulombCutoff/Infra/VP/AprioriBound.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I5.1 |  | vp_density_apriori_bound | CoulombCutoff/Infra/VP/AprioriBound.lean:40 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.3 |  | vp_mass_eq_one | CoulombCutoff/Infra/VP/Bounds.lean:37 | H | SKELETON | L0 | 0 |  |  |
-| A.I4.4 |  | velocity_decay | CoulombCutoff/Infra/VP/Bounds.lean:45 |  | SKELETON | L0 | 0 |  |  |
-| A.I4.5 |  | characteristic_hasFDerivAt | CoulombCutoff/Infra/VP/Bounds.lean:53 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.5 |  | characteristic_contDiff_two | CoulombCutoff/Infra/VP/Bounds.lean:64 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.5 |  | characteristic_inverse_holder | CoulombCutoff/Infra/VP/Bounds.lean:78 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.5 |  | vpSolution_contDiff_two | CoulombCutoff/Infra/VP/Bounds.lean:91 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.6 |  | norm_logGrad_le | CoulombCutoff/Infra/VP/Bounds.lean:99 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.7 |  | norm_selfField_C2_le | CoulombCutoff/Infra/VP/Bounds.lean:109 | M | SKELETON | L0 | 0 |  |  |
-|  |  | vp_bounds | CoulombCutoff/Infra/VP/Bounds.lean:122 |  | SKELETON | L0 | 0 |  |  |
-| A.I4.1 |  | exists_vlasovCharacteristic | CoulombCutoff/Infra/VP/Characteristics.lean:27 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.1 |  | IsVlasovCharacteristic.unique | CoulombCutoff/Infra/VP/Characteristics.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.1 |  | IsVlasovCharacteristic.comp | CoulombCutoff/Infra/VP/Characteristics.lean:38 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.1 |  | IsVlasovCharacteristic.continuous | CoulombCutoff/Infra/VP/Characteristics.lean:45 | M | SKELETON | L0 | 0 |  |  |
+|  |  | IsVPFlowOn.energy_identity | CoulombCutoff/Infra/VP/Apriori/Energy.lean:672 |  | SKELETON | L0 | 0 |  |  |
+|  |  | IsVPFlowOn.kinetic_le | CoulombCutoff/Infra/VP/Apriori/Energy.lean:929 |  | SKELETON | L0 | 0 |  |  |
+| A.I4.3 |  | vp_mass_eq_one | CoulombCutoff/Infra/VP/Bounds.lean:38 | H | SKELETON | L0 | 0 |  |  |
+| A.I4.4 |  | velocity_decay | CoulombCutoff/Infra/VP/Bounds.lean:46 |  | SKELETON | L0 | 0 |  |  |
+| A.I4.4 |  | velocity_exp_moment | CoulombCutoff/Infra/VP/Bounds.lean:56 |  | SKELETON | L0 | 0 |  |  |
+| A.I4.5 |  | characteristic_hasFDerivAt | CoulombCutoff/Infra/VP/Bounds.lean:65 | M | SKELETON | L0 | 0 |  |  |
+| A.I4.5 |  | characteristic_contDiff_two | CoulombCutoff/Infra/VP/Bounds.lean:76 | M | SKELETON | L0 | 0 |  |  |
+| A.I4.5 |  | characteristic_inverse_holder | CoulombCutoff/Infra/VP/Bounds.lean:90 | M | SKELETON | L0 | 0 |  |  |
+| A.I4.5 |  | vpSolution_contDiff_two | CoulombCutoff/Infra/VP/Bounds.lean:103 | M | SKELETON | L0 | 0 |  |  |
+| A.I4.6 |  | norm_logGrad_le | CoulombCutoff/Infra/VP/Bounds.lean:111 | M | SKELETON | L0 | 0 |  |  |
+| A.I4.7 |  | norm_selfField_C2_le | CoulombCutoff/Infra/VP/Bounds.lean:121 | M | SKELETON | L0 | 0 |  |  |
+|  |  | vp_bounds | CoulombCutoff/Infra/VP/Bounds.lean:134 |  | SKELETON | L0 | 0 |  |  |
 | A.I5.3 |  | vp_global_existence_forward | CoulombCutoff/Infra/VP/GlobalExistence.lean:20 | M | SKELETON | L0 | 0 |  |  |
 | A.I5.2 |  | vp_local_existence | CoulombCutoff/Infra/VP/LocalExistence.lean:24 | M | SKELETON | L0 | 0 |  |  |
 | A.I5.5 |  | exists_vpSolution_of_isShortDatum | CoulombCutoff/Infra/VP/NonVacuity.lean:22 | M | SKELETON | L0 | 0 |  |  |
-| A.Set.10 |  | isClassicalVPSolution_iff_on_univ | CoulombCutoff/Infra/VP/SolutionOn.lean:54 | M | SKELETON | L0 | 0 |  |  |
-| A.I5.5 |  | vp_solution_unique_on | CoulombCutoff/Infra/VP/SolutionOn.lean:60 | M | SKELETON | L0 | 0 |  |  |
-| A.I5.5 |  | exists_vpSolution_on_union | CoulombCutoff/Infra/VP/SolutionOn.lean:67 | M | SKELETON | L0 | 0 |  |  |
-| A.I5.4 |  | IsClassicalVPSolutionOn.timeReverse | CoulombCutoff/Infra/VP/TimeReversal.lean:22 | L | SKELETON | L0 | 0 |  |  |
-| A.I5.4 |  | IsShortDatum.reflect | CoulombCutoff/Infra/VP/TimeReversal.lean:29 | L | SKELETON | L0 | 0 |  |  |
-| A.I4.2 |  | vpSolution_comp_characteristic | CoulombCutoff/Infra/VP/Transport.lean:25 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.2 |  | vpSolution_pos | CoulombCutoff/Infra/VP/Transport.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| A.I4.3 |  | measurePreserving_characteristic | CoulombCutoff/Infra/VP/Transport.lean:40 | H | SKELETON | L0 | 0 |  |  |
-| A.I4.3 |  | map_characteristic_eq | CoulombCutoff/Infra/VP/Transport.lean:49 | H | SKELETON | L0 | 0 |  |  |
+| A.I5.5 |  | vp_solution_unique_on | CoulombCutoff/Infra/VP/SolutionOn.lean:77 | M | SKELETON | L0 | 0 |  |  |
+| A.I5.5 |  | exists_vpSolution_on_union | CoulombCutoff/Infra/VP/SolutionOn.lean:84 | M | SKELETON | L0 | 0 |  |  |
 | A.I5.5 |  | shortMainNonVacuity_holds | CoulombCutoff/MainTheorem.lean:25 | M | SKELETON | L0 | 0 |  |  |
 | A.Set.13 |  | IsShortDatum.isLongDatum | CoulombCutoff/Setting/Data.lean:83 |  | SKELETON | L0 | 0 |  |  |
 | A.S1.5 |  | closeEncounter_prob_formula | CoulombCutoff/Short/S1Intro/Dichotomy.lean:39 |  | SKELETON | L0 | 0 |  |  |
 | A.S1.5 |  | q_r_asymp | CoulombCutoff/Short/S1Intro/Dichotomy.lean:50 |  | SKELETON | L0 | 0 |  |  |
 | A.S1.4 |  | closeEncounterDichotomy | CoulombCutoff/Short/S1Intro/Dichotomy.lean:62 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.16 |  | log_bound_of_fixed_time | CoulombCutoff/Short/S2Log/Assembly.lean:30 | H | SKELETON | L0 | 0 |  |  |
-| A.S1.1 |  | main_of_fixedTime | CoulombCutoff/Short/S2Log/Assembly.lean:39 | H | SKELETON | L0 | 0 |  |  |
-| A.S2.1 |  | vp_bounds_holds | CoulombCutoff/Short/S2Log/Bounds.lean:62 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.14 |  | entropy_le_of_log_bound | CoulombCutoff/Short/S2Log/EntropyBound.lean:37 |  | SKELETON | L0 | 0 |  |  |
-| A.S2.15 |  | tv_marginal_le | CoulombCutoff/Short/S2Log/TVDeduction.lean:23 | M | SKELETON | L0 | 0 |  |  |
+| A.S2.1 |  | vp_bounds_holds | CoulombCutoff/Short/S2Log/Bounds.lean:67 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.10 |  | active_bound | CoulombCutoff/Short/S4Average/Active.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | averaging_core | CoulombCutoff/Short/S4Average/Assembly.lean:80 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | fixed_time_of_averaging | CoulombCutoff/Short/S4Average/Assembly.lean:101 | H | SKELETON | L0 | 0 |  |  |
@@ -95,41 +59,29 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.S4.21 |  | colourSum_expectation | CoulombCutoff/Short/S4Average/Colouring.lean:60 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.17 |  | common_label_expectation | CoulombCutoff/Short/S4Average/CommonLabel.lean:35 |  | SKELETON | L0 | 0 |  |  |
 | A.S4.17 |  | common_label_bound | CoulombCutoff/Short/S4Average/CommonLabel.lean:46 |  | SKELETON | L0 | 0 |  |  |
-| A.S4.1 |  | exists_cutoffProfile | CoulombCutoff/Short/S4Average/Defs.lean:57 | M | SKELETON | L0 | 0 |  |  |
-|  |  | forceDefect_eq_sum_Cik | CoulombCutoff/Short/S4Average/Defs.lean:141 |  | SKELETON | L0 | 0 |  |  |
-|  |  | UQ_add | CoulombCutoff/Short/S4Average/Defs.lean:148 |  | SKELETON | L0 | 0 |  |  |
-| A.S4.11 |  | Gamma_bound | CoulombCutoff/Short/S4Average/Gamma.lean:30 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.12 |  | goodSet_exists | CoulombCutoff/Short/S4Average/Good.lean:45 | H | SKELETON | L0 | 0 |  |  |
-| A.S4.7 |  | Hvisit_row_le | CoulombCutoff/Short/S4Average/Hdef.lean:38 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.20 |  | two_partner_tail | CoulombCutoff/Short/S4Average/LaplaceTail.lean:36 | H | SKELETON | L0 | 0 |  |  |
-| A.S4.22 |  | lastSum_eq_diag_add_triple | CoulombCutoff/Short/S4Average/Last.lean:30 |  | SKELETON | L0 | 0 |  |  |
-| A.S4.22 |  | last_sum_le | CoulombCutoff/Short/S4Average/Last.lean:36 |  | SKELETON | L0 | 0 |  |  |
-| A.S4.15 |  | long_sum_le | CoulombCutoff/Short/S4Average/LongSum.lean:30 | H | SKELETON | L0 | 0 |  |  |
-| A.S4.6 |  | pairs_bound | CoulombCutoff/Short/S4Average/Pairs.lean:32 | H | SKELETON | L0 | 0 |  |  |
+| A.S4.22 |  | last_sum_le | CoulombCutoff/Short/S4Average/Last.lean:42 |  | SKELETON | L0 | 0 |  |  |
+|  |  | long_sum_high_centred | CoulombCutoff/Short/S4Average/LongSum.lean:310 |  | SKELETON | L0 | 0 |  |  |
+|  |  | long_sum_high_omitted | CoulombCutoff/Short/S4Average/LongSum.lean:328 |  | SKELETON | L0 | 0 |  |  |
 | A.S4.1 |  | centred_primitive | CoulombCutoff/Short/S4Average/Primitives.lean:25 | M | SKELETON | L0 | 0 |  |  |
-| A.S4.16 |  | restrict_good_cost | CoulombCutoff/Short/S4Average/Restrict.lean:33 | L | SKELETON | L0 | 0 |  |  |
-| A.S4.5 |  | rows_bound | CoulombCutoff/Short/S4Average/Rows.lean:28 | M | SKELETON | L0 | 0 |  |  |
-| A.S4.13 |  | time_change_rows | CoulombCutoff/Short/S4Average/TimeChange.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| A.S4.2 |  | DN_primitive_eq | CoulombCutoff/Short/S4Average/Translation.lean:31 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.19 |  | two_partner_second_moment | CoulombCutoff/Short/S4Average/TwoPartners.lean:32 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.18 |  | two_time_integral_le | CoulombCutoff/Short/S4Average/TwoTime.lean:29 | H | SKELETON | L0 | 0 |  |  |
-| A.S4.8 |  | visit_implies_H | CoulombCutoff/Short/S4Average/VisitH.lean:23 | M | SKELETON | L0 | 0 |  |  |
-| A.S4.14 |  | DN_weight_le | CoulombCutoff/Short/S4Average/WeightDeriv.lean:32 |  | SKELETON | L0 | 0 |  |  |
-| A.S4.14 |  | DN_weight_eq_zero | CoulombCutoff/Short/S4Average/WeightDeriv.lean:47 |  | SKELETON | L0 | 0 |  |  |
+|  |  | rowH_flow_lipschitz | CoulombCutoff/Short/S4Average/WeightDeriv.lean:139 |  | SKELETON | L0 | 0 |  |  |
+| A.S4.14 |  | velocity_tail_exceptional | CoulombCutoff/Short/S4Average/WeightDeriv.lean:154 |  | SKELETON | L0 | 0 |  |  |
+| A.S4.14 |  | weight_deriv_bound_on_good | CoulombCutoff/Short/S4Average/WeightDeriv.lean:173 |  | SKELETON | L0 | 0 |  |  |
 | A.S5.9 |  | adjoint_solution_C2b | CoulombCutoff/Short/S5Consequences/Adjoint.lean:77 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.5 |  | encounter_prob_le | CoulombCutoff/Short/S5Consequences/Encounters.lean:64 | M | SKELETON | L0 | 0 |  |  |
 | A.S5.10 |  | fluct_derivative_identity | CoulombCutoff/Short/S5Consequences/FluctIdentity.lean:50 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.11 |  | fluctCovMatrix_posSemidef | CoulombCutoff/Short/S5Consequences/Fluctuations.lean:64 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.11 |  | fluctuation_clt_holds | CoulombCutoff/Short/S5Consequences/Fluctuations.lean:89 | H | SKELETON | L0 | 0 |  |  |
-| A.S5.3 |  | forceDefect_norm_le | CoulombCutoff/Short/S5Consequences/ForceDefect.lean:36 |  | SKELETON | L0 | 0 |  |  |
-| A.S5.3 |  | E_forceDefect_sq_le | CoulombCutoff/Short/S5Consequences/ForceDefect.lean:43 |  | SKELETON | L0 | 0 |  |  |
+| A.S5.3 |  | E_forceDefect_sq_le | CoulombCutoff/Short/S5Consequences/ForceDefect.lean:69 |  | SKELETON | L0 | 0 |  |  |
 | A.S5.4 |  | sup_Z_sub_barZ_sq_le | CoulombCutoff/Short/S5Consequences/Gronwall.lean:36 | M | SKELETON | L0 | 0 |  |  |
 | A.S5.6 |  | velocity_param_le | CoulombCutoff/Short/S5Consequences/Neighbours.lean:49 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.6 |  | neighbour_count_param_le | CoulombCutoff/Short/S5Consequences/Neighbours.lean:57 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.6 |  | neighbour_sum_param_le | CoulombCutoff/Short/S5Consequences/Neighbours.lean:68 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.6 |  | neighbour_sum_le | CoulombCutoff/Short/S5Consequences/Neighbours.lean:78 | H | SKELETON | L0 | 0 |  |  |
 | A.S5.2 |  | trajectory_error_holds | CoulombCutoff/Short/S5Consequences/Trajectories.lean:82 | M | SKELETON | L0 | 0 |  |  |
-| A.S5.1 |  | transfer_fixed_time_estimates | CoulombCutoff/Short/S5Consequences/Transfer.lean:39 | M | SKELETON | L0 | 0 |  |  |
 | A.S5.7 |  | visit_contributes_to_H | CoulombCutoff/Short/S5Consequences/Traversal.lean:30 | H | SKELETON | L0 | 0 |  |  |
 
 ## Fable log
