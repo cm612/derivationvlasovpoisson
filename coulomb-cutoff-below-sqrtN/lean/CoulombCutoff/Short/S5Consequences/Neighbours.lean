@@ -50,7 +50,43 @@ theorem velocity_param_le (c' C : ℝ) (hc' : 0 < c') :
     ∀ ω : ℝ, ∀ A : ℝ, 1 ≤ A → ∃ N₀ : ℕ, ∃ C_A : ℝ, ∀ N : ℕ, N₀ ≤ N →
       ∀ (f : ℝ → Phase → ℝ) (t : ℝ), VPBounds ω f t c' C →
         ParamExceptional A N (vlasovMeasure f t) {Z | ∃ i, C_A * pScale N < ‖(Z i).2‖} := by
-  sorry
+  intro ω A hA
+  set K : ℝ := Real.log (max C 1) with hK
+  have hK0 : 0 ≤ K := Real.log_nonneg (le_max_right _ _)
+  refine ⟨1, (A + 8 + K) / c', ?_⟩
+  intro N hN f t hb
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hp1 := one_le_pScale hN
+  have hlog := log_le_eight_mul_pScale hN
+  set R := (A + 8 + K) / c' * pScale N with hR
+  have hset : {Z : Config N | ∃ i, R < ‖(Z i).2‖} = ⋃ i : Fin N,
+      (fun Z : Config N => Z i) ⁻¹' {z : Phase | R < ‖z.2‖} := by
+    ext Z; simp
+  unfold ParamExceptional
+  rw [hset]
+  refine (measure_iUnion_fintype_le _ _).trans ?_
+  have hone : ∀ i : Fin N, Measure.pi (fun _ : Fin N => vlasovMeasure f t)
+      ((fun Z : Config N => Z i) ⁻¹' {z : Phase | R < ‖z.2‖}) =
+      vlasovMeasure f t {z | R < ‖z.2‖} := by
+    intro i
+    have := vlasovMeasure_isProbability hb
+    exact (measurePreserving_eval (fun _ : Fin N => vlasovMeasure f t) i).measure_preimage
+      (measurableSet_lt measurable_const measurable_snd.norm).nullMeasurableSet
+  simp only [hone]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  refine (mul_le_mul' le_rfl (vlasovMeasure_vel_tail_le hb hc' R)).trans ?_
+  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul hNpos.le]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hCK : C ≤ Real.exp K := by
+    rw [hK, Real.exp_log (lt_of_lt_of_le one_pos (le_max_right _ _))]; exact le_max_left _ _
+  have hNe : (N : ℝ) = Real.exp (Real.log N) := (Real.exp_log hNpos).symm
+  have hcR : c' * R = (A + 8 + K) * pScale N := by rw [hR]; field_simp
+  have hexp : (N : ℝ) * (Real.exp (-(c' * R)) * Real.exp K) ≤ Real.exp (-(A * pScale N)) := by
+    rw [hNe, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp, hcR]
+    nlinarith [mul_nonneg hK0 (sub_nonneg.2 hp1)]
+  calc (N : ℝ) * (Real.exp (-(c' * R)) * C) ≤ N * (Real.exp (-(c' * R)) * Real.exp K) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hCK (Real.exp_pos _).le) hNpos.le
+    _ ≤ _ := hexp
 
 /-- Each particle has `O_A(N r³ + p)` neighbours within `2r`, with parameter `A`, for
 `r ∈ [ε, 1]` (Bernstein conditionally on the row centre; A.S5.6). -/
@@ -61,7 +97,49 @@ theorem neighbour_count_param_le (c' C : ℝ) (hc' : 0 < c') :
           ParamExceptional A N (vlasovMeasure f t)
             {Z | ∃ i : Fin N, C_A * ((N : ℝ) * r ^ 3 + pScale N) <
               ((Finset.univ.filter (fun j : Fin N => j ≠ i ∧ ‖(Z i).1 - (Z j).1‖ ≤ 2 * r)).card : ℝ)} := by
-  sorry
+  intro ω A hA
+  obtain ⟨Mb, hMb, hball⟩ := ball_mass_le (C := C) hc'
+  refine ⟨1, 16 * Mb + 2 * A + 16, ?_⟩
+  intro N hN f t hb r hr
+  have := vlasovMeasure_isProbability hb
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hp1 := one_le_pScale hN
+  have hlog := log_le_eight_mul_pScale hN
+  have hr0 : 0 ≤ r := (shortCutoff_pos hN).le.trans hr.1
+  set h : Phase → Phase → ℝ := fun z z' => if ‖z.1 - z'.1‖ ≤ 2 * r then 1 else 0 with hhdef
+  have hh : Measurable (Function.uncurry h) := by
+    have hs : MeasurableSet {p : Phase × Phase | ‖p.1.1 - p.2.1‖ ≤ 2 * r} :=
+      (isClosed_le (by fun_prop) continuous_const).measurableSet
+    exact Measurable.ite hs measurable_const measurable_const
+  have h0 : ∀ z z', h z z' ∈ Set.Icc (0 : ℝ) 1 := fun z z' => by
+    simp only [hhdef]; split_ifs <;> norm_num
+  have hCm : ∀ z, (N : ℝ) * ∫ z', h z z' ∂(vlasovMeasure f t) ≤ N * (Mb * (2 * r) ^ 3) := by
+    intro z
+    refine mul_le_mul_of_nonneg_left (le_of_eq_of_le ?_ (hball ω f t hb z.1 (2 * r) (by positivity)))
+      hNpos.le
+    refine integral_congr_ae (ae_of_all _ fun z' => ?_)
+    have hd : dist z'.1 z.1 = ‖z.1 - z'.1‖ := by rw [dist_eq_norm, norm_sub_rev]
+    by_cases hc : ‖z.1 - z'.1‖ ≤ 2 * r
+    · simp [hhdef, hc, Metric.mem_closedBall, hd]
+    · simp [hhdef, hc, Metric.mem_closedBall, hd]
+  have key := pi_row_union_nonneg (vlasovMeasure f t) hN h hh 1 one_pos h0 _ hCm
+    (A * pScale N) (by nlinarith)
+  unfold ParamExceptional
+  refine le_trans (measure_mono fun Z hZ => ?_) key
+  obtain ⟨i, hi⟩ := hZ
+  refine ⟨i, ?_⟩
+  have hcard : ((Finset.univ.filter (fun j : Fin N => j ≠ i ∧ ‖(Z i).1 - (Z j).1‖ ≤ 2 * r)).card : ℝ)
+      = ∑ k ∈ Finset.univ.erase i, h (Z i) (Z k) := by
+    rw [Finset.card_filter, Nat.cast_sum]
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+    simp only [hhdef, ne_eq, not_true_eq_false, false_and, ite_false, Nat.cast_zero, zero_add]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have hki : k ≠ i := Finset.ne_of_mem_erase hk
+    by_cases hc : ‖(Z i).1 - (Z k).1‖ ≤ 2 * r <;> simp [hki, hc]
+  rw [hcard] at hi
+  refine le_trans ?_ hi.le
+  have hr3 : 0 ≤ (N : ℝ) * r ^ 3 := by positivity
+  nlinarith [mul_nonneg hMb hr3]
 
 /-- **Remark 6 (a), product law with parameter `A`** (rev4 L773-777; A.S5.6): for
 `r ∈ [ε, 1]`, `∑_{i<j} H_ij ≤ C_A N² r³` outside a set of mass `≤ e^{-A p}`. -/
