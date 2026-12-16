@@ -27,3 +27,5 @@ Phase 2 review (2026-12-16):
 - eq:tv | ‖·‖_TV (undefined in the paper) | Mathlib tvDist = |μ−ν|(univ) | none (L¹ reading) | tvDist
 - eq:glz (3.1) | cites Giné–Latała–Zinn 2000 Thm 3.3 | proved in the library by a different route (Rosenthal in sum form with C = 3 by a leave-one-out argument, Gram kernel, interpolation, absorption; no Talagrand inequality) | different route | glz_decoupled_moment, Infra/Probability/{MomentInequalities,GLZSteps,GLZGram}.lean
 - lem:omit step (4) | levels u ≤ 1 | levels up to u = 2 (H ≤ 2, D8): group sizes k ≥ √D₀/2, constant c = 1/1200 | different form | omit_failure_prob_le
+Phase 3 (session 2):
+- R4.2 step 2 (stopping, A.S2.9) | change of measure, measurability implicit | `stopped_failure_prob_le` gains hypotheses `Measurable (Φ t)`, `Measurable (f t)` (statement change after freeze by the orchestrator, after a prover's STATEMENT_ISSUE with a counterexample: a non-measurable Φ t makes the push-forward 0); discharged at use (flow and classical solution continuous) | different form (no loss for theo:main) | stopped_failure_prob_le

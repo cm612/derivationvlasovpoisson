@@ -26,10 +26,13 @@ open MeasureTheory
 
 /-- rev4 Theorem 1, step 2 (A.S2.9): for `β ≥ 1`, `A = 3β`, the failure of `eq:fixed` at time
 `t ≥ s` before the stop (`(t, Φ_t Z₀)` in the measurable set `G` of `FixedTimeEstimate`, with
-slices of mass `≤ e^{-3βp}`) has probability `≤ e^{-β p}`. -/
+slices of mass `≤ e^{-3βp}`) has probability `≤ e^{-β p}`. The measurability of `Φ t` and
+`f t` is implicit in the paper (the particle flow and the classical solution are continuous);
+without it the push-forward in `hlaw` may vanish and the statement fails. -/
 theorem stopped_failure_prob_le {c M B : ℝ} {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin)
     {f : ℝ → Phase → ℝ} {N : ℕ} {Φ : ℝ → Config N → Config N}
     {G : Set (ℝ × Config N)} {s t β : ℝ} (hG : MeasurableSet G) (hβ : 1 ≤ β) (hst : s ≤ t)
+    (hΦm : Measurable (Φ t)) (hfm : Measurable (f t))
     (hpos : ∀ u ∈ Set.Icc s t, ∀ z, 0 < f u z)
     (hlaw : ∀ u ∈ Set.Icc s t, (initialLaw fin N).map (Φ u) =
       volume.withDensity (fun Z => ENNReal.ofReal (jointDensity Φ fin u Z)))

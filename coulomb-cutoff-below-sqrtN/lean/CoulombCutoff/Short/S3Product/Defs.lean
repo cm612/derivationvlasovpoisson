@@ -33,7 +33,11 @@ noncomputable def Mscale (N : ℕ) : ℝ := ((N : ℝ) * shortCutoff N ^ 2)⁻¹
 
 /-- `M = N^{1/50}` (rev4 L466 "`= N^{0.02}`"; A.S3.2), for `N ≥ 1`. -/
 theorem Mscale_eq_MScale (N : ℕ) (hN : 1 ≤ N) : Mscale N = MScale N := by
-  sorry
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  unfold Mscale MScale shortCutoff
+  rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le, ← Real.rpow_one_add' hN0.le (by norm_num),
+    ← Real.rpow_neg hN0.le]
+  norm_num
 
 /-- The one-particle law `μ_t = f_t dz` (rev4 §3). -/
 noncomputable def sliceMeasure (f : ℝ → Phase → ℝ) (t : ℝ) : Measure Phase :=

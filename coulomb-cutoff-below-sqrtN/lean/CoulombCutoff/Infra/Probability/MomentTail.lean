@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 
 /-!
 # Markov's inequality for moments
@@ -21,6 +22,12 @@ open scoped ENNReal NNReal
 theorem measure_ge_le_eLpNorm_div {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : Ω → ℝ)
     (hX : AEStronglyMeasurable X P) (q u : ℝ≥0) (hq : 0 < q) (hu : 0 < u) :
     P {ω | (u : ℝ≥0∞) ≤ ‖X ω‖ₑ} ≤ (eLpNorm X q P / u) ^ (q : ℝ) := by
-  sorry
+  have h := MeasureTheory.mul_meas_ge_le_pow_eLpNorm' P (p := (q : ℝ≥0∞)) (by simpa using hq.ne')
+    ENNReal.coe_ne_top (f := X) (u : ℝ≥0∞)
+  simp only [ENNReal.coe_toReal] at h
+  rw [ENNReal.div_rpow_of_nonneg _ _ q.coe_nonneg, ENNReal.le_div_iff_mul_le]
+  · rw [mul_comm]; exact h
+  · left; simp [hu.ne']
+  · left; simp
 
 end CoulombCutoff
