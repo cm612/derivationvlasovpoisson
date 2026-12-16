@@ -466,6 +466,210 @@ theorem AvgCtx.zeta_hasDerivAt {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} {c : AvgC
   ext <;> simp <;> ring
 
 
+/-- Lipschitz estimate for the pair function `h^Q`. -/
+theorem hQ_dist_le {ψ : Phase → Pos} {Q : Pos → Pos} {Λ Lψ B LQ : ℝ} (hLψ : 0 ≤ Lψ) (hLQ : 0 ≤ LQ)
+    (hψb : ∀ z, ‖ψ z‖ ≤ Λ) (hψL : ∀ a b, ‖ψ a - ψ b‖ ≤ Lψ * ‖a - b‖)
+    (hQb : ∀ x, ‖Q x‖ ≤ B) (hQL : ∀ x y, ‖Q x - Q y‖ ≤ LQ * ‖x - y‖) (a b a' b' : Phase) :
+    |hQ ψ Q a b - hQ ψ Q a' b'| ≤ (Lψ * B + 2 * Λ * LQ) * (‖a - a'‖ + ‖b - b'‖) := by
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  have hB : 0 ≤ B := (norm_nonneg _).trans (hQb 0)
+  have e : hQ ψ Q a b - hQ ψ Q a' b' =
+      inner ℝ ((ψ a - ψ a') - (ψ b - ψ b')) (Q (a.1 - b.1)) +
+        inner ℝ (ψ a' - ψ b') (Q (a.1 - b.1) - Q (a'.1 - b'.1)) := by
+    unfold hQ
+    simp only [inner_sub_left, inner_sub_right]
+    ring
+  have h1 : ‖(ψ a - ψ a') - (ψ b - ψ b')‖ ≤ Lψ * (‖a - a'‖ + ‖b - b'‖) :=
+    (norm_sub_le _ _).trans (by nlinarith [hψL a a', hψL b b'])
+  have h2 : ‖ψ a' - ψ b'‖ ≤ 2 * Λ := (norm_sub_le _ _).trans (by linarith [hψb a', hψb b'])
+  have h3 : ‖Q (a.1 - b.1) - Q (a'.1 - b'.1)‖ ≤ LQ * (‖a - a'‖ + ‖b - b'‖) := by
+    refine (hQL _ _).trans (mul_le_mul_of_nonneg_left ?_ hLQ)
+    have : (a.1 - b.1) - (a'.1 - b'.1) = (a - a').1 - (b - b').1 := by simp; abel
+    rw [this]
+    exact (norm_sub_le _ _).trans (add_le_add (norm_fst_le _) (norm_fst_le _))
+  rw [e]
+  refine (abs_add_le _ _).trans ?_
+  have i1 : |inner ℝ ((ψ a - ψ a') - (ψ b - ψ b')) (Q (a.1 - b.1))| ≤
+      Lψ * (‖a - a'‖ + ‖b - b'‖) * B :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul h1 (hQb _) (norm_nonneg _)
+      (by positivity))
+  have i2 : |inner ℝ (ψ a' - ψ b') (Q (a.1 - b.1) - Q (a'.1 - b'.1))| ≤
+      2 * Λ * (LQ * (‖a - a'‖ + ‖b - b'‖)) :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul h2 h3 (norm_nonneg _) (by positivity))
+  nlinarith [i1, i2]
+
+/-- Lipschitz estimate for the doubly centred kernel `U^Q`. -/
+theorem UQ_dist_le (μ : Measure Phase) [IsProbabilityMeasure μ] {ψ : Phase → Pos} {Q : Pos → Pos}
+    {Λ Lψ B LQ : ℝ} (hLψ : 0 ≤ Lψ) (hLQ : 0 ≤ LQ) (hψc : Continuous ψ) (hQc : Continuous Q)
+    (hψb : ∀ z, ‖ψ z‖ ≤ Λ) (hψL : ∀ a b, ‖ψ a - ψ b‖ ≤ Lψ * ‖a - b‖)
+    (hQb : ∀ x, ‖Q x‖ ≤ B) (hQL : ∀ x y, ‖Q x - Q y‖ ≤ LQ * ‖x - y‖) (a b a' b' : Phase) :
+    |UQ μ ψ Q a b - UQ μ ψ Q a' b'| ≤ 2 * (Lψ * B + 2 * Λ * LQ) * (‖a - a'‖ + ‖b - b'‖) := by
+  set M := Lψ * B + 2 * Λ * LQ with hM
+  have hM0 : 0 ≤ M := by
+    have : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+    have : 0 ≤ B := (norm_nonneg _).trans (hQb 0)
+    positivity
+  have hd := hQ_dist_le hLψ hLQ hψb hψL hQb hQL
+  have hh : Continuous (fun p : Phase × Phase => hQ ψ Q p.1 p.2) := by
+    unfold hQ
+    exact ((hψc.comp continuous_fst).sub (hψc.comp continuous_snd)).inner
+      (hQc.comp ((continuous_fst.fst).sub (continuous_snd.fst)))
+  have hbd : ∀ a b, |hQ ψ Q a b| ≤ (Λ + Λ) * B := fun a b => abs_hQ_le ψ Q hψb hQb a b
+  have hint1 : ∀ b, Integrable (fun w => hQ ψ Q w b) μ := fun b =>
+    Integrable.of_bound (C := (Λ + Λ) * B)
+      (hh.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun w => by simpa [Real.norm_eq_abs] using hbd w b)
+  have hint2 : ∀ a, Integrable (fun w => hQ ψ Q a w) μ := fun a =>
+    Integrable.of_bound (C := (Λ + Λ) * B)
+      (hh.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun w => by simpa [Real.norm_eq_abs] using hbd a w)
+  have p1 : ∀ b b', |projFirst μ (hQ ψ Q) b - projFirst μ (hQ ψ Q) b'| ≤ M * ‖b - b'‖ := by
+    intro b b'
+    unfold projFirst
+    rw [← integral_sub (hint1 b) (hint1 b'), ← Real.norm_eq_abs]
+    refine (norm_integral_le_of_norm_le_const (C := M * ‖b - b'‖)
+      (Filter.Eventually.of_forall fun w => ?_)).trans (by simp)
+    rw [Real.norm_eq_abs]
+    simpa using hd w b w b'
+  have p2 : ∀ a a', |projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a'| ≤ M * ‖a - a'‖ := by
+    intro a a'
+    unfold projSecond
+    rw [← integral_sub (hint2 a) (hint2 a'), ← Real.norm_eq_abs]
+    refine (norm_integral_le_of_norm_le_const (C := M * ‖a - a'‖)
+      (Filter.Eventually.of_forall fun w => ?_)).trans (by simp)
+    rw [Real.norm_eq_abs]
+    simpa using hd a w a' w
+  have e : UQ μ ψ Q a b - UQ μ ψ Q a' b' = (hQ ψ Q a b - hQ ψ Q a' b') -
+      (projFirst μ (hQ ψ Q) b - projFirst μ (hQ ψ Q) b') -
+      (projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a') := by
+    unfold UQ; ring
+  rw [e]
+  have := hd a b a' b'
+  have := p1 b b'
+  have := p2 a a'
+  have h1 := abs_sub (hQ ψ Q a b - hQ ψ Q a' b' - (projFirst μ (hQ ψ Q) b - projFirst μ (hQ ψ Q) b'))
+    (projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a')
+  have h2 := abs_sub (hQ ψ Q a b - hQ ψ Q a' b') (projFirst μ (hQ ψ Q) b - projFirst μ (hQ ψ Q) b')
+  nlinarith [norm_nonneg (a - a'), norm_nonneg (b - b')]
+
+/-- On `[-1, T+1]` the self field is `C`-Lipschitz. -/
+theorem AvgCtx.Admissible.selfField_lipschitz {c : AvgCtx} {T c' C Ψ : ℝ}
+    (adm : c.Admissible T c' C Ψ) :
+    ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), LipschitzWith (Real.toNNReal C) (selfField c.ω c.f τ) := by
+  intro τ hτ
+  have hb := adm.bounds τ hτ
+  refine lipschitzWith_of_nnNorm_fderiv_le
+    ((hb.fieldContDiff.differentiable (by norm_num))) (fun x => ?_)
+  have := hb.fderiv_field_le x
+  rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ ((norm_nonneg _).trans this)]
+  exact this
+
+/-- Uniform Lipschitz dependence of the characteristics on the initial point, for times in
+`[-1, T+1]`. -/
+theorem AvgCtx.Admissible.char_lipschitz {c : AvgCtx} {T c' C Ψ : ℝ}
+    (adm : c.Admissible T c' C Ψ)
+    {τ s : ℝ} (hτ : τ ∈ Set.Icc (-1 : ℝ) (T + 1)) (hs : s ∈ Set.Icc (-1 : ℝ) (T + 1))
+    (y z : Phase) :
+    ‖c.φ τ s y - c.φ τ s z‖ ≤
+      Real.exp ((max 1 (Real.toNNReal C) : NNReal) * (T + 2)) * ‖y - z‖ := by
+  have hF : ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), LipschitzOnWith (max 1 (Real.toNNReal C))
+      (vlasovField (selfField c.ω c.f) r) Set.univ := fun r hr =>
+    by
+      have hG : ∀ τ', LipschitzWith (Real.toNNReal C)
+          ((fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampT T τ') x) τ') := fun τ' =>
+        adm.selfField_lipschitz _ (clampT_mem (hr.1.trans hr.2) τ')
+      have := (lipschitzWith_vlasovField hG r).lipschitzOnWith (s := Set.univ)
+      have e : vlasovField (fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampT T τ') x) r =
+          vlasovField (selfField c.ω c.f) r := by
+        funext z; simp [vlasovField, clampT_of_mem hr]
+      rw [e] at this
+      exact this
+  have := dist_le_of_solutions_Icc (F := vlasovField (selfField c.ω c.f)) (S := Set.univ)
+    (K := max 1 (Real.toNNReal C)) (c := -1) (d := T + 1) hF
+    (f := fun r => c.φ r s y) (g := fun r => c.φ r s z)
+    (fun r _ => adm.char.deriv s y r) (fun _ _ => trivial)
+    (fun r _ => adm.char.deriv s z r) (fun _ _ => trivial) hs hτ
+  rw [adm.char.self, adm.char.self] at this
+  rw [← dist_eq_norm, ← dist_eq_norm]
+  have habs : |τ - s| ≤ T + 2 := by
+    rw [abs_le]; constructor <;> linarith [hτ.1, hτ.2, hs.1, hs.2]
+  have hexp : Real.exp ((max 1 (Real.toNNReal C) : NNReal) * |τ - s|) ≤
+      Real.exp ((max 1 (Real.toNNReal C) : NNReal) * (T + 2)) :=
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left habs (by positivity))
+  calc dist (c.φ τ s y) (c.φ τ s z) ≤ dist y z * Real.exp ((max 1 (Real.toNNReal C) : NNReal) * |τ - s|) :=
+        this
+    _ ≤ dist y z * Real.exp ((max 1 (Real.toNNReal C) : NNReal) * (T + 2)) :=
+        mul_le_mul_of_nonneg_left hexp dist_nonneg
+    _ = _ := mul_comm _ _
+
+/-- `U^Q` is symmetric for an odd kernel `Q`. -/
+theorem UQ_symm (μ : Measure Phase) (ψ : Phase → Pos) (Q : Pos → Pos)
+    (hQo : ∀ x, Q (-x) = -Q x) (a b : Phase) : UQ μ ψ Q a b = UQ μ ψ Q b a := by
+  have hs : ∀ a b, hQ ψ Q a b = hQ ψ Q b a := by
+    intro a b
+    unfold hQ
+    have : b.1 - a.1 = -(a.1 - b.1) := by abel
+    rw [this, hQo, inner_neg_right, ← inner_neg_left, neg_sub]
+  have e : ∀ b, projFirst μ (hQ ψ Q) b = projSecond μ (hQ ψ Q) b := by
+    intro b
+    unfold projFirst projSecond
+    simp_rw [hs _ b]
+  unfold UQ
+  rw [hs a b, e b, e a]
+  ring
+
+/-- `K^τ` is odd. -/
+theorem AvgCtx.Ktau_neg (c : AvgCtx) (N : ℕ) (x : Pos) : c.Ktau N (-x) = -c.Ktau N x := by
+  unfold AvgCtx.Ktau maxCutoffKernel
+  simp [norm_neg, smul_neg]
+
+/-- `P^l` is symmetric. -/
+theorem AvgCtx.primP_symm (c : AvgCtx) (N : ℕ) (l t : ℝ) (a b : Phase) :
+    c.primP N l t a b = c.primP N l t b a := by
+  unfold AvgCtx.primP AvgCtx.primPQ
+  congr 1
+  refine intervalIntegral.integral_congr (fun s _ => ?_)
+  simp only [AvgCtx.Ukernel]
+  rw [UQ_symm _ _ _ (c.Ktau_neg N)]
+
+/-- Reading off the `v`-gradients of `P^l` from its Fréchet derivative. -/
+theorem AvgCtx.gP_of_hasFDerivAt (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phase)
+    {L : Phase × Phase →L[ℝ] ℝ}
+    (hL : HasFDerivAt (fun q : Phase × Phase => c.primP N l t q.1 q.2) L (z, z')) (a b : Pos) :
+    L (((0 : Pos), a), ((0 : Pos), b)) =
+      inner ℝ (c.gP N l t z z') a + inner ℝ (c.gP N l t z' z) b := by
+  have e1 : HasFDerivAt (fun v : Pos => c.primP N l t (z.1, v) z')
+      (L.comp ((ContinuousLinearMap.inr ℝ Pos Pos).prod (0 : Pos →L[ℝ] Phase))) z.2 := by
+    have hc : HasFDerivAt (fun v : Pos => (((z.1, v) : Phase), z'))
+        ((ContinuousLinearMap.inr ℝ Pos Pos).prod (0 : Pos →L[ℝ] Phase)) z.2 :=
+      (hasFDerivAt_prodMk_right z.1 z.2).prodMk (hasFDerivAt_const z' z.2)
+    have := hL.comp z.2 (by simpa using hc)
+    exact this
+  have e2 : HasFDerivAt (fun v : Pos => c.primP N l t (z'.1, v) z)
+      (L.comp ((0 : Pos →L[ℝ] Phase).prod (ContinuousLinearMap.inr ℝ Pos Pos))) z'.2 := by
+    have hc : HasFDerivAt (fun v : Pos => (z, ((z'.1, v) : Phase)))
+        ((0 : Pos →L[ℝ] Phase).prod (ContinuousLinearMap.inr ℝ Pos Pos)) z'.2 :=
+      (hasFDerivAt_const z z'.2).prodMk (hasFDerivAt_prodMk_right z'.1 z'.2)
+    have := hL.comp z'.2 (by simpa using hc)
+    have hsym : (fun v : Pos => c.primP N l t (z'.1, v) z) =
+        (fun q : Phase × Phase => c.primP N l t q.1 q.2) ∘ (fun v : Pos => (z, ((z'.1, v) : Phase))) := by
+      funext v; exact c.primP_symm N l t _ _
+    rw [hsym]
+    exact this
+  have g1 : inner ℝ (c.gP N l t z z') a = L (((0 : Pos), a), ((0 : Pos), (0 : Pos))) := by
+    unfold AvgCtx.gP gradV
+    rw [e1.hasGradientAt.gradient, InnerProductSpace.toDual_symm_apply]
+    simp
+    rfl
+  have g2 : inner ℝ (c.gP N l t z' z) b = L (((0 : Pos), (0 : Pos)), ((0 : Pos), b)) := by
+    unfold AvgCtx.gP gradV
+    rw [e2.hasGradientAt.gradient, InnerProductSpace.toDual_symm_apply]
+    simp
+    rfl
+  rw [g1, g2, ← map_add]
+  congr 1
+  ext <;> simp
+
 /-- Step (d), BLACK BOX (sorry): for a.e. `(z, z')`, `(z, z') ↦ P^l_t(z, z')` is (jointly)
 differentiable with `v`-partial gradients `g_{zz'}` and `g_{z'z}` (the second by the symmetry
 `P(z, z') = P(z', z)`, `K^τ` odd).  Hint: `K^τ` is Lipschitz with a kink only on `|x| = ε`; for
@@ -479,6 +683,83 @@ theorem AvgCtx.primP_ae_hasFDerivAt {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ
       HasFDerivAt (fun q : Phase × Phase => c.primP N l t q.1 q.2) L p ∧
       ∀ a b : Pos, L (((0 : Pos), a), ((0 : Pos), b)) =
         inner ℝ (c.gP N l t p.1 p.2) a + inner ℝ (c.gP N l t p.2 p.1) b := by
+  have adm := hc.2.2
+  have hcω : c.ω = ω := hc.2.1
+  obtain ⟨hKc, hKb⟩ := Ktau_continuous_bdd hχ hω hc (by omega : 1 ≤ N)
+  obtain ⟨LK, hLK0, hLK⟩ := Ktau_bound_lipschitz hχ
+  obtain ⟨-, hKl⟩ := hLK c hc.1 ω hω hcω N (by omega)
+  have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hmemI : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Icc (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  have hΨ0 : 0 ≤ Ψ := (norm_nonneg _).trans (adm.psi.bound t ht' 0)
+  obtain ⟨B, hB⟩ : ∃ B : ℝ, B = 1 / shortCutoff N ^ 2 := ⟨_, rfl⟩
+  obtain ⟨LQ, hLQ⟩ : ∃ LQ : ℝ, LQ = LK / shortCutoff N ^ 3 := ⟨_, rfl⟩
+  have hLQ0 : 0 ≤ LQ := by
+    rw [hLQ]
+    exact div_nonneg hLK0 (pow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) 3)
+  have hB0 : 0 ≤ B := by rw [hB]; positivity
+  obtain ⟨K', hK'⟩ : ∃ K' : ℝ, K' = Real.exp ((max 1 (Real.toNNReal C) : NNReal) * (T + 2)) :=
+    ⟨_, rfl⟩
+  obtain ⟨Lc, hLc⟩ : ∃ Lc : ℝ, Lc = 4 * (Ψ * B + 2 * Ψ * LQ) * K' := ⟨_, rfl⟩
+  have hLc0 : 0 ≤ Lc := by rw [hLc, hK']; positivity
+  have hWc := AvgCtx.continuous_Wtil hω hcω adm ht' hKc hKb
+  obtain ⟨W, hW⟩ : ∃ W : ℝ → Phase → Phase → ℝ, W = fun u a b => c.Wtil (c.Ktau N) T t u a b :=
+    ⟨_, rfl⟩
+  have hWc' : Continuous (fun p : ℝ × Phase × Phase => W p.1 p.2.1 p.2.2) := by rw [hW]; exact hWc
+  have hWU : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, W s a b =
+      c.Ukernel (c.Ktau N) (t + s) (c.φ (t + s) t a) (c.φ (t + s) t b) := by
+    intro s hs a b
+    rw [hW]
+    exact (AvgCtx.Ukernel_path_eq_Wtil hω hcω adm ht' hKc (hmemI s hs) a b).symm
+  obtain ⟨F, hF⟩ : ∃ F : ℝ → Phase × Phase → ℝ, F = fun s p => (1 - s / l) * W s p.1 p.2 :=
+    ⟨_, rfl⟩
+  have hFc : Continuous (Function.uncurry F) := by
+    rw [hF]
+    have : Continuous (fun q : ℝ × (Phase × Phase) => W q.1 q.2.1 q.2.2) := hWc'
+    exact (by fun_prop : Continuous fun q : ℝ × (Phase × Phase) => 1 - q.1 / l).mul this
+  have hPeq : ∀ p : Phase × Phase, c.primP N l t p.1 p.2 = (N : ℝ)⁻¹ * ∫ s in (0 : ℝ)..l, F s p := by
+    intro p
+    unfold AvgCtx.primP AvgCtx.primPQ
+    congr 1
+    refine intervalIntegral.integral_congr (fun s hs => ?_)
+    rw [Set.uIcc_of_le hl.le] at hs
+    simp only [hF, hWU s hs, AvgCtx.pathAt]
+  have hWlip : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ p p' : Phase × Phase,
+      |W s p.1 p.2 - W s p'.1 p'.2| ≤ Lc * ‖p - p'‖ := by
+    intro s hs p p'
+    have hm := hmemI s hs
+    rw [hWU s hs, hWU s hs]
+    have hprob := vlasovMeasure_isProbability (adm.bounds _ hm)
+    have hψL : ∀ a b : Phase, ‖c.ψ (t + s) a - c.ψ (t + s) b‖ ≤ Ψ * ‖a - b‖ := by
+      intro a b
+      have h1 := Convex.norm_image_sub_le_of_norm_fderiv_le (f := c.ψ (t + s)) (s := Set.univ)
+        (C := Ψ) (x := b) (y := a)
+        (fun x _ => ((adm.psi.contDiff _ hm).differentiable (by norm_num)) x)
+        (fun x _ => adm.psi.bound_fderiv _ hm x) convex_univ trivial trivial
+      exact h1
+    have hU := UQ_dist_le (Λ := Ψ) (Lψ := Ψ) (B := B) (LQ := LQ) (vlasovMeasure c.f (t + s)) hΨ0 hLQ0 (adm.psi.contDiff _ hm).continuous hKc
+      (fun z => adm.psi.bound _ hm z) hψL (fun x => by rw [hB]; exact hKb x)
+      (fun x y => by rw [hLQ]; exact hKl x y) (c.φ (t + s) t p.1) (c.φ (t + s) t p.2)
+      (c.φ (t + s) t p'.1) (c.φ (t + s) t p'.2)
+    have hd1 := adm.char_lipschitz hm ht' p.1 p'.1
+    have hd2 := adm.char_lipschitz hm ht' p.2 p'.2
+    have hn1 : ‖p.1 - p'.1‖ ≤ ‖p - p'‖ := norm_fst_le (p - p')
+    have hn2 : ‖p.2 - p'.2‖ ≤ ‖p - p'‖ := norm_snd_le (p - p')
+    have hK'0 : 0 ≤ K' := by rw [hK']; positivity
+    have hM0 : 0 ≤ Ψ * B + 2 * Ψ * LQ := by positivity
+    simp only [AvgCtx.Ukernel] at *
+    rw [← hK'] at hd1 hd2
+    refine hU.trans ?_
+    have hs2 : ‖c.φ (t + s) t p.1 - c.φ (t + s) t p'.1‖ + ‖c.φ (t + s) t p.2 - c.φ (t + s) t p'.2‖ ≤
+        2 * K' * ‖p - p'‖ := by
+      have := mul_le_mul_of_nonneg_left hn1 hK'0
+      have := mul_le_mul_of_nonneg_left hn2 hK'0
+      linarith
+    calc 2 * (Ψ * B + 2 * Ψ * LQ) * (‖c.φ (t + s) t p.1 - c.φ (t + s) t p'.1‖ +
+          ‖c.φ (t + s) t p.2 - c.φ (t + s) t p'.2‖)
+        ≤ 2 * (Ψ * B + 2 * Ψ * LQ) * (2 * K' * ‖p - p'‖) :=
+          mul_le_mul_of_nonneg_left hs2 (by positivity)
+      _ = Lc * ‖p - p'‖ := by rw [hLc]; ring
   sorry
 
 /-- A.e. statement on pairs transfers through `Z ↦ (Z i, Z j)`, `i ≠ j` (two applications of
