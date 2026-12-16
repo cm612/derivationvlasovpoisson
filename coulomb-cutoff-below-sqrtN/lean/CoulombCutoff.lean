@@ -6,6 +6,7 @@ public import CoulombCutoff.Setting.Kernel
 public import CoulombCutoff.Setting.CutoffKernel
 public import CoulombCutoff.Setting.ParticleSystem
 public import CoulombCutoff.Setting.Data
+public import CoulombCutoff.Setting.DatumExample
 public import CoulombCutoff.Setting.VlasovPoisson
 public import CoulombCutoff.Setting.Densities
 public import CoulombCutoff.Infra.VP.Transport

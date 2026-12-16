@@ -3,6 +3,9 @@ module
 public import CoulombCutoff.Main
 public import CoulombCutoff.Short.S4Average.Assembly
 public import CoulombCutoff.Short.S2Log.Assembly
+public import CoulombCutoff.Setting.DatumExample
+public import CoulombCutoff.Infra.VP.NonVacuity
+public import CoulombCutoff.Infra.Flow.Existence
 
 /-!
 # Statement layer: the main theorems
@@ -23,6 +26,11 @@ theorem shortMainStatement_holds : ShortMainStatement :=
 
 /-- Non-vacuity of Theorem 1 (A.I5.5, A.I1.1). -/
 theorem shortMainNonVacuity_holds : ShortMainNonVacuity := by
-  sorry
+  refine ⟨exists_isShortDatum, fun ω hω c M B fin hfin => ?_, fun ω hω N hN => ?_⟩
+  · have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+    exact exists_vpSolution_of_isShortDatum hω' c M B fin hfin
+  · have hε : 0 < shortCutoff N := shortCutoff_pos (by omega)
+    obtain ⟨C₀, hC₀, hK⟩ := isCutoffKernel_maxCutoffKernel_of_pos (ω := ω) hε
+    exact exists_particleFlow hε hC₀ hK
 
 end CoulombCutoff
