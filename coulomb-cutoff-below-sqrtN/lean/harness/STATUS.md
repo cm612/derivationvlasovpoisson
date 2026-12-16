@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) skeleton not started.
-Counts: 130 open sorry declarations, 292 proved, 124 files
+Counts: 107 open sorry declarations, 517 proved, 124 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 Resume notes (2026-12-16, session 2, checkpoint):
@@ -47,7 +47,6 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.I6.10 |  | jointDensity_exchangeable | CoulombCutoff/Infra/Probability/Entropy.lean:48 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.10 |  | law_exchangeable | CoulombCutoff/Infra/Probability/Entropy.lean:55 | M | SKELETON | L0 | 0 |  |  |
 | A.I6.10 |  | klDiv_law_eq_integral_logRatio | CoulombCutoff/Infra/Probability/Entropy.lean:65 | M | SKELETON | L0 | 0 |  |  |
-| A.I6.12 |  | measure_exceptional_times_le | CoulombCutoff/Infra/Probability/FubiniMarkov.lean:21 | L | SKELETON | L0 | 0 |  |  |
 | A.I6.7 |  | khintchine_rademacher | CoulombCutoff/Infra/Probability/Khintchine.lean:21 | H | SKELETON | L0 | 0 |  |  |
 | A.I6.9 |  | klDiv_marginal_blocks_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:27 |  | SKELETON | L0 | 0 |  |  |
 | A.I6.9 |  | klDiv_marginal_mul_le | CoulombCutoff/Infra/Probability/Superadditivity.lean:36 |  | SKELETON | L0 | 0 |  |  |
@@ -86,34 +85,12 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | A.S1.4 |  | closeEncounterDichotomy | CoulombCutoff/Short/S1Intro/Dichotomy.lean:62 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.16 |  | log_bound_of_fixed_time | CoulombCutoff/Short/S2Log/Assembly.lean:30 | H | SKELETON | L0 | 0 |  |  |
 | A.S1.1 |  | main_of_fixedTime | CoulombCutoff/Short/S2Log/Assembly.lean:39 | H | SKELETON | L0 | 0 |  |  |
-| A.S2.13 |  | bootstrap_step | CoulombCutoff/Short/S2Log/Bootstrap.lean:114 | H | SKELETON | L0 | 0 |  |  |
 | A.S2.1 |  | vp_bounds_holds | CoulombCutoff/Short/S2Log/Bounds.lean:62 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.6 |  | score_defect_sub_Rcal_le | CoulombCutoff/Short/S2Log/Centred.lean:26 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.4 |  | projSecond_hQ_score | CoulombCutoff/Short/S2Log/Centring.lean:24 | L | SKELETON | L0 | 0 |  |  |
-| A.S2.4 |  | projFirst_hQ_eq_projSecond | CoulombCutoff/Short/S2Log/Centring.lean:32 | L | SKELETON | L0 | 0 |  |  |
-| A.S2.4 |  | projFirst_projSecond_hQ_score | CoulombCutoff/Short/S2Log/Centring.lean:38 | L | SKELETON | L0 | 0 |  |  |
 | A.S2.14 |  | entropy_le_of_log_bound | CoulombCutoff/Short/S2Log/EntropyBound.lean:37 |  | SKELETON | L0 | 0 |  |  |
-| A.S2.10 |  | exceptional_times_small | CoulombCutoff/Short/S2Log/ExceptionalTimes.lean:27 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.5 |  | selfField_sub_cutoff_le | CoulombCutoff/Short/S2Log/FieldError.lean:24 | L | SKELETON | L0 | 0 |  |  |
-| A.S2.2 |  | logRatio_deriv | CoulombCutoff/Short/S2Log/Score.lean:25 | M | SKELETON | L0 | 0 |  |  |
 | A.S2.15 |  | tv_marginal_le | CoulombCutoff/Short/S2Log/TVDeduction.lean:23 | M | SKELETON | L0 | 0 |  |  |
-| A.S2.7 |  | transfer_bound | CoulombCutoff/Short/S2Log/Transfer.lean:27 | L | SKELETON | L0 | 0 |  |  |
-| A.S2.11 |  | norm_particleForce_le | CoulombCutoff/Short/S2Log/Velocities.lean:26 |  | SKELETON | L0 | 0 |  |  |
-| A.S2.11 |  | velocities_le_of_initial | CoulombCutoff/Short/S2Log/Velocities.lean:33 |  | SKELETON | L0 | 0 |  |  |
-| A.S2.11 |  | initial_velocities_le | CoulombCutoff/Short/S2Log/Velocities.lean:42 |  | SKELETON | L0 | 0 |  |  |
-| A.S3.6 |  | force_inner_sq_sum_le | CoulombCutoff/Short/S3Product/ForceAssembly.lean:33 |  | SKELETON | L0 | 0 |  |  |
-| A.S3.6 |  | force_sq_sum_le | CoulombCutoff/Short/S3Product/ForceAssembly.lean:43 |  | SKELETON | L0 | 0 |  |  |
-| A.S3.5 |  | force_inner_expectation_le | CoulombCutoff/Short/S3Product/ForceInner.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| A.S3.4 |  | force_outer_part_le | CoulombCutoff/Short/S3Product/ForceOuter.lean:39 |  | SKELETON | L0 | 0 |  |  |
-| A.S3.3 |  | force_row_bound | CoulombCutoff/Short/S3Product/ForceRows.lean:29 |  | SKELETON | L0 | 0 |  |  |
 | A.S4.10 |  | active_bound | CoulombCutoff/Short/S4Average/Active.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | averaging_core | CoulombCutoff/Short/S4Average/Assembly.lean:80 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.23 |  | fixed_time_of_averaging | CoulombCutoff/Short/S4Average/Assembly.lean:101 | H | SKELETON | L0 | 0 |  |  |
-|  |  | caps_g | CoulombCutoff/Short/S4Average/Caps.lean:538 |  | SKELETON | L0 | 0 |  |  |
-|  |  | caps_g_tau | CoulombCutoff/Short/S4Average/Caps.lean:549 |  | SKELETON | L0 | 0 |  |  |
-|  |  | caps_centre | CoulombCutoff/Short/S4Average/Caps.lean:565 |  | SKELETON | L0 | 0 |  |  |
-|  |  | caps_centre_grad | CoulombCutoff/Short/S4Average/Caps.lean:581 |  | SKELETON | L0 | 0 |  |  |
-|  |  | gP_crude_bound | CoulombCutoff/Short/S4Average/Caps.lean:663 |  | SKELETON | L0 | 0 |  |  |
 | A.S4.21 |  | colouring_good | CoulombCutoff/Short/S4Average/Colouring.lean:42 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.21 |  | colourSum_expectation | CoulombCutoff/Short/S4Average/Colouring.lean:60 | H | SKELETON | L0 | 0 |  |  |
 | A.S4.17 |  | common_label_expectation | CoulombCutoff/Short/S4Average/CommonLabel.lean:35 |  | SKELETON | L0 | 0 |  |  |
