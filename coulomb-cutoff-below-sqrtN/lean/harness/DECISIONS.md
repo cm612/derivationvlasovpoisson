@@ -44,3 +44,8 @@ Decision: renamed Undecouple's to `integral_pi_eval_real`; the §4 prover rename
 `shellScale_inv_sum_le_two_inv`. New gate `python3 harness/scripts/dup_names.py` after each batch
 (Lean accepts duplicates only when both are theorems with the same statement; remaining such
 duplicates `measurable_coulombKernel`, `one_le_pScale`, `shortCutoff_pos` are merged in Phase 4).
+
+## 2026-12-16 — Stale oleans check
+`#sorry_leaves` showed proved lemmas of S2Log/Exponents as leaves: the olean was older than the
+source (also Laplace, Stopping). Regenerated. Before trusting an axioms check, list stale oleans
+(source newer than olean) and regenerate them (`harness/scripts/regen.py`).
