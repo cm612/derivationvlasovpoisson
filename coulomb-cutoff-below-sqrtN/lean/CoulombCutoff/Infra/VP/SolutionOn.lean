@@ -53,7 +53,24 @@ structure IsClassicalVPSolutionOn (ω : ℝ) (J : Set ℝ) (f : ℝ → Phase �
 /-- A global classical solution is a solution on `J = ℝ` (A.Set.10 versus the local notion). -/
 theorem isClassicalVPSolution_iff_on_univ (ω : ℝ) (f : ℝ → Phase → ℝ) :
     IsClassicalVPSolution ω f ↔ IsClassicalVPSolutionOn ω Set.univ f := by
-  sorry
+  constructor
+  · intro h
+    refine ⟨isOpen_univ, Set.ordConnected_univ, h.contDiff.contDiffOn, fun t _ => h.nonneg t,
+      fun t _ => h.integrable t, h.field_continuous.continuousOn, fun t _ => h.field_differentiable t,
+      h.field_fderiv_continuous.continuousOn, fun a _ b _ => ?_, fun t _ => h.equation t⟩
+    obtain ⟨C, hC⟩ := h.field_bounded (max |a| |b|)
+    refine ⟨C, fun t ht x => hC t ⟨?_, ?_⟩ x⟩
+    · have := neg_abs_le a; have := le_max_left |a| |b|; linarith [ht.1]
+    · have := le_abs_self b; have := le_max_right |a| |b|; linarith [ht.2]
+  · intro h
+    have huniv : (Set.univ : Set ℝ) ×ˢ (Set.univ : Set Phase) = Set.univ := Set.univ_prod_univ
+    have huniv' : (Set.univ : Set ℝ) ×ˢ (Set.univ : Set Pos) = Set.univ := Set.univ_prod_univ
+    refine ⟨?_, fun t => h.nonneg t trivial, fun t => h.integrable t trivial, ?_,
+      fun t => h.field_differentiable t trivial, ?_, fun T => ?_, fun t => h.equation t trivial⟩
+    · have := h.contDiffOn; rw [huniv] at this; exact contDiffOn_univ.1 this
+    · have := h.field_continuous; rw [huniv'] at this; exact continuousOn_univ.1 this
+    · have := h.field_fderiv_continuous; rw [huniv'] at this; exact continuousOn_univ.1 this
+    · exact h.field_bounded (-T) trivial T trivial
 
 /-- Uniqueness of classical solutions (`C¹` bounded field; Loeper-type stability; used in the
 gluing of A.I5.5): two solutions on `J` that agree at one time `t₀ ∈ J` agree on `J`. -/
