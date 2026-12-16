@@ -54,3 +54,10 @@ STATEMENT_ISSUE from the FlowTools prover: on the zero space (`F = 0`, `φ = id`
 Change: instance argument `[Nontrivial E]` (then `hH` forces `0 ≤ Λ`). The only consumer,
 `characteristic_fderiv_holder` (Stages), works on `Phase`, which is nontrivial; it compiles
 unchanged. Not a frozen paper statement (decomposition piece of A.I4); no paper claim changes.
+
+## 2026-12-16 — `two_partner_second_moment` (A.S4.19) gains the hypothesis `0 ≤ B`
+STATEMENT_ISSUE from the TwoPartners prover: with `I ∩ 𝒢 = ∅` (e.g. `I = ∅`), `B = -1`, `S = 1`
+the hypotheses hold, `X = 0`, and the second conjunct reads `0 ≤ -1`. Change: new hypothesis
+`0 ≤ B` (after `S B`). In the paper `B` is the row bound `D₀ τ³ M/ε > 0`, so no paper claim
+changes. The proof is now `two_partner_second_moment_of_nonneg` (TwoPartnersAux). No consumer
+yet (Colouring does not use it); Colouring compiles unchanged.

@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Short.S4Average.Good
+public import CoulombCutoff.Short.S4Average.TwoPartnersAux
 
 /-!
 # Two partners: the conditional second moment
@@ -28,15 +29,16 @@ namespace CoulombCutoff
 
 open MeasureTheory
 
-/-- **Conditional second moment of `X`** (A.S4.19; R4.4.17b; Q11). -/
+/-- **Conditional second moment of `X`** (A.S4.19; R4.4.17b; Q11). The hypothesis `0 ≤ B` was
+added in Phase 3 (DEVLOG): without it the statement fails when `I ∩ 𝒢 = ∅` and `B < 0 < S`. -/
 theorem two_partner_second_moment :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T,
-    ∀ (Z : Config N) (I 𝒢 : Finset (Fin N)) (S B : ℝ),
+    ∀ (Z : Config N) (I 𝒢 : Finset (Fin N)) (S B : ℝ), 0 ≤ B →
       (∑ i ∈ I, ‖c.aVec N t Z I i‖ ^ 2 ≤ S) →
       (∀ i ∈ I ∩ 𝒢, ∑ i' ∈ I ∩ 𝒢, c.Gamma N t (Z i) (Z i') ≤ B) →
       (∫ z, c.Xfun N t Z I 𝒢 z ∂(vlasovMeasure c.f t) = 0) ∧
-      ((N : ℝ) * ∫ z, c.Xfun N t Z I 𝒢 z ^ 2 ∂(vlasovMeasure c.f t) ≤ B * S) := by
-  sorry
+      ((N : ℝ) * ∫ z, c.Xfun N t Z I 𝒢 z ^ 2 ∂(vlasovMeasure c.f t) ≤ B * S) :=
+  two_partner_second_moment_of_nonneg
 
 end CoulombCutoff
