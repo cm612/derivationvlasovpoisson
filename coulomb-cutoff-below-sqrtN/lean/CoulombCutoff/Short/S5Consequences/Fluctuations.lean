@@ -5,6 +5,8 @@ public import CoulombCutoff.Short.S5Consequences.Transfer
 public import CoulombCutoff.Short.S2Log.FixedTime
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Moments.CovarianceBilin
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
@@ -65,7 +67,31 @@ theorem fluctCovMatrix_posSemidef {c M B : ℝ} {fin : Phase → ℝ} (hfin : Is
     {f : ℝ → Phase → ℝ} (hf0 : f 0 = fin) {m : ℕ} (b : Fin m → ℝ → Phase → ℝ)
     (hb : ∀ k, Continuous (b k 0)) (hbd : ∀ k, ∃ Λ : ℝ, ∀ z, ‖b k 0 z‖ ≤ Λ) :
     (fluctCovMatrix f b).PosSemidef := by
-  sorry
+  set μ := vlasovMeasure f 0 with hμ
+  have hμf : IsFiniteMeasure μ := by
+    have : μ = initialMeasure fin := by rw [hμ]; unfold vlasovMeasure initialMeasure; rw [hf0]
+    rw [this]
+    refine ⟨?_⟩
+    unfold initialMeasure
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hfin.integrable
+        (Filter.Eventually.of_forall fun z => (hfin.pos z).le), hfin.integral_eq_one]
+    simp
+  have hX : ∀ k, MemLp (b k 0) 2 μ := by
+    intro k
+    obtain ⟨Λ, hΛ⟩ := hbd k
+    exact MemLp.of_bound (hb k).aestronglyMeasurable Λ (ae_of_all _ hΛ)
+  rw [Matrix.posSemidef_iff_dotProduct_mulVec]
+  refine ⟨?_, fun x => ?_⟩
+  · ext k l
+    simp [Matrix.conjTranspose_apply, fluctCovMatrix, covariance_comm]
+  · have h := covarianceBilin_self_nonneg (μ := μ.map (fun ω ↦ WithLp.toLp 2 (fun k => b k 0 ω)))
+      (WithLp.toLp 2 x)
+    rw [covarianceBilin_apply_pi hX] at h
+    convert h using 1
+    simp only [dotProduct, Matrix.mulVec, fluctCovMatrix, Finset.mul_sum, star_trivial]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
 
 /-- **Remark 7** (rev4 L796-831; R4.5.3; A.S5.11): finite-dimensional convergence of the
 fluctuation pairings to a centred Gaussian with covariance `Cov_{μ_0}(b_0, b'_0)`. -/
