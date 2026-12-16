@@ -49,3 +49,4 @@ duplicates `measurable_coulombKernel`, `one_le_pScale`, `shortCutoff_pos` are me
 `#sorry_leaves` showed proved lemmas of S2Log/Exponents as leaves: the olean was older than the
 source (also Laplace, Stopping). Regenerated. Before trusting an axioms check, list stale oleans
 (source newer than olean) and regenerate them (`harness/scripts/regen.py`).
+- 2026-12-16 | Accept private-purpose copies `AvgCtx.measurable_Hvisit` (Good; copy of LongSum's `Hvisit_continuous` route), `AvgCtx.slicedBounds_of_fits` (ActiveAux; copy of `slicedBounds_of_vpBounds`, S5, downstream) and the Harnack helpers in Setting/Data (copies of Apriori/Frame); merge with their originals in Phase 4 | import LongSum / move S5 lemma upstream now | LongSum was being edited; S5 is downstream (cycle); merging is mechanical once files settle.

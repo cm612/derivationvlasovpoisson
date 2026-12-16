@@ -114,6 +114,7 @@ public import CoulombCutoff.Short.S4Average.Pairs
 public import CoulombCutoff.Short.S4Average.Hdef
 public import CoulombCutoff.Short.S4Average.VisitH
 public import CoulombCutoff.Short.S4Average.Weights
+public import CoulombCutoff.Short.S4Average.ActiveAux
 public import CoulombCutoff.Short.S4Average.Active
 public import CoulombCutoff.Short.S4Average.Gamma
 public import CoulombCutoff.Short.S4Average.Good
