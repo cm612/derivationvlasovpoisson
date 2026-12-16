@@ -8,6 +8,7 @@ public import CoulombCutoff.Infra.Probability.GLZ
 public import CoulombCutoff.Infra.Probability.Undecouple
 public import CoulombCutoff.Infra.Probability.MomentTail
 public import CoulombCutoff.Infra.Potential.Schur
+public import CoulombCutoff.Infra.Potential.LocalIntegrability
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -575,6 +576,479 @@ theorem primPB_struct :
           (vlasovMeasure c.f t)) := by
   sorry
 
+/-- `h^Q` is symmetric for odd `Q`. -/
+theorem hQ_symm (ψ : Phase → Pos) (Q : Pos → Pos) (hQo : ∀ x, Q (-x) = -Q x) (z z' : Phase) :
+    hQ ψ Q z z' = hQ ψ Q z' z := by
+  unfold hQ
+  rw [show z'.1 - z.1 = -(z.1 - z'.1) by abel, hQo, ← neg_sub (ψ z) (ψ z'), inner_neg_neg]
+
+/-- `U^Q` is symmetric for odd `Q`. -/
+theorem UQ_symm (μ : Measure Phase) (ψ : Phase → Pos) (Q : Pos → Pos)
+    (hQo : ∀ x, Q (-x) = -Q x) (z z' : Phase) : UQ μ ψ Q z z' = UQ μ ψ Q z' z := by
+  have hs : ∀ w, projFirst μ (hQ ψ Q) w = projSecond μ (hQ ψ Q) w := by
+    intro w; unfold projFirst projSecond
+    exact integral_congr_ae (Filter.Eventually.of_forall fun u => hQ_symm ψ Q hQo u w)
+  unfold UQ
+  rw [hs z', hs z, hQ_symm ψ Q hQo z z']
+  ring
+
+/-- `Π₂ U^Q = 0` for a probability measure and bounded measurable data. -/
+theorem UQ_integral_second (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : Phase → Pos)
+    (Q : Pos → Pos) (hψ : Measurable ψ) {Bψ BQ : ℝ} (hψb : ∀ z, ‖ψ z‖ ≤ Bψ)
+    (hQm : Measurable Q) (hQb : ∀ x, ‖Q x‖ ≤ BQ) (z : Phase) :
+    ∫ w, UQ μ ψ Q z w ∂μ = 0 := by
+  have hm := measurable_hQ ψ Q hψ hQm
+  have hb : ∀ a b, |hQ ψ Q a b| ≤ (Bψ + Bψ) * BQ := fun a b => abs_hQ_le ψ Q hψb hQb a b
+  set Bd := (Bψ + Bψ) * BQ
+  have hint2 : Integrable (fun w => hQ ψ Q z w) μ :=
+    Integrable.of_bound (hm.comp (measurable_prodMk_left (x := z))).aestronglyMeasurable Bd
+      (Filter.Eventually.of_forall fun w => by simpa using hb z w)
+  have hprodint : Integrable (Function.uncurry (hQ ψ Q)) (μ.prod μ) :=
+    Integrable.of_bound hm.aestronglyMeasurable Bd
+      (Filter.Eventually.of_forall fun p => by simpa [Function.uncurry] using hb p.1 p.2)
+  have hint1 : Integrable (fun w => projFirst μ (hQ ψ Q) w) μ := hprodint.integral_prod_right
+  have hint3 : Integrable (fun w => projSecond μ (hQ ψ Q) w) μ := hprodint.integral_prod_left
+  have hswap : ∫ w, projFirst μ (hQ ψ Q) w ∂μ = ∫ w, projSecond μ (hQ ψ Q) w ∂μ := by
+    unfold projFirst projSecond
+    exact (integral_integral_swap (f := hQ ψ Q) hprodint).symm
+  have hF1 : Integrable (fun w => hQ ψ Q z w - projFirst μ (hQ ψ Q) w -
+      projSecond μ (hQ ψ Q) z) μ := (hint2.sub hint1).sub (integrable_const _)
+  have hF0 : Integrable (fun w => hQ ψ Q z w - projFirst μ (hQ ψ Q) w) μ := hint2.sub hint1
+  have e1 := integral_add hF1 (integrable_const (∫ w, projSecond μ (hQ ψ Q) w ∂μ) (μ := μ))
+  have e2 := integral_sub hF0 (integrable_const (projSecond μ (hQ ψ Q) z) (μ := μ))
+  have e3 := integral_sub hint2 hint1
+  unfold UQ
+  simp only [integral_const, probReal_univ, one_smul] at e1 e2
+  rw [e1, e2, e3, hswap]
+  have : ∫ w, hQ ψ Q z w ∂μ = projSecond μ (hQ ψ Q) z := rfl
+  rw [this]; ring
+
+
+/-- The high-frequency kernel `K_ε - K^τ` as a function. -/
+noncomputable abbrev AvgCtx.Qhi (c : AvgCtx) (N : ℕ) (x : Pos) : Pos :=
+  maxCutoffKernel c.ω (shortCutoff N) x - c.Ktau N x
+
+theorem maxCutoffKernel_neg (ω ρ : ℝ) (x : Pos) :
+    maxCutoffKernel ω ρ (-x) = -maxCutoffKernel ω ρ x := by
+  unfold maxCutoffKernel
+  rw [norm_neg, smul_neg]
+
+theorem maxCutoffKernel_norm_eq {ω ρ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {x : Pos}
+    (hx : ρ ≤ ‖x‖) (hρ : 0 < ρ) : ‖maxCutoffKernel ω ρ x‖ = (‖x‖ ^ 2)⁻¹ := by
+  have hω1 : |ω| = 1 := by
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hω
+    rcases hω with rfl | rfl <;> simp
+  have hx0 : 0 < ‖x‖ := hρ.trans_le hx
+  unfold maxCutoffKernel
+  rw [max_eq_left hx, norm_smul, Real.norm_eq_abs, abs_mul, hω1, one_mul,
+    abs_of_pos (by positivity)]
+  field_simp
+
+/-- Properties of `K_ε - K^τ`: continuous, odd, `≤ |x|⁻²` and vanishing for `|x| ≤ τ`,
+`≤ τ⁻²` everywhere. -/
+theorem Qhi_facts {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {c : AvgCtx} (hc : c.χ = χ)
+    {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω) {N : ℕ} (hN : 1 ≤ N) :
+    Continuous (c.Qhi N) ∧ (∀ x, c.Qhi N (-x) = -c.Qhi N x) ∧
+      (∀ x, ‖x‖ ≤ tauScale N → c.Qhi N x = 0) ∧
+      (∀ x, tauScale N < ‖x‖ → ‖c.Qhi N x‖ ≤ (‖x‖ ^ 2)⁻¹) ∧
+      (∀ x, ‖c.Qhi N x‖ ≤ (tauScale N ^ 2)⁻¹) := by
+  have hε := shortCutoff_pos hN
+  have hτ := tauScale_pos hN
+  have hετ : shortCutoff N ≤ tauScale N := by
+    unfold shortCutoff tauScale
+    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN) (by norm_num)
+  have hQ : ∀ x : Pos, c.Qhi N x = (1 - χ (‖x‖ / tauScale N)) • maxCutoffKernel ω (shortCutoff N) x := by
+    intro x
+    simp only [AvgCtx.Qhi, AvgCtx.Ktau, hc, hcω, sub_smul, one_smul]
+  have hχc : Continuous χ := hχ.contDiff.continuous
+  have hKc : Continuous (maxCutoffKernel ω (shortCutoff N)) := by
+    unfold maxCutoffKernel
+    have hi : Continuous fun x : Pos => (max ‖x‖ (shortCutoff N) ^ 3)⁻¹ := by
+      refine Continuous.inv₀ ((continuous_norm.max continuous_const).pow 3) (fun x => ?_)
+      have := lt_of_lt_of_le hε (le_max_right ‖x‖ (shortCutoff N)); positivity
+    exact (continuous_const.mul hi).smul continuous_id
+  have h3 : ∀ x : Pos, ‖x‖ ≤ tauScale N → c.Qhi N x = 0 := by
+    intro x hx
+    rw [hQ, hχ.eq_one _ (by rw [div_le_one hτ]; exact hx)]
+    simp
+  have h4 : ∀ x : Pos, tauScale N < ‖x‖ → ‖c.Qhi N x‖ ≤ (‖x‖ ^ 2)⁻¹ := by
+    intro x hx
+    rw [hQ, norm_smul, Real.norm_eq_abs,
+      maxCutoffKernel_norm_eq hω (hετ.trans hx.le) hε]
+    have h0 := profile_nonneg hχ (‖x‖ / tauScale N)
+    have h1 := profile_le_one hχ (‖x‖ / tauScale N)
+    rw [abs_of_nonneg (by linarith)]
+    have : 0 ≤ (‖x‖ ^ 2)⁻¹ := by positivity
+    nlinarith
+  refine ⟨?_, ?_, h3, h4, ?_⟩
+  · have : c.Qhi N = fun x => (1 - χ (‖x‖ / tauScale N)) • maxCutoffKernel ω (shortCutoff N) x :=
+      funext hQ
+    rw [this]
+    exact (continuous_const.sub (hχc.comp (continuous_norm.div_const _))).smul hKc
+  · intro x
+    rw [hQ, hQ, norm_neg, maxCutoffKernel_neg, smul_neg]
+  · intro x
+    by_cases hx : ‖x‖ ≤ tauScale N
+    · rw [h3 x hx, norm_zero]; positivity
+    · have hx' : tauScale N < ‖x‖ := lt_of_not_ge hx
+      exact (h4 x hx').trans (inv_anti₀ (by positivity) (pow_le_pow_left₀ hτ.le hx'.le 2))
+
+
+/-- Radial integral over an annulus in `ℝ³`. -/
+theorem integral_annulus_norm {τ : ℝ} (hτ : 0 < τ) (F : ℝ → ℝ) :
+    ∫ y : Pos, (Set.Ioc τ 1).indicator F ‖y‖ = 4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * F r := by
+  have h2 := integral_fun_norm_addHaar (E := Pos) (volume : Measure Pos) ((Set.Ioc τ 1).indicator F)
+  rw [h2]
+  have hd : Module.finrank ℝ Pos = 3 := finrank_euclideanSpace_fin
+  have h4 : (volume : Measure Pos).real (Metric.ball 0 1) = 4 * Real.pi / 3 := by
+    rw [Measure.real, EuclideanSpace.volume_ball_fin_three]
+    simp [ENNReal.toReal_ofReal (show 0 ≤ Real.pi * 4 / 3 by positivity)]
+    ring
+  rw [hd, h4]
+  have : ∫ y in Set.Ioi (0 : ℝ), y ^ (3 - 1) • (Set.Ioc τ 1).indicator F y =
+      ∫ r in Set.Ioc τ 1, r ^ 2 * F r := by
+    have e : ∀ y : ℝ, y ^ (3 - 1) • (Set.Ioc τ 1).indicator F y =
+        (Set.Ioc τ 1).indicator (fun r => r ^ 2 * F r) y := by
+      intro y
+      by_cases hy : y ∈ Set.Ioc τ 1 <;> simp [hy]
+    simp_rw [e]
+    rw [← integral_indicator measurableSet_Ioi, ← integral_indicator measurableSet_Ioc]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+    by_cases hy : y ∈ Set.Ioc τ 1
+    · have : y ∈ Set.Ioi (0 : ℝ) := lt_of_lt_of_le hτ hy.1.le
+      simp [Set.indicator, hy, this]
+    · simp [Set.indicator, hy]
+  rw [this]
+  simp only [nsmul_eq_mul, smul_eq_mul]
+  push_cast
+  ring
+
+/-- Moments of a kernel supported off `B_τ` and bounded by `|x|⁻²`, against `μ_σ`. -/
+theorem kernel_moment_le {c' C : ℝ} (hc' : 0 < c') :
+    ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C →
+      ∀ (Q : Pos → Pos) (τ : ℝ), 0 < τ → τ ≤ 1 → Measurable Q → (∀ x, ‖x‖ ≤ τ → Q x = 0) →
+      (∀ x, τ < ‖x‖ → ‖Q x‖ ≤ (‖x‖ ^ 2)⁻¹) → ∀ (p : ℕ) (a : Pos),
+      ∫ w, ‖Q (a - w.1)‖ ^ p ∂(vlasovMeasure f σ) ≤
+        K₀ * (4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ p) + 1 := by
+  refine ⟨|C| * ∫ v : Pos, Real.exp (-(c' * ‖v‖)), ?_, ?_⟩
+  · have := integral_nonneg (μ := (volume : Measure Pos)) fun v : Pos => (Real.exp_pos (-(c' * ‖v‖))).le
+    positivity
+  intro ω f σ h Q τ hτ hτ1 hQm hQ0 hQ1 p a
+  haveI := vlasovMeasure_isProbability h
+  set F : ℝ → ℝ := fun r => ((r ^ 2)⁻¹) ^ p with hF
+  have hFm : Measurable F := by
+    simp only [hF]; fun_prop
+  set g : Pos → ℝ := fun y => (Set.Ioc τ 1).indicator F ‖y‖ with hg
+  have hg0 : ∀ y, 0 ≤ g y := fun y => Set.indicator_nonneg (fun r _ => by simp only [hF]; positivity) _
+  have hgm : Measurable g := (hFm.indicator measurableSet_Ioc).comp measurable_norm
+  have hgi : Integrable g volume := by
+    have hb : ∀ y, ‖g y‖ ≤ (Metric.closedBall (0 : Pos) 1).indicator
+        (fun _ => ((τ ^ 2)⁻¹) ^ p) y := by
+      intro y
+      by_cases hy : ‖y‖ ∈ Set.Ioc τ 1
+      · have hy1 : y ∈ Metric.closedBall (0 : Pos) 1 := by
+          simpa using hy.2
+        rw [Set.indicator_of_mem hy1, Real.norm_eq_abs, abs_of_nonneg (hg0 y)]
+        simp only [hg, Set.indicator_of_mem hy, hF]
+        exact pow_le_pow_left₀ (by positivity)
+          (inv_anti₀ (by positivity) (pow_le_pow_left₀ hτ.le hy.1.le 2)) p
+      · have : g y = 0 := by simp [hg, hy]
+        rw [this, norm_zero]
+        exact Set.indicator_nonneg (fun _ _ => by positivity) _
+    refine Integrable.mono' ?_ hgm.aestronglyMeasurable (Filter.Eventually.of_forall hb)
+    exact (integrable_indicator_iff Metric.isClosed_closedBall.measurableSet).2
+      (integrableOn_const (measure_closedBall_lt_top).ne)
+  have hshift : Integrable (fun y => g (a - y)) volume := hgi.comp_sub_left a
+  have key := integral_fst_le_of_vpBounds hc' h (g := fun y => g (a - y))
+    (fun y => hg0 _) hshift
+  rw [integral_sub_left_eq_self g volume a] at key
+  have hint : ∫ y, g y = 4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * F r :=
+    integral_annulus_norm hτ F
+  -- pointwise comparison
+  have hpt : ∀ w : Phase, ‖Q (a - w.1)‖ ^ p ≤ g (a - w.1) + 1 := by
+    intro w
+    set y := a - w.1
+    by_cases hy1 : ‖y‖ ≤ τ
+    · rw [hQ0 y hy1, norm_zero]
+      have : 0 ≤ g y := hg0 y
+      by_cases hp0 : p = 0
+      · subst hp0; simp only [pow_zero]; linarith
+      · rw [zero_pow hp0]; linarith
+    · have hyτ : τ < ‖y‖ := lt_of_not_ge hy1
+      have hQb : ‖Q y‖ ^ p ≤ ((‖y‖ ^ 2)⁻¹) ^ p :=
+        pow_le_pow_left₀ (norm_nonneg _) (hQ1 y hyτ) p
+      by_cases hy2 : ‖y‖ ≤ 1
+      · have : g y = ((‖y‖ ^ 2)⁻¹) ^ p := by
+          simp [hg, hF, Set.indicator_of_mem (show ‖y‖ ∈ Set.Ioc τ 1 from ⟨hyτ, hy2⟩)]
+        rw [this] at *
+        linarith
+      · have h1 : 1 < ‖y‖ := lt_of_not_ge hy2
+        have : ((‖y‖ ^ 2)⁻¹) ^ p ≤ 1 := by
+          refine pow_le_one₀ (by positivity) ?_
+          rw [inv_le_one₀ (by positivity)]; nlinarith
+        have := hg0 y
+        linarith
+  have hgb : ∀ y, g y ≤ ((τ ^ 2)⁻¹) ^ p := by
+    intro y
+    by_cases hy : ‖y‖ ∈ Set.Ioc τ 1
+    · simp only [hg, Set.indicator_of_mem hy, hF]
+      exact pow_le_pow_left₀ (by positivity)
+          (inv_anti₀ (by positivity) (pow_le_pow_left₀ hτ.le hy.1.le 2)) p
+    · have : g y = 0 := by simp [hg, hy]
+      rw [this]; positivity
+  have hgi2 : Integrable (fun w : Phase => g (a - w.1)) (vlasovMeasure f σ) := by
+    refine Integrable.of_bound (C := ((τ ^ 2)⁻¹) ^ p) ?_ (Filter.Eventually.of_forall fun w => ?_)
+    · exact (hgm.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable
+    · rw [Real.norm_eq_abs, abs_of_nonneg (hg0 _)]; exact hgb _
+  have hrhs : Integrable (fun w : Phase => g (a - w.1) + 1) (vlasovMeasure f σ) :=
+    hgi2.add (integrable_const _)
+  calc ∫ w, ‖Q (a - w.1)‖ ^ p ∂(vlasovMeasure f σ)
+      ≤ ∫ w, (g (a - w.1) + 1) ∂(vlasovMeasure f σ) :=
+        integral_mono_of_nonneg (Filter.Eventually.of_forall fun w => by positivity) hrhs
+          (Filter.Eventually.of_forall hpt)
+    _ = ∫ w, g (a - w.1) ∂(vlasovMeasure f σ) + 1 := by
+        rw [integral_add hgi2 (integrable_const _)]
+        simp
+    _ ≤ _ := by
+        rw [hint] at key
+        linarith
+
+theorem annulus_p1 {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
+    ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1 ≤ 1 := by
+  have : ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1 = ∫ r in Set.Ioc τ 1, (1 : ℝ) := by
+    refine setIntegral_congr_fun measurableSet_Ioc fun r hr => ?_
+    have : 0 < r := hτ.trans hr.1
+    simp only [pow_one]; field_simp
+  rw [this, setIntegral_const, smul_eq_mul, mul_one, Measure.real, Real.volume_Ioc,
+    ENNReal.toReal_ofReal (by linarith)]
+  linarith
+
+theorem annulus_p2 {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
+    ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2 ≤ 1 / τ := by
+  have : ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2 = ∫ r in τ..1, r ^ (-2 : ℤ) := by
+    rw [intervalIntegral.integral_of_le hτ1]
+    refine setIntegral_congr_fun measurableSet_Ioc fun r hr => ?_
+    have : 0 < r := hτ.trans hr.1
+    rw [zpow_neg]; field_simp
+  rw [this, integral_zpow (Or.inr ⟨by norm_num, by
+    rw [Set.mem_uIcc]; intro h; rcases h with h | h <;> linarith [h.1]⟩)]
+  have := inv_pos.2 hτ
+  norm_num
+  rw [div_neg, div_one]; linarith
+
+/-- Row bounds of a kernel supported off `B_τ`, bounded by `|x|⁻²`: `L¹` and `L²` against `μ_σ`. -/
+theorem kernel_rows_le {c' C : ℝ} (hc' : 0 < c') :
+    ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C →
+      ∀ (Q : Pos → Pos) (τ : ℝ), 0 < τ → τ ≤ 1 → Measurable Q → (∀ x, ‖x‖ ≤ τ → Q x = 0) →
+      (∀ x, τ < ‖x‖ → ‖Q x‖ ≤ (‖x‖ ^ 2)⁻¹) → ∀ (a : Pos),
+      ∫ w, ‖Q (a - w.1)‖ ∂(vlasovMeasure f σ) ≤ C₁ ∧
+      ∫ w, ‖Q (a - w.1)‖ ^ 2 ∂(vlasovMeasure f σ) ≤ C₁ / τ := by
+  obtain ⟨K₀, hK₀, hK⟩ := kernel_moment_le (C := C) hc'
+  refine ⟨K₀ * (4 * Real.pi) + 1, by positivity, ?_⟩
+  intro ω f σ h Q τ hτ hτ1 hQm hQ0 hQ1 a
+  have h1 := hK ω f σ h Q τ hτ hτ1 hQm hQ0 hQ1 1 a
+  have h2 := hK ω f σ h Q τ hτ hτ1 hQm hQ0 hQ1 2 a
+  have e1 := annulus_p1 hτ hτ1
+  have e2 := annulus_p2 hτ hτ1
+  have hp := Real.pi_pos
+  have hk : 0 ≤ K₀ * (4 * Real.pi) := by positivity
+  refine ⟨?_, ?_⟩
+  · have e : K₀ * (4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1) =
+        (K₀ * (4 * Real.pi)) * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1 := by ring
+    have : K₀ * (4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1) ≤ K₀ * (4 * Real.pi) := by
+      rw [e]; nlinarith
+    have h1' : ∫ w, ‖Q (a - w.1)‖ ∂(vlasovMeasure f σ) =
+        ∫ w, ‖Q (a - w.1)‖ ^ 1 ∂(vlasovMeasure f σ) := by simp only [pow_one]
+    rw [h1']
+    linarith
+  · have e : K₀ * (4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2) =
+        (K₀ * (4 * Real.pi)) * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2 := by ring
+    have : K₀ * (4 * Real.pi * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2) ≤
+        K₀ * (4 * Real.pi) / τ := by
+      rw [e]
+      calc (K₀ * (4 * Real.pi)) * ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2
+          ≤ (K₀ * (4 * Real.pi)) * (1 / τ) := mul_le_mul_of_nonneg_left e2 hk
+        _ = _ := by ring
+    have h3 : (1 : ℝ) ≤ 1 / τ := by rw [le_div_iff₀ hτ]; linarith
+    rw [add_div]
+    linarith
+
+/-- Pointwise and integrated bounds on `U^Q` from the kernel row bounds. -/
+theorem UQ_bounds {c' C : ℝ} (hc' : 0 < c') :
+    ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C →
+      ∀ (ψ : Phase → Pos), Measurable ψ → ∀ {Ψ : ℝ}, (∀ z, ‖ψ z‖ ≤ Ψ) →
+      ∀ (Q : Pos → Pos) (τ : ℝ), 0 < τ → τ ≤ 1 → Measurable Q → (∀ x, ‖x‖ ≤ τ → Q x = 0) →
+      (∀ x, τ < ‖x‖ → ‖Q x‖ ≤ (‖x‖ ^ 2)⁻¹) → (∀ x, Q (-x) = -Q x) →
+      (∀ z, ∫ z', |UQ (vlasovMeasure f σ) ψ Q z z'| ∂(vlasovMeasure f σ) ≤ C₁ * (1 + Ψ)) ∧
+      (∀ z', ∫ z, |UQ (vlasovMeasure f σ) ψ Q z z'| ∂(vlasovMeasure f σ) ≤ C₁ * (1 + Ψ)) ∧
+      (∀ z, ∫ z', UQ (vlasovMeasure f σ) ψ Q z z' ^ 2 ∂(vlasovMeasure f σ) ≤
+        C₁ * (1 + Ψ) ^ 2 / τ) := by
+  obtain ⟨K₁, hK₁, hK⟩ := kernel_rows_le (C := C) hc'
+  refine ⟨100 * (K₁ + 1) ^ 2, by positivity, ?_⟩
+  intro ω f σ h ψ hψm Ψ hψ Q τ hτ hτ1 hQm hQ0 hQ1 hQo
+  haveI := vlasovMeasure_isProbability h
+  set μ := vlasovMeasure f σ with hμ
+  have hΨ : 0 ≤ Ψ := (norm_nonneg _).trans (hψ 0)
+  have hrow := hK ω f σ h Q τ hτ hτ1 hQm hQ0 hQ1
+  have hQb : ∀ x, ‖Q x‖ ≤ (τ ^ 2)⁻¹ := by
+    intro x
+    by_cases hx : ‖x‖ ≤ τ
+    · rw [hQ0 x hx, norm_zero]; positivity
+    · have hx' : τ < ‖x‖ := lt_of_not_ge hx
+      exact (hQ1 x hx').trans (inv_anti₀ (by positivity) (pow_le_pow_left₀ hτ.le hx'.le 2))
+  have hQint : ∀ (a : Pos) (p : ℕ), Integrable (fun w : Phase => ‖Q (a - w.1)‖ ^ p) μ := by
+    intro a p
+    refine Integrable.of_bound (C := ((τ ^ 2)⁻¹) ^ p) ?_ (Filter.Eventually.of_forall fun w => ?_)
+    · exact ((hQm.comp (measurable_const.sub measurable_fst)).norm.pow_const p).aestronglyMeasurable
+    · rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+      exact pow_le_pow_left₀ (norm_nonneg _) (hQb _) p
+  have hh : ∀ z w, |hQ ψ Q z w| ≤ 2 * Ψ * ‖Q (z.1 - w.1)‖ := by
+    intro z w
+    unfold hQ
+    refine (abs_real_inner_le_norm _ _).trans ?_
+    have : ‖ψ z - ψ w‖ ≤ 2 * Ψ := by
+      have := norm_sub_le (ψ z) (ψ w); have := hψ z; have := hψ w; linarith
+    exact mul_le_mul_of_nonneg_right this (norm_nonneg _)
+  have hmh := measurable_hQ ψ Q hψm hQm
+  -- the three projection bounds, `M₁ = 2 Ψ K₁`
+  have hint1 : ∀ (a : Pos), ∫ w, ‖Q (a - w.1)‖ ∂μ ≤ K₁ := fun a => (hrow a).1
+  have hP2 : ∀ z, |projSecond μ (hQ ψ Q) z| ≤ 2 * Ψ * K₁ := by
+    intro z
+    unfold projSecond
+    have := norm_integral_le_of_norm_le (μ := μ) (f := fun w => hQ ψ Q z w)
+      (g := fun w => 2 * Ψ * ‖Q (z.1 - w.1)‖)
+      (((hQint z.1 1).const_mul (2 * Ψ)).congr (Filter.Eventually.of_forall fun w => by simp))
+      (Filter.Eventually.of_forall fun w => by simpa [Real.norm_eq_abs] using hh z w)
+    rw [Real.norm_eq_abs] at this
+    refine this.trans ?_
+    rw [integral_const_mul]
+    exact mul_le_mul_of_nonneg_left (hint1 z.1) (by positivity)
+  have hQabs : ∀ a w : Phase, ‖Q (w.1 - a.1)‖ = ‖Q (a.1 - w.1)‖ := by
+    intro a w
+    rw [show w.1 - a.1 = -(a.1 - w.1) by abel, hQo, norm_neg]
+  have hP1 : ∀ z', |projFirst μ (hQ ψ Q) z'| ≤ 2 * Ψ * K₁ := by
+    intro z'
+    unfold projFirst
+    have := norm_integral_le_of_norm_le (μ := μ) (f := fun w => hQ ψ Q w z')
+      (g := fun w => 2 * Ψ * ‖Q (z'.1 - w.1)‖)
+      (((hQint z'.1 1).const_mul (2 * Ψ)).congr (Filter.Eventually.of_forall fun w => by simp))
+      (Filter.Eventually.of_forall fun w => by
+        have := hh w z'
+        rw [hQabs z' w] at this
+        simpa [Real.norm_eq_abs] using this)
+    rw [Real.norm_eq_abs] at this
+    refine this.trans ?_
+    rw [integral_const_mul]
+    exact mul_le_mul_of_nonneg_left (hint1 z'.1) (by positivity)
+  have hC : |∫ w, projSecond μ (hQ ψ Q) w ∂μ| ≤ 2 * Ψ * K₁ := by
+    have := norm_integral_le_of_norm_le_const (μ := μ) (f := fun w => projSecond μ (hQ ψ Q) w)
+      (C := 2 * Ψ * K₁) (Filter.Eventually.of_forall fun w => by simpa [Real.norm_eq_abs] using hP2 w)
+    simpa [Real.norm_eq_abs] using this
+  have hpt : ∀ z z', |UQ μ ψ Q z z'| ≤ 2 * Ψ * ‖Q (z.1 - z'.1)‖ + 6 * Ψ * K₁ := by
+    intro z z'
+    unfold UQ
+    have h1 := hh z z'
+    have h2 := hP1 z'
+    have h3 := hP2 z
+    have h4 := hC
+    rw [abs_le] at *
+    constructor <;> nlinarith [norm_nonneg (Q (z.1 - z'.1))]
+  have hK0 := hK₁
+  have hKb : 0 ≤ Ψ * K₁ := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · intro z
+    have hA : Integrable (fun w : Phase => 2 * Ψ * ‖Q (z.1 - w.1)‖ + 6 * Ψ * K₁) μ :=
+      (((hQint z.1 1).const_mul (2 * Ψ)).congr (Filter.Eventually.of_forall fun w => by simp)).add
+        (integrable_const _)
+    calc ∫ z', |UQ μ ψ Q z z'| ∂μ ≤ ∫ w, (2 * Ψ * ‖Q (z.1 - w.1)‖ + 6 * Ψ * K₁) ∂μ :=
+          integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => abs_nonneg _) hA
+            (Filter.Eventually.of_forall fun w => hpt z w)
+      _ = 2 * Ψ * ∫ w, ‖Q (z.1 - w.1)‖ ∂μ + 6 * Ψ * K₁ := by
+          rw [integral_add (((hQint z.1 1).const_mul (2 * Ψ)).congr
+            (Filter.Eventually.of_forall fun w => by simp)) (integrable_const _),
+            integral_const_mul]
+          simp
+      _ ≤ 2 * Ψ * K₁ + 6 * Ψ * K₁ := by
+          gcongr
+          exact hint1 z.1
+      _ ≤ _ := by nlinarith [sq_nonneg (K₁ + 1), sq_nonneg Ψ, mul_nonneg hΨ hK₁]
+  · intro z'
+    have hA : Integrable (fun w : Phase => 2 * Ψ * ‖Q (w.1 - z'.1)‖ + 6 * Ψ * K₁) μ := by
+      have : Integrable (fun w : Phase => ‖Q (z'.1 - w.1)‖) μ :=
+        (hQint z'.1 1).congr (Filter.Eventually.of_forall fun w => by simp)
+      have e : (fun w : Phase => 2 * Ψ * ‖Q (w.1 - z'.1)‖ + 6 * Ψ * K₁) =
+          fun w : Phase => 2 * Ψ * ‖Q (z'.1 - w.1)‖ + 6 * Ψ * K₁ := by
+        funext w; rw [hQabs z' w]
+      rw [e]
+      exact (this.const_mul (2 * Ψ)).add (integrable_const _)
+    calc ∫ z, |UQ μ ψ Q z z'| ∂μ ≤ ∫ w, (2 * Ψ * ‖Q (w.1 - z'.1)‖ + 6 * Ψ * K₁) ∂μ :=
+          integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => abs_nonneg _) hA
+            (Filter.Eventually.of_forall fun w => hpt w z')
+      _ = 2 * Ψ * ∫ w, ‖Q (z'.1 - w.1)‖ ∂μ + 6 * Ψ * K₁ := by
+          have : Integrable (fun w : Phase => ‖Q (z'.1 - w.1)‖) μ :=
+            (hQint z'.1 1).congr (Filter.Eventually.of_forall fun w => by simp)
+          have e : ∀ w : Phase, 2 * Ψ * ‖Q (w.1 - z'.1)‖ + 6 * Ψ * K₁ =
+              2 * Ψ * ‖Q (z'.1 - w.1)‖ + 6 * Ψ * K₁ := fun w => by rw [hQabs z' w]
+          simp_rw [e]
+          rw [integral_add (this.const_mul (2 * Ψ)) (integrable_const _), integral_const_mul]
+          simp
+      _ ≤ 2 * Ψ * K₁ + 6 * Ψ * K₁ := by
+          gcongr
+          exact hint1 z'.1
+      _ ≤ _ := by nlinarith [sq_nonneg (K₁ + 1), sq_nonneg Ψ, mul_nonneg hΨ hK₁]
+  · intro z
+    have hQ2 : Integrable (fun w : Phase => ‖Q (z.1 - w.1)‖ ^ 2) μ := hQint z.1 2
+    have hA : Integrable (fun w : Phase => 8 * Ψ ^ 2 * ‖Q (z.1 - w.1)‖ ^ 2 + 72 * Ψ ^ 2 * K₁ ^ 2) μ :=
+      (hQ2.const_mul (8 * Ψ ^ 2)).add (integrable_const _)
+    have hpt2 : ∀ w : Phase, UQ μ ψ Q z w ^ 2 ≤
+        8 * Ψ ^ 2 * ‖Q (z.1 - w.1)‖ ^ 2 + 72 * Ψ ^ 2 * K₁ ^ 2 := by
+      intro w
+      have := hpt z w
+      have h0 := abs_nonneg (UQ μ ψ Q z w)
+      have hsq : UQ μ ψ Q z w ^ 2 = |UQ μ ψ Q z w| ^ 2 := (sq_abs _).symm
+      rw [hsq]
+      have h2 : |UQ μ ψ Q z w| ^ 2 ≤ (2 * Ψ * ‖Q (z.1 - w.1)‖ + 6 * Ψ * K₁) ^ 2 :=
+        pow_le_pow_left₀ h0 this 2
+      nlinarith [sq_nonneg (2 * Ψ * ‖Q (z.1 - w.1)‖ - 6 * Ψ * K₁)]
+    calc ∫ z', UQ μ ψ Q z z' ^ 2 ∂μ ≤ ∫ w, (8 * Ψ ^ 2 * ‖Q (z.1 - w.1)‖ ^ 2 + 72 * Ψ ^ 2 * K₁ ^ 2) ∂μ :=
+          integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => sq_nonneg _) hA
+            (Filter.Eventually.of_forall hpt2)
+      _ = 8 * Ψ ^ 2 * ∫ w, ‖Q (z.1 - w.1)‖ ^ 2 ∂μ + 72 * Ψ ^ 2 * K₁ ^ 2 := by
+          rw [integral_add (hQ2.const_mul (8 * Ψ ^ 2)) (integrable_const _), integral_const_mul]
+          simp
+      _ ≤ 8 * Ψ ^ 2 * (K₁ / τ) + 72 * Ψ ^ 2 * K₁ ^ 2 / τ := by
+          have h2 := (hrow z.1).2
+          have : 72 * Ψ ^ 2 * K₁ ^ 2 ≤ 72 * Ψ ^ 2 * K₁ ^ 2 / τ := by
+            rw [le_div_iff₀ hτ]
+            have : 0 ≤ 72 * Ψ ^ 2 * K₁ ^ 2 := by positivity
+            nlinarith
+          have := mul_le_mul_of_nonneg_left h2 (show 0 ≤ 8 * Ψ ^ 2 by positivity)
+          linarith
+      _ ≤ _ := by
+          have e : 8 * Ψ ^ 2 * (K₁ / τ) + 72 * Ψ ^ 2 * K₁ ^ 2 / τ =
+              (8 * Ψ ^ 2 * K₁ + 72 * Ψ ^ 2 * K₁ ^ 2) / τ := by ring
+          rw [e]
+          refine div_le_div_of_nonneg_right ?_ hτ.le
+          nlinarith [sq_nonneg Ψ, mul_nonneg (sq_nonneg Ψ) hK₁, mul_nonneg (sq_nonneg Ψ) (sq_nonneg K₁),
+            mul_nonneg (sq_nonneg Ψ) (mul_nonneg hK₁ hK₁), mul_nonneg hΨ hK₁, sq_nonneg (1 + Ψ),
+            mul_nonneg (sq_nonneg (K₁ + 1)) (sq_nonneg Ψ)]
+
+/-- `U^Q` is jointly measurable for measurable `ψ`, `Q`. -/
+theorem measurable_UQ (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : Phase → Pos)
+    (Q : Pos → Pos) (hψ : Measurable ψ) (hQ' : Measurable Q) :
+    Measurable (Function.uncurry (UQ μ ψ Q)) := by
+  have hm := measurable_hQ ψ Q hψ hQ'
+  have h1 : Measurable (fun p : Phase × Phase => projFirst μ (hQ ψ Q) p.2) := by
+    have : StronglyMeasurable (fun y : Phase => ∫ x, (fun p : Phase × Phase => hQ ψ Q p.1 p.2) (x, y) ∂μ) :=
+      hm.stronglyMeasurable.integral_prod_left'
+    exact this.measurable.comp measurable_snd
+  have h2 : Measurable (fun p : Phase × Phase => projSecond μ (hQ ψ Q) p.1) := by
+    have : StronglyMeasurable (fun x : Phase => ∫ y, (fun p : Phase × Phase => hQ ψ Q p.1 p.2) (x, y) ∂μ) :=
+      hm.stronglyMeasurable.integral_prod_right'
+    exact this.measurable.comp measurable_fst
+  unfold Function.uncurry UQ
+  exact ((hm.sub h1).sub h2).add measurable_const
+
 /-- Structure and bounds of `U^{K_ε - K^τ}`: measurable, symmetric, centred, row/column `L¹` norms
 `≲ 1`, row `L²` norm squared `≲ 1/τ`, sup `≲ τ⁻²`.  Hint: `|h^Q(z,z')| ≤ 2|Ψ| ‖Q(x - x')‖`,
 `‖K_ε - K^τ‖ ≤ |x|⁻² 1_{|x| ≥ τ}`; `∫ |x - y|⁻² 1_{|x-y| ≥ τ} dμ(y) ≲ ∫_{|w| ≤ 1} |w|⁻² (density
@@ -592,7 +1066,57 @@ theorem U_facts :
       (∀ z', ∫ z, |H z z'| ∂(vlasovMeasure c.f t) ≤ CU) ∧
       (∀ z, ∫ z', H z z' ^ 2 ∂(vlasovMeasure c.f t) ≤ CU / tauScale N) ∧
       (∀ z z', |H z z'| ≤ CU / tauScale N ^ 2) := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₁, hC₁, hU⟩ := UQ_bounds (C := C) hc'
+  refine ⟨C₁ * (1 + |Ψ|) ^ 2 + 8 * |Ψ| + 1, by positivity, 1, ?_⟩
+  intro N hN c hc t ht
+  obtain ⟨hc1, hc2, adm⟩ := hc
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hb := adm.bounds t hmem
+  haveI := vlasovMeasure_isProbability hb
+  have hτ := tauScale_pos hN
+  have hτ1 := tauScale_le_one hN
+  obtain ⟨hQc, hQo, hQ0, hQ1, hQb⟩ := Qhi_facts hχ hc1 hω hc2 hN
+  have hψc : Continuous (c.ψ t) := (adm.psi.contDiff t hmem).continuous
+  have hψb := adm.psi.bound t hmem
+  have hΨ : 0 ≤ Ψ := (norm_nonneg _).trans (hψb 0)
+  have hQ0' : ∀ x : Pos, ‖x‖ ≤ tauScale N → (fun x => maxCutoffKernel c.ω (shortCutoff N) x - c.Ktau N x) x = 0 :=
+    hQ0
+  show Measurable (Function.uncurry (UQ (vlasovMeasure c.f t) (c.ψ t) (c.Qhi N))) ∧ _
+  obtain ⟨u1, u2, u3⟩ := hU c.ω c.f t hb (c.ψ t) hψc.measurable hψb (c.Qhi N) (tauScale N) hτ hτ1
+    hQc.measurable hQ0 hQ1 hQo
+  have hτ2 : 1 ≤ 1 / tauScale N ^ 2 := by
+    rw [le_div_iff₀ (by positivity)]; nlinarith
+  have hτ3 : 1 ≤ 1 / tauScale N := by
+    rw [le_div_iff₀ hτ]; linarith
+  refine ⟨measurable_UQ _ _ _ hψc.measurable hQc.measurable, fun z z' => UQ_symm _ _ _ hQo z z',
+    fun z => UQ_integral_second _ _ _ hψc.measurable hψb hQc.measurable hQb z, fun z => ?_,
+    fun z' => ?_, fun z => ?_, fun z z' => ?_⟩
+  · refine (u1 z).trans ?_
+    have h1 : (1 + Ψ) ≤ (1 + |Ψ|) ^ 2 := by
+      have := le_abs_self Ψ; nlinarith [abs_nonneg Ψ]
+    have := mul_le_mul_of_nonneg_left h1 hC₁
+    nlinarith [abs_nonneg Ψ]
+  · refine (u2 z').trans ?_
+    have h1 : (1 + Ψ) ≤ (1 + |Ψ|) ^ 2 := by
+      have := le_abs_self Ψ; nlinarith [abs_nonneg Ψ]
+    have := mul_le_mul_of_nonneg_left h1 hC₁
+    nlinarith [abs_nonneg Ψ]
+  · refine (u3 z).trans ?_
+    refine div_le_div_of_nonneg_right ?_ hτ.le
+    have h1 : (1 + Ψ) ^ 2 ≤ (1 + |Ψ|) ^ 2 := by
+      have := le_abs_self Ψ
+      exact pow_le_pow_left₀ (by linarith) (by linarith) 2
+    have := mul_le_mul_of_nonneg_left h1 hC₁
+    nlinarith [abs_nonneg Ψ]
+  · have := UQ_abs_le (vlasovMeasure c.f t) hψb hQb (z) (z')
+    refine this.trans ?_
+    rw [div_eq_mul_inv]
+    have : 8 * Ψ ≤ C₁ * (1 + |Ψ|) ^ 2 + 8 * |Ψ| + 1 := by
+      have := le_abs_self Ψ
+      nlinarith [mul_nonneg hC₁ (sq_nonneg (1 + |Ψ|))]
+    exact mul_le_mul_of_nonneg_right this (by positivity)
+
 
 
 /-- Scaled kernel `k W` satisfies the bounds of `eq:glz` from `L¹`, `L²`, sup bounds of `W`. -/
