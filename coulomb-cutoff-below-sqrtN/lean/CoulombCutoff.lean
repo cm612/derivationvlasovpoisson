@@ -16,6 +16,10 @@ public import CoulombCutoff.Infra.VP.LocalExistence
 public import CoulombCutoff.Infra.VP.GlobalExistence
 public import CoulombCutoff.Infra.VP.Characteristics
 public import CoulombCutoff.Infra.VP.Bounds
+public import CoulombCutoff.Infra.VP.Apriori.Frame
+public import CoulombCutoff.Infra.VP.Apriori.Energy
+public import CoulombCutoff.Infra.VP.Apriori.Pfaffelmoser
+public import CoulombCutoff.Infra.VP.Apriori.Reduction
 public import CoulombCutoff.Infra.VP.AprioriBound
 public import CoulombCutoff.Infra.Probability.Undecouple
 public import CoulombCutoff.Infra.Probability.Superadditivity

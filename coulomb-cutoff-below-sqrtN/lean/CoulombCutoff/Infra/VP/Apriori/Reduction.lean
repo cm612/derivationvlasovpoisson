@@ -1,0 +1,90 @@
+module
+
+public import CoulombCutoff.Infra.VP.Apriori.Frame
+
+/-!
+# A priori bound (A.I5.1): from classical solutions to the Lagrangian frame
+
+Part of the decomposition of A.I5.1 (the a priori bound; route and plan in
+`harness/notes/A.I5.1.md`, statement layer in `Infra/VP/AprioriBound.lean`).
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory Set Filter Topology
+
+/-! ### Step 5: from classical solutions to the Lagrangian frame -/
+
+/-- Global flow of a bounded, continuous field, locally Lipschitz in `x` uniformly in time, with
+Liouville (M-H). Hint: existence/uniqueness/group law/continuity as in `Characteristics.lean`
+(`exists_truncated_solution`, `exists_vlasov_solution`, `vlasov_solutions_eq_Icc`, with
+`selfField ω f` replaced by `G`); Liouville by truncation: `G_n(s,x) = G(s, radialRetraction R_n x)`
+is globally Lipschitz, `vlasovFlow_measurePreserving` gives a measure-preserving flow `ψ_n`, and
+`φ s t = ψ_n s t` on `φ_{s,t}⁻¹(closedBall 0 n)` for `|s|, |t| ≤ n` (`norm_le_vlasovRadius`,
+uniqueness); so `vol(φ⁻¹(A ∩ B_n)) = vol(A ∩ B_n)`, then `n → ∞` (`measure_iUnion_eq_iSup`). -/
+theorem exists_flow_of_bounded_lipschitzOnBall {G : ℝ → Pos → Pos}
+    (hGc : Continuous (fun p : ℝ × Pos => G p.1 p.2)) (hGb : ∃ C : ℝ, ∀ s x, ‖G s x‖ ≤ C)
+    (hGL : ∀ R : ℝ, ∃ L : NNReal, ∀ s, LipschitzOnWith L (G s) (Metric.closedBall 0 R)) :
+    ∃ φ : ℝ → ℝ → Phase → Phase, (∀ t z, φ t t z = z) ∧
+      (∀ t z s, HasDerivAt (fun r => φ r t z) ((φ s t z).2, G s (φ s t z).1) s) ∧
+      (∀ s t r z, φ s t (φ t r z) = φ s r z) ∧
+      Continuous (fun p : ℝ × ℝ × Phase => φ p.1 p.2.1 p.2.2) ∧
+      ∀ s t, MeasurePreserving (φ s t) volume volume := by
+  sorry
+
+/-- The frozen field of a solution on `J ⊇ [0, T₀]` is continuous, bounded and locally
+Lipschitz uniformly in time (L-M). Hint: `[0, T₀] ⊆ J` (`ordConnected`); `field_continuous`
+composed with the clamp; `field_bounded` with `a = 0`, `b = T₀`; Lipschitz on balls from the
+bound of `field_fderiv_continuous` on the compact `[0, T₀] × closedBall 0 R` as in
+`IsClassicalVPSolution.exists_lipschitzOn`. -/
+theorem IsClassicalVPSolutionOn.frozenField_props {ω : ℝ} {J : Set ℝ} {f : ℝ → Phase → ℝ}
+    {T₀ : ℝ} (hf : IsClassicalVPSolutionOn ω J f) (h0 : (0 : ℝ) ∈ J) (hT₀ : T₀ ∈ J)
+    (hT₀0 : 0 ≤ T₀) :
+    Continuous (fun p : ℝ × Pos => frozenField ω f T₀ p.1 p.2) ∧
+      (∃ C : ℝ, ∀ s x, ‖frozenField ω f T₀ s x‖ ≤ C) ∧
+      ∀ R : ℝ, ∃ L : NNReal, ∀ s,
+        LipschitzOnWith L (frozenField ω f T₀ s) (Metric.closedBall 0 R) := by
+  sorry
+
+/-- Transport on `[0, T₀]` for a solution on `J` (M): `f_s (φ s t z) = f_t z` for
+`s, t ∈ [0, T₀]`. Hint: as `vpSolution_comp_characteristic`, but on the interval: for
+`r ∈ [0, T₀] ⊆ J` (open), `f` is differentiable at `(r, φ r t z)` (`contDiffOn`,
+`IsOpen.mem_nhds`), and the chain rule with `equation` gives derivative `0`;
+`constant_of_has_deriv_right_zero` (Mathlib `MeanValue`) on `[0, T₀]`. -/
+theorem IsClassicalVPSolutionOn.comp_flow_eq {ω : ℝ} {J : Set ℝ} {f : ℝ → Phase → ℝ} {T₀ : ℝ}
+    (hf : IsClassicalVPSolutionOn ω J f) (h0 : (0 : ℝ) ∈ J) (hT₀ : T₀ ∈ J)
+    {G : ℝ → Pos → Pos} {φ : ℝ → ℝ → Phase → Phase}
+    (hderiv : ∀ t z s, HasDerivAt (fun r => φ r t z) ((φ s t z).2, G s (φ s t z).1) s)
+    (hG : ∀ s ∈ Icc 0 T₀, G s = selfField ω f s) (hself : ∀ t z, φ t t z = z) :
+    ∀ s ∈ Icc 0 T₀, ∀ t ∈ Icc 0 T₀, ∀ z, f s (φ s t z) = f t z := by
+  sorry
+
+/-- A classical solution on `J ∋ 0, T₀` with `f 0 = f_in` has a Lagrangian frame on `[0, T₀]`. -/
+theorem exists_vpFlowOn {ω : ℝ} {J : Set ℝ} {f : ℝ → Phase → ℝ} {fin : Phase → ℝ} {T₀ : ℝ}
+    (hf : IsClassicalVPSolutionOn ω J f) (h0 : (0 : ℝ) ∈ J) (hT₀ : T₀ ∈ J) (hT₀0 : 0 ≤ T₀)
+    (hf0 : f 0 = fin) : ∃ G φ, IsVPFlowOn ω f fin T₀ G φ := by
+  obtain ⟨hGc, hGb, hGL⟩ := hf.frozenField_props h0 hT₀ hT₀0
+  obtain ⟨φ, hself, hderiv, hcomp, hcont, hmp⟩ := exists_flow_of_bounded_lipschitzOnBall hGc hGb hGL
+  have hGeq : ∀ s ∈ Icc 0 T₀, frozenField ω f T₀ s = selfField ω f s := by
+    intro s hs
+    funext x
+    rw [frozenField, min_eq_right hs.2, max_eq_right hs.1]
+  have htr := hf.comp_flow_eq h0 hT₀ hderiv hGeq hself
+  refine ⟨frozenField ω f T₀, φ, hT₀0, hGeq, hGc, hGb, hself, hderiv, hcomp, hcont, hmp, ?_⟩
+  intro t ht z
+  rw [← hf0, htr 0 ⟨le_rfl, hT₀0⟩ t ht z]
+
+/-- The self field of the time-reversed solution: `E[g](t) = E[f](-t)` for
+`g(t, x, v) = f(-t, x, -v)` (`v ↦ -v` preserves Lebesgue measure). -/
+theorem selfField_timeReverse (ω : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) :
+    selfField ω (CoulombCutoff.timeReverse f) t = selfField ω f (-t) := by
+  set e := LinearIsometryEquiv.neg ℝ (E := Pos)
+  have h : ∀ y, spatialDensity (CoulombCutoff.timeReverse f) t y = spatialDensity f (-t) y :=
+    fun y => e.measurePreserving.integral_comp e.toHomeomorph.measurableEmbedding
+      (fun v => f (-t) (y, v))
+  funext x
+  simp only [selfField, h]
+
+end CoulombCutoff
