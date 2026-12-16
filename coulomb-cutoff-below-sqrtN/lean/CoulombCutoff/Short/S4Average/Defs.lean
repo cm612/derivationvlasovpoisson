@@ -153,8 +153,18 @@ noncomputable def AvgCtx.gP (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phase) : 
 theorem forceDefect_eq_sum_Cik (ω : ℝ) (f : ℝ → Phase → ℝ) {N : ℕ} (hN : 2 ≤ N) (t : ℝ)
     (Z : Config N) (i : Fin N) :
     forceDefect ω f t Z i = ∑ k ∈ Finset.univ.erase i, Cik ω f t Z i k := by
-  sorry
-
+  have hne : ∀ k ∈ Finset.univ.erase i, Cik ω f t Z i k =
+      (N : ℝ)⁻¹ • maxCutoffKernel ω (shortCutoff N) ((Z i).1 - (Z k).1)
+        - ((N : ℝ) - 1)⁻¹ • selfField ω f t (Z i).1 := fun k hk => by
+    simp [Cik, Ne.symm (Finset.ne_of_mem_erase hk)]
+  have hN1 : ((N : ℝ) - 1) ≠ 0 := by
+    have : (2 : ℝ) ≤ N := by exact_mod_cast hN
+    linarith
+  rw [Finset.sum_congr rfl hne, Finset.sum_sub_distrib, ← Finset.smul_sum, Finset.sum_const,
+    Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin,
+    ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, Nat.cast_sub (by omega), Nat.cast_one,
+    mul_inv_cancel₀ hN1, one_smul]
+  rfl
 /-- `h^Q` is jointly measurable for measurable `ψ`, `Q`. -/
 theorem measurable_hQ (ψ : Phase → Pos) (Q : Pos → Pos) (hψ : Measurable ψ) (hQ' : Measurable Q) :
     Measurable (fun p : Phase × Phase => hQ ψ Q p.1 p.2) := by
