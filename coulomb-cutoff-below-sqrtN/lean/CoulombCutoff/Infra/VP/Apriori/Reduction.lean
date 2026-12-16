@@ -46,7 +46,30 @@ theorem IsClassicalVPSolutionOn.frozenField_props {ω : ℝ} {J : Set ℝ} {f : 
       (∃ C : ℝ, ∀ s x, ‖frozenField ω f T₀ s x‖ ≤ C) ∧
       ∀ R : ℝ, ∃ L : NNReal, ∀ s,
         LipschitzOnWith L (frozenField ω f T₀ s) (Metric.closedBall 0 R) := by
-  sorry
+  have hIJ : Icc 0 T₀ ⊆ J := hf.ordConnected.out h0 hT₀
+  have hclamp : ∀ s, max 0 (min T₀ s) ∈ Icc 0 T₀ := fun s =>
+    ⟨le_max_left _ _, max_le hT₀0 (min_le_left _ _)⟩
+  have hcc : Continuous (fun s : ℝ => max 0 (min T₀ s)) := by fun_prop
+  refine ⟨?_, ?_, ?_⟩
+  · have := hf.field_continuous.comp_continuous (f := fun p : ℝ × Pos => (max 0 (min T₀ p.1), p.2))
+      (by fun_prop) (fun p => ⟨hIJ (hclamp p.1), mem_univ _⟩)
+    exact this
+  · obtain ⟨C, hC⟩ := hf.field_bounded 0 h0 T₀ hT₀
+    exact ⟨C, fun s x => hC _ (hclamp s) x⟩
+  · intro R
+    have hK : IsCompact (Icc 0 T₀ ×ˢ Metric.closedBall (0 : Pos) R) :=
+      isCompact_Icc.prod (isCompact_closedBall _ _)
+    have hco : ContinuousOn (fun p : ℝ × Pos => fderiv ℝ (selfField ω f p.1) p.2)
+        (Icc 0 T₀ ×ˢ Metric.closedBall (0 : Pos) R) :=
+      hf.field_fderiv_continuous.mono (fun p hp => ⟨hIJ hp.1, mem_univ _⟩)
+    obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hco
+    refine ⟨C.toNNReal, fun s => ?_⟩
+    have hs := hclamp s
+    refine Convex.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
+      (fun x _ => hf.field_differentiable _ (hIJ hs) x) (fun x hx => ?_) (convex_closedBall _ _)
+    have := hC (max 0 (min T₀ s), x) ⟨hs, hx⟩
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
+    exact this.trans (Real.le_coe_toNNReal C)
 
 /-- Transport on `[0, T₀]` for a solution on `J` (M): `f_s (φ s t z) = f_t z` for
 `s, t ∈ [0, T₀]`. Hint: as `vpSolution_comp_characteristic`, but on the interval: for
