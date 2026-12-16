@@ -18,6 +18,7 @@ public import CoulombCutoff.Infra.VP.Characteristics
 public import CoulombCutoff.Infra.VP.Bounds
 public import CoulombCutoff.Infra.VP.BoundsParts.FlowTools
 public import CoulombCutoff.Infra.VP.BoundsParts.FieldTools
+public import CoulombCutoff.Infra.VP.BoundsParts.StagesAux
 public import CoulombCutoff.Infra.VP.BoundsParts.Stages
 public import CoulombCutoff.Infra.VP.BoundsParts.Chain
 public import CoulombCutoff.Infra.VP.Apriori.Frame
