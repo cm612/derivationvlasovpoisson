@@ -4,6 +4,10 @@ public import CoulombCutoff.Short.S4Average.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import CoulombCutoff.Short.S4Average.Visits
 public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 /-!
 # Dyadic shells and pointwise caps: `eq:caps`
@@ -1280,7 +1284,28 @@ Hint: `f_σ` is integrable since `∫ f_σ = 1 ≠ 0` (`integral_undef`); then
 `ofReal_integral_eq_lintegral_ofReal`, `f > 0`). -/
 theorem vlasovMeasure_isProbability {ω : ℝ} {f : ℝ → Phase → ℝ} {σ c' C : ℝ}
     (h : VPBounds ω f σ c' C) : IsProbabilityMeasure (vlasovMeasure f σ) := by
-  sorry
+  have hint : Integrable (f σ) volume := by
+    by_contra hni
+    have := h.integral_eq_one
+    rw [integral_undef hni] at this
+    exact zero_ne_one this
+  refine ⟨?_⟩
+  rw [vlasovMeasure, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    ← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun z => (h.pos z).le),
+    h.integral_eq_one]
+  simp
+
+/-- `v ↦ e^{-c'|v|}` is integrable on `ℝ³` (radial integration, `integrable_fun_norm_addHaar`). -/
+theorem integrable_exp_neg_norm_pos {c' : ℝ} (hc' : 0 < c') :
+    Integrable (fun v : Pos => Real.exp (-(c' * ‖v‖))) volume := by
+  have := (integrable_fun_norm_addHaar (volume : Measure Pos)
+    (f := fun t : ℝ => Real.exp (-(c' * t)))).2
+  simp only [finrank_euclideanSpace_fin] at this
+  apply this
+  have h := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := 2) (b := c') (by norm_num)
+    (by norm_num) hc'
+  refine h.congr_fun (fun x hx => ?_) measurableSet_Ioi
+  simp
 
 /-- Mass of a shell under `μ_σ`: `∫ ‖Q(x - y)‖ dμ_σ(y, w) ≤ C_m r` for `|Q| ≤ 4 r⁻²` supported in
 `B_{2r}`, `C_m` depending on `c', C`.  Hint: bound the integrand by
@@ -1294,7 +1319,73 @@ theorem shell_mass_le {c' C : ℝ} (hc' : 0 < c') :
       ∀ (Q : Pos → Pos) (r : ℝ), 0 < r → Continuous Q → (∀ x, ‖Q x‖ ≤ 4 / r ^ 2) →
       (∀ x, 2 * r < ‖x‖ → Q x = 0) →
       ∀ x : Pos, ∫ w, ‖Q (x - w.1)‖ ∂(vlasovMeasure f σ) ≤ Cm * r := by
-  sorry
+  have hI : Integrable (fun v : Pos => |C| * Real.exp (-(c' * ‖v‖))) volume :=
+    (integrable_exp_neg_norm_pos hc').const_mul _
+  set J : ENNReal := ∫⁻ v : Pos, ENNReal.ofReal (|C| * Real.exp (-(c' * ‖v‖))) with hJ
+  have hJt : J < ⊤ := hI.lintegral_lt_top
+  set B1 : ENNReal := volume (Metric.ball (0 : Pos) 1) with hB1
+  have hB1t : B1 < ⊤ := measure_ball_lt_top
+  refine ⟨32 * B1.toReal * J.toReal, by positivity, ?_⟩
+  intro ω f σ h Q r hr hQc hQb hQ0 x
+  have hfc : Continuous (f σ) := by
+    have : f σ = fun z => Real.exp (Real.log (f σ z)) := by
+      funext z; rw [Real.exp_log (h.pos z)]
+    rw [this]
+    exact Real.continuous_exp.comp h.logContDiff.continuous
+  have := vlasovMeasure_isProbability h
+  set g : Phase → ℝ := fun w => ‖Q (x - w.1)‖ with hg
+  have hgc : Continuous g := (hQc.comp (continuous_const.sub continuous_fst)).norm
+  rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun w => norm_nonneg _)
+    hgc.aestronglyMeasurable]
+  rw [vlasovMeasure, lintegral_withDensity_eq_lintegral_mul volume
+    (f := fun z => ENNReal.ofReal (f σ z)) (g := fun w => ENNReal.ofReal (g w))
+    (ENNReal.measurable_ofReal.comp hfc.measurable)
+    (ENNReal.measurable_ofReal.comp hgc.measurable)]
+  set S : Set Pos := Metric.closedBall x (2 * r) with hS
+  set H : Phase → ENNReal := fun w => S.indicator (fun _ => ENNReal.ofReal (4 / r ^ 2)) w.1 *
+    ENNReal.ofReal (|C| * Real.exp (-(c' * ‖w.2‖))) with hH
+  have hpt : ∀ w : Phase, (fun z => ENNReal.ofReal (f σ z)) w * ENNReal.ofReal (g w) ≤ H w := by
+    intro w
+    by_cases hw : w.1 ∈ S
+    · simp only [hH, Set.indicator_of_mem hw]
+      rw [mul_comm (ENNReal.ofReal (4 / r ^ 2))]
+      refine mul_le_mul' ?_ ?_
+      · refine ENNReal.ofReal_le_ofReal ((h.decay w).trans ?_)
+        exact mul_le_mul_of_nonneg_right (le_abs_self C) (Real.exp_pos _).le
+      · exact ENNReal.ofReal_le_ofReal (hQb _)
+    · have : g w = 0 := by
+        simp only [hg]
+        rw [hQ0 _ (by
+          rw [hS, Metric.mem_closedBall, dist_eq_norm] at hw
+          rw [norm_sub_rev]; exact not_le.1 hw), norm_zero]
+      simp [this]
+  have hHm : Measurable H := by
+    refine Measurable.mul ?_ ?_
+    · exact (measurable_const.indicator measurableSet_closedBall).comp measurable_fst
+    · exact ENNReal.measurable_ofReal.comp
+        ((measurable_const.mul (Real.measurable_exp.comp
+          (measurable_const.mul measurable_snd.norm).neg)))
+  have hHint : ∫⁻ w, H w = ENNReal.ofReal (4 / r ^ 2) * (ENNReal.ofReal ((2 * r) ^ 3) * B1) * J := by
+    have := lintegral_prod_mul (μ := (volume : Measure Pos)) (ν := (volume : Measure Pos))
+      (f := S.indicator (fun _ => ENNReal.ofReal (4 / r ^ 2)))
+      (g := fun v => ENNReal.ofReal (|C| * Real.exp (-(c' * ‖v‖))))
+      (measurable_const.indicator measurableSet_closedBall).aemeasurable
+      (ENNReal.measurable_ofReal.comp ((measurable_const.mul (Real.measurable_exp.comp
+          (measurable_const.mul measurable_norm).neg)))).aemeasurable
+    rw [show (volume : Measure Phase) = (volume : Measure Pos).prod volume from rfl]
+    refine this.trans ?_
+    rw [lintegral_indicator_const measurableSet_closedBall,
+      Measure.addHaar_closedBall _ x (by positivity), finrank_euclideanSpace_fin]
+  have hfin : ∫⁻ w, H w ≠ ⊤ := by
+    rw [hHint]
+    exact ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hB1t.ne)) hJt.ne
+  refine (ENNReal.toReal_mono hfin (lintegral_mono hpt)).trans ?_
+  rw [hHint, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_ofReal (by positivity)]
+  refine le_of_eq ?_
+  field_simp
+  ring
 
 /-- The centring terms at one time: `|U^Q_σ(a,b) - h^Q_σ(a,b)| ≤ C_c |Λ| r`.
 Hint: `U - h = -Π₁h(b) - Π₂h(a) + ∫ Π₂h dμ` (unfold `UQ`, `projFirst`, `projSecond`);
@@ -1308,7 +1399,98 @@ theorem centring_le {c' C : ℝ} (hc' : 0 < c') :
       ∀ (Q : Pos → Pos) (r : ℝ), 0 < r → Continuous Q → (∀ x, ‖Q x‖ ≤ 4 / r ^ 2) →
       (∀ x, 2 * r < ‖x‖ → Q x = 0) → ∀ a b : Phase,
         |UQ (vlasovMeasure f σ) ψ Q a b - hQ ψ Q a b| ≤ Cc * |Λ| * r := by
-  sorry
+  obtain ⟨Cm, hCm0, hCm⟩ := shell_mass_le (C := C) hc'
+  refine ⟨6 * Cm, by positivity, ?_⟩
+  intro ω f σ h ψ Λ hψc hψb Q r hr hQc hQb hQ0 a b
+  have hμ := vlasovMeasure_isProbability h
+  set μ := vlasovMeasure f σ with hμdef
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  rw [abs_of_nonneg hΛ]
+  -- generic bound
+  have key : ∀ (Q' : Pos → Pos), Continuous Q' → (∀ x, ‖Q' x‖ ≤ 4 / r ^ 2) →
+      (∀ x, 2 * r < ‖x‖ → Q' x = 0) → ∀ (F : Phase → ℝ) (x : Pos),
+      (∀ w, |F w| ≤ 2 * Λ * ‖Q' (x - w.1)‖) → |∫ w, F w ∂μ| ≤ 2 * Λ * (Cm * r) := by
+    intro Q' hQ'c hQ'b hQ'0 F x hF
+    have hup : Integrable (fun w : Phase => 2 * Λ * ‖Q' (x - w.1)‖) μ := by
+      refine Integrable.of_bound ?_ (2 * Λ * (4 / r ^ 2))
+        (Filter.Eventually.of_forall fun w => ?_)
+      · exact (continuous_const.mul
+          (hQ'c.comp (continuous_const.sub continuous_fst)).norm).aestronglyMeasurable
+      · rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        exact mul_le_mul_of_nonneg_left (hQ'b _) (by positivity)
+    have h1 : |∫ w, F w ∂μ| ≤ ∫ w, |F w| ∂μ := by
+      simpa [Real.norm_eq_abs] using norm_integral_le_integral_norm (μ := μ) F
+    refine h1.trans ?_
+    refine (integral_mono_of_nonneg (Filter.Eventually.of_forall fun w => abs_nonneg _) hup
+      (Filter.Eventually.of_forall hF)).trans ?_
+    rw [integral_const_mul]
+    exact mul_le_mul_of_nonneg_left (hCm ω f σ h Q' r hr hQ'c hQ'b hQ'0 x) (by positivity)
+  have hhb : ∀ z w : Phase, |hQ ψ Q z w| ≤ 2 * Λ * ‖Q (z.1 - w.1)‖ := by
+    intro z w
+    unfold hQ
+    refine (abs_real_inner_le_norm _ _).trans ?_
+    have : ‖ψ z - ψ w‖ ≤ 2 * Λ := by
+      have := norm_sub_le (ψ z) (ψ w); have := hψb z; have := hψb w; linarith
+    exact mul_le_mul_of_nonneg_right this (norm_nonneg _)
+  have hP2 : ∀ z : Phase, |projSecond μ (hQ ψ Q) z| ≤ 2 * Λ * (Cm * r) := fun z =>
+    key Q hQc hQb hQ0 _ z.1 (hhb z)
+  have hP1 : |projFirst μ (hQ ψ Q) b| ≤ 2 * Λ * (Cm * r) := by
+    refine key (fun x => Q (-x)) (hQc.comp continuous_neg) (fun x => hQb _)
+      (fun x hx => hQ0 _ (by rwa [norm_neg])) _ b.1 (fun w => ?_)
+    have := hhb w b
+    simpa [neg_sub] using this
+  have hP3 : |∫ w, projSecond μ (hQ ψ Q) w ∂μ| ≤ 2 * Λ * (Cm * r) := by
+    have := norm_integral_le_of_norm_le_const (μ := μ) (f := projSecond μ (hQ ψ Q))
+      (C := 2 * Λ * (Cm * r)) (Filter.Eventually.of_forall fun w => by
+        simpa [Real.norm_eq_abs] using hP2 w)
+    simpa [Real.norm_eq_abs] using this
+  have e : UQ μ ψ Q a b - hQ ψ Q a b = -projFirst μ (hQ ψ Q) b - projSecond μ (hQ ψ Q) a +
+      ∫ w, projSecond μ (hQ ψ Q) w ∂μ := by
+    unfold UQ; ring
+  rw [e]
+  have t1 := hP1
+  have t2 := hP2 a
+  have t3 := hP3
+  rw [abs_le] at *
+  constructor <;> nlinarith
+
+/-- Integrals against `μ_σ = f_σ dz` as Lebesgue integrals of `f_σ · g` (for `f_σ ≥ 0` continuous). -/
+theorem integral_vlasovMeasure {f : ℝ → Phase → ℝ} {σ : ℝ} (hf : Continuous (f σ))
+    (hf0 : ∀ z, 0 ≤ f σ z) (g : Phase → ℝ) :
+    ∫ w, g w ∂(vlasovMeasure f σ) = ∫ w, f σ w * g w := by
+  rw [vlasovMeasure, integral_withDensity_eq_integral_toReal_smul
+    (f := fun z => ENNReal.ofReal (f σ z))
+    (ENNReal.measurable_ofReal.comp hf.measurable)
+    (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top) g]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+  simp [ENNReal.toReal_ofReal (hf0 w)]
+
+/-- Crude bound `|U^Q(a,b)| ≤ 8 Λ B` for a probability measure. -/
+theorem UQ_abs_le (μ : Measure Phase) [IsProbabilityMeasure μ] {ψ : Phase → Pos}
+    {Q : Pos → Pos} {Λ B : ℝ} (hψb : ∀ z, ‖ψ z‖ ≤ Λ) (hQb : ∀ x, ‖Q x‖ ≤ B) (a b : Phase) :
+    |UQ μ ψ Q a b| ≤ 8 * Λ * B := by
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  have hB : 0 ≤ B := (norm_nonneg _).trans (hQb 0)
+  have hhb : ∀ z w : Phase, |hQ ψ Q z w| ≤ 2 * Λ * B := by
+    intro z w
+    unfold hQ
+    refine (abs_real_inner_le_norm _ _).trans ?_
+    have : ‖ψ z - ψ w‖ ≤ 2 * Λ := by
+      have := norm_sub_le (ψ z) (ψ w); have := hψb z; have := hψb w; linarith
+    exact mul_le_mul this (hQb _) (norm_nonneg _) (by positivity)
+  have hint : ∀ (F : Phase → ℝ), (∀ w, |F w| ≤ 2 * Λ * B) → |∫ w, F w ∂μ| ≤ 2 * Λ * B := by
+    intro F hF
+    have := norm_integral_le_of_norm_le_const (μ := μ) (f := F) (C := 2 * Λ * B)
+      (Filter.Eventually.of_forall fun w => by simpa [Real.norm_eq_abs] using hF w)
+    simpa [Real.norm_eq_abs] using this
+  have h1 : |projFirst μ (hQ ψ Q) b| ≤ 2 * Λ * B := hint _ fun w => hhb w b
+  have h2 : ∀ z, |projSecond μ (hQ ψ Q) z| ≤ 2 * Λ * B := fun z => hint _ fun w => hhb z w
+  have h3 : |∫ w, projSecond μ (hQ ψ Q) w ∂μ| ≤ 2 * Λ * B := hint _ h2
+  have := hhb a b
+  have := h2 a
+  unfold UQ
+  rw [abs_le] at *
+  constructor <;> nlinarith
 
 /-- Interval integrability of `s ↦ U^Q_{t+s}(z_s, z'_s)` on `[0,l]` for continuous bounded `Q`.
 Hint: it is bounded by `4 |Ψ| B` (`μ_{t+s}` a probability, `vlasovMeasure_isProbability`), so it
@@ -1324,7 +1506,100 @@ theorem AvgCtx.intervalIntegrable_Ukernel_path {c : AvgCtx} {T c' C Ψ : ℝ}
     (z z' : Phase) :
     IntervalIntegrable (fun s => c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z'))
       volume 0 l := by
-  sorry
+  obtain ⟨B, hB⟩ := hQb
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hl0]
+  -- clamped time
+  set sc : ℝ → ℝ := fun s => (Set.projIcc 0 l hl0 s : ℝ) with hsc
+  have hscc : Continuous sc := continuous_projIcc.subtypeVal
+  have hscm : ∀ s, sc s ∈ Set.Icc (0 : ℝ) l := fun s => (Set.projIcc 0 l hl0 s).2
+  have hscid : ∀ s ∈ Set.Ioc 0 l, sc s = s := fun s hs => by
+    simp only [hsc]; rw [Set.projIcc_of_mem hl0 ⟨hs.1.le, hs.2⟩]
+  set τ : ℝ → ℝ := fun s => t + sc s with hτ
+  have hτc : Continuous τ := continuous_const.add hscc
+  have hτm : ∀ s, τ s ∈ Set.Icc (-1 : ℝ) (T + 1) := fun s => by
+    have := hscm s
+    exact ⟨by linarith [ht.1, this.1], by linarith [ht.2, this.2]⟩
+  have hfc : Continuous fun p : ℝ × Phase => c.f (τ p.1) p.2 :=
+    adm.sol.contDiff.continuous.comp ((hτc.comp continuous_fst).prodMk continuous_snd)
+  have hψc : Continuous fun p : ℝ × Phase => c.ψ (τ p.1) p.2 :=
+    adm.psi.continuousOn.comp_continuous ((hτc.comp continuous_fst).prodMk continuous_snd)
+      (fun p => ⟨hτm p.1, Set.mem_univ _⟩)
+  set ζ : Phase → ℝ → Phase := fun w s => c.pathAt t (sc s) w with hζ
+  have hζc : ∀ w, Continuous (ζ w) := fun w =>
+    (AvgCtx.continuous_pathAt adm t w).comp hscc
+  -- the clamped kernel
+  obtain ⟨hh, hhh⟩ : ∃ hh : ℝ → Phase → Phase → ℝ, hh = fun s w w' =>
+      inner ℝ (c.ψ (τ s) w - c.ψ (τ s) w') (Q (w.1 - w'.1)) := ⟨_, rfl⟩
+  have hψ1 : Continuous fun p : (ℝ × Phase) × Phase => c.ψ (τ p.1.1) p.1.2 :=
+    hψc.comp continuous_fst
+  have hψ2 : Continuous fun p : (ℝ × Phase) × Phase => c.ψ (τ p.1.1) p.2 :=
+    hψc.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
+  have hhc : Continuous fun p : (ℝ × Phase) × Phase => hh p.1.1 p.1.2 p.2 := by
+    rw [hhh]
+    exact (hψ1.sub hψ2).inner (hQc.comp ((continuous_fst.comp (continuous_snd.comp continuous_fst)).sub
+      (continuous_fst.comp continuous_snd)))
+  set fτ : ℝ → Phase → ℝ := fun s w => c.f (τ s) w with hfτ
+  have hζz : Continuous fun s => ζ z s := hζc z
+  have hζz' : Continuous fun s => ζ z' s := hζc z'
+  -- measurability of the four terms
+  have m1 : StronglyMeasurable fun s => hh s (ζ z s) (ζ z' s) :=
+    (hhc.comp ((continuous_id.prodMk hζz).prodMk hζz')).stronglyMeasurable
+  have m2 : StronglyMeasurable fun s => ∫ w, fτ s w * hh s w (ζ z' s) := by
+    refine StronglyMeasurable.integral_prod_right (f := fun s w => fτ s w * hh s w (ζ z' s)) ?_
+    refine Continuous.stronglyMeasurable ?_
+    have hp : Continuous fun p : ℝ × Phase => ((p.1, p.2), ζ z' p.1) :=
+      (continuous_fst.prodMk continuous_snd).prodMk (hζz'.comp continuous_fst)
+    have h1 : Continuous fun p : ℝ × Phase => hh p.1 p.2 (ζ z' p.1) := hhc.comp hp
+    exact hfc.mul h1
+  have m3 : StronglyMeasurable fun s => ∫ w, fτ s w * hh s (ζ z s) w := by
+    refine StronglyMeasurable.integral_prod_right (f := fun s w => fτ s w * hh s (ζ z s) w) ?_
+    refine Continuous.stronglyMeasurable ?_
+    have hp : Continuous fun p : ℝ × Phase => ((p.1, ζ z p.1), p.2) :=
+      (continuous_fst.prodMk (hζz.comp continuous_fst)).prodMk continuous_snd
+    have h1 : Continuous fun p : ℝ × Phase => hh p.1 (ζ z p.1) p.2 := hhc.comp hp
+    exact hfc.mul h1
+  have m4 : StronglyMeasurable fun s => ∫ w, fτ s w * ∫ w', fτ s w' * hh s w w' := by
+    have hin : StronglyMeasurable fun p : ℝ × Phase => ∫ w', fτ p.1 w' * hh p.1 p.2 w' := by
+      refine StronglyMeasurable.integral_prod_right' (f := fun q : (ℝ × Phase) × Phase =>
+        fτ q.1.1 q.2 * hh q.1.1 q.1.2 q.2) ?_
+      refine Continuous.stronglyMeasurable ?_
+      have h1 : Continuous fun q : (ℝ × Phase) × Phase => fτ q.1.1 q.2 :=
+        hfc.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
+      exact h1.mul (hhc.comp (continuous_id))
+    refine StronglyMeasurable.integral_prod_right (f := fun s w =>
+      fτ s w * ∫ w', fτ s w' * hh s w w') ?_
+    exact hfc.stronglyMeasurable.mul hin
+  have hmeas : StronglyMeasurable fun s => hh s (ζ z s) (ζ z' s) -
+      (∫ w, fτ s w * hh s w (ζ z' s)) - (∫ w, fτ s w * hh s (ζ z s) w) +
+      ∫ w, fτ s w * ∫ w', fτ s w' * hh s w w' := ((m1.sub m2).sub m3).add m4
+  have hfs : ∀ s ∈ Set.Ioc (0 : ℝ) l,
+      (hh s (ζ z s) (ζ z' s) - (∫ w, fτ s w * hh s w (ζ z' s)) - (∫ w, fτ s w * hh s (ζ z s) w) +
+        ∫ w, fτ s w * ∫ w', fτ s w' * hh s w w') =
+      c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z') := by
+    intro s hs
+    have hf1 : Continuous (c.f (t + s)) :=
+      adm.sol.contDiff.continuous.comp (continuous_const.prodMk continuous_id)
+    have hf0 := adm.sol.nonneg (t + s)
+    have e1 : τ s = t + s := by simp only [hτ, hscid s hs]
+    have e2 : sc s = s := hscid s hs
+    unfold AvgCtx.Ukernel UQ projFirst projSecond hQ
+    simp only [integral_vlasovMeasure hf1 hf0]
+    simp only [hhh, hfτ, hζ, e1, e2]
+  have hbd : ∀ s ∈ Set.Ioc (0 : ℝ) l,
+      ‖c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z')‖ ≤ 8 * Ψ * B := by
+    intro s hs
+    have hmem : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+    have := vlasovMeasure_isProbability (adm.bounds _ hmem)
+    have := UQ_abs_le (vlasovMeasure c.f (t + s)) (adm.psi.bound _ hmem) hB
+      (c.pathAt t s z) (c.pathAt t s z')
+    simpa [AvgCtx.Ukernel, Real.norm_eq_abs] using this
+  have hfin : IsFiniteMeasure (volume.restrict (Set.Ioc (0 : ℝ) l)) :=
+    ⟨by rw [Measure.restrict_apply_univ]; simp⟩
+  refine Integrable.of_bound (C := 8 * Ψ * B) ?_
+    ((ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ hbd))
+  exact hmeas.aestronglyMeasurable.congr
+    ((ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ hfs))
 
 /-- `(U - h)(a, b) - (U - h)(a', b) = -(Π₂h(a) - Π₂h(a'))`: only `Π₂h` depends on the first
 variable. -/
@@ -1341,7 +1616,108 @@ Hint: `f = exp(log f)` (`f > 0`, `logContDiff`), so `∂_x f = f ∂_x log f` wi
 `x ↦ f_σ(x,w)` (`C ≥ 0` from `pos`, `decay`). -/
 theorem density_lip_x {ω : ℝ} {f : ℝ → Phase → ℝ} {σ c' C : ℝ} (h : VPBounds ω f σ c' C)
     (x y w : Pos) : |f σ (x, w) - f σ (y, w)| ≤ C ^ 2 * Real.exp (-(c' * ‖w‖)) * ‖x - y‖ := by
-  sorry
+  have hφd : Differentiable ℝ (fun z => Real.log (f σ z)) :=
+    h.logContDiff.differentiable (by norm_num)
+  have hC : 0 ≤ C := by
+    have h1 := h.pos 0
+    have h2 := h.decay 0
+    have : 0 < C * Real.exp (-(c' * ‖(0 : Phase).2‖)) := h1.trans_le h2
+    exact (mul_pos_iff_of_pos_right (Real.exp_pos _)).1 this |>.le
+  have hexp : ∀ z, Real.exp (Real.log (f σ z)) = f σ z := fun z => Real.exp_log (h.pos z)
+  set ι : Pos →L[ℝ] Phase := (ContinuousLinearMap.id ℝ Pos).prod 0 with hι
+  have hιn : ‖ι‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
+    simp [hι, Prod.norm_def]
+  have hG : ∀ x : Pos, HasFDerivAt (fun x : Pos => f σ (x, w))
+      (f σ (x, w) • ((fderiv ℝ (fun z => Real.log (f σ z)) (x, w)).comp ι)) x := by
+    intro x
+    have h1 : HasFDerivAt (fun x : Pos => ((x, w) : Phase)) ι x :=
+      (hasFDerivAt_id x).prodMk (hasFDerivAt_const w x)
+    have h2 := (hφd (x, w)).hasFDerivAt.comp x h1
+    have h3 := ((Real.hasDerivAt_exp (Real.log (f σ (x, w))))).comp_hasFDerivAt x h2
+    simp only [hexp] at h3
+    convert h3 using 1
+    funext x'
+    simp [hexp]
+  have hbd : ∀ x ∈ (Set.univ : Set Pos),
+      ‖fderiv ℝ (fun x : Pos => f σ (x, w)) x‖ ≤ C ^ 2 * Real.exp (-(c' * ‖w‖)) := by
+    intro x _
+    rw [(hG x).fderiv, norm_smul, Real.norm_eq_abs, abs_of_pos (h.pos _)]
+    have h1 : ‖(fderiv ℝ (fun z => Real.log (f σ z)) (x, w)).comp ι‖ ≤ C := by
+      refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+      calc _ ≤ C * 1 := mul_le_mul (h.grad_log_le _) hιn (norm_nonneg _) hC
+        _ = C := mul_one _
+    calc f σ (x, w) * ‖(fderiv ℝ (fun z => Real.log (f σ z)) (x, w)).comp ι‖
+        ≤ (C * Real.exp (-(c' * ‖w‖))) * C :=
+          mul_le_mul (by simpa using h.decay (x, w)) h1 (norm_nonneg _) (by positivity)
+      _ = _ := by ring
+  have := Convex.norm_image_sub_le_of_norm_fderiv_le (f := fun x : Pos => f σ (x, w))
+    (fun x _ => (hG x).differentiableAt) hbd convex_univ (Set.mem_univ y) (Set.mem_univ x)
+  simpa [Real.norm_eq_abs] using this
+
+/-- `f_σ` is continuous (`f = exp (log f)`). -/
+theorem vp_density_continuous {ω : ℝ} {f : ℝ → Phase → ℝ} {σ c' C : ℝ} (h : VPBounds ω f σ c' C) :
+    Continuous (f σ) := by
+  have : f σ = fun z => Real.exp (Real.log (f σ z)) := by
+    funext z; rw [Real.exp_log (h.pos z)]
+  rw [this]
+  exact Real.continuous_exp.comp h.logContDiff.continuous
+
+/-- `f_σ` is integrable (`∫ f_σ = 1`). -/
+theorem vp_density_integrable {ω : ℝ} {f : ℝ → Phase → ℝ} {σ c' C : ℝ} (h : VPBounds ω f σ c' C) :
+    Integrable (f σ) volume := by
+  by_contra hni
+  have := h.integral_eq_one
+  rw [integral_undef hni] at this
+  exact zero_ne_one this
+
+/-- `0 ≤ C` under `VPBounds`. -/
+theorem vp_const_nonneg {ω : ℝ} {f : ℝ → Phase → ℝ} {σ c' C : ℝ} (h : VPBounds ω f σ c' C) :
+    0 ≤ C := by
+  have h1 := h.pos 0
+  have h2 := h.decay 0
+  have : 0 < C * Real.exp (-(c' * ‖(0 : Phase).2‖)) := h1.trans_le h2
+  exact ((mul_pos_iff_of_pos_right (Real.exp_pos _)).1 this).le
+
+/-- A `C¹` map with `‖fderiv‖ ≤ Λ` is `Λ`-Lipschitz. -/
+theorem lip_of_fderiv_le {ψ : Phase → Pos} {Λ : ℝ} (hψd : ContDiff ℝ 1 ψ)
+    (hψfd : ∀ z, ‖fderiv ℝ ψ z‖ ≤ Λ) (a b : Phase) : ‖ψ a - ψ b‖ ≤ Λ * ‖a - b‖ := by
+  have := Convex.norm_image_sub_le_of_norm_fderiv_le (f := ψ) (s := Set.univ)
+    (fun x _ => (hψd.differentiable (by norm_num)) x) (fun x _ => hψfd x) convex_univ
+    (Set.mem_univ b) (Set.mem_univ a)
+  simpa using this
+
+/-- `∫ ‖Q‖ ≤ 32 V r` for `‖Q‖ ≤ 4 r⁻²` supported in `B_{2r}` (`V` the volume of the unit ball). -/
+theorem shell_norm_integral_le {Q : Pos → Pos} {r : ℝ} (hr : 0 < r) (hQc : Continuous Q)
+    (hQb : ∀ x, ‖Q x‖ ≤ 4 / r ^ 2) (hQ0 : ∀ x, 2 * r < ‖x‖ → Q x = 0) :
+    Integrable (fun u => ‖Q u‖) volume ∧
+      ∫ u, ‖Q u‖ ≤ 32 * (volume (Metric.ball (0 : Pos) 1)).toReal * r := by
+  set S : Set Pos := Metric.closedBall 0 (2 * r) with hS
+  set g : Pos → ℝ := S.indicator (fun _ => 4 / r ^ 2) with hg
+  have hvol : volume S = ENNReal.ofReal ((2 * r) ^ 3) * volume (Metric.ball (0 : Pos) 1) := by
+    rw [hS, Measure.addHaar_closedBall _ _ (by positivity), finrank_euclideanSpace_fin]
+  have hvolt : volume S < ⊤ := measure_closedBall_lt_top
+  have hgi : Integrable g volume := by
+    rw [hg, integrable_indicator_iff measurableSet_closedBall]
+    exact integrableOn_const hvolt.ne
+  have hle : ∀ u, ‖Q u‖ ≤ g u := by
+    intro u
+    by_cases hu : u ∈ S
+    · rw [hg, Set.indicator_of_mem hu]; exact hQb u
+    · rw [hg, Set.indicator_of_notMem hu]
+      have : 2 * r < ‖u‖ := by
+        rw [hS, Metric.mem_closedBall, dist_zero_right] at hu; exact not_le.1 hu
+      rw [hQ0 u this, norm_zero]
+  have hint : Integrable (fun u => ‖Q u‖) volume :=
+    hgi.mono' hQc.norm.aestronglyMeasurable (Filter.Eventually.of_forall fun u => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]; exact hle u)
+  refine ⟨hint, ?_⟩
+  refine (integral_mono hint hgi hle).trans ?_
+  rw [hg, integral_indicator_const _ measurableSet_closedBall]
+  rw [Measure.real, hvol, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), smul_eq_mul]
+  refine le_of_eq ?_
+  field_simp
+  ring
 
 /-- Translation part of the Lipschitz bound of `Π₂h`: for `‖p‖ ≤ Λ`,
 `|∫ ⟨p - ψ(w), Q(x - w.1) - Q(x' - w.1)⟩ dμ_σ(w)| ≤ C_x |Λ| r ‖x - x'‖` (no derivative of `Q`).
@@ -1358,7 +1734,114 @@ theorem projSecond_x_part_le {c' C : ℝ} (hc' : 0 < c') :
       (∀ x, 2 * r < ‖x‖ → Q x = 0) → ∀ x x' : Pos,
         |∫ w, inner ℝ (p - ψ w) (Q (x - w.1) - Q (x' - w.1)) ∂(vlasovMeasure f σ)| ≤
           Cx * |Λ| * r * ‖x - x'‖ := by
-  sorry
+  have hI0 := integrable_exp_neg_norm_pos hc'
+  set I0 : ℝ := ∫ v : Pos, Real.exp (-(c' * ‖v‖)) with hI0def
+  have hI0nn : 0 ≤ I0 := integral_nonneg fun v => (Real.exp_pos _).le
+  set V : ℝ := (volume (Metric.ball (0 : Pos) 1)).toReal with hV
+  refine ⟨32 * V * I0 * (2 * C ^ 2 + |C|), by positivity, ?_⟩
+  intro ω f σ h ψ Λ hψd hψb hψfd p hp Q r hr hQc hQb hQ0 x x'
+  have hfc := vp_density_continuous h
+  have hf0 : ∀ z, 0 ≤ f σ z := fun z => (h.pos z).le
+  have hfi := vp_density_integrable h
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  have hC := vp_const_nonneg h
+  have hψl := lip_of_fderiv_le hψd hψfd
+  obtain ⟨hQint, hQI⟩ := shell_norm_integral_le hr hQc hQb hQ0
+  rw [integral_vlasovMeasure hfc hf0, abs_of_nonneg hΛ]
+  -- the two pieces
+  set G : Pos → Phase → ℝ := fun y w => f σ w * inner ℝ (p - ψ w) (Q (y - w.1)) with hG
+  have hGint : ∀ y, Integrable (G y) volume := by
+    intro y
+    have hmeas : AEStronglyMeasurable (fun w => inner ℝ (p - ψ w) (Q (y - w.1))) volume :=
+      ((continuous_const.sub hψd.continuous).inner
+        (hQc.comp (continuous_const.sub continuous_fst))).aestronglyMeasurable
+    have := hfi.bdd_mul (c := 2 * Λ * (4 / r ^ 2)) hmeas (Filter.Eventually.of_forall fun w => by
+      rw [Real.norm_eq_abs]
+      refine (abs_real_inner_le_norm _ _).trans ?_
+      have h1 : ‖p - ψ w‖ ≤ 2 * Λ := by
+        have := norm_sub_le p (ψ w); have := hψb w; linarith
+      exact mul_le_mul h1 (hQb _) (norm_nonneg _) (by positivity))
+    refine this.congr (Filter.Eventually.of_forall fun w => ?_)
+    simp only [hG]; ring
+  have e : ∀ w, f σ w * inner ℝ (p - ψ w) (Q (x - w.1) - Q (x' - w.1)) = G x w - G x' w := by
+    intro w; simp only [hG, inner_sub_right]; ring
+  simp_rw [e]
+  rw [integral_sub (hGint x) (hGint x')]
+  -- reflection
+  set R : Pos → Phase ≃ᵐ Phase := fun y => (MeasurableEquiv.subLeft y).prodCongr
+    (MeasurableEquiv.refl Pos) with hR
+  have hRmp : ∀ y, MeasurePreserving (R y) volume volume := fun y =>
+    (Measure.measurePreserving_sub_left (volume : Measure Pos) y).prod
+      (MeasurePreserving.id (volume : Measure Pos))
+  have hchg : ∀ y, ∫ w, G y w = ∫ w, G y (R y w) := fun y =>
+    ((hRmp y).integral_comp' (G y)).symm
+  have hint' : ∀ y, Integrable (fun w => G y (R y w)) volume := fun y =>
+    ((hRmp y).integrable_comp_emb (R y).measurableEmbedding).2 (hGint y)
+  rw [hchg x, hchg x', ← integral_sub (hint' x) (hint' x')]
+  set K : ℝ := 2 * C ^ 2 + |C| with hK
+  have hK0 : 0 ≤ K := by positivity
+  set g : Phase → ℝ := fun w => (‖x - x'‖ * (Λ * K)) * (‖Q w.1‖ * Real.exp (-(c' * ‖w.2‖))) with hgdef
+  have hgint : Integrable g volume := by
+    have : Integrable (fun w : Phase => ‖Q w.1‖ * Real.exp (-(c' * ‖w.2‖))) volume :=
+      Integrable.mul_prod (μ := (volume : Measure Pos)) (ν := (volume : Measure Pos)) hQint hI0
+    exact this.const_mul _
+  have hpt : ∀ w : Phase, ‖G x (R x w) - G x' (R x' w)‖ ≤ g w := by
+    intro w
+    obtain ⟨u, v⟩ := w
+    have hRw : ∀ y : Pos, R y (u, v) = (y - u, v) := fun y => rfl
+    simp only [hG, hRw, sub_sub_cancel, Real.norm_eq_abs]
+    set y1 : Pos := x - u
+    set y2 : Pos := x' - u
+    have hy : y1 - y2 = x - x' := by simp [y1, y2]
+    set e : ℝ := Real.exp (-(c' * ‖v‖)) with he
+    have he0 : 0 < e := Real.exp_pos _
+    have hlip := density_lip_x h y1 y2 v
+    have hf2 : f σ (y2, v) ≤ |C| * e :=
+      (h.decay (y2, v)).trans (mul_le_mul_of_nonneg_right (le_abs_self C) he0.le)
+    have ha1 : ‖p - ψ (y1, v)‖ ≤ 2 * Λ := by
+      have := norm_sub_le p (ψ (y1, v)); have := hψb (y1, v); linarith
+    have hψ12 : ‖ψ (y1, v) - ψ (y2, v)‖ ≤ Λ * ‖y1 - y2‖ := by
+      refine (hψl _ _).trans (mul_le_mul_of_nonneg_left ?_ hΛ)
+      rw [Prod.norm_def]
+      simp
+    have hdiff : f σ (y1, v) * inner ℝ (p - ψ (y1, v)) (Q u) -
+        f σ (y2, v) * inner ℝ (p - ψ (y2, v)) (Q u) =
+        inner ℝ ((f σ (y1, v) - f σ (y2, v)) • (p - ψ (y1, v)) +
+          f σ (y2, v) • (ψ (y2, v) - ψ (y1, v))) (Q u) := by
+      simp only [inner_add_left, inner_smul_left, inner_sub_left, inner_sub_right]
+      simp; ring
+    rw [hdiff]
+    refine (abs_real_inner_le_norm _ _).trans ?_
+    have hn : ‖(f σ (y1, v) - f σ (y2, v)) • (p - ψ (y1, v)) +
+          f σ (y2, v) • (ψ (y2, v) - ψ (y1, v))‖ ≤ e * (‖x - x'‖ * (Λ * K)) := by
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (h.pos _).le,
+        norm_sub_rev (ψ (y2, v))]
+      rw [hy] at hlip hψ12
+      have t1 : |f σ (y1, v) - f σ (y2, v)| * ‖p - ψ (y1, v)‖ ≤
+          (C ^ 2 * e * ‖x - x'‖) * (2 * Λ) :=
+        mul_le_mul hlip ha1 (norm_nonneg _) (by positivity)
+      have t2 : f σ (y2, v) * ‖ψ (y1, v) - ψ (y2, v)‖ ≤ (|C| * e) * (Λ * ‖x - x'‖) :=
+        mul_le_mul hf2 hψ12 (norm_nonneg _) (by positivity)
+      have : e * (‖x - x'‖ * (Λ * K)) = (C ^ 2 * e * ‖x - x'‖) * (2 * Λ) +
+          (|C| * e) * (Λ * ‖x - x'‖) := by simp only [hK]; ring
+      linarith
+    simp only [hgdef]
+    calc _ ≤ (e * (‖x - x'‖ * (Λ * K))) * ‖Q u‖ := mul_le_mul_of_nonneg_right hn (norm_nonneg _)
+      _ = _ := by ring
+  have hb := norm_integral_le_of_norm_le hgint (Filter.Eventually.of_forall hpt)
+  rw [Real.norm_eq_abs] at hb
+  refine hb.trans ?_
+  have hpm : ∫ w : Phase, ‖Q w.1‖ * Real.exp (-(c' * ‖w.2‖)) =
+      (∫ u, ‖Q u‖) * I0 :=
+    integral_prod_mul (μ := (volume : Measure Pos)) (ν := (volume : Measure Pos))
+      (fun u => ‖Q u‖) (fun v => Real.exp (-(c' * ‖v‖)))
+  simp only [hgdef]
+  rw [integral_const_mul, hpm]
+  have hA : 0 ≤ ‖x - x'‖ * (Λ * K) := by positivity
+  calc ‖x - x'‖ * (Λ * K) * ((∫ u, ‖Q u‖) * I0) ≤ ‖x - x'‖ * (Λ * K) * ((32 * V * r) * I0) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hQI hI0nn) hA
+    _ = _ := by simp only [hK]; ring
 
 /-- `Π₂h_σ` is `C_g |Λ| r`-Lipschitz in its phase-space argument.
 Hint: `Π₂h(a) - Π₂h(a') = ∫ ⟨ψa - ψa', Q(a.1 - w.1)⟩ dμ + ∫ ⟨ψa' - ψw, Q(a.1 - w.1) - Q(a'.1 - w.1)⟩ dμ`
@@ -1374,7 +1857,87 @@ theorem projSecond_shell_lip {c' C : ℝ} (hc' : 0 < c') :
       (∀ x, 2 * r < ‖x‖ → Q x = 0) → ∀ a a' : Phase,
         |projSecond (vlasovMeasure f σ) (hQ ψ Q) a - projSecond (vlasovMeasure f σ) (hQ ψ Q) a'| ≤
           Cg * |Λ| * r * ‖a - a'‖ := by
-  sorry
+  obtain ⟨Cm, hCm0, hCm⟩ := shell_mass_le (C := C) hc'
+  obtain ⟨Cx, hCx0, hCx⟩ := projSecond_x_part_le (C := C) hc'
+  refine ⟨Cm + Cx, by positivity, ?_⟩
+  intro ω f σ h ψ Λ hψd hψb hψfd Q r hr hQc hQb hQ0 a a'
+  have hμ := vlasovMeasure_isProbability h
+  set μ := vlasovMeasure f σ with hμdef
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  rw [abs_of_nonneg hΛ]
+  have hψl := lip_of_fderiv_le hψd hψfd
+  have hψc : Continuous ψ := hψd.continuous
+  have hfst : ∀ a a' : Phase, ‖a.1 - a'.1‖ ≤ ‖a - a'‖ := fun a a' => by
+    rw [Prod.norm_def]; exact le_max_left _ _
+  -- integrands
+  set F1 : Phase → ℝ := fun w => inner ℝ (ψ a - ψ a') (Q (a.1 - w.1)) with hF1
+  set F2 : Phase → ℝ := fun w => inner ℝ (ψ a' - ψ w) (Q (a.1 - w.1) - Q (a'.1 - w.1)) with hF2
+  have hF1c : Continuous F1 :=
+    continuous_const.inner (hQc.comp (continuous_const.sub continuous_fst))
+  have hF2c : Continuous F2 :=
+    (continuous_const.sub hψc).inner ((hQc.comp (continuous_const.sub continuous_fst)).sub
+      (hQc.comp (continuous_const.sub continuous_fst)))
+  have hF1b : ∀ w, ‖F1 w‖ ≤ Λ * ‖a - a'‖ * (4 / r ^ 2) := fun w => by
+    refine (norm_inner_le_norm _ _).trans ?_
+    exact mul_le_mul (hψl a a') (hQb _) (norm_nonneg _) (by positivity)
+  have hF2b : ∀ w, ‖F2 w‖ ≤ 2 * Λ * (8 / r ^ 2) := fun w => by
+    refine (norm_inner_le_norm _ _).trans ?_
+    have h1 : ‖ψ a' - ψ w‖ ≤ 2 * Λ := by
+      have := norm_sub_le (ψ a') (ψ w); have := hψb a'; have := hψb w; linarith
+    have h2 : ‖Q (a.1 - w.1) - Q (a'.1 - w.1)‖ ≤ 8 / r ^ 2 := by
+      have := norm_sub_le (Q (a.1 - w.1)) (Q (a'.1 - w.1))
+      have := hQb (a.1 - w.1); have := hQb (a'.1 - w.1)
+      have e : (8 : ℝ) / r ^ 2 = 4 / r ^ 2 + 4 / r ^ 2 := by ring
+      linarith
+    exact mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
+  have hI1 : Integrable F1 μ := Integrable.of_bound hF1c.aestronglyMeasurable _
+    (Filter.Eventually.of_forall hF1b)
+  have hI2 : Integrable F2 μ := Integrable.of_bound hF2c.aestronglyMeasurable _
+    (Filter.Eventually.of_forall hF2b)
+  have hh : ∀ z : Phase, Integrable (fun w => hQ ψ Q z w) μ := fun z => by
+    refine Integrable.of_bound ?_ (2 * Λ * (4 / r ^ 2)) (Filter.Eventually.of_forall fun w => ?_)
+    · exact ((continuous_const.sub hψc).inner
+        (hQc.comp (continuous_const.sub continuous_fst))).aestronglyMeasurable
+    · unfold hQ
+      refine (norm_inner_le_norm _ _).trans ?_
+      have h1 : ‖ψ z - ψ w‖ ≤ 2 * Λ := by
+        have := norm_sub_le (ψ z) (ψ w); have := hψb z; have := hψb w; linarith
+      exact mul_le_mul h1 (hQb _) (norm_nonneg _) (by positivity)
+  have e : projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a' = ∫ w, F1 w ∂μ + ∫ w, F2 w ∂μ := by
+    unfold projSecond
+    rw [← integral_sub (hh a) (hh a'), ← integral_add hI1 hI2]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+    exact hQ_sub_first ψ Q a a' w
+  rw [e]
+  -- first part
+  have t1 : |∫ w, F1 w ∂μ| ≤ Λ * ‖a - a'‖ * (Cm * r) := by
+    have hup : Integrable (fun w : Phase => Λ * ‖a - a'‖ * ‖Q (a.1 - w.1)‖) μ := by
+      refine Integrable.of_bound ?_ (Λ * ‖a - a'‖ * (4 / r ^ 2))
+        (Filter.Eventually.of_forall fun w => ?_)
+      · exact (continuous_const.mul
+          (hQc.comp (continuous_const.sub continuous_fst)).norm).aestronglyMeasurable
+      · rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+        exact mul_le_mul_of_nonneg_left (hQb _) (by positivity)
+    have h1 : |∫ w, F1 w ∂μ| ≤ ∫ w, |F1 w| ∂μ := by
+      simpa [Real.norm_eq_abs] using norm_integral_le_integral_norm (μ := μ) F1
+    refine h1.trans ((integral_mono_of_nonneg (Filter.Eventually.of_forall fun w => abs_nonneg _)
+      hup (Filter.Eventually.of_forall fun w => ?_)).trans ?_)
+    · show |F1 w| ≤ Λ * ‖a - a'‖ * ‖Q (a.1 - w.1)‖
+      rw [← Real.norm_eq_abs]
+      refine (norm_inner_le_norm _ _).trans ?_
+      exact mul_le_mul_of_nonneg_right (hψl a a') (norm_nonneg _)
+    · rw [integral_const_mul]
+      exact mul_le_mul_of_nonneg_left (hCm ω f σ h Q r hr hQc hQb hQ0 a.1) (by positivity)
+  have t2 : |∫ w, F2 w ∂μ| ≤ Cx * Λ * r * ‖a - a'‖ := by
+    have := hCx ω f σ h ψ Λ hψd hψb hψfd (ψ a') (hψb a') Q r hr hQc hQb hQ0 a.1 a'.1
+    rw [abs_of_nonneg hΛ] at this
+    refine this.trans ?_
+    have := hfst a a'
+    have hn : 0 ≤ Cx * Λ * r := by positivity
+    exact mul_le_mul_of_nonneg_left this hn
+  calc _ ≤ |∫ w, F1 w ∂μ| + |∫ w, F2 w ∂μ| := abs_add_le _ _
+    _ ≤ Λ * ‖a - a'‖ * (Cm * r) + Cx * Λ * r * ‖a - a'‖ := add_le_add t1 t2
+    _ = _ := by ring
 
 /-- Clause 4 of `eq:caps`: centring cost `|P - P_unc| + l|B - B_unc| ≲ l r/N`.  Proof: both
 differences are time integrals of `U - h` (`intervalIntegrable_Ukernel_path`,
@@ -1658,7 +2221,39 @@ theorem Ktau_bound_lipschitz {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) :
     ∃ LK : ℝ, 0 ≤ LK ∧ ∀ c : AvgCtx, c.χ = χ → ∀ ω ∈ ({1, -1} : Set ℝ), c.ω = ω →
       ∀ N : ℕ, 1 ≤ N → (∀ x, ‖c.Ktau N x‖ ≤ 1 / shortCutoff N ^ 2) ∧
         ∀ x y, ‖c.Ktau N x - c.Ktau N y‖ ≤ LK / shortCutoff N ^ 3 * ‖x - y‖ := by
-  sorry
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hχ
+  obtain ⟨C₀, hC₀⟩ := maxCutoffKernel_isCutoffKernel
+  refine ⟨M + |C₀|, by positivity, ?_⟩
+  intro c hc ω hω hcω N hN
+  subst hc hcω
+  have hε := shortCutoff_pos hN
+  have hτ := tauScale_pos hN
+  have hετ : shortCutoff N ≤ tauScale N := by
+    unfold shortCutoff tauScale
+    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN) (by norm_num)
+  have h01 : ∀ s, |c.χ s| ≤ 1 := fun s => by
+    rw [abs_of_nonneg (profile_nonneg hχ _)]; exact profile_le_one hχ _
+  refine ⟨fun x => ?_, fun x y => ?_⟩
+  · unfold AvgCtx.Ktau
+    rw [norm_smul, Real.norm_eq_abs]
+    calc |c.χ (‖x‖ / tauScale N)| * ‖maxCutoffKernel c.ω (shortCutoff N) x‖
+        ≤ 1 * (1 / shortCutoff N ^ 2) :=
+          mul_le_mul (h01 _) (maxCutoffKernel_norm_le hω hε x) (norm_nonneg _) zero_le_one
+      _ = _ := one_mul _
+  · have h := smul_lip_bound (φ := fun x => c.χ (‖x‖ / tauScale N))
+      (K := maxCutoffKernel c.ω (shortCutoff N)) (A := M / shortCutoff N)
+      (B := 1 / shortCutoff N ^ 2) (D := C₀ * (shortCutoff N ^ 3)⁻¹)
+      (fun x => h01 _)
+      (fun x y => (radial_profile_lip hM0 hτ hM x y).trans (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_left hM0 hε hετ) (norm_nonneg _)))
+      (fun x => maxCutoffKernel_norm_le hω hε x) (fun x y => (hC₀ c.ω hω _ hε).lipschitz x y) x y
+    refine h.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+    have e : M / shortCutoff N * (1 / shortCutoff N ^ 2) = M / shortCutoff N ^ 3 := by
+      field_simp
+    rw [e]
+    have e2 : C₀ * (shortCutoff N ^ 3)⁻¹ = C₀ / shortCutoff N ^ 3 := by rw [div_eq_mul_inv]
+    rw [e2, ← add_div]
+    exact div_le_div_of_nonneg_right (by linarith [le_abs_self C₀]) (by positivity)
 
 /-- `U^Q` is Lipschitz in its first argument: for a probability `μ`, `ψ` continuous, bounded by `Λ`
 and `Λ`-Lipschitz, `Q` continuous, bounded by `B` and `L`-Lipschitz,
@@ -1672,7 +2267,67 @@ theorem UQ_lip_first (μ : Measure Phase) [IsProbabilityMeasure μ] {ψ : Phase 
     (hψl : ∀ a b, ‖ψ a - ψ b‖ ≤ Λ * ‖a - b‖) (hQc : Continuous Q) (hQb : ∀ x, ‖Q x‖ ≤ B)
     (hQl : ∀ x y, ‖Q x - Q y‖ ≤ L * ‖x - y‖) (a a' b : Phase) :
     |UQ μ ψ Q a b - UQ μ ψ Q a' b| ≤ 2 * (Λ * B + 2 * Λ * L) * ‖a - a'‖ := by
-  sorry
+  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hψb 0)
+  have hB : 0 ≤ B := (norm_nonneg _).trans (hQb 0)
+  have hL : 0 ≤ L := by
+    have h1 : (0 : ℝ) < ‖(EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : Pos) - 0‖ := by
+      rw [sub_zero]; simp
+    by_contra hneg
+    push Not at hneg
+    have := hQl (EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : Pos) 0
+    nlinarith [norm_nonneg (Q (EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : Pos) - Q 0)]
+  have hcont : ∀ a : Phase, Continuous fun w => hQ ψ Q a w := fun a => by
+    unfold hQ
+    exact (continuous_const.sub hψc).inner (hQc.comp (continuous_const.sub continuous_fst))
+  have hbdd : ∀ a w : Phase, ‖hQ ψ Q a w‖ ≤ 2 * Λ * B := fun a w => by
+    unfold hQ
+    refine (norm_inner_le_norm _ _).trans ?_
+    have := norm_sub_le (ψ a) (ψ w)
+    have h1 := hψb a
+    have h2 := hψb w
+    have h3 : ‖ψ a - ψ w‖ * ‖Q (a.1 - w.1)‖ ≤ (2 * Λ) * B :=
+      mul_le_mul (by linarith) (hQb _) (norm_nonneg _) (by linarith)
+    linarith
+  have hint : ∀ a : Phase, Integrable (fun w => hQ ψ Q a w) μ := fun a =>
+    Integrable.of_bound (hcont a).aestronglyMeasurable (2 * Λ * B)
+      (Filter.Eventually.of_forall fun w => by simpa using hbdd a w)
+  have hdiff : ∀ a a' w : Phase, |hQ ψ Q a w - hQ ψ Q a' w| ≤ (Λ * B + 2 * Λ * L) * ‖a - a'‖ := by
+    intro a a' w
+    rw [hQ_sub_first]
+    have hfst : ‖a.1 - a'.1‖ ≤ ‖a - a'‖ := by
+      rw [Prod.norm_def]; exact le_max_left _ _
+    have t1 : |inner ℝ (ψ a - ψ a') (Q (a.1 - w.1))| ≤ Λ * ‖a - a'‖ * B := by
+      refine (abs_real_inner_le_norm _ _).trans ?_
+      exact mul_le_mul (hψl a a') (hQb _) (norm_nonneg _) (by positivity)
+    have t2 : |inner ℝ (ψ a' - ψ w) (Q (a.1 - w.1) - Q (a'.1 - w.1))| ≤
+        (2 * Λ) * (L * ‖a - a'‖) := by
+      refine (abs_real_inner_le_norm _ _).trans ?_
+      have h1 : ‖ψ a' - ψ w‖ ≤ 2 * Λ := by
+        have := norm_sub_le (ψ a') (ψ w); have := hψb a'; have := hψb w; linarith
+      have h2 : ‖Q (a.1 - w.1) - Q (a'.1 - w.1)‖ ≤ L * ‖a - a'‖ := by
+        refine (hQl _ _).trans (mul_le_mul_of_nonneg_left ?_ hL)
+        rw [sub_sub_sub_cancel_right]; exact hfst
+      exact mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
+    calc _ ≤ _ := abs_add_le _ _
+      _ ≤ Λ * ‖a - a'‖ * B + (2 * Λ) * (L * ‖a - a'‖) := add_le_add t1 t2
+      _ = _ := by ring
+  have e : UQ μ ψ Q a b - UQ μ ψ Q a' b = (hQ ψ Q a b - hQ ψ Q a' b) -
+      (projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a') := by
+    have := UQ_sub_hQ_sub_first μ ψ Q a a' b
+    linarith
+  have hp : |projSecond μ (hQ ψ Q) a - projSecond μ (hQ ψ Q) a'| ≤
+      (Λ * B + 2 * Λ * L) * ‖a - a'‖ := by
+    unfold projSecond
+    rw [← integral_sub (hint a) (hint a')]
+    have := norm_integral_le_of_norm_le_const (μ := μ)
+      (f := fun w => hQ ψ Q a w - hQ ψ Q a' w) (C := (Λ * B + 2 * Λ * L) * ‖a - a'‖)
+      (Filter.Eventually.of_forall fun w => by simpa using hdiff a a' w)
+    simpa using this
+  rw [e]
+  calc _ ≤ _ := abs_sub _ _
+    _ ≤ (Λ * B + 2 * Λ * L) * ‖a - a'‖ + (Λ * B + 2 * Λ * L) * ‖a - a'‖ :=
+      add_le_add (hdiff a a' b) hp
+    _ = _ := by ring
 
 /-- Arithmetic of `gP_crude_bound`: `N⁻¹ K (ε⁻² + L ε⁻³) ≤ N²` for `N ≥ N₀`.
 Hint: `ε ≤ 1` so `ε⁻² ≤ ε⁻³`, and `ε⁻³ = N^{153/100} ≤ N^{2}` (`Real.rpow_natCast`,
@@ -1681,7 +2336,36 @@ Hint: `ε ≤ 1` so `ε⁻² ≤ ε⁻³`, and `ε⁻³ = N^{153/100} ≤ N^{2}`
 theorem crude_arith {K L : ℝ} (hK : 0 ≤ K) (hL : 0 ≤ L) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
       (N : ℝ)⁻¹ * (K * (1 / shortCutoff N ^ 2 + L / shortCutoff N ^ 3)) ≤ (N : ℝ) ^ (2 : ℝ) := by
-  sorry
+  obtain ⟨N₁, hN₁⟩ := exists_nat_ge (K * (1 + L))
+  refine ⟨max N₁ 1, fun N hN => ?_⟩
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  have hNK : K * (1 + L) ≤ N := hN₁.trans (by exact_mod_cast (le_max_left _ _).trans hN)
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hN1' : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  set e : ℝ := (N : ℝ) ^ (51 / 100 : ℝ) with he
+  have he1 : 1 ≤ e := Real.one_le_rpow hN1' (by norm_num)
+  have hε : shortCutoff N = e⁻¹ := by
+    unfold shortCutoff; rw [Real.rpow_neg hNpos.le]
+  have h3 : e ^ 3 ≤ (N : ℝ) * N := by
+    have : e ^ 3 = (N : ℝ) ^ (153 / 100 : ℝ) := by
+      rw [he, ← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]; norm_num
+    rw [this]
+    calc (N : ℝ) ^ (153 / 100 : ℝ) ≤ (N : ℝ) ^ (2 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le hN1' (by norm_num)
+      _ = N * N := by rw [Real.rpow_two]; ring
+  have h2 : e ^ 2 ≤ e ^ 3 := pow_le_pow_right₀ he1 (by norm_num)
+  have e2 : 1 / shortCutoff N ^ 2 = e ^ 2 := by rw [hε]; field_simp
+  have e3 : L / shortCutoff N ^ 3 = L * e ^ 3 := by rw [hε]; field_simp
+  rw [e2, e3]
+  rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  have key : K * (e ^ 2 + L * e ^ 3) ≤ N * (N * N) := by
+    calc K * (e ^ 2 + L * e ^ 3) ≤ K * ((1 + L) * e ^ 3) := by
+          apply mul_le_mul_of_nonneg_left _ hK; nlinarith [pow_pos (by linarith : (0:ℝ) < e) 3]
+      _ = (K * (1 + L)) * e ^ 3 := by ring
+      _ ≤ N * (N * N) := mul_le_mul hNK h3 (by positivity) hNpos.le
+  calc (N : ℝ)⁻¹ * (K * (e ^ 2 + L * e ^ 3)) ≤ (N : ℝ)⁻¹ * (N * (N * N)) :=
+        mul_le_mul_of_nonneg_left key (by positivity)
+    _ = N ^ 2 := by field_simp
 
 /-- **Crude sup bound on the full `g^l`** (REVIEW_FINDINGS F24'): `‖g^l_{zz'}‖ ≤ N^κ` for
 `l ∈ {m, τ}`, used for the deterministic bounds on the bad colourings.  Proof (`κ = 2`):
