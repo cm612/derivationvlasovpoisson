@@ -365,15 +365,15 @@ theorem exp_abs_integral_le {τ X : ℝ} (hτ : 0 < τ) (hX : 0 ≤ X) :
     (hc.intervalIntegrable _ _) (hc.intervalIntegrable _ _), hneg]
   linarith
 
-/-- Local-in-time Liouville transport (NEW black box, sorry'd): `map_characteristic_eq` needs a
-Lipschitz bound of `E_τ` for all `τ ∈ ℝ`, which `VPBounds` on `[-1, T+1]` does not give; the same
-statement with the Lipschitz hypothesis on `[a, b] ∋ s, t` is what is needed (and true). -/
+/-- Local-in-time Liouville transport: `map_characteristic_eq` needs a Lipschitz bound of `E_τ`
+for all `τ ∈ ℝ`, which `VPBounds` on `[-1, T+1]` does not give; this is the same statement with the
+Lipschitz hypothesis on `[a, b] ∋ s, t` (`map_characteristic_eq_of_lipschitzOn`, Infra/VP/Transport). -/
 theorem map_characteristic_eq_local {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {f : ℝ → Phase → ℝ}
     (hf : IsClassicalVPSolution ω f) {K : NNReal} {a b : ℝ}
     (hLip : ∀ t ∈ Icc a b, LipschitzWith K (selfField ω f t)) {φ : ℝ → ℝ → Phase → Phase}
     (h : IsVlasovCharacteristic ω f φ) {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    (vlasovMeasure f t).map (φ s t) = vlasovMeasure f s := by
-  sorry
+    (vlasovMeasure f t).map (φ s t) = vlasovMeasure f s :=
+  map_characteristic_eq_of_lipschitzOn hω hf hLip h hs ht
 
 /-- Tonelli + transport step for `I`: if the spatial kernel integrals are `≤ Bd` at all times
 `σ ∈ [-1, T+1]`, then `I(z, ·)` is `μ_t`-integrable with `∫ I dμ_t ≤ 2 τ r₀² Bd`
