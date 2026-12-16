@@ -4,6 +4,8 @@ public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S4Average.Caps
 public import CoulombCutoff.Short.S4Average.Exponents
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
 /-!
 # The visit counters `I` and `H`
@@ -24,7 +26,7 @@ Main declarations: `AvgCtx.Iint`, `AvgCtx.Hvisit`, `Hvisit_row_le`.
 
 namespace CoulombCutoff
 
-open MeasureTheory
+open MeasureTheory Set
 
 /-- `I(z, z') = ∫_{-τ log²N}^{τ log²N} e^{-|s|/τ} r₀² (r₀² + |R_s|²)^{-3/2} ds`
 (rev4 L577; A.S4.7). -/
@@ -161,6 +163,92 @@ theorem Hvisit_second_row :
     _ = |C| * Ev * J * ((N : ℝ) * mScale N ^ 3) := by rw [hgint]; ring
     _ = |C| * Ev * J := by rw [hN3, mul_one]
 
+/-- The radial truncated kernel `1_{s ≤ 1} (r² + s²)^{-3/2}`. -/
+noncomputable def ballKer (r s : ℝ) : ℝ := if s ≤ 1 then 1 / (r ^ 2 + s ^ 2) ^ (3 / 2 : ℝ) else 0
+
+/-- Nonnegativity. -/
+theorem ballKer_nonneg (r s : ℝ) : 0 ≤ ballKer r s := by
+  unfold ballKer; split_ifs <;> positivity
+
+/-- `y² K ≤ 2/(r+y)`. -/
+theorem sq_ballKer_le {r y : ℝ} (hr : 0 < r) (hy : 0 < y) :
+    y ^ 2 * ballKer r y ≤ 2 / (r + y) := by
+  unfold ballKer
+  split_ifs with h
+  · set s := Real.sqrt (r ^ 2 + y ^ 2) with hs
+    have hs0 : 0 < s := Real.sqrt_pos.2 (by positivity)
+    have hs2 : s ^ 2 = r ^ 2 + y ^ 2 := Real.sq_sqrt (by positivity)
+    have hs3 : (r ^ 2 + y ^ 2) ^ (3 / 2 : ℝ) = s ^ 3 := by
+      rw [← hs2, ← Real.rpow_natCast s 2, ← Real.rpow_mul hs0.le, ← Real.rpow_natCast s 3]
+      norm_num
+    rw [hs3]
+    have hys : y ≤ s := by nlinarith
+    have hrs : r ≤ s := by nlinarith
+    rw [mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
+    have h1 : y ^ 2 ≤ s ^ 2 := by nlinarith
+    have h2 : r + y ≤ 2 * s := by linarith
+    calc y ^ 2 * (r + y) ≤ s ^ 2 * (2 * s) :=
+          mul_le_mul h1 h2 (by positivity) (by positivity)
+      _ = 2 * s ^ 3 := by ring
+  · simp; positivity
+
+/-- Polar-coordinate bound `∫_{B₁} (r²+|y|²)^{-3/2} ≲ 1 + log(1/r)`. -/
+theorem integral_ballKer {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
+    ∫ y : Pos, ballKer r ‖y‖ ≤
+      6 * (volume (Metric.ball (0 : Pos) 1)).toReal * (1 + Real.log (1 / r)) := by
+  rw [integral_fun_norm_addHaar volume (fun s => ballKer r s)]
+  simp only [finrank_euclideanSpace_fin, smul_eq_mul, nsmul_eq_mul, Measure.real]
+  have hint : IntegrableOn (fun y : ℝ => 2 / (r + y)) (Ioc 0 1) volume := by
+    have : ContinuousOn (fun y : ℝ => 2 / (r + y)) (Icc 0 1) :=
+      continuousOn_const.div (continuousOn_const.add continuousOn_id) (fun y hy => by
+        have := hy.1; positivity)
+    exact (this.integrableOn_Icc).mono_set Ioc_subset_Icc_self
+  have h1 : ∫ y in Ioi (0 : ℝ), y ^ (3 - 1) * ballKer r y ≤ ∫ y in Ioi (0 : ℝ), (Ioc 0 1).indicator (fun y : ℝ => 2 / (r + y)) y := by
+    refine integral_mono_of_nonneg ?_ ((hint.integrable_indicator measurableSet_Ioc).integrableOn) ?_
+    · exact (ae_restrict_of_forall_mem measurableSet_Ioi fun y hy =>
+        mul_nonneg (pow_nonneg (le_of_lt hy) _) (ballKer_nonneg r y))
+    · refine ae_restrict_of_forall_mem measurableSet_Ioi fun y hy => ?_
+      by_cases hy1 : y ≤ 1
+      · rw [indicator_of_mem (show y ∈ Ioc 0 1 from ⟨hy, hy1⟩)]
+        exact sq_ballKer_le hr hy
+      · rw [indicator_of_notMem (show y ∉ Ioc 0 1 from fun h => hy1 h.2)]
+        have : ballKer r y = 0 := by unfold ballKer; simp [hy1]
+        simp [this]
+  have h2 : ∫ y in Ioi (0 : ℝ), (Ioc 0 1).indicator (fun y : ℝ => 2 / (r + y)) y = 2 * (Real.log (1 + r) - Real.log r) := by
+    rw [setIntegral_indicator measurableSet_Ioc, show Ioi (0:ℝ) ∩ Ioc 0 1 = Ioc 0 1 by
+      ext y; simp only [mem_inter_iff, mem_Ioi, mem_Ioc]; tauto,
+      ← intervalIntegral.integral_of_le zero_le_one]
+    have : ∀ y : ℝ, 2 / (r + y) = 2 * (y + r)⁻¹ := fun y => by rw [add_comm, div_eq_mul_inv]
+    simp_rw [this]
+    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_comp_add_right (fun y => y⁻¹),
+      integral_inv_of_pos (by linarith) (by linarith)]
+    rw [zero_add, Real.log_div (by linarith) hr.ne']
+  have hV : 0 ≤ (volume (Metric.ball (0 : Pos) 1)).toReal := ENNReal.toReal_nonneg
+  have hl : Real.log (1 + r) ≤ 1 := by
+    have := Real.log_le_sub_one_of_pos (show 0 < 1 + r by linarith)
+    linarith
+  have hlog : Real.log (1 / r) = - Real.log r := by rw [one_div, Real.log_inv]
+  rw [hlog]
+  have h3 : ∫ y in Ioi (0 : ℝ), y ^ (3 - 1) * ballKer r y ≤ 2 * (1 + - Real.log r) := by
+    linarith
+  norm_num at h3 ⊢
+  nlinarith [mul_nonneg hV (sub_nonneg.2 h3)]
+/-- `ballKer r s ≤ r⁻³`. -/
+theorem ballKer_le {r : ℝ} (hr : 0 < r) (s : ℝ) : ballKer r s ≤ 1 / r ^ 3 := by
+  unfold ballKer
+  split_ifs
+  · have h1 : r ^ 3 = (r ^ 2) ^ (3 / 2 : ℝ) := by
+      rw [← Real.rpow_natCast r 2, ← Real.rpow_mul hr.le, ← Real.rpow_natCast r 3]; norm_num
+    rw [h1]
+    exact one_div_le_one_div_of_le (by positivity)
+      (Real.rpow_le_rpow (by positivity) (by nlinarith [sq_nonneg s]) (by norm_num))
+  · positivity
+
+/-- Measurability. -/
+theorem measurable_ballKer (r : ℝ) : Measurable (ballKer r) := by
+  unfold ballKer
+  exact Measurable.ite (measurableSet_Iic) (by fun_prop) measurable_const
+
 /-- Spatial kernel bound: `sup_x ∫ (r₀² + |x - y|²)^{-3/2} dμ_σ(y, w) ≲ (log N)^κ`, uniformly in
 `σ` with `VPBounds`.  Hint: split `1 = 1_{|x-y| ≤ 1} + 1_{|x-y| > 1}`; on `|x-y| > 1` the integrand is
 `≤ 1` and `μ_σ` is a probability measure; on the ball use `integral_fst_le_of_vpBounds` with
@@ -172,7 +260,81 @@ theorem spatial_kernel_bound :
     ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C → ∀ x : Pos,
       ∫ w, 1 / (r0Scale N ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ) ∂(vlasovMeasure f σ) ≤
         Cb * Real.log N ^ κ := by
-  sorry
+  intro c' hc' C
+  set V : ℝ := (volume (Metric.ball (0 : Pos) 1)).toReal with hV
+  set Ev : ℝ := ∫ v : Pos, Real.exp (-(c' * ‖v‖)) with hEv
+  have hV0 : 0 ≤ V := ENNReal.toReal_nonneg
+  have hEv0 : 0 ≤ Ev := integral_nonneg fun v => (Real.exp_pos _).le
+  refine ⟨12 * |C| * Ev * V + 1, 1, 3, ?_⟩
+  intro N hN ω f σ h x
+  have hN3 : (3 : ℝ) ≤ N := by exact_mod_cast hN
+  have hNpos : (0 : ℝ) < N := by linarith
+  have hlog : 1 ≤ Real.log N := by
+    rw [Real.le_log_iff_exp_le hNpos]
+    have := Real.exp_one_lt_d9
+    linarith
+  set r := r0Scale N with hr
+  have hr0 : 0 < r := Real.rpow_pos_of_pos hNpos _
+  have hr1 : r ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
+  have hlr : Real.log (1 / r) = 13 / 30 * Real.log N := by
+    rw [one_div, Real.log_inv, hr, r0Scale, Real.log_rpow hNpos]; ring
+  have hP := vlasovMeasure_isProbability h
+  set μ := vlasovMeasure f σ with hμ
+  set g : Pos → ℝ := fun y => ballKer r ‖x - y‖ with hg
+  have hgm : Measurable g := (measurable_ballKer r).comp (measurable_const.sub measurable_id).norm
+  have hg0 : ∀ y, 0 ≤ g y := fun y => ballKer_nonneg r _
+  have hgi : Integrable g volume := by
+    have hci : Integrable ((Metric.closedBall x 1).indicator (fun _ => 1 / r ^ 3)) volume :=
+      (integrable_indicator_iff Metric.isClosed_closedBall.measurableSet).2
+        (integrableOn_const measure_closedBall_lt_top.ne)
+    refine hci.mono' hgm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (hg0 y)]
+    by_cases hy : y ∈ Metric.closedBall x 1
+    · rw [indicator_of_mem hy]; exact ballKer_le hr0 _
+    · rw [indicator_of_notMem hy]
+      have : ballKer r ‖x - y‖ = 0 := by
+        unfold ballKer
+        have : ¬ ‖x - y‖ ≤ 1 := by
+          intro h1; apply hy; rw [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev]; exact h1
+        simp [this]
+      simp [hg, this]
+  have key := integral_fst_le_of_vpBounds hc' h hg0 hgi
+  have hgint : ∫ y, g y = ∫ y : Pos, ballKer r ‖y‖ :=
+    integral_sub_left_eq_self (fun y : Pos => ballKer r ‖y‖) volume x
+  have hball := integral_ballKer hr0 hr1
+  have hgbd : ∀ w : Phase, g w.1 ≤ 1 / r ^ 3 := fun w => ballKer_le hr0 _
+  have hrhs : Integrable (fun w : Phase => g w.1 + 1) μ := by
+    refine Integrable.add ?_ (integrable_const _)
+    exact Integrable.of_bound (hgm.comp measurable_fst).aestronglyMeasurable (1 / r ^ 3)
+      (Filter.Eventually.of_forall fun w => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (hg0 _)]; exact hgbd w)
+  have hle : ∫ w, 1 / (r ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ) ∂μ ≤ ∫ w, (g w.1 + 1) ∂μ := by
+    refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun w => by positivity) hrhs
+      (Filter.Eventually.of_forall fun w => ?_)
+    simp only [hg, ballKer]
+    split_ifs with h1
+    · linarith
+    · have h1 := not_le.1 h1
+      have : (1 : ℝ) ≤ (r ^ 2 + ‖x - w.1‖ ^ 2) ^ (3 / 2 : ℝ) := by
+        apply Real.one_le_rpow _ (by norm_num)
+        nlinarith [sq_nonneg r]
+      rw [div_le_iff₀ (by linarith)]
+      linarith
+  have hint1 : ∫ w, (g w.1 + 1) ∂μ = ∫ w, g w.1 ∂μ + 1 := by
+    rw [integral_add (hrhs.sub (integrable_const (1:ℝ)) |>.congr (Filter.Eventually.of_forall fun w => by simp)) (integrable_const _)]
+    simp
+  have hmain : ∫ w, g w.1 ∂μ ≤ |C| * Ev * (6 * V * (1 + 13 / 30 * Real.log N)) := by
+    refine key.trans ?_
+    rw [hgint]
+    have : ∫ y : Pos, ballKer r ‖y‖ ≤ 6 * V * (1 + 13 / 30 * Real.log N) := by
+      rw [← hlr]; exact hball
+    exact mul_le_mul_of_nonneg_left this (by positivity)
+  have hfin : |C| * Ev * (6 * V * (1 + 13 / 30 * Real.log N)) ≤ 12 * |C| * Ev * V * Real.log N := by
+    have h0 : 0 ≤ |C| * Ev * V := by positivity
+    nlinarith
+  rw [Real.rpow_one]
+  linarith
 
 /-- Tonelli + transport step for `I`: if the spatial kernel integrals are `≤ Bd` at all times
 `σ ∈ [-1, T+1]`, then `I(z, ·)` is `μ_t`-integrable with `∫ I dμ_t ≤ 2 τ r₀² Bd`

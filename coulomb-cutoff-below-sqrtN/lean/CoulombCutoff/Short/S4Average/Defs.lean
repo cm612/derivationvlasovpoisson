@@ -7,6 +7,9 @@ public import CoulombCutoff.Short.S3Product.Defs
 public import CoulombCutoff.Infra.VP.Characteristics
 public import CoulombCutoff.Infra.VP.Transport
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
 # Averaging along pairs of characteristics: context and primitives
@@ -55,7 +58,16 @@ structure IsCutoffProfile (χ : ℝ → ℝ) : Prop where
 
 /-- A profile exists (A.S4.1). -/
 theorem exists_cutoffProfile : ∃ χ : ℝ → ℝ, IsCutoffProfile χ := by
-  sorry
+  refine ⟨fun s => Real.smoothTransition (2 - s), ?_, ?_, ?_, ?_⟩
+  · have h : ContDiff ℝ (⊤ : ℕ∞) (fun s : ℝ => Real.smoothTransition (2 - s)) :=
+      Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
+    exact h.of_le (WithTop.coe_le_coe.mpr (show (2:ℕ∞) ≤ ⊤ from le_top))
+  · intro a b hab
+    exact Real.smoothTransition.monotone (by linarith)
+  · intro s hs
+    exact Real.smoothTransition.one_of_one_le (by linarith)
+  · intro s hs
+    exact Real.smoothTransition.zero_of_nonpos (by linarith)
 
 /-- The data of §4: sign `ω`, profile `χ`, family `ψ`, solution `f`, characteristics `φ`
 (`φ s t z` = position at time `s` of the characteristic through `z` at time `t`). -/
@@ -143,13 +155,69 @@ theorem forceDefect_eq_sum_Cik (ω : ℝ) (f : ℝ → Phase → ℝ) {N : ℕ} 
     forceDefect ω f t Z i = ∑ k ∈ Finset.univ.erase i, Cik ω f t Z i k := by
   sorry
 
+/-- `h^Q` is jointly measurable for measurable `ψ`, `Q`. -/
+theorem measurable_hQ (ψ : Phase → Pos) (Q : Pos → Pos) (hψ : Measurable ψ) (hQ' : Measurable Q) :
+    Measurable (fun p : Phase × Phase => hQ ψ Q p.1 p.2) := by
+  unfold hQ
+  have h1 : Measurable (fun p : Phase × Phase => ψ p.1 - ψ p.2) :=
+    (hψ.comp measurable_fst).sub (hψ.comp measurable_snd)
+  have h2 : Measurable (fun p : Phase × Phase => Q (p.1.1 - p.2.1)) :=
+    hQ'.comp ((measurable_fst.fst).sub (measurable_snd.fst))
+  exact Measurable.inner h1 h2
+
+/-- `h^Q` is bounded for bounded `ψ`, `Q`. -/
+theorem abs_hQ_le (ψ : Phase → Pos) (Q : Pos → Pos) {Bψ BQ : ℝ} (hψb : ∀ z, ‖ψ z‖ ≤ Bψ)
+    (hQb : ∀ x, ‖Q x‖ ≤ BQ) (z z' : Phase) : |hQ ψ Q z z'| ≤ (Bψ + Bψ) * BQ := by
+  unfold hQ
+  refine (abs_real_inner_le_norm _ _).trans ?_
+  refine mul_le_mul ?_ (hQb _) (norm_nonneg _) ?_
+  · exact (norm_sub_le _ _).trans (add_le_add (hψb _) (hψb _))
+  · have := (norm_nonneg _).trans (hψb z); linarith
+
+/-- Additivity of `h^Q` in `Q`. -/
+theorem hQ_add (ψ : Phase → Pos) (Q₁ Q₂ : Pos → Pos) (z z' : Phase) :
+    hQ ψ (fun x => Q₁ x + Q₂ x) z z' = hQ ψ Q₁ z z' + hQ ψ Q₂ z z' := by
+  unfold hQ; rw [inner_add_right]
+
 /-- Linearity of `Q ↦ U^Q` (used to split `K_ε = K^τ + (K_ε - K^τ)` in the assembly), for bounded
 measurable `ψ` and kernels `Q₁, Q₂`. -/
 theorem UQ_add (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : Phase → Pos) (Q₁ Q₂ : Pos → Pos)
     (hψ : Measurable ψ) (hψb : ∃ B, ∀ z, ‖ψ z‖ ≤ B) (h₁ : Measurable Q₁) (h₁b : ∃ B, ∀ x, ‖Q₁ x‖ ≤ B)
     (h₂ : Measurable Q₂) (h₂b : ∃ B, ∀ x, ‖Q₂ x‖ ≤ B) (z z' : Phase) :
     UQ μ ψ (fun x => Q₁ x + Q₂ x) z z' = UQ μ ψ Q₁ z z' + UQ μ ψ Q₂ z z' := by
-  sorry
+  obtain ⟨Bψ, hBψ⟩ := hψb
+  obtain ⟨B₁, hB₁⟩ := h₁b
+  obtain ⟨B₂, hB₂⟩ := h₂b
+  -- integrability of the slices and of the projections
+  have slice1 : ∀ (Q : Pos → Pos) (BQ : ℝ), Measurable Q → (∀ x, ‖Q x‖ ≤ BQ) → ∀ w : Phase,
+      Integrable (fun w' => hQ ψ Q w w') μ := by
+    intro Q BQ hQm hQb w
+    refine Integrable.of_bound (C := (Bψ + Bψ) * BQ) ?_ (Filter.Eventually.of_forall fun w' => ?_)
+    · exact ((measurable_hQ ψ Q hψ hQm).comp (measurable_prodMk_left (x := w))).aestronglyMeasurable
+    · exact abs_hQ_le ψ Q hBψ hQb w w'
+  have slice2 : ∀ (Q : Pos → Pos) (BQ : ℝ), Measurable Q → (∀ x, ‖Q x‖ ≤ BQ) → ∀ w' : Phase,
+      Integrable (fun w => hQ ψ Q w w') μ := by
+    intro Q BQ hQm hQb w'
+    refine Integrable.of_bound (C := (Bψ + Bψ) * BQ) ?_ (Filter.Eventually.of_forall fun w => ?_)
+    · exact ((measurable_hQ ψ Q hψ hQm).comp (measurable_prodMk_right (y := w'))).aestronglyMeasurable
+    · exact abs_hQ_le ψ Q hBψ hQb w w'
+  have proj : ∀ (Q : Pos → Pos) (BQ : ℝ), Measurable Q → (∀ x, ‖Q x‖ ≤ BQ) →
+      Integrable (fun w => projSecond μ (hQ ψ Q) w) μ := by
+    intro Q BQ hQm hQb
+    refine Integrable.of_bound (C := (Bψ + Bψ) * BQ) ?_ (Filter.Eventually.of_forall fun w => ?_)
+    · exact (MeasureTheory.StronglyMeasurable.integral_prod_right' (measurable_hQ ψ Q hψ hQm).stronglyMeasurable).aestronglyMeasurable
+    · unfold projSecond
+      refine (norm_integral_le_of_norm_le_const (C := (Bψ + Bψ) * BQ) (Filter.Eventually.of_forall fun w' => ?_)).trans (by simp)
+      exact abs_hQ_le ψ Q hBψ hQb w w'
+  unfold UQ projFirst projSecond
+  simp_rw [hQ_add]
+  rw [integral_add (slice2 _ _ h₁ hB₁ z') (slice2 _ _ h₂ hB₂ z'),
+    integral_add (slice1 _ _ h₁ hB₁ z) (slice1 _ _ h₂ hB₂ z)]
+  have := integral_add (proj _ _ h₁ hB₁) (proj _ _ h₂ hB₂)
+  unfold projSecond at this
+  simp_rw [integral_add (slice1 _ _ h₁ hB₁ _) (slice1 _ _ h₂ hB₂ _)] at *
+  rw [this]
+  ring
 
 /-- The sum over pairs `∑_{i<j} F(z_i, z_j)` (A.S4.6, `eq:pairs`). -/
 noncomputable def pairwiseSum {N : ℕ} (F : Phase → Phase → ℝ) (Z : Config N) : ℝ :=
