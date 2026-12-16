@@ -104,6 +104,7 @@ public import CoulombCutoff.Short.S4Average.Primitives
 public import CoulombCutoff.Short.S4Average.Translation
 public import CoulombCutoff.Short.S4Average.Visits
 public import CoulombCutoff.Short.S4Average.Caps
+public import CoulombCutoff.Short.S4Average.CapsLip
 public import CoulombCutoff.Short.S4Average.Rows
 public import CoulombCutoff.Short.S4Average.Pairs
 public import CoulombCutoff.Short.S4Average.Hdef

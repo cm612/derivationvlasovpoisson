@@ -216,24 +216,48 @@ theorem caps_g_lip_explicit :
         mul_le_mul_of_nonneg_left hmain (by positivity)
     _ = _ := by ring
 
+/-- The Lipschitz constant `C_g` of `Π₂h` of a shell (`projSecond_shell_lip`), chosen once per
+`(c', C)`. -/
+noncomputable def centreLip (c' C : ℝ) : ℝ := by
+  classical
+  exact if h : 0 < c' then Classical.choose (projSecond_shell_lip (C := C) h) else 0
+
+/-- Specification of `centreLip`. -/
+theorem centreLip_spec {c' C : ℝ} (hc' : 0 < c') :
+    0 ≤ centreLip c' C ∧ ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C →
+      ∀ (ψ : Phase → Pos) (Λ : ℝ), ContDiff ℝ 1 ψ → (∀ z, ‖ψ z‖ ≤ Λ) →
+      (∀ z, ‖fderiv ℝ ψ z‖ ≤ Λ) →
+      ∀ (Q : Pos → Pos) (r : ℝ), 0 < r → Continuous Q → (∀ x, ‖Q x‖ ≤ 4 / r ^ 2) →
+      (∀ x, 2 * r < ‖x‖ → Q x = 0) → ∀ a a' : Phase,
+        |projSecond (vlasovMeasure f σ) (hQ ψ Q) a - projSecond (vlasovMeasure f σ) (hQ ψ Q) a'| ≤
+          centreLip c' C * |Λ| * r * ‖a - a'‖ := by
+  unfold centreLip
+  simp only [hc', ↓reduceDIte]
+  exact Classical.choose_spec (projSecond_shell_lip (C := C) hc')
+
+/-- The centring cost constant of the gradient, `C₄ = 2 C_g |Ψ|`. -/
+noncomputable def centreConst (c' C Ψ : ℝ) : ℝ := 2 * centreLip c' C * |Ψ|
+
 /-- `caps_centre_grad` as a local Lipschitz bound (for every `v`, not through the gradient):
 `‖(P - P_unc)(z.1, v) - (P - P_unc)(z)‖ ≤ C₄ l r_k N⁻¹ ‖v - z.2‖`.  The proof is that of
 `caps_centre_grad`, before the application of `norm_gradient_le_of_lip`. -/
 theorem caps_centre_grad_lip :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∃ C₄ : ℝ, 0 ≤ C₄ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) →
     ∀ k : ℕ, k ≤ shellCount N → ∀ (z z' : Phase) (v : Pos),
       ‖(c.primPQ (c.shellKernel N k) N l t (z.1, v) z' -
           c.primPUncQ (c.shellKernel N k) N l t (z.1, v) z') -
         (c.primPQ (c.shellKernel N k) N l t z z' -
           c.primPUncQ (c.shellKernel N k) N l t z z')‖ ≤
-        C₄ * l * shellScale N k / N * ‖v - z.2‖ := by
+        centreConst c' C Ψ * l * shellScale N k / N * ‖v - z.2‖ := by
   intro χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨Cg, hCg0, hCg⟩ := projSecond_shell_lip (C := C) hc'
+  obtain ⟨hCg0, hCg⟩ := centreLip_spec (C := C) hc'
+  set Cg := centreLip c' C with hCgdef
   obtain ⟨N₄, hN₄⟩ := tauScale_eventually_le (1 / (4 * (|C| + 1))) (by positivity)
-  refine ⟨2 * Cg * |Ψ|, by positivity, max N₄ 1, ?_⟩
+  refine ⟨max N₄ 1, ?_⟩
   intro N hN c hc t ht l hl k hk z z' v
+  unfold centreConst
   have hN4 : N₄ ≤ N := (le_max_left _ _).trans hN
   have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
@@ -405,7 +429,7 @@ theorem AvgCtx.primPB_eq_sum {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ
 /-- Majorant of `|P_unc| + l |B_unc|` of shell `k` (`eq:rows`): the minimum of the visit-time
 bound `N⁻¹ (16 |Ψ| / r_k²) V` (`V` the visit time; integrable in `z'`, `L¹` norm `≲ l r_k / N`) and
 the pointwise cap `|Cs| / (N r_k ⟨u⟩)` of `caps_P` (sup bound `≲ 1 / (N r_k)`). -/
-noncomputable def rowA (c : AvgCtx) (Ψ Cs : ℝ) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
+noncomputable def rowAMaj (c : AvgCtx) (Ψ Cs : ℝ) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
   min ((N : ℝ)⁻¹ * (16 * |Ψ| / shellScale N k ^ 2) * visitTime c N k l t z z')
     (|Cs| / (N * shellScale N k * angleBr (z.2 - z'.2)))
 
@@ -434,17 +458,17 @@ theorem rowG_nonneg (c : AvgCtx) (Ψ : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (
   unfold rowG
   positivity
 
-/-- `rowA ≥ 0`. -/
-theorem rowA_nonneg (c : AvgCtx) (Ψ Cs : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (l t : ℝ)
-    (z z' : Phase) : 0 ≤ rowA c Ψ Cs N k l t z z' := by
+/-- `rowAMaj ≥ 0`. -/
+theorem rowAMaj_nonneg (c : AvgCtx) (Ψ Cs : ℝ) {N : ℕ} (hN : 1 ≤ N) (k : ℕ) (l t : ℝ)
+    (z z' : Phase) : 0 ≤ rowAMaj c Ψ Cs N k l t z z' := by
   have := visitTime_nonneg c N k l t z z'
   have := shellScale_pos hN k
   have := one_le_angleBr (z.2 - z'.2)
-  unfold rowA
+  unfold rowAMaj
   exact le_min (by positivity) (by positivity)
 
-/-- The uncentred primitives of a shell are dominated by `rowA`. -/
-theorem unc_le_rowA {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : IsCutoffProfile χ)
+/-- The uncentred primitives of a shell are dominated by `rowAMaj`. -/
+theorem unc_le_rowAMaj {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : IsCutoffProfile χ)
     (hω : ω ∈ ({1, -1} : Set ℝ)) (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 1 ≤ N) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) {k : ℕ}
     (hk : k ≤ shellCount N) {Cs : ℝ} (z z' : Phase)
@@ -452,7 +476,7 @@ theorem unc_le_rowA {c : AvgCtx} {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : 
         l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤
         Cs / (N * shellScale N k * angleBr (z.2 - z'.2))) :
     |c.primPUncQ (c.shellKernel N k) N l t z z'| +
-        l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤ rowA c Ψ Cs N k l t z z' := by
+        l * |c.primBUncQ (c.shellKernel N k) N l t z z'| ≤ rowAMaj c Ψ Cs N k l t z z' := by
   obtain ⟨hc1, hc2, adm⟩ := hc
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
   set r := shellScale N k with hr

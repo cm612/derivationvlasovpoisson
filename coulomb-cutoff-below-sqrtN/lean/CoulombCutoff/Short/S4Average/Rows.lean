@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S4Average.Caps
 public import CoulombCutoff.Short.S4Average.CapsLip
+public import CoulombCutoff.Short.S4Average.Hdef
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -272,37 +273,44 @@ theorem rows_core {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabi
       _ ≤ 2 * (25 * L ^ 2) * l * (C₄ * C₇ + 16 * C₄ ^ 2) := by gcongr
       _ = _ := by ring
 
+/-- Uncentred part of `P^l_k + l B^l_k` (shell `k`): `|P_unc| + l |B_unc|`. -/
+noncomputable def rowA (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
+  |c.primPUncQ (c.shellKernel N k) N l t z z'| + l * |c.primBUncQ (c.shellKernel N k) N l t z z'|
+
+/-- Centring cost of shell `k` for the gradient: the explicit Lipschitz constant
+`C₄ l r_k / N` of `v ↦ P_k - P_unc,k` (`caps_centre_grad_lip`). -/
+noncomputable def rowGc (c' C Ψ : ℝ) (N k : ℕ) (l : ℝ) : ℝ :=
+  centreConst c' C Ψ * l * shellScale N k / N
+
 /-- Centring cost of shell `k` for `P`, `B`: `|P - P_unc| + l |B - B_unc|`. -/
 noncomputable def rowB (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ :=
   |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| +
     l * |c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z'|
 
 /-- Linearity of the primitives in the kernel and the shell decomposition `K^τ = ∑_k S_k`
-(`shellKernel_sum`): `|P^l| + l|B^l| ≤ ∑_k (rowA + rowB)` and `‖g^l‖ ≤ ∑_k (rowG + CG l r_k/N)`.
+(`shellKernel_sum`): `|P^l| + l|B^l| ≤ ∑_k (rowA + rowB)` and `‖g^l‖ ≤ ∑_k (rowG + rowGc)`.
 (i) `P^l = ∑_k P^l_{S_k}` (`AvgCtx.primPB_eq_sum`, linearity of `UQ` through `UQ_add`, sorry in
 `Defs`), triangle inequality and `unc_le_rowA`; (ii) the function `v ↦ P^l(z.1, v, z')` is
-`∑_k (rowG_k + CG l r_k/N)`-Lipschitz near `z.2` (sum of the explicit Lipschitz bounds
+`∑_k (rowG_k + rowGc_k)`-Lipschitz near `z.2` (sum of the explicit Lipschitz bounds
 `caps_g_lip_explicit` and `caps_centre_grad_lip`; `K_ε` has a kink, so the shell primitives need not
 be differentiable and `gradient` is not additive: no derivative is used), then
 `norm_gradient_le_of_lip`. -/
 theorem shell_decomp :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∃ CA CG : ℝ, 0 ≤ CG ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z z' : Phase,
       |c.primP N l t z z'| + l * |c.primB N l t z z'| ≤
-        ∑ k ∈ Finset.range (shellCount N + 1), (rowA c Ψ CA N k l t z z' + rowB c N k l t z z') ∧
+        ∑ k ∈ Finset.range (shellCount N + 1), (rowA c N k l t z z' + rowB c N k l t z z') ∧
       ‖c.gP N l t z z'‖ ≤
         ∑ k ∈ Finset.range (shellCount N + 1),
-          (rowG c Ψ N k l t z z' + CG * l * shellScale N k / N) := by
+          (rowG c Ψ N k l t z z' + rowGc c' C Ψ N k l) := by
   intro χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨CG, hCG0, N₁, hCG⟩ := caps_centre_grad_lip χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨CA, N₃, hCA⟩ := caps_P χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨N₁, hCG⟩ := caps_centre_grad_lip χ hχ ω hω T hT c' hc' C Ψ
   obtain ⟨N₂, hlip⟩ := caps_g_lip_explicit χ hχ ω hω T hT c' hc' C Ψ
-  refine ⟨CA, CG, hCG0, max (max (max N₁ N₂) N₃) 1, ?_⟩
+  refine ⟨max (max N₁ N₂) 1, ?_⟩
   intro N hN c hc t ht l hl z z'
-  have hN1' : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hN))
-  have hN2' : N₂ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hN))
-  have hN3' : N₃ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
+  have hN1' : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
+  have hN2' : N₂ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
   have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hl0 : 0 < l := by
@@ -332,7 +340,7 @@ theorem shell_decomp :
         have := abs_add_le (c.primBUncQ (c.shellKernel N k) N l t z z')
           (c.primBQ (c.shellKernel N k) N l t z z' - c.primBUncQ (c.shellKernel N k) N l t z z')
         simpa using this)
-    have h3 : ∑ k ∈ Finset.range (shellCount N + 1), (rowA c Ψ CA N k l t z z' + rowB c N k l t z z') ≥
+    have h3 : ∑ k ∈ Finset.range (shellCount N + 1), (rowA c N k l t z z' + rowB c N k l t z z') ≥
         ∑ k ∈ Finset.range (shellCount N + 1),
           ((|c.primPUncQ (c.shellKernel N k) N l t z z'| +
             l * |c.primBUncQ (c.shellKernel N k) N l t z z'|) +
@@ -340,9 +348,7 @@ theorem shell_decomp :
             l * |c.primBQ (c.shellKernel N k) N l t z z' -
               c.primBUncQ (c.shellKernel N k) N l t z z'|)) :=
       Finset.sum_le_sum fun k hk => add_le_add
-        (unc_le_rowA hχ hω hc hN1 ht hl0 hl1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) z z'
-          (hCA N hN3' c hc t ht l hl k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) z z'))
-        (le_refl _)
+        (le_refl _) (le_refl _)
     refine le_trans ?_ h3
     have e : ∑ k ∈ Finset.range (shellCount N + 1),
           ((|c.primPUncQ (c.shellKernel N k) N l t z z'| +
@@ -373,14 +379,11 @@ theorem shell_decomp :
       exact hv
     have hev := (Filter.eventually_all_finset (Finset.range (shellCount N + 1))).2 hLip
     have hL : 0 ≤ ∑ k ∈ Finset.range (shellCount N + 1),
-        (rowG c Ψ N k l t z z' + CG * l * shellScale N k / N) := by
-      refine Finset.sum_nonneg fun k hk => add_nonneg ?_ ?_
-      · unfold rowG visitTime
-        have := (lipConst_spec hχ).1
-        have := shellScale_pos hN1 k
-        rw [hc.1]
-        positivity
+        (rowG c Ψ N k l t z z' + rowGc c' C Ψ N k l) := by
+      refine Finset.sum_nonneg fun k hk => add_nonneg (rowG_nonneg c Ψ hN1 k l hl0.le t z z') ?_
       · have := shellScale_pos hN1 k
+        have := (centreLip_spec (C := C) hc').1
+        unfold rowGc centreConst
         positivity
     unfold AvgCtx.gP gradV
     refine norm_gradient_le_of_lip hL ?_
@@ -391,6 +394,7 @@ theorem shell_decomp :
     have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
     have h1 := hv k hk
     have h2 := hCG N hN1' c hc t ht l hl k hk' z z' v
+    unfold rowGc
     have e : c.primPQ (c.shellKernel N k) N l t (z.1, v) z' - c.primPQ (c.shellKernel N k) N l t z z' =
         (c.primPUncQ (c.shellKernel N k) N l t (z.1, v) z' -
           c.primPUncQ (c.shellKernel N k) N l t z z') +
@@ -404,27 +408,296 @@ theorem shell_decomp :
     rw [add_mul]
     exact add_le_add h1 h2
 
-/-- Spatial integration of the uncentred `P`, `B` of one shell: `N ∫ (|P_unc| + l|B_unc|) dμ_t
-≲ l r_k`, rows and columns, with integrability.  Hint: `|h^{S_k}_{t+s}(z_s, z'_s)| ≤ 2|Ψ| ‖S_k(x_s
-- x'_s)‖ ≤ 8|Ψ| r⁻² 1_{|x_s - x'_s| ≤ 2r}`; Tonelli in `s`; for each `s` the map `z' ↦ z'_s` pushes
-`μ_t` to `μ_{t+s}` (`Infra/VP/Transport`), whose spatial density is `≤ C₀` (`VPBounds`), so the
-`z'`-mass of the ball is `≲ r³`; total `l · r⁻² r³ = l r`.  Columns: same with `z ↔ z'`. -/
+
+/-- `⟨·⟩` is continuous. -/
+theorem angleBr_continuous : Continuous angleBr := by
+  unfold angleBr; fun_prop
+
+/-- Mass of a ball in `x` under `μ_σ`: `∫ 1_{|x - a| ≤ ρ} dμ_σ ≤ M ρ³`. -/
+theorem ball_mass_le {c' C : ℝ} (hc' : 0 < c') :
+    ∃ Mb : ℝ, 0 ≤ Mb ∧ ∀ (ω : ℝ) (f : ℝ → Phase → ℝ) (σ : ℝ), VPBounds ω f σ c' C →
+      ∀ (a : Pos) (ρ : ℝ), 0 ≤ ρ →
+        ∫ w, (Metric.closedBall a ρ).indicator (fun _ => (1 : ℝ)) w.1 ∂(vlasovMeasure f σ) ≤
+          Mb * ρ ^ 3 := by
+  refine ⟨|C| * (∫ v : Pos, Real.exp (-(c' * ‖v‖))) * (volume.real (Metric.ball (0 : Pos) 1)),
+    ?_, ?_⟩
+  · have := integral_nonneg (μ := (volume : Measure Pos)) fun v : Pos => (Real.exp_pos (-(c' * ‖v‖))).le
+    positivity
+  intro ω f σ h a ρ hρ
+  have hg0 : ∀ y, 0 ≤ (Metric.closedBall a ρ).indicator (fun _ => (1 : ℝ)) y :=
+    fun y => Set.indicator_nonneg (fun _ _ => zero_le_one) y
+  have hg : Integrable ((Metric.closedBall a ρ).indicator (fun _ => (1 : ℝ))) volume :=
+    (integrable_indicator_iff Metric.isClosed_closedBall.measurableSet).2
+      (integrableOn_const (measure_closedBall_lt_top).ne)
+  have key := integral_fst_le_of_vpBounds hc' h hg0 hg
+  refine key.trans (le_of_eq ?_)
+  rw [integral_indicator_const _ Metric.isClosed_closedBall.measurableSet]
+  simp only [smul_eq_mul, mul_one]
+  rw [Measure.real, Measure.addHaar_closedBall _ _ hρ, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (by positivity), finrank_euclideanSpace_fin]
+  simp only [Measure.real]
+  ring
+
+
+/-- **Transport**: the characteristic `φ_{t+s,t}` pushes `μ_t` to `μ_{t+s}`
+(`map_characteristic_eq_of_lipschitzOn` of `Infra/VP/Transport`, with the Lipschitz bound of the
+field on `[-1, T+1]` from `eq:bounds`). -/
+theorem AvgCtx.map_pathAt {c : AvgCtx} {T c' C Ψ : ℝ} (hω : c.ω = 1 ∨ c.ω = -1)
+    (adm : c.Admissible T c' C Ψ) {t s : ℝ}
+    (ht : t ∈ Set.Icc (-1 : ℝ) (T + 1)) (hts : t + s ∈ Set.Icc (-1 : ℝ) (T + 1)) :
+    (vlasovMeasure c.f t).map (c.pathAt t s) = vlasovMeasure c.f (t + s) := by
+  have hLip : ∀ σ ∈ Set.Icc (-1:ℝ) (T+1),
+      LipschitzWith (Real.toNNReal C) (selfField c.ω c.f σ) := by
+    intro σ hσ
+    have hb := adm.bounds σ hσ
+    refine lipschitzWith_of_nnNorm_fderiv_le (hb.fieldContDiff.differentiable (by norm_num))
+      fun x => ?_
+    rw [← NNReal.coe_le_coe]
+    simpa using Or.inl (hb.fderiv_field_le x)
+  exact map_characteristic_eq_of_lipschitzOn hω adm.sol hLip adm.char hts ht
+
+/-- Joint continuity of the path in `(s, z)` (`IsVlasovCharacteristic.continuous`, sorry in
+`Infra/VP/Characteristics`). -/
+theorem AvgCtx.continuous_pathAt_joint {c : AvgCtx} {T c' C Ψ : ℝ} {ω : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) (t : ℝ) :
+    Continuous (fun p : ℝ × Phase => c.pathAt t p.1 p.2) := by
+  have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
+  have := IsVlasovCharacteristic.continuous hω' adm.sol adm.char
+  exact this.comp (by fun_prop : Continuous fun p : ℝ × Phase => (t + p.1, t, p.2))
+
+/-- Mass of the `x`-ball pulled back by the path, `μ_t {z' : |x_s(z') - a| ≤ ρ} ≤ M ρ³`. -/
+theorem path_ball_mass {c' C : ℝ} (hc' : 0 < c') :
+    ∃ Mb : ℝ, 0 ≤ Mb ∧ ∀ (c : AvgCtx) (T Ψ ω : ℝ), ω ∈ ({1, -1} : Set ℝ) → c.ω = ω →
+      c.Admissible T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      ∀ (a : Pos) (ρ : ℝ), 0 ≤ ρ →
+        vlasovMeasure c.f t {w | ‖(c.pathAt t s w).1 - a‖ ≤ ρ} ≤ ENNReal.ofReal (Mb * ρ ^ 3) := by
+  obtain ⟨Mb, hMb0, hMb⟩ := ball_mass_le (C := C) hc'
+  refine ⟨Mb, hMb0, ?_⟩
+  intro c T Ψ ω hω hcω adm t ht s hs a ρ hρ
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hts : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  have hprob := vlasovMeasure_isProbability (adm.bounds _ htm)
+  have hpc : Continuous (c.pathAt t s) :=
+    (AvgCtx.continuous_pathAt_joint hω hcω adm t).comp
+      (Continuous.prodMk continuous_const continuous_id)
+  have hmap := AvgCtx.map_pathAt (by rw [hcω]; simpa using hω) adm htm hts
+  set B : Set Pos := Metric.closedBall a ρ with hB
+  have hset : {w : Phase | ‖(c.pathAt t s w).1 - a‖ ≤ ρ} = c.pathAt t s ⁻¹' {w : Phase | w.1 ∈ B} := by
+    ext w; simp [hB, dist_eq_norm]
+  have hBm : MeasurableSet {w : Phase | w.1 ∈ B} :=
+    (Metric.isClosed_closedBall.measurableSet).preimage measurable_fst
+  rw [hset, ← Measure.map_apply hpc.measurable hBm, hmap]
+  have h1 := hMb c.ω c.f (t + s) (adm.bounds _ hts) a ρ hρ
+  have hind : (fun w : Phase => B.indicator (fun _ => (1 : ℝ)) w.1) =
+      {w : Phase | w.1 ∈ B}.indicator (fun _ => (1 : ℝ)) := by
+    ext w; simp [Set.indicator]
+  rw [hind, integral_indicator_const _ hBm] at h1
+  simp only [smul_eq_mul, mul_one, Measure.real] at h1
+  have := vlasovMeasure_isProbability (adm.bounds _ hts)
+  rw [← ENNReal.ofReal_toReal (measure_ne_top _ _)]
+  exact ENNReal.ofReal_le_ofReal h1
+
+/-- Generic visit time against a moving centre `a(s)`: measurable in the varying phase point `w`,
+bounded by `l`, with `∫ V dμ_t ≤ l M ρ³`. -/
+theorem visit_generic {c' C : ℝ} (hc' : 0 < c') :
+    ∃ Mb : ℝ, 0 ≤ Mb ∧ ∀ (c : AvgCtx) (T Ψ ω : ℝ), ω ∈ ({1, -1} : Set ℝ) → c.ω = ω →
+      c.Admissible T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, 0 < l → l ≤ 1 →
+      ∀ (a : ℝ → Pos), Continuous a → ∀ ρ : ℝ, 0 ≤ ρ →
+        Measurable (fun w : Phase => (volume ({s : ℝ | ‖(c.pathAt t s w).1 - a s‖ ≤ ρ} ∩
+            Set.Ioc 0 l)).toReal) ∧
+        Integrable (fun w : Phase => (volume ({s : ℝ | ‖(c.pathAt t s w).1 - a s‖ ≤ ρ} ∩
+            Set.Ioc 0 l)).toReal) (vlasovMeasure c.f t) ∧
+        ∫ w, (volume ({s : ℝ | ‖(c.pathAt t s w).1 - a s‖ ≤ ρ} ∩ Set.Ioc 0 l)).toReal
+            ∂(vlasovMeasure c.f t) ≤ l * (Mb * ρ ^ 3) := by
+  obtain ⟨Mb, hMb0, hMb⟩ := path_ball_mass (C := C) hc'
+  refine ⟨Mb, hMb0, ?_⟩
+  intro c T Ψ ω hω hcω adm t ht l hl0 hl1 a ha ρ hρ
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hprob := vlasovMeasure_isProbability (adm.bounds _ htm)
+  set μ := vlasovMeasure c.f t with hμ
+  have hcont : Continuous fun p : Phase × ℝ => ‖(c.pathAt t p.2 p.1).1 - a p.2‖ :=
+    (continuous_fst.comp ((AvgCtx.continuous_pathAt_joint hω hcω adm t).comp
+      (continuous_snd.prodMk continuous_fst))).sub (ha.comp continuous_snd) |>.norm
+  set E : Set (Phase × ℝ) := {p | ‖(c.pathAt t p.2 p.1).1 - a p.2‖ ≤ ρ ∧ p.2 ∈ Set.Ioc 0 l} with hE
+  have hEm : MeasurableSet E :=
+    (isClosed_le hcont continuous_const).measurableSet.inter
+      (measurableSet_Ioc.preimage measurable_snd)
+  have hslice : ∀ w : Phase, Prod.mk w ⁻¹' E =
+      {s : ℝ | ‖(c.pathAt t s w).1 - a s‖ ≤ ρ} ∩ Set.Ioc 0 l := fun w => by
+    ext s; simp [hE]
+  have hmeas : Measurable fun w : Phase => volume (Prod.mk w ⁻¹' E) :=
+    measurable_measure_prodMk_left hEm
+  have hV : ∀ w : Phase, volume (Prod.mk w ⁻¹' E) ≤ ENNReal.ofReal l := fun w => by
+    rw [hslice]
+    exact (measure_mono Set.inter_subset_right).trans (by rw [Real.volume_Ioc, sub_zero])
+  have hVm : Measurable (fun w : Phase => (volume ({s : ℝ | ‖(c.pathAt t s w).1 - a s‖ ≤ ρ} ∩
+            Set.Ioc 0 l)).toReal) := by
+    have := hmeas.ennreal_toReal
+    simpa only [hslice] using this
+  refine ⟨hVm, ?_, ?_⟩
+  · refine Integrable.of_bound hVm.aestronglyMeasurable l (Filter.Eventually.of_forall fun w => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg]
+    simp only [← hslice]
+    exact ENNReal.toReal_le_of_le_ofReal hl0.le (hV w)
+  · simp only [← hslice]
+    have hnn : 0 ≤ᵐ[μ] fun w : Phase => (volume (Prod.mk w ⁻¹' E)).toReal :=
+      Filter.Eventually.of_forall fun _ => ENNReal.toReal_nonneg
+    rw [integral_eq_lintegral_of_nonneg_ae hnn hmeas.ennreal_toReal.aestronglyMeasurable]
+    have e1 : ∫⁻ w, ENNReal.ofReal (volume (Prod.mk w ⁻¹' E)).toReal ∂μ =
+        ∫⁻ w, volume (Prod.mk w ⁻¹' E) ∂μ :=
+      lintegral_congr fun w => ENNReal.ofReal_toReal ((hV w).trans_lt ENNReal.ofReal_lt_top).ne
+    rw [e1, ← Measure.prod_apply hEm, Measure.prod_apply_symm hEm]
+    have e2 : ∀ s : ℝ, μ ((fun w => (w, s)) ⁻¹' E) ≤
+        (Set.Ioc (0 : ℝ) l).indicator (fun _ => ENNReal.ofReal (Mb * ρ ^ 3)) s := by
+      intro s
+      by_cases hs : s ∈ Set.Ioc (0 : ℝ) l
+      · rw [Set.indicator_of_mem hs]
+        have := hMb c T Ψ ω hω hcω adm t ht s ⟨hs.1.le, hs.2.trans hl1⟩ (a s) ρ hρ
+        refine le_trans (measure_mono ?_) this
+        intro w hw
+        exact hw.1
+      · rw [Set.indicator_of_notMem hs]
+        have : (fun w => (w, s)) ⁻¹' E = ∅ := by
+          ext w
+          simp only [hE, Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
+          intro _ h; exact hs h
+        rw [this]; simp
+    refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
+    calc ∫⁻ s, μ ((fun w => (w, s)) ⁻¹' E) ≤
+        ∫⁻ s, (Set.Ioc (0 : ℝ) l).indicator (fun _ => ENNReal.ofReal (Mb * ρ ^ 3)) s :=
+          lintegral_mono e2
+      _ = ENNReal.ofReal (Mb * ρ ^ 3) * volume (Set.Ioc (0 : ℝ) l) := by
+          rw [lintegral_indicator_const measurableSet_Ioc]
+      _ = ENNReal.ofReal (l * (Mb * ρ ^ 3)) := by
+          rw [Real.volume_Ioc, sub_zero, mul_comm,
+            ENNReal.ofReal_mul hl0.le]
+
+/-- Visit time of a shell: measurability, integrability and `L¹` bound, rows and columns
+(`visit_generic`, with `ρ = 3 r_k`). -/
+theorem visitTime_L1 {c' C : ℝ} (hc' : 0 < c') :
+    ∃ Mb : ℝ, 0 ≤ Mb ∧ ∀ (c : AvgCtx) (T Ψ ω : ℝ), ω ∈ ({1, -1} : Set ℝ) → c.ω = ω →
+      c.Admissible T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, 0 < l → l ≤ 1 →
+      ∀ (N k : ℕ), 
+      (∀ z : Phase, Measurable (fun z' => visitTime c N k l t z z') ∧
+        Integrable (fun z' => visitTime c N k l t z z') (vlasovMeasure c.f t) ∧
+        ∫ z', visitTime c N k l t z z' ∂(vlasovMeasure c.f t) ≤
+          l * (Mb * (3 * shellScale N k) ^ 3)) ∧
+      (∀ z' : Phase, Measurable (fun z => visitTime c N k l t z z') ∧
+        Integrable (fun z => visitTime c N k l t z z') (vlasovMeasure c.f t) ∧
+        ∫ z, visitTime c N k l t z z' ∂(vlasovMeasure c.f t) ≤
+          l * (Mb * (3 * shellScale N k) ^ 3)) := by
+  obtain ⟨Mb, hMb0, hMb⟩ := visit_generic (C := C) hc'
+  refine ⟨Mb, hMb0, ?_⟩
+  intro c T Ψ ω hω hcω adm t ht l hl0 hl1 N k
+  have hρ : 0 ≤ 3 * shellScale N k := by
+    have : 0 ≤ shortCutoff N := (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+    unfold shellScale; positivity
+  constructor
+  · intro z
+    have := hMb c T Ψ ω hω hcω adm t ht l hl0 hl1 (fun s => (c.pathAt t s z).1)
+      ((continuous_fst.comp (AvgCtx.continuous_pathAt adm t z))) (3 * shellScale N k) hρ
+    have e : ∀ z' : Phase, visitTime c N k l t z z' =
+        (volume ({s : ℝ | ‖(c.pathAt t s z').1 - (c.pathAt t s z).1‖ ≤ 3 * shellScale N k} ∩
+          Set.Ioc 0 l)).toReal := by
+      intro z'
+      unfold visitTime AvgCtx.relPos
+      congr 3
+      ext s; simp only [Set.mem_ofPred_eq, norm_sub_rev]
+    simp only [e]
+    exact this
+  · intro z'
+    have := hMb c T Ψ ω hω hcω adm t ht l hl0 hl1 (fun s => (c.pathAt t s z').1)
+      ((continuous_fst.comp (AvgCtx.continuous_pathAt adm t z'))) (3 * shellScale N k) hρ
+    exact this
+
+/-- Domination: `0 ≤ F ≤ κ V`, `V` integrable, `F` a.e.-measurable. -/
+theorem integrable_integral_le_const_mul {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {V F : α → ℝ} {κ : ℝ} (hκ : 0 ≤ κ) (hV : Integrable V μ) (hFm : AEStronglyMeasurable F μ)
+    (hF0 : ∀ x, 0 ≤ F x) (hF : ∀ x, F x ≤ κ * V x) :
+    Integrable F μ ∧ ∫ x, F x ∂μ ≤ κ * ∫ x, V x ∂μ := by
+  have hKV : Integrable (fun x => κ * V x) μ := hV.const_mul κ
+  refine ⟨Integrable.mono' hKV hFm (Filter.Eventually.of_forall fun x => ?_), ?_⟩
+  · rw [Real.norm_eq_abs, abs_of_nonneg (hF0 x)]; exact hF x
+  · rw [← integral_const_mul]
+    exact integral_mono_of_nonneg (Filter.Eventually.of_forall hF0) hKV
+      (Filter.Eventually.of_forall hF)
+
+
+/-- Spatial integration of the majorant `rowAMaj` of the uncentred `P`, `B` of one shell:
+`N ∫ rowAMaj dμ_t ≲ l r_k`, rows and columns, with integrability.  Route: `rowAMaj ≤ N⁻¹ (16|Ψ|/r²) V`
+with `V` the visit time (`unc_le_rowA`); `∫ V dμ_t ≤ l M (3r)³` (`visitTime_L1`: Tonelli in `s`, and for
+each `s` the pushforward of `μ_t` under the path is `μ_{t+s}` (`AvgCtx.map_pathAt`), whose
+`x`-marginal has density `≤ C₀`, so the mass of a `3r`-ball is `≲ r³`); total `l r⁻² r³ = l r`. -/
 theorem shell_L1_PB :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ CA : ℝ,
     ∃ C₇ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) →
     ∀ k : ℕ, k ≤ shellCount N →
-      (∀ z, Integrable (fun z' => rowA c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z', rowA c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) ∧
-      (∀ z', Integrable (fun z => rowA c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ z, rowA c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) := by
-  sorry
+      (∀ z, Integrable (fun z' => rowAMaj c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z', rowAMaj c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) ∧
+      (∀ z', Integrable (fun z => rowAMaj c Ψ CA N k l t z z') (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ z, rowAMaj c Ψ CA N k l t z z' ∂(vlasovMeasure c.f t) ≤ C₇ * (l * shellScale N k)) := by
+  intro χ hχ ω hω T hT c' hc' C Ψ CA
+  obtain ⟨Mb, hMb0, hMb⟩ := visitTime_L1 (C := C) hc'
+  refine ⟨432 * |Ψ| * Mb, 1, ?_⟩
+  intro N hN c hc t ht l hl k hk
+  have hN1 : 1 ≤ N := hN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  have hl1 : l ≤ 1 := by
+    rcases hl with rfl | rfl
+    · exact (mScale_le_tauScale hN1).trans (tauScale_le_one hN1)
+    · exact tauScale_le_one hN1
+  obtain ⟨hc1, hc2, adm⟩ := hc
+  have hV := hMb c T Ψ ω hω hc2 adm t ht l hl0 hl1 N k
+  have hr0 : 0 < shellScale N k := shellScale_pos hN1 k
+  set r := shellScale N k with hr
+  set κ : ℝ := (N : ℝ)⁻¹ * (16 * |Ψ| / r ^ 2) with hκ
+  have hκ0 : 0 ≤ κ := by positivity
+  have hfin : ∀ x : ℝ, N * (κ * (l * (Mb * (3 * r) ^ 3))) = 432 * |Ψ| * Mb * (l * r) := by
+    intro _; rw [hκ]; field_simp; ring
+  have hmeas : ∀ (V : Phase → ℝ) (F : Phase → ℝ), Measurable V → Measurable F →
+      (∀ x, 0 ≤ F x) → (∀ x, F x ≤ κ * V x) → Integrable V (vlasovMeasure c.f t) →
+      ∫ x, V x ∂(vlasovMeasure c.f t) ≤ l * (Mb * (3 * r) ^ 3) →
+      Integrable F (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ x, F x ∂(vlasovMeasure c.f t) ≤ 432 * |Ψ| * Mb * (l * r) := by
+    intro V F hVm hFm hF0 hF hVi hVint
+    obtain ⟨h1, h2⟩ := integrable_integral_le_const_mul hκ0 hVi hFm.aestronglyMeasurable hF0 hF
+    refine ⟨h1, ?_⟩
+    calc (N : ℝ) * ∫ x, F x ∂(vlasovMeasure c.f t) ≤ N * (κ * ∫ x, V x ∂(vlasovMeasure c.f t)) :=
+          mul_le_mul_of_nonneg_left h2 hNpos.le
+      _ ≤ N * (κ * (l * (Mb * (3 * r) ^ 3))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hVint hκ0) hNpos.le
+      _ = _ := hfin 0
+  have hang := one_le_angleBr
+  have hdom : ∀ z z' : Phase, rowAMaj c Ψ CA N k l t z z' ≤ κ * visitTime c N k l t z z' := fun z z' =>
+    min_le_left _ _
+  have hnn : ∀ z z' : Phase, 0 ≤ rowAMaj c Ψ CA N k l t z z' := fun z z' =>
+    rowAMaj_nonneg c Ψ CA hN1 k l t z z'
+  constructor
+  · intro z
+    obtain ⟨hVm, hVi, hVint⟩ := hV.1 z
+    refine hmeas _ _ hVm ?_ (hnn z) (hdom z) hVi hVint
+    unfold rowAMaj
+    refine (hVm.const_mul κ).min ?_
+    refine Measurable.div measurable_const (measurable_const.mul ?_)
+    exact (angleBr_continuous.comp (by fun_prop)).measurable
+  · intro z'
+    obtain ⟨hVm, hVi, hVint⟩ := hV.2 z'
+    refine hmeas _ _ hVm ?_ (fun z => hnn z z') (fun z => hdom z z') hVi hVint
+    unfold rowAMaj
+    refine (hVm.const_mul κ).min ?_
+    refine Measurable.div measurable_const (measurable_const.mul ?_)
+    exact (angleBr_continuous.comp (by fun_prop)).measurable
 
-/-- Spatial integration of the uncentred gradient of one shell: `N ∫ ‖∇_v P_unc‖ dμ_t ≲ l r_k + l²`,
-rows and columns, with integrability.  Hint: `caps_g_lip` gives `‖∇_v P_unc‖ ≤ N⁻¹ (8|Ψ| r⁻² +
-2 L_Q l W r⁻³) V` with `V = |{s ∈ (0,l] : |R_s| ≤ 3r}|` (in the proof of `caps_g_lip`, not in its
-statement: re-derive with this explicit `V`); `∫ V dμ(z') = ∫_0^l μ_t{z' : |x_s - x'_s| ≤ 3r} ds
-≲ l r³` as in `shell_L1_PB`; total `N⁻¹ (l r + l²)`. -/
+
+/-- Spatial integration of the Lipschitz constant `rowG` of the uncentred gradient of one shell:
+`N ∫ rowG dμ_t ≲ l r_k + l²`, rows and columns, with integrability (`rowG = N⁻¹ (8|Ψ|/r² +
+4 L_Q l |Ψ|/r³) V`, and `∫ V dμ_t ≲ l r³` as in `shell_L1_PB`). -/
 theorem shell_L1_g :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∃ C₈ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
@@ -436,7 +709,66 @@ theorem shell_L1_g :
       (∀ z', Integrable (fun z => rowG c Ψ N k l t z z') (vlasovMeasure c.f t) ∧
         (N : ℝ) * ∫ z, rowG c Ψ N k l t z z' ∂(vlasovMeasure c.f t) ≤
           C₈ * (l * shellScale N k + l ^ 2)) := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨Mb, hMb0, hMb⟩ := visitTime_L1 (C := C) hc'
+  have hLQ0 := lipConst_nonneg χ
+  refine ⟨216 * |Ψ| * Mb + 108 * lipConst χ * |Ψ| * Mb, 1, ?_⟩
+  intro N hN c hc t ht l hl k hk
+  have hN1 : 1 ≤ N := hN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  have hl1 : l ≤ 1 := by
+    rcases hl with rfl | rfl
+    · exact (mScale_le_tauScale hN1).trans (tauScale_le_one hN1)
+    · exact tauScale_le_one hN1
+  obtain ⟨hc1, hc2, adm⟩ := hc
+  have hV := hMb c T Ψ ω hω hc2 adm t ht l hl0 hl1 N k
+  have hr0 : 0 < shellScale N k := shellScale_pos hN1 k
+  set r := shellScale N k with hr
+  set LQ := lipConst χ with hLQ
+  set κ : ℝ := (N : ℝ)⁻¹ * (8 * |Ψ| / r ^ 2 + 2 * LQ * l * (2 * |Ψ|) / r ^ 3) with hκ
+  have hκ0 : 0 ≤ κ := by positivity
+  have hfin : N * (κ * (l * (Mb * (3 * r) ^ 3))) =
+      216 * |Ψ| * Mb * (l * r) + 108 * LQ * |Ψ| * Mb * l ^ 2 := by
+    rw [hκ]; field_simp; ring
+  have hfin' : 216 * |Ψ| * Mb * (l * r) + 108 * LQ * |Ψ| * Mb * l ^ 2 ≤
+      (216 * |Ψ| * Mb + 108 * LQ * |Ψ| * Mb) * (l * r + l ^ 2) := by
+    have h1 : 0 ≤ 216 * |Ψ| * Mb * l ^ 2 := by positivity
+    have h2 : 0 ≤ 108 * LQ * |Ψ| * Mb * (l * r) := by positivity
+    nlinarith
+  have hmeas : ∀ (V F : Phase → ℝ), Measurable V → Measurable F →
+      (∀ x, 0 ≤ F x) → (∀ x, F x ≤ κ * V x) → Integrable V (vlasovMeasure c.f t) →
+      ∫ x, V x ∂(vlasovMeasure c.f t) ≤ l * (Mb * (3 * r) ^ 3) →
+      Integrable F (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ x, F x ∂(vlasovMeasure c.f t) ≤
+          (216 * |Ψ| * Mb + 108 * LQ * |Ψ| * Mb) * (l * r + l ^ 2) := by
+    intro V F hVm hFm hF0 hF hVi hVint
+    obtain ⟨h1, h2⟩ := integrable_integral_le_const_mul hκ0 hVi hFm.aestronglyMeasurable hF0 hF
+    refine ⟨h1, ?_⟩
+    calc (N : ℝ) * ∫ x, F x ∂(vlasovMeasure c.f t) ≤ N * (κ * ∫ x, V x ∂(vlasovMeasure c.f t)) :=
+          mul_le_mul_of_nonneg_left h2 hNpos.le
+      _ ≤ N * (κ * (l * (Mb * (3 * r) ^ 3))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hVint hκ0) hNpos.le
+      _ ≤ _ := hfin.le.trans hfin'
+  have hdom : ∀ z z' : Phase, rowG c Ψ N k l t z z' ≤ κ * visitTime c N k l t z z' := fun z z' => by
+    unfold rowG
+    rw [hc1, ← mul_assoc]
+  have hnn : ∀ z z' : Phase, 0 ≤ rowG c Ψ N k l t z z' := fun z z' =>
+    rowG_nonneg c Ψ hN1 k l hl0.le t z z'
+  constructor
+  · intro z
+    obtain ⟨hVm, hVi, hVint⟩ := hV.1 z
+    refine hmeas _ _ hVm ?_ (hnn z) (hdom z) hVi hVint
+    unfold rowG
+    exact (hVm.const_mul _).const_mul _
+  · intro z'
+    obtain ⟨hVm, hVi, hVint⟩ := hV.2 z'
+    refine hmeas _ _ hVm ?_ (fun z => hnn z z') (fun z => hdom z z') hVi hVint
+    unfold rowG
+    exact (hVm.const_mul _).const_mul _
 
 /-- **`eq:rows`** (A.S4.5; R4.4.5). -/
 theorem rows_bound :
@@ -453,7 +785,11 @@ theorem rows_bound :
           ∂(vlasovMeasure c.f t) ≤ C₅ * Real.log N ^ κ * l) := by
   intro χ hχ ω hω T hT c' hc' C Ψ
   obtain ⟨C₄, N₄, h4⟩ := caps_bound χ hχ ω hω T hT c' hc' C Ψ
-  obtain ⟨CA, CG, hCG0, N₅, h5⟩ := shell_decomp χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨N₅, h5⟩ := shell_decomp χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨CA, N₆, hCA⟩ := caps_P χ hχ ω hω T hT c' hc' C Ψ
+  set CG := centreConst c' C Ψ with hCGdef
+  have hCG0 : 0 ≤ CG := by
+    rw [hCGdef]; unfold centreConst; have := (centreLip_spec (C := C) hc').1; positivity
   obtain ⟨C₇, N₇, h7⟩ := shell_L1_PB χ hχ ω hω T hT c' hc' C Ψ CA
   obtain ⟨C₈, N₈, h8⟩ := shell_L1_g χ hχ ω hω T hT c' hc' C Ψ
   set M₄ := |C₄| + CG + |CA| with hM₄
@@ -463,10 +799,10 @@ theorem rows_bound :
   set M₇ := |C₇| with hM₇
   set M₈ := |C₈| with hM₈
   refine ⟨max (16 * (M₄ + M₇ + M₈)) (50 * (M₄ * M₇ + 16 * M₄ ^ 2)), 2,
-    max 3 (max N₄ (max N₅ (max N₇ N₈))), ?_⟩
+    max 3 (max N₄ (max N₅ (max N₇ (max N₈ N₆)))), ?_⟩
   intro N hN c hc t ht l hl
   simp only [max_le_iff] at hN
-  obtain ⟨hN3, hN4, hN5, hN7, hN8⟩ := hN
+  obtain ⟨hN3, hN4, hN5, hN7, hN8, hN6⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
@@ -511,8 +847,8 @@ theorem rows_bound :
   -- generic row/column step
   have gen : ∀ pr : Phase → Phase × Phase,
       (∀ k ∈ Finset.range (shellCount N + 1),
-        Integrable (fun x => rowA c Ψ CA N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
-        (N : ℝ) * ∫ x, rowA c Ψ CA N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
+        Integrable (fun x => rowAMaj c Ψ CA N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
+        (N : ℝ) * ∫ x, rowAMaj c Ψ CA N k l t (pr x).1 (pr x).2 ∂(vlasovMeasure c.f t) ≤
           M₇ * (l * shellScale N k)) →
       (∀ k ∈ Finset.range (shellCount N + 1),
         Integrable (fun x => rowG c Ψ N k l t (pr x).1 (pr x).2) (vlasovMeasure c.f t) ∧
@@ -528,7 +864,7 @@ theorem rows_bound :
     intro pr hA hG
     have core := rows_core (vlasovMeasure c.f t) (shellCount N + 1) N l (tauScale N) (Real.log N)
       M₄ M₇ M₈ (fun k => shellScale N k)
-      (fun k x => rowA c Ψ CA N k l t (pr x).1 (pr x).2) (fun k x => rowG c Ψ N k l t (pr x).1 (pr x).2)
+      (fun k x => rowAMaj c Ψ CA N k l t (pr x).1 (pr x).2) (fun k x => rowG c Ψ N k l t (pr x).1 (pr x).2)
       (fun k x => rowB c N k l t (pr x).1 (pr x).2) (fun k x => CG * l * shellScale N k / N)
       (fun x => |c.primP N l t (pr x).1 (pr x).2| + l * |c.primB N l t (pr x).1 (pr x).2|)
       (fun x => ‖c.gP N l t (pr x).1 (pr x).2‖)
@@ -536,7 +872,7 @@ theorem rows_bound :
       (fun k _ => shellScale_pos hN1 k)
       (fun k hk => shellScale_le_four_tau hN1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)))
       hrs (by positivity) (abs_nonneg _) (abs_nonneg _)
-      (fun k x => rowA_nonneg c Ψ CA hN1 k l t _ _)
+      (fun k x => rowAMaj_nonneg c Ψ CA hN1 k l t _ _)
       (fun k hk => (hA k hk).1) (fun k hk => (hA k hk).2)
       (fun k hk x => by
         have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
@@ -567,7 +903,10 @@ theorem rows_bound :
         rw [this, h2]
         exact mul_le_mul_of_nonneg_right hCGM (by assumption))
       (fun x => by positivity)
-      (fun x => (hpt (pr x).1 (pr x).2).1)
+      (fun x => ((hpt (pr x).1 (pr x).2).1).trans (Finset.sum_le_sum fun k hk =>
+        add_le_add (unc_le_rowAMaj hχ hω hc hN1 ht hl0 (hlτ.trans hτ1)
+          (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) (pr x).1 (pr x).2
+          (hCA N hN6 c hc t ht l hl k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) _ _)) le_rfl))
       (fun x => norm_nonneg _)
       (fun x => (hpt (pr x).1 (pr x).2).2)
     refine ⟨core.1.trans ?_, core.2.trans ?_⟩
