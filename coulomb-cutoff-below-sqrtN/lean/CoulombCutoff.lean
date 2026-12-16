@@ -129,6 +129,7 @@ public import CoulombCutoff.Short.S4Average.WeightDeriv
 public import CoulombCutoff.Short.S4Average.LongSum
 public import CoulombCutoff.Short.S4Average.Restrict
 public import CoulombCutoff.Short.S4Average.TwoTime
+public import CoulombCutoff.Short.S4Average.CommonLabelAux
 public import CoulombCutoff.Short.S4Average.CommonLabel
 public import CoulombCutoff.Short.S4Average.TwoPartners
 public import CoulombCutoff.Short.S4Average.LaplaceTail
