@@ -1,0 +1,66 @@
+module
+
+public import CoulombCutoff.Setting.VlasovPoisson
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Order.Interval.Set.OrdConnected
+
+/-!
+# Classical solutions on a time interval
+
+Auxiliary to infrastructure I5 (A.I5.2--A.I5.5), not a numbered paper item: the paper solves for
+`t ≥ 0` (Grass, Thm 4.2.1) and extends by time reversal; to build a solution on all of `ℝ`
+(`IsClassicalVPSolution`, deviation D1) one needs solutions on open time intervals, their uniqueness
+and gluing. `IsClassicalVPSolutionOn ω J f` is `IsClassicalVPSolution` with `t` restricted to the
+open interval `J`.
+
+Main declarations: `IsClassicalVPSolutionOn`, `isClassicalVPSolution_iff_on_univ`,
+`vp_solution_unique_on`, `exists_vpSolution_on_union`.
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory
+
+/-- Classical solution of the Vlasov--Poisson equation for times in an open interval `J`
+(auxiliary to A.I5; local version of A.Set.10). -/
+structure IsClassicalVPSolutionOn (ω : ℝ) (J : Set ℝ) (f : ℝ → Phase → ℝ) : Prop where
+  /-- `J` is open. -/
+  isOpen : IsOpen J
+  /-- `J` is an interval. -/
+  ordConnected : J.OrdConnected
+  /-- Joint `C¹` regularity on `J × Phase`. -/
+  contDiffOn : ContDiffOn ℝ 1 (fun p : ℝ × Phase => f p.1 p.2) (J ×ˢ Set.univ)
+  /-- Nonnegativity. -/
+  nonneg : ∀ t ∈ J, ∀ z, 0 ≤ f t z
+  /-- Integrability in phase space. -/
+  integrable : ∀ t ∈ J, Integrable (f t)
+  /-- The density is bounded on compact subintervals of `J`. -/
+  density_bounded : ∀ a ∈ J, ∀ b ∈ J, ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, |spatialDensity f t x| ≤ C
+  /-- The equation, pointwise, for `t ∈ J`. -/
+  equation : ∀ t ∈ J, ∀ x v, fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, (x, v))
+    (1, (v, selfField ω f t x)) = 0
+
+/-- A global classical solution is a solution on `J = ℝ` (A.Set.10 versus the local notion). -/
+theorem isClassicalVPSolution_iff_on_univ (ω : ℝ) (f : ℝ → Phase → ℝ) :
+    IsClassicalVPSolution ω f ↔ IsClassicalVPSolutionOn ω Set.univ f := by
+  sorry
+
+/-- Uniqueness of classical solutions with bounded density (Loeper-type stability; used in the
+gluing of A.I5.5): two solutions on `J` that agree at one time `t₀ ∈ J` agree on `J`. -/
+theorem vp_solution_unique_on {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {J : Set ℝ} {f g : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolutionOn ω J f) (hg : IsClassicalVPSolutionOn ω J g) {t₀ : ℝ}
+    (ht₀ : t₀ ∈ J) (h0 : f t₀ = g t₀) : ∀ t ∈ J, f t = g t := by
+  sorry
+
+/-- Gluing (A.I5.5 assembly): solutions on two open intervals with a common time where they agree
+combine to a solution on the union, restricting to both. -/
+theorem exists_vpSolution_on_union {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {J₁ J₂ : Set ℝ}
+    {f₁ f₂ : ℝ → Phase → ℝ} (h₁ : IsClassicalVPSolutionOn ω J₁ f₁)
+    (h₂ : IsClassicalVPSolutionOn ω J₂ f₂) {t₀ : ℝ} (ht₁ : t₀ ∈ J₁) (ht₂ : t₀ ∈ J₂)
+    (h0 : f₁ t₀ = f₂ t₀) :
+    ∃ f, IsClassicalVPSolutionOn ω (J₁ ∪ J₂) f ∧ (∀ t ∈ J₁, f t = f₁ t) ∧ ∀ t ∈ J₂, f t = f₂ t := by
+  sorry
+
+end CoulombCutoff
