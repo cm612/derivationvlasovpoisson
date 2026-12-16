@@ -16,6 +16,9 @@ Differs from the paper (D4, Q1): the bounds are not a hypothesis of the theorem,
 constants depending only on `ω, T, c, M, B`.  The paper's "positive `f_t`" and "`∫ f_t = 1`"
 (needed for `λ`, `μ_t`) are included in the bundle `VPBounds`.  `C_b^1`, `C_b^2` norms are the
 sup of the norms of the derivatives up to the order, one constant `C` for each.
+The exponential velocity moment `∫ e^{c'|v|} f_t ≤ C` is also in the bundle: the paper proves it
+in the discussion of `eq:bounds` (L284, "propagation of an exponential velocity moment") and uses
+it for `max_i |v_i| ≲_A p` (L637); the pointwise decay alone does not give it (DEVLOG).
 -/
 
 @[expose] public section
@@ -34,6 +37,8 @@ structure VPBounds (ω : ℝ) (f : ℝ → Phase → ℝ) (t c' C : ℝ) : Prop 
   integral_eq_one : ∫ z, f t z = 1
   /-- `f_t(x, v) ≤ C e^{-c'|v|}`. -/
   decay : ∀ z, f t z ≤ C * Real.exp (-(c' * ‖z.2‖))
+  /-- Exponential velocity moment `∫ e^{c'|v|} f_t ≤ C` (rev4 L284, used at L637). -/
+  exp_moment : ∫⁻ z, ENNReal.ofReal (Real.exp (c' * ‖z.2‖) * f t z) ≤ ENNReal.ofReal C
   /-- `log f_t` is `C²`. -/
   logContDiff : ContDiff ℝ 2 (fun z => Real.log (f t z))
   /-- `‖∇ log f_t‖ ≤ C`. -/

@@ -36,3 +36,14 @@ Phase 3 (session 2):
 `∫ ζ in S₁, a + ∫ ζ in S₂, b + …` parsed as one integral containing the rest; each integral is now
 parenthesised. Decomposition lemma (not a paper statement); meaning as intended in the notes;
 only use `pfaffelmoser_increment`. Done by the prover, accepted by the orchestrator.
+
+## 2026-12-16 — `VPBounds.exp_moment` (eq:bounds) and `velocity_exp_moment` (A.I4.4)
+STATEMENT_ISSUE from the §4 prover (A.S4.14, `DN_weight_le`, first clause `max_i |v_i| ≤ C_A p`):
+`VPBounds` (pointwise decay `f_t ≤ C e^{-c'|v|}`, unit mass, log bounds) does not bound
+`μ_t(|v| > R)`, since the decay is not integrable in `x`. The paper gets the clause "by the
+exponential moment" (rev4 L637), which it propagates in the discussion of `eq:bounds` (L284).
+Change: new field `VPBounds.exp_moment : ∫⁻ ofReal (e^{c'|v|} f_t) ≤ ofReal C`; new infrastructure
+theorem `velocity_exp_moment` (Infra/VP/Bounds.lean, sorry) and the same clause added to
+`vp_bounds`. No existing proof constructs `VPBounds`; consumers are unaffected. True for
+the solution with `c' = c` (moment of `f_in`, velocity drift `≤ (T+1) sup ‖E‖`). Oleans of the 35
+downstream modules regenerated (`harness/scripts/regen.py`, new).
