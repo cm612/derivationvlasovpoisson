@@ -3,9 +3,10 @@ module
 public import CoulombCutoff.Infra.Flow.Shears
 public import CoulombCutoff.Infra.Flow.Variation
 public import CoulombCutoff.Infra.Flow.Dependence
+public import CoulombCutoff.Infra.Flow.TimeDependent
 
 /-!
-# Lie--Trotter splitting for the Vlasov field
+# Lie--Trotter splitting for Hamiltonian-type fields
 
 Infrastructure I2, node A.I2.2 (PLAN §3; time-dependent version, needed by A.I4.3). Approximates
 the two-parameter flow of `(x, v) ↦ (v, G(t, x))` by compositions of the volume-preserving
@@ -24,25 +25,60 @@ Main declarations: `trotterStep`, `trotterStepInv`, `trotterIter`, `trotterIterI
 
 namespace CoulombCutoff
 
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The Hamiltonian-type field `(x, v) ↦ (v, G(t, x))` on `E × E` (A.I2.2; `E = Pos` gives
+`vlasovField`, see `vlasovField_eq_hamField`). -/
+def hamField (G : ℝ → E → E) (t : ℝ) (z : E × E) : E × E := (z.2, G t z.1)
+
+omit [NormedSpace ℝ E] in
+/-- If `G t` is `K`-Lipschitz then `hamField G t` is `max 1 K`-Lipschitz for the max norm
+of `E × E`. -/
+theorem lipschitzWith_hamField {K : NNReal} {G : ℝ → E → E}
+    (hG : ∀ t, LipschitzWith K (G t)) (t : ℝ) : LipschitzWith (max 1 K) (hamField G t) := by
+  refine LipschitzWith.of_dist_le_mul fun z z' => ?_
+  have h1 : dist z.2 z'.2 ≤ dist z z' := by rw [Prod.dist_eq]; exact le_max_right _ _
+  have h2 : dist (G t z.1) (G t z'.1) ≤ K * dist z z' :=
+    ((hG t).dist_le_mul _ _).trans (by gcongr; rw [Prod.dist_eq]; exact le_max_left _ _)
+  have hm : (1 : ℝ) ≤ ((max 1 K : NNReal) : ℝ) := by exact_mod_cast le_max_left _ _
+  have hK : (K : ℝ) ≤ ((max 1 K : NNReal) : ℝ) := by exact_mod_cast le_max_right _ _
+  rw [hamField, hamField, Prod.dist_eq]
+  refine max_le ?_ ?_
+  · simp only
+    nlinarith [dist_nonneg (x := z) (y := z')]
+  · simp only
+    nlinarith [dist_nonneg (x := z) (y := z')]
+
+omit [NormedSpace ℝ E] in
+/-- Joint continuity of `hamField G` from joint continuity of `G`. -/
+theorem continuous_hamField {G : ℝ → E → E} (hcont : Continuous (fun p : ℝ × E => G p.1 p.2)) :
+    Continuous (Function.uncurry (hamField G)) := by
+  show Continuous (fun p : ℝ × (E × E) => (p.2.2, G p.1 p.2.1))
+  exact (continuous_snd.comp continuous_snd).prodMk
+    (hcont.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
+
+/-- The Vlasov field of `TimeDependent.lean` is `hamField` for `E = Pos`. -/
+theorem vlasovField_eq_hamField (G : ℝ → Pos → Pos) : vlasovField G = hamField G := rfl
+
 /-- One splitting step from time `t` with step `h`: stream, then kick (field frozen at `t`). -/
-def trotterStep (G : ℝ → Pos → Pos) (t h : ℝ) : Phase → Phase := vShear h (G t) ∘ xShear h
+def trotterStep (G : ℝ → E → E) (t h : ℝ) : (E × E) → (E × E) := vShear h (G t) ∘ xShear h
 
 /-- The inverse of `trotterStep`: undo the kick, then undo the streaming. -/
-def trotterStepInv (G : ℝ → Pos → Pos) (t h : ℝ) : Phase → Phase :=
+def trotterStepInv (G : ℝ → E → E) (t h : ℝ) : (E × E) → (E × E) :=
   xShear (-h) ∘ vShear (-h) (G t)
 
 /-- `n` splitting steps of size `h` starting at time `t₀` (A.I2.2). -/
-def trotterIter (G : ℝ → Pos → Pos) (t₀ h : ℝ) : ℕ → Phase → Phase
+def trotterIter (G : ℝ → E → E) (t₀ h : ℝ) : ℕ → (E × E) → (E × E)
   | 0 => id
   | k + 1 => trotterStep G (t₀ + k * h) h ∘ trotterIter G t₀ h k
 
 /-- The inverse of `trotterIter G t₀ h n` (steps in reverse order). -/
-def trotterIterInv (G : ℝ → Pos → Pos) (t₀ h : ℝ) : ℕ → Phase → Phase
+def trotterIterInv (G : ℝ → E → E) (t₀ h : ℝ) : ℕ → (E × E) → (E × E)
   | 0 => id
   | k + 1 => trotterIterInv G t₀ h k ∘ trotterStepInv G (t₀ + k * h) h
 
 /-- A.I2.2: `trotterIterInv` is a left inverse of `trotterIter`. -/
-theorem trotterIterInv_trotterIter (G : ℝ → Pos → Pos) (t₀ h : ℝ) (n : ℕ) (z : Phase) :
+theorem trotterIterInv_trotterIter (G : ℝ → E → E) (t₀ h : ℝ) (n : ℕ) (z : (E × E)) :
     trotterIterInv G t₀ h n (trotterIter G t₀ h n z) = z := by
   induction n generalizing z with
   | zero => rfl
@@ -55,7 +91,7 @@ theorem trotterIterInv_trotterIter (G : ℝ → Pos → Pos) (t₀ h : ℝ) (n :
     exact ih z
 
 /-- A.I2.2: `trotterIterInv` is a right inverse of `trotterIter`. -/
-theorem trotterIter_trotterIterInv (G : ℝ → Pos → Pos) (t₀ h : ℝ) (n : ℕ) (z : Phase) :
+theorem trotterIter_trotterIterInv (G : ℝ → E → E) (t₀ h : ℝ) (n : ℕ) (z : (E × E)) :
     trotterIter G t₀ h n (trotterIterInv G t₀ h n z) = z := by
   induction n generalizing z with
   | zero => rfl
@@ -116,17 +152,17 @@ theorem discrete_gronwall {e : ℕ → ℝ} {Λ c : ℝ} (hΛ : 1 ≤ Λ) (hc : 
 
 
 /-- Coordinate form of `trotterStep`. -/
-theorem trotterStep_apply (G : ℝ → Pos → Pos) (t h : ℝ) (z : Phase) :
+theorem trotterStep_apply (G : ℝ → E → E) (t h : ℝ) (z : (E × E)) :
     trotterStep G t h z = (z.1 + h • z.2, z.2 + h • G t (z.1 + h • z.2)) := rfl
 
 /-- Coordinate form of `trotterStepInv`. -/
-theorem trotterStepInv_apply (G : ℝ → Pos → Pos) (t h : ℝ) (z : Phase) :
+theorem trotterStepInv_apply (G : ℝ → E → E) (t h : ℝ) (z : (E × E)) :
     trotterStepInv G t h z =
       (z.1 + (-h) • (z.2 + (-h) • G t z.1), z.2 + (-h) • G t z.1) := rfl
 
 /-- Stability of one step. -/
-theorem trotterStep_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
-    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t h : ℝ) (a b : Phase) :
+theorem trotterStep_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → E → E}
+    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t h : ℝ) (a b : (E × E)) :
     ‖trotterStep G t h a - trotterStep G t h b‖ ≤ (1 + |h|) * (1 + K * |h|) * ‖a - b‖ := by
   set M := ‖a - b‖ with hM
   have h1 : ‖a.1 - b.1‖ ≤ M := by simpa [hM] using norm_fst_le (a - b)
@@ -160,8 +196,8 @@ theorem trotterStep_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
       _ ≤ _ := by nlinarith [mul_nonneg hK hh, mul_nonneg (mul_nonneg hK hh) hM0, mul_nonneg hh hM0, mul_nonneg (mul_nonneg hK (mul_nonneg hh hh)) hM0]
 
 /-- Stability of one inverse step. -/
-theorem trotterStepInv_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
-    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t h : ℝ) (a b : Phase) :
+theorem trotterStepInv_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → E → E}
+    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t h : ℝ) (a b : (E × E)) :
     ‖trotterStepInv G t h a - trotterStepInv G t h b‖ ≤ (1 + |h|) * (1 + K * |h|) * ‖a - b‖ := by
   set M := ‖a - b‖ with hM
   have h1 : ‖a.1 - b.1‖ ≤ M := by simpa [hM] using norm_fst_le (a - b)
@@ -195,8 +231,8 @@ theorem trotterStepInv_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos
       _ ≤ _ := by nlinarith [mul_nonneg hK hh, mul_nonneg (mul_nonneg hK hh) hM0, mul_nonneg hh hM0]
 
 /-- Stability of the iterates. -/
-theorem trotterIter_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
-    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t₀ h : ℝ) (n : ℕ) (a b : Phase) :
+theorem trotterIter_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → E → E}
+    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t₀ h : ℝ) (n : ℕ) (a b : (E × E)) :
     ‖trotterIter G t₀ h n a - trotterIter G t₀ h n b‖ ≤
       ((1 + |h|) * (1 + K * |h|)) ^ n * ‖a - b‖ := by
   induction n with
@@ -208,8 +244,8 @@ theorem trotterIter_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
       _ = _ := by ring
 
 /-- Stability of the inverse iterates. -/
-theorem trotterIterInv_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → Pos → Pos}
-    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t₀ h : ℝ) (n : ℕ) (a b : Phase) :
+theorem trotterIterInv_dist_le {K : ℝ} (hK : 0 ≤ K) {G : ℝ → E → E}
+    (hG : ∀ t x y, ‖G t x - G t y‖ ≤ K * ‖x - y‖) (t₀ h : ℝ) (n : ℕ) (a b : (E × E)) :
     ‖trotterIterInv G t₀ h n a - trotterIterInv G t₀ h n b‖ ≤
       ((1 + |h|) * (1 + K * |h|)) ^ n * ‖a - b‖ := by
   induction n generalizing a b with
@@ -228,17 +264,19 @@ section Main
 
 open Set
 
+variable [FiniteDimensional ℝ E]
+
 /-- A.I2.2 (I2, Lie--Trotter): `n+1` steps of size `T/(n+1)` converge, uniformly on bounded sets,
 to the flow from `t₀` to `t₀ + T`. -/
-theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
-    (hcont : Continuous (fun p : ℝ × Pos => G p.1 p.2)) (hG : ∀ t, LipschitzWith K (G t))
-    {φ : ℝ → ℝ → Phase → Phase} (hφ : IsTimeDepFlow (vlasovField G) φ) (t₀ T R : ℝ) :
-    TendstoUniformlyOn (fun (n : ℕ) (z : Phase) => trotterIter G t₀ (T / (n + 1)) (n + 1) z)
+theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → E → E}
+    (hcont : Continuous (fun p : ℝ × E => G p.1 p.2)) (hG : ∀ t, LipschitzWith K (G t))
+    {φ : ℝ → ℝ → (E × E) → (E × E)} (hφ : IsTimeDepFlow (hamField G) φ) (t₀ T R : ℝ) :
+    TendstoUniformlyOn (fun (n : ℕ) (z : (E × E)) => trotterIter G t₀ (T / (n + 1)) (n + 1) z)
       (φ (t₀ + T) t₀) Filter.atTop (Metric.closedBall 0 R) := by
   classical
-  have hFL : ∀ t, LipschitzWith (max 1 K) (vlasovField G t) := lipschitzWith_vlasovField hG
-  have hFc : Continuous (Function.uncurry (vlasovField G)) := by
-    show Continuous (fun p : ℝ × Phase => (p.2.2, G p.1 p.2.1))
+  have hFL : ∀ t, LipschitzWith (max 1 K) (hamField G t) := lipschitzWith_hamField hG
+  have hFc : Continuous (Function.uncurry (hamField G)) := by
+    show Continuous (fun p : ℝ × (E × E) => (p.2.2, G p.1 p.2.1))
     exact (continuous_snd.comp continuous_snd).prodMk
       (hcont.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
   have hcomp := timedepFlow_comp hFc hFL hφ
@@ -255,7 +293,7 @@ theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
     (f := fun r => φ r t₀ 0) (s := J) hcw0.continuousOn
   set B : ℝ := |B₀| + Real.exp (Lr * |T|) * |R| with hB
   have hB0 : 0 ≤ B := by positivity
-  have hbound : ∀ z : Phase, ‖z‖ ≤ R → ∀ r ∈ J, ‖φ r t₀ z‖ ≤ B := by
+  have hbound : ∀ z : (E × E), ‖z‖ ≤ R → ∀ r ∈ J, ‖φ r t₀ z‖ ≤ B := by
     intro z hz r hr
     have h1 := hlip r t₀ z 0
     have h2 : |r - t₀| ≤ |T| := by
@@ -272,31 +310,31 @@ theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
         refine add_le_add ((hB₀ r hr).trans (le_abs_self _)) (h1.trans ?_)
         calc _ ≤ Real.exp (Lr * |T|) * ‖z - 0‖ := by gcongr
           _ ≤ _ := by gcongr
-  set S : Set (ℝ × Phase) := J ×ˢ Metric.closedBall 0 B with hS
+  set S : Set (ℝ × (E × E)) := J ×ˢ Metric.closedBall 0 B with hS
   have hSc : IsCompact S := isCompact_uIcc.prod (isCompact_closedBall 0 B)
   obtain ⟨M, hM⟩ := hSc.exists_bound_of_continuousOn
-    (f := Function.uncurry (vlasovField G)) hFc.continuousOn
+    (f := Function.uncurry (hamField G)) hFc.continuousOn
   set M₁ : ℝ := max M 0 with hM₁
   have hUC := Metric.uniformContinuousOn_iff.1
     (hSc.uniformContinuousOn_of_continuous hFc.continuousOn)
   -- local error
-  have hloc : ∀ ε > 0, ∃ δ > 0, ∀ z : Phase, ‖z‖ ≤ R → ∀ s ∈ J, ∀ h : ℝ, s + h ∈ J →
+  have hloc : ∀ ε > 0, ∃ δ > 0, ∀ z : (E × E), ‖z‖ ≤ R → ∀ s ∈ J, ∀ h : ℝ, s + h ∈ J →
       |h| * (1 + M₁) < δ →
       ‖φ (s + h) t₀ z - trotterStep G s h (φ s t₀ z)‖ ≤ |h| * (ε + K * B * |h|) := by
     intro ε hε
     obtain ⟨δ, hδ, hUCδ⟩ := hUC ε hε
     refine ⟨δ, hδ, ?_⟩
     intro z hz s hs h hsh hδh
-    set w : ℝ → Phase := fun r => φ r t₀ z with hw
-    have hwd : ∀ r, HasDerivAt w (vlasovField G r (w r)) r := fun r => hφ.deriv t₀ z r
+    set w : ℝ → (E × E) := fun r => φ r t₀ z with hw
+    have hwd : ∀ r, HasDerivAt w (hamField G r (w r)) r := fun r => hφ.deriv t₀ z r
     have hsub : uIcc s (s + h) ⊆ J := uIcc_subset_uIcc hs hsh
     have hwB : ∀ r ∈ J, ‖w r‖ ≤ B := fun r hr => hbound z hz r hr
-    have hFM : ∀ r ∈ J, ‖vlasovField G r (w r)‖ ≤ M₁ := fun r hr =>
+    have hFM : ∀ r ∈ J, ‖hamField G r (w r)‖ ≤ M₁ := fun r hr =>
       (hM (r, w r) ⟨hr, by simpa using hwB r hr⟩).trans (le_max_left _ _)
     have hwr : ∀ r ∈ uIcc s (s + h), ‖w r - w s‖ ≤ M₁ * |h| := by
       intro r hr
       have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-        (f := w) (f' := fun r => vlasovField G r (w r)) (C := M₁) (s := uIcc s (s + h))
+        (f := w) (f' := fun r => hamField G r (w r)) (C := M₁) (s := uIcc s (s + h))
         (x := s) (y := r) (fun r _ => (hwd r).hasDerivWithinAt)
         (fun r hr => hFM r (hsub hr)) (convex_uIcc _ _) left_mem_uIcc hr
       have hr' : ‖r - s‖ ≤ |h| := by
@@ -305,7 +343,7 @@ theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
       calc _ ≤ M₁ * ‖r - s‖ := key
         _ ≤ M₁ * |h| := by gcongr
     have hf : ∀ r ∈ uIcc s (s + h),
-        ‖vlasovField G r (w r) - vlasovField G s (w s)‖ ≤ ε := by
+        ‖hamField G r (w r) - hamField G s (w s)‖ ≤ ε := by
       intro r hr
       have hr' : |r - s| ≤ |h| := by
         have := abs_sub_left_of_mem_uIcc hr
@@ -323,10 +361,10 @@ theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
       rw [dist_eq_norm] at this
       exact this.le
     have h1 := euler_local_error (fun r hr => hwd r) hf
-    have h2 : w s + h • vlasovField G s (w s) - trotterStep G s h (w s)
+    have h2 : w s + h • hamField G s (w s) - trotterStep G s h (w s)
         = (0, h • (G s (w s).1 - G s ((w s).1 + h • (w s).2))) := by
-      ext <;> simp [vlasovField, trotterStep_apply, smul_sub]
-    have h3 : ‖w s + h • vlasovField G s (w s) - trotterStep G s h (w s)‖
+      ext <;> simp [hamField, trotterStep_apply, smul_sub]
+    have h3 : ‖w s + h • hamField G s (w s) - trotterStep G s h (w s)‖
         ≤ |h| * (K * B * |h|) := by
       rw [h2, Prod.norm_def]
       simp only [norm_zero]
@@ -343,8 +381,8 @@ theorem trotter_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
             gcongr
         _ = _ := by ring
     have h4 : w (s + h) - trotterStep G s h (w s)
-        = (w (s + h) - w s - h • vlasovField G s (w s))
-          + (w s + h • vlasovField G s (w s) - trotterStep G s h (w s)) := by abel
+        = (w (s + h) - w s - h • hamField G s (w s))
+          + (w s + h • hamField G s (w s) - trotterStep G s h (w s)) := by abel
     show ‖w (s + h) - trotterStep G s h (w s)‖ ≤ _
     rw [h4]
     calc _ ≤ _ := norm_add_le _ _
@@ -473,15 +511,15 @@ theorem trotter_stab_pow_le {K : ℝ} (hK : 0 ≤ K) (T : ℝ) (n : ℕ) :
 
 /-- A.I2.2: the inverse iterates converge, uniformly on bounded sets, to the backward flow
 `φ_{t₀, t₀+T}` (so that A.I2.3 applies to the maps and their inverses). -/
-theorem trotterInv_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
-    (hcont : Continuous (fun p : ℝ × Pos => G p.1 p.2)) (hG : ∀ t, LipschitzWith K (G t))
-    {φ : ℝ → ℝ → Phase → Phase} (hφ : IsTimeDepFlow (vlasovField G) φ) (t₀ T R : ℝ) :
-    TendstoUniformlyOn (fun (n : ℕ) (z : Phase) => trotterIterInv G t₀ (T / (n + 1)) (n + 1) z)
+theorem trotterInv_tendstoUniformlyOn {K : NNReal} {G : ℝ → E → E}
+    (hcont : Continuous (fun p : ℝ × E => G p.1 p.2)) (hG : ∀ t, LipschitzWith K (G t))
+    {φ : ℝ → ℝ → (E × E) → (E × E)} (hφ : IsTimeDepFlow (hamField G) φ) (t₀ T R : ℝ) :
+    TendstoUniformlyOn (fun (n : ℕ) (z : (E × E)) => trotterIterInv G t₀ (T / (n + 1)) (n + 1) z)
       (φ t₀ (t₀ + T)) Filter.atTop (Metric.closedBall 0 R) := by
   classical
-  have hFL : ∀ t, LipschitzWith (max 1 K) (vlasovField G t) := lipschitzWith_vlasovField hG
-  have hFc : Continuous (Function.uncurry (vlasovField G)) := by
-    show Continuous (fun p : ℝ × Phase => (p.2.2, G p.1 p.2.1))
+  have hFL : ∀ t, LipschitzWith (max 1 K) (hamField G t) := lipschitzWith_hamField hG
+  have hFc : Continuous (Function.uncurry (hamField G)) := by
+    show Continuous (fun p : ℝ × (E × E) => (p.2.2, G p.1 p.2.1))
     exact (continuous_snd.comp continuous_snd).prodMk
       (hcont.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
   have hcomp := timedepFlow_comp hFc hFL hφ
@@ -492,7 +530,7 @@ theorem trotterInv_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
     simpa [dist_eq_norm] using this
   set Lr : ℝ := ((max 1 K : NNReal) : ℝ) with hLr
   set R₂ : ℝ := ‖φ t₀ (t₀ + T) 0‖ + Real.exp (Lr * |T|) * |R| with hR₂
-  have hw : ∀ z : Phase, ‖z‖ ≤ R → ‖φ t₀ (t₀ + T) z‖ ≤ R₂ := by
+  have hw : ∀ z : (E × E), ‖z‖ ≤ R → ‖φ t₀ (t₀ + T) z‖ ≤ R₂ := by
     intro z hz
     have h1 := hlip t₀ (t₀ + T) z 0
     have h3 : Real.exp (Lr * |t₀ - (t₀ + T)|) ≤ Real.exp (Lr * |T|) := by
@@ -518,7 +556,7 @@ theorem trotterInv_tendstoUniformlyOn {K : NNReal} {G : ℝ → Pos → Pos}
     have := hcomp (t₀ + T) t₀ (t₀ + T) z
     rw [hφ.self] at this
     exact this.symm
-  have hwb : w ∈ Metric.closedBall (0 : Phase) R₂ := by
+  have hwb : w ∈ Metric.closedBall (0 : (E × E)) R₂ := by
     simpa using hw z hz'
   have h1 := hn w hwb
   have h2 := trotterIterInv_dist_le hKr hGd t₀ h (n + 1) (trotterIter G t₀ h (n + 1) w) z
