@@ -39,7 +39,9 @@ theorem vp_mass_eq_one {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {c M B : ℝ} {fin 
     (hf0 : f 0 = fin) (t : ℝ) : ∫ z, f t z = 1 := by
   sorry
 
-/-- Velocity decay `f_t(x,v) ≲ e^{-c'|v|}` on `[-1, T+1]` (A.I4.4; first line of `eq:bounds`). -/
+/-- Velocity decay `f_t(x,v) ≲ e^{-c'|v|}` on `[-1, T+1]` (A.I4.4; first line of `eq:bounds`).
+Depends on the uniform field bound `vp_field_apriori_bound` (F32; `Infra/VP/AprioriBound.lean`),
+which gives `sup_{|t| ≤ T+1} ‖E_t‖_∞ ≤ C(ω, T, c, M, B)` for every classical solution. -/
 theorem velocity_decay {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : ℝ} (hT : 0 ≤ T) (c M B : ℝ) :
     ∃ c' : ℝ, 0 < c' ∧ ∃ C : ℝ, ∀ (fin : Phase → ℝ) (f : ℝ → Phase → ℝ),
       IsShortDatum c M B fin → IsClassicalVPSolution ω f → f 0 = fin →
@@ -111,7 +113,8 @@ theorem norm_selfField_C2_le {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : ℝ} (hT
         ∀ k ≤ 2, ∀ x : Pos, ‖iteratedFDeriv ℝ k (selfField ω f t) x‖ ≤ C := by
   sorry
 
-/-- **`eq:bounds` (R4.2.1)**, the precise statement: for every `ω = ±1`, `T ≥ 0` and
+/-- **`eq:bounds` (R4.2.1)**, the precise statement (uniform constants rest on
+`vp_field_apriori_bound`, F32, via `velocity_decay`): for every `ω = ±1`, `T ≥ 0` and
 `c, M, B` there are `c' > 0` and `C` (depending only on these) such that for every short datum
 and every classical solution `f` with `f 0 = f_in`, for `t ∈ [-1, T+1]`: `f_t > 0`, `f_t ∈ C²`,
 `E_t ∈ C²`, `f_t(x,v) ≤ C e^{-c'|v|}`, `‖∇ log f_t‖, ‖∇² log f_t‖ ≤ C` and

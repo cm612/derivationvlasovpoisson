@@ -1,6 +1,6 @@
 # Phase 2 review findings and resolutions
 
-Status: OPEN until the fix round is applied, then RESOLVED (with the commit).
+Status: RESOLVED 2026-12-16 (fix rounds 1 and 2 applied; statements frozen, H5).
 
 | # | Source | Item | Finding | Resolution |
 |---|---|---|---|---|
@@ -32,3 +32,12 @@ Status: OPEN until the fix round is applied, then RESOLVED (with the commit).
 | F26 | auditor S4 | `averaging_exponent_inequalities` | missing p/(N m ε)·polylog → 0 | add it |
 | F27 | auditor S4 | assembly | max_i |ΔF_i| ≲ pM for labels with w_i = 0 | from `force_row_bound`; assembly note |
 | F28 | auditor S4 | `FixedTimeEstimate`, `DN_primitive_eq`, `FixedTimeBad` | 𝔇_N P required at every fixed t for a.e. Z; the paper has it only for a.e. t along trajectories (K_ε only Lipschitz) | → expert review: reformulate with an explicit derivative Q (eq:translation) and the integral identity along trajectories |
+| F29 | expert | Challenge.lean module doc, PLAN S4 | describe the pre-F7 class | fix texts |
+| F30 | expert | PLAN S8, D2 | say tvDist is half | PLAN updated (orchestrator) |
+| F31 | expert | `FixedTimeEstimate` (F22, F28) | 𝔇_N P interface unusable by §2 (measurability, FTC) and false near T+1 | adopt notes/prop_fixed_statement.md: explicit Q, integral identity for a.e. Z₀, measurable G; P may depend on A, δ (D7); S2Log helpers and S4 `averaging_core` restated accordingly; DN_primitive_eq kept as an internal §4 lemma (true at fixed t for a.e. Z) |
+| F32 | expert | A.I4.4 `velocity_decay`, `vp_bounds` | `field_bounded` is qualitative; uniform constants need sup_{|t|≤T+1} ‖E_t‖∞ ≤ C(ω,T,c,M,B) for every classical solution | add `vp_field_apriori_bound` (retarget A.I5.1) as a dependency of A.I4.4; route Lions–Perthame moments or Pfaffelmoser–Schaeffer–Horst, energy bound for ω = −1, time reversal for t < 0 |
+| F18' | expert | EncounterStatement (b) | confirmed | `Tendsto (fun N => ⨆ i : Fin N, initialLaw fin N (encounterEvent (Φ N) T (r N) i)) atTop (𝓝 0)` |
+| F23' | expert | goodSet_exists | confirmed | ∀ C₀ ≥ C₁₂, κ₀ ≥ κ, N₀ after them, N ≥ 3 |
+| F24' | expert | caps_bound | confirmed | per shell ‖∇_v(primPQ − primPUncQ)‖ ≤ C₄ l r_k / N; crude ‖g^l‖ ≤ N^κ |
+| F25' | expert | colourSum_expectation | confirmed | E_ξ colourSum = (1/8) Σ_{i≠j ∈ 𝒢, k ∉ {i,j}} |
+| F26' | expert | exponents | confirmed | add log^κ N · p/(N m ε) → 0 and the log^κ versions of m(pM)² → 0, mτpM → 0, p/(Nτε) → 0 |

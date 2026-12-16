@@ -22,6 +22,19 @@ Dependencies (not imported yet): A.I4.2 transport, A.I3.2 sup bound.
 
 namespace CoulombCutoff
 
+/-- A priori bound on the self field (REVIEW_FINDINGS F32; retargets A.I5.1; dependency of
+`velocity_decay`, A.I4.4): for `ω = ±1`, `T`, and data constants `c, M, B` there is `C` such that
+every classical solution `f` (on `ℝ`) with short datum `f 0 = f_in` satisfies
+`‖E_t(x)‖ ≤ C` for `|t| ≤ T + 1`. Uniform in the solution, unlike the qualitative bound inside
+`IsClassicalVPSolution`. Route: Lions--Perthame moment propagation (or
+Pfaffelmoser--Schaeffer--Horst, adapted to non-compactly supported data with an exponential
+velocity moment); for `ω = -1` the energy bound; time reversal for `t < 0`. -/
+theorem vp_field_apriori_bound :
+    ∀ ω ∈ ({1, -1} : Set ℝ), ∀ (T c M B : ℝ), ∃ C : ℝ, ∀ fin : Phase → ℝ,
+      IsShortDatum c M B fin → ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
+      ∀ t ∈ Set.Icc (-(T + 1)) (T + 1), ∀ x : Pos, ‖selfField ω f t x‖ ≤ C := by
+  sorry
+
 /-- A priori bound `‖ρ_t‖_∞ ≤ C` for `0 ≤ t ≤ T`, `t ∈ J` (A.I5.1), for every classical solution on
 an open interval `J ∋ 0` with `f 0 = f_in` a short datum, `C = C(ω, T, c, M, B)`. -/
 theorem vp_density_apriori_bound {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : ℝ} (hT : 0 ≤ T)

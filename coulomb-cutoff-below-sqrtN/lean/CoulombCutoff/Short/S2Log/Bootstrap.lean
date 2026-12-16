@@ -6,6 +6,7 @@ public import CoulombCutoff.Short.S2Log.Velocities
 public import CoulombCutoff.Short.S2Log.Mesh
 public import CoulombCutoff.Short.S2Log.Centred
 public import CoulombCutoff.Short.S1Intro.LogBound
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Integration of `eq:centred` and one bootstrap step (Theorem 1, step 6)
@@ -15,8 +16,9 @@ Realises step 6 of the proof of rev4 Theorem 1 and R4.2.8 (node A.S2.13):
 starting with `B = 1` and doubling `B` finitely many times gives `eq:log` on `[0,T]`.
 
 Lean form: (i) `increment_bound_of_exceptional_times`: the real-analysis integration, for a
-`C¹` function `g` (here `λ(·, Z₀)`) and a Lipschitz `q` (here `P(·, Φ_· Z₀)`) whose derivative
-is within `a` of `g'` outside an exceptional set of small measure; (ii) `bootstrap_step`, the
+`C¹` function `g` (here `λ(·, Z₀)`) and a function `q` (here `P(·, Φ_· Z₀)`) with
+`q t - q s = ∫_s^t Q̃` (`Q̃ = Q(·, Φ_· Z₀)`, interval integrable, `|Q̃| ≤ Lq`; F31) such that
+`Q̃` is within `a` of `g'` outside an exceptional set of small measure; (ii) `bootstrap_step`, the
 probabilistic one-step statement from `FixedTimeEstimate`: there is `τ₀ > 0` such that for every
 `β ≥ 1` and `D > 0` the event `{λ(s) ≤ βp, ∃ t ∈ [s, s + τ₀], |λ(t) - λ(s)| > βp}` has
 `initialLaw` measure `≤ C_D N^{-D}`, uniformly in the deterministic start time `s ∈ [0, T]`.
@@ -31,15 +33,17 @@ namespace CoulombCutoff
 
 open MeasureTheory
 
-/-- Integration along a trajectory (R4.2.8; A.S2.13): if `g' = g` is within `a` of the derivative
-of the Lipschitz function `q` off a set `E` of measure `≤ η`, and `|g'| ≤ L`, then
+/-- Integration along a trajectory (R4.2.8; A.S2.13): if `g' = g` is within `a` of `Q̃` off a
+measurable set `E` of measure `≤ η`, `|g'| ≤ L`, `|Q̃| ≤ Lq` on `[s,t]`, `Q̃` is interval
+integrable and `q t - q s = ∫_s^t Q̃`, then
 `|(g t - g s) - (q t - q s)| ≤ a (t - s) + (L + Lq) η`. -/
-theorem increment_bound_of_exceptional_times {g q g' : ℝ → ℝ} {s t a L Lq η : ℝ} (hst : s ≤ t)
-    (ha : 0 ≤ a) (hLq : 0 ≤ Lq) (hη : 0 ≤ η)
+theorem increment_bound_of_exceptional_times {g q g' Qt : ℝ → ℝ} {s t a L Lq η : ℝ} (hst : s ≤ t)
+    (ha : 0 ≤ a) (hL : 0 ≤ L) (hLq : 0 ≤ Lq) (hη : 0 ≤ η)
     (hg : ∀ u ∈ Set.Icc s t, HasDerivAt g (g' u) u) (hgL : ∀ u ∈ Set.Icc s t, |g' u| ≤ L)
-    (hq : LipschitzOnWith (Real.toNNReal Lq) q (Set.Icc s t)) {E : Set ℝ} (hE : MeasurableSet E)
+    (hQint : IntervalIntegrable Qt volume s t) (hq : q t - q s = ∫ r in s..t, Qt r)
+    (hQL : ∀ u ∈ Set.Icc s t, |Qt u| ≤ Lq) {E : Set ℝ} (hE : MeasurableSet E)
     (hEη : volume E ≤ ENNReal.ofReal η)
-    (hgood : ∀ u ∈ Set.Icc s t \ E, ∃ d, HasDerivAt q d u ∧ |g' u - d| ≤ a) :
+    (hgood : ∀ u ∈ Set.Icc s t \ E, |g' u - Qt u| ≤ a) :
     |(g t - g s) - (q t - q s)| ≤ a * (t - s) + (L + Lq) * η := by
   sorry
 

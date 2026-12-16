@@ -39,8 +39,10 @@ for all `N ≥ 2`:
 * The particle flow is *any* map `Φ : ℝ → Config N → Config N` with `Φ 0 = id` and
   `d/dt Φ_t(Z) = particleField (Φ_t Z)` (no `choose`); likewise `f` is *any* classical solution.
 * Time is `ℝ` (the paper solves for `t ≥ 0` and extends by time reversal).  Classical solution:
-  `C¹` in `(t, z)`, nonnegative, integrable, with the spatial density bounded on compact time
-  intervals, and the equation holds pointwise for all `t ∈ ℝ`.
+  `C¹` in `(t, z)`, nonnegative, integrable in `z`, with the self field `E` jointly continuous,
+  `C¹` in `x` with `∇ₓE` jointly continuous, and `E` bounded on `[-T, T] × ℝ³` for every `T`
+  (the usual classical notion; bounded spatial density is then derived, not assumed), and the
+  equation holds pointwise for all `t ∈ ℝ`.
 * The probability in (b) is the outer measure of the bad set of initial configurations (no
   measurability claimed).  (c) is deterministic and uses Mathlib's `tvDist` (the full `L¹` mass
   `|μ - ν|(univ)`, the paper's "total variation").

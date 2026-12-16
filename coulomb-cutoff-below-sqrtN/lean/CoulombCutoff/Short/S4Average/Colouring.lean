@@ -25,7 +25,7 @@ being independent of the points) and `measure_exceptional_times_le`-type Fubini�
 Differs from the paper: the passage from "proportion of failing colourings small" to the triple
 sum is in `Last.lean`.
 
-Main declarations: `colourLaw`, `colouring_good`.
+Main declarations: `colourLaw`, `colouring_good`, `colourSum_expectation`.
 -/
 
 @[expose] public section
@@ -51,6 +51,14 @@ theorem colouring_good :
                 (N : ℝ) ^ (-(1 / 1000 : ℝ)) * pScale N ∧
               ∑ i ∈ colourClass ξ false, ‖c.aVec N t Z (colourClass ξ false) i‖ ^ 2 ≤
                 K₂ * (shortCutoff N)⁻¹)}} := by
+  sorry
+
+/-- **Expectation of the colour sum** (REVIEW_FINDINGS F25'; A.S4.21: "each distinct triple is
+kept with probability `1/8`"): for fixed `Z` and a fixed set `𝒢` (independent of the colouring),
+`E_ξ ∑_{j∈J∩𝒢} X_j = (1/8) ∑_{i≠j∈𝒢} ∑_{k∉{i,j}} g^τ_{ij} · C_{ik}`.  The terms `k = i` vanish
+since `C_{ii} = 0`, and `k = j` is excluded as `k ∈ I`, `j ∈ J`. -/
+theorem colourSum_expectation (c : AvgCtx) (N : ℕ) (t : ℝ) (Z : Config N) (𝒢 : Finset (Fin N)) :
+    ∫ ξ, c.colourSum N t Z ξ 𝒢 ∂(colourLaw N) = (1 / 8) * c.lastSumTriple N t Z 𝒢 := by
   sorry
 
 end CoulombCutoff

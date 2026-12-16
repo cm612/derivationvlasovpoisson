@@ -16,7 +16,7 @@ S2. `K ω x := ω • (‖x‖ ^ 3)⁻¹ • x` with ω ∈ {1, −1} (junk valu
 
 S3. Particle system: field `particleField Kε : Config N → Config N`. Statements quantify over every flow `Φ : ℝ → Config N → Config N` with `Φ 0 = id` and `HasDerivAt (Φ · Z₀) (particleField (Φ t Z₀)) t` for all t, Z₀ (unique by Lipschitz; existence = infrastructure I1, proved for non-vacuity). No `Classical.choose` in statements.
 
-S4. Vlasov–Poisson: `ρ f t x := ∫ v, f t (x, v)`, `E f t x := ∫ y, K ω (x − y) * ρ f t y`. `IsClassicalVPSolution ω f`: f : ℝ → Phase → ℝ, C¹ jointly in (t, z), f ≥ 0, each f t integrable, ρ bounded on compact time intervals, and ∂ₜf + v·∇ₓf + E·∇ᵥf = 0 pointwise for all t ∈ ℝ. **Deviation (narrower, logged A-level)**: the paper solves for t ≥ 0 and extends to [−1, 0] by time reversal; we assume the solution on all of ℝ. Non-vacuity (existence on ℝ for every datum of the class) is infrastructure I5.
+S4. Vlasov–Poisson: `ρ f t x := ∫ v, f t (x, v)`, `E f t x := ∫ y, K ω (x − y) * ρ f t y`. `IsClassicalVPSolution ω f` (revised at review, F7): f : ℝ → Phase → ℝ, C¹ jointly in (t, z), f ≥ 0, each f t integrable, E jointly continuous, C¹ in x with ∇ₓE jointly continuous, E bounded on bounded time intervals, and ∂ₜf + v·∇ₓf + E·∇ᵥf = 0 pointwise for all t ∈ ℝ. **Deviation (narrower, logged A-level)**: the paper solves for t ≥ 0 and extends to [−1, 0] by time reversal; we assume the solution on all of ℝ. Non-vacuity (existence on ℝ for every datum of the class) is infrastructure I5.
 
 S5. Data classes: rev4 `IsShortDatum c M B f_in` (positive, C², ∫ f_in = 1, ∫ e^{c|v|} f_in ≤ M, ‖∇ log f_in‖, ‖∇² log f_in‖ ≤ B); rev3 `IsLongDatum` with reference density W (D1). Lemma: rev4 class ⊂ rev3 class (W = f_in), for Stage B.
 
@@ -24,7 +24,7 @@ S6. Densities: `F_N t Z := ∏ i, f_in ((Φ (−t) Z) i)` (the paper's "F_N cons
 
 S7. Probability: initial law `Measure.pi (fun _ => μ_in)`, μ_in = f_in·volume. "With probability ≥ 1 − C_D N^{−D}" is stated as: the (outer) measure of the bad set {Z₀ | ∃ t ∈ [0,T], |λ t Z₀| > C N^{7/50}} is ≤ C_D N^{−D}.
 
-S8. Total variation: Mathlib `tvDist` between the k-marginal law (pushforward of the law of Z(t) to the first k particles) and `Measure.pi (fun _ => f_t·volume)` on Fin k. Mathlib's normalisation may differ from the paper's by a factor 2; absorbed in C (Part A entry, *different form*).
+S8. Total variation: Mathlib `tvDist` between the k-marginal law (pushforward of the law of Z(t) to the first k particles) and `Measure.pi (fun _ => f_t·volume)` on Fin k. Mathlib's `tvDist` is the full L¹ mass |μ − ν|(univ), the paper's total variation (review F4/F30): no factor.
 
 S9. Constants: the printed dependence is kept: `∀ ω T c M B, ∃ C, ∀ D > 0, ∃ C_D, ∀ f_in ∈ IsShortDatum c M B, ∀ f solution with f 0 = f_in, ∀ N ≥ 2, ∀ Φ flow, …`. ε = N^{−51/100}.
 
@@ -400,7 +400,7 @@ Node counts: Stage A 134 (L 32, M 65, H 37), Stage B 88 (L 8, M 25, H 55). Modul
 | Id | Paper label | Paper | Lean | Effect |
 |---|---|---|---|---|
 | D1 | S4; Q14 (rev4), R4.2.1 | f solves VP for t ≥ 0, extended to [−1,0] by time reversal | `IsClassicalVPSolution` on all t ∈ ℝ | hypothesis narrower; non-vacuity by A.I5.4, A.I5.5 |
-| D2 | S8; rev4 eq:tv, rev3 eq:tv; Q7 | ‖·‖_TV = total variation mass, Pinsker with constants absorbed | Mathlib `tvDist` (normalised half of the paper's) | factor 2 absorbed in C |
+| D2 | S8; rev4 eq:tv, rev3 eq:tv; Q7 | ‖·‖_TV = total variation mass | Mathlib `tvDist` = |μ−ν|(univ), the same normalisation | none (the paper does not define ‖·‖_TV; L¹ reading) |
 | D3 | S7; Thm 1 | "with probability ≥ 1 − C_D N^{−D}" | outer measure of the bad set ≤ C_D N^{−D} | no measurability claimed; where downstream needs it, the set is shown measurable (A.S3.9, B.2.7) |
 | D4 | Thm 1 theo:main; Q1, Q2 (rev4) | f "solves (eq:vp) with the same datum", class unstated | f is any `IsClassicalVPSolution` with f 0 = f_in; (eq:bounds) is derived (A.S2.1), never assumed; uniqueness not needed | statement is for all such f |
 | D5 | Thm 1 (rev4), Thm 1 (rev3); Q2 (rev3) | eq:log and eq:tv listed together "with probability" | eq:log probabilistic, eq:tv deterministic with the same C, independent of D | reading forced by the statement |

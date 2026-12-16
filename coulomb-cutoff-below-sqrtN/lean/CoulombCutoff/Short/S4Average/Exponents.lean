@@ -18,7 +18,8 @@ Realises the exponent checks of rev4 §4 (node A.S4.24; Q15, all margins tight),
 * the Laplace-trick exponents: `N^{0.002} D₀² τ M² ≤ 1`, `(N^{0.002})² N^{0.135} = N^{0.139}`,
   `N^{0.002} p N^{-0.001} = N^{0.141}`.
 Lean form: one conjunction of explicit statements about `rpow`, for `N ≥ 1`, plus the limits.
-Differs from the paper: the logarithmic slack is carried by the `(log N)^κ` factors of the
+Differs from the paper: the last conjunct (REVIEW_FINDINGS F26') adds the `(log N)^κ` versions
+of `p/(N m ε)`, `m (pM)²`, `m τ p M`, `p/(N τ ε)` (all `→ 0`; `p/(N m ε) = N^{-1/60}`); the logarithmic slack is carried by the `(log N)^κ` factors of the
 statements (the `≲` of §3), so the exponent inequalities above are the ones to check.
 
 Main declaration: `averaging_exponent_inequalities`.
@@ -55,7 +56,16 @@ theorem averaging_exponent_inequalities :
     (∀ N : ℕ, 1 ≤ N → (N : ℝ) ^ (2 / 1000 : ℝ) * (D0Scale N ^ 2 * tauScale N * Mscale N ^ 2) ≤ 1 ∧
       ((N : ℝ) ^ (2 / 1000 : ℝ)) ^ 2 * (N : ℝ) ^ (135 / 1000 : ℝ) = (N : ℝ) ^ (139 / 1000 : ℝ) ∧
       (N : ℝ) ^ (2 / 1000 : ℝ) * ((N : ℝ) ^ (-(1 / 1000 : ℝ)) * pScale N) =
-        (N : ℝ) ^ (141 / 1000 : ℝ)) := by
+        (N : ℝ) ^ (141 / 1000 : ℝ)) ∧
+    -- REVIEW_FINDINGS F26': the `(log N)^κ` versions
+    (∀ κ : ℝ, Tendsto (fun N : ℕ => Real.log N ^ κ *
+        (pScale N / ((N : ℝ) * mScale N * shortCutoff N))) atTop (nhds 0) ∧
+      Tendsto (fun N : ℕ => Real.log N ^ κ * (mScale N * (pScale N * Mscale N) ^ 2))
+        atTop (nhds 0) ∧
+      Tendsto (fun N : ℕ => Real.log N ^ κ * (mScale N * tauScale N * pScale N * Mscale N))
+        atTop (nhds 0) ∧
+      Tendsto (fun N : ℕ => Real.log N ^ κ *
+        (pScale N / ((N : ℝ) * tauScale N * shortCutoff N))) atTop (nhds 0)) := by
   sorry
 
 end CoulombCutoff

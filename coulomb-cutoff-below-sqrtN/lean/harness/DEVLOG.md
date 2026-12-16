@@ -18,3 +18,10 @@ Planned at Phase 1 (details in PLAN.md §7.2; identifiers there are provisional,
 - D16 | rev3 N^{o(1)} | N^{o(1)} | ∀σ>0, ≤ C_σ N^σ | different form
 - D17 | rev3 extended range | if eq:disp | DispersionHyp as hypothesis | as stated
 - D19 | S3 | the particle flow | all flows Φ with Φ 0 = id and the ODE | different form
+Phase 2 review (2026-12-16):
+- prop:fixed (Prop 3) | locally Lipschitz P with |𝓡 − 𝔇_N P| ≤ CAp off mass e^{−Ap}; derivatives a.e. | `FixedTimeEstimate`: explicit Q with P(t,Z(t)) − P(s,Z(s)) = ∫_s^t Q along a.e. trajectory, |𝓡 − Q| ≤ CAp off a measurable G of slice mass e^{−Ap}; P, Q may depend on A, δ; N₀ uniform in the data class | different form (P depending on A, δ: weaker, sufficient for theo:main) | FixedTimeEstimate, FixedTimeBad
+- theo:main / class of f | "let f solve (eq:vp)" | IsClassicalVPSolution: f ∈ C¹, E continuous, C¹ in x with continuous ∇ₓE, bounded on bounded time intervals | choice (usual notion of classical solution) | IsClassicalVPSolution
+- eq:data | ∇ log f_in, ∇² log f_in ∈ L∞ (Euclidean norms on ℝ⁶) | norms of fderiv/iteratedFDeriv on Phase = Pos × Pos (max of the Euclidean norms of the factors) | different form (B changes by a bounded factor; B universally quantified) | IsShortDatum
+- Remark 7 | one time t for the finitely many pairings | a time t_k per pairing | stronger | FluctuationStatement
+- Remark 6(b) | P(A_{r_N}) → 0 for the tagged particle | sup over all labels → 0 | stronger (equal by exchangeability) | EncounterStatement
+- eq:tv | ‖·‖_TV (undefined in the paper) | Mathlib tvDist = |μ−ν|(univ) | none (L¹ reading) | tvDist

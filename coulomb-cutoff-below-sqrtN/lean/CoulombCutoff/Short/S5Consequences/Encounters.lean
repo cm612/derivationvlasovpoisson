@@ -20,7 +20,8 @@ summation over partners and exchangeability (`P(A_r^{(1)}) ≤ (2/N) E ∑_{i<j}
 Part (d) (the count limit) is delivered in Stage B (D13): see `CountLimit.lean`.
 Differs from the paper: the label `i` is arbitrary (paper: particle 1; exchangeability); "within
 `r`" is `|x_i - x_j| ≤ r` in position space; (b) is for a fixed datum and a sequence of flows
-`Φ N`, `N ≥ 2`, with `r : ℕ → ℝ`; `N ≥ 2` with enlarged constants (D6).
+`Φ N`, `N ≥ 2`, with `r : ℕ → ℝ`, and is stated uniformly in the label (supremum over `i : Fin N`,
+REVIEW_FINDINGS F18'; the earlier clause with an arbitrary label sequence `i N` was vacuous-prone); `N ≥ 2` with enlarged constants (D6).
 
 Main declarations: `encounterEvent`, `EncounterStatement`, `encounter_prob_le`.
 -/
@@ -54,9 +55,9 @@ def EncounterStatement : Prop :=
       IsClassicalVPSolution ω f → f 0 = fin →
       ∀ Φ : (N : ℕ) → ℝ → Config N → Config N,
         (∀ N : ℕ, 2 ≤ N → IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) (Φ N)) →
-        ∀ i : (N : ℕ) → Fin N, ∀ r : ℕ → ℝ,
+        ∀ r : ℕ → ℝ,
           Tendsto (fun N : ℕ => Real.sqrt N * r N) atTop (𝓝 0) →
-          Tendsto (fun N : ℕ => initialLaw fin N (encounterEvent (Φ N) T (r N) (i N)))
+          Tendsto (fun N : ℕ => ⨆ i : Fin N, initialLaw fin N (encounterEvent (Φ N) T (r N) i))
             atTop (𝓝 0))
 
 /-- Remark 6 (a)-(c) hold (A.S5.5). -/

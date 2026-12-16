@@ -16,11 +16,12 @@ Lean form: shell radii `r_k = 2^k ε`, `k ≤ shellCount N` (`r_K ≥ 2τ`); the
 the shell.  The uncentred primitives are `primPUncQ`, `primBUncQ`; the gradient bound is for the
 uncentred `g`; the centring cost is the pointwise bound on `P - P_unc`, `l (B - B_unc)`.
 Differs from the paper: the paper's shell partition is unspecified ("smoothly"); this one is
-explicit.  The centring cost for the *gradient* is not claimed here (the paper does not state it;
-it enters `eq:rows` through the row bound of the full `g^l`).
+explicit.  The centring cost for the *gradient*, `‖∇_v(P^l - P^l_unc)‖ ≲ l r_k/N` per shell, is the last
+clause (REVIEW_FINDINGS F24'; the paper does not state it), and `gP_crude_bound` is the crude
+sup bound `‖g^l‖ ≤ N^κ` of the full `g^l`.
 
 Main declarations: `shellScale`, `shellCount`, `AvgCtx.shellKernel`, `shellKernel_sum`,
-`caps_bound`.
+`caps_bound`, `gP_crude_bound`.
 -/
 
 @[expose] public section
@@ -61,7 +62,19 @@ theorem caps_bound :
       |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| +
           l * |c.primBQ (c.shellKernel N k) N l t z z' -
             c.primBUncQ (c.shellKernel N k) N l t z z'| ≤
+        C₄ * l * shellScale N k / N ∧
+      ‖gradV (fun y y' => c.primPQ (c.shellKernel N k) N l t y y' -
+          c.primPUncQ (c.shellKernel N k) N l t y y') z z'‖ ≤
         C₄ * l * shellScale N k / N := by
+  sorry
+
+/-- **Crude sup bound on the full `g^l`** (REVIEW_FINDINGS F24'): `‖g^l_{zz'}‖ ≤ N^κ` for
+`l ∈ {m, τ}`, used for the deterministic bounds on the bad colourings. -/
+theorem gP_crude_bound :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∃ κ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z z' : Phase,
+      ‖c.gP N l t z z'‖ ≤ (N : ℝ) ^ κ := by
   sorry
 
 end CoulombCutoff
