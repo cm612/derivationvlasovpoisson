@@ -42,8 +42,8 @@ for all `N ≥ 2`:
   `C¹` in `(t, z)`, nonnegative, integrable, with the spatial density bounded on compact time
   intervals, and the equation holds pointwise for all `t ∈ ℝ`.
 * The probability in (b) is the outer measure of the bad set of initial configurations (no
-  measurability claimed).  (c) is deterministic and uses Mathlib's `tvDist` (half the paper's
-  total variation mass; absorbed in `C`).
+  measurability claimed).  (c) is deterministic and uses Mathlib's `tvDist` (the full `L¹` mass
+  `|μ - ν|(univ)`, the paper's "total variation").
 * "`N` large" is `N ≥ 2`; `C, C_D` are enlarged.  `C` is independent of `D`.
 -/
 
@@ -87,12 +87,16 @@ def selfField (ω : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) (x : Pos) : Pos :
   ∫ y, spatialDensity f t y • coulombKernel ω (x - y)
 
 /-- `f` is a classical solution of `∂ₜ f + v·∇ₓ f + E·∇ᵥ f = 0` on `ℝ`: `C¹` in `(t, z)`,
-nonnegative, integrable in `z`, with the spatial density bounded on compact time intervals, and
-the equation holds pointwise. -/
+nonnegative, integrable in `z`, with the self field `E` jointly continuous, `C¹` in `x` with `∇ₓE`
+jointly continuous and bounded on `[-T, T] × ℝ³` for every `T` (the usual notion of classical
+solution; bounded density is derived), and the equation holds pointwise. -/
 def IsClassicalVPSolution (ω : ℝ) (f : ℝ → Phase → ℝ) : Prop :=
   ContDiff ℝ 1 (fun p : ℝ × Phase => f p.1 p.2) ∧ (∀ t z, 0 ≤ f t z) ∧
   (∀ t, Integrable (f t)) ∧
-  (∀ T : ℝ, ∃ C : ℝ, ∀ t ∈ Set.Icc (-T) T, ∀ x, |spatialDensity f t x| ≤ C) ∧
+  Continuous (fun p : ℝ × Pos => selfField ω f p.1 p.2) ∧
+  (∀ t, Differentiable ℝ (selfField ω f t)) ∧
+  Continuous (fun p : ℝ × Pos => fderiv ℝ (selfField ω f p.1) p.2) ∧
+  (∀ T : ℝ, ∃ C : ℝ, ∀ t ∈ Set.Icc (-T) T, ∀ x, ‖selfField ω f t x‖ ≤ C) ∧
   ∀ t x v, fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, (x, v)) (1, (v, selfField ω f t x)) = 0
 
 /-- The data class: `fin` is a positive `C²` probability density with

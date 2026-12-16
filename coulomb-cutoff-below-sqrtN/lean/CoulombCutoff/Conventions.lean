@@ -13,6 +13,8 @@ Standing conventions of the formalisation, with the paper's terminology.
 * `N ≥ 2` is a hypothesis of the theorems, not built into the definitions; sums over `j ≠ i`.
 * `ε = N^{-51/100}` is `shortCutoff N` (rev4 §2); `cutoffScale β N = N^{-β}` is rev3's `ε`.
 * `≲` with constants: statements are `∃ C` after the printed dependence of constants (S9).
+* Total variation: Mathlib's `tvDist μ ν` is the full `L¹` mass `|μ - ν|(univ)`, which is the paper's
+  "total variation" (the paper does not define `‖·‖_TV`); no factor `1/2` is involved.
 * Time is `ℝ` (deviation D1), not `[0,∞)`.
 
 The exponent scales of rev4 §2 (A.Set.8, A.Set.20) are plain definitions with the paper's exponents.

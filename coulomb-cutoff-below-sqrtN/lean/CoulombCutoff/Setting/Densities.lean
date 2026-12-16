@@ -49,6 +49,13 @@ noncomputable def marginalLaw {N : ℕ} (Φ : ℝ → Config N → Config N) (fi
 noncomputable def productLaw (f : ℝ → Phase → ℝ) (t : ℝ) (k : ℕ) : Measure (Config k) :=
   Measure.pi (fun _ : Fin k => volume.withDensity (fun z => ENNReal.ofReal (f t z)))
 
+/-- `productLaw f t k` is `Measure.pi` of the one-particle law `f_t dz` (bookkeeping, A.S2.3,
+A.S3.2; the one copy of the lemma, REVIEW_FINDINGS F14; `vlasovMeasure` of S2Log and `sliceMeasure`
+of S3Product are definitionally `volume.withDensity (ofReal ∘ f t)`, so `rfl` converts). -/
+theorem productLaw_eq_pi (f : ℝ → Phase → ℝ) (t : ℝ) (k : ℕ) :
+    productLaw f t k =
+      Measure.pi (fun _ : Fin k => volume.withDensity (fun z => ENNReal.ofReal (f t z))) := rfl
+
 /-- The bad set `{Z₀ | ∃ t ∈ [0,T], |λ(t)| > A N^{7/50}}` (rev4 `eq:log`, `p = N^{7/50}`; A.Set.18).
 Its (outer) measure under `initialLaw` is what the theorems bound. -/
 noncomputable def badSet {N : ℕ} (Φ : ℝ → Config N → Config N) (f : ℝ → Phase → ℝ)

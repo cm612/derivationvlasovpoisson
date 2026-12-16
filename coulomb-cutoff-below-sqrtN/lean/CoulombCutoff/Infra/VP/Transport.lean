@@ -35,16 +35,20 @@ theorem vpSolution_pos {ω c M B : ℝ} (hω : ω = 1 ∨ ω = -1) {fin : Phase 
   sorry
 
 /-- Liouville for the characteristic flow (A.I4.3, needs A.I2.3): `φ_{s,t}` preserves Lebesgue
-measure on `Phase`. -/
+measure on `Phase`. The uniform Lipschitz bound on `E_t` is a hypothesis (REVIEW_FINDINGS F7); it
+is discharged by `eq:bounds` (`∇E_t` bounded, `vp_bounds`) after transport. -/
 theorem measurePreserving_characteristic {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {f : ℝ → Phase → ℝ}
-    (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : IsClassicalVPSolution ω f) {K : NNReal}
+    (hLip : ∀ t, LipschitzWith K (selfField ω f t)) {φ : ℝ → ℝ → Phase → Phase}
     (h : IsVlasovCharacteristic ω f φ) (s t : ℝ) :
     MeasurePreserving (φ s t) volume volume := by
   sorry
 
-/-- `φ_{s,t}` pushes `f_t dz` to `f_s dz` (A.I4.3). -/
+/-- `φ_{s,t}` pushes `f_t dz` to `f_s dz` (A.I4.3); the Lipschitz hypothesis on `E_t` is as in
+`measurePreserving_characteristic`. -/
 theorem map_characteristic_eq {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {f : ℝ → Phase → ℝ}
-    (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
+    (hf : IsClassicalVPSolution ω f) {K : NNReal}
+    (hLip : ∀ t, LipschitzWith K (selfField ω f t)) {φ : ℝ → ℝ → Phase → Phase}
     (h : IsVlasovCharacteristic ω f φ) (s t : ℝ) :
     (volume.withDensity fun z => ENNReal.ofReal (f t z)).map (φ s t) =
       volume.withDensity fun z => ENNReal.ofReal (f s z) := by

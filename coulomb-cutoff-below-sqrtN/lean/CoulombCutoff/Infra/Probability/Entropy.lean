@@ -54,6 +54,7 @@ theorem jointDensity_exchangeable {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hK : I
 /-- The law of `Z(t)` is invariant under relabelling (A.I6.10, E10), so that A.I6.9 applies. -/
 theorem law_exchangeable {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hK : IsCutoffKernel ω ε C₀ Kε)
     {N : ℕ} {Φ : ℝ → Config N → Config N} (hΦ : IsParticleFlow Kε Φ) (fin : Phase → ℝ)
+    (hfin_meas : Measurable fin) (hfin_nonneg : ∀ z, 0 ≤ fin z)
     (σ : Equiv.Perm (Fin N)) (t : ℝ) :
     ((initialLaw fin N).map (Φ t)).map (fun Z i => Z (σ i)) = (initialLaw fin N).map (Φ t) := by
   sorry

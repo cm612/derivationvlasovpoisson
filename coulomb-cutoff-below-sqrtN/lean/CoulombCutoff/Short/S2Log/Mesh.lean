@@ -30,7 +30,7 @@ open MeasureTheory
 /-- Interpolation (A.S2.12): if `g` is Lipschitz on `[a,b]`, every derivative of `g` at a point
 of `[a,b]` is at most `L`, and `|g| ≤ δ'` on the mesh `a + m h ≤ b`, then
 `|g| ≤ δ' + L h` on `[a,b]`. -/
-theorem abs_le_of_mesh {g : ℝ → ℝ} {a b h L δ' : ℝ} {K : NNReal} (hh : 0 < h)
+theorem abs_le_of_mesh {g : ℝ → ℝ} {a b h L δ' : ℝ} {K : NNReal} (hh : 0 < h) (hL : 0 ≤ L)
     (hg : LipschitzOnWith K g (Set.Icc a b))
     (hder : ∀ u ∈ Set.Icc a b, ∀ d, HasDerivAt g d u → |d| ≤ L)
     (hmesh : ∀ m : ℕ, a + m * h ≤ b → |g (a + m * h)| ≤ δ') :

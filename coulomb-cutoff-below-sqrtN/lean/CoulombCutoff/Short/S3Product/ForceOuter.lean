@@ -12,8 +12,9 @@ bounds each partial row in absolute value by `C_A (b + √(p/(Nb)) + p/(N b²)) 
 omitted field is `O(b)` and the outer force has second moment `O(1/b)`.
 Lean form: `outerRow` is the vector `∑_{k ∈ I, k ≠ i} [N⁻¹ K_ε(x_i - x_k) 1_{|x_i-x_k|>b} - (N-1)⁻¹ E_t(x_i)]`;
 the exceptional set (over a fixed `I`) has probability `≤ e^{-Ap}` for all rows at once.
-Differs from the paper: the Bernstein inequality with variance for signed (vector-valued, coordinatewise)
-bounded variables is not among the Infra statements (`bernstein_sum_le` is the non-negative form); see RECOMMENDED in the report.
+Proof route: the summands are centred, bounded signed vector variables, so the variance form
+`bernstein_signed_vector` (Infra/Probability/Bernstein.lean, `bernstein_signed` coordinatewise;
+REVIEW_FINDINGS F9) applies, not `bernstein_sum_le` (non-negative variables).
 
 Main declarations: `outerRow`, `force_outer_part_le`.
 -/

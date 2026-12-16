@@ -20,7 +20,7 @@ A.I3.5, A.I3.6), flows I1 (A.I1.3--A.I1.6).
 Differs from the paper: explicit quantifier order; `T ≥ 0` hypothesis; the paper's "`≲`" is `≤ C`;
 time interval `[-1, T+1]` is available because solutions are on `ℝ` (deviation D1).
 
-Main declarations: `velocity_decay`, `characteristic_hasFDerivAt`, `characteristic_contDiff_two`,
+Main declarations: `vp_mass_eq_one` (mass conservation, REVIEW_FINDINGS F10), `velocity_decay`, `characteristic_hasFDerivAt`, `characteristic_contDiff_two`,
 `characteristic_inverse_holder`, `vpSolution_contDiff_two`, `norm_logGrad_le`,
 `norm_selfField_C2_le`, `vp_bounds`.
 -/
@@ -30,6 +30,14 @@ Main declarations: `velocity_decay`, `characteristic_hasFDerivAt`, `characterist
 namespace CoulombCutoff
 
 open MeasureTheory
+
+/-- Mass conservation (REVIEW_FINDINGS F10; A.I4.3 with `φ_{0,t}` pushing `f_t dz` to `f_0 dz`):
+`∫ f_t = 1` for all `t ∈ ℝ`, if `f 0 = f_in` with `∫ f_in = 1` (here a short datum). Feeds
+`SlicedBounds.mass`. -/
+theorem vp_mass_eq_one {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {c M B : ℝ} {fin : Phase → ℝ}
+    (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f)
+    (hf0 : f 0 = fin) (t : ℝ) : ∫ z, f t z = 1 := by
+  sorry
 
 /-- Velocity decay `f_t(x,v) ≲ e^{-c'|v|}` on `[-1, T+1]` (A.I4.4; first line of `eq:bounds`). -/
 theorem velocity_decay {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : ℝ} (hT : 0 ≤ T) (c M B : ℝ) :

@@ -20,7 +20,7 @@ with cutoff `K_ε`, `ε = N^{-51/100}`:
 * (c) `eq:tv`: for `1 ≤ k ≤ N` and `t ∈ [0,T]`,
   `tvDist (F_N^{(k)}(t)) (f_t^{⊗k}) ≤ C √k N^{-43/100}`.
 
-Differs from the paper: D1 (`f` on all `t ∈ ℝ`), D2 (`tvDist`), D3 (outer measure), D4 (`f` is
+Differs from the paper: D1 (`f` on all `t ∈ ℝ`), D2 (`tvDist`, Mathlib's full `L¹` mass `|μ - ν|(univ)`, the paper's "total variation"), D3 (outer measure), D4 (`f` is
 any classical solution, `eq:bounds` derived), D5 (`(c)` deterministic, same `C` as `(b)`, `C`
 independent of `D`), D6 (`N ≥ 2`).
 -/

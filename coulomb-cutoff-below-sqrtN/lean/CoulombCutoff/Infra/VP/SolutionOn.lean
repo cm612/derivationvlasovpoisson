@@ -24,7 +24,8 @@ namespace CoulombCutoff
 open MeasureTheory
 
 /-- Classical solution of the Vlasov--Poisson equation for times in an open interval `J`
-(auxiliary to A.I5; local version of A.Set.10). -/
+(auxiliary to A.I5; local version of A.Set.10; the field conditions are those of
+`IsClassicalVPSolution`, REVIEW_FINDINGS F7). -/
 structure IsClassicalVPSolutionOn (ω : ℝ) (J : Set ℝ) (f : ℝ → Phase → ℝ) : Prop where
   /-- `J` is open. -/
   isOpen : IsOpen J
@@ -36,8 +37,15 @@ structure IsClassicalVPSolutionOn (ω : ℝ) (J : Set ℝ) (f : ℝ → Phase �
   nonneg : ∀ t ∈ J, ∀ z, 0 ≤ f t z
   /-- Integrability in phase space. -/
   integrable : ∀ t ∈ J, Integrable (f t)
-  /-- The density is bounded on compact subintervals of `J`. -/
-  density_bounded : ∀ a ∈ J, ∀ b ∈ J, ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, |spatialDensity f t x| ≤ C
+  /-- The self field is jointly continuous on `J × ℝ³`. -/
+  field_continuous : ContinuousOn (fun p : ℝ × Pos => selfField ω f p.1 p.2) (J ×ˢ Set.univ)
+  /-- The self field is differentiable in `x` for `t ∈ J`. -/
+  field_differentiable : ∀ t ∈ J, Differentiable ℝ (selfField ω f t)
+  /-- `∇ₓE` is jointly continuous on `J × ℝ³`. -/
+  field_fderiv_continuous :
+    ContinuousOn (fun p : ℝ × Pos => fderiv ℝ (selfField ω f p.1) p.2) (J ×ˢ Set.univ)
+  /-- The self field is bounded on `[a, b] × ℝ³` for compact subintervals `[a, b] ⊆ J`. -/
+  field_bounded : ∀ a ∈ J, ∀ b ∈ J, ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, ‖selfField ω f t x‖ ≤ C
   /-- The equation, pointwise, for `t ∈ J`. -/
   equation : ∀ t ∈ J, ∀ x v, fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, (x, v))
     (1, (v, selfField ω f t x)) = 0
@@ -47,7 +55,7 @@ theorem isClassicalVPSolution_iff_on_univ (ω : ℝ) (f : ℝ → Phase → ℝ)
     IsClassicalVPSolution ω f ↔ IsClassicalVPSolutionOn ω Set.univ f := by
   sorry
 
-/-- Uniqueness of classical solutions with bounded density (Loeper-type stability; used in the
+/-- Uniqueness of classical solutions (`C¹` bounded field; Loeper-type stability; used in the
 gluing of A.I5.5): two solutions on `J` that agree at one time `t₀ ∈ J` agree on `J`. -/
 theorem vp_solution_unique_on {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {J : Set ℝ} {f g : ℝ → Phase → ℝ}
     (hf : IsClassicalVPSolutionOn ω J f) (hg : IsClassicalVPSolutionOn ω J g) {t₀ : ℝ}

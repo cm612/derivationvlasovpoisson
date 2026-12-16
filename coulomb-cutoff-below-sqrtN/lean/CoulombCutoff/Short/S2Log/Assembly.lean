@@ -19,7 +19,7 @@ the `Prop`s `LogBoundStatement`, `TVBoundStatement` of §1 *proved* in §1 from 
 statements live in `S1Intro` (upstream of §2, so the statement layer `Main.lean` does not import
 the proofs) and the deductions are here, taking `FixedTimeEstimate` as an argument.  The
 unconditional `log_bound_holds`, `tv_bound_holds` are obtained by applying these to
-`fixed_time_holds` (S4/S5, later).
+`fixed_time_of_averaging` (`S4Average/Assembly.lean`; `MainTheorem.lean`).
 -/
 
 @[expose] public section

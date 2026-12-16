@@ -39,10 +39,6 @@ theorem Mscale_eq_MScale (N : ℕ) (hN : 1 ≤ N) : Mscale N = MScale N := by
 noncomputable def sliceMeasure (f : ℝ → Phase → ℝ) (t : ℝ) : Measure Phase :=
   volume.withDensity (fun z => ENNReal.ofReal (f t z))
 
-/-- `(f_t dz)^{⊗N}` is `Measure.pi` of `sliceMeasure` (`productLaw` of Setting/Densities). -/
-theorem productLaw_eq_pi (f : ℝ → Phase → ℝ) (t : ℝ) (N : ℕ) :
-    productLaw f t N = Measure.pi (fun _ : Fin N => sliceMeasure f t) := rfl
-
 /-- `C_{ik} := N⁻¹ K_ε(x_i - x_k) - (N-1)⁻¹ E_t(x_i)` for `i ≠ k`, `0` for `i = k`
 (rev4 L467-471; R4.3.4; A.S3.2). Here `K_ε = maxCutoffKernel ω ε` with `ε = shortCutoff N`. -/
 noncomputable def Cik (ω : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) {N : ℕ} (Z : Config N) (i k : Fin N) :
@@ -52,10 +48,13 @@ noncomputable def Cik (ω : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) {N : ℕ}
       - ((N : ℝ) - 1)⁻¹ • selfField ω f t (Z i).1
 
 /-- The hypotheses on `f_t` used in §3: the part of `eq:bounds` (R4.2.1) that is needed
-(positivity, `f_t(x,v) ≤ C e^{-c'|v|}`, `‖E_t‖ ≤ C`; discharged by `vp_bounds`) and mass one. -/
+(positivity, continuity, `f_t(x,v) ≤ C e^{-c'|v|}`, `‖E_t‖ ≤ C`; discharged by `vp_bounds`) and mass one. -/
 structure SlicedBounds (ω : ℝ) (f : ℝ → Phase → ℝ) (t c' C : ℝ) : Prop where
   /-- `f_t > 0`. -/
   pos : ∀ z, 0 < f t z
+  /-- `f_t` is continuous (true for classical solutions); gives measurability, so that
+  `withDensity` and Bochner integrals have no junk values (REVIEW_FINDINGS F12). -/
+  continuous : Continuous (f t)
   /-- Velocity decay. -/
   decay : ∀ z : Phase, f t z ≤ C * Real.exp (-(c' * ‖z.2‖))
   /-- Bounded field. -/

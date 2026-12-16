@@ -27,7 +27,11 @@ noncomputable def selfField (ω : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) (x 
   ∫ y, spatialDensity f t y • coulombKernel ω (x - y)
 
 /-- Classical solutions of `∂ₜ f + v·∇ₓ f + E·∇ᵥ f = 0` (rev4 `eq:vp`, R4.1.4; A.Set.10):
-`C¹` in `(t, z)`, nonnegative, integrable, with locally bounded density, for all `t ∈ ℝ`. -/
+`C¹` in `(t, z)`, nonnegative, integrable, with the self field `E` jointly continuous, `C¹` in
+`x` with `∇ₓE` jointly continuous, and bounded on `[-T, T] × ℝ³` for every `T`, for all `t ∈ ℝ`.
+This is the usual notion of classical solution in the Vlasov--Poisson literature (as in Rein's
+survey); boundedness of the density is derived (transport and the velocity decay of the data),
+not assumed (REVIEW_FINDINGS F7). -/
 structure IsClassicalVPSolution (ω : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   /-- Joint `C¹` regularity. -/
   contDiff : ContDiff ℝ 1 (fun p : ℝ × Phase => f p.1 p.2)
@@ -35,8 +39,14 @@ structure IsClassicalVPSolution (ω : ℝ) (f : ℝ → Phase → ℝ) : Prop wh
   nonneg : ∀ t z, 0 ≤ f t z
   /-- Integrability in phase space. -/
   integrable : ∀ t, Integrable (f t)
-  /-- The density is bounded on compact time intervals. -/
-  density_bounded : ∀ T : ℝ, ∃ C : ℝ, ∀ t ∈ Set.Icc (-T) T, ∀ x, |spatialDensity f t x| ≤ C
+  /-- The self field is jointly continuous. -/
+  field_continuous : Continuous (fun p : ℝ × Pos => selfField ω f p.1 p.2)
+  /-- The self field is differentiable in `x`. -/
+  field_differentiable : ∀ t, Differentiable ℝ (selfField ω f t)
+  /-- `∇ₓE` is jointly continuous. -/
+  field_fderiv_continuous : Continuous (fun p : ℝ × Pos => fderiv ℝ (selfField ω f p.1) p.2)
+  /-- The self field is bounded on `[-T, T] × ℝ³` for every `T`. -/
+  field_bounded : ∀ T : ℝ, ∃ C : ℝ, ∀ t ∈ Set.Icc (-T) T, ∀ x, ‖selfField ω f t x‖ ≤ C
   /-- The equation, pointwise. -/
   equation : ∀ t x v, fderiv ℝ (fun p : ℝ × Phase => f p.1 p.2) (t, (x, v))
     (1, (v, selfField ω f t x)) = 0

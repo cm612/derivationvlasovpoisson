@@ -35,6 +35,7 @@ open MeasureTheory
 of the Lipschitz function `q` off a set `E` of measure `≤ η`, and `|g'| ≤ L`, then
 `|(g t - g s) - (q t - q s)| ≤ a (t - s) + (L + Lq) η`. -/
 theorem increment_bound_of_exceptional_times {g q g' : ℝ → ℝ} {s t a L Lq η : ℝ} (hst : s ≤ t)
+    (ha : 0 ≤ a) (hLq : 0 ≤ Lq) (hη : 0 ≤ η)
     (hg : ∀ u ∈ Set.Icc s t, HasDerivAt g (g' u) u) (hgL : ∀ u ∈ Set.Icc s t, |g' u| ≤ L)
     (hq : LipschitzOnWith (Real.toNNReal Lq) q (Set.Icc s t)) {E : Set ℝ} (hE : MeasurableSet E)
     (hEη : volume E ≤ ENNReal.ofReal η)

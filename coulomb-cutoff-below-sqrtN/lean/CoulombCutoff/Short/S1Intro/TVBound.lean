@@ -9,8 +9,8 @@ public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
 Realises `eq:tv` of rev4 (1.5, R4.1.7), node A.S1.3, the second conclusion of Theorem 1:
 for all `1 ≤ k ≤ N`, `sup_{0≤t≤T} ‖F_N^{(k)}(t) - f_t^{⊗k}‖_TV ≤ C √k N^{-43/100}`.
 
-Differs from the paper: D2 (Mathlib `tvDist`, half of the paper's total variation mass; factor 2
-absorbed in `C`), D5 (deterministic, with the same `C` as `eq:log` and independent of `D`),
+Differs from the paper: D2 (Mathlib `tvDist` is the full `L¹` mass `|μ - ν|(univ)`, the paper's "total variation" norm; the
+same normalisation, the paper not defining `‖·‖_TV` separately), D5 (deterministic, with the same `C` as `eq:log` and independent of `D`),
 D6 (`N ≥ 2`).  `F_N^{(k)}(t)` is `marginalLaw` (first `k` particles of the law of `Z(t)`).
 -/
 

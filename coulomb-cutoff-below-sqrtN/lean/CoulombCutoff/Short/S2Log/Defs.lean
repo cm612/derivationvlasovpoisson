@@ -36,10 +36,6 @@ open MeasureTheory
 noncomputable def vlasovMeasure (f : ℝ → Phase → ℝ) (t : ℝ) : Measure Phase :=
   volume.withDensity (fun z => ENNReal.ofReal (f t z))
 
-/-- `productLaw f t k` is `μ_t^{⊗k}` (bookkeeping, A.S2.3). -/
-theorem productLaw_eq_pi (f : ℝ → Phase → ℝ) (t : ℝ) (k : ℕ) :
-    productLaw f t k = Measure.pi (fun _ : Fin k => vlasovMeasure f t) := rfl
-
 /-- The score `ψ_t(z) = ∇_v log f_t(z)` (rev4 `eq:score`; A.S2.3). -/
 noncomputable def score (f : ℝ → Phase → ℝ) (t : ℝ) (z : Phase) : Pos :=
   gradient (fun v : Pos => Real.log (f t (z.1, v))) z.2

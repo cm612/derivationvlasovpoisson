@@ -10,6 +10,8 @@ Infrastructure I1, node A.I1.6 (PLAN §3). Serves A.I4.1 (rev4 L279-295: a class
 bounded density, hence a field `E_t` with modulus `C r (1 + |log r|)` only, not Lipschitz).
 Lean form: two solutions of `ẏ = F(t, y)` through the same point agree on all of `ℝ`, if
 `‖F t x - F t y‖ ≤ C r (1 + |log r|)`, `r = ‖x - y‖` (for `r = 0` both sides vanish).
+NOTE (REVIEW_FINDINGS F6/F7): this node currently has no user: a classical solution has a `C¹`
+field, so characteristics are classical. The statement is kept, unused.
 Not in Mathlib; Osgood criterion `∫₀ dr / (r (1 + |log r|)) = ∞`.
 
 Main declarations: `ode_unique_of_logLipschitz`.
