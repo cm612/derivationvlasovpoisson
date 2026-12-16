@@ -553,29 +553,6 @@ def GLZBounds (μ : Measure Phase) (H : Phase → Phase → ℝ) (a b c d : ℝ)
     opNormL2 μ H ≤ ENNReal.ofReal b ∧ rowNorm μ H ≤ ENNReal.ofReal c ∧
     supNorm H ≤ ENNReal.ofReal d
 
-/-- Structure of `P^τ`, `B^τ`: jointly measurable, symmetric (`Q` odd, `U^Q` symmetric, the path
-map is the same in both variables), centred (`∫ P(z,z') dμ_t(z') = 0`: `z' ↦ z'_s` pushes `μ_t` to
-`μ_{t+s}` by `Infra/VP/Transport`, and `U_{t+s}` is centred for `μ_{t+s}`), and the integrand of
-`eq:rows` is integrable in each variable (`‖g^τ‖` is measurable as a limit of difference quotients
-and bounded by `gP_crude_bound`). -/
-theorem primPB_struct :
-    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
-    ∀ t ∈ Set.Icc (0 : ℝ) T,
-      (Measurable (Function.uncurry (c.primP N (tauScale N) t)) ∧
-        (∀ z z', c.primP N (tauScale N) t z z' = c.primP N (tauScale N) t z' z) ∧
-        (∀ z, ∫ z', c.primP N (tauScale N) t z z' ∂(vlasovMeasure c.f t) = 0)) ∧
-      (Measurable (Function.uncurry (c.primB N (tauScale N) t)) ∧
-        (∀ z z', c.primB N (tauScale N) t z z' = c.primB N (tauScale N) t z' z) ∧
-        (∀ z, ∫ z', c.primB N (tauScale N) t z z' ∂(vlasovMeasure c.f t) = 0)) ∧
-      (∀ z, Integrable (fun z' => |c.primP N (tauScale N) t z z'| +
-          tauScale N * |c.primB N (tauScale N) t z z'| + ‖c.gP N (tauScale N) t z z'‖)
-          (vlasovMeasure c.f t)) ∧
-      (∀ z', Integrable (fun z => |c.primP N (tauScale N) t z z'| +
-          tauScale N * |c.primB N (tauScale N) t z z'| + ‖c.gP N (tauScale N) t z z'‖)
-          (vlasovMeasure c.f t)) := by
-  sorry
-
 /-- `h^Q` is symmetric for odd `Q`. -/
 theorem hQ_symm (ψ : Phase → Pos) (Q : Pos → Pos) (hQo : ∀ x, Q (-x) = -Q x) (z z' : Phase) :
     hQ ψ Q z z' = hQ ψ Q z' z := by
@@ -628,11 +605,13 @@ theorem UQ_integral_second (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : 
 noncomputable abbrev AvgCtx.Qhi (c : AvgCtx) (N : ℕ) (x : Pos) : Pos :=
   maxCutoffKernel c.ω (shortCutoff N) x - c.Ktau N x
 
+/-- `K_ρ` is odd. -/
 theorem maxCutoffKernel_neg (ω ρ : ℝ) (x : Pos) :
     maxCutoffKernel ω ρ (-x) = -maxCutoffKernel ω ρ x := by
   unfold maxCutoffKernel
   rw [norm_neg, smul_neg]
 
+/-- `‖K_ρ(x)‖ = |x|⁻²` for `|x| ≥ ρ`. -/
 theorem maxCutoffKernel_norm_eq {ω ρ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {x : Pos}
     (hx : ρ ≤ ‖x‖) (hρ : 0 < ρ) : ‖maxCutoffKernel ω ρ x‖ = (‖x‖ ^ 2)⁻¹ := by
   have hω1 : |ω| = 1 := by
@@ -813,6 +792,7 @@ theorem kernel_moment_le {c' C : ℝ} (hc' : 0 < c') :
         rw [hint] at key
         linarith
 
+/-- Annulus integral for the `L¹` row bound of `K_ε - K^τ`. -/
 theorem annulus_p1 {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1 ≤ 1 := by
   have : ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 1 = ∫ r in Set.Ioc τ 1, (1 : ℝ) := by
@@ -823,6 +803,7 @@ theorem annulus_p1 {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     ENNReal.toReal_ofReal (by linarith)]
   linarith
 
+/-- Annulus integral for the `L²` row bound of `K_ε - K^τ` (`≲ 1/τ`). -/
 theorem annulus_p2 {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2 ≤ 1 / τ := by
   have : ∫ r in Set.Ioc τ 1, r ^ 2 * ((r ^ 2)⁻¹) ^ 2 = ∫ r in τ..1, r ^ (-2 : ℤ) := by
@@ -1048,6 +1029,553 @@ theorem measurable_UQ (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : Phase
     exact this.measurable.comp measurable_fst
   unfold Function.uncurry UQ
   exact ((hm.sub h1).sub h2).add measurable_const
+
+/-- Clamped time. -/
+def clampT (l s : ℝ) : ℝ := max 0 (min s l)
+
+/-- Clamping of time is continuous. -/
+theorem continuous_clampT (l : ℝ) : Continuous (clampT l) := by
+  unfold clampT; fun_prop
+
+/-- Clamped time lies in `[0, l]`. -/
+theorem clampT_mem {l : ℝ} (hl : 0 ≤ l) (s : ℝ) : clampT l s ∈ Set.Icc 0 l := by
+  unfold clampT
+  exact ⟨le_max_left _ _, max_le hl (min_le_right _ _)⟩
+
+/-- Clamping is the identity on `[0, l]`. -/
+theorem clampT_of_mem {l s : ℝ} (hs : s ∈ Set.Icc 0 l) : clampT l s = s := by
+  unfold clampT
+  rw [min_eq_left hs.2, max_eq_right hs.1]
+
+/-- The doubly centred kernel built from a time-dependent kernel `h` and a flow `ζ`
+(abstract form of `U^Q_{t+s}(z_s, z'_s)` with the centring measure transported to `μ`). -/
+noncomputable def Wabs (μ : Measure Phase) (h : ℝ → Phase → Phase → ℝ) (ζ : ℝ → Phase → Phase)
+    (s : ℝ) (a b : Phase) : ℝ :=
+  h s a b - ∫ w, h s (ζ s w) b ∂μ - ∫ w, h s a (ζ s w) ∂μ + ∫ w, ∫ w', h s (ζ s w) (ζ s w') ∂μ ∂μ
+
+/-- `Wabs` is jointly continuous (dominated convergence against the fixed probability `μ`). -/
+theorem Wabs_continuous (μ : Measure Phase) [IsProbabilityMeasure μ] (h : ℝ → Phase → Phase → ℝ)
+    (ζ : ℝ → Phase → Phase) {M : ℝ} (hc : Continuous fun p : ℝ × Phase × Phase => h p.1 p.2.1 p.2.2)
+    (hζ : Continuous fun p : ℝ × Phase => ζ p.1 p.2) (hb : ∀ s a b, |h s a b| ≤ M) :
+    Continuous fun p : ℝ × Phase × Phase => Wabs μ h ζ p.1 p.2.1 p.2.2 := by
+  have hbn : ∀ s a b, ‖h s a b‖ ≤ M := fun s a b => by simpa [Real.norm_eq_abs] using hb s a b
+  -- second term
+  have c2 : Continuous fun p : ℝ × Phase => ∫ w, h p.1 (ζ p.1 w) p.2 ∂μ := by
+    refine continuous_of_dominated (bound := fun _ => M) (fun p => ?_) (fun p => ?_)
+      (integrable_const _) (Filter.Eventually.of_forall fun w => ?_)
+    · exact (Continuous.aestronglyMeasurable (by
+        have : Continuous fun w => h p.1 (ζ p.1 w) p.2 :=
+          hc.comp (continuous_const.prodMk ((hζ.comp (continuous_const.prodMk continuous_id)).prodMk
+            continuous_const))
+        exact this))
+    · exact Filter.Eventually.of_forall fun w => hbn _ _ _
+    · exact hc.comp (continuous_fst.prodMk ((hζ.comp (continuous_fst.prodMk continuous_const)).prodMk
+        continuous_snd))
+  have c3 : Continuous fun p : ℝ × Phase => ∫ w, h p.1 p.2 (ζ p.1 w) ∂μ := by
+    refine continuous_of_dominated (bound := fun _ => M) (fun p => ?_) (fun p => ?_)
+      (integrable_const _) (Filter.Eventually.of_forall fun w => ?_)
+    · exact (Continuous.aestronglyMeasurable (by
+        have : Continuous fun w => h p.1 p.2 (ζ p.1 w) :=
+          hc.comp (continuous_const.prodMk (continuous_const.prodMk
+            (hζ.comp (continuous_const.prodMk continuous_id))))
+        exact this))
+    · exact Filter.Eventually.of_forall fun w => hbn _ _ _
+    · exact hc.comp (continuous_fst.prodMk (continuous_snd.prodMk
+        (hζ.comp (continuous_fst.prodMk continuous_const))))
+  have c4i : Continuous fun p : ℝ × Phase => ∫ w', h p.1 (ζ p.1 p.2) (ζ p.1 w') ∂μ := by
+    refine continuous_of_dominated (bound := fun _ => M) (fun p => ?_) (fun p => ?_)
+      (integrable_const _) (Filter.Eventually.of_forall fun w => ?_)
+    · exact (Continuous.aestronglyMeasurable (by
+        have : Continuous fun w => h p.1 (ζ p.1 p.2) (ζ p.1 w) :=
+          hc.comp (continuous_const.prodMk (continuous_const.prodMk
+            (hζ.comp (continuous_const.prodMk continuous_id))))
+        exact this))
+    · exact Filter.Eventually.of_forall fun w => hbn _ _ _
+    · exact hc.comp (continuous_fst.prodMk ((hζ).comp (continuous_id)|>.prodMk
+        (hζ.comp (continuous_fst.prodMk continuous_const))))
+  have c4 : Continuous fun s : ℝ => ∫ w, ∫ w', h s (ζ s w) (ζ s w') ∂μ ∂μ := by
+    refine continuous_of_dominated (bound := fun _ => M) (fun s => ?_) (fun s => ?_)
+      (integrable_const _) (Filter.Eventually.of_forall fun w => ?_)
+    · exact (c4i.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+    · refine Filter.Eventually.of_forall fun w => ?_
+      have := norm_integral_le_of_norm_le_const (μ := μ) (f := fun w' => h s (ζ s w) (ζ s w'))
+        (C := M) (Filter.Eventually.of_forall fun w' => hbn _ _ _)
+      simpa using this
+    · exact c4i.comp (continuous_id.prodMk continuous_const)
+  unfold Wabs
+  refine (((hc.sub ?_).sub ?_).add ?_)
+  · exact c2.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
+  · exact c3.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
+  · exact c4.comp continuous_fst
+
+/-- `|Wabs| ≤ 4M` for a kernel bounded by `M`. -/
+theorem Wabs_abs_le (μ : Measure Phase) [IsProbabilityMeasure μ] (h : ℝ → Phase → Phase → ℝ)
+    (ζ : ℝ → Phase → Phase) {M : ℝ} (hb : ∀ s a b, |h s a b| ≤ M) (s : ℝ) (a b : Phase) :
+    |Wabs μ h ζ s a b| ≤ 4 * M := by
+  have hbn : ∀ s a b, ‖h s a b‖ ≤ M := fun s a b => by simpa [Real.norm_eq_abs] using hb s a b
+  have i1 : |∫ w, h s (ζ s w) b ∂μ| ≤ M := by
+    have := norm_integral_le_of_norm_le_const (μ := μ) (f := fun w => h s (ζ s w) b) (C := M)
+      (Filter.Eventually.of_forall fun w => hbn _ _ _)
+    simpa using this
+  have i2 : |∫ w, h s a (ζ s w) ∂μ| ≤ M := by
+    have := norm_integral_le_of_norm_le_const (μ := μ) (f := fun w => h s a (ζ s w)) (C := M)
+      (Filter.Eventually.of_forall fun w => hbn _ _ _)
+    simpa using this
+  have i3 : |∫ w, ∫ w', h s (ζ s w) (ζ s w') ∂μ ∂μ| ≤ M := by
+    have := norm_integral_le_of_norm_le_const (μ := μ)
+      (f := fun w => ∫ w', h s (ζ s w) (ζ s w') ∂μ) (C := M)
+      (Filter.Eventually.of_forall fun w => by
+        have := norm_integral_le_of_norm_le_const (μ := μ) (f := fun w' => h s (ζ s w) (ζ s w'))
+          (C := M) (Filter.Eventually.of_forall fun w' => hbn _ _ _)
+        simpa using this)
+    simpa using this
+  have := hb s a b
+  unfold Wabs
+  rw [abs_le] at *
+  constructor <;> linarith [i1.1, i1.2, i2.1, i2.2, i3.1, i3.2, this.1, this.2]
+
+/-- The time-dependent pair function with clamped time, `h^Q_{t + clamp s}`. -/
+noncomputable def hhC (c : AvgCtx) (t l : ℝ) (Q : Pos → Pos) (s : ℝ) (a b : Phase) : ℝ :=
+  hQ (c.ψ (t + clampT l s)) Q a b
+
+/-- The path with clamped time. -/
+noncomputable def zetaC (c : AvgCtx) (t l : ℝ) (s : ℝ) (w : Phase) : Phase :=
+  c.pathAt t (clampT l s) w
+
+/-- `hhC` is jointly continuous in `(s, a, b)`. -/
+theorem hhC_continuous {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 ≤ l)
+    (hl1 : l ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) :
+    Continuous fun p : ℝ × Phase × Phase => hhC c t l Q p.1 p.2.1 p.2.2 := by
+  have hτm : ∀ s, t + clampT l s ∈ Set.Icc (-1 : ℝ) (T + 1) := fun s => by
+    have := clampT_mem hl0 s
+    exact ⟨by linarith [ht.1, this.1], by linarith [ht.2, this.2]⟩
+  have hψc : Continuous fun p : ℝ × Phase => c.ψ (t + clampT l p.1) p.2 :=
+    adm.psi.continuousOn.comp_continuous
+      ((continuous_const.add ((continuous_clampT l).comp continuous_fst)).prodMk continuous_snd)
+      (fun p => ⟨hτm p.1, Set.mem_univ _⟩)
+  unfold hhC hQ
+  have h1 : Continuous fun p : ℝ × Phase × Phase => c.ψ (t + clampT l p.1) p.2.1 :=
+    hψc.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
+  have h2 : Continuous fun p : ℝ × Phase × Phase => c.ψ (t + clampT l p.1) p.2.2 :=
+    hψc.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
+  exact (h1.sub h2).inner (hQc.comp ((continuous_fst.comp (continuous_fst.comp continuous_snd)).sub
+    (continuous_fst.comp (continuous_snd.comp continuous_snd))))
+
+/-- The clamped path is jointly continuous in `(s, w)`. -/
+theorem zetaC_continuous {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) (t l : ℝ) :
+    Continuous fun p : ℝ × Phase => zetaC c t l p.1 p.2 := by
+  unfold zetaC
+  exact (AvgCtx.continuous_pathAt_joint hω hcω adm t).comp
+    (((continuous_clampT l).comp continuous_fst).prodMk continuous_snd)
+
+/-- `|hhC| ≤ 2ΨB`. -/
+theorem hhC_abs_le {c : AvgCtx} {T c' C Ψ : ℝ} (adm : c.Admissible T c' C Ψ) {t : ℝ}
+    (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l ≤ 1) {Q : Pos → Pos} {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) (s : ℝ) (a b : Phase) :
+    |hhC c t l Q s a b| ≤ (Ψ + Ψ) * B := by
+  have := clampT_mem hl0 s
+  have hmem : t + clampT l s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1, this.1], by linarith [ht.2, this.2]⟩
+  exact abs_hQ_le _ Q (adm.psi.bound _ hmem) hQb a b
+
+/-- `U^Q_{t+s} = Wabs` on `[0,l]`: the centring measure `μ_{t+s}` is `μ_t` transported along the path (`AvgCtx.map_pathAt`). -/
+theorem Ukernel_eq_Wabs {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 ≤ l)
+    (hl1 : l ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) {s : ℝ} (hs : s ∈ Set.Icc 0 l)
+    (a b : Phase) :
+    c.Ukernel Q (t + s) a b =
+      Wabs (vlasovMeasure c.f t) (hhC c t l Q) (zetaC c t l) s a b := by
+  have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hts : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  have hmap := AvgCtx.map_pathAt hω' adm htm hts
+  have hcl : clampT l s = s := clampT_of_mem hs
+  have hψc : Continuous (c.ψ (t + s)) := (adm.psi.contDiff _ hts).continuous
+  have hpc : Continuous (c.pathAt t s) := AvgCtx.continuous_pathAt adm t |> fun _ => by
+    exact (AvgCtx.continuous_pathAt_joint hω hcω adm t).comp (continuous_const.prodMk continuous_id)
+  have hm : Measurable (fun p : Phase × Phase => hQ (c.ψ (t + s)) Q p.1 p.2) :=
+    measurable_hQ _ Q hψc.measurable hQc.measurable
+  have hcontr : Continuous fun p : Phase × Phase => hQ (c.ψ (t + s)) Q p.1 p.2 := by
+    unfold hQ
+    exact ((hψc.comp continuous_fst).sub (hψc.comp continuous_snd)).inner
+      (hQc.comp ((continuous_fst.comp continuous_fst).sub (continuous_fst.comp continuous_snd)))
+  unfold AvgCtx.Ukernel UQ projFirst projSecond Wabs hhC zetaC
+  rw [hcl, ← hmap]
+  haveI : IsProbabilityMeasure ((vlasovMeasure c.f t).map (c.pathAt t s)) := by
+    rw [hmap]; exact vlasovMeasure_isProbability (adm.bounds _ hts)
+  have e1 : ∀ F : Phase → ℝ, AEStronglyMeasurable F ((vlasovMeasure c.f t).map (c.pathAt t s)) →
+      ∫ w, F w ∂((vlasovMeasure c.f t).map (c.pathAt t s)) =
+        ∫ w, F (c.pathAt t s w) ∂(vlasovMeasure c.f t) := fun F hF =>
+    integral_map hpc.aemeasurable hF
+  have m1 : AEStronglyMeasurable (fun w => hQ (c.ψ (t + s)) Q w b)
+      ((vlasovMeasure c.f t).map (c.pathAt t s)) :=
+    (hcontr.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+  have m2 : AEStronglyMeasurable (fun w => hQ (c.ψ (t + s)) Q a w)
+      ((vlasovMeasure c.f t).map (c.pathAt t s)) :=
+    (hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+  have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (c.ψ (t + s)) Q w w'
+      ∂((vlasovMeasure c.f t).map (c.pathAt t s)))
+      ((vlasovMeasure c.f t).map (c.pathAt t s)) := by
+    have := hm.stronglyMeasurable.integral_prod_right'
+      (ν := (vlasovMeasure c.f t).map (c.pathAt t s))
+    exact this.aestronglyMeasurable
+  have e4 : ∀ w, ∫ w', hQ (c.ψ (t + s)) Q (c.pathAt t s w) w'
+      ∂((vlasovMeasure c.f t).map (c.pathAt t s)) =
+      ∫ w', hQ (c.ψ (t + s)) Q (c.pathAt t s w) (c.pathAt t s w') ∂(vlasovMeasure c.f t) := by
+    intro w
+    exact e1 (fun w' => hQ (c.ψ (t + s)) Q (c.pathAt t s w) w')
+      ((hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
+  rw [e1 _ m1, e1 _ m2, e1 _ m3]
+  simp only [e4]
+
+/-- The weighted time integral `∫_0^l w(s) U^Q_{t+s}(z_s, z'_s) ds`. -/
+noncomputable def AvgCtx.weighted (c : AvgCtx) (Q : Pos → Pos) (w : ℝ → ℝ) (l t : ℝ)
+    (z z' : Phase) : ℝ :=
+  ∫ s in (0 : ℝ)..l, w s * c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z')
+
+/-- The weighted integral through `Wabs`. -/
+theorem weighted_eq {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 ≤ l)
+    (hl1 : l ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) (w : ℝ → ℝ) (z z' : Phase) :
+    c.weighted Q w l t z z' = ∫ s in (0 : ℝ)..l, w s *
+      Wabs (vlasovMeasure c.f t) (hhC c t l Q) (zetaC c t l) s (zetaC c t l s z) (zetaC c t l s z') := by
+  unfold AvgCtx.weighted
+  refine intervalIntegral.integral_congr fun s hs => ?_
+  rw [Set.uIcc_of_le hl0] at hs
+  rw [Ukernel_eq_Wabs hω hcω adm ht hl0 hl1 hQc hs]
+  simp only [zetaC, clampT_of_mem hs]
+
+/-- `(z,z') ↦ ∫_0^l w(s) U^Q_{t+s}(z_s,z'_s) ds` is jointly continuous. -/
+theorem weighted_continuous {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))
+    (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ}
+    (hl0 : 0 ≤ l) (hl1 : l ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) {w : ℝ → ℝ} (hw : Continuous w) :
+    Continuous fun p : Phase × Phase => c.weighted Q w l t p.1 p.2 := by
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  haveI := vlasovMeasure_isProbability (adm.bounds t htm)
+  have hWc := Wabs_continuous (vlasovMeasure c.f t) (hhC c t l Q) (zetaC c t l)
+    (hhC_continuous hω hcω adm ht hl0 hl1 hQc) (zetaC_continuous hω hcω adm t l)
+    (hhC_abs_le adm ht hl0 hl1 hQb)
+  have hζ := zetaC_continuous hω hcω adm t l
+  obtain ⟨F, hF⟩ : ∃ F : Phase × Phase → ℝ → ℝ, F = fun p s => w s *
+      Wabs (vlasovMeasure c.f t) (hhC c t l Q) (zetaC c t l) s (zetaC c t l s p.1)
+        (zetaC c t l s p.2) := ⟨_, rfl⟩
+  have hFc : Continuous (Function.uncurry F) := by
+    have h1 : Continuous fun q : (Phase × Phase) × ℝ => w q.2 := hw.comp continuous_snd
+    have hmap : Continuous fun q : (Phase × Phase) × ℝ =>
+        (q.2, (zetaC c t l q.2 q.1.1, zetaC c t l q.2 q.1.2)) :=
+      continuous_snd.prodMk ((hζ.comp (continuous_snd.prodMk
+        (continuous_fst.comp continuous_fst))).prodMk
+        (hζ.comp (continuous_snd.prodMk (continuous_snd.comp continuous_fst))))
+    have h2 := hWc.comp hmap
+    refine (h1.mul h2).congr fun q => ?_
+    subst hF
+    rfl
+  have heq : (fun p : Phase × Phase => c.weighted Q w l t p.1 p.2) =
+      fun p => ∫ s in (0 : ℝ)..l, F p s := by
+    funext p; rw [hF]; exact weighted_eq hω hcω adm ht hl0 hl1 hQc w p.1 p.2
+  rw [heq]
+  exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hFc 0 l
+
+/-- `|U^Q_{t+s}| ≤ 8ΨB` (`UQ_abs_le`). -/
+theorem Ukernel_abs_le {c : AvgCtx} {T c' C Ψ : ℝ} (adm : c.Admissible T c' C Ψ) {t : ℝ}
+    (ht : t ∈ Set.Icc (0 : ℝ) T) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) {Q : Pos → Pos} {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) (a b : Phase) : |c.Ukernel Q (t + s) a b| ≤ 8 * Ψ * B := by
+  have hmem : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  haveI := vlasovMeasure_isProbability (adm.bounds _ hmem)
+  exact UQ_abs_le (vlasovMeasure c.f (t + s)) (adm.psi.bound _ hmem) hQb a b
+
+/-- Sup bound of the weighted time integral. -/
+theorem weighted_abs_le {c : AvgCtx} {T c' C Ψ : ℝ} (adm : c.Admissible T c' C Ψ) {t : ℝ}
+    (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l ≤ 1) {Q : Pos → Pos} {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) {w : ℝ → ℝ} (hw : ∀ s ∈ Set.Icc (0 : ℝ) l, |w s| ≤ 1) (z z' : Phase) :
+    |c.weighted Q w l t z z'| ≤ 8 * Ψ * B * l := by
+  have hΨ : 0 ≤ 8 * Ψ * B := by
+    have h0 := (norm_nonneg _).trans (hQb 0)
+    have h1 : 0 ≤ Ψ := (norm_nonneg _).trans (adm.psi.bound t ⟨by linarith [ht.1], by linarith [ht.2]⟩ 0)
+    positivity
+  have := intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := l)
+    (f := fun s => w s * c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z'))
+    (C := 8 * Ψ * B) (fun s hs => by
+      rw [Set.uIoc_of_le hl0] at hs
+      have hs' : s ∈ Set.Icc (0 : ℝ) 1 := ⟨hs.1.le, hs.2.trans hl1⟩
+      rw [Real.norm_eq_abs, abs_mul]
+      calc |w s| * |c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z')|
+          ≤ 1 * (8 * Ψ * B) :=
+            mul_le_mul (hw s ⟨hs.1.le, hs.2⟩) (Ukernel_abs_le adm ht hs' hQb _ _) (abs_nonneg _)
+              zero_le_one
+        _ = _ := one_mul _)
+  rw [Real.norm_eq_abs, abs_of_nonneg (by linarith : (0:ℝ) ≤ l - 0)] at this
+  unfold AvgCtx.weighted
+  simpa [mul_comm] using this
+
+/-- The weighted time integral is symmetric for odd `Q`. -/
+theorem weighted_symm {c : AvgCtx} {Q : Pos → Pos} (hQo : ∀ x, Q (-x) = -Q x) (w : ℝ → ℝ)
+    (l t : ℝ) (z z' : Phase) : c.weighted Q w l t z z' = c.weighted Q w l t z' z := by
+  unfold AvgCtx.weighted AvgCtx.Ukernel
+  refine intervalIntegral.integral_congr fun s _ => ?_
+  rw [UQ_symm _ _ _ hQo]
+
+/-- The weighted time integral is centred in `z'` against `μ_t` (Fubini and transport of `μ_t` to `μ_{t+s}`). -/
+theorem weighted_centred {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))
+    (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ}
+    (hl0 : 0 < l) (hl1 : l ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) {B : ℝ}
+    (hQb : ∀ x, ‖Q x‖ ≤ B) {w : ℝ → ℝ} (hw : Continuous w) (z : Phase) :
+    ∫ z', c.weighted Q w l t z z' ∂(vlasovMeasure c.f t) = 0 := by
+  have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  haveI := vlasovMeasure_isProbability (adm.bounds t htm)
+  set μ := vlasovMeasure c.f t with hμ
+  have hWc := Wabs_continuous μ (hhC c t l Q) (zetaC c t l)
+    (hhC_continuous hω hcω adm ht hl0.le hl1 hQc) (zetaC_continuous hω hcω adm t l)
+    (hhC_abs_le adm ht hl0.le hl1 hQb)
+  have hζ := zetaC_continuous hω hcω adm t l
+  set M := (Ψ + Ψ) * B
+  -- the integrand as a jointly continuous function of `(z', s)`
+  obtain ⟨F, hF⟩ : ∃ F : Phase → ℝ → ℝ, F = fun z' s => w (clampT l s) *
+      Wabs μ (hhC c t l Q) (zetaC c t l) s (zetaC c t l s z) (zetaC c t l s z') := ⟨_, rfl⟩
+  have hFc : Continuous (Function.uncurry F) := by
+    have h1 : Continuous fun q : Phase × ℝ => w (clampT l q.2) :=
+      hw.comp ((continuous_clampT l).comp continuous_snd)
+    have hmap : Continuous fun q : Phase × ℝ =>
+        (q.2, (zetaC c t l q.2 z, zetaC c t l q.2 q.1)) :=
+      continuous_snd.prodMk ((hζ.comp (continuous_snd.prodMk continuous_const)).prodMk
+        (hζ.comp (continuous_snd.prodMk continuous_fst)))
+    have h2 := hWc.comp hmap
+    refine (h1.mul h2).congr fun q => ?_
+    subst hF
+    rfl
+  have heq : ∀ z', c.weighted Q w l t z z' = ∫ s in Set.Ioc 0 l, F z' s := by
+    intro z'
+    rw [weighted_eq hω hcω adm ht hl0.le hl1 hQc, intervalIntegral.integral_of_le hl0.le, hF]
+    refine setIntegral_congr_fun measurableSet_Ioc fun s hs => ?_
+    simp only [clampT_of_mem (⟨hs.1.le, hs.2⟩ : s ∈ Set.Icc 0 l), hμ]
+  simp_rw [heq]
+  -- Fubini
+  haveI : IsFiniteMeasure (volume.restrict (Set.Ioc (0 : ℝ) l)) :=
+    ⟨by rw [Measure.restrict_apply_univ]; simp⟩
+  obtain ⟨Kw, hKw⟩ : ∃ Kw : ℝ, ∀ s ∈ Set.Icc (0 : ℝ) l, ‖w s‖ ≤ Kw :=
+    (isCompact_Icc (a := (0 : ℝ)) (b := l)).exists_bound_of_continuousOn hw.continuousOn
+  have hbd : ∀ z' s, ‖Function.uncurry F (z', s)‖ ≤ Kw * (4 * M) := by
+    intro z' s
+    have h1 := hKw (clampT l s) (clampT_mem hl0.le s)
+    have h2 := Wabs_abs_le μ (hhC c t l Q) (zetaC c t l) (hhC_abs_le adm ht hl0.le hl1 hQb) s
+      (zetaC c t l s z) (zetaC c t l s z')
+    simp only [Function.uncurry, hF, norm_mul, Real.norm_eq_abs]
+    have h1' : |w (clampT l s)| ≤ Kw := by simpa using h1
+    exact mul_le_mul h1' h2 (abs_nonneg _) ((norm_nonneg _).trans h1)
+  have hint : Integrable (Function.uncurry F) (μ.prod (volume.restrict (Set.Ioc (0 : ℝ) l))) :=
+    Integrable.of_bound hFc.aestronglyMeasurable (Kw * (4 * M))
+      (Filter.Eventually.of_forall fun q => hbd q.1 q.2)
+  rw [integral_integral_swap hint]
+  have hz : ∀ s ∈ Set.Ioc (0 : ℝ) l, ∫ z', F z' s ∂μ = 0 := by
+    intro s hs
+    have hsI : s ∈ Set.Icc 0 l := ⟨hs.1.le, hs.2⟩
+    have hs1 : s ∈ Set.Icc (0 : ℝ) 1 := ⟨hs.1.le, hs.2.trans hl1⟩
+    have hts : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs1.2]⟩
+    have hmap := AvgCtx.map_pathAt hω' adm htm hts
+    haveI : IsProbabilityMeasure (vlasovMeasure c.f (t + s)) :=
+      vlasovMeasure_isProbability (adm.bounds _ hts)
+    have hpc : Continuous (c.pathAt t s) :=
+      (AvgCtx.continuous_pathAt_joint hω hcω adm t).comp (continuous_const.prodMk continuous_id)
+    have hψc : Continuous (c.ψ (t + s)) := (adm.psi.contDiff _ hts).continuous
+    have hQmeas := measurable_UQ (vlasovMeasure c.f (t + s)) (c.ψ (t + s)) Q hψc.measurable
+      hQc.measurable
+    have hFs : ∀ z', F z' s = w s * c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z') := by
+      intro z'
+      simp only [hF, clampT_of_mem hsI]
+      rw [Ukernel_eq_Wabs hω hcω adm ht hl0.le hl1 hQc hsI]
+      simp only [zetaC, clampT_of_mem hsI, hμ]
+    simp_rw [hFs]
+    rw [integral_const_mul]
+    have : ∫ z', c.Ukernel Q (t + s) (c.pathAt t s z) (c.pathAt t s z') ∂μ = 0 := by
+      have e := integral_map (μ := μ) (φ := c.pathAt t s) hpc.aemeasurable
+        (f := fun w' => c.Ukernel Q (t + s) (c.pathAt t s z) w')
+        ((hQmeas.comp (measurable_prodMk_left (x := c.pathAt t s z))).aestronglyMeasurable.mono_ac
+          (by rw [hmap]))
+      rw [← e, hmap]
+      exact UQ_integral_second (vlasovMeasure c.f (t + s)) (c.ψ (t + s)) Q hψc.measurable
+        (adm.psi.bound _ hts) hQc.measurable hQb _
+    rw [this, mul_zero]
+  rw [setIntegral_congr_fun measurableSet_Ioc hz]
+  simp
+
+/-- `z' ↦ ∇_v F(z, z')` is measurable for jointly continuous `F` (`measurable_fderiv_with_param`). -/
+theorem measurable_gradV_second {F : Phase → Phase → ℝ}
+    (hF : Continuous fun p : Phase × Phase => F p.1 p.2) (z : Phase) :
+    Measurable fun z' => gradV F z z' := by
+  have hc : Continuous (Function.uncurry fun (z' : Phase) (v : Pos) => F (z.1, v) z') :=
+    hF.comp ((continuous_const.prodMk (continuous_snd)).prodMk continuous_fst)
+  have h := measurable_fderiv_with_param ℝ hc
+  have h2 : Measurable fun p : Phase × Pos => (InnerProductSpace.toDual ℝ Pos).symm
+      (fderiv ℝ (fun v : Pos => F (z.1, v) p.1) p.2) :=
+    (InnerProductSpace.toDual ℝ Pos).symm.continuous.measurable.comp h
+  exact h2.comp (measurable_id.prodMk measurable_const)
+
+/-- `z ↦ ∇_v F(z, z')` is measurable for jointly continuous `F`. -/
+theorem measurable_gradV_first {F : Phase → Phase → ℝ}
+    (hF : Continuous fun p : Phase × Phase => F p.1 p.2) (z' : Phase) :
+    Measurable fun z => gradV F z z' := by
+  have hc : Continuous (Function.uncurry fun (x : Pos) (v : Pos) => F (x, v) z') :=
+    hF.comp ((continuous_fst.prodMk continuous_snd).prodMk continuous_const)
+  have h := measurable_fderiv_with_param ℝ hc
+  have h2 : Measurable fun p : Pos × Pos => (InnerProductSpace.toDual ℝ Pos).symm
+      (fderiv ℝ (fun v : Pos => F (p.1, v) z') p.2) :=
+    (InnerProductSpace.toDual ℝ Pos).symm.continuous.measurable.comp h
+  exact h2
+
+/-- `K_ρ` is continuous for `ρ > 0`. -/
+theorem maxCutoffKernel_continuous (ω : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
+    Continuous (maxCutoffKernel ω ρ) := by
+  unfold maxCutoffKernel
+  have hi : Continuous fun x : Pos => (max ‖x‖ ρ ^ 3)⁻¹ := by
+    refine Continuous.inv₀ ((continuous_norm.max continuous_const).pow 3) (fun x => ?_)
+    have := lt_of_lt_of_le hρ (le_max_right ‖x‖ ρ); positivity
+  exact (continuous_const.mul hi).smul continuous_id
+
+/-- `K^τ` is continuous. -/
+theorem Ktau_continuous {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {c : AvgCtx} (hc : c.χ = χ) {N : ℕ}
+    (hN : 1 ≤ N) : Continuous (c.Ktau N) := by
+  have hτ := tauScale_pos hN
+  unfold AvgCtx.Ktau
+  rw [hc]
+  exact (hχ.contDiff.continuous.comp (continuous_norm.div_const _)).smul
+    (maxCutoffKernel_continuous c.ω (shortCutoff_pos hN))
+
+/-- `K^τ` is odd. -/
+theorem Ktau_odd (c : AvgCtx) (N : ℕ) (x : Pos) : c.Ktau N (-x) = -c.Ktau N x := by
+  unfold AvgCtx.Ktau
+  rw [norm_neg, maxCutoffKernel_neg, smul_neg]
+
+/-- `P^l` through the weighted time integral. -/
+theorem primP_eq (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phase) :
+    c.primP N l t z z' = (N : ℝ)⁻¹ * c.weighted (c.Ktau N) (fun s => 1 - s / l) l t z z' := rfl
+
+/-- `B^l` through the weighted time integral. -/
+theorem primB_eq (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phase) :
+    c.primB N l t z z' = ((N : ℝ) * l)⁻¹ * c.weighted (c.Ktau N) (fun _ => 1) l t z z' := by
+  unfold AvgCtx.primB AvgCtx.primBQ AvgCtx.weighted
+  simp only [one_mul]
+
+/-- Structure of `P^τ`, `B^τ`: jointly measurable, symmetric (`Q` odd, `U^Q` symmetric, the path
+map is the same in both variables), centred (`∫ P(z,z') dμ_t(z') = 0`: `z' ↦ z'_s` pushes `μ_t` to
+`μ_{t+s}` by `Infra/VP/Transport`, and `U_{t+s}` is centred for `μ_{t+s}`), and the integrand of
+`eq:rows` is integrable in each variable (`‖g^τ‖` is measurable as `fderiv` of a jointly continuous
+family, `measurable_fderiv_with_param`, and bounded by `gP_crude_bound`).  `P^τ`, `B^τ` are jointly
+continuous: the time integrand is `w(s) W(s, z_s, z'_s)` with `W` the doubly centred kernel written
+through the transported measure `μ_t` (`Wabs`), continuous by dominated convergence. -/
+theorem primPB_struct :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      (Measurable (Function.uncurry (c.primP N (tauScale N) t)) ∧
+        (∀ z z', c.primP N (tauScale N) t z z' = c.primP N (tauScale N) t z' z) ∧
+        (∀ z, ∫ z', c.primP N (tauScale N) t z z' ∂(vlasovMeasure c.f t) = 0)) ∧
+      (Measurable (Function.uncurry (c.primB N (tauScale N) t)) ∧
+        (∀ z z', c.primB N (tauScale N) t z z' = c.primB N (tauScale N) t z' z) ∧
+        (∀ z, ∫ z', c.primB N (tauScale N) t z z' ∂(vlasovMeasure c.f t) = 0)) ∧
+      (∀ z, Integrable (fun z' => |c.primP N (tauScale N) t z z'| +
+          tauScale N * |c.primB N (tauScale N) t z z'| + ‖c.gP N (tauScale N) t z z'‖)
+          (vlasovMeasure c.f t)) ∧
+      (∀ z', Integrable (fun z => |c.primP N (tauScale N) t z z'| +
+          tauScale N * |c.primB N (tauScale N) t z z'| + ‖c.gP N (tauScale N) t z z'‖)
+          (vlasovMeasure c.f t)) := by
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨κ, N₁, hg⟩ := gP_crude_bound χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨max 1 N₁, ?_⟩
+  intro N hN c hc t ht
+  obtain ⟨hc1, hc2, adm⟩ := hc
+  have hN1 : 1 ≤ N := (le_max_left _ _).trans hN
+  have hN2 : N₁ ≤ N := (le_max_right _ _).trans hN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hτ := tauScale_pos hN1
+  have hτ1 := tauScale_le_one hN1
+  have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  haveI := vlasovMeasure_isProbability (adm.bounds t htm)
+  set l := tauScale N with hl
+  have hQc := Ktau_continuous hχ hc1 hN1
+  have hQo := Ktau_odd c N
+  obtain ⟨hKb, -⟩ := Ktau_bound_lipschitz hχ |>.choose_spec.2 c hc1 ω hω hc2 N hN1
+  set B := 1 / shortCutoff N ^ 2 with hB
+  have hw1 : Continuous fun s : ℝ => 1 - s / l := continuous_const.sub (continuous_id.div_const _)
+  have hw1b : ∀ s ∈ Set.Icc (0 : ℝ) l, |1 - s / l| ≤ 1 := by
+    intro s hs
+    rw [abs_le]
+    have : s / l ≤ 1 := (div_le_one hτ).2 hs.2
+    have : 0 ≤ s / l := div_nonneg hs.1 hτ.le
+    constructor <;> linarith
+  have hwc : ∀ (w : ℝ → ℝ), Continuous w → Continuous fun p : Phase × Phase =>
+      c.weighted (c.Ktau N) w l t p.1 p.2 := fun w hw =>
+    weighted_continuous hω hc2 adm ht hτ.le hτ1 hQc hKb hw
+  have hPc : Continuous fun p : Phase × Phase => c.primP N l t p.1 p.2 := by
+    simp_rw [primP_eq]
+    exact continuous_const.mul (hwc _ hw1)
+  have hBc : Continuous fun p : Phase × Phase => c.primB N l t p.1 p.2 := by
+    simp_rw [primB_eq]
+    exact continuous_const.mul (hwc _ continuous_const)
+  have hPsym : ∀ z z', c.primP N l t z z' = c.primP N l t z' z := by
+    intro z z'; rw [primP_eq, primP_eq, weighted_symm hQo]
+  have hBsym : ∀ z z', c.primB N l t z z' = c.primB N l t z' z := by
+    intro z z'; rw [primB_eq, primB_eq, weighted_symm hQo]
+  have hPcen : ∀ z, ∫ z', c.primP N l t z z' ∂(vlasovMeasure c.f t) = 0 := by
+    intro z
+    simp_rw [primP_eq]
+    rw [integral_const_mul, weighted_centred hω hc2 adm ht hτ hτ1 hQc hKb hw1 z, mul_zero]
+  have hBcen : ∀ z, ∫ z', c.primB N l t z z' ∂(vlasovMeasure c.f t) = 0 := by
+    intro z
+    simp_rw [primB_eq]
+    rw [integral_const_mul, weighted_centred hω hc2 adm ht hτ hτ1 hQc hKb continuous_const z,
+      mul_zero]
+  -- bounds
+  have hPb : ∀ z z', |c.primP N l t z z'| ≤ (N : ℝ)⁻¹ * (8 * Ψ * B * l) := by
+    intro z z'
+    rw [primP_eq, abs_mul, abs_of_nonneg (by positivity)]
+    exact mul_le_mul_of_nonneg_left (weighted_abs_le adm ht hτ.le hτ1 hKb hw1b z z') (by positivity)
+  have hBb : ∀ z z', |c.primB N l t z z'| ≤ ((N : ℝ) * l)⁻¹ * (8 * Ψ * B * l) := by
+    intro z z'
+    rw [primB_eq, abs_mul, abs_of_nonneg (by positivity)]
+    exact mul_le_mul_of_nonneg_left (weighted_abs_le adm ht hτ.le hτ1 hKb
+      (fun s _ => by simp) z z') (by positivity)
+  have hgb := hg N hN2 c ⟨hc1, hc2, adm⟩ t ht l (Or.inr rfl)
+  refine ⟨⟨hPc.measurable, hPsym, hPcen⟩, ⟨hBc.measurable, hBsym, hBcen⟩, ?_, ?_⟩
+  · intro z
+    have hP : Measurable fun z' => c.primP N l t z z' :=
+      (hPc.comp (continuous_const.prodMk continuous_id)).measurable
+    have hBm : Measurable fun z' => c.primB N l t z z' :=
+      (hBc.comp (continuous_const.prodMk continuous_id)).measurable
+    have hG : Measurable fun z' => c.gP N l t z z' :=
+      measurable_gradV_second hPc z
+    refine Integrable.add (Integrable.add ?_ ?_) ?_
+    · exact Integrable.of_bound hP.abs.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z' => by
+          rw [Real.norm_eq_abs, abs_abs]; exact hPb z z')
+    · exact (Integrable.of_bound hBm.abs.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z' => by
+          rw [Real.norm_eq_abs, abs_abs]; exact hBb z z')).const_mul _
+    · exact Integrable.of_bound hG.norm.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z' => by rw [norm_norm]; exact hgb z z')
+  · intro z'
+    have hP : Measurable fun z => c.primP N l t z z' :=
+      (hPc.comp (continuous_id.prodMk continuous_const)).measurable
+    have hBm : Measurable fun z => c.primB N l t z z' :=
+      (hBc.comp (continuous_id.prodMk continuous_const)).measurable
+    have hG : Measurable fun z => c.gP N l t z z' :=
+      measurable_gradV_first hPc z'
+    refine Integrable.add (Integrable.add ?_ ?_) ?_
+    · exact Integrable.of_bound hP.abs.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z => by
+          rw [Real.norm_eq_abs, abs_abs]; exact hPb z z')
+    · exact (Integrable.of_bound hBm.abs.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z => by
+          rw [Real.norm_eq_abs, abs_abs]; exact hBb z z')).const_mul _
+    · exact Integrable.of_bound hG.norm.aestronglyMeasurable _
+        (Filter.Eventually.of_forall fun z => by rw [norm_norm]; exact hgb z z')
+
 
 /-- Structure and bounds of `U^{K_ε - K^τ}`: measurable, symmetric, centred, row/column `L¹` norms
 `≲ 1`, row `L²` norm squared `≲ 1/τ`, sup `≲ τ⁻²`.  Hint: `|h^Q(z,z')| ≤ 2|Ψ| ‖Q(x - x')‖`,
