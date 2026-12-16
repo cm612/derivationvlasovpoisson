@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Short.S4Average.Defs
+public import CoulombCutoff.Short.S4Average.Caps
 
 /-!
 # The visit counters `I` and `H`
