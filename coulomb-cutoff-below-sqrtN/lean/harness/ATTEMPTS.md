@@ -5,5 +5,9 @@
 | 2026-12-16 | A.I2.3 | measurePreserving_of_tendsto | L1 | 1 | PROVED | Fatou on open sets + generateFrom (statement gives pointwise convergence only) |
 | 2026-12-16 | A.I6.8 | tvDist_le_sqrt_klDiv | L1 | 1 | PROVED | Hahn decomposition + binary Pinsker; aux lemmas binary_pinsker(_of_le), set_klFun_le |
 | 2026-12-16 | A.S3.10 | omit_union_bound | L1 | 1 | PROVED | C₀ = 3; aux pi_event_le, choose_le_exp_div, prod_pow_card_le, omit_markov, omit_config_le |
-| 2026-12-16 | A.S3.1 | disjoint_tuples_bound | L1 | 1 | running | |
+
 | 2026-12-16 | A.I6.4 | glz_decoupled_moment | L1 | 1 | FAILED | needs Rosenthal–Pinelis (sharp q) and a Talagrand/Bousquet moment inequality for suprema; proposed split into 6 lemmas |
+| 2026-12-16 | A.S3.1 | disjoint_tuples_bound | L1 | 1 | PROVED | aux exists_factor_restrict, lintegral_prod_indep, sum_not_disjoint_le, sum_disjoint_ge, ennreal_div_pow_eq |
+| 2026-12-16 | A.I2.1 | measurePreserving_xShear, measurePreserving_vShear | L1 | 1 | PROVED | MeasurePreserving.skew_product |
+| 2026-12-16 | A.I2.2 | trotterIterInv_trotterIter, trotterIter_trotterIterInv | L1 | 1 | PROVED | induction |
+| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L1 | 2 | running | structure from Rosenthal + Talagrand-moment (new MomentInequalities.lean) |

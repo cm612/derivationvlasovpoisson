@@ -24,6 +24,7 @@ public import CoulombCutoff.Infra.Probability.Norms
 public import CoulombCutoff.Infra.Probability.MomentTail
 public import CoulombCutoff.Infra.Probability.Laplace
 public import CoulombCutoff.Infra.Probability.Khintchine
+public import CoulombCutoff.Infra.Probability.MomentInequalities
 public import CoulombCutoff.Infra.Probability.GLZ
 public import CoulombCutoff.Infra.Probability.FubiniMarkov
 public import CoulombCutoff.Infra.Probability.Entropy

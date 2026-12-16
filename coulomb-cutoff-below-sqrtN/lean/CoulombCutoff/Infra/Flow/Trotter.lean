@@ -43,12 +43,29 @@ def trotterIterInv (G : ℝ → Pos → Pos) (t₀ h : ℝ) : ℕ → Phase → 
 /-- A.I2.2: `trotterIterInv` is a left inverse of `trotterIter`. -/
 theorem trotterIterInv_trotterIter (G : ℝ → Pos → Pos) (t₀ h : ℝ) (n : ℕ) (z : Phase) :
     trotterIterInv G t₀ h n (trotterIter G t₀ h n z) = z := by
-  sorry
+  induction n generalizing z with
+  | zero => rfl
+  | succ k ih =>
+    have : trotterStepInv G (t₀ + k * h) h (trotterStep G (t₀ + k * h) h (trotterIter G t₀ h k z))
+        = trotterIter G t₀ h k z := by
+      simp [trotterStep, trotterStepInv, xShear, vShear]
+    simp only [trotterIter, trotterIterInv, Function.comp_apply]
+    rw [this]
+    exact ih z
 
 /-- A.I2.2: `trotterIterInv` is a right inverse of `trotterIter`. -/
 theorem trotterIter_trotterIterInv (G : ℝ → Pos → Pos) (t₀ h : ℝ) (n : ℕ) (z : Phase) :
     trotterIter G t₀ h n (trotterIterInv G t₀ h n z) = z := by
-  sorry
+  induction n generalizing z with
+  | zero => rfl
+  | succ k ih =>
+    have : trotterStep G (t₀ + k * h) h (trotterStepInv G (t₀ + k * h) h z) = z := by
+      have hx : z.1 + (-(h • z.2) + h • h • G (t₀ + ↑k * h) z.1) +
+          (h • z.2 + -(h • h • G (t₀ + ↑k * h) z.1)) = z.1 := by abel
+      simp [trotterStep, trotterStepInv, xShear, vShear, hx]
+    simp only [trotterIter, trotterIterInv, Function.comp_apply]
+    rw [ih]
+    exact this
 
 /-- A.I2.2 (I2, Lie--Trotter): `n+1` steps of size `T/(n+1)` converge, uniformly on bounded sets,
 to the flow from `t₀` to `t₀ + T`. -/
