@@ -9,6 +9,7 @@ public import CoulombCutoff.Short.S4Average.Rows
 public import CoulombCutoff.Short.S4Average.VisitH
 public import CoulombCutoff.Short.S4Average.Exponents
 public import CoulombCutoff.Short.S4Average.TimeChange
+public import CoulombCutoff.Short.S4Average.Pairs
 
 /-!
 # Cancellation in each row: the long sum
@@ -550,7 +551,44 @@ theorem primPhigh_centred :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z : Phase,
       ∫ z', c.primPhigh N l t z z' ∂(vlasovMeasure c.f t) = 0 := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨1, ?_⟩
+  intro N hN c hc t ht l hl z
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN
+    · exact tauScale_pos hN
+  have hl1 : l ≤ 1 := by
+    rcases hl with rfl | rfl
+    · exact (mScale_le_tauScale hN).trans (tauScale_le_one hN)
+    · exact tauScale_le_one hN
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  haveI := vlasovMeasure_isProbability (hc.2.2.bounds t hmem)
+  have hw1 : Continuous fun s : ℝ => 1 - s / l := by fun_prop
+  have hk : ∀ k ∈ highShells N, k ≤ shellCount N := fun k hk =>
+    Nat.lt_succ_iff.1 (Finset.mem_range.1 (Finset.mem_filter.1 hk).1)
+  unfold AvgCtx.primPhigh
+  rw [integral_finsetSum]
+  · refine Finset.sum_eq_zero fun k hk' => ?_
+    have hq : ∀ z', c.primPQ (c.shellKernel N k) N l t z z' =
+        (N : ℝ)⁻¹ * c.weighted (c.shellKernel N k) (fun s => 1 - s / l) l t z z' := fun _ => rfl
+    simp_rw [hq]
+    rw [integral_const_mul, weighted_centred hω hc.2.1 hc.2.2 ht hl0 hl1
+      (shellKernel_continuous hχ hc.1 hω hc.2.1 hN (hk k hk'))
+      (shellKernel_norm_le hχ hc.1 hω hc.2.1 hN k) hw1 z, mul_zero]
+  · intro k hk'
+    have hcont : Continuous (fun z' => c.primPQ (c.shellKernel N k) N l t z z') := by
+      have := AvgCtx.continuous_weighted_Ukernel hω hc.2.1 hc.2.2 ht hl0 hl1
+        (shellKernel_continuous hχ hc.1 hω hc.2.1 hN (hk k hk'))
+        (shellKernel_norm_le hχ hc.1 hω hc.2.1 hN k) (fun s => 1 - s / l) hw1
+      exact (this.comp (continuous_const.prodMk continuous_id)).const_mul (N : ℝ)⁻¹
+    refine Integrable.of_bound (C := |(N : ℝ)⁻¹| * (8 * Ψ * (4 / shellScale N k ^ 2) * l))
+      hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun z' => ?_)
+    show ‖(N : ℝ)⁻¹ * c.weighted (c.shellKernel N k) (fun s => 1 - s / l) l t z z'‖ ≤ _
+    rw [Real.norm_eq_abs, abs_mul]
+    refine mul_le_mul_of_nonneg_left (weighted_abs_le hc.2.2 ht hl0.le hl1
+      (shellKernel_norm_le hχ hc.1 hω hc.2.1 hN k) (fun s hs => ?_) z z') (abs_nonneg _)
+    rw [abs_le]; constructor <;> nlinarith [hs.1, hs.2, div_nonneg hs.1 hl0.le, div_le_one_of_le₀ hs.2 hl0.le]
 
 /-- **Variance of the high part**: `N² ∫ (P^l_{>b})² dμ_t ≲ l (log N)^κ`.
 Hint: `|P_{>b}| ≤ ∑_{k high}(rowA_k + rowB_k) ≤ ∑_k (rowAMaj_k + rowB_k)`; apply `rows_core`
@@ -562,7 +600,148 @@ theorem primPhigh_variance :
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z : Phase,
       (N : ℝ) ^ 2 * ∫ z', (c.primPhigh N l t z z') ^ 2 ∂(vlasovMeasure c.f t) ≤
         Cv * Real.log N ^ κ * l := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₄, N₄, h4⟩ := caps_bound χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨CA, N₆, hCA⟩ := caps_P χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₇, N₇, h7⟩ := shell_L1_PB χ hχ ω hω T hT c' hc' C Ψ CA
+  set M₄ := |C₄| + |CA| with hM₄
+  have hC₄M : C₄ ≤ M₄ := by rw [hM₄]; linarith [abs_nonneg CA, le_abs_self C₄]
+  have hCAM : |CA| ≤ M₄ := by rw [hM₄]; linarith [abs_nonneg C₄]
+  set M₇ := |C₇| with hM₇
+  refine ⟨50 * (M₄ * M₇ + 16 * M₄ ^ 2), 2, max 3 (max N₄ (max N₆ N₇)), ?_⟩
+  intro N hN c hc t ht l hl z
+  simp only [max_le_iff] at hN
+  obtain ⟨hN3, hN4, hN6, hN7⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure c.f t) :=
+    vlasovMeasure_isProbability (hc.2.2.bounds t hmem)
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  have hlτ : l ≤ tauScale N := by
+    rcases hl with rfl | rfl
+    · exact mScale_le_tauScale hN1
+    · exact le_rfl
+  have hτ1 := tauScale_le_one hN1
+  have hlog1 : 1 ≤ Real.log N := by
+    have h3 : (1 : ℝ) < Real.log 3 := by
+      rw [Real.lt_log_iff_exp_lt (by norm_num)]
+      exact lt_trans Real.exp_one_lt_d9 (by norm_num)
+    exact h3.le.trans (Real.log_le_log (by norm_num) (by exact_mod_cast hN3))
+  have hK : ((shellCount N + 1 : ℕ) : ℝ) ≤ 5 * Real.log N := by
+    have := shellCount_add_one_le hN3
+    push_cast; exact this
+  have hrs := shellScale_sum_le hN1
+  have hcaps := h4 N hN4 c hc t ht l hl
+  have hP7 := h7 N hN7 c hc t ht l hl
+  have hM40 : 0 ≤ M₄ := by positivity
+  have hM70 : 0 ≤ M₇ := abs_nonneg _
+  have hQ : ∀ x, |c.primPhigh N l t z x| ≤ ∑ k ∈ Finset.range (shellCount N + 1),
+      ((if k ∈ highShells N then rowAMaj c Ψ CA N k l t z x else 0) +
+        (if k ∈ highShells N then rowB c N k l t z x else 0)) := by
+    intro x
+    have hsub : highShells N ⊆ Finset.range (shellCount N + 1) := Finset.filter_subset _ _
+    have e : ∑ k ∈ Finset.range (shellCount N + 1),
+        ((if k ∈ highShells N then rowAMaj c Ψ CA N k l t z x else 0) +
+          (if k ∈ highShells N then rowB c N k l t z x else 0)) =
+        ∑ k ∈ highShells N, (rowAMaj c Ψ CA N k l t z x + rowB c N k l t z x) := by
+      rw [← Finset.sum_subset hsub (fun k _ hk => by simp [hk])]
+      refine Finset.sum_congr rfl fun k hk => ?_
+      simp [hk]
+    rw [e]
+    unfold AvgCtx.primPhigh
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k hk => ?_)
+    have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 (hsub hk))
+    have hu := unc_le_rowAMaj hχ hω hc hN1 ht hl0 (hlτ.trans hτ1) hk' z x
+      (hCA N hN6 c hc t ht l hl k hk' _ _)
+    have hB : |c.primPQ (c.shellKernel N k) N l t z x -
+        c.primPUncQ (c.shellKernel N k) N l t z x| ≤ rowB c N k l t z x := by
+      unfold rowB
+      have : 0 ≤ l * |c.primBQ (c.shellKernel N k) N l t z x -
+        c.primBUncQ (c.shellKernel N k) N l t z x| := by positivity
+      linarith
+    have h1 : |c.primPUncQ (c.shellKernel N k) N l t z x| ≤
+        |c.primPUncQ (c.shellKernel N k) N l t z x| +
+          l * |c.primBUncQ (c.shellKernel N k) N l t z x| := by
+      have : 0 ≤ l * |c.primBUncQ (c.shellKernel N k) N l t z x| := by positivity
+      linarith
+    have h3 := abs_add_le (c.primPUncQ (c.shellKernel N k) N l t z x)
+      (c.primPQ (c.shellKernel N k) N l t z x - c.primPUncQ (c.shellKernel N k) N l t z x)
+    rw [add_sub_cancel] at h3
+    linarith
+  have core := rows_core (vlasovMeasure c.f t) (shellCount N + 1) N l (tauScale N) (Real.log N)
+    M₄ M₇ 0 (fun k => shellScale N k)
+    (fun k x => if k ∈ highShells N then rowAMaj c Ψ CA N k l t z x else 0)
+    (fun _ _ => 0)
+    (fun k x => if k ∈ highShells N then rowB c N k l t z x else 0)
+    (fun _ _ => 0)
+    (fun x => |c.primPhigh N l t z x|) (fun _ => 0)
+    hNpos hl0 hlτ hτ1 hK hlog1
+    (fun k _ => shellScale_pos hN1 k)
+    (fun k hk => shellScale_le_four_tau hN1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)))
+    hrs hM40 hM70 le_rfl
+    (fun k x => by
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]; exact rowAMaj_nonneg c Ψ CA hN1 k l t _ _
+      · simp [h])
+    (fun k hk => by
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]
+        exact ((hP7 k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk))).1 z).1
+      · simp [h])
+    (fun k hk => by
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]
+        refine ((hP7 k (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk))).1 z).2.trans ?_
+        exact mul_le_mul_of_nonneg_right (le_abs_self _) (by
+          have := shellScale_pos hN1 k; positivity)
+      · simp only [h, if_false, integral_zero, mul_zero]
+        have := shellScale_pos hN1 k; positivity)
+    (fun k hk x => by
+      have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+      have hr := shellScale_pos hN1 k
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]
+        have hu := one_le_angleBr (z.2 - x.2)
+        refine (min_le_right _ _).trans ?_
+        have hNr : 0 < (N : ℝ) * shellScale N k := by positivity
+        calc |CA| / (N * shellScale N k * angleBr (z.2 - x.2))
+            ≤ |CA| / (N * shellScale N k) :=
+              div_le_div_of_nonneg_left (abs_nonneg _) hNr (by nlinarith)
+          _ ≤ M₄ / (N * shellScale N k) := div_le_div_of_nonneg_right hCAM hNr.le
+      · simp only [h, if_false]; positivity)
+    (fun _ _ => le_rfl)
+    (fun _ _ => integrable_zero _ _ _)
+    (fun k _ => by simp)
+    (fun k x => by
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]; unfold rowB; positivity
+      · simp [h])
+    (fun k hk x => by
+      have hk' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+      have hr := shellScale_pos hN1 k
+      have h0 : 0 ≤ l * shellScale N k / N := by positivity
+      have e : M₄ * l * shellScale N k / N = M₄ * (l * shellScale N k / N) := by ring
+      by_cases h : k ∈ highShells N
+      · simp only [h, if_true]
+        refine ((hcaps k hk' z x).2.2.2.1).trans ?_
+        have e2 : C₄ * l * shellScale N k / N = C₄ * (l * shellScale N k / N) := by ring
+        rw [e2, e]
+        exact mul_le_mul_of_nonneg_right hC₄M h0
+      · simp only [h, if_false]; rw [e]; positivity)
+    (fun _ _ => le_rfl)
+    (fun k _ _ => by have := shellScale_pos hN1 k; show (0:ℝ) ≤ M₄ * l * shellScale N k / N; positivity)
+    (fun x => abs_nonneg _)
+    (fun x => hQ x)
+    (fun _ => le_rfl)
+    (fun _ => by simp)
+  have h2 := core.2
+  simp only [sq_abs] at h2
+  rw [Real.rpow_two]
+  exact h2
 
 /-- **Above `b`, centred row** (rev4 L649-650 "above `b` use Bernstein for the centred row by
 `eq:rows`"): with parameter `A`, for all `i` and both times

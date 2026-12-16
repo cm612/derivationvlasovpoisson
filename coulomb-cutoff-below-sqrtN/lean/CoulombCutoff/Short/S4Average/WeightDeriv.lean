@@ -5,6 +5,7 @@ public import CoulombCutoff.Short.S3Product.Parameter
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.MeanValue
 public import CoulombCutoff.Short.S4Average.VisitH
+public import CoulombCutoff.Short.S4Average.Rows
 public import CoulombCutoff.Short.S3Product.ForceRows
 
 /-!
@@ -126,6 +127,304 @@ theorem hasDerivAt_profile_comp_flat {χ : ℝ → ℝ} (hχ : IsCutoffProfile �
           rw [this, mul_pow, sq_abs, sq_abs]; ring
   exact hO.trans_isLittleO (Asymptotics.isLittleO_pow_id (by norm_num))
 
+section FlowLip
+
+open Set
+
+/-- Joint Lipschitz bound of the characteristics in target time, start time and start point
+(`dist_le_stab`, `comp_aux`, `continuous_aux`). -/
+theorem char_joint_lip {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hf : IsClassicalVPSolution ω f) (h : IsVlasovCharacteristic ω f φ) {B ρ : ℝ}
+    (hB : 0 ≤ B) (hρ : 0 ≤ ρ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ r ∈ Icc (-B) B, ∀ r' ∈ Icc (-B) B, ∀ a ∈ Icc (-B) B, ∀ b ∈ Icc (-B) B,
+      ∀ w z : Phase, ‖w‖ ≤ ρ → ‖z‖ ≤ ρ →
+      dist (φ r a w) (φ r' b z) ≤ M * (dist w z + |a - b| + |r - r'|) := by
+  obtain ⟨M₁, hM₁⟩ := h.dist_le_stab hf hB hρ
+  -- norm bound on `φ r b z`
+  have hcont := h.continuous_aux hf
+  obtain ⟨K, hK⟩ : ∃ K : ℝ, ∀ r ∈ Icc (-B) B, ∀ b ∈ Icc (-B) B, ‖φ r b 0‖ ≤ K := by
+    have hc : IsCompact ((Icc (-B) B) ×ˢ (Icc (-B) B) : Set (ℝ × ℝ)) := isCompact_Icc.prod isCompact_Icc
+    obtain ⟨K, hK⟩ := hc.exists_bound_of_continuousOn
+      (f := fun p : ℝ × ℝ => φ p.1 p.2 0)
+      (hcont.comp (by fun_prop : Continuous fun p : ℝ × ℝ => (p.1, p.2, (0 : Phase)))).continuousOn
+    exact ⟨K, fun r hr b hb => hK (r, b) ⟨hr, hb⟩⟩
+  set ρ' : ℝ := |M₁| * ρ + |K| with hρ'
+  have hρ'0 : 0 ≤ ρ' := by positivity
+  obtain ⟨M₂, hM₂⟩ := h.dist_le_stab hf hB hρ'0
+  have hnorm : ∀ r ∈ Icc (-B) B, ∀ b ∈ Icc (-B) B, ∀ z : Phase, ‖z‖ ≤ ρ → ‖φ r b z‖ ≤ ρ' := by
+    intro r hr b hb z hz
+    have := hM₁ r hr b hb b hb z 0 hz (by simp; exact hρ)
+    simp only [dist_eq_norm, sub_zero, sub_self, abs_zero, add_zero] at this
+    have h2 : ‖φ r b z‖ ≤ ‖φ r b 0‖ + ‖φ r b z - φ r b 0‖ := by
+      have := norm_add_le (φ r b 0) (φ r b z - φ r b 0); simpa using this
+    have h3 : M₁ * ‖z‖ ≤ |M₁| * ρ := (mul_le_mul (le_abs_self _) hz (norm_nonneg _) (abs_nonneg _))
+    have h4 := hK r hr b hb
+    have h5 : K ≤ |K| := le_abs_self K
+    linarith
+  refine ⟨|M₁| + |M₂|, by positivity, ?_⟩
+  intro r hr r' hr' a ha b hb w z hw hz
+  have d1 := hM₁ r hr a ha b hb w z hw hz
+  have hx := hnorm r hr b hb z hz
+  have e : φ r' b z = φ r' r (φ r b z) := (h.comp_aux hf r' r b z).symm
+  have d2 : dist (φ r b z) (φ r' b z) ≤ M₂ * |r - r'| := by
+    have := hM₂ r' hr' r hr r' hr' (φ r b z) (φ r b z) hx hx
+    rw [e]
+    have e2 : φ r' r' (φ r b z) = φ r b z := h.self _ _
+    rw [e2] at this
+    simpa [dist_comm, h.self] using (by simpa [dist_comm] using this : dist (φ r' r (φ r b z)) (φ r b z) ≤ M₂ * |r - r'|)
+  have t1 := dist_triangle (φ r a w) (φ r b z) (φ r' b z)
+  have hD := dist_nonneg (x := w) (y := z)
+  have ha' := abs_nonneg (a - b)
+  have hr'' := abs_nonneg (r - r')
+  have m1 : M₁ * (dist w z + |a - b|) ≤ |M₁| * (dist w z + |a - b| + |r - r'|) :=
+    mul_le_mul (le_abs_self _) (by linarith) (by positivity) (abs_nonneg _)
+  have m2 : M₂ * |r - r'| ≤ |M₂| * (dist w z + |a - b| + |r - r'|) :=
+    mul_le_mul (le_abs_self _) (by linarith) hr'' (abs_nonneg _)
+  nlinarith
+/-- `u ↦ r² (r² + u²)^{-3/2}` is `3/r²`-Lipschitz. -/
+theorem kernel_r0_lip {r : ℝ} (hr : 0 < r) (u v : ℝ) :
+    |r ^ 2 / (r ^ 2 + u ^ 2) ^ (3 / 2 : ℝ) - r ^ 2 / (r ^ 2 + v ^ 2) ^ (3 / 2 : ℝ)| ≤
+      3 / r ^ 2 * |u - v| := by
+  have hd : ∀ u : ℝ, HasDerivAt (fun u : ℝ => r ^ 2 / (r ^ 2 + u ^ 2) ^ (3 / 2 : ℝ))
+      (-(r ^ 2) * ((3 / 2) * (r ^ 2 + u ^ 2) ^ (1 / 2 : ℝ) * (2 * u)) /
+        ((r ^ 2 + u ^ 2) ^ (3 / 2 : ℝ)) ^ 2) u := by
+    intro u
+    have h1 : HasDerivAt (fun u : ℝ => r ^ 2 + u ^ 2) (2 * u) u := by
+      simpa using ((hasDerivAt_pow 2 u).const_add (r ^ 2))
+    have hpos : r ^ 2 + u ^ 2 ≠ 0 := by positivity
+    have h2 := h1.rpow_const (p := (3 / 2 : ℝ)) (Or.inl hpos)
+    have h3 := (hasDerivAt_const u (r ^ 2)).div h2 (by positivity)
+    convert h3 using 1
+    · norm_num; ring
+  have hb : ∀ u : ℝ, ‖deriv (fun u : ℝ => r ^ 2 / (r ^ 2 + u ^ 2) ^ (3 / 2 : ℝ)) u‖ ≤ 3 / r ^ 2 := by
+    intro u
+    rw [(hd u).deriv, Real.norm_eq_abs]
+    set q := r ^ 2 + u ^ 2 with hq
+    have hq0 : r ^ 2 ≤ q := by rw [hq]; nlinarith [sq_nonneg u]
+    have hqp : 0 < q := lt_of_lt_of_le (by positivity) hq0
+    have hu : |u| ≤ q ^ (1 / 2 : ℝ) := by
+      rw [← Real.sqrt_eq_rpow]
+      exact Real.abs_le_sqrt (by nlinarith [sq_nonneg u])
+    have e1 : (q ^ (3 / 2 : ℝ)) ^ 2 = q ^ 3 := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hqp.le]; norm_num
+    have e2 : q ^ (1 / 2 : ℝ) * q ^ (1 / 2 : ℝ) = q := by
+      rw [← Real.rpow_add hqp]; norm_num
+    have hqh : 0 < q ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hqp _
+    rw [e1, abs_div, abs_mul, abs_neg, abs_of_pos (by positivity : (0:ℝ) < r ^ 2),
+      abs_of_pos (by positivity : (0:ℝ) < q ^ 3), abs_mul, abs_mul, abs_of_pos hqh]
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have h4 : (3 / 2 : ℝ) * q ^ (1 / 2 : ℝ) * (2 * |u|) ≤ 3 * q := by
+      nlinarith [mul_le_mul_of_nonneg_left hu hqh.le]
+    have h5 : |(3 / 2 : ℝ)| = 3 / 2 := abs_of_pos (by norm_num)
+    have h6 : |(2 : ℝ)| = 2 := abs_of_pos (by norm_num)
+    rw [h5, abs_mul, h6]
+    have : r ^ 2 * ((3 / 2) * q ^ (1 / 2 : ℝ) * (2 * |u|)) ≤ r ^ 2 * (3 * q) :=
+      mul_le_mul_of_nonneg_left h4 (by positivity)
+    have h7 : r ^ 2 * (3 * q) * r ^ 2 ≤ 3 * q ^ 3 := by
+      have : r ^ 2 * r ^ 2 ≤ q * q := by nlinarith
+      nlinarith [mul_le_mul_of_nonneg_left this (show (0:ℝ) ≤ 3 * q by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right this (sq_nonneg r)]
+  have := Convex.norm_image_sub_le_of_norm_deriv_le (f := fun u : ℝ => r ^ 2 / (r ^ 2 + u ^ 2) ^ (3 / 2 : ℝ))
+    (s := Set.univ) (C := 3 / r ^ 2) (fun x _ => (hd x).differentiableAt) (fun x _ => hb x)
+    convex_univ (Set.mem_univ v) (Set.mem_univ u)
+  simpa [Real.norm_eq_abs] using this
+
+/-- `I` is Lipschitz in `(t, z, z')` (uniformly on bounded sets), `|s| ≤ 1`. -/
+theorem Iint_lip {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) {N : ℕ} (hN : 1 ≤ N) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc (0 : ℝ) T, ∀ s : ℝ, |s| ≤ 1 → ∀ w w' z z' : Phase,
+      ‖w‖ ≤ ρ → ‖w'‖ ≤ ρ → ‖z‖ ≤ ρ → ‖z'‖ ≤ ρ →
+      |c.Iint N (t + s) w w' - c.Iint N t z z'| ≤ L * (dist w z + dist w' z' + |s|) := by
+  have hτ := tauScale_pos hN
+  have hr0 := r0Scale_pos hN
+  set W : ℝ := tauScale N * Real.log N ^ 2 with hW
+  have hW0 : 0 ≤ W := by positivity
+  have hT : 0 ≤ |T| + 2 + W := by positivity
+  obtain ⟨M, hM0, hM⟩ := char_joint_lip adm.sol adm.char hT hρ
+  refine ⟨2 * W * (3 / r0Scale N ^ 2 * (4 * M)), by positivity, ?_⟩
+  intro t ht s hs w w' z z' hw hw' hz hz'
+  obtain ⟨hs1a, hs1b⟩ := abs_le.1 hs
+  have hT0 : 0 ≤ T := ht.1.trans ht.2
+  have hTT : T ≤ |T| := le_abs_self T
+  have hsig : ∀ σ ∈ Icc (-W) W, dist (c.pathAt (t + s) σ w) (c.pathAt t σ z) ≤
+      M * (dist w z + |s| + |s|) ∧ dist (c.pathAt (t + s) σ w') (c.pathAt t σ z') ≤
+      M * (dist w' z' + |s| + |s|) := by
+    intro σ hσ
+    have key : ∀ (w z : Phase), ‖w‖ ≤ ρ → ‖z‖ ≤ ρ →
+        dist (c.pathAt (t + s) σ w) (c.pathAt t σ z) ≤ M * (dist w z + |s| + |s|) := by
+      intro w z hw hz
+      have := hM (t + s + σ) ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2, ht.2]⟩ (t + σ)
+        ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2, ht.2]⟩ (t + s)
+        ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2, ht.2]⟩ t
+        ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2, ht.2]⟩ w z hw hz
+      have e1 : |t + s - t| = |s| := by rw [add_sub_cancel_left]
+      have e2 : |t + s + σ - (t + σ)| = |s| := by rw [show t + s + σ - (t + σ) = s by ring]
+      rw [e1, e2] at this
+      exact this
+    exact ⟨key w z hw hz, key w' z' hw' hz'⟩
+  set Fn : ℝ → Phase → Phase → ℝ → ℝ := fun t' w w' σ =>
+    Real.exp (-|σ| / tauScale N) * r0Scale N ^ 2 /
+      (r0Scale N ^ 2 + ‖c.relPos t' σ w w'‖ ^ 2) ^ (3 / 2 : ℝ) with hFn
+  have hcont : ∀ (t' : ℝ) (w w' : Phase), Continuous (fun σ => Fn t' w w' σ) := by
+    intro t' w w'
+    have hj := AvgCtx.continuous_pathAt_joint hω hcω adm t'
+    have hp1 : Continuous (fun σ : ℝ => c.pathAt t' σ w) := hj.comp (continuous_id.prodMk continuous_const)
+    have hp2 : Continuous (fun σ : ℝ => c.pathAt t' σ w') := hj.comp (continuous_id.prodMk continuous_const)
+    have h1 : Continuous (fun σ : ℝ => ‖c.relPos t' σ w w'‖) :=
+      ((continuous_fst.comp hp1).sub (continuous_fst.comp hp2)).norm
+    have h2 : Continuous (fun σ : ℝ => (r0Scale N ^ 2 + ‖c.relPos t' σ w w'‖ ^ 2) ^ (3 / 2 : ℝ)) :=
+      (continuous_const.add (h1.pow 2)).rpow_const (fun q => Or.inr (by norm_num))
+    have h3 : Continuous (fun σ : ℝ => Real.exp (-|σ| / tauScale N) * r0Scale N ^ 2) :=
+      (Real.continuous_exp.comp ((continuous_id.abs.neg).div_const _)).mul continuous_const
+    exact h3.div h2 (fun q => by beta_reduce; positivity)
+  have hI : ∀ (t' : ℝ) (w w' : Phase), c.Iint N t' w w' = ∫ σ in (-W)..W, Fn t' w w' σ := fun _ _ _ => rfl
+  rw [hI, hI, ← intervalIntegral.integral_sub
+    ((hcont _ _ _).intervalIntegrable _ _) ((hcont _ _ _).intervalIntegrable _ _)]
+  have hbd : ∀ σ ∈ Set.uIoc (-W) W, ‖Fn (t + s) w w' σ - Fn t z z' σ‖ ≤
+      3 / r0Scale N ^ 2 * (4 * M) * (dist w z + dist w' z' + |s|) := by
+    intro σ hσ
+    rw [Set.uIoc_of_le (by linarith)] at hσ
+    have hσ' : σ ∈ Icc (-W) W := ⟨hσ.1.le, hσ.2⟩
+    obtain ⟨d1, d2⟩ := hsig σ hσ'
+    have hnorm : |‖c.relPos (t + s) σ w w'‖ - ‖c.relPos t σ z z'‖| ≤
+        M * (dist w z + |s| + |s|) + M * (dist w' z' + |s| + |s|) := by
+      refine (abs_norm_sub_norm_le _ _).trans ?_
+      have e : c.relPos (t + s) σ w w' - c.relPos t σ z z' =
+          ((c.pathAt (t + s) σ w).1 - (c.pathAt t σ z).1) -
+            ((c.pathAt (t + s) σ w').1 - (c.pathAt t σ z').1) := by
+        unfold AvgCtx.relPos; abel
+      rw [e]
+      refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+      · calc ‖(c.pathAt (t + s) σ w).1 - (c.pathAt t σ z).1‖
+            = ‖(c.pathAt (t + s) σ w - c.pathAt t σ z).1‖ := rfl
+          _ ≤ ‖c.pathAt (t + s) σ w - c.pathAt t σ z‖ := norm_fst_le _
+          _ ≤ _ := by rw [← dist_eq_norm]; exact d1
+      · calc ‖(c.pathAt (t + s) σ w').1 - (c.pathAt t σ z').1‖
+            = ‖(c.pathAt (t + s) σ w' - c.pathAt t σ z').1‖ := rfl
+          _ ≤ ‖c.pathAt (t + s) σ w' - c.pathAt t σ z'‖ := norm_fst_le _
+          _ ≤ _ := by rw [← dist_eq_norm]; exact d2
+    have hD1 := dist_nonneg (x := w) (y := z)
+    have hD2 := dist_nonneg (x := w') (y := z')
+    have hs0 := abs_nonneg s
+    have hex : Real.exp (-|σ| / tauScale N) ≤ 1 := by
+      rw [Real.exp_le_one_iff]
+      exact div_nonpos_of_nonpos_of_nonneg (by linarith [abs_nonneg σ]) hτ.le
+    have hex0 := Real.exp_pos (-|σ| / tauScale N)
+    have e : Fn (t + s) w w' σ - Fn t z z' σ = Real.exp (-|σ| / tauScale N) *
+        (r0Scale N ^ 2 / (r0Scale N ^ 2 + ‖c.relPos (t + s) σ w w'‖ ^ 2) ^ (3 / 2 : ℝ) -
+          r0Scale N ^ 2 / (r0Scale N ^ 2 + ‖c.relPos t σ z z'‖ ^ 2) ^ (3 / 2 : ℝ)) := by
+      simp only [hFn]; ring
+    rw [Real.norm_eq_abs, e, abs_mul, abs_of_pos hex0]
+    have hk := kernel_r0_lip hr0 ‖c.relPos (t + s) σ w w'‖ ‖c.relPos t σ z z'‖
+    have hk' : 0 ≤ 3 / r0Scale N ^ 2 := by positivity
+    calc Real.exp (-|σ| / tauScale N) * |_| ≤ 1 * (3 / r0Scale N ^ 2 *
+          |‖c.relPos (t + s) σ w w'‖ - ‖c.relPos t σ z z'‖|) :=
+          mul_le_mul hex hk (abs_nonneg _) zero_le_one
+      _ ≤ 3 / r0Scale N ^ 2 * (M * (dist w z + |s| + |s|) + M * (dist w' z' + |s| + |s|)) := by
+          rw [one_mul]; exact mul_le_mul_of_nonneg_left hnorm hk'
+      _ ≤ 3 / r0Scale N ^ 2 * ((4 * M) * (dist w z + dist w' z' + |s|)) := by
+          refine mul_le_mul_of_nonneg_left ?_ hk'
+          nlinarith [mul_nonneg hM0 hD1, mul_nonneg hM0 hD2, mul_nonneg hM0 hs0]
+      _ = _ := by ring
+  have := intervalIntegral.norm_integral_le_of_norm_le_const hbd
+  rw [Real.norm_eq_abs] at this
+  refine this.trans ?_
+  rw [show |W - -W| = 2 * W by rw [abs_of_nonneg (by linarith)]; ring]
+  nlinarith [mul_nonneg hW0 (mul_nonneg (by positivity : (0:ℝ) ≤ 3 / r0Scale N ^ 2) hM0),
+    add_nonneg (add_nonneg (dist_nonneg (x := w) (y := z)) (dist_nonneg (x := w') (y := z'))) (abs_nonneg s)]
+
+/-- `y ↦ y⁻²` is `2`-Lipschitz on `[1,∞)`. -/
+theorem inv_sq_lip {y y' : ℝ} (hy : 1 ≤ y) (hy' : 1 ≤ y') :
+    |(y ^ 2)⁻¹ - (y' ^ 2)⁻¹| ≤ 2 * |y - y'| := by
+  have h0 : 0 < y := by linarith
+  have h0' : 0 < y' := by linarith
+  rw [inv_sub_inv (by positivity) (by positivity), abs_div, abs_of_pos (by positivity : 0 < y ^ 2 * y' ^ 2),
+    div_le_iff₀ (by positivity)]
+  have : y' ^ 2 - y ^ 2 = (y' - y) * (y' + y) := by ring
+  rw [this, abs_mul, abs_of_pos (by linarith : 0 < y' + y), abs_sub_comm]
+  have g1 : 1 ≤ y ^ 2 := by nlinarith
+  have g2 : 1 ≤ y' ^ 2 := by nlinarith
+  have g3 : y ≤ y ^ 2 := by nlinarith
+  have g4 : y' ≤ y' ^ 2 := by nlinarith
+  have g5 : y ^ 2 ≤ y ^ 2 * y' ^ 2 := by nlinarith
+  have g6 : y' ^ 2 ≤ y ^ 2 * y' ^ 2 := by nlinarith
+  have h1 : y' + y ≤ 2 * (y ^ 2 * y' ^ 2) := by linarith
+  nlinarith [mul_le_mul_of_nonneg_left h1 (abs_nonneg (y - y'))]
+
+/-- `H` is Lipschitz in `(t, z, z')` (uniformly on bounded sets), `|s| ≤ 1`. -/
+theorem Hvisit_lip {c : AvgCtx} {T c' C Ψ ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω)
+    (adm : c.Admissible T c' C Ψ) {N : ℕ} (hN : 1 ≤ N) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc (0 : ℝ) T, ∀ s : ℝ, |s| ≤ 1 → ∀ w w' z z' : Phase,
+      ‖w‖ ≤ ρ → ‖w'‖ ≤ ρ → ‖z‖ ≤ ρ → ‖z'‖ ≤ ρ →
+      |c.Hvisit N (t + s) w w' - c.Hvisit N t z z'| ≤ L * (dist w z + dist w' z' + |s|) := by
+  obtain ⟨LI, hLI0, hLI⟩ := Iint_lip hω hcω adm hN hρ
+  have hm := mScale_pos hN
+  refine ⟨LI + 8 * ρ / mScale N ^ 2, by positivity, ?_⟩
+  intro t ht s hs w w' z z' hw hw' hz hz'
+  have hI := hLI t ht s hs w w' z z' hw hw' hz hz'
+  have hI1 := c.Iint_nonneg N (t + s) w w'
+  have hI2 := c.Iint_nonneg N t z z'
+  have hD1 := dist_nonneg (x := w) (y := z)
+  have hD2 := dist_nonneg (x := w') (y := z')
+  have hs0 := abs_nonneg s
+  unfold AvgCtx.Hvisit
+  set a := c.Iint N (t + s) w w'
+  set b := c.Iint N t z z'
+  have p1 : |a / (1 + a) - b / (1 + b)| ≤ |a - b| := by
+    have : a / (1 + a) - b / (1 + b) = (a - b) / ((1 + a) * (1 + b)) := by field_simp; ring
+    rw [this, abs_div, abs_of_pos (by positivity : 0 < (1 + a) * (1 + b)), div_le_iff₀ (by positivity)]
+    nlinarith [abs_nonneg (a - b), mul_nonneg hI1 hI2]
+  -- second part
+  set u := ‖w.1 - w'.1‖
+  set v := ‖z.1 - z'.1‖
+  have hu : u ≤ 2 * ρ := by
+    refine (norm_sub_le _ _).trans ?_
+    have := norm_fst_le w; have := norm_fst_le w'; linarith
+  have hv : v ≤ 2 * ρ := by
+    refine (norm_sub_le _ _).trans ?_
+    have := norm_fst_le z; have := norm_fst_le z'; linarith
+  have huv : |u - v| ≤ dist w z + dist w' z' := by
+    refine (abs_norm_sub_norm_le _ _).trans ?_
+    have e : w.1 - w'.1 - (z.1 - z'.1) = (w - z).1 - (w' - z').1 := by simp; abel
+    rw [e]
+    refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+    · exact (norm_fst_le _).trans (by rw [← dist_eq_norm])
+    · exact (norm_fst_le _).trans (by rw [← dist_eq_norm])
+  have hu0 : 0 ≤ u := norm_nonneg _
+  have hv0 : 0 ≤ v := norm_nonneg _
+  have p2 : |(1 + u ^ 2 / mScale N ^ 2) ^ (-2 : ℝ) - (1 + v ^ 2 / mScale N ^ 2) ^ (-2 : ℝ)| ≤
+      8 * ρ / mScale N ^ 2 * (dist w z + dist w' z') := by
+    have h1 : ∀ x : ℝ, 0 ≤ x → (1 + x) ^ (-2 : ℝ) = ((1 + x) ^ 2)⁻¹ := by
+      intro x hx
+      rw [Real.rpow_neg (by linarith), Real.rpow_two]
+    rw [h1 _ (by positivity), h1 _ (by positivity)]
+    have hx1 : 0 ≤ u ^ 2 / mScale N ^ 2 := by positivity
+    have hx2 : 0 ≤ v ^ 2 / mScale N ^ 2 := by positivity
+    refine (inv_sq_lip (by linarith) (by linarith)).trans ?_
+    have e : 1 + u ^ 2 / mScale N ^ 2 - (1 + v ^ 2 / mScale N ^ 2) = (u - v) * (u + v) / mScale N ^ 2 := by
+      field_simp; ring
+    rw [e, abs_div, abs_mul, abs_of_pos (by positivity : 0 < mScale N ^ 2), abs_of_nonneg (by linarith : 0 ≤ u + v)]
+    have h2 : |u - v| * (u + v) ≤ (dist w z + dist w' z') * (4 * ρ) :=
+      mul_le_mul huv (by linarith) (by linarith) (by positivity)
+    have h3 : 2 * (|u - v| * (u + v)) ≤ 8 * ρ * (dist w z + dist w' z') := by nlinarith
+    calc 2 * (|u - v| * (u + v) / mScale N ^ 2) = 2 * (|u - v| * (u + v)) / mScale N ^ 2 := by ring
+      _ ≤ 8 * ρ * (dist w z + dist w' z') / mScale N ^ 2 :=
+          div_le_div_of_nonneg_right h3 (by positivity)
+      _ = _ := by ring
+  have hsum : |a / (1 + a) + (1 + u ^ 2 / mScale N ^ 2) ^ (-2 : ℝ) -
+      (b / (1 + b) + (1 + v ^ 2 / mScale N ^ 2) ^ (-2 : ℝ))| ≤
+      |a / (1 + a) - b / (1 + b)| + |(1 + u ^ 2 / mScale N ^ 2) ^ (-2 : ℝ) -
+        (1 + v ^ 2 / mScale N ^ 2) ^ (-2 : ℝ)| := by
+    have := abs_add_le (a / (1 + a) - b / (1 + b)) ((1 + u ^ 2 / mScale N ^ 2) ^ (-2 : ℝ) -
+        (1 + v ^ 2 / mScale N ^ 2) ^ (-2 : ℝ))
+    convert this using 2; ring
+  refine hsum.trans ?_
+  have : 8 * ρ / mScale N ^ 2 * (dist w z + dist w' z') ≤ 8 * ρ / mScale N ^ 2 * (dist w z + dist w' z' + |s|) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  nlinarith [mul_nonneg hLI0 (add_nonneg (add_nonneg hD1 hD2) hs0)]
+
+end FlowLip
+
 /-- **Row sum along the flow is Lipschitz at `0`** (`C¹`-regularity in `s` of
 `s ↦ ∑_{k≠i} H_{ik}(t+s, Φ_s Z)`; used only qualitatively in `DN_weight_eq_zero`).
 Hint: for `|s| < 1`, `t + s ∈ [-1, T+1]` so `VPBounds` hold; (i) `s ↦ Φ_s Z` is Lipschitz near
@@ -142,7 +441,59 @@ theorem rowH_flow_lipschitz {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {ω T 
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) (Z : Config N) (i : Fin N) :
     ∃ L δ : ℝ, 0 < δ ∧ ∀ s : ℝ, |s| < δ →
       |c.rowH N (t + s) (Φ s Z) i - c.rowH N t Z i| ≤ L * |s| := by
-  sorry
+  have hN1 : 1 ≤ N := by omega
+  -- the flow is Lipschitz at `0`
+  have hd := hΦ.deriv Z 0
+  have hlo := hd.isLittleO.def (c := 1) one_pos
+  rw [Filter.eventually_iff, Metric.mem_nhds_iff] at hlo
+  obtain ⟨δ₁, hδ₁, hball⟩ := hlo
+  set d := particleField (maxCutoffKernel ω (shortCutoff N)) (Φ 0 Z) with hdd
+  have hΦlip : ∀ s : ℝ, |s| < δ₁ → ‖Φ s Z - Z‖ ≤ (‖d‖ + 1) * |s| := by
+    intro s hs
+    have := hball (by rwa [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs])
+    simp only [Set.mem_setOf_eq, zero_add, sub_zero, hΦ.zero, Real.norm_eq_abs, one_mul] at this
+    have h2 : ‖Φ s Z - Z‖ ≤ ‖Φ s Z - Z - s • d‖ + ‖s • d‖ := by
+      have := norm_add_le (Φ s Z - Z - s • d) (s • d); simpa using this
+    rw [norm_smul, Real.norm_eq_abs] at h2
+    nlinarith [abs_nonneg s, norm_nonneg d]
+  obtain ⟨L, hL0, hL⟩ := Hvisit_lip hω hc.2.1 hc.2.2 hN1 (ρ := ‖Z‖ + (‖d‖ + 1) + 1)
+    (by positivity)
+  refine ⟨N * (L * (2 * (‖d‖ + 1) + 1)), min δ₁ 1, lt_min hδ₁ one_pos, ?_⟩
+  intro s hs
+  have hs1 : |s| < δ₁ := lt_of_lt_of_le hs (min_le_left _ _)
+  have hs2 : |s| ≤ 1 := (lt_of_lt_of_le hs (min_le_right _ _)).le
+  have hd1 := hΦlip s hs1
+  have hcomp : ∀ k : Fin N, dist ((Φ s Z) k) (Z k) ≤ (‖d‖ + 1) * |s| := fun k => by
+    rw [dist_eq_norm]
+    exact (norm_le_pi_norm (Φ s Z - Z) k).trans hd1
+  have hZn : ∀ k : Fin N, ‖Z k‖ ≤ ‖Z‖ + (‖d‖ + 1) + 1 := fun k => by
+    have := norm_le_pi_norm Z k
+    nlinarith [norm_nonneg d, norm_nonneg Z]
+  have hΦn : ∀ k : Fin N, ‖(Φ s Z) k‖ ≤ ‖Z‖ + (‖d‖ + 1) + 1 := fun k => by
+    have h1 := hcomp k
+    rw [dist_eq_norm] at h1
+    have h2 : ‖(Φ s Z) k‖ ≤ ‖Z k‖ + ‖(Φ s Z) k - Z k‖ := by
+      have := norm_add_le (Z k) ((Φ s Z) k - Z k); simpa [add_comm] using this
+    have := norm_le_pi_norm Z k
+    nlinarith [norm_nonneg d, norm_nonneg Z, abs_nonneg s, mul_le_mul_of_nonneg_left hs2 (by positivity : (0:ℝ) ≤ ‖d‖ + 1)]
+  unfold AvgCtx.rowH
+  rw [← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have hterm : ∀ k ∈ Finset.univ.erase i,
+      |c.Hvisit N (t + s) ((Φ s Z) i) ((Φ s Z) k) - c.Hvisit N t (Z i) (Z k)| ≤
+        L * (2 * (‖d‖ + 1) + 1) * |s| := by
+    intro k _
+    refine (hL t ht s hs2 _ _ _ _ (hΦn i) (hΦn k) (hZn i) (hZn k)).trans ?_
+    have := hcomp i; have := hcomp k
+    have h0 := abs_nonneg s
+    nlinarith [mul_nonneg hL0 h0]
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  have hcard : ((Finset.univ.erase i).card : ℝ) ≤ N := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
+    exact_mod_cast Nat.sub_le _ _
+  have : 0 ≤ L * (2 * (‖d‖ + 1) + 1) * |s| := by positivity
+  nlinarith
 
 /-- Markov bound for the velocity tail from the exponential moment (`VPBounds.exp_moment`). -/
 theorem vlasovMeasure_vel_tail_le {ω : ℝ} {f : ℝ → Phase → ℝ} {t c' C : ℝ}
@@ -221,6 +572,102 @@ theorem velocity_tail_exceptional :
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hCK (Real.exp_pos _).le) hNpos.le
     _ ≤ _ := hexp
 
+/-- **Chain rule for the weight along the flow** (deterministic part of A.S4.14).
+If `s ↦ ∑_{k≠i} H_{ik}(t+s, Φ_s Z)` has derivative `dH` at `0`, then `w_i` has the derivative
+`χ'(D₀⁻¹ ∑ H) D₀⁻¹ dH`, bounded by `K_χ D₀⁻¹ |dH|` and equal to `0` unless `∑ H ∈ [D₀, 2D₀]`
+(`χ'` is bounded and supported in `[1,2]`). -/
+theorem weight_hasDNDerivAt_of_rowH {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) :
+    ∃ Kχ : ℝ, 0 ≤ Kχ ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (c : AvgCtx), c.χ = χ →
+    ∀ (Φ : ℝ → Config N → Config N) (t : ℝ) (Z : Config N) (i : Fin N) (dH : ℝ),
+      HasDerivAt (fun s : ℝ => c.rowH N (t + s) (Φ s Z) i) dH 0 → (Φ 0 Z = Z) →
+      ∃ d : ℝ, HasDNDerivAt Φ (fun s Z => c.weight N s Z i) t Z d ∧
+        |d| ≤ Kχ * (D0Scale N)⁻¹ * |dH| ∧
+        ((c.rowH N t Z i < D0Scale N ∨ 2 * D0Scale N < c.rowH N t Z i) → d = 0) := by
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hχ
+  have hd : Differentiable ℝ χ := hχ.contDiff.differentiable (by norm_num)
+  have hbd : ∀ x, |deriv χ x| ≤ M := by
+    intro x
+    have hL : LipschitzWith (Real.toNNReal M) χ := LipschitzWith.of_dist_le_mul fun a b => by
+      rw [Real.dist_eq, Real.dist_eq, Real.coe_toNNReal _ hM0]; exact hM a b
+    have := norm_deriv_le_of_lipschitz (𝕜 := ℝ) (f := χ) (x₀ := x) hL
+    simpa [Real.norm_eq_abs, Real.coe_toNNReal _ hM0] using this
+  have hzero : ∀ x : ℝ, (x < 1 ∨ 2 < x) → deriv χ x = 0 := by
+    intro x hx
+    rcases hx with hx1 | hx2
+    · have : χ =ᶠ[nhds x] fun _ => (1 : ℝ) :=
+        Filter.eventually_of_mem (Iio_mem_nhds hx1) fun y hy => hχ.eq_one y (le_of_lt hy)
+      rw [this.deriv_eq]; simp
+    · have : χ =ᶠ[nhds x] fun _ => (0 : ℝ) :=
+        Filter.eventually_of_mem (Ioi_mem_nhds hx2) fun y hy => hχ.eq_zero y (le_of_lt hy)
+      rw [this.deriv_eq]; simp
+  refine ⟨M, hM0, fun N hN c hcχ Φ t Z i dH hdH hΦ0 => ?_⟩
+  have hD0 : 0 < D0Scale N := Real.rpow_pos_of_pos (by exact_mod_cast hN) _
+  set x₀ := (D0Scale N)⁻¹ * c.rowH N t Z i with hx₀
+  have hcomp : HasDerivAt (fun s : ℝ => χ ((D0Scale N)⁻¹ * c.rowH N (t + s) (Φ s Z) i))
+      (deriv χ ((D0Scale N)⁻¹ * c.rowH N (t + 0) (Φ 0 Z) i) * ((D0Scale N)⁻¹ * dH)) 0 := by
+    have h1 := (hdH.const_mul (D0Scale N)⁻¹)
+    exact HasDerivAt.comp (0 : ℝ) (hd _).hasDerivAt h1
+  have hpt : (D0Scale N)⁻¹ * c.rowH N (t + 0) (Φ 0 Z) i = x₀ := by rw [add_zero, hΦ0]
+  rw [hpt] at hcomp
+  refine ⟨deriv χ x₀ * ((D0Scale N)⁻¹ * dH), ?_, ?_, ?_⟩
+  · show HasDerivAt (fun s : ℝ => c.weight N (t + s) (Φ s Z) i) _ 0
+    unfold AvgCtx.weight
+    simpa [hcχ] using hcomp
+  · rw [abs_mul, abs_mul, abs_of_pos (inv_pos.2 hD0)]
+    calc |deriv χ x₀| * ((D0Scale N)⁻¹ * |dH|) ≤ M * ((D0Scale N)⁻¹ * |dH|) :=
+          mul_le_mul_of_nonneg_right (hbd _) (by positivity)
+      _ = _ := by ring
+  · intro h
+    have : x₀ < 1 ∨ 2 < x₀ := by
+      rw [hx₀]
+      rcases h with h | h
+      · left; rw [inv_mul_lt_iff₀ hD0]; linarith
+      · right; rw [lt_inv_mul_iff₀ hD0]; linarith
+    rw [hzero x₀ this, zero_mul]
+
+/-- **Differentiability of `∑_{k≠i} H_{ik}` along the flow** (needs infrastructure; sorry).
+`H = I/(1+I) + (1+|x-x'|²/m²)^{-2}`, `I = ∫_{-τlog²N}^{τlog²N} e^{-|σ|/τ} r₀² (r₀²+|R_σ|²)^{-3/2} dσ`,
+`R_σ = x_σ - x'_σ`, `(x_σ, v_σ) = φ(t+s+σ, t+s, Φ_s Z_·)`.
+Needs from `Infra/VP/Characteristics`: (a) `(σ, s0, z) ↦ φ(σ, s0, z)` is `C¹` jointly (the
+characteristic flow of the `C²_b` field `E_t`; differentiable dependence on the initial time and
+point: variational equation) — NOT yet in Infra; (b) differentiation under the `σ`-integral (finite
+interval, integrand `C¹` in `s` with continuous derivative: `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
+or `intervalIntegral.hasDerivAt_integral_of_continuous...`); (c) chain rule through `x ↦ x/(1+x)`,
+`(1+u)^{-2}`, `‖·‖²` (smooth) and the particle flow `Φ` (`IsParticleFlow.deriv`). -/
+theorem rowH_flow_hasDerivAt :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∀ N : ℕ, 2 ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ (Z : Config N) (i : Fin N),
+      ∃ dH : ℝ, HasDerivAt (fun s : ℝ => c.rowH N (t + s) (Φ s Z) i) dH 0 := by
+  sorry
+
+/-- **Quantitative bound on `d/ds ∑_{k≠i} H_{ik}` on the velocity-good event** (sorry).
+For `D₀ ≤ ∑ H ≤ 2D₀`: `|dH| ≤ C_A (log N)^κ D₀ (τ⁻¹ + τ p M/r₀ + p/m)` outside a set of parameter `A`.
+Decomposition of `dH = ∑_{k≠i} d/ds H_{ik}`: (i) time translation of `I`: `d/ds` of the
+window integrand integrates by parts in `σ`, costing `O(I/τ)` plus `e^{-log²N}` endpoint terms
+(⇒ `∑_k |·| ≲ τ⁻¹ ∑_k I_{ik} ≲ τ⁻¹ D₀ log N` by `Hvisit_row_le` / `Iint_row_bound`, valid
+because `∑ H ≤ 2 D₀`); (ii) the velocity variation of `R_σ` is `≤ C|σ| ≤ C τ log²N` times the
+relative acceleration; the particle acceleration is `forceDefect` + `E_t` and is `≲ p M` through
+`force_row_bound` (`eq:force`, parameter `A`) on the event `‖v_i‖ ≤ Cv p`; this gives
+`|∂ I| ≲ τ log²N · p M · I / r₀`; (iii) the spatial part of `(1+|x-x'|²/m²)^{-2}` has gradient
+`≲ 1/m` times the relative velocity `≲ p`; sum over `k` with `∑_k (1+|x_i-x_k|²/m²)^{-2} ≤ ∑ H ≤ 2D₀`.
+Needs `rowH_flow_hasDerivAt`-type derivative formulas for the pieces. -/
+theorem rowH_flow_deriv_bound :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∀ Cv : ℝ, ∀ A : ℝ, 1 ≤ A → ∃ C_A κ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+    ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ParamExceptional A N (vlasovMeasure c.f t)
+        {Z | (∀ i, ‖(Z i).2‖ ≤ Cv * pScale N) ∧
+          ¬ ∀ i, ∀ dH : ℝ, HasDerivAt (fun s : ℝ => c.rowH N (t + s) (Φ s Z) i) dH 0 →
+            D0Scale N ≤ c.rowH N t Z i → c.rowH N t Z i ≤ 2 * D0Scale N →
+            |dH| ≤ C_A * Real.log N ^ κ * D0Scale N *
+              ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N +
+                pScale N / mScale N)} := by
+  sorry
+
 /-- **Derivative of the weights on the velocity-good event** (second clause of A.S4.14).
 Hint: `w_i = χ(D₀⁻¹ ∑_{k≠i} H_{ik})`, `χ ∈ C²`; `s ↦ H_{ik}(t+s, Φ_s Z)`: `H = I/(1+I) + (1+|x-x'|²/m²)^{-2}`.
 (i) Time translation of `I` (the characteristic through `Φ_s Z` at time `t+s` re-based at time
@@ -245,7 +692,48 @@ theorem weight_deriv_bound_on_good :
             |d| ≤ C_A * Real.log N ^ κ *
               ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N +
                 pScale N / mScale N)} := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ Cv A hA
+  obtain ⟨Kχ, hK0, hKχ⟩ := weight_hasDNDerivAt_of_rowH hχ
+  obtain ⟨C_A, κ, N₀, hbd⟩ := rowH_flow_deriv_bound χ hχ ω hω T hT c' hc' C Ψ Cv A hA
+  refine ⟨Kχ * |C_A|, κ, max N₀ 2, ?_⟩
+  intro N hN c hc Φ hΦ t ht
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hN1 : 1 ≤ N := by omega
+  refine (measure_mono ?_).trans (hbd N ((le_max_left _ _).trans hN) c hc Φ hΦ t ht)
+  intro Z hZ
+  refine ⟨hZ.1, fun hall => hZ.2 fun i => ?_⟩
+  obtain ⟨dH, hdH⟩ := rowH_flow_hasDerivAt χ hχ ω hω T hT c' hc' C Ψ N hN2 c hc Φ hΦ t ht Z i
+  obtain ⟨d, hd, hdb, hd0⟩ := hKχ N hN1 c hc.1 Φ t Z i dH hdH (hΦ.zero Z)
+  refine ⟨d, hd, ?_⟩
+  have hD0 : 0 < D0Scale N := Real.rpow_pos_of_pos (by exact_mod_cast hN1) _
+  have hpos : 0 ≤ (tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N + pScale N / mScale N := by
+    have := tauScale_pos hN1; have := r0Scale_pos hN1; have := mScale_pos hN1
+    have hM : 0 < Mscale N := by
+      unfold Mscale; have := shortCutoff_pos hN1; positivity
+    have := one_le_pScale hN1
+    have hp : 0 < pScale N := by linarith
+    positivity
+  have hlog : 0 ≤ Real.log N ^ κ := Real.rpow_nonneg (Real.log_natCast_nonneg N) _
+  have hlogD : 0 ≤ Real.log N ^ κ * D0Scale N *
+      ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N + pScale N / mScale N) := by
+    positivity
+  by_cases hin : D0Scale N ≤ c.rowH N t Z i ∧ c.rowH N t Z i ≤ 2 * D0Scale N
+  · have h1 := hall i dH hdH hin.1 hin.2
+    have h2 : C_A * Real.log N ^ κ * D0Scale N *
+        ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N + pScale N / mScale N) ≤
+        |C_A| * (Real.log N ^ κ * D0Scale N *
+        ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N + pScale N / mScale N)) := by
+      have := mul_le_mul_of_nonneg_right (le_abs_self C_A) hlogD
+      nlinarith [this]
+    refine hdb.trans ?_
+    calc Kχ * (D0Scale N)⁻¹ * |dH| ≤ Kχ * (D0Scale N)⁻¹ * (|C_A| * (Real.log N ^ κ * D0Scale N *
+          ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N + pScale N / mScale N))) :=
+          mul_le_mul_of_nonneg_left (h1.trans h2) (by positivity)
+      _ = _ := by field_simp
+  · have : c.rowH N t Z i < D0Scale N ∨ 2 * D0Scale N < c.rowH N t Z i := by
+      by_contra h; push Not at h; exact hin ⟨h.1, h.2⟩
+    rw [hd0 this, abs_zero]
+    positivity
 
 /-- **Derivative of the weights** (A.S4.14; R4.4.14): the union of the velocity-tail event
 (`velocity_tail_exceptional`) and the derivative event on the velocity-good set
