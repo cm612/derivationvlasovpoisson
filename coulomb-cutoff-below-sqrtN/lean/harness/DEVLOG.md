@@ -29,3 +29,4 @@ Phase 2 review (2026-12-16):
 - lem:omit step (4) | levels u ≤ 1 | levels up to u = 2 (H ≤ 2, D8): group sizes k ≥ √D₀/2, constant c = 1/1200 | different form | omit_failure_prob_le
 Phase 3 (session 2):
 - R4.2 step 2 (stopping, A.S2.9) | change of measure, measurability implicit | `stopped_failure_prob_le` gains hypotheses `∀ u, Measurable (Φ u)`, `Measurable (f t)` (Φ (-t) is needed for the measurability of F_N(t)) (statement change after freeze by the orchestrator, after a prover's STATEMENT_ISSUE with a counterexample: a non-measurable Φ t makes the push-forward 0); discharged at use (flow and classical solution continuous) | different form (no loss for theo:main) | stopped_failure_prob_le
+- R4.2 step 5 (mesh, A.S2.12) | measurability implicit | `sup_P_small_on_mesh` gains `∀ u ∈ Icc s T, Measurable (f u)` (same change of measure as A.S2.9); discharged at use | different form | sup_P_small_on_mesh

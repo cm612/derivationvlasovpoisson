@@ -68,7 +68,8 @@ theorem abs_le_of_mesh {g Qt : ℝ → ℝ} {a b h L δ' : ℝ} (hh : 0 < h) (hL
   nlinarith [mul_le_mul_of_nonneg_left hlen hL]
 
 /-- rev4 Theorem 1, step 5 (A.S2.12): `sup_{[s,T]} |P| ≤ 2 δ p` up to the stop, except on an
-event of `initialLaw`-measure at most `(⌈(T-s)/h⌉ + 1) e^{(2β - A) p}`. -/
+event of `initialLaw`-measure at most `(⌈(T-s)/h⌉ + 1) e^{(2β - A) p}`. Measurability of `f u`
+(implicit in the paper: `f` is a classical solution) is a hypothesis, as in `stopped_failure_prob_le`. -/
 theorem sup_P_small_on_mesh {c M B : ℝ} {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin)
     {ω : ℝ} {f : ℝ → Phase → ℝ} {N : ℕ} {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ)
@@ -83,7 +84,7 @@ theorem sup_P_small_on_mesh {c M B : ℝ} {fin : Phase → ℝ} (hfin : IsShortD
         P t (Φ t Z₀) - P s' (Φ s' Z₀) = ∫ r in s'..t, Q r (Φ r Z₀))
     (hvel : ∀ Z₀ : Config N, (∀ i, ‖(Z₀ i).2‖ ≤ (N : ℝ)) →
       ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i, ‖(Φ t Z₀ i).2‖ ≤ (N : ℝ) ^ 2)
-    (hpos : ∀ u ∈ Set.Icc s T, ∀ z, 0 < f u z)
+    (hpos : ∀ u ∈ Set.Icc s T, ∀ z, 0 < f u z) (hfm : ∀ u ∈ Set.Icc s T, Measurable (f u))
     (hlaw : ∀ u ∈ Set.Icc s T, (initialLaw fin N).map (Φ u) =
       volume.withDensity (fun Z => ENNReal.ofReal (jointDensity Φ fin u Z)))
     (hG : MeasurableSet G)
