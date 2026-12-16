@@ -30,7 +30,13 @@ open MeasureTheory
 theorem lastSum_eq_diag_add_triple (c : AvgCtx) (N : ℕ) (t : ℝ) (Z : Config N)
     (𝒢 : Finset (Fin N)) :
     c.lastSum N t Z 𝒢 = c.lastSumDiag N t Z 𝒢 + c.lastSumTriple N t Z 𝒢 := by
-  sorry
+  unfold AvgCtx.lastSum lastSumOf AvgCtx.lastSumDiag AvgCtx.lastSumTriple
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  exact (Finset.add_sum_erase _ _
+    (Finset.mem_erase.2 ⟨Finset.ne_of_mem_erase hj, Finset.mem_univ j⟩)).symm
 
 /-- **`eq:last`** (A.S4.22; R4.4.17). -/
 theorem last_sum_le :

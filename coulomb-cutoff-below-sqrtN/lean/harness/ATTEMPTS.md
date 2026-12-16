@@ -70,3 +70,4 @@
 | 2026-12-16 | A.I5.4 | IsClassicalVPSolutionOn.timeReverse, IsShortDatum.reflect | orchestrator | 1 | PROVED | linear map L(t,x,v) = (-t,x,-v), chain rule `fderiv_comp`; `phaseReflect : Phase ≃ₗᵢ Phase` (measure preserving as `MeasurePreserving.prod` of id and neg; `LinearIsometryEquiv.norm_iteratedFDeriv_comp_right` for the log bounds); Phase 4: move `selfField_timeReverse` (Reduction) next to these |
 | 2026-12-16 | A.Set.10 | isClassicalVPSolution_iff_on_univ | orchestrator | 1 | PROVED | field_bounded on [-T,T] versus [a,b] ⊆ [-max(|a|,|b|), max(|a|,|b|)] |
 | 2026-12-16 | — | forceDefect_eq_sum_Cik (S4 Defs) | orchestrator | 1 | PROVED | sum_congr, card (univ.erase i) = N-1, (N-1)(N-1)⁻¹ = 1; Defs olean to regenerate at the next quiet point |
+| 2026-12-16 | A.S4.22 | lastSum_eq_diag_add_triple | orchestrator | 1 | PROVED | Finset.add_sum_erase at k = j |
