@@ -31,3 +31,8 @@ Phase 3 (session 2):
 - R4.2 step 2 (stopping, A.S2.9) | change of measure, measurability implicit | `stopped_failure_prob_le` gains hypotheses `∀ u, Measurable (Φ u)`, `Measurable (f t)` (Φ (-t) is needed for the measurability of F_N(t)) (statement change after freeze by the orchestrator, after a prover's STATEMENT_ISSUE with a counterexample: a non-measurable Φ t makes the push-forward 0); discharged at use (flow and classical solution continuous) | different form (no loss for theo:main) | stopped_failure_prob_le
 - R4.2 step 5 (mesh, A.S2.12) | measurability implicit | `sup_P_small_on_mesh` gains `∀ u ∈ Icc s T, Measurable (f u)` (same change of measure as A.S2.9); discharged at use | different form | sup_P_small_on_mesh
 - R4.2.7 (eq:transfer, A.S2.7) | measurability implicit | `transfer_bound` gains `Measurable (Φ t)`, `Measurable (Φ (-t))`, `Measurable (f t)` (statement change after freeze by the orchestrator, after a prover's STATEMENT_ISSUE: non-measurable `f t` makes `μ_t` a lower integral, counterexample with N = 1, S = univ); discharged at use from continuity, as for A.S2.9 | different form | transfer_bound
+
+## 2026-12-16 — `norm_selfField_le_split` (A.I5.1 decomposition lemma) re-parenthesised
+`∫ ζ in S₁, a + ∫ ζ in S₂, b + …` parsed as one integral containing the rest; each integral is now
+parenthesised. Decomposition lemma (not a paper statement); meaning as intended in the notes;
+only use `pfaffelmoser_increment`. Done by the prover, accepted by the orchestrator.
