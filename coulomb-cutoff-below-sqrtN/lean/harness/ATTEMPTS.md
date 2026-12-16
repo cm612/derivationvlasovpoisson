@@ -79,3 +79,4 @@
 | 2026-12-16 | A.S4.13 | time_change_rows | L1 (sonnet) | 1 | PROVED | shells + `row_bernstein_nonneg` per row, union over i and four events; helpers gP_sup_bound_l, PB_sup_bound, four_events_le |
 | 2026-12-16 | A.S4.14 | DN_weight_eq_zero, DN_weight_le | L1 (sonnet) | 1 | PARTIAL | open: rowH_flow_lipschitz, weight_deriv_bound_on_good, velocity_tail_exceptional (STATEMENT_ISSUE: needs exponential velocity moment of μ_t, not in VPBounds; fixed by orchestrator, see DEVLOG) |
 | 2026-12-16 | A.S4.15 | long_sum_le | L1 (sonnet) | 1 | PARTIAL | reduction and long_sum_low proved (shells ≤ b deterministic on rowH ≤ 2D₀); open: long_sum_high_centred (Bernstein, centring of P_{>b}), long_sum_high_omitted; needs Measurable (uncurry Hvisit) |
+| 2026-12-16 | A.S4.1 | centred_primitive | orchestrator | 1 | PROVED | from Pairs: weighted_centred (second variable), weighted_symm with Ktau_odd (first variable); general l ∈ (0,1] |
