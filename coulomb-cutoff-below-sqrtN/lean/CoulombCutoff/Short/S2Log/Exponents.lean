@@ -25,12 +25,12 @@ theorem N_mul_shortCutoff_sq_le (N : ℕ) (hN : 1 ≤ N) : (N : ℝ) * shortCuto
 
 /-- `ε^{-2} = N^{51/50}` (A.S2.17). -/
 theorem shortCutoff_inv_sq (N : ℕ) (hN : 1 ≤ N) : (shortCutoff N ^ 2)⁻¹ = (N : ℝ) ^ (51 / 50 : ℝ) := by
-  sorry
+  unfold shortCutoff; rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity), ← Real.rpow_neg (by positivity)]; norm_num
 
 /-- `√(p / N) = N^{-43/100}`, `p = N^{7/50}` (A.S2.17). -/
 theorem sqrt_pScale_div (N : ℕ) (hN : 1 ≤ N) :
     Real.sqrt (pScale N / N) = (N : ℝ) ^ (-(43 / 100 : ℝ)) := by
-  sorry
+  unfold pScale; rw [Real.sqrt_eq_rpow, div_eq_mul_inv, ← Real.rpow_neg_one, ← Real.rpow_add (by positivity), ← Real.rpow_mul (by positivity)]; norm_num
 
 /-- `N^a e^{-β p} → 0` for `β > 0` and every real `a` (A.S2.17). -/
 theorem tendsto_rpow_mul_exp_neg_pScale (β a : ℝ) (hβ : 0 < β) :

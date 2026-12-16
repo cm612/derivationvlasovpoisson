@@ -20,3 +20,7 @@
 | 2026-12-16 | A.S2.13 | increment_bound_of_exceptional_times | L1 | 1 | PROVED | |
 | 2026-12-16 | A.S3.13 | omit_rows_le, omit_good_card_le, omit_good_rows_le | L1 | 1 | PROVED | C = 18, C' = 2 |
 | 2026-12-16 | A.S3.8 | omit_labels_holds (Lemma 4) | L1 | 1 | PROVED | rev4 Lemma 4 now fully proved |
+| 2026-12-16 | A.I1.2 | flow_unique, flow_zero, flow_add, flow_neg_comp, flow_bijective | L1 | 1 | PROVED | session 2; aux ode_forward_unique (dist_le_of_trajectories_ODE, δ=0), ode_global_unique (time reversal) |
+| 2026-12-16 | A.I6.4 | abs_rpow_eq_mul_signedPow, abs_signedPow_sub_le, add_rpow_le_exp_split, mul_signedPow_sub_le, rpow_inv_le_of_le_mul_add, rosenthal_numeric | L1 | 1 | PROVED | R3 by Bernoulli's tangent inequality instead of the mean value theorem; helpers signedPow_of_nonneg, signedPow_neg, signedPow_sub_le_of_nonneg, abs_signedPow_sub_le_of_le |
+| 2026-12-16 | A.I6.4 | measurable_kerGram, abs_kerGram_le, integral_kerGram_eq_zero, supNorm_kerGram_le, colMoment_mono, iSup_colMoment_lt_top, glz_absorb_arith, glz_Z_small_arith, offdiag_eq_partition | L1 | 1 | PROVED | helpers measurable_colMoment_inner, colMoment_eq_eLpNorm, card_powerset_filter_mem_not_mem; supNorm_kerGram_le by Hölder (2,2,1) |
+| 2026-12-16 | — | L0 sweep: S2Log/Exponents, S3Product/Exponents, S4Average/Exponents, Laplace, MomentTail, Weights, S3Product/Defs | L0 | 1 | 4 closed | shortCutoff_inv_sq, sqrt_pScale_div, exp_le_one_add_add_two_mul_sq (A.I6.11), SlicedBounds.isProbabilityMeasure; 8 left for L1 |

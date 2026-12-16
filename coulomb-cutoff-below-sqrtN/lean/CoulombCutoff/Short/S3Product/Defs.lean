@@ -65,6 +65,6 @@ structure SlicedBounds (ω : ℝ) (f : ℝ → Phase → ℝ) (t c' C : ℝ) : P
 /-- Under `SlicedBounds`, `μ_t` is a probability measure. -/
 theorem SlicedBounds.isProbabilityMeasure {ω : ℝ} {f : ℝ → Phase → ℝ} {t c' C : ℝ}
     (h : SlicedBounds ω f t c' C) : IsProbabilityMeasure (sliceMeasure f t) := by
-  sorry
+  exact ⟨by rw [sliceMeasure, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, h.mass]⟩
 
 end CoulombCutoff

@@ -16,6 +16,6 @@ namespace CoulombCutoff
 /-- `e^x ≤ 1 + x + 2 x²` for `|x| ≤ 1` (A.I6.11, R4.4.17b). -/
 theorem exp_le_one_add_add_two_mul_sq (x : ℝ) (hx : |x| ≤ 1) :
     Real.exp x ≤ 1 + x + 2 * x ^ 2 := by
-  sorry
+  linarith [Real.abs_exp_sub_one_sub_id_le hx, sq_nonneg x, le_abs_self (Real.exp x - 1 - x)]
 
 end CoulombCutoff
