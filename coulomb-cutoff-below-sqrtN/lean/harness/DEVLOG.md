@@ -47,3 +47,10 @@ theorem `velocity_exp_moment` (Infra/VP/Bounds.lean, sorry) and the same clause 
 `vp_bounds`. No existing proof constructs `VPBounds`; consumers are unaffected. True for
 the solution with `c' = c` (moment of `f_in`, velocity drift `≤ (T+1) sup ‖E‖`). Oleans of the 35
 downstream modules regenerated (`harness/scripts/regen.py`, new).
+
+## 2026-12-16 — `flow_fderiv_holder` (A.I4 decomposition piece, FlowTools) gains `[Nontrivial E]`
+STATEMENT_ISSUE from the FlowTools prover: on the zero space (`F = 0`, `φ = id`, `Λ = -1`,
+`α = 0`, `β = Cφ = 1`) every hypothesis holds and the right-hand side is negative; checked in Lean.
+Change: instance argument `[Nontrivial E]` (then `hH` forces `0 ≤ Λ`). The only consumer,
+`characteristic_fderiv_holder` (Stages), works on `Phase`, which is nontrivial; it compiles
+unchanged. Not a frozen paper statement (decomposition piece of A.I4); no paper claim changes.
