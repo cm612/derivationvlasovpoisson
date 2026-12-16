@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Short.S2Log.Defs
 public import CoulombCutoff.Short.S1Intro.LogBound
+public import CoulombCutoff.Short.S2Log.Bootstrap
 public import CoulombCutoff.Short.S2Log.Score
 public import CoulombCutoff.Short.S2Log.Mesh
 public import CoulombCutoff.Short.S2Log.Centring
@@ -108,6 +109,89 @@ theorem measurable_logRatio {ω : ℝ} {c M B : ℝ} {fin : Phase → ℝ} (hfin
 
 /-- rev4 Theorem 1, step 7 (A.S2.14): `eq:log` implies the entropy bound. -/
 theorem entropy_le_of_log_bound (h : LogBoundStatement) : EntropyBoundStatement := by
-  sorry
+  intro ω hω T hT c hc M B
+  obtain ⟨c', hc', Cb, hVP⟩ := vp_bounds_holds ω hω T hT c hc M B
+  obtain ⟨C₁, hC₁⟩ := h ω hω T hT c hc M B
+  obtain ⟨CD, hCD⟩ := hC₁ 4 (by norm_num)
+  set C₂ : ℝ := max C₁ 0 with hC₂
+  set K : ℝ := T * (|Cb| * (1 + |Cb|)) with hK
+  refine ⟨C₂ + K * |CD|, ?_⟩
+  intro fin hfin f hf h0 N hN Φ hΦ t ht
+  have hb : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), VPBounds ω f s c' Cb := hVP fin hfin f hf h0
+  have hCb : 0 ≤ Cb := (hb 0 ⟨by linarith, by linarith⟩).C_pos.le
+  have hN1 : 1 ≤ N := by omega
+  have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  have hNpos : (0 : ℝ) < N := by linarith
+  have hε : 0 < shortCutoff N := by unfold shortCutoff; positivity
+  have hprob := isProbabilityMeasure_initialLaw hfin N
+  obtain ⟨C₀, hC₀, hKer⟩ := isCutoffKernel_maxCutoffKernel_of_pos (ω := ω) hε
+  have hmeas := measurable_logRatio hfin hf hΦ t
+  have hbd : ∀ Z₀, |logRatio Φ f fin t Z₀| ≤
+      T * ((N : ℝ) * (Cb * ((shortCutoff N ^ 2)⁻¹ + Cb))) :=
+    fun Z₀ => abs_logRatio_le hω hT hfin hf h0 hb hN hΦ Z₀ ht
+  have hint : Integrable (logRatio Φ f fin t) (initialLaw fin N) :=
+    Integrable.of_bound hmeas.aestronglyMeasurable _ (Filter.Eventually.of_forall fun Z₀ => by
+      rw [Real.norm_eq_abs]; exact hbd Z₀)
+  rw [klDiv_law_eq_integral_logRatio hω hε hKer hΦ hfin hf h0 t hint]
+  refine ENNReal.ofReal_le_ofReal ?_
+  -- the bound `Lb ≤ K N^3`
+  set Lb : ℝ := T * ((N : ℝ) * (Cb * ((shortCutoff N ^ 2)⁻¹ + Cb))) with hLb
+  have hLb0 : 0 ≤ Lb := by positivity
+  have hLbK : Lb ≤ K * (N : ℝ) ^ 3 := by
+    rw [hLb, hK, abs_of_nonneg hCb, shortCutoff_inv_sq N hN1]
+    have h1 : (N : ℝ) ^ (51 / 50 : ℝ) ≤ (N : ℝ) ^ 2 := by
+      have := Real.rpow_le_rpow_of_exponent_le hNr (show (51 / 50 : ℝ) ≤ 2 by norm_num)
+      simpa using this
+    have h2 : (N : ℝ) ^ (51 / 50 : ℝ) + Cb ≤ (N : ℝ) ^ 2 * (1 + Cb) := by
+      have : 1 ≤ (N : ℝ) ^ 2 := one_le_pow₀ hNr
+      nlinarith
+    calc T * ((N : ℝ) * (Cb * ((N : ℝ) ^ (51 / 50 : ℝ) + Cb)))
+        ≤ T * ((N : ℝ) * (Cb * ((N : ℝ) ^ 2 * (1 + Cb)))) := by gcongr
+      _ = _ := by ring
+  -- the exceptional set
+  set S : Set (Config N) := {Z₀ | C₂ * pScale N < logRatio Φ f fin t Z₀} with hS
+  have hSm : MeasurableSet S := measurableSet_lt measurable_const hmeas
+  have hp1 : 1 ≤ pScale N := by
+    unfold pScale; exact Real.one_le_rpow hNr (by norm_num)
+  have hSbad : S ⊆ badSet Φ f fin T C₁ := by
+    intro Z₀ hZ
+    refine ⟨t, ht, ?_⟩
+    have : C₁ * (N : ℝ) ^ (7 / 50 : ℝ) ≤ C₂ * pScale N :=
+      mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+    exact lt_of_le_of_lt this (lt_of_lt_of_le hZ (le_abs_self _))
+  have hSμ : (initialLaw fin N).real S ≤ |CD| * (N : ℝ) ^ (-(4 : ℝ)) := by
+    have h1 := (measure_mono hSbad).trans (hCD fin hfin f hf h0 N hN Φ hΦ)
+    refine ENNReal.toReal_le_of_le_ofReal (by positivity) (h1.trans ?_)
+    exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
+  have hpt : ∀ Z₀, logRatio Φ f fin t Z₀ ≤ C₂ * pScale N + Lb * S.indicator 1 Z₀ := by
+    intro Z₀
+    by_cases hZ : Z₀ ∈ S
+    · simp only [Set.indicator_of_mem hZ, Pi.one_apply, mul_one]
+      have := (le_abs_self _).trans (hbd Z₀)
+      have h0 : 0 ≤ C₂ * pScale N := by positivity
+      linarith
+    · simp only [Set.indicator_of_notMem hZ, mul_zero, add_zero]
+      exact not_lt.1 hZ
+  have hind : Integrable (S.indicator (1 : Config N → ℝ)) (initialLaw fin N) :=
+    (integrable_const (1 : ℝ)).indicator hSm
+  have hrhs : Integrable (fun Z₀ => C₂ * pScale N + Lb * S.indicator (1 : Config N → ℝ) Z₀)
+      (initialLaw fin N) :=
+    (integrable_const _).add (hind.const_mul _)
+  have hI := integral_mono hint hrhs hpt
+  rw [integral_add (integrable_const _) (hind.const_mul _),
+    integral_const_mul Lb, integral_indicator_one hSm] at hI
+  simp only [integral_const, probReal_univ, one_smul] at hI
+  refine hI.trans ?_
+  have hpow : (N : ℝ) ^ 3 * (N : ℝ) ^ (-(4 : ℝ)) ≤ 1 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add hNpos]
+    exact Real.rpow_le_one_of_one_le_of_nonpos hNr (by norm_num)
+  have hK0 : 0 ≤ K := by positivity
+  calc C₂ * pScale N + Lb * (initialLaw fin N).real S
+      ≤ C₂ * pScale N + (K * (N : ℝ) ^ 3) * (|CD| * (N : ℝ) ^ (-(4 : ℝ))) := by
+        gcongr
+    _ = C₂ * pScale N + K * |CD| * ((N : ℝ) ^ 3 * (N : ℝ) ^ (-(4 : ℝ))) := by ring
+    _ ≤ C₂ * pScale N + K * |CD| * 1 := by gcongr
+    _ ≤ C₂ * pScale N + K * |CD| * pScale N := by gcongr
+    _ = _ := by ring
 
 end CoulombCutoff
