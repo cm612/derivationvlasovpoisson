@@ -130,10 +130,6 @@ theorem prod_pow_card_le {l N : ℕ} (hN : 1 ≤ N) (π : Fin l → ℝ) (hπ : 
         refine mul_le_mul_of_nonneg_right (pow_le_pow_right₀ this hsum) ?_
         exact Finset.prod_nonneg fun a _ => (pow_pos (hπpos a) _).le
 
-/-- The levels `u_m = 2^{1-m}` are positive. -/
-theorem omitLevel_pos (m : ℕ) : 0 < omitLevel m := by
-  unfold omitLevel; positivity
-
 /-- The levels are at most `2`. -/
 theorem omitLevel_le_two (m : ℕ) : omitLevel m ≤ 2 := by
   unfold omitLevel

@@ -10,4 +10,9 @@
 | 2026-12-16 | A.S3.1 | disjoint_tuples_bound | L1 | 1 | PROVED | aux exists_factor_restrict, lintegral_prod_indep, sum_not_disjoint_le, sum_disjoint_ge, ennreal_div_pow_eq |
 | 2026-12-16 | A.I2.1 | measurePreserving_xShear, measurePreserving_vShear | L1 | 1 | PROVED | MeasurePreserving.skew_product |
 | 2026-12-16 | A.I2.2 | trotterIterInv_trotterIter, trotterIter_trotterIterInv | L1 | 1 | PROVED | induction |
-| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L1 | 2 | running | structure from Rosenthal + Talagrand-moment (new MomentInequalities.lean) |
+| 2026-12-16 | A.S3.9 | omitGreedy_stable/maximal/spec, measurable_omitGreedy | L1 | 1 | PROVED | factorisation through the Boolean table of comparisons |
+| 2026-12-16 | A.I2.2 | trotter_tendstoUniformlyOn, trotterInv_tendstoUniformlyOn | L1 | 1 | PROVED | conditional on sorried timedepFlow_comp, timedepFlow_lipschitz_in_initial, lipschitzWith_vlasovField |
+| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L1 | 2 | PARTIAL | proved from rosenthal_pinelis_moment, talagrand_moment (new file MomentInequalities.lean) and open glz_phi_moment, glz_max_term, glz_decoupled_moment_small_q (q < log N) → L2 |
+| 2026-12-16 | A.S3.11 | omit_base_le | L1 | 1 | PROVED | |
+| 2026-12-16 | A.S3.12 | omit_failure_prob_le, omit_failure_prob_le_param | L1 | 1 | PROVED | minimal subfamily of greedy groups; c = 1/1200 (levels up to 2: k_a ≥ √D₀/2) |
+| 2026-12-16 | A.I6.4 | glz_decoupled_moment | L2 | expert 1 | running | DECOMPOSE |

@@ -165,7 +165,7 @@ lemma sum_disjoint_ge {τ : Type*} [Fintype τ] {N : ℕ} (T : Finset τ) (a : �
           else 0) := by
       intro f
       by_cases hg : (∀ b, f b ∈ T) ∧ (∀ b c, b ≠ c → Disjoint (s (f b)) (s (f c)))
-      · rw [if_pos hg]
+      · rw [ite_eq_left hg]
         have e : ∀ I : τ, (if (∀ b, (Fin.cons I f : Fin (m+1) → τ) b ∈ T) ∧
           (∀ b c, b ≠ c → Disjoint (s ((Fin.cons I f : Fin (m+1) → τ) b))
             (s ((Fin.cons I f : Fin (m+1) → τ) c))) then ∏ b, a ((Fin.cons I f : Fin (m+1) → τ) b)
@@ -193,8 +193,8 @@ lemma sum_disjoint_ge {τ : Type*} [Fintype τ] {N : ℕ} (T : Finset τ) (a : �
                   | zero => simpa using (hD b').symm
                   | succ c' => simpa using hg.2 b' c' (fun h => hbc (by rw [h]))
           by_cases hI : I ∈ T ∧ ∀ b, Disjoint (s I) (s (f b))
-          · rw [if_pos (hc.2 hI), if_pos hI, Fin.prod_univ_succ]; simp
-          · rw [if_neg (fun h => hI (hc.1 h)), if_neg hI]
+          · rw [ite_eq_left (hc.2 hI), ite_eq_left hI, Fin.prod_univ_succ]; simp
+          · rw [ite_eq_right (fun h => hI (hc.1 h)), ite_eq_right hI]
         simp_rw [e]
         have hfil : (Finset.univ.filter (fun I : τ => I ∈ T ∧ ∀ b, Disjoint (s I) (s (f b)))) =
             T.filter (fun I => ∀ b, Disjoint (s I) (s (f b))) := by
@@ -225,7 +225,7 @@ lemma sum_disjoint_ge {τ : Type*} [Fintype τ] {N : ℕ} (T : Finset τ) (a : �
         have : u / 2 ≤ ∑ I ∈ T.filter (fun I => ∀ b, Disjoint (s I) (s (f b))), a I := by
           linarith
         exact mul_le_mul_of_nonneg_right this hP
-      · rw [if_neg hg, mul_zero]
+      · rw [ite_eq_right hg, mul_zero]
         exact Finset.sum_nonneg (fun I _ => by
           split_ifs
           · exact Finset.prod_nonneg (fun _ _ => ha _)
@@ -267,9 +267,9 @@ theorem disjoint_tuples_bound {α : Type*} [MeasurableSpace α] (μ : Measure α
     [IsProbabilityMeasure μ] {N r : ℕ} (hr : 1 ≤ r)
     (Kf : (Fin r → Fin N) → (Fin r → α) → ℝ)
     (hKm : ∀ I, Measurable (Kf I)) (hK0 : ∀ I x, 0 ≤ Kf I x)
-    (w : (Fin r → Fin N) → (Fin N → α) → ℝ) (hwm : ∀ I, Measurable (w I))
+    (w : (Fin r → Fin N) → (Fin N → α) → ℝ) (_hwm : ∀ I, Measurable (w I))
     (hw : ∀ I Z, 0 ≤ w I Z ∧ w I Z ≤ 1)
-    (n : ℕ) (hn : 1 ≤ n) (u : ℝ) (hu : 0 < u) :
+    (n : ℕ) (_hn : 1 ≤ n) (u : ℝ) (hu : 0 < u) :
     Measure.pi (fun _ : Fin N => μ)
         {Z | u ≤ ∑ I ∈ tuples N r, w I Z * Kf I (fun a => Z (I a)) ∧
           ∀ i : Fin N, 2 * r * n *
