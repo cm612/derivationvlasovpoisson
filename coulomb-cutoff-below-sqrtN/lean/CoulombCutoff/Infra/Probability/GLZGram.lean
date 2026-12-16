@@ -38,6 +38,46 @@ noncomputable def colMoment (μ : Measure α) (H : α → α → ℝ) (N : ℕ) 
   (∫⁻ y : Fin N → α, eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ q
     ∂(Measure.pi fun _ : Fin N => μ)) ^ (1 / q)
 
+/-- Operator-norm bound for a fixed finite-norm measurable `v`: `‖T_H v‖₂ ≤ ‖H‖_op ‖v‖₂`. -/
+theorem eLpNorm_op_le (μ : Measure α) (H : α → α → ℝ) (v : α → ℝ) (hv : Measurable v)
+    (hc : eLpNorm v 2 μ ≠ ⊤) :
+    eLpNorm (fun z => ∫ z', H z z' * v z' ∂μ) 2 μ ≤ opNormL2 μ H * eLpNorm v 2 μ := by
+  set c := eLpNorm v 2 μ with hcdef
+  by_cases h0 : c = 0
+  · have hv0 : v =ᵐ[μ] 0 := (eLpNorm_eq_zero_iff (by norm_num)).1 h0
+    have : (fun z => ∫ z', H z z' * v z' ∂μ) = fun _ => 0 := by
+      funext z
+      rw [integral_congr_ae (g := fun _ => (0:ℝ)) (hv0.mono fun x hx => by simp [hx])]
+      simp
+    rw [this, h0]; simp
+  · have hcr : 0 < c.toReal := ENNReal.toReal_pos h0 hc
+    set r : ℝ := c.toReal⁻¹ with hr
+    have hg : eLpNorm (r • v) 2 μ ≤ 1 := by
+      rw [eLpNorm_const_smul, ← hcdef]
+      have : ‖r‖ₑ = ENNReal.ofReal r := by rw [Real.eNorm_eq_ofReal (by positivity)]
+      rw [this, hr, ← ENNReal.ofReal_toReal hc, ← ENNReal.ofReal_mul (by positivity)]
+      rw [ENNReal.toReal_ofReal (by positivity)]
+      simp [inv_mul_cancel₀ hcr.ne']
+    have hle : eLpNorm (fun z => ∫ z', H z z' * (r • v) z' ∂μ) 2 μ ≤ opNormL2 μ H :=
+      le_iSup₂_of_le (r • v) (hv.const_smul r) (le_iSup_of_le hg le_rfl)
+    have heq : (fun z => ∫ z', H z z' * (r • v) z' ∂μ) =
+        r • (fun z => ∫ z', H z z' * v z' ∂μ) := by
+      funext z
+      simp only [Pi.smul_apply, smul_eq_mul]
+      rw [← integral_const_mul]
+      congr 1; funext z'; ring
+    rw [heq, eLpNorm_const_smul] at hle
+    have hr0 : ‖r‖ₑ ≠ 0 := by simp [hr, hcr.ne', hc]
+    have hrt : ‖r‖ₑ ≠ ⊤ := by simp
+    have hrc : ‖r‖ₑ * c = 1 := by
+      have : ‖r‖ₑ = ENNReal.ofReal r := by rw [Real.eNorm_eq_ofReal (by positivity)]
+      rw [this, hr, ← ENNReal.ofReal_toReal hc, ← ENNReal.ofReal_mul (by positivity)]
+      rw [ENNReal.toReal_ofReal (by positivity)]
+      simp [inv_mul_cancel₀ hcr.ne']
+    calc _ = c * (‖r‖ₑ * eLpNorm (fun z => ∫ z', H z z' * v z' ∂μ) 2 μ) := by
+          rw [← mul_assoc, mul_comm c, hrc, one_mul]
+      _ ≤ c * opNormL2 μ H := mul_le_mul_right hle _
+      _ = _ := mul_comm _ _
 section Gram
 
 variable (μ : Measure α) [IsProbabilityMeasure μ] (H : α → α → ℝ)
@@ -45,7 +85,13 @@ variable (μ : Measure α) [IsProbabilityMeasure μ] (H : α → α → ℝ)
 /-- G1: the Gram kernel is jointly measurable (`StronglyMeasurable.integral_prod_right'`). -/
 theorem measurable_kerGram (hH : Measurable (Function.uncurry H)) :
     Measurable (Function.uncurry (kerGram μ H)) := by
-  sorry
+  have hm : Measurable (fun p : (α × α) × α => H p.2 p.1.1 * H p.2 p.1.2) := by
+    have h1 : Measurable (fun p : (α × α) × α => H p.2 p.1.1) :=
+      hH.comp (measurable_snd.prodMk (measurable_fst.comp measurable_fst))
+    have h2 : Measurable (fun p : (α × α) × α => H p.2 p.1.2) :=
+      hH.comp (measurable_snd.prodMk (measurable_snd.comp measurable_fst))
+    exact h1.mul h2
+  exact (hm.stronglyMeasurable.integral_prod_right').measurable
 
 omit [IsProbabilityMeasure μ] in
 /-- G2: the Gram kernel is symmetric. -/
@@ -55,14 +101,69 @@ theorem kerGram_symm (y y' : α) : kerGram μ H y y' = kerGram μ H y' y := by
 /-- G3: `|g| ≤ B²` if `|H| ≤ B` (`μ` is a probability measure). -/
 theorem abs_kerGram_le (hH : Measurable (Function.uncurry H)) (B : ℝ)
     (hB : ∀ z y, |H z y| ≤ B) (y y' : α) : |kerGram μ H y y'| ≤ B ^ 2 := by
-  sorry
+  have h := norm_integral_le_of_norm_le_const (μ := μ) (f := fun z => H z y * H z y')
+    (C := B ^ 2) (Filter.Eventually.of_forall fun z => by
+      rw [Real.norm_eq_abs, abs_mul, sq]
+      exact mul_le_mul (hB z y) (hB z y') (abs_nonneg _) ((abs_nonneg _).trans (hB z y)))
+  simpa [kerGram] using h
 
 /-- G4: the Gram kernel of a kernel centred in its second variable is centred
 (Fubini: `∫ g(y,y') dμ(y') = ∫ H(z,y) (∫ H(z,y') dμ(y')) dμ(z) = 0`). -/
 theorem integral_kerGram_eq_zero (hH : Measurable (Function.uncurry H)) (B : ℝ)
     (hB : ∀ z y, |H z y| ≤ B) (hc : ∀ z, ∫ z', H z z' ∂μ = 0) (y : α) :
     ∫ y', kerGram μ H y y' ∂μ = 0 := by
-  sorry
+  have hint : Integrable (Function.uncurry fun (y' : α) (z : α) => H z y * H z y') (μ.prod μ) := by
+    refine Integrable.of_bound (C := |B| * |B|) ?_ ?_
+    · have h1 : Measurable (fun p : α × α => H p.2 y) := hH.comp (measurable_snd.prodMk measurable_const)
+      have h2 : Measurable (fun p : α × α => H p.2 p.1) := hH.comp (measurable_snd.prodMk measurable_fst)
+      exact (h2.mul h1).aestronglyMeasurable.congr (Filter.Eventually.of_forall fun p => by
+        simp [Function.uncurry, mul_comm])
+    · refine Filter.Eventually.of_forall fun p => ?_
+      simp only [Function.uncurry, Real.norm_eq_abs, abs_mul]
+      have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB p.2 y)
+      rw [abs_of_nonneg hB0]
+      exact mul_le_mul (hB p.2 y) (hB p.2 p.1) (abs_nonneg _) hB0
+  have hswap := integral_integral_swap (μ := μ) (ν := μ) (f := fun (y' : α) (z : α) => H z y * H z y') hint
+  simp only [kerGram]
+  rw [hswap]
+  simp [integral_const_mul, hc]
+
+omit [IsProbabilityMeasure μ] in
+/-- Measurability of `y ↦ ‖∑_{k∈J} H(·, y_k)‖_{L²(μ)}` (as an `ℝ≥0∞`-valued function). -/
+theorem measurable_colMoment_inner [SFinite μ] (hH : Measurable (Function.uncurry H)) {N : ℕ}
+    (J : Finset (Fin N)) :
+    Measurable (fun y : Fin N → α => eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ) := by
+  have hF : Measurable (fun p : (Fin N → α) × α => ∑ k ∈ J, H p.2 (p.1 k)) := by
+    refine Finset.measurable_sum _ fun k _ => ?_
+    exact hH.comp (measurable_snd.prodMk ((measurable_pi_apply k).comp measurable_fst))
+  have : (fun y : Fin N → α => eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ) =
+      fun y => (∫⁻ z, ‖∑ k ∈ J, H z (y k)‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / (2 : ℝ)) := by
+    funext y
+    have hm : Measurable (fun z => ∑ k ∈ J, H z (y k)) :=
+      hF.comp (measurable_const.prodMk measurable_id)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hm.aestronglyMeasurable]
+    simp
+  rw [this]
+  exact (Measurable.lintegral_prod_right' (f := fun p : (Fin N → α) × α =>
+    ‖∑ k ∈ J, H p.2 (p.1 k)‖ₑ ^ (2 : ℝ)) (hF.enorm.pow_const _)).pow_const _
+
+/-- `∑_{k∈J} g(z, y_k) = ∫ H(z,w) v(w) dμ(w)` with `v = ∑_{k∈J} H(·, y_k)`. -/
+theorem sum_kerGram_eq (hH : Measurable (Function.uncurry H))
+    (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) {N : ℕ}
+    (J : Finset (Fin N)) (y : Fin N → α) (z : α) :
+    ∑ k ∈ J, kerGram μ H z (y k) = ∫ w, H z w * ∑ k ∈ J, H w (y k) ∂μ := by
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB z z)
+  have hint : ∀ k, Integrable (fun w => H z w * H w (y k)) μ := fun k => by
+    refine Integrable.of_bound (C := B * B) ?_ (Filter.Eventually.of_forall fun w => ?_)
+    · exact ((hH.comp (measurable_const.prodMk measurable_id)).mul
+        (hH.comp (measurable_id.prodMk measurable_const))).aestronglyMeasurable
+    · rw [Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul (hB z w) (hB w (y k)) (abs_nonneg _) hB0
+  simp only [Finset.mul_sum]
+  rw [integral_finsetSum _ fun k _ => hint k]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  simp only [kerGram]
+  congr 1; funext w; rw [hs w z]
 
 /-- G5 (D5): `∑_{k∈J} g(·, y_k) = H v` with `v = ∑_{k∈J} H(·, y_k)` (Fubini and symmetry),
 hence `‖∑_{k∈J} g(·,y_k)‖_{L²} ≤ ‖H‖_op ‖v‖_{L²}` (homogeneity of `opNormL2`; if `‖v‖₂ = 0`
@@ -72,45 +173,216 @@ theorem eLpNorm_sum_kerGram_le (hH : Measurable (Function.uncurry H))
     (J : Finset (Fin N)) (y : Fin N → α) :
     eLpNorm (fun z => ∑ k ∈ J, kerGram μ H z (y k)) 2 μ ≤
       opNormL2 μ H * eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ := by
-  sorry
+  have hm : Measurable (fun z => ∑ k ∈ J, H z (y k)) :=
+    Finset.measurable_sum _ fun k _ => hH.comp (measurable_id.prodMk measurable_const)
+  have hfin : eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ≠ ⊤ := by
+    refine (MemLp.of_bound hm.aestronglyMeasurable (J.card * B)
+      (Filter.Eventually.of_forall fun z => ?_)).eLpNorm_ne_top
+    calc ‖∑ k ∈ J, H z (y k)‖ ≤ ∑ k ∈ J, ‖H z (y k)‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ J, B := Finset.sum_le_sum fun k _ => hB z (y k)
+      _ = _ := by simp
+  rw [show (fun z => ∑ k ∈ J, kerGram μ H z (y k)) =
+    fun z => ∫ w, H z w * (∑ k ∈ J, H w (y k)) ∂μ from
+      funext fun z => sum_kerGram_eq μ H hH hs B hB J y z]
+  exact eLpNorm_op_le μ H _ hm hfin
 
 /-- G6: the column moment of `g` is at most `‖H‖_op` times that of `H` (from G5). -/
 theorem colMoment_kerGram_le (hH : Measurable (Function.uncurry H))
     (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) {N : ℕ}
     (J : Finset (Fin N)) {p : ℝ} (hp : 0 < p) :
     colMoment μ (kerGram μ H) N J p ≤ opNormL2 μ H * colMoment μ H N J p := by
-  sorry
+  unfold colMoment
+  have hmeas := (measurable_colMoment_inner μ H hH J).pow_const p
+  calc (∫⁻ y : Fin N → α, eLpNorm (fun z => ∑ k ∈ J, kerGram μ H z (y k)) 2 μ ^ p
+          ∂(Measure.pi fun _ : Fin N => μ)) ^ (1 / p)
+      ≤ (∫⁻ y : Fin N → α, (opNormL2 μ H * eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ) ^ p
+          ∂(Measure.pi fun _ : Fin N => μ)) ^ (1 / p) := by
+        refine ENNReal.rpow_le_rpow (lintegral_mono fun y => ?_) (by positivity)
+        exact ENNReal.rpow_le_rpow (eLpNorm_sum_kerGram_le μ H hH hs B hB J y) hp.le
+    _ = opNormL2 μ H * (∫⁻ y : Fin N → α, eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ p
+          ∂(Measure.pi fun _ : Fin N => μ)) ^ (1 / p) := by
+        simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hp.le]
+        rw [lintegral_const_mul _ hmeas, ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+          one_div, ENNReal.rpow_rpow_inv hp.ne']
+
+omit [IsProbabilityMeasure μ] in
+/-- The column moment is the `L^p` norm of `y ↦ ‖∑_{k∈J} H(·, y_k)‖_{L²}` in `ℝ≥0∞`. -/
+theorem colMoment_eq_eLpNorm [SFinite μ] (hH : Measurable (Function.uncurry H)) {N : ℕ}
+    (J : Finset (Fin N)) {p : ℝ} (hp : 0 < p) :
+    colMoment μ H N J p = eLpNorm
+      (fun y : Fin N → α => eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ) (ENNReal.ofReal p)
+      (Measure.pi fun _ : Fin N => μ) := by
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
+    (measurable_colMoment_inner μ H hH J).aestronglyMeasurable, ENNReal.toReal_ofReal hp.le]
+  simp [colMoment]
 
 /-- G7: the column moment is non-decreasing in the exponent (Lyapunov on a probability space,
 `eLpNorm_le_eLpNorm_of_exponent_le`). -/
 theorem colMoment_mono (hH : Measurable (Function.uncurry H)) (N : ℕ) (J : Finset (Fin N))
     {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) :
     colMoment μ H N J p ≤ colMoment μ H N J q := by
-  sorry
+  rw [colMoment_eq_eLpNorm μ H hH J hp, colMoment_eq_eLpNorm μ H hH J (hp.trans_le hpq)]
+  exact eLpNorm_le_eLpNorm_of_exponent_le (ENNReal.ofReal_le_ofReal hpq)
 
 /-- G8: the column moments of a bounded kernel are finite (`Z_J ≤ N ‖H‖_∞`). -/
 theorem iSup_colMoment_lt_top (hH : Measurable (Function.uncurry H)) (hsup : supNorm H < ⊤)
     (N : ℕ) {q : ℝ} (hq : 0 < q) :
     ⨆ J : Finset (Fin N), colMoment μ H N J q < ⊤ := by
-  sorry
+  have hS : (N : ℝ≥0∞) * supNorm H < ⊤ := ENNReal.mul_lt_top (by simp) hsup
+  have hbd : ∀ J : Finset (Fin N), colMoment μ H N J q ≤ (N : ℝ≥0∞) * supNorm H := by
+    intro J
+    rw [colMoment_eq_eLpNorm μ H hH J hq]
+    have hin : ∀ y : Fin N → α, eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ≤
+        (N : ℝ≥0∞) * supNorm H := by
+      intro y
+      have hm : Measurable (fun z => ∑ k ∈ J, H z (y k)) :=
+        Finset.measurable_sum _ fun k _ => hH.comp (measurable_id.prodMk measurable_const)
+      refine (eLpNorm_le_of_ae_eNorm_bound (C := (N : ℝ≥0∞) * supNorm H)
+        hm.aestronglyMeasurable (Filter.Eventually.of_forall fun z => ?_)).trans (by simp)
+      calc ‖∑ k ∈ J, H z (y k)‖ₑ ≤ ∑ k ∈ J, ‖H z (y k)‖ₑ := enorm_sum_le _ _
+        _ ≤ ∑ k ∈ J, supNorm H := Finset.sum_le_sum fun k _ =>
+            le_iSup₂_of_le z (y k) le_rfl
+        _ ≤ ∑ k : Fin N, supNorm H := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+        _ = (N : ℝ≥0∞) * supNorm H := by simp
+    refine (eLpNorm_le_of_ae_eNorm_bound (C := (N : ℝ≥0∞) * supNorm H)
+      (measurable_colMoment_inner μ H hH J).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun y => ?_)).trans (by simp)
+    simpa using hin y
+  exact lt_of_le_of_lt (iSup_le hbd) hS
+
+/-- For a fixed second argument `y'`, `‖g(·,y')‖_{L²} ≤ ‖H‖_op ‖H(·,y')‖_{L²}`
+(`g(·,y') = H h_{y'}` with `h_{y'} = H(·,y')`). -/
+theorem eLpNorm_kerGram_le (hH : Measurable (Function.uncurry H))
+    (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) (y' : α) :
+    eLpNorm (fun y => kerGram μ H y y') 2 μ ≤ opNormL2 μ H * eLpNorm (fun w => H w y') 2 μ := by
+  have hm : Measurable (fun w => H w y') := hH.comp (measurable_id.prodMk measurable_const)
+  have hfin : eLpNorm (fun w => H w y') 2 μ ≠ ⊤ :=
+    (MemLp.of_bound hm.aestronglyMeasurable B (Filter.Eventually.of_forall fun z => by
+      simpa using hB z y')).eLpNorm_ne_top
+  have : (fun y => kerGram μ H y y') = fun y => ∫ w, H y w * H w y' ∂μ := by
+    funext y; simp only [kerGram]; congr 1; funext w; rw [hs w y]
+  rw [this]
+  exact eLpNorm_op_le μ H _ hm hfin
+
+omit [IsProbabilityMeasure μ] in
+/-- `‖f‖_{L²}² = ∫ ‖f‖ₑ²`. -/
+theorem eLpNorm_two_sq {β : Type*} [MeasurableSpace β] (ν : Measure β) (f : β → ℝ)
+    (hf : AEStronglyMeasurable f ν) : eLpNorm f 2 ν ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂ν := by
+  have := eLpNorm_nnreal_pow_eq_lintegral (p := 2) (by norm_num) hf
+  simpa using this
 
 /-- G9: `‖g‖₂ ≤ ‖H‖_op ‖H‖₂` (`g(·, y') = H h_{y'}` with `h_{y'} = H(·, y')`, then Tonelli). -/
 theorem HNorm2_kerGram_le (hH : Measurable (Function.uncurry H))
     (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) :
     HNorm2 μ (kerGram μ H) ≤ opNormL2 μ H * HNorm2 μ H := by
-  sorry
+  have hg := measurable_kerGram μ H hH
+  have hHm : ∀ y', Measurable (fun w => H w y') := fun y' =>
+    hH.comp (measurable_id.prodMk measurable_const)
+  have hsq : HNorm2 μ (kerGram μ H) ^ 2 ≤ (opNormL2 μ H * HNorm2 μ H) ^ 2 := by
+    have hg' : Measurable (fun p : α × α => kerGram μ H p.1 p.2) := hg
+    have hH' : Measurable (fun p : α × α => H p.1 p.2) := hH
+    have hE : Measurable (fun p : α × α => ‖H p.1 p.2‖ₑ ^ 2) := hH'.enorm.pow_const _
+    unfold HNorm2
+    rw [eLpNorm_two_sq _ _ hg'.aestronglyMeasurable, mul_pow,
+      eLpNorm_two_sq _ _ hH'.aestronglyMeasurable]
+    calc ∫⁻ p, ‖kerGram μ H p.1 p.2‖ₑ ^ 2 ∂μ.prod μ
+        = ∫⁻ y', ∫⁻ y, ‖kerGram μ H y y'‖ₑ ^ 2 ∂μ ∂μ :=
+          lintegral_prod_symm' _ (hg'.enorm.pow_const _)
+      _ = ∫⁻ y', eLpNorm (fun y => kerGram μ H y y') 2 μ ^ 2 ∂μ := by
+          refine lintegral_congr fun y' => ?_
+          have hm : Measurable (fun y => kerGram μ H y y') :=
+            hg.comp (measurable_id.prodMk measurable_const)
+          exact (eLpNorm_two_sq μ _ hm.aestronglyMeasurable).symm
+      _ ≤ ∫⁻ y', (opNormL2 μ H * eLpNorm (fun w => H w y') 2 μ) ^ 2 ∂μ :=
+          lintegral_mono fun y' => pow_le_pow_left' (eLpNorm_kerGram_le μ H hH hs B hB y') 2
+      _ = opNormL2 μ H ^ 2 * ∫⁻ y', eLpNorm (fun w => H w y') 2 μ ^ 2 ∂μ := by
+          simp_rw [mul_pow]
+          rw [lintegral_const_mul]
+          have : (fun y' => eLpNorm (fun w => H w y') 2 μ ^ 2) =
+              fun y' => ∫⁻ y, ‖H y y'‖ₑ ^ 2 ∂μ := funext fun y' => 
+            eLpNorm_two_sq _ _ (hH.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
+          rw [this]
+          exact hE.lintegral_prod_left'
+      _ = opNormL2 μ H ^ 2 * ∫⁻ p, ‖H p.1 p.2‖ₑ ^ 2 ∂μ.prod μ := by
+          rw [lintegral_prod_symm' _ hE]
+          congr 1
+          refine lintegral_congr fun y' => ?_
+          exact eLpNorm_two_sq _ _ (hH.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
+  by_contra hc
+  push Not at hc
+  exact absurd hsq (not_le.2 (ENNReal.pow_lt_pow_left (by norm_num) hc))
 
 /-- G10: `‖g‖_row ≤ ‖H‖_op ‖H‖_row` (`g(y, ·) = H h_y`, `‖h_y‖₂ = ‖H(y,·)‖₂` by symmetry). -/
 theorem rowNorm_kerGram_le (hH : Measurable (Function.uncurry H))
     (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) :
     rowNorm μ (kerGram μ H) ≤ opNormL2 μ H * rowNorm μ H := by
-  sorry
+  refine iSup_le fun y => ?_
+  have h1 : (fun y' => kerGram μ H y y') = fun y' => kerGram μ H y' y :=
+    funext fun y' => kerGram_symm μ H y y'
+  have h2 : (fun w => H w y) = fun w => H y w := funext fun w => hs w y
+  calc eLpNorm (fun y' => kerGram μ H y y') 2 μ
+      = eLpNorm (fun y' => kerGram μ H y' y) 2 μ := by rw [h1]
+    _ ≤ opNormL2 μ H * eLpNorm (fun w => H w y) 2 μ := eLpNorm_kerGram_le μ H hH hs B hB y
+    _ ≤ opNormL2 μ H * rowNorm μ H := by
+        rw [h2]
+        exact mul_le_mul_right (le_iSup (fun z => eLpNorm (fun z' => H z z') 2 μ) y) _
 
 /-- G11: `‖g‖_∞ ≤ ‖H‖_row²` (Cauchy--Schwarz and symmetry). -/
 theorem supNorm_kerGram_le (hH : Measurable (Function.uncurry H))
     (hs : ∀ z z', H z z' = H z' z) (B : ℝ) (hB : ∀ z y, |H z y| ≤ B) :
     supNorm (kerGram μ H) ≤ rowNorm μ H ^ 2 := by
-  sorry
+  have key : ∀ y y', ‖kerGram μ H y y'‖ₑ ≤ rowNorm μ H ^ 2 := by
+    intro y y'
+    have hcol : ∀ y, eLpNorm (fun z => H z y) 2 μ ≤ rowNorm μ H := fun y => by
+      have : (fun z => H z y) = fun z => H y z := funext fun z => hs z y
+      rw [this]
+      exact le_iSup (fun z => eLpNorm (fun z' => H z z') 2 μ) y
+    have hmeas : ∀ y, AEStronglyMeasurable (fun z => H z y) μ := fun y =>
+      (hH.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
+    calc ‖kerGram μ H y y'‖ₑ ≤ ∫⁻ z, ‖H z y * H z y'‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _
+      _ = eLpNorm ((fun z => H z y) • (fun z => H z y')) 1 μ := by
+        rw [eLpNorm_one_eq_lintegral_eNorm ((hmeas y).smul (hmeas y'))]; rfl
+      _ ≤ eLpNorm (fun z => H z y) 2 μ * eLpNorm (fun z => H z y') 2 μ :=
+        eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1) (hmeas y) (hmeas y')
+      _ ≤ rowNorm μ H * rowNorm μ H := mul_le_mul' (hcol y) (hcol y')
+      _ = rowNorm μ H ^ 2 := (sq _).symm
+  exact iSup₂_le fun y y' => key y y'
+
+/-- `Z_J(y)² = ∑_{k∈J} g(y_k,y_k) + ∑_{j≠k∈J} g(y_j,y_k)` (as `ENNReal.ofReal` of the real sum). -/
+theorem sq_eLpNorm_sum_eq (hH : Measurable (Function.uncurry H)) (B : ℝ)
+    (hB : ∀ z y, |H z y| ≤ B) {N : ℕ} (J : Finset (Fin N)) (y : Fin N → α) :
+    eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ 2 =
+      ENNReal.ofReal (∑ k ∈ J, kerGram μ H (y k) (y k) +
+        ∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k)) := by
+  have hB' : ∀ z y, |H z y| ≤ |B| := fun z y => (hB z y).trans (le_abs_self B)
+  have hHm : ∀ k, Measurable (fun z => H z (y k)) := fun k =>
+    hH.comp (measurable_id.prodMk measurable_const)
+  have hint : ∀ j k, Integrable (fun z => H z (y j) * H z (y k)) μ := fun j k => by
+    refine Integrable.of_bound (C := |B| * |B|) ((hHm j).mul (hHm k)).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun z => ?_)
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_mul (hB' z _) (hB' z _) (abs_nonneg _) ((abs_nonneg _).trans (hB' z (y j)))
+  have hvm : Measurable (fun z => ∑ k ∈ J, H z (y k)) := Finset.measurable_sum _ fun k _ => hHm k
+  have hsum : ∫ z, (∑ k ∈ J, H z (y k)) ^ 2 ∂μ = ∑ j ∈ J, ∑ k ∈ J, kerGram μ H (y j) (y k) := by
+    simp_rw [sq, Finset.sum_mul_sum]
+    rw [integral_finsetSum _ fun j _ => integrable_finsetSum _ fun k _ => hint j k]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [integral_finsetSum _ fun k _ => hint j k]
+    rfl
+  have hsplit : ∑ j ∈ J, ∑ k ∈ J, kerGram μ H (y j) (y k) =
+      ∑ k ∈ J, kerGram μ H (y k) (y k) +
+        ∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    rw [← Finset.add_sum_erase J _ hj]
+  have hsqint : Integrable (fun z => (∑ k ∈ J, H z (y k)) ^ 2) μ := by
+    simp_rw [sq, Finset.sum_mul_sum]
+    exact integrable_finsetSum _ fun j _ => integrable_finsetSum _ fun k _ => hint j k
+  rw [← hsplit, ← hsum, ofReal_integral_eq_lintegral_ofReal hsqint
+    (Filter.Eventually.of_forall fun z => sq_nonneg _),
+    eLpNorm_two_sq μ _ hvm.aestronglyMeasurable]
+  refine lintegral_congr fun z => ?_
+  rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
 
 /-- D1: `Z_J² = ∑_{k∈J} g(y_k,y_k) + ∑_{j≠k∈J} g(y_j,y_k)` pointwise (expand the square under
 `∫ dμ(z)`), hence `‖Z_J‖_q² ≤ ‖diag‖_{q/2} + ‖offdiag‖_{q/2}` (`eLpNorm_norm_rpow`, Minkowski
@@ -122,7 +394,55 @@ theorem colMoment_sq_le (hH : Measurable (Function.uncurry H)) (B : ℝ)
           (Measure.pi fun _ : Fin N => μ) +
         eLpNorm (fun y => ∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k))
           (ENNReal.ofReal (q / 2)) (Measure.pi fun _ : Fin N => μ) := by
-  sorry
+  have hr : 1 ≤ q / 2 := by linarith
+  have hr0 : 0 < q / 2 := by linarith
+  have hq0 : 0 < q := by linarith
+  set ν := Measure.pi fun _ : Fin N => μ with hν
+  have hg := measurable_kerGram μ H hH
+  have hgy : ∀ j k : Fin N, Measurable (fun y : Fin N → α => kerGram μ H (y j) (y k)) :=
+    fun j k => by
+      have := hg.comp ((measurable_pi_apply (δ := Fin N) (X := fun _ => α) j).prodMk
+        (measurable_pi_apply k))
+      exact this
+  have hDm : Measurable (fun y : Fin N → α => ∑ k ∈ J, kerGram μ H (y k) (y k)) :=
+    Finset.measurable_sum _ fun k _ => hgy k k
+  have hOm : Measurable (fun y : Fin N → α =>
+      ∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k)) :=
+    Finset.measurable_sum _ fun j _ => Finset.measurable_sum _ fun k _ => hgy j k
+  have hZm := measurable_colMoment_inner μ H hH J
+  have hpt : ∀ y : Fin N → α, eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ 2 ≤
+      ‖∑ k ∈ J, kerGram μ H (y k) (y k)‖ₑ +
+        ‖∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k)‖ₑ := by
+    intro y
+    rw [sq_eLpNorm_sum_eq μ H hH B hB J y]
+    refine ENNReal.ofReal_add_le.trans (add_le_add ?_ ?_)
+    · exact Real.ofReal_le_enorm _
+    · exact Real.ofReal_le_enorm _
+  have hcol : colMoment μ H N J q ^ 2 =
+      (∫⁻ y, (eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ 2) ^ (q / 2) ∂ν) ^ (1 / (q / 2)) := by
+    unfold colMoment
+    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+    have e1 : ∀ y : Fin N → α, (eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ 2) ^ (q / 2) =
+        eLpNorm (fun z => ∑ k ∈ J, H z (y k)) 2 μ ^ q := fun y => by
+      rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+      congr 1; push_cast; ring
+    simp_rw [e1]
+    congr 1
+    push_cast; field_simp
+  rw [hcol]
+  have hmink := ENNReal.lintegral_Lp_add_le (μ := ν)
+    (f := fun y => ‖∑ k ∈ J, kerGram μ H (y k) (y k)‖ₑ)
+    (g := fun y => ‖∑ j ∈ J, ∑ k ∈ J.erase j, kerGram μ H (y j) (y k)‖ₑ)
+    hDm.enorm.aemeasurable hOm.enorm.aemeasurable hr
+  have hconv : ∀ f : (Fin N → α) → ℝ, Measurable f →
+      eLpNorm f (ENNReal.ofReal (q / 2)) ν = (∫⁻ y, ‖f y‖ₑ ^ (q / 2) ∂ν) ^ (1 / (q / 2)) := by
+    intro f hf
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hr0) ENNReal.ofReal_ne_top
+      hf.aestronglyMeasurable, ENNReal.toReal_ofReal hr0.le]
+  rw [hconv _ hDm, hconv _ hOm]
+  refine le_trans ?_ hmink
+  refine ENNReal.rpow_le_rpow (lintegral_mono fun y => ?_) (by positivity)
+  exact ENNReal.rpow_le_rpow (hpt y) hr0.le
 
 end Gram
 
@@ -140,13 +460,92 @@ theorem glz_diag_moment :
           ENNReal.ofReal q * rowNorm μ H ^ 2) := by
   sorry
 
+/-- Counting for the random partition: `#{I ⊆ J : j ∈ I, k ∉ I} = 2^{|J|-2}` for `j ≠ k` in `J`. -/
+theorem card_powerset_filter_mem_not_mem {N : ℕ} (J : Finset (Fin N)) {j k : Fin N} (hj : j ∈ J)
+    (hk : k ∈ J) (hjk : j ≠ k) :
+    (J.powerset.filter fun I => j ∈ I ∧ k ∉ I).card = 2 ^ (J.card - 2) := by
+  have hset : J.powerset.filter (fun I => j ∈ I ∧ k ∉ I) =
+      ((J.erase j).erase k).powerset.image (insert j) := by
+    ext I
+    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_image]
+    constructor
+    · rintro ⟨hIJ, hjI, hkI⟩
+      refine ⟨I.erase j, ?_, Finset.insert_erase hjI⟩
+      intro x hx
+      simp only [Finset.mem_erase] at hx ⊢
+      exact ⟨fun h => hkI (h ▸ hx.2), hx.1, hIJ hx.2⟩
+    · rintro ⟨T, hT, rfl⟩
+      have hjT : j ∉ T := fun h => by simpa using hT h
+      refine ⟨?_, Finset.mem_insert_self _ _, ?_⟩
+      · intro x hx
+        rcases Finset.mem_insert.1 hx with rfl | hx
+        · exact hj
+        · have := hT hx; simp only [Finset.mem_erase] at this; exact this.2.2
+      · simp only [Finset.mem_insert, not_or]
+        exact ⟨hjk.symm, fun h => by simpa using hT h⟩
+  rw [hset, Finset.card_image_of_injOn, Finset.card_powerset, Finset.card_erase_of_mem,
+    Finset.card_erase_of_mem hj]
+  · congr 1
+  · simp [Finset.mem_erase, hjk.symm, hk]
+  · intro A hA B hB hAB
+    have hjA : j ∉ A := fun h => by simpa using (Finset.mem_powerset.1 hA) h
+    have hjB : j ∉ B := fun h => by simpa using (Finset.mem_powerset.1 hB) h
+    have := congrArg (fun S => S.erase j) hAB
+    simpa [Finset.erase_insert hjA, Finset.erase_insert hjB] using this
+
 /-- D3a: random partition identity: each ordered pair `j ≠ k` of `J` has `j ∈ I`, `k ∉ I` for
 exactly `2^{|J|-2}` subsets `I ⊆ J`. -/
 theorem offdiag_eq_partition {β : Type*} (g : β → β → ℝ) {N : ℕ} (J : Finset (Fin N))
     (y : Fin N → β) :
     ∑ j ∈ J, ∑ k ∈ J.erase j, g (y j) (y k) =
       4 / 2 ^ J.card * ∑ I ∈ J.powerset, ∑ i ∈ I, ∑ k ∈ J \ I, g (y i) (y k) := by
-  sorry
+  have inner : ∀ I ∈ J.powerset, ∑ i ∈ I, ∑ k ∈ J \ I, g (y i) (y k) =
+      ∑ j ∈ J, ∑ k ∈ J, if j ∈ I ∧ k ∉ I then g (y j) (y k) else 0 := by
+    intro I hI
+    have hIJ := Finset.mem_powerset.1 hI
+    rw [← Finset.sum_subset hIJ (f := fun j => ∑ k ∈ J, if j ∈ I ∧ k ∉ I then g (y j) (y k) else 0)]
+    · refine Finset.sum_congr rfl fun i hi => ?_
+      rw [← Finset.sum_filter]
+      refine Finset.sum_congr ?_ fun _ _ => rfl
+      ext k; simp [hi]
+    · intro x _ hx; simp [hx]
+  rw [Finset.sum_congr rfl inner, Finset.sum_comm]
+  have swap : ∀ j ∈ J, ∑ I ∈ J.powerset, ∑ k ∈ J, (if j ∈ I ∧ k ∉ I then g (y j) (y k) else 0) =
+      ∑ k ∈ J, ((J.powerset.filter fun I => j ∈ I ∧ k ∉ I).card : ℝ) * g (y j) (y k) := by
+    intro j _
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+  rw [Finset.sum_congr rfl swap, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hsplit : ∑ k ∈ J, ((J.powerset.filter fun I => j ∈ I ∧ k ∉ I).card : ℝ) * g (y j) (y k) =
+      ∑ k ∈ J.erase j, ((J.powerset.filter fun I => j ∈ I ∧ k ∉ I).card : ℝ) * g (y j) (y k) := by
+    rw [← Finset.add_sum_erase J _ hj]
+    have : (J.powerset.filter fun I => j ∈ I ∧ j ∉ I) = ∅ := by
+      ext I; simp
+    simp [this]
+  have hc : ∀ k ∈ J.erase j, ((J.powerset.filter fun I => j ∈ I ∧ k ∉ I).card : ℝ) *
+      g (y j) (y k) = (2 : ℝ) ^ (J.card - 2) * g (y j) (y k) := by
+    intro k hk
+    rw [card_powerset_filter_mem_not_mem J hj (Finset.mem_erase.1 hk).2
+      (Finset.mem_erase.1 hk).1.symm]
+    push_cast; rfl
+  rw [hsplit, Finset.sum_congr rfl hc, ← Finset.mul_sum]
+  by_cases hce : (J.erase j) = ∅
+  · simp [hce]
+  · obtain ⟨k, hk⟩ := Finset.nonempty_iff_ne_empty.2 hce
+    have h2 : 2 ≤ J.card := by
+      have := Finset.card_le_card (show ({j, k} : Finset (Fin N)) ⊆ J by
+        intro x hx; simp at hx
+        rcases hx with rfl | rfl
+        · exact hj
+        · exact (Finset.mem_erase.1 hk).2)
+      rwa [Finset.card_pair (Finset.mem_erase.1 hk).1.symm] at this
+    have h4 : (2 : ℝ) ^ J.card = 2 ^ (J.card - 2) * 4 := by
+      rw [show J.card = (J.card - 2) + 2 by omega, pow_add]
+      norm_num
+    rw [h4]
+    field_simp
 
 /-- D3b: undecoupling by random partition: by D3a, `eLpNorm_const_smul`, the triangle
 inequality `eLpNorm_sum_le` (`1 ≤ p`) and `Finset.exists_max_image` over `J.powerset`. -/
@@ -155,7 +554,31 @@ theorem eLpNorm_offdiag_le_partition {β : Type*} [MeasurableSpace β] {N : ℕ}
     (J : Finset (Fin N)) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ∃ I ⊆ J, eLpNorm (fun y => ∑ j ∈ J, ∑ k ∈ J.erase j, g (y j) (y k)) p ν ≤
       4 * eLpNorm (fun y => ∑ i ∈ I, ∑ k ∈ J \ I, g (y i) (y k)) p ν := by
-  sorry
+  set S : Finset (Fin N) → (Fin N → β) → ℝ := fun I y => ∑ i ∈ I, ∑ k ∈ J \ I, g (y i) (y k)
+    with hS
+  obtain ⟨I0, hI0, hmax⟩ := Finset.exists_max_image J.powerset (fun I => eLpNorm (S I) p ν)
+    ⟨∅, Finset.empty_mem_powerset J⟩
+  refine ⟨I0, Finset.mem_powerset.1 hI0, ?_⟩
+  have hfun : (fun y => ∑ j ∈ J, ∑ k ∈ J.erase j, g (y j) (y k)) =
+      (4 / 2 ^ J.card : ℝ) • ∑ I ∈ J.powerset, S I := by
+    funext y
+    simp only [Pi.smul_apply, Finset.sum_apply, smul_eq_mul, hS]
+    exact offdiag_eq_partition g J y
+  rw [hfun, eLpNorm_const_smul]
+  calc ‖(4 / 2 ^ J.card : ℝ)‖ₑ * eLpNorm (∑ I ∈ J.powerset, S I) p ν
+      ≤ ‖(4 / 2 ^ J.card : ℝ)‖ₑ * ∑ I ∈ J.powerset, eLpNorm (S I) p ν :=
+        mul_le_mul_right (eLpNorm_sum_le hp) _
+    _ ≤ ‖(4 / 2 ^ J.card : ℝ)‖ₑ * ∑ I ∈ J.powerset, eLpNorm (S I0) p ν :=
+        mul_le_mul_right (Finset.sum_le_sum fun I hI => hmax I hI) _
+    _ = 4 * eLpNorm (S I0) p ν := by
+        rw [Finset.sum_const, Finset.card_powerset, nsmul_eq_mul, ← mul_assoc]
+        congr 1
+        rw [Real.eNorm_eq_ofReal (by positivity)]
+        have : ((2 ^ J.card : ℕ) : ℝ≥0∞) = ENNReal.ofReal (2 ^ J.card) := by
+          rw [ENNReal.ofReal_pow (by norm_num)]; simp
+        rw [this, ← ENNReal.ofReal_mul (by positivity)]
+        rw [show (4 / 2 ^ J.card : ℝ) * 2 ^ J.card = 4 by field_simp]
+        simp
 
 /-- D4: decoupling of disjoint blocks: for disjoint `I, J`, `(y_I, y_J)` under `μ^{⊗N}` has the
 law of `(x_I, w_J)` under `μ^{⊗N} ⊗ μ^{⊗N}` (the map `(x, w) ↦ (i ↦ if i ∈ I then x i else w i)`
@@ -219,7 +642,43 @@ give `M² ≤ K (a² + a M)`, hence `M ≤ (K + 1) a` (if `M > (K+1) a` then
 theorem glz_absorb_arith {ι : Type*} (m : ι → ℝ≥0∞) (a : ℝ≥0∞) {K : ℝ} (hK : 0 ≤ K)
     (hM : ⨆ i, m i < ⊤) (h : ∀ i, m i ^ 2 ≤ ENNReal.ofReal K * (a ^ 2 + a * ⨆ i, m i)) :
     ⨆ i, m i ≤ ENNReal.ofReal (K + 1) * a := by
-  sorry
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · simp
+  set M := ⨆ i, m i with hMdef
+  have hM2 : M ^ 2 ≤ ENNReal.ofReal K * (a ^ 2 + a * M) := by
+    rw [hMdef, ENNReal.iSup_pow]
+    exact iSup_le h
+  by_cases ha : a = ⊤
+  · rw [ha, ENNReal.mul_top (by simp; linarith)]
+    exact le_top
+  have hMt : M ≠ ⊤ := hM.ne
+  lift M to NNReal using hMt with M'
+  lift a to NNReal using ha with a'
+  have hK1 : (0 : ℝ) ≤ K := hK
+  by_contra hcon
+  push_neg at hcon
+  have h1 : ((K + 1) * a' : ℝ) < M' := by
+    have : ENNReal.ofReal (K + 1) * (a' : ℝ≥0∞) = ENNReal.ofReal ((K + 1) * a') := by
+      rw [ENNReal.ofReal_mul (by linarith), ENNReal.ofReal_coe_nnreal]
+    rw [this] at hcon
+    exact (ENNReal.ofReal_lt_coe_iff (by positivity)).1 hcon |>.trans_eq' rfl |> fun h => by
+      simpa using h
+  have h2 : (M' : ℝ) ^ 2 ≤ K * ((a' : ℝ) ^ 2 + a' * M') := by
+    have := hM2
+    have e : (ENNReal.ofReal K * ((a' : ℝ≥0∞) ^ 2 + a' * M')) =
+        ENNReal.ofReal (K * ((a' : ℝ) ^ 2 + a' * M')) := by
+      rw [ENNReal.ofReal_mul hK1, ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_mul (by positivity),
+        ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_coe_nnreal]
+    rw [e] at this
+    have h3 : ((M' ^ 2 : NNReal) : ℝ≥0∞) ≤ ENNReal.ofReal (K * ((a' : ℝ) ^ 2 + a' * M')) := by
+      simpa using this
+    rw [← ENNReal.ofReal_coe_nnreal] at h3
+    have := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h3
+    simpa using this
+  have ha0 : (0 : ℝ) ≤ a' := a'.2
+  have hM0 : (0 : ℝ) ≤ M' := M'.2
+  nlinarith [mul_nonneg ha0 hM0, mul_nonneg hK1 ha0, mul_nonneg hK1 hM0, mul_self_nonneg (a' : ℝ)]
 
 /-- The column moment bound for `q ≥ 4` (absorption of `glz_Z_sq_step`). -/
 theorem glz_Z_moment_ge4 :
@@ -245,7 +704,30 @@ theorem glz_Z_small_arith {q : ℝ} (hq : 2 ≤ q) (N : ℕ) {C : ℝ} (hC : 0 �
         ENNReal.ofReal (Real.sqrt 4 * Real.sqrt N) * o + ENNReal.ofReal 4 * R) ≤
       ENNReal.ofReal (2 * C) * (ENNReal.ofReal (Real.sqrt N) * h +
         ENNReal.ofReal (Real.sqrt q * Real.sqrt N) * o + ENNReal.ofReal q * R) := by
-  sorry
+  have h4 : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq (by norm_num)
+  have hsq : (1 : ℝ) ≤ Real.sqrt q := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt (by linarith)
+  have e1 : ENNReal.ofReal (Real.sqrt 4 * Real.sqrt N) ≤
+      2 * ENNReal.ofReal (Real.sqrt q * Real.sqrt N) := by
+    rw [h4, show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp, ← ENNReal.ofReal_mul (by norm_num)]
+    exact ENNReal.ofReal_le_ofReal (by nlinarith [Real.sqrt_nonneg (N : ℝ)])
+  have e2 : ENNReal.ofReal 4 ≤ 2 * ENNReal.ofReal q := by
+    rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp, ← ENNReal.ofReal_mul (by norm_num)]
+    exact ENNReal.ofReal_le_ofReal (by linarith)
+  have e0 : ENNReal.ofReal (2 * C) = ENNReal.ofReal C * 2 := by
+    rw [ENNReal.ofReal_mul (by norm_num)]; rw [mul_comm]; simp
+  rw [e0, mul_assoc]
+  refine mul_le_mul_right (a := ENNReal.ofReal C) ?_ 
+  calc ENNReal.ofReal (Real.sqrt N) * h + ENNReal.ofReal (Real.sqrt 4 * Real.sqrt N) * o +
+        ENNReal.ofReal 4 * R
+      ≤ 2 * (ENNReal.ofReal (Real.sqrt N) * h) +
+        2 * ENNReal.ofReal (Real.sqrt q * Real.sqrt N) * o + 2 * ENNReal.ofReal q * R := by
+        refine add_le_add (add_le_add ?_ ?_) ?_
+        · exact le_mul_of_one_le_left' (by norm_num)
+        · exact mul_le_mul' e1 le_rfl
+        · exact mul_le_mul' e2 le_rfl
+    _ = _ := by ring
 
 /-- Column moment bound (replaces Talagrand's inequality in [GLZ, (3.12)]): for `q ≥ 2`,
 `‖Z_J‖_q ≤ C (√N ‖H‖₂ + √q √N ‖H‖_op + q ‖H‖_row)`. -/
