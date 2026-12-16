@@ -4,6 +4,9 @@ public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S4Average.Gamma
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-!
 # Translation of the integrals: `eq:translation`
@@ -125,19 +128,19 @@ theorem continuous_UQhat {X : Type*} [TopologicalSpace X] [FirstCountableTopolog
     (h3.comp continuous_fst)
 
 /-- The time `τ` clamped to `[-1, T+1]`. -/
-noncomputable def clampT (T τ : ℝ) : ℝ := max (-1) (min (T + 1) τ)
+noncomputable def clampTr (T τ : ℝ) : ℝ := max (-1) (min (T + 1) τ)
 
-theorem continuous_clampT (T : ℝ) : Continuous (clampT T) := by unfold clampT; fun_prop
+theorem continuous_clampTr (T : ℝ) : Continuous (clampTr T) := by unfold clampTr; fun_prop
 
-theorem clampT_mem {T : ℝ} (hT : -1 ≤ T + 1) (τ : ℝ) : clampT T τ ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+theorem clampTr_mem {T : ℝ} (hT : -1 ≤ T + 1) (τ : ℝ) : clampTr T τ ∈ Set.Icc (-1 : ℝ) (T + 1) :=
   ⟨le_max_left _ _, max_le hT (min_le_left _ _)⟩
 
-theorem clampT_of_mem {T τ : ℝ} (h : τ ∈ Set.Icc (-1 : ℝ) (T + 1)) : clampT T τ = τ := by
-  unfold clampT; rw [min_eq_right h.2, max_eq_right h.1]
+theorem clampTr_of_mem {T τ : ℝ} (h : τ ∈ Set.Icc (-1 : ℝ) (T + 1)) : clampTr T τ = τ := by
+  unfold clampTr; rw [min_eq_right h.2, max_eq_right h.1]
 
 /-- The time-parametrised pulled-back pair function (time clamped to `[-1, T+1]`). -/
 noncomputable def AvgCtx.Hhat (c : AvgCtx) (Q : Pos → Pos) (T t u : ℝ) (a b : Phase) : ℝ :=
-  hQ (c.ψ (clampT T (t + u))) Q (c.φ (t + u) t a) (c.φ (t + u) t b)
+  hQ (c.ψ (clampTr T (t + u))) Q (c.φ (t + u) t a) (c.φ (t + u) t b)
 
 /-- The pulled-back kernel `W(u, a, b) = U_{t+u}(φ_{t+u,t} a, φ_{t+u,t} b)`, written against the
 fixed measure `μ_t` (and clamped in time). -/
@@ -152,10 +155,10 @@ theorem AvgCtx.continuous_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
   have hT : -1 ≤ T + 1 := ht.1.trans ht.2
   have hω' : c.ω = 1 ∨ c.ω = -1 := by rw [hcω]; simpa using hω
   have := vlasovMeasure_isProbability (adm.bounds t ht)
-  have hψc : Continuous (fun p : ℝ × Phase => c.ψ (clampT T (t + p.1)) p.2) := by
-    have h1 : Continuous (fun p : ℝ × Phase => (clampT T (t + p.1), p.2)) :=
-      ((continuous_clampT T).comp (continuous_const.add continuous_fst)).prodMk continuous_snd
-    exact adm.psi.continuousOn.comp_continuous h1 (fun p => ⟨clampT_mem hT _, trivial⟩)
+  have hψc : Continuous (fun p : ℝ × Phase => c.ψ (clampTr T (t + p.1)) p.2) := by
+    have h1 : Continuous (fun p : ℝ × Phase => (clampTr T (t + p.1), p.2)) :=
+      ((continuous_clampTr T).comp (continuous_const.add continuous_fst)).prodMk continuous_snd
+    exact adm.psi.continuousOn.comp_continuous h1 (fun p => ⟨clampTr_mem hT _, trivial⟩)
   have hΘ := IsVlasovCharacteristic.continuous hω' adm.sol adm.char
   have hφc : Continuous (fun p : ℝ × Phase => c.φ (t + p.1) t p.2) :=
     hΘ.comp ((continuous_const.add continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
@@ -165,14 +168,14 @@ theorem AvgCtx.continuous_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
       hφc.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
     have hB' : Continuous (fun p : ℝ × Phase × Phase => c.φ (t + p.1) t p.2.2) :=
       hφc.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd))
-    have h1 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampT T (t + p.1)) (c.φ (t + p.1) t p.2.1)) :=
+    have h1 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampTr T (t + p.1)) (c.φ (t + p.1) t p.2.1)) :=
       hψc.comp (continuous_fst.prodMk hA)
-    have h2 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampT T (t + p.1)) (c.φ (t + p.1) t p.2.2)) :=
+    have h2 : Continuous (fun p : ℝ × Phase × Phase => c.ψ (clampTr T (t + p.1)) (c.φ (t + p.1) t p.2.2)) :=
       hψc.comp (continuous_fst.prodMk hB')
     exact (h1.sub h2).inner (hQc.comp ((hA.fst).sub (hB'.fst)))
   refine continuous_UQhat (vlasovMeasure c.f t) (fun u => c.Hhat Q T t u) hH (M := (Ψ + Ψ) * B)
     (fun u a b => ?_)
-  exact abs_hQ_le _ _ (fun z => adm.psi.bound _ (clampT_mem hT _) z) hQb _ _
+  exact abs_hQ_le _ _ (fun z => adm.psi.bound _ (clampTr_mem hT _) z) hQb _ _
 
 /-- The pulled-back kernel equals `U_{t+u}(φ_{t+u,t} a, φ_{t+u,t} b)` for `t + u ∈ [-1, T+1]`. -/
 theorem AvgCtx.Ukernel_path_eq_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
@@ -199,7 +202,7 @@ theorem AvgCtx.Ukernel_path_eq_Wtil {c : AvgCtx} {T c' C Ψ ω : ℝ}
     (by simpa [vlasovMeasure] using hmap.symm) (ψ := c.ψ (t + u)) (Q := Q)
     (adm.psi.contDiff _ hu).continuous hQc a b
   unfold AvgCtx.Ukernel AvgCtx.Wtil AvgCtx.Hhat
-  rw [this, clampT_of_mem hu]
+  rw [this, clampTr_of_mem hu]
 
 /-- Leibniz rule for the sliding weighted window integral. -/
 theorem hasDerivAt_weighted_window {F : ℝ → ℝ} (hF : Continuous F) {l : ℝ} (hl : l ≠ 0) (σ : ℝ) :
@@ -239,11 +242,14 @@ theorem hasDerivAt_weighted_window {F : ℝ → ℝ} (hF : Continuous F) {l : �
   field_simp
   ring
 
-/-- Step (b), BLACK BOX (sorry): `∂_s R(s, ζ, ζ')` is jointly continuous in `(s, ζ, ζ')` (joint
+/-- Step (b): `∂_s R(s, ζ, ζ')` is jointly continuous in `(s, ζ, ζ')` (joint
 continuity of `(u, z, z') ↦ U_{t+u}(φ_{t+u,t} z, φ_{t+u,t} z')`, as in `Gamma.lean`
 `continuous_weighted_Ukernel` but with the time `u` varying, and `characteristic.continuous`), and
 `∂_s R(0, ζ, ζ') = -U_t(ζ, ζ')/N + B^l(ζ, ζ')` (Leibniz rule; the upper-limit term vanishes
-since the weight is `0` at `u = s + l`, the weight derivative is `1/l`).  Consequence used:
+since the weight is `0` at `u = s + l`, the weight derivative is `1/l`).  Proof: the pulled-back
+kernel is rewritten against the fixed measure `μ_t` by transport (`Wtil`, time clamped to
+`[-1, T+1]`), which makes it jointly continuous; then the Leibniz rule and the mean value
+inequality.  Consequence used:
 `R(s, ζ s, ζ' s) - R(0, ζ s, ζ' s) = s (-U/N + B)(z₀, z₀') + o(s)` when `ζ → z₀, ζ' → z₀'`. -/
 theorem AvgCtx.Rtr_sub_isLittleO {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {ω T c' C Ψ : ℝ}
     (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 2 ≤ N)
@@ -440,11 +446,10 @@ theorem characteristic_backward_isLittleO {ω : ℝ} {f : ℝ → Phase → ℝ}
   exact e3
 
 /-- Step (c): `ζ_i(s) = φ_{t,t+s}(Φ_s Z_i)` has derivative
-`(0, ΔF_i)` at `0` (particle field minus Vlasov field).  Hint: `φ_{t,r}(z)` is `C¹` in `z`
-(variation equation, `Infra/Flow/Variation.lean`: `flow_differentiableAt`,
-`flow_fderiv_hasDerivAt`; `characteristic_hasFDerivAt` needs an `IsShortDatum` which
-`AvgCtx.Admissible` does not carry, so it cannot be applied as stated) and
-`∂_r φ_{t,r}(z)|_{r=t} = -(v, E_t(x))`, `Φ_s Z_i` has derivative `(v_i, F_i)` at `0`. -/
+`(0, ΔF_i)` at `0` (particle field minus Vlasov field).  Proof: `Φ_s Z_i` has derivative
+`(v_i, F_i)`, and `φ_{t,t+s}(w_s) = w_s - s (v, E_t(x)) + o(s)` for `w_s → z₀`
+(`characteristic_backward_isLittleO`, from continuity of `φ` and of the field; no
+differentiability of `φ` in `z` is needed). -/
 theorem AvgCtx.zeta_hasDerivAt {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} {c : AvgCtx}
     (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (Φ : ℝ → Config N → Config N)
     (hΦ : IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ) (t : ℝ) (Z : Config N) (i : Fin N) :
@@ -576,12 +581,12 @@ theorem AvgCtx.Admissible.char_lipschitz {c : AvgCtx} {T c' C Ψ : ℝ}
       (vlasovField (selfField c.ω c.f) r) Set.univ := fun r hr =>
     by
       have hG : ∀ τ', LipschitzWith (Real.toNNReal C)
-          ((fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampT T τ') x) τ') := fun τ' =>
-        adm.selfField_lipschitz _ (clampT_mem (hr.1.trans hr.2) τ')
+          ((fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampTr T τ') x) τ') := fun τ' =>
+        adm.selfField_lipschitz _ (clampTr_mem (hr.1.trans hr.2) τ')
       have := (lipschitzWith_vlasovField hG r).lipschitzOnWith (s := Set.univ)
-      have e : vlasovField (fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampT T τ') x) r =
+      have e : vlasovField (fun (τ' : ℝ) (x : Pos) => selfField c.ω c.f (clampTr T τ') x) r =
           vlasovField (selfField c.ω c.f) r := by
-        funext z; simp [vlasovField, clampT_of_mem hr]
+        funext z; simp [vlasovField, clampTr_of_mem hr]
       rw [e] at this
       exact this
   have := dist_le_of_solutions_Icc (F := vlasovField (selfField c.ω c.f)) (S := Set.univ)
@@ -603,7 +608,7 @@ theorem AvgCtx.Admissible.char_lipschitz {c : AvgCtx} {T c' C Ψ : ℝ}
     _ = _ := mul_comm _ _
 
 /-- `U^Q` is symmetric for an odd kernel `Q`. -/
-theorem UQ_symm (μ : Measure Phase) (ψ : Phase → Pos) (Q : Pos → Pos)
+theorem UQ_symm_odd (μ : Measure Phase) (ψ : Phase → Pos) (Q : Pos → Pos)
     (hQo : ∀ x, Q (-x) = -Q x) (a b : Phase) : UQ μ ψ Q a b = UQ μ ψ Q b a := by
   have hs : ∀ a b, hQ ψ Q a b = hQ ψ Q b a := by
     intro a b
@@ -630,7 +635,7 @@ theorem AvgCtx.primP_symm (c : AvgCtx) (N : ℕ) (l t : ℝ) (a b : Phase) :
   congr 1
   refine intervalIntegral.integral_congr (fun s _ => ?_)
   simp only [AvgCtx.Ukernel]
-  rw [UQ_symm _ _ _ (c.Ktau_neg N)]
+  rw [UQ_symm_odd _ _ _ (c.Ktau_neg N)]
 
 /-- Reading off the `v`-gradients of `P^l` from its Fréchet derivative. -/
 theorem AvgCtx.gP_of_hasFDerivAt (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phase)
@@ -670,12 +675,23 @@ theorem AvgCtx.gP_of_hasFDerivAt (c : AvgCtx) (N : ℕ) (l t : ℝ) (z z' : Phas
   congr 1
   ext <;> simp
 
-/-- Step (d), BLACK BOX (sorry): for a.e. `(z, z')`, `(z, z') ↦ P^l_t(z, z')` is (jointly)
+/-- Lebesgue measure on `Phase` is an additive Haar measure. -/
+theorem phase_isAddHaar : (volume : Measure Phase).IsAddHaarMeasure := by
+  rw [Measure.volume_eq_prod]; exact Measure.prod.instIsAddHaarMeasure _ _
+
+/-- Lebesgue measure on `Phase × Phase` is an additive Haar measure. -/
+theorem phase2_isAddHaar : (volume : Measure (Phase × Phase)).IsAddHaarMeasure := by
+  have := phase_isAddHaar
+  rw [Measure.volume_eq_prod]; exact Measure.prod.instIsAddHaarMeasure _ _
+
+/-- Step (d): for a.e. `(z, z')`, `(z, z') ↦ P^l_t(z, z')` is (jointly)
 differentiable with `v`-partial gradients `g_{zz'}` and `g_{z'z}` (the second by the symmetry
-`P(z, z') = P(z', z)`, `K^τ` odd).  Hint: `K^τ` is Lipschitz with a kink only on `|x| = ε`; for
-a.e. `(z, z')` the set of `u` with `|R_u(z, z')| = ε` is null (Fubini); apply
-`hasFDerivAt_integral_of_dominated_loc_of_lip` to the `u`-integral, with `φ_{t+u,t}` `C¹`
-(`characteristic_hasFDerivAt`).  The `x`-gradient is not needed (it multiplies `0`: Q10). -/
+`P(z, z') = P(z', z)`, `K^τ` odd).  Proof (differs from the kink-set hint): for each `u` the
+integrand is Lipschitz in `(z, z')` uniformly in `u` (`K^τ`, `ψ_{t+u}` Lipschitz, `φ_{t+u,t}`
+Lipschitz by Gronwall), hence differentiable a.e. by Rademacher; the bad set is measurable, so by
+Fubini for a.e. `(z, z')` the integrand is differentiable for a.e. `u`, and
+`hasFDerivAt_integral_of_dominated_loc_of_lip` applies.  No differentiability of `φ` is needed.
+The `x`-gradient is not needed (it multiplies `0`: Q10). -/
 theorem AvgCtx.primP_ae_hasFDerivAt {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {ω T c' C Ψ : ℝ}
     (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 2 ≤ N)
     {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1 / 2) {t : ℝ} (ht : t ∈ Set.Ioo (-1 / 2 : ℝ) (T + 1 / 2)) :
@@ -760,7 +776,57 @@ theorem AvgCtx.primP_ae_hasFDerivAt {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ
         ≤ 2 * (Ψ * B + 2 * Ψ * LQ) * (2 * K' * ‖p - p'‖) :=
           mul_le_mul_of_nonneg_left hs2 (by positivity)
       _ = Lc * ‖p - p'‖ := by rw [hLc]; ring
-  sorry
+  have := phase2_isAddHaar
+  have hFlip : ∀ s ∈ Set.Icc (0 : ℝ) l, LipschitzWith (Real.toNNReal Lc) (F s) := by
+    intro s hs
+    refine LipschitzWith.of_dist_le_mul (fun p p' => ?_)
+    rw [Real.dist_eq, dist_eq_norm, Real.coe_toNNReal _ hLc0, hF]
+    simp only
+    have hs0 : 0 ≤ s / l := div_nonneg hs.1 hl.le
+    have hs1 : s / l ≤ 1 := (div_le_one hl).2 hs.2
+    have hw : |1 - s / l| ≤ 1 := abs_le.2 ⟨by linarith, by linarith⟩
+    rw [← mul_sub, abs_mul]
+    calc |1 - s / l| * |W s p.1 p.2 - W s p'.1 p'.2| ≤ 1 * (Lc * ‖p - p'‖) :=
+          mul_le_mul hw (hWlip s hs p p') (abs_nonneg _) zero_le_one
+      _ = Lc * ‖p - p'‖ := one_mul _
+  have hgood : MeasurableSet {q : ℝ × (Phase × Phase) | DifferentiableAt ℝ (F q.1) q.2} :=
+    measurableSet_of_differentiableAt_with_param ℝ hFc
+  have hae : ∀ᵐ p ∂(volume : Measure (Phase × Phase)),
+      ∀ᵐ s ∂(volume.restrict (Set.Ioc (0 : ℝ) l)), DifferentiableAt ℝ (F s) p := by
+    have h1 : ∀ᵐ s ∂(volume.restrict (Set.Ioc (0 : ℝ) l)),
+        ∀ᵐ p ∂(volume : Measure (Phase × Phase)), DifferentiableAt ℝ (F s) p := by
+      rw [ae_restrict_iff' measurableSet_Ioc]
+      exact Filter.Eventually.of_forall (fun s hs =>
+        LipschitzWith.ae_differentiableAt (μ := (volume : Measure (Phase × Phase))) (hFlip s ⟨hs.1.le, hs.2⟩))
+    exact (Measure.ae_ae_comm (p := fun s p => DifferentiableAt ℝ (F s) p) hgood).1 h1
+  filter_upwards [hae] with p hp
+  have hcont : ∀ q : Phase × Phase, Continuous (fun s => F s q) := fun q =>
+    hFc.comp (continuous_id.prodMk continuous_const)
+  have hmeas : Measurable (fun s : ℝ => fderiv ℝ (F s) p) :=
+    (measurable_fderiv_with_param ℝ hFc).comp (measurable_id.prodMk measurable_const)
+  have key := hasFDerivAt_integral_of_dominated_loc_of_lip (𝕜 := ℝ)
+    (μ := volume.restrict (Set.Ioc (0 : ℝ) l)) (F := fun q s => F s q)
+    (F' := fun s => fderiv ℝ (F s) p) (x₀ := p) (s := Set.univ) (bound := fun _ => Lc)
+    Filter.univ_mem
+    (Filter.Eventually.of_forall fun q => (hcont q).aestronglyMeasurable)
+    ((hcont p).integrableOn_Ioc) hmeas.aestronglyMeasurable
+    (by
+      rw [ae_restrict_iff' measurableSet_Ioc]
+      refine Filter.Eventually.of_forall (fun s hs => ?_)
+      have := (hFlip s ⟨hs.1.le, hs.2⟩).lipschitzOnWith (s := Set.univ)
+      rwa [← Real.nnabs_of_nonneg hLc0] at this)
+    (integrable_const _)
+    (hp.mono fun s hs => hs.hasFDerivAt)
+  have hfd : HasFDerivAt (fun q : Phase × Phase => c.primP N l t q.1 q.2)
+      ((N : ℝ)⁻¹ • ∫ s, fderiv ℝ (F s) p ∂(volume.restrict (Set.Ioc (0 : ℝ) l))) p := by
+    have h2 := key.2.const_mul ((N : ℝ)⁻¹)
+    have e : (fun q : Phase × Phase => c.primP N l t q.1 q.2) =
+        fun q => (N : ℝ)⁻¹ * ∫ s, F s q ∂(volume.restrict (Set.Ioc (0 : ℝ) l)) := by
+      funext q
+      rw [hPeq q, intervalIntegral.integral_of_le hl.le]
+    rw [e]
+    exact h2
+  exact ⟨_, hfd, fun a b => c.gP_of_hasFDerivAt N l t p.1 p.2 hfd a b⟩
 
 /-- A.e. statement on pairs transfers through `Z ↦ (Z i, Z j)`, `i ≠ j` (two applications of
 `volume_preserving_piFinSuccAbove` and a quasi-measure-preserving projection). -/
