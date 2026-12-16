@@ -71,3 +71,4 @@
 | 2026-12-16 | A.Set.10 | isClassicalVPSolution_iff_on_univ | orchestrator | 1 | PROVED | field_bounded on [-T,T] versus [a,b] ⊆ [-max(|a|,|b|), max(|a|,|b|)] |
 | 2026-12-16 | — | forceDefect_eq_sum_Cik (S4 Defs) | orchestrator | 1 | PROVED | sum_congr, card (univ.erase i) = N-1, (N-1)(N-1)⁻¹ = 1; Defs olean to regenerate at the next quiet point |
 | 2026-12-16 | A.S4.22 | lastSum_eq_diag_add_triple | orchestrator | 1 | PROVED | Finset.add_sum_erase at k = j |
+| 2026-12-16 | A.S4.16 | restrict_good_cost | orchestrator | 1 | PROVED | difference = ∑_{j∉𝒢}∑_{i∈𝒢} + ∑_{i∉𝒢}∑_{j≠i}; ActiveBounds at the active label (both orders of g in its second clause); 0 ≤ χ ≤ 1 from antitone + boundary values (new IsCutoffProfile.nonneg/le_one) |
