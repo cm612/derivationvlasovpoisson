@@ -57,6 +57,8 @@ public import CoulombCutoff.Infra.Potential.LocalIntegrability
 public import CoulombCutoff.Infra.Potential.SupBound
 public import CoulombCutoff.Infra.Potential.LogLipschitz
 public import CoulombCutoff.Infra.Potential.Derivative
+public import CoulombCutoff.Infra.Potential.RegularisationKernel
+public import CoulombCutoff.Infra.Potential.Regularisation
 public import CoulombCutoff.Infra.Potential.Holder
 public import CoulombCutoff.Infra.Potential.Hessian
 public import CoulombCutoff.Infra.Potential.CutoffError
