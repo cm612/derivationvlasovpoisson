@@ -32,6 +32,7 @@ public import CoulombCutoff.Infra.Probability.FubiniMarkov
 public import CoulombCutoff.Infra.Probability.Entropy
 public import CoulombCutoff.Infra.Probability.BernsteinRow
 public import CoulombCutoff.Infra.Probability.Bernstein
+public import CoulombCutoff.Infra.Flow.GlobalSolution
 public import CoulombCutoff.Infra.Flow.Existence
 public import CoulombCutoff.Infra.Flow.Group
 public import CoulombCutoff.Infra.Flow.TimeDependent
