@@ -144,19 +144,82 @@ theorem rowH_flow_lipschitz {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {ω T 
       |c.rowH N (t + s) (Φ s Z) i - c.rowH N t Z i| ≤ L * |s| := by
   sorry
 
+/-- Markov bound for the velocity tail from the exponential moment (`VPBounds.exp_moment`). -/
+theorem vlasovMeasure_vel_tail_le {ω : ℝ} {f : ℝ → Phase → ℝ} {t c' C : ℝ}
+    (h : VPBounds ω f t c' C) (hc' : 0 < c') (R : ℝ) :
+    vlasovMeasure f t {z | R < ‖z.2‖} ≤ ENNReal.ofReal (Real.exp (-(c' * R)) * C) := by
+  have hmeas : MeasurableSet {z : Phase | R < ‖z.2‖} :=
+    measurableSet_lt measurable_const (measurable_snd.norm)
+  unfold vlasovMeasure
+  rw [withDensity_apply _ hmeas]
+  calc ∫⁻ z in {z : Phase | R < ‖z.2‖}, ENNReal.ofReal (f t z)
+      ≤ ∫⁻ z, ENNReal.ofReal (Real.exp (-(c' * R))) *
+          ENNReal.ofReal (Real.exp (c' * ‖z.2‖) * f t z) := by
+        rw [← lintegral_indicator hmeas]
+        refine lintegral_mono fun z => ?_
+        by_cases hz : z ∈ {z : Phase | R < ‖z.2‖}
+        · rw [Set.indicator_of_mem hz, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
+          refine ENNReal.ofReal_le_ofReal ?_
+          have h1 : 1 ≤ Real.exp (-(c' * R)) * Real.exp (c' * ‖z.2‖) := by
+            rw [← Real.exp_add]; apply Real.one_le_exp
+            have : R < ‖z.2‖ := hz
+            nlinarith
+          have := h.pos z
+          nlinarith
+        · rw [Set.indicator_of_notMem hz]; exact bot_le
+    _ = ENNReal.ofReal (Real.exp (-(c' * R))) *
+          ∫⁻ z, ENNReal.ofReal (Real.exp (c' * ‖z.2‖) * f t z) :=
+        lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal (Real.exp (-(c' * R))) * ENNReal.ofReal C :=
+        mul_le_mul' le_rfl h.exp_moment
+    _ = _ := by
+        rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+
 /-- **Velocity tail** (first clause of A.S4.14): "with parameter `A` we have `max_i |v_i| ≲_A p`
-by the exponential moment".  STATEMENT_ISSUE (reported): the exponential moment of `f_t` in `v`
-is a property of the short initial datum (`IsShortDatum`, cf. `initialMeasure_velocity_tail_le`),
-and is *not* among the hypotheses of `AvgCtx.Fits` (`VPBounds` only gives `f_t ≤ C e^{-c'|v|}`
-pointwise, `∫ f_t = 1`, log-Lipschitz bounds).  Hint if the exponential moment
-`∫ e^{c₁ |v|} dμ_t ≤ C₁` is added to the hypotheses: Markov (Chernoff) for each coordinate,
-`μ_t^{⊗N}(∃ i, |v_i| > R) ≤ N C₁ e^{-c₁ R}` with `R = C_A p`, `log N ≤ 8p`. -/
+by the exponential moment" (`VPBounds.exp_moment`, Markov, union over `i`, `log N ≤ 8p`). -/
 theorem velocity_tail_exceptional :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∀ A : ℝ, 1 ≤ A → ∃ C_A : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
     ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExceptional A N (vlasovMeasure c.f t) {Z | ¬ ∀ i, ‖(Z i).2‖ ≤ C_A * pScale N} := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ A hA
+  set K : ℝ := Real.log (max C 1) with hK
+  have hK0 : 0 ≤ K := Real.log_nonneg (le_max_right _ _)
+  refine ⟨(A + 8 + K) / c', 1, ?_⟩
+  intro N hN c hc t ht
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hb := hc.2.2.bounds t hmem
+  have hprob := vlasovMeasure_isProbability hb
+  have hp1 := one_le_pScale hN
+  have hlog := log_le_eight_mul_pScale hN
+  set R := (A + 8 + K) / c' * pScale N with hR
+  have hset : {Z : Config N | ¬ ∀ i, ‖(Z i).2‖ ≤ R} = ⋃ i : Fin N,
+      (fun Z : Config N => Z i) ⁻¹' {z : Phase | R < ‖z.2‖} := by
+    ext Z; simp
+  unfold ParamExceptional
+  rw [hset]
+  refine (measure_iUnion_fintype_le _ _).trans ?_
+  have hone : ∀ i : Fin N, Measure.pi (fun _ : Fin N => vlasovMeasure c.f t)
+      ((fun Z : Config N => Z i) ⁻¹' {z : Phase | R < ‖z.2‖}) =
+      vlasovMeasure c.f t {z | R < ‖z.2‖} := fun i =>
+    (measurePreserving_eval (fun _ : Fin N => vlasovMeasure c.f t) i).measure_preimage
+      (measurableSet_lt measurable_const measurable_snd.norm).nullMeasurableSet
+  simp only [hone]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  refine (mul_le_mul' le_rfl (vlasovMeasure_vel_tail_le hb hc' R)).trans ?_
+  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul hNpos.le]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hCK : C ≤ Real.exp K := by
+    rw [hK, Real.exp_log (lt_of_lt_of_le one_pos (le_max_right _ _))]; exact le_max_left _ _
+  have hNe : (N : ℝ) = Real.exp (Real.log N) := (Real.exp_log hNpos).symm
+  have hcR : c' * R = (A + 8 + K) * pScale N := by rw [hR]; field_simp
+  have hexp : (N : ℝ) * (Real.exp (-(c' * R)) * Real.exp K) ≤ Real.exp (-(A * pScale N)) := by
+    rw [hNe, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp, hcR]
+    nlinarith [mul_nonneg hK0 (sub_nonneg.2 hp1)]
+  calc (N : ℝ) * (Real.exp (-(c' * R)) * C) ≤ N * (Real.exp (-(c' * R)) * Real.exp K) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hCK (Real.exp_pos _).le) hNpos.le
+    _ ≤ _ := hexp
 
 /-- **Derivative of the weights on the velocity-good event** (second clause of A.S4.14).
 Hint: `w_i = χ(D₀⁻¹ ∑_{k≠i} H_{ik})`, `χ ∈ C²`; `s ↦ H_{ik}(t+s, Φ_s Z)`: `H = I/(1+I) + (1+|x-x'|²/m²)^{-2}`.

@@ -296,6 +296,274 @@ theorem long_sum_low :
       bScale N / ((N : ℝ) * r0Scale N ^ 2))) := by positivity
   nlinarith
 
+/-- `H` is jointly continuous in `(z, z')` (continuity of `I` as a parametric interval integral of
+a jointly continuous integrand, `continuous_pathAt_joint`), hence measurable. -/
+theorem Hvisit_continuous {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))
+    {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
+    Continuous (fun p : Phase × Phase => c.Hvisit N t p.1 p.2) := by
+  obtain ⟨hc1, hc2, adm⟩ := hc
+  have hr0 := r0Scale_pos hN
+  have hI : Continuous (fun x : Phase × Phase => c.Iint N t x.1 x.2) := by
+    unfold AvgCtx.Iint
+    refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+      (f := fun (x : Phase × Phase) (s : ℝ) => Real.exp (-|s| / tauScale N) * r0Scale N ^ 2 /
+        (r0Scale N ^ 2 + ‖c.relPos t s x.1 x.2‖ ^ 2) ^ (3 / 2 : ℝ)) ?_ _ _
+    have hj := AvgCtx.continuous_pathAt_joint hω hc2 adm t
+    have hp1 : Continuous (fun q : (Phase × Phase) × ℝ => c.pathAt t q.2 q.1.1) :=
+      hj.comp (continuous_snd.prodMk (continuous_fst.comp continuous_fst))
+    have hp2 : Continuous (fun q : (Phase × Phase) × ℝ => c.pathAt t q.2 q.1.2) :=
+      hj.comp (continuous_snd.prodMk (continuous_snd.comp continuous_fst))
+    have h1 : Continuous (fun q : (Phase × Phase) × ℝ =>
+        ‖c.relPos t q.2 q.1.1 q.1.2‖) :=
+      ((continuous_fst.comp hp1).sub (continuous_fst.comp hp2)).norm
+    have h2 : Continuous (fun q : (Phase × Phase) × ℝ =>
+        (r0Scale N ^ 2 + ‖c.relPos t q.2 q.1.1 q.1.2‖ ^ 2) ^ (3 / 2 : ℝ)) :=
+      (continuous_const.add (h1.pow 2)).rpow_const (fun q => Or.inr (by norm_num))
+    have h3 : Continuous (fun q : (Phase × Phase) × ℝ =>
+        Real.exp (-|q.2| / tauScale N) * r0Scale N ^ 2) :=
+      (Real.continuous_exp.comp ((continuous_snd.abs.neg).div_const _)).mul continuous_const
+    exact h3.div h2 (fun q => by beta_reduce; positivity)
+  unfold AvgCtx.Hvisit
+  have h3 : Continuous (fun p : Phase × Phase => c.Iint N t p.1 p.2 / (1 + c.Iint N t p.1 p.2)) :=
+    hI.div (continuous_const.add hI) (fun p => by
+      have := c.Iint_nonneg N t p.1 p.2; beta_reduce; positivity)
+  have hm := mScale_pos hN
+  refine h3.add ?_
+  refine (continuous_const.add (((continuous_fst.comp continuous_fst).sub
+    (continuous_fst.comp continuous_snd)).norm.pow 2 |>.div_const _)).rpow_const
+    (fun p => Or.inl (by show (1:ℝ) + ‖p.1.1 - p.2.1‖ ^ 2 / mScale N ^ 2 ≠ 0; positivity))
+
+/-- `∑_{k high} r_k⁻¹ ≤ 2 b⁻¹` (geometric series from the smallest high shell, of radius `> b`). -/
+theorem highShells_sum_inv_le {N : ℕ} (hN : 1 ≤ N) :
+    ∑ k ∈ highShells N, (shellScale N k)⁻¹ ≤ 2 * (bScale N)⁻¹ := by
+  have hb := bScale_pos hN
+  have hε := shortCutoff_pos hN
+  by_cases hne : (highShells N).Nonempty
+  · set m := (highShells N).min' hne with hm
+    have hmem : m ∈ highShells N := Finset.min'_mem _ _
+    have hmb : bScale N < shellScale N m := not_le.1 (Finset.mem_filter.1 hmem).2
+    have hsub : highShells N ⊆ Finset.Ico m (shellCount N + 1) := fun k hk =>
+      Finset.mem_Ico.2 ⟨Finset.min'_le _ _ hk, Finset.mem_range.1 (Finset.mem_filter.1 hk).1⟩
+    have e : ∀ k, (shellScale N k)⁻¹ = (shortCutoff N)⁻¹ * (1 / 2 : ℝ) ^ k := fun k => by
+      unfold shellScale; rw [mul_inv, mul_comm]; congr 1; simp
+    calc ∑ k ∈ highShells N, (shellScale N k)⁻¹
+        ≤ ∑ k ∈ Finset.Ico m (shellCount N + 1), (shellScale N k)⁻¹ :=
+          Finset.sum_le_sum_of_subset_of_nonneg hsub
+            (fun k _ _ => (inv_pos.2 (shellScale_pos hN k)).le)
+      _ = (shortCutoff N)⁻¹ * (1 / 2 : ℝ) ^ m *
+            ∑ i ∈ Finset.range (shellCount N + 1 - m), (1 / 2 : ℝ) ^ i := by
+          rw [Finset.sum_Ico_eq_sum_range, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [e, pow_add]; ring
+      _ ≤ (shortCutoff N)⁻¹ * (1 / 2 : ℝ) ^ m * 2 :=
+          mul_le_mul_of_nonneg_left (sum_geometric_two_le _) (by positivity)
+      _ = 2 * (shellScale N m)⁻¹ := by rw [e m]; ring
+      _ ≤ 2 * (bScale N)⁻¹ :=
+          mul_le_mul_of_nonneg_left (inv_anti₀ hb hmb.le) (by norm_num)
+  · rw [Finset.not_nonempty_iff_eq_empty.1 hne]; simp; positivity
+
+/-- Sup bound of the high part: `|P^l_{>b}| ≤ C / (N b)` (`caps_bound`, `∑_{k high} r_k⁻¹ ≤ 2/b`,
+`∑ r_k ≤ 8τ`, `l τ ≤ 1 ≤ b⁻¹`). -/
+theorem primPhigh_sup_bound :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∃ C₆ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z z' : Phase,
+      |c.primPhigh N l t z z'| ≤ C₆ / ((N : ℝ) * bScale N) := by
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₄, N₁, h4⟩ := caps_bound χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨10 * |C₄|, max N₁ 1, ?_⟩
+  intro N hN c hc t ht l hl z z'
+  have hN1' : N₁ ≤ N := (le_max_left _ _).trans hN
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  have hlτ : l ≤ tauScale N := by
+    rcases hl with rfl | rfl
+    · exact mScale_le_tauScale hN1
+    · exact le_rfl
+  have hb := bScale_pos hN1
+  have hb1 : bScale N ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast hN1) (by norm_num)
+  have hτ1 := tauScale_le_one hN1
+  have hshell : ∀ k ∈ highShells N,
+      |c.primPQ (c.shellKernel N k) N l t z z'| ≤
+        |C₄| * (N : ℝ)⁻¹ * (shellScale N k)⁻¹ + |C₄| * l * shellScale N k / N := by
+    intro k hk
+    have hk' : k ≤ shellCount N :=
+      Nat.lt_succ_iff.1 (Finset.mem_range.1 (Finset.mem_filter.1 hk).1)
+    obtain ⟨c1, -, -, c4, -⟩ := h4 N hN1' c hc t ht l hl k hk' z z'
+    have hr := shellScale_pos hN1 k
+    have hu := one_le_angleBr (z.2 - z'.2)
+    have e1 : |c.primPUncQ (c.shellKernel N k) N l t z z'| ≤
+        |C₄| * (N : ℝ)⁻¹ * (shellScale N k)⁻¹ := by
+      have h0 := mul_nonneg hl0.le (abs_nonneg (c.primBUncQ (c.shellKernel N k) N l t z z'))
+      calc |c.primPUncQ (c.shellKernel N k) N l t z z'| ≤ C₄ / (N * shellScale N k * angleBr (z.2 - z'.2)) := by linarith
+        _ ≤ |C₄| / (N * shellScale N k * angleBr (z.2 - z'.2)) :=
+            div_le_div_of_nonneg_right (le_abs_self _) (by positivity)
+        _ ≤ |C₄| / (N * shellScale N k) :=
+            div_le_div_of_nonneg_left (abs_nonneg _) (by positivity) (by nlinarith [mul_pos hNpos hr])
+        _ = _ := by rw [div_eq_mul_inv, mul_inv]; ring
+    have e2 : |c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z'| ≤
+        |C₄| * l * shellScale N k / N := by
+      have h0 := mul_nonneg hl0.le (abs_nonneg (c.primBQ (c.shellKernel N k) N l t z z' -
+        c.primBUncQ (c.shellKernel N k) N l t z z'))
+      have : C₄ * l * shellScale N k / N ≤ |C₄| * l * shellScale N k / N :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_abs_self _) hl0.le) hr.le) hNpos.le
+      linarith
+    calc |c.primPQ (c.shellKernel N k) N l t z z'| =
+        |c.primPUncQ (c.shellKernel N k) N l t z z' +
+          (c.primPQ (c.shellKernel N k) N l t z z' - c.primPUncQ (c.shellKernel N k) N l t z z')| := by
+          congr 1; ring
+      _ ≤ _ := (abs_add_le _ _).trans (add_le_add e1 e2)
+  unfold AvgCtx.primPhigh
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum hshell).trans ?_)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_div, ← Finset.mul_sum]
+  have s1 := highShells_sum_inv_le hN1
+  have s2 : ∑ k ∈ highShells N, shellScale N k ≤ 8 * tauScale N :=
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun k _ _ => (shellScale_pos hN1 k).le)).trans (shellScale_sum_le hN1)
+  have t1 : |C₄| * (N : ℝ)⁻¹ * ∑ k ∈ highShells N, (shellScale N k)⁻¹ ≤
+      |C₄| * (N : ℝ)⁻¹ * (2 * (bScale N)⁻¹) :=
+    mul_le_mul_of_nonneg_left s1 (by positivity)
+  have t2 : |C₄| * l * (∑ k ∈ highShells N, shellScale N k) / N ≤
+      |C₄| * l * (8 * tauScale N) / N :=
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left s2
+      (mul_nonneg (abs_nonneg _) hl0.le)) hNpos.le
+  have hlt : l * tauScale N ≤ (bScale N)⁻¹ := by
+    have : l * tauScale N ≤ 1 := by
+      have := tauScale_pos hN1; nlinarith
+    exact this.trans (one_le_inv₀ hb |>.2 hb1)
+  have e3 : |C₄| * l * (8 * tauScale N) / N = 8 * |C₄| * (N : ℝ)⁻¹ * (l * tauScale N) := by
+    field_simp
+  have e4 : 10 * |C₄| / ((N : ℝ) * bScale N) = 10 * |C₄| * (N : ℝ)⁻¹ * (bScale N)⁻¹ := by
+    rw [div_eq_mul_inv, mul_inv]; ring
+  have hq : 0 ≤ |C₄| * (N : ℝ)⁻¹ := by positivity
+  rw [e3] at t2
+  rw [e4]
+  nlinarith [mul_le_mul_of_nonneg_left hlt (show 0 ≤ 8 * |C₄| * (N : ℝ)⁻¹ by positivity)]
+
+/-- Union bound over the rows for the conditional Bernstein bound for signed scalar rows
+(`row_bernstein_signed_vector` applied to `(u, 0, 0)`, `t = a + log N`). -/
+theorem pi_row_union_signed {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    [IsProbabilityMeasure μ] {N : ℕ} (hN : 1 ≤ N) (u : α → α → ℝ)
+    (hu : Measurable (Function.uncurry u)) (b v : ℝ) (hb : 0 < b) (hv : 0 ≤ v)
+    (hcent : ∀ z, ∫ z', u z z' ∂μ = 0) (hbd : ∀ z z', |u z z'| ≤ b)
+    (hvar : ∀ z, ∫ z', u z z' ^ 2 ∂μ ≤ v) (a : ℝ) (ha : 0 ≤ a) :
+    Measure.pi (fun _ : Fin N => μ)
+      {Z | ∃ i : Fin N, Real.sqrt 3 * (Real.sqrt (2 * (N * v) * (a + Real.log N)) +
+          2 / 3 * b * (a + Real.log N)) ≤ |∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)|} ≤
+      ENNReal.ofReal (6 * Real.exp (-a)) := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have hlog0 : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN)
+  set Y : α → α → Pos := fun z z' => EuclideanSpace.single (0 : Fin 3) (u z z') with hY
+  have hYm : Measurable (Function.uncurry Y) := by
+    have hc : Continuous (fun x : ℝ => (EuclideanSpace.single (0 : Fin 3) x : Pos)) := by
+      have : (fun x : ℝ => (EuclideanSpace.single (0 : Fin 3) x : Pos)) =
+          fun x => x • (EuclideanSpace.single (0 : Fin 3) (1 : ℝ) : Pos) := by
+        funext x; ext j; simp [PiLp.single_apply]
+      rw [this]; exact continuous_id.smul continuous_const
+    exact hc.measurable.comp hu
+  have hrow : ∀ i : Fin N, Measure.pi (fun _ : Fin N => μ)
+      {Z | Real.sqrt 3 * (Real.sqrt (2 * (N * v) * (a + Real.log N)) +
+          2 / 3 * b * (a + Real.log N)) ≤ |∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)|} ≤
+      ENNReal.ofReal (6 * Real.exp (-(a + Real.log N))) := by
+    intro i
+    have h := row_bernstein_signed_vector μ i (Finset.univ.erase i) (Finset.notMem_erase i _)
+      Y hYm b v hb hv (fun z j => by
+        simp only [hY, PiLp.single_apply]
+        split_ifs
+        · exact hcent z
+        · simp)
+      (fun z z' j => by
+        simp only [hY, PiLp.single_apply]
+        split_ifs
+        · exact hbd z z'
+        · simpa using hb.le)
+      (fun z => by simpa [hY, PiLp.norm_single, sq_abs] using hvar z)
+      (a + Real.log N) (by positivity)
+    refine le_trans (measure_mono ?_) h
+    intro Z hZ
+    simp only [Set.mem_ofPred_eq] at hZ ⊢
+    have hcard : ((Finset.univ.erase i).card : ℝ) ≤ N := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
+      exact_mod_cast Nat.sub_le _ _
+    have hnorm : ‖∑ k ∈ Finset.univ.erase i, Y (Z i) (Z k)‖ =
+        |∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)| := by
+      have : ∑ k ∈ Finset.univ.erase i, Y (Z i) (Z k) =
+          EuclideanSpace.single (0 : Fin 3) (∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)) := by
+        ext j
+        by_cases hj : j = 0
+        · subst hj; simp [hY, WithLp.ofLp_sum, Finset.sum_apply]
+        · simp [hY, WithLp.ofLp_sum, Finset.sum_apply, Pi.single_apply, hj]
+      rw [this, PiLp.norm_single, Real.norm_eq_abs]
+    rw [hnorm]
+    refine le_trans ?_ hZ
+    have : Real.sqrt (2 * ((Finset.univ.erase i).card * v) * (a + Real.log N)) ≤
+        Real.sqrt (2 * (N * v) * (a + Real.log N)) :=
+      Real.sqrt_le_sqrt (by
+        have := mul_le_mul_of_nonneg_right hcard hv
+        have h2 : 0 ≤ a + Real.log N := by positivity
+        nlinarith)
+    exact le_of_eq_of_le rfl (mul_le_mul_of_nonneg_left (add_le_add this le_rfl) (by positivity))
+  have hset : {Z : Fin N → α | ∃ i : Fin N, Real.sqrt 3 * (Real.sqrt (2 * (N * v) * (a + Real.log N)) +
+          2 / 3 * b * (a + Real.log N)) ≤ |∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)|} =
+      ⋃ i : Fin N, {Z | Real.sqrt 3 * (Real.sqrt (2 * (N * v) * (a + Real.log N)) +
+          2 / 3 * b * (a + Real.log N)) ≤ |∑ k ∈ Finset.univ.erase i, u (Z i) (Z k)|} := by
+    ext Z; simp
+  rw [hset]
+  refine (measure_iUnion_fintype_le _ _).trans ?_
+  refine (Finset.sum_le_sum (fun i _ => hrow i)).trans ?_
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have : Real.exp (-(a + Real.log N)) = Real.exp (-a) / N := by
+    have e : Real.exp (-Real.log N) = (N : ℝ)⁻¹ := by rw [Real.exp_neg, Real.exp_log hN0]
+    rw [neg_add, Real.exp_add, e, div_eq_mul_inv]
+  rw [this, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul hN0.le]
+  apply le_of_eq
+  congr 1
+  field_simp
+
+/-- `P^l_{>b}` is jointly continuous in `(z, z')` (`continuous_weighted_Ukernel` for each shell). -/
+theorem primPhigh_continuous {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ} (hχ : IsCutoffProfile χ)
+    (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ) {N : ℕ} (hN : 1 ≤ N)
+    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) :
+    Continuous (fun p : Phase × Phase => c.primPhigh N l t p.1 p.2) := by
+  unfold AvgCtx.primPhigh
+  refine continuous_multiset_sum _ fun k hk => ?_
+  have hk' : k ≤ shellCount N :=
+    Nat.lt_succ_iff.1 (Finset.mem_range.1 (Finset.mem_filter.1 hk).1)
+  have := AvgCtx.continuous_weighted_Ukernel hω hc.2.1 hc.2.2 ht hl0 hl1
+    (shellKernel_continuous hχ hc.1 hω hc.2.1 hN hk')
+    (shellKernel_norm_le hχ hc.1 hω hc.2.1 hN k) (fun s => 1 - s / l) (by fun_prop)
+  exact this.const_mul (N : ℝ)⁻¹
+
+/-- **Exact centring of the high part** (rev4: `P^l` is built from the doubly centred `U`).
+Hint: for each shell, `∫ U^{S_k}_{t+s}(a, φ_{t+s,t} z') dμ_t(z') = ∫ U^{S_k}_{t+s}(a, w) dμ_{t+s}(w)
+= projSecond (U) a = 0` (push-forward `AvgCtx.map_pathAt`; `UQ` is centred: expand
+`UQ = h - Π₁ h - Π₂ h + Π₁Π₂ h`, `∫ projSecond = Π₁Π₂ h`), then Fubini on `s ∈ [0, l]`
+(the integrand is bounded and jointly continuous: `continuous_weighted_Ukernel`). -/
+theorem primPhigh_centred :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z : Phase,
+      ∫ z', c.primPhigh N l t z z' ∂(vlasovMeasure c.f t) = 0 := by
+  sorry
+
+/-- **Variance of the high part**: `N² ∫ (P^l_{>b})² dμ_t ≲ l (log N)^κ`.
+Hint: `|P_{>b}| ≤ ∑_{k high}(rowA_k + rowB_k) ≤ ∑_k (rowAMaj_k + rowB_k)`; apply `rows_core`
+with `a_k := rowAMaj_k` for `k` high and `0` for `k` low (likewise `gu`, `b`, `gc`), exactly as in
+`rows_bound`, to get `N² ∫ Q² ≲ l log² N`. -/
+theorem primPhigh_variance :
+    ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
+    ∃ Cv κ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) → ∀ z : Phase,
+      (N : ℝ) ^ 2 * ∫ z', (c.primPhigh N l t z z') ^ 2 ∂(vlasovMeasure c.f t) ≤
+        Cv * Real.log N ^ κ * l := by
+  sorry
+
 /-- **Above `b`, centred row** (rev4 L649-650 "above `b` use Bernstein for the centred row by
 `eq:rows`"): with parameter `A`, for all `i` and both times
 `|∑_{j≠i} P^l_{>b,ij}| ≲ √(p τ/N) + p/(N b)`.
@@ -316,7 +584,160 @@ theorem long_sum_high_centred :
           |∑ j ∈ Finset.univ.erase i, c.primPhigh N l t (Z i) (Z j)| ≤
             C₂ * Real.log N ^ κ * (Real.sqrt (pScale N * tauScale N / N) +
               pScale N / ((N : ℝ) * bScale N))} := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ A hA
+  obtain ⟨Nc, hcen⟩ := primPhigh_centred χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨Cv, κv, Nv, hvar⟩ := primPhigh_variance χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₆, N₆, h6⟩ := primPhigh_sup_bound χ hχ ω hω T hT c' hc' C Ψ
+  set κ : ℝ := max κv 0 with hκ
+  set K : ℝ := Real.sqrt 3 * Real.sqrt (2 * |Cv| * (A + 11)) +
+    2 / 3 * Real.sqrt 3 * (A + 11) * (|C₆| + 1) with hK
+  refine ⟨K, κ, max (max Nc Nv) (max N₆ 3), ?_⟩
+  intro N hN c hc t ht
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNc, hNv⟩, hN6, hN3⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hprob := vlasovMeasure_isProbability (hc.2.2.bounds t hmem)
+  set μ := vlasovMeasure c.f t with hμ
+  have hp1 := one_le_pScale hN1
+  have hlogp := log_le_eight_mul_pScale hN1
+  have hL1 : 1 ≤ Real.log N := by
+    have h3' : (1 : ℝ) < Real.log 3 := by
+      rw [Real.lt_log_iff_exp_lt (by norm_num)]
+      exact lt_trans Real.exp_one_lt_d9 (by norm_num)
+    exact h3'.le.trans (Real.log_le_log (by norm_num) (by exact_mod_cast hN3))
+  have hLκ1 : 1 ≤ Real.log N ^ κ := Real.one_le_rpow hL1 (le_max_right _ _)
+  have hLκ : Real.log N ^ κv ≤ Real.log N ^ κ :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (le_max_left _ _)
+  have hb := bScale_pos hN1
+  set a : ℝ := (A + 3) * pScale N with ha
+  have ha0 : 0 ≤ a := by rw [ha]; positivity
+  have hta : a + Real.log N ≤ (A + 11) * pScale N := by rw [ha]; nlinarith
+  have hta0 : 0 ≤ a + Real.log N := by positivity
+  have hev : ∀ l : ℝ, (l = mScale N ∨ l = tauScale N) →
+      Measure.pi (fun _ : Fin N => μ)
+        {Z | ∃ i : Fin N, Real.sqrt 3 * (Real.sqrt (2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) *
+            (a + Real.log N)) + 2 / 3 * ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N)) ≤
+          |∑ k ∈ Finset.univ.erase i, c.primPhigh N l t (Z i) (Z k)|} ≤
+        ENNReal.ofReal (6 * Real.exp (-a)) := by
+    intro l hl
+    have hl0 : 0 < l := by
+      rcases hl with rfl | rfl
+      · exact mScale_pos hN1
+      · exact tauScale_pos hN1
+    have hl1 : l ≤ 1 := by
+      rcases hl with rfl | rfl
+      · exact (mScale_le_tauScale hN1).trans (tauScale_le_one hN1)
+      · exact tauScale_le_one hN1
+    refine pi_row_union_signed μ hN1 (fun z z' => c.primPhigh N l t z z')
+      (primPhigh_continuous hχ hω hc hN1 ht hl0 hl1).measurable _ _ (by positivity) (by positivity)
+      (fun z => hcen N hNc c hc t ht l hl z)
+      (fun z z' => (h6 N hN6 c hc t ht l hl z z').trans
+        (div_le_div_of_nonneg_right (by linarith [le_abs_self C₆]) (by positivity)))
+      (fun z => ?_) a ha0
+    · have := hvar N hNv c hc t ht l hl z
+      have h2 : ∫ z', (c.primPhigh N l t z z') ^ 2 ∂μ ≤ Cv * Real.log N ^ κv * l / N ^ 2 := by
+        rw [le_div_iff₀ (by positivity)]; linarith
+      refine h2.trans ?_
+      have : Cv * Real.log N ^ κv * l ≤ |Cv| * Real.log N ^ κ * l :=
+        mul_le_mul_of_nonneg_right
+          ((mul_le_mul_of_nonneg_right (le_abs_self _) (Real.rpow_nonneg (by linarith) _)).trans
+            (mul_le_mul_of_nonneg_left hLκ (abs_nonneg _))) hl0.le
+      exact div_le_div_of_nonneg_right this (by positivity)
+  have hU := (measure_union_le _ _).trans (add_le_add (hev _ (Or.inl rfl)) (hev _ (Or.inr rfl)))
+  have h12 : ENNReal.ofReal (6 * Real.exp (-a)) + ENNReal.ofReal (6 * Real.exp (-a)) ≤
+      ENNReal.ofReal (Real.exp (-(A * pScale N))) := by
+    have h0 : 0 ≤ 6 * Real.exp (-a) := by positivity
+    rw [← ENNReal.ofReal_add h0 h0]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have e : Real.exp (-a) = Real.exp (-(A * pScale N)) * Real.exp (-(3 * pScale N)) := by
+      rw [ha, ← Real.exp_add]; congr 1; ring
+    have h3 : (12 : ℝ) ≤ Real.exp 3 := by
+      have := Real.exp_one_gt_d9
+      have e3 : Real.exp 3 = Real.exp 1 * Real.exp 1 * Real.exp 1 := by
+        rw [← Real.exp_add, ← Real.exp_add]; norm_num
+      rw [e3]; nlinarith [Real.exp_pos 1]
+    have h4 : Real.exp (-(3 * pScale N)) ≤ Real.exp (-3) := Real.exp_le_exp.2 (by linarith)
+    have h5 : Real.exp (-3 : ℝ) * 12 ≤ 1 := by
+      rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos 3)]; linarith
+    rw [e]
+    nlinarith [Real.exp_pos (-(A * pScale N)), Real.exp_pos (-(3 * pScale N))]
+  unfold ParamExceptional
+  refine le_trans (measure_mono ?_) (hU.trans h12)
+  intro Z hZ
+  by_contra hcon
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_exists, not_le] at hcon
+  obtain ⟨h1, h2⟩ := hcon
+  apply hZ
+  intro i l hl
+  have hbound : ∀ l', (l' = mScale N ∨ l' = tauScale N) → l' ≤ tauScale N := by
+    intro l' hl'
+    rcases hl' with rfl | rfl
+    · exact mScale_le_tauScale hN1
+    · exact le_rfl
+  have hstrict : |∑ k ∈ Finset.univ.erase i, c.primPhigh N l t (Z i) (Z k)| < Real.sqrt 3 *
+      (Real.sqrt (2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) * (a + Real.log N)) +
+        2 / 3 * ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N)) := by
+    rcases hl with rfl | rfl
+    · exact h1 i
+    · exact h2 i
+  refine hstrict.le.trans ?_
+  have hlτ := hbound l hl
+  have hτ := tauScale_pos hN1
+  have hl0 : 0 < l := by
+    rcases hl with rfl | rfl
+    · exact mScale_pos hN1
+    · exact tauScale_pos hN1
+  set X := pScale N * tauScale N / N with hX
+  have hX0 : 0 ≤ X := by positivity
+  have hinner : 2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) * (a + Real.log N) ≤
+      (2 * |Cv| * (A + 11)) * Real.log N ^ κ * X := by
+    have e1 : 2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) * (a + Real.log N) =
+        2 * |Cv| * Real.log N ^ κ * (l / N) * (a + Real.log N) := by field_simp
+    rw [e1]
+    have h1' : l / N ≤ tauScale N / N := div_le_div_of_nonneg_right hlτ hNpos.le
+    calc 2 * |Cv| * Real.log N ^ κ * (l / N) * (a + Real.log N) ≤
+        2 * |Cv| * Real.log N ^ κ * (tauScale N / N) * ((A + 11) * pScale N) := by
+          gcongr
+      _ = _ := by rw [hX]; ring
+  have hsq : Real.sqrt (2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) * (a + Real.log N)) ≤
+      Real.sqrt (2 * |Cv| * (A + 11)) * Real.log N ^ κ * Real.sqrt X := by
+    refine (Real.sqrt_le_sqrt hinner).trans ?_
+    rw [Real.sqrt_mul (by positivity), Real.sqrt_mul (by positivity)]
+    have : Real.sqrt (Real.log N ^ κ) ≤ Real.log N ^ κ := by
+      refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
+      nlinarith
+    exact mul_le_mul (mul_le_mul_of_nonneg_left this (Real.sqrt_nonneg _)) le_rfl
+      (Real.sqrt_nonneg _) (by positivity)
+  have hbt : 2 / 3 * ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N) ≤
+      2 / 3 * (A + 11) * (|C₆| + 1) * (pScale N / ((N : ℝ) * bScale N)) := by
+    have : ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N) ≤
+        ((|C₆| + 1) / ((N : ℝ) * bScale N)) * ((A + 11) * pScale N) :=
+      mul_le_mul_of_nonneg_left hta (by positivity)
+    calc 2 / 3 * ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N) =
+        2 / 3 * (((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N)) := by ring
+      _ ≤ 2 / 3 * (((|C₆| + 1) / ((N : ℝ) * bScale N)) * ((A + 11) * pScale N)) := by gcongr
+      _ = _ := by ring
+  have hs3 := Real.sqrt_nonneg 3
+  have hX' : Real.sqrt X = Real.sqrt (pScale N * tauScale N / N) := rfl
+  have hY0 : 0 ≤ pScale N / ((N : ℝ) * bScale N) := by positivity
+  calc Real.sqrt 3 * (Real.sqrt (2 * (N * (|Cv| * Real.log N ^ κ * l / N ^ 2)) * (a + Real.log N)) +
+        2 / 3 * ((|C₆| + 1) / ((N : ℝ) * bScale N)) * (a + Real.log N)) ≤
+      Real.sqrt 3 * (Real.sqrt (2 * |Cv| * (A + 11)) * Real.log N ^ κ * Real.sqrt X +
+        2 / 3 * (A + 11) * (|C₆| + 1) * (pScale N / ((N : ℝ) * bScale N))) :=
+        mul_le_mul_of_nonneg_left (add_le_add hsq hbt) hs3
+    _ ≤ K * Real.log N ^ κ * (Real.sqrt (pScale N * tauScale N / N) +
+        pScale N / ((N : ℝ) * bScale N)) := by
+        rw [hK, hX']
+        have q1 : 0 ≤ Real.sqrt (pScale N * tauScale N / N) := Real.sqrt_nonneg _
+        have q2 := mul_nonneg (show 0 ≤ 2 / 3 * Real.sqrt 3 * (A + 11) * (|C₆| + 1) by positivity) hY0
+        have q3 : Real.sqrt 3 * (2 / 3 * (A + 11) * (|C₆| + 1) * (pScale N / ((N : ℝ) * bScale N))) ≤
+            2 / 3 * Real.sqrt 3 * (A + 11) * (|C₆| + 1) * (pScale N / ((N : ℝ) * bScale N)) * Real.log N ^ κ := by
+          nlinarith
+        have q4 := mul_nonneg (show 0 ≤ Real.sqrt 3 * Real.sqrt (2 * |Cv| * (A + 11)) by positivity)
+          (mul_nonneg q1 (by linarith : (0:ℝ) ≤ Real.log N ^ κ))
+        nlinarith [q4, mul_nonneg (mul_nonneg (show 0 ≤ Real.sqrt 3 * Real.sqrt (2 * |Cv| * (A + 11)) by positivity) (by linarith : (0:ℝ) ≤ Real.log N ^ κ)) hY0, mul_nonneg (mul_nonneg (show 0 ≤ 2 / 3 * Real.sqrt 3 * (A + 11) * (|C₆| + 1) by positivity) (by linarith : (0:ℝ) ≤ Real.log N ^ κ)) q1, q3]
 
 /-- **Above `b`, the omitted labels** (rev4 L650-651 "then remove `O(p)` summands of size
 `O(1/(N b))` up to logarithms"): with parameter `A`, the labels `j` with `w_j < 1` are `O(p)`
@@ -334,7 +755,90 @@ theorem long_sum_high_omitted :
           ∑ j ∈ (Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1),
             |c.primPhigh N l t (Z i) (Z j)| ≤
             C₃ * Real.log N ^ κ * (pScale N / ((N : ℝ) * bScale N))} := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ A hA
+  obtain ⟨C₇, κ₇, N₇, h7⟩ := Hvisit_row_le χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₆, N₆, h6⟩ := primPhigh_sup_bound χ hχ ω hω T hT c' hc' C Ψ
+  set C₁ : ℝ := max (max |C₇| κ₇) 1 with hC₁
+  obtain ⟨Com, hCom⟩ := omit_labels_holds C₁
+  obtain ⟨N₀, hN₀⟩ := hCom A hA
+  refine ⟨|Com| * |C₆|, 0, max (max N₀ (max N₇ N₆)) 3, ?_⟩
+  intro N hN c hc t ht
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hN0, hN7, hN6⟩, hN3⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hprob := vlasovMeasure_isProbability (hc.2.2.bounds t hmem)
+  have hL1 : 1 ≤ Real.log N := by
+    have h3' : (1 : ℝ) < Real.log 3 := by
+      rw [Real.lt_log_iff_exp_lt (by norm_num)]
+      exact lt_trans Real.exp_one_lt_d9 (by norm_num)
+    exact h3'.le.trans (Real.log_le_log (by norm_num) (by exact_mod_cast hN3))
+  obtain ⟨hHr, hHs, hHrow⟩ := h7 N hN7 c hc t ht
+  have hrowH : ∀ z, (N : ℝ) * ∫ z', c.Hvisit N t z z' ∂(vlasovMeasure c.f t) ≤
+      C₁ * Real.log N ^ C₁ := by
+    intro z
+    refine (hHrow z).trans ?_
+    have h1 : C₇ * Real.log N ^ κ₇ ≤ |C₇| * Real.log N ^ κ₇ :=
+      mul_le_mul_of_nonneg_right (le_abs_self _) (Real.rpow_nonneg (by linarith) _)
+    have h2 : Real.log N ^ κ₇ ≤ Real.log N ^ C₁ :=
+      Real.rpow_le_rpow_of_exponent_le hL1 ((le_max_right _ _).trans (le_max_left _ _))
+    have h3 : |C₇| ≤ C₁ := (le_max_left _ _).trans (le_max_left _ _)
+    have h4 : 0 ≤ Real.log N ^ C₁ := Real.rpow_nonneg (by linarith) _
+    nlinarith [abs_nonneg C₇, Real.rpow_nonneg (show (0:ℝ) ≤ Real.log N by linarith) κ₇]
+  have hS := hN₀ N hN0 (vlasovMeasure c.f t) hprob (c.Hvisit N t)
+    (Hvisit_continuous hω hc hN1 t).measurable hHs hHr hrowH
+  refine le_trans (measure_mono ?_) hS
+  intro Z hZ
+  by_contra hcon
+  simp only [Set.mem_ofPred_eq, not_not] at hcon
+  obtain ⟨hcard, -, hrows⟩ := hcon
+  apply hZ
+  intro i l hl
+  set G := omitGood (c.Hvisit N t) (D0Scale N) Z with hG
+  have hsub : (Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1) ⊆ Gᶜ := by
+    intro j hj
+    have hj' := Finset.mem_filter.1 hj
+    rw [Finset.mem_compl]
+    intro hjG
+    have := weight_eq_one (c := c) (hc.1 ▸ hχ) hN1 t Z j (hrows j hjG)
+    linarith [hj'.2]
+  have hsup := h6 N hN6 c hc t ht l hl
+  have hb := bScale_pos hN1
+  calc ∑ j ∈ (Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1),
+        |c.primPhigh N l t (Z i) (Z j)| ≤
+      (((Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1)).card : ℝ) *
+        (C₆ / ((N : ℝ) * bScale N)) := by
+        refine (Finset.sum_le_sum fun j _ => hsup (Z i) (Z j)).trans ?_
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ (Com * pScale N) * (|C₆| / ((N : ℝ) * bScale N)) := by
+        have hc1 : (((Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1)).card : ℝ) ≤
+            Com * pScale N :=
+          (Nat.cast_le.2 (Finset.card_le_card hsub)).trans hcard
+        have hc0 : (0 : ℝ) ≤ ((Finset.univ.erase i).filter (fun j => c.weight N t Z j < 1)).card :=
+          Nat.cast_nonneg _
+        have hC6 : C₆ / ((N : ℝ) * bScale N) ≤ |C₆| / ((N : ℝ) * bScale N) :=
+          div_le_div_of_nonneg_right (le_abs_self _) (by positivity)
+        have hC60 : 0 ≤ |C₆| / ((N : ℝ) * bScale N) := by positivity
+        exact mul_le_mul hc1 hC6 (by
+          by_contra hneg; push Not at hneg
+          have : (C₆ / ((N : ℝ) * bScale N)) < 0 := hneg
+          have := (abs_nonneg (Z i).1.1).trans_eq rfl
+          -- the sup bound is nonnegative
+          have h0 := (abs_nonneg (c.primPhigh N l t (Z i) (Z i))).trans (hsup (Z i) (Z i))
+          linarith) (hc0.trans hc1)
+    _ ≤ _ := by
+        simp only [Real.rpow_zero, mul_one]
+        have h1 : Com * pScale N * (|C₆| / ((N : ℝ) * bScale N)) ≤
+            |Com| * |C₆| * (pScale N / ((N : ℝ) * bScale N)) := by
+          have : 0 ≤ pScale N / ((N : ℝ) * bScale N) := by
+            have := one_le_pScale hN1; positivity
+          calc Com * pScale N * (|C₆| / ((N : ℝ) * bScale N)) =
+              Com * |C₆| * (pScale N / ((N : ℝ) * bScale N)) := by ring
+            _ ≤ |Com| * |C₆| * (pScale N / ((N : ℝ) * bScale N)) :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _)
+                (abs_nonneg _)) this
+        exact h1
 
 /-- **Row cancellation `≲ N^{-0.485}`** (A.S4.15; R4.4.15): `∑_j w_j P_ij = ∑_j w_j P_{≤b} + ∑_j P_{>b}
 - ∑_j (1 - w_j) P_{>b}`, bounded by `long_sum_low` (on `{w_i > 0} ⊆ {∑ H_{ik} ≤ 2 D₀}`),
