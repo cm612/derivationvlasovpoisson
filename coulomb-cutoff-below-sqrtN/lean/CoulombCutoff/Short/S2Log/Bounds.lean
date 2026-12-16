@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Short.S2Log.Defs
+public import CoulombCutoff.Infra.VP.Bounds
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
@@ -65,6 +66,15 @@ def VPBoundsStatement : Prop :=
 
 /-- rev4 `eq:bounds` holds (A.S2.1); assembles A.I4.4, A.I4.6, A.I4.7. -/
 theorem vp_bounds_holds : VPBoundsStatement := by
-  sorry
+  intro ω hω' T hT c _ M B
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hω'
+  obtain ⟨c', hc', C, hC⟩ := vp_bounds hω hT.le c M B
+  refine ⟨c', hc', C, fun fin hfin f hf hf0 t ht => ?_⟩
+  obtain ⟨hpos, hC2, hE2, hdec, hmom, hlog, hE⟩ := hC fin f hfin hf hf0 t ht
+  have hE0 := fun x => hE 0 (by norm_num) x
+  have hE1 := fun x => hE 1 (by norm_num) x
+  simp only [norm_iteratedFDeriv_zero, norm_iteratedFDeriv_one] at hE0 hE1
+  exact ⟨hpos, vp_mass_eq_one hω hfin hf hf0 t, hdec, hmom, hC2.log fun z => (hpos z).ne',
+    fun z => (hlog z).1, fun z => (hlog z).2, hE2, hE0, hE1, fun x => hE 2 le_rfl x⟩
 
 end CoulombCutoff

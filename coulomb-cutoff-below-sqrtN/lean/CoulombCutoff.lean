@@ -16,6 +16,10 @@ public import CoulombCutoff.Infra.VP.LocalExistence
 public import CoulombCutoff.Infra.VP.GlobalExistence
 public import CoulombCutoff.Infra.VP.Characteristics
 public import CoulombCutoff.Infra.VP.Bounds
+public import CoulombCutoff.Infra.VP.BoundsParts.FlowTools
+public import CoulombCutoff.Infra.VP.BoundsParts.FieldTools
+public import CoulombCutoff.Infra.VP.BoundsParts.Stages
+public import CoulombCutoff.Infra.VP.BoundsParts.Chain
 public import CoulombCutoff.Infra.VP.Apriori.Frame
 public import CoulombCutoff.Infra.VP.Apriori.Energy
 public import CoulombCutoff.Infra.VP.Apriori.Pfaffelmoser
