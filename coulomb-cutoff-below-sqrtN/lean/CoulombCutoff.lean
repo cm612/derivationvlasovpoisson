@@ -219,6 +219,7 @@ public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
+public import CoulombCutoff.Long.S4Pair.ADiffAux
 public import CoulombCutoff.Long.S4Pair.Assembly
 public import CoulombCutoff.Long.S4Pair.AssemblyAux
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed
@@ -243,15 +244,18 @@ public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap
 public import CoulombCutoff.Long.S4Pair.CommonLabel
+public import CoulombCutoff.Long.S4Pair.CommonLabelAux
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Long.S4Pair.Each
 public import CoulombCutoff.Long.S4Pair.PairTotal
 public import CoulombCutoff.Long.S4Pair.R
+public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
 public import CoulombCutoff.Long.S4Pair.Rowg
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverage
 public import CoulombCutoff.Long.S4Pair.Taylor
+public import CoulombCutoff.Long.S4Pair.TaylorAux
 public import CoulombCutoff.Long.S4Pair.Visit
 public import CoulombCutoff.Long.S4Pair.WeightDeriv
 public import CoulombCutoff.Long.S5Paths.Connectivity

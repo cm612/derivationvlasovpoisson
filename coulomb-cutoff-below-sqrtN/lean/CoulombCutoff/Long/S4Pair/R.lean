@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.WeightDeriv
+public import CoulombCutoff.Long.S4Pair.RAux
 
 /-!
 # rev3 §4.3: the long sum, the function `R` and the maximal set `𝒢` (node B.4.10)
@@ -81,7 +82,12 @@ theorem rowGood_measurableSet : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → �
     PairSol ω T β c C₀ fin f φ N Kε → ∀ σ : ℝ, 0 < σ → ∀ S : Finset (Fin N),
     MeasurableSet {q : ℝ × Config N | IsRowGoodLong
       ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N q.1 q.2 σ S} := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ S
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  exact rowg_measurableSet_of_measurable e N σ S
+    (fun i k => rowg_measurable_Vvis e N hS.two_le hS.sol hS.char i k)
+    (fun i k => rowg_measurable_Zstar e N hS.two_le hS.sol hS.char i k)
+    (fun i k => rowg_measurable_HDg e N hS.two_le hS.sol hS.char i k)
 
 /-- rev3 L1268-1272 (B.4.10, Q10, Q19). Route: greedy by cardinality, ties in a fixed order. -/
 theorem goodSet_maximal : GoodSetMaximalStatement := by

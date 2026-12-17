@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.R
+public import CoulombCutoff.Long.S4Pair.TaylorAux
 
 /-!
 # rev3 §4.4: a Taylor remainder (`eq:taylor`, `eq:replace`, node B.4.11)
@@ -65,7 +66,135 @@ theorem taylor_identity (e : PairEnv) (N : ℕ) (hsol : IsClassicalVPSolution e.
     HasDerivAt (fun s => e.T1of s (Φ s Z₀) (Zt s))
       (e.taylorRHS t (Zt t) (fun i => (Zt t i).2 - (Φ t Z₀ i).2) (fun i => e.eVelPath Zt t i) -
         longRcal e.ω e.f e.g e.Kε t (Φ t Z₀)) t := by
-  sorry
+  classical
+  set ℓF : ℝ × Phase → ℝ := fun p => Real.log (e.g p.1 p.2) with hℓF
+  set ψF : ℝ × Phase → Pos := fun p => score e.g p.1 p.2 with hψF
+  have hℓd : ∀ p, DifferentiableAt ℝ ℓF p := taylor_log_differentiable e.g hg hpos
+  have hZi : ∀ j, HasDerivAt (fun s => Zt s j) (deriv (fun s => Zt s j) t) t := fun j =>
+    ((differentiableAt_pi.1 hZt) j).hasDerivAt
+  have hΦi : ∀ j, HasDerivAt (fun s => Φ s Z₀ j)
+      ((Φ t Z₀ j).2, particleForce e.Kε (Φ t Z₀) j) t := fun j =>
+    hasDerivAt_pi.1 (hΦ.deriv Z₀ t) j
+  have hx_t : ∀ j, (Zt t j).1 = (Φ t Z₀ j).1 := fun j => (hx.self_of_nhds) j
+  have hposd : ∀ j, HasDerivAt (fun s => (Zt s j).1) (Φ t Z₀ j).2 t := fun j => by
+    have h1 := taylor_hasDerivAt_fst (hΦi j)
+    refine h1.congr_of_eventuallyEq ?_
+    filter_upwards [hx] with s hs using hs j
+  have hZ1 : ∀ j, (deriv (fun s => Zt s j) t).1 = (Φ t Z₀ j).2 := fun j =>
+    (taylor_hasDerivAt_fst (hZi j)).unique (hposd j)
+  have hZ2 : ∀ j, (deriv (fun s => Zt s j) t).2 =
+      selfField e.ω e.f t (Zt t j).1 + e.eVelPath Zt t j := fun j => by
+    have := (taylor_hasDerivAt_snd (hZi j)).deriv
+    rw [PairEnv.eVelPath, ← this]; abel
+  have hsame : ∀ j, particleForce e.Kε (Φ t Z₀) j = particleForce e.Kε (Zt t) j := fun j => by
+    unfold particleForce
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [hx_t j, hx_t k]
+  have key : ∀ i, HasDerivAt
+      (fun s => Real.log (e.g s (Φ s Z₀ i)) - Real.log (e.g s (Zt s i)) +
+        inner ℝ (score e.g s (Zt s i)) ((Zt s i).2 - (Φ s Z₀ i).2))
+      (-inner ℝ (score e.g t (Zt t i))
+          (particleForce e.Kε (Zt t) i - selfField e.ω e.f t (Zt t i).1) +
+        inner ℝ
+          (fderiv ℝ (fun v : Pos => score e.g t ((Zt t i).1, v)) (Zt t i).2
+              (e.eVelPath Zt t i) -
+            fderiv ℝ (fun x : Pos => score e.g t (x, (Zt t i).2)) (Zt t i).1
+              ((Zt t i).2 - (Φ t Z₀ i).2))
+          ((Zt t i).2 - (Φ t Z₀ i).2) +
+        inner ℝ (score e.g t (Φ t Z₀ i))
+          (particleForce e.Kε (Φ t Z₀) i - selfField e.ω e.f t (Φ t Z₀ i).1)) t := by
+    intro i
+    set d : Pos := (Zt t i).2 - (Φ t Z₀ i).2 with hd
+    set E : Pos := selfField e.ω e.f t (Zt t i).1 with hE
+    set ei : Pos := e.eVelPath Zt t i with hei
+    set Fi : Pos := particleForce e.Kε (Φ t Z₀) i with hFi
+    have hψd : DifferentiableAt ℝ ψF (t, Zt t i) := hψ i
+    -- path derivatives
+    have hPA : HasDerivAt (fun s : ℝ => (s, Φ s Z₀ i))
+        (1, ((Φ t Z₀ i).2, Fi)) t := (hasDerivAt_id t).prodMk (hΦi i)
+    have hPB : HasDerivAt (fun s : ℝ => (s, Zt s i))
+        (1, deriv (fun s => Zt s i) t) t := (hasDerivAt_id t).prodMk (hZi i)
+    have hA := (hℓd (t, Φ t Z₀ i)).hasFDerivAt.comp_hasDerivAt t hPA
+    have hB := (hℓd (t, Zt t i)).hasFDerivAt.comp_hasDerivAt t hPB
+    have hC := hψd.hasFDerivAt.comp_hasDerivAt t hPB
+    have hD : HasDerivAt (fun s => (Zt s i).2 - (Φ s Z₀ i).2)
+        ((deriv (fun s => Zt s i) t).2 - Fi) t :=
+      (taylor_hasDerivAt_snd (hZi i)).sub (taylor_hasDerivAt_snd (hΦi i))
+    have hT := (hA.sub hB).add (HasDerivAt.inner ℝ hC hD)
+    refine hT.congr_deriv ?_
+    -- the algebra
+    have hZd : deriv (fun s => Zt s i) t = ((Φ t Z₀ i).2, E + ei) := Prod.ext (hZ1 i) (hZ2 i)
+    have hvA : ((1 : ℝ), ((Φ t Z₀ i).2, Fi)) =
+        (1, ((Φ t Z₀ i).2, selfField e.ω e.f t (Φ t Z₀ i).1)) +
+          ((0 : ℝ), ((0 : Pos), Fi - selfField e.ω e.f t (Φ t Z₀ i).1)) := by
+      refine Prod.ext (by simp) (Prod.ext (by simp) (by simp))
+    have hvB : ((1 : ℝ), deriv (fun s => Zt s i) t) =
+        (1, ((Zt t i).2, selfField e.ω e.f t (Zt t i).1)) +
+          (((0 : ℝ), (-d, (0 : Pos))) + ((0 : ℝ), ((0 : Pos), ei))) := by
+      rw [hZd]
+      refine Prod.ext (by simp) (Prod.ext ?_ (by simp [hE]))
+      · simp [hd]
+    have hA0 := taylor_transport_log e hchar hg hpos htr t (Φ t Z₀ i)
+    have hB0 := taylor_transport_log e hchar hg hpos htr t (Zt t i)
+    have hdz := taylor_dzero_score e hsol hchar hg hpos htr t (Zt t i) (hψ i) d
+    have sAv := taylor_slice_v ℓF t (Φ t Z₀ i).1 (Φ t Z₀ i).2 (hℓd _)
+      (Fi - selfField e.ω e.f t (Φ t Z₀ i).1)
+    have sBv := taylor_slice_v ℓF t (Zt t i).1 (Zt t i).2 (hℓd _) ei
+    have sBx := taylor_slice_x ℓF t (Zt t i).1 (Zt t i).2 (hℓd _) d
+    have sCv := taylor_slice_v ψF t (Zt t i).1 (Zt t i).2 hψd ei
+    have sCx := taylor_slice_x ψF t (Zt t i).1 (Zt t i).2 hψd d
+    have iA := taylor_inner_score e.g t (Φ t Z₀ i) (Fi - selfField e.ω e.f t (Φ t Z₀ i).1)
+    have iB := taylor_inner_score e.g t (Zt t i) ei
+    have hneg : ∀ (G : ℝ × Phase → ℝ), fderiv ℝ G (t, Zt t i) ((0 : ℝ), (-d, (0 : Pos))) =
+        -fderiv ℝ G (t, Zt t i) ((0 : ℝ), (d, (0 : Pos))) := fun G => by
+      rw [← map_neg]; congr 1; simp
+    have hnegψ : fderiv ℝ ψF (t, Zt t i) ((0 : ℝ), (-d, (0 : Pos))) =
+        -fderiv ℝ ψF (t, Zt t i) ((0 : ℝ), (d, (0 : Pos))) := by
+      rw [← map_neg]; congr 1; simp
+    have e1 : fderiv ℝ ℓF (t, Φ t Z₀ i) ((1 : ℝ), ((Φ t Z₀ i).2, Fi)) =
+        inner ℝ (score e.g t (Φ t Z₀ i)) (Fi - selfField e.ω e.f t (Φ t Z₀ i).1) := by
+      rw [hvA, map_add, hA0, zero_add]
+      exact sAv.symm.trans iA.symm
+    have e2 : fderiv ℝ ℓF (t, Zt t i) ((1 : ℝ), deriv (fun s => Zt s i) t) =
+        -fderiv ℝ ℓF (t, Zt t i) ((0 : ℝ), (d, (0 : Pos))) +
+          inner ℝ (score e.g t (Zt t i)) ei := by
+      rw [hvB, map_add, map_add, hB0, zero_add, hneg]
+      have : fderiv ℝ ℓF (t, Zt t i) ((0 : ℝ), ((0 : Pos), ei)) =
+          inner ℝ (score e.g t (Zt t i)) ei := sBv.symm.trans iB.symm
+      rw [this]
+    have e3 : fderiv ℝ ψF (t, Zt t i) ((1 : ℝ), deriv (fun s => Zt s i) t) =
+        fderiv ℝ ψF (t, Zt t i) ((1 : ℝ), ((Zt t i).2, selfField e.ω e.f t (Zt t i).1)) -
+          fderiv ℝ (fun x : Pos => score e.g t (x, (Zt t i).2)) (Zt t i).1 d +
+          fderiv ℝ (fun v : Pos => score e.g t ((Zt t i).1, v)) (Zt t i).2 ei := by
+      rw [hvB, map_add, map_add, hnegψ]
+      have h1 : fderiv ℝ ψF (t, Zt t i) ((0 : ℝ), (d, (0 : Pos))) =
+          fderiv ℝ (fun x : Pos => score e.g t (x, (Zt t i).2)) (Zt t i).1 d := sCx.symm
+      have h2 : fderiv ℝ ψF (t, Zt t i) ((0 : ℝ), ((0 : Pos), ei)) =
+          fderiv ℝ (fun v : Pos => score e.g t ((Zt t i).1, v)) (Zt t i).2 ei := sCv.symm
+      rw [h1, h2]; abel
+    rw [e1, e2, e3, hZd]
+    have hψc : (ψF ∘ fun s => (s, Zt s i)) t = score e.g t (Zt t i) := rfl
+    have hdz' : inner ℝ (fderiv ℝ ψF (t, Zt t i)
+        ((1 : ℝ), ((Zt t i).2, selfField e.ω e.f t (Zt t i).1))) d =
+        -fderiv ℝ ℓF (t, Zt t i) ((0 : ℝ), (d, (0 : Pos))) := hdz
+    have hsame' : Fi = particleForce e.Kε (Zt t) i := hsame i
+    have hxx : (Zt t i).1 = (Φ t Z₀ i).1 := hx_t i
+    have hdd : (Zt t i).2 - (Φ t Z₀ i).2 = d := rfl
+    simp only [hψc, hdd]
+    simp only [inner_add_left, inner_sub_left, inner_sub_right, inner_add_right]
+    rw [← hxx]
+    simp only [hdz', hsame'.symm]
+    ring
+  have hsum := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => key i)
+  have hfun : (fun s => e.T1of s (Φ s Z₀) (Zt s)) = fun s => ∑ i : Fin N,
+      (Real.log (e.g s (Φ s Z₀ i)) - Real.log (e.g s (Zt s i)) +
+        inner ℝ (score e.g s (Zt s i)) ((Zt s i).2 - (Φ s Z₀ i).2)) := rfl
+  rw [hfun]
+  refine hsum.congr_deriv ?_
+  unfold PairEnv.taylorRHS longRcal
+  simp only [Finset.sum_add_distrib, Finset.sum_neg_distrib]
+  ring
 
 /-- `∑_i B_i (|e_i| + B_i) ≪ p` (rev3 L1293-1305; B.4.11). -/
 def BiEiStatement : Prop :=

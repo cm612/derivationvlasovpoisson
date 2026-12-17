@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.ShortAverage
+public import CoulombCutoff.Long.S4Pair.ADiffAux
 
 /-!
 # rev3 §4.7: almost-everywhere differentiability, `P` locally Lipschitz (node B.4.15)
@@ -71,6 +72,34 @@ def ADiffStatement : Prop :=
 /-- rev3 L1509-1517 (B.4.15, Q18). Route: contraction with Lipschitz inverse (B.3.7), Fubini,
 translation of the time integrals, the variation equation. -/
 theorem P_locally_lipschitz : ADiffStatement := by
-  sorry
+  have hTl := adiff_tl_lipschitz
+  have hP := adiff_P_lipschitz
+  have hB := adiff_path_bound
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  obtain ⟨c₁A, θA, hc₁A, hθA, HA⟩ := hTl ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  obtain ⟨c₁B, θB, hc₁B, hθB, HB⟩ := hP ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  obtain ⟨c₁C, θC, hc₁C, hθC, HC⟩ := hB ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  refine ⟨min c₁A (min c₁B c₁C), min θA (min θB θC), lt_min hc₁A (lt_min hc₁B hc₁C),
+    lt_min hθA (lt_min hθB hθC), fun c₁ hc₁ hc₁le cc hcc hccle => ?_⟩
+  have h1 : c₁ ≤ c₁A := hc₁le.trans (min_le_left _ _)
+  have h2 : c₁ ≤ c₁B := hc₁le.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have h3 : c₁ ≤ c₁C := hc₁le.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have g1 : cc ≤ θA * c₁ := hccle.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hc₁.le)
+  have g2 : cc ≤ θB * c₁ := hccle.trans (mul_le_mul_of_nonneg_right
+    ((min_le_right _ _).trans (min_le_left _ _)) hc₁.le)
+  have g3 : cc ≤ θC * c₁ := hccle.trans (mul_le_mul_of_nonneg_right
+    ((min_le_right _ _).trans (min_le_right _ _)) hc₁.le)
+  obtain ⟨N₁, HA'⟩ := HA c₁ hc₁ h1 cc hcc g1
+  obtain ⟨N₂, HB'⟩ := HB c₁ hc₁ h2 cc hcc g2
+  obtain ⟨k, N₃, HC'⟩ := HC c₁ hc₁ h3 cc hcc g3
+  refine ⟨k, max N₁ (max N₂ N₃), fun f φ N Kε hS hN tl htl => ?_⟩
+  have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
+  have hN2 : N₂ ≤ N := ((le_max_left _ _).trans (le_max_right _ _)).trans hN
+  have hN3 : N₃ ≤ N := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
+  have hLP := HB' f φ N Kε hS hN2 tl htl
+  refine ⟨HA' f φ N Kε hS hN1 tl htl, hLP, ?_, ?_⟩
+  · exact adiff_ae_differentiable hLP
+  · intro Φ hΦ Z₀ 𝒢 t ht q hq hdiff
+    exact HC' f φ N Kε hS hN3 tl htl Φ hΦ Z₀ 𝒢 t ht q hq hdiff
 
 end CoulombCutoff
