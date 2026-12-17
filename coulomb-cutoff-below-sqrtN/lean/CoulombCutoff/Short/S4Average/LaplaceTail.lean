@@ -37,12 +37,14 @@ namespace CoulombCutoff
 
 open MeasureTheory
 
-/-- **Tail of the colour sum for a prescribed `𝒢`** (A.S4.20; R4.4.17b; Q11, Q16). -/
+/-- **Tail of the colour sum for a prescribed `𝒢`** (A.S4.20; R4.4.17b; Q11, Q16). The
+hypothesis `|𝒢ᶜ| ≤ K₁ p` of the frozen form was dropped (DEVLOG 2026-12-17): it was unused, and
+`eq:good` only gives `|𝒢ᶜ| ≤ C₀ (log N)^{κ₀} p`. -/
 theorem two_partner_tail :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∀ K₁ K₂ K₃ K₄ κ : ℝ, ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+    ∀ K₂ K₃ K₄ κ : ℝ, ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
     ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T,
-    ∀ (ξ : Fin N → Bool) (𝒢 : Finset (Fin N)), ((𝒢ᶜ.card : ℕ) : ℝ) ≤ K₁ * pScale N →
+    ∀ (ξ : Fin N → Bool) (𝒢 : Finset (Fin N)),
       Measure.pi (fun _ : Fin N => vlasovMeasure c.f t)
         {Z | (N : ℝ) ^ (-(1 / 1000 : ℝ)) * pScale N < |c.colourSum N t Z ξ 𝒢| ∧
           (∑ i ∈ colourClass ξ false, ‖c.aVec N t Z (colourClass ξ false) i‖ ^ 2 ≤
@@ -54,12 +56,12 @@ theorem two_partner_tail :
             |c.Xfun N t Z (colourClass ξ false) 𝒢 (Z j)| ≤
               K₄ * Real.log N ^ κ * D0Scale N ^ 2 * tauScale N * Mscale N ^ 2)} ≤
         ENNReal.ofReal (2 * Real.exp (-(c₀ * (N : ℝ) ^ (141 / 1000 : ℝ)))) := by
-  intro χ hχ ω hω T hT c' hc' C Ψ K₁ K₂ K₃ K₄ κ
+  intro χ hχ ω hω T hT c' hc' C Ψ K₂ K₃ K₄ κ
   refine ⟨1 / 2, by norm_num, ?_⟩
   obtain ⟨N₁, h1⟩ := two_partner_second_moment_of_nonneg χ hχ ω hω T hT c' hc' C Ψ
   obtain ⟨N₂, h2⟩ := Xfun_integrable χ hχ ω hω T hT c' hc' C Ψ
   obtain ⟨N₃, h3⟩ := laplace_tail_numerics K₂ K₃ K₄ κ
-  refine ⟨max (max N₁ N₂) (max N₃ 1), fun N hN c hc t ht ξ 𝒢 _ => ?_⟩
+  refine ⟨max (max N₁ N₂) (max N₃ 1), fun N hN c hc t ht ξ 𝒢 => ?_⟩
   have hN₁ : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
   have hN₂ : N₂ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
   have hN₃ : N₃ ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)

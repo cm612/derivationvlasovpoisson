@@ -72,3 +72,9 @@ stronger, as the paper's uniformity requires. The three clauses are new sorried 
 AssemblyFlow.lean), `fixed_bad_set` (A.S4.23c, AssemblyBad.lean); `Dpair`, `DNop`, `Qfixed`
 moved verbatim to AssemblyDefs.lean. `averaging_core` and `fixed_time_of_averaging` are now
 proved from them (with `vp_bounds_holds`, `exists_cutoffProfile`, `exists_vlasovCharacteristic`).
+
+## 2026-12-17 — `two_partner_tail` (A.S4.20) loses the hypothesis `|𝒢ᶜ| ≤ K₁ p`
+Reported by the Colouring prover: the hypothesis was never used by the proof, and the consumer
+`colouring_good` cannot supply it (eq:good gives `|𝒢ᶜ| ≤ C₀ (log N)^{κ₀} p`, not `≤ K₁ p` for a
+constant `K₁` when `κ₀ > 0`). Change: `K₁` and the hypothesis removed (a stronger statement). The
+prover's verbatim copy `two_partner_tail_prescribed` was deleted; Colouring uses the theorem.
