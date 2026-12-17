@@ -169,6 +169,27 @@ public import CoulombCutoff.Long.S1Intro.Visits
 public import CoulombCutoff.Long.S1Intro.Fluct
 public import CoulombCutoff.Long.S2Law.PropLog
 public import CoulombCutoff.Long.S2Law.PropPaths
+public import CoulombCutoff.Long.S2Law.Conventions
+public import CoulombCutoff.Long.S2Law.Disjoint
+public import CoulombCutoff.Long.S2Law.Cayley
+public import CoulombCutoff.Long.S2Law.Forest
+public import CoulombCutoff.Long.S2Law.Delete
+public import CoulombCutoff.Long.S2Law.Bounds
+public import CoulombCutoff.Long.S2Law.LogDerivative
+public import CoulombCutoff.Long.S2Law.Parameters
+public import CoulombCutoff.Long.S2Law.Transfer
+public import CoulombCutoff.Long.S2Law.Deduction
+public import CoulombCutoff.Long.S2Law.Remark7
+public import CoulombCutoff.Long.S3Shift.Two
+public import CoulombCutoff.Long.S3Shift.Projection
+public import CoulombCutoff.Long.S3Shift.Defs
+public import CoulombCutoff.Long.S3Shift.RowsB
+public import CoulombCutoff.Long.S3Shift.Bj
+public import CoulombCutoff.Long.S3Shift.Quadrows
+public import CoulombCutoff.Long.S3Shift.Inverse
+public import CoulombCutoff.Long.S3Shift.Det
+public import CoulombCutoff.Long.S3Shift.ExpLinear
+public import CoulombCutoff.Long.S3Shift.Transfer
 
 /-!
 # CoulombCutoff
