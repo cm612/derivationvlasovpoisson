@@ -12,9 +12,10 @@ the data, `|Q(t, Z)| ≤ N^κ` for `t ∈ [0,T]` and `|V_i| ≤ N²`. Route: `|U
 `|g^l| ≲ N^{O(1)}` (`gP_sup_bound`-type bounds), `|ΔF_i| ≲ N ε^{-2}`, `0 ≤ w ≤ 1`, and
 `|𝔇_N(w_i w_j)| ≲ N^{O(1)}` (WeightDeriv), summed over `N²` pairs.
 Lean route: each pair term is `≤ A N⁸` (`Dpair_poly_nat`, `primP_poly_nat`,
-`DNop_weightProd_poly` in `AssemblyPolyAux`: the `fderiv` of `w_i w_j` is bounded through a
-Lipschitz bound at the base point, uniform over the fitting contexts by Grönwall from
-`eq:bounds`), so `|Q| ≤ A N^{10} ≤ N^{11}` for `N ≥ A`; `κ = 11`.
+`DNop_weight_poly` in `AssemblyPolyAux`: `Qfixed` writes `𝔇_N(w_i w_j)` as
+`𝔇_N w_i · w_j + w_i · 𝔇_N w_j`, and the `fderiv` of each `w_k` is bounded through a Lipschitz
+bound at the base point, uniform over the fitting contexts by Grönwall from `eq:bounds`), so
+`|Q| ≤ A N^{10} ≤ N^{11}` for `N ≥ A`; `κ = 11`.
 
 Main declaration: `Qfixed_poly_bound`.
 -/
@@ -58,7 +59,8 @@ theorem Qfixed_poly_bound :
   have hχc : IsCutoffProfile c.χ := hc.1 ▸ hχ
   have hpair : ∀ i j, |c.weight N t Z i * c.weight N t Z j * c.Dpair N (tauScale N) t Z i j +
       (1 - c.weight N t Z i * c.weight N t Z j) * c.Dpair N (mScale N) t Z i j +
-      DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z *
+      (DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+        c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z) *
         (c.primP N (tauScale N) t (Z i) (Z j) - c.primP N (mScale N) t (Z i) (Z j))| ≤
       A₄ * (N : ℝ) ^ 8 := by
     intro i j
@@ -69,7 +71,8 @@ theorem Qfixed_poly_bound :
       (mul_le_mul a1 b1 b0 zero_le_one).trans (by norm_num)
     have h0 := pair_term_abs_le (D₁ := c.Dpair N (tauScale N) t Z i j)
       (D₂ := c.Dpair N (mScale N) t Z i j)
-      (G := DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z)
+      (G := DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+        c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z)
       (P₁ := c.primP N (tauScale N) t (Z i) (Z j)) (P₂ := c.primP N (mScale N) t (Z i) (Z j))
       hp0 hp1
     refine h0.trans ?_
@@ -77,12 +80,26 @@ theorem Qfixed_poly_bound :
       (hg N hNg c hc t ht (tauScale N) (Or.inr rfl)) Z i j
     have h2 := Dpair_poly_nat hχ hω hc hN1 ht hm hm1
       (hg N hNg c hc t ht (mScale N) (Or.inl rfl)) Z i j
-    have h3 := DNop_weightProd_poly hχ hω hc hM0 hM hN1 (hNW N hNW') ht hZ i j
+    have h3i := DNop_weight_poly hω hc hM0 hM hN1 (hNW N hNW') ht hZ i
+    have h3j := DNop_weight_poly hω hc hM0 hM hN1 (hNW N hNW') ht hZ j
     have h4 := primP_poly_nat hχ hω hc hN1 ht hτ hτ1 (Z i) (Z j)
     have h5 := primP_poly_nat hχ hω hc hN1 ht hm hm1 (Z i) (Z j)
     rw [← hAD] at h1 h2
-    rw [← hA₁] at h3
-    have k : |DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z| *
+    rw [← hA₁] at h3i h3j
+    have h3 : |DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+        c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z| ≤
+        8 * Mχ * (3 * A₁ + 2) * (N : ℝ) ^ 6 := by
+      have k1 : |DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j| ≤
+          |DNop c.ω (fun s Y => c.weight N s Y i) t Z| := by
+        rw [abs_mul, abs_of_nonneg b0]; exact mul_le_of_le_one_right (abs_nonneg _) b1
+      have k2 : |c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z| ≤
+          |DNop c.ω (fun s Y => c.weight N s Y j) t Z| := by
+        rw [abs_mul, abs_of_nonneg a0]; exact mul_le_of_le_one_left (abs_nonneg _) a1
+      have k3 := abs_add_le (DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j)
+        (c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z)
+      linarith
+    have k : |DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+        c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z| *
         (|c.primP N (tauScale N) t (Z i) (Z j)| + |c.primP N (mScale N) t (Z i) (Z j)|) ≤
         8 * Mχ * (3 * A₁ + 2) * (N : ℝ) ^ 6 * (32 * |Ψ| * (N : ℝ) ^ 2) := by
       refine mul_le_mul h3 (by linarith) (by positivity) (by positivity)

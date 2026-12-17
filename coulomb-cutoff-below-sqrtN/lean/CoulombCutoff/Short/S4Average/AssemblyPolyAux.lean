@@ -6,10 +6,12 @@ public import CoulombCutoff.Short.S4Average.AssemblyDefs
 # Assembly, clause 1: auxiliary bounds for the polynomial bound on `Q`
 
 Helpers for `Qfixed_poly_bound` (node A.S4.23a; rev4 L739-746, "the same formulas give polynomial
-bounds on `𝔇_N P` for velocities bounded by `N²`").  The only non-trivial term of `Q` is
-`𝔇_N(w_i w_j)`, the derivative of the product of weights along `(1, particleField Z)`; it is bounded
-by `‖fderiv (w_i w_j)‖ · ‖(1, particleField Z)‖` and the norm of the `fderiv` by a Lipschitz bound
-at the base point (`norm_fderiv_le_of_lip'`, which also covers the non-differentiable case).
+bounds on `𝔇_N P` for velocities bounded by `N²`").  The only non-trivial terms of `Q` are
+`𝔇_N w_k`, the derivatives of the weights along `(1, particleField Z)` (`Qfixed` writes
+`𝔇_N(w_i w_j)` as `𝔇_N w_i · w_j + w_i · 𝔇_N w_j`); each is bounded by
+`‖fderiv w_k‖ · ‖(1, particleField Z)‖` and the norm of the `fderiv` by a Lipschitz bound at the
+base point (`norm_fderiv_le_of_lip'`, which also covers the non-differentiable case;
+`DNop_weight_le`, `DNop_weight_poly`; the product versions `DNop_weightProd_*` are kept).
 The Lipschitz constant must be uniform over the contexts fitting the data, so the characteristics
 are controlled from `eq:bounds` only (`‖E_t‖ ≤ C`, `‖∇E_t‖ ≤ C` on `[-1, T+1]`) by Grönwall, with
 the velocity of the base point (`≤ N²`) entering the time derivative.  The remaining terms are
@@ -17,7 +19,8 @@ bounded by the sup bounds `|K_ε| ≤ ε⁻²`, `|U| ≤ 8Ψε⁻²`, `primPB_bd
 Differs from the paper: none (the paper states the polynomial bound without proof).
 
 Main declarations: `char_shift_uniform`, `Hvisit_sub_le_uniform`, `DNop_weightProd_le`,
-`DNop_weightProd_poly`, `Dpair_poly_nat`, `primP_poly_nat`, `abs_sum_pairs_le`.
+`DNop_weightProd_poly`, `DNop_weight_le`, `DNop_weight_poly`, `Dpair_poly_nat`, `primP_poly_nat`,
+`abs_sum_pairs_le`.
 -/
 
 @[expose] public section
@@ -777,6 +780,131 @@ theorem DNop_weightProd_poly {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) {ω T
       ≤ 8 * Mχ * N * ((3 * A₁ + 2) * (N : ℝ) ^ 3) * (N : ℝ) ^ 2 :=
         mul_le_mul k hX (norm_nonneg _) (by positivity)
     _ = 8 * Mχ * (3 * A₁ + 2) * (N : ℝ) ^ 6 := by ring
+
+/-- **Bound on `𝔇_N w_i`** from a Lipschitz bound for `H` at the base point:
+`|𝔇_N w_i| ≤ 4 M_χ N L_H ‖(1, particleField Z)‖` (`norm_fderiv_le_of_lip'`, which also covers the
+non-differentiable case, where the `fderiv` is `0`; the one-weight form of `DNop_weightProd_le`). -/
+theorem DNop_weight_le {c : AvgCtx} {χ : ℝ → ℝ} (hcχ : c.χ = χ)
+    {Mχ : ℝ} (hM0 : 0 ≤ Mχ) (hM : ∀ a b, |χ a - χ b| ≤ Mχ * |a - b|) {N : ℕ} (hN : 1 ≤ N)
+    {t : ℝ} {Z : Config N} {LH : ℝ} (hLH : 0 ≤ LH)
+    (hH : ∀ t' : ℝ, |t' - t| ≤ 1 / 2 → ∀ (w w' : Phase) (k l : Fin N),
+      |c.Hvisit N t' w w' - c.Hvisit N t (Z k) (Z l)| ≤
+        LH * (dist w (Z k) + dist w' (Z l) + 2 * |t' - t|)) (i : Fin N) :
+    |DNop c.ω (fun s Y => c.weight N s Y i) t Z| ≤
+      4 * Mχ * N * LH * ‖((1 : ℝ), particleField (maxCutoffKernel c.ω (shortCutoff N)) Z)‖ := by
+  unfold DNop
+  set P : ℝ × Config N → ℝ := fun q => c.weight N q.1 q.2 i with hP
+  have hfd : ‖fderiv ℝ P (t, Z)‖ ≤ 4 * Mχ * N * LH := by
+    refine norm_fderiv_le_of_lip' ℝ (by positivity) ?_
+    filter_upwards [Metric.ball_mem_nhds (t, Z) (by norm_num : (0 : ℝ) < 1 / 2)] with q hq
+    rw [Metric.mem_ball, dist_eq_norm] at hq
+    set δ := ‖q - (t, Z)‖ with hδ
+    have h1 : |q.1 - t| ≤ δ := by
+      have := norm_fst_le (q - (t, Z)); simpa [Real.norm_eq_abs] using this
+    have h2 : ∀ k, dist (q.2 k) (Z k) ≤ δ := fun k => by
+      rw [dist_eq_norm]
+      have e : q.2 k - Z k = (q - (t, Z)).2 k := rfl
+      rw [e]
+      exact (norm_le_pi_norm _ k).trans (norm_snd_le _)
+    have ht' : |q.1 - t| ≤ 1 / 2 := by linarith
+    have hwi := weight_sub_le_of_H hcχ hM0 hM hN hLH hH ht' h1 h2 i
+    simp only [hP, Real.norm_eq_abs]
+    calc |c.weight N q.1 q.2 i - c.weight N t Z i| ≤ Mχ * (N * (LH * (4 * δ))) := hwi
+      _ = 4 * Mχ * N * LH * δ := by ring
+  have := (fderiv ℝ P (t, Z)).le_opNorm
+    ((1 : ℝ), particleField (maxCutoffKernel c.ω (shortCutoff N)) Z)
+  rw [Real.norm_eq_abs] at this
+  exact this.trans (mul_le_mul_of_nonneg_right hfd (norm_nonneg _))
+
+/-- **Polynomial bound on `𝔇_N w_i`** for velocities `≤ N²` (the one-weight form of
+`DNop_weightProd_poly`, same proof): `|𝔇_N w_i| ≤ 4 M_χ (3 A₁ + 2) N⁶` with
+`A₁ = e^{max(1,|C|)(T+2)} (2 + c₁) + (1 + c₁)`, `c₁ = |C|(T+2) + |C|`
+(`Hvisit_sub_le_uniform`, `DNop_weight_le`, `r₀⁻² ≤ N`, `m⁻¹ ≤ N`). -/
+theorem DNop_weight_poly {χ : ℝ → ℝ} {ω T c' C Ψ : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ) {Mχ : ℝ}
+    (hM0 : 0 ≤ Mχ) (hM : ∀ a b, |χ a - χ b| ≤ Mχ * |a - b|) {N : ℕ} (hN : 1 ≤ N)
+    (hW : tauScale N * Real.log N ^ 2 ≤ 1 / 2) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T)
+    {Z : Config N} (hZ : ∀ i, ‖(Z i).2‖ ≤ (N : ℝ) ^ 2) (i : Fin N) :
+    |DNop c.ω (fun s Y => c.weight N s Y i) t Z| ≤
+      4 * Mχ * (3 * (Real.exp (max 1 |C| * (T + 2)) * (2 + (|C| * (T + 2) + |C|)) +
+        (1 + (|C| * (T + 2) + |C|))) + 2) * (N : ℝ) ^ 6 := by
+  have hT0 : 0 ≤ T := ht.1.trans ht.2
+  have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hN2 : (1 : ℝ) ≤ (N : ℝ) ^ 2 := one_le_pow₀ hNr
+  have hN3 : (N : ℝ) ≤ (N : ℝ) ^ 3 := by
+    calc (N : ℝ) = N ^ 1 := (pow_one _).symm
+      _ ≤ N ^ 3 := pow_le_pow_right₀ hNr (by norm_num)
+  obtain ⟨E, hE⟩ : ∃ E : ℝ, E = Real.exp (max 1 |C| * (T + 2)) := ⟨_, rfl⟩
+  obtain ⟨c₁, hc₁⟩ : ∃ c₁ : ℝ, c₁ = |C| * (T + 2) + |C| := ⟨_, rfl⟩
+  obtain ⟨A₁, hA₁⟩ : ∃ A₁ : ℝ, A₁ = E * (2 + c₁) + (1 + c₁) := ⟨_, rfl⟩
+  have hE0 : 0 ≤ E := hE ▸ (Real.exp_pos _).le
+  have hc₁0 : 0 ≤ c₁ := by
+    rw [hc₁]; have : 0 ≤ |C| * (T + 2) := mul_nonneg (abs_nonneg C) (by linarith)
+    positivity
+  have hA₁0 : 0 ≤ A₁ := by rw [hA₁]; positivity
+  rw [← hE, ← hc₁, ← hA₁]
+  obtain ⟨W, hWdef⟩ : ∃ W : ℝ, W = tauScale N * Real.log N ^ 2 := ⟨_, rfl⟩
+  have hW0 : 0 ≤ W := by rw [hWdef]; have := tauScale_pos hN; positivity
+  have hW' : W ≤ 1 / 2 := hWdef ▸ hW
+  obtain ⟨Λ, hΛ⟩ : ∃ Λ : ℝ, Λ = Real.exp (max 1 |C| * (T + 2)) *
+      (1 + ((N : ℝ) ^ 2 + |C| * (T + 2) + |C|)) + ((N : ℝ) ^ 2 + |C| * (T + 2) + |C|) :=
+    ⟨_, rfl⟩
+  obtain ⟨LH, hLHdef⟩ : ∃ LH : ℝ, LH = 2 * W * (3 / r0Scale N ^ 2) * Λ + 2 / mScale N :=
+    ⟨_, rfl⟩
+  have hr0 := r0Scale_pos hN
+  have hm0 := mScale_pos hN
+  have hΛb : Λ ≤ A₁ * (N : ℝ) ^ 2 := by
+    have e : (N : ℝ) ^ 2 + |C| * (T + 2) + |C| = (N : ℝ) ^ 2 + c₁ := by rw [hc₁]; ring
+    rw [hΛ, e, ← hE, hA₁]
+    have k1 : 1 + ((N : ℝ) ^ 2 + c₁) ≤ (2 + c₁) * (N : ℝ) ^ 2 := by nlinarith
+    have k2 : (N : ℝ) ^ 2 + c₁ ≤ (1 + c₁) * (N : ℝ) ^ 2 := by nlinarith
+    have := mul_le_mul_of_nonneg_left k1 hE0
+    nlinarith
+  have hΛ0 : 0 ≤ Λ := by
+    rw [hΛ, ← hE]
+    have e : (N : ℝ) ^ 2 + |C| * (T + 2) + |C| = (N : ℝ) ^ 2 + c₁ := by rw [hc₁]; ring
+    rw [e]
+    positivity
+  have hLH0 : 0 ≤ LH := by
+    rw [hLHdef]
+    have h1 : 0 ≤ 2 * W * (3 / r0Scale N ^ 2) := by positivity
+    have h2 : 0 ≤ 2 / mScale N := by positivity
+    exact add_nonneg (mul_nonneg h1 hΛ0) h2
+  have hLHb : LH ≤ (3 * A₁ + 2) * (N : ℝ) ^ 3 := by
+    have hr := inv_r0Scale_sq_le hN
+    have hmi := inv_mScale_le hN
+    have k1 : 2 * W * (3 / r0Scale N ^ 2) ≤ 3 * N := by
+      have : 3 / r0Scale N ^ 2 = 3 * (1 / r0Scale N ^ 2) := by ring
+      rw [this]
+      have h3 : 0 ≤ 3 * (1 / r0Scale N ^ 2) := by positivity
+      calc 2 * W * (3 * (1 / r0Scale N ^ 2)) ≤ 1 * (3 * (1 / r0Scale N ^ 2)) :=
+            mul_le_mul_of_nonneg_right (by linarith [hW']) h3
+        _ ≤ 3 * N := by linarith
+    have k2 : 2 * W * (3 / r0Scale N ^ 2) * Λ ≤ 3 * N * (A₁ * (N : ℝ) ^ 2) :=
+      mul_le_mul k1 hΛb hΛ0 (by positivity)
+    have k3 : 2 / mScale N ≤ 2 * (N : ℝ) ^ 3 := by
+      have : 2 / mScale N = 2 * (1 / mScale N) := by ring
+      rw [this]; linarith
+    have e : 3 * (N : ℝ) * (A₁ * (N : ℝ) ^ 2) = 3 * A₁ * (N : ℝ) ^ 3 := by ring
+    have e2 : (3 * A₁ + 2) * (N : ℝ) ^ 3 = 3 * A₁ * (N : ℝ) ^ 3 + 2 * (N : ℝ) ^ 3 := by ring
+    rw [hLHdef, e2]
+    linarith
+  have hH : ∀ t' : ℝ, |t' - t| ≤ 1 / 2 → ∀ (w w' : Phase) (k l : Fin N),
+      |c.Hvisit N t' w w' - c.Hvisit N t (Z k) (Z l)| ≤
+        LH * (dist w (Z k) + dist w' (Z l) + 2 * |t' - t|) := fun t' htt w w' k l => by
+    have := Hvisit_sub_le_uniform (w := w) (w' := w') hω hc.2.1 hc.2.2 hN hW ht htt
+      (hZ k) (hZ l)
+    rw [hLHdef, hWdef, hΛ]
+    exact this
+  have h := DNop_weight_le hc.1 hM0 hM hN hLH0 hH i
+  have hX := norm_one_particleField_le (hc.2.1 ▸ hω) hN Z hZ
+  refine h.trans ?_
+  have k : 4 * Mχ * N * LH ≤ 4 * Mχ * N * ((3 * A₁ + 2) * (N : ℝ) ^ 3) :=
+    mul_le_mul_of_nonneg_left hLHb (by positivity)
+  calc 4 * Mχ * N * LH * ‖((1 : ℝ), particleField (maxCutoffKernel c.ω (shortCutoff N)) Z)‖
+      ≤ 4 * Mχ * N * ((3 * A₁ + 2) * (N : ℝ) ^ 3) * (N : ℝ) ^ 2 :=
+        mul_le_mul k hX (norm_nonneg _) (by positivity)
+    _ = 4 * Mχ * (3 * A₁ + 2) * (N : ℝ) ^ 6 := by ring
 
 /-- Elementary bound for one term of `Q`: for `0 ≤ p ≤ 1`,
 `|p D₁ + (1 - p) D₂ + G (P₁ - P₂)| ≤ |D₁| + |D₂| + |G| (|P₁| + |P₂|)`. -/

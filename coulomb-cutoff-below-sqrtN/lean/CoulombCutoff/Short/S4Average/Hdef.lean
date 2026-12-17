@@ -232,7 +232,8 @@ theorem integral_ballKer {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
   have h3 : ∫ y in Ioi (0 : ℝ), y ^ (3 - 1) * ballKer r y ≤ 2 * (1 + - Real.log r) := by
     linarith
   norm_num at h3 ⊢
-  nlinarith [mul_nonneg hV (sub_nonneg.2 h3)]
+  have hV' : 0 ≤ (ENNReal.ofReal (Real.pi * 4 / 3)).toReal := ENNReal.toReal_nonneg
+  nlinarith [mul_nonneg hV (sub_nonneg.2 h3), mul_nonneg hV' (sub_nonneg.2 h3)]
 /-- `ballKer r s ≤ r⁻³`. -/
 theorem ballKer_le {r : ℝ} (hr : 0 < r) (s : ℝ) : ballKer r s ≤ 1 / r ^ 3 := by
   unfold ballKer

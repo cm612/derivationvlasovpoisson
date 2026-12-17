@@ -46,12 +46,16 @@ noncomputable def DNop (ω : ℝ) {N : ℕ} (P : ℝ → Config N → ℝ) (t : 
 
 /-- **The function `Q` of Proposition 3** (REVIEW_FINDINGS F31; notes/prop_fixed_statement.md):
 `Q = ∑_{i<j} [w_i w_j D^τ_{ij} + (1 - w_i w_j) D^m_{ij} + 𝔇_N(w_i w_j) (P^τ_{ij} - P^m_{ij})]`,
-the explicit derivative of `Pfixed` along the flow (`eq:translation`, `eq:weights`). -/
+the explicit derivative of `Pfixed` along the flow (`eq:translation`, `eq:weights`).
+`𝔇_N(w_i w_j)` is written by the product rule, `𝔇_N w_i · w_j + w_i · 𝔇_N w_j`, each `𝔇_N w_k`
+the Fréchet `DNop` (the paper treats the weights as smooth; here they are locally Lipschitz,
+differentiable a.e., and the product form needs no joint differentiability; DEVLOG 2026-12-17). -/
 noncomputable def AvgCtx.Qfixed (c : AvgCtx) (N : ℕ) (t : ℝ) (Z : Config N) : ℝ :=
   ∑ i, ∑ j ∈ Finset.Ioi i,
     (c.weight N t Z i * c.weight N t Z j * c.Dpair N (tauScale N) t Z i j +
       (1 - c.weight N t Z i * c.weight N t Z j) * c.Dpair N (mScale N) t Z i j +
-      DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z *
+      (DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+        c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z) *
         (c.primP N (tauScale N) t (Z i) (Z j) - c.primP N (mScale N) t (Z i) (Z j)))
 
 end CoulombCutoff

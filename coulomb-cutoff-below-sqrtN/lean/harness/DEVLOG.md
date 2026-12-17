@@ -84,3 +84,14 @@ The statements quantified over an arbitrary real `ω`; the paper fixes `ω ∈ {
 every a priori bound the proof needs (`vp_bounds`, the transport identity
 `map_characteristic_eq_of_lipschitzOn`) carries this hypothesis. Change: the hypothesis is added to
 both (no other consumers). This matches the paper's standing assumption.
+
+## 2026-12-17 — `AvgCtx.Qfixed` (A.S4.23): `𝔇_N(w_i w_j)` written by the product rule
+Reported by the fixed_bad_set prover: the clause-3 proof needs `𝔇_N(w_i w_j) = d_i w_j + w_i d_j`
+at every configuration, which for the Fréchet `DNop` of the product requires joint
+differentiability of the weights in `(t, Z)` everywhere (C¹ dependence of the characteristics on
+the base time, not in the library). Change: the third term of `Qfixed` is now
+`(DNop w_i · w_j + w_i · DNop w_j)(P^τ - P^m)`, the paper's `𝔇_N(w_i w_j)` expanded by the product
+rule (the paper treats the weights as smooth). Where a weight is not differentiable its `DNop` is
+`0`, which satisfies both properties clause 3 uses (vanishing on good labels, the derivative bound);
+clause 2 holds a.e. by Rademacher for each weight; clause 1 bounds each `DNop w_k` by the Lipschitz
+constant. `averaging_core` and Proposition 3 (`Q` is existential there) are unchanged.

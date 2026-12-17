@@ -16,13 +16,15 @@ for almost every time").
 
 Route.
 * `AvgCtx.hasDNDerivAt_Pfixed`: at every `(t, Z)` where the primitives `(z, z') ↦ P^l_t(z, z')`
-  are differentiable at the pairs `(z_i, z_j)` and the products of weights `(t, Z) ↦ w_i w_j` are
-  (jointly) differentiable, the derivative of `P` along the flow exists and equals `Q`
+  are differentiable at the pairs `(z_i, z_j)` and the weights `(t, Z) ↦ w_i` are (jointly)
+  differentiable, the derivative of `P` along the flow exists and equals `Q` (whose weight term is
+  `𝔇_N w_i · w_j + w_i · 𝔇_N w_j`, the product rule)
   (`eq:translation` through `AvgCtx.hasDNDerivAt_primP_of_differentiableAt`, the chain rule for
   `DNop` through `hasDNDerivAt_of_differentiableAt`).
 * These points have full measure: the weights are Lipschitz in `(t, Z)` on `[0,T] × ball`
-  (`AvgCtx.weightProd_lipschitzOnWith`) so Rademacher applies; the primitives are differentiable
-  a.e. at each fixed time (`AvgCtx.primP_ae_hasFDerivAt`), and the good set is measurable since
+  (`AvgCtx.weight_lipschitzOnWith`) so Rademacher applies (`AvgCtx.ae_weight_differentiableAt`);
+  the primitives are differentiable a.e. at each fixed time (`AvgCtx.primP_ae_hasFDerivAt`), and
+  the good set is measurable since
   `P^l` is jointly continuous in `(t, z, z')` (`AvgCtx.primP_eq_model`, transport to the fixed time
   `0`).  The flow preserves volume, so the skew product `(t, Z₀) ↦ (t, Φ_t Z₀)` preserves
   `dt ⊗ dZ` and Fubini gives the statement for a.e. `Z₀` and a.e. `t`
@@ -243,8 +245,8 @@ theorem AvgCtx.hasDNDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
     (hP : ∀ i j : Fin N, i < j →
       DifferentiableAt ℝ (fun q : Phase × Phase => c.primP N (tauScale N) t q.1 q.2) (Z i, Z j) ∧
       DifferentiableAt ℝ (fun q : Phase × Phase => c.primP N (mScale N) t q.1 q.2) (Z i, Z j))
-    (hW : ∀ i j : Fin N, i < j → DifferentiableAt ℝ
-      (fun q : ℝ × Config N => c.weight N q.1 q.2 i * c.weight N q.1 q.2 j) (t, Z)) :
+    (hW : ∀ i : Fin N, DifferentiableAt ℝ
+      (fun q : ℝ × Config N => c.weight N q.1 q.2 i) (t, Z)) :
     HasDNDerivAt Φ (c.Pfixed N) t Z (c.Qfixed N t Z) := by
   have hN1 : 1 ≤ N := by omega
   have hτ0 : 0 < tauScale N := tauScale_pos hN1
@@ -257,18 +259,20 @@ theorem AvgCtx.hasDNDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
           c.primP N (mScale N) (t + s) (Φ s Z i) (Φ s Z j))
         (c.weight N t Z i * c.weight N t Z j * c.Dpair N (tauScale N) t Z i j +
           (1 - c.weight N t Z i * c.weight N t Z j) * c.Dpair N (mScale N) t Z i j +
-          DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z *
+          (DNop c.ω (fun s Y => c.weight N s Y i) t Z * c.weight N t Z j +
+            c.weight N t Z i * DNop c.ω (fun s Y => c.weight N s Y j) t Z) *
             (c.primP N (tauScale N) t (Z i) (Z j) - c.primP N (mScale N) t (Z i) (Z j))) 0 := by
     intro i _ j hj
     have hij : i < j := Finset.mem_Ioi.1 hj
     have hPτ := c.hasDNDerivAt_primP_of_differentiableAt hχ hω hc hN hΦ hτ0 hτ ht (hP i j hij).1
     have hPm := c.hasDNDerivAt_primP_of_differentiableAt hχ hω hc hN hΦ hm0 hm ht (hP i j hij).2
-    have hg := hasDNDerivAt_of_differentiableAt hΦ
-      (P := fun s Y => c.weight N s Y i * c.weight N s Y j) (hW i j hij)
-    unfold HasDNDerivAt at hPτ hPm hg
+    have hgi := hasDNDerivAt_of_differentiableAt hΦ (P := fun s Y => c.weight N s Y i) (hW i)
+    have hgj := hasDNDerivAt_of_differentiableAt hΦ (P := fun s Y => c.weight N s Y j) (hW j)
+    unfold HasDNDerivAt at hPτ hPm hgi hgj
+    have hg := hgi.mul hgj
     have := (hg.mul hPτ).add ((hg.const_sub 1).mul hPm)
     convert this using 1
-    simp only [add_zero, hΦ.zero, DNop, hc.2.1]
+    simp only [add_zero, hΦ.zero, DNop, hc.2.1, Pi.mul_apply]
     ring
   unfold HasDNDerivAt
   have := HasDerivAt.fun_sum (fun i hi => HasDerivAt.fun_sum (key i hi))
@@ -278,6 +282,89 @@ theorem AvgCtx.hasDNDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
   · rfl
 
 /-! ### Lipschitz bounds in `(t, Z)` -/
+
+/-- Each weight `(t, Z) ↦ w_i` is Lipschitz on `[0, T] × closedBall 0 R` (`Hvisit_lip`,
+`profile_lipschitz`; claims A-C of `AvgCtx.weightProd_lipschitzOnWith`). -/
+theorem AvgCtx.weight_lipschitzOnWith {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
+    {ω T c' C Ψ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ)
+    {N : ℕ} (hN : 2 ≤ N) {R : ℝ} (hR : 0 ≤ R) (i : Fin N) :
+    ∃ K : NNReal, LipschitzOnWith K (fun q : ℝ × Config N => c.weight N q.1 q.2 i)
+      (Icc (0 : ℝ) T ×ˢ Metric.closedBall 0 R) := by
+  have hN1 : 1 ≤ N := by omega
+  obtain ⟨L, hL0, hL⟩ := Hvisit_lip hω hc.2.1 hc.2.2 hN1 hR
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hχ
+  have hχ' : IsCutoffProfile c.χ := hc.1 ▸ hχ
+  set S := Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) R with hS
+  have hmem : ∀ p ∈ S, p.1 ∈ Icc (0 : ℝ) T ∧ ∀ k, ‖p.2 k‖ ≤ R := by
+    intro p hp
+    refine ⟨hp.1, fun k => (norm_le_pi_norm p.2 k).trans ?_⟩
+    have := hp.2; rwa [Metric.mem_closedBall, dist_zero_right] at this
+  have hHb : ∀ t z z', 0 ≤ c.Hvisit N t z z' ∧ c.Hvisit N t z z' ≤ 2 := by
+    intro t z z'
+    have h1 := frac_mem (c.Iint_nonneg N t z z')
+    have h2 := Hvisit_second_mem N z z'
+    unfold AvgCtx.Hvisit
+    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+  -- Claim A: each `H_{ik}` is Lipschitz on `S`
+  have hA : ∀ p ∈ S, ∀ q ∈ S, ∀ k k' : Fin N,
+      |c.Hvisit N p.1 (p.2 k) (p.2 k') - c.Hvisit N q.1 (q.2 k) (q.2 k')| ≤
+        (3 * L + 2) * dist p q := by
+    intro p hp q hq k k'
+    obtain ⟨hpt, hpR⟩ := hmem p hp
+    obtain ⟨hqt, hqR⟩ := hmem q hq
+    have ht : |p.1 - q.1| ≤ dist p q := by
+      rw [← Real.dist_eq, Prod.dist_eq]; exact le_max_left _ _
+    have hz : ∀ m, dist (p.2 m) (q.2 m) ≤ dist p q := fun m =>
+      (dist_le_pi_dist p.2 q.2 m).trans (by rw [Prod.dist_eq]; exact le_max_right _ _)
+    have hd0 : 0 ≤ dist p q := dist_nonneg
+    by_cases h1 : |p.1 - q.1| ≤ 1
+    · have := hL q.1 hqt (p.1 - q.1) h1 (p.2 k) (p.2 k') (q.2 k) (q.2 k') (hpR k) (hpR k')
+        (hqR k) (hqR k')
+      rw [add_sub_cancel] at this
+      refine this.trans ?_
+      have := hz k; have := hz k'
+      nlinarith
+    · push Not at h1
+      have hb1 := hHb p.1 (p.2 k) (p.2 k')
+      have hb2 := hHb q.1 (q.2 k) (q.2 k')
+      have : |c.Hvisit N p.1 (p.2 k) (p.2 k') - c.Hvisit N q.1 (q.2 k) (q.2 k')| ≤ 2 := by
+        rw [abs_le]; constructor <;> linarith
+      nlinarith
+  -- Claim B: the row sums
+  have hB : ∀ p ∈ S, ∀ q ∈ S, ∀ k : Fin N,
+      |c.rowH N p.1 p.2 k - c.rowH N q.1 q.2 k| ≤ N * ((3 * L + 2) * dist p q) := by
+    intro p hp q hq k
+    unfold AvgCtx.rowH
+    rw [← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    refine (Finset.sum_le_sum fun m _ => hA p hp q hq k m).trans ?_
+    rw [Finset.sum_const, nsmul_eq_mul]
+    have hcard : ((Finset.univ.erase k).card : ℝ) ≤ N := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
+      exact_mod_cast Nat.sub_le N 1
+    exact mul_le_mul_of_nonneg_right hcard (by have := dist_nonneg (x := p) (y := q); positivity)
+  -- Claim C: the weights
+  have hD0 : 0 < D0Scale N := Real.rpow_pos_of_pos (by exact_mod_cast hN1) _
+  set Kw : ℝ := M * ((D0Scale N)⁻¹ * (N * (3 * L + 2))) with hKw
+  have hKw0 : 0 ≤ Kw := by positivity
+  have hC : ∀ p ∈ S, ∀ q ∈ S, ∀ k : Fin N,
+      |c.weight N p.1 p.2 k - c.weight N q.1 q.2 k| ≤ Kw * dist p q := by
+    intro p hp q hq k
+    unfold AvgCtx.weight
+    rw [hc.1]
+    refine (hM _ _).trans ?_
+    rw [← mul_sub, abs_mul, abs_of_pos (inv_pos.2 hD0), hKw]
+    have := hB p hp q hq k
+    have : (D0Scale N)⁻¹ * |c.rowH N p.1 p.2 k - c.rowH N q.1 q.2 k| ≤
+        (D0Scale N)⁻¹ * (N * ((3 * L + 2) * dist p q)) :=
+      mul_le_mul_of_nonneg_left this (by positivity)
+    calc M * ((D0Scale N)⁻¹ * |c.rowH N p.1 p.2 k - c.rowH N q.1 q.2 k|)
+        ≤ M * ((D0Scale N)⁻¹ * (N * ((3 * L + 2) * dist p q))) :=
+          mul_le_mul_of_nonneg_left this hM0
+      _ = _ := by ring
+  refine ⟨Real.toNNReal Kw, LipschitzOnWith.of_dist_le_mul fun p hp q hq => ?_⟩
+  rw [Real.coe_toNNReal _ hKw0, Real.dist_eq]
+  exact hC p hp q hq i
 
 /-- The product of weights `(t, Z) ↦ w_i w_j` is Lipschitz on `[0, T] × closedBall 0 R`
 (`Hvisit_lip`, `profile_lipschitz`, `0 ≤ w ≤ 1`). -/
@@ -687,6 +774,36 @@ theorem AvgCtx.ae_weightProd_differentiableAt {χ : ℝ → ℝ} (hχ : IsCutoff
     exact Filter.mem_of_superset h1 (prod_mono Ioo_subset_Icc_self Metric.ball_subset_closedBall)
   exact (hq n i j (mem_of_mem_nhds hnhds)).differentiableAt hnhds
 
+/-- Rademacher: for a.e. `(t, Z)` with `0 < t < T` all weights are differentiable. -/
+theorem AvgCtx.ae_weight_differentiableAt {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
+    {ω T c' C Ψ : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {c : AvgCtx} (hc : c.Fits χ ω T c' C Ψ)
+    {N : ℕ} (hN : 2 ≤ N) :
+    ∀ᵐ q ∂(volume : Measure (ℝ × Config N)), q.1 ∈ Ioo 0 T → ∀ i : Fin N,
+      DifferentiableAt ℝ (fun q : ℝ × Config N => c.weight N q.1 q.2 i) q := by
+  have := timeConfig_isAddHaar N
+  have hR : ∀ (n : ℕ) (i : Fin N), ∀ᵐ q ∂(volume : Measure (ℝ × Config N)),
+      q ∈ Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) n →
+      DifferentiableWithinAt ℝ (fun q : ℝ × Config N => c.weight N q.1 q.2 i)
+        (Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) n) q := by
+    intro n i
+    obtain ⟨K, hK⟩ := c.weight_lipschitzOnWith hχ hω hc hN (Nat.cast_nonneg n) i
+    exact hK.ae_differentiableWithinAt_of_mem
+  have hall : ∀ᵐ q ∂(volume : Measure (ℝ × Config N)), ∀ n : ℕ, ∀ i : Fin N,
+      q ∈ Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) n →
+      DifferentiableWithinAt ℝ (fun q : ℝ × Config N => c.weight N q.1 q.2 i)
+        (Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) n) q := by
+    rw [ae_all_iff]; intro n
+    rw [ae_all_iff]; intro i
+    exact hR n i
+  filter_upwards [hall] with q hq hqt i
+  obtain ⟨n, hn⟩ := exists_nat_gt ‖q.2‖
+  have hnhds : Icc (0 : ℝ) T ×ˢ Metric.closedBall (0 : Config N) n ∈ 𝓝 q := by
+    have h1 : Ioo (0 : ℝ) T ×ˢ Metric.ball (0 : Config N) n ∈ 𝓝 q :=
+      prod_mem_nhds (Ioo_mem_nhds hqt.1 hqt.2)
+        (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hn))
+    exact Filter.mem_of_superset h1 (prod_mono Ioo_subset_Icc_self Metric.ball_subset_closedBall)
+  exact (hq n i (mem_of_mem_nhds hnhds)).differentiableAt hnhds
+
 /-- **Derivative along almost every trajectory**: for a.e. `Z₀`, for a.e. `t ∈ (0, T)`,
 `d/dt P(t, Φ_t Z₀) = Q(t, Φ_t Z₀)`. -/
 theorem AvgCtx.ae_traj_hasDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ)
@@ -728,12 +845,12 @@ theorem AvgCtx.ae_traj_hasDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfi
     rw [hPc]
     exact (c.primP_eq_model hχ hω hc hN1 hl0.le hl1 ht q.1 q.2).symm
   -- the good set
-  obtain ⟨g, hg⟩ : ∃ g : Fin N → Fin N → ℝ × Config N → ℝ,
-      g = fun i j q => c.weight N q.1 q.2 i * c.weight N q.1 q.2 j := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g : Fin N → ℝ × Config N → ℝ,
+      g = fun i q => c.weight N q.1 q.2 i := ⟨_, rfl⟩
   obtain ⟨G, hG⟩ : ∃ G : Set (ℝ × Config N), G = {p | p.1 ∈ Ioo 0 T →
       ((∀ i j : Fin N, i < j → DifferentiableAt ℝ (Pc (tauScale N) p.1) (p.2 i, p.2 j) ∧
         DifferentiableAt ℝ (Pc (mScale N) p.1) (p.2 i, p.2 j)) ∧
-      ∀ i j : Fin N, DifferentiableAt ℝ (g i j) p)} := ⟨_, rfl⟩
+      ∀ i : Fin N, DifferentiableAt ℝ (g i) p)} := ⟨_, rfl⟩
   have hDm : ∀ l, ∀ i j : Fin N,
       MeasurableSet {p : ℝ × Config N | DifferentiableAt ℝ (Pc l p.1) (p.2 i, p.2 j)} := by
     intro l i j
@@ -757,8 +874,7 @@ theorem AvgCtx.ae_traj_hasDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfi
     rw [Set.ofPred_and]
     refine MeasurableSet.inter (hPm _ _) ?_
     simp only [Set.ofPred_forall]
-    exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
-      measurableSet_of_differentiableAt ℝ (g i j)
+    exact MeasurableSet.iInter fun i => measurableSet_of_differentiableAt ℝ (g i)
   -- the primitives part, slice by slice
   have hP1 : ∀ᵐ p ∂((volume.restrict (Ioo (0 : ℝ) T)).prod (volume : Measure (Config N))),
       p.1 ∈ Ioo 0 T → ∀ i j : Fin N, i < j →
@@ -799,14 +915,14 @@ theorem AvgCtx.ae_traj_hasDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfi
     exact hZ
   -- the weights part, Rademacher
   have hP2 : ∀ᵐ p ∂((volume.restrict (Ioo (0 : ℝ) T)).prod (volume : Measure (Config N))),
-      p.1 ∈ Ioo 0 T → ∀ i j : Fin N, DifferentiableAt ℝ (g i j) p := by
+      p.1 ∈ Ioo 0 T → ∀ i : Fin N, DifferentiableAt ℝ (g i) p := by
     have hac : (volume.restrict (Ioo (0 : ℝ) T)).prod (volume : Measure (Config N)) ≪
         (volume : Measure (ℝ × Config N)) := by
       rw [Measure.volume_eq_prod]
       exact Measure.AbsolutelyContinuous.prod Measure.restrict_le_self.absolutelyContinuous
         Measure.AbsolutelyContinuous.rfl
     rw [hg]
-    exact hac.ae_le (c.ae_weightProd_differentiableAt hχ hω hc hN)
+    exact hac.ae_le (c.ae_weight_differentiableAt hχ hω hc hN)
   have hGae : ∀ᵐ p ∂((volume.restrict (Ioo (0 : ℝ) T)).prod (volume : Measure (Config N))),
       p ∈ G := by
     filter_upwards [hP1, hP2] with p h1 h2
@@ -824,7 +940,7 @@ theorem AvgCtx.ae_traj_hasDerivAt_Pfixed {χ : ℝ → ℝ} (hχ : IsCutoffProfi
     (fun i j hij => by
       have := hPt i j hij
       rwa [hPeq _ hτ0 (by linarith) t htI, hPeq _ hm0 (by linarith) t htI] at this)
-    (fun i j _ => by have := hWt i j; rwa [hg] at this)
+    (fun i => by have := hWt i; rwa [hg] at this)
   unfold HasDNDerivAt at hDN
   have h2 := HasDerivAt.comp_sub_const t t (by rw [sub_self]; exact hDN)
   have e : (fun x => c.Pfixed N (t + (x - t)) (Φ (x - t) (Φ t Z₀))) =

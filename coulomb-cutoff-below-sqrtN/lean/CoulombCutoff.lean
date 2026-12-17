@@ -156,6 +156,7 @@ public import CoulombCutoff.Short.S4Average.AssemblyPolyAux
 public import CoulombCutoff.Short.S4Average.AssemblyPoly
 public import CoulombCutoff.Short.S4Average.AssemblyFlowAux
 public import CoulombCutoff.Short.S4Average.AssemblyFlow
+public import CoulombCutoff.Short.S4Average.AssemblyBadAux
 public import CoulombCutoff.Short.S4Average.AssemblyBad
 public import CoulombCutoff.Short.S4Average.Assembly
 
