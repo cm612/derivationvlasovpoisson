@@ -18,6 +18,7 @@ public import CoulombCutoff.Infra.VP.GlobalExistence
 public import CoulombCutoff.Infra.VP.Glue
 public import CoulombCutoff.Infra.VP.LocalFlow
 public import CoulombCutoff.Infra.Flow.JointC1
+public import CoulombCutoff.Infra.Flow.JointC2
 public import CoulombCutoff.Infra.VP.LocalClass
 public import CoulombCutoff.Infra.VP.LocalIteration
 public import CoulombCutoff.Infra.VP.Continuation

@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.VlasovPoisson
 public import CoulombCutoff.Infra.Flow.JointC1
+public import CoulombCutoff.Infra.Flow.JointC2
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import CoulombCutoff.Long.S2Law.VPBoundsLong
@@ -51,20 +52,25 @@ theorem characteristic_contDiff_one_joint {ω : ℝ} (hω : ω = 1 ∨ ω = -1) 
 /-- **Joint differentiability of `∇φ_{0,t}(z)`** (B.2.8, G51; risk H). For a datum of `eq:data`, a
 classical solution with `f 0 = f_in` and its characteristics, `(t, z) ↦ ∇φ_{0,t}(z)` is
 differentiable at every point of `(-1, T+1) × ℝ⁶`.
-Informal proof: by rev3 L530-540 (`vp_bounds_long`, B.2.9, and the joint continuity in `t` of
-`∇²E_t` that its proof gives: `∇ρ_t` is Hölder uniformly in `t` and continuous in `t`),
-`∇²ₓE` is bounded and jointly continuous on `[-1, T+1] × ℝ³`, so `flow_contDiff_two` (with the
-clamped field) gives the second variation `L(s, t, z) = ∇²φ_{s,t}(z)`, jointly continuous.
-Write `∇φ_{0,t}(z) = (∇φ_{t,0}(y))⁻¹`, `y = φ_{0,t}(z)`; `J(t, y) = ∇φ_{t,0}(y)` has the
-continuous partials `∂_t J = ∇F(t, φ_{t,0} y) J` and `∂_y J = L`, hence is `C¹`; inversion and
-composition with the `C¹` map of `characteristic_contDiff_one_joint` conclude. -/
+Informal proof: write `∇φ_{0,t}(z) = (J(t, y))⁻¹`, `y = φ_{0,t}(z)`, `J(t, y) = ∇φ_{t,0}(y)`.
+`J` has the partial `∂_t J = ∇F(t, φ_{t,0} y) J`, jointly continuous, everywhere, and for
+`t ∈ (-1, T+1)` the partial `∂_y J` at `(t, y)` exists since `φ_{t,0} ∈ C²` (`flow_bounds` of
+`vp_bounds_long`, B.2.9); one continuous partial and the other at the point give
+differentiability; inversion and composition with the `C¹` map `(t, z) ↦ (t, φ_{0,t} z)`
+conclude (`IsVlasovCharacteristic.differentiableAt_fderiv_initial`, `Infra/Flow/JointC2.lean`,
+localised to a cut-off field). No joint continuity of `∇²ₓE` is needed. -/
 theorem characteristic_fderiv_differentiableAt_long {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : ℝ}
     (hT : 0 < T) {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} (hfin : IsLongDatum W n fin)
     {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f) (hf0 : f 0 = fin)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : IsVlasovCharacteristic ω f φ) :
     ∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
       DifferentiableAt ℝ (fun q : ℝ × Phase => fderiv ℝ (φ 0 q.1) q.2) (t, z) := by
-  sorry
+  intro t ht z
+  obtain ⟨C, α, h⟩ := vp_bounds_long ω (by rcases hω with rfl | rfl <;> simp) T hT W n fin hfin
+  have hC2 : ContDiff ℝ 2 (φ t 0) := ((h f hf hf0 φ hφ).flow_bounds t (Set.Ioo_subset_Icc_self ht)
+    0 ⟨by norm_num, by linarith⟩).1
+  have hD : ContDiff ℝ 1 (fderiv ℝ (φ t 0)) := hC2.fderiv_right (by norm_num)
+  exact hφ.differentiableAt_fderiv_initial hω hf 0 t z (hD.differentiable one_ne_zero _)
 
 /-- **`C²` bounds on the backward flow** (rev3 L526-540; B.2.8, B.2.9; risk H): there is `C` such
 that for every classical solution with `f 0 = f_in`, its characteristics and `t ∈ [-1, T+1]`,
