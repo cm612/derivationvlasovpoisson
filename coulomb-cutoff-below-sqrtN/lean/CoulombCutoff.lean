@@ -133,7 +133,6 @@ public import CoulombCutoff.Short.S4Average.Restrict
 public import CoulombCutoff.Short.S4Average.TwoTime
 public import CoulombCutoff.Short.S4Average.CommonLabelAux
 public import CoulombCutoff.Short.S4Average.CommonLabel
-public import CoulombCutoff.Short.S4Average.Centring
 public import CoulombCutoff.Short.S4Average.TwoPartnersAux
 public import CoulombCutoff.Short.S4Average.TwoPartners
 public import CoulombCutoff.Short.S4Average.TwoPartnersAuxTail
