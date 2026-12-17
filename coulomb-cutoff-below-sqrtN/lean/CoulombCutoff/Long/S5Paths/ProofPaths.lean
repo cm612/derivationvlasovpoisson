@@ -3,6 +3,8 @@ module
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
+public import CoulombCutoff.Long.S5Paths.SublevelAux
+public import CoulombCutoff.Long.S5Paths.VisitAux
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -37,7 +39,9 @@ constant of the joint probability (absorbed by `L^{0.005}`, as in `D_*`).
 
 Decomposition (sub-lemmas, each with its informal proof and risk in its docstring):
 * `visit_twice` from `visit_two_time` (two fixed times, `eq:disp`), `visit_close_time` (duration
-  of a close approach, inverse stability) and the mesh `visit_twice_of_two_time`;
+  of a close approach, inverse stability) and the mesh `visit_twice_of_two_time` (proved from the dyadic sum and the sorried geometric
+  cover `visit_mesh_cover`, `VisitMeshCoverStatement`); `visit_two_time_one/two` are proved
+  (`VisitAux.lean`), `sublevel_measure_le` is proved (`SublevelAux.lean`);
 * `near_labels` is proved (`near_labels_aux`, `ProofPathsAux.lean`);
 * `multiplicity_ext_bound` from `visit_twice` by `multiplicity_ext_of_visit`;
 * `partner_of_estimates` from `partner_impulse_of_estimates` (impulse `o(ξ)` on all but
@@ -130,14 +134,6 @@ def VisitTwoTimeTwoStatement : Prop :=
           ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
         ENNReal.ofReal (C * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3)
 
-/-- rev3 L1994-1996 (B.5.11); see `VisitTwoTimeOneStatement`. -/
-theorem visit_two_time_one : VisitTwoTimeOneStatement := by
-  sorry
-
-/-- rev3 L1996-2001 (B.5.11); see `VisitTwoTimeTwoStatement`. -/
-theorem visit_two_time_two : VisitTwoTimeTwoStatement := by
-  sorry
-
 /-- A path scale has `0 ≤ U`, `0 ≤ a`, `a + L_J ≤ T`, `0 ≤ L_J` (for `T, Δ ≥ 0`). -/
 theorem IsPathScale.window {r : PathRange} {N : ℕ} {T Δ U H a LJ : ℝ} (hT : 0 ≤ T) (hΔ : 0 ≤ Δ)
     (h : IsPathScale r N T Δ U H a LJ) : 0 ≤ U ∧ 0 ≤ a ∧ 0 ≤ LJ ∧ a + LJ ≤ T := by
@@ -148,6 +144,117 @@ theorem IsPathScale.window {r : PathRange} {N : ℕ} {T Δ U H a LJ : ℝ} (hT :
     have hU : 0 ≤ r.Rsc N * 2 ^ k := by positivity
     have hH0 : 0 ≤ H := by rw [hH]; exact div_nonneg hR (le_min hU zero_le_one)
     exact ⟨hU, by rw [ha]; positivity, hLJ, haT⟩
+
+/-- rev3 L1994-1996 (B.5.11); see `VisitTwoTimeOneStatement`. -/
+theorem visit_two_time_one : VisitTwoTimeOneStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  obtain ⟨Gm, hGm0, hGm⟩ := visitAux_ref_le hP
+  obtain ⟨K, hK0, hK⟩ := visitAux_lip hP.ω_mem hP.T_pos hP.datum
+  set V : ℝ := (visitUnitVol * visitUnitVol).toReal with hV
+  have hVfin : visitUnitVol * visitUnitVol ≠ ⊤ :=
+    ENNReal.mul_ne_top visitUnitVol_lt_top.ne visitUnitVol_lt_top.ne
+  have hV0 : 0 ≤ V := ENNReal.toReal_nonneg
+  refine ⟨Gm * V * (K * Cc) ^ 3, fun f φ N Kε hS U H a LJ hsc => ?_⟩
+  obtain ⟨hU, ha, hLJ, haT⟩ := IsPathScale.window hP.T_pos.le hΔ.le hsc
+  intro hβ zi s₁ hs₁ s₂ hs₂ p q ρ₁ ρ₂ hρ₁ hρ₂
+  have hg : ∀ z, referenceDensity ϕ Cg W fin φ N a z ≤ Gm := fun z =>
+    hGm f φ N Kε hS a ⟨ha, by linarith⟩ z
+  have hone : ∀ s ∈ Set.Icc (0 : ℝ) LJ, ∀ (p : Pos) (ρ : ℝ), 0 ≤ ρ →
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a {z | phaseDist z zi ≤ Cc * U ∧
+        ‖refPos φ a s z - p‖ ≤ ρ} ≤ ENNReal.ofReal (Gm * V * (K * Cc) ^ 3 * (ρ * U) ^ 3) := by
+    intro s hs p ρ hρ
+    refine (visitAux_vlasov_le hg _).trans ?_
+    have hmp := IsVlasovCharacteristic.measurePreserving_of_classical hω' hS.sol hS.char (a + s) a
+    have hv := visitAux_one hmp zi (Cc * U) ρ K p (by positivity) hρ hK0
+      (fun z => hK f hS.sol hS.init φ hS.char a s ha hs.1 (by linarith [hs.2]) z zi)
+    have hsub : {z : Phase | phaseDist z zi ≤ Cc * U ∧ ‖refPos φ a s z - p‖ ≤ ρ} ⊆
+        {z : Phase | ‖z - zi‖ ≤ Cc * U ∧ ‖(φ (a + s) a z).1 - p‖ ≤ ρ} := by
+      rintro z ⟨h1, h2⟩
+      exact ⟨(vacuum_norm_sub_le_phaseDist z zi).trans h1, h2⟩
+    calc ENNReal.ofReal Gm * volume {z : Phase | phaseDist z zi ≤ Cc * U ∧ ‖refPos φ a s z - p‖ ≤ ρ}
+        ≤ ENNReal.ofReal Gm * volume {z : Phase | ‖z - zi‖ ≤ Cc * U ∧ ‖(φ (a + s) a z).1 - p‖ ≤ ρ} :=
+          mul_le_mul_right (measure_mono hsub) _
+      _ ≤ ENNReal.ofReal Gm * (ENNReal.ofReal (ρ ^ 3 * (K * (Cc * U)) ^ 3) *
+            (visitUnitVol * visitUnitVol)) := mul_le_mul_right hv _
+      _ = ENNReal.ofReal (Gm * V * (K * Cc) ^ 3 * (ρ * U) ^ 3) := by
+          rw [← mul_assoc, ← ENNReal.ofReal_mul hGm0, ← ENNReal.ofReal_toReal hVfin,
+            ← ENNReal.ofReal_mul (by positivity)]
+          congr 1
+          rw [hV]
+          ring
+  rcases le_total ρ₁ ρ₂ with h | h
+  · rw [min_eq_left h]
+    refine le_trans (measure_mono ?_) (hone s₁ hs₁ p ρ₁ hρ₁)
+    exact fun z hz => ⟨hz.1, hz.2.1⟩
+  · rw [min_eq_right h]
+    refine le_trans (measure_mono ?_) (hone s₂ hs₂ q ρ₂ hρ₂)
+    exact fun z hz => ⟨hz.1, hz.2.2⟩
+
+/-- rev3 L1996-2001 (B.5.11); see `VisitTwoTimeTwoStatement`. -/
+theorem visit_two_time_two : VisitTwoTimeTwoStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  obtain ⟨Gm, hGm0, hGm⟩ := visitAux_ref_le hP
+  set V : ℝ := (visitUnitVol * visitUnitVol).toReal with hV
+  have hVfin : visitUnitVol * visitUnitVol ≠ ⊤ :=
+    ENNReal.mul_ne_top visitUnitVol_lt_top.ne visitUnitVol_lt_top.ne
+  have hV0 : 0 ≤ V := ENNReal.toReal_nonneg
+  have hc := hP.c_pos
+  refine ⟨Gm * V * 8 / c ^ 3, fun f φ N Kε hS U H a LJ hsc => ?_⟩
+  obtain ⟨hU, ha, hLJ, haT⟩ := IsPathScale.window hP.T_pos.le hΔ.le hsc
+  intro hβ
+  have hdisp : DispersionHyp ω f T c := by
+    rcases hS.disp with h | h
+    · exact absurd h (not_le.2 hβ.1)
+    · exact h
+  have hg : ∀ z, referenceDensity ϕ Cg W fin φ N a z ≤ Gm := fun z =>
+    hGm f φ N Kε hS a ⟨ha, by linarith⟩ z
+  have key : ∀ s₁ ∈ Set.Icc (0 : ℝ) LJ, ∀ s₂ ∈ Set.Icc (0 : ℝ) LJ, s₁ < s₂ → ∀ p q : Pos,
+      ∀ ρ₁ ρ₂ : ℝ, 0 ≤ ρ₁ → 0 ≤ ρ₂ →
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a {z | ‖refPos φ a s₁ z - p‖ ≤ ρ₁ ∧
+          ‖refPos φ a s₂ z - q‖ ≤ ρ₂} ≤
+        ENNReal.ofReal (Gm * V * 8 / c ^ 3 * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3) := by
+    intro s₁ hs₁ s₂ hs₂ hlt p q ρ₁ ρ₂ hρ₁ hρ₂
+    have hκ : 0 < c * (s₂ - s₁) := mul_pos hc (by linarith)
+    have hmp := IsVlasovCharacteristic.measurePreserving_of_classical hω' hS.sol hS.char
+      (a + s₁) a
+    have hΘ : Continuous (φ (a + s₂) (a + s₁)) :=
+      (IsVlasovCharacteristic.continuous hω' hS.sol hS.char).comp
+        (by fun_prop : Continuous fun y : Phase => (a + s₂, a + s₁, y))
+    have hd := visitAux_two hmp hΘ hκ
+      (fun x v v' => by
+        have h := hdisp φ hS.char (a + s₁) (a + s₂) (by linarith [hs₁.1]) (by linarith)
+          (by linarith [hs₂.2]) x v v'
+        rwa [add_sub_add_left_eq_sub] at h) p q hρ₁ hρ₂
+    have hset : {z : Phase | ‖refPos φ a s₁ z - p‖ ≤ ρ₁ ∧ ‖refPos φ a s₂ z - q‖ ≤ ρ₂} =
+        {z : Phase | ‖(φ (a + s₁) a z).1 - p‖ ≤ ρ₁ ∧
+          ‖(φ (a + s₂) (a + s₁) (φ (a + s₁) a z)).1 - q‖ ≤ ρ₂} := by
+      ext z
+      simp only [Set.mem_ofPred_eq, refPos, IsVlasovCharacteristic.comp hω' hS.sol hS.char]
+    rw [hset]
+    refine (visitAux_vlasov_le hg _).trans ?_
+    calc ENNReal.ofReal Gm * volume {z : Phase | ‖(φ (a + s₁) a z).1 - p‖ ≤ ρ₁ ∧
+          ‖(φ (a + s₂) (a + s₁) (φ (a + s₁) a z)).1 - q‖ ≤ ρ₂}
+        ≤ ENNReal.ofReal Gm * (ENNReal.ofReal (ρ₁ ^ 3 * (2 * ρ₂ / (c * (s₂ - s₁))) ^ 3) *
+            (visitUnitVol * visitUnitVol)) := mul_le_mul_right hd _
+      _ = ENNReal.ofReal (Gm * V * 8 / c ^ 3 * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3) := by
+          rw [← mul_assoc, ← ENNReal.ofReal_mul hGm0, ← ENNReal.ofReal_toReal hVfin,
+            ← ENNReal.ofReal_mul (by positivity)]
+          congr 1
+          rw [abs_sub_comm, abs_of_pos (by linarith : 0 < s₂ - s₁), hV]
+          field_simp
+          ring
+  intro s₁ hs₁ s₂ hs₂ p q ρ₁ ρ₂ hρ₁ hρ₂ hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact key s₁ hs₁ s₂ hs₂ h p q ρ₁ ρ₂ hρ₁ hρ₂
+  · have := key s₂ hs₂ s₁ hs₁ h q p ρ₂ ρ₁ hρ₂ hρ₁
+    have e : {z : Phase | ‖refPos φ a s₂ z - q‖ ≤ ρ₂ ∧ ‖refPos φ a s₁ z - p‖ ≤ ρ₁} =
+        {z : Phase | ‖refPos φ a s₁ z - p‖ ≤ ρ₁ ∧ ‖refPos φ a s₂ z - q‖ ≤ ρ₂} := by
+      ext z; exact and_comm
+    rw [e] at this
+    rw [abs_sub_comm s₁ s₂, mul_comm ρ₁ ρ₂]
+    exact this
 
 /-- rev3 L1994-2001 (B.5.11): `visit_two_time` from the two clauses. -/
 theorem visit_two_time_of (h1 : VisitTwoTimeOneStatement) (h2 : VisitTwoTimeTwoStatement) :
@@ -235,7 +342,7 @@ theorem sublevel_measure_le (Λ T c : ℝ) (hΛ : 0 ≤ Λ) (hT : 0 ≤ T) (hc :
       (∀ s ∈ Set.Icc (0 : ℝ) L, ‖A s‖ ≤ Λ * ‖y s‖) →
       (∀ s ∈ Set.Icc (0 : ℝ) L, ‖y s‖ ≤ c * w → w ≤ ‖v s‖) →
       MeasureTheory.volume {s ∈ Set.Icc (0 : ℝ) L | ‖y s‖ ≤ r} ≤ ENNReal.ofReal (C * r / w) := by
-  sorry
+  exact sublevelAux_main Λ T c hΛ hT hc
 
 /-- rev3 L1990-1993 (B.5.11). Route: see `VisitCloseTimeStatement`: `visit_inverse_stability`
 gives the relative speed `≥ D_1/(2C)` while the positions are within `D_1/(2C)`, the relative
@@ -299,6 +406,57 @@ theorem visit_close_time : VisitCloseTimeStatement := by
   congr 1
   field_simp
 
+/-- **The mesh cover of the two visit times** (rev3 L1985-2004; B.5.11, sub-lemma of
+`visit_twice_of_two_time`, deterministic).  Let `ρ = Hη`, `ρ' = Hξ`, `D_1 = d(z_i, z_k)`,
+`M = max(1, U/D_1)`, `K = max C 1`.  The statement: there are a level bound `L_max` and finite sets
+`P ℓ` of "mesh pairs" `(s₁, s₂, p, q)` (visit times in `[0, L_J]` and centres), `ℓ` the dyadic level
+`σ_ℓ = 2^ℓ ρ/U`, with `#P ℓ ≤ K 4^ℓ (ρ/ρ') M`, `|s₁ - s₂| ≥ 2^{ℓ-1} ρ/U` for `ℓ ≥ 1`, such that
+every `z_j` of the event of `visit_twice` lies in some
+`{d(z, z_i) ≤ C_c U, |x_{s₁}(z) - p| ≤ Kρ, |x_{s₂}(z) - q| ≤ Kρ'}`, `(s₁, s₂, p, q) ∈ P ℓ`.
+Informal proof (precise covering): `h_1 = ρ/U`, `h_2 = ρ'/max(U, D_1)` (`h_2 ≤ h_1` as `ρ' ≤ ρ`,
+i.e. `θ ≥ 0`, `scale_exponents`: `θ ≥ 1.13 - 1.5 z_* ≥ 0.005`), cells `I_m = [m h_1, (m+1) h_1]`,
+`I'_n = [n h_2, (n+1) h_2]` of `[0, L_J]`, centres `p = x_{m h_1}(z_i)`, `q = x_{n h_2}(z_k) + e(n h_2)`.
+A visit `z_j` has times `t ∈ I_m`, `t' ∈ I'_n` of the two events.  The relative velocity of the
+reference paths of marks at phase distance `ε` is `≤ K_Φ ε` (`vp_bounds_long`, Lipschitz flow), so
+`|x_t(z_j) - x_t(z_i)| ≤ C_c ρ` gives `|x_{m h_1}(z_j) - p| ≤ (C_c + K_Φ C_c) ρ`, and
+`|x_{t'}(z_j) - x_{t'}(z_k) - e(t')| ≤ C_c ρ'` gives the same at `n h_2` with radius `C ρ'` (relative
+speed of `j, k` is `≤ K_Φ (C_c U + D_1) ≤ C max(U, D_1)`, `|e'| ≤ C_c η ≤ C_c D_1` since
+`η ≤ L^{-9.24} ≤ L^{-6.35} ≤ D_1`).  Level: `ℓ = 0` if `|t - t'| ≤ 4ρ/U`, otherwise `ℓ ≥ 1` with
+`2^{ℓ+1} ρ/U < |t - t'| ≤ 2^{ℓ+2} ρ/U`, so `|m h_1 - n h_2| ≥ 2^ℓ ρ/U` (margin `2 h_1`).
+The set `P ℓ` is the set of `(m, n)` with `|m h_1 - n h_2| ≤ 2^{ℓ+2} ρ/U + 2 h_1` such that cell
+`I'_n` meets `{s ∈ [0, L_J] : |x_s(z_i) - x_s(z_k)| ≤ r_ℓ}`, `r_ℓ = C σ_ℓ U`: indeed
+`|x_{t'}(z_i) - x_{t'}(z_k)| ≤ |x_{t'}(z_i) - x_{t'}(z_j)| + |x_{t'}(z_j) - x_{t'}(z_k) - e(t')| +
+|e(t')| ≤ C ρ + C σ_ℓ U + C ρ' + C ρ ≤ r_ℓ` (use `σ_ℓ U ≥ ρ`).  Counting `n`: such a cell is
+contained in `{|x_s(z_i) - x_s(z_k)| ≤ r_ℓ + K_Φ D_1 h_2 ≤ r_ℓ + C ρ'}`, the cells are disjoint, so
+`#n ≤ visit_close_time(r_ℓ + C ρ')/(D_1 h_2) ≤ C (σ_ℓ U/ρ') M`; for fixed `n` the number of `m` is
+`≤ C (σ_ℓ U/ρ + 1) ≤ C 2^ℓ`.  Hence `#P ℓ ≤ C 2^ℓ 2^ℓ (ρ/ρ') M`.  Risk: M (bookkeeping; uses
+`visit_close_time`, `vp_bounds_long`, `scale_exponents`). -/
+def VisitMeshCoverStatement : Prop :=
+  PathDet fun N _ _ Cc C e U H a LJ =>
+    e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+    let r := rangeOf e.β
+    ∀ zi zk : Phase, lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist zi zk →
+    ∀ ep : ℝ → Pos, (∀ s ∈ Set.Icc (0 : ℝ) LJ, ‖ep s‖ ≤ Cc * (H * etaScale e.β N)) →
+      (∀ s s', ‖ep s - ep s'‖ ≤ Cc * etaScale e.β N * |s - s'|) →
+      ∃ Lmax : ℕ, ∃ P : ℕ → Finset (ℝ × ℝ × Pos × Pos),
+        (∀ ℓ : ℕ, ((P ℓ).card : ℝ) ≤ max C 1 * 4 ^ ℓ *
+          ((H * etaScale e.β N) / (H * r.xi e.β N H U)) * max 1 (U / phaseDist zi zk)) ∧
+        (∀ ℓ : ℕ, ∀ x ∈ P ℓ, x.1 ∈ Set.Icc (0 : ℝ) LJ ∧ x.2.1 ∈ Set.Icc (0 : ℝ) LJ ∧
+          (1 ≤ ℓ → 2 ^ (ℓ - 1) * ((H * etaScale e.β N) / U) ≤ |x.1 - x.2.1|)) ∧
+        {zj | phaseDist zj zi ≤ Cc * U ∧
+          (∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zi‖ ≤ Cc * (H * etaScale e.β N)) ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zk - ep s‖ ≤ Cc * (H * r.xi e.β N H U)} ⊆
+          ⋃ ℓ ∈ Finset.range Lmax, ⋃ x ∈ P ℓ,
+            {z | phaseDist z zi ≤ Cc * U ∧
+              ‖refPos e.φ a x.1 z - x.2.2.1‖ ≤ max C 1 * (H * etaScale e.β N) ∧
+              ‖refPos e.φ a x.2.1 z - x.2.2.2‖ ≤ max C 1 * (H * r.xi e.β N H U)}
+
+/-- rev3 L1985-2004 (B.5.11); see `VisitMeshCoverStatement`. -/
+theorem visit_mesh_cover (hc : VisitCloseTimeStatement) : VisitMeshCoverStatement := by
+  sorry
+
 /-- **The mesh of the two visit times** (rev3 L1985-2004; B.5.11): `visit_twice` from the fixed-time
 estimates.  Informal proof: mesh the visit time `t` of the tube of `i` with step `ρ/U` (relative
 speed of `j` and `i` is `≤ L_T C_c U`) and the visit time `t'` of the translated tube of `k` with
@@ -311,7 +469,127 @@ Risk: M (mesh bookkeeping; uses only the flow bounds of `vp_bounds_long` besides
 sub-lemmas). -/
 theorem visit_twice_of_two_time (h2 : VisitTwoTimeStatement) (hc : VisitCloseTimeStatement) :
     VisitTwiceStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  obtain ⟨C₂, H₂⟩ := h2 ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  obtain ⟨C₁, H₁⟩ := visit_mesh_cover hc ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  set K : ℝ := max C₁ 1 with hK
+  have hK1 : 1 ≤ K := le_max_right _ _
+  set C₂' : ℝ := max C₂ 0 with hC₂'
+  have hC₂0 : 0 ≤ C₂' := le_max_right _ _
+  refine ⟨16 * K ^ 7 * C₂', fun f φ N Kε hS U H a LJ hsc => ?_⟩
+  intro hβ r zi zk hzik ep hep hLip
+  obtain ⟨Lmax, P, hcard, hP, hsub⟩ := H₁ f φ N Kε hS U H a LJ hsc hβ zi zk hzik ep hep hLip
+  have hN2 := hS.two_le
+  have hβ' : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25) := ⟨hD.β_mem.1, hD.β_mem.2⟩
+  have hr : rangeOf β = extRange := by
+    have : ¬ β ≤ 67 / 120 := not_le.2 hβ.1
+    simp [rangeOf, this]
+  obtain ⟨hH0, hU0, -⟩ := scale_exponents (r := rangeOf β) (Or.inr hr) hN2 hsc
+  have hη0 : 0 < etaScale β N := by
+    unfold etaScale cutoffScale
+    have : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+    exact Real.rpow_pos_of_pos (by positivity) _
+  have hξ0 : 0 < (rangeOf β).xi β N H U :=
+    mul_pos hη0 (Real.rpow_pos_of_pos (by have := one_lt_lScale hN2; linarith) _)
+  set η := etaScale β N with hη
+  set ξ := (rangeOf β).xi β N H U with hξ
+  set D₁ := phaseDist zi zk with hD₁
+  have hD₁0 : 0 < D₁ := by
+    refine lt_of_lt_of_le (Real.rpow_pos_of_pos (by have := one_lt_lScale hN2; linarith) _) hzik
+  set M : ℝ := max 1 (U / D₁) with hM
+  have hM1 : 1 ≤ M := le_max_left _ _
+  have hρ0 : 0 < H * η := mul_pos hH0 hη0
+  have hρ'0 : 0 < H * ξ := mul_pos hH0 hξ0
+  -- the two-time bounds for every member of the mesh
+  have hb : ∀ ℓ : ℕ, ∀ x ∈ P ℓ, vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a
+      {z | phaseDist z zi ≤ Cc * U ∧ ‖refPos φ a x.1 z - x.2.2.1‖ ≤ K * (H * η) ∧
+        ‖refPos φ a x.2.1 z - x.2.2.2‖ ≤ K * (H * ξ)} ≤
+      ENNReal.ofReal (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ) := by
+    intro ℓ x hx
+    obtain ⟨hx1, hx2, hx3⟩ := hP ℓ x hx
+    have h12 := H₂ f φ N Kε hS U H a LJ hsc hβ zi x.1 hx1 x.2.1 hx2 x.2.2.1 x.2.2.2
+      (K * (H * η)) (K * (H * ξ)) (by positivity) (by positivity)
+    rcases Nat.eq_zero_or_pos ℓ with rfl | hℓ
+    · refine h12.1.trans (ENNReal.ofReal_le_ofReal ?_)
+      have h1 : min (K * (H * η)) (K * (H * ξ)) * U ≤ K * (H * ξ) * U :=
+        mul_le_mul_of_nonneg_right (min_le_right _ _) hU0.le
+      have h2 : 0 ≤ min (K * (H * η)) (K * (H * ξ)) * U :=
+        mul_nonneg (le_min (by positivity) (by positivity)) hU0.le
+      have h3 : (min (K * (H * η)) (K * (H * ξ)) * U) ^ 3 ≤ (K * (H * ξ) * U) ^ 3 :=
+        pow_le_pow_left₀ h2 h1 3
+      have h4 : (K * (H * ξ) * U) ^ 3 ≤ (K ^ 2 * (H * ξ) * U) ^ 3 := by
+        apply pow_le_pow_left₀ (by positivity)
+        have : K ≤ K ^ 2 := by nlinarith
+        have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right this (by positivity : 0 ≤ H * ξ)) hU0.le
+        linarith
+      have h5 : 0 ≤ (K ^ 2 * (H * ξ) * U) ^ 3 := by positivity
+      calc C₂ * (min (K * (H * η)) (K * (H * ξ)) * U) ^ 3 ≤ C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 :=
+            mul_le_mul (le_max_left _ _) (h3.trans h4) (by positivity) hC₂0
+        _ ≤ 8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ 0 := by
+            rw [pow_zero, div_one]; nlinarith [mul_nonneg hC₂0 h5]
+    · obtain ⟨j, rfl⟩ : ∃ j, ℓ = j + 1 := ⟨ℓ - 1, by omega⟩
+      have hd := hx3 (by omega)
+      simp only [Nat.add_sub_cancel] at hd
+      have hdpos : 0 < 2 ^ j * ((H * η) / U) := by positivity
+      have hne : x.1 ≠ x.2.1 := by
+        intro h
+        rw [h, sub_self, abs_zero] at hd
+        linarith
+      refine le_trans (measure_mono ?_) ((h12.2 hne).trans (ENNReal.ofReal_le_ofReal ?_))
+      · exact fun z hz => ⟨hz.2.1, hz.2.2⟩
+      · have hq : K * (H * η) * (K * (H * ξ)) / |x.1 - x.2.1| ≤ K ^ 2 * (H * ξ) * U / 2 ^ j := by
+          rw [div_le_div_iff₀ (lt_of_lt_of_le hdpos hd) (by positivity)]
+          have : K * (H * η) * (K * (H * ξ)) * 2 ^ j = K ^ 2 * (H * ξ) * U * (2 ^ j * ((H * η) / U)) := by
+            field_simp
+          rw [this]
+          exact mul_le_mul_of_nonneg_left hd (by positivity)
+        have hq0 : 0 ≤ K * (H * η) * (K * (H * ξ)) / |x.1 - x.2.1| := by positivity
+        have hc3 := pow_le_pow_left₀ hq0 hq 3
+        have : (K ^ 2 * (H * ξ) * U / 2 ^ j) ^ 3 = (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ j := by
+          rw [div_pow, ← pow_mul, mul_comm j 3, pow_mul]; norm_num
+        rw [this] at hc3
+        calc C₂ * (K * (H * η) * (K * (H * ξ)) / |x.1 - x.2.1|) ^ 3
+            ≤ C₂' * ((K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ j) :=
+              mul_le_mul (le_max_left _ _) hc3 (by positivity) hC₂0
+          _ = 8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ (j + 1) := by
+              rw [pow_succ]; field_simp; ring
+  -- the union bound
+  refine le_trans (measure_mono hsub) ?_
+  refine le_trans (measure_biUnion_finset_le _ _) ?_
+  have hlevel : ∀ ℓ ∈ Finset.range Lmax, vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a
+      (⋃ x ∈ P ℓ, {z | phaseDist z zi ≤ Cc * U ∧ ‖refPos φ a x.1 z - x.2.2.1‖ ≤ K * (H * η) ∧
+        ‖refPos φ a x.2.1 z - x.2.2.2‖ ≤ K * (H * ξ)}) ≤
+      ENNReal.ofReal (((P ℓ).card : ℝ) * (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ)) := by
+    intro ℓ _
+    refine (measure_biUnion_finset_le _ _).trans ?_
+    refine (Finset.sum_le_sum fun x hx => hb ℓ x hx).trans ?_
+    rw [Finset.sum_const, nsmul_eq_mul, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast]
+  refine (Finset.sum_le_sum hlevel).trans ?_
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun ℓ _ => by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hterm : ∀ ℓ : ℕ, ((P ℓ).card : ℝ) * (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ) ≤
+      (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) * (1 / 2) ^ ℓ := by
+    intro ℓ
+    have hc := hcard ℓ
+    have hq : 0 ≤ 8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ := by positivity
+    calc ((P ℓ).card : ℝ) * (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ)
+        ≤ (K * 4 ^ ℓ * ((H * η) / (H * ξ)) * M) * (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ) :=
+          mul_le_mul_of_nonneg_right hc hq
+      _ = (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) * (1 / 2) ^ ℓ := by
+          have e : (1 / 2 : ℝ) ^ ℓ = 4 ^ ℓ / 8 ^ ℓ := by
+            rw [← div_pow]; norm_num
+          rw [e]
+          field_simp
+  have hA : 0 ≤ (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) := by positivity
+  calc ∑ ℓ ∈ Finset.range Lmax, ((P ℓ).card : ℝ) * (8 * C₂' * (K ^ 2 * (H * ξ) * U) ^ 3 / 8 ^ ℓ)
+      ≤ ∑ ℓ ∈ Finset.range Lmax, (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) *
+          (1 / 2) ^ ℓ := Finset.sum_le_sum fun ℓ _ => hterm ℓ
+    _ = (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) *
+          ∑ ℓ ∈ Finset.range Lmax, (1 / 2 : ℝ) ^ ℓ := by rw [← Finset.mul_sum]
+    _ ≤ (8 * K ^ 7 * C₂') * ((H * η) * (H * ξ) ^ 2 * U ^ 3 * M) * 2 :=
+          mul_le_mul_of_nonneg_left (sum_geometric_two_le _) hA
+    _ = _ := by ring
+
 
 /-- rev3 L1982-2004 (B.5.11). Route: mesh of the two visit times (`visit_twice_of_two_time`),
 inverse stability (`visit_close_time`), the two-time estimate with `eq:disp`

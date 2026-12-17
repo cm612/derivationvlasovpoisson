@@ -70,7 +70,42 @@ theorem midPairs_measurable : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
     ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → ∀ Cc W₀ : ℝ, MeasurableSet (midPairs φ β Cc T W₀ N) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP f φ N Kε hsol Cc W₀
+  have hω := hP.ω_mem
+  have h := hsol.char
+  have hf := hsol.sol
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  have hc := IsVlasovCharacteristic.continuous hω' hf h
+  have hd : Continuous (fun q : Phase × Phase => phaseDist q.1 q.2) := by
+    unfold phaseDist; fun_prop
+  have hpos : ∀ g : (Phase × Phase) × Set.Icc (0:ℝ) T → Phase, Continuous g →
+      ∀ s : (Phase × Phase) × Set.Icc (0:ℝ) T → ℝ, Continuous s →
+      Continuous fun p => (φ (0 + s p) 0 (g p)).1 := by
+    intro g hg s hs
+    have : Continuous fun p => φ (0 + s p) 0 (g p) :=
+      hc.comp (by fun_prop : Continuous fun p => (0 + s p, (0:ℝ), g p))
+    exact continuous_fst.comp this
+  have hFc : Continuous fun p : (Phase × Phase) × Set.Icc (0:ℝ) T =>
+      refPos φ 0 p.2.1 p.1.1 - refPos φ 0 p.2.1 p.1.2 := by
+    unfold refPos
+    exact (hpos (fun p => p.1.1) (by fun_prop) (fun p => p.2.1) (by fun_prop)).sub
+      (hpos (fun p => p.1.2) (by fun_prop) (fun p => p.2.1) (by fun_prop))
+  have hcl : IsClosed (Prod.fst '' {p : (Phase × Phase) × Set.Icc (0:ℝ) T |
+      ‖refPos φ 0 p.2.1 p.1.1 - refPos φ 0 p.2.1 p.1.2‖ ≤ Cc * etaScale β N}) :=
+    isClosedMap_fst_of_compactSpace _ (isClosed_le (by fun_prop) continuous_const)
+  have : midPairs φ β Cc T W₀ N = {q | W₀ ≤ phaseDist q.1 q.2} ∩ {q | phaseDist q.1 q.2 ≤ 2 * W₀} ∩
+      Prod.fst '' {p : (Phase × Phase) × Set.Icc (0:ℝ) T |
+      ‖refPos φ 0 p.2.1 p.1.1 - refPos φ 0 p.2.1 p.1.2‖ ≤ Cc * etaScale β N} := by
+    ext q
+    simp only [midPairs, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_image, Prod.exists,
+      exists_and_right, exists_eq_right, Subtype.exists, and_assoc]
+    constructor
+    · rintro ⟨a, b, s, hs, h⟩; exact ⟨a, b, s, hs, h⟩
+    · rintro ⟨a, b, s, hs, h⟩; exact ⟨a, b, s, hs, h⟩
+  rw [this]
+  exact ((isClosed_le continuous_const hd).measurableSet.inter
+    (isClosed_le hd continuous_const).measurableSet).inter hcl.measurableSet
+
 
 /-- **One pair of the mid-speed count** (rev3 L1662-1666; B.5.6, from `eq:pathtube`): for a fixed
 `z` and `W₀ ≥ η`, the `f_in dz`-mass of the marks `z'` at phase distance in `[W₀, 2W₀]` whose
@@ -88,9 +123,105 @@ def MidKernelStatement : Prop :=
       initialMeasure fin (Prod.mk z ⁻¹' midPairs φ β Cc T W₀ N) ≤
         ENNReal.ofReal (Cm * etaScale β N ^ 2 * W₀ ^ 4)
 
+/-- `f_in ≤ (1 + C_g) g_0` (B.5.6): from `MollifierConstant`, `W > 0`, `f_in ≥ 0`. -/
+theorem midAux_fin_le_ref {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} {ϕ : Phase → ℝ} {Cg : ℝ}
+    (hD : IsLongDatum W n fin) (hM : MollifierConstant ϕ Cg W fin) {N : ℕ} (hN : 1 ≤ N)
+    (z : Phase) : fin z ≤ (1 + Cg) * initialReference ϕ Cg W fin N z := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hCg := hM.1
+  have hb := (abs_le.1 (hM.2 N hN z)).1
+  have hW := hD.W_pos z
+  have hf := hD.nonneg z
+  have hpos : 0 < 1 + Cg * (N : ℝ)⁻¹ := by positivity
+  have hinv : (N : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hN1
+  have key : fin z ≤ initialReference ϕ Cg W fin N z * (1 + Cg * (N : ℝ)⁻¹) := by
+    unfold initialReference
+    rw [div_mul_cancel₀ _ hpos.ne']
+    nlinarith [mul_pos (mul_pos hCg (inv_pos.2 hN0)) hW]
+  have hg0 : 0 ≤ initialReference ϕ Cg W fin N z := by
+    by_contra hneg
+    rw [not_le] at hneg
+    nlinarith
+  calc fin z ≤ initialReference ϕ Cg W fin N z * (1 + Cg * (N : ℝ)⁻¹) := key
+    _ ≤ initialReference ϕ Cg W fin N z * (1 + Cg) := by
+        gcongr; nlinarith
+    _ = _ := by ring
+
+/-- `f_in dz ≤ (1 + C_g) g_0 dz` on every set (B.5.6). -/
+theorem midAux_initial_le {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} {ϕ : Phase → ℝ} {Cg : ℝ}
+    {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ}
+    (hD : IsLongDatum W n fin) (hM : MollifierConstant ϕ Cg W fin) (hN : 1 ≤ N)
+    (hφ : IsVlasovCharacteristic ω f φ) (S : Set Phase) :
+    initialMeasure fin S ≤
+      ENNReal.ofReal (1 + Cg) * vlasovMeasure (referenceDensity ϕ Cg W fin φ N) 0 S := by
+  have h1 : initialMeasure fin ≤
+      volume.withDensity (ENNReal.ofReal (1 + Cg) • fun z =>
+        ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N 0 z)) := by
+    refine withDensity_mono (Filter.Eventually.of_forall fun z => ?_)
+    have hr : referenceDensity ϕ Cg W fin φ N 0 z = initialReference ϕ Cg W fin N z := by
+      simp [referenceDensity, hφ.self]
+    have := midAux_fin_le_ref hD hM hN z
+    simp only [Pi.smul_apply, smul_eq_mul, hr]
+    have hCg := hM.1
+    rw [← ENNReal.ofReal_mul (by linarith)]
+    exact ENNReal.ofReal_le_ofReal this
+  rw [withDensity_smul' _ _ ENNReal.ofReal_ne_top] at h1
+  exact h1 S
+
 /-- rev3 L1662-1666 (B.5.6); see `MidKernelStatement`. -/
 theorem mid_kernel_bound (hp : PathtubeStatement) : MidKernelStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Cc hCc
+  have hT := hP.T_pos
+  set Cp : ℝ := max 2 (max Cc T) with hCp
+  have hCp1 : 1 ≤ Cp := le_trans (by norm_num) (le_max_left _ _)
+  have hCcp : Cc ≤ Cp := (le_max_left Cc T).trans (le_max_right _ _)
+  have hTp : T ≤ Cp := (le_max_right Cc T).trans (le_max_right _ _)
+  have h2p : 2 ≤ Cp := le_max_left _ _
+  obtain ⟨C, hC⟩ := hp ω T β c C₀ κ χ W n fin ϕ Cg hP Cp hCp1
+  refine ⟨(1 + Cg) * max C 0 * Cc ^ 2, fun f φ N Kε hsol z W₀ hW₀ => ?_⟩
+  have hCg := hP.moll_const.1
+  have hN1 : 1 ≤ N := by have := hsol.two_le; omega
+  have hη0 : 0 < etaScale β N := by
+    unfold etaScale cutoffScale
+    exact Real.rpow_pos_of_pos (by positivity) _
+  have hW0 : 0 < W₀ := lt_of_lt_of_le hη0 hW₀
+  refine (midAux_initial_le hP.datum hP.moll_const hN1 hsol.char _).trans ?_
+  have hsub : (Prod.mk z ⁻¹' midPairs φ β Cc T W₀ N) ⊆
+      {z' | phaseDist z z' ≤ Cp * W₀ ∧ ∃ s ∈ Set.Icc (0 : ℝ) T,
+        ‖refPos φ 0 s z + (fun _ => (0 : Pos)) s - refPos φ 0 s z'‖ ≤ Cc * etaScale β N} := by
+    rintro z' ⟨-, h2, s, hs, h⟩
+    refine ⟨by nlinarith, s, hs, ?_⟩
+    simpa using h
+  have hmeas := hC f φ N Kε hsol 0 ⟨le_refl _, hT.le⟩ 1 T W₀ (Cc * etaScale β N) one_pos le_rfl
+    hT.le (by linarith [mul_one Cp]) (by simp) hW₀ (by positivity)
+    (by
+      calc Cc * etaScale β N ≤ Cp * W₀ := mul_le_mul hCcp hW₀ hη0.le (by linarith)
+        _ = Cp * 1 * W₀ := by ring) z (fun _ => 0) rfl (fun s s' => by simp; positivity)
+  refine (mul_le_mul_right (measure_mono hsub |>.trans hmeas) _).trans ?_
+  rw [← ENNReal.ofReal_mul (by linarith)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hm : min (W₀ ^ 3) 1 ≤ W₀ ^ 3 := min_le_left _ _
+  have hC0 : C ≤ max C 0 := le_max_left _ _
+  have hC00 : 0 ≤ max C 0 := le_max_right _ _
+  have hq : 0 ≤ W₀ * (Cc * etaScale β N) ^ 2 := by positivity
+  have hmin0 : 0 ≤ min (W₀ ^ 3) 1 := le_min (by positivity) zero_le_one
+  have inner : C * 1 * W₀ * min (W₀ ^ 3) 1 * (Cc * etaScale β N) ^ 2 ≤
+      max C 0 * (W₀ * W₀ ^ 3 * (Cc * etaScale β N) ^ 2) := by
+    have e1 : C * 1 * W₀ * min (W₀ ^ 3) 1 * (Cc * etaScale β N) ^ 2 =
+        C * (min (W₀ ^ 3) 1 * (W₀ * (Cc * etaScale β N) ^ 2)) := by ring
+    have e2 : max C 0 * (W₀ * W₀ ^ 3 * (Cc * etaScale β N) ^ 2) =
+        max C 0 * (W₀ ^ 3 * (W₀ * (Cc * etaScale β N) ^ 2)) := by ring
+    rw [e1, e2]
+    calc C * (min (W₀ ^ 3) 1 * (W₀ * (Cc * etaScale β N) ^ 2))
+        ≤ max C 0 * (min (W₀ ^ 3) 1 * (W₀ * (Cc * etaScale β N) ^ 2)) :=
+          mul_le_mul_of_nonneg_right hC0 (mul_nonneg hmin0 hq)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hm hq) hC00
+  calc (1 + Cg) * (C * 1 * W₀ * min (W₀ ^ 3) 1 * (Cc * etaScale β N) ^ 2)
+      ≤ (1 + Cg) * (max C 0 * (W₀ * W₀ ^ 3 * (Cc * etaScale β N) ^ 2)) :=
+        mul_le_mul_of_nonneg_left inner (by linarith)
+    _ = _ := by ring
+
 
 /-- `f_in dz` is a probability measure for a datum of `eq:data`. -/
 theorem midAux_isProb {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} (hD : IsLongDatum W n fin) :
