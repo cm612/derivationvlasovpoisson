@@ -78,3 +78,9 @@ Reported by the Colouring prover: the hypothesis was never used by the proof, an
 `colouring_good` cannot supply it (eq:good gives `|𝒢ᶜ| ≤ C₀ (log N)^{κ₀} p`, not `≤ K₁ p` for a
 constant `K₁` when `κ₀ > 0`). Change: `K₁` and the hypothesis removed (a stronger statement). The
 prover's verbatim copy `two_partner_tail_prescribed` was deleted; Colouring uses the theorem.
+
+## 2026-12-17 — `q_r_asymp` (A.S1.5) and `closeEncounterDichotomy` (A.S1.4) gain `hω : ω = 1 ∨ ω = -1`
+The statements quantified over an arbitrary real `ω`; the paper fixes `ω ∈ {±1}` throughout, and
+every a priori bound the proof needs (`vp_bounds`, the transport identity
+`map_characteristic_eq_of_lipschitzOn`) carries this hypothesis. Change: the hypothesis is added to
+both (no other consumers). This matches the paper's standing assumption.

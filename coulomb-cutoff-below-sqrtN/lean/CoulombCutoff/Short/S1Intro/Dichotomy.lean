@@ -91,7 +91,7 @@ theorem closeEncounter_prob_formula {ω c M B T : ℝ} (hT : 0 < T) {fin : Phase
 
 /-- rev4 R4.1.2 (A.S1.5): `c₁ r² ≤ q_r(z) ≤ c₂ r²` for `r ∈ (0,1]`, constants depending on
 `z, T` (and the datum). -/
-theorem q_r_asymp {ω c M B T : ℝ} (hT : 0 < T) {fin : Phase → ℝ}
+theorem q_r_asymp {ω c M B T : ℝ} (hω : ω = 1 ∨ ω = -1) (hT : 0 < T) {fin : Phase → ℝ}
     (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f)
     (h0 : f 0 = fin) {φ : ℝ → ℝ → Phase → Phase} (hφ : IsVlasovCharacteristic ω f φ)
     (z : Phase) :
@@ -190,7 +190,8 @@ theorem measurable_visitAny {ω : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase 
 /-- rev4 §1.1 (R4.1.1; A.S1.4), the dichotomy: for `N + 1` independent characteristics with
 the first tagged, `A_r = {∃ j ≥ 1, ∃ t ∈ [0,T], |x_j(t) - x_0(t)| ≤ r}`,
 `P(A_{r_N}) → 1` if `√N r_N → ∞` and `→ 0` if `√N r_N → 0`. -/
-theorem closeEncounterDichotomy {ω c M B T : ℝ} (hT : 0 < T) {fin : Phase → ℝ}
+theorem closeEncounterDichotomy {ω c M B T : ℝ} (hω : ω = 1 ∨ ω = -1) (hT : 0 < T)
+    {fin : Phase → ℝ}
     (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f)
     (h0 : f 0 = fin) {φ : ℝ → ℝ → Phase → Phase} (hφ : IsVlasovCharacteristic ω f φ)
     (r : ℕ → ℝ) :
@@ -237,7 +238,7 @@ theorem closeEncounterDichotomy {ω c M B T : ℝ} (hT : 0 < T) {fin : Phase →
   · -- `√N r_N → ∞`: `F N z → 1` for every `z`
     have hlim : ∀ z, Tendsto (fun N => F N z) atTop (𝓝 1) := by
       intro z
-      obtain ⟨c₁, c₂, hc₁, hc₂, hq⟩ := q_r_asymp hT hfin hf h0 hφ z
+      obtain ⟨c₁, c₂, hc₁, hc₂, hq⟩ := q_r_asymp hω hT hfin hf h0 hφ z
       obtain ⟨m, hmdef⟩ : ∃ m : ℕ → ℝ, m = fun N => min (r N) 1 := ⟨_, rfl⟩
       have hpos : ∀ᶠ N in atTop, 0 < r N := by
         filter_upwards [hinf.eventually_gt_atTop 0] with N hN
@@ -296,7 +297,7 @@ theorem closeEncounterDichotomy {ω c M B T : ℝ} (hT : 0 < T) {fin : Phase →
   · -- `√N r_N → 0`: `F N z → 0` for every `z`
     have hlim : ∀ z, Tendsto (fun N => F N z) atTop (𝓝 0) := by
       intro z
-      obtain ⟨c₁, c₂, hc₁, hc₂, hq⟩ := q_r_asymp hT hfin hf h0 hφ z
+      obtain ⟨c₁, c₂, hc₁, hc₂, hq⟩ := q_r_asymp hω hT hfin hf h0 hφ z
       obtain ⟨ρ, hρdef⟩ : ∃ ρ : ℕ → ℝ, ρ = fun N => max (r N) (1 / (N : ℝ)) := ⟨_, rfl⟩
       have hsmall : ∀ᶠ N : ℕ in atTop, |Real.sqrt N * r N| < 1 := by
         have := (continuous_abs.tendsto 0).comp hzero
