@@ -45,18 +45,6 @@ open scoped ENNReal
 
 /-! ### The particle flow of a cutoff kernel -/
 
-/-- The Lipschitz constant `C₀` of a cutoff kernel is nonnegative. -/
-theorem IsCutoffKernel.nonneg_C₀ {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hε : 0 < ε)
-    (hK : IsCutoffKernel ω ε C₀ Kε) : 0 ≤ C₀ := by
-  by_contra h
-  push Not at h
-  obtain ⟨x, hx⟩ : ∃ x : Pos, x ≠ 0 := exists_ne 0
-  have h1 := hK.lipschitz x 0
-  have h2 : 0 < ‖x - 0‖ := by simpa using hx
-  have h3 : C₀ * (ε ^ 3)⁻¹ * ‖x - 0‖ < 0 :=
-    mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos h (by positivity)) h2
-  linarith [norm_nonneg (Kε x - Kε 0)]
-
 /-- The particle field of a cutoff kernel is globally Lipschitz. -/
 theorem particleField_lipschitzWith {N : ℕ} {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hε : 0 < ε)
     (hK : IsCutoffKernel ω ε C₀ Kε) :

@@ -148,12 +148,6 @@ structure PairEnv.NewGood (e : PairEnv) (N : ℕ) (t : ℝ) (Zn : Config N) (Cb 
 
 /-! ### Elementary facts -/
 
-/-- `L = N^{1/42} > 0` for `N ≥ 1`. -/
-theorem fixedCore_lScale_pos {N : ℕ} (hN : 1 ≤ N) : 0 < lScale N := by
-  unfold lScale
-  have : (0 : ℝ) < N := by exact_mod_cast hN
-  positivity
-
 /-- `L ≥ 1` for `N ≥ 1`. -/
 theorem fixedCore_one_le_lScale {N : ℕ} (hN : 1 ≤ N) : 1 ≤ lScale N := by
   unfold lScale
@@ -162,17 +156,6 @@ theorem fixedCore_one_le_lScale {N : ℕ} (hN : 1 ≤ N) : 1 ≤ lScale N := by
 /-- `p > 0` for `N ≥ 1`. -/
 theorem fixedCore_pLong_pos (β κ : ℝ) {N : ℕ} (hN : 1 ≤ N) : 0 < pLong β κ N :=
   Real.rpow_pos_of_pos (fixedCore_lScale_pos hN) _
-
-/-- `0 ≤ χ ≤ 1` for a cutoff profile. -/
-theorem IsCutoffProfile.mem_Icc_fixedCore {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) (s : ℝ) :
-    0 ≤ χ s ∧ χ s ≤ 1 := by
-  constructor
-  · have h := hχ.antitone (le_max_left s 2)
-    rw [hχ.eq_zero _ (le_max_right s 2)] at h
-    exact h
-  · have h := hχ.antitone (min_le_left s 1)
-    rw [hχ.eq_one _ (min_le_right s 1)] at h
-    exact h
 
 /-- `0 ≤ w_i ≤ 1`. -/
 theorem PairEnv.weight_mem_Icc (e : PairEnv) (hχ : IsCutoffProfile e.χ) (N : ℕ) (t : ℝ)

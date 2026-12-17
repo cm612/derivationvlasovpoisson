@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S4Pair.MeasAux
+public import CoulombCutoff.Long.S4Pair.ShortAverage
 public import CoulombCutoff.Infra.VP.Characteristics
 
 /-!

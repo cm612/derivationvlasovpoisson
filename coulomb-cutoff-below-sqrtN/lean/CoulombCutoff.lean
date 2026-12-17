@@ -221,6 +221,9 @@ public import CoulombCutoff.Long.S3Shift.TransferAux
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
 public import CoulombCutoff.Long.S4Pair.ADiffAux
+public import CoulombCutoff.Long.S4Pair.ADiffTl
+public import CoulombCutoff.Long.S4Pair.LipPre
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipAe
 public import CoulombCutoff.Long.S4Pair.Assembly
 public import CoulombCutoff.Long.S4Pair.AssemblyAux
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed

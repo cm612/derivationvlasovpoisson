@@ -238,6 +238,62 @@ theorem IsVlasovCharacteristic.differentiableAt_fderiv_initial (hω : ω = 1 ∨
   exact (differentiableAt_fderiv_timedepFlow_initial hFc hFd hDF hKb' hψ s t₀ z₀ h2')
     |>.congr_of_eventuallyEq hfd
 
+/- Variant of `differentiableAt_fderiv_initial` without the hypothesis `ω = ±1`. -/
+
+/-- **Differentiability of `(t, z) ↦ ∇φ_{s,t}(z)` for the characteristics** of a classical
+solution, at `(t₀, z₀)` such that `∇φ_{t₀,s}` is differentiable at `φ_{s,t₀}(z₀)`: localisation
+(`IsVlasovCharacteristic.exists_cutoffFlow_eventuallyEq`) to the flow `ψ` of a cut-off field, with
+`ψ_{t₀,s} = φ_{t₀,s}` near `φ_{s,t₀}(z₀)` (group laws), and
+`differentiableAt_fderiv_timedepFlow_initial`. -/
+theorem IsVlasovCharacteristic.differentiableAt_fderiv_initial_aux (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
+    (hφ : IsVlasovCharacteristic ω f φ) (s t₀ : ℝ) (z₀ : Phase)
+    (h2 : DifferentiableAt ℝ (fderiv ℝ (φ t₀ s)) (φ s t₀ z₀)) :
+    DifferentiableAt ℝ (fun q : ℝ × Phase => fderiv ℝ (φ s q.1) q.2) (t₀, z₀) := by
+  obtain ⟨G, K, hGc, hGd, hDG, hK, ψ, hψ, heq⟩ :=
+    hφ.exists_cutoffFlow_eventuallyEq_aux hf s t₀ z₀
+  obtain ⟨hFc, hFd, hDF, hKb⟩ := vlasovField_flowHyp_of_fderiv_bound hGc hGd hDG hK
+  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK 0 0)
+  obtain ⟨K', hK'⟩ : ∃ K' : NNReal, (K' : ℝ) = 1 + K := ⟨⟨1 + K, by linarith⟩, rfl⟩
+  have hKb' : ∀ τ z, ‖fderiv ℝ (vlasovField G τ) z‖ ≤ K' := fun τ z => by
+    rw [hK']; exact hKb τ z
+  have hLip := lipschitzWith_of_fderiv_bound_of_differentiable hFd hKb'
+  have hψcomp := timedepFlow_comp hFc hLip hψ
+  -- the slices of a neighbourhood of `q`
+  have hslice : ∀ q : ℝ × Phase, Tendsto (fun z : Phase => (q.1, z)) (𝓝 q.2) (𝓝 q) := by
+    intro q
+    have := (continuous_const.prodMk continuous_id : Continuous fun z : Phase => (q.1, z)).tendsto
+      q.2
+    rwa [Prod.mk.eta] at this
+  -- the derivatives in the point agree near `(t₀, z₀)`
+  have hfd : (fun q : ℝ × Phase => fderiv ℝ (φ s q.1) q.2) =ᶠ[𝓝 (t₀, z₀)]
+      fun q => fderiv ℝ (ψ s q.1) q.2 := by
+    filter_upwards [heq.eventually_nhds] with q hq
+    have : φ s q.1 =ᶠ[𝓝 q.2] ψ s q.1 := (hslice q).eventually hq
+    exact this.fderiv_eq
+  -- `ψ t₀ s = φ t₀ s` near `φ s t₀ z₀`
+  have hU : ∀ᶠ z in 𝓝 z₀, φ s t₀ z = ψ s t₀ z := (hslice (t₀, z₀)).eventually heq
+  have hy : φ s t₀ z₀ = ψ s t₀ z₀ := hU.self_of_nhds
+  have hφc : Continuous (φ t₀ s) :=
+    (IsVlasovCharacteristic.continuous_aux hf hφ).comp
+      (continuous_const.prodMk (continuous_const.prodMk continuous_id))
+  have hback : φ t₀ s (φ s t₀ z₀) = z₀ := by rw [hφ.comp_aux hf, hφ.self]
+  have hV : ∀ᶠ y in 𝓝 (φ s t₀ z₀), φ s t₀ (φ t₀ s y) = ψ s t₀ (φ t₀ s y) := by
+    have := hφc.continuousAt (x := φ s t₀ z₀) |>.tendsto
+    rw [hback] at this
+    exact this.eventually hU
+  have hagree : ψ t₀ s =ᶠ[𝓝 (φ s t₀ z₀)] φ t₀ s := by
+    filter_upwards [hV] with y hy'
+    have h1 : φ s t₀ (φ t₀ s y) = y := by rw [hφ.comp_aux hf, hφ.self]
+    rw [h1] at hy'
+    have h3 := hψcomp t₀ s t₀ (φ t₀ s y)
+    rw [hψ.self, ← hy'] at h3
+    exact h3.symm
+  have h2' : DifferentiableAt ℝ (fderiv ℝ (ψ t₀ s)) (ψ s t₀ z₀) := by
+    rw [← hy]
+    exact h2.congr_of_eventuallyEq hagree.fderiv
+  exact (differentiableAt_fderiv_timedepFlow_initial hFc hFd hDF hKb' hψ s t₀ z₀ h2')
+    |>.congr_of_eventuallyEq hfd
+
 end Char
 
 end CoulombCutoff

@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S4Pair.MeasAux
+public import CoulombCutoff.Long.S4Pair.LipPre
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipU
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipPrim
 public import CoulombCutoff.Long.S2Law.RefDensityScore

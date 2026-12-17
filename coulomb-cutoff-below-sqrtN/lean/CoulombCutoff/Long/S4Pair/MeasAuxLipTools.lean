@@ -1,5 +1,6 @@
 module
 
+public import CoulombCutoff.Long.S4Pair.LipPre
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipFlow
 
 /-!

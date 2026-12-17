@@ -3,6 +3,9 @@ module
 public import CoulombCutoff.Long.S4Pair.ShortAverage
 public import Mathlib.Analysis.Calculus.Rademacher
 public import CoulombCutoff.Short.S4Average.AssemblyFlowAux
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipAe
+public import CoulombCutoff.Long.S3Shift.Inverse
+public import CoulombCutoff.Long.S4Pair.ADiffTl
 
 /-!
 # rev3 §4.7: decomposition of `P_locally_lipschitz` (node B.4.15)
@@ -12,8 +15,9 @@ realised here.  `ADiffStatement` is the conjunction of four claims, with common 
 `c₁⁰, θ` and `N₀`; they are proved separately, each with its own constants, and combined by taking
 `min` of the thresholds `c₁⁰, θ` and `max` of the `N₀` (the hypotheses `c₁ ≤ c₁⁰`,
 `cc ≤ θ c₁` are monotone):
-* `ADiffTlStatement` (`adiff_tl_lipschitz`, sorried, risk H): `tl` is locally Lipschitz in
-  `(t, Z)` ("the implicit change is locally Lipschitz by contraction", B.3.7);
+* `ADiffTlStatement` (`adiff_tl_lipschitz`, proved via `tl_locLip_of_contraction` of `ADiffTl`):
+  `tl` is locally Lipschitz in `(t, Z)` ("the implicit change is locally Lipschitz by
+  contraction", B.3.7);
 * `ADiffPStatement` (`adiff_P_lipschitz`, sorried, risk H): `P = P_0 - T_1` is locally Lipschitz
   in `(t, Z)` on `[0, T] × Config N` (the tools of `MeasAuxLip*`: `P^l`, the weights, `d`, `ψ`;
   composed with `tl`);
@@ -85,14 +89,46 @@ def ADiffBoundStatement : Prop :=
                 (fun i => (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).eVelPath
                   (fun s => tl s (Φ s Z₀)) t i) 𝒢 ≤ (N : ℝ) ^ k
 
-/-- **`tl` is locally Lipschitz** (B.4.15, claim (0)).  Risk H.  Informal proof: the map
+/-- **`tl` is locally Lipschitz** (B.4.15, claim (0)).  Informal proof: the map
 `Z̃ ↦ Z̃ - (0, χ(m max_j B_j^+(Z)/(cε)) d(Z̃))` is a contraction in the velocities on the ball
 `‖ṽ - v‖ ≤ c₁ ε/m` (`B_i, J_i` domination of `∇_v d`; `velocityChange_exists`, B.3.7), uniformly in
 `(t, Z)` and Lipschitz in `(t, Z)` (the cutoff `χ(m B^+(Z)/(cε))` and `d` are locally Lipschitz in
 `(t, Z, Z̃)` by `MeasAuxLip*`); the fixed point of a contraction depending Lipschitz-continuously on
 a parameter is Lipschitz in the parameter. -/
 theorem adiff_tl_lipschitz : ADiffTlStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨K₂, hK₂, N₀, H⟩ := dPair_ball_lipschitz ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb
+  refine ⟨1 / 64, 1 / (8 * (K₂ + 1)), by norm_num, by positivity, ?_⟩
+  intro c₁ hc₁ hc₁le cc hcc hccle
+  refine ⟨max N₀ 2, ?_⟩
+  intro f φ N Kε hS hN tl htl
+  have hN0 : N₀ ≤ N := (le_max_left _ _).trans hN
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hC₀ := hS.kernel.nonneg_C₀ hε
+  have hK0 : Kε 0 = 0 := by
+    have := hS.kernel.odd 0
+    rw [neg_zero] at this
+    have h2 : (2 : ℝ) • Kε 0 = 0 := by rw [two_smul]; nth_rewrite 1 [this]; exact neg_add_cancel _
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+  have hθ : cc * (K₂ + 1) ≤ 1 / 8 := by
+    have h1 : cc ≤ 1 / (8 * (K₂ + 1)) := hccle.trans (by
+      have : c₁ ≤ 1 := hc₁le.trans (by norm_num)
+      nlinarith [show (0 : ℝ) < 1 / (8 * (K₂ + 1)) by positivity])
+    rw [le_div_iff₀ (by positivity)] at h1
+    linarith
+  have hsol : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  exact tl_locLip_of_contraction (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) hS.sol
+    hS.char hD.profile (Lk := C₀ * (cutoffScale β N ^ 3)⁻¹) (by positivity)
+    (fun x y => hS.kernel.lipschitz x y) hK0 (by omega) hm hε hcc hCb.le hK₂ hθ
+    (hc₁le.trans (by norm_num))
+    (fun t ht z z' v₁ v₁' v₂ v₂' h1 h2 h3 h4 =>
+      H f φ hsol N hN0 Kε hS.kernel t ht z z' v₁ v₁' v₂ v₂' h1 h2 h3 h4)
+    tl htl
 
 /-- **`P` is locally Lipschitz** (B.4.15, claim (1)).  Risk H.  Informal proof: `P = P_0 - T_1 =
 ∑_{i<j}(w_i w_j P^τ_{ij} + (1 - w_i w_j) P^m_{ij}) - ∑_i (ℓ(z_i) - ℓ(z̃_i) + ψ(z̃_i)·(ṽ_i - v_i))`
