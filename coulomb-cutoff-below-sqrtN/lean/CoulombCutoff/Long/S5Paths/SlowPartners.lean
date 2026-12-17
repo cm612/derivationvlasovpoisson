@@ -37,12 +37,14 @@ open MeasureTheory
 open Classical
 
 /-- The symmetric kernel `B(z, z')` of rev3 L1773-1780 (B.5.9), with comparison constant `Cc`,
-speed cut `V`, scale `S`, interval `[0, LJ]` from the start `a`. -/
+speed cut `V`, scale `S`, interval `[0, LJ]` from the start `a`:
+`N⁻¹ (∫_0^{L_J} 1_{Hη ≤ b, |Y_s| ≤ C b}/(Hη + |Y_s|)² ds) + η² 1_{…}/max(S, d(z,z'))`
+(the time integral covers only the first term). -/
 noncomputable def slowKernel (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (N : ℕ) (a LJ H V S b Cc : ℝ)
     (z z' : Phase) : ℝ :=
-  (N : ℝ)⁻¹ * ∫ s in (0 : ℝ)..LJ,
+  (N : ℝ)⁻¹ * (∫ s in (0 : ℝ)..LJ,
       (if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b then
-        (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0) +
+        (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0)) +
     etaScale β N ^ 2 *
       (if phaseDist z z' ≤ Cc * V ∧ ∃ s ∈ Set.Icc (0 : ℝ) LJ,
           ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * H * etaScale β N then

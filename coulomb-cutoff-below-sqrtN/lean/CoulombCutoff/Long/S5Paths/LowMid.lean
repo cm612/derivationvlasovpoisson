@@ -15,12 +15,16 @@ distance `O(W)`; by `eq:pathtube` and binomial tails the impulse per particle is
 Lean form: `mid_speed_count` (the count of partners at dyadic speed `W` of reference paths
 approaching within `C_c η` over `[0,T]` from the independent time-zero marks is
 `≤ C_D (N η² W⁴ + log N)` outside probability `C_D N^{-D}`) and `low_mid_sum` (the arithmetic of the
-sum over dyadic `W`, for `β ≤ 67/120`).  The low-speed clause is covered by `initial_components_small`
-(B.5.3) and the exponent comparison `L^δ η ≤ N^{-1/5}` of `paths_exponent_inequalities` (B.5.12).
+sum over dyadic `W`, for `β ≤ 67/120`), `low_mid_sum_ext` (the same in the extended range
+`67/120 < β ≤ 14/25`: threshold `L^{-4.77}`, gain `L^{-0.03}` from `N η³ ≤ L^{14.28}`, L1957-1959;
+the exponents are `low_mid_exponent_std/ext` of B.5.12).  The low-speed clause is covered by
+`initial_components_small` (B.5.3), clause 4 of `impulse_of_speed` (B.5.4) and the exponent
+comparison `L^δ η ≤ N^{-1/5}` (`delta_eta`, B.5.12).
 Differs from the paper: "`O(η)`-approach" is "within `C_c η`"; the dyadic speeds are
-`W_k = L^δ η 2^k ≤ L^{-4.73}`.
+`W_k = L^δ η 2^k ≤ L^{-eSlow}` in `MidSpeedCountStatement` and `W_k = L^{-eSlow} 2^{-k} ≥ L^δ η`
+in the sums.
 
-Main declarations: `MidSpeedCountStatement`, `mid_speed_count`, `low_mid_sum`.
+Main declarations: `MidSpeedCountStatement`, `mid_speed_count`, `low_mid_sum`, `low_mid_sum_ext`.
 -/
 
 @[expose] public section
@@ -60,6 +64,18 @@ theorem low_mid_sum : ∃ C : ℝ, ∀ β ∈ Set.Icc (1 / 2 : ℝ) (67 / 120), 
       (etaScale β N ^ 2 / (lScale N ^ (-(4.73 : ℝ)) / 2 ^ k)) *
         (N * etaScale β N ^ 2 * (lScale N ^ (-(4.73 : ℝ)) / 2 ^ k) ^ 4 + Real.log N) ≤
       C * etaScale β N * (lScale N ^ (-(0.015 : ℝ)) + lScale N ^ (-deltaPath) * Real.log N) := by
+  sorry
+
+/-- The sum over dyadic speeds in the extended range (rev3 L1957-1959: `4.73` replaced by `4.77`,
+`N η³ ≤ L^{14.28}`): for `67/120 < β ≤ 14/25`,
+`∑_W (η²/W)(N η² W⁴ + log N) ≤ C η (L^{-0.03} + L^{-δ} log N)` over `W_k = L^{-4.77} 2^{-k}`,
+`W_k ≥ L^δ η` (B.5.6). -/
+theorem low_mid_sum_ext : ∃ C : ℝ, ∀ β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25), ∀ N : ℕ, 2 ≤ N →
+    ∑ k ∈ Finset.range ⌈Real.logb 2 (lScale N ^ (-(4.77 : ℝ)) /
+        (lScale N ^ deltaPath * etaScale β N))⌉₊,
+      (etaScale β N ^ 2 / (lScale N ^ (-(4.77 : ℝ)) / 2 ^ k)) *
+        (N * etaScale β N ^ 2 * (lScale N ^ (-(4.77 : ℝ)) / 2 ^ k) ^ 4 + Real.log N) ≤
+      C * etaScale β N * (lScale N ^ (-(0.03 : ℝ)) + lScale N ^ (-deltaPath) * Real.log N) := by
   sorry
 
 end CoulombCutoff

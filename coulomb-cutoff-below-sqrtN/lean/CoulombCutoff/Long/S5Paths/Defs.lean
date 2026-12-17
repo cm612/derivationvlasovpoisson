@@ -21,7 +21,10 @@ Lean form: the two parameter sets (`β ≤ 67/120`, L1580-1584, and `67/120 < β
 (`stdRange`, `extRange`); `rangeOf β` picks it.  Trajectories are `Φ t Z₀` (particle flow), the
 reference position at elapsed time `s` from the start `a` and mark `z` is
 `refPos φ a s z = pr_x φ_{a+s,a}(z)` (L1640); `e_j(s)` is the actual minus the reference position
-from the actual mark at the start (`errPos`, L1693-1696).  "Up to the stops" is
+from the actual mark at the start (`errPos`, L1693-1696), `\dot e_j(s)` the same for velocities
+(`errVel`); the *individual stop* of `j` (first time `|\dot e_j| = ξ`, inclusive, L1808-1809) is
+`BeforeIndivStop`, and `MeetsBeforeStop` is an encounter of `j` with `k` before it (L1833-1836,
+L1886-1889).  "Up to the stops" is
 `BeforeStop Φ g fin φ β κ B Cs ts Z₀`: `λ ≤ Bp` and `max_i d(Z_i, Z̄_i) ≤ C_s η` on `[0, ts]`
 (as in `LogCorrectionStatement`).  The scales `(U, H, a, J)` of L1672-1686 are
 `IsPathScale`: *global* (`J = [0, T]`, `H = 1`, dyadic `U ∈ [L^{-4.73}, R]`) or *local*
@@ -29,12 +32,13 @@ from the actual mark at the start (`errPos`, L1693-1696).  "Up to the stops" is
 `≤ H` starting at `qΔ + pH`).
 `PathData`, `PathProb`: the quantifier shell of the probabilistic statements of §5
 (`initialLaw`-measure of the bad set, outer measure, D3, `≤ C N^{-D}`, `N ≥ 2`, D6), constants chosen
-after datum, `B, C_s, Δ, C_c, D`, before `f, N, K_ε, Φ`.
+after datum, `B, C_s, Δ, C_c, D`, before `f, N, K_ε, Φ`; `PathProbC` is the same shell when the bad
+event itself involves the constant `C` (a printed "`≤ C X`" that is not a label budget).
 Differs from the paper: the loss "`o(·)`" is explicit where printed; `N^{-D}` after polynomial unions
 "by increasing `D`" is the quantifier `∀ D`.
 
 Main declarations: `PathRange`, `stdRange`, `extRange`, `rangeOf`, `PathData`, `BeforeStop`,
-`IsPathScale`, `PathProb`.
+`errPos`, `errVel`, `BeforeIndivStop`, `MeetsBeforeStop`, `IsPathScale`, `PathProbC`, `PathProb`.
 -/
 
 @[expose] public section
@@ -186,6 +190,33 @@ noncomputable def PathData.errPos {N : ℕ} (pd : PathData N) (Z₀ : Config N) 
     Pos :=
   (pd.Φ (a + s) Z₀ j).1 - refPos pd.φ a s (pd.Φ a Z₀ j)
 
+/-- Reference velocity at elapsed time `s` from the start `a` and mark `z`:
+`v_s(z) = pr_v φ_{a+s,a}(z)` (rev3 L1640, L1702). -/
+noncomputable def refVel (φ : ℝ → ℝ → Phase → Phase) (a s : ℝ) (z : Phase) : Pos :=
+  (φ (a + s) a z).2
+
+/-- `\dot e_j(s)`: actual velocity at time `a + s` minus the reference velocity from the actual
+mark at the start `a` (the derivative of `errPos` along the flows, rev3 L1702-1703, L1808). -/
+noncomputable def PathData.errVel {N : ℕ} (pd : PathData N) (Z₀ : Config N) (a s : ℝ) (j : Fin N) :
+    Pos :=
+  (pd.Φ (a + s) Z₀ j).2 - refVel pd.φ a s (pd.Φ a Z₀ j)
+
+/-- The elapsed time `s` is reached at or before the *individual stop* of `j` (rev3 L1808-1809:
+"the part of `J` up to the first time `|\dot e_j|` reaches `ξ`, inclusive"): `|\dot e_j(s')| < ξ`
+for every `s' ∈ [0, s)`. -/
+def PathData.BeforeIndivStop {N : ℕ} (pd : PathData N) (Z₀ : Config N) (a ξ : ℝ) (j : Fin N)
+    (s : ℝ) : Prop :=
+  ∀ s' ∈ Set.Ico (0 : ℝ) s, ‖pd.errVel Z₀ a s' j‖ < ξ
+
+/-- `j` meets `k` within `l` at relative speed in `[W, 2W]` at some elapsed time `s ∈ [lo, hi]`
+from the start `a` that is reached before the individual stop of `j` (threshold `ξ`)
+(the encounters of rev3 L1833-1836, L1854-1868, L1886-1889). -/
+def PathData.MeetsBeforeStop {N : ℕ} (pd : PathData N) (Z₀ : Config N) (a ξ : ℝ) (j k : Fin N)
+    (lo hi l W : ℝ) : Prop :=
+  ∃ s ∈ Set.Icc lo hi, pd.BeforeIndivStop Z₀ a ξ j s ∧
+    ‖(pd.Φ (a + s) Z₀ j).1 - (pd.Φ (a + s) Z₀ k).1‖ ≤ l ∧
+    ‖(pd.Φ (a + s) Z₀ j).2 - (pd.Φ (a + s) Z₀ k).2‖ ∈ Set.Icc W (2 * W)
+
 /-- The scales `(U, H, a, L_J)` of L1672-1686: `J = [a, a + L_J]`.  Global: `a = 0`, `L_J = T`,
 `H = 1`, `U = L^{-eSlow} 2^k ≤ R`.  Local: `U = R 2^k ≤ N²`, `H = R/min(U,1)`, `a = qΔ + pH` with
 `pH < Δ`, `0 ≤ L_J ≤ H`, `a + L_J ≤ (q+1)Δ` and `≤ T`. -/
@@ -195,11 +226,12 @@ def IsPathScale (r : PathRange) (N : ℕ) (T Δ U H a LJ : ℝ) : Prop :=
     (∃ q p : ℕ, a = q * Δ + p * H ∧ (p : ℝ) * H < Δ ∧ a + LJ ≤ (q + 1) * Δ) ∧
     0 ≤ LJ ∧ LJ ≤ H ∧ a + LJ ≤ T)
 
-/-- The quantifier shell of a probabilistic statement of §5: after the datum and
+/-- The quantifier shell of a probabilistic statement of §5 whose bad event involves the
+constant `C` itself (an implicit constant "`≤ C X`" of the printed statement): after the datum and
 `B, C_s, Δ, C_c, D > 0` there is `C` (before `f, N, K_ε, Φ`) such that the `initialLaw`-measure of
-`{Z₀ | ∃ ts ∈ [0,T], BeforeStop ts ∧ bad ts Z₀}` is `≤ C N^{-D}`; `bad N pd B Cs Δ Cc ts Z₀`. -/
-def PathProb
-    (bad : (N : ℕ) → PathData N → ℝ → ℝ → ℝ → ℝ → ℝ → Config N → Prop) : Prop :=
+`{Z₀ | ∃ ts ∈ [0,T], BeforeStop ts ∧ bad ts Z₀}` is `≤ C N^{-D}`; `bad N pd B Cs Δ Cc C ts Z₀`. -/
+def PathProbC
+    (bad : (N : ℕ) → PathData N → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Config N → Prop) : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ B Cs Δ Cc D : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → 0 < D → ∃ C : ℝ,
@@ -208,8 +240,16 @@ def PathProb
       initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
           (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
             B Cs ts Z₀ ∧
-          bad N ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ B Cs Δ Cc ts Z₀} ≤
+          bad N ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ B Cs Δ Cc C ts Z₀} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
+
+/-- The quantifier shell of a probabilistic statement of §5 (the bad event does not involve `C`):
+`PathProbC` with `bad N pd B Cs Δ Cc ts Z₀`.  The printed "`O(ℳ)`" label budgets are written
+`C_c ℳ`: any `O(P_*)` of Lemma `delete` / `forest` becomes `≤ P_*'` by applying the lemma with a
+smaller `P_*' = P_*/C'` (still a power of `N`), so the comparison constant `C_c ≥ 1` serves. -/
+def PathProb
+    (bad : (N : ℕ) → PathData N → ℝ → ℝ → ℝ → ℝ → ℝ → Config N → Prop) : Prop :=
+  PathProbC fun N pd B Cs Δ Cc _ ts Z₀ => bad N pd B Cs Δ Cc ts Z₀
 
 open Classical in
 /-- Number of `j ≠ i` coming within `l` of `i` at relative speed in `[U, 2U]` at some time of
