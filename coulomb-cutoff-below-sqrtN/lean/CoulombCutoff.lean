@@ -279,10 +279,13 @@ public import CoulombCutoff.Infra.Fluct.Tightness
 public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S6Visits.Parameters
 public import CoulombCutoff.Long.S6Visits.Flux
+public import CoulombCutoff.Long.S6Visits.FluxLine
+public import CoulombCutoff.Long.S6Visits.FluxFree
 public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.RefBound
 public import CoulombCutoff.Long.S6Visits.SumProb
 public import CoulombCutoff.Long.S6Visits.Concentration
+public import CoulombCutoff.Long.S6Visits.UnionAux
 public import CoulombCutoff.Long.S6Visits.Grid
 public import CoulombCutoff.Long.S6Visits.Sharpness
 public import CoulombCutoff.Long.S6Visits.Assembly

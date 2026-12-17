@@ -1,6 +1,10 @@
 module
 
 public import CoulombCutoff.Long.S6Visits.SumProb
+public import CoulombCutoff.Long.S6Visits.UnionAux
+public import CoulombCutoff.Long.S6Visits.Flux
+public import CoulombCutoff.Long.S4Pair.Assembly
+public import CoulombCutoff.Long.S5Paths.ProofPaths
 
 /-!
 # Concentration of the pair counts (rev3 §6.1)
@@ -37,9 +41,14 @@ solution (the paper's `≲_D`). All for `N ≥ 2` (D6) and with outer measure (D
 Proof status: `pair_count_exponents` is proved. `pair_count_concentration` and
 `extra_count_concentration` are proved from the abstract U-statistic leaf `pair_ustat_concentration`
 and the cylinder row-bound leaf `cylinder_row_le` (the endpoint/slow row bounds are proved in
-`SumProb.lean`). `pair_count_sum` is proved from the leaves `pair_count_sum_union` (transfer, union
-bound, likelihood) and `collisionRate_le_flux` by Cauchy-Schwarz and the exponent identities;
-`extra_count_sum` from the leaf `extra_count_sum_union` likewise.
+`SumProb.lean`). `pair_count_sum` is proved from `pair_count_sum_union` (transfer, union bound, likelihood) and
+`collisionRate_le_flux` by Cauchy-Schwarz and the exponent identities; `extra_count_sum` from
+`extra_count_sum_union` likewise. `pair_count_sum_union` and `extra_count_sum_union` are proved in
+this file from `visitUnion_core` (`UnionAux.lean`: `long_deduction`, `transfer_g`, union bound and the
+numerics `K e^{-p} ≲ N^{-D}`), applied to `log_correction_of_pieces` and `paths_of_section5` as the
+hypotheses (Propositions 5, 6) of `long_deduction`, so they depend on the leaves of those; and
+`collisionRate_le_flux` from `flux_free_lintegral_lt_top` (and the uniform bounds of
+`vp_bounds_long`, `weight_bound`).
 
 Main declarations: `pair_count_exponents`, `pair_count_concentration`, `pair_count_sum`,
 `extra_count_concentration`, `extra_count_sum`.
@@ -316,7 +325,8 @@ probability `C N^{-D'}` one has `|logRatio| ≤ C_g p` on `[0, T]`. For each det
 set of `pair_count_concentration` with `A = C_g + D'' + 1`, so `≤ e^{-(D''+1) p}`. A union over the
 `K ≤ 2 h₀/H + 1 ≲ N` indices (`1/H ≤ N`) costs `N e^{-(D''+1) p} ≲ N^{-D}` since
 `p = N^{a/42}` with `a > 0` (`e^{-p} ≲_D N^{-D-1}`, from `x^m/m! ≤ e^x`). Uses `visitPar_p_bounds`.
-Risk: M (assembly of existing statements; the only analysis is `e^{-p} ≲ N^{-D}`). -/
+Risk: M (assembly of existing statements; the only analysis is `e^{-p} ≲ N^{-D}`). PROVED
+(`visitUnion_core` with `log_correction_of_pieces`, `paths_of_section5`). -/
 theorem pair_count_sum_union :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ C₁ C₂ h₀ D : ℝ, 0 < C₁ → 0 < C₂ → 0 < h₀ → 0 < D →
@@ -340,7 +350,49 @@ theorem pair_count_sum_union :
                 (cylinderTest σ C₁ C₂ (visitStep β κ N) (etaScale β N) (cutoffScale β N)
                   (partitionLen a b (visitStep β κ N) k))|} ≤
         ENNReal.ofReal (Cp * (N : ℝ) ^ (-D)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₀ C₁ C₂ h₀ D hC₁ hC₂ hh₀ hD0
+  obtain ⟨B, hB0, Cp, hU⟩ := visitUnion_core log_correction_of_pieces paths_of_section5 ω T β c κ W n
+    fin ϕ Cg hD C₀ D (2 * h₀ + 1) hD0 (by positivity)
+  obtain ⟨Cc, hCc⟩ := pair_count_concentration ω T β c κ W n fin ϕ Cg hD C₁ C₂ hC₁ hC₂ (B + 1) (by linarith)
+  refine ⟨Cc, Cp, fun f φ hsol N hN Kε hK Φ hΦ a b ha hab hb hlen σ hσ => ?_⟩
+  have hN1 : 1 ≤ N := by omega
+  have hH0 := visitUnion_step_pos (β := β) (κ := κ) hN1
+  have hH1 := visitUnion_step_le_one hD.beta_mem hD.kappa_mem hN1
+  have hidx : ∀ k < ⌈(b - a) / visitStep β κ N⌉₊,
+      partitionStart a (visitStep β κ N) k ∈ Set.Icc (0 : ℝ) T ∧
+      partitionLen a b (visitStep β κ N) k ∈ Set.Icc (0 : ℝ) (visitStep β κ N) := by
+    intro k hk
+    obtain ⟨h1, h2, h3⟩ := visitUnion_index hH0 hk
+    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    refine ⟨⟨?_, ?_⟩, h2, h3⟩
+    · unfold partitionStart; nlinarith
+    · unfold partitionStart; linarith
+  refine le_trans (measure_mono ?_) (hU f φ hsol N hN Kε hK Φ hΦ _
+    (visitUnion_ceil_le hH0 hH1 hab hlen) (fun k => partitionStart a (visitStep β κ N) k)
+    (fun k hk => (hidx k hk).1)
+    (fun k => {Z | Cc * (N * Real.sqrt (pLong β κ N *
+                pairProb (vlasovMeasure (referenceDensity ϕ Cg W fin φ N)
+                  (partitionStart a (visitStep β κ N) k))
+                  (cylinderTest σ C₁ C₂ (visitStep β κ N) (etaScale β N) (cutoffScale β N)
+                    (partitionLen a b (visitStep β κ N) k))) + pLong β κ N ^ 2) <
+            |(pairTestCount (cylinderTest σ C₁ C₂ (visitStep β κ N) (etaScale β N)
+                (cutoffScale β N) (partitionLen a b (visitStep β κ N) k)) Z : ℝ) -
+              (N : ℝ) * (N - 1) / 2 *
+                pairProb (vlasovMeasure (referenceDensity ϕ Cg W fin φ N)
+                  (partitionStart a (visitStep β κ N) k))
+                  (cylinderTest σ C₁ C₂ (visitStep β κ N) (etaScale β N) (cutoffScale β N)
+                    (partitionLen a b (visitStep β κ N) k))|})
+    (fun k hk => hCc f φ hsol N hN _ (hidx k hk).1 _ (hidx k hk).2 σ hσ))
+  intro Z₀ ⟨k, hk, hZ⟩
+  exact ⟨k, hk, hZ⟩
+
+/-- A nonnegative Bochner integral is at most the real part of the lower integral (auxiliary;
+B.6.1): equality if `h` is a.e. strongly measurable, and `0 ≤` anything otherwise. -/
+theorem integral_le_toReal_lintegral {α : Type*} [MeasurableSpace α] {μ : Measure α} {h : α → ℝ}
+    (h0 : ∀ x, 0 ≤ h x) : ∫ x, h x ∂μ ≤ (∫⁻ x, ENNReal.ofReal (h x) ∂μ).toReal := by
+  by_cases hm : AEStronglyMeasurable h μ
+  · rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ h0) hm]
+  · rw [integral_non_aestronglyMeasurable hm]; exact ENNReal.toReal_nonneg
 
 /-- **Leaf 2 of `pair_count_sum`: `𝒜` is bounded uniformly** (rev3 L2030-2038, R3.6.1; B.6.1):
 `𝒜(I) ≤ A` for `I ⊆ [0, T]`, with `A` depending on the datum, `T` only (not on `f`).
@@ -353,7 +405,81 @@ theorem collisionRate_le_flux :
     ∀ ω T : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ω ∈ ({1, -1} : Set ℝ) → 0 < T →
       IsLongDatum W n fin → ∃ A : ℝ, ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
       ∀ a b : ℝ, 0 ≤ a → a ≤ b → b ≤ T → collisionRate f (Set.Icc a b) ≤ A := by
-  sorry
+  intro ω T W n fin hω hT hD
+  obtain ⟨C, α, hV⟩ := vp_bounds_long ω hω T hT W n fin hD
+  obtain ⟨C', hC', hW⟩ := weight_bound ω hω T hT W n fin hD
+  have hfree := flux_free_lintegral_lt_top hD hT
+  set M : ENNReal := ∫⁻ t in Set.Icc (0 : ℝ) T, ∫⁻ q : Pos × Pos × Pos,
+      ENNReal.ofReal (‖q.2.1 - q.2.2‖ * W (q.1 - t • q.2.1, q.2.1) *
+        W (q.1 - t • q.2.2, q.2.2)) with hM
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  refine ⟨Real.pi / 2 * (ENNReal.ofReal ((C * C') * (C * C')) * M).toReal, ?_⟩
+  intro f hf hf0 a b ha hab hb
+  obtain ⟨φ, hφ⟩ := exists_vlasovCharacteristic hω' hf
+  have hVB := hV f hf hf0 φ hφ
+  unfold collisionRate
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  have hC : 0 ≤ C := by
+    have h1 := hVB.f_le 0 ⟨by norm_num, by linarith⟩ (0 : Phase)
+    have := hf.nonneg 0 (0 : Phase)
+    have := hD.W_pos (φ 0 0 (0 : Phase))
+    nlinarith
+  set g : ℝ → Pos × Pos × Pos → ℝ := fun t q =>
+    ‖q.2.1 - q.2.2‖ * f t (q.1, q.2.1) * f t (q.1, q.2.2) with hg
+  have hg0 : ∀ t q, 0 ≤ g t q := fun t q =>
+    mul_nonneg (mul_nonneg (norm_nonneg _) (hf.nonneg t _)) (hf.nonneg t _)
+  have hpt : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ q : Pos × Pos × Pos, ENNReal.ofReal (g t q) ≤
+      ENNReal.ofReal ((C * C') * (C * C')) * ENNReal.ofReal (‖q.2.1 - q.2.2‖ *
+        W (q.1 - t • q.2.1, q.2.1) * W (q.1 - t • q.2.2, q.2.2)) := by
+    intro t ht q
+    have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have h1 := hVB.f_le t ht' (q.1, q.2.1)
+    have h2 := hVB.f_le t ht' (q.1, q.2.2)
+    obtain ⟨-, w1, -⟩ := hW f hf hf0 φ hφ t ht' q.1 q.2.1
+    obtain ⟨-, w2, -⟩ := hW f hf hf0 φ hφ t ht' q.1 q.2.2
+    have f1 := hf.nonneg t (q.1, q.2.1)
+    have f2 := hf.nonneg t (q.1, q.2.2)
+    have hn := norm_nonneg (q.2.1 - q.2.2)
+    have hq1 := hD.W_pos (q.1 - t • q.2.1, q.2.1)
+    have hq2 := hD.W_pos (q.1 - t • q.2.2, q.2.2)
+    have e1 : f t (q.1, q.2.1) ≤ (C * C') * W (q.1 - t • q.2.1, q.2.1) := by
+      calc _ ≤ C * W (φ 0 t (q.1, q.2.1)) := h1
+        _ ≤ C * (C' * W (q.1 - t • q.2.1, q.2.1)) := by gcongr
+        _ = _ := by ring
+    have e2 : f t (q.1, q.2.2) ≤ (C * C') * W (q.1 - t • q.2.2, q.2.2) := by
+      calc _ ≤ C * W (φ 0 t (q.1, q.2.2)) := h2
+        _ ≤ C * (C' * W (q.1 - t • q.2.2, q.2.2)) := by gcongr
+        _ = _ := by ring
+    rw [← ENNReal.ofReal_mul (by positivity)]
+    apply ENNReal.ofReal_le_ofReal
+    have hm := mul_le_mul e1 e2 f2 (by positivity)
+    calc g t q = ‖q.2.1 - q.2.2‖ * (f t (q.1, q.2.1) * f t (q.1, q.2.2)) := by simp only [hg]; ring
+      _ ≤ ‖q.2.1 - q.2.2‖ * (((C * C') * W (q.1 - t • q.2.1, q.2.1)) *
+          ((C * C') * W (q.1 - t • q.2.2, q.2.2))) := mul_le_mul_of_nonneg_left hm hn
+      _ = _ := by ring
+  have hinner : ∀ t, ENNReal.ofReal (∫ q, g t q) ≤ ∫⁻ q, ENNReal.ofReal (g t q) := fun t =>
+    (ENNReal.ofReal_le_ofReal (integral_le_toReal_lintegral (hg0 t))).trans
+      ENNReal.ofReal_toReal_le
+  have hfin : ENNReal.ofReal ((C * C') * (C * C')) * M ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfree.ne
+  have hI : Set.Icc a b ⊆ Set.Icc (0 : ℝ) T := Set.Icc_subset_Icc ha hb
+  refine (integral_le_toReal_lintegral (fun t => integral_nonneg (hg0 t))).trans ?_
+  refine ENNReal.toReal_mono hfin ?_
+  calc ∫⁻ t in Set.Icc a b, ENNReal.ofReal (∫ q, g t q)
+      ≤ ∫⁻ t in Set.Icc a b, ∫⁻ q, ENNReal.ofReal (g t q) := lintegral_mono hinner
+    _ ≤ ∫⁻ t in Set.Icc a b, ENNReal.ofReal ((C * C') * (C * C')) * ∫⁻ q : Pos × Pos × Pos,
+          ENNReal.ofReal (‖q.2.1 - q.2.2‖ * W (q.1 - t • q.2.1, q.2.1) *
+            W (q.1 - t • q.2.2, q.2.2)) := by
+        refine setLIntegral_mono' measurableSet_Icc fun t ht => ?_
+        rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        exact lintegral_mono fun q => hpt t (hI ht) q
+    _ = ENNReal.ofReal ((C * C') * (C * C')) * ∫⁻ t in Set.Icc a b, ∫⁻ q : Pos × Pos × Pos,
+          ENNReal.ofReal (‖q.2.1 - q.2.2‖ * W (q.1 - t • q.2.1, q.2.1) *
+            W (q.1 - t • q.2.2, q.2.2)) := by
+        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    _ ≤ ENNReal.ofReal ((C * C') * (C * C')) * M := by
+        gcongr
+        exact lintegral_mono_set hI
 
 /-- **Summed concentration along the flow** (rev3 L2113-2126, R3.6.5; B.6.5): after `eq:transfer`
 and summation over the subintervals of `I = [a, b]` (`|I| ≤ 2 h₀`), with probability `≥ 1 - C N^{-D}`,
@@ -581,7 +707,61 @@ theorem extra_count_sum_union :
                     (partitionStart a (visitStep β κ N) k))
                   (slowTest C₁ C₃ (etaScale β N) (cutoffScale β N))|} ≤
         ENNReal.ofReal (Cp * (N : ℝ) ^ (-D)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₀ C₁ C₃ h₀ D hC₁ hC₃ hh₀ hD0
+  obtain ⟨B, hB0, Cp, hU⟩ := visitUnion_core log_correction_of_pieces paths_of_section5 ω T β c κ W n
+    fin ϕ Cg hD C₀ D (2 * h₀ + 3) hD0 (by positivity)
+  obtain ⟨Cc, hCc⟩ := extra_count_concentration ω T β c κ W n fin ϕ Cg hD C₁ C₃ hC₁ hC₃ (B + 1)
+    (by linarith)
+  refine ⟨Cc, Cp, fun f φ hsol N hN Kε hK Φ hΦ a b ha hab hb hlen => ?_⟩
+  have hN1 : 1 ≤ N := by omega
+  have hH0 := visitUnion_step_pos (β := β) (κ := κ) hN1
+  have hH1 := visitUnion_step_le_one hD.beta_mem hD.kappa_mem hN1
+  have hidx : ∀ k < ⌈(b - a) / visitStep β κ N⌉₊,
+      partitionStart a (visitStep β κ N) k ∈ Set.Icc (0 : ℝ) T := by
+    intro k hk
+    obtain ⟨h1, -, -⟩ := visitUnion_index hH0 hk
+    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    refine ⟨?_, ?_⟩
+    · unfold partitionStart; nlinarith
+    · unfold partitionStart; linarith
+  have hKle : (((⌈(b - a) / visitStep β κ N⌉₊ + 2 : ℕ)) : ℝ) ≤ (2 * h₀ + 3) / visitStep β κ N := by
+    have h1 := visitUnion_ceil_le hH0 hH1 hab hlen
+    have h3 : (1 : ℝ) ≤ 1 / visitStep β κ N := by rw [le_div_iff₀ hH0]; linarith
+    have : (2 * h₀ + 3) / visitStep β κ N =
+        (2 * h₀ + 1) / visitStep β κ N + 2 * (1 / visitStep β κ N) := by ring
+    push_cast
+    linarith
+  set Pe := endpointTest (cutoffScale β N) with hPe
+  set Ps := slowTest C₁ C₃ (etaScale β N) (cutoffScale β N) with hPs
+  set SX : (Phase → Phase → Prop) → ℝ → Set (Config N) := fun P s =>
+    {Z | Cc * (N * Real.sqrt (pLong β κ N *
+                pairProb (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) s) P) +
+              pLong β κ N ^ 2) <
+            |(pairTestCount P Z : ℝ) -
+              (N : ℝ) * (N - 1) / 2 *
+                pairProb (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) s) P|} with hSX
+  set t : ℕ → ℝ := fun k => if k = 0 then a else if k = 1 then b else
+    partitionStart a (visitStep β κ N) (k - 2) with ht
+  set Q : ℕ → (Phase → Phase → Prop) := fun k => if k = 0 then Pe else if k = 1 then Pe else Ps
+    with hQ
+  have htk : ∀ k < ⌈(b - a) / visitStep β κ N⌉₊ + 2, t k ∈ Set.Icc (0 : ℝ) T := by
+    intro k hk
+    simp only [ht]
+    split_ifs with h0 h1
+    · exact ⟨ha, hab.trans hb⟩
+    · exact ⟨ha.trans hab, hb⟩
+    · exact hidx (k - 2) (by omega)
+  refine le_trans (measure_mono ?_) (hU f φ hsol N hN Kε hK Φ hΦ _ hKle t htk
+    (fun k => SX (Q k) (t k)) (fun k hk => ?_))
+  · intro Z₀ hZ
+    rcases hZ with h | h | ⟨k, hk, h⟩
+    · exact ⟨0, by omega, by simpa [hSX, ht, hQ] using h⟩
+    · exact ⟨1, by omega, by simpa [hSX, ht, hQ] using h⟩
+    · refine ⟨k + 2, by omega, ?_⟩
+      simpa [hSX, ht, hQ] using h
+  · have hm : Q k ∈ ({Pe, Ps} : Set (Phase → Phase → Prop)) := by
+      simp only [hQ]; split_ifs <;> simp
+    exact hCc f φ hsol N hN (t k) (htk k hk) (Q k) hm
 
 /-- **Summed concentration of the endpoint and slow tests along the flow** (rev3 L2105-2126,
 R3.6.4-R3.6.5; B.6.5, G40): for `I = [a, b]`, `|I| ≤ 2 h₀`, with probability `≥ 1 - C N^{-D}` the

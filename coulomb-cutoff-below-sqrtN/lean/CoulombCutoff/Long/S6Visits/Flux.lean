@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S2Law.ReferenceDensity
 public import CoulombCutoff.Short.S5Consequences.CountLimit
 public import CoulombCutoff.Long.S2Law.Bounds
+public import CoulombCutoff.Long.S6Visits.FluxLine
 public import CoulombCutoff.Infra.VP.Characteristics
 
 /-!
@@ -26,8 +27,8 @@ Differs from the paper: the paper takes `W_t` as given by `eq:weight`; here `φ`
 characteristics (unique, A.I4.1) and the constant depends on `ω, T` and the datum only.
 
 Proof status: `flux_finite` and `collisionIntegrand_integrable` are proved from `weight_bound`,
-`vp_bounds_long`, `exists_vlasovCharacteristic` and the leaf `flux_free_lintegral_lt_top` (the
-free-streaming flux integral, the paper's line-integral argument).
+`vp_bounds_long`, `exists_vlasovCharacteristic` and `flux_free_lintegral_lt_top` (the
+free-streaming flux integral), which is proved in `FluxLine.lean` (`visitFlux_free_lt_top`).
 
 Main declarations: `flux_free_lintegral_lt_top`, `flux_finite`, `collisionIntegrand_integrable`.
 -/
@@ -42,21 +43,17 @@ open MeasureTheory
 `flux_finite`): for a datum `W` of `eq:data`,
 `∫_0^T ∫ |v - v'| W(x - tv, v) W(x - tv', v') dx dv dv' dt < ∞`.
 
-Informal proof (the paper's): change variables `x ↦ X = x - tv` (a measure preserving shear of
-`ℝ³ × ℝ³`, for fixed `t, v, v'`): the integrand becomes `|u| W(X, v) W(X + t u, v')`, `u = v - v'`.
-By Tonelli integrate first in `t`: `∫_0^T |u| W(X + t u, v') dt` is the integral of `W(·, v')` along a
-segment of the line through `X` with direction `u/|u|` (arclength parametrisation, length `T|u|`).
-Since `|∇W| ≤ C W`, Harnack gives `W(y, v') ≤ e^{C} W(y', v')` for `|y - y'| ≤ 1`, so the line integral
-is at most `C' ∫_{ℝ³} W(y, v') dy =: C' w(v')` (average over parallel translates within distance one
-and integrate over the unit disc transversal to the line). Hence the whole integral is at most
-`C' ∫ W(X, v) dX dv ∫ w(v') dv' = C'` (the segment bound is uniform in `T`). No first moment of `W` in `v` is needed. Risk: M (Tonelli on `ℝ ×
-ℝ³ × ℝ³ × ℝ³`, the shear change of variables, and the line-integral Harnack bound). -/
+Proof (Lean, `FluxLine.lean`; differs from the paper's arclength parametrisation): translate
+`x = X + tv`, so the integrand is `|u| W(X, v) W(X + t u, v')`, `u = v - v'`; Harnack (`|∇W| ≤ C W`)
+gives `vol(B₁) W(Z, v') ≤ e^C ∫_{B(Z,1)} W(y, v') dy`; Tonelli puts `t` innermost, and
+`|u| · |{t : |y - X - t u| < 1}| ≤ 2` (`visitLine_measure_le`) removes the time integral (uniformly in
+`T`); finally `∫ W = 1` in `(X, v)` and in `(y, v')`. No first moment of `W` is needed. -/
 theorem flux_free_lintegral_lt_top {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ}
     (hD : IsLongDatum W n fin) {T : ℝ} (hT : 0 < T) :
     ∫⁻ t in Set.Icc (0 : ℝ) T, ∫⁻ q : Pos × Pos × Pos,
       ENNReal.ofReal (‖q.2.1 - q.2.2‖ * W (q.1 - t • q.2.1, q.2.1) *
         W (q.1 - t • q.2.2, q.2.2)) < ⊤ := by
-  sorry
+  exact visitFlux_free_lt_top hD T
 
 /-- **`eq:flux`** (rev3 L2030-2038, R3.6.1; B.6.1): `∫_0^T ∫ |v - v'| W_t(x,v) W_t(x,v') < ∞`. -/
 theorem flux_finite :

@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.Flux
+public import CoulombCutoff.Long.S6Visits.FluxFree
 public import CoulombCutoff.Long.S6Visits.RefBound
 
 /-!
@@ -27,8 +28,9 @@ statements hold for all `N ≥ 2` (D6).
 
 Proof status: `endpoint_prob_le`, `slow_prob_le` (and their row bounds `endpoint_row_le`,
 `slow_row_le`) are proved from the bound `g_s ≤ K ⟨v⟩^{-n}` (`visitRef_bounds`, `RefBound.lean`);
-`sum_cylinder_prob` is proved from the leaves `sum_cylinder_prob_geom` (geometry of the cylinders,
-Lipschitz freezing, Riemann sum) and `sum_cylinder_prob_transfer` (`g` to `f`), with `N⁻¹ ≤ d_*`.
+`sum_cylinder_prob` is proved from the leaf `sum_cylinder_prob_geom` (geometry of the cylinders,
+Lipschitz freezing, Riemann sum) and `sum_cylinder_prob_transfer` (`g` to `f`, proved from
+`referenceDensity_bounds`, `weight_bound` and `flux_free_lintegral_lt_top`), with `N⁻¹ ≤ d_*`.
 
 Main declarations: `pairProb`, `sum_cylinder_prob_geom`, `sum_cylinder_prob_transfer`,
 `sum_cylinder_prob`, `endpoint_prob_le`, `slow_prob_le`.
@@ -107,7 +109,152 @@ theorem sum_cylinder_prob_transfer :
             referenceDensity ϕ Cg W fin φ N t (q.1, q.2.2)) -
         ∫ t in Set.Icc a b, ∫ q : Pos × Pos × Pos,
           ‖q.2.1 - q.2.2‖ * f t (q.1, q.2.1) * f t (q.1, q.2.2)| ≤ C * (N : ℝ)⁻¹ := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Cb, Cσ, Csα, hrb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  obtain ⟨Cv, α, hV⟩ := vp_bounds_long ω hD.sign T hD.time_pos W n fin hD.datum
+  obtain ⟨Cw, hCw, hW⟩ := weight_bound ω hD.sign T hD.time_pos W n fin hD.datum
+  have hfin : ∫⁻ t in Set.Icc (0 : ℝ) T, ∫⁻ q : Pos × Pos × Pos,
+      ENNReal.ofReal (visitFluxFree W t q) < ⊤ := flux_free_lintegral_lt_top hD.datum hD.time_pos
+  have hWc : Continuous W := hD.datum.W_contDiff.continuous
+  have hWp := hD.datum.W_pos
+  have hΦint := visitFluxFree_integrable hWc hWp hfin
+  set P0 : ℝ := ∫ p, visitFluxFree W p.1 p.2
+    ∂((volume.restrict (Set.Icc (0 : ℝ) T)).prod (volume : Measure (Pos × Pos × Pos))) with hP0
+  have hP00 : 0 ≤ P0 := integral_nonneg fun p => visitFluxFree_nonneg hWp _ _
+  set K : ℝ := |Cb| * (|Cb| + |Cv|) * Cw ^ 2 with hK
+  set K2 : ℝ := (|Cb| + |Cv|) ^ 2 * Cw ^ 2 with hK2
+  refine ⟨K * P0, fun f φ hsol N hN a b ha hab hb => ?_⟩
+  have hf := hsol.solution
+  have hf0 := hsol.initial
+  have hφ := hsol.characteristic
+  obtain ⟨hgc, -, hg3⟩ := hrb f hf hf0 φ hφ N hN
+  have hVB := hV f hf hf0 φ hφ
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set G : ℝ → Pos × Pos × Pos → ℝ := fun t q =>
+    ‖q.2.1 - q.2.2‖ * g t (q.1, q.2.1) * g t (q.1, q.2.2) with hG
+  set F : ℝ → Pos × Pos × Pos → ℝ := fun t q =>
+    ‖q.2.1 - q.2.2‖ * f t (q.1, q.2.1) * f t (q.1, q.2.2) with hF
+  have hGc : Continuous (fun p : ℝ × (Pos × Pos × Pos) => G p.1 p.2) := by
+    have hgc' := hgc.continuous
+    simp only [hG]
+    fun_prop
+  have hFc : Continuous (fun p : ℝ × (Pos × Pos × Pos) => F p.1 p.2) := by
+    have hfc := hf.contDiff.continuous
+    simp only [hF]
+    fun_prop
+  -- pointwise bounds
+  have hpt : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ q : Pos × Pos × Pos,
+      ‖G t q - F t q‖ ≤ (K * (N : ℝ)⁻¹) * visitFluxFree W t q ∧ ‖G t q‖ ≤ K2 * visitFluxFree W t q ∧
+      ‖F t q‖ ≤ K2 * visitFluxFree W t q := by
+    intro t ht q
+    have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    obtain ⟨-, hpos, -, -, -, hdiff, hbd, -⟩ := hg3 t ht'
+    have hn := norm_nonneg (q.2.1 - q.2.2)
+    have key : ∀ x v : Pos, (|g t (x, v) - f t (x, v)| ≤
+          |Cb| * (N : ℝ)⁻¹ * (Cw * W (x - t • v, v))) ∧
+        (0 ≤ f t (x, v)) ∧ (0 ≤ g t (x, v)) ∧
+        (g t (x, v) ≤ |Cb| * (Cw * W (x - t • v, v))) ∧
+        (f t (x, v) ≤ |Cv| * (Cw * W (x - t • v, v))) := by
+      intro x v
+      obtain ⟨-, w1, -⟩ := hW f hf hf0 φ hφ t ht' x v
+      have hw := hD.datum.W_pos (x - t • v, v)
+      have hwt := hD.datum.W_pos (φ 0 t (x, v))
+      have hNi : 0 ≤ (N : ℝ)⁻¹ := by positivity
+      have d1 := hdiff (x, v)
+      have b1 := hbd (x, v)
+      have g0 := hpos (x, v)
+      have f0 := hf.nonneg t (x, v)
+      have vf := hVB.f_le t ht' (x, v)
+      unfold transportedWeight at d1 b1
+      have n1 := norm_nonneg (score g t (x, v))
+      have n2 := norm_nonneg (fderiv ℝ (g t) (x, v))
+      have n3 : 0 ≤ g t (x, v) * ‖score g t (x, v)‖ ^ 2 := by positivity
+      refine ⟨?_, f0, g0.le, ?_, ?_⟩
+      · refine d1.trans ?_
+        calc Cb * (N : ℝ)⁻¹ * W (φ 0 t (x, v)) ≤ |Cb| * (N : ℝ)⁻¹ * W (φ 0 t (x, v)) := by
+              gcongr; exact le_abs_self _
+          _ ≤ |Cb| * (N : ℝ)⁻¹ * (Cw * W (x - t • v, v)) := by gcongr
+      · calc g t (x, v) ≤ Cb * W (φ 0 t (x, v)) := by linarith
+          _ ≤ |Cb| * W (φ 0 t (x, v)) := by gcongr; exact le_abs_self _
+          _ ≤ |Cb| * (Cw * W (x - t • v, v)) := by gcongr
+      · calc f t (x, v) ≤ Cv * W (φ 0 t (x, v)) := vf
+          _ ≤ |Cv| * W (φ 0 t (x, v)) := by gcongr; exact le_abs_self _
+          _ ≤ |Cv| * (Cw * W (x - t • v, v)) := by gcongr
+    obtain ⟨d1, hf1, hg1, gb1, fb1⟩ := key q.1 q.2.1
+    obtain ⟨d2, hf2, hg2, gb2, fb2⟩ := key q.1 q.2.2
+    have hw1 := hD.datum.W_pos (q.1 - t • q.2.1, q.2.1)
+    have hw2 := hD.datum.W_pos (q.1 - t • q.2.2, q.2.2)
+    have hΦ : visitFluxFree W t q = ‖q.2.1 - q.2.2‖ * W (q.1 - t • q.2.1, q.2.1) *
+        W (q.1 - t • q.2.2, q.2.2) := rfl
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, hΦ]
+    have hCb0 := abs_nonneg Cb
+    have hCv0 := abs_nonneg Cv
+    have hNi : 0 ≤ (N : ℝ)⁻¹ := by positivity
+    have hCw0 := hCw.le
+    have hGt : G t q = ‖q.2.1 - q.2.2‖ * g t (q.1, q.2.1) * g t (q.1, q.2.2) := rfl
+    have hFt : F t q = ‖q.2.1 - q.2.2‖ * f t (q.1, q.2.1) * f t (q.1, q.2.2) := rfl
+    set a := W (q.1 - t • q.2.1, q.2.1) with ha
+    set b' := W (q.1 - t • q.2.2, q.2.2) with hb'
+    set u := ‖q.2.1 - q.2.2‖ with hu
+    set g1 := g t (q.1, q.2.1)
+    set g2 := g t (q.1, q.2.2)
+    set f1 := f t (q.1, q.2.1)
+    set f2 := f t (q.1, q.2.2)
+    refine ⟨?_, ?_, ?_⟩
+    · have e : G t q - F t q = u * ((g1 - f1) * g2 + f1 * (g2 - f2)) := by
+        rw [hGt, hFt]; ring
+      rw [e, abs_mul, abs_of_nonneg hn]
+      have h1 : |(g1 - f1) * g2 + f1 * (g2 - f2)| ≤
+          |Cb| * (N : ℝ)⁻¹ * (Cw * a) * (|Cb| * (Cw * b')) +
+            |Cv| * (Cw * a) * (|Cb| * (N : ℝ)⁻¹ * (Cw * b')) := by
+        refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+        · rw [abs_mul, abs_of_nonneg hg2]
+          exact mul_le_mul d1 gb2 hg2 (by positivity)
+        · rw [abs_mul, abs_of_nonneg hf1]
+          exact mul_le_mul fb1 d2 (abs_nonneg _) (by positivity)
+      calc u * |(g1 - f1) * g2 + f1 * (g2 - f2)|
+          ≤ u * (|Cb| * (N : ℝ)⁻¹ * (Cw * a) * (|Cb| * (Cw * b')) +
+            |Cv| * (Cw * a) * (|Cb| * (N : ℝ)⁻¹ * (Cw * b'))) := by gcongr
+        _ = (K * (N : ℝ)⁻¹) * (u * a * b') := by rw [hK]; ring
+    · rw [hGt, abs_of_nonneg (by positivity)]
+      calc u * g1 * g2 ≤ u * (|Cb| * (Cw * a)) * (|Cb| * (Cw * b')) := by gcongr
+        _ ≤ u * ((|Cb| + |Cv|) * (Cw * a)) * ((|Cb| + |Cv|) * (Cw * b')) := by gcongr <;> linarith
+        _ = K2 * (u * a * b') := by rw [hK2]; ring
+    · rw [hFt, abs_of_nonneg (by positivity)]
+      calc u * f1 * f2 ≤ u * (|Cv| * (Cw * a)) * (|Cv| * (Cw * b')) := by gcongr
+        _ ≤ u * ((|Cb| + |Cv|) * (Cw * a)) * ((|Cb| + |Cv|) * (Cw * b')) := by gcongr <;> linarith
+        _ = K2 * (u * a * b') := by rw [hK2]; ring
+  have hI : Set.Icc a b ⊆ Set.Icc (0 : ℝ) T := Set.Icc_subset_Icc ha hb
+  have hμ : (volume.restrict (Set.Icc a b)).prod (volume : Measure (Pos × Pos × Pos)) ≤
+      (volume.restrict (Set.Icc (0 : ℝ) T)).prod (volume : Measure (Pos × Pos × Pos)) :=
+    Measure.prod_mono (Measure.restrict_mono hI le_rfl) le_rfl
+  have hGi := (visitFluxFree_integrable_of_le hWc hWp hfin hGc.aestronglyMeasurable
+    (K := K2) (fun t ht q => (hpt t ht q).2.1)).mono_measure hμ
+  have hFi := (visitFluxFree_integrable_of_le hWc hWp hfin hFc.aestronglyMeasurable
+    (K := K2) (fun t ht q => (hpt t ht q).2.2)).mono_measure hμ
+  have hΦi := hΦint.mono_measure hμ
+  show |(∫ t in Set.Icc a b, ∫ q : Pos × Pos × Pos, G t q) -
+      ∫ t in Set.Icc a b, ∫ q : Pos × Pos × Pos, F t q| ≤ _
+  rw [← integral_prod (fun p : ℝ × (Pos × Pos × Pos) => G p.1 p.2) hGi,
+    ← integral_prod (fun p : ℝ × (Pos × Pos × Pos) => F p.1 p.2) hFi,
+    ← integral_sub hGi hFi, ← Real.norm_eq_abs]
+  have hNi : 0 ≤ (N : ℝ)⁻¹ := by positivity
+  have hK0 : 0 ≤ K := by rw [hK]; positivity
+  have hmem : ∀ᵐ p ∂((volume.restrict (Set.Icc a b)).prod
+      (volume : Measure (Pos × Pos × Pos))), p.1 ∈ Set.Icc (0 : ℝ) T :=
+    (Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Icc)).mono
+      fun p hp => hI hp
+  refine (norm_integral_le_of_norm_le (hΦi.const_mul (K * (N : ℝ)⁻¹)) ?_).trans ?_
+  · filter_upwards [hmem] with p hp
+    exact (hpt p.1 hp p.2).1
+  · rw [integral_const_mul]
+    calc K * (N : ℝ)⁻¹ * ∫ p, visitFluxFree W p.1 p.2
+          ∂((volume.restrict (Set.Icc a b)).prod (volume : Measure (Pos × Pos × Pos)))
+        ≤ K * (N : ℝ)⁻¹ * P0 := by
+          gcongr
+          exact integral_mono_measure hμ (ae_of_all _ fun p => visitFluxFree_nonneg hWp _ _) hΦint
+      _ = K * P0 * (N : ℝ)⁻¹ := by ring
 
 /-- **Sum of the cylinder probabilities** (rev3 L2089-2111, R3.6.4; B.6.4):
 `∑_j m_j = 2 ε² (𝒜(I) + O_D(d_*))` for both the upper and the lower tests. -/
