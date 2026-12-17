@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.VlasovPoisson
+public import CoulombCutoff.Infra.Flow.JointC1
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
@@ -43,8 +44,8 @@ give `C¹` (`contDiff_one_iff_fderiv` with `fderiv` of `ℝ × Phase` assembled 
 theorem characteristic_contDiff_one_joint {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {f : ℝ → Phase → ℝ}
     (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : IsVlasovCharacteristic ω f φ) :
-    ContDiff ℝ 1 (fun q : ℝ × Phase => φ 0 q.1 q.2) := by
-  sorry
+    ContDiff ℝ 1 (fun q : ℝ × Phase => φ 0 q.1 q.2) :=
+  hφ.contDiff_one_initial hω hf 0
 
 /-- **Joint differentiability of `∇φ_{0,t}(z)`** (B.2.8, G51; risk H). For a datum of `eq:data`, a
 classical solution with `f 0 = f_in` and its characteristics, `(t, z) ↦ ∇φ_{0,t}(z)` is
