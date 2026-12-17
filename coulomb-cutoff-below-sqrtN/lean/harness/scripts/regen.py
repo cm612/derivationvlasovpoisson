@@ -27,7 +27,7 @@ def compile_module(m):
     path = m.replace('.', '/')
     out = f'.lake/build/lib/lean/{path}'
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    r = subprocess.run(['lake', 'env', 'lean', '-o', out + '.olean', '-i', out + '.ilean',
+    r = subprocess.run(['lake', 'env', 'lean', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-o', out + '.olean', '-i', out + '.ilean',
                         path + '.lean'], capture_output=True, text=True)
     errs = [l for l in r.stdout.splitlines() if ': error' in l]
     return m, r.returncode, errs

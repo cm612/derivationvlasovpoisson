@@ -111,3 +111,22 @@ in FixedCoreDet) cannot supply it. The Leibniz rule for `P^l = N⁻¹ ∫_t^{t+l
 needs only continuity at the lower limit and local integrability. Change:
 `hU : ∃ δ > 0, ContinuousOn F (Set.Ioo (t - δ) (t + l + δ))` (a weaker hypothesis, so a stronger
 statement; the proof is still sorried and no other consumer exists).
+
+## 2026-12-17 — `MidSpeedCountStatement` (B.5.6): dyadic range widened to `C_c L^{-eSlow}`
+Reported by the ProofPaths prover (STATEMENT_ISSUE): `paths_of_pathcount` needs the partners
+contacted at a speed `w` just below `L^{-eSlow}`, the lowest speed counted by
+`PathCountStatement`. The initial phase distance of such a pair can be up to `L_T w`, where
+`L_T ≥ 1` is the data-dependent Lipschitz constant of the characteristics. So pairs with initial
+distance in `(2 L^{-eSlow}, L_T L^{-eSlow}]` were counted by neither black box. The paper says
+"initial phase distance `O(W)`", which covers them. Change: the dyadic cap
+`L^δ η 2^k ≤ L^{-eSlow}` became `≤ C_c L^{-eSlow}` (`C_c ≥ 1` is already quantified in the
+statement). `mid_speed_count` is still sorried and its route is unchanged. The extra bins cost
+`C_c³ η L^{-0.015}` in the sum. The prover's copy, `MidSpeedCountWideStatement`, has been deleted,
+and `paths_far_impulse` now takes `hm` only.
+
+## 2026-12-17 — Build options: `autoImplicit = false` in single-file checks
+`lake env lean` does not apply the lakefile's `leanOptions`, so the single-file checks allowed
+auto-bound implicits that `lake build` rejects (found in `Short/S3Product/ForceInner.lean`: two
+lemmas used `ω` unbound; fixed by adding `{ω : ℝ}`, which leaves the signature unchanged).
+`harness/scripts/regen.py` now passes `-DautoImplicit=false -DrelaxedAutoImplicit=false`, and
+a full scan of all modules with these options is running.

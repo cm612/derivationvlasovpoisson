@@ -92,6 +92,71 @@ theorem rate_exponent_inequality {β : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) 
       ∀ N : ℕ, 2 ≤ N →
         Real.log N * rStar β κ N ^ (-(min 4 (2 * r - 6))) + (N : ℝ) ^ (1 - a * (2 * r - 6)) ≤
           C * (N : ℝ) ^ (-((1 - 2 * alphaBeta β) * min 1 ((r - 3) / 2)) + 2 * ν) := by
-  sorry
+  have haZ : aZero β / 21 = 2 * alphaBeta β := by
+    unfold aZero aStar yExp alphaBeta
+    rcases le_total ((4 * β - 1) / 11) ((29 * β - 15) / 10) with h | h
+    · rw [max_eq_right h, max_eq_right (by linarith)]; ring
+    · rw [max_eq_left h, max_eq_left (by linarith)]; ring
+  have hα : alphaBeta β ≤ 1 / 4 := by
+    unfold alphaBeta
+    obtain ⟨h1, h2⟩ := hβ
+    apply max_le <;> linarith
+  set m' : ℝ := min 1 ((r - 3) / 2) with hm'
+  have hm0 : 0 ≤ m' := le_min zero_le_one (by linarith)
+  have hm1 : m' ≤ 1 := min_le_left _ _
+  have hm4 : min 4 (2 * r - 6) = 4 * m' := by
+    rw [hm', mul_min_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 4)]
+    congr 1 <;> ring
+  refine ⟨2 / (2 * r - 6) + 3, ν, by
+    have : 0 < 2 / (2 * r - 6) := div_pos (by norm_num) (by linarith)
+    linarith, hν, ?_⟩
+  intro a ha κ hκ
+  refine ⟨1 / ν + 1, ?_⟩
+  intro N hN
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+  have hN0 : (0 : ℝ) < N := by linarith
+  set E : ℝ := -((1 - 2 * alphaBeta β) * m') + 2 * ν with hE
+  have hNE : 0 < (N : ℝ) ^ E := Real.rpow_pos_of_pos hN0 _
+  -- rStar
+  have hr' : rStar β κ N ^ (-(min 4 (2 * r - 6))) =
+      (N : ℝ) ^ (-(m' * (1 - 2 * alphaBeta β - 10 * κ / 21))) := by
+    unfold rStar pLong lScale aExp
+    have h1 : ((N : ℝ) ^ (1 / 42 * (aZero β + 10 * κ))) ^ 2 =
+        (N : ℝ) ^ (2 * (1 / 42 * (aZero β + 10 * κ))) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le]; norm_num; ring_nf
+    have h2 : (N : ℝ) / (N : ℝ) ^ (2 * (1 / 42 * (aZero β + 10 * κ))) =
+        (N : ℝ) ^ (1 - 2 * (1 / 42 * (aZero β + 10 * κ))) := by
+      rw [Real.rpow_sub hN0, Real.rpow_one]
+    rw [← Real.rpow_mul hN0.le, h1, h2, ← Real.rpow_mul hN0.le, ← Real.rpow_mul hN0.le, hm4]
+    congr 1
+    have : aZero β = 21 * (2 * alphaBeta β) := by linarith
+    rw [this]; ring
+  rw [hr']
+  have hlog : Real.log N ≤ (N : ℝ) ^ ν / ν := Real.log_le_rpow_div hN0.le hν
+  have hx : ν + -(m' * (1 - 2 * alphaBeta β - 10 * κ / 21)) ≤ E := by
+    rw [hE]; obtain ⟨hk0, hk1⟩ := hκ
+    nlinarith [mul_nonneg hm0 hk0.le, mul_le_mul_of_nonneg_right hm1 hk0.le]
+  have t1 : Real.log N * (N : ℝ) ^ (-(m' * (1 - 2 * alphaBeta β - 10 * κ / 21))) ≤
+      (1 / ν) * (N : ℝ) ^ E := by
+    calc Real.log N * (N : ℝ) ^ (-(m' * (1 - 2 * alphaBeta β - 10 * κ / 21)))
+        ≤ ((N : ℝ) ^ ν / ν) * (N : ℝ) ^ (-(m' * (1 - 2 * alphaBeta β - 10 * κ / 21))) :=
+          mul_le_mul_of_nonneg_right hlog (Real.rpow_nonneg hN0.le _)
+      _ = (1 / ν) * (N : ℝ) ^ (ν + -(m' * (1 - 2 * alphaBeta β - 10 * κ / 21))) := by
+          rw [Real.rpow_add hN0]; ring
+      _ ≤ (1 / ν) * (N : ℝ) ^ E := by
+          gcongr
+  have hrr : 0 < 2 * r - 6 := by linarith
+  have ha2 : 2 + 3 * (2 * r - 6) ≤ a * (2 * r - 6) := by
+    have := mul_le_mul_of_nonneg_right ha hrr.le
+    rwa [add_mul, div_mul_cancel₀ _ hrr.ne'] at this
+  have hE1 : -1 ≤ E := by
+    rw [hE]
+    have hα0 : 0 ≤ alphaBeta β := le_trans (by obtain ⟨h1, _⟩ := hβ; linarith) (le_max_left _ _)
+    nlinarith [mul_le_mul_of_nonneg_right hm1 (by linarith : (0:ℝ) ≤ 1 - 2 * alphaBeta β),
+      mul_nonneg hm0 hα0]
+  have t2 : (N : ℝ) ^ (1 - a * (2 * r - 6)) ≤ (N : ℝ) ^ E :=
+    Real.rpow_le_rpow_of_exponent_le hN1 (by linarith)
+  have : (1 / ν) * (N : ℝ) ^ E + (N : ℝ) ^ E = (1 / ν + 1) * (N : ℝ) ^ E := by ring
+  linarith
 
 end CoulombCutoff

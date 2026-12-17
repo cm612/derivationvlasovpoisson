@@ -199,7 +199,7 @@ lemma decayMass_eq {c' : ℝ} (hc' : 0 < c') (C : ℝ) :
   (ENNReal.ofReal_toReal (decayMass_lt_top hc' C).ne).symm
 
 /-- Expectation of the triple sum (lower integral): `≤ V² N b²`. -/
-lemma lintegral_triple_sum_le (hω : ω ∈ ({1, -1} : Set ℝ)) {f : ℝ → Phase → ℝ}
+lemma lintegral_triple_sum_le {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {f : ℝ → Phase → ℝ}
     {t c' C : ℝ} (hc' : 0 < c') (hb : SlicedBounds ω f t c' C) {N : ℕ} (hN1 : 1 ≤ N) {b : ℝ}
     (hb0 : 0 < b) :
     ∫⁻ Z, ENNReal.ofReal (∑ i : Fin N, ∑ k ∈ Finset.univ.erase i,
@@ -280,7 +280,7 @@ lemma lintegral_triple_sum_le (hω : ω ∈ ({1, -1} : Set ℝ)) {f : ℝ → Ph
   congr 1; ring
 
 /-- Expectation of the diagonal sum (lower integral): `≤ 2 V ε⁻¹`. -/
-lemma lintegral_pair_sum_le (hω : ω ∈ ({1, -1} : Set ℝ)) {f : ℝ → Phase → ℝ}
+lemma lintegral_pair_sum_le {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {f : ℝ → Phase → ℝ}
     {t c' C : ℝ} (hc' : 0 < c') (hb : SlicedBounds ω f t c' C) {N : ℕ} (hN1 : 1 ≤ N) {b : ℝ}
     (hb0 : 0 < b) :
     ∫⁻ Z, ENNReal.ofReal (∑ i : Fin N, ∑ k ∈ Finset.univ.erase i, Lik ω b Z i k ^ 2)

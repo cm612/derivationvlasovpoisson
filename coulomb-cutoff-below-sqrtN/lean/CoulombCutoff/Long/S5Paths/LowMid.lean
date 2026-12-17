@@ -21,8 +21,10 @@ the exponents are `low_mid_exponent_std/ext` of B.5.12).  The low-speed clause i
 `initial_components_small` (B.5.3), clause 4 of `impulse_of_speed` (B.5.4) and the exponent
 comparison `L^δ η ≤ N^{-1/5}` (`delta_eta`, B.5.12).
 Differs from the paper: "`O(η)`-approach" is "within `C_c η`"; the dyadic speeds are
-`W_k = L^δ η 2^k ≤ L^{-eSlow}` in `MidSpeedCountStatement` and `W_k = L^{-eSlow} 2^{-k} ≥ L^δ η`
-in the sums.
+`W_k = L^δ η 2^k ≤ C_c L^{-eSlow}` in `MidSpeedCountStatement` (the factor `C_c ≥ 1` covers the
+contacts at speed just below `L^{-eSlow}`, the lowest speed of `PathCountStatement`, whose initial
+phase distance is up to `L_T L^{-eSlow}`, `L_T` the Lipschitz constant of the characteristics;
+widened by the orchestrator, see DEVLOG) and `W_k = L^{-eSlow} 2^{-k} ≥ L^δ η` in the sums.
 
 Main declarations: `MidSpeedCountStatement`, `mid_speed_count`, `low_mid_sum`, `low_mid_sum_ext`.
 -/
@@ -41,7 +43,7 @@ def MidSpeedCountStatement : Prop :=
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε →
       initialLaw fin N {Z₀ | ∃ i : Fin N, ∃ k : ℕ,
-          lScale N ^ deltaPath * etaScale β N * 2 ^ k ≤ lScale N ^ (-(rangeOf β).eSlow) ∧
+          lScale N ^ deltaPath * etaScale β N * 2 ^ k ≤ Cc * lScale N ^ (-(rangeOf β).eSlow) ∧
           CD * ((N : ℝ) * etaScale β N ^ 2 * (lScale N ^ deltaPath * etaScale β N * 2 ^ k) ^ 4 +
               Real.log N) <
             (Set.ncard {j : Fin N | j ≠ i ∧

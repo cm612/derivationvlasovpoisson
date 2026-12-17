@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S2Law.PropPaths
+public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -34,8 +35,22 @@ it); the near-label count is stated for every time `a ≤ ts` (its proof is one 
 `MultiplicityExtStatement` the second term of `D_*` is `N ρ (ρ')² U³ max(1, U/D_1)` without the
 constant of the joint probability (absorbed by `L^{0.005}`, as in `D_*`).
 
+Decomposition (sub-lemmas, each with its informal proof and risk in its docstring):
+* `visit_twice` from `visit_two_time` (two fixed times, `eq:disp`), `visit_close_time` (duration
+  of a close approach, inverse stability) and the mesh `visit_twice_of_two_time`;
+* `near_labels` is proved (`near_labels_aux`, `ProofPathsAux.lean`);
+* `multiplicity_ext_bound` from `visit_twice` by `multiplicity_ext_of_visit`;
+* `partner_of_estimates` from `partner_impulse_of_estimates` (impulse `o(ξ)` on all but
+  `O(ℳ log² N)` partners, `PartnerImpulseStatement`) and the Gronwall step `partner_of_impulse`;
+* `paths_of_pathcount` from `paths_far_impulse` (impulse `o(η)` from outside the time-zero
+  component, `PathsFarImpulseStatement`), the bootstrap `paths_stopped_of_impulse`
+  (`PathsStoppedStatement`) and the stopping-time argument `paths_of_stopped` (proved).
+`paths_far_impulse` uses `MidSpeedCountStatement` with initial phase distances up to
+`C_c L^{-eSlow}` (widened from `L^{-eSlow}`, see `LowMid.lean`).
+
 Main declarations: `VisitTwiceStatement`, `NearLabelsStatement`, `MultiplicityExtStatement`,
-`paths_extended_range`, `partner_of_estimates`, `paths_of_pathcount`, `paths_of_section5`.
+`paths_extended_range`, `partner_of_estimates`, `paths_of_pathcount`, `paths_of_section5`,
+`PathsStoppedStatement`, `paths_of_stopped`.
 -/
 
 @[expose] public section
@@ -63,10 +78,69 @@ def VisitTwiceStatement : Prop :=
         ENNReal.ofReal (C * (H * etaScale e.β N) * (H * r.xi e.β N H U) ^ 2 * U ^ 3 *
           max 1 (U / phaseDist zi zk))
 
-/-- rev3 L1982-2004 (B.5.11). Route: mesh of the two visit times, inverse stability, the two-time
-estimate of `eq:two` with `eq:disp`. -/
-theorem visit_twice : VisitTwiceStatement := by
+/-- **Two fixed visit times** (rev3 L1994-2001; B.5.11, sub-lemma of `visit_twice`): under the
+reference law `g_a` at the start, for elapsed times `s₁, s₂ ∈ [0, L_J]`:
+(1) `P(d(z, z_i) ≤ C_c U, x_{s₁}(z) ∈ B̄(p, ρ₁), x_{s₂}(z) ∈ B̄(q, ρ₂)) ≤ C (min(ρ₁, ρ₂) U)³`
+(one visit, bounded phase density, Liouville; the velocity ball has radius `O(U)` by Lipschitz
+stability); (2) for `s₁ ≠ s₂`, `P(x_{s₁}(z) ∈ B̄(p, ρ₁), x_{s₂}(z) ∈ B̄(q, ρ₂)) ≤
+C (ρ₁ ρ₂ / |s₁ - s₂|)³` ("`eq:disp` gives the same bound on the volume in velocity for any time
+separation": at the earlier time fix the position in a ball of radius `ρ_{earlier}`; by `eq:disp`
+the velocities reaching the later ball lie in a ball of radius `2ρ_{later}/(c |s₁ - s₂|)`).
+Risk: M (Liouville, Fubini in `(x, v)`, `DispersionHyp` from `PairSol.disp`). -/
+def VisitTwoTimeStatement : Prop :=
+  PathDet fun _ _ _ Cc C e U _ a LJ =>
+    e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+    ∀ zi : Phase, ∀ s₁ ∈ Set.Icc (0 : ℝ) LJ, ∀ s₂ ∈ Set.Icc (0 : ℝ) LJ, ∀ p q : Pos,
+    ∀ ρ₁ ρ₂ : ℝ, 0 ≤ ρ₁ → 0 ≤ ρ₂ →
+      vlasovMeasure e.g a {z | phaseDist z zi ≤ Cc * U ∧ ‖refPos e.φ a s₁ z - p‖ ≤ ρ₁ ∧
+          ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
+        ENNReal.ofReal (C * (min ρ₁ ρ₂ * U) ^ 3) ∧
+      (s₁ ≠ s₂ → vlasovMeasure e.g a {z | ‖refPos e.φ a s₁ z - p‖ ≤ ρ₁ ∧
+          ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
+        ENNReal.ofReal (C * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3))
+
+/-- rev3 L1994-2001 (B.5.11). Route: see `VisitTwoTimeStatement`. -/
+theorem visit_two_time : VisitTwoTimeStatement := by
   sorry
+
+/-- **Duration of a close approach of two reference paths** (rev3 L1990-1993; B.5.11, sub-lemma of
+`visit_twice`): for marks `z_i ≠ z_k` with `D_1 = d(z_i, z_k)`, the elapsed times `s ∈ [0, L_J]` at
+which `|x_s(z_i) - x_s(z_k)| ≤ r` have total length `≤ C r / D_1`.  Informal proof: if
+`r ≥ c' D_1` the whole interval (`L_J ≤ T`) suffices; otherwise inverse stability gives
+`d(φ z_i, φ z_k) ≥ D_1 / L_T`, so while the positions are within `r` the relative speed is
+`≥ D_1/(2 L_T)` and varies slowly (`|∇E| ≤ C`); projection on the relative velocity bounds each
+pass by `C r / D_1`, and passes are separated by a time `≥ c(T, ‖∇E‖)` (the relative velocity must
+turn), so there are `O(1 + T)` of them.  Risk: M. -/
+def VisitCloseTimeStatement : Prop :=
+  PathDet fun _ _ _ _ C e _ _ a LJ =>
+    ∀ zi zk : Phase, 0 < phaseDist zi zk → ∀ r : ℝ, 0 ≤ r →
+      MeasureTheory.volume {s ∈ Set.Icc (0 : ℝ) LJ |
+          ‖refPos e.φ a s zi - refPos e.φ a s zk‖ ≤ r} ≤
+        ENNReal.ofReal (C * r / phaseDist zi zk)
+
+/-- rev3 L1990-1993 (B.5.11). Route: see `VisitCloseTimeStatement`. -/
+theorem visit_close_time : VisitCloseTimeStatement := by
+  sorry
+
+/-- **The mesh of the two visit times** (rev3 L1985-2004; B.5.11): `visit_twice` from the fixed-time
+estimates.  Informal proof: mesh the visit time `t` of the tube of `i` with step `ρ/U` (relative
+speed of `j` and `i` is `≤ L_T C_c U`) and the visit time `t'` of the translated tube of `k` with
+step `ρ'/max(U, D_1)`; for dyadic `σ ≍ max(ρ/U, |t - t'|)` the reference positions of `i, k` at `t'`
+are within `C σ U` (`|e| ≤ C_c ρ`), so `visit_close_time` (with `r = CσU`) leaves
+`C (σU/ρ') max(1, U/D_1)` choices of `t'` and `C σU/ρ` choices of `t` per `t'`;
+`visit_two_time` (enlarged balls) gives `C (ρρ')³/σ³` per pair (clause (1) when `|t - t'| ≤ ρ/U`).
+The sum over dyadic `σ ≥ ρ/U` is dominated by `σ = ρ/U`: `C ρ (ρ')² U³ max(1, U/D_1)`.
+Risk: M (mesh bookkeeping; uses only the flow bounds of `vp_bounds_long` besides the two
+sub-lemmas). -/
+theorem visit_twice_of_two_time (h2 : VisitTwoTimeStatement) (hc : VisitCloseTimeStatement) :
+    VisitTwiceStatement := by
+  sorry
+
+/-- rev3 L1982-2004 (B.5.11). Route: mesh of the two visit times (`visit_twice_of_two_time`),
+inverse stability (`visit_close_time`), the two-time estimate with `eq:disp`
+(`visit_two_time`). -/
+theorem visit_twice : VisitTwiceStatement :=
+  visit_twice_of_two_time visit_two_time visit_close_time
 
 /-- **Number of nearby labels** (rev3 L1976-1978; B.5.11): in the extended range, up to the stops,
 outside probability `O(N^{-D})`, at every time `a ≤ ts` every `i` has at most `C L^{3.9}` labels
@@ -81,8 +155,8 @@ def NearLabelsStatement : Prop :=
 
 /-- rev3 L1976-1978 (B.5.11). Route: inverse stability up to the stops (`d(z_i(0), z_k(0)) ≲
 L^{-6.35}`), bounded phase density, binomial tail at time zero. -/
-theorem near_labels : NearLabelsStatement := by
-  sorry
+theorem near_labels : NearLabelsStatement :=
+  near_labels_aux
 
 /-- **Multiplicity in the extended range** (rev3 L2006-2016; B.5.11): for `67/120 < β`, `h < 3`,
 `ε ≤ l < Hξ`, `l ≤ b`, `W ≥ V`, after omitting `≤ C_c ℳ` possible partners (one set for all
@@ -105,14 +179,87 @@ def MultiplicityExtStatement : Prop :=
             N * (H * etaScale pd.β N) * (H * r.xi pd.β N H U) ^ 2 * U ^ 3 *
               max 1 (U / phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k)))
 
-/-- rev3 L2006-2016 (B.5.11). Route: `visit_twice`, deletion argument of `multiplicity_bound`. -/
-theorem multiplicity_ext_bound : MultiplicityExtStatement := by
+/-- **The deletion argument with the joint visit probability** (rev3 L2006-2016; B.5.11): the
+multiplicity in the extended range from `visit_twice`.  Informal proof (as `multiplicity_bound`,
+L1854-1868): before the individual stop `|e_j| ≤ Hξ`, and `e_k` (initial value `0`, Lipschitz
+`O(η)`, `|e_k| ≤ C H η = Cρ` on `J` up to the stops) has a net at precision `Hξ` on each smaller
+interval of `exp(O(F log N))` representatives `e`; an encounter of `j` with `k` within `l < Hξ`
+gives `|x_s(z_j) - x_s(z_k) - e(s)| ≤ C_c ρ'`, and `j` is a possible partner of `i`, so for fixed
+`i, k, e` the event of `j` is that of `VisitTwiceStatement` (probability
+`p ≤ C ρ (ρ')² U³ max(1, U/D_1)`).  Condition on `z_i` (product law at the start; transfer at
+local starts, `ℳ ≥ 𝒫`), remove disjoint groups of `m = ⌈D_ext⌉` neighbours of a centre satisfying a
+test (`D_ext = L^{0.005}(F + N ρ(ρ')²U³max(1,U/D_1))`): each group has probability
+`≤ (e N p/m)^m ≤ (e C L^{-0.005})^m`, and the choice of centre, interval and representative costs
+`exp(O(F log N)) ≤ exp(o(m log N))`; more than `C_c ℳ` removed labels has probability
+`e^{-c ℳ log N}`.  Risk: H (the same machinery as `multiplicity_bound`: Lemma `delete`, nets of
+representatives, transfer of laws). -/
+theorem multiplicity_ext_of_visit (hv : VisitTwiceStatement) : MultiplicityExtStatement := by
   sorry
+
+/-- rev3 L2006-2016 (B.5.11). Route: `visit_twice`, deletion argument of `multiplicity_bound`
+(`multiplicity_ext_of_visit`). -/
+theorem multiplicity_ext_bound : MultiplicityExtStatement :=
+  multiplicity_ext_of_visit visit_twice
 
 /-- The extended range (rev3 L1942-2018; B.5.11, Q23): the three estimates above. -/
 theorem paths_extended_range :
     VisitTwiceStatement ∧ NearLabelsStatement ∧ MultiplicityExtStatement :=
   ⟨visit_twice, near_labels, multiplicity_ext_bound⟩
+
+/-- Absolute impulse of `G/N`, `G = χ(2|·|/b) K_ε = K_ε - farKernelLong`, received by `i` on
+`[t₀, t₁]` from the labels `j ∈ P`, `j ≠ i` (rev3 L1586-1589, L1773, L1920-1924). -/
+noncomputable def gImpulseFrom {N : ℕ} (χ : ℝ → ℝ) (Kε : Pos → Pos) (b : ℝ)
+    (Φ : ℝ → Config N → Config N) (Z₀ : Config N) (i : Fin N) (P : Finset (Fin N))
+    (t₀ t₁ : ℝ) : ℝ :=
+  ∫ t in t₀..t₁, ∑ j ∈ P.erase i, (N : ℝ)⁻¹ *
+    ‖Kε ((Φ t Z₀ i).1 - (Φ t Z₀ j).1) - farKernelLong χ Kε b ((Φ t Z₀ i).1 - (Φ t Z₀ j).1)‖
+
+/-- **The impulse on a possible partner is `o(ξ)`** (rev3 L1790-1798, L1884-1912, L1976-1980;
+B.5.8, sub-lemma of `partner_of_estimates`): up to the stops, outside probability `O(N^{-D})`, for
+every scale and `i`, all but `C ℳ log² N` possible partners `j` receive, on every `[a, a + s]`
+reached before their individual stop, an absolute impulse of `G/N` at most `L^{-δ/8} ξ`.
+The bad event involves `C` (`PathProbC`). -/
+def PartnerImpulseStatement : Prop :=
+  PathProbC fun N pd _ _ Δ Cc C ts Z₀ =>
+    ∃ U H a LJ : ℝ, IsPathScale (rangeOf pd.β) N pd.T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+      C * (rangeOf pd.β).Mcal N H U * Real.log N ^ 2 <
+        (((pd.partners Z₀ Cc U H a LJ i).filter (fun j =>
+          ∃ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+            pd.BeforeIndivStop Z₀ a ((rangeOf pd.β).xi pd.β N H U) j s ∧
+            lScale N ^ (-(deltaPath / 8)) * (rangeOf pd.β).xi pd.β N H U <
+              gImpulseFrom pd.χ pd.Kε ((rangeOf pd.β).bsc N) pd.Φ Z₀ j Finset.univ a
+                (a + s))).card : ℝ)
+
+/-- rev3 L1752-1918, L1976-1980 (B.5.8). Informal proof: omit the very slow partners
+(`SlowPartnersStatement`, `≤ C_c ℳ`), the partners with impulse `> C_c L^{-δ/4} ξ` below the speed
+`V` (`ImpulseBelowVStatement`, pointwise in time), and for each of the `O(log² N)` tests `(l, W)`
+(dyadic `l ∈ [ε, b]`, dyadic `W ∈ [V, N²]`) the omitted set and the `< n ≤ ℳ + 1` remaining bad
+partners of `ThirdParticleConclusionStatement`.  For the others, each time of `[0, s]` with relative
+speed `≥ V` to `k` and `|X_j - X_k| ∈ [l, 2l]` (or `≤ ε`) is in an encounter of the test
+`(2l, W)` before the individual stop; contacts are sustained approaches (`contact_speed_stable`,
+`W ≥ V ≫ C_s η`), so `impulse_of_speed` (shells, ball) bounds the impulse per encounter by
+`C/(N l W)` and per test by `C L^{-0.005} ξ`; speeds `≥ N²` cost `O(η²/N)` (`faster_contacts`).
+In the extended range the `≤ C L^{3.9} + 1` labels `k` near `i` (`NearLabelsStatement`) meet `j`
+at speed `≳ U/C_c` and cost `C L^{3.9} η²/U ≤ C L^{-0.19} ξ` (clause 3 of `impulse_of_speed`).
+Sum: `(C_c L^{-δ/4} + C L^{-0.005} log² N + C L^{-0.19}) ξ ≤ L^{-δ/8} ξ` for large `N`.
+Risk: H. -/
+theorem partner_impulse_of_estimates (hs : SlowPartnersStatement) (hb : ImpulseBelowVStatement)
+    (ht : ThirdParticleConclusionStatement) (hn : NearLabelsStatement) :
+    PartnerImpulseStatement := by
+  sorry
+
+/-- **Gronwall up to the individual stop** (rev3 L1913-1918; B.5.8): `eq:partner` from the impulse
+bound and the far field.  Informal proof: for `j` outside the exceptions of
+`PartnerImpulseStatement`, `\dot e_j(s) = ∫_0^s (F_j - E(x_r(z_j)))`, with
+`F_j = E(X_j) + (far-field error) + (G/N part)`; the far-field error integrates to
+`≤ C L_J L^{-eFar} + (C/b² + C) C' e^{-c'𝒫} = o(ξ)` (`FarFieldTimesStatement`,
+`FarFieldKernelStatement`, `far_field_xi_std/ext`) and `|E(X_j) - E(x_r)| ≤ ‖∇E‖ |e_j(r)|`
+(`vp_bounds_long`).  Gronwall gives `|\dot e_j| = o(ξ)` before the individual stop, so by continuity
+the stop is not reached on `[0, min(L_J, ts - a)]`, and `|e_j(s)| ≤ L_J · o(ξ) ≤ C_c H ξ`
+(`L_J ≤ H` locally, `L_J = T`, `H = 1` globally).  Risk: M. -/
+theorem partner_of_impulse (hi : PartnerImpulseStatement) (hff : FarFieldTimesStatement)
+    (hfk : FarFieldKernelStatement) : PartnerStatement := by
+  sorry
 
 /-- **`eq:partner` from the estimates of §§5.4-5.5, 5.7** (rev3 L1752-1918, L1976-1980; B.5.8):
 the very slow partners (`SlowPartnersStatement`), the impulse below `V`
@@ -123,7 +270,167 @@ individual stop, and in the extended range the nearby labels (`NearLabelsStateme
 `near_cost_ext`) give `PartnerStatement`. -/
 theorem partner_of_estimates (hs : SlowPartnersStatement) (hb : ImpulseBelowVStatement)
     (ht : ThirdParticleConclusionStatement) (hn : NearLabelsStatement)
-    (hff : FarFieldTimesStatement) (hfk : FarFieldKernelStatement) : PartnerStatement := by
+    (hff : FarFieldTimesStatement) (hfk : FarFieldKernelStatement) : PartnerStatement :=
+  partner_of_impulse (partner_impulse_of_estimates hs hb ht hn) hff hfk
+
+/-- **The impulse from outside the time-zero component is `o(η)`** (rev3 L1613-1641, L1656-1669,
+L1688-1696; B.5.11, sub-lemma of `paths_of_pathcount`): up to the stops, outside probability
+`O(N^{-D})`, every `i` receives on `[0, ts]` an absolute impulse of `G/N` at most `L^{-δ/8} η`
+from the labels `j` outside its component of `initialGraph Z₀ N^{-1/5}`.  Informal proof: such `j`
+have `d(Z_i(0), Z_j(0)) > N^{-1/5}`, so every contact (`|X_i - X_j| ≤ b`) is at speed
+`w ≳ N^{-1/5} ≫ C_s η` and is a sustained approach (`contact_speed_stable` on sub-intervals of a
+small length `Δ'`, `O(1 + T/Δ')` contacts per pair).  Contacts at speed `≥ N²`:
+`faster_contacts`.  Speed in `[U, 2U]`, `L^{-eSlow} ≤ U ≤ N²`: the shell bounds of
+`impulse_of_speed` and `eq:pathcount` (`PathCountStatement`, global or local `J`, dyadic `l ∈ [ε, b]`)
+give `C L^{-δ} H η` per `(J, U, l)`, `O(L^{-δ} η log² N)` in total.  Speed `< L^{-eSlow}`: the
+initial phase distance is in `[L^δ η, C_c L^{-eSlow}]` and the reference paths approach within
+`C_c η`, so the mid-speed counts (`MidSpeedCountStatement`) and clause 3 of
+`impulse_of_speed` give `C Σ_W (η²/W)(N η² W⁴ + log N) = O(η (L^{-0.015} + L^{-δ} log N))`
+(`low_mid_sum`/`_ext`, `N η³ ≤ L^{14.175}`).  Risk: H. -/
+def PathsFarImpulseStatement : Prop :=
+  PathProb fun N pd _ _ _ _ ts Z₀ =>
+    ∃ i : Fin N, lScale N ^ (-(deltaPath / 8)) * etaScale pd.β N <
+      gImpulseFrom pd.χ pd.Kε ((rangeOf pd.β).bsc N) pd.Φ Z₀ i
+        (Finset.univ.filter fun j =>
+          ¬ (initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).Reachable i j) 0 ts
+
+/-- rev3 L1613-1669, L1688-1696 (B.5.11). Route: see `PathsFarImpulseStatement`. -/
+theorem paths_far_impulse (hpc : PathCountStatement) (hm : MidSpeedCountStatement) :
+    PathsFarImpulseStatement := by
+  sorry
+
+/-- **Proposition `paths` within the stops** (B.5.11, sub-lemma of `paths_of_pathcount`): there is
+a stop level `C_s` such that, outside probability `O(N^{-D})`, at no time `ts` up to which
+`λ ≤ Bp` and all errors are `≤ C_s η` does some error exceed `C_s η / 2`.  This is the content
+of the bootstrap of rev3 L1610-1626, L1920-1940 (`η_a = C_* 2^a η ≤ C_s η / 2` on every interval
+`a`); the continuity argument is `paths_of_stopped`. -/
+def PathsStoppedStatement : Prop :=
+  ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T : ℝ, 0 < T → ∀ β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25), ∀ c : ℝ, 0 < c →
+  ∀ C₀ : ℝ, ∀ κ ∈ Set.Ioo (0 : ℝ) (1 / 100000), ∀ B D : ℝ, 0 < B → 0 < D →
+  ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, IsLongDatum W n fin →
+  ∀ ϕ : Phase → ℝ, IsMollifier ϕ → ∀ Cg : ℝ, MollifierConstant ϕ Cg W fin → ∃ Cs C : ℝ, 0 < Cs ∧
+    ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
+      (β ≤ 67 / 120 ∨ DispersionHyp ω f T c) →
+      ∀ φ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f φ →
+      ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+      ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+        initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+            (∀ t ∈ Set.Icc (0 : ℝ) ts,
+              logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
+              ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
+            ∃ i, Cs / 2 * etaScale β N < phaseDist (Φ ts Z₀ i) (φ ts 0 (Z₀ i))} ≤
+          ENNReal.ofReal (C * (N : ℝ) ^ (-D))
+
+/-- The error `t ↦ d(Z_i(t), φ_{t,0}(Z_i(0)))` is continuous. -/
+theorem pathsAux_continuous_dist {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hφ : IsVlasovCharacteristic ω f φ) {N : ℕ} {Kε : Pos → Pos} {Φ : ℝ → Config N → Config N}
+    (hΦ : IsParticleFlow Kε Φ) (Z₀ : Config N) (i : Fin N) :
+    Continuous fun s => phaseDist (Φ s Z₀ i) (φ s 0 (Z₀ i)) := by
+  have h1 : Continuous fun s => Φ s Z₀ :=
+    continuous_iff_continuousAt.2 fun t => (hΦ.deriv Z₀ t).continuousAt
+  have h2 : Continuous fun s => φ s 0 (Z₀ i) :=
+    continuous_iff_continuousAt.2 fun t => (hφ.deriv 0 (Z₀ i) t).continuousAt
+  have h3 : Continuous fun s => Φ s Z₀ i := (continuous_apply i).comp h1
+  unfold phaseDist
+  fun_prop
+
+/-- **The stopping-time argument** (rev3 L1610-1612, "continuity and induction exclude the stop";
+B.5.11): `PathsStatement` from `PathsStoppedStatement` with `C = max(C, C_s)`.  If
+`λ < Bp` on `[0, t)` and some error exceeds `C_s η` at `t`, the first time `τ` at which some error
+reaches `C_s η` satisfies `0 < τ < t` (errors vanish at `0` and are continuous), all errors are
+`≤ C_s η` on `[0, τ]` and one equals `C_s η > C_s η / 2` at `τ`. -/
+theorem paths_of_stopped (h : PathsStoppedStatement) : PathsStatement := by
+  intro ω hω T hT β hβ c hc C₀ κ hκ B D hB hD W n fin hdat ϕ hϕ Cg hCg
+  obtain ⟨Cs, C, hCs, hmain⟩ := h ω hω T hT β hβ c hc C₀ κ hκ B D hB hD W n fin hdat ϕ hϕ Cg hCg
+  refine ⟨max C Cs, fun f hf hf0 hdisp φ hφ N hN Kε hK Φ hΦ => ?_⟩
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hη : 0 < etaScale β N := by
+    unfold etaScale cutoffScale
+    exact Real.rpow_pos_of_pos (mul_pos hN0 (Real.rpow_pos_of_pos hN0 _)) _
+  set η := etaScale β N with hηdef
+  set d : Config N → Fin N → ℝ → ℝ := fun Z₀ i s => phaseDist (Φ s Z₀ i) (φ s 0 (Z₀ i))
+    with hddef
+  have hcont : ∀ Z₀ i, Continuous (d Z₀ i) := fun Z₀ i => pathsAux_continuous_dist hφ hΦ Z₀ i
+  have hd0 : ∀ Z₀ i, d Z₀ i 0 = 0 := fun Z₀ i => by
+    simp [hddef, hΦ.zero, hφ.self, phaseDist]
+  have hsub : {Z₀ : Config N | ∃ t ∈ Set.Icc (0 : ℝ) T,
+      (∀ s ∈ Set.Ico (0 : ℝ) t,
+        logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin s Z₀ < B * pLong β κ N) ∧
+      ∃ i, max C Cs * η < phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))} ⊆
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+        (∀ t ∈ Set.Icc (0 : ℝ) ts,
+          logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
+          ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * η) ∧
+        ∃ i, Cs / 2 * η < phaseDist (Φ ts Z₀ i) (φ ts 0 (Z₀ i))} := by
+    rintro Z₀ ⟨t, ht, hlog, i₀, hi₀⟩
+    have hi₀' : Cs * η < d Z₀ i₀ t :=
+      lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_max_right _ _) hη.le) hi₀
+    set S : Set ℝ := Set.Icc 0 t ∩ ⋃ i, {s | Cs * η ≤ d Z₀ i s} with hSdef
+    have hSc : IsClosed S :=
+      isClosed_Icc.inter (isClosed_iUnion_of_finite fun i =>
+        isClosed_le continuous_const (hcont Z₀ i))
+    have htS : t ∈ S := ⟨⟨ht.1, le_rfl⟩, Set.mem_iUnion.2 ⟨i₀, hi₀'.le⟩⟩
+    have hSne : S.Nonempty := ⟨t, htS⟩
+    have hSbdd : BddBelow S := ⟨0, fun s hs => hs.1.1⟩
+    set τ := sInf S with hτdef
+    have hτS : τ ∈ S := hSc.csInf_mem hSne hSbdd
+    have hτle : τ ≤ t := csInf_le hSbdd htS
+    have hbelow : ∀ s ∈ Set.Ico 0 τ, ∀ i, d Z₀ i s < Cs * η := by
+      intro s hs i
+      by_contra hcon
+      have : s ∈ S := ⟨⟨hs.1, hs.2.le.trans hτle⟩, Set.mem_iUnion.2 ⟨i, not_lt.1 hcon⟩⟩
+      exact absurd (csInf_le hSbdd this) (not_le.2 hs.2)
+    have hτpos : 0 < τ := by
+      rcases (Set.mem_iUnion.1 hτS.2) with ⟨i, hi⟩
+      by_contra hcon
+      have hτ0 : τ = 0 := le_antisymm (not_lt.1 hcon) hτS.1.1
+      have : Cs * η ≤ d Z₀ i 0 := by rw [← hτ0]; exact hi
+      rw [hd0] at this
+      exact absurd this (not_le.2 (mul_pos hCs hη))
+    -- the bound at `τ` by continuity from the left
+    have hatτ : ∀ i, d Z₀ i τ ≤ Cs * η := by
+      intro i
+      have hcl : τ ∈ closure (Set.Ico 0 τ) := by
+        rw [closure_Ico hτpos.ne]; exact ⟨hτpos.le, le_rfl⟩
+      have hclosed : IsClosed {s | d Z₀ i s ≤ Cs * η} := isClosed_le (hcont Z₀ i) continuous_const
+      exact hclosed.closure_subset_iff.2 (fun s hs => (hbelow s hs i).le) hcl
+    have hτlt : τ < t := by
+      refine lt_of_le_of_ne hτle fun hτt => ?_
+      have := hatτ i₀
+      rw [hτt] at this
+      linarith
+    refine ⟨τ, ⟨hτS.1.1, hτle.trans ht.2⟩, fun s hs => ⟨(hlog s ⟨hs.1, lt_of_le_of_lt hs.2 hτlt⟩).le,
+      fun i => ?_⟩, ?_⟩
+    · rcases lt_or_eq_of_le hs.2 with h | h
+      · exact (hbelow s ⟨hs.1, h⟩ i).le
+      · rw [h]; exact hatτ i
+    · rcases (Set.mem_iUnion.1 hτS.2) with ⟨i, hi⟩
+      refine ⟨i, lt_of_lt_of_le ?_ hi⟩
+      nlinarith [mul_pos hCs hη]
+  calc initialLaw fin N _ ≤ initialLaw fin N _ := measure_mono hsub
+    _ ≤ ENNReal.ofReal (C * (N : ℝ) ^ (-D)) :=
+        hmain f hf hf0 hdisp φ hφ N hN Kε hK Φ hΦ
+    _ ≤ ENNReal.ofReal (max C Cs * (N : ℝ) ^ (-D)) :=
+        ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _)
+          (Real.rpow_pos_of_pos hN0 _).le)
+
+/-- **The bootstrap on intervals of length `Δ`** (rev3 L1610-1626, L1920-1940; B.5.11).
+Informal proof: fix `m_D` (`InitialComponentsStatement`), `C'_{m_D}` (`GroupMotionStatement` for
+`r ≤ m_D`, force constant from `IsCutoffKernel`), then `Δ` small (`contact_speed_stable`) and `C_*`
+large with `(1 + C'_{m_D})(Δ + 1/C_*) < 1/4`, `C_s = 2 C_* 2^{⌈T/Δ⌉}`; apply the probabilistic
+statements with `(B, C_s, Δ)`.  On interval `a` (error `< η_a/2` at its start,
+`η_a = C_* 2^a η`) form groups by joining initial marks within `200 L_T η_a` (inside components of
+`initialGraph Z₀ N^{-1/5}`, so `≤ m_D` members).  External accelerations of a group: far field
+(`FarFieldTimesStatement`, `FarFieldKernelStatement`: `O(Δ L^{-eFar}) = o(η)` integrated), the
+`G/N` impulse from outside the component (`PathsFarImpulseStatement`, `o(η)`) and from the other
+groups of the component (`≤ m_D`, speed `≥ 100 η_a`, clause 4 of `impulse_of_speed`:
+`C_{m_D} η²/η_a`).  Lemma `group` bounds the velocity error increase by
+`C'_{m_D}(Δ η_a + η) + o(η)`, the position error increases by `≤ Δ η_a`, so the error stays
+`< 3η_a/4 + o(η) < η_a` on interval `a` and is `< η_{a+1}/2` at its end; hence `≤ C_s η / 2`
+up to `ts`.  Risk: H. -/
+theorem paths_stopped_of_impulse (hg : GroupMotionStatement) (hff : FarFieldTimesStatement)
+    (hfk : FarFieldKernelStatement) (hc : InitialComponentsStatement)
+    (hfi : PathsFarImpulseStatement) : PathsStoppedStatement := by
   sorry
 
 /-- **Proposition `paths` from `eq:pathcount`** (rev3 L1920-1940 and the reduction L1574-1669;
@@ -131,8 +438,9 @@ B.5.11): Lemma `group`, the far field, the time-zero components, the mid speeds 
 estimate (for `rangeOf β`, both ranges) give `PathsStatement`. -/
 theorem paths_of_pathcount (hg : GroupMotionStatement) (hff : FarFieldTimesStatement)
     (hfk : FarFieldKernelStatement) (hc : InitialComponentsStatement)
-    (hm : MidSpeedCountStatement) (hpc : PathCountStatement) : PathsStatement := by
-  sorry
+    (hm : MidSpeedCountStatement) (hpc : PathCountStatement) : PathsStatement :=
+  paths_of_stopped (paths_stopped_of_impulse hg hff hfk hc
+    (paths_far_impulse hpc hm))
 
 /-- **Proposition 6 from the statements of §5** (B.5.11): the composition of
 `partner_of_estimates`, `pathcount_of_partner` and `paths_of_pathcount`. -/

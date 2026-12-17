@@ -259,6 +259,7 @@ public import CoulombCutoff.Long.S5Paths.Partner
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S5Paths.Pathtube
 public import CoulombCutoff.Long.S5Paths.ProofPaths
+public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
@@ -282,6 +283,7 @@ public import CoulombCutoff.Long.S7Fluct.Pairings
 public import CoulombCutoff.Long.S7Fluct.BallCount
 public import CoulombCutoff.Long.S7Fluct.HighFreq
 public import CoulombCutoff.Long.S7Fluct.Shear
+public import CoulombCutoff.Long.S7Fluct.ShearAux
 public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S1Intro.Remark2i
