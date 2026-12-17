@@ -7,6 +7,9 @@ public import CoulombCutoff.Long.S3Shift.RowsB
 public import CoulombCutoff.Long.S3Shift.Quadrows
 public import CoulombCutoff.Long.S3Shift.Det
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFlow
+public import CoulombCutoff.Long.S4Pair.FixedCoreOrigAux
+public import CoulombCutoff.Long.S4Pair.FixedCoreNewAux
+public import CoulombCutoff.Long.S3Shift.Inverse
 
 /-!
 # The fixed-time clause of Proposition 5: the good set in the original variables (B.2.1)
@@ -49,7 +52,38 @@ theorem fixedCore_continuousAt_bPlusRow {ω T β c C₀ κ : ℝ} {χ : ℝ → 
     (hΨ : IsParticleFlow Kε Ψ) (t : ℝ) (Z : Config N) (i : Fin N) :
     ContinuousAt (fun s => (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
       (cutoffScale β N) (mLong β κ N) s (Ψ (s - t) Z) i) t := by
-  sorry
+  have hω : ω = 1 ∨ ω = -1 := by
+    rcases hD.ω_mem with h | h
+    · exact Or.inl h
+    · exact Or.inr (by simpa using h)
+  have hN : (0 : ℝ) < N := by exact_mod_cast (lt_of_lt_of_le (by norm_num) hS.two_le)
+  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hN _
+  have hΨc : Continuous (Function.uncurry Ψ) :=
+    (IsParticleFlow.long_facts hε hS.kernel hΨ).2.1
+  have hφc := IsVlasovCharacteristic.continuous hω hS.sol hS.char
+  have hZ : Continuous (fun s : ℝ => Ψ (s - t) Z) :=
+    hΨc.comp (by fun_prop : Continuous fun s : ℝ => (s - t, Z))
+  have hpath : ∀ k : Fin N, Continuous (fun p : ℝ × ℝ =>
+      (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).pathAt p.1 (-p.2)
+        ((Ψ (p.1 - t) Z) k)) := by
+    intro k
+    have hk : Continuous (fun p : ℝ × ℝ => (Ψ (p.1 - t) Z) k) :=
+      (continuous_apply k).comp (hZ.comp continuous_fst)
+    exact hφc.comp ((by fun_prop : Continuous fun p : ℝ × ℝ => p.1 + -p.2).prodMk
+      (continuous_fst.prodMk hk))
+  refine Continuous.continuousAt ?_
+  unfold AvgCtx.bPlusRow AvgCtx.bPlusPair
+  refine continuous_finsetSum _ fun k _ => ?_
+  refine Continuous.mul continuous_const ?_
+  refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' ?_ 0 _
+  have hR : Continuous (fun p : ℝ × ℝ =>
+      ‖(shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).relPos p.1 (-p.2)
+        ((Ψ (p.1 - t) Z) i) ((Ψ (p.1 - t) Z) k)‖) := by
+    unfold AvgCtx.relPos
+    exact ((continuous_fst.comp (hpath i)).sub (continuous_fst.comp (hpath k))).norm
+  have hχc : Continuous χ := hD.profile.contDiff.continuous
+  refine Continuous.mul (hχc.comp (hR.div_const _)) ?_
+  refine Continuous.inv₀ (by fun_prop) fun p => by positivity
 
 /-- **The good set in the original variables** (rev3 L962-1071; B.2.1 (a)); see the module
 docstring.  Informal proof: `G` is `ShiftGood` (constants `C_σ ≥ 1` of `eq:rowsB`, exponent
@@ -83,6 +117,131 @@ theorem fixedCore_origGood :
           OccupationCondition β C₁ (K * C₂) (tl t Z) ∧
           (t ∈ Ioo (0 : ℝ) T → ∀ Ψ : ℝ → Config N → Config N, IsParticleFlow Kε Ψ →
             e.CutoffNear Cb cc N Ψ t Z) := by
-  sorry
+  obtain ⟨Kv, hKv, Hv⟩ := velocityChange_exists
+  refine ⟨Kv, hKv, ?_⟩
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨c₁₀, θ, σv, Kd, h1, h2, h3, Hv'⟩ :=
+    Hv ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb
+  obtain ⟨σh, c0h, hσh, hc0h, HH⟩ := H_row_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb
+  refine ⟨c₁₀, θ, min σv σh, h1, h2, lt_min h3 hσh, ?_⟩
+  intro c₁ hc₁ hc₁le cc hcc hccle σ hσ hσle CΛ C₁ C₂
+  obtain ⟨-, Hv2⟩ := Hv' c₁ hc₁ hc₁le cc hcc hccle
+  obtain ⟨cr, hcr, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂
+  obtain ⟨cq, hcq, HQ⟩ := quadrows_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂
+  have hcm : 0 < min cr (min cq c0h) := lt_min hcr (lt_min hcq hc0h)
+  refine ⟨min cr (min cq c0h) / 2, by positivity, ?_⟩
+  intro A hA
+  have hA1 : (1 : ℝ) ≤ A + 1 := by linarith
+  obtain ⟨CσR, NR, HR'⟩ := HR σ hσ (A + 1) hA1
+  obtain ⟨NQ, HQ'⟩ := HQ (A + 1) hA1
+  obtain ⟨NH, HH'⟩ := HH σ hσ (hσle.trans (min_le_right _ _)) CΛ C₁ C₂ (A + 1) hA1
+  obtain ⟨NI, HI⟩ := shiftImage_of_good ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb σ
+    (max 1 |CσR|) (min cr (min cq c0h)) C₁ C₂ CΛ hcm
+  obtain ⟨NV1, HV1⟩ := Hv2 σ hσ (hσle.trans (min_le_left _ _)) (max 1 |CσR|)
+  obtain ⟨NV2, HV2⟩ := Hv2 σ hσ (hσle.trans (min_le_left _ _)) (2 * max 1 |CσR|)
+  have hβ : 1 / 2 ≤ β := hD.β_mem.1
+  have hκ : 0 ≤ κ := hD.κ_mem.1.le
+  obtain ⟨N1, hN1⟩ := eventually_atTop.1
+    ((fixedCoreNew_tendsto_pLong hβ hκ).eventually_ge_atTop (Real.log 3))
+  refine ⟨max 1 |CσR|, max (max (max NR NQ) (max NH NI)) (max (max NV1 NV2) N1), ?_⟩
+  intro f φ N Kε hS hN e he tl htl t ht
+  subst he
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNR, hNQ⟩, ⟨hNH, hNI⟩⟩, ⟨⟨hNV1, hNV2⟩, hN1'⟩⟩ := hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hN2 : 2 ≤ N := hS.two_le
+  have hN1pos : 1 ≤ N := le_trans (by norm_num) hN2
+  have eR := HR' f φ hLS N hNR t ht
+  have eQ := HQ' f φ hLS N hNQ t ht
+  have eH := HH' f φ hLS N hNH t ht
+  set p := pLong β κ N with hp
+  have hpN := hN1 N hN1'
+  have h3 : ENNReal.ofReal (Real.exp (-((A + 1) * p))) +
+      ENNReal.ofReal (Real.exp (-((A + 1) * p))) + ENNReal.ofReal (Real.exp (-((A + 1) * p))) ≤
+      ENNReal.ofReal (Real.exp (-(A * p))) := by
+    rw [← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le,
+      ← ENNReal.ofReal_add (by positivity) (Real.exp_pos _).le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : Real.exp (-((A + 1) * p)) = Real.exp (-p) * Real.exp (-(A * p)) := by
+      rw [← Real.exp_add]; congr 1; ring
+    have h2 : (3 : ℝ) * Real.exp (-p) ≤ 1 := by
+      have : Real.exp (Real.log 3) ≤ Real.exp p := Real.exp_le_exp.2 hpN
+      rw [Real.exp_log (by norm_num)] at this
+      rw [Real.exp_neg, ← div_eq_mul_inv, div_le_one (Real.exp_pos _)]
+      linarith
+    rw [h1]
+    nlinarith [Real.exp_pos (-(A * p)), Real.exp_pos (-p)]
+  obtain ⟨G, hGm, hG⟩ := fixedCoreOrig_good_set _ eR eQ eH
+  refine ⟨G, hGm.trans h3, ?_⟩
+  intro Z hZ hocc
+  have htl' : ∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N,
+      (∀ i, ‖(tl t Z i).2 - (Z i).2‖ ≤ c₁ * cutoffScale β N / mLong β κ N) ∧
+      IsVelocityChange (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε Cb
+        (cutoffScale β N) cc (mLong β κ N) t Z (tl t Z) := htl
+  obtain ⟨⟨pr1, pr2, pr3, pr4⟩, ⟨pq1, pq2⟩, ph⟩ := hG Z hZ hocc
+  have hCσ : CσR ≤ max 1 |CσR| := (le_abs_self _).trans (le_max_right _ _)
+  have hL0 : 0 < lScale N := fixedCore_lScale_pos hN1pos
+  have hL1 : 1 ≤ lScale N := fixedCore_one_le_lScale hN1pos
+  have hm0 : 0 < mLong β κ N := Real.rpow_pos_of_pos hL0 _
+  have hM0 : 0 < M1Long β N := Real.rpow_pos_of_pos hL0 _
+  have hε0 : 0 ≤ cutoffScale β N := fixedCoreNew_cutoffScale_nonneg β N
+  have hexp : ∀ c', min cr (min cq c0h) ≤ c' →
+      lScale N ^ (-c') ≤ lScale N ^ (-(min cr (min cq c0h))) := fun c' h =>
+    Real.rpow_le_rpow_of_exponent_le hL1 (neg_le_neg h)
+  have hy1 : 0 ≤ mLong β κ N * M1Long β N := (mul_pos hm0 hM0).le
+  have hy2 : 0 ≤ mLong β κ N ^ 2 * M1Long β N / cutoffScale β N :=
+    div_nonneg (mul_nonneg (sq_nonneg _) hM0.le) hε0
+  have hbp : ∀ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
+      (cutoffScale β N) (mLong β κ N) t Z i ≤
+      max 1 |CσR| * lScale N ^ σ * (mLong β κ N * M1Long β N) := fun i =>
+    fixedCoreNew_mono_sigma hCσ hy1 (pr4 i)
+  have hSG : ShiftGood (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) β κ Cb σ
+      (max 1 |CσR|) (min cr (min cq c0h)) C₁ C₂ t Z :=
+    ⟨hocc, fun i => fixedCoreNew_mono_sigma hCσ hy1 (pr1 i), hbp,
+      fun i => fixedCoreNew_mono_sigma hCσ hy2 (pr2 i),
+      fun i => (pr3 i).trans (hexp _ (min_le_left _ _)),
+      pq1.trans (mul_le_mul_of_nonneg_right (hexp _ (min_le_of_right_le (min_le_left _ _)))
+        (fixedCoreNew_pLong_nonneg _ _ _)),
+      pq2⟩
+  have hHrow : ∀ i, ∑ k ∈ Finset.univ.erase i,
+      Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+        (bHatEnl (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
+          (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z i) (Z k) ≤
+        lScale N ^ (-(min cr (min cq c0h))) := fun i =>
+    (ph i).trans (hexp _ (min_le_of_right_le (min_le_right _ _)))
+  obtain ⟨hcut, -, hη, hOccT⟩ := HV1 f φ hLS N hNV1 Kε hS.kernel t ht C₁ C₂ Z (tl t Z) hocc hbp
+    (htl' t ht Z).1 (htl' t ht Z).2
+  have hrel : ∀ i, (tl t Z i).1 = (Z i).1 ∧ (tl t Z i).2 = (Z i).2 +
+      velocityShift (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε (mLong β κ N) t
+        (tl t Z) i := fun i =>
+    ⟨((htl' t ht Z).2 i).1, by rw [((htl' t ht Z).2 i).2, hcut, one_smul]⟩
+  obtain ⟨hinv, himg⟩ := HI f φ hLS N hNI Kε hS.kernel t ht Z (tl t Z) hSG hHrow hrel hη
+  refine ⟨hinv, himg, hOccT, ?_⟩
+  intro hIoo Ψ hΨ
+  show ∀ᶠ s in 𝓝 t, shiftCutoff (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb
+    (cutoffScale β N) cc (mLong β κ N) s (Ψ (s - t) Z) = 1
+  have hlt : ∀ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
+      (cutoffScale β N) (mLong β κ N) t (Ψ (t - t) Z) i <
+      2 * max 1 |CσR| * lScale N ^ σ * (mLong β κ N * M1Long β N) := by
+    intro i
+    rw [sub_self, hΨ.zero]
+    have hpos : 0 < max 1 |CσR| * lScale N ^ σ * (mLong β κ N * M1Long β N) :=
+      mul_pos (mul_pos (lt_of_lt_of_le one_pos (le_max_left _ _))
+        (Real.rpow_pos_of_pos hL0 _)) (mul_pos hm0 hM0)
+    have := hbp i
+    nlinarith
+  have hall : ∀ᶠ s in 𝓝 t, ∀ i,
+      (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
+        (cutoffScale β N) (mLong β κ N) s (Ψ (s - t) Z) i <
+        2 * max 1 |CσR| * lScale N ^ σ * (mLong β κ N * M1Long β N) :=
+    Filter.eventually_all.2 fun i =>
+      (fixedCore_continuousAt_bPlusRow hD hS Cb hΨ t Z i).eventually (Iio_mem_nhds (hlt i))
+  filter_upwards [hall, Ioo_mem_nhds hIoo.1 hIoo.2] with s hs hsI
+  have hsT : s ∈ Icc (0 : ℝ) T := ⟨hsI.1.le, hsI.2.le⟩
+  exact (HV2 f φ hLS N hNV2 Kε hS.kernel s hsT C₁ ((N : ℝ) / Real.log 2) (Ψ (s - t) Z)
+    (tl s (Ψ (s - t) Z)) (fixedCoreOrig_occ_trivial β C₁ hN2 _) (fun i => (hs i).le)
+    (htl' s hsT _).1 (htl' s hsT _).2).1
 
 end CoulombCutoff
