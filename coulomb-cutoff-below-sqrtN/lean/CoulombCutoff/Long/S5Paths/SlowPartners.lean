@@ -27,7 +27,7 @@ Differs from the paper: `o(ξ)` is `≤ C_c L^{-δ/4} ξ`; the indicator `1_{Hη
 the time integral and kept there; `C` of the kernel is the comparison constant `C_c`; `T`, `a ≤ ts`
 are made explicit (the start is reached before the stop).
 
-Main declarations: `slowKernel`, `slowEvent`, `slow_partners_fixed` (leaf), `slow_partners_excluded`,
+Main declarations: `slowKernel`, `slowEvent`, `slow_partners_local`, `slow_partners_global` (leaves), `slow_partners_excluded`,
 `slow_kernel_bounds`, `impulseEvent`, `impulse_below_V_fixed` (leaf), `impulse_below_V`.
 The union over the `O(N²)` starts and `eq:transfer` are `initialLaw_scale_union`
 (`SlowPartnersAux`).
@@ -76,96 +76,164 @@ def slowEvent {N : ℕ} (pd : PathData N) (Cc U H a LJ : ℝ) (Z₀ : Config N) 
         ‖refPos pd.φ a s (pd.Φ a Z₀ j) - refPos pd.φ a s (pd.Φ a Z₀ k)‖ ≤
           Cc * H * etaScale pd.β N)).card : ℝ)
 
-/-- **Very slow partners at a fixed start, product law** (rev3 L1752-1771; B.5.9): for the marks `Z`
-of the product law `μ_a^{⊗N}` at the start `a ∈ [0, T]` (`Φ = id`, so that `Φ_a Z = Z`), with
-probability `≤ C N^{-D} e^{-B p}` no scale with start `(U, H, a)` has a label `i` with more than
-`C_c ℳ` possible partners having a very slow encounter.
+/-- The global scales of `IsPathScale` (first disjunct): `H = 1`, `a = 0`, `L_J = T`,
+`U = L^{-eSlow} 2^k ≤ R`. -/
+def IsGlobalPathScale (r : PathRange) (N : ℕ) (T U H a LJ : ℝ) : Prop :=
+  H = 1 ∧ a = 0 ∧ LJ = T ∧ (∃ k : ℕ, U = lScale N ^ (-r.eSlow) * 2 ^ k) ∧ U ≤ r.Rsc N
 
-Informal proof (risk H, see the caveat at the end): condition on `z_i` and apply Lemma `forest` (B.2.5) to the possible
-partners `j` of `i`: by `eq:pathtube` the probability of `eq:possible` is `A = C H³ U min(U³,1) η²` and
-the conditional probability that `j` has a very slow encounter `d(z_j, z_k) ≤ C S`,
-`min_J |x_s(z_j) - x_s(z_k)| ≤ C H η` is `π = C H³ S⁴ η²` (again `eq:pathtube`, `W = S`, `l = Hη`);
-`Nπ ≲ L^{-7}` and `N² A π/ℳ = o(1)` (numerology of B.5.12) so that the forest estimate gives the
-budget `C_c ℳ` outside probability `e^{-c ℳ}`.  Caveat: for the local scales `ℳ = 𝒫 max(U,1) ≥ 𝒫`
-dominates `p = L^{a}`, `a ≤ 5.0052 < 5.008`, so `e^{-cℳ} ≤ C N^{-D} e^{-B p}`; for the global scales
-`ℳ ≥ 𝒫 L^{-0.47} = L^{4.54} < p`, and the printed argument does not by itself beat the transfer cost
-`e^{B p}` (the paper's accounting of `P_*` in Lemma `forest` for these scales must be checked: the
-leaf may need the forest parameter `P_* ≍ 𝒫` and a budget `C_c ℳ + 𝒫`-type slack).  The union over
-the `O(N²)` starts and `eq:transfer` are done in `slow_partners_excluded`. -/
-def SlowPartnersFixedStatement : Prop :=
+/-- The local scales of `IsPathScale` (second disjunct), see rev3 L1672-1686. -/
+def IsLocalPathScale (r : PathRange) (N : ℕ) (T Δ U H a LJ : ℝ) : Prop :=
+  (∃ k : ℕ, U = r.Rsc N * 2 ^ k) ∧ U ≤ (N : ℝ) ^ 2 ∧ H = r.Rsc N / min U 1 ∧
+    (∃ q p : ℕ, a = q * Δ + p * H ∧ (p : ℝ) * H < Δ ∧ a + LJ ≤ (q + 1) * Δ) ∧
+    0 ≤ LJ ∧ LJ ≤ H ∧ a + LJ ≤ T
+
+/-- `IsPathScale` is the disjunction of the global and the local scales. -/
+theorem isPathScale_iff (r : PathRange) (N : ℕ) (T Δ U H a LJ : ℝ) :
+    IsPathScale r N T Δ U H a LJ ↔
+      IsGlobalPathScale r N T U H a LJ ∨ IsLocalPathScale r N T Δ U H a LJ :=
+  Iff.rfl
+
+/-- **Very slow partners at a fixed local start, product law** (rev3 L1752-1771; B.5.9): for the
+marks `Z` of the product law `μ_a^{⊗N}` at the start `a ∈ [0, T]` (`Φ = id`, so that `Φ_a Z = Z`),
+with probability `≤ C N^{-D} e^{-B p}` no LOCAL scale with start `(U, H, a)` has a label `i` with
+more than `C_c ℳ` possible partners having a very slow encounter.
+
+Informal proof (risk M): condition on `z_i` and apply Lemma `forest` (B.2.5) to the possible
+partners `j` of `i`: by `eq:pathtube` the probability of `eq:possible` is `A = C H³ U min(U³,1) η²`
+and the conditional probability that `j` has a very slow encounter `d(z_j, z_k) ≤ C S`,
+`min_J |x_s(z_j) - x_s(z_k)| ≤ C H η` is `π = C H³ S⁴ η²` (again `eq:pathtube`, `W = S`,
+`l = Hη`); `Nπ ≲ L^{-7}` and `N² A π/ℳ = o(1)` (numerology of B.5.12) so that the forest estimate
+gives the budget `C_c ℳ` outside probability `e^{-c ℳ}`.  At local scales `ℳ = 𝒫 max(U,1) ≥ 𝒫`
+dominates `p = L^{a}`, `a ≤ 5.0052 < 5.008`, so `e^{-cℳ} ≤ C N^{-D} e^{-B p}`: this absorbs the
+transfer cost `e^{B p}` of `eq:transfer`.  Paper: L1748-1750, L1752-1771.  The union over the
+`O(N²)` starts and `eq:transfer` are done in `slow_partners_excluded`. -/
+def SlowPartnersLocalStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ B Δ Cc D : ℝ, 0 < B → 0 < Δ → 1 ≤ Cc → 0 < D → ∃ C : ℝ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → ∀ U H a : ℝ, a ∈ Set.Icc (0 : ℝ) T →
       Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a)
-        {Z | ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ ∃ i : Fin N,
+        {Z | ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ ∃ i : Fin N,
           slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ,
             fun _ Z => Z⟩ : PathData N) Cc U H a LJ Z i} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)))
 
-/-- rev3 L1752-1771 (B.5.9), leaf; see `SlowPartnersFixedStatement` (risk M). -/
-theorem slow_partners_fixed : SlowPartnersFixedStatement := by
+/-- rev3 L1752-1771 (B.5.9), leaf for the local scales; see `SlowPartnersLocalStatement`
+(risk M). -/
+theorem slow_partners_local : SlowPartnersLocalStatement := by
   sorry
 
-/-- rev3 L1752-1771 (B.5.9). Route: `eq:pathtube`, Lemma `forest` (B.2.5) at the fixed start
-(`slow_partners_fixed`), union over the `O(N²)` starts (`scaleFamily`) and `eq:transfer`
-(`initialLaw_scale_union`), `λ(a) ≤ B p` up to the stop. -/
+/-- **Very slow partners at the global scales, initial law** (rev3 L1748-1750, L1752-1771; B.5.9):
+at the global scales (`H = 1`, `a = 0`, `L_J = T`) the marks `Φ_0(Z₀) = Z₀` are i.i.d. under
+`initialLaw`, so no transfer is needed and probability `≤ C N^{-D}` suffices.
+
+Informal proof (risk M): as for `slow_partners_local` (`eq:pathtube`, Lemma `forest` B.2.5 with
+`Φ_0 = id`, product law `f_in^{⊗N}` directly), without `e^{-Bp}`: the forest budget `C_c ℳ` with
+`ℳ ≳ L^{4.54}` gives `e^{-cℳ} ≤ C N^{-D}`; the numerology `N π ≲ L^{-7}`,
+`N² A π/ℳ = o(1)` of B.5.12 is the same. -/
+def SlowPartnersGlobalStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Cc D : ℝ, 1 ≤ Cc → 0 < D → ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+      initialLaw fin N {Z₀ | ∃ U H a LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧
+          ∃ i : Fin N,
+            slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+              PathData N) Cc U H a LJ Z₀ i} ≤
+        ENNReal.ofReal (C * (N : ℝ) ^ (-D))
+
+/-- rev3 L1748-1750, L1752-1771 (B.5.9), leaf for the global scales; see
+`SlowPartnersGlobalStatement` (risk M). -/
+theorem slow_partners_global : SlowPartnersGlobalStatement := by
+  sorry
+
+/-- rev3 L1752-1771 (B.5.9). Route: split by `IsPathScale`.  Local scales: `eq:pathtube`, Lemma
+`forest` (B.2.5) at the fixed start (`slow_partners_local`), union over the `O(N²)` starts
+(`scaleFamily`) and `eq:transfer` (`initialLaw_scale_union`), `λ(a) ≤ B p` up to the stop.  Global
+scales: `slow_partners_global` under `initialLaw` directly (no transfer). -/
 theorem slow_partners_excluded : SlowPartnersStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
-  obtain ⟨C₁, hC₁⟩ := slow_partners_fixed ω T β c C₀ κ χ W n fin ϕ Cg hP B Δ Cc (D + 2) hB hΔ hCc
+  obtain ⟨C₁, hC₁⟩ := slow_partners_local ω T β c C₀ κ χ W n fin ϕ Cg hP B Δ Cc (D + 2) hB hΔ hCc
     (by linarith)
+  obtain ⟨C₂, hC₂⟩ := slow_partners_global ω T β c C₀ κ χ W n fin ϕ Cg hP Cc D hCc hD
   set Q : ℝ := (⌈T / Δ⌉₊ : ℝ) + 1 with hQ
   set K : ℝ := 1 + 3 * Q * (Δ + 2) with hK
   have hQ0 : 0 ≤ Q := by positivity
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨K * max C₁ 0, ?_⟩
+  refine ⟨K * max C₁ 0 + max C₂ 0, ?_⟩
   intro f φ N Kε hS Φ hΦ
   have hN2 := hS.two_le
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
   set S : ℝ → ℝ → ℝ → Set (Config N) := fun U H a =>
-    {Z | ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ ∃ i : Fin N,
+    {Z | ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ ∃ i : Fin N,
       slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ,
         fun _ Z => Z⟩ : PathData N) Cc U H a LJ Z i} with hSdef
   have hglue := initialLaw_scale_union hP hS hΦ B Cs Δ hΔ S
     (max C₁ 0 * (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N)))
     (fun U H a _ ha => (hC₁ f φ N Kε hS U H a ha).trans (ENNReal.ofReal_le_ofReal (by
       gcongr; exact le_max_left _ _)))
-  refine le_trans (measure_mono ?_) (hglue.trans (ENNReal.ofReal_le_ofReal ?_))
-  · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
-    exact ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, ⟨LJ, hscale, i, hi⟩⟩
-  · have hcard := scaleFamily_card_le (rangeOf β) N T Δ
-    have hcard' : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤ K * (N : ℝ) ^ 2 := by
-      have h1 : (⌈Δ * N⌉₊ : ℝ) + 1 ≤ (Δ + 2) * N := by
-        have := Nat.ceil_lt_add_one (show 0 ≤ Δ * (N : ℝ) by positivity)
-        nlinarith
-      have h2 : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤
-          N + 3 * N * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) := by exact_mod_cast hcard
-      refine h2.trans ?_
-      have h3 : (N : ℝ) * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) ≤ N * (Q * ((Δ + 2) * N)) := by
-        gcongr
-      have h4 : (N : ℝ) ≤ N ^ 2 := by nlinarith
-      nlinarith [mul_nonneg hN0.le hQ0]
-    have hpw : (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹ := by
-      rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0, Real.rpow_neg hN0.le (2 : ℝ),
-        Real.rpow_two]
-    have he := Real.exp_pos (B * pLong β κ N)
-    have hee : Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N)) = 1 := by
-      rw [← Real.exp_add]; simp
-    calc ((scaleFamily (rangeOf β) N T Δ).card : ℝ) * (Real.exp (B * pLong β κ N) *
-          (max C₁ 0 * (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))))
-        ≤ (K * (N : ℝ) ^ 2) * (Real.exp (B * pLong β κ N) *
-          (max C₁ 0 * (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N)))) := by
+  have hloc : initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+      ∃ U H a LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+        slowEvent pd Cc U H a LJ Z₀ i} ≤
+      ENNReal.ofReal (K * max C₁ 0 * (N : ℝ) ^ (-D)) := by
+    refine le_trans (measure_mono ?_) (hglue.trans (ENNReal.ofReal_le_ofReal ?_))
+    · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
+      exact ⟨ts, hts, hbs, U, H, a, LJ, Or.inr hscale, hats, ⟨LJ, hscale, i, hi⟩⟩
+    · have hcard := scaleFamily_card_le (rangeOf β) N T Δ
+      have hcard' : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤ K * (N : ℝ) ^ 2 := by
+        have h1 : (⌈Δ * N⌉₊ : ℝ) + 1 ≤ (Δ + 2) * N := by
+          have := Nat.ceil_lt_add_one (show 0 ≤ Δ * (N : ℝ) by positivity)
+          nlinarith
+        have h2 : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤
+            N + 3 * N * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) := by exact_mod_cast hcard
+        refine h2.trans ?_
+        have h3 : (N : ℝ) * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) ≤ N * (Q * ((Δ + 2) * N)) := by
           gcongr
-      _ = K * max C₁ 0 * (N : ℝ) ^ (-D) := by
-          rw [hpw]
-          have : (N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹ = 1 := by field_simp
-          calc K * (N : ℝ) ^ 2 * (Real.exp (B * pLong β κ N) *
-                (max C₁ 0 * ((N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹) * Real.exp (-(B * pLong β κ N))))
-              = K * max C₁ 0 * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) *
-                (Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N))) := by ring
-            _ = _ := by rw [this, hee]; ring
+        have h4 : (N : ℝ) ≤ N ^ 2 := by nlinarith
+        nlinarith [mul_nonneg hN0.le hQ0]
+      have hpw : (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹ := by
+        rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0,
+          Real.rpow_neg hN0.le (2 : ℝ), Real.rpow_two]
+      have he := Real.exp_pos (B * pLong β κ N)
+      have hee : Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N)) = 1 := by
+        rw [← Real.exp_add]; simp
+      calc ((scaleFamily (rangeOf β) N T Δ).card : ℝ) * (Real.exp (B * pLong β κ N) *
+            (max C₁ 0 * (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))))
+          ≤ (K * (N : ℝ) ^ 2) * (Real.exp (B * pLong β κ N) *
+            (max C₁ 0 * (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N)))) := by
+            gcongr
+        _ = K * max C₁ 0 * (N : ℝ) ^ (-D) := by
+            rw [hpw]
+            have : (N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹ = 1 := by field_simp
+            calc K * (N : ℝ) ^ 2 * (Real.exp (B * pLong β κ N) *
+                  (max C₁ 0 * ((N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹) * Real.exp (-(B * pLong β κ N))))
+                = K * max C₁ 0 * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) *
+                  (Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N))) := by ring
+              _ = _ := by rw [this, hee]; ring
+  have hglob : initialLaw fin N {Z₀ | ∃ U H a LJ : ℝ,
+      IsGlobalPathScale (rangeOf β) N T U H a LJ ∧ ∃ i : Fin N, slowEvent pd Cc U H a LJ Z₀ i} ≤
+      ENNReal.ofReal (max C₂ 0 * (N : ℝ) ^ (-D)) :=
+    (hC₂ f φ N Kε hS Φ hΦ).trans (ENNReal.ofReal_le_ofReal (by
+      gcongr; exact le_max_left _ _))
+  have hpos : (0 : ℝ) ≤ (N : ℝ) ^ (-D) := by positivity
+  calc _ ≤ initialLaw fin N ({Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+        ∃ U H a LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+          slowEvent pd Cc U H a LJ Z₀ i} ∪
+        {Z₀ | ∃ U H a LJ : ℝ,
+          IsGlobalPathScale (rangeOf β) N T U H a LJ ∧ ∃ i : Fin N, slowEvent pd Cc U H a LJ Z₀ i}) := by
+        refine measure_mono ?_
+        rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
+        rcases hscale with hg | hl
+        · right
+          exact ⟨U, H, a, LJ, hg, i, hi⟩
+        · exact Or.inl ⟨ts, hts, hbs, U, H, a, LJ, hl, hats, i, hi⟩
+    _ ≤ _ := (measure_union_le _ _).trans ((add_le_add hloc hglob).trans (by
+        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+        exact ENNReal.ofReal_le_ofReal (by nlinarith)))
 
 /-- **The kernel `B`** (rev3 L1773-1790; B.5.9): `N sup_z ∫ B dμ ≲ H b + N H³ η⁴ V³` and
 `‖B‖_∞ ≲ (N H η²)⁻¹ + η²/S`, `μ = g_a dz` the reference law at the start. -/

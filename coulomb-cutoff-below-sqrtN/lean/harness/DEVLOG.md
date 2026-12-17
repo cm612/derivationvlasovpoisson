@@ -181,3 +181,13 @@ L959, "the same estimates with any fixed enlargement of the support". The new st
 stronger than before (`bPair ≤ bPairEnl`, `jPair ≤ jPairEnl`), so `quadrows_bound` (sorried)
 claims more. The consumers (`ShiftGood.half`, `shiftImage_of_good`, `fixedCore_origGood`) compile
 unchanged. `det_expansion` is still sorried.
+
+### 2026-12-17 — §5 slow partners: leaf re-split (orchestrator, non-frozen)
+
+The agent leaf `slow_partners_fixed` (μ_a^{⊗N}-probability ≤ C N^{-D} e^{-Bp} at every start)
+was too strong at global starts (a = 0, ℳ ≈ L^{4.54} < p): the printed proof (rev3 L1748-1750)
+uses there the independence of the initial marks, with no transfer cost. Replaced by
+`slow_partners_local` (local scales, `IsLocalPathScale`, bound C N^{-D} e^{-Bp}, absorbed since
+ℳ ≥ 𝒫) and `slow_partners_global` (global scales, `IsGlobalPathScale`, under `initialLaw` directly,
+bound C N^{-D}). `IsPathScale ↔ IsGlobalPathScale ∨ IsLocalPathScale` holds by `Iff.rfl`. The frozen
+`SlowPartnersStatement` is unchanged and `slow_partners_excluded` is proved from the two leaves.
