@@ -152,3 +152,12 @@ deterministic §3 statements (`det_expansion`, `shiftImage_of_good`, `exp_linear
 `transfer_through_change`) carry `C₁` only through `ShiftGood`/`ShiftImage` and are unchanged.
 §6 already had `0 < C₁`. All changes are weaker statements; the proofs of the consumers are being
 repaired.
+
+## 2026-12-17 — `trajectory_constant_lower_bound` (B.6.7): `4 ≤ C₀` added
+Reported by the §6.1 prover (STATEMENT_ISSUE). The statement asks for a lower bound on any constant
+`C` for which `ℙ(ℰ_N > Cη) ≤ C' N^{-D}` holds for all kernels of the class
+`IsCutoffKernel ω ε C₀`. For `C₀` below the universal constant of `eq:core` (for example
+`C₀ < 0`) the class is empty, so the hypothesis is vacuous and the conclusion false (take `C = 0`).
+Change: `4 ≤ C₀ →` after `∀ C₀ : ℝ,`. With it the class contains `maxCutoffKernel`
+(`maxCutoffKernel_isCutoffKernel`, constant 4; `IsCutoffKernel` is monotone in `C₀`). This is a
+weaker statement; the proof is sorried and the statement has no consumer.

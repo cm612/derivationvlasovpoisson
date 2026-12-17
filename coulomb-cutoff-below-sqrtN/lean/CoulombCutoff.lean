@@ -273,6 +273,7 @@ public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S6Visits.Parameters
 public import CoulombCutoff.Long.S6Visits.Flux
 public import CoulombCutoff.Long.S6Visits.Cylinders
+public import CoulombCutoff.Long.S6Visits.RefBound
 public import CoulombCutoff.Long.S6Visits.SumProb
 public import CoulombCutoff.Long.S6Visits.Concentration
 public import CoulombCutoff.Long.S6Visits.Grid
