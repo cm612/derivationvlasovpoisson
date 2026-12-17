@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S2Law.Conventions
+public import CoulombCutoff.Long.S2Law.ParametersAux
 
 /-!
 # The exponent inequalities `eq:largecost` and the occupation condition (rev3 §2.2)
@@ -56,7 +57,99 @@ theorem largecost_inequalities {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ)
       (N : ℝ) * mLong β κ N ^ 3 ≤ lScale N ^ (-c) ∧
       mLong β κ N ^ 3 / cutoffScale β N ^ 2 ≤ lScale N ^ (-c) * pLong β κ N ∧
       pLong β κ N ≤ lScale N ^ (5.2082 : ℝ) := by
-  sorry
+  refine ⟨κ / 10, by linarith [hκ.1], fun N hN => ?_⟩
+  obtain ⟨hx, hx1, hlN, hlε, hlη, hlM, hlp, hlτ, hlm, hlM1, hlA⟩ := largecost_logs β κ hN
+  have H := largecost_exponents hβ hκ
+  dsimp only at H
+  obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩ := H
+  set ℓ := Real.log (lScale N) with hℓ
+  have hℓ0 : 0 ≤ ℓ := Real.log_nonneg hx1
+  have hNp : (0 : ℝ) < N := by exact_mod_cast hN
+  have hεp : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+  have hηp : 0 < etaScale β N := Real.rpow_pos_of_pos (mul_pos hNp hεp) _
+  have hMp : 0 < MLong β N := by unfold MLong; positivity
+  have hpp : 0 < pLong β κ N := Real.rpow_pos_of_pos hx _
+  have htp : 0 < tauLong β κ N := Real.rpow_pos_of_pos hx _
+  have hmp : 0 < mLong β κ N := Real.rpow_pos_of_pos hx _
+  have hM1p : 0 < M1Long β N := Real.rpow_pos_of_pos hx _
+  have hAp : 0 < AStarLong β κ N := Real.rpow_pos_of_pos hx _
+  have hcp : 0 < lScale N ^ (-(κ / 10)) := Real.rpow_pos_of_pos hx _
+  have hlc : Real.log (lScale N ^ (-(κ / 10))) = -(κ / 10) * ℓ := Real.log_rpow hx _
+  have P := fun (E : ℝ) (h : 0 ≤ E) => mul_nonneg h hℓ0
+  have hne : ∀ {A : ℝ}, 0 < A → A ≠ 0 := fun h => h.ne'
+  have hNe := hNp.ne'
+  have hεe := hεp.ne'; have hηe := hηp.ne'; have hMe := hMp.ne'; have hpe := hpp.ne'
+  have hte := htp.ne'; have hme := hmp.ne'; have hM1e := hM1p.ne'; have hAe := hAp.ne'
+  have hce := hcp.ne'
+  have S : ∀ (A B : ℝ), 0 < A → 0 < B → Real.log A ≤ Real.log B → A ≤ B :=
+    fun A B hA hB h => (Real.log_le_log_iff hA hB).1 h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e1)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e2)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e3)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e4)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e5)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e6)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e7)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e8)]
+  · refine S _ _ (by positivity) (by positivity) ?_
+    simp only [Real.log_mul, Real.log_div, Real.log_pow, Real.log_inv, ne_eq, pow_eq_zero_iff,
+      mul_eq_zero, inv_eq_zero, hNe, hεe, hηe, hMe, hpe, hte, hme, hM1e, hAe, hce, false_and,
+      or_self, not_false_eq_true, OfNat.ofNat_ne_zero, hlc, hlN, hlε, hlη, hlM, hlp, hlτ, hlm,
+      hlM1, hlA]
+    push_cast
+    linarith [P _ (sub_nonneg.2 e9)]
+  · rw [lScale] at *
+    have := Real.rpow_le_rpow_of_exponent_le hx1 e10
+    exact this
 
 /-- **Validity of `eq:occ` for the independent characteristics** (rev3 L656-663, R3.2.6; B.2.11,
 D8): for every `C₁, D > 0` there are `C₂, C_D` such that, outside an `initialLaw`-set of outer

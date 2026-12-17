@@ -3,6 +3,8 @@ module
 public import CoulombCutoff.Long.S2Law.PropLog
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Bounds
+public import CoulombCutoff.Long.S2Law.LogDerivativeAux
+public import CoulombCutoff.Long.S2Law.TransferAux
 
 /-!
 # The logarithmic ratio and its canonical decomposition (rev3 `eq:log`, `eq:U`, `eq:canonical`)
@@ -70,7 +72,125 @@ theorem logRatio_deriv_long :
       (∀ σ : ℝ, 0 < σ → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
         |longRcal ω f (referenceDensity ϕ Cg W fin φ N) Kε t Z| ≤
           Cσ σ * (N : ℝ) ^ (1 + σ) * (cutoffScale β N)⁻¹ ^ 2) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₀
+  obtain ⟨Cb, Cσb, Csα, hb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  obtain ⟨C1, α, hV⟩ := vp_bounds_long ω hD.sign T hD.time_pos W n fin hD.datum
+  refine ⟨Cg, fun σ => Cσb σ * (1 + |C₀| + |C1|), ?_⟩
+  intro f φ hS N hN Kε hK Φ hΦ
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.sign
+  obtain ⟨h1, -, h3⟩ := hb f hS.solution hS.initial φ hS.characteristic N hN
+  have hVB := hV f hS.solution hS.initial φ hS.characteristic
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hK' : IsCutoffKernel ω (cutoffScale β N) (max C₀ 0) Kε :=
+    ⟨hK.odd, hK.eq_outside, fun x y => (hK.lipschitz x y).trans (by gcongr; exact le_max_left _ _)⟩
+  have hC0 : 0 ≤ max C₀ 0 := le_max_right _ _
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  have hTt : ∀ t ∈ Set.Icc (0 : ℝ) T, t ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  refine ⟨?_, ?_, ?_⟩
+  · -- initial bound
+    have hae : ∀ᵐ Z₀ ∂(initialLaw fin N), ∀ i, 0 < fin (Z₀ i) := by
+      have hi : ∀ᵐ z ∂(initialMeasure fin), 0 < fin z := by
+        unfold initialMeasure
+        rw [ae_withDensity_iff (f := fun z => ENNReal.ofReal (fin z)) (ENNReal.measurable_ofReal.comp hD.datum.measurable_fin)]
+        filter_upwards with z hz
+        exact ENNReal.ofReal_pos.1 (pos_iff_ne_zero.2 hz)
+      have : IsFiniteMeasure (initialMeasure fin) :=
+        isFiniteMeasure_withDensity_ofReal hD.datum.integrable.2
+      refine ae_all_iff.2 fun i => ?_
+      exact (Measure.tendsto_eval_ae_ae (μ := fun _ : Fin N => initialMeasure fin)
+        (i := i)).eventually hi
+    filter_upwards [hae] with Z₀ hZ
+    have hg0 := (h3 0 ⟨by norm_num, by linarith [hD.time_pos]⟩).2.2.2.1
+    have hgp := (h3 0 ⟨by norm_num, by linarith [hD.time_pos]⟩).2.1
+    have hlog : logRatio Φ g fin 0 Z₀ = ∑ i, (Real.log (fin (Z₀ i)) - Real.log (g 0 (Z₀ i))) := by
+      unfold logRatio
+      rw [hΦ.zero, jointDensity_zero hΦ, Real.log_prod fun i _ => (hZ i).ne',
+        Real.log_prod fun i _ => (hgp _).ne', Finset.sum_sub_distrib]
+    rw [hlog]
+    have hCg := hD.mollifierConstant.1
+    have hterm : ∀ i, Real.log (fin (Z₀ i)) - Real.log (g 0 (Z₀ i)) ≤ Cg / N := by
+      intro i
+      have h1 : fin (Z₀ i) ≤ (1 + Cg * (N : ℝ)⁻¹) * g 0 (Z₀ i) := by
+        have := hg0 (Z₀ i)
+        have hpos : 0 < 1 + Cg * (N : ℝ)⁻¹ := by positivity
+        rw [div_le_iff₀ hpos] at this
+        linarith
+      rw [← Real.log_div (hZ i).ne' (hgp _).ne']
+      have h2 : fin (Z₀ i) / g 0 (Z₀ i) ≤ 1 + Cg * (N : ℝ)⁻¹ := by
+        rw [div_le_iff₀ (hgp _)]; linarith
+      calc Real.log (fin (Z₀ i) / g 0 (Z₀ i)) ≤ Real.log (1 + Cg * (N : ℝ)⁻¹) :=
+            Real.log_le_log (div_pos (hZ i) (hgp _)) h2
+        _ ≤ 1 + Cg * (N : ℝ)⁻¹ - 1 := Real.log_le_sub_one_of_pos (by positivity)
+        _ = Cg / N := by ring
+    calc _ ≤ ∑ _i : Fin N, Cg / (N : ℝ) := Finset.sum_le_sum fun i _ => hterm i
+      _ = Cg := by simp; field_simp
+  · -- derivative
+    intro Z₀ t ht
+    have hJ : ∀ s, jointDensity Φ fin s (Φ s Z₀) = ∏ i, fin (Z₀ i) :=
+      fun s => jointDensity_comp_flow hε hC0 hK' hΦ fin s Z₀
+    have ht' : t ∈ Set.Ioo (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hgc : ∀ s t z, g s (φ s t z) = g t z := by
+      intro s t z
+      simp only [hg, referenceDensity]
+      rw [hS.characteristic.comp hω hS.solution] 
+    have heq := transport_eq_of_const_char (f := f) hS.solution hS.characteristic h1 hgc
+    have hev : (fun s => logRatio Φ g fin s Z₀) =ᶠ[nhds t]
+        fun s => Real.log (∏ i, fin (Z₀ i)) - ∑ i, Real.log (g s ((Φ s Z₀) i)) := by
+      filter_upwards [Ioo_mem_nhds ht'.1 ht'.2] with s hs
+      have hs' := (h3 s (Set.Ioo_subset_Icc_self hs)).2.1
+      simp only [logRatio, hJ]
+      rw [Real.log_prod fun i _ => (hs' _).ne']
+    have hderiv : ∀ i, HasDerivAt (fun s => Real.log (g s ((Φ s Z₀) i)))
+        (inner ℝ (score g t ((Φ t Z₀) i))
+          (particleForce Kε (Φ t Z₀) i - selfField ω f t ((Φ t Z₀) i).1)) t := fun i =>
+      hasDerivAt_log_along h1 heq ((h3 t (hTt t ht)).2.1 _)
+        (((hasDerivAt_pi.1 (hΦ.deriv Z₀ t)) i)) rfl
+    have hsum := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hderiv i)
+    refine HasDerivAt.congr_of_eventuallyEq ?_ hev
+    exact (hsum.const_sub (Real.log (∏ i, fin (Z₀ i)))).congr_deriv (by simp [longRcal])
+  · -- bound
+    intro σ hσ t ht Z
+    have hM : ∀ x, ‖Kε x‖ ≤ (1 + |C₀|) * (cutoffScale β N)⁻¹ ^ 2 :=
+      fun x => cutoffKernel_norm_le hD.sign hε hK x
+    have hε1 : 1 ≤ (cutoffScale β N)⁻¹ := by
+      rw [one_le_inv₀ hε]
+      unfold cutoffScale
+      exact Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast (by omega : 1 ≤ N))
+        (by linarith [hD.beta_mem.1])
+    have hE : ∀ x, ‖selfField ω f t x‖ ≤ |C1| := fun x =>
+      (hVB.field_le t (hTt t ht) x).trans (le_abs_self _)
+    have hε2 : 1 ≤ (cutoffScale β N)⁻¹ ^ 2 := one_le_pow₀ hε1
+    have hdiff : ∀ i, ‖particleForce Kε Z i - selfField ω f t (Z i).1‖ ≤
+        (1 + |C₀| + |C1|) * (cutoffScale β N)⁻¹ ^ 2 := by
+      intro i
+      refine (norm_sub_le _ _).trans ?_
+      have := particleForce_norm_le hM Z i
+      have := hE (Z i).1
+      nlinarith [abs_nonneg C₀, abs_nonneg C1]
+    have hscore : ∀ i, ‖score g t (Z i)‖ ≤ Cσb σ * (N : ℝ) ^ σ := by
+      intro i
+      have := ((h3 t (hTt t ht)).2.2.2.2.2.2.2.1 σ hσ (Z i))
+      linarith [norm_nonneg (fderiv ℝ (score g t) (Z i))]
+    have hCs : 0 ≤ Cσb σ := by
+      have := hscore ⟨0, by omega⟩
+      have h0 := (norm_nonneg (score g t (Z ⟨0, by omega⟩))).trans this
+      have hp : 0 < (N : ℝ) ^ σ := by positivity
+      exact nonneg_of_mul_nonneg_left h0 hp
+    unfold longRcal
+    rw [abs_neg]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ i, |inner ℝ (score g t (Z i)) (particleForce Kε Z i - selfField ω f t (Z i).1)|
+        ≤ ∑ _i : Fin N, (Cσb σ * (N : ℝ) ^ σ) * ((1 + |C₀| + |C1|) * (cutoffScale β N)⁻¹ ^ 2) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          refine (abs_real_inner_le_norm _ _).trans ?_
+          exact mul_le_mul (hscore i) (hdiff i) (norm_nonneg _) (by positivity)
+      _ = _ := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            Real.rpow_add hNpos, Real.rpow_one]
+          ring
 
 /-- **`eq:U`** (rev3 L583-587; B.2.10): for the score `ψ_t = ∇_v log g_t`, `μ_t = g_t dz` and a
 bounded measurable odd kernel `Q`, the doubly centred kernel `UQ` of Stage A is

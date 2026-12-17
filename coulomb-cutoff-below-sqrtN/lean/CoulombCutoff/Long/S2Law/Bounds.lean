@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Short.S4Average.Defs
+public import CoulombCutoff.Long.S2Law.BoundsAux
 
 /-!
 # Bounds on the solution on `[-1, T+1]` for rev3 data (R3.2.1, `eq:weight`)
@@ -95,6 +96,49 @@ theorem weight_bound :
       ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ x v : Pos,
         C⁻¹ * W (x - t • v, v) ≤ W (φ 0 t (x, v)) ∧ W (φ 0 t (x, v)) ≤ C * W (x - t • v, v) ∧
         W (x - t • v, v) ≤ C * angleBr v ^ (-n) := by
-  sorry
+  intro ω hω T hT W n fin hD
+  obtain ⟨C1, α, hV⟩ := vp_bounds_long ω hω T hT W n fin hD
+  obtain ⟨Cw, hCw⟩ := hD.W_grad
+  obtain ⟨Cd, hCd⟩ := hD.W_decay
+  set D := |C1| * (T + 2) * (T + 1) with hDdef
+  set K := Real.exp (|Cw| * D) with hK
+  have hK0 : 0 < K := Real.exp_pos _
+  refine ⟨max K |Cd| + 1, by positivity, fun f hf h0 φ hφ t ht x v => ?_⟩
+  have hVB := hV f hf h0 φ hφ
+  have hE : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ y, ‖selfField ω f τ y‖ ≤ |C1| :=
+    fun τ hτ y => (hVB.field_le τ hτ y).trans (le_abs_self _)
+  have h0m : (0 : ℝ) ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith⟩
+  have hdist := char_free_dist_le hφ hE (abs_nonneg _) (by linarith) h0m ht (x, v)
+  have htT : |t| ≤ T + 1 := by
+    rw [abs_le]; constructor <;> linarith [ht.1, ht.2]
+  have hDb : ‖φ 0 t (x, v) - (x - t • v, v)‖ ≤ D := by
+    refine hdist.trans ?_
+    have : T + 1 - -1 = T + 2 := by ring
+    rw [this]
+    exact mul_le_mul_of_nonneg_left htT (by positivity)
+  have hH1 := harnack_of_grad_le hD.W_contDiff hD.W_pos hCw (x - t • v, v) (φ 0 t (x, v))
+  have hH2 := harnack_of_grad_le hD.W_contDiff hD.W_pos hCw (φ 0 t (x, v)) (x - t • v, v)
+  have hn1 : ‖φ 0 t (x, v) - (x - t • v, v)‖ ≤ D := hDb
+  have hn2 : ‖(x - t • v, v) - φ 0 t (x, v)‖ ≤ D := by rwa [norm_sub_rev]
+  have hKe1 : Real.exp (|Cw| * ‖φ 0 t (x, v) - (x - t • v, v)‖) ≤ K :=
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hn1 (abs_nonneg _))
+  have hKe2 : Real.exp (|Cw| * ‖(x - t • v, v) - φ 0 t (x, v)‖) ≤ K :=
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hn2 (abs_nonneg _))
+  have hWp := hD.W_pos (x - t • v, v)
+  have hWq := hD.W_pos (φ 0 t (x, v))
+  have hC : K ≤ max K |Cd| + 1 := by linarith [le_max_left K |Cd|]
+  have hCpos : 0 < max K |Cd| + 1 := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · rw [inv_mul_le_iff₀ hCpos]
+    calc W (x - t • v, v) ≤ K * W (φ 0 t (x, v)) :=
+          hH2.trans (mul_le_mul_of_nonneg_right hKe2 hWq.le)
+      _ ≤ _ := mul_le_mul_of_nonneg_right hC hWq.le
+  · calc W (φ 0 t (x, v)) ≤ K * W (x - t • v, v) :=
+          hH1.trans (mul_le_mul_of_nonneg_right hKe1 hWp.le)
+      _ ≤ _ := mul_le_mul_of_nonneg_right hC hWp.le
+  · refine (hCd (x - t • v, v)).trans ?_
+    have hpos : 0 ≤ angleBr v ^ (-n) := Real.rpow_nonneg (Real.sqrt_nonneg _) _
+    have : Cd ≤ max K |Cd| + 1 := by linarith [le_abs_self Cd, le_max_right K |Cd|]
+    exact mul_le_mul_of_nonneg_right this hpos
 
 end CoulombCutoff
