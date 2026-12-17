@@ -2,6 +2,9 @@ module
 
 public import CoulombCutoff.Long.S5Paths.Group
 public import CoulombCutoff.Long.S5Paths.FarFieldAux
+public import CoulombCutoff.Long.S5Paths.FarFieldProbAux
+public import CoulombCutoff.Long.S2Law.LogDerivative
+public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S5Paths.Exponents
 public import CoulombCutoff.Long.S2Law.Transfer
 public import CoulombCutoff.Infra.Potential.CutoffError
@@ -59,16 +62,50 @@ def FarFieldProbStatement : Prop :=
             (N : ℝ)⁻¹) < farError ω f χ Kε ((rangeOf β).bsc N) t Z i} ≤
         ENNReal.ofReal (Real.exp (-(c₀ * (rangeOf β).Pcal N)))
 
-/-- rev3 L1590-1598 (B.5.2). Route: conditional Bernstein. -/
-theorem far_field_prob : FarFieldProbStatement := by
-  sorry
+theorem far_numerics_gen (r : PathRange) {N : ℕ} (hN : 2 ≤ N)
+    (h1 : (r.eP - 42 - r.eb) / 2 ≤ -r.eFar) (h2 : r.eP - 42 - 2 * r.eb ≤ -r.eFar)
+    (h3 : r.eb ≤ -r.eFar) (h4 : -42 ≤ -r.eFar) :
+    Real.sqrt (r.Pcal N / (N * r.bsc N)) +
+        r.Pcal N / (N * r.bsc N ^ 2) + r.bsc N + (N : ℝ)⁻¹ ≤
+      4 * lScale N ^ (-r.eFar) := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
+    unfold lScale
+    rw [← Real.rpow_mul (by positivity)]; norm_num
+  have mono : ∀ a b : ℝ, a ≤ b → lScale N ^ a ≤ lScale N ^ b :=
+    fun a b h => Real.rpow_le_rpow_of_exponent_le hL.le h
+  have e1 : Real.sqrt (r.Pcal N / (N * r.bsc N)) ≤ lScale N ^ (-r.eFar) := by
+    have : r.Pcal N / (N * r.bsc N) = lScale N ^ (r.eP - 42 - r.eb) := by
+      unfold PathRange.Pcal PathRange.bsc
+      rw [hNL, ← Real.rpow_add hL0, Real.rpow_sub hL0, Real.rpow_sub hL0, Real.rpow_add hL0]
+      ring
+    rw [this, Real.sqrt_eq_rpow, ← Real.rpow_mul hL0.le]
+    refine (mono _ _ ?_)
+    linarith
+  have e2 : r.Pcal N / (N * r.bsc N ^ 2) ≤ lScale N ^ (-r.eFar) := by
+    have : r.Pcal N / (N * r.bsc N ^ 2) = lScale N ^ (r.eP - 42 - 2 * r.eb) := by
+      unfold PathRange.Pcal PathRange.bsc
+      rw [hNL, ← Real.rpow_natCast, ← Real.rpow_mul hL0.le, ← Real.rpow_add hL0,
+        Real.rpow_sub hL0, Real.rpow_sub hL0, Real.rpow_add hL0]
+      ring_nf
+    rw [this]; exact mono _ _ h2
+  have e3 : r.bsc N ≤ lScale N ^ (-r.eFar) := mono _ _ h3
+  have e4 : (N : ℝ)⁻¹ ≤ lScale N ^ (-r.eFar) := by
+    rw [hNL, ← Real.rpow_neg hL0.le]; exact mono _ _ h4
+  linarith
 
 /-- `√(𝒫/(Nb)) + 𝒫/(Nb²) + b + N⁻¹ ≤ 4 L^{-eFar}` (rev3 L1595-1596; B.5.2). -/
 theorem far_field_numerics (β : ℝ) (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) {N : ℕ} (hN : 2 ≤ N) :
     Real.sqrt ((rangeOf β).Pcal N / (N * (rangeOf β).bsc N)) +
         (rangeOf β).Pcal N / (N * (rangeOf β).bsc N ^ 2) + (rangeOf β).bsc N + (N : ℝ)⁻¹ ≤
       4 * lScale N ^ (-(rangeOf β).eFar) := by
-  sorry
+  unfold rangeOf
+  split_ifs
+  · exact far_numerics_gen _ hN (by norm_num [stdRange]) (by norm_num [stdRange])
+      (by norm_num [stdRange]) (by norm_num [stdRange])
+  · exact far_numerics_gen _ hN (by norm_num [extRange]) (by norm_num [extRange])
+      (by norm_num [extRange]) (by norm_num [extRange])
 
 /-- The kernel bounds: `|K_ε - G| ≤ C/b²`, `sup_x ∫ |K_ε - G|²(x-y) ρ_t(y) dy ≤ C/b`, and the
 omitted field `sup_x ∫ |G|(x-y) ρ_t(y) dy ≤ C b` (rev3 L1597-1598; B.5.2). -/
@@ -212,6 +249,226 @@ theorem far_field_kernel : FarFieldKernelStatement := by
       norm_num [Real.rpow_one]; ring
     rw [e]
     gcongr
+
+/-- rev3 L1590-1598 (B.5.2). Route: conditional Bernstein (`row_bernstein_signed_vector`, union over
+the labels at `t = 2𝒫`) for the centred rows `N⁻¹ (G(x_i - x_k) - m(x_i))`, `G = K_ε - χ K_ε`
+(kernel bounds `far_field_kernel`), plus the deterministic bias
+`|E_t - (1 - 1/N) E^{K_ε}| ≲ N⁻¹ + ε²` (`canonical_decomposition`) and the omitted field `≲ b`. -/
+theorem far_field_prob : FarFieldProbStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hP.ω_mem, hP.T_pos, hP.β_mem, hP.c_pos, hP.κ_mem, hP.datum, hP.mollifier, hP.moll_const⟩
+  obtain ⟨Ck, Nk, hker⟩ := far_field_kernel ω T β c C₀ κ χ W n fin ϕ Cg hP 1 one_pos
+  obtain ⟨Cc, Cσ, hcan⟩ := canonical_decomposition ω T β c κ W n fin ϕ Cg hLD C₀
+  have hePpos : 0 < (rangeOf β).eP := by
+    unfold rangeOf; split_ifs <;> simp [stdRange, extRange] <;> norm_num
+  obtain ⟨N₁, hN₁⟩ := exists_union_numerics hePpos
+  obtain ⟨R, hR0, hR⟩ := farAux_density_le hP
+  obtain ⟨Cr, Cσ', Csα, hRD⟩ := referenceDensity_bounds hP.ω_mem hP.T_pos hP.datum hP.mollifier
+    hP.moll_const
+  set Ck' : ℝ := max Ck 0 + 1 with hCk'
+  set Cc' : ℝ := max Cc 0 with hCc'
+  have hCk0 : 1 ≤ Ck' := by have := le_max_right Ck 0; linarith
+  have hCkle : Ck ≤ Ck' := by have := le_max_left Ck 0; linarith
+  have hCc0 : 0 ≤ Cc' := le_max_right _ _
+  have hCcle : Cc ≤ Cc' := le_max_left _ _
+  set C₁ : ℝ := 2 * (4 * Real.sqrt Ck' + 3 * Ck') with hC₁
+  have hC₁0 : 0 ≤ C₁ := by positivity
+  refine ⟨1, max C₁ (max (2 * Cc') Ck'), by norm_num, max (max N₁ Nk) 2, ?_⟩
+  intro f φ N Kε hS hN t ht
+  have hN2 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  have hNk : Nk ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have hN1 : N₁ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  obtain ⟨hk1, hk2, hk3⟩ := hker f φ N Kε hS hNk t ht
+  obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hN2
+  obtain ⟨-, hpos, hint1, -⟩ := hbt t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set μ := vlasovMeasure g t with hμ
+  have hprob : IsProbabilityMeasure μ := referenceDensity_isProbability hLD hLS hN2 ht
+  have hgint : Integrable (g t) := by
+    by_contra hni
+    rw [integral_undef hni] at hint1
+    exact zero_ne_one hint1
+  have hρ := hR f φ N Kε hS t ht
+  set ρ := spatialDensity g t with hρdef
+  have hρint : Integrable ρ := by
+    have : Integrable (g t) (volume.prod volume) := by rwa [← Measure.volume_eq_prod]
+    exact this.integral_prod_left
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hb : 0 < (rangeOf β).bsc N := by unfold PathRange.bsc lScale; positivity
+  have hP0 : 0 < (rangeOf β).Pcal N := by unfold PathRange.Pcal lScale; positivity
+  have hFc : Continuous (farKernelLong χ Kε ((rangeOf β).bsc N)) := by
+    have := hP.profile.contDiff.continuous
+    have hK := hS.kernel.continuous
+    unfold farKernelLong
+    fun_prop
+  set b := (rangeOf β).bsc N with hbdef
+  set P := (rangeOf β).Pcal N with hPdef
+  set far' : Pos → Pos := farKernelLong χ Kε b with hfar'
+  have hFb : ∀ x, ‖far' x‖ ≤ Ck' / b ^ 2 := fun x =>
+    (hk1 x).trans (by gcongr)
+  set A1 : ℝ := Ck' / b ^ 2 with hA1
+  have hshift : ∀ x : Pos, Continuous (fun y : Pos => far' (x - y)) := fun x =>
+    hFc.comp (continuous_const.sub continuous_id)
+  have hm_eq : ∀ x : Pos, ∫ z' : Phase, far' (x - z'.1) ∂μ = ∫ y, ρ y • far' (x - y) := fun x =>
+    integral_vlasov_fst (fun z => (hpos z).le) hgint (fun y => far' (x - y))
+      (hshift x).stronglyMeasurable (B := A1) (fun y => hFb _)
+  have hsec : ∀ x : Pos, ∫ z' : Phase, ‖far' (x - z'.1)‖ ^ 2 ∂μ ≤ Ck' / b := fun x => by
+    have h2 : ∫ z' : Phase, ‖far' (x - z'.1)‖ ^ 2 ∂μ = ∫ y, ρ y • ‖far' (x - y)‖ ^ 2 :=
+      integral_vlasov_fst (fun z => (hpos z).le) hgint (fun y => ‖far' (x - y)‖ ^ 2)
+        (((hshift x).norm.pow 2).stronglyMeasurable) (B := A1 ^ 2) (fun y => by
+          rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+          exact pow_le_pow_left₀ (norm_nonneg _) (hFb _) 2)
+    rw [h2]
+    have := hk2 x
+    simp only [smul_eq_mul]
+    calc ∫ y, ρ y * ‖far' (x - y)‖ ^ 2 = ∫ y, ‖far' (x - y)‖ ^ 2 * ρ y := by
+          congr 1; funext y; ring
+      _ ≤ Ck / b := this
+      _ ≤ Ck' / b := by gcongr
+  have hrow := far_row_union μ hFc (A1 := A1) (A2 := Ck' / b) (by positivity) (by positivity) hFb
+    hsec (N := N) (by omega) (2 * P) (by positivity)
+  have hω1 : |ω| ≤ 1 := by
+    have h := hP.ω_mem
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
+    rcases h with h | h <;> simp [h]
+  have hεpos : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hε2 : cutoffScale β N ^ 2 ≤ (N : ℝ)⁻¹ := by
+    unfold cutoffScale
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le, ← Real.rpow_neg_one]
+    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ N))
+      (by have := hP.β_mem.1; push_cast; linarith)
+  obtain ⟨-, -, hfd, -⟩ := hcan f φ hLS N hN2 Kε hS.kernel t ht
+  have hKc : Continuous Kε := hS.kernel.continuous
+  set BK : ℝ := 4 * max 1 |C₀| * cutoffScale β N ^ (-2 : ℝ) with hBK
+  have hKbd : ∀ z, ‖Kε z‖ ≤ BK := fun z =>
+    (cutoffKernel_norm_le_s3 hS.kernel hω1 hεpos z).trans
+      (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hεpos
+        (by linarith [norm_nonneg z]) (by norm_num)) (by positivity))
+  have hKsh : ∀ x : Pos, Continuous (fun y : Pos => Kε (x - y)) := fun x =>
+    hKc.comp (continuous_const.sub continuous_id)
+  have hint_far : ∀ x : Pos, Integrable (fun y => ρ y • far' (x - y)) := fun x =>
+    hρint.smul_of_top_left (memLp_top_of_bound (hshift x).aestronglyMeasurable A1
+      (Filter.Eventually.of_forall fun y => hFb _))
+  have hint_K : ∀ x : Pos, Integrable (fun y => ρ y • Kε (x - y)) := fun x =>
+    hρint.smul_of_top_left (memLp_top_of_bound (hKsh x).aestronglyMeasurable BK
+      (Filter.Eventually.of_forall fun y => hKbd _))
+  have hD : ∀ x : Pos, ‖∫ y, ρ y • (Kε (x - y) - far' (x - y))‖ ≤ Ck' * b := fun x => by
+    refine (norm_integral_le_integral_norm _).trans ?_
+    have h3 := hk3 x
+    calc ∫ y, ‖ρ y • (Kε (x - y) - far' (x - y))‖
+        = ∫ y, ‖Kε (x - y) - far' (x - y)‖ * ρ y := by
+          congr 1; funext y
+          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hρ y).1]
+          ring
+      _ ≤ Ck * b := h3
+      _ ≤ Ck' * b := by gcongr
+  have hdecomp : ∀ x : Pos, ∫ w : Phase, far' (x - w.1) ∂μ =
+      kernelField Kε g t x - ∫ y, ρ y • (Kε (x - y) - far' (x - y)) := fun x => by
+    rw [hm_eq]
+    unfold kernelField
+    simp only [smul_sub]
+    rw [integral_sub (hint_K x) (hint_far x)]
+    abel
+  have hc1 : (((N - 1 : ℕ) : ℝ) / N) = 1 - (N : ℝ)⁻¹ := by
+    rw [Nat.cast_sub (by omega), Nat.cast_one]; field_simp
+  -- the pointwise error bound
+  have herr : ∀ (Z : Config N) (i : Fin N), farError ω f χ Kε b t Z i ≤
+      ‖∑ k ∈ Finset.univ.erase i, centredRow μ far' N (Z i) (Z k)‖ + 2 * Cc' * (N : ℝ)⁻¹ +
+        Ck' * b := by
+    intro Z i
+    have hesum := sum_centredRow μ far' (by omega : 0 < N) Z i
+    have hfdx := hfd (Z i).1
+    have hDx := hD (Z i).1
+    have hdx := hdecomp (Z i).1
+    have hNinv : 0 ≤ (N : ℝ)⁻¹ := by positivity
+    have hεN : Cc * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2) ≤ 2 * Cc' * (N : ℝ)⁻¹ := by
+      have : Cc * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2) ≤ Cc' * ((N : ℝ)⁻¹ + (N : ℝ)⁻¹) := by
+        apply mul_le_mul hCcle (by linarith) (by positivity) hCc0
+      linarith
+    have hid : (N : ℝ)⁻¹ • ∑ k ∈ Finset.univ.erase i, far' ((Z i).1 - (Z k).1) -
+        selfField ω f t (Z i).1 =
+        ∑ k ∈ Finset.univ.erase i, centredRow μ far' N (Z i) (Z k) -
+          (selfField ω f t (Z i).1 - (1 - (N : ℝ)⁻¹) • kernelField Kε g t (Z i).1) -
+          (1 - (N : ℝ)⁻¹) • ∫ y, ρ y • (Kε ((Z i).1 - y) - far' ((Z i).1 - y)) := by
+      rw [hesum, hdx, hc1]
+      module
+    unfold farError
+    rw [hid]
+    have h1 := norm_sub_le (∑ k ∈ Finset.univ.erase i, centredRow μ far' N (Z i) (Z k) -
+          (selfField ω f t (Z i).1 - (1 - (N : ℝ)⁻¹) • kernelField Kε g t (Z i).1))
+        ((1 - (N : ℝ)⁻¹) • ∫ y, ρ y • (Kε ((Z i).1 - y) - far' ((Z i).1 - y)))
+    have h2 := norm_sub_le (∑ k ∈ Finset.univ.erase i, centredRow μ far' N (Z i) (Z k))
+        (selfField ω f t (Z i).1 - (1 - (N : ℝ)⁻¹) • kernelField Kε g t (Z i).1)
+    have hc1n : ‖(1 - (N : ℝ)⁻¹)‖ ≤ 1 := by
+      rw [Real.norm_eq_abs, abs_of_nonneg (by
+        have : (N : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by exact_mod_cast (by omega : 1 ≤ N))
+        linarith)]
+      linarith
+    have h3 : ‖(1 - (N : ℝ)⁻¹) • ∫ y, ρ y • (Kε ((Z i).1 - y) - far' ((Z i).1 - y))‖ ≤ Ck' * b := by
+      rw [norm_smul]
+      calc _ ≤ 1 * ‖∫ y, ρ y • (Kε ((Z i).1 - y) - far' ((Z i).1 - y))‖ := by gcongr
+        _ ≤ Ck' * b := by rw [one_mul]; exact hDx
+    linarith
+  set s1 : ℝ := Real.sqrt (P / (N * b)) with hs1
+  set s2 : ℝ := P / (N * b ^ 2) with hs2
+  have hs1n : 0 ≤ s1 := Real.sqrt_nonneg _
+  have hs2n : 0 ≤ s2 := by positivity
+  have hthr : Real.sqrt 3 * (Real.sqrt (2 * (((N - 1 : ℕ) : ℝ) * (4 * (Ck' / b) / (N : ℝ) ^ 2)) *
+      (2 * P)) + 2 / 3 * (2 * A1 / N) * (2 * P)) ≤ C₁ * (s1 + s2) := by
+    have hsq3 : Real.sqrt 3 ≤ 2 := by
+      rw [Real.sqrt_le_left (by norm_num)]; norm_num
+    have hsK : 0 ≤ Real.sqrt Ck' := Real.sqrt_nonneg _
+    have hsKsq : Real.sqrt Ck' ^ 2 = Ck' := Real.sq_sqrt (by linarith)
+    have hs1sq : s1 ^ 2 = P / (N * b) := Real.sq_sqrt (by positivity)
+    have hN1' : ((N - 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.sub_le N 1
+    have e1 : Real.sqrt (2 * (((N - 1 : ℕ) : ℝ) * (4 * (Ck' / b) / (N : ℝ) ^ 2)) * (2 * P)) ≤
+        4 * Real.sqrt Ck' * s1 := by
+      rw [Real.sqrt_le_iff]
+      refine ⟨by positivity, ?_⟩
+      have : (4 * Real.sqrt Ck' * s1) ^ 2 = 16 * Ck' * (P / (N * b)) := by
+        rw [mul_pow, mul_pow, hsKsq, hs1sq]; ring
+      rw [this]
+      have h16 : 2 * (((N - 1 : ℕ) : ℝ) * (4 * (Ck' / b) / (N : ℝ) ^ 2)) * (2 * P) =
+          16 * Ck' * (P / (N * b)) * (((N - 1 : ℕ) : ℝ) / N) := by
+        field_simp; ring
+      rw [h16]
+      have : ((N - 1 : ℕ) : ℝ) / N ≤ 1 := by rw [div_le_one hN0]; exact hN1'
+      have h0 : 0 ≤ 16 * Ck' * (P / (N * b)) := by positivity
+      nlinarith
+    have e2 : 2 / 3 * (2 * A1 / N) * (2 * P) = 8 / 3 * Ck' * s2 := by
+      rw [hA1, hs2]; field_simp; ring
+    rw [e2]
+    have hmain : Real.sqrt 3 * (4 * Real.sqrt Ck' * s1 + 8 / 3 * Ck' * s2) ≤
+        C₁ * (s1 + s2) := by
+      have h1 : 0 ≤ 4 * Real.sqrt Ck' * s1 + 8 / 3 * Ck' * s2 := by positivity
+      calc Real.sqrt 3 * (4 * Real.sqrt Ck' * s1 + 8 / 3 * Ck' * s2)
+          ≤ 2 * (4 * Real.sqrt Ck' * s1 + 8 / 3 * Ck' * s2) := by gcongr
+        _ ≤ C₁ * (s1 + s2) := by
+          rw [hC₁]; nlinarith [mul_nonneg hsK hs1n, mul_nonneg (by linarith : (0 : ℝ) ≤ Ck') hs2n, hs1n, hs2n,
+            mul_nonneg hsK hs2n, mul_nonneg (by linarith : (0 : ℝ) ≤ Ck') hs1n]
+    refine le_trans ?_ hmain
+    gcongr
+  have hNinv0 : 0 ≤ (N : ℝ)⁻¹ := by positivity
+  have hCa : C₁ ≤ max C₁ (max (2 * Cc') Ck') := le_max_left _ _
+  have hCb : 2 * Cc' ≤ max C₁ (max (2 * Cc') Ck') := (le_max_left _ _).trans (le_max_right _ _)
+  have hCc : Ck' ≤ max C₁ (max (2 * Cc') Ck') := (le_max_right _ _).trans (le_max_right _ _)
+  have hnum : ENNReal.ofReal (6 * N * Real.exp (-(2 * P))) ≤
+      ENNReal.ofReal (Real.exp (-(1 * P))) := by
+    apply ENNReal.ofReal_le_ofReal
+    rw [one_mul]
+    exact hN₁ N hN1
+  refine le_trans (measure_mono ?_) (hrow.trans hnum)
+  intro Z hZ
+  obtain ⟨i, hi⟩ := hZ
+  refine ⟨i, ?_⟩
+  have h1 := herr Z i
+  refine hthr.trans ?_
+  have hb0 : 0 ≤ b := hb.le
+  nlinarith [mul_nonneg (sub_nonneg.2 hCa) (add_nonneg hs1n hs2n),
+    mul_nonneg (sub_nonneg.2 hCb) hNinv0, mul_nonneg (sub_nonneg.2 hCc) hb0]
+
 
 /-- The far-field exceptional event for the flow `Φ` together with the transfer constraint
 `λ ≤ B p`, as a subset of `(s, Z₀) ∈ ℝ × Config N` (the set whose time slices are measured in

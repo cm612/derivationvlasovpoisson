@@ -272,6 +272,7 @@ public import CoulombCutoff.Long.S5Paths.Connectivity
 public import CoulombCutoff.Long.S5Paths.ConnectivityAux
 public import CoulombCutoff.Long.S5Paths.Defs
 public import CoulombCutoff.Long.S5Paths.Exponents
+public import CoulombCutoff.Long.S5Paths.FarFieldProbAux
 public import CoulombCutoff.Long.S5Paths.FarField
 public import CoulombCutoff.Long.S5Paths.Group
 public import CoulombCutoff.Long.S5Paths.FarFieldAux
@@ -284,6 +285,7 @@ public import CoulombCutoff.Long.S5Paths.ProofPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
+public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
