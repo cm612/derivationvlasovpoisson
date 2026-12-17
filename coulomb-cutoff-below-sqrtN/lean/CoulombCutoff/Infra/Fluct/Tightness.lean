@@ -1,0 +1,56 @@
+module
+
+public import Mathlib.MeasureTheory.Measure.Tight
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Kolmogorov's tightness criterion in `C([0,T], H)` (infrastructure I7)
+
+Realises "Kolmogorov's criterion gives tightness" of rev3 §7 (L2310-2315); node B.I7.3.
+Mathlib has the notion (`MeasureTheory.IsTightMeasureSet`) but not the criterion.
+
+Lean form: let `H` be a complete separable normed space and `C(Icc 0 T, H)` carry the uniform
+topology and a Borel structure. For random elements `X_n : Ω_n → C([0,T], H)` (each on its own
+probability space) such that
+* (marginals) for every `t ∈ [0,T]` the laws of `X_n(t)` form a tight family in `H`
+  (`IsTightMeasureSet`), and
+* (Kolmogorov) there are `a, b, C > 0` with `E ‖X_n(t) - X_n(s)‖^a ≤ C |t - s|^{1+b}` for all
+  `n` and `s, t ∈ [0,T]`,
+the laws of `X_n` on `C([0,T], H)` form a tight family.
+
+Differs from the paper: the paper does not state the criterion. In infinite dimension the moment
+bound at `t = 0` alone does not give tightness (Hölder balls are not compact in `H`), so the
+hypothesis includes tightness of the one-time marginals (for the application, these come from the
+Hilbert-space CLT, B.I7.2, by Prokhorov); this is the form in Kallenberg, Foundations of Modern
+Probability, Cor. 16.9 with its marginal hypothesis. Expectations are lower integrals in `ℝ≥0∞`.
+
+Main declarations: `kolmogorov_tightness`.
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory
+
+/-- **Kolmogorov's tightness criterion** (rev3 L2310-2315; B.I7.3); see the module docstring. -/
+theorem kolmogorov_tightness {H : Type*} [NormedAddCommGroup H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] [MeasurableSpace H] [BorelSpace H] {T : ℝ} (hT : 0 < T)
+    [MeasurableSpace C(Set.Icc (0 : ℝ) T, H)] [BorelSpace C(Set.Icc (0 : ℝ) T, H)]
+    {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (P n)] {X : ∀ n, Ω n → C(Set.Icc (0 : ℝ) T, H)}
+    (hmeas : ∀ n, Measurable (X n))
+    (hmarg : ∀ t : Set.Icc (0 : ℝ) T,
+      IsTightMeasureSet (Set.range fun n => (P n).map (fun ω => X n ω t)))
+    (a b C : ℝ) (ha : 0 < a) (hb : 0 < b) (hC : 0 < C)
+    (hkol : ∀ n, ∀ s t : Set.Icc (0 : ℝ) T,
+      ∫⁻ ω, ENNReal.ofReal (‖X n ω t - X n ω s‖ ^ a) ∂(P n) ≤
+        ENNReal.ofReal (C * |(t : ℝ) - s| ^ (1 + b))) :
+    IsTightMeasureSet (Set.range fun n => (P n).map (X n)) := by
+  sorry
+
+end CoulombCutoff
