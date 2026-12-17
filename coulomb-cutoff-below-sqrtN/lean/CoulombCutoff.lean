@@ -115,6 +115,7 @@ public import CoulombCutoff.Short.S5Consequences.Encounters
 public import CoulombCutoff.Short.S5Consequences.CountLimit
 public import CoulombCutoff.Short.S5Consequences.Adjoint
 public import CoulombCutoff.Short.S5Consequences.FluctIdentity
+public import CoulombCutoff.Short.S5Consequences.FluctIncrement
 public import CoulombCutoff.Short.S5Consequences.Fluctuations
 public import CoulombCutoff.Short.S5Consequences.FluctuationsPath
 public import CoulombCutoff.Short.S4Average.Defs
