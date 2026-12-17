@@ -102,3 +102,12 @@ constant. `averaging_core` and Proposition 3 (`Q` is existential there) are unch
 - D22 | theo:fluct (rev3 Thm 4, L312-326) | 𝒵_N ∈ C([0,T], H^{-r}), E sup, convergence in law | added `FluctRegularityStatement` (L² Fourier transforms, continuous and Borel paths, AEMeasurable sup), so fluctElement/fluctPath/lintegral are never junk | stronger (makes explicit what the paper asserts) | FluctStatement, FluctRegularityStatement (S1Intro/Fluct.lean), fluct_regularity
 - D23 | eq:g, eq:score (rev3 B.2.8, L530-548) | g_t = g_0 ∘ flow, ψ = ∇_v log g; regularity used implicitly | added: (t,z) ↦ g_t(z) jointly C¹ on ℝ × ℝ⁶; (t,z) ↦ ψ_t(z) differentiable on (−1,T+1) × ℝ⁶ (flow C¹; second derivatives of the flow L530-533) | stronger (needed by taylor_identity; the paper's "derivatives a.e." L1509 does not give differentiability along paths) | referenceDensity_bounds (ReferenceDensity.lean)
 - D24 | eq:disp (L193-199) | for 0 ≤ s < t ≤ T | as printed (used only in §5.6 at times in [0, t_*]) | none | DispersionHyp
+
+## 2026-12-17 — `pair_derivative` (B.4.12): `hU` weakened to continuity near `[t, t + l]`
+Reported by the fixed_time_core prover (STATEMENT_ISSUE): the hypothesis `hU` asked for continuity
+of `u ↦ U^{K^τ}_u(φ_{u,t} z̃_i, φ_{u,t} z̃_j)` on all of `ℝ`, but the density bounds
+(`referenceDensity_bounds`) hold only on `[-1, T+1]`, so the consumer (`rcal_sub_flowDerivCap_eq`
+in FixedCoreDet) cannot supply it. The Leibniz rule for `P^l = N⁻¹ ∫_t^{t+l} (1 - (u-t)/l) U_u du`
+needs only continuity at the lower limit and local integrability. Change:
+`hU : ∃ δ > 0, ContinuousOn F (Set.Ioo (t - δ) (t + l + δ))` (a weaker hypothesis, so a stronger
+statement; the proof is still sorried and no other consumer exists).

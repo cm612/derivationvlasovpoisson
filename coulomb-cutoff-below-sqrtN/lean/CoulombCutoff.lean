@@ -200,6 +200,11 @@ public import CoulombCutoff.Long.S4Pair.Assembly
 public import CoulombCutoff.Long.S4Pair.AssemblyAux
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFlow
+public import CoulombCutoff.Long.S4Pair.FixedCore
+public import CoulombCutoff.Long.S4Pair.FixedCoreDefs
+public import CoulombCutoff.Long.S4Pair.FixedCoreDet
+public import CoulombCutoff.Long.S4Pair.FixedCoreNew
+public import CoulombCutoff.Long.S4Pair.FixedCoreOrig
 public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap

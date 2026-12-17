@@ -6,6 +6,7 @@ public import CoulombCutoff.Long.S2Law.ReferenceDensity
 public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Short.S4Average.Pairs
 public import CoulombCutoff.Short.S4Average.AssemblyBadAux
+public import CoulombCutoff.Long.S4Pair.FixedCore
 
 /-!
 # Proposition 5 of rev3: the fixed-time clause and measurability (node B.2.1)
@@ -414,7 +415,7 @@ colourings contributing `N^{-20}` times a polynomial bound, `eq:cap`).  (d) Tran
 `Z` failing (c) while good is contained in `S(S_new ∩ ShiftImage)` with `μ(S_new) ≤ e^{-(4A+2)p}`,
 of measure `≤ e^{δp - (2A+1)p}` (`transfer_through_change`, B.3.10, `δ = 1/2`); the total is
 `≤ e^{-Ap}` for `N ≥ N₀(A, C₁, C₂)`. -/
-theorem fixed_time_core : FixedTimeCoreStatement := by
-  sorry
+theorem fixed_time_core : FixedTimeCoreStatement :=
+  fixedCore_main
 
 end CoulombCutoff

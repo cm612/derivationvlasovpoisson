@@ -31,14 +31,17 @@ namespace CoulombCutoff
 /-- The derivative of `P^l_{ij}` along the shifted dynamics (rev3 L1313-1318; B.4.12), at a point
 where `P^l` is jointly differentiable, `l > 0`, with the hypothesis that makes `D_0 P^l = -U_t/N + B^l`
 ("translating the integral gives", L1119-1120) valid: `u ↦ U_u(φ_{u,t} z̃_i, φ_{u,t} z̃_j)` is
-continuous (G23). The kernel `K_ε` is odd (`eq:core`), so `U = U^{K^τ}` and `P^l` are symmetric and
+continuous on a neighbourhood of `[t, t + l]` (G23; the Leibniz rule for
+`N⁻¹ ∫_t^{t+l} (1 - (u - t)/l) U_u du` needs no more; the density bounds hold only on `[-1, T+1]`). The kernel `K_ε` is odd (`eq:core`), so `U = U^{K^τ}` and `P^l` are symmetric and
 the derivative in the second variable is `g^l_{ji}, h^l_{ji}`. -/
 theorem pair_derivative (e : PairEnv) (N : ℕ) (hN : 2 ≤ N) (hsol : IsClassicalVPSolution e.ω e.f)
     (hchar : IsVlasovCharacteristic e.ω e.f e.φ) {C₀ : ℝ}
     (hK : IsCutoffKernel e.ω (cutoffScale e.β N) C₀ e.Kε) (l : ℝ) (hl : 0 < l) (t : ℝ)
     (Zn : Config N) (ev : Fin N → Pos) (i j : Fin N) (hij : i ≠ j)
     (hd : DifferentiableAt ℝ (fun q : ℝ × Config N => e.primP N l q.1 (q.2 i) (q.2 j)) (t, Zn))
-    (hU : Continuous (fun u => e.ctx.Ukernel (e.Ktau N) u (e.φ u t (Zn i)) (e.φ u t (Zn j)))) :
+    (hU : ∃ δ > 0, ContinuousOn
+      (fun u => e.ctx.Ukernel (e.Ktau N) u (e.φ u t (Zn i)) (e.φ u t (Zn j)))
+      (Set.Ioo (t - δ) (t + l + δ))) :
     e.DNew N (fun s Y => e.primP N l s (Y i) (Y j)) t Zn ev =
       -(e.ctx.Ukernel (e.Ktau N) t (Zn i) (Zn j)) / N + e.primB N l t (Zn i) (Zn j) +
         inner ℝ (e.gP N l t (Zn i) (Zn j)) (ev i) + inner ℝ (e.gP N l t (Zn j) (Zn i)) (ev j) -
