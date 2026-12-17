@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.Domination
+public import CoulombCutoff.Long.S3Shift.LogDet
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
@@ -88,16 +89,101 @@ Informal proof: by the Schur test the `ℓ²` operator norm of `A` is `≤ 1/4`,
 eigenvalue `λ` of `A` has `|λ| ≤ 1/4` and `det(1 - A) = ∏ (1 - λ) > 0` (conjugate pairs); with
 `log det(1 - A) = -∑_{j ≥ 1} tr(A^j)/j` and `|tr A^j| ≤ ‖A‖²_HS ‖A‖_op^{j-2}` (`j ≥ 2`,
 `|tr(XY)| ≤ ‖X‖_HS ‖Y‖_HS`), `|log det(1 - A) + tr A| ≤ ‖A‖²_HS ∑_{j≥2} 4^{2-j}/j ≤ (2/3) ‖A‖²_HS`,
-and `‖A‖²_HS ≤ 3 ∑ ‖A_{ik}‖²` (`ℝ³`). Lean route: `Matrix.det_eq_prod_roots_charpoly` over `ℂ`, or
-Jacobi's formula `d/ds log det(1 - sA) = -tr((1 - sA)⁻¹ A)` from `Matrix.det_one_add_smul`.
-RISK: medium-high (no `det ∘ exp` or Jacobi formula in Mathlib; pure linear algebra). -/
+and `‖A‖²_HS ≤ 3 ∑ ‖A_{ik}‖²` (`ℝ³`). Lean route (differs from the series argument): Jacobi's
+formula along `s ↦ 1 - sA` and the mean value theorem (`logDet_le_of_resolvent`); `1 - sA` is
+injective by the sup-norm row bound, and `|tr((1 - sA)⁻¹ A A)| ≤ ∑_{i,k} 3 ‖Y_{ki}‖ ‖A_{ik}‖ ≤
+4 ∑ ‖A_{ik}‖²` for the blocks `Y_{ik}` of `(1 - sA)⁻¹ A` (`Y = A + s A Y`, Schur test
+`logDet_sum_mul_le`, `|tr T| ≤ 3 ‖T‖` on `ℝ³`). -/
 theorem s3Det_logdet_blockMap_le {N : ℕ} (A : Fin N → Fin N → (Pos →L[ℝ] Pos))
     (hrow : ∀ i, ∑ k, ‖A i k‖ ≤ 1 / 4) (hcol : ∀ k, ∑ i, ‖A i k‖ ≤ 1 / 4) :
     0 < LinearMap.det (1 - s3DetBlockMap A) ∧
       |Real.log (LinearMap.det (1 - s3DetBlockMap A)) +
           LinearMap.trace ℝ (Fin N → Pos) (s3DetBlockMap A)| ≤
         4 * ∑ i, ∑ k, ‖A i k‖ ^ 2 := by
-  sorry
+  classical
+  have ha : ∀ i k, 0 ≤ ‖A i k‖ := fun _ _ => norm_nonneg _
+  refine logDet_le_of_resolvent (s3DetBlockMap A) _ ?_ ?_
+  · -- `1 - s B` is injective: `‖w_i‖ ≤ ∑_k ‖A_{ik}‖ ‖w‖ ≤ ‖w‖ / 4` in the sup norm.
+    intro s hs w hw
+    have hle : ‖w‖ ≤ 1 / 4 * ‖w‖ := by
+      refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr fun i => ?_
+      have hwi : w i = s • ∑ k, A i k (w k) := by
+        rw [← s3DetBlockMap_apply]; exact (congrFun hw i).symm
+      rw [hwi, norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+      calc s * ‖∑ k, A i k (w k)‖ ≤ 1 * ∑ k, ‖A i k‖ * ‖w‖ := by
+            refine mul_le_mul hs.2 ((norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_))
+              (norm_nonneg _) zero_le_one
+            exact (A i k).le_opNorm_of_le (norm_le_pi_norm w k)
+        _ ≤ 1 / 4 * ‖w‖ := by
+            rw [one_mul, ← Finset.sum_mul]
+            exact mul_le_mul_of_nonneg_right (hrow i) (norm_nonneg _)
+    have : ‖w‖ ≤ 0 := by linarith [norm_nonneg w]
+    exact norm_le_zero_iff.mp this
+  · -- the resolvent trace bound
+    intro s hs Y hY
+    -- the blocks `Y_{ik} = π_i Y ι_k` of `Y = (1 - s B)⁻¹ B`
+    let Yb : Fin N → Fin N → (Pos →L[ℝ] Pos) := fun i k =>
+      LinearMap.toContinuousLinearMap
+        (LinearMap.proj i ∘ₗ Y ∘ₗ LinearMap.single ℝ (fun _ : Fin N => Pos) k)
+    have hYb : ∀ i k v, Yb i k v = Y (Pi.single k v) i := fun i k v => rfl
+    -- `tr(Y B) = ∑_{i,k} tr(Y_{ki} A_{ik})`
+    have htr : LinearMap.trace ℝ (Fin N → Pos) (Y * s3DetBlockMap A) =
+        ∑ i, ∑ k, LinearMap.trace ℝ Pos (((Yb k i).comp (A i k) : Pos →L[ℝ] Pos) :
+          Pos →ₗ[ℝ] Pos) := by
+      unfold s3DetBlockMap
+      simp only [Finset.mul_sum, map_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
+      rw [Module.End.mul_eq_comp, ← LinearMap.comp_assoc, ← LinearMap.comp_assoc,
+        LinearMap.trace_comp_comm']
+      rfl
+    -- `Y_{ik} = A_{ik} + s ∑_j A_{ij} Y_{jk}`
+    have hrec : ∀ i k, ‖Yb i k‖ ≤ ‖A i k‖ + s * ∑ j, ‖A i j‖ * ‖Yb j k‖ := by
+      intro i k
+      have hb : 0 ≤ ‖A i k‖ + s * ∑ j, ‖A i j‖ * ‖Yb j k‖ :=
+        add_nonneg (ha i k) (mul_nonneg hs.1 (Finset.sum_nonneg fun j _ =>
+          mul_nonneg (ha i j) (norm_nonneg _)))
+      refine ContinuousLinearMap.opNorm_le_bound _ hb fun v => ?_
+      have hx := LinearMap.congr_fun hY (Pi.single k v)
+      simp only [mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self,
+        LinearMap.smul_apply] at hx
+      have hYi : Y (Pi.single k v) i = A i k v + s • ∑ j, A i j (Yb j k v) := by
+        have := congrFun hx i
+        rw [Pi.sub_apply, Pi.smul_apply, s3DetBlockMap_apply, s3DetBlockMap_apply] at this
+        have hsingle : ∑ j, A i j ((Pi.single k v : Fin N → Pos) j) = A i k v := by
+          rw [Finset.sum_eq_single k (fun j _ hjk => by rw [Pi.single_eq_of_ne hjk, map_zero])
+            (fun h => absurd (Finset.mem_univ k) h), Pi.single_eq_same]
+        rw [hsingle] at this
+        simp only [hYb]
+        rw [← this]; abel
+      rw [hYb, hYi]
+      calc ‖A i k v + s • ∑ j, A i j (Yb j k v)‖
+          ≤ ‖A i k‖ * ‖v‖ + s * ∑ j, ‖A i j‖ * ‖Yb j k‖ * ‖v‖ := by
+            refine (norm_add_le _ _).trans (add_le_add ((A i k).le_opNorm v) ?_)
+            rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+            refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans
+              (Finset.sum_le_sum fun j _ => ?_)) hs.1
+            refine ((A i j).le_opNorm _).trans ?_
+            rw [mul_assoc]
+            exact mul_le_mul_of_nonneg_left ((Yb j k).le_opNorm v) (ha i j)
+        _ = (‖A i k‖ + s * ∑ j, ‖A i j‖ * ‖Yb j k‖) * ‖v‖ := by
+            rw [add_mul, mul_assoc, Finset.sum_mul]
+    have hsum := logDet_sum_mul_le (fun i k => ‖A i k‖) (fun i k => ‖Yb i k‖) ha hrow hcol
+      (fun _ _ => norm_nonneg _) hs.2 hrec
+    rw [htr]
+    calc |∑ i, ∑ k, LinearMap.trace ℝ Pos (((Yb k i).comp (A i k) : Pos →L[ℝ] Pos) :
+            Pos →ₗ[ℝ] Pos)|
+        ≤ ∑ i, ∑ k, 3 * (‖Yb k i‖ * ‖A i k‖) := by
+          refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ =>
+            (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => ?_))
+          refine (logDet_abs_trace_le _).trans ?_
+          push_cast
+          exact mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (by norm_num)
+      _ = 3 * ∑ i, ∑ k, ‖Yb i k‖ * ‖A k i‖ := by
+          rw [Finset.mul_sum, Finset.sum_comm]
+          simp only [Finset.mul_sum]
+      _ ≤ 3 * (4 / 3 * ∑ i, ∑ k, ‖A i k‖ ^ 2) := by
+          gcongr
+      _ = 4 * ∑ i, ∑ k, ‖A i k‖ ^ 2 := by ring
 
 /-! ### The derivative of `S` -/
 
