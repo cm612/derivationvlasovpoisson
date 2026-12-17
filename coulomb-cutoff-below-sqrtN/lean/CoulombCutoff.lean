@@ -248,6 +248,7 @@ public import CoulombCutoff.Long.S1Intro.Remark2ii
 public import CoulombCutoff.Long.S1Intro.DataExamples
 public import CoulombCutoff.Long.S1Intro.DataCriterion
 public import CoulombCutoff.Long.S1Intro.Vacuum
+public import CoulombCutoff.Long.S1Intro.VacuumAux
 public import CoulombCutoff.Long.S1Intro.ManyTests
 public import CoulombCutoff.Long.S1Intro.Bias
 public import CoulombCutoff.Long.S1Intro.DiracSobolev
