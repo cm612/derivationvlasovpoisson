@@ -191,3 +191,15 @@ uses there the independence of the initial marks, with no transfer cost. Replace
 ℳ ≥ 𝒫) and `slow_partners_global` (global scales, `IsGlobalPathScale`, under `initialLaw` directly,
 bound C N^{-D}). `IsPathScale ↔ IsGlobalPathScale ∨ IsLocalPathScale` holds by `Iff.rfl`. The frozen
 `SlowPartnersStatement` is unchanged and `slow_partners_excluded` is proved from the two leaves.
+
+### 2026-12-17 — §4 `rowg_measurable_HDg` restated (orchestrator, non-frozen leaf)
+
+STATEMENT_ISSUE from a prover: the leaf `rowg_measurable_HDg` (RAux.lean, created in the §4
+decomposition 0e1e213) quantified over an arbitrary `PairEnv e` with hypotheses on `e.f`, `e.φ`
+only; `HDg` depends on `e.g` (`mu`, `score`, `Ukernel`), which was unconstrained. Restated for the
+environment of the datum: `PairDatum … → PairSol … → Measurable (fun q => (⟨…, referenceDensity …,
+…⟩ : PairEnv).HDg N q.1 (q.2 i) (q.2 k))`. Both callers (`rowGood_measurableSet` in R.lean,
+`rowGood_exists_long` in ActiveAux.lean) have `hD`, `hS` and the literal environment; frozen
+statements unchanged. Remaining obstacle for this leaf and for `gP_tau_measurable_det`,
+`bad_pair_rel_measurable`: the measurability lemmas of MeasAux.lean sit downstream (MeasAux imports
+FixedCoreDet); planned: move the generic ones to an upstream module.

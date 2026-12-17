@@ -161,11 +161,17 @@ measurable and `(t, z) ↦ g_t(z)` is measurable.  `g^τ = ∇_v P^τ` is the gr
 the dominated-convergence continuity of `U`), and the gradient of a jointly measurable function
 that is differentiable in the variable is measurable (`measurable_fderiv_with_param`-type
 statement, with the junk value `0` where not differentiable); `g_t` is jointly measurable by
-the construction of `referenceDensity`. -/
-theorem rowg_measurable_HDg (e : PairEnv) (N : ℕ) (hN : 2 ≤ N)
-    (hsol : IsClassicalVPSolution e.ω e.f) (hchar : IsVlasovCharacteristic e.ω e.f e.φ)
-    (i k : Fin N) :
-    Measurable fun q : ℝ × Config N => e.HDg N q.1 (q.2 i) (q.2 k) := by
+the construction of `referenceDensity`.  Stated for the environment of the datum (`PairDatum`,
+`PairSol`, `g = referenceDensity`; orchestrator restatement, DEVLOG 2026-12-17: for an arbitrary
+`PairEnv` nothing constrains `e.g`); the solution is global (`IsClassicalVPSolution`), so the
+joint measurability is over all `t ∈ ℝ`. -/
+theorem rowg_measurable_HDg {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (i k : Fin N) :
+    Measurable fun q : ℝ × Config N =>
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).HDg N q.1
+        (q.2 i) (q.2 k) := by
   sorry
 
 end CoulombCutoff

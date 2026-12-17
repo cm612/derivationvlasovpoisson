@@ -191,6 +191,31 @@ theorem hDg_sup_long : PairDet fun N σ C e t =>
         rw [← ENNReal.ofReal_mul hS0, hSdef, ← hL2]
         ring_nf
 
+/-- `μ_t` is s-finite (a density measure of Lebesgue measure). -/
+theorem PairEnv.mu_sfinite (e : PairEnv) (t : ℝ) : SFinite (e.mu t) := by
+  unfold PairEnv.mu vlasovMeasure
+  infer_instance
+
+/-- Tonelli swap for the row integral of a product `G(y, z) G(y', z)` (`G` jointly measurable). -/
+theorem tonelli_row_aux (μ : Measure Phase) [SFinite μ] (G : Phase → Phase → ℝ≥0∞)
+    (hG : Measurable fun p : Phase × Phase => G p.1 p.2) (y : Phase) :
+    ∫⁻ y', (∫⁻ z, G y z * G y' z ∂μ) ∂μ = ∫⁻ z, G y z * ∫⁻ y', G y' z ∂μ ∂μ := by
+  have hay : Measurable fun z => G y z := hG.comp (measurable_prodMk_left (x := y))
+  rw [lintegral_lintegral_swap]
+  · refine lintegral_congr fun z => ?_
+    exact lintegral_const_mul _ (hG.comp measurable_prodMk_right)
+  · exact (((hay.comp measurable_snd).mul hG) : Measurable fun p : Phase × Phase =>
+      G y p.2 * G p.1 p.2).aemeasurable
+
+/-- **Joint measurability of `g^τ` at a fixed time** (sub-leaf, risk L; node B.4.8/B.4.10).
+Informal proof: by `PairEnv.measAux_continuous_primPB_clamp` (`MeasAux.lean`, downstream of this
+file, hence stated here as a leaf) `P^τ` is jointly continuous in `(t, z, z')` with clamped time,
+`τ < 1`, and `clampT T t = t` for `t ∈ [0, T]`; then `PairEnv.measAux_measurable_gP_hP`
+(`measurable_fderiv_with_param`) gives joint measurability of `g^τ = ∇_v P^τ`. -/
+theorem gP_tau_measurable_det : PairDet fun N _σ _C e t =>
+    Measurable (fun p : Phase × Phase => e.gP N (tauLong e.β e.κ N) t p.1 p.2) := by
+  sorry
+
 /-- **Row integral of `H_{g^τ}`** (sub-leaf, risk M; rev3 L1408-1410: "the row integrals
 multiplied by `N` are `≼ τ⁴`").  Informal proof: by Tonelli,
 `N ∫ H_D(y, y') dμ_t(y') = ∫ N |g^τ(y, z)| (N ∫ |g^τ(y', z)| dμ_t(y')) dμ_t(z)`, and both factors
@@ -200,7 +225,108 @@ norm).  The Lean proof needs the joint measurability of `(y', z) ↦ |g^τ_t(y',
 theorem hDg_row_long : PairDet fun N σ C e t =>
     ∀ y : Phase, ENNReal.ofReal N * ∫⁻ y', e.HDg N t y y' ∂(e.mu t) ≤
       ENNReal.ofReal (C * lScale N ^ σ * tauLong e.β e.κ N ^ 4) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨Cr, Nr, hr⟩ := rowg_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
+  obtain ⟨Cm, Nm, hm⟩ := gP_tau_measurable_det ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  refine ⟨|Cr| * |Cr|, max (max Nr Nm) 1, fun f φ N Kε hS hN t ht y => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNr, hNm⟩, hN1⟩ := hN
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set τ := tauLong β κ N with hτ
+  have hL0 : 0 < lScale N := lScale_pos' hN1
+  have hmeas : Measurable (fun p : Phase × Phase => e.gP N τ t p.1 p.2) :=
+    hm f φ N Kε hS hNm t ht
+  obtain ⟨h1, -, -⟩ := hr f φ N Kε hS hNr t ht τ (Or.inr rfl)
+  set R : ℝ := |Cr| * lScale N ^ (σ / 2) * (τ * τ) with hR
+  have h1 : (ENNReal.ofReal N * rowNormQ 1 (e.mu t) fun z z' =>
+      |e.primP N τ t z z'| + τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) ≤ ENNReal.ofReal R :=
+    le_trans h1 (ENNReal.ofReal_le_ofReal (by
+      have : 0 ≤ lScale N ^ (σ / 2) * (τ * τ) := by
+        have := (tauLong_pos' β κ hN1).le
+        positivity
+      nlinarith [le_abs_self Cr]))
+  have hmax : ENNReal.ofReal N * (⨆ z, eLpNorm (fun z' => |e.primP N τ t z z'| +
+      τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) 1 (e.mu t)) ≤ ENNReal.ofReal R :=
+    le_trans (by unfold rowNormQ; gcongr; exact le_max_left _ _) h1
+  have hmax' : ENNReal.ofReal N * (⨆ z', eLpNorm (fun z => |e.primP N τ t z z'| +
+      τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) 1 (e.mu t)) ≤ ENNReal.ofReal R :=
+    le_trans (by unfold rowNormQ; gcongr; exact le_max_right _ _) h1
+  have hpt : ∀ z z' : Phase, ‖e.gP N τ t z z'‖ₑ ≤ ENNReal.ofReal
+      (|e.primP N τ t z z'| + τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) := by
+    intro z z'
+    rw [← ofReal_norm]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have : 0 ≤ |e.primP N τ t z z'| + τ * |e.primB N τ t z z'| := by
+      have := (tauLong_pos' β κ hN1).le
+      positivity
+    linarith
+  -- the two row bounds
+  have hrow1 : ENNReal.ofReal N * ∫⁻ z, ‖e.gP N τ t y z‖ₑ ∂(e.mu t) ≤ ENNReal.ofReal R := by
+    refine le_trans (mul_le_mul_right ?_ _) hmax
+    refine le_trans ?_ (le_iSup (fun z => eLpNorm (fun z' => |e.primP N τ t z z'| +
+      τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) 1 (e.mu t)) y)
+    refine le_trans ?_ (lintegral_enorm_le_eLpNorm_one _ _)
+    refine lintegral_mono fun z => ?_
+    rw [← ofReal_norm, ← ofReal_norm]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [Real.norm_eq_abs]
+    refine le_trans ?_ (le_abs_self _)
+    have : 0 ≤ |e.primP N τ t y z| + τ * |e.primB N τ t y z| := by
+      have := (tauLong_pos' β κ hN1).le
+      positivity
+    linarith
+  have hrow2 : ∀ z, ENNReal.ofReal N * ∫⁻ y', ‖e.gP N τ t y' z‖ₑ ∂(e.mu t) ≤
+      ENNReal.ofReal R := by
+    intro z
+    refine le_trans (mul_le_mul_right ?_ _) hmax'
+    refine le_trans ?_ (le_iSup (fun z' => eLpNorm (fun z => |e.primP N τ t z z'| +
+      τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) 1 (e.mu t)) z)
+    refine le_trans ?_ (lintegral_enorm_le_eLpNorm_one _ _)
+    refine lintegral_mono fun y' => ?_
+    rw [← ofReal_norm, ← ofReal_norm]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [Real.norm_eq_abs]
+    refine le_trans ?_ (le_abs_self _)
+    have : 0 ≤ |e.primP N τ t y' z| + τ * |e.primB N τ t y' z| := by
+      have := (tauLong_pos' β κ hN1).le
+      positivity
+    linarith
+  -- Tonelli
+  have hG : Measurable (fun p : Phase × Phase => ‖e.gP N τ t p.1 p.2‖ₑ) := hmeas.eNorm
+  have hsf : SFinite (e.mu t) := PairEnv.mu_sfinite e t
+  have hswap := tonelli_row_aux (e.mu t) (fun a b => ‖e.gP N τ t a b‖ₑ) hG y
+  have hNn : ENNReal.ofReal N = (N : ℝ≥0∞) := ENNReal.ofReal_natCast N
+  have hR0 : 0 ≤ R := by
+    have := (tauLong_pos' β κ hN1).le
+    rw [hR]; positivity
+  show ENNReal.ofReal N * ∫⁻ y', (N : ℝ≥0∞) * ∫⁻ z, ‖e.gP N τ t y z‖ₑ * ‖e.gP N τ t y' z‖ₑ
+    ∂(e.mu t) ∂(e.mu t) ≤ _
+  rw [lintegral_const_mul' _ _ (ENNReal.natCast_ne_top N)]
+  rw [hswap]
+  have h2 : (N : ℝ≥0∞) * ∫⁻ z, ‖e.gP N τ t y z‖ₑ * ∫⁻ y', ‖e.gP N τ t y' z‖ₑ ∂(e.mu t) ∂(e.mu t) ≤
+      ∫⁻ z, ‖e.gP N τ t y z‖ₑ * ENNReal.ofReal R ∂(e.mu t) := by
+    rw [← lintegral_const_mul' _ _ (ENNReal.natCast_ne_top N)]
+    refine lintegral_mono fun z => ?_
+    calc (N : ℝ≥0∞) * (‖e.gP N τ t y z‖ₑ * ∫⁻ y', ‖e.gP N τ t y' z‖ₑ ∂(e.mu t))
+        = ‖e.gP N τ t y z‖ₑ * ((N : ℝ≥0∞) * ∫⁻ y', ‖e.gP N τ t y' z‖ₑ ∂(e.mu t)) := by ring
+      _ ≤ _ := by gcongr; rw [← hNn]; exact hrow2 z
+  have h3 : ∫⁻ z, ‖e.gP N τ t y z‖ₑ * ENNReal.ofReal R ∂(e.mu t) =
+      (∫⁻ z, ‖e.gP N τ t y z‖ₑ ∂(e.mu t)) * ENNReal.ofReal R :=
+    lintegral_mul_const' _ _ ENNReal.ofReal_ne_top
+  calc ENNReal.ofReal N * ((N : ℝ≥0∞) * ∫⁻ z, ‖e.gP N τ t y z‖ₑ *
+        ∫⁻ y', ‖e.gP N τ t y' z‖ₑ ∂(e.mu t) ∂(e.mu t))
+      ≤ ENNReal.ofReal N * ((∫⁻ z, ‖e.gP N τ t y z‖ₑ ∂(e.mu t)) * ENNReal.ofReal R) := by
+        exact mul_le_mul_right (h2.trans_eq h3) _
+    _ = (ENNReal.ofReal N * ∫⁻ z, ‖e.gP N τ t y z‖ₑ ∂(e.mu t)) * ENNReal.ofReal R := by ring
+    _ ≤ ENNReal.ofReal R * ENNReal.ofReal R := by gcongr
+    _ = ENNReal.ofReal (|Cr| * |Cr| * lScale N ^ σ * τ ^ 4) := by
+        rw [← ENNReal.ofReal_mul hR0]
+        congr 1
+        have hL2 : lScale N ^ (σ / 2) * lScale N ^ (σ / 2) = lScale N ^ σ := by
+          rw [← Real.rpow_add hL0]; ring_nf
+        rw [hR]
+        calc _ = |Cr| * |Cr| * (lScale N ^ (σ / 2) * lScale N ^ (σ / 2)) * τ ^ 4 := by ring
+          _ = _ := by rw [hL2]
 
 /-- **`H_{g^τ}` bounds** (rev3 L1405-1410): the supremum of
 `H_D(y, y') = N ∫ |g^τ(y, z)| |g^τ(y', z)| dμ_t(z)` is `≼ τ³ M` (`hDg_sup_long`) and its row

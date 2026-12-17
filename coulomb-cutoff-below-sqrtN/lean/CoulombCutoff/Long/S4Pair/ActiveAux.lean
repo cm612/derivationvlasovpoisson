@@ -223,7 +223,7 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
     with hH₂
   have hHm : Measurable (Function.uncurry (e.HDg N t)) :=
     rowgood_measurable_uncurry hN2 (fun t z z' => e.HDg N t z z')
-      (fun i k => rowg_measurable_HDg e N hN2 hS.sol hS.char i k) t
+      (fun i k => rowg_measurable_HDg hD hS i k) t
   have hH₂m : Measurable (Function.uncurry H₂) := (hHm.div_const _).ennreal_toReal
   have hH₂sym : ∀ y y', H₂ y y' = H₂ y' y := fun y y' => by
     simp only [hH₂, e.HDg_comm N t y y']

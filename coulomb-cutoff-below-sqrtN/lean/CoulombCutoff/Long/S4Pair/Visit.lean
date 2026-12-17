@@ -42,6 +42,19 @@ theorem visit_long : VisitLongStatement := by
 /-- `N τ r_0² = 1` and `A_* ≥ 1` (so `N τ r_0² + 1/A_* ≲ 1`, L1193). -/
 theorem Nτr0sq_eq_one (β κ : ℝ) {N : ℕ} (hN : 1 ≤ N) (hκ : 0 < κ) :
     (N : ℝ) * tauLong β κ N * r0Long β κ N ^ 2 = 1 ∧ 1 ≤ AStarLong β κ N := by
-  sorry
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hL1 : 1 ≤ lScale N := by
+    unfold lScale
+    exact Real.one_le_rpow (by exact_mod_cast hN) (by norm_num)
+  have hLpos : 0 < lScale N := lt_of_lt_of_le one_pos hL1
+  refine ⟨?_, ?_⟩
+  · have h0 : 0 < (N : ℝ) * tauLong β κ N :=
+      mul_pos hNpos (Real.rpow_pos_of_pos hLpos _)
+    unfold r0Long
+    rw [← Real.rpow_natCast, ← Real.rpow_mul h0.le]
+    norm_num
+    exact Real.rpow_neg_one _ ▸ mul_inv_cancel₀ h0.ne'
+  · unfold AStarLong
+    exact Real.one_le_rpow hL1 (by positivity)
 
 end CoulombCutoff

@@ -87,7 +87,7 @@ theorem rowGood_measurableSet : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → �
   exact rowg_measurableSet_of_measurable e N σ S
     (fun i k => rowg_measurable_Vvis e N hS.two_le hS.sol hS.char i k)
     (fun i k => rowg_measurable_Zstar e N hS.two_le hS.sol hS.char i k)
-    (fun i k => rowg_measurable_HDg e N hS.two_le hS.sol hS.char i k)
+    (fun i k => rowg_measurable_HDg hD hS i k)
 
 /-- rev3 L1268-1272 (B.4.10, Q10, Q19). Route: greedy by cardinality, ties in a fixed order. -/
 theorem goodSet_maximal : GoodSetMaximalStatement := by
