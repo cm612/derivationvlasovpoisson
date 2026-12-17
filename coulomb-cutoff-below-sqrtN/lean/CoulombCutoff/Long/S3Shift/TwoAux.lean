@@ -293,7 +293,7 @@ theorem AvgCtx.pathAt_antiLip_gen {c : AvgCtx} (hchar : IsVlasovCharacteristic c
 
 
 /-- Continuity of the path in the initial point. -/
-theorem AvgCtx.continuous_pathAt_char {c : AvgCtx} (h : ShiftHyp c T L) (t s : ℝ) :
+theorem AvgCtx.continuous_pathAt_char {T L : ℝ} {c : AvgCtx} (h : ShiftHyp c T L) (t s : ℝ) :
     Continuous (c.pathAt t s) := by
   have := IsVlasovCharacteristic.continuous h.hω h.sol h.char
   exact this.comp (by fun_prop : Continuous fun z : Phase => (t + s, t, z))
@@ -587,7 +587,7 @@ theorem dyadic_count_long {β : ℝ} (hβ : β ≤ 1) (hβ0 : 0 ≤ β) {N : ℕ
 
 
 /-- Group law for the path: `z_{s'}(w) = (z_s(w))_{s' - s}` from base time `t + s`. -/
-theorem AvgCtx.pathAt_rebase {c : AvgCtx} (h : ShiftHyp c T L) (t s s' : ℝ) (w : Phase) :
+theorem AvgCtx.pathAt_rebase {T L : ℝ} {c : AvgCtx} (h : ShiftHyp c T L) (t s s' : ℝ) (w : Phase) :
     c.pathAt t s' w = c.pathAt (t + s) (s' - s) (c.pathAt t s w) := by
   unfold AvgCtx.pathAt
   rw [IsVlasovCharacteristic.comp h.hω h.sol h.char, show t + s + (s' - s) = t + s' by ring]
