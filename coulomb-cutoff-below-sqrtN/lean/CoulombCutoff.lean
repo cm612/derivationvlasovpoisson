@@ -182,6 +182,11 @@ public import CoulombCutoff.Long.S2Law.Forest
 public import CoulombCutoff.Long.S2Law.Delete
 public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Long.S2Law.BoundsAux
+public import CoulombCutoff.Long.S2Law.VPBoundsLong
+public import CoulombCutoff.Long.S2Law.VPLongChain
+public import CoulombCutoff.Long.S2Law.VPLongDatum
+public import CoulombCutoff.Long.S2Law.VPLongUnique
+public import CoulombCutoff.Long.S2Law.VPLongVelocity
 public import CoulombCutoff.Long.S2Law.LogDerivative
 public import CoulombCutoff.Long.S2Law.LogDerivativeAux
 public import CoulombCutoff.Long.S2Law.Parameters

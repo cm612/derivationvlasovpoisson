@@ -5,6 +5,7 @@ public import CoulombCutoff.Setting.VlasovPoisson
 public import CoulombCutoff.Infra.Flow.JointC1
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import CoulombCutoff.Long.S2Law.VPBoundsLong
 
 /-!
 # Regularity of the backward characteristic flow for rev3 data (rev3 L519-540; node B.2.8)
@@ -19,8 +20,8 @@ The facts on the backward flow `(t, z) ↦ φ_{0,t}(z)` that the reference densi
   uniformly over classical solutions with `f 0 = f_in` (rev3 L526-540).
 
 Differs from the paper: the paper "recalls briefly" these facts (L526-540). The third is the
-clause `flow_bounds` (at `s = 0`) of `vp_bounds_long` (B.2.9, `Long/S2Law/Bounds.lean`), restated
-here because `Bounds.lean` imports `ReferenceDensity.lean`; the first two (joint regularity in
+clause `flow_bounds` (at `s = 0`) of `vp_bounds_long` (B.2.9, `Long/S2Law/VPBoundsLong.lean`, which
+is upstream of the reference density); the first two (joint regularity in
 `(t, z)`, G51) are implicit in the paper.
 
 Main declarations: `characteristic_contDiff_one_joint`,
@@ -77,6 +78,8 @@ theorem characteristic_bounds_long {ω : ℝ} (hω : ω = 1 ∨ ω = -1) {T : �
       ∀ φ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f φ →
       ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1), ContDiff ℝ 2 (φ 0 t) ∧
         ∀ z, ‖fderiv ℝ (φ 0 t) z‖ ≤ C ∧ ‖iteratedFDeriv ℝ 2 (φ 0 t) z‖ ≤ C := by
-  sorry
+  obtain ⟨C, α, h⟩ := vp_bounds_long ω (by rcases hω with rfl | rfl <;> simp) T hT W n fin hfin
+  exact ⟨C, fun f hf hf0 φ hφ t ht =>
+    (h f hf hf0 φ hφ).flow_bounds 0 ⟨by norm_num, by linarith⟩ t ht⟩
 
 end CoulombCutoff
