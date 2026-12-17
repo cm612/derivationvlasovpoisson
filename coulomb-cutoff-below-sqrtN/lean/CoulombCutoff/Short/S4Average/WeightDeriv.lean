@@ -7,6 +7,8 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import CoulombCutoff.Short.S4Average.VisitH
 public import CoulombCutoff.Short.S4Average.Rows
 public import CoulombCutoff.Short.S3Product.ForceRows
+public import CoulombCutoff.Short.S4Average.WeightDerivAux2
+public import CoulombCutoff.Short.S4Average.WeightDerivAux3
 
 /-!
 # Derivative of the weights
@@ -625,24 +627,39 @@ theorem weight_hasDNDerivAt_of_rowH {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ
       · right; rw [lt_inv_mul_iff₀ hD0]; linarith
     rw [hzero x₀ this, zero_mul]
 
-/-- **Differentiability of `∑_{k≠i} H_{ik}` along the flow** (needs infrastructure; sorry).
+/-- **Differentiability of `∑_{k≠i} H_{ik}` along the flow.**
 `H = I/(1+I) + (1+|x-x'|²/m²)^{-2}`, `I = ∫_{-τlog²N}^{τlog²N} e^{-|σ|/τ} r₀² (r₀²+|R_σ|²)^{-3/2} dσ`,
 `R_σ = x_σ - x'_σ`, `(x_σ, v_σ) = φ(t+s+σ, t+s, Φ_s Z_·)`.
-Needs from `Infra/VP/Characteristics`: (a) `(σ, s0, z) ↦ φ(σ, s0, z)` is `C¹` jointly (the
-characteristic flow of the `C²_b` field `E_t`; differentiable dependence on the initial time and
-point: variational equation) — NOT yet in Infra; (b) differentiation under the `σ`-integral (finite
-interval, integrand `C¹` in `s` with continuous derivative: `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
-or `intervalIntegral.hasDerivAt_integral_of_continuous...`); (c) chain rule through `x ↦ x/(1+x)`,
-`(1+u)^{-2}`, `‖·‖²` (smooth) and the particle flow `Φ` (`IsParticleFlow.deriv`). -/
+Proof: (a) local `C¹` data of the characteristics on the window
+`[-(τ log²N + 1), T + τ log²N + 1]` (`charC1Data_local`: the window may leave `[-1, T+1]`, so the
+time-clamped field is also cut off smoothly in space; `FlowTools` variation equation);
+(b) differentiation under the `σ`-integral and (c) the chain rule along the moving characteristic
+(`AvgCtx.hasDerivAt_rowH_flow`). -/
 theorem rowH_flow_hasDerivAt :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∀ N : ℕ, 2 ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
     ∀ Φ : ℝ → Config N → Config N, IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ (Z : Config N) (i : Fin N),
       ∃ dH : ℝ, HasDerivAt (fun s : ℝ => c.rowH N (t + s) (Φ s Z) i) dH 0 := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ N hN c hc Φ hΦ t ht Z i
+  have hN1 : 1 ≤ N := by omega
+  have hf := hc.2.2.sol
+  have hφ := hc.2.2.char
+  rw [← hc.2.1] at hΦ
+  obtain ⟨W, hW⟩ : ∃ W : ℝ, W = tauScale N * Real.log N ^ 2 := ⟨_, rfl⟩
+  have hW0 : 0 ≤ W := by rw [hW]; have := tauScale_pos hN1; positivity
+  have hΦc : Continuous fun s => Φ s Z :=
+    continuous_iff_continuousAt.2 fun s => (hΦ.deriv Z s).continuousAt
+  obtain ⟨M, hM⟩ := (isCompact_Icc (a := (-1 : ℝ)) (b := 1)).exists_bound_of_continuousOn
+    hΦc.continuousOn
+  have hρ : ∀ s : ℝ, |s| ≤ 1 → ∀ j, ‖(Φ s Z) j‖ < M + 1 := fun s hs j =>
+    lt_of_le_of_lt ((norm_le_pi_norm (Φ s Z) j).trans (hM s (abs_le.1 hs))) (by linarith)
+  obtain ⟨B, hC1⟩ := charC1Data_local hf hφ (a := -(W + 1)) (b := T + W + 1)
+    (by linarith [ht.1, ht.2]) (M + 1)
+  exact ⟨_, c.hasDerivAt_rowH_flow hf hφ hN1 hC1 one_pos (by rw [← hW]; linarith [ht.1])
+    (by rw [← hW]; linarith [ht.2]) hΦ Z i hρ⟩
 
-/-- **Quantitative bound on `d/ds ∑_{k≠i} H_{ik}` on the velocity-good event** (sorry).
+/-- **Quantitative bound on `d/ds ∑_{k≠i} H_{ik}` on the velocity-good event**.
 For `D₀ ≤ ∑ H ≤ 2D₀`: `|dH| ≤ C_A (log N)^κ D₀ (τ⁻¹ + τ p M/r₀ + p/m)` outside a set of parameter `A`.
 Decomposition of `dH = ∑_{k≠i} d/ds H_{ik}`: (i) time translation of `I`: `d/ds` of the
 window integrand integrates by parts in `σ`, costing `O(I/τ)` plus `e^{-log²N}` endpoint terms
@@ -652,7 +669,10 @@ relative acceleration; the particle acceleration is `forceDefect` + `E_t` and is
 `force_row_bound` (`eq:force`, parameter `A`) on the event `‖v_i‖ ≤ Cv p`; this gives
 `|∂ I| ≲ τ log²N · p M · I / r₀`; (iii) the spatial part of `(1+|x-x'|²/m²)^{-2}` has gradient
 `≲ 1/m` times the relative velocity `≲ p`; sum over `k` with `∑_k (1+|x_i-x_k|²/m²)^{-2} ≤ ∑ H ≤ 2D₀`.
-Needs `rowH_flow_hasDerivAt`-type derivative formulas for the pieces. -/
+The derivative is identified by `AvgCtx.hasDerivAt_rowH_flow_of_char`; the estimate is
+`AvgCtx.abs_rowDeriv_le` on the window `[-1, T+1]` (`τ log²N ≤ 1/2`, `‖∇E‖ ≤ C` there), with
+`|ΔF_k| ≤ ∑_j |C_kj| ≤ C_F p M` from `force_row_bound`; endpoint terms `N r₀⁻¹ e^{-log²N} ≤ 1`
+(`log N ≥ 2`); `C_A = 3 + 6 e^{1+|C|} |C_F| + 16 |C_v|`, `κ = 2` (`rowDeriv_arith`). -/
 theorem rowH_flow_deriv_bound :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∀ Cv : ℝ, ∀ A : ℝ, 1 ≤ A → ∃ C_A κ : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
@@ -666,7 +686,78 @@ theorem rowH_flow_deriv_bound :
             |dH| ≤ C_A * Real.log N ^ κ * D0Scale N *
               ((tauScale N)⁻¹ + tauScale N * pScale N * Mscale N / r0Scale N +
                 pScale N / mScale N)} := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ Cv A hA
+  obtain ⟨N₁, C_F, hF⟩ := force_row_bound c' C hc' ω hω A hA
+  have hX : Filter.Tendsto (fun N : ℕ => Real.log N ^ (2 : ℝ) * tauScale N) Filter.atTop
+      (nhds 0) := by
+    have h1 := (isLittleO_log_rpow_rpow_atTop (2 : ℝ) (s := 2 / 15)
+      (by norm_num)).tendsto_div_nhds_zero
+    refine (h1.comp tendsto_natCast_atTop_atTop).congr' ?_
+    filter_upwards [Filter.eventually_gt_atTop 0] with N hN
+    have h0 : (0 : ℝ) < N := by exact_mod_cast hN
+    simp only [Function.comp, tauScale, div_eq_mul_inv]
+    rw [← Real.rpow_neg h0.le]
+  obtain ⟨NX, hNX⟩ := Filter.eventually_atTop.1
+    (hX.eventually (Iic_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)))
+  obtain ⟨NL, hNL⟩ := Filter.eventually_atTop.1
+    ((Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 2)
+  refine ⟨3 + 6 * Real.exp (1 + |C|) * |C_F| + 16 * |Cv|, 2, max (max N₁ NX) (max NL 2), ?_⟩
+  intro N hN c hc Φ hΦ t ht
+  have hN₁ : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
+  have hNX' : NX ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
+  have hNL' : NL ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
+  have hN1 : 1 ≤ N := by omega
+  have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  have hf := hc.2.2.sol
+  have hφ := hc.2.2.char
+  have hcω : c.ω = ω := hc.2.1
+  have hW : tauScale N * Real.log N ^ 2 ≤ 1 / 2 := by
+    have := hNX N hNX'
+    rw [Real.rpow_two] at this
+    linarith [mul_comm (tauScale N) (Real.log N ^ 2)]
+  have hlog : 2 ≤ Real.log N := hNL N hNL'
+  have hτ0 := tauScale_pos hN1
+  have hW0 : 0 ≤ tauScale N * Real.log N ^ 2 := by positivity
+  have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hsb := AvgCtx.slicedBounds_of_fits hc ht'
+  rw [hcω] at hsb
+  have hexc := hF N hN₁ c.f t hsb
+  unfold ParamExceptional at hexc ⊢
+  refine le_trans (measure_mono ?_) hexc
+  intro Z hZ
+  obtain ⟨hv, hnot⟩ := hZ
+  by_contra hcon
+  apply hnot
+  have hcon' : ∀ k, ∑ j, (‖Cik ω c.f t Z k j‖ + ‖Cik ω c.f t Z j k‖) ≤
+      C_F * pScale N * Mscale N := fun k => not_lt.1 fun h => hcon ⟨k, h⟩
+  intro i dH hdH hlo hhi
+  have hΦ' : IsParticleFlow (maxCutoffKernel c.ω (shortCutoff N)) Φ := by rw [hcω]; exact hΦ
+  rw [hdH.unique (c.hasDerivAt_rowH_flow_of_char hf hφ hN1 hΦ' t Z i)]
+  have hK : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ x,
+      ‖fderiv ℝ (selfField c.ω c.f τ) x‖ ≤ C := fun τ hτ x =>
+    (hc.2.2.bounds τ hτ).fderiv_field_le x
+  have hFk : ∀ k, ‖forceDefect c.ω c.f t Z k‖ ≤ C_F * pScale N * Mscale N := by
+    intro k
+    rw [forceDefect_eq_sum_Cik c.ω c.f hN2 t Z k]
+    refine (norm_sum_le _ _).trans ?_
+    calc ∑ j ∈ Finset.univ.erase k, ‖Cik c.ω c.f t Z k j‖ ≤ ∑ j, ‖Cik c.ω c.f t Z k j‖ :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
+            fun _ _ _ => norm_nonneg _
+      _ ≤ ∑ j, (‖Cik c.ω c.f t Z k j‖ + ‖Cik c.ω c.f t Z j k‖) :=
+          Finset.sum_le_sum fun j _ => le_add_of_nonneg_right (norm_nonneg _)
+      _ ≤ C_F * pScale N * Mscale N := by rw [hcω]; exact hcon' k
+  have hrow := c.abs_rowDeriv_le hf hφ hN1 hK (by linarith [ht.1]) (by linarith [ht.2]) Z i
+    hFk hv
+  refine hrow.trans ?_
+  rw [Real.rpow_two]
+  have hp0 : 0 ≤ pScale N := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  have hM0 : 0 ≤ Mscale N := by unfold Mscale; positivity
+  have hD1 : 1 ≤ D0Scale N := Real.one_le_rpow hNr (by norm_num)
+  have hτ1 : tauScale N ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hNr (by norm_num)
+  exact rowDeriv_arith hNr hlog hτ0 hτ1 (r0Scale_pos hN1) (inv_r0Scale_le hN1) hp0 hM0
+    (mScale_pos hN1) hD1 (Finset.sum_nonneg fun k _ => c.Hvisit_nonneg N t _ _) hhi hW le_rfl
+    le_rfl (exp_neg_log_sq_le (by linarith) hlog)
 
 /-- **Derivative of the weights on the velocity-good event** (second clause of A.S4.14).
 Hint: `w_i = χ(D₀⁻¹ ∑_{k≠i} H_{ik})`, `χ ∈ C²`; `s ↦ H_{ik}(t+s, Φ_s Z)`: `H = I/(1+I) + (1+|x-x'|²/m²)^{-2}`.

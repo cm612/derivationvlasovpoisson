@@ -127,6 +127,9 @@ public import CoulombCutoff.Short.S4Average.Active
 public import CoulombCutoff.Short.S4Average.Gamma
 public import CoulombCutoff.Short.S4Average.Good
 public import CoulombCutoff.Short.S4Average.TimeChange
+public import CoulombCutoff.Short.S4Average.WeightDerivAux
+public import CoulombCutoff.Short.S4Average.WeightDerivAux2
+public import CoulombCutoff.Short.S4Average.WeightDerivAux3
 public import CoulombCutoff.Short.S4Average.WeightDeriv
 public import CoulombCutoff.Short.S4Average.LongSum
 public import CoulombCutoff.Short.S4Average.Restrict
