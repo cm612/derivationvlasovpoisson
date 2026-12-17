@@ -193,6 +193,9 @@ public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
 public import CoulombCutoff.Long.S4Pair.Assembly
+public import CoulombCutoff.Long.S4Pair.AssemblyAux
+public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed
+public import CoulombCutoff.Long.S4Pair.AssemblyAuxFlow
 public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap
