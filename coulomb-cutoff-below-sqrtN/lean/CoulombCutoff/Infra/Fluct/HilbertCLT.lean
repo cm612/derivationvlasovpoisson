@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import CoulombCutoff.Infra.Fluct.Sobolev
 public import Mathlib.Probability.CentralLimitTheorem
 public import Mathlib.Probability.Distributions.Gaussian.Basic
@@ -54,7 +55,13 @@ instance hNegBorelSpace (r : ℝ) : BorelSpace (HNeg r) := ⟨rfl⟩
 
 /-- `H^{-r}(ℝ⁶)` (Fourier side, `L²((1 + |ξ|²)^{-r} dξ)`) is separable (B.I7.2). -/
 theorem hNeg_separableSpace (r : ℝ) : TopologicalSpace.SeparableSpace (HNeg r) := by
-  sorry
+  have h2 : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by norm_num⟩
+  have h1 : Fact (1 ≤ (2 : ENNReal)) := ⟨by norm_num⟩
+  have hs : SFinite (hNegWeight r) := by unfold hNegWeight; infer_instance
+  have : SecondCountableTopology (HNeg r) := by
+    unfold HNeg
+    infer_instance
+  infer_instance
 
 /-- `H^{-r}(ℝ⁶)` is separable, as an instance (B.I7.2, G50; from `hNeg_separableSpace`). -/
 instance hNeg_separableSpace_inst (r : ℝ) : TopologicalSpace.SeparableSpace (HNeg r) :=

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
@@ -68,6 +69,20 @@ theorem isTightMeasureSet_of_tendstoInDistribution {E : Type*} [MetricSpace E] [
     [∀ n, IsProbabilityMeasure (P n)] {X : ∀ n, Ω n → E} {μ : Measure E} [IsProbabilityMeasure μ]
     (h : TendstoInDistribution X Filter.atTop (id : E → E) P μ) :
     IsTightMeasureSet (Set.range fun n => (P n).map (X n)) := by
-  sorry
+  set q : ℕ → ProbabilityMeasure E :=
+    fun n => ((P n).map (X n)).toProbabilityMeasure with hq
+  have hlim : Filter.Tendsto q Filter.atTop
+      (nhds ((μ.map (id : E → E)).toProbabilityMeasure)) := h.tendsto
+  have hcomp := hlim.isCompact_insert_range
+  have hcl : IsCompact (closure (Set.range q)) :=
+    hcomp.of_isClosed_subset isClosed_closure
+      (closure_minimal (Set.subset_insert _ _) hcomp.isClosed)
+  have := isTightMeasureSet_of_isCompact_closure hcl
+  convert this using 1
+  ext ν
+  simp only [Set.mem_range, Set.mem_ofPred_eq, hq]
+  constructor
+  · rintro ⟨n, rfl⟩; exact ⟨_, ⟨n, rfl⟩, rfl⟩
+  · rintro ⟨_, ⟨n, rfl⟩, rfl⟩; exact ⟨n, rfl⟩
 
 end CoulombCutoff

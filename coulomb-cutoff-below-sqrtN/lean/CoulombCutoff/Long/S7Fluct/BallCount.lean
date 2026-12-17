@@ -42,7 +42,50 @@ theorem rStar_exponents {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 
     ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N →
       (N : ℝ) * rStar β κ N ^ (-(6 : ℝ)) ≤ lScale N ^ (-c) ∧
       etaScale β N * rStar β κ N ≤ lScale N ^ (-c) := by
-  sorry
+  obtain ⟨hβ1, hβ2⟩ := hβ
+  obtain ⟨hκ1, hκ2⟩ := hκ
+  -- bounds on the exponent `a`
+  have ha_lo : (168 * β - 42) / 11 ≤ aExp β κ := by
+    have : aStar β ≤ aZero β := le_max_left _ _
+    have h2 : aStar β = (168 * β - 42) / 11 := by unfold aStar yExp; ring
+    unfold aExp; linarith
+  have ha_hi : aExp β κ ≤ 6 := by
+    have : aZero β ≤ 11 / 2 := by
+      unfold aZero aStar yExp
+      refine max_le ?_ ?_ <;> linarith
+    unfold aExp; linarith
+  refine ⟨1 / 2, by norm_num, fun N hN => ?_⟩
+  have hN' : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hN0 : (0 : ℝ) ≤ N := by linarith
+  have hNp : (0 : ℝ) < N := by linarith
+  have hp : pLong β κ N = (N : ℝ) ^ (aExp β κ / 42) := by
+    unfold pLong lScale
+    rw [← Real.rpow_mul hN0]; ring_nf
+  have hR : rStar β κ N = (N : ℝ) ^ ((1 - aExp β κ / 21) / 4) := by
+    unfold rStar
+    rw [hp, ← Real.rpow_two, ← Real.rpow_mul hN0]
+    have : (N : ℝ) / (N : ℝ) ^ (aExp β κ / 42 * 2) = (N : ℝ) ^ (1 - aExp β κ / 42 * 2) := by
+      rw [Real.rpow_sub hNp, Real.rpow_one]
+    rw [this, ← Real.rpow_mul hN0]
+    congr 1; ring
+  have hL : ∀ c : ℝ, lScale N ^ (-c) = (N : ℝ) ^ (-c / 42) := by
+    intro c; unfold lScale; rw [← Real.rpow_mul hN0]; congr 1; ring
+  have hη : etaScale β N = (N : ℝ) ^ (-((1 - β) / 2)) := by
+    unfold etaScale cutoffScale
+    have h1 : (N : ℝ) * (N : ℝ) ^ (-β) = (N : ℝ) ^ (1 - β) := by
+      rw [sub_eq_add_neg, Real.rpow_add hNp, Real.rpow_one]
+    rw [h1, ← Real.rpow_mul hN0]
+    congr 1; ring
+  rw [hR, hL]
+  constructor
+  · rw [← Real.rpow_mul hN0]
+    have h1 : (N : ℝ) * (N : ℝ) ^ ((1 - aExp β κ / 21) / 4 * -6) =
+        (N : ℝ) ^ (1 + (1 - aExp β κ / 21) / 4 * -6) := by
+      rw [Real.rpow_add hNp, Real.rpow_one]
+    rw [h1]
+    exact Real.rpow_le_rpow_of_exponent_le hN' (by linarith)
+  · rw [hη, ← Real.rpow_add hNp]
+    exact Real.rpow_le_rpow_of_exponent_le hN' (by linarith)
 
 /-- **Ball counting** (rev3 L2282-2288, R3.7.5; B.7.5): with probability `1 - O_D(N^{-D})` every
 Euclidean ball of radius `1/R_*` contains at most `C` of the marks `S_t(Z_i(t))`, for all `t ∈ [0,T]`. -/
