@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.Quadrows
+public import CoulombCutoff.Long.S3Shift.DetAux
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
@@ -31,7 +32,16 @@ Differs from the paper: `o(p)` is made uniform in the good set; the intermediate
 (B.3.3) and are not restated; no cutoff factor is needed on the image (it equals one there,
 `velocityChange_exists`).
 
-Main declarations: `ShiftGood`, `hShift`, `det_expansion`, `hShift_integral_zero`.
+Proof of `det_expansion` (decomposition, `DetAux.lean`): `det_expansion_core` is the deterministic
+statement at one point (`s3Det_det_part`: `det DS = det(1 - D_v d)` by Sylvester and the
+log-determinant expansion; `s3Det_density_part`: Taylor for `log g_t`); the row and column sums of
+`|D_v d|` at `Z̃` are `≲ (m/ε) B^+_i(Z) ≲ C_σ L^σ m² M_1/ε ≤ C_σ L^{σ - c} ≪ 1` (`s3Det_pair_ball`,
+`σ ≤ σ₀ = c/2`), and `|d_i(Z̃)|`, `|D_v d|`-rows are `≲ B^{enl}_i(Z) + J^{enl}_i(Z)`
+(`s3Det_pair_enl`), whose squares sum to `≤ L^{-c₀} p`; `|∇_v ψ_t| ≤ C L^{c₀/2}`
+(`s3Det_score_lip`).
+
+Main declarations: `ShiftGood`, `hShift`, `det_expansion_core`, `det_expansion`,
+`hShift_integral_zero`.
 -/
 
 @[expose] public section
@@ -64,6 +74,55 @@ noncomputable def hShift (c : AvgCtx) (Kε : Pos → Pos) (g : ℝ → Phase →
   inner ℝ (score g t z) (c.dPair Kε N m t z y) +
     LinearMap.trace ℝ Pos (fderiv ℝ (fun v : Pos => c.dPair Kε N m t (z.1, v) y) z.2).toLinearMap
 
+/-- **Deterministic core of `eq:det`** (rev3 L1026-1034): at a point `Z̃` where every pair map is
+differentiable, if the row and column majorants of `|D_v d(Z̃)|` are `≤ 1/4` and `ψ_t` is
+`L`-Lipschitz in `v`, then `det DS(Z̃) > 0` and
+`|log [G_t(S Z̃) det DS(Z̃)/G_t(Z̃)] + ∑_{i ≠ k} h(z̃_i, z̃_k)| ≤ L ∑_i |d_i(Z̃)|² + 4 ∑_i row_i²`. -/
+theorem det_expansion_core (c : AvgCtx) (Kε : Pos → Pos) (g : ℝ → Phase → ℝ) {N : ℕ}
+    (m t Lψ : ℝ) (hL : 0 ≤ Lψ) (Zt : Config N) (hg : ∀ z, 0 < g t z)
+    (hgd : ∀ x : Pos, Differentiable ℝ fun v : Pos => Real.log (g t (x, v)))
+    (hψ : ∀ x v w : Pos, ‖score g t (x, w) - score g t (x, v)‖ ≤ Lψ * ‖w - v‖)
+    (hdiff : ∀ i k, i ≠ k → DifferentiableAt ℝ
+      (fun p : Phase × Phase => c.dPair Kε N m t p.1 p.2) (Zt i, Zt k))
+    (hrow : ∀ i, s3DetRow c Kε m t Zt i ≤ 1 / 4) (hcol : ∀ k, s3DetCol c Kε m t Zt k ≤ 1 / 4) :
+    0 < (fderiv ℝ (shiftInverse c Kε m t) Zt).det ∧
+      |Real.log ((∏ i, g t (shiftInverse c Kε m t Zt i)) *
+            (fderiv ℝ (shiftInverse c Kε m t) Zt).det / ∏ i, g t (Zt i)) +
+          ∑ i, ∑ k ∈ Finset.univ.erase i, hShift c Kε g N m t (Zt i) (Zt k)| ≤
+        Lψ * ∑ i, ‖velocityShift c Kε m t Zt i‖ ^ 2 + 4 * ∑ i, s3DetRow c Kε m t Zt i ^ 2 := by
+  obtain ⟨hdet, hlog⟩ := s3Det_det_part c Kε m t Zt hdiff hrow hcol
+  have hdens := s3Det_density_part c Kε g m t Lψ hL Zt hgd hψ
+  refine ⟨hdet, ?_⟩
+  set D := (fderiv ℝ (shiftInverse c Kε m t) Zt).det with hD
+  have hP1 : 0 < ∏ i, g t (shiftInverse c Kε m t Zt i) := Finset.prod_pos fun i _ => hg _
+  have hP2 : 0 < ∏ i, g t (Zt i) := Finset.prod_pos fun i _ => hg _
+  have hsplit : Real.log ((∏ i, g t (shiftInverse c Kε m t Zt i)) * D / ∏ i, g t (Zt i)) =
+      ∑ i, Real.log (g t (shiftInverse c Kε m t Zt i)) + Real.log D -
+        ∑ i, Real.log (g t (Zt i)) := by
+    rw [Real.log_div (mul_pos hP1 hdet).ne' hP2.ne', Real.log_mul hP1.ne' hdet.ne',
+      Real.log_prod (fun i _ => (hg _).ne'), Real.log_prod (fun i _ => (hg _).ne')]
+  have hh : ∑ i, ∑ k ∈ Finset.univ.erase i, hShift c Kε g N m t (Zt i) (Zt k) =
+      ∑ i, inner ℝ (score g t (Zt i)) (velocityShift c Kε m t Zt i) +
+        ∑ i, ∑ k ∈ Finset.univ.erase i,
+          LinearMap.trace ℝ Pos (c.dvFst Kε N m t (Zt i) (Zt k)).toLinearMap := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [velocityShift, inner_sum, ← Finset.sum_add_distrib]
+    rfl
+  rw [hsplit, hh]
+  have e : ∑ i, Real.log (g t (shiftInverse c Kε m t Zt i)) + Real.log D -
+        ∑ i, Real.log (g t (Zt i)) +
+      (∑ i, inner ℝ (score g t (Zt i)) (velocityShift c Kε m t Zt i) +
+        ∑ i, ∑ k ∈ Finset.univ.erase i,
+          LinearMap.trace ℝ Pos (c.dvFst Kε N m t (Zt i) (Zt k)).toLinearMap) =
+      ∑ i, (Real.log (g t (shiftInverse c Kε m t Zt i)) - Real.log (g t (Zt i)) +
+        inner ℝ (score g t (Zt i)) (velocityShift c Kε m t Zt i)) +
+      (Real.log D + ∑ i, ∑ k ∈ Finset.univ.erase i,
+          LinearMap.trace ℝ Pos (c.dvFst Kε N m t (Zt i) (Zt k)).toLinearMap) := by
+    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]; ring
+  rw [e]
+  exact (abs_add_le _ _).trans (add_le_add hdens hlog)
+
 /-- **`eq:det`** (rev3 L1020-1036, R3.3.8; B.3.8), at points `Z̃` where every pair map `d_{ik}` is
 differentiable (`K_ε` is only Lipschitz; the transfer handles the null set of the other points by
 Rademacher, DEVLOG). -/
@@ -88,7 +147,117 @@ theorem det_expansion :
             ∑ i, ∑ k ∈ Finset.univ.erase i,
               hShift c' Kε (referenceDensity ϕ Cg W fin φ N) N (mLong β κ N) t (Zt i) (Zt k)| ≤
            δ * pLong β κ N) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  obtain ⟨cL, hcL, HL⟩ := largecost_inequalities hD.beta_mem hD.kappa_mem
+  obtain ⟨Kd, hKd, NA, HA⟩ := s3Det_pair_enl ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  obtain ⟨Kl, hKl, NB, HB⟩ := s3Det_pair_ball ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  refine ⟨cL / 2, by positivity, ?_⟩
+  intro σ hσ hσle Cσ c₀ C₁ C₂ hc₀ δ hδ
+  obtain ⟨Cψ, hCψ, NC, HC⟩ := s3Det_score_lip ω T β c κ W n fin ϕ Cg hD (c₀ / 2) (by positivity)
+  obtain ⟨ND, hND⟩ := eventually_le_lScale_rpow (16 * Kl * |Cσ|) (by positivity : 0 < cL / 2)
+  obtain ⟨NE, hNE⟩ :=
+    eventually_le_lScale_rpow ((Cψ + 4) * Kd ^ 2 / δ) (by positivity : 0 < c₀ / 2)
+  refine ⟨max (max NA NB) (max NC (max ND (max NE 1))), ?_⟩
+  intro f φ hsol N hN Kε hK t ht Zt
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNA, hNB⟩, hNC, hND', hNE', hN1⟩ := hN
+  dsimp only
+  intro hgood hη hdiff
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set m := mLong β κ N with hm_def
+  set ε := cutoffScale β N with hε_def
+  set Z := shiftInverse cx Kε m t Zt with hZ
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < m := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL1 : 1 ≤ lScale N := lScale_one_le hN1
+  have hM1 : 0 ≤ M1Long β N := by unfold M1Long; exact Real.rpow_nonneg (by linarith) _
+  have hp : 0 ≤ pLong β κ N := by unfold pLong; exact Real.rpow_nonneg (by linarith) _
+  obtain ⟨hgpos, hgd, hψ⟩ := HC f φ hsol N hNC t ht
+  obtain ⟨-, -, hBp, -, -, hsq, -⟩ := hgood
+  -- the pair bounds at the new points
+  have hA : ∀ i k, i ≠ k → ‖cx.dPair Kε N m t (Zt i) (Zt k)‖ +
+      ‖cx.dvFst Kε N m t (Zt i) (Zt k)‖ + ‖cx.dvSnd Kε N m t (Zt i) (Zt k)‖ ≤
+      Kd * (cx.bPairEnl Cb ε N m t (Z i) (Z k) + cx.jPairEnl Cb ε N m t (Z i) (Z k)) :=
+    fun i k _ => HA f φ hsol N hNA Kε hK t ht (Z i) (Z k) (Zt i) (Zt k) rfl rfl (hη i) (hη k)
+  have hB : ∀ i k, ‖cx.dvFst Kε N m t (Zt i) (Zt k)‖ + ‖cx.dvSnd Kε N m t (Zt i) (Zt k)‖ ≤
+      Kl * (m / ε) * cx.bPlusPair Cb ε N m t (Z i) (Z k) :=
+    fun i k => HB f φ hsol N hNB Kε hK t ht (Z i) (Z k) (Zt i) (Zt k) rfl rfl (hη i) (hη k)
+  -- smallness of the rows and columns
+  have hsmall : Kl * (m / ε) * (Cσ * lScale N ^ σ * (m * M1Long β N)) ≤ 1 / 16 := by
+    obtain ⟨-, -, h3, -⟩ := HL N hN1
+    have e : Kl * (m / ε) * (Cσ * lScale N ^ σ * (m * M1Long β N)) =
+        Kl * (Cσ * lScale N ^ σ * (m ^ 2 * M1Long β N / ε)) := by
+      field_simp
+    rw [e]
+    exact s3Det_param_small hL1 hKl (by positivity) h3 hσle (hND N hND')
+  have hKm : 0 ≤ Kl * (m / ε) := by positivity
+  have hrowB : ∀ i, s3DetRow cx Kε m t Zt i ≤ Kl * (m / ε) * cx.bPlusRow Cb ε m t Z i := by
+    intro i
+    unfold s3DetRow AvgCtx.bPlusRow
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun k _ => hB i k
+  have hcolB : ∀ k, s3DetCol cx Kε m t Zt k ≤ 2 * (Kl * (m / ε) * cx.bPlusRow Cb ε m t Z k) := by
+    intro k
+    unfold s3DetCol AvgCtx.bPlusRow
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    have h1 := hB k i
+    have h2 := hB i k
+    rw [s3Det_bPlusPair_symm cx Cb ε N m t (Z i) (Z k)] at h2
+    linarith [norm_nonneg (cx.dvSnd Kε N m t (Zt k) (Zt i)),
+      norm_nonneg (cx.dvFst Kε N m t (Zt i) (Zt k))]
+  have hrow : ∀ i, s3DetRow cx Kε m t Zt i ≤ 1 / 4 := fun i =>
+    (hrowB i).trans ((mul_le_mul_of_nonneg_left (hBp i) hKm).trans (by linarith))
+  have hcol : ∀ k, s3DetCol cx Kε m t Zt k ≤ 1 / 4 := fun k =>
+    (hcolB k).trans (by nlinarith [mul_le_mul_of_nonneg_left (hBp k) hKm])
+  -- the core
+  have hLψ : 0 ≤ Cψ * lScale N ^ (c₀ / 2) := mul_nonneg hCψ (Real.rpow_nonneg (by linarith) _)
+  obtain ⟨hdet, hbound⟩ := det_expansion_core cx Kε (referenceDensity ϕ Cg W fin φ N) m t
+    (Cψ * lScale N ^ (c₀ / 2)) hLψ Zt hgpos hgd hψ hdiff hrow hcol
+  refine ⟨hdet, hbound.trans ?_⟩
+  -- the quadratic sums
+  have hdi : ∀ i, ‖velocityShift cx Kε m t Zt i‖ ≤
+      Kd * (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) := by
+    intro i
+    unfold velocityShift AvgCtx.bRowEnl AvgCtx.jRowEnl
+    refine (norm_sum_le _ _).trans ?_
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_le_sum fun k hk => ?_
+    have := hA i k (Finset.ne_of_mem_erase hk).symm
+    linarith [norm_nonneg (cx.dvFst Kε N m t (Zt i) (Zt k)),
+      norm_nonneg (cx.dvSnd Kε N m t (Zt i) (Zt k))]
+  have hri : ∀ i, s3DetRow cx Kε m t Zt i ≤
+      Kd * (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) := by
+    intro i
+    unfold s3DetRow AvgCtx.bRowEnl AvgCtx.jRowEnl
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_le_sum fun k hk => ?_
+    have := hA i k (Finset.ne_of_mem_erase hk).symm
+    linarith [norm_nonneg (cx.dPair Kε N m t (Zt i) (Zt k))]
+  have hs1 : ∑ i, ‖velocityShift cx Kε m t Zt i‖ ^ 2 ≤
+      Kd ^ 2 * ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) (hdi i) 2
+  have hs2 : ∑ i, s3DetRow cx Kε m t Zt i ^ 2 ≤
+      Kd ^ 2 * ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (Finset.sum_nonneg fun k _ => by positivity) (hri i) 2
+  have hS0 : 0 ≤ ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2 :=
+    Finset.sum_nonneg fun i _ => sq_nonneg _
+  calc Cψ * lScale N ^ (c₀ / 2) * ∑ i, ‖velocityShift cx Kε m t Zt i‖ ^ 2 +
+        4 * ∑ i, s3DetRow cx Kε m t Zt i ^ 2 ≤
+      Cψ * lScale N ^ (c₀ / 2) *
+          (Kd ^ 2 * ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2) +
+        4 * (Kd ^ 2 * ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2) :=
+      add_le_add (mul_le_mul_of_nonneg_left hs1 hLψ) (by linarith)
+    _ = (Cψ * lScale N ^ (c₀ / 2) + 4) *
+        (Kd ^ 2 * ∑ i, (cx.bRowEnl Cb ε m t Z i + cx.jRowEnl Cb ε m t Z i) ^ 2) := by ring
+    _ ≤ δ * pLong β κ N := s3Det_param_final hL1 hp hCψ hδ hc₀ hS0 hsq (hNE N hNE')
 
 /-- **`∫ h(z, y) dμ_t(z) = 0`** (rev3 L1035-1036, R3.3.8; B.3.8): integration by parts in `v`,
 since `ψ_t g_t = ∇_v g_t`. -/
