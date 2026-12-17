@@ -181,6 +181,7 @@ public import CoulombCutoff.Long.S2Law.Disjoint
 public import CoulombCutoff.Long.S2Law.Cayley
 public import CoulombCutoff.Long.S2Law.Forest
 public import CoulombCutoff.Long.S2Law.Delete
+public import CoulombCutoff.Long.S2Law.DeleteAux
 public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Long.S2Law.BoundsAux
 public import CoulombCutoff.Long.S2Law.VPBoundsLong

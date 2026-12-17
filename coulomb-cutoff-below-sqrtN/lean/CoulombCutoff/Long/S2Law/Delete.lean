@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S2Law.Conventions
+public import CoulombCutoff.Long.S2Law.DeleteAux
 public import CoulombCutoff.Short.S3Product.Omit
 
 /-!
@@ -46,7 +47,24 @@ theorem delete_lemma :
             {Z | ¬ (((omitGreedy H ((N : ℝ) ^ θ) Z).card : ℝ) ≤ C * Pstar ∧
               ∀ i, ∑ j ∈ (omitGreedy H ((N : ℝ) ^ θ) Z)ᶜ.erase i, H (Z i) (Z j) ≤ (N : ℝ) ^ θ)} ≤
           ENNReal.ofReal (Real.exp (-(c * Pstar * Real.log N))) := by
-  sorry
+  intro θ hθ
+  obtain ⟨σ₀, hσ, c, C', hc, hleaf⟩ := delete_greedy_card_prob θ hθ
+  obtain ⟨C0, hC0⟩ := delete_rows_le_of
+  refine ⟨σ₀, hσ, c, C', hc, fun C₁ => ?_⟩
+  obtain ⟨N₁, hN₁⟩ := hleaf C₁
+  obtain ⟨N₂, _, hN₂⟩ := delete_log_le_sqrt hθ |C0|
+  refine ⟨max (max N₁ N₂) 2, fun N hN μ hμ H hm hH hI P hP => ?_⟩
+  have hn1 : N₁ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have hn2 : N₂ ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have hn3 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  refine le_trans (measure_mono ?_) (hN₁ N hn1 μ hμ H hm hH hI P hP)
+  intro Z hZ
+  show C' * P < _
+  by_contra hnot
+  push Not at hnot
+  refine hZ ⟨hnot, fun i => ?_⟩
+  exact hC0 N hn3 H hH _ (Real.one_le_rpow (by exact_mod_cast (by omega : 1 ≤ N)) hθ.le)
+    (hN₂ N hn2) Z i
 
 /-- **Lemma 12 of rev3**, symmetric `H` (L880-881, "for symmetric `H` each remaining centre also
 has full sum at most `N^θ`"; B.2.7): with the retained set `omitGood H (N^θ) Z`, at most `C P_*`
@@ -65,6 +83,40 @@ theorem delete_lemma_symmetric :
               (∀ i ∈ omitGood H ((N : ℝ) ^ θ) Z,
                 ∑ j ∈ Finset.univ.erase i, H (Z i) (Z j) ≤ (N : ℝ) ^ θ))} ≤
           ENNReal.ofReal (Real.exp (-(c * Pstar * Real.log N))) := by
-  sorry
+  intro θ hθ
+  obtain ⟨σ₀, hσ, c, C', hc, hleaf⟩ := delete_greedy_card_prob θ hθ
+  obtain ⟨C0, hC0⟩ := delete_rows_le_of
+  obtain ⟨C1, hC1⟩ := delete_good_card_le_of
+  refine ⟨σ₀, hσ, c, 2 * C', hc, fun C₂ => ?_⟩
+  obtain ⟨N₁, hN₁⟩ := hleaf C₂
+  obtain ⟨N₂, _, hN₂⟩ := delete_log_le_sqrt hθ (2 * |C0| + 2 * |C1|)
+  refine ⟨max (max N₁ N₂) 2, fun N hN μ hμ H hm hsymm hH hI P hP => ?_⟩
+  have hn1 : N₁ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have hn2 : N₂ ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have hn3 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  have hD1 : 1 ≤ (N : ℝ) ^ θ := Real.one_le_rpow (by exact_mod_cast (by omega : 1 ≤ N)) hθ.le
+  have hlogN0 : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N))
+  have hl := hN₂ N hn2
+  have hl0 : |C0| * Real.log N ≤ Real.sqrt ((N : ℝ) ^ θ) := by
+    refine le_trans (mul_le_mul_of_nonneg_right ?_ hlogN0) hl
+    nlinarith [abs_nonneg C0, abs_nonneg C1]
+  have hl1 : 2 * |C1| * Real.log N ≤ Real.sqrt ((N : ℝ) ^ θ) := by
+    refine le_trans (mul_le_mul_of_nonneg_right ?_ hlogN0) hl
+    nlinarith [abs_nonneg C0, abs_nonneg C1]
+  refine le_trans (measure_mono ?_) (hN₁ N hn1 μ hμ H hm hH hI P hP)
+  intro Z hZ
+  show C' * P < _
+  by_contra hnot
+  push Not at hnot
+  have hcard := hC1 N hn3 H hsymm hH _ hD1 hl1 Z
+  refine hZ ⟨by linarith, fun i => ?_, fun i hi => ?_⟩
+  · refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun j _ _ => (hH _ _).1))
+      (hC0 N hn3 H hH _ hD1 hl0 Z i)
+    intro j hj
+    simp only [omitGood, Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_compl] at hj ⊢
+    exact ⟨hj.1, hj.2.1⟩
+  · simp only [omitGood, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+    exact hi.2
 
 end CoulombCutoff

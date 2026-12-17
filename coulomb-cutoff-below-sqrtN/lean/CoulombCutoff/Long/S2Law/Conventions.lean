@@ -92,7 +92,14 @@ theorem bernstein_convention :
       (∀ i, Measurable (X i)) → iIndepFun X P → (∀ i, ∀ᵐ ω ∂P, X i ω ∈ Set.Icc (0 : ℝ) b) →
       P {ω | C * (∑ i, ∫ ω', X i ω' ∂P + A * (p * b)) < ∑ i, X i ω} ≤
         ENNReal.ofReal (Real.exp (-(A * p))) := by
-  sorry
+  intro A hA
+  refine ⟨2, ?_⟩
+  intro Ω _ P _ n X b p hb hp hm hi hbd
+  refine le_trans (measure_mono ?_) (bernstein_sum_le_param P X b hb hm hi hbd A p (by linarith) hp.le)
+  intro ω hω
+  have : 2 * (∑ i, ∫ ω', X i ω' ∂P + A * (p * b)) < ∑ i, X i ω := hω
+  show 2 * (∑ i, ∫ ω', X i ω' ∂P + A * p * b) ≤ ∑ i, X i ω
+  rw [mul_assoc]; exact this.le
 
 /-- **`eq:glz`** (rev3 L811-819, R3.2.10; B.2.14): for a symmetric `H` of mean zero in each
 variable and `q ≥ 2`, `‖N⁻¹ ∑_{i<j} H(z_i, z_j)‖_q ≲ √q ‖H‖₂ + q ‖H‖_op +
@@ -108,6 +115,7 @@ theorem glz_convention :
           (ENNReal.ofReal (Real.sqrt q) * HNorm2 μ H + ENNReal.ofReal q * opNormL2 μ H +
             ENNReal.ofReal (q ^ (3 / 2 : ℝ) / Real.sqrt N) * rowNorm μ H +
             ENNReal.ofReal (q ^ 2 / N) * supNorm H) := by
-  sorry
+  obtain ⟨C, hC, h⟩ := glz_undecoupled_moment.{u}
+  exact ⟨C, hC, fun α _ μ _ N hN q hq H hm hs hc => h α μ N hN q hq H hm hs hc⟩
 
 end CoulombCutoff
