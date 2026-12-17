@@ -690,7 +690,157 @@ theorem adjointMild_continuousOn_fderiv {ω T c M B : ℝ} (hω : ω ∈ ({1, -1
     {Λ Λ' : ℝ} (hφ : IsC2Bounded Λ φ) {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ' b) :
     ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (adjointMild ω f χ t φ b p.1) p.2)
       (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
-  sorry
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CV₁, hCV₁, hcomp⟩ := isC2Bounded_comp_characteristic ω hω T hT c hc M B
+  obtain ⟨CA, hCA0, hCA⟩ := adjointSource_C2b ω hω T hT c hc M B
+  obtain ⟨Cχ, hCχ, hχb⟩ := characteristic_C2b ω hω T hT c hc M B
+  have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hχc := IsVlasovCharacteristic.continuous hω' hf hχ
+  have hsub : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), Set.uIcc s t ⊆ Set.Icc (-1 : ℝ) (T + 1) :=
+    fun s hs => Set.uIcc_subset_Icc hs htI
+  have hΛ' := hb.nonneg hT
+  have hAc : ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (CA * Λ') (adjointSource ω f b r) :=
+    fun r hr => hCA fin hfin f hf h0 r hr b Λ' (hb.c2 r hr)
+  have hAd : ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ x,
+      ‖fderiv ℝ (adjointSource ω f b r) x‖ ≤ CA * Λ' := fun r hr x => by
+    simpa [norm_iteratedFDeriv_one] using (hAc r hr).2 1 (by norm_num) x
+  have hFd : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1),
+      ContDiff ℝ 2 (fun z => adjointSource ω f b r (χ r s z).1) := fun s hs r hr =>
+    (hAc r hr).1.comp (contDiff_fst.comp (hχb fin hfin f hf h0 χ hχ r hr s hs).1)
+  have hGform : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z,
+      fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z =
+        (fderiv ℝ (adjointSource ω f b r) (χ r s z).1).comp
+          ((ContinuousLinearMap.fst ℝ Pos Pos).comp (fderiv ℝ (χ r s) z)) := by
+    intro s hs r hr z
+    have h1 : DifferentiableAt ℝ (adjointSource ω f b r) (χ r s z).1 :=
+      (hAc r hr).1.differentiable (by norm_num) _
+    have h2 : DifferentiableAt ℝ (χ r s) z :=
+      (hχb fin hfin f hf h0 χ hχ r hr s hs).1.differentiable (by norm_num) z
+    have h3 : DifferentiableAt ℝ (fun w : Phase => adjointSource ω f b r w.1) (χ r s z) :=
+      h1.comp (χ r s z) differentiableAt_fst
+    have e := fderiv_comp z h3 h2
+    have e2 := fderiv_comp (χ r s z) h1 (differentiableAt_fst (p := χ r s z))
+    rw [fderiv_fst] at e2
+    show fderiv ℝ ((fun w : Phase => adjointSource ω f b r w.1) ∘ χ r s) z = _
+    rw [e]
+    have e3 : fderiv ℝ (fun w : Phase => adjointSource ω f b r w.1) (χ r s z) =
+        (fderiv ℝ (adjointSource ω f b r) (χ r s z).1).comp (ContinuousLinearMap.fst ℝ Pos Pos) :=
+      e2
+    rw [e3, ContinuousLinearMap.comp_assoc]
+  have hGb : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z,
+      ‖fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z‖ ≤ CA * Λ' * Cχ := by
+    intro s hs r hr z
+    rw [hGform s hs r hr z]
+    have hD := (hχb fin hfin f hf h0 χ hχ r hr s hs)
+    have h4 : ‖(ContinuousLinearMap.fst ℝ Pos Pos).comp (fderiv ℝ (χ r s) z)‖ ≤ Cχ :=
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+        (mul_le_of_le_one_left (norm_nonneg _) (ContinuousLinearMap.norm_fst_le ℝ Pos Pos))).trans
+        (hD.2 z).1
+    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+    exact mul_le_mul (hAd r hr _) h4 (norm_nonneg _) (by positivity)
+  have hGc : ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ContinuousOn
+      (fun p : ℝ × Phase => fderiv ℝ (fun z => adjointSource ω f b r (χ r p.1 z).1) p.2)
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+    intro r hr
+    have hg : Continuous fun p : ℝ × Phase =>
+        fderiv ℝ (adjointSource ω f b r) (χ r p.1 p.2).1 :=
+      ((hAc r hr).1.continuous_fderiv (by norm_num)).comp
+        (continuous_fst.comp (hχc.comp (by fun_prop : Continuous fun p : ℝ × Phase =>
+          (r, p.1, p.2))))
+    have hf' : ContinuousOn (fun p : ℝ × Phase =>
+        (ContinuousLinearMap.fst ℝ Pos Pos).comp (fderiv ℝ (χ r p.1) p.2))
+        (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) :=
+      continuousOn_const.clm_comp
+        (characteristic_fderiv_continuousOn_initial hω hT hc hfin hf h0 hχ hr)
+    exact (hg.continuousOn.clm_comp hf').congr fun p hp => hGform p.1 hp.1 r hr p.2
+  have hsrc : ∀ s z, ContinuousOn (fun r => adjointSource ω f b r (χ r s z).1)
+      (Set.Icc (-1 : ℝ) (T + 1)) :=
+    fun s z => hb.source_comp_continuousOn hω hT hc hfin hf h0 hχ s z
+  have hmeas : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, AEStronglyMeasurable
+      (fun r => fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z)
+      (volume.restrict (Set.Icc (-1 : ℝ) (T + 1))) := by
+    intro s hs z
+    refine aestronglyMeasurable_fderiv_apply_of_ae
+      (G := fun r z => adjointSource ω f b r (χ r s z).1)
+      (fun y => (hsrc s y).aestronglyMeasurable measurableSet_Icc) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    exact (hFd s hs r hr).differentiable (by norm_num) z
+  have hGint : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, ∀ a ∈ Set.Icc (-1 : ℝ) (T + 1),
+      ∀ a' ∈ Set.Icc (-1 : ℝ) (T + 1),
+      IntervalIntegrable (fun r => fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z)
+        volume a a' := by
+    intro s hs z a ha a' ha'
+    have hsub' : Set.uIoc a a' ⊆ Set.Icc (-1 : ℝ) (T + 1) :=
+      Set.uIoc_subset_uIcc.trans (Set.uIcc_subset_Icc ha ha')
+    have hm : AEStronglyMeasurable
+        (fun r => fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z)
+        (volume.restrict (Set.uIoc a a')) :=
+      (hmeas s hs z).mono_measure (Measure.restrict_mono hsub' le_rfl)
+    refine (intervalIntegrable_iff).2 ?_
+    have : IsFiniteMeasure (volume.restrict (Set.uIoc a a')) :=
+      ⟨by rw [Measure.restrict_apply_univ]; simp [Set.uIoc]⟩
+    refine Integrable.of_bound (C := CA * Λ' * Cχ) hm ?_
+    filter_upwards [ae_restrict_mem measurableSet_uIoc] with r hr
+    exact hGb s hs r (hsub' hr) z
+  have hmild : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z,
+      fderiv ℝ (adjointMild ω f χ t φ b s) z =
+        (fderiv ℝ φ (χ t s z)).comp (fderiv ℝ (χ t s) z) +
+          ∫ r in s..t, fderiv ℝ (fun z => adjointSource ω f b r (χ r s z).1) z := by
+    intro s hs z
+    have h2 : DifferentiableAt ℝ (χ t s) z :=
+      (hχb fin hfin f hf h0 χ hχ t htI s hs).1.differentiable (by norm_num) z
+    have hG := (c2Bounded_intervalIntegral
+      (F := fun r z => adjointSource ω f b r (χ r s z).1)
+      (M := fun _ => CV₁ * (CA * Λ')) (a := s) (b := t) continuousOn_const
+      (fun r hr => hcomp fin hfin f hf h0 χ hχ r (hsub s hs hr) _ _
+        (hAc r (hsub s hs hr)).comp_fst s hs)
+      (fun z => (hsrc s z).mono (hsub s hs))).2 z
+    have h1 := ((hφ.1.differentiable (by norm_num) (χ t s z)).hasFDerivAt.comp z
+      h2.hasFDerivAt).add hG
+    exact h1.fderiv
+  have hT1 : ContinuousOn (fun p : ℝ × Phase =>
+      (fderiv ℝ φ (χ t p.1 p.2)).comp (fderiv ℝ (χ t p.1) p.2))
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) :=
+    (((hφ.1.continuous_fderiv (by norm_num)).comp (hχc.comp
+      (by fun_prop : Continuous fun p : ℝ × Phase => (t, p.1, p.2)))).continuousOn).clm_comp
+      (characteristic_fderiv_continuousOn_initial hω hT hc hfin hf h0 hχ htI)
+  have hT2 : ContinuousOn (fun p : ℝ × Phase =>
+      ∫ r in p.1..t, fderiv ℝ (fun z => adjointSource ω f b r (χ r p.1 z).1) p.2)
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+    rintro ⟨s₀, z₀⟩ hp
+    have hs₀ : s₀ ∈ Set.Icc (-1 : ℝ) (T + 1) := hp.1
+    have hsub0 : Set.uIoc s₀ t ⊆ Set.Icc (-1 : ℝ) (T + 1) :=
+      Set.uIoc_subset_uIcc.trans (hsub s₀ hs₀)
+    have P1 : ContinuousWithinAt (fun p : ℝ × Phase =>
+        ∫ r in s₀..t, fderiv ℝ (fun z => adjointSource ω f b r (χ r p.1 z).1) p.2)
+        (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) (s₀, z₀) := by
+      refine intervalIntegral.continuousWithinAt_of_dominated_interval
+        (bound := fun _ => CA * Λ' * Cχ) ?_ ?_ intervalIntegrable_const ?_
+      · filter_upwards [self_mem_nhdsWithin] with p hp'
+        exact (hmeas p.1 hp'.1 p.2).mono_measure (Measure.restrict_mono hsub0 le_rfl)
+      · filter_upwards [self_mem_nhdsWithin] with p hp'
+        exact Filter.Eventually.of_forall fun r hr => hGb p.1 hp'.1 r (hsub0 hr) p.2
+      · exact Filter.Eventually.of_forall fun r hr => (hGc r (hsub0 hr)).continuousWithinAt hp
+    have P2 : Filter.Tendsto (fun p : ℝ × Phase =>
+        ∫ r in p.1..s₀, fderiv ℝ (fun z => adjointSource ω f b r (χ r p.1 z).1) p.2)
+        (nhdsWithin (s₀, z₀) (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ)) (nhds 0) := by
+      refine squeeze_zero_norm' (a := fun p : ℝ × Phase => CA * Λ' * Cχ * |s₀ - p.1|) ?_ ?_
+      · filter_upwards [self_mem_nhdsWithin] with p hp'
+        exact intervalIntegral.norm_integral_le_of_norm_le_const fun r hr =>
+          hGb p.1 hp'.1 r ((Set.uIoc_subset_uIcc.trans (Set.uIcc_subset_Icc hp'.1 hs₀)) hr) p.2
+      · have hcn : Continuous fun p : ℝ × Phase => CA * Λ' * Cχ * |s₀ - p.1| := by fun_prop
+        have := (hcn.tendsto (s₀, z₀)).mono_left
+          (nhdsWithin_le_nhds (s := Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ))
+        simpa using this
+    have P2' : ContinuousWithinAt (fun p : ℝ × Phase =>
+        ∫ r in p.1..s₀, fderiv ℝ (fun z => adjointSource ω f b r (χ r p.1 z).1) p.2)
+        (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) (s₀, z₀) := by
+      unfold ContinuousWithinAt
+      simpa using P2
+    refine (P2'.add P1).congr (fun p hp' => ?_) (by simp)
+    exact (intervalIntegral.integral_add_adjacent_intervals
+      (hGint p.1 hp'.1 p.2 _ hp'.1 _ hs₀) (hGint p.1 hp'.1 p.2 _ hs₀ _ htI)).symm
+  exact (hT1.add hT2).congr fun p hp => hmild p.1 hp.1 p.2
 
 /-- A summable series of `C²_b` functions is `C²_b`, radius the sum of the radii
 (`contDiff_tsum`, `iteratedFDeriv_tsum_apply`; A.S5.9 helper). -/
