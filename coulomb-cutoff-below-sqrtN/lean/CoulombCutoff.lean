@@ -160,6 +160,15 @@ public import CoulombCutoff.Short.S4Average.AssemblyFlow
 public import CoulombCutoff.Short.S4Average.AssemblyBadAux
 public import CoulombCutoff.Short.S4Average.AssemblyBad
 public import CoulombCutoff.Short.S4Average.Assembly
+public import CoulombCutoff.Long.S1Intro.Defs
+public import CoulombCutoff.Infra.Fluct.Sobolev
+public import CoulombCutoff.Long.S1Intro.FluctDefs
+public import CoulombCutoff.Long.S2Law.ReferenceDensity
+public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.S1Intro.Visits
+public import CoulombCutoff.Long.S1Intro.Fluct
+public import CoulombCutoff.Long.S2Law.PropLog
+public import CoulombCutoff.Long.S2Law.PropPaths
 
 /-!
 # CoulombCutoff
