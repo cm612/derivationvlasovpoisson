@@ -99,9 +99,76 @@ def VisitTwoTimeStatement : Prop :=
           ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
         ENNReal.ofReal (C * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3))
 
-/-- rev3 L1994-2001 (B.5.11). Route: see `VisitTwoTimeStatement`. -/
-theorem visit_two_time : VisitTwoTimeStatement := by
+/-- Clause (1) of `VisitTwoTimeStatement` (rev3 L1994-1996; B.5.11): one visit at two times with
+the phase distance restriction.  Informal proof: `g_a ≤ C` (`referenceDensity_bounds`); the map
+`y = φ_{a+s_k, a}(z)` preserves Lebesgue measure (`IsVlasovCharacteristic` Liouville, `Infra/VP/Transport`)
+and is `K`-Lipschitz (`vacuum_flow_lipschitz`), so `d(z, z_i) ≤ C_c U` puts `y` in
+`B(x_k(z_i), K C_c U) × ...` in the velocity, while `x_{s_k}(z) ∈ B(p, ρ_k)` puts the position in a
+ball of radius `ρ_k`: volume `C (ρ_k U)³`, for `k = 1` and `k = 2`, hence `min`.  Risk: M. -/
+def VisitTwoTimeOneStatement : Prop :=
+  PathDet fun _ _ _ Cc C e U _ a LJ =>
+    e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+    ∀ zi : Phase, ∀ s₁ ∈ Set.Icc (0 : ℝ) LJ, ∀ s₂ ∈ Set.Icc (0 : ℝ) LJ, ∀ p q : Pos,
+    ∀ ρ₁ ρ₂ : ℝ, 0 ≤ ρ₁ → 0 ≤ ρ₂ →
+      vlasovMeasure e.g a {z | phaseDist z zi ≤ Cc * U ∧ ‖refPos e.φ a s₁ z - p‖ ≤ ρ₁ ∧
+          ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
+        ENNReal.ofReal (C * (min ρ₁ ρ₂ * U) ^ 3)
+
+/-- Clause (2) of `VisitTwoTimeStatement` (rev3 L1996-2001; B.5.11): two visits at different
+times, from `eq:disp`.  Informal proof: `s₁ < s₂` (the other case is symmetric, using the earlier of
+the two times as the base).  Substitute `y = φ_{a+s₁,a}(z)` (Liouville), `g_a(z) = g_{a+s₁}(y)·` (the
+reference density is bounded by `C`); `x_{s₁}` visit puts `y₁ ∈ B(p, ρ₁)`; for fixed `y₁` the later
+position is `X_{a+s₂, a+s₁}(y₁, v)` and `eq:disp` (`DispersionHyp`, available since `β > 67/120`,
+`a + s₁ ≥ 0`, `a + s₂ ≤ T`) gives `|v - v'| ≤ 2ρ₂/(c|s₂ - s₁|)` for two velocities reaching
+`B(q, ρ₂)`: the velocity set has volume `C (ρ₂/|s₂ - s₁|)³`; Fubini over `y₁`.  Risk: M. -/
+def VisitTwoTimeTwoStatement : Prop :=
+  PathDet fun _ _ _ _ C e _ _ a LJ =>
+    e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+    ∀ s₁ ∈ Set.Icc (0 : ℝ) LJ, ∀ s₂ ∈ Set.Icc (0 : ℝ) LJ, ∀ p q : Pos,
+    ∀ ρ₁ ρ₂ : ℝ, 0 ≤ ρ₁ → 0 ≤ ρ₂ → s₁ ≠ s₂ →
+      vlasovMeasure e.g a {z | ‖refPos e.φ a s₁ z - p‖ ≤ ρ₁ ∧
+          ‖refPos e.φ a s₂ z - q‖ ≤ ρ₂} ≤
+        ENNReal.ofReal (C * (ρ₁ * ρ₂ / |s₁ - s₂|) ^ 3)
+
+/-- rev3 L1994-1996 (B.5.11); see `VisitTwoTimeOneStatement`. -/
+theorem visit_two_time_one : VisitTwoTimeOneStatement := by
   sorry
+
+/-- rev3 L1996-2001 (B.5.11); see `VisitTwoTimeTwoStatement`. -/
+theorem visit_two_time_two : VisitTwoTimeTwoStatement := by
+  sorry
+
+/-- A path scale has `0 ≤ U`, `0 ≤ a`, `a + L_J ≤ T`, `0 ≤ L_J` (for `T, Δ ≥ 0`). -/
+theorem IsPathScale.window {r : PathRange} {N : ℕ} {T Δ U H a LJ : ℝ} (hT : 0 ≤ T) (hΔ : 0 ≤ Δ)
+    (h : IsPathScale r N T Δ U H a LJ) : 0 ≤ U ∧ 0 ≤ a ∧ 0 ≤ LJ ∧ a + LJ ≤ T := by
+  have hL : 0 ≤ lScale N := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  rcases h with ⟨rfl, rfl, rfl, ⟨k, rfl⟩, -⟩ | ⟨⟨k, rfl⟩, -, hH, ⟨q, p, ha, hp, -⟩, hLJ, -, haT⟩
+  · exact ⟨by positivity, le_rfl, hT, by simp⟩
+  · have hR : 0 ≤ r.Rsc N := Real.rpow_nonneg hL _
+    have hU : 0 ≤ r.Rsc N * 2 ^ k := by positivity
+    have hH0 : 0 ≤ H := by rw [hH]; exact div_nonneg hR (le_min hU zero_le_one)
+    exact ⟨hU, by rw [ha]; positivity, hLJ, haT⟩
+
+/-- rev3 L1994-2001 (B.5.11): `visit_two_time` from the two clauses. -/
+theorem visit_two_time_of (h1 : VisitTwoTimeOneStatement) (h2 : VisitTwoTimeTwoStatement) :
+    VisitTwoTimeStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  obtain ⟨C₁, H₁⟩ := h1 ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  obtain ⟨C₂, H₂⟩ := h2 ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  refine ⟨max C₁ C₂, fun f φ N Kε hsol U H a LJ hsc => ?_⟩
+  have hU := (IsPathScale.window hD.T_pos.le hΔ.le hsc).1
+  intro hβ zi s₁ hs₁ s₂ hs₂ p q ρ₁ ρ₂ hρ₁ hρ₂
+  refine ⟨(H₁ f φ N Kε hsol U H a LJ hsc hβ zi s₁ hs₁ s₂ hs₂ p q ρ₁ ρ₂ hρ₁ hρ₂).trans
+    (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _)
+      (pow_nonneg (mul_nonneg (le_min hρ₁ hρ₂) hU) _))), fun hne => ?_⟩
+  exact (H₂ f φ N Kε hsol U H a LJ hsc hβ s₁ hs₁ s₂ hs₂ p q ρ₁ ρ₂ hρ₁ hρ₂ hne).trans
+    (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_right _ _)
+      (pow_nonneg (div_nonneg (mul_nonneg hρ₁ hρ₂) (abs_nonneg _)) _)))
+
+/-- rev3 L1994-2001 (B.5.11). Route: see `VisitTwoTimeStatement`; the two clauses are
+`visit_two_time_one`, `visit_two_time_two`. -/
+theorem visit_two_time : VisitTwoTimeStatement :=
+  visit_two_time_of visit_two_time_one visit_two_time_two
 
 /-- **Duration of a close approach of two reference paths** (rev3 L1990-1993; B.5.11, sub-lemma of
 `visit_twice`): for marks `z_i ≠ z_k` with `D_1 = d(z_i, z_k)`, the elapsed times `s ∈ [0, L_J]` at
@@ -118,9 +185,119 @@ def VisitCloseTimeStatement : Prop :=
           ‖refPos e.φ a s zi - refPos e.φ a s zk‖ ≤ r} ≤
         ENNReal.ofReal (C * r / phaseDist zi zk)
 
-/-- rev3 L1990-1993 (B.5.11). Route: see `VisitCloseTimeStatement`. -/
-theorem visit_close_time : VisitCloseTimeStatement := by
+/-- **Inverse stability along the reference flow** (rev3 L1991-1992; B.5.11): `d(z_i, z_k) ≤ C
+d(φ_{a+s,a} z_i, φ_{a+s,a} z_k)` for `s ∈ [0, L_J]` (the inverse `φ_{a,a+s}` is Lipschitz). -/
+def VisitInverseStabilityStatement : Prop :=
+  PathDet fun _ _ _ _ C e _ _ a LJ =>
+    ∀ zi zk : Phase, ∀ s ∈ Set.Icc (0 : ℝ) LJ,
+      phaseDist zi zk ≤ C * phaseDist (e.φ (a + s) a zi) (e.φ (a + s) a zk)
+
+/-- rev3 L1991-1992 (B.5.11): group law `φ_{a,a+s} ∘ φ_{a+s,a} = id` and `vacuum_flow_lipschitz`. -/
+theorem visit_inverse_stability : VisitInverseStabilityStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  obtain ⟨Cφ, α, hCφ⟩ := vp_bounds_long ω hP.ω_mem T hP.T_pos W n fin hP.datum
+  refine ⟨2 * max Cφ 1, fun f φ N Kε hS U H a LJ hsc zi zk s hs => ?_⟩
+  obtain ⟨-, ha, -, haT⟩ := IsPathScale.window hP.T_pos.le hΔ.le hsc
+  have hBd := hCφ f hS.sol hS.init φ hS.char
+  have h1 : a ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith, by linarith [hs.1, hs.2]⟩
+  have h2 : a + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  have hinv : ∀ z, φ a (a + s) (φ (a + s) a z) = z := fun z => by
+    rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char, hS.char.self]
+  have hL := vacuum_flow_lipschitz hBd h1 h2 (φ (a + s) a zi) (φ (a + s) a zk)
+  rw [hinv, hinv] at hL
+  have hn : ‖zi - zk‖ ≤ max Cφ 1 * phaseDist (φ (a + s) a zi) (φ (a + s) a zk) :=
+    hL.trans (mul_le_mul (le_max_left _ _) (vacuum_norm_sub_le_phaseDist _ _) (norm_nonneg _)
+      (le_trans (by positivity) (le_max_right _ _)))
+  have hpd : phaseDist zi zk ≤ 2 * ‖zi - zk‖ := by
+    rw [phaseDist, Prod.norm_def, Prod.fst_sub, Prod.snd_sub]
+    have := le_max_left ‖zi.1 - zk.1‖ ‖zi.2 - zk.2‖
+    have := le_max_right ‖zi.1 - zk.1‖ ‖zi.2 - zk.2‖
+    linarith
+  calc phaseDist zi zk ≤ 2 * ‖zi - zk‖ := hpd
+    _ ≤ 2 * (max Cφ 1 * phaseDist (φ (a + s) a zi) (φ (a + s) a zk)) := by linarith
+    _ = _ := by ring
+
+/-- **Sublevel sets of a path with an ODE** (rev3 L1992-1993; B.5.11, analysis sub-lemma of
+`visit_close_time`): let `y` be a `C²` curve in `ℝ³` on `[0, L]`, `L ≤ T`, with `y' = v`,
+`v' = A`, `|A| ≤ Λ |y|` and speed `|v| ≥ w` whenever `|y| ≤ c w`.  Then
+`|{s ∈ [0, L] : |y(s)| ≤ r}| ≤ C r / w`, `C = C(Λ, T, c)`.  Informal proof: for `r ≥ c' w`
+(`c' = min(c, 1/(8Λ c) ...)`) use `L ≤ T ≤ (T/c') r / w`.  Otherwise at a time `s₀` with `|y(s₀)| ≤ r`
+the direction `e = v(s₀)/|v(s₀)|` satisfies `d/ds (y·e) ≥ w/2` on the pass (the speed stays `≥ w/2`
+since `|A| ≤ Λ c' w` and the pass is short), so each connected pass of `{|y| ≤ r}` has length `≤ 4r/w`;
+two consecutive passes are separated by a time `≥ τ(Λ, c) > 0` (the velocity must turn by `≥ w`
+while `|A| ≤ Λ |y|` and `|y| ≤ c w` only on the passes; outside, Gronwall on `(y, v/w)`), so there
+are `≤ 1 + T/τ` passes.  Risk: M (real analysis, no flow input). -/
+theorem sublevel_measure_le (Λ T c : ℝ) (hΛ : 0 ≤ Λ) (hT : 0 ≤ T) (hc : 0 < c) :
+    ∃ C : ℝ, ∀ L : ℝ, 0 ≤ L → L ≤ T → ∀ y v A : ℝ → Pos, ∀ w r : ℝ, 0 < w → 0 ≤ r →
+      (∀ s ∈ Set.Icc (0 : ℝ) L, HasDerivAt y (v s) s ∧ HasDerivAt v (A s) s) →
+      (∀ s ∈ Set.Icc (0 : ℝ) L, ‖A s‖ ≤ Λ * ‖y s‖) →
+      (∀ s ∈ Set.Icc (0 : ℝ) L, ‖y s‖ ≤ c * w → w ≤ ‖v s‖) →
+      MeasureTheory.volume {s ∈ Set.Icc (0 : ℝ) L | ‖y s‖ ≤ r} ≤ ENNReal.ofReal (C * r / w) := by
   sorry
+
+/-- rev3 L1990-1993 (B.5.11). Route: see `VisitCloseTimeStatement`: `visit_inverse_stability`
+gives the relative speed `≥ D_1/(2C)` while the positions are within `D_1/(2C)`, the relative
+acceleration is `≤ ‖∇E‖ |Δx|` (`vp_bounds_long`), and `sublevel_measure_le` with `w = D_1/(2C)`,
+`c = 1`. -/
+theorem visit_close_time : VisitCloseTimeStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  obtain ⟨Cφ, α, hCφ⟩ := vp_bounds_long ω hP.ω_mem T hP.T_pos W n fin hP.datum
+  obtain ⟨Ci, hCi⟩ := visit_inverse_stability ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  obtain ⟨Cs, hCs⟩ := sublevel_measure_le (max Cφ 0) T 1 (le_max_right _ _) hP.T_pos.le one_pos
+  refine ⟨Cs * (2 * max Ci 1), fun f φ N Kε hS U H a LJ hsc zi zk hD r hr => ?_⟩
+  obtain ⟨-, ha, hLJ, haT⟩ := IsPathScale.window hP.T_pos.le hΔ.le hsc
+  have hBd := hCφ f hS.sol hS.init φ hS.char
+  have hK : 0 < max Ci 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
+  set K := max Ci 1 with hKdef
+  set D1 := phaseDist zi zk with hD1
+  have hw : 0 < D1 / (2 * K) := by positivity
+  have hxd : ∀ z : Phase, ∀ s : ℝ, HasDerivAt (fun s => refPos φ a s z) (refVel φ a s z) s := by
+    intro z s
+    have h := (hS.char.deriv a z (a + s)).comp_const_add a s
+    have h2 := (ContinuousLinearMap.fst ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt s h
+    simpa [refPos, refVel, Function.comp_def] using h2
+  have hvd : ∀ z : Phase, ∀ s : ℝ, HasDerivAt (fun s => refVel φ a s z)
+      (selfField ω f (a + s) (refPos φ a s z)) s := by
+    intro z s
+    have h := (hS.char.deriv a z (a + s)).comp_const_add a s
+    have h2 := (ContinuousLinearMap.snd ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt s h
+    simpa [refPos, refVel, Function.comp_def] using h2
+  have hE : ∀ s ∈ Set.Icc (0 : ℝ) LJ, ∀ x x' : Pos,
+      ‖selfField ω f (a + s) x - selfField ω f (a + s) x'‖ ≤ max Cφ 0 * ‖x - x'‖ := by
+    intro s hs x x'
+    have hs' : a + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have hd := (hBd.field_contDiff _ hs').differentiable (by norm_num)
+    have := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ)
+      (f := selfField ω f (a + s)) (s := Set.univ) (x := x') (y := x)
+      (fun x _ => hd x) (fun x _ => (hBd.fderiv_field_le _ hs' x)) convex_univ
+      (Set.mem_univ _) (Set.mem_univ _)
+    calc _ ≤ Cφ * ‖x - x'‖ := this
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
+  have hmeas := hCs LJ hLJ (by linarith) (fun s => refPos φ a s zi - refPos φ a s zk)
+    (fun s => refVel φ a s zi - refVel φ a s zk)
+    (fun s => selfField ω f (a + s) (refPos φ a s zi) -
+      selfField ω f (a + s) (refPos φ a s zk)) (D1 / (2 * K)) r hw hr
+    (fun s _ => ⟨(hxd zi s).sub (hxd zk s), (hvd zi s).sub (hvd zk s)⟩)
+    (fun s hs => hE s hs _ _)
+    (fun s hs hy => by
+      have hst := hCi f φ N Kε hS U H a LJ hsc zi zk s hs
+      have hpd : 0 ≤ phaseDist (φ (a + s) a zi) (φ (a + s) a zk) :=
+        add_nonneg (norm_nonneg _) (norm_nonneg _)
+      have h1 : D1 ≤ K * (‖refPos φ a s zi - refPos φ a s zk‖ +
+          ‖refVel φ a s zi - refVel φ a s zk‖) :=
+        hst.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hpd)
+      have h2 : ‖refPos φ a s zi - refPos φ a s zk‖ * K ≤ D1 / 2 := by
+        rw [one_mul, le_div_iff₀ (by positivity)] at hy
+        rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2)]; nlinarith
+      rw [div_le_iff₀ (by positivity)]
+      nlinarith)
+  refine hmeas.trans (le_of_eq ?_)
+  congr 1
+  field_simp
 
 /-- **The mesh of the two visit times** (rev3 L1985-2004; B.5.11): `visit_twice` from the fixed-time
 estimates.  Informal proof: mesh the visit time `t` of the tube of `i` with step `ρ/U` (relative
@@ -248,6 +425,55 @@ theorem partner_impulse_of_estimates (hs : SlowPartnersStatement) (hb : ImpulseB
     PartnerImpulseStatement := by
   sorry
 
+/-- **Deterministic Gronwall step of `eq:partner`** (rev3 L1913-1918; B.5.8): the statement of
+`partner_gronwall_det`.  For a datum, `B, C_s, Δ, C_c`, far-field time constants `c', C', C_F`,
+there is `N₀` such that for `N ≥ N₀`, every particle flow, `t_s ≤ T` up to the stops, if the time
+set where some label has far-field error `> C_F L^{-eFar}` has length `≤ C' e^{-c'𝒫}`, then at every
+path scale with `a ≤ t_s`, a label `j` whose error `|e_j(s)|` exceeds `C_c H ξ` at some
+`s ∈ [0, min(L_J, t_s - a)]` has, at some `s` of that interval reached before its individual stop,
+absolute impulse of `G/N` on `[a, a+s]` more than `L^{-δ/8} ξ`. -/
+def PartnerGronwallStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc →
+  ∀ c' C' CF : ℝ, 0 < c' → ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i,
+        CF * lScale N ^ (-(rangeOf β).eFar) <
+          farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) i}).toReal ≤
+      C' * Real.exp (-(c' * (rangeOf β).Pcal N)) →
+    ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ j : Fin N,
+      (∃ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+        Cc * H * (rangeOf β).xi β N H U <
+          ‖(⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+            PathData N).errPos Z₀ a s j‖) →
+      ∃ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+        (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+          PathData N).BeforeIndivStop Z₀ a ((rangeOf β).xi β N H U) j s ∧
+        lScale N ^ (-(deltaPath / 8)) * (rangeOf β).xi β N H U <
+          gImpulseFrom χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a (a + s)
+
+/-- rev3 L1913-1918 (B.5.8). Informal proof: write `e = e_j`, `ė(s) = ∫_0^s (F_j(r) - E_r(x_r(z_j))) dr`
+(`ė(0) = 0` since the reference path starts at the actual mark; `F_j` the particle field).  Split
+`F_j = E_{a+r}(X_j(r)) + [N⁻¹ ∑_{k≠j} (K_ε - G)(X_j - X_k) - E] + N⁻¹ ∑_{k≠j} G(X_j - X_k)`.
+The last part integrates to `≤ gImpulseFrom ≤ L^{-δ/8} ξ` as long as `s` is before the individual
+stop (hypothesis of the contrapositive); the bracket is `≤ C_F L^{-eFar}` off the exceptional times
+and `≤ C/b² + C_E` (`FarFieldKernelStatement`, `vp_bounds_long`) on them, so it integrates to
+`≤ C L_J L^{-eFar} + (C/b² + C_E) C' e^{-c'𝒫}`; and
+`|E(X_j(r)) - E(x_r(z_j))| ≤ ‖∇E‖_∞ |e(r)|`.  With `|e(r)| ≤ ∫_0^r |ė|`, Gronwall gives
+`|ė(s)| ≤ e^{‖∇E‖ T} (L^{-δ/8} ξ + o(ξ)) < ξ`, using `L^{-eFar}`, `e^{-c'𝒫} ≪ ξ`
+(`far_field_xi_std/ext`, `N ≥ N₀`).  So the stop is never reached on `[0, min(L_J, t_s - a)]` unless
+the impulse is large, and `|e(s)| ≤ L_J sup|ė| ≤ C_c H ξ` (`L_J ≤ H`).  If `|e|` exceeds
+`C_c H ξ` the first time `s` at which `|ė|` reaches `ξ` (or the time of exceedance) is reached before
+the stop, and the impulse bound fails there.  Risk: M-H (calculus: product of Gronwall and the
+exceptional-time integral; the exponent arithmetic is in `Exponents.lean`). -/
+theorem partner_gronwall_det (hfk : FarFieldKernelStatement) : PartnerGronwallStatement := by
+  sorry
+
 /-- **Gronwall up to the individual stop** (rev3 L1913-1918; B.5.8): `eq:partner` from the impulse
 bound and the far field.  Informal proof: for `j` outside the exceptions of
 `PartnerImpulseStatement`, `\dot e_j(s) = ∫_0^s (F_j - E(x_r(z_j)))`, with
@@ -259,7 +485,89 @@ the stop is not reached on `[0, min(L_J, ts - a)]`, and `|e_j(s)| ≤ L_J · o(�
 (`L_J ≤ H` locally, `L_J = T`, `H = 1` globally).  Risk: M. -/
 theorem partner_of_impulse (hi : PartnerImpulseStatement) (hff : FarFieldTimesStatement)
     (hfk : FarFieldKernelStatement) : PartnerStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₁, hC₁⟩ := hi ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨c', C', CF, hc', hF⟩ := hff ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs D hB hCs hDp
+  obtain ⟨N₀, hN₀⟩ := partner_gronwall_det hfk ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc hB hCs
+    hΔ hCc c' C' CF hc'
+  refine ⟨max C₁ 0 + max CF 0 + ((N₀ : ℝ) + 1) ^ D, ?_⟩
+  intro f φ N Kε hsol Φ hΦ
+  have hN2 : 2 ≤ N := hsol.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
+  have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  by_cases hN : N₀ ≤ N
+  · have h1 := hC₁ f φ N Kε hsol Φ hΦ
+    have h2 := hF f φ N Kε hsol Φ hΦ
+    set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
+    refine le_trans (measure_mono (t := {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+          pd.BeforeStop B Cs ts Z₀ ∧
+          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+            C₁ * (rangeOf β).Mcal N H U * Real.log N ^ 2 <
+              (((pd.partners Z₀ Cc U H a LJ i).filter (fun j =>
+                ∃ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+                  pd.BeforeIndivStop Z₀ a ((rangeOf β).xi β N H U) j s ∧
+                  lScale N ^ (-(deltaPath / 8)) * (rangeOf β).xi β N H U <
+                    gImpulseFrom χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a
+                      (a + s))).card : ℝ)} ∪
+        {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+          C' * Real.exp (-(c' * (rangeOf β).Pcal N)) <
+            (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i,
+              CF * lScale N ^ (-(rangeOf β).eFar) <
+                farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) i}).toReal}) ?_)
+      ((measure_union_le _ _).trans ?_)
+    · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, hcard⟩
+      by_cases hfar : C' * Real.exp (-(c' * (rangeOf β).Pcal N)) <
+          (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i,
+            CF * lScale N ^ (-(rangeOf β).eFar) <
+              farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) i}).toReal
+      · exact Or.inr ⟨ts, hts, hbs, hfar⟩
+      · refine Or.inl ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, lt_of_le_of_lt ?_
+          (lt_of_lt_of_le hcard ?_)⟩
+        · have hM : 0 ≤ (rangeOf β).Mcal N H U * Real.log N ^ 2 := by
+            refine mul_nonneg ?_ (by positivity)
+            unfold PathRange.Mcal
+            refine mul_nonneg (mul_nonneg ?_ ?_) (le_trans zero_le_one (le_max_right _ _))
+            · exact Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+            · exact Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+          have hC : C₁ ≤ max C₁ 0 + max CF 0 + ((N₀ : ℝ) + 1) ^ D := by
+            have := le_max_left C₁ 0
+            have := le_max_right CF 0
+            linarith
+          nlinarith
+        · refine Nat.cast_le.2 (Finset.card_le_card fun j hj => ?_)
+          rw [Finset.mem_filter] at hj ⊢
+          refine ⟨hj.1, ?_⟩
+          exact hN₀ f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs (not_lt.1 hfar) U H a LJ hsc hat j hj.2
+    · have h1' : _ ≤ ENNReal.ofReal (max C₁ 0 * (N : ℝ) ^ (-D)) :=
+        h1.trans (ENNReal.ofReal_le_ofReal
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) hNr.le))
+      have h2' : _ ≤ ENNReal.ofReal (max CF 0 * (N : ℝ) ^ (-D)) :=
+        h2.trans (ENNReal.ofReal_le_ofReal
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) hNr.le))
+      refine (add_le_add h1' h2').trans ?_
+      rw [← ENNReal.ofReal_add (mul_nonneg (le_max_right _ _) hNr.le)
+        (mul_nonneg (le_max_right _ _) hNr.le)]
+      refine ENNReal.ofReal_le_ofReal ?_
+      nlinarith
+  · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hD.datum
+    have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+    refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hlt : (N : ℝ) ≤ (N₀ : ℝ) + 1 := by
+      have : N < N₀ := not_le.1 hN
+      have : (N : ℝ) ≤ N₀ := by exact_mod_cast this.le
+      linarith
+    have hge : 1 ≤ ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) := by
+      have h := Real.rpow_le_rpow hNpos.le hlt hDp.le
+      have e : ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) = ((N₀ : ℝ) + 1) ^ D / (N : ℝ) ^ D := by
+        rw [Real.rpow_neg hNpos.le]; ring
+      rw [e, le_div_iff₀ (Real.rpow_pos_of_pos hNpos _)]
+      linarith
+    have h0 : 0 ≤ (max C₁ 0 + max CF 0) * (N : ℝ) ^ (-D) :=
+      mul_nonneg (add_nonneg (le_max_right _ _) (le_max_right _ _)) hNr.le
+    nlinarith
 
 /-- **`eq:partner` from the estimates of §§5.4-5.5, 5.7** (rev3 L1752-1918, L1976-1980; B.5.8):
 the very slow partners (`SlowPartnersStatement`), the impulse below `V`
