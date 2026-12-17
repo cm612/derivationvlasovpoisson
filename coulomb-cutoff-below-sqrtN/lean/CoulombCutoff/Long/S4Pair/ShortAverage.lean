@@ -1,0 +1,66 @@
+module
+
+public import CoulombCutoff.Long.S4Pair.SecondMoment
+
+/-!
+# rev3 §4.7: the short average in time, `∫ R ≪ p` (node B.4.14)
+
+Realises L1448-1507 and the last clause of Proposition 5 (L679-681): up to any time `t_*` on which
+`λ ≤ Bp` and `max_i d(Z_i, Z̄_i) ≤ C_* η` throughout, `∫_0^{t_*} R(t, Z(t)) dt ≪ p` except with
+probability `O_D(N^{-D})`, for fixed `B, C_*, D > 0`; `R` is `eq:R` for the maximal set `𝒢`.
+Route: one-body terms `≼ p τ`; per shell `L^{o(1)}/(N m r)(⟨u⟩⁻¹ + m² M_1/r)`; absolute row
+Bernstein for `r ≥ L^{-20}` or `|u| ≥ L^{1.1}`; `O(log N)` neighbours for `r < L^{-20}`,
+`|u| ≤ L^{-5}`; time cut into intervals of length `h = L^{-13}`, `O(p)` exceptional vertices per
+interval (Lemma `delete`, `eq:transfer`), `O(p²)` remaining pairs, integrated bound `≼ 1/(N r)`;
+summing costs `≼ p²/(N h ε) ≪ p` since `a + 13 + 21 + y < 42` (asserted).
+
+Lean form: same shape as the last conjunct of `LogCorrectionStatement`: constants `cR, CR` depend
+on `(B, C_*, D)` and on the subpower `σ` of the `H_D` condition in `𝒢`, and are chosen before `f`,
+`N`, `K_ε`; `Z̃(t) = tilde(t, Φ_t Z₀)`, `e_i(t) = eVelPath`, `𝒢(t) = 𝒢fun t Z̃(t)` for any
+function `𝒢fun` returning maximal row-good sets (B.4.10).  The time integral is the interval
+integral of `Rlong` along the path (junk `0` if not integrable; integrability is a consequence of
+B.4.15).  The continuation of the trajectories after `t_*` by the Vlasov characteristics (L1453) is
+not needed in this form (the statement only integrates up to `t_*`).
+Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D19.
+
+Main declarations: `ShortAverageStatement`, `int_R_small`.
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory
+
+/-- **`∫ R ≪ p`** (rev3 L679-681, L1448-1507; B.4.14); see the module docstring. -/
+def ShortAverageStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ σ : ℝ, 0 < σ → ∃ cR CR : ℝ → ℝ → ℝ → ℝ, (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε →
+    ∀ sh : PairShift N, sh.Spec ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+    ∀ 𝒢fun : ℝ → Config N → Finset (Fin N),
+      (∀ t Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ
+        (𝒢fun t Z)) →
+    ∀ B Cs D : ℝ, 0 < B → 0 < Cs → 0 < D →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+      initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+          (∀ t ∈ Set.Icc (0 : ℝ) ts,
+            logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
+            ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
+          CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N <
+            ∫ t in (0 : ℝ)..ts,
+              (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Rlong sh t
+                (sh.tilde t (Φ t Z₀))
+                (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+                  PairEnv).eVelPath (fun s => sh.tilde s (Φ s Z₀)) t i)
+                (𝒢fun t (sh.tilde t (Φ t Z₀)))} ≤
+        ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D))
+
+/-- rev3 L1448-1507 (B.4.14). Route: shells, interval partition `h = L^{-13}`,
+Lemma `delete`, `eq:transfer` (B.2.13). -/
+theorem int_R_small : ShortAverageStatement := by
+  sorry
+
+end CoulombCutoff

@@ -190,6 +190,35 @@ public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.Det
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer
+public import CoulombCutoff.Long.S4Pair.ADiff
+public import CoulombCutoff.Long.S4Pair.Active
+public import CoulombCutoff.Long.S4Pair.BadPairs
+public import CoulombCutoff.Long.S4Pair.Cap
+public import CoulombCutoff.Long.S4Pair.CommonLabel
+public import CoulombCutoff.Long.S4Pair.Defs
+public import CoulombCutoff.Long.S4Pair.Each
+public import CoulombCutoff.Long.S4Pair.PairTotal
+public import CoulombCutoff.Long.S4Pair.R
+public import CoulombCutoff.Long.S4Pair.Res
+public import CoulombCutoff.Long.S4Pair.Rowg
+public import CoulombCutoff.Long.S4Pair.SecondMoment
+public import CoulombCutoff.Long.S4Pair.ShortAverage
+public import CoulombCutoff.Long.S4Pair.Taylor
+public import CoulombCutoff.Long.S4Pair.Visit
+public import CoulombCutoff.Long.S4Pair.WeightDeriv
+public import CoulombCutoff.Long.S5Paths.Connectivity
+public import CoulombCutoff.Long.S5Paths.Defs
+public import CoulombCutoff.Long.S5Paths.Exponents
+public import CoulombCutoff.Long.S5Paths.FarField
+public import CoulombCutoff.Long.S5Paths.Group
+public import CoulombCutoff.Long.S5Paths.Impulse
+public import CoulombCutoff.Long.S5Paths.LowMid
+public import CoulombCutoff.Long.S5Paths.Partner
+public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.Pathtube
+public import CoulombCutoff.Long.S5Paths.ProofPaths
+public import CoulombCutoff.Long.S5Paths.SlowPartners
+public import CoulombCutoff.Long.S5Paths.ThirdParticle
 
 /-!
 # CoulombCutoff
