@@ -1,6 +1,8 @@
 module
 
 public import CoulombCutoff.Long.S5Paths.Group
+public import CoulombCutoff.Long.S5Paths.FarFieldAux
+public import CoulombCutoff.Infra.Potential.CutoffError
 
 /-!
 # rev3 §5.2: the far field (node B.5.2)
@@ -22,7 +24,7 @@ Differs from the paper: `E_t` is `selfField` of `f`; "second moment" is
 `≤ C' e^{-c'𝒫}` with `c', C'` chosen first; the integrated error on intervals of length `O(H)`
 (L1597-1599) is a consequence and not restated.
 
-Main declarations: `farKernelLong`, `far_field_prob`, `far_field_numerics`, `far_field_kernel`,
+Main declarations: `farKernelLong`, `far_field_prob`, `far_field_numerics`, `far_field_kernel`, `farBadFlow`, `far_field_times_fixed`, `far_field_bad_meas`,
 `far_field_times`.
 -/
 
@@ -78,6 +80,186 @@ def FarFieldKernelStatement : Prop :=
 
 /-- rev3 L1597-1598 (B.5.2). -/
 theorem far_field_kernel : FarFieldKernelStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP σ _
+  obtain ⟨R, hR0, hR⟩ := farAux_density_le hP
+  set M : ℝ := 4 * max 1 |C₀| with hM
+  have hM0 : 0 ≤ M := by positivity
+  have hω1 : |ω| ≤ 1 := by
+    have h := hP.ω_mem
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
+    rcases h with h | h <;> simp [h]
+  refine ⟨max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)), 0, ?_⟩
+  intro f φ N Kε hS _ t ht
+  have hN2 := hS.two_le
+  have hN1 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hb : 0 < (rangeOf β).bsc N := by
+    unfold PathRange.bsc lScale; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  set b := (rangeOf β).bsc N with hbdef
+  have hK := hS.kernel
+  -- pointwise kernel bound
+  have hKz : ∀ z : Pos, ‖Kε z‖ ≤ M * (‖z‖ ^ 2)⁻¹ := by
+    intro z
+    by_cases hz : z = 0
+    · rw [hz, hK.apply_zero]; simp
+    have hzp : 0 < ‖z‖ := norm_pos_iff.2 hz
+    have h1 := cutoffKernel_norm_le_s3 hK hω1 hε z
+    rw [Real.rpow_neg (by positivity), Real.rpow_two] at h1
+    have h2 : ((cutoffScale β N + ‖z‖) ^ 2)⁻¹ ≤ (‖z‖ ^ 2)⁻¹ :=
+      inv_anti₀ (pow_pos hzp 2)
+        (pow_le_pow_left₀ (norm_nonneg z) (show ‖z‖ ≤ cutoffScale β N + ‖z‖ by linarith) 2)
+    exact h1.trans (mul_le_mul_of_nonneg_left h2 hM0)
+  have hχ := fun s => hP.profile.mem_Icc_fixedCore s
+  have hF : ∀ z : Pos, ‖farKernelLong χ Kε b z‖ ≤ ‖Kε z‖ := by
+    intro z
+    unfold farKernelLong
+    have : Kε z - χ (2 * ‖z‖ / b) • Kε z = (1 - χ (2 * ‖z‖ / b)) • Kε z := by
+      rw [sub_smul, one_smul]
+    rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [(hχ (2 * ‖z‖ / b)).2])]
+    have := (hχ (2 * ‖z‖ / b)).1
+    exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
+  have hF0 : ∀ z : Pos, ‖z‖ < b / 2 → farKernelLong χ Kε b z = 0 := by
+    intro z hz
+    unfold farKernelLong
+    rw [hP.profile.eq_one _ (by rw [div_le_one hb]; linarith), one_smul, sub_self]
+  have hG : ∀ z : Pos, ‖Kε z - farKernelLong χ Kε b z‖ ≤ ‖Kε z‖ := by
+    intro z
+    unfold farKernelLong
+    rw [sub_sub_cancel, norm_smul, Real.norm_eq_abs, abs_of_nonneg (hχ _).1]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hχ _).2
+  have hG0 : ∀ z : Pos, b ≤ ‖z‖ → Kε z - farKernelLong χ Kε b z = 0 := by
+    intro z hz
+    unfold farKernelLong
+    rw [sub_sub_cancel, hP.profile.eq_zero _ (by rw [le_div_iff₀ hb]; linarith), zero_smul]
+  have hρ := fun x => hR f φ N Kε hS t ht x
+  have hCa : 4 * M ≤ max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)) :=
+    le_max_left _ _
+  have hCb : 8 * Real.pi * R * M ^ 2 ≤
+      max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)) :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  have hCc : 4 * Real.pi * R * M ≤
+      max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)) :=
+    (le_max_right _ _).trans (le_max_right _ _)
+  refine ⟨?_, ?_, ?_⟩
+  · intro z
+    by_cases hz : ‖z‖ < b / 2
+    · rw [hF0 z hz]; simp only [norm_zero]; positivity
+    · push Not at hz
+      have h1 := (hF z).trans (hKz z)
+      have h2 : (‖z‖ ^ 2)⁻¹ ≤ 4 / b ^ 2 := by
+        have : (‖z‖ ^ 2)⁻¹ ≤ ((b / 2) ^ 2)⁻¹ :=
+          inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) hz 2)
+        refine this.trans (le_of_eq ?_)
+        field_simp
+        norm_num
+      calc ‖farKernelLong χ Kε b z‖ ≤ M * (4 / b ^ 2) := h1.trans (by gcongr)
+        _ = 4 * M / b ^ 2 := by ring
+        _ ≤ _ := by gcongr
+  · intro x
+    have hbp : 0 < b / 2 := by positivity
+    have key := farAux_conv_le (h := fun z => M ^ 2 * tail4 (b / 2) z)
+      (A := fun z => ‖farKernelLong χ Kε b z‖ ^ 2)
+      ((integrable_tail4 hbp).const_mul _) (fun z => by positivity)
+      (fun z => by
+        by_cases hz : ‖z‖ < b / 2
+        · simp only [hF0 z hz, norm_zero]
+          have : 0 ≤ tail4 (b / 2) z := by
+            unfold tail4; exact Set.indicator_nonneg (fun y hy => Real.rpow_nonneg (hbp.le.trans hy) _) _
+          simpa using mul_nonneg (sq_nonneg M) this
+        · push Not at hz
+          have hzp : 0 < ‖z‖ := hbp.trans_le hz
+          have h1 := (hF z).trans (hKz z)
+          have e : tail4 (b / 2) z = ((‖z‖ ^ 2)⁻¹) ^ 2 := by
+            unfold tail4
+            rw [Set.indicator_of_mem (by exact hz), Real.rpow_neg hzp.le,
+              show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+            rw [inv_pow, ← pow_mul]
+          show ‖farKernelLong χ Kε b z‖ ^ 2 ≤ M ^ 2 * tail4 (b / 2) z
+          rw [e, ← mul_pow]
+          exact pow_le_pow_left₀ (norm_nonneg _) h1 2)
+      (fun y => (hρ y).1) (fun y => (hρ y).2) x
+    rw [integral_const_mul, integral_tail4 hbp] at key
+    refine key.trans ?_
+    have e : R * (M ^ 2 * (4 * Real.pi / (b / 2))) = 8 * Real.pi * R * M ^ 2 / b := by
+      field_simp; ring
+    rw [e]
+    gcongr
+  · intro x
+    have key := farAux_conv_le
+      (h := (Metric.ball (0 : Pos) b).indicator (fun z : Pos => M * ‖z‖ ^ (-(2 : ℝ))))
+      (A := fun z => ‖Kε z - farKernelLong χ Kε b z‖)
+      ((integrable_indicator_iff Metric.isOpen_ball.measurableSet).2
+        ((integrableOn_rpow_norm_ball (s := 2) (by norm_num) hb).const_mul M))
+      (fun z => norm_nonneg _)
+      (fun z => by
+        by_cases hz : ‖z‖ < b
+        · rw [Set.indicator_of_mem (mem_ball_zero_iff.2 hz)]
+          refine (hG z).trans ?_
+          refine (hKz z).trans (le_of_eq ?_)
+          by_cases hz0 : z = 0
+          · simp [hz0]
+          · rw [Real.rpow_neg (norm_nonneg _), Real.rpow_two]
+        · push Not at hz
+          rw [hG0 z hz, norm_zero]
+          exact Set.indicator_nonneg (fun y _ => by positivity) _)
+      (fun y => (hρ y).1) (fun y => (hρ y).2) x
+    rw [integral_indicator Metric.isOpen_ball.measurableSet, integral_const_mul,
+      integral_rpow_norm_ball (s := 2) (by norm_num) hb] at key
+    refine key.trans ?_
+    have e : R * (M * (4 * Real.pi * b ^ ((3 : ℝ) - 2) / (3 - 2))) = 4 * Real.pi * R * M * b := by
+      norm_num [Real.rpow_one]; ring
+    rw [e]
+    gcongr
+
+/-- The far-field exceptional event for the flow `Φ` together with the transfer constraint
+`λ ≤ B p`, as a subset of `(s, Z₀) ∈ ℝ × Config N` (the set whose time slices are measured in
+`far_field_times`). -/
+def farBadFlow {N : ℕ} (ω : ℝ) (f : ℝ → Phase → ℝ) (χ : ℝ → ℝ) (Kε : Pos → Pos) (β κ : ℝ)
+    (g : ℝ → Phase → ℝ) (fin : Phase → ℝ) (Φ : ℝ → Config N → Config N) (B C : ℝ) :
+    Set (ℝ × Config N) :=
+  {p | (∃ i, C * lScale N ^ (-(rangeOf β).eFar) <
+      farError ω f χ Kε ((rangeOf β).bsc N) p.1 (Φ p.1 p.2) i) ∧
+    logRatio Φ g fin p.1 p.2 ≤ B * pLong β κ N}
+
+/-- **Far field, one time, along the flow** (rev3 L1598-1600; B.5.2, sub-lemma of
+`far_field_times`; risk L).  For every fixed `s ∈ [0, T]` the `initialLaw`-measure of
+`{Z₀ | (s, Z₀) ∈ farBadFlow}` is `≤ C₁ e^{-c₁ 𝒫}`, for every threshold constant `C' ≥ C`.
+Informal proof: `transfer_g` (`eq:transfer`) bounds the measure by `e^{Bp} μ_s^{⊗N}(bad_s)`;
+`far_field_prob` with `far_field_numerics` bounds `μ_s^{⊗N}(bad_s) ≤ e^{-c₀ 𝒫}` for `N ≥ N₀`
+(`C = 4 C_prob`); `B p ≤ (c₀/2) 𝒫` for `N ≥ N₁` since `p = L^{a}`, `a ≤ 5.0052 < 5.008`
+(`aExp_le_std`, `aExp_le_ext`) so `p/𝒫 → 0`; for `N < max(N₀, N₁)` the measure is `≤ 1 ≤ C₁ e^{-c₁𝒫}`
+by taking `C₁` large (`initialLaw` is a probability measure). -/
+def FarFieldFixedStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B : ℝ, 0 < B → ∃ c₁ C C₁ : ℝ, 0 < c₁ ∧ 0 ≤ C₁ ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ C' : ℝ, C ≤ C' → ∀ s ∈ Set.Icc (0 : ℝ) T,
+      initialLaw fin N {Z₀ | (s, Z₀) ∈
+          farBadFlow ω f χ Kε β κ (referenceDensity ϕ Cg W fin φ N) fin Φ B C'} ≤
+        ENNReal.ofReal (C₁ * Real.exp (-(c₁ * (rangeOf β).Pcal N)))
+
+/-- rev3 L1598-1600 (B.5.2), risk L; see `FarFieldFixedStatement`. -/
+theorem far_field_times_fixed : FarFieldFixedStatement := by
+  sorry
+
+/-- **Joint measurability of the far-field bad set** (rev3 L1599, "Fubini"; B.5.2, sub-lemma of
+`far_field_times`; risk M).  `farBadFlow` is a measurable subset of `ℝ × Config N`.  Informal proof:
+`(s, Z₀) ↦ Φ s Z₀` is continuous (flow of a Lipschitz field, `IsParticleFlow`), `(s, x) ↦
+selfField ω f s x`, `jointDensity` and the kernel sums are continuous resp. measurable in
+`(s, Z)` (`f` is `C¹` in `(t, z)`, `vp_bounds_long`; `K_ε` continuous), `farError` and `logRatio` are
+measurable compositions, the `∃ i` is a finite union. -/
+def FarBadMeasStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ B C : ℝ,
+      MeasurableSet (farBadFlow ω f χ Kε β κ (referenceDensity ϕ Cg W fin φ N) fin Φ B C)
+
+/-- rev3 L1599 (B.5.2), risk M; see `FarBadMeasStatement`. -/
+theorem far_field_bad_meas : FarBadMeasStatement := by
   sorry
 
 /-- **Exceptional times of the far field** (rev3 L1598-1601; B.5.2): up to the stops, outside
@@ -98,8 +280,69 @@ def FarFieldTimesStatement : Prop :=
                 farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) i}).toReal} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
-/-- rev3 L1598-1601 (B.5.2). Route: comparison of laws (`eq:transfer`), Fubini, Markov. -/
+/-- rev3 L1598-1601 (B.5.2). Route: comparison of laws (`eq:transfer`), Fubini, Markov.
+Assembled from `far_field_times_fixed` (transfer + `far_field_prob`), `far_field_bad_meas`
+(joint measurability), `markov_time_set` (Fubini and Markov) and `exp_neg_rpow_le`
+(`e^{-c' 𝒫} ≤ C N^{-D}`). -/
 theorem far_field_times : FarFieldTimesStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs D hB hCs hD
+  obtain ⟨c₁, Cth, C₁, hc₁, hC₁, hL1⟩ := far_field_times_fixed ω T β c C₀ κ χ W n fin ϕ Cg hP B hB
+  have hePpos : 0 < (rangeOf β).eP := by
+    unfold rangeOf; split_ifs <;> simp [stdRange, extRange] <;> norm_num
+  obtain ⟨C₂, hC₂, hE⟩ := exp_neg_rpow_le (a := (rangeOf β).eP / 42) (c := c₁ / 2) (D := D)
+    (by positivity) (by positivity) hD
+  have hT := hP.T_pos
+  set Cf : ℝ := max Cth (T * C₁ * C₂) with hCf
+  refine ⟨c₁ / 2, 1, Cf, by positivity, ?_⟩
+  intro f φ N Kε hS Φ hΦ
+  have hN2 := hS.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hprobM : IsProbabilityMeasure (initialMeasure fin) := by
+    refine ⟨?_⟩
+    unfold initialMeasure
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hP.datum.integrable
+        (Filter.Eventually.of_forall fun z => hP.datum.nonneg z), hP.datum.integral_eq_one]
+    simp
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+  set S := farBadFlow ω f χ Kε β κ (referenceDensity ϕ Cg W fin φ N) fin Φ B Cf with hSdef
+  have hSmeas : MeasurableSet S := far_field_bad_meas ω T β c C₀ κ χ W n fin ϕ Cg hP f φ N Kε hS Φ hΦ B Cf
+  have hq : ∀ s ∈ Set.Icc (0 : ℝ) T, initialLaw fin N {Z₀ | (s, Z₀) ∈ S} ≤
+      ENNReal.ofReal (C₁ * Real.exp (-(c₁ * (rangeOf β).Pcal N))) :=
+    fun s hs => hL1 f φ N Kε hS Φ hΦ Cf (le_max_left _ _) s hs
+  have hM : 0 < 1 * Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N)) := by positivity
+  have mk := markov_time_set (initialLaw fin N) S hSmeas hT.le hq hM
+  refine le_trans (measure_mono ?_) (mk.trans ?_)
+  · rintro Z₀ ⟨ts, hts, hBS, hlen⟩
+    refine lt_of_lt_of_le hlen ?_
+    refine ENNReal.toReal_mono ?_ (measure_mono ?_)
+    · refine ne_top_of_le_ne_top (by simp : volume (Set.Icc (0 : ℝ) T) ≠ ⊤) (measure_mono ?_)
+      intro t ht; exact ht.1
+    · rintro t ⟨ht, hbad⟩
+      refine ⟨⟨ht.1, ht.2.trans hts.2⟩, ?_, ?_⟩
+      · obtain ⟨i, hi⟩ := hbad
+        exact ⟨i, hi⟩
+      · exact (hBS t ht).1
+  · have hPc : (rangeOf β).Pcal N = (N : ℝ) ^ ((rangeOf β).eP / 42) := by
+      unfold PathRange.Pcal lScale
+      rw [← Real.rpow_mul hNpos.le]; congr 1; ring
+    have h1 : T * (C₁ * Real.exp (-(c₁ * (rangeOf β).Pcal N))) /
+        (1 * Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N))) =
+        T * C₁ * Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N)) := by
+      rw [one_mul, mul_div_assoc, mul_div_assoc]
+      have : Real.exp (-(c₁ * (rangeOf β).Pcal N)) / Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N)) =
+          Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N)) := by
+        rw [div_eq_iff (Real.exp_pos _).ne', ← Real.exp_add]; congr 1; ring
+      rw [this]; ring
+    rw [h1]
+    apply ENNReal.ofReal_le_ofReal
+    have h2 := hE N (by omega)
+    rw [← hPc] at h2
+    calc T * C₁ * Real.exp (-(c₁ / 2 * (rangeOf β).Pcal N)) ≤ T * C₁ * (C₂ * (N : ℝ) ^ (-D)) :=
+          mul_le_mul_of_nonneg_left h2 (by positivity)
+      _ = (T * C₁ * C₂) * (N : ℝ) ^ (-D) := by ring
+      _ ≤ Cf * (N : ℝ) ^ (-D) := by
+          gcongr
+          exact le_max_right _ _
 
 end CoulombCutoff
