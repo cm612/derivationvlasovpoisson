@@ -192,6 +192,7 @@ public import CoulombCutoff.Long.S2Law.LogDerivative
 public import CoulombCutoff.Long.S2Law.LogDerivativeAux
 public import CoulombCutoff.Long.S2Law.Parameters
 public import CoulombCutoff.Long.S2Law.ParametersAux
+public import CoulombCutoff.Long.S2Law.OccupationAux
 public import CoulombCutoff.Long.S2Law.Transfer
 public import CoulombCutoff.Long.S2Law.TransferAux
 public import CoulombCutoff.Long.S2Law.Deduction

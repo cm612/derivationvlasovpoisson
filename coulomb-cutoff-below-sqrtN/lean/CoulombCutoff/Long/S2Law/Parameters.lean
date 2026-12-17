@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.ParametersAux
+public import CoulombCutoff.Long.S2Law.OccupationAux
 
 /-!
 # The exponent inequalities `eq:largecost` and the occupation condition (rev3 §2.2)
@@ -165,6 +166,44 @@ theorem occupation_prob_le :
       initialLaw fin N {Z₀ | ∃ t ∈ Set.Icc (0 : ℝ) T,
           ¬ OccupationCondition β C₁ C₂ (fun i => φ t 0 (Z₀ i))} ≤
         ENNReal.ofReal (CD * (N : ℝ) ^ (-D)) := by
-  sorry
+  intro ω hω T hT β hβ W n fin hD C₁ D hC₁ hDpos
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨C, α, hC⟩ := vp_bounds_long ω hω T hT W n fin hD
+  -- `f_in ≤ C_f W ≤ C_f |C_W|`
+  obtain ⟨Cf, hCf0, hCf⟩ := hD.vpLong_fin_le
+  obtain ⟨CW, hCW⟩ := hD.W_decay
+  have hWle : ∀ z, W z ≤ |CW| := fun z => by
+    have h1 : 1 ≤ Real.sqrt (1 + ‖z.2‖ ^ 2) :=
+      Real.one_le_sqrt.2 (by nlinarith [norm_nonneg z.2])
+    have hs0 : 0 ≤ Real.sqrt (1 + ‖z.2‖ ^ 2) ^ (-n) := Real.rpow_nonneg (Real.sqrt_nonneg _) _
+    have hs1 : Real.sqrt (1 + ‖z.2‖ ^ 2) ^ (-n) ≤ 1 :=
+      Real.rpow_le_one_of_one_le_of_nonpos h1 (by linarith [hD.n_gt])
+    calc W z ≤ CW * Real.sqrt (1 + ‖z.2‖ ^ 2) ^ (-n) := hCW z
+      _ ≤ |CW| * Real.sqrt (1 + ‖z.2‖ ^ 2) ^ (-n) :=
+          mul_le_mul_of_nonneg_right (le_abs_self _) hs0
+      _ ≤ |CW| := mul_le_of_le_one_right (abs_nonneg _) hs1
+  have hF : ∀ z, fin z ≤ Cf * |CW| := fun z =>
+    (hCf z).trans (mul_le_mul_of_nonneg_left (hWle z) hCf0)
+  have : IsProbabilityMeasure (initialMeasure fin) := by
+    refine ⟨?_⟩
+    unfold initialMeasure
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hD.integrable
+        (Filter.Eventually.of_forall fun z => hD.nonneg z), hD.integral_eq_one]
+    simp
+  obtain ⟨C₂, CD, hmain⟩ := occupation_prob_le_of_bounds hω' hT
+    (by linarith [hβ.1] : (0 : ℝ) ≤ β) (by positivity : 0 ≤ Cf * |CW|) hF
+    (le_max_right C 0) hC₁ hDpos
+  refine ⟨C₂, CD, fun f hf hf0 φ hφ N hN => ?_⟩
+  have hB := hC f hf hf0 φ hφ
+  have hsub : ∀ τ ∈ Set.Icc 0 T, τ ∈ Set.Icc (-1 : ℝ) (T + 1) := fun τ hτ =>
+    ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
+  refine hmain f hf (fun τ hτ x => (hB.field_le τ (hsub τ hτ) x).trans (le_max_left _ _))
+    (Real.toNNReal C) (fun τ hτ => ?_) φ hφ N hN
+  apply lipschitzWith_of_nnNorm_fderiv_le
+    ((hB.field_contDiff τ (hsub τ hτ)).differentiable (by norm_num))
+  intro x
+  rw [← NNReal.coe_le_coe, coe_nnNorm]
+  exact (hB.fderiv_field_le τ (hsub τ hτ) x).trans (Real.le_coe_toNNReal C)
 
 end CoulombCutoff
