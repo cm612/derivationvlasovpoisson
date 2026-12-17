@@ -202,6 +202,7 @@ public import CoulombCutoff.Long.S2Law.DeductionAux3
 public import CoulombCutoff.Long.S2Law.DeductionAux4
 public import CoulombCutoff.Long.S2Law.Remark7
 public import CoulombCutoff.Long.S3Shift.Two
+public import CoulombCutoff.Long.S3Shift.TwoAux
 public import CoulombCutoff.Long.S3Shift.Projection
 public import CoulombCutoff.Long.S3Shift.Defs
 public import CoulombCutoff.Long.S3Shift.RowsB
