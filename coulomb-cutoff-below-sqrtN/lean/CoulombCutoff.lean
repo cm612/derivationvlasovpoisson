@@ -222,6 +222,8 @@ public import CoulombCutoff.Long.S4Pair.FixedCoreNew
 public import CoulombCutoff.Long.S4Pair.FixedCoreNewAux
 public import CoulombCutoff.Long.S4Pair.FixedCoreOrig
 public import CoulombCutoff.Long.S4Pair.FixedCoreOrigAux
+public import CoulombCutoff.Long.S4Pair.MeasAux
+public import CoulombCutoff.Long.S4Pair.MeasAuxAe
 public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap

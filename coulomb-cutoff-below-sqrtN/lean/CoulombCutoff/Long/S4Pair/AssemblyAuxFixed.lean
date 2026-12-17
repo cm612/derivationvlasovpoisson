@@ -7,6 +7,8 @@ public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Short.S4Average.Pairs
 public import CoulombCutoff.Short.S4Average.AssemblyBadAux
 public import CoulombCutoff.Long.S4Pair.FixedCore
+public import CoulombCutoff.Long.S4Pair.ADiff
+public import CoulombCutoff.Long.S4Pair.MeasAuxAe
 
 /-!
 # Proposition 5 of rev3: the fixed-time clause and measurability (node B.2.1)
@@ -324,7 +326,33 @@ of `f`, B.2.8, B.2.9), so `gP, hP` are measurable (`measurable_fderiv_with_param
 parametric integrals of measurable integrands, `eVelPath` is `measurable_deriv_with_param` of the
 clamped paths minus the continuous `E_t`, and the membership of `𝒢fun` is measurable. -/
 theorem logR_measurable : LogRMeasurableStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  obtain ⟨c₁₀, θ, hc₁₀, hθ, HA⟩ := P_locally_lipschitz ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  refine ⟨c₁₀, θ, hc₁₀, hθ, fun c₁ hc₁ hc₁le cc hcc hccle => ?_⟩
+  obtain ⟨k, N₀, HA⟩ := HA c₁ hc₁ hc₁le cc hcc hccle
+  refine ⟨N₀, fun f φ N Kε hS hN e he tl htl 𝒢fun h𝒢 Ψ hΨ M₀ M => ?_⟩
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  obtain ⟨-, hΨc, -, hFc⟩ := hΨ.long_facts hε hS.kernel
+  have htlc : ContinuousOn (fun q : ℝ × Config N => tl q.1 q.2)
+      (Icc (0 : ℝ) T ×ˢ (univ : Set (Config N))) := by
+    subst he
+    exact (HA f φ N Kε hS hN tl htl).1.continuousOn
+  obtain ⟨hm0, hm1⟩ := measAux_mLong_mem hD.β_mem.1 hD.κ_mem.1 hS.two_le
+  have hφc := e.measAux_continuous_φ hD hS he
+  have hPB := e.measAux_continuous_primPB_clamp (T := T) hD hS he (l := mLong e.β e.κ N)
+    (by subst he; exact hm0) (by subst he; exact hm1)
+  have hχc : Continuous e.sctx.χ := by subst he; exact hD.profile.contDiff.continuous
+  have hεe : 0 < cutoffScale e.β N := by subst he; exact hε
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  refine e.measAux_measurable_logR_of hD.T_pos.le htlc hΨ.zero hΨc ?_ h𝒢 hPB.1 hPB.2 ?_ ?_
+    (fun s => e.sctx.measAux_continuous_shiftCutoff hφc hχc hεe hN1 s)
+  · subst he
+    exact hFc
+  · intro i
+    exact e.sctx.measAux_measurable_bRow hφc Cb (cutoffScale e.β N) (mLong e.β e.κ N) i
+  · subst he
+    exact hS.sol.field_continuous
 
 /-- **The objects of the fixed-time identity are differentiable along almost every trajectory**
 (B.2.1; rev3 L1509-1517: "all derivatives above can be taken almost everywhere ... the implicit
@@ -356,7 +384,14 @@ cutoff is one at `(t, Z)`, `tl t Z` solves `ṽ = v + d(Z̃)`, so `(t, Z) = F(t,
 null sets in equal dimension are null).  Volume preservation of the flow and Fubini
 (`ae_ae_flow_of_ae_prod`, applied to a measurable null superset) give the statement. -/
 theorem extraDiff_ae_along_flow : ExtraDiffAeStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  refine ⟨1, 1, one_pos, one_pos, fun c₁ hc₁ hc₁le cc hcc hccle => ⟨0, ?_⟩⟩
+  intro f φ N Kε hS hN e he tl htl Φ hΦ
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  obtain ⟨-, hc, hmp, -⟩ := hΦ.long_facts hε hS.kernel
+  exact e.measAuxAe_extraDiff_along_flow_of htl hΦ.zero hc hmp (e.measAuxAe_ae_extraDiff hD hS he)
+    (e.measAuxAe_null_image_orig hD hS he)
 
 /-- **The fixed-time clause of Proposition 5** (`eq:fixed`, rev3 L668-676, L1073-1446; B.2.1): for
 the data of §4 there are `Cb > 0` and thresholds for the cutoff constants of `eq:inverse` such that
