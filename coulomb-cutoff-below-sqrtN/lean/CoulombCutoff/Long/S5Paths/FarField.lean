@@ -2,6 +2,8 @@ module
 
 public import CoulombCutoff.Long.S5Paths.Group
 public import CoulombCutoff.Long.S5Paths.FarFieldAux
+public import CoulombCutoff.Long.S5Paths.Exponents
+public import CoulombCutoff.Long.S2Law.Transfer
 public import CoulombCutoff.Infra.Potential.CutoffError
 
 /-!
@@ -242,7 +244,110 @@ def FarFieldFixedStatement : Prop :=
 
 /-- rev3 L1598-1600 (B.5.2), risk L; see `FarFieldFixedStatement`. -/
 theorem far_field_times_fixed : FarFieldFixedStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B hB
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hP.ω_mem, hP.T_pos, hP.β_mem, hP.c_pos, hP.κ_mem, hP.datum, hP.mollifier, hP.moll_const⟩
+  obtain ⟨c₀, Cp, hc₀, N₀, hprob⟩ := far_field_prob ω T β c C₀ κ χ W n fin ϕ Cg hP
+  have hβ := hP.β_mem
+  have hκ := hP.κ_mem
+  set Cp' : ℝ := max Cp 0 with hCp'
+  have hCp'0 : 0 ≤ Cp' := le_max_right _ _
+  have hCpCp' : Cp ≤ Cp' := le_max_left _ _
+  have hePnn : 0 ≤ (rangeOf β).eP := by
+    unfold rangeOf; split_ifs <;> simp [stdRange, extRange] <;> norm_num
+  -- the exponent gap `a ≤ eP - 1/1000`
+  have hgap : aExp β κ ≤ (rangeOf β).eP - 1 / 1000 := by
+    unfold rangeOf
+    split_ifs with h
+    · have := aExp_le_std h hκ.2
+      simp only [stdRange]; norm_num at this ⊢; linarith
+    · have := aExp_le_ext hβ.2 hκ.2
+      simp only [extRange]; norm_num at this ⊢; linarith
+  have hev : ∀ᶠ N : ℕ in Filter.atTop, 2 ≤ N ∧ B * lScale N ^ (-(1 / 1000 : ℝ)) ≤ c₀ / 2 := by
+    refine (Filter.eventually_ge_atTop 2).and ?_
+    have h := ((tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 1000)).comp
+      (show Filter.Tendsto (fun N : ℕ => lScale N) Filter.atTop Filter.atTop from
+        (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 42)).comp
+          tendsto_natCast_atTop_atTop)).const_mul B
+    rw [mul_zero] at h
+    exact h.eventually (Iic_mem_nhds (by positivity))
+  obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 hev
+  set N₂ : ℕ := max (max N₀ N₁) 2 with hN₂
+  set Pm : ℝ := lScale N₂ ^ (rangeOf β).eP with hPm
+  refine ⟨c₀ / 2, 4 * Cp', max 1 (Real.exp (c₀ / 2 * Pm)), by positivity,
+    le_trans zero_le_one (le_max_left _ _), ?_⟩
+  intro f φ N Kε hS Φ hΦ C' hC' s hs
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hN2 := hS.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hprobM : IsProbabilityMeasure (initialMeasure fin) := by
+    refine ⟨?_⟩
+    unfold initialMeasure
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hP.datum.integrable
+        (Filter.Eventually.of_forall fun z => hP.datum.nonneg z), hP.datum.integral_eq_one]
+    simp
+  have hprob1 : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+  have hL0 : 0 ≤ lScale N := by unfold lScale; positivity
+  have hL1 : 1 < lScale N := one_lt_lScale hN2
+  by_cases hbig : N₂ ≤ N
+  · have hN0 : N₀ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hbig
+    have hN1' : N₁ ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hbig
+    obtain ⟨-, hsmall⟩ := hN₁ N hN1'
+    -- `B p ≤ (c₀/2) 𝒫`
+    have hBp : B * pLong β κ N ≤ c₀ / 2 * (rangeOf β).Pcal N := by
+      have h1 : pLong β κ N ≤ lScale N ^ (-(1 / 1000 : ℝ)) * (rangeOf β).Pcal N := by
+        unfold pLong PathRange.Pcal
+        rw [← Real.rpow_add (by linarith)]
+        exact Real.rpow_le_rpow_of_exponent_le hL1.le (by linarith)
+      calc B * pLong β κ N ≤ B * (lScale N ^ (-(1 / 1000 : ℝ)) * (rangeOf β).Pcal N) :=
+            mul_le_mul_of_nonneg_left h1 hB.le
+        _ = (B * lScale N ^ (-(1 / 1000 : ℝ))) * (rangeOf β).Pcal N := by ring
+        _ ≤ c₀ / 2 * (rangeOf β).Pcal N :=
+            mul_le_mul_of_nonneg_right hsmall (by unfold PathRange.Pcal; positivity)
+    set S : Set (Config N) := {Z | ∃ i, Cp * (Real.sqrt ((rangeOf β).Pcal N / (N * (rangeOf β).bsc N)) +
+            (rangeOf β).Pcal N / (N * (rangeOf β).bsc N ^ 2) + (rangeOf β).bsc N +
+            (N : ℝ)⁻¹) < farError ω f χ Kε ((rangeOf β).bsc N) s Z i} with hSdef
+    have hsub : {Z₀ | (s, Z₀) ∈ farBadFlow ω f χ Kε β κ (referenceDensity ϕ Cg W fin φ N) fin Φ B C'} ⊆
+        {Z₀ | Φ s Z₀ ∈ S ∧ logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin s Z₀ ≤ B * pLong β κ N} := by
+      rintro Z₀ ⟨⟨i, hi⟩, hl⟩
+      refine ⟨⟨i, ?_⟩, hl⟩
+      have hnum := far_field_numerics β hβ hN2
+      have hnn : 0 ≤ Real.sqrt ((rangeOf β).Pcal N / (N * (rangeOf β).bsc N)) +
+            (rangeOf β).Pcal N / (N * (rangeOf β).bsc N ^ 2) + (rangeOf β).bsc N + (N : ℝ)⁻¹ := by
+        unfold PathRange.Pcal PathRange.bsc lScale; positivity
+      have hLe : 0 ≤ lScale N ^ (-(rangeOf β).eFar) := by positivity
+      calc Cp * _ ≤ Cp' * _ := mul_le_mul_of_nonneg_right hCpCp' hnn
+        _ ≤ Cp' * (4 * lScale N ^ (-(rangeOf β).eFar)) := mul_le_mul_of_nonneg_left hnum hCp'0
+        _ ≤ C' * lScale N ^ (-(rangeOf β).eFar) := by
+            have : 4 * Cp' ≤ C' := hC'
+            nlinarith
+        _ < _ := hi
+    have hμ := hprob f φ N Kε hS hN0 s hs
+    have htr := transfer_g ω T β c κ W n fin ϕ Cg hLD C₀ f φ hLS N hN2 Kε hS.kernel Φ hΦ s hs B S
+    refine (measure_mono hsub).trans (htr.trans ?_)
+    refine (mul_le_mul_right hμ _).trans ?_
+    rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hC1 : 1 ≤ max 1 (Real.exp (c₀ / 2 * Pm)) := le_max_left _ _
+    calc Real.exp (B * pLong β κ N + -(c₀ * (rangeOf β).Pcal N))
+        ≤ Real.exp (-(c₀ / 2 * (rangeOf β).Pcal N)) := Real.exp_le_exp.2 (by linarith)
+      _ = 1 * Real.exp (-(c₀ / 2 * (rangeOf β).Pcal N)) := (one_mul _).symm
+      _ ≤ _ := mul_le_mul_of_nonneg_right hC1 (Real.exp_pos _).le
+  · push Not at hbig
+    refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hP' : (rangeOf β).Pcal N ≤ Pm := by
+      unfold PathRange.Pcal
+      refine Real.rpow_le_rpow hL0 ?_ hePnn
+      unfold lScale
+      exact Real.rpow_le_rpow (by positivity) (by exact_mod_cast hbig.le) (by norm_num)
+    have : Real.exp (c₀ / 2 * Pm) * Real.exp (-(c₀ / 2 * (rangeOf β).Pcal N)) ≥ 1 := by
+      rw [← Real.exp_add]
+      exact Real.one_le_exp (by nlinarith)
+    calc (1 : ℝ) ≤ Real.exp (c₀ / 2 * Pm) * Real.exp (-(c₀ / 2 * (rangeOf β).Pcal N)) := this
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le
 
 /-- **Joint measurability of the far-field bad set** (rev3 L1599, "Fubini"; B.5.2, sub-lemma of
 `far_field_times`; risk M).  `farBadFlow` is a measurable subset of `ℝ × Config N`.  Informal proof:
@@ -260,7 +365,84 @@ def FarBadMeasStatement : Prop :=
 
 /-- rev3 L1599 (B.5.2), risk M; see `FarBadMeasStatement`. -/
 theorem far_field_bad_meas : FarBadMeasStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP f φ N Kε hS Φ hΦ B C
+  have hN2 := hS.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hK' : IsCutoffKernel ω (cutoffScale β N) (max C₀ 0) Kε :=
+    ⟨hS.kernel.odd, hS.kernel.eq_outside,
+      fun x y => (hS.kernel.lipschitz x y).trans (by gcongr; exact le_max_left _ _)⟩
+  have hC0 : 0 ≤ max C₀ 0 := le_max_right _ _
+  -- joint continuity of the flow
+  have hL : LipschitzWith (Real.toNNReal (1 + 2 * max C₀ 0 * (cutoffScale β N ^ 3)⁻¹))
+      (particleField Kε : Config N → Config N) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro Z Z'
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ (by positivity)]
+    exact particleField_sub_le hε hC0 hK' Z Z'
+  have hcΦ : Continuous (fun p : ℝ × Config N => Φ p.1 p.2) :=
+    continuous_flow hL ((isParticleFlow_iff_isFlow _ Φ).1 hΦ)
+  have hΦm : Measurable (fun p : ℝ × Config N => Φ p.1 p.2) := hcΦ.measurable
+  have hΦm' : Measurable (fun p : ℝ × Config N => Φ (-p.1) (p.2)) := by
+    have hc' : Continuous (fun p : ℝ × Config N => Φ (-p.1) p.2) :=
+      hcΦ.comp (continuous_neg.comp continuous_fst |>.prodMk continuous_snd)
+    exact hc'.measurable
+  have hKl : LipschitzWith (Real.toNNReal (max C₀ 0 * (cutoffScale β N ^ 3)⁻¹)) Kε := by
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ (by positivity)]
+    exact hK'.lipschitz x y
+  have hKm : Measurable Kε := hKl.continuous.measurable
+  have hχm : Measurable χ := hP.profile.contDiff.continuous.measurable
+  have hZm : ∀ i : Fin N, Measurable (fun p : ℝ × Config N => (Φ p.1 p.2) i) := fun i =>
+    (measurable_pi_apply i).comp hΦm
+  have hFK : Measurable (farKernelLong χ Kε ((rangeOf β).bsc N)) := by
+    unfold farKernelLong
+    have h1 : Measurable (fun x : Pos => χ (2 * ‖x‖ / (rangeOf β).bsc N)) :=
+      hχm.comp ((measurable_norm.const_mul 2).div_const _)
+    exact hKm.sub (h1.smul hKm)
+  have hE : Measurable (fun p : ℝ × Pos => selfField ω f p.1 p.2) :=
+    hS.sol.field_continuous.measurable
+  have hbad : MeasurableSet {p : ℝ × Config N | ∃ i, C * lScale N ^ (-(rangeOf β).eFar) <
+      farError ω f χ Kε ((rangeOf β).bsc N) p.1 (Φ p.1 p.2) i} := by
+    simp only [Set.ofPred_exists]
+    refine MeasurableSet.iUnion fun i => ?_
+    refine measurableSet_lt measurable_const ?_
+    unfold farError
+    have hsum : Measurable (fun p : ℝ × Config N => ∑ k ∈ Finset.univ.erase i,
+        farKernelLong χ Kε ((rangeOf β).bsc N) ((Φ p.1 p.2 i).1 - (Φ p.1 p.2 k).1)) := by
+      refine Finset.measurable_sum _ fun k _ => hFK.comp ?_
+      exact ((measurable_fst.comp (hZm i)).sub (measurable_fst.comp (hZm k)))
+    have hsm : Measurable (fun p : ℝ × Config N => selfField ω f p.1 (Φ p.1 p.2 i).1) :=
+      hE.comp (measurable_fst.prodMk (measurable_fst.comp (hZm i)))
+    exact ((hsum.const_smul (N : ℝ)⁻¹).sub hsm).norm
+  -- the logarithmic ratio
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hP.ω_mem hP.T_pos hP.datum hP.mollifier
+    hP.moll_const
+  have hgm : Measurable (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N q.1 q.2) :=
+    (hRD f hS.sol hS.init φ hS.char N hN2).1.continuous.measurable
+  have hfinm : Measurable fin := hP.datum.measurable_fin
+  generalize referenceDensity ϕ Cg W fin φ N = g at hgm ⊢
+  have hΨ : Measurable (fun p : ℝ × Config N => (p.1, Φ p.1 p.2)) :=
+    measurable_fst.prodMk hΦm
+  have hlog : Measurable (fun p : ℝ × Config N =>
+      logRatio Φ g fin p.1 p.2) := by
+    unfold logRatio jointDensity
+    refine Measurable.sub (Real.measurable_log.comp ?_) (Real.measurable_log.comp ?_)
+    · refine Finset.measurable_prod _ fun i _ => ?_
+      have h1 : Measurable (fun p : ℝ × Config N => Φ (-p.1) (Φ p.1 p.2) i) :=
+        (measurable_pi_apply i).comp (hΦm'.comp hΨ)
+      exact hfinm.comp h1
+    · refine Finset.measurable_prod _ fun i _ => ?_
+      have h1 : Measurable (fun p : ℝ × Config N => (p.1, Φ p.1 p.2 i)) :=
+        measurable_fst.prodMk ((measurable_pi_apply i).comp hΦm)
+      exact hgm.comp h1
+  have hle : MeasurableSet {p : ℝ × Config N |
+      logRatio Φ g fin p.1 p.2 ≤ B * pLong β κ N} :=
+    measurableSet_le hlog measurable_const
+  have hfin2 := hbad.inter hle
+  unfold farBadFlow
+  exact hfin2
 
 /-- **Exceptional times of the far field** (rev3 L1598-1601; B.5.2): up to the stops, outside
 probability `O_D(N^{-D})` the set of times at which the far-field error exceeds the bound has

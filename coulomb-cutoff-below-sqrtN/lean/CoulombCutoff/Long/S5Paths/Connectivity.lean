@@ -42,7 +42,27 @@ def TreeProbStatement : Prop :=
 
 /-- rev3 L1607-1609 (B.5.3). Route: integration from the leaves. -/
 theorem tree_prob_le : TreeProbStatement := by
-  sorry
+  intro W n fin hD
+  obtain ⟨C, hC0, hC⟩ := initialMeasure_ball_le hD
+  refine ⟨C, fun N hN s T hT => ?_⟩
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have : IsProbabilityMeasure (initialMeasure fin) := by
+    refine ⟨?_⟩
+    unfold initialMeasure
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hD.integrable
+        (Filter.Eventually.of_forall fun z => hD.nonneg z), hD.integral_eq_one]
+    simp
+  set ρ : ℝ := (N : ℝ) ^ (-(1 / 5 : ℝ)) with hρ
+  have hρ0 : 0 ≤ ρ := Real.rpow_nonneg hNpos.le _
+  have hρ6 : ρ ^ 6 = (N : ℝ) ^ (-(6 / 5 : ℝ)) := by
+    rw [hρ, ← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]
+    congr 1; norm_num
+  have hmain := connected_event_le (initialMeasure fin) ρ (C * ρ ^ 6)
+    (fun z' => hC ρ hρ0 z') s T hT.connected
+  unfold initialLaw
+  refine hmain.trans (le_of_eq ?_)
+  rw [← ENNReal.ofReal_pow (by positivity), hρ6]
 
 /-- **Time-zero components** (rev3 L1605-1609; B.5.3): outside probability `O_D(N^{-D})` every
 component of `initialGraph Z₀ N^{-1/5}` has at most `m_D` members. -/
