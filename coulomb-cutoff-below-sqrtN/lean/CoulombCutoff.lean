@@ -15,6 +15,11 @@ public import CoulombCutoff.Infra.VP.SolutionOn
 public import CoulombCutoff.Infra.VP.NonVacuity
 public import CoulombCutoff.Infra.VP.LocalExistence
 public import CoulombCutoff.Infra.VP.GlobalExistence
+public import CoulombCutoff.Infra.VP.Glue
+public import CoulombCutoff.Infra.VP.LocalFlow
+public import CoulombCutoff.Infra.VP.LocalClass
+public import CoulombCutoff.Infra.VP.LocalIteration
+public import CoulombCutoff.Infra.VP.Continuation
 public import CoulombCutoff.Infra.VP.Characteristics
 public import CoulombCutoff.Infra.VP.Bounds
 public import CoulombCutoff.Infra.VP.BoundsParts.FlowTools
