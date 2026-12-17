@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Each
 public import CoulombCutoff.Long.S4Pair.Cap
+public import CoulombCutoff.Long.S4Pair.ActivePairGAux
 public import CoulombCutoff.Long.S3Shift.Domination
 public import CoulombCutoff.Long.S3Shift.RowsBAux
 
@@ -244,6 +245,115 @@ theorem active_pair_A :
     linarith
   exact hAn'.trans (mul_le_mul_of_nonneg_right hC (by positivity))
 
+/-- Both gradient clauses of `eq:active` at once (`g^τ`, `h^τ`; shell sums of
+`ActivePairGAux`; the leaf `shell_grad_long` and the visit estimate `visit_long`). -/
+theorem active_pair_gh :
+    ActivePairLeaf fun N σ _ e t z z' C =>
+      (‖e.gP N (tauLong e.β e.κ N) t z z'‖ + ‖e.gP N (tauLong e.β e.κ N) t z' z‖ ≤
+        C * lScale N ^ σ * (tauLong e.β e.κ N * MLong e.β N * e.Hvis N t z z' +
+          tauLong e.β e.κ N ^ 2 / N)) ∧
+      (‖e.hP N (tauLong e.β e.κ N) t z z'‖ + ‖e.hP N (tauLong e.β e.κ N) t z' z‖ ≤
+        C * lScale N ^ σ * (MLong e.β N * e.Hvis N t z z' + tauLong e.β e.κ N / N)) := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  have hσ2 : 0 < σ / 2 := half_pos hσ
+  obtain ⟨C, N₁, HS⟩ := shell_grad_long ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) hσ2
+  obtain ⟨Cv, N₂, HV⟩ := visit_long ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) hσ2
+  obtain ⟨Cl, hCl, Hl⟩ := pg_log_le_lScale hσ2
+  set B : ℝ := 20 * Cl * |C| * max |Cv| 1 + 8 * |C| with hB
+  have hB0 : 0 ≤ B := by positivity
+  refine ⟨2 * B, max (max N₁ N₂) 3, fun f φ N Kε hS hN t ht z z' C' hC' => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hN1, hN2⟩, hN3⟩ := hN
+  have hN1' : 1 ≤ N := by omega
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hC0, H1⟩ := HS f φ N Kε hS hN1 t ht
+  obtain ⟨hV1, -⟩ := HV f φ N Kε hS hN2 t ht
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem
+  have hL1 : 1 ≤ lScale N := lScale_one_le hN1'
+  have hL0 : 0 < lScale N := by linarith
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1'
+  have hτ := tauLong_pos' β κ hN1'
+  have hτ1 := pg_tau_le_one hβ hκ.1 hN1'
+  have hM1 := pg_one_le_MLong hβ.1 hN1'
+  have hLh : lScale N ^ (σ / 2) ≤ lScale N ^ σ :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have hLL : lScale N ^ (σ / 2) * lScale N ^ (σ / 2) = lScale N ^ σ := by
+    rw [← Real.rpow_add hL0]; congr 1; ring
+  have hLh0 : 0 ≤ lScale N ^ (σ / 2) := Real.rpow_nonneg hL0.le _
+  have hcnt : (((shellCountLong β κ N + 1 : ℕ)) : ℝ) ≤ 5 * (Cl * lScale N ^ (σ / 2)) :=
+    (pg_shellCount_le hβ hκ hN3).trans (by linarith [Hl N hN3])
+  have hC'0 : max Cv 1 ≤ max |Cv| 1 := max_le_max (le_abs_self _) le_rfl
+  have habs : |C| = C := abs_of_nonneg hC0
+  have key : ∀ x y : Phase,
+      ‖e.gP N (tauLong β κ N) t x y‖ ≤ lScale N ^ σ * (B * (tauLong β κ N * MLong β N *
+        e.Hvis N t x y) + B * (tauLong β κ N ^ 2 / N)) ∧
+      ‖e.hP N (tauLong β κ N) t x y‖ ≤ lScale N ^ σ * (B * (MLong β N * e.Hvis N t x y) +
+        B * (tauLong β κ N ^ 2 / N)) := by
+    intro x y
+    obtain ⟨hg, hh⟩ := H1 x y
+    have hH0 := e.Hvis_nonneg_aux N t x y
+    have hM0 : 0 ≤ MLong β N := by linarith
+    have hc : 0 ≤ C * lScale N ^ (σ / 2) := by positivity
+    have hCv := fun r h1 h2 hv => hV1 x y r h1 h2 hv
+    have g1 := e.shell_bound hβ hκ hN1' t x y (c := C * lScale N ^ (σ / 2)) (a := tauLong β κ N)
+      (Cv := Cv) hc hτ.le hCv hg
+    have h1 := e.shell_bound hβ hκ hN1' t x y (c := C * lScale N ^ (σ / 2)) (a := 1)
+      (Cv := Cv) hc zero_le_one hCv (by simpa only [mul_one] using hh)
+    have hcoef : 20 * Cl * C * max Cv 1 ≤ B := by
+      have : 20 * Cl * C * max Cv 1 ≤ 20 * Cl * |C| * max |Cv| 1 := by
+        rw [habs]; gcongr
+      have h8 : 0 ≤ 8 * |C| := by positivity
+      linarith
+    have hcoef2 : 8 * C ≤ B := by
+      have : 0 ≤ 20 * Cl * |C| * max |Cv| 1 := by positivity
+      rw [← habs]; linarith
+    have hq0 : 0 ≤ tauLong β κ N ^ 2 / N := by positivity
+    have o1 := pg_orient (Cl := Cl) (Cc := C) (Cp := max Cv 1) (a := tauLong β κ N)
+      (Mv := MLong β N) (H := e.Hvis N t x y) (Nn := N) g1 hcnt hC0 (by positivity) hLh0 hLh hLL
+      hCl.le hτ.le hM0 hH0 hNpos
+    have o2 := pg_orient (Cl := Cl) (Cc := C) (Cp := max Cv 1) (a := 1)
+      (Mv := MLong β N) (H := e.Hvis N t x y) (Nn := N) h1 hcnt hC0 (by positivity) hLh0 hLh hLL
+      hCl.le zero_le_one hM0 hH0 hNpos
+    have hL0' : 0 ≤ lScale N ^ σ := Real.rpow_nonneg hL0.le _
+    refine ⟨o1.trans (mul_le_mul_of_nonneg_left ?_ hL0'),
+      o2.trans (mul_le_mul_of_nonneg_left ?_ hL0')⟩
+    · have a1 := mul_le_mul_of_nonneg_right hcoef (by positivity :
+        0 ≤ tauLong β κ N * MLong β N * e.Hvis N t x y)
+      have a2 := mul_le_mul_of_nonneg_right hcoef2 hq0
+      have : 8 * C * tauLong β κ N ^ 2 / N = 8 * C * (tauLong β κ N ^ 2 / N) := by ring
+      rw [this]
+      nlinarith
+    · have a1 := mul_le_mul_of_nonneg_right hcoef (by positivity :
+        0 ≤ MLong β N * e.Hvis N t x y)
+      have a2 := mul_le_mul_of_nonneg_right hcoef2 hq0
+      have : 8 * C * tauLong β κ N ^ 2 / N = 8 * C * (tauLong β κ N ^ 2 / N) := by ring
+      rw [this]
+      nlinarith
+  obtain ⟨kg1, kh1⟩ := key z z'
+  obtain ⟨kg2, kh2⟩ := key z' z
+  rw [← e.Hvis_symm N t z z'] at kg2 kh2
+  have hH0 := e.Hvis_nonneg_aux N t z z'
+  have hM0 : 0 ≤ MLong β N := by linarith
+  have hL0' : 0 ≤ lScale N ^ σ := Real.rpow_nonneg hL0.le _
+  have hq0 : 0 ≤ tauLong β κ N ^ 2 / N := by positivity
+  have hBC : 2 * B ≤ C' := hC'
+  constructor
+  · have hq : 0 ≤ tauLong β κ N * MLong β N * e.Hvis N t z z' + tauLong β κ N ^ 2 / N := by
+      positivity
+    have := mul_le_mul_of_nonneg_right hBC (mul_nonneg hL0' hq)
+    show _ ≤ C' * lScale N ^ σ * _
+    nlinarith
+  · have hq : 0 ≤ MLong β N * e.Hvis N t z z' + tauLong β κ N / N := by positivity
+    have hττ : tauLong β κ N ^ 2 / N ≤ tauLong β κ N / N := by
+      refine div_le_div_of_nonneg_right ?_ hNpos.le
+      nlinarith
+    have := mul_le_mul_of_nonneg_right hBC (mul_nonneg hL0' hq)
+    have h3 : B * (tauLong β κ N ^ 2 / N) ≤ B * (tauLong β κ N / N) :=
+      mul_le_mul_of_nonneg_left hττ hB0
+    show _ ≤ C' * lScale N ^ σ * _
+    nlinarith
+
 /-- Clause `‖g^τ_{ij}‖ + ‖g^τ_{ji}‖ ≼ τ M H_{ij} + τ²/N` (rev3 L1219-1224; = rev4
 `gP_tau_le_Hvisit`).  Informal proof: write `K^τ = ∑_r K_r` over the `O(log N)` dyadic shells
 (`shellKernelLong_sum`; `primP` and its velocity gradient are linear in the kernel) and sum
@@ -260,7 +370,9 @@ theorem active_pair_g :
       ‖e.gP N (tauLong e.β e.κ N) t z z'‖ + ‖e.gP N (tauLong e.β e.κ N) t z' z‖ ≤
         C * lScale N ^ σ * (tauLong e.β e.κ N * MLong e.β N * e.Hvis N t z z' +
           tauLong e.β e.κ N ^ 2 / N) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨C₁, N₀, H⟩ := active_pair_gh ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  exact ⟨C₁, N₀, fun f φ N Kε hS hN t ht z z' C hC => (H f φ N Kε hS hN t ht z z' C hC).1⟩
 
 /-- Clause `‖h^τ_{ij}‖ + ‖h^τ_{ji}‖ ≼ M H_{ij} + τ/N` (rev3 L1219-1224): as `active_pair_g`, with
 the position gradient (the same shell bounds without the factor `τ`). -/
@@ -268,6 +380,8 @@ theorem active_pair_h :
     ActivePairLeaf fun N σ _ e t z z' C =>
       ‖e.hP N (tauLong e.β e.κ N) t z z'‖ + ‖e.hP N (tauLong e.β e.κ N) t z' z‖ ≤
         C * lScale N ^ σ * (MLong e.β N * e.Hvis N t z z' + tauLong e.β e.κ N / N) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨C₁, N₀, H⟩ := active_pair_gh ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  exact ⟨C₁, N₀, fun f φ N Kε hS hN t ht z z' C hC => (H f φ N Kε hS hN t ht z z' C hC).2⟩
 
 end CoulombCutoff
