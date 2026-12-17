@@ -245,6 +245,7 @@ public import CoulombCutoff.Long.S4Pair.MeasAuxLipTools
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipU
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipWeight
 public import CoulombCutoff.Long.S4Pair.Active
+public import CoulombCutoff.Long.S4Pair.ActiveAux
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap
 public import CoulombCutoff.Long.S4Pair.CommonLabel
@@ -252,6 +253,7 @@ public import CoulombCutoff.Long.S4Pair.CommonLabelAux
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Long.S4Pair.Each
 public import CoulombCutoff.Long.S4Pair.PairTotal
+public import CoulombCutoff.Long.S4Pair.PairTotalAux
 public import CoulombCutoff.Long.S4Pair.R
 public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
