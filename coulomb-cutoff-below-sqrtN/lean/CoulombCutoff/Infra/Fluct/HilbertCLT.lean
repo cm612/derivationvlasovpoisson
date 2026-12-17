@@ -28,7 +28,17 @@ one, `hNegMeasurableSpace` below).
 Differs from the paper: the paper cites the theorem without statement; the covariance of the limit
 is the covariance of the summand (`covarianceBilin`), which is how the paper identifies it.
 
-Main declarations: `hilbert_clt`, `hNeg_separableSpace`.
+Finite products (G50): the application in §7 is to the vector `(𝒴_N(t))_{t ∈ I}` in `I → H^{-r}`,
+which carries the sup norm (the product structure used by `restrictTimes` in `convergence_in_law_C`
+and by `fluct_clt_fidi`), not an inner product; and `H^{-r}` is a complex Hilbert space. The bridge
+`hilbert_clt_pi` states the theorem directly on `ι → H` (`ι` finite, sup norm) for a Hilbert space
+`H` over `𝕜 = ℝ` or `ℂ`: `ι → H` is linearly homeomorphic (`PiLp.continuousLinearEquiv`) to
+`PiLp 2 (fun _ => H)`, a real Hilbert space for `re ⟪·,·⟫` (`InnerProductSpace.rclikeToReal`), and
+convergence in distribution, Gaussianity, the mean and the covariance (`covarianceBilinDual`, on
+the dual, which needs no inner product) transfer along a continuous linear equivalence.
+`hNeg_separableSpace` is registered as an instance, so that `I → HNeg r` is a Borel space.
+
+Main declarations: `hilbert_clt`, `hNeg_separableSpace`, `hilbert_clt_pi`.
 -/
 
 @[expose] public section
@@ -46,6 +56,10 @@ instance hNegBorelSpace (r : ℝ) : BorelSpace (HNeg r) := ⟨rfl⟩
 theorem hNeg_separableSpace (r : ℝ) : TopologicalSpace.SeparableSpace (HNeg r) := by
   sorry
 
+/-- `H^{-r}(ℝ⁶)` is separable, as an instance (B.I7.2, G50; from `hNeg_separableSpace`). -/
+instance hNeg_separableSpace_inst (r : ℝ) : TopologicalSpace.SeparableSpace (HNeg r) :=
+  hNeg_separableSpace r
+
 /-- **Central limit theorem in a separable Hilbert space** (rev3 L2307-2308; B.I7.2): for `X_k`
 independent, identically distributed, centred and square-integrable with values in a separable
 real Hilbert space `H`, there is a Gaussian probability measure `γ` on `H` with mean `0` and the covariance of
@@ -61,6 +75,28 @@ theorem hilbert_clt {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
       TendstoInDistribution
         (fun (n : ℕ) (ω : Ω) => (Real.sqrt n)⁻¹ • ∑ k ∈ Finset.range n, X k ω) atTop
         (id : H → H) (fun _ => P) (γ : Measure H) := by
+  sorry
+
+/-- **Central limit theorem in a finite product of Hilbert spaces with the sup norm** (rev3
+L2307-2308; B.I7.2, G50): for `H` a separable Hilbert space over `𝕜 ∈ {ℝ, ℂ}` (`RCLike`), `ι`
+finite and `X_k : Ω → (ι → H)` independent, identically distributed, centred and
+square-integrable, there is a Gaussian probability measure `γ` on `ι → H` with mean `0` and the
+covariance of `X_0` (on the dual) such that `n^{-1/2} ∑_{k<n} X_k` converges in distribution to
+`γ`. Bridge to `hilbert_clt` through `PiLp 2 (fun _ => H)` (module docstring). -/
+theorem hilbert_clt_pi {𝕜 : Type*} [RCLike 𝕜] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace 𝕜 H] [NormedSpace ℝ H] [IsScalarTower ℝ 𝕜 H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] [MeasurableSpace H] [BorelSpace H]
+    {ι : Type*} [Fintype ι]
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ℕ → Ω → (ι → H)} (hmeas : ∀ k, Measurable (X k)) (hindep : iIndepFun X P)
+    (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hL2 : MemLp (X 0) 2 P)
+    (hmean : ∫ ω, X 0 ω ∂P = 0) :
+    ∃ γ : ProbabilityMeasure (ι → H), IsGaussian (γ : Measure (ι → H)) ∧
+      (∫ x, x ∂(γ : Measure (ι → H)) = 0) ∧
+      covarianceBilinDual (γ : Measure (ι → H)) = covarianceBilinDual (P.map (X 0)) ∧
+      TendstoInDistribution
+        (fun (n : ℕ) (ω : Ω) => (Real.sqrt n)⁻¹ • ∑ k ∈ Finset.range n, X k ω) atTop
+        (id : (ι → H) → (ι → H)) (fun _ => P) (γ : Measure (ι → H)) := by
   sorry
 
 end CoulombCutoff

@@ -32,7 +32,11 @@ printed final estimate `δ + √(k (p + 2δ)/N)` is used with `δ ≤ C N^{-D}`,
 `δ` into `N^{-D}`; the bound in 1. is for the explicit constant of the paper's
 `sup |λ| ≲_T p`; D3 (outer measure), D6 (`N ≥ 2`), D17.
 
-Main declarations: `long_deduction`.
+Also stated (B.2.12, needed to choose the parameters of §2.2 inside the assembly of Theorem 1,
+G39, G41): `exists_isMollifier`, a mollifier in the sense of `IsMollifier` exists (rev3 L542-543
+takes one as given).
+
+Main declarations: `long_deduction`, `exists_isMollifier`.
 -/
 
 @[expose] public section
@@ -40,6 +44,11 @@ Main declarations: `long_deduction`.
 namespace CoulombCutoff
 
 open MeasureTheory
+
+/-- A mollifier exists (rev3 L542-543; B.2.12): for instance the normalised bump
+`z ↦ c exp(-1/(1 - ‖x‖² - ‖v‖²))` on the open unit ball, `0` outside. -/
+theorem exists_isMollifier : ∃ ϕ : Phase → ℝ, IsMollifier ϕ := by
+  sorry
 
 /-- **Theorem 1 relative to `g`, from Propositions 5 and 6** (rev3 L698-754; B.2.12). -/
 theorem long_deduction (hlog : LogCorrectionStatement) (hpaths : PathsStatement) :

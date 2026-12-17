@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 
 /-!
 # Kolmogorov's tightness criterion in `C([0,T], H)` (infrastructure I7)
@@ -28,7 +29,12 @@ hypothesis includes tightness of the one-time marginals (for the application, th
 Hilbert-space CLT, B.I7.2, by Prokhorov); this is the form in Kallenberg, Foundations of Modern
 Probability, Cor. 16.9 with its marginal hypothesis. Expectations are lower integrals in `ℝ≥0∞`.
 
-Main declarations: `kolmogorov_tightness`.
+Also stated (G47): `isTightMeasureSet_of_tendstoInDistribution` (Le Cam): a sequence of random
+elements of a complete separable metric space that converges in distribution has a tight family of
+laws. In §7 it provides the marginal hypothesis of `kolmogorov_tightness` from the
+finite-dimensional central limit theorem at a single time (`fluct_clt_fidi`).
+
+Main declarations: `kolmogorov_tightness`, `isTightMeasureSet_of_tendstoInDistribution`.
 -/
 
 @[expose] public section
@@ -50,6 +56,17 @@ theorem kolmogorov_tightness {H : Type*} [NormedAddCommGroup H] [CompleteSpace H
     (hkol : ∀ n, ∀ s t : Set.Icc (0 : ℝ) T,
       ∫⁻ ω, ENNReal.ofReal (‖X n ω t - X n ω s‖ ^ a) ∂(P n) ≤
         ENNReal.ofReal (C * |(t : ℝ) - s| ^ (1 + b))) :
+    IsTightMeasureSet (Set.range fun n => (P n).map (X n)) := by
+  sorry
+
+/-- **Le Cam's theorem** (B.I7.3, G47; Billingsley, Convergence of Probability Measures, Thm 5.2,
+or Le Cam 1957): if `X_n` converges in distribution to a probability measure `μ` on a complete
+separable metric space, the laws of the `X_n` form a tight family. -/
+theorem isTightMeasureSet_of_tendstoInDistribution {E : Type*} [MetricSpace E] [CompleteSpace E]
+    [TopologicalSpace.SeparableSpace E] [MeasurableSpace E] [BorelSpace E]
+    {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (P n)] {X : ∀ n, Ω n → E} {μ : Measure E} [IsProbabilityMeasure μ]
+    (h : TendstoInDistribution X Filter.atTop (id : E → E) P μ) :
     IsTightMeasureSet (Set.range fun n => (P n).map (X n)) := by
   sorry
 

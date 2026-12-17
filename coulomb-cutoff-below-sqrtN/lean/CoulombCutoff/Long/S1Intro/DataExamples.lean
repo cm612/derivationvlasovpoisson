@@ -13,10 +13,12 @@ examples."
 
 Lean form (D9, Q4: only `W = f_in` and Gaussians are formalised; the bump is dropped, the
 paper does not name a reference density `W > 0` for it, and `f_in` vanishes outside `B_1`):
-* `positive_isLongDatum`: a short datum (`IsShortDatum`, rev4 `eq:data`: positive `C²` density,
-  exponential velocity moment, bounded `∇ log f`, `∇² log f`) is a long datum with `W = f_in` and
-  some `n > 3`. This is `IsShortDatum.isLongDatum` (A.Set.13, proved), restated under the node
-  name; no second proof;
+* `positive_isLongDatum` (G42): the paper's hypotheses (L140-142), a positive `C²` probability
+  density with the velocity bound `f_in ≲ ⟨v⟩^{-n}` for some `n > 3` and bounded first two
+  logarithmic derivatives (`‖∇ log f_in‖, ‖∇² log f_in‖ ≤ B`), give a long datum with `W = f_in`
+  and the same `n` (then `(f_in/W)^s = 1`, `|∇W| = |∇ log f_in| W`,
+  `|∇²W| ≤ (|∇² log f_in| + |∇ log f_in|²) W`). The rev4 class `IsShortDatum` (exponential
+  moment) is a special case, `IsShortDatum.isLongDatum` (A.Set.13, proved);
 * `gaussian_isLongDatum`: the isotropic Gaussian density `phaseGaussian σ m` on `ℝ⁶`
   (variance `σ²`, mean `m`) is a long datum for some reference density `W` and some `n > 3`.
   For a Gaussian `W = f_in` does not work (`∇ log f_in` is unbounded, so `f_in` is not a short
@@ -33,17 +35,24 @@ Main declarations: `phaseGaussian`, `positive_isLongDatum`, `gaussian_isLongDatu
 
 namespace CoulombCutoff
 
+open MeasureTheory
+
 /-- The isotropic Gaussian probability density on `ℝ⁶ = Phase` with mean `m` and variance `σ²`:
 `(2π σ²)^{-3} exp(-(|x - m_x|² + |v - m_v|²)/(2σ²))` (B.1.6). -/
 noncomputable def phaseGaussian (σ : ℝ) (m : Phase) (z : Phase) : ℝ :=
   (2 * Real.pi * σ ^ 2) ^ (-(3 : ℝ)) *
     Real.exp (-(‖z.1 - m.1‖ ^ 2 + ‖z.2 - m.2‖ ^ 2) / (2 * σ ^ 2))
 
-/-- **`W = f_in` for positive data** (rev3 L140-142, R3.1.1; B.1.6, D9): a short datum is a long
-datum with `W = f_in` for some `n > 3`. -/
-theorem positive_isLongDatum {c M B : ℝ} {fin : Phase → ℝ} (h : IsShortDatum c M B fin) :
-    ∃ n : ℝ, IsLongDatum fin n fin :=
-  h.isLongDatum
+/-- **`W = f_in` for positive data** (rev3 L140-142, R3.1.1; B.1.6, D9, G42): a positive `C²`
+probability density with `f_in ≲ ⟨v⟩^{-n}`, `n > 3`, and bounded first two logarithmic derivatives
+is a long datum with `W = f_in`. -/
+theorem positive_isLongDatum {fin : Phase → ℝ} {n B : ℝ} (hn : 3 < n) (hpos : ∀ z, 0 < fin z)
+    (hC2 : ContDiff ℝ 2 fin) (hint : Integrable fin) (hone : ∫ z, fin z = 1)
+    (hdecay : ∃ C : ℝ, ∀ z, fin z ≤ C * Real.sqrt (1 + ‖z.2‖ ^ 2) ^ (-n))
+    (hgrad : ∀ z, ‖fderiv ℝ (fun z => Real.log (fin z)) z‖ ≤ B)
+    (hhess : ∀ z, ‖iteratedFDeriv ℝ 2 (fun z => Real.log (fin z)) z‖ ≤ B) :
+    IsLongDatum fin n fin := by
+  sorry
 
 /-- **Gaussians satisfy `eq:data`** (rev3 L142-143, R3.1.1; B.1.6, D9): for `σ > 0` and `m ∈ ℝ⁶`
 there are a reference density `W` and `n > 3` with `IsLongDatum W n (phaseGaussian σ m)`. -/

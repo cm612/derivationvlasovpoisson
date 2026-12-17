@@ -29,7 +29,22 @@ b_0^{t',φ'})`, L324-326) is a statement about the specific limit and is part of
 the general mechanism (tightness + finite-dimensional convergence) is stated. `H` is a complete
 separable normed space with Borel `σ`-algebra, so that Prokhorov's theorem applies.
 
-Main declarations: `IsGaussianProcessLaw`, `restrictTimes`, `convergence_in_law_C`.
+Bridges to the formulation of Theorem 4 (G47; `FluctLimitStatement` asks for `IsGaussian μ` on
+`C([0,T], H^{-r})`, `∫ x dμ = 0`, and convergence as `∫ g(path) → ∫ g dμ` for bounded continuous
+`g`):
+* `isGaussian_of_isGaussianProcessLaw`: a probability measure on `C([0,T], H)` (`H` separable
+  Banach) all of whose finite-dimensional laws are Gaussian is Gaussian (every continuous linear
+  functional `L` is the pointwise limit of `L ∘ P_k`, `P_k` piecewise-linear interpolation at
+  finitely many times, and limits of real Gaussian variables are Gaussian);
+* `integral_eq_zero_of_forall_eval`: a Gaussian measure on `C([0,T], H)` (integrable by Fernique)
+  whose one-time means `∫ x(t) dμ` vanish is centred (evaluation is continuous linear);
+* `tendstoInDistribution_iff_tendsto_integral`: `TendstoInDistribution X atTop id P μ` is the
+  convergence `∫ g(X_n) dP_n → ∫ g dμ` for all bounded continuous `g` (Mathlib's
+  `tendstoInDistribution_iff_forall_integral_rclike_tendsto`; proved).
+
+Main declarations: `IsGaussianProcessLaw`, `restrictTimes`, `convergence_in_law_C`,
+`isGaussian_of_isGaussianProcessLaw`, `integral_eq_zero_of_forall_eval`,
+`tendstoInDistribution_iff_tendsto_integral`.
 -/
 
 @[expose] public section
@@ -72,5 +87,38 @@ theorem convergence_in_law_C {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
       ((∀ I : Finset (Set.Icc (0 : ℝ) T), IsGaussian (ν I : Measure (I → H))) →
         IsGaussianProcessLaw (μ : Measure C(Set.Icc (0 : ℝ) T, H))) := by
   sorry
+
+/-- **Gaussian finite-dimensional laws give a Gaussian measure on the path space** (B.I7.4, G47):
+for `H` a separable Banach space, a probability measure on `C([0,T], H)` whose canonical process
+is Gaussian (`IsGaussianProcessLaw`) is Gaussian (`IsGaussian`). -/
+theorem isGaussian_of_isGaussianProcessLaw {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [MeasurableSpace H] [BorelSpace H]
+    {T : ℝ} [MeasurableSpace C(Set.Icc (0 : ℝ) T, H)] [BorelSpace C(Set.Icc (0 : ℝ) T, H)]
+    (μ : Measure C(Set.Icc (0 : ℝ) T, H)) [IsProbabilityMeasure μ]
+    (h : IsGaussianProcessLaw μ) : IsGaussian μ := by
+  sorry
+
+/-- **Centring on the path space** (B.I7.4, G47): a Gaussian measure on `C([0,T], H)` (`H`
+separable Banach; integrable by Fernique) whose one-time means vanish has mean `0`. -/
+theorem integral_eq_zero_of_forall_eval {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [MeasurableSpace H] [BorelSpace H]
+    {T : ℝ} [MeasurableSpace C(Set.Icc (0 : ℝ) T, H)] [BorelSpace C(Set.Icc (0 : ℝ) T, H)]
+    (μ : Measure C(Set.Icc (0 : ℝ) T, H)) [IsGaussian μ]
+    (h : ∀ t : Set.Icc (0 : ℝ) T, ∫ x, x t ∂μ = 0) : ∫ x, x ∂μ = 0 := by
+  sorry
+
+/-- **Convergence in distribution against bounded continuous functions** (B.I7.4, G47): the
+formulation `∫ g(X_n) dP_n → ∫ g dμ` of `FluctLimitStatement` and `FluctYPathLimit` is
+`TendstoInDistribution X atTop id P μ` (Mathlib's
+`tendstoInDistribution_iff_forall_integral_rclike_tendsto` with `𝕜 = ℝ`). -/
+theorem tendstoInDistribution_iff_tendsto_integral {E : Type*} [TopologicalSpace E]
+    [MeasurableSpace E] [OpensMeasurableSpace E]
+    {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (P n)] {X : ∀ n, Ω n → E} (hX : ∀ n, AEMeasurable (X n) (P n))
+    (μ : Measure E) [IsProbabilityMeasure μ] :
+    TendstoInDistribution X atTop (id : E → E) P μ ↔
+      ∀ g : BoundedContinuousFunction E ℝ,
+        Tendsto (fun n => ∫ ω, g (X n ω) ∂(P n)) atTop (𝓝 (∫ x, g x ∂μ)) :=
+  tendstoInDistribution_iff_forall_integral_rclike_tendsto ℝ hX aemeasurable_id
 
 end CoulombCutoff

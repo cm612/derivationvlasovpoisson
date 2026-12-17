@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.MainTheoremLong
 public import CoulombCutoff.Long.S2Law.Conventions
+public import CoulombCutoff.Long.S2Law.Deduction
 
 /-!
 # Theorem 1: the return from the reference density `g` to `f` near vacuum (rev3 §2.3, step 6)
@@ -27,7 +28,29 @@ of its complement is `≤ C_s N^{-D}`), for a given `N`; the conclusion constant
 `D, ν` and the data, chosen before the solution, `N`, `K_ε`, `Φ`; the positivity clause is the
 D15 reading of "`|log| = +∞` when the denominator vanishes" (Q3).
 
-Main declarations: `return_from_g_to_f`.
+The marginals (rev3 L746-754, last paragraph of the proof, "condition `F_N(t)` on the set where
+its log density relative to `f_t^{⊗N}` is at most `C_T p`"; G39): `tv_of_likelihood` is the
+conditioning argument as a lemma. If, at a time `t`, the event `0 < F_N(t, Z(t))`,
+`0 < f_t^{⊗N}(Z(t))`, `log(F_N/f_t^{⊗N})(Z(t)) ≤ M` fails with `initialLaw`-(outer) probability
+`≤ δ`, then `‖F_N^{(k)}(t) - f_t^{⊗k}‖_TV ≤ C₁ (δ + √(k (M + 2δ)/N))` with an absolute `C₁`
+(the conditioned law is exchangeable with relative entropy `≤ M - log(1 - δ)`; entropy
+superadditivity on `⌊N/k⌋` blocks and Pinsker; for `δ > 1/2` the bound `‖·‖_TV ≤ 2` is used).
+Here `M` is the threshold of the event of Theorem 1, `C N^{α_β + ν}` (the paper's `C_T p`, to
+which the vacuum correction `O_D(log N)` of the previous paragraph is added).
+
+Assembly (`long_main_of_pieces`): Theorem 1 (`LongMainStatement`) from Propositions 5 and 6
+(`LogCorrectionStatement`, `PathsStatement`), with `κ := min(10^{-5}, ν)/2`, a mollifier `ϕ`
+(`exists_isMollifier`) and `C_g` (`exists_mollifierConstant`) chosen inside: the joint density is
+Liouville (`law_eq_withDensity_jointDensity`, A.I2.5), the event is `long_deduction` (clause 1)
+followed by `return_from_g_to_f`, and `eq:tv` is `tv_of_likelihood` applied to the same event with
+`D = 1` (`M = C N^{α_β + ν}`, `δ = C N^{-1}`, so `δ + √(k(M + 2δ)/N) ≲ √k N^{-b_β + ν/2}`,
+`long_main_tv_arith`). The assembly is proved from these (sorry'd) pieces.
+Auxiliary facts used there and stated here: `IsLongDatum.continuous_fin` (`f_in` is continuous,
+from `(f_in/W)^s ∈ C¹` and `W > 0` continuous) and `IsCutoffKernel.nonneg_const` (`C₀ ≥ 0` for
+`ε > 0`).
+
+Main declarations: `return_from_g_to_f`, `tv_of_likelihood`, `IsLongDatum.continuous_fin`,
+`IsCutoffKernel.nonneg_const`, `long_main_tv_arith`, `long_main_of_pieces`.
 -/
 
 @[expose] public section
@@ -55,5 +78,162 @@ theorem return_from_g_to_f :
             |logRatio Φ f fin t Z₀| ≤ C * (N : ℝ) ^ (alphaBeta β + ν))} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D)) := by
   sorry
+
+/-- **`eq:tv` from the likelihood event** (rev3 L746-754, last paragraph of the proof of Theorem 1;
+B.1.8, G39): conditioning `F_N(t)` on the event where its log density relative to `f_t^{⊗N}` is at
+most `M` (discarded mass `≤ δ`), entropy superadditivity on `⌊N/k⌋` disjoint blocks and Pinsker
+give `‖F_N^{(k)}(t) - f_t^{⊗k}‖_TV ≤ C₁ (δ + √(k (M + 2δ)/N))`, `C₁` absolute. The event is the
+one of Theorem 1 at the single time `t` (positivity of both densities, the D15 reading). -/
+theorem tv_of_likelihood :
+    ∃ C₁ : ℝ, ∀ ω ∈ ({1, -1} : Set ℝ), ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+    IsLongDatum W n fin → ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
+    ∀ ε C₀ : ℝ, 0 < ε → ∀ N : ℕ, ∀ Kε : Pos → Pos, IsCutoffKernel ω ε C₀ Kε →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ → ∀ t M δ : ℝ, 0 ≤ M → 0 ≤ δ →
+      initialLaw fin N {Z₀ | ¬ (0 < jointDensity Φ fin t (Φ t Z₀) ∧ 0 < ∏ i, f t (Φ t Z₀ i) ∧
+          logRatio Φ f fin t Z₀ ≤ M)} ≤ ENNReal.ofReal δ →
+      ∀ k : ℕ, ∀ hk : k ≤ N, 1 ≤ k →
+        tvDist (marginalLaw Φ fin t k hk) (productLaw f t k) ≤
+          C₁ * (δ + Real.sqrt (k * (M + 2 * δ) / N)) := by
+  sorry
+
+/-- A datum of `eq:data` is continuous (B.1.8, used for Liouville in `long_main_of_pieces`):
+`f_in = W ((f_in/W)^s)^{1/s}` with `(f_in/W)^s ∈ C¹` and `W > 0` continuous. -/
+theorem IsLongDatum.continuous_fin {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ}
+    (h : IsLongDatum W n fin) : Continuous fin := by
+  sorry
+
+/-- The constant of a cutoff kernel is nonnegative (B.1.8): the Lipschitz bound
+`‖K_ε x - K_ε y‖ ≤ C₀ ε^{-3} ‖x - y‖` at two distinct points forces `C₀ ≥ 0`. -/
+theorem IsCutoffKernel.nonneg_const {ω ε C₀ : ℝ} {Kε : Pos → Pos} (hε : 0 < ε)
+    (h : IsCutoffKernel ω ε C₀ Kε) : 0 ≤ C₀ := by
+  sorry
+
+/-- The exponent arithmetic of `eq:tv` (rev3 L752-754, `D = 1`; B.1.8): with `δ = A N^{-1}` and
+`M = A N^{α_β + ν}`, `δ + √(k (M + 2δ)/N) ≤ (A + √(3A)) √k N^{-b_β + ν}` (`b_β = (1 - α_β)/2`). -/
+theorem long_main_tv_arith {N : ℕ} (hN : 2 ≤ N) {β ν A k : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25))
+    (hν : 0 < ν) (hA : 0 ≤ A) (hk : 1 ≤ k) :
+    A * (N : ℝ) ^ (-1 : ℝ) + Real.sqrt (k * (A * (N : ℝ) ^ (alphaBeta β + ν) +
+        2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N) ≤
+      (A + Real.sqrt (3 * A)) * Real.sqrt k * (N : ℝ) ^ (-bBeta β + ν) := by
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
+  have hN0 : (0 : ℝ) < N := by linarith
+  have hx : 1 / 11 ≤ alphaBeta β := by
+    unfold alphaBeta
+    exact le_trans (by linarith [hβ.1]) (le_max_left _ _)
+  have hb : bBeta β = (1 - alphaBeta β) / 2 := rfl
+  set x := alphaBeta β
+  set b := bBeta β
+  have hsk : 1 ≤ Real.sqrt k := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hk
+  have hk0 : 0 ≤ k := by linarith
+  have F1 : (N : ℝ) ^ (-1 : ℝ) ≤ (N : ℝ) ^ (-b + ν) :=
+    Real.rpow_le_rpow_of_exponent_le hN1 (by rw [hb]; linarith)
+  have F2 : (N : ℝ) ^ (-1 : ℝ) ≤ (N : ℝ) ^ (x + ν) :=
+    Real.rpow_le_rpow_of_exponent_le hN1 (by linarith)
+  have F3 : (N : ℝ) ^ (x + ν) / N = (N : ℝ) ^ (x + ν - 1) := (Real.rpow_sub_one hN0.ne' _).symm
+  have F4 : (N : ℝ) ^ (x + ν - 1) ≤ ((N : ℝ) ^ (-b + ν)) ^ 2 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le]
+    exact Real.rpow_le_rpow_of_exponent_le hN1 (by rw [hb]; push_cast; linarith)
+  have hP : 0 ≤ (N : ℝ) ^ (-b + ν) := by positivity
+  have h1 : A * (N : ℝ) ^ (-1 : ℝ) ≤ A * Real.sqrt k * (N : ℝ) ^ (-b + ν) := by
+    calc A * (N : ℝ) ^ (-1 : ℝ) ≤ A * (N : ℝ) ^ (-b + ν) := mul_le_mul_of_nonneg_left F1 hA
+      _ = A * 1 * (N : ℝ) ^ (-b + ν) := by ring
+      _ ≤ A * Real.sqrt k * (N : ℝ) ^ (-b + ν) := by gcongr
+  have h2 : Real.sqrt (k * (A * (N : ℝ) ^ (x + ν) + 2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N) ≤
+      Real.sqrt (3 * A) * Real.sqrt k * (N : ℝ) ^ (-b + ν) := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by positivity, ?_⟩
+    rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt hk0]
+    have e1 : A * (N : ℝ) ^ (x + ν) + 2 * (A * (N : ℝ) ^ (-1 : ℝ)) ≤ 3 * A * (N : ℝ) ^ (x + ν) := by
+      nlinarith [mul_le_mul_of_nonneg_left F2 hA]
+    calc k * (A * (N : ℝ) ^ (x + ν) + 2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N
+        ≤ k * (3 * A * (N : ℝ) ^ (x + ν)) / N := by gcongr
+      _ = 3 * A * k * ((N : ℝ) ^ (x + ν) / N) := by ring
+      _ = 3 * A * k * (N : ℝ) ^ (x + ν - 1) := by rw [F3]
+      _ ≤ 3 * A * k * ((N : ℝ) ^ (-b + ν)) ^ 2 := by gcongr
+  linarith
+
+/-- **Theorem 1 from Propositions 5 and 6** (rev3 §2.3, L698-754; B.2.12, B.1.8, G39): the
+assembly of `long_deduction`, `return_from_g_to_f`, `tv_of_likelihood` and Liouville, with `κ`,
+`ϕ`, `C_g` chosen inside (see the module docstring). -/
+theorem long_main_of_pieces (hlog : LogCorrectionStatement) (hpaths : PathsStatement) :
+    LongMainStatement := by
+  intro ω hω T hT β hβ c hc C₀ D ν hD hν W n fin hfin
+  set κ : ℝ := min (1 / 200000) (ν / 2) with hκ
+  have hκpos : 0 < κ := lt_min (by norm_num) (by linarith)
+  have hκlt : κ < 1 / 100000 := (min_le_left _ _).trans_lt (by norm_num)
+  have hκν : κ < ν := (min_le_right _ _).trans_lt (by linarith)
+  obtain ⟨ϕ, hϕ⟩ := exists_isMollifier
+  obtain ⟨Cg, hCg⟩ := exists_mollifierConstant hfin hϕ
+  have hdata : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hω, hT, hβ, hc, ⟨hκpos, hκlt⟩, hfin, hϕ, hCg⟩
+  obtain ⟨Cs, hCs⟩ := long_deduction hlog hpaths ω T β c κ W n fin ϕ Cg hdata C₀ D hD
+  obtain ⟨Ce, hCe⟩ := return_from_g_to_f ω T β c κ W n fin ϕ Cg hdata C₀ D ν hD hν hκν Cs
+  obtain ⟨Cs1, hCs1⟩ := long_deduction hlog hpaths ω T β c κ W n fin ϕ Cg hdata C₀ 1 one_pos
+  obtain ⟨Ce1, hCe1⟩ :=
+    return_from_g_to_f ω T β c κ W n fin ϕ Cg hdata C₀ 1 ν one_pos hν hκν Cs1
+  obtain ⟨C₁, hC₁⟩ := tv_of_likelihood
+  set A : ℝ := max Ce1 0 with hA
+  have hA0 : 0 ≤ A := le_max_right _ _
+  set C : ℝ := max (max Ce A) (max C₁ 0 * (A + Real.sqrt (3 * A))) with hCdef
+  refine ⟨C, ?_⟩
+  intro f hf hf0 hdisp φ hφ N hN Kε hK Φ hΦ
+  have hsol : LongSolution ω T β c fin f φ := ⟨hf, hf0, hdisp, hφ⟩
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hC₀ : 0 ≤ C₀ := hK.nonneg_const hε
+  have hmeas : Measurable fin := hfin.continuous_fin.measurable
+  have hev := hCe f φ hsol N hN Kε hK Φ hΦ (hCs f φ hsol N hN Kε hK Φ hΦ).1
+  have hev1 := hCe1 f φ hsol N hN Kε hK Φ hΦ (hCs1 f φ hsol N hN Kε hK Φ hΦ).1
+  have hCeC : Ce ≤ C := (le_max_left _ _).trans (le_max_left _ _)
+  have hAC : A ≤ C := (le_max_right _ _).trans (le_max_left _ _)
+  have hTVC : max C₁ 0 * (A + Real.sqrt (3 * A)) ≤ C := le_max_right _ _
+  refine ⟨fun t => law_eq_withDensity_jointDensity hε hC₀ hK hΦ hmeas hfin.nonneg t, ?_, ?_⟩
+  · calc _ ≤ initialLaw fin N {Z₀ | ¬ ((∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
+            phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Ce * etaScale β N) ∧
+          ∀ t ∈ Set.Icc (0 : ℝ) T, 0 < jointDensity Φ fin t (Φ t Z₀) ∧
+            0 < ∏ i, f t (Φ t Z₀ i) ∧
+            |logRatio Φ f fin t Z₀| ≤ Ce * (N : ℝ) ^ (alphaBeta β + ν))} := by
+          refine measure_mono fun Z₀ hZ hgood => hZ ⟨fun i t ht => ?_, fun t ht => ?_⟩
+          · exact (hgood.1 i t ht).trans (mul_le_mul_of_nonneg_right hCeC
+              (by unfold etaScale; positivity))
+          · obtain ⟨h1, h2, h3⟩ := hgood.2 t ht
+            exact ⟨h1, h2, h3.trans (mul_le_mul_of_nonneg_right hCeC (by positivity))⟩
+      _ ≤ ENNReal.ofReal (Ce * (N : ℝ) ^ (-D)) := hev
+      _ ≤ ENNReal.ofReal (C * (N : ℝ) ^ (-D)) :=
+          ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hCeC (by positivity))
+  · intro k hk hk1 t ht
+    have hk1r : (1 : ℝ) ≤ k := by exact_mod_cast hk1
+    have hbad : initialLaw fin N {Z₀ | ¬ (0 < jointDensity Φ fin t (Φ t Z₀) ∧
+        0 < ∏ i, f t (Φ t Z₀ i) ∧
+        logRatio Φ f fin t Z₀ ≤ A * (N : ℝ) ^ (alphaBeta β + ν))} ≤
+        ENNReal.ofReal (A * (N : ℝ) ^ (-1 : ℝ)) := by
+      calc _ ≤ initialLaw fin N {Z₀ | ¬ ((∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
+            phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Ce1 * etaScale β N) ∧
+          ∀ t ∈ Set.Icc (0 : ℝ) T, 0 < jointDensity Φ fin t (Φ t Z₀) ∧
+            0 < ∏ i, f t (Φ t Z₀ i) ∧
+            |logRatio Φ f fin t Z₀| ≤ Ce1 * (N : ℝ) ^ (alphaBeta β + ν))} := by
+            refine measure_mono fun Z₀ hZ hgood => hZ ?_
+            obtain ⟨h1, h2, h3⟩ := hgood.2 t ht
+            exact ⟨h1, h2, (le_abs_self _).trans (h3.trans
+              (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)))⟩
+        _ ≤ ENNReal.ofReal (Ce1 * (N : ℝ) ^ (-(1 : ℝ))) := hev1
+        _ ≤ ENNReal.ofReal (A * (N : ℝ) ^ (-1 : ℝ)) :=
+            ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+    have hTV := hC₁ ω hω W n fin hfin f hf hf0 (cutoffScale β N) C₀ hε N Kε hK Φ hΦ t
+      (A * (N : ℝ) ^ (alphaBeta β + ν)) (A * (N : ℝ) ^ (-1 : ℝ)) (by positivity) (by positivity)
+      hbad k hk hk1
+    have har := long_main_tv_arith hN hβ hν hA0 hk1r
+    have hS0 : 0 ≤ A * (N : ℝ) ^ (-1 : ℝ) + Real.sqrt (k * (A * (N : ℝ) ^ (alphaBeta β + ν) +
+        2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N) := by positivity
+    calc tvDist (marginalLaw Φ fin t k hk) (productLaw f t k)
+        ≤ C₁ * (A * (N : ℝ) ^ (-1 : ℝ) + Real.sqrt (k * (A * (N : ℝ) ^ (alphaBeta β + ν) +
+            2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N)) := hTV
+      _ ≤ max C₁ 0 * (A * (N : ℝ) ^ (-1 : ℝ) + Real.sqrt (k * (A * (N : ℝ) ^ (alphaBeta β + ν) +
+            2 * (A * (N : ℝ) ^ (-1 : ℝ))) / N)) := mul_le_mul_of_nonneg_right (le_max_left _ _) hS0
+      _ ≤ max C₁ 0 * ((A + Real.sqrt (3 * A)) * Real.sqrt k * (N : ℝ) ^ (-bBeta β + ν)) :=
+          mul_le_mul_of_nonneg_left har (le_max_right _ _)
+      _ = (max C₁ 0 * (A + Real.sqrt (3 * A))) * Real.sqrt k * (N : ℝ) ^ (-bBeta β + ν) := by ring
+      _ ≤ C * Real.sqrt k * (N : ℝ) ^ (-bBeta β + ν) := by gcongr
 
 end CoulombCutoff
