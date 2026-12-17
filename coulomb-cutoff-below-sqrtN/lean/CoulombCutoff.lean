@@ -67,6 +67,7 @@ public import CoulombCutoff.Main
 public import CoulombCutoff.MainTheorem
 public import CoulombCutoff.Short.S1Intro.LogBound
 public import CoulombCutoff.Short.S1Intro.TVBound
+public import CoulombCutoff.Short.S1Intro.Occupation
 public import CoulombCutoff.Short.S1Intro.Dichotomy
 public import CoulombCutoff.Short.S2Log.Defs
 public import CoulombCutoff.Short.S2Log.Bounds
@@ -146,6 +147,7 @@ public import CoulombCutoff.Short.S4Average.Colouring
 public import CoulombCutoff.Short.S4Average.Last
 public import CoulombCutoff.Short.S4Average.Exponents
 public import CoulombCutoff.Short.S4Average.AssemblyDefs
+public import CoulombCutoff.Short.S4Average.AssemblyPolyAux
 public import CoulombCutoff.Short.S4Average.AssemblyPoly
 public import CoulombCutoff.Short.S4Average.AssemblyFlow
 public import CoulombCutoff.Short.S4Average.AssemblyBad

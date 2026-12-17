@@ -4,6 +4,7 @@ public import CoulombCutoff.Setting.Densities
 public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.VlasovPoisson
 public import CoulombCutoff.Infra.VP.Characteristics
+public import CoulombCutoff.Short.S1Intro.Occupation
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
@@ -98,7 +99,28 @@ theorem q_r_asymp {ω c M B T : ℝ} (hω : ω = 1 ∨ ω = -1) (hT : 0 < T) {fi
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ r : ℝ, 0 < r → r ≤ 1 →
       ENNReal.ofReal (c₁ * r ^ 2) ≤ initialMeasure fin (visitSet φ T r z) ∧
         initialMeasure fin (visitSet φ T r z) ≤ ENNReal.ofReal (c₂ * r ^ 2) := by
-  sorry
+  obtain ⟨c', hc', C, hCb⟩ := vp_bounds hω hT.le c M B
+  have hsub : ∀ τ ∈ Set.Icc (0 : ℝ) T, τ ∈ Set.Icc (-1 : ℝ) (T + 1) := fun τ hτ =>
+    ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
+  have hb := fun τ hτ => hCb fin f hfin hf h0 τ (hsub τ hτ)
+  have hE : ∀ τ ∈ Set.Icc (0 : ℝ) T, ∀ x, ‖selfField ω f τ x‖ ≤ C := fun τ hτ x => by
+    have := (hb τ hτ).2.2.2.2.2.2 0 (by norm_num) x
+    simpa [norm_iteratedFDeriv_zero] using this
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hE 0 ⟨le_rfl, hT.le⟩ 0)
+  have hLip : ∀ τ ∈ Set.Icc (0 : ℝ) T, LipschitzWith (Real.toNNReal C) (selfField ω f τ) := by
+    intro τ hτ
+    have hb' := hb τ hτ
+    refine lipschitzWith_of_nnNorm_fderiv_le (hb'.2.2.1.differentiable (by norm_num))
+      (fun x => ?_)
+    have := hb'.2.2.2.2.2.2 1 (by norm_num) x
+    rw [norm_iteratedFDeriv_one] at this
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ hC]
+    exact this
+  have hdec : ∀ τ ∈ Set.Icc (0 : ℝ) T, ∀ w : Phase, f τ w ≤ C * Real.exp (-(c' * ‖w.2‖)) :=
+    fun τ hτ => (hb τ hτ).2.2.2.1
+  obtain ⟨c₂, hc₂, hup⟩ := visit_measure_upper hω hf h0 hφ hT hC hc' hE hLip hdec z
+  obtain ⟨c₁, hc₁, hlow⟩ := visit_measure_lower hω hfin hf hφ hT hC hE hLip z
+  exact ⟨c₁, c₂, hc₁, hc₂, fun r hr hr1 => ⟨hlow r hr hr1, hup r hr hr1⟩⟩
 
 /-- Joint closedness of the visit relation `{(z, z') | z' ∈ visitSet φ T r z}`. -/
 theorem isClosed_visitRel {ω : ℝ} {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f)
