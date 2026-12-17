@@ -241,6 +241,7 @@ public import CoulombCutoff.Long.S6Visits.Concentration
 public import CoulombCutoff.Long.S6Visits.Grid
 public import CoulombCutoff.Long.S6Visits.Sharpness
 public import CoulombCutoff.Long.S6Visits.Assembly
+public import CoulombCutoff.Long.S6Visits.AssemblyAux
 public import CoulombCutoff.Long.S7Fluct.Adjoint
 public import CoulombCutoff.Long.S7Fluct.Identity
 public import CoulombCutoff.Long.S7Fluct.Repeat
