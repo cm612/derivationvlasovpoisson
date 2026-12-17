@@ -66,3 +66,4 @@ The global continuity hypothesis `hU` was unsatisfiable by its only consumer; re
 continuity on a neighbourhood of `[t, t+l]`. Statement becomes stronger; no other consumer.
 - 2026-12-17 | Widen frozen `MidSpeedCountStatement` cap to `C_c L^{-eSlow}` (DEVLOG) | keep a separate `MidSpeedCountWideStatement` leaf | a single black box that matches the paper's "initial phase distance O(W)"; mid_speed_count is still sorried, so no proof breaks.
 - 2026-12-17 | Single-file checks and regen use `-DautoImplicit=false -DrelaxedAutoImplicit=false` (the lakefile options) | rely on `lake build` in Phase 4 | catch auto-bound implicits early.
+- 2026-12-17 | Add `0 < C₁` (occupation ball factor) to the w.h.p. statements of §3/§4 and to Prop 5 (DEVLOG) | redefine `OccupationCondition` with `max C₁ 1` | faithful to the paper (C₁ is a positive ball factor); the consumer supplies `1 + |C_P| > 0`.

@@ -95,7 +95,7 @@ def LogCorrectionStatement : Prop :=
             ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
               IntervalIntegrable (fun r => Q r (Φ r Z₀)) volume s t ∧
               P t (Φ t Z₀) - P s (Φ s Z₀) = ∫ r in s..t, Q r (Φ r Z₀)) ∧
-        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, N₀ A C₁ C₂ ≤ N →
+        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → N₀ A C₁ C₂ ≤ N →
           ∃ G : Set (ℝ × Config N), MeasurableSet G ∧
             ∀ t ∈ Set.Icc (0 : ℝ) T,
               LogCorrectionBad ω f (referenceDensity ϕ Cg W fin φ N) Kε P Q R β κ C c₁ A C₁ C₂ t ⊆

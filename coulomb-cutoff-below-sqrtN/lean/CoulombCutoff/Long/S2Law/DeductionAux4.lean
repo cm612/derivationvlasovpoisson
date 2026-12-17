@@ -392,7 +392,7 @@ theorem long_clause_one (hlog : LogCorrectionStatement) (hpaths : PathsStatement
           ENNReal.ofReal (Real.exp (-(j * p)))) := by
     intro j
     by_cases hj : 2 ≤ j ∧ j ≤ J
-    · obtain ⟨G, hGm, hGt⟩ := hG j (by exact_mod_cast (by omega : 1 ≤ j)) 1 C₂'
+    · obtain ⟨G, hGm, hGt⟩ := hG j (by exact_mod_cast (by omega : 1 ≤ j)) 1 C₂' one_pos
         (hN₀ j (Finset.mem_range.2 (by omega)))
       exact ⟨G, hGm, fun _ _ => hGt⟩
     · exact ⟨∅, MeasurableSet.empty, fun h1 h2 => absurd ⟨h1, h2⟩ hj⟩

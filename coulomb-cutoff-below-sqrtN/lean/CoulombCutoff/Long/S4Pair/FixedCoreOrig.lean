@@ -101,7 +101,7 @@ theorem fixedCore_origGood :
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ σ₀ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧ 0 < σ₀ ∧
     ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
-    ∀ σ : ℝ, 0 < σ → σ ≤ σ₀ → ∀ CΛ C₁ C₂ : ℝ, ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℝ, 1 ≤ A →
+    ∀ σ : ℝ, 0 < σ → σ ≤ σ₀ → ∀ CΛ C₁ C₂ : ℝ, 0 < C₁ → ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℝ, 1 ≤ A →
     ∃ Cσ : ℝ, ∃ N₀ : ℕ,
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
       PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
@@ -126,17 +126,17 @@ theorem fixedCore_origGood :
     Hv ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb
   obtain ⟨σh, c0h, hσh, hc0h, HH⟩ := H_row_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb
   refine ⟨c₁₀, θ, min σv σh, h1, h2, lt_min h3 hσh, ?_⟩
-  intro c₁ hc₁ hc₁le cc hcc hccle σ hσ hσle CΛ C₁ C₂
+  intro c₁ hc₁ hc₁le cc hcc hccle σ hσ hσle CΛ C₁ C₂ hC₁
   obtain ⟨-, Hv2⟩ := Hv' c₁ hc₁ hc₁le cc hcc hccle
-  obtain ⟨cr, hcr, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂
-  obtain ⟨cq, hcq, HQ⟩ := quadrows_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂
+  obtain ⟨cr, hcr, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
+  obtain ⟨cq, hcq, HQ⟩ := quadrows_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
   have hcm : 0 < min cr (min cq c0h) := lt_min hcr (lt_min hcq hc0h)
   refine ⟨min cr (min cq c0h) / 2, by positivity, ?_⟩
   intro A hA
   have hA1 : (1 : ℝ) ≤ A + 1 := by linarith
   obtain ⟨CσR, NR, HR'⟩ := HR σ hσ (A + 1) hA1
   obtain ⟨NQ, HQ'⟩ := HQ (A + 1) hA1
-  obtain ⟨NH, HH'⟩ := HH σ hσ (hσle.trans (min_le_right _ _)) CΛ C₁ C₂ (A + 1) hA1
+  obtain ⟨NH, HH'⟩ := HH σ hσ (hσle.trans (min_le_right _ _)) CΛ C₁ C₂ hC₁ (A + 1) hA1
   obtain ⟨NI, HI⟩ := shiftImage_of_good ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb σ
     (max 1 |CσR|) (min cr (min cq c0h)) C₁ C₂ CΛ hcm
   obtain ⟨NV1, HV1⟩ := Hv2 σ hσ (hσle.trans (min_le_left _ _)) (max 1 |CσR|)

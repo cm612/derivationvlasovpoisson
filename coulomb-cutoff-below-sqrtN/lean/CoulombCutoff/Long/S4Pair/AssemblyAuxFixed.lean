@@ -407,7 +407,7 @@ def FixedTimeCoreStatement : Prop :=
   ∃ Cb : ℝ, 0 < Cb ∧ ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∃ σ : ℝ, 0 < σ ∧ ∃ C c₁' : ℝ, 0 < c₁' ∧
-  ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, ∃ N₀ : ℕ,
+  ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
     ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →

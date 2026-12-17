@@ -295,7 +295,7 @@ def PairFixedTime
     (est : (N : ℕ) → ℝ → ℝ → ℝ → ℝ → ℝ → PairEnv → ℝ → Config N → Prop) : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ,
+  ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
   ∃ CA : ℝ, ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -324,7 +324,7 @@ def PairFixedTimeShift
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A →
-  ∀ C₁ C₂ : ℝ, ∃ CA : ℝ, ∃ N₀ : ℕ,
+  ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ CA : ℝ, ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t

@@ -114,7 +114,7 @@ theorem log_correction_eventually : LogCorrectionEventually := by
   set k₀' := max k₀ 0 with hk₀'_def
   classical
   refine ⟨C, c₁', k₀' + 6,
-    fun A C₁ C₂ => if h : 1 ≤ A then Classical.choose (HF A h C₁ C₂) else 0,
+    fun A C₁ C₂ => if h : 1 ≤ A ∧ 0 < C₁ then Classical.choose (HF A h.1 C₁ C₂ h.2) else 0,
     cR, fun B Cs D => max (CR B Cs D) 0,
     max (max (max N₀V N₀A) (max N₀S N₀M)) (max N₀X ⌈|Cp| + 1⌉₊),
     hc₁', hcR, fun _ _ _ => le_max_right _ _, ?_⟩
@@ -199,9 +199,9 @@ theorem log_correction_eventually : LogCorrectionEventually := by
     obtain ⟨-, hc, hmp, hF⟩ := hΦ.long_facts hε hK
     exact flow_identity_flowDerivCap hΦ hc hmp hF htlL hPL hPdiff (hbd Φ hΦ)
   · -- the fixed-time clause
-    intro A hA C₁ C₂ hN₀
-    simp only [hA, ↓reduceDIte] at hN₀
-    have hspec := Classical.choose_spec (HF A hA C₁ C₂)
+    intro A hA C₁ C₂ hC₁ hN₀
+    simp only [hA, hC₁, and_self, ↓reduceDIte] at hN₀
+    have hspec := Classical.choose_spec (HF A hA C₁ C₂ hC₁)
     have hcontg : Continuous (fun p : ℝ × Phase => referenceDensity ϕ Cg W fin φ N p.1 p.2) :=
       (hRD f hf hf0 φ hφ N hN2).1.continuous
     have hpos : ∀ t ∈ Icc (0 : ℝ) T, ∀ z, 0 < referenceDensity ϕ Cg W fin φ N t z := fun t ht z =>

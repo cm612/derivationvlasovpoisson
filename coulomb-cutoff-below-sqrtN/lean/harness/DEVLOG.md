@@ -129,4 +129,26 @@ and `paths_far_impulse` now takes `hm` only.
 auto-bound implicits that `lake build` rejects (found in `Short/S3Product/ForceInner.lean`: two
 lemmas used `ω` unbound; fixed by adding `{ω : ℝ}`, which leaves the signature unchanged).
 `harness/scripts/regen.py` now passes `-DautoImplicit=false -DrelaxedAutoImplicit=false`, and
-a full scan of all modules with these options is running.
+a full scan of all 303 modules with these options found one more case (`Long/S3Shift/TwoAux.lean`: `T L` unbound in two lemmas; fixed with `{T L : ℝ}`).
+
+## 2026-12-17 — Occupation ball factor: `0 < C₁` added along the Proposition 5 chain
+Reported by the rowsB prover (STATEMENT_ISSUE). `OccupationCondition β C₁ C₂` (rev3 `eq:occ`)
+counts the particles in the balls `B_{C₁η}(x) × B_r(v)`. For `C₁ ≤ 0` these balls are empty, so
+the condition holds for every configuration (when `C₂ ≥ 0`). Each "with parameter `A` on `eq:occ`"
+claim then becomes an unconditional bound outside measure `e^{-Ap}` for every `A`. For the row
+bounds this is false: clusters of `≳ L^σ` close neighbours have probability `≫ e^{-Ap}`. In the
+paper `C₁` is a positive ball factor. Change: the hypothesis `0 < C₁ →` now follows
+`∀ C₁ C₂ : ℝ,` in
+- the frozen `rowsB_bound` (now `:= rowsB_bound_of_pos`), `quadrows_bound` and `H_row_bound`
+  (ExpLinear);
+- the §4 shells `PairFixedTime` and `PairFixedTimeShift` (S4Pair/Defs; every instance is
+  still sorried);
+- the Phase 3 statements `fixedCore_origGood`, `fixedCore_newGood`, `fixedCore_main`,
+  `FixedTimeCoreStatement` and `LogCorrectionEventually`;
+- the frozen top-level `LogCorrectionStatement` (Proposition 5, fixed-time clause).
+
+The only consumer, `long_deduction` (DeductionAux4), uses ball factor `1 + |C_P| > 0`. The
+deterministic §3 statements (`det_expansion`, `shiftImage_of_good`, `exp_linear_term_le`,
+`transfer_through_change`) carry `C₁` only through `ShiftGood`/`ShiftImage` and are unchanged.
+§6 already had `0 < C₁`. All changes are weaker statements; the proofs of the consumers are being
+repaired.

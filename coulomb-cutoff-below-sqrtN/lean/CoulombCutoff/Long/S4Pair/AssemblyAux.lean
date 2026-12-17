@@ -203,7 +203,7 @@ def LogCorrectionEventually : Prop :=
             ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
               IntervalIntegrable (fun r => Q r (Φ r Z₀)) volume s t ∧
               P t (Φ t Z₀) - P s (Φ s Z₀) = ∫ r in s..t, Q r (Φ r Z₀)) ∧
-        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, N₀ A C₁ C₂ ≤ N →
+        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → N₀ A C₁ C₂ ≤ N →
           ∃ G : Set (ℝ × Config N), MeasurableSet G ∧
             ∀ t ∈ Set.Icc (0 : ℝ) T,
               LogCorrectionBad ω f (referenceDensity ϕ Cg W fin φ N) Kε P Q R β κ C c₁ A C₁ C₂ t ⊆
@@ -236,7 +236,7 @@ theorem log_correction_of_eventually (h : LogCorrectionEventually) : LogCorrecti
   by_cases hNb : N₁ ≤ N
   · obtain ⟨P, Q, R, hRm, hbd, hflow, hfix, hint⟩ := H f hf hf0 hdisp φ hφ N hN hNb Kε hK
     refine ⟨P, Q, R, hRm, fun t ht Z => ⟨(hbd t ht Z).1, (hbd t ht Z).2.trans hpow⟩, hflow,
-      fun A hA C₁ C₂ hN₀ => hfix A hA C₁ C₂ ((le_max_left _ _).trans hN₀), hint⟩
+      fun A hA C₁ C₂ hC₁ hN₀ => hfix A hA C₁ C₂ hC₁ ((le_max_left _ _).trans hN₀), hint⟩
   · push Not at hNb
     refine ⟨fun _ _ => 0, fun _ _ => 0, fun _ _ => 0, measurable_const, ?_, ?_, ?_, ?_⟩
     · intro t _ Z
@@ -245,7 +245,7 @@ theorem log_correction_of_eventually (h : LogCorrectionEventually) : LogCorrecti
     · intro Φ _
       refine Filter.Eventually.of_forall fun Z₀ s _ t _ => ⟨intervalIntegrable_const, ?_⟩
       simp
-    · intro A _ C₁ C₂ hN₀
+    · intro A _ C₁ C₂ _ hN₀
       exact absurd ((le_max_right _ _).trans hN₀) (not_le.mpr hNb)
     · intro B Cs D _ _ _ Φ _
       have hL : 0 < lScale N := by unfold lScale; positivity

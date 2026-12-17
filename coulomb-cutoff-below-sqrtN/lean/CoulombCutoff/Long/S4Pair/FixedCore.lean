@@ -428,7 +428,7 @@ theorem fixedCore_main :
     ∃ Cb : ℝ, 0 < Cb ∧ ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
     ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
     ∃ σ : ℝ, 0 < σ ∧ ∃ C c₁' : ℝ, 0 < c₁' ∧
-    ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, ∃ N₀ : ℕ,
+    ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
       PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
       ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
@@ -458,11 +458,11 @@ theorem fixedCore_main :
   have hσc : σ ≤ c₂ / 8 := (min_le_right _ _).trans (min_le_left _ _)
   have hσ1 : σ ≤ 1 / 2 := (min_le_right _ _).trans (min_le_right _ _)
   obtain ⟨CU, hCU, HNσ⟩ := HN Cb hCb σ hσ
-  refine ⟨σ, hσ, 5 * CU + 1, c₂ / 4, by positivity, fun A hA C₁ C₂ => ?_⟩
+  refine ⟨σ, hσ, 5 * CU + 1, c₂ / 4, by positivity, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CΛ, NΛ, HΛσ⟩ := HΛ σ hσ
-  obtain ⟨c₀, hc₀, HOc⟩ := HO c₁ hc₁ hc₁le cc hcc hccle σ hσ hσσ₀ CΛ C₁ C₂
+  obtain ⟨c₀, hc₀, HOc⟩ := HO c₁ hc₁ hc₁le cc hcc hccle σ hσ hσσ₀ CΛ C₁ C₂ hC₁
   obtain ⟨Cσ, NO, HOA⟩ := HOc (A + 1) (by linarith)
-  obtain ⟨K, hK, NN, HNA⟩ := HNσ (2 * A + 3) (by linarith) C₁ (Kocc * C₂)
+  obtain ⟨K, hK, NN, HNA⟩ := HNσ (2 * A + 3) (by linarith) C₁ (Kocc * C₂) hC₁
   obtain ⟨NT, HTA⟩ := HT σ hσ hσσT Cσ CΛ c₀ C₁ C₂ hc₀ (2 * A + 3) (1 / 2) (by norm_num)
   obtain ⟨Nnum, Hnum⟩ := fixedCore_numerics hD.β_mem hD.κ_mem hσ hσc hσ1 hK
   refine ⟨max (max (max NΛ NO) (max NN NT)) (max Nd Nnum), ?_⟩

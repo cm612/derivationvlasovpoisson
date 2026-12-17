@@ -206,9 +206,11 @@ public import CoulombCutoff.Long.S3Shift.TwoAux
 public import CoulombCutoff.Long.S3Shift.Projection
 public import CoulombCutoff.Long.S3Shift.Defs
 public import CoulombCutoff.Long.S3Shift.RowsB
+public import CoulombCutoff.Long.S3Shift.RowsBAux
 public import CoulombCutoff.Long.S3Shift.Bj
 public import CoulombCutoff.Long.S3Shift.Quadrows
 public import CoulombCutoff.Long.S3Shift.Inverse
+public import CoulombCutoff.Long.S3Shift.InverseAux
 public import CoulombCutoff.Long.S3Shift.Det
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer

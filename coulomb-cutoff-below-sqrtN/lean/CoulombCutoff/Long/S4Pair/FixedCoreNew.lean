@@ -38,7 +38,7 @@ theorem fixedCore_newGood :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ c₂ : ℝ, 0 < c₂ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ CU : ℝ, 0 ≤ CU ∧
-    ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, ∃ K : ℝ, 0 ≤ K ∧ ∃ N₀ : ℕ,
+    ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ K : ℝ, 0 ≤ K ∧ ∃ N₀ : ℕ,
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
       PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
       ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
@@ -89,20 +89,20 @@ theorem fixedCore_newGood :
   obtain ⟨C9, H9⟩ := H9 Cb hCb σ hσ
   obtain ⟨C10, H10⟩ := H10 Cb hCb σ hσ
   refine ⟨2 * |C1|, by positivity, ?_⟩
-  intro A hA C₁ C₂
+  intro A hA C₁ C₂ hC₁
   have hA1 : (1 : ℝ) ≤ A + 1 := by linarith
-  obtain ⟨CA0, M0, H0⟩ := H0 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA1, M1, H1⟩ := H1 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA2, M2, H2⟩ := H2 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA3, M3, H3⟩ := H3 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA4, M4, H4⟩ := H4 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA5, M5, H5⟩ := H5 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA6, M6, H6⟩ := H6 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA7, M7, H7⟩ := H7 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA8, M8, H8⟩ := H8 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA9, M9, H9⟩ := H9 (A + 1) hA1 C₁ C₂
-  obtain ⟨CA10, M10, H10⟩ := H10 (A + 1) hA1 C₁ C₂
-  obtain ⟨cR, hcR, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂
+  obtain ⟨CA0, M0, H0⟩ := H0 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA1, M1, H1⟩ := H1 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA2, M2, H2⟩ := H2 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA3, M3, H3⟩ := H3 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA4, M4, H4⟩ := H4 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA5, M5, H5⟩ := H5 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA6, M6, H6⟩ := H6 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA7, M7, H7⟩ := H7 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA8, M8, H8⟩ := H8 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA9, M9, H9⟩ := H9 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨CA10, M10, H10⟩ := H10 (A + 1) hA1 C₁ C₂ hC₁
+  obtain ⟨cR, hcR, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
   obtain ⟨CσR, MR, HR⟩ := HR σ hσ (A + 1) hA1
   have hβ : 1 / 2 ≤ β := hD.β_mem.1
   have hκ : 0 ≤ κ := hD.κ_mem.1.le
