@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Deduction
 

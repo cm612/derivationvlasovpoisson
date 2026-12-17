@@ -95,3 +95,10 @@ rule (the paper treats the weights as smooth). Where a weight is not differentia
 `0`, which satisfies both properties clause 3 uses (vanishing on good labels, the derivative bound);
 clause 2 holds a.e. by Rademacher for each weight; clause 1 bounds each `DNop w_k` by the Lipschitz
 constant. `averaging_core` and Proposition 3 (`Q` is existential there) are unchanged.
+
+## 2026-12-17 — Stage B (rev3) statement layer: readings and clauses fixed at the Phase 2 review
+- D20 | theo:main (rev3), "C depending on … the data in eq:data" (L200-202, Remark 2(iii) L240-242) | constants depend on the datum's bounds and on bounds of the classical solution on [−1,T+1] | ∀ datum (W, n, f_in) ∃ C (IsLongDatum hides its constants) | choice (reading); uniformity over data with given constants is not claimed | LongMainStatement (Long/Statement.lean), VisitsStatement, FluctRateStatement, LogCorrectionStatement, PathsStatement
+- D21 | prop:log (rev3 Prop 5, L668-681) | "locally Lipschitz P with 𝔇_N P" | ∃ P, Q with P(t,Φ_t Z₀) − P(s,Φ_s Z₀) = ∫_s^t Q along a.e. flow line (the only use, §2.3 L713-720) | different form (rev3 analogue of D7) | LogCorrectionStatement (PropLog.lean)
+- D22 | theo:fluct (rev3 Thm 4, L312-326) | 𝒵_N ∈ C([0,T], H^{-r}), E sup, convergence in law | added `FluctRegularityStatement` (L² Fourier transforms, continuous and Borel paths, AEMeasurable sup), so fluctElement/fluctPath/lintegral are never junk | stronger (makes explicit what the paper asserts) | FluctStatement, FluctRegularityStatement (S1Intro/Fluct.lean), fluct_regularity
+- D23 | eq:g, eq:score (rev3 B.2.8, L530-548) | g_t = g_0 ∘ flow, ψ = ∇_v log g; regularity used implicitly | added: (t,z) ↦ g_t(z) jointly C¹ on ℝ × ℝ⁶; (t,z) ↦ ψ_t(z) differentiable on (−1,T+1) × ℝ⁶ (flow C¹; second derivatives of the flow L530-533) | stronger (needed by taylor_identity; the paper's "derivatives a.e." L1509 does not give differentiability along paths) | referenceDensity_bounds (ReferenceDensity.lean)
+- D24 | eq:disp (L193-199) | for 0 ≤ s < t ≤ T | as printed (used only in §5.6 at times in [0, t_*]) | none | DispersionHyp

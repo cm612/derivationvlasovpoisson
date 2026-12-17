@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Short.S2Log.Defs
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 

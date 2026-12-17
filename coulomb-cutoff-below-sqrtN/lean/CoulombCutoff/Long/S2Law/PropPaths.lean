@@ -25,7 +25,8 @@ Reading of the printed statement:
   `LongMainStatement`; `κ ∈ (0, 10^{-5})` is a parameter (L610).
 Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D17, D19.
 
-Main declarations: `PathsStatement`, `paths_holds`.
+Main declarations: `PathsStatement` (the theorem `paths_holds` is in
+`CoulombCutoff/MainTheoremLong.lean`, from `paths_of_section5`).
 -/
 
 @[expose] public section
@@ -51,9 +52,5 @@ def PathsStatement : Prop :=
               logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin s Z₀ < B * pLong β κ N) ∧
             ∃ i, C * etaScale β N < phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))} ≤
           ENNReal.ofReal (C * (N : ℝ) ^ (-D))
-
-/-- rev3 Proposition 6 (`prop:paths`, L691-696; B.2.2). Route: §5 (L1519-2018). -/
-theorem paths_holds : PathsStatement := by
-  sorry
 
 end CoulombCutoff

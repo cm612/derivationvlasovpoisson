@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 
 /-!
 # Many tests at deterministic times (rev3 `eq:manytests`)

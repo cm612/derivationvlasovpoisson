@@ -164,6 +164,7 @@ public import CoulombCutoff.Long.S1Intro.Defs
 public import CoulombCutoff.Infra.Fluct.Sobolev
 public import CoulombCutoff.Long.S1Intro.FluctDefs
 public import CoulombCutoff.Long.S2Law.ReferenceDensity
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.MainTheoremLong
 public import CoulombCutoff.Long.S1Intro.Visits
 public import CoulombCutoff.Long.S1Intro.Fluct
@@ -191,6 +192,7 @@ public import CoulombCutoff.Long.S3Shift.Det
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
+public import CoulombCutoff.Long.S4Pair.Assembly
 public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap
@@ -239,6 +241,7 @@ public import CoulombCutoff.Long.S7Fluct.Pairings
 public import CoulombCutoff.Long.S7Fluct.BallCount
 public import CoulombCutoff.Long.S7Fluct.HighFreq
 public import CoulombCutoff.Long.S7Fluct.Shear
+public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.Remark2ii

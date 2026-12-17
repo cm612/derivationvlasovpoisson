@@ -31,7 +31,8 @@ Lean form:
   value `log 0 = 0`, on a null set of initial data).
 
 Differs from the paper: `N^{o(1)}` is read as "for every `σ > 0`, `≤ C_σ N^σ`" (D16, Q8); the
-bounds are stated on `[-1, T+1]` (the paper's "bounds on `[-1,T+1]`", L514-515) for every
+joint regularity in `(t, z)` (G51) is implicit in the paper (`g_t = g_0 ∘ φ_{0,t}` with the
+flow bounds of L519-533); the bounds are stated on `[-1, T+1]` (the paper's "bounds on `[-1,T+1]`", L514-515) for every
 `N ≥ 2` (constants enlarged for bounded `N`, L567, D6); constants depend on `ω, T`, the datum
 `(W, n, fin)`, `ϕ` and `Cg`, and are chosen before the solution `f` and `N`. The alternative
 `g_t = f_t` when `W = f_in` (L566) is not formalised (it is only used in Remark 2(ii)).
@@ -94,8 +95,13 @@ theorem exists_mollifierConstant {W : Phase → ℝ} {n : ℝ} {fin : Phase → 
 /-- rev3 `eq:g`, R3.2.2 and `eq:score` (L544-564; B.2.8). For `ω ∈ {±1}`, `T > 0`, a datum
 `(W, n, fin)` of `eq:data`, a mollifier `ϕ` and an admissible `Cg` there are `C`, `C_σ` and
 `C_{s,α}` such that for every classical solution `f` with `f 0 = fin`, its characteristics `φ`,
-every `N ≥ 2` and `t ∈ [-1, T+1]`, with `g = referenceDensity ϕ Cg W fin φ N`, `h = 1/N`,
+every `N ≥ 2`, with `g = referenceDensity ϕ Cg W fin φ N`, `h = 1/N`,
 `W_t = transportedWeight W φ t` and `ψ_t = score g t = ∇_v log g_t`:
+* `(t, z) ↦ g_t(z)` is jointly `C¹` on `ℝ × ℝ⁶` (`g_0 ∈ C²`, the characteristic flow is `C¹` in
+  `(t, z)`), and `(t, z) ↦ ψ_t(z)` is differentiable at every point of `(-1, T+1) × ℝ⁶` (the
+  second derivatives of the flow, L530-533); these are the regularity hypotheses of
+  `taylor_identity` (B.4.11, G51);
+and for `t ∈ [-1, T+1]`:
 * `g_t` is a positive `C²` probability density;
 * `g_0 ≥ f_in/(1 + Ch)`, `g_t ≍ f_t + h W_t`, `|g_t - f_t| ≤ C h W_t`;
 * `g_t + |∇g_t| + g_t |ψ_t|² ≤ C W_t` (`eq:score`, first part);
@@ -107,7 +113,12 @@ theorem referenceDensity_bounds {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {T
     ∃ C : ℝ, ∃ Cσ : ℝ → ℝ, ∃ Csα : ℝ → ℝ → ℝ,
       ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
       ∀ φ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f φ →
-      ∀ N : ℕ, 2 ≤ N → ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1),
+      ∀ N : ℕ, 2 ≤ N →
+        ContDiff ℝ 1 (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N q.1 q.2) ∧
+        (∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+          DifferentiableAt ℝ (fun q : ℝ × Phase => score (referenceDensity ϕ Cg W fin φ N) q.1 q.2)
+            (t, z)) ∧
+        ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1),
         ContDiff ℝ 2 (referenceDensity ϕ Cg W fin φ N t) ∧
         (∀ z, 0 < referenceDensity ϕ Cg W fin φ N t z) ∧
         (∫ z, referenceDensity ϕ Cg W fin φ N t z = 1) ∧

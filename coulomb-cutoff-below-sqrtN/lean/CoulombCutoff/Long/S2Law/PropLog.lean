@@ -31,7 +31,11 @@ Reading of the printed statement (mirrors the reviewed rev4 form `FixedTimeEstim
   `C, c₁, k`, the threshold function `N₀` and the functions `cR, CR` of `(B, C_*, D)` are
   chosen before `f`, `N`, `K_ε` (uniformity needed by Theorem 1);
 * "locally Lipschitz `P` with `𝔇_N P`" is replaced, as in rev4 (D7), by an explicit `Q` with
-  `P(t, Z(t)) - P(s, Z(s)) = ∫_s^t Q(r, Z(r)) dr` along a.e. path of every flow `Φ` of `K_ε`;
+  `P(t, Z(t)) - P(s, Z(s)) = ∫_s^t Q(r, Z(r)) dr` along a.e. path of every flow `Φ` of `K_ε`
+  (G2: a locally Lipschitz `P` gives this with `Q` its derivative along the flow, and §2.3
+  (L713-720) uses `P` only through this identity: the Gronwall step and the interpolation
+  between mesh times, `|P(t, Z(t)) - P(s, Z(s))| ≤ N^k |t - s|`); `P` itself need not be
+  continuous, and the clauses concern `t ∈ [0, T]` only, the interval used in §2.3;
 * "`|𝔇_N P| + R` bounded by a power of `N`": `0 ≤ R` and `|Q| + R ≤ N^k` on `[0, T] × Config N`;
   `R` is jointly measurable (so that `∫ R` along paths is not a junk value);
 * "`∫_0^{t_*} R ≪ p` except with probability `O_D(N^{-D})`": the `initialLaw`-measure of the
@@ -43,8 +47,9 @@ Differs from the paper: D3 (outer measure), D6 (`N ≥ 2` for the `O_D(N^{-D})` 
 fixed-time clause keeps "`N` large depending on `A`"), D7, D17, D19; the measurable `G` is a
 strengthening needed by Fubini in §2.3 (as in rev4).
 
-Main declarations: `longRcal`, `LogCorrectionBad`, `LogCorrectionStatement`,
-`log_correction_holds`.
+Main declarations: `longRcal`, `LogCorrectionBad`, `LogCorrectionStatement` (the theorem
+`log_correction_holds` is in `CoulombCutoff/MainTheoremLong.lean`, from the assembly
+`log_correction_of_pieces` of `Long/S4Pair/Assembly.lean`).
 -/
 
 @[expose] public section
@@ -107,9 +112,5 @@ def LogCorrectionStatement : Prop :=
                 CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N <
                   ∫ t in (0 : ℝ)..ts, R t (Φ t Z₀)} ≤
               ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D)))
-
-/-- rev3 Proposition 5 (`prop:log`, L668-681; B.2.1). Route: §§3-4 (L903-1518). -/
-theorem log_correction_holds : LogCorrectionStatement := by
-  sorry
 
 end CoulombCutoff

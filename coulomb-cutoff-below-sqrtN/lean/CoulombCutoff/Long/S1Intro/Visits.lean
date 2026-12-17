@@ -24,7 +24,8 @@ Reading of the printed statement:
   main term is `collisionRate f I` (A.S5.8, reused).
 Differs from the paper: no measurability of the event is claimed (D3).
 
-Main declarations: `VisitsStatement`, `visits_holds`.
+Main declarations: `VisitsStatement` (the theorem `visits_holds` is in
+`CoulombCutoff/MainTheoremLong.lean`, from `visits_of_pieces`).
 -/
 
 @[expose] public section
@@ -50,9 +51,5 @@ def VisitsStatement : Prop :=
               |(pairEncounterCount Φ (cutoffScale β N) (Set.Icc a b) Z₀ : ℝ) /
                   ((N : ℝ) ^ 2 * cutoffScale β N ^ 2) - collisionRate f (Set.Icc a b)|} ≤
           ENNReal.ofReal (C * (N : ℝ) ^ (-D))
-
-/-- rev3 Theorem 3 (`theo:visits`, L267-279; B.1.4). Route: §6.1 (L2026-2133). -/
-theorem visits_holds : VisitsStatement := by
-  sorry
 
 end CoulombCutoff

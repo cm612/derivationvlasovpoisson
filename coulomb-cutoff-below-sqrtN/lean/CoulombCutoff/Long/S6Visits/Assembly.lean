@@ -1,7 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S1Intro.Visits
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Long.S2Law.Deduction
 public import CoulombCutoff.Long.S6Visits.Concentration
 public import CoulombCutoff.Long.S6Visits.Grid

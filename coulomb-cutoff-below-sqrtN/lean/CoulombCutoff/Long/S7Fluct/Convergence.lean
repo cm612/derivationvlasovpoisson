@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S1Intro.Fluct
+public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.HighFreq
 public import CoulombCutoff.Infra.Fluct.HilbertCLT
 public import CoulombCutoff.Infra.Fluct.Tightness
@@ -60,7 +61,8 @@ that `t ↦ 𝒴_N(t)` is continuous (it is, by the Lipschitz estimate, for `r >
 Assembly of Theorem 4 (proved from the sorry'd pieces): `fluct_rate_of_pieces` (the rate, from
 `fluct_rate_mean_square` and `rate_exponent_inequality`, B.7.6, with `a = a₀`,
 `κ := min(κ₀/2, 1/200000)`, a mollifier, `C_g` and the characteristics chosen inside) and
-`fluct_of_pieces` (`FluctStatement`, with `fluct_Y_path_limit` and `fluct_limit_of_rate`).
+`fluct_of_pieces` (`FluctStatement`, with `fluct_regularity`, `fluct_Y_path_limit` and
+`fluct_limit_of_rate`).
 
 Main declarations: `linFluctPath`, `FluctYPathLimit`, `shear_fluct_increment_moments`,
 `linFluctPath_eq_unshearPath`, `fluct_clt_fidi`, `fluct_Y_path_limit`, `fluct_limit_of_rate`,
@@ -205,9 +207,10 @@ theorem fluct_rate_of_pieces : FluctRateStatement := by
         exact le_max_left _ _
     _ = _ := by ring
 
-/-- **Theorem 4 from the pieces of §7** (rev3 L304-327; B.1.5): `fluct_rate_of_pieces`,
-`fluct_Y_path_limit` and `fluct_limit_of_rate`. -/
+/-- **Theorem 4 from the pieces of §7** (rev3 L304-327; B.1.5): `fluct_regularity`,
+`fluct_rate_of_pieces`, `fluct_Y_path_limit` and `fluct_limit_of_rate`. -/
 theorem fluct_of_pieces : FluctStatement :=
-  ⟨fluct_rate_of_pieces, fluct_limit_of_rate fluct_rate_of_pieces fluct_Y_path_limit⟩
+  ⟨fluct_regularity, fluct_rate_of_pieces,
+    fluct_limit_of_rate fluct_rate_of_pieces fluct_Y_path_limit⟩
 
 end CoulombCutoff

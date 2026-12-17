@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Short.S5Consequences.Adjoint
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.MainTheoremLong
+public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Long.S1Intro.Visits
 
 /-!
