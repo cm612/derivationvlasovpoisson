@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Deduction
 public import CoulombCutoff.Long.S1Intro.VacuumAux
+public import CoulombCutoff.Long.S1Intro.VacuumEst
 
 /-!
 # Theorem 1: the return from the reference density `g` to `f` near vacuum (rev3 §2.3, step 6)
@@ -97,7 +98,198 @@ theorem vacuum_estimate :
             |Real.log (∏ i, referenceDensity ϕ Cg W fin φ N t (Φ t Z₀ i)) -
                 Real.log (∏ i, f t (Φ t Z₀ i))| ≤ C * (N : ℝ) ^ (alphaBeta β + ν))} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hdata C₀ D ν hD hν Cs
+  have hfin := hdata.datum
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hdata.sign
+  have hCg := hdata.mollifierConstant
+  have hCg0 : 0 < Cg := hCg.1
+  have hβ := hdata.beta_mem
+  have hT := hdata.time_pos
+  obtain ⟨Cφ, α, hVP⟩ := vp_bounds_long ω hdata.sign T hT W n fin hfin
+  set s : ℝ := (1 - β) / (2 * (D + 1)) with hsdef
+  have hs0 : 0 < s := by
+    rw [hsdef]; apply div_pos <;> linarith [hβ.2]
+  have hs1 : s < 1 := by
+    rw [hsdef, div_lt_one (by linarith)]; linarith [hβ.1]
+  have hss : s * (2 * (D + 1)) = 1 - β := by
+    rw [hsdef]; field_simp
+  obtain ⟨L, hL0, hL⟩ := vacuum_rpow_ratio_lipschitz hfin hs0 hs1
+  set Cφ' : ℝ := max Cφ 0 with hCφ'
+  set Cs' : ℝ := max Cs 0 with hCs'
+  have hCφ'0 : 0 ≤ Cφ' := le_max_right _ _
+  have hCs'0 : 0 ≤ Cs' := le_max_right _ _
+  set K0 : ℝ := 2 * (L * (Cφ' * Cs')) + 1 with hK0
+  have hK00 : 0 < K0 := by positivity
+  set cc : ℝ := (1 / 2 : ℝ) ^ (1 / s) with hcc
+  have hcc0 : 0 < cc := by positivity
+  set K : ℝ := 2 * Cg / cc with hKdef
+  have hK0' : 0 ≤ K := by positivity
+  refine ⟨D / ν + K + Cg + K0 ^ (1 / s) + 1, ?_⟩
+  intro f φ hsol N hN Kε hK Φ hΦ
+  have hf := hsol.solution
+  have hf0 := hsol.initial
+  have hφ := hsol.characteristic
+  have hB := hVP f hf hf0 φ hφ
+  have hN1 : 1 ≤ N := by omega
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hN1r : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  have hfm : Measurable fin := hfin.contDiff_fin.continuous.measurable
+  have hWm : Measurable W := hfin.W_contDiff.continuous.measurable
+  set η : ℝ := etaScale β N with hη
+  have hη0 : 0 < η := by rw [hη]; unfold etaScale cutoffScale; positivity
+  set b : ℝ := (K0 * η) ^ (1 / s) with hb
+  have hb0 : 0 < b := by positivity
+  have hbs : b ^ s = K0 * η := by
+    rw [hb, one_div]; exact Real.rpow_inv_rpow (by positivity) hs0.ne'
+  set lam : ℝ := D * Real.log N + K with hlam
+  have hlogN : 0 ≤ Real.log N := Real.log_nonneg hN1r
+  have hlam0 : 0 ≤ lam := by positivity
+  set B1 : Set (Config N) := {Z | ∃ i, fin (Z i) / W (Z i) < b} with hB1
+  set B2 : Set (Config N) :=
+    {Z | Real.exp lam ≤ ∏ i, (1 + K / N * (W (Z i) / fin (Z i)))} with hB2
+  -- the event of the statement lies in `B1 ∪ B2`
+  have hsub : {Z₀ : Config N | (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
+            phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
+          ¬ (∀ t ∈ Set.Icc (0 : ℝ) T, 0 < jointDensity Φ fin t (Φ t Z₀) ∧
+            0 < ∏ i, f t (Φ t Z₀ i) ∧
+            |Real.log (∏ i, referenceDensity ϕ Cg W fin φ N t (Φ t Z₀ i)) -
+                Real.log (∏ i, f t (Φ t Z₀ i))| ≤
+              (D / ν + K + Cg + K0 ^ (1 / s) + 1) * (N : ℝ) ^ (alphaBeta β + ν))} ⊆ B1 ∪ B2 := by
+    rintro Z₀ ⟨hd, hneg⟩
+    by_contra hcon
+    rw [Set.mem_union, not_or] at hcon
+    obtain ⟨hn1, hn2⟩ := hcon
+    have hza : ∀ i, b ≤ fin (Z₀ i) / W (Z₀ i) := fun i => by
+      by_contra h; exact hn1 ⟨i, lt_of_not_ge h⟩
+    have hprod : ∏ i, (1 + K / N * (W (Z₀ i) / fin (Z₀ i))) < Real.exp lam := by
+      by_contra h; exact hn2 (le_of_not_gt h)
+    apply hneg
+    intro t ht
+    have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have h0' : (0 : ℝ) ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith⟩
+    set y : Fin N → Phase := fun i => φ 0 t (Φ t Z₀ i) with hy
+    -- `y_i` is close to `z_i`
+    have hyz : ∀ i, ‖y i - Z₀ i‖ ≤ Cφ' * (Cs' * η) := fun i => by
+      have e : φ 0 t (φ t 0 (Z₀ i)) = Z₀ i := by
+        rw [IsVlasovCharacteristic.comp hω' hf hφ 0 t 0, hφ.self]
+      have h1 := vacuum_flow_lipschitz hB h0' ht' (Φ t Z₀ i) (φ t 0 (Z₀ i))
+      rw [e] at h1
+      have h2 := (vacuum_norm_sub_le_phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))).trans (hd i t ht)
+      have h3 : Cs * η ≤ Cs' * η := mul_le_mul_of_nonneg_right (le_max_left _ _) hη0.le
+      calc ‖y i - Z₀ i‖ ≤ Cφ * ‖Φ t Z₀ i - φ t 0 (Z₀ i)‖ := h1
+        _ ≤ Cφ' * ‖Φ t Z₀ i - φ t 0 (Z₀ i)‖ :=
+            mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
+        _ ≤ Cφ' * (Cs' * η) := mul_le_mul_of_nonneg_left (h2.trans h3) hCφ'0
+    -- comparison of `a_in(y_i)` with `a_in(z_i)`
+    have hcmp : ∀ i, cc * (fin (Z₀ i) / W (Z₀ i)) ≤ fin (y i) / W (y i) := fun i => by
+      refine vacuum_ratio_ge_of_rpow_lipschitz (a := fun z => fin z / W z)
+        (fun z => div_nonneg (hfin.nonneg z) (hfin.W_pos z).le) hs0 hL hb0 (hza i) ?_
+      rw [hbs]
+      calc 2 * (L * ‖y i - Z₀ i‖) ≤ 2 * (L * (Cφ' * (Cs' * η))) := by
+            gcongr; exact hyz i
+        _ ≤ K0 * η := by
+            rw [hK0]; nlinarith [mul_nonneg hL0 (mul_nonneg hCφ'0 hCs'0)]
+    have hzpos : ∀ i, 0 < fin (Z₀ i) := fun i => by
+      have := hb0.trans_le (hza i)
+      exact (div_pos_iff_of_pos_right (hfin.W_pos _)).1 this
+    have hypos : ∀ i, 0 < fin (y i) := fun i => by
+      have h1 : 0 < cc * (fin (Z₀ i) / W (Z₀ i)) :=
+        mul_pos hcc0 (div_pos (hzpos i) (hfin.W_pos _))
+      exact (div_pos_iff_of_pos_right (hfin.W_pos _)).1 (h1.trans_le (hcmp i))
+    have hft : ∀ i, f t (Φ t Z₀ i) = fin (y i) := fun i => by
+      rw [← vpSolution_comp_characteristic hω' hf hφ 0 t (Φ t Z₀ i), hf0]
+    have hgt : ∀ i, referenceDensity ϕ Cg W fin φ N t (Φ t Z₀ i) =
+        initialReference ϕ Cg W fin N (y i) := fun i => rfl
+    refine ⟨?_, ?_, ?_⟩
+    · have e : jointDensity Φ fin t (Φ t Z₀) = ∏ i, fin (Z₀ i) := by
+        unfold jointDensity
+        rw [flow_neg_comp (hK.particleField_lipschitz N) ((isParticleFlow_iff_isFlow _ Φ).1 hΦ)]
+      rw [e]; exact Finset.prod_pos fun i _ => hzpos i
+    · simp_rw [hft]; exact Finset.prod_pos fun i _ => hypos i
+    · simp_rw [hgt, hft]
+      rw [Real.log_prod (fun i _ =>
+          (vacuum_initialReference_pos hCg hfin.W_pos hfin.nonneg hN1 (y i)).ne'),
+        Real.log_prod (fun i _ => (hypos i).ne'), ← Finset.sum_sub_distrib]
+      set S : ℝ := ∑ i, (Real.log (initialReference ϕ Cg W fin N (y i)) - Real.log (fin (y i)))
+        with hS
+      have hlow : -Cg ≤ S := by
+        have h1 : ∑ _i : Fin N, -(Cg / N) ≤ S := Finset.sum_le_sum fun i _ =>
+          (vacuum_log_initialReference_bounds hCg hfin.W_pos hN1 (hypos i)).1
+        have e : ∑ _i : Fin N, -(Cg / N) = -Cg := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          field_simp
+        linarith
+      have hup : S ≤ lam := by
+        have hu : ∀ i, 0 < 1 + K / N * (W (Z₀ i) / fin (Z₀ i)) := fun i => by
+          have : 0 ≤ K / N * (W (Z₀ i) / fin (Z₀ i)) :=
+            mul_nonneg (by positivity) (div_nonneg (hfin.W_pos _).le (hzpos i).le)
+          linarith
+        have h1 : S ≤ ∑ i, Real.log (1 + K / N * (W (Z₀ i) / fin (Z₀ i))) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          refine (vacuum_log_initialReference_bounds hCg hfin.W_pos hN1 (hypos i)).2.trans ?_
+          have hWy := hfin.W_pos (y i)
+          have hWz := hfin.W_pos (Z₀ i)
+          have hr : W (y i) / fin (y i) ≤ cc⁻¹ * (W (Z₀ i) / fin (Z₀ i)) := by
+            rw [← inv_div (fin (y i)) (W (y i)), ← inv_div (fin (Z₀ i)) (W (Z₀ i)), ← mul_inv]
+            exact inv_anti₀ (mul_pos hcc0 (div_pos (hzpos i) hWz)) (hcmp i)
+          refine Real.log_le_log ?_ ?_
+          · have : 0 ≤ 2 * Cg / N * (W (y i) / fin (y i)) :=
+              mul_nonneg (by positivity) (div_nonneg hWy.le (hypos i).le)
+            linarith
+          · have e : K / N * (W (Z₀ i) / fin (Z₀ i)) =
+                2 * Cg / N * (cc⁻¹ * (W (Z₀ i) / fin (Z₀ i))) := by
+              rw [hKdef]; field_simp
+            rw [e]
+            gcongr
+        rw [← Real.log_prod (fun i _ => (hu i).ne')] at h1
+        have h2 := (Real.log_lt_iff_lt_exp (Finset.prod_pos fun i _ => hu i)).2 hprod
+        linarith
+      have hX1 : (1 : ℝ) ≤ (N : ℝ) ^ (alphaBeta β + ν) := by
+        have : 0 ≤ alphaBeta β := le_trans (by linarith [hβ.1]) (le_max_left _ _)
+        exact Real.one_le_rpow hN1r (by linarith)
+      have hlogle : Real.log N ≤ (N : ℝ) ^ (alphaBeta β + ν) / ν := by
+        refine (Real.log_le_rpow_div hN0.le hν).trans ?_
+        have : 0 ≤ alphaBeta β := le_trans (by linarith [hβ.1]) (le_max_left _ _)
+        gcongr
+        linarith
+      have hfinal : Cg + lam ≤ (D / ν + K + Cg + K0 ^ (1 / s) + 1) * (N : ℝ) ^ (alphaBeta β + ν) := by
+        have hX0 : 0 ≤ (N : ℝ) ^ (alphaBeta β + ν) := by positivity
+        have e1 : D * Real.log N ≤ D / ν * (N : ℝ) ^ (alphaBeta β + ν) := by
+          calc D * Real.log N ≤ D * ((N : ℝ) ^ (alphaBeta β + ν) / ν) :=
+                mul_le_mul_of_nonneg_left hlogle hD.le
+            _ = D / ν * (N : ℝ) ^ (alphaBeta β + ν) := by ring
+        have e2 : K + Cg ≤ (K + Cg) * (N : ℝ) ^ (alphaBeta β + ν) := by
+          nlinarith
+        have e3 : 0 ≤ (K0 ^ (1 / s) + 1) * (N : ℝ) ^ (alphaBeta β + ν) := by positivity
+        rw [hlam]
+        nlinarith
+      rw [abs_le]
+      constructor <;> linarith
+  have hm1 : initialLaw fin N B1 ≤ ENNReal.ofReal (K0 ^ (1 / s) * (N : ℝ) ^ (-D)) := by
+    have h := vacuum_initialLaw_exists_ratio_lt_le hWm hfin.W_pos hfin.W_integrable
+      hfin.W_integral hfm hfin.nonneg hfin.integrable hfin.integral_eq_one N hb0.le
+    refine h.trans (le_of_eq ?_)
+    congr 1
+    rw [hb, Real.mul_rpow hK00.le hη0.le, ← vacuum_mul_etaScale_rpow hss hs0 hN1]
+    ring
+  have hm2 : initialLaw fin N B2 ≤ ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+    have h := vacuum_initialLaw_prod_ge_le hWm (fun z => (hfin.W_pos z).le) hfin.W_integrable
+      hfin.W_integral hfm hfin.nonneg hfin.integrable hfin.integral_eq_one N hK0' lam
+    refine h.trans (le_of_eq ?_)
+    congr 1
+    rw [Real.rpow_def_of_pos hN0, hlam]
+    congr 1; ring
+  have hC1 : 0 ≤ K0 ^ (1 / s) := by positivity
+  calc _ ≤ initialLaw fin N (B1 ∪ B2) := measure_mono hsub
+    _ ≤ initialLaw fin N B1 + initialLaw fin N B2 := measure_union_le _ _
+    _ ≤ ENNReal.ofReal (K0 ^ (1 / s) * (N : ℝ) ^ (-D)) + ENNReal.ofReal ((N : ℝ) ^ (-D)) :=
+        add_le_add hm1 hm2
+    _ = ENNReal.ofReal ((K0 ^ (1 / s) + 1) * (N : ℝ) ^ (-D)) := by
+        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
+    _ ≤ ENNReal.ofReal ((D / ν + K + Cg + K0 ^ (1 / s) + 1) * (N : ℝ) ^ (-D)) := by
+        refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ?_ (by positivity))
+        have : 0 ≤ D / ν := by positivity
+        linarith
 
 /-- **Return from `g` to `f`** (rev3 L737-751, Theorem 1 step 6; B.1.8, Q3, Q9). -/
 theorem return_from_g_to_f :
