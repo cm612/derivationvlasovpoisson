@@ -61,3 +61,14 @@ the hypotheses hold, `X = 0`, and the second conjunct reads `0 ≤ -1`. Change: 
 `0 ≤ B` (after `S B`). In the paper `B` is the row bound `D₀ τ³ M/ε > 0`, so no paper claim
 changes. The proof is now `two_partner_second_moment_of_nonneg` (TwoPartnersAux). No consumer
 yet (Colouring does not use it); Colouring compiles unchanged.
+
+## 2026-12-17 — `averaging_core` (A.S4.23): `N₀` of clause 3 chosen before the context; split
+The frozen form `∃ C₂₃ κ N₁, ∀ c, Fits → (1) ∧ (2) ∧ ∀ A δ, ∃ N₀, …` lets `N₀` depend on the
+context `c` (hence on `fin, f, ψ`), but `FixedTimeEstimate` (A.S2.8) needs `N₀` before
+`fin, f, ψ` (REVIEW_FINDINGS F1, F31): `fixed_time_of_averaging` was not derivable from it. New
+form: `∃ C₂₃ κ N₁, (∀ c, Fits → (1) ∧ (2)) ∧ ∀ A δ, ∃ N₀, ∀ c, Fits → ∀ N ≥ N₀, (3)`, which is
+stronger, as the paper's uniformity requires. The three clauses are new sorried nodes
+`Qfixed_poly_bound` (A.S4.23a, AssemblyPoly.lean), `Pfixed_flow_identity` (A.S4.23b,
+AssemblyFlow.lean), `fixed_bad_set` (A.S4.23c, AssemblyBad.lean); `Dpair`, `DNop`, `Qfixed`
+moved verbatim to AssemblyDefs.lean. `averaging_core` and `fixed_time_of_averaging` are now
+proved from them (with `vp_bounds_holds`, `exists_cutoffProfile`, `exists_vlasovCharacteristic`).

@@ -137,9 +137,14 @@ public import CoulombCutoff.Short.S4Average.TwoPartnersAux
 public import CoulombCutoff.Short.S4Average.TwoPartners
 public import CoulombCutoff.Short.S4Average.TwoPartnersAuxTail
 public import CoulombCutoff.Short.S4Average.LaplaceTail
+public import CoulombCutoff.Short.S4Average.ColouringAux
 public import CoulombCutoff.Short.S4Average.Colouring
 public import CoulombCutoff.Short.S4Average.Last
 public import CoulombCutoff.Short.S4Average.Exponents
+public import CoulombCutoff.Short.S4Average.AssemblyDefs
+public import CoulombCutoff.Short.S4Average.AssemblyPoly
+public import CoulombCutoff.Short.S4Average.AssemblyFlow
+public import CoulombCutoff.Short.S4Average.AssemblyBad
 public import CoulombCutoff.Short.S4Average.Assembly
 
 /-!

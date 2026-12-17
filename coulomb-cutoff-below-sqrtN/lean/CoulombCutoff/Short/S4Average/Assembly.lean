@@ -1,18 +1,8 @@
 module
 
-public import CoulombCutoff.Short.S4Average.Translation
-public import CoulombCutoff.Short.S4Average.Pairs
-public import CoulombCutoff.Short.S4Average.TimeChange
-public import CoulombCutoff.Short.S4Average.WeightDeriv
-public import CoulombCutoff.Short.S4Average.LongSum
-public import CoulombCutoff.Short.S4Average.Restrict
-public import CoulombCutoff.Short.S4Average.Last
-public import CoulombCutoff.Short.S4Average.Exponents
-public import CoulombCutoff.Short.S4Average.Visits
-public import CoulombCutoff.Short.S4Average.Caps
-public import CoulombCutoff.Short.S4Average.Rows
-public import CoulombCutoff.Short.S4Average.VisitH
-public import CoulombCutoff.Short.S4Average.Weights
+public import CoulombCutoff.Short.S4Average.AssemblyPoly
+public import CoulombCutoff.Short.S4Average.AssemblyFlow
+public import CoulombCutoff.Short.S4Average.AssemblyBad
 
 /-!
 # Assembly: proof of Proposition 3
@@ -41,8 +31,11 @@ bad set being `FixedTimeBad` with `Q`, covered by a measurable `G ⊆ ℝ × Con
 (ii) NAME: the theorem is `fixed_time_of_averaging`; the placeholder `fixed_time_holds` of
 `S2Log/FixedTime.lean` has been deleted (REVIEW_FINDINGS F17).
 
-Main declarations: `AvgCtx.Dpair`, `DNop`, `AvgCtx.Qfixed`, `averaging_core`,
-`fixed_time_of_averaging`.
+The definitions `AvgCtx.Dpair`, `DNop`, `AvgCtx.Qfixed` are in `AssemblyDefs.lean`; the three
+clauses are `Qfixed_poly_bound` (`AssemblyPoly`), `Pfixed_flow_identity` (`AssemblyFlow`) and
+`fixed_bad_set` (`AssemblyBad`).
+
+Main declarations: `averaging_core`, `fixed_time_of_averaging`.
 -/
 
 @[expose] public section
@@ -51,54 +44,52 @@ namespace CoulombCutoff
 
 open MeasureTheory
 
-/-- The explicit pair derivative `D^l_{ij} = -U_{ij}/N + B^l_{ij} + g^l_{ij}·ΔF_i + g^l_{ji}·ΔF_j`
-(right-hand side of `eq:translation`; A.S4.2, A.S4.23). -/
-noncomputable def AvgCtx.Dpair (c : AvgCtx) (N : ℕ) (l t : ℝ) (Z : Config N) (i j : Fin N) : ℝ :=
-  -(c.Ukernel (c.Ktau N) t (Z i) (Z j)) / N + c.primB N l t (Z i) (Z j)
-    + inner ℝ (c.gP N l t (Z i) (Z j)) (forceDefect c.ω c.f t Z i)
-    + inner ℝ (c.gP N l t (Z j) (Z i)) (forceDefect c.ω c.f t Z j)
-
-/-- The derivative `𝔇_N P (t, Z) = (∂_t + ∑_i v_i·∇_{x_i} + F_i·∇_{v_i}) P` of a function of
-`(t, Z)` along the vector field of the particle system `K_ε` (`particleField`), as an explicit
-`fderiv` (independent of any flow; A.S2.3, D7). -/
-noncomputable def DNop (ω : ℝ) {N : ℕ} (P : ℝ → Config N → ℝ) (t : ℝ) (Z : Config N) : ℝ :=
-  fderiv ℝ (fun q : ℝ × Config N => P q.1 q.2) (t, Z)
-    (1, particleField (maxCutoffKernel ω (shortCutoff N)) Z)
-
-/-- **The function `Q` of Proposition 3** (REVIEW_FINDINGS F31; notes/prop_fixed_statement.md):
-`Q = ∑_{i<j} [w_i w_j D^τ_{ij} + (1 - w_i w_j) D^m_{ij} + 𝔇_N(w_i w_j) (P^τ_{ij} - P^m_{ij})]`,
-the explicit derivative of `Pfixed` along the flow (`eq:translation`, `eq:weights`). -/
-noncomputable def AvgCtx.Qfixed (c : AvgCtx) (N : ℕ) (t : ℝ) (Z : Config N) : ℝ :=
-  ∑ i, ∑ j ∈ Finset.Ioi i,
-    (c.weight N t Z i * c.weight N t Z j * c.Dpair N (tauScale N) t Z i j +
-      (1 - c.weight N t Z i * c.weight N t Z j) * c.Dpair N (mScale N) t Z i j +
-      DNop c.ω (fun s Y => c.weight N s Y i * c.weight N s Y j) t Z *
-        (c.primP N (tauScale N) t (Z i) (Z j) - c.primP N (mScale N) t (Z i) (Z j)))
-
 /-- **The three clauses of Proposition 3 for `P = Pfixed`, `Q = Qfixed`** (A.S4.23; R4.4.18;
-REVIEW_FINDINGS F22, F31): same clauses as `FixedTimeEstimate`, for a context fitting the data. -/
+REVIEW_FINDINGS F22, F31): same clauses as `FixedTimeEstimate`, for a context fitting the data.
+The `N₀` of the third clause is chosen before the context (DEVLOG 2026-12-17: the earlier form
+chose it after, too weak for `fixed_time_of_averaging`). -/
 theorem averaging_core :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
-    ∃ C₂₃ κ : ℝ, ∃ N₁ : ℕ, ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
-      (∀ N : ℕ, N₁ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
-        (∀ i, ‖(Z i).2‖ ≤ (N : ℝ) ^ 2) → |c.Qfixed N t Z| ≤ (N : ℝ) ^ κ) ∧
-      (∀ N : ℕ, N₁ ≤ N → ∀ Φ : ℝ → Config N → Config N,
-        IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ →
-        ∀ᵐ Z₀ ∂(volume : Measure (Config N)),
-          ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
-            IntervalIntegrable (fun r => c.Qfixed N r (Φ r Z₀)) volume s t ∧
-            c.Pfixed N t (Φ t Z₀) - c.Pfixed N s (Φ s Z₀) =
-              ∫ r in s..t, c.Qfixed N r (Φ r Z₀)) ∧
-      ∀ A : ℝ, 1 ≤ A → ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+    ∃ C₂₃ κ : ℝ, ∃ N₁ : ℕ,
+      (∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+        (∀ N : ℕ, N₁ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
+          (∀ i, ‖(Z i).2‖ ≤ (N : ℝ) ^ 2) → |c.Qfixed N t Z| ≤ (N : ℝ) ^ κ) ∧
+        (∀ N : ℕ, N₁ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+          IsParticleFlow (maxCutoffKernel ω (shortCutoff N)) Φ →
+          ∀ᵐ Z₀ ∂(volume : Measure (Config N)),
+            ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
+              IntervalIntegrable (fun r => c.Qfixed N r (Φ r Z₀)) volume s t ∧
+              c.Pfixed N t (Φ t Z₀) - c.Pfixed N s (Φ s Z₀) =
+                ∫ r in s..t, c.Qfixed N r (Φ r Z₀))) ∧
+      ∀ A : ℝ, 1 ≤ A → ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ →
+        ∀ N : ℕ, N₀ ≤ N →
         ∃ G : Set (ℝ × Config N), MeasurableSet G ∧ ∀ t ∈ Set.Icc (0 : ℝ) T,
           FixedTimeBad c.ψ ω c.f (c.Pfixed N) (c.Qfixed N) C₂₃ A δ t ⊆ Prod.mk t ⁻¹' G ∧
           Measure.pi (fun _ : Fin N => vlasovMeasure c.f t) (Prod.mk t ⁻¹' G) ≤
             ENNReal.ofReal (Real.exp (-(A * pScale N))) := by
-  sorry
+  intro χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨κ, N₁, h1⟩ := Qfixed_poly_bound χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨N₂, h2⟩ := Pfixed_flow_identity χ hχ ω hω T hT c' hc' C Ψ
+  obtain ⟨C₂₃, h3⟩ := fixed_bad_set χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨C₂₃, κ, max N₁ N₂, fun c hc => ⟨fun N hN => h1 c hc N ((le_max_left _ _).trans hN),
+    fun N hN => h2 c hc N ((le_max_right _ _).trans hN)⟩, h3⟩
 
 /-- **Proposition 3 from the averaging** (`prop:fixed`, `eq:fixed`; A.S4.23; A.S2.8):
 `FixedTimeEstimate`, assembled from `eq:pairs`, `eq:translation`, `eq:weights`, `eq:last`. -/
 theorem fixed_time_of_averaging : FixedTimeEstimate := by
-  sorry
+  intro ω hω T hT c hc M B Ψ
+  obtain ⟨c', hc', C, hVP⟩ := vp_bounds_holds ω hω T hT c hc M B
+  obtain ⟨χ, hχ⟩ := exists_cutoffProfile
+  obtain ⟨C₂₃, κ, N₁, h12, h3⟩ := averaging_core χ hχ ω hω T hT c' hc' C Ψ
+  refine ⟨C₂₃, κ, N₁, fun A hA δ hδ => ?_⟩
+  obtain ⟨N₀, hN₀⟩ := h3 A hA δ hδ
+  refine ⟨N₀, fun fin hfin f hf hf0 ψ hψ => ?_⟩
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨φ, hφ⟩ := exists_vlasovCharacteristic hω' hf
+  have hfits : AvgCtx.Fits ⟨ω, χ, ψ, f, φ⟩ χ ω T c' C Ψ :=
+    ⟨rfl, rfl, ⟨hf, hφ, fun t ht => hVP fin hfin f hf hf0 t ht, hψ⟩⟩
+  obtain ⟨hQ, hP⟩ := h12 _ hfits
+  exact ⟨fun N => AvgCtx.Pfixed ⟨ω, χ, ψ, f, φ⟩ N, fun N => AvgCtx.Qfixed ⟨ω, χ, ψ, f, φ⟩ N,
+    hQ, hP, fun N hN => hN₀ _ hfits N hN⟩
 
 end CoulombCutoff
