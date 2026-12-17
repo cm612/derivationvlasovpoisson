@@ -1,6 +1,9 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.MeasAux
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipRel
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipWeight
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipEnv
 public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
@@ -370,7 +373,23 @@ theorem PairEnv.measAuxAe_primP_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     ∀ l, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) →
       LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
         (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) := by
-  sorry
+  intro l hl
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  have hβ : 1 / 2 ≤ β := hD.β_mem.1
+  have hκ : 0 < κ := hD.κ_mem.1
+  have hN1' : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by have := hS.two_le; omega)
+  have hL : 1 < lScale N := Real.one_lt_rpow hN1' (by norm_num)
+  have hb : e.β = β := by rw [he]
+  have hk : e.κ = κ := by rw [he]
+  have hτ1 : tauLong β κ N < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg hL (by linarith [gammaExp_pos hβ hκ])
+  rcases hl with rfl | rfl
+  · exact e.primP_locLip_of_lt_one hD hS he
+      (Real.rpow_pos_of_pos (fixedCore_lScale_pos hN1) _)
+      (by rw [hb, hk]; exact (measAux_mLong_mem hβ hκ hS.two_le).2)
+  · exact e.primP_locLip_of_lt_one hD hS he
+      (Real.rpow_pos_of_pos (fixedCore_lScale_pos hN1) _)
+      (by rw [hb, hk]; exact hτ1)
 
 /-- **The weights `w_i` are locally Lipschitz in `(t, Z)` on `(0, T) × Config N`** (B.2.1; risk M).
 Informal proof: `w_i = χ(D_0⁻¹ ∑_{k≠i} (H + Z^*)_{ik})` with `χ ∈ C²`; `H = I/(1 + I)` and `Z^*` are
@@ -385,7 +404,21 @@ theorem PairEnv.measAuxAe_weight_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → 
     (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) (i : Fin N) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Config N)))
       (fun q : ℝ × Config N => e.weight N q.1 q.2 i) := by
-  sorry
+  have hβ : e.β = β := by rw [he]
+  have hκ : e.κ = κ := by rw [he]
+  have hsol : IsClassicalVPSolution e.ω e.f := by rw [he]; exact hS.sol
+  have hchar : IsVlasovCharacteristic e.ω e.f e.φ := by rw [he]; exact hS.char
+  have hprof : IsCutoffProfile e.χ := by rw [he]; exact hD.profile
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hτ : 0 < tauLong e.β e.κ N := Real.rpow_pos_of_pos (fixedCore_lScale_pos hN1) _
+  have hr : 0 < r0Long e.β e.κ N := Real.rpow_pos_of_pos (mul_pos hN0 hτ) _
+  have hm : 0 < mLong e.β e.κ N := Real.rpow_pos_of_pos (fixedCore_lScale_pos hN1) _
+  have hε : 0 < cutoffScale e.β N := by unfold cutoffScale; positivity
+  have h : LocallyLipschitz (fun q : ℝ × Config N => e.weight N q.1 q.2 i) :=
+    locLip_of_cboxLip fun T0 ρ hT0 hρ =>
+      PairEnv.weight_lip e hsol hchar hprof N hτ hr.ne' hm hε.ne' i hT0 hρ
+  exact h.locallyLipschitzOn
 
 /-- **`d_{ik}` is locally Lipschitz in `(t, z, z')` on `(0, T) × Phase × Phase`** (B.2.1; risk H).
 Informal proof: `d(t, z, z') = -N⁻¹ ∫_0^m (1 - s/m) K^m(R_{-s}) ds`,
@@ -399,7 +432,21 @@ theorem PairEnv.measAuxAe_dik_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ
     (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase => e.dik N q.1 q.2.1 q.2.2) := by
-  sorry
+  subst he
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hm : 0 < mLong β κ N :=
+    Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
+  have hC₀ := hS.kernel.nonneg_C₀ hε
+  have hK0 : Kε 0 = 0 := by
+    have := hS.kernel.odd 0
+    rw [neg_zero] at this
+    have h2 : (2 : ℝ) • Kε 0 = 0 := by rw [two_smul]; nth_rewrite 1 [this]; exact neg_add_cancel _
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+  have h := AvgCtx.dPair_locLip (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) hS.sol
+    hS.char hD.profile (Lk := C₀ * (cutoffScale β N ^ 3)⁻¹) (by positivity)
+    (fun x y => hS.kernel.lipschitz x y) hK0 N hm
+  exact h.locallyLipschitzOn
 
 /-- **`F(t, Z̃) = (t, S_t Z̃)` is locally Lipschitz on `(0, T) × Config N` if `d` is** (deterministic
 part of B.2.1): `S_t Z̃ = (x̃_i, ṽ_i - ∑_{k≠i} d(t, z̃_i, z̃_k))_i` (`orig`, `shiftInverse`,

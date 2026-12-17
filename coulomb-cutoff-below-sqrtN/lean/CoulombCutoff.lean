@@ -226,6 +226,13 @@ public import CoulombCutoff.Long.S4Pair.FixedCoreOrig
 public import CoulombCutoff.Long.S4Pair.FixedCoreOrigAux
 public import CoulombCutoff.Long.S4Pair.MeasAux
 public import CoulombCutoff.Long.S4Pair.MeasAuxAe
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipEnv
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipFlow
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipPrim
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipRel
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipTools
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipU
+public import CoulombCutoff.Long.S4Pair.MeasAuxLipWeight
 public import CoulombCutoff.Long.S4Pair.Active
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Cap
