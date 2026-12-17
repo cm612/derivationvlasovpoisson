@@ -72,13 +72,104 @@ def GoodSetMaximalStatement : Prop :=
         (𝒢fun t Z)) ∧
       ∀ i, MeasurableSet {q : ℝ × Config N | i ∈ 𝒢fun q.1 q.2}
 
+/-- **Measurability of the row conditions** (rev3 L1268-1272 "this choice is measurable",
+Q10, Q19; B.4.10): for every fixed `S ⊆ [N]`, the set of `(t, Z̃)` at which `S` is row-good is
+measurable.  Risk: high (measurability of `Vvis`, `Zstar`, `HDg` in `(t, Z̃)` from `PairSol`). -/
+theorem rowGood_measurableSet : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
+    ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ σ : ℝ, 0 < σ → ∀ S : Finset (Fin N),
+    MeasurableSet {q : ℝ × Config N | IsRowGoodLong
+      ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N q.1 q.2 σ S} := by
+  sorry
+
 /-- rev3 L1268-1272 (B.4.10, Q10, Q19). Route: greedy by cardinality, ties in a fixed order. -/
 theorem goodSet_maximal : GoodSetMaximalStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hmeas : ∀ S : Finset (Fin N),
+      MeasurableSet {q : ℝ × Config N | IsRowGoodLong e N q.1 q.2 σ S} :=
+    rowGood_measurableSet ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ
+  classical
+  let r : Finset (Fin N) → ℕ := fun S => (Fintype.equivFin (Finset (Fin N)) S : ℕ)
+  have hr : Function.Injective r := fun a b h =>
+    (Fintype.equivFin (Finset (Fin N))).injective (Fin.ext h)
+  let Sel : ℝ × Config N → Finset (Fin N) → Prop := fun q S =>
+    IsMaximalRowGood e N q.1 q.2 σ S ∧
+      ∀ S', IsMaximalRowGood e N q.1 q.2 σ S' → r S ≤ r S'
+  have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+  have hex : ∀ q : ℝ × Config N, ∃ S, Sel q S := by
+    intro q
+    have hne : ∃ S, IsRowGoodLong e N q.1 q.2 σ S := by
+      refine ⟨∅, ?_, ?_, ?_, ?_⟩ <;> simp
+      exact fun _ => hD0
+    obtain ⟨S₀, hS₀, hmax⟩ := Finset.exists_max_image
+      (Finset.univ.filter fun S : Finset (Fin N) => IsRowGoodLong e N q.1 q.2 σ S)
+      (fun S => S.card) (by
+        obtain ⟨S, hS⟩ := hne
+        exact ⟨S, by simpa using hS⟩)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hS₀ hmax
+    have hM : ∃ S, IsMaximalRowGood e N q.1 q.2 σ S :=
+      ⟨S₀, hS₀, fun S' hS' => hmax S' hS'⟩
+    obtain ⟨S, hSM, hmin⟩ := Finset.exists_min_image
+      (Finset.univ.filter fun S : Finset (Fin N) => IsMaximalRowGood e N q.1 q.2 σ S) r (by
+        obtain ⟨S, hS⟩ := hM
+        exact ⟨S, by simpa using hS⟩)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hSM hmin
+    exact ⟨S, hSM, fun S' hS' => hmin S' hS'⟩
+  have huniq : ∀ q S S', Sel q S → Sel q S' → S = S' := fun q S S' h h' =>
+    hr (le_antisymm (h.2 S' h'.1) (h'.2 S h.1))
+  refine ⟨fun t Z => Classical.choose (hex (t, Z)), fun t Z =>
+    (Classical.choose_spec (hex (t, Z))).1, fun i => ?_⟩
+  have hSelMeas : ∀ S, MeasurableSet {q : ℝ × Config N | Sel q S} := by
+    intro S
+    have hMax : ∀ S, MeasurableSet {q : ℝ × Config N | IsMaximalRowGood e N q.1 q.2 σ S} := by
+      intro S
+      have : {q : ℝ × Config N | IsMaximalRowGood e N q.1 q.2 σ S} =
+          {q | IsRowGoodLong e N q.1 q.2 σ S} ∩
+            ⋂ S', ({q | IsRowGoodLong e N q.1 q.2 σ S'}ᶜ ∪ {_q | S'.card ≤ S.card}) := by
+        ext q; simp [IsMaximalRowGood, imp_iff_not_or]
+      rw [this]
+      refine (hmeas S).inter (MeasurableSet.iInter fun S' => ?_)
+      exact (hmeas S').compl.union (MeasurableSet.const _)
+    have : {q : ℝ × Config N | Sel q S} =
+        {q | IsMaximalRowGood e N q.1 q.2 σ S} ∩
+          ⋂ S', ({q | IsMaximalRowGood e N q.1 q.2 σ S'}ᶜ ∪ {_q | r S ≤ r S'}) := by
+      ext q; simp [Sel, imp_iff_not_or]
+    rw [this]
+    refine (hMax S).inter (MeasurableSet.iInter fun S' => ?_)
+    exact (hMax S').compl.union (MeasurableSet.const _)
+  have : {q : ℝ × Config N | i ∈ Classical.choose (hex (q.1, q.2))} =
+      ⋃ S ∈ (Finset.univ.filter fun S : Finset (Fin N) => i ∈ S), {q | Sel q S} := by
+    ext q
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_filter, Finset.mem_univ, true_and,
+      exists_prop]
+    constructor
+    · intro h; exact ⟨_, h, Classical.choose_spec (hex (q.1, q.2))⟩
+    · rintro ⟨S, hi, hSel⟩
+      rw [huniq q _ S (Classical.choose_spec (hex (q.1, q.2))) hSel]; exact hi
+  rw [this]
+  exact Finset.measurableSet_biUnion _ fun S _ => hSelMeas S
 
 /-- `R ≥ 0` (rev3 `eq:R`; B.4.10), for a constant `Cb ≥ 0` of `B`. -/
 theorem Rlong_nonneg (e : PairEnv) {Cb : ℝ} (hCb : 0 ≤ Cb) (N : ℕ) (t : ℝ) (Zn : Config N)
     (ev : Fin N → Pos) (𝒢 : Finset (Fin N)) : 0 ≤ e.Rlong Cb N t Zn ev 𝒢 := by
-  sorry
+  have hε : 0 ≤ cutoffScale e.β N := Real.rpow_nonneg (Nat.cast_nonneg _) _
+  have hm : 0 ≤ mLong e.β e.κ N := Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+  have hB : ∀ i, 0 ≤ e.Bi Cb N t Zn i := fun i => by
+    unfold PairEnv.Bi AvgCtx.bRow
+    refine Finset.sum_nonneg fun k _ => ?_
+    unfold AvgCtx.bPair
+    refine mul_nonneg (div_nonneg hCb (Nat.cast_nonneg _)) ?_
+    refine intervalIntegral.integral_nonneg hm fun s _ => ?_
+    split_ifs
+    · exact Real.rpow_nonneg (add_nonneg hε (norm_nonneg _)) _
+    · exact le_refl _
+  unfold PairEnv.Rlong
+  refine Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => ?_
+  split_ifs
+  · exact le_refl _
+  · have := hB i
+    positivity
 
 end CoulombCutoff
