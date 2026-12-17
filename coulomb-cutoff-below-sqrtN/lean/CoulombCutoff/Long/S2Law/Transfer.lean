@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Short.S2Log.Transfer
+public import CoulombCutoff.Long.S2Law.TransferAux
 
 /-!
 # Remark: transfer to the product law of the reference density (rev3 `eq:transfer`)
@@ -37,6 +38,20 @@ theorem transfer_g :
           logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin s Z₀ ≤ B * pLong β κ N} ≤
         ENNReal.ofReal (Real.exp (B * pLong β κ N)) *
           Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) s) S := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₀ f φ hS N hN Kε hK Φ hΦ s hs B S
+  obtain ⟨C, Cσ, Csα, hb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  obtain ⟨h1, -, h3⟩ := hb f hS.solution hS.initial φ hS.characteristic N hN
+  have hs' : s ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  obtain ⟨hc2, hpos, -⟩ := h3 s hs'
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hK' : IsCutoffKernel ω (cutoffScale β N) (max C₀ 0) Kε :=
+    ⟨hK.odd, hK.eq_outside, fun x y => (hK.lipschitz x y).trans (by gcongr; exact le_max_left _ _)⟩
+  have hC0 : 0 ≤ max C₀ 0 := le_max_right _ _
+  have hfinm := hD.datum.measurable_fin
+  have hlaw := law_eq_withDensity_jointDensity hε hC0 hK' hΦ hfinm hD.datum.nonneg s
+  exact transfer_core hfinm (measurable_particleFlow_of_cutoff hε hC0 hK' hΦ s)
+    (measurable_particleFlow_of_cutoff hε hC0 hK' hΦ (-s)) hc2.continuous.measurable hpos hlaw S _
 
 end CoulombCutoff
