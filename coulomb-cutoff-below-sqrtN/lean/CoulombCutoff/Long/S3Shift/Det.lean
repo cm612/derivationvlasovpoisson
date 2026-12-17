@@ -42,7 +42,8 @@ open MeasureTheory
 
 /-- The good set of §3.2 in the original variables (rev3 L962-998; B.3.8): `eq:occ` with
 constants `C₁, C₂`, the bounds of `eq:rowsB` (for `B, B^+, J`) with `C_σ L^σ` and the exponent
-`c₀`, and those of `eq:quadrows`. -/
+`c₀`, and those of `eq:quadrows` for the enlarged rows `B^{enl}, J^{enl}` (support `|R| ≤ 8m`,
+rev3 L959 and L1033-1034: they control the rows at the new points `Z̃`, `|ṽ - v| ≤ η`). -/
 def ShiftGood (c : AvgCtx) (β κ Cb σ Cσ c₀ C₁ C₂ t : ℝ) {N : ℕ} (Z : Config N) : Prop :=
   OccupationCondition β C₁ C₂ Z ∧
   (∀ i, c.bRow Cb (cutoffScale β N) (mLong β κ N) t Z i ≤
@@ -52,9 +53,9 @@ def ShiftGood (c : AvgCtx) (β κ Cb σ Cσ c₀ C₁ C₂ t : ℝ) {N : ℕ} (Z
   (∀ i, c.jRow Cb (cutoffScale β N) (mLong β κ N) t Z i ≤
       Cσ * lScale N ^ σ * (mLong β κ N ^ 2 * M1Long β N / cutoffScale β N)) ∧
   (∀ i, c.jRow Cb (cutoffScale β N) (mLong β κ N) t Z i ≤ lScale N ^ (-c₀)) ∧
-  (∑ i, (c.bRow Cb (cutoffScale β N) (mLong β κ N) t Z i +
-      c.jRow Cb (cutoffScale β N) (mLong β κ N) t Z i) ^ 2 ≤ lScale N ^ (-c₀) * pLong β κ N) ∧
-  ∑ i, c.bRow Cb (cutoffScale β N) (mLong β κ N) t Z i ^ 2 ≤ 1
+  (∑ i, (c.bRowEnl Cb (cutoffScale β N) (mLong β κ N) t Z i +
+      c.jRowEnl Cb (cutoffScale β N) (mLong β κ N) t Z i) ^ 2 ≤ lScale N ^ (-c₀) * pLong β κ N) ∧
+  ∑ i, c.bRowEnl Cb (cutoffScale β N) (mLong β κ N) t Z i ^ 2 ≤ 1
 
 /-- `h(z, y) = ψ_t(z)·d(z, y) + div_v d(z, y)` (rev3 `eq:det`, L1026-1027; B.3.8), `ψ_t = score g t`,
 `div_v` the trace of the derivative in the velocity of the first point. -/
@@ -63,7 +64,9 @@ noncomputable def hShift (c : AvgCtx) (Kε : Pos → Pos) (g : ℝ → Phase →
   inner ℝ (score g t z) (c.dPair Kε N m t z y) +
     LinearMap.trace ℝ Pos (fderiv ℝ (fun v : Pos => c.dPair Kε N m t (z.1, v) y) z.2).toLinearMap
 
-/-- **`eq:det`** (rev3 L1020-1036, R3.3.8; B.3.8). -/
+/-- **`eq:det`** (rev3 L1020-1036, R3.3.8; B.3.8), at points `Z̃` where every pair map `d_{ik}` is
+differentiable (`K_ε` is only Lipschitz; the transfer handles the null set of the other points by
+Rademacher, DEVLOG). -/
 theorem det_expansion :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ C₀ Cb : ℝ, 0 < Cb →
@@ -75,6 +78,8 @@ theorem det_expansion :
       (let c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ
        ShiftGood c' β κ Cb σ Cσ c₀ C₁ C₂ t (shiftInverse c' Kε (mLong β κ N) t Zt) →
        (∀ i, ‖(Zt i).2 - (shiftInverse c' Kε (mLong β κ N) t Zt i).2‖ ≤ etaScale β N) →
+       (∀ i k, i ≠ k → DifferentiableAt ℝ
+          (fun p : Phase × Phase => c'.dPair Kε N (mLong β κ N) t p.1 p.2) (Zt i, Zt k)) →
          0 < ContinuousLinearMap.det (fderiv ℝ (shiftInverse c' Kε (mLong β κ N) t) Zt) ∧
          |Real.log ((∏ i, referenceDensity ϕ Cg W fin φ N t
                 (shiftInverse c' Kε (mLong β κ N) t Zt i)) *

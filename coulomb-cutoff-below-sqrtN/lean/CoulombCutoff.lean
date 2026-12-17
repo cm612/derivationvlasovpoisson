@@ -217,6 +217,7 @@ public import CoulombCutoff.Long.S3Shift.DominationDerivAux
 public import CoulombCutoff.Long.S3Shift.Domination
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S3Shift.ExpLinear
+public import CoulombCutoff.Long.S3Shift.TransferAux
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
 public import CoulombCutoff.Long.S4Pair.ADiffAux

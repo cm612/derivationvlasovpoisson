@@ -15,7 +15,10 @@ by `eq:rowsB` (`≲ max_i b_i² ≪ 1`, resp. `≾ (m M_1)² ≪ 1/p`), then Lem
 
 Lean form: as `rowsB_bound`: `≪` is `≤ L^{-c₀}` with `c₀ > 0` chosen first, `Cb > 0` arbitrary,
 `N ≥ N₀(A, C₁, C₂, …)`, the exceptional set `{occ ∧ ¬ (…)}` has `μ_t^{⊗N}`-outer measure
-`≤ e^{-A p}`. Differs from the paper: `∑ B_i² ≤ 1` is the bound with constant exactly `1` (true
+`≤ e^{-A p}`. The rows are the enlarged ones, `B^{enl}_i, J^{enl}_i` (support `|R| ≤ 8m`; rev3 L959
+"the same estimates with any fixed enlargement of the support", used at L1033-1034 to control
+the rows at the new points; orchestrator change, DEVLOG); they dominate `B_i, J_i`.
+Differs from the paper: `∑ B_i² ≤ 1` is the bound with constant exactly `1` (true
 for large `N` since the quantity is `≪ 1`); D3.
 
 Main declarations: `quadrows_bound`.
@@ -36,12 +39,12 @@ theorem quadrows_bound :
     ∀ N : ℕ, N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExceptionalAt A (pLong β κ N) N (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         {Z : Config N | OccupationCondition β C₁ C₂ Z ∧
-          ¬ ((∑ i, ((shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bRow Cb
+          ¬ ((∑ i, ((shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bRowEnl Cb
                 (cutoffScale β N) (mLong β κ N) t Z i +
-              (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).jRow Cb
+              (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).jRowEnl Cb
                 (cutoffScale β N) (mLong β κ N) t Z i) ^ 2 ≤
               lScale N ^ (-c₀) * pLong β κ N) ∧
-            ∑ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bRow Cb
+            ∑ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bRowEnl Cb
                 (cutoffScale β N) (mLong β κ N) t Z i ^ 2 ≤ 1)} := by
   sorry
 

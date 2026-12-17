@@ -121,6 +121,17 @@ noncomputable def AvgCtx.bPlusRow (c : AvgCtx) (Cb ε : ℝ) {N : ℕ} (m t : �
     (i : Fin N) : ℝ :=
   ∑ k ∈ Finset.univ.erase i, c.bPlusPair Cb ε N m t (Z i) (Z k)
 
+/-- `B^{enl}_i = ∑_{k ≠ i} B^{enl}_{ik}` (support `|R| ≤ 8m`; rev3 L959, L1033-1034: the enlarged
+original rows that control the rows at the new points). -/
+noncomputable def AvgCtx.bRowEnl (c : AvgCtx) (Cb ε : ℝ) {N : ℕ} (m t : ℝ) (Z : Config N)
+    (i : Fin N) : ℝ :=
+  ∑ k ∈ Finset.univ.erase i, c.bPairEnl Cb ε N m t (Z i) (Z k)
+
+/-- `J^{enl}_i = ∑_{k ≠ i} J^{enl}_{ik}` (support `|R| ≤ 8m`; rev3 L959, L1033-1034). -/
+noncomputable def AvgCtx.jRowEnl (c : AvgCtx) (Cb ε : ℝ) {N : ℕ} (m t : ℝ) (Z : Config N)
+    (i : Fin N) : ℝ :=
+  ∑ k ∈ Finset.univ.erase i, c.jPairEnl Cb ε N m t (Z i) (Z k)
+
 /-- `S(Z) = Z - (0, d(Z))`, the inverse of the change of velocities on the image of the good
 set where the cutoff factor is one (rev3 L1026; B.3.3). -/
 noncomputable def shiftInverse (c : AvgCtx) (Kε : Pos → Pos) {N : ℕ} (m t : ℝ) (Z : Config N) :

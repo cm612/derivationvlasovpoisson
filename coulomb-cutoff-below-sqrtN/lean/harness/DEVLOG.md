@@ -161,3 +161,23 @@ Reported by the §6.1 prover (STATEMENT_ISSUE). The statement asks for a lower b
 Change: `4 ≤ C₀ →` after `∀ C₀ : ℝ,`. With it the class contains `maxCutoffKernel`
 (`maxCutoffKernel_isCutoffKernel`, constant 4; `IsCutoffKernel` is monotone in `C₀`). This is a
 weaker statement; the proof is sorried and the statement has no consumer.
+
+## 2026-12-17 — `eq:det` (B.3.8): pairwise differentiability; enlarged rows in `ShiftGood` and `eq:quadrows`
+Reported by the §3 prover. Confirmed by the lean-expert in CRUX mode.
+(1) `det_expansion` asserted `0 < det (fderiv S Z̃)` at every image point. `IsCutoffKernel` gives
+`K_ε` only Lipschitz, so `S = shiftInverse` and the pair maps `d_{ik}` need not be differentiable.
+Where they are not, `fderiv = 0` and the claim fails. Differentiability of `S` alone is not
+enough, since `div_v d_{ik}` in `hShift` uses each pair map. Change: the hypothesis
+`∀ i k, i ≠ k → DifferentiableAt ℝ (fun p => d(p.1, p.2)) (Z̃ i, Z̃ k)` is added. The consumer
+`transfer_through_change` applies the area formula off a null set (Rademacher plus null images
+under locally Lipschitz maps). The paper treats `d` as smooth.
+(2) The expansion needs the rows at the new points `Z̃`, namely `∑_i J_i(Z̃)² ≪ p` and
+`∑_i B_i(Z̃)² ≲ 1`. Since `|ṽ - v| ≤ η` moves the relative path by `≤ 4mη ≪ ε`, these are
+controlled by the enlarged rows at `Z = S(Z̃)` (rev3 L1033-1034, "with enlarged original rows").
+`ShiftGood` had only the original quadratic rows. Change: new definitions `AvgCtx.bRowEnl` and
+`AvgCtx.jRowEnl` (row sums of the existing `bPairEnl` and `jPairEnl`, support `|R| ≤ 8m`). The
+last two conjuncts of `ShiftGood` and the conclusion of `quadrows_bound` use them. Paper support:
+L959, "the same estimates with any fixed enlargement of the support". The new statements are
+stronger than before (`bPair ≤ bPairEnl`, `jPair ≤ jPairEnl`), so `quadrows_bound` (sorried)
+claims more. The consumers (`ShiftGood.half`, `shiftImage_of_good`, `fixedCore_origGood`) compile
+unchanged. `det_expansion` is still sorried.
