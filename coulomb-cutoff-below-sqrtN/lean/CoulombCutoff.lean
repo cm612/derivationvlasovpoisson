@@ -164,6 +164,10 @@ public import CoulombCutoff.Long.S1Intro.Defs
 public import CoulombCutoff.Infra.Fluct.Sobolev
 public import CoulombCutoff.Long.S1Intro.FluctDefs
 public import CoulombCutoff.Long.S2Law.ReferenceDensity
+public import CoulombCutoff.Long.S2Law.RefDensityCore
+public import CoulombCutoff.Long.S2Law.RefDensityFlow
+public import CoulombCutoff.Long.S2Law.RefDensityMollifier
+public import CoulombCutoff.Long.S2Law.RefDensityScore
 public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.MainTheoremLong
 public import CoulombCutoff.Long.S1Intro.Visits

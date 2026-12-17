@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S1Intro.Defs
 public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.Densities
 public import CoulombCutoff.Short.S2Log.Defs
+public import CoulombCutoff.Long.S2Law.RefDensityCore
 
 /-!
 # The reference density `g` (rev3 §2.1, `eq:g`, `eq:score`)
@@ -90,7 +91,14 @@ constant `C` with `|φ_h ∗ f_in - f_in| ≤ C h W/2` for every `h = 1/N`. -/
 theorem exists_mollifierConstant {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ}
     (hfin : IsLongDatum W n fin) {ϕ : Phase → ℝ} (hϕ : IsMollifier ϕ) :
     ∃ Cg : ℝ, MollifierConstant ϕ Cg W fin := by
-  sorry
+  obtain ⟨C, hC, hb⟩ := hfin.exists_abs_mollify_sub_le hϕ.contDiff.continuous hϕ.nonneg
+    hϕ.support hϕ.integral_eq_one
+  refine ⟨2 * C, by positivity, fun N hN z => ?_⟩
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have key := hb (N : ℝ)⁻¹ (by positivity) (inv_le_one_of_one_le₀ hN1) z
+  have e : 2 * C * (N : ℝ)⁻¹ * W z / 2 = C * (N : ℝ)⁻¹ * W z := by ring
+  rw [e]
+  exact key
 
 /-- rev3 `eq:g`, R3.2.2 and `eq:score` (L544-564; B.2.8). For `ω ∈ {±1}`, `T > 0`, a datum
 `(W, n, fin)` of `eq:data`, a mollifier `ϕ` and an admissible `Cg` there are `C`, `C_σ` and
@@ -140,7 +148,8 @@ theorem referenceDensity_bounds {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {T
           ‖fderiv ℝ (referenceDensity ϕ Cg W fin φ N t) z‖ +
               ((N : ℝ)⁻¹) ^ (1 - α) * ‖iteratedFDeriv ℝ 2 (referenceDensity ϕ Cg W fin φ N t) z‖ ≤
             Csα s α * referenceDensity ϕ Cg W fin φ N t z ^ (1 - 2 * s) *
-              transportedWeight W φ t z ^ (2 * s)) := by
-  sorry
+              transportedWeight W φ t z ^ (2 * s)) :=
+  refDensity_bounds_core hω hT hfin hϕ.contDiff hϕ.nonneg hϕ.support hϕ.integral_eq_one hCg.1
+    hCg.2 (initialReference ϕ Cg W fin) (fun _ _ => rfl)
 
 end CoulombCutoff
