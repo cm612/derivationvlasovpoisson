@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Short.S4Average.Good
+public import CoulombCutoff.Short.S4Average.Centring
 public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
@@ -21,11 +22,10 @@ Auxiliary results for rev4 L698-712 (node A.S4.19; R4.4.17b; Q11), used by `TwoP
 * `two_partner_second_moment_of_nonneg`: the statement of A.S4.19 with the extra hypothesis
   `0 ≤ B` (needed when `I ∩ 𝒢 = ∅`, where the row hypothesis is vacuous).
 
-Differs from the paper: `gP_integral_snd_eq_zero` is stated for every `y`; its proof needs the
-differentiability of `v ↦ P^τ((x, v), z')` at the given point for `μ_t`-a.e. `z'` (the
-characteristic flow is `C¹` in `z`, and the kink of `K_ε` at `|x| = ε` is crossed transversally for
-a.e. `z'`), which is not yet available in the project (`primP_ae_hasFDerivAt` is the a.e. joint
-statement); it is left open here.
+Differs from the paper: `gP_integral_snd_eq_zero` is stated for every `y`; its proof
+(`AvgCtx.integral_gP_snd_eq_zero`, `Centring.lean`) needs the differentiability of
+`v ↦ P^τ((x, v), z')` at the given point for `μ_t`-a.e. `z'`, which the paper uses without
+comment.
 
 Main declarations: `gP_integral_snd_eq_zero`, `integral_sum_inner_eq_zero`, `sum_sym_mul_le`,
 `second_moment_le`, `two_partner_second_moment_of_nonneg`.
@@ -40,14 +40,16 @@ open MeasureTheory
 /-- **`g` is centred in its second variable** (rev4 L704; A.S4.19): `∫ g^τ(y, z) dμ_t(z) = 0`.
 Route: `F(v) := ∫ P^τ((x, v), z') dμ_t(z') = 0` for all `v` (`centred_primitive`); `P^τ` is
 Lipschitz in `v` uniformly in `z'`, and for `μ_t`-a.e. `z'` it is differentiable in `v` at the
-given point (characteristic flow `C¹` in `z`; Liouville and Fubini for the null set where the
-relative trajectory meets the kink sphere `|x_s - x'_s| = ε` on a set of times of positive
-measure), so `hasFDerivAt_integral_of_dominated_loc_of_lip` gives `0 = ∇F = ∫ g dμ_t`. -/
+given point (characteristic flow differentiable in `z`; `K^τ` differentiable off a null set by
+Rademacher, transport of `μ_t` to `μ_{t+s} ≪ dz` and Fubini in `(s, z')`), so
+`hasFDerivAt_integral_of_dominated_loc_of_lip` gives `0 = ∇F = ∫ g dμ_t`
+(`AvgCtx.integral_gP_snd_eq_zero`, `Centring.lean`). -/
 theorem gP_integral_snd_eq_zero :
     ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c' > 0, ∀ C Ψ : ℝ,
     ∀ N : ℕ, 1 ≤ N → ∀ c : AvgCtx, c.Fits χ ω T c' C Ψ → ∀ t ∈ Set.Icc (0 : ℝ) T,
-    ∀ y : Phase, ∫ z, c.gP N (tauScale N) t y z ∂(vlasovMeasure c.f t) = 0 := by
-  sorry
+    ∀ y : Phase, ∫ z, c.gP N (tauScale N) t y z ∂(vlasovMeasure c.f t) = 0 :=
+  fun _ hχ _ hω _ hT _ hc' _ _ _ hN1 _ hc _ ht y =>
+    AvgCtx.integral_gP_snd_eq_zero hχ hω hT hc' hc hN1 (tauScale_pos hN1) (tauScale_le_one hN1) ht y
 
 /-- Centring of `∑_{i∈s} G_i(z) · a_i` from the centring of each `G_i`. -/
 theorem integral_sum_inner_eq_zero {α : Type*} [MeasurableSpace α] {μ : Measure α}
