@@ -358,6 +358,241 @@ theorem fixedCore_tripleSum_le_colour {N : ℕ} (𝒢 : Finset (Fin N)) (D B' : 
 
 /-! ### The identity for `𝓡 - Q` at a regular point -/
 
+/-- The derivative along a path `Z̃(·)` whose derivative at `t` is the shifted velocity field
+`shiftedVel N t Z̃(t) e`: for `F` jointly differentiable at `(t, Z̃(t))`, `s ↦ F(s, Z̃(s))` has
+derivative `𝔇_N F = DNew N F t Z̃(t) e` at `t` (chain rule). -/
+theorem PairEnv.hasDerivAt_DNew_of_path (e : PairEnv) {N : ℕ} {F : ℝ → Config N → ℝ} {t : ℝ}
+    {Zt : ℝ → Config N} {ev : Fin N → Pos}
+    (hZ : HasDerivAt Zt (e.shiftedVel N t (Zt t) ev) t)
+    (hF : DifferentiableAt ℝ (fun q : ℝ × Config N => F q.1 q.2) (t, Zt t)) :
+    HasDerivAt (fun s => F s (Zt s)) (e.DNew N F t (Zt t) ev) t := by
+  have hγ : HasDerivAt (fun s : ℝ => ((s, Zt s) : ℝ × Config N))
+      ((1 : ℝ), e.shiftedVel N t (Zt t) ev) t := (hasDerivAt_id t).prodMk hZ
+  exact hF.hasFDerivAt.comp_hasDerivAt_of_eq (l := fun q : ℝ × Config N => F q.1 q.2) t hγ rfl
+
+/-- **`𝔇_N P_0` by the product rule** (rev3 L1203-1205, L1313-1318): along a path `Z̃(·)` with
+derivative `shiftedVel N t Z̃(t) e` at `t`, if the weights and the primitives `P^τ, P^m` of the pairs
+`i < j` are jointly differentiable at `(t, Z̃(t))` and `𝔇_N P^l_{ij} = DPairForm` for `l = τ, m`
+(`pair_derivative`), then `s ↦ P_0(s, Z̃(s))` has derivative `DP0Expand` at `t`. -/
+theorem PairEnv.hasDerivAt_P0_DP0Expand (e : PairEnv) {N : ℕ} {t : ℝ} {Zt : ℝ → Config N}
+    {ev : Fin N → Pos} (hZ : HasDerivAt Zt (e.shiftedVel N t (Zt t) ev) t)
+    (hw : ∀ i, DifferentiableAt ℝ (fun q : ℝ × Config N => e.weight N q.1 q.2 i) (t, Zt t))
+    (hP : ∀ l : ℝ, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) → ∀ i j : Fin N, i < j →
+      DifferentiableAt ℝ (fun q : ℝ × Config N => e.primP N l q.1 (q.2 i) (q.2 j)) (t, Zt t) ∧
+      e.DNew N (fun s Y => e.primP N l s (Y i) (Y j)) t (Zt t) ev =
+        e.DPairForm N l t (Zt t) ev i j) :
+    HasDerivAt (fun s => e.P0 N s (Zt s)) (e.DP0Expand N t (Zt t) ev) t := by
+  have hwd : ∀ i, HasDerivAt (fun s => e.weight N s (Zt s) i)
+      (e.DNew N (fun s Y => e.weight N s Y i) t (Zt t) ev) t :=
+    fun i => e.hasDerivAt_DNew_of_path (F := fun s Y => e.weight N s Y i) hZ (hw i)
+  have hPd : ∀ l : ℝ, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) → ∀ i j : Fin N, i < j →
+      HasDerivAt (fun s => e.primP N l s (Zt s i) (Zt s j)) (e.DPairForm N l t (Zt t) ev i j) t :=
+    fun l hl i j hij => (hP l hl i j hij).2 ▸
+      e.hasDerivAt_DNew_of_path (F := fun s Y => e.primP N l s (Y i) (Y j)) hZ (hP l hl i j hij).1
+  unfold PairEnv.P0 PairEnv.DP0Expand PairEnv.weightDerivSum
+  rw [← Finset.sum_add_distrib]
+  refine HasDerivAt.fun_sum fun i _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine HasDerivAt.fun_sum fun j hj => ?_
+  have hij : i < j := Finset.mem_Ioi.1 hj
+  have hτ := hPd _ (Or.inr rfl) i j hij
+  have hm := hPd _ (Or.inl rfl) i j hij
+  have hww := (hwd i).mul (hwd j)
+  convert (hww.mul hτ).add ((hww.const_sub 1).mul hm) using 1
+  simp only [Pi.mul_apply]
+  ring
+
+/-- **Continuity of `U^{K^τ}` along the characteristics** (G23; the hypothesis `hU` of
+`pair_derivative`): for `t ∈ [-1, T+1]` and phase points `z, z'`, the map
+`u ↦ U^{K^τ}_u(φ_{u,t} z, φ_{u,t} z')` is continuous on `(-1, T+1)`.
+Informal proof: `U_u = h_u - Π₁h_u - Π₂h_u + Π₁Π₂h_u` with `h_u(a, b) = (ψ_u(a) - ψ_u(b))·K^τ(a_x - b_x)`
+and `μ_u = g_u dz`.  The first term is continuous since `(u, z) ↦ ψ_u(z)` is differentiable, hence
+continuous, on `(-1, T+1) × ℝ⁶` (`referenceDensity_bounds`), `φ` is jointly continuous
+(`IsVlasovCharacteristic.continuous`) and `K^τ` is continuous.  For the integral terms transport
+`μ_u` to the base time `t`: `φ_{u,t}` preserves Lebesgue measure
+(`IsVlasovCharacteristic.measurePreserving_of_classical`) and `g_u ∘ φ_{u,t} = g_t`
+(`g_u = g_0 ∘ φ_{0,u}` and the group law `IsVlasovCharacteristic.comp`), so
+`∫ H dμ_u = ∫ H ∘ φ_{u,t} dμ_t`; the integrands `h_u(φ_{u,t} w, φ_{u,t} z')`, … are continuous in
+`u` and bounded by `2 sup_{[-1,T+1]} |ψ| · sup |K^τ|` (`eq:score`: `|ψ_u| ≤ C_σ N^σ`;
+`|K^τ| ≤ max(C₀, 1) ε⁻²`), and `μ_t` is a probability measure, so dominated convergence
+(`continuousOn_of_dominated`, twice for the double integral) concludes.  Risk M. -/
+theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {t : ℝ}
+    (ht : t ∈ Icc (-1 : ℝ) (T + 1)) (z z' : Phase) :
+    ContinuousOn (fun u => e.ctx.Ukernel (e.Ktau N) u (e.φ u t z) (e.φ u t z'))
+      (Ioo (-1 : ℝ) (T + 1)) := by
+  subst he
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  have hω' : ω = 1 ∨ ω = -1 := by
+    have := hD.ω_mem
+    simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using this
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  -- `μ_u` is the push-forward of `μ_t` by `φ_{u,t}`
+  have htr : ∀ s r z, g s (φ s r z) = g r z := fun s r z => by
+    show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
+    rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char 0 s r z]
+  have hmap : ∀ u, (vlasovMeasure g t).map (φ u t) = vlasovMeasure g u := fun u => by
+    unfold vlasovMeasure
+    rw [map_withDensity_of_measurePreserving
+      (IsVlasovCharacteristic.measurePreserving_of_classical hω' hS.sol hS.char u t)
+      (IsVlasovCharacteristic.measurableEmbedding hω' hS.sol hS.char u t) (S := φ t u)
+      (fun x => by rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char t u t x, hS.char.self])]
+    congr 1
+    funext z
+    simp only [Function.comp_apply, htr]
+  -- `μ_t` is a probability measure
+  obtain ⟨-, hpos, hint1, -⟩ := hbt t ht
+  have hint : Integrable (g t) volume := by
+    by_contra hni
+    rw [integral_undef hni] at hint1
+    exact zero_ne_one hint1
+  have hprob : IsProbabilityMeasure (vlasovMeasure g t) := by
+    refine ⟨?_⟩
+    rw [vlasovMeasure, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun z => (hpos z).le),
+      hint1]
+    simp
+  -- `K^τ` is continuous and bounded
+  have hτ : 0 < tauLong β κ N :=
+    Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
+  have hC₀ := hS.kernel.nonneg_C₀ hε
+  have hK0 : Kε 0 = 0 := by
+    have := hS.kernel.odd 0
+    rw [neg_zero] at this
+    have h2 : (2 : ℝ) • Kε 0 = 0 := by rw [two_smul]; nth_rewrite 1 [this]; exact neg_add_cancel _
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+  have hKc : Continuous Kε := by
+    have : LipschitzWith (Real.toNNReal (C₀ * (cutoffScale β N ^ 3)⁻¹)) Kε :=
+      LipschitzWith.of_dist_le_mul fun x y => by
+        rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal']
+        exact (hS.kernel.lipschitz x y).trans
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+    exact this.continuous
+  have hτc : Continuous (e.Ktau N) := by
+    unfold PairEnv.Ktau PairEnv.Kcut kernelCut
+    exact (hD.profile.contDiff.continuous.comp (continuous_norm.div_const _)).smul hKc
+  set BK := C₀ * (cutoffScale β N ^ 3)⁻¹ * (2 * tauLong β κ N) with hBK
+  have hτb : ∀ x, ‖e.Ktau N x‖ ≤ BK := fun x => by
+    show ‖χ (‖x‖ / tauLong β κ N) • Kε x‖ ≤ BK
+    have hχ := hD.profile.mem_Icc_fixedCore (‖x‖ / tauLong β κ N)
+    rcases le_or_gt 2 (‖x‖ / tauLong β κ N) with h2 | h2
+    · rw [hD.profile.eq_zero _ h2, zero_smul, norm_zero]
+      positivity
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hχ.1]
+      have hx : ‖x‖ ≤ 2 * tauLong β κ N := by
+        rw [div_lt_iff₀ hτ] at h2
+        linarith
+      have h1 := hS.kernel.lipschitz x 0
+      rw [hK0, sub_zero, sub_zero] at h1
+      calc χ (‖x‖ / tauLong β κ N) * ‖Kε x‖ ≤ 1 * ‖Kε x‖ :=
+            mul_le_mul_of_nonneg_right hχ.2 (norm_nonneg _)
+        _ ≤ BK := by
+          rw [one_mul, hBK]
+          exact h1.trans (mul_le_mul_of_nonneg_left hx (by positivity))
+  -- the score is bounded on `[-1, T+1]`
+  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖score g s z‖ ≤ Cσ 1 * (N : ℝ) ^ (1 : ℝ) :=
+    fun s hs z => by
+      obtain ⟨-, -, -, -, -, -, -, hscore, -⟩ := hbt s hs
+      exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos z)
+  have hφc := IsVlasovCharacteristic.continuous hω' hS.sol hS.char
+  -- continuity at each point: clamp the time to a compact subinterval
+  intro u₀ hu₀
+  refine ContinuousAt.continuousWithinAt ?_
+  set a := (-1 + u₀) / 2 with ha
+  set b := (u₀ + (T + 1)) / 2 with hb
+  have hab : a ≤ b := by linarith [hu₀.1, hu₀.2]
+  set cl : ℝ → ℝ := fun s => max a (min b s) with hcl
+  have hclc : Continuous cl := continuous_const.max (continuous_const.min continuous_id)
+  have hclm : ∀ s, cl s ∈ Ioo (-1 : ℝ) (T + 1) := fun s => by
+    have h1 : a ≤ cl s := le_max_left _ _
+    have h2 : cl s ≤ b := max_le hab (min_le_left _ _)
+    exact ⟨by linarith [hu₀.1], by linarith [hu₀.2]⟩
+  have hcl_eq : ∀ s ∈ Icc a b, cl s = s := fun s hs => by
+    simp only [hcl]
+    rw [min_eq_right hs.2, max_eq_right hs.1]
+  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (score g (cl s)) (e.Ktau N) x y with hh
+  set ζ : ℝ → Phase → Phase := fun s w => φ (cl s) t w with hζ
+  have hψc : Continuous fun p : ℝ × Phase => score g (cl p.1) p.2 := by
+    refine continuous_iff_continuousAt.2 fun p => ?_
+    have h1 := (hψd (cl p.1) (hclm p.1) p.2).continuousAt
+    exact h1.comp (f := fun p : ℝ × Phase => ((cl p.1, p.2) : ℝ × Phase))
+      ((hclc.comp continuous_fst).prodMk continuous_snd).continuousAt
+  have hc : Continuous fun p : ℝ × Phase × Phase => h p.1 p.2.1 p.2.2 := by
+    simp only [hh, hQ]
+    have h1 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.1 :=
+      hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase)) (by fun_prop)
+    have h2 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.2 :=
+      hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.2) : ℝ × Phase)) (by fun_prop)
+    exact (h1.sub h2).inner (hτc.comp ((continuous_fst.comp (continuous_fst.comp
+      continuous_snd)).sub (continuous_fst.comp (continuous_snd.comp continuous_snd))))
+  have hζc : Continuous fun p : ℝ × Phase => ζ p.1 p.2 :=
+    hφc.comp (f := fun p : ℝ × Phase => ((cl p.1, t, p.2) : ℝ × ℝ × Phase))
+      ((hclc.comp continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
+  have hhb : ∀ s x y, |h s x y| ≤
+      (Cσ 1 * (N : ℝ) ^ (1 : ℝ) + Cσ 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
+    fun s x y => abs_hQ_le _ _ (hB (cl s) (Ioo_subset_Icc_self (hclm s))) hτb x y
+  have hWc := Wabs_continuous (vlasovMeasure g t) h ζ hc hζc hhb
+  have hζz : ∀ y : Phase, Continuous fun u => ζ u y := fun y =>
+    hζc.comp (f := fun u : ℝ => ((u, y) : ℝ × Phase)) (continuous_id.prodMk continuous_const)
+  have hG : Continuous fun u => Wabs (vlasovMeasure g t) h ζ u (ζ u z) (ζ u z') :=
+    hWc.comp (f := fun u : ℝ => ((u, ζ u z, ζ u z') : ℝ × Phase × Phase))
+      (continuous_id.prodMk ((hζz z).prodMk (hζz z')))
+  -- agreement on `[a, b]` (`μ_u = (φ_{u,t})_# μ_t`)
+  have heq : ∀ u ∈ Icc a b, Wabs (vlasovMeasure g t) h ζ u (ζ u z) (ζ u z') =
+      e.ctx.Ukernel (e.Ktau N) u (e.φ u t z) (e.φ u t z') := by
+    intro u hu
+    have hcu : cl u = u := hcl_eq u hu
+    have huI : u ∈ Ioo (-1 : ℝ) (T + 1) := hcu ▸ hclm u
+    have hψu : Continuous (score g u) := continuous_iff_continuousAt.2 fun w =>
+      (hψd u huI w).continuousAt.comp (f := fun w : Phase => ((u, w) : ℝ × Phase))
+        (continuous_const.prodMk continuous_id).continuousAt
+    have hpc : Continuous (φ u t) :=
+      hφc.comp (f := fun w : Phase => ((u, t, w) : ℝ × ℝ × Phase))
+        (continuous_const.prodMk (continuous_const.prodMk continuous_id))
+    have hcontr : Continuous fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 := by
+      unfold hQ
+      exact ((hψu.comp continuous_fst).sub (hψu.comp continuous_snd)).inner
+        (hτc.comp ((continuous_fst.comp continuous_fst).sub (continuous_fst.comp continuous_snd)))
+    have hm : Measurable fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 :=
+      hcontr.measurable
+    show Wabs (vlasovMeasure g t) h ζ u (ζ u z) (ζ u z') =
+      UQ (vlasovMeasure g u) (score g u) (e.Ktau N) (φ u t z) (φ u t z')
+    unfold UQ projFirst projSecond Wabs
+    simp only [hh, hζ, hcu]
+    rw [← hmap u]
+    have e1 : ∀ F : Phase → ℝ, AEStronglyMeasurable F ((vlasovMeasure g t).map (φ u t)) →
+        ∫ w, F w ∂((vlasovMeasure g t).map (φ u t)) = ∫ w, F (φ u t w) ∂(vlasovMeasure g t) :=
+      fun F hF => integral_map hpc.aemeasurable hF
+    have m1 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) w (φ u t z'))
+        ((vlasovMeasure g t).map (φ u t)) :=
+      (hcontr.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+    have m2 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) (φ u t z) w)
+        ((vlasovMeasure g t).map (φ u t)) :=
+      (hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+    have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (score g u) (e.Ktau N) w w'
+        ∂((vlasovMeasure g t).map (φ u t))) ((vlasovMeasure g t).map (φ u t)) := by
+      have := hm.stronglyMeasurable.integral_prod_right' (ν := (vlasovMeasure g t).map (φ u t))
+      exact this.aestronglyMeasurable
+    have e4 : ∀ w, ∫ w', hQ (score g u) (e.Ktau N) (φ u t w) w'
+        ∂((vlasovMeasure g t).map (φ u t)) =
+        ∫ w', hQ (score g u) (e.Ktau N) (φ u t w) (φ u t w') ∂(vlasovMeasure g t) := fun w =>
+      e1 (fun w' => hQ (score g u) (e.Ktau N) (φ u t w) w')
+        ((hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
+    rw [e1 _ m1, e1 _ m2, e1 _ m3]
+    simp only [e4]
+  refine hG.continuousAt.congr ?_
+  filter_upwards [Icc_mem_nhds (show a < u₀ by linarith [hu₀.1])
+    (show u₀ < b by linarith [hu₀.2])] with u hu
+  exact heq u hu
+
 /-- **The fixed-time identity at a regular point** (rev3 L1086-1101, L1286-1292, L1313-1318,
 L1509-1517; B.2.1 (c)): at a regular point `(t, Z)` (`regSet`) where the cutoff of `eq:inverse` is
 one near `t` along the trajectory (`CutoffNear`), with `Z̃ = tl t Z` and `e = eVelPath` along
@@ -370,8 +605,8 @@ derivative `≤ M₀`); `P = P_0(Z̃(s)) - T_1(s, Ψ_{s-t}Z, Z̃(s))`; `taylor_i
 the cutoff is one, so `ṽ = v + d(Z̃)` and `ei_decomposition` gives `eq:res`; the derivative of the
 path is `shiftedVel` (positions move with `v = ṽ - d`, velocities by definition of `e`); `ExtraDiff`
 makes `P_0` differentiable at `(t, Z̃)` and the product rule with `pair_derivative` (whose `hU` is
-the continuity of `u ↦ U^{K^τ}_u` along characteristics) gives `DP0Expand`.  Risk H (needs the
-global continuity hypothesis `hU` of `pair_derivative`, see the report). -/
+the continuity of `u ↦ U^{K^τ}_u` along characteristics on `(-1, T+1) ⊇ (t - δ, t + l + δ)`,
+`continuousOn_Ukernel_char`, `l ≤ 1`) gives `DP0Expand` (`hasDerivAt_P0_DP0Expand`). -/
 theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
@@ -384,7 +619,144 @@ theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ →
     longRcal ω f e.g Kε t Z - flowDerivCap Kε (e.Pfull N tl) M₀ t Z =
       e.taylorRHS t (tl t Z) (e.dRow N t (tl t Z)) (fun i => e.eVelPath (shiftPath Ψ tl t Z) t i) -
         e.DP0Expand N t (tl t Z) (fun i => e.eVelPath (shiftPath Ψ tl t Z) t i) := by
-  sorry
+  subst he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  -- basic facts
+  have hω' : ω = 1 ∨ ω = -1 := by
+    have := hD.ω_mem
+    simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using this
+  have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  obtain ⟨hgrp, -, -, -⟩ := hΨ.long_facts hε hS.kernel
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨hgC1, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨ht, hPd, hPb, hZtd, hX⟩ := hreg
+  have hExtra := hX hnear
+  simp only at ht hPd hPb hZtd
+  set Z₀ : Config N := Ψ (-t) Z with hZ₀
+  set Zt : ℝ → Config N := shiftPath Ψ tl t Z with hZt
+  set ev : Fin N → Pos := fun i => e.eVelPath Zt t i with hev
+  have hΨZ₀ : ∀ s, Ψ s Z₀ = Ψ (s - t) Z := fun s => by
+    rw [hZ₀, ← hgrp, sub_eq_add_neg]
+  have hΨt : Ψ t Z₀ = Z := by rw [hΨZ₀, sub_self, hΨ.zero]
+  have hZtt : Zt t = tl t Z := by simp only [hZt, shiftPath, sub_self, hΨ.zero]
+  have hZtΨ : ∀ s, Zt s = tl s (Ψ s Z₀) := fun s => by simp only [hZt, shiftPath, hΨZ₀]
+  -- near `t` the change of variables has cutoff one
+  have hnearZ : ∀ᶠ s in 𝓝 t, ∀ i, (Zt s i).1 = (Ψ s Z₀ i).1 ∧
+      (Zt s i).2 = (Ψ s Z₀ i).2 + e.dRow N s (Zt s) i := by
+    filter_upwards [hnear, Ioo_mem_nhds ht.1 ht.2] with s hs hsI i
+    have h1 := ((htl s (Ioo_subset_Icc_self hsI) (Ψ (s - t) Z)).2 i)
+    rw [hs, one_smul] at h1
+    rw [hΨZ₀]
+    exact h1
+  -- `eq:res` (B.4.1)
+  have hres : e.ResidualEq N t (Zt t) ev :=
+    ei_decomposition e N hS.two_le hS.sol hS.char hD.profile C₀ hS.kernel Ψ hΨ Z₀ Zt t hnearZ
+      hZtd (fun i k hik => by rw [hZtt]; exact hExtra.2.2 i k hik)
+  -- `g > 0` and `g_s ∘ φ_{s,t} = g_t`
+  have hT0 : (0 : ℝ) ∈ Icc (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith [hD.T_pos]⟩
+  have hpos : ∀ s z, 0 < e.g s z := fun s z => by
+    have h0 := (hbt 0 hT0).2.1 (φ 0 s z)
+    rw [referenceDensity, hS.char.self] at h0
+    exact h0
+  have htr : ∀ s r z, e.g s (e.φ s r z) = e.g r z := fun s r z => by
+    show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
+    rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char 0 s r z]
+  -- the derivative of the `T_1` term (B.4.11)
+  have hT1 := taylor_identity e N hS.sol hS.char hgC1 hpos htr Ψ hΨ Z₀ Zt t
+    (hnearZ.mono fun s hs i => (hs i).1) hZtd
+    (fun i => hψd t ⟨by linarith [ht.1], by linarith [ht.2]⟩ _)
+  have hdv : (fun i => (Zt t i).2 - (Ψ t Z₀ i).2) = e.dRow N t (Zt t) := by
+    funext i
+    rw [(hnearZ.self_of_nhds i).2]
+    abel
+  rw [hdv, hΨt] at hT1
+  -- the derivative of `P` along the flow is `Q`
+  have hγ : HasDerivAt (fun s : ℝ => ((s, Ψ s Z₀) : ℝ × Config N))
+      ((1 : ℝ), particleField Kε (Ψ t Z₀)) t := (hasDerivAt_id t).prodMk (hΨ.deriv Z₀ t)
+  rw [hΨt] at hγ
+  have hPf := hPd.hasFDerivAt.comp_hasDerivAt_of_eq t hγ
+    (show ((t, Z) : ℝ × Config N) = (fun s : ℝ => ((s, Ψ s Z₀) : ℝ × Config N)) t by
+      simp only [hΨt])
+  have hQ : flowDerivCap Kε (e.Pfull N tl) M₀ t Z =
+      fderiv ℝ (fun q : ℝ × Config N => e.Pfull N tl q.1 q.2) (t, Z) (1, particleField Kε Z) := by
+    unfold flowDerivCap
+    split_ifs with h
+    · rfl
+    · exact absurd ⟨hPd, hPb⟩ h
+  -- the derivative of the path is the shifted velocity field
+  have hZder : HasDerivAt Zt (e.shiftedVel N t (Zt t) ev) t := by
+    have h := hZtd.hasDerivAt
+    have hΨd := hΨ.deriv Z₀ t
+    rw [hΨt] at hΨd
+    convert h using 1
+    funext i
+    have hi : HasDerivAt (fun s => Zt s i) (deriv Zt t i) t := hasDerivAt_pi.1 h i
+    have hΨi : HasDerivAt (fun s => Ψ s Z₀ i) (particleField Kε Z i) t := hasDerivAt_pi.1 hΨd i
+    have h1 := (hasFDerivAt_fst (𝕜 := ℝ) (p := Zt t i)).comp_hasDerivAt t hi
+    have h2 := (hasFDerivAt_snd (𝕜 := ℝ) (p := Zt t i)).comp_hasDerivAt t hi
+    have h1' := (hasFDerivAt_fst (𝕜 := ℝ) (p := Ψ t Z₀ i)).comp_hasDerivAt t hΨi
+    have e1 : (deriv Zt t i).1 = (Z i).2 :=
+      h1.unique (h1'.congr_of_eventuallyEq (hnearZ.mono fun s hs => (hs i).1))
+    have e2 : deriv (fun s => (Zt s i).2) t = (deriv Zt t i).2 := h2.deriv
+    have hv := (hnearZ.self_of_nhds i).2
+    rw [hΨt] at hv
+    refine Prod.ext ?_ ?_
+    · show (Zt t i).2 - e.dRow N t (Zt t) i = (deriv Zt t i).1
+      rw [e1, hv]
+      abel
+    · show selfField e.ω e.f t (Zt t i).1 + ev i = (deriv Zt t i).2
+      simp only [hev, PairEnv.eVelPath, e2]
+      abel
+  -- hence the derivative of `P_0` along the path
+  have hP0a : HasDerivAt (fun s => e.P0 N s (Zt s))
+      (fderiv ℝ (fun q : ℝ × Config N => e.Pfull N tl q.1 q.2) (t, Z) (1, particleField Kε Z) +
+        (e.taylorRHS t (Zt t) (e.dRow N t (Zt t)) ev - longRcal e.ω e.f e.g e.Kε t Z)) t := by
+    refine (hPf.add hT1).congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)
+    simp only [Pi.add_apply, Function.comp_apply, PairEnv.Pfull, hZtΨ s]
+    ring
+  -- `0 < l ≤ 1` for `l = m, τ`
+  have hL1 : 1 ≤ lScale N := fixedCore_one_le_lScale (by have := hS.two_le; omega)
+  have hy : 0 ≤ yExp β := by unfold yExp; linarith [hD.β_mem.1]
+  have hl : ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) → 0 < l ∧ l ≤ 1 := by
+    rintro l (rfl | rfl)
+    · refine ⟨Real.rpow_pos_of_pos (by linarith) _, Real.rpow_le_one_of_one_le_of_nonpos hL1 ?_⟩
+      have : (21 + 3 * yExp β) / 2 ≤ eZero β := le_max_right _ _
+      unfold eExp
+      linarith [hD.κ_mem.1]
+    · refine ⟨Real.rpow_pos_of_pos (by linarith) _, Real.rpow_le_one_of_one_le_of_nonpos hL1 ?_⟩
+      have h1 : aStar β ≤ aZero β := le_max_left _ _
+      have h2 : 0 < aStar β := by unfold aStar; linarith
+      unfold gammaExp
+      linarith [hD.κ_mem.1]
+  -- continuity of `U` along the characteristics near `[t, t + l]`
+  have hU : ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) → ∀ i j : Fin N,
+      ∃ δ > 0, ContinuousOn
+        (fun u => e.ctx.Ukernel (e.Ktau N) u (e.φ u t (Zt t i)) (e.φ u t (Zt t j)))
+        (Ioo (t - δ) (t + l + δ)) := by
+    intro l hl' i j
+    obtain ⟨-, hl1⟩ := hl l hl'
+    refine ⟨min (t + 1) (T - t), lt_min (by linarith [ht.1]) (by linarith [ht.2]), ?_⟩
+    refine (PairEnv.continuousOn_Ukernel_char hD hS e he
+      ⟨by linarith [ht.1], by linarith [ht.2]⟩ (Zt t i) (Zt t j)).mono ?_
+    intro u hu
+    have h1 := min_le_left (t + 1) (T - t)
+    have h2 := min_le_right (t + 1) (T - t)
+    exact ⟨by linarith [hu.1], by linarith [hu.2]⟩
+  -- `𝔇_N P_0` by the product rule and `pair_derivative` (B.4.12)
+  have hP0b := e.hasDerivAt_P0_DP0Expand hZder (fun i => by rw [hZtt]; exact hExtra.2.1 i)
+    (fun l hl' i j hij => by
+      have hd : DifferentiableAt ℝ (fun q : ℝ × Config N => e.primP N l q.1 (q.2 i) (q.2 j))
+          (t, Zt t) := by
+        rw [hZtt]; exact hExtra.1 l hl' i j hij.ne
+      exact ⟨hd, pair_derivative e N hS.two_le hS.sol hS.char hS.kernel l (hl l hl').1 t (Zt t)
+        ev i j hij.ne hd (hU l hl' i j)⟩)
+  have huniq := hP0a.unique hP0b
+  rw [hZtt] at hres huniq
+  refine ⟨hres, ?_⟩
+  rw [hQ]
+  linarith
 
 /-- `|K_ε(x)| ≤ max(C₀, 1) ε⁻²` for a cutoff kernel (as `IsCutoffKernel.norm_le_of_long`, which
 lives downstream of this file). -/
