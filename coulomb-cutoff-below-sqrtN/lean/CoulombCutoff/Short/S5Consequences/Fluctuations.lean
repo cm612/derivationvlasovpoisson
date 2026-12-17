@@ -158,12 +158,56 @@ noncomputable def sampleFluctVector (f : ℝ → Phase → ℝ) {m : ℕ}
     (b : Fin m → ℝ → Phase → ℝ) (N : ℕ) (x : ℕ → Phase) : EuclideanSpace ℝ (Fin m) :=
   if 2 ≤ N then fluctVector f (Φ N) t φ (firstN N x) else initialFluctVector f b N x
 
+/-- `firstN N` is measurable (A.S5.11 helper). -/
+lemma measurable_firstN (N : ℕ) : Measurable (firstN N) :=
+  Measurable.of_eval fun _ => measurable_pi_apply _
+
+/-- The fluctuation vector is continuous in the initial configuration when the flow maps and the
+test functions are continuous (A.S5.11 helper). -/
+lemma continuous_fluctVector (f : ℝ → Phase → ℝ) {N m : ℕ} {Φ : ℝ → Config N → Config N}
+    (hΦ : ∀ s, Continuous (Φ s)) (t : Fin m → ℝ) {φ : Fin m → Phase → ℝ}
+    (hφ : ∀ k, Continuous (φ k)) : Continuous (fluctVector f Φ t φ) := by
+  unfold fluctVector fluctPairing fluctSum
+  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun k => continuous_const.mul
+    (continuous_finsetSum _ fun i _ =>
+      ((hφ k).comp ((continuous_apply i).comp (hΦ (t k)))).sub continuous_const))
+
+/-- `initialFluctVector` is the fluctuation vector of the identity flow at time `0` with test
+functions `b_k(0)` (A.S5.11 helper). -/
+lemma initialFluctVector_eq (f : ℝ → Phase → ℝ) {m : ℕ} (b : Fin m → ℝ → Phase → ℝ) (N : ℕ)
+    (x : ℕ → Phase) :
+    initialFluctVector f b N x =
+      fluctVector f (fun _ Z => Z) (fun _ => 0) (fun k => b k 0) (firstN N x) := rfl
+
+/-- An adjoint solution in `C²_b` is continuous at time `0` (A.S5.11 helper). -/
+lemma continuous_adjoint_zero {T : ℝ} (hT : 0 < T) {b : ℝ → Phase → ℝ}
+    (hb : ∃ Λ : ℝ, AdjointC2b T Λ b) : Continuous (b 0) := by
+  obtain ⟨Λ, h⟩ := hb
+  exact (h.contDiff 0 ⟨by linarith, by linarith⟩).continuous
+
+/-- An adjoint solution in `C²_b` is bounded at time `0` (A.S5.11 helper). -/
+lemma abs_adjoint_zero_le {T : ℝ} (hT : 0 < T) {Λ : ℝ} {b : ℝ → Phase → ℝ}
+    (hb : AdjointC2b T Λ b) (z : Phase) : |b 0 z| ≤ Λ := by
+  have h := hb.bound 0 ⟨by linarith, by linarith⟩ 0 (by norm_num) z
+  rwa [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h
+
+/-- The Euclidean norm is at most the `ℓ¹` norm (A.S5.11 helper). -/
+lemma norm_le_sum_abs_euclidean {m : ℕ} (v : EuclideanSpace ℝ (Fin m)) : ‖v‖ ≤ ∑ k, |v k| := by
+  have h0 : 0 ≤ ∑ k, |v k| := Finset.sum_nonneg fun k _ => abs_nonneg _
+  rw [EuclideanSpace.norm_eq, Real.sqrt_le_left h0]
+  simpa [Real.norm_eq_abs, sq_abs] using
+    Finset.sum_sq_le_sq_sum_of_nonneg (s := Finset.univ) (f := fun k => |v k|)
+      fun k _ => abs_nonneg _
+
 /-- A.S5.11 piece: the first `N` coordinates of an `f_in^{⊗ℕ}` sample have law
 `initialLaw fin N` (`Measure.pi_eq` on boxes and `Measure.infinitePi_pi`, or
 `Measure.infinitePi_map_restrict` transported along `Fin N ≃ range N`). -/
 theorem map_firstN_sampleLaw {fin : Phase → ℝ} [IsProbabilityMeasure (initialMeasure fin)]
     (N : ℕ) : (sampleLaw fin).map (firstN N) = initialLaw fin N := by
-  sorry
+  have h := Measure.map_infinitePi_infinitePi_of_inj (P := fun _ : ℕ => initialMeasure fin)
+    (f := (Fin.val : Fin N → ℕ)) Fin.val_injective
+  rw [Measure.infinitePi_eq_pi (μ := fun _ : Fin N => initialMeasure fin)] at h
+  exact h
 
 /-- A.S5.11 piece (ordinary multidimensional CLT, rev4 L827): `(⟨𝒵_N(0), b_k(0)⟩)_k` converges
 in distribution to `multivariateGaussian 0 S`, `S_{kl} = Cov_{μ_0}(b_k(0), b_l(0))`.
@@ -177,7 +221,60 @@ theorem clt_initialFluctVector {fin : Phase → ℝ} [IsProbabilityMeasure (init
     {b : Fin m → ℝ → Phase → ℝ} (hb : ∀ k, ∃ Λ : ℝ, AdjointC2b T Λ (b k)) :
     TendstoInDistribution (initialFluctVector f b) atTop id (fun _ => sampleLaw fin)
       (multivariateGaussian 0 (fluctCovMatrix f b)) := by
-  sorry
+  set μ0 := initialMeasure fin with hμ0
+  have hv : vlasovMeasure f 0 = μ0 := by rw [hμ0]; unfold vlasovMeasure initialMeasure; rw [h0]
+  have hb0 : ∀ k, Continuous (b k 0) := fun k => continuous_adjoint_zero hT (hb k)
+  -- the one-sample vector `F z = (b_k(0)(z))_k` and the i.i.d. sequence `X n x = F (x n)`
+  set F : Phase → EuclideanSpace ℝ (Fin m) := fun z => WithLp.toLp 2 (fun k => b k 0 z) with hF
+  have hFm : Measurable F := ((PiLp.continuous_toLp 2 _).comp (continuous_pi hb0)).measurable
+  set X : ℕ → (ℕ → Phase) → EuclideanSpace ℝ (Fin m) := fun n x => F (x n) with hX
+  have hmap : ∀ n, (sampleLaw fin).map (fun x : ℕ → Phase => x n) = μ0 := fun n =>
+    Measure.infinitePi_map_eval _ n
+  have hindep : iIndepFun X (sampleLaw fin) :=
+    iIndepFun_infinitePi (P := fun _ : ℕ => μ0) (X := fun _ => F) (fun _ => hFm)
+  have hident : ∀ n, IdentDistrib (X n) (X 0) (sampleLaw fin) (sampleLaw fin) := fun n =>
+    { aemeasurable_fst := (hFm.comp (measurable_pi_apply n)).aemeasurable
+      aemeasurable_snd := (hFm.comp (measurable_pi_apply 0)).aemeasurable
+      map_eq := by
+        rw [show X n = F ∘ (fun x => x n) from rfl, show X 0 = F ∘ (fun x => x 0) from rfl,
+          ← Measure.map_map hFm (measurable_pi_apply n),
+          ← Measure.map_map hFm (measurable_pi_apply 0), hmap, hmap] }
+  have hXmem : MemLp (X 0) 2 (sampleLaw fin) := by
+    refine MemLp.of_eval_piLp fun k => ?_
+    obtain ⟨Λ, hΛ⟩ := hb k
+    exact MemLp.of_bound ((hb0 k).measurable.comp (measurable_pi_apply 0)).aestronglyMeasurable Λ
+      (ae_of_all _ fun x => by simpa [X, F] using abs_adjoint_zero_le hT hΛ (x 0))
+  have hcov : ∀ i j, cov[(X 0 · i), (X 0 · j); sampleLaw fin] = fluctCovMatrix f b i j := by
+    intro i j
+    simp only [fluctCovMatrix, hv]
+    rw [← hmap 0, covariance_map (hb0 i).aestronglyMeasurable (hb0 j).aestronglyMeasurable
+      (measurable_pi_apply 0).aemeasurable]
+    rfl
+  have hclt := tendstoInDistribution_inv_sqrt_smul_sum_sub
+    (P' := multivariateGaussian 0 (fluctCovMatrix f b)) (Y := id) HasLaw.id hcov hXmem hindep
+    hident
+  have hmean : ∀ k, (∫ x, X 0 x ∂(sampleLaw fin)) k = ∫ z, b k 0 z ∂(vlasovMeasure f 0) := by
+    intro k
+    have h1 := (EuclideanSpace.proj (𝕜 := ℝ) k).integral_comp_comm
+      (hXmem.integrable (by norm_num))
+    simp only [EuclideanSpace.coe_proj] at h1
+    rw [← h1, hv, ← hmap 0, integral_map (measurable_pi_apply 0).aemeasurable
+      (hb0 k).aestronglyMeasurable]
+  have heq : initialFluctVector f b = fun (n : ℕ) x ↦ (√n)⁻¹ •
+      (∑ k ∈ Finset.range n, X k x - (n : ℝ) • ∫ y, X 0 y ∂(sampleLaw fin)) := by
+    funext n x
+    ext k
+    have hs : (√(n : ℝ))⁻¹ = (n : ℝ) ^ (-(1 / 2 : ℝ)) := by
+      rw [Real.sqrt_eq_rpow, Real.rpow_neg (Nat.cast_nonneg n)]
+    simp only [initialFluctVector, fluctPairing, fluctSum, PiLp.smul_apply, PiLp.sub_apply,
+      WithLp.ofLp_sum, Finset.sum_apply, PiLp.toLp_apply, smul_eq_mul, hmean, hs]
+    congr 1
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul]
+    congr 1
+    exact Fin.sum_univ_eq_sum_range (fun j => b k 0 (x j)) n
+  rw [heq]
+  exact hclt
 
 /-- A.S5.11 piece (rev4 L823-826): `sampleFluctVector - initialFluctVector → 0` in probability.
 Coordinatewise for `N ≥ 2`: `φ_k = b_k(t_k)` (terminal condition) turns coordinate `k` into
@@ -194,7 +291,56 @@ theorem sampleFluctVector_sub_tendstoInMeasure {ω : ℝ} (hω : ω ∈ ({1, -1}
     (hbΛ : ∀ k, ∃ Λ : ℝ, AdjointC2b T Λ (b k)) :
     TendstoInMeasure (sampleLaw fin) (sampleFluctVector f Φ t φ b - initialFluctVector f b)
       atTop 0 := by
-  sorry
+  rw [tendstoInMeasure_iff_norm]
+  intro ε hε
+  choose Λ hΛ using hbΛ
+  set δ : ℝ := ε / (m + 1) with hδdef
+  have hδ : 0 < δ := by positivity
+  -- the bad events of `fluct_increment_tendsto`, one per coordinate
+  set A : Fin m → (N : ℕ) → Set (Config N) := fun k N => {Z₀ | δ < (N : ℝ) ^ (-(1 / 2 : ℝ)) *
+    |fluctSum f (b k) (t k) (Φ N (t k) Z₀) - fluctSum f (b k) 0 Z₀|} with hA
+  have hAt : ∀ k, Tendsto (fun N : ℕ => initialLaw fin N (A k N)) atTop (𝓝 0) := fun k =>
+    fluct_increment_tendsto ω hω T hT c hc M B (Λ k) fin hfin f hf h0 (b k)
+      (hb k).toIsAdjointEquation (hΛ k) Φ hΦ (t k) (ht k) δ hδ
+  have hsum : Tendsto (fun N : ℕ => ∑ k, initialLaw fin N (A k N)) atTop (𝓝 0) := by
+    simpa using tendsto_finsetSum Finset.univ (fun k _ => hAt k)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
+    (Eventually.of_forall fun _ => zero_le) ?_
+  filter_upwards [eventually_ge_atTop 2] with N hN
+  have hsub : {x | ε ≤ ‖(sampleFluctVector f Φ t φ b - initialFluctVector f b) N x -
+      (0 : (ℕ → Phase) → EuclideanSpace ℝ (Fin m)) x‖} ⊆ ⋃ k, firstN N ⁻¹' A k N := by
+    intro x hx
+    simp only [Set.mem_ofPred_eq, Pi.sub_apply, Pi.zero_apply, sub_zero] at hx
+    by_contra hcon
+    simp only [Set.mem_iUnion, Set.mem_preimage, not_exists] at hcon
+    set v := sampleFluctVector f Φ t φ b N x - initialFluctVector f b N x with hvdef
+    -- coordinate `k` is `N^{-1/2}` times the increment of `fluctSum b_k`, by `b_k(t_k) = φ_k`
+    have hcoord : ∀ k, v k = (N : ℝ) ^ (-(1 / 2 : ℝ)) *
+        (fluctSum f (b k) (t k) (Φ N (t k) (firstN N x)) - fluctSum f (b k) 0 (firstN N x)) := by
+      intro k
+      have hterm := (hb k).terminal
+      simp only [hvdef, sampleFluctVector, hN, ite_true, initialFluctVector, fluctVector,
+        fluctPairing, PiLp.sub_apply]
+      rw [mul_sub]
+      congr 2
+      simp only [fluctSum, hterm]
+    have hk : ∀ k, |v k| ≤ δ := by
+      intro k
+      have h := hcon k
+      simp only [hA, Set.mem_ofPred_eq, not_lt] at h
+      rw [hcoord k, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ (-(1 / 2 : ℝ)))]
+      exact h
+    have h1 : ‖v‖ ≤ m * δ := (norm_le_sum_abs_euclidean v).trans
+      (by simpa using Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) => hk k)
+    have h2 : (m : ℝ) * δ < ε := by
+      rw [hδdef, mul_div_assoc', div_lt_iff₀ (by positivity)]
+      nlinarith
+    linarith
+  calc _ ≤ sampleLaw fin (⋃ k, firstN N ⁻¹' A k N) := measure_mono hsub
+    _ ≤ ∑ k, sampleLaw fin (firstN N ⁻¹' A k N) := measure_iUnion_fintype_le _ _
+    _ ≤ ∑ k, initialLaw fin N (A k N) := Finset.sum_le_sum fun k _ =>
+        (Measure.le_map_apply (measurable_firstN N).aemeasurable _).trans_eq
+          (by rw [map_firstN_sampleLaw])
 
 /-- A.S5.11 piece: the sample fluctuation vectors are measurable (`continuous_particleFlow`,
 continuity of `φ_k` and `b_k(0)`, measurability of `firstN`). -/
@@ -205,7 +351,20 @@ theorem aemeasurable_sampleFluctVector {ω : ℝ} {T : ℝ} (hT : 0 < T) {fin : 
     {t : Fin m → ℝ} {φ : Fin m → Phase → ℝ} (hφ : ∀ k, Continuous (φ k))
     {b : Fin m → ℝ → Phase → ℝ} (hbΛ : ∀ k, ∃ Λ : ℝ, AdjointC2b T Λ (b k)) (N : ℕ) :
     AEMeasurable (sampleFluctVector f Φ t φ b N) (sampleLaw fin) := by
-  sorry
+  refine Measurable.aemeasurable ?_
+  by_cases hN : 2 ≤ N
+  · have hc := continuous_particleFlow (hΦ N hN) (by omega)
+    have heq : sampleFluctVector f Φ t φ b N = fun x => fluctVector f (Φ N) t φ (firstN N x) :=
+      funext fun x => by simp [sampleFluctVector, hN]
+    rw [heq]
+    exact (continuous_fluctVector f (fun s => hc.comp (Continuous.prodMk_right s)) t
+      hφ).measurable.comp (measurable_firstN N)
+  · have heq : sampleFluctVector f Φ t φ b N = fun x =>
+        fluctVector f (fun _ Z => Z) (fun _ => 0) (fun k => b k 0) (firstN N x) :=
+      funext fun x => by simp [sampleFluctVector, hN, initialFluctVector_eq]
+    rw [heq]
+    exact (continuous_fluctVector f (Φ := fun _ (Z : Config N) => Z) (fun _ => continuous_id) _
+      fun k => continuous_adjoint_zero hT (hbΛ k)).measurable.comp (measurable_firstN N)
 
 /-- A.S5.11 piece: for `N ≥ 2`, integrals of `g(sampleFluctVector)` against `sampleLaw` are the
 integrals of `g(fluctVector)` against `initialLaw fin N` (`map_firstN_sampleLaw`,
@@ -219,7 +378,15 @@ theorem integral_sampleFluctVector {ω : ℝ} {fin : Phase → ℝ}
     (g : BoundedContinuousFunction (EuclideanSpace ℝ (Fin m)) ℝ) :
     ∫ x, g (sampleFluctVector f Φ t φ b N x) ∂(sampleLaw fin) =
       ∫ Z₀, g (fluctVector f (Φ N) t φ Z₀) ∂(initialLaw fin N) := by
-  sorry
+  have hc := continuous_particleFlow (hΦ N hN) (by omega)
+  have hv : Continuous (fluctVector f (Φ N) t φ) :=
+    continuous_fluctVector f (fun s => hc.comp (Continuous.prodMk_right s)) t hφ
+  have heq : ∀ x, sampleFluctVector f Φ t φ b N x = fluctVector f (Φ N) t φ (firstN N x) :=
+    fun x => by simp [sampleFluctVector, hN]
+  simp_rw [heq]
+  rw [← map_firstN_sampleLaw N]
+  exact (integral_map (measurable_firstN N).aemeasurable
+    (g.continuous.comp hv).aestronglyMeasurable).symm
 
 /-- Remark 7 holds (A.S5.11): the finite-dimensional statement (the `H^{-r}` path-space part is
 Stage B, D13). -/
