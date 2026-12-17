@@ -7,6 +7,7 @@ public import CoulombCutoff.Infra.Probability.BernsteinRow
 public import CoulombCutoff.Long.S2Law.Disjoint
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S3Shift.Domination
+public import CoulombCutoff.Long.S3Shift.HRowAux
 
 /-!
 # Exponential estimate for the linear term (rev3 §3.3)
@@ -256,7 +257,206 @@ theorem H_row_bound :
               Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
                 (bHatEnl (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
                   (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z i) (Z k) ≤ lScale N ^ (-c₀))} := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb
+  obtain ⟨cs, hcs, HS⟩ := qr_scales hD.beta_mem hD.kappa_mem
+  refine ⟨cs, cs, hcs, hcs, ?_⟩
+  intro σ hσ hσ₀ CΛ C₁ C₂ hC₁ A hA
+  obtain ⟨K1, N1, h1⟩ := bjEnl_row_one ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb cs hcs
+  obtain ⟨K2, N2, h2⟩ := bjEnl_row_two_b ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb cs hcs
+  obtain ⟨Ne, hNe⟩ := hrow_two_mul_le_exp hD.beta_mem hD.kappa_mem.1.le
+  set k1 := max K1 0 with hk1
+  set k2 := max K2 0 + 1 with hk2
+  have hk10 : 0 ≤ k1 := le_max_right _ _
+  have hk20 : 0 < k2 := by have := le_max_right K2 0; linarith
+  have hA0 : 0 ≤ A := by linarith
+  have hA1 : 0 ≤ A + 1 := by linarith
+  set Kbig : ℝ := 2 * CΛ ^ 2 * k1 ^ 2 + 4 * (A + 1) * (CΛ ^ 2 + 1) * k2 with hKbig
+  obtain ⟨Nq, hNq⟩ := eventually_le_lScale_rpow Kbig hcs
+  refine ⟨max (max N1 N2) (max (max Ne Nq) 2), ?_⟩
+  intro f φ hsol N hN t ht
+  have hN1 : N1 ≤ N := ((le_max_left _ _).trans (le_max_left _ _)).trans hN
+  have hN2 : N2 ≤ N := ((le_max_right _ _).trans (le_max_left _ _)).trans hN
+  have hNe' : Ne ≤ N :=
+    ((le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _))).trans hN
+  have hNq' : Nq ≤ N :=
+    ((le_max_right _ _).trans ((le_max_left _ _).trans (le_max_right _ _))).trans hN
+  have hN2' : 2 ≤ N := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
+  have hN1' : 1 ≤ N := by omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1'
+  have hNpos' : 0 < N := by omega
+  have := qr_referenceDensity_isProbability hD hsol hN2' ht
+  have hb1 := h1 f φ hsol N hN1 t ht
+  have hb2 := h2 f φ hsol N hN2 t ht
+  have hKq := hNq N hNq'
+  have h2N := hNe N hNe'
+  obtain ⟨hq1, hp1, -, -, hNm4, -, -, -, hpm3⟩ := HS N hN1'
+  have hφc := qr_phi_continuous hD.sign hsol
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  set ε := cutoffScale β N with hεd
+  set m := mLong β κ N with hmd
+  set p := pLong β κ N with hpd
+  set L := lScale N with hLd
+  set q := L ^ cs with hq
+  have hL1 : 1 ≤ L := lScale_one_le hN1'
+  have hL0 : 0 < L := by linarith
+  have hq0 : 0 < q := by linarith
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNpos _
+  have hm : 0 < m := Real.rpow_pos_of_pos hL0 _
+  have hp0 : 0 < p := by linarith
+  set iq := q⁻¹ with hiq
+  have hiq0 : 0 < iq := inv_pos.2 hq0
+  have hiq1 : iq ≤ 1 := inv_le_one_of_one_le₀ hq1
+  have hqiq : q * iq = 1 := mul_inv_cancel₀ hq0.ne'
+  rw [← inv_pow] at hNm4 hpm3
+  have hLc : L ^ (-cs) = iq := by rw [Real.rpow_neg hL0.le]
+  have hLσ0 : 0 ≤ L ^ σ := (Real.rpow_pos_of_pos hL0 _).le
+  have hLσ : L ^ σ ≤ q := Real.rpow_le_rpow_of_exponent_le hL1 hσ₀
+  set Λ := CΛ * L ^ σ with hΛ
+  have hΛ2 : Λ ^ 2 ≤ CΛ ^ 2 * q ^ 2 := by
+    rw [hΛ, mul_pow]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hLσ0 hLσ 2) (sq_nonneg _)
+  -- the enlarged kernel `b⁺ = B⁺ + J⁺`
+  set Lb : Phase → Phase → ℝ := fun z z' =>
+    cx.bPairEnl Cb ε N m t z z' + cx.jPairEnl Cb ε N m t z z' with hLb
+  have hmb : Measurable (Function.uncurry Lb) := (cx.qrMeasurable_enl_pair hφc t hm.le Cb ε N).2
+  have hLb0 : ∀ z z', 0 ≤ Lb z z' := fun z z' =>
+    add_nonneg (cx.qrBPairEnl_nonneg hCb.le hε.le N hm.le t z z')
+      (cx.qrJPairEnl_nonneg hCb.le hε.le N hm.le t z z')
+  have hLbs : ∀ z z', Lb z z' = Lb z' z := fun z z' => by
+    simp only [hLb]; rw [cx.bPairEnl_comm, cx.jPairEnl_comm]
+  -- `eq:bj` for `b⁺`, per centre
+  set X₁ : ℝ := k1 * q * m ^ 2 / (N : ℝ) ^ 1 with hX₁
+  set X₂ : ℝ := k2 * q * (m ^ 3 / ε ^ 2) / (N : ℝ) ^ 2 with hX₂
+  have hX₁0 : 0 ≤ X₁ := by positivity
+  have hX₂0 : 0 < X₂ := by positivity
+  have hrow1 : ∀ z, ∫⁻ w, ENNReal.ofReal (Lb z w) ∂μ ≤ ENNReal.ofReal X₁ := by
+    have hR := hrow_le_ofReal_div (Y := rowNormOne μ Lb) (X := k1 * q * m ^ 2) hNpos' 1
+      (by
+        rw [pow_one]
+        refine hb1.trans (ENNReal.ofReal_le_ofReal ?_)
+        gcongr
+        exact le_max_left _ _)
+    exact fun z => (qr_lintegral_le_rowNormOne μ Lb hLb0 z).trans hR
+  have hrow2 : ∀ z, ∫⁻ w, ENNReal.ofReal (Lb z w ^ 2) ∂μ ≤ ENNReal.ofReal X₂ := by
+    have hR := hrow_le_ofReal_div (Y := rowNorm μ Lb ^ 2) (X := k2 * q * (m ^ 3 / ε ^ 2)) hNpos' 2
+      (by
+        refine hb2.trans (ENNReal.ofReal_le_ofReal ?_)
+        gcongr
+        linarith [le_max_left K2 0])
+    exact fun z => (qr_lintegral_sq_le_rowNorm μ Lb
+      (fun z => (hmb.comp measurable_prodMk_left : Measurable ((Function.uncurry Lb) ∘ Prod.mk z)))
+      z).trans hR
+  -- the enlarged `H⁺ = N Λ² ∫ b⁺ b⁺ dμ`
+  set Hp := Hker μ N (bHatEnl cx Cb ε Λ N m t) with hHp
+  have hH : ∀ y y', Hp y y' = N * Λ ^ 2 * ∫ z, Lb z y * Lb z y' ∂μ := by
+    intro y y'
+    simp only [hHp, Hker, bHatEnl]
+    rw [show (N : ℝ) * Λ ^ 2 * ∫ z, Lb z y * Lb z y' ∂μ =
+      N * ∫ z, Λ ^ 2 * (Lb z y * Lb z y') ∂μ by rw [integral_const_mul]; ring]
+    congr 1
+    refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
+    simp only [hLb]; ring
+  have hHm : Measurable (Function.uncurry Hp) := by
+    have e : Function.uncurry Hp =
+        fun p : Phase × Phase => (N : ℝ) * Λ ^ 2 * ∫ z, Lb z p.1 * Lb z p.2 ∂μ :=
+      funext fun p => hH p.1 p.2
+    rw [e]
+    exact (hrow_measurable_kernel μ Lb hmb).const_mul _
+  -- supremum `≾ m³/(N ε²)`
+  set bb : ℝ := N * (Λ ^ 2 + 1) * (2 * X₂) with hbb
+  have hbb0 : 0 < bb := by positivity
+  have hH0 : ∀ y y', Hp y y' ∈ Set.Icc (0 : ℝ) bb := by
+    intro y y'
+    rw [hH]
+    have hG0 := hrow_kernel_nonneg μ Lb hLb0 y y'
+    have hG2 := hrow_kernel_le_sq μ Lb hmb hLb0 hLbs hX₂0.le hrow2 y y'
+    refine ⟨mul_nonneg (by positivity) hG0, ?_⟩
+    calc (N : ℝ) * Λ ^ 2 * ∫ z, Lb z y * Lb z y' ∂μ ≤ N * Λ ^ 2 * (2 * X₂) := by gcongr
+      _ ≤ bb := by
+          rw [hbb]
+          gcongr
+          linarith
+  -- row integral `≾ m⁴/N`
+  set aa : ℝ := Λ ^ 2 * (k1 * q * m ^ 2) ^ 2 with haa
+  have hmean : ∀ y, ((N - 1 : ℕ) : ℝ) * ∫ y', Hp y y' ∂μ ≤ aa := by
+    intro y
+    have e : ∫ y', Hp y y' ∂μ = N * Λ ^ 2 * ∫ y', (∫ z, Lb z y * Lb z y' ∂μ) ∂μ := by
+      rw [← integral_const_mul]
+      exact integral_congr_ae (Filter.Eventually.of_forall fun y' => hH y y')
+    rw [e]
+    have hR := hrow_kernel_row_le μ Lb hmb hLb0 hLbs hX₁0 hrow1 y
+    have hR0 : 0 ≤ ∫ y', (∫ z, Lb z y * Lb z y' ∂μ) ∂μ :=
+      integral_nonneg fun y' => hrow_kernel_nonneg μ Lb hLb0 y y'
+    have hN1le : ((N - 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.sub_le N 1
+    have hpos : 0 ≤ (N : ℝ) * Λ ^ 2 * ∫ y', (∫ z, Lb z y * Lb z y' ∂μ) ∂μ :=
+      mul_nonneg (by positivity) hR0
+    calc ((N - 1 : ℕ) : ℝ) * ((N : ℝ) * Λ ^ 2 * ∫ y', (∫ z, Lb z y * Lb z y' ∂μ) ∂μ)
+        ≤ (N : ℝ) * ((N : ℝ) * Λ ^ 2 * ∫ y', (∫ z, Lb z y * Lb z y' ∂μ) ∂μ) :=
+          mul_le_mul_of_nonneg_right hN1le hpos
+      _ ≤ (N : ℝ) * ((N : ℝ) * Λ ^ 2 * X₁ ^ 2) := by gcongr
+      _ = aa := by
+          rw [haa, hX₁, pow_one]
+          field_simp
+  -- Bernstein for every row
+  have hB := hrow_bernstein_rows μ Hp bb hbb0 hHm hH0 aa hmean ((A + 1) * p) (by positivity)
+  -- `2 (a + A' p b) ≪ 1`
+  have hm4 : m ^ 4 ≤ iq ^ 8 := by
+    have : m ^ 4 ≤ (N : ℝ) * m ^ 4 :=
+      le_mul_of_one_le_left (by positivity) (by exact_mod_cast hN1')
+    linarith
+  have ta : aa ≤ CΛ ^ 2 * k1 ^ 2 * iq ^ 4 := by
+    calc aa = Λ ^ 2 * (k1 ^ 2 * q ^ 2 * m ^ 4) := by rw [haa]; ring
+      _ ≤ (CΛ ^ 2 * q ^ 2) * (k1 ^ 2 * q ^ 2 * iq ^ 8) := by gcongr
+      _ = CΛ ^ 2 * k1 ^ 2 * iq ^ 4 * (q * iq) ^ 4 := by ring
+      _ = CΛ ^ 2 * k1 ^ 2 * iq ^ 4 := by rw [hqiq]; ring
+  have tb : (A + 1) * p * bb ≤ 2 * (A + 1) * (CΛ ^ 2 + 1) * k2 * iq ^ 4 := by
+    have e : (A + 1) * p * bb =
+        2 * (A + 1) * (Λ ^ 2 + 1) * k2 * q * (p * (m ^ 3 / ε ^ 2) / N) := by
+      rw [hbb, hX₂]
+      field_simp
+    rw [e]
+    have hΛ1 : Λ ^ 2 + 1 ≤ (CΛ ^ 2 + 1) * q ^ 2 := by
+      have : 1 ≤ q ^ 2 := one_le_pow₀ hq1
+      linarith
+    calc 2 * (A + 1) * (Λ ^ 2 + 1) * k2 * q * (p * (m ^ 3 / ε ^ 2) / N)
+        ≤ 2 * (A + 1) * ((CΛ ^ 2 + 1) * q ^ 2) * k2 * q * iq ^ 8 := by gcongr
+      _ = 2 * (A + 1) * (CΛ ^ 2 + 1) * k2 * iq ^ 4 * (iq * (q * iq) ^ 3) := by ring
+      _ ≤ 2 * (A + 1) * (CΛ ^ 2 + 1) * k2 * iq ^ 4 * 1 := by
+          rw [hqiq, one_pow, mul_one]
+          exact mul_le_mul_of_nonneg_left hiq1 (by positivity)
+      _ = 2 * (A + 1) * (CΛ ^ 2 + 1) * k2 * iq ^ 4 := mul_one _
+  have hkey : 2 * (aa + (A + 1) * p * bb) ≤ L ^ (-cs) := by
+    rw [hLc]
+    have hK : Kbig * iq ≤ 1 := by
+      calc Kbig * iq ≤ q * iq := mul_le_mul_of_nonneg_right hKq hiq0.le
+        _ = 1 := hqiq
+    have hiq3 : iq ^ 3 ≤ iq := by
+      calc iq ^ 3 = iq * iq ^ 2 := by ring
+        _ ≤ iq * 1 := mul_le_mul_of_nonneg_left (pow_le_one₀ hiq0.le hiq1) hiq0.le
+        _ = iq := mul_one _
+    calc 2 * (aa + (A + 1) * p * bb) ≤ Kbig * iq ^ 4 := by rw [hKbig]; linarith
+      _ = (Kbig * iq) * iq ^ 3 := by ring
+      _ ≤ 1 * iq ^ 3 := mul_le_mul_of_nonneg_right hK (by positivity)
+      _ ≤ iq := by rw [one_mul]; exact hiq3
+  unfold ParamExceptionalAt
+  refine (measure_mono ?_).trans (hB.trans ?_)
+  · intro Z hZ
+    obtain ⟨-, hZ⟩ := hZ
+    intro hall
+    exact hZ fun i => (hall i).le.trans hkey
+  · rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have e : Real.exp (-((A + 1) * p)) = Real.exp (-(A * p)) * Real.exp (-p) := by
+      rw [← Real.exp_add]; ring_nf
+    rw [e]
+    have hNe1 : (N : ℝ) * Real.exp (-p) ≤ 1 := by
+      rw [Real.exp_neg, ← div_eq_mul_inv, div_le_one (Real.exp_pos _)]
+      linarith
+    calc (N : ℝ) * (Real.exp (-(A * p)) * Real.exp (-p)) =
+          Real.exp (-(A * p)) * ((N : ℝ) * Real.exp (-p)) := by ring
+      _ ≤ Real.exp (-(A * p)) * 1 := mul_le_mul_of_nonneg_left hNe1 (Real.exp_pos _).le
+      _ = Real.exp (-(A * p)) := mul_one _
 
 /-- **From the good set to the image** (rev3 L1043-1047 with L1008-1010; B.3.9): if `Z` is good
 (`ShiftGood` with exponent `c₀`, and the enlarged `H⁺` rows at `Z` are `≤ L^{-c₀}`), and
