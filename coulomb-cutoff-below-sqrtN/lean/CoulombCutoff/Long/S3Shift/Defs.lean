@@ -36,9 +36,12 @@ constant `C` of `B, J` is a free parameter; `shift_domination` shows that a suit
 The path integrals use `intervalIntegral` (`0 ≤ m`); for `i = k` the pair functions are used only
 through the row sums, which omit the diagonal (`Finset.univ.erase i`).
 
+Note: `shift_domination` and `shift_domination_deriv` live in `Domination.lean` (their proofs need
+`InverseAux.lean`, which imports this file); the statements are unchanged.
+
 Main declarations: `AvgCtx.shiftK`, `AvgCtx.dPair`, `AvgCtx.aPair`, `AvgCtx.bPair`,
 `AvgCtx.jPair`, `AvgCtx.bPlusPair`, `AvgCtx.bPairEnl`, `AvgCtx.jPairEnl`, `velocityShift`,
-`shiftInverse`, `shift_domination`, `dPair_transport`.
+`shiftInverse`, `dPair_transport`.
 -/
 
 @[expose] public section
@@ -293,88 +296,6 @@ theorem AvgCtx.jPair_mono (c : AvgCtx) {Cb Cb' ε : ℝ} (hCb : Cb ≤ Cb') (hε
       · exact le_rfl
   exact mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hCb hm) (Nat.cast_nonneg N)) hI
-
-/-- **Derivative part of the domination** (rev3 L956-958, B.3.3): there are `C`, `N₀` such that
-`|∇_v d_{ik}| + m |∇_x d_{ik}| ≤ J_{ik}` in either variable, with `m = mLong`, `ε = cutoffScale`.
-Route (rev3 L956-958; rev4 A.S4.1 `dvFlow_approx`): `∂_{(x,v)} d = -(1/N) ∫₀^m (1 - s/m) DK^m(R_{-s})
-∂_{(x,v)} R_{-s} ds`; the flow satisfies `|∂_v x_{-s}| ≤ 2 s`, `|∂_x x_{-s}| ≤ 2` for `s ≤ m`
-(Gronwall for the variational equation, `|∇E| ≤ C` from `VPBoundsLong.fderiv_field_le`, as in
-`AvgCtx.pathAt_antiLip_gen`); `K_ε` is only Lipschitz, so one works with the local Lipschitz bound
-`|K^m(x) - K^m(y)| ≲ (ε + |x|)^{-3} |x - y|` for `|x - y| ≤ (ε + |x|)/2`, `|x| ≤ 4m` (from
-`IsCutoffKernel` for `|x| < 2ε`, and the smoothness of `K` outside) and bounds `‖fderiv‖` by the
-local Lipschitz constant at differentiability points (`fderiv = 0` elsewhere). The support of `K^m`
-is `|x| ≤ 2m`, the indicator in `J_{ik}` is `|R| ≤ 4m`, which absorbs the perturbation of `R`.
-RISK: high (flow derivative estimate and local Lipschitz bookkeeping). -/
-theorem shift_domination_deriv :
-    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
-    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ C₀ : ℝ,
-    ∃ Cb : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
-    ∀ N : ℕ, N₀ ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
-    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
-      (let c := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ
-       (‖fderiv ℝ (fun v : Pos => c.dPair Kε N (mLong β κ N) t (z.1, v) z') z.2‖ +
-            mLong β κ N *
-              ‖fderiv ℝ (fun x : Pos => c.dPair Kε N (mLong β κ N) t (x, z.2) z') z.1‖ ≤
-          c.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z') ∧
-        (‖fderiv ℝ (fun v : Pos => c.dPair Kε N (mLong β κ N) t z (z'.1, v)) z'.2‖ +
-            mLong β κ N *
-              ‖fderiv ℝ (fun x : Pos => c.dPair Kε N (mLong β κ N) t z (x, z'.2)) z'.1‖ ≤
-          c.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z')) := by
-  sorry
-
-/-- **Domination** (rev3 L956-958, R3.3.3; B.3.3): for a datum, `C₀` and `χ` there are a
-constant `C` (the `C` of `B_{ik}, J_{ik}`) and `N₀` such that for `N ≥ N₀`, `t ∈ [0, T]`, every
-solution, `K_ε` of the class `eq:core` and pair of phase points, with `m = mLong`,
-`ε = cutoffScale`: `|d_{ik}| + m |A_{ik}| ≤ B_{ik}`, and the derivatives of `d_{ik}` in the
-velocity and position of either point satisfy `|∇_v d| + m |∇_x d| ≤ J_{ik}` (operator norms). -/
-theorem shift_domination :
-    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
-    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ C₀ : ℝ,
-    ∃ Cb : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
-    ∀ N : ℕ, N₀ ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
-    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
-      (let c := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ
-       ‖c.dPair Kε N (mLong β κ N) t z z'‖ + mLong β κ N * ‖c.aPair Kε N (mLong β κ N) t z z'‖ ≤
-          c.bPair Cb (cutoffScale β N) N (mLong β κ N) t z z' ∧
-        (‖fderiv ℝ (fun v : Pos => c.dPair Kε N (mLong β κ N) t (z.1, v) z') z.2‖ +
-            mLong β κ N *
-              ‖fderiv ℝ (fun x : Pos => c.dPair Kε N (mLong β κ N) t (x, z.2) z') z.1‖ ≤
-          c.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z') ∧
-        (‖fderiv ℝ (fun v : Pos => c.dPair Kε N (mLong β κ N) t z (z'.1, v)) z'.2‖ +
-            mLong β κ N *
-              ‖fderiv ℝ (fun x : Pos => c.dPair Kε N (mLong β κ N) t z (x, z'.2)) z'.1‖ ≤
-          c.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z')) := by
-  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀
-  obtain ⟨Cb₂, N₂, h₂⟩ := shift_domination_deriv ω T β c κ W n fin ϕ Cg hD χ hχ C₀
-  have hβ : 1 / 2 ≤ β := hD.beta_mem.1
-  have hω : |ω| ≤ 1 := by
-    have h0 := hD.sign
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h0
-    rcases h0 with h | h <;> simp [h]
-  refine ⟨max (8 * max 1 |C₀|) Cb₂, max N₂ 1, ?_⟩
-  intro f φ hsol N hN Kε hK t ht z z'
-  have hN2 : N₂ ≤ N := (le_max_left _ _).trans hN
-  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNpos _
-  have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNpos _) _
-  obtain ⟨hd1, hd2⟩ := h₂ f φ hsol N hN2 Kε hK t ht z z'
-  have hcont : Continuous fun s : ℝ =>
-      (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).relPos t (-s) z z' := by
-    have hpc : ∀ w : Phase, Continuous (fun s : ℝ => φ (t + s) t w) := fun w => by
-      have : Continuous (fun r : ℝ => φ r t w) :=
-        continuous_iff_continuousAt.2 fun r => (hsol.characteristic.deriv t w r).continuousAt
-      exact this.comp (continuous_const.add continuous_id)
-    exact (continuous_fst.comp ((hpc z).comp continuous_neg)).sub
-      (continuous_fst.comp ((hpc z').comp continuous_neg))
-  have hv := dPair_aPair_le (c := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) hχ hK hω hε
-    hm N t z z' hcont
-  refine ⟨hv.trans ?_, ?_, ?_⟩
-  · exact AvgCtx.bPair_mono _ (le_max_left _ _) hε.le N hm.le t z z'
-  · exact hd1.trans (AvgCtx.jPair_mono _ (le_max_right _ _) hε.le N hm.le t z z')
-  · exact hd2.trans (AvgCtx.jPair_mono _ (le_max_right _ _) hε.le N hm.le t z z')
 
 /-- **Transport identity** `D_0 d_{ik} = -K^m(x_i - x_k)/N + A_{ik}` (rev3 L1094-1095: "Let `D_0`
 denote differentiation along the Vlasov characteristics, including the time derivative.

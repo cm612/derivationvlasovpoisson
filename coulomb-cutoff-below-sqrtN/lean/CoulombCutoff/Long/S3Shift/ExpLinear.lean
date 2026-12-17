@@ -5,6 +5,8 @@ public import CoulombCutoff.Long.S3Shift.Bj
 public import CoulombCutoff.Infra.Probability.Laplace
 public import CoulombCutoff.Infra.Probability.BernsteinRow
 public import CoulombCutoff.Long.S2Law.Disjoint
+public import CoulombCutoff.Long.S3Shift.ShiftImageAux
+public import CoulombCutoff.Long.S3Shift.Domination
 
 /-!
 # Exponential estimate for the linear term (rev3 §3.3)
@@ -82,6 +84,84 @@ def ShiftImage (c : AvgCtx) (Kε : Pos → Pos) (μ : Measure Phase) (β κ Cb �
       Hker μ N (bHat c Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Zt i) (Zt k) ≤
         lScale N ^ (-c₀))}
 
+/-- **`H ≤ 9 H⁺`** (rev3 L1043-1047; B.3.9): if the relative paths of `(z, y₁), (z, y₂)` and
+`(z, y₁'), (z, y₂')` differ by at most `ε/4` on `[0, m]` for every `z`, then
+`H(y₁, y₂) ≤ 9 H⁺(y₁', y₂')` (`H` from `b̂`, `H⁺` from the enlarged `b̂⁺`; `μ` a probability
+measure, jointly continuous characteristics so that `H⁺` has a bounded measurable integrand). -/
+theorem Hker_bHat_le_nine (c : AvgCtx)
+    (hφ : Continuous fun p : ℝ × ℝ × Phase => c.φ p.1 p.2.1 p.2.2) {μ : Measure Phase}
+    [IsProbabilityMeasure μ] {Cb ε Λ : ℝ} (hCb : 0 ≤ Cb) (hε : 0 < ε) (N : ℕ) {m : ℝ}
+    (hm : 0 < m) (hεm : ε ≤ 16 * m) (t : ℝ) (y₁ y₂ y₁' y₂' : Phase)
+    (hd₁ : ∀ z : Phase, ∀ s ∈ Set.Icc (0 : ℝ) m,
+      ‖c.relPos t (-s) z y₁ - c.relPos t (-s) z y₁'‖ ≤ ε / 4)
+    (hd₂ : ∀ z : Phase, ∀ s ∈ Set.Icc (0 : ℝ) m,
+      ‖c.relPos t (-s) z y₂ - c.relPos t (-s) z y₂'‖ ≤ ε / 4) :
+    Hker μ N (bHat c Cb ε Λ N m t) y₁ y₂ ≤ 9 * Hker μ N (bHatEnl c Cb ε Λ N m t) y₁' y₂' := by
+  have hcont : ∀ z y : Phase, Continuous fun s : ℝ => c.relPos t (-s) z y := fun z y =>
+    (c.relPos_neg_continuous_joint hφ t y).comp (by fun_prop : Continuous fun s : ℝ => (s, z))
+  unfold Hker
+  rw [← mul_assoc, mul_comm 9 (N : ℝ), mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg N)
+  rw [← integral_const_mul]
+  -- the dominating function
+  set e : Phase → Phase → ℝ := bHatEnl c Cb ε Λ N m t with he
+  set Bd : ℝ := |Λ| * (Cb / N * (m * ε ^ (-(2 : ℝ))) + Cb * m / N * (m * ε ^ (-(3 : ℝ)))) with hBd
+  have heb : ∀ z y : Phase, |e z y| ≤ Bd := by
+    intro z y
+    simp only [he, bHatEnl, abs_mul]
+    refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
+    rw [abs_of_nonneg (add_nonneg (c.bPairEnl_nonneg hCb hε.le N hm.le t z y)
+      (c.jPairEnl_nonneg hCb hε.le N hm.le t z y))]
+    exact add_le_add (c.bPairEnl_le hCb hε N hm.le t z y (hcont z y))
+      (c.jPairEnl_le hCb hε N hm.le t z y (hcont z y))
+  have hem : ∀ y : Phase, Measurable fun z => e z y := fun y => by
+    simp only [he, bHatEnl]
+    exact ((c.measurable_bPairEnl hφ Cb ε N hm.le t y).add
+      (c.measurable_jPairEnl hφ Cb ε N hm.le t y)).const_mul _
+  have hint : Integrable (fun z => 9 * (e z y₁' * e z y₂')) μ := by
+    refine Integrable.const_mul ?_ _
+    refine Integrable.of_bound ((hem y₁').mul (hem y₂')).aestronglyMeasurable (Bd * Bd)
+      (Filter.Eventually.of_forall fun z => ?_)
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_mul (heb z y₁') (heb z y₂') (abs_nonneg _) ((abs_nonneg _).trans (heb z y₁'))
+  refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun z => ?_) hint
+    (Filter.Eventually.of_forall fun z => ?_)
+  · simp only [bHat]
+    have : Λ * (c.bPair Cb ε N m t z y₁ + c.jPair Cb ε N m t z y₁) *
+        (Λ * (c.bPair Cb ε N m t z y₂ + c.jPair Cb ε N m t z y₂)) =
+        (Λ * Λ) * ((c.bPair Cb ε N m t z y₁ + c.jPair Cb ε N m t z y₁) *
+          (c.bPair Cb ε N m t z y₂ + c.jPair Cb ε N m t z y₂)) := by ring
+    show 0 ≤ _
+    rw [this]
+    exact mul_nonneg (mul_self_nonneg _) (mul_nonneg
+      (add_nonneg (c.bPair_nonneg hCb hε.le N hm.le t _ _) (c.jPair_nonneg hCb hε.le N hm.le t _ _))
+      (add_nonneg (c.bPair_nonneg hCb hε.le N hm.le t _ _) (c.jPair_nonneg hCb hε.le N hm.le t _ _)))
+  · have h1 := c.pair_le_three_enl hCb hε N hm hεm t z y₁ z y₁' (hcont z y₁) (hcont z y₁')
+      (hd₁ z)
+    have h2 := c.pair_le_three_enl hCb hε N hm hεm t z y₂ z y₂' (hcont z y₂) (hcont z y₂')
+      (hd₂ z)
+    have a1 := add_nonneg (c.bPair_nonneg hCb hε.le N hm.le t z y₁)
+      (c.jPair_nonneg hCb hε.le N hm.le t z y₁)
+    have a2 := add_nonneg (c.bPair_nonneg hCb hε.le N hm.le t z y₂)
+      (c.jPair_nonneg hCb hε.le N hm.le t z y₂)
+    have b1 := add_nonneg (c.bPairEnl_nonneg hCb hε.le N hm.le t z y₁')
+      (c.jPairEnl_nonneg hCb hε.le N hm.le t z y₁')
+    have b2 := add_nonneg (c.bPairEnl_nonneg hCb hε.le N hm.le t z y₂')
+      (c.jPairEnl_nonneg hCb hε.le N hm.le t z y₂')
+    have key := mul_le_mul h1 h2 a2 (by positivity)
+    simp only [bHat, he, bHatEnl]
+    show Λ * _ * (Λ * _) ≤ 9 * (Λ * _ * (Λ * _))
+    have e1 : Λ * (c.bPair Cb ε N m t z y₁ + c.jPair Cb ε N m t z y₁) *
+        (Λ * (c.bPair Cb ε N m t z y₂ + c.jPair Cb ε N m t z y₂)) =
+        (Λ * Λ) * ((c.bPair Cb ε N m t z y₁ + c.jPair Cb ε N m t z y₁) *
+          (c.bPair Cb ε N m t z y₂ + c.jPair Cb ε N m t z y₂)) := by ring
+    have e2 : 9 * (Λ * (c.bPairEnl Cb ε N m t z y₁' + c.jPairEnl Cb ε N m t z y₁') *
+        (Λ * (c.bPairEnl Cb ε N m t z y₂' + c.jPairEnl Cb ε N m t z y₂'))) =
+        (Λ * Λ) * (3 * (c.bPairEnl Cb ε N m t z y₁' + c.jPairEnl Cb ε N m t z y₁') *
+          (3 * (c.bPairEnl Cb ε N m t z y₂' + c.jPairEnl Cb ε N m t z y₂'))) := by ring
+    rw [e1, e2]
+    exact mul_le_mul_of_nonneg_left key (mul_self_nonneg _)
+
 /-- **Choice of `b̂`** (rev3 L1041; B.3.9): for suitable `Cb`, `|h| ≤ C_Λ L^σ (B + J)`. -/
 theorem hShift_dominated :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
@@ -94,7 +174,69 @@ theorem hShift_dominated :
           (referenceDensity ϕ Cg W fin φ N) N (mLong β κ N) t z y| ≤
         bHat (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
           (CΛ * lScale N ^ σ) N (mLong β κ N) t z y := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀
+  obtain ⟨Cb₀, N₀, hdom⟩ := shift_domination ω T β c κ W n fin ϕ Cg hD χ hχ C₀
+  obtain ⟨C, Cσ, Csα, hR⟩ :=
+    referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier hD.mollifierConstant
+  refine ⟨max Cb₀ 1, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
+  intro σ hσ
+  refine ⟨max |Cσ (σ / 42)| 3, max N₀ 2, ?_⟩
+  intro f φ hsol N hN Kε hK t ht z y
+  have hN1 : N₀ ≤ N := (le_max_left _ _).trans hN
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL : 1 ≤ lScale N := lScale_one_le (by omega)
+  have hL0 : 0 < lScale N := by linarith
+  obtain ⟨-, -, hRt⟩ := hR f hsol.solution hsol.initial φ hsol.characteristic N hN2
+  obtain ⟨-, -, -, -, -, -, -, hscore, -⟩ := hRt t ⟨by linarith [ht.1, hD.time_pos],
+    by linarith [ht.2, hD.time_pos]⟩
+  have hψ : ‖score (referenceDensity ϕ Cg W fin φ N) t z‖ ≤ |Cσ (σ / 42)| * lScale N ^ σ := by
+    have h1 := (hscore (σ / 42) (by positivity) z)
+    have h2 : (N : ℝ) ^ (σ / 42) = lScale N ^ σ := by
+      rw [lScale, ← Real.rpow_mul hNp.le]; congr 1; ring
+    rw [h2] at h1
+    have h3 := (norm_nonneg (fderiv ℝ (score (referenceDensity ϕ Cg W fin φ N) t) z))
+    calc _ ≤ Cσ (σ / 42) * lScale N ^ σ := by linarith
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)
+  obtain ⟨hd1, hd2, -⟩ := hdom f φ hsol N hN1 Kε hK t ht z y
+  have hBle : cx.bPair Cb₀ (cutoffScale β N) N (mLong β κ N) t z y ≤
+      cx.bPair (max Cb₀ 1) (cutoffScale β N) N (mLong β κ N) t z y :=
+    cx.bPair_mono (le_max_left _ _) hε.le N hm.le t z y
+  have hJle : cx.jPair Cb₀ (cutoffScale β N) N (mLong β κ N) t z y ≤
+      cx.jPair (max Cb₀ 1) (cutoffScale β N) N (mLong β κ N) t z y :=
+    cx.jPair_mono (le_max_left _ _) hε.le N hm.le t z y
+  have hCb : 0 ≤ max Cb₀ 1 := (zero_le_one).trans (le_max_right _ _)
+  have hB0 := cx.bPair_nonneg hCb hε.le N hm.le t z y
+  have hJ0 := cx.jPair_nonneg hCb hε.le N hm.le t z y
+  have hdn : ‖cx.dPair Kε N (mLong β κ N) t z y‖ ≤
+      cx.bPair (max Cb₀ 1) (cutoffScale β N) N (mLong β κ N) t z y := by
+    have := mul_nonneg hm.le (norm_nonneg (cx.aPair Kε N (mLong β κ N) t z y))
+    linarith
+  have hDv : ‖fderiv ℝ (fun v : Pos => cx.dPair Kε N (mLong β κ N) t (z.1, v) y) z.2‖ ≤
+      cx.jPair (max Cb₀ 1) (cutoffScale β N) N (mLong β κ N) t z y := by
+    have := mul_nonneg hm.le (norm_nonneg (fderiv ℝ (fun x : Pos =>
+      cx.dPair Kε N (mLong β κ N) t (x, z.2) y) z.1))
+    linarith
+  have htr := abs_trace_le_three_mul_norm
+    (fderiv ℝ (fun v : Pos => cx.dPair Kε N (mLong β κ N) t (z.1, v) y) z.2)
+  have hin : |inner ℝ (score (referenceDensity ϕ Cg W fin φ N) t z)
+      (cx.dPair Kε N (mLong β κ N) t z y)| ≤
+      |Cσ (σ / 42)| * lScale N ^ σ * cx.bPair (max Cb₀ 1) (cutoffScale β N) N (mLong β κ N) t z y :=
+    (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul hψ hdn (norm_nonneg _) (by positivity))
+  have hLσ : 1 ≤ lScale N ^ σ := Real.one_le_rpow hL hσ.le
+  unfold hShift bHat
+  refine (abs_add_le _ _).trans ?_
+  have hmax1 : |Cσ (σ / 42)| ≤ max |Cσ (σ / 42)| 3 := le_max_left _ _
+  have hmax2 : (3 : ℝ) ≤ max |Cσ (σ / 42)| 3 := le_max_right _ _
+  have e1 : |Cσ (σ / 42)| * lScale N ^ σ ≤ max |Cσ (σ / 42)| 3 * lScale N ^ σ :=
+    mul_le_mul_of_nonneg_right hmax1 (by positivity)
+  have e2 : (3 : ℝ) ≤ max |Cσ (σ / 42)| 3 * lScale N ^ σ := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_right e1 hB0, mul_le_mul_of_nonneg_right e2 hJ0,
+    mul_le_mul_of_nonneg_right e1 hB0]
 
 /-- **Row sums of the enlarged `H`** (rev3 L1043-1050; B.3.9): "enlarge the majorants at the original
 points ... The enlarged kernel has row integral `≾ m⁴/N` and supremum `≾ m³/(N ε²)` by `eq:bj`.
@@ -143,7 +285,85 @@ theorem shiftImage_of_good :
             Z ∧
           Zt ∈ ShiftImage (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε
             (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) β κ Cb σ Cσ (c₀ / 2) C₁ C₂ CΛ t N := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb σ Cσ c₀ C₁ C₂ CΛ hc₀
+  obtain ⟨N₁, hN₁⟩ := relPos_disp ω T β c κ W n fin ϕ Cg hD χ
+  obtain ⟨cL, hcL, HL⟩ := largecost_inequalities hD.beta_mem hD.kappa_mem
+  obtain ⟨N₂, hN₂⟩ := eventually_le_lScale_rpow 16 hcL
+  obtain ⟨N₃, hN₃⟩ := eventually_le_lScale_rpow 9 (by linarith : 0 < c₀ / 2)
+  refine ⟨max (max N₁ N₂) (max N₃ 2), ?_⟩
+  intro f φ hsol N hN Kε hK t ht Z Zt hgood hH hZt hη
+  have hN1 : N₁ ≤ N := ((le_max_left _ _).trans (le_max_left _ _)).trans hN
+  have hN2 : N₂ ≤ N := ((le_max_right _ _).trans (le_max_left _ _)).trans hN
+  have hN3 : N₃ ≤ N := ((le_max_left _ _).trans (le_max_right _ _)).trans hN
+  have hN2' : 2 ≤ N := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hinv : shiftInverse (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε
+      (mLong β κ N) t Zt = Z := by
+    funext i
+    obtain ⟨h1, h2⟩ := hZt i
+    refine Prod.ext (by simpa [shiftInverse] using h1) ?_
+    simp only [shiftInverse]
+    rw [h2]; abel
+  refine ⟨hinv, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hinv]; exact hgood.half (by omega) hc₀
+  · rw [hinv]; exact hη
+  · have := referenceDensity_isProbability hD hsol hN2' ht
+    set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+    have hφ : Continuous fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2 :=
+      longSolution_phi_continuous hD.sign hsol
+    have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+    have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+    have hεm : cutoffScale β N ≤ 16 * mLong β κ N := by
+      have := cutoffScale_le_mLong hD.beta_mem hD.kappa_mem (by omega : 1 ≤ N)
+      linarith
+    -- `2 m η ≤ ε/4`
+    have hL0 : 0 < lScale N := Real.rpow_pos_of_pos hNp _
+    have hLc : (16 : ℝ)⁻¹ ≥ lScale N ^ (-cL) := by
+      rw [Real.rpow_neg hL0.le]
+      exact inv_anti₀ (by norm_num) (hN₂ N hN2)
+    have hmη : mLong β κ N * etaScale β N ≤ lScale N ^ (-cL) * cutoffScale β N := by
+      obtain ⟨-, -, -, -, -, -, h7, -⟩ := HL N (by omega)
+      exact h7
+    have hdisp : 2 * mLong β κ N * etaScale β N ≤ cutoffScale β N / 4 := by
+      have : lScale N ^ (-cL) * cutoffScale β N ≤ (16 : ℝ)⁻¹ * cutoffScale β N :=
+        mul_le_mul_of_nonneg_right hLc hε.le
+      linarith
+    have hrel : ∀ i : Fin N, ∀ z : Phase, ∀ s ∈ Set.Icc (0 : ℝ) (mLong β κ N),
+        ‖cx.relPos t (-s) z ((Zt i).1, (Zt i).2) - cx.relPos t (-s) z ((Z i).1, (Z i).2)‖ ≤
+          cutoffScale β N / 4 := by
+      intro i z s hs
+      have h := hN₁ f φ hsol N hN1 t ht z.1 (Zt i).1 z.2 (Zt i).2 z.2 (Z i).2 s hs
+      have hx : (Zt i).1 = (Z i).1 := (hZt i).1
+      rw [hx] at h
+      rw [sub_self, norm_zero, zero_add] at h
+      have h2 : 2 * mLong β κ N * ‖(Zt i).2 - (Z i).2‖ ≤ 2 * mLong β κ N * etaScale β N :=
+        mul_le_mul_of_nonneg_left (hη i) (by positivity)
+      rw [hx]
+      exact (h.trans h2).trans hdisp
+    intro i
+    have hsum : ∀ k ∈ Finset.univ.erase i,
+        Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+          (bHat cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Zt i) (Zt k) ≤
+        9 * Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+          (bHatEnl cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z i) (Z k) := by
+      intro k _
+      refine Hker_bHat_le_nine cx hφ hCb.le hε N hm hεm t _ _ _ _ ?_ ?_
+      · intro z s hs
+        simpa using hrel i z s hs
+      · intro z s hs
+        simpa using hrel k z s hs
+    calc _ ≤ ∑ k ∈ Finset.univ.erase i, 9 * Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+          (bHatEnl cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z i) (Z k) :=
+          Finset.sum_le_sum hsum
+      _ = 9 * ∑ k ∈ Finset.univ.erase i, Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+          (bHatEnl cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z i) (Z k) :=
+          (Finset.mul_sum _ _ _).symm
+      _ ≤ 9 * lScale N ^ (-c₀) := mul_le_mul_of_nonneg_left (hH i) (by norm_num)
+      _ ≤ lScale N ^ (c₀ / 2) * lScale N ^ (-c₀) :=
+          mul_le_mul_of_nonneg_right (hN₃ N hN3) (Real.rpow_nonneg hL0.le _)
+      _ = lScale N ^ (-(c₀ / 2)) := by
+          rw [← Real.rpow_add hL0]; ring_nf
 
 /-- **Diagonal of `H`** (rev3 L1050-1051; B.3.9): `H(z, z) ≤ C_σ L^σ m³/(N ε²)`, hence
 `∑_k H(z_k, z_k) ≾ m³/ε² ≪ p`. Deterministic (from `eq:bj`). -/
@@ -157,7 +377,61 @@ theorem H_diag_bound :
           (bHat (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
             (CΛ * lScale N ^ σ) N (mLong β κ N) t) z z ≤
         Cσ * lScale N ^ (σ' + 2 * σ) * (mLong β κ N ^ 3 / ((N : ℝ) * cutoffScale β N ^ 2)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ CΛ σ' hσ'
+  obtain ⟨C, N₁, h⟩ := bj_row_two_b ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ' hσ'
+  refine ⟨CΛ ^ 2 * max C 0, max N₁ 2, ?_⟩
+  intro f φ hsol N hN t ht z
+  have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have := referenceDensity_isProbability hD hsol hN2 ht
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  have hφ : Continuous fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2 :=
+    longSolution_phi_continuous hD.sign hsol
+  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL : 0 < lScale N := Real.rpow_pos_of_pos hNp _
+  set b : Phase → Phase → ℝ := fun z z' => cx.bPair Cb (cutoffScale β N) N (mLong β κ N) t z z' +
+    cx.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z' with hb
+  have hb0 : ∀ z z', 0 ≤ b z z' := fun z z' =>
+    add_nonneg (cx.bPair_nonneg hCb.le hε.le N hm.le t z z') (cx.jPair_nonneg hCb.le hε.le N hm.le t z z')
+  have hbs : ∀ z z', b z z' = b z' z := fun z z' => by
+    simp only [hb]; rw [cx.bPair_symm, cx.jPair_symm]
+  have hbm : ∀ y, Measurable fun w => b w y := fun y =>
+    (cx.measurable_bPair hφ Cb _ N hm.le t y).add (cx.measurable_jPair hφ Cb _ N hm.le t y)
+  have h1 := ofReal_integral_sq_le_rowNorm (μ := μ) hb0 hbs hbm z
+  have h2 := h f φ hsol N hN1 t ht
+  simp only [] at h2
+  have h3 : (N : ℝ≥0∞) ^ 2 * ENNReal.ofReal (∫ w, b w z ^ 2 ∂μ) ≤
+      ENNReal.ofReal (max C 0 * lScale N ^ σ' * (mLong β κ N ^ 3 / cutoffScale β N ^ 2)) := by
+    refine (mul_le_mul' le_rfl h1).trans (h2.trans (ENNReal.ofReal_le_ofReal ?_))
+    have : 0 ≤ lScale N ^ σ' * (mLong β κ N ^ 3 / cutoffScale β N ^ 2) := by positivity
+    nlinarith [le_max_left C 0, le_max_right C 0]
+  have hI0 : 0 ≤ ∫ w, b w z ^ 2 ∂μ := integral_nonneg fun w => by positivity
+  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_pow hNp.le, ← ENNReal.ofReal_mul (by positivity),
+    ENNReal.ofReal_le_ofReal_iff (by positivity)] at h3
+  have hH : Hker μ N (bHat cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t) z z =
+      N * (CΛ * lScale N ^ σ) ^ 2 * ∫ w, b w z ^ 2 ∂μ := by
+    have e : ∀ w, bHat cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t w z *
+        bHat cx Cb (cutoffScale β N) (CΛ * lScale N ^ σ) N (mLong β κ N) t w z =
+        (CΛ * lScale N ^ σ) ^ 2 * b w z ^ 2 := fun w => by simp only [bHat, hb]; ring
+    unfold Hker
+    simp_rw [e]
+    rw [integral_const_mul]; ring
+  rw [hH]
+  have hrpow : lScale N ^ (σ' + 2 * σ) = lScale N ^ σ' * (lScale N ^ σ) ^ 2 := by
+    rw [Real.rpow_add hL, ← Real.rpow_natCast (lScale N ^ σ) 2, ← Real.rpow_mul hL.le]
+    norm_num; ring_nf; simp
+  rw [hrpow]
+  set I := ∫ w, b w z ^ 2 ∂μ
+  have h4 : I ≤ max C 0 * lScale N ^ σ' * (mLong β κ N ^ 3 / cutoffScale β N ^ 2) / (N : ℝ) ^ 2 := by
+    rw [le_div_iff₀ (by positivity)]; linarith
+  calc (N : ℝ) * (CΛ * lScale N ^ σ) ^ 2 * I
+      ≤ (N : ℝ) * (CΛ * lScale N ^ σ) ^ 2 *
+        (max C 0 * lScale N ^ σ' * (mLong β κ N ^ 3 / cutoffScale β N ^ 2) / (N : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_left h4 (by positivity)
+    _ = _ := by field_simp
 
 /-- **Exponential estimate for the linear term** (rev3 L1056-1067, R3.3.9; B.3.9). -/
 theorem exp_linear_term_le :

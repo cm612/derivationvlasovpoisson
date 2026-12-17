@@ -213,6 +213,9 @@ public import CoulombCutoff.Long.S3Shift.Quadrows
 public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.InverseAux
 public import CoulombCutoff.Long.S3Shift.Det
+public import CoulombCutoff.Long.S3Shift.DominationDerivAux
+public import CoulombCutoff.Long.S3Shift.Domination
+public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S4Pair.ADiff
