@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.Each
+public import CoulombCutoff.Long.S4Pair.ActivePairAux
 
 /-!
 # rev3 §4.3: `eq:active` and the omitted set, decomposition (node B.4.8)
@@ -164,7 +165,29 @@ the constant of `shift_domination` (B.3.3), rescaled since `B` is linear in `C_b
 `(ε + r)^{-3} ≤ ε^{-1} (ε + r)^{-2}` (both integrands continuous in `s`,
 `shiftCtx_relPos_neg_continuous`). -/
 theorem active_pair_long : ActivePairStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c1, N1, h1⟩ := active_pair_nonneg ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c2, N2, h2⟩ := active_pair_g ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c3, N3, h3⟩ := active_pair_h ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c4, N4, h4⟩ := active_pair_A ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c5, N5, h5⟩ := active_pair_B ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨c6, N6, h6⟩ := active_pair_J ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  set C := max 0 (max (max (max c1 c2) (max c3 c4)) (max c5 c6)) with hC
+  refine ⟨C, le_max_left _ _, max (max (max N1 N2) (max N3 N4)) (max N5 N6),
+    fun f φ N Kε hS hN t ht z z' => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hN1, hN2⟩, hN3, hN4⟩, hN5, hN6⟩ := hN
+  have hc1 : c1 ≤ C := by simp [hC]
+  have hc2 : c2 ≤ C := by simp [hC]
+  have hc3 : c3 ≤ C := by simp [hC]
+  have hc4 : c4 ≤ C := by simp [hC]
+  have hc5 : c5 ≤ C := by simp [hC]
+  have hc6 : c6 ≤ C := by simp [hC]
+  exact ⟨(h1 f φ N Kε hS hN1 t ht z z' C hc1).1,
+    (h1 f φ N Kε hS hN1 t ht z z' C hc1).2,
+    h2 f φ N Kε hS hN2 t ht z z' C hc2, h3 f φ N Kε hS hN3 t ht z z' C hc3,
+    h4 f φ N Kε hS hN4 t ht z z' C hc4, h5 f φ N Kε hS hN5 t ht z z' C hc5,
+    h6 f φ N Kε hS hN6 t ht z z' C hc6⟩
 
 /-! ### Deterministic consequences -/
 
