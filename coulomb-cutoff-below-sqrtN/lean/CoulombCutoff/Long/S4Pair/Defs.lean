@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S2Law.PropLog
+public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S3Product.OmitGreedy
 public import CoulombCutoff.Infra.Probability.Norms
@@ -28,24 +29,37 @@ Lean form (shared by all nodes):
   exponent), then `σ > 0` (the `≼` loss `L^σ`), then `C` (independent of `A`), then `A ≥ 1` and
   the occupation constants, then `C_A, N₀`, then `f, φ, N, K_ε`, then `t ∈ [0, T]`.
   `A ≼ B` is `A ≤ C_{A,σ} L^σ B`, `A ≪ B` is `A ≤ L^{-c} B` (`N ≥ N₀` absorbs constants).
-* The objects of §3 (change of variables, B.3.3 `velocityShift`; defined by another writer) are
-  abstracted in `PairShift N` (data) with `PairShift.Spec` (the printed properties of §3 that
-  §4 uses: domination of `d, A` by `B_{ik}`, of the gradients by `J_{ik}`, `D_0 d_{ik} =
-  -K^m/N + A_{ik}` (L1094-1095), and `eq:inverse`).  When B.3.3 lands, instantiate `PairShift` by
-  its `velocityShift`.  Variables `Z` of §4 statements are the *new* variables `Z̃` (the paper
-  "suppresses the tilde", L1089); the original variables are `origOf`.
-* `e_i`: along a path `Z̃(t)` with `Z(t)` a particle trajectory, `e_i = \dot{ṽ}_i - E_t(x_i)`
-  (`eVelPath`); at a fixed configuration `e` is any vector solving `eq:res` (`ResidualEq`), as
-  `eq:res` is implicit in `e`.
-* `𝔇_N` along the shifted dynamics (`ẋ_i = ṽ_i - d_i`, `\dot{ṽ}_i = E_t(x_i) + e_i`, L1096) is
-  `DNew`, an explicit Fréchet derivative as in rev4 `DNop` (D7).
-Differs from the paper: the auxiliary cutoff of `eq:inverse` (L1003-1007) is `PairShift.cut`
-(`d_i = cut · ∑_k d_{ik}`); the sums over `k ≠ i` exclude self-interactions (L977); `E_t(x_i)/(N-1)`
-needs `N ≥ 2`.
+* The objects of §3 are used directly (G11, G16, G17): `PairEnv.sctx = shiftCtx` (B.3.1) and
+  `d_{ik} = dPair`, `A_{ik} = aPair`, `B_{ik} = bPair`, `J_{ik} = jPair` (B.3.3, `m = mLong`,
+  `ε = cutoffScale`), `d_i = velocityShift` (`dRow`), `B_i = bRow`, `J_i = jRow`.  The constant `C`
+  of `B, J` (`Cb`) is universally quantified (`Cb > 0`) before the constants of an estimate, which
+  may depend on it (`shift_domination` fixes a value for which `B, J` dominate `d, A, ∇d`; the
+  domination and the transport identity `dPair_transport` are §3 claims cited by the proofs).
+* Fixed-time estimates (L1086-1087: "proved for independent variables, then applied to `Z̃` by
+  Section 3 on `eq:occ`; we suppress the tilde"): the configuration `Zn` of a fixed-time
+  estimate is the new variables, `d_i = velocityShift(Zn)` (the auxiliary cutoff of `eq:inverse`
+  is one on the image of the good set, `velocityChange_exists`), the original variables are
+  `orig = shiftInverse(Zn)` (`S(Z̃) = Z̃ - (0, d(Z̃))`, L1026).  The quantifier shell
+  `PairFixedTimeShift` (exceptional set in the new variables, `t ∈ [0, T]`, `N ≥ N₀`: the windows
+  where §3 provides its bounds) adds `∀ Cb > 0` to `PairFixedTime`.
+* Functions of the original variables (Proposition 5: `P` locally Lipschitz in `(t, Z)`): the
+  map `Z ↦ Z̃` is any `tl` with `IsShiftMap` (on `[0, T]`, `tl t Z` lies in the ball
+  `|ṽ - v| ≤ c₁ ε/m` and solves `eq:inverse` *with* the cutoff `χ(m max_j B_j^+(Z)/(c ε))` evaluated
+  at the original `Z`, L1001-1006; it exists and is unique by `velocityChange_exists`), and
+  `d_i = ṽ_i - v_i` also where the cutoff acts (L1279-1280); `P = Pfull`.
+* `e_i`: along a path `Z̃(t)`, `e_i = \dot{ṽ}_i - E_t(x_i)` (`eVelPath`); at a fixed configuration
+  `e` is any vector solving `eq:res` (`ResidualEq`), as `eq:res` is implicit in `e`.
+* `𝔇_N` along the shifted dynamics (`ẋ_i = ṽ_i - d_i`, `\dot{ṽ}_i = E_t(x_i) + e_i`, L1096) at a
+  fixed configuration is `DNew`, an explicit Fréchet derivative as in rev4 `DNop` (D7).
+* `H_D` (L1405-1407) is a lower Lebesgue integral in `ℝ≥0∞` (`HDg`), so that the row condition
+  on it is never satisfied by a junk value (G24).
+Differs from the paper: the sums over `k ≠ i` exclude self-interactions (L977);
+`E_t(x_i)/(N-1)` needs `N ≥ 2`.
 
 Main declarations: `PairEnv`, `PairDatum`, `PairSol`, `PairFixedTime`, `PairFixedTimeShift`,
-`PairShift`, `PairEnv.weight`, `PairEnv.P0`, `PairEnv.T1`, `PairEnv.Pfull`, `PairEnv.Rlong`,
-`IsRowGoodLong`.
+`PairEnv.sctx`, `PairEnv.dRow`, `PairEnv.Bi`, `PairEnv.ResidualEq`, `PairEnv.weight`, `PairEnv.P0`,
+`PairEnv.T1of`, `PairEnv.T1`, `PairEnv.taylorRHS`, `PairEnv.IsShiftMap`, `PairEnv.Pfull`,
+`PairEnv.Rlong`, `IsRowGoodLong`.
 -/
 
 @[expose] public section
@@ -178,6 +192,52 @@ noncomputable def P0 (N : ℕ) (t : ℝ) (Z : Config N) : ℝ :=
       (1 - e.weight N t Z i * e.weight N t Z j) *
         e.primP N (mLong e.β e.κ N) t (Z i) (Z j))
 
+/-! ### The objects of §3 at the new variables (`eq:d`, B.3.3) -/
+
+/-- The §3 context (`shiftCtx`, B.3.1) of the environment: its `dPair`, `aPair`, `bPair`, `jPair`,
+`velocityShift`, `shiftInverse` are the objects `d, A, B, J` of `eq:d` and `S` (L1026).  It has the
+same characteristics, profile and score as `ctx`, so the same relative paths. -/
+noncomputable def sctx : AvgCtx := shiftCtx e.ω e.χ e.g e.f e.φ
+
+/-- `d_{ik}` of `eq:d` (L947; B.3.3) at the points `z_i, z_k`, `m = mLong`. -/
+noncomputable def dik (N : ℕ) (t : ℝ) (z z' : Phase) : Pos :=
+  e.sctx.dPair e.Kε N (mLong e.β e.κ N) t z z'
+
+/-- `A_{ik}` of `eq:d` (L947; B.3.3). -/
+noncomputable def Aik (N : ℕ) (t : ℝ) (z z' : Phase) : Pos :=
+  e.sctx.aPair e.Kε N (mLong e.β e.κ N) t z z'
+
+/-- `B_{ik}` of `eq:d` (L948-949; B.3.3) with constant `Cb`, `ε = cutoffScale`. -/
+noncomputable def Bik (Cb : ℝ) (N : ℕ) (t : ℝ) (z z' : Phase) : ℝ :=
+  e.sctx.bPair Cb (cutoffScale e.β N) N (mLong e.β e.κ N) t z z'
+
+/-- `J_{ik}` of `eq:d` (L948-949; B.3.3) with constant `Cb`, `ε = cutoffScale`. -/
+noncomputable def Jik (Cb : ℝ) (N : ℕ) (t : ℝ) (z z' : Phase) : ℝ :=
+  e.sctx.jPair Cb (cutoffScale e.β N) N (mLong e.β e.κ N) t z z'
+
+/-- `d_i = ∑_{k≠i} d_{ik}` at the new variables (`velocityShift`, B.3.3): `ṽ_i - v_i` on the image
+of the good set, where the auxiliary cutoff of `eq:inverse` is one. -/
+noncomputable def dRow (N : ℕ) (t : ℝ) (Zn : Config N) (i : Fin N) : Pos :=
+  velocityShift e.sctx e.Kε (mLong e.β e.κ N) t Zn i
+
+/-- `B_i = ∑_{k≠i} B_{ik}` (`bRow`, B.3.3; a single index denotes summation in the second index,
+L955). -/
+noncomputable def Bi (Cb : ℝ) (N : ℕ) (t : ℝ) (Zn : Config N) (i : Fin N) : ℝ :=
+  e.sctx.bRow Cb (cutoffScale e.β N) (mLong e.β e.κ N) t Zn i
+
+/-- `J_i = ∑_{k≠i} J_{ik}` (`jRow`, B.3.3). -/
+noncomputable def Ji (Cb : ℝ) (N : ℕ) (t : ℝ) (Zn : Config N) (i : Fin N) : ℝ :=
+  e.sctx.jRow Cb (cutoffScale e.β N) (mLong e.β e.κ N) t Zn i
+
+/-- `q_i = 1 + B_i/m` (L1107). -/
+noncomputable def qLab (Cb : ℝ) (N : ℕ) (t : ℝ) (Zn : Config N) (i : Fin N) : ℝ :=
+  1 + e.Bi Cb N t Zn i / mLong e.β e.κ N
+
+/-- The original variables `z_i = (x_i, ṽ_i - d_i)` of the new variables `Zn` on the image of the
+good set: `S(Z̃) = Z̃ - (0, d(Z̃))` (`shiftInverse`, L1026). -/
+noncomputable def orig (N : ℕ) (t : ℝ) (Zn : Config N) : Config N :=
+  shiftInverse e.sctx e.Kε (mLong e.β e.κ N) t Zn
+
 end PairEnv
 
 /-! ### Hypotheses and the quantifier shell -/
@@ -254,93 +314,22 @@ def PairDet (est : (N : ℕ) → ℝ → ℝ → PairEnv → ℝ → Prop) : Pro
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t
 
-/-! ### The abstracted change of variables of §3 -/
-
-/-- The objects of §3 used in §4, abstracted (B.3.3 `velocityShift` is defined by another
-writer): the pair functions `d_{ik}, A_{ik}, B_{ik}, J_{ik}` of `eq:d` as functions of
-`(t, z_i, z_k)`, the auxiliary cutoff factor of `eq:inverse`, and the map `Z ↦ Z̃`. -/
-structure PairShift (N : ℕ) where
-  /-- `d_{ik}(t, z_i, z_k)` (`eq:d`, L977). -/
-  d : ℝ → Phase → Phase → Pos
-  /-- `A_{ik}` (`eq:d`). -/
-  A : ℝ → Phase → Phase → Pos
-  /-- `B_{ik}` (`eq:d`). -/
-  Bk : ℝ → Phase → Phase → ℝ
-  /-- `J_{ik}` (`eq:d`). -/
-  Jk : ℝ → Phase → Phase → ℝ
-  /-- The auxiliary cutoff factor `χ(m max_j B_j^+/(c ε))` of `eq:inverse` (L1003-1007). -/
-  cut : ℝ → Config N → ℝ
-  /-- The map from the original variables `Z` to the new variables `Z̃` (`eq:inverse`). -/
-  tilde : ℝ → Config N → Config N
-
-/-- `d_i = ṽ_i - v_i = cut · ∑_{k≠i} d_{ik}` at the new variables (L1275: "`d_i = ṽ_i - v_i` also
-where the auxiliary cutoff acts"). -/
-noncomputable def dTot {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) (i : Fin N) : Pos :=
-  sh.cut t Zn • ∑ k ∈ Finset.univ.erase i, sh.d t (Zn i) (Zn k)
-
-/-- `B_i = ∑_{k≠i} B_{ik}` (a single index denotes summation in the second index, L978). -/
-noncomputable def Bi {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) (i : Fin N) : ℝ :=
-  ∑ k ∈ Finset.univ.erase i, sh.Bk t (Zn i) (Zn k)
-
-/-- `J_i = ∑_{k≠i} J_{ik}`. -/
-noncomputable def Ji {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) (i : Fin N) : ℝ :=
-  ∑ k ∈ Finset.univ.erase i, sh.Jk t (Zn i) (Zn k)
-
-/-- `q_i = 1 + B_i/m` (L1105). -/
-noncomputable def qLab {N : ℕ} (β κ : ℝ) (sh : PairShift N) (t : ℝ) (Zn : Config N) (i : Fin N) :
-    ℝ :=
-  1 + Bi sh t Zn i / mLong β κ N
-
-/-- The original variables `z_i = (x_i, ṽ_i - d_i)` (L1275). -/
-noncomputable def origOf {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) : Config N :=
-  fun i => ((Zn i).1, (Zn i).2 - dTot sh t Zn i)
-
-/-- The properties of §3 used in §4: `B, J ≥ 0`; `B_{ik}` bounds `|d_{ik}| + m|A_{ik}|` and
-`J_{ik}` bounds `|∇_v d_{ik}| + m|∇_x d_{ik}|` in either variable (L979-981);
-`D_0 d_{ik} = -K^m(x_i - x_k)/N + A_{ik}` along the Vlasov characteristics (L1094-1095);
-`0 ≤ cut ≤ 1`; `Z̃ = tilde(Z)` solves `eq:inverse`; `tilde` is locally Lipschitz (L1509-1511). -/
-structure PairShift.Spec {N : ℕ} (sh : PairShift N) (e : PairEnv) : Prop where
-  /-- `B ≥ 0`. -/
-  nonneg_B : ∀ t z z', 0 ≤ sh.Bk t z z'
-  /-- `J ≥ 0`. -/
-  nonneg_J : ∀ t z z', 0 ≤ sh.Jk t z z'
-  /-- `|d_{ik}| + m |A_{ik}| ≤ B_{ik}`. -/
-  dom_d : ∀ t z z', ‖sh.d t z z'‖ + mLong e.β e.κ N * ‖sh.A t z z'‖ ≤ sh.Bk t z z'
-  /-- `|∇_v d| + m |∇_x d| ≤ J_{ik}` in the first variable. -/
-  dom_grad₁ : ∀ t z z',
-    ‖fderiv ℝ (fun v : Pos => sh.d t (z.1, v) z') z.2‖ +
-      mLong e.β e.κ N * ‖fderiv ℝ (fun x : Pos => sh.d t (x, z.2) z') z.1‖ ≤ sh.Jk t z z'
-  /-- `|∇_v d| + m |∇_x d| ≤ J_{ik}` in the second variable. -/
-  dom_grad₂ : ∀ t z z',
-    ‖fderiv ℝ (fun v : Pos => sh.d t z (z'.1, v)) z'.2‖ +
-      mLong e.β e.κ N * ‖fderiv ℝ (fun x : Pos => sh.d t z (x, z'.2)) z'.1‖ ≤ sh.Jk t z z'
-  /-- `D_0 d_{ik} = -K^m(x_i - x_k)/N + A_{ik}`. -/
-  transport : ∀ t z z', HasDerivAt
-    (fun s => sh.d (t + s) (e.φ (t + s) t z) (e.φ (t + s) t z'))
-    (-((N : ℝ)⁻¹ • e.Kmid N (z.1 - z'.1)) + sh.A t z z') 0
-  /-- `0 ≤ cut ≤ 1`. -/
-  cut_mem : ∀ t Zn, sh.cut t Zn ∈ Set.Icc (0 : ℝ) 1
-  /-- `eq:inverse`: `Z̃ = (x_i, v_i + d_i(Z̃))`. -/
-  tilde_eq : ∀ t Z i, (sh.tilde t Z i).1 = (Z i).1 ∧
-    (sh.tilde t Z i).2 = (Z i).2 + dTot sh t (sh.tilde t Z) i
-  /-- `Z ↦ Z̃` is locally Lipschitz (L1509-1511). -/
-  tilde_locLip : LocallyLipschitz (fun p : ℝ × Config N => sh.tilde p.1 p.2)
-
-/-- Like `PairFixedTime`, for estimates involving a change of variables `sh` satisfying `Spec`;
-the exceptional set is in the new variables `Z̃` (L1075-1076). -/
+/-- Like `PairFixedTime`, for the estimates of §4 that involve the change of variables of §3:
+after the `≪` exponent `c₁`, every constant `Cb > 0` of `B, J` (the constants `C, C_A` and `N₀` may
+depend on it); the configuration is the new variables `Z̃` and the exceptional set is in them
+(L1086-1087); `t ∈ [0, T]`, `N ≥ N₀` (the windows where §3 provides its bounds).
+`est N σ c₁ Cb C A CA e t Z̃`. -/
 def PairFixedTimeShift
-    (est : (N : ℕ) → ℝ → ℝ → ℝ → ℝ → ℝ → PairEnv → PairShift N → ℝ → Config N → Prop) : Prop :=
+    (est : (N : ℕ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → PairEnv → ℝ → Config N → Prop) : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ,
-  ∃ CA : ℝ, ∃ N₀ : ℕ,
+  ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A →
+  ∀ C₁ C₂ : ℝ, ∃ CA : ℝ, ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-    ∀ sh : PairShift N, sh.Spec ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
-    ∀ t ∈ Set.Icc (0 : ℝ) T,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧
-          ¬ est N σ c₁ C A CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ sh t Z}
+          ¬ est N σ c₁ Cb C A CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z}
 
 /-! ### The shifted variables: `Y, C, e_i, R^*` (`eq:res`) -/
 
@@ -354,63 +343,92 @@ noncomputable def Yik (N : ℕ) (t : ℝ) (Zn : Config N) (i k : Fin N) : Pos :=
     ((N : ℝ) - 1)⁻¹ • selfField e.ω e.f t (Zn i).1
 
 /-- `C_{ik} = Y_{ik} + A_{ik}` (L1085). -/
-noncomputable def Cik (N : ℕ) (sh : PairShift N) (t : ℝ) (Zn : Config N) (i k : Fin N) : Pos :=
-  e.Yik N t Zn i k + sh.A t (Zn i) (Zn k)
+noncomputable def Cik (N : ℕ) (t : ℝ) (Zn : Config N) (i k : Fin N) : Pos :=
+  e.Yik N t Zn i k + e.Aik N t (Zn i) (Zn k)
 
-/-- `R^*_i = (D_v d e - D_x d d)_i` (`eq:res`, L1097-1101) for a vector `ev = (e_i)`:
+/-- `R^*_i = (D_v d e - D_x d d)_i` (`eq:res`, L1097-1101) for a vector `ev = (e_i)`, with
+`d_{ik} = dPair`, `d_i = velocityShift`:
 `∑_{k≠i} (∂_{v_i} d_{ik} e_i + ∂_{v_k} d_{ik} e_k - ∂_{x_i} d_{ik} d_i - ∂_{x_k} d_{ik} d_k)`. -/
-noncomputable def Rstar {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos)
-    (i : Fin N) : Pos :=
+noncomputable def Rstar (N : ℕ) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos) (i : Fin N) : Pos :=
   ∑ k ∈ Finset.univ.erase i,
-    (fderiv ℝ (fun v : Pos => sh.d t ((Zn i).1, v) (Zn k)) (Zn i).2 (ev i) +
-      fderiv ℝ (fun v : Pos => sh.d t (Zn i) ((Zn k).1, v)) (Zn k).2 (ev k) -
-      fderiv ℝ (fun x : Pos => sh.d t (x, (Zn i).2) (Zn k)) (Zn i).1 (dTot sh t Zn i) -
-      fderiv ℝ (fun x : Pos => sh.d t (Zn i) (x, (Zn k).2)) (Zn k).1 (dTot sh t Zn k))
+    (fderiv ℝ (fun v : Pos => e.dik N t ((Zn i).1, v) (Zn k)) (Zn i).2 (ev i) +
+      fderiv ℝ (fun v : Pos => e.dik N t (Zn i) ((Zn k).1, v)) (Zn k).2 (ev k) -
+      fderiv ℝ (fun x : Pos => e.dik N t (x, (Zn i).2) (Zn k)) (Zn i).1 (e.dRow N t Zn i) -
+      fderiv ℝ (fun x : Pos => e.dik N t (Zn i) (x, (Zn k).2)) (Zn k).1 (e.dRow N t Zn k))
 
-/-- `eq:res` at a fixed configuration: `e_i = ∑_{k≠i} C_{ik} + R^*_i` for all `i`. -/
-def ResidualEq (N : ℕ) (sh : PairShift N) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos) : Prop :=
-  ∀ i, ev i = ∑ k ∈ Finset.univ.erase i, e.Cik N sh t Zn i k + Rstar sh t Zn ev i
+/-- `eq:res` at a fixed configuration of the new variables: `e_i = ∑_{k≠i} C_{ik} + R^*_i` for all
+`i`. -/
+def ResidualEq (N : ℕ) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos) : Prop :=
+  ∀ i, ev i = ∑ k ∈ Finset.univ.erase i, e.Cik N t Zn i k + e.Rstar N t Zn ev i
 
 /-- `e_i = \dot{ṽ}_i - E_t(x_i)` along a path `Z̃(·)` (L1086). -/
 noncomputable def eVelPath {N : ℕ} (Zn : ℝ → Config N) (t : ℝ) (i : Fin N) : Pos :=
   deriv (fun s => (Zn s i).2) t - selfField e.ω e.f t (Zn t i).1
 
-/-- The velocity field of the shifted dynamics: `ẋ_i = ṽ_i - d_i`, `\dot{ṽ}_i = E_t(x_i) + e_i`
-(L1096). -/
-noncomputable def shiftedVel {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N)
-    (ev : Fin N → Pos) : Config N :=
-  fun i => ((Zn i).2 - dTot sh t Zn i, selfField e.ω e.f t (Zn i).1 + ev i)
+/-- The velocity field of the shifted dynamics at the new variables: `ẋ_i = ṽ_i - d_i`,
+`\dot{ṽ}_i = E_t(x_i) + e_i` (L1096), `d_i = velocityShift`. -/
+noncomputable def shiftedVel (N : ℕ) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos) : Config N :=
+  fun i => ((Zn i).2 - e.dRow N t Zn i, selfField e.ω e.f t (Zn i).1 + ev i)
 
 /-- `𝔇_N F (t, Z̃)` along the shifted dynamics, as an explicit Fréchet derivative (as rev4
 `DNop`, D7). -/
-noncomputable def DNew {N : ℕ} (sh : PairShift N) (F : ℝ → Config N → ℝ) (t : ℝ)
-    (Zn : Config N) (ev : Fin N → Pos) : ℝ :=
-  fderiv ℝ (fun q : ℝ × Config N => F q.1 q.2) (t, Zn) (1, e.shiftedVel sh t Zn ev)
+noncomputable def DNew (N : ℕ) (F : ℝ → Config N → ℝ) (t : ℝ) (Zn : Config N)
+    (ev : Fin N → Pos) : ℝ :=
+  fderiv ℝ (fun q : ℝ × Config N => F q.1 q.2) (t, Zn) (1, e.shiftedVel N t Zn ev)
 
-/-- `T_1 = ∑_i (ℓ(z_i) - ℓ(z̃_i) + ψ_t(z̃_i)·d_i)`, `ℓ = log g_t` (`eq:taylor`, L1279-1281). -/
-noncomputable def T1 {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) : ℝ :=
-  ∑ i, (Real.log (e.g t (origOf sh t Zn i)) - Real.log (e.g t (Zn i)) +
-    inner ℝ (score e.g t (Zn i)) (dTot sh t Zn i))
+/-- `T_1 = ∑_i (ℓ(z_i) - ℓ(z̃_i) + ψ_t(z̃_i)·d_i)`, `ℓ = log g_t`, `d_i = ṽ_i - v_i`, for original
+variables `Z` and new variables `Z̃` (`eq:taylor`, L1279-1283: "write `d_i = ṽ_i - v_i` also where
+the auxiliary cutoff acts"). -/
+noncomputable def T1of (t : ℝ) {N : ℕ} (Z Zt : Config N) : ℝ :=
+  ∑ i, (Real.log (e.g t (Z i)) - Real.log (e.g t (Zt i)) +
+    inner ℝ (score e.g t (Zt i)) ((Zt i).2 - (Z i).2))
 
-/-- `P = P_0 - T_1` as a function of the original variables `Z` (`eq:taylor`, L1281-1283;
-`Z̃ = tilde(Z)`). -/
-noncomputable def Pfull {N : ℕ} (sh : PairShift N) (t : ℝ) (Z : Config N) : ℝ :=
-  e.P0 N t (sh.tilde t Z) - e.T1 sh t (sh.tilde t Z)
+/-- `T_1` at a fixed configuration `Zn` of the new variables, with the original variables
+`orig = S(Z̃)` (so `d_i = velocityShift`), as in the fixed-time estimates (L1285). -/
+noncomputable def T1 (N : ℕ) (t : ℝ) (Zn : Config N) : ℝ :=
+  e.T1of t (e.orig N t Zn) Zn
 
-/-- `R` of `eq:R` (L1256-1266) for the omitted set `𝒢` and a vector `ev = (e_i)`:
-`∑_{(i,j) ∈ 𝓑} (|B^m_{ij}| + |h^m_{ij}| B_i + |g^m_{ij}| |e_i|)`, `𝓑` the ordered pairs of distinct
-labels with at least one end outside `𝒢`. -/
-noncomputable def Rlong {N : ℕ} (sh : PairShift N) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos)
+/-- The right-hand side of the identity for `𝓡 + 𝔇_N T_1` (L1287-1292), at the new variables `Zt`
+with vectors `dv = (d_i)`, `ev = (e_i)`:
+`-∑_i ψ_t(z̃_i)·ΔF_i + ∑_i ((D_vψ_t)(z̃_i) e_i - (D_xψ_t)(z̃_i) d_i)·d_i`, `ΔF_i = F_i - E_t(x_i)`
+(the force depends only on the positions, which the change of variables keeps). -/
+noncomputable def taylorRHS (t : ℝ) {N : ℕ} (Zt : Config N) (dv ev : Fin N → Pos) : ℝ :=
+  -∑ i, inner ℝ (score e.g t (Zt i)) (particleForce e.Kε Zt i - selfField e.ω e.f t (Zt i).1) +
+  ∑ i, inner ℝ
+    (fderiv ℝ (fun v : Pos => score e.g t ((Zt i).1, v)) (Zt i).2 (ev i) -
+      fderiv ℝ (fun x : Pos => score e.g t (x, (Zt i).2)) (Zt i).1 (dv i))
+    (dv i)
+
+/-- `tl` is the change of variables `Z ↦ Z̃` of `eq:inverse` (L1001-1006; B.3.7) on `[0, T]`:
+`tl t Z` lies in the ball `max_i |ṽ_i - v_i| ≤ c₁ ε/m` and solves
+`ṽ_i = v_i + χ(m max_j B_j^+(Z)/(c ε)) d_i(Z̃)`, the cutoff evaluated at the original `Z`, with
+cutoff constants `c = cc`, `c₁`. By `velocityChange_exists` such a map exists and is unique for
+admissible `cc, c₁` and `N ≥ N₀`. -/
+def IsShiftMap (Cb cc c₁ T : ℝ) (N : ℕ) (tl : ℝ → Config N → Config N) : Prop :=
+  ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
+    (∀ i, ‖(tl t Z i).2 - (Z i).2‖ ≤ c₁ * cutoffScale e.β N / mLong e.β e.κ N) ∧
+    IsVelocityChange e.sctx e.Kε Cb (cutoffScale e.β N) cc (mLong e.β e.κ N) t Z (tl t Z)
+
+/-- `P = P_0 - T_1` as a function of the original variables `(t, Z)`, `Z̃ = tl t Z`
+(`eq:taylor`, L1281-1283), with `d_i = ṽ_i - v_i` (L1279-1280). -/
+noncomputable def Pfull (N : ℕ) (tl : ℝ → Config N → Config N) (t : ℝ) (Z : Config N) : ℝ :=
+  e.P0 N t (tl t Z) - e.T1of t Z (tl t Z)
+
+/-- `R` of `eq:R` (L1256-1266) for the omitted set `𝒢`, a vector `ev = (e_i)` and the constant `Cb`
+of `B`: `∑_{(i,j) ∈ 𝓑} (|B^m_{ij}| + |h^m_{ij}| B_i + |g^m_{ij}| |e_i|)`, `𝓑` the ordered pairs of
+distinct labels with at least one end outside `𝒢`. -/
+noncomputable def Rlong (Cb : ℝ) (N : ℕ) (t : ℝ) (Zn : Config N) (ev : Fin N → Pos)
     (𝒢 : Finset (Fin N)) : ℝ :=
   ∑ i, ∑ j ∈ Finset.univ.erase i,
     if i ∈ 𝒢 ∧ j ∈ 𝒢 then 0 else
       |e.primB N (mLong e.β e.κ N) t (Zn i) (Zn j)| +
-        ‖e.hP N (mLong e.β e.κ N) t (Zn i) (Zn j)‖ * Bi sh t Zn i +
+        ‖e.hP N (mLong e.β e.κ N) t (Zn i) (Zn j)‖ * e.Bi Cb N t Zn i +
         ‖e.gP N (mLong e.β e.κ N) t (Zn i) (Zn j)‖ * ‖ev i‖
 
-/-- `H_D(y, y') = N ∫ |D(y, z)| |D(y', z)| dμ(z)` for `D = g^τ` (L1405-1407, `D = g^τ` case). -/
-noncomputable def HDg (N : ℕ) (t : ℝ) (y y' : Phase) : ℝ :=
-  (N : ℝ) * ∫ z, ‖e.gP N (tauLong e.β e.κ N) t y z‖ * ‖e.gP N (tauLong e.β e.κ N) t y' z‖
+/-- `H_D(y, y') = N ∫ |D(y, z)| |D(y', z)| dμ(z)` for `D = g^τ` (L1405-1407, `D = g^τ` case), as a
+lower Lebesgue integral in `ℝ≥0∞` (no junk value for non-integrable integrands, G24). -/
+noncomputable def HDg (N : ℕ) (t : ℝ) (y y' : Phase) : ℝ≥0∞ :=
+  (N : ℝ≥0∞) * ∫⁻ z, ‖e.gP N (tauLong e.β e.κ N) t y z‖ₑ * ‖e.gP N (tauLong e.β e.κ N) t y' z‖ₑ
     ∂(e.mu t)
 
 end PairEnv
@@ -418,14 +436,15 @@ end PairEnv
 /-- The row conditions defining the omitted set `𝒢` (L1209-1215, L1263-1266, L1420-1424), with
 loss `L^σ` in the `H_D` condition: (1) `∑_{k≠i} V_{ik} ≤ D_0` for `i ∈ 𝒢`; (2) `∑_{i∈𝒢, i≠k}
 V_{ik} ≤ D_0` at every centre `k`; (3) both ends of a pair with `Z^* ≥ 1` are outside `𝒢`;
-(4) `∑_{i'∈𝒢} H_{g^τ}(z_i, z_{i'}) ≤ D_0 L^σ τ³ M` for `i ∈ 𝒢`. -/
+(4) `∑_{i'∈𝒢, i'≠i} H_{g^τ}(z_i, z_{i'}) ≤ D_0 L^σ τ³ M` for `i ∈ 𝒢` (`H_{g^τ}` in `ℝ≥0∞`; the
+diagonal is bounded separately by the supremum, L1420-1424). -/
 def IsRowGoodLong (e : PairEnv) (N : ℕ) (t : ℝ) (Zn : Config N) (σ : ℝ)
     (𝒢 : Finset (Fin N)) : Prop :=
   (∀ i ∈ 𝒢, ∑ k ∈ Finset.univ.erase i, e.Vvis N t (Zn i) (Zn k) ≤ D0Long e.κ N) ∧
   (∀ k, ∑ i ∈ 𝒢.erase k, e.Vvis N t (Zn i) (Zn k) ≤ D0Long e.κ N) ∧
   (∀ i j, i ≠ j → 1 ≤ e.Zstar N t (Zn i) (Zn j) → i ∉ 𝒢 ∧ j ∉ 𝒢) ∧
   (∀ i ∈ 𝒢, ∑ i' ∈ 𝒢.erase i, e.HDg N t (Zn i) (Zn i') ≤
-    D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 * MLong e.β N))
+    ENNReal.ofReal (D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 * MLong e.β N)))
 
 /-- `𝒢` is of maximal cardinality among the row-good sets (L1268-1269). -/
 def IsMaximalRowGood (e : PairEnv) (N : ℕ) (t : ℝ) (Zn : Config N) (σ : ℝ)

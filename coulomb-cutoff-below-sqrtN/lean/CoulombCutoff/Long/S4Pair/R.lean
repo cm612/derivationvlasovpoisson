@@ -16,7 +16,8 @@ Lean form: (i) `P0_sub_long_le` and `rows_abs_bound` are `PairFixedTime`; (ii)
 colouring) returning an `IsMaximalRowGood` set, whose membership sets `{(t, Z̃) | i ∈ 𝒢(t, Z̃)}`
 are measurable; (iii) `Rlong_nonneg`.
 Differs from the paper: the fixed order for ties is not displayed (existence only, no choice
-function in the statement); `Rlong` takes the vector `e` and the set `𝒢` as arguments.
+function in the statement); `Rlong` takes the vector `e`, the set `𝒢` and the constant `Cb` of `B`
+as arguments.
 
 Main declarations: `P0_sub_long_le`, `rows_abs_bound`, `goodSet_maximal`, `Rlong_nonneg`.
 -/
@@ -38,7 +39,8 @@ theorem P0_sub_long_le : P0SubLongStatement := by
   sorry
 
 /-- Absolute rows: `∑_j |P^l_{ij}| ≼ τ² + p/(Nε)` for `l ∈ {m, τ}` and
-`∑_j |B^τ_{ij}| ≼ τ + p/(Nτε) ≪ 1` (rev3 L1259-1262; B.4.10). -/
+`∑_j |B^τ_{ij}| ≼ τ + p/(Nτε) ≪ 1` (rev3 L1259-1262; B.4.10).  The `≪ 1` is the bracket
+itself: `τ + p/(Nτε) ≤ L^{-c₁}`, `c₁` chosen before `σ` (no `L^σ` on it, as printed; G19). -/
 def RowsAbsStatement : Prop :=
   PairFixedTime fun N σ c₁ _ _ CA e t Z =>
     ∀ i, (∀ l : ℝ, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) →
@@ -50,9 +52,8 @@ def RowsAbsStatement : Prop :=
             |e.primB N (tauLong e.β e.κ N) t (Z j) (Z i)|) ≤
         CA * lScale N ^ σ * (tauLong e.β e.κ N +
           pLong e.β e.κ N / ((N : ℝ) * tauLong e.β e.κ N * cutoffScale e.β N)) ∧
-      CA * lScale N ^ σ * (tauLong e.β e.κ N +
-          pLong e.β e.κ N / ((N : ℝ) * tauLong e.β e.κ N * cutoffScale e.β N)) ≤
-        CA * lScale N ^ (-c₁)
+      tauLong e.β e.κ N + pLong e.β e.κ N / ((N : ℝ) * tauLong e.β e.κ N * cutoffScale e.β N) ≤
+        lScale N ^ (-c₁)
 
 /-- rev3 L1259-1262 (B.4.10). Route: absolute row Bernstein, `eq:rowg`. -/
 theorem rows_abs_bound : RowsAbsStatement := by
@@ -75,9 +76,9 @@ def GoodSetMaximalStatement : Prop :=
 theorem goodSet_maximal : GoodSetMaximalStatement := by
   sorry
 
-/-- `R ≥ 0` (rev3 `eq:R`; B.4.10). -/
-theorem Rlong_nonneg (e : PairEnv) {N : ℕ} (sh : PairShift N) (hs : sh.Spec e) (t : ℝ)
-    (Zn : Config N) (ev : Fin N → Pos) (𝒢 : Finset (Fin N)) : 0 ≤ e.Rlong sh t Zn ev 𝒢 := by
+/-- `R ≥ 0` (rev3 `eq:R`; B.4.10), for a constant `Cb ≥ 0` of `B`. -/
+theorem Rlong_nonneg (e : PairEnv) {Cb : ℝ} (hCb : 0 ≤ Cb) (N : ℕ) (t : ℝ) (Zn : Config N)
+    (ev : Fin N → Pos) (𝒢 : Finset (Fin N)) : 0 ≤ e.Rlong Cb N t Zn ev 𝒢 := by
   sorry
 
 end CoulombCutoff

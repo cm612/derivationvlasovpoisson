@@ -11,8 +11,10 @@ parameter `A` on `eq:occ`.  The inputs are `eq:rowsB` (B.3.4) and the absolute r
 sums of `Y` being `O_A(1)` (Bernstein since `p/(N m²) ≪ 1`), which are themselves exceptional
 events absorbed in the parameter `A`.
 
-Lean form: `PairFixedTimeShift`; `ev` is any vector solving `eq:res` (the equation is implicit
-in `e`).  `≲_A` is `≤ CA`; the `≼` loss `L^σ` appears only in `max |e_i| ≼ M_1`.
+Lean form: `PairFixedTimeShift` (the §3 objects at the new variables: `B_i = bRow`, `J_{ik} =
+jPair` with constant `Cb`, `d_{ik} = dPair`, `d_i = velocityShift`); `ev` is any vector solving
+`eq:res` (the equation is implicit in `e`).  `≲_A` is `≤ CA`; the `≼` loss `L^σ` appears only in
+`max |e_i| ≼ M_1`.
 Differs from the paper: `≲_A` carries no logarithmic loss (as printed).
 
 Main declarations: `EachStatement`, `ei_row_bounds`.
@@ -24,15 +26,16 @@ namespace CoulombCutoff
 
 /-- **`eq:each`** and `max_i |e_i| ≼ M_1` (rev3 L1102-1110; B.4.2). -/
 def EachStatement : Prop :=
-  PairFixedTimeShift fun N σ _ _ _ CA e sh t Zn =>
-    ∀ ev : Fin N → Pos, e.ResidualEq N sh t Zn ev →
+  PairFixedTimeShift fun N σ _ Cb _ _ CA e t Zn =>
+    ∀ ev : Fin N → Pos, e.ResidualEq N t Zn ev →
       (∀ i, ‖ev i‖ ≤ CA * lScale N ^ σ * M1Long e.β N) ∧
-      (∀ i, ‖ev i‖ ≤ CA * qLab e.β e.κ sh t Zn i) ∧
-      (∀ i, ‖PairEnv.Rstar sh t Zn ev i‖ ≤
+      (∀ i, ‖ev i‖ ≤ CA * e.qLab Cb N t Zn i) ∧
+      (∀ i, ‖e.Rstar N t Zn ev i‖ ≤
         CA * ∑ k ∈ Finset.univ.erase i,
-          sh.Jk t (Zn i) (Zn k) * (qLab e.β e.κ sh t Zn i + qLab e.β e.κ sh t Zn k))
+          e.Jik Cb N t (Zn i) (Zn k) * (e.qLab Cb N t Zn i + e.qLab Cb N t Zn k))
 
-/-- rev3 `eq:each` (L1102-1110; B.4.2). Route: `eq:res`, `eq:rowsB`, Bernstein. -/
+/-- rev3 `eq:each` (L1102-1110; B.4.2). Route: `eq:res`, `eq:rowsB`, `shift_domination`,
+Bernstein. -/
 theorem ei_row_bounds : EachStatement := by
   sorry
 

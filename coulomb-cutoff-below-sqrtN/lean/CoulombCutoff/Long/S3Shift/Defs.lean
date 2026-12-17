@@ -20,7 +20,12 @@ instantiated later with `m = mLong`, `ε = cutoffScale`):
 `AvgCtx.shiftK` (`K^r`), `AvgCtx.dPair`, `AvgCtx.aPair`, `AvgCtx.bPair`, `AvgCtx.jPair`,
 `AvgCtx.bPlusPair`, and the row sums `velocityShift` (= `d_i`), `AvgCtx.aRow`, `AvgCtx.bRow`,
 `AvgCtx.jRow`, `AvgCtx.bPlusRow`; `shiftInverse` is `S(Z) = Z - (0, d(Z))` (L1026).
-`shift_domination` is the printed domination claim.
+`shift_domination` is the printed domination claim. `AvgCtx.bPairEnl`, `AvgCtx.jPairEnl` are
+`B_{ik}, J_{ik}` with the support doubled (`|R_{-s}| ≤ 8m`): "we use the same estimates with any
+fixed enlargement of the support" (L959); they are the enlarged majorants of L1045-1046 (B.3.9).
+`dPair_transport` is the transport identity `D_0 d_{ik} = -K^m(x_i - x_k)/N + A_{ik}` that §4
+states while deriving `eq:res` ("translating the integral in `eq:d`", L1094-1095); it is a claim
+about the objects of `eq:d` and is placed here so that §4 can cite it.
 
 Differs from the paper (Q16): the paper's "smooth majorant `B^+` of `B` with enlarged support,
 obtained with a smooth cutoff and `(ε² + |R|²)⁻¹`" (L1006-1008) is read as
@@ -31,7 +36,8 @@ The path integrals use `intervalIntegral` (`0 ≤ m`); for `i = k` the pair func
 through the row sums, which omit the diagonal (`Finset.univ.erase i`).
 
 Main declarations: `AvgCtx.shiftK`, `AvgCtx.dPair`, `AvgCtx.aPair`, `AvgCtx.bPair`,
-`AvgCtx.jPair`, `AvgCtx.bPlusPair`, `velocityShift`, `shiftInverse`, `shift_domination`.
+`AvgCtx.jPair`, `AvgCtx.bPlusPair`, `AvgCtx.bPairEnl`, `AvgCtx.jPairEnl`, `velocityShift`,
+`shiftInverse`, `shift_domination`, `dPair_transport`.
 -/
 
 @[expose] public section
@@ -71,6 +77,19 @@ with enlarged support (rev3 L1006-1008, Q16; B.3.3, reading in the module docstr
 noncomputable def AvgCtx.bPlusPair (c : AvgCtx) (Cb ε : ℝ) (N : ℕ) (m t : ℝ) (z z' : Phase) : ℝ :=
   Cb / N * ∫ s in (0 : ℝ)..m,
     c.χ (‖c.relPos t (-s) z z'‖ / (4 * m)) * (ε ^ 2 + ‖c.relPos t (-s) z z'‖ ^ 2)⁻¹
+
+/-- `B_{ik}` with the support enlarged to `|R_{-s}| ≤ 8m`:
+`(C/N) ∫₀^m 1_{|R_{-s}| ≤ 8m} k_2(-s) ds` (rev3 L959, "any fixed enlargement of the support";
+the enlarged majorants of L1045-1046; B.3.3, B.3.9). -/
+noncomputable def AvgCtx.bPairEnl (c : AvgCtx) (Cb ε : ℝ) (N : ℕ) (m t : ℝ) (z z' : Phase) : ℝ :=
+  Cb / N * ∫ s in (0 : ℝ)..m,
+    if ‖c.relPos t (-s) z z'‖ ≤ 8 * m then (ε + ‖c.relPos t (-s) z z'‖) ^ (-(2 : ℝ)) else 0
+
+/-- `J_{ik}` with the support enlarged to `|R_{-s}| ≤ 8m`:
+`(C m/N) ∫₀^m 1_{|R_{-s}| ≤ 8m} k_3(-s) ds` (rev3 L959, L1045-1046; B.3.3, B.3.9). -/
+noncomputable def AvgCtx.jPairEnl (c : AvgCtx) (Cb ε : ℝ) (N : ℕ) (m t : ℝ) (z z' : Phase) : ℝ :=
+  Cb * m / N * ∫ s in (0 : ℝ)..m,
+    if ‖c.relPos t (-s) z z'‖ ≤ 8 * m then (ε + ‖c.relPos t (-s) z z'‖) ^ (-(3 : ℝ)) else 0
 
 /-- `d_i(Z) = ∑_{k ≠ i} d_{ik}` (rev3 `eq:d`, "a single index denotes summation in the second
 index", self-interactions excluded; B.3.3). -/
@@ -127,6 +146,24 @@ theorem shift_domination :
             mLong β κ N *
               ‖fderiv ℝ (fun x : Pos => c.dPair Kε N (mLong β κ N) t z (x, z'.2)) z'.1‖ ≤
           c.jPair Cb (cutoffScale β N) N (mLong β κ N) t z z')) := by
+  sorry
+
+/-- **Transport identity** `D_0 d_{ik} = -K^m(x_i - x_k)/N + A_{ik}` (rev3 L1094-1095: "Let `D_0`
+denote differentiation along the Vlasov characteristics, including the time derivative.
+Translating the integral in `eq:d` gives ..."; B.3.3, used by B.4.1): for a classical solution `f`
+with characteristics `φ`, a profile `χ`, a kernel `K_ε` of the class `eq:core`, `m > 0` and every
+`t, z, z'`, the map `h ↦ d_{ik}(t + h, φ_{t+h,t} z, φ_{t+h,t} z')` has derivative
+`-N⁻¹ K^m(x - x') + A_{ik}(t, z, z')` at `h = 0`. Route: the group property of `φ` turns
+`d(t + h, ·)` into `-(1/N) ∫_{h-m}^{h} (1 - (h - u)/m) K^m(R_u) du`; the fundamental theorem of
+calculus (`u ↦ K^m(R_u)` is continuous since `K_ε` is Lipschitz and `χ` is `C²`). -/
+theorem dPair_transport {ω : ℝ} {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) (g : ℝ → Phase → ℝ)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} (hf : IsClassicalVPSolution ω f)
+    (hφ : IsVlasovCharacteristic ω f φ) {ε C₀ : ℝ} {Kε : Pos → Pos}
+    (hK : IsCutoffKernel ω ε C₀ Kε) (N : ℕ) {m : ℝ} (hm : 0 < m) (t : ℝ) (z z' : Phase) :
+    HasDerivAt
+      (fun h => (shiftCtx ω χ g f φ).dPair Kε N m (t + h) (φ (t + h) t z) (φ (t + h) t z'))
+      (-((N : ℝ)⁻¹ • (shiftCtx ω χ g f φ).shiftK Kε m (z.1 - z'.1)) +
+        (shiftCtx ω χ g f φ).aPair Kε N m t z z') 0 := by
   sorry
 
 end CoulombCutoff

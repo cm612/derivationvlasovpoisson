@@ -14,14 +14,21 @@ Bernstein for `r ≥ L^{-20}` or `|u| ≥ L^{1.1}`; `O(log N)` neighbours for `r
 interval (Lemma `delete`, `eq:transfer`), `O(p²)` remaining pairs, integrated bound `≼ 1/(N r)`;
 summing costs `≼ p²/(N h ε) ≪ p` since `a + 13 + 21 + y < 42` (asserted).
 
-Lean form: same shape as the last conjunct of `LogCorrectionStatement`: constants `cR, CR` depend
-on `(B, C_*, D)` and on the subpower `σ` of the `H_D` condition in `𝒢`, and are chosen before `f`,
-`N`, `K_ε`; `Z̃(t) = tilde(t, Φ_t Z₀)`, `e_i(t) = eVelPath`, `𝒢(t) = 𝒢fun t Z̃(t)` for any
-function `𝒢fun` returning maximal row-good sets (B.4.10).  The time integral is the interval
-integral of `Rlong` along the path (junk `0` if not integrable; integrability is a consequence of
-B.4.15).  The continuation of the trajectories after `t_*` by the Vlasov characteristics (L1453) is
-not needed in this form (the statement only integrates up to `t_*`).
-Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D19.
+Lean form: same shape as the last conjunct of `LogCorrectionStatement`, with the §3 change of
+variables: after the datum and the constant `Cb > 0` of `B`, the cutoff constants of
+`eq:inverse` range over `c₁ ∈ (0, c₁⁰]`, `cc ∈ (0, θ c₁]` (the regime of `velocityChange_exists`,
+B.3.7, in which the map `Z ↦ Z̃` exists and is unique; thresholds `c₁⁰, θ` chosen first); then the
+subpower `σ` of the `H_D` condition in `𝒢`; the functions `cR, CR` of `(B, C_*, D)` and `N₀` are
+chosen before `f`, `N`, `K_ε`.  `Z̃(t) = tl(t, Φ_t Z₀)` for the map `tl` of `IsShiftMap` (the cutoff
+evaluated at the original variables), `e_i(t) = eVelPath`, `𝒢(t) = 𝒢fun t Z̃(t)` for any function
+`𝒢fun` returning maximal row-good sets with measurable membership sets (as `goodSet_maximal`,
+B.4.10, provides).  The time integral is the lower Lebesgue integral of `R ≥ 0` over `[0, t_*]`,
+so no junk value can make the bound vacuous (G25).  The continuation of the trajectories after
+`t_*` by the Vlasov characteristics (L1453) is not needed in this form (the statement only
+integrates up to `t_*`).
+Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D19; `N ≥ N₀` (for smaller `N` Proposition 5 is
+satisfied with `R = 0`); the integral is a lower Lebesgue integral (equal to the Bochner integral
+when `R` is integrable along the path, B.4.15).
 
 Main declarations: `ShortAverageStatement`, `int_R_small`.
 -/
@@ -36,26 +43,31 @@ open MeasureTheory
 def ShortAverageStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∀ σ : ℝ, 0 < σ → ∃ cR CR : ℝ → ℝ → ℝ → ℝ, (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧
+  ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
+  ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
+  ∀ σ : ℝ, 0 < σ → ∃ cR CR : ℝ → ℝ → ℝ → ℝ, (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧ ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε →
-    ∀ sh : PairShift N, sh.Spec ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ tl : ℝ → Config N → Config N,
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).IsShiftMap Cb cc c₁ T N
+        tl →
     ∀ 𝒢fun : ℝ → Config N → Finset (Fin N),
       (∀ t Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ
         (𝒢fun t Z)) →
+      (∀ i, MeasurableSet {q : ℝ × Config N | i ∈ 𝒢fun q.1 q.2}) →
     ∀ B Cs D : ℝ, 0 < B → 0 < Cs → 0 < D →
     ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
       initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
           (∀ t ∈ Set.Icc (0 : ℝ) ts,
             logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
             ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
-          CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N <
-            ∫ t in (0 : ℝ)..ts,
-              (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Rlong sh t
-                (sh.tilde t (Φ t Z₀))
+          ENNReal.ofReal (CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N) <
+            ∫⁻ t in Set.Icc (0 : ℝ) ts, ENNReal.ofReal
+              ((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Rlong Cb N t
+                (tl t (Φ t Z₀))
                 (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
-                  PairEnv).eVelPath (fun s => sh.tilde s (Φ s Z₀)) t i)
-                (𝒢fun t (sh.tilde t (Φ t Z₀)))} ≤
+                  PairEnv).eVelPath (fun s => tl s (Φ s Z₀)) t i)
+                (𝒢fun t (tl t (Φ t Z₀))))} ≤
         ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D))
 
 /-- rev3 L1448-1507 (B.4.14). Route: shells, interval partition `h = L^{-13}`,

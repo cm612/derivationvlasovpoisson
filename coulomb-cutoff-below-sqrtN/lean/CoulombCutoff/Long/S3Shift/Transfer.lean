@@ -19,7 +19,9 @@ Lean form: `G_t(S(𝒮 ∩ image)) ≤ e^{δ p - A' p/2}` for every `A' ∈ ℝ`
 and every `𝒮` with `G_t(𝒮) ≤ e^{-A' p}`; `image = ShiftImage` (B.3.9), `S = shiftInverse`
 (B.3.3), `G_t = (g_t dz)^{⊗N}`; `o(p)` is `δ p` for every `δ > 0`.
 Differs from the paper: stated for the image `ShiftImage` of the good set, as required by the
-`det_expansion` and `exp_linear_term_le` (`|h| ≤ b̂` as hypothesis); outer measure (D3).
+`det_expansion` and `exp_linear_term_le` (`|h| ≤ b̂` as hypothesis); good original configurations
+are mapped into it by `velocityChange_exists` (B.3.7) and `shiftImage_of_good` (B.3.9); outer
+measure (D3).
 
 Main declarations: `transfer_through_change`.
 -/

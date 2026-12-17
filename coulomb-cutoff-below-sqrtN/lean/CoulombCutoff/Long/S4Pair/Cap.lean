@@ -9,8 +9,9 @@ public import CoulombCutoff.Short.S4Average.Caps
 Realises `eq:cap` (rev3 L1126-1141; the analogue of rev4 `caps_P`, A.S4.4, with `g_t`): decompose
 `K^τ` smoothly into dyadic shells `ε ≤ r ≤ 2τ` including a last (innermost) ball.  On one shell the
 two-body terms vanish without a visit to `|R_s| ≤ Cr` and satisfy
-`|P^l| + l|B^l| ≼ 1/(N r ⟨u⟩)`, `|h^l| + l⁻¹|g^l| ≼ 1/(N r²)`, and the one-body terms cost
-`≼ l r/N` each, for `l ∈ {τ, m}`.
+`|P^l| + l|B^l| ≼ 1/(N r ⟨u⟩)`, `|h^l| + l⁻¹|g^l| ≼ 1/(N r²)`, "for `r ≤ 2l` the last estimate
+gains a factor `⟨u⟩⁻¹`" (L1138-1139; used in the short average, L1467), and the one-body terms
+cost `≼ l r/N` each, for `l ∈ {τ, m}`.
 
 Lean form: shell radii `r_k = 2^k ε` (`ε = N^{-β}`), `k ≤ shellCountLong`, shell kernel
 `(χ(|x|/r_k) - χ(|x|/r_{k-1})) K^τ(x)` (`k = 0`: `χ(|x|/ε) K^τ`; the shells sum to `K^τ`,
@@ -68,6 +69,10 @@ def CapStatement : Prop :=
       -- `|h^l| + l⁻¹ |g^l| ≼ 1/(N r²)`
       (‖gradX (c₀.primPUncQ Q N l t) z z'‖ + l⁻¹ * ‖gradV (c₀.primPUncQ Q N l t) z z'‖ ≤
         C * lScale N ^ σ / (N * shellScaleLong β N k ^ 2)) ∧
+      -- for `r ≤ 2l` the last estimate gains `⟨u⟩⁻¹`: `|h^l| + l⁻¹ |g^l| ≼ 1/(N r² ⟨u⟩)`
+      (shellScaleLong β N k ≤ 2 * l →
+        ‖gradX (c₀.primPUncQ Q N l t) z z'‖ + l⁻¹ * ‖gradV (c₀.primPUncQ Q N l t) z z'‖ ≤
+          C * lScale N ^ σ / (N * shellScaleLong β N k ^ 2 * angleBr (z.2 - z'.2))) ∧
       -- one-body terms cost `≼ l r/N` each in `P^l, l B^l, h^l, g^l`
       (|c₀.primPQ Q N l t z z' - c₀.primPUncQ Q N l t z z'| +
           l * |c₀.primBQ Q N l t z z' - c₀.primBUncQ Q N l t z z'| ≤
