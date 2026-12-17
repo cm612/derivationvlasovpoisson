@@ -16,6 +16,9 @@ public import CoulombCutoff.Infra.Potential.Derivative
 public import CoulombCutoff.Infra.VP.Transport
 public import CoulombCutoff.Infra.VP.BoundsParts.Stages
 public import CoulombCutoff.Short.S5Consequences.AdjointAux
+public import CoulombCutoff.Short.S5Consequences.AdjointCalc
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import CoulombCutoff.Infra.VP.LocalFlow
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
@@ -38,20 +41,20 @@ over every such `b`); `φ ∈ C²` with `C²_b` norm `≤ Λ` suffices (the pape
 derivative of `b` in `(s, z)` is the Fréchet derivative along `(1, (v, E_s(x)))` as in
 `IsClassicalVPSolution`.
 
-Proof route (DECOMPOSE, harness/notes/A.S5.9-11.md): the mild (Duhamel) form along the
+Proof route (CRUX, harness/notes/A.S5.9-crux.md): the mild (Duhamel) form along the
 characteristics `χ` of `eq:vp`, `b_s(z) = φ(χ_{t,s} z) + ∫_s^t A_r(X_{r,s} z) dr` (`adjointMild`),
-`A = adjointSource`; Poisson estimates give `‖A_r‖_{C²} ≲ ‖b_r‖_{C²}` (`adjointSource_C2b`), the
-characteristics are `C²` with bounds (`characteristic_C2b`), so the mild operator is a Volterra
-operator on `C²_b` (`adjointMild_volterra`), Picard iteration gives a fixed point
-(`adjointMild_fixedPoint`), and a fixed point solves the equation (`adjointMild_isAdjointSolution`).
-
-Route details of the proved pieces: the Poisson estimates `adjointSource_C2b` are in
-`AdjointAux.lean` (`adjointSourceAux_C2b`); `adjointSource_continuousOn` splits `K = θK + (1-θ)K`
-with a continuous cutoff `θ` (`adjointCutoff`): the near part after the translation `y ↦ y + x`
-(dominated by `Λ |K| 1_{B_2} C e^{-c'|w|}`), the far part after the measure-preserving change of
-variables `z' = χ_{r,0} z` (`f_r(χ_{r,0} z) = f_in(z)`, dominated by `|ω| Λ f_in`), instead of the
-notes' single dominating function `Λ |K| sup_r f_r`. `isC2Bounded_comp_characteristic` is the
-first half of `adjointMild_volterra`.
+`A = adjointSource`, on the Picard class `AdjointClass` (`b_s ∈ C²_b`, `∇b` jointly continuous).
+Poisson estimates `‖A_r‖_{C²} ≲ ‖b_r‖_{C²}` (`adjointSource_C2b`, in `AdjointAux.lean`) and
+`χ ∈ C²` (`characteristic_C2b`) make the mild operator a Volterra operator on `C²_b`
+(`adjointMild_volterra`); differentiation twice under `∫ dr` needs only measurability in `r`
+(`c2Bounded_intervalIntegral`, `AdjointCalc.lean`). Picard iteration from `0`, summed with
+`contDiff_tsum`, gives a fixed point (`adjointMild_fixedPoint`); a fixed point solves the equation
+(`adjointMild_isAdjointSolution`): the joint derivative comes from the derivative along the
+characteristic (`hasFDerivAt_uncurry_of_hasDerivAt_along`), so `χ` is never differentiated in its
+initial time. `adjointSource_continuousOn` splits `K = θK + (1-θ)K` with a continuous cutoff `θ`
+(`adjointCutoff`): the near part after the translation `y ↦ y + x` (dominated by
+`Λ |K| 1_{B_2} C e^{-c'|w|}`), the far part after the measure-preserving change of variables
+`z' = χ_{r,0} z` (`f_r(χ_{r,0} z) = f_in(z)`, dominated by `|ω| Λ f_in`).
 
 Main declarations: `vGrad`, `adjointSource`, `IsAdjointEquation`, `IsAdjointSolution`,
 `AdjointC2b`, `adjoint_solution_C2b`.
@@ -439,20 +442,91 @@ theorem characteristic_C2b :
   obtain ⟨h1, h2⟩ := hC fin f χ hfin hf h0 hχ r hr s hs
   exact ⟨h1, fun z => ⟨(h2 z).1.trans (le_max_left _ _), (h2 z).2.trans (le_max_left _ _)⟩⟩
 
-/-- First half of `adjointMild_volterra` (A.S5.9 helper): `φ ∘ χ_{t,s}` is `C²_b` with radius
-`C_V Λ`, `C_V = 2 (C_χ² + C_χ)` (chain rule, `norm_iteratedFDeriv_two_comp_le`,
-`characteristic_C2b`). -/
+/-- `IsC2Bounded` is monotone in the radius (A.S5.9 helper). -/
+theorem IsC2Bounded.mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Λ Λ' : ℝ}
+    {g : E → ℝ} (h : IsC2Bounded Λ g) (hΛ : Λ ≤ Λ') : IsC2Bounded Λ' g :=
+  ⟨h.1, fun k hk z => (h.2 k hk z).trans hΛ⟩
+
+/-- The radius of a `C²_b` ball containing a function is nonnegative (A.S5.9 helper). -/
+theorem IsC2Bounded.nonneg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Λ : ℝ}
+    {g : E → ℝ} (h : IsC2Bounded Λ g) : 0 ≤ Λ :=
+  (norm_nonneg _).trans (h.2 0 (by norm_num) 0)
+
+/-- Sum of two `C²_b` functions (A.S5.9 helper). -/
+theorem IsC2Bounded.add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Λ Λ' : ℝ}
+    {g g' : E → ℝ} (h : IsC2Bounded Λ g) (h' : IsC2Bounded Λ' g') :
+    IsC2Bounded (Λ + Λ') (fun z => g z + g' z) := by
+  refine ⟨h.1.add h'.1, fun k hk z => ?_⟩
+  have hk' : ((k : ℕ) : WithTop ℕ∞) ≤ 2 := by exact_mod_cast hk
+  have e : (fun z => g z + g' z) = g + g' := rfl
+  rw [e, iteratedFDeriv_add_apply (h.1.of_le hk').contDiffAt (h'.1.of_le hk').contDiffAt]
+  exact (norm_add_le _ _).trans (add_le_add (h.2 k hk z) (h'.2 k hk z))
+
+/-- `g ∘ Prod.fst` stays in the `C²_b` ball of `g` (`‖fst‖ ≤ 1`; A.S5.9 helper). -/
+theorem IsC2Bounded.comp_fst {Λ : ℝ} {g : Pos → ℝ} (h : IsC2Bounded Λ g) :
+    IsC2Bounded Λ (fun z : Phase => g z.1) := by
+  refine ⟨h.1.comp contDiff_fst, fun k hk z => ?_⟩
+  have e : (fun z : Phase => g z.1) = g ∘ (ContinuousLinearMap.fst ℝ Pos Pos) := rfl
+  rw [e, ContinuousLinearMap.iteratedFDeriv_comp_right _ h.1 _ (by exact_mod_cast hk)]
+  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+  have hp : ∏ _i : Fin k, ‖ContinuousLinearMap.fst ℝ Pos Pos‖ ≤ 1 := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    exact pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_fst_le ℝ Pos Pos)
+  calc _ ≤ ‖iteratedFDeriv ℝ k g z.1‖ * 1 := mul_le_mul_of_nonneg_left hp (norm_nonneg _)
+    _ ≤ Λ := by rw [mul_one]; exact h.2 k hk z.1
+
+/-- The Picard class of the mild operator (A.S5.9 helper): `b_s ∈ C²_b` with radius `Λ` for
+`s ∈ [-1, T+1]`, and `(s, z) ↦ ∇b_s(z)` continuous on `[-1, T+1] × ℝ⁶`. No regularity in `s`
+of the second derivatives is carried along (see `c2Bounded_intervalIntegral`). -/
+structure AdjointClass (T Λ : ℝ) (b : ℝ → Phase → ℝ) : Prop where
+  /-- `C²_b` slices. -/
+  c2 : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded Λ (b s)
+  /-- Joint continuity of the phase-space derivative. -/
+  cont : ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (b p.1) p.2)
+    (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ)
+
+/-- `∇_v b` is jointly continuous for `b` in the Picard class (A.S5.9 helper). -/
+theorem AdjointClass.vGrad_continuousOn {T Λ : ℝ} {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ b) :
+    ContinuousOn (fun p : ℝ × Phase => vGrad b p.1 p.2) (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) :=
+  (velGrad.continuous.comp_continuousOn hb.cont).congr fun p hp =>
+    vGrad_eq_velGrad ((hb.c2 p.1 hp.1).1.differentiable (by norm_num) p.2)
+
+/-- The radius of the Picard class is nonnegative (A.S5.9 helper). -/
+theorem AdjointClass.nonneg {T Λ : ℝ} {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ b) (hT : 0 < T) :
+    0 ≤ Λ :=
+  (hb.c2 (-1) ⟨le_rfl, by linarith⟩).nonneg
+
+/-- The source along a characteristic, `r ↦ A_r(X_{r,s} z)`, is continuous on `[-1, T+1]` for
+`b` in the Picard class (`adjointSource_continuousOn`; A.S5.9 helper). -/
+theorem AdjointClass.source_comp_continuousOn {ω T c M B : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))
+    (hT : 0 < T) (hc : 0 < c) {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin)
+    {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f) (h0 : f 0 = fin)
+    {χ : ℝ → ℝ → Phase → Phase} (hχ : IsVlasovCharacteristic ω f χ) {Λ' : ℝ}
+    {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ' b) (s : ℝ) (z : Phase) :
+    ContinuousOn (fun r => adjointSource ω f b r (χ r s z).1) (Set.Icc (-1 : ℝ) (T + 1)) := by
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  have hA := adjointSource_continuousOn hω hT hc hfin hf h0 hb.c2 hb.vGrad_continuousOn
+  have hγ : Continuous fun r : ℝ => (r, (χ r s z).1) :=
+    continuous_id.prodMk (continuous_fst.comp ((IsVlasovCharacteristic.continuous hω' hf hχ).comp
+      (by fun_prop : Continuous fun r : ℝ => (r, s, z))))
+  exact ContinuousOn.comp (g := fun p : ℝ × Pos => adjointSource ω f b p.1 p.2)
+    (f := fun r : ℝ => (r, (χ r s z).1)) (s := Set.Icc (-1 : ℝ) (T + 1))
+    (t := Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) hA hγ.continuousOn
+    fun r hr => ⟨hr, Set.mem_univ _⟩
+
+/-- `g ∘ χ_{r,s}` is `C²_b` with radius `C_V Λ` for `g ∈ C²_b(Λ)` and `r, s ∈ [-1, T+1]`,
+`C_V = 2 (C_χ² + C_χ)` (chain rule, `norm_iteratedFDeriv_two_comp_le`, `characteristic_C2b`;
+A.S5.9 helper). -/
 theorem isC2Bounded_comp_characteristic :
     ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c > 0, ∀ M B : ℝ, ∃ CV : ℝ, 1 ≤ CV ∧
       ∀ fin : Phase → ℝ, IsShortDatum c M B fin → ∀ f : ℝ → Phase → ℝ,
         IsClassicalVPSolution ω f → f 0 = fin →
         ∀ χ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f χ →
-        ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ (φ : Phase → ℝ) (Λ : ℝ), IsC2Bounded Λ φ →
-        ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (CV * Λ) (fun z => φ (χ t s z)) := by
+        ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ (φ : Phase → ℝ) (Λ : ℝ), IsC2Bounded Λ φ →
+        ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (CV * Λ) (fun z => φ (χ r s z)) := by
   intro ω hω T hT c hc M B
   obtain ⟨Cχ, hCχ, hχb⟩ := characteristic_C2b ω hω T hT c hc M B
-  refine ⟨2 * (Cχ ^ 2 + Cχ), by nlinarith, fun fin hfin f hf h0 χ hχ t ht φ Λ hφ s hs => ?_⟩
-  have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  refine ⟨2 * (Cχ ^ 2 + Cχ), by nlinarith, fun fin hfin f hf h0 χ hχ t htI φ Λ hφ s hs => ?_⟩
   obtain ⟨h2, hD⟩ := hχb fin hfin f hf h0 χ hχ t htI s hs
   have hΛ : 0 ≤ Λ := (norm_nonneg _).trans (hφ.2 0 (by norm_num) 0)
   have hφ1 : ∀ y, ‖fderiv ℝ φ y‖ ≤ Λ := fun y => by
@@ -472,66 +546,460 @@ theorem isC2Bounded_comp_characteristic :
   · refine ((hcomp z).2).trans (le_of_eq ?_)
     ring
 
-/-- A.S5.9 piece (Volterra estimate for the mild operator): `φ ∘ χ_{t,s}` is `C²_b` with radius
-`C_V Λ`, and if `b_r - b'_r` is `C²_b` with radius `Δ r` (`Δ` continuous) for `r ∈ [-1, T+1]`,
-then `(𝓜 b)_s - (𝓜 b')_s` is `C²_b` with radius `C_V |∫_s^t Δ|`
-(chain rule with `characteristic_C2b`, `adjointSource_C2b`, `adjointSource_sub`, and
-differentiation under `∫ dr` on a compact interval). -/
+/-- A.S5.9 piece (characteristics, initial time; M): for `r ∈ [-1, T+1]`,
+`(s, z) ↦ ∇χ_{r,s}(z)` is continuous on `[-1, T+1] × ℝ⁶`. Hint: `IsClassicalVPSolution.exists_clampedFlow`
+with `[a, b] = [-1, T+1]` gives a flow `ψ` of `vlasovField (clampedSelfField ω f (-1) (T+1))`, equal
+to `χ` on `[-1, T+1]²` as functions (`IsVlasovCharacteristic.eq_of_clampedFlow`); apply
+`continuous_fderiv_timedepFlow_initial` (`Infra/VP/LocalFlow.lean`) with
+`continuous_vlasovField_clamped`, `differentiable_vlasovField_clamped`,
+`continuous_fderiv_vlasovField_clamped`, and `K = 1 + C` (`fderiv_vlasovField_eq`,
+`norm_vlasovLinConst_le`, `norm_vlasovLinPart_apply_le`, `VPBounds.fderiv_field_le` at the clamped
+time); then `ContinuousOn.congr` on `[-1, T+1] × ℝ⁶`. -/
+theorem characteristic_fderiv_continuousOn_initial {ω T c M B : ℝ}
+    (hω : ω ∈ ({1, -1} : Set ℝ)) (hT : 0 < T) (hc : 0 < c) {fin : Phase → ℝ}
+    (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f)
+    (h0 : f 0 = fin) {χ : ℝ → ℝ → Phase → Phase} (hχ : IsVlasovCharacteristic ω f χ) {r : ℝ}
+    (hr : r ∈ Set.Icc (-1 : ℝ) (T + 1)) :
+    ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (χ r p.1) p.2)
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨c', hc', C, hC⟩ := vp_bounds_holds ω hω T hT c hc M B
+  have hab : (-1 : ℝ) ≤ T + 1 := by linarith
+  obtain ⟨ψ, hψ, -⟩ := hf.exists_clampedFlow hab
+  have hC0 : 0 ≤ C := (hC fin hfin f hf h0 (-1) ⟨le_rfl, hab⟩).C_pos.le
+  have hK : ∀ τ z, ‖fderiv ℝ (vlasovField (clampedSelfField ω f (-1) (T + 1)) τ) z‖ ≤
+      (⟨1 + C, by positivity⟩ : NNReal) := by
+    intro τ z
+    refine (norm_fderiv_vlasovField_le (hf.differentiable_clampedSelfField τ) z).trans ?_
+    have hτ := clamp_mem_Icc hab τ
+    have h1 := (hC fin hfin f hf h0 _ hτ).fderiv_field_le z.1
+    show 1 + ‖fderiv ℝ (selfField ω f (max (-1) (min (T + 1) τ))) z.1‖ ≤ 1 + C
+    linarith
+  have hD := continuous_fderiv_timedepFlow_initial hf.continuous_vlasovField_clamped
+    hf.differentiable_vlasovField_clamped hf.continuous_fderiv_vlasovField_clamped hK hψ r
+  refine hD.continuousOn.congr fun p hp => ?_
+  simp only
+  rw [IsVlasovCharacteristic.eq_of_clampedFlow hf hχ hψ hr hp.1]
+
+/-- A.S5.9 piece (Volterra estimate for the mild operator, proved): there is `C_V ≥ 1` depending
+only on `ω, T, c, M, B` such that for `b` in the Picard class of radius `Λ'`,
+`(𝓜 b)_s ∈ C²_b(C_V Λ + C_V Λ' (T + 2))`, and for `b, b'` in the class with
+`b_r - b'_r ∈ C²_b(Δ r)` (`Δ` continuous), `(𝓜 b)_s - (𝓜 b')_s ∈ C²_b(C_V |∫_s^t Δ|)`.
+Route: `𝓜 b_s = φ ∘ χ_{t,s} + ∫_s^t A_r ∘ X_{r,s} dr`; the integrand is `C²_b` for each `r`
+(`adjointSource_C2b`, `IsC2Bounded.comp_fst`, `isC2Bounded_comp_characteristic`) and continuous
+in `r` (`adjointSource_continuousOn`); `c2Bounded_intervalIntegral` differentiates twice under
+`∫ dr`; the difference is `∫_s^t A[b - b']_r ∘ X_{r,s}` (`adjointSource_sub`). -/
 theorem adjointMild_volterra :
-    ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c > 0, ∀ M B : ℝ, ∃ CV : ℝ, 0 ≤ CV ∧
+    ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c > 0, ∀ M B : ℝ, ∃ CV : ℝ, 1 ≤ CV ∧
       ∀ fin : Phase → ℝ, IsShortDatum c M B fin → ∀ f : ℝ → Phase → ℝ,
         IsClassicalVPSolution ω f → f 0 = fin →
         ∀ χ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f χ →
         ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ (φ : Phase → ℝ) (Λ : ℝ), IsC2Bounded Λ φ →
-        ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1),
-          IsC2Bounded (CV * Λ) (fun z => φ (χ t s z)) ∧
-          ∀ (b b' : ℝ → Phase → ℝ) (Δ : ℝ → ℝ), Continuous Δ →
-            (∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (Δ r) (b r - b' r)) →
-            (∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∃ Λ' : ℝ, IsC2Bounded Λ' (b r) ∧
-              IsC2Bounded Λ' (b' r)) →
+        (∀ (b : ℝ → Phase → ℝ) (Λ' : ℝ), AdjointClass T Λ' b →
+          ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1),
+            IsC2Bounded (CV * Λ + CV * Λ' * (T + 2)) (adjointMild ω f χ t φ b s)) ∧
+        (∀ (b b' : ℝ → Phase → ℝ) (Λ' : ℝ) (Δ : ℝ → ℝ), Continuous Δ →
+          AdjointClass T Λ' b → AdjointClass T Λ' b' →
+          (∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (Δ r) (b r - b' r)) →
+          ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1),
             IsC2Bounded (CV * |∫ r in s..t, Δ r|)
-              (fun z => adjointMild ω f χ t φ b s z - adjointMild ω f χ t φ b' s z) := by
+              (adjointMild ω f χ t φ b s - adjointMild ω f χ t φ b' s)) := by
+  intro ω hω T hT c hc M B
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CV₁, hCV₁, hcomp⟩ := isC2Bounded_comp_characteristic ω hω T hT c hc M B
+  obtain ⟨CA, hCA0, hCA⟩ := adjointSource_C2b ω hω T hT c hc M B
+  refine ⟨CV₁ * (1 + CA), by nlinarith, fun fin hfin f hf h0 χ hχ t ht φ Λ hφ => ?_⟩
+  have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hχc := IsVlasovCharacteristic.continuous hω' hf hχ
+  have hsrc : ∀ (b : ℝ → Phase → ℝ) (Λ' : ℝ), AdjointClass T Λ' b → ∀ s z,
+      ContinuousOn (fun r => adjointSource ω f b r (χ r s z).1) (Set.Icc (-1 : ℝ) (T + 1)) :=
+    fun b Λ' hb s z => hb.source_comp_continuousOn hω hT hc hfin hf h0 hχ s z
+  have hsub : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), Set.uIcc s t ⊆ Set.Icc (-1 : ℝ) (T + 1) :=
+    fun s hs => Set.uIcc_subset_Icc hs htI
+  refine ⟨fun b Λ' hb s hs => ?_, fun b b' Λ' Δ hΔ hb hb' hd s hs => ?_⟩
+  · have hΛ := hφ.nonneg
+    have hΛ' := hb.nonneg hT
+    have hG := (c2Bounded_intervalIntegral (F := fun r z => adjointSource ω f b r (χ r s z).1)
+      (M := fun _ => CV₁ * (CA * Λ')) (a := s) (b := t) continuousOn_const
+      (fun r hr => hcomp fin hfin f hf h0 χ hχ r (hsub s hs hr) _ _
+        (hCA fin hfin f hf h0 r (hsub s hs hr) b Λ' (hb.c2 r (hsub s hs hr))).comp_fst s hs)
+      (fun z => (hsrc b Λ' hb s z).mono (hsub s hs))).1
+    have h1 := (hcomp fin hfin f hf h0 χ hχ t htI φ Λ hφ s hs).add hG
+    refine h1.mono ?_
+    rw [intervalIntegral.integral_const, smul_eq_mul, abs_mul,
+      abs_of_nonneg (by positivity : 0 ≤ CV₁ * (CA * Λ'))]
+    have hts : |t - s| ≤ T + 2 := by
+      rw [abs_le]; constructor <;> linarith [hs.1, hs.2, ht.1, ht.2]
+    have a1 : CV₁ * Λ ≤ CV₁ * (1 + CA) * Λ := by
+      nlinarith [mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ CV₁) hCA0) hΛ]
+    have a2 : |t - s| * (CV₁ * (CA * Λ')) ≤ CV₁ * (1 + CA) * Λ' * (T + 2) := by
+      have h0' : 0 ≤ CV₁ * (CA * Λ') := by positivity
+      calc |t - s| * (CV₁ * (CA * Λ')) ≤ (T + 2) * (CV₁ * (CA * Λ')) :=
+            mul_le_mul_of_nonneg_right hts h0'
+        _ ≤ CV₁ * (1 + CA) * Λ' * (T + 2) := by
+            nlinarith [mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ CV₁) hΛ')
+              (by linarith : (0 : ℝ) ≤ T + 2)]
+    linarith
+  · have hcb := hsrc b Λ' hb s
+    have hcb' := hsrc b' Λ' hb' s
+    have hAsub : ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ x,
+        adjointSource ω f (b - b') r x = adjointSource ω f b r x - adjointSource ω f b' r x :=
+      fun r hr x => congrFun (adjointSource_sub hω hT hc hfin hf h0 hr (hb.c2 r hr)
+        (hb'.c2 r hr)) x
+    have e : adjointMild ω f χ t φ b s - adjointMild ω f χ t φ b' s =
+        fun z => ∫ r in s..t, adjointSource ω f (b - b') r (χ r s z).1 := by
+      funext z
+      simp only [Pi.sub_apply, adjointMild]
+      rw [add_sub_add_left_eq_sub, ← intervalIntegral.integral_sub
+        ((hcb z).mono (hsub s hs)).intervalIntegrable
+        ((hcb' z).mono (hsub s hs)).intervalIntegrable]
+      refine intervalIntegral.integral_congr fun r hr => ?_
+      rw [hAsub r (hsub s hs hr)]
+    rw [e]
+    have hG := (c2Bounded_intervalIntegral
+      (F := fun r z => adjointSource ω f (b - b') r (χ r s z).1)
+      (M := fun r => CV₁ * (CA * Δ r)) (a := s) (b := t)
+      (by fun_prop : Continuous fun r => CV₁ * (CA * Δ r)).continuousOn
+      (fun r hr => hcomp fin hfin f hf h0 χ hχ r (hsub s hs hr) _ _
+        (hCA fin hfin f hf h0 r (hsub s hs hr) (b - b') (Δ r) (hd r (hsub s hs hr))).comp_fst
+        s hs)
+      (fun z => (((hcb z).sub (hcb' z)).mono (hsub s hs)).congr fun r hr => by
+        rw [hAsub r (hsub s hs hr)]; rfl)).1
+    refine IsC2Bounded.mono (Λ := |∫ r in s..t, CV₁ * (CA * Δ r)|) hG ?_
+    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, abs_mul,
+      abs_mul, abs_of_nonneg (by linarith : (0 : ℝ) ≤ CV₁), abs_of_nonneg hCA0]
+    have := abs_nonneg (∫ r in s..t, Δ r)
+    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ CV₁) this]
+
+/-- A.S5.9 piece (time continuity of `∇(𝓜 b)`, M): for `b` in the Picard class,
+`(s, z) ↦ ∇(𝓜 b)_s(z)` is continuous on `[-1, T+1] × ℝ⁶`. Hint: by `c2Bounded_intervalIntegral`
+(second conclusion) and the chain rule, `∇(𝓜 b)_s(z) = ∇φ(χ_{t,s}z) ∘ ∇χ_{t,s}(z) +
+∫_s^t ∇A_r(X_{r,s}z) ∘ fst ∘ ∇χ_{r,s}(z) dr`. First term: `characteristic_fderiv_continuousOn_initial`
+(with `r = t`) and continuity of `χ`. Second: the integrand `G(r, s, z)` is bounded by
+`C_χ C_A Λ'`, continuous in `(s, z)` for each `r ∈ [-1, T+1]` (`A_r ∈ C²`,
+`characteristic_fderiv_continuousOn_initial`, continuity of `χ`), and measurable in `r`
+(`aestronglyMeasurable_fderiv_apply_of_ae`); for `s, t ∈ [-1, T+1]` write
+`∫_s^t G(r,s,z) dr = ∫_{-1}^{T+1} (1_{r > s} - 1_{r > t}) G(r,s,z) dr`, whose integrand is
+continuous in `(s, z)` at `(s₀, z₀)` for every `r ≠ s₀`, i.e. a.e., and apply
+`intervalIntegral.continuousWithinAt_of_dominated_interval`. No continuity of `∇A_r(x)` in `r`
+is needed. -/
+theorem adjointMild_continuousOn_fderiv {ω T c M B : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hT : 0 < T)
+    (hc : 0 < c) {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolution ω f) (h0 : f 0 = fin) {χ : ℝ → ℝ → Phase → Phase}
+    (hχ : IsVlasovCharacteristic ω f χ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {φ : Phase → ℝ}
+    {Λ Λ' : ℝ} (hφ : IsC2Bounded Λ φ) {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ' b) :
+    ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (adjointMild ω f χ t φ b p.1) p.2)
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
   sorry
 
-/-- A.S5.9 piece (Picard iteration, "iteration along characteristics", rev4 L805): the mild
-equation `b = 𝓜 b` has a solution on `[-1, T+1]` with `b_s ∈ C²_b` of radius `C`
-(`C = C_V Λ e^{C_V (T+2)}`, depending only on `ω, T, c, M, B, Λ`) and `∇_v b` jointly
-continuous, as is `∇_z b`. From `adjointMild_volterra`: the iterates satisfy
-`‖b^{n+1}_s - b^n_s‖_{C²} ≤ C_V Λ (C_V |s - t|)^n / n!`, so they converge in `C²` uniformly in `s`
-(`hasFDerivAt_of_tendstoUniformly` for the limit derivatives), and the mild equation passes to
-the limit by linearity and `adjointSource_C2b`. -/
+/-- A summable series of `C²_b` functions is `C²_b`, radius the sum of the radii
+(`contDiff_tsum`, `iteratedFDeriv_tsum_apply`; A.S5.9 helper). -/
+theorem isC2Bounded_tsum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℕ → E → ℝ}
+    {u : ℕ → ℝ} (hg : ∀ n, IsC2Bounded (u n) (g n)) (hu : Summable u) :
+    IsC2Bounded (∑' n, u n) (fun z => ∑' n, g n z) := by
+  have hc : ∀ n, ContDiff ℝ ((2 : ℕ∞) : WithTop ℕ∞) (g n) := fun n => (hg n).1
+  have hb : ∀ (k : ℕ) (n : ℕ) (z : E), (k : ℕ∞) ≤ 2 → ‖iteratedFDeriv ℝ k (g n) z‖ ≤ u n :=
+    fun k n z hk => (hg n).2 k (by exact_mod_cast hk) z
+  refine ⟨contDiff_tsum hc (fun _ _ => hu) hb, fun k hk z => ?_⟩
+  rw [iteratedFDeriv_tsum_apply hc (fun _ _ => hu) hb (by exact_mod_cast hk) z]
+  have hs : Summable fun n => ‖iteratedFDeriv ℝ k (g n) z‖ :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => (hg n).2 k hk z) hu
+  exact (norm_tsum_le_tsum_norm hs).trans (hs.tsum_le_tsum (fun n => (hg n).2 k hk z) hu)
+
+/-- The Picard class is monotone in the radius (A.S5.9 helper). -/
+theorem AdjointClass.mono {T Λ Λ' : ℝ} {b : ℝ → Phase → ℝ} (hb : AdjointClass T Λ b)
+    (h : Λ ≤ Λ') : AdjointClass T Λ' b :=
+  ⟨fun s hs => (hb.c2 s hs).mono h, hb.cont⟩
+
+/-- The zero family is in the Picard class of radius `0` (A.S5.9 helper). -/
+theorem adjointClass_zero (T : ℝ) : AdjointClass T 0 (fun _ _ => 0) := by
+  refine ⟨fun s _ => ⟨contDiff_const, fun k _ z => ?_⟩, ?_⟩
+  · rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · simp
+    · rw [iteratedFDeriv_const_of_ne hk0.ne']; simp
+  · have e : (fun p : ℝ × Phase => fderiv ℝ (fun _ : Phase => (0 : ℝ)) p.2) = fun _ => 0 := by
+      funext p; exact fderiv_const_apply _
+    rw [e]; exact continuousOn_const
+
+/-- `|∫_r^t |u - t|ⁿ du| = |r - t|ⁿ⁺¹ / (n + 1)` (A.S5.9 helper; L). Hint: `rcases le_total r t`;
+on `uIcc r t`, `|u - t| = ±(u - t)` (`intervalIntegral.integral_congr`), then
+`intervalIntegral.integral_comp_sub_left` / `intervalIntegral.integral_comp_sub_right` and
+`integral_pow`. -/
+theorem abs_integral_abs_sub_pow (r t : ℝ) (n : ℕ) :
+    |∫ u in r..t, |u - t| ^ n| = |r - t| ^ (n + 1) / (n + 1) := by
+  rcases le_total r t with h | h
+  · have e : ∫ u in r..t, |u - t| ^ n = ∫ u in r..t, (t - u) ^ n := by
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      rw [Set.uIcc_of_le h] at hu
+      rw [abs_of_nonpos (by linarith [hu.2]), neg_sub]
+    rw [e, intervalIntegral.integral_comp_sub_left (fun x => x ^ n) t, sub_self, integral_pow,
+      abs_of_nonpos (by linarith : r - t ≤ 0), neg_sub]
+    have h0 : (0 : ℝ) ^ (n + 1) = 0 := by simp
+    rw [h0, sub_zero, abs_of_nonneg (div_nonneg (pow_nonneg (by linarith) _) (by positivity))]
+  · have e : ∫ u in r..t, |u - t| ^ n = ∫ u in r..t, (u - t) ^ n := by
+      refine intervalIntegral.integral_congr fun u hu => ?_
+      rw [Set.uIcc_of_ge h] at hu
+      rw [abs_of_nonneg (by linarith [hu.1])]
+    rw [e, intervalIntegral.integral_comp_sub_right (fun x => x ^ n) t, sub_self, integral_pow,
+      abs_of_nonneg (by linarith : 0 ≤ r - t)]
+    have h0 : (0 : ℝ) ^ (n + 1) = 0 := by simp
+    rw [h0, zero_sub, neg_div, abs_neg,
+      abs_of_nonneg (div_nonneg (pow_nonneg (by linarith) _) (by positivity))]
+
+/-- A.S5.9 piece (Picard iteration, "iteration along characteristics", rev4 L805; H-): the mild
+equation `b = 𝓜 b` has a solution in the Picard class of radius `C` on `[-1, T+1]`, `C`
+depending only on `ω, T, c, M, B, Λ`. Hint: `b⁰ = 0`, `bⁿ⁺¹ = 𝓜 bⁿ`; each `bⁿ` is in the class
+(`adjointMild_volterra` (1) and `adjointMild_continuousOn_fderiv`); by induction with
+`adjointMild_volterra` (2), `Δₙ(r) = C_V Λ (C_V |r - t|)ⁿ / n!` bounds `bⁿ⁺¹_r - bⁿ_r` in `C²_b`
+(`|∫_s^t |r - t|ⁿ dr| = |s - t|ⁿ⁺¹/(n+1)`, `integral_pow`, `intervalIntegral.integral_comp_sub_left`);
+`b_s = ∑ₙ (bⁿ⁺¹_s - bⁿ_s)`: `contDiff_tsum`, `iteratedFDeriv_tsum_apply` with
+`vₖ n = C_V Λ (C_V (T+2))ⁿ / n!` (`Real.summable_pow_div_factorial`) give `C²_b` of radius
+`C = C_V Λ e^{C_V (T+2)}`; `continuousOn_tsum` gives joint continuity of `∇b`; the mild equation
+passes to the limit since `|(𝓜 bⁿ)_s(z) - (𝓜 b)_s(z)| ≤ C_V |∫_s^t ∑_{m ≥ n} vₘ| → 0`
+(`adjointMild_volterra` (2) with constant `Δ`) and `bⁿ⁺¹_s(z) → b_s(z)`. -/
 theorem adjointMild_fixedPoint :
     ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T > 0, ∀ c > 0, ∀ M B Λ : ℝ, ∃ C : ℝ,
       ∀ fin : Phase → ℝ, IsShortDatum c M B fin → ∀ f : ℝ → Phase → ℝ,
         IsClassicalVPSolution ω f → f 0 = fin →
         ∀ χ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f χ →
         ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ φ : Phase → ℝ, IsC2Bounded Λ φ →
-        ∃ b : ℝ → Phase → ℝ, AdjointC2b T C b ∧
-          ContinuousOn (fun p : ℝ × Phase => vGrad b p.1 p.2)
-            (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) ∧
-          ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (b p.1) p.2)
-            (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) ∧
+        ∃ b : ℝ → Phase → ℝ, AdjointClass T C b ∧
           ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, b s z = adjointMild ω f χ t φ b s z := by
-  sorry
+  intro ω hω T hT c hc M B Λ
+  obtain ⟨CV, hCV, hV⟩ := adjointMild_volterra ω hω T hT c hc M B
+  set K : ℝ := CV * (T + 2) with hK
+  set v : ℕ → ℝ := fun n => CV * Λ * K ^ n / n.factorial with hvdef
+  refine ⟨∑' n, v n, fun fin hfin f hf h0 χ hχ t ht φ hφ => ?_⟩
+  obtain ⟨hV1, hV2⟩ := hV fin hfin f hf h0 χ hχ t ht φ Λ hφ
+  have hΛ := hφ.nonneg
+  have hK0 : 0 ≤ K := by positivity
+  have hv : Summable v := by
+    have := (Real.summable_pow_div_factorial K).mul_left (CV * Λ)
+    refine this.congr fun n => ?_
+    simp only [hvdef]; ring
+  have hv0 : ∀ n, 0 ≤ v n := fun n => by positivity
+  have hcls : ∀ (b : ℝ → Phase → ℝ) (R : ℝ), AdjointClass T R b →
+      AdjointClass T (CV * Λ + CV * R * (T + 2)) (adjointMild ω f χ t φ b) := fun b R hb =>
+    ⟨fun s hs => hV1 b R hb s hs, adjointMild_continuousOn_fderiv hω hT hc hfin hf h0 hχ ht hφ hb⟩
+  let bs : ℕ → ℝ → Phase → ℝ := fun n =>
+    Nat.rec (fun _ _ => (0 : ℝ)) (fun _ bn => adjointMild ω f χ t φ bn) n
+  have hbsS : ∀ n, bs (n + 1) = adjointMild ω f χ t φ (bs n) := fun n => rfl
+  have hclass : ∀ n, ∃ R, AdjointClass T R (bs n) := by
+    intro n
+    induction n with
+    | zero => exact ⟨0, adjointClass_zero T⟩
+    | succ n ih =>
+      obtain ⟨R, hR⟩ := ih
+      exact ⟨_, hbsS n ▸ hcls _ _ hR⟩
+  set Δ : ℕ → ℝ → ℝ := fun n r => CV * Λ * (CV * |r - t|) ^ n / n.factorial with hΔdef
+  have hdiff : ∀ n, ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1),
+      IsC2Bounded (Δ n r) (bs (n + 1) r - bs n r) := by
+    intro n
+    induction n with
+    | zero =>
+      intro r hr
+      have h := hV1 (bs 0) 0 (adjointClass_zero T) r hr
+      have e : bs (0 + 1) r - bs 0 r = adjointMild ω f χ t φ (bs 0) r := by
+        funext z; simp [bs]
+      rw [e]
+      refine h.mono (le_of_eq ?_)
+      simp [hΔdef]
+    | succ n ih =>
+      intro r hr
+      obtain ⟨R1, hR1⟩ := hclass (n + 1)
+      obtain ⟨R0, hR0⟩ := hclass n
+      have hΔc : Continuous (Δ n) := by simp only [hΔdef]; fun_prop
+      have h := hV2 (bs (n + 1)) (bs n) (max R1 R0) (Δ n) hΔc (hR1.mono (le_max_left _ _))
+        (hR0.mono (le_max_right _ _)) ih r hr
+      rw [← hbsS (n + 1), ← hbsS n] at h
+      refine h.mono (le_of_eq ?_)
+      have e1 : (fun u => Δ n u) =
+          fun u => (CV * Λ * CV ^ n / n.factorial) * |u - t| ^ n := by
+        funext u; simp only [hΔdef]; rw [mul_pow]; ring
+      rw [e1, intervalIntegral.integral_const_mul, abs_mul, abs_integral_abs_sub_pow,
+        abs_of_nonneg (by positivity : 0 ≤ CV * Λ * CV ^ n / n.factorial)]
+      simp only [hΔdef]
+      rw [Nat.factorial_succ, mul_pow]
+      push_cast
+      field_simp
+      ring
+  have hΔv : ∀ n, ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), Δ n r ≤ v n := by
+    intro n r hr
+    have hrt : CV * |r - t| ≤ K := by
+      rw [hK]
+      refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+      rw [abs_le]; constructor <;> linarith [hr.1, hr.2, ht.1, ht.2]
+    simp only [hΔdef, hvdef]
+    gcongr
+  have hd : ∀ n, ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (v n) (bs (n + 1) r - bs n r) :=
+    fun n r hr => (hdiff n r hr).mono (hΔv n r hr)
+  -- the limit
+  set bL : ℝ → Phase → ℝ := fun s z => ∑' n, (bs (n + 1) s z - bs n s z) with hbL
+  have hsumm : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z,
+      Summable fun n => bs (n + 1) s z - bs n s z := fun s hs z =>
+    Summable.of_norm_bounded hv fun n => by
+      simpa [norm_iteratedFDeriv_zero] using (hd n s hs).2 0 (by norm_num) z
+  have hbsum : ∀ n s z, ∑ i ∈ Finset.range n, (bs (i + 1) s z - bs i s z) = bs n s z := by
+    intro n s z
+    rw [Finset.sum_range_sub (fun i => bs i s z)]
+    simp [bs]
+  have hC2 : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), IsC2Bounded (∑' n, v n) (bL s) := fun s hs =>
+    isC2Bounded_tsum (g := fun n => bs (n + 1) s - bs n s) (fun n => hd n s hs) hv
+  have hcont : ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (bL p.1) p.2)
+      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+    have e : ∀ p ∈ Set.Icc (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase),
+        fderiv ℝ (bL p.1) p.2 = ∑' n, fderiv ℝ (bs (n + 1) p.1 - bs n p.1) p.2 := by
+      rintro ⟨s, z⟩ ⟨hs, -⟩
+      exact fderiv_tsum_apply (f := fun n => bs (n + 1) s - bs n s) hv
+        (fun n => (hd n s hs).1.differentiable (by norm_num))
+        (fun n y => by simpa [norm_iteratedFDeriv_one] using (hd n s hs).2 1 (by norm_num) y)
+        (hsumm s hs 0) z
+    refine (continuousOn_tsum (u := v) (fun n => ?_) hv fun n p hp => ?_).congr e
+    · obtain ⟨R1, hR1⟩ := hclass (n + 1)
+      obtain ⟨R0, hR0⟩ := hclass n
+      refine (hR1.cont.sub hR0.cont).congr fun p hp => ?_
+      exact fderiv_sub ((hR1.c2 p.1 hp.1).1.differentiable (by norm_num) p.2)
+        ((hR0.c2 p.1 hp.1).1.differentiable (by norm_num) p.2)
+    · simpa [norm_iteratedFDeriv_one] using (hd n p.1 hp.1).2 1 (by norm_num) p.2
+  have hLcls : AdjointClass T (∑' n, v n) bL := ⟨hC2, hcont⟩
+  refine ⟨bL, hLcls, fun s hs z => ?_⟩
+  -- passage to the limit in `bⁿ⁺¹ = 𝓜 bⁿ`
+  have hT1 : Filter.Tendsto (fun n => bs n s z) Filter.atTop (nhds (bL s z)) := by
+    have := (hsumm s hs z).hasSum.tendsto_sum_nat
+    simpa [hbsum] using this
+  have htail : ∀ n, ∀ r ∈ Set.Icc (-1 : ℝ) (T + 1),
+      IsC2Bounded (∑' m, v (m + n)) (bL r - bs n r) := by
+    intro n r hr
+    have h := isC2Bounded_tsum (g := fun m => bs (m + n + 1) r - bs (m + n) r)
+      (fun m => hd (m + n) r hr) ((summable_nat_add_iff n).2 hv)
+    refine (show bL r - bs n r = fun z => ∑' m, (bs (m + n + 1) r - bs (m + n) r) z from ?_) ▸ h
+    funext z
+    have h2 := (hsumm r hr z).sum_add_tsum_nat_add n
+    rw [hbsum] at h2
+    simp only [Pi.sub_apply, hbL]
+    rw [← h2]
+    ring
+  have hT2 : Filter.Tendsto (fun n => adjointMild ω f χ t φ (bs n) s z) Filter.atTop
+      (nhds (adjointMild ω f χ t φ bL s z)) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have hlim : Filter.Tendsto (fun n => CV * (T + 2) * ∑' m, v (m + n)) Filter.atTop
+        (nhds 0) := by
+      simpa using (tendsto_sum_nat_add v).const_mul (CV * (T + 2))
+    refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hlim
+    · obtain ⟨R0, hR0⟩ := hclass n
+      have h := hV2 bL (bs n) (max (∑' n, v n) R0) (fun _ => ∑' m, v (m + n)) continuous_const
+        (hLcls.mono (le_max_left _ _)) (hR0.mono (le_max_right _ _)) (htail n) s hs
+      have h0 := h.2 0 (by norm_num) z
+      rw [norm_iteratedFDeriv_zero, intervalIntegral.integral_const, smul_eq_mul] at h0
+      rw [norm_sub_rev]
+      refine h0.trans ?_
+      have hts : |t - s| ≤ T + 2 := by
+        rw [abs_le]; constructor <;> linarith [hs.1, hs.2, ht.1, ht.2]
+      have hε0 : 0 ≤ ∑' m, v (m + n) := tsum_nonneg fun m => hv0 _
+      rw [abs_mul, abs_of_nonneg hε0]
+      calc CV * (|t - s| * ∑' m, v (m + n)) ≤ CV * ((T + 2) * ∑' m, v (m + n)) := by
+            gcongr
+        _ = CV * (T + 2) * ∑' m, v (m + n) := by ring
+  have hT1' := hT1.comp (Filter.tendsto_add_atTop_nat 1)
+  have e : (fun n => bs n s z) ∘ (fun n => n + 1) = fun n => adjointMild ω f χ t φ (bs n) s z :=
+    funext fun n => by simp only [Function.comp_apply, hbsS]
+  rw [e] at hT1'
+  exact tendsto_nhds_unique hT1' hT2
 
-/-- A.S5.9 piece (mild ⇒ classical): a `C²_b` fixed point of `𝓜` with `∇_v b` jointly continuous
-solves the adjoint equation on `(-1, T+1)` with `b_t = φ`. Along a characteristic,
+/-- A.S5.9 piece (mild ⇒ classical, proved): a fixed point of `𝓜` in the Picard class solves the
+adjoint equation on `(-1, T+1)` with `b_t = φ`. Along a characteristic,
 `b_u(χ_{u,s} z) = φ(χ_{t,s} z) + ∫_u^t A_r(X_{r,s} z) dr` (flow property
-`IsVlasovCharacteristic.comp`), whose `u`-derivative at `u = s` is `-A_s(x)`; joint `C¹` of
-`(s, z) ↦ b_s(z)` follows from the mild formula (`adjointSource_continuousOn`, joint `C¹` of
-`χ`), and the derivative along `(1, (v, E_s(x)))` is the derivative along the characteristic. -/
+`IsVlasovCharacteristic.comp`), with `u`-derivative `-A_s(x)` at `u = s` (FTC, continuity from
+`adjointSource_continuousOn`); `hasFDerivAt_uncurry_of_hasDerivAt_along` turns this and the joint
+continuity of `∇_z b` into the joint derivative, with no differentiation of `χ` in its initial
+time. -/
 theorem adjointMild_isAdjointSolution {ω T c M B : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) (hT : 0 < T)
     (hc : 0 < c) {fin : Phase → ℝ} (hfin : IsShortDatum c M B fin) {f : ℝ → Phase → ℝ}
     (hf : IsClassicalVPSolution ω f) (h0 : f 0 = fin) {χ : ℝ → ℝ → Phase → Phase}
     (hχ : IsVlasovCharacteristic ω f χ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {φ : Phase → ℝ}
-    {Λ C : ℝ} (hφ : IsC2Bounded Λ φ) {b : ℝ → Phase → ℝ} (hbC : AdjointC2b T C b)
-    (hcont : ContinuousOn (fun p : ℝ × Phase => vGrad b p.1 p.2)
-      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ))
-    (hcont' : ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (b p.1) p.2)
-      (Set.Icc (-1 : ℝ) (T + 1) ×ˢ Set.univ))
+    {C : ℝ} {b : ℝ → Phase → ℝ} (hb : AdjointClass T C b)
     (hfix : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, b s z = adjointMild ω f χ t φ b s z) :
     IsAdjointSolution ω f T t φ b := by
-  sorry
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  set I := Set.Icc (-1 : ℝ) (T + 1) with hI
+  have htI : t ∈ I := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hχc := IsVlasovCharacteristic.continuous hω' hf hχ
+  have hA := adjointSource_continuousOn hω hT hc hfin hf h0 hb.c2 hb.vGrad_continuousOn
+  have halong : ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+      HasDerivAt (fun u => b u (χ u s z)) (-adjointSource ω f b s z.1) s := by
+    intro s hs z
+    have hsI : s ∈ I := Set.Ioo_subset_Icc_self hs
+    have hg : ContinuousOn (fun r => adjointSource ω f b r (χ r s z).1) I :=
+      hb.source_comp_continuousOn hω hT hc hfin hf h0 hχ s z
+    have hInt : HasDerivAt (fun u => ∫ r in u..t, adjointSource ω f b r (χ r s z).1)
+        (-adjointSource ω f b s (χ s s z).1) s :=
+      intervalIntegral.integral_hasDerivAt_left
+        ((hg.mono (Set.uIcc_subset_Icc hsI htI)).intervalIntegrable)
+        ((hg.mono Set.Ioo_subset_Icc_self).stronglyMeasurableAtFilter isOpen_Ioo s hs)
+        (hg.continuousAt (Icc_mem_nhds hs.1 hs.2))
+    rw [hχ.self] at hInt
+    refine (hInt.const_add (φ (χ t s z))).congr_of_eventuallyEq ?_
+    filter_upwards [Icc_mem_nhds hs.1 hs.2] with u hu
+    rw [hfix u hu]
+    simp only [adjointMild]
+    rw [IsVlasovCharacteristic.comp hω' hf hχ t u s z]
+    congr 1
+    refine intervalIntegral.integral_congr fun r _ => ?_
+    rw [IsVlasovCharacteristic.comp hω' hf hχ r u s z]
+  set D : ℝ → Phase → (ℝ × Phase →L[ℝ] ℝ) := fun s z =>
+    ((1 : ℝ →L[ℝ] ℝ).smulRight (-adjointSource ω f b s z.1 -
+      fderiv ℝ (b s) z (z.2, selfField ω f s z.1))).coprod (fderiv ℝ (b s) z) with hD
+  have hderiv : ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+      HasFDerivAt (fun p : ℝ × Phase => b p.1 p.2) (D s z) (s, z) := by
+    intro s hs z
+    have hN : I ×ˢ (Set.univ : Set Phase) ∈ nhds (s, z) :=
+      prod_mem_nhds (Icc_mem_nhds hs.1 hs.2) Filter.univ_mem
+    have hγ : HasDerivAt (fun u => χ u s z) (z.2, selfField ω f s z.1) s := by
+      simpa [hχ.self] using hχ.deriv s z s
+    exact hasFDerivAt_uncurry_of_hasDerivAt_along (b := b) (γ := fun u => χ u s z)
+      (Filter.mem_of_superset hN fun p hp => (hb.c2 p.1 hp.1).1.differentiable (by norm_num) p.2)
+      (hb.cont.continuousAt hN) hγ (hχ.self s z) (halong s hs z)
+  have hsubI : Set.Ioo (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase) ⊆ I ×ˢ Set.univ :=
+    Set.prod_mono Set.Ioo_subset_Icc_self le_rfl
+  have hDc : ContinuousOn (fun p : ℝ × Phase => D p.1 p.2)
+      (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+    have hF : ContinuousOn (fun p : ℝ × Phase => fderiv ℝ (b p.1) p.2)
+        (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ Set.univ) := hb.cont.mono hsubI
+    have hA' : ContinuousOn (fun p : ℝ × Phase => adjointSource ω f b p.1 p.2.1)
+        (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ Set.univ) :=
+      (ContinuousOn.comp (g := fun p : ℝ × Pos => adjointSource ω f b p.1 p.2)
+        (f := fun p : ℝ × Phase => (p.1, p.2.1)) (s := I ×ˢ Set.univ) (t := I ×ˢ Set.univ) hA
+        (continuous_fst.prodMk (continuous_fst.comp continuous_snd)).continuousOn
+        fun p (hp : p ∈ I ×ˢ (Set.univ : Set Phase)) => ⟨hp.1, Set.mem_univ _⟩).mono hsubI
+    have hV : Continuous (fun p : ℝ × Phase => ((p.2.2, selfField ω f p.1 p.2.1) : Phase)) :=
+      (continuous_snd.comp continuous_snd).prodMk
+        (hf.field_continuous.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
+    have hsc := hA'.neg.sub (hF.clm_apply hV.continuousOn)
+    have h1 := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ
+      (1 : ℝ →L[ℝ] ℝ)).continuous.comp_continuousOn hsc
+    exact (ContinuousLinearMap.coprodEquivL ℝ).continuous.comp_continuousOn (h1.prodMk hF)
+  have hopen : IsOpen (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase)) :=
+    isOpen_Ioo.prod isOpen_univ
+  have hCD : ContDiffOn ℝ 1 (fun p : ℝ × Phase => b p.1 p.2)
+      (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+    have : ContDiffOn ℝ ((0 : ℕ) + 1) (fun p : ℝ × Phase => b p.1 p.2)
+        (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ Set.univ) := by
+      rw [contDiffOn_succ_iff_fderiv_of_isOpen hopen]
+      refine ⟨fun p (hp : p ∈ Set.Ioo (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase)) =>
+        (hderiv p.1 hp.1 p.2).differentiableAt.differentiableWithinAt, by simp, ?_⟩
+      exact (contDiffOn_zero.2 hDc).congr
+        fun p (hp : p ∈ Set.Ioo (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase)) =>
+          (hderiv p.1 hp.1 p.2).fderiv
+    simpa using this
+  refine ⟨⟨hCD, fun s hs x v => ?_⟩, ?_⟩
+  · rw [(hderiv s hs (x, v)).fderiv]
+    simp only [hD, ContinuousLinearMap.coprod_apply, ContinuousLinearMap.smulRight_apply]
+    have h1 : (1 : ℝ →L[ℝ] ℝ) 1 = 1 := rfl
+    rw [h1, one_smul]
+    ring
+  · funext z
+    rw [hfix t htI z]
+    simp only [adjointMild, intervalIntegral.integral_same, add_zero, hχ.self]
 
 /-- **Remark 7, step (1)** (rev4 L805-808; A.S5.9): for `t ∈ [0, T]` and `φ ∈ C²` with
 `‖∇^k φ‖ ≤ Λ` (`k ≤ 2`) the adjoint equation has a solution `b` with `b_s ∈ C_b²` on `[-1, T+1]`,
@@ -548,9 +1016,8 @@ theorem adjoint_solution_C2b :
   refine ⟨C, fun fin hfin f hf h0 t ht φ hφ hφb => ?_⟩
   have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
   obtain ⟨χ, hχ⟩ := exists_vlasovCharacteristic hω' hf
-  obtain ⟨b, hbC, hcont, hcont', hfix⟩ := hC fin hfin f hf h0 χ hχ t ht φ ⟨hφ, hφb⟩
-  exact ⟨b, adjointMild_isAdjointSolution hω hT hc hfin hf h0 hχ ht ⟨hφ, hφb⟩ hbC hcont hcont'
-    hfix,
-    hbC⟩
+  obtain ⟨b, hb, hfix⟩ := hC fin hfin f hf h0 χ hχ t ht φ ⟨hφ, hφb⟩
+  exact ⟨b, adjointMild_isAdjointSolution hω hT hc hfin hf h0 hχ ht hb hfix,
+    ⟨fun s hs => (hb.c2 s hs).1, fun s hs => (hb.c2 s hs).2⟩⟩
 
 end CoulombCutoff
