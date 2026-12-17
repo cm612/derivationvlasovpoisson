@@ -41,3 +41,20 @@ Status: RESOLVED 2026-12-16 (fix rounds 1 and 2 applied; statements frozen, H5).
 | F24' | expert | caps_bound | confirmed | per shell ‖∇_v(primPQ − primPUncQ)‖ ≤ C₄ l r_k / N; crude ‖g^l‖ ≤ N^κ |
 | F25' | expert | colourSum_expectation | confirmed | E_ξ colourSum = (1/8) Σ_{i≠j ∈ 𝒢, k ∉ {i,j}} |
 | F26' | expert | exponents | confirmed | add log^κ N · p/(N m ε) → 0 and the log^κ versions of m(pM)² → 0, mτpM → 0, p/(Nτε) → 0 |
+
+# Stage B (rev3) Phase 2 review findings
+
+Status: OPEN (auditor rounds in progress; resolutions decided with the lean-expert REVIEW).
+
+| # | Source | Item | Finding | Resolution |
+|---|---|---|---|---|
+| G1 | auditor B1 (statement layer, §1, §2) | `IsLongDatum` (Setting/Data) in LongMainStatement, Visits, FluctRate, Props 5/6 | constants of eq:data hidden under ∃, so C is chosen after the datum: no uniformity over data with given constants (paper: C depends on the datum only through its constants) | OPEN: candidate fix a constants-exposing class `IsLongDatumWith` (new definition, Stage A unchanged) and ∀ constants ∃ C ∀ datum |
+| G2 | auditor B1 | `LogCorrectionStatement` (PropLog) | "locally Lipschitz P with 𝔇_N P" replaced by the a.e. integral identity along flows; P need not be continuous; bounds only on [0,T] | OPEN: likely accept as different form (as rev4 Prop 3, D7) and log a deviation |
+| G3 | auditor B1 | eq:manytests, eq:bias, Remark 2(i)/(ii), Remark 8, Remark 9 | no statements yet | being written (third skeleton writer, B.1.x) |
+| G4 | auditor B1 | `FluctLimitStatement`, `fluctElement`, `fluctPath` | junk values (fluctElement = 0 off L², fluctPath = 0 if not continuous, Bochner 0 if non-measurable) not excluded; paper asserts Z_N ∈ C([0,T], H^{-r}) | OPEN: consider adding the regularity clause (a.s. L² and continuity of paths) to the statement |
+| G5 | auditor B1 | `FluctRateStatement` | `∫⁻` of a possibly non-measurable sup is a lower integral; `IsAdjointFamily` assumed (existence = adjoint_solution_C2b, proved) | OPEN: add measurability clause or accept; adjoint family assumption acceptable (existence proved separately) |
+| G6 | auditor B1 | `collisionRate` in VisitsStatement | main term π/2∫∫|v−v'| f f' is a Bochner integral without integrability; with f ≲ ⟨v⟩^{-n}, n > 3 only, ∫|v| f may diverge (n ≤ 4) | OPEN: check the paper's hypotheses for Thm 3 (first moment); possibly add integrability as a clause or hypothesis |
+| G7 | auditor B1 | `forest_lemma_general`, `tree_incident_sum_le` | extra claims beyond the paper (stronger) | accept (writer's auxiliary statements; risk only) |
+| G8 | auditor B1 | `delete_lemma` | hypothesis N sup∫H ≤ C₁ N^{σ₀(θ)} weaker than ≲ 1 (stronger lemma) | accept |
+| G9 | auditor B1 | `long_deduction` | concludes relative to g; Theorem 1 relies on `return_from_g_to_f` (B.1.8, not yet audited) | audit B.1.8 in the §1-rest round |
+| G10 | auditor B1 | solution class | wider than "the" classical solution | accepted (D1, D4) |
