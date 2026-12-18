@@ -5,6 +5,7 @@ public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
+public import CoulombCutoff.Long.S5Paths.GronwallAux
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -661,6 +662,260 @@ theorem paths_extended_range :
     VisitTwiceStatement ∧ NearLabelsStatement ∧ MultiplicityExtStatement :=
   ⟨visit_twice, near_labels, multiplicity_ext_bound⟩
 
+/-! ### Reduction of the third-particle conclusion (B.5.10, rev3 L1806-1918; extended L1976-2016)
+
+`ThirdParticleConclusionStatement` is composed here (not in `ThirdParticle.lean`, because the
+extended-range multiplicity `MultiplicityExtStatement` is defined above) from
+* `MultiplicityStatement` (`multiplicity_bound`) and, for `67/120 < β`, `h < 3`, `l < Hξ`,
+  `MultiplicityExtStatement` (`multiplicity_ext_bound`): one omitted set `𝒪` of `≤ C_c ℳ` possible
+  partners for all centres `k` and smaller intervals (the two cases use *one* of them each, so
+  the budget `C_c ℳ` is not doubled);
+* `SecondTransferStatement` (`second_transfer`): `second_estimate` at the product law of the start
+  `a + qK` of each smaller interval, transferred to the actual law (`transfer_g`, `λ ≤ B p` up to the
+  stops, `𝒫 ≫ p`), union over the `O(N²)` starts, `O(log² N)` tests and `O(N)` intervals;
+* `ThirdParticleDetStatement` (`third_particle_det`): the deterministic pigeonhole of L1884-1918
+  (choice of `I` among the remaining partners, multiplicity truncation, `third_particle_cost_std`,
+  `ext_final`, ...).
+-/
+
+/-- The multiplicity good event of `MultiplicityStatement` (`eq:multiplicity`, rev3 L1854-1868) at a
+fixed scale, centre `i` and test `(w, l)`: some `𝒪` of `≤ C_c ℳ` possible partners omitted, and for
+every `q`, `k` the multiplicity of the others is `≤ D_*`. -/
+def stdMultGood {N : ℕ} (pd : PathData N) (Cc ts : ℝ) (Z₀ : Config N) (U H a LJ : ℝ) (i : Fin N)
+    (w l : ℝ) : Prop :=
+  ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf pd.β).Mcal N H U ∧
+    ∀ q : ℕ, (q : ℝ) * (rangeOf pd.β).Ksc N H U w ≤ LJ → ∀ k : Fin N,
+      (meetCount pd Z₀ a ((rangeOf pd.β).xi pd.β N H U) k (pd.partners Z₀ Cc U H a LJ i \ 𝒪)
+        (q * (rangeOf pd.β).Ksc N H U w)
+        (min ((q + 1) * (rangeOf pd.β).Ksc N H U w) (min LJ (ts - a)))
+        l (lScale N ^ (-w)) : ℝ) ≤ (rangeOf pd.β).Dstar pd.β N H U w l
+
+/-- The multiplicity good event of `MultiplicityExtStatement` (rev3 L2006-2016) at a fixed scale,
+centre `i` and test `(w, l)`. -/
+def extMultGood {N : ℕ} (pd : PathData N) (Cc ts : ℝ) (Z₀ : Config N) (U H a LJ : ℝ) (i : Fin N)
+    (w l : ℝ) : Prop :=
+  ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf pd.β).Mcal N H U ∧
+    ∀ q : ℕ, (q : ℝ) * (rangeOf pd.β).Ksc N H U w ≤ LJ → ∀ k : Fin N,
+      lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k) →
+      (meetCount pd Z₀ a ((rangeOf pd.β).xi pd.β N H U) k (pd.partners Z₀ Cc U H a LJ i \ 𝒪)
+        (q * (rangeOf pd.β).Ksc N H U w)
+        (min ((q + 1) * (rangeOf pd.β).Ksc N H U w) (min LJ (ts - a)))
+        l (lScale N ^ (-w)) : ℝ) ≤
+      lScale N ^ (0.005 : ℝ) * ((rangeOf pd.β).Fnet pd.β N H U w +
+        N * (H * etaScale pd.β N) * (H * (rangeOf pd.β).xi pd.β N H U) ^ 2 * U ^ 3 *
+          max 1 (U / phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k)))
+
+/-- The conclusion of `ThirdParticleConclusionStatement` at a fixed scale, centre `i` and test
+`(w, l)`: after omitting `≤ C_c ℳ` possible partners, fewer than `n` remaining partners have more
+than `L^{-0.005} N l W ξ` encounters (with the counted third particles). -/
+def thirdGood {N : ℕ} (pd : PathData N) (Cc ts : ℝ) (Z₀ : Config N) (U H a LJ : ℝ) (i : Fin N)
+    (w l : ℝ) : Prop :=
+  ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf pd.β).Mcal N H U ∧
+    (((pd.partners Z₀ Cc U H a LJ i \ 𝒪).filter (fun j =>
+      lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf pd.β).xi pd.β N H U <
+        (indivEncounterCount pd Z₀ a ((rangeOf pd.β).xi pd.β N H U) j (pd.countedThird Z₀ a i)
+          (min LJ (ts - a)) l (lScale N ^ (-w)) : ℝ))).card : ℝ) <
+      (rangeOf pd.β).nSet N H U
+
+/-- The exceptional set of `SecondEstimateStatement` (rev3 L1870-1882): for a start `a + qK`, the
+configurations `Z` admitting a set `I` of `n` labels for which the truncated number of pairs
+exceeds `C(n N K W min(W³,1)(l + Kη)² + 𝒫 D_*)`; `Cc`, `C` are the constants of the statement. -/
+def secondBadSet (β : ℝ) (N : ℕ) (g : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
+    (Cc C U H a LJ w l : ℝ) (q : ℕ) : Set (Config N) :=
+  {Z | ∃ I : Finset (Fin N), I.card = (rangeOf β).nSet N H U ∧
+    C * ((rangeOf β).nSet N H U * N * (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+          min ((lScale N ^ (-w)) ^ 3) 1 *
+          (l + (rangeOf β).Ksc N H U w * etaScale β N) ^ 2 +
+        (rangeOf β).Pcal N * (rangeOf β).Dstar β N H U w l) <
+      ∑ k ∈ Iᶜ, min ((rangeOf β).Dstar β N H U w l)
+        ((I.filter (fun j => phaseDist (Z j) (Z k) ≤ Cc * lScale N ^ (-w) ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) ((rangeOf β).Ksc N H U w),
+            ‖refPos φ (a + q * (rangeOf β).Ksc N H U w) s (Z j) -
+                refPos φ (a + q * (rangeOf β).Ksc N H U w) s (Z k)‖ ≤
+              Cc * (l + (rangeOf β).Ksc N H U w * etaScale β N))).card : ℝ)}
+
+/-- **The second estimate at the actual law** (rev3 L1870-1882, "we can transfer this estimate for
+all choices of `I`"; B.5.10): for every `C_c ≥ 1` there are `C₂` (the constant of
+`SecondEstimateStatement`) and `C` such that, up to the stops, outside `initialLaw`-probability
+`C N^{-D}` no start `a + qK` (`a + qK ≤ ts`) of a smaller interval of any scale and test `(w, l)`
+has its configuration in `secondBadSet`. -/
+def SecondTransferStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc₂ D : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc₂ → 0 < D → ∃ C₂ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+      initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+          (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+            B Cs ts Z₀ ∧
+          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
+          ∃ w l : ℝ, ∃ q : ℕ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧ cutoffScale β N ≤ l ∧
+            l ≤ (rangeOf β).bsc N ∧ (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ ∧
+            a + q * (rangeOf β).Ksc N H U w ≤ ts ∧
+            Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∈
+              secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₂ U H a LJ w l q} ≤
+        ENNReal.ofReal (C * (N : ℝ) ^ (-D))
+
+/-- rev3 L1870-1882 (B.5.10), leaf (risk M).  Informal proof: `SecondEstimateStatement` for `C_c = Cc₂`
+gives `C₂` with `μ_{a+qK}^{⊗N}(secondBadSet) ≤ exp(-𝒫/C₂)`; `transfer_g` (`eq:transfer`) at the
+deterministic time `a + qK ≤ ts` with `B` the bound `λ ≤ B p` of `BeforeStop` gives
+`initialLaw ≤ e^{B p} exp(-𝒫/C₂)`; `p ≤ L^{5.0052}` (`aExp_le_std`, `aExp_le_ext`) and
+`𝒫 = L^{5.008}` (`L^{5.211}`) so `B p - 𝒫/C₂ ≤ -D log N - c 𝒫` for `N ≥ N₀`; the starts `(U, H, a)`
+number `O(N²)` (`scaleFamily`), the `q` at most `N^{O(1)}` (`K ≥ L^{-γ_1}`, `γ_1 ≤ 7.81 + 4.26`), and
+the tests `(w, l)` are a dyadic family of `O(log² N)` (the set is monotone in `l`, and in `w` up to
+the constants `C₂, Cc₂`, replacing `(l, W)` by the next dyadic values), so the union bound
+costs `N^{O(1)} e^{-c 𝒫}`. -/
+theorem second_transfer (h : SecondEstimateStatement) : SecondTransferStatement := by
+  sorry
+
+/-- **The deterministic core of the third-particle estimate** (rev3 L1884-1918, L1976-2016; B.5.10):
+for the datum, `B, C_s, Δ, C_c` there is `C_c' ≥ 1` (the comparison constant of the second
+estimate: stability from the new start turns an actual encounter into a reference approach within
+`C_c'(l + Kη)` at phase distance `≤ C_c' W`) such that for every constant `C₂` and `N ≥ N₀(C₂)`:
+up to the stops, if the multiplicity is good (`stdMultGood`, or `extMultGood` for `67/120 < β`,
+`h < 3`, `l < Hξ`) and no start `a + qK ≤ ts` is in `secondBadSet`, then `thirdGood`. -/
+def ThirdParticleDetStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc →
+  ∃ Cc₂ : ℝ, 1 ≤ Cc₂ ∧ ∀ C₂ : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N, ∀ w l : ℝ,
+      (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l → l ≤ (rangeOf β).bsc N →
+    (¬ (67 / 120 < β ∧ hExpo N H < 3 ∧ l < H * (rangeOf β).xi β N H U) →
+      stdMultGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
+        Cc ts Z₀ U H a LJ i w l) →
+    ((67 / 120 < β ∧ hExpo N H < 3 ∧ l < H * (rangeOf β).xi β N H U) →
+      extMultGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
+        Cc ts Z₀ U H a LJ i w l) →
+    (∀ q : ℕ, (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ → a + q * (rangeOf β).Ksc N H U w ≤ ts →
+      Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∉
+        secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₂ U H a LJ w l q) →
+    thirdGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
+      Cc ts Z₀ U H a LJ i w l
+
+/-- rev3 L1884-1918, L1976-2016 (B.5.10), leaf (risk H; deterministic).  Informal proof: let `𝒪` be
+the omitted set of the multiplicity good event.  Suppose `≥ n` remaining possible partners `j` have
+more than `L^{-0.005} N l W ξ` counted encounters (`indivEncounterCount`) before their individual
+stops; choose `I` among them with `|I| = n`.  Before its individual stop `|ė_j| < ξ` so
+`|e_j| ≤ H ξ` (`≤ L_J ξ`), and `|e_k| ≤ C_c H η` up to the stops (`BeforeStop`, Lipschitz flow);
+an encounter of `j` with `k` within `l` at relative speed in `[W, 2W]` in the smaller interval `q`
+therefore has, at the start `a + qK`, `d(z_j, z_k) ≤ C_c' W` and reference positions within
+`C_c'(l + Kη)` at some time of the interval (stability, `K W ≤ ...`).  By the multiplicity good
+event, the number of `j ∈ I` meeting a fixed `k` on interval `q` is `≤ D_*`, so the truncation
+`min(D_*, ·)` does not change the count; the pairs `(j, k)`, `k ∈ I`, cost `≤ n D_*` per interval.
+Summing over the `O_T(H/K)` intervals and using that `Z(a + qK) ∉ secondBadSet` for all `I`, the
+number of ordered pairs is `≤ C₂ (n N H W min(W³,1)(l + Kη)² + 𝒫 D_* H/K) + n D_* H/K`.  Dividing
+by `n N l W ξ`, the exponent inequalities (`pathK_std/ext`, `n_over_P_std/ext`, `Hb_over_xi`,
+`third_particle_cost_std`: `L^{-0.025}`; `ext_other_term`, `ext_trivial_mult`, `ext_final`,
+`near_labels_exponent`) give `≤ C L^{-0.025} · L^{-0.005} < 1` for `N ≥ N₀(C₂)`, so fewer than `n`
+partners remain bad, contradiction.  Risk: H (long deterministic chain; the stability constant
+`C_c'` is `Cc₂`). -/
+theorem third_particle_det : ThirdParticleDetStatement := by
+  sorry
+
+/-- **The third-particle conclusion from its estimates** (rev3 L1806-1918, L1976-2016; B.5.10): the
+union of the bad events of the multiplicity (`MultiplicityStatement` / `MultiplicityExtStatement`)
+and of the second estimate at the actual law (`SecondTransferStatement`) has probability
+`≤ C N^{-D}`; outside it `ThirdParticleDetStatement` gives the conclusion. -/
+theorem third_particle_of_estimates (hm : MultiplicityStatement) (hme : MultiplicityExtStatement)
+    (hs : SecondTransferStatement) (hd : ThirdParticleDetStatement) :
+    ThirdParticleConclusionStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₁, h1⟩ := hm ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₂, h2⟩ := hme ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨Cc₂, hCc₂, hdet⟩ := hd ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨C₃, C₄, h3⟩ := hs ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc₂ D hB hCs hΔ hCc₂ hDp
+  obtain ⟨N₀, hN₀⟩ := hdet C₃
+  refine ⟨max C₁ 0 + max C₂ 0 + max C₄ 0 + ((N₀ : ℝ) + 1) ^ D, ?_⟩
+  intro f φ N Kε hsol Φ hΦ
+  have hN2 : 2 ≤ N := hsol.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
+  have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  by_cases hN : N₀ ≤ N
+  · have hA := h1 f φ N Kε hsol Φ hΦ
+    have hE := h2 f φ N Kε hsol Φ hΦ
+    have hS := h3 f φ N Kε hsol Φ hΦ
+    have hA' := hA.trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul_of_nonneg_right (le_max_left C₁ (0 : ℝ)) hNr.le))
+    have hE' := hE.trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul_of_nonneg_right (le_max_left C₂ (0 : ℝ)) hNr.le))
+    have hS' := hS.trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul_of_nonneg_right (le_max_left C₄ (0 : ℝ)) hNr.le))
+    set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+      with hpd
+    refine le_trans (measure_mono (t :=
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+        ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+        ∃ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧ cutoffScale β N ≤ l ∧
+          l ≤ (rangeOf β).bsc N ∧ ¬ stdMultGood pd Cc ts Z₀ U H a LJ i w l} ∪
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧ 67 / 120 < β ∧
+        ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ hExpo N H < 3 ∧
+        ∃ i : Fin N, ∃ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧
+          cutoffScale β N ≤ l ∧ l ≤ (rangeOf β).bsc N ∧ l < H * (rangeOf β).xi β N H U ∧
+          ¬ extMultGood pd Cc ts Z₀ U H a LJ i w l} ∪
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+        ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
+        ∃ w l : ℝ, ∃ q : ℕ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧ cutoffScale β N ≤ l ∧
+          l ≤ (rangeOf β).bsc N ∧ (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ ∧
+          a + q * (rangeOf β).Ksc N H U w ≤ ts ∧
+          Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∈
+            secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₃ U H a LJ w l q}) ?_)
+      (((measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)).trans ?_)
+    · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w, l, hV, hε, hb, hnot⟩
+      by_contra hcon
+      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
+      obtain ⟨⟨hcA, hcE⟩, hcS⟩ := hcon
+      refine hnot (hN₀ f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs U H a LJ hsc hat i w l hV hε hb ?_ ?_ ?_)
+      · intro hne
+        by_contra hno
+        exact hcA ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w, l, hV, hε, hb, hno⟩
+      · intro hext
+        by_contra hno
+        exact hcE ⟨ts, hts, hbs, hext.1, U, H, a, LJ, hsc, hat, hext.2.1, i, w, l, hV, hε, hb,
+          hext.2.2, hno⟩
+      · intro q hq hq2 hmem
+        exact hcS ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, w, l, q, hV, hε, hb, hq, hq2, hmem⟩
+    · have := add_le_add (add_le_add hS' hE') hA'
+      refine (add_le_add (add_le_add hA' hE') hS').trans ?_
+      rw [← ENNReal.ofReal_add (mul_nonneg (le_max_right _ _) hNr.le)
+        (mul_nonneg (le_max_right _ _) hNr.le),
+        ← ENNReal.ofReal_add (by positivity) (mul_nonneg (le_max_right _ _) hNr.le)]
+      refine ENNReal.ofReal_le_ofReal ?_
+      nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0]
+  · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hP.datum
+    have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+    refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hlt : (N : ℝ) ≤ (N₀ : ℝ) + 1 := by
+      have : N < N₀ := not_le.1 hN
+      have : (N : ℝ) ≤ N₀ := by exact_mod_cast this.le
+      linarith
+    have hge : 1 ≤ ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) := by
+      have h := Real.rpow_le_rpow hNpos.le hlt hDp.le
+      have e : ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) = ((N₀ : ℝ) + 1) ^ D / (N : ℝ) ^ D := by
+        rw [Real.rpow_neg hNpos.le]; ring
+      rw [e, le_div_iff₀ (Real.rpow_pos_of_pos hNpos _)]
+      linarith
+    nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0,
+      mul_nonneg (le_max_right C₁ 0) hNr.le, mul_nonneg (le_max_right C₂ 0) hNr.le,
+      mul_nonneg (le_max_right C₄ 0) hNr.le]
+
+/-- **Same third particle** (rev3 L1806-1918; B.5.10): composed from `multiplicity_bound`,
+`multiplicity_ext_bound`, `second_transfer second_estimate` and `third_particle_det`.  Stated
+here rather than in `ThirdParticle.lean` (where `ThirdParticleConclusionStatement` is defined)
+because `MultiplicityExtStatement` is defined in this file (orchestrator move, DEVLOG
+2026-12-18). -/
+theorem same_third_particle_bound : ThirdParticleConclusionStatement :=
+  third_particle_of_estimates multiplicity_bound multiplicity_ext_bound
+    (second_transfer second_estimate) third_particle_det
+
 /-- Absolute impulse of `G/N`, `G = χ(2|·|/b) K_ε = K_ε - farKernelLong`, received by `i` on
 `[t₀, t₁]` from the labels `j ∈ P`, `j ≠ i` (rev3 L1586-1589, L1773, L1920-1924). -/
 noncomputable def gImpulseFrom {N : ℕ} (χ : ℝ → ℝ) (Kε : Pos → Pos) (b : ℝ)
@@ -735,6 +990,259 @@ def PartnerGronwallStatement : Prop :=
         lScale N ^ (-(deltaPath / 8)) * (rangeOf β).xi β N H U <
           gImpulseFrom χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a (a + s)
 
+/-- **Deterministic core of the Gronwall step** (rev3 L1913-1918; B.5.8): along the flow, with
+`P(s) = ∫_a^{a+s} (F_j - E(X_j))` (the force minus the field at the particle; `\dot e' = F_j - E(x_s)`),
+`‖P‖ ≤ (impulse of G/N) + (far-field error integral)` and the Lipschitz part `E(X_j) - E(x_s)`;
+the two-stage Gronwall lemma gives `‖e(s)‖ ≤ A s e^{(1+ℓ)s}`, `‖\dot e(s)‖ ≤ A + A s e^{(1+ℓ)s}`
+with `A = G + max(F_x,0) m + C_far X` when the impulse is `≤ G` on `[0, m]`, the time set of
+far-field error `> F_x` has measure `≤ X`, and the far-field error is `≤ C_far`. -/
+theorem gronwall_core {N : ℕ} (ω : ℝ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
+    (Kε : Pos → Pos) (χ : ℝ → ℝ) (b : ℝ) (Φ : ℝ → Config N → Config N) (Z₀ : Config N)
+    (j : Fin N) (a ts ℓ Fx Cfar X : ℝ)
+    (hΦ : IsParticleFlow Kε Φ) (hφ : IsVlasovCharacteristic ω f φ)
+    (hKc : Continuous Kε) (hχ : Continuous χ)
+    (hEc : Continuous (fun p : ℝ × Pos => selfField ω f p.1 p.2))
+    (hℓ : 0 ≤ ℓ)
+    (hlip : ∀ t ∈ Set.Icc (0 : ℝ) ts, ∀ x y, ‖selfField ω f t x - selfField ω f t y‖ ≤ ℓ * ‖x - y‖)
+    (hCfar0 : 0 ≤ Cfar)
+    (hCfar : ∀ t ∈ Set.Icc (0 : ℝ) ts, farError ω f χ Kε b t (Φ t Z₀) j ≤ Cfar)
+    (ha : 0 ≤ a) (m : ℝ) (hm : 0 ≤ m) (ham : a + m ≤ ts)
+    (hX : (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i, Fx < farError ω f χ Kε b t (Φ t Z₀) i}).toReal
+      ≤ X) (G : ℝ)
+    (hG : ∀ s ∈ Set.Icc (0 : ℝ) m,
+      gImpulseFrom χ Kε b Φ Z₀ j Finset.univ a (a + s) ≤ G) :
+    ∀ s ∈ Set.Icc (0 : ℝ) m,
+      ‖(Φ (a + s) Z₀ j).1 - refPos φ a s (Φ a Z₀ j)‖ ≤
+        (G + max Fx 0 * m + Cfar * X) * s * Real.exp ((1 + ℓ) * s) ∧
+      ‖(Φ (a + s) Z₀ j).2 - refVel φ a s (Φ a Z₀ j)‖ ≤
+        (G + max Fx 0 * m + Cfar * X) +
+          (G + max Fx 0 * m + Cfar * X) * s * Real.exp ((1 + ℓ) * s) := by
+  -- continuity in time of the flow
+  have hΦc : ∀ k : Fin N, Continuous fun t => Φ t Z₀ k := by
+    intro k
+    refine continuous_iff_continuousAt.2 fun t => ?_
+    exact (hasDerivAt_pi.1 (hΦ.deriv Z₀ t) k).continuousAt
+  have hx1 : ∀ k : Fin N, Continuous fun t => (Φ t Z₀ k).1 := fun k =>
+    continuous_fst.comp (hΦc k)
+  have hxd : ∀ k l : Fin N, Continuous fun t => (Φ t Z₀ k).1 - (Φ t Z₀ l).1 := fun k l =>
+    (hx1 k).sub (hx1 l)
+  have hfarK : Continuous (farKernelLong χ Kε b) := by
+    unfold farKernelLong
+    exact hKc.sub ((hχ.comp ((continuous_const.mul continuous_norm).div_const b)).smul hKc)
+  have hEX : ∀ k : Fin N, Continuous fun t => selfField ω f t (Φ t Z₀ k).1 := fun k =>
+    hEc.comp (continuous_id.prodMk (hx1 k))
+  have hfe : ∀ i : Fin N, Continuous fun t => farError ω f χ Kε b t (Φ t Z₀) i := by
+    intro i
+    unfold farError
+    refine continuous_norm.comp ?_
+    refine Continuous.sub ?_ (hEX i)
+    have hs : Continuous fun t => ∑ k ∈ Finset.univ.erase i,
+        farKernelLong χ Kε b ((Φ t Z₀ i).1 - (Φ t Z₀ k).1) :=
+      continuous_finsetSum _ fun k _ => hfarK.comp (hxd i k)
+    exact hs.const_smul ((N : ℝ)⁻¹)
+  -- the force minus the field at the particle
+  set pa : ℝ → Pos := fun t => particleForce Kε (Φ t Z₀) j - selfField ω f t (Φ t Z₀ j).1 with hpa
+  have hpac : Continuous pa := by
+    refine Continuous.sub ?_ (hEX j)
+    unfold particleForce
+    have hs : Continuous fun t => ∑ k ∈ Finset.univ.erase j,
+        Kε ((Φ t Z₀ j).1 - (Φ t Z₀ k).1) :=
+      continuous_finsetSum _ fun k _ => hKc.comp (hxd j k)
+    exact hs.const_smul ((N : ℝ)⁻¹)
+  set P : ℝ → Pos := fun s => ∫ t in a..a + s, pa t with hP
+  have hP' : ∀ s, HasDerivAt P (pa (a + s)) s := by
+    intro s
+    have h1 := intervalIntegral.integral_hasDerivAt_right (a := a) (f := pa) (b := a + s)
+      (hpac.intervalIntegrable _ _) (hpac.stronglyMeasurableAtFilter _ _) hpac.continuousAt
+    exact h1.comp_const_add a s
+  -- derivative helpers
+  have dfst : ∀ {g : ℝ → Phase} {g' : Phase} {t : ℝ}, HasDerivAt g g' t →
+      HasDerivAt (fun s => (g s).1) g'.1 t := fun h =>
+    (hasFDerivAt_fst (𝕜 := ℝ) (E := Pos) (F := Pos)).comp_hasDerivAt _ h
+  have dsnd : ∀ {g : ℝ → Phase} {g' : Phase} {t : ℝ}, HasDerivAt g g' t →
+      HasDerivAt (fun s => (g s).2) g'.2 t := fun h =>
+    (hasFDerivAt_snd (𝕜 := ℝ) (E := Pos) (F := Pos)).comp_hasDerivAt _ h
+  set z : Phase := Φ a Z₀ j with hz
+  have hΦj : ∀ t, HasDerivAt (fun s => Φ s Z₀ j) (particleField Kε (Φ t Z₀) j) t :=
+    fun t => hasDerivAt_pi.1 (hΦ.deriv Z₀ t) j
+  have hΦ1 : ∀ s, HasDerivAt (fun s => (Φ (a + s) Z₀ j).1) (Φ (a + s) Z₀ j).2 s := fun s =>
+    dfst ((hΦj (a + s)).comp_const_add a s)
+  have hΦ2 : ∀ s, HasDerivAt (fun s => (Φ (a + s) Z₀ j).2) (particleForce Kε (Φ (a + s) Z₀) j) s :=
+    fun s => dsnd ((hΦj (a + s)).comp_const_add a s)
+  have hφ1 : ∀ s, HasDerivAt (fun s => (φ (a + s) a z).1) (φ (a + s) a z).2 s := fun s =>
+    dfst ((hφ.deriv a z (a + s)).comp_const_add a s)
+  have hφ2 : ∀ s, HasDerivAt (fun s => (φ (a + s) a z).2)
+      (selfField ω f (a + s) (φ (a + s) a z).1) s := fun s =>
+    dsnd ((hφ.deriv a z (a + s)).comp_const_add a s)
+  -- the integrand of the impulse and the pointwise bound
+  set gint : ℝ → ℝ := fun t => ∑ k ∈ Finset.univ.erase j, (N : ℝ)⁻¹ *
+    ‖Kε ((Φ t Z₀ j).1 - (Φ t Z₀ k).1) - farKernelLong χ Kε b ((Φ t Z₀ j).1 - (Φ t Z₀ k).1)‖
+    with hgint
+  have hgintc : Continuous gint := by
+    refine continuous_finsetSum _ fun k _ => continuous_const.mul (continuous_norm.comp ?_)
+    exact (hKc.comp (hxd j k)).sub (hfarK.comp (hxd j k))
+  have hpa_le : ∀ t, ‖pa t‖ ≤ gint t + farError ω f χ Kε b t (Φ t Z₀) j := by
+    intro t
+    have heq : pa t = (N : ℝ)⁻¹ • ∑ k ∈ Finset.univ.erase j,
+        (Kε ((Φ t Z₀ j).1 - (Φ t Z₀ k).1) - farKernelLong χ Kε b ((Φ t Z₀ j).1 - (Φ t Z₀ k).1)) +
+        ((N : ℝ)⁻¹ • ∑ k ∈ Finset.univ.erase j,
+          farKernelLong χ Kε b ((Φ t Z₀ j).1 - (Φ t Z₀ k).1) - selfField ω f t (Φ t Z₀ j).1) := by
+      simp only [hpa, particleForce, Finset.sum_sub_distrib, smul_sub]
+      abel
+    rw [heq]
+    refine (norm_add_le _ _).trans (add_le_add ?_ le_rfl)
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity), hgint]
+    simp only [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by positivity)
+  -- the exceptional set of times
+  set exc : Set ℝ := {t ∈ Set.Icc (0 : ℝ) ts | ∃ i, Fx < farError ω f χ Kε b t (Φ t Z₀) i}
+    with hexc
+  have hmeas : MeasurableSet exc := by
+    have : exc = Set.Icc (0 : ℝ) ts ∩ ⋃ i : Fin N, {t | Fx < farError ω f χ Kε b t (Φ t Z₀) i} := by
+      ext t; simp [hexc, Set.mem_iUnion]
+    rw [this]
+    exact measurableSet_Icc.inter (MeasurableSet.iUnion fun i =>
+      measurableSet_lt measurable_const (hfe i).measurable)
+  have hfin : volume exc ≠ ⊤ := by
+    refine ne_top_of_le_ne_top (measure_Icc_lt_top (a := (0 : ℝ)) (b := ts)).ne
+      (measure_mono fun t ht => ht.1)
+  set ind : ℝ → ℝ := exc.indicator (fun _ => (1 : ℝ)) with hind
+  have hfj : ∀ t ∈ Set.Icc (0 : ℝ) ts, farError ω f χ Kε b t (Φ t Z₀) j ≤
+      max Fx 0 + Cfar * ind t := by
+    intro t ht
+    by_cases hte : t ∈ exc
+    · have : ind t = 1 := by simp [hind, hte]
+      rw [this]
+      have := hCfar t ht
+      have := le_max_right Fx 0
+      linarith
+    · have : ind t = 0 := by simp [hind, hte]
+      rw [this]
+      have h1 : farError ω f χ Kε b t (Φ t Z₀) j ≤ Fx := by
+        by_contra hlt
+        exact hte ⟨ht, j, not_le.1 hlt⟩
+      have := le_max_left Fx 0
+      linarith
+  have hPbound : ∀ s ∈ Set.Icc (0 : ℝ) m,
+      ‖P s‖ ≤ gImpulseFrom χ Kε b Φ Z₀ j Finset.univ a (a + s) + max Fx 0 * s + Cfar * X := by
+    intro s hs
+    have has : a ≤ a + s := by linarith [hs.1]
+    have hsub : Set.Icc a (a + s) ⊆ Set.Icc (0 : ℝ) ts := fun t ht =>
+      ⟨by linarith [ht.1], by linarith [ht.2, hs.2]⟩
+    have hindI : IntervalIntegrable ind volume a (a + s) := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le has]
+      exact (integrable_const (1 : ℝ)).indicator hmeas
+    have hind_int : ∫ t in a..a + s, ind t ≤ X := by
+      rw [intervalIntegral.integral_of_le has, hind, integral_indicator_const _ hmeas]
+      simp only [smul_eq_mul, mul_one]
+      refine le_trans ?_ hX
+      simp only [measureReal_def]
+      exact ENNReal.toReal_mono hfin (Measure.le_iff'.1 Measure.restrict_le_self exc)
+    calc ‖P s‖ ≤ ∫ t in a..a + s, ‖pa t‖ := intervalIntegral.norm_integral_le_integral_norm has
+      _ ≤ ∫ t in a..a + s, (gint t + (max Fx 0 + Cfar * ind t)) := by
+          refine intervalIntegral.integral_mono_on has
+            (hpac.norm.intervalIntegrable _ _) ?_ fun t ht => ?_
+          · exact (hgintc.intervalIntegrable _ _).add
+              ((intervalIntegrable_const).add (hindI.const_mul Cfar))
+          · exact (hpa_le t).trans (by linarith [hfj t (hsub ht)])
+      _ = gImpulseFrom χ Kε b Φ Z₀ j Finset.univ a (a + s) + (max Fx 0 * s + Cfar * ∫ t in a..a + s, ind t) := by
+          rw [intervalIntegral.integral_add (hgintc.intervalIntegrable _ _)
+            ((intervalIntegrable_const).add (hindI.const_mul Cfar)),
+            intervalIntegral.integral_add intervalIntegrable_const (hindI.const_mul Cfar)]
+          simp [gImpulseFrom, hgint]
+          ring
+      _ ≤ _ := by
+          have := mul_le_mul_of_nonneg_left hind_int hCfar0
+          linarith
+  have hself : φ a a (Φ a Z₀ j) = Φ a Z₀ j := hφ.self a (Φ a Z₀ j)
+  have key := gronwall_two_stage
+    (fun s => (Φ (a + s) Z₀ j).1 - refPos φ a s z)
+    (fun s => (Φ (a + s) Z₀ j).2 - refVel φ a s z)
+    P (fun s => pa (a + s))
+    (fun s => selfField ω f (a + s) (Φ (a + s) Z₀ j).1 -
+      selfField ω f (a + s) (refPos φ a s z))
+    ℓ (G + max Fx 0 * m + Cfar * X) m hℓ hm
+    (by simp [refPos, hself, hz]) (by simp [refVel, hself, hz]) (by simp [hP])
+    (fun s _ => (hΦ1 s).sub (hφ1 s))
+    (fun s _ => by
+      have h := (hΦ2 s).sub (hφ2 s)
+      refine h.congr_deriv ?_
+      simp only [hpa, refPos]
+      abel)
+    (fun s _ => hP' s)
+    (fun s hs => by
+      have := hlip (a + s) ⟨by linarith [hs.1], by linarith [hs.2]⟩ (Φ (a + s) Z₀ j).1
+        (refPos φ a s z)
+      simpa [refPos] using this)
+    (fun s hs => by
+      refine (hPbound s hs).trans ?_
+      have h1 := hG s hs
+      have h2 : max Fx 0 * s ≤ max Fx 0 * m :=
+        mul_le_mul_of_nonneg_left hs.2 (le_max_right _ _)
+      linarith)
+  exact key
+
+/-- Facts on a solution used in the Gronwall step: `E_t` is `max(C_E,0)`-Lipschitz (from
+`vp_bounds_long`), `K_ε` is continuous (Lipschitz), and the far-field error of a label is at most
+`|C_K|/b² + |C_E|` (`FarFieldKernelStatement`, `vp_bounds_long`). -/
+theorem partner_solution_facts {ω T β c C₀ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin : Phase → ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hsol : PairSol ω T β c C₀ fin f φ N Kε) {CE α CK : ℝ} (hB' : VPBoundsLong ω W n f φ T CE α)
+    (hKb : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x, ‖farKernelLong χ Kε ((rangeOf β).bsc N) x‖ ≤
+      CK / (rangeOf β).bsc N ^ 2)
+    (Φ : ℝ → Config N → Config N) (Z₀ : Config N) {ts : ℝ} (hts : ts ∈ Set.Icc (0 : ℝ) T) :
+    (∀ t ∈ Set.Icc (0 : ℝ) ts, ∀ x y, ‖selfField ω f t x - selfField ω f t y‖ ≤
+      max CE 0 * ‖x - y‖) ∧ Continuous Kε ∧
+    ∀ j : Fin N, ∀ t ∈ Set.Icc (0 : ℝ) ts,
+      farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) j ≤
+        |CK| / (rangeOf β).bsc N ^ 2 + |CE| := by
+  have hN2 := hsol.two_le
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hT' : ∀ t ∈ Set.Icc (0 : ℝ) ts, t ∈ Set.Icc (-1 : ℝ) (T + 1) := fun t ht =>
+    ⟨by linarith [ht.1], by linarith [ht.2, hts.2]⟩
+  set b := (rangeOf β).bsc N with hbdef
+  refine ⟨?_, ?_, ?_⟩
+  · intro t ht x y
+    have hLip : LipschitzWith (max CE 0).toNNReal (selfField ω f t) := by
+      refine lipschitzWith_of_nnNorm_fderiv_le (hsol.sol.field_differentiable t) fun x => ?_
+      rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ (le_max_right _ _)]
+      exact (hB'.fderiv_field_le t (hT' t ht) x).trans (le_max_left _ _)
+    have := hLip.dist_le_mul x y
+    simpa [dist_eq_norm, Real.coe_toNNReal _ (le_max_right CE (0 : ℝ))] using this
+  · have hk := hsol.kernel
+    refine (LipschitzWith.of_dist_le_mul
+      (K := (C₀ * ((cutoffScale β N) ^ 3)⁻¹).toNNReal) ?_).continuous
+    intro x y
+    rw [dist_eq_norm, dist_eq_norm]
+    exact (hk.lipschitz x y).trans
+      (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (norm_nonneg _))
+  · intro j t ht
+    have htT : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, ht.2.trans hts.2⟩
+    have hk := hKb t htT
+    have hb0 : 0 < b := by
+      rw [hbdef]; unfold PathRange.bsc; exact Real.rpow_pos_of_pos hL0 _
+    unfold farError
+    refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+      have hsum : ‖∑ k ∈ Finset.univ.erase j,
+          farKernelLong χ Kε b ((Φ t Z₀ j).1 - (Φ t Z₀ k).1)‖ ≤ (N : ℝ) * (|CK| / b ^ 2) := by
+        refine (norm_sum_le _ _).trans ?_
+        refine (Finset.sum_le_card_nsmul _ _ (|CK| / b ^ 2) fun k _ => ?_).trans ?_
+        · exact (hk _).trans (div_le_div_of_nonneg_right (le_abs_self _) (by positivity))
+        · rw [nsmul_eq_mul]
+          refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+          have : (Finset.univ.erase j).card ≤ N := by
+            rw [Finset.card_erase_of_mem (Finset.mem_univ _)]; simp
+          exact_mod_cast this
+      have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      calc (N : ℝ)⁻¹ * ‖∑ k ∈ Finset.univ.erase j,
+          farKernelLong χ Kε b ((Φ t Z₀ j).1 - (Φ t Z₀ k).1)‖
+            ≤ (N : ℝ)⁻¹ * ((N : ℝ) * (|CK| / b ^ 2)) :=
+            mul_le_mul_of_nonneg_left hsum (by positivity)
+        _ = |CK| / b ^ 2 := by field_simp
+    · exact (hB'.field_le t (hT' t ht) _).trans (le_abs_self _)
+
 /-- rev3 L1913-1918 (B.5.8). Informal proof: write `e = e_j`, `ė(s) = ∫_0^s (F_j(r) - E_r(x_r(z_j))) dr`
 (`ė(0) = 0` since the reference path starts at the actual mark; `F_j` the particle field).  Split
 `F_j = E_{a+r}(X_j(r)) + [N⁻¹ ∑_{k≠j} (K_ε - G)(X_j - X_k) - E] + N⁻¹ ∑_{k≠j} G(X_j - X_k)`.
@@ -748,9 +1256,112 @@ and `≤ C/b² + C_E` (`FarFieldKernelStatement`, `vp_bounds_long`) on them, so 
 the impulse is large, and `|e(s)| ≤ L_J sup|ė| ≤ C_c H ξ` (`L_J ≤ H`).  If `|e|` exceeds
 `C_c H ξ` the first time `s` at which `|ė|` reaches `ξ` (or the time of exceedance) is reached before
 the stop, and the impulse bound fails there.  Risk: M-H (calculus: product of Gronwall and the
-exceptional-time integral; the exponent arithmetic is in `Exponents.lean`). -/
+exceptional-time integral; the exponent arithmetic is in `Exponents.lean`).
+
+Lean: proved.  Route: `gronwall_core` (two-stage Gronwall, `GronwallAux.gronwall_two_stage`) on
+`[0, m']` whenever the impulse is `≤ L^{-δ/8} ξ` there; the first time `|ė| = ξ` by
+`GronwallAux.stop_argument`; the numerics (`xi_scale_facts`, `partner_asymptotics`,
+`gronwall_numeric`) with the constant `Λ = (1 + max(T,1)) e^{(1+‖∇E‖)T}`; the far-field measure
+bound is the printed hypothesis.  Differs from the paper: `L_J ≤ max(T,1) H` is used (global scales
+have `H = 1`, `L_J = T`) and the factor is absorbed in `N₀`. -/
 theorem partner_gronwall_det (hfk : FarFieldKernelStatement) : PartnerGronwallStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc hB hCs hΔ hCc c' C' CF hc'
+  obtain ⟨CE, α, hCE⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  obtain ⟨CK, NK, hK⟩ := hfk ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos
+  set Tm : ℝ := max T 1 with hTm
+  have hTm1 : 1 ≤ Tm := le_max_right _ _
+  have hTmT : T ≤ Tm := le_max_left _ _
+  set ℓ : ℝ := max CE 0 with hℓdef
+  have hℓ : 0 ≤ ℓ := le_max_right _ _
+  set Λ : ℝ := (1 + Tm) * Real.exp ((1 + ℓ) * T) with hΛ
+  have hΛ1 : 1 ≤ Λ := by
+    have : 1 ≤ Real.exp ((1 + ℓ) * T) :=
+      Real.one_le_exp (mul_nonneg (by linarith) hD.T_pos.le)
+    rw [hΛ]; nlinarith
+  have hΛ0 : 0 < Λ := by linarith
+  set M₁ : ℝ := max CF 0 * Tm with hM₁
+  set M₃ : ℝ := (|CK| + |CE|) * max C' 0 with hM₃
+  obtain ⟨N₁, hN₁⟩ := partner_asymptotics c' M₁ M₃ (1 / (6 * Λ)) hc' (by positivity)
+  refine ⟨max N₁ NK, ?_⟩
+  intro f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs hfar U H a LJ hsc hat j hex
+  have hN1 : N₁ ≤ N := le_trans (le_max_left _ _) hN
+  have hNK : NK ≤ N := le_trans (le_max_right _ _) hN
+  obtain ⟨hN2, hd1, hd2, hd3⟩ := hN₁ N hN1
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hβ := hD.β_mem
+  obtain ⟨hH, hξ, -, -⟩ := xi_scale_facts hβ hN2 hsc
+  set ξ := (rangeOf β).xi β N H U with hξdef
+  set b := (rangeOf β).bsc N with hbdef
+  have hB' := hCE f hsol.sol hsol.init φ hsol.char
+  obtain ⟨hlip, hKc, hCfarj'⟩ := partner_solution_facts hsol hB'
+    (fun t ht => (hK f φ N Kε hsol hNK t ht).1) Φ Z₀ hts
+  have hχc : Continuous χ := hD.profile.contDiff.continuous
+  set Cfar : ℝ := |CK| / b ^ 2 + |CE| with hCfar
+  have hCfar0 : 0 ≤ Cfar := by positivity
+  have hCfarj := hCfarj' j
+  -- the scale
+  have hpath : 0 ≤ a ∧ 0 ≤ LJ ∧ LJ ≤ Tm * H := by
+    rcases hsc with ⟨rfl, rfl, rfl, -, -⟩ | ⟨-, -, rfl, ⟨q, p, rfl, -, -⟩, h0, h1, -⟩
+    · refine ⟨le_rfl, hD.T_pos.le, ?_⟩
+      nlinarith
+    · refine ⟨by positivity, h0, h1.trans ?_⟩
+      nlinarith
+  obtain ⟨ha0, hLJ0, hLJH⟩ := hpath
+  set m : ℝ := min LJ (ts - a) with hm
+  have hm0 : 0 ≤ m := le_min hLJ0 (by linarith)
+  have hmH : m ≤ Tm * H := (min_le_left _ _).trans hLJH
+  have hmT : m ≤ T := by
+    have := min_le_right LJ (ts - a); linarith [hts.2]
+  have ham : a + m ≤ ts := by have := min_le_right LJ (ts - a); linarith
+  -- the constants
+  set Fx : ℝ := CF * lScale N ^ (-(rangeOf β).eFar) with hFx
+  set X : ℝ := max C' 0 * Real.exp (-(c' * (rangeOf β).Pcal N)) with hX
+  set G : ℝ := lScale N ^ (-(deltaPath / 8)) * ξ with hG
+  have hG0 : 0 ≤ G := by rw [hG]; exact mul_nonneg (Real.rpow_nonneg hL0.le _) hξ.le
+  have hX0 : 0 ≤ X := by rw [hX]; exact mul_nonneg (le_max_right _ _) (Real.exp_pos _).le
+  have hAΛ : ∀ m' : ℝ, 0 ≤ m' → m' ≤ Tm * H → (G + max Fx 0 * m' + Cfar * X) * Λ ≤ ξ / 2 :=
+    gronwall_numeric hβ hN2 hsc c' C' CF CK CE Tm Λ hΛ0 hd1 hd2 hd3 hc' (by linarith)
+  have hX' : (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i, Fx < farError ω f χ Kε b t (Φ t Z₀) i}).toReal
+      ≤ X := hfar.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)
+  have hfinal : ∀ m' ∈ Set.Icc (0 : ℝ) m,
+      (∀ s ∈ Set.Icc (0 : ℝ) m', gImpulseFrom χ Kε b Φ Z₀ j Finset.univ a (a + s) ≤ G) →
+      ∀ s ∈ Set.Icc (0 : ℝ) m',
+        ‖(Φ (a + s) Z₀ j).1 - refPos φ a s (Φ a Z₀ j)‖ ≤ H * ξ / 2 ∧
+        ‖(Φ (a + s) Z₀ j).2 - refVel φ a s (Φ a Z₀ j)‖ ≤ ξ / 2 := by
+    intro m' hm' himp s hs
+    have hc := gronwall_core ω f φ Kε χ b Φ Z₀ j a ts ℓ Fx Cfar X hΦ hsol.char hKc hχc
+      hsol.sol.field_continuous hℓ hlip hCfar0 hCfarj ha0 m' hm'.1 (by linarith [hm'.2]) hX' G
+      himp s hs
+    have hA0 : 0 ≤ G + max Fx 0 * m' + Cfar * X :=
+      add_nonneg (add_nonneg hG0 (mul_nonneg (le_max_right _ _) hm'.1)) (mul_nonneg hCfar0 hX0)
+    have hAL := hAΛ m' hm'.1 (hm'.2.trans hmH)
+    exact gronwall_bounds hA0 hD.T_pos hℓ hTmT hH hs.1 (hs.2.trans (hm'.2.trans hmT))
+      (hs.2.trans (hm'.2.trans hmH)) hAL hc.1 hc.2
+  -- continuity of the velocity error
+  have hΦc : Continuous fun t => Φ t Z₀ j := by
+    refine continuous_iff_continuousAt.2 fun t => ?_
+    exact (hasDerivAt_pi.1 (hΦ.deriv Z₀ t) j).continuousAt
+  have hφc : Continuous fun t => φ t a (Φ a Z₀ j) :=
+    continuous_iff_continuousAt.2 fun t => (hsol.char.deriv a _ t).continuousAt
+  have hvc : Continuous fun s => ‖(Φ (a + s) Z₀ j).2 - refVel φ a s (Φ a Z₀ j)‖ := by
+    refine continuous_norm.comp (Continuous.sub ?_ ?_)
+    · exact continuous_snd.comp (hΦc.comp (continuous_const.add continuous_id))
+    · exact continuous_snd.comp (hφc.comp (continuous_const.add continuous_id))
+  have hself : φ a a (Φ a Z₀ j) = Φ a Z₀ j := hsol.char.self a _
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨hs1, hs2⟩ := stop_argument
+    (fun s => ‖(Φ (a + s) Z₀ j).2 - refVel φ a s (Φ a Z₀ j)‖)
+    (fun s => ‖(Φ (a + s) Z₀ j).1 - refPos φ a s (Φ a Z₀ j)‖)
+    (fun s => gImpulseFrom χ Kε b Φ Z₀ j Finset.univ a (a + s)) m ξ G (H * ξ / 2) hξ hm0
+    hvc.continuousOn (by simpa [refVel, hself] using hξ)
+    (fun s hs hb => hcon s hs hb)
+    (fun m' hm' h => fun s hs => hfinal m' hm' h s hs)
+  obtain ⟨s, hs, hlt⟩ := hex
+  have := hs2 s hs
+  have hlt' : Cc * H * ξ < ‖(Φ (a + s) Z₀ j).1 - refPos φ a s (Φ a Z₀ j)‖ := hlt
+  nlinarith [mul_pos hH hξ]
 
 /-- **Gronwall up to the individual stop** (rev3 L1913-1918; B.5.8): `eq:partner` from the impulse
 bound and the far field.  Informal proof: for `j` outside the exceptions of

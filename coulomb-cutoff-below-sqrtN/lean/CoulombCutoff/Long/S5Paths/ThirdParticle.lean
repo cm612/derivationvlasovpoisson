@@ -160,11 +160,8 @@ def ThirdParticleConclusionStatement : Prop :=
               (min LJ (ts - a)) l (lScale N ^ (-w)) : ℝ))).card : ℝ) <
           r.nSet N H U
 
-/-- rev3 L1884-1918 (B.5.10). Route: `first_estimate`, `multiplicity_bound`, `second_estimate`,
-transfer to the actual law for all `I` (`n log N = o(𝒫)`), choice of `I` among the remaining
-partners, `third_particle_cost_std`; in the extended range (§5.7) also
-`ext_other_term`, `ext_trivial_mult`, `MultiplicityExtStatement`, `ext_final` (B.5.11-12). -/
-theorem same_third_particle_bound : ThirdParticleConclusionStatement := by
-  sorry
+-- `same_third_particle_bound : ThirdParticleConclusionStatement` (B.5.10) is stated and proved in
+-- `ProofPaths.lean`, where the extended-range multiplicity `MultiplicityExtStatement` is defined
+-- (orchestrator move, DEVLOG 2026-12-18).
 
 end CoulombCutoff

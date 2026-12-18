@@ -160,7 +160,7 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.5.10 |  | first_estimate | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:99 | H | SKELETON | L0 | 0 |  |  |
 | B.5.10 |  | multiplicity_bound | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:121 | H | SKELETON | L0 | 0 |  |  |
 | B.5.10 |  | second_estimate | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:144 | H | SKELETON | L0 | 0 |  |  |
-| B.5.10 |  | same_third_particle_bound | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:167 | H | SKELETON | L0 | 0 |  |  |
+| B.5.10 |  | same_third_particle_bound | CoulombCutoff/Long/S5Paths/ProofPaths.lean:915 | H | SKELETON | L0 | 0 |  |  |
 | B.6.5 |  | pair_ustat_concentration | CoulombCutoff/Long/S6Visits/Concentration.lean:150 | H | SKELETON | L0 | 0 |  |  |
 | B.6.5 |  | cylinder_row_le | CoulombCutoff/Long/S6Visits/Concentration.lean:172 | H | SKELETON | L0 | 0 |  |  |
 | B.6.3 |  | cylinder_pair_kinematics | CoulombCutoff/Long/S6Visits/Cylinders.lean:157 | H | SKELETON | L0 | 0 |  |  |

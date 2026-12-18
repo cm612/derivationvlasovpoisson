@@ -293,6 +293,7 @@ public import CoulombCutoff.Long.S5Paths.Partner
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S5Paths.PathtubeAux
 public import CoulombCutoff.Long.S5Paths.Pathtube
+public import CoulombCutoff.Long.S5Paths.GronwallAux
 public import CoulombCutoff.Long.S5Paths.ProofPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux

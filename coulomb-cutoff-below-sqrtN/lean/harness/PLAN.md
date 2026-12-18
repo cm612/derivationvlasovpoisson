@@ -353,7 +353,7 @@ H first: rev4 §4 (averaging, Prop 3 assembly), §3 (Lemma 4, eq:force, eq:disjo
 | B.5.7 | R3.5.6 eq:pathcount | `pathcount_bound` | CoulombCutoff/Long/S5Paths/Pathcount.lean | B.5.8 | none | H | from eq:partner |
 | B.5.8 | R3.5.7 eq:partner | `partner_bound` | CoulombCutoff/Long/S5Paths/Partner.lean | B.5.9, B.5.5, B.5.10 | none | H | net of cardinality exp(O(L^θ log N)) |
 | B.5.9 | R3.5.8 very slow partners | `slow_partners_excluded` | CoulombCutoff/Long/S5Paths/SlowPartners.lean | B.2.5, B.2.7 | none | H | paper |
-| B.5.10 | R3.5.9 same third particle (two estimates) | `same_third_particle_bound` | CoulombCutoff/Long/S5Paths/ThirdParticle.lean | B.5.9, A.I6.1 | none | H | many exponent identities |
+| B.5.10 | R3.5.9 same third particle (two estimates) | `same_third_particle_bound` | CoulombCutoff/Long/S5Paths/ProofPaths.lean | B.5.9, A.I6.1 | none | H | many exponent identities |
 | B.5.11 | R3.5.10 proof of Prop 6; R3.5.11 §5.7 extended range | `paths_of_pathcount`, `paths_extended_range` | CoulombCutoff/Long/S5Paths/ProofPaths.lean | B.5.7, B.5.8, B.5.1, B.1.12 | none | H | two-time visit estimate under eq:disp; Q23 |
 | B.5.12 | numerology §5 (Q, P, R, b, δ, θ, z_*) | `paths_exponent_inequalities` | CoulombCutoff/Long/S5Paths/Exponents.lean | B.1.12 | `norm_num` | H | Q20,Q21 |
 

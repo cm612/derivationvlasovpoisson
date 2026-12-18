@@ -203,3 +203,14 @@ environment of the datum: `PairDatum … → PairSol … → Measurable (fun q =
 statements unchanged. Remaining obstacle for this leaf and for `gP_tau_measurable_det`,
 `bad_pair_rel_measurable`: the measurability lemmas of MeasAux.lean sit downstream (MeasAux imports
 FixedCoreDet); planned: move the generic ones to an upstream module.
+
+### 2026-12-18 — §5 `same_third_particle_bound` (B.5.10) moved ThirdParticle.lean → ProofPaths.lean (orchestrator)
+
+The frozen theorem keeps its name and statement (`ThirdParticleConclusionStatement`); only its file
+changes. Its proof `third_particle_of_estimates multiplicity_bound multiplicity_ext_bound
+(second_transfer second_estimate) third_particle_det` uses `MultiplicityExtStatement`, which is
+defined in ProofPaths.lean (downstream of ThirdParticle.lean). The prover had added a copy
+`third_particle_bound` there and left the frozen stub sorried; the stub is deleted and the copy
+renamed to the frozen name. Sole consumer `paths_of_section5` updated. Open for review: the leaf
+`ThirdParticleDetStatement` is to be checked against the extended range of the prover's
+decomposition.
