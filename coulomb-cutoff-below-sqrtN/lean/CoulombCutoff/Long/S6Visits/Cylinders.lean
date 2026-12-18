@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S6Visits.Parameters
 public import CoulombCutoff.Long.S1Intro.FluctDefs
 public import CoulombCutoff.Long.S2Law.Conventions
+public import CoulombCutoff.Long.S6Visits.KinematicsAux
 
 /-!
 # Cylinder tests and absence of repetition (rev3 §6.1)
@@ -42,9 +43,12 @@ Differs from the paper: "`N` large" is an explicit threshold `N₀`; the paper's
 `O_D(η)` on this interval" and similar are not separate claims but consequences used inside the
 proof of this comparison.
 
-Proof status: `cylinder_tests` is proved from the per-pair leaf `cylinder_pair_kinematics` (the
-geometric/Gronwall argument of the paper, for one pair `i < j`) by counting
-(`cylComb_sum_ncard_le`, `cylComb_ncard_union_le`).
+Proof status: `cylinder_tests` is proved from the per-pair statement `cylinder_pair_kinematics`
+by counting (`cylComb_sum_ncard_le`, `cylComb_ncard_union_le`); `cylinder_pair_kinematics` is
+proved in `KinematicsAux.lean` (abstract kinematics of a pair, `cylKin_lower_visit`,
+`cylKin_no_repeat`, `cylKin_encounter`, and their hypotheses `cylKin_instance` on `eq:max`), with
+`h₀ = 1/(8(|G| + 1))`, `A = 6|C_*| + 2|C_E| + 1` (`C_E` the field bound of `vp_bounds_long`),
+`C₁ = 12A + 7`, `C₂ = 12A + 1`, `C₃ = 1 + C₁ + 2A`, `N₀ = 0`.
 
 Main declarations: `cylS`, `cylB`, `cylinderTest`, `endpointTest`, `slowTest`, `pairTestCount`,
 `partitionStart`, `partitionLen`, `cylinder_pair_kinematics`, `cylinder_tests`.
@@ -134,8 +138,46 @@ theorem cylComb_sum_ncard_le {X : Type*} [Finite X] (A : ℕ → Set X) (E : Set
   rintro x ⟨k, hk, hx⟩
   exact hsub k hk hx
 
+/-- The lower cylinder test in the relative variables (auxiliary; B.6.3). -/
+theorem cylKin_lower_iff (C₁ C₂ H η ε l : ℝ) (z z' : Phase) :
+    cylinderTest (-1) C₁ C₂ H η ε l z z' ↔ kinLower C₁ C₂ H η ε l (z.1 - z'.1) (z.2 - z'.2) := by
+  have e1 : cylS z z' = kinS (z.1 - z'.1) (z.2 - z'.2) := rfl
+  have e2 : cylB C₂ H η ε (z.2 - z'.2) = kinB C₂ H η ε (z.2 - z'.2) := rfl
+  unfold cylinderTest kinLower
+  rw [e1, e2]
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨h1, by linarith, by linarith, by linarith⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨h1, by linarith, by linarith, by linarith⟩
+
+/-- The upper cylinder test in the relative variables (auxiliary; B.6.3). -/
+theorem cylKin_upper_iff (C₁ C₂ H η ε l : ℝ) (z z' : Phase) :
+    cylinderTest 1 C₁ C₂ H η ε l z z' ↔ kinUpper C₁ C₂ H η ε l (z.1 - z'.1) (z.2 - z'.2) := by
+  have e1 : cylS z z' = kinS (z.1 - z'.1) (z.2 - z'.2) := rfl
+  have e2 : cylB C₂ H η ε (z.2 - z'.2) = kinB C₂ H η ε (z.2 - z'.2) := rfl
+  unfold cylinderTest kinUpper
+  rw [e1, e2]
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨h1, by linarith, by linarith, by linarith⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨h1, by linarith, by linarith, by linarith⟩
+
+/-- The subintervals of the partition (auxiliary; B.6.3): for `k < ⌈(b - a)/H⌉`,
+`a ≤ a + kH`, `0 ≤ l_k ≤ H` and `a + kH + l_k ≤ b`. -/
+theorem cylKin_part {a b H : ℝ} (hH : 0 < H) {k : ℕ} (hk : k < ⌈(b - a) / H⌉₊) :
+    a ≤ a + k * H ∧ 0 ≤ min H (b - (a + k * H)) ∧ min H (b - (a + k * H)) ≤ H ∧
+      a + k * H + min H (b - (a + k * H)) ≤ b := by
+  have h1 : (k : ℝ) < (b - a) / H := Nat.lt_ceil.mp hk
+  rw [lt_div_iff₀ hH] at h1
+  have h0 : (0 : ℝ) ≤ k * H := by positivity
+  refine ⟨by linarith, le_min hH.le (by linarith), min_le_left _ _, ?_⟩
+  linarith [min_le_right H (b - (a + k * H))]
+
 /-- **Per-pair kinematics of the cylinder tests** (rev3 L2046-2087, R3.6.3; B.6.3; the leaf of
-`cylinder_tests`): same quantifiers and constants as `cylinder_tests`; for each pair `i < j`,
+`cylinder_tests`; proved from `KinematicsAux.lean`): same quantifiers and constants as
+`cylinder_tests`; for each pair `i < j`,
 (a) a lower test at some start gives an actual encounter in `I`, (b) a pair satisfies the lower test
 at most at one start (no repetition), (c) an encounter in `I` forces an upper test at some start,
 or an endpoint test at `a` or `b`, or a slow test at some start.
@@ -195,7 +237,78 @@ theorem cylinder_pair_kinematics :
             (Φ (partitionStart a (visitStep β κ N) k) Z₀ i)
             (Φ (partitionStart a (visitStep β κ N) k) Z₀ j)))
   := by
-  sorry
+  intro G
+  refine ⟨1 / (8 * (|G| + 1)), by positivity, ?_⟩
+  intro ω hω T hT β hβ c hc C₀ κ hκ W n fin hD Cstar
+  obtain ⟨CV, α, hV⟩ := vp_bounds_long ω hω T hT W n fin hD
+  set A : ℝ := 6 * |Cstar| + 2 * |CV| + 1 with hAdef
+  have hA0 : 0 ≤ A := by positivity
+  refine ⟨12 * A + 7, 12 * A + 1, 1 + (12 * A + 7) + 2 * A, by positivity, by positivity,
+    by positivity, 0, ?_⟩
+  intro f φ hsol hG N hN _ Kε _ Φ hΦ Z₀ hmax a b ha hab hb hlen i j _
+  have hVB := hV f hsol.solution hsol.initial φ hsol.characteristic
+  obtain ⟨hε, hη, hd, hH, hεη, hη1, hHη, hηd, hd1, hHηd⟩ :=
+    cylKin_scales hβ hκ (by omega : 1 ≤ N)
+  have hS : KinScales (cutoffScale β N) (etaScale β N) (visitStep β κ N) (dStar β κ N) :=
+    ⟨hε, hη, hH, hεη, hη1, hHη, hd1, hHηd⟩
+  have hG0 : 0 ≤ G := (norm_nonneg _).trans (hG 0 ⟨le_rfl, hT.le⟩ 0)
+  have hGa : |G| = G := abs_of_nonneg hG0
+  set h₀ : ℝ := 1 / (8 * (|G| + 1)) with hh₀
+  have hh₀0 : 0 ≤ h₀ := by positivity
+  have hh₀e : h₀ * (8 * (G + 1)) = 1 := by rw [hh₀, hGa]; field_simp
+  have hGh1 : 4 * h₀ * G ≤ 1 / 2 := by
+    have : 0 ≤ h₀ := hh₀0
+    linarith
+  have hGh2 : 8 * G * h₀ ^ 2 ≤ 1 / 8 := by
+    have e2 : (h₀ * (8 * (G + 1))) ^ 2 = 1 := by rw [hh₀e]; norm_num
+    have n1 : 0 ≤ h₀ ^ 2 * G ^ 2 := by positivity
+    have n2 : 0 ≤ h₀ ^ 2 * G := by positivity
+    have n3 : 0 ≤ h₀ ^ 2 := by positivity
+    nlinarith
+  have hmax' : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
+      phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ |Cstar| * etaScale β N := fun i t ht =>
+    (hmax i t ht).trans (mul_le_mul_of_nonneg_right (le_abs_self _) hη.le)
+  have hP := cylKin_instance hsol hVB.field_le hG hG0 hh₀0 hGh1 hGh2 hΦ hη.le (abs_nonneg Cstar)
+    hmax' ha hb hlen i j
+  have hpart := fun k (hk : k < ⌈(b - a) / visitStep β κ N⌉₊) => cylKin_part hH hk
+  refine ⟨?_, ?_, ?_⟩
+  · -- (a) a lower test gives a visit
+    rintro ⟨k, hk, hlow⟩
+    rw [cylKin_lower_iff] at hlow
+    obtain ⟨hk1, -, hk3, hk4⟩ := hpart k hk
+    obtain ⟨hτ, -, hY⟩ := cylKin_lower_visit hP hS hA0 (by linarith) hk1 hk3 hk4 hlow
+    exact ⟨_, ⟨by linarith [hτ.1], by linarith [hτ.2]⟩, hY⟩
+  · -- (b) no repetition
+    intro k hk k' hk' hlow hlow'
+    rw [cylKin_lower_iff] at hlow hlow'
+    by_contra hne
+    have hH0 := hH
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · obtain ⟨hk1, -, hk3, -⟩ := hpart k hk
+      obtain ⟨-, -, hk3', hk4'⟩ := hpart k' hk'
+      have hkk : (k : ℝ) + 1 ≤ k' := by exact_mod_cast hlt
+      have h01 : a + k * visitStep β κ N + min (visitStep β κ N)
+          (b - (a + k * visitStep β κ N)) ≤ a + k' * visitStep β κ N := by
+        have := mul_le_mul_of_nonneg_right hkk hH0.le
+        linarith
+      exact cylKin_no_repeat hP hS hA0 le_rfl le_rfl hk1 hk3 h01 hk3' hk4' hlow hlow'
+    · obtain ⟨hk1, -, hk3, -⟩ := hpart k' hk'
+      obtain ⟨-, -, hk3', hk4'⟩ := hpart k hk
+      have hkk : (k' : ℝ) + 1 ≤ k := by exact_mod_cast hlt
+      have h01 : a + k' * visitStep β κ N + min (visitStep β κ N)
+          (b - (a + k' * visitStep β κ N)) ≤ a + k * visitStep β κ N := by
+        have := mul_le_mul_of_nonneg_right hkk hH0.le
+        linarith
+      exact cylKin_no_repeat hP hS hA0 le_rfl le_rfl hk1 hk3 h01 hk3' hk4' hlow' hlow
+  · -- (c) an encounter forces a test
+    intro henc
+    rcases cylKin_encounter (C₁ := 12 * A + 7) (C₂ := 12 * A + 1) (C₃ := 1 + (12 * A + 7) + 2 * A)
+      hP hS hA0 (by positivity) (by linarith) le_rfl henc with
+      ⟨k, hk, hup⟩ | ha' | hb' | ⟨k, hk, hsl⟩
+    · exact Or.inl ⟨k, hk, (cylKin_upper_iff _ _ _ _ _ _ _ _).2 hup⟩
+    · exact Or.inr (Or.inl ha')
+    · exact Or.inr (Or.inr (Or.inl hb'))
+    · exact Or.inr (Or.inr (Or.inr ⟨k, hk, hsl⟩))
 
 /-- **Cylinder tests and no repetition** (rev3 L2046-2087, R3.6.3; B.6.3); see the module
 docstring for the reading of the quantifiers. Reduced to the per-pair leaf

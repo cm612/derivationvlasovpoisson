@@ -342,8 +342,10 @@ public import CoulombCutoff.Long.S6Visits.Parameters
 public import CoulombCutoff.Long.S6Visits.Flux
 public import CoulombCutoff.Long.S6Visits.FluxLine
 public import CoulombCutoff.Long.S6Visits.FluxFree
+public import CoulombCutoff.Long.S6Visits.KinematicsAux
 public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.RefBound
+public import CoulombCutoff.Long.S6Visits.SumProbGeomAux
 public import CoulombCutoff.Long.S6Visits.SumProb
 public import CoulombCutoff.Long.S6Visits.UstatAux
 public import CoulombCutoff.Long.S6Visits.CylinderRowAux

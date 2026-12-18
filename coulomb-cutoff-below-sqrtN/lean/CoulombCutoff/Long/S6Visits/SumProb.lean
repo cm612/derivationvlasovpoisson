@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.Flux
 public import CoulombCutoff.Long.S6Visits.FluxFree
 public import CoulombCutoff.Long.S6Visits.RefBound
+public import CoulombCutoff.Long.S6Visits.SumProbGeomAux
 
 /-!
 # The sum of the test probabilities (rev3 §6.1)
@@ -28,9 +29,12 @@ statements hold for all `N ≥ 2` (D6).
 
 Proof status: `endpoint_prob_le`, `slow_prob_le` (and their row bounds `endpoint_row_le`,
 `slow_row_le`) are proved from the bound `g_s ≤ K ⟨v⟩^{-n}` (`visitRef_bounds`, `RefBound.lean`);
-`sum_cylinder_prob` is proved from the leaf `sum_cylinder_prob_geom` (geometry of the cylinders,
-Lipschitz freezing, Riemann sum) and `sum_cylinder_prob_transfer` (`g` to `f`, proved from
-`referenceDensity_bounds`, `weight_bound` and `flux_free_lintegral_lt_top`), with `N⁻¹ ≤ d_*`.
+`sum_cylinder_prob` is proved from `sum_cylinder_prob_geom` (geometry of the cylinders) and
+`sum_cylinder_prob_transfer` (`g` to `f`, proved from `referenceDensity_bounds`, `weight_bound`
+and `flux_free_lintegral_lt_top`), with `N⁻¹ ≤ d_*`. `sum_cylinder_prob_geom` is proved in
+`SumProbGeomAux.lean` (`cylGeom_large` for `N ≥ N₀`, `cylGeom_small` for `N < N₀`) from the leaves
+`cylCore_transport` (the untrimmed cylinder, transport to time `t + s`), `cylEnds_row_le` (the ends
+of the cylinder) and `cylJ_slow` (slow velocities).
 
 Main declarations: `pairProb`, `sum_cylinder_prob_geom`, `sum_cylinder_prob_transfer`,
 `sum_cylinder_prob`, `endpoint_prob_le`, `slow_prob_le`.
@@ -59,7 +63,7 @@ theorem visitRef_pairProb_le {μ : Measure Phase} [IsProbabilityMeasure μ]
       ≤ ∫⁻ _z, ENNReal.ofReal ρ ∂μ := lintegral_mono fun z => hrow z
     _ = ENNReal.ofReal ρ := by simp
 
-/-- **Leaf A of `sum_cylinder_prob`: the geometric computation** (rev3 L2089-2111, R3.6.4; B.6.4):
+/-- **Part A of `sum_cylinder_prob`: the geometric computation** (rev3 L2089-2111, R3.6.4; B.6.4):
 with `g = referenceDensity ϕ Cg W fin φ N` and `J_g(t) = ∫∫ |u| g_t(x,v) g_t(x,v')`,
 `|∑_k m_k^σ - π ε² ∫_a^b J_g(t) dt| ≤ C ε² d_*`.
 
@@ -74,7 +78,12 @@ O(Hη/ε) = O(d_*)`; the `b(u)` term gives `C₂ (Hη + εη/|u|)`, whose `u`-in
 density converges (`1/|u|` is locally integrable in `ℝ³`), totalling `O(η h₀ + η²/d_*) = O(d_*)`
 (as `η ≤ d_*`, `εη/H = η²/d_*`); freezing the density costs `O(H)`; and
 `∑_k l_k J_g(t_k) = ∫_a^b J_g + O(H)` by the time-Lipschitz bound `g_t ≍ g_{t_k}` with the
-transported weights. Risk: H (many small estimates, no new idea). -/
+transported weights. Risk: H (many small estimates, no new idea).
+
+Lean proof (`SumProbGeomAux.lean`, the paper's route of L2098-2104 rather than freezing at `t_k`):
+`cylGeom_large` (for `N ≥ N₀`: one subinterval by `cylGeom_interval`, the transport of both
+densities to time `t + s` giving `π r² ∫_t^{t+l} J` exactly up to `O(r²(l + r))·flux`, then summing
+over the partition) and `cylGeom_small` (crude bound for `N < N₀`). -/
 theorem sum_cylinder_prob_geom :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∀ C₁ C₂ h₀ : ℝ, 0 < C₁ → 0 < C₂ → 0 < h₀ → ∃ C : ℝ,
@@ -90,7 +99,30 @@ theorem sum_cylinder_prob_geom :
           ‖q.2.1 - q.2.2‖ * referenceDensity ϕ Cg W fin φ N t (q.1, q.2.1) *
             referenceDensity ϕ Cg W fin φ N t (q.1, q.2.2)| ≤
       C * cutoffScale β N ^ 2 * dStar β κ N := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₁ C₂ h₀ hC₁ hC₂ hh₀
+  obtain ⟨N₀, CL, hL⟩ := cylGeom_large ω T β c κ W n fin ϕ Cg hD C₁ C₂ h₀ hC₁ hC₂ hh₀
+  obtain ⟨CS, hS⟩ := cylGeom_small ω T β c κ W n fin ϕ Cg hD C₁ C₂ h₀ hh₀ N₀
+  refine ⟨max CL CS, fun f φ hsol N hN a b ha hab hb hlen σ hσ => ?_⟩
+  have hεd : 0 ≤ cutoffScale β N ^ 2 * dStar β κ N := by
+    obtain ⟨-, -, hd, -⟩ := cylKin_scales hD.beta_mem hD.kappa_mem (by omega : 1 ≤ N)
+    positivity
+  have hJ : (∫ t in Set.Icc a b, ∫ q : Pos × Pos × Pos,
+      ‖q.2.1 - q.2.2‖ * referenceDensity ϕ Cg W fin φ N t (q.1, q.2.1) *
+        referenceDensity ϕ Cg W fin φ N t (q.1, q.2.2)) =
+      ∫ t in Set.Icc a b, cylJ (referenceDensity ϕ Cg W fin φ N) 0 t := by
+    simp only [cylJ_zero]
+  have hP : ∀ t (P : Phase → Phase → Prop),
+      pairProb (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) P =
+        cylPairProb (referenceDensity ϕ Cg W fin φ N) t P := fun _ _ => rfl
+  simp only [hP]
+  rw [hJ]
+  rcases le_or_gt N₀ N with h | h
+  · refine (hL f φ hsol N hN h a b ha hab hb hlen σ hσ).trans ?_
+    rw [mul_assoc, mul_assoc]
+    exact mul_le_mul_of_nonneg_right (le_max_left _ _) hεd
+  · refine (hS f φ hsol N hN h.le a b ha hab hb hlen σ hσ).trans ?_
+    rw [mul_assoc, mul_assoc]
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) hεd
 
 /-- **Leaf B of `sum_cylinder_prob`: from `g` to `f`** (rev3 L2102-2104, R3.6.4; B.6.4): with `h = 1/N`,
 `|g_t - f_t| ≤ C h W_t` and `f_t ≤ C W_t`, so
