@@ -50,14 +50,17 @@ def BadPairVisitsStatement : Prop :=
 theorem bad_pair_visits : BadPairVisitsStatement := by
   sorry
 
-/-- Conditional probability of such a visit, given one particle (rev3 L1199-1203; B.4.7). -/
+/-- Conditional probability of such a visit, given one particle (rev3 L1199-1203; B.4.7).  The
+velocity constant `Cv` of the event is quantified before the constant `C` of the bound
+(orchestrator restatement, DEVLOG 2026-12-18: with one shared constant, `C = 0` made the event
+null and the statement void). -/
 def BadPairProbStatement : Prop :=
-  PairDet fun N σ C e t =>
+  ∀ Cv : ℝ, PairDet fun N σ C e t =>
     ∀ z : Phase, ∀ k : ℕ,
       e.mu t {z' | (∃ s ∈ Set.Icc (-(mLong e.β e.κ N * Real.log N ^ 2))
             (mLong e.β e.κ N * Real.log N ^ 2),
           ‖e.ctx.relPos t s z z'‖ ≤ 2 * shellScaleLong e.β N k) ∧
-        ‖z.2 - z'.2‖ ≤ C * lScale N ^ σ * UrLong e.β e.κ N (shellScaleLong e.β N k)} ≤
+        ‖z.2 - z'.2‖ ≤ Cv * lScale N ^ σ * UrLong e.β e.κ N (shellScaleLong e.β N k)} ≤
       ENNReal.ofReal (C * lScale N ^ σ *
         (UrLong e.β e.κ N (shellScaleLong e.β N k) ^ 3 * shellScaleLong e.β N k ^ 2 *
           (shellScaleLong e.β N k +

@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.CommonLabel
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
+public import CoulombCutoff.Long.S4Pair.SecondMomentColAux
 
 /-!
 # rev3 §4.6: a conditional second moment (`eq:colours`, `eq:a`, node B.4.13)
@@ -22,8 +23,16 @@ are the §3 objects at the new variables.
 Differs from the paper: `D(z_i, z_j)` is the label array `h^τ_{ij}`, `g^τ_{ij}` (first variable
 `z_i`); the sums are restricted to `𝒢` instead of "after omission of `𝒢ᶜ`" (same).
 
+Proof of the per-colouring estimates (helpers in `SecondMomentColAux`): the coefficient bounds
+from `rowsB_bound`, `quadrows_bound` (with `|d_{ik}| ≤ B_{ik}`, `d_{ii} = 0`), `eq:active` at the
+subpower `min(σ, κ/16)` and, for `∑|a_i|²` (velocities), the union over the prescribed omissions
+`|Gᶜ| ≤ C L^{κ/16} p` of the leaf `secmom_vel_sq_omission`; the colour sums, for `σ ≤ κ/8`, from
+the coefficient bounds, the rows of `H_{h^τ}` (`secmom_HDh_rows`) and the union over prescribed
+omissions of the leaf `second_moment_sums_omission`; for `σ > κ/8` the leaf
+`second_moment_sums_large_sigma` (not covered by the paper's argument, see its docstring).
+
 Main declarations: `colourClass3`, `colourSumX`, `SecondMomentStatement`,
-`conditional_second_moment`.
+`conditional_second_moment`, `second_moment_sums_omission`, `second_moment_sums_large_sigma`.
 -/
 
 @[expose] public section
@@ -100,7 +109,11 @@ Lemma `disjoint`).  Velocities: `|a_i| ≤ ∑_{k≠i} |C_{ik}| ≼ D_0 A_*` on 
 `N ∫ |a|² dμ ≤ C N m² + (2/N) ∑_{k,l∈K'} H_1(z_k, z_l) ≼ 1/m` (`eq:glz` off the diagonal at order
 `L^{a+2κ}`), then Bernstein `∑_{i∈I} min(|a(z_i)|², L) ≼ 1/m` given `K'`; both exceptions absorb
 the union over the `exp(O_A(p log N))` prescribed omissions `𝒢ᶜ` (`|𝒢ᶜ| ≤ C_A p`, Lemma `delete`).
-Risk M (heavy: `eq:quadrows`, `eq:glz`, Bernstein conditional on `K'`, union over omissions). -/
+Lean route: outside the exceptions of `rowsB_bound`, `quadrows_bound` (constant `max(C_d, 1)`,
+`3 max(C_d, 1)`), `active_and_omission_long` at `σ₂ = min(σ, κ/16)` and the union over the
+prescribed omissions of `secmom_vel_sq_omission` (four sets at `A + 3`, `secmom_exc_combine`);
+`|𝒢ᶜ| ≤ |𝒢'ᶜ|` for a maximal row-good `𝒢'` at `σ₂` (`secmom_compl_card_le`), and
+`|a_i| ≤ C L^{σ₂} D_0 A_* ≤ L^{1/2}` on `𝒢` (`w_i = 1`), so the truncation does not truncate. -/
 theorem second_moment_coeff_one_colouring :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -114,6 +127,252 @@ theorem second_moment_coeff_one_colouring :
             IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
             ¬ SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
               N σ CA t Z 𝒢 ξ} := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ A hA C₁ C₂ hC₁
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hκ0 : 0 < κ := hD.κ_mem.1
+  have hA3 : (1 : ℝ) ≤ A + 3 := by linarith
+  -- the domination constant of `d` by `B`
+  obtain ⟨Cd, Nd, Hd⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
+  set Cb₀ : ℝ := max Cd 1 with hCb₀d
+  have hCb₀ : 0 < Cb₀ := lt_of_lt_of_le one_pos (le_max_right _ _)
+  -- `max_i B_i ≼ m M_1` (`eq:rowsB`) and `∑_i (B^{enl}_i)² ≤ 1` (`eq:quadrows`)
+  obtain ⟨_c₀, -, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb₀ hCb₀ C₁ C₂ hC₁
+  obtain ⟨Cσ, NR, HR⟩ := HR σ hσ (A + 3) hA3
+  obtain ⟨_c₀q, -, HQ⟩ := quadrows_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile (3 * Cb₀)
+    (by positivity) C₁ C₂ hC₁
+  obtain ⟨NQ, HQ⟩ := HQ (A + 3) hA3
+  -- `eq:active` and the size of the omission, at the subpower `σ₂ = min(σ, κ/16)`
+  set σ₂ : ℝ := min σ (κ / 16) with hσ₂d
+  have hσ₂0 : 0 < σ₂ := lt_min hσ (by positivity)
+  obtain ⟨_c₁, -, HAct⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨_Cact, HAct⟩ := HAct 1 one_pos σ₂ hσ₂0
+  obtain ⟨CA₃, N₃, HAct⟩ := HAct (A + 3) hA3 C₁ C₂ hC₁
+  -- the velocity coefficients for each prescribed omission
+  obtain ⟨Cv, Nv, HV⟩ := secmom_vel_sq_omission ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ hC₁
+  -- numerics
+  obtain ⟨Nu, HU⟩ := secmom_union_numerics hκ0 (by linarith [hD.κ_mem.2]) |CA₃| A (pLong β κ)
+    (fun N => Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _)
+  obtain ⟨Nt, HT⟩ := secmom_trunc_numerics hD.β_mem hD.κ_mem CA₃
+  refine ⟨max (max Cσ |CA₃|) Cv, max (max (max Nd NR) (max NQ N₃)) (max (max Nv Nu) (max Nt 1)),
+    ?_⟩
+  intro f φ N Kε hS hN t ht ξ
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNd, hNR⟩, hNQ, hN₃⟩, ⟨hNv, hNu⟩, hNt, hN1⟩ := hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set ν := MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure g t) with hν
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set m := mLong β κ N with hmd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hm : 0 < m := mLong_pos' β κ hN1
+  have hε : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have hεm : cutoffScale β N ≤ 16 * m := by
+    have := cutoffScale_le_mLong hD.β_mem hD.κ_mem hN1; linarith
+  have hp1 : 1 ≤ p := Real.one_le_rpow hL1 (by
+    have := (aZero_bounds hD.β_mem).1; unfold aExp; linarith)
+  have hD0 : 0 < D0Long κ N := Real.rpow_pos_of_pos hL0 _
+  have E1 := HR f φ hLS N hNR t ht
+  have E2 := HQ f φ hLS N hNQ t ht
+  have E3 := HAct f φ N Kε hS hN₃ t ht
+  unfold ParamExceptionalAt at E1 E2
+  unfold ParamExcLong at E3
+  -- the union over prescribed omissions
+  set r : ℕ := ⌊CA₃ * L ^ σ₂ * p⌋₊ with hrd
+  set Sv : Finset (Fin N) → Set (Config N) := fun G =>
+    {Z | OccupationCondition β C₁ C₂ Z ∧
+      ¬ ∑ i ∈ colourClass3 ξ G 0, min (‖∑ k ∈ colourClass3 ξ G 2, e.Cik N t Z i k‖ ^ 2) L ≤
+        Cv * L ^ σ / m} with hSv
+  have hdisj : ∀ G : Finset (Fin N), Disjoint (colourClass3 ξ G 0) (colourClass3 ξ G 2) :=
+    fun G => Finset.disjoint_left.2 fun i h0 h2 => by
+      simp only [colourClass3, Finset.mem_filter] at h0 h2
+      rw [h0.2] at h2
+      exact absurd h2.2 (by decide)
+  have E4 : ν (⋃ G ∈ (Finset.univ : Finset (Finset (Fin N))).filter (fun G => Gᶜ.card ≤ r),
+      Sv G) ≤ ENNReal.ofReal (Real.exp (-((A + 3) * p))) := by
+    refine (secmom_measure_union_omissions ν r Sv fun G =>
+      HV f φ N Kε hS hNv t ht _ _ (hdisj G)).trans (ENNReal.ofReal_le_ofReal ?_)
+    refine HU N hNu r ?_
+    have hp0 : 0 ≤ p := by linarith
+    have hx : CA₃ * L ^ σ₂ * p ≤ |CA₃| * L ^ (κ / 16) * p := by
+      refine mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _)
+        (Real.rpow_le_rpow_of_exponent_le hL1 (min_le_right _ _)) (Real.rpow_nonneg hL0.le _)
+        (abs_nonneg _)) hp0
+    rcases le_or_gt 0 (CA₃ * L ^ σ₂ * p) with h0 | h0
+    · exact (Nat.floor_le h0).trans hx
+    · rw [hrd, Nat.floor_of_nonpos h0.le]
+      push_cast
+      exact mul_nonneg (mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hL0.le _)) hp0
+  refine secmom_exc_combine ν hp1 ?_ E1 E2 E3 E4
+  -- the inclusion
+  classical
+  rintro Z ⟨hocc, -, -, 𝒢, h𝒢, hbad⟩
+  by_contra hZ
+  simp only [Set.mem_union, not_or] at hZ
+  obtain ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ := hZ
+  have P1 := not_not.1 (not_and.1 n1 hocc)
+  have P2 := not_not.1 (not_and.1 n2 hocc)
+  have P3 := not_not.1 (not_and.1 n3 hocc)
+  obtain ⟨𝒢', h𝒢'⟩ := secmom_exists_maximalRowGood e hN1 t Z σ₂
+  obtain ⟨hcard, -, hrows, -⟩ := P3 𝒢' h𝒢'
+  -- `d_{ik}` is dominated by `B_{ik}(C_{b,0})`, `d_{ii} = 0`
+  have hdik : ∀ i, ‖∑ k ∈ colourClass3 ξ 𝒢 2, e.dik N t (Z i) (Z k)‖ ≤ e.Bi Cb₀ N t Z i := by
+    intro i
+    refine (secmom_norm_sum_le_row (fun i k => e.dik N t (Z i) (Z k))
+      (fun i => e.secmom_dik_self hS.kernel N t (Z i)) _ i).trans ?_
+    exact Finset.sum_le_sum fun k _ => e.secmom_dik_le_Bik hCb₀ (le_max_left _ _) hm.le t _ _
+      (Hd f φ hLS N hNd Kε hS.kernel t ht (Z i) (Z k)).1
+  have hBi0 : ∀ i, 0 ≤ e.Bi Cb₀ N t Z i := fun i => by
+    show 0 ≤ ∑ k ∈ Finset.univ.erase i, e.Bik Cb₀ N t (Z i) (Z k)
+    exact Finset.sum_nonneg fun k _ => PairEnv.Bik_nonneg e hCb₀.le (N := N) hm.le t _ _
+  -- `C_{ik}` rows on `𝒢`
+  have hCrow : ∀ i ∈ 𝒢, ∑ k ∈ Finset.univ.erase i, ‖e.Cik N t Z i k‖ ≤
+      CA₃ * L ^ σ₂ * (D0Long κ N * AStarLong β κ N) := by
+    intro i hi
+    have hw := weight_eq_one_of_rowGood e hD.profile t Z σ h𝒢.1 hD0 hi
+    have h := (hrows i (by rw [hw]; exact one_pos)).2.2.1
+    have hq : 0 ≤ e.qLab 1 N t Z i := by
+      unfold PairEnv.qLab
+      have hB1 : 0 ≤ e.Bi 1 N t Z i := by
+        show 0 ≤ ∑ k ∈ Finset.univ.erase i, e.Bik 1 N t (Z i) (Z k)
+        exact Finset.sum_nonneg fun k _ => PairEnv.Bik_nonneg e zero_le_one (N := N) hm.le t _ _
+      have : 0 ≤ e.Bi 1 N t Z i / m := div_nonneg hB1 hm.le
+      linarith
+    linarith
+  have hCI : ∀ i ∈ colourClass3 ξ 𝒢 0,
+      ‖∑ k ∈ colourClass3 ξ 𝒢 2, e.Cik N t Z i k‖ ≤
+        CA₃ * L ^ σ₂ * (D0Long κ N * AStarLong β κ N) := by
+    intro i hi
+    have hi' := Finset.mem_filter.1 hi
+    refine (norm_sum_le _ _).trans ((Finset.sum_le_sum_of_subset_of_nonneg ?_
+      fun _ _ _ => norm_nonneg _).trans (hCrow i hi'.1))
+    intro k hk
+    refine Finset.mem_erase.2 ⟨fun hki => ?_, Finset.mem_univ _⟩
+    subst hki
+    have := (Finset.mem_filter.1 hk).2
+    rw [hi'.2] at this
+    exact absurd this (by decide)
+  have hDA : 0 ≤ D0Long κ N * AStarLong β κ N := by unfold D0Long AStarLong; positivity
+  have hCA₃ : CA₃ * L ^ σ₂ * (D0Long κ N * AStarLong β κ N) ≤
+      max (max Cσ |CA₃|) Cv * L ^ σ * (D0Long κ N * AStarLong β κ N) := by
+    refine mul_le_mul_of_nonneg_right ?_ hDA
+    exact mul_le_mul ((le_abs_self _).trans ((le_max_right _ _).trans (le_max_left _ _)))
+      (Real.rpow_le_rpow_of_exponent_le hL1 (min_le_left _ _)) (Real.rpow_nonneg hL0.le _)
+      ((abs_nonneg _).trans ((le_max_right _ _).trans (le_max_left _ _)))
+  -- the omission is one of the prescribed ones
+  have h𝒢r : 𝒢ᶜ.card ≤ r := by
+    have h1 := secmom_compl_card_le e t Z σ h𝒢
+      (secmom_isRowGoodLong_mono e hN1 t Z (min_le_left _ _) h𝒢'.1)
+    refine h1.trans (Nat.le_floor ?_)
+    exact hcard
+  have hSv : Z ∉ Sv 𝒢 := fun h => n4 (Set.mem_biUnion
+    (Finset.mem_filter.2 ⟨Finset.mem_univ _, h𝒢r⟩) h)
+  have hsq := not_not.1 (not_and.1 hSv hocc)
+  -- no truncation
+  have hTr : ∀ i ∈ colourClass3 ξ 𝒢 0,
+      min (‖∑ k ∈ colourClass3 ξ 𝒢 2, e.Cik N t Z i k‖ ^ 2) L =
+        ‖∑ k ∈ colourClass3 ξ 𝒢 2, e.Cik N t Z i k‖ ^ 2 := by
+    intro i hi
+    refine min_eq_left ?_
+    have h1 := (hCI i hi).trans (by
+      refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _)
+        (Real.rpow_nonneg hL0.le _)) hDA)
+    have h2 := h1.trans (HT N hNt σ₂ hσ₂0.le (min_le_right _ _))
+    have hsq2 : (L ^ (1 / 2 : ℝ)) ^ 2 = L := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]; norm_num
+    calc ‖∑ k ∈ colourClass3 ξ 𝒢 2, e.Cik N t Z i k‖ ^ 2 ≤ (L ^ (1 / 2 : ℝ)) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h2 2
+      _ = L := hsq2
+  apply hbad
+  refine ⟨fun i => ?_, ?_, fun i hi => ?_, ?_⟩
+  · -- `|a_i| ≤ B_i ≼ m M_1`
+    refine (hdik i).trans ((P1.1 i).trans ?_)
+    refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      ((le_max_left _ _).trans (le_max_left _ _)) (Real.rpow_nonneg hL0.le _))
+      (mul_nonneg hm.le (Real.rpow_nonneg hL0.le _))
+  · -- `∑ |a_i|² ≤ ∑ (B^{enl}_i)² ≤ 1`
+    refine le_trans ?_ P2.2
+    refine (Finset.sum_le_sum fun i _ => ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.subset_univ _) fun _ _ _ => sq_nonneg _)
+    have h1 := (hdik i).trans (e.secmom_Bi_le_enl hCb₀.le hm hε hεm t Z
+      (fun z z' => shiftCtx_relPos_neg_continuous hS.char χ _ t z z') i)
+    exact pow_le_pow_left₀ (norm_nonneg _) h1 2
+  · exact (hCI i hi).trans hCA₃
+  · -- `∑ |a_i|² ≼ 1/m`
+    show ∑ i ∈ colourClass3 ξ 𝒢 0, ‖∑ k ∈ colourClass3 ξ 𝒢 2, e.Cik N t Z i k‖ ^ 2 ≤ _
+    rw [← Finset.sum_congr rfl hTr]
+    refine hsq.trans ?_
+    refine div_le_div_of_nonneg_right ?_ hm.le
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hL0.le _)
+
+/-- **Colour sums for one prescribed omission** (rev3 L1405-1440; leaf of
+`second_moment_sums_one_colouring`), for a subpower `σ ≤ κ/8`: for a fixed colouring `ξ` and a
+fixed (prescribed) set `G` of retained labels, the colour sums fail on the event where `G` is
+row-good, the coefficient bounds `SecondMomentCoeffGood` hold (any constant `C_A`) and the sampled
+rows of `H_{h^τ}` are `≤ C_h L^σ p τ M`, only with probability `≤ e^{-p L^{κ/8}}` (small enough
+to absorb the union over the prescribed omissions).
+Informal proof: put `I, J, K'` the classes `0, 1, 2` of `ξ` in `G`, `a_i = ∑_{k∈K'} B'(z_i, z_k)`,
+`X_j = ∑_{i∈I} D(z_i, z_j)·a_i`.  Given `z_I, z_{K'}`, the `X_j`, `j ∈ J`, are independent and
+centred (`∫ D(y, z) dμ(z) = 0`: `U` is doubly centred, so is `P^τ`, differentiate in `y`).  By
+Schur, `∑_{j∈J} E_{z_j}|X_j|² ≤ max_{i∈I} ∑_{i'∈I} H_D(z_i, z_{i'}) ∑_{i∈I} |a_i|²`, a function of
+`z_I, z_{K'}` only; on the event it is `≼ p τ M` (positions: the `H_{h^τ}` rows, `∑|a_i|² ≤ 1`)
+resp. `≼ D_0 L^σ τ³ M · L^σ/m` (velocities: the diagonal by `sup H_{g^τ} ≼ τ³ M`, `eq:cap`, the
+off-diagonal by the fourth row condition of `G`), both `≤ p L^{-8κ}` for `σ ≤ κ/8` (margins
+`τ M ≤ L^{-9κ}`, `τ³M/m ≤ p L^{-25κ}`).  On the event `|X_j| ≼ D_0 M m M_1` resp.
+`D_0² τ M A_*` (the column sums of `|D|` over `G` towards a sampled centre, `eq:active` from the
+first three row conditions and the pair bounds `active_pair_long`), `≤ L^{-κ}`.  With
+`λ = L^{κ/2}`, `e^{λX} ≤ 1 + λX + 2λ²X²` for `|λX| ≤ 1` and `1 + x + 2x² > 0` (`eq:mgf`):
+integrating the positive polynomial majorants over `z_J` (all restrictions on `z_J` dropped),
+`P(± ∑_j X_j > p L^{-κ/4}, event) ≤ exp(-λ p L^{-κ/4} + 2λ² p L^{-8κ}) ≤ e^{-p L^{κ/4}/2}`;
+`2 e^{-p L^{κ/4}/2} ≤ e^{-p L^{κ/8}}` for `N` large.
+Risk H (conditional independence given `z_I, z_{K'}` under `μ^{⊗N}`, `eq:mgf` with polynomial
+majorants, the centring of `h^τ, g^τ`, `eq:cap`-`eq:rowg`). -/
+theorem second_moment_sums_omission :
+    ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+    ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+    ∀ σ : ℝ, 0 < σ → σ ≤ κ / 8 → ∀ CA Ch : ℝ, ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
+    ∀ G : Finset (Fin N),
+      MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+        {Z | OccupationCondition β C₁ C₂ Z ∧
+          IsRowGoodLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ G ∧
+          SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+            N σ CA t Z G ξ ∧
+          (∀ i, ∑ i', PairEnv.HDh ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+              N t (Z i) (Z i') ≤
+            ENNReal.ofReal (Ch * lScale N ^ σ * (pLong β κ N * tauLong β κ N * MLong β N))) ∧
+          ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+            N t Z G ξ} ≤
+        ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
+  sorry
+
+/-- **Colour sums for a large subpower** (`σ > κ/8`; leaf of `second_moment_sums_one_colouring`).
+NOT COVERED BY THE PAPER'S ARGUMENT: the subpower `σ` of the statement is also the loss `L^σ` of
+the fourth row condition of `𝒢` (`IsRowGoodLong`, the `H_{g^τ}` rows, L1420-1424, where the paper
+has a fixed `L^{o(1)}`).  The paper's velocity variance bound `D_0 L^{σ} τ³ M/m · L^{σ'} ≤ p L^{-8κ}`
+needs `σ + σ' < 16.75 κ` (at `y = 0` one has `τ³ M/m = p L^{-25κ}` exactly), so for `σ` larger
+than a fixed multiple of `κ` the row condition no longer controls `∑_j E|X_j|²`.  The claim is
+plausibly still true (labels with large `H_{g^τ}` rows come in clusters of bounded size,
+`τ³ M A_*² ≪ τ²`), but needs a cluster/forest argument beyond rev3.  Proposed repair: restrict
+`SecondMomentStatement` (or `IsRowGoodLong`'s fourth condition) to the subpower `min(σ, κ/8)`.
+Risk H (statement-level, see above). -/
+theorem second_moment_sums_large_sigma :
+    ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+    ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+    ∀ σ : ℝ, κ / 8 < σ → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
+      ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
+        {Z | OccupationCondition β C₁ C₂ Z ∧ ∃ ev : Fin N → Pos,
+          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z ev ∧
+          ∃ 𝒢 : Finset (Fin N),
+            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
+            ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+              N t Z 𝒢 ξ} := by
   sorry
 
 /-- **Colour sums for one colouring** (rev3 L1364-1372, L1405-1440, `eq:colours`; = rev4
@@ -128,7 +387,10 @@ Bernstein (positions) resp. the `H_D` row condition of `𝒢` (velocities) bound
 `second_moment_coeff_one_colouring` as the only restriction on `I, K'`, via polynomial majorants)
 gives `P(|∑_j X_j| > p L^{-κ/4}) ≤ 2 exp(-c p L^{κ/4})`, which absorbs the union over the
 `exp(O_A(p log N))` prescribed omissions (the maximal `𝒢` is never conditioned on).
-Risk H (conditional independence given `I, K'` and the prescribed omission; `eq:mgf`). -/
+Lean route: for `σ ≤ κ/8`, outside the exceptions of `second_moment_coeff_one_colouring`,
+`secmom_HDh_rows`, `active_and_omission_long` at `min(σ, κ/16)` (size of the omission) and the
+union over the prescribed omissions of `second_moment_sums_omission`; for `σ > κ/8`,
+`second_moment_sums_large_sigma`. -/
 theorem second_moment_sums_one_colouring :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -142,7 +404,86 @@ theorem second_moment_sums_one_colouring :
             IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
             ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
               N t Z 𝒢 ξ} := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ A hA C₁ C₂ hC₁
+  rcases le_or_gt σ (κ / 8) with hσκ | hσκ
+  swap
+  · exact second_moment_sums_large_sigma ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσκ A hA C₁ C₂ hC₁
+  have hκ0 : 0 < κ := hD.κ_mem.1
+  have hA3 : (1 : ℝ) ≤ A + 3 := by linarith
+  -- the coefficient bounds and the rows of `H_{h^τ}`
+  obtain ⟨CAc, Nc, HC⟩ := second_moment_coeff_one_colouring ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+    (A + 3) hA3 C₁ C₂ hC₁
+  obtain ⟨Ch, Nh, HH⟩ := secmom_HDh_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ (A + 3) hA3 C₁ C₂ hC₁
+  -- the size of the omission, at the subpower `σ₂ = min(σ, κ/16)`
+  set σ₂ : ℝ := min σ (κ / 16) with hσ₂d
+  have hσ₂0 : 0 < σ₂ := lt_min hσ (by positivity)
+  obtain ⟨_c₁, -, HAct⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨_Cact, HAct⟩ := HAct 1 one_pos σ₂ hσ₂0
+  obtain ⟨CA₃, N₃, HAct⟩ := HAct (A + 3) hA3 C₁ C₂ hC₁
+  -- each prescribed omission
+  obtain ⟨Ns, HS⟩ := second_moment_sums_omission ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ CAc Ch
+    C₁ C₂ hC₁
+  obtain ⟨Nu, HU⟩ := secmom_union_numerics hκ0 (by linarith [hD.κ_mem.2]) |CA₃| A (pLong β κ)
+    (fun N => Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _)
+  refine ⟨max (max (max Nc Nh) (max N₃ Ns)) (max Nu 1), ?_⟩
+  intro f φ N Kε hS hN t ht ξ
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNc, hNh⟩, hN₃, hNs⟩, hNu, hN1⟩ := hN
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set ν := MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure g t) with hν
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hp1 : 1 ≤ p := Real.one_le_rpow hL1 (by
+    have := (aZero_bounds hD.β_mem).1; unfold aExp; linarith)
+  have E1 := HC f φ N Kε hS hNc t ht ξ
+  have E2 := HH f φ N Kε hS hNh t ht
+  have E3 := HAct f φ N Kε hS hN₃ t ht
+  unfold ParamExcLong at E1 E2 E3
+  set r : ℕ := ⌊CA₃ * L ^ σ₂ * p⌋₊ with hrd
+  set Ss : Finset (Fin N) → Set (Config N) := fun G =>
+    {Z | OccupationCondition β C₁ C₂ Z ∧ IsRowGoodLong e N t Z σ G ∧
+      SecondMomentCoeffGood e N σ CAc t Z G ξ ∧
+      (∀ i, ∑ i', e.HDh N t (Z i) (Z i') ≤
+        ENNReal.ofReal (Ch * L ^ σ * (p * tauLong β κ N * MLong β N))) ∧
+      ¬ SecondMomentSumGood e N t Z G ξ} with hSs
+  have E4 : ν (⋃ G ∈ (Finset.univ : Finset (Finset (Fin N))).filter (fun G => Gᶜ.card ≤ r),
+      Ss G) ≤ ENNReal.ofReal (Real.exp (-((A + 3) * p))) := by
+    refine (secmom_measure_union_omissions ν r Ss fun G =>
+      HS f φ N Kε hS hNs t ht ξ G).trans (ENNReal.ofReal_le_ofReal ?_)
+    refine HU N hNu r ?_
+    have hp0 : 0 ≤ p := by linarith
+    have hx : CA₃ * L ^ σ₂ * p ≤ |CA₃| * L ^ (κ / 16) * p := by
+      refine mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _)
+        (Real.rpow_le_rpow_of_exponent_le hL1 (min_le_right _ _)) (Real.rpow_nonneg hL0.le _)
+        (abs_nonneg _)) hp0
+    rcases le_or_gt 0 (CA₃ * L ^ σ₂ * p) with h0 | h0
+    · exact (Nat.floor_le h0).trans hx
+    · rw [hrd, Nat.floor_of_nonpos h0.le]
+      push_cast
+      exact mul_nonneg (mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hL0.le _)) hp0
+  refine secmom_exc_combine ν hp1 ?_ E1 E2 E3 E4
+  -- the inclusion
+  classical
+  rintro Z ⟨hocc, ev, hev, 𝒢, h𝒢, hbad⟩
+  by_contra hZ
+  simp only [Set.mem_union, not_or] at hZ
+  obtain ⟨⟨⟨n1, n2⟩, n3⟩, n4⟩ := hZ
+  have P1 : SecondMomentCoeffGood e N σ CAc t Z 𝒢 ξ := by
+    by_contra hc
+    exact n1 ⟨hocc, ev, hev, 𝒢, h𝒢, hc⟩
+  have P2 := not_not.1 (not_and.1 n2 hocc)
+  have P3 := not_not.1 (not_and.1 n3 hocc)
+  obtain ⟨𝒢', h𝒢'⟩ := secmom_exists_maximalRowGood e hN1 t Z σ₂
+  obtain ⟨hcard, -⟩ := P3 𝒢' h𝒢'
+  have h𝒢r : 𝒢ᶜ.card ≤ r := by
+    have h1 := secmom_compl_card_le e t Z σ h𝒢
+      (secmom_isRowGoodLong_mono e hN1 t Z (min_le_left _ _) h𝒢'.1)
+    exact h1.trans (Nat.le_floor hcard)
+  exact n4 (Set.mem_biUnion (Finset.mem_filter.2 ⟨Finset.mem_univ _, h𝒢r⟩)
+    ⟨hocc, h𝒢.1, P1, P2, hbad⟩)
 
 /-- rev3 L1364-1446 (B.4.13). Route: conditional independence, `eq:mgf`, Fubini and Markov over
 colourings (= rev4 A.S4.19-21).  Reduction: the per-colouring estimates

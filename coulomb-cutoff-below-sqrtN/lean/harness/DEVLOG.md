@@ -274,3 +274,20 @@ theorem are recorded when its module is compiled, so an olean compiled against a
 state keeps a stale `sorryAx`. This over-reports (never hides) sorries. Phase 4 must do a clean
 full rebuild before the axiom audit of the headline theorems; until then `sorry_leaves.py` is the
 reference for leaf counts.
+
+### 2026-12-18 — §4 `BadPairProbStatement` restated (orchestrator, B.4.7)
+
+STATEMENT_ISSUE from the §4 prover: under `PairDet` the constant `C` was shared between the event
+`|v - v'| ≤ C L^σ U_r` and the bound, so `C = 0` (a null event) proved it and it could not support
+`bad_pair_row_prob` (whose route uses the velocity constant produced by `bad_pair_visits`). Now
+`∀ Cv : ℝ, PairDet fun N σ C e t => … ‖z.2 - z'.2‖ ≤ Cv L^σ U_r … ≤ C L^σ …`. `bad_pair_prob` is
+sorried and has no consumer; nothing else changes.
+
+### 2026-12-18 — §4 second moment: large σ (open)
+
+The §4 prover reduced `second_moment_sums_one_colouring` for `σ ≤ κ/8` and isolated `σ > κ/8` in the
+leaf `second_moment_sums_large_sigma` (H). Soft STATEMENT_ISSUE: in `IsRowGoodLong` the same `σ` is
+the loss `L^σ` of the `H_D` row condition, where the paper has a fixed `L^{o(1)}`; the paper's variance
+bound `D_0 L^{2σ} τ³M/m ≤ p L^{-8κ}` needs `σ < 8κ` roughly. Candidate fixes: the subpower
+`min(σ, κ/8)` in that row condition, or `σ ≤ c₁` in `SecondMomentStatement` (with the consumers
+`fixed_core_new` … Prop 5 checked). Decision deferred to an analysis of the σ chain.

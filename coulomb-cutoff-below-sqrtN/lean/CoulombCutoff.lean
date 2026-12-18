@@ -283,6 +283,7 @@ public import CoulombCutoff.Long.S4Pair.RowgShell
 public import CoulombCutoff.Long.S4Pair.RowgAux
 public import CoulombCutoff.Long.S4Pair.Rowg
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
+public import CoulombCutoff.Long.S4Pair.SecondMomentColAux
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverage
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
