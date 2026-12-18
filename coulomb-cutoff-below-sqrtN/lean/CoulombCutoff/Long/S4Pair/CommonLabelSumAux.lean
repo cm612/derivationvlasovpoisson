@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Taylor
+public import CoulombCutoff.Long.S4Pair.CommonLabelRepAux
 
 /-!
 # rev3 §4.5: the reduction of the long position and velocity sums to `𝒢` (node B.4.12)
@@ -17,21 +18,23 @@ L1319-1362); no numbered statement is realised here.
   partner `k = j` (bounded by the weighted absolute sum `∑_{i≠j} w_i w_j |F_{ij}| |D_{ij}|`).
   This is rev3 L1321-1324 ("restrict first in `i, j`, then in `k`, to `𝒢` ... the cost per
   omitted label is `≼ D_0 M m M_1`") and L1336-1342.
-* The exponent arithmetic `L^{3σ} D_0 M m M_1 ≤ L^{-κ/8}` and `L^{3σ} D_0² τ M A_* ≤ L^{-κ/8}`
-  for `σ ≤ κ/8` (`cl_pos_numerics`, `cl_vel_numerics`; rev3 L1324, L1339-1341).
-* Three sorried leaves, the weighted absolute sums with a repeated partner, each `≪ p` with
-  parameter `A` (rev3 L1344-1362; Lemma `disjoint` with the expectations of `eq:two`, `eq:bj`,
-  `eq:rowg` and the incident bounds of `eq:active`, `eq:rowsB`):
-  `cl_pos_repeated` (`∑ w_i w_j |h^τ_{ij}| |d_{ij}|`), `cl_vel_repeated`
+* The weighted absolute sums with a repeated partner, each `≪ p` with parameter `A`
+  (rev3 L1334-1362): `cl_pos_repeated` (`∑ w_i w_j |h^τ_{ij}| |d_{ij}|`), `cl_vel_repeated`
   (`∑ w_i w_j |g^τ_{ij}| |C_{ij}|`) and `cl_vel_residual`
   (`∑ w_i w_j |g^τ_{ij}| ∑_{k≠i} J_{ik}(q_i + q_k)`, which bounds the `R^*` part of `e_i` by
-  `eq:each`).
+  `eq:each`).  The first two are Lemma `disjoint` (`r = 2`) through `clr_repeated_of_parts`
+  (`CommonLabelRepAux.lean`); the third is the restriction to a maximal row-good `𝒢`
+  (`clr_res_generic`) with the column bound of `J` over `𝒢` (`active_pair_B`, `active_pair_J`,
+  `IsRowGoodLong`), `eq:active`, `eq:rowsB` and the pair and triple sums `clr_res_pair`,
+  `cl_res_triple`.  The exponent arithmetic (`cl_pos_numerics`, `cl_vel_numerics`,
+  `cl_res_numerics`) and the remaining sorried leaves (the expectations) are in
+  `CommonLabelRepAux.lean`.
 
 Differs from the paper: the leaves are stated for the unrestricted sums weighted by `w_i w_j`
 (the paper restricts to `𝒢` first; `w = 1` on `𝒢`, `w ≥ 0`, so the weighted sums dominate the
 restricted ones), as in the Short paper (`common_label_bound`, A.S4.17).
 
-Main declarations: `cl_generic`, `cl_pos_numerics`, `cl_vel_numerics`, `CLPosRepStatement`,
+Main declarations: `cl_generic`, `CLPosRepStatement`,
 `CLVelRepStatement`, `CLVelResStatement`, `cl_pos_repeated`, `cl_vel_repeated`,
 `cl_vel_residual`.
 -/
@@ -271,88 +274,7 @@ theorem cl_generic {N : ℕ} (𝒢 : Finset (Fin N)) (w : Fin N → ℝ) (F D : 
         add_le_add (add_le_add hBadle hReple) hOutle
     _ = (𝒢ᶜ.card : ℝ) * (2 * R * Q + R * Q') + U := by ring
 
-/-! ### Exponent arithmetic -/
-
-/-- `2y - e + max(a_*, 2y) ≤ -12κ` (rev3 L1324: `D_0 M m M_1 ≪ 1`). -/
-theorem cl_exp_pos {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) :
-    2 * yExp β - eExp β κ + max (aStar β) (2 * yExp β) ≤ -(12 * κ) := by
-  obtain ⟨h1, h2⟩ := hβ
-  have he : eExp β κ = max (21 - 3 * aStar β / 2) ((21 + 3 * yExp β) / 2) + 12 * κ := rfl
-  have ha : aStar β = (42 + 4 * yExp β) / 11 := rfl
-  have hy : yExp β = 42 * β - 21 := rfl
-  have h3 := le_max_right (21 - 3 * aStar β / 2) ((21 + 3 * yExp β) / 2)
-  rcases max_choice (aStar β) (2 * yExp β) with h | h <;> rw [h] <;> linarith
-
-/-- `-γ + 2y + max(0, 9y/10 - 21/10) + 7κ ≤ -2κ`, i.e. `τ M A_* ≤ L^{-2κ}` (rev3 L1341). -/
-theorem cl_exp_vel {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) :
-    -gammaExp β κ + 2 * yExp β + (max 0 (9 * yExp β / 10 - 21 / 10) + 7 * κ) ≤ -(2 * κ) := by
-  obtain ⟨h1, h2⟩ := hβ
-  have hg : gammaExp β κ = max (aStar β) ((29 * yExp β - 21) / 10) + 9 * κ := rfl
-  have ha : aStar β = (42 + 4 * yExp β) / 11 := rfl
-  have hy : yExp β = 42 * β - 21 := rfl
-  have h3 := le_max_left (aStar β) ((29 * yExp β - 21) / 10)
-  have h4 := le_max_right (aStar β) ((29 * yExp β - 21) / 10)
-  rcases max_choice 0 (9 * yExp β / 10 - 21 / 10) with h | h <;> rw [h] at * <;>
-  · have h5 := le_max_left 0 (9 * yExp β / 10 - 21 / 10)
-    have h6 := le_max_right 0 (9 * yExp β / 10 - 21 / 10)
-    rw [h] at h5 h6
-    rw [hg]; linarith
-
-/-- **Cost of the omitted labels, position terms** (rev3 L1324): for `σ ≤ κ/8`,
-`L^{3σ} D_0 M m M_1 ≤ L^{-κ/8}`. -/
-theorem cl_pos_numerics {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) (hκ : 0 < κ)
-    {N : ℕ} (hN : 1 ≤ N) {σ : ℝ} (hσ : σ ≤ κ / 8) :
-    lScale N ^ σ * lScale N ^ σ * lScale N ^ σ *
-      (D0Long κ N * MLong β N * (mLong β κ N * M1Long β N)) ≤ lScale N ^ (-(κ / 8)) := by
-  obtain ⟨hx, hx1, -, -, -, hlM, -, -, hlm, hlM1, -⟩ := largecost_logs β κ hN
-  set ℓ := Real.log (lScale N) with hℓ
-  have hℓ0 : 0 ≤ ℓ := Real.log_nonneg hx1
-  have hNp : (0 : ℝ) < N := by exact_mod_cast hN
-  have hMp : 0 < MLong β N := by unfold MLong cutoffScale; positivity
-  have hmp : 0 < mLong β κ N := Real.rpow_pos_of_pos hx _
-  have hM1p : 0 < M1Long β N := Real.rpow_pos_of_pos hx _
-  have hDp : 0 < D0Long κ N := Real.rpow_pos_of_pos hx _
-  have hσp : 0 < lScale N ^ σ := Real.rpow_pos_of_pos hx _
-  have hlD : Real.log (D0Long κ N) = κ / 4 * ℓ := by unfold D0Long; rw [Real.log_rpow hx]
-  have hlσ : Real.log (lScale N ^ σ) = σ * ℓ := Real.log_rpow hx _
-  have hlc : Real.log (lScale N ^ (-(κ / 8))) = -(κ / 8) * ℓ := Real.log_rpow hx _
-  refine (Real.log_le_log_iff (by positivity) (Real.rpow_pos_of_pos hx _)).1 ?_
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    hlσ, hlD, hlM, hlm, hlM1, hlc]
-  have h1 := mul_le_mul_of_nonneg_right (cl_exp_pos (κ := κ) hβ) hℓ0
-  have h2 := mul_le_mul_of_nonneg_right hσ hℓ0
-  nlinarith
-
-/-- **Cost of the omitted labels, velocity terms** (rev3 L1336-1341): for `σ ≤ κ/8`,
-`L^{3σ} (D_0 τ M)(D_0 A_*) ≤ L^{-κ/8}`. -/
-theorem cl_vel_numerics {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) (hκ : 0 < κ)
-    {N : ℕ} (hN : 1 ≤ N) {σ : ℝ} (hσ : σ ≤ κ / 8) :
-    lScale N ^ σ * lScale N ^ σ * lScale N ^ σ *
-      ((D0Long κ N * tauLong β κ N * MLong β N) * (D0Long κ N * AStarLong β κ N)) ≤
-        lScale N ^ (-(κ / 8)) := by
-  obtain ⟨hx, hx1, -, -, -, hlM, -, hlτ, -, -, hlA⟩ := largecost_logs β κ hN
-  set ℓ := Real.log (lScale N) with hℓ
-  have hℓ0 : 0 ≤ ℓ := Real.log_nonneg hx1
-  have hMp : 0 < MLong β N := by unfold MLong cutoffScale; positivity
-  have hτp : 0 < tauLong β κ N := Real.rpow_pos_of_pos hx _
-  have hAp : 0 < AStarLong β κ N := Real.rpow_pos_of_pos hx _
-  have hDp : 0 < D0Long κ N := Real.rpow_pos_of_pos hx _
-  have hσp : 0 < lScale N ^ σ := Real.rpow_pos_of_pos hx _
-  have hlD : Real.log (D0Long κ N) = κ / 4 * ℓ := by unfold D0Long; rw [Real.log_rpow hx]
-  have hlσ : Real.log (lScale N ^ σ) = σ * ℓ := Real.log_rpow hx _
-  have hlc : Real.log (lScale N ^ (-(κ / 8))) = -(κ / 8) * ℓ := Real.log_rpow hx _
-  refine (Real.log_le_log_iff (by positivity) (Real.rpow_pos_of_pos hx _)).1 ?_
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity), hlσ, hlD, hlM, hlτ, hlA, hlc]
-  have h1 := mul_le_mul_of_nonneg_right (cl_exp_vel (κ := κ) hβ) hℓ0
-  have h2 := mul_le_mul_of_nonneg_right hσ hℓ0
-  nlinarith
-
-/-! ### The leaves: weighted absolute sums with a repeated partner -/
+/-! ### Weighted absolute sums with a repeated partner -/
 
 /-- Position terms, repeated partner `k = j` (rev3 L1355-1358):
 `∑_{i≠j} w_i w_j |h^τ_{ij}| |d_{ij}| ≪ p` with parameter `A` on `eq:occ`. -/
@@ -362,7 +284,7 @@ def CLPosRepStatement : Prop :=
         (‖e.hP N (tauLong e.β e.κ N) t (Zn i) (Zn j)‖ * ‖e.dik N t (Zn i) (Zn j)‖) ≤
       CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- **Leaf** (rev3 L1355-1360; B.4.12).  Informal proof: Lemma `disjoint` (`disjoint_corollary`,
+/-- rev3 L1355-1360; B.4.12.  Proof: Lemma `disjoint` (`disjoint_corollary`,
 `r = 2`) for the kernel `K(z, z') = |h^τ(z, z')| |d(z, z')|` with the weights `w_i w_j`
 (measurable, in `[0, 1]`).  Expectation: `|d| ≤ B = (C/N) ∫_0^m 1 k_2(-s) ds`
 (`shift_domination`) and `|h^τ| ≲ N⁻¹ ∫_0^τ (k_2(t) + t k_3(t)) dt` up to the one-body terms;
@@ -371,10 +293,13 @@ def CLPosRepStatement : Prop :=
 without `t` in the numerator ..., integrated also over `[0, m]`"), so `B ≼ N² · N⁻² ≪ p`; the
 one-body terms by spatial integration.  Incident bound: for `w_i > 0`,
 `∑_{j≠i} (|h^τ_{ij}| + |h^τ_{ji}|) ≼ D_0 M` (`eq:active`) and `|d_{ij}| ≤ B_i ≼ m M_1`
-(`eq:rowsB`), so `J ≼ D_0 M m M_1 ≪ 1` (`cl_pos_numerics`).
-Risk: M (the pointwise bound of `|h^τ|` and the measurability of `w_i` and of the kernel). -/
-theorem cl_pos_repeated : CLPosRepStatement := by
-  sorry
+(`eq:rowsB`), so `J ≼ D_0 M m M_1 ≪ 1` (`cl_pos_numerics`).  Assembled by
+`clr_repeated_of_parts`; the expectation is the leaf `cl_pos_expectation`. -/
+theorem cl_pos_repeated : CLPosRepStatement :=
+  clr_repeated_of_parts
+    (fun _ e N t z z' => ‖e.hP N (tauLong e.β e.κ N) t z z'‖ * ‖e.dik N t z z'‖)
+    (fun _ _ _ _ _ _ _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    clr_pos_meas cl_pos_expectation clr_pos_incident
 
 /-- Velocity terms, repeated partner `k = j` (rev3 L1352-1354):
 `∑_{i≠j} w_i w_j |g^τ_{ij}| |C_{ij}| ≪ p` with parameter `A` on `eq:occ`. -/
@@ -384,16 +309,20 @@ def CLVelRepStatement : Prop :=
         (‖e.gP N (tauLong e.β e.κ N) t (Zn i) (Zn j)‖ * ‖e.Cik N t Zn i j‖) ≤
       CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- **Leaf** (rev3 L1352-1354, L1358-1360; B.4.12).  Informal proof: as `cl_pos_repeated`, for
+/-- rev3 L1352-1354, L1358-1360; B.4.12.  Proof: as `cl_pos_repeated`, for
 the kernel `|g^τ(z, z')| |C(z, z')|`, `C = Y + A`.  Expectation `≼ 1`: for a force at time `-s`,
 `∫_0^τ ((ε+s+t)^{-1} + t (ε+s+t)^{-2}) dt ≼ 1` (`eq:two`), at `s = 0` for `Y` and averaged over
-`[0, m]` for `A`; the one-body term `E_t(x_i)/(N-1)` by `N ‖g^τ‖_{row,1} ≼ τ` (`eq:rowg`).
+`[0, m]` for `A`; the one-body term `E_t(x_i)/(N-1)` by `N ‖g^τ‖_{row,1} ≼ τ²` (`eq:rowg`).
 Incident bound: for `w_i > 0`, `|C_{ij}| ≤ ∑_k |C_{ik}| ≼ D_0 A_*` and
 `∑_j (|g^τ_{ij}| + |g^τ_{ji}|) ≼ D_0 τ M` (`eq:active`), so `J ≼ D_0² τ M A_* ≪ 1`
-(`cl_vel_numerics`).  (Short paper analogue: `common_label_bound`, A.S4.17.)
-Risk: M (the pointwise bound of `|g^τ|`, measurability). -/
-theorem cl_vel_repeated : CLVelRepStatement := by
-  sorry
+(`cl_vel_numerics`).  (Short paper analogue: `common_label_bound`, A.S4.17.)  Assembled by
+`clr_repeated_of_parts` with `C_{ij} = cPairLong (Z i) (Z j)`; the expectation is the leaf
+`cl_vel_expectation`. -/
+theorem cl_vel_repeated : CLVelRepStatement :=
+  clr_repeated_of_parts
+    (fun _ e N t z z' => ‖e.gP N (tauLong e.β e.κ N) t z z'‖ * ‖e.cPairLong N t z z'‖)
+    (fun _ _ _ _ _ _ _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    clr_vel_meas cl_vel_expectation clr_vel_incident
 
 /-- Velocity terms, the residual `R^*` of `eq:res` (rev3 L1334-1351): by `eq:each`
 `|R^*_i| ≲_A ∑_{k≠i} J_{ik}(q_i + q_k)`, and
@@ -406,7 +335,7 @@ def CLVelResStatement : Prop :=
             e.Jik Cb N t (Zn i) (Zn k) * (e.qLab Cb N t Zn i + e.qLab Cb N t Zn k)) ≤
       CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- **Leaf** (rev3 L1334-1351; B.4.12).  Informal proof (the paper's): restrict first `i, j`,
+/-- rev3 L1334-1351; B.4.12.  Proof (the paper's): restrict first `i, j`,
 then `k`, to a maximal row-good `𝒢` (`w = 1` there).  Per omitted index the cost is
 `≼ D_0³ τ M A_* (m² M_1/ε) ≪ 1` (`eq:active` for the rows at `w_i > 0`; for an omitted `k`, sum
 first in `j`, then over `i ∈ 𝒢` towards `k`: `J_{ik} ≲ (m/ε) B_{ik}`, `B_{ik} ≲ m A_* Z^*_{ik}` and
@@ -416,8 +345,307 @@ expectation of `∑ |g^τ_{ij}| J_{ik}` is `≤ N³ ‖g^τ‖_{row,1} ‖J‖_{
 (`eq:rowg`, `eq:bj`), so `D_0 A_* N τ² m² ≪ p` (`largecost_inequalities`); for `j = k`,
 `eq:two` gives `D_0 A_* m ∫_0^m ∫_0^τ ((ε+s+t)^{-2} + t (ε+s+t)^{-3}) dt ds ≼ D_0 A_* m`;
 Lemma `disjoint` (`r = 3` and `r = 2`, incident bounds from `eq:active`, `eq:rowsB`) concludes.
-Risk: H (three-index tuples, the column bound of `J` over `𝒢`, measurability). -/
+Here: the restriction is `clr_res_generic`, the column bound `∑_{i∈𝒢} J_{ik} ≲ (m/ε) m A_* D_0`
+comes from `active_pair_J`, `active_pair_B`, the column and `Z^*` clauses of `IsRowGoodLong`; the
+pair term is `clr_res_pair` (expectation leaf `cl_res_pair_expectation`) and the triple term is
+the leaf `cl_res_triple`, both carrying the factor `D_0 A_*`. -/
 theorem cl_vel_residual : CLVelResStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨cP, hcP, HP⟩ := clr_res_pair ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨cT, hcT, HT⟩ := cl_res_triple ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨cA, -, HA⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hcPT : 0 < min cP cT := lt_min hcP hcT
+  set σ₀ : ℝ := min (κ / 16) (min cP cT / 2) with hσ₀d
+  have hσ₀ : 0 < σ₀ := lt_min (by positivity) (by linarith)
+  have hσ₀κ : σ₀ ≤ κ / 16 := min_le_left _ _
+  have hσ₀P : σ₀ ≤ cP / 2 :=
+    (min_le_right _ _).trans (by have := min_le_left cP cT; linarith)
+  have hσ₀T : σ₀ ≤ cT / 2 :=
+    (min_le_right _ _).trans (by have := min_le_right cP cT; linarith)
+  set c₁ : ℝ := min (κ / 8) (min cP cT / 2) with hc₁d
+  have hc₁κ : c₁ ≤ κ / 8 := min_le_left _ _
+  have hc₁P : c₁ ≤ cP / 2 := (min_le_right _ _).trans (by have := min_le_left cP cT; linarith)
+  have hc₁T : c₁ ≤ cT / 2 := (min_le_right _ _).trans (by have := min_le_right cP cT; linarith)
+  refine ⟨c₁, lt_min (by positivity) (by linarith), fun Cb hCb σ hσ => ?_⟩
+  obtain ⟨_, HA⟩ := HA Cb hCb σ₀ hσ₀
+  obtain ⟨_, HP⟩ := HP Cb hCb σ hσ
+  obtain ⟨_, HT⟩ := HT Cb hCb σ hσ
+  obtain ⟨CB, NB, HB⟩ := active_pair_B ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ₀ hσ₀
+  obtain ⟨CJ, NJ, HJ⟩ := active_pair_J ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ₀ hσ₀
+  refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨CAa, Na, HA⟩ := HA (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CAp, Np, HP⟩ := HP (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CAt, Nt, HT⟩ := HT (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨c₀, -, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
+  obtain ⟨Cσ, NR, HR⟩ := HR σ₀ hσ₀ (A + 1 + 1) (by linarith)
+  set K₁ : ℝ := |CAa| + 1 + |Cσ| with hK₁
+  set CA : ℝ := |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) +
+    2 * |CAa| * (|CAp| + |CAt|) with hCAd
+  refine ⟨CA, max (max (max Na Np) (max Nt NR)) (max (max NB NJ) 3),
+    fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNa, hNp⟩, hNt, hNR⟩, ⟨hNB, hNJ⟩, hN3⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hRB := HR f φ hLS N hNR t ht
+  unfold ParamExceptionalAt at hRB
+  refine each_paramExc_union hβ hκ hN1 ?_
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε hS hNa t ht)
+      (HP f φ N Kε hS hNp t ht))
+    (each_paramExc_union hβ hκ hN1 subset_rfl hRB (HT f φ N Kε hS hNt t ht))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  rintro Z ⟨hO, hZ⟩
+  by_contra hcon
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
+  obtain ⟨⟨hA', hP'⟩, hR', hT'⟩ := hcon
+  have hAct := not_not.1 fun h => hA' ⟨hO, h⟩
+  have hRep := not_not.1 fun h => hP' ⟨hO, h⟩
+  have hRB' := not_not.1 fun h => hR' ⟨hO, h⟩
+  have hTri := not_not.1 fun h => hT' ⟨hO, h⟩
+  refine hZ ?_
+  obtain ⟨𝒢, h𝒢⟩ := clr_exists_maximalRowGood e hN1 t Z σ₀
+  obtain ⟨hcard, hwG, hrowA, -⟩ := hAct 𝒢 h𝒢
+  -- scales
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set m := mLong β κ N with hmd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hp0 : 0 ≤ p := (Real.rpow_pos_of_pos hL0 _).le
+  have hm : 0 < m := mLong_pos' β κ hN1
+  have hε : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have hℓ : 0 ≤ L ^ σ₀ := Real.rpow_nonneg hL0.le _
+  have hℓ1 : 1 ≤ L ^ σ₀ := Real.one_le_rpow hL1 hσ₀.le
+  have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg hL0.le _
+  have hM : 0 ≤ MLong β N := by unfold MLong cutoffScale; positivity
+  have hτ : 0 ≤ tauLong β κ N := Real.rpow_nonneg hL0.le _
+  have hAs : 0 ≤ AStarLong β κ N := Real.rpow_nonneg hL0.le _
+  have hM1 : 0 ≤ M1Long β N := Real.rpow_nonneg hL0.le _
+  obtain ⟨hAM, hM11, hD01, -⟩ := cl_res_scales hβ hD.κ_mem hN1
+  have hJ0 : ∀ z z', 0 ≤ e.Jik Cb N t z z' := fun z z' =>
+    AvgCtx.jPair_nonneg _ hCb.le hε.le N hm.le t z z'
+  have hBik0 : ∀ z z', 0 ≤ e.Bik Cb N t z z' := fun z z' =>
+    PairEnv.Bik_nonneg e hCb.le (N := N) hm.le t z z'
+  have hq0 : ∀ a, 0 ≤ e.qLab Cb N t Z a := by
+    intro a
+    have hB : 0 ≤ e.Bi Cb N t Z a := by
+      show 0 ≤ ∑ k ∈ Finset.univ.erase a, e.Bik Cb N t (Z a) (Z k)
+      exact Finset.sum_nonneg fun k _ => hBik0 _ _
+    show 0 ≤ 1 + e.Bi Cb N t Z a / m
+    positivity
+  have hw : ∀ i, 0 ≤ e.weight N t Z i ∧ e.weight N t Z i ≤ 1 := fun i =>
+    hD.profile.mem_Icc_fixedCore _
+  -- the bounds of the reduction
+  set R : ℝ := |CAa| * L ^ σ₀ * (D0Long κ N * tauLong β κ N * MLong β N) with hRd
+  set Jb : ℝ := |CAa| * L ^ σ₀ *
+    (D0Long κ N * AStarLong β κ N * m ^ 2 / cutoffScale β N) with hJbd
+  set qb : ℝ := |CAa| * L ^ σ₀ * (D0Long κ N * AStarLong β κ N) with hqbd
+  set Qm : ℝ := 1 + |Cσ| * L ^ σ₀ * M1Long β N with hQmd
+  set Jc : ℝ := |CJ| * (m / cutoffScale β N) * (m * (|CB| * (AStarLong β κ N * D0Long κ N)))
+    with hJcd
+  have hrow : ∀ i, 0 < e.weight N t Z i →
+      ∑ j ∈ Finset.univ.erase i, (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ +
+        ‖e.gP N (tauLong β κ N) t (Z j) (Z i)‖) ≤ R := fun i hi =>
+    ((hrowA i hi).1).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hℓ) (by positivity))
+  have hJrow : ∀ i, 0 < e.weight N t Z i →
+      ∑ k ∈ Finset.univ.erase i, e.Jik Cb N t (Z i) (Z k) ≤ Jb := fun i hi => by
+    have h2 : e.Ji Cb N t Z i ≤ _ := (hrowA i hi).2.2.2
+    exact h2.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hℓ) (by positivity))
+  have hqw : ∀ i, 0 < e.weight N t Z i → e.qLab Cb N t Z i ≤ qb := fun i hi => by
+    have h2 := (hrowA i hi).2.2.1
+    have h3 : 0 ≤ ∑ k ∈ Finset.univ.erase i, ‖e.Cik N t Z i k‖ :=
+      Finset.sum_nonneg fun k _ => norm_nonneg _
+    have h4 : CAa * L ^ σ₀ * (D0Long κ N * AStarLong β κ N) ≤ qb :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hℓ)
+        (by positivity)
+    linarith
+  have hqall : ∀ k, e.qLab Cb N t Z k ≤ Qm := fun k => by
+    have h1 : e.Bi Cb N t Z k ≤ Cσ * L ^ σ₀ * (m * M1Long β N) := hRB'.1 k
+    show 1 + e.Bi Cb N t Z k / m ≤ Qm
+    have h2 : e.Bi Cb N t Z k / m ≤ |Cσ| * L ^ σ₀ * M1Long β N := by
+      rw [div_le_iff₀ hm]
+      calc e.Bi Cb N t Z k ≤ Cσ * L ^ σ₀ * (m * M1Long β N) := h1
+        _ ≤ |Cσ| * L ^ σ₀ * (m * M1Long β N) := mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (le_abs_self _) hℓ) (by positivity)
+        _ = |Cσ| * L ^ σ₀ * M1Long β N * m := by ring
+    rw [hQmd]
+    linarith
+  -- the column bound of `J` over `𝒢`
+  have hZcol : ∀ k, k ∉ 𝒢 → ∑ i ∈ 𝒢, e.Zstar N t (Z i) (Z k) ≤ D0Long κ N := by
+    intro k hk
+    have h1 := h𝒢.1.2.1 k
+    rw [Finset.erase_eq_of_notMem hk] at h1
+    refine le_trans (Finset.sum_le_sum fun i hi => ?_) h1
+    have hik : i ≠ k := fun h => hk (h ▸ hi)
+    have hZ1 : e.Zstar N t (Z i) (Z k) < 1 := by
+      by_contra hc
+      exact (h𝒢.1.2.2.1 i k hik (not_lt.1 hc)).1 hi
+    show e.Zstar N t (Z i) (Z k) ≤ e.Hvis N t (Z i) (Z k) + min 1 (e.Zstar N t (Z i) (Z k))
+    rw [min_eq_right hZ1.le]
+    linarith [PairEnv.Hvis_nonneg e hN1 t (Z i) (Z k)]
+  have hJcol : ∀ k, k ∉ 𝒢 → ∑ i ∈ 𝒢, e.Jik Cb N t (Z i) (Z k) ≤ Jc := by
+    intro k hk
+    have hJi : ∀ i, e.Jik Cb N t (Z i) (Z k) ≤
+        |CJ| * (m / cutoffScale β N) * (m * (|CB| * AStarLong β κ N)) *
+          e.Zstar N t (Z i) (Z k) := by
+      intro i
+      have h1 : e.Jik Cb N t (Z i) (Z k) ≤
+          |CJ| * (m / cutoffScale β N) * e.Bik Cb N t (Z i) (Z k) :=
+        HJ f φ N Kε hS hNJ t ht (Z i) (Z k) |CJ| (le_abs_self _)
+      have h2 : e.Bik Cb N t (Z i) (Z k) / m ≤
+          |CB| * (AStarLong β κ N * e.Zstar N t (Z i) (Z k)) :=
+        HB f φ N Kε hS hNB t ht (Z i) (Z k) |CB| (le_abs_self _)
+      have h2' : e.Bik Cb N t (Z i) (Z k) ≤
+          m * (|CB| * AStarLong β κ N) * e.Zstar N t (Z i) (Z k) := by
+        rw [div_le_iff₀ hm] at h2
+        linarith
+      calc e.Jik Cb N t (Z i) (Z k) ≤ |CJ| * (m / cutoffScale β N) * e.Bik Cb N t (Z i) (Z k) :=
+            h1
+        _ ≤ |CJ| * (m / cutoffScale β N) *
+            (m * (|CB| * AStarLong β κ N) * e.Zstar N t (Z i) (Z k)) :=
+            mul_le_mul_of_nonneg_left h2' (by positivity)
+        _ = _ := by ring
+    calc ∑ i ∈ 𝒢, e.Jik Cb N t (Z i) (Z k) ≤ ∑ i ∈ 𝒢,
+          |CJ| * (m / cutoffScale β N) * (m * (|CB| * AStarLong β κ N)) *
+            e.Zstar N t (Z i) (Z k) := Finset.sum_le_sum fun i _ => hJi i
+      _ = |CJ| * (m / cutoffScale β N) * (m * (|CB| * AStarLong β κ N)) *
+            ∑ i ∈ 𝒢, e.Zstar N t (Z i) (Z k) := (Finset.mul_sum _ _ _).symm
+      _ ≤ |CJ| * (m / cutoffScale β N) * (m * (|CB| * AStarLong β κ N)) * D0Long κ N :=
+          mul_le_mul_of_nonneg_left (hZcol k hk) (by positivity)
+      _ = Jc := by rw [hJcd]; ring
+  -- the reduction
+  have hgen := clr_res_generic 𝒢 (fun a => e.weight N t Z a)
+    (fun a b => ‖e.gP N (tauLong β κ N) t (Z a) (Z b)‖) (fun a b => e.Jik Cb N t (Z a) (Z b))
+    (fun a => e.qLab Cb N t Z a) (fun a => (hw a).1) (fun a => (hw a).2) hwG
+    (fun _ _ => norm_nonneg _) (fun _ _ => hJ0 _ _) hq0 (by positivity) (by positivity)
+    (by positivity) (by positivity) hrow hJrow hqw hqall hJcol
+  refine (le_of_eq_of_le ?_ hgen).trans ?_
+  · rfl
+  -- the repeated partner and the triple sum
+  set P : ℝ := ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+    (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * e.Jik Cb N t (Z i) (Z j)) with hPd
+  set Tr : ℝ := ∑ i, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+    e.weight N t Z i * e.weight N t Z j * e.weight N t Z k *
+      (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * e.Jik Cb N t (Z i) (Z k)) with hTd
+  have hPeq : D0Long κ N * AStarLong β κ N * P =
+      ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+        (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ *
+          (D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z i) (Z j))) := by
+    rw [hPd]
+    simp_rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have hTeq : D0Long κ N * AStarLong β κ N * Tr =
+      ∑ i, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+        e.weight N t Z i * e.weight N t Z j * e.weight N t Z k *
+          (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ *
+            (D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z i) (Z k))) := by
+    rw [hTd]
+    simp_rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+      Finset.sum_congr rfl fun k _ => by ring
+  have hP' : D0Long κ N * AStarLong β κ N * P ≤ CAp * L ^ (-cP) * p := hPeq ▸ hRep
+  have hT' : D0Long κ N * AStarLong β κ N * Tr ≤ CAt * L ^ (-cT) * p := hTeq ▸ hTri
+  -- numerics
+  have hLc : ∀ {a b : ℝ}, a ≤ b → L ^ (-b) ≤ L ^ (-a) := fun h =>
+    Real.rpow_le_rpow_of_exponent_le hL1 (neg_le_neg h)
+  have hσP : L ^ σ₀ * L ^ (-cP) ≤ L ^ (-c₁) := by
+    rw [← Real.rpow_add hL0]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have hσT : L ^ σ₀ * L ^ (-cT) ≤ L ^ (-c₁) := by
+    rw [← Real.rpow_add hL0]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have hB2 : 2 * qb * (P + Tr) ≤ 2 * |CAa| * (|CAp| + |CAt|) * L ^ (-c₁) * p := by
+    have e1 : 2 * qb * (P + Tr) = 2 * |CAa| * L ^ σ₀ *
+        (D0Long κ N * AStarLong β κ N * P + D0Long κ N * AStarLong β κ N * Tr) := by
+      rw [hqbd]; ring
+    rw [e1]
+    have h1 : D0Long κ N * AStarLong β κ N * P + D0Long κ N * AStarLong β κ N * Tr ≤
+        |CAp| * L ^ (-cP) * p + |CAt| * L ^ (-cT) * p := by
+      have := Real.rpow_nonneg hL0.le (-cP)
+      have := Real.rpow_nonneg hL0.le (-cT)
+      refine add_le_add (hP'.trans ?_) (hT'.trans ?_)
+      · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _)
+          (by positivity)) hp0
+      · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _)
+          (by positivity)) hp0
+    calc 2 * |CAa| * L ^ σ₀ * (D0Long κ N * AStarLong β κ N * P +
+          D0Long κ N * AStarLong β κ N * Tr) ≤
+        2 * |CAa| * L ^ σ₀ * (|CAp| * L ^ (-cP) * p + |CAt| * L ^ (-cT) * p) :=
+          mul_le_mul_of_nonneg_left h1 (by positivity)
+      _ = 2 * |CAa| * p * (|CAp| * (L ^ σ₀ * L ^ (-cP)) + |CAt| * (L ^ σ₀ * L ^ (-cT))) := by
+          ring
+      _ ≤ 2 * |CAa| * p * (|CAp| * L ^ (-c₁) + |CAt| * L ^ (-c₁)) := by
+          gcongr
+      _ = 2 * |CAa| * (|CAp| + |CAt|) * L ^ (-c₁) * p := by ring
+  -- the omitted labels
+  set X1 : ℝ := D0Long κ N * tauLong β κ N * MLong β N with hX1
+  set X2 : ℝ := D0Long κ N * AStarLong β κ N * m ^ 2 / cutoffScale β N with hX2
+  set X3 : ℝ := D0Long κ N * M1Long β N with hX3
+  have hX10 : 0 ≤ X1 := by positivity
+  have hX20 : 0 ≤ X2 := by positivity
+  have hX30 : 0 ≤ X3 := by positivity
+  have hS : qb + Qm ≤ K₁ * L ^ σ₀ * X3 := by
+    have h1 : qb ≤ |CAa| * L ^ σ₀ * X3 :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hAM hD0) (by positivity)
+    have h2 : (1 : ℝ) ≤ L ^ σ₀ * X3 :=
+      one_le_mul_of_one_le_of_one_le hℓ1 (one_le_mul_of_one_le_of_one_le hD01 hM11)
+    have h3 : |Cσ| * L ^ σ₀ * M1Long β N ≤ |Cσ| * L ^ σ₀ * X3 :=
+      mul_le_mul_of_nonneg_left (le_mul_of_one_le_left hM1 hD01) (by positivity)
+    have e1 : K₁ * L ^ σ₀ * X3 =
+        |CAa| * L ^ σ₀ * X3 + L ^ σ₀ * X3 + |Cσ| * L ^ σ₀ * X3 := by
+      rw [hK₁]; ring
+    rw [e1]
+    linarith only [h1, h2, h3, hQmd]
+  have hJc : Jc ≤ |CJ| * |CB| * L ^ σ₀ * X2 := by
+    have : Jc = |CJ| * |CB| * X2 := by rw [hJcd, hX2]; ring
+    rw [this]
+    calc |CJ| * |CB| * X2 = |CJ| * |CB| * X2 * 1 := by ring
+      _ ≤ |CJ| * |CB| * X2 * L ^ σ₀ := mul_le_mul_of_nonneg_left hℓ1 (by positivity)
+      _ = |CJ| * |CB| * L ^ σ₀ * X2 := by ring
+  have hS0 : 0 ≤ qb + Qm := by positivity
+  have hcost : 2 * (R * (Jb * (qb + Qm))) + R * ((qb + Qm) * Jc) ≤
+      (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) *
+        (L ^ σ₀ * L ^ σ₀ * L ^ σ₀ * (X1 * X2 * X3)) := by
+    have hR' : R = |CAa| * L ^ σ₀ * X1 := by rw [hRd]
+    have hJb' : Jb = |CAa| * L ^ σ₀ * X2 := by rw [hJbd]
+    rw [hR', hJb']
+    have hK0 : 0 ≤ K₁ := by positivity
+    have h1 : 2 * (|CAa| * L ^ σ₀ * X1 * (|CAa| * L ^ σ₀ * X2 * (qb + Qm))) ≤
+        2 * (|CAa| * L ^ σ₀ * X1 * (|CAa| * L ^ σ₀ * X2 * (K₁ * L ^ σ₀ * X3))) := by
+      gcongr
+    have h2 : |CAa| * L ^ σ₀ * X1 * ((qb + Qm) * Jc) ≤
+        |CAa| * L ^ σ₀ * X1 * ((K₁ * L ^ σ₀ * X3) * (|CJ| * |CB| * L ^ σ₀ * X2)) := by
+      gcongr
+    calc _ ≤ 2 * (|CAa| * L ^ σ₀ * X1 * (|CAa| * L ^ σ₀ * X2 * (K₁ * L ^ σ₀ * X3))) +
+          |CAa| * L ^ σ₀ * X1 * ((K₁ * L ^ σ₀ * X3) * (|CJ| * |CB| * L ^ σ₀ * X2)) :=
+          add_le_add h1 h2
+      _ = _ := by ring
+  have hnum := cl_res_numerics hβ hκ hN1 (σ := σ₀) (by linarith)
+  have hcard' : ((𝒢ᶜ.card : ℕ) : ℝ) ≤ |CAa| * L ^ σ₀ * p :=
+    hcard.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hℓ) hp0)
+  have hκc : L ^ (-(κ / 8)) ≤ L ^ (-c₁) := hLc hc₁κ
+  have hB1 : ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * (R * (Jb * (qb + Qm))) + R * ((qb + Qm) * Jc)) ≤
+      |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) * L ^ (-c₁) * p := by
+    have hK : 0 ≤ 2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|)) := by positivity
+    calc ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * (R * (Jb * (qb + Qm))) + R * ((qb + Qm) * Jc)) ≤
+        (|CAa| * L ^ σ₀ * p) * ((2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) *
+          (L ^ σ₀ * L ^ σ₀ * L ^ σ₀ * (X1 * X2 * X3))) :=
+          mul_le_mul hcard' hcost (by positivity) (by positivity)
+      _ = |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) * p *
+          (L ^ σ₀ * L ^ σ₀ * L ^ σ₀ * L ^ σ₀ * (X1 * X2 * X3)) := by ring
+      _ ≤ |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) * p *
+          L ^ (-c₁) := mul_le_mul_of_nonneg_left (hnum.trans hκc) (by positivity)
+      _ = _ := by ring
+  calc ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * (R * (Jb * (qb + Qm))) + R * ((qb + Qm) * Jc)) +
+        2 * qb * (P + Tr) ≤
+      |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) * L ^ (-c₁) * p +
+        2 * |CAa| * (|CAp| + |CAt|) * L ^ (-c₁) * p := add_le_add hB1 hB2
+    _ = CA * L ^ (-c₁) * p := by rw [hCAd]; ring
 
 end CoulombCutoff
