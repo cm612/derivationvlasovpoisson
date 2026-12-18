@@ -263,6 +263,7 @@ public import CoulombCutoff.Long.S4Pair.Each
 public import CoulombCutoff.Long.S4Pair.PairTotal
 public import CoulombCutoff.Long.S4Pair.PairTotalAux
 public import CoulombCutoff.Long.S4Pair.R
+public import CoulombCutoff.Long.S4Pair.MeasPre
 public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
 public import CoulombCutoff.Long.S4Pair.Rowg

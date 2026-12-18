@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Defs
+public import CoulombCutoff.Long.S4Pair.MeasPre
 
 /-!
 # rev3 §4.3: auxiliary lemmas for `rowGood_measurableSet` (node B.4.10)
@@ -10,8 +11,8 @@ numbered statement is realised here.  The set of `(t, Z̃)` at which a fixed `S 
 is a finite Boolean combination of sublevel sets of the finite sums of `V_{ik}`, `Z^*_{ik}` and
 `H_{g^τ}(z_i, z_k)`, so it is measurable as soon as these three functions of `(t, Z̃)` are
 (`rowg_measurableSet_of_measurable`, proved).  The measurability of the three functions is
-`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg` (`HDg` sorried, with the informal
-proofs; risk H for `HDg` only; the other two are proved).
+`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg` (`HDg` proved from the sorried sub-leaf
+`PairEnv.gP_tau_measurable_global`, risk M; the other two are proved).
 
 Main declarations: `rowg_measurableSet_of_measurable`, `rowg_measurable_Vvis`,
 `rowg_measurable_Zstar`, `rowg_measurable_HDg`.
@@ -152,6 +153,44 @@ theorem rowg_measurable_Vvis (e : PairEnv) (N : ℕ) (hN : 2 ≤ N)
   unfold PairEnv.Vvis PairEnv.Hvis
   exact (hI.div (measurable_const.add hI)).add (measurable_const.min hZ)
 
+/-- **`g^τ = ∇_v P^τ` is jointly measurable in `(t, y, z)` with clamped time** (node B.4.8/B.4.10).
+By `PairEnv.measAux_continuous_primPB_clamp`, `P^τ` is jointly continuous in `(t, z, z')` with
+clamped time (`τ < 1`), and `PairEnv.measAux_measurable_gP_hP` (`measurable_fderiv_with_param`)
+gives the measurability of `g^τ = ∇_v P^τ`. -/
+theorem PairEnv.gP_tau_measurable_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) :
+    Measurable fun p : ℝ × Phase × Phase =>
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+        (tauLong β κ N) (clampT T p.1) p.2.1 p.2.2 := by
+  have hβ : 1 / 2 ≤ β := hD.β_mem.1
+  have hκ : 0 < κ := hD.κ_mem.1
+  have hN1' : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by have := hS.two_le; omega)
+  have hL : 1 < lScale N := Real.one_lt_rpow hN1' (by norm_num)
+  have hτ1 : tauLong β κ N < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg hL (by linarith [gammaExp_pos hβ hκ])
+  have hτ0 : 0 ≤ tauLong β κ N :=
+    (Real.rpow_pos_of_pos (by linarith) _).le
+  exact (PairEnv.measAux_measurable_gP_hP _
+    (PairEnv.measAux_continuous_primPB_clamp hD hS _ rfl hτ0 hτ1).1).1
+
+/-- **Global joint measurability of `g^τ` in `(t, y, z)`, all `t ∈ ℝ`** (sub-leaf, risk M; node
+B.4.10).  Informal proof: as `PairEnv.gP_tau_measurable_clamp`, but without the time clamp, i.e.
+the continuity of `P^τ` in `(t, z, z')` for all `t ∈ ℝ`, not only `t ∈ [0, T]`.  The transport to
+the base time `0` (`μ_σ = (φ_{σ,0})_# μ_0`, `g_σ ∘ φ_{σ,0} = g_0`, volume preservation of the global
+characteristics) works for every `σ ∈ ℝ`; what is missing is a locally uniform (in `σ`) bound for the
+score `ψ_σ = ∇_v log g_σ` for `σ ∉ (-1, T + 1)`, where `referenceDensity_bounds` gives nothing, to
+run dominated convergence (`Wabs_continuous`); then `measurable_fderiv_with_param` applies. -/
+theorem PairEnv.gP_tau_measurable_global {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) :
+    Measurable fun p : ℝ × Phase × Phase =>
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+        (tauLong β κ N) p.1 p.2.1 p.2.2 := by
+  sorry
+
 /-- **`H_{g^τ}(z_i, z_k)` is measurable in `(t, Z̃)`** (node B.4.10).  Risk H.  Informal proof:
 `H_D(y, y') = N ∫⁻ |g^τ(y, z)| |g^τ(y', z)| g_t(z) dz` (`mu t = volume.withDensity (g_t)`), so by
 Tonelli (`Measurable.lintegral_prod_right'`) it suffices that `(t, y, z) ↦ ‖g^τ_t(y, z)‖ₑ` is
@@ -172,6 +211,51 @@ theorem rowg_measurable_HDg {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Ph
     Measurable fun q : ℝ × Config N =>
       (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).HDg N q.1
         (q.2 i) (q.2 k) := by
-  sorry
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hG : Measurable fun p : ℝ × Phase × Phase => e.gP N (tauLong β κ N) p.1 p.2.1 p.2.2 :=
+    PairEnv.gP_tau_measurable_global hD hS
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  have hgm : Measurable (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N q.1 q.2) :=
+    (hRD f hS.sol hS.init φ hS.char N hS.two_le).1.continuous.measurable
+  have hρ : Measurable fun q : ℝ × Phase =>
+      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N q.1 q.2) :=
+    ENNReal.measurable_ofReal.comp hgm
+  have hmain : Measurable fun a : ℝ × Phase × Phase => e.HDg N a.1 a.2.1 a.2.2 := by
+    have hrw : (fun a : ℝ × Phase × Phase => e.HDg N a.1 a.2.1 a.2.2) = fun a =>
+        (N : ENNReal) * ∫⁻ z, ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N a.1 z) *
+          (‖e.gP N (tauLong β κ N) a.1 a.2.1 z‖ₑ * ‖e.gP N (tauLong β κ N) a.1 a.2.2 z‖ₑ) := by
+      funext a
+      have g1 : Measurable fun z : Phase => e.gP N (tauLong β κ N) a.1 a.2.1 z :=
+        hG.comp (f := fun z : Phase => (a.1, a.2.1, z))
+          (measurable_const.prodMk (measurable_const.prodMk measurable_id))
+      have g2 : Measurable fun z : Phase => e.gP N (tauLong β κ N) a.1 a.2.2 z :=
+        hG.comp (f := fun z : Phase => (a.1, a.2.2, z))
+          (measurable_const.prodMk (measurable_const.prodMk measurable_id))
+      have key := lintegral_withDensity_eq_lintegral_mul (volume : Measure Phase)
+        (hρ.comp (measurable_prodMk_left (x := a.1))) (g1.eNorm.mul g2.eNorm)
+      unfold PairEnv.HDg PairEnv.mu vlasovMeasure
+      exact congrArg (fun x => (N : ENNReal) * x) key
+    rw [hrw]
+    refine Measurable.const_mul ?_ _
+    refine Measurable.lintegral_prod_right' (f := fun b : (ℝ × Phase × Phase) × Phase =>
+      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N b.1.1 b.2) *
+        (‖e.gP N (tauLong β κ N) b.1.1 b.1.2.1 b.2‖ₑ *
+          ‖e.gP N (tauLong β κ N) b.1.1 b.1.2.2 b.2‖ₑ)) ?_
+    have h1 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
+        e.gP N (tauLong β κ N) b.1.1 b.1.2.1 b.2 :=
+      hG.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.1.2.1, b.2)) (by fun_prop)
+    have h2 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
+        e.gP N (tauLong β κ N) b.1.1 b.1.2.2 b.2 :=
+      hG.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.1.2.2, b.2)) (by fun_prop)
+    have h3 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
+        ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N b.1.1 b.2) :=
+      hρ.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.2)) (by fun_prop)
+    exact h3.mul (h1.eNorm.mul h2.eNorm)
+  have hc : Measurable fun q : ℝ × Config N => ((q.1, q.2 i, q.2 k) : ℝ × Phase × Phase) :=
+    measurable_fst.prodMk (((measurable_pi_apply i).comp measurable_snd).prodMk
+      ((measurable_pi_apply k).comp measurable_snd))
+  have h := hmain.comp hc
+  simpa only [Function.comp_def] using h
 
 end CoulombCutoff

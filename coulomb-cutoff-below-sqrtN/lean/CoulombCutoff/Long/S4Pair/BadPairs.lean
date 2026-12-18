@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Visit
+public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.PairTotalAux
 public import CoulombCutoff.Long.S2Law.Forest
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
@@ -94,10 +95,30 @@ theorem bad_Zstar_comm (e : PairEnv) (N : ℕ) (t : ℝ) (z z' : Phase) :
 /-- **The relation `Z^* ≥ 1` is measurable** (leaf, risk L; node B.4.7).  Informal proof:
 `relPos` is jointly continuous (`IsVlasovCharacteristic.continuous_aux`), so the parametric
 integral `Z^*` is measurable in `(z, z')` (`rowg_measurable_param_integral`,
-`rowg_measurable_Zstar` in `RAux.lean`, transported to pairs as `rowgood_measurable_uncurry`). -/
+`rowg_measurable_Zstar` in `RAux.lean`, transported to pairs by `Z ↦ (z, z', …)`). -/
 theorem bad_pair_rel_measurable : PairDet fun N _σ _C e t =>
     MeasurableSet {q : Phase × Phase | 1 ≤ e.Zstar N t q.1 q.2} := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  refine ⟨0, 0, fun f φ N Kε hS _ t _ => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hN2 : 2 ≤ N := hS.two_le
+  let i0 : Fin N := ⟨0, by omega⟩
+  let i1 : Fin N := ⟨1, by omega⟩
+  have hZ := rowg_measurable_Zstar e N hN2 hS.sol hS.char i0 i1
+  have hc : Measurable fun q : Phase × Phase =>
+      ((t, fun j : Fin N => if j.val = 0 then q.1 else q.2) : ℝ × Config N) := by
+    refine measurable_const.prodMk (measurable_pi_iff.2 fun j => ?_)
+    by_cases hj : j.val = 0
+    · simp only [hj, if_true]; exact measurable_fst
+    · simp only [hj, if_false]; exact measurable_snd
+  have h := hZ.comp hc
+  have h1 : (fun q : Phase × Phase => e.Zstar N t q.1 q.2) =
+      (fun q : ℝ × Config N => e.Zstar N q.1 (q.2 i0) (q.2 i1)) ∘ fun q : Phase × Phase =>
+        ((t, fun j : Fin N => if j.val = 0 then q.1 else q.2) : ℝ × Config N) := by
+    funext q
+    simp [i0, i1]
+  have h2 : Measurable fun q : Phase × Phase => e.Zstar N t q.1 q.2 := by rw [h1]; exact h
+  exact measurableSet_le measurable_const h2
 
 /-- **Row probability of `Z^* ≥ 1`** (leaf, risk M; rev3 L1203-1205, B.4.7): for each `z`,
 `μ_t {z' : Z^*(z, z') ≥ 1} ≼ L^{a_0 + 8κ} / N²`.  Informal proof: by `bad_pair_visits` the event

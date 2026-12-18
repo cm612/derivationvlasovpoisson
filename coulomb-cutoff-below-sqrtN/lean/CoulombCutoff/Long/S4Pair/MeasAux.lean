@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.FixedCoreDet
+public import CoulombCutoff.Long.S4Pair.MeasPre
 
 /-!
 # Proposition 5 of rev3: measurability of `R` (node B.2.1, `logR_measurable`)
@@ -204,52 +205,6 @@ theorem PairEnv.measAux_measurableSet_regSet (e : PairEnv) {Cb cc : ℝ} {N : �
     (e.measAux_measurableSet_extraDiff N).preimage (measurable_fst.prodMk htlc.measurable)
   exact (((m1.inter m2).inter m3).inter m4).inter (m5.compl.union m6)
 
-/-- `g^l = ∇_v P^l` and `h^l = ∇_x P^l` are jointly measurable in `(t, z, z')` (clamped time) when
-`P^l` is jointly continuous with clamped time (`measurable_fderiv_with_param`). -/
-theorem PairEnv.measAux_measurable_gP_hP (e : PairEnv) {N : ℕ} {l T : ℝ}
-    (hP : Continuous fun p : ℝ × Phase × Phase => e.primP N l (clampT T p.1) p.2.1 p.2.2) :
-    Measurable (fun p : ℝ × Phase × Phase => e.gP N l (clampT T p.1) p.2.1 p.2.2) ∧
-      Measurable (fun p : ℝ × Phase × Phase => e.hP N l (clampT T p.1) p.2.1 p.2.2) := by
-  constructor
-  · let f : ℝ × Pos × Phase → Pos → ℝ := fun a v => e.primP N l (clampT T a.1) (a.2.1, v) a.2.2
-    have hf : Continuous f.uncurry := by
-      have : Continuous fun q : (ℝ × Pos × Phase) × Pos => ((q.1.1, (q.1.2.1, q.2), q.1.2.2) :
-          ℝ × Phase × Phase) := by fun_prop
-      have h4 := hP.comp this
-      simp only [Function.comp_def] at h4
-      exact h4
-    have h1 := measurable_fderiv_with_param ℝ hf
-    have h2 : Measurable fun p : (ℝ × Pos × Phase) × Pos => gradient (f p.1) p.2 := by
-      unfold gradient
-      exact (InnerProductSpace.toDual ℝ Pos).symm.continuous.measurable.comp h1
-    have h3 : Measurable fun p : ℝ × Phase × Phase =>
-        (((p.1, p.2.1.1, p.2.2), p.2.1.2) : (ℝ × Pos × Phase) × Pos) := by
-      have : Continuous fun p : ℝ × Phase × Phase =>
-          (((p.1, p.2.1.1, p.2.2), p.2.1.2) : (ℝ × Pos × Phase) × Pos) := by fun_prop
-      exact this.measurable
-    have h5 := h2.comp h3
-    unfold PairEnv.gP gradV
-    exact h5
-  · let f : ℝ × Pos × Phase → Pos → ℝ := fun a x => e.primP N l (clampT T a.1) (x, a.2.1) a.2.2
-    have hf : Continuous f.uncurry := by
-      have : Continuous fun q : (ℝ × Pos × Phase) × Pos => ((q.1.1, (q.2, q.1.2.1), q.1.2.2) :
-          ℝ × Phase × Phase) := by fun_prop
-      have h4 := hP.comp this
-      simp only [Function.comp_def] at h4
-      exact h4
-    have h1 := measurable_fderiv_with_param ℝ hf
-    have h2 : Measurable fun p : (ℝ × Pos × Phase) × Pos => gradient (f p.1) p.2 := by
-      unfold gradient
-      exact (InnerProductSpace.toDual ℝ Pos).symm.continuous.measurable.comp h1
-    have h3 : Measurable fun p : ℝ × Phase × Phase =>
-        (((p.1, p.2.1.2, p.2.2), p.2.1.1) : (ℝ × Pos × Phase) × Pos) := by
-      have : Continuous fun p : ℝ × Phase × Phase =>
-          (((p.1, p.2.1.2, p.2.2), p.2.1.1) : (ℝ × Pos × Phase) × Pos) := by fun_prop
-      exact this.measurable
-    have h5 := h2.comp h3
-    unfold PairEnv.hP gradX
-    exact h5
-
 /-- **`R` is measurable, deterministic part** (B.2.1): for `tl` continuous on `[0, T] × Config N`,
 a jointly continuous flow `Ψ` with `Ψ_0 = id`, a continuous particle field, a `𝒢fun` with measurable
 membership, `P^m, B^m` jointly continuous with clamped time, `B_i` measurable, `E` continuous and
@@ -426,85 +381,5 @@ theorem AvgCtx.measAux_continuous_shiftCutoff (c : AvgCtx)
   unfold shiftCutoff
   exact hχc.comp ((continuous_const.mul hsup).div_const _)
 
-/-- The characteristics of the environment of §4 are jointly continuous
-(`IsVlasovCharacteristic.continuous`). -/
-theorem PairEnv.measAux_continuous_φ {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
-    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
-    Continuous fun p : ℝ × ℝ × Phase => e.sctx.φ p.1 p.2.1 p.2.2 := by
-  subst he
-  have hω' : ω = 1 ∨ ω = -1 := by
-    have := hD.ω_mem
-    simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using this
-  exact IsVlasovCharacteristic.continuous hω' hS.sol hS.char
-
-/-- **`P^l, B^l` are jointly continuous with clamped time** (B.2.1; the analogue of
-`continuous_primPB_clamp` of rev4 with `g` in place of `f`): for `0 ≤ l < 1`,
-`(t, z, z') ↦ P^l(clamp t, z, z')` and `B^l(clamp t, z, z')` are continuous.  Parametric interval
-integrals of the jointly continuous representative of `measAux_Ukernel_rep` along the jointly
-continuous characteristics (`clamp t + s ∈ [0, T + l]` for `s ∈ [0, l]`). -/
-theorem PairEnv.measAux_continuous_primPB_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
-    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
-    (hl1 : l < 1) :
-    Continuous (fun p : ℝ × Phase × Phase => e.primP N l (clampT T p.1) p.2.1 p.2.2) ∧
-      Continuous (fun p : ℝ × Phase × Phase => e.primB N l (clampT T p.1) p.2.1 p.2.2) := by
-  obtain ⟨U, hUc, hU⟩ := e.measAux_Ukernel_rep hD hS he hl0 hl1
-  have hT := hD.T_pos
-  have hφc : Continuous fun p : ℝ × ℝ × Phase => e.φ p.1 p.2.1 p.2.2 :=
-    e.measAux_continuous_φ hD hS he
-  have hweighted : ∀ w : ℝ → ℝ, Continuous w → Continuous fun p : ℝ × Phase × Phase =>
-      ∫ s in (0 : ℝ)..l, w s * e.ctx.Ukernel (e.Ktau N) (clampT T p.1 + s)
-        (e.ctx.pathAt (clampT T p.1) s p.2.1) (e.ctx.pathAt (clampT T p.1) s p.2.2) := by
-    intro w hw
-    let F : ℝ × Phase × Phase → ℝ → ℝ := fun p s => w s *
-      U (clampT T p.1 + s) (e.φ (clampT T p.1 + s) (clampT T p.1) p.2.1)
-        (e.φ (clampT T p.1 + s) (clampT T p.1) p.2.2)
-    have hFc : Continuous (Function.uncurry F) := by
-      have ht : Continuous fun q : (ℝ × Phase × Phase) × ℝ => clampT T q.1.1 :=
-        (continuous_clampT T).comp (continuous_fst.comp continuous_fst)
-      have hts : Continuous fun q : (ℝ × Phase × Phase) × ℝ => clampT T q.1.1 + q.2 :=
-        ht.add continuous_snd
-      have h1 : Continuous fun q : (ℝ × Phase × Phase) × ℝ =>
-          e.φ (clampT T q.1.1 + q.2) (clampT T q.1.1) q.1.2.1 :=
-        hφc.comp (f := fun q : (ℝ × Phase × Phase) × ℝ =>
-          ((clampT T q.1.1 + q.2, clampT T q.1.1, q.1.2.1) : ℝ × ℝ × Phase))
-          (hts.prodMk (ht.prodMk (continuous_fst.comp (continuous_snd.comp continuous_fst))))
-      have h2 : Continuous fun q : (ℝ × Phase × Phase) × ℝ =>
-          e.φ (clampT T q.1.1 + q.2) (clampT T q.1.1) q.1.2.2 :=
-        hφc.comp (f := fun q : (ℝ × Phase × Phase) × ℝ =>
-          ((clampT T q.1.1 + q.2, clampT T q.1.1, q.1.2.2) : ℝ × ℝ × Phase))
-          (hts.prodMk (ht.prodMk (continuous_snd.comp (continuous_snd.comp continuous_fst))))
-      have h3 := hUc.comp (f := fun q : (ℝ × Phase × Phase) × ℝ =>
-          ((clampT T q.1.1 + q.2, e.φ (clampT T q.1.1 + q.2) (clampT T q.1.1) q.1.2.1,
-            e.φ (clampT T q.1.1 + q.2) (clampT T q.1.1) q.1.2.2) : ℝ × Phase × Phase))
-        (hts.prodMk (h1.prodMk h2))
-      exact (hw.comp continuous_snd).mul h3
-    have e1 : (fun p : ℝ × Phase × Phase =>
-        ∫ s in (0 : ℝ)..l, w s * e.ctx.Ukernel (e.Ktau N) (clampT T p.1 + s)
-          (e.ctx.pathAt (clampT T p.1) s p.2.1) (e.ctx.pathAt (clampT T p.1) s p.2.2)) =
-        fun p => ∫ s in (0 : ℝ)..l, F p s := by
-      funext p
-      refine intervalIntegral.integral_congr fun s hs => ?_
-      rw [uIcc_of_le hl0] at hs
-      have := clampT_mem hT.le p.1
-      have hm : clampT T p.1 + s ∈ Icc (0 : ℝ) (T + l) :=
-        ⟨by linarith [this.1, hs.1], by linarith [this.2, hs.2]⟩
-      show w s * e.ctx.Ukernel (e.Ktau N) (clampT T p.1 + s) (e.ctx.pathAt (clampT T p.1) s p.2.1)
-        (e.ctx.pathAt (clampT T p.1) s p.2.2) = F p s
-      rw [hU _ hm]
-      rfl
-    rw [e1]
-    exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hFc 0 l
-  constructor
-  · have h := (hweighted (fun s => 1 - s / l) (by fun_prop)).const_mul ((N : ℝ)⁻¹)
-    exact h
-  · have h := (hweighted (fun _ => 1) continuous_const).const_mul (((N : ℝ) * l)⁻¹)
-    simp only [one_mul] at h
-    exact h
 
 end CoulombCutoff

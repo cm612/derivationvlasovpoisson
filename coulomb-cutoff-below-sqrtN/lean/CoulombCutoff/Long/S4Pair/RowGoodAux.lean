@@ -208,13 +208,19 @@ theorem tonelli_row_aux (μ : Measure Phase) [SFinite μ] (G : Phase → Phase �
       G y p.2 * G p.1 p.2).aemeasurable
 
 /-- **Joint measurability of `g^τ` at a fixed time** (sub-leaf, risk L; node B.4.8/B.4.10).
-Informal proof: by `PairEnv.measAux_continuous_primPB_clamp` (`MeasAux.lean`, downstream of this
-file, hence stated here as a leaf) `P^τ` is jointly continuous in `(t, z, z')` with clamped time,
-`τ < 1`, and `clampT T t = t` for `t ∈ [0, T]`; then `PairEnv.measAux_measurable_gP_hP`
-(`measurable_fderiv_with_param`) gives joint measurability of `g^τ = ∇_v P^τ`. -/
+Proof: `PairEnv.gP_tau_measurable_clamp` (`RAux.lean`: by `PairEnv.measAux_continuous_primPB_clamp`
+and `PairEnv.measAux_measurable_gP_hP` of `MeasPre.lean`) and `clampT T t = t` for `t ∈ [0, T]`. -/
 theorem gP_tau_measurable_det : PairDet fun N _σ _C e t =>
     Measurable (fun p : Phase × Phase => e.gP N (tauLong e.β e.κ N) t p.1 p.2) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  refine ⟨0, 0, fun f φ N Kε hS _ t ht => ?_⟩
+  have h := PairEnv.gP_tau_measurable_clamp hD hS
+  have hc : Measurable fun p : Phase × Phase => ((t, p) : ℝ × Phase × Phase) :=
+    measurable_const.prodMk measurable_id
+  have h2 := h.comp hc
+  have h3 : clampT T t = t := clampT_of_mem ht
+  simp only [Function.comp_def, h3] at h2
+  exact h2
 
 /-- **Row integral of `H_{g^τ}`** (sub-leaf, risk M; rev3 L1408-1410: "the row integrals
 multiplied by `N` are `≼ τ⁴`").  Informal proof: by Tonelli,
