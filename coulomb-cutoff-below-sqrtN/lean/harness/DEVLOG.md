@@ -333,3 +333,10 @@ leaf `BallCountAux.ball_count_initial` (binomial bound at time zero). BallCount.
 S4Pair.Assembly and S5Paths.ProofPaths, so `fluct_holds` inherits the Theorem 1 leaves (rev3
 L2284-2288 uses `eq:max`: same dependency as the paper). `pairing_sup_bounds` uses the B.7.3 leaf
 `Zn_sub_Yn_bound` (Repeat.lean, risk H). No statement changed (stmtcmp clean).
+
+### 2026-12-18 — §5 `mult_net_family` proved (aux leaf takes the first estimate)
+
+`mult_net_family` (an aux leaf of MultiplicityAux.lean, not frozen) now takes
+`(hfe : FirstEstimateStatement)`; `mult_net_start := mult_net_start_of_family (mult_net_family
+first_estimate)`, so `first_estimate` (frozen, sorried) is now a leaf of `paths_of_section5`. The
+exponent arithmetic is the new leaf `multNet_arith` (`MultNetArithStatement`, risk M).

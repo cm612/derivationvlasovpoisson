@@ -34,9 +34,12 @@ Auxiliary file for `multiplicity_bound` (rev3 L1854-1868).  The multiplicity sta
 * `mult_net_start_of_family` (proved): the generic deletion argument `multNet_delete`
   (`MultNetAux.lean`: greedy disjoint groups, conditioning on `z_i` and the centres, union bound)
   for each centre `i` and dyadic test of a finite test family;
-* `mult_net_family` (leaf, risk H): the finite test family (`MultNetFamilyStatement`: dyadic
-  tests, nets of representative paths, the probability of a test by the first estimate, the
-  arithmetic of the exponents).
+* `mult_net_family` (proved from `FirstEstimateStatement`): the finite test family
+  (`MultNetFamilyStatement`): dyadic tests `(w̄, l̄)` (`multNet_dyadic`, `multNet_K_ratio`), nets
+  of representative paths at precision `Hξ` (`multNet_path_net`), closed tests
+  (`multNet_isClosed_test`), the probability of a test by the first estimate, the cover
+  (`multNet_window_card`, `multNet_radius`, `multNet_Dstar_le`, `multNet_count_real`); the
+  arithmetic of the exponents is the leaf `multNet_arith` (`MultNetArithStatement`, risk M).
 
 Differs from the paper: the net of representatives is internal to `MultNetStatement` (it is stated
 for every admissible path, which is implied by the net statement at a doubled radius); the window of
@@ -49,7 +52,10 @@ The first estimate (`FirstEstimateStatement`, `first_estimate`, rev3 L1833-1853)
 
 Main declarations: `multTest`, `MultDetStatement`, `mult_det`, `MultNetStatement`, `mult_net`,
 `multNetPartners`, `MultNetBad`, `MultNetStartStatement`, `mult_net_of_start`,
-`MultNetFamilyStatement`, `mult_net_start_of_family`, `mult_net_family`, `mult_net_start`.
+`MultNetFamilyStatement`, `mult_net_start_of_family`, `multNet_norm_le_two`, `multNet_path_net`,
+`multNet_isClosed_test`, `multNet_K_ratio`, `multNet_dyadic`, `MultNetArithStatement`,
+`multNet_arith`, `multNet_Dstar_le`, `multNet_window_card`, `multNet_radius`,
+`multNet_count_real`, `mult_net_family`, `mult_net_start`.
 -/
 
 @[expose] public section
@@ -813,42 +819,753 @@ theorem mult_net_start_of_family (hfam : MultNetFamilyStatement) : MultNetStartS
   calc (N : ℝ) * (𝒯.card * (2 * x ^ (M + 1))) = 2 * (N : ℝ) * 𝒯.card * x ^ (M + 1) := by ring
     _ ≤ _ := hfin
 
-/-- rev3 L1838-1868 (B.5.10), leaf (risk H).  Informal proof (steps (i) and (ii) of the paper's
-argument; step (iii), the deletion, is `multNet_delete`, applied in
-`mult_net_start_of_family`).  Fix the start; `L = N^{1/42}`, `M = ⌊C_c ℳ⌋`.
-(i) *Dyadic tests.*  If `D_*(w, l) ≥ N` the count is trivially `≤ D_*`; otherwise
-`W = L^{-w} ≤ N L^{-0.005}/(N K (l + Hξ)² min(U³,1))` is polynomially bounded, and `l ∈ [ε, b]`.
-Let `𝒯` be the `O(log² N)` pairs `t = (w̄, l̄)` with `W̄ = L^{-w̄} = V 2^a`, `l̄ = ε 2^b`.
-For `(w, l)` take `W̄ ∈ [W, 2W]` and `l̄ ∈ (l/2, l]` (so `ε ≤ l̄ ≤ b`, the range of the first
-estimate, and the radius `C_c'(l + Hξ) ≤ 2C_c'(l̄ + Hξ)`); then
-`K(w̄) ∈ [2^{-3/2} K(w), K(w)]`, so the interval `q` of the `K(w)`-grid meets at most `4`
-intervals `q̄` of the `K(w̄)`-grid, and `D_*(w̄, l̄) ≤ 2 D_*(w, l)`.
-(ii) *Nets.*  For an interval `q̄`, the admissible paths (`‖e(0)‖ ≤ C_c' Hη`, Lipschitz
-`C_c' η`) restricted to it have a net at precision `Hξ` of `exp(C F log N)` members, each itself
-admissible (round `e(q̄K̄)` at step `Hξ` in the ball of radius `C_c' η(H + L_J)`:
-`(C L^θ)^3` classes; increments by `lip_path_net` with `λ = C_c' η`, length `K̄`,
-`(2m'+1)^{3(m'+1)}` classes, `m' = ⌈4 C_c' K̄η/(Hξ)⌉ ≤ 4 C_c' F`); one representative per class.
-`Θ t` = the triples `(q̄, k, ẽ)`, `|Θ t| ≤ N (L_J/K̄ + 1) e^{C F log N}`;
-`A t θ = {(z_i, z_k, z_j) : j possible partner of i (marks) and multTest with (w̄, l̄, q̄, ẽ),
-constant 2C_c' + 1}` (closed: `φ` continuous, compact window), `m t = ⌊D_*(w̄, l̄)/32⌋ + 1`.
-If the counts of all `θ ∈ Θ t` are `< m t` then for `(w, l)` the count for `(q, k, e)` is
-`≤ 4 (m t - 1) ≤ D_*(w̄, l̄)/8 ≤ D_*(w, l)` (the test with `e` implies the test with the
-representative `ẽ` of `e` on `q̄`).  So `MultNetBad` gives a bad `(i, t)`.
-(ii') *Probability.*  `μ{z_j : (z_i, z_k, z_j) ∈ A t θ} ≤ (1 + C_g) C K̄ W̄ (l̄ + Hξ)² min(U³,1)`
-for all `z_i, z_k` by the first estimate (`first_estimate`, above) with constant `C_c + 2C_c' + 1` and
-the window `[q̄K̄, q̄K̄ + min(K̄, L_J - q̄K̄)]`; `p t` is the maximum of this and `N^{-2}`, so
-`N p t ≤ C L^{-0.005} D_*(w̄, l̄) + N^{-1}`.
-(iii') *Arithmetic.*  With `binom(N, m) ≤ (eN/m)^m` (`choose_le_exp_div`), `m t ≥ D_*/32 ≥
-L^{0.005} F/32`: `e N p t/m t ≤ y := C' L^{-0.005}`, and `2 |Θ t| N² ≤ y^{-m t/2}`
-(`log |Θ t| ≤ C F log N = 42 C F log L ≪ m t log L`); take `x = y^{1/2}`.  Finally
-`2 N |𝒯| x^{M+1} ≤ 2 N |𝒯| y^{ℳ/2} ≤ N^{-(D+2)} e^{-Bℳ}` since `ℳ ≥ L^{θ+1.4} ≥ L`
-(`pathcount_net_exp`) and `log(1/y) ≥ 0.004 log L ≥ 2B + 1` for `N ≥ N₁`. -/
-theorem mult_net_family : MultNetFamilyStatement := by
+/-! ### Ingredients of the test family: nets of paths, closed tests, dyadic grids -/
+
+/-- Coordinates within `g` give norm `≤ 2g` in `ℝ³` (copy of `norm_le_two_of_coord`,
+`PathcountAux.lean`, which is downstream of this file). -/
+theorem multNet_norm_le_two {v : Pos} {g : ℝ} (hg : 0 ≤ g) (hv : ∀ c : Fin 3, |v c| ≤ g) :
+    ‖v‖ ≤ 2 * g := by
+  rw [EuclideanSpace.norm_eq]
+  have hs : ∑ c : Fin 3, ‖v.ofLp c‖ ^ 2 ≤ (2 * g) ^ 2 := by
+    have hc : ∀ c : Fin 3, ‖v.ofLp c‖ ^ 2 ≤ g ^ 2 := fun c => by
+      rw [Real.norm_eq_abs, sq_abs]
+      have := hv c
+      nlinarith [abs_nonneg (v c), sq_abs (v c)]
+    calc ∑ c : Fin 3, ‖v.ofLp c‖ ^ 2 ≤ ∑ _c : Fin 3, g ^ 2 := Finset.sum_le_sum fun c _ => hc c
+      _ = 3 * g ^ 2 := by simp
+      _ ≤ (2 * g) ^ 2 := by nlinarith [sq_nonneg g]
+  calc √(∑ c : Fin 3, ‖v.ofLp c‖ ^ 2) ≤ √((2 * g) ^ 2) := Real.sqrt_le_sqrt hs
+    _ = 2 * g := Real.sqrt_sq (by linarith)
+
+/-- **A net of paths on a window** (rev3 L1847-1852, as `lip_path_net`): the paths of a class
+`P` that are `λ`-Lipschitz and bounded by `R` on `[s₀, s₀ + L_k]` have a net at precision `4g` on
+the window with at most `(2⌈R/g⌉ + 1)^{3(⌈λ L_k/g⌉ + 1)}` members, all in the class (sample at
+step `g/λ`, round each coordinate at scale `g`, one member of `P` per class). -/
+theorem multNet_path_net {lam g R s₀ Lk : ℝ} (hlam : 0 < lam) (hg : 0 < g) (hLk : 0 ≤ Lk)
+    (P : (ℝ → Pos) → Prop)
+    (hP : ∀ e, P e → (∀ s s', ‖e s - e s'‖ ≤ lam * |s - s'|) ∧
+      ∀ s ∈ Set.Icc s₀ (s₀ + Lk), ‖e s‖ ≤ R) :
+    ∃ F : Finset (ℝ → Pos),
+      (F.card : ℝ) ≤ (2 * (⌈R / g⌉₊ : ℝ) + 1) ^ (3 * (⌈lam * Lk / g⌉₊ + 1)) ∧
+      (∀ e' ∈ F, P e') ∧
+      ∀ e, P e → ∃ e' ∈ F, ∀ s ∈ Set.Icc s₀ (s₀ + Lk), ‖e s - e' s‖ ≤ 4 * g := by
+  set m : ℕ := ⌈lam * Lk / g⌉₊ with hm
+  set M : ℕ := ⌈R / g⌉₊ with hM
+  set τ : ℝ := g / lam with hτ
+  have hτ0 : 0 < τ := div_pos hg hlam
+  have hlτ : lam * τ = g := by rw [hτ]; field_simp
+  set smp : Fin (m + 1) → ℝ := fun k => s₀ + min ((k : ℕ) * τ) Lk with hsmp
+  set rnd : (ℝ → Pos) → (Fin (m + 1) → Fin 3 → ℤ) := fun e k c => ⌊(e (smp k)) c / g⌋ with hrnd
+  set S : Finset (Fin (m + 1) → Fin 3 → ℤ) :=
+    Fintype.piFinset (fun _ => Fintype.piFinset (fun _ => Finset.Icc (-(M : ℤ)) M)) with hS
+  set S' := S.filter (fun d => ∃ e, P e ∧ rnd e = d) with hS'
+  set pick : (Fin (m + 1) → Fin 3 → ℤ) → (ℝ → Pos) := fun d =>
+    if h : ∃ e, P e ∧ rnd e = d then Classical.choose h else fun _ => 0 with hpick
+  refine ⟨S'.image pick, ?_, fun e' he' => ?_, ?_⟩
+  · have hS : S.card = (2 * M + 1) ^ (3 * (m + 1)) := by
+      rw [hS, Fintype.card_piFinset]
+      simp only [Fintype.card_piFinset, Int.card_Icc, Finset.prod_const, Finset.card_univ,
+        Fintype.card_fin]
+      have : ((M : ℤ) + 1 - -(M : ℤ)).toNat = 2 * M + 1 := by omega
+      rw [this, ← pow_mul]
+    have h1 : ((S'.image pick).card : ℝ) ≤ (S.card : ℝ) := by
+      exact_mod_cast Finset.card_image_le.trans (Finset.card_filter_le _ _)
+    rw [hS] at h1; push_cast at h1; exact h1
+  · obtain ⟨d, hd, rfl⟩ := Finset.mem_image.1 he'
+    have h := (Finset.mem_filter.1 hd).2
+    simp only [hpick, h, dite_true]
+    exact (Classical.choose_spec h).1
+  · intro e hPe
+    obtain ⟨hel, hbd⟩ := hP e hPe
+    have hsmp0 : ∀ k, smp k ∈ Set.Icc s₀ (s₀ + Lk) := fun k =>
+      ⟨le_add_of_nonneg_right (le_min (by positivity) hLk), by
+        have := min_le_right ((k : ℕ) * τ) Lk; simp only [hsmp]; linarith⟩
+    have hR0 : 0 ≤ R := (norm_nonneg _).trans (hbd _ (hsmp0 0))
+    have hmem : rnd e ∈ S := by
+      rw [hS, Fintype.mem_piFinset]
+      intro k
+      rw [Fintype.mem_piFinset]
+      intro c
+      rw [Finset.mem_Icc]
+      have hb : |(e (smp k)) c| ≤ M * g := by
+        have h1 : |(e (smp k)) c| ≤ ‖e (smp k)‖ := by
+          have := PiLp.norm_apply_le (e (smp k)) c
+          rwa [Real.norm_eq_abs] at this
+        have h3 : R ≤ M * g := by
+          have := Nat.le_ceil (R / g)
+          rw [div_le_iff₀ hg] at this; rw [hM]; linarith
+        linarith [hbd _ (hsmp0 k)]
+      have hb' : |(e (smp k)) c / g| ≤ M := by
+        rw [abs_div, abs_of_pos hg, div_le_iff₀ hg]; exact hb
+      constructor
+      · show -(M : ℤ) ≤ ⌊(e (smp k)) c / g⌋
+        exact Int.le_floor.2 (by push_cast; linarith [neg_abs_le ((e (smp k)) c / g)])
+      · show ⌊(e (smp k)) c / g⌋ ≤ (M : ℤ)
+        have := Int.floor_mono ((le_abs_self ((e (smp k)) c / g)).trans hb')
+        rwa [Int.floor_natCast] at this
+    have hex : ∃ e', P e' ∧ rnd e' = rnd e := ⟨e, hPe, rfl⟩
+    refine ⟨pick (rnd e), Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨hmem, hex⟩), ?_⟩
+    have hpe : pick (rnd e) = Classical.choose hex := by simp only [hpick, hex, dite_true]
+    obtain ⟨hPe', hrr⟩ := Classical.choose_spec hex
+    have hel' := (hP _ hPe').1
+    rw [hpe]
+    set e' := Classical.choose hex with he'
+    intro s hs
+    have hs0 : 0 ≤ s - s₀ := by linarith [hs.1]
+    set k : ℕ := ⌊(s - s₀) / τ⌋₊ with hk
+    have hk1 : (k : ℝ) * τ ≤ s - s₀ := by
+      have := Nat.floor_le (div_nonneg hs0 hτ0.le)
+      rw [le_div_iff₀ hτ0] at this; exact this
+    have hk2 : s - s₀ - (k : ℝ) * τ < τ := by
+      have := Nat.lt_floor_add_one ((s - s₀) / τ)
+      rw [div_lt_iff₀ hτ0] at this; nlinarith
+    have hkm : k ≤ m := by
+      have h1 : (s - s₀) / τ ≤ lam * Lk / g := by
+        rw [hτ, div_div_eq_mul_div, div_le_div_iff_of_pos_right hg]
+        have : s - s₀ ≤ Lk := by linarith [hs.2]
+        exact (mul_le_mul_of_nonneg_right this hlam.le).trans_eq (mul_comm _ _)
+      exact (Nat.floor_mono h1).trans (Nat.floor_le_ceil _)
+    set kk : Fin (m + 1) := ⟨k, Nat.lt_succ_of_le hkm⟩ with hkk
+    have hsk : smp kk = s₀ + (k : ℝ) * τ := by
+      simp only [hsmp, hkk]
+      rw [min_eq_left (hk1.trans (by linarith [hs.2]))]
+    have hd1 : ‖e s - e (smp kk)‖ ≤ g := by
+      refine (hel _ _).trans ?_
+      rw [hsk, abs_of_nonneg (by linarith), ← hlτ]
+      exact mul_le_mul_of_nonneg_left (by linarith) hlam.le
+    have hd2 : ‖e' (smp kk) - e' s‖ ≤ g := by
+      refine (hel' _ _).trans ?_
+      rw [hsk, abs_sub_comm, abs_of_nonneg (by linarith), ← hlτ]
+      exact mul_le_mul_of_nonneg_left (by linarith) hlam.le
+    have hd3 : ‖e (smp kk) - e' (smp kk)‖ ≤ 2 * g := by
+      refine multNet_norm_le_two hg.le fun c => ?_
+      have hfl : ⌊(e' (smp kk)) c / g⌋ = ⌊(e (smp kk)) c / g⌋ := congrFun (congrFun hrr kk) c
+      have := Int.abs_sub_lt_one_of_floor_eq_floor hfl.symm
+      rw [← sub_div, abs_div, abs_of_pos hg, div_lt_one hg] at this
+      rw [PiLp.sub_apply]; exact this.le
+    calc ‖e s - e' s‖ = ‖(e s - e (smp kk)) + (e (smp kk) - e' (smp kk)) + (e' (smp kk) - e' s)‖ := by
+          congr 1; abel
+      _ ≤ ‖e s - e (smp kk)‖ + ‖e (smp kk) - e' (smp kk)‖ + ‖e' (smp kk) - e' s‖ :=
+          norm_add₃_le
+      _ ≤ g + 2 * g + g := by linarith
+      _ = 4 * g := by ring
+
+/-- The reference test `multTest` is a closed relation of `(z_i, z_k, z_j)` for a continuous path
+`e` (continuity of the flow, compactness of the window). -/
+theorem multNet_isClosed_test {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hω : ω = 1 ∨ ω = -1) (hf : IsClassicalVPSolution ω f) (hφ : IsVlasovCharacteristic ω f φ)
+    (β : ℝ) (N : ℕ) (Cc U H a LJ w l : ℝ) (q : ℕ) {e : ℝ → Pos} (he : Continuous e) :
+    IsClosed {z : Phase × Phase × Phase |
+      multTest φ β N Cc U H a LJ w l q e z.1 z.2.1 z.2.2} := by
+  have hc := IsVlasovCharacteristic.continuous hω hf hφ
+  set s₁ : ℝ := (q : ℝ) * (rangeOf β).Ksc N H U w with hs₁
+  set s₂ : ℝ := (q : ℝ) * (rangeOf β).Ksc N H U w +
+    min ((rangeOf β).Ksc N H U w) (LJ - q * (rangeOf β).Ksc N H U w) with hs₂
+  have hcont : Continuous (fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) =>
+      ‖refPos φ a p.1 p.2.2.2 - refPos φ a p.1 p.2.2.1 - e p.1‖) := by
+    unfold refPos
+    have h1 : Continuous (fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) =>
+        φ (a + (p.1 : ℝ)) a p.2.2.2) :=
+      hc.comp (by fun_prop : Continuous fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) =>
+        (a + (p.1 : ℝ), a, p.2.2.2))
+    have h2 : Continuous (fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) =>
+        φ (a + (p.1 : ℝ)) a p.2.2.1) :=
+      hc.comp (by fun_prop : Continuous fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) =>
+        (a + (p.1 : ℝ), a, p.2.2.1))
+    have h3 : Continuous (fun p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) => e p.1) :=
+      he.comp (continuous_subtypeVal.comp continuous_fst)
+    exact (((continuous_fst.comp h1).sub (continuous_fst.comp h2)).sub h3).norm
+  have hcl : IsClosed {p : Set.Icc s₁ s₂ × (Phase × Phase × Phase) |
+      ‖refPos φ a p.1 p.2.2.2 - refPos φ a p.1 p.2.2.1 - e p.1‖ ≤
+        Cc * (l + H * (rangeOf β).xi β N H U)} :=
+    isClosed_le hcont continuous_const
+  have hex : IsClosed {z : Phase × Phase × Phase | ∃ s ∈ Set.Icc s₁ s₂,
+      ‖refPos φ a s z.2.2 - refPos φ a s z.2.1 - e s‖ ≤
+        Cc * (l + H * (rangeOf β).xi β N H U)} := by
+    have := (isClosedMap_snd_of_compactSpace (X := Set.Icc s₁ s₂)
+      (Y := Phase × Phase × Phase)) _ hcl
+    convert this using 1
+    ext z
+    constructor
+    · rintro ⟨s, hs, h⟩
+      exact ⟨(⟨s, hs⟩, z), h, rfl⟩
+    · rintro ⟨⟨⟨s, hs⟩, z'⟩, h, rfl⟩
+      exact ⟨s, hs, h⟩
+  have hd1 : Continuous (fun z : Phase × Phase × Phase => phaseDist z.2.2 z.1) := by
+    unfold phaseDist; fun_prop
+  have hd2 : Continuous (fun z : Phase × Phase × Phase => phaseDist z.2.2 z.2.1) := by
+    unfold phaseDist; fun_prop
+  have : {z : Phase × Phase × Phase | multTest φ β N Cc U H a LJ w l q e z.1 z.2.1 z.2.2} =
+      {z | phaseDist z.2.2 z.1 ≤ Cc * U} ∩ ({z | phaseDist z.2.2 z.2.1 ≤ Cc * lScale N ^ (-w)} ∩
+        {z : Phase × Phase × Phase | ∃ s ∈ Set.Icc s₁ s₂,
+          ‖refPos φ a s z.2.2 - refPos φ a s z.2.1 - e s‖ ≤
+            Cc * (l + H * (rangeOf β).xi β N H U)}) := by
+    ext z; simp only [multTest, Set.mem_ofPred_eq, Set.mem_inter_iff, hs₁, hs₂]
+  rw [this]
+  exact (isClosed_le hd1 continuous_const).inter ((isClosed_le hd2 continuous_const).inter hex)
+
+/-- **The grid speeds** (rev3 L1814-1832): if `W̄ = L^{-w̄} ∈ [W, 2W]`, `W = L^{-w}`, then
+`K(w̄) ≤ K(w) ≤ 3 K(w̄)` (`γ_1` changes by `3(max(w,0) - max(w̄,0))/2 ∈ [0, (3/2) log_L 2]`). -/
+theorem multNet_K_ratio {r : PathRange} {N : ℕ} (hN : 2 ≤ N) {H U w w' : ℝ}
+    (h1 : lScale N ^ (-w) ≤ lScale N ^ (-w')) (h2 : lScale N ^ (-w') ≤ 2 * lScale N ^ (-w)) :
+    r.Ksc N H U w' ≤ r.Ksc N H U w ∧ r.Ksc N H U w ≤ 3 * r.Ksc N H U w' := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hww : w' ≤ w := by
+    have := (Real.rpow_le_rpow_left_iff hL).1 h1; linarith
+  have hd : lScale N ^ (w - w') ≤ 2 := by
+    have : lScale N ^ (w - w') = lScale N ^ (-w') / lScale N ^ (-w) := by
+      rw [← Real.rpow_sub hL0]; ring_nf
+    rw [this, div_le_iff₀ (Real.rpow_pos_of_pos hL0 _)]; exact h2
+  have hm1 : max w' 0 ≤ max w 0 := max_le_max hww le_rfl
+  have hm2 : max w 0 - max w' 0 ≤ w - w' := by
+    rcases le_total w 0 with h | h
+    · rw [max_eq_right h, max_eq_right (hww.trans h)]; linarith
+    · rw [max_eq_left h]
+      rcases le_total w' 0 with h' | h'
+      · rw [max_eq_right h']; linarith
+      · rw [max_eq_left h']
+  unfold PathRange.Ksc PathRange.gamma1
+  constructor
+  · exact Real.rpow_le_rpow_of_exponent_le hL.le (by linarith)
+  · have hsplit : lScale N ^ (-((r.eV + r.theta N H U - hExpo N H - 3 * max w 0) / 2)) =
+        lScale N ^ ((3 / 2) * (max w 0 - max w' 0)) *
+          lScale N ^ (-((r.eV + r.theta N H U - hExpo N H - 3 * max w' 0) / 2)) := by
+      rw [← Real.rpow_add hL0]; ring_nf
+    rw [hsplit]
+    refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_pos_of_pos hL0 _).le
+    calc lScale N ^ ((3 / 2) * (max w 0 - max w' 0)) ≤ lScale N ^ ((3 / 2) * (w - w')) :=
+          Real.rpow_le_rpow_of_exponent_le hL.le (by linarith)
+      _ = (lScale N ^ (w - w')) ^ (3 / 2 : ℝ) := by
+          rw [← Real.rpow_mul hL0.le]; ring_nf
+      _ ≤ (2 : ℝ) ^ (3 / 2 : ℝ) :=
+          Real.rpow_le_rpow (Real.rpow_pos_of_pos hL0 _).le hd (by norm_num)
+      _ ≤ 3 := by
+          have h8 : ((2 : ℝ) ^ (3 / 2 : ℝ)) ^ (2 : ℕ) = 8 := by
+            rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; norm_num
+          have hpos : 0 ≤ (2 : ℝ) ^ (3 / 2 : ℝ) := by positivity
+          nlinarith [h8, hpos]
+
+/-- Dyadic multiple: for `0 < V ≤ W` there is `a` with `W ≤ V 2^a ≤ 2W`. -/
+theorem multNet_dyadic {V W : ℝ} (hV : 0 < V) (hVW : V ≤ W) :
+    ∃ a : ℕ, W ≤ V * 2 ^ a ∧ V * 2 ^ a ≤ 2 * W := by
+  have h1 : 1 ≤ W / V := by rw [le_div_iff₀ hV]; linarith
+  obtain ⟨n, hn1, hn2⟩ := exists_nat_pow_near h1 (by norm_num : (1 : ℝ) < 2)
+  refine ⟨n + 1, ?_, ?_⟩
+  · rw [div_lt_iff₀ hV] at hn2; linarith
+  · rw [le_div_iff₀ hV] at hn1; rw [pow_succ]; linarith
+
+/-- **The exponents of the test family** (rev3 L1814-1868; B.5.12): for `β ∈ [1/2, 14/25]` and
+the constants, for `N` large and every path scale, with `x = L^{-1/500}`, `M = ⌊C_c ℳ⌋`:
+(1) `2 N · N² · x^{M+1} ≤ N^{-(D+2)} e^{-Bℳ}`;
+(2) `b < ε 2^N` (the dyadic radii `ε 2^b ≤ b` have `b < N`);
+(3) if `W = L^{-w} ≥ V`, `l ≥ ε` and `D_*(w, l) < N` then `2W < V 2^N` (the dyadic speeds
+`V 2^a ≤ 2W` have `a < N`);
+(4) for every grid test `(w̄, l̄)` (`W̄ ≥ V`, `ε ≤ l̄ ≤ b`), with `K̄ = K(w̄)`,
+`m = ⌊D_*(w̄, l̄)/64⌋ + 1`, `p = max(C_p K̄ W̄ (l̄ + Hξ)² min(U³,1), N^{-2})` and the test count
+`Θ = (L_J/K̄ + 1) N (2⌈R/g⌉ + 1)^{3(⌈C_c' η K̄/g⌉ + 1)}` (`R = C_c' η (H + L_J)`, `g = Hξ/4`):
+`2 Θ binom(N, m) N² p^m ≤ x^m`. -/
+def MultNetArithStatement : Prop :=
+  ∀ β : ℝ, β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25) → ∀ T Cc Cc' D B Cp : ℝ, 0 < T → 1 ≤ Cc →
+  1 ≤ Cc' → 0 < D → 0 < B → 0 ≤ Cp → ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N →
+  ∀ Δ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ →
+    2 * (N : ℝ) * (N : ℝ) ^ 2 * (lScale N ^ (-(1 / 500 : ℝ))) ^
+        (⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1) ≤
+      (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * (rangeOf β).Mcal N H U)) ∧
+    (rangeOf β).bsc N < cutoffScale β N * 2 ^ N ∧
+    (∀ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l →
+      (rangeOf β).Dstar β N H U w l < N → 2 * lScale N ^ (-w) < (rangeOf β).Vcut N H U * 2 ^ N) ∧
+    ∀ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l →
+      l ≤ (rangeOf β).bsc N →
+      2 * ((LJ / (rangeOf β).Ksc N H U w + 1) * N *
+          (2 * (⌈Cc' * etaScale β N * (H + LJ) / (H * (rangeOf β).xi β N H U / 4)⌉₊ : ℝ) + 1) ^
+            (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U w /
+              (H * (rangeOf β).xi β N H U / 4)⌉₊ + 1))) *
+        (N.choose (⌊(rangeOf β).Dstar β N H U w l / 64⌋₊ + 1) : ℝ) *
+        ((N : ℝ) ^ 2 * (max (Cp * (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+            (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1) ((N : ℝ) ^ 2)⁻¹) ^
+          (⌊(rangeOf β).Dstar β N H U w l / 64⌋₊ + 1)) ≤
+        (lScale N ^ (-(1 / 500 : ℝ))) ^ (⌊(rangeOf β).Dstar β N H U w l / 64⌋₊ + 1)
+
+/-- rev3 L1814-1868 (B.5.12), leaf (risk M): the exponent arithmetic of the test family.
+Informal proof (`L = N^{1/42}`, all constants fixed before `N`; on a path scale `0 ≤ h ≤ z_off`,
+`0 ≤ z_* ≤ e_slow - z_off` (`scale_exponents`), so `0 ≤ θ ≤ 3.6`, `η/ξ = L^θ`, `H ≤ 1`,
+`L_J ≤ max(T,1) H`, `K(w) ≤ H` for `W ≥ V` (`γ_1 ≥ h`), `K(w) ≥ L^{-9}`, `V ≥ L^{-6}`,
+`ε = N^{-β} ≥ N^{-1}`, `U ≥ L^{-e_slow}`, `ℳ ≥ L^4` (`global_Mcal_ge`, `Pcal_le_Mcal_local`)):
+(1) `x^{M+1} ≤ L^{-ℳ/500}` and `ℳ log L/500 ≥ Bℳ + (D + 5) log N + log 2` for `log L ≥ 1000 B`,
+`ℳ ≥ L^4 ≥ 10^5 (D + 5)`.
+(2) `b ≤ 1` and `1/ε = N^β ≤ N < 2^N`.
+(3) for `w > 0`, `W < 1`; for `w ≤ 0`, `D_* < N` gives `W < 1/(K ε² min(U³,1)) ≤ L^{9} N^{2β} L^{3e_slow}
+≤ L^{71}`; and `V 2^N ≥ L^{-6} 2^N`.
+(4) `binom(N, m) ≤ (eN/m)^m` (`choose_le_exp_div`); `N K̄ W̄ (l̄ + Hξ)² min(U³,1) ≤ L^{-0.005} D_*`
+and `m ≥ D_*/64 ≥ L^{0.005}/64` give `e N p/m ≤ y := 64 e (C_p + 1) L^{-0.005}`; then
+`2 Θ N² y^m ≤ x^m` since `log Θ ≤ log(2 max(T,1) L^{10} + 1) + log N +
+3(4 C_c' F̄ + 2) log(8 C_c'(1 + max(T,1)) L^4 + 3) ≤ C F̄ log L` with `F̄ = F(w̄) ≤ 64 L^{-0.005} m`,
+and `m (0.003 log L - log(64 e (C_p + 1))) ≥ 0.002 m log L ≥ C F̄ log L + 2 log N + 1` for `N` large. -/
+theorem multNet_arith : MultNetArithStatement := by
   sorry
 
-/-- rev3 L1847-1868 (B.5.10).  Proof: `mult_net_start_of_family mult_net_family`. -/
+/-- `D_*` at a finer grid test (rev3 L1863-1868): if `K(w') ≤ K(w)`, `W' ≤ 2W` and
+`0 ≤ l' ≤ l` then `0 ≤ D_*(w', l') ≤ 2 D_*(w, l)`. -/
+theorem multNet_Dstar_le {r : PathRange} {β : ℝ} {N : ℕ} {H U w w' l l' : ℝ}
+    (hL : 0 < lScale N) (hHξ : 0 < H * r.xi β N H U) (hη : 0 < etaScale β N)
+    (hm : 0 ≤ min (U ^ 3) 1) (hK : r.Ksc N H U w' ≤ r.Ksc N H U w)
+    (hK0 : 0 < r.Ksc N H U w') (hW : lScale N ^ (-w') ≤ 2 * lScale N ^ (-w)) (hl0 : 0 ≤ l')
+    (hl : l' ≤ l) :
+    0 ≤ r.Dstar β N H U w' l' ∧ r.Dstar β N H U w' l' ≤ 2 * r.Dstar β N H U w l := by
+  unfold PathRange.Dstar PathRange.Fnet
+  have hLp : 0 < lScale N ^ (0.005 : ℝ) := Real.rpow_pos_of_pos hL _
+  have hW0 : 0 ≤ lScale N ^ (-w') := (Real.rpow_pos_of_pos hL _).le
+  have hW1 : 0 ≤ lScale N ^ (-w) := (Real.rpow_pos_of_pos hL _).le
+  have hKw : 0 ≤ r.Ksc N H U w := hK0.le.trans hK
+  have hN : (0 : ℝ) ≤ N := Nat.cast_nonneg _
+  have hF : r.Ksc N H U w' * etaScale β N / (H * r.xi β N H U) ≤
+      r.Ksc N H U w * etaScale β N / (H * r.xi β N H U) :=
+    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hK hη.le) hHξ.le
+  have hF0 : 0 ≤ r.Ksc N H U w' * etaScale β N / (H * r.xi β N H U) :=
+    div_nonneg (mul_nonneg hK0.le hη.le) hHξ.le
+  have ha : (l' + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1 ≤
+      (l + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1 :=
+    mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (by linarith) 2) hm
+  have ha0 : 0 ≤ (l' + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1 := mul_nonneg (sq_nonneg _) hm
+  have hKW : r.Ksc N H U w' * lScale N ^ (-w') ≤ r.Ksc N H U w * (2 * lScale N ^ (-w)) :=
+    mul_le_mul hK hW hW0 hKw
+  have hS0' : 0 ≤ (N : ℝ) * r.Ksc N H U w' * lScale N ^ (-w') *
+      (l' + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1 := by
+    have := mul_nonneg (mul_nonneg (mul_nonneg hN hK0.le) hW0) ha0
+    calc (0 : ℝ) ≤ _ := this
+      _ = _ := by ring
+  have hS0 : 0 ≤ (N : ℝ) * r.Ksc N H U w * lScale N ^ (-w) *
+      (l + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1 := by
+    have := mul_nonneg (mul_nonneg (mul_nonneg hN hKw) hW1) (mul_nonneg (sq_nonneg
+      (l + H * r.xi β N H U)) hm)
+    calc (0 : ℝ) ≤ _ := this
+      _ = _ := by ring
+  have hS : (N : ℝ) * r.Ksc N H U w' * lScale N ^ (-w') * (l' + H * r.xi β N H U) ^ 2 *
+      min (U ^ 3) 1 ≤ 2 * ((N : ℝ) * r.Ksc N H U w * lScale N ^ (-w) *
+        (l + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1) := by
+    have h1 := mul_le_mul_of_nonneg_left (mul_le_mul hKW ha ha0
+      (mul_nonneg hKw (by linarith))) hN
+    calc _ = (N : ℝ) * ((r.Ksc N H U w' * lScale N ^ (-w')) *
+          ((l' + H * r.xi β N H U) ^ 2 * min (U ^ 3) 1)) := by ring
+      _ ≤ _ := h1
+      _ = _ := by ring
+  refine ⟨mul_nonneg hLp.le (by linarith), ?_⟩
+  rw [show ∀ X : ℝ, 2 * (lScale N ^ (0.005 : ℝ) * X) = lScale N ^ (0.005 : ℝ) * (2 * X) from
+    fun X => by ring]
+  exact mul_le_mul_of_nonneg_left (by linarith) hLp.le
+
+/-- A window of length `K ≤ 3K̄` meets at most `4` windows of the grid of step `K̄`. -/
+theorem multNet_window_card {K Kb y : ℝ} (hK : 0 ≤ K) (hKb : 0 < Kb) (h3 : K ≤ 3 * Kb)
+    (hy : 0 ≤ y) : (Finset.Icc ⌊y / Kb⌋₊ ⌊(y + K) / Kb⌋₊).card ≤ 4 := by
+  rw [Nat.card_Icc]
+  have hKK : K / Kb ≤ 3 := by rw [div_le_iff₀ hKb]; linarith
+  have h1 : (y + K) / Kb ≤ y / Kb + 3 := by rw [add_div]; linarith
+  have h2 := Nat.floor_le (div_nonneg (add_nonneg hy hK) hKb.le)
+  have h3' := Nat.lt_floor_add_one (y / Kb)
+  have h4 : (⌊(y + K) / Kb⌋₊ : ℝ) < ⌊y / Kb⌋₊ + 4 := by linarith
+  have h5 : ⌊(y + K) / Kb⌋₊ < ⌊y / Kb⌋₊ + 4 := by exact_mod_cast h4
+  omega
+
+/-- The radius of a representative test (rev3 L1863-1868): for `l ≤ 2 l̄`,
+`C_c'(l + h) + h ≤ (C_c + 2C_c' + 2)(l̄ + h)`. -/
+theorem multNet_radius {Cc Cc' l lb h : ℝ} (hCc : 1 ≤ Cc) (hCc' : 1 ≤ Cc') (hlb : 0 ≤ lb)
+    (hh : 0 ≤ h) (hl : l ≤ 2 * lb) : Cc' * (l + h) + h ≤ (Cc + 2 * Cc' + 2) * (lb + h) := by
+  have h1 := mul_le_mul_of_nonneg_left hl (by linarith : (0 : ℝ) ≤ Cc')
+  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Cc) hlb, mul_nonneg (by linarith : (0 : ℝ) ≤ Cc) hh,
+    mul_nonneg (by linarith : (0 : ℝ) ≤ Cc') hh, mul_nonneg (by linarith : (0 : ℝ) ≤ Cc') hlb]
+
+/-- The final count: `n ≤ 4⌊D/64⌋` and `0 ≤ D ≤ 2D'` give `n ≤ D'`. -/
+theorem multNet_count_real {n : ℕ} {D D' : ℝ} (hD : 0 ≤ D) (h : D ≤ 2 * D')
+    (hn : n ≤ 4 * ⌊D / 64⌋₊) : (n : ℝ) ≤ D' := by
+  have h1 : (n : ℝ) ≤ 4 * (⌊D / 64⌋₊ : ℝ) := by exact_mod_cast hn
+  have h2 := Nat.floor_le (div_nonneg hD (by norm_num : (0 : ℝ) ≤ 64))
+  linarith
+
+/-- rev3 L1838-1868 (B.5.10): the test family from the first estimate.  Construction: `𝒯` = the
+grid tests `(w̄, l̄)`, `W̄ = L^{-w̄} = V 2^a`, `l̄ = ε 2^b ≤ b`, `a, b < N`; `Θ (w̄, l̄)` = the
+triples `(q̄, k, ẽ)`, `q̄K̄ ≤ L_J`, `ẽ` in a net at precision `Hξ` of the admissible paths on the
+window of `q̄` (`multNet_path_net`); `A = multTest` with `(w̄, l̄, q̄, ẽ)` and the constant
+`C_fe = C_c + 2C_c' + 2` (closed, `multNet_isClosed_test`); `m = ⌊D_*(w̄, l̄)/64⌋ + 1`;
+`p = max((1 + C_g) C K̄ W̄ (l̄ + Hξ)² min(U³,1), N^{-2})` (`hfe` with `C_fe`, `μ ≤ (1 + C_g) g_a`);
+`x = L^{-1/500}`; the exponents are `multNet_arith`.  Cover: a bad `(i, w, l)` has
+`D_*(w, l) < N` (else `𝒪 = ∅` is good); take `W ≤ W̄ ≤ 2W` (`multNet_dyadic`) and
+`l/2 < l̄ ≤ l`; then `K̄ ≤ K ≤ 3K̄` (`multNet_K_ratio`), the window of `q` meets at most `4`
+windows `q̄`, a pass of `(q, k, e)` is a pass of `(q̄, k, ẽ_{q̄})` (radius
+`C_c'(l + Hξ) + Hξ ≤ C_fe(l̄ + Hξ)`), and `4(m - 1) ≤ D_*(w̄, l̄)/16 ≤ D_*(w, l)`. -/
+theorem mult_net_family (hfe : FirstEstimateStatement) : MultNetFamilyStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc Cc' D B hΔ hCc hCc' hD hB
+  have hT := hP.T_pos
+  have hCg : 0 < Cg := hP.moll_const.1
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  set Cfe : ℝ := Cc + 2 * Cc' + 2 with hCfe
+  have hCfe1 : 1 ≤ Cfe := by linarith
+  obtain ⟨Cf, hCf⟩ := hfe ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cfe hΔ hCfe1
+  set Cp : ℝ := (1 + Cg) * max Cf 0 with hCp
+  have hCp0 : 0 ≤ Cp := mul_nonneg (by linarith) (le_max_right _ _)
+  obtain ⟨N₁, hN₁⟩ := multNet_arith β hP.β_mem T Cc Cc' D B Cp hT hCc hCc' hD hB hCp0
+  refine ⟨N₁, ?_⟩
+  intro f φ N Kε hS hN U H a LJ hsc ha μ hμ hμle
+  have hN2 : 2 ≤ N := hS.two_le
+  obtain ⟨har1, har2, har3, har4⟩ := hN₁ N hN Δ U H a LJ hsc
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -⟩ := scale_exponents hr hN2 hsc
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hη0 : 0 < etaScale β N := by
+    rw [etaScale_eq β (by omega : 0 < N)]; exact Real.rpow_pos_of_pos hL0 _
+  have hξ0 : 0 < (rangeOf β).xi β N H U := by
+    unfold PathRange.xi; exact mul_pos hη0 (Real.rpow_pos_of_pos hL0 _)
+  have hHξ : 0 < H * (rangeOf β).xi β N H U := mul_pos hH0 hξ0
+  have hV0 : 0 < (rangeOf β).Vcut N H U := by
+    unfold PathRange.Vcut; exact mul_pos (inv_pos.2 hH0) (Real.rpow_pos_of_pos hL0 _)
+  have hε0 : 0 < cutoffScale β N := by unfold cutoffScale; exact Real.rpow_pos_of_pos hN0 _
+  have hKp : ∀ w, 0 < (rangeOf β).Ksc N H U w := fun w => Real.rpow_pos_of_pos hL0 _
+  have hM0 : 0 ≤ (rangeOf β).Mcal N H U := by
+    unfold PathRange.Mcal PathRange.Pcal
+    exact mul_nonneg (mul_nonneg (Real.rpow_pos_of_pos hL0 _).le (Real.rpow_pos_of_pos hL0 _).le)
+      (le_trans zero_le_one (le_max_right _ _))
+  have hLJ0 : 0 ≤ LJ := by
+    rcases hsc with ⟨-, -, rfl, -⟩ | ⟨-, -, -, -, h0, -⟩
+    · exact hT.le
+    · exact h0
+  have hmn0 : 0 ≤ min (U ^ 3) 1 := le_min (by positivity) zero_le_one
+  -- the grid
+  set wbar : ℕ → ℝ := fun k => -Real.logb (lScale N) ((rangeOf β).Vcut N H U * 2 ^ k) with hwbar
+  have hW : ∀ k, lScale N ^ (-(wbar k)) = (rangeOf β).Vcut N H U * 2 ^ k := by
+    intro k
+    simp only [hwbar, neg_neg]
+    exact Real.rpow_logb hL0 hL.ne' (by positivity)
+  set lbar : ℕ → ℝ := fun k => cutoffScale β N * 2 ^ k with hlbar
+  set 𝒯 : Finset (ℝ × ℝ) := (((Finset.range N) ×ˢ (Finset.range N)).filter
+    (fun x => lbar x.2 ≤ (rangeOf β).bsc N)).image (fun x => (wbar x.1, lbar x.2)) with h𝒯
+  have h𝒯mem : ∀ t ∈ 𝒯, (rangeOf β).Vcut N H U ≤ lScale N ^ (-t.1) ∧
+      cutoffScale β N ≤ t.2 ∧ t.2 ≤ (rangeOf β).bsc N := by
+    intro t ht
+    obtain ⟨⟨k₁, k₂⟩, hk, rfl⟩ := Finset.mem_image.1 ht
+    have hk' := (Finset.mem_filter.1 hk).2
+    refine ⟨?_, ?_, hk'⟩
+    · show (rangeOf β).Vcut N H U ≤ lScale N ^ (-(wbar k₁))
+      rw [hW]; exact le_mul_of_one_le_right hV0.le (one_le_pow₀ (by norm_num))
+    · show cutoffScale β N ≤ cutoffScale β N * 2 ^ k₂
+      exact le_mul_of_one_le_right hε0.le (one_le_pow₀ (by norm_num))
+  -- admissible paths and their nets
+  set Padm : (ℝ → Pos) → Prop := fun e => ‖e 0‖ ≤ Cc' * H * etaScale β N ∧
+    ∀ s s', ‖e s - e s'‖ ≤ Cc' * etaScale β N * |s - s'| with hPadm
+  set Rn : ℝ := Cc' * etaScale β N * (H + LJ) with hRn
+  set gn : ℝ := H * (rangeOf β).xi β N H U / 4 with hgn
+  have hgn0 : 0 < gn := by rw [hgn]; positivity
+  set win : (ℝ × ℝ) → ℕ → Set ℝ := fun t q => Set.Icc ((q : ℝ) * (rangeOf β).Ksc N H U t.1)
+    ((q : ℝ) * (rangeOf β).Ksc N H U t.1 +
+      min ((rangeOf β).Ksc N H U t.1) (LJ - q * (rangeOf β).Ksc N H U t.1)) with hwin
+  have hnet : ∀ (t : ℝ × ℝ) (q : ℕ), ∃ F : Finset (ℝ → Pos),
+      (F.card : ℝ) ≤ (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+        (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1)) ∧
+      (∀ e' ∈ F, Padm e') ∧
+      ((q : ℝ) * (rangeOf β).Ksc N H U t.1 ≤ LJ → ∀ e, Padm e → ∃ e' ∈ F, ∀ s ∈ win t q,
+        ‖e s - e' s‖ ≤ H * (rangeOf β).xi β N H U) := by
+    intro t q
+    by_cases hq : (q : ℝ) * (rangeOf β).Ksc N H U t.1 ≤ LJ
+    swap
+    · refine ⟨∅, by simp only [Finset.card_empty, Nat.cast_zero]; positivity,
+        fun e' he' => absurd he' (Finset.notMem_empty _), fun h => absurd h hq⟩
+    have hq0 : 0 ≤ (q : ℝ) * (rangeOf β).Ksc N H U t.1 := mul_nonneg (Nat.cast_nonneg _) (hKp _).le
+    have hLk : 0 ≤ min ((rangeOf β).Ksc N H U t.1) (LJ - q * (rangeOf β).Ksc N H U t.1) :=
+      le_min (hKp _).le (by linarith)
+    obtain ⟨F, hFc, hFP, hFn⟩ := multNet_path_net (lam := Cc' * etaScale β N) (g := gn)
+      (R := Rn) (s₀ := (q : ℝ) * (rangeOf β).Ksc N H U t.1)
+      (Lk := min ((rangeOf β).Ksc N H U t.1) (LJ - q * (rangeOf β).Ksc N H U t.1))
+      (by positivity) hgn0 hLk Padm (fun e he => ⟨he.2, fun s hs => by
+        have h1 := he.2 s 0
+        have hs0 : 0 ≤ s := hq0.trans hs.1
+        have hsL : s ≤ LJ := by have := min_le_right ((rangeOf β).Ksc N H U t.1)
+                                  (LJ - q * (rangeOf β).Ksc N H U t.1); linarith [hs.2]
+        rw [sub_zero, abs_of_nonneg hs0] at h1
+        have h2 : ‖e s‖ ≤ ‖e 0‖ + ‖e s - e 0‖ := by
+          have := norm_add_le (e 0) (e s - e 0); simpa using this
+        have h3 : Cc' * etaScale β N * s ≤ Cc' * etaScale β N * LJ :=
+          mul_le_mul_of_nonneg_left hsL (by positivity)
+        rw [hRn]; nlinarith [he.1]⟩)
+    refine ⟨F, hFc.trans ?_, hFP, fun _ e he => ?_⟩
+    · refine pow_le_pow_right₀ (by have : (0 : ℝ) ≤ ⌈Rn / gn⌉₊ := Nat.cast_nonneg _; linarith) ?_
+      have : ⌈Cc' * etaScale β N * min ((rangeOf β).Ksc N H U t.1)
+          (LJ - q * (rangeOf β).Ksc N H U t.1) / gn⌉₊ ≤
+          ⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ :=
+        Nat.ceil_mono (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (min_le_left _ _)
+          (by positivity)) hgn0.le)
+      omega
+    · obtain ⟨e', he', hc⟩ := hFn e he
+      exact ⟨e', he', fun s hs => (hc s hs).trans (by rw [hgn]; linarith)⟩
+  choose net hnetc hnetP hnetn using hnet
+  -- the tests
+  set Qs : (ℝ × ℝ) → Finset ℕ := fun t =>
+    (Finset.range (⌊LJ / (rangeOf β).Ksc N H U t.1⌋₊ + 1)).filter
+      (fun q => (q : ℝ) * (rangeOf β).Ksc N H U t.1 ≤ LJ) with hQs
+  set Θ : (ℝ × ℝ) → Finset (ℕ × Fin N × (ℝ → Pos)) := fun t =>
+    (Qs t).biUnion (fun q => ((Finset.univ : Finset (Fin N)) ×ˢ net t q).image
+      (fun x => (q, x.1, x.2))) with hΘ
+  set A : (ℝ × ℝ) → ℕ × Fin N × (ℝ → Pos) → Set (Phase × Phase × Phase) := fun t θ =>
+    {z | multTest φ β N Cfe U H a LJ t.1 t.2 θ.1 θ.2.2 z.1 z.2.1 z.2.2} with hA
+  set m : (ℝ × ℝ) → ℕ := fun t => ⌊(rangeOf β).Dstar β N H U t.1 t.2 / 64⌋₊ + 1 with hm
+  set p : (ℝ × ℝ) → ℝ := fun t => max (Cp * (rangeOf β).Ksc N H U t.1 * lScale N ^ (-t.1) *
+    (t.2 + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1) ((N : ℝ) ^ 2)⁻¹ with hp
+  set x : ℝ := lScale N ^ (-(1 / 500 : ℝ)) with hx
+  have hx0 : 0 ≤ x := (Real.rpow_pos_of_pos hL0 _).le
+  have hx1 : x ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hL.le (by norm_num)
+  have hQmem : ∀ t (q : ℕ), (q : ℝ) * (rangeOf β).Ksc N H U t.1 ≤ LJ → q ∈ Qs t := by
+    intro t q hq
+    refine Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le (Nat.le_floor ?_)), hq⟩
+    rw [le_div_iff₀ (hKp _)]; exact hq
+  refine ⟨𝒯, Θ, A, m, p, x, hx0, hx1, ?_, ?_, ?_⟩
+  · -- (1) the final bound
+    have hcard : ((𝒯.card : ℕ) : ℝ) ≤ (N : ℝ) ^ 2 := by
+      have : 𝒯.card ≤ N * N := by
+        refine Finset.card_image_le.trans ((Finset.card_filter_le _ _).trans ?_)
+        simp
+      calc ((𝒯.card : ℕ) : ℝ) ≤ ((N * N : ℕ) : ℝ) := by exact_mod_cast this
+        _ = (N : ℝ) ^ 2 := by push_cast; ring
+    refine le_trans ?_ har1
+    have : 0 ≤ x ^ (⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1) := pow_nonneg hx0 _
+    have h2N : (0 : ℝ) ≤ 2 * N := by positivity
+    calc 2 * (N : ℝ) * 𝒯.card * x ^ (⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1)
+        ≤ 2 * (N : ℝ) * (N : ℝ) ^ 2 * x ^ (⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1) := by
+          gcongr
+      _ = _ := rfl
+  · -- (2) the hypotheses of the deletion argument
+    intro t ht
+    obtain ⟨hVt, hεt, hbt⟩ := h𝒯mem t ht
+    refine ⟨Nat.succ_le_succ (Nat.zero_le _), le_max_right _ _, ?_, ?_⟩
+    · have hΘc : ((Θ t).card : ℝ) ≤ (LJ / (rangeOf β).Ksc N H U t.1 + 1) * N *
+          (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+            (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1)) := by
+        have h1 : ((Θ t).card : ℝ) ≤ ∑ q ∈ Qs t, ((((Finset.univ : Finset (Fin N)) ×ˢ net t q).image
+            (fun x => (q, x.1, x.2))).card : ℝ) := by exact_mod_cast Finset.card_biUnion_le
+        refine h1.trans ?_
+        have h2 : ∀ q ∈ Qs t, ((((Finset.univ : Finset (Fin N)) ×ˢ net t q).image
+            (fun x => (q, x.1, x.2))).card : ℝ) ≤ N * (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+              (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1)) := by
+          intro q _
+          have h3 : (((Finset.univ : Finset (Fin N)) ×ˢ net t q).image
+              (fun x => (q, x.1, x.2))).card ≤ N * (net t q).card := by
+            refine Finset.card_image_le.trans ?_
+            rw [Finset.card_product, Finset.card_univ, Fintype.card_fin]
+          calc ((((Finset.univ : Finset (Fin N)) ×ˢ net t q).image
+                (fun x => (q, x.1, x.2))).card : ℝ) ≤ ((N * (net t q).card : ℕ) : ℝ) := by
+                exact_mod_cast h3
+            _ = N * ((net t q).card : ℝ) := by push_cast; ring
+            _ ≤ _ := mul_le_mul_of_nonneg_left (hnetc t q) hN0.le
+        refine (Finset.sum_le_sum h2).trans ?_
+        rw [Finset.sum_const, nsmul_eq_mul]
+        have hQc : ((Qs t).card : ℝ) ≤ LJ / (rangeOf β).Ksc N H U t.1 + 1 := by
+          have : (Qs t).card ≤ ⌊LJ / (rangeOf β).Ksc N H U t.1⌋₊ + 1 :=
+            (Finset.card_filter_le _ _).trans (by simp)
+          calc ((Qs t).card : ℝ) ≤ ((⌊LJ / (rangeOf β).Ksc N H U t.1⌋₊ + 1 : ℕ) : ℝ) := by
+                exact_mod_cast this
+            _ ≤ _ := by
+                push_cast
+                linarith [Nat.floor_le (div_nonneg hLJ0 (hKp t.1).le)]
+        have hpos : (0 : ℝ) ≤ N * (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+            (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1)) := by positivity
+        calc ((Qs t).card : ℝ) * (N * (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+              (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1)))
+            ≤ (LJ / (rangeOf β).Ksc N H U t.1 + 1) * (N * (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+              (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1))) :=
+              mul_le_mul_of_nonneg_right hQc hpos
+          _ = _ := by ring
+      have h4 := har4 t.1 t.2 hVt hεt hbt
+      have hp0 : 0 ≤ p t := le_trans (by positivity) (le_max_right _ _)
+      have hrest : (0 : ℝ) ≤ (N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t) :=
+        mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (by positivity) (pow_nonneg hp0 _))
+      calc 2 * ((Θ t).card : ℝ) * (N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t)
+          = 2 * ((Θ t).card : ℝ) * ((N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t)) := by ring
+        _ ≤ 2 * ((LJ / (rangeOf β).Ksc N H U t.1 + 1) * N *
+            (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+              (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1))) *
+            ((N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t)) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hΘc (by norm_num)) hrest
+        _ = 2 * ((LJ / (rangeOf β).Ksc N H U t.1 + 1) * N *
+            (2 * (⌈Rn / gn⌉₊ : ℝ) + 1) ^
+              (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U t.1 / gn⌉₊ + 1))) *
+            (N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t) := by ring
+        _ ≤ x ^ m t := h4
+    · intro θ hθ
+      obtain ⟨q, hq, hθ'⟩ := Finset.mem_biUnion.1 hθ
+      obtain ⟨⟨k, e'⟩, hke, rfl⟩ := Finset.mem_image.1 hθ'
+      have he' : e' ∈ net t q := (Finset.mem_product.1 hke).2
+      have hq' : (q : ℝ) * (rangeOf β).Ksc N H U t.1 ≤ LJ := (Finset.mem_filter.1 hq).2
+      obtain ⟨he0, hel⟩ := hnetP t q e' he'
+      have hcont : Continuous e' := by
+        refine (LipschitzWith.of_dist_le_mul (K := ⟨Cc' * etaScale β N, by positivity⟩)
+          fun s s' => ?_).continuous
+        rw [dist_eq_norm, Real.dist_eq]
+        exact hel s s'
+      refine ⟨(multNet_isClosed_test hω hS.sol hS.char β N Cfe U H a LJ t.1 t.2 q
+        hcont).measurableSet, fun zi zk => ?_⟩
+      have hq0 : 0 ≤ (q : ℝ) * (rangeOf β).Ksc N H U t.1 :=
+        mul_nonneg (Nat.cast_nonneg _) (hKp _).le
+      have hfe' := hCf f φ N Kε hS U H a LJ hsc t.1 t.2 hVt hεt hbt zi zk e'
+        (he0.trans (by gcongr; linarith))
+        (fun s s' => (hel s s').trans (by gcongr; linarith))
+        ((q : ℝ) * (rangeOf β).Ksc N H U t.1)
+        (min ((rangeOf β).Ksc N H U t.1) (LJ - q * (rangeOf β).Ksc N H U t.1)) hq0
+        (le_min (hKp _).le (by linarith)) (min_le_left _ _)
+        (by have := min_le_right ((rangeOf β).Ksc N H U t.1) (LJ - q * (rangeOf β).Ksc N H U t.1)
+            linarith)
+      refine (hμle _).trans ((mul_le_mul_of_nonneg_left hfe' zero_le).trans ?_)
+      rw [← ENNReal.ofReal_mul (by linarith : (0 : ℝ) ≤ 1 + Cg)]
+      refine ENNReal.ofReal_le_ofReal (le_trans ?_ (le_max_left _ _))
+      have hX : 0 ≤ (rangeOf β).Ksc N H U t.1 * lScale N ^ (-t.1) *
+          (t.2 + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1 := by
+        have := (hKp t.1).le; positivity
+      have hmax := le_max_left Cf 0
+      calc (1 + Cg) * (Cf * (rangeOf β).Ksc N H U t.1 * lScale N ^ (-t.1) *
+            (t.2 + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1)
+          = (1 + Cg) * Cf * ((rangeOf β).Ksc N H U t.1 * lScale N ^ (-t.1) *
+            (t.2 + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1) := by ring
+        _ ≤ (1 + Cg) * max Cf 0 * ((rangeOf β).Ksc N H U t.1 * lScale N ^ (-t.1) *
+            (t.2 + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1) := by gcongr
+        _ = _ := by rw [hCp]; ring
+  · -- (3) the cover
+    rintro Z ⟨i, w, l, hVw, hεl, hlb, hno⟩
+    refine ⟨i, ?_⟩
+    by_cases hDN : (N : ℝ) ≤ (rangeOf β).Dstar β N H U w l
+    · exfalso
+      refine hno ⟨∅, by simp only [Finset.card_empty, Nat.cast_zero]; positivity,
+        fun q _ k e _ _ => ?_⟩
+      refine le_trans ?_ hDN
+      have : (((multNetPartners φ β Z Cc U H a LJ i \ ∅).erase k).filter (fun j =>
+          multTest φ β N Cc' U H a LJ w l q e (Z i) (Z k) (Z j))).card ≤ N :=
+        (Finset.card_le_univ _).trans (by simp)
+      exact_mod_cast this
+    push Not at hDN
+    have hW2 := har3 w l hVw hεl hDN
+    obtain ⟨a', ha1, ha2⟩ := multNet_dyadic hV0 hVw
+    have ha'N : a' < N := by
+      have : (2 : ℝ) ^ a' < 2 ^ N := by
+        have h := lt_of_le_of_lt ha2 hW2
+        exact lt_of_mul_lt_mul_left h hV0.le
+      exact (pow_lt_pow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).1 this
+    have hl1 : 1 ≤ l / cutoffScale β N := by rw [le_div_iff₀ hε0]; linarith
+    obtain ⟨b', hb1, hb2⟩ := exists_nat_pow_near hl1 (by norm_num : (1 : ℝ) < 2)
+    rw [le_div_iff₀ hε0] at hb1
+    rw [div_lt_iff₀ hε0] at hb2
+    have hlb' : lbar b' ≤ l := by show cutoffScale β N * 2 ^ b' ≤ l; linarith
+    have hl2 : l ≤ 2 * lbar b' := by
+      show l ≤ 2 * (cutoffScale β N * 2 ^ b')
+      rw [pow_succ] at hb2; linarith
+    have hb'N : b' < N := by
+      have : cutoffScale β N * 2 ^ b' < cutoffScale β N * 2 ^ N := by linarith
+      exact (pow_lt_pow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).1
+        (lt_of_mul_lt_mul_left this hε0.le)
+    set t : ℝ × ℝ := (wbar a', lbar b') with ht
+    have ht𝒯 : t ∈ 𝒯 := Finset.mem_image.2 ⟨(a', b'), Finset.mem_filter.2
+      ⟨Finset.mem_product.2 ⟨Finset.mem_range.2 ha'N, Finset.mem_range.2 hb'N⟩,
+        hlb'.trans hlb⟩, rfl⟩
+    refine ⟨t, ht𝒯, fun ⟨𝒪, h𝒪M, hcnt⟩ => hno ⟨𝒪, ?_, fun q hq k e he0 hel => ?_⟩⟩
+    · exact (Nat.cast_le.2 h𝒪M).trans (Nat.floor_le (by positivity))
+    -- the speeds and intervals
+    have hWt : lScale N ^ (-t.1) = (rangeOf β).Vcut N H U * 2 ^ a' := hW a'
+    obtain ⟨hKle, hK3⟩ := multNet_K_ratio (r := rangeOf β) (H := H) (U := U) hN2
+      (w := w) (w' := t.1) (by rw [hWt]; exact ha1) (by rw [hWt]; exact ha2)
+    set K := (rangeOf β).Ksc N H U w with hK
+    set Kb := (rangeOf β).Ksc N H U t.1 with hKb
+    have hKb0 : 0 < Kb := hKp _
+    have hK0 : 0 < K := hKp _
+    have hrep : ∀ qb : ℕ, ∃ e' : ℝ → Pos, ((qb : ℝ) * Kb ≤ LJ → e' ∈ net t qb ∧
+        ∀ s ∈ win t qb, ‖e s - e' s‖ ≤ H * (rangeOf β).xi β N H U) := by
+      intro qb
+      by_cases h : (qb : ℝ) * Kb ≤ LJ
+      · obtain ⟨e', he', hc⟩ := hnetn t qb h e ⟨he0, hel⟩
+        exact ⟨e', fun _ => ⟨he', hc⟩⟩
+      · exact ⟨e, fun h' => absurd h' h⟩
+    choose et het using hrep
+    set Qset : Finset ℕ := (Finset.Icc ⌊(q : ℝ) * K / Kb⌋₊ ⌊((q : ℝ) * K + K) / Kb⌋₊).filter
+      (fun qb => (qb : ℝ) * Kb ≤ LJ) with hQset
+    set G : ℕ → Finset (Fin N) := fun qb =>
+      ((Finset.univ.erase i \ 𝒪).erase k).filter
+        (fun j => (Z i, Z k, Z j) ∈ A t (qb, k, et qb)) with hG
+    have hsub : ((multNetPartners φ β Z Cc U H a LJ i \ 𝒪).erase k).filter (fun j =>
+        multTest φ β N Cc' U H a LJ w l q e (Z i) (Z k) (Z j)) ⊆ Qset.biUnion G := by
+      intro j hj
+      obtain ⟨hj1, hd1, hd2, s, hs, hs'⟩ := Finset.mem_filter.1 hj
+      have hjk : j ≠ k := Finset.ne_of_mem_erase hj1
+      have hj2 := Finset.mem_of_mem_erase hj1
+      obtain ⟨hjP, hjO⟩ := Finset.mem_sdiff.1 hj2
+      have hji : j ≠ i := by
+        simp only [multNetPartners, Finset.mem_filter] at hjP
+        exact hjP.2.1
+      have hqK0 : 0 ≤ (q : ℝ) * K := mul_nonneg (Nat.cast_nonneg _) hK0.le
+      have hs0 : 0 ≤ s := hqK0.trans hs.1
+      have hsK : s ≤ (q : ℝ) * K + K := by
+        have := min_le_left K (LJ - q * K); linarith [hs.2]
+      have hsL : s ≤ LJ := by
+        have := min_le_right K (LJ - q * K); linarith [hs.2]
+      set qb : ℕ := ⌊s / Kb⌋₊ with hqb
+      have hqb1 : (qb : ℝ) * Kb ≤ s := by
+        have := Nat.floor_le (div_nonneg hs0 hKb0.le)
+        rw [le_div_iff₀ hKb0] at this; exact this
+      have hqb2 : s < ((qb : ℝ) + 1) * Kb := by
+        have := Nat.lt_floor_add_one (s / Kb)
+        rw [div_lt_iff₀ hKb0] at this; linarith
+      have hqbL : (qb : ℝ) * Kb ≤ LJ := hqb1.trans hsL
+      have hqbQ : qb ∈ Qset := by
+        refine Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨Nat.floor_le_floor
+          (div_le_div_of_nonneg_right hs.1 hKb0.le), Nat.floor_le_floor
+          (div_le_div_of_nonneg_right hsK hKb0.le)⟩, hqbL⟩
+      refine Finset.mem_biUnion.2 ⟨qb, hqbQ, Finset.mem_filter.2 ⟨?_, ?_⟩⟩
+      · exact Finset.mem_erase.2 ⟨hjk, Finset.mem_sdiff.2
+          ⟨Finset.mem_erase.2 ⟨hji, Finset.mem_univ _⟩, hjO⟩⟩
+      · obtain ⟨-, hclose⟩ := het qb hqbL
+        have hswin : s ∈ win t qb := by
+          have h1 : s - (qb : ℝ) * Kb ≤ min Kb (LJ - qb * Kb) := le_min (by linarith) (by linarith)
+          show s ∈ Set.Icc _ _
+          exact ⟨hqb1, by linarith⟩
+        refine ⟨hd1.trans (by gcongr; linarith), hd2.trans ?_, s, hswin, ?_⟩
+        · rw [hWt]; exact mul_le_mul (by linarith) ha1 (by positivity) (by linarith)
+        · have hcl := hclose s hswin
+          calc ‖refPos φ a s (Z j) - refPos φ a s (Z k) - et qb s‖
+              = ‖(refPos φ a s (Z j) - refPos φ a s (Z k) - e s) + (e s - et qb s)‖ := by
+                congr 1; abel
+            _ ≤ ‖refPos φ a s (Z j) - refPos φ a s (Z k) - e s‖ + ‖e s - et qb s‖ :=
+                norm_add_le _ _
+            _ ≤ Cc' * (l + H * (rangeOf β).xi β N H U) + H * (rangeOf β).xi β N H U :=
+                add_le_add hs' hcl
+            _ ≤ Cfe * (t.2 + H * (rangeOf β).xi β N H U) := by
+                have hl0 : 0 ≤ lbar b' := by show 0 ≤ cutoffScale β N * 2 ^ b'; positivity
+                show _ ≤ (Cc + 2 * Cc' + 2) * (lbar b' + H * (rangeOf β).xi β N H U)
+                exact multNet_radius hCc hCc' hl0 hHξ.le hl2
+    have hGc : ∀ qb ∈ Qset, (G qb).card ≤ m t - 1 := by
+      intro qb hqb
+      have hqbL : (qb : ℝ) * Kb ≤ LJ := (Finset.mem_filter.1 hqb).2
+      have hθ : (qb, k, et qb) ∈ Θ t := Finset.mem_biUnion.2 ⟨qb, hQmem t qb hqbL,
+        Finset.mem_image.2 ⟨(k, et qb), Finset.mem_product.2 ⟨Finset.mem_univ _,
+          (het qb hqbL).1⟩, rfl⟩⟩
+      exact Nat.le_sub_one_of_lt (hcnt _ hθ)
+    have hQc : Qset.card ≤ 4 := (Finset.card_filter_le _ _).trans (multNet_window_card hK0.le hKb0
+      (by linarith) (mul_nonneg (Nat.cast_nonneg _) hK0.le))
+    -- the count
+    have hl0 : 0 ≤ t.2 := by show 0 ≤ cutoffScale β N * 2 ^ b'; positivity
+    obtain ⟨hD0, hDt⟩ := multNet_Dstar_le (r := rangeOf β) (β := β) (N := N) (H := H) (U := U)
+      (w := w) (w' := t.1) (l := l) (l' := t.2) hL0 hHξ hη0 hmn0 hKle hKb0
+      (by rw [hWt]; exact ha2) hl0 hlb'
+    have hn : (((multNetPartners φ β Z Cc U H a LJ i \ 𝒪).erase k).filter (fun j =>
+        multTest φ β N Cc' U H a LJ w l q e (Z i) (Z k) (Z j))).card ≤
+        4 * ⌊(rangeOf β).Dstar β N H U t.1 t.2 / 64⌋₊ := by
+      have h1 := Finset.card_le_card hsub
+      have h2 : (Qset.biUnion G).card ≤ Qset.card * (m t - 1) := by
+        have := Finset.card_biUnion_le.trans (Finset.sum_le_card_nsmul _ _ _ hGc)
+        rwa [smul_eq_mul] at this
+      have h3 : m t - 1 = ⌊(rangeOf β).Dstar β N H U t.1 t.2 / 64⌋₊ := Nat.add_sub_cancel _ _
+      have h4 := Nat.mul_le_mul_right (m t - 1) hQc
+      rw [h3] at h2 h4
+      omega
+    exact multNet_count_real hD0 hDt hn
+
+/-- rev3 L1847-1868 (B.5.10).  Proof: `mult_net_start_of_family (mult_net_family first_estimate)`. -/
 theorem mult_net_start : MultNetStartStatement :=
-  mult_net_start_of_family mult_net_family
+  mult_net_start_of_family (mult_net_family first_estimate)
 
 /-- rev3 L1847-1868 (B.5.10).  Proof (the paper's, "condition on `z_i` and use the deletion
 argument of Lemma `delete` for all centres and intervals at once"): the union over the starts and
