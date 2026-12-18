@@ -298,6 +298,7 @@ public import CoulombCutoff.Long.S5Paths.FarFieldAux
 public import CoulombCutoff.Long.S5Paths.Impulse
 public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.Partner
+public import CoulombCutoff.Long.S5Paths.PathcountAux
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S5Paths.PathtubeAux
 public import CoulombCutoff.Long.S5Paths.Pathtube
