@@ -19,7 +19,7 @@ inequalities used to check the exponents of the test family of `mult_net_family`
 * `multArith_scale`: the bounds on the scales of a path scale used above.
 
 Main declarations: `multArith_choose_le`, `multArith_one_aux`, `multArith_W_lt`,
-`multArith_theta`, `multArith_final`, `multArith_large`, `multArith_scale`.
+`multArith_theta`, `multArith_final`, `multArith_large`, `multArith_large3`, `multArith_scale`.
 -/
 
 @[expose] public section
@@ -193,16 +193,16 @@ theorem multArith_theta {L LJ K N Cc' η H ξ T : ℝ} (hL : 1 < L) (hK0 : 0 < K
           (Real.rpow_pos_of_pos hL0 _).le
 
 /-- **The group bound** (item (4) of `MultNetArithStatement`): for `N = L^{42}`,
-`Θ ≤ L^{10} N L^{15(4C_c'+2)F}`, `F ≥ 1`, `P ≥ 0`, `D_* = L^{0.005}(F + N P)`,
+`Θ ≤ L^{10} N² L^{15(4C_c'+2)F}`, `F ≥ 1`, `P ≥ 0`, `D_* = L^{0.005}(F + N P)`,
 `m = ⌊D_*/64⌋ + 1`, `p = max(C_p P, N^{-2})` and the largeness conditions
-`64 e (C_p + 1) ≤ L^{0.001}`, `960000 (4C_c' + 2) ≤ L^{0.005}`, `8768000 ≤ L^{0.005}`:
-`2 Θ binom(N, m) N² p^m ≤ (L^{-1/500})^m` (`e N p/m ≤ L^{-0.004}`, `137 + 15(4C_c'+2)F ≤ 0.002 m`). -/
+`64 e (C_p + 1) ≤ L^{0.001}`, `960000 (4C_c' + 2) ≤ L^{0.005}`, `11456000 ≤ L^{0.005}`:
+`2 Θ binom(N, m) N² p^m ≤ (L^{-1/500})^m` (`e N p/m ≤ L^{-0.004}`, `179 + 15(4C_c'+2)F ≤ 0.002 m`). -/
 theorem multArith_final {L Θ Fv Pv Cp Cc' : ℝ} {N : ℕ} (hL : 1 < L)
     (hNL : (N : ℝ) = L ^ (42 : ℝ)) (hΘ0 : 0 ≤ Θ)
-    (hΘ : Θ ≤ L ^ (10 : ℝ) * N * L ^ (15 * (4 * Cc' + 2) * Fv))
+    (hΘ : Θ ≤ L ^ (10 : ℝ) * (N : ℝ) ^ 2 * L ^ (15 * (4 * Cc' + 2) * Fv))
     (hF1 : 1 ≤ Fv) (hP0 : 0 ≤ Pv) (hCp : 0 ≤ Cp) (hCc' : 1 ≤ Cc')
     (hb1 : 64 * Real.exp 1 * (Cp + 1) ≤ L ^ (0.001 : ℝ))
-    (hb2 : 960000 * (4 * Cc' + 2) ≤ L ^ (0.005 : ℝ)) (hb3 : 8768000 ≤ L ^ (0.005 : ℝ)) :
+    (hb2 : 960000 * (4 * Cc' + 2) ≤ L ^ (0.005 : ℝ)) (hb3 : 11456000 ≤ L ^ (0.005 : ℝ)) :
     2 * Θ * (N.choose (⌊L ^ (0.005 : ℝ) * (Fv + N * Pv) / 64⌋₊ + 1) : ℝ) *
         ((N : ℝ) ^ 2 * (max (Cp * Pv) ((N : ℝ) ^ 2)⁻¹) ^
           (⌊L ^ (0.005 : ℝ) * (Fv + N * Pv) / 64⌋₊ + 1)) ≤
@@ -279,7 +279,7 @@ theorem multArith_final {L Θ Fv Pv Cp Cc' : ℝ} {N : ℕ} (hL : 1 < L)
     have h1 := mul_le_mul_of_nonneg_left hFm (by positivity : (0 : ℝ) ≤ 15 * (4 * Cc' + 2))
     have h2 := mul_le_mul_of_nonneg_right hcAi (by positivity : (0 : ℝ) ≤ 960 * m)
     nlinarith
-  have hm137 : 137 ≤ 0.001 * (m : ℝ) := by
+  have hm137 : 179 ≤ 0.001 * (m : ℝ) := by
     have h1 : A * 1 ≤ A * (Fv + N * Pv) := mul_le_mul_of_nonneg_left (by linarith) hA0.le
     linarith
   -- assemble
@@ -289,29 +289,29 @@ theorem multArith_final {L Θ Fv Pv Cp Cc' : ℝ} {N : ℕ} (hL : 1 < L)
     linarith
   have hpowm : ∀ y : ℝ, (L ^ y) ^ m = L ^ (y * m) := fun y => by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]
-  have hfin : 2 * (L ^ (10 : ℝ) * N * L ^ (15 * (4 * Cc' + 2) * Fv)) * (N : ℝ) ^ 2 *
+  have hfin : 2 * (L ^ (10 : ℝ) * (N : ℝ) ^ 2 * L ^ (15 * (4 * Cc' + 2) * Fv)) * (N : ℝ) ^ 2 *
       (L ^ (-(0.004 : ℝ))) ^ m ≤ (L ^ (-(1 / 500 : ℝ))) ^ m := by
     rw [hpowm, hpowm, hNL]
     have e : (L ^ (42 : ℝ)) ^ 2 = L ^ (84 : ℝ) := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]; norm_num
     rw [e]
-    have e2 : L ^ (10 : ℝ) * L ^ (42 : ℝ) * L ^ (15 * (4 * Cc' + 2) * Fv) * L ^ (84 : ℝ) *
-        L ^ (-(0.004 : ℝ) * m) = L ^ (136 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := by
+    have e2 : L ^ (10 : ℝ) * L ^ (84 : ℝ) * L ^ (15 * (4 * Cc' + 2) * Fv) * L ^ (84 : ℝ) *
+        L ^ (-(0.004 : ℝ) * m) = L ^ (178 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := by
       rw [← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0]
       ring_nf
     have e3 : L ^ (-(1 / 500 : ℝ) * m) =
-        L ^ (1 : ℝ) * L ^ (136 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) *
-          L ^ (-(1 / 500 : ℝ) * m - (137 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m)) := by
+        L ^ (1 : ℝ) * L ^ (178 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) *
+          L ^ (-(1 / 500 : ℝ) * m - (179 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m)) := by
       rw [← Real.rpow_add hL0, ← Real.rpow_add hL0]
       congr 1; ring
     rw [Real.rpow_one] at e3
-    have hge : 1 ≤ L ^ (-(1 / 500 : ℝ) * m - (137 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m)) :=
+    have hge : 1 ≤ L ^ (-(1 / 500 : ℝ) * m - (179 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m)) :=
       Real.one_le_rpow hL.le (by nlinarith)
-    have hpos : 0 < L ^ (136 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := Real.rpow_pos_of_pos hL0 _
-    calc 2 * (L ^ (10 : ℝ) * L ^ (42 : ℝ) * L ^ (15 * (4 * Cc' + 2) * Fv)) * L ^ (84 : ℝ) *
+    have hpos : 0 < L ^ (178 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := Real.rpow_pos_of_pos hL0 _
+    calc 2 * (L ^ (10 : ℝ) * L ^ (84 : ℝ) * L ^ (15 * (4 * Cc' + 2) * Fv)) * L ^ (84 : ℝ) *
           L ^ (-(0.004 : ℝ) * m)
-        = 2 * L ^ (136 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := by rw [← e2]; ring
-      _ ≤ L * L ^ (136 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) * 1 := by nlinarith
+        = 2 * L ^ (178 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) := by rw [← e2]; ring
+      _ ≤ L * L ^ (178 + 15 * (4 * Cc' + 2) * Fv - 0.004 * m) * 1 := by nlinarith
       _ ≤ _ := by
         rw [e3]
         exact mul_le_mul_of_nonneg_left hge (by positivity)
@@ -320,7 +320,7 @@ theorem multArith_final {L Θ Fv Pv Cp Cc' : ℝ} {N : ℕ} (hL : 1 < L)
       = 2 * Θ * (N : ℝ) ^ 2 * ((N.choose m : ℝ) * p ^ m) := by ring
     _ ≤ 2 * Θ * (N : ℝ) ^ 2 * (L ^ (-(0.004 : ℝ))) ^ m :=
         mul_le_mul_of_nonneg_left hch (by positivity)
-    _ ≤ 2 * (L ^ (10 : ℝ) * N * L ^ (15 * (4 * Cc' + 2) * Fv)) * (N : ℝ) ^ 2 *
+    _ ≤ 2 * (L ^ (10 : ℝ) * (N : ℝ) ^ 2 * L ^ (15 * (4 * Cc' + 2) * Fv)) * (N : ℝ) ^ 2 *
         (L ^ (-(0.004 : ℝ))) ^ m := by gcongr
     _ ≤ _ := hfin
 
@@ -342,6 +342,17 @@ theorem multArith_large (C : ℝ) : ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N →
     unfold lScale; rw [← Real.rpow_mul hN0]; exact hC
   · have h2N : (0 : ℝ) < 2 ^ N := by positivity
     rw [div_lt_iff₀ h2N] at hpow; linarith
+
+/-- A second largeness condition: `4 N³ ≤ 2^N` for `N` large. -/
+theorem multArith_large3 : ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N → 4 * (N : ℝ) ^ 3 ≤ 2 ^ N := by
+  have h2 : ∀ᶠ N : ℕ in Filter.atTop, (N : ℝ) ^ 3 / 2 ^ N < 1 / 4 :=
+    (tendsto_order.1 (tendsto_pow_const_div_const_pow_of_one_lt 3
+      (by norm_num : (1 : ℝ) < 2))).2 _ (by norm_num)
+  obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 h2
+  refine ⟨N₁, fun N hN => ?_⟩
+  have hpow := hN₁ N hN
+  have h2N : (0 : ℝ) < 2 ^ N := by positivity
+  rw [div_lt_iff₀ h2N] at hpow; linarith
 
 /-- **The scales of a path scale** (rev3 L1579-1707): for `β ∈ [1/2, 14/25]`, `N ≥ 2` and a path
 scale, with `L = N^{1/42}`: `N = L^{42}`, `0 < H ≤ 1`, `K(w) ≥ L^{-9}` (`γ_1 ≤ 9`),

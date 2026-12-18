@@ -349,3 +349,13 @@ U^Q`, `ψ = ∇_v b`), an extra `∀ Λ` and the hypotheses `IsAdjointEquation`,
 proof `fluct_correction` (sorried, H) is the future ψ-generic S4Pair layer. `Zn_sub_Yn_bound`
 (statement unchanged) := `zn_sub_yn_of_correction fluct_correction log_correction_of_pieces
 paths_of_section5`. Repeat.lean imports S4Pair.Assembly and S5Paths.ProofPaths (no cycle).
+
+### 2026-12-18 — §5 aux statements `MultExtStartStatement`, `MultExtFamilyStatement` restated (orchestrator-authorised, not frozen)
+
+STATEMENT_ISSUE from the §5 prover: the window `LJ` was decoupled from the path-scale window, while
+`VisitTwice` (`hv`) only bounds visits on windows satisfying `IsPathScale` (at a local start
+`a + LJ' ≤ (q+1)Δ`). Both statements now quantify `∀ U H a LJ, IsPathScale … LJ → hExpo N H < 3 →
+a ∈ Icc 0 T →`; `MultExtFamilyStatement` takes the group size `m t θ` and probability `p t θ` per
+test (the paper's `m_k`). `mult_ext_net_of_start` now mirrors `mult_net_of_start` (local starts at
+the largest window, `multExt_bad_mono`). `MultExtNetStatement` and every frozen statement unchanged.
+`first_estimate` (frozen, unchanged) proved via `pathtube_win`.

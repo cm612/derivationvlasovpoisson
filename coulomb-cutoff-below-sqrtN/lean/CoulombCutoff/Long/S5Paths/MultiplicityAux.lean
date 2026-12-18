@@ -49,11 +49,15 @@ the smaller interval in the test is `[qK, qK + min(K, L_J - qK)]` (the form of
 `FirstEstimateStatement`).
 
 The first estimate (`FirstEstimateStatement`, `first_estimate`, rev3 L1833-1853) is stated here
-(moved from `ThirdParticle.lean`, orchestrator, DEVLOG 2026-12-18) so that the leaf
-`mult_net_family` can use it.
+(moved from `ThirdParticle.lean`, orchestrator, DEVLOG 2026-12-18) so that `mult_net_family` can
+use it.  It is proved (`first_estimate_of_tube`) from `PathtubeWinStatement` (`pathtube_win`: the
+mesh argument of `eq:pathtube` on the window `[s₀, s₀ + L_k]` of the smaller interval, relative
+speed `O(W)`, velocity ball of radius `O(U)` about the reference velocity of `i`, bound
+`C (l + L_k W) l² min(U³, 1)`, proved as `pathtube_bound`) and `l_add_Hxi_le_KW`.
 
-Main declarations: `multTest`, `MultDetStatement`, `mult_det`, `MultNetStatement`, `mult_net`,
-`multNetPartners`, `MultNetBad`, `MultNetStartStatement`, `mult_net_of_start`,
+Main declarations: `FirstEstimateStatement`, `PathtubeWinStatement`, `pathtube_win`,
+`first_estimate_of_tube`, `first_estimate`, `multTest`, `MultDetStatement`, `mult_det`,
+`MultNetStatement`, `mult_net`, `multNetPartners`, `MultNetBad`, `MultNetStartStatement`, `mult_net_of_start`,
 `MultNetFamilyStatement`, `mult_net_start_of_family`, `multNet_norm_le_two`, `multNet_path_net`,
 `multNet_isClosed_test`, `multNet_K_ratio`, `multNet_dyadic`, `MultNetArithStatement`,
 `multNet_arith`, `multNet_Dstar_le`, `multNet_window_card`, `multNet_radius`,
@@ -81,11 +85,6 @@ def FirstEstimateStatement : Prop :=
           ‖refPos e.φ a s zj - refPos e.φ a s zk - ee s‖ ≤ Cc * (l + H * r.xi e.β N H U)} ≤
         ENNReal.ofReal (C * r.Ksc N H U w * lScale N ^ (-w) *
           (l + H * r.xi e.β N H U) ^ 2 * min (U ^ 3) 1)
-
-/-- rev3 L1833-1853 (B.5.10). Route: mesh argument of `eq:pathtube` with relative speed `O(W)`,
-`l_add_Hxi_le_KW`. -/
-theorem first_estimate : FirstEstimateStatement := by
-  sorry
 
 /-- The reference test of the first estimate (rev3 L1838-1846) with comparison constant `C_c'`,
 for the marks `z_i, z_k, z_j` at the start `a`, the smaller interval
@@ -315,6 +314,218 @@ theorem multAux_LJ_le {r : PathRange} {N : ℕ} {T Δ U H a LJ : ℝ}
   · calc LJ ≤ H := hLJH
       _ = 1 * H := (one_mul H).symm
       _ ≤ max T 1 * H := mul_le_mul_of_nonneg_right (le_max_right _ _) hH.le
+
+/-- **The path tube on a sub-window with a separate velocity ball** (rev3 L1842-1853, the mesh
+argument of `eq:pathtube` used for the first estimate; B.5.10): for `Cp ≥ 1` there is `C` such
+that for a start `t₀ ∈ [0, T]`, a window `[s₀, s₀ + L_k]` (elapsed time, `t₀ + s₀ + L_k ≤ T`), a
+speed `W ≥ η`, `U, l > 0`, marks `z_i, z` and a `Cp η`-Lipschitz path `e`,
+`μ_{t₀}{z' : d(z', z_i) ≤ Cp U, d(z', z) ≤ Cp W, min_{s} |x_s(z') - x_s(z) - e(s)| ≤ l}
+≤ C (l + L_k W) l² min(U³, 1)`.  Differs from `eq:pathtube`: the window does not start at `0`,
+`e(0)` is free, and the velocity ball has radius `O(U)` about the velocity of `z_i` (rev3 L1850-1852:
+"the relative speed `O(W)` but the velocity ball of radius `CU` about the reference velocity of
+`i`"); the count of mesh points gives `(l + L_k W)` in place of `H W`. -/
+def PathtubeWinStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Cp : ℝ, 1 ≤ Cp → ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε →
+    ∀ t₀ ∈ Set.Icc (0 : ℝ) T, ∀ s₀ Lk Wsp U l : ℝ, 0 ≤ s₀ → 0 ≤ Lk → t₀ + s₀ + Lk ≤ T →
+      etaScale β N ≤ Wsp → 0 < U → 0 < l →
+    ∀ zi z : Phase, ∀ e : ℝ → Pos, (∀ s s', ‖e s - e s'‖ ≤ Cp * etaScale β N * |s - s'|) →
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t₀
+          {z' | phaseDist z' zi ≤ Cp * U ∧ phaseDist z' z ≤ Cp * Wsp ∧
+            ∃ s ∈ Set.Icc s₀ (s₀ + Lk), ‖refPos φ t₀ s z' - refPos φ t₀ s z - e s‖ ≤ l} ≤
+        ENNReal.ofReal (C * (l + Lk * Wsp) * l ^ 2 * min (U ^ 3) 1)
+
+/-- rev3 L1842-1853 (B.5.10), as `pathtube_bound`: relative speeds `≤ Lip Cp W` (flow Lipschitz,
+`pathAux_relpos_le`), a mesh of step `l/(K W)`, `K = Lip Cp + Cp`, on `[s₀, s₀ + L_k]`
+(`≤ L_k K W/l + 2` points); at each mesh point the event lies in a box `|x_s(z') - y| ≤ 2l`,
+`|v_s(z') - v_s(z_i)| ≤ Lip Cp U` (`pathAux_relvel_le`), whose `μ_{t₀}`-mass is
+`≲ l³ min(U³, 1)` (`pathAux_box_le`, `pathtube_box_const`). -/
+theorem pathtube_win : PathtubeWinStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Cp hCp
+  obtain ⟨G, R, Lip, hG0, hR0, hLip0, hcon⟩ := pathAux_consts hP
+  set c₃ : ℝ := (volume (Metric.ball (0 : Pos) 1)).toReal with hc₃
+  set K : ℝ := Lip * Cp + Cp with hK
+  set K₁ : ℝ := 8 * c₃ * (c₃ * G * (Lip * Cp) ^ 3 + R) with hK₁
+  have hc₃0 : 0 ≤ c₃ := ENNReal.toReal_nonneg
+  have hCp0 : 0 < Cp := by linarith
+  have hK1 : Cp ≤ K := by nlinarith [mul_nonneg hLip0 hCp0.le]
+  have hK0 : 0 < K := by linarith
+  have hK₁0 : 0 ≤ K₁ := by positivity
+  refine ⟨K₁ * (K + 2), ?_⟩
+  intro f φ N Kε hS t₀ ht₀ s₀ Lk Wsp U l hs₀ hLk hTJ hη hU hl zi z e heL
+  obtain ⟨hGd, hRd, hLipf⟩ := hcon f φ N Kε hS
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hN2 : 2 ≤ N := hS.two_le
+  have hη0 : 0 < etaScale β N := by
+    rw [etaScale_eq β (by omega)]
+    exact Real.rpow_pos_of_pos (by linarith [one_lt_lScale hN2]) _
+  have hWpos : 0 < Wsp := lt_of_lt_of_le hη0 hη
+  set δ : ℝ := l / (K * Wsp) with hδ
+  have hδ0 : 0 < δ := by positivity
+  have hKWδ : K * Wsp * δ = l := by rw [hδ]; field_simp
+  set m : ℕ := ⌈Lk / δ⌉₊ with hm
+  have hTJ' : t₀ + (s₀ + Lk) ≤ T := by linarith
+  have hmesh : ∀ k : ℕ, (k : ℝ) * δ ≤ Lk → t₀ + (s₀ + (k : ℝ) * δ) ∈ Set.Icc (0 : ℝ) T :=
+    fun k hk => ⟨by have := ht₀.1; have : 0 ≤ (k : ℝ) * δ := by positivity
+                    linarith, by linarith⟩
+  -- the event is covered by the mesh sets
+  set E : Set Phase := {z' | phaseDist z' zi ≤ Cp * U ∧ phaseDist z' z ≤ Cp * Wsp ∧
+    ∃ s ∈ Set.Icc s₀ (s₀ + Lk), ‖refPos φ t₀ s z' - refPos φ t₀ s z - e s‖ ≤ l} with hE
+  set Ek : ℕ → Set Phase := fun k => {z' | (k : ℝ) * δ ≤ Lk ∧
+      ‖refPos φ t₀ (s₀ + k * δ) z' - (refPos φ t₀ (s₀ + k * δ) z + e (s₀ + k * δ))‖ ≤ 2 * l ∧
+      ‖refVel φ t₀ (s₀ + k * δ) z' - refVel φ t₀ (s₀ + k * δ) zi‖ ≤ Lip * Cp * U} with hEk
+  have hcover : E ⊆ ⋃ k ∈ Finset.range (m + 1), Ek k := by
+    rintro z' ⟨hdi, hd, s, hs, hz'⟩
+    have hss0 : 0 ≤ s - s₀ := by linarith [hs.1]
+    set k : ℕ := ⌊(s - s₀) / δ⌋₊ with hk
+    have hk1 : (k : ℝ) * δ ≤ s - s₀ := by
+      have := Nat.floor_le (div_nonneg hss0 hδ0.le)
+      rw [le_div_iff₀ hδ0] at this; exact this
+    have hk2 : s - s₀ - (k : ℝ) * δ ≤ δ := by
+      have := Nat.lt_floor_add_one ((s - s₀) / δ)
+      rw [div_lt_iff₀ hδ0] at this; nlinarith
+    have hkm : k ≤ m :=
+      (Nat.floor_mono (div_le_div_of_nonneg_right (by linarith [hs.2] : s - s₀ ≤ Lk)
+        hδ0.le)).trans (Nat.floor_le_ceil _)
+    have hkLk : (k : ℝ) * δ ≤ Lk := by linarith [hs.2]
+    have hk0 : 0 ≤ (k : ℝ) * δ := by positivity
+    have hk01 : s₀ + (k : ℝ) * δ ∈ Set.Icc (0 : ℝ) (s₀ + Lk) := ⟨by linarith, by linarith⟩
+    have hs01 : s ∈ Set.Icc (0 : ℝ) (s₀ + Lk) := ⟨by linarith [hs.1], hs.2⟩
+    have hd' : phaseDist z z' ≤ Cp * Wsp := by rw [multAux_dist_comm]; exact hd
+    have hdi' : phaseDist zi z' ≤ Cp * U := by rw [multAux_dist_comm]; exact hdi
+    have hrel := pathAux_relpos_le hS.char ht₀.1 hTJ' hLipf hd' hk01 hs01 hLip0
+    have hv := pathAux_relvel_le (φ := φ) ht₀.1 hTJ' hLipf hdi' hk01 hLip0
+    have hss : ‖s - (s₀ + (k : ℝ) * δ)‖ ≤ δ := by
+      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith)]; linarith
+    have hee : ‖e s - e (s₀ + (k : ℝ) * δ)‖ ≤ Cp * Wsp * δ := by
+      refine (heL s (s₀ + (k : ℝ) * δ)).trans ?_
+      refine mul_le_mul (mul_le_mul_of_nonneg_left hη hCp0.le)
+        (by rwa [Real.norm_eq_abs] at hss) (abs_nonneg _) (by positivity)
+    have hsum : Lip * (Cp * Wsp) * δ + Cp * Wsp * δ = l := by rw [← hKWδ, hK]; ring
+    rw [Set.mem_iUnion₂]
+    refine ⟨k, Finset.mem_range.2 (Nat.lt_succ_of_le hkm), hkLk, ?_, ?_⟩
+    · have hrel' : ‖(refPos φ t₀ s z' - refPos φ t₀ s z) -
+          (refPos φ t₀ (s₀ + (k : ℝ) * δ) z' - refPos φ t₀ (s₀ + (k : ℝ) * δ) z)‖ ≤
+          Lip * (Cp * Wsp) * δ := hrel.trans (mul_le_mul_of_nonneg_left hss (by positivity))
+      have hid : refPos φ t₀ (s₀ + (k : ℝ) * δ) z' -
+          (refPos φ t₀ (s₀ + (k : ℝ) * δ) z + e (s₀ + (k : ℝ) * δ)) =
+          (refPos φ t₀ s z' - refPos φ t₀ s z - e s) -
+            ((refPos φ t₀ s z' - refPos φ t₀ s z) -
+              (refPos φ t₀ (s₀ + (k : ℝ) * δ) z' - refPos φ t₀ (s₀ + (k : ℝ) * δ) z)) +
+            (e s - e (s₀ + (k : ℝ) * δ)) := by abel
+      show ‖refPos φ t₀ (s₀ + (k : ℝ) * δ) z' -
+          (refPos φ t₀ (s₀ + (k : ℝ) * δ) z + e (s₀ + (k : ℝ) * δ))‖ ≤ 2 * l
+      rw [hid]
+      refine (norm_add_le _ _).trans ((add_le_add (norm_sub_le _ _) hee).trans ?_)
+      linarith
+    · show ‖refVel φ t₀ (s₀ + (k : ℝ) * δ) z' - refVel φ t₀ (s₀ + (k : ℝ) * δ) zi‖ ≤ Lip * Cp * U
+      rw [mul_assoc]; exact hv
+  have hterm : ∀ k ∈ Finset.range (m + 1),
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t₀ (Ek k) ≤
+        ENNReal.ofReal (K₁ * l ^ 3 * min (U ^ 3) 1) := by
+    intro k _
+    by_cases hk : (k : ℝ) * δ ≤ Lk
+    · have hbox := pathAux_box_le (ι := initialReference ϕ Cg W fin N) hω' hS.sol hS.char
+        (g := referenceDensity ϕ Cg W fin φ N) (fun t z => rfl) hGd hRd (t₀ := t₀)
+        (s := s₀ + (k : ℝ) * δ) (hmesh k hk)
+        (refPos φ t₀ (s₀ + (k : ℝ) * δ) z + e (s₀ + (k : ℝ) * δ))
+        (refVel φ t₀ (s₀ + (k : ℝ) * δ) zi) (r := 2 * l) (ρ := Lip * Cp * U) (by positivity)
+        (by positivity)
+      refine (measure_mono ?_).trans (hbox.trans (pathtube_box_const hG0 hR0 hLip0 hCp hU hl))
+      rintro z' ⟨-, h1, h2⟩
+      exact ⟨h1, h2⟩
+    · have : Ek k = ∅ := by
+        ext z'; simp only [hEk, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+        exact fun h => hk h.1
+      rw [this, measure_empty]; exact bot_le
+  refine (measure_mono hcover).trans ((measure_biUnion_finset_le _ _).trans ?_)
+  refine (Finset.sum_le_card_nsmul _ _ _ hterm).trans ?_
+  rw [Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one, ← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_one, ← ENNReal.ofReal_add (by positivity) zero_le_one,
+    ← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hm1 : (m : ℝ) < Lk / δ + 1 := Nat.ceil_lt_add_one (div_nonneg hLk hδ0.le)
+  have hm2 : (m : ℝ) * δ < Lk + δ := by
+    have := mul_lt_mul_of_pos_right hm1 hδ0
+    rwa [add_mul, div_mul_cancel₀ _ hδ0.ne', one_mul] at this
+  have hm3 : ((m : ℝ) + 1) * l ≤ (K + 2) * (l + Lk * Wsp) := by
+    have h4 := mul_lt_mul_of_pos_right hm2 (mul_pos hK0 hWpos)
+    have e1 : (m : ℝ) * δ * (K * Wsp) = m * l := by rw [← hKWδ]; ring
+    have e2 : (Lk + δ) * (K * Wsp) = Lk * (K * Wsp) + l := by rw [← hKWδ]; ring
+    rw [e1, e2] at h4
+    have h5 := mul_nonneg hK0.le hl.le
+    have h6 := mul_nonneg hLk hWpos.le
+    nlinarith
+  have hM0 : 0 ≤ min (U ^ 3) 1 := le_min (by positivity) zero_le_one
+  calc ((m : ℝ) + 1) * (K₁ * l ^ 3 * min (U ^ 3) 1)
+      = K₁ * min (U ^ 3) 1 * l ^ 2 * (((m : ℝ) + 1) * l) := by ring
+    _ ≤ K₁ * min (U ^ 3) 1 * l ^ 2 * ((K + 2) * (l + Lk * Wsp)) :=
+        mul_le_mul_of_nonneg_left hm3 (by positivity)
+    _ = _ := by ring
+
+/-- rev3 L1833-1853 (B.5.10): the first estimate from the path tube on the window of the smaller
+interval (`pathtube_win` with `Cp = C_c`, `W = L^{-w} ≥ η`, radius `l' = C_c(l + Hξ)`):
+`(l' + L_k W) l'² ≤ (2C_c + 1) C_c² K W (l + Hξ)²` by `l + Hξ ≤ 2KW` (`l_add_Hxi_le_KW`) and
+`L_k ≤ K`. -/
+theorem first_estimate_of_tube (htube : PathtubeWinStatement) : FirstEstimateStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  obtain ⟨Ct, hCt⟩ := htube ω T β c C₀ κ χ W n fin ϕ Cg hP Cc hCc
+  have hT := hP.T_pos
+  refine ⟨max Ct 0 * Cc ^ 2 * (2 * Cc + 1), ?_⟩
+  intro f φ N Kε hS U H a LJ hsc _ w l hVw hεl hlb zi zk ee _ heeL s₀ Lk hs₀ hLk hLkK hs₀L
+  have hN2 : 2 ≤ N := hS.two_le
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -⟩ := scale_exponents hr hN2 hsc
+  obtain ⟨ha0, haLJ⟩ := secAux_scale_basic hsc hH0 hΔ hT
+  obtain ⟨-, hηW, hξ0, -⟩ := multAux_scales hP.β_mem hN2 hsc hVw
+  obtain ⟨hK0, -, -⟩ := secAux_scale_KW hP.β_mem hN2 hsc hVw
+  have hlK := l_add_Hxi_le_KW (w := w) hP.β_mem hN2 hsc hlb
+  have hL0 : 0 < lScale N := by linarith [one_lt_lScale hN2]
+  have hW0 : 0 < lScale N ^ (-w) := Real.rpow_pos_of_pos hL0 _
+  have hε0 : 0 < cutoffScale β N := by
+    unfold cutoffScale
+    exact Real.rpow_pos_of_pos (by exact_mod_cast (by omega : 0 < N)) _
+  have hl0 : 0 < l := lt_of_lt_of_le hε0 hεl
+  have hHξ : 0 < H * (rangeOf β).xi β N H U := mul_pos hH0 hξ0
+  have hl' : 0 < Cc * (l + H * (rangeOf β).xi β N H U) := mul_pos (by linarith) (by linarith)
+  have hbd := hCt f φ N Kε hS a ⟨ha0, by linarith⟩ s₀ Lk (lScale N ^ (-w)) U
+    (Cc * (l + H * (rangeOf β).xi β N H U)) hs₀ hLk (by linarith) hηW hU0 hl' zi zk ee heeL
+  refine hbd.trans (ENNReal.ofReal_le_ofReal ?_)
+  show Ct * (Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w)) *
+      (Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1 ≤
+    max Ct 0 * Cc ^ 2 * (2 * Cc + 1) * (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+      (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1
+  have hM0 : 0 ≤ min (U ^ 3) 1 := le_min (by positivity) zero_le_one
+  have hX0 : 0 ≤ Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w) :=
+    add_nonneg hl'.le (mul_nonneg hLk hW0.le)
+  have hsum : Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w) ≤
+      (2 * Cc + 1) * ((rangeOf β).Ksc N H U w * lScale N ^ (-w)) := by
+    have h1 := mul_le_mul_of_nonneg_left hlK (by linarith : (0 : ℝ) ≤ Cc)
+    have h2 := mul_le_mul_of_nonneg_right hLkK hW0.le
+    linarith
+  have hY0 : 0 ≤ (Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1 :=
+    mul_nonneg (sq_nonneg _) hM0
+  calc Ct * (Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w)) *
+        (Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1
+      = Ct * ((Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w)) *
+        ((Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1)) := by ring
+    _ ≤ max Ct 0 * ((Cc * (l + H * (rangeOf β).xi β N H U) + Lk * lScale N ^ (-w)) *
+        ((Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1)) :=
+      mul_le_mul_of_nonneg_right (le_max_left _ _) (mul_nonneg hX0 hY0)
+    _ ≤ max Ct 0 * ((2 * Cc + 1) * ((rangeOf β).Ksc N H U w * lScale N ^ (-w)) *
+        ((Cc * (l + H * (rangeOf β).xi β N H U)) ^ 2 * min (U ^ 3) 1)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hsum hY0) (le_max_right _ _)
+    _ = _ := by ring
+
+/-- rev3 L1833-1853 (B.5.10).  Proof: `first_estimate_of_tube pathtube_win` (the mesh argument of
+`eq:pathtube` with relative speed `O(W)` and the velocity ball of radius `O(U)` about the reference
+velocity of `i`; `l + Hξ ≲ KW` is `l_add_Hxi_le_KW`). -/
+theorem first_estimate : FirstEstimateStatement :=
+  first_estimate_of_tube pathtube_win
 
 /-- rev3 L1833-1846 (B.5.10).  Proof: `e` is the actual error `e_k` clamped to
 `[0, ts - a]`; it vanishes at `0` and is `C_st η`-Lipschitz (`multAux_stab`,
@@ -1109,7 +1320,7 @@ and `m ≥ D_*/64 ≥ L^{0.005}/64` give `e N p/m ≤ y := 64 e (C_p + 1) L^{-0.
 and `m (0.003 log L - log(64 e (C_p + 1))) ≥ 0.002 m log L ≥ C F̄ log L + 2 log N + 1` for `N` large. -/
 theorem multNet_arith : MultNetArithStatement := by
   intro β hβ T Cc Cc' D B Cp hT hCc hCc' hD hB hCp
-  set C₁ : ℝ := 64 * Real.exp 1 * (Cp + 1) + 960000 * (4 * Cc' + 2) + 8768000 +
+  set C₁ : ℝ := 64 * Real.exp 1 * (Cp + 1) + 960000 * (4 * Cc' + 2) + 11456000 +
     (max T 1 + 1) + (8 * Cc' * (1 + max T 1) + 3) + Real.exp (1000 * B) + Real.exp 1 +
     1000 * (127 + 42 * (D + 2)) with hC₁
   obtain ⟨N₁, hN₁⟩ := multArith_large C₁
@@ -1227,7 +1438,10 @@ theorem multNet_arith : MultNetArithStatement := by
             (H * (rangeOf β).xi β N H U / 4)⌉₊ + 1)) :=
       mul_nonneg (mul_nonneg (add_nonneg (div_nonneg hLJ0 (hKp w).le) zero_le_one) hN0.le)
         (pow_nonneg (by positivity) _)
-    exact multArith_final hL hNL hΘ0 hΘ (hF1 w) hP0 hCp hCc' (by linarith) (by linarith)
+    have hNN : (N : ℝ) ≤ (N : ℝ) ^ 2 := by nlinarith [(by exact_mod_cast (by omega : 1 ≤ N) : (1 : ℝ) ≤ N)]
+    have hΘ' := hΘ.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hNN
+      (Real.rpow_pos_of_pos hL0 _).le) (Real.rpow_pos_of_pos hL0 _).le)
+    exact multArith_final hL hNL hΘ0 hΘ' (hF1 w) hP0 hCp hCc' (by linarith) (by linarith)
       (by linarith)
 
 /-- `D_*` at a finer grid test (rev3 L1863-1868): if `K(w') ≤ K(w)`, `W' ≤ 2W` and
