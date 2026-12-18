@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S4Pair.Taylor
 public import CoulombCutoff.Long.S3Shift.TransferAux
 public import CoulombCutoff.Long.S3Shift.ExpLinearAux
+public import CoulombCutoff.Long.S4Pair.PrimMajorantAux
 
 /-!
 # rev3 §4.5: the repeated-partner sums via Lemma `disjoint` (node B.4.12, helpers)
@@ -23,9 +24,12 @@ Helpers for `cl_pos_repeated`, `cl_vel_repeated` and `cl_vel_residual` of `Commo
   (rev3 L1324, L1339-1341).
 * The residual: the deterministic restriction to `𝒢` (`clr_res_generic`) and the repeated
   partner `clr_res_pair` (through `clr_repeated_of_parts`).
-* Sorried leaves: the expectations `cl_pos_expectation`, `cl_vel_expectation`,
-  `cl_res_pair_expectation` (the analytic content, `eq:two`) and the triple sum `cl_res_triple`
-  (Lemma `disjoint`, `r = 3`).
+* The expectations `cl_pos_expectation`, `cl_vel_expectation`, `cl_res_pair_expectation`: from
+  the pointwise majorants of `g^τ`, `h^τ` (`PrimMajorantAux`: `prim_g_majorant`,
+  `prim_h_majorant`) through `primExp_of_pointwise`, with the integral leaves
+  `primMaj_pos_integral`, `primMaj_vel_integral`, `primMaj_res_integral` (`eq:two`).
+* The triple sum `cl_res_triple`: Lemma `disjoint`, `r = 3` (`clr_triple_disjoint`), with the
+  sorried leaves `clr_res_triple_expectation` and `clr_res_triple_incident` (tuple form).
 
 Differs from the paper: the expectation bounds are stated as separate leaves, in the `≾ 1`
 form `N² E_{μ_t ⊗ μ_t} K ≤ C_σ L^σ` (D16), with `C_{ik}` written as a function of the two points
@@ -34,7 +38,7 @@ of `q_i + q_k` on `𝒢`) inside the kernel.
 
 Main declarations: `clr_pair_disjoint`, `clr_repeated_of_parts`, `clr_pos_incident`,
 `clr_vel_incident`, `clr_res_generic`, `clr_res_pair`, `cl_pos_expectation`,
-`cl_vel_expectation`, `cl_res_pair_expectation`, `cl_res_triple`.
+`cl_vel_expectation`, `cl_res_pair_expectation`, `clr_triple_disjoint`, `cl_res_triple`.
 -/
 
 @[expose] public section
@@ -845,7 +849,7 @@ theorem clr_res_pair_meas : CLPairMeasStatement fun Cb e N t z z' =>
 
 /-! ### The expectation leaves -/
 
-/-- **Leaf: the expectation of the position kernel** (rev3 L1355-1358; B.4.12):
+/-- **The expectation of the position kernel** (rev3 L1355-1358; B.4.12):
 `N² E_{μ_t ⊗ μ_t} |h^τ(z, z')| |d(z, z')| ≾ 1`.  Informal proof: `|d| ≤ (C/N) ∫_0^m k_2(-s) ds`
 (`shift_domination`, `bPair`) and `|h^τ| ≲ N⁻¹ ∫_0^τ (k_2(t) + k_3(t)) dt` up to one-body terms
 (`h^τ = ∇_x P^τ`, `eq:prim`, `|∇^j K^τ| ≲ k_{2+j}` along the characteristics, `τ ≤ 1`); by
@@ -853,13 +857,17 @@ theorem clr_res_pair_meas : CLPairMeasStatement fun Cb e N t z z' =>
 and `∫_0^m ∫_0^τ ((ε+s+t)^{-1} + (ε+s+t)^{-2}) dt ds ≲ log N ≾ 1` (rev3: "the same integral
 without `t` in the numerator of the second term, integrated also over `[0, m]`"); the one-body
 terms by spatial integration (bounded density, `‖h^τ‖_{row,1}` of `eq:rowg`).
-Risk: H (no pointwise majorant of `h^τ` along the characteristics in the Long development; the
-Short analogue is `gP_fine_bound`). -/
+Lean proof: `primExp_of_pointwise` with the pointwise bound `primMaj_pos_pointwise`
+(`prim_h_majorant`, `shift_domination`) and the integral leaf `primMaj_pos_integral`. -/
 theorem cl_pos_expectation : CLPairExpStatement fun _ e N t z z' =>
     ‖e.hP N (tauLong e.β e.κ N) t z z'‖ * ‖e.dik N t z z'‖ := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨Cσ, N₀, H⟩ := primExp_of_pointwise primMaj_pos_pointwise
+    primMaj_pos_integral ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  exact ⟨Cσ, N₀, fun f φ N Kε hS hN t ht =>
+    le_of_le_of_eq (H f φ N Kε hS hN t ht) (by rw [mul_one])⟩
 
-/-- **Leaf: the expectation of the velocity kernel** (rev3 L1352-1354; B.4.12):
+/-- **The expectation of the velocity kernel** (rev3 L1352-1354; B.4.12):
 `N² E_{μ_t ⊗ μ_t} |g^τ(z, z')| |C(z, z')| ≾ 1`, `C = Y + A`.  Informal proof: rev3 "for a force
 at time `-s` use `∫_0^τ ((ε+s+t)^{-1} + t (ε+s+t)^{-2}) dt ≼ 1`, at `s = 0` for `Y` and averaged
 over `[0, m]` for `A`": `|g^τ| ≲ N⁻¹ ∫_0^τ (k_2(t) + t k_3(t)) dt` up to one-body terms
@@ -867,10 +875,15 @@ over `[0, m]` for `A`": `|g^τ| ≲ N⁻¹ ∫_0^τ (k_2(t) + t k_3(t)) dt` up t
 `|Y| ≲ N⁻¹ k_2(0) + N⁻¹ |E_t|`, `|A| ≲ (N m)⁻¹ ∫_0^m k_2(-s) ds`, and `eq:two`
 (`two_time_integral_long`); the one-body term `E_t(x_i)/(N - 1)` by `N ‖g^τ‖_{row,1} ≼ τ²`
 (`eq:rowg`, `rowg_bound`).
-Risk: H (pointwise majorant of `g^τ`, as for `cl_pos_expectation`). -/
+Lean proof: `primExp_of_pointwise` with `primMaj_vel_pointwise` (`prim_g_majorant`) and the
+integral leaf `primMaj_vel_integral`. -/
 theorem cl_vel_expectation : CLPairExpStatement fun _ e N t z z' =>
     ‖e.gP N (tauLong e.β e.κ N) t z z'‖ * ‖e.cPairLong N t z z'‖ := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  obtain ⟨Cσ, N₀, H⟩ := primExp_of_pointwise primMaj_vel_pointwise
+    primMaj_vel_integral ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  exact ⟨Cσ, N₀, fun f φ N Kε hS hN t ht =>
+    le_of_le_of_eq (H f φ N Kε hS hN t ht) (by rw [mul_one])⟩
 
 /-- The expectation of the residual kernel with a repeated partner: `N² E |g^τ| J ≾ m`. -/
 def CLResPairExpStatement : Prop :=
@@ -888,14 +901,16 @@ def CLResPairExpStatement : Prop :=
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t ≤
             ENNReal.ofReal (Cσ * lScale N ^ σ * mLong β κ N)
 
-/-- **Leaf: the residual with a repeated partner, expectation** (rev3 L1346-1350; B.4.12):
+/-- **The residual with a repeated partner, expectation** (rev3 L1346-1350; B.4.12):
 `N² E_{μ_t ⊗ μ_t} |g^τ(z, z')| J(z, z') ≾ m`.  Informal proof: `J ≤ (C m/N) ∫_0^m k_3(-s) ds`
 (`jPair`) and `|g^τ| ≲ N⁻¹ ∫_0^τ (k_2(t) + t k_3(t)) dt` up to one-body terms; `eq:two` gives
 `m ∫_0^m ∫_0^τ ((ε+s+t)^{-2} + t (ε+s+t)^{-3}) dt ds ≲ m log N ≾ m` (rev3's display); the
 one-body terms by `N ‖g^τ‖_{row,1} ≼ τ²` (`eq:rowg`) and `‖J‖_{row,1} ≼ m²/N` (`eq:bj`).
-Risk: H (pointwise majorant of `g^τ`, as for `cl_vel_expectation`). -/
+Lean proof: `primExp_of_pointwise` with `primMaj_res_pointwise` (`prim_g_majorant`) and the
+integral leaf `primMaj_res_integral`. -/
 theorem cl_res_pair_expectation : CLResPairExpStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  exact primExp_of_pointwise (F := fun β κ N => mLong β κ N) primMaj_res_pointwise primMaj_res_integral ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
 
 /-- `N² E |g^τ| D_0 A_* J ≾ 1` from `cl_res_pair_expectation` and `D_0 A_* m ≤ 1`. -/
 theorem clr_res_pair_exp (h : CLResPairExpStatement) : CLPairExpStatement fun Cb e N t z z' =>
@@ -1082,18 +1097,162 @@ def CLResTripleStatement : Prop :=
             (D0Long e.κ N * AStarLong e.β e.κ N * e.Jik Cb N t (Zn i) (Zn k))) ≤
       CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- **Leaf** (rev3 L1343-1345, L1360-1361; B.4.12).  Informal proof: Lemma `disjoint`
-(`disjoint_corollary`, `r = 3`) for the kernel `K(z_1, z_2, z_3) = D_0 A_* |g^τ(z_1, z_2)|
-J(z_1, z_3)` with weights `w_i w_j w_k` (measurable: `clr_weight_measurable`,
-`clr_gP_measurable`, `clr_Jik_measurable`).  Expectation: integrating `z_k`, then `z_j`,
-`E ∑ ≤ D_0 A_* N³ ‖J‖_{row,1} ‖g^τ‖_{row,1} ≼ D_0 A_* N τ² m²` (`eq:bj`: `N ‖J‖_{row,1} ≼ m²`;
-`eq:rowg`: `N ‖g^τ‖_{row,1} ≼ τ²`), `≪ p` by `largecost_inequalities` (`N τ² m² A_* ≤
-L^{-κ/10} p`).  Incident sums of a label `a` (as `i`, as `j`, as `k`; `J` symmetric) are
-`≤ 3 D_0 A_* R J_b` with `R = C_A L^{σ} D_0 τ M`, `J_b = C_A L^σ D_0 A_* m²/ε` (`eq:active`,
-rows at labels with `w > 0`), `≪ 1` by `cl_res_numerics` (`A_* ≤ M_1`).
-Risk: M (`r = 3` tuples and the incident sums; the analytic input exists). -/
-theorem cl_res_triple : CLResTripleStatement := by
+/-- **Lemma `disjoint`, `r = 3`, for a product kernel and product weights** (rev3 L846-848;
+B.2.4): for `K(z_1, z_2, z_3) = F(z_1, z_2) G(z_1, z_3)` and `w_{ijk} = w_i w_j w_k`, the hypothesis
+`∑_{(i,j,k) distinct} E K ≤ L^{-c₁} p` bounds the triple sum over distinct labels
+(`sum_tuples_three`) with parameter `A` on the event where the incident sums (in tuple form) are
+`≤ L^{-c₂}` (`disjoint_corollary`). -/
+theorem clr_triple_disjoint {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) (hκ : 0 < κ)
+    {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) :
+    ∃ c₃ : ℝ, 0 < c₃ ∧ ∀ A : ℝ, 1 ≤ A → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      ∀ (μ : Measure Phase) [IsProbabilityMeasure μ] (F G : Phase → Phase → ℝ),
+        Measurable (Function.uncurry F) → Measurable (Function.uncurry G) →
+        (∀ z z', 0 ≤ F z z') → (∀ z z', 0 ≤ G z z') →
+        ∀ (w : Fin N → Config N → ℝ), (∀ i, Measurable (w i)) →
+        (∀ i Z, 0 ≤ w i Z ∧ w i Z ≤ 1) →
+        ∑ I ∈ tuples N 3, ∫⁻ Z, ENNReal.ofReal (F (Z (I 0)) (Z (I 1)) * G (Z (I 0)) (Z (I 2)))
+            ∂Measure.pi (fun _ : Fin N => μ) ≤
+          ENNReal.ofReal (lScale N ^ (-c₁) * pLong β κ N) →
+        ParamExceptionalAt A (pLong β κ N) N μ
+          {Z | lScale N ^ (-c₃) * pLong β κ N ≤
+              ∑ i, ∑ j ∈ Finset.univ.erase i, ∑ k ∈ (Finset.univ.erase i).erase j,
+                w i Z * w j Z * w k Z * (F (Z i) (Z j) * G (Z i) (Z k)) ∧
+            ∀ a : Fin N, ∑ I ∈ (tuples N 3).filter (fun I => ∃ b, I b = a),
+              w (I 0) Z * w (I 1) Z * w (I 2) Z *
+                (F (Z (I 0)) (Z (I 1)) * G (Z (I 0)) (Z (I 2))) ≤ lScale N ^ (-c₂)} := by
+  obtain ⟨c₃, hc₃, H⟩ := disjoint_corollary hβ hκ (r := 3) (by norm_num) hc₁ hc₂
+  refine ⟨c₃, hc₃, fun A hA => ?_⟩
+  obtain ⟨N₀, H⟩ := H A hA
+  refine ⟨N₀, fun N hN μ _ F G hFm hGm hF0 hG0 w hwm hw hE => ?_⟩
+  classical
+  have hm01 : Measurable fun x : Fin 3 → Phase => F (x 0) (x 1) :=
+    (hFm.comp ((measurable_pi_apply 0).prodMk (measurable_pi_apply 1)) :
+      Measurable ((Function.uncurry F) ∘ fun x : Fin 3 → Phase => (x 0, x 1)))
+  have hm02 : Measurable fun x : Fin 3 → Phase => G (x 0) (x 2) :=
+    (hGm.comp ((measurable_pi_apply 0).prodMk (measurable_pi_apply 2)) :
+      Measurable ((Function.uncurry G) ∘ fun x : Fin 3 → Phase => (x 0, x 2)))
+  have H' := H N hN μ (fun (_ : Fin 3 → Fin N) (x : Fin 3 → Phase) => F (x 0) (x 1) * G (x 0) (x 2))
+    (fun _ => hm01.mul hm02) (fun _ x => mul_nonneg (hF0 _ _) (hG0 _ _))
+    (fun I Z => w (I 0) Z * w (I 1) Z * w (I 2) Z)
+    (fun I => ((hwm _).mul (hwm _)).mul (hwm _))
+    (fun I Z => ⟨mul_nonneg (mul_nonneg (hw _ _).1 (hw _ _).1) (hw _ _).1,
+      (mul_le_mul ((mul_le_mul (hw _ _).2 (hw _ _).2 (hw _ _).1 zero_le_one).trans
+        (one_mul 1).le) (hw _ _).2 (hw _ _).1 zero_le_one).trans (one_mul 1).le⟩) hE
+  unfold ParamExceptionalAt at H' ⊢
+  refine (measure_mono ?_).trans H'
+  rintro Z ⟨hZ1, hZ2⟩
+  refine ⟨hZ1.trans_eq (sum_tuples_three (fun a b c => w a Z * w b Z * w c Z *
+    (F (Z a) (Z b) * G (Z a) (Z c)))).symm, hZ2⟩
+
+/-- The expectation of the residual triple kernel, in tuple form:
+`∑_{(i,j,k) distinct} E D_0 A_* |g^τ_{ij}| J_{ik} ≤ L^{-κ} p` for `N ≥ N₀`. -/
+def CLResTripleExpStatement : Prop :=
+  ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
+    PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb → ∃ N₀ : ℕ,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
+        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+          ∑ I ∈ tuples N 3, ∫⁻ Z, ENNReal.ofReal
+              (‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+                  (tauLong β κ N) t (Z (I 0)) (Z (I 1))‖ *
+                (D0Long κ N * AStarLong β κ N *
+                  (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Jik Cb N t
+                    (Z (I 0)) (Z (I 2))))
+              ∂Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
+            ENNReal.ofReal (lScale N ^ (-κ) * pLong β κ N)
+
+/-- **Leaf: the expectation of the residual triple kernel** (rev3 L1343-1345; B.4.12).
+Informal proof: for distinct `i, j, k` the three points are independent; integrating `z_k`, then
+`z_j` (Tonelli, as `qr_lintegral_tuples_three_le` with two kernels),
+`E |g^τ(z_1, z_2)| J(z_1, z_3) ≤ ‖g^τ‖_{row,1} ‖J‖_{row,1}`, so the sum is
+`≤ D_0 A_* N³ ‖g^τ‖_{row,1} ‖J‖_{row,1} ≼ D_0 A_* N τ² m²` (`eq:rowg`, `rowg_bound`:
+`N ‖g^τ‖_{row,1} ≼ τ²`; `eq:bj`: `N ‖J‖_{row,1} ≼ m²`).  Exponents: `log_L (D_0 A_* N τ² m²/p) =
+42 - 3a_0 - 2e_0 + max(0, 9y/10 - 21/10) - 44.75 κ ≤ -44.75 κ` (`e_0 ≥ 21 - 3a_*/2`, `a_0 ≥ a_*` for
+`y ≤ 7/3`; `e_0 ≥ (21 + 3y)/2`, `a_0 ≥ (29y - 21)/10` for `y > 7/3`), so with `σ = κ` the bound is
+`≤ L^{-κ} p` for `N ≥ N₀`.  Risk: M (Tonelli over triples with two kernels; exponent arithmetic). -/
+theorem clr_res_triple_expectation : CLResTripleExpStatement := by
   sorry
+
+/-- The incident sums of the residual triple kernel, in tuple form (all ordered triples of
+distinct labels containing `a`). -/
+def CLResTripleIncStatement : Prop :=
+  PairFixedTimeShift fun N _ c₁ Cb _ _ CA e t Zn =>
+    ∀ a : Fin N, ∑ I ∈ (tuples N 3).filter (fun I => ∃ b, I b = a),
+      e.weight N t Zn (I 0) * e.weight N t Zn (I 1) * e.weight N t Zn (I 2) *
+        (‖e.gP N (tauLong e.β e.κ N) t (Zn (I 0)) (Zn (I 1))‖ *
+          (D0Long e.κ N * AStarLong e.β e.κ N * e.Jik Cb N t (Zn (I 0)) (Zn (I 2)))) ≤
+      CA * lScale N ^ (-c₁)
+
+/-- **Leaf: the incident sums of the residual triple kernel** (rev3 L1343-1345, L1360-1361;
+B.4.12).  Informal proof: as `clr_res_pair_incident` (`active_and_omission_long` at `σ₀ = κ/16`,
+a maximal row-good set): a triple containing `a` has `a` as `i`, `j` or `k`; with
+`R = C_A L^{σ₀} D_0 τ M` (row and column sums of `|g^τ|` at labels with `w > 0`) and
+`J_b = C_A L^{σ₀} D_0 A_* m²/ε` (row sums of `J`, `J` symmetric) each of the three partial sums is
+`≤ D_0 A_* R J_b` (sum the free partner first), so the incident sum is
+`≤ 3 D_0 A_* R J_b ≤ 3 C_A² L^{-κ/8}` by `cl_res_numerics` (`A_* ≤ M_1`).
+Risk: M (tuple bookkeeping as `qr_incident_three`/`tuple3_row`; the analytic input exists). -/
+theorem clr_res_triple_incident : CLResTripleIncStatement := by
+  sorry
+
+/-- rev3 L1343-1345, L1360-1361 (B.4.12): Lemma `disjoint`, `r = 3` (`clr_triple_disjoint` at
+`c₁ = κ`, `c₂ = c_I/2`) with the expectation leaf `clr_res_triple_expectation` and the incident leaf
+`clr_res_triple_incident` (joined by `each_paramExc_union`, as `clr_repeated_of_parts`). -/
+theorem cl_res_triple : CLResTripleStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨cI, hcI, HI⟩ := clr_res_triple_incident ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨c₃, hc₃, HD⟩ := clr_triple_disjoint hβ hκ (c₁ := κ) (c₂ := cI / 2) hκ (by linarith)
+  refine ⟨c₃, hc₃, fun Cb hCb σ hσ => ?_⟩
+  obtain ⟨Ne, HE⟩ := clr_res_triple_expectation ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  obtain ⟨_, HI⟩ := HI Cb hCb σ hσ
+  refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨CAi, Ni, HI⟩ := HI (A + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨Nd, HD⟩ := HD (A + 1) (by linarith)
+  obtain ⟨N1, h1⟩ := eventually_le_lScale_rpow (|CAi|) (half_pos hcI)
+  refine ⟨1, max (max Ni Nd) (max Ne (max N1 2)), fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNi, hNd⟩, hNe, hN1', hN2⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have := referenceDensity_isProbability hLD hLS hS.two_le ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set L := lScale N with hLd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hε : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have hm : 0 < mLong β κ N := mLong_pos' β κ hN1
+  have hDA : 0 ≤ D0Long κ N * AStarLong β κ N :=
+    mul_nonneg (Real.rpow_nonneg hL0.le _) (Real.rpow_nonneg hL0.le _)
+  have hDis := HD N hNd (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+    (fun z z' => ‖e.gP N (tauLong β κ N) t z z'‖)
+    (fun z z' => D0Long κ N * AStarLong β κ N * e.Jik Cb N t z z')
+    (clr_gP_measurable hD hS ht).norm ((clr_Jik_measurable hS Cb t).const_mul _)
+    (fun _ _ => norm_nonneg _)
+    (fun z z' => mul_nonneg hDA (AvgCtx.jPair_nonneg _ hCb.le hε.le N hm.le t z z'))
+    (fun i Z => e.weight N t Z i)
+    (fun i => clr_weight_measurable _ hS.two_le hS.sol hS.char
+      hD.profile.contDiff.continuous t i)
+    (fun i Z => hD.profile.mem_Icc_fixedCore _) (HE f φ N Kε hS hNe t ht)
+  unfold ParamExceptionalAt at hDis
+  refine each_paramExc_union hβ hκ hN1 ?_ hDis (HI f φ N Kε hS hNi t ht)
+  rintro Z ⟨hO, hZ⟩
+  by_cases hI : ∀ a : Fin N, ∑ I ∈ (tuples N 3).filter (fun I => ∃ b, I b = a),
+      e.weight N t Z (I 0) * e.weight N t Z (I 1) * e.weight N t Z (I 2) *
+        (‖e.gP N (tauLong β κ N) t (Z (I 0)) (Z (I 1))‖ *
+          (D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z (I 0)) (Z (I 2)))) ≤ CAi * L ^ (-cI)
+  · refine Or.inl ⟨?_, fun a => (hI a).trans ?_⟩
+    · have := not_le.1 hZ
+      rw [one_mul] at this
+      exact this.le
+    · have e2 : L ^ (cI / 2) * L ^ (-cI) = L ^ (-(cI / 2)) := by
+        rw [← Real.rpow_add hL0]
+        ring_nf
+      rw [← e2]
+      exact mul_le_mul_of_nonneg_right ((le_abs_self _).trans (h1 N hN1'))
+        (Real.rpow_nonneg hL0.le _)
+  · exact Or.inr ⟨hO, hI⟩
 
 /-! ### The residual: the deterministic restriction to `𝒢` -/
 

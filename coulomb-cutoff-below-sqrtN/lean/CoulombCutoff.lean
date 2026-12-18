@@ -270,6 +270,7 @@ public import CoulombCutoff.Long.S4Pair.Cap
 public import CoulombCutoff.Long.S4Pair.CommonLabel
 public import CoulombCutoff.Long.S4Pair.CommonLabelAux
 public import CoulombCutoff.Long.S4Pair.CommonLabelRepAux
+public import CoulombCutoff.Long.S4Pair.PrimMajorantAux
 public import CoulombCutoff.Long.S4Pair.CommonLabelSumAux
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Long.S4Pair.EachAux
