@@ -316,6 +316,8 @@ public import CoulombCutoff.Infra.Fluct.FournierGuillin
 public import CoulombCutoff.Infra.Fluct.HilbertCLT
 public import CoulombCutoff.Infra.Fluct.ArzelaAscoliAux
 public import CoulombCutoff.Infra.Fluct.ChainingAux
+public import CoulombCutoff.Infra.Fluct.IidMoments
+public import CoulombCutoff.Infra.Fluct.IidCLT
 public import CoulombCutoff.Infra.Fluct.TightnessAux
 public import CoulombCutoff.Infra.Fluct.Tightness
 public import CoulombCutoff.Infra.Fluct.GaussianProcessAux
@@ -347,6 +349,7 @@ public import CoulombCutoff.Long.S7Fluct.ShearAux
 public import CoulombCutoff.Long.S7Fluct.RegularityAux
 public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
+public import CoulombCutoff.Long.S7Fluct.OneParticle
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.Remark2ii

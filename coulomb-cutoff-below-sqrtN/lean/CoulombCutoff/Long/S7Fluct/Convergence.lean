@@ -9,6 +9,7 @@ public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S7Fluct.Shear
 public import CoulombCutoff.Long.S2Law.Deduction
 public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
+public import CoulombCutoff.Long.S7Fluct.OneParticle
 public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
@@ -79,6 +80,14 @@ the covariance (with `continuous_hNegPairing`). `fluct_limit_of_rate` is proved:
 `E ‖𝒵_N - 𝒴_N‖²_{C([0,T],H^{-r})} ≤ E sup_t ‖𝒵_N(t) - 𝒴_N(t)‖² ≤ C² N^{-2ν} → 0`
 (`edist_sq_le_iSup`), and apply the Slutsky-type `tendsto_integral_of_lintegral_edist_sq`.
 
+`fluct_clt_fidi` is proved from the one-particle summands `ξ_t(z) = linFluctOne` (`OneParticle.lean`:
+`𝒴_N(t) = N^{-1/2} ∑_i ξ_t(Z_i)`, centred, bounded) and `iid_pi_clt` (`hilbert_clt_pi` on
+`(ℕ → ℝ⁶, f_in^{⊗ℕ})`); the covariance is identified on the dual through `exists_hNegPairing_clm`
+and `hNegPairing_linFluctOne`. `shear_fluct_increment_moments` is proved from
+`norm_shearLinFluctOne_sub_le` (Lipschitz estimate interpolated with the sup bound) and the moment
+bound `lintegral_norm_sum_pow_le` (`IidMoments.lean`; induction on `m` and `N` instead of the
+paper's count of index tuples without singletons).
+
 Main declarations: `linFluctPath`, `FluctYPathLimit`, `shear_fluct_increment_moments`,
 `linFluctPath_eq_unshearPath`, `linFluctPath_apply`, `measurable_linFluctPath`, `fluct_clt_fidi`,
 `shear_fidi_limit`, `shear_path_tight`, `shear_path_limit`, `fluct_Y_path_limit`,
@@ -113,7 +122,71 @@ theorem shear_fluct_increment_moments :
             (‖shearLinFluctElement r f b t Z₀ - shearLinFluctElement r f b s Z₀‖ ^ (2 * m))
             ∂(initialLaw fin N) ≤
           ENNReal.ofReal (C * |t - s| ^ (2 * (m : ℝ) * θ)) := by
-  sorry
+  intro ω hω T hT W n fin hfin r θ hr hθ0 hθ m _hm
+  obtain ⟨M₀, hM₀, hinc⟩ := norm_shearLinFluctOne_sub_le hω hT hfin hr hθ0 hθ
+  refine ⟨iidMomentConst m * M₀ ^ (2 * m), ?_⟩
+  intro f hf hf0 b hb N hN s hs t ht
+  have hprob0 := isProbabilityMeasure_vlasovMeasure_long hω hfin hf hf0 0
+  have hprob : IsProbabilityMeasure (initialMeasure fin) := vlasovMeasure_zero_eq hf0 ▸ hprob0
+  set Y : Phase → HNeg r := fun z => shearLinFluctOne r f b t z - shearLinFluctOne r f b s z
+    with hYdef
+  have hY : Measurable Y := ((continuous_shearLinFluctOne hr hω hT hfin hf hf0 hb ht).sub
+    (continuous_shearLinFluctOne hr hω hT hfin hf hf0 hb hs)).measurable
+  have hM : 0 ≤ M₀ * |t - s| ^ θ := by positivity
+  have hYM : ∀ z, ‖Y z‖ ≤ M₀ * |t - s| ^ θ := fun z => hinc f hf hf0 b hb t ht s hs z
+  obtain ⟨B, -, hB⟩ := norm_shearLinFluctOne_le hr hω hT hfin hf hf0 hb
+  have hint : ∀ τ ∈ Set.Icc (0 : ℝ) T,
+      Integrable (shearLinFluctOne r f b τ) (initialMeasure fin) := fun τ hτ =>
+    Integrable.mono' (integrable_const B)
+      (continuous_shearLinFluctOne hr hω hT hfin hf hf0 hb hτ).aestronglyMeasurable
+      (ae_of_all _ fun z => hB τ hτ z)
+  have hYi : Integrable Y (initialMeasure fin) := (hint t ht).sub (hint s hs)
+  have hY0 : ∫ z, Y z ∂(initialMeasure fin) = 0 := by
+    rw [hYdef, integral_sub (hint t ht) (hint s hs),
+      integral_shearLinFluctOne_eq_zero hr hω hT hfin hf hf0 hb ht,
+      integral_shearLinFluctOne_eq_zero hr hω hT hfin hf hf0 hb hs, sub_zero]
+  have hmean : ∀ x : HNeg r, ∫ z, RCLike.re (inner ℂ x (Y z)) ∂(initialMeasure fin) = 0 := by
+    intro x
+    rw [integral_re (hYi.const_inner x), integral_inner hYi x, hY0, inner_zero_right]
+    simp
+  have hdec : ∀ Z₀ : Config N, shearLinFluctElement r f b t Z₀ - shearLinFluctElement r f b s Z₀ =
+      ((N : ℝ) ^ (-(1 / 2 : ℝ))) • ∑ i, Y (Z₀ i) := by
+    intro Z₀
+    rw [shearLinFluctElement_eq_smul_sum hr hω hT hfin hf hf0 hb ht Z₀,
+      shearLinFluctElement_eq_smul_sum hr hω hT hfin hf hf0 hb hs Z₀, ← smul_sub,
+      ← Finset.sum_sub_distrib]
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have hpow : ((N : ℝ) ^ (-(1 / 2 : ℝ))) ^ (2 * m) = ((N : ℝ) ^ m)⁻¹ := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le, ← Real.rpow_natCast, ← Real.rpow_neg hN0.le]
+    congr 1; push_cast; ring
+  have hnorm : ∀ Z₀ : Config N,
+      ‖shearLinFluctElement r f b t Z₀ - shearLinFluctElement r f b s Z₀‖ ^ (2 * m) =
+        ((N : ℝ) ^ m)⁻¹ * ‖∑ i, Y (Z₀ i)‖ ^ (2 * m) := by
+    intro Z₀
+    rw [hdec, norm_smul, mul_pow, Real.norm_eq_abs, abs_of_nonneg (by positivity), hpow]
+  have hmom := lintegral_norm_sum_pow_le (initialMeasure fin) hY hM hYM hmean m N
+  calc ∫⁻ Z₀, ENNReal.ofReal
+          (‖shearLinFluctElement r f b t Z₀ - shearLinFluctElement r f b s Z₀‖ ^ (2 * m))
+          ∂(initialLaw fin N)
+      = ∫⁻ Z₀, ENNReal.ofReal (((N : ℝ) ^ m)⁻¹) * ENNReal.ofReal (‖∑ i, Y (Z₀ i)‖ ^ (2 * m))
+          ∂(Measure.pi fun _ : Fin N => initialMeasure fin) := by
+        refine lintegral_congr fun Z₀ => ?_
+        rw [hnorm, ENNReal.ofReal_mul (by positivity)]
+    _ = ENNReal.ofReal (((N : ℝ) ^ m)⁻¹) * ∫⁻ Z₀, ENNReal.ofReal (‖∑ i, Y (Z₀ i)‖ ^ (2 * m))
+          ∂(Measure.pi fun _ : Fin N => initialMeasure fin) :=
+        lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal (((N : ℝ) ^ m)⁻¹) *
+          ENNReal.ofReal (iidMomentConst m * (N : ℝ) ^ m * (M₀ * |t - s| ^ θ) ^ (2 * m)) := by
+        gcongr
+    _ = ENNReal.ofReal (iidMomentConst m * M₀ ^ (2 * m) * |t - s| ^ (2 * (m : ℝ) * θ)) := by
+        rw [← ENNReal.ofReal_mul (by positivity)]
+        congr 1
+        have hNm : ((N : ℝ) ^ m) ≠ 0 := pow_ne_zero _ hN0.ne'
+        have hts : (|t - s| ^ θ) ^ (2 * m) = |t - s| ^ (2 * (m : ℝ) * θ) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul (abs_nonneg _)]
+          congr 1; push_cast; ring
+        rw [mul_pow, hts]
+        field_simp
 
 open scoped Classical in
 /-- Evaluation of a path defined with the junk value `0` off continuity (B.7.7 helper). -/
@@ -246,7 +319,92 @@ theorem fluct_clt_fidi :
         ∀ g : BoundedContinuousFunction (I → HNeg r) ℝ,
           Tendsto (fun N : ℕ => ∫ Z₀, g (fun t : I => linFluctElement r f b (t : Set.Icc (0 : ℝ) T) Z₀)
               ∂(initialLaw fin N)) atTop (𝓝 (∫ x, g x ∂ν)) := by
-  sorry
+  intro ω hω T hT W n fin hfin r hr f hf hf0 b hb I
+  have hμ := vlasovMeasure_zero_eq hf0
+  have hprob0 := isProbabilityMeasure_vlasovMeasure_long hω hfin hf hf0 0
+  have hprob : IsProbabilityMeasure (initialMeasure fin) := hμ ▸ hprob0
+  set X : Phase → (I → HNeg r) := fun z t => linFluctOne r f b ((t : Set.Icc (0 : ℝ) T) : ℝ) z
+    with hXdef
+  have hXc : Continuous X := continuous_pi fun t =>
+    continuous_linFluctOne hr hω hT hfin hf hf0 hb (t : Set.Icc (0 : ℝ) T).2
+  obtain ⟨B, hB0, hB⟩ := norm_linFluctOne_le hr hω hT hfin hf hf0 hb
+  have hXb : ∀ z, ‖X z‖ ≤ B := fun z =>
+    (pi_norm_le_iff_of_nonneg hB0).2 fun t => hB _ (t : Set.Icc (0 : ℝ) T).2 z
+  have hL2 : MemLp X 2 (initialMeasure fin) :=
+    MemLp.of_bound hXc.aestronglyMeasurable B (ae_of_all _ hXb)
+  have hXti : ∀ t : I, Integrable (fun z => X z t) (initialMeasure fin) := fun t =>
+    Integrable.mono' (integrable_const B)
+      (continuous_linFluctOne hr hω hT hfin hf hf0 hb (t : Set.Icc (0 : ℝ) T).2).aestronglyMeasurable
+      (ae_of_all _ fun z => hB _ (t : Set.Icc (0 : ℝ) T).2 z)
+  have hmean : ∫ z, X z ∂(initialMeasure fin) = 0 := by
+    funext t
+    rw [eval_integral hXti t]
+    exact integral_linFluctOne_eq_zero hr hω hT hfin hf hf0 hb (t : Set.Icc (0 : ℝ) T).2
+  obtain ⟨γ, hG, h0, hcov, hconv⟩ := iid_pi_clt (𝕜 := ℂ) (initialMeasure fin) hXc.measurable hL2 hmean
+  refine ⟨γ, inferInstance, hG, h0, ?_, ?_⟩
+  · intro t t' φ φ' hφ hφc hφ' hφ'c
+    obtain ⟨L, hL⟩ := exists_hNegPairing_clm hr hφ hφc
+    obtain ⟨L', hL'⟩ := exists_hNegPairing_clm hr hφ' hφ'c
+    set Λ : StrongDual ℝ (I → HNeg r) := L.comp (ContinuousLinearMap.proj t) with hΛdef
+    set Λ' : StrongDual ℝ (I → HNeg r) := L'.comp (ContinuousLinearMap.proj t') with hΛ'def
+    have hΛ : ∀ x : I → HNeg r, Λ x = hNegPairing r (x t) φ := fun x => hL (x t)
+    have hΛ' : ∀ x : I → HNeg r, Λ' x = hNegPairing r (x t') φ' := fun x => hL' (x t')
+    have := hG
+    have hγL2 : MemLp id 2 (γ : Measure (I → HNeg r)) := IsGaussian.memLp_two_id
+    have hγi : Integrable id (γ : Measure (I → HNeg r)) := hγL2.integrable one_le_two
+    have hγm : ∀ L₀ : StrongDual ℝ (I → HNeg r), ∫ x, L₀ x ∂(γ : Measure (I → HNeg r)) = 0 :=
+      fun L₀ => by
+        rw [show (fun x => L₀ x) = fun x => L₀ (id x) from rfl, L₀.integral_comp_comm hγi]
+        simp only [id]; rw [h0, map_zero]
+    have e1 : ∫ x, hNegPairing r (x t) φ * hNegPairing r (x t') φ' ∂(γ : Measure (I → HNeg r)) =
+        covarianceBilinDual (γ : Measure (I → HNeg r)) Λ Λ' := by
+      rw [covarianceBilinDual_apply hγL2, hγm Λ, hγm Λ']
+      simp only [sub_zero, hΛ, hΛ']
+    have hmapL2 : MemLp id 2 ((initialMeasure fin).map X) :=
+      (memLp_map_measure_iff aestronglyMeasurable_id hXc.measurable.aemeasurable).2 hL2
+    have hX1 : ∀ z, Λ (X z) = b ((t : Set.Icc (0 : ℝ) T) : ℝ) φ 0 z -
+        ∫ w, b ((t : Set.Icc (0 : ℝ) T) : ℝ) φ 0 w ∂(initialMeasure fin) := fun z => by
+      rw [hΛ, ← hμ]
+      exact hNegPairing_linFluctOne hr hω hT hfin hf hf0 hb (t : Set.Icc (0 : ℝ) T).2 hφ hφc z
+    have hX2 : ∀ z, Λ' (X z) = b ((t' : Set.Icc (0 : ℝ) T) : ℝ) φ' 0 z -
+        ∫ w, b ((t' : Set.Icc (0 : ℝ) T) : ℝ) φ' 0 w ∂(initialMeasure fin) := fun z => by
+      rw [hΛ', ← hμ]
+      exact hNegPairing_linFluctOne hr hω hT hfin hf hf0 hb (t' : Set.Icc (0 : ℝ) T).2 hφ' hφ'c z
+    have hbi : ∀ (τ : I) (ψ : Phase → ℝ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ →
+        HasCompactSupport ψ → Integrable (b ((τ : Set.Icc (0 : ℝ) T) : ℝ) ψ 0) (initialMeasure fin) := by
+      intro τ ψ hψ hψc
+      obtain ⟨C, -, hbd⟩ := hb.abs_le hω hT hfin hf hf0
+      have hψ2 : ∃ Λ : ℝ, IsC2Bounded Λ ψ := isC2Bounded_of_contDiff_hasCompactSupport hψ hψc
+      obtain ⟨M, hM⟩ := hψc.exists_bound_of_continuous hψ.continuous
+      exact Integrable.mono' (integrable_const (C * M))
+        (hb.continuous_zero (τ : Set.Icc (0 : ℝ) T).2 hψ2).aestronglyMeasurable
+        (ae_of_all _ fun z => by
+          rw [Real.norm_eq_abs]
+          exact hbd _ (τ : Set.Icc (0 : ℝ) T).2 ψ hψ2 M (fun w => by
+            have := hM w; rwa [Real.norm_eq_abs] at this) z)
+    have hm1 : ∫ z, Λ (X z) ∂(initialMeasure fin) = 0 := by
+      simp_rw [hX1]; exact integral_sub_integral_eq_zero (hbi t φ hφ hφc)
+    have hm2 : ∫ z, Λ' (X z) ∂(initialMeasure fin) = 0 := by
+      simp_rw [hX2]; exact integral_sub_integral_eq_zero (hbi t' φ' hφ' hφ'c)
+    have hcm : ∀ L₀ : StrongDual ℝ (I → HNeg r), ∫ x, L₀ x ∂((initialMeasure fin).map X) =
+        ∫ z, L₀ (X z) ∂(initialMeasure fin) := fun L₀ =>
+      integral_map hXc.measurable.aemeasurable L₀.continuous.aestronglyMeasurable
+    have hF : AEStronglyMeasurable (fun x : I → HNeg r => (Λ x - 0) * (Λ' x - 0))
+        ((initialMeasure fin).map X) :=
+      ((Λ.continuous.sub continuous_const).mul (Λ'.continuous.sub continuous_const)).aestronglyMeasurable
+    rw [e1, hcov, covarianceBilinDual_apply hmapL2, hcm Λ, hcm Λ', hm1, hm2,
+      integral_map hXc.measurable.aemeasurable hF]
+    simp only [sub_zero, hX1, hX2]
+    rfl
+  · intro g
+    refine (hconv g).congr fun N => ?_
+    refine integral_congr_ae (ae_of_all _ fun Z₀ => ?_)
+    show g ((Real.sqrt N)⁻¹ • ∑ i, X (Z₀ i)) =
+      g (fun t : I => linFluctElement r f b ((t : Set.Icc (0 : ℝ) T) : ℝ) Z₀)
+    congr 1
+    funext t
+    rw [linFluctElement_eq_smul_sum hr hω hT hfin hf hf0 hb (t : Set.Icc (0 : ℝ) T).2 Z₀,
+      Pi.smul_apply, Finset.sum_apply, Real.sqrt_eq_rpow, ← Real.rpow_neg (Nat.cast_nonneg N)]
 
 /-- **Convergence in law of `𝒴_N` in `C([0,T], H^{-r})`** (the linearised half of rev3 Theorem 4,
 L319-326; B.7.7): the same statement as `FluctLimitStatement` for the paths of `𝒴_N`. -/
