@@ -247,3 +247,20 @@ STATEMENT_ISSUE from the §5 prover, checked against rev3 L1870-1918 and L2006-2
 4. `third_particle_of_estimates` now takes `SecondTransferGridStatement`; `same_third_particle_bound`
    (frozen `ThirdParticleConclusionStatement`, unchanged) is `third_particle_of_estimates
    multiplicity_bound multiplicity_ext_bound second_transfer_grid third_particle_det`.
+
+### 2026-12-18 — Audit of frozen statements and definition bodies since the freezes (orchestrator)
+
+The verification script used for agent reports compared only declaration heads, so changes inside
+definition bodies (`…Statement` defs) would have gone unnoticed. Replaced by
+`harness/scripts/stmtcmp.py` (full definition bodies; theorem statements cut at their own depth-0
+`:=`, skipping `let`/`have`/`set`). A read-only auditor compared every file at the Stage A freeze
+(8b9075e) and the Stage B freeze (39871b6) with the working tree: every semantic change is logged
+here or in DECISIONS; Challenge.lean is byte-identical; MainTheoremLong.lean is identical; no
+definition used by the headline statements changed. Entries that were missing, added now:
+- B.2.9 `VPBoundsLong`, `vp_bounds_long` moved Long/S2Law/Bounds.lean → Long/S2Law/VPBoundsLong.lean
+  (7e8bff4), statements unchanged (checked verbatim); PLAN.md B.2.9 file column updated.
+- B.3.3 `shift_domination` moved Long/S3Shift/Defs.lean → Long/S3Shift/Domination.lean (f55c6f2),
+  statement unchanged (checked verbatim); PLAN.md B.3.3 file column updated.
+- Cosmetic: A.I2.4 `vlasovFlow_measurePreserving`, `particleFlow_measurePreserving` gained type
+  ascriptions on `volume` (same instance, 78269fc); A.S3.1 `disjoint_tuples_bound` renamed unused
+  hypotheses `_hwm`, `_hn` (types unchanged, 62a75d3).

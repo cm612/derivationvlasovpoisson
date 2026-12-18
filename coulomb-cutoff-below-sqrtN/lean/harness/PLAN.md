@@ -298,7 +298,7 @@ H first: rev4 §4 (averaging, Prop 3 assembly), §3 (Lemma 4, eq:force, eq:disjo
 | B.2.6 | spanning forest / Cayley counts (R3.5.2, Lemma 11) | `card_labelled_trees`, `card_forests_le` | CoulombCutoff/Long/S2Law/Cayley.lean | — | `SimpleGraph.IsTree`, `Fintype.card` | M | Cayley formula not in Mathlib (check); paper cites uncited |
 | B.2.7 | Lemma 12 (lem:delete) | `delete_lemma` | CoulombCutoff/Long/S2Law/Delete.lean | A.S3.8 | none | H | generalisation of A.S3.8 to threshold N^θ and P_*; Q38 (explicit measurable choice) |
 | B.2.8 | D4 reference density g (eq:g), R3.2.2 eq:score | `referenceDensity`, `referenceDensity_bounds` | CoulombCutoff/Long/S2Law/ReferenceDensity.lean | A.Set.12, A.I4.3 | `convolution`, `HasCompactSupport.contDiff_convolution_right` | H | Q7, Q8 (N^{o(1)} read ∀σ) |
-| B.2.9 | R3.2.1 solution bounds on [−1,T+1] (eq:weight) | `vp_bounds_long`, `weight_bound` | CoulombCutoff/Long/S2Law/Bounds.lean | A.I4.4, A.I4.5, A.I4.6, A.I4.7, A.I5.5 | none | H | derived not cited (R3.2.1 / E1,E2); Hölder weighted bounds |
+| B.2.9 | R3.2.1 solution bounds on [−1,T+1] (eq:weight) | `vp_bounds_long`, `weight_bound` | CoulombCutoff/Long/S2Law/VPBoundsLong.lean (`vp_bounds_long`), CoulombCutoff/Long/S2Law/Bounds.lean (`weight_bound`) | A.I4.4, A.I4.5, A.I4.6, A.I4.7, A.I5.5 | none | H | derived not cited (R3.2.1 / E1,E2); Hölder weighted bounds |
 | B.2.10 | R3.2.3–3.2.4 eq:log, eq:canonical | `logRatio_deriv_long`, `canonical_decomposition` | CoulombCutoff/Long/S2Law/LogDerivative.lean | A.S2.2, A.S2.6, B.2.8 | none | M | generalises A.S2.2/A.S2.6 to g_t |
 | B.2.11 | R3.2.5 eq:largecost parameter inequalities; occupation D8, R3.2.6 | `largecost_inequalities`, `occupation_prob_le` | CoulombCutoff/Long/S2Law/Parameters.lean | B.1.12, A.I6.1 | `norm_num`, Bernstein | H | exponents on each side of y=7/3; Q12 |
 | B.2.12 | R3.2.7–2.3 Thm 1 deduction (stopping, Gronwall, entropy, TV) | `long_deduction` | CoulombCutoff/Long/S2Law/Deduction.lean | A.S2.7, A.S2.9, A.S2.10, A.S2.12, A.S2.15, B.2.1, B.2.2 | `gronwallBound` | H | Q9 (B=4e^{(1+C)T}); Q3 |
@@ -311,7 +311,7 @@ H first: rev4 §4 (averaging, Prop 3 assembly), §3 (Lemma 4, eq:force, eq:disjo
 |---|---|---|---|---|---|---|---|
 | B.3.1 | R3.3.1 eq:two | `two_time_integral_long` | CoulombCutoff/Long/S3Shift/Two.lean | A.S4.18 | none | H | generalises A.S4.18 |
 | B.3.2 | R3.3.2 eq:projection | `visit_projection_long` | CoulombCutoff/Long/S3Shift/Projection.lean | A.S4.3 | none | M | = A.S4.3 |
-| B.3.3 | R3.3.3 eq:d definitions (d,A,B,J) | `velocityShift`, `shift_domination` | CoulombCutoff/Long/S3Shift/Defs.lean | B.1.12 | none | M | Q16 (implicit fixed point) |
+| B.3.3 | R3.3.3 eq:d definitions (d,A,B,J) | `velocityShift`, `shift_domination` | CoulombCutoff/Long/S3Shift/Defs.lean (`velocityShift`), CoulombCutoff/Long/S3Shift/Domination.lean (`shift_domination`) | B.1.12 | none | M | Q16 (implicit fixed point) |
 | B.3.4 | R3.3.4 eq:rowsB | `rowsB_bound` | CoulombCutoff/Long/S3Shift/RowsB.lean | B.3.3, B.2.11, A.I6.2 | none | H | dyadic speeds; arithmetic |
 | B.3.5 | R3.3.5 eq:bj | `bj_row_bounds` | CoulombCutoff/Long/S3Shift/Bj.lean | B.3.1, B.3.3 | none | M | paper |
 | B.3.6 | R3.3.6 eq:quadrows | `quadrows_bound` | CoulombCutoff/Long/S3Shift/Quadrows.lean | B.3.5, B.2.4 | none | M | Lemma 10 |
