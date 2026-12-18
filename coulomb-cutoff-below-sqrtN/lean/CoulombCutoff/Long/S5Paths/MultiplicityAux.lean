@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.Exponents
 public import CoulombCutoff.Long.S5Paths.SecondEstimateAux
 public import CoulombCutoff.Long.S5Paths.MultNetAux
+public import CoulombCutoff.Long.S5Paths.MultArithAux
 
 /-!
 # rev3 §5.5: decomposition of the multiplicity bound `eq:multiplicity` (node B.5.10)
@@ -39,7 +40,8 @@ Auxiliary file for `multiplicity_bound` (rev3 L1854-1868).  The multiplicity sta
   of representative paths at precision `Hξ` (`multNet_path_net`), closed tests
   (`multNet_isClosed_test`), the probability of a test by the first estimate, the cover
   (`multNet_window_card`, `multNet_radius`, `multNet_Dstar_le`, `multNet_count_real`); the
-  arithmetic of the exponents is the leaf `multNet_arith` (`MultNetArithStatement`, risk M).
+  arithmetic of the exponents is `multNet_arith` (`MultNetArithStatement`, proved from the
+  elementary inequalities of `MultArithAux.lean`).
 
 Differs from the paper: the net of representatives is internal to `MultNetStatement` (it is stated
 for every admissible path, which is implied by the net statement at a doubled radius); the window of
@@ -1087,7 +1089,10 @@ def MultNetArithStatement : Prop :=
           (⌊(rangeOf β).Dstar β N H U w l / 64⌋₊ + 1)) ≤
         (lScale N ^ (-(1 / 500 : ℝ))) ^ (⌊(rangeOf β).Dstar β N H U w l / 64⌋₊ + 1)
 
-/-- rev3 L1814-1868 (B.5.12), leaf (risk M): the exponent arithmetic of the test family.
+/-- rev3 L1814-1868 (B.5.12): the exponent arithmetic of the test family.  Lean proof: the scale
+bounds `multArith_scale`, the largeness conditions `multArith_large` (one constant `C₁ ≤ L^{0.001}`,
+`2N² ≤ 2^N`), and `multArith_one_aux`, `multArith_W_lt` (with `K ε² min(U³,1) ≥ L^{-75}`, so
+`W < L^{75}`), `multArith_theta`, `multArith_final` (`MultArithAux.lean`).
 Informal proof (`L = N^{1/42}`, all constants fixed before `N`; on a path scale `0 ≤ h ≤ z_off`,
 `0 ≤ z_* ≤ e_slow - z_off` (`scale_exponents`), so `0 ≤ θ ≤ 3.6`, `η/ξ = L^θ`, `H ≤ 1`,
 `L_J ≤ max(T,1) H`, `K(w) ≤ H` for `W ≥ V` (`γ_1 ≥ h`), `K(w) ≥ L^{-9}`, `V ≥ L^{-6}`,
@@ -1097,13 +1102,133 @@ Informal proof (`L = N^{1/42}`, all constants fixed before `N`; on a path scale 
 (2) `b ≤ 1` and `1/ε = N^β ≤ N < 2^N`.
 (3) for `w > 0`, `W < 1`; for `w ≤ 0`, `D_* < N` gives `W < 1/(K ε² min(U³,1)) ≤ L^{9} N^{2β} L^{3e_slow}
 ≤ L^{71}`; and `V 2^N ≥ L^{-6} 2^N`.
-(4) `binom(N, m) ≤ (eN/m)^m` (`choose_le_exp_div`); `N K̄ W̄ (l̄ + Hξ)² min(U³,1) ≤ L^{-0.005} D_*`
+(4) `binom(N, m) ≤ (eN/m)^m` (`multArith_choose_le`); `N K̄ W̄ (l̄ + Hξ)² min(U³,1) ≤ L^{-0.005} D_*`
 and `m ≥ D_*/64 ≥ L^{0.005}/64` give `e N p/m ≤ y := 64 e (C_p + 1) L^{-0.005}`; then
 `2 Θ N² y^m ≤ x^m` since `log Θ ≤ log(2 max(T,1) L^{10} + 1) + log N +
 3(4 C_c' F̄ + 2) log(8 C_c'(1 + max(T,1)) L^4 + 3) ≤ C F̄ log L` with `F̄ = F(w̄) ≤ 64 L^{-0.005} m`,
 and `m (0.003 log L - log(64 e (C_p + 1))) ≥ 0.002 m log L ≥ C F̄ log L + 2 log N + 1` for `N` large. -/
 theorem multNet_arith : MultNetArithStatement := by
-  sorry
+  intro β hβ T Cc Cc' D B Cp hT hCc hCc' hD hB hCp
+  set C₁ : ℝ := 64 * Real.exp 1 * (Cp + 1) + 960000 * (4 * Cc' + 2) + 8768000 +
+    (max T 1 + 1) + (8 * Cc' * (1 + max T 1) + 3) + Real.exp (1000 * B) + Real.exp 1 +
+    1000 * (127 + 42 * (D + 2)) with hC₁
+  obtain ⟨N₁, hN₁⟩ := multArith_large C₁
+  refine ⟨N₁, fun N hN Δ U H a LJ hsc => ?_⟩
+  obtain ⟨hN2, hlam, h2N⟩ := hN₁ N hN
+  obtain ⟨hNL, hH0, hH1, hK9, hV6, hε48, hm18, hM4, hη0, hξ0, hηξ, hb1⟩ :=
+    multArith_scale hβ hN2 hsc
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  -- the largeness conditions
+  have he1 := Real.exp_pos 1
+  have heB := Real.exp_pos (1000 * B)
+  have hT1 : 1 ≤ max T 1 := le_max_right _ _
+  have hc1 : 0 ≤ 64 * Real.exp 1 * (Cp + 1) := by positivity
+  have hc2 : 0 ≤ 960000 * (4 * Cc' + 2) := by nlinarith
+  have hc3 : 0 ≤ 8 * Cc' * (1 + max T 1) + 3 := by nlinarith
+  have hc4 : 0 ≤ 1000 * (127 + 42 * (D + 2)) := by nlinarith
+  have hlam5 : lScale N ^ (0.001 : ℝ) ≤ lScale N ^ (0.005 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hL.le (by norm_num)
+  have hlam1 : lScale N ^ (0.001 : ℝ) ≤ lScale N := by
+    have := Real.rpow_le_rpow_of_exponent_le hL.le (show (0.001 : ℝ) ≤ 1 by norm_num)
+    rwa [Real.rpow_one] at this
+  have hlam14 : lScale N ^ (0.001 : ℝ) ≤ lScale N ^ (1.4 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hL.le (by norm_num)
+  have hlam4 : lScale N ^ (0.001 : ℝ) ≤ lScale N ^ (4 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_le hL.le (by norm_num)
+  have hlogB : 1000 * B ≤ Real.log (lScale N) := (Real.le_log_iff_exp_le hL0).2 (by linarith)
+  have hlog1 : 1 ≤ Real.log (lScale N) := (Real.le_log_iff_exp_le hL0).2 (by linarith)
+  have hLJ0 : 0 ≤ LJ := by
+    rcases hsc with ⟨-, -, hLJ, -⟩ | ⟨-, -, -, -, h0, -⟩
+    · rw [hLJ]; exact hT.le
+    · exact h0
+  have hLJ := multAux_LJ_le hsc hH0
+  have hKp : ∀ w, 0 < (rangeOf β).Ksc N H U w := fun w => Real.rpow_pos_of_pos hL0 _
+  have hm0 : 0 ≤ min (U ^ 3) 1 := le_trans (Real.rpow_pos_of_pos hL0 _).le hm18
+  have hε0 : 0 < cutoffScale β N := by unfold cutoffScale; exact Real.rpow_pos_of_pos hN0 _
+  have hF1 : ∀ w, 1 ≤ (rangeOf β).Fnet β N H U w := fun w => by
+    unfold PathRange.Fnet
+    have := div_nonneg (mul_nonneg (hKp w).le hη0.le) (mul_pos hH0 hξ0).le
+    linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- (1)
+    have hM0 : 0 ≤ (rangeOf β).Mcal N H U := le_trans (Real.rpow_pos_of_pos hL0 _).le hM4
+    have hn : (rangeOf β).Mcal N H U ≤ ((⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1 : ℕ) : ℝ) := by
+      have := Nat.lt_floor_add_one (Cc * (rangeOf β).Mcal N H U)
+      push_cast
+      nlinarith
+    rw [hNL]
+    exact multArith_one_aux hL hlog1 hlogB hM0 (by linarith) hn
+  · -- (2)
+    have hεN : (N : ℝ)⁻¹ ≤ cutoffScale β N := by
+      unfold cutoffScale
+      rw [← Real.rpow_neg_one]
+      exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ N))
+        (by linarith [hβ.2])
+    have h2 : (N : ℝ) < 2 ^ N := by exact_mod_cast Nat.lt_two_pow_self
+    have h3 : 1 < (N : ℝ)⁻¹ * 2 ^ N := by
+      rw [inv_mul_eq_div, one_lt_div hN0]; exact h2
+    have h4 : (N : ℝ)⁻¹ * 2 ^ N ≤ cutoffScale β N * 2 ^ N :=
+      mul_le_mul_of_nonneg_right hεN (by positivity)
+    linarith
+  · -- (3)
+    intro w l hVw hεl hDs
+    have hWl : lScale N ^ (-w) < 1 / lScale N ^ (-75 : ℝ) := by
+      have hlow : lScale N ^ (-75 : ℝ) ≤ (rangeOf β).Ksc N H U w * cutoffScale β N ^ 2 * min (U ^ 3) 1 := by
+        have e : lScale N ^ (-75 : ℝ) = lScale N ^ (-9 : ℝ) * lScale N ^ (-48 : ℝ) * lScale N ^ (-18 : ℝ) := by
+          rw [← Real.rpow_add hL0, ← Real.rpow_add hL0]; norm_num
+        rw [e]
+        exact mul_le_mul (mul_le_mul (hK9 w) hε48 (Real.rpow_pos_of_pos hL0 _).le (hKp w).le) hm18
+          (Real.rpow_pos_of_pos hL0 _).le (mul_nonneg (hKp w).le (sq_nonneg _))
+      have hD' := hDs
+      unfold PathRange.Dstar at hD'
+      exact multArith_W_lt hN0 (Real.rpow_pos_of_pos hL0 _).le hε0.le hεl
+        (mul_pos hH0 hξ0).le (le_trans zero_le_one (hF1 w)) (hKp w).le hm0
+        (Real.one_le_rpow hL.le (by norm_num)) (Real.rpow_pos_of_pos hL0 _) hlow hD'
+    have e75 : 1 / lScale N ^ (-75 : ℝ) = lScale N ^ (75 : ℝ) := by
+      rw [Real.rpow_neg hL0.le, one_div, inv_inv]
+    rw [e75] at hWl
+    have h81 : 2 * lScale N ^ (75 : ℝ) ≤ lScale N ^ (-6 : ℝ) * 2 ^ N := by
+      have e : lScale N ^ (75 : ℝ) = lScale N ^ (-6 : ℝ) * lScale N ^ (81 : ℝ) := by
+        rw [← Real.rpow_add hL0]; norm_num
+      have h84 : lScale N ^ (81 : ℝ) ≤ (N : ℝ) ^ 2 := by
+        rw [hNL, ← Real.rpow_natCast, ← Real.rpow_mul hL0.le]
+        exact Real.rpow_le_rpow_of_exponent_le hL.le (by norm_num)
+      rw [e]
+      have hp := Real.rpow_pos_of_pos hL0 (-6 : ℝ)
+      have h5 : 2 * lScale N ^ (81 : ℝ) ≤ 2 ^ N := by linarith
+      have h6 := mul_le_mul_of_nonneg_left h5 hp.le
+      linarith
+    have h2 : (0 : ℝ) < 2 ^ N := by positivity
+    have h3 : lScale N ^ (-6 : ℝ) * 2 ^ N ≤ (rangeOf β).Vcut N H U * 2 ^ N :=
+      mul_le_mul_of_nonneg_right hV6 h2.le
+    linarith
+  · -- (4)
+    intro w l hVw hεl hlb
+    have hΘ := multArith_theta (L := lScale N) (LJ := LJ) (N := (N : ℝ)) (Cc' := Cc') (T := T)
+      hL (hKp w) (hK9 w) hLJ0 hLJ hH0 hH1 hη0 hξ0 hηξ hN0.le hCc' (by linarith) (by linarith)
+    have e1 : (rangeOf β).Dstar β N H U w l = lScale N ^ (0.005 : ℝ) *
+        ((rangeOf β).Fnet β N H U w + N * ((rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+          (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1)) := by
+      unfold PathRange.Dstar; ring
+    have e2 : Cp * (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+        (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1 =
+        Cp * ((rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+          (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1) := by ring
+    rw [e1, e2]
+    have hP0 : 0 ≤ (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
+        (l + H * (rangeOf β).xi β N H U) ^ 2 * min (U ^ 3) 1 :=
+      mul_nonneg (mul_nonneg (mul_nonneg (hKp w).le (Real.rpow_pos_of_pos hL0 _).le)
+        (sq_nonneg _)) hm0
+    have hΘ0 : 0 ≤ (LJ / (rangeOf β).Ksc N H U w + 1) * N *
+        (2 * (⌈Cc' * etaScale β N * (H + LJ) / (H * (rangeOf β).xi β N H U / 4)⌉₊ : ℝ) + 1) ^
+          (3 * (⌈Cc' * etaScale β N * (rangeOf β).Ksc N H U w /
+            (H * (rangeOf β).xi β N H U / 4)⌉₊ + 1)) :=
+      mul_nonneg (mul_nonneg (add_nonneg (div_nonneg hLJ0 (hKp w).le) zero_le_one) hN0.le)
+        (pow_nonneg (by positivity) _)
+    exact multArith_final hL hNL hΘ0 hΘ (hF1 w) hP0 hCp hCc' (by linarith) (by linarith)
+      (by linarith)
 
 /-- `D_*` at a finer grid test (rev3 L1863-1868): if `K(w') ≤ K(w)`, `W' ≤ 2W` and
 `0 ≤ l' ≤ l` then `0 ≤ D_*(w', l') ≤ 2 D_*(w, l)`. -/
