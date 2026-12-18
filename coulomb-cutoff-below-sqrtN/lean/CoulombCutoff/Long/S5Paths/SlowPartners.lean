@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
+public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 
 /-!
 # rev3 §5.4: slow encounters of a possible partner (node B.5.9)
@@ -144,10 +145,175 @@ def SlowPartnersGlobalStatement : Prop :=
               PathData N) Cc U H a LJ Z₀ i} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
-/-- rev3 L1748-1750, L1752-1771 (B.5.9), leaf for the global scales; see
-`SlowPartnersGlobalStatement` (risk M). -/
+/-- At a global scale `U = L^{-eSlow} 2^k ≤ R` the index satisfies `k < N` (as in
+`mem_scaleFamily`). -/
+theorem global_index_lt {r : PathRange} (hr : r = stdRange ∨ r = extRange) {N : ℕ} (hN : 2 ≤ N)
+    {k : ℕ} (hUR : lScale N ^ (-r.eSlow) * 2 ^ k ≤ r.Rsc N) : k < N := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
+    unfold lScale
+    rw [← Real.rpow_mul (by positivity)]; norm_num
+  have hRS : r.eR + r.eSlow ≤ 1 := by rcases hr with rfl | rfl <;> norm_num [stdRange, extRange]
+  have mono : ∀ x y : ℝ, x ≤ y → lScale N ^ x ≤ lScale N ^ y :=
+    fun x y h => Real.rpow_le_rpow_of_exponent_le hL.le h
+  have hLN : lScale N ^ (1 : ℝ) ≤ N := by rw [hNL]; exact mono _ _ (by norm_num)
+  have h2k : (2 : ℝ) ^ k ≤ N := by
+    have h2 : (2 : ℝ) ^ k ≤ lScale N ^ r.eR * lScale N ^ r.eSlow := by
+      have := mul_le_mul_of_nonneg_right hUR (Real.rpow_nonneg hL0.le r.eSlow)
+      have e : lScale N ^ (-r.eSlow) * 2 ^ k * lScale N ^ r.eSlow = 2 ^ k := by
+        rw [mul_comm, ← mul_assoc, ← Real.rpow_add hL0]; simp
+      rwa [e] at this
+    rw [← Real.rpow_add hL0] at h2
+    exact h2.trans ((mono _ _ hRS).trans hLN)
+  have : k < 2 ^ k := Nat.lt_two_pow_self
+  have h3 : ((2 ^ k : ℕ) : ℝ) ≤ N := by push_cast; exact h2k
+  have := (Nat.cast_le.1 h3)
+  omega
+
+/-- `ℳ ≥ L⁴` at a global scale (`z_* ≤ eSlow - zOff`, `eP - z_* ≥ 4`). -/
+theorem global_Mcal_ge {β : ℝ} {N : ℕ} (hN : 2 ≤ N) {T U : ℝ} {k : ℕ}
+    (hU : U = lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) (hUR : U ≤ (rangeOf β).Rsc N) :
+    lScale N ^ (4 : ℝ) ≤ (rangeOf β).Mcal N 1 U := by
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  have hL : 1 < lScale N := one_lt_lScale hN
+  obtain ⟨-, hU0, -, -, -, hz, -, -⟩ := scale_exponents (T := T) (Δ := 1) (a := 0) (LJ := T) hr hN
+    (Or.inl ⟨rfl, rfl, rfl, ⟨k, hU⟩, hUR⟩ : IsPathScale (rangeOf β) N T 1 U 1 0 T)
+  have hP : (4 : ℝ) ≤ (rangeOf β).eP - (rangeOf β).zStar N 1 U := by
+    rcases hr with h | h <;> rw [h] at hz ⊢ <;> norm_num [stdRange, extRange] at hz ⊢ <;> linarith
+  unfold PathRange.Mcal PathRange.Pcal
+  rw [← Real.rpow_add (by linarith)]
+  rw [show (rangeOf β).eP + -(rangeOf β).zStar N 1 U = (rangeOf β).eP - (rangeOf β).zStar N 1 U
+    by ring]
+  calc lScale N ^ (4 : ℝ) ≤ lScale N ^ ((rangeOf β).eP - (rangeOf β).zStar N 1 U) :=
+        Real.rpow_le_rpow_of_exponent_le hL.le hP
+    _ = lScale N ^ ((rangeOf β).eP - (rangeOf β).zStar N 1 U) * 1 := (mul_one _).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_right _ _) (by positivity)
+
+/-- rev3 L1748-1750, L1752-1771 (B.5.9), global scales.  Route: union bound over the `N` values of
+`k` (`U = L^{-eSlow} 2^k`) and the `N` labels `i` of the fixed-label estimate: Lemma `forest` after
+conditioning on `z_i` (`slow_iid_count`, leaf), with `eq:pathtube` and the numerology
+(`slow_global_data`, leaf); `Φ_0 = id` and `ℳ ≥ L⁴` make `e^{-c C_c ℳ log N} ≤ N^{-D-2}`;
+for the finitely many `N` below the threshold the bound is trivial. -/
 theorem slow_partners_global : SlowPartnersGlobalStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Cc D hCc hD
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨c₁, c₂, hc₁, hc₂, N₁, hB⟩ := slow_global_data hP hCc
+  obtain ⟨c', hc', N₀, hA⟩ := slow_iid_count hc₁ hc₂
+  -- large `N`: `L⁴` is large
+  obtain ⟨N₂, hN₂⟩ : ∃ N₂ : ℕ, ∀ N : ℕ, N₂ ≤ N →
+      max 2 ((D + 2) / c') ≤ lScale N ^ (4 : ℝ) := by
+    have h1 : Filter.Tendsto (fun x : ℝ => x ^ (4 / 42 : ℝ)) Filter.atTop Filter.atTop :=
+      tendsto_rpow_atTop (by norm_num)
+    have h2 := (h1.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (max 2 ((D + 2) / c'))
+    obtain ⟨N₂, hN₂⟩ := Filter.eventually_atTop.1 h2
+    refine ⟨N₂, fun N hN => ?_⟩
+    have := hN₂ N hN
+    have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+    have e : lScale N ^ (4 : ℝ) = (N : ℝ) ^ (4 / 42 : ℝ) := by
+      unfold lScale; rw [← Real.rpow_mul hN0]; norm_num
+    rw [e]; exact this
+  set N₃ : ℕ := max (max N₀ N₁) (max N₂ 2) with hN₃
+  refine ⟨(N₃ : ℝ) ^ D + 1, ?_⟩
+  intro f φ N Kε hS Φ hΦ
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by
+    unfold initialLaw; infer_instance
+  by_cases hsmall : N < N₃
+  · -- trivial
+    refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D ≤ (N₃ : ℝ) ^ D :=
+      Real.rpow_le_rpow hN0.le (by exact_mod_cast hsmall.le) hD.le
+    have h2 : (0 : ℝ) < (N : ℝ) ^ D := Real.rpow_pos_of_pos hN0 _
+    rw [Real.rpow_neg hN0.le]
+    rw [← div_eq_mul_inv, le_div_iff₀ h2]
+    nlinarith [Real.rpow_nonneg (Nat.cast_nonneg N₃) D]
+  · push Not at hsmall
+    have hN₀ : N₀ ≤ N := (le_max_left _ _ |>.trans (le_max_left _ _)).trans hsmall
+    have hN₁' : N₁ ≤ N := (le_max_right _ _ |>.trans (le_max_left _ _)).trans hsmall
+    have hN₂' : N₂ ≤ N := (le_max_left _ _ |>.trans (le_max_right _ _)).trans hsmall
+    set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
+    set E : ℕ → Fin N → Set (Config N) := fun k i => {Z₀ | lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤
+        (rangeOf β).Rsc N ∧ slowEvent pd Cc (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) 1 0 T Z₀ i}
+      with hE
+    have hcover : {Z₀ | ∃ U H a LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧
+        ∃ i : Fin N, slowEvent pd Cc U H a LJ Z₀ i} ⊆
+        ⋃ k ∈ Finset.range N, ⋃ i ∈ (Finset.univ : Finset (Fin N)), E k i := by
+      rintro Z₀ ⟨U, H, a, LJ, ⟨hH, ha, hLJ, ⟨k, hk⟩, hUR⟩, i, hi⟩
+      subst hH ha hk
+      rw [hLJ] at hi
+      exact Set.mem_biUnion (Finset.mem_range.2 (global_index_lt hr hN2 hUR))
+        (Set.mem_biUnion (Finset.mem_univ i) ⟨hUR, hi⟩)
+    have hterm : ∀ k ∈ Finset.range N, ∀ i ∈ (Finset.univ : Finset (Fin N)),
+        initialLaw fin N (E k i) ≤ ENNReal.ofReal ((N : ℝ) ^ (-(D + 2))) := by
+      intro k _ i _
+      by_cases hUR : lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤ (rangeOf β).Rsc N
+      swap
+      · have : E k i = ∅ := by
+          ext Z₀; simp only [hE, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+          exact fun h => hUR h.1
+        rw [this, measure_empty]; exact bot_le
+      set U := lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k with hU
+      obtain ⟨b, π, hb0, hπ0, hbm, hπm, h1, h2⟩ := hB f φ N Kε hS hN₁' U ⟨k, rfl⟩ hUR
+      have hMge := global_Mcal_ge (β := β) (T := T) hN2 hU hUR
+      have hN2' := hN₂ N hN₂'
+      set u := Cc * (rangeOf β).Mcal N 1 U with hu
+      have hMge2 : 2 ≤ lScale N ^ (4 : ℝ) := (le_max_left _ _).trans hN2'
+      have hDu : D + 2 ≤ c' * u := by
+        have h3 : (D + 2) / c' ≤ lScale N ^ (4 : ℝ) := (le_max_right _ _).trans hN2'
+        rw [div_le_iff₀ hc'] at h3
+        have : lScale N ^ (4 : ℝ) ≤ u := by
+          rw [hu]; nlinarith [hMge, Real.rpow_nonneg (one_pos.le.trans (one_lt_lScale hN2).le) (4 : ℝ)]
+        nlinarith
+      have hu2 : 2 ≤ u := hMge2.trans (by nlinarith [hMge, Real.rpow_nonneg (one_pos.le.trans (one_lt_lScale hN2).le) (4 : ℝ)])
+      obtain ⟨hmP, hmR⟩ := slow_global_measurable hS hω Cc U ((rangeOf β).Sslow β N 1 U) 1 T
+      have hmain := hA N hN₀ (initialMeasure fin) (slowPoss φ β N Cc U 1 T)
+        (slowRel φ β N Cc ((rangeOf β).Sslow β N 1 U) 1 T) hmP hmR
+        (slowRel_symm φ β N Cc _ 1 T) b π u hb0 hπ0 hu2 hbm hπm h1 h2 i
+      refine (measure_mono ?_).trans (hmain.trans (ENNReal.ofReal_le_ofReal ?_))
+      · rintro Z₀ ⟨-, hZ⟩
+        have hcard : ((pd.partners Z₀ Cc U 1 0 T i).filter (fun j => ∃ k', k' ≠ j ∧
+            phaseDist (pd.Φ 0 Z₀ j) (pd.Φ 0 Z₀ k') ≤ Cc * (rangeOf pd.β).Sslow pd.β N 1 U ∧
+            ∃ s ∈ Set.Icc (0 : ℝ) T,
+              ‖refPos pd.φ 0 s (pd.Φ 0 Z₀ j) - refPos pd.φ 0 s (pd.Φ 0 Z₀ k')‖ ≤
+                Cc * 1 * etaScale pd.β N)) =
+            (Finset.univ.filter (fun j : Fin N => j ≠ i ∧ slowPoss φ β N Cc U 1 T (Z₀ i) (Z₀ j) ∧
+              ∃ k', k' ≠ j ∧ slowRel φ β N Cc ((rangeOf β).Sslow β N 1 U) 1 T (Z₀ j) (Z₀ k'))) := by
+          ext j
+          simp only [PathData.partners, PathData.IsPossiblePartner, Finset.mem_filter,
+            Finset.mem_univ, true_and, hpd, hΦ.zero, slowPoss, slowRel, and_assoc]
+        have hZ' := hZ
+        unfold slowEvent at hZ'
+        rw [hcard] at hZ'
+        exact hZ'
+      · have hlog : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N))
+        calc Real.exp (-(c' * u * Real.log N)) ≤ Real.exp (-((D + 2) * Real.log N)) := by
+              apply Real.exp_le_exp.2
+              nlinarith [mul_le_mul_of_nonneg_right hDu hlog]
+          _ = (N : ℝ) ^ (-(D + 2)) := by
+              rw [Real.rpow_def_of_pos hN0]; ring_nf
+    refine (measure_mono hcover).trans ((measure_biUnion_finset_le _ _).trans ?_)
+    refine (Finset.sum_le_sum fun k hk => (measure_biUnion_finset_le _ _).trans
+      (Finset.sum_le_sum fun i hi => hterm k hk i hi)).trans ?_
+    simp only [Finset.sum_const, Finset.card_range, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul]
+    rw [← mul_assoc, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hpw : (N : ℝ) * N * (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) := by
+      rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0, Real.rpow_neg hN0.le (2 : ℝ),
+        Real.rpow_two]
+      field_simp
+    rw [hpw]
+    have h0 : 0 ≤ (N : ℝ) ^ (-D) := by positivity
+    nlinarith [Real.rpow_nonneg (Nat.cast_nonneg N₃) D]
 
 /-- rev3 L1752-1771 (B.5.9). Route: split by `IsPathScale`.  Local scales: `eq:pathtube`, Lemma
 `forest` (B.2.5) at the fixed start (`slow_partners_local`), union over the `O(N²)` starts

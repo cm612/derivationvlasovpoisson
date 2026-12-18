@@ -284,12 +284,14 @@ public import CoulombCutoff.Long.S5Paths.Impulse
 public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.Partner
 public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.PathtubeAux
 public import CoulombCutoff.Long.S5Paths.Pathtube
 public import CoulombCutoff.Long.S5Paths.ProofPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
+public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
