@@ -6,6 +6,8 @@ public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.GronwallAux
+public import CoulombCutoff.Long.S5Paths.SecondTransferAux
+public import CoulombCutoff.Long.S5Paths.MultiplicityExtAux
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -648,9 +650,29 @@ test (`D_ext = L^{0.005}(F + N ρ(ρ')²U³max(1,U/D_1))`): each group has proba
 `≤ (e N p/m)^m ≤ (e C L^{-0.005})^m`, and the choice of centre, interval and representative costs
 `exp(O(F log N)) ≤ exp(o(m log N))`; more than `C_c ℳ` removed labels has probability
 `e^{-c ℳ log N}`.  Risk: H (the same machinery as `multiplicity_bound`: Lemma `delete`, nets of
-representatives, transfer of laws). -/
+representatives, transfer of laws).
+Lean proof (as `multiplicity_of_parts`): `mult_ext_det` (deterministic, proved) turns every
+encounter counted by `meetCount` into a pass of `visitTest` for the path `e = e_k`; the leaf
+`mult_ext_net hv` (`MultiplicityExtAux.lean`, risk H) bounds these passes. -/
 theorem multiplicity_ext_of_visit (hv : VisitTwiceStatement) : MultiplicityExtStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
+  obtain ⟨Cc', hCc', hdet⟩ := mult_ext_det ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨C, hC⟩ := mult_ext_net hv ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Cc' D hB hCs hΔ hCc
+    hCc' hD
+  refine ⟨C, fun f φ N Kε hS Φ hΦ => le_trans (measure_mono ?_) (hC f φ N Kε hS Φ hΦ)⟩
+  rintro Z₀ ⟨ts, hts, hbs, hβ, U, H, a, LJ, hsc, hats, hh, i, w, l, hVW, hεl, hlb, hlξ, hno⟩
+  refine ⟨ts, hts, hbs, hβ, U, H, a, LJ, hsc, hats, hh, i, w, l, hVW, hεl, hlb, hlξ, ?_⟩
+  rintro ⟨𝒪, h𝒪, hgood⟩
+  refine hno ⟨𝒪, h𝒪, fun q hq k hk => ?_⟩
+  obtain ⟨e, he0, hel, hmeet⟩ := hdet f φ N Kε hS Φ hΦ Z₀ ts hts hbs U H a LJ hsc hats i w l hεl
+    hlξ q hq k
+  refine le_trans ?_ (hgood q hq k hk e he0 hel)
+  unfold meetCount
+  refine Nat.cast_le.2 (Finset.card_le_card (fun j hj => ?_))
+  obtain ⟨hj1, hj2⟩ := Finset.mem_filter.1 hj
+  have hjk : j ≠ k := Finset.ne_of_mem_erase hj1
+  have hjP := Finset.mem_of_mem_erase hj1
+  exact Finset.mem_filter.2 ⟨hj1, hmeet j (Finset.mem_sdiff.1 hjP).1 hjk hj2⟩
 
 /-- rev3 L2006-2016 (B.5.11). Route: `visit_twice`, deletion argument of `multiplicity_bound`
 (`multiplicity_ext_of_visit`). -/
@@ -764,7 +786,18 @@ deterministic time `a + qK ≤ ts` with `B` the bound `λ ≤ B p` of `BeforeSto
 number `O(N²)` (`scaleFamily`), the `q` at most `N^{O(1)}` (`K ≥ L^{-γ_1}`, `γ_1 ≤ 7.81 + 4.26`), and
 the tests `(w, l)` are a dyadic family of `O(log² N)` (the set is monotone in `l`, and in `w` up to
 the constants `C₂, Cc₂`, replacing `(l, W)` by the next dyadic values), so the union bound
-costs `N^{O(1)} e^{-c 𝒫}`. -/
+costs `N^{O(1)} e^{-c 𝒫}`.
+STATEMENT_ISSUE (2026-12-18, not proved): (1) `SecondEstimateStatement` holds with the constant
+`C = 0` (`exp(-(𝒫/0)) = 1`), so `h` carries no information; the second estimate with a positive
+constant and any truncation level is `secTrans_second_estimate` (`SecondTransferAux.lean`).
+(2) With a real `w` the start `a + qK(w)` moves continuously with `w`; replacing `w` by a grid value
+changes the start and the window `[0, K]` of the reference test, and a window of the grid covering
+`[a + qK(w), a + qK(w) + K(w)]` from a start `≤ a + qK(w)` needs `K(w̄) > K(w)`, i.e. `W̄ < W`, which
+leaves `W̄ ≥ V` when `W` is near `V` (the dyadic reduction of the docstring above is not a union
+bound).  Proposed replacement, proved: `SecondTransferGridStatement` (`second_transfer_grid`: grid
+tests `W = V 2^m`, `l = min(ε 2^j, b)`, any positive level), the passage from a real test to the
+grid test being done in the deterministic step (restart of the reference paths at the start of
+the smaller interval of the grid). -/
 theorem second_transfer (h : SecondEstimateStatement) : SecondTransferStatement := by
   sorry
 
@@ -814,7 +847,17 @@ by `n N l W ξ`, the exponent inequalities (`pathK_std/ext`, `n_over_P_std/ext`,
 `third_particle_cost_std`: `L^{-0.025}`; `ext_other_term`, `ext_trivial_mult`, `ext_final`,
 `near_labels_exponent`) give `≤ C L^{-0.025} · L^{-0.005} < 1` for `N ≥ N₀(C₂)`, so fewer than `n`
 partners remain bad, contradiction.  Risk: H (long deterministic chain; the stability constant
-`C_c'` is `Cc₂`). -/
+`C_c'` is `Cc₂`).
+STATEMENT_ISSUE (2026-12-18, not proved): in the case `67/120 < β`, `h < 3`, `l < Hξ` the
+truncation level of `secondBadSet` is `D_*`, whose Bernstein term `C₂ 𝒫 D_* H/K` costs, after
+division by `n N l W ξ`, `≳ L^{0.01+z_*} H³ ξ U³/l`, which is `L^{1.10-h/2-z_*/2+0.01}` at `l = ε`
+(e.g. `H = 1`, `U = R`, `l = ε`: `≈ L^{1.1}`), so the hypotheses do not give the conclusion.  The
+paper (L2006-2016) replaces `D_*` also in the second estimate: for counted `k` with a nonzero count,
+`L^{0.005}(F + N ρ(ρ')²U³max(1,U/D_1)) ≤ C L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` (`D_1 ≥ U/C`:
+`≤ C L^{0.005} F`; `D_1 < U/C`: `W ≍ U` by stability, `joint_term_ext`), and the level
+`L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` costs `L^{-0.09}` (`ext_final` for `w ≥ 4 + z_* - h`,
+decreasing in `W` above).  Proposed: the hypothesis on the second estimate at this level in that
+case (`secondBadSetLvl`, `SecondTransferGridStatement`). -/
 theorem third_particle_det : ThirdParticleDetStatement := by
   sorry
 
