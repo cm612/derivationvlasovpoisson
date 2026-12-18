@@ -2,6 +2,8 @@ module
 
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.Exponents
+public import CoulombCutoff.Long.S5Paths.SecondEstimateAux
+public import CoulombCutoff.Long.S5Paths.MultiplicityAux
 
 /-!
 # rev3 §5.5: encounters with the same third particle (node B.5.10)
@@ -116,10 +118,59 @@ def MultiplicityStatement : Prop :=
             l (lScale N ^ (-w)) : ℝ) ≤
           r.Dstar pd.β N H U w l
 
+/-- **The multiplicity bound from its two parts** (rev3 L1833-1868; B.5.10): `MultDetStatement`
+turns every encounter counted by `meetCount` into a pass of the reference test `multTest` for a
+path `e` depending only on the centre `k` and the interval `q`; `MultNetStatement` (with the
+constant `C_c'` of `MultDetStatement`) bounds these passes by `D_*` after omitting one set `𝒪`.
+Small `N < N₀` are absorbed in the constant. -/
+theorem multiplicity_of_parts (hd : MultDetStatement) (hn : MultNetStatement) :
+    MultiplicityStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
+  obtain ⟨Cc', hCc', N₀, hdet⟩ := hd ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨C, hC⟩ := hn ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Cc' D hB hCs hΔ hCc hCc' hD
+  refine ⟨max C 0 + (N₀ : ℝ) ^ D, ?_⟩
+  intro f φ N Kε hS Φ hΦ
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hN0 _
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by
+    unfold initialLaw; infer_instance
+  by_cases hsmall : N < N₀
+  · refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D ≤ (N₀ : ℝ) ^ D :=
+      Real.rpow_le_rpow hN0.le (by exact_mod_cast hsmall.le) hD.le
+    have h2 : (0 : ℝ) < (N : ℝ) ^ D := Real.rpow_pos_of_pos hN0 _
+    have h3 : (N : ℝ) ^ (-D) * (N : ℝ) ^ D = 1 := by
+      rw [← Real.rpow_add hN0]; simp
+    have h4 : 0 ≤ max C 0 * (N : ℝ) ^ (-D) := mul_nonneg (le_max_right _ _) hNr.le
+    nlinarith
+  push Not at hsmall
+  refine le_trans (measure_mono ?_) ((hC f φ N Kε hS Φ hΦ).trans (ENNReal.ofReal_le_ofReal ?_))
+  · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hsc, hats, i, w, l, hVW, hεl, hlb, hno⟩
+    refine ⟨ts, hts, hbs, U, H, a, LJ, hsc, hats, i, w, l, hVW, hεl, hlb, ?_⟩
+    rintro ⟨𝒪, h𝒪, hgood⟩
+    refine hno ⟨𝒪, h𝒪, fun q hq k => ?_⟩
+    obtain ⟨e, he0, hel, hmeet⟩ := hdet f φ N Kε hS hsmall Φ hΦ Z₀ ts hts hbs U H a LJ hsc hats
+      i w l hVW hεl hlb q hq k
+    refine le_trans ?_ (hgood q hq k e he0 hel)
+    unfold meetCount
+    refine Nat.cast_le.2 (Finset.card_le_card (fun j hj => ?_))
+    obtain ⟨hj1, hj2⟩ := Finset.mem_filter.1 hj
+    have hjk : j ≠ k := Finset.ne_of_mem_erase hj1
+    have hjP := Finset.mem_of_mem_erase hj1
+    exact Finset.mem_filter.2 ⟨hj1, hmeet j (Finset.mem_sdiff.1 hjP).1 hjk hj2⟩
+  · have h0 : 0 ≤ (N₀ : ℝ) ^ D * (N : ℝ) ^ (-D) := by positivity
+    have h1 : C * (N : ℝ) ^ (-D) ≤ max C 0 * (N : ℝ) ^ (-D) :=
+      mul_le_mul_of_nonneg_right (le_max_left _ _) hNr.le
+    nlinarith
+
 /-- rev3 L1854-1868 (B.5.10). Route: `first_estimate`, deletion argument of Lemma `delete` (B.2.7)
-for all centres and intervals at once. -/
-theorem multiplicity_bound : MultiplicityStatement := by
-  sorry
+for all centres and intervals at once (`multiplicity_of_parts`: `mult_det`, `mult_net`). -/
+theorem multiplicity_bound : MultiplicityStatement :=
+  multiplicity_of_parts mult_det mult_net
 
 /-- **Second estimate** (rev3 L1870-1882; B.5.10), at the product law `μ_{a+qK}^{⊗N}`. -/
 def SecondEstimateStatement : Prop :=
@@ -140,9 +191,12 @@ def SecondEstimateStatement : Prop :=
                   Cc * (l + r.Ksc N H U w * etaScale e.β N))).card : ℝ)} ≤
         ENNReal.ofReal (Real.exp (-(r.Pcal N / C)))
 
-/-- rev3 L1870-1882 (B.5.10). Route: truncated conditionally independent counts, Bernstein. -/
-theorem second_estimate : SecondEstimateStatement := by
-  sorry
+/-- rev3 L1870-1882 (B.5.10). Route: truncated conditionally independent counts, Bernstein
+(`secAux_second_estimate`: conditioning on the marks of `I`, `bernstein_sum_le`, union over the
+`N^n` sets `I`, `n log N ≤ 𝒫/4`), the row bound from the path tube estimate up to `T + 1`
+(`pathtube_bound_ext`). -/
+theorem second_estimate : SecondEstimateStatement :=
+  secAux_second_estimate pathtube_bound_ext
 
 /-- **Conclusion** (rev3 L1884-1918; B.5.10): for every test `(l, W)`, after omitting `≤ C_c ℳ`
 possible partners, fewer than `n` remaining possible partners `j` have more than

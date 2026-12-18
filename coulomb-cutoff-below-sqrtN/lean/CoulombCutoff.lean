@@ -314,6 +314,8 @@ public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
 public import CoulombCutoff.Long.S5Paths.SlowPartners
+public import CoulombCutoff.Long.S5Paths.SecondEstimateAux
+public import CoulombCutoff.Long.S5Paths.MultiplicityAux
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
 public import CoulombCutoff.Infra.Fluct.FournierGuillin
