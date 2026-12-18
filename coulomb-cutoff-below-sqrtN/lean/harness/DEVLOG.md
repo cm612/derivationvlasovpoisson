@@ -315,3 +315,12 @@ Statements unchanged (checked with `stmtcmp.py` items). The multiplicity leaf `m
 (MultiplicityAux.lean) uses the first estimate, and ThirdParticle.lean imports MultiplicityAux.lean,
 so the first estimate must sit upstream for the leaf to take it as a hypothesis instead of proving
 it internally. `first_estimate` is still sorried and had no consumer.
+
+### 2026-12-18 — §4 `BadPairProbStatement` bound `L^σ` → `L^{5σ}` (orchestrator, B.4.7)
+
+STATEMENT_ISSUE from the §4 prover after the first restatement: the event contains
+`{|x - x'| ≤ 2r, |v - v'| ≤ C_v L^σ U_r}` (a visit at `s = 0`), of measure `≳ C_v³ L^{3σ} U_r³ r³`
+where `g_t` is bounded below, while the bound `C L^σ U_r³ r²(r + m U_r) ≤ 2C L^σ U_r³ r³` on the
+shells with `N A_* r² ≥ 1`: false for small σ. The bound now carries `L^{5σ}` (velocity window
+cubed, time window `m log²N` once more); σ is an arbitrary subpower (`PairDet`: ∀ σ > 0 ∃ C), so this
+matches the paper's `L^{o(1)}`. Proved (`bad_pair_prob_sub`); `bad_pair_row_prob` uses the same.

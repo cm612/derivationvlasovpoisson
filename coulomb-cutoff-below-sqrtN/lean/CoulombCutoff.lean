@@ -262,6 +262,7 @@ public import CoulombCutoff.Long.S4Pair.ActivePairAux
 public import CoulombCutoff.Long.S4Pair.YRowsAux
 public import CoulombCutoff.Long.S4Pair.RowGoodAux
 public import CoulombCutoff.Long.S4Pair.ActiveAux
+public import CoulombCutoff.Long.S4Pair.BadPairsAux
 public import CoulombCutoff.Long.S4Pair.BadPairs
 public import CoulombCutoff.Long.S4Pair.CapAux
 public import CoulombCutoff.Long.S4Pair.CapCentreAux
