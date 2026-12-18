@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Long.S4Pair.MeasPre
+public import CoulombCutoff.Long.S4Pair.MeasGlobal
 
 /-!
 # rev3 §4.3: auxiliary lemmas for `rowGood_measurableSet` (node B.4.10)
@@ -11,8 +12,9 @@ numbered statement is realised here.  The set of `(t, Z̃)` at which a fixed `S 
 is a finite Boolean combination of sublevel sets of the finite sums of `V_{ik}`, `Z^*_{ik}` and
 `H_{g^τ}(z_i, z_k)`, so it is measurable as soon as these three functions of `(t, Z̃)` are
 (`rowg_measurableSet_of_measurable`, proved).  The measurability of the three functions is
-`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg` (`HDg` proved from the sorried sub-leaf
-`PairEnv.gP_tau_measurable_global`, risk M; the other two are proved).
+`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg` (`HDg` proved from
+`PairEnv.gP_tau_measurable_global`, itself reduced in `MeasGlobal` to the negative-time leaf
+`PairEnv.gP_tau_measurable_neg`, risk H; the other two are proved).
 
 Main declarations: `rowg_measurableSet_of_measurable`, `rowg_measurable_Vvis`,
 `rowg_measurable_Zstar`, `rowg_measurable_HDg`.
@@ -175,13 +177,11 @@ theorem PairEnv.gP_tau_measurable_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → 
   exact (PairEnv.measAux_measurable_gP_hP _
     (PairEnv.measAux_continuous_primPB_clamp hD hS _ rfl hτ0 hτ1).1).1
 
-/-- **Global joint measurability of `g^τ` in `(t, y, z)`, all `t ∈ ℝ`** (sub-leaf, risk M; node
-B.4.10).  Informal proof: as `PairEnv.gP_tau_measurable_clamp`, but without the time clamp, i.e.
-the continuity of `P^τ` in `(t, z, z')` for all `t ∈ ℝ`, not only `t ∈ [0, T]`.  The transport to
-the base time `0` (`μ_σ = (φ_{σ,0})_# μ_0`, `g_σ ∘ φ_{σ,0} = g_0`, volume preservation of the global
-characteristics) works for every `σ ∈ ℝ`; what is missing is a locally uniform (in `σ`) bound for the
-score `ψ_σ = ∇_v log g_σ` for `σ ∉ (-1, T + 1)`, where `referenceDensity_bounds` gives nothing, to
-run dominated convergence (`Wabs_continuous`); then `measurable_fderiv_with_param` applies. -/
+/-- **Global joint measurability of `g^τ` in `(t, y, z)`, all `t ∈ ℝ`** (node B.4.10).  Split at
+`t = -1/2` (`Measurable.piecewise`): for `t ≥ -1/2` by `PairEnv.gP_tau_measurable_upper`
+(`MeasGlobal`: the continuity of `P^τ` with time clamped to `[-1/2, n + 1]` for every `n`,
+`referenceDensity_bounds` holding for every horizon), for `t ≤ -1/2` by the leaf
+`PairEnv.gP_tau_measurable_neg` (risk H: no bound on the score at negative times). -/
 theorem PairEnv.gP_tau_measurable_global {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
@@ -189,7 +189,15 @@ theorem PairEnv.gP_tau_measurable_global {ω T β c C₀ κ : ℝ} {χ : ℝ →
     Measurable fun p : ℝ × Phase × Phase =>
       (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
         (tauLong β κ N) p.1 p.2.1 p.2.2 := by
-  sorry
+  classical
+  have hs : MeasurableSet {p : ℝ × Phase × Phase | -1 / 2 ≤ p.1} :=
+    measurableSet_le measurable_const measurable_fst
+  convert Measurable.piecewise hs (PairEnv.gP_tau_measurable_upper hD hS)
+    (PairEnv.gP_tau_measurable_neg hD hS) using 1
+  funext p
+  by_cases hp : -1 / 2 ≤ p.1
+  · rw [Set.piecewise_eq_of_mem _ _ _ hp, max_eq_right hp]
+  · rw [Set.piecewise_eq_of_notMem _ _ _ hp, min_eq_left (not_le.1 hp).le]
 
 /-- **`H_{g^τ}(z_i, z_k)` is measurable in `(t, Z̃)`** (node B.4.10).  Risk H.  Informal proof:
 `H_D(y, y') = N ∫⁻ |g^τ(y, z)| |g^τ(y', z)| g_t(z) dz` (`mu t = volume.withDensity (g_t)`), so by

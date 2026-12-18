@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.WeightDeriv
 public import CoulombCutoff.Long.S4Pair.RAux
+public import CoulombCutoff.Long.S4Pair.RAbs
 
 /-!
 # rev3 §4.3: the long sum, the function `R` and the maximal set `𝒢` (node B.4.10)
@@ -35,9 +36,10 @@ def P0SubLongStatement : Prop :=
     |e.P0 N t Z - pairwiseSum (e.primP N (tauLong e.β e.κ N) t) Z| ≤
       CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- rev3 L1256-1259 (B.4.10). Route: absolute row Bernstein. -/
-theorem P0_sub_long_le : P0SubLongStatement := by
-  sorry
+/-- rev3 L1256-1259 (B.4.10). Route: absolute row Bernstein (`rabs_P0_sub_long_le`: the pairs
+with an end outside the row-good set of `rowGood_exists_long` cost `#𝒢₀ᶜ` absolute rows). -/
+theorem P0_sub_long_le : P0SubLongStatement :=
+  rabs_P0_sub_long_le
 
 /-- Absolute rows: `∑_j |P^l_{ij}| ≼ τ² + p/(Nε)` for `l ∈ {m, τ}` and
 `∑_j |B^τ_{ij}| ≼ τ + p/(Nτε) ≪ 1` (rev3 L1259-1262; B.4.10).  The `≪ 1` is the bracket
@@ -56,9 +58,10 @@ def RowsAbsStatement : Prop :=
       tauLong e.β e.κ N + pLong e.β e.κ N / ((N : ℝ) * tauLong e.β e.κ N * cutoffScale e.β N) ≤
         lScale N ^ (-c₁)
 
-/-- rev3 L1259-1262 (B.4.10). Route: absolute row Bernstein, `eq:rowg`. -/
-theorem rows_abs_bound : RowsAbsStatement := by
-  sorry
+/-- rev3 L1259-1262 (B.4.10). Route: absolute row Bernstein, `eq:rowg`
+(`rabs_rows_abs_bound`). -/
+theorem rows_abs_bound : RowsAbsStatement :=
+  rabs_rows_abs_bound
 
 /-- **The maximal set `𝒢`** (rev3 L1263-1272; B.4.10): an explicit function of `(t, Z̃)`
 and `σ` only (so independent of `A` and of the colouring) returning a maximal row-good set,

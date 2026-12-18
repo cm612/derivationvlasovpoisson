@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Cap
+public import CoulombCutoff.Long.S4Pair.RowgShell
 public import CoulombCutoff.Short.S4Average.Rows
 public import CoulombCutoff.Long.S4Pair.MeasPre
 
@@ -10,10 +11,11 @@ public import CoulombCutoff.Long.S4Pair.MeasPre
 Proof of the three estimates of `rowg_bound` (rev3 L1143-1151), `rowg_rows`: spatial integration
 of `eq:cap` over the dyadic shells of `Cap.lean`, through explicit symmetric majorants in the
 visit time `V_k(z, z') = |{s ∈ (0, l] : |R_s| ≤ 3 r_k}|` (`PairEnv.shellVisit`):
-* `rowg_shell_facts` (leaf): per shell, `|P_k| + l |B_k| ≤ min(Λ V_k/(N r_k²), Λ/(N r_k)) +
+* `rowg_shell_facts`: per shell, `|P_k| + l |B_k| ≤ min(Λ V_k/(N r_k²), Λ/(N r_k)) +
   Λ l r_k/N`, and the local Lipschitz constants of `P_k` in `v` and `x`
   (`Λ (r_k + l) V_k/(N r_k³) + Λ l r_k/N`, `Λ V_k/(N r_k³) + Λ l r_k/N`), with `Λ ≼ 1`; and the
-  linearity `P^l = ∑_k P^l_k`, `B^l = ∑_k B^l_k`;
+  linearity `P^l = ∑_k P^l_k`, `B^l = ∑_k B^l_k` (from `RowgShell`, `cap_P_long`,
+  `cap_centre_long`);
 * `rowg_visit_L1`: `z' ↦ V_k(z, z')` is measurable and `∫ V_k(z, ·) dμ_t ≤ C l r_k³` (Tonelli and
   `bjR_setting`);
 * `rowg_continuous`: joint continuity of `P^l, B^l`, measurability of `g^l, h^l` (in Mathlib
@@ -570,8 +572,8 @@ theorem rowg_continuous {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase 
   · have := h4.comp hc.measurable
     simpa only [Function.comp_def, hct] using this
 
-/-- **Per-shell majorants** (leaf, risk M; all ingredients are in `Cap`, `CapAux`,
-`CapCentreAux`): with `Λ = C L^σ`, `r = r_k`, `V = V_k(z, z')`:
+/-- **Per-shell majorants** (assembled from `rowgS_linear`, `rowgS_visit`, `rowgS_lip` of
+`RowgShell` and `cap_P_long`, `cap_centre_long`, with the sum of the constants): with `Λ = C L^σ`, `r = r_k`, `V = V_k(z, z')`:
 linearity `P^l = ∑_k P^l_k`, `B^l = ∑_k B^l_k` (`shellKernelLong_sum`, `UQ_finset_sum`,
 `capAux_intervalIntegrable_Ukernel`);
 `|P^l_k| + l |B^l_k| ≤ min(Λ V/(N r²), Λ/(N r)) + Λ l r/N` (the uncentred part is
@@ -604,7 +606,89 @@ theorem rowg_shell_facts : PairDet fun N σ C e t => 0 ≤ C ∧
               e.ctx.primPQ (e.shellKernelLong N k) N l t z z'| ≤
             (C * lScale N ^ σ * e.shellVisit N k l t z z' / (N * shellScaleLong e.β N k ^ 3) +
               C * lScale N ^ σ * l * shellScaleLong e.β N k / N) * ‖x - z.1‖) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨_, N₁, h₁⟩ := rowgS_linear ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C₂, N₂, h₂⟩ := cap_P_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C₃, N₃, h₃⟩ := cap_centre_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C₄, N₄, h₄⟩ := rowgS_visit ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C₅, N₅, h₅⟩ := rowgS_lip ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  set C := |C₂| + |C₃| + |C₄| + |C₅| with hC
+  have hC2 : C₂ ≤ C := by
+    have := le_abs_self C₂; have := abs_nonneg C₃; have := abs_nonneg C₄
+    have := abs_nonneg C₅; linarith
+  have hC2' : |C₂| ≤ C := by
+    have := abs_nonneg C₃; have := abs_nonneg C₄; have := abs_nonneg C₅; linarith
+  have hC3 : C₃ ≤ C := by
+    have := le_abs_self C₃; have := abs_nonneg C₂; have := abs_nonneg C₄
+    have := abs_nonneg C₅; linarith
+  have hC4 : C₄ ≤ C := by
+    have := le_abs_self C₄; have := abs_nonneg C₂; have := abs_nonneg C₃
+    have := abs_nonneg C₅; linarith
+  have hC5 : C₅ ≤ C := by
+    have := le_abs_self C₅; have := abs_nonneg C₂; have := abs_nonneg C₃
+    have := abs_nonneg C₄; linarith
+  refine ⟨C, max (max (max N₁ N₂) (max N₃ N₄)) (max N₅ 2), ?_⟩
+  intro f φ N Kε hS hN t ht
+  have hN₁ : N₁ ≤ N := by omega
+  have hN₂ : N₂ ≤ N := by omega
+  have hN₃ : N₃ ≤ N := by omega
+  have hN₄ : N₄ ≤ N := by omega
+  have hN₅ : N₅ ≤ N := by omega
+  have hN1 : 1 ≤ N := by omega
+  refine ⟨by positivity, fun l hl z z' => ?_⟩
+  obtain ⟨hP, hB⟩ := h₁ f φ N Kε hS hN₁ t ht l hl z z'
+  refine ⟨hP, hB, fun k hk => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  obtain ⟨hl0, -, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
+  have hr0 := shellScaleLong_pos β hN1 k
+  have hLσ := capAux_lScale_rpow_nonneg N σ
+  have hV0 : 0 ≤ e.shellVisit N k l t z z' := (e.shellVisit_bounds N k hl0.le t z z').1
+  have hVeq : visitTimeR e.ctx (3 * shellScaleLong β N k) l t z z' = e.shellVisit N k l t z z' :=
+    rfl
+  have a5 := h₅ f φ N Kε hS hN₅ t ht l hl k hk z z'
+  refine ⟨?_, fun v hv => ?_, fun x hx => ?_⟩
+  · have a2 := h₂ f φ N Kε hS hN₂ t ht l hl k hk z z'
+    have a3 := h₃ f φ N Kε hS hN₃ t ht l hl k hk z z'
+    have a4 := h₄ f φ N Kε hS hN₄ t ht l hl k hk z z'
+    set Pk := e.ctx.primPQ (e.shellKernelLong N k) N l t z z' with hPk
+    set Bk := e.ctx.primBQ (e.shellKernelLong N k) N l t z z' with hBk
+    set Pu := e.ctx.primPUncQ (e.shellKernelLong N k) N l t z z' with hPu
+    set Bu := e.ctx.primBUncQ (e.shellKernelLong N k) N l t z z' with hBu
+    set r := shellScaleLong β N k with hr
+    set V := e.shellVisit N k l t z z' with hV
+    have tri : |Pk| + l * |Bk| ≤ (|Pu| + l * |Bu|) + (|Pk - Pu| + l * |Bk - Bu|) := by
+      have h1 : |Pk| ≤ |Pu| + |Pk - Pu| := by
+        have := abs_sub_abs_le_abs_sub Pk Pu; linarith
+      have h2 : |Bk| ≤ |Bu| + |Bk - Bu| := by
+        have := abs_sub_abs_le_abs_sub Bk Bu; linarith
+      have h3 := mul_le_mul_of_nonneg_left h2 hl0.le
+      linarith
+    have hU1 : |Pu| + l * |Bu| ≤ C * lScale N ^ σ * V / (N * r ^ 2) := by
+      refine a4.trans ?_
+      gcongr
+      exact le_of_eq hVeq
+    have hU2 : |Pu| + l * |Bu| ≤ C * lScale N ^ σ / (N * r) := by
+      refine a2.trans ?_
+      have hA := one_le_angleBr (z.2 - z'.2)
+      calc C₂ * lScale N ^ σ / (N * r * angleBr (z.2 - z'.2))
+          ≤ |C₂| * lScale N ^ σ / (N * r * angleBr (z.2 - z'.2)) := by
+            gcongr
+            exact le_abs_self C₂
+        _ ≤ |C₂| * lScale N ^ σ / (N * r) :=
+            div_le_div_of_nonneg_left (by positivity) (by positivity)
+              (le_mul_of_one_le_right (by positivity) hA)
+        _ ≤ C * lScale N ^ σ / (N * r) := by gcongr
+    have hcen : |Pk - Pu| + l * |Bk - Bu| ≤ C * lScale N ^ σ * l * r / N := by
+      refine a3.trans ?_
+      gcongr
+    exact tri.trans (add_le_add (le_min hU1 hU2) hcen)
+  · refine (a5.1 v hv).trans ?_
+    gcongr
+    exact le_of_eq hVeq
+  · refine (a5.2 x hx).trans ?_
+    gcongr
+    exact le_of_eq hVeq
 
 /-- **`L¹` norm of the visit time** : `z' ↦ V_k(z, z')` is measurable and
 `∫ V_k(z, ·) dμ_t ≤ C l r_k³`.  Informal proof: `V_k(z, z') = ∫_0^l 1{|x_s(z) - x_s(z')| ≤ 3r} ds`
