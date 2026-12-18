@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S7Fluct.AdjointAux
+public import CoulombCutoff.Long.S7Fluct.MildKernel
 public import CoulombCutoff.Infra.Flow.Shears
 
 /-!
@@ -18,9 +19,9 @@ B.7.4), upstream of `Pairings.lean` (where `shearCos`, `shearSin` are defined; h
   `|b_0^{t,φ_t} - b_0^{s,φ_s}| ≤ e^{C₀T} |t - s| (C₀ e^{C₀(T+2)} + L)` (L2265-2268: the `j = 0`
   bound and the equation on the intervening interval, plus uniqueness, which makes
   `b^{t,φ_t} - b^{s,φ_s}` a solution with final datum `b_s^{t,φ_t} - φ_s` at `s`);
-* `mild_kernel_measure` (leaf): a bounded continuous solution of the mild equation with a signed
+* `mild_kernel_measure`: a bounded continuous solution of the mild equation with a signed
   kernel of total variation `≤ C₀` is represented at `(0, z)` by a pair of finite measures of total
-  mass `≤ e^{C₀ T}` (the Neumann series, L2258-2263).
+  mass `≤ e^{C₀ T}` (the Neumann series, L2258-2263; proof in `MildKernel.lean`).
 
 Differs from the paper: none in substance.
 
@@ -240,19 +241,17 @@ theorem shear_lipschitz_aux (H : AdjointInput ω f χ T CA Cχ C0 CE)
 
 end AdjointInput
 
-/-- **Measure representation of the mild solution** (rev3 L2258-2263, R3.7.4; B.7.4 leaf, risk M):
+/-- **Measure representation of the mild solution** (rev3 L2258-2263, R3.7.4; node B.7.4):
 let `k : [0,T] × ℝ³ × ℝ⁶ → ℝ` be measurable with `∫ |k_r(x, ·)| ≤ C₀`, and `χ` continuous. For
 `t ∈ [0, T]` and `z` there are finite measures `μ±` of total mass `≤ e^{C₀ T}` with
 `b_0(z) = ∫ ζ dμ⁺ - ∫ ζ dμ⁻` for every bounded continuous `ζ` and every bounded continuous solution
 `b` on `[0, T] × ℝ⁶` of `b_s(y) = ζ(χ_{t,s} y) + ∫_s^t ∫ k_r(X_{r,s} y, z') b_r(z') dz' dr`.
-Informal proof ("the iterated kernels along the flow have the same property after summation, by
-the exponential series", L2261-2263): with `k = k⁺ - k⁻`, define on `[0,t]ⁿ × (ℝ⁶)ⁿ` the signed
-density `ρ_n(r, z) = 1_{0 < r_1 < … < r_n < t} ∏_i k_{r_i}(X_{r_i, r_{i-1}} z_{i-1}, z_i)`
-(`r_0 = 0`, `z_0 = z`) and `μ±_n` the image under `(r, z) ↦ χ_{t, r_n} z_n` of `ρ_n^± dr dz`;
-`μ±_0 = δ_{χ_{t,0} z}`, `0`. Then `μ⁺_n(ℝ⁶) + μ⁻_n(ℝ⁶) ≤ ∫ |ρ_n| ≤ (C₀ t)ⁿ/n!` (Tonelli, the
-simplex), `μ± = ∑_n μ±_n` (`Measure.sum`) has mass `≤ e^{C₀ t}`, and by Fubini the functional
-`ζ ↦ ∫ ζ dμ⁺_{s,y} - ∫ ζ dμ⁻_{s,y}` (same construction started at `(s, y)`) solves the mild
-equation; it agrees with `b` by uniqueness of bounded solutions (Grönwall, as `gronwall_iter`). -/
+Proof ("the iterated kernels along the flow have the same property after summation, by the
+exponential series", L2261-2263), in `MildKernel.mild_kernel_measure_aux`: the iterated kernels
+`(P_n, N_n)` built from `δ_{χ_{t,s} y}` and the kernels with densities `1_{s<r<t} k^±_r(X_{r,s} y, z')`
+have mass `≤ (C₀ t)ⁿ/n!`; iterating the mild equation for `b` itself gives
+`|b_0(z) - ∑_{n<N} (∫ ζ dP_n - ∫ ζ dN_n)| ≤ B (C₀ t)^N / N!`, and `μ± = ∑_n P_n, N_n` at `(0, z)`
+(no uniqueness argument is needed). -/
 theorem mild_kernel_measure {T C0 : ℝ} (hT : 0 < T) (hC0 : 0 ≤ C0)
     {χ : ℝ → ℝ → Phase → Phase} (hχ : Continuous (fun p : ℝ × ℝ × Phase => χ p.1 p.2.1 p.2.2))
     {k : ℝ → Pos → Phase → ℝ} (hkm : Measurable (fun p : ℝ × Pos × Phase => k p.1 p.2.1 p.2.2))
@@ -266,7 +265,7 @@ theorem mild_kernel_measure {T C0 : ℝ} (hT : 0 < T) (hC0 : 0 ≤ C0)
         (∀ s ∈ Set.Icc (0 : ℝ) T, ∀ y, |b s y| ≤ B) →
         (∀ s ∈ Set.Icc (0 : ℝ) T, ∀ y,
           b s y = ζ (χ t s y) + ∫ r in s..t, ∫ z', k r (χ r s y).1 z' * b r z') →
-        b 0 z = ∫ w, ζ w ∂μp - ∫ w, ζ w ∂μn := by
-  sorry
+        b 0 z = ∫ w, ζ w ∂μp - ∫ w, ζ w ∂μn :=
+  MildKernel.mild_kernel_measure_aux hT hC0 hχ hkm hki hkb ht z
 
 end CoulombCutoff
