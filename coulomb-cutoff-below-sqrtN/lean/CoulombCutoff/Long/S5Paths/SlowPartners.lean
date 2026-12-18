@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
+public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
 
 /-!
 # rev3 §5.4: slow encounters of a possible partner (node B.5.9)
@@ -123,7 +124,112 @@ def SlowPartnersLocalStatement : Prop :=
 /-- rev3 L1752-1771 (B.5.9), leaf for the local scales; see `SlowPartnersLocalStatement`
 (risk M). -/
 theorem slow_partners_local : SlowPartnersLocalStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Δ Cc D hB hΔ hCc hD
+  obtain ⟨c', hc', N₂, hprob⟩ := slow_local_prob hP hCc
+  obtain ⟨N₄, harith⟩ := slow_local_arith (c' := c') (B := B) (D := D) (Cc := Cc) hc' hCc hB hD
+  set N₅ : ℕ := max (max N₂ N₄) 2 with hN₅
+  refine ⟨1 + ∑ n ∈ Finset.range N₅, (n : ℝ) ^ D * Real.exp (B * pLong β κ n), ?_⟩
+  intro f φ N Kε hS U H a ha
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have := vlasovMeasure_ref_isProb hP hS ha
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a with hμ
+  set C : ℝ := 1 + ∑ n ∈ Finset.range N₅, (n : ℝ) ^ D * Real.exp (B * pLong β κ n) with hC
+  have hC1 : 1 ≤ C := by
+    have : 0 ≤ ∑ n ∈ Finset.range N₅, (n : ℝ) ^ D * Real.exp (B * pLong β κ n) :=
+      Finset.sum_nonneg fun n _ => by positivity
+    linarith
+  have hpos : 0 < (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)) := by positivity
+  by_cases hsmall : N < N₅
+  · refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D * Real.exp (B * pLong β κ N) ≤
+        ∑ n ∈ Finset.range N₅, (n : ℝ) ^ D * Real.exp (B * pLong β κ n) :=
+      Finset.single_le_sum (f := fun n : ℕ => (n : ℝ) ^ D * Real.exp (B * pLong β κ n))
+        (fun n _ => by positivity) (Finset.mem_range.2 hsmall)
+    have h2 : (N : ℝ) ^ D * Real.exp (B * pLong β κ N) *
+        ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) = 1 := by
+      rw [Real.rpow_neg hN0.le, Real.exp_neg]
+      field_simp
+    calc (1 : ℝ) = (N : ℝ) ^ D * Real.exp (B * pLong β κ N) *
+          ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) := h2.symm
+      _ ≤ C * ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) :=
+          mul_le_mul_of_nonneg_right (by linarith) hpos.le
+      _ = C * (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)) := by ring
+  · push Not at hsmall
+    have hN₂ : N₂ ≤ N := (le_max_left _ _ |>.trans (le_max_left _ _)).trans hsmall
+    have hN₄ : N₄ ≤ N := (le_max_right _ _ |>.trans (le_max_left _ _)).trans hsmall
+    by_cases hex : ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ
+    swap
+    · have : {Z : Fin N → Phase | ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧
+          ∃ i : Fin N, slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ,
+            fun _ Z => Z⟩ : PathData N) Cc U H a LJ Z i} = ∅ := by
+        ext Z
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+        rintro ⟨LJ, hl, -⟩
+        exact hex ⟨LJ, hl⟩
+      rw [this, measure_empty]; exact bot_le
+    obtain ⟨LJ₀, hl⟩ := hex
+    obtain ⟨-, -, hHdef, -, h0, hLH, hLT⟩ := id hl
+    have hU0 : 0 < U := by
+      obtain ⟨⟨k, hk⟩, -⟩ := hl
+      rw [hk]
+      have : 0 < (rangeOf β).Rsc N := Real.rpow_pos_of_pos (by
+        have := one_lt_lScale hN2; linarith) _
+      positivity
+    set LJ' : ℝ := min H (T - a) with hLJ'
+    have hLJ'0 : 0 ≤ LJ' := le_min (h0.trans hLH) (by linarith)
+    have hLJ'H : LJ' ≤ H := min_le_left _ _
+    have hLJ'T : a + LJ' ≤ T := by have := min_le_right H (T - a); linarith
+    have hM4 := Mcal_ge_four (β := β) hN2 (Or.inr hl)
+    have hPM := Pcal_le_Mcal_local (β := β) hN2 hU0 hHdef
+    have hpP := pLong_le_Pcal hP.β_mem hP.κ_mem hN2
+    set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ,
+      fun _ Z => Z⟩ with hpd
+    set E : Fin N → Set (Config N) := fun i => {Z | Cc * (rangeOf β).Mcal N H U <
+      ((Finset.univ.filter (fun j : Fin N => j ≠ i ∧
+        slowPossLoc φ β N Cc U H a LJ' (Z i) (Z j) ∧ ∃ k, k ≠ j ∧
+          slowRelLoc φ β N Cc ((rangeOf β).Sslow β N H U) H a LJ' (Z j) (Z k))).card : ℝ)}
+      with hE
+    have hsub : {Z : Fin N → Phase | ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧
+        ∃ i : Fin N, slowEvent pd Cc U H a LJ Z i} ⊆ ⋃ i : Fin N, E i := by
+      rintro Z ⟨LJ, hlj, i, hi⟩
+      obtain ⟨-, -, -, -, h0', hLH', hLT'⟩ := hlj
+      have hLJle : LJ ≤ LJ' := le_min hLH' (by linarith)
+      refine Set.mem_iUnion.2 ⟨i, ?_⟩
+      refine lt_of_lt_of_le hi ?_
+      rw [Nat.cast_le]
+      refine Finset.card_le_card ?_
+      intro j hj
+      simp only [PathData.partners, PathData.IsPossiblePartner, Finset.mem_filter,
+        Finset.mem_univ, true_and, hpd] at hj
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, ?_⟩
+      simp only [slowPossLoc, slowRelLoc]
+      obtain ⟨⟨hji, h1, h2, s₀, hs₀, hss₀⟩, k, hkj, hd, s₁, hs₁, hss₁⟩ := hj
+      exact ⟨hji, ⟨h1, h2, s₀, ⟨hs₀.1, hs₀.2.trans hLJle⟩, hss₀⟩, k, hkj, hd, s₁,
+        ⟨hs₁.1, hs₁.2.trans hLJle⟩, hss₁⟩
+    refine (measure_mono hsub).trans ((measure_iUnion_fintype_le _ _).trans ?_)
+    have hterm : ∀ i : Fin N, Measure.pi (fun _ : Fin N => μ) (E i) ≤
+        ENNReal.ofReal ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)) / N) := by
+      intro i
+      refine (hprob f φ N Kε hS hN₂ Δ U H a LJ₀ (Or.inr hl) ha LJ' hLJ'0 hLJ'H hLJ'T i).trans ?_
+      refine ENNReal.ofReal_le_ofReal ?_
+      have := harith N hN₄ ((rangeOf β).Mcal N H U) (pLong β κ N) ((rangeOf β).Mcal N H U) hM4
+        (hpP.trans hPM) le_rfl
+      rw [le_div_iff₀ hN0]
+      linarith
+    refine (Finset.sum_le_card_nsmul _ _ _ (fun i _ => hterm i)).trans ?_
+    rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+      ← ENNReal.ofReal_mul hN0.le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [mul_div_cancel₀ _ hN0.ne']
+    calc (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))
+        = 1 * ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) := (one_mul _).symm
+      _ ≤ C * ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) :=
+          mul_le_mul_of_nonneg_right hC1 hpos.le
+      _ = C * (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)) := by ring
 
 /-- **Very slow partners at the global scales, initial law** (rev3 L1748-1750, L1752-1771; B.5.9):
 at the global scales (`H = 1`, `a = 0`, `L_J = T`) the marks `Φ_0(Z₀) = Z₀` are i.i.d. under

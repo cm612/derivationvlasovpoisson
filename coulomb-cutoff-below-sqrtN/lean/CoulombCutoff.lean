@@ -294,6 +294,7 @@ public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
+public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
