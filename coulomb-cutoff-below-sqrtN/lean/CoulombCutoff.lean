@@ -179,8 +179,10 @@ public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Disjoint
 public import CoulombCutoff.Long.S2Law.Cayley
+public import CoulombCutoff.Long.S2Law.ForestAux
 public import CoulombCutoff.Long.S2Law.Forest
 public import CoulombCutoff.Long.S2Law.Delete
+public import CoulombCutoff.Long.S2Law.OmitGeneric
 public import CoulombCutoff.Long.S2Law.DeleteAux
 public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Long.S2Law.BoundsAux

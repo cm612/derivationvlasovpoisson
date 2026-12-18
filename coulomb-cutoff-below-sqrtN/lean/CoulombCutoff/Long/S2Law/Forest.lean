@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S2Law.Cayley
+public import CoulombCutoff.Long.S2Law.ForestAux
 public import CoulombCutoff.Setting.PhaseSpace
 public import Mathlib.MeasureTheory.Constructions.Pi
 
@@ -11,7 +12,10 @@ Realises Lemma 11 of rev3 ("Partners", `lem:forest`, L854-875; node B.2.5): let 
 probability at most `b`, and a symmetric relation have conditional probability at most `π` given
 either mark. Assume `Nπ ≪ 1` and `N² b π ≪ u`. The probability that at least `u` marks in the set
 have a distinct partner in the relation is at most `e^{-c u log N}` for `u ≥ 1` and `N` large.
-Route: the spanning forest count of B.2.6 (`card_forests_le`), L861-872.
+Route: first moment over depth-one forests (`ForestAux`): a maximal family of vertex-disjoint
+(mark, partner) pairs either has `≈ ε u` pairs (probability `≤ C(N², s)(bπ)^s`) or its vertex
+set, of size `< 2ε u`, receives a partner edge from `≥ u/2` other marks (probability
+`≤ N^{2εu} C(N, t)(2εu π)^t`); L861-872 use the spanning forests of B.2.6 instead.
 
 Reading of the printed statement (Q37, D14):
 * the marks `Z 1, …, Z N` are i.i.d. from a probability measure `μ` on `ℝ⁶`; the set is a
@@ -27,7 +31,8 @@ Reading of the printed statement (Q37, D14):
   `i` with `Z i ∈ S` and some `j ≠ i` with `Rel (Z i) (Z j)` is at least `u`; its event contains
   that of `forest_lemma`.
 Differs from the paper: the bound is on the outer measure (D3); `u` is real, "at least `u` marks"
-means at least `⌈u⌉`.
+means at least `⌈u⌉`; the proof replaces the spanning forests (rooted trees of any depth,
+integrated from the leaves) by the pairs/cover dichotomy above, which needs one Fubini step only.
 
 Main declarations: `forest_lemma`, `forest_lemma_general`.
 -/
@@ -42,7 +47,10 @@ open scoped ENNReal
 open Classical in
 /-- **Lemma 11, general partners** (extra claim; B.2.5): the same bound for the event that at
 least `u` indices `i` have `Z i ∈ S` and some partner `j ≠ i` with `Rel (Z i) (Z j)` (partners may
-coincide with each other or with other marks). -/
+coincide with each other or with other marks).
+
+Proof: `forest_event_le` (pairs/cover dichotomy, `m = ⌈u⌉`, `s = ⌈min(c₁/16, 1/4) m⌉`,
+`K = 2(s - 1)`, `t = m - K`) and the real estimate `forest_real_bound`. -/
 theorem forest_lemma_general {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (μ : Measure Phase) [IsProbabilityMeasure μ]
       (S : Set Phase) (Rel : Phase → Phase → Prop), MeasurableSet S →
@@ -54,20 +62,17 @@ theorem forest_lemma_general {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c
             {Z | u ≤ ((Finset.univ.filter (fun i : Fin N =>
               Z i ∈ S ∧ ∃ j, j ≠ i ∧ Rel (Z i) (Z j))).card : ℝ)} ≤
           ENNReal.ofReal (Real.exp (-(c * u * Real.log N))) := by
-  /- SORRY LEAF, risk H (decomposition, informal).
-  Paper proof (L861-872).  Put `m = ⌈u⌉`.  On the event there are `m` indices with a partner;
-  by pruning one gets a set `U ⊆ Fin N`, `|U| = v ∈ [m, 2m]`, a root set `R ⊆ U ∩ S`
-  with `|R| = k ≤ v/2`, and a parent map `q : U ∖ R → U` without cycles (a spanning forest)
-  with `Rel (Z i) (Z (q i))` for all `i ∈ U ∖ R` [leaf A, risk M, deterministic].
-  For a fixed `(U, R, q)` the probability is `≤ b^k π^{v-k}` (peel off a vertex that is no
-  parent, integrate its mark out against the product measure, using `μ {Rel z ·} ≤ π`,
-  `μ S ≤ b`) [leaf B, risk M]. The number of `(U, R, q)` is at most
-  `C(N, v) C(v, k) v^{v-k}` (`card_forests_le` counts the parent choices, here used only as the
-  trivial count of maps) [leaf C, risk L].  Summing, with `Nπ ≤ N^{-c₁}`,
-  `N² b π ≤ N^{-c₂} u`: the sum over `v, k` of `N^v (Nπ)^{v-k} (N b)^k`-type terms (each root costs
-  `N b`, each non-root `N π`, using `N² b π ≤ N^{-c₂} u` to pair roots with partners) is
-  `≤ e^{-c u log N}` for large `N` [leaf D, risk H: the real-variable estimate over `v, k`]. -/
-  sorry
+  obtain ⟨c, hc, N₀, hN₀2, hR⟩ := forest_real_bound hc₁ hc₂
+  refine ⟨c, hc, N₀, fun N hN μ _ S Rel hS hRel hsymm b π u hb hπ hu hμS hμR hNπ hN2 => ?_⟩
+  set m : ℕ := ⌈u⌉₊ with hm
+  set s : ℕ := ⌈min (c₁ / 16) (1 / 4) * (m : ℝ)⌉₊ with hs
+  have hev := forest_event_le (N := N) (by omega) μ S hS Rel hRel hsymm hb hπ hμS hμR m s (2 * (s - 1))
+    (m - 2 * (s - 1)) (by omega) le_rfl
+  refine le_trans (measure_mono ?_)
+    (hev.trans (ENNReal.ofReal_le_ofReal (hR N hN b π u hb hπ hu hNπ hN2 m s rfl rfl)))
+  intro Z hZ
+  refine ⟨Finset.univ.filter (fun i : Fin N => Z i ∈ S ∧ ∃ j, j ≠ i ∧ Rel (Z i) (Z j)),
+    Nat.ceil_le.2 hZ, fun i hi => (Finset.mem_filter.1 hi).2⟩
 
 /-- **Lemma 11 of rev3** (`lem:forest`, L854-872; B.2.5; reading D14, Q37). -/
 theorem forest_lemma {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) :
