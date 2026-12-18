@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S3Shift.Defs
 public import CoulombCutoff.Long.S2Law.Parameters
 public import CoulombCutoff.Infra.Probability.BernsteinRow
+public import CoulombCutoff.Long.S3Shift.RowsBEnl
 
 /-!
 # Auxiliary lemmas for `eq:rowsB` (rev3 §3.2, B.3.4)
@@ -13,14 +14,20 @@ Pieces of the proof of `rowsB_bound` (rev3 L962-981, R3.3.4; node B.3.4):
   `[0, 1]`), so the row bound for `B` follows from the one for `B^+`;
 * `AvgCtx.jPair_le_bPair`: `J_{ik} ≤ (m/ε) B_{ik}` (`k_3 ≤ k_2/ε`; the paper: "use
   `J_i ≲ m B_i/ε` for the second estimate", L980);
+* `AvgCtx.bPlusPair_le_bPairEnl`: `B^+_{ik} ≤ B⁺_{ik}` for the enlarged kernel with the constant
+  doubled (`χ ≤ 1` with support in `[0, 2]`, `(ε + r)² ≤ 2 (ε² + r²)`);
 * `rowsBPlus_core`: the probabilistic row bound `max_i B^+_i ≾ m M_1` on `eq:occ` with
-  parameter `A` (the core of `eq:rowsB`, L967-979);
-* `eventually_le_lScale_rpow`: every constant is eventually below `L^δ`.
+  parameter `A` (the core of `eq:rowsB`, L967-979), from `rowsBEnl_core` (`RowsBEnl.lean`) with
+  the constant `2C`.
+
+`eventually_le_lScale_rpow`, `shiftCtx_relPos_neg_continuous` and `intervalIntegrable_ite_rpow`,
+formerly here, moved verbatim to `RowsBEnlAux.lean` (imported).
 
 `rowsBPlus_core` assumes `C₁ > 0` (the ball factor of `eq:occ`, positive in the paper; see the
 module docstring of `RowsB.lean`).
 
-Main declarations: `AvgCtx.bPair_le_bPlusPair`, `AvgCtx.jPair_le_bPair`, `rowsBPlus_core`.
+Main declarations: `AvgCtx.bPair_le_bPlusPair`, `AvgCtx.jPair_le_bPair`,
+`AvgCtx.bPlusPair_le_bPairEnl`, `rowsBPlus_core`.
 -/
 
 @[expose] public section
@@ -28,50 +35,6 @@ Main declarations: `AvgCtx.bPair_le_bPlusPair`, `AvgCtx.jPair_le_bPair`, `rowsBP
 namespace CoulombCutoff
 
 open MeasureTheory
-
-/-- `L^δ → ∞`: every constant is eventually below `L^δ`, `δ > 0`. -/
-theorem eventually_le_lScale_rpow (K : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → K ≤ lScale N ^ δ := by
-  have h : Filter.Tendsto (fun N : ℕ => (N : ℝ) ^ (δ / 42)) Filter.atTop Filter.atTop :=
-    (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop
-  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.1 (h.eventually_ge_atTop K)
-  refine ⟨N₀, fun N hN => ?_⟩
-  have h1 := hN₀ N hN
-  rw [lScale, ← Real.rpow_mul (Nat.cast_nonneg N)]
-  convert h1 using 2
-  ring
-
-/-- The relative path `s ↦ R_{-s}` of two characteristics is continuous. -/
-theorem shiftCtx_relPos_neg_continuous {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
-    (hφ : IsVlasovCharacteristic ω f φ) (χ : ℝ → ℝ) (g : ℝ → Phase → ℝ) (t : ℝ) (z z' : Phase) :
-    Continuous fun s : ℝ => (shiftCtx ω χ g f φ).relPos t (-s) z z' := by
-  have hpc : ∀ w : Phase, Continuous (fun s : ℝ => φ (t + s) t w) := fun w => by
-    have : Continuous (fun r : ℝ => φ r t w) :=
-      continuous_iff_continuousAt.2 fun r => (hφ.deriv t w r).continuousAt
-    exact this.comp (continuous_const.add continuous_id)
-  exact (continuous_fst.comp ((hpc z).comp continuous_neg)).sub
-    (continuous_fst.comp ((hpc z').comp continuous_neg))
-
-/-- The truncated kernel `s ↦ 1_{|R(s)| ≤ K} (ε + |R(s)|)^{-p}` (`p ≥ 0`, `ε > 0`) of a continuous
-path is interval integrable. -/
-theorem intervalIntegrable_ite_rpow {R : ℝ → Pos} (hR : Continuous R) {ε K p : ℝ} (hε : 0 < ε)
-    (hp : 0 ≤ p) (a b : ℝ) :
-    IntervalIntegrable (fun s => if ‖R s‖ ≤ K then (ε + ‖R s‖) ^ (-p) else 0) volume a b := by
-  have hq0 : ∀ s, 0 ≤ (if ‖R s‖ ≤ K then (ε + ‖R s‖) ^ (-p) else 0) := fun s => by
-    split_ifs
-    · exact Real.rpow_nonneg (by positivity) _
-    · exact le_rfl
-  have hqb : ∀ s, (if ‖R s‖ ≤ K then (ε + ‖R s‖) ^ (-p) else 0) ≤ ε ^ (-p) := fun s => by
-    split_ifs
-    · exact Real.rpow_le_rpow_of_nonpos hε (by linarith [norm_nonneg (R s)]) (by linarith)
-    · exact Real.rpow_nonneg hε.le _
-  have hqm : Measurable fun s => if ‖R s‖ ≤ K then (ε + ‖R s‖) ^ (-p) else 0 :=
-    Measurable.ite (measurableSet_le hR.measurable.norm measurable_const)
-      ((measurable_const.add hR.measurable.norm).pow_const _) measurable_const
-  rw [intervalIntegrable_iff]
-  exact Measure.integrableOn_of_bounded (M := ε ^ (-p)) (by simp)
-    hqm.aestronglyMeasurable (Filter.Eventually.of_forall fun s => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (hq0 s)]; exact hqb s)
 
 /-- **`B_{ik} ≤ B^+_{ik}`** (rev3 L1006-1008, Q16; B.3.4): for a continuous relative path,
 `C ≥ 0`, `ε, m > 0`. -/
@@ -130,6 +93,39 @@ theorem AvgCtx.jPair_le_bPair (c : AvgCtx) {Cb ε : ℝ} (hCb : 0 ≤ Cb) (hε :
           else 0)) := mul_le_mul_of_nonneg_left hI hJ0
     _ = _ := by rw [div_eq_mul_inv m ε]; ring
 
+/-- **`B^+_{ik} ≤ B⁺_{ik}` with the constant doubled** (rev3 L1006-1008 and L959; B.3.4): the
+smooth majorant `χ(|R|/(4m)) (ε² + |R|²)⁻¹` is at most `2 · 1_{|R| ≤ 8m} (ε + |R|)^{-2}`
+(`0 ≤ χ ≤ 1`, `χ = 0` on `[2, ∞)`, `(ε + r)² ≤ 2 (ε² + r²)`), for a continuous relative path,
+`C ≥ 0`, `ε, m > 0`. -/
+theorem AvgCtx.bPlusPair_le_bPairEnl (c : AvgCtx) (hχ : IsCutoffProfile c.χ) {Cb ε : ℝ}
+    (hCb : 0 ≤ Cb) (hε : 0 < ε) (N : ℕ) {m : ℝ} (hm : 0 < m) (t : ℝ) (z z' : Phase)
+    (hc : Continuous fun s : ℝ => c.relPos t (-s) z z') :
+    c.bPlusPair Cb ε N m t z z' ≤ c.bPairEnl (2 * Cb) ε N m t z z' := by
+  unfold AvgCtx.bPlusPair AvgCtx.bPairEnl
+  rw [show 2 * Cb / (N : ℝ) = Cb / N * 2 by ring, mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  rw [← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_mono_on hm.le ?_
+    ((intervalIntegrable_ite_rpow hc hε (by norm_num : (0 : ℝ) ≤ 2) _ _).const_mul 2) fun s _ => ?_
+  · have hχc : Continuous c.χ := hχ.contDiff.continuous
+    refine Continuous.intervalIntegrable ?_ _ _
+    refine (hχc.comp (hc.norm.div_const _)).mul ?_
+    exact (continuous_const.add (hc.norm.pow 2)).inv₀ fun s =>
+      (add_pos_of_pos_of_nonneg (pow_pos hε 2) (sq_nonneg _)).ne'
+  · set r := ‖c.relPos t (-s) z z'‖ with hr
+    have hr0 : 0 ≤ r := norm_nonneg _
+    have hq : 0 < ε ^ 2 + r ^ 2 := by positivity
+    split_ifs with h
+    · rw [Real.rpow_neg (by positivity), Real.rpow_two]
+      have h1 : (ε ^ 2 + r ^ 2)⁻¹ ≤ 2 * ((ε + r) ^ 2)⁻¹ := by
+        rw [← div_eq_mul_inv, le_div_iff₀ (by positivity), inv_mul_eq_div,
+          div_le_iff₀ hq]
+        nlinarith [sq_nonneg (ε - r)]
+      calc c.χ (r / (4 * m)) * (ε ^ 2 + r ^ 2)⁻¹ ≤ 1 * (ε ^ 2 + r ^ 2)⁻¹ :=
+            mul_le_mul_of_nonneg_right (hχ.le_one _) (inv_nonneg.2 hq.le)
+        _ ≤ 2 * ((ε + r) ^ 2)⁻¹ := by rw [one_mul]; exact h1
+    · rw [hχ.eq_zero _ (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul, mul_zero]
+
 /-- **Row bound for the majorant `B^+`** (rev3 L966-979, R3.3.4; B.3.4): for every `C > 0`, ball
 factor `C₁ > 0` and `C₂`, every `σ > 0` and `A ≥ 1` there are `C_σ`, `N₀` such that for `N ≥ N₀`,
 every solution and `t ∈ [0, T]`, outside `μ_t^{⊗N}`-(outer) probability `e^{-A p}`,
@@ -144,8 +140,8 @@ the row with bound `b ≲ m/(N m ε)`, mean `≲ m` by spatial integration (`eq:
 `≲ m M`; dyadic speeds `r ∈ [L^{-5}, 1]`: `min(p, N η³ r³)` neighbours (binomial tails, `N m³ ≪ 1`,
 for the `p`), each `≲ 1/(N ε r)`, and `min(p, N η³ r³)/r ≤ p^{2/3}(N η³)^{1/3}`; finally
 `M + p^{2/3}(N η³)^{1/3}/(N m ε) ≲ M_1` by the exponent arithmetic of B.2.11
-(`largecost_inequalities`). RISK: high (probabilistic row bound; conditional Bernstein over the
-row, binomial tails, dyadic decomposition in the speed). -/
+(`largecost_inequalities`). Lean proof: `B^+_{ik} ≤ B⁺_{ik}` with the constant `2C`
+(`AvgCtx.bPlusPair_le_bPairEnl`) and `rowsBEnl_core`, which carries out this route. -/
 theorem rowsBPlus_core :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ Cb : ℝ, 0 < Cb →
@@ -157,6 +153,22 @@ theorem rowsBPlus_core :
           ¬ ∀ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
                 (cutoffScale β N) (mLong β κ N) t Z i ≤
               Cσ * lScale N ^ σ * (mLong β κ N * M1Long β N)} := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb C₁ C₂ hC₁ σ hσ A hA
+  obtain ⟨Cσ, N₀, H⟩ := rowsBEnl_core ω T β c κ W n fin ϕ Cg hD χ hχ (2 * Cb) (by positivity)
+    C₁ C₂ hC₁ σ hσ A hA
+  refine ⟨Cσ, max N₀ 1, fun f φ hsol N hN t ht => ?_⟩
+  have hN0 : N₀ ≤ N := (le_max_left _ _).trans hN
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast hN1
+  refine (measure_mono ?_).trans (H f φ hsol N hN0 t ht)
+  rintro Z ⟨hocc, hnot⟩
+  refine ⟨hocc, fun hB => hnot fun i => le_trans ?_ (hB i)⟩
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  have hε : 0 < cutoffScale β N := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < mLong β κ N := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hχ' : IsCutoffProfile cx.χ := hχ
+  unfold AvgCtx.bPlusRow AvgCtx.bRowEnl
+  exact Finset.sum_le_sum fun k _ => cx.bPlusPair_le_bPairEnl hχ' hCb.le hε N hm t (Z i) (Z k)
+    (shiftCtx_relPos_neg_continuous hsol.characteristic χ _ t _ _)
 
 end CoulombCutoff

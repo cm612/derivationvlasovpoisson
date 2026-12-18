@@ -14,8 +14,8 @@ Pieces of the proofs of `quadrows_bound` (rev3 L992-998) and `H_row_bound` (rev3
   nonnegativity, joint measurability, `J⁺ ≤ (m/ε) B⁺`;
 * the analytic inputs, stated as separate leaves: `eq:bj` for the enlarged kernels
   (`bjEnl_row_one`, `bjEnl_row_two_b`, `bjEnl_row_two_B`; rev3 L959 "we use the same estimates
-  with any fixed enlargement of the support") and `eq:rowsB` for the enlarged rows
-  (`rowsBEnl_core`);
+  with any fixed enlargement of the support"); `eq:rowsB` for the enlarged rows
+  (`rowsBEnl_core`) is in `RowsBEnl.lean` (imported through `RowsB`);
 * `qr_scales`: the power-counting consequences of `eq:largecost` used here, in terms of
   `q = L^c`;
 * the expectation of the expanded square over ordered pairs and triples of distinct labels
@@ -23,8 +23,8 @@ Pieces of the proofs of `quadrows_bound` (rev3 L992-998) and `H_row_bound` (rev3
   (`qr_sq_sum_eq`), the incident sums (`qr_incident_three`, `qr_incident_two`) and their
   combination with Lemma 10 (`qr_sq_rows_event`, via `exp_event_le` = `disjoint_tuples_bound`).
 
-Main declarations: `bjEnl_row_one`, `bjEnl_row_two_b`, `bjEnl_row_two_B`, `rowsBEnl_core`,
-`qr_scales`, `qr_sq_rows_event`.
+Main declarations: `bjEnl_row_one`, `bjEnl_row_two_b`, `bjEnl_row_two_B`, `qr_scales`,
+`qr_sq_rows_event`.
 -/
 
 @[expose] public section
@@ -253,31 +253,6 @@ theorem bjEnl_row_two_B :
   obtain ⟨Cσ, N₀, h⟩ := bjR_row_two_B 8 ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
   exact ⟨Cσ, N₀, fun f φ hsol N hN t ht =>
     mul_rowNorm_sq_le _ _ fun z => h f φ hsol N hN t ht z⟩
-
-/-- **Row bound for the enlarged `B⁺`** (rev3 L966-979 with L959; B.3.4): for every `C > 0`, ball
-factor `C₁ > 0` and `C₂`, `σ > 0` and `A ≥ 1` there are `C_σ`, `N₀` such that for `N ≥ N₀`, every
-solution and `t ∈ [0, T]`, outside `μ_t^{⊗N}`-(outer) probability `e^{-A p}`, `eq:occ` implies
-`B⁺_i ≤ C_σ L^σ m M_1` for all `i` (`B⁺ = bPairEnl`, support `|R| ≤ 8m`).
-
-SORRY LEAF, risk H. Informal proof: verbatim the proof of `rowsBPlus_core` (whose informal proof
-already uses the support `|R| ≤ 8m`): `eq:projection` and dyadic summation give
-`B⁺_{ik}/m ≲ min(M, 1/(N m ε |u|))`; fast pairs `|u| > 1` by conditional Bernstein
-(`bernstein_row_conditional`) with mean `≲ m` (`eq:two`); slow pairs `|u| ≤ 1` need
-`|R_0| ≲ m ≪ C₁ η`, so `eq:occ` applies (`O(log N)` neighbours below speed `L^{-5}`,
-`min(p, N η³ r³)` at dyadic speed `r`), and `M + p^{2/3}(N η³)^{1/3}/(N m ε) ≲ M_1`
-(`largecost_inequalities`). -/
-theorem rowsBEnl_core :
-    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
-    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ Cb : ℝ, 0 < Cb →
-    ∀ C₁ C₂ : ℝ, 0 < C₁ → ∀ σ : ℝ, 0 < σ → ∀ A : ℝ, 1 ≤ A → ∃ Cσ : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
-    ∀ N : ℕ, N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ParamExceptionalAt A (pLong β κ N) N (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
-        {Z : Config N | OccupationCondition β C₁ C₂ Z ∧
-          ¬ ∀ i, (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bRowEnl Cb
-                (cutoffScale β N) (mLong β κ N) t Z i ≤
-              Cσ * lScale N ^ σ * (mLong β κ N * M1Long β N)} := by
-  sorry
 
 /-! ### Power counting -/
 
