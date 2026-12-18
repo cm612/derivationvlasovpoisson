@@ -5,6 +5,10 @@ public import Mathlib.Probability.Process.FiniteDimensionalLaws
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Measure.LevyConvergence
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.PartitionOfUnity
 
 /-!
 # Auxiliary lemmas for Gaussian processes on `C([0,T], H)` (infrastructure I7)
@@ -32,6 +36,26 @@ namespace CoulombCutoff
 
 open MeasureTheory ProbabilityTheory Filter Topology
 
+/-- **Median of a real Gaussian law** (B.I7.4 helper): `N(m, v)` gives mass at least `1/2` to
+each of the half-lines `[m, ∞)` and `(-∞, m]` (symmetry `x ↦ 2m - x`, Diracs included). -/
+theorem half_le_gaussianReal_Ici_Iic (m : ℝ) (v : NNReal) :
+    (1 / 2 : ENNReal) ≤ gaussianReal m v (Set.Ici m) ∧
+      (1 / 2 : ENNReal) ≤ gaussianReal m v (Set.Iic m) := by
+  have hsymm : (gaussianReal m v).map (fun x => 2 * m - x) = gaussianReal m v := by
+    rw [gaussianReal_map_const_sub]; congr 1; ring
+  have heq : gaussianReal m v (Set.Ici m) = gaussianReal m v (Set.Iic m) := by
+    conv_lhs => rw [← hsymm]
+    rw [Measure.map_apply (by fun_prop) measurableSet_Ici]
+    congr 1; ext x; simp only [Set.mem_preimage, Set.mem_Ici, Set.mem_Iic]
+    constructor <;> intro h <;> linarith
+  have hsum : (1 : ENNReal) ≤ gaussianReal m v (Set.Iic m) * 2 := by
+    calc (1 : ENNReal) = gaussianReal m v Set.univ := measure_univ.symm
+      _ = gaussianReal m v (Set.Iic m ∪ Set.Ici m) := by rw [Set.Iic_union_Ici]
+      _ ≤ gaussianReal m v (Set.Iic m) + gaussianReal m v (Set.Ici m) := measure_union_le _ _
+      _ = gaussianReal m v (Set.Iic m) * 2 := by rw [heq, mul_two]
+  have h := ENNReal.div_le_of_le_mul hsum
+  exact ⟨heq ▸ h, h⟩
+
 /-- **Limits of Gaussian real random variables are Gaussian** (B.I7.4; risk M). If `f n → g`
 pointwise on a probability space and every `f n` has a Gaussian law `N(m_n, v_n)` (possibly
 degenerate), then `g` has a Gaussian law. Informal proof: the characteristic functions
@@ -41,12 +65,130 @@ for some `v ∈ [0,∞)`; then `exp(i m_n ξ) → φ(ξ) e^{v ξ²/2}` for all `
 (a sequence of characters of `ℝ` converging pointwise to a function bounded away from `0` near `0`
 has bounded, hence convergent, frequencies), so `φ(ξ) = exp(i m ξ - v ξ²/2)` and `g ~ N(m, v)`
 (Lévy uniqueness, Mathlib `Measure.ext_of_charFun`). Reference: Kallenberg, Foundations of Modern
-Probability, Ch. 5 (Gaussian limits); Dudley, Real Analysis and Probability, Thm 9.3.7. -/
+Probability, Ch. 5 (Gaussian limits); Dudley, Real Analysis and Probability, Thm 9.3.7.
+Lean route (avoids the convergence of the frequencies): the laws are tight
+(`isTightMeasureSet_of_tendsto_charFun`), so the medians `m_n` of `N(m_n, v_n)` are bounded
+(`half_le_gaussianReal_Ici_Iic`); `|φ_n(t₀)| = e^{-v_n t₀²/2} → |φ(t₀)| > 1/2` bounds `v_n`;
+along a convergent subsequence `(m_n, v_n) → (m, v)` (Bolzano-Weierstrass) the characteristic
+functions converge to that of `N(m, v)`, which is therefore the law of `g`. -/
 theorem isGaussian_map_of_tendsto {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] {f : ℕ → Ω → ℝ} {g : Ω → ℝ} (hf : ∀ n, Measurable (f n))
     (hG : ∀ n, IsGaussian (μ.map (f n)))
     (hlim : ∀ ω, Tendsto (fun n => f n ω) atTop (𝓝 (g ω))) : IsGaussian (μ.map g) := by
-  sorry
+  have hg : Measurable g := measurable_of_tendsto_metrizable hf (tendsto_pi_nhds.2 hlim)
+  have : ∀ n, IsProbabilityMeasure (μ.map (f n)) := fun n =>
+    (Measure.isProbabilityMeasure_map_iff (hf n).aemeasurable).2 inferInstance
+  have : IsProbabilityMeasure (μ.map g) := (Measure.isProbabilityMeasure_map_iff hg.aemeasurable).2 inferInstance
+  have hexp : ∀ t : ℝ, Continuous fun x : ℝ => Complex.exp (t * x * Complex.I) := fun t => by
+    fun_prop
+  -- convergence of the characteristic functions (dominated convergence)
+  have hchar : ∀ t : ℝ, Tendsto (fun n => charFun (μ.map (f n)) t) atTop
+      (𝓝 (charFun (μ.map g) t)) := by
+    intro t
+    simp only [charFun_apply_real]
+    rw [integral_map hg.aemeasurable (hexp t).aestronglyMeasurable]
+    simp_rw [integral_map (hf _).aemeasurable (hexp t).aestronglyMeasurable]
+    refine tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ))
+      (fun n => ((hexp t).measurable.comp (hf n)).aestronglyMeasurable) (integrable_const 1)
+      (fun n => ae_of_all _ fun ω => ?_) (ae_of_all _ fun ω => ?_)
+    · rw [Complex.norm_exp]; simp
+    · exact ((hexp t).tendsto _).comp (hlim ω)
+  -- the parameters
+  obtain ⟨m, v, hGn⟩ : ∃ (m : ℕ → ℝ) (v : ℕ → NNReal),
+      ∀ n, μ.map (f n) = gaussianReal (m n) (v n) :=
+    ⟨_, _, fun n => IsGaussian.eq_gaussianReal _ (hG n)⟩
+  -- tightness bounds the means
+  have hT := isTightMeasureSet_of_tendsto_charFun (μ := fun n => μ.map (f n))
+    (continuous_charFun (μ := μ.map g)).continuousAt hchar
+  obtain ⟨K, hK, hKμ⟩ :=
+    isTightMeasureSet_iff_exists_isCompact_measure_compl_le.1 hT (1 / 4) (by norm_num)
+  obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall 0
+  have hmR : ∀ n, |m n| ≤ R := by
+    intro n
+    have hKn : μ.map (f n) Kᶜ ≤ 1 / 4 := hKμ _ ⟨n, rfl⟩
+    have hq : (1 / 4 : ENNReal) < 1 / 2 := by
+      rw [one_div, one_div]; exact ENNReal.inv_lt_inv.2 (by norm_num)
+    obtain ⟨h1, h2⟩ := half_le_gaussianReal_Ici_Iic (m n) (v n)
+    rw [← hGn] at h1 h2
+    rw [abs_le]
+    constructor
+    · by_contra hlt
+      push Not at hlt
+      have hsub : Set.Iic (m n) ⊆ Kᶜ := by
+        intro x hx hxK
+        have := hR hxK
+        rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at this
+        have := neg_abs_le x
+        simp only [Set.mem_Iic] at hx
+        linarith
+      exact absurd (h2.trans ((measure_mono hsub).trans hKn)) (not_le.2 hq)
+    · by_contra hlt
+      push Not at hlt
+      have hsub : Set.Ici (m n) ⊆ Kᶜ := by
+        intro x hx hxK
+        have := hR hxK
+        rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at this
+        have := le_abs_self x
+        simp only [Set.mem_Ici] at hx
+        linarith
+      exact absurd (h1.trans ((measure_mono hsub).trans hKn)) (not_le.2 hq)
+  -- the modulus of the characteristic function bounds the variances
+  have h0 : charFun (μ.map g) 0 = 1 := by simp [charFun_zero]
+  obtain ⟨δ, hδ, hδc⟩ := Metric.continuousAt_iff.1
+    (continuous_charFun (μ := μ.map g)).continuousAt (1 / 2) (by norm_num)
+  set t0 : ℝ := δ / 2 with ht0
+  have ht0pos : 0 < t0 := by positivity
+  have hφt0 : 1 / 2 < ‖charFun (μ.map g) t0‖ := by
+    have := hδc (x := t0) (by rw [Real.dist_eq, sub_zero, abs_of_pos ht0pos]; linarith)
+    rw [h0, dist_eq_norm] at this
+    have h3 := norm_sub_norm_le (1 : ℂ) (charFun (μ.map g) t0)
+    rw [norm_sub_rev] at this
+    simp only [norm_one] at h3
+    linarith
+  have hev : ∀ᶠ n in atTop, 1 / 2 < ‖charFun (μ.map (f n)) t0‖ :=
+    (hchar t0).norm.eventually (lt_mem_nhds hφt0)
+  have hvB : ∀ᶠ n in atTop, (v n : ℝ) ≤ 2 / t0 ^ 2 := by
+    filter_upwards [hev] with n hn
+    rw [hGn, charFun_gaussianReal, Complex.norm_exp] at hn
+    have hre : (↑t0 * ↑(m n) * Complex.I - ↑↑(v n) * ↑t0 ^ 2 / 2 : ℂ).re =
+        -((v n : ℝ) * t0 ^ 2 / 2) := by
+      simp [Complex.sub_re, Complex.mul_re, pow_two]
+    rw [hre] at hn
+    have ha : (v n : ℝ) * t0 ^ 2 / 2 < 1 := by
+      have h4 := Real.add_one_le_exp ((v n : ℝ) * t0 ^ 2 / 2)
+      have h5 : Real.exp ((v n : ℝ) * t0 ^ 2 / 2) * Real.exp (-((v n : ℝ) * t0 ^ 2 / 2)) = 1 := by
+        rw [← Real.exp_add]; simp
+      nlinarith [Real.exp_pos ((v n : ℝ) * t0 ^ 2 / 2)]
+    rw [le_div_iff₀ (by positivity)]
+    linarith
+  -- Bolzano-Weierstrass
+  have hbdd : Bornology.IsBounded (Set.Icc (-R) R ×ˢ Set.Icc (0 : ℝ) (2 / t0 ^ 2)) :=
+    (Metric.isBounded_Icc _ _).prod (Metric.isBounded_Icc _ _)
+  have hfreq : ∃ᶠ n in atTop, (m n, (v n : ℝ)) ∈ Set.Icc (-R) R ×ˢ Set.Icc (0 : ℝ) (2 / t0 ^ 2) := by
+    refine (hvB.mono fun n hn => ?_).frequently
+    exact ⟨abs_le.1 (hmR n), (v n).2, hn⟩
+  obtain ⟨a, -, φ, hφ, hlimφ⟩ := tendsto_subseq_of_frequently_bounded hbdd hfreq
+  have ha2 : 0 ≤ a.2 :=
+    ge_of_tendsto' ((continuous_snd.tendsto a).comp hlimφ) fun k => (v (φ k)).2
+  have hext : charFun (μ.map g) = charFun (gaussianReal a.1 a.2.toNNReal) := by
+    funext t
+    have h1 := (hchar t).comp hφ.tendsto_atTop
+    have hc : Continuous fun p : ℝ × ℝ =>
+        Complex.exp ((t : ℂ) * (p.1 : ℂ) * Complex.I - (p.2 : ℂ) * (t : ℂ) ^ 2 / 2) :=
+      Complex.continuous_exp.comp
+        (((continuous_const.mul (Complex.continuous_ofReal.comp continuous_fst)).mul
+          continuous_const).sub
+          (((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const).div_const 2))
+    have h3 := (hc.tendsto a).comp hlimφ
+    have h2 : Tendsto (fun k => charFun (μ.map (f (φ k))) t) atTop
+        (𝓝 (charFun (gaussianReal a.1 a.2.toNNReal) t)) := by
+      rw [charFun_gaussianReal, Real.coe_toNNReal _ ha2]
+      refine h3.congr fun k => ?_
+      rw [hGn, charFun_gaussianReal]
+      rfl
+    exact tendsto_nhds_unique h1 h2
+  rw [Measure.ext_of_charFun hext]
+  infer_instance
 
 /-- **Finite-dimensional approximation of functionals on the path space** (B.I7.4; risk M). Every
 continuous linear functional `L` on `C([0,T], H)` is the pointwise limit of functionals
@@ -63,7 +205,84 @@ theorem exists_tendsto_finiteDim_approx {H : Type*} [NormedAddCommGroup H] [Norm
     ∃ (I : ℕ → Finset (Set.Icc (0 : ℝ) T)) (Λ : ∀ n, (I n → H) →L[ℝ] ℝ),
       ∀ x : C(Set.Icc (0 : ℝ) T, H),
         Tendsto (fun n => Λ n (fun t : I n => x t)) atTop (𝓝 (L x)) := by
-  sorry
+  -- a finite `1/(n+1)`-net and a partition of unity subordinate to the balls around it
+  have hnet : ∀ n : ℕ, ∃ (J : Finset (Set.Icc (0 : ℝ) T))
+      (ρ : PartitionOfUnity J (Set.Icc (0 : ℝ) T) Set.univ),
+      ρ.IsSubordinate (fun s : J => Metric.ball (s : Set.Icc (0 : ℝ) T) (1 / ((n : ℝ) + 1))) := by
+    intro n
+    obtain ⟨J, -, hJ⟩ := isCompact_univ.elim_nhds_subcover
+      (fun s : Set.Icc (0 : ℝ) T => Metric.ball s (1 / ((n : ℝ) + 1)))
+      (fun s _ => Metric.ball_mem_nhds s (by positivity))
+    obtain ⟨ρ, hρ⟩ := PartitionOfUnity.exists_isSubordinate isClosed_univ
+      (fun s : J => Metric.ball (s : Set.Icc (0 : ℝ) T) (1 / ((n : ℝ) + 1)))
+      (fun _ => Metric.isOpen_ball) (by
+        intro y hy
+        have := hJ hy
+        simp only [Set.mem_iUnion] at this ⊢
+        obtain ⟨s, hs, hys⟩ := this
+        exact ⟨⟨s, hs⟩, hys⟩)
+    exact ⟨J, ρ, hρ⟩
+  choose J ρ hρ using hnet
+  -- the interpolation operators `v ↦ ∑_s ρ_s • v_s`
+  have hP : ∀ n, ∃ P : (J n → H) →L[ℝ] C(Set.Icc (0 : ℝ) T, H),
+      ∀ v t, P v t = ∑ s, ρ n s t • v s := by
+    intro n
+    let Pl : (J n → H) →ₗ[ℝ] C(Set.Icc (0 : ℝ) T, H) :=
+      { toFun := fun v => ⟨fun t => ∑ s, ρ n s t • v s,
+          continuous_finsetSum _ fun s _ => (ρ n s).continuous.smul continuous_const⟩
+        map_add' := fun v w => by
+          ext t; simp [Finset.sum_add_distrib, smul_add]
+        map_smul' := fun c v => by
+          ext t; simp [Finset.smul_sum, smul_comm c] }
+    refine ⟨Pl.mkContinuous (Fintype.card (J n)) ?_, fun v t => rfl⟩
+    intro v
+    refine (ContinuousMap.norm_le _ (by positivity)).2 fun t => ?_
+    show ‖∑ s, ρ n s t • v s‖ ≤ _
+    refine (norm_sum_le _ _).trans ?_
+    have hle : ∀ s : J n, ‖ρ n s t • v s‖ ≤ ‖v‖ := by
+      intro s
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ((ρ n).nonneg s t)]
+      exact (mul_le_of_le_one_left (norm_nonneg _) ((ρ n).le_one s t)).trans (norm_le_pi_norm v s)
+    refine (Finset.sum_le_sum fun s _ => hle s).trans ?_
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  choose P hPv using hP
+  refine ⟨J, fun n => L.comp (P n), fun x => ?_⟩
+  have hconv : Tendsto (fun n => P n (fun t : J n => x t)) atTop (𝓝 x) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    obtain ⟨δ, hδ, hxδ⟩ := Metric.uniformContinuous_iff.1
+      (CompactSpace.uniformContinuous_of_continuous x.continuous) (ε / 2) (by positivity)
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt hδ
+    refine ⟨N, fun n hn => ?_⟩
+    have hn' : 1 / ((n : ℝ) + 1) < δ := by
+      refine lt_of_le_of_lt ?_ hN
+      gcongr
+    refine lt_of_le_of_lt ((ContinuousMap.dist_le (C := ε / 2) (by positivity)).2 fun t => ?_) (by linarith)
+    rw [dist_eq_norm, hPv]
+    have hsum : ∑ s, ρ n s t = 1 := by
+      have := (ρ n).sum_eq_one (Set.mem_univ t)
+      rwa [finsum_eq_sum_of_fintype] at this
+    have heq : ∑ s, ρ n s t • x s - x t = ∑ s, ρ n s t • (x s - x t) := by
+      simp_rw [smul_sub]
+      rw [Finset.sum_sub_distrib, ← Finset.sum_smul, hsum, one_smul]
+    rw [heq]
+    refine (norm_sum_le _ _).trans ?_
+    have key : ∀ s : J n, ‖ρ n s t • (x s - x t)‖ ≤ ρ n s t * (ε / 2) := by
+      intro s
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ((ρ n).nonneg s t)]
+      by_cases h0 : ρ n s t = 0
+      · simp [h0]
+      · have ht : t ∈ Metric.ball (s : Set.Icc (0 : ℝ) T) (1 / ((n : ℝ) + 1)) :=
+          hρ n s (subset_tsupport _ h0)
+        refine mul_le_mul_of_nonneg_left ?_ ((ρ n).nonneg s t)
+        rw [← dist_eq_norm]
+        refine (hxδ ?_).le
+        rw [Metric.mem_ball] at ht
+        rw [dist_comm]; exact ht.trans hn'
+    refine (Finset.sum_le_sum fun s _ => key s).trans ?_
+    rw [← Finset.sum_mul, hsum, one_mul]
+  have := (L.continuous.tendsto x).comp hconv
+  exact this
 
 /-- **The Borel `σ`-algebra of `C([0,T], H)` is generated by the evaluations** (B.I7.4).
 Informal proof: `C([0,T], H)` is a separable metric space (`ContinuousMap.instSeparableSpace`), so
