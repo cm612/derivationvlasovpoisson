@@ -264,3 +264,13 @@ definition used by the headline statements changed. Entries that were missing, a
 - Cosmetic: A.I2.4 `vlasovFlow_measurePreserving`, `particleFlow_measurePreserving` gained type
   ascriptions on `volume` (same instance, 78269fc); A.S3.1 `disjoint_tuples_bound` renamed unused
   hypotheses `_hwm`, `_hn` (types unchanged, 62a75d3).
+
+### 2026-12-18 — Phase 4 note: stale recorded axioms in oleans
+
+`#print axioms CoulombCutoff.norm_kernelConv_sub_cutoffConv_le` (Infra/Potential/CutoffError) reports
+`sorryAx`, although no constant reachable from it has a sorry (`sorry_leaves.py`: 0 leaves) and the
+source has none. With the module system, imported theorem bodies are not visible; the axioms of a
+theorem are recorded when its module is compiled, so an olean compiled against an older upstream
+state keeps a stale `sorryAx`. This over-reports (never hides) sorries. Phase 4 must do a clean
+full rebuild before the axiom audit of the headline theorems; until then `sorry_leaves.py` is the
+reference for leaf counts.
