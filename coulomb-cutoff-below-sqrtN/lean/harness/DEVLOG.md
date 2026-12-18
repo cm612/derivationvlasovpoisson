@@ -214,3 +214,12 @@ defined in ProofPaths.lean (downstream of ThirdParticle.lean). The prover had ad
 renamed to the frozen name. Sole consumer `paths_of_section5` updated. Open for review: the leaf
 `ThirdParticleDetStatement` is to be checked against the extended range of the prover's
 decomposition.
+
+### 2026-12-18 — §7 `hNegPairing_linFluctElement` (B.1.13) moved FluctDefs.lean → S7Fluct/PairingIdentity.lean (orchestrator)
+
+Frozen name and statement unchanged (checked verbatim). Its proof needs the H^{-r} pairing
+representation and the Fourier side of `linFluctElement` (ConvergenceAux, Adjoint), all downstream
+of `Long/S1Intro/FluctDefs.lean`; the only consumer is `S7Fluct/OneParticle.lean`, which now imports
+the new file. Proved there from two leaves (`linFluctFourier_memLp`, M-H;
+`linFluctPairing_eq_fourier_integral`, H). Note: the statement holds for `r > 3` only because
+`adjoint_bounds` gives a sup bound on `b_0^{t,cos⟨ξ,·⟩}` independent of `ξ`.

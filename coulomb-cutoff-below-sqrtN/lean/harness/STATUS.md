@@ -72,7 +72,7 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.1.11 |  | dirac_mem_hneg_of_three_lt | CoulombCutoff/Long/S1Intro/DiracSobolev.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | B.1.11 |  | dirac_memLp_hneg_iff | CoulombCutoff/Long/S1Intro/DiracSobolev.lean:42 | M | SKELETON | L0 | 0 |  |  |
 | B.1.13 |  | linFluctFourier_zero | CoulombCutoff/Long/S1Intro/FluctDefs.lean:102 | L | SKELETON | L0 | 0 |  |  |
-| B.1.13 |  | hNegPairing_linFluctElement | CoulombCutoff/Long/S1Intro/FluctDefs.lean:112 | L | SKELETON | L0 | 0 |  |  |
+| B.1.13 |  | hNegPairing_linFluctElement | CoulombCutoff/Long/S7Fluct/PairingIdentity.lean | L | SKELETON | L0 | 0 |  |  |
 | B.1.9 |  | manytests_bound | CoulombCutoff/Long/S1Intro/ManyTests.lean:29 | L | SKELETON | L0 | 0 |  |  |
 | B.1.2 |  | remark2i_values | CoulombCutoff/Long/S1Intro/Remark2i.lean:37 | M | SKELETON | L0 | 0 |  |  |
 | B.1.2 |  | remark2i_dispersion | CoulombCutoff/Long/S1Intro/Remark2i.lean:56 | M | SKELETON | L0 | 0 |  |  |

@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S7Fluct.Shear
 public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
 public import CoulombCutoff.Infra.Fluct.IidCLT
 public import CoulombCutoff.Infra.Fluct.IidMoments
+public import CoulombCutoff.Long.S7Fluct.PairingIdentity
 
 /-!
 # The one-particle summands of `𝒴_N` and `𝒴^♯_N` (rev3 §7)

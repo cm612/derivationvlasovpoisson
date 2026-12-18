@@ -37,11 +37,12 @@ Differs from the paper: the solution operator is a hypothesis (`IsAdjointFamily`
 `choose`; existence is the paper's claim L2189-2205 (A.S5.9 for rev4 data), uniqueness (also
 claimed there) makes every such family agree on `C²_b` data, which is what makes
 `ξ ↦ b_0^{t,cos⟨ξ,·⟩}` measurable. The consistency of `linFluctElement` with the duality
-definition is `hNegPairing_linFluctElement` (stated, `sorry`).
+definition is `hNegPairing_linFluctElement`, stated and proved in
+`Long/S7Fluct/PairingIdentity.lean` (moved there, DEVLOG 2026-12-18).
 
 Main declarations: `pairEncounterCount`, `encounterCount_eq_pairEncounterCount`,
 `IsAdjointFamily`, `cosTest`, `sinTest`, `linFluctPairing`, `linFluctFourier`,
-`linFluctElement`, `linFluctFourier_zero`, `hNegPairing_linFluctElement`.
+`linFluctElement`, `linFluctFourier_zero`.
 -/
 
 @[expose] public section
@@ -103,20 +104,6 @@ theorem linFluctFourier_zero {ω T : ℝ} (hT : 0 ≤ T) {f : ℝ → Phase → 
     (hf : Integrable (f 0)) {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ}
     (hb : IsAdjointFamily ω f T b) {N : ℕ} (Z₀ : Config N) (ξ : Phase) :
     linFluctFourier f b 0 Z₀ ξ = fluctFourier f 0 Z₀ ξ := by
-  sorry
-
-/-- rev3 L302-310 ("We define the latter by duality"; B.1.13): `linFluctElement` represents
-`𝒴_N(t)`, i.e. its pairing with a smooth compactly supported real test function `φ` is
-`⟨𝒴_N(t), φ⟩ = ⟨𝒵_N(0), b_0^{t,φ}⟩`, for `r > 3`, `t ∈ [0, T]`, a long datum and its classical
-solution (linearity and uniqueness of the adjoint solutions, Fourier inversion). -/
-theorem hNegPairing_linFluctElement {r : ℝ} (hr : 3 < r) {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))
-    {T : ℝ} (hT : 0 < T) {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} (hfin : IsLongDatum W n fin)
-    {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f) (hf0 : f 0 = fin)
-    {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ} (hb : IsAdjointFamily ω f T b)
-    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) {φ : Phase → ℝ}
-    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) {N : ℕ}
-    (Z₀ : Config N) :
-    hNegPairing r (linFluctElement r f b t Z₀) φ = linFluctPairing f b t φ Z₀ := by
   sorry
 
 end CoulombCutoff
