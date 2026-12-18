@@ -1,0 +1,250 @@
+import CoulombCutoff.Long.S7Fluct.Repeat
+import CoulombCutoff.Long.S7Fluct.LinFluctAux
+import CoulombCutoff.Long.S2Law.Deduction
+import CoulombCutoff.Long.S4Pair.AssemblyAuxFlow
+
+/-!
+Scratch: planned decomposition of `Zn_sub_Yn_bound` (B.7.3). Every new lemma is `sorry`.
+-/
+
+namespace CoulombCutoff
+
+open MeasureTheory
+
+/-! ## Part A: the fluctuation analogue of `𝓡` and of Proposition 5 -/
+
+/-- `𝓡_b(t, Z) = -N⁻¹ ∑_{i<j} U^{K_ε}_t(z_i, z_j)`, `ψ_t = ∇_v b_t`, `μ_t = g_t dz` (rev3 L2216-2229:
+`-√N d/ds⟨𝒵_N(s), b_s⟩ = 𝓡_b + O(1)` by B.7.2). -/
+noncomputable def fluctRcalU (g b : ℝ → Phase → ℝ) {N : ℕ} (Kε : Pos → Pos) (t : ℝ)
+    (Z : Config N) : ℝ :=
+  -((N : ℝ)⁻¹ * pairwiseSum (UQ (vlasovMeasure g t) (vGrad b t) Kε) Z)
+
+/-- Exceptional set of the fluctuation analogue of `eq:fixed` (as `LogCorrectionBad`). -/
+def FluctCorrectionBad (g b : ℝ → Phase → ℝ) {N : ℕ} (Kε : Pos → Pos)
+    (P Q R : ℝ → Config N → ℝ) (β κ C c₁ A C₁ C₂ t : ℝ) : Set (Config N) :=
+  {Z | OccupationCondition β C₁ C₂ Z ∧
+    (lScale N ^ (-c₁) * pLong β κ N < |P t Z| ∨
+      C * A * pLong β κ N + R t Z < |fluctRcalU g b Kε t Z - Q t Z|)}
+
+/-- **Proposition 5 repeated for `-√N d/ds⟨𝒵_N(s), b_s⟩`** (rev3 L2228-2242): the statement of
+`LogCorrectionStatement` with `𝓡` replaced by `fluctRcalU g b K_ε`, uniformly over adjoint
+solutions `b` with `C²_b` bound `Λ` (constants chosen after `Λ`, before `f, b, N, K_ε`). -/
+def FluctCorrectionStatement : Prop :=
+  ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+  LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ Λ : ℝ,
+  ∃ C c₁ k : ℝ, ∃ N₀ : ℝ → ℝ → ℝ → ℕ, ∃ cR CR : ℝ → ℝ → ℝ → ℝ,
+    0 < c₁ ∧ (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+      ∃ P Q R : ℝ → Config N → ℝ,
+        Measurable (Function.uncurry R) ∧
+        (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N, 0 ≤ R t Z ∧ |Q t Z| + R t Z ≤ (N : ℝ) ^ k) ∧
+        (∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+          ∀ᵐ Z₀ ∂(volume : Measure (Config N)),
+            ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
+              IntervalIntegrable (fun r => Q r (Φ r Z₀)) volume s t ∧
+              P t (Φ t Z₀) - P s (Φ s Z₀) = ∫ r in s..t, Q r (Φ r Z₀)) ∧
+        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → N₀ A C₁ C₂ ≤ N →
+          ∃ G : Set (ℝ × Config N), MeasurableSet G ∧
+            ∀ t ∈ Set.Icc (0 : ℝ) T,
+              FluctCorrectionBad (referenceDensity ϕ Cg W fin φ N) b Kε P Q R β κ C c₁ A C₁ C₂ t ⊆
+                Prod.mk t ⁻¹' G ∧
+              Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+                  (Prod.mk t ⁻¹' G) ≤
+                ENNReal.ofReal (Real.exp (-(A * pLong β κ N)))) ∧
+        (∀ B Cs D : ℝ, 0 < B → 0 < Cs → 0 < D →
+          ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+            initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+                (∀ t ∈ Set.Icc (0 : ℝ) ts,
+                  logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
+                  ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
+                CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N <
+                  ∫ t in (0 : ℝ)..ts, R t (Φ t Z₀)} ≤
+              ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D)))
+
+/-- **A1 (H)**: the repetition of Proposition 5 (to be closed by the ψ-generic §4 chain, Part C). -/
+theorem fluct_correction : FluctCorrectionStatement := by
+  sorry
+
+/-! ## Part B: the deduction (rev3 L2242-2248) -/
+
+/-- **B1 (L)**: a uniform `C²_b` representative of `b^{t,ζ}` (`adjoint_bounds` + `adjoint_unique`). -/
+theorem adjointFamily_uniform_c2b :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∃ Cad : ℝ, 0 < Cad ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ, IsAdjointFamily ω f T b →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ζ : Phase → ℝ, IsC2Bounded 1 ζ →
+      ∃ bt : ℝ → Phase → ℝ, IsAdjointSolution ω f T t ζ bt ∧ AdjointC2b T Cad bt ∧
+        ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), b t ζ s = bt s := by
+  sorry
+
+/-- **B2 (L)**: `⟨𝒵_N(t) - 𝒴_N(t), ζ⟩ = N^{-1/2} (G(t) - G(0))`, `G(u) = √N ⟨𝒵_N(u), b_u⟩`. -/
+theorem fluct_pairing_sub_eq {ω T t : ℝ} {f : ℝ → Phase → ℝ} {ζ : Phase → ℝ}
+    {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ} {bt : ℝ → Phase → ℝ} (hT : 0 ≤ T)
+    (hbt : IsAdjointSolution ω f T t ζ bt) (h0 : b t ζ 0 = bt 0)
+    {N : ℕ} {Kε : Pos → Pos} {Φ : ℝ → Config N → Config N} (hΦ : IsParticleFlow Kε Φ)
+    (Z₀ : Config N) :
+    fluctPairing f ζ t (Φ t Z₀) - linFluctPairing f b t ζ Z₀ =
+      (N : ℝ) ^ (-(1 / 2 : ℝ)) * (fluctSum f bt t (Φ t Z₀) - fluctSum f bt 0 (Φ 0 Z₀)) := by
+  sorry
+
+/-- **B3 (L)**: along a trajectory `G(u) = fluctSum f b u (Φ_u Z₀)` has derivative `d(u)` with
+`|d + 𝓡_b| ≤ C` (B.7.2 at `Φ_u Z₀` and the group property `IsParticleFlow.long_facts`). -/
+theorem fluctSum_traj_deriv :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ Λ : ℝ, ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ Z₀ : Config N, ∀ s ∈ Set.Icc (0 : ℝ) T, ∃ d : ℝ,
+      HasDerivAt (fun u => fluctSum f b u (Φ u Z₀)) d s ∧
+      |d + fluctRcalU (referenceDensity ϕ Cg W fin φ N) b Kε s (Φ s Z₀)| ≤ C := by
+  sorry
+
+/-- **B4 (L)**: polynomial bound `|𝓡_b| ≤ C N^{1 + 2β} ≤ C N³` (`|U^Q| ≤ 4 Λ sup|Q|`,
+`|K_ε| ≲ ε^{-2}`, `β ≤ 14/25`). -/
+theorem fluctRcalU_poly_bound :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ Λ : ℝ, ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → Phase → ℝ, AdjointC2b T Λ b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
+      |fluctRcalU (referenceDensity ϕ Cg W fin φ N) b Kε t Z| ≤ C * (N : ℝ) ^ (3 : ℝ) := by
+  sorry
+
+/-- **B5 (L)**: deterministic integration off exceptional times (two applications of
+`sub_le_of_exceptional_times`). -/
+theorem fluct_increment_core {G G' pP Qt Rt : ℝ → ℝ} {E : Set ℝ}
+    {t a δ ρ L Lq η : ℝ} (ht : 0 ≤ t)
+    (hG : ∀ u ∈ Set.Icc (0 : ℝ) t, HasDerivAt G (G' u) u)
+    (hGL : ∀ u ∈ Set.Icc (0 : ℝ) t, |G' u| ≤ L)
+    (hQint : IntervalIntegrable Qt volume 0 t) (hP : pP t - pP 0 = ∫ r in (0 : ℝ)..t, Qt r)
+    (hQL : ∀ u ∈ Set.Icc (0 : ℝ) t, |Qt u| ≤ Lq)
+    (hRint : IntervalIntegrable Rt volume 0 t) (hR0 : ∀ u ∈ Set.Icc (0 : ℝ) t, 0 ≤ Rt u)
+    (hRbd : ∫ r in (0 : ℝ)..t, Rt r ≤ ρ)
+    (hE : MeasurableSet E) (hEη : volume E ≤ ENNReal.ofReal η) (hη : 0 ≤ η)
+    (hgood : ∀ u ∈ Set.Icc (0 : ℝ) t, u ∉ E → |G' u + Qt u| ≤ a + Rt u) (ha : 0 ≤ a)
+    (hP0 : |pP 0| ≤ δ) (hPt : |pP t| ≤ δ) :
+    |G t - G 0| ≤ 2 * δ + t * a + ρ + (L + Lq) * η := by
+  sorry
+
+/-- **B6 (M)**: the deduction (template `long_clause_one`). -/
+theorem zn_sub_yn_of_correction (hfl : FluctCorrectionStatement) :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ D : ℝ, 0 < D → ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ, IsAdjointFamily ω f T b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ζ : Phase → ℝ, IsC2Bounded 1 ζ →
+      initialLaw fin N {Z₀ |
+        C * (pLong β κ N / Real.sqrt N) <
+          |fluctPairing f ζ t (Φ t Z₀) - linFluctPairing f b t ζ Z₀|} ≤
+        ENNReal.ofReal (C * (N : ℝ) ^ (-D)) := by
+  sorry
+
+/-- The frozen statement follows (type check of the plan). -/
+example : type_of% @Zn_sub_Yn_bound := zn_sub_yn_of_correction fluct_correction
+
+/-! ## Part C: fluctuation-specific inputs of the ψ-generic §4 chain (`fluct_correction`) -/
+
+/-- The explicit derivative `√N d/ds⟨𝒵_N(s), b_s⟩ = ∑_i (ψ(z_i)·ΔF_i - 𝓛_s b_s(x_i)) +
+N ∫ f_s 𝓛_s b_s` (rev3 L2217-2220), `𝓛_s b_s = A_s = adjointSource`. -/
+noncomputable def fluctDerivLong (ω : ℝ) (f b : ℝ → Phase → ℝ) {N : ℕ} (Kε : Pos → Pos) (s : ℝ)
+    (Z : Config N) : ℝ :=
+  ∑ i, (inner ℝ (vGrad b s (Z i)) (particleForce Kε Z i - selfField ω f s (Z i).1) -
+      adjointSource ω f b s (Z i).1) +
+    (N : ℝ) * ∫ z, adjointSource ω f b s z.1 ∂(vlasovMeasure f s)
+
+/-- **C1 (M)**: the explicit derivative (chain rule along the flow, transport of `f`). -/
+theorem hasDNDerivAt_fluctDerivLong :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ Λ : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ Z : Config N,
+      HasDNDerivAt Φ (fun s' Z' => fluctSum f b s' Z') s Z (fluctDerivLong ω f b Kε s Z) := by
+  sorry
+
+/-- **C2 (L)**: `eq:replace` for the fluctuation: `|fluctDerivLong + 𝓡_b| ≤ C` at every
+configuration (C1 + B.7.2 + uniqueness of derivatives). -/
+theorem fluctDerivLong_add_RcalU_le :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ C₀ Λ : ℝ, ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N,
+      |fluctDerivLong ω f b Kε s Z + fluctRcalU (referenceDensity ϕ Cg W fin φ N) b Kε s Z| ≤ C := by
+  sorry
+
+/-- `∇_x b_s(z)`. -/
+noncomputable def xGrad (b : ℝ → Phase → ℝ) (s : ℝ) (z : Phase) : Pos :=
+  gradient (fun x : Pos => b s (x, z.2)) z.1
+
+/-- **C3 (M)**: `𝔇_0 ψ = -∇_x b_s` along the characteristics (rev3 L2232-2233). Route without
+`∇A` continuity: for `z_h = z + h(0, e)`, `m(u) = b_u(φ_{u,s} z_h) - b_u(φ_{u,s} z)` has
+`|m'(u)| ≤ ‖∇A‖ |X_h(u) - X(u)| ≤ C |h| |u - s|` (`hasDerivAt_along`, `src_c2`, `char_c2`), so
+`G(u) = ∇b_u(φ_{u,s} z) ∇φ_{u,s}(z)(0, e) = G(s) + O(|u - s|²)`; with
+`∇φ_{u,s}(z)(0, e) = ((u - s) e, e) + o(u - s)` (`flow_fderiv_hasDerivAt` after localisation, or
+the ODE directly) this gives `d/du ⟨ψ_u(φ_{u,s} z), e⟩ = -⟨∇_x b_s(z), e⟩` at `u = s`. -/
+theorem vGrad_hasDerivAt_along :
+    ∀ ω T : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ω ∈ ({1, -1} : Set ℝ) → 0 < T →
+    IsLongDatum W n fin → ∀ Λ : ℝ,
+    ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
+    ∀ φ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristic ω f φ →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+      HasDerivAt (fun u => vGrad b u (φ u s z)) (-xGrad b s z) s := by
+  sorry
+
+/-- **C4 (M)**: `ψ = ∇_v b` is jointly differentiable at every point of the window. Route: the
+pull-back `ψ̂(u, y) = ψ(u, φ_{u,0} y)` has the time partial `-∇_x b(u, φ_{u,0} y)` (C3 and
+`IsVlasovCharacteristic.comp`), jointly continuous (`b` jointly `C¹`), and is differentiable in `y`
+(`b_u ∈ C²`, `char_c2`), so `hasFDerivAt_uncurry_of_hasDerivAt_fst` applies; then
+`ψ(u, w) = ψ̂(u, φ_{0,u} w)` with `(u, w) ↦ φ_{0,u} w` jointly `C¹`
+(`IsVlasovCharacteristic.contDiff_one_initial`). No joint continuity of `∇²b` is needed. -/
+theorem vGrad_differentiableAt_window :
+    ∀ ω T : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ω ∈ ({1, -1} : Set ℝ) → 0 < T →
+    IsLongDatum W n fin → ∀ Λ : ℝ,
+    ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+      DifferentiableAt ℝ (fun q : ℝ × Phase => vGrad b q.1 q.2) (s, z) := by
+  sorry
+
+/-- `T_1 = ∑_i (b(z_i) - b(z̃_i) + ψ(z̃_i)·d_i)` (`eq:taylor` with `ℓ = b_s`, rev3 L2231). -/
+noncomputable def T1fluct (b : ℝ → Phase → ℝ) (t : ℝ) {N : ℕ} (Z Zt : Config N) : ℝ :=
+  ∑ i, (b t (Z i) - b t (Zt i) + inner ℝ (vGrad b t (Zt i)) ((Zt i).2 - (Z i).2))
+
+/-- The quadratic remainder `∑_i ((D_vψ)(z̃_i) e_i - (D_xψ)(z̃_i) d_i)·d_i` (`taylorRHS`, 2nd sum). -/
+noncomputable def quadFluct (b : ℝ → Phase → ℝ) (t : ℝ) {N : ℕ} (Zt : Config N)
+    (dv ev : Fin N → Pos) : ℝ :=
+  ∑ i, inner ℝ
+    (fderiv ℝ (fun v : Pos => vGrad b t ((Zt i).1, v)) (Zt i).2 (ev i) -
+      fderiv ℝ (fun x : Pos => vGrad b t (x, (Zt i).2)) (Zt i).1 (dv i))
+    (dv i)
+
+/-- **C5 (M)**: the Taylor identity with `ℓ = b` (rev3 L2231-2234; analogue of `taylor_identity`):
+`d/ds T_1 = fluctDerivLong(Z) - fluctDerivLong(Z̃) + quad`, i.e. `𝓡(Z) + 𝔇_N T_1 = 𝓡(Z̃) + quad`
+for `𝓡 = -fluctDerivLong` (the `𝔇_0 b = -A` values cancel since `x̃_i = x_i`). -/
+theorem fluct_taylor_identity {ω T Λ : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hsol : IsClassicalVPSolution ω f) (hchar : IsVlasovCharacteristic ω f φ)
+    {b : ℝ → Phase → ℝ} (hb : IsAdjointEquation ω f T b) (hbC : AdjointC2b T Λ b)
+    {N : ℕ} {Kε : Pos → Pos} (Φ : ℝ → Config N → Config N) (hΦ : IsParticleFlow Kε Φ)
+    (Z₀ : Config N) (Zt : ℝ → Config N) (t : ℝ) (ht : t ∈ Set.Ioo (-1 : ℝ) (T + 1))
+    (hx : ∀ᶠ s in nhds t, ∀ i, (Zt s i).1 = (Φ s Z₀ i).1) (hZt : DifferentiableAt ℝ Zt t)
+    (hψ : ∀ i, DifferentiableAt ℝ (fun p : ℝ × Phase => vGrad b p.1 p.2) (t, Zt t i)) :
+    HasDerivAt (fun s => T1fluct b s (Φ s Z₀) (Zt s))
+      (fluctDerivLong ω f b Kε t (Φ t Z₀) - fluctDerivLong ω f b Kε t (Zt t) +
+        quadFluct b t (Zt t) (fun i => (Zt t i).2 - (Φ t Z₀ i).2)
+          (fun i => deriv (fun s => (Zt s i).2) t - selfField ω f t (Zt t i).1)) t := by
+  sorry
+
+end CoulombCutoff
