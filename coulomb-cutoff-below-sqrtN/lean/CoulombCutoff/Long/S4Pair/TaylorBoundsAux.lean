@@ -8,6 +8,7 @@ public import CoulombCutoff.Long.S3Shift.DetAux
 public import CoulombCutoff.Long.S3Shift.Quadrows
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S2Law.LogDerivative
+public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 
 /-!
 # rev3 §4.4: pieces of the Taylor-remainder estimates (node B.4.11)
@@ -23,9 +24,10 @@ L1285-1311); no numbered statement is realised here.
   `|d_i| ≤ K/C_b · B_i`, `m |∑_{k≠i} A_{ik}| ≤ K/C_b · B_i`.
 * `taylor_partial_v_le`, `taylor_partial_x_le`: a partial derivative is bounded by the full one.
 * The decomposition of `∑_i B_i(|e_i| + B_i) ≪ p` (rev3 L1293-1305), with `r = L^{-10}`:
-  - `ei_split_bound` (proved from the two leaves below and `taylor_dom_rows`):
+  - `ei_split_bound` (proved from the two estimates below and `taylor_dom_rows`):
     `|e_i| ≲_A r + N⁻¹ ∑_{k≠i} |(K^r - K^m)(x_i - x_k)| + B_i/m` (`eq:res`);
-  - leaf `yfar_row_bound`: `|N⁻¹ ∑_{k≠i} (K_ε - K^r)(x_i - x_k) - E_t(x_i)| ≲_A r`
+  - `yfar_row_bound` (proved in `TaylorRowsAux.lean`, `yfar_rows_core`):
+    `|N⁻¹ ∑_{k≠i} (K_ε - K^r)(x_i - x_k) - E_t(x_i)| ≲_A r`
     ("Bernstein beyond `r` and the field comparison");
   - `rstar_row_le` (proved from `ei_row_bounds`, `rowsB_bound`): `|R^*_i| ≲_A B_i/m`;
   - `bi_majorant_small` (proved from the three estimates below): after multiplication by `B_i`
@@ -34,7 +36,7 @@ L1285-1311); no numbered statement is realised here.
     `∑ B_i² ≲ L^{1/4} (m + p (m M_1)²)`; from it `bi_sum_far_small` (`r ∑ B_i ≪ p`, by
     Cauchy-Schwarz) and `bi_sq_div_small` (`∑ B_i²/m ≪ p`);
   - `bi_mid_small` (`N⁻¹ ∑_i B_i ∑_{k≠i} |K^r - K^m|_{ik} ≪ p`), by Cauchy-Schwarz from
-    `bi_sq_core` and the leaf `mid_sq_rows`
+    `bi_sq_core` and `mid_sq_rows` (proved in `TaylorRowsAux.lean`, `mid_rows_core`)
     (`∑_i (N⁻¹ ∑_{k≠i} |K^r - K^m|_{ik})² ≲ L^{1/4} (N r² + 1/m)`, Lemma `disjoint` as in
     `bi_sq_core`) (rev3 L1298-1305);
   - `bi_sq_small` (proved from `quadrows_bound`): `∑ B_i² ≤ 9 L⁻¹ p`.
@@ -250,17 +252,16 @@ def YFarStatement : Prop :=
         (e.Kε ((Zn i).1 - (Zn k).1) - e.Kcut (rTaylor N) ((Zn i).1 - (Zn k).1)) -
         selfField e.ω e.f t (Zn i).1‖ ≤ CA * rTaylor N
 
-/-- **Leaf** (rev3 L1294-1295; B.4.11), risk M. Informal proof: fix `i` and condition on `z_i`;
-the summands `X_k = N⁻¹ (K_ε - K^r)(x_i - x_k)`, `k ≠ i`, are independent, bounded by
-`b ≲ (N r²)⁻¹` (`|K_ε(y)| ≲ |y|^{-2}`, `K_ε - K^r = 0` for `|y| ≤ r`) with variance sum
-`≲ N⁻¹ ∫_{|y| ≥ r} |y|^{-4} ρ_t ≲ (N r)⁻¹` (`ρ_t` bounded, `yrows_spatial_le`). Signed Bernstein
-(each of the three components, parameter `A + 2`) and the union over the `N` centres
-(`2N ≤ e^p`) give a fluctuation `≲_A √(p/(N r)) + p/(N r²) ≤ r` (exponents: `a ≤ 53/10 + 10κ`,
-`N = L^{42}`, `r = L^{-10}`). The mean is `(1 - 1/N)(E^{K_ε} - E^{K^r})(x_i) - E_t(x_i)`:
+/-- rev3 L1294-1295 (B.4.11); proved as `yfar_rows_core` (`TaylorRowsAux.lean`). Proof: fix `i`
+and condition on `z_i`; the centred summands `X_k = N⁻¹ ((K_ε - K^r)(x_i - x_k) - mean)`, `k ≠ i`,
+are independent, bounded by `b ≲ (N r²)⁻¹` (`|K_ε(y)| ≲ |y|^{-2}`, `K_ε - K^r = 0` for
+`|y| ≤ r`) with variance sum `≲ N⁻¹ ∫_{|y| ≥ r} |y|^{-4} ρ_t ≲ (N r)⁻¹` (`ρ_t` bounded,
+`yrows_spatial_le`). Signed vector Bernstein (`row_bernstein_signed_vector`, parameter `A + 3`)
+and the union over the `N` centres (`6N e^{-(A+3)p} ≤ e^{-Ap}`) give a fluctuation
+`≲_A √(p/(N r)) + p/(N r²) ≤ r` (exponents: `a ≤ 53/10 + 10κ`, `N = L^{42}`, `r = L^{-10}`). The mean is `(1 - 1/N)(E^{K_ε} - E^{K^r})(x_i) - E_t(x_i)`:
 `|E_t - (1 - 1/N) E^{K_ε}| ≲ N⁻¹ + ε²` (`canonical_decomposition`, field bias) and
 `|E^{K^r}(x)| ≤ ‖ρ_t‖_∞ ∫_{|y| ≤ 2r} |K_ε| ≲ r`. -/
-theorem yfar_row_bound : YFarStatement := by
-  sorry
+theorem yfar_row_bound : YFarStatement := yfar_rows_core
 
 /-- `|R^*_i| ≲_A B_i/m` (rev3 L1295). -/
 def RstarRowStatement : Prop :=
@@ -942,7 +943,8 @@ def MidSqStatement : Prop :=
     ∑ i, e.midRow N Zn i ^ 2 ≤ CA * (lScale N ^ (1 / 16 : ℝ)) ^ 4 *
       ((N : ℝ) * rTaylor N ^ 2 + (mLong e.β e.κ N)⁻¹)
 
-/-- **Leaf** (rev3 L1298-1305; B.4.11), risk M. Informal proof: as `bi_sq_core`, Lemma `disjoint`
+/-- rev3 L1298-1305 (B.4.11); proved as `mid_rows_core` (`TaylorRowsAux.lean`). Proof: as
+`bi_sq_core`, Lemma `disjoint`
 through `qr_sq_rows_event`, now for the symmetric kernel `k(z, z') = N⁻¹ |(K^r - K^m)(x - x')|`
 with level `u = L^{1/4} (N r² + 1/m)`. Since `K^r - K^m = (χ(|y|/r) - χ(|y|/m)) K_ε` and
 `|K_ε(y)| ≲ |y|^{-2}`, `|K^r - K^m|(y) ≲ |y|^{-2} 1_{m ≤ |y| ≤ 2r}`; with the bounded spatial
@@ -951,8 +953,7 @@ density of `g_t`: `N ‖k‖_{row,1} ≲ ∫_{|y| ≤ 2r} |y|^{-2} dy ≲ r` and
 Row sums: "the middle kernel including `1/N` has absolute row sums `O_A(1)` by Bernstein"
 (rev3; `yrows_bernstein_union`), so on that event (parameter `A + 2`) `R ≲_A L^{c}` and
 `18 ⌈(A + 2) p⌉ R² ≲ p L^{2c} ≪ N r² = L^{22}`. -/
-theorem mid_sq_rows : MidSqStatement := by
-  sorry
+theorem mid_sq_rows : MidSqStatement := mid_rows_core
 
 /-- Arithmetic for `bi_mid_small`: `X² ≤ Q_1 Q_2` (Cauchy-Schwarz), `Q_1 ≤ K_1 L^{1/4} (m + p (m M_1)²)`
 and `Q_2 ≤ K_2 L^{1/4} (N r² + 1/m)` give `X ≤ (2|K_1||K_2| + 1) L^{-1/8} p`. -/

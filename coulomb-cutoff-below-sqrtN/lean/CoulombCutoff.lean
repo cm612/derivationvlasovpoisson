@@ -269,6 +269,7 @@ public import CoulombCutoff.Long.S4Pair.Cap
 public import CoulombCutoff.Long.S4Pair.CommonLabel
 public import CoulombCutoff.Long.S4Pair.CommonLabelAux
 public import CoulombCutoff.Long.S4Pair.Defs
+public import CoulombCutoff.Long.S4Pair.EachAux
 public import CoulombCutoff.Long.S4Pair.Each
 public import CoulombCutoff.Long.S4Pair.PairTotal
 public import CoulombCutoff.Long.S4Pair.PairTotalAux
@@ -284,6 +285,7 @@ public import CoulombCutoff.Long.S4Pair.Rowg
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverage
+public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
 public import CoulombCutoff.Long.S4Pair.TaylorAux

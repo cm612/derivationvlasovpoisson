@@ -1,7 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.BadPairs
-public import CoulombCutoff.Long.S4Pair.Each
+public import CoulombCutoff.Long.S4Pair.Res
 public import CoulombCutoff.Long.S4Pair.ActivePairAux
 public import CoulombCutoff.Long.S4Pair.YRowsAux
 public import CoulombCutoff.Long.S4Pair.RowGoodAux
