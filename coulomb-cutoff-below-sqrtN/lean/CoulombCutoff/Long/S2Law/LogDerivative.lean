@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S2Law.PropLog
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Bounds
 public import CoulombCutoff.Long.S2Law.LogDerivativeAux
+public import CoulombCutoff.Long.S2Law.LogDerivativeCanon
 public import CoulombCutoff.Long.S2Law.TransferAux
 
 /-!
@@ -209,7 +210,9 @@ theorem UQ_eq_explicit :
             (kernelField Q (referenceDensity ϕ Cg W fin φ N) t z.1) -
           inner ℝ (score (referenceDensity ϕ Cg W fin φ N) t z')
             (kernelField Q (referenceDensity ϕ Cg W fin φ N) t z'.1) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD f φ hS N hN Q hQm hQb hQo t ht z z'
+  obtain ⟨Cs, Cd, Cρ, L, hset⟩ := refDensity_setup hD
+  exact (hset f φ hS N hN t ht).1.UQ_eq_explicit hQm hQb hQo z z'
 
 /-- **`eq:canonical`** (rev3 L588-594, R3.2.4; B.2.10): with `U = UQ (g_t dz) ψ_t K_ε`,
 `𝓡 = -N⁻¹ ∑_{i<j} U(z_i, z_j) + ∑_i ψ_t(z_i)·(E_t - (1 - 1/N) E^{K_ε})(x_i)` for every `Z` and
@@ -244,6 +247,71 @@ theorem canonical_decomposition :
           (selfField ω f t (Z i).1 -
             (1 - (N : ℝ)⁻¹) • kernelField Kε (referenceDensity ϕ Cg W fin φ N) t (Z i).1)| ≤
           Cσ σ * (N : ℝ) ^ σ) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD C₀
+  obtain ⟨Cb, Cσb, Csα, hb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  obtain ⟨Cs, Cd, Cρ, L, hset⟩ := refDensity_setup hD
+  obtain ⟨C, hC⟩ := field_bias_bound hD C₀
+  have hω1 : |ω| = 1 := by
+    have := hD.sign
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at this
+    rcases this with rfl | rfl <;> simp
+  refine ⟨|C|, fun σ => 2 * |C| * |Cσb σ|, ?_⟩
+  intro f φ hS N hN Kε hK t ht
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hG := (hset f φ hS N hN t ht).1
+  obtain ⟨hKm, hKb⟩ := cutoffKernel_measurable_bdd hω1 hε hK
+  have hbias : ∀ x : Pos, ‖selfField ω f t x -
+      (1 - (N : ℝ)⁻¹) • kernelField Kε (referenceDensity ϕ Cg W fin φ N) t x‖ ≤
+        |C| * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2) := fun x =>
+    (hC f φ hS N hN Kε hK t ht x).trans
+      (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
+  refine ⟨?_, ?_, hbias, ?_⟩
+  · intro Z
+    unfold longRcal
+    exact canonical_identity (by omega) (score (referenceDensity ϕ Cg W fin φ N) t) Kε hK.odd
+      (kernelField Kε (referenceDensity ϕ Cg W fin φ N) t) (selfField ω f t)
+      (UQ (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+        (score (referenceDensity ϕ Cg W fin φ N) t) Kε)
+      (fun z z' => hG.UQ_eq_explicit hKm hKb hK.odd z z') Z
+  · intro z
+    exact ⟨hG.UQ_integral_snd hKm hKb z, hG.UQ_integral_fst hKm hKb hK.odd z⟩
+  · intro σ hσ Z
+    obtain ⟨-, -, h3⟩ := hb f hS.solution hS.initial φ hS.characteristic N hN
+    have htT : t ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [ht.1], by linarith [ht.2, hD.time_pos]⟩
+    have hscore : ∀ i, ‖score (referenceDensity ϕ Cg W fin φ N) t (Z i)‖ ≤
+        |Cσb σ| * (N : ℝ) ^ σ := by
+      intro i
+      have := ((h3 t htT).2.2.2.2.2.2.2.1 σ hσ (Z i))
+      have h0 := norm_nonneg (fderiv ℝ (score (referenceDensity ϕ Cg W fin φ N) t) (Z i))
+      exact (by linarith : _ ≤ Cσb σ * (N : ℝ) ^ σ).trans
+        (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
+    have hεN : cutoffScale β N ^ 2 ≤ (N : ℝ)⁻¹ := by
+      have hβ := hD.beta_mem.1
+      have h1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+      unfold cutoffScale
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hNpos.le, ← Real.rpow_neg_one]
+      exact Real.rpow_le_rpow_of_exponent_le h1 (by push_cast; linarith)
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    calc ∑ i, |inner ℝ (score (referenceDensity ϕ Cg W fin φ N) t (Z i))
+          (selfField ω f t (Z i).1 -
+            (1 - (N : ℝ)⁻¹) • kernelField Kε (referenceDensity ϕ Cg W fin φ N) t (Z i).1)|
+        ≤ ∑ _i : Fin N, (|Cσb σ| * (N : ℝ) ^ σ) *
+            (|C| * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2)) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          refine (abs_real_inner_le_norm _ _).trans ?_
+          exact mul_le_mul (hscore i) (hbias _) (norm_nonneg _) (by positivity)
+      _ = (|Cσb σ| * |C| * (N : ℝ) ^ σ) * ((N : ℝ) * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2)) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          ring
+      _ ≤ (|Cσb σ| * |C| * (N : ℝ) ^ σ) * 2 := by
+          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+          have : (N : ℝ) * ((N : ℝ)⁻¹ + cutoffScale β N ^ 2) ≤ (N : ℝ) * ((N : ℝ)⁻¹ + (N : ℝ)⁻¹) :=
+            mul_le_mul_of_nonneg_left (by linarith) hNpos.le
+          have e : (N : ℝ) * ((N : ℝ)⁻¹ + (N : ℝ)⁻¹) = 2 := by field_simp; ring
+          linarith
+      _ = _ := by ring
 
 end CoulombCutoff
