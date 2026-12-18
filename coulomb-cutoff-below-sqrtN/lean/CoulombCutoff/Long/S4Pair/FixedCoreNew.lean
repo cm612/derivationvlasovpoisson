@@ -37,7 +37,7 @@ Risk M (bookkeeping of thirteen exceptional sets). -/
 theorem fixedCore_newGood :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-    ∃ c₂ : ℝ, 0 < c₂ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ CU : ℝ, 0 ≤ CU ∧
+    ∃ c₂ : ℝ, 0 < c₂ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → σ ≤ c₂ → ∃ CU : ℝ, 0 ≤ CU ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ K : ℝ, 0 ≤ K ∧ ∃ N₀ : ℕ,
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
       PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
@@ -76,7 +76,7 @@ theorem fixedCore_newGood :
   have hm8 : cm ≤ c8 := by simp [hcm]
   have hm9 : cm ≤ c9 := by simp [hcm]
   have hm10 : cm ≤ c10 := by simp [hcm]
-  intro Cb hCb σ hσ
+  intro Cb hCb σ hσ hσc
   obtain ⟨C0, H0⟩ := H0 σ hσ
   obtain ⟨C1, H1⟩ := H1 σ hσ
   obtain ⟨C2, H2⟩ := H2 σ hσ
@@ -210,11 +210,11 @@ theorem fixedCore_newGood :
         (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (fixedCoreNew_tauLong_nonneg _ _ _))
           (fixedCoreNew_cutoffScale_nonneg _ _)))
   · intro ev hres 𝒢 hG
-    exact fixedCoreNew_mono_p hN1' hKa8 hK0 hm8 hpn (p8 ev hres 𝒢 hG)
+    exact fixedCoreNew_mono_p hN1' hKa8 hK0 hm8 hpn (p8 (hσc.trans hm8) ev hres 𝒢 hG)
   · intro ev hres 𝒢 hG
-    exact fixedCoreNew_mono_p hN1' hKa9 hK0 hm9 hpn (p9 ev hres 𝒢 hG)
+    exact fixedCoreNew_mono_p hN1' hKa9 hK0 hm9 hpn (p9 (hσc.trans hm9) ev hres 𝒢 hG)
   · intro ev hres 𝒢 hG
-    refine le_trans (Nat.cast_le.2 (Finset.card_le_card ?_)) (p10 ev hres 𝒢 hG)
+    refine le_trans (Nat.cast_le.2 (Finset.card_le_card ?_)) (p10 (hσc.trans hm10) ev hres 𝒢 hG)
     intro ξ hξ
     rw [Finset.mem_filter] at hξ ⊢
     exact ⟨hξ.1, fun hall => hξ.2 hall.2.2.2.2⟩

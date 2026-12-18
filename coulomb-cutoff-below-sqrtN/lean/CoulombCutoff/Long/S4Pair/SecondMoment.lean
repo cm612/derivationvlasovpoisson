@@ -26,13 +26,13 @@ Differs from the paper: `D(z_i, z_j)` is the label array `h^τ_{ij}`, `g^τ_{ij}
 Proof of the per-colouring estimates (helpers in `SecondMomentColAux`): the coefficient bounds
 from `rowsB_bound`, `quadrows_bound` (with `|d_{ik}| ≤ B_{ik}`, `d_{ii} = 0`), `eq:active` at the
 subpower `min(σ, κ/16)` and, for `∑|a_i|²` (velocities), the union over the prescribed omissions
-`|Gᶜ| ≤ C L^{κ/16} p` of the leaf `secmom_vel_sq_omission`; the colour sums, for `σ ≤ κ/8`, from
-the coefficient bounds, the rows of `H_{h^τ}` (`secmom_HDh_rows`) and the union over prescribed
-omissions of the leaf `second_moment_sums_omission`; for `σ > κ/8` the leaf
-`second_moment_sums_large_sigma` (not covered by the paper's argument, see its docstring).
+`|Gᶜ| ≤ C L^{κ/16} p` of the leaf `secmom_vel_sq_omission`; the colour sums (`σ ≤ κ/8`, the range
+of `SecondMomentStatement` after the restatement of DEVLOG 2026-12-18) from the coefficient bounds,
+the rows of `H_{h^τ}` (`secmom_HDh_rows`) and the union over prescribed omissions of the leaf
+`second_moment_sums_omission`.
 
 Main declarations: `colourClass3`, `colourSumX`, `SecondMomentStatement`,
-`conditional_second_moment`, `second_moment_sums_omission`, `second_moment_sums_large_sigma`.
+`conditional_second_moment`, `second_moment_sums_omission`.
 -/
 
 @[expose] public section
@@ -52,9 +52,13 @@ noncomputable def colourA {N : ℕ} (B' : Fin N → Fin N → Pos) (K' : Finset 
 noncomputable def colourSumX {N : ℕ} (D B' : Fin N → Fin N → Pos) (I J K' : Finset (Fin N)) : ℝ :=
   ∑ j ∈ J, ∑ i ∈ I, inner ℝ (D i j) (colourA B' K' i)
 
-/-- **Conditional second moment** (rev3 L1364-1446; B.4.13); see the module docstring. -/
+/-- **Conditional second moment** (rev3 L1364-1446; B.4.13); see the module docstring. 
+The subpower is restricted to `σ ≤ c₁` (`c₁ = κ/8` in the proof): `σ` is also the loss `L^σ` of the
+`H_D` row condition of the maximal row-good set (`IsRowGoodLong`), and the paper's variance bound
+`D_0 L^{2σ} τ³M/m ≤ p L^{-8κ}` needs `σ ≪ κ` (orchestrator restatement, DEVLOG 2026-12-18).-/
 def SecondMomentStatement : Prop :=
-  PairFixedTimeShift fun N σ _ _ _ _ CA e t Zn =>
+  PairFixedTimeShift fun N σ c₁ _ _ _ CA e t Zn =>
+    σ ≤ c₁ →
     ∀ ev : Fin N → Pos, e.ResidualEq N t Zn ev →
     ∀ 𝒢 : Finset (Fin N), IsMaximalRowGood e N t Zn σ 𝒢 →
       (((Finset.univ : Finset (Fin N → Fin 3)).filter (fun ξ =>
@@ -350,31 +354,6 @@ theorem second_moment_sums_omission :
         ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
   sorry
 
-/-- **Colour sums for a large subpower** (`σ > κ/8`; leaf of `second_moment_sums_one_colouring`).
-NOT COVERED BY THE PAPER'S ARGUMENT: the subpower `σ` of the statement is also the loss `L^σ` of
-the fourth row condition of `𝒢` (`IsRowGoodLong`, the `H_{g^τ}` rows, L1420-1424, where the paper
-has a fixed `L^{o(1)}`).  The paper's velocity variance bound `D_0 L^{σ} τ³ M/m · L^{σ'} ≤ p L^{-8κ}`
-needs `σ + σ' < 16.75 κ` (at `y = 0` one has `τ³ M/m = p L^{-25κ}` exactly), so for `σ` larger
-than a fixed multiple of `κ` the row condition no longer controls `∑_j E|X_j|²`.  The claim is
-plausibly still true (labels with large `H_{g^τ}` rows come in clusters of bounded size,
-`τ³ M A_*² ≪ τ²`), but needs a cluster/forest argument beyond rev3.  Proposed repair: restrict
-`SecondMomentStatement` (or `IsRowGoodLong`'s fourth condition) to the subpower `min(σ, κ/8)`.
-Risk H (statement-level, see above). -/
-theorem second_moment_sums_large_sigma :
-    ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
-    ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-    ∀ σ : ℝ, κ / 8 < σ → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
-      ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
-        {Z | OccupationCondition β C₁ C₂ Z ∧ ∃ ev : Fin N → Pos,
-          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z ev ∧
-          ∃ 𝒢 : Finset (Fin N),
-            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
-            ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
-              N t Z 𝒢 ξ} := by
-  sorry
-
 /-- **Colour sums for one colouring** (rev3 L1364-1372, L1405-1440, `eq:colours`; = rev4
 A.S4.19-21), with parameter `A`, uniformly in the colouring `ξ`.
 Informal proof: given the variables in `I, K'` (classes 0, 2) the `X_j`, `j ∈ J` (class 1), are
@@ -387,14 +366,13 @@ Bernstein (positions) resp. the `H_D` row condition of `𝒢` (velocities) bound
 `second_moment_coeff_one_colouring` as the only restriction on `I, K'`, via polynomial majorants)
 gives `P(|∑_j X_j| > p L^{-κ/4}) ≤ 2 exp(-c p L^{κ/4})`, which absorbs the union over the
 `exp(O_A(p log N))` prescribed omissions (the maximal `𝒢` is never conditioned on).
-Lean route: for `σ ≤ κ/8`, outside the exceptions of `second_moment_coeff_one_colouring`,
+Lean route (`σ ≤ κ/8`): outside the exceptions of `second_moment_coeff_one_colouring`,
 `secmom_HDh_rows`, `active_and_omission_long` at `min(σ, κ/16)` (size of the omission) and the
-union over the prescribed omissions of `second_moment_sums_omission`; for `σ > κ/8`,
-`second_moment_sums_large_sigma`. -/
+union over the prescribed omissions of `second_moment_sums_omission`. -/
 theorem second_moment_sums_one_colouring :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-    ∀ σ : ℝ, 0 < σ → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
+    ∀ σ : ℝ, 0 < σ → σ ≤ κ / 8 → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
@@ -404,10 +382,7 @@ theorem second_moment_sums_one_colouring :
             IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
             ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
               N t Z 𝒢 ξ} := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ A hA C₁ C₂ hC₁
-  rcases le_or_gt σ (κ / 8) with hσκ | hσκ
-  swap
-  · exact second_moment_sums_large_sigma ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσκ A hA C₁ C₂ hC₁
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ A hA C₁ C₂ hC₁
   have hκ0 : 0 < κ := hD.κ_mem.1
   have hA3 : (1 : ℝ) ≤ A + 3 := by linarith
   -- the coefficient bounds and the rows of `H_{h^τ}`
@@ -492,10 +467,17 @@ the counting Fubini–Markov `measure_card_filter_lt_le` over the `3^N` colourin
 `3^N N^{-20}`, and `2 N^{20} e^{-(A+2)p} ≤ e^{-Ap}` (`second_moment_numerics`). -/
 theorem conditional_second_moment : SecondMomentStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
-  refine ⟨1, one_pos, fun Cb _ σ hσ => ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩⟩
+  refine ⟨κ / 8, by have := hD.κ_mem.1; positivity, fun Cb _ σ hσ => ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩⟩
+  rcases le_or_gt σ (κ / 8) with hσκ | hσκ
+  swap
+  · refine ⟨0, 0, fun f φ N Kε hS hN t ht => ?_⟩
+    unfold ParamExcLong
+    refine (MeasureTheory.measure_mono_null (fun Z hZ => ?_)
+      MeasureTheory.measure_empty).trans_le (by simp)
+    exact absurd (not_imp.1 hZ.2).1 (not_le.2 hσκ)
   obtain ⟨CA, N₁, h1⟩ := second_moment_coeff_one_colouring ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
     (A + 2) (by linarith) C₁ C₂ hC₁
-  obtain ⟨N₂, h2⟩ := second_moment_sums_one_colouring ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨N₂, h2⟩ := second_moment_sums_one_colouring ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ
     (A + 2) (by linarith) C₁ C₂ hC₁
   obtain ⟨N₃, h3⟩ := second_moment_numerics hD.β_mem hD.κ_mem.1 A
   refine ⟨CA, max (max N₁ N₂) (max N₃ 1), ?_⟩
@@ -533,6 +515,7 @@ theorem conditional_second_moment : SecondMomentStatement := by
   · classical
     intro Z hZ
     obtain ⟨hocc, hbad⟩ := hZ
+    obtain ⟨-, hbad⟩ := not_imp.1 hbad
     simp only [not_forall, not_le] at hbad
     obtain ⟨ev, hev, 𝒢, h𝒢, hlt⟩ := hbad
     simp only [Set.mem_ofPred_eq]

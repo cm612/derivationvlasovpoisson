@@ -290,4 +290,21 @@ leaf `second_moment_sums_large_sigma` (H). Soft STATEMENT_ISSUE: in `IsRowGoodLo
 the loss `L^σ` of the `H_D` row condition, where the paper has a fixed `L^{o(1)}`; the paper's variance
 bound `D_0 L^{2σ} τ³M/m ≤ p L^{-8κ}` needs `σ < 8κ` roughly. Candidate fixes: the subpower
 `min(σ, κ/8)` in that row condition, or `σ ≤ c₁` in `SecondMomentStatement` (with the consumers
-`fixed_core_new` … Prop 5 checked). Decision deferred to an analysis of the σ chain.
+`fixed_core_new` … Prop 5 checked). Decision deferred to an analysis of the σ chain (resolved below, same day).
+
+### 2026-12-18 — §4 subpower restricted to `σ ≤ c₁` in the second moment and common-label statements (orchestrator)
+
+A read-only lean-expert REVIEW traced σ from Prop 5: `LogCorrectionStatement` and
+`log_correction_holds` do not mention σ; `fixedCore_main` uses one σ, chosen
+`≤ min(σ₀, σT, c₂/8, 1/2)` with `c₂` the minimum of the `≪` exponents of the pieces of
+`fixedCore_newGood`. So every consumer works with σ in `(0, c]`. Monotonicity in σ does not give the
+large-σ case (`IsMaximalRowGood` is not monotone in σ). Changes:
+- `SecondMomentStatement` (B.4.13): `PairFixedTimeShift fun N σ c₁ … => σ ≤ c₁ → …` (weaker);
+  `conditional_second_moment` returns `c₁ = κ/8` (large σ: empty exceptional set).
+  `second_moment_sums_one_colouring` gains `σ ≤ κ/8`; the leaf `second_moment_sums_large_sigma` is
+  deleted.
+- `PositionCommonStatement`, `VelocityCommonStatement` (B.4.12, sorried): the same guard
+  `σ ≤ c₁ →` (weaker; spares their prover the `L^σ` column loss of `ActiveStatement` at large σ).
+- `fixedCore_newGood` (auxiliary of B.2.1): gains `σ ≤ c₂`; `fixedCore_main` supplies it from
+  `σ ≤ c₂/8`.
+`IsRowGoodLong`, `NewGood`, `FixedTimeCoreStatement`, `LogCorrectionStatement` unchanged.

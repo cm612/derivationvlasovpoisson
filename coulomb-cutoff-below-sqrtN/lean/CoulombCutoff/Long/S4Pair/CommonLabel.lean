@@ -166,9 +166,11 @@ theorem pair_derivative (e : PairEnv) (N : ℕ) (hN : 2 ≤ N) (hsol : IsClassic
   ring
 
 /-- Position terms: `∑_{i≠j} w_i w_j h^τ_{ij}·d_i` is, up to `≪ p`, the signed sum
-`∑_{i,j,k ∈ 𝒢 distinct} h^τ_{ij}·d_{ik}` (rev3 L1319-1333, L1352-1358; B.4.12). -/
+`∑_{i,j,k ∈ 𝒢 distinct} h^τ_{ij}·d_{ik}` (rev3 L1319-1333, L1352-1358; B.4.12). 
+Restricted to `σ ≤ c₁` like `SecondMomentStatement` (orchestrator restatement, DEVLOG 2026-12-18).-/
 def PositionCommonStatement : Prop :=
   PairFixedTimeShift fun N σ c₁ _ _ _ CA e t Zn =>
+    σ ≤ c₁ →
     ∀ ev : Fin N → Pos, e.ResidualEq N t Zn ev →
     ∀ 𝒢 : Finset (Fin N), IsMaximalRowGood e N t Zn σ 𝒢 →
       |∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Zn i * e.weight N t Zn j *
@@ -182,9 +184,11 @@ theorem position_common_label : PositionCommonStatement := by
   sorry
 
 /-- Velocity terms: `∑_{i≠j} w_i w_j g^τ_{ij}·e_i` is, up to `≪ p`, the signed sum
-`∑_{i,j,k ∈ 𝒢 distinct} g^τ_{ij}·C_{ik}` (rev3 L1334-1362; B.4.12). -/
+`∑_{i,j,k ∈ 𝒢 distinct} g^τ_{ij}·C_{ik}` (rev3 L1334-1362; B.4.12). 
+Restricted to `σ ≤ c₁` like `SecondMomentStatement` (orchestrator restatement, DEVLOG 2026-12-18).-/
 def VelocityCommonStatement : Prop :=
   PairFixedTimeShift fun N σ c₁ _ _ _ CA e t Zn =>
+    σ ≤ c₁ →
     ∀ ev : Fin N → Pos, e.ResidualEq N t Zn ev →
     ∀ 𝒢 : Finset (Fin N), IsMaximalRowGood e N t Zn σ 𝒢 →
       |∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Zn i * e.weight N t Zn j *

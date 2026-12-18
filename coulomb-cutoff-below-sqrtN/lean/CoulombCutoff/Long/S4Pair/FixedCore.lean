@@ -457,7 +457,7 @@ theorem fixedCore_main :
   have hσσT : σ ≤ σT := (min_le_left _ _).trans (min_le_right _ _)
   have hσc : σ ≤ c₂ / 8 := (min_le_right _ _).trans (min_le_left _ _)
   have hσ1 : σ ≤ 1 / 2 := (min_le_right _ _).trans (min_le_right _ _)
-  obtain ⟨CU, hCU, HNσ⟩ := HN Cb hCb σ hσ
+  obtain ⟨CU, hCU, HNσ⟩ := HN Cb hCb σ hσ (hσc.trans (by linarith))
   refine ⟨σ, hσ, 5 * CU + 1, c₂ / 4, by positivity, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CΛ, NΛ, HΛσ⟩ := HΛ σ hσ
   obtain ⟨c₀, hc₀, HOc⟩ := HO c₁ hc₁ hc₁le cc hcc hccle σ hσ hσσ₀ CΛ C₁ C₂ hC₁
