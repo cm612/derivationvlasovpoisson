@@ -327,8 +327,10 @@ public import CoulombCutoff.Long.S7Fluct.Repeat
 public import CoulombCutoff.Long.S7Fluct.Pairings
 public import CoulombCutoff.Long.S7Fluct.BallCount
 public import CoulombCutoff.Long.S7Fluct.HighFreq
+public import CoulombCutoff.Long.S7Fluct.LinFluctAux
 public import CoulombCutoff.Long.S7Fluct.Shear
 public import CoulombCutoff.Long.S7Fluct.ShearAux
+public import CoulombCutoff.Long.S7Fluct.RegularityAux
 public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S1Intro.Remark2i

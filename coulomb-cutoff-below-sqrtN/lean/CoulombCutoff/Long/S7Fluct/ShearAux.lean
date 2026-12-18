@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S1Intro.FluctDefs
 public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S7Fluct.Adjoint
+public import CoulombCutoff.Long.S7Fluct.LinFluctAux
 
 /-!
 # Auxiliary lemmas for the shear on `H^{-r}` (rev3 §7, B.7.7)
@@ -194,25 +195,27 @@ theorem memLp_hNegWeight_of_bounded {r : ℝ} (hr : 3 < r) {g : Phase → ℂ}
 
 /-- **Boundedness of `ξ ↦ 𝒴̂_N(t)(ξ)`** (rev3 L2188-2206, B.7.7 via `adjoint_bounds` and
 `adjoint_unique`): `|⟨𝒵_N(0), b_0^{t,cos⟨ξ,·⟩}⟩| ≤ 2 √N C` since `|cos|, |sin| ≤ 1`, `∫ f_0 = 1`.
-Risk: low-medium (matching `IsAdjointFamily` with the solution of `adjoint_bounds` at `s = 0`). -/
+Proof: `linFluctFourier_bounded_uniform` (`LinFluctAux.lean`). -/
 theorem linFluctFourier_bounded {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {T : ℝ} (hT : 0 < T)
     {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} (hfin : IsLongDatum W n fin)
     {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f) (hf0 : f 0 = fin)
     {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ} (hb : IsAdjointFamily ω f T b) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) {N : ℕ} (Z₀ : Config N) :
     ∃ B : ℝ, ∀ ξ : Phase, ‖linFluctFourier f b t Z₀ ξ‖ ≤ B := by
-  sorry
+  obtain ⟨B, hB⟩ := linFluctFourier_bounded_uniform hω hT hfin hf hf0 hb N
+  exact ⟨B, hB t ht Z₀⟩
 
 /-- **Measurability in the frequency** of `ξ ↦ 𝒴̂_N(t)(ξ)` (B.7.7, rev3 L2188-2206): continuity of
-`ξ ↦ b_0^{t,cos⟨ξ,·⟩}(z)` by the Duhamel formula along characteristics and dominated convergence.
-Risk: medium-high. -/
+`ξ ↦ b_0^{t,cos⟨ξ,·⟩}(z)` from the finite-measure representation `adjoint_signed_kernel` (rev3
+L2258-2263) and dominated convergence (`continuous_linFluctFourier_freq`; the paper does not discuss
+this point). -/
 theorem linFluctFourier_aestronglyMeasurable {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ)) {T : ℝ}
     (hT : 0 < T) {W : Phase → ℝ} {n : ℝ} {fin : Phase → ℝ} (hfin : IsLongDatum W n fin)
     {f : ℝ → Phase → ℝ} (hf : IsClassicalVPSolution ω f) (hf0 : f 0 = fin)
     {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ} (hb : IsAdjointFamily ω f T b) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) {N : ℕ} (Z₀ : Config N) :
-    AEStronglyMeasurable (linFluctFourier f b t Z₀) volume := by
-  sorry
+    AEStronglyMeasurable (linFluctFourier f b t Z₀) volume :=
+  (continuous_linFluctFourier_freq hω hT hfin hf hf0 hb ht Z₀).aestronglyMeasurable
 
 /-- `𝒴̂_N(t)` lies in `L²((1+|ξ|²)^{-r} dξ)` for `r > 3` (no junk value). -/
 theorem memLp_linFluctFourier {r : ℝ} (hr : 3 < r) {ω : ℝ} (hω : ω ∈ ({1, -1} : Set ℝ))

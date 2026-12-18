@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S1Intro.FluctDefs
 public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S7Fluct.ShearAux
+public import CoulombCutoff.Long.S7Fluct.RegularityAux
 
 /-!
 # The sheared linearised fluctuation `𝒴^♯_N` and undoing the shear (rev3 §7)
@@ -277,8 +278,8 @@ theorem continuous_linFluctElement_config {r : ℝ} (hr : 3 < r) {ω : ℝ}
     {fin : Phase → ℝ} (hfin : IsLongDatum W n fin) {f : ℝ → Phase → ℝ}
     (hf : IsClassicalVPSolution ω f) (hf0 : f 0 = fin) {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ}
     (hb : IsAdjointFamily ω f T b) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) (N : ℕ) :
-    Continuous (fun Z₀ : Config N => linFluctElement r f b t Z₀) := by
-  sorry
+    Continuous (fun Z₀ : Config N => linFluctElement r f b t Z₀) :=
+  continuous_linFluctElement_config_of_family hr hω hT hfin hf hf0 hb ht N
 
 /-- **Continuity of `Z₀ ↦ 𝒴^♯_N(·)` into `C([0,T], H^{-r})`** (B.7.7, G46): `t ↦ 𝒴^♯_N(t)` is
 continuous (strong continuity of `hNegVShear`, `continuous_hNegVShear_apply`, and continuity of
