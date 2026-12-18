@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.Taylor
 public import CoulombCutoff.Long.S4Pair.CommonLabelAux
+public import CoulombCutoff.Long.S4Pair.CommonLabelSumAux
 
 /-!
 # rev3 §4.5: terms with a common label (node B.4.12)
@@ -22,7 +23,11 @@ Differs from the paper: the two claims are stated as the displayed reductions (p
 prose: "restrict ... to 𝒢 ... we are left with two signed sums on distinct indices"); the sums over
 `i ≠ j` are ordered.
 
-Main declarations: `pair_derivative`, `PositionCommonStatement`, `VelocityCommonStatement`.
+Proof of the two reductions: the deterministic reduction `cl_generic` and the leaves
+`cl_pos_repeated`, `cl_vel_repeated`, `cl_vel_residual` (`CommonLabelSumAux.lean`).
+
+Main declarations: `pair_derivative`, `PositionCommonStatement`, `VelocityCommonStatement`,
+`position_common_label`, `common_label_long`.
 -/
 
 @[expose] public section
@@ -179,9 +184,150 @@ def PositionCommonStatement : Prop :=
             (e.dik N t (Zn i) (Zn k)))| ≤
         CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- rev3 L1319-1333, L1352-1358 (B.4.12). Route: `eq:active`, `eq:bj`, `eq:two`, Lemma `disjoint`. -/
+/-- rev3 L1319-1333, L1352-1358 (B.4.12). Route: `eq:active`, `eq:bj`, `eq:two`, Lemma `disjoint`.
+Proof: `c₁ = min(c_P, κ/8)`; on the events of `eq:active` (`active_and_omission_long`),
+`eq:rowsB` (`rowsB_bound`) and of the leaf `cl_pos_repeated` (one exceptional set at parameter
+`A`, `each_paramExc_union`), the deterministic reduction `cl_generic` with `F = h^τ`, `D = d`,
+the row bound `D_0 M L^σ` of `|h^τ|`, `|d_{ik}| ≤ K B_{ik}` (`shift_domination`), the row and
+column bounds `K B_i ≼ m M_1` of `|d|` (`B` symmetric) and `|𝒢ᶜ| ≼ p L^σ` give
+`≼ p L^{3σ} D_0 M m M_1 + L^{-c_P} p ≤ C L^{-c₁} p` (`cl_pos_numerics`, `σ ≤ κ/8`). -/
 theorem position_common_label : PositionCommonStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨cA, -, HA⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨cP, hcP, HP⟩ := cl_pos_repeated ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨Cd, Nd, Hd⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
+  refine ⟨min cP (κ / 8), lt_min hcP (by linarith), fun Cb hCb σ hσ => ?_⟩
+  obtain ⟨_, HA⟩ := HA Cb hCb σ hσ
+  obtain ⟨_, HP⟩ := HP Cb hCb σ hσ
+  refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨CAa, Na, HA⟩ := HA (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CAp, Np, HP⟩ := HP (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨c₀, -, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
+  obtain ⟨Cσ, NR, HR⟩ := HR σ hσ (A + 1) (by linarith)
+  set K : ℝ := |Cd| / Cb with hK
+  have hK0 : 0 ≤ K := div_nonneg (abs_nonneg _) hCb.le
+  refine ⟨3 * |CAa| ^ 2 * (K * |Cσ|) + |CAp|, max (max Na Np) (max NR (max Nd 1)),
+    fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNa, hNp⟩, hNR, hNd, hN1⟩ := hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hRB := HR f φ hLS N hNR t ht
+  unfold ParamExceptionalAt at hRB
+  refine each_paramExc_union hβ hκ hN1 ?_ hRB
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε hS hNa t ht)
+      (HP f φ N Kε hS hNp t ht))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  rintro Z ⟨hO, hZ⟩
+  by_contra hcon
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
+  obtain ⟨hR', hA', hP'⟩ := hcon
+  have hRB' := not_not.1 fun h => hR' ⟨hO, h⟩
+  have hAct := not_not.1 fun h => hA' ⟨hO, h⟩
+  have hRep := not_not.1 fun h => hP' ⟨hO, h⟩
+  refine hZ fun hσc ev _ 𝒢 h𝒢 => ?_
+  have hσ8 : σ ≤ κ / 8 := hσc.trans (min_le_right _ _)
+  -- scales
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set m := mLong β κ N with hmd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hp0 : 0 ≤ p := (Real.rpow_pos_of_pos hL0 _).le
+  have hm : 0 < m := mLong_pos' β κ hN1
+  have hLσ : 0 ≤ L ^ σ := Real.rpow_nonneg hL0.le _
+  have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg hL0.le _
+  have hM : 0 ≤ MLong β N := by unfold MLong cutoffScale; positivity
+  have hM1 : 0 ≤ M1Long β N := Real.rpow_nonneg hL0.le _
+  -- the active bounds
+  obtain ⟨hcard, hwG, hrowA, -⟩ := hAct 𝒢 h𝒢
+  -- the domination `|d_{ik}| ≤ K B_{ik}`
+  have hBik0 : ∀ z z', 0 ≤ e.Bik Cb N t z z' := fun z z' =>
+    PairEnv.Bik_nonneg e hCb.le (N := N) hm.le t z z'
+  have hdom : ∀ z z' : Phase, ‖e.dik N t z z'‖ ≤ K * e.Bik Cb N t z z' := by
+    intro z z'
+    have h1 : ‖e.dik N t z z'‖ + m * ‖e.Aik N t z z'‖ ≤
+        e.sctx.bPair Cd (cutoffScale β N) N (mLong β κ N) t z z' :=
+      (Hd f φ hLS N hNd Kε hS.kernel t ht z z').1
+    rw [e.each_bPair_rescale hCb.ne' Cd N t z z'] at h1
+    have h2 : Cd / Cb * e.Bik Cb N t z z' ≤ K * e.Bik Cb N t z z' :=
+      mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (le_abs_self _) hCb.le)
+        (hBik0 z z')
+    have h3 : 0 ≤ m * ‖e.Aik N t z z'‖ := by positivity
+    linarith
+  have hBrow : ∀ i, e.Bi Cb N t Z i ≤ |Cσ| * L ^ σ * (m * M1Long β N) := fun i =>
+    (hRB'.1 i).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) (by positivity))
+  set Q : ℝ := K * (|Cσ| * L ^ σ * (m * M1Long β N)) with hQd
+  have hQ0 : 0 ≤ Q := by positivity
+  have hDrow : ∀ i, ∑ k ∈ Finset.univ.erase i, ‖e.dik N t (Z i) (Z k)‖ ≤ Q := by
+    intro i
+    calc ∑ k ∈ Finset.univ.erase i, ‖e.dik N t (Z i) (Z k)‖ ≤
+        ∑ k ∈ Finset.univ.erase i, K * e.Bik Cb N t (Z i) (Z k) :=
+          Finset.sum_le_sum fun k _ => hdom _ _
+      _ = K * e.Bi Cb N t Z i := (Finset.mul_sum _ _ _).symm
+      _ ≤ Q := mul_le_mul_of_nonneg_left (hBrow i) hK0
+  have hDcol : ∀ k, k ∉ 𝒢 → ∑ i ∈ 𝒢, ‖e.dik N t (Z i) (Z k)‖ ≤ Q := by
+    intro k hk
+    have hsub : 𝒢 ⊆ Finset.univ.erase k := fun i hi =>
+      Finset.mem_erase.2 ⟨fun h => hk (h ▸ hi), Finset.mem_univ _⟩
+    calc ∑ i ∈ 𝒢, ‖e.dik N t (Z i) (Z k)‖ ≤ ∑ i ∈ 𝒢, K * e.Bik Cb N t (Z k) (Z i) :=
+          Finset.sum_le_sum fun i _ => by
+            rw [show e.Bik Cb N t (Z k) (Z i) = e.Bik Cb N t (Z i) (Z k) from
+              AvgCtx.bPair_symm _ _ _ _ _ _ _ _]
+            exact hdom _ _
+      _ ≤ ∑ i ∈ Finset.univ.erase k, K * e.Bik Cb N t (Z k) (Z i) :=
+          Finset.sum_le_sum_of_subset_of_nonneg hsub fun i _ _ =>
+            mul_nonneg hK0 (hBik0 _ _)
+      _ = K * e.Bi Cb N t Z k := (Finset.mul_sum _ _ _).symm
+      _ ≤ Q := mul_le_mul_of_nonneg_left (hBrow k) hK0
+  -- the reduction
+  set R : ℝ := |CAa| * L ^ σ * (D0Long κ N * MLong β N) with hRd
+  have hR0 : 0 ≤ R := by positivity
+  have hw : ∀ i, 0 ≤ e.weight N t Z i ∧ e.weight N t Z i ≤ 1 := fun i =>
+    hD.profile.mem_Icc_fixedCore _
+  have hgen := cl_generic 𝒢 (fun i => e.weight N t Z i)
+    (fun i j => e.hP N (tauLong β κ N) t (Z i) (Z j)) (fun i k => e.dik N t (Z i) (Z k))
+    hR0 hQ0 (fun i => (hw i).1) (fun i => (hw i).2) hwG
+    (fun i hi => ((hrowA i hi).2.1).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) (by positivity)))
+    (fun i _ => hDrow i) hDcol hRep
+  refine (le_of_eq_of_le ?_ hgen).trans ?_
+  · rfl
+  -- numerics
+  have hcard' : ((𝒢ᶜ.card : ℕ) : ℝ) ≤ |CAa| * L ^ σ * p :=
+    hcard.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) hp0)
+  have hnum := cl_pos_numerics hβ hκ hN1 hσ8
+  have hc₁ : L ^ (-(κ / 8)) ≤ L ^ (-min cP (κ / 8)) :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (neg_le_neg (min_le_right _ _))
+  have hcP' : L ^ (-cP) ≤ L ^ (-min cP (κ / 8)) :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (neg_le_neg (min_le_left _ _))
+  have hX : 2 * R * Q + R * Q = 3 * |CAa| * (K * |Cσ|) *
+      (L ^ σ * L ^ σ * (D0Long κ N * MLong β N * (m * M1Long β N))) := by
+    rw [hRd, hQd]; ring
+  have hY : ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * R * Q + R * Q) ≤
+      3 * |CAa| ^ 2 * (K * |Cσ|) * L ^ (-min cP (κ / 8)) * p := by
+    rw [hX]
+    calc ((𝒢ᶜ.card : ℕ) : ℝ) * (3 * |CAa| * (K * |Cσ|) *
+          (L ^ σ * L ^ σ * (D0Long κ N * MLong β N * (m * M1Long β N)))) ≤
+        (|CAa| * L ^ σ * p) * (3 * |CAa| * (K * |Cσ|) *
+          (L ^ σ * L ^ σ * (D0Long κ N * MLong β N * (m * M1Long β N)))) :=
+          mul_le_mul_of_nonneg_right hcard' (by positivity)
+      _ = 3 * |CAa| ^ 2 * (K * |Cσ|) * p *
+          (L ^ σ * L ^ σ * L ^ σ * (D0Long κ N * MLong β N * (m * M1Long β N))) := by ring
+      _ ≤ 3 * |CAa| ^ 2 * (K * |Cσ|) * p * L ^ (-min cP (κ / 8)) :=
+          mul_le_mul_of_nonneg_left (hnum.trans hc₁) (by positivity)
+      _ = _ := by ring
+  have hZ' : CAp * L ^ (-cP) * p ≤ |CAp| * L ^ (-min cP (κ / 8)) * p :=
+    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _) hcP'
+      (Real.rpow_nonneg hL0.le _) (abs_nonneg _)) hp0
+  calc ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * R * Q + R * Q) + CAp * L ^ (-cP) * p ≤
+      3 * |CAa| ^ 2 * (K * |Cσ|) * L ^ (-min cP (κ / 8)) * p +
+        |CAp| * L ^ (-min cP (κ / 8)) * p := add_le_add hY hZ'
+    _ = _ := by ring
 
 /-- Velocity terms: `∑_{i≠j} w_i w_j g^τ_{ij}·e_i` is, up to `≪ p`, the signed sum
 `∑_{i,j,k ∈ 𝒢 distinct} g^τ_{ij}·C_{ik}` (rev3 L1334-1362; B.4.12). 
@@ -197,8 +343,188 @@ def VelocityCommonStatement : Prop :=
             (e.Cik N t Zn i k))| ≤
         CA * lScale N ^ (-c₁) * pLong e.β e.κ N
 
-/-- rev3 L1334-1362 (B.4.12). Route: substitute `eq:res`, `eq:active`, `eq:bj`, `eq:two`. -/
+/-- rev3 L1334-1362 (B.4.12). Route: substitute `eq:res`, `eq:active`, `eq:bj`, `eq:two`.
+Proof: `c₁ = min(c_2, c_3, κ/8)`; substitute `e_i = ∑_{k≠i} C_{ik} + R^*_i` (`ResidualEq`).  The
+`C` part is the deterministic reduction `cl_generic` (`F = g^τ`, `D = C`; row bound `D_0 τ M L^σ`
+of `|g^τ|`, row and `𝒢`-column bounds `D_0 A_* L^σ` of `|C|`, all from `eq:active`), with the
+repeated partner bounded by the leaf `cl_vel_repeated`; the `R^*` part is bounded by `eq:each`
+(`ei_row_bounds`) and the leaf `cl_vel_residual`; the omitted labels cost
+`≼ p L^{3σ} D_0² τ M A_* ≤ L^{-κ/8} p` (`cl_vel_numerics`). -/
 theorem common_label_long : VelocityCommonStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨cA, -, HA⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨cE, -, HE⟩ := ei_row_bounds ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨c2, hc2, H2⟩ := cl_vel_repeated ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨c3, hc3, H3⟩ := cl_vel_residual ω T β c C₀ κ χ W n fin ϕ Cg hD
+  set c₁ : ℝ := min (min c2 c3) (κ / 8) with hc₁d
+  refine ⟨c₁, lt_min (lt_min hc2 hc3) (by linarith), fun Cb hCb σ hσ => ?_⟩
+  obtain ⟨_, HA⟩ := HA Cb hCb σ hσ
+  obtain ⟨_, HE⟩ := HE Cb hCb σ hσ
+  obtain ⟨_, H2⟩ := H2 Cb hCb σ hσ
+  obtain ⟨_, H3⟩ := H3 Cb hCb σ hσ
+  refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨CAa, Na, HA⟩ := HA (A + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CAe, Ne, HE⟩ := HE (A + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CA2, N2, H2⟩ := H2 (A + 1 + 1 + 1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨CA3, N3, H3⟩ := H3 (A + 1 + 1 + 1) (by linarith) C₁ C₂ hC₁
+  refine ⟨3 * |CAa| ^ 3 + |CA2| + |CAe| * |CA3|, max (max Na Ne) (max (max N2 N3) 1),
+    fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNa, hNe⟩, ⟨hN2, hN3⟩, hN1⟩ := hN
+  refine each_paramExc_union hβ hκ hN1 ?_ (HA f φ N Kε hS hNa t ht)
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HE f φ N Kε hS hNe t ht)
+      (each_paramExc_union hβ hκ hN1 subset_rfl (H2 f φ N Kε hS hN2 t ht)
+        (H3 f φ N Kε hS hN3 t ht)))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  rintro Z ⟨hO, hZ⟩
+  by_contra hcon
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
+  obtain ⟨hA', hE', h2', h3'⟩ := hcon
+  have hAct := not_not.1 fun h => hA' ⟨hO, h⟩
+  have hEach := not_not.1 fun h => hE' ⟨hO, h⟩
+  have hRep := not_not.1 fun h => h2' ⟨hO, h⟩
+  have hRes := not_not.1 fun h => h3' ⟨hO, h⟩
+  refine hZ fun hσc ev hev 𝒢 h𝒢 => ?_
+  have hσ8 : σ ≤ κ / 8 := hσc.trans (min_le_right _ _)
+  -- scales
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set m := mLong β κ N with hmd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hp0 : 0 ≤ p := (Real.rpow_pos_of_pos hL0 _).le
+  have hm : 0 < m := mLong_pos' β κ hN1
+  have hε : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have hLσ : 0 ≤ L ^ σ := Real.rpow_nonneg hL0.le _
+  have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg hL0.le _
+  have hM : 0 ≤ MLong β N := by unfold MLong cutoffScale; positivity
+  have hτ : 0 ≤ tauLong β κ N := Real.rpow_nonneg hL0.le _
+  have hAs : 0 ≤ AStarLong β κ N := Real.rpow_nonneg hL0.le _
+  -- the active bounds
+  obtain ⟨hcard, hwG, hrowA, hcolA⟩ := hAct 𝒢 h𝒢
+  have hw : ∀ i, 0 ≤ e.weight N t Z i ∧ e.weight N t Z i ≤ 1 := fun i =>
+    hD.profile.mem_Icc_fixedCore _
+  have hq0 : ∀ i, 0 ≤ e.qLab Cb N t Z i := fun i => by
+    have : 0 ≤ e.Bi Cb N t Z i := by
+      show 0 ≤ ∑ k ∈ Finset.univ.erase i, e.Bik Cb N t (Z i) (Z k)
+      exact Finset.sum_nonneg fun k _ => PairEnv.Bik_nonneg e hCb.le (N := N) hm.le t _ _
+    unfold PairEnv.qLab
+    have := div_nonneg this hm.le
+    linarith
+  set Q : ℝ := |CAa| * L ^ σ * (D0Long κ N * AStarLong β κ N) with hQd
+  have hQ0 : 0 ≤ Q := by positivity
+  set R : ℝ := |CAa| * L ^ σ * (D0Long κ N * tauLong β κ N * MLong β N) with hRd
+  have hR0 : 0 ≤ R := by positivity
+  have hle : ∀ x : ℝ, 0 ≤ x → CAa * L ^ σ * x ≤ |CAa| * L ^ σ * x := fun x hx =>
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) hx
+  have hDrow : ∀ i, 0 < e.weight N t Z i →
+      ∑ k ∈ Finset.univ.erase i, ‖e.Cik N t Z i k‖ ≤ Q := fun i hi => by
+    have h1 := (hrowA i hi).2.2.1
+    have h2 := hq0 i
+    have h3 := hle _ (by positivity : 0 ≤ D0Long κ N * AStarLong β κ N)
+    linarith
+  have hDcol : ∀ k, k ∉ 𝒢 → ∑ i ∈ 𝒢, ‖e.Cik N t Z i k‖ ≤ Q := fun k hk => by
+    have h1 := (hcolA k).2.2
+    rw [Finset.erase_eq_of_notMem hk] at h1
+    exact h1.trans (hle _ (by positivity))
+  have hgen := cl_generic 𝒢 (fun i => e.weight N t Z i)
+    (fun i j => e.gP N (tauLong β κ N) t (Z i) (Z j)) (fun i k => e.Cik N t Z i k)
+    hR0 hQ0 (fun i => (hw i).1) (fun i => (hw i).2) hwG
+    (fun i hi => ((hrowA i hi).1).trans (hle _ (by positivity)))
+    hDrow hDcol hRep
+  -- the residual part
+  set X : Fin N → ℝ := fun i => ∑ k ∈ Finset.univ.erase i,
+    e.Jik Cb N t (Z i) (Z k) * (e.qLab Cb N t Z i + e.qLab Cb N t Z k) with hXd
+  have hX0 : ∀ i, 0 ≤ X i := fun i => Finset.sum_nonneg fun k _ =>
+    mul_nonneg (AvgCtx.jPair_nonneg _ hCb.le hε.le N hm.le t _ _)
+      (add_nonneg (hq0 i) (hq0 k))
+  have hRstar : ∀ i, ‖e.Rstar N t Z ev i‖ ≤ |CAe| * X i := fun i =>
+    ((hEach ev hev).2.2 i).trans (mul_le_mul_of_nonneg_right (le_abs_self _) (hX0 i))
+  set Y : ℝ := ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+    inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j)) (e.Rstar N t Z ev i) with hYd
+  have hYle : |Y| ≤ |CAe| * (|CA3| * L ^ (-c₁) * p) := by
+    have hc3' : L ^ (-c3) ≤ L ^ (-c₁) := Real.rpow_le_rpow_of_exponent_le hL1
+      (neg_le_neg ((min_le_left _ _).trans (min_le_right _ _)))
+    have hS0 : 0 ≤ ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+        (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * X i) :=
+      Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+        mul_nonneg (mul_nonneg (hw i).1 (hw j).1) (mul_nonneg (norm_nonneg _) (hX0 i))
+    have hS : ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+        (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * X i) ≤ |CA3| * L ^ (-c₁) * p :=
+      hRes.trans (mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _) hc3'
+        (Real.rpow_nonneg hL0.le _) (abs_nonneg _)) hp0)
+    calc |Y| ≤ ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+          (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * (|CAe| * X i)) := by
+          refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ =>
+            (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_))
+          rw [abs_mul, abs_of_nonneg (mul_nonneg (hw i).1 (hw j).1)]
+          exact mul_le_mul_of_nonneg_left ((abs_real_inner_le_norm _ _).trans
+            (mul_le_mul_of_nonneg_left (hRstar i) (norm_nonneg _)))
+            (mul_nonneg (hw i).1 (hw j).1)
+      _ = |CAe| * ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+          (‖e.gP N (tauLong β κ N) t (Z i) (Z j)‖ * X i) := by
+          simp_rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+      _ ≤ |CAe| * (|CA3| * L ^ (-c₁) * p) := mul_le_mul_of_nonneg_left hS (abs_nonneg _)
+  -- splitting `e_i = ∑_k C_{ik} + R^*_i`
+  have hsplit : ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+        inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j)) (ev i) =
+      ∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+        inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j))
+          (∑ k ∈ Finset.univ.erase i, e.Cik N t Z i k) + Y := by
+    rw [hYd, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hev i, inner_add_right]
+    ring
+  rw [hsplit]
+  -- numerics
+  have hcard' : ((𝒢ᶜ.card : ℕ) : ℝ) ≤ |CAa| * L ^ σ * p :=
+    hcard.trans (hle _ hp0)
+  have hnum := cl_vel_numerics hβ hκ hN1 hσ8
+  have hc₁ : L ^ (-(κ / 8)) ≤ L ^ (-c₁) :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (neg_le_neg (min_le_right _ _))
+  have hc2' : L ^ (-c2) ≤ L ^ (-c₁) := Real.rpow_le_rpow_of_exponent_le hL1
+    (neg_le_neg ((min_le_left _ _).trans (min_le_left _ _)))
+  have hX : 2 * R * Q + R * Q = 3 * |CAa| ^ 2 *
+      (L ^ σ * L ^ σ * ((D0Long κ N * tauLong β κ N * MLong β N) *
+        (D0Long κ N * AStarLong β κ N))) := by
+    rw [hRd, hQd]; ring
+  have hY : ((𝒢ᶜ.card : ℕ) : ℝ) * (2 * R * Q + R * Q) ≤ 3 * |CAa| ^ 3 * L ^ (-c₁) * p := by
+    rw [hX]
+    calc ((𝒢ᶜ.card : ℕ) : ℝ) * (3 * |CAa| ^ 2 * (L ^ σ * L ^ σ *
+          ((D0Long κ N * tauLong β κ N * MLong β N) * (D0Long κ N * AStarLong β κ N)))) ≤
+        (|CAa| * L ^ σ * p) * (3 * |CAa| ^ 2 * (L ^ σ * L ^ σ *
+          ((D0Long κ N * tauLong β κ N * MLong β N) * (D0Long κ N * AStarLong β κ N)))) :=
+          mul_le_mul_of_nonneg_right hcard' (by positivity)
+      _ = 3 * |CAa| ^ 3 * p * (L ^ σ * L ^ σ * L ^ σ *
+          ((D0Long κ N * tauLong β κ N * MLong β N) * (D0Long κ N * AStarLong β κ N))) := by
+          ring
+      _ ≤ 3 * |CAa| ^ 3 * p * L ^ (-c₁) :=
+          mul_le_mul_of_nonneg_left (hnum.trans hc₁) (by positivity)
+      _ = _ := by ring
+  have hZ2 : CA2 * L ^ (-c2) * p ≤ |CA2| * L ^ (-c₁) * p :=
+    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self _) hc2'
+      (Real.rpow_nonneg hL0.le _) (abs_nonneg _)) hp0
+  calc |∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+          inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j))
+            (∑ k ∈ Finset.univ.erase i, e.Cik N t Z i k) + Y -
+        tripleSum 𝒢 (fun i j k => inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j))
+          (e.Cik N t Z i k))| ≤
+      |∑ i, ∑ j ∈ Finset.univ.erase i, e.weight N t Z i * e.weight N t Z j *
+          inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j))
+            (∑ k ∈ Finset.univ.erase i, e.Cik N t Z i k) -
+        tripleSum 𝒢 (fun i j k => inner ℝ (e.gP N (tauLong β κ N) t (Z i) (Z j))
+          (e.Cik N t Z i k))| + |Y| := by
+        rw [show ∀ a b c : ℝ, a + b - c = (a - c) + b from fun a b c => by ring]
+        exact abs_add_le _ _
+    _ ≤ (((𝒢ᶜ.card : ℕ) : ℝ) * (2 * R * Q + R * Q) + CA2 * L ^ (-c2) * p) +
+        |CAe| * (|CA3| * L ^ (-c₁) * p) := add_le_add hgen hYle
+    _ ≤ (3 * |CAa| ^ 3 * L ^ (-c₁) * p + |CA2| * L ^ (-c₁) * p) +
+        |CAe| * (|CA3| * L ^ (-c₁) * p) := by gcongr
+    _ = _ := by ring
 
 end CoulombCutoff
