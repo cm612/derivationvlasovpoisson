@@ -1,5 +1,6 @@
 module
 
+public import CoulombCutoff.Infra.Fluct.TightnessAux
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.Topology.ContinuousMap.Compact
@@ -35,6 +36,9 @@ elements of a complete separable metric space that converges in distribution has
 laws. In §7 it provides the marginal hypothesis of `kolmogorov_tightness` from the
 finite-dimensional central limit theorem at a single time (`fluct_clt_fidi`).
 
+Proof of `kolmogorov_tightness`: composition of `isTightMeasureSet_of_modulus` (Arzelà–Ascoli) and
+`modulus_of_kolmogorov` (dyadic chaining), both in `CoulombCutoff.Infra.Fluct.TightnessAux`.
+
 Main declarations: `kolmogorov_tightness`, `isTightMeasureSet_of_tendstoInDistribution`.
 -/
 
@@ -57,8 +61,9 @@ theorem kolmogorov_tightness {H : Type*} [NormedAddCommGroup H] [CompleteSpace H
     (hkol : ∀ n, ∀ s t : Set.Icc (0 : ℝ) T,
       ∫⁻ ω, ENNReal.ofReal (‖X n ω t - X n ω s‖ ^ a) ∂(P n) ≤
         ENNReal.ofReal (C * |(t : ℝ) - s| ^ (1 + b))) :
-    IsTightMeasureSet (Set.range fun n => (P n).map (X n)) := by
-  sorry
+    IsTightMeasureSet (Set.range fun n => (P n).map (X n)) :=
+  isTightMeasureSet_of_modulus hmeas hmarg
+    (modulus_of_kolmogorov hT hmeas a b C ha hb hC hkol)
 
 /-- **Le Cam's theorem** (B.I7.3, G47; Billingsley, Convergence of Probability Measures, Thm 5.2,
 or Le Cam 1957): if `X_n` converges in distribution to a probability measure `μ` on a complete

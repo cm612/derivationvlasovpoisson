@@ -308,7 +308,9 @@ public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
 public import CoulombCutoff.Infra.Fluct.FournierGuillin
 public import CoulombCutoff.Infra.Fluct.HilbertCLT
+public import CoulombCutoff.Infra.Fluct.TightnessAux
 public import CoulombCutoff.Infra.Fluct.Tightness
+public import CoulombCutoff.Infra.Fluct.GaussianProcessAux
 public import CoulombCutoff.Infra.Fluct.GaussianProcess
 public import CoulombCutoff.Long.S6Visits.Parameters
 public import CoulombCutoff.Long.S6Visits.Flux

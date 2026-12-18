@@ -2,6 +2,10 @@ module
 
 public import CoulombCutoff.Infra.Fluct.HilbertCLT
 public import CoulombCutoff.Infra.Fluct.Tightness
+public import CoulombCutoff.Infra.Fluct.GaussianProcessAux
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 
@@ -86,7 +90,70 @@ theorem convergence_in_law_C {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
         (μ : Measure C(Set.Icc (0 : ℝ) T, H)).map (restrictTimes I) = (ν I : Measure (I → H))) ∧
       ((∀ I : Finset (Set.Icc (0 : ℝ) T), IsGaussian (ν I : Measure (I → H))) →
         IsGaussianProcessLaw (μ : Measure C(Set.Icc (0 : ℝ) T, H))) := by
-  sorry
+  have : SecondCountableTopology H := UniformSpace.secondCountable_of_separable H
+  set q : ℕ → ProbabilityMeasure C(Set.Icc (0 : ℝ) T, H) :=
+    fun n => ((P n).map (X n)).toProbabilityMeasure with hq
+  -- Prokhorov: the closure of the laws is compact.
+  have hcl : IsCompact (closure (Set.range q)) := by
+    apply isCompact_closure_of_isTightMeasureSet
+    convert htight using 1
+    ext m
+    simp only [Set.mem_range, Set.mem_ofPred_eq, hq]
+    constructor
+    · rintro ⟨_, ⟨n, rfl⟩, rfl⟩; exact ⟨n, rfl⟩
+    · rintro ⟨n, rfl⟩; exact ⟨_, ⟨n, rfl⟩, rfl⟩
+  have hrc : ∀ I : Finset (Set.Icc (0 : ℝ) T), Continuous (restrictTimes (H := H) I) :=
+    fun I => continuous_pi fun t => continuous_eval_const _
+  -- Every cluster point of the laws has finite-dimensional laws `ν I`.
+  have hfid : ∀ μ' : ProbabilityMeasure C(Set.Icc (0 : ℝ) T, H), MapClusterPt μ' atTop q →
+      ∀ I : Finset (Set.Icc (0 : ℝ) T),
+        (μ' : Measure C(Set.Icc (0 : ℝ) T, H)).map (restrictTimes I) = (ν I : Measure (I → H)) := by
+    intro μ' hμ' I
+    have h1 : MapClusterPt (μ'.map (restrictTimes I)) atTop
+        ((fun m : ProbabilityMeasure C(Set.Icc (0 : ℝ) T, H) => m.map (restrictTimes I)) ∘ q) :=
+      MapClusterPt.continuousAt_comp (ProbabilityMeasure.continuous_map (hrc I)).continuousAt hμ'
+    have e1 : ∀ n, ((fun m : ProbabilityMeasure C(Set.Icc (0 : ℝ) T, H) =>
+        m.map (restrictTimes I)) ∘ q) n =
+          ((P n).map (fun ω => restrictTimes I (X n ω))).toProbabilityMeasure := by
+      intro n
+      apply ProbabilityMeasure.toMeasure_injective
+      show ((P n).map (X n)).map (restrictTimes I) = (P n).map (fun ω => restrictTimes I (X n ω))
+      rw [Measure.map_map (hrc I).measurable (hmeas n)]
+      rfl
+    have e2 : ((ν I : Measure (I → H)).map id).toProbabilityMeasure = ν I := by
+      apply ProbabilityMeasure.toMeasure_injective
+      show (ν I : Measure (I → H)).map id = ν I
+      exact Measure.map_id
+    have h2 : Tendsto ((fun m : ProbabilityMeasure C(Set.Icc (0 : ℝ) T, H) =>
+        m.map (restrictTimes I)) ∘ q) atTop (𝓝 (ν I)) := by
+      rw [funext e1, ← e2]
+      exact (hfidi I).tendsto
+    have := eq_of_nhds_neBot (h1.neBot.mono (inf_le_inf_left _ h2))
+    exact congrArg (fun m : ProbabilityMeasure (I → H) => (m : Measure (I → H))) this
+  have hmem : ∀ n, q n ∈ closure (Set.range q) := fun n => subset_closure ⟨n, rfl⟩
+  obtain ⟨μ, -, hμ⟩ := hcl.exists_mapClusterPt (f := atTop) (u := q)
+    (by rw [le_principal_iff, Filter.mem_map]; exact Filter.univ_mem' hmem)
+  -- All cluster points coincide (finite-dimensional laws determine the measure).
+  have huniq : ∀ μ' ∈ closure (Set.range q), MapClusterPt μ' atTop q → μ' = μ := by
+    intro μ' _ hμ'
+    apply ProbabilityMeasure.toMeasure_injective
+    apply ext_of_forall_map_restrict_eq
+    intro I
+    exact (hfid μ' hμ' I).trans (hfid μ hμ I).symm
+  have hlim : Tendsto q atTop (𝓝 μ) :=
+    hcl.tendsto_nhds_of_unique_mapClusterPt (Filter.Eventually.of_forall hmem) huniq
+  have e3 : ((μ : Measure C(Set.Icc (0 : ℝ) T, H)).map id).toProbabilityMeasure = μ := by
+    apply ProbabilityMeasure.toMeasure_injective
+    show (μ : Measure C(Set.Icc (0 : ℝ) T, H)).map id = μ
+    exact Measure.map_id
+  refine ⟨μ, ⟨fun n => (hmeas n).aemeasurable, aemeasurable_id, ?_⟩, hfid μ hμ, ?_⟩
+  · rw [e3]
+    exact hlim
+  · intro hG
+    refine ⟨fun I => ⟨(hrc I).measurable.aemeasurable, ?_⟩⟩
+    change IsGaussian ((μ : Measure C(Set.Icc (0 : ℝ) T, H)).map (restrictTimes I))
+    rw [hfid μ hμ I]
+    exact hG I
 
 /-- **Gaussian finite-dimensional laws give a Gaussian measure on the path space** (B.I7.4, G47):
 for `H` a separable Banach space, a probability measure on `C([0,T], H)` whose canonical process
@@ -96,7 +163,13 @@ theorem isGaussian_of_isGaussianProcessLaw {H : Type*} [NormedAddCommGroup H] [N
     {T : ℝ} [MeasurableSpace C(Set.Icc (0 : ℝ) T, H)] [BorelSpace C(Set.Icc (0 : ℝ) T, H)]
     (μ : Measure C(Set.Icc (0 : ℝ) T, H)) [IsProbabilityMeasure μ]
     (h : IsGaussianProcessLaw μ) : IsGaussian μ := by
-  sorry
+  have : SecondCountableTopology H := UniformSpace.secondCountable_of_separable H
+  refine isGaussian_of_isGaussian_map fun L => ?_
+  obtain ⟨I, Λ, hΛ⟩ := exists_tendsto_finiteDim_approx L
+  refine isGaussian_map_of_tendsto μ (f := fun n x => Λ n (fun t : I n => x t))
+    (fun n => ?_) (fun n => ?_) hΛ
+  · exact ((Λ n).continuous.comp (continuous_pi fun t => continuous_eval_const _)).measurable
+  · exact ((h.hasGaussianLaw (I n)).map_fun (Λ n)).isGaussian_map
 
 /-- **Centring on the path space** (B.I7.4, G47): a Gaussian measure on `C([0,T], H)` (`H`
 separable Banach; integrable by Fernique) whose one-time means vanish has mean `0`. -/
@@ -105,7 +178,13 @@ theorem integral_eq_zero_of_forall_eval {H : Type*} [NormedAddCommGroup H] [Norm
     {T : ℝ} [MeasurableSpace C(Set.Icc (0 : ℝ) T, H)] [BorelSpace C(Set.Icc (0 : ℝ) T, H)]
     (μ : Measure C(Set.Icc (0 : ℝ) T, H)) [IsGaussian μ]
     (h : ∀ t : Set.Icc (0 : ℝ) T, ∫ x, x t ∂μ = 0) : ∫ x, x ∂μ = 0 := by
-  sorry
+  have : SecondCountableTopology H := UniformSpace.secondCountable_of_separable H
+  have hint : Integrable id μ := IsGaussian.integrable_id
+  ext t
+  have := (ContinuousMap.evalCLM ℝ t).integral_comp_comm hint
+  simp only [id] at this
+  rw [zero_apply, ← h t]
+  exact this.symm
 
 /-- **Convergence in distribution against bounded continuous functions** (B.I7.4, G47): the
 formulation `∫ g(X_n) dP_n → ∫ g dμ` of `FluctLimitStatement` and `FluctYPathLimit` is
