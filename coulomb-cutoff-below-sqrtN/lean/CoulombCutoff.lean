@@ -222,10 +222,12 @@ public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.InverseAux
 public import CoulombCutoff.Long.S3Shift.LogDet
 public import CoulombCutoff.Long.S3Shift.DetAux
+public import CoulombCutoff.Long.S3Shift.HShiftAux
 public import CoulombCutoff.Long.S3Shift.Det
 public import CoulombCutoff.Long.S3Shift.DominationDerivAux
 public import CoulombCutoff.Long.S3Shift.Domination
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
+public import CoulombCutoff.Long.S3Shift.ExpLinearAux
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S3Shift.TransferAux
 public import CoulombCutoff.Long.S3Shift.Transfer

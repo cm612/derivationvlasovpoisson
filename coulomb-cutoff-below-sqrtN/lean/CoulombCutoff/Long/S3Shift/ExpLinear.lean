@@ -8,6 +8,7 @@ public import CoulombCutoff.Long.S2Law.Disjoint
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
 public import CoulombCutoff.Long.S3Shift.Domination
 public import CoulombCutoff.Long.S3Shift.HRowAux
+public import CoulombCutoff.Long.S3Shift.ExpLinearAux
 
 /-!
 # Exponential estimate for the linear term (rev3 §3.3)
@@ -633,6 +634,441 @@ theorem H_diag_bound :
         mul_le_mul_of_nonneg_left h4 (by positivity)
     _ = _ := by field_simp
 
+/-- `b̂` is jointly measurable, nonnegative for `Λ ≥ 0` and bounded (B.3.9; jointly continuous
+characteristics). -/
+theorem bHat_measurable_bounded (c : AvgCtx)
+    (hφ : Continuous fun p : ℝ × ℝ × Phase => c.φ p.1 p.2.1 p.2.2) {Cb ε Λ : ℝ} (hCb : 0 ≤ Cb)
+    (hε : 0 < ε) (hΛ : 0 ≤ Λ) (N : ℕ) {m : ℝ} (hm : 0 ≤ m) (t : ℝ) :
+    Measurable (Function.uncurry (bHat c Cb ε Λ N m t)) ∧
+      (∀ z y, 0 ≤ bHat c Cb ε Λ N m t z y) ∧
+      ∀ z y, bHat c Cb ε Λ N m t z y ≤
+        Λ * (Cb / N * (m * ε ^ (-(2 : ℝ))) + Cb * m / N * (m * ε ^ (-(3 : ℝ)))) := by
+  have hcont : ∀ z y : Phase, Continuous fun s : ℝ => c.relPos t (-s) z y := fun z y =>
+    (c.relPos_neg_continuous_joint hφ t y).comp (by fun_prop : Continuous fun s : ℝ => (s, z))
+  refine ⟨?_, fun z y => ?_, fun z y => ?_⟩
+  · have hB : Measurable (fun q : Phase × Phase => c.bPair Cb ε N m t q.1 q.2) := by
+      unfold AvgCtx.bPair
+      exact (qr_measurable_ite_rpow_pair (R := fun s q => c.relPos t (-s) q.1 q.2)
+        (qr_relPos_joint_continuous c hφ t) ε (4 * m) 2 m hm).const_mul _
+    have hJ : Measurable (fun q : Phase × Phase => c.jPair Cb ε N m t q.1 q.2) := by
+      unfold AvgCtx.jPair
+      exact (qr_measurable_ite_rpow_pair (R := fun s q => c.relPos t (-s) q.1 q.2)
+        (qr_relPos_joint_continuous c hφ t) ε (4 * m) 3 m hm).const_mul _
+    exact (hB.add hJ).const_mul Λ
+  · exact mul_nonneg hΛ (add_nonneg (c.bPair_nonneg hCb hε.le N hm t z y)
+      (c.jPair_nonneg hCb hε.le N hm t z y))
+  · unfold bHat
+    refine mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) hΛ
+    · unfold AvgCtx.bPair
+      exact mul_le_mul_of_nonneg_left (integral_ite_rpow_le (hcont z y) hε (by norm_num) hm)
+        (by positivity)
+    · unfold AvgCtx.jPair
+      exact mul_le_mul_of_nonneg_left (integral_ite_rpow_le (hcont z y) hε (by norm_num) hm)
+        (by positivity)
+
+/-- `ε ≤ L^{-1} m` (so `ε/m → 0`): the exponent arithmetic of `cutoffScale_le_mLong` with one unit
+of slack (`e = e₀ + 12κ ≤ 42β - 1`). -/
+theorem expLin_eps_le_mLong {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25))
+    (hκ : κ ∈ Set.Ioo (0 : ℝ) (1 / 100000)) {N : ℕ} (hN : 1 ≤ N) :
+    cutoffScale β N ≤ lScale N ^ (-1 : ℝ) * mLong β κ N := by
+  unfold cutoffScale mLong lScale
+  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+  have hNp : (0 : ℝ) < N := by exact_mod_cast hN
+  rw [← Real.rpow_mul hN0, ← Real.rpow_mul hN0, ← Real.rpow_add hNp]
+  refine Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN) ?_
+  unfold eExp eZero aStar yExp
+  have hκ1 := hκ.2
+  have : max (21 - 3 * ((42 + 4 * (42 * β - 21)) / 11) / 2) ((21 + 3 * (42 * β - 21)) / 2) ≤
+      42 * β - 12 * κ - 1 :=
+    max_le (by linarith [hβ.1]) (by linarith [hβ.2])
+  linarith
+
+/-- A cutoff profile stays `≥ 1/2` slightly beyond `1` (`χ` continuous, `χ(1) = 1`). -/
+theorem expLin_profile_near_one {χ : ℝ → ℝ} (hχ : IsCutoffProfile χ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x, x ≤ 1 + δ → 1 / 2 ≤ χ x := by
+  have hc : ContinuousAt χ 1 := hχ.contDiff.continuous.continuousAt
+  obtain ⟨δ, hδ, H⟩ := Metric.continuousAt_iff.1 hc (1 / 2) (by norm_num)
+  refine ⟨δ / 2, by positivity, fun x hx => ?_⟩
+  by_cases h1 : x ≤ 1
+  · rw [hχ.eq_one x h1]; norm_num
+  · have hd : dist x 1 < δ := by
+      rw [Real.dist_eq, abs_lt]; constructor <;> linarith
+    have := H hd
+    rw [Real.dist_eq, hχ.eq_one 1 le_rfl, abs_lt] at this
+    linarith [this.1]
+
+/-- **`B ≤ 4 B⁺` under an `ε/4` displacement** (rev3 L1060-1061): if the relative paths of `(z, z')`
+and `(w, w')` differ by at most `ε/4` on `[0, m]` and `χ ≥ 1/2` on `(-∞, 1 + ε/(16m)]`, then
+`B(z, z') ≤ 4 B⁺(w, w')` (`(ε + |R|)^{-2} ≤ 2 (ε² + |R'|²)^{-1}` and `χ(|R'|/4m) ≥ 1/2` on the
+support `|R| ≤ 4m`). -/
+theorem AvgCtx.bPair_le_four_bPlusPair (c : AvgCtx) (hχ : IsCutoffProfile c.χ) {Cb ε : ℝ}
+    (hCb : 0 ≤ Cb) (hε : 0 < ε) (N : ℕ) {m : ℝ} (hm : 0 < m)
+    (hχ' : ∀ x, x ≤ 1 + ε / (16 * m) → 1 / 2 ≤ c.χ x) (t : ℝ) (z z' w w' : Phase)
+    (hc : Continuous fun s : ℝ => c.relPos t (-s) z z')
+    (hc' : Continuous fun s : ℝ => c.relPos t (-s) w w')
+    (hd : ∀ s ∈ Set.Icc (0 : ℝ) m, ‖c.relPos t (-s) z z' - c.relPos t (-s) w w'‖ ≤ ε / 4) :
+    c.bPair Cb ε N m t z z' ≤ 4 * c.bPlusPair Cb ε N m t w w' := by
+  unfold AvgCtx.bPair AvgCtx.bPlusPair
+  rw [mul_left_comm]
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  rw [← intervalIntegral.integral_const_mul]
+  have hχc : Continuous c.χ := hχ.contDiff.continuous
+  have hcont : Continuous fun s : ℝ => c.χ (‖c.relPos t (-s) w w'‖ / (4 * m)) *
+      (ε ^ 2 + ‖c.relPos t (-s) w w'‖ ^ 2)⁻¹ :=
+    (hχc.comp (hc'.norm.div_const _)).mul ((continuous_const.add (hc'.norm.pow 2)).inv₀ fun s =>
+      (add_pos_of_pos_of_nonneg (pow_pos hε 2) (sq_nonneg _)).ne')
+  refine intervalIntegral.integral_mono_on hm.le
+    (intervalIntegrable_ite_rpow hc hε (by norm_num : (0 : ℝ) ≤ 2) _ _)
+    ((hcont.intervalIntegrable _ _).const_mul 4) fun s hs => ?_
+  set r := ‖c.relPos t (-s) z z'‖ with hr
+  set r' := ‖c.relPos t (-s) w w'‖ with hr'
+  have hr0 : 0 ≤ r := norm_nonneg _
+  have hr0' : 0 ≤ r' := norm_nonneg _
+  have hds := hd s hs
+  have h1 : r' ≤ r + ε / 4 := by
+    have := norm_sub_norm_le (c.relPos t (-s) w w') (c.relPos t (-s) z z')
+    rw [norm_sub_rev] at this
+    linarith
+  have h2 : r ≤ r' + ε / 4 := by
+    have := norm_sub_norm_le (c.relPos t (-s) z z') (c.relPos t (-s) w w')
+    linarith
+  have hq : 0 < ε ^ 2 + r' ^ 2 := by positivity
+  have hχ0 : 0 ≤ c.χ (r' / (4 * m)) := hχ.zero_le _
+  split_ifs with h
+  · have hχ2 : 1 / 2 ≤ c.χ (r' / (4 * m)) := by
+      refine hχ' _ ?_
+      rw [div_le_iff₀ (by positivity)]
+      have : (1 + ε / (16 * m)) * (4 * m) = 4 * m + ε / 4 := by field_simp; ring
+      rw [this]
+      linarith
+    rw [Real.rpow_neg (by positivity), Real.rpow_two]
+    have key : ε ^ 2 + r' ^ 2 ≤ 2 * (ε + r) ^ 2 := by nlinarith
+    have hpos2 : 0 < (ε + r) ^ 2 := by positivity
+    have hinv : ((ε + r) ^ 2)⁻¹ ≤ 2 * (ε ^ 2 + r' ^ 2)⁻¹ := by
+      rw [inv_eq_one_div, inv_eq_one_div, div_le_iff₀ hpos2,
+        show 2 * (1 / (ε ^ 2 + r' ^ 2)) * (ε + r) ^ 2 = 2 * (ε + r) ^ 2 / (ε ^ 2 + r' ^ 2) by ring,
+        le_div_iff₀ hq]
+      linarith
+    calc ((ε + r) ^ 2)⁻¹ ≤ 2 * (ε ^ 2 + r' ^ 2)⁻¹ := hinv
+      _ = 4 * (1 / 2 * (ε ^ 2 + r' ^ 2)⁻¹) := by ring
+      _ ≤ 4 * (c.χ (r' / (4 * m)) * (ε ^ 2 + r' ^ 2)⁻¹) := by gcongr
+  · exact mul_nonneg (by norm_num) (mul_nonneg hχ0 (inv_nonneg.2 hq.le))
+
+/-- **`|X_i| ≪ 1` on the image** (rev3 L1060-1061, "On the image `|X_i| ≪ 1`"; B.3.9): the rows of
+`b̂ = C_Λ L^σ (B + J)` at the new points of `ShiftImage` are eventually `≤ a`, for any `a > 0`.
+
+Informal proof: let `Z = S(Z̃)` (good). Positions agree and `|ṽ - v| ≤ η`, so by `relPos_disp`
+`|R̃_{-s} - R_{-s}| ≤ 4 m η ≤ ε/4` for `s ∈ [0, m]` (`m η ≤ L^{-c} ε`, `largecost_inequalities`).
+Hence `(ε + |R̃|)^{-2} ≤ 4 (ε + |R|)^{-2} ≤ 4 (ε² + |R|²)^{-1}` and `|R̃| ≤ 4m ⇒ |R| ≤ 4m + ε/4`,
+`χ(|R|/4m) ≥ χ(1 + ε/(16 m)) ≥ 1/2` eventually (`χ` continuous with `χ(1) = 1`, antitone, and
+`ε/m → 0`), so `B(z̃_i, z̃_k) ≤ 8 B⁺(z_i, z_k)` (`bPlusPair`); `J ≤ (m/ε) B` pointwise
+(`(ε + r)^{-3} ≤ ε^{-1} (ε + r)^{-2}`). With `ShiftGood` (`B⁺_i ≤ C_σ L^σ m M_1`) and
+`m² M_1/ε ≤ L^{-c_L}` the row is `≤ 16 |C_Λ C_σ| L^{2σ - c_L} ≤ a` for `σ ≤ σ₀ = c_L/4`, `N ≥ N₀` (`AvgCtx.bPair_le_four_bPlusPair`, `expLin_eps_le_mLong`). -/
+theorem expLin_rows_small :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ C₀ Cb : ℝ, 0 < Cb →
+    ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ σ : ℝ, 0 < σ → σ ≤ σ₀ → ∀ Cσ CΛ c₀ C₁ C₂ a : ℝ, 0 < a → ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ N : ℕ, N₀ ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ Zt ∈ ShiftImage (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε
+        (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) β κ Cb σ Cσ c₀ C₁ C₂ CΛ t N,
+      ∀ i, ∑ k ∈ Finset.univ.erase i,
+        bHat (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
+          (CΛ * lScale N ^ σ) N (mLong β κ N) t (Zt i) (Zt k) ≤ a := by
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  obtain ⟨cL, hcL, HL⟩ := largecost_inequalities hD.beta_mem hD.kappa_mem
+  refine ⟨cL / 4, by positivity, ?_⟩
+  intro σ hσ hσle Cσ CΛ c₀ C₁ C₂ a ha
+  obtain ⟨Nd, hNd⟩ := relPos_disp ω T β c κ W n fin ϕ Cg hD χ
+  obtain ⟨δ, hδ, hχδ⟩ := expLin_profile_near_one hχ
+  obtain ⟨N1, hE1⟩ := eventually_le_lScale_rpow 16 hcL
+  obtain ⟨N2, hE2⟩ := eventually_le_lScale_rpow (1 / (16 * δ)) one_pos
+  obtain ⟨N3, hE3⟩ := eventually_le_lScale_rpow (8 * |CΛ| * |Cσ| / a) (by positivity : 0 < cL / 2)
+  refine ⟨max (max Nd N1) (max (max N2 N3) 2), ?_⟩
+  intro f φ hsol N hN Kε hK t ht Zt hZt i
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNd', hN1'⟩, ⟨hN2', hN3'⟩, hN2⟩ := hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set ε := cutoffScale β N with hεd
+  set m := mLong β κ N with hmd
+  set L := lScale N with hLd
+  set η := etaScale β N with hηd
+  set Z := shiftInverse cx Kε m t Zt with hZ
+  obtain ⟨hgood, hηZ, -⟩ := hZt
+  obtain ⟨-, -, hBp, -, -, -, -⟩ := hgood
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < m := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL1 : 1 ≤ L := lScale_one_le (by omega)
+  have hL0 : 0 < L := by linarith
+  obtain ⟨-, -, h3, -, -, -, h7, -, -, -⟩ := HL N (by omega)
+  have hLc16 : L ^ (-cL) ≤ 1 / 16 := by
+    rw [Real.rpow_neg hL0.le, one_div]
+    exact inv_anti₀ (by norm_num) (hE1 N hN1')
+  have hmη : 4 * m * η ≤ ε / 4 := by
+    have := mul_le_mul_of_nonneg_right hLc16 hε.le
+    linarith
+  have hεm : ε / (16 * m) ≤ δ := by
+    have h1 := expLin_eps_le_mLong hD.beta_mem hD.kappa_mem (N := N) (by omega)
+    have h2 := hE2 N hN2'
+    rw [Real.rpow_one, div_le_iff₀ (by positivity)] at h2
+    rw [Real.rpow_neg_one] at h1
+    have hLi : L⁻¹ ≤ 16 * δ := by
+      calc L⁻¹ = L⁻¹ * 1 := (mul_one _).symm
+        _ ≤ L⁻¹ * (L * (16 * δ)) := by gcongr
+        _ = 16 * δ := by field_simp
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right hLi hm.le]
+  have hχ' : ∀ x, x ≤ 1 + ε / (16 * m) → 1 / 2 ≤ cx.χ x := fun x hx => hχδ x (by linarith)
+  have hχc : IsCutoffProfile cx.χ := hχ
+  -- `B(z̃_i, z̃_k) ≤ 4 B⁺(z_i, z_k)` and `J ≤ (m/ε) B`
+  have hpair : ∀ k, cx.bPair Cb ε N m t (Zt i) (Zt k) ≤
+      4 * cx.bPlusPair Cb ε N m t (Z i) (Z k) := by
+    intro k
+    refine cx.bPair_le_four_bPlusPair hχc hCb.le hε N hm hχ' t _ _ _ _
+      (shiftCtx_relPos_neg_continuous hsol.characteristic χ _ t _ _)
+      (shiftCtx_relPos_neg_continuous hsol.characteristic χ _ t _ _) fun s hs => ?_
+    have := hNd f φ hsol N hNd' t ht (Zt i).1 (Zt k).1 (Zt i).2 (Zt k).2 (Z i).2 (Z k).2 s hs
+    calc _ ≤ 2 * m * (‖(Zt i).2 - (Z i).2‖ + ‖(Zt k).2 - (Z k).2‖) := this
+      _ ≤ 2 * m * (η + η) := by gcongr; exacts [hηZ i, hηZ k]
+      _ ≤ ε / 4 := by linarith
+  have hJ : ∀ k, cx.jPair Cb ε N m t (Zt i) (Zt k) ≤ m / ε * cx.bPair Cb ε N m t (Zt i) (Zt k) :=
+    fun k => cx.jPair_le_bPair hCb.le hε N hm t _ _
+      (shiftCtx_relPos_neg_continuous hsol.characteristic χ _ t _ _)
+  have hB0 : ∀ k, 0 ≤ cx.bPair Cb ε N m t (Zt i) (Zt k) := fun k =>
+    cx.bPair_nonneg hCb.le hε.le N hm.le t _ _
+  have hJ0 : ∀ k, 0 ≤ cx.jPair Cb ε N m t (Zt i) (Zt k) := fun k =>
+    cx.jPair_nonneg hCb.le hε.le N hm.le t _ _
+  by_cases hΛ : CΛ < 0
+  · have hΛ' : CΛ * L ^ σ ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hΛ.le (Real.rpow_nonneg hL0.le _)
+    refine le_trans (Finset.sum_nonpos fun k _ => ?_) ha.le
+    exact mul_nonpos_of_nonpos_of_nonneg hΛ' (add_nonneg (hB0 k) (hJ0 k))
+  push Not at hΛ
+  set Λ := CΛ * L ^ σ with hΛd
+  have hΛ0 : 0 ≤ Λ := mul_nonneg hΛ (Real.rpow_nonneg hL0.le _)
+  have hmε : 1 ≤ m / ε :=
+    (one_le_div hε).2 (cutoffScale_le_mLong hD.beta_mem hD.kappa_mem (by omega))
+  have hterm : ∀ k, bHat cx Cb ε Λ N m t (Zt i) (Zt k) ≤
+      Λ * (1 + m / ε) * 4 * cx.bPlusPair Cb ε N m t (Z i) (Z k) := by
+    intro k
+    unfold bHat
+    calc Λ * (cx.bPair Cb ε N m t (Zt i) (Zt k) + cx.jPair Cb ε N m t (Zt i) (Zt k))
+        ≤ Λ * (cx.bPair Cb ε N m t (Zt i) (Zt k) + m / ε * cx.bPair Cb ε N m t (Zt i) (Zt k)) := by
+          gcongr
+          exact hJ k
+      _ = Λ * (1 + m / ε) * cx.bPair Cb ε N m t (Zt i) (Zt k) := by ring
+      _ ≤ Λ * (1 + m / ε) * (4 * cx.bPlusPair Cb ε N m t (Z i) (Z k)) := by
+          gcongr
+          exact hpair k
+      _ = _ := by ring
+  have hM1 : 0 ≤ M1Long β N := Real.rpow_nonneg hL0.le _
+  have hBrow : cx.bPlusRow Cb ε m t Z i ≤ |Cσ| * L ^ σ * (m * M1Long β N) := by
+    refine (hBp i).trans ?_
+    gcongr
+    exact le_abs_self _
+  have hpow : L ^ σ * L ^ σ * L ^ (-cL) ≤ L ^ (-(cL / 2)) := by
+    rw [← Real.rpow_add hL0, ← Real.rpow_add hL0]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have hK3 : 8 * CΛ * |Cσ| ≤ a * L ^ (cL / 2) := by
+    have := hE3 N hN3'
+    rw [div_le_iff₀ ha, abs_of_nonneg hΛ, mul_comm (lScale N ^ (cL / 2)) a] at this
+    exact this
+  have hLinv : L ^ (cL / 2) * L ^ (-(cL / 2)) = 1 := by
+    rw [← Real.rpow_add hL0]; simp
+  calc ∑ k ∈ Finset.univ.erase i, bHat cx Cb ε Λ N m t (Zt i) (Zt k)
+      ≤ ∑ k ∈ Finset.univ.erase i, Λ * (1 + m / ε) * 4 * cx.bPlusPair Cb ε N m t (Z i) (Z k) :=
+        Finset.sum_le_sum fun k _ => hterm k
+    _ = Λ * (1 + m / ε) * 4 * cx.bPlusRow Cb ε m t Z i := by
+        rw [AvgCtx.bPlusRow, Finset.mul_sum]
+    _ ≤ Λ * (2 * (m / ε)) * 4 * (|Cσ| * L ^ σ * (m * M1Long β N)) := by
+        have h1 : 1 + m / ε ≤ 2 * (m / ε) := by linarith
+        have h0 := cx.bPlusRow_nonneg hχc hCb.le ε hm.le t Z i
+        have hXY := mul_le_mul h1 hBrow h0 (by positivity)
+        have := mul_le_mul_of_nonneg_left hXY (by positivity : (0 : ℝ) ≤ Λ * 4)
+        linarith [this]
+    _ = 8 * CΛ * |Cσ| * (L ^ σ * L ^ σ) * (m ^ 2 * M1Long β N / ε) := by
+        rw [hΛd]; field_simp; ring
+    _ ≤ 8 * CΛ * |Cσ| * (L ^ σ * L ^ σ) * L ^ (-cL) := by gcongr
+    _ = 8 * CΛ * |Cσ| * (L ^ σ * L ^ σ * L ^ (-cL)) := by ring
+    _ ≤ 8 * CΛ * |Cσ| * L ^ (-(cL / 2)) := by gcongr
+    _ ≤ a * L ^ (cL / 2) * L ^ (-(cL / 2)) := by gcongr
+    _ = a := by rw [mul_assoc, hLinv, mul_one]
+
+/-- **Unrestricted expectation of the off-diagonal sum** (rev3 L1064-1066, "its unrestricted
+expectation is `≾ N m⁴ ≪ 1`"; B.3.9): `∑_{k ≠ l} E H(z_k, z_l) ≤ L^{-c₃}`.
+
+Informal proof: for `k ≠ l`, `E H(z_k, z_l) = N ∫ (∫ b̂(z, y) dμ(y))² dμ(z)
+≤ N Λ² ‖B + J‖²_{row,1} ≤ Λ² C² L^{2σ'} m⁴/N` (`bj_row_one`: `N ‖B + J‖_{row,1} ≤ C L^{σ'} m²`;
+Tonelli on `μ ⊗ μ ⊗ μ`, the coordinates `k ≠ l` of `μ^{⊗N}` are independent); summing over `N²`
+pairs, `≤ C_Λ² C² L^{2σ + 2σ'} N m⁴ ≤ C_Λ² C² L^{2σ + 2σ' - c_L}` (`N m³ ≤ L^{-c_L}`, `m ≤ 1`);
+take `σ₀ = σ' = c_L/8`, `c₃ = c_L/4`. The measure-theoretic part is `expLin_offdiag_abstract`. -/
+theorem expLin_offdiag_expect :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ Cb : ℝ, 0 < Cb →
+    ∃ σ₀ c₃ : ℝ, 0 < σ₀ ∧ 0 < c₃ ∧ ∀ σ : ℝ, 0 < σ → σ ≤ σ₀ → ∀ CΛ : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ N : ℕ, N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∑ k, ∑ l ∈ Finset.univ.erase k,
+        ∫⁻ Z, ENNReal.ofReal (Hker (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) N
+          (bHat (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Cb (cutoffScale β N)
+            (CΛ * lScale N ^ σ) N (mLong β κ N) t) (Z k) (Z l))
+          ∂Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
+        ENNReal.ofReal (lScale N ^ (-c₃)) := by
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb
+  obtain ⟨cL, hcL, HL⟩ := largecost_inequalities hD.beta_mem hD.kappa_mem
+  refine ⟨cL / 8, cL / 4, by positivity, by positivity, ?_⟩
+  intro σ hσ hσle CΛ
+  obtain ⟨Cσ, Nb, Hb⟩ :=
+    bj_row_one ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb (cL / 8) (by positivity)
+  obtain ⟨NK, hK⟩ := eventually_le_lScale_rpow (CΛ ^ 2 * Cσ ^ 2) (by positivity : 0 < cL / 4)
+  refine ⟨max (max Nb NK) 2, ?_⟩
+  intro f φ hsol N hN t ht
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNb, hNK⟩, hN2⟩ := hN
+  have hNpos : 0 < N := by omega
+  have hNp : (0 : ℝ) < N := by exact_mod_cast hNpos
+  have := referenceDensity_isProbability hD hsol hN2 ht
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set μ := vlasovMeasure g t with hμ
+  set ε := cutoffScale β N with hεd
+  set m := mLong β κ N with hmd
+  set L := lScale N with hLd
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < m := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL1 : 1 ≤ L := lScale_one_le (by omega)
+  have hL0 : 0 < L := by linarith
+  have hφ : Continuous fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2 :=
+    longSolution_phi_continuous hD.sign hsol
+  obtain ⟨hbm1, -, -⟩ := bHat_measurable_bounded cx hφ hCb.le hε zero_le_one N hm.le t
+  set b : Phase → Phase → ℝ := fun z y => cx.bPair Cb ε N m t z y + cx.jPair Cb ε N m t z y
+    with hb
+  have hbm : Measurable (Function.uncurry b) := by
+    have : Function.uncurry b = Function.uncurry (bHat cx Cb ε 1 N m t) := by
+      funext q
+      simp only [Function.uncurry, bHat, one_mul]
+      rfl
+    rw [this]
+    exact hbm1
+  have hb0 : ∀ z y, 0 ≤ b z y := fun z y =>
+    add_nonneg (cx.bPair_nonneg hCb.le hε.le N hm.le t z y)
+      (cx.jPair_nonneg hCb.le hε.le N hm.le t z y)
+  -- rows of `B + J` (`bj_row_one`, `σ' = c_L/8`)
+  set R : ℝ := |Cσ| * L ^ (cL / 8) * m ^ 2 / (N : ℝ) ^ 1 with hR
+  have hR0 : 0 ≤ R := by positivity
+  have hrow : ∀ z, ∫⁻ w, ENNReal.ofReal (b z w) ∂μ ≤ ENNReal.ofReal R := by
+    have hR' := hrow_le_ofReal_div (Y := rowNormOne μ b) (X := |Cσ| * L ^ (cL / 8) * m ^ 2)
+      hNpos 1 (by
+        rw [pow_one]
+        refine (Hb f φ hsol N hNb t ht).trans (ENNReal.ofReal_le_ofReal ?_)
+        gcongr
+        exact le_abs_self _)
+    exact fun z => (qr_lintegral_le_rowNormOne μ b hb0 z).trans hR'
+  have hmain := expLin_offdiag_abstract μ N b hbm hb0 (CΛ * L ^ σ) R hR0 hrow
+  refine hmain.trans (ENNReal.ofReal_le_ofReal ?_)
+  -- scales: `N³ Λ² R² = C_Λ² C_σ² L^{2σ + c_L/4} N m⁴ ≤ L^{-c_L/4}`
+  obtain ⟨-, -, -, -, -, -, -, h8, -, -⟩ := HL N (by omega)
+  have hK' := hK N hNK
+  have hLm : L ^ (-cL) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hL1 (by linarith)
+  have hm1 : m ≤ 1 := by
+    have h3 : m ^ 3 ≤ 1 := by
+      have : m ^ 3 ≤ (N : ℝ) * m ^ 3 :=
+        le_mul_of_one_le_left (by positivity) (by exact_mod_cast hNpos)
+      linarith
+    exact (pow_le_one_iff_of_nonneg hm.le (by norm_num)).1 h3
+  have hL2σ : L ^ (2 * σ) ≤ L ^ (cL / 4) := Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  have hσpow : (L ^ σ) ^ 2 = L ^ (2 * σ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]
+    ring_nf
+  have hc8 : (L ^ (cL / 8)) ^ 2 = L ^ (cL / 4) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]
+    ring_nf
+  have hcomb : L ^ (-cL) * L ^ (cL / 4) * L ^ (cL / 4) * L ^ (cL / 4) = L ^ (-(cL / 4)) := by
+    rw [← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0]
+    ring_nf
+  calc (N : ℝ) ^ 3 * (CΛ * L ^ σ) ^ 2 * R ^ 2
+      = ((N : ℝ) * m ^ 3) * m * (CΛ ^ 2 * Cσ ^ 2) * (L ^ σ) ^ 2 * (L ^ (cL / 8)) ^ 2 := by
+        rw [hR, div_pow, mul_pow, mul_pow, mul_pow, sq_abs]
+        field_simp
+    _ ≤ L ^ (-cL) * 1 * L ^ (cL / 4) * L ^ (cL / 4) * L ^ (cL / 4) := by
+        rw [hσpow, hc8]
+        gcongr
+    _ = L ^ (-(cL / 4)) := by rw [mul_one, hcomb]
+
+/-- The velocity derivative of a jointly continuous pair map is jointly measurable
+(`measurable_fderiv_with_param`, parameter `(x, y)`, variable `v`). -/
+theorem measurable_fderiv_vel_slice {f : Phase → Phase → Pos}
+    (hf : Continuous fun q : Phase × Phase => f q.1 q.2) :
+    Measurable fun q : Phase × Phase => fderiv ℝ (fun v : Pos => f (q.1.1, v) q.2) q.1.2 := by
+  have hc : Continuous (Function.uncurry fun (p : Pos × Phase) (v : Pos) => f (p.1, v) p.2) :=
+    hf.comp (by fun_prop : Continuous fun p : (Pos × Phase) × Pos => ((p.1.1, p.2), p.1.2))
+  have hm := measurable_fderiv_with_param ℝ hc
+  exact hm.comp (by fun_prop : Continuous fun q : Phase × Phase => ((q.1.1, q.2), q.1.2)).measurable
+
+/-- **`h` is jointly measurable** (B.3.9): `(z, y) ↦ ψ_t(z)·d(z, y) + div_v d(z, y)`.
+
+Informal proof: `d` is jointly continuous in `(z, y)` (`qr_relPos_joint_continuous`, `χ`
+continuous, `K_ε` Lipschitz, `intervalIntegral.continuous_parametric_intervalIntegral_of_continuous`);
+the velocity derivative is measurable by `measurable_fderiv_with_param` (parameter `(x, y)`,
+variable `v`) composed with the measurable rearrangement `((x, v), y) ↦ ((x, y), v)`, and the trace
+is a continuous linear functional on `Pos →L[ℝ] Pos`; `ψ_t = score g t` is continuous
+(`GoodRef.continuous_score`, `refDensity_setup`). -/
+theorem hShift_measurable :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∀ χ : ℝ → ℝ, IsCutoffProfile χ → ∀ C₀ : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ N : ℕ, 2 ≤ N → ∀ Kε : Pos → Pos, IsCutoffKernel ω (cutoffScale β N) C₀ Kε →
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      Measurable (Function.uncurry (hShift (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε
+        (referenceDensity ϕ Cg W fin φ N) N (mLong β κ N) t)) := by
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ f φ hsol N hN Kε hK t ht
+  obtain ⟨Cs, Cd, Cρ, Lρ, Hset⟩ := refDensity_setup hD
+  have hb := (Hset f φ hsol N hN t ht).1
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set cx := shiftCtx ω χ g f φ with hcx
+  set m := mLong β κ N with hmd
+  have hφc : Continuous fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2 :=
+    longSolution_phi_continuous hD.sign hsol
+  have hKc : Continuous Kε := by
+    have : ∀ x y, dist (Kε x) (Kε y) ≤ C₀ * (cutoffScale β N ^ 3)⁻¹ * dist x y := fun x y => by
+      rw [dist_eq_norm, dist_eq_norm]; exact hK.lipschitz x y
+    exact (LipschitzWith.of_dist_le' this).continuous
+  have hχc : Continuous χ := hχ.contDiff.continuous
+  have hsK : Continuous fun x : Pos => cx.shiftK Kε m x := by
+    unfold AvgCtx.shiftK
+    exact (hχc.comp (continuous_norm.div_const m)).smul hKc
+  have hR := qr_relPos_joint_continuous cx hφc t
+  -- joint continuity of `d`
+  have hd : Continuous fun q : Phase × Phase => cx.dPair Kε N m t q.1 q.2 := by
+    have h1 : Continuous fun p : (Phase × Phase) × ℝ => cx.relPos t (-p.2) p.1.1 p.1.2 :=
+      hR.comp (by fun_prop : Continuous fun p : (Phase × Phase) × ℝ => (p.2, p.1.1, p.1.2))
+    have h2 : Continuous fun p : (Phase × Phase) × ℝ =>
+        (1 - p.2 / m) • cx.shiftK Kε m (cx.relPos t (-p.2) p.1.1 p.1.2) :=
+      (continuous_const.sub (continuous_snd.div_const m)).smul (hsK.comp h1)
+    have hI : Continuous fun q : Phase × Phase =>
+        ∫ s in (0 : ℝ)..m, (1 - s / m) • cx.shiftK Kε m (cx.relPos t (-s) q.1 q.2) :=
+      intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+        (f := fun (q : Phase × Phase) (s : ℝ) =>
+          (1 - s / m) • cx.shiftK Kε m (cx.relPos t (-s) q.1 q.2)) h2 0 m
+    exact (continuous_const (y := -(N : ℝ)⁻¹)).smul hI
+  -- the velocity derivative
+  have hDm' : Measurable fun q : Phase × Phase =>
+      fderiv ℝ (fun v : Pos => cx.dPair Kε N m t (q.1.1, v) q.2) q.1.2 :=
+    measurable_fderiv_vel_slice (f := fun z y => cx.dPair Kε N m t z y) hd
+  have htr : Continuous fun A : Pos →L[ℝ] Pos => LinearMap.trace ℝ Pos A.toLinearMap :=
+    LinearMap.continuous_of_finiteDimensional
+      ((LinearMap.trace ℝ Pos).comp (ContinuousLinearMap.coeLM ℝ))
+  have hsc : Measurable fun q : Phase × Phase => score g t q.1 :=
+    (hb.continuous_score.comp continuous_fst).measurable
+  have hfin : Measurable fun q : Phase × Phase =>
+      inner ℝ (score g t q.1) (cx.dPair Kε N m t q.1 q.2) +
+        LinearMap.trace ℝ Pos
+          (fderiv ℝ (fun v : Pos => cx.dPair Kε N m t (q.1.1, v) q.2) q.1.2).toLinearMap :=
+    (hsc.inner hd.measurable).add (htr.measurable.comp hDm')
+  exact hfin
+
 /-- **Exponential estimate for the linear term** (rev3 L1056-1067, R3.3.9; B.3.9). -/
 theorem exp_linear_term_le :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
@@ -654,6 +1090,146 @@ theorem exp_linear_term_le :
               (referenceDensity ϕ Cg W fin φ N) N (mLong β κ N) t (Zt i) (Zt k)))
           ∂(Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)) ≤
         ENNReal.ofReal (Real.exp (δ * pLong β κ N)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  obtain ⟨cL, hcL, HL⟩ := largecost_inequalities hD.beta_mem hD.kappa_mem
+  obtain ⟨σ₁, hσ₁, HE1⟩ := expLin_rows_small ω T β c κ W n fin ϕ Cg hD χ hχ C₀ Cb hCb
+  obtain ⟨σ₂, c₃, hσ₂, hc₃, HE3⟩ := expLin_offdiag_expect ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb
+  refine ⟨min (min σ₁ σ₂) (cL / 4), by positivity, ?_⟩
+  intro σ hσ hσle Cσ CΛ c₀ C₁ C₂ hc₀ c' δ hδ
+  have hσ1 : σ ≤ σ₁ := hσle.trans ((min_le_left _ _).trans (min_le_left _ _))
+  have hσ2 : σ ≤ σ₂ := hσle.trans ((min_le_left _ _).trans (min_le_right _ _))
+  have hσ3 : σ ≤ cL / 4 := hσle.trans (min_le_right _ _)
+  obtain ⟨NA, HA⟩ := HE1 σ hσ hσ1 Cσ CΛ c₀ C₁ C₂ (4 * |c'| + 1)⁻¹ (by positivity)
+  obtain ⟨NB, HB⟩ := HE3 σ hσ hσ2 CΛ
+  obtain ⟨Cd, ND, HD⟩ :=
+    H_diag_bound ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ CΛ (cL / 4) (by positivity)
+  set C : ℝ := 32 * c' ^ 2 with hCdef
+  have hC0 : 0 ≤ C := by positivity
+  have ha : 0 < aExp β κ := disj_aExp_pos hD.beta_mem.1 hD.kappa_mem.1
+  obtain ⟨N1, hE1⟩ := eventually_le_lScale_rpow 16 hc₀
+  obtain ⟨N2, hE2⟩ := eventually_le_lScale_rpow (4 * Real.exp C) hc₃
+  obtain ⟨N3, hE3⟩ := eventually_le_lScale_rpow (2 * C * |Cd| / δ) (by positivity : 0 < cL / 4)
+  obtain ⟨N4, hE4⟩ := eventually_le_lScale_rpow (2 * (Real.log 2 + C) / δ) ha
+  refine ⟨max (max (max NA NB) (max ND N1)) (max (max N2 N3) (max N4 2)), ?_⟩
+  intro f φ hsol N hN Kε hK t ht hdom
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNA, hNB⟩, hND, hN1'⟩, ⟨hN2', hN3'⟩, hN4', hN2⟩ := hN
+  have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have := referenceDensity_isProbability hD hsol hN2 ht
+  set cx := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hcx
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set μ := vlasovMeasure g t with hμ
+  set ε := cutoffScale β N with hεd
+  set m := mLong β κ N with hmd
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set Si := ShiftImage cx Kε μ β κ Cb σ Cσ c₀ C₁ C₂ CΛ t N with hSi
+  set P := Measure.pi (fun _ : Fin N => μ) with hP
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNp _
+  have hm : 0 < m := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hNp _) _
+  have hL1 : 1 ≤ L := lScale_one_le (by omega)
+  have hL0 : 0 < L := by linarith
+  have hp : 0 ≤ p := Real.rpow_nonneg hL0.le _
+  have hδp : 1 ≤ Real.exp (δ * p) := Real.one_le_exp (by positivity)
+  by_cases hΛ : CΛ < 0
+  · -- `b̂ ≤ 0`, so `h = 0` and the integrand is `1`
+    have hh0 : ∀ z y, hShift cx Kε g N m t z y = 0 := by
+      intro z y
+      have h1 := hdom z y
+      have h2 : bHat cx Cb ε (CΛ * L ^ σ) N m t z y ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg
+          (mul_nonpos_of_nonpos_of_nonneg hΛ.le (Real.rpow_nonneg hL0.le _))
+          (add_nonneg (cx.bPair_nonneg hCb.le hε.le N hm.le t z y)
+            (cx.jPair_nonneg hCb.le hε.le N hm.le t z y))
+      exact abs_nonpos_iff.1 (h1.trans h2)
+    simp only [hh0, Finset.sum_const_zero, mul_zero, Real.exp_zero, ENNReal.ofReal_one,
+      setLIntegral_const, one_mul]
+    calc P Si ≤ 1 := prob_le_one
+      _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
+      _ ≤ ENNReal.ofReal (Real.exp (δ * p)) := ENNReal.ofReal_le_ofReal hδp
+  push Not at hΛ
+  have hΛ0 : 0 ≤ CΛ * L ^ σ := mul_nonneg hΛ (Real.rpow_nonneg hL0.le _)
+  have hφ : Continuous fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2 :=
+    longSolution_phi_continuous hD.sign hsol
+  obtain ⟨hbm, hb0, hbM⟩ := bHat_measurable_bounded cx hφ hCb.le hε hΛ0 N hm.le t
+  have hhm := hShift_measurable ω T β c κ W n fin ϕ Cg hD χ hχ C₀ f φ hsol N hN2 Kε hK t ht
+  have hcen := hShift_integral_zero ω T β c κ W n fin ϕ Cg hD χ hχ C₀ f φ hsol N hN2 Kε hK t ht
+  -- the hypotheses of the abstract estimate
+  have hA1 : ∀ Z ∈ Si, ∀ i, 4 * |c'| * ∑ k ∈ Finset.univ.erase i,
+      bHat cx Cb ε (CΛ * L ^ σ) N m t (Z i) (Z k) ≤ 1 := by
+    intro Z hZ i
+    have h1 := HA f φ hsol N hNA Kε hK t ht Z hZ i
+    have h2 : 4 * |c'| * (4 * |c'| + 1)⁻¹ ≤ 1 := by
+      rw [← div_eq_mul_inv, div_le_one (by positivity)]; linarith
+    exact (mul_le_mul_of_nonneg_left h1 (by positivity)).trans h2
+  have hA2 : ∀ Z ∈ Si, ∀ i, ∑ k ∈ Finset.univ.erase i,
+      (N : ℝ) * ∫ z, bHat cx Cb ε (CΛ * L ^ σ) N m t z (Z i) *
+        bHat cx Cb ε (CΛ * L ^ σ) N m t z (Z k) ∂μ ≤ L ^ (-c₀) := fun Z hZ i => hZ.2.2 i
+  have hρ : 16 * L ^ (-c₀) ≤ 1 := by
+    rw [Real.rpow_neg hL0.le, ← div_eq_mul_inv, div_le_one (Real.rpow_pos_of_pos hL0 _)]
+    exact hE1 N hN1'
+  have hdg : ∀ y, (N : ℝ) * ∫ z, bHat cx Cb ε (CΛ * L ^ σ) N m t z y *
+      bHat cx Cb ε (CΛ * L ^ σ) N m t z y ∂μ ≤
+        Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2)) := fun y =>
+    HD f φ hsol N hND t ht y
+  have he := HB f φ hsol N hNB t ht
+  have he₀ : 4 * L ^ (-c₃) * Real.exp C ≤ 1 := by
+    have h := hE2 N hN2'
+    rw [Real.rpow_neg hL0.le]
+    have hq : 0 < L ^ c₃ := Real.rpow_pos_of_pos hL0 _
+    rw [show 4 * (L ^ c₃)⁻¹ * Real.exp C = 4 * Real.exp C / L ^ c₃ by ring, div_le_one hq]
+    exact h
+  refine (expLin_abstract μ (hShift cx Kε g N m t) (bHat cx Cb ε (CΛ * L ^ σ) N m t) hhm hbm hb0
+    hbM hdom hcen c' (L ^ (-c₀)) Si hA1 hA2 hρ hdg he he₀).trans
+    (ENNReal.ofReal_le_ofReal ?_)
+  -- the final scale inequality `2 exp(C (1 + N d)) ≤ exp(δ p)`
+  obtain ⟨-, -, -, -, -, -, -, -, h9, -⟩ := HL N (by omega)
+  have hNd : (N : ℝ) * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2))) ≤
+      |Cd| * L ^ (-(cL / 4)) * p := by
+    have e1 : (N : ℝ) * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2))) =
+        Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ε ^ 2) := by
+      field_simp
+    rw [e1]
+    have hX : 0 ≤ L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ε ^ 2) := by positivity
+    have hpow : L ^ (cL / 4 + 2 * σ) ≤ L ^ (3 * cL / 4) :=
+      Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+    calc Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ε ^ 2)
+        = Cd * (L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ε ^ 2)) := by ring
+      _ ≤ |Cd| * (L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ε ^ 2)) :=
+          mul_le_mul_of_nonneg_right (le_abs_self _) hX
+      _ ≤ |Cd| * (L ^ (3 * cL / 4) * (L ^ (-cL) * p)) := by
+          refine mul_le_mul_of_nonneg_left (mul_le_mul hpow h9 (by positivity)
+            (Real.rpow_nonneg hL0.le _)) (abs_nonneg _)
+      _ = |Cd| * L ^ (-(cL / 4)) * p := by
+          rw [← mul_assoc (L ^ (3 * cL / 4)), ← Real.rpow_add hL0]
+          ring_nf
+  have h3 : C * (|Cd| * L ^ (-(cL / 4))) ≤ δ / 2 := by
+    have h := hE3 N hN3'
+    have hq : 0 < L ^ (cL / 4) := Real.rpow_pos_of_pos hL0 _
+    rw [Real.rpow_neg hL0.le]
+    rw [div_le_iff₀ hδ] at h
+    have : C * (|Cd| * (L ^ (cL / 4))⁻¹) = (2 * C * |Cd|) / (2 * L ^ (cL / 4)) := by
+      field_simp
+    rw [this, div_le_iff₀ (by positivity)]
+    nlinarith
+  have h4 : Real.log 2 + C ≤ δ * p / 2 := by
+    have h := hE4 N hN4'
+    rw [div_le_iff₀ hδ] at h
+    have : p = L ^ aExp β κ := rfl
+    rw [← this] at h
+    linarith
+  have hfin : Real.log 2 + C * (1 + N * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2))))
+      ≤ δ * p := by
+    have h5 : C * ((N : ℝ) * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2)))) ≤
+        δ / 2 * p := by
+      calc _ ≤ C * (|Cd| * L ^ (-(cL / 4)) * p) := mul_le_mul_of_nonneg_left hNd hC0
+        _ = C * (|Cd| * L ^ (-(cL / 4))) * p := by ring
+        _ ≤ δ / 2 * p := mul_le_mul_of_nonneg_right h3 hp
+    nlinarith
+  calc 2 * Real.exp (C * (1 + N * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2)))))
+      = Real.exp (Real.log 2 +
+          C * (1 + N * (Cd * L ^ (cL / 4 + 2 * σ) * (m ^ 3 / ((N : ℝ) * ε ^ 2))))) := by
+        rw [Real.exp_add, Real.exp_log (by norm_num)]
+    _ ≤ Real.exp (δ * p) := Real.exp_le_exp.2 hfin
 
 end CoulombCutoff

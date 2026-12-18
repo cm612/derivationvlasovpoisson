@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S3Shift.Quadrows
 public import CoulombCutoff.Long.S3Shift.DetAux
+public import CoulombCutoff.Long.S3Shift.HShiftAux
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
@@ -270,6 +271,22 @@ theorem hShift_integral_zero :
       ∫ z, hShift (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε
           (referenceDensity ϕ Cg W fin φ N) N (mLong β κ N) t z y
           ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) = 0 := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ C₀ f φ hsol N hN Kε hK t ht y
+  obtain ⟨Cs, Cd, Cρ, Lρ, Hset⟩ := refDensity_setup hD
+  have hb := (Hset f φ hsol N hN t ht).1
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set cx := shiftCtx ω χ g f φ with hcx
+  rw [hb.integral_vlasovMeasure]
+  by_cases hint : Integrable (fun z : Phase => g t z • hShift cx Kε g N (mLong β κ N) t z y)
+  swap
+  · exact integral_undef hint
+  rw [Measure.volume_eq_prod, integral_prod _ (by simpa [Measure.volume_eq_prod] using hint)]
+  refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun x => ?_)
+  obtain ⟨⟨K, hKL⟩, MF, hMF⟩ :=
+    dPair_slice_lipschitz ω T β c κ W n fin ϕ Cg hD χ hχ C₀ f φ hsol N hN Kε hK t ht x y
+  have hGd : ContDiff ℝ 1 (fun v : Pos => g t (x, v)) :=
+    (hb.contDiff.comp (contDiff_const.prodMk contDiff_id)).of_le (by norm_num)
+  exact integral_mul_inner_gradLog_add_trace_eq_zero (G := fun v : Pos => g t (x, v))
+    (fun v => hb.pos _) hGd (hb.slice x) (fun v => hb.score_le (x, v)) hKL hMF
 
 end CoulombCutoff
