@@ -334,6 +334,7 @@ public import CoulombCutoff.Long.S7Fluct.Shear
 public import CoulombCutoff.Long.S7Fluct.ShearAux
 public import CoulombCutoff.Long.S7Fluct.RegularityAux
 public import CoulombCutoff.Long.S7Fluct.Regularity
+public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.Remark2ii
