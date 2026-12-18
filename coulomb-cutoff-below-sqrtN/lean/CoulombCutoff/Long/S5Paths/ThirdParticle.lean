@@ -47,8 +47,7 @@ in (1) is for each path `e` with `|e(0)| ≤ C_c Hη`, Lipschitz `C_c η`); the 
 (`near_cost_ext`, `NearLabelsStatement`); the paper discards them only for `h < 3`, `l < Hξ`, so the
 extended-range conclusion here is the weaker one for the other cases.
 
-Main declarations: `meetCount`, `countedThird`, `indivEncounterCount`, `FirstEstimateStatement`,
-`MultiplicityStatement`, `SecondEstimateStatement`, `ThirdParticleConclusionStatement`.
+Main declarations: `meetCount`, `countedThird`, `indivEncounterCount`, `MultiplicityStatement`, `SecondEstimateStatement`, `ThirdParticleConclusionStatement`.
 -/
 
 @[expose] public section
@@ -81,25 +80,8 @@ noncomputable def indivEncounterCount {N : ℕ} (pd : PathData N) (Z₀ : Config
     (j : Fin N) (KK : Finset (Fin N)) (hi l W : ℝ) : ℕ :=
   ((KK.erase j).filter (fun k => pd.MeetsBeforeStop Z₀ a ξ j k 0 hi l W)).card
 
-/-- **First estimate** (rev3 L1833-1853; B.5.10).  The printed hypothesis `l + Hξ ≲ KW` holds on
-every scale (`l_add_Hxi_le_KW`) and is not assumed. -/
-def FirstEstimateStatement : Prop :=
-  PathDet fun N _ _ Cc C e U H a LJ =>
-    let r := rangeOf e.β
-    ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
-    ∀ zi zk : Phase, ∀ ee : ℝ → Pos, ‖ee 0‖ ≤ Cc * H * etaScale e.β N →
-      (∀ s s', ‖ee s - ee s'‖ ≤ Cc * etaScale e.β N * |s - s'|) →
-    ∀ s₀ Lk : ℝ, 0 ≤ s₀ → 0 ≤ Lk → Lk ≤ r.Ksc N H U w → s₀ + Lk ≤ LJ →
-      vlasovMeasure e.g a {zj | phaseDist zj zi ≤ Cc * U ∧ phaseDist zj zk ≤ Cc * lScale N ^ (-w) ∧
-        ∃ s ∈ Set.Icc s₀ (s₀ + Lk),
-          ‖refPos e.φ a s zj - refPos e.φ a s zk - ee s‖ ≤ Cc * (l + H * r.xi e.β N H U)} ≤
-        ENNReal.ofReal (C * r.Ksc N H U w * lScale N ^ (-w) *
-          (l + H * r.xi e.β N H U) ^ 2 * min (U ^ 3) 1)
-
-/-- rev3 L1833-1853 (B.5.10). Route: mesh argument of `eq:pathtube` with relative speed `O(W)`,
-`l_add_Hxi_le_KW`. -/
-theorem first_estimate : FirstEstimateStatement := by
-  sorry
+-- `FirstEstimateStatement` and `first_estimate` (rev3 L1833-1853) are in `MultiplicityAux.lean`
+-- (orchestrator move, DEVLOG 2026-12-18): the multiplicity leaf `mult_net_family` uses them.
 
 /-- **Multiplicity** (`eq:multiplicity`, rev3 L1854-1868; B.5.10): for every test `(l, W)` there is
 one set of `≤ C_c ℳ` omitted possible partners such that, for every centre `k` and every smaller

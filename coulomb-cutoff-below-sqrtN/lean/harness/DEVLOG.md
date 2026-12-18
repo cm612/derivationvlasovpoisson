@@ -308,3 +308,10 @@ large-σ case (`IsMaximalRowGood` is not monotone in σ). Changes:
 - `fixedCore_newGood` (auxiliary of B.2.1): gains `σ ≤ c₂`; `fixedCore_main` supplies it from
   `σ ≤ c₂/8`.
 `IsRowGoodLong`, `NewGood`, `FixedTimeCoreStatement`, `LogCorrectionStatement` unchanged.
+
+### 2026-12-18 — §5 `FirstEstimateStatement`, `first_estimate` moved ThirdParticle.lean → MultiplicityAux.lean (orchestrator)
+
+Statements unchanged (checked with `stmtcmp.py` items). The multiplicity leaf `mult_net_family`
+(MultiplicityAux.lean) uses the first estimate, and ThirdParticle.lean imports MultiplicityAux.lean,
+so the first estimate must sit upstream for the leaf to take it as a hypothesis instead of proving
+it internally. `first_estimate` is still sorried and had no consumer.

@@ -43,8 +43,9 @@ for every admissible path, which is implied by the net statement at a doubled ra
 the smaller interval in the test is `[qK, qK + min(K, L_J - qK)]` (the form of
 `FirstEstimateStatement`).
 
-The first estimate (`first_estimate`, `ThirdParticle.lean`) is downstream of this file, so the
-leaf `mult_net_family` contains its use instead of taking it as a hypothesis.
+The first estimate (`FirstEstimateStatement`, `first_estimate`, rev3 L1833-1853) is stated here
+(moved from `ThirdParticle.lean`, orchestrator, DEVLOG 2026-12-18) so that the leaf
+`mult_net_family` can use it.
 
 Main declarations: `multTest`, `MultDetStatement`, `mult_det`, `MultNetStatement`, `mult_net`,
 `multNetPartners`, `MultNetBad`, `MultNetStartStatement`, `mult_net_of_start`,
@@ -57,6 +58,26 @@ namespace CoulombCutoff
 
 open MeasureTheory
 open Classical
+
+/-- **First estimate** (rev3 L1833-1853; B.5.10; moved here from `ThirdParticle.lean`, DEVLOG 2026-12-18).  The printed hypothesis `l + Hξ ≲ KW` holds on
+every scale (`l_add_Hxi_le_KW`) and is not assumed. -/
+def FirstEstimateStatement : Prop :=
+  PathDet fun N _ _ Cc C e U H a LJ =>
+    let r := rangeOf e.β
+    ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
+    ∀ zi zk : Phase, ∀ ee : ℝ → Pos, ‖ee 0‖ ≤ Cc * H * etaScale e.β N →
+      (∀ s s', ‖ee s - ee s'‖ ≤ Cc * etaScale e.β N * |s - s'|) →
+    ∀ s₀ Lk : ℝ, 0 ≤ s₀ → 0 ≤ Lk → Lk ≤ r.Ksc N H U w → s₀ + Lk ≤ LJ →
+      vlasovMeasure e.g a {zj | phaseDist zj zi ≤ Cc * U ∧ phaseDist zj zk ≤ Cc * lScale N ^ (-w) ∧
+        ∃ s ∈ Set.Icc s₀ (s₀ + Lk),
+          ‖refPos e.φ a s zj - refPos e.φ a s zk - ee s‖ ≤ Cc * (l + H * r.xi e.β N H U)} ≤
+        ENNReal.ofReal (C * r.Ksc N H U w * lScale N ^ (-w) *
+          (l + H * r.xi e.β N H U) ^ 2 * min (U ^ 3) 1)
+
+/-- rev3 L1833-1853 (B.5.10). Route: mesh argument of `eq:pathtube` with relative speed `O(W)`,
+`l_add_Hxi_le_KW`. -/
+theorem first_estimate : FirstEstimateStatement := by
+  sorry
 
 /-- The reference test of the first estimate (rev3 L1838-1846) with comparison constant `C_c'`,
 for the marks `z_i, z_k, z_j` at the start `a`, the smaller interval
@@ -814,8 +835,7 @@ If the counts of all `θ ∈ Θ t` are `< m t` then for `(w, l)` the count for `
 `≤ 4 (m t - 1) ≤ D_*(w̄, l̄)/8 ≤ D_*(w, l)` (the test with `e` implies the test with the
 representative `ẽ` of `e` on `q̄`).  So `MultNetBad` gives a bad `(i, t)`.
 (ii') *Probability.*  `μ{z_j : (z_i, z_k, z_j) ∈ A t θ} ≤ (1 + C_g) C K̄ W̄ (l̄ + Hξ)² min(U³,1)`
-for all `z_i, z_k` by the first estimate (`first_estimate`, `ThirdParticle.lean`, which is
-downstream of this file and therefore not a hypothesis here) with constant `C_c + 2C_c' + 1` and
+for all `z_i, z_k` by the first estimate (`first_estimate`, above) with constant `C_c + 2C_c' + 1` and
 the window `[q̄K̄, q̄K̄ + min(K̄, L_J - q̄K̄)]`; `p t` is the maximum of this and `N^{-2}`, so
 `N p t ≤ C L^{-0.005} D_*(w̄, l̄) + N^{-1}`.
 (iii') *Arithmetic.*  With `binom(N, m) ≤ (eN/m)^m` (`choose_le_exp_div`), `m t ≥ D_*/32 ≥
