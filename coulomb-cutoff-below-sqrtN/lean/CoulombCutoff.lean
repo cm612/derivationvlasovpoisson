@@ -208,6 +208,7 @@ public import CoulombCutoff.Long.S3Shift.Projection
 public import CoulombCutoff.Long.S3Shift.Defs
 public import CoulombCutoff.Long.S3Shift.RowsB
 public import CoulombCutoff.Long.S3Shift.RowsBAux
+public import CoulombCutoff.Long.S3Shift.BjGeneric
 public import CoulombCutoff.Long.S3Shift.Bj
 public import CoulombCutoff.Long.S3Shift.QuadrowsAux
 public import CoulombCutoff.Long.S3Shift.HRowAux

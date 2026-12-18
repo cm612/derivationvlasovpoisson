@@ -179,7 +179,7 @@ theorem qr_phi_continuous {ω T β c : ℝ} {fin : Phase → ℝ} {f : ℝ → P
 /-- **`eq:bj`, first bound, enlarged support** (rev3 L983-989 with L959; B.3.5):
 `N ‖B⁺ + J⁺‖_{row,1} ≾ m²` for the kernels with support `|R_{-s}| ≤ 8m`.
 
-SORRY LEAF, risk M. Informal proof: verbatim the proof of `bj_row_one` with the indicator
+Proved in `BjGeneric` (`bjR_row_one`, a = 8). Informal proof: verbatim the proof of `bj_row_one` with the indicator
 `1_{|R| ≤ 4m}` replaced by `1_{|R| ≤ 8m}` (rev3 L959: "we use the same estimates with any fixed
 enlargement of the support"): Tonelli in `(s, z')`; for `s ∈ [0, m]` push `μ_t` forward by the
 flow (`AvgCtx.map_pathAt_ref`), `path_ball_mass_gen` on dyadic layers `2^i ε ≤ 16 m ≤ τ`, so
@@ -198,12 +198,18 @@ theorem bjEnl_row_one :
             (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).jPairEnl Cb (cutoffScale β N) N
               (mLong β κ N) t z z') ≤
         ENNReal.ofReal (Cσ * lScale N ^ σ * mLong β κ N ^ 2) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  obtain ⟨Cσ, N₀, h⟩ :=
+    bjR_row_one 8 (by norm_num) ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  refine ⟨Cσ, N₀, fun f φ hsol N hN t ht => ?_⟩
+  unfold rowNormOne
+  rw [ENNReal.mul_iSup]
+  exact iSup_le fun z => h f φ hsol N hN t ht z
 
 /-- **`eq:bj`, second bound, enlarged support** (rev3 L983-989 with L959; B.3.5):
 `N² ‖B⁺ + J⁺‖²_{row,2} ≾ m³/ε²`.
 
-SORRY LEAF, risk M-H. Informal proof: verbatim the proof of `bj_row_two_b` with support `8m`:
+Proved in `BjGeneric` (`bjR_row_two_b`, a = 8). Informal proof: verbatim the proof of `bj_row_two_b` with support `8m`:
 Minkowski, expand the square into a double integral over `(s, s') ∈ [0, m]²`, apply
 `two_time_integral_long` (window `|s| ≤ m ≤ τ`) with `(ε + |s - s'|)^{3-j-l}`, `j, l ∈ {2, 3}`;
 `∬ (ε + |s - s'|)^{-3} ≤ 2 m ε^{-2}`, `∬ (ε + |s-s'|)^{-2} ≤ 2 m ε^{-1}`,
@@ -222,12 +228,15 @@ theorem bjEnl_row_two_b :
             (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).jPairEnl Cb (cutoffScale β N) N
               (mLong β κ N) t z z') ^ 2 ≤
         ENNReal.ofReal (Cσ * lScale N ^ σ * (mLong β κ N ^ 3 / cutoffScale β N ^ 2)) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  obtain ⟨Cσ, N₀, h⟩ := bjR_row_two_b 8 ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  exact ⟨Cσ, N₀, fun f φ hsol N hN t ht =>
+    mul_rowNorm_sq_le _ _ fun z => h f φ hsol N hN t ht z⟩
 
 /-- **`eq:bj`, third bound, enlarged support** (rev3 L983-989 with L959; B.3.5):
 `N² ‖B⁺‖²_{row,2} ≾ m`.
 
-SORRY LEAF, risk M. Informal proof: as `bj_row_two_B` with support `8m`: `j = l = 2` in
+Proved in `BjGeneric` (`bjR_row_two_B`, a = 8). Informal proof: as `bj_row_two_B` with support `8m`: `j = l = 2` in
 `two_time_integral_long`, `∬_{[0,m]²} (ε + |s-s'|)^{-1} ds ds' ≲ m log N ≲ L^σ m`. -/
 theorem bjEnl_row_two_B :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
@@ -240,7 +249,10 @@ theorem bjEnl_row_two_B :
             (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPairEnl Cb (cutoffScale β N) N
               (mLong β κ N) t z z') ^ 2 ≤
         ENNReal.ofReal (Cσ * lScale N ^ σ * mLong β κ N) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  obtain ⟨Cσ, N₀, h⟩ := bjR_row_two_B 8 ω T β c κ W n fin ϕ Cg hD χ hχ Cb hCb σ hσ
+  exact ⟨Cσ, N₀, fun f φ hsol N hN t ht =>
+    mul_rowNorm_sq_le _ _ fun z => h f φ hsol N hN t ht z⟩
 
 /-- **Row bound for the enlarged `B⁺`** (rev3 L966-979 with L959; B.3.4): for every `C > 0`, ball
 factor `C₁ > 0` and `C₂`, `σ > 0` and `A ≥ 1` there are `C_σ`, `N₀` such that for `N ≥ N₀`, every
