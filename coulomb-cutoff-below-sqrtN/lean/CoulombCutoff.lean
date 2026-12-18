@@ -273,10 +273,12 @@ public import CoulombCutoff.Long.S4Pair.MeasPre
 public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
 public import CoulombCutoff.Long.S4Pair.Rowg
+public import CoulombCutoff.Long.S4Pair.SecondMomentAux
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverage
 public import CoulombCutoff.Long.S4Pair.Taylor
 public import CoulombCutoff.Long.S4Pair.TaylorAux
+public import CoulombCutoff.Long.S4Pair.VisitLongAux
 public import CoulombCutoff.Long.S4Pair.Visit
 public import CoulombCutoff.Long.S4Pair.WeightDeriv
 public import CoulombCutoff.Long.S5Paths.Connectivity
