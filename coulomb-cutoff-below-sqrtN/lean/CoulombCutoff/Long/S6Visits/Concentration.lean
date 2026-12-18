@@ -5,6 +5,8 @@ public import CoulombCutoff.Long.S6Visits.UnionAux
 public import CoulombCutoff.Long.S6Visits.Flux
 public import CoulombCutoff.Long.S4Pair.Assembly
 public import CoulombCutoff.Long.S5Paths.ProofPaths
+public import CoulombCutoff.Long.S6Visits.UstatAux
+public import CoulombCutoff.Long.S6Visits.CylinderRowAux
 
 /-!
 # Concentration of the pair counts (rev3 §6.1)
@@ -39,9 +41,11 @@ solution (the paper's `≲_D`). All for `N ≥ 2` (D6) and with outer measure (D
 `N (N - 1)/2` in `ℝ`.
 
 Proof status: `pair_count_exponents` is proved. `pair_count_concentration` and
-`extra_count_concentration` are proved from the abstract U-statistic leaf `pair_ustat_concentration`
-and the cylinder row-bound leaf `cylinder_row_le` (the endpoint/slow row bounds are proved in
-`SumProb.lean`). `pair_count_sum` is proved from `pair_count_sum_union` (transfer, union bound, likelihood) and
+`extra_count_concentration` are proved from the abstract U-statistic bound `pair_ustat_concentration`
+and the cylinder row bound `cylinder_row_le` (the endpoint/slow row bounds are proved in
+`SumProb.lean`); these two are proved in `UstatAux.lean` (`ustat_concentration`: Hoeffding
+decomposition, `bernstein_signed`, `glz_tail`) and `CylinderRowAux.lean` (`cylinder_row_core`:
+Harnack average over unit balls, volume of cylinder ∩ unit ball). `pair_count_sum` is proved from `pair_count_sum_union` (transfer, union bound, likelihood) and
 `collisionRate_le_flux` by Cauchy-Schwarz and the exponent identities; `extra_count_sum` from
 `extra_count_sum_union` likewise. `pair_count_sum_union` and `extra_count_sum_union` are proved in
 this file from `visitUnion_core` (`UnionAux.lean`: `long_deduction`, `transfer_g`, union bound and the
@@ -146,7 +150,7 @@ The degenerate part is handled by undecoupling (`Undecouple`) and the decoupled 
 operator norm `≲ ρ` (Schur's test, `eLpNorm_integral_operator_le_of_schur`) and sup norm `≲ 1`,
 giving `N (√(p m) + p ρ + p^{3/2} √(ρ/N) + p²/N) ≲ N √(p m) + R p + p^{3/2} √R + p²`; Markov at
 `q = A p` and `e^{-Ap}` calibration. All terms are `≤ C (N √(p m) + p²)` since `p ≥ 1`.
-Risk: H (undecoupling plus the Markov/moment calibration). -/
+Proof: `ustat_concentration` (`UstatAux.lean`; Markov at `q = (A + 2) p`). -/
 theorem pair_ustat_concentration (A R : ℝ) (hA : 1 ≤ A) (hR : 0 ≤ R) : ∃ C : ℝ,
     ∀ (μ : Measure Phase) [IsProbabilityMeasure μ] (P : Phase → Phase → Prop),
     MeasurableSet {p : Phase × Phase | P p.1 p.2} → (∀ z z', P z z' ↔ P z' z) →
@@ -155,8 +159,8 @@ theorem pair_ustat_concentration (A R : ℝ) (hA : 1 ≤ A) (hR : 0 ≤ R) : ∃
       Measure.pi (fun _ : Fin N => μ)
           {Z | C * (N * Real.sqrt (p * pairProb μ P) + p ^ 2) <
             |(pairTestCount P Z : ℝ) - (N : ℝ) * (N - 1) / 2 * pairProb μ P|} ≤
-        ENNReal.ofReal (Real.exp (-(A * p))) := by
-  sorry
+        ENNReal.ofReal (Real.exp (-(A * p))) :=
+  ustat_concentration A R hA hR
 
 /-- **Row bound for the cylinder tests** (rev3 L2113-2114, R3.6.5; B.6.5): "the row probabilities
 are `O(ε²)` by the same line integral bound, integrating along the entire cylinder":
@@ -167,8 +171,8 @@ cylinder of radius `ε + σ C₂ H η ≤ (1 + C₂) ε` (as `H η = d_* ε ≤ 
 `g_t(·, v') ≤ C W_t(·, v')` and, by `|∇W| ≤ C W` (Harnack on unit balls), the integral of `W_t(·, v')`
 over a cylinder of radius `r ≤ 1` is `≤ C r² ∫ W_t(x, v') dx` (average over parallel translates, as in
 `eq:flux`) independently of its length; integrate in `v'`: `∫ ∫ W_t dx dv' = 1`. Uses
-`weight_bound`, `visitRef_bounds` and `visit_parameters` (`d_* ≤ 1`). Risk: M-H (line-integral
-bound, measure of cylinders in `ℝ³`). -/
+`weight_bound`, `visitRef_bounds` and `visit_parameters` (`d_* ≤ 1`). Proof: `cylinder_row_core`
+(`CylinderRowAux.lean`). -/
 theorem cylinder_row_le :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∀ C₁ C₂ : ℝ, 0 < C₁ → 0 < C₂ → ∃ C : ℝ, 0 ≤ C ∧
@@ -177,8 +181,8 @@ theorem cylinder_row_le :
     ∀ σ ∈ ({1, -1} : Set ℝ), ∀ z : Phase,
       vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t
           {z' | cylinderTest σ C₁ C₂ (visitStep β κ N) (etaScale β N) (cutoffScale β N) l z z'} ≤
-        ENNReal.ofReal (C * cutoffScale β N ^ 2) := by
-  sorry
+        ENNReal.ofReal (C * cutoffScale β N ^ 2) :=
+  cylinder_row_core
 
 /-- **Concentration of one test** (rev3 L2113-2121, R3.6.5; B.6.5): for a cylinder test at a
 deterministic time `t ∈ [0, T]` (length `l ∈ [0, H]`) and `A ≥ 1`, outside a set of `μ_t^{⊗N}`-outer

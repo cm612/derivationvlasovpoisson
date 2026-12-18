@@ -322,6 +322,8 @@ public import CoulombCutoff.Long.S6Visits.FluxFree
 public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.RefBound
 public import CoulombCutoff.Long.S6Visits.SumProb
+public import CoulombCutoff.Long.S6Visits.UstatAux
+public import CoulombCutoff.Long.S6Visits.CylinderRowAux
 public import CoulombCutoff.Long.S6Visits.Concentration
 public import CoulombCutoff.Long.S6Visits.UnionAux
 public import CoulombCutoff.Long.S6Visits.Grid
