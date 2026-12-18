@@ -606,7 +606,7 @@ C 𝒫 D_*`). -/
 theorem secAux_second_estimate (hpt : PathtubeExtStatement) :
     PathDet fun N _ _ Cc C e U H a LJ =>
     let r := rangeOf e.β
-    ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
+    0 < C ∧ ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
     ∀ q : ℕ, (q : ℝ) * r.Ksc N H U w ≤ LJ →
       Measure.pi (fun _ : Fin N => vlasovMeasure e.g (a + q * r.Ksc N H U w))
         {Z | ∃ I : Finset (Fin N), I.card = r.nSet N H U ∧
@@ -626,6 +626,7 @@ theorem secAux_second_estimate (hpt : PathtubeExtStatement) :
   refine ⟨max (max (2 * |C₁| * Cc ^ 2) 4) (N₀ : ℝ), ?_⟩
   intro f φ N Kε hS U H a LJ hsc
   dsimp only
+  refine ⟨lt_of_lt_of_le (by norm_num) (le_trans (le_max_right _ _) (le_max_left _ _)), ?_⟩
   intro w l hVW hεl hlb q hqK
   set C : ℝ := max (max (2 * |C₁| * Cc ^ 2) 4) (N₀ : ℝ) with hC
   set r := rangeOf β with hr

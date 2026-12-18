@@ -172,11 +172,13 @@ for all centres and intervals at once (`multiplicity_of_parts`: `mult_det`, `mul
 theorem multiplicity_bound : MultiplicityStatement :=
   multiplicity_of_parts mult_det mult_net
 
-/-- **Second estimate** (rev3 L1870-1882; B.5.10), at the product law `μ_{a+qK}^{⊗N}`. -/
+/-- **Second estimate** (rev3 L1870-1882; B.5.10), at the product law `μ_{a+qK}^{⊗N}`.  The constant
+is positive (`0 < C`): with `C = 0` the bound `exp(-(𝒫/0)) = 1` is void (orchestrator restatement,
+DEVLOG 2026-12-18). -/
 def SecondEstimateStatement : Prop :=
   PathDet fun N _ _ Cc C e U H a LJ =>
     let r := rangeOf e.β
-    ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
+    0 < C ∧ ∀ w l : ℝ, r.Vcut N H U ≤ lScale N ^ (-w) → cutoffScale e.β N ≤ l → l ≤ r.bsc N →
     ∀ q : ℕ, (q : ℝ) * r.Ksc N H U w ≤ LJ →
       Measure.pi (fun _ : Fin N => vlasovMeasure e.g (a + q * r.Ksc N H U w))
         {Z | ∃ I : Finset (Fin N), I.card = r.nSet N H U ∧

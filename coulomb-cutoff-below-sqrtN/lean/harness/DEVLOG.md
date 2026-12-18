@@ -223,3 +223,27 @@ of `Long/S1Intro/FluctDefs.lean`; the only consumer is `S7Fluct/OneParticle.lean
 the new file. Proved there from two leaves (`linFluctFourier_memLp`, M-H;
 `linFluctPairing_eq_fourier_integral`, H). Note: the statement holds for `r > 3` only because
 `adjoint_bounds` gives a sup bound on `b_0^{t,cos⟨ξ,·⟩}` independent of `ξ`.
+
+### 2026-12-18 — §5 second estimate and third-particle chain restated (orchestrator, B.5.10/B.5.11)
+
+STATEMENT_ISSUE from the §5 prover, checked against rev3 L1870-1918 and L2006-2016:
+1. Frozen `SecondEstimateStatement` was satisfied by `C = 0` (`exp(-(𝒫/0)) = 1`), so it carried no
+   information. Restated with `0 < C ∧ …` (ThirdParticle.lean); `secAux_second_estimate` now also
+   returns `0 < C` (its constant is `≥ 4`). Stronger statement, proof otherwise unchanged.
+2. `SecondTransferStatement` / `second_transfer` (real tests `(w, l)`, level `D_*`) are deleted with
+   `secondBadSet`: the start `a + qK(w)` moves continuously with `w`, so no union bound covers the
+   real tests. They are replaced by the proved `SecondTransferGridStatement` / `second_transfer_grid`
+   (SecondTransferAux.lean): grid tests `W = V 2^m`, `l = min(ε 2^j, b)`, `m, j ≤ N`, any positive
+   truncation level, set `secondBadSetLvl`.
+3. `ThirdParticleDetStatement` restated: (a) the multiplicity good events are assumed at every test
+   `(w', l')` (the bad event of `MultiplicityStatement`/`MultiplicityExtStatement` already covers
+   all tests at the given `ts`, scale and centre); (b) the second estimate is assumed at the grid
+   tests and at the two levels `C_c' D_*` and `C_c' extSecondLevel`, where `extSecondLevel =
+   L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` is the paper's level in the extended range
+   (L2006-2016: "Use N times the joint probability in place of the second term …"); the old
+   hypothesis (level `D_*` at the real test) does not give the conclusion for `67/120 < β`, `h < 3`,
+   `l < Hξ` (Bernstein term `≈ L^{1.1}` at `H = 1`, `U = R`, `l = ε`). The conclusion `thirdGood`
+   at the real test is unchanged.
+4. `third_particle_of_estimates` now takes `SecondTransferGridStatement`; `same_third_particle_bound`
+   (frozen `ThirdParticleConclusionStatement`, unchanged) is `third_particle_of_estimates
+   multiplicity_bound multiplicity_ext_bound second_transfer_grid third_particle_det`.

@@ -8,6 +8,7 @@ public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.GronwallAux
 public import CoulombCutoff.Long.S5Paths.SecondTransferAux
 public import CoulombCutoff.Long.S5Paths.MultiplicityExtAux
+public import CoulombCutoff.Long.S5Paths.ThirdDetAux
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -692,9 +693,12 @@ extended-range multiplicity `MultiplicityExtStatement` is defined above) from
   `MultiplicityExtStatement` (`multiplicity_ext_bound`): one omitted set `𝒪` of `≤ C_c ℳ` possible
   partners for all centres `k` and smaller intervals (the two cases use *one* of them each, so
   the budget `C_c ℳ` is not doubled);
-* `SecondTransferStatement` (`second_transfer`): `second_estimate` at the product law of the start
-  `a + qK` of each smaller interval, transferred to the actual law (`transfer_g`, `λ ≤ B p` up to the
-  stops, `𝒫 ≫ p`), union over the `O(N²)` starts, `O(log² N)` tests and `O(N)` intervals;
+* `SecondTransferGridStatement` (`second_transfer_grid`, `SecondTransferAux.lean`): the second
+  estimate at the product law of the start `a + qK` of each smaller interval, with a positive
+  constant and a prescribed truncation level, transferred to the actual law (`transfer_g`, `λ ≤ B p`
+  up to the stops, `𝒫 ≫ p`), union over the `O(N²)` starts, the grid tests `W = V 2^m`,
+  `l = min(ε 2^j, b)` (`m, j ≤ N`) and the `N^{O(1)}` intervals; it is used at the two levels
+  `C_c' D_*` and `C_c' extSecondLevel` (orchestrator restatement, DEVLOG 2026-12-18);
 * `ThirdParticleDetStatement` (`third_particle_det`): the deterministic pigeonhole of L1884-1918
   (choice of `I` among the remaining partners, multiplicity truncation, `third_particle_cost_std`,
   `ext_final`, ...).
@@ -739,74 +743,26 @@ def thirdGood {N : ℕ} (pd : PathData N) (Cc ts : ℝ) (Z₀ : Config N) (U H a
           (min LJ (ts - a)) l (lScale N ^ (-w)) : ℝ))).card : ℝ) <
       (rangeOf pd.β).nSet N H U
 
-/-- The exceptional set of `SecondEstimateStatement` (rev3 L1870-1882): for a start `a + qK`, the
-configurations `Z` admitting a set `I` of `n` labels for which the truncated number of pairs
-exceeds `C(n N K W min(W³,1)(l + Kη)² + 𝒫 D_*)`; `Cc`, `C` are the constants of the statement. -/
-def secondBadSet (β : ℝ) (N : ℕ) (g : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
-    (Cc C U H a LJ w l : ℝ) (q : ℕ) : Set (Config N) :=
-  {Z | ∃ I : Finset (Fin N), I.card = (rangeOf β).nSet N H U ∧
-    C * ((rangeOf β).nSet N H U * N * (rangeOf β).Ksc N H U w * lScale N ^ (-w) *
-          min ((lScale N ^ (-w)) ^ 3) 1 *
-          (l + (rangeOf β).Ksc N H U w * etaScale β N) ^ 2 +
-        (rangeOf β).Pcal N * (rangeOf β).Dstar β N H U w l) <
-      ∑ k ∈ Iᶜ, min ((rangeOf β).Dstar β N H U w l)
-        ((I.filter (fun j => phaseDist (Z j) (Z k) ≤ Cc * lScale N ^ (-w) ∧
-          ∃ s ∈ Set.Icc (0 : ℝ) ((rangeOf β).Ksc N H U w),
-            ‖refPos φ (a + q * (rangeOf β).Ksc N H U w) s (Z j) -
-                refPos φ (a + q * (rangeOf β).Ksc N H U w) s (Z k)‖ ≤
-              Cc * (l + (rangeOf β).Ksc N H U w * etaScale β N))).card : ℝ)}
-
-/-- **The second estimate at the actual law** (rev3 L1870-1882, "we can transfer this estimate for
-all choices of `I`"; B.5.10): for every `C_c ≥ 1` there are `C₂` (the constant of
-`SecondEstimateStatement`) and `C` such that, up to the stops, outside `initialLaw`-probability
-`C N^{-D}` no start `a + qK` (`a + qK ≤ ts`) of a smaller interval of any scale and test `(w, l)`
-has its configuration in `secondBadSet`. -/
-def SecondTransferStatement : Prop :=
-  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
-  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∀ B Cs Δ Cc₂ D : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc₂ → 0 < D → ∃ C₂ C : ℝ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
-      initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
-          (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
-            B Cs ts Z₀ ∧
-          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
-          ∃ w l : ℝ, ∃ q : ℕ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧ cutoffScale β N ≤ l ∧
-            l ≤ (rangeOf β).bsc N ∧ (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ ∧
-            a + q * (rangeOf β).Ksc N H U w ≤ ts ∧
-            Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∈
-              secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₂ U H a LJ w l q} ≤
-        ENNReal.ofReal (C * (N : ℝ) ^ (-D))
-
-/-- rev3 L1870-1882 (B.5.10), leaf (risk M).  Informal proof: `SecondEstimateStatement` for `C_c = Cc₂`
-gives `C₂` with `μ_{a+qK}^{⊗N}(secondBadSet) ≤ exp(-𝒫/C₂)`; `transfer_g` (`eq:transfer`) at the
-deterministic time `a + qK ≤ ts` with `B` the bound `λ ≤ B p` of `BeforeStop` gives
-`initialLaw ≤ e^{B p} exp(-𝒫/C₂)`; `p ≤ L^{5.0052}` (`aExp_le_std`, `aExp_le_ext`) and
-`𝒫 = L^{5.008}` (`L^{5.211}`) so `B p - 𝒫/C₂ ≤ -D log N - c 𝒫` for `N ≥ N₀`; the starts `(U, H, a)`
-number `O(N²)` (`scaleFamily`), the `q` at most `N^{O(1)}` (`K ≥ L^{-γ_1}`, `γ_1 ≤ 7.81 + 4.26`), and
-the tests `(w, l)` are a dyadic family of `O(log² N)` (the set is monotone in `l`, and in `w` up to
-the constants `C₂, Cc₂`, replacing `(l, W)` by the next dyadic values), so the union bound
-costs `N^{O(1)} e^{-c 𝒫}`.
-STATEMENT_ISSUE (2026-12-18, not proved): (1) `SecondEstimateStatement` holds with the constant
-`C = 0` (`exp(-(𝒫/0)) = 1`), so `h` carries no information; the second estimate with a positive
-constant and any truncation level is `secTrans_second_estimate` (`SecondTransferAux.lean`).
-(2) With a real `w` the start `a + qK(w)` moves continuously with `w`; replacing `w` by a grid value
-changes the start and the window `[0, K]` of the reference test, and a window of the grid covering
-`[a + qK(w), a + qK(w) + K(w)]` from a start `≤ a + qK(w)` needs `K(w̄) > K(w)`, i.e. `W̄ < W`, which
-leaves `W̄ ≥ V` when `W` is near `V` (the dyadic reduction of the docstring above is not a union
-bound).  Proposed replacement, proved: `SecondTransferGridStatement` (`second_transfer_grid`: grid
-tests `W = V 2^m`, `l = min(ε 2^j, b)`, any positive level), the passage from a real test to the
-grid test being done in the deterministic step (restart of the reference paths at the start of
-the smaller interval of the grid). -/
-theorem second_transfer (h : SecondEstimateStatement) : SecondTransferStatement := by
-  sorry
+/-- The truncation level of the second estimate in the extended range (rev3 L2006-2016):
+`L^{0.005}(F + L^{2.29-z_*} min(1, U/W))`, `W = L^{-w}`.  For a counted centre `k` with a nonzero
+count, the multiplicity bound of `extMultGood` is `≤ C` times this level (`D_1 ≳ U`: absorbed by
+`F`; `D_1 ≪ U`: `W ≍ U` by stability and `N ρ(ρ')²U³ U/D_1 ≤ C L^{2.29-z_*}`, `joint_term_ext`). -/
+noncomputable def extSecondLevel (β : ℝ) (N : ℕ) (H U w : ℝ) : ℝ :=
+  lScale N ^ (0.005 : ℝ) * ((rangeOf β).Fnet β N H U w +
+    lScale N ^ (2.29 - (rangeOf β).zStar N H U) * min 1 (U / lScale N ^ (-w)))
 
 /-- **The deterministic core of the third-particle estimate** (rev3 L1884-1918, L1976-2016; B.5.10):
 for the datum, `B, C_s, Δ, C_c` there is `C_c' ≥ 1` (the comparison constant of the second
 estimate: stability from the new start turns an actual encounter into a reference approach within
-`C_c'(l + Kη)` at phase distance `≤ C_c' W`) such that for every constant `C₂` and `N ≥ N₀(C₂)`:
-up to the stops, if the multiplicity is good (`stdMultGood`, or `extMultGood` for `67/120 < β`,
-`h < 3`, `l < Hξ`) and no start `a + qK ≤ ts` is in `secondBadSet`, then `thirdGood`. -/
+`C_c'(l + Kη)` at phase distance `≤ C_c' W`; and the factor of the truncation levels) such that for
+every constant `C₂` and `N ≥ N₀(C₂)`: up to the stops, if the multiplicity is good at every test
+(`stdMultGood`, or `extMultGood` for `67/120 < β`, `h < 3`, `l < Hξ`) and no start `a + qK ≤ ts`
+of a grid test (`W = V 2^m`, `l = min(ε 2^j, b)`, `m, j ≤ N`) is in the exceptional set of the
+second estimate at the levels `C_c' D_*` and `C_c' extSecondLevel` (`secondBadSetLvl`), then
+`thirdGood` at the test `(w, l)`.  Orchestrator restatement (DEVLOG 2026-12-18): the second
+estimate was assumed at the real test `(w, l)` and level `D_*` only, which does not give the
+conclusion in the extended range (the paper changes the level there, L2006-2016) and cannot be
+transferred by a union bound (the start `a + qK(w)` moves with `w`). -/
 def ThirdParticleDetStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -819,20 +775,33 @@ def ThirdParticleDetStatement : Prop :=
       B Cs ts Z₀ →
     ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N, ∀ w l : ℝ,
       (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l → l ≤ (rangeOf β).bsc N →
-    (¬ (67 / 120 < β ∧ hExpo N H < 3 ∧ l < H * (rangeOf β).xi β N H U) →
+    (∀ w' l' : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w') → cutoffScale β N ≤ l' →
+      l' ≤ (rangeOf β).bsc N →
+      ¬ (67 / 120 < β ∧ hExpo N H < 3 ∧ l' < H * (rangeOf β).xi β N H U) →
       stdMultGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
-        Cc ts Z₀ U H a LJ i w l) →
-    ((67 / 120 < β ∧ hExpo N H < 3 ∧ l < H * (rangeOf β).xi β N H U) →
+        Cc ts Z₀ U H a LJ i w' l') →
+    (∀ w' l' : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w') → cutoffScale β N ≤ l' →
+      l' ≤ (rangeOf β).bsc N →
+      (67 / 120 < β ∧ hExpo N H < 3 ∧ l' < H * (rangeOf β).xi β N H U) →
       extMultGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
-        Cc ts Z₀ U H a LJ i w l) →
-    (∀ q : ℕ, (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ → a + q * (rangeOf β).Ksc N H U w ≤ ts →
-      Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∉
-        secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₂ U H a LJ w l q) →
+        Cc ts Z₀ U H a LJ i w' l') →
+    (∀ m j q : ℕ, m ≤ N → j ≤ N → cutoffScale β N ≤ lGrid β N j →
+      (q : ℝ) * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ LJ →
+      a + q * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ ts →
+      Φ (a + q * (rangeOf β).Ksc N H U (wGrid β N H U m)) Z₀ ∉
+          secondBadSetLvl β N φ Cc₂ C₂ U H a (wGrid β N H U m) (lGrid β N j)
+            (Cc₂ * (rangeOf β).Dstar β N H U (wGrid β N H U m) (lGrid β N j)) q ∧
+        Φ (a + q * (rangeOf β).Ksc N H U (wGrid β N H U m)) Z₀ ∉
+          secondBadSetLvl β N φ Cc₂ C₂ U H a (wGrid β N H U m) (lGrid β N j)
+            (Cc₂ * extSecondLevel β N H U (wGrid β N H U m)) q) →
     thirdGood (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
       Cc ts Z₀ U H a LJ i w l
 
-/-- rev3 L1884-1918, L1976-2016 (B.5.10), leaf (risk H; deterministic).  Informal proof: let `𝒪` be
-the omitted set of the multiplicity good event.  Suppose `≥ n` remaining possible partners `j` have
+/-- rev3 L1884-1918, L1976-2016 (B.5.10), deterministic.  Composed from the leaves in
+`ThirdDetAux.lean` (`third_restart`, `third_grid`, `third_ext_level`, `third_cost_large`,
+`third_cost_std`, `third_cost_ext`) and the counting lemmas `thirdAux_pair_count`,
+`thirdAux_pigeonhole`; for `W > V 2^N` nobody is bad (`third_cost_large`).  Informal proof: let
+`𝒪` be the omitted set of the multiplicity good event.  Suppose `≥ n` remaining possible partners `j` have
 more than `L^{-0.005} N l W ξ` counted encounters (`indivEncounterCount`) before their individual
 stops; choose `I` among them with `|I| = n`.  Before its individual stop `|ė_j| < ξ` so
 `|e_j| ≤ H ξ` (`≤ L_J ξ`), and `|e_k| ≤ C_c H η` up to the stops (`BeforeStop`, Lipschitz flow);
@@ -841,55 +810,316 @@ therefore has, at the start `a + qK`, `d(z_j, z_k) ≤ C_c' W` and reference pos
 `C_c'(l + Kη)` at some time of the interval (stability, `K W ≤ ...`).  By the multiplicity good
 event, the number of `j ∈ I` meeting a fixed `k` on interval `q` is `≤ D_*`, so the truncation
 `min(D_*, ·)` does not change the count; the pairs `(j, k)`, `k ∈ I`, cost `≤ n D_*` per interval.
-Summing over the `O_T(H/K)` intervals and using that `Z(a + qK) ∉ secondBadSet` for all `I`, the
+Summing over the `O_T(H/K)` intervals and using that `Z(a + qK) ∉ secondBadSetLvl` for all `I`, the
 number of ordered pairs is `≤ C₂ (n N H W min(W³,1)(l + Kη)² + 𝒫 D_* H/K) + n D_* H/K`.  Dividing
 by `n N l W ξ`, the exponent inequalities (`pathK_std/ext`, `n_over_P_std/ext`, `Hb_over_xi`,
 `third_particle_cost_std`: `L^{-0.025}`; `ext_other_term`, `ext_trivial_mult`, `ext_final`,
 `near_labels_exponent`) give `≤ C L^{-0.025} · L^{-0.005} < 1` for `N ≥ N₀(C₂)`, so fewer than `n`
-partners remain bad, contradiction.  Risk: H (long deterministic chain; the stability constant
-`C_c'` is `Cc₂`).
-STATEMENT_ISSUE (2026-12-18, not proved): in the case `67/120 < β`, `h < 3`, `l < Hξ` the
-truncation level of `secondBadSet` is `D_*`, whose Bernstein term `C₂ 𝒫 D_* H/K` costs, after
-division by `n N l W ξ`, `≳ L^{0.01+z_*} H³ ξ U³/l`, which is `L^{1.10-h/2-z_*/2+0.01}` at `l = ε`
-(e.g. `H = 1`, `U = R`, `l = ε`: `≈ L^{1.1}`), so the hypotheses do not give the conclusion.  The
-paper (L2006-2016) replaces `D_*` also in the second estimate: for counted `k` with a nonzero count,
-`L^{0.005}(F + N ρ(ρ')²U³max(1,U/D_1)) ≤ C L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` (`D_1 ≥ U/C`:
-`≤ C L^{0.005} F`; `D_1 < U/C`: `W ≍ U` by stability, `joint_term_ext`), and the level
-`L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` costs `L^{-0.09}` (`ext_final` for `w ≥ 4 + z_* - h`,
-decreasing in `W` above).  Proposed: the hypothesis on the second estimate at this level in that
-case (`secondBadSetLvl`, `SecondTransferGridStatement`). -/
+partners remain bad, contradiction.  `Cc₂ = max(6 C_e, C_st)`.
+Restated (orchestrator, DEVLOG 2026-12-18) after the STATEMENT_ISSUE of the first attempt: with
+the level `D_*` the Bernstein term `C₂ 𝒫 D_* H/K` costs, after division by `n N l W ξ`,
+`≳ L^{0.01+z_*} H³ ξ U³/l` (about `L^{1.1}` at `H = 1`, `U = R`, `l = ε`) in the case
+`67/120 < β`, `h < 3`, `l < Hξ`; the paper (L2006-2016) uses there the level of the new
+multiplicity bound, `≤ C L^{0.005}(F + L^{2.29-z_*} min(1, U/W))` for counted `k` with a nonzero
+count, which costs `L^{-0.09}` (`ext_final`).  The second estimate is now assumed at the grid
+tests: pass from `(w, l)` to `W̄ = V 2^m ∈ [W, 2W]` (`K̄ ∈ [2^{-3/2} K, K]`) and
+`l̄ ∈ [l, 2l]`, restarting the reference paths at the start of each smaller interval of the grid
+(error `O(K̄ η)`); `thirdGood` is trivial when `W > V 2^{N-1}`. -/
 theorem third_particle_det : ThirdParticleDetStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨Cst, hCst1, hrs⟩ := third_restart ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ hB hCs hΔ
+  obtain ⟨Ce, hCe1, Ne, hext⟩ :=
+    third_ext_level ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨NL, hLarge⟩ := third_cost_large β hP.β_mem
+  obtain ⟨Cc₂, hCc₂⟩ : ∃ Cc₂ : ℝ, Cc₂ = max (6 * Ce) Cst := ⟨_, rfl⟩
+  have hCc₂e : 6 * Ce ≤ Cc₂ := hCc₂ ▸ le_max_left _ _
+  have hCc₂s : Cst ≤ Cc₂ := hCc₂ ▸ le_max_right _ _
+  have hCc₂1 : 1 ≤ Cc₂ := hCst1.trans hCc₂s
+  refine ⟨Cc₂, hCc₂1, fun C₂ => ?_⟩
+  obtain ⟨Ns, hcs⟩ := third_cost_std β T hP.β_mem hP.T_pos (max C₂ 0) Cc₂ (le_max_right _ _)
+    (by linarith)
+  obtain ⟨Nx, hcx⟩ := third_cost_ext β T hP.β_mem hP.T_pos (max C₂ 0) Cc₂ Ce (le_max_right _ _)
+    (by linarith) (by linarith)
+  refine ⟨max (max Ne NL) (max Ns Nx), ?_⟩
+  intro f φ N Kε hS hN Φ hΦ Z₀ ts hts hbs U H a LJ hsc hat i w l hV hε hb hstdm hextm hsec
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+    with hpd
+  have hN2 : 2 ≤ N := hS.two_le
+  have hNe : Ne ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have hNL : NL ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have hNs : Ns ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hN
+  have hNx : Nx ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hN
+  have hrr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -, -, -, -, -, -⟩ := scale_exponents hrr hN2 hsc
+  obtain ⟨hbη, hηW, hξ0, -⟩ := multAux_scales hP.β_mem hN2 hsc hV
+  obtain ⟨ha0, haLJ⟩ := secAux_scale_basic hsc hH0 hΔ hP.T_pos
+  have hLJH := multAux_LJ_le hsc hH0
+  have hLJ0 : 0 ≤ LJ := by
+    rcases hsc with ⟨-, -, hLJ, -, -⟩ | ⟨-, -, -, -, h, -, -⟩
+    · rw [hLJ]; exact hP.T_pos.le
+    · exact h
+  have hts' := hts.2
+  set ξ := (rangeOf β).xi β N H U with hξ
+  set η := etaScale β N with hη
+  have hη0 : 0 ≤ η := thirdAux_eta_nonneg β N
+  set S := min LJ (ts - a) with hSdef
+  have hS0 : 0 ≤ S := le_min hLJ0 (by linarith)
+  have hSle : S ≤ max T 1 * H := (min_le_left _ _).trans hLJH
+  have hε0 : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hl0 : 0 ≤ l := hε0.le.trans hε
+  have hn0 : 0 < (rangeOf β).nSet N H U := Nat.ceil_pos.2 (thirdAux_lpow_pos (by omega) _)
+  have hW0 : 0 < lScale N ^ (-w) := thirdAux_lpow_pos (by omega) _
+  have hM0 : 0 ≤ Cc * (rangeOf β).Mcal N H U := by
+    unfold PathRange.Mcal PathRange.Pcal
+    exact mul_nonneg (by linarith) (mul_nonneg (mul_nonneg (thirdAux_lpow_nonneg N _)
+      (thirdAux_lpow_nonneg N _)) (le_max_of_le_right zero_le_one))
+  by_cases hWl : (rangeOf β).Vcut N H U * 2 ^ N < lScale N ^ (-w)
+  · -- large relative speeds: nobody is bad
+    refine ⟨∅, by simpa using hM0, ?_⟩
+    have hthr := hLarge N hNL T Δ U H a LJ hsc w l hWl hε
+    have hemp : (pd.partners Z₀ Cc U H a LJ i \ ∅).filter (fun j =>
+        lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * ξ <
+          (indivEncounterCount pd Z₀ a ξ j (pd.countedThird Z₀ a i) (min LJ (ts - a)) l
+            (lScale N ^ (-w)) : ℝ)) = ∅ := by
+      refine Finset.filter_eq_empty_iff.2 fun j _ hlt => ?_
+      have h1 : indivEncounterCount pd Z₀ a ξ j (pd.countedThird Z₀ a i) (min LJ (ts - a)) l
+          (lScale N ^ (-w)) ≤ N - 1 := by
+        unfold indivEncounterCount
+        refine (Finset.card_filter_le _ _).trans ?_
+        refine (Finset.card_le_card (Finset.erase_subset_erase j
+          (Finset.subset_univ (pd.countedThird Z₀ a i)))).trans ?_
+        rw [Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ, Fintype.card_fin]
+      have h2 : (indivEncounterCount pd Z₀ a ξ j (pd.countedThird Z₀ a i) (min LJ (ts - a)) l
+          (lScale N ^ (-w)) : ℝ) ≤ (N : ℝ) - 1 := by
+        have : ((N - 1 : ℕ) : ℝ) = (N : ℝ) - 1 := by
+          rw [Nat.cast_sub (by omega), Nat.cast_one]
+        rw [← this]; exact_mod_cast h1
+      linarith
+    rw [hemp, Finset.card_empty, Nat.cast_zero]
+    exact_mod_cast hn0
+  · -- the grid test
+    have hWN : lScale N ^ (-w) ≤ (rangeOf β).Vcut N H U * 2 ^ N := le_of_not_gt hWl
+    obtain ⟨m, jg, hm, hj, hW1, hW2, hK1, hK2, hl1, hl2⟩ :=
+      third_grid β hP.β_mem N hN2 T Δ U H a LJ hsc w l hV hWN hε hb
+    set w' := wGrid β N H U m with hw'
+    set l' := lGrid β N jg with hl'
+    set K := (rangeOf β).Ksc N H U w with hK
+    set K' := (rangeOf β).Ksc N H U w' with hK'
+    have hK0 : 0 < K := (secAux_scale_KW hP.β_mem hN2 hsc hV).1
+    have hK'0 : 0 < K' := (secAux_scale_KW hP.β_mem hN2 hsc (hV.trans hW1)).1
+    have hεl' : cutoffScale β N ≤ l' := hε.trans hl1
+    have hl'0 : 0 ≤ l' := hl0.trans hl1
+    set KK := pd.countedThird Z₀ a i with hKK
+    -- the encounter predicate and the test of the second estimate
+    have hA : ∀ (q : ℕ) (k j : Fin N), (∃ s ∈ Set.Icc ((q : ℝ) * K') (min (((q : ℝ) + 1) * K') S),
+        pd.BeforeIndivStop Z₀ a ξ j s ∧ ‖(Φ (a + s) Z₀ j).1 - (Φ (a + s) Z₀ k).1‖ ≤ l ∧
+          ‖(Φ (a + s) Z₀ j).2 - (Φ (a + s) Z₀ k).2‖ ∈
+            Set.Icc (lScale N ^ (-w)) (2 * lScale N ^ (-w))) →
+        (phaseDist (Φ (a + q * K') Z₀ j) (Φ (a + q * K') Z₀ k) ≤ Cc₂ * lScale N ^ (-w') ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) K',
+            ‖refPos φ (a + q * K') s (Φ (a + q * K') Z₀ j) -
+                refPos φ (a + q * K') s (Φ (a + q * K') Z₀ k)‖ ≤ Cc₂ * (l' + K' * η)) := by
+      rintro q k j ⟨s, hs, -, hxl, hvW⟩
+      have hσ0 : 0 ≤ (q : ℝ) * K' := mul_nonneg (Nat.cast_nonneg _) hK'0.le
+      have hsS : s ≤ S := hs.2.trans (min_le_right _ _)
+      have hsts : a + s ≤ ts := by
+        have := hsS.trans (min_le_right _ _); linarith
+      obtain ⟨hd, hr⟩ := hrs f φ N Kε hS Φ hΦ Z₀ ts hts hbs U H a LJ hsc hat w l hV hb j k
+        (q * K') s hσ0 hs.1 hsts hxl hvW.2
+      have hsq : s - q * K' ≤ K' := by
+        have := hs.2.trans (min_le_left _ _); linarith
+      refine ⟨hd.trans ?_, s - q * K', ⟨by linarith [hs.1], hsq⟩, hr.trans ?_⟩
+      · exact mul_le_mul hCc₂s hW1 hW0.le (by linarith)
+      · have h1 : l ≤ Cc₂ * l' := by nlinarith
+        have h2 : Cst * η * (s - q * K') ≤ Cc₂ * (K' * η) := by
+          have h3 : 0 ≤ s - q * K' := by linarith [hs.1]
+          calc Cst * η * (s - q * K') ≤ Cc₂ * η * K' := by
+                refine mul_le_mul (mul_le_mul_of_nonneg_right hCc₂s hη0) hsq h3 ?_
+                exact mul_nonneg (by linarith) hη0
+            _ = Cc₂ * (K' * η) := by ring
+        nlinarith
+    -- the generic bound on the pair count
+    have key : ∀ (Bnd lev : ℝ) (𝒪 : Finset (Fin N)), 0 ≤ Bnd → 2 * Bnd ≤ Cc₂ * lev → 0 ≤ lev →
+        (∀ q : ℕ, (q : ℝ) * K ≤ S → ∀ k ∈ KK,
+          (((((pd.partners Z₀ Cc U H a LJ i) \ 𝒪).erase k).filter (fun j =>
+            pd.MeetsBeforeStop Z₀ a ξ j k (q * K) (min ((q + 1) * K) S) l
+              (lScale N ^ (-w)))).card : ℝ) ≤ Bnd) →
+        (∀ q : ℕ, (q : ℝ) * K' ≤ LJ → a + q * K' ≤ ts →
+          Φ (a + q * K') Z₀ ∉ secondBadSetLvl β N φ Cc₂ C₂ U H a w' l' (Cc₂ * lev) q) →
+        ∀ I ⊆ (pd.partners Z₀ Cc U H a LJ i) \ 𝒪, I.card = (rangeOf β).nSet N H U →
+          ∑ j ∈ I, (indivEncounterCount pd Z₀ a ξ j KK S l (lScale N ^ (-w)) : ℝ) ≤
+            (max T 1 * H / K + 1) * ((rangeOf β).nSet N H U * Bnd) +
+              (max T 1 * H / K' + 1) * (max C₂ 0 * ((rangeOf β).nSet N H U * N * K' *
+                lScale N ^ (-w') * min ((lScale N ^ (-w')) ^ 3) 1 * (l' + K' * η) ^ 2 +
+                (rangeOf β).Pcal N * (Cc₂ * lev))) := by
+      intro Bnd lev 𝒪 hB0 hBl hl0' hin hnot I hI hcard
+      have hX0 : 0 ≤ (rangeOf β).nSet N H U * N * K' * lScale N ^ (-w') *
+          min ((lScale N ^ (-w')) ^ 3) 1 * (l' + K' * η) ^ 2 +
+          (rangeOf β).Pcal N * (Cc₂ * lev) := by
+        have hW'0 : 0 ≤ lScale N ^ (-w') := thirdAux_lpow_nonneg N _
+        have hP0 : 0 ≤ (rangeOf β).Pcal N := thirdAux_lpow_nonneg N _
+        have := Nat.cast_nonneg (α := ℝ) N
+        have := Nat.cast_nonneg (α := ℝ) ((rangeOf β).nSet N H U)
+        have hmn : 0 ≤ min ((lScale N ^ (-w')) ^ 3) 1 := le_min (pow_nonneg hW'0 3) zero_le_one
+        have : 0 ≤ Cc₂ * lev := mul_nonneg (by linarith) hl0'
+        positivity
+      have hcore := thirdAux_pair_count I KK
+        (fun j k s => pd.BeforeIndivStop Z₀ a ξ j s ∧
+          ‖(Φ (a + s) Z₀ j).1 - (Φ (a + s) Z₀ k).1‖ ≤ l ∧
+          ‖(Φ (a + s) Z₀ j).2 - (Φ (a + s) Z₀ k).2‖ ∈
+            Set.Icc (lScale N ^ (-w)) (2 * lScale N ^ (-w)))
+        (fun q k j => phaseDist (Φ (a + q * K') Z₀ j) (Φ (a + q * K') Z₀ k) ≤
+            Cc₂ * lScale N ^ (-w') ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) K',
+            ‖refPos φ (a + q * K') s (Φ (a + q * K') Z₀ j) -
+                refPos φ (a + q * K') s (Φ (a + q * K') Z₀ k)‖ ≤ Cc₂ * (l' + K' * η))
+        (lev := Cc₂ * lev)
+        (X := max C₂ 0 * ((rangeOf β).nSet N H U * N * K' *
+                lScale N ^ (-w') * min ((lScale N ^ (-w')) ^ 3) 1 * (l' + K' * η) ^ 2 +
+                (rangeOf β).Pcal N * (Cc₂ * lev)))
+        hS0 hK0 hK'0 hK1 hB0 ?_ hA ?_ hBl
+      · rw [hcard] at hcore
+        refine hcore.trans (add_le_add ?_ ?_)
+        · refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg (Nat.cast_nonneg _) hB0)
+          have := div_le_div_of_nonneg_right hSle hK0.le
+          linarith
+        · refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg (le_max_right _ _) hX0)
+          have := div_le_div_of_nonneg_right hSle hK'0.le
+          linarith
+      · intro q hq k hk
+        refine le_trans ?_ (hin q hq k hk)
+        exact_mod_cast Finset.card_le_card (Finset.filter_subset_filter _
+          (Finset.erase_subset_erase k hI))
+      · intro q hq
+        have hqLJ : (q : ℝ) * K' ≤ LJ := hq.trans (min_le_left _ _)
+        have hqts : a + q * K' ≤ ts := by have := hq.trans (min_le_right _ _); linarith
+        have hn := hnot q hqLJ hqts
+        by_contra hcon
+        refine hn ⟨I, hcard, ?_⟩
+        have hle : C₂ * ((rangeOf β).nSet N H U * N * K' *
+                lScale N ^ (-w') * min ((lScale N ^ (-w')) ^ 3) 1 * (l' + K' * η) ^ 2 +
+                (rangeOf β).Pcal N * (Cc₂ * lev)) ≤ max C₂ 0 * ((rangeOf β).nSet N H U * N * K' *
+                lScale N ^ (-w') * min ((lScale N ^ (-w')) ^ 3) 1 * (l' + K' * η) ^ 2 +
+                (rangeOf β).Pcal N * (Cc₂ * lev)) :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) hX0
+        refine lt_of_le_of_lt hle ?_
+        convert not_le.1 hcon
+    by_cases hsp : 67 / 120 < β ∧ hExpo N H < 3 ∧ l < H * ξ
+    · -- extended range, special case: level `extSecondLevel`
+      obtain ⟨𝒪, h𝒪, hmult⟩ := hextm w l hV hε hb hsp
+      refine ⟨𝒪, h𝒪, ?_⟩
+      have hE0 := thirdAux_extLevel_pos (rangeOf β) β (N := N) (by omega) hH0.le hU0.le w
+        (2.29 - (rangeOf β).zStar N H U)
+      have hE'0 := thirdAux_extLevel_pos (rangeOf β) β (N := N) (by omega) hH0.le hU0.le w'
+        (2.29 - (rangeOf β).zStar N H U)
+      have hEle := thirdAux_extLevel_le (rangeOf β) β (N := N) (by omega)
+        (2.29 - (rangeOf β).zStar N H U) hH0.le hU0.le hW2 hK2
+      refine thirdAux_pigeonhole _ _ _ hn0 fun I hI hcard => ?_
+      have hkey := key (Ce * extSecondLevel β N H U w) (extSecondLevel β N H U w') 𝒪
+        (mul_nonneg (by linarith) hE0.le) ?_ hE'0.le ?_ ?_ I
+        (hI.trans (Finset.filter_subset _ _)) hcard
+      · refine hkey.trans (le_of_lt ?_)
+        exact hcx N hNx Δ U H a LJ hsc w l w' l' hV hε hb hW1 hW2 hK1 hK2 hl1 hl2 hsp.1
+          hsp.2.1 hsp.2.2
+      · have hCe0 : (0 : ℝ) ≤ Ce := by linarith
+        calc 2 * (Ce * extSecondLevel β N H U w) ≤ 2 * (Ce * (3 * extSecondLevel β N H U w')) :=
+              mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hEle hCe0) (by norm_num)
+          _ = (6 * Ce) * extSecondLevel β N H U w' := by ring
+          _ ≤ Cc₂ * extSecondLevel β N H U w' := mul_le_mul_of_nonneg_right hCc₂e hE'0.le
+      · intro q hq k hk
+        have hkK : lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist (Φ a Z₀ i) (Φ a Z₀ k) := by
+          have hb' : ¬ pd.β ≤ 67 / 120 := not_le.2 hsp.1
+          have hk' := hk
+          simp only [hKK, PathData.countedThird, hb', ↓reduceIte, Finset.mem_filter,
+            Finset.mem_univ, true_and] at hk'
+          exact hk'
+        have hqLJ : (q : ℝ) * K ≤ LJ := hq.trans (min_le_left _ _)
+        have hmc := hmult q hqLJ k hkK
+        by_cases hne : (((pd.partners Z₀ Cc U H a LJ i) \ 𝒪).erase k).filter (fun j =>
+            pd.MeetsBeforeStop Z₀ a ξ j k (q * K) (min ((q + 1) * K) S) l
+              (lScale N ^ (-w))) = ∅
+        · rw [hne, Finset.card_empty, Nat.cast_zero]
+          exact mul_nonneg (by linarith) hE0.le
+        · obtain ⟨j, hjm⟩ := Finset.ne_empty_iff_nonempty.1 hne
+          obtain ⟨hjP, s, hs, -, -, hvW⟩ := Finset.mem_filter.1 hjm
+          have hjp : j ∈ pd.partners Z₀ Cc U H a LJ i :=
+            (Finset.mem_sdiff.1 (Finset.mem_of_mem_erase hjP)).1
+          have hs0 : 0 ≤ s := le_trans (mul_nonneg (Nat.cast_nonneg _) hK0.le) hs.1
+          have hsts : a + s ≤ ts := by
+            have := (hs.2.trans (min_le_right _ _)).trans (min_le_right _ _); linarith
+          have hbd := hext f φ N Kε hS hNe Φ hΦ Z₀ ts hts hbs U H a LJ hsc hat hsp.1 hsp.2.1 w
+            hV i j k hjp hkK s hs0 hsts hvW.1
+          refine le_trans ?_ (le_trans hmc hbd)
+          exact le_rfl
+      · intro q hqLJ hqts
+        exact (hsec m jg q hm hj hεl' hqLJ hqts).2
+    · -- level `D_*`
+      obtain ⟨𝒪, h𝒪, hmult⟩ := hstdm w l hV hε hb hsp
+      refine ⟨𝒪, h𝒪, ?_⟩
+      have hD0 := thirdAux_Dstar_pos (rangeOf β) β (N := N) (by omega) hH0.le hU0.le w l
+      have hD'0 := thirdAux_Dstar_pos (rangeOf β) β (N := N) (by omega) hH0.le hU0.le w' l'
+      have hDle := thirdAux_Dstar_le (rangeOf β) β N hH0.le hU0.le hl0 hl1 hW1 hK2
+      refine thirdAux_pigeonhole _ _ _ hn0 fun I hI hcard => ?_
+      have hkey := key ((rangeOf β).Dstar β N H U w l) ((rangeOf β).Dstar β N H U w' l') 𝒪
+        hD0.le ?_ hD'0.le ?_ ?_ I (hI.trans (Finset.filter_subset _ _)) hcard
+      · refine hkey.trans (le_of_lt ?_)
+        exact hcs N hNs Δ U H a LJ hsc w l w' l' hV hε hb hW1 hW2 hK1 hK2 hl1 hl2 hsp
+      · have h6 : (6 : ℝ) ≤ Cc₂ := by linarith
+        calc 2 * (rangeOf β).Dstar β N H U w l ≤ 2 * (3 * (rangeOf β).Dstar β N H U w' l') :=
+              mul_le_mul_of_nonneg_left hDle (by norm_num)
+          _ = 6 * (rangeOf β).Dstar β N H U w' l' := by ring
+          _ ≤ Cc₂ * (rangeOf β).Dstar β N H U w' l' := mul_le_mul_of_nonneg_right h6 hD'0.le
+      · intro q hq k _
+        exact hmult q (hq.trans (min_le_left _ _)) k
+      · intro q hqLJ hqts
+        exact (hsec m jg q hm hj hεl' hqLJ hqts).1
 
 /-- **The third-particle conclusion from its estimates** (rev3 L1806-1918, L1976-2016; B.5.10): the
 union of the bad events of the multiplicity (`MultiplicityStatement` / `MultiplicityExtStatement`)
-and of the second estimate at the actual law (`SecondTransferStatement`) has probability
-`≤ C N^{-D}`; outside it `ThirdParticleDetStatement` gives the conclusion. -/
+and of the second estimate at the actual law on the grid tests at the two levels
+(`SecondTransferGridStatement`, applied with `lev = C_c' D_*` and `lev = C_c' extSecondLevel`) has
+probability `≤ C N^{-D}`; outside it `ThirdParticleDetStatement` gives the conclusion. -/
 theorem third_particle_of_estimates (hm : MultiplicityStatement) (hme : MultiplicityExtStatement)
-    (hs : SecondTransferStatement) (hd : ThirdParticleDetStatement) :
+    (hs : SecondTransferGridStatement) (hd : ThirdParticleDetStatement) :
     ThirdParticleConclusionStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
   obtain ⟨C₁, h1⟩ := hm ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
   obtain ⟨C₂, h2⟩ := hme ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hDp
   obtain ⟨Cc₂, hCc₂, hdet⟩ := hd ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  have hCc₂0 : 0 < Cc₂ := by linarith
+  have hlev1 : ∀ N : ℕ, ∀ H U w l : ℝ, 2 ≤ N → 0 < H → 0 < U →
+      0 < Cc₂ * (rangeOf β).Dstar β N H U w l := fun N H U w l hN hH hU =>
+    mul_pos hCc₂0 (thirdAux_Dstar_pos _ β (by omega) hH.le hU.le w l)
+  have hlev2 : ∀ N : ℕ, ∀ H U w (_ : ℝ), 2 ≤ N → 0 < H → 0 < U →
+      0 < Cc₂ * extSecondLevel β N H U w := fun N H U w _ hN hH hU =>
+    mul_pos hCc₂0 (thirdAux_extLevel_pos _ β (by omega) hH.le hU.le w _)
   obtain ⟨C₃, C₄, h3⟩ := hs ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc₂ D hB hCs hΔ hCc₂ hDp
-  obtain ⟨N₀, hN₀⟩ := hdet C₃
-  refine ⟨max C₁ 0 + max C₂ 0 + max C₄ 0 + ((N₀ : ℝ) + 1) ^ D, ?_⟩
+    (fun N H U w l => Cc₂ * (rangeOf β).Dstar β N H U w l) hlev1
+  obtain ⟨C₅, C₆, h5⟩ := hs ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc₂ D hB hCs hΔ hCc₂ hDp
+    (fun N H U w _ => Cc₂ * extSecondLevel β N H U w) hlev2
+  obtain ⟨N₀, hN₀⟩ := hdet (max C₃ C₅)
+  refine ⟨max C₁ 0 + max C₂ 0 + max C₄ 0 + max C₆ 0 + ((N₀ : ℝ) + 1) ^ D, ?_⟩
   intro f φ N Kε hsol Φ hΦ
   have hN2 : 2 ≤ N := hsol.two_le
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
   have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
   by_cases hN : N₀ ≤ N
   · have hA := h1 f φ N Kε hsol Φ hΦ
     have hE := h2 f φ N Kε hsol Φ hΦ
     have hS := h3 f φ N Kε hsol Φ hΦ
+    have hX := h5 f φ N Kε hsol Φ hΦ
     have hA' := hA.trans (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right (le_max_left C₁ (0 : ℝ)) hNr.le))
     have hE' := hE.trans (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right (le_max_left C₂ (0 : ℝ)) hNr.le))
     have hS' := hS.trans (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right (le_max_left C₄ (0 : ℝ)) hNr.le))
+    have hX' := hX.trans (ENNReal.ofReal_le_ofReal
+      (mul_le_mul_of_nonneg_right (le_max_left C₆ (0 : ℝ)) hNr.le))
     set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
       with hpd
     refine le_trans (measure_mono (t :=
@@ -903,34 +1133,50 @@ theorem third_particle_of_estimates (hm : MultiplicityStatement) (hme : Multipli
           cutoffScale β N ≤ l ∧ l ≤ (rangeOf β).bsc N ∧ l < H * (rangeOf β).xi β N H U ∧
           ¬ extMultGood pd Cc ts Z₀ U H a LJ i w l} ∪
       {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-        ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
-        ∃ w l : ℝ, ∃ q : ℕ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧ cutoffScale β N ≤ l ∧
-          l ≤ (rangeOf β).bsc N ∧ (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ ∧
-          a + q * (rangeOf β).Ksc N H U w ≤ ts ∧
-          Φ (a + q * (rangeOf β).Ksc N H U w) Z₀ ∈
-            secondBadSet β N (referenceDensity ϕ Cg W fin φ N) φ Cc₂ C₃ U H a LJ w l q}) ?_)
-      (((measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)).trans ?_)
+          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
+          ∃ m j q : ℕ, m ≤ N ∧ j ≤ N ∧ cutoffScale β N ≤ lGrid β N j ∧
+            (q : ℝ) * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ LJ ∧
+            a + q * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ ts ∧
+            Φ (a + q * (rangeOf β).Ksc N H U (wGrid β N H U m)) Z₀ ∈
+              secondBadSetLvl β N φ Cc₂ C₃ U H a (wGrid β N H U m) (lGrid β N j)
+                (Cc₂ * (rangeOf β).Dstar β N H U (wGrid β N H U m) (lGrid β N j)) q} ∪
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧
+          ∃ m j q : ℕ, m ≤ N ∧ j ≤ N ∧ cutoffScale β N ≤ lGrid β N j ∧
+            (q : ℝ) * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ LJ ∧
+            a + q * (rangeOf β).Ksc N H U (wGrid β N H U m) ≤ ts ∧
+            Φ (a + q * (rangeOf β).Ksc N H U (wGrid β N H U m)) Z₀ ∈
+              secondBadSetLvl β N φ Cc₂ C₅ U H a (wGrid β N H U m) (lGrid β N j)
+                (Cc₂ * extSecondLevel β N H U (wGrid β N H U m)) q}) ?_)
+      ((measure_union_le _ _).trans (add_le_add_left
+        ((measure_union_le _ _).trans (add_le_add_left (measure_union_le _ _) _)) _) |>.trans ?_)
     · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w, l, hV, hε, hb, hnot⟩
       by_contra hcon
       simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
-      obtain ⟨⟨hcA, hcE⟩, hcS⟩ := hcon
+      obtain ⟨⟨⟨hcA, hcE⟩, hcS⟩, hcX⟩ := hcon
+      obtain ⟨hH0, hU0, -, -, -, -, -, -⟩ := scale_exponents hr hN2 hsc
       refine hnot (hN₀ f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs U H a LJ hsc hat i w l hV hε hb ?_ ?_ ?_)
-      · intro hne
+      · intro w' l' hV' hε' hb' hne
         by_contra hno
-        exact hcA ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w, l, hV, hε, hb, hno⟩
-      · intro hext
+        exact hcA ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w', l', hV', hε', hb', hno⟩
+      · intro w' l' hV' hε' hb' hext
         by_contra hno
-        exact hcE ⟨ts, hts, hbs, hext.1, U, H, a, LJ, hsc, hat, hext.2.1, i, w, l, hV, hε, hb,
+        exact hcE ⟨ts, hts, hbs, hext.1, U, H, a, LJ, hsc, hat, hext.2.1, i, w', l', hV', hε', hb',
           hext.2.2, hno⟩
-      · intro q hq hq2 hmem
-        exact hcS ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, w, l, q, hV, hε, hb, hq, hq2, hmem⟩
-    · have := add_le_add (add_le_add hS' hE') hA'
-      refine (add_le_add (add_le_add hA' hE') hS').trans ?_
+      · intro m j q hm hj hεj hq hq2
+        refine ⟨fun hmem => hcS ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, m, j, q, hm, hj, hεj, hq, hq2,
+          secondBadSetLvl_anti β N φ Cc₂ U H a _ _ q (hlev1 N H U _ _ hN2 hH0 hU0).le
+            (le_max_left C₃ C₅) hmem⟩,
+          fun hmem => hcX ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, m, j, q, hm, hj, hεj, hq, hq2,
+          secondBadSetLvl_anti β N φ Cc₂ U H a _ _ q (hlev2 N H U _ 0 hN2 hH0 hU0).le
+            (le_max_right C₃ C₅) hmem⟩⟩
+    · refine (add_le_add (add_le_add (add_le_add hA' hE') hS') hX').trans ?_
       rw [← ENNReal.ofReal_add (mul_nonneg (le_max_right _ _) hNr.le)
         (mul_nonneg (le_max_right _ _) hNr.le),
+        ← ENNReal.ofReal_add (by positivity) (mul_nonneg (le_max_right _ _) hNr.le),
         ← ENNReal.ofReal_add (by positivity) (mul_nonneg (le_max_right _ _) hNr.le)]
       refine ENNReal.ofReal_le_ofReal ?_
-      nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0]
+      nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0, le_max_right C₆ 0]
   · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hP.datum
     have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
     refine (prob_le_one).trans ?_
@@ -946,18 +1192,18 @@ theorem third_particle_of_estimates (hm : MultiplicityStatement) (hme : Multipli
         rw [Real.rpow_neg hNpos.le]; ring
       rw [e, le_div_iff₀ (Real.rpow_pos_of_pos hNpos _)]
       linarith
-    nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0,
+    nlinarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₄ 0, le_max_right C₆ 0,
       mul_nonneg (le_max_right C₁ 0) hNr.le, mul_nonneg (le_max_right C₂ 0) hNr.le,
-      mul_nonneg (le_max_right C₄ 0) hNr.le]
+      mul_nonneg (le_max_right C₄ 0) hNr.le, mul_nonneg (le_max_right C₆ 0) hNr.le]
 
 /-- **Same third particle** (rev3 L1806-1918; B.5.10): composed from `multiplicity_bound`,
-`multiplicity_ext_bound`, `second_transfer second_estimate` and `third_particle_det`.  Stated
+`multiplicity_ext_bound`, `second_transfer_grid` and `third_particle_det`.  Stated
 here rather than in `ThirdParticle.lean` (where `ThirdParticleConclusionStatement` is defined)
 because `MultiplicityExtStatement` is defined in this file (orchestrator move, DEVLOG
 2026-12-18). -/
 theorem same_third_particle_bound : ThirdParticleConclusionStatement :=
-  third_particle_of_estimates multiplicity_bound multiplicity_ext_bound
-    (second_transfer second_estimate) third_particle_det
+  third_particle_of_estimates multiplicity_bound multiplicity_ext_bound second_transfer_grid
+    third_particle_det
 
 /-- Absolute impulse of `G/N`, `G = χ(2|·|/b) K_ε = K_ε - farKernelLong`, received by `i` on
 `[t₀, t₁]` from the labels `j ∈ P`, `j ≠ i` (rev3 L1586-1589, L1773, L1920-1924). -/
