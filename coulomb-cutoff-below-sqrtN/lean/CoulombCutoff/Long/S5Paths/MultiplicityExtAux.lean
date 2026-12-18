@@ -19,7 +19,11 @@ of `MultiplicityAux.lean` (`mult_det`, `mult_net`):
   `l < Hξ`, one omitted set `𝒪` of `≤ C_c ℳ` labels such that for every interval `q`, every centre
   `k` with `D_1 = d(z_i, z_k) ≥ L^{-6.35}` and every admissible path `e`, at most
   `L^{0.005}(F + N ρ (ρ')² U³ max(1, U/D_1))` remaining partners pass `visitTest`: the deletion
-  argument of Lemma `delete` with the joint visit probability `VisitTwiceStatement`.
+  argument of Lemma `delete` with the joint visit probability `VisitTwiceStatement`.  Proved from
+  `MultExtStartStatement` (leaf `mult_ext_start`: the same bad event `MultExtBad` for the marks at
+  a fixed start under the product law `μ^{⊗N}`, `μ ≤ (1 + C_g) g_a dz`, with probability
+  `≤ N^{-(D+2)} e^{-Bℳ}`) by the union over the starts and `eq:transfer`
+  (`mult_ext_net_of_start`; the counts are monotone in the window `L_J`, `multExt_good_mono`).
 
 Differs from the paper: as in `MultiplicityAux.lean`, the net of representatives is internal to the
 probabilistic leaf (stated for every admissible path); the visit of `k` is tested on the smaller
@@ -27,7 +31,8 @@ interval `q` (the window of `multTest`), the visit of `i` on `[0, L_J]`.  The re
 `d(z_j, z_k) ≍ W` (L1984) is not part of `visitTest`.
 
 Main declarations: `visitTest`, `MultExtDetStatement`, `mult_ext_det`, `MultExtNetStatement`,
-`mult_ext_net`.
+`mult_ext_net`, `multExtPartners`, `MultExtBad`, `MultExtStartStatement`, `mult_ext_start`,
+`mult_ext_net_of_start`.
 -/
 
 @[expose] public section
@@ -247,9 +252,57 @@ def MultExtNetStatement : Prop :=
                     max 1 (U / phaseDist (Φ a Z₀ i) (Φ a Z₀ k)))} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
+/-- The possible partners of `i` for the marks `Z` at the start `a` (the mark-level form of
+`PathData.partners`, rev3 L1693-1700). -/
+noncomputable def multExtPartners (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) {N : ℕ} (Z : Config N)
+    (Cc U H a LJ : ℝ) (i : Fin N) : Finset (Fin N) :=
+  Finset.univ.filter (fun j => j ≠ i ∧ U / Cc ≤ phaseDist (Z i) (Z j) ∧
+    phaseDist (Z i) (Z j) ≤ Cc * U ∧ ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+      ‖refPos φ a s (Z i) - refPos φ a s (Z j)‖ ≤ Cc * H * etaScale β N)
+
+/-- The bad event of `mult_ext_net` for the marks `Z` at the start `(U, H, a)` on the window
+`[0, L_J]` (rev3 L2006-2016): some centre `i` and test `(w, l)`, `l < Hξ`, for which no set `𝒪`
+of `≤ C_c ℳ` labels leaves at most `L^{0.005}(F + N ρ (ρ')² U³ max(1, U/D_1))` remaining
+possible partners passing `visitTest` for every smaller interval `q`, centre `k` with
+`D_1 ≥ L^{-6.35}` and admissible path `e`. -/
+def MultExtBad (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) {N : ℕ} (Cc Cc' U H a LJ : ℝ)
+    (Z : Config N) : Prop :=
+  ∃ i : Fin N, ∃ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) ∧
+    cutoffScale β N ≤ l ∧ l ≤ (rangeOf β).bsc N ∧ l < H * (rangeOf β).xi β N H U ∧
+  ¬ ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf β).Mcal N H U ∧
+    ∀ q : ℕ, (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ → ∀ k : Fin N,
+      lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist (Z i) (Z k) → ∀ e : ℝ → Pos,
+      (∀ s ∈ Set.Icc (0 : ℝ) LJ, ‖e s‖ ≤ Cc' * (H * etaScale β N)) →
+      (∀ s s', ‖e s - e s'‖ ≤ Cc' * etaScale β N * |s - s'|) →
+      ((((multExtPartners φ β Z Cc U H a LJ i \ 𝒪).erase k).filter (fun j =>
+        visitTest φ β N Cc' U H a LJ w q e (Z i) (Z k) (Z j))).card : ℝ) ≤
+        lScale N ^ (0.005 : ℝ) * ((rangeOf β).Fnet β N H U w +
+          N * (H * etaScale β N) * (H * (rangeOf β).xi β N H U) ^ 2 * U ^ 3 *
+            max 1 (U / phaseDist (Z i) (Z k)))
+
+/-- **The extended-range multiplicity at a fixed start, product law** (rev3 L2006-2016; B.5.11):
+for i.i.d. marks `Z ∼ μ^{⊗N}` with `μ ≤ (1 + C_g) g_a dz`, in the extended range, at a path scale
+with `h < 3` and a window `L_J ≤ max(T,1) H`, `a + L_J ≤ T`, the bad event `MultExtBad` has
+probability `≤ N^{-(D+2)} e^{-Bℳ}` for `N ≥ N₁`. -/
+def MultExtStartStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Δ Cc Cc' D B : ℝ, 0 < Δ → 1 ≤ Cc → 1 ≤ Cc' → 0 < D → 0 < B → ∃ N₁ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₁ ≤ N → 67 / 120 < β →
+    ∀ U H a LJ₀ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ₀ → hExpo N H < 3 →
+    a ∈ Set.Icc (0 : ℝ) T → ∀ LJ : ℝ, 0 ≤ LJ → LJ ≤ max T 1 * H → a + LJ ≤ T →
+    ∀ μ : Measure Phase, IsProbabilityMeasure μ →
+      (∀ S : Set Phase, μ S ≤ ENNReal.ofReal (1 + Cg) *
+        vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a S) →
+      Measure.pi (fun _ : Fin N => μ) {Z | MultExtBad φ β Cc Cc' U H a LJ Z} ≤
+        ENNReal.ofReal ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * (rangeOf β).Mcal N H U)))
+
 /-- rev3 L2006-2016 (B.5.11), leaf (risk H).  The hypothesis `hv` is `VisitTwiceStatement`
-(`ProofPaths.lean`, downstream of this file) written out.  Informal proof (the deletion argument of
-`mult_net` with the joint visit probability, "use `N` times the joint probability in place of the
+(`ProofPaths.lean`, downstream of this file) written out, as for `mult_ext_net`.  The union over
+the starts and `eq:transfer` are done in `mult_ext_net_of_start`; what remains is the estimate at
+a fixed start for the product law `μ^{⊗N}`, `μ ≤ (1 + C_g) g_a dz`.  Informal proof (the
+deletion argument of `mult_net` with the joint visit probability, "use `N` times the joint probability in place of the
 second term of `eq:multiplicity`"):
 (i) *Tests.*  `(w, l)` ranges over a continuum; `W` enters `visitTest` only through `K(w)` (the
 window of the visit of `k`) and `F`; replace `w` by a grid value `w̄ ≥ w` with
@@ -259,17 +312,290 @@ window of the visit of `k`) and `F`; replace `w` by a grid value `w̄ ≥ w` wit
 precision `Hξ = ρ'` of `exp(C F log N)` representatives (`lip_path_net`, as in `mult_net`); the test
 with `e` implies the test with the representative (extended constantly outside the interval) at
 radius `2C_c' ρ'`.
-(ii) *Product law.*  At the start `a` the marks are `μ_a^{⊗N}` after `eq:transfer`
-(`initialLaw_scale_union`, cost `e^{Bp}`, `p ≤ 𝒫 ≤ ℳ`; at a global start `f_in ≤ (1 + C_g) g_0`).
-Condition on `z_i` and on the centre `z_k` (`pi_centre_le`); for fixed `i, k, e` with
-`D_1 ≥ L^{-6.35}` the test of `j` has probability `p_k ≤ C ρ (ρ')² U³ max(1, U/D_1)` by `hv`
+(ii) *Product law.*  Condition on `z_i` and on the centre `z_k` (`pi_centre_le`); for fixed
+`i, k, e` with `D_1 ≥ L^{-6.35}` the test of `j` has probability `p_k ≤ C ρ (ρ')² U³ max(1, U/D_1)` by `hv`
 (constant `2C_c'`), so `N p_k ≤ C L^{-0.005} D_ext(k)`, `D_ext(k) = L^{0.005}(F + N ρ (ρ')² U³
 max(1, U/D_1))`.
 (iii) *Deletion.*  Remove greedily disjoint groups of `m_k = ⌊D_ext(k)/4⌋ + 1` labels passing a test
 with a common (centre `k`, interval, representative), centres allowed to be removed; each group has
 probability `≤ (e N p_k/m_k)^{m_k} ≤ (C L^{-0.005})^{m_k}`, the choices cost `exp(O(F log N))
 ≤ exp(o(m_k log N))` (`m_k ≥ L^{0.005} F/4`), and more than `C_c ℳ` removed labels has probability
-`≤ e^{-c ℳ log N}`; `e^{Bp} e^{-c ℳ log N} N^{O(1)} ≤ N^{-D}`. -/
+`≤ e^{-c ℳ log N} ≤ N^{-(D+2)} e^{-Bℳ}` for `N ≥ N₁` (`ℳ ≥ L^4`). -/
+theorem mult_ext_start
+    (hv : PathDet fun N _ _ Cc C e U H a LJ =>
+      e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+      let r := rangeOf e.β
+      ∀ zi zk : Phase, lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist zi zk →
+      ∀ ep : ℝ → Pos, (∀ s ∈ Set.Icc (0 : ℝ) LJ, ‖ep s‖ ≤ Cc * (H * etaScale e.β N)) →
+        (∀ s s', ‖ep s - ep s'‖ ≤ Cc * etaScale e.β N * |s - s'|) →
+        vlasovMeasure e.g a {zj | phaseDist zj zi ≤ Cc * U ∧
+          (∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zi‖ ≤ Cc * (H * etaScale e.β N)) ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zk - ep s‖ ≤ Cc * (H * r.xi e.β N H U)} ≤
+          ENNReal.ofReal (C * (H * etaScale e.β N) * (H * r.xi e.β N H U) ^ 2 * U ^ 3 *
+            max 1 (U / phaseDist zi zk))) :
+    MultExtStartStatement := by
+  sorry
+
+/-- The counts are monotone in the window: a set `𝒪` that is good on `[0, L_J']` is good on
+`[0, L_J] ⊆ [0, L_J']` for any partner set `P` contained in the partners on `[0, L_J']` (the
+path `e` is clamped to `[0, L_J]`). -/
+theorem multExt_good_mono {φ : ℝ → ℝ → Phase → Phase} {β : ℝ} {N : ℕ} {Z : Config N}
+    {Cc Cc' U H a LJ LJ' w M : ℝ} {i : Fin N} {P : Finset (Fin N)} (Bd : Fin N → ℝ)
+    (hLJ : LJ ≤ LJ') (hK0 : 0 ≤ (rangeOf β).Ksc N H U w)
+    (hP : P ⊆ multExtPartners φ β Z Cc U H a LJ' i)
+    (hgood : ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ M ∧
+      ∀ q : ℕ, (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ' → ∀ k : Fin N,
+        lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist (Z i) (Z k) → ∀ e : ℝ → Pos,
+        (∀ s ∈ Set.Icc (0 : ℝ) LJ', ‖e s‖ ≤ Cc' * (H * etaScale β N)) →
+        (∀ s s', ‖e s - e s'‖ ≤ Cc' * etaScale β N * |s - s'|) →
+        ((((multExtPartners φ β Z Cc U H a LJ' i \ 𝒪).erase k).filter (fun j =>
+          visitTest φ β N Cc' U H a LJ' w q e (Z i) (Z k) (Z j))).card : ℝ) ≤ Bd k) :
+    ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ M ∧
+      ∀ q : ℕ, (q : ℝ) * (rangeOf β).Ksc N H U w ≤ LJ → ∀ k : Fin N,
+        lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist (Z i) (Z k) → ∀ e : ℝ → Pos,
+        (∀ s ∈ Set.Icc (0 : ℝ) LJ, ‖e s‖ ≤ Cc' * (H * etaScale β N)) →
+        (∀ s s', ‖e s - e s'‖ ≤ Cc' * etaScale β N * |s - s'|) →
+        ((((P \ 𝒪).erase k).filter (fun j =>
+          visitTest φ β N Cc' U H a LJ w q e (Z i) (Z k) (Z j))).card : ℝ) ≤ Bd k := by
+  obtain ⟨𝒪, hc, hg⟩ := hgood
+  refine ⟨𝒪, hc, fun q hq k hk e he hel => ?_⟩
+  set K := (rangeOf β).Ksc N H U w with hK
+  have hqK : 0 ≤ (q : ℝ) * K := mul_nonneg (Nat.cast_nonneg q) hK0
+  have hLJ0 : 0 ≤ LJ := hqK.trans hq
+  have hclamp : ∀ s, max 0 (min s LJ) ∈ Set.Icc (0 : ℝ) LJ := fun s =>
+    ⟨le_max_left _ _, max_le hLJ0 (min_le_right _ _)⟩
+  have he' : ∀ s ∈ Set.Icc (0 : ℝ) LJ', ‖e (max 0 (min s LJ))‖ ≤ Cc' * (H * etaScale β N) :=
+    fun s _ => he _ (hclamp s)
+  have hel' : ∀ s s', ‖e (max 0 (min s LJ)) - e (max 0 (min s' LJ))‖ ≤
+      Cc' * etaScale β N * |s - s'| := by
+    intro s s'
+    have h2 : |max 0 (min s LJ) - max 0 (min s' LJ)| ≤ |s - s'| := by
+      rw [max_comm 0 (min s LJ), max_comm 0 (min s' LJ)]
+      refine (abs_max_sub_max_le_abs _ _ _).trans ?_
+      refine (abs_min_sub_min_le_max _ _ _ _).trans ?_
+      simp
+    have hc0 : 0 ≤ Cc' * etaScale β N := by
+      have := hel 0 1
+      have h1 : |(0 : ℝ) - 1| = 1 := by norm_num
+      rw [h1, mul_one] at this
+      exact (norm_nonneg _).trans this
+    exact (hel _ _).trans (mul_le_mul_of_nonneg_left h2 hc0)
+  refine le_trans ?_ (hg q (hq.trans hLJ) k hk (fun s => e (max 0 (min s LJ))) he' hel')
+  refine Nat.cast_le.2 (Finset.card_le_card ?_)
+  intro j hj
+  simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_sdiff] at hj ⊢
+  obtain ⟨⟨hjk, hjP, hjO⟩, hd, ⟨s, hs, hs'⟩, ⟨s₂, hs₂, hs₂'⟩⟩ := hj
+  refine ⟨⟨hjk, hP hjP, hjO⟩, hd, ⟨s, ⟨hs.1, hs.2.trans hLJ⟩, hs'⟩, ⟨s₂, ⟨hs₂.1, ?_⟩, ?_⟩⟩
+  · have : min K (LJ - q * K) ≤ min K (LJ' - q * K) := min_le_min_left _ (by linarith)
+    linarith [hs₂.2]
+  · have hs₂0 : 0 ≤ s₂ := hqK.trans hs₂.1
+    have hs₂L : s₂ ≤ LJ := by
+      have := hs₂.2
+      have : min K (LJ - q * K) ≤ LJ - q * K := min_le_right _ _
+      linarith
+    have hcl : max 0 (min s₂ LJ) = s₂ := by rw [min_eq_left hs₂L, max_eq_right hs₂0]
+    simp only [hcl]
+    exact hs₂'
+
+/-- The partners of `PathData` on `[0, L_J]` are mark-level partners on `[0, L_J'] ⊇ [0, L_J]`. -/
+theorem multExt_partners_sub {N : ℕ} (pd : PathData N) (Z₀ : Config N) {Cc U H a LJ LJ' : ℝ}
+    (i : Fin N) (hLJ : LJ ≤ LJ') :
+    pd.partners Z₀ Cc U H a LJ i ⊆ multExtPartners pd.φ pd.β (pd.Φ a Z₀) Cc U H a LJ' i := by
+  intro j hj
+  rw [PathData.partners, Finset.mem_filter] at hj
+  rw [multExtPartners, Finset.mem_filter]
+  obtain ⟨-, h1, h2, h3, s, hs, h4⟩ := hj
+  refine ⟨Finset.mem_univ _, ?_⟩
+  exact ⟨h1, h2, h3, s, ⟨hs.1, hs.2.trans hLJ⟩, h4⟩
+
+/-- rev3 L2006-2016 (B.5.11): the transfer of `mult_ext_net` to a fixed start (as
+`pathcount_net`). -/
+theorem mult_ext_net_of_start (hst : MultExtStartStatement) : MultExtNetStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Cc' D hB hCs hΔ hCc hCc' hD
+  have hT := hP.T_pos
+  have hCg := hP.moll_const.1
+  obtain ⟨N₁, hN₁⟩ := hst ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc Cc' D B hΔ hCc hCc' hD hB
+  set Q : ℝ := (⌈T / Δ⌉₊ : ℝ) + 1 with hQ
+  set K : ℝ := 1 + 3 * Q * (Δ + 2) with hK
+  have hQ0 : 0 ≤ Q := by positivity
+  have hK0 : 0 ≤ K := by positivity
+  set N₃ : ℕ := max N₁ 2 with hN₃
+  refine ⟨K + 1 + (N₃ : ℝ) ^ D, ?_⟩
+  intro f φ N Kε hS Φ hΦ
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hN0 _
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by
+    unfold initialLaw; infer_instance
+  by_cases hsmall : N < N₃
+  · refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D ≤ (N₃ : ℝ) ^ D :=
+      Real.rpow_le_rpow hN0.le (by exact_mod_cast hsmall.le) hD.le
+    have h2 : (0 : ℝ) < (N : ℝ) ^ D := Real.rpow_pos_of_pos hN0 _
+    rw [Real.rpow_neg hN0.le, ← div_eq_mul_inv, le_div_iff₀ h2]
+    nlinarith [Real.rpow_nonneg (Nat.cast_nonneg N₃) D]
+  push Not at hsmall
+  have hN₁' : N₁ ≤ N := (le_max_left _ _).trans hsmall
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+    with hpd
+  have hKsc : ∀ U H w : ℝ, 0 ≤ (rangeOf β).Ksc N H U w := fun U H w =>
+    Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+  -- local starts
+  set S : ℝ → ℝ → ℝ → Set (Config N) := fun U H a =>
+    {Z | 67 / 120 < β ∧ hExpo N H < 3 ∧ (∃ LJ₀ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ₀) ∧
+      MultExtBad φ β Cc Cc' U H a (min H (T - a)) Z} with hSdef
+  have hglue := initialLaw_scale_union hP hS hΦ B Cs Δ hΔ S
+    ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))) (fun U H a _ ha => by
+      by_cases hex : 67 / 120 < β ∧ hExpo N H < 3 ∧
+          ∃ LJ₀ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ₀
+      swap
+      · have : S U H a = ∅ := by
+          ext Z; simp only [hSdef, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+          exact fun h => hex ⟨h.1, h.2.1, h.2.2.1⟩
+        rw [this, measure_empty]; exact zero_le
+      obtain ⟨hb, h3, LJ₀, hl⟩ := hex
+      obtain ⟨⟨k, hk⟩, -, hHdef, -, h0, hLH, -⟩ := id hl
+      have hU0 : 0 < U := by
+        rw [hk]
+        have : 0 < (rangeOf β).Rsc N := Real.rpow_pos_of_pos (by
+          have := one_lt_lScale hN2; linarith) _
+        positivity
+      have hH0 : 0 ≤ H := h0.trans hLH
+      have hμ := vlasovMeasure_ref_isProb hP hS ha
+      have hLJ'0 : 0 ≤ min H (T - a) := le_min hH0 (by linarith [ha.2])
+      have hLJ'H : min H (T - a) ≤ max T 1 * H :=
+        (min_le_left _ _).trans (le_mul_of_one_le_left hH0 (le_max_right _ _))
+      have hLJ'T : a + min H (T - a) ≤ T := by have := min_le_right H (T - a); linarith
+      have hbd := hN₁ f φ N Kε hS hN₁' hb U H a LJ₀ (Or.inr hl) h3 ha (min H (T - a)) hLJ'0
+        hLJ'H hLJ'T (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) hμ
+        (fun S' => le_mul_of_one_le_left (by positivity)
+          (by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by linarith)))
+      have hsub : S U H a ⊆ {Z | MultExtBad φ β Cc Cc' U H a (min H (T - a)) Z} :=
+        fun Z hZ => hZ.2.2.2
+      refine (measure_mono hsub).trans (hbd.trans (ENNReal.ofReal_le_ofReal ?_))
+      have hM4 := Pcal_le_Mcal_local (β := β) hN2 hU0 hHdef
+      have hpP := pLong_le_Pcal hP.β_mem hP.κ_mem hN2
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (by positivity)
+      have : B * pLong β κ N ≤ B * (rangeOf β).Mcal N H U :=
+        mul_le_mul_of_nonneg_left (hpP.trans hM4) hB.le
+      linarith)
+  have hloc : initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+      ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ Φ a Z₀ ∈ S U H a} ≤
+      ENNReal.ofReal (K * (N : ℝ) ^ (-D)) := by
+    refine hglue.trans (ENNReal.ofReal_le_ofReal ?_)
+    have hcard := scaleFamily_card_le (rangeOf β) N T Δ
+    have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+    have hcard' : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤ K * (N : ℝ) ^ 2 := by
+      have h1 : (⌈Δ * N⌉₊ : ℝ) + 1 ≤ (Δ + 2) * N := by
+        have := Nat.ceil_lt_add_one (show 0 ≤ Δ * (N : ℝ) by positivity)
+        nlinarith
+      have h2 : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤
+          N + 3 * N * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) := by exact_mod_cast hcard
+      refine h2.trans ?_
+      have h3 : (N : ℝ) * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) ≤ N * (Q * ((Δ + 2) * N)) := by
+        gcongr
+      have h4 : (N : ℝ) ≤ N ^ 2 := by nlinarith
+      nlinarith [mul_nonneg hN0.le hQ0]
+    have hpw : (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹ := by
+      rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0,
+        Real.rpow_neg hN0.le (2 : ℝ), Real.rpow_two]
+    have hee : Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N)) = 1 := by
+      rw [← Real.exp_add]; simp
+    have hNN : (N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹ = 1 := by field_simp
+    calc ((scaleFamily (rangeOf β) N T Δ).card : ℝ) * (Real.exp (B * pLong β κ N) *
+          ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))))
+        ≤ (K * (N : ℝ) ^ 2) * (Real.exp (B * pLong β κ N) *
+          ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N)))) := by gcongr
+      _ = K * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) *
+          (Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N))) := by rw [hpw]; ring
+      _ = K * (N : ℝ) ^ (-D) := by rw [hNN, hee]; ring
+  -- global scales
+  set G : ℕ → Set (Config N) := fun k =>
+    {Z₀ | lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤ (rangeOf β).Rsc N ∧ 67 / 120 < β ∧
+      MultExtBad φ β Cc Cc' (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) 1 0 T (Φ 0 Z₀)} with hG
+  have hglob : initialLaw fin N (⋃ k ∈ Finset.range N, G k) ≤
+      ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+    refine (measure_biUnion_finset_le _ _).trans ?_
+    have hterm : ∀ k ∈ Finset.range N, initialLaw fin N (G k) ≤
+        ENNReal.ofReal ((N : ℝ) ^ (-(D + 2))) := by
+      intro k _
+      by_cases hUR : lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤ (rangeOf β).Rsc N ∧ 67 / 120 < β
+      swap
+      · have : G k = ∅ := by
+          ext Z; simp only [hG, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+          exact fun h => hUR ⟨h.1, h.2.1⟩
+        rw [this, measure_empty]; exact zero_le
+      have hsc : IsPathScale (rangeOf β) N T Δ (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) 1 0 T :=
+        Or.inl ⟨rfl, rfl, rfl, ⟨k, rfl⟩, hUR.1⟩
+      have h3 : hExpo N 1 < 3 := by simp [hExpo]
+      have hbd := hN₁ f φ N Kε hS hN₁' hUR.2 _ 1 0 T hsc h3 ⟨le_refl _, hT.le⟩ T hT.le
+        (by rw [mul_one]; exact le_max_left _ _) (by linarith) (initialMeasure fin) hprobm
+        (fun S' => midAux_initial_le hP.datum hP.moll_const (by omega) hS.char S')
+      have hGk : G k ⊆ {Z | MultExtBad φ β Cc Cc' (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k)
+          1 0 T Z} := by
+        intro Z₀ hZ
+        have := hZ.2.2
+        rw [hΦ.zero Z₀] at this
+        exact this
+      refine (measure_mono hGk).trans ?_
+      unfold initialLaw
+      refine hbd.trans (ENNReal.ofReal_le_ofReal ?_)
+      have hM0 : 0 ≤ (rangeOf β).Mcal N 1 (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) := by
+        have := global_Mcal_ge (β := β) (T := T) hN2 rfl hUR.1
+        exact le_trans (Real.rpow_nonneg (by have := one_lt_lScale hN2; linarith) _) this
+      have h1 : Real.exp (-(B *
+          (rangeOf β).Mcal N 1 (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k))) ≤ 1 :=
+        Real.exp_le_one_iff.2 (by nlinarith)
+      have h2 : (0 : ℝ) ≤ (N : ℝ) ^ (-(D + 2)) := by positivity
+      nlinarith
+    refine (Finset.sum_le_sum hterm).trans ?_
+    rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+      ← ENNReal.ofReal_mul hN0.le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hpw : (N : ℝ) * (N : ℝ) ^ (-(D + 2)) ≤ (N : ℝ) ^ (-D) := by
+      rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0,
+        Real.rpow_neg hN0.le (2 : ℝ), Real.rpow_two]
+      have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+      have : (N : ℝ) * ((N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹) = (N : ℝ) ^ (-D) * (N : ℝ)⁻¹ := by
+        field_simp
+      rw [this]
+      exact mul_le_of_le_one_right hNr.le (inv_le_one_of_one_le₀ hN1)
+    exact hpw
+  -- the cover
+  refine (measure_mono (t := {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+      ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ Φ a Z₀ ∈ S U H a} ∪
+      ⋃ k ∈ Finset.range N, G k) ?_).trans ((measure_union_le _ _).trans ?_)
+  · rintro Z₀ ⟨ts, hts, hbs, hb, U, H, a, LJ, hscale, hats, h3, i, w, l, hVw, hεl, hlb, hlξ,
+      hnot⟩
+    rcases hscale with hg | hl
+    · obtain ⟨hH, ha, hLJ, ⟨k, hk⟩, hUR⟩ := hg
+      subst hH ha hk
+      right
+      refine Set.mem_biUnion (Finset.mem_range.2 (global_index_lt
+        (by unfold rangeOf; split_ifs <;> simp) hN2 hUR)) ⟨hUR, hb, i, w, l, hVw, hεl, hlb, hlξ,
+        fun hgood => hnot ?_⟩
+      exact multExt_good_mono _ (le_of_eq hLJ) (hKsc _ _ _)
+        (multExt_partners_sub pd Z₀ i (le_of_eq hLJ)) hgood
+    · left
+      obtain ⟨-, -, -, -, -, hLH, haLJ⟩ := id hl
+      have hLJ' : LJ ≤ min H (T - a) := le_min hLH (by linarith)
+      refine ⟨ts, hts, hbs, U, H, a, LJ, Or.inr hl, hats, hb, h3, ⟨LJ, hl⟩, i, w, l, hVw, hεl,
+        hlb, hlξ, fun hgood => hnot ?_⟩
+      exact multExt_good_mono _ hLJ' (hKsc _ _ _) (multExt_partners_sub pd Z₀ i hLJ') hgood
+  · refine (add_le_add hloc hglob).trans ?_
+    rw [← ENNReal.ofReal_add (by positivity) hNr.le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h0 : (0 : ℝ) ≤ (N₃ : ℝ) ^ D * (N : ℝ) ^ (-D) := by positivity
+    nlinarith
+
+/-- rev3 L2006-2016 (B.5.11).  Proof: the union over the `O(N²)` starts and `eq:transfer`
+(`mult_ext_net_of_start`, as `pathcount_net`) reduce to the product-law estimate at a fixed start,
+the leaf `mult_ext_start` (which takes `hv`). -/
 theorem mult_ext_net
     (hv : PathDet fun N _ _ Cc C e U H a LJ =>
       e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
@@ -284,7 +610,7 @@ theorem mult_ext_net
             ‖refPos e.φ a s zj - refPos e.φ a s zk - ep s‖ ≤ Cc * (H * r.xi e.β N H U)} ≤
           ENNReal.ofReal (C * (H * etaScale e.β N) * (H * r.xi e.β N H U) ^ 2 * U ^ 3 *
             max 1 (U / phaseDist zi zk))) :
-    MultExtNetStatement := by
-  sorry
+    MultExtNetStatement :=
+  mult_ext_net_of_start (mult_ext_start hv)
 
 end CoulombCutoff

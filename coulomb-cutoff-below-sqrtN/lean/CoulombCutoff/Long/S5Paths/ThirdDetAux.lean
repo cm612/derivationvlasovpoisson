@@ -23,7 +23,9 @@ rev3 L1806-1918, L1976-2016).
 * The leaves of `third_particle_det`: `third_restart` (stability from a grid start),
   `third_grid` (the grid test), `third_ext_level` (the extended multiplicity level),
   `third_cost_large` (`W > V 2^N` is trivial), `third_cost_std`, `third_cost_ext` (the exponent
-  arithmetic of L1894-1908, L1964-1974, L2011-2015).
+  arithmetic of L1894-1908, L1964-1974, L2011-2015: the linear exponent inequalities
+  `thirdAux_expo(4,8)`, their power form `thirdAux_atoms`, and the term-by-term bounds
+  `thirdAux_A_std/ext`, `thirdAux_B1`, `thirdAux_B2_std/ext`).
 
 Differs from the paper: the second estimate is applied on a grid of tests `W̄ = V 2^m`,
 `l̄ = min(ε 2^j, b)` and on the smaller intervals of length `K̄ = K(w̄)` (the start of an interval
@@ -1015,35 +1017,729 @@ theorem third_ext_level : ThirdExtLevelStatement := by
           linarith
       _ = max 2 Cw * (P * (F + X * min 1 (U / Wv))) := by ring
 
-/-- rev3 L1888-1908, L1964-1974 (B.5.10), leaf (risk M; exponent arithmetic only).  Informal
-proof: divide by `R = n L^{-0.005} N l W ξ`; use `H/K ≥ 1` (`gamma1_ge_h(_ext)`), `T' H/K + 1 ≤
-2T' H/K`, `K ≤ 3K̄`, `W̄ ≤ 2W`, `l̄ ≤ 2l`, `1/(Nl) ≤ 1/(Nε) = η²`, `n ≥ L^{eN-z_*}`,
-`𝒫/n ≤ L^{0.005+z_*}` (`n_over_P_std/ext`), `n ≤ 2𝒫`.  The terms are, up to constants
-depending on `T, C₂, C_l`:
-* first-estimate term `H W̄ min(W̄³,1)(l̄ + K̄η)²/(lWξ) ≲ Hb/ξ + N H K̄² min(W̄³,1) η⁴/ξ`, i.e.
-  `L^{-h+e_b+Q+θ}` and `L^{42-e_V-3Q}` (`K̄² min(W̄³,1) = L^{-(e_V+θ-h)}`; `NH3_eta4_V3(_ext)`,
-  `Hb_over_xi(_ext)`), times `L^{0.005}`;
-* `F`-terms `L^{0.01+z_*}(L^{θ-Q+γ_1-h+w} + L^{2θ-Q+w})` (`third_particle_cost_std` items 1-2,
-  `third_particle_cost_ext`);
-* the multiplicity term `L^{0.01+z_*} H(l̄+Hξ)² min(U³,1)/(lξ)`: for `l ≥ Hξ` it is
-  `≲ L^{0.01+z_*} Hb/ξ` (item 3; in the extended range `-11.36 + Q - h/2 - z_*/2 ≤ -2.08`), for
-  `l < Hξ` it is `≲ L^{0.01+z_*} N H³ min(U³,1) η³ L^{-θ}` (item 4; in the extended range only for
-  `h ≥ 3`, `ext_other_term`);
-* the pairs with `k ∈ I` (`n D_*(w,l)` per interval) are bounded by the same exponents without the
-  factor `𝒫/n`.
-All exponents are `≤ -0.01`, so the sum is `≤ C L^{-0.01} R < R` for `N ≥ N₀`. -/
-theorem third_cost_std : ThirdCostStdStatement := by
-  sorry
+/-! ### The exponent arithmetic of the cost (`third_cost_std`, `third_cost_ext`) -/
+/-- The parameter values of the two ranges. -/
+theorem thirdAux_range {β : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) :
+    (β ≤ 67 / 120 ∧ (rangeOf β).eV = 14.19 ∧ (rangeOf β).eTheta = 1.43 ∧
+      (rangeOf β).zOff = 4.26 ∧ (rangeOf β).eSlow = 4.73 ∧ (rangeOf β).eb = -12.5 ∧
+      9.275 ≤ QExp β ∧ QExp β ≤ 10.5) ∨
+    (67 / 120 < β ∧ (rangeOf β).eV = 14.31 ∧ (rangeOf β).eTheta = 1.13 ∧
+      (rangeOf β).zOff = 4.02 ∧ (rangeOf β).eSlow = 4.77 ∧ (rangeOf β).eb = -12.5 ∧
+      9.24 ≤ QExp β ∧ QExp β ≤ 9.275) := by
+  rcases le_or_gt β (67 / 120) with hb | hb
+  · left
+    have hr : rangeOf β = stdRange := by simp [rangeOf, hb]
+    obtain ⟨q0, q1⟩ := QExp_std hβ.1 hb
+    rw [hr]; exact ⟨hb, rfl, rfl, rfl, rfl, rfl, q0, q1⟩
+  · right
+    have hr : rangeOf β = extRange := by simp [rangeOf, not_le.2 hb]
+    obtain ⟨q0, q1⟩ := QExp_ext hb hβ.2
+    rw [hr]; exact ⟨hb, rfl, rfl, rfl, rfl, rfl, q0, q1⟩
 
-/-- rev3 L2006-2015 (B.5.10), leaf (risk M; exponent arithmetic only).  Informal proof: as
-`third_cost_std`, with the multiplicity term replaced by the level term
-`L^{0.01+z_*} L^{2.29-z_*} min(1, U/W̄) H/(K̄ N l W ξ) ≲ L^{0.01+θ-Q+γ_1(w̄)-h+w̄+2.29}·
-min(1, U/W̄)`: for `W̄ ≤ U` (`w̄ ≥ 4.02 + z_* - h`) this is `ext_final` (`≤ L^{-0.09}`); for
-`W̄ > U` the factor `U/W̄ = L^{w̄-(4.02+z_*-h)}` more than compensates the growth `≤ 3/2` per unit of
-`γ_1 + w̄` (total exponent `≤ -0.10 - h/4 - 2.75 z_*`).  The `F`-terms are
-`third_particle_cost_ext` (`L^{-0.38}`), the first-estimate term `NH3_eta4_V3_ext`,
-`Hb_over_xi_ext`.  `U < 1` here since `h < 3 < 4.02 + z_*`. -/
+/-- The exponent inequalities of the cost (both ranges): `γ_1 ≥ h`; the `F`-terms with the
+factor `L^{0.025+z_*}`; `Hb/ξ`; `N H K̄² min(W̄³,1) η⁴/ξ`. -/
+theorem thirdAux_expo {eV eT zOff eSlow eb Q h z θ v : ℝ}
+    (hR : (eV = 14.19 ∧ eT = 1.43 ∧ zOff = 4.26 ∧ eSlow = 4.73 ∧ eb = -12.5 ∧ 9.275 ≤ Q ∧
+        Q ≤ 10.5) ∨
+      (eV = 14.31 ∧ eT = 1.13 ∧ zOff = 4.02 ∧ eSlow = 4.77 ∧ eb = -12.5 ∧ 9.24 ≤ Q ∧ Q ≤ 9.275))
+    (h0 : 0 ≤ h) (h1 : h ≤ zOff) (z0 : 0 ≤ z) (z1 : z ≤ eSlow - zOff)
+    (hθ : θ = eT + h / 2 - 3 * z / 2) (hv : v ≤ (eV + θ) / 3 - h) :
+    h ≤ (eV + θ - h - 3 * max v 0) / 2 ∧
+      0.025 + z + θ - Q + (eV + θ - h - 3 * max v 0) / 2 - h + v ≤ 0 ∧
+      0.025 + z + 2 * θ - Q + v ≤ 0 ∧ 0.025 + z - h + eb + Q + θ ≤ 0 ∧
+      0.015 + 42 - eV - 3 * Q ≤ 0 := by
+  subst hθ
+  rcases le_total v 0 with hv0 | hv0
+  · rw [max_eq_right hv0]
+    rcases hR with ⟨rfl, rfl, rfl, rfl, rfl, q0, q1⟩ | ⟨rfl, rfl, rfl, rfl, rfl, q0, q1⟩ <;>
+      refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+  · rw [max_eq_left hv0]
+    rcases hR with ⟨rfl, rfl, rfl, rfl, rfl, q0, q1⟩ | ⟨rfl, rfl, rfl, rfl, rfl, q0, q1⟩ <;>
+      refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-- The exponent of `N H³ min(U³,1) η³ L^{-θ}` with the factor `L^{0.025+z_*}` (standard range,
+or extended range with `h ≥ 3`). -/
+theorem thirdAux_expo4 {eT zOff Q h z θ : ℝ}
+    (hR : (eT = 1.43 ∧ zOff = 4.26 ∧ 9.275 ≤ Q) ∨ (eT = 1.13 ∧ zOff = 4.02 ∧ 9.24 ≤ Q ∧ 3 ≤ h))
+    (h0 : 0 ≤ h) (z0 : 0 ≤ z) (hθ : θ = eT + h / 2 - 3 * z / 2) :
+    0.025 + 42 - 2 * z - 3 * zOff - 3 * Q - θ ≤ 0 := by
+  subst hθ
+  rcases hR with ⟨rfl, rfl, q0⟩ | ⟨rfl, rfl, q0, h3⟩ <;> linarith
+
+/-- The exponent of the extended level term (`ext_final`, with `min(1, U/W̄) ≤ (U/W̄)^{1/2}`). -/
+theorem thirdAux_expo8 {Q h z θ v u : ℝ} (q0 : 9.24 ≤ Q) (h0 : 0 ≤ h) (z0 : 0 ≤ z)
+    (hθ : θ = 1.13 + h / 2 - 3 * z / 2) (hu : u ≤ h - z - 4.02) :
+    2.315 + θ - Q + (14.31 + θ - h - 3 * max v 0) / 2 - h + v + (u + v) / 2 ≤ 0 := by
+  subst hθ
+  rcases le_total v 0 with hv0 | hv0
+  · rw [max_eq_right hv0]; linarith
+  · rw [max_eq_left hv0]; linarith
+
+
+/-- The scales as powers of `L`. -/
+theorem thirdAux_forms {β : ℝ} {N : ℕ} (hN : 2 ≤ N)
+    {T Δ U H a LJ : ℝ} (hsc : IsPathScale (rangeOf β) N T Δ U H a LJ) :
+    H = lScale N ^ (-hExpo N H) ∧ etaScale β N = lScale N ^ (-QExp β) ∧
+      (rangeOf β).xi β N H U = lScale N ^ (-QExp β + -(rangeOf β).theta N H U) ∧
+      cutoffScale β N = lScale N ^ (2 * QExp β - 42) ∧ (N : ℝ) = lScale N ^ (42 : ℝ) ∧
+      min U 1 = lScale N ^ (hExpo N H - (rangeOf β).zStar N H U - (rangeOf β).zOff) ∧
+      (rangeOf β).Vcut N H U =
+        lScale N ^ (hExpo N H + -((rangeOf β).eV + (rangeOf β).theta N H U) / 3) := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hrr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -, -, -, -, -, hhz⟩ := scale_exponents hrr hN hsc
+  have hHe := thirdAux_H_eq hN hH0
+  refine ⟨hHe, etaScale_eq β (by omega), ?_, ?_, (thirdAux_N_eq N).symm, ?_, ?_⟩
+  · unfold PathRange.xi
+    rw [etaScale_eq β (by omega), Real.rpow_add hL0]
+  · rw [thirdAux_eps_eq]; congr 1; unfold QExp; ring
+  · calc min U 1 = lScale N ^ (Real.logb (lScale N) (min U 1)) :=
+          (Real.rpow_logb hL0 hL.ne' (lt_min hU0 one_pos)).symm
+      _ = _ := by congr 1; linarith
+  · have hinv : H⁻¹ = lScale N ^ hExpo N H := by
+      conv_lhs => rw [hHe]
+      rw [Real.rpow_neg hL0.le, inv_inv]
+    unfold PathRange.Vcut
+    rw [Real.rpow_add hL0, hinv]
+
+/-- `min(U³, 1) = min(U, 1)³`. -/
+theorem thirdAux_min_cube {U : ℝ} (hU : 0 ≤ U) : min (U ^ 3) 1 = (min U 1) ^ 3 := by
+  rcases le_total U 1 with h | h
+  · rw [min_eq_left h, min_eq_left (pow_le_one₀ hU h)]
+  · rw [min_eq_right h, min_eq_right (one_le_pow₀ h), one_pow]
+
+/-- `min(1, L^x) ≤ L^{x/2}`. -/
+theorem thirdAux_min_sqrt {L x : ℝ} (hL : 1 < L) : min 1 (L ^ x) ≤ L ^ (x / 2) := by
+  rcases le_total x 0 with h | h
+  · exact (min_le_right _ _).trans (Real.rpow_le_rpow_of_exponent_le hL.le (by linarith))
+  · refine (min_le_left _ _).trans ?_
+    exact Real.one_le_rpow hL.le (by linarith)
+
+/-- `min((L^{-v})³, 1) ≤ L^{-3 max(v,0)}`. -/
+theorem thirdAux_min_W {L v : ℝ} (hL : 1 < L) :
+    min ((L ^ (-v)) ^ 3) 1 ≤ L ^ (-(3 * max v 0)) := by
+  have hL0 : 0 < L := by linarith
+  rcases le_total v 0 with h | h
+  · rw [max_eq_right h]; simp
+  · rw [max_eq_left h]
+    refine (min_le_left _ _).trans (le_of_eq ?_)
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]; congr 1; push_cast; ring
+
+/-- Comparison of products of powers of `L > 1` (shape of the `F`-terms). -/
+theorem thirdAux_cmp1 {L k a b s c d e f : ℝ} (hL : 1 < L)
+    (E : k + (a - b) ≤ s + (c + d + e + f)) :
+    L ^ k * (L ^ a / L ^ b) ≤ L ^ s * (L ^ c * L ^ d * L ^ e * L ^ f) := by
+  have hL0 : 0 < L := by linarith
+  rw [← Real.rpow_sub hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0,
+    ← Real.rpow_add hL0, ← Real.rpow_add hL0]
+  exact Real.rpow_le_rpow_of_exponent_le hL.le E
+
+/-- Comparison of products of powers of `L > 1` (shape of `Hb/ξ`). -/
+theorem thirdAux_cmp2 {L k a b s c : ℝ} (hL : 1 < L) (E : k + (a + b) ≤ s + c) :
+    L ^ k * (L ^ a * L ^ b) ≤ L ^ s * L ^ c := by
+  have hL0 : 0 < L := by linarith
+  rw [← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0]
+  exact Real.rpow_le_rpow_of_exponent_le hL.le E
+
+/-- Comparison of products of powers of `L > 1` (shape of `H³ min(U³,1) ξ`). -/
+theorem thirdAux_cmp3 {L k a b c s d : ℝ} (hL : 1 < L) (E : k + (3 * a + 3 * b + c) ≤ s + d) :
+    L ^ k * ((L ^ a) ^ 3 * (L ^ b) ^ 3 * L ^ c) ≤ L ^ s * L ^ d := by
+  have hL0 : 0 < L := by linarith
+  simp only [← Real.rpow_natCast, ← Real.rpow_mul hL0.le, ← Real.rpow_add hL0]
+  exact Real.rpow_le_rpow_of_exponent_le hL.le (by push_cast; linarith)
+
+/-- Comparison of products of powers of `L > 1` (shape of `H min(W̄³,1) K̄² η²`). -/
+theorem thirdAux_cmp4 {L a b c d s e f : ℝ} (hL : 1 < L) (E : a + b + 2 * c + 2 * d ≤ s + (e + f)) :
+    L ^ a * L ^ b * (L ^ c) ^ 2 * (L ^ d) ^ 2 ≤ L ^ s * (L ^ e * L ^ f) := by
+  have hL0 : 0 < L := by linarith
+  simp only [← Real.rpow_natCast, ← Real.rpow_mul hL0.le, ← Real.rpow_add hL0]
+  exact Real.rpow_le_rpow_of_exponent_le hL.le (by push_cast; linarith)
+
+/-- Comparison of products of powers of `L > 1` (shape of the extended level term). -/
+theorem thirdAux_cmp5 {L k a b c d s e f g i : ℝ} (hL : 1 < L)
+    (E : k + (a - b + (c + d)) ≤ s + (e + f + g + i)) :
+    L ^ k * (L ^ a / L ^ b * (L ^ c * L ^ d)) ≤ L ^ s * (L ^ e * L ^ f * L ^ g * L ^ i) := by
+  have hL0 : 0 < L := by linarith
+  rw [← Real.rpow_sub hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0,
+    ← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0, ← Real.rpow_add hL0]
+  exact Real.rpow_le_rpow_of_exponent_le hL.le E
+
+
+/-- **The atomic bounds of the cost** (rev3 L1894-1908, L1964-1974, L2011-2015), with
+`κ = L^{0.01+z_*}`, `S = L^{-0.015}`, `P₀(v) = N ε L^{-v} ξ`: for `V ≤ L^{-v}`, `K(v) ≤ H`,
+`κ H/K(v) ≤ S P₀(v)`, `κ η/ξ ≤ S P₀(v)`; `κ H b ≤ S ξ`; `H min(L^{-3v},1) K(v)² η² ≤ S ε ξ`;
+`𝒫 ≤ L^{0.005+z_*} n`; `κ H³ min(U³,1) ξ ≤ S ε` (standard range or `h ≥ 3`); and in the
+extended range with `h < 3`, `κ (H/K(v)) L^{2.29-z_*} min(1, U L^v) ≤ S P₀(v)`. -/
+theorem thirdAux_atoms {β : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) {N : ℕ} (hN : 2 ≤ N)
+    {T Δ U H a LJ : ℝ} (hsc : IsPathScale (rangeOf β) N T Δ U H a LJ) :
+    (∀ v : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-v) →
+      (rangeOf β).Ksc N H U v ≤ H ∧
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) * (H / (rangeOf β).Ksc N H U v) ≤
+        lScale N ^ (-(0.015 : ℝ)) *
+          (N * cutoffScale β N * lScale N ^ (-v) * (rangeOf β).xi β N H U) ∧
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) * (etaScale β N / (rangeOf β).xi β N H U) ≤
+        lScale N ^ (-(0.015 : ℝ)) *
+          (N * cutoffScale β N * lScale N ^ (-v) * (rangeOf β).xi β N H U)) ∧
+    lScale N ^ (0.01 + (rangeOf β).zStar N H U) * (H * (rangeOf β).bsc N) ≤
+      lScale N ^ (-(0.015 : ℝ)) * (rangeOf β).xi β N H U ∧
+    (∀ v : ℝ, H * min ((lScale N ^ (-v)) ^ 3) 1 * (rangeOf β).Ksc N H U v ^ 2 *
+        etaScale β N ^ 2 ≤
+      lScale N ^ (-(0.015 : ℝ)) * (cutoffScale β N * (rangeOf β).xi β N H U)) ∧
+    (rangeOf β).Pcal N ≤
+      lScale N ^ (0.005 + (rangeOf β).zStar N H U) * ((rangeOf β).nSet N H U : ℝ) ∧
+    (β ≤ 67 / 120 ∨ 3 ≤ hExpo N H →
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) *
+          (H ^ 3 * min (U ^ 3) 1 * (rangeOf β).xi β N H U) ≤
+        lScale N ^ (-(0.015 : ℝ)) * cutoffScale β N) ∧
+    (67 / 120 < β → hExpo N H < 3 → ∀ v : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-v) →
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) * (H / (rangeOf β).Ksc N H U v *
+          (lScale N ^ (2.29 - (rangeOf β).zStar N H U) * min 1 (U / lScale N ^ (-v)))) ≤
+        lScale N ^ (-(0.015 : ℝ)) *
+          (N * cutoffScale β N * lScale N ^ (-v) * (rangeOf β).xi β N H U)) := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  obtain ⟨hHe, hηe, hξe, hεe, hNe, hme, hVe⟩ := thirdAux_forms hN hsc
+  have hrr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, h0, h1, z0, z1, -, hhz⟩ := scale_exponents hrr hN hsc
+  obtain ⟨-, -, -, -, -, -, heP, -⟩ := secAux_range_consts (β := β)
+  have hθ : (rangeOf β).theta N H U =
+      (rangeOf β).eTheta + hExpo N H / 2 - 3 * (rangeOf β).zStar N H U / 2 := rfl
+  have hR := thirdAux_range hβ
+  have hR' : ((rangeOf β).eV = 14.19 ∧ (rangeOf β).eTheta = 1.43 ∧ (rangeOf β).zOff = 4.26 ∧
+      (rangeOf β).eSlow = 4.73 ∧ (rangeOf β).eb = -12.5 ∧ 9.275 ≤ QExp β ∧ QExp β ≤ 10.5) ∨
+      ((rangeOf β).eV = 14.31 ∧ (rangeOf β).eTheta = 1.13 ∧ (rangeOf β).zOff = 4.02 ∧
+      (rangeOf β).eSlow = 4.77 ∧ (rangeOf β).eb = -12.5 ∧ 9.24 ≤ QExp β ∧ QExp β ≤ 9.275) := by
+    rcases hR with ⟨-, h⟩ | ⟨-, h⟩
+    · exact Or.inl h
+    · exact Or.inr h
+  have hvb : ∀ v : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-v) →
+      v ≤ ((rangeOf β).eV + (rangeOf β).theta N H U) / 3 - hExpo N H := by
+    intro v hv
+    rw [hVe] at hv
+    have := (Real.rpow_le_rpow_left_iff hL).1 hv
+    linarith
+  have hγ : ∀ v : ℝ, (rangeOf β).Ksc N H U v = lScale N ^ (-(((rangeOf β).eV +
+      (rangeOf β).theta N H U - hExpo N H - 3 * max v 0) / 2)) := fun v => rfl
+  obtain ⟨-, -, -, E3, E5⟩ := thirdAux_expo hR' h0 h1 z0 z1 hθ
+    (v := ((rangeOf β).eV + (rangeOf β).theta N H U) / 3 - hExpo N H) le_rfl
+  refine ⟨fun v hv => ?_, ?_, fun v => ?_, ?_, fun hcase => ?_, fun hb h3 v hv => ?_⟩
+  · obtain ⟨G, E1, E2, -, -⟩ := thirdAux_expo hR' h0 h1 z0 z1 hθ (hvb v hv)
+    refine ⟨?_, ?_, ?_⟩
+    · rw [hγ v]
+      conv_rhs => rw [hHe]
+      exact Real.rpow_le_rpow_of_exponent_le hL.le (by linarith)
+    · have key := thirdAux_cmp1 (k := 0.01 + (rangeOf β).zStar N H U) (s := -(0.015 : ℝ))
+        (a := -hExpo N H) (b := -(((rangeOf β).eV + (rangeOf β).theta N H U - hExpo N H -
+          3 * max v 0) / 2)) (c := 42) (d := 2 * QExp β - 42) (e := -v)
+        (f := -QExp β + -(rangeOf β).theta N H U) hL (by linarith)
+      rw [← hHe, ← hNe, ← hεe, ← hξe, ← hγ v] at key
+      exact key
+    · have key := thirdAux_cmp1 (k := 0.01 + (rangeOf β).zStar N H U) (s := -(0.015 : ℝ))
+        (a := -QExp β) (b := -QExp β + -(rangeOf β).theta N H U) (c := 42)
+        (d := 2 * QExp β - 42) (e := -v) (f := -QExp β + -(rangeOf β).theta N H U) hL
+        (by linarith)
+      rw [← hηe, ← hNe, ← hεe, ← hξe] at key
+      exact key
+  · have key := thirdAux_cmp2 (k := 0.01 + (rangeOf β).zStar N H U) (s := -(0.015 : ℝ))
+      (a := -hExpo N H) (b := (rangeOf β).eb) (c := -QExp β + -(rangeOf β).theta N H U) hL
+      (by linarith)
+    rw [← hHe, ← hξe] at key
+    exact key
+  · have hm := thirdAux_min_W (v := v) hL
+    have h1' := mul_le_mul_of_nonneg_left hm hH0.le
+    have h2' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1'
+      (sq_nonneg ((rangeOf β).Ksc N H U v))) (sq_nonneg (etaScale β N))
+    refine h2'.trans ?_
+    have key := thirdAux_cmp4 (a := -hExpo N H) (b := -(3 * max v 0))
+      (c := -(((rangeOf β).eV + (rangeOf β).theta N H U - hExpo N H - 3 * max v 0) / 2))
+      (d := -QExp β) (s := -(0.015 : ℝ)) (e := 2 * QExp β - 42)
+      (f := -QExp β + -(rangeOf β).theta N H U) hL (by linarith)
+    rw [← hHe, ← hηe, ← hεe, ← hξe, ← hγ v] at key
+    exact key
+  · unfold PathRange.Pcal PathRange.nSet
+    calc lScale N ^ (rangeOf β).eP = lScale N ^ (0.005 + (rangeOf β).zStar N H U) *
+          lScale N ^ ((rangeOf β).eN - (rangeOf β).zStar N H U) := by
+          rw [← Real.rpow_add hL0, heP]; congr 1; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (Nat.le_ceil _) (thirdAux_lpow_nonneg N _)
+  · have hR4 : ((rangeOf β).eTheta = 1.43 ∧ (rangeOf β).zOff = 4.26 ∧ 9.275 ≤ QExp β) ∨
+        ((rangeOf β).eTheta = 1.13 ∧ (rangeOf β).zOff = 4.02 ∧ 9.24 ≤ QExp β ∧
+          3 ≤ hExpo N H) := by
+      rcases hR with ⟨-, -, e2, e3, -, -, q0, -⟩ | ⟨hb, -, e2, e3, -, -, q0, -⟩
+      · exact Or.inl ⟨e2, e3, q0⟩
+      · refine Or.inr ⟨e2, e3, q0, ?_⟩
+        rcases hcase with hc | hc
+        · linarith
+        · exact hc
+    have E4 := thirdAux_expo4 hR4 h0 z0 hθ
+    rw [thirdAux_min_cube hU0.le, hme]
+    have key := thirdAux_cmp3 (k := 0.01 + (rangeOf β).zStar N H U) (s := -(0.015 : ℝ))
+      (a := -hExpo N H)
+      (b := hExpo N H - (rangeOf β).zStar N H U - (rangeOf β).zOff)
+      (c := -QExp β + -(rangeOf β).theta N H U) (d := 2 * QExp β - 42) hL (by linarith)
+    rw [← hHe, ← hξe, ← hεe] at key
+    exact key
+  · obtain ⟨e1, e2, e3, -, -, q0, -⟩ : (rangeOf β).eV = 14.31 ∧ (rangeOf β).eTheta = 1.13 ∧
+        (rangeOf β).zOff = 4.02 ∧ (rangeOf β).eSlow = 4.77 ∧ (rangeOf β).eb = -12.5 ∧
+        9.24 ≤ QExp β ∧ QExp β ≤ 9.275 := by
+      rcases hR with ⟨hb', -⟩ | ⟨-, h⟩
+      · linarith
+      · exact h
+    set u := Real.logb (lScale N) U with hu
+    have hUe : U = lScale N ^ u := (Real.rpow_logb hL0 hL.ne' hU0).symm
+    have hmu : min u 0 = hExpo N H - (rangeOf β).zStar N H U - (rangeOf β).zOff := by
+      rw [← thirdAux_logb_min hL hU0]; linarith
+    have hub : u ≤ hExpo N H - (rangeOf β).zStar N H U - 4.02 := by
+      rcases min_choice u 0 with hm | hm
+      · rw [hm, e3] at hmu; linarith
+      · rw [hm, e3] at hmu; linarith
+    have hθ' : (rangeOf β).theta N H U =
+        1.13 + hExpo N H / 2 - 3 * (rangeOf β).zStar N H U / 2 := by rw [hθ, e2]
+    have E8 := thirdAux_expo8 (v := v) q0 h0 z0 hθ' hub
+    have hmin : min 1 (U / lScale N ^ (-v)) ≤ lScale N ^ ((u + v) / 2) := by
+      have : U / lScale N ^ (-v) = lScale N ^ (u + v) := by
+        rw [hUe, ← Real.rpow_sub hL0]; congr 1; ring
+      rw [this]; exact thirdAux_min_sqrt hL
+    have hK0 : 0 < (rangeOf β).Ksc N H U v := thirdAux_lpow_pos (by omega) _
+    have hstep := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left hmin (thirdAux_lpow_nonneg N (2.29 - (rangeOf β).zStar N H U)))
+      (div_nonneg hH0.le hK0.le)) (thirdAux_lpow_nonneg N (0.01 + (rangeOf β).zStar N H U))
+    refine hstep.trans ?_
+    have key := thirdAux_cmp5 (k := 0.01 + (rangeOf β).zStar N H U) (s := -(0.015 : ℝ))
+      (a := -hExpo N H)
+      (b := -(((rangeOf β).eV + (rangeOf β).theta N H U - hExpo N H - 3 * max v 0) / 2))
+      (c := 2.29 - (rangeOf β).zStar N H U) (d := (u + v) / 2) (e := 42)
+      (f := 2 * QExp β - 42) (g := -v) (i := -QExp β + -(rangeOf β).theta N H U) hL
+      (by rw [e1]; linarith)
+    rw [← hHe, ← hNe, ← hεe, ← hξe, ← hγ v] at key
+    exact key
+
+
+/-- `L^{0.01} → ∞`: `M L^{-0.01} < 1` eventually. -/
+theorem thirdAux_eventually_small (M : ℝ) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → M * lScale N ^ (-(0.01 : ℝ)) < 1 := by
+  have h : Filter.Tendsto (fun N : ℕ => (N : ℝ) ^ ((0.01 : ℝ) / 42)) Filter.atTop
+      Filter.atTop :=
+    (tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.1 (h.eventually_ge_atTop (M + 1))
+  refine ⟨max N₀ 2, fun N hN => ?_⟩
+  have hN2 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  have hL0 : 0 < lScale N := by linarith [one_lt_lScale hN2]
+  have h1 : M + 1 ≤ lScale N ^ (0.01 : ℝ) := by
+    have := hN₀ N (le_trans (le_max_left _ _) hN)
+    rw [lScale, ← Real.rpow_mul (Nat.cast_nonneg N)]
+    convert this using 2
+    ring
+  have hp : 0 < lScale N ^ (-(0.01 : ℝ)) := Real.rpow_pos_of_pos hL0 _
+  have hprod : lScale N ^ (0.01 : ℝ) * lScale N ^ (-(0.01 : ℝ)) = 1 := by
+    rw [← Real.rpow_add hL0]; norm_num
+  nlinarith [mul_le_mul_of_nonneg_right h1 hp.le]
+
+/-- `T' H/K + 1 ≤ 2 T' H/K` for `K ≤ H`, `T' ≥ 1`. -/
+theorem thirdAux_TT {T' H K : ℝ} (hT : 1 ≤ T') (hK : 0 < K) (hKH : K ≤ H) :
+    T' * H / K + 1 ≤ 2 * T' * (H / K) := by
+  have hx : 1 ≤ H / K := (one_le_div hK).2 hKH
+  have : 1 ≤ T' * (H / K) := one_le_mul_of_one_le_of_one_le hT hx
+  rw [mul_div_assoc]; linarith
+
+/-- `(H/K) ρ (F + N K W (l + Hξ)² m) = ρ (H/K + η/ξ + N H W (l + Hξ)² m)`, `F = 1 + Kη/(Hξ)`. -/
+theorem thirdAux_HD {H K ρ η ξ NN Wx lx mU : ℝ} (hH : 0 < H) (hK : 0 < K) (hξ : 0 < ξ) :
+    H / K * (ρ * (1 + K * η / (H * ξ) + NN * K * Wx * (lx + H * ξ) ^ 2 * mU)) =
+      ρ * (H / K + η / ξ + NN * H * Wx * (lx + H * ξ) ^ 2 * mU) := by
+  field_simp
+
+/-- `(H/K) ρ (F + X m) = ρ (H/K + η/ξ + (H/K) X m)`, `F = 1 + Kη/(Hξ)`. -/
+theorem thirdAux_HDe {H K ρ η ξ X m : ℝ} (hH : 0 < H) (hK : 0 < K) (hξ : 0 < ξ) :
+    H / K * (ρ * (1 + K * η / (H * ξ) + X * m)) = ρ * (H / K + η / ξ + H / K * (X * m)) := by
+  field_simp
+
+/-- The multiplicity term: `κ N H W̄ (l̄ + Hξ)² min(U³,1) ≤ 18 S N l W ξ` for `l̄ ≤ 2l`,
+`W̄ ≤ 2W` (case `l ≥ Hξ` by `κ H b ≤ S ξ`, case `l < Hξ` by `κ H³ min(U³,1) ξ ≤ S ε`). -/
+theorem thirdAux_X3 {κ S NN H ξ ε b l W lx Wx mU : ℝ} (hκ : 0 ≤ κ) (hS : 0 ≤ S) (hNN : 0 ≤ NN)
+    (hH : 0 ≤ H) (hξ : 0 ≤ ξ) (hε : ε ≤ l) (hlb : l ≤ b) (hl : 0 ≤ l) (hW : 0 ≤ W)
+    (hlx0 : 0 ≤ lx) (hlx : lx ≤ 2 * l) (hWx : Wx ≤ 2 * W) (hmU0 : 0 ≤ mU)
+    (hmU1 : mU ≤ 1) (A3 : κ * (H * b) ≤ S * ξ) (A4 : l < H * ξ → κ * (H ^ 3 * mU * ξ) ≤ S * ε) :
+    κ * (NN * H * Wx * (lx + H * ξ) ^ 2 * mU) ≤ 18 * S * (NN * l * W * ξ) := by
+  have hHξ : 0 ≤ H * ξ := mul_nonneg hH hξ
+  rcases le_or_gt (H * ξ) l with hc | hc
+  · have hs : (lx + H * ξ) ^ 2 ≤ 9 * l ^ 2 := by
+      have : lx + H * ξ ≤ 3 * l := by linarith
+      nlinarith
+    calc κ * (NN * H * Wx * (lx + H * ξ) ^ 2 * mU) ≤ κ * (NN * H * (2 * W) * (9 * l ^ 2) * 1) := by
+          gcongr
+      _ = 18 * (NN * W * l) * (κ * (H * l)) := by ring
+      _ ≤ 18 * (NN * W * l) * (κ * (H * b)) := by gcongr
+      _ ≤ 18 * (NN * W * l) * (S * ξ) := by gcongr
+      _ = 18 * S * (NN * l * W * ξ) := by ring
+  · have hs : (lx + H * ξ) ^ 2 ≤ 9 * (H * ξ) ^ 2 := by
+      have : lx + H * ξ ≤ 3 * (H * ξ) := by linarith
+      nlinarith
+    calc κ * (NN * H * Wx * (lx + H * ξ) ^ 2 * mU) ≤
+          κ * (NN * H * (2 * W) * (9 * (H * ξ) ^ 2) * mU) := by gcongr
+      _ = 18 * (NN * W * ξ) * (κ * (H ^ 3 * mU * ξ)) := by ring
+      _ ≤ 18 * (NN * W * ξ) * (S * ε) := mul_le_mul_of_nonneg_left (A4 hc) (by positivity)
+      _ ≤ 18 * (NN * W * ξ) * (S * l) := by gcongr
+      _ = 18 * S * (NN * l * W * ξ) := by ring
+
+/-- The second-estimate term of the pairs with `k ∉ I`: `(T' H/K̄ + 1) C₂ n N K̄ W̄ min(W̄³,1)
+(l̄ + K̄η)² ≤ 40 T' C₂ n S N l W ξ`. -/
+theorem thirdAux_B1 {T' H K' C₂ n NN W W' m' l l' η ξ ε b κ S : ℝ} (hT : 1 ≤ T') (hH : 0 < H)
+    (hK' : 0 < K') (hK'H : K' ≤ H) (hC₂ : 0 ≤ C₂) (hn : 0 ≤ n) (hNN : 0 ≤ NN) (hW : 0 ≤ W)
+    (hW' : 0 ≤ W') (hW2 : W' ≤ 2 * W) (hm0 : 0 ≤ m') (hm1 : m' ≤ 1) (hε : ε ≤ l) (hlb : l ≤ b)
+    (hl : 0 ≤ l) (hll : l ≤ l') (hl2 : l' ≤ 2 * l) (hξ : 0 ≤ ξ) (hS : 0 ≤ S) (hκ : 1 ≤ κ)
+    (A3 : κ * (H * b) ≤ S * ξ) (A5 : H * m' * K' ^ 2 * η ^ 2 ≤ S * (ε * ξ)) :
+    (T' * H / K' + 1) * (C₂ * (n * NN * K' * W' * m' * (l' + K' * η) ^ 2)) ≤
+      40 * T' * C₂ * (n * S * (NN * l * W * ξ)) := by
+  have hl' : 0 ≤ l' := hl.trans hll
+  have hHl : H * l ≤ S * ξ := by
+    calc H * l ≤ H * b := by gcongr
+      _ ≤ κ * (H * b) := le_mul_of_one_le_left (mul_nonneg hH.le (hl.trans hlb)) hκ
+      _ ≤ S * ξ := A3
+  have hY : (l' + K' * η) ^ 2 ≤ 2 * l' ^ 2 + 2 * (K' * η) ^ 2 := by
+    nlinarith [sq_nonneg (l' - K' * η)]
+  have hmain : NN * H * W' * m' * (l' + K' * η) ^ 2 ≤ 20 * S * (NN * l * W * ξ) := by
+    calc NN * H * W' * m' * (l' + K' * η) ^ 2 ≤
+          NN * H * W' * m' * (2 * l' ^ 2 + 2 * (K' * η) ^ 2) := by gcongr
+      _ = 2 * (NN * W' * m' * H * l' ^ 2) + 2 * (NN * W') * (H * m' * K' ^ 2 * η ^ 2) := by ring
+      _ ≤ 2 * (NN * (2 * W) * 1 * H * (2 * l) ^ 2) + 2 * (NN * (2 * W)) * (S * (ε * ξ)) := by
+          gcongr
+      _ = 16 * (NN * W * l) * (H * l) + 4 * (NN * W * ξ) * S * ε := by ring
+      _ ≤ 16 * (NN * W * l) * (S * ξ) + 4 * (NN * W * ξ) * S * l := by gcongr
+      _ = 20 * S * (NN * l * W * ξ) := by ring
+  have e : (T' * H / K' + 1) * (C₂ * (n * NN * K' * W' * m' * (l' + K' * η) ^ 2)) =
+      (T' * H + K') * (C₂ * n * (NN * W' * m' * (l' + K' * η) ^ 2)) := by
+    field_simp
+  have hTH : T' * H + K' ≤ 2 * T' * H := by
+    have : H ≤ T' * H := le_mul_of_one_le_left hH.le hT
+    linarith
+  rw [e]
+  calc (T' * H + K') * (C₂ * n * (NN * W' * m' * (l' + K' * η) ^ 2)) ≤
+        (2 * T' * H) * (C₂ * n * (NN * W' * m' * (l' + K' * η) ^ 2)) := by gcongr
+    _ = 2 * T' * C₂ * n * (NN * H * W' * m' * (l' + K' * η) ^ 2) := by ring
+    _ ≤ 2 * T' * C₂ * n * (20 * S * (NN * l * W * ξ)) := by gcongr
+    _ = 40 * T' * C₂ * (n * S * (NN * l * W * ξ)) := by ring
+
+
+/-- `H/K̄ ≤ 3 H/K` for `K ≤ 3 K̄`. -/
+theorem thirdAux_HK3 {H K K' : ℝ} (hH : 0 ≤ H) (hK : 0 < K) (hK' : 0 < K') (hKK : K ≤ 3 * K') :
+    H / K' ≤ 3 * (H / K) := by
+  have h1 : H / K' = H / K * (K / K') := by field_simp
+  have h2 : K / K' ≤ 3 := by rw [div_le_iff₀ hK']; linarith
+  rw [h1]
+  calc H / K * (K / K') ≤ H / K * 3 := mul_le_mul_of_nonneg_left h2 (div_nonneg hH hK.le)
+    _ = 3 * (H / K) := by ring
+
+/-- The pairs with `k ∈ I` (level `D_*`): `(T' H/K + 1) n D_*(w,l) ≤ 40 T' n S N l W ξ`. -/
+theorem thirdAux_A_std {T' H K η ξ ε b NN W l mU n ρ κ S : ℝ} (hT : 1 ≤ T') (hH : 0 < H)
+    (hK : 0 < K) (hKH : K ≤ H) (hη : 0 ≤ η) (hξ : 0 < ξ) (hNN : 0 ≤ NN) (hW : 0 ≤ W)
+    (hε : ε ≤ l) (hlb : l ≤ b) (hl : 0 ≤ l) (hmU0 : 0 ≤ mU) (hmU1 : mU ≤ 1) (hn : 0 ≤ n)
+    (hρ : 0 ≤ ρ) (hρκ : ρ ≤ κ) (hS : 0 ≤ S)
+    (A1 : κ * (H / K) ≤ S * (NN * ε * W * ξ)) (A2 : κ * (η / ξ) ≤ S * (NN * ε * W * ξ))
+    (A3 : κ * (H * b) ≤ S * ξ) (A4 : l < H * ξ → κ * (H ^ 3 * mU * ξ) ≤ S * ε) :
+    (T' * H / K + 1) * (n * (ρ * (1 + K * η / (H * ξ) + NN * K * W * (l + H * ξ) ^ 2 * mU))) ≤
+      40 * T' * (n * S * (NN * l * W * ξ)) := by
+  have hκ0 : 0 ≤ κ := hρ.trans hρκ
+  have hX := thirdAux_X3 (lx := l) (Wx := W) hκ0 hS hNN hH.le hξ.le hε hlb hl hW hl
+    (by linarith) (by linarith) hmU0 hmU1 A3 A4
+  have hP0 : S * (NN * ε * W * ξ) ≤ S * (NN * l * W * ξ) := by gcongr
+  have hsum := add_le_add (add_le_add (A1.trans hP0) (A2.trans hP0)) hX
+  calc (T' * H / K + 1) * (n * (ρ * (1 + K * η / (H * ξ) + NN * K * W * (l + H * ξ) ^ 2 * mU)))
+        ≤ (2 * T' * (H / K)) *
+          (n * (ρ * (1 + K * η / (H * ξ) + NN * K * W * (l + H * ξ) ^ 2 * mU))) :=
+        mul_le_mul_of_nonneg_right (thirdAux_TT hT hK hKH) (by positivity)
+    _ = 2 * T' * n * (H / K * (ρ * (1 + K * η / (H * ξ) + NN * K * W * (l + H * ξ) ^ 2 * mU))) := by
+        ring
+    _ = 2 * T' * n * (ρ * (H / K + η / ξ + NN * H * W * (l + H * ξ) ^ 2 * mU)) := by
+        rw [thirdAux_HD hH hK hξ]
+    _ ≤ 2 * T' * n * (κ * (H / K + η / ξ + NN * H * W * (l + H * ξ) ^ 2 * mU)) := by gcongr
+    _ = 2 * T' * n * (κ * (H / K) + κ * (η / ξ) + κ * (NN * H * W * (l + H * ξ) ^ 2 * mU)) := by
+        ring
+    _ ≤ 2 * T' * n * (S * (NN * l * W * ξ) + S * (NN * l * W * ξ) + 18 * S * (NN * l * W * ξ)) :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = 40 * T' * (n * S * (NN * l * W * ξ)) := by ring
+
+/-- The pairs with `k ∉ I`, second part (level `D_*`): `(T' H/K̄ + 1) C₂ 𝒫 C_l D_*(w̄,l̄) ≤
+44 T' C₂ C_l n S N l W ξ`. -/
+theorem thirdAux_B2_std {T' H K K' C₂ Cl P n μ ρ κ S η ξ ε b NN W W' l l' mU : ℝ} (hT : 1 ≤ T')
+    (hH : 0 < H) (hK : 0 < K) (hK' : 0 < K') (hK'H : K' ≤ H) (hKK : K ≤ 3 * K') (hC₂ : 0 ≤ C₂)
+    (hCl : 0 ≤ Cl) (hP0 : 0 ≤ P) (hP : P ≤ μ * n) (hn : 0 ≤ n) (hρ : 0 ≤ ρ)
+    (hμρ : μ * ρ ≤ κ) (hκ : 0 ≤ κ)
+    (hS : 0 ≤ S) (hη : 0 ≤ η) (hξ : 0 < ξ) (hNN : 0 ≤ NN) (hW : 0 ≤ W) (hW' : 0 ≤ W')
+    (hW2 : W' ≤ 2 * W) (hε : ε ≤ l) (hlb : l ≤ b) (hl : 0 ≤ l) (hll : l ≤ l') (hl2 : l' ≤ 2 * l)
+    (hmU0 : 0 ≤ mU) (hmU1 : mU ≤ 1)
+    (A1 : κ * (H / K) ≤ S * (NN * ε * W * ξ)) (A2 : κ * (η / ξ) ≤ S * (NN * ε * W * ξ))
+    (A3 : κ * (H * b) ≤ S * ξ) (A4 : l < H * ξ → κ * (H ^ 3 * mU * ξ) ≤ S * ε) :
+    (T' * H / K' + 1) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) +
+        NN * K' * W' * (l' + H * ξ) ^ 2 * mU))))) ≤
+      44 * T' * C₂ * Cl * (n * S * (NN * l * W * ξ)) := by
+  have hX := thirdAux_X3 (lx := l') (Wx := W') hκ hS hNN hH.le hξ.le hε hlb hl hW
+    (hl.trans hll) hl2 hW2 hmU0 hmU1 A3 A4
+  have hP0' : S * (NN * ε * W * ξ) ≤ S * (NN * l * W * ξ) := by gcongr
+  have hHK : κ * (H / K') ≤ 3 * (S * (NN * l * W * ξ)) := by
+    calc κ * (H / K') ≤ κ * (3 * (H / K)) :=
+          mul_le_mul_of_nonneg_left (thirdAux_HK3 hH.le hK hK' hKK) hκ
+      _ = 3 * (κ * (H / K)) := by ring
+      _ ≤ 3 * (S * (NN * l * W * ξ)) := by linarith
+  have hsum := add_le_add (add_le_add hHK (A2.trans hP0')) hX
+  have hl' : 0 ≤ l' := hl.trans hll
+  have hY : 0 ≤ H / K' + η / ξ + NN * H * W' * (l' + H * ξ) ^ 2 * mU := by positivity
+  calc (T' * H / K' + 1) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) +
+        NN * K' * W' * (l' + H * ξ) ^ 2 * mU)))))
+        ≤ (2 * T' * (H / K')) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) +
+          NN * K' * W' * (l' + H * ξ) ^ 2 * mU))))) :=
+        mul_le_mul_of_nonneg_right (thirdAux_TT hT hK' hK'H) (by positivity)
+    _ = 2 * T' * C₂ * Cl * P * (H / K' * (ρ * (1 + K' * η / (H * ξ) +
+          NN * K' * W' * (l' + H * ξ) ^ 2 * mU))) := by ring
+    _ = 2 * T' * C₂ * Cl * P * (ρ * (H / K' + η / ξ + NN * H * W' * (l' + H * ξ) ^ 2 * mU)) := by
+        rw [thirdAux_HD hH hK' hξ]
+    _ ≤ 2 * T' * C₂ * Cl * (μ * n) *
+          (ρ * (H / K' + η / ξ + NN * H * W' * (l' + H * ξ) ^ 2 * mU)) := by gcongr
+    _ = 2 * T' * C₂ * Cl * n *
+          ((μ * ρ) * (H / K' + η / ξ + NN * H * W' * (l' + H * ξ) ^ 2 * mU)) := by ring
+    _ ≤ 2 * T' * C₂ * Cl * n * (κ * (H / K' + η / ξ + NN * H * W' * (l' + H * ξ) ^ 2 * mU)) := by
+        gcongr
+    _ = 2 * T' * C₂ * Cl * n *
+          (κ * (H / K') + κ * (η / ξ) + κ * (NN * H * W' * (l' + H * ξ) ^ 2 * mU)) := by ring
+    _ ≤ 2 * T' * C₂ * Cl * n * (3 * (S * (NN * l * W * ξ)) + S * (NN * l * W * ξ) +
+          18 * S * (NN * l * W * ξ)) := mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = 44 * T' * C₂ * Cl * (n * S * (NN * l * W * ξ)) := by ring
+
+/-- The pairs with `k ∈ I` (extended level): `(T' H/K + 1) n C_e L^{0.005}(F + X min(1,U/W)) ≤
+6 T' C_e n S N l W ξ`. -/
+theorem thirdAux_A_ext {T' H K η ξ ε NN W l n ρ κ S X m Ce : ℝ} (hT : 1 ≤ T') (hH : 0 < H)
+    (hK : 0 < K) (hKH : K ≤ H) (hη : 0 ≤ η) (hξ : 0 < ξ) (hNN : 0 ≤ NN) (hW : 0 ≤ W)
+    (hε : ε ≤ l) (hn : 0 ≤ n) (hρ : 0 ≤ ρ) (hρκ : ρ ≤ κ) (hS : 0 ≤ S) (hX : 0 ≤ X) (hm : 0 ≤ m)
+    (hCe : 0 ≤ Ce)
+    (A1 : κ * (H / K) ≤ S * (NN * ε * W * ξ)) (A2 : κ * (η / ξ) ≤ S * (NN * ε * W * ξ))
+    (A8 : κ * (H / K * (X * m)) ≤ S * (NN * ε * W * ξ)) :
+    (T' * H / K + 1) * (n * (Ce * (ρ * (1 + K * η / (H * ξ) + X * m)))) ≤
+      6 * T' * Ce * (n * S * (NN * l * W * ξ)) := by
+  have hκ0 : 0 ≤ κ := hρ.trans hρκ
+  have hP0 : S * (NN * ε * W * ξ) ≤ S * (NN * l * W * ξ) := by gcongr
+  have hsum := add_le_add (add_le_add (A1.trans hP0) (A2.trans hP0)) (A8.trans hP0)
+  calc (T' * H / K + 1) * (n * (Ce * (ρ * (1 + K * η / (H * ξ) + X * m))))
+        ≤ (2 * T' * (H / K)) * (n * (Ce * (ρ * (1 + K * η / (H * ξ) + X * m)))) :=
+        mul_le_mul_of_nonneg_right (thirdAux_TT hT hK hKH) (by positivity)
+    _ = 2 * T' * Ce * n * (H / K * (ρ * (1 + K * η / (H * ξ) + X * m))) := by ring
+    _ = 2 * T' * Ce * n * (ρ * (H / K + η / ξ + H / K * (X * m))) := by
+        rw [thirdAux_HDe hH hK hξ]
+    _ ≤ 2 * T' * Ce * n * (κ * (H / K + η / ξ + H / K * (X * m))) := by gcongr
+    _ = 2 * T' * Ce * n * (κ * (H / K) + κ * (η / ξ) + κ * (H / K * (X * m))) := by ring
+    _ ≤ 2 * T' * Ce * n * (S * (NN * l * W * ξ) + S * (NN * l * W * ξ) +
+          S * (NN * l * W * ξ)) := mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = 6 * T' * Ce * (n * S * (NN * l * W * ξ)) := by ring
+
+/-- The pairs with `k ∉ I`, second part (extended level): `(T' H/K̄ + 1) C₂ 𝒫 C_l
+L^{0.005}(F̄ + X min(1,U/W̄)) ≤ 12 T' C₂ C_l n S N l W ξ`. -/
+theorem thirdAux_B2_ext {T' H K K' C₂ Cl P n μ ρ κ S η ξ ε NN W W' l X m : ℝ} (hT : 1 ≤ T')
+    (hH : 0 < H) (hK : 0 < K) (hK' : 0 < K') (hK'H : K' ≤ H) (hKK : K ≤ 3 * K') (hC₂ : 0 ≤ C₂)
+    (hCl : 0 ≤ Cl) (hP0 : 0 ≤ P) (hP : P ≤ μ * n) (hn : 0 ≤ n) (hρ : 0 ≤ ρ)
+    (hμρ : μ * ρ ≤ κ) (hκ : 0 ≤ κ) (hS : 0 ≤ S) (hη : 0 ≤ η) (hξ : 0 < ξ) (hNN : 0 ≤ NN)
+    (hW : 0 ≤ W) (hW' : W' ≤ 2 * W) (hε0 : 0 ≤ ε) (hε : ε ≤ l) (hX : 0 ≤ X) (hm : 0 ≤ m)
+    (A1 : κ * (H / K) ≤ S * (NN * ε * W * ξ)) (A2 : κ * (η / ξ) ≤ S * (NN * ε * W * ξ))
+    (A8 : κ * (H / K' * (X * m)) ≤ S * (NN * ε * W' * ξ)) :
+    (T' * H / K' + 1) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) + X * m))))) ≤
+      12 * T' * C₂ * Cl * (n * S * (NN * l * W * ξ)) := by
+  have hP0' : S * (NN * ε * W * ξ) ≤ S * (NN * l * W * ξ) := by gcongr
+  have hHK : κ * (H / K') ≤ 3 * (S * (NN * l * W * ξ)) := by
+    calc κ * (H / K') ≤ κ * (3 * (H / K)) :=
+          mul_le_mul_of_nonneg_left (thirdAux_HK3 hH.le hK hK' hKK) hκ
+      _ = 3 * (κ * (H / K)) := by ring
+      _ ≤ 3 * (S * (NN * l * W * ξ)) := by linarith
+  have hA8 : κ * (H / K' * (X * m)) ≤ 2 * (S * (NN * l * W * ξ)) := by
+    calc κ * (H / K' * (X * m)) ≤ S * (NN * ε * W' * ξ) := A8
+      _ ≤ S * (NN * ε * (2 * W) * ξ) := by gcongr
+      _ = 2 * (S * (NN * ε * W * ξ)) := by ring
+      _ ≤ 2 * (S * (NN * l * W * ξ)) := by linarith
+  have hsum := add_le_add (add_le_add hHK (A2.trans hP0')) hA8
+  calc (T' * H / K' + 1) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) + X * m)))))
+        ≤ (2 * T' * (H / K')) * (C₂ * (P * (Cl * (ρ * (1 + K' * η / (H * ξ) + X * m))))) :=
+        mul_le_mul_of_nonneg_right (thirdAux_TT hT hK' hK'H) (by positivity)
+    _ = 2 * T' * C₂ * Cl * P * (H / K' * (ρ * (1 + K' * η / (H * ξ) + X * m))) := by ring
+    _ = 2 * T' * C₂ * Cl * P * (ρ * (H / K' + η / ξ + H / K' * (X * m))) := by
+        rw [thirdAux_HDe hH hK' hξ]
+    _ ≤ 2 * T' * C₂ * Cl * (μ * n) * (ρ * (H / K' + η / ξ + H / K' * (X * m))) := by gcongr
+    _ = 2 * T' * C₂ * Cl * n * ((μ * ρ) * (H / K' + η / ξ + H / K' * (X * m))) := by ring
+    _ ≤ 2 * T' * C₂ * Cl * n * (κ * (H / K' + η / ξ + H / K' * (X * m))) := by gcongr
+    _ = 2 * T' * C₂ * Cl * n * (κ * (H / K') + κ * (η / ξ) + κ * (H / K' * (X * m))) := by ring
+    _ ≤ 2 * T' * C₂ * Cl * n * (3 * (S * (NN * l * W * ξ)) + S * (NN * l * W * ξ) +
+          2 * (S * (NN * l * W * ξ))) := mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = 12 * T' * C₂ * Cl * (n * S * (NN * l * W * ξ)) := by ring
+
+
+/-- rev3 L1888-1908, L1964-1974 (B.5.10).  Proof: with `S = L^{-0.015}`, `κ = L^{0.01+z_*}`,
+`R = N l W ξ`, the atomic bounds `thirdAux_atoms` (`κH/K ≤ S Nε W ξ`, `κη/ξ ≤ S NεWξ`,
+`κHb ≤ Sξ`, `H min(W̄³,1) K̄² η² ≤ S εξ`, `𝒫 ≤ L^{0.005+z_*} n`, and `κH³ min(U³,1) ξ ≤ Sε`
+when `l < Hξ`, which the hypothesis excludes in the extended range with `h < 3`) give
+`T_A ≤ 40T' n S R` (`thirdAux_A_std`), `T_{B1} ≤ 40T'C₂ n S R` (`thirdAux_B1`),
+`T_{B2} ≤ 44T'C₂C_l n S R` (`thirdAux_B2_std`); `S = L^{-0.01} L^{-0.005}` and
+`M L^{-0.01} < 1` for `N ≥ N₀` (`thirdAux_eventually_small`). -/
+theorem third_cost_std : ThirdCostStdStatement := by
+  intro β T hβ hT C₂ Cl hC₂ hCl
+  obtain ⟨N₁, hN₁⟩ := thirdAux_eventually_small
+    (40 * max T 1 + 40 * max T 1 * C₂ + 44 * max T 1 * C₂ * Cl)
+  refine ⟨max N₁ 2, fun N hN Δ U H a LJ hsc w l w' l' hVw hεl hlb hWW hW2 hKK hKK3 hll hl2
+    hns => ?_⟩
+  have hN2 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  have hsmall := hN₁ N (le_trans (le_max_left _ _) hN)
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hN1 : 1 ≤ N := by omega
+  have hrr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -, -, z0, -, -, -⟩ := scale_exponents hrr hN2 hsc
+  obtain ⟨hA0, hA3, hA5, hA6, hA4, -⟩ := thirdAux_atoms hβ hN2 hsc
+  have hVw' : (rangeOf β).Vcut N H U ≤ lScale N ^ (-w') := hVw.trans hWW
+  obtain ⟨hKH, hA1, hA2⟩ := hA0 w hVw
+  obtain ⟨hK'H, -, -⟩ := hA0 w' hVw'
+  have hT1 : 1 ≤ max T 1 := le_max_right _ _
+  have hK0 : 0 < (rangeOf β).Ksc N H U w := thirdAux_lpow_pos hN1 _
+  have hK'0 : 0 < (rangeOf β).Ksc N H U w' := thirdAux_lpow_pos hN1 _
+  have hη0 : 0 ≤ etaScale β N := thirdAux_eta_nonneg β N
+  have hξ0 : 0 < (rangeOf β).xi β N H U := by
+    unfold PathRange.xi
+    rw [etaScale_eq β (by omega)]
+    exact mul_pos (thirdAux_lpow_pos hN1 _) (thirdAux_lpow_pos hN1 _)
+  have hε0 : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hl0 : 0 < l := hε0.trans_le hεl
+  have hNN : (0 : ℝ) < N := Nat.cast_pos.2 (by omega)
+  have hW0 : 0 < lScale N ^ (-w) := thirdAux_lpow_pos hN1 _
+  have hW'0 : 0 ≤ lScale N ^ (-w') := thirdAux_lpow_nonneg N _
+  have hmU0 : 0 ≤ min (U ^ 3) 1 := le_min (pow_nonneg hU0.le 3) zero_le_one
+  have hmU1 : min (U ^ 3) 1 ≤ 1 := min_le_right _ _
+  have hm'0 : 0 ≤ min ((lScale N ^ (-w')) ^ 3) 1 := le_min (pow_nonneg hW'0 3) zero_le_one
+  have hm'1 : min ((lScale N ^ (-w')) ^ 3) 1 ≤ 1 := min_le_right _ _
+  have hn0 : (0 : ℝ) < (rangeOf β).nSet N H U := by
+    unfold PathRange.nSet
+    exact_mod_cast Nat.ceil_pos.2 (thirdAux_lpow_pos hN1 _)
+  have hP0 : 0 ≤ (rangeOf β).Pcal N := thirdAux_lpow_nonneg N _
+  have hρ0 : 0 ≤ lScale N ^ (0.005 : ℝ) := thirdAux_lpow_nonneg N _
+  have hS0 : 0 ≤ lScale N ^ (-(0.015 : ℝ)) := thirdAux_lpow_nonneg N _
+  have hκ1 : 1 ≤ lScale N ^ (0.01 + (rangeOf β).zStar N H U) :=
+    Real.one_le_rpow hL.le (by linarith)
+  have hρκ : lScale N ^ (0.005 : ℝ) ≤ lScale N ^ (0.01 + (rangeOf β).zStar N H U) :=
+    Real.rpow_le_rpow_of_exponent_le hL.le (by linarith)
+  have hμρ : lScale N ^ (0.005 + (rangeOf β).zStar N H U) * lScale N ^ (0.005 : ℝ) ≤
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) := by
+    rw [← Real.rpow_add hL0]
+    exact le_of_eq (by congr 1; ring)
+  have hA4' : l < H * (rangeOf β).xi β N H U →
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) *
+          (H ^ 3 * min (U ^ 3) 1 * (rangeOf β).xi β N H U) ≤
+        lScale N ^ (-(0.015 : ℝ)) * cutoffScale β N := by
+    intro hc
+    refine hA4 ?_
+    rcases le_or_gt β (67 / 120) with hb | hb
+    · exact Or.inl hb
+    rcases le_or_gt 3 (hExpo N H) with h3 | h3
+    · exact Or.inr h3
+    exact absurd ⟨hb, h3, hc⟩ hns
+  have hA := thirdAux_A_std hT1 hH0 hK0 hKH hη0 hξ0 hNN.le hW0.le hεl hlb hl0.le hmU0 hmU1
+    hn0.le hρ0 hρκ hS0 hA1 hA2 hA3 hA4'
+  have hB1 := thirdAux_B1 hT1 hH0 hK'0 hK'H hC₂ hn0.le hNN.le hW0.le hW'0 hW2 hm'0 hm'1 hεl hlb
+    hl0.le hll hl2 hξ0.le hS0 hκ1 hA3 (hA5 w')
+  have hB2 := thirdAux_B2_std hT1 hH0 hK0 hK'0 hK'H hKK3 hC₂ hCl hP0 hA6 hn0.le hρ0 hμρ
+    (by linarith) hS0 hη0 hξ0 hNN.le hW0.le hW'0 hW2 hεl hlb hl0.le hll hl2 hmU0 hmU1 hA1 hA2 hA3
+    hA4'
+  have hS : lScale N ^ (-(0.015 : ℝ)) = lScale N ^ (-(0.01 : ℝ)) * lScale N ^ (-(0.005 : ℝ)) := by
+    rw [← Real.rpow_add hL0]; norm_num
+  have hpos : 0 < ((rangeOf β).nSet N H U : ℝ) * (lScale N ^ (-(0.005 : ℝ)) * N * l *
+      lScale N ^ (-w) * (rangeOf β).xi β N H U) := by
+    have := thirdAux_lpow_pos hN1 (-(0.005 : ℝ))
+    positivity
+  unfold PathRange.Dstar PathRange.Fnet
+  rw [mul_add C₂, mul_add (max T 1 * H / (rangeOf β).Ksc N H U w' + 1)]
+  calc _ ≤ _ := add_le_add hA (add_le_add hB1 hB2)
+    _ = ((40 * max T 1 + 40 * max T 1 * C₂ + 44 * max T 1 * C₂ * Cl) *
+          lScale N ^ (-(0.01 : ℝ))) * (((rangeOf β).nSet N H U : ℝ) *
+          (lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U)) := by
+        rw [hS]; ring
+    _ < 1 * (((rangeOf β).nSet N H U : ℝ) *
+          (lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U)) :=
+        mul_lt_mul_of_pos_right hsmall hpos
+    _ = _ := one_mul _
+
+/-- rev3 L2006-2015 (B.5.10).  Proof: as `third_cost_std`, with the level term
+`κ (H/K(v)) L^{2.29-z_*} min(1, U/L^{-v}) ≤ S N ε L^{-v} ξ` (`thirdAux_atoms`, last item: `U < 1`
+since `h < 3`, `min(1, U L^v) ≤ (U L^v)^{1/2}`, exponent `≤ -0.085 - h/4 - 2.75 z_*`,
+`thirdAux_expo8`) in place of the multiplicity term: `T_A ≤ 6T'C_e n S R` (`thirdAux_A_ext`),
+`T_{B1} ≤ 40T'C₂ n S R`, `T_{B2} ≤ 12T'C₂C_l n S R` (`thirdAux_B2_ext`). -/
 theorem third_cost_ext : ThirdCostExtStatement := by
-  sorry
+  intro β T hβ hT C₂ Cl Ce hC₂ hCl hCe
+  obtain ⟨N₁, hN₁⟩ := thirdAux_eventually_small
+    (6 * max T 1 * Ce + 40 * max T 1 * C₂ + 12 * max T 1 * C₂ * Cl)
+  refine ⟨max N₁ 2, fun N hN Δ U H a LJ hsc w l w' l' hVw hεl hlb hWW hW2 hKK hKK3 hll hl2
+    hb h3 _ => ?_⟩
+  have hN2 : 2 ≤ N := le_trans (le_max_right _ _) hN
+  have hsmall := hN₁ N (le_trans (le_max_left _ _) hN)
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hN1 : 1 ≤ N := by omega
+  have hrr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨hH0, hU0, -, -, z0, -, -, -⟩ := scale_exponents hrr hN2 hsc
+  obtain ⟨hA0, hA3, hA5, hA6, -, hA8⟩ := thirdAux_atoms hβ hN2 hsc
+  have hVw' : (rangeOf β).Vcut N H U ≤ lScale N ^ (-w') := hVw.trans hWW
+  obtain ⟨hKH, hA1, hA2⟩ := hA0 w hVw
+  obtain ⟨hK'H, -, -⟩ := hA0 w' hVw'
+  have hT1 : 1 ≤ max T 1 := le_max_right _ _
+  have hK0 : 0 < (rangeOf β).Ksc N H U w := thirdAux_lpow_pos hN1 _
+  have hK'0 : 0 < (rangeOf β).Ksc N H U w' := thirdAux_lpow_pos hN1 _
+  have hη0 : 0 ≤ etaScale β N := thirdAux_eta_nonneg β N
+  have hξ0 : 0 < (rangeOf β).xi β N H U := by
+    unfold PathRange.xi
+    rw [etaScale_eq β (by omega)]
+    exact mul_pos (thirdAux_lpow_pos hN1 _) (thirdAux_lpow_pos hN1 _)
+  have hε0 : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hl0 : 0 < l := hε0.trans_le hεl
+  have hNN : (0 : ℝ) < N := Nat.cast_pos.2 (by omega)
+  have hW0 : 0 < lScale N ^ (-w) := thirdAux_lpow_pos hN1 _
+  have hW'0 : 0 < lScale N ^ (-w') := thirdAux_lpow_pos hN1 _
+  have hm'0 : 0 ≤ min ((lScale N ^ (-w')) ^ 3) 1 := le_min (pow_nonneg hW'0.le 3) zero_le_one
+  have hm'1 : min ((lScale N ^ (-w')) ^ 3) 1 ≤ 1 := min_le_right _ _
+  have hX0 : 0 ≤ lScale N ^ (2.29 - (rangeOf β).zStar N H U) := thirdAux_lpow_nonneg N _
+  have hmw : 0 ≤ min 1 (U / lScale N ^ (-w)) := le_min zero_le_one (div_nonneg hU0.le hW0.le)
+  have hmw' : 0 ≤ min 1 (U / lScale N ^ (-w')) :=
+    le_min zero_le_one (div_nonneg hU0.le hW'0.le)
+  have hn0 : (0 : ℝ) < (rangeOf β).nSet N H U := by
+    unfold PathRange.nSet
+    exact_mod_cast Nat.ceil_pos.2 (thirdAux_lpow_pos hN1 _)
+  have hP0 : 0 ≤ (rangeOf β).Pcal N := thirdAux_lpow_nonneg N _
+  have hρ0 : 0 ≤ lScale N ^ (0.005 : ℝ) := thirdAux_lpow_nonneg N _
+  have hS0 : 0 ≤ lScale N ^ (-(0.015 : ℝ)) := thirdAux_lpow_nonneg N _
+  have hκ1 : 1 ≤ lScale N ^ (0.01 + (rangeOf β).zStar N H U) :=
+    Real.one_le_rpow hL.le (by linarith)
+  have hρκ : lScale N ^ (0.005 : ℝ) ≤ lScale N ^ (0.01 + (rangeOf β).zStar N H U) :=
+    Real.rpow_le_rpow_of_exponent_le hL.le (by linarith)
+  have hμρ : lScale N ^ (0.005 + (rangeOf β).zStar N H U) * lScale N ^ (0.005 : ℝ) ≤
+      lScale N ^ (0.01 + (rangeOf β).zStar N H U) := by
+    rw [← Real.rpow_add hL0]
+    exact le_of_eq (by congr 1; ring)
+  have hA := thirdAux_A_ext hT1 hH0 hK0 hKH hη0 hξ0 hNN.le hW0.le hεl hn0.le hρ0 hρκ hS0 hX0
+    hmw hCe hA1 hA2 (hA8 hb h3 w hVw)
+  have hB1 := thirdAux_B1 hT1 hH0 hK'0 hK'H hC₂ hn0.le hNN.le hW0.le hW'0.le hW2 hm'0 hm'1 hεl
+    hlb hl0.le hll hl2 hξ0.le hS0 hκ1 hA3 (hA5 w')
+  have hB2 := thirdAux_B2_ext hT1 hH0 hK0 hK'0 hK'H hKK3 hC₂ hCl hP0 hA6 hn0.le hρ0 hμρ
+    (by linarith) hS0 hη0 hξ0 hNN.le hW0.le hW2 hε0.le hεl hX0 hmw' hA1 hA2
+    (hA8 hb h3 w' hVw')
+  have hS : lScale N ^ (-(0.015 : ℝ)) = lScale N ^ (-(0.01 : ℝ)) * lScale N ^ (-(0.005 : ℝ)) := by
+    rw [← Real.rpow_add hL0]; norm_num
+  have hpos : 0 < ((rangeOf β).nSet N H U : ℝ) * (lScale N ^ (-(0.005 : ℝ)) * N * l *
+      lScale N ^ (-w) * (rangeOf β).xi β N H U) := by
+    have := thirdAux_lpow_pos hN1 (-(0.005 : ℝ))
+    positivity
+  unfold PathRange.Fnet
+  rw [mul_add C₂, mul_add (max T 1 * H / (rangeOf β).Ksc N H U w' + 1)]
+  calc _ ≤ _ := add_le_add hA (add_le_add hB1 hB2)
+    _ = ((6 * max T 1 * Ce + 40 * max T 1 * C₂ + 12 * max T 1 * C₂ * Cl) *
+          lScale N ^ (-(0.01 : ℝ))) * (((rangeOf β).nSet N H U : ℝ) *
+          (lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U)) := by
+        rw [hS]; ring
+    _ < 1 * (((rangeOf β).nSet N H U : ℝ) *
+          (lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U)) :=
+        mul_lt_mul_of_pos_right hsmall hpos
+    _ = _ := one_mul _
 
 end CoulombCutoff
