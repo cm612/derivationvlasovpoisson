@@ -263,6 +263,8 @@ public import CoulombCutoff.Long.S4Pair.YRowsAux
 public import CoulombCutoff.Long.S4Pair.RowGoodAux
 public import CoulombCutoff.Long.S4Pair.ActiveAux
 public import CoulombCutoff.Long.S4Pair.BadPairs
+public import CoulombCutoff.Long.S4Pair.CapAux
+public import CoulombCutoff.Long.S4Pair.CapCentreAux
 public import CoulombCutoff.Long.S4Pair.Cap
 public import CoulombCutoff.Long.S4Pair.CommonLabel
 public import CoulombCutoff.Long.S4Pair.CommonLabelAux
@@ -274,6 +276,7 @@ public import CoulombCutoff.Long.S4Pair.R
 public import CoulombCutoff.Long.S4Pair.MeasPre
 public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
+public import CoulombCutoff.Long.S4Pair.RowgAux
 public import CoulombCutoff.Long.S4Pair.Rowg
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
 public import CoulombCutoff.Long.S4Pair.SecondMoment

@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S4Pair.Cap
+public import CoulombCutoff.Long.S4Pair.RowgAux
 
 /-!
 # rev3 §4.2: row norms of the primitives (`eq:rowg`, node B.4.4)
@@ -11,7 +11,10 @@ Realises `eq:rowg` (rev3 L1143-1151): for `l ∈ {τ, m}` (printed `l = τ, m`)
 
 Lean form: `PairDet` (deterministic kernel bounds, uniform in `t ∈ [0, T]`), `‖·‖_{row,q}` is
 `rowNormQ q μ_t` with `μ_t = g_t dz`, in both orientations (L804-805); bounds are in `ℝ≥0∞`.
-Differs from the paper: none besides the explicit `L^σ` for `≼`.
+Differs from the paper: the explicit `L^σ` for `≼`; the proof (`RowgAux.lean`, `rowg_rows`) goes
+through explicit symmetric majorants in the visit times `V_k` of the dyadic shells (visit radius
+`3 r_k`) and bounds `‖g^l‖`, `‖h^l‖` through local Lipschitz constants of the shell primitives
+instead of differentiating `eq:cap`.
 
 Main declarations: `RowgStatement`, `rowg_bound`.
 -/
@@ -35,8 +38,8 @@ def RowgStatement : Prop :=
         |e.primP N l t z z'| + l * |e.primB N l t z z'|) ^ 2 ≤
           ENNReal.ofReal (C * lScale N ^ σ * l)
 
-/-- **`eq:rowg`, first estimate** (rev3 L1143-1146; leaf, risk H):
-`N ‖|P^l| + l|B^l| + |g^l|‖_{row,1} ≼ l τ`, `l ∈ {τ, m}`.  Informal proof: by linearity of the
+/-- **`eq:rowg`, first estimate** (rev3 L1143-1146):
+`N ‖|P^l| + l|B^l| + |g^l|‖_{row,1} ≼ l τ`, `l ∈ {τ, m}`.  Projection of `rowg_rows`; idea: by linearity of the
 primitives in the kernel and `K^τ = ∑_k S_k` (`shellKernelLong_sum`) one has pointwise
 `|P^l| + l|B^l| ≤ ∑_k (|P^l_{S_k}| + l|B^l_{S_k}| + centring_k)`, and (Lipschitz argument, `K_ε`
 has a kink) `‖g^l‖ ≤ ∑_k (L_k + centring grad_k)` with the explicit shell bounds of `cap_bound_long`
@@ -50,19 +53,23 @@ theorem rowg_PBg_row : PairDet fun N σ C e t =>
       ENNReal.ofReal N * rowNormQ 1 (e.mu t) (fun z z' =>
         |e.primP N l t z z'| + l * |e.primB N l t z z'| + ‖e.gP N l t z z'‖) ≤
           ENNReal.ofReal (C * lScale N ^ σ * (l * tauLong e.β e.κ N)) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).1⟩
 
-/-- **`eq:rowg`, second estimate** (rev3 L1146-1147; leaf, risk M): `N ‖h^l‖_{row,1} ≼ l`.
-Informal proof: as `rowg_PBg_row` with the `h^l` clauses of `cap_bound_long`
+/-- **`eq:rowg`, second estimate** (rev3 L1146-1147): `N ‖h^l‖_{row,1} ≼ l`.
+Projection of `rowg_rows`; idea: as `rowg_PBg_row` with the `h^l` clauses of `cap_bound_long`
 (`‖h^l‖ ≼ 1/(N r²)` on the visit set, i.e. `l ‖h^l‖`-shells of size `1/(N r^2) · l r³`). -/
 theorem rowg_h_row : PairDet fun N σ C e t =>
     ∀ l : ℝ, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) →
       ENNReal.ofReal N * rowNormQ 1 (e.mu t) (fun z z' => ‖e.hP N l t z z'‖) ≤
           ENNReal.ofReal (C * lScale N ^ σ * l) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).2.1⟩
 
-/-- **`eq:rowg`, third estimate** (rev3 L1147-1151; leaf, risk M):
-`N² ‖|P^l| + l|B^l|‖²_{row,2} ≼ l`.  Informal proof: per shell, (sup of the pointwise cap)
+/-- **`eq:rowg`, third estimate** (rev3 L1147-1151):
+`N² ‖|P^l| + l|B^l|‖²_{row,2} ≼ l`.  Projection of `rowg_rows`; idea: per shell, (sup of the pointwise cap)
 × (`L¹` row bound of `rowg_PBg_row`) bounds the squared `L²` norm; Cauchy-Schwarz over the
 `≲ log N` shells. -/
 theorem rowg_sq_row : PairDet fun N σ C e t =>
@@ -70,11 +77,13 @@ theorem rowg_sq_row : PairDet fun N σ C e t =>
       ENNReal.ofReal (N : ℝ) ^ 2 * rowNormQ 2 (e.mu t) (fun z z' =>
         |e.primP N l t z z'| + l * |e.primB N l t z z'|) ^ 2 ≤
           ENNReal.ofReal (C * lScale N ^ σ * l) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).2.2⟩
 
 /-- rev3 `eq:rowg` (L1143-1151; B.4.4). Route: integrate `eq:cap` over dyadic shells; the three
-estimates are the leaves `rowg_PBg_row`, `rowg_h_row`, `rowg_sq_row`; this is their conjunction
-with the maximum constant. -/
+estimates `rowg_PBg_row`, `rowg_h_row`, `rowg_sq_row` (projections of `rowg_rows`); this is their
+conjunction with the maximum constant. -/
 theorem rowg_bound : RowgStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := rowg_PBg_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
