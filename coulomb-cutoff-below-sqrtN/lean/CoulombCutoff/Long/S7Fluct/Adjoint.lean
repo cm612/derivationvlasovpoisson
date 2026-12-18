@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S1Intro.FluctDefs
+public import CoulombCutoff.Long.S7Fluct.AdjointAux
 
 /-!
 # The adjoint linearised equation on `[-1, T+1]` for rev3 data (rev3 §7)
@@ -41,7 +42,13 @@ theorem adjoint_bounds :
         ∃ b : ℝ → Phase → ℝ, IsAdjointSolution ω f T t ζ b ∧
           (∀ Λ : ℝ, IsC2Bounded Λ ζ → AdjointC2b T (C * Λ) b) ∧
           (∀ M : ℝ, (∀ z, |ζ z| ≤ M) → ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, |b s z| ≤ C * M) := by
-  sorry
+  intro ω hω T hT W n fin hD
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CA, Cχ, C0, CE, hI⟩ := adjointInput_long ω hω T hT W n fin hD
+  refine ⟨adjointBoundConst T CA Cχ C0, lt_of_lt_of_le one_pos (le_max_left _ _),
+    fun f hf h0 t ht ζ hζ => ?_⟩
+  obtain ⟨χ, hχ⟩ := exists_vlasovCharacteristic hω' hf
+  exact (hI f hf h0 χ hχ).bounds ht hζ
 
 /-- **Uniqueness of the adjoint solution** (rev3 L2205-2206, R3.7.1; B.7.1): two solutions of
 `eq:adjoint` with the same final datum and `C²_b` bounds on `[-1, T+1]` coincide on `(-1, T+1)`. -/
@@ -52,7 +59,13 @@ theorem adjoint_unique :
         IsAdjointSolution ω f T t ζ b → (∃ Λ : ℝ, AdjointC2b T Λ b) →
         IsAdjointSolution ω f T t ζ b' → (∃ Λ : ℝ, AdjointC2b T Λ b') →
         ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), b s = b' s := by
-  sorry
+  intro ω hω T hT W n fin hD f hf h0 t ht ζ b b' hb hbC hb' hbC'
+  obtain ⟨Λ, hbC⟩ := hbC
+  obtain ⟨Λ', hbC'⟩ := hbC'
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CA, Cχ, C0, CE, hI⟩ := adjointInput_long ω hω T hT W n fin hD
+  obtain ⟨χ, hχ⟩ := exists_vlasovCharacteristic hω' hf
+  exact (hI f hf h0 χ hχ).unique ht hb hbC hb' hbC'
 
 /-- **The solution operator exists** (rev3 L291-296, L2188-2206; B.7.1): for `ω, T`, a datum and a
 classical solution `f` with `f 0 = f_in` there is an `IsAdjointFamily` (B.1.13). -/
@@ -60,6 +73,15 @@ theorem exists_adjointFamily :
     ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T : ℝ, 0 < T → ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
       IsLongDatum W n fin → ∀ f : ℝ → Phase → ℝ, IsClassicalVPSolution ω f → f 0 = fin →
         ∃ b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ, IsAdjointFamily ω f T b := by
-  sorry
+  classical
+  intro ω hω T hT W n fin hD f hf h0
+  obtain ⟨C, -, hC⟩ := adjoint_bounds ω hω T hT W n fin hD
+  refine ⟨fun t φ => if h : t ∈ Set.Icc (0 : ℝ) T ∧ ∃ Λ : ℝ, IsC2Bounded Λ φ then
+    Classical.choose (hC f hf h0 t h.1 φ h.2) else fun _ _ => 0, fun t ht φ hφ => ?_⟩
+  have h : t ∈ Set.Icc (0 : ℝ) T ∧ ∃ Λ : ℝ, IsC2Bounded Λ φ := ⟨ht, hφ⟩
+  simp only [h]
+  obtain ⟨h1, h2, -⟩ := Classical.choose_spec (hC f hf h0 t h.1 φ h.2)
+  obtain ⟨Λ, hΛ⟩ := hφ
+  exact ⟨h1, _, h2 Λ hΛ⟩
 
 end CoulombCutoff

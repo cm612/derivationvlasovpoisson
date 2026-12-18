@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S7Fluct.Repeat
 public import CoulombCutoff.Infra.Fluct.Hoeffding
 public import CoulombCutoff.Infra.Fluct.Sobolev
+public import CoulombCutoff.Long.S7Fluct.AdjointShear
 
 /-!
 # Fourier pairings in the shear coordinates (rev3 §7)
@@ -73,7 +74,39 @@ theorem adjoint_signed_kernel :
         IsFiniteMeasure μn ∧ μp Set.univ + μn Set.univ ≤ ENNReal.ofReal C ∧
         ∀ ζ : Phase → ℝ, (∃ Λ : ℝ, IsC2Bounded Λ ζ) →
           b t ζ 0 z = ∫ w, ζ w ∂μp - ∫ w, ζ w ∂μn := by
-  sorry
+  intro ω hω T hT W n fin hD
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CA, Cχ, C0, CE, hI⟩ := adjointInput_long ω hω T hT W n fin hD
+  obtain ⟨Ck, hCk0, hk⟩ := adjointKernel_integrable_long ω hω T hT W n fin hD
+  refine ⟨Real.exp (Ck * T), Real.exp_pos _, fun f hf h0 b hb t ht z => ?_⟩
+  obtain ⟨χ, hχ⟩ := exists_vlasovCharacteristic hω' hf
+  have H := hI f hf h0 χ hχ
+  obtain ⟨hkm, hkr⟩ := hk f hf h0
+  have icc : ∀ u ∈ Set.Icc (0 : ℝ) T, u ∈ Set.Icc (-1 : ℝ) (T + 1) := fun u hu =>
+    ⟨by linarith [hu.1], by linarith [hu.2]⟩
+  have win : ∀ u ∈ Set.Icc (0 : ℝ) T, u ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun u hu =>
+    ⟨by linarith [hu.1], by linarith [hu.2]⟩
+  obtain ⟨μp, μn, hp, hn, hmass, hrep⟩ := mild_kernel_measure hT hCk0 H.cont_char hkm
+    (fun r hr x => (hkr r (icc r hr) x).1) (fun r hr x => (hkr r (icc r hr) x).2) ht z
+  refine ⟨μp, μn, hp, hn, hmass, fun ζ hζ => ?_⟩
+  obtain ⟨hsol, Λ, hbC⟩ := hb t ht ζ hζ
+  obtain ⟨Λζ, hΛζ⟩ := hζ
+  refine hrep ζ (b t ζ) (max Λ Λζ) hΛζ.1.continuous (fun y => ?_) ?_ (fun s hs y => ?_)
+    (fun s hs y => ?_)
+  · have h1 := hΛζ.2 0 (by norm_num) y
+    rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h1
+    exact h1.trans (le_max_right _ _)
+  · exact hsol.contDiffOn.continuousOn.mono (Set.prod_mono (fun u hu => win u hu) le_rfl)
+  · have h1 := hbC.bound s (icc s hs) 0 (by norm_num) y
+    rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h1
+    exact h1.trans (le_max_left _ _)
+  · obtain ⟨-, hm⟩ := H.mild_window hsol.toIsAdjointEquation hbC (win s hs) (win t ht) y
+    rw [hm, hsol.terminal]
+    congr 1
+    refine intervalIntegral.integral_congr fun r hr => ?_
+    have hr' := icc r (Set.uIcc_subset_Icc hs ht hr)
+    exact adjointSource_eq_kernel_long ω hω T hT W n fin hD f hf h0 r hr' (b t ζ) Λ
+      (hbC.isC2Bounded hr') _
 
 /-- **Lipschitz dependence on the time of the shear test** (rev3 L2265-2268, R3.7.4; B.7.4):
 `‖b_0^{t,φ_{t,ξ}} - b_0^{s,φ_{s,ξ}}‖_∞ ≲ |t - s| ⟨ξ⟩`, for the cosine and the sine tests. -/
@@ -85,7 +118,70 @@ theorem adjoint_shear_lipschitz :
       ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ ξ z : Phase,
         |b t (shearCos t ξ) 0 z - b s (shearCos s ξ) 0 z| ≤ C * |t - s| * phaseBr ξ ∧
         |b t (shearSin t ξ) 0 z - b s (shearSin s ξ) 0 z| ≤ C * |t - s| * phaseBr ξ := by
-  sorry
+  intro ω hω T hT W n fin hD
+  have hω' : ω = 1 ∨ ω = -1 := by simpa using hω
+  obtain ⟨CA, Cχ, C0, CE, hI⟩ := adjointInput_long ω hω T hT W n fin hD
+  refine ⟨Real.exp (|C0| * T) * (|C0| * Real.exp (|C0| * (T + 2)) + (T + 1) * |CE|) + 1,
+    by positivity, fun f hf h0 b hb t ht s hs ξ z => ?_⟩
+  obtain ⟨χ, hχ⟩ := exists_vlasovCharacteristic hω' hf
+  have H := hI f hf h0 χ hχ
+  have hC0 := H.C0_nonneg
+  have hCE := H.CE_nonneg
+  rw [abs_of_nonneg hC0, abs_of_nonneg hCE]
+  have hq : 0 ≤ phaseNormSq ξ := by unfold phaseNormSq; positivity
+  have hP1 : 1 ≤ phaseBr ξ :=
+    calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
+      _ ≤ Real.sqrt (1 + phaseNormSq ξ) := Real.sqrt_le_sqrt (by linarith)
+  have hξ1 : ‖ξ.1‖ ≤ phaseBr ξ :=
+    calc ‖ξ.1‖ = Real.sqrt (‖ξ.1‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
+      _ ≤ phaseBr ξ := Real.sqrt_le_sqrt (by unfold phaseNormSq; nlinarith [sq_nonneg ‖ξ.2‖])
+  have hξ2 : ‖ξ.2‖ ≤ phaseBr ξ :=
+    calc ‖ξ.2‖ = Real.sqrt (‖ξ.2‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
+      _ ≤ phaseBr ξ := Real.sqrt_le_sqrt (by unfold phaseNormSq; nlinarith [sq_nonneg ‖ξ.1‖])
+  set P := phaseBr ξ with hP
+  set L := (T + 1) * P * CE with hL
+  have hderL : ∀ (d u : ℝ), u ∈ Set.Icc (0 : ℝ) T → ∀ (s' : ℝ) (z' : Phase),
+      |d| ≤ (|u| * ‖ξ.1‖ + ‖ξ.2‖) * ‖selfField ω f u (χ u s' z').1‖ → |d| ≤ L := by
+    intro d u hu s' z' hd
+    have hE := H.field_le u ⟨by linarith [hu.1], by linarith [hu.2]⟩ (χ u s' z').1
+    have hu' : |u| ≤ T := by rw [abs_of_nonneg hu.1]; exact hu.2
+    have h1 : |u| * ‖ξ.1‖ + ‖ξ.2‖ ≤ (T + 1) * P := by
+      nlinarith [mul_le_mul hu' hξ1 (norm_nonneg _) hT.le, abs_nonneg u]
+    have h2 : 0 ≤ |u| * ‖ξ.1‖ + ‖ξ.2‖ := by positivity
+    calc |d| ≤ (|u| * ‖ξ.1‖ + ‖ξ.2‖) * ‖selfField ω f u (χ u s' z').1‖ := hd
+      _ ≤ ((T + 1) * P) * CE := mul_le_mul h1 hE (norm_nonneg _) (by positivity)
+      _ = L := by rw [hL]
+  have hfin : ∀ X : ℝ,
+      X ≤ Real.exp (C0 * T) * (|t - s| * (C0 * Real.exp (C0 * (T + 2)) + L)) →
+      X ≤ (Real.exp (C0 * T) * (C0 * Real.exp (C0 * (T + 2)) + (T + 1) * CE) + 1) *
+        |t - s| * P := by
+    intro X hX
+    have hM : 0 ≤ C0 * Real.exp (C0 * (T + 2)) := by positivity
+    have hts := abs_nonneg (t - s)
+    have he := (Real.exp_pos (C0 * T)).le
+    have h1 : C0 * Real.exp (C0 * (T + 2)) + L ≤
+        P * (C0 * Real.exp (C0 * (T + 2)) + (T + 1) * CE) := by
+      rw [hL]; nlinarith
+    have h2 : 0 ≤ |t - s| * P := by positivity
+    calc X ≤ Real.exp (C0 * T) * (|t - s| * (C0 * Real.exp (C0 * (T + 2)) + L)) := hX
+      _ ≤ Real.exp (C0 * T) * (|t - s| *
+            (P * (C0 * Real.exp (C0 * (T + 2)) + (T + 1) * CE))) := by gcongr
+      _ = (Real.exp (C0 * T) * (C0 * Real.exp (C0 * (T + 2)) + (T + 1) * CE)) *
+            (|t - s| * P) := by ring
+      _ ≤ (Real.exp (C0 * T) * (C0 * Real.exp (C0 * (T + 2)) + (T + 1) * CE) + 1) *
+            (|t - s| * P) := by nlinarith
+      _ = _ := by ring
+  constructor
+  · refine hfin _ (H.shear_lipschitz_aux hb (φ := fun u => shearCos u ξ)
+      (fun u => isC2Bounded_cosTest_xShear u ξ) (fun u y => Real.abs_cos_le_one _)
+      (fun s' z' u hu => ?_) ht hs z)
+    obtain ⟨d, hd, hdb⟩ := exists_hasDerivAt_cosTest_xShear_along hχ ξ s' z' u
+    exact ⟨d, hd, hderL d u hu s' z' hdb⟩
+  · refine hfin _ (H.shear_lipschitz_aux hb (φ := fun u => shearSin u ξ)
+      (fun u => isC2Bounded_sinTest_xShear u ξ) (fun u y => Real.abs_sin_le_one _)
+      (fun s' z' u hu => ?_) ht hs z)
+    obtain ⟨d, hd, hdb⟩ := exists_hasDerivAt_sinTest_xShear_along hχ ξ s' z' u
+    exact ⟨d, hd, hderL d u hu s' z' hdb⟩
 
 /-- **Size and Lipschitz continuity of the pairings** (rev3 L2268-2270, R3.7.4; B.7.4): `|Z^♯|,
 |Y^♯| ≤ C √N`, and both are Lipschitz in `t ∈ [0,T]` with constant `C √N (1 + ε^{-2}) ⟨ξ⟩`. -/
