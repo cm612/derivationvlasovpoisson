@@ -361,6 +361,8 @@ public import CoulombCutoff.Long.S7Fluct.AdjointCurrent
 public import CoulombCutoff.Long.S7Fluct.AdjointAux
 public import CoulombCutoff.Long.S7Fluct.Adjoint
 public import CoulombCutoff.Long.S7Fluct.Identity
+public import CoulombCutoff.Long.S7Fluct.RepeatAux
+public import CoulombCutoff.Long.S7Fluct.RepeatInputs
 public import CoulombCutoff.Long.S7Fluct.Repeat
 public import CoulombCutoff.Long.S7Fluct.MildKernel
 public import CoulombCutoff.Long.S7Fluct.AdjointShear

@@ -1,6 +1,10 @@
 module
 
 public import CoulombCutoff.Long.S7Fluct.Identity
+public import CoulombCutoff.Long.S7Fluct.RepeatAux
+public import CoulombCutoff.Long.S7Fluct.RepeatInputs
+public import CoulombCutoff.Long.S4Pair.Assembly
+public import CoulombCutoff.Long.S5Paths.ProofPaths
 
 /-!
 # Repeating the proof of Proposition 5 for the linearised fluctuation (rev3 §7)
@@ -21,7 +25,13 @@ solution, the family `b`, `N`, `K_ε`, `Φ`, `t`, `φ` ("`≲_D`"); the probabil
 (D3), all `N ≥ 2` (D6). This node is the intermediate claim of Theorem 4's proof (the quantity
 `⟨𝒵_N - 𝒴_N, φ⟩` for a single test function).
 
-Main declarations: `Zn_sub_Yn_bound`.
+Proof (plan `harness/notes/repeat_plan/PLAN.md`): `zn_sub_yn_of_correction` (`RepeatAux`) deduces the
+bound from `FluctCorrectionStatement` (Proposition 5 with `𝓡 := fluctRcalU`, the open leaf
+`fluct_correction`, to be proved by the ψ-generic S4Pair layer, plan Part D) and from
+Propositions 5 and 6 (`log_correction_of_pieces`, `paths_of_section5`, through Theorem 1 relative
+to `g`). The fluctuation-specific inputs of the generic layer are in `RepeatInputs`.
+
+Main declarations: `fluct_correction`, `Zn_sub_Yn_bound`.
 -/
 
 @[expose] public section
@@ -29,6 +39,16 @@ Main declarations: `Zn_sub_Yn_bound`.
 namespace CoulombCutoff
 
 open MeasureTheory
+
+/-- **Proposition 5 repeated for `-√N d/ds⟨𝒵_N(s), b_s⟩`** (rev3 L2228-2242; B.7.3, open leaf):
+`FluctCorrectionStatement`. Proved by the ψ-generic S4Pair layer, harness/notes/repeat_plan/PLAN.md
+Part D (risk H): the §3-§4 chain of Proposition 5 with `ψ = ∇_v b_s` in place of the score, the
+change of variables still using `g_s`; inputs: `ℓ = b_s` in `eq:taylor` (`fluct_taylor_identity`,
+`𝔇_0 ψ = -∇_x b_s`, `vGrad_hasDerivAt_along`), joint differentiability of `ψ`
+(`vGrad_differentiableAt_window`), `eq:replace` (`fluctDerivLong_add_RcalU_le`), `‖ψ‖_{C_b^1} ≤ Λ`;
+the centring projections of `U^Q` on a shell cost `O(a)` (rev3 L2236-2241). -/
+theorem fluct_correction : FluctCorrectionStatement := by
+  sorry
 
 /-- **`|⟨𝒵_N(t) - 𝒴_N(t), φ⟩| ≲_D p/√N`** (rev3 L2245-2248, R3.7.3; B.7.3). -/
 theorem Zn_sub_Yn_bound :
@@ -42,7 +62,7 @@ theorem Zn_sub_Yn_bound :
       initialLaw fin N {Z₀ |
         C * (pLong β κ N / Real.sqrt N) <
           |fluctPairing f ζ t (Φ t Z₀) - linFluctPairing f b t ζ Z₀|} ≤
-        ENNReal.ofReal (C * (N : ℝ) ^ (-D)) := by
-  sorry
+        ENNReal.ofReal (C * (N : ℝ) ^ (-D)) :=
+  zn_sub_yn_of_correction fluct_correction log_correction_of_pieces paths_of_section5
 
 end CoulombCutoff

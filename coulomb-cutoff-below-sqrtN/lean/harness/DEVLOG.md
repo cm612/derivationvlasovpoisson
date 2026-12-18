@@ -340,3 +340,12 @@ L2284-2288 uses `eq:max`: same dependency as the paper). `pairing_sup_bounds` us
 `(hfe : FirstEstimateStatement)`; `mult_net_start := mult_net_start_of_family (mult_net_family
 first_estimate)`, so `first_estimate` (frozen, sorried) is now a leaf of `paths_of_section5`. The
 exponent arithmetic is the new leaf `multNet_arith` (`MultNetArithStatement`, risk M).
+
+### 2026-12-18 — §7 `Zn_sub_Yn_bound` wired to a new statement `FluctCorrectionStatement` (orchestrator, B.7.3)
+
+Per DECISIONS (route (a) of harness/notes/repeat_plan/PLAN.md): new `FluctCorrectionStatement`
+(RepeatAux.lean), `LogCorrectionStatement` verbatim with `𝓡 := fluctRcalU g b Kε` (`-N⁻¹ ∑_{i<j}
+U^Q`, `ψ = ∇_v b`), an extra `∀ Λ` and the hypotheses `IsAdjointEquation`, `AdjointC2b T Λ b`; its
+proof `fluct_correction` (sorried, H) is the future ψ-generic S4Pair layer. `Zn_sub_Yn_bound`
+(statement unchanged) := `zn_sub_yn_of_correction fluct_correction log_correction_of_pieces
+paths_of_section5`. Repeat.lean imports S4Pair.Assembly and S5Paths.ProofPaths (no cycle).
