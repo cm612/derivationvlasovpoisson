@@ -311,6 +311,8 @@ public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Infra.Fluct.Hoeffding
 public import CoulombCutoff.Infra.Fluct.FournierGuillin
 public import CoulombCutoff.Infra.Fluct.HilbertCLT
+public import CoulombCutoff.Infra.Fluct.ArzelaAscoliAux
+public import CoulombCutoff.Infra.Fluct.ChainingAux
 public import CoulombCutoff.Infra.Fluct.TightnessAux
 public import CoulombCutoff.Infra.Fluct.Tightness
 public import CoulombCutoff.Infra.Fluct.GaussianProcessAux
