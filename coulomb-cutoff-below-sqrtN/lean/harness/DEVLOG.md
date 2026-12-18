@@ -324,3 +324,12 @@ where `g_t` is bounded below, while the bound `C L^σ U_r³ r²(r + m U_r) ≤ 2
 shells with `N A_* r² ≥ 1`: false for small σ. The bound now carries `L^{5σ}` (velocity window
 cubed, time window `m log²N` once more); σ is an arbitrary subpower (`PairDet`: ∀ σ > 0 ∃ C), so this
 matches the paper's `L^{o(1)}`. Proved (`bad_pair_prob_sub`); `bad_pair_row_prob` uses the same.
+
+### 2026-12-18 — §7 fluctuation leaves (B.7.4–B.7.6)
+
+`high_frequency_bound`, `pairing_bounds_sqrtN`, `pairing_sup_bounds` proved; `ball_count_bound` is
+`ball_count_of_main (long_main_of_pieces log_correction_of_pieces paths_of_section5)` plus the new
+leaf `BallCountAux.ball_count_initial` (binomial bound at time zero). BallCount.lean now imports
+S4Pair.Assembly and S5Paths.ProofPaths, so `fluct_holds` inherits the Theorem 1 leaves (rev3
+L2284-2288 uses `eq:max`: same dependency as the paper). `pairing_sup_bounds` uses the B.7.3 leaf
+`Zn_sub_Yn_bound` (Repeat.lean, risk H). No statement changed (stmtcmp clean).

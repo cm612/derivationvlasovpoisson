@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S7Fluct.HighFreqAux
+public import CoulombCutoff.Long.S7Fluct.HighFreqGauss
 
 /-!
 # High frequencies and the Gaussian majorant (rev3 §7)
@@ -33,6 +33,9 @@ Lean form:
 Differs from the paper: the high-frequency bound is stated deterministically given the ball counts
 (the probability enters through `ball_count_bound`); `C_{Cb}` depends on `Cb` and `C` on the datum;
 the thresholds `a₀, κ₀` in `rate_exponent_inequality` are existential, "`a` large, `κ` small".
+In the proof of `high_frequency_bound` (`HighFreqGauss.lean`) Plancherel for `f_t` is replaced by
+an explicit Gaussian integral using `‖f_t‖_∞ ≤ M` (from `vp_bounds_long`), the cross term is removed
+with a factor 2, and the ball covering is replaced by averaging over balls.
 
 Main declarations: `gaussian_majorant`, `high_frequency_bound`, `fluct_rate_mean_square`,
 `rate_exponent_inequality`.
@@ -48,9 +51,22 @@ open MeasureTheory
 theorem gaussian_majorant {R : ℝ} (hR : 0 < R) (ξ : Phase) :
     Set.indicator {ξ : Phase | Real.sqrt (phaseNormSq ξ) ≤ 2 * R} (fun _ => (1 : ℝ)) ξ ≤
       Real.exp (4 - phaseNormSq ξ / R ^ 2) := by
-  sorry
+  by_cases h : ξ ∈ {ξ : Phase | Real.sqrt (phaseNormSq ξ) ≤ 2 * R}
+  · rw [Set.indicator_of_mem h]
+    simp only [Set.mem_ofPred_eq] at h
+    have hp0 := HighFreqGauss.phaseNormSq_nonneg ξ
+    have hp : phaseNormSq ξ ≤ 4 * R ^ 2 := by
+      have h1 := Real.sq_sqrt hp0
+      have h2 := Real.sqrt_nonneg (phaseNormSq ξ)
+      nlinarith
+    apply Real.one_le_exp
+    have : phaseNormSq ξ / R ^ 2 ≤ 4 := by rw [div_le_iff₀ (by positivity)]; linarith
+    linarith
+  · rw [Set.indicator_of_notMem h]
+    exact (Real.exp_pos _).le
 
-/-- **High-frequency bound** (rev3 L2291-2300, R3.7.6; B.7.6); see the module docstring. -/
+/-- **High-frequency bound** (rev3 L2291-2300, R3.7.6; B.7.6); see the module docstring. Proof in
+`HighFreqGauss.lean` (`high_frequency_bound_aux`). -/
 theorem high_frequency_bound :
     ∀ ω ∈ ({1, -1} : Set ℝ), ∀ T : ℝ, 0 < T → ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
       IsLongDatum W n fin → ∀ β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25),
@@ -67,7 +83,7 @@ theorem high_frequency_bound :
               N * R ^ (-(6 : ℝ)))) ∧
           ((N : ℝ)⁻¹ * ∑ i, ∑ j, Real.exp (-(R ^ 2 *
               phaseNormSq (xShear (-t) (Z i) - xShear (-t) (Z j)) / 4)) ≤ C') := by
-  sorry
+  exact HighFreqGauss.high_frequency_bound_aux
 
 /-- **High frequencies of `Z^♯` on the ball-count event** (rev3 L2289-2303, R3.7.6; B.7.6): on the
 event of `ball_count_bound` (at most `Cb` marks `S_t z_i` in every ball of radius
