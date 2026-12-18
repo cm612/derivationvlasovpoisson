@@ -24,6 +24,10 @@ of `MultiplicityAux.lean` (`mult_det`, `mult_net`):
   a fixed start under the product law `μ^{⊗N}`, `μ ≤ (1 + C_g) g_a dz`, with probability
   `≤ N^{-(D+2)} e^{-Bℳ}`) by the union over the starts and `eq:transfer`
   (`mult_ext_net_of_start`; the counts are monotone in the window `L_J`, `multExt_good_mono`).
+  `mult_ext_start` is proved from the test family `MultExtFamilyStatement` (leaf
+  `mult_ext_family`, which takes `hv`: dyadic tests, nets, the joint visit probability, the
+  arithmetic) by the generic deletion argument `multNet_delete` (`MultNetAux.lean`) in
+  `mult_ext_start_of_family`.
 
 Differs from the paper: as in `MultiplicityAux.lean`, the net of representatives is internal to the
 probabilistic leaf (stated for every admissible path); the visit of `k` is tested on the smaller
@@ -32,7 +36,7 @@ interval `q` (the window of `multTest`), the visit of `i` on `[0, L_J]`.  The re
 
 Main declarations: `visitTest`, `MultExtDetStatement`, `mult_ext_det`, `MultExtNetStatement`,
 `mult_ext_net`, `multExtPartners`, `MultExtBad`, `MultExtStartStatement`, `mult_ext_start`,
-`mult_ext_net_of_start`.
+`mult_ext_net_of_start`, `MultExtFamilyStatement`, `mult_ext_start_of_family`, `mult_ext_family`.
 -/
 
 @[expose] public section
@@ -298,10 +302,129 @@ def MultExtStartStatement : Prop :=
       Measure.pi (fun _ : Fin N => μ) {Z | MultExtBad φ β Cc Cc' U H a LJ Z} ≤
         ENNReal.ofReal ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * (rangeOf β).Mcal N H U)))
 
-/-- rev3 L2006-2016 (B.5.11), leaf (risk H).  The hypothesis `hv` is `VisitTwiceStatement`
+open Classical in
+/-- **The extended-range test family at a fixed start** (rev3 L1982-2016; B.5.11): under the
+hypotheses of `MultExtStartStatement`, for `N ≥ N₁` there are a finite set `𝒯` of dyadic tests
+`t = (w̄, D̄₁)` (grid speed, dyadic class of `D_1 = d(z_i, z_k) ≥ L^{-6.35}`) and for each `t` a
+finite family `Θ t` of tests `θ = (q, k, ẽ)` with relations `A t θ` on `(z_i, z_k, z_j)`, a group
+size `m t ≥ 1` and a conditional probability `p t ≥ N^{-2}` satisfying the hypotheses of
+`multNet_delete` with one `x ∈ [0, 1]`, with `2 N |𝒯| x^{M+1} ≤ N^{-(D+2)} e^{-Bℳ}`,
+`M = ⌊C_c ℳ⌋`, and such that every configuration in `MultExtBad` is bad for the deletion argument
+of some centre `i` and some `t ∈ 𝒯`. -/
+def MultExtFamilyStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Δ Cc Cc' D B : ℝ, 0 < Δ → 1 ≤ Cc → 1 ≤ Cc' → 0 < D → 0 < B → ∃ N₁ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₁ ≤ N → 67 / 120 < β →
+    ∀ U H a LJ₀ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ₀ → hExpo N H < 3 →
+    a ∈ Set.Icc (0 : ℝ) T → ∀ LJ : ℝ, 0 ≤ LJ → LJ ≤ max T 1 * H → a + LJ ≤ T →
+    ∀ μ : Measure Phase, IsProbabilityMeasure μ →
+      (∀ S : Set Phase, μ S ≤ ENNReal.ofReal (1 + Cg) *
+        vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a S) →
+    ∃ 𝒯 : Finset (ℝ × ℝ), ∃ Θ : ℝ × ℝ → Finset (ℕ × Fin N × (ℝ → Pos)),
+    ∃ A : ℝ × ℝ → ℕ × Fin N × (ℝ → Pos) → Set (Phase × Phase × Phase),
+    ∃ m : ℝ × ℝ → ℕ, ∃ p : ℝ × ℝ → ℝ, ∃ x : ℝ, 0 ≤ x ∧ x ≤ 1 ∧
+      2 * (N : ℝ) * 𝒯.card * x ^ (⌊Cc * (rangeOf β).Mcal N H U⌋₊ + 1) ≤
+        (N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * (rangeOf β).Mcal N H U)) ∧
+      (∀ t ∈ 𝒯, 1 ≤ m t ∧ ((N : ℝ) ^ 2)⁻¹ ≤ p t ∧
+        2 * (Θ t).card * (N.choose (m t) : ℝ) * ((N : ℝ) ^ 2 * p t ^ m t) ≤ x ^ m t ∧
+        ∀ θ ∈ Θ t, MeasurableSet (A t θ) ∧
+          ∀ zi zk : Phase, μ {zj | (zi, zk, zj) ∈ A t θ} ≤ ENNReal.ofReal (p t)) ∧
+      ∀ Z : Config N, MultExtBad φ β Cc Cc' U H a LJ Z → ∃ i : Fin N, ∃ t ∈ 𝒯,
+        ¬ ∃ 𝒪 : Finset (Fin N), 𝒪.card ≤ ⌊Cc * (rangeOf β).Mcal N H U⌋₊ ∧
+          ∀ θ ∈ Θ t, (((Finset.univ.erase i \ 𝒪).erase θ.2.1).filter
+            (fun j => (Z i, Z θ.2.1, Z j) ∈ A t θ)).card < m t
+
+/-- rev3 L2006-2016 (B.5.11): the extended-range multiplicity at a fixed start from the test
+family: union over the centres `i` and the dyadic tests `t ∈ 𝒯` of the deletion bound
+`multNet_delete` (as `mult_net_start_of_family`). -/
+theorem mult_ext_start_of_family (hfam : MultExtFamilyStatement) : MultExtStartStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc Cc' D B hΔ hCc hCc' hD hB
+  obtain ⟨N₁, hN₁⟩ := hfam ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc Cc' D B hΔ hCc hCc' hD hB
+  refine ⟨N₁, fun f φ N Kε hS hN hβ U H a LJ₀ hsc h3 ha LJ hLJ0 hLJH hLJT μ hμ hμle => ?_⟩
+  obtain ⟨𝒯, Θ, A, m, p, x, hx0, hx1, hfin, ht, hcov⟩ :=
+    hN₁ f φ N Kε hS hN hβ U H a LJ₀ hsc h3 ha LJ hLJ0 hLJH hLJT μ hμ hμle
+  set M : ℕ := ⌊Cc * (rangeOf β).Mcal N H U⌋₊ with hM
+  have hsub : {Z | MultExtBad φ β Cc Cc' U H a LJ Z} ⊆ ⋃ i ∈ (Finset.univ : Finset (Fin N)),
+      ⋃ t ∈ 𝒯, {Z | ¬ ∃ 𝒪 : Finset (Fin N), 𝒪.card ≤ M ∧
+          ∀ θ ∈ Θ t, (((Finset.univ.erase i \ 𝒪).erase θ.2.1).filter
+            (fun j => (Z i, Z θ.2.1, Z j) ∈ A t θ)).card < m t} := by
+    intro Z hZ
+    obtain ⟨i, t, htT, hno⟩ := hcov Z hZ
+    exact Set.mem_biUnion (Finset.mem_univ i) (Set.mem_biUnion htT hno)
+  refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
+  have hterm : ∀ i ∈ (Finset.univ : Finset (Fin N)),
+      Measure.pi (fun _ : Fin N => μ) (⋃ t ∈ 𝒯, {Z | ¬ ∃ 𝒪 : Finset (Fin N), 𝒪.card ≤ M ∧
+          ∀ θ ∈ Θ t, (((Finset.univ.erase i \ 𝒪).erase θ.2.1).filter
+            (fun j => (Z i, Z θ.2.1, Z j) ∈ A t θ)).card < m t}) ≤
+        ENNReal.ofReal (𝒯.card * (2 * x ^ (M + 1))) := by
+    intro i _
+    refine (measure_biUnion_finset_le _ _).trans ?_
+    have h1 : ∀ t ∈ 𝒯, Measure.pi (fun _ : Fin N => μ) {Z | ¬ ∃ 𝒪 : Finset (Fin N),
+        𝒪.card ≤ M ∧ ∀ θ ∈ Θ t, (((Finset.univ.erase i \ 𝒪).erase θ.2.1).filter
+          (fun j => (Z i, Z θ.2.1, Z j) ∈ A t θ)).card < m t} ≤
+        ENNReal.ofReal (2 * x ^ (M + 1)) := by
+      intro t htT
+      obtain ⟨hm1, hpl, hsm, hθ⟩ := ht t htT
+      exact multNet_delete μ i (Θ t) (fun θ => θ.2.1) (A t) (fun _ => m t) (fun _ => p t) x M
+        (fun θ hθ' => (hθ θ hθ').1) (fun θ hθ' => (hθ θ hθ').2) (fun _ _ => hpl)
+        (fun _ _ => hm1) hx0 hx1 (fun _ _ => hsm)
+    refine (Finset.sum_le_sum h1).trans ?_
+    rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+      ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  refine (Finset.sum_le_sum hterm).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [Finset.card_univ, Fintype.card_fin]
+  calc (N : ℝ) * (𝒯.card * (2 * x ^ (M + 1))) = 2 * (N : ℝ) * 𝒯.card * x ^ (M + 1) := by ring
+    _ ≤ _ := hfin
+
+/-- rev3 L1982-2016 (B.5.11), leaf (risk H).  The hypothesis `hv` is `VisitTwiceStatement`
+(`ProofPaths.lean`, downstream of this file) written out, as for `mult_ext_start`.  Informal
+proof (steps (i), (ii) of `mult_ext_start`; step (iii), the deletion, is `multNet_delete`, applied
+in `mult_ext_start_of_family`).  Fix the start; `M = ⌊C_c ℳ⌋`, `ρ = Hη`, `ρ' = Hξ`.
+(i) *Dyadic tests.*  `W` enters `visitTest` only through `K(w)` and `F`; replace `w` by a grid
+value `w̄` with `K(w̄) ∈ [K(w), 2K(w)]` (the interval `q` meets at most `2` intervals of the
+`K(w̄)`-grid, `F(w̄) ≤ 2F(w)`); `l` does not enter.  Replace `D_1 = d(z_i, z_k) ∈ [L^{-6.35}, C]`
+by its dyadic class `D̄₁ ∈ [D_1, 2D_1]` (`max(1, U/D̄₁) ≥ max(1, U/D_1)/2`).  `𝒯` = the
+`O(log² N)` pairs `t = (w̄, D̄₁)`.
+(ii) *Nets.*  The admissible paths (`|e| ≤ C_c' ρ` on `[0, L_J]`, Lipschitz `C_c' η`) restricted
+to an interval of the `K(w̄)`-grid have a net at precision `ρ'` of `exp(C F log N)` admissible
+members (`lip_path_net`, as in `mult_net_family`).  `Θ t` = the triples `(q̄, k, ẽ)`;
+`A t θ = {(z_i, z_k, z_j) : d(z_i, z_k) ∈ [D̄₁/2, D̄₁], j possible partner of i (marks) and
+visitTest with (w̄, q̄, ẽ), constant C_c' + 1}` (closed); `m t = ⌊D_ext(t)/8⌋ + 1`,
+`D_ext(t) = L^{0.005}(F(w̄) + N ρ (ρ')² U³ max(1, U/D̄₁))`.  If the counts of all `θ ∈ Θ t` are
+`< m t`, the count for `(q, k, e)` is `≤ 2(m t - 1) ≤ D_ext(t)/4 ≤ D_ext(w, k)`.
+(ii') *Probability.*  `μ{z_j : (z_i, z_k, z_j) ∈ A t θ} ≤ (1 + C_g) C ρ (ρ')² U³ max(1, U/D̄₁)`
+by `hv` (constant `C_c + C_c' + 1`; empty unless `d(z_i, z_k)` is in the class); `p t` is the
+maximum of this and `N^{-2}`.
+(iii') *Arithmetic.*  As in `mult_net_family`: `e N p t/m t ≤ y = C' L^{-0.005}`,
+`2 |Θ t| N² ≤ y^{-m t/2}`, `x = y^{1/2}`, `2 N |𝒯| x^{M+1} ≤ N^{-(D+2)} e^{-Bℳ}` (`ℳ ≥ L^4`). -/
+theorem mult_ext_family
+    (hv : PathDet fun N _ _ Cc C e U H a LJ =>
+      e.β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25) →
+      let r := rangeOf e.β
+      ∀ zi zk : Phase, lScale N ^ (-(6.35 : ℝ)) ≤ phaseDist zi zk →
+      ∀ ep : ℝ → Pos, (∀ s ∈ Set.Icc (0 : ℝ) LJ, ‖ep s‖ ≤ Cc * (H * etaScale e.β N)) →
+        (∀ s s', ‖ep s - ep s'‖ ≤ Cc * etaScale e.β N * |s - s'|) →
+        vlasovMeasure e.g a {zj | phaseDist zj zi ≤ Cc * U ∧
+          (∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zi‖ ≤ Cc * (H * etaScale e.β N)) ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos e.φ a s zj - refPos e.φ a s zk - ep s‖ ≤ Cc * (H * r.xi e.β N H U)} ≤
+          ENNReal.ofReal (C * (H * etaScale e.β N) * (H * r.xi e.β N H U) ^ 2 * U ^ 3 *
+            max 1 (U / phaseDist zi zk))) :
+    MultExtFamilyStatement := by
+  sorry
+
+/-- rev3 L2006-2016 (B.5.11).  The hypothesis `hv` is `VisitTwiceStatement`
 (`ProofPaths.lean`, downstream of this file) written out, as for `mult_ext_net`.  The union over
 the starts and `eq:transfer` are done in `mult_ext_net_of_start`; what remains is the estimate at
-a fixed start for the product law `μ^{⊗N}`, `μ ≤ (1 + C_g) g_a dz`.  Informal proof (the
+a fixed start for the product law `μ^{⊗N}`, `μ ≤ (1 + C_g) g_a dz`.  Proof:
+`mult_ext_start_of_family (mult_ext_family hv)` (step (iii) is the generic deletion lemma
+`multNet_delete`; steps (i), (ii) are the leaf `mult_ext_family`).  Informal proof (the
 deletion argument of `mult_net` with the joint visit probability, "use `N` times the joint probability in place of the
 second term of `eq:multiplicity`"):
 (i) *Tests.*  `(w, l)` ranges over a continuum; `W` enters `visitTest` only through `K(w)` (the
@@ -335,8 +458,8 @@ theorem mult_ext_start
             ‖refPos e.φ a s zj - refPos e.φ a s zk - ep s‖ ≤ Cc * (H * r.xi e.β N H U)} ≤
           ENNReal.ofReal (C * (H * etaScale e.β N) * (H * r.xi e.β N H U) ^ 2 * U ^ 3 *
             max 1 (U / phaseDist zi zk))) :
-    MultExtStartStatement := by
-  sorry
+    MultExtStartStatement :=
+  mult_ext_start_of_family (mult_ext_family hv)
 
 /-- The counts are monotone in the window: a set `𝒪` that is good on `[0, L_J']` is good on
 `[0, L_J] ⊆ [0, L_J']` for any partner set `P` contained in the partners on `[0, L_J']` (the
