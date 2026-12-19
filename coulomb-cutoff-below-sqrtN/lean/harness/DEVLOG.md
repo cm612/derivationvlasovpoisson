@@ -359,3 +359,15 @@ a ∈ Icc 0 T →`; `MultExtFamilyStatement` takes the group size `m t θ` and p
 test (the paper's `m_k`). `mult_ext_net_of_start` now mirrors `mult_net_of_start` (local starts at
 the largest window, `multExt_bad_mono`). `MultExtNetStatement` and every frozen statement unchanged.
 `first_estimate` (frozen, unchanged) proved via `pathtube_win`.
+
+### 2026-12-19 — §5 caveat on `impulse_pair_dom` (possible STATEMENT_ISSUE, B.5.9)
+
+The prover of `impulse_below_V_det` reduced it to the per-pair leaf `impulse_pair_dom` and flagged:
+the near-time case needs the near zone `|Y| ≤ (C' + 2C_e) H η` (C_e = (1+Lip)C_s, from the stop
+condition) to lie inside the very-slow zone `|Y| ≤ C_c H η`, i.e. `C_c H ≥ C' + 2C_e`. The frozen
+`ImpulseBelowVFixedStatement` quantifies `∀ C_c ≥ 1`, and H can be small on local scales, while
+the paper takes its comparison constant large. Not reported as false. To be settled when
+`impulse_pair_dom` is attempted: check whether the error of the actual relative path against the
+reference flow restarted at `a` is `O(Hη)` on a window of length `L_J ≲ H` (then the zones match
+for C_c large) and how `C_c` is chosen by the consumers in ProofPaths; restate with
+`∃ C_c₀, ∀ C_c ≥ C_c₀` if needed.

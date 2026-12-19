@@ -329,6 +329,8 @@ public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
+public import CoulombCutoff.Long.S5Paths.SlowPartnersHalfAux
+public import CoulombCutoff.Long.S5Paths.ImpulseMarksAux
 public import CoulombCutoff.Long.S5Paths.SlowPartners
 public import CoulombCutoff.Long.S5Paths.SecondEstimateAux
 public import CoulombCutoff.Long.S5Paths.MultNetAux

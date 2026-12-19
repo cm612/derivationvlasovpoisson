@@ -22,13 +22,21 @@ the number `r` of particles, following rev3 L1549-1563:
 * `group_rebase` (proved): the integral equations restart at an intermediate time;
 * `velocity_gap_split` (proved): a velocity difference `≥ r a` forces a proper cut `S` with all
   cross differences `> a` (projection and pigeonhole);
-* `group_split_bootstrap_of_gap` (leaf, risk H): after such a cut at threshold `A B` the induction
-  hypothesis and the pair impulse bound give later velocity changes `O(B)`;
+* `groupMotionAt_mono`, `group_IH_uniform` (proved): one constant `C_m` for all sizes `r' < r`;
+* `group_part_motion` (proved): Lemma 13 applied to a part `P` (reindexed by `Fin |P|`) with the
+  cross forces moved into the external accelerations;
+* `group_cross_pair_impulse`, `group_gap_cross_small` (proved): the cross impulse is `≤ B/4` while
+  the velocities move by `O(B)`;
+* `group_split_bootstrap_of_gap` (proved): after such a cut at threshold `A B` the induction
+  hypothesis and the pair impulse bound give later velocity changes `O(B)` (continuity of the
+  cross impulse and the intermediate value theorem);
 * `group_split_bootstrap` (proved from the two previous items);
 * `group_mean_zero_step`, `group_mean_zero_all` (proved from the above).
 
 Differs from the paper: the bootstrap is stated for any `B_d ≥ η + ∫ ∑ |b_i|` and from an arbitrary
-start `τ` (the first time the diameter reaches `r A B`, or `t₀`).
+start `τ` (the first time the diameter reaches `r A B`, or `t₀`); the parts are the cut `S` and its
+complement (not the components of the velocity graph), `K = 5 C_m + 2`,
+`A = 4K + 16 |C| r² + 1`.
 
 Main declarations: `GroupMotionAt`, `GroupMotionMeanZeroAt`, `group_split_bootstrap_of_gap`,
 `group_mean_zero_all`.
@@ -453,24 +461,433 @@ theorem velocity_gap_split {r : ℕ} (v : Fin r → Pos) {a : ℝ} (ha : 0 < a) 
     have h2 : a < p j - p i := by nlinarith
     exact h2.trans_le ((le_abs_self _).trans this)
 
-/-- **Bootstrap after a velocity gap** (rev3 L1556-1563; risk H; leaf).  For `r ≥ 2`, given
+/-- `GroupMotionAt` is monotone in the constant (the bracket `η + ∫ ∑ |b_j - b̄|` is `≥ 0`). -/
+theorem groupMotionAt_mono {C : ℝ} {r : ℕ} {Cr Cr' : ℝ} (h : GroupMotionAt C r Cr)
+    (hle : Cr ≤ Cr') : GroupMotionAt C r Cr' := by
+  intro N hN ε hε G hGm hGodd hGb t₀ t₁ ht X V b hbi hXc hX hV i t ht'
+  refine (h N hN ε hε G hGm hGodd hGb t₀ t₁ ht X V b hbi hXc hX hV i t ht').trans ?_
+  refine mul_le_mul_of_nonneg_right hle ?_
+  have h1 : 0 ≤ ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) :=
+    Real.rpow_nonneg (mul_nonneg (Nat.cast_nonneg N) hε.le) _
+  have h2 : 0 ≤ ∫ s in t₀..t₁, ∑ j, ‖b j s - (r : ℝ)⁻¹ • ∑ k, b k s‖ :=
+    intervalIntegral.integral_nonneg ht (fun s _ => Finset.sum_nonneg (fun j _ => norm_nonneg _))
+  linarith
+
+/-- **A uniform constant for the induction hypothesis**: Lemma 13 for each size `r' < r` gives a
+single constant `C_m ≥ 0` valid for all sizes `1 ≤ r' < r` (`groupMotionAt_mono`, finite max). -/
+theorem group_IH_uniform {C : ℝ} {r : ℕ}
+    (IH : ∀ r', 1 ≤ r' → r' < r → ∃ Cr', GroupMotionAt C r' Cr') :
+    ∃ Cm : ℝ, 0 ≤ Cm ∧ ∀ r', 1 ≤ r' → r' < r → GroupMotionAt C r' Cm := by
+  suffices h : ∀ m, m ≤ r → ∃ Cm : ℝ, 0 ≤ Cm ∧ ∀ r', 1 ≤ r' → r' < m → GroupMotionAt C r' Cm from
+    h r le_rfl
+  intro m
+  induction m with
+  | zero => exact fun _ => ⟨0, le_rfl, fun r' _ h => absurd h (Nat.not_lt_zero _)⟩
+  | succ m ih =>
+    intro hm
+    obtain ⟨Cm, hCm0, hCm⟩ := ih (by omega)
+    rcases Nat.eq_zero_or_pos m with h0 | h0
+    · subst h0
+      exact ⟨Cm, hCm0, fun r' h1 h2 => absurd h2 (by omega)⟩
+    · obtain ⟨C', hC'⟩ := IH m h0 (by omega)
+      refine ⟨max Cm C', le_max_of_le_left hCm0, fun r' h1 h2 => ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.1 h2 with h | h
+      · exact groupMotionAt_mono (hCm r' h1 h) (le_max_left _ _)
+      · subst h
+        exact groupMotionAt_mono hC' (le_max_right _ _)
+
+/-- The pair force `s ↦ G(X_i - X_j)` is interval integrable (measurable, bounded by
+`|C| ε⁻²`). -/
+theorem group_pair_intervalIntegrable {r : ℕ} {C ε : ℝ} (hε : 0 < ε) {G : Pos → Pos}
+    (hGm : Measurable G) (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ))) {t₀ t₁ : ℝ}
+    (ht : t₀ ≤ t₁) {X : Fin r → ℝ → Pos} (hXc : ∀ i, ContinuousOn (X i) (Set.Icc t₀ t₁))
+    (i j : Fin r) : IntervalIntegrable (fun s => G (X i s - X j s)) volume t₀ t₁ := by
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht]
+  have hcont : ∀ k, ContinuousOn (X k) (Set.Ioc t₀ t₁) := fun k =>
+    (hXc k).mono (Set.Ioc_subset_Icc_self)
+  have hmeas : AEStronglyMeasurable (fun s => G (X i s - X j s))
+      (volume.restrict (Set.Ioc t₀ t₁)) :=
+    (hGm.comp_aemeasurable (((hcont i).aestronglyMeasurable measurableSet_Ioc).aemeasurable.sub
+      ((hcont j).aestronglyMeasurable measurableSet_Ioc).aemeasurable)).aestronglyMeasurable
+  have hbd : ∀ s, ‖G (X i s - X j s)‖ ≤ |C| * ε ^ (-(2 : ℝ)) := by
+    intro s
+    refine (hGb _).trans ?_
+    refine (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity)).trans ?_
+    refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
+    exact Real.rpow_le_rpow_of_nonpos hε (by linarith [norm_nonneg (X i s - X j s)])
+      (by norm_num)
+  exact Integrable.mono' (g := fun _ => |C| * ε ^ (-(2 : ℝ))) (integrable_const _) hmeas
+    (Filter.Eventually.of_forall hbd)
+
+/-- The pair force norm `s ↦ |G(X_i - X_j)|` is interval integrable. -/
+theorem group_pair_norm_intervalIntegrable {r : ℕ} {C ε : ℝ} (hε : 0 < ε) {G : Pos → Pos}
+    (hGm : Measurable G) (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ))) {t₀ t₁ : ℝ}
+    (ht : t₀ ≤ t₁) {X : Fin r → ℝ → Pos} (hXc : ∀ i, ContinuousOn (X i) (Set.Icc t₀ t₁))
+    (i j : Fin r) : IntervalIntegrable (fun s => ‖G (X i s - X j s)‖) volume t₀ t₁ :=
+  (group_pair_intervalIntegrable hε hGm hGb ht hXc i j).norm
+
+/-- **The bracket of a part** (rev3 L1557-1559): for `m ≥ 1` accelerations `b'_l` with
+`∑_l |b'_l| ≤ φ` on `[τ, σ]` and `∫_τ^σ φ ≤ 2 B_d`: `∫ ∑_l |b'_l - b̄'| ≤ 4 B_d` and
+`|∫_τ^t b̄'| ≤ 2 B_d` for `t ∈ [τ, σ]` (`b̄' = m⁻¹ ∑ b'_k`). -/
+theorem group_part_bracket {m : ℕ} (hm : 1 ≤ m) {τ σ : ℝ} (hτσ : τ ≤ σ) {b' : Fin m → ℝ → Pos}
+    (hb'i : ∀ l, IntervalIntegrable (b' l) volume τ σ) {φ : ℝ → ℝ}
+    (hφi : IntervalIntegrable φ volume τ σ) (hφ : ∀ s ∈ Set.Icc τ σ, ∑ l, ‖b' l s‖ ≤ φ s)
+    {Bd : ℝ} (hφB : ∫ s in τ..σ, φ s ≤ 2 * Bd) :
+    (∫ s in τ..σ, ∑ l, ‖b' l s - (m : ℝ)⁻¹ • ∑ k, b' k s‖) ≤ 4 * Bd ∧
+      ∀ t ∈ Set.Icc τ σ, ‖∫ s in τ..t, (m : ℝ)⁻¹ • ∑ k, b' k s‖ ≤ 2 * Bd := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have hmean : ∀ s, ‖(m : ℝ)⁻¹ • ∑ k, b' k s‖ ≤ (m : ℝ)⁻¹ * ∑ k, ‖b' k s‖ := fun s => by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hm0)]
+    exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (inv_pos.2 hm0).le
+  have hmean' : ∀ s, (m : ℝ)⁻¹ * ∑ k, ‖b' k s‖ ≤ ∑ k, ‖b' k s‖ := fun s =>
+    mul_le_of_le_one_left (Finset.sum_nonneg (fun k _ => norm_nonneg _))
+      (inv_le_one_of_one_le₀ (by exact_mod_cast hm))
+  have hdev : ∀ s, ∑ l, ‖b' l s - (m : ℝ)⁻¹ • ∑ k, b' k s‖ ≤ 2 * ∑ k, ‖b' k s‖ := fun s => by
+    calc ∑ l, ‖b' l s - (m : ℝ)⁻¹ • ∑ k, b' k s‖
+        ≤ ∑ l, (‖b' l s‖ + ‖(m : ℝ)⁻¹ • ∑ k, b' k s‖) :=
+          Finset.sum_le_sum (fun l _ => norm_sub_le _ _)
+      _ = ∑ l, ‖b' l s‖ + m * ‖(m : ℝ)⁻¹ • ∑ k, b' k s‖ := by
+          rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+            nsmul_eq_mul]
+      _ ≤ ∑ l, ‖b' l s‖ + m * ((m : ℝ)⁻¹ * ∑ k, ‖b' k s‖) := by
+          have := mul_le_mul_of_nonneg_left (hmean s) hm0.le
+          linarith
+      _ = 2 * ∑ k, ‖b' k s‖ := by field_simp; ring
+  have hmeanI : IntervalIntegrable (fun s => (m : ℝ)⁻¹ • ∑ k, b' k s) volume τ σ := by
+    convert (IntervalIntegrable.sum Finset.univ (fun k _ => hb'i k)).smul ((m : ℝ)⁻¹) using 1
+    ext s; simp
+  have hdevI : IntervalIntegrable (fun s => ∑ l, ‖b' l s - (m : ℝ)⁻¹ • ∑ k, b' k s‖)
+      volume τ σ := by
+    convert IntervalIntegrable.sum Finset.univ (fun l _ => ((hb'i l).sub hmeanI).norm) using 1
+    ext s; simp
+  have hφ0 : ∀ s ∈ Set.Icc τ σ, 0 ≤ φ s := fun s hs =>
+    (Finset.sum_nonneg (fun l _ => norm_nonneg _)).trans (hφ s hs)
+  refine ⟨?_, ?_⟩
+  · calc (∫ s in τ..σ, ∑ l, ‖b' l s - (m : ℝ)⁻¹ • ∑ k, b' k s‖) ≤ ∫ s in τ..σ, 2 * φ s :=
+          intervalIntegral.integral_mono_on hτσ hdevI (hφi.const_mul 2)
+            (fun s hs => (hdev s).trans (by linarith [hφ s hs]))
+      _ = 2 * ∫ s in τ..σ, φ s := intervalIntegral.integral_const_mul 2 φ
+      _ ≤ 4 * Bd := by linarith
+  · intro t ht
+    have hsub : Set.uIcc τ t ⊆ Set.uIcc τ σ := by
+      rw [Set.uIcc_of_le hτσ, Set.uIcc_of_le ht.1]; exact Set.Icc_subset_Icc le_rfl ht.2
+    calc ‖∫ s in τ..t, (m : ℝ)⁻¹ • ∑ k, b' k s‖ ≤ ∫ s in τ..t, ‖(m : ℝ)⁻¹ • ∑ k, b' k s‖ :=
+          intervalIntegral.norm_integral_le_integral_norm ht.1
+      _ ≤ ∫ s in τ..t, φ s :=
+          intervalIntegral.integral_mono_on ht.1 (hmeanI.norm.mono_set hsub) (hφi.mono_set hsub)
+            (fun s hs => ((hmean s).trans (hmean' s)).trans (hφ s ⟨hs.1, hs.2.trans ht.2⟩))
+      _ ≤ ∫ s in τ..σ, φ s :=
+          intervalIntegral.integral_mono_interval le_rfl ht.1 ht.2
+            ((ae_restrict_iff' measurableSet_Ioc).2
+              (Filter.Eventually.of_forall (fun s hs => hφ0 s ⟨hs.1.le, hs.2⟩))) hφi
+      _ ≤ 2 * Bd := hφB
+
+/-- **Restriction to a part** (rev3 L1557-1559; leaf, risk M).  Lemma 13 at size `m` (constant
+`C_m ≥ 0`) applied to the particles of a part `P` (`|P| = m`), reindexed by `Fin m`, with the
+external accelerations `b'_i = b_i + N⁻¹ ∑_{j ∉ P} G(X_i - X_j)`: if `η ≤ B_d`,
+`∫ ∑ |b| ≤ B_d` and the cross impulse `∫ ∑_{i ∈ P, j ∉ P} N⁻¹ |G(X_i - X_j)| ≤ B_d` on `[τ, σ]`,
+then `|V_i(t) - V_i(τ)| ≤ (5 C_m + 2) B_d` for `i ∈ P`, `t ∈ [τ, σ]`.
+
+Informal proof: reindex `P ≃ Fin m` (`Finset.equivFin`); `∑_{j ≠ i} G(X_i - X_j)` splits into
+`∑_{j ∈ P, j ≠ i}` (the interaction of the part) and `∑_{j ∉ P}` (moved into `b'_i`); `b'_i` is
+interval integrable (`group_interaction_intervalIntegrable`).  `GroupMotionAt C m C_m` bounds
+`|V_i(t) - V_i(τ) - ∫ b̄'|` by `C_m (η + ∫ ∑_{i ∈ P} |b'_i - b̄'|)`; `∑ |b'_i - b̄'| ≤ 2 ∑ |b'_i|`
+and `∫ ∑_{i ∈ P} |b'_i| ≤ ∫ ∑ |b_i| + (cross impulse) ≤ 2 B_d`, so the bracket is `≤ 5 B_d`, and
+`|∫_τ^t b̄'| ≤ ∫_τ^σ ∑ |b'_i| ≤ 2 B_d` (`m ≥ 1`). -/
+theorem group_part_motion {C : ℝ} {r m : ℕ} {Cm : ℝ} (hCm : GroupMotionAt C m Cm) (hCm0 : 0 ≤ Cm)
+    {N : ℕ} (hN : 1 ≤ N) {ε : ℝ} (hε : 0 < ε) {G : Pos → Pos} (hGm : Measurable G)
+    (hGodd : ∀ y, G (-y) = -G y) (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ)))
+    {τ σ : ℝ} (hτσ : τ ≤ σ) {X V b : Fin r → ℝ → Pos}
+    (hbi : ∀ i, IntervalIntegrable (b i) volume τ σ)
+    (hXc : ∀ i, ContinuousOn (X i) (Set.Icc τ σ))
+    (hX : ∀ i, ∀ t ∈ Set.Icc τ σ, X i t = X i τ + ∫ s in τ..t, V i s)
+    (hV : ∀ i, ∀ t ∈ Set.Icc τ σ, V i t = V i τ + ∫ s in τ..t,
+        ((N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i, G (X i s - X j s) + b i s))
+    {Bd : ℝ} (hη : ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) ≤ Bd)
+    (hb : ∫ s in τ..σ, ∑ j, ‖b j s‖ ≤ Bd) (P : Finset (Fin r)) (hP : P.card = m)
+    (hcross : ∫ s in τ..σ, ∑ i ∈ P, ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤ Bd) :
+    ∀ i ∈ P, ∀ t ∈ Set.Icc τ σ, ‖V i t - V i τ‖ ≤ (5 * Cm + 2) * Bd := by
+  classical
+  intro i hi t ht
+  have hm : 1 ≤ m := hP ▸ Finset.card_pos.2 ⟨i, hi⟩
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  set e : Fin m ≃ P := (Finset.equivFinOfCardEq hP).symm with he
+  set ι : Fin m → Fin r := fun k => (e k).1 with hι
+  have hreindex : ∀ {E : Type} [AddCommMonoid E] (g : Fin r → E),
+      ∑ k, g (ι k) = ∑ j ∈ P, g j := by
+    intro E _ g
+    rw [← Finset.sum_coe_sort P g]
+    exact Equiv.sum_comp e (fun x : P => g x.1)
+  have hsplit : ∀ (g : Fin r → Pos) (k : Fin m), ∑ j ∈ Finset.univ.erase (ι k), g j =
+      ∑ l ∈ Finset.univ.erase k, g (ι l) + ∑ j ∈ Pᶜ, g j := by
+    intro g k
+    rw [Finset.sum_erase_eq_sub (Finset.mem_univ (ι k)),
+      Finset.sum_erase_eq_sub (Finset.mem_univ k), hreindex g, ← Finset.sum_add_sum_compl P g]
+    abel
+  set b' : Fin m → ℝ → Pos := fun k s =>
+    b (ι k) s + (N : ℝ)⁻¹ • ∑ j ∈ Pᶜ, G (X (ι k) s - X j s) with hb'
+  have hGI := group_pair_intervalIntegrable hε hGm hGb hτσ hXc
+  have hb'i : ∀ k, IntervalIntegrable (b' k) volume τ σ := by
+    intro k
+    refine (hbi (ι k)).add ?_
+    convert (IntervalIntegrable.sum Pᶜ (fun j _ => hGI (ι k) j)).smul ((N : ℝ)⁻¹) using 1
+    ext s; simp
+  have hV'eq : ∀ k, ∀ t ∈ Set.Icc τ σ, V (ι k) t = V (ι k) τ + ∫ s in τ..t,
+      ((N : ℝ)⁻¹ • ∑ l ∈ Finset.univ.erase k, G (X (ι k) s - X (ι l) s) + b' k s) := by
+    intro k t ht
+    rw [hV (ι k) t ht]
+    congr 1
+    refine intervalIntegral.integral_congr (fun s _ => ?_)
+    simp only [hb']
+    rw [hsplit (fun j => G (X (ι k) s - X j s)) k, smul_add]
+    abel
+  have hιi : ι (e.symm ⟨i, hi⟩) = i := by
+    simp only [hι, Equiv.apply_symm_apply]
+  have key := hCm N hN ε hε G hGm hGodd hGb τ σ hτσ (fun k => X (ι k)) (fun k => V (ι k)) b' hb'i
+    (fun k => hXc (ι k)) (fun k t ht => hX (ι k) t ht) hV'eq (e.symm ⟨i, hi⟩) t ht
+  simp only [hιi] at key
+  set φ : ℝ → ℝ := fun s => ∑ j, ‖b j s‖ + ∑ i ∈ P, ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖
+    with hφ
+  have hnormi : IntervalIntegrable (fun s => ∑ j, ‖b j s‖) volume τ σ := by
+    convert IntervalIntegrable.sum Finset.univ (fun j _ => (hbi j).norm) using 1
+    ext s; simp
+  have hcrossI : IntervalIntegrable
+      (fun s => ∑ i ∈ P, ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖) volume τ σ := by
+    convert IntervalIntegrable.sum P (fun i _ =>
+      IntervalIntegrable.sum Pᶜ (fun j _ => (hGI i j).norm.const_mul (N : ℝ)⁻¹)) using 1
+    ext s; simp
+  have hφi : IntervalIntegrable φ volume τ σ := hnormi.add hcrossI
+  have hφle : ∀ s ∈ Set.Icc τ σ, ∑ l, ‖b' l s‖ ≤ φ s := by
+    intro s _
+    have h1 : ∀ l, ‖b' l s‖ ≤
+        ‖b (ι l) s‖ + ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X (ι l) s - X j s)‖ := by
+      intro l
+      refine (norm_add_le _ _).trans (add_le_add le_rfl ?_)
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hN0), ← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (inv_pos.2 hN0).le
+    refine (Finset.sum_le_sum (fun l _ => h1 l)).trans ?_
+    rw [Finset.sum_add_distrib, hreindex (fun j => ‖b j s‖),
+      hreindex (fun i => ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖)]
+    have h2 : ∑ j ∈ P, ‖b j s‖ ≤ ∑ j, ‖b j s‖ :=
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ P)
+        (fun j _ _ => norm_nonneg _)
+    simp only [hφ]
+    linarith
+  have hφB : ∫ s in τ..σ, φ s ≤ 2 * Bd := by
+    have e1 : (∫ s in τ..σ, φ s) = (∫ s in τ..σ, ∑ j, ‖b j s‖) +
+        ∫ s in τ..σ, ∑ i ∈ P, ∑ j ∈ Pᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ :=
+      intervalIntegral.integral_add hnormi hcrossI
+    rw [e1]
+    linarith
+  obtain ⟨h4, h2⟩ := group_part_bracket hm hτσ hb'i hφi hφle hφB
+  have hI := h2 t ht
+  have htri := norm_add_le (V i t - V i τ - ∫ s in τ..t, (m : ℝ)⁻¹ • ∑ k, b' k s)
+    (∫ s in τ..t, (m : ℝ)⁻¹ • ∑ k, b' k s)
+  rw [sub_add_cancel] at htri
+  have hbr : Cm * (((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) +
+      ∫ s in τ..σ, ∑ j, ‖b' j s - (m : ℝ)⁻¹ • ∑ k, b' k s‖) ≤ Cm * (5 * Bd) :=
+    mul_le_mul_of_nonneg_left (by linarith) hCm0
+  linarith
+
+/-- The cross impulse seen from the complement: `∑_{i ∉ S} ∑_{j ∈ S}` equals `∑_{i ∈ S} ∑_{j ∉ S}`
+(`G` odd, so `|G(-y)| = |G(y)|`). -/
+theorem group_cross_sum_compl {r N : ℕ} {G : Pos → Pos} (hGodd : ∀ y, G (-y) = -G y)
+    (x : Fin r → Pos) (S : Finset (Fin r)) :
+    ∑ i ∈ Sᶜ, ∑ j ∈ Sᶜᶜ, (N : ℝ)⁻¹ * ‖G (x i - x j)‖ =
+      ∑ i ∈ S, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (x i - x j)‖ := by
+  rw [compl_compl, Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+  rw [← neg_sub, hGodd, norm_neg]
+
+/-- **Cross pair impulse** (rev3 L1560-1563): if `|V_i(τ) - V_j(τ)| > w > 0` and both velocities
+move by at most `D ≤ w/4` on `[τ, σ]` (`X' = V` in integral form, `V` continuous), then
+`∫_τ^σ |G(X_i - X_j)| ≤ 4C/(w ε)`: the relative velocity has projection `≥ w/2` on the unit
+vector of `V_i(τ) - V_j(τ)`; `group_pair_impulse_aux` is applied to the extension
+`ỹ(s) = y(τ) + ∫_τ^s ṽ` of `y = X_i - X_j` by the clamped relative velocity `ṽ`, which is
+differentiable everywhere and equals `y` on `[τ, σ]`. -/
+theorem group_cross_pair_impulse {C ε : ℝ} (hε : 0 < ε) {G : Pos → Pos}
+    (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ))) {τ σ : ℝ} (hτσ : τ ≤ σ)
+    {Xi Xj Vi Vj : ℝ → Pos} (hVic : ContinuousOn Vi (Set.Icc τ σ))
+    (hVjc : ContinuousOn Vj (Set.Icc τ σ))
+    (hXi : ∀ t ∈ Set.Icc τ σ, Xi t = Xi τ + ∫ s in τ..t, Vi s)
+    (hXj : ∀ t ∈ Set.Icc τ σ, Xj t = Xj τ + ∫ s in τ..t, Vj s)
+    {w D : ℝ} (hw : 0 < w) (hgap : w < ‖Vi τ - Vj τ‖) (hD : 4 * D ≤ w)
+    (hi : ∀ t ∈ Set.Icc τ σ, ‖Vi t - Vi τ‖ ≤ D) (hj : ∀ t ∈ Set.Icc τ σ, ‖Vj t - Vj τ‖ ≤ D) :
+    ∫ s in τ..σ, ‖G (Xi s - Xj s)‖ ≤ 4 * C / (w * ε) := by
+  set cl : ℝ → ℝ := fun s => max τ (min s σ) with hcl
+  have hclc : Continuous cl := continuous_const.max (continuous_id.min continuous_const)
+  have hclm : ∀ s, cl s ∈ Set.Icc τ σ := fun s =>
+    ⟨le_max_left _ _, max_le hτσ (min_le_right _ _)⟩
+  have hclid : ∀ s ∈ Set.Icc τ σ, cl s = s := fun s hs => by
+    simp only [hcl, min_eq_left hs.2, max_eq_right hs.1]
+  set vt : ℝ → Pos := fun s => Vi (cl s) - Vj (cl s) with hvt
+  have hvtc : Continuous vt :=
+    (hVic.comp_continuous hclc hclm).sub (hVjc.comp_continuous hclc hclm)
+  set yt : ℝ → Pos := fun s => (Xi τ - Xj τ) + ∫ u in τ..s, vt u with hyt
+  have hder : ∀ s, HasDerivAt yt (vt s) s := fun s =>
+    ((hvtc.integral_hasStrictDerivAt τ s).hasDerivAt).const_add _
+  have hsub : ∀ s ∈ Set.Icc τ σ, Set.uIcc τ s ⊆ Set.Icc τ σ := fun s hs => by
+    rw [Set.uIcc_of_le hs.1]; exact Set.Icc_subset_Icc le_rfl hs.2
+  have hyeq : ∀ s ∈ Set.Icc τ σ, yt s = Xi s - Xj s := by
+    intro s hs
+    have h1 : IntervalIntegrable Vi volume τ s := (hVic.mono (hsub s hs)).intervalIntegrable
+    have h2 : IntervalIntegrable Vj volume τ s := (hVjc.mono (hsub s hs)).intervalIntegrable
+    have h3 : (∫ u in τ..s, vt u) = ∫ u in τ..s, (Vi u - Vj u) := by
+      refine intervalIntegral.integral_congr (fun u hu => ?_)
+      simp only [hvt, hclid u (hsub s hs hu)]
+    rw [hXi s hs, hXj s hs]
+    show Xi τ - Xj τ + (∫ u in τ..s, vt u) = _
+    rw [h3, intervalIntegral.integral_sub h1 h2]
+    abel
+  set u0 : Pos := Vi τ - Vj τ with hu0
+  have hu0pos : 0 < ‖u0‖ := hw.trans hgap
+  set e : Pos := ‖u0‖⁻¹ • u0 with he
+  have he1 : ‖e‖ = 1 := norm_smul_inv_norm (norm_pos_iff.1 hu0pos)
+  have hue : inner ℝ u0 e = ‖u0‖ := by
+    rw [he, real_inner_smul_right, real_inner_self_eq_norm_sq]
+    field_simp
+  have hsp : ∀ s ∈ Set.Icc τ σ, w / 2 ≤ inner ℝ (vt s) e := by
+    intro s hs
+    have hv : vt s = u0 + ((Vi s - Vi τ) - (Vj s - Vj τ)) := by
+      simp only [hvt, hclid s hs, hu0]; abel
+    rw [hv, inner_add_left, hue]
+    have h1 := abs_inner_unit_le (x := (Vi s - Vi τ) - (Vj s - Vj τ)) he1
+    have h2 := norm_sub_le (Vi s - Vi τ) (Vj s - Vj τ)
+    have h3 := neg_abs_le (inner ℝ ((Vi s - Vi τ) - (Vj s - Vj τ)) e)
+    linarith [hi s hs, hj s hs]
+  have hmain := group_pair_impulse_aux hε hGb hτσ he1 hw (y := yt) (v := vt)
+    (fun s _ => hder s) hsp
+  refine le_trans (le_of_eq ?_) hmain
+  refine intervalIntegral.integral_congr (fun s hs => ?_)
+  rw [Set.uIcc_of_le hτσ] at hs
+  simp only [hyeq s hs]
+
+/-- **Velocities while the cross impulse is small** (rev3 L1557-1559): with the uniform constant
+`C_m` of the induction hypothesis, if the cross impulse between `S` and its complement on
+`[τ, σ]` is `≤ B_d` then every velocity moves by at most `(5 C_m + 2) B_d` on `[τ, σ]`
+(`group_part_motion` for `S` and for `Sᶜ`, both of size in `[1, r)`). -/
+theorem group_gap_velocity {C : ℝ} {r : ℕ} {Cm : ℝ} (hCm0 : 0 ≤ Cm)
+    (hCm : ∀ r', 1 ≤ r' → r' < r → GroupMotionAt C r' Cm)
+    {N : ℕ} (hN : 1 ≤ N) {ε : ℝ} (hε : 0 < ε) {G : Pos → Pos} (hGm : Measurable G)
+    (hGodd : ∀ y, G (-y) = -G y) (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ)))
+    {τ σ : ℝ} (hτσ : τ ≤ σ) {X V b : Fin r → ℝ → Pos}
+    (hbi : ∀ i, IntervalIntegrable (b i) volume τ σ)
+    (hXc : ∀ i, ContinuousOn (X i) (Set.Icc τ σ))
+    (hX : ∀ i, ∀ t ∈ Set.Icc τ σ, X i t = X i τ + ∫ s in τ..t, V i s)
+    (hV : ∀ i, ∀ t ∈ Set.Icc τ σ, V i t = V i τ + ∫ s in τ..t,
+        ((N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i, G (X i s - X j s) + b i s))
+    {Bd : ℝ} (hη : ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) ≤ Bd)
+    (hb : ∫ s in τ..σ, ∑ j, ‖b j s‖ ≤ Bd) (S : Finset (Fin r)) (hS : ∃ i₀, i₀ ∈ S)
+    (hSc : ∃ j₀, j₀ ∉ S)
+    (hcross : ∫ s in τ..σ, ∑ i ∈ S, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤ Bd) :
+    ∀ i, ∀ t ∈ Set.Icc τ σ, ‖V i t - V i τ‖ ≤ (5 * Cm + 2) * Bd := by
+  obtain ⟨i₀, hi₀⟩ := hS
+  obtain ⟨j₀, hj₀⟩ := hSc
+  intro i t ht
+  by_cases hiS : i ∈ S
+  · have h1 : 1 ≤ S.card := Finset.card_pos.2 ⟨i₀, hi₀⟩
+    have h2 : S.card < r := by
+      simpa using Finset.card_lt_univ_of_notMem hj₀
+    exact group_part_motion (hCm S.card h1 h2) hCm0 hN hε hGm hGodd hGb hτσ hbi hXc hX hV hη hb
+      S rfl hcross i hiS t ht
+  · have h1 : 1 ≤ Sᶜ.card := Finset.card_pos.2 ⟨j₀, Finset.mem_compl.2 hj₀⟩
+    have h2 : Sᶜ.card < r := by
+      simpa using Finset.card_lt_univ_of_notMem (s := Sᶜ) (Finset.notMem_compl.2 hi₀)
+    have hcross' : ∫ s in τ..σ, ∑ i ∈ Sᶜ, ∑ j ∈ Sᶜᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤ Bd := by
+      refine le_of_eq_of_le (intervalIntegral.integral_congr (fun s _ => ?_)) hcross
+      exact group_cross_sum_compl hGodd (fun k => X k s) S
+    exact group_part_motion (hCm Sᶜ.card h1 h2) hCm0 hN hε hGm hGodd hGb hτσ hbi hXc hX hV hη hb
+      Sᶜ rfl hcross' i (Finset.mem_compl.2 hiS) t ht
+
+/-- `η² = (N ε)⁻¹` for `η = (N ε)^{-1/2}`, so `η ≤ B_d` gives `(N ε)⁻¹ ≤ B_d²`. -/
+theorem group_eta_sq_le {N ε Bd : ℝ} (hNε : 0 < N * ε) (hη : (N * ε) ^ (-(1 / 2 : ℝ)) ≤ Bd) :
+    (N * ε)⁻¹ ≤ Bd ^ 2 := by
+  have h1 : (N * ε)⁻¹ = ((N * ε) ^ (-(1 / 2 : ℝ))) ^ 2 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hNε.le, ← Real.rpow_neg_one]
+    norm_num
+  rw [h1]
+  exact pow_le_pow_left₀ (Real.rpow_nonneg hNε.le _) hη 2
+
+/-- **The cross impulse is small** (rev3 L1560-1563): if every velocity moves by at most `K₀ B_d`
+on `[τ, σ]` and the cross pairs are separated by `> A B_d` at `τ` with `A ≥ 4 K₀`,
+`A ≥ 16 C r²`, then the cross impulse on `[τ, σ]` is `≤ B_d/4`: each cross pair contributes
+`≤ N⁻¹ 4C/(A B_d ε) = 4C η²/(A B_d) ≤ 4C B_d/A` (`group_cross_pair_impulse`). -/
+theorem group_gap_cross_small {C : ℝ} {r N : ℕ} (hN : 1 ≤ N) {ε : ℝ} (hε : 0 < ε)
+    {G : Pos → Pos} (hGm : Measurable G) (hGb : ∀ y, ‖G y‖ ≤ C * (ε + ‖y‖) ^ (-(2 : ℝ)))
+    {τ σ : ℝ} (hτσ : τ ≤ σ) {X V : Fin r → ℝ → Pos}
+    (hXc : ∀ i, ContinuousOn (X i) (Set.Icc τ σ)) (hVc : ∀ i, ContinuousOn (V i) (Set.Icc τ σ))
+    (hX : ∀ i, ∀ t ∈ Set.Icc τ σ, X i t = X i τ + ∫ s in τ..t, V i s)
+    {Bd A K₀ : ℝ} (hBd : 0 < Bd) (hη : ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) ≤ Bd)
+    (hA : 0 < A) (hAK : 4 * K₀ ≤ A) (hAC : 16 * C * (r : ℝ) ^ 2 ≤ A)
+    (S : Finset (Fin r)) (hgap : ∀ i ∈ S, ∀ j ∉ S, A * Bd < ‖V i τ - V j τ‖)
+    (hvel : ∀ i, ∀ t ∈ Set.Icc τ σ, ‖V i t - V i τ‖ ≤ K₀ * Bd) :
+    ∫ s in τ..σ, ∑ i ∈ S, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤ Bd / 4 := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hC : 0 ≤ C := by
+    have h := (norm_nonneg (G 0)).trans (hGb 0)
+    have hpos : 0 < (ε + ‖(0 : Pos)‖) ^ (-(2 : ℝ)) :=
+      Real.rpow_pos_of_pos (by simpa using hε) _
+    exact (mul_nonneg_iff_of_pos_right hpos).1 h
+  have hint : ∀ i j, IntervalIntegrable (fun s => ‖G (X i s - X j s)‖) volume τ σ :=
+    group_pair_norm_intervalIntegrable hε hGm hGb hτσ hXc
+  have hpair : ∀ i ∈ S, ∀ j ∈ Sᶜ,
+      ∫ s in τ..σ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤ (N : ℝ)⁻¹ * (4 * C / ((A * Bd) * ε)) := by
+    intro i hi j hj
+    rw [intervalIntegral.integral_const_mul]
+    refine mul_le_mul_of_nonneg_left ?_ (inv_pos.2 hN0).le
+    exact group_cross_pair_impulse hε hGb hτσ (hVc i) (hVc j) (hX i) (hX j) (mul_pos hA hBd)
+      (hgap i hi j (Finset.mem_compl.1 hj)) (by nlinarith) (hvel i) (hvel j)
+  have hinner : ∀ i ∈ S, IntervalIntegrable
+      (fun s => ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖) volume τ σ := by
+    intro i _
+    convert IntervalIntegrable.sum Sᶜ (fun j _ => (hint i j).const_mul (N : ℝ)⁻¹) using 1
+    ext s; simp
+  rw [intervalIntegral.integral_finsetSum hinner]
+  have hrow : ∀ i ∈ S, ∫ s in τ..σ, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ ≤
+      Sᶜ.card * ((N : ℝ)⁻¹ * (4 * C / ((A * Bd) * ε))) := by
+    intro i hi
+    rw [intervalIntegral.integral_finsetSum (fun j _ => (hint i j).const_mul (N : ℝ)⁻¹)]
+    refine (Finset.sum_le_sum (fun j hj => hpair i hi j hj)).trans (le_of_eq ?_)
+    rw [Finset.sum_const, nsmul_eq_mul]
+  refine (Finset.sum_le_sum hrow).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul]
+  set M : ℝ := (N : ℝ)⁻¹ * (4 * C / ((A * Bd) * ε)) with hM
+  have hM0 : 0 ≤ M := by positivity
+  have hMe : M = 4 * C / (A * Bd) * ((N : ℝ) * ε)⁻¹ := by
+    rw [hM]; field_simp
+  have hq := group_eta_sq_le (mul_pos hN0 hε) hη
+  have hMb : M ≤ 4 * C * Bd / A := by
+    rw [hMe]
+    calc 4 * C / (A * Bd) * ((N : ℝ) * ε)⁻¹ ≤ 4 * C / (A * Bd) * Bd ^ 2 :=
+          mul_le_mul_of_nonneg_left hq (by positivity)
+      _ = 4 * C * Bd / A := by field_simp
+  have hS : (S.card : ℝ) ≤ r := by exact_mod_cast (Finset.card_le_univ S).trans (by simp)
+  have hSc : (Sᶜ.card : ℝ) ≤ r := by exact_mod_cast (Finset.card_le_univ Sᶜ).trans (by simp)
+  have hfin : (r : ℝ) ^ 2 * (4 * C * Bd / A) ≤ Bd / 4 := by
+    rw [mul_div_assoc', div_le_div_iff₀ hA (by norm_num)]
+    nlinarith
+  calc (S.card : ℝ) * (Sᶜ.card * M) ≤ r * (r * M) := by
+        have h1 : (Sᶜ.card : ℝ) * M ≤ r * M := mul_le_mul_of_nonneg_right hSc hM0
+        exact mul_le_mul hS h1 (by positivity) (Nat.cast_nonneg _)
+    _ = (r : ℝ) ^ 2 * M := by ring
+    _ ≤ (r : ℝ) ^ 2 * (4 * C * Bd / A) := mul_le_mul_of_nonneg_left hMb (by positivity)
+    _ ≤ Bd / 4 := hfin
+
+/-- **Bootstrap after a velocity gap** (rev3 L1556-1563).  For `r ≥ 2`, given
 Lemma 13 (general form) for all group sizes `r' < r` (constant `C'`), there are `A > 0` and `K` such
 that: if at time `τ` a proper nonempty set `S` of labels has `|V_i(τ) - V_j(τ)| > A B_d` for all
 `i ∈ S`, `j ∉ S`, where `B_d ≥ η + ∫_τ^{t₁} ∑|b_i|`, then `|V_i(t) - V_i(τ)| ≤ K B_d` on `[τ, t₁]`.
 
-Informal proof: `B_d ≥ η > 0`.  Split further into the components of the velocity graph at
-threshold `A B_d` refined by `S` (each of size `< r`; cross pairs, i.e. pairs in different parts,
-have `|V_i(τ) - V_j(τ)| > A B_d` — for the components this is the definition, for `S` the
-hypothesis).  Let `σ` be the last time in `[τ, t₁]` up to which the cross impulse
-`∑_{cross} N⁻¹ ∫_τ^σ |G(X_i - X_j)|` is `≤ B_d` (continuous in `σ`).  On `[τ, σ]` each part
-(reindexed by `Fin |P|`) satisfies the hypotheses of Lemma 13 with external accelerations
-`b_i + N⁻¹ ∑_{j ∉ P} G(X_i - X_j)` of `L¹` norm `≤ 2 B_d`; the induction hypothesis bounds
-`|V_i(t) - V_i(τ)| ≤ K₀ B_d`, `K₀ = 5C' + 2`.  For `A ≥ 4K₀` the cross relative positions have
-projection derivative `≥ A B_d/2` on the unit vector of `V_i(τ) - V_j(τ)`, so
-`group_pair_impulse_aux` (applied to the extension of `X_i - X_j` by the clamped velocities, which is
-differentiable on the closed interval) bounds each cross impulse by
-`N⁻¹ 4C/(A B_d ε) = 4C η²/(A B_d) ≤ 4C B_d/A`; for `A ≥ 8 C r²` the cross impulse is
-`≤ B_d/2 < B_d`, so by continuity `σ = t₁`.  Take `K = K₀`. -/
+Proof (the parts are `S` and `Sᶜ`, both of size in `[1, r)`): `B_d ≥ η > 0`; `C_m` is a common
+constant for the sizes `< r` (`group_IH_uniform`), `K = 5 C_m + 2`, `A = 4K + 16 |C| r² + 1`.  Let
+`F(σ) = ∑_{i ∈ S, j ∉ S} N⁻¹ ∫_τ^σ |G(X_i - X_j)|` (continuous, `F(τ) = 0`).  Whenever
+`F(σ) ≤ B_d`, each part satisfies on `[τ, σ]` the hypotheses of Lemma 13 with external
+accelerations `b_i + N⁻¹ ∑_{j ∉ P} G(X_i - X_j)` of `L¹` norm `≤ 2 B_d`, so
+`|V_i(t) - V_i(τ)| ≤ K B_d` there (`group_gap_velocity`); then the cross relative velocities have
+projection `≥ A B_d/2` on the unit vector of `V_i(τ) - V_j(τ)` and `group_pair_impulse_aux` gives
+`F(σ) ≤ r² N⁻¹ 4C/(A B_d ε) ≤ 4C r² B_d/A ≤ B_d/4` (`group_gap_cross_small`).  If `F > B_d/2`
+somewhere, the intermediate value theorem gives `σ` with `F(σ) = B_d/2`, contradicting
+`F(σ) ≤ B_d/4`; so `F ≤ B_d/2` on `[τ, t₁]` and the velocity bound holds on `[τ, t₁]`. -/
 theorem group_split_bootstrap_of_gap (C : ℝ) (r : ℕ) (hr : 2 ≤ r)
     (IH : ∀ r', 1 ≤ r' → r' < r → ∃ Cr', GroupMotionAt C r' Cr') :
     ∃ A K : ℝ, 0 < A ∧ ∀ N : ℕ, 1 ≤ N → ∀ ε : ℝ, 0 < ε →
@@ -486,7 +903,72 @@ theorem group_split_bootstrap_of_gap (C : ℝ) (r : ℕ) (hr : 2 ≤ r)
       ∀ S : Finset (Fin r), (∃ i₀, i₀ ∈ S) → (∃ j₀, j₀ ∉ S) →
       (∀ i ∈ S, ∀ j ∉ S, A * Bd < ‖V i τ - V j τ‖) →
       ∀ i, ∀ t ∈ Set.Icc τ t₁, ‖V i t - V i τ‖ ≤ K * Bd := by
-  sorry
+  obtain ⟨Cm, hCm0, hCm⟩ := group_IH_uniform IH
+  have hK₀ : 0 < 5 * Cm + 2 := by linarith
+  refine ⟨4 * (5 * Cm + 2) + 16 * |C| * (r : ℝ) ^ 2 + 1, 5 * Cm + 2, by positivity, ?_⟩
+  intro N hN ε hε G hGm hGodd hGb τ t₁ ht X V b hbi hb0 hXc hX hV Bd hBd S hS hSc hgap
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hη0 : 0 < ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) := Real.rpow_pos_of_pos (mul_pos hN0 hε) _
+  have hnormi : IntervalIntegrable (fun s => ∑ j, ‖b j s‖) volume τ t₁ := by
+    convert IntervalIntegrable.sum Finset.univ (fun j _ => (hbi j).norm) using 1
+    ext s; simp
+  have hI : 0 ≤ ∫ s in τ..t₁, ∑ j, ‖b j s‖ :=
+    intervalIntegral.integral_nonneg ht (fun s _ => Finset.sum_nonneg (fun j _ => norm_nonneg _))
+  have hBd0 : 0 < Bd := by linarith
+  have hηBd : ((N : ℝ) * ε) ^ (-(1 / 2 : ℝ)) ≤ Bd := by linarith
+  have hCr : 0 ≤ 16 * |C| * (r : ℝ) ^ 2 := by positivity
+  have hAK : 4 * (5 * Cm + 2) ≤ 4 * (5 * Cm + 2) + 16 * |C| * (r : ℝ) ^ 2 + 1 := by linarith
+  have hAC : 16 * C * (r : ℝ) ^ 2 ≤ 4 * (5 * Cm + 2) + 16 * |C| * (r : ℝ) ^ 2 + 1 := by
+    have : 16 * C * (r : ℝ) ^ 2 ≤ 16 * |C| * (r : ℝ) ^ 2 :=
+      mul_le_mul_of_nonneg_right (by linarith [le_abs_self C]) (by positivity)
+    linarith
+  obtain ⟨-, -, -, -, hVc⟩ := group_rebase hN hε hGm hGb ht ⟨le_rfl, ht⟩ hbi hXc hX hV
+  set F : ℝ → ℝ := fun σ =>
+    ∫ s in τ..σ, ∑ i ∈ S, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖ with hF
+  have hres : ∀ σ ∈ Set.Icc τ t₁, F σ ≤ Bd →
+      ∀ i, ∀ t ∈ Set.Icc τ σ, ‖V i t - V i τ‖ ≤ (5 * Cm + 2) * Bd := by
+    intro σ hσ hFσ
+    have hsub : Set.Icc τ σ ⊆ Set.Icc τ t₁ := Set.Icc_subset_Icc le_rfl hσ.2
+    have hsubu : Set.uIcc τ σ ⊆ Set.uIcc τ t₁ := by
+      rw [Set.uIcc_of_le hσ.1, Set.uIcc_of_le ht]; exact hsub
+    have hb' : ∫ s in τ..σ, ∑ j, ‖b j s‖ ≤ Bd := by
+      have := intervalIntegral.integral_mono_interval le_rfl hσ.1 hσ.2
+        (Filter.Eventually.of_forall (fun s => Finset.sum_nonneg (fun j _ => norm_nonneg (b j s))))
+        hnormi
+      linarith
+    exact group_gap_velocity hCm0 hCm hN hε hGm hGodd hGb hσ.1
+      (fun i => (hbi i).mono_set hsubu) (fun i => (hXc i).mono hsub)
+      (fun i t ht' => hX i t (hsub ht')) (fun i t ht' => hV i t (hsub ht')) hηBd hb' S hS hSc hFσ
+  have hsmall : ∀ σ ∈ Set.Icc τ t₁, F σ ≤ Bd → F σ ≤ Bd / 4 := by
+    intro σ hσ hFσ
+    have hsub : Set.Icc τ σ ⊆ Set.Icc τ t₁ := Set.Icc_subset_Icc le_rfl hσ.2
+    exact group_gap_cross_small hN hε hGm hGb hσ.1 (fun i => (hXc i).mono hsub)
+      (fun i => (hVc i).mono hsub) (fun i t ht' => hX i t (hsub ht')) hBd0 hηBd
+      (by positivity) hAK hAC S hgap (hres σ hσ hFσ)
+  have hcrossI : IntervalIntegrable
+      (fun s => ∑ i ∈ S, ∑ j ∈ Sᶜ, (N : ℝ)⁻¹ * ‖G (X i s - X j s)‖) volume τ t₁ := by
+    have hint := group_pair_norm_intervalIntegrable hε hGm hGb ht hXc
+    convert IntervalIntegrable.sum S (fun i _ =>
+      IntervalIntegrable.sum Sᶜ (fun j _ => (hint i j).const_mul (N : ℝ)⁻¹)) using 1
+    ext s; simp
+  have hFc : ContinuousOn F (Set.Icc τ t₁) := by
+    have h := intervalIntegral.continuousOn_primitive_interval (μ := volume)
+      ((intervalIntegrable_iff_integrableOn_Icc_of_le ht).1 hcrossI |>.mono_set
+        (by rw [Set.uIcc_of_le ht]))
+    rw [Set.uIcc_of_le ht] at h
+    exact h
+  have hF0 : F τ = 0 := intervalIntegral.integral_same
+  have hall : ∀ σ ∈ Set.Icc τ t₁, F σ ≤ Bd / 2 := by
+    intro σ hσ
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨σ', hσ', hFσ'⟩ := intermediate_value_Icc hσ.1
+      (hFc.mono (Set.Icc_subset_Icc le_rfl hσ.2)) ⟨by rw [hF0]; linarith, hcon.le⟩
+    have hσ'' : σ' ∈ Set.Icc τ t₁ := ⟨hσ'.1, hσ'.2.trans hσ.2⟩
+    have := hsmall σ' hσ'' (by rw [hFσ']; linarith)
+    rw [hFσ'] at this
+    linarith
+  exact hres t₁ ⟨ht, le_rfl⟩ ((hall t₁ ⟨ht, le_rfl⟩).trans (by linarith))
 
 /-- **Bootstrap after the split** (rev3 L1556-1563): for `r ≥ 2`, given Lemma 13 for all sizes
 `r' < r`, there are `A ≥ 0` and `K` such that if at time `τ` some velocity difference is

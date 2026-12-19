@@ -4,6 +4,8 @@ public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
+public import CoulombCutoff.Long.S5Paths.SlowPartnersHalfAux
+public import CoulombCutoff.Long.S5Paths.ImpulseMarksAux
 
 /-!
 # rev3 §5.4: slow encounters of a possible partner (node B.5.9)
@@ -30,8 +32,9 @@ the time integral and kept there; `C` of the kernel is the comparison constant `
 are made explicit (the start is reached before the stop).
 
 Main declarations: `slowKernel`, `slowEvent`, `slow_partners_local`, `slow_partners_global` (leaves), `slow_partners_excluded`,
-`slow_kernel_bounds`, `impulseEvent`, `impulse_below_V_det`, `impulse_below_V_marks`,
-`slow_partners_half` (leaves), `impulse_below_V_fixed`, `impulse_below_V`.
+`slow_kernel_bounds` (leaf), `impulseEvent`, `impulse_pair_dom` (leaf), `impulse_below_V_det`,
+`slowKernel_mono_LJ`, `slowKernel_measurable`, `impulse_below_V_marks`,
+`slow_partners_half`, `impulse_below_V_fixed`, `impulse_below_V`.
 The union over the `O(N²)` starts and `eq:transfer` are `initialLaw_scale_union`
 (`SlowPartnersAux`).
 -/
@@ -608,7 +611,7 @@ noncomputable def slowRowSum (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (
   ∑ k ∈ Finset.univ.erase j, slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U)
     ((rangeOf β).Sslow β N H U) ((rangeOf β).bsc N) Ck (Z j) (Z k)
 
-/-- **Domination by the kernel `B`** (rev3 L1776-1786; B.5.9; deterministic leaf, risk H): there
+/-- **Domination by the kernel `B`** (rev3 L1776-1786; B.5.9; deterministic): there
 are a kernel constant `C_k ≥ 1` and `C_dom > 0` such that up to the stop, for every possible
 partner `j` of `i` without a very slow encounter, the impulse below `V` is at most `C_dom` times the
 row sum of `slowKernel` (constant `C_k`) at the marks `Φ_a(Z₀)`.
@@ -642,11 +645,83 @@ def ImpulseBelowVDetStatement : Prop :=
           Z₀ U H a LJ ts j ≤
         Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j
 
-/-- rev3 L1776-1786 (B.5.9), deterministic leaf; see `ImpulseBelowVDetStatement` (risk H). -/
-theorem impulse_below_V_det : ImpulseBelowVDetStatement := by
+/-- The impulse of `G/N` received by `j` from the single particle `k` on `[a, min(a + L_J, ts)]`
+at relative speed `< V` (one summand of `PathData.impulseBelowV`). -/
+noncomputable def PathData.pairImpulseBelowV {N : ℕ} (pd : PathData N) (Z₀ : Config N)
+    (U H a LJ ts : ℝ) (j k : Fin N) : ℝ :=
+  ∫ s in a..(min (a + LJ) ts),
+    if ‖(pd.Φ s Z₀ j).2 - (pd.Φ s Z₀ k).2‖ < (rangeOf pd.β).Vcut N H U then
+      (N : ℝ)⁻¹ * ‖pd.Kε ((pd.Φ s Z₀ j).1 - (pd.Φ s Z₀ k).1) -
+        farKernelLong pd.χ pd.Kε ((rangeOf pd.β).bsc N)
+          ((pd.Φ s Z₀ j).1 - (pd.Φ s Z₀ k).1)‖ else 0
+
+/-- `impulseBelowV` is the sum over `k ≠ j` of the pair impulses `pairImpulseBelowV`. -/
+theorem PathData.impulseBelowV_eq_sum {N : ℕ} (pd : PathData N) (Z₀ : Config N)
+    (U H a LJ ts : ℝ) (j : Fin N) :
+    pd.impulseBelowV Z₀ U H a LJ ts j =
+      ∑ k ∈ Finset.univ.erase j, pd.pairImpulseBelowV Z₀ U H a LJ ts j k := rfl
+
+/-- **Domination of one pair impulse by the kernel** (rev3 L1776-1786; B.5.9; deterministic leaf,
+risk H): the per-pair form of `ImpulseBelowVDetStatement`, for every `k ≠ j`
+`∫_J 1_{|v_j - v_k| < V} N⁻¹ |G(x_j - x_k)| ≤ C_dom B(z_j, z_k)`, `B = slowKernel` with constant
+`C_k` at the marks `z = Φ_a(Z₀)`, `G = K_ε - K_far = χ(2|·|/b) K_ε`.
+
+Informal proof (rev3 L1776-1786).  (1) Errors: up to the stop `d(Z_j(t), φ_{t,0} Z_j(0)) ≤ C_s η`
+(`BeforeStop`) and the reference flow is `Lip`-Lipschitz on `[0, T]` (`hasLip`, composition
+`φ_{t,a} ∘ φ_{a,0} = φ_{t,0}`), so `|e_j(s)| ≤ C_e η`, `C_e = (1 + Lip) C_s`, on `J ∩ [a, ts]`
+(as in `multAux_encounter_dist`).  (2) Kernel: `G(x) = 0` for `|x| ≥ b/2` (`χ` supported in
+`[0, 1]`) and `|G(x)| ≤ |K_ε(x)| ≤ C |x|⁻²` (`IsCutoffKernel`).  (3) Far times
+`|x_j - x_k| ≥ C' H η`: `|Y_{s-a}| ≤ |x| + 2 C_e η ≤ C_k b` and `Hη + |Y_{s-a}| ≤ C |x|`, so the
+integrand is `≤ C N⁻¹ 1_{Hη ≤ b, |Y| ≤ C_k b} (Hη + |Y_{s-a}|)⁻²` (if `Hη > b` then
+`|x| ≥ C'Hη > b/2` and `G = 0`); integrate over `s - a ∈ [0, L_J]`: the first term of `B`.
+(4) Near times `|x_j - x_k| < C' H η`: then `min_J |Y| ≤ (C' + 2C_e) H η ≤ C_k H η` and, at such a
+time with `|v_j - v_k| < V`, `d(z_j, z_k) ≤ 2 Lip (2 C_e η + C' H η + V) ≤ C_k V`; no very slow
+encounter (`¬ VerySlow`, comparison constant `C_c`) gives `d(z_j, z_k) > C_c S`, the relative
+speed at contact is `≳ d(z_j, z_k)`, contacts are sustained approaches (`contact_speed_stable`),
+and `impulse_of_speed` bounds the impulse of the `O(1)` contacts by `C η²/max(S, d)`: the second
+term of `B`.  Caveat (why risk H): step (4) needs the near zone `|Y| ≤ (C' + 2C_e) H η` to be
+inside the very slow zone `|Y| ≤ C_c H η`, i.e. `C_c H ≥ C' + 2 C_e`; the paper takes the
+comparison constant `C` large (depending on `C_s` and the data), while here `C_c ≥ 1` is arbitrary
+and `H = 1` on the global scales.  If this fails, the statement has to be read with `C_c` large. -/
+def ImpulsePairDomStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∃ Ck Cdom : ℝ, 1 ≤ Ck ∧ 0 < Cdom ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ U H a LJ ts : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ts ≤ T →
+    ∀ Z₀ : Config N,
+      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+        B Cs ts Z₀ →
+    ∀ i j : Fin N,
+      j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).partners
+        Z₀ Cc U H a LJ i →
+      ¬ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).VerySlow
+        Z₀ Cc U H a LJ j →
+    ∀ k : Fin N, k ≠ j →
+      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+          PathData N).pairImpulseBelowV Z₀ U H a LJ ts j k ≤
+        Cdom * slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U) ((rangeOf β).Sslow β N H U)
+          ((rangeOf β).bsc N) Ck (Φ a Z₀ j) (Φ a Z₀ k)
+
+/-- rev3 L1776-1786 (B.5.9); see `ImpulsePairDomStatement` (deterministic leaf, risk H). -/
+theorem impulse_pair_dom : ImpulsePairDomStatement := by
   sorry
 
-/-- **Large kernel row sums are rare** (rev3 L1786-1803; B.5.9; probabilistic leaf, risk M):
+/-- rev3 L1776-1786 (B.5.9); see `ImpulseBelowVDetStatement`: sum the per-pair domination
+`impulse_pair_dom` over `k ≠ j`. -/
+theorem impulse_below_V_det : ImpulseBelowVDetStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  obtain ⟨Ck, Cdom, hCk, hCdom, hpair⟩ :=
+    impulse_pair_dom ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
+  refine ⟨Ck, Cdom, hCk, hCdom, ?_⟩
+  intro f φ N Kε hS Φ hΦ U H a LJ ts hs hats htsT Z₀ hstop i j hj hslow
+  rw [PathData.impulseBelowV_eq_sum, slowRowSum, Finset.mul_sum]
+  exact Finset.sum_le_sum fun k hk =>
+    hpair f φ N Kε hS Φ hΦ U H a LJ ts hs hats htsT Z₀ hstop i j hj hslow k
+      (Finset.ne_of_mem_erase hk)
+
+/-- **Large kernel row sums are rare** (rev3 L1786-1803; B.5.9; probabilistic):
 for any kernel constant `C_k ≥ 1` and `C_dom > 0`, up to the stop, at a fixed start `(U, H, a)`, more
 than `C_c ℳ/2` possible partners `j` of some `i` with `C_dom ∑_{k ≠ j} B(z_j, z_k) > C_c L^{-δ/4} ξ`
 (marks `z = Φ_a(Z₀)`) occur with `initialLaw`-measure `≤ C N^{-D}`.
@@ -679,11 +754,688 @@ def ImpulseBelowVMarksStatement : Prop :=
                   Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
-/-- rev3 L1786-1803 (B.5.9), probabilistic leaf; see `ImpulseBelowVMarksStatement` (risk M). -/
-theorem impulse_below_V_marks : ImpulseBelowVMarksStatement := by
-  sorry
+/-- `slowKernel` is symmetric (`|Y_s|` and `d(z, z')` are). -/
+theorem slowKernel_symm (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (N : ℕ) (a LJ H V S b Cc : ℝ)
+    (z z' : Phase) :
+    slowKernel φ β N a LJ H V S b Cc z z' = slowKernel φ β N a LJ H V S b Cc z' z := by
+  have h1 : phaseDist z z' = phaseDist z' z := by
+    unfold phaseDist; rw [norm_sub_rev z.1, norm_sub_rev z.2]
+  have h2 : ∀ s : ℝ, ‖refPos φ a s z - refPos φ a s z'‖ = ‖refPos φ a s z' - refPos φ a s z‖ :=
+    fun s => norm_sub_rev _ _
+  unfold slowKernel
+  simp only [h1, h2]
 
-/-- **Very slow partners, half budget** (rev3 L1752-1771; B.5.9; probabilistic leaf, risk M): as
+/-- `slowKernel ≥ 0` for `L_J ≥ 0`, `H ≥ 0`. -/
+theorem slowKernel_nonneg (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (N : ℕ) {a LJ H : ℝ}
+    (V S b Cc : ℝ) (hLJ : 0 ≤ LJ) (hH : 0 ≤ H) (z z' : Phase) :
+    0 ≤ slowKernel φ β N a LJ H V S b Cc z z' := by
+  have hη : 0 ≤ etaScale β N := by unfold etaScale cutoffScale; positivity
+  unfold slowKernel
+  refine add_nonneg (mul_nonneg (by positivity)
+    (intervalIntegral.integral_nonneg hLJ fun s _ => ?_))
+    (mul_nonneg (by positivity) ?_)
+  · split_ifs
+    · exact Real.rpow_nonneg (by positivity) _
+    · exact le_rfl
+  · split_ifs
+    · have : 0 ≤ phaseDist z z' := by unfold phaseDist; positivity
+      exact one_div_nonneg.2 (this.trans (le_max_right _ _))
+    · exact le_rfl
+
+/-- The integrand of the first term of `slowKernel` is measurable in `s` and bounded by
+`(H η)^{-2}` (for `H η > 0`; the reference flow is jointly continuous). -/
+theorem slowKernel_integrand_bound {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (hω : ω = 1 ∨ ω = -1) {a H : ℝ} (b Cc : ℝ)
+    (hHη : 0 < H * etaScale β N) (z z' : Phase) :
+    Measurable (fun s : ℝ => if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b
+        then (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0) ∧
+      ∀ s, 0 ≤ (if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b
+        then (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0) ∧
+      (if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b
+        then (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0) ≤
+        (H * etaScale β N) ^ (-(2 : ℝ)) := by
+  have hc := IsVlasovCharacteristic.continuous hω hS.sol hS.char
+  have hY : Continuous (fun s : ℝ => ‖refPos φ a s z - refPos φ a s z'‖) := by
+    unfold refPos
+    have h1 : Continuous (fun s : ℝ => φ (a + s) a z) :=
+      hc.comp (by fun_prop : Continuous fun s : ℝ => (a + s, a, z))
+    have h2 : Continuous (fun s : ℝ => φ (a + s) a z') :=
+      hc.comp (by fun_prop : Continuous fun s : ℝ => (a + s, a, z'))
+    exact ((continuous_fst.comp h1).sub (continuous_fst.comp h2)).norm
+  refine ⟨Measurable.ite ((MeasurableSet.const _).inter
+    (measurableSet_le hY.measurable measurable_const)) ?_ measurable_const, fun s => ?_⟩
+  · exact ((continuous_const.add hY).rpow_const (fun s => Or.inl
+      (add_pos_of_pos_of_nonneg hHη (norm_nonneg _)).ne')).measurable
+  · split_ifs
+    · exact ⟨Real.rpow_nonneg (by positivity) _, Real.rpow_le_rpow_of_nonpos hHη
+        (le_add_of_nonneg_right (norm_nonneg _)) (by norm_num)⟩
+    · exact ⟨le_rfl, Real.rpow_nonneg hHη.le _⟩
+
+/-- **`slowKernel` is monotone in `L_J`**: for `0 ≤ L_J ≤ L_J'` (and `H > 0`)
+`B_{L_J} ≤ B_{L_J'}`: the first term is `N⁻¹ ∫_0^{L_J}` of a nonnegative integrand, bounded by
+`(H η)^{-2}` and measurable (`slowKernel_integrand_bound`), hence interval integrable on
+`[0, L_J']` (`intervalIntegral.integral_mono_interval`); in the second term the condition
+`∃ s ∈ [0, L_J], …` is monotone in `L_J`. -/
+theorem slowKernel_mono_LJ {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (hω : ω = 1 ∨ ω = -1) {a LJ LJ' H : ℝ}
+    (V S b Cc : ℝ) (hH : 0 < H) (h0 : 0 ≤ LJ) (hle : LJ ≤ LJ') (z z' : Phase) :
+    slowKernel φ β N a LJ H V S b Cc z z' ≤ slowKernel φ β N a LJ' H V S b Cc z z' := by
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hη : 0 < etaScale β N := by
+    unfold etaScale cutoffScale
+    exact Real.rpow_pos_of_pos (mul_pos hN0 (Real.rpow_pos_of_pos hN0 _)) _
+  have hHη : 0 < H * etaScale β N := mul_pos hH hη
+  obtain ⟨hgm, hgb⟩ := slowKernel_integrand_bound hS hω (a := a) b Cc hHη z z'
+  unfold slowKernel
+  refine add_le_add (mul_le_mul_of_nonneg_left ?_ (by positivity))
+    (mul_le_mul_of_nonneg_left ?_ (by positivity))
+  · have hgi : IntervalIntegrable (fun s : ℝ =>
+        if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b
+        then (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0)
+        volume 0 LJ' := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (h0.trans hle)]
+      refine Integrable.mono' (g := fun _ => (H * etaScale β N) ^ (-(2 : ℝ)))
+        (integrable_const _) hgm.aestronglyMeasurable (Filter.Eventually.of_forall (fun s => ?_))
+      rw [Real.norm_eq_abs, abs_of_nonneg (hgb s).1]
+      exact (hgb s).2
+    exact intervalIntegral.integral_mono_interval le_rfl h0 hle
+      (Filter.Eventually.of_forall (fun s => (hgb s).1)) hgi
+  · have hd : 0 ≤ phaseDist z z' := by unfold phaseDist; positivity
+    split_ifs with h1 h2 h2
+    · exact le_rfl
+    · exact absurd ⟨h1.1, h1.2.imp fun s hs => ⟨⟨hs.1.1, hs.1.2.trans hle⟩, hs.2⟩⟩ h2
+    · exact one_div_nonneg.2 (hd.trans (le_max_right _ _))
+    · exact le_rfl
+
+/-- **Measurability of `slowKernel`**: `(z, z') ↦ B(z, z')` is measurable.  The integrand of the
+first term is jointly measurable in `((z, z'), s)` (indicator of a measurable set times a
+measurable function, the reference flow being jointly continuous,
+`IsVlasovCharacteristic.continuous`), so its integrals over `Ioc 0 L_J` and `Ioc L_J 0` are
+measurable (`MeasureTheory.StronglyMeasurable.integral_prod_right'`); the second term is a
+constant times the indicator of a closed set (`isClosed_exists_refPos_le_loc`) times the
+continuous `1/max(S, d(z, z'))`. -/
+theorem slowKernel_measurable {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (hω : ω = 1 ∨ ω = -1) (a LJ H V S b Cc : ℝ) :
+    Measurable (Function.uncurry (slowKernel φ β N a LJ H V S b Cc)) := by
+  have hc := IsVlasovCharacteristic.continuous hω hS.sol hS.char
+  have hY : Continuous (fun p : (Phase × Phase) × ℝ =>
+      ‖refPos φ a p.2 p.1.1 - refPos φ a p.2 p.1.2‖) := by
+    unfold refPos
+    have h1 : Continuous (fun p : (Phase × Phase) × ℝ => φ (a + p.2) a p.1.1) :=
+      hc.comp (by fun_prop : Continuous fun p : (Phase × Phase) × ℝ => (a + p.2, a, p.1.1))
+    have h2 : Continuous (fun p : (Phase × Phase) × ℝ => φ (a + p.2) a p.1.2) :=
+      hc.comp (by fun_prop : Continuous fun p : (Phase × Phase) × ℝ => (a + p.2, a, p.1.2))
+    exact ((continuous_fst.comp h1).sub (continuous_fst.comp h2)).norm
+  have hF : StronglyMeasurable (fun p : (Phase × Phase) × ℝ =>
+      if H * etaScale β N ≤ b ∧ ‖refPos φ a p.2 p.1.1 - refPos φ a p.2 p.1.2‖ ≤ Cc * b then
+        (H * etaScale β N + ‖refPos φ a p.2 p.1.1 - refPos φ a p.2 p.1.2‖) ^ (-(2 : ℝ))
+      else 0) :=
+    (Measurable.ite ((MeasurableSet.const _).inter
+      (measurableSet_le hY.measurable measurable_const))
+      ((measurable_const.add hY.measurable).pow_const _) measurable_const).stronglyMeasurable
+  have hI : Measurable (fun q : Phase × Phase => ∫ s in (0 : ℝ)..LJ,
+      (if H * etaScale β N ≤ b ∧ ‖refPos φ a s q.1 - refPos φ a s q.2‖ ≤ Cc * b then
+        (H * etaScale β N + ‖refPos φ a s q.1 - refPos φ a s q.2‖) ^ (-(2 : ℝ)) else 0)) :=
+    ((hF.integral_prod_right' (ν := volume.restrict (Set.Ioc (0 : ℝ) LJ))).sub
+      (hF.integral_prod_right' (ν := volume.restrict (Set.Ioc LJ (0 : ℝ))))).measurable
+  have hd : Continuous (fun q : Phase × Phase => phaseDist q.1 q.2) := by
+    unfold phaseDist; fun_prop
+  have hex := isClosed_exists_refPos_le_loc hω hS.sol hS.char a LJ (Cc * H * etaScale β N)
+  have hII : Measurable (fun q : Phase × Phase =>
+      (if phaseDist q.1 q.2 ≤ Cc * V ∧ ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+          ‖refPos φ a s q.1 - refPos φ a s q.2‖ ≤ Cc * H * etaScale β N then
+        1 / max S (phaseDist q.1 q.2) else 0)) :=
+    Measurable.ite ((isClosed_le hd continuous_const).measurableSet.inter hex.measurableSet)
+      (measurable_const.div (measurable_const.max hd.measurable)) measurable_const
+  exact (hI.const_mul _).add (hII.const_mul _)
+
+/-- For `e > 0` and any `A`, eventually `A ≤ L^e`. -/
+theorem lScale_rpow_eventually {e : ℝ} (he : 0 < e) (A : ℝ) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → A ≤ lScale N ^ e := by
+  have h1 : Filter.Tendsto (fun x : ℝ => x ^ (e / 42)) Filter.atTop Filter.atTop :=
+    tendsto_rpow_atTop (by positivity)
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.1
+    ((h1.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop A)
+  refine ⟨N₀, fun N hN => ?_⟩
+  have e' : lScale N ^ e = (N : ℝ) ^ (e / 42) := by
+    unfold lScale; rw [← Real.rpow_mul (Nat.cast_nonneg N)]; congr 1; ring
+  rw [e']; exact hN₀ N hN
+
+open Classical in
+/-- **Lemma `delete` for the kernel `B`** (rev3 L1786-1803): with `y = L^{δ/4} ≥ 1`,
+`K₁ ≤ y²`, `λ = C_dom y²/(C_c ξ)`, if `λ B` satisfies the hypotheses of `delete_rows_rare` (with the
+integral bound `(1 + C_g) max(C_kb, 0) · 2 L^{-δ} ξ` for `N ∫ B dμ`) then more than `C_c ℳ/2`
+labels `j` with `C_dom ∑_{k ≠ j} B(z_j, z_k) > C_c L^{-δ/4} ξ` occur with probability
+`≤ e^{-c P_* log N}`, `P_* = C_c ℳ/(2 C_d)`. -/
+theorem slow_rows_delete {N : ℕ} (hN : 2 ≤ N) {μ : Measure Phase} [IsProbabilityMeasure μ]
+    {G : Phase → Phase → ℝ} (hGm : Measurable (Function.uncurry G))
+    (hGs : ∀ z z', G z z' = G z' z) (hG0 : ∀ z z', 0 ≤ G z z')
+    {θ σ₀ cd Cd C₁ Cc Cdom Cg Ckb ξ M : ℝ} (hθ : θ = deltaPath / 168) (hσ₀ : 0 < σ₀)
+    (hCd : 1 ≤ Cd) (hCc : 1 ≤ Cc)
+    (hCdom : 0 < Cdom) (hCg : 0 < Cg) (hξ : 0 < ξ)
+    (hC₁ : C₁ = (1 + Cg) * (2 * Cdom * max Ckb 0 / Cc))
+    (hK₁ : 2 * Cdom * max Ckb 0 / Cc ≤ lScale N ^ (deltaPath / 2))
+    (hPstar : (N : ℝ) ^ θ ≤ Cc * M / (2 * Cd))
+    (hsup : ∀ z z', G z z' ≤ max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * ξ)))
+    (hint : ∀ z, (N : ℝ) * ∫ z', G z z' ∂μ ≤
+      (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * ξ))))
+    (hdel : ∀ K : Phase → Phase → ℝ, Measurable (Function.uncurry K) →
+      (∀ z z', K z z' = K z' z) → (∀ z z', 0 ≤ K z z' ∧ K z z' ≤ 2) →
+      (∀ z, (N : ℝ) * ∫ z', K z z' ∂μ ≤ C₁ * (N : ℝ) ^ σ₀) →
+      ∀ Pstar : ℝ, (N : ℝ) ^ θ ≤ Pstar →
+        Measure.pi (fun _ : Fin N => μ)
+            {Z | Cd * Pstar < ((Finset.univ.filter (fun j : Fin N =>
+              (N : ℝ) ^ θ < ∑ k ∈ Finset.univ.erase j, K (Z j) (Z k))).card : ℝ)} ≤
+          ENNReal.ofReal (Real.exp (-(cd * Pstar * Real.log N)))) :
+    Measure.pi (fun _ : Fin N => μ)
+        {Z | Cc / 2 * M < ((Finset.univ.filter (fun j : Fin N =>
+          Cc * lScale N ^ (-(deltaPath / 4)) * ξ <
+            Cdom * ∑ k ∈ Finset.univ.erase j, G (Z j) (Z k))).card : ℝ)} ≤
+      ENNReal.ofReal (Real.exp (-(cd * (Cc * M / (2 * Cd)) * Real.log N))) := by
+  have hL : 1 < lScale N := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  set y : ℝ := lScale N ^ (deltaPath / 4) with hy
+  have hy1 : 1 ≤ y := Real.one_le_rpow hL.le (by unfold deltaPath; norm_num)
+  have hy0 : 0 < y := by linarith
+  have hy2 : lScale N ^ (deltaPath / 2) = y ^ 2 := by
+    rw [hy, ← Real.rpow_natCast, ← Real.rpow_mul hL0.le]; congr 1; push_cast; ring
+  have hy4 : lScale N ^ (-deltaPath) = (y ^ 4)⁻¹ := by
+    rw [hy, ← Real.rpow_natCast, ← Real.rpow_mul hL0.le, ← Real.rpow_neg hL0.le]
+    congr 1; push_cast; ring
+  have hy1' : lScale N ^ (-(deltaPath / 4)) = y⁻¹ := by rw [hy, Real.rpow_neg hL0.le]
+  have hNθ : (N : ℝ) ^ θ = y := by
+    have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
+      unfold lScale; rw [← Real.rpow_mul hN0.le]; norm_num
+    rw [hNL, ← Real.rpow_mul hL0.le, hθ, hy]; congr 1; ring
+  set K₁ : ℝ := 2 * Cdom * max Ckb 0 / Cc with hK₁def
+  have hK₁0 : 0 ≤ K₁ := by positivity
+  rw [hy2] at hK₁
+  rw [hy4] at hsup hint
+  rw [hy1']
+  set lam : ℝ := Cdom * y ^ 2 / (Cc * ξ) with hlam
+  have hlam0 : 0 < lam := by positivity
+  have hCc0 : 0 < Cc := by linarith
+  have hmain : lam * (max Ckb 0 * (2 * ((y ^ 4)⁻¹ * ξ))) = K₁ / y ^ 2 := by
+    rw [hlam, hK₁def]; field_simp
+  have hK₁y : K₁ / y ^ 2 ≤ 1 := (div_le_one (by positivity)).2 hK₁
+  have hK₁y' : K₁ / y ^ 2 ≤ K₁ := div_le_self hK₁0 (by nlinarith)
+  set K : Phase → Phase → ℝ := fun z z' => lam * G z z' with hKdef
+  have hKm : Measurable (Function.uncurry K) := hGm.const_mul lam
+  have hKs : ∀ z z', K z z' = K z' z := fun z z' => by simp only [hKdef, hGs z z']
+  have hKb : ∀ z z', 0 ≤ K z z' ∧ K z z' ≤ 2 := fun z z' => by
+    refine ⟨mul_nonneg hlam0.le (hG0 z z'), ?_⟩
+    have := mul_le_mul_of_nonneg_left (hsup z z') hlam0.le
+    simp only [hKdef]; linarith
+  have hKi : ∀ z, (N : ℝ) * ∫ z', K z z' ∂μ ≤ C₁ * (N : ℝ) ^ σ₀ := fun z => by
+    have e : (N : ℝ) * ∫ z', K z z' ∂μ = lam * ((N : ℝ) * ∫ z', G z z' ∂μ) := by
+      simp only [hKdef]; rw [integral_const_mul]; ring
+    have h1 := mul_le_mul_of_nonneg_left (hint z) hlam0.le
+    have h2 : lam * ((1 + Cg) * (max Ckb 0 * (2 * ((y ^ 4)⁻¹ * ξ)))) = (1 + Cg) * (K₁ / y ^ 2) := by
+      rw [← hmain]; ring
+    have h3 : (1 : ℝ) ≤ (N : ℝ) ^ σ₀ :=
+      Real.one_le_rpow (by exact_mod_cast (by omega : 1 ≤ N)) hσ₀.le
+    rw [e]
+    refine h1.trans ?_
+    rw [h2, hC₁]
+    have h4 : 0 ≤ (1 + Cg) * K₁ := by positivity
+    calc (1 + Cg) * (K₁ / y ^ 2) ≤ (1 + Cg) * K₁ :=
+          mul_le_mul_of_nonneg_left hK₁y' (by linarith)
+      _ ≤ (1 + Cg) * K₁ * (N : ℝ) ^ σ₀ := le_mul_of_one_le_right h4 h3
+  refine le_trans (measure_mono ?_) (hdel K hKm hKs hKb hKi _ hPstar)
+  intro Z hZ
+  have hZ' : Cc / 2 * M < ((Finset.univ.filter (fun j : Fin N =>
+      Cc * y⁻¹ * ξ < Cdom * ∑ k ∈ Finset.univ.erase j, G (Z j) (Z k))).card : ℝ) := hZ
+  show Cd * (Cc * M / (2 * Cd)) < ((Finset.univ.filter (fun j : Fin N =>
+      (N : ℝ) ^ θ < ∑ k ∈ Finset.univ.erase j, K (Z j) (Z k))).card : ℝ)
+  have hCdM : Cd * (Cc * M / (2 * Cd)) = Cc / 2 * M := by field_simp
+  rw [hCdM]
+  refine hZ'.trans_le ?_
+  rw [Nat.cast_le]
+  refine Finset.card_le_card ?_
+  intro j hj'
+  rw [Finset.mem_filter] at hj' ⊢
+  refine ⟨hj'.1, ?_⟩
+  have hj := hj'.2
+  have hsum : ∑ k ∈ Finset.univ.erase j, K (Z j) (Z k) =
+      (Cdom * ∑ k ∈ Finset.univ.erase j, G (Z j) (Z k)) * (y ^ 2 / (Cc * ξ)) := by
+    simp only [hKdef]; rw [← Finset.mul_sum, hlam]; ring
+  have hyy : y = (Cc * y⁻¹ * ξ) * (y ^ 2 / (Cc * ξ)) := by field_simp
+  rw [hNθ, hsum]
+  calc y = (Cc * y⁻¹ * ξ) * (y ^ 2 / (Cc * ξ)) := hyy
+    _ < _ := mul_lt_mul_of_pos_right hj (by positivity)
+
+/-- The kernel quantities of the hypotheses of `slow_rows_step` at the scale `(U, H, a, L_J)`:
+`G = slowKernel` with `V`, `S`, `b` of the scale and comparison constant `C_k`. -/
+noncomputable abbrev slowKernelAt (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (N : ℕ) (a LJ H U Ck : ℝ) :
+    Phase → Phase → ℝ :=
+  slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U) ((rangeOf β).Sslow β N H U) ((rangeOf β).bsc N)
+    Ck
+
+open Classical in
+/-- **The common step of `impulse_below_V_marks`** (rev3 L1786-1803): at a scale `(U, H, a, L_J)`
+and for a probability law `μ` with `N ∫ B dμ ≤ (1 + C_g) max(C_kb, 0) 2 L^{-δ} ξ`, more than
+`C_c ℳ/2` labels with `C_dom ∑_k B > C_c L^{-δ/4} ξ` occur with `μ^{⊗N}`-probability
+`≤ e^{-c P_* log N}`, `P_* = C_c ℳ/(2 C_d)` (`slow_kernel_exp`, `slow_rows_delete`). -/
+theorem slow_rows_step {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Δ Ck Ckb θ σ₀ cd Cd C₁ Cc Cdom U H a : ℝ}
+    (hθ : θ = deltaPath / 168) (hσ₀ : 0 < σ₀) (hCd1 : 1 ≤ Cd) (hCc : 1 ≤ Cc) (hCdom : 0 < Cdom)
+    (hC₁ : C₁ = (1 + Cg) * (2 * Cdom * max Ckb 0 / Cc))
+    (hK₁ : 2 * Cdom * max Ckb 0 / Cc ≤ lScale N ^ (deltaPath / 2))
+    (h6 : 2 * Cd ≤ lScale N ^ (4 - deltaPath / 4))
+    (hsupB : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' → ∀ z z',
+      |slowKernelAt φ β N a LJ' H U Ck z z'| ≤
+        Ckb * (((N : ℝ) * H * etaScale β N ^ 2)⁻¹ +
+          etaScale β N ^ 2 / (rangeOf β).Sslow β N H U))
+    (hdel : ∀ μ : Measure Phase, IsProbabilityMeasure μ → ∀ K : Phase → Phase → ℝ,
+      Measurable (Function.uncurry K) → (∀ z z', K z z' = K z' z) →
+      (∀ z z', 0 ≤ K z z' ∧ K z z' ≤ 2) →
+      (∀ z, (N : ℝ) * ∫ z', K z z' ∂μ ≤ C₁ * (N : ℝ) ^ σ₀) →
+      ∀ Pstar : ℝ, (N : ℝ) ^ θ ≤ Pstar →
+        Measure.pi (fun _ : Fin N => μ)
+            {Z | Cd * Pstar < ((Finset.univ.filter (fun j : Fin N =>
+              (N : ℝ) ^ θ < ∑ k ∈ Finset.univ.erase j, K (Z j) (Z k))).card : ℝ)} ≤
+          ENNReal.ofReal (Real.exp (-(cd * Pstar * Real.log N))))
+    (LJ' : ℝ) (hs' : IsPathScale (rangeOf β) N T Δ U H a LJ') (μ : Measure Phase)
+    (hμ : IsProbabilityMeasure μ)
+    (hint : ∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z' ∂μ ≤
+        (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)))) :
+    Measure.pi (fun _ : Fin N => μ)
+        {Z | Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+          Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+            Cdom * slowRowSum φ β N a LJ' H U Ck Z j)).card : ℝ)} ≤
+      ENNReal.ofReal (Real.exp (-(cd * (Cc * (rangeOf β).Mcal N H U / (2 * Cd)) *
+        Real.log N))) := by
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hCg : 0 < Cg := hP.moll_const.1
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hNθ : (N : ℝ) ^ θ = lScale N ^ (deltaPath / 4) := by
+    have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
+      unfold lScale; rw [← Real.rpow_mul hN0.le]; norm_num
+    rw [hNL, ← Real.rpow_mul hL0.le, hθ]; congr 1; ring
+  obtain ⟨hξ, hH0, -, hY⟩ := slow_kernel_exp hP.β_mem hN2 hs'
+  have hLJ'0 : 0 ≤ LJ' := by
+    rcases hs' with ⟨-, -, rfl, -⟩ | ⟨-, -, -, -, h0, -⟩
+    · exact hP.T_pos.le
+    · exact h0
+  have hM4 := Mcal_ge_four (β := β) hN2 hs'
+  have hY0 : 0 ≤ ((N : ℝ) * H * etaScale β N ^ 2)⁻¹ +
+      etaScale β N ^ 2 / (rangeOf β).Sslow β N H U := by
+    have : 0 ≤ (rangeOf β).Sslow β N H U := by
+      unfold PathRange.Sslow etaScale cutoffScale; positivity
+    have : 0 ≤ etaScale β N := by unfold etaScale cutoffScale; positivity
+    positivity
+  have hsup : ∀ z z', slowKernelAt φ β N a LJ' H U Ck z z' ≤
+      max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)) := fun z z' =>
+    (le_abs_self _).trans ((hsupB LJ' hs' z z').trans
+      ((mul_le_mul_of_nonneg_right (le_max_left _ _) hY0).trans
+        (mul_le_mul_of_nonneg_left hY (le_max_right _ _))))
+  have hPstar : (N : ℝ) ^ θ ≤ Cc * (rangeOf β).Mcal N H U / (2 * Cd) := by
+    rw [hNθ, le_div_iff₀ (by positivity)]
+    have e : lScale N ^ (deltaPath / 4) * lScale N ^ (4 - deltaPath / 4) =
+        lScale N ^ (4 : ℝ) := by
+      rw [← Real.rpow_add hL0]; congr 1; ring
+    have hy0 : 0 ≤ lScale N ^ (deltaPath / 4) := (Real.rpow_pos_of_pos hL0 _).le
+    have hM0 : 0 ≤ (rangeOf β).Mcal N H U := (Real.rpow_nonneg hL0.le _).trans hM4
+    nlinarith [mul_le_mul_of_nonneg_left h6 hy0]
+  exact slow_rows_delete hN2 (slowKernel_measurable hS hω a LJ' H _ _ _ Ck)
+    (slowKernel_symm φ β N a LJ' H _ _ _ Ck) (slowKernel_nonneg φ β N _ _ _ Ck hLJ'0 hH0.le)
+    hθ hσ₀ hCd1 hCc hCdom hCg hξ hC₁ hK₁ hPstar hsup hint (hdel μ hμ)
+
+open Classical in
+/-- **Global scales of `impulse_below_V_marks`** (rev3 L1748-1750, L1786-1803): at a start
+`(U, H, a)` of a global scale (`a = 0`, `H = 1`, `L_J = T`) the marks `Φ_0 Z₀ = Z₀` are i.i.d.
+`f_in dz`; `slow_rows_step` with the integral bound from `initial_integral_le` gives probability
+`≤ N^{-D}`. -/
+theorem impulse_marks_global {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    (hΦ : IsParticleFlow Kε Φ) {Δ Ck Ckb cd Cd Cc Cdom D U H a : ℝ}
+    (hcd : 0 < cd) (hCd1 : 1 ≤ Cd) (hCc : 1 ≤ Cc)
+    (h7 : 2 * Cd * D / cd ≤ lScale N ^ (4 : ℝ))
+    (hKB : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' →
+      (∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z'
+          ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) ≤
+        Ckb * (H * (rangeOf β).bsc N + N * H ^ 3 * etaScale β N ^ 4 *
+          (rangeOf β).Vcut N H U ^ 3)) ∧
+      (∀ z z', |slowKernelAt φ β N a LJ' H U Ck z z'| ≤
+        Ckb * (((N : ℝ) * H * etaScale β N ^ 2)⁻¹ +
+          etaScale β N ^ 2 / (rangeOf β).Sslow β N H U)))
+    (hstep : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' →
+      ∀ μ : Measure Phase, IsProbabilityMeasure μ →
+      (∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z' ∂μ ≤
+        (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)))) →
+      Measure.pi (fun _ : Fin N => μ)
+          {Z | Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+            Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+              Cdom * slowRowSum φ β N a LJ' H U Ck Z j)).card : ℝ)} ≤
+        ENNReal.ofReal (Real.exp (-(cd * (Cc * (rangeOf β).Mcal N H U / (2 * Cd)) *
+          Real.log N)))) :
+    initialLaw fin N {Z₀ | ∃ LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧
+      ∃ i : Fin N, Cc / 2 * (rangeOf β).Mcal N H U <
+        ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).partners
+          Z₀ Cc U H a LJ i).filter
+        (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+          Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ≤
+      ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  have hlogN : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ N))
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  by_cases hg : ∃ LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ
+  swap
+  · refine le_trans (measure_mono (t := (∅ : Set (Config N))) ?_) (by simp)
+    rintro Z₀ ⟨LJ, hl, -⟩
+    exact absurd ⟨LJ, hl⟩ hg
+  obtain ⟨-, hH1, ha0, -, hkU, hUR⟩ := hg
+  subst hH1 ha0
+  have hs' : IsPathScale (rangeOf β) N T Δ U 1 0 T := Or.inl ⟨rfl, rfl, rfl, hkU, hUR⟩
+  obtain ⟨hξ, -, hX, hY⟩ := slow_kernel_exp hP.β_mem hN2 hs'
+  obtain ⟨hintB, hsupB⟩ := hKB T hs'
+  have hX0 : 0 ≤ 1 * (rangeOf β).bsc N + N * 1 ^ 3 * etaScale β N ^ 4 *
+      (rangeOf β).Vcut N 1 U ^ 3 := by
+    have : 0 ≤ (rangeOf β).bsc N := by unfold PathRange.bsc; positivity
+    have : 0 ≤ (rangeOf β).Vcut N 1 U := by unfold PathRange.Vcut; positivity
+    have : 0 ≤ etaScale β N := by unfold etaScale cutoffScale; positivity
+    positivity
+  have hint : ∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N 0 T 1 U Ck z z' ∂(initialMeasure fin) ≤
+      (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N 1 U))) := by
+    intro z
+    have hm : Measurable (slowKernelAt φ β N 0 T 1 U Ck z) :=
+      (slowKernel_measurable hS hω 0 T 1 _ _ _ Ck).of_uncurry_left
+    have h1 := initial_integral_le hP hS hm
+      (slowKernel_nonneg φ β N _ _ _ Ck hP.T_pos.le zero_le_one z)
+      (fun z' => (le_abs_self _).trans (hsupB z z'))
+    have h2 : Ckb * (1 * (rangeOf β).bsc N + N * 1 ^ 3 * etaScale β N ^ 4 *
+        (rangeOf β).Vcut N 1 U ^ 3) ≤
+        max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N 1 U)) := by
+      refine (mul_le_mul_of_nonneg_right (le_max_left _ _) hX0).trans
+        (mul_le_mul_of_nonneg_left ?_ (le_max_right _ _))
+      simpa using hX
+    have h3 := mul_le_mul_of_nonneg_left h1 hN0.le
+    have h4 := hintB z
+    have hCg : 0 < Cg := hP.moll_const.1
+    calc (N : ℝ) * ∫ z', slowKernelAt φ β N 0 T 1 U Ck z z' ∂(initialMeasure fin)
+        ≤ (N : ℝ) * ((1 + Cg) * ∫ z', slowKernelAt φ β N 0 T 1 U Ck z z'
+            ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) 0)) := h3
+      _ = (1 + Cg) * ((N : ℝ) * ∫ z', slowKernelAt φ β N 0 T 1 U Ck z z'
+            ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) 0)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left (h4.trans h2) (by linarith)
+  have hmain := hstep T hs' (initialMeasure fin) hprobm hint
+  refine le_trans (measure_mono ?_) (hmain.trans (ENNReal.ofReal_le_ofReal ?_))
+  · rintro Z₀ ⟨LJ, ⟨-, -, hLJ, -, -⟩, i, hi⟩
+    rw [hLJ] at hi
+    refine hi.trans_le ?_
+    rw [Nat.cast_le]
+    refine Finset.card_le_card ?_
+    intro j hj
+    rw [Finset.mem_filter] at hj ⊢
+    refine ⟨Finset.mem_univ _, ?_⟩
+    have := hj.2
+    rwa [hΦ.zero] at this
+  · have hM4 := Mcal_ge_four (β := β) hN2 hs'
+    have hDc : D ≤ cd * (Cc * (rangeOf β).Mcal N 1 U / (2 * Cd)) := by
+      rw [div_le_iff₀ hcd] at h7
+      have hM0 : 0 ≤ (rangeOf β).Mcal N 1 U := (Real.rpow_nonneg hL0.le _).trans hM4
+      have e : cd * (Cc * (rangeOf β).Mcal N 1 U / (2 * Cd)) =
+          cd * Cc * (rangeOf β).Mcal N 1 U / (2 * Cd) := by ring
+      rw [e, le_div_iff₀ (by positivity)]
+      nlinarith [mul_le_mul_of_nonneg_left hM4 hcd.le,
+        mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ Cc - 1) hM0) hcd.le]
+    calc Real.exp (-(cd * (Cc * (rangeOf β).Mcal N 1 U / (2 * Cd)) * Real.log N))
+        ≤ Real.exp (-(D * Real.log N)) := by
+          apply Real.exp_le_exp.2
+          nlinarith [mul_le_mul_of_nonneg_right hDc hlogN]
+      _ = (N : ℝ) ^ (-D) := by
+          rw [Real.rpow_def_of_pos hN0]; ring_nf
+
+open Classical in
+/-- **Local scales of `impulse_below_V_marks`** (rev3 L1786-1803): at a start `(U, H, a)` of a
+local scale, pass to the largest `L_J = min(H, T - a, (q+1)Δ - a)` (`slowKernel_mono_LJ`; the
+index `q` is unique), then `eq:transfer` (`transfer_g`, `λ(a) ≤ B p` up to the stop) and
+`slow_rows_step` under `μ_a^{⊗N}` with `ℳ log N ≫ p`: probability `≤ N^{-D}`. -/
+theorem impulse_marks_local {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    (hΦ : IsParticleFlow Kε Φ) {B Cs Δ Ck Ckb cd Cd Cc Cdom D U H a : ℝ} (hΔ : 0 < Δ)
+    (hCdom : 0 < Cdom)
+    (har : ∀ P p M : ℝ, lScale N ^ (4 : ℝ) ≤ P → p ≤ P → P ≤ M →
+      (N : ℝ) * Real.exp (-(cd / (2 * Cd) * (Cc * M) * Real.log N)) ≤
+        (N : ℝ) ^ (-D) * Real.exp (-(B * p)))
+    (hKB : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' →
+      (∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z'
+          ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) ≤
+        Ckb * (H * (rangeOf β).bsc N + N * H ^ 3 * etaScale β N ^ 4 *
+          (rangeOf β).Vcut N H U ^ 3)) ∧
+      (∀ z z', |slowKernelAt φ β N a LJ' H U Ck z z'| ≤
+        Ckb * (((N : ℝ) * H * etaScale β N ^ 2)⁻¹ +
+          etaScale β N ^ 2 / (rangeOf β).Sslow β N H U)))
+    (hstep : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' →
+      ∀ μ : Measure Phase, IsProbabilityMeasure μ →
+      (∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z' ∂μ ≤
+        (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)))) →
+      Measure.pi (fun _ : Fin N => μ)
+          {Z | Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+            Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+              Cdom * slowRowSum φ β N a LJ' H U Ck Z j)).card : ℝ)} ≤
+        ENNReal.ofReal (Real.exp (-(cd * (Cc * (rangeOf β).Mcal N H U / (2 * Cd)) *
+          Real.log N)))) :
+    initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+        B Cs ts Z₀ ∧
+      ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+        Cc / 2 * (rangeOf β).Mcal N H U <
+          ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+            PathData N).partners Z₀ Cc U H a LJ i).filter
+          (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+            Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ≤
+      ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hCg : 0 < Cg := hP.moll_const.1
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  have hN2 := hS.two_le
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hL0 : 0 < lScale N := by linarith
+  by_cases hl : ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ
+  swap
+  · refine le_trans (measure_mono (t := (∅ : Set (Config N))) ?_) (by simp)
+    rintro Z₀ ⟨ts, -, -, LJ, hl', -⟩
+    exact absurd ⟨LJ, hl'⟩ hl
+  obtain ⟨LJ₀, hkU, hUN, hHdef, ⟨q, p, haqp, hpH, haq⟩, h0, hLH, hLT⟩ := hl
+  have hs₀ : IsPathScale (rangeOf β) N T Δ U H a LJ₀ :=
+    Or.inr ⟨hkU, hUN, hHdef, ⟨q, p, haqp, hpH, haq⟩, h0, hLH, hLT⟩
+  obtain ⟨hH0, hU0, -⟩ := scale_exponents hr hN2 hs₀
+  have ha0 : 0 ≤ a := by rw [haqp]; positivity
+  set LJm : ℝ := min H (min (T - a) ((q + 1) * Δ - a)) with hLJm
+  have hLJm0 : 0 ≤ LJm := le_min hH0.le (le_min (by linarith) (by linarith))
+  have hLJmH : LJm ≤ H := min_le_left _ _
+  have hLJmT : a + LJm ≤ T := by
+    have := (min_le_right H _).trans (min_le_left (T - a) ((q + 1) * Δ - a)); linarith
+  have hLJmq : a + LJm ≤ (q + 1) * Δ := by
+    have := (min_le_right H _).trans (min_le_right (T - a) ((q + 1) * Δ - a)); linarith
+  have hsm : IsPathScale (rangeOf β) N T Δ U H a LJm :=
+    Or.inr ⟨hkU, hUN, hHdef, ⟨q, p, haqp, hpH, hLJmq⟩, hLJm0, hLJmH, hLJmT⟩
+  have haT : a ∈ Set.Icc (0 : ℝ) T := ⟨ha0, by linarith⟩
+  have hμa := vlasovMeasure_ref_isProb hP hS haT
+  obtain ⟨hξ, -, hX, hY⟩ := slow_kernel_exp hP.β_mem hN2 hsm
+  have hintB := (hKB LJm hsm).1
+  have hX0 : 0 ≤ H * (rangeOf β).bsc N + N * H ^ 3 * etaScale β N ^ 4 *
+      (rangeOf β).Vcut N H U ^ 3 := by
+    have : 0 ≤ (rangeOf β).bsc N := by unfold PathRange.bsc; positivity
+    have : 0 ≤ (rangeOf β).Vcut N H U := by unfold PathRange.Vcut; positivity
+    have : 0 ≤ etaScale β N := by unfold etaScale cutoffScale; positivity
+    positivity
+  have h2 : Ckb * (H * (rangeOf β).bsc N + N * H ^ 3 * etaScale β N ^ 4 *
+      (rangeOf β).Vcut N H U ^ 3) ≤
+      max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)) :=
+    (mul_le_mul_of_nonneg_right (le_max_left _ _) hX0).trans
+      (mul_le_mul_of_nonneg_left hX (le_max_right _ _))
+  have h3 : 0 ≤ max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U)) := by
+    have := le_max_right Ckb 0
+    have := (Real.rpow_pos_of_pos hL0 (-deltaPath)).le
+    positivity
+  have hint : ∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJm H U Ck z z'
+        ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) ≤
+      (1 + Cg) * (max Ckb 0 * (2 * (lScale N ^ (-deltaPath) * (rangeOf β).xi β N H U))) :=
+    fun z => ((hintB z).trans h2).trans (le_mul_of_one_le_left h3 (by linarith))
+  have hmain := hstep LJm hsm _ hμa hint
+  have hPM := Pcal_le_Mcal_local (β := β) hN2 hU0 hHdef
+  have hpP := pLong_le_Pcal hP.β_mem hP.κ_mem hN2
+  have hM4 := Mcal_ge_four (β := β) hN2 hsm
+  have hexp : Real.exp (-(cd * (Cc * (rangeOf β).Mcal N H U / (2 * Cd)) * Real.log N)) ≤
+      (N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)) := by
+    have e : cd * (Cc * (rangeOf β).Mcal N H U / (2 * Cd)) =
+        cd / (2 * Cd) * (Cc * (rangeOf β).Mcal N H U) := by ring
+    rw [e]
+    have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+    exact (le_mul_of_one_le_left (Real.exp_pos _).le hN1).trans
+      (har _ _ _ hM4 (hpP.trans hPM) le_rfl)
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hP.ω_mem, hP.T_pos, hP.β_mem, hP.c_pos, hP.κ_mem, hP.datum, hP.mollifier, hP.moll_const⟩
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have htr := transfer_g ω T β c κ W n fin ϕ Cg hLD C₀ f φ hLS N hN2 Kε hS.kernel Φ hΦ a haT B
+    {Z | Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+          Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+            Cdom * slowRowSum φ β N a LJm H U Ck Z j)).card : ℝ)}
+  refine le_trans (measure_mono ?_) (htr.trans ?_)
+  · rintro Z₀ ⟨ts, hts, hbs, LJ, hlj, hats, i, hi⟩
+    refine ⟨?_, (hbs a ⟨ha0, hats⟩).1⟩
+    obtain ⟨-, -, -, ⟨q', p', haqp', hpH', haq'⟩, h0', hLH', hLT'⟩ := hlj
+    have hqq : (q' : ℝ) + 1 ≤ (q : ℝ) + 1 := by
+      have h1 : (q' : ℝ) * Δ < ((q : ℝ) + 1) * Δ := by
+        have : (0 : ℝ) ≤ (p' : ℝ) * H := by positivity
+        nlinarith
+      have h2 : (q' : ℝ) < (q : ℝ) + 1 := lt_of_mul_lt_mul_right h1 hΔ.le
+      have h3 : q' < q + 1 := by exact_mod_cast h2
+      have h4 : q' ≤ q := by omega
+      have h5 : (q' : ℝ) ≤ q := by exact_mod_cast h4
+      linarith
+    have hLJle : LJ ≤ LJm := by
+      refine le_min hLH' (le_min (by linarith) ?_)
+      nlinarith [mul_le_mul_of_nonneg_right hqq hΔ.le]
+    show Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+          Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+            Cdom * slowRowSum φ β N a LJm H U Ck (Φ a Z₀) j)).card : ℝ)
+    refine hi.trans_le ?_
+    rw [Nat.cast_le]
+    refine Finset.card_le_card ?_
+    intro j hj
+    rw [Finset.mem_filter] at hj ⊢
+    refine ⟨Finset.mem_univ _, hj.2.trans_le (mul_le_mul_of_nonneg_left ?_ hCdom.le)⟩
+    exact Finset.sum_le_sum fun k _ => slowKernel_mono_LJ hS hω _ _ _ Ck hH0 h0' hLJle _ _
+  · calc ENNReal.ofReal (Real.exp (B * pLong β κ N)) *
+          Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a)
+            {Z | Cc / 2 * (rangeOf β).Mcal N H U < ((Finset.univ.filter (fun j : Fin N =>
+              Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+                Cdom * slowRowSum φ β N a LJm H U Ck Z j)).card : ℝ)}
+        ≤ ENNReal.ofReal (Real.exp (B * pLong β κ N)) *
+            ENNReal.ofReal ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N))) := by
+          gcongr
+          exact hmain.trans (ENNReal.ofReal_le_ofReal hexp)
+      _ = ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+          rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+          congr 1
+          rw [show Real.exp (B * pLong β κ N) * ((N : ℝ) ^ (-D) * Real.exp (-(B * pLong β κ N)))
+            = (N : ℝ) ^ (-D) * (Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N)))
+            by ring, ← Real.exp_add]
+          simp
+
+/-- rev3 L1786-1803 (B.5.9); see `ImpulseBelowVMarksStatement`.  Route: at the fixed start split
+the scales into global (`impulse_marks_global`: marks i.i.d. `f_in dz`, `initial_integral_le`) and
+local (`impulse_marks_local`: largest `L_J`, `eq:transfer`); both use `slow_rows_step`, i.e.
+`slow_kernel_bounds`, the numerology `slow_kernel_exp` and Lemma `delete` (`delete_rows_rare`,
+`θ = δ/168`, `P_* = C_c ℳ/(2 C_d)`). -/
+theorem impulse_below_V_marks : ImpulseBelowVMarksStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Ck Cdom D hB hCs hΔ hCc hCk hCdom hD
+  obtain ⟨Ckb, hKB⟩ := slow_kernel_bounds ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Ck hΔ hCk
+  set θ : ℝ := deltaPath / 168 with hθ
+  have hθ0 : 0 < θ := by rw [hθ]; unfold deltaPath; norm_num
+  obtain ⟨σ₀, hσ₀, cd, Cd, hcd, hCd1, hdel⟩ := delete_rows_rare hθ0
+  set C₁ : ℝ := (1 + Cg) * (2 * Cdom * max Ckb 0 / Cc) with hC₁
+  obtain ⟨N₀, hN₀⟩ := hdel C₁
+  obtain ⟨N₄, harith⟩ := slow_local_arith (c' := cd / (2 * Cd)) (B := B) (D := D) (Cc := Cc)
+    (by positivity) hCc hB hD
+  obtain ⟨N₅, hN₅⟩ := lScale_rpow_eventually (e := deltaPath / 2) (by unfold deltaPath; norm_num)
+    (2 * Cdom * max Ckb 0 / Cc)
+  obtain ⟨N₆, hN₆⟩ := lScale_rpow_eventually (e := 4 - deltaPath / 4)
+    (by unfold deltaPath; norm_num) (2 * Cd)
+  obtain ⟨N₇, hN₇⟩ := lScale_rpow_eventually (e := 4) (by norm_num) (2 * Cd * D / cd)
+  set N₁ : ℕ := max (max (max N₀ N₄) (max N₅ N₆)) (max N₇ 2) with hN₁
+  refine ⟨(N₁ : ℝ) ^ D + 2, ?_⟩
+  intro f φ N Kε hS Φ hΦ U H a
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by
+    unfold initialLaw; infer_instance
+  have hpos : (0 : ℝ) ≤ (N : ℝ) ^ (-D) := by positivity
+  have hND : (N : ℝ) ^ D * (N : ℝ) ^ (-D) = 1 := by
+    rw [← Real.rpow_add hN0]; simp
+  by_cases hsmall : N < N₁
+  · refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D ≤ (N₁ : ℝ) ^ D :=
+      Real.rpow_le_rpow hN0.le (by exact_mod_cast hsmall.le) hD.le
+    nlinarith [mul_le_mul_of_nonneg_right h1 hpos]
+  push Not at hsmall
+  have hN₀' : N₀ ≤ N := le_trans (by simp [hN₁]) hsmall
+  have hN₄' : N₄ ≤ N := le_trans (by simp [hN₁]) hsmall
+  have hN₅' : N₅ ≤ N := le_trans (by simp [hN₁]) hsmall
+  have hN₆' : N₆ ≤ N := le_trans (by simp [hN₁]) hsmall
+  have hN₇' : N₇ ≤ N := le_trans (by simp [hN₁]) hsmall
+  have hKB' : ∀ LJ' : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ' →
+      (∀ z, (N : ℝ) * ∫ z', slowKernelAt φ β N a LJ' H U Ck z z'
+          ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) ≤
+        Ckb * (H * (rangeOf β).bsc N + N * H ^ 3 * etaScale β N ^ 4 *
+          (rangeOf β).Vcut N H U ^ 3)) ∧
+      (∀ z z', |slowKernelAt φ β N a LJ' H U Ck z z'| ≤
+        Ckb * (((N : ℝ) * H * etaScale β N ^ 2)⁻¹ +
+          etaScale β N ^ 2 / (rangeOf β).Sslow β N H U)) :=
+    fun LJ' hs' => hKB f φ N Kε hS U H a LJ' hs'
+  have hstep := slow_rows_step hP hS hθ hσ₀ hCd1 hCc hCdom hC₁ (hN₅ N hN₅') (hN₆ N hN₆')
+    (fun LJ' hs' => (hKB' LJ' hs').2) (hN₀ N hN₀')
+  have hglob := impulse_marks_global hP hS hΦ (D := D) hcd hCd1 hCc (hN₇ N hN₇') hKB' hstep
+  have hloc := impulse_marks_local hP hS hΦ (B := B) (Cs := Cs) hΔ hCdom (harith N hN₄') hKB'
+    hstep
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+    with hpd
+  calc _ ≤ initialLaw fin N ({Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+        ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+          Cc / 2 * (rangeOf β).Mcal N H U < (((pd.partners Z₀ Cc U H a LJ i).filter
+            (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+              Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ∪
+      {Z₀ | ∃ LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧
+        ∃ i : Fin N, Cc / 2 * (rangeOf β).Mcal N H U < (((pd.partners Z₀ Cc U H a LJ i).filter
+          (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+            Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)}) := by
+        refine measure_mono ?_
+        rintro Z₀ ⟨ts, hts, hbs, LJ, hscale, hats, i, hi⟩
+        rcases hscale with hg | hl
+        · exact Or.inr ⟨LJ, hg, i, hi⟩
+        · exact Or.inl ⟨ts, hts, hbs, LJ, hl, hats, i, hi⟩
+    _ ≤ _ := (measure_union_le _ _).trans ((add_le_add hloc hglob).trans (by
+        rw [← ENNReal.ofReal_add hpos hpos]
+        refine ENNReal.ofReal_le_ofReal ?_
+        have h0 : (0 : ℝ) ≤ (N₁ : ℝ) ^ D := by positivity
+        nlinarith))
+
+/-- **Very slow partners, half budget** (rev3 L1752-1771; B.5.9; probabilistic): as
 `SlowPartnersStatement` with the budget `C_c ℳ/2` instead of `C_c ℳ` (the printed budget is
 `O(ℳ)`; the comparison constants stay `C_c`).
 
@@ -696,9 +1448,199 @@ def SlowPartnersHalfStatement : Prop :=
       Cc / 2 * (rangeOf pd.β).Mcal N H U <
         (((pd.partners Z₀ Cc U H a LJ i).filter (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)
 
-/-- rev3 L1752-1771 (B.5.9), probabilistic leaf; see `SlowPartnersHalfStatement` (risk M). -/
+/-- rev3 L1752-1771 (B.5.9); see `SlowPartnersHalfStatement`.  Route: as `slow_partners_excluded`
+with the per-start bounds of `SlowPartnersHalfAux` (forest estimate with `u = C_c ℳ/2`).  Local
+scales: `slow_local_half_fixed` at `L_J = min(H, T - a)` (the partner sets are monotone in `L_J`),
+union over the starts and `eq:transfer` (`initialLaw_scale_union`).  Global scales:
+`slow_global_half_fixed` under `initialLaw`, union over the `N` values of `k` and the `N` labels.
+Small `N` are absorbed in the constant. -/
 theorem slow_partners_half : SlowPartnersHalfStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf; split_ifs <;> simp
+  obtain ⟨N₁, hloc⟩ := slow_local_half_fixed hP (B := B) (D := D + 2) hCc hB (by linarith)
+  obtain ⟨N₂, hglob⟩ := slow_global_half_fixed hP hCc (D + 2)
+  set Q : ℝ := (⌈T / Δ⌉₊ : ℝ) + 1 with hQ
+  set K : ℝ := 1 + 3 * Q * (Δ + 2) with hK
+  have hQ0 : 0 ≤ Q := by positivity
+  have hK0 : 0 ≤ K := by positivity
+  set N₃ : ℕ := max (max N₁ N₂) 2 with hN₃
+  refine ⟨(N₃ : ℝ) ^ D + K + 1, ?_⟩
+  intro f φ N Kε hS Φ hΦ
+  have hN2 := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+  have hprobm : IsProbabilityMeasure (initialMeasure fin) := midAux_isProb hP.datum
+  have hprob : IsProbabilityMeasure (initialLaw fin N) := by
+    unfold initialLaw; infer_instance
+  have hpos : (0 : ℝ) ≤ (N : ℝ) ^ (-D) := by positivity
+  have hND : (N : ℝ) ^ D * (N : ℝ) ^ (-D) = 1 := by
+    rw [← Real.rpow_add hN0]; simp
+  by_cases hsmall : N < N₃
+  · refine (prob_le_one).trans ?_
+    rw [← ENNReal.ofReal_one]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 : (N : ℝ) ^ D ≤ (N₃ : ℝ) ^ D :=
+      Real.rpow_le_rpow hN0.le (by exact_mod_cast hsmall.le) hD.le
+    nlinarith [mul_le_mul_of_nonneg_right h1 hpos]
+  push Not at hsmall
+  have hN₁ : N₁ ≤ N := (le_max_left _ _ |>.trans (le_max_left _ _)).trans hsmall
+  have hN₂ : N₂ ≤ N := (le_max_right _ _ |>.trans (le_max_left _ _)).trans hsmall
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
+  set pd' : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ,
+    fun _ Z => Z⟩ with hpd'
+  -- local scales: transfer to the product law at the start
+  set S : ℝ → ℝ → ℝ → Set (Config N) := fun U H a =>
+    {Z | ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ ∃ i : Fin N,
+      Cc / 2 * (rangeOf β).Mcal N H U <
+        (((pd'.partners Z Cc U H a LJ i).filter (fun j => pd'.VerySlow Z Cc U H a LJ j)).card : ℝ)}
+    with hSdef
+  have hE : ∀ U H a, (U, H, a) ∈ scaleFamily (rangeOf β) N T Δ → a ∈ Set.Icc (0 : ℝ) T →
+      Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) a) (S U H a) ≤
+        ENNReal.ofReal ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))) := by
+    intro U H a _ ha
+    by_cases hex : ∃ LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ
+    swap
+    · have : S U H a = ∅ := by
+        ext Z
+        simp only [hSdef, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+        rintro ⟨LJ, hl, -⟩
+        exact hex ⟨LJ, hl⟩
+      rw [this, measure_empty]; exact bot_le
+    obtain ⟨LJ₀, hl⟩ := hex
+    obtain ⟨-, -, hHdef, -, h0, hLH, hLT⟩ := id hl
+    have hU0 : 0 < U := by
+      obtain ⟨⟨k, hk⟩, -⟩ := hl
+      rw [hk]
+      have : 0 < (rangeOf β).Rsc N := Real.rpow_pos_of_pos (by
+        have := one_lt_lScale hN2; linarith) _
+      positivity
+    set LJ' : ℝ := min H (T - a) with hLJ'
+    have hLJ'0 : 0 ≤ LJ' := le_min (h0.trans hLH) (by linarith)
+    have hLJ'H : LJ' ≤ H := min_le_left _ _
+    have hLJ'T : a + LJ' ≤ T := by have := min_le_right H (T - a); linarith
+    refine le_trans (measure_mono ?_) (hloc f φ N Kε hS hN₁ Δ U H a LJ₀ (Or.inr hl) ha hU0 hHdef
+      LJ' hLJ'0 hLJ'H hLJ'T)
+    rintro Z ⟨LJ, hlj, i, hi⟩
+    obtain ⟨-, -, -, -, h0', hLH', hLT'⟩ := hlj
+    have hLJle : LJ ≤ LJ' := le_min hLH' (by linarith)
+    refine ⟨i, lt_of_lt_of_le hi ?_⟩
+    rw [Nat.cast_le]
+    refine Finset.card_le_card ?_
+    intro j hj
+    simp only [PathData.partners, PathData.IsPossiblePartner, PathData.VerySlow, Finset.mem_filter,
+      Finset.mem_univ, true_and, hpd'] at hj
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_univ _, ?_⟩
+    simp only [slowPossLoc, slowRelLoc]
+    obtain ⟨⟨hji, h1, h2, s₀, hs₀, hss₀⟩, k, hkj, hd, s₁, hs₁, hss₁⟩ := hj
+    exact ⟨hji, ⟨h1, h2, s₀, ⟨hs₀.1, hs₀.2.trans hLJle⟩, hss₀⟩, k, hkj, hd, s₁,
+      ⟨hs₁.1, hs₁.2.trans hLJle⟩, hss₁⟩
+  have hglue := initialLaw_scale_union hP hS hΦ B Cs Δ hΔ S _ hE
+  have hlocal : initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+      ∃ U H a LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+        Cc / 2 * (rangeOf β).Mcal N H U <
+          (((pd.partners Z₀ Cc U H a LJ i).filter
+            (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} ≤
+      ENNReal.ofReal (K * (N : ℝ) ^ (-D)) := by
+    refine le_trans (measure_mono ?_) (hglue.trans (ENNReal.ofReal_le_ofReal ?_))
+    · rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
+      exact ⟨ts, hts, hbs, U, H, a, LJ, Or.inr hscale, hats, ⟨LJ, hscale, i, hi⟩⟩
+    · have hcard := scaleFamily_card_le (rangeOf β) N T Δ
+      have hcard' : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤ K * (N : ℝ) ^ 2 := by
+        have h1 : (⌈Δ * N⌉₊ : ℝ) + 1 ≤ (Δ + 2) * N := by
+          have := Nat.ceil_lt_add_one (show 0 ≤ Δ * (N : ℝ) by positivity)
+          nlinarith
+        have h2 : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤
+            N + 3 * N * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) := by exact_mod_cast hcard
+        refine h2.trans ?_
+        have h3 : (N : ℝ) * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) ≤ N * (Q * ((Δ + 2) * N)) := by
+          gcongr
+        have h4 : (N : ℝ) ≤ N ^ 2 := by nlinarith
+        nlinarith [mul_nonneg hN0.le hQ0]
+      have hpw : (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹ := by
+        rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0,
+          Real.rpow_neg hN0.le (2 : ℝ), Real.rpow_two]
+      have hee : Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N)) = 1 := by
+        rw [← Real.exp_add]; simp
+      have hN2' : (N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹ = 1 := by field_simp
+      calc ((scaleFamily (rangeOf β) N T Δ).card : ℝ) * (Real.exp (B * pLong β κ N) *
+            ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N))))
+          ≤ (K * (N : ℝ) ^ 2) * (Real.exp (B * pLong β κ N) *
+            ((N : ℝ) ^ (-(D + 2)) * Real.exp (-(B * pLong β κ N)))) := by gcongr
+        _ = K * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) *
+              (Real.exp (B * pLong β κ N) * Real.exp (-(B * pLong β κ N))) := by
+            rw [hpw]; ring
+        _ = K * (N : ℝ) ^ (-D) := by rw [hN2', hee]; ring
+  -- global scales: directly under `initialLaw`
+  set E : ℕ → Fin N → Set (Config N) := fun k i => {Z₀ |
+      lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤ (rangeOf β).Rsc N ∧
+      Cc / 2 * (rangeOf β).Mcal N 1 (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) <
+        ((Finset.univ.filter (fun j : Fin N => j ≠ i ∧
+          slowPoss φ β N Cc (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k) 1 T (Z₀ i) (Z₀ j) ∧
+          ∃ k', k' ≠ j ∧ slowRel φ β N Cc
+            ((rangeOf β).Sslow β N 1 (lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k)) 1 T
+              (Z₀ j) (Z₀ k'))).card : ℝ)} with hEdef
+  have hcover : {Z₀ | ∃ U H a LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧
+      ∃ i : Fin N, Cc / 2 * (rangeOf β).Mcal N H U <
+        (((pd.partners Z₀ Cc U H a LJ i).filter
+          (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} ⊆
+      ⋃ k ∈ Finset.range N, ⋃ i ∈ (Finset.univ : Finset (Fin N)), E k i := by
+    rintro Z₀ ⟨U, H, a, LJ, ⟨hH, ha, hLJ, ⟨k, hk⟩, hUR⟩, i, hi⟩
+    subst hH ha hk hLJ
+    refine Set.mem_biUnion (Finset.mem_range.2 (global_index_lt hr hN2 hUR))
+      (Set.mem_biUnion (Finset.mem_univ i) ⟨hUR, ?_⟩)
+    refine lt_of_lt_of_le hi (le_of_eq ?_)
+    congr 2
+    ext j
+    simp only [PathData.partners, PathData.IsPossiblePartner, PathData.VerySlow,
+      Finset.mem_filter, Finset.mem_univ, true_and, hpd, hΦ.zero, slowPoss, slowRel, and_assoc]
+  have hglobal : initialLaw fin N {Z₀ | ∃ U H a LJ : ℝ,
+      IsGlobalPathScale (rangeOf β) N T U H a LJ ∧ ∃ i : Fin N,
+        Cc / 2 * (rangeOf β).Mcal N H U <
+          (((pd.partners Z₀ Cc U H a LJ i).filter
+            (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} ≤
+      ENNReal.ofReal ((N : ℝ) ^ (-D)) := by
+    refine (measure_mono hcover).trans ((measure_biUnion_finset_le _ _).trans ?_)
+    have hterm : ∀ k ∈ Finset.range N, ∀ i ∈ (Finset.univ : Finset (Fin N)),
+        initialLaw fin N (E k i) ≤ ENNReal.ofReal ((N : ℝ) ^ (-(D + 2))) := by
+      intro k _ i _
+      by_cases hUR : lScale N ^ (-(rangeOf β).eSlow) * 2 ^ k ≤ (rangeOf β).Rsc N
+      · exact le_trans (measure_mono fun Z₀ hZ => hZ.2)
+          (hglob f φ N Kε hS hN₂ _ ⟨k, rfl⟩ hUR i)
+      · have : E k i = ∅ := by
+          ext Z₀; simp only [hEdef, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+          exact fun h => hUR h.1
+        rw [this, measure_empty]; exact bot_le
+    refine (Finset.sum_le_sum fun k hk => (measure_biUnion_finset_le _ _).trans
+      (Finset.sum_le_sum fun i hi => hterm k hk i hi)).trans ?_
+    simp only [Finset.sum_const, Finset.card_range, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul]
+    rw [← mul_assoc, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
+    rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0, Real.rpow_neg hN0.le (2 : ℝ),
+      Real.rpow_two]
+    field_simp
+  calc _ ≤ initialLaw fin N ({Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+        ∃ U H a LJ : ℝ, IsLocalPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+          Cc / 2 * (rangeOf β).Mcal N H U <
+            (((pd.partners Z₀ Cc U H a LJ i).filter
+              (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} ∪
+        {Z₀ | ∃ U H a LJ : ℝ, IsGlobalPathScale (rangeOf β) N T U H a LJ ∧ ∃ i : Fin N,
+          Cc / 2 * (rangeOf β).Mcal N H U <
+            (((pd.partners Z₀ Cc U H a LJ i).filter
+              (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)}) := by
+        refine measure_mono ?_
+        rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
+        rcases hscale with hg | hl
+        · exact Or.inr ⟨U, H, a, LJ, hg, i, hi⟩
+        · exact Or.inl ⟨ts, hts, hbs, U, H, a, LJ, hl, hats, i, hi⟩
+    _ ≤ _ := (measure_union_le _ _).trans ((add_le_add hlocal hglobal).trans (by
+        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+        refine ENNReal.ofReal_le_ofReal ?_
+        have h0 : (0 : ℝ) ≤ (N₃ : ℝ) ^ D := by positivity
+        nlinarith))
 
 /-- rev3 L1790-1798 (B.5.9); see `ImpulseBelowVFixedStatement`.  Route: a bad possible partner
 either has a very slow encounter (`slow_partners_half`, budget `C_c ℳ/2`) or, by the deterministic
