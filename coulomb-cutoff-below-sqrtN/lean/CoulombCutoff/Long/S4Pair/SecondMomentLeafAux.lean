@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
+public import CoulombCutoff.Long.S4Pair.SecondMomentLeafAux2
 
 /-!
 # rev3 §4.6: pieces of the leaves of `conditional_second_moment` (B.4.13)
@@ -21,8 +22,8 @@ and `second_moment_sums_omission` (`SecondMoment`); no numbered statement is rea
   instances for `(h^τ, d)` and `(g^τ, C)` (`smla_tail_pos`, `smla_tail_vel`), the pair suprema
   (`smla_hg_sup`) and the numerics (`smla_exponents`, `smla_sums_numerics`).
 
-Sorried leaves: `smla_vel_mean_sq` (`eq:glz` for the centred square kernel of `C`, risk H) and
-`smla_hg_centred` (`∫ h^τ(y, z) dμ(z) = ∫ g^τ(y, z) dμ(z) = 0`, risk M).
+`smla_vel_mean_sq` and `smla_hg_centred` are proved in `SecondMomentLeafAux2` (`smla2_vel_mean_sq`,
+`smla2_hg_centred`) from the sorried leaves listed there.
 
 Differs from the paper: the polynomial majorant is `1 + x + x²` (not `1 + x + 2x²`); the colour
 sums use `λ = L^{κ/2}`, variance threshold `p L^{-κ}` and supremum threshold `L^{-κ/2}` (the
@@ -441,8 +442,8 @@ theorem smla_vel_mean_sq :
               PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z
                 (Z k)‖ₑ ^ 2 ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
             ENNReal.ofReal (C * lScale N ^ σ / mLong β κ N)} ≤
-        ENNReal.ofReal (Real.exp (-(2 * (pLong β κ N * lScale N ^ (κ / 8))))) := by
-  sorry
+        ENNReal.ofReal (Real.exp (-(2 * (pLong β κ N * lScale N ^ (κ / 8))))) :=
+  smla2_vel_mean_sq
 
 /-! ### `H_{h^τ}`: supremum, row integral, measurability -/
 
@@ -1330,8 +1331,8 @@ centred", `U` doubly centred).  Informal proof: `∫ P^τ(y, z) dμ_t(z) = 0` fo
 variable at the new environment, differentiability a.e. in `z`). -/
 theorem smla_hg_centred : PairDet fun N _ _ e t => ∀ y : Phase,
     ∫ z, e.hP N (tauLong e.β e.κ N) t y z ∂(e.mu t) = 0 ∧
-    ∫ z, e.gP N (tauLong e.β e.κ N) t y z ∂(e.mu t) = 0 := by
-  sorry
+    ∫ z, e.gP N (tauLong e.β e.κ N) t y z ∂(e.mu t) = 0 :=
+  smla2_hg_centred
 
 
 end CoulombCutoff

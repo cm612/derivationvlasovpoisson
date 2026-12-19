@@ -1,0 +1,610 @@
+module
+
+public import CoulombCutoff.Long.S4Pair.SecondMomentAux
+
+/-!
+# rev3 §4.6: the two leaves `smla_hg_centred`, `smla_vel_mean_sq` (B.4.13)
+
+Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
+
+* **Centring of `h^τ`, `g^τ` in the second variable** (rev3 L1405-1406, `smla2_hg_centred`):
+  the generic step `smla2_grad_centred` differentiates `∫ P(a, z) dμ(z) = 0` in the full first
+  variable `a ∈ ℝ⁶` under the integral sign (`hasFDerivAt_integral_of_dominated_loc_of_lip`,
+  as `AvgCtx.integral_gP_snd_eq_zero` of the Short paper, which differentiates in `v` only) and
+  reads off the two partial gradients (`hasFDerivAt_prodMk_left`, `_right`).  The inputs for
+  `P = P^τ` are `pairtotal_PB_centred`, `pairtotal_PB_sup`, the continuity
+  `PairEnv.measAux_continuous_primPB_clamp` and two sorried leaves: the Lipschitz bound of
+  `P^τ(·, z)` uniform in `z` (`smla2_primP_lip_fst`) and its differentiability at a given point
+  for `μ_t`-a.e. `z` (`smla2_primP_ae_diff_fst`).
+* **Mean square of the velocity coefficients** (rev3 L1384-1399, `smla2_vel_mean_sq`): with
+  `c̄(z) = ∫ C(z, y) dμ(y)` (`smla2Mean`) and
+  `H_1(y, y') = N² ∫ (C(z, y) - c̄(z))·(C(z, y') - c̄(z)) dμ(z)` (`smla2H1`):
+  `N ∫|a|² ≤ 2N(|K'| sup|c̄|)² + (2/N) ∑_k H_1(z_k, z_k) + (4/N) ∑_{k<l} H_1(z_k, z_l)`
+  (`smla2_expand`); `N |c̄| ≼ m` (`smla2_vel_mean_bound`, the field comparison);
+  `H_1` has the `eq:glz` data `(√(L^σ/m), L^σ, √(L^σ/m), L^σ/m)` (`smla2_vel_H1`);
+  `eq:glz` on the sub-family `K'` (`smla2_glz_sub`) at order `q = L^{a+2κ}` when `|K'|² > N`,
+  the trivial bound `|K'|² sup|H_1|` when `|K'|² ≤ N`; `N m³ ≤ 1` (`smla2_vel_num`).
+
+Sorried leaves: `smla2_primP_lip_fst` (risk L), `smla2_primP_ae_diff_fst` (risk M),
+`smla2_vel_kernel` (risk L), `smla2_vel_mean_bound` (risk H), `smla2_vel_H1` (risk H),
+`smla2_expand` (risk M), `smla2_glz_sub` (risk M).
+
+Differs from the paper: the diagonal and the off-diagonal part of `∑_{k,l} H_1` are bounded
+separately; for `|K'|² ≤ N` the off-diagonal sum is bounded by its number of terms times the
+supremum instead of by `eq:glz` (whose conditions need `|K'|` large).
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory ProbabilityTheory Set
+open scoped ENNReal
+
+/-! ### Centring of the first-variable gradients -/
+
+/-- **Generic centring of `∇_x P`, `∇_v P` in the second variable**: for `P` jointly continuous,
+bounded, centred in the second variable, Lipschitz in the first variable uniformly in the second,
+and differentiable in the first variable at `y` for `μ`-a.e. second point,
+`∫ ∇_x P(y, z) dμ(z) = ∫ ∇_v P(y, z) dμ(z) = 0` (dominated differentiation of
+`a ↦ ∫ P(a, z) dμ(z) ≡ 0` at `y`, then the partial derivatives). -/
+theorem smla2_grad_centred (μ : Measure Phase) [IsProbabilityMeasure μ] {P : Phase → Phase → ℝ}
+    (hPc : Continuous fun p : Phase × Phase => P p.1 p.2)
+    (hcen : ∀ y, ∫ z, P y z ∂μ = 0) {LP : ℝ} (hLP0 : 0 ≤ LP)
+    (hlip : ∀ z a a', dist (P a z) (P a' z) ≤ LP * dist a a') {B : ℝ}
+    (hB : ∀ y z, |P y z| ≤ B)
+    (hdiff : ∀ y, ∀ᵐ z ∂μ, DifferentiableAt ℝ (fun a => P a z) y) (y : Phase) :
+    ∫ z, gradX P y z ∂μ = 0 ∧ ∫ z, gradV P y z ∂μ = 0 := by
+  obtain ⟨F', hF'⟩ : ∃ F' : Phase → (Phase →L[ℝ] ℝ), F' = fun z => fderiv ℝ (fun a => P a z) y :=
+    ⟨_, rfl⟩
+  have hGc : Continuous (Function.uncurry fun (z : Phase) (a : Phase) => P a z) :=
+    hPc.comp (continuous_snd.prodMk continuous_fst)
+  have hmeas : Measurable F' := by
+    rw [hF']
+    exact (measurable_fderiv_with_param ℝ hGc).comp (measurable_id.prodMk measurable_const)
+  have hrowc : ∀ a, Continuous fun z => P a z := fun a =>
+    hPc.comp (continuous_const.prodMk continuous_id)
+  have hint : Integrable (fun z => P y z) μ :=
+    Integrable.of_bound (hrowc y).aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun z => by rw [Real.norm_eq_abs]; exact hB y z)
+  have hd : ∀ᵐ z ∂μ, HasFDerivAt (fun a => P a z) (F' z) y := by
+    filter_upwards [hdiff y] with z hz
+    rw [hF']
+    exact hz.hasFDerivAt
+  have key := hasFDerivAt_integral_of_dominated_loc_of_lip (𝕜 := ℝ) (μ := μ)
+    (F := fun a z => P a z) (F' := F') (x₀ := y) (s := univ) (bound := fun _ => LP)
+    Filter.univ_mem
+    (Filter.Eventually.of_forall fun a => (hrowc a).aestronglyMeasurable)
+    hint hmeas.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun z => by
+      refine (LipschitzWith.of_dist_le_mul fun a a' => ?_).lipschitzOnWith
+      rw [Real.coe_nnabs, abs_of_nonneg hLP0]
+      exact hlip z a a')
+    (integrable_const _) hd
+  have h0 : HasFDerivAt (fun a => ∫ z, P a z ∂μ) (0 : Phase →L[ℝ] ℝ) y := by
+    have e : (fun a => ∫ z, P a z ∂μ) = fun _ => (0 : ℝ) := funext hcen
+    rw [e]; exact hasFDerivAt_const 0 y
+  have hI0 : ∫ z, F' z ∂μ = 0 := key.2.unique h0
+  -- the two partial derivatives
+  have hpx : ∀ᵐ z ∂μ, ∀ w : Pos,
+      fderiv ℝ (fun x : Pos => P (x, y.2) z) y.1 w = F' z (w, 0) := by
+    filter_upwards [hd] with z hz
+    intro w
+    have hz' : HasFDerivAt (fun a => P a z) (F' z) (y.1, y.2) := hz
+    have h1 := HasFDerivAt.comp y.1 hz' (hasFDerivAt_prodMk_left (𝕜 := ℝ) y.1 y.2)
+    have h2 : (fun x : Pos => P (x, y.2) z) = (fun a => P a z) ∘ fun x : Pos => (x, y.2) := rfl
+    rw [h2, h1.fderiv]; rfl
+  have hpv : ∀ᵐ z ∂μ, ∀ w : Pos,
+      fderiv ℝ (fun v : Pos => P (y.1, v) z) y.2 w = F' z (0, w) := by
+    filter_upwards [hd] with z hz
+    intro w
+    have hz' : HasFDerivAt (fun a => P a z) (F' z) (y.1, y.2) := hz
+    have h1 := HasFDerivAt.comp y.2 hz' (hasFDerivAt_prodMk_right (𝕜 := ℝ) y.1 y.2)
+    have h2 : (fun v : Pos => P (y.1, v) z) = (fun a => P a z) ∘ fun v : Pos => (y.1, v) := rfl
+    rw [h2, h1.fderiv]; rfl
+  -- integrability of the partial gradients
+  have hlx : ∀ z, LipschitzWith (Real.toNNReal LP) (fun x : Pos => P (x, y.2) z) := fun z =>
+    LipschitzWith.of_dist_le_mul fun x x' => by
+      rw [Real.coe_toNNReal _ hLP0]
+      have := hlip z (x, y.2) (x', y.2)
+      rwa [dist_prod_same_right] at this
+  have hlv : ∀ z, LipschitzWith (Real.toNNReal LP) (fun v : Pos => P (y.1, v) z) := fun z =>
+    LipschitzWith.of_dist_le_mul fun v v' => by
+      rw [Real.coe_toNNReal _ hLP0]
+      have := hlip z (y.1, v) (y.1, v')
+      rwa [dist_prod_same_left] at this
+  have hmx : Measurable fun z => gradX P y z := by
+    have hc : Continuous (Function.uncurry fun (z : Phase) (x : Pos) => P (x, y.2) z) :=
+      hPc.comp ((continuous_snd.prodMk continuous_const).prodMk continuous_fst)
+    have h := measurable_fderiv_with_param ℝ hc
+    have h2 : Measurable fun p : Phase × Pos => (InnerProductSpace.toDual ℝ Pos).symm
+        (fderiv ℝ (fun x : Pos => P (x, y.2) p.1) p.2) :=
+      (InnerProductSpace.toDual ℝ Pos).symm.continuous.measurable.comp h
+    exact h2.comp (measurable_id.prodMk measurable_const)
+  have hgx : Integrable (fun z => gradX P y z) μ := by
+    refine Integrable.of_bound hmx.aestronglyMeasurable LP
+      (Filter.Eventually.of_forall fun z => ?_)
+    show ‖(InnerProductSpace.toDual ℝ Pos).symm (fderiv ℝ (fun x : Pos => P (x, y.2) z) y.1)‖ ≤ LP
+    rw [LinearIsometryEquiv.norm_map]
+    have := norm_fderiv_le_of_lipschitz ℝ (x₀ := y.1) (hlx z)
+    rwa [Real.coe_toNNReal _ hLP0] at this
+  have hgv : Integrable (fun z => gradV P y z) μ := by
+    refine Integrable.of_bound (measurable_gradV_second hPc y).aestronglyMeasurable LP
+      (Filter.Eventually.of_forall fun z => ?_)
+    show ‖(InnerProductSpace.toDual ℝ Pos).symm (fderiv ℝ (fun v : Pos => P (y.1, v) z) y.2)‖ ≤ LP
+    rw [LinearIsometryEquiv.norm_map]
+    have := norm_fderiv_le_of_lipschitz ℝ (x₀ := y.2) (hlv z)
+    rwa [Real.coe_toNNReal _ hLP0] at this
+  constructor
+  · refine ext_inner_right ℝ fun w => ?_
+    rw [inner_zero_left, real_inner_comm, ← integral_inner hgx w]
+    have e2 : ∀ z, inner ℝ w (gradX P y z) = fderiv ℝ (fun x : Pos => P (x, y.2) z) y.1 w := by
+      intro z
+      rw [real_inner_comm]
+      exact InnerProductSpace.toDual_symm_apply
+    simp_rw [e2]
+    rw [integral_congr_ae (hpx.mono fun z hz => hz w),
+      ← ContinuousLinearMap.integral_apply key.1 (w, 0), hI0]
+    rfl
+  · refine ext_inner_right ℝ fun w => ?_
+    rw [inner_zero_left, real_inner_comm, ← integral_inner hgv w]
+    have e2 : ∀ z, inner ℝ w (gradV P y z) = fderiv ℝ (fun v : Pos => P (y.1, v) z) y.2 w := by
+      intro z
+      rw [real_inner_comm]
+      exact InnerProductSpace.toDual_symm_apply
+    simp_rw [e2]
+    rw [integral_congr_ae (hpv.mono fun z hz => hz w),
+      ← ContinuousLinearMap.integral_apply key.1 (0, w), hI0]
+    rfl
+
+/-- **`P^τ` is Lipschitz in its first variable, uniformly in the second** (leaf).
+Informal proof: by `PairEnv.measAux_Ukernel_rep` and `UQ_bdd_lip` (score bounded and Lipschitz
+with constant `C_σ N^σ`, `referenceDensity_bounds`; `K^τ` bounded and Lipschitz,
+`kernelCut_global_bdd_lip`), `|U_σ(a, b) - U_σ(a', b)| ≤ L_U dist(a, a')` for `σ ∈ [0, T + τ]`;
+the characteristics `φ_{t+s,t}` are `C`-Lipschitz for `t, t + s ∈ [-1, T+1]` (`flow_bounds` of
+`vp_bounds_long`: `‖∇φ‖ ≤ C`, mean value inequality); hence
+`|P^τ(a, z) - P^τ(a', z)| ≤ N⁻¹ τ L_U C dist(a, a')`.  Risk L (as
+`PairEnv.primP_locLip_of_lt_one`, with the global flow bound in place of the box bound). -/
+theorem smla2_primP_lip_fst : PairDet fun N _ _ e t =>
+    ∃ LP : ℝ, 0 ≤ LP ∧ ∀ z a a' : Phase,
+      dist (e.primP N (tauLong e.β e.κ N) t a z) (e.primP N (tauLong e.β e.κ N) t a' z) ≤
+        LP * dist a a' := by
+  sorry
+
+/-- **`P^τ(·, z)` is differentiable at a given point for `μ_t`-a.e. `z`** (leaf).
+Informal proof: as `AvgCtx.primP_vel_ae_differentiableAt` (Short, `Centring.lean`), in the full
+first variable: for `s ∈ [0, τ]` the integrand `a ↦ (1 - s/τ) U_{t+s}(φ_{t+s,t} a, φ_{t+s,t} z)`
+is differentiable at `y` when `K^τ` is differentiable at `(φ_{t+s,t} y)_x - (φ_{t+s,t} z)_x`
+(`UQ_differentiableAt_fst` with `ν = μ_{t+s} ≪ dz`, the score differentiable and Lipschitz,
+`score_differentiable`; `φ_{t+s,t}` is `C²`, `flow_bounds` of `vp_bounds_long`), which holds for
+`μ_t`-a.e. `z` (`φ_{t+s,t}` pushes `μ_t` to `μ_{t+s}`, `ae_differentiableAt_sub_fst`, Rademacher
+for the Lipschitz `K^τ`); Fubini (`Measure.ae_ae_comm`, the good set is Borel by
+`measurableSet_of_differentiableAt_with_param`) and dominated differentiation in `s` (the
+integrand is Lipschitz in `a` uniformly in `s`, as in `smla2_primP_lip_fst`).  Risk M. -/
+theorem smla2_primP_ae_diff_fst : PairDet fun N _ _ e t => ∀ y : Phase,
+    ∀ᵐ z ∂(e.mu t), DifferentiableAt ℝ (fun a => e.primP N (tauLong e.β e.κ N) t a z) y := by
+  sorry
+
+/-- **Centring of `h^τ`, `g^τ` in the second variable** (rev3 L1405-1406): `smla2_grad_centred`
+for `P = P^τ` with `pairtotal_PB_centred`, `pairtotal_PB_sup`, the continuity
+`PairEnv.measAux_continuous_primPB_clamp` (`τ < 1`) and the leaves `smla2_primP_lip_fst`,
+`smla2_primP_ae_diff_fst`. -/
+theorem smla2_hg_centred : PairDet fun N _ _ e t => ∀ y : Phase,
+    ∫ z, e.hP N (tauLong e.β e.κ N) t y z ∂(e.mu t) = 0 ∧
+    ∫ z, e.gP N (tauLong e.β e.κ N) t y z ∂(e.mu t) = 0 := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨_, N₁, h₁⟩ := pairtotal_PB_centred ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨C₂, N₂, h₂⟩ := pairtotal_PB_sup ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨_, N₃, h₃⟩ := smla2_primP_lip_fst ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨_, N₄, h₄⟩ := smla2_primP_ae_diff_fst ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨N₅, hN₅⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
+  obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
+  refine ⟨0, max (max (max N₁ N₂) (max N₃ N₄)) N₅, fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hN₁, hN₂⟩, hN₃, hN₄⟩, hN₅'⟩ := hN
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  have : IsProbabilityMeasure (e.mu t) := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  have hτ0 : 0 ≤ tauLong β κ N := (capAux_tauLong_pos β κ hN1).le
+  have hτ1 : tauLong β κ N < 1 := by linarith [hN₅ N hN₅']
+  obtain ⟨hPc, -⟩ := e.measAux_continuous_primPB_clamp hD hS he hτ0 hτ1
+  have hcl : clampT T t = t := clampT_of_mem ht
+  have hPc' : Continuous fun p : Phase × Phase => e.primP N (tauLong β κ N) t p.1 p.2 := by
+    have h := hPc.comp (show Continuous fun p : Phase × Phase => ((t, p) : ℝ × Phase × Phase) from
+      continuous_const.prodMk continuous_id)
+    simp only [Function.comp_def, hcl] at h
+    exact h
+  obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε hS hN₂ t ht
+  have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  have hB : ∀ y z, |e.primP N (tauLong β κ N) t y z| ≤ C₂ * lScale N ^ σ / cutoffScale β N := by
+    intro y z
+    have h := hsup y z
+    have h0 : 0 ≤ tauLong β κ N * |e.primB N (tauLong β κ N) t y z| := by positivity
+    have h1 : |e.primP N (tauLong β κ N) t y z| ≤ (N : ℝ) * |e.primP N (tauLong β κ N) t y z| :=
+      le_mul_of_one_le_left (abs_nonneg _) hNr
+    nlinarith
+  obtain ⟨LP, hLP0, hlip⟩ := h₃ f φ N Kε hS hN₃ t ht
+  exact fun y => smla2_grad_centred (e.mu t) hPc' (h₁ f φ N Kε hS hN₁ t ht).1 hLP0 hlip hB
+    (h₄ f φ N Kε hS hN₄ t ht) y
+
+/-! ### The velocity coefficients -/
+
+/-- The mean `c̄(z) = ∫ C(z, y) dμ(y)` of a vector kernel in its second variable. -/
+noncomputable def smla2Mean (μ : Measure Phase) (C : Phase → Phase → Pos) (z : Phase) : Pos :=
+  ∫ y, C z y ∂μ
+
+/-- `H_1(y, y') = N² ∫ (C(z, y) - c̄(z))·(C(z, y') - c̄(z)) dμ(z)` (rev3 L1390, `D_1 = N(C - c̄)`). -/
+noncomputable def smla2H1 (μ : Measure Phase) (C : Phase → Phase → Pos) (N : ℕ) (y y' : Phase) :
+    ℝ :=
+  (N : ℝ) ^ 2 * ∫ z, inner ℝ (C z y - smla2Mean μ C z) (C z y' - smla2Mean μ C z) ∂μ
+
+/-- **Expansion of `N ∫ |a|²`** (leaf; rev3 L1394-1396): for `a(z) = ∑_{k∈K'} C(z, w_k)`,
+`N ∫ |a|² dμ ≤ 2N (|K'| B)² + (2/N) ∑_{k∈K'} H_1(w_k, w_k) + (4/N) ∑_{k<l ∈ K'} H_1(w_k, w_l)`
+where `|c̄| ≤ B`.  Informal proof: `a(z) = |K'| c̄(z) + ∑_k D(z, w_k)`, `D = C - c̄`, so
+`|a|² ≤ 2|K'|²|c̄|² + 2|∑_k D(z, w_k)|²`; `∫ |∑_k D(z, w_k)|² dμ = ∑_{k,l} ∫ D(z, w_k)·D(z, w_l) dμ
+= N⁻² ∑_{k,l} H_1(w_k, w_l)` (the rows `D(·, w_k)` are in `L²(μ)`: `C(·, y) ∈ L²`, `c̄` bounded),
+and `∑_{k,l} = ∑_k (diagonal) + 2 ∑_{k<l}` by the symmetry of `H_1`; `lintegral` of the
+square of a norm of an `L²` function is the `ofReal` of its integral.  Risk M (Bochner
+bookkeeping). -/
+theorem smla2_expand (μ : Measure Phase) [IsProbabilityMeasure μ] (C : Phase → Phase → Pos)
+    (hCm : Measurable (Function.uncurry C)) (hrow : ∀ y, MemLp (fun z => C z y) 2 μ)
+    (hcol : ∀ z, Integrable (C z) μ) {B : ℝ} (hB : ∀ z, ‖smla2Mean μ C z‖ ≤ B) {N : ℕ}
+    (hN : 1 ≤ N) (w : Fin N → Phase) (K' : Finset (Fin N)) :
+    (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K', C z (w k)‖ₑ ^ 2 ∂μ ≤
+      ENNReal.ofReal (2 * N * ((K'.card : ℝ) * B) ^ 2 +
+        2 / N * ∑ k ∈ K', smla2H1 μ C N (w k) (w k) +
+        4 / N * ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l), smla2H1 μ C N (w k) (w l)) := by
+  sorry
+
+/-- **`eq:glz` on a sub-family of the labels** (leaf): the tail bound of `glz_tail_exp` for the
+U-statistic over the labels of `K'` (with `|K'|` in place of `N`).  Informal proof: `Cg` from
+`glz_tail_exp`; enumerate `K'` increasingly by `e : Fin |K'| ≃o K'` (`Finset.orderIsoOfFin`);
+`Z ↦ (Z (e i))_i` pushes `μ^{⊗N}` forward to `μ^{⊗|K'|}` (marginal of a product measure,
+`measurePreserving_piEquivPiSubtypeProd`); the sum over `k < l` in `K'` is the sum over `i < j`
+in `Fin |K'|` (`e` is monotone), so the event is the preimage of the event of `glz_tail_exp`
+for `N := |K'|`.  Risk M. -/
+theorem smla2_glz_sub : ∃ Cg : ℝ, 0 < Cg ∧ ∀ (μ : Measure Phase) [IsProbabilityMeasure μ]
+    (H : Phase → Phase → ℝ) {a b c d : ℝ}, GLZBounds μ H a b c d →
+    ∀ N : ℕ, ∀ K' : Finset (Fin N), 1 ≤ K'.card → ∀ q : ℝ, 2 ≤ q → ∀ u : ℝ, 0 < u →
+    16 * Real.exp 1 ^ 2 * Cg ^ 2 * q * a ^ 2 ≤ u ^ 2 →
+    4 * Real.exp 1 * Cg * q * b ≤ u →
+    16 * Real.exp 1 ^ 2 * Cg ^ 2 * q ^ 3 * c ^ 2 ≤ K'.card * u ^ 2 →
+    4 * Real.exp 1 * Cg * q ^ 2 * d ≤ K'.card * u →
+    Measure.pi (fun _ : Fin N => μ)
+        {Z | u ≤ |((K'.card : ℕ) : ℝ)⁻¹ * ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l),
+          H (Z k) (Z l)|} ≤
+      ENNReal.ofReal (Real.exp (-q)) := by
+  sorry
+
+/-- **Regularity of `C`** (leaf): `(z, y) ↦ C(z, y)` is measurable, `C(·, y) ∈ L²(μ_t)` and
+`C(z, ·) ∈ L¹(μ_t)`.  Informal proof: `K_ε`, `K^m` are continuous and bounded by `C₀/ε²`,
+`E_t` is continuous and bounded (`vp_bounds_long`), `A` is measurable
+(`clr_measurable_aPair_pair`) and bounded by `|A| ≤ C B/m ≤ C/(ε m)`
+(`PairEnv.Aik_le_of_domination`, `B ≤ C/ε`); a bounded measurable function is in every `L^p` of a
+probability measure.  Risk L. -/
+theorem smla2_vel_kernel : PairDet fun N _ _ e t =>
+    Measurable (Function.uncurry (e.cPairLong N t)) ∧
+    (∀ y, MemLp (fun z => e.cPairLong N t z y) 2 (e.mu t)) ∧
+    (∀ z, Integrable (e.cPairLong N t z) (e.mu t)) := by
+  sorry
+
+/-- **The subtracted mean is `O(m)`** (leaf; rev3 L1387-1388: "by spatial integration and field
+comparison"): `N |∫ C(z, y) dμ_t(y)| ≼ m`.  Informal proof: `N C(z, y) = (K_ε - K^m)(x - y_x)
+- N/(N-1) E_t(x) + N A(z, y)`; by Fubini (`trows_mean_eq_field`)
+`∫ (K_ε - K^m)(x - y_x) dμ_t(y) = ∫ ρ_{g_t}(y) K_ε(x - y) dy - ∫ ρ_{g_t}(y) K^m(x - y) dy`; the
+field comparison `field_bias_bound` gives `|E_t(x) - (1 - 1/N) ∫ ρ_{g_t} K_ε(x - ·)| ≼ 1/N + ε²`,
+so with `N/(N-1) E_t - E_t = O(1/N)` the `K_ε` and `E_t` terms cancel up to `O(1/N + ε²) ≤ O(m)`;
+`|∫ ρ_{g_t}(y) K^m(x - y) dy| ≤ ‖ρ_{g_t}‖_∞ ∫_{B_{2m}} |K^m| ≼ m` (`K^m` supported in `B_{2m}`,
+`|K^m(x)| ≤ (|C₀| + 1)|x|^{-2}`); `N ∫ A(z, y) dμ_t(y) = O(m)` (transport identity
+`dPair_transport` and `eq:bj` for `A`, `|N A| ≤ C N B/m`, `∫ N B dμ ≼ m`).  Risk H. -/
+theorem smla2_vel_mean_bound : PairDet fun N σ C e t => ∀ z : Phase,
+    (N : ℝ) * ‖smla2Mean (e.mu t) (e.cPairLong N t) z‖ ≤ C * lScale N ^ σ * mLong e.β e.κ N := by
+  sorry
+
+/-- **The `eq:glz` data of `H_1`** (leaf; rev3 L1388-1393): `H_1` is measurable, symmetric,
+centred, with `‖H_1‖_{L²(μ⊗μ)}, ‖H_1‖_{row,2} ≼ (1/m)^{1/2}`, `‖H_1‖_{op} ≼ 1` and
+`sup |H_1| ≼ 1/m`.  Informal proof: `D_1(z, y) = N (C(z, y) - c̄(z))`; the `E_t` term of
+`N C` does not depend on `y` and cancels, so `D_1(z, y) = (K_ε - K^m)(x - y_x) + N A(z, y)` minus
+its `y`-mean, which is bounded by `≼ 1` (`ρ_{g_t}` bounded and integrable, `eq:bj` for `A`).
+Row `L¹` norms of `D_1` in both orientations are `≼ 1` (same bounds), so `‖D_1‖_{op} ≼ 1`
+(Schur, `smla_schur`); `∫ |D_1(z, y)|² dμ_t(z) ≼ 1/m` (`|K_ε - K^m|²(x) ≼ |x|^{-4} 1_{|x| ≥ m}`
+integrated against `ρ_{g_t} ≤ C`, and `N² ∫ |A(·, y)|² ≼ 1/m` by `eq:bj`).  Then
+`H_1 = D_1^* D_1` is symmetric, centred (`∫ D_1(z, y') dμ(y') = 0`, Fubini), measurable (parametric
+integral), `|H_1(y, y')| ≤ sup_y ∫ |D_1(·, y)|² ≼ 1/m` (Cauchy-Schwarz),
+`‖H_1(y, ·)‖_{L²} ≤ ‖D_1‖_{op} ‖D_1(·, y)‖_{L²} ≼ (1/m)^{1/2}`, `‖H_1‖_{op} ≤ ‖D_1‖_{op}² ≼ 1`,
+`‖H_1‖_{L²(μ⊗μ)} ≤ ‖H_1‖_{row,2}`.  Risk H. -/
+theorem smla2_vel_H1 : PairDet fun N σ C e t => 0 ≤ C ∧
+    GLZBounds (e.mu t) (smla2H1 (e.mu t) (e.cPairLong N t) N)
+      (Real.sqrt (C * lScale N ^ σ / mLong e.β e.κ N)) (C * lScale N ^ σ)
+      (Real.sqrt (C * lScale N ^ σ / mLong e.β e.κ N)) (C * lScale N ^ σ / mLong e.β e.κ N) ∧
+    ∀ y y' : Phase, |smla2H1 (e.mu t) (e.cPairLong N t) N y y'| ≤
+      C * lScale N ^ σ / mLong e.β e.κ N := by
+  sorry
+
+/-! ### Numerics -/
+
+/-- `e_0 ≥ 14` for `β ∈ [1/2, 14/25]` (`N m³ ≤ 1`; equality at `y = 7/3`). -/
+theorem smla2_eZero_ge (β : ℝ) : 14 ≤ eZero β := by
+  have h1 : 21 - 3 * aStar β / 2 ≤ eZero β := le_max_left _ _
+  have h2 : (21 + 3 * yExp β) / 2 ≤ eZero β := le_max_right _ _
+  have has : aStar β = (42 + 4 * yExp β) / 11 := rfl
+  rcases le_total (yExp β) (7 / 3) with h | h
+  · rw [has] at h1; linarith
+  · linarith
+
+/-- **Numerics of the velocity mean square** (`q = L^{a+2κ}`): for `N` large, `2 ≤ q`,
+`2 p L^{κ/8} ≤ q`, `q m ≤ 1`, `(q³ m)² ≤ N`, `q⁴ ≤ N`, `N m³ ≤ 1`. -/
+theorem smla2_vel_num {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) (hκ : 0 < κ)
+    (hκ1 : κ ≤ 1 / 100) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N ∧
+      2 ≤ lScale N ^ (aExp β κ + 2 * κ) ∧
+      2 * (pLong β κ N * lScale N ^ (κ / 8)) ≤ lScale N ^ (aExp β κ + 2 * κ) ∧
+      lScale N ^ (aExp β κ + 2 * κ) * mLong β κ N ≤ 1 ∧
+      ((lScale N ^ (aExp β κ + 2 * κ)) ^ 3 * mLong β κ N) ^ 2 ≤ N ∧
+      (lScale N ^ (aExp β κ + 2 * κ)) ^ 4 ≤ N ∧
+      (N : ℝ) * mLong β κ N ^ 3 ≤ 1 := by
+  obtain ⟨ha1, ha2⟩ := aZero_bounds hβ
+  have he := smla2_eZero_ge β
+  have hapos : 0 < aExp β κ + 2 * κ := by unfold aExp; linarith
+  obtain ⟨N₁, hN₁⟩ := eventually_le_lScale_rpow 2 hapos
+  obtain ⟨N₂, hN₂⟩ := eventually_mul_lScale_rpow_le 2
+    (show aExp β κ + κ / 8 < aExp β κ + 2 * κ by linarith)
+  refine ⟨max (max N₁ N₂) 1, fun N hN => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hN1', hN2'⟩, hN1⟩ := hN
+  have hL1 : 1 ≤ lScale N := lScale_one_le hN1
+  have hL0 : 0 < lScale N := by linarith
+  set L := lScale N with hLdef
+  set q := L ^ (aExp β κ + 2 * κ) with hq
+  have hm : mLong β κ N = L ^ (-eExp β κ) := rfl
+  have hNL : (N : ℝ) = L ^ (42 : ℝ) := (pairtotal_scales β κ hN1).2.2.1
+  have hpow : ∀ (x : ℝ) (k : ℕ), (L ^ x) ^ k = L ^ (x * k) := fun x k => by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hL0.le]
+  have he' : eExp β κ = eZero β + 12 * κ := rfl
+  have ha' : aExp β κ = aZero β + 10 * κ := rfl
+  refine ⟨hN1, hN₁ N hN1', ?_, ?_, ?_, ?_, ?_⟩
+  · have h := hN₂ N hN2'
+    rw [pLong, ← Real.rpow_add hL0]
+    exact h
+  · rw [hq, hm, ← Real.rpow_add hL0]
+    exact Real.rpow_le_one_of_one_le_of_nonpos hL1 (by rw [ha', he']; linarith)
+  · rw [hNL, hq, hm, hpow, ← Real.rpow_add hL0, hpow]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by push_cast; rw [ha', he']; nlinarith)
+  · rw [hNL, hq, hpow]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by push_cast; rw [ha']; linarith)
+  · rw [hNL, hm, hpow, ← Real.rpow_add hL0]
+    exact Real.rpow_le_one_of_one_le_of_nonpos hL1 (by push_cast; rw [he']; linarith)
+
+/-- The four conditions of `eq:glz` (`smla2_glz_sub`) for `H_1` at the level
+`u = 4 e C_g (C_b + 1) Λ/m`, from `q m ≤ 1`, `q³ m ≤ n`, `q² ≤ n`. -/
+theorem smla2_glz_conds {E Cg Cb Λ m q n : ℝ} (hE : 0 < E) (hCg : 0 < Cg) (hCb : 0 ≤ Cb)
+    (hΛ : 1 ≤ Λ) (hm : 0 < m) (hq : 0 ≤ q) (h1 : q * m ≤ 1) (h3 : q ^ 3 * m ≤ n)
+    (h2 : q ^ 2 ≤ n) :
+    16 * E ^ 2 * Cg ^ 2 * q * Real.sqrt (Cb * Λ / m) ^ 2 ≤
+        (4 * E * Cg * (Cb + 1) * Λ / m) ^ 2 ∧
+      4 * E * Cg * q * (Cb * Λ) ≤ 4 * E * Cg * (Cb + 1) * Λ / m ∧
+      16 * E ^ 2 * Cg ^ 2 * q ^ 3 * Real.sqrt (Cb * Λ / m) ^ 2 ≤
+        n * (4 * E * Cg * (Cb + 1) * Λ / m) ^ 2 ∧
+      4 * E * Cg * q ^ 2 * (Cb * Λ / m) ≤ n * (4 * E * Cg * (Cb + 1) * Λ / m) := by
+  have hΛ0 : 0 < Λ := by linarith
+  have hs : Real.sqrt (Cb * Λ / m) ^ 2 = Cb * Λ / m := Real.sq_sqrt (by positivity)
+  rw [hs]
+  set A := 4 * E * Cg with hA
+  have hA0 : 0 < A := by positivity
+  have hCb1 : Cb ≤ (Cb + 1) ^ 2 := by nlinarith
+  have hΛ2 : Λ ≤ Λ ^ 2 := by nlinarith
+  have hCbΛ : Cb * Λ ≤ (Cb + 1) ^ 2 * Λ ^ 2 :=
+    mul_le_mul hCb1 hΛ2 hΛ0.le (sq_nonneg _)
+  have hCbΛ' : Cb * Λ ≤ (Cb + 1) * Λ := mul_le_mul_of_nonneg_right (by linarith) hΛ0.le
+  have hq3 : 0 ≤ q ^ 3 := by positivity
+  have hn : 0 ≤ n := le_trans (by positivity) h2
+  have e16 : 16 * E ^ 2 * Cg ^ 2 = A ^ 2 := by rw [hA]; ring
+  have hm2 : 0 < m ^ 2 := by positivity
+  have hr : (A * (Cb + 1) * Λ / m) ^ 2 = (A * (Cb + 1) * Λ) ^ 2 / m ^ 2 := div_pow _ _ _
+  rw [e16]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hl : A ^ 2 * q * (Cb * Λ / m) = A ^ 2 * (q * m) * (Cb * Λ) / m ^ 2 := by
+      field_simp
+    rw [hl, hr, div_le_div_iff_of_pos_right hm2]
+    calc A ^ 2 * (q * m) * (Cb * Λ) ≤ A ^ 2 * 1 * (Cb * Λ) := by gcongr
+      _ ≤ A ^ 2 * 1 * ((Cb + 1) ^ 2 * Λ ^ 2) := by gcongr
+      _ = (A * (Cb + 1) * Λ) ^ 2 := by ring
+  · have hl : A * q * (Cb * Λ) = A * (q * m) * (Cb * Λ) / m := by field_simp
+    have hr' : A * (Cb + 1) * Λ / m = A * ((Cb + 1) * Λ) / m := by ring
+    rw [hl, hr', div_le_div_iff_of_pos_right hm]
+    calc A * (q * m) * (Cb * Λ) ≤ A * 1 * (Cb * Λ) := by gcongr
+      _ ≤ A * ((Cb + 1) * Λ) := by rw [mul_one]; gcongr
+  · have hl : A ^ 2 * q ^ 3 * (Cb * Λ / m) = A ^ 2 * (q ^ 3 * m) * (Cb * Λ) / m ^ 2 := by
+      field_simp
+    have hr' : n * (A * (Cb + 1) * Λ / m) ^ 2 = n * (A * (Cb + 1) * Λ) ^ 2 / m ^ 2 := by
+      rw [hr, mul_div_assoc]
+    rw [hl, hr', div_le_div_iff_of_pos_right hm2]
+    calc A ^ 2 * (q ^ 3 * m) * (Cb * Λ) ≤ A ^ 2 * n * (Cb * Λ) := by gcongr
+      _ ≤ A ^ 2 * n * ((Cb + 1) ^ 2 * Λ ^ 2) := by gcongr
+      _ = n * (A * (Cb + 1) * Λ) ^ 2 := by ring
+  · have hl : A * q ^ 2 * (Cb * Λ / m) = A * q ^ 2 * (Cb * Λ) / m := by ring
+    have hr' : n * (A * (Cb + 1) * Λ / m) = n * (A * (Cb + 1) * Λ) / m := by ring
+    rw [hl, hr', div_le_div_iff_of_pos_right hm]
+    calc A * q ^ 2 * (Cb * Λ) ≤ A * n * (Cb * Λ) := by gcongr
+      _ ≤ A * n * ((Cb + 1) * Λ) := by gcongr
+      _ = n * (A * (Cb + 1) * Λ) := by ring
+
+/-! ### Assembly -/
+
+/-- **Mean square of the velocity coefficient field for a fixed `K'`** (rev3 L1384-1399; the
+statement of `smla_vel_mean_sq`).  Proof: `smla2_expand` with `|c̄| ≤ C_a L^{σ/2} m/N`
+(`smla2_vel_mean_bound`) and `N m³ ≤ 1` bounds the mean part by `2 C_a² L^σ/m` and the diagonal
+by `2 sup|H_1| ≤ 2 C_b L^σ/m` (`smla2_vel_H1`); the off-diagonal sum `S = ∑_{k<l∈K'} H_1` satisfies
+`|S| ≤ |K'|² sup|H_1| ≤ N C_b L^{σ/2}/m` if `|K'|² ≤ N`, and otherwise `|S| < |K'| u ≤ N u`,
+`u = 4 e C_g (C_b + 1) L^{σ/2}/m`, outside the event of `smla2_glz_sub` at order
+`q = L^{a+2κ}` (conditions `smla2_glz_conds` from `smla2_vel_num`), of probability
+`≤ e^{-q} ≤ e^{-2 p L^{κ/8}}`. -/
+theorem smla2_vel_mean_sq :
+    ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+    ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+    ∀ σ : ℝ, 0 < σ → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ C : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ K' : Finset (Fin N),
+      Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+        {Z | OccupationCondition β C₁ C₂ Z ∧
+          ¬ (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K',
+              PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z
+                (Z k)‖ₑ ^ 2 ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
+            ENNReal.ofReal (C * lScale N ^ σ / mLong β κ N)} ≤
+        ENNReal.ofReal (Real.exp (-(2 * (pLong β κ N * lScale N ^ (κ / 8))))) := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ _
+  have hσ2 : 0 < σ / 2 := by positivity
+  obtain ⟨_, Nk, hk⟩ := smla2_vel_kernel ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) hσ2
+  obtain ⟨Ca, Na, ha⟩ := smla2_vel_mean_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) hσ2
+  obtain ⟨Cb, Nb, hb⟩ := smla2_vel_H1 ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) hσ2
+  obtain ⟨Cgl, hCgl, hglz⟩ := smla2_glz_sub
+  obtain ⟨Nn, hNn⟩ := smla2_vel_num hD.β_mem hD.κ_mem.1 (by linarith [hD.κ_mem.2])
+  obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
+  refine ⟨2 * Ca ^ 2 + 6 * Cb + 4 * (4 * Real.exp 1 * Cgl * (Cb + 1)),
+    max (max Nk Na) (max Nb Nn), fun f φ N Kε hS hN t ht K' => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNk, hNa⟩, hNb, hNn'⟩ := hN
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  obtain ⟨hN1, hq2, hqp, hqm, hq3, hq4, hNm⟩ := hNn N hNn'
+  obtain ⟨hCm, hrow, hcol⟩ := hk f φ N Kε hS hNk t ht
+  have hmean := ha f φ N Kε hS hNa t ht
+  obtain ⟨hCb0, hGLZ, hH1sup⟩ := hb f φ N Kε hS hNb t ht
+  have hμ : PairEnv.mu ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t =
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t := rfl
+  rw [hμ] at hrow hcol hmean hGLZ hH1sup
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμdef
+  have : IsProbabilityMeasure μ := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set E := Real.exp 1 with hE
+  have hE0 : 0 < E := Real.exp_pos 1
+  set L := lScale N with hL
+  set m := mLong β κ N with hmdef
+  set q := L ^ (aExp β κ + 2 * κ) with hq
+  set Λ := L ^ (σ / 2) with hΛ
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hm0 : 0 < m := mLong_pos' β κ hN1
+  have hΛ1 : 1 ≤ Λ := Real.one_le_rpow hL1 hσ2.le
+  have hΛΛ : Λ * Λ = L ^ σ := by rw [hΛ, ← Real.rpow_add hL0]; ring_nf
+  have hΛσ : Λ ≤ L ^ σ := by rw [← hΛΛ]; nlinarith
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN1
+  set k := K'.card with hkdef
+  have hkN : (k : ℝ) ≤ N := by
+    have := Finset.card_le_univ K'
+    rw [Fintype.card_fin] at this
+    exact_mod_cast this
+  set H := smla2H1 μ (e.cPairLong N t) N with hH
+  set X := 4 * E * Cgl * (Cb + 1) with hX
+  have hX0 : 0 ≤ X := by positivity
+  set S : Config N → ℝ := fun Z =>
+    ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l), H (Z k) (Z l) with hSdef
+  -- the deterministic bound
+  have hdet : ∀ Z : Config N, |S Z| ≤ N * ((Cb + X) * Λ / m) →
+      (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ ≤
+        ENNReal.ofReal ((2 * Ca ^ 2 + 6 * Cb + 4 * X) * L ^ σ / m) := by
+    intro Z hZ
+    refine (smla2_expand μ (e.cPairLong N t) hCm hrow hcol (B := Ca * Λ * m / N)
+      (fun z => ?_) hN1 Z K').trans (ENNReal.ofReal_le_ofReal ?_)
+    · rw [le_div_iff₀ hNr, mul_comm]; exact hmean z
+    · have hfrac : ((k : ℝ) / N) ^ 2 ≤ 1 :=
+        pow_le_one₀ (by positivity) (div_le_one_of_le₀ hkN hNr.le)
+      have hNm2 : (N : ℝ) * m ^ 2 ≤ 1 / m := by
+        rw [le_div_iff₀ hm0]; nlinarith
+      have h1 : 2 * N * ((k : ℝ) * (Ca * Λ * m / N)) ^ 2 ≤ 2 * Ca ^ 2 * L ^ σ / m := by
+        have e1 : 2 * N * ((k : ℝ) * (Ca * Λ * m / N)) ^ 2 =
+            2 * Ca ^ 2 * (Λ * Λ) * (N * m ^ 2) * ((k : ℝ) / N) ^ 2 := by
+          field_simp
+        rw [e1, hΛΛ]
+        have h0 : 0 ≤ 2 * Ca ^ 2 * L ^ σ := by positivity
+        calc 2 * Ca ^ 2 * L ^ σ * (N * m ^ 2) * ((k : ℝ) / N) ^ 2
+            ≤ 2 * Ca ^ 2 * L ^ σ * (1 / m) * 1 := by gcongr
+          _ = 2 * Ca ^ 2 * L ^ σ / m := by ring
+      have h2 : 2 / N * ∑ k ∈ K', H (Z k) (Z k) ≤ 2 * Cb * L ^ σ / m := by
+        have hs : ∑ k ∈ K', H (Z k) (Z k) ≤ k * (Cb * Λ / m) := by
+          calc ∑ k ∈ K', H (Z k) (Z k) ≤ ∑ _k ∈ K', Cb * Λ / m :=
+                Finset.sum_le_sum fun j _ => (le_abs_self _).trans (hH1sup _ _)
+            _ = k * (Cb * Λ / m) := by rw [Finset.sum_const, nsmul_eq_mul]
+        have h0 : 0 ≤ Cb * Λ / m := by positivity
+        calc 2 / N * ∑ k ∈ K', H (Z k) (Z k) ≤ 2 / N * (k * (Cb * Λ / m)) :=
+              mul_le_mul_of_nonneg_left hs (by positivity)
+          _ = 2 * ((k : ℝ) / N) * (Cb * Λ / m) := by ring
+          _ ≤ 2 * 1 * (Cb * L ^ σ / m) := by
+              gcongr
+              · exact div_le_one_of_le₀ hkN hNr.le
+          _ = 2 * Cb * L ^ σ / m := by ring
+      have h3 : 4 / N * S Z ≤ 4 * ((Cb + X) * L ^ σ / m) := by
+        calc 4 / N * S Z ≤ 4 / N * |S Z| := mul_le_mul_of_nonneg_left (le_abs_self _)
+              (by positivity)
+          _ ≤ 4 / N * (N * ((Cb + X) * Λ / m)) := mul_le_mul_of_nonneg_left hZ (by positivity)
+          _ = 4 * ((Cb + X) * Λ / m) := by field_simp
+          _ ≤ 4 * ((Cb + X) * L ^ σ / m) := by gcongr
+      have e2 : (2 * Ca ^ 2 + 6 * Cb + 4 * X) * L ^ σ / m =
+          2 * Ca ^ 2 * L ^ σ / m + 2 * Cb * L ^ σ / m + 4 * ((Cb + X) * L ^ σ / m) := by ring
+      rw [e2]
+      have h3' : 4 / N * ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l), H (Z k) (Z l) ≤
+          4 * ((Cb + X) * L ^ σ / m) := h3
+      linarith
+  by_cases hsmall : (k : ℝ) ^ 2 ≤ N
+  · -- few labels: the bound holds everywhere
+    refine (measure_mono (t := (∅ : Set (Config N))) ?_).trans ?_
+    · intro Z hZ
+      refine (hZ.2 (hdet Z ?_)).elim
+      calc |S Z| ≤ ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l), |H (Z k) (Z l)| :=
+            (Finset.abs_sum_le_sum_abs _ _).trans
+              (Finset.sum_le_sum fun j _ => Finset.abs_sum_le_sum_abs _ _)
+        _ ≤ ∑ _j ∈ K', (k : ℝ) * (Cb * Λ / m) := by
+            refine Finset.sum_le_sum fun j _ => ?_
+            calc ∑ l ∈ K'.filter (fun l => j < l), |H (Z j) (Z l)|
+                ≤ ∑ _l ∈ K'.filter (fun l => j < l), Cb * Λ / m :=
+                  Finset.sum_le_sum fun l _ => hH1sup _ _
+              _ = ((K'.filter (fun l => j < l)).card : ℝ) * (Cb * Λ / m) := by
+                  rw [Finset.sum_const, nsmul_eq_mul]
+              _ ≤ k * (Cb * Λ / m) := by
+                  gcongr
+                  exact_mod_cast Finset.card_filter_le K' _
+        _ = (k : ℝ) ^ 2 * (Cb * Λ / m) := by rw [Finset.sum_const, nsmul_eq_mul]; ring
+        _ ≤ N * ((Cb + X) * Λ / m) := by
+            have : Cb * Λ / m ≤ (Cb + X) * Λ / m := by gcongr; linarith
+            exact mul_le_mul hsmall this (by positivity) hNr.le
+    · rw [measure_empty]; exact zero_le
+  · -- many labels: `eq:glz` on `K'`
+    push Not at hsmall
+    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg _
+    have hk1 : 1 ≤ k := by
+      rcases Nat.eq_zero_or_pos k with h | h
+      · rw [h] at hsmall; push_cast at hsmall; linarith
+      · exact h
+    have hkr : (0 : ℝ) < k := by exact_mod_cast hk1
+    have hq0 : 0 ≤ q := Real.rpow_nonneg hL0.le _
+    have hq3' : q ^ 3 * m ≤ k := by
+      refine (pow_le_pow_iff_left₀ (by positivity) hk0 (by norm_num : (2 : ℕ) ≠ 0)).1 ?_
+      linarith
+    have hq2' : q ^ 2 ≤ k := by
+      refine (pow_le_pow_iff_left₀ (by positivity) hk0 (by norm_num : (2 : ℕ) ≠ 0)).1 ?_
+      have e4 : (q ^ 2) ^ 2 = q ^ 4 := by ring
+      rw [e4]; linarith
+    obtain ⟨c1, c2, c3, c4⟩ := smla2_glz_conds hE0 hCgl hCb0 hΛ1 hm0 hq0 hqm hq3' hq2'
+    set u := 4 * E * Cgl * (Cb + 1) * Λ / m with hu
+    have hu0 : 0 < u := by positivity
+    have hglz' := hglz μ H hGLZ N K' hk1 q hq2 u hu0 c1 c2 c3 c4
+    refine (measure_mono ?_).trans (hglz'.trans (ENNReal.ofReal_le_ofReal
+      (Real.exp_le_exp.2 (by linarith))))
+    intro Z hZ
+    simp only [Set.mem_ofPred_eq]
+    by_contra hlt
+    push Not at hlt
+    refine hZ.2 (hdet Z ?_)
+    have habs : |S Z| = k * |(k : ℝ)⁻¹ * S Z| := by
+      rw [abs_mul, abs_inv, abs_of_pos hkr, ← mul_assoc, mul_inv_cancel₀ hkr.ne', one_mul]
+    have huX : u = X * Λ / m := by rw [hu, hX]
+    calc |S Z| = k * |(k : ℝ)⁻¹ * S Z| := habs
+      _ ≤ k * u := mul_le_mul_of_nonneg_left hlt.le hk0
+      _ ≤ N * u := mul_le_mul_of_nonneg_right hkN hu0.le
+      _ ≤ N * ((Cb + X) * Λ / m) := by
+          rw [huX]
+          gcongr
+          linarith
+
+end CoulombCutoff
