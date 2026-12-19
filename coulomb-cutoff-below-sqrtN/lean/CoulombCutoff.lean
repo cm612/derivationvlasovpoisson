@@ -282,6 +282,7 @@ public import CoulombCutoff.Long.S4Pair.RAbs
 public import CoulombCutoff.Long.S4Pair.R
 public import CoulombCutoff.Long.S4Pair.MeasPre
 public import CoulombCutoff.Long.S4Pair.MeasGlobal
+public import CoulombCutoff.Long.S4Pair.MeasGlobalLeafAux
 public import CoulombCutoff.Long.S4Pair.RAux
 public import CoulombCutoff.Long.S4Pair.Res
 public import CoulombCutoff.Long.S4Pair.RowgShell
@@ -299,6 +300,7 @@ public import CoulombCutoff.Long.S4Pair.TaylorAux
 public import CoulombCutoff.Long.S4Pair.VisitLongAux
 public import CoulombCutoff.Long.S4Pair.Visit
 public import CoulombCutoff.Long.S4Pair.WeightDeriv
+public import CoulombCutoff.Long.S4Pair.WeightDerivLeafAux
 public import CoulombCutoff.Long.S5Paths.Connectivity
 public import CoulombCutoff.Long.S5Paths.ConnectivityAux
 public import CoulombCutoff.Long.S5Paths.Defs

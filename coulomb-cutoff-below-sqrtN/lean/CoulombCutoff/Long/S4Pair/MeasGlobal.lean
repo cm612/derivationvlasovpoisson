@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.MeasPre
+public import CoulombCutoff.Long.S4Pair.MeasGlobalLeafAux
 
 /-!
 # Global-in-time measurability of `g^τ` (node B.4.10)
@@ -16,8 +17,10 @@ Auxiliary; realises no numbered statement of rev3.  Reduction of
   (any reparametrisation `c` of the time; `measurable_fderiv_with_param`);
 * `PairEnv.gP_tau_measurable_upper`: `(t, y, z) ↦ g^τ_{max(-1/2, t)}(y, z)` is measurable (limit of
   the clamps to `[-1/2, n + 1]`, `measurable_of_tendsto_metrizable`);
-* `PairEnv.gP_tau_measurable_neg` (leaf, risk H): the same for `min(t, -1/2)`, i.e. negative times,
-  where `referenceDensity_bounds` gives no bound on the score.
+* `PairEnv.gP_tau_measurable_neg`: the same for `min(t, -1/2)`, i.e. negative times, where
+  `referenceDensity_bounds` gives no bound on the score: limit of the clamps to
+  `[-(n+1), -1/2]` (`PairEnv.measGN_continuous_primP_clamp`, `MeasGlobalLeafAux.lean`, whose only
+  leaf is the time-reversed score bound `PairEnv.measGN_score_neg`, risk M).
 
 Main declarations: `PairEnv.gP_tau_measurable_upper`, `PairEnv.gP_tau_measurable_neg`.
 -/
@@ -309,8 +312,11 @@ theorem PairEnv.gP_tau_measurable_upper {ω T β c C₀ κ : ℝ} {χ : ℝ → 
     linarith
   simp only [min_eq_left h1]
 
-/-- **`g^τ` is jointly measurable for times `≤ -1/2`** (leaf, risk H; node B.4.10):
-`(t, y, z) ↦ g^τ_{min(t, -1/2)}(y, z)` is measurable.  Informal proof: as
+/-- **`g^τ` is jointly measurable for times `≤ -1/2`** (node B.4.10):
+`(t, y, z) ↦ g^τ_{min(t, -1/2)}(y, z)` is measurable.  Proof: the pointwise limit (eventually
+constant in `n`) of the measurable maps `g^τ_{max(-(n+1), min(t, -1/2))}`
+(`PairEnv.measGN_continuous_primP_clamp` with `T' = n + 1`,
+`PairEnv.measG_measurable_gP_of_continuous`).  Original informal sketch: as
 `PairEnv.gP_tau_measurable_upper` (`measurable_fderiv_with_param` once `P^τ` is jointly continuous;
 transport to the base time `0`, `Wabs_continuous`), which needs a locally uniform (in `σ`) bound of
 the score `ψ_σ = ∇_v log g_σ` and its joint continuity for `σ < -1`, where
@@ -325,6 +331,26 @@ theorem PairEnv.gP_tau_measurable_neg {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     Measurable fun p : ℝ × Phase × Phase =>
       (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
         (tauLong β κ N) (min p.1 (-1 / 2)) p.2.1 p.2.2 := by
-  sorry
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hβ : 1 / 2 ≤ β := hD.β_mem.1
+  have hκ : 0 < κ := hD.κ_mem.1
+  have hN1' : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by have := hS.two_le; omega)
+  have hL : 1 < lScale N := Real.one_lt_rpow hN1' (by norm_num)
+  have hτ1 : tauLong β κ N < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg hL (by linarith [gammaExp_pos hβ hκ])
+  have hτ0 : 0 ≤ tauLong β κ N :=
+    (Real.rpow_pos_of_pos (by linarith) _).le
+  have hG : ∀ m : ℕ, Measurable fun p : ℝ × Phase × Phase =>
+      e.gP N (tauLong β κ N) (max (-((m : ℝ) + 1)) (min p.1 (-1 / 2))) p.2.1 p.2.2 := fun m =>
+    e.measG_measurable_gP_of_continuous (fun t => max (-((m : ℝ) + 1)) (min t (-1 / 2)))
+      (e.measGN_continuous_primP_clamp hD hS rfl hτ0 hτ1 (T' := (m : ℝ) + 1) (by positivity)
+        (by linarith) (by have : (0 : ℝ) ≤ m := m.cast_nonneg; linarith) (by norm_num))
+  refine measurable_of_tendsto_metrizable hG (tendsto_pi_nhds.2 fun p => ?_)
+  obtain ⟨m₀, hm₀⟩ := exists_nat_ge (-p.1)
+  refine tendsto_atTop_of_eventually_const (i₀ := m₀) fun m hm => ?_
+  have h1 : -((m : ℝ) + 1) ≤ min p.1 (-1 / 2) := by
+    have : (m₀ : ℝ) ≤ m := by exact_mod_cast hm
+    refine le_min (by linarith) (by linarith)
+  simp only [max_eq_right h1]
 
 end CoulombCutoff
