@@ -1,0 +1,434 @@
+module
+
+public import CoulombCutoff.Long.S5Paths.ThirdParticle
+public import CoulombCutoff.Long.S5Paths.Connectivity
+public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.ProofPathsAux
+public import CoulombCutoff.Long.S5Paths.SecondTransferAux
+
+/-!
+# rev3 §5.6-5.7: deterministic cores of three leaves of `ProofPaths` (node B.5.11)
+
+The leaves `partner_impulse_of_estimates`, `paths_far_impulse` and `paths_stopped_of_impulse` of
+`Long/S5Paths/ProofPaths.lean` are probabilistic statements whose proofs in the paper are a
+deterministic argument outside the union of the exceptional events of their inputs.  Each is split
+here into
+* a deterministic core statement (`PartnerImpulseDetStatement`, `PathsFarImpulseDetStatement`,
+  `PathsBootstrapDetStatement`): for `N ≥ N₀`, up to the stops and on the good events of the inputs
+  (written out as hypotheses), the conclusion holds;
+* the union bound (proved in `ProofPaths.lean` with `leafProb_union2/3/4` and `leafProb_small_N`
+  of this file).
+The deterministic cores are the sorried leaves `partner_impulse_det`, `paths_far_impulse_det`,
+`paths_bootstrap_det` (risk H; informal proofs in their docstrings).
+
+`leafGImpulse` is the absolute impulse of `G/N` (the body of `gImpulseFrom` of `ProofPaths.lean`,
+which is not visible here; the two agree by `rfl`).
+
+Differs from the paper: none in substance; the deterministic cores make explicit the good events
+used ("outside probability `O(N^{-D})`").
+
+Main declarations: `leafGImpulse`, `PartnerImpulseDetStatement`, `PathsFarImpulseDetStatement`,
+`PathsBootstrapDetStatement`, `leafProb_union4`, `leafProb_small_N`.
+-/
+
+@[expose] public section
+
+namespace CoulombCutoff
+
+open MeasureTheory
+open Classical
+
+/-- Absolute impulse of `G/N`, `G = K_ε - farKernelLong`, received by `i` on `[t₀, t₁]` from the
+labels `j ∈ P`, `j ≠ i` (the body of `gImpulseFrom`, rev3 L1586-1589, L1773, L1920-1924). -/
+noncomputable def leafGImpulse {N : ℕ} (χ : ℝ → ℝ) (Kε : Pos → Pos) (b : ℝ)
+    (Φ : ℝ → Config N → Config N) (Z₀ : Config N) (i : Fin N) (P : Finset (Fin N))
+    (t₀ t₁ : ℝ) : ℝ :=
+  ∫ t in t₀..t₁, ∑ j ∈ P.erase i, (N : ℝ)⁻¹ *
+    ‖Kε ((Φ t Z₀ i).1 - (Φ t Z₀ j).1) - farKernelLong χ Kε b ((Φ t Z₀ i).1 - (Φ t Z₀ j).1)‖
+
+/-! ### Union bounds -/
+
+/-- Union bound for four events with bounds `C_k x`. -/
+theorem leafProb_union4 {α : Type*} [MeasurableSpace α] (μ : Measure α) {S S₁ S₂ S₃ S₄ : Set α}
+    {C₁ C₂ C₃ C₄ x : ℝ} (hx : 0 ≤ x)
+    (h₁ : μ S₁ ≤ ENNReal.ofReal (C₁ * x)) (h₂ : μ S₂ ≤ ENNReal.ofReal (C₂ * x))
+    (h₃ : μ S₃ ≤ ENNReal.ofReal (C₃ * x)) (h₄ : μ S₄ ≤ ENNReal.ofReal (C₄ * x))
+    (hS : S ⊆ S₁ ∪ S₂ ∪ S₃ ∪ S₄) :
+    μ S ≤ ENNReal.ofReal ((max C₁ 0 + max C₂ 0 + max C₃ 0 + max C₄ 0) * x) := by
+  have m : ∀ {C : ℝ} {T : Set α}, μ T ≤ ENNReal.ofReal (C * x) →
+      μ T ≤ ENNReal.ofReal (max C 0 * x) := fun h =>
+    h.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hx))
+  have p : ∀ C : ℝ, 0 ≤ max C 0 * x := fun C => mul_nonneg (le_max_right _ _) hx
+  calc μ S ≤ μ (S₁ ∪ S₂ ∪ S₃ ∪ S₄) := measure_mono hS
+    _ ≤ μ S₁ + μ S₂ + μ S₃ + μ S₄ :=
+        (measure_union_le _ _).trans (add_le_add ((measure_union_le _ _).trans
+          (add_le_add (measure_union_le _ _) le_rfl)) le_rfl)
+    _ ≤ ENNReal.ofReal (max C₁ 0 * x) + ENNReal.ofReal (max C₂ 0 * x) +
+          ENNReal.ofReal (max C₃ 0 * x) + ENNReal.ofReal (max C₄ 0 * x) :=
+        add_le_add (add_le_add (add_le_add (m h₁) (m h₂)) (m h₃)) (m h₄)
+    _ = ENNReal.ofReal ((max C₁ 0 + max C₂ 0 + max C₃ 0 + max C₄ 0) * x) := by
+        rw [← ENNReal.ofReal_add (p C₁) (p C₂), ← ENNReal.ofReal_add (by linarith [p C₁, p C₂])
+          (p C₃), ← ENNReal.ofReal_add (by linarith [p C₁, p C₂, p C₃]) (p C₄)]
+        congr 1; ring
+
+/-- Union bound for three events (`leafProb_union4` with an empty fourth event). -/
+theorem leafProb_union3 {α : Type*} [MeasurableSpace α] (μ : Measure α) {S S₁ S₂ S₃ : Set α}
+    {C₁ C₂ C₃ x : ℝ} (hx : 0 ≤ x)
+    (h₁ : μ S₁ ≤ ENNReal.ofReal (C₁ * x)) (h₂ : μ S₂ ≤ ENNReal.ofReal (C₂ * x))
+    (h₃ : μ S₃ ≤ ENNReal.ofReal (C₃ * x)) (hS : S ⊆ S₁ ∪ S₂ ∪ S₃) :
+    μ S ≤ ENNReal.ofReal ((max C₁ 0 + max C₂ 0 + max C₃ 0) * x) := by
+  have h := leafProb_union4 μ (S₄ := ∅) (C₄ := 0) hx h₁ h₂ h₃ (by simp)
+    (fun z hz => Or.inl (hS hz))
+  simpa using h
+
+/-- Union bound for two events. -/
+theorem leafProb_union2 {α : Type*} [MeasurableSpace α] (μ : Measure α) {S S₁ S₂ : Set α}
+    {C₁ C₂ x : ℝ} (hx : 0 ≤ x)
+    (h₁ : μ S₁ ≤ ENNReal.ofReal (C₁ * x)) (h₂ : μ S₂ ≤ ENNReal.ofReal (C₂ * x))
+    (hS : S ⊆ S₁ ∪ S₂) :
+    μ S ≤ ENNReal.ofReal ((max C₁ 0 + max C₂ 0) * x) := by
+  have h := leafProb_union3 μ (S₃ := ∅) (C₃ := 0) hx h₁ h₂ (by simp)
+    (fun z hz => Or.inl (hS hz))
+  simpa using h
+
+/-- Small `N`: a probability is `≤ C N^{-D}` when `N < N₀` and `C ≥ (N₀ + 1)^D`. -/
+theorem leafProb_small_N {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
+    (S : Set α) {N N₀ : ℕ} {D C : ℝ} (hD : 0 < D) (hN : ¬ N₀ ≤ N) (hN1 : 1 ≤ N)
+    (hC : ((N₀ : ℝ) + 1) ^ D ≤ C) : μ S ≤ ENNReal.ofReal (C * (N : ℝ) ^ (-D)) := by
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  refine prob_le_one.trans ?_
+  rw [← ENNReal.ofReal_one]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hlt : (N : ℝ) ≤ (N₀ : ℝ) + 1 := by
+    have : N < N₀ := not_le.1 hN
+    have : (N : ℝ) ≤ N₀ := by exact_mod_cast this.le
+    linarith
+  have hge : 1 ≤ ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) := by
+    have h := Real.rpow_le_rpow hNpos.le hlt hD.le
+    have e : ((N₀ : ℝ) + 1) ^ D * (N : ℝ) ^ (-D) = ((N₀ : ℝ) + 1) ^ D / (N : ℝ) ^ D := by
+      rw [Real.rpow_neg hNpos.le]; ring
+    rw [e, le_div_iff₀ (Real.rpow_pos_of_pos hNpos _)]
+    linarith
+  have hNr : 0 ≤ (N : ℝ) ^ (-D) := (Real.rpow_pos_of_pos hNpos _).le
+  nlinarith
+
+/-! ### `partner_impulse_of_estimates`: the deterministic core -/
+
+/-- **Deterministic core of `PartnerImpulseStatement`** (rev3 L1790-1798, L1884-1912,
+L1976-1980; B.5.8): for the datum, `B, C_s, Δ, C_c` and the constant `C_n` of the near-label
+count there are `C'` and `N₀` such that for `N ≥ N₀`, up to the stops at `ts`, on the good events
+of `SlowPartnersStatement` (`¬ slowEvent`), `ImpulseBelowVStatement` (`¬ impulseEvent`),
+`ThirdParticleConclusionStatement` (an omitted set for every test) and `NearLabelsStatement`
+(with constant `C_n`), at every path scale with `a ≤ ts` at most `C' ℳ log² N` possible partners
+`j` of `i` receive on some `[a, a + s]` reached before their individual stop an absolute impulse
+of `G/N` above `L^{-δ/8} ξ`. -/
+def PartnerImpulseDetStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∀ Cn : ℝ, ∃ C' : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ¬ slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
+        Cc U H a LJ Z₀ i) →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ¬ impulseEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+        PathData N) Cc U H a LJ ts Z₀ i) →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ∀ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l →
+      l ≤ (rangeOf β).bsc N → ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf β).Mcal N H U ∧
+        ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+            PathData N).partners Z₀ Cc U H a LJ i \ 𝒪).filter (fun j =>
+          lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U <
+            (indivEncounterCount
+              (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N) Z₀
+              a ((rangeOf β).xi β N H U) j
+              ((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+                PathData N).countedThird Z₀ a i)
+              (min LJ (ts - a)) l (lScale N ^ (-w)) : ℝ))).card : ℝ) <
+          (rangeOf β).nSet N H U) →
+    (67 / 120 < β → ∀ a ∈ Set.Icc (0 : ℝ) ts, ∀ i : Fin N,
+      (((Finset.univ.erase i).filter (fun k =>
+        phaseDist (Φ a Z₀ i) (Φ a Z₀ k) < lScale N ^ (-(6.35 : ℝ)))).card : ℝ) ≤
+        Cn * lScale N ^ (3.9 : ℝ)) →
+    ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+          PathData N).partners Z₀ Cc U H a LJ i).filter (fun j =>
+        ∃ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+          (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+            PathData N).BeforeIndivStop Z₀ a ((rangeOf β).xi β N H U) j s ∧
+          lScale N ^ (-(deltaPath / 8)) * (rangeOf β).xi β N H U <
+            leafGImpulse χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a (a + s))).card : ℝ) ≤
+        C' * (rangeOf β).Mcal N H U * Real.log N ^ 2
+
+/-- The size of the grid of tests of the partner impulse: `W = V 2^m`, `l = min(ε 2^p, b)` with
+`m, p ≤ 3 ⌈log₂ N⌉` (this covers `W ≤ N²`, as `V ≥ N^{-1}`, and `l ≤ b`, as `b/ε ≤ N`). -/
+noncomputable def partnerGrid (N : ℕ) : ℕ := 3 * ⌈Real.logb 2 N⌉₊
+
+/-- **The excluded partners** (rev3 L1752-1798, L1884-1912; B.5.8, sub-lemma of
+`partner_impulse_det`): on the good events of `SlowPartnersStatement`, `ImpulseBelowVStatement`
+and `ThirdParticleConclusionStatement`, at every scale with `a ≤ ts` and every `i` there is a set
+`E` of `≤ C' ℳ log² N` labels outside which every possible partner `j` has no very slow encounter,
+impulse at speeds `< V` at most `C_c L^{-δ/4} ξ`, and at most `L^{-0.005} N l W ξ` counted
+encounters at every grid test (`m, p ≤ partnerGrid N`). -/
+def PartnerExcludedStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Δ Cc : ℝ, 0 < Δ → 1 ≤ Cc → ∃ C' : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, ∀ Z₀ : Config N,
+    ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ¬ slowEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N)
+        Cc U H a LJ Z₀ i) →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ¬ impulseEvent (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+        PathData N) Cc U H a LJ ts Z₀ i) →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ∀ w l : ℝ, (rangeOf β).Vcut N H U ≤ lScale N ^ (-w) → cutoffScale β N ≤ l →
+      l ≤ (rangeOf β).bsc N → ∃ 𝒪 : Finset (Fin N), (𝒪.card : ℝ) ≤ Cc * (rangeOf β).Mcal N H U ∧
+        ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+            PathData N).partners Z₀ Cc U H a LJ i \ 𝒪).filter (fun j =>
+          lScale N ^ (-(0.005 : ℝ)) * N * l * lScale N ^ (-w) * (rangeOf β).xi β N H U <
+            (indivEncounterCount
+              (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N) Z₀
+              a ((rangeOf β).xi β N H U) j
+              ((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+                PathData N).countedThird Z₀ a i)
+              (min LJ (ts - a)) l (lScale N ^ (-w)) : ℝ))).card : ℝ) <
+          (rangeOf β).nSet N H U) →
+    ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+    ∃ E : Finset (Fin N), (E.card : ℝ) ≤ C' * (rangeOf β).Mcal N H U * Real.log N ^ 2 ∧
+      ∀ j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+          PathData N).partners Z₀ Cc U H a LJ i, j ∉ E →
+        (¬ ∃ k, k ≠ j ∧ phaseDist (Φ a Z₀ j) (Φ a Z₀ k) ≤ Cc * (rangeOf β).Sslow β N H U ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+            ‖refPos φ a s (Φ a Z₀ j) - refPos φ a s (Φ a Z₀ k)‖ ≤ Cc * H * etaScale β N) ∧
+        (∑ k ∈ Finset.univ.erase j,
+            ∫ s in a..(min (a + LJ) ts),
+              if ‖(Φ s Z₀ j).2 - (Φ s Z₀ k).2‖ < (rangeOf β).Vcut N H U then
+                (N : ℝ)⁻¹ * ‖Kε ((Φ s Z₀ j).1 - (Φ s Z₀ k).1) -
+                  farKernelLong χ Kε ((rangeOf β).bsc N) ((Φ s Z₀ j).1 - (Φ s Z₀ k).1)‖
+              else 0) ≤
+          Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U ∧
+        ∀ m p : ℕ, m ≤ partnerGrid N → p ≤ partnerGrid N →
+          (indivEncounterCount
+              (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N) Z₀
+              a ((rangeOf β).xi β N H U) j
+              ((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+                PathData N).countedThird Z₀ a i)
+              (min LJ (ts - a)) (lGrid β N p) (lScale N ^ (-wGrid β N H U m)) : ℝ) ≤
+            lScale N ^ (-(0.005 : ℝ)) * N * lGrid β N p * lScale N ^ (-wGrid β N H U m) *
+              (rangeOf β).xi β N H U
+
+/-- rev3 L1752-1798, L1884-1912 (B.5.8).  Informal proof: `E = O_slow ∪ O_V ∪ ⋃_{m,p} (𝒪_{m,p} ∪
+Bad_{m,p})`, where `O_slow`, `O_V` are the filters of `slowEvent`, `impulseEvent` (each of card
+`≤ C_c ℳ` by the good events) and for the grid test `(w, l) = (wGrid m, lGrid p)`
+(`L^{-wGrid m} = V 2^m ≥ V`; `lGrid p ∈ [ε, b]` as `ε ≤ b`) `𝒪_{m,p}` is the omitted set of the
+third-particle good event and `Bad_{m,p}` its `< n` remaining bad partners.  Card:
+`2 C_c ℳ + (partnerGrid N + 1)² (C_c ℳ + n)`, with `n ≤ L^{eN - z_*} + 1 ≤ 2ℳ` (`eN ≤ eP`,
+`ℳ ≥ L^{eP - z_*} ≥ 1`) and `(partnerGrid N + 1)² ≤ C log² N` (`log N ≥ log 2`).  A partner
+`j ∉ E` is in none of the filters, which gives the three properties.  Risk: M (finite unions of
+finsets, `Finset.card_biUnion_le`, the logarithm bound). -/
+theorem partner_excluded : PartnerExcludedStatement := by
+  sorry
+
+/-- **The impulse on one good partner** (rev3 L1790-1798, L1884-1912, L1976-1980; B.5.8,
+sub-lemma of `partner_impulse_det`): for `N ≥ N₀`, up to the stops at `ts`, on the near-label
+good event, a possible partner `j` of `i` without very slow encounter, with impulse `≤ C_c L^{-δ/4}
+ξ` at speeds `< V` and with at most `L^{-0.005} N l W ξ` counted encounters at every grid test
+receives on every `[a, a + s]` reached before its individual stop an absolute impulse of `G/N` at
+most `L^{-δ/8} ξ`. -/
+def PartnerImpulseOneStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∀ Cn : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    (67 / 120 < β → ∀ a ∈ Set.Icc (0 : ℝ) ts, ∀ i : Fin N,
+      (((Finset.univ.erase i).filter (fun k =>
+        phaseDist (Φ a Z₀ i) (Φ a Z₀ k) < lScale N ^ (-(6.35 : ℝ)))).card : ℝ) ≤
+        Cn * lScale N ^ (3.9 : ℝ)) →
+    ∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+    ∀ j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+        PathData N).partners Z₀ Cc U H a LJ i,
+      (¬ ∃ k, k ≠ j ∧ phaseDist (Φ a Z₀ j) (Φ a Z₀ k) ≤ Cc * (rangeOf β).Sslow β N H U ∧
+        ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+          ‖refPos φ a s (Φ a Z₀ j) - refPos φ a s (Φ a Z₀ k)‖ ≤ Cc * H * etaScale β N) →
+      (∑ k ∈ Finset.univ.erase j,
+          ∫ s in a..(min (a + LJ) ts),
+            if ‖(Φ s Z₀ j).2 - (Φ s Z₀ k).2‖ < (rangeOf β).Vcut N H U then
+              (N : ℝ)⁻¹ * ‖Kε ((Φ s Z₀ j).1 - (Φ s Z₀ k).1) -
+                farKernelLong χ Kε ((rangeOf β).bsc N) ((Φ s Z₀ j).1 - (Φ s Z₀ k).1)‖
+            else 0) ≤
+        Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U →
+      (∀ m p : ℕ, m ≤ partnerGrid N → p ≤ partnerGrid N →
+        (indivEncounterCount
+            (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N) Z₀
+            a ((rangeOf β).xi β N H U) j
+            ((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+              PathData N).countedThird Z₀ a i)
+            (min LJ (ts - a)) (lGrid β N p) (lScale N ^ (-wGrid β N H U m)) : ℝ) ≤
+          lScale N ^ (-(0.005 : ℝ)) * N * lGrid β N p * lScale N ^ (-wGrid β N H U m) *
+            (rangeOf β).xi β N H U) →
+      ∀ s ∈ Set.Icc (0 : ℝ) (min LJ (ts - a)),
+        (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+          PathData N).BeforeIndivStop Z₀ a ((rangeOf β).xi β N H U) j s →
+        leafGImpulse χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a (a + s) ≤
+          lScale N ^ (-(deltaPath / 8)) * (rangeOf β).xi β N H U
+
+/-- rev3 L1790-1798, L1884-1912, L1976-1980 (B.5.8).  Informal proof: split the impulse of `G/N` on
+`[a, a + s]` (`a + s ≤ min(a + L_J, ts)`, all earlier times before the individual stop) by the
+relative speed to `k`: below `V` it is `≤ C_c L^{-δ/4} ξ` (hypothesis; the integrand is
+nonnegative); in `[W, 2W]`, `V ≤ W ≤ N²` (grid `m`), the support `|X_j - X_k| ≤ b` of `G` is
+covered by the dyadic shells `[l, 2l]` (grid `p`) and the ball `ε`; every such time is in an
+encounter of the test `(2l, W)` before the individual stop; contacts are sustained approaches
+(`contact_speed_stable`, `W ≥ V ≫ C_s η`, no very slow encounter), so `impulse_of_speed` bounds
+the impulse per encounter by `C/(N l W)` (`O(1 + T/Δ')` approaches per pair) and per test by
+`C L^{-0.005} ξ`; speeds `≥ N²`: `faster_contacts` (`O(η²/N) = o(ξ)`); in the extended range the
+`≤ C_n L^{3.9} + 1` labels near `i` (not counted) meet `j` at speed `≳ U/C_c` (`d(z_i, z_j) ≥
+U/C_c`, inverse stability) and cost `C L^{3.9} η²/U ≤ C L^{-0.19} ξ` (clause 3 of
+`impulse_of_speed`).  Sum: `(C_c L^{-δ/4} + C L^{-0.005} log² N + C L^{-0.19} + o(1)) ξ ≤
+L^{-δ/8} ξ` for `N ≥ N₀`.  Risk: H (uses the sorried `impulse_of_speed`, `contact_speed_stable`,
+`faster_contacts`). -/
+theorem partner_impulse_one : PartnerImpulseOneStatement := by
+  sorry
+
+/-- rev3 L1790-1798, L1884-1912, L1976-1980 (B.5.8): `partner_excluded` gives the set `E` of
+`≤ C' ℳ log² N` labels, and `partner_impulse_one` shows that every possible partner outside `E`
+receives at most `L^{-δ/8} ξ`; so the bad partners lie in `E`. -/
+theorem partner_impulse_det_of (hE : PartnerExcludedStatement) (h1 : PartnerImpulseOneStatement) :
+    PartnerImpulseDetStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc hB hCs hΔ hCc Cn
+  obtain ⟨C', hC'⟩ := hE ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  obtain ⟨N₀, hN₀⟩ := h1 ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc hB hCs hΔ hCc Cn
+  refine ⟨C', N₀, fun f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs hslow hV hthird hnear U H a LJ hsc
+    hat i => ?_⟩
+  obtain ⟨E, hEc, hEj⟩ := hC' f φ N Kε hsol Φ Z₀ ts hts hslow hV hthird U H a LJ hsc hat i
+  refine le_trans ?_ hEc
+  refine Nat.cast_le.2 (Finset.card_le_card fun j hj => ?_)
+  obtain ⟨hjP, s, hs, hstop, hbig⟩ := Finset.mem_filter.1 hj
+  by_contra hjE
+  obtain ⟨h1', h2', h3'⟩ := hEj j hjP hjE
+  exact absurd (hN₀ f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs hnear U H a LJ hsc hat i j hjP h1' h2' h3'
+    s hs hstop) (not_le.2 hbig)
+
+/-- rev3 L1790-1798, L1884-1912, L1976-1980 (B.5.8); see `PartnerImpulseDetStatement`.  Route:
+`partner_impulse_det_of partner_excluded partner_impulse_one`. -/
+theorem partner_impulse_det : PartnerImpulseDetStatement :=
+  partner_impulse_det_of partner_excluded partner_impulse_one
+
+/-! ### `paths_far_impulse`: the deterministic core -/
+
+/-- **Deterministic core of `PathsFarImpulseStatement`** (rev3 L1613-1641, L1656-1669,
+L1688-1696; B.5.11): for the datum and `B, C_s, Δ` there is a comparison constant `C_m ≥ 1`
+(stability of the reference flow with the stop level `C_s`) such that for every constant `C_D` of
+the mid-speed count and `N ≥ N₀`, up to the stops at `ts`, on the good events of
+`PathCountStatement` (every scale, centre, `l ∈ [ε, b]`) and of `MidSpeedCountStatement` (with
+comparison constant `C_m` and count constant `C_D`), every `i` receives on `[0, ts]` an absolute
+impulse of `G/N` at most `L^{-δ/8} η` from the labels outside its component of
+`initialGraph Z₀ N^{-1/5}`. -/
+def PathsFarImpulseDetStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ : ℝ, 0 < B → 0 < Cs → 0 < Δ → ∃ Cm : ℝ, 1 ≤ Cm ∧ ∀ CD : ℝ, ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    (∀ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ∀ i : Fin N,
+      ∀ l : ℝ, cutoffScale β N ≤ l → l ≤ (rangeOf β).bsc N →
+        (encounterCountLong Φ Z₀ i a (min (a + LJ) ts) l U : ℝ) ≤
+          lScale N ^ (-deltaPath) * N * l * U * H * etaScale β N) →
+    (∀ i : Fin N, ∀ k : ℕ,
+      lScale N ^ deltaPath * etaScale β N * 2 ^ k ≤ Cm * lScale N ^ (-(rangeOf β).eSlow) →
+        (Set.ncard {j : Fin N | j ≠ i ∧
+          lScale N ^ deltaPath * etaScale β N * 2 ^ k ≤ phaseDist (Z₀ i) (Z₀ j) ∧
+          phaseDist (Z₀ i) (Z₀ j) ≤ 2 * (lScale N ^ deltaPath * etaScale β N * 2 ^ k) ∧
+          ∃ s ∈ Set.Icc (0 : ℝ) T,
+            ‖refPos φ 0 s (Z₀ i) - refPos φ 0 s (Z₀ j)‖ ≤ Cm * etaScale β N} : ℝ) ≤
+          CD * ((N : ℝ) * etaScale β N ^ 2 * (lScale N ^ deltaPath * etaScale β N * 2 ^ k) ^ 4 +
+            Real.log N)) →
+    ∀ i : Fin N,
+      leafGImpulse χ Kε ((rangeOf β).bsc N) Φ Z₀ i
+        (Finset.univ.filter fun j =>
+          ¬ (initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).Reachable i j) 0 ts ≤
+        lScale N ^ (-(deltaPath / 8)) * etaScale β N
+
+/-- rev3 L1613-1641, L1656-1669, L1688-1696 (B.5.11).  Informal proof: a label `j` outside the
+component of `i` has `d(Z_i(0), Z_j(0)) > N^{-1/5}`; up to the stops the errors are `≤ C_s η`, so by
+inverse stability every contact (`|X_i - X_j| ≤ b`) has relative speed `w ≥ c N^{-1/5} - 2C_s η ≫
+C_s η` and is a sustained approach on sub-intervals of a small length `Δ'`
+(`contact_speed_stable`; `O(1 + T/Δ')` contacts per pair).  Speeds `≥ N²`: `faster_contacts`.
+Speeds in `[U, 2U]`, `L^{-eSlow} ≤ U ≤ N²` (dyadic): on the path scales `J` (global `J = [0, T]`
+for `U ≤ R`, the local `J` otherwise) the pathcount good event bounds the number of `j` meeting
+`i` within `l` (dyadic `l ∈ [ε, b]`) by `L^{-δ} N l U H η`, each meeting costs `C/(N l U)`
+(`impulse_of_speed`, shells and ball): `C L^{-δ} H η` per `(J, U, l)`, `O(L^{-δ} η log² N)` in
+total (`Σ_J H = O(T)`).  Speeds `< L^{-eSlow}`: the initial phase distance is in
+`[L^δ η, C_m L^{-eSlow}]` (inverse stability, `w ≥ N^{-1/5}/C ≥ L^δ η`) and the reference paths
+from time `0` approach within `C_m η` (stability up to the stops), so the mid-speed good event and
+clause 3 of `impulse_of_speed` give `C Σ_W (η²/W) C_D (N η² W⁴ + log N) = O(η (L^{-0.015} +
+L^{-δ} log N))` (`low_mid_sum`/`_ext`, `N η³ ≤ L^{14.175}`).  The sum is `≤ L^{-δ/8} η` for
+`N ≥ N₀(C_D)`.  Risk: H (uses the sorried `impulse_of_speed`, `contact_speed_stable`,
+`faster_contacts`). -/
+theorem paths_far_impulse_det : PathsFarImpulseDetStatement := by
+  sorry
+
+/-! ### `paths_stopped_of_impulse`: the deterministic bootstrap -/
+
+/-- **Deterministic bootstrap of `PathsStoppedStatement`** (rev3 L1610-1626, L1920-1940;
+B.5.11): for the datum, `B` and a component bound `m_D` there is a stop level `C_s > 0` such that
+for all far-field time constants `c', C', C_F` and `N ≥ N₀`, if up to `ts` the logarithmic ratio is
+`≤ B p` and the errors are `≤ C_s η`, every component of `initialGraph Z₀ N^{-1/5}` has at most
+`m_D` members, the far-field error exceeds `C_F L^{-eFar}` only on a time set of length
+`≤ C' e^{-c'𝒫}`, and every `i` receives at most `L^{-δ/8} η` of impulse of `G/N` on `[0, ts]` from
+outside its component, then all errors at `ts` are `≤ C_s η / 2`. -/
+def PathsBootstrapDetStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B : ℝ, 0 < B → ∀ mD : ℕ, ∃ Cs : ℝ, 0 < Cs ∧ ∀ c' C' CF : ℝ, 0 < c' → ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ Φ : ℝ → Config N → Config N,
+    IsParticleFlow Kε Φ → ∀ Z₀ : Config N, ∀ ts ∈ Set.Icc (0 : ℝ) T,
+    (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+      B Cs ts Z₀ →
+    (∀ i : Fin N, Set.ncard (SimpleGraph.ConnectedComponent.supp
+        ((initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).connectedComponentMk i)) ≤ mD) →
+    (volume {t ∈ Set.Icc (0 : ℝ) ts | ∃ i,
+        CF * lScale N ^ (-(rangeOf β).eFar) <
+          farError ω f χ Kε ((rangeOf β).bsc N) t (Φ t Z₀) i}).toReal ≤
+      C' * Real.exp (-(c' * (rangeOf β).Pcal N)) →
+    (∀ i : Fin N, leafGImpulse χ Kε ((rangeOf β).bsc N) Φ Z₀ i
+        (Finset.univ.filter fun j =>
+          ¬ (initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).Reachable i j) 0 ts ≤
+        lScale N ^ (-(deltaPath / 8)) * etaScale β N) →
+    ∀ i : Fin N, phaseDist (Φ ts Z₀ i) (φ ts 0 (Z₀ i)) ≤ Cs / 2 * etaScale β N
+
+/-- rev3 L1610-1626, L1920-1940 (B.5.11).  Informal proof: `C'_{m_D}` from `GroupMotionStatement`
+for `r ≤ m_D` and the force constant of `IsCutoffKernel`; `Δ` small and `C_*` large with
+`(1 + C'_{m_D})(Δ + 1/C_*) < 1/4` and `Δ` below the `Δ₀` of `contact_speed_stable`
+(`Λ = ‖∇E‖_∞`, `vp_bounds_long`); `C_s = 2 C_* 2^{⌈T/Δ⌉}`.  Induction on the intervals
+`[aΔ, (a+1)Δ] ∩ [0, ts]` with `η_a = C_* 2^a η`: at the start of interval `a` the errors are
+`< η_a/2`; form groups by joining initial marks within `200 L_T η_a` (inside components of
+`initialGraph Z₀ N^{-1/5}`, `200 L_T η_a ≤ N^{-1/5}` for large `N`, so `≤ m_D` members).  External
+accelerations of a group: the far field (`FarFieldKernelStatement` bounds the error everywhere by
+`C`, the exceptional time set is `≤ C' e^{-c'𝒫}`, so its time integral is
+`O(Δ L^{-eFar}) + o(η) = o(η)`), the `G/N` impulse from outside the component (`≤ L^{-δ/8} η`)
+and from the other groups of the component (`≤ m_D` labels at speed `≥ 100 η_a` at contacts,
+clause 4 of `impulse_of_speed`: `C_{m_D} η²/η_a`).  Lemma `group` bounds the velocity error
+increase by `C'_{m_D}(Δ η_a + η) + o(η)`, the position error increases by `≤ Δ η_a`, so the error
+stays `< 3η_a/4 + o(η) < η_a` on interval `a` and is `< η_{a+1}/2` at its end; hence
+`≤ C_* 2^{⌈T/Δ⌉} η = C_s η / 2` at `ts` for `N ≥ N₀`.  Risk: H (uses `GroupMotionStatement`,
+`FarFieldKernelStatement` and the sorried `impulse_of_speed`, `contact_speed_stable`). -/
+theorem paths_bootstrap_det (hg : GroupMotionStatement) (hfk : FarFieldKernelStatement) :
+    PathsBootstrapDetStatement := by
+  sorry
+
+end CoulombCutoff

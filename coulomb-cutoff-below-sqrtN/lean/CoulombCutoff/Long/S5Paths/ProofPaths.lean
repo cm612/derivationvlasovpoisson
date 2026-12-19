@@ -9,6 +9,8 @@ public import CoulombCutoff.Long.S5Paths.GronwallAux
 public import CoulombCutoff.Long.S5Paths.SecondTransferAux
 public import CoulombCutoff.Long.S5Paths.MultiplicityExtAux
 public import CoulombCutoff.Long.S5Paths.ThirdDetAux
+public import CoulombCutoff.Long.S5Paths.ProofPathsLeafAux
+public import CoulombCutoff.Long.S5Paths.ProofPathsLeafProb
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -43,8 +45,9 @@ constant of the joint probability (absorbed by `L^{0.005}`, as in `D_*`).
 
 Decomposition (sub-lemmas, each with its informal proof and risk in its docstring):
 * `visit_twice` from `visit_two_time` (two fixed times, `eq:disp`), `visit_close_time` (duration
-  of a close approach, inverse stability) and the mesh `visit_twice_of_two_time` (proved from the dyadic sum and the sorried geometric
-  cover `visit_mesh_cover`, `VisitMeshCoverStatement`); `visit_two_time_one/two` are proved
+  of a close approach, inverse stability) and the mesh `visit_twice_of_two_time` (proved from the dyadic sum and the geometric
+  cover `visit_mesh_cover`, `VisitMeshCoverStatement`, proved from `leafAux_mesh_cover` of
+  `ProofPathsLeafAux.lean`); `visit_two_time_one/two` are proved
   (`VisitAux.lean`), `sublevel_measure_le` is proved (`SublevelAux.lean`);
 * `near_labels` is proved (`near_labels_aux`, `ProofPathsAux.lean`);
 * `multiplicity_ext_bound` from `visit_twice` by `multiplicity_ext_of_visit`;
@@ -53,6 +56,10 @@ Decomposition (sub-lemmas, each with its informal proof and risk in its docstrin
 * `paths_of_pathcount` from `paths_far_impulse` (impulse `o(η)` from outside the time-zero
   component, `PathsFarImpulseStatement`), the bootstrap `paths_stopped_of_impulse`
   (`PathsStoppedStatement`) and the stopping-time argument `paths_of_stopped` (proved).
+The three probabilistic leaves `partner_impulse_of_estimates`, `paths_far_impulse`,
+`paths_stopped_of_impulse` are proved here by union bounds from deterministic cores in
+`ProofPathsLeafProb.lean` (`partner_impulse_det` from the leaves `partner_excluded`,
+`partner_impulse_one`; the leaves `paths_far_impulse_det`, `paths_bootstrap_det`).
 `paths_far_impulse` uses `MidSpeedCountStatement` with initial phase distances up to
 `C_c L^{-eSlow}` (widened from `L^{-eSlow}`, see `LowMid.lean`).
 
@@ -457,9 +464,59 @@ def VisitMeshCoverStatement : Prop :=
               ‖refPos e.φ a x.1 z - x.2.2.1‖ ≤ max C 1 * (H * etaScale e.β N) ∧
               ‖refPos e.φ a x.2.1 z - x.2.2.2‖ ≤ max C 1 * (H * r.xi e.β N H U)}
 
-/-- rev3 L1985-2004 (B.5.11); see `VisitMeshCoverStatement`. -/
+/-- rev3 L1985-2004 (B.5.11); see `VisitMeshCoverStatement`.  Lean proof: the deterministic core
+`leafAux_mesh_cover` (`ProofPathsLeafAux.lean`) with `K_Φ` of `visitAux_lip`, the relative
+positions `leafAux_relpos_lip`, `visit_close_time`, `ξ ≤ η` (`θ ≥ 0.005`) and
+`η ≤ L^{-9.24} ≤ L^{-6.35} ≤ D_1`; `C = meshK0`. -/
 theorem visit_mesh_cover (hc : VisitCloseTimeStatement) : VisitMeshCoverStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  obtain ⟨KΦ, hKΦ, hKΦl⟩ := visitAux_lip hP.ω_mem hP.T_pos hP.datum
+  obtain ⟨Kc, hKc⟩ := hc ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  refine ⟨meshK0 KΦ (max Kc 0) Cc, fun f φ N Kε hS U H a LJ hsc => ?_⟩
+  intro hβ
+  dsimp only
+  intro zi zk hzik ep hep hLip
+  obtain ⟨-, ha, hLJ, haT⟩ := IsPathScale.window hP.T_pos.le hΔ.le hsc
+  have hN2 := hS.two_le
+  have hr : rangeOf β = extRange := by
+    have : ¬ β ≤ 67 / 120 := not_le.2 hβ.1
+    simp [rangeOf, this]
+  obtain ⟨hH0, hU0, h0, -, -, z1, -, -⟩ := scale_exponents (r := rangeOf β) (Or.inr hr) hN2 hsc
+  have hL : 1 < lScale N := one_lt_lScale hN2
+  have hη0 : 0 < etaScale β N := by
+    rw [etaScale_eq β (by omega)]; exact Real.rpow_pos_of_pos (by linarith) _
+  have hθ : 0 ≤ (rangeOf β).theta N H U := by
+    unfold PathRange.theta
+    rw [hr] at z1 ⊢
+    norm_num [extRange] at z1 ⊢
+    linarith
+  have hξη : (rangeOf β).xi β N H U ≤ etaScale β N := by
+    unfold PathRange.xi
+    exact mul_le_of_le_one_right hη0.le
+      (Real.rpow_le_one_of_one_le_of_nonpos hL.le (by linarith))
+  have hξ0 : 0 < (rangeOf β).xi β N H U := mul_pos hη0 (Real.rpow_pos_of_pos (by linarith) _)
+  have hηL : etaScale β N ≤ lScale N ^ (-(6.35 : ℝ)) := by
+    rw [etaScale_eq β (by omega)]
+    apply Real.rpow_le_rpow_of_exponent_le hL.le
+    unfold QExp; linarith [hP.β_mem.2]
+  have hD1 : 0 < phaseDist zi zk :=
+    lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) _) hzik
+  have hder : ∀ z : Phase, ∀ s : ℝ, HasDerivAt (fun s => refPos φ a s z) (refVel φ a s z) s := by
+    intro z s
+    have h := (hS.char.deriv a z (a + s)).comp_const_add a s
+    have h2 := (ContinuousLinearMap.fst ℝ Pos Pos).hasFDerivAt.comp_hasDerivAt s h
+    simpa [refPos, refVel, Function.comp_def] using h2
+  have hlip : ∀ s ∈ Set.Icc (0 : ℝ) LJ, ∀ z z' : Phase,
+      ‖φ (a + s) a z - φ (a + s) a z'‖ ≤ KΦ * ‖z - z'‖ := fun s hs z z' =>
+    hKΦl f hS.sol hS.init φ hS.char a s ha hs.1 (by linarith [hs.2]) z z'
+  have hclose : ∀ r : ℝ, 0 ≤ r → volume {s ∈ Set.Icc (0 : ℝ) LJ |
+      ‖refPos φ a s zi - refPos φ a s zk‖ ≤ r} ≤
+        ENNReal.ofReal (max Kc 0 * r / phaseDist zi zk) := fun r hr =>
+    (hKc f φ N Kε hS U H a LJ hsc zi zk hD1 r hr).trans (ENNReal.ofReal_le_ofReal
+      (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hr) hD1.le))
+  exact leafAux_mesh_cover zi zk ep hKΦ (le_max_right _ _) hCc hU0 (mul_pos hH0 hξ0)
+    (mul_le_mul_of_nonneg_left hξη hH0.le) hη0.le hD1 (hηL.trans hzik) hLJ (le_max_left _ _)
+    (fun z z' s hs s' hs' => leafAux_relpos_lip hder hlip hKΦ z z' hs hs') hclose hep hLip
 
 /-- **The mesh of the two visit times** (rev3 L1985-2004; B.5.11): `visit_twice` from the fixed-time
 estimates.  Informal proof: mesh the visit time `t` of the tube of `i` with step `ρ/U` (relative
@@ -1245,7 +1302,57 @@ Risk: H. -/
 theorem partner_impulse_of_estimates (hs : SlowPartnersStatement) (hb : ImpulseBelowVStatement)
     (ht : ThirdParticleConclusionStatement) (hn : NearLabelsStatement) :
     PartnerImpulseStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₁, h₁⟩ := hs ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₂, h₂⟩ := hb ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₃, h₃⟩ := ht ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C₄, h₄⟩ := hn ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨C', N₀, hdet⟩ := partner_impulse_det ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc hB hCs
+    hΔ hCc C₄
+  refine ⟨max C' 0 + (max C₁ 0 + max C₂ 0 + max C₃ 0 + max C₄ 0) + ((N₀ : ℝ) + 1) ^ D,
+    fun f φ N Kε hsol Φ hΦ => ?_⟩
+  have hN2 : 2 ≤ N := hsol.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
+  have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  have hK0 : 0 ≤ max C₁ 0 + max C₂ 0 + max C₃ 0 + max C₄ 0 := by
+    have := le_max_right C₁ 0; have := le_max_right C₂ 0; have := le_max_right C₃ 0
+    have := le_max_right C₄ 0; linarith
+  by_cases hN : N₀ ≤ N
+  · refine (leafProb_union4 _ hNr.le (h₁ f φ N Kε hsol Φ hΦ) (h₂ f φ N Kε hsol Φ hΦ)
+      (h₃ f φ N Kε hsol Φ hΦ) (h₄ f φ N Kε hsol Φ hΦ) ?_).trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+        (by linarith [le_max_right C' 0]) hNr.le))
+    rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, hcard⟩
+    by_contra hcon
+    have hle := hdet f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs
+      (fun U H a LJ hsc hat i hev =>
+        hcon (Or.inl (Or.inl (Or.inl ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, hev⟩))))
+      (fun U H a LJ hsc hat i hev =>
+        hcon (Or.inl (Or.inl (Or.inr ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, hev⟩))))
+      (fun U H a LJ hsc hat i w l hV hε hb => by
+        by_contra hno
+        exact hcon (Or.inl (Or.inr ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, i, w, l, hV, hε, hb,
+          hno⟩)))
+      (fun hβ a ha i => by
+        by_contra hno
+        exact hcon (Or.inr ⟨ts, hts, hbs, hβ, a, ha, i, not_le.1 hno⟩))
+      U H a LJ hsc hat i
+    have hlt := hcard.trans_le hle
+    have hM : 0 ≤ (rangeOf β).Mcal N H U * Real.log N ^ 2 := by
+      refine mul_nonneg ?_ (by positivity)
+      unfold PathRange.Mcal
+      refine mul_nonneg (mul_nonneg ?_ ?_) (le_trans zero_le_one (le_max_right _ _))
+      · exact Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+      · exact Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
+    have hC : C' ≤ max C' 0 + (max C₁ 0 + max C₂ 0 + max C₃ 0 + max C₄ 0) +
+        ((N₀ : ℝ) + 1) ^ D := by linarith [le_max_left C' 0]
+    have := mul_le_mul_of_nonneg_right hC hM
+    simp only [mul_assoc] at hlt this
+    linarith
+  · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hD.datum
+    have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+    exact leafProb_small_N _ _ hDp hN (by omega) (by linarith [le_max_right C' 0])
 
 /-- **Deterministic Gronwall step of `eq:partner`** (rev3 L1913-1918; B.5.8): the statement of
 `partner_gronwall_det`.  For a datum, `B, C_s, Δ, C_c`, far-field time constants `c', C', C_F`,
@@ -1783,7 +1890,32 @@ def PathsFarImpulseStatement : Prop :=
 /-- rev3 L1613-1669, L1688-1696 (B.5.11). Route: see `PathsFarImpulseStatement`. -/
 theorem paths_far_impulse (hpc : PathCountStatement) (hm : MidSpeedCountStatement) :
     PathsFarImpulseStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨Cm, hCm, hdet⟩ := paths_far_impulse_det ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ hB hCs hΔ
+  obtain ⟨C₁, h₁⟩ := hpc ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ Cc D hB hCs hΔ hCc hDp
+  obtain ⟨CD, h₂⟩ := hm ω T β c C₀ κ χ W n fin ϕ Cg hD D Cm hDp hCm
+  obtain ⟨N₀, hN₀⟩ := hdet CD
+  refine ⟨max C₁ 0 + max CD 0 + ((N₀ : ℝ) + 1) ^ D, fun f φ N Kε hsol Φ hΦ => ?_⟩
+  have hN2 : 2 ≤ N := hsol.two_le
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
+  have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  by_cases hN : N₀ ≤ N
+  · refine (leafProb_union2 _ hNr.le (h₁ f φ N Kε hsol Φ hΦ) (h₂ f φ N Kε hsol) ?_).trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (by linarith) hNr.le))
+    rintro Z₀ ⟨ts, hts, hbs, i, hi⟩
+    by_contra hcon
+    refine (not_lt.2 (hN₀ f φ N Kε hsol hN Φ hΦ Z₀ ts hts hbs ?_ ?_ i)) hi
+    · intro U H a LJ hsc hat j l hε hb
+      by_contra hno
+      exact hcon (Or.inl ⟨ts, hts, hbs, U, H, a, LJ, hsc, hat, j, l, hε, hb, not_le.1 hno⟩)
+    · intro j k hk
+      by_contra hno
+      exact hcon (Or.inr ⟨j, k, hk, not_le.1 hno⟩)
+  · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hD.datum
+    have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+    exact leafProb_small_N _ _ hDp hN (by omega)
+      (by linarith [le_max_right C₁ 0, le_max_right CD 0])
 
 /-- **Proposition `paths` within the stops** (B.5.11, sub-lemma of `paths_of_pathcount`): there is
 a stop level `C_s` such that, outside probability `O(N^{-D})`, at no time `ts` up to which
@@ -1917,7 +2049,39 @@ up to `ts`.  Risk: H. -/
 theorem paths_stopped_of_impulse (hg : GroupMotionStatement) (hff : FarFieldTimesStatement)
     (hfk : FarFieldKernelStatement) (hc : InitialComponentsStatement)
     (hfi : PathsFarImpulseStatement) : PathsStoppedStatement := by
-  sorry
+  intro ω hω T hT β hβ c hc' C₀ κ hκ B D hB hD W n fin hdat ϕ hϕ Cg hCg
+  obtain ⟨χ, hχ⟩ := exists_cutoffProfile
+  have hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg := ⟨hω, hT, hβ, hc', hκ, hχ, hdat, hϕ, hCg⟩
+  obtain ⟨mD, Cm, hm⟩ := hc W n fin hdat D hD
+  obtain ⟨Cs, hCs, hdet⟩ := paths_bootstrap_det hg hfk ω T β c C₀ κ χ W n fin ϕ Cg hP B hB mD
+  obtain ⟨c', C', CF, hc'', hF⟩ := hff ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs D hB hCs hD
+  obtain ⟨Cf, hFI⟩ := hfi ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs 1 1 D hB hCs one_pos le_rfl hD
+  obtain ⟨N₀, hN₀⟩ := hdet c' C' CF hc''
+  refine ⟨Cs, max Cm 0 + max CF 0 + max Cf 0 + ((N₀ : ℝ) + 1) ^ D, hCs,
+    fun f hf hf0 hdisp φ hφ N hN Kε hK Φ hΦ => ?_⟩
+  have hsol : PairSol ω T β c C₀ fin f φ N Kε := ⟨hf, hf0, hdisp, hφ, hN, hK⟩
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hNr : (0 : ℝ) < (N : ℝ) ^ (-D) := Real.rpow_pos_of_pos hNpos _
+  have hN0D : (0 : ℝ) ≤ ((N₀ : ℝ) + 1) ^ D := Real.rpow_nonneg (by positivity) _
+  by_cases hN0 : N₀ ≤ N
+  · refine (leafProb_union3 _ hNr.le (hm N hN) (hF f φ N Kε hsol Φ hΦ)
+      (hFI f φ N Kε hsol Φ hΦ) ?_).trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (by linarith) hNr.le))
+    rintro Z₀ ⟨ts, hts, hbs, i, hi⟩
+    by_contra hcon
+    refine (not_lt.2 (hN₀ f φ N Kε hsol hN0 Φ hΦ Z₀ ts hts hbs ?_ ?_ ?_ i)) hi
+    · intro j
+      by_contra hno
+      exact hcon (Or.inl (Or.inl ⟨j, not_le.1 hno⟩))
+    · by_contra hno
+      exact hcon (Or.inl (Or.inr ⟨ts, hts, hbs, not_le.1 hno⟩))
+    · intro j
+      by_contra hno
+      exact hcon (Or.inr ⟨ts, hts, hbs, j, not_le.1 hno⟩)
+  · have : IsProbabilityMeasure (initialMeasure fin) := nearAux_isProb hdat
+    have : IsProbabilityMeasure (initialLaw fin N) := by unfold initialLaw; infer_instance
+    exact leafProb_small_N _ _ hD hN0 (by omega)
+      (by linarith [le_max_right Cm 0, le_max_right CF 0, le_max_right Cf 0])
 
 /-- **Proposition `paths` from `eq:pathcount`** (rev3 L1920-1940 and the reduction L1574-1669;
 B.5.11): Lemma `group`, the far field, the time-zero components, the mid speeds and the pathcount

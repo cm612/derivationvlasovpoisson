@@ -318,6 +318,8 @@ public import CoulombCutoff.Long.S5Paths.MultiplicityExtAux
 public import CoulombCutoff.Long.S5Paths.ThirdDetAux
 public import CoulombCutoff.Long.S5Paths.ProofPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
+public import CoulombCutoff.Long.S5Paths.ProofPathsLeafAux
+public import CoulombCutoff.Long.S5Paths.ProofPathsLeafProb
 public import CoulombCutoff.Long.S5Paths.SublevelAux
 public import CoulombCutoff.Long.S5Paths.VisitAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
