@@ -332,8 +332,10 @@ first three row conditions and the pair bounds `active_pair_long`), `≤ L^{-κ}
 integrating the positive polynomial majorants over `z_J` (all restrictions on `z_J` dropped),
 `P(± ∑_j X_j > p L^{-κ/4}, event) ≤ exp(-λ p L^{-κ/4} + 2λ² p L^{-8κ}) ≤ e^{-p L^{κ/4}/2}`;
 `2 e^{-p L^{κ/4}/2} ≤ e^{-p L^{κ/8}}` for `N` large.
-Risk H (conditional independence given `z_I, z_{K'}` under `μ^{⊗N}`, `eq:mgf` with polynomial
-majorants, the centring of `h^τ, g^τ`, `eq:cap`-`eq:rowg`). -/
+Lean route: the event minus the failure is `E`; `smla_tail_pos`, `smla_tail_vel`
+(`SecondMomentLeafAux`, conditional `eq:mgf` with the majorant `1 + x + x²`, `λ = L^{κ/2}`,
+thresholds `p L^{-κ}`, `L^{-κ/2}`) and `smla_sums_numerics`; the centring is the sorried leaf
+`smla_hg_centred`. -/
 theorem second_moment_sums_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -352,7 +354,121 @@ theorem second_moment_sums_omission :
           ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
             N t Z G ξ} ≤
         ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ CA Ch C₁ C₂ hC₁
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hκ0 : 0 < κ := hD.κ_mem.1
+  obtain ⟨_Csup, Nsup, Hsup⟩ := smla_hg_sup ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨_Ccen, Ncen, Hcen⟩ := smla_hg_centred ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨Cdg, Ndg, Hdg⟩ := hDg_sup_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨Cah, Nah, Hah⟩ := active_pair_h ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos σ hσ
+  obtain ⟨Cag, Nag, Hag⟩ := active_pair_g ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos σ hσ
+  set K : ℝ := |CA| + |Ch| + |Cdg| + |Cah| + |Cag| with hKd
+  have hK : 0 ≤ K := by positivity
+  have hCAK : CA ≤ K := (le_abs_self _).trans (by
+    rw [hKd]; linarith [abs_nonneg Ch, abs_nonneg Cdg, abs_nonneg Cah, abs_nonneg Cag])
+  have hChK : Ch ≤ K := (le_abs_self _).trans (by
+    rw [hKd]; linarith [abs_nonneg CA, abs_nonneg Cdg, abs_nonneg Cah, abs_nonneg Cag])
+  have hCdgK : Cdg ≤ K := (le_abs_self _).trans (by
+    rw [hKd]; linarith [abs_nonneg CA, abs_nonneg Ch, abs_nonneg Cah, abs_nonneg Cag])
+  have hCahK : Cah ≤ K := (le_abs_self _).trans (by
+    rw [hKd]; linarith [abs_nonneg CA, abs_nonneg Ch, abs_nonneg Cdg, abs_nonneg Cag])
+  have hCagK : Cag ≤ K := (le_abs_self _).trans (by
+    rw [hKd]; linarith [abs_nonneg CA, abs_nonneg Ch, abs_nonneg Cdg, abs_nonneg Cah])
+  obtain ⟨Nn, Hn⟩ := smla_sums_numerics hD.β_mem hκ0 hσκ hK
+  refine ⟨max (max (max Nsup Ncen) (max Ndg Nah)) (max Nag (max Nn 2)), ?_⟩
+  intro f φ N Kε hS hN t ht ξ G
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNsup, hNcen⟩, hNdg, hNah⟩, hNag, hNn, hN2⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hprob := referenceDensity_isProbability hLD hLS hN2 ht
+  obtain ⟨n1, n2, n3, n4, n5, n6⟩ := Hn N hNn
+  have hsup := (Hsup f φ N Kε hS hNsup t ht).2
+  have hcen := Hcen f φ N Kε hS hNcen t ht
+  have hdg := Hdg f φ N Kε hS hNdg t ht
+  have hhm := clr_hP_measurable hD hS ht
+  have hgm := clr_gP_measurable hD hS ht
+  have hdm := clr_dik_measurable hD hS t
+  have hcm := clr_cPair_measurable hD hS t
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hprob' : MeasureTheory.IsProbabilityMeasure (e.mu t) := hprob
+  set L := lScale N with hLd
+  have hL0 : 0 < L := lScale_pos' hN1
+  have hLσ : 0 ≤ L ^ σ := Real.rpow_nonneg hL0.le _
+  have hτ0 : 0 < tauLong β κ N := tauLong_pos' β κ hN1
+  have hM0 : 0 ≤ MLong β N := smla_MLong_nonneg β N
+  have hm0 : 0 < mLong β κ N := mLong_pos' β κ hN1
+  have hp0 : 0 ≤ pLong β κ N := Real.rpow_nonneg hL0.le _
+  -- the pair bounds with the constant `K`
+  have hacth : ∀ y z, ‖e.hP N (tauLong β κ N) t y z‖ ≤
+      K * L ^ σ * (MLong β N * e.Hvis N t y z + tauLong β κ N / N) := fun y z =>
+    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hah f φ N Kε hS hNah t ht y z K hCahK)
+  have hactg : ∀ y z, ‖e.gP N (tauLong β κ N) t y z‖ ≤
+      K * L ^ σ * (tauLong β κ N * MLong β N * e.Hvis N t y z + tauLong β κ N ^ 2 / N) :=
+    fun y z =>
+    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hag f φ N Kε hS hNag t ht y z K hCagK)
+  have hdgK : ∀ y y', e.HDg N t y y' ≤
+      ENNReal.ofReal (K * L ^ σ * (tauLong β κ N ^ 3 * MLong β N)) := fun y y' =>
+    (hdg y y').trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hCdgK hLσ) (by positivity)))
+  -- the colour classes
+  set I := colourClass3 ξ G 0 with hId
+  set J := colourClass3 ξ G 1 with hJd
+  set K' := colourClass3 ξ G 2 with hK'd
+  have hdisj : ∀ a b : Fin 3, a ≠ b → Disjoint (colourClass3 ξ G a) (colourClass3 ξ G b) :=
+    fun a b hab => Finset.disjoint_left.2 fun i ha hb =>
+      hab ((Finset.mem_filter.1 ha).2.symm.trans (Finset.mem_filter.1 hb).2)
+  have hIJ : Disjoint I J := hdisj 0 1 (by decide)
+  have hKJ : Disjoint K' J := hdisj 2 1 (by decide)
+  have hIG : I ⊆ G := Finset.filter_subset _ _
+  -- the event without the failure of the sums
+  set E : Set (Config N) := {Z | OccupationCondition β C₁ C₂ Z ∧ IsRowGoodLong e N t Z σ G ∧
+    SecondMomentCoeffGood e N σ CA t Z G ξ ∧
+    (∀ i, ∑ i', e.HDh N t (Z i) (Z i') ≤
+      ENNReal.ofReal (Ch * L ^ σ * (pLong β κ N * tauLong β κ N * MLong β N)))} with hEd
+  have Tp := smla_tail_pos e hN1 t I J K' G hIJ hKJ hIG hhm hdm (fun y z => (hsup y z).1)
+    (fun y => (hcen y).1) hK hacth E (fun Z hZ => by
+      obtain ⟨-, hRG, hCG, hHD⟩ := hZ
+      refine ⟨hRG.2.1, fun i => (hCG.1 i).trans ?_, hCG.2.1, fun i => (hHD i).trans ?_⟩
+      · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCAK hLσ)
+          (mul_nonneg hm0.le (Real.rpow_nonneg hL0.le _))
+      · exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right hChK hLσ) (by positivity)))
+    (lam := L ^ (κ / 2)) (s := pLong β κ N * L ^ (-(κ / 4))) (v := pLong β κ N * L ^ (-κ))
+    (b := L ^ (-(κ / 2))) (Real.rpow_nonneg hL0.le _) n5 n1 n3
+  have Tg := smla_tail_vel e hN1 t I J K' G hIJ hKJ hIG hgm hcm (fun y z => (hsup y z).2)
+    (fun y => (hcen y).2) hK hactg hdgK E (fun Z hZ => by
+      obtain ⟨-, hRG, hCG, -⟩ := hZ
+      refine ⟨hRG.2.1, hRG.2.2.2, fun i hi => (hCG.2.2.1 i hi).trans ?_, hCG.2.2.2.trans ?_⟩
+      · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCAK hLσ)
+          (mul_nonneg (Real.rpow_nonneg hL0.le _) (Real.rpow_nonneg hL0.le _))
+      · exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hCAK hLσ) hm0.le)
+    (lam := L ^ (κ / 2)) (s := pLong β κ N * L ^ (-(κ / 4))) (v := pLong β κ N * L ^ (-κ))
+    (b := L ^ (-(κ / 2))) (Real.rpow_nonneg hL0.le _) n5 n2 n4
+  -- the inclusion
+  have hsub : {Z : Config N | OccupationCondition β C₁ C₂ Z ∧ IsRowGoodLong e N t Z σ G ∧
+      SecondMomentCoeffGood e N σ CA t Z G ξ ∧
+      (∀ i, ∑ i', e.HDh N t (Z i) (Z i') ≤
+        ENNReal.ofReal (Ch * L ^ σ * (pLong β κ N * tauLong β κ N * MLong β N))) ∧
+      ¬ SecondMomentSumGood e N t Z G ξ} ⊆
+      {Z | Z ∈ E ∧ pLong β κ N * L ^ (-(κ / 4)) ≤
+          |∑ j ∈ J, ∑ i ∈ I, inner ℝ (e.hP N (tauLong e.β e.κ N) t (Z i) (Z j))
+            (∑ k ∈ K', e.dik N t (Z i) (Z k))|} ∪
+        {Z | Z ∈ E ∧ pLong β κ N * L ^ (-(κ / 4)) ≤
+          |∑ j ∈ J, ∑ i ∈ I, inner ℝ (e.gP N (tauLong e.β e.κ N) t (Z i) (Z j))
+            (∑ k ∈ K', e.cPairLong N t (Z i) (Z k))|} := by
+    rintro Z ⟨hocc, hRG, hCG, hHD, hbad⟩
+    have hZE : Z ∈ E := ⟨hocc, hRG, hCG, hHD⟩
+    unfold SecondMomentSumGood at hbad
+    rcases not_and_or.1 hbad with h | h
+    · exact Or.inl ⟨hZE, (not_le.1 h).le⟩
+    · exact Or.inr ⟨hZE, (not_le.1 h).le⟩
+  refine (MeasureTheory.measure_mono hsub).trans ((MeasureTheory.measure_union_le _ _).trans
+    ((add_le_add Tp Tg).trans ?_))
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  linarith
 
 /-- **Colour sums for one colouring** (rev3 L1364-1372, L1405-1440, `eq:colours`; = rev4
 A.S4.19-21), with parameter `A`, uniformly in the colouring `ξ`.

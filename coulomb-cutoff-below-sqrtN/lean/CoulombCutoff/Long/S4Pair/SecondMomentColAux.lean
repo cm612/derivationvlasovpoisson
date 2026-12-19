@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.SecondMomentAux
+public import CoulombCutoff.Long.S4Pair.SecondMomentLeafAux
 
 /-!
 # rev3 §4.6: pieces of the per-colouring estimates of `conditional_second_moment` (B.4.13)
@@ -21,9 +22,10 @@ Auxiliary to `second_moment_coeff_one_colouring` and `second_moment_sums_one_col
   one at `A` (`secmom_exc_combine`).
 * `|C| L^{σ} D_0 A_* ≤ L^{1/2}` for `σ ≤ κ/16` (`secmom_trunc_numerics`): the truncation
   `min(|a_i|², L)` of rev3 L1401-1404 does not truncate.
-* `H_{h^τ}` (`PairEnv.HDh`, L1405-1407, `D = h^τ`) and two sorried leaves: the Bernstein bound on
-  its sampled rows (`secmom_HDh_rows`, L1411-1412) and the velocity coefficient bound for one
-  prescribed omission (`secmom_vel_sq_omission`, L1384-1404).
+* `H_{h^τ}` (`PairEnv.HDh`, L1405-1407, `D = h^τ`), the Bernstein bound on its sampled rows
+  (`secmom_HDh_rows`, L1411-1412; from `hrow_bernstein_rows` and `SecondMomentLeafAux`) and the
+  velocity coefficient bound for one prescribed omission (`secmom_vel_sq_omission`, L1384-1404;
+  conditional Bernstein `smla_bernstein_cond` given the sorried leaf `smla_vel_mean_sq`).
 
 Differs from the paper: the union over omissions is made over all `G` with
 `|Gᶜ| ≤ C L^{κ/16} p` (the paper: `≤ C_A p`); the size of the omission of a maximal row-good set
@@ -364,8 +366,8 @@ label `i`, given `z_i` the `H_{h^τ}(z_i, z_{i'})`, `i' ≠ i`, are independent,
 `C L^σ τ M`, with total mean `≼ τ²`; Bernstein (`bernstein_sum_le`) gives
 `∑_{i'≠i} H_{h^τ}(z_i, z_{i'}) ≤ C_A L^σ p τ M` outside `e^{-(A+1)p}/N`, and the diagonal is
 `≤ sup`.  Union over `i` (`N e^{-(A+1)p} ≤ e^{-Ap}`).  The constant depends on `A` (Bernstein
-at level `p`).  Risk M (Bernstein for one row given its centre; the kernel bounds of
-`eq:cap`, `eq:rowg` at the new variables). -/
+at level `p`).  Lean route: `hrow_bernstein_rows` with `smla_hDh_sup`, `smla_hDh_row`
+(`SecondMomentLeafAux`), level `A p + log N`. -/
 theorem secmom_HDh_rows :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -378,7 +380,132 @@ theorem secmom_HDh_rows :
               N t (Z i) (Z i') ≤
             ENNReal.ofReal (C * lScale N ^ σ *
               (pLong β κ N * tauLong β κ N * MLong β N))} := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ A hA C₁ C₂ hC₁
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨Cs, Ns, hs⟩ := smla_hDh_sup ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨Cr, Nr, hr⟩ := smla_hDh_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨Nl, hl⟩ := smla_log_le_pLong hD.β_mem hD.κ_mem.1.le
+  refine ⟨(2 * A + 5) * (|Cs| + 1) + 2 * |Cr|, max (max Ns Nr) (max Nl 2), ?_⟩
+  intro f φ N Kε hS hN t ht
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hNs, hNr⟩, hNl, hN2⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  have hP : IsProbabilityMeasure (vlasovMeasure g t) :=
+    referenceDensity_isProbability hLD hLS hN2 ht
+  have : IsProbabilityMeasure (e.mu t) := hP
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set τ := tauLong β κ N with hτd
+  set M := MLong β N with hMd
+  have hL0 : 0 < L := lScale_pos' hN1
+  have hτ0 : 0 < τ := tauLong_pos' β κ hN1
+  have hτ1 : τ ≤ 1 := pg_tau_le_one hD.β_mem hD.κ_mem.1 hN1
+  have hM1 : 1 ≤ M := pg_one_le_MLong hD.β_mem.1 hN1
+  have hp1 : 1 ≤ p := one_le_pLong hD.β_mem.1 hD.κ_mem.1.le hN1
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hlog0 : 0 ≤ Real.log N := Real.log_nonneg (by exact_mod_cast hN1)
+  have hlogp : Real.log N ≤ p := hl N hNl
+  have hLσ : 0 ≤ L ^ σ := Real.rpow_nonneg hL0.le _
+  -- the kernel and its bounds
+  set b : ℝ := (|Cs| + 1) * L ^ σ * (τ * M) with hbd
+  have hb : 0 < b := by positivity
+  have hsup : ∀ y y', e.HDh N t y y' ≤ ENNReal.ofReal b := fun y y' =>
+    (hs f φ N Kε hS hNs t ht y y').trans (ENNReal.ofReal_le_ofReal (by
+      rw [hbd]
+      have : 0 ≤ L ^ σ * (τ * M) := by positivity
+      nlinarith [le_abs_self Cs]))
+  have hfin : ∀ y y', e.HDh N t y y' ≠ ⊤ := fun y y' =>
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hsup y y')
+  set h : Phase → Phase → ℝ := fun y y' => (e.HDh N t y y').toReal with hhd
+  have hmeas : Measurable fun p : Phase × Phase => e.HDh N t p.1 p.2 :=
+    smla_hDh_measurable hD hS ht
+  have hh : Measurable (Function.uncurry h) := hmeas.ennreal_toReal
+  have h0 : ∀ y y', h y y' ∈ Set.Icc (0 : ℝ) b := fun y y' =>
+    ⟨ENNReal.toReal_nonneg, ENNReal.toReal_le_of_le_ofReal hb.le (hsup y y')⟩
+  set a : ℝ := |Cr| * L ^ σ * τ ^ 2 with had
+  have ha : ∀ z, ((N - 1 : ℕ) : ℝ) * ∫ z', h z z' ∂(e.mu t) ≤ a := by
+    intro z
+    have hrow : ENNReal.ofReal N * ∫⁻ y', e.HDh N t z y' ∂(e.mu t) ≤
+        ENNReal.ofReal (Cr * L ^ σ * τ ^ 2) := hr f φ N Kε hS hNr t ht z
+    have hint : ∫ z', h z z' ∂(e.mu t) = (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal :=
+      integral_toReal (hmeas.comp (measurable_const.prodMk measurable_id)).aemeasurable
+        (Filter.Eventually.of_forall fun y' => (hfin z y').lt_top)
+    have hI0 : 0 ≤ (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal := ENNReal.toReal_nonneg
+    have hN1' : ((N - 1 : ℕ) : ℝ) ≤ N := by
+      exact_mod_cast Nat.sub_le N 1
+    have h2 : (N : ℝ) * (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal ≤ a := by
+      have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hrow
+      rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hNpos.le, ENNReal.toReal_ofReal'] at this
+      refine this.trans (max_le ?_ (by rw [had]; positivity))
+      rw [had]
+      have : 0 ≤ L ^ σ * τ ^ 2 := by positivity
+      nlinarith [le_abs_self Cr]
+    rw [hint]
+    calc ((N - 1 : ℕ) : ℝ) * (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal
+        ≤ (N : ℝ) * (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal :=
+          mul_le_mul_of_nonneg_right hN1' hI0
+      _ ≤ a := h2
+  set s : ℝ := A * p + Real.log N with hsd
+  have hs0 : 0 ≤ s := by have : 0 ≤ A * p := by nlinarith
+                         linarith
+  have HB := hrow_bernstein_rows (e.mu t) h b hb hh h0 a ha s hs0
+  have hNe : (N : ℝ≥0∞) * ENNReal.ofReal (Real.exp (-s)) =
+      ENNReal.ofReal (Real.exp (-(A * p))) := by
+    rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul hNpos.le]
+    congr 1
+    rw [hsd, neg_add, Real.exp_add, Real.exp_neg (Real.log N), Real.exp_log hNpos]
+    field_simp
+  unfold ParamExcLong
+  refine le_trans (measure_mono ?_) (HB.trans hNe.le)
+  -- the inclusion
+  rintro Z ⟨-, hZ⟩
+  show ¬ _
+  intro hall
+  apply hZ
+  intro i
+  have hi := hall i
+  have hsplit : ∑ i', e.HDh N t (Z i) (Z i') =
+      e.HDh N t (Z i) (Z i) + ∑ j ∈ Finset.univ.erase i, e.HDh N t (Z i) (Z j) :=
+    (Finset.add_sum_erase _ _ (Finset.mem_univ i)).symm
+  have hsum : ∑ j ∈ Finset.univ.erase i, e.HDh N t (Z i) (Z j) =
+      ENNReal.ofReal (∑ j ∈ Finset.univ.erase i, h (Z i) (Z j)) := by
+    rw [ENNReal.ofReal_sum_of_nonneg fun j _ => ENNReal.toReal_nonneg]
+    exact Finset.sum_congr rfl fun j _ => (ENNReal.ofReal_toReal (hfin _ _)).symm
+  rw [hsplit, hsum]
+  refine le_trans (add_le_add (hsup _ _) (ENNReal.ofReal_le_ofReal hi.le)) ?_
+  rw [← ENNReal.ofReal_add hb.le (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  -- numerics
+  have hpτM : 0 ≤ p * τ * M := by positivity
+  have e1 : b ≤ (|Cs| + 1) * L ^ σ * (p * τ * M) := by
+    rw [hbd]
+    have : τ * M ≤ p * τ * M := by nlinarith
+    have h4 : 0 ≤ (|Cs| + 1) * L ^ σ := by positivity
+    nlinarith
+  have e2 : a ≤ |Cr| * L ^ σ * (p * τ * M) := by
+    rw [had]
+    have : τ ^ 2 ≤ p * τ * M := by
+      have h5 : τ ^ 2 ≤ τ := by nlinarith
+      have h6 : τ ≤ τ * M := by nlinarith
+      have h7 : τ * M ≤ p * (τ * M) := by nlinarith
+      nlinarith
+    have h4 : 0 ≤ |Cr| * L ^ σ := by positivity
+    nlinarith
+  have e3 : s * b ≤ (A + 1) * ((|Cs| + 1) * L ^ σ * (p * τ * M)) := by
+    have hsle : s ≤ (A + 1) * p := by rw [hsd]; nlinarith
+    have hb' : 0 ≤ b := hb.le
+    calc s * b ≤ (A + 1) * p * b := mul_le_mul_of_nonneg_right hsle hb'
+      _ = (A + 1) * ((|Cs| + 1) * L ^ σ * (p * τ * M)) := by rw [hbd]; ring
+  have hX : 0 ≤ (|Cs| + 1) * L ^ σ * (p * τ * M) := by positivity
+  have hY : 0 ≤ |Cr| * L ^ σ * (p * τ * M) := by positivity
+  calc b + 2 * (a + s * b)
+      ≤ (|Cs| + 1) * L ^ σ * (p * τ * M) + 2 * (|Cr| * L ^ σ * (p * τ * M) +
+          (A + 1) * ((|Cs| + 1) * L ^ σ * (p * τ * M))) := by linarith
+    _ ≤ ((2 * A + 5) * (|Cs| + 1) + 2 * |Cr|) * L ^ σ * (p * τ * M) := by nlinarith
 
 /-- **Velocity coefficients for one prescribed omission** (rev3 L1384-1404, second half of
 `eq:a`): for fixed disjoint label sets `I, K'` (the classes `0, 2` of a colouring restricted to a
@@ -395,7 +522,9 @@ supremum, off the diagonal `eq:glz` at order `q = L^{a+2κ}`, exception `e^{-q}`
 (`I ∩ K' = ∅`), the `min(|a(z_i)|², L)`, `i ∈ I`, are independent with values in `[0, L]`;
 Bernstein at the same order gives `∑_{i∈I} min(|a(z_i)|², L) ≼ 1/m + L^{1+a+2κ} ≲ 1/m`
 (`1 + a + 2κ < e`), exception `e^{-c p L^{2κ}} ≤ e^{-p L^{κ/8}}`.
-Risk H (`eq:glz` for the centred `H_1`, the field comparison, Bernstein conditional on `K'`). -/
+Lean route: the mean bound `N ∫ |a|² dμ ≼ L^σ/m` outside `e^{-2 p L^{κ/8}}` is the sorried leaf
+`smla_vel_mean_sq` (risk H: `eq:glz`, the field comparison); Bernstein conditional on `K'` is
+`smla_bernstein_cond`. -/
 theorem secmom_vel_sq_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
@@ -409,6 +538,118 @@ theorem secmom_vel_sq_omission :
               PairEnv.Cik ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z i k‖ ^ 2)
               (lScale N) ≤ C * lScale N ^ σ / mLong β κ N} ≤
         ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ hC₁
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨Cm, Nm, hm⟩ := smla_vel_mean_sq ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ hC₁
+  refine ⟨2 * |Cm| + 4, max Nm 2, ?_⟩
+  intro f φ N Kε hS hN t ht I K' hIK
+  simp only [max_le_iff] at hN
+  obtain ⟨hNm, hN2⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set μ := vlasovMeasure g t with hμ
+  have hP : IsProbabilityMeasure μ := referenceDensity_isProbability hLD hLS hN2 ht
+  set L := lScale N with hLd
+  set p := pLong β κ N with hpd
+  set m := mLong β κ N with hmd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hm0 : 0 < m := mLong_pos' β κ hN1
+  have hp1 : 1 ≤ p := one_le_pLong hD.β_mem.1 hD.κ_mem.1.le hN1
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hLσ : 0 ≤ L ^ σ := Real.rpow_nonneg hL0.le _
+  have hLκ : 1 ≤ L ^ (κ / 8) := Real.one_le_rpow hL1 (by linarith [hD.κ_mem.1])
+  -- the truncated squares as a function of `z_{K'}` and the free point
+  set F : Config N → Phase → ℝ := fun Z z =>
+    min (‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ ^ 2) L with hFd
+  have hcm : Measurable fun q : Phase × Phase => e.cPairLong N t q.1 q.2 :=
+    clr_cPair_measurable hD hS t
+  have hk : ∀ k, Measurable fun q : Config N × Phase => e.cPairLong N t q.2 (q.1 k) := by
+    intro k
+    have h1 : Measurable fun q : Config N × Phase => ((q.2, q.1 k) : Phase × Phase) :=
+      measurable_snd.prodMk ((measurable_pi_apply k).comp measurable_fst)
+    have h2 := hcm.comp h1
+    exact h2
+  have hsm : Measurable fun q : Config N × Phase => ∑ k ∈ K', e.cPairLong N t q.2 (q.1 k) :=
+    Finset.measurable_sum K' fun k _ => hk k
+  have hF : Measurable fun q : Config N × Phase => F q.1 q.2 :=
+    (hsm.norm.pow_const 2).min measurable_const
+  have hFI : ∀ Z Z' : Config N, (∀ i, i ∉ I → Z i = Z' i) → F Z = F Z' := by
+    intro Z Z' h
+    funext z
+    have : ∑ k ∈ K', e.cPairLong N t z (Z k) = ∑ k ∈ K', e.cPairLong N t z (Z' k) :=
+      Finset.sum_congr rfl fun k hk => by rw [h k (Finset.disjoint_right.1 hIK hk)]
+    simp only [hFd, this]
+  have hF0 : ∀ Z z, F Z z ∈ Set.Icc (0 : ℝ) L := fun Z z =>
+    ⟨le_min (sq_nonneg _) hL0.le, min_le_right _ _⟩
+  set tt : ℝ := 2 * (p * L ^ (κ / 8)) with htt
+  have htt0 : 0 ≤ tt := by positivity
+  have HB := smla_bernstein_cond μ I F hF hFI hL0 hF0 htt0
+  have HM := hm f φ N Kε hS hNm t ht K'
+  -- the inclusion
+  have hsub : {Z : Config N | OccupationCondition β C₁ C₂ Z ∧
+      ¬ ∑ i ∈ I, min (‖∑ k ∈ K', e.Cik N t Z i k‖ ^ 2) L ≤ (2 * |Cm| + 4) * L ^ σ / m} ⊆
+      {Z | OccupationCondition β C₁ C₂ Z ∧
+          ¬ (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ ≤
+            ENNReal.ofReal (Cm * L ^ σ / m)} ∪
+        {Z | 2 * ((I.card : ℝ) * ∫ z, F Z z ∂μ + tt * L) ≤ ∑ i ∈ I, F Z (Z i)} := by
+    rintro Z ⟨hocc, hbad⟩
+    by_cases hZ : (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ ≤
+        ENNReal.ofReal (Cm * L ^ σ / m)
+    · right
+      show _ ≤ _
+      -- `∫ F ≤ ∫⁻ |a|²`
+      have hlin : ∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ ≠ ⊤ := by
+        intro htop
+        have hN0 : (N : ℝ≥0∞) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+        rw [htop, ENNReal.mul_top hN0] at hZ
+        exact ENNReal.ofReal_ne_top (top_le_iff.1 hZ)
+      have hFZ : Measurable (F Z) := by
+        have h1 : Measurable fun z : Phase => ((Z, z) : Config N × Phase) :=
+          measurable_const.prodMk measurable_id
+        have h2 := hF.comp h1
+        exact h2
+      have hint : ∫ z, F Z z ∂μ ≤ (∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ).toReal := by
+        rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall fun z => (hF0 Z z).1)
+          hFZ.aestronglyMeasurable]
+        refine ENNReal.toReal_mono hlin (lintegral_mono fun z => ?_)
+        simp only [hFd]
+        rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+        exact ENNReal.ofReal_le_ofReal (min_le_left _ _)
+      have hNint : (N : ℝ) * ∫ z, F Z z ∂μ ≤ |Cm| * L ^ σ / m := by
+        have h1 := ENNReal.toReal_mono ENNReal.ofReal_ne_top hZ
+        rw [ENNReal.toReal_mul, ENNReal.toReal_natCast, ENNReal.toReal_ofReal'] at h1
+        calc (N : ℝ) * ∫ z, F Z z ∂μ
+            ≤ (N : ℝ) * (∫⁻ z, ‖∑ k ∈ K', e.cPairLong N t z (Z k)‖ₑ ^ 2 ∂μ).toReal :=
+              mul_le_mul_of_nonneg_left hint hNpos.le
+          _ ≤ max (Cm * L ^ σ / m) 0 := h1
+          _ ≤ |Cm| * L ^ σ / m := max_le (div_le_div_of_nonneg_right
+              (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) hm0.le) (by positivity)
+      have hIc : (I.card : ℝ) ≤ N := by
+        exact_mod_cast (Finset.card_le_univ I).trans_eq (Fintype.card_fin N)
+      have hE0 : 0 ≤ ∫ z, F Z z ∂μ := integral_nonneg fun z => (hF0 Z z).1
+      have hnum := smla_vel_numerics hD.β_mem hD.κ_mem.1.le hN1 hσ.le
+      have hsum : ∑ i ∈ I, F Z (Z i) = ∑ i ∈ I, min (‖∑ k ∈ K', e.Cik N t Z i k‖ ^ 2) L := rfl
+      rw [hsum]
+      refine le_trans ?_ (not_le.1 hbad).le
+      have h3 : (I.card : ℝ) * ∫ z, F Z z ∂μ ≤ |Cm| * L ^ σ / m :=
+        (mul_le_mul_of_nonneg_right hIc hE0).trans hNint
+      have h4 : tt * L ≤ 2 * (L ^ σ / m) := by rw [htt]; nlinarith
+      have h5 : (2 * |Cm| + 4) * L ^ σ / m = 2 * (|Cm| * L ^ σ / m) + 4 * (L ^ σ / m) := by ring
+      rw [h5]
+      linarith
+    · left
+      exact ⟨hocc, hZ⟩
+  refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
+  refine (add_le_add HM HB).trans ?_
+  rw [← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hx : 1 ≤ p * L ^ (κ / 8) := by nlinarith
+  have := smla_two_exp_le hx
+  rw [htt]
+  linarith
 
 end CoulombCutoff
