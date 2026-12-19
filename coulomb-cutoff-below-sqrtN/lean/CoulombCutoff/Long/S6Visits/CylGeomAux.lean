@@ -31,8 +31,7 @@ Auxiliary file for `SumProbGeomAux.lean` (node B.6.4, rev3 L2089-2111):
   `cylFlat_sandwich`, `cylFlat_main`, `cylFlat_err`; the conversions
   `setIntegral_integral_eq_toReal`, `flux_setIntegral_eq_toReal`, `cylJ_setIntegral_eq_toReal`.
 
-Proof status: the leaves are `cylPair_flat_eq` (risk M), `cylAxis_lintegral` (risk M) and
-`refDensity_transport_sub_le` (risk M); everything else is proved.
+Proof status: everything is proved.
 
 Main declarations: `cylSlow_lintegral_le`, `cylJ_sub_abs_le`, `cylSlab_volume_le`,
 `cylEndsSection_volume_le`, `cylInvNorm_lintegral_le`, `cylEnds_row_withDensity_le`,
@@ -487,18 +486,28 @@ theorem setLIntegral_Icc_add (t l : ℝ) (F : ℝ → ENNReal) :
   · have h : t + s ∉ Set.Icc t (t + l) := fun h => hs ⟨by linarith [h.1], by linarith [h.2]⟩
     rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem h]
 
-/-- **Leaf: the pair probability of the untrimmed cylinder in flat coordinates** (rev3
+/-- `(z, z') ↦ s_*(z, z')` is measurable (auxiliary, B.6.4). -/
+theorem cylPair_cylS_measurable : Measurable fun p : Phase × Phase => cylS p.1 p.2 := by
+  unfold cylS
+  fun_prop
+
+/-- Tonelli on phase space in the order `(v, x)`: `∫ f(z) dz = ∫∫ f(x, v) dx dv` (auxiliary). -/
+theorem cylFlat_lintegral_phase_symm {f : Phase → ENNReal} (hf : Measurable f) :
+    ∫⁻ z : Phase, f z = ∫⁻ v : Pos, ∫⁻ x : Pos, f (x, v) := by
+  rw [Measure.volume_eq_prod Pos Pos]
+  exact lintegral_prod_symm _ hf.aemeasurable
+
+/-- **The pair probability of the untrimmed cylinder in flat coordinates** (rev3
 L2091-2093; B.6.4): for a continuous density `G`, `μ = G dz`,
 `(μ ⊗ μ){cylCore c_v ρ l} = ∫ 1_{cylFlatSet}(v, v', y) G(X - s_* v, v) G(X - s_* v + y, v')`
 over `(v, v', y, X) ∈ ℝ¹²`.
 
-Informal proof: `prod_withDensity` and Tonelli; substitute `x' = x + y` (translation in `x'` at
-fixed `x`), then `x = X - s_* v` (translation in `x` at fixed `(v, v', y)`, `s_* = s_*(v, v', y)`);
-the test depends on `(x, x')` only through `y = x' - x`, since `x - (x + y) = 0 - y`. Equivalently
-`(v, v', y, X) ↦ ((X - s_* v, v), (X - s_* v + y, v'))` is a measurable bijection of Jacobian one
-(a composition of shears). Mathlib: `prod_withDensity`, `lintegral_prod`, `lintegral_prod_symm`,
-`lintegral_lintegral_swap`, `lintegral_add_left_eq_self`, `lintegral_sub_right_eq_self`.
-Risk: M. -/
+Proof: `prod_withDensity` turns the left side into `∫ K` with
+`K(z, z') = 1_{cylCore}(z, z') G(z) G(z')`, which Tonelli writes as `∫∫∫∫ K dx' dx dv' dv`. On the
+right, at fixed `(v, v', y)` the translation `X = x + s_* v` (`lintegral_add_right_eq_self`) gives
+`∫ K((x, v), (x + y, v')) dx`, since the test depends on `(x, x')` only through `y = x' - x`
+(`x - (x + y) = 0 - y`); swapping `y` and `x` and translating `x' = x + y`
+(`lintegral_add_left_eq_self`) gives the same iterated integral. -/
 theorem cylPair_flat_eq {G : Phase → ℝ} (hG : Continuous G) (cv ρ l : ℝ) :
     ((volume.withDensity fun z => ENNReal.ofReal (G z)).prod
       (volume.withDensity fun z => ENNReal.ofReal (G z)))
@@ -508,25 +517,213 @@ theorem cylPair_flat_eq {G : Phase → ℝ} (hG : Continuous G) (cv ρ l : ℝ) 
     ∫⁻ p : Pos × Pos × Pos × Pos, (cylFlatSet cv ρ l).indicator (fun p =>
       ENNReal.ofReal (G (p.2.2.2 - cylFlatS p • p.1, p.1)) *
         ENNReal.ofReal (G (p.2.2.2 - cylFlatS p • p.1 + p.2.2.1, p.2.1))) p := by
-  sorry
+  set S : Set (Phase × Phase) := {p : Phase × Phase | cv ≤ ‖p.1.2 - p.2.2‖ ∧
+        ‖(p.1.1 - p.2.1) + cylS p.1 p.2 • (p.1.2 - p.2.2)‖ ≤ ρ ∧ 0 ≤ cylS p.1 p.2 ∧
+          cylS p.1 p.2 ≤ l} with hS
+  have hc := cylPair_cylS_measurable
+  have hSm : MeasurableSet S := by
+    have hA : MeasurableSet {p : Phase × Phase | cv ≤ ‖p.1.2 - p.2.2‖} :=
+      measurableSet_le measurable_const (by fun_prop)
+    have hB : MeasurableSet {p : Phase × Phase |
+        ‖(p.1.1 - p.2.1) + cylS p.1 p.2 • (p.1.2 - p.2.2)‖ ≤ ρ} :=
+      measurableSet_le (by fun_prop) measurable_const
+    exact hA.inter (hB.inter ((measurableSet_le measurable_const hc).inter
+      (measurableSet_le hc measurable_const)))
+  have hg : Measurable fun z : Phase => ENNReal.ofReal (G z) := hG.measurable.ennreal_ofReal
+  set K : Phase × Phase → ENNReal :=
+    S.indicator (fun q => ENNReal.ofReal (G q.1) * ENNReal.ofReal (G q.2)) with hK
+  have hKm : Measurable K :=
+    ((hg.comp measurable_fst).mul (hg.comp measurable_snd)).indicator hSm
+  set H : Pos × Pos × Pos × Pos → ENNReal := (cylFlatSet cv ρ l).indicator (fun p =>
+      ENNReal.ofReal (G (p.2.2.2 - cylFlatS p • p.1, p.1)) *
+        ENNReal.ofReal (G (p.2.2.2 - cylFlatS p • p.1 + p.2.2.1, p.2.1))) with hH
+  have hHm : Measurable H := by
+    refine Measurable.indicator ?_ (cylFlatSet_measurableSet cv ρ l)
+    have hs := cylFlatS_measurable
+    exact (hg.comp (by fun_prop)).mul (hg.comp (by fun_prop))
+  -- the left-hand side as an integral over `Phase × Phase`
+  have hL : ((volume.withDensity fun z => ENNReal.ofReal (G z)).prod
+      (volume.withDensity fun z => ENNReal.ofReal (G z))) S = ∫⁻ q : Phase × Phase, K q := by
+    rw [prod_withDensity hg hg, withDensity_apply _ hSm, ← lintegral_indicator hSm,
+      ← Measure.volume_eq_prod]
+  -- iterated form of the left-hand side
+  have hL2 : ∫⁻ q : Phase × Phase, K q =
+      ∫⁻ v : Pos, ∫⁻ v' : Pos, ∫⁻ x : Pos, ∫⁻ x' : Pos, K ((x, v), (x', v')) := by
+    have h1 : Measurable fun z : Phase => ∫⁻ z' : Phase, K (z, z') := hKm.lintegral_prod_right'
+    rw [Measure.volume_eq_prod Phase Phase, lintegral_prod _ hKm.aemeasurable,
+      cylFlat_lintegral_phase_symm h1]
+    refine lintegral_congr fun v => ?_
+    have h2 : ∀ x : Pos, ∫⁻ z' : Phase, K ((x, v), z') =
+        ∫⁻ v' : Pos, ∫⁻ x' : Pos, K ((x, v), (x', v')) := fun x =>
+      cylFlat_lintegral_phase_symm (f := fun z' : Phase => K ((x, v), z')) (hKm.comp (by fun_prop))
+    simp_rw [h2]
+    have h3 : Measurable (Function.uncurry fun (x v' : Pos) =>
+        ∫⁻ x' : Pos, K ((x, v), (x', v'))) := by
+      have : Measurable fun q : (Pos × Pos) × Pos => K ((q.1.1, v), (q.2, q.1.2)) :=
+        hKm.comp (by fun_prop)
+      exact this.lintegral_prod_right'
+    exact lintegral_lintegral_swap h3.aemeasurable
+  -- iterated form of the right-hand side
+  have hR : ∫⁻ p : Pos × Pos × Pos × Pos, H p =
+      ∫⁻ v : Pos, ∫⁻ v' : Pos, ∫⁻ y : Pos, ∫⁻ X : Pos, H (v, v', y, X) := by
+    rw [Measure.volume_eq_prod Pos (Pos × Pos × Pos), lintegral_prod _ hHm.aemeasurable]
+    refine lintegral_congr fun v => ?_
+    rw [Measure.volume_eq_prod Pos (Pos × Pos),
+      lintegral_prod (fun r : Pos × Pos × Pos => H (v, r))
+        (hHm.comp (by fun_prop : Measurable fun r : Pos × Pos × Pos =>
+          ((v, r) : Pos × Pos × Pos × Pos))).aemeasurable]
+    refine lintegral_congr fun v' => ?_
+    rw [Measure.volume_eq_prod Pos Pos,
+      lintegral_prod (fun r : Pos × Pos => H (v, v', r))
+        (hHm.comp (by fun_prop : Measurable fun r : Pos × Pos =>
+          ((v, v', r) : Pos × Pos × Pos × Pos))).aemeasurable]
+  -- the pointwise identity behind the change of variables `X = x + s_* v`
+  have hpt : ∀ v v' y x : Pos,
+      H (v, v', y, x + cylFlatS (v, v', y, 0) • v) = K ((x, v), (x + y, v')) := by
+    intro v v' y x
+    have hs : ∀ X : Pos, cylFlatS (v, v', y, X) = cylS (x, v) (x + y, v') := by
+      intro X
+      simp only [cylFlatS, cylS]
+      rw [show (0 : Pos) - y = x - (x + y) by abel]
+    have hmem : ((v, v', y, x + cylFlatS (v, v', y, 0) • v) : Pos × Pos × Pos × Pos) ∈
+        cylFlatSet cv ρ l ↔ (((x, v), (x + y, v')) : Phase × Phase) ∈ S := by
+      simp only [cylFlatSet, hS, Set.mem_ofPred_eq, hs]
+      rw [show (0 : Pos) - y = x - (x + y) by abel]
+    simp only [hH, hK]
+    by_cases h : (((x, v), (x + y, v')) : Phase × Phase) ∈ S
+    · rw [Set.indicator_of_mem (hmem.2 h), Set.indicator_of_mem h]
+      simp only [hs, add_sub_cancel_right]
+    · rw [Set.indicator_of_notMem (fun h' => h (hmem.1 h')), Set.indicator_of_notMem h]
+  have hX : ∀ v v' y : Pos, ∫⁻ X : Pos, H (v, v', y, X) = ∫⁻ x : Pos, K ((x, v), (x + y, v')) := by
+    intro v v' y
+    rw [← lintegral_add_right_eq_self (fun X => H (v, v', y, X)) (cylFlatS (v, v', y, 0) • v)]
+    exact lintegral_congr fun x => hpt v v' y x
+  rw [hL, hL2, hR]
+  refine lintegral_congr fun v => lintegral_congr fun v' => ?_
+  simp_rw [hX]
+  have h4 : Measurable (Function.uncurry fun (y x : Pos) => K ((x, v), (x + y, v'))) :=
+    hKm.comp (by fun_prop)
+  rw [lintegral_lintegral_swap h4.aemeasurable]
+  refine lintegral_congr fun x => ?_
+  exact (lintegral_add_left_eq_self (fun x' => K ((x, v), (x', v'))) x).symm
 
-/-- **Leaf: integration across a solid cylinder** (rev3 L2091-2093; B.6.4): for `u ≠ 0`,
+/-- The coordinate split `ℝ³ → ℝ × ℝ²`, `w ↦ (w₀, (w₁, w₂))` (auxiliary, B.6.4). -/
+noncomputable def cylAxisSplit (w : Pos) : ℝ × EuclideanSpace ℝ (Fin 2) :=
+  (w 0, WithLp.toLp 2 (fun j : Fin 2 => w (Fin.succ j)))
+
+/-- `cylAxisSplit` is measure preserving (`PiLp.volume_preserving_ofLp`,
+`volume_preserving_piFinSuccAbove`, `PiLp.volume_preserving_toLp`; auxiliary). -/
+theorem cylAxisSplit_measurePreserving : MeasurePreserving cylAxisSplit volume volume := by
+  have h1 := PiLp.volume_preserving_ofLp (Fin 3)
+  have h2 := volume_preserving_piFinSuccAbove (fun _ : Fin 3 => ℝ) 0
+  have h3 := (MeasurePreserving.id (volume : Measure ℝ)).prod
+    (PiLp.volume_preserving_toLp (Fin 2))
+  have := h3.comp (h2.comp h1)
+  convert this using 1
+  funext w
+  simp [cylAxisSplit, MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv]
+  rfl
+
+/-- The transverse part of `w` has the norm of `(w₁, w₂)` (auxiliary). -/
+theorem cylAxisSplit_norm_snd (w : Pos) :
+    ‖(cylAxisSplit w).2‖ = ‖-w + (w 0) • (EuclideanSpace.single 0 1 : Pos)‖ := by
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
+  congr 1
+  simp [cylAxisSplit, Fin.sum_univ_three, Fin.sum_univ_two]
+
+/-- Scaling on the line: `∫ Ψ(x/a) dx = a ∫ Ψ` for `a > 0` (`Real.map_volume_mul_left`;
+auxiliary). -/
+theorem cylAxis_lintegral_comp_inv_mul {Ψ : ℝ → ENNReal} (hΨ : Measurable Ψ) {a : ℝ}
+    (ha : 0 < a) : ∫⁻ x, Ψ (a⁻¹ * x) = ENNReal.ofReal a * ∫⁻ s, Ψ s := by
+  have hne : a⁻¹ ≠ 0 := inv_ne_zero ha.ne'
+  rw [← lintegral_map hΨ (measurable_const_mul a⁻¹), Real.map_volume_mul_left hne,
+    lintegral_smul_measure, inv_inv, abs_of_pos ha, smul_eq_mul]
+
+/-- **Integration across a solid cylinder** (rev3 L2091-2093; B.6.4): for `u ≠ 0`,
 `ρ ≥ 0` and measurable `Ψ : ℝ → [0, ∞]`, with `s(y) = y·u/|u|²`,
 `∫ 1_{|-y + s(y) u| ≤ ρ} Ψ(s(y)) dy = π ρ² |u| ∫ Ψ(s) ds`.
 
-Informal proof: the reflection `Q` with `Q u = |u| e₀` (as in `cylSlab_volume_le`) is measure
-preserving; in the coordinates `Q y = (a, w) ∈ ℝ × ℝ²` (`PiLp.volume_preserving_ofLp`,
-`MeasureTheory.volume_preserving_piFinSuccAbove`), `s(y) = a/|u|` and `|-y + s(y) u| = |w|`, so
-Tonelli gives `area{|w| ≤ ρ} · ∫ Ψ(a/|u|) da = π ρ² · |u| ∫ Ψ`
-(`EuclideanSpace.volume_closedBall_fin_two`
-after `EuclideanSpace` ≃ `Fin 2 → ℝ`; the change of variables `a = |u| s` on `ℝ`,
-`lintegral_comp_mul_left`-type scaling). Risk: M. -/
+Proof: the reflection `Q` with `Q e₀ = u/|u|` (as in `cylSlab_volume_le`) is measure preserving;
+`s(Q w) = w₀/|u|` and `|-Q w + s(Q w) u| = |(w₁, w₂)|`. In the coordinates
+`(w₀, (w₁, w₂)) ∈ ℝ × ℝ²` (`cylAxisSplit_measurePreserving`) Tonelli (`lintegral_prod_mul`) gives
+`∫ Ψ(w₀/|u|) dw₀ · |B̄_ρ| = |u| ∫ Ψ · π ρ²` (`cylAxis_lintegral_comp_inv_mul`,
+`EuclideanSpace.volume_closedBall_fin_two`). -/
 theorem cylAxis_lintegral (u : Pos) (hu : u ≠ 0) {ρ : ℝ} (hρ : 0 ≤ ρ) {Ψ : ℝ → ENNReal}
     (hΨ : Measurable Ψ) :
     ∫⁻ y : Pos, {y : Pos | ‖-y + (inner ℝ y u / ‖u‖ ^ 2) • u‖ ≤ ρ}.indicator
       (fun y => Ψ (inner ℝ y u / ‖u‖ ^ 2)) y =
     ENNReal.ofReal (Real.pi * ρ ^ 2 * ‖u‖) * ∫⁻ s, Ψ s := by
-  sorry
+  have hun : 0 < ‖u‖ := norm_pos_iff.2 hu
+  set e : Pos := ‖u‖⁻¹ • u with he_def
+  have he : ‖e‖ = 1 := by
+    rw [he_def, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hun.ne']
+  have hue : u = ‖u‖ • e := by
+    rw [he_def, smul_smul, mul_inv_cancel₀ hun.ne', one_smul]
+  set e0 : Pos := EuclideanSpace.single 0 1 with he0_def
+  have he0 : ‖e0‖ = 1 := by simp [he0_def]
+  set Q : Pos ≃ₗᵢ[ℝ] Pos := Submodule.reflection (ℝ ∙ (e - e0))ᗮ with hQ_def
+  have hQe : Q e = e0 := Submodule.reflection_sub (he.trans he0.symm)
+  have hQe0 : Q e0 = e := by rw [← hQe]; exact Submodule.reflection_reflection _ _
+  set A : Set Pos := {y : Pos | ‖-y + (inner ℝ y u / ‖u‖ ^ 2) • u‖ ≤ ρ} with hA
+  have hAm : MeasurableSet A := measurableSet_le (by fun_prop) measurable_const
+  have hFm : Measurable (A.indicator (fun y => Ψ (inner ℝ y u / ‖u‖ ^ 2))) :=
+    (hΨ.comp (by fun_prop)).indicator hAm
+  set B : Set (EuclideanSpace ℝ (Fin 2)) := Metric.closedBall 0 ρ with hB
+  have hBm : MeasurableSet B := Metric.isClosed_closedBall.measurableSet
+  set h : ℝ × EuclideanSpace ℝ (Fin 2) → ENNReal :=
+    fun p => Ψ (‖u‖⁻¹ * p.1) * B.indicator (fun _ => 1) p.2 with hh
+  have hhm : Measurable h :=
+    (hΨ.comp (measurable_const_mul _ |>.comp measurable_fst)).mul
+      ((measurable_const.indicator hBm).comp measurable_snd)
+  have hinner : ∀ w : Pos, inner ℝ (Q w) u / ‖u‖ ^ 2 = ‖u‖⁻¹ * w 0 := by
+    intro w
+    have h0 : inner ℝ (Q w) e = w 0 := by
+      rw [← hQe0, Q.inner_map_map, he0_def, EuclideanSpace.inner_single_right]
+      simp
+    have h1 : inner ℝ (Q w) u = ‖u‖ * w 0 := by
+      calc inner ℝ (Q w) u = inner ℝ (Q w) (‖u‖ • e) := by rw [← hue]
+        _ = ‖u‖ * inner ℝ (Q w) e := real_inner_smul_right _ _ _
+        _ = _ := by rw [h0]
+    rw [h1]; field_simp
+  have hperp : ∀ w : Pos, ‖-(Q w) + (inner ℝ (Q w) u / ‖u‖ ^ 2) • u‖ = ‖(cylAxisSplit w).2‖ := by
+    intro w
+    rw [hinner, cylAxisSplit_norm_snd]
+    have h2 : (‖u‖⁻¹ * w 0) • u = (w 0) • e := by
+      calc (‖u‖⁻¹ * w 0) • u = (‖u‖⁻¹ * w 0) • (‖u‖ • e) := by rw [← hue]
+        _ = (w 0) • e := by
+          rw [smul_smul]; congr 1; field_simp
+    have : -(Q w) + (‖u‖⁻¹ * w 0) • u = Q (-w + (w 0) • e0) := by
+      rw [h2, map_add, map_neg, map_smul, hQe0]
+    rw [this, Q.norm_map]
+  have hpt : ∀ w : Pos,
+      A.indicator (fun y => Ψ (inner ℝ y u / ‖u‖ ^ 2)) (Q w) = h (cylAxisSplit w) := by
+    intro w
+    simp only [hh]
+    by_cases hw : ‖(cylAxisSplit w).2‖ ≤ ρ
+    · have h1 : Q w ∈ A := by
+        show ‖-(Q w) + (inner ℝ (Q w) u / ‖u‖ ^ 2) • u‖ ≤ ρ
+        rw [hperp]; exact hw
+      have h2 : (cylAxisSplit w).2 ∈ B := by
+        rw [hB, Metric.mem_closedBall, dist_zero_right]; exact hw
+      rw [Set.indicator_of_mem h1, Set.indicator_of_mem h2, hinner, mul_one]
+      rfl
+    · have h1 : Q w ∉ A := by
+        show ¬ ‖-(Q w) + (inner ℝ (Q w) u / ‖u‖ ^ 2) • u‖ ≤ ρ
+        rw [hperp]; exact hw
+      have h2 : (cylAxisSplit w).2 ∉ B := by
+        rw [hB, Metric.mem_closedBall, dist_zero_right]; exact hw
+      rw [Set.indicator_of_notMem h1, Set.indicator_of_notMem h2, mul_zero]
+  have hf1 : Measurable fun a : ℝ => Ψ (‖u‖⁻¹ * a) := hΨ.comp (measurable_const_mul _)
+  have hf2 : Measurable (B.indicator fun _ => (1 : ENNReal)) := measurable_const.indicator hBm
+  rw [← Q.measurePreserving.lintegral_comp hFm, lintegral_congr hpt,
+    cylAxisSplit_measurePreserving.lintegral_comp hhm, Measure.volume_eq_prod, hh]
+  dsimp only
+  rw [lintegral_prod_mul (f := fun a : ℝ => Ψ (‖u‖⁻¹ * a)) (g := B.indicator fun _ => 1)
+      hf1.aemeasurable hf2.aemeasurable,
+    cylAxis_lintegral_comp_inv_mul hΨ hun, lintegral_indicator_const hBm, one_mul, hB,
+    EuclideanSpace.volume_closedBall_fin_two, ENNReal.ofReal_mul (by positivity),
+    ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow hρ]
+  ring
 
 /-- **One section of the flat cylinder integral** (auxiliary; B.6.4): at fixed `(v, v')`,
 `∫ 1_{cylFlatSet} Φ(s_*, (X, v, v')) d(y, X)
@@ -737,19 +934,88 @@ theorem refDensity_free_le :
     _ ≤ |Cb| * (Cw * W (X - τ • v, v)) := mul_le_mul_of_nonneg_left w1 (abs_nonneg _)
     _ = |Cb| * Cw * W (X - τ • v, v) := by ring
 
-/-- **Leaf: transport of the reference density over a short time** (rev3 L2098-2102; B.6.4):
+open Set in
+/-- **Displacement of a characteristic from the free flow over a short time** (auxiliary;
+B.6.4): with `|E| ≤ C` on `[a, b]`, `r, t ∈ [a, b]` and `|r - t| ≤ 1`,
+`|φ_{r,t}(z) - (x + (r - t) v, v)| ≤ C |r - t|` (as `char_free_dist_le`, with a general end
+time). -/
+theorem char_flow_free_dist_le {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hφ : IsVlasovCharacteristic ω f φ) {a b C : ℝ}
+    (hE : ∀ τ ∈ Icc a b, ∀ x, ‖selfField ω f τ x‖ ≤ C) {r t : ℝ} (hr : r ∈ Icc a b)
+    (ht : t ∈ Icc a b) (hrt : |r - t| ≤ 1) (z : Phase) :
+    ‖φ r t z - (z.1 + (r - t) • z.2, z.2)‖ ≤ C * |r - t| := by
+  have hv : ∀ r' ∈ Icc a b, ‖(φ r' t z).2 - z.2‖ ≤ C * |r' - t| := by
+    intro r' hr'
+    have := char_snd_sub_le hφ hE ht hr' t z
+    rwa [hφ.self] at this
+  have hd : ∀ r', HasDerivAt (fun r => (φ r t z).1 - (z.1 + (r - t) • z.2))
+      ((φ r' t z).2 - z.2) r' := by
+    intro r'
+    have h1 := (hasFDerivAt_fst (𝕜 := ℝ) (p := φ r' t z)).comp_hasDerivAt r' (hφ.deriv t z r')
+    have h3 := (((hasDerivAt_id r').sub_const t).smul_const z.2).const_add z.1
+    have h2 : HasDerivAt (fun r : ℝ => z.1 + (r - t) • z.2) z.2 r' := by simpa using h3
+    exact h1.sub h2
+  have hsub : uIcc t r ⊆ Icc a b := uIcc_subset_Icc ht hr
+  have hb : ∀ r' ∈ uIcc t r, ‖(φ r' t z).2 - z.2‖ ≤ C * |r - t| := by
+    intro r' hr'
+    refine (hv r' (hsub hr')).trans ?_
+    have hC : 0 ≤ C := (norm_nonneg _).trans (hE a ⟨le_rfl, (hr.1.trans hr.2)⟩ 0)
+    refine mul_le_mul_of_nonneg_left ?_ hC
+    exact abs_sub_left_of_mem_uIcc hr'
+  have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (𝕜 := ℝ)
+    (f := fun r' => (φ r' t z).1 - (z.1 + (r' - t) • z.2)) (f' := fun r' => (φ r' t z).2 - z.2)
+    (s := uIcc t r) (x := t) (y := r) (C := C * |r - t|)
+    (fun r' _ => (hd r').hasDerivWithinAt) hb (convex_uIcc _ _) Set.left_mem_uIcc
+    Set.right_mem_uIcc
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hE a ⟨le_rfl, (hr.1.trans hr.2)⟩ 0)
+  have hx : ‖(φ r t z).1 - (z.1 + (r - t) • z.2)‖ ≤ C * |r - t| := by
+    simp only [hφ.self, sub_self, zero_smul, add_zero, sub_zero] at hm
+    rw [Real.norm_eq_abs] at hm
+    calc _ ≤ C * |r - t| * |r - t| := hm
+      _ ≤ C * |r - t| * 1 := mul_le_mul_of_nonneg_left hrt (by positivity)
+      _ = _ := mul_one _
+  have hv2 := hv r hr
+  rw [Prod.norm_def]
+  refine max_le ?_ ?_
+  · simpa [Prod.fst_sub] using hx
+  · simpa [Prod.snd_sub] using hv2
+
+/-- **The free-flow shear is Lipschitz** (auxiliary): for `τ ≥ 0`,
+`|(ζ₁ - τ ζ₂, ζ₂) - (X - τ v, v)| ≤ (1 + τ) |ζ - (X, v)|`. -/
+theorem cylPhase_shear_norm_le (ζ : Phase) (X v : Pos) {τ : ℝ} (hτ : 0 ≤ τ) :
+    ‖((ζ.1 - τ • ζ.2, ζ.2) : Phase) - (X - τ • v, v)‖ ≤ (1 + τ) * ‖ζ - (X, v)‖ := by
+  have h1 : ‖ζ.1 - X‖ ≤ ‖ζ - (X, v)‖ := by
+    have := norm_fst_le (ζ - (X, v)); simpa using this
+  have h2 : ‖ζ.2 - v‖ ≤ ‖ζ - (X, v)‖ := by
+    have := norm_snd_le (ζ - (X, v)); simpa using this
+  have hn := norm_nonneg (ζ - (X, v))
+  rw [Prod.norm_def]
+  refine max_le ?_ ?_
+  · have e : (ζ.1 - τ • ζ.2, ζ.2).1 - (X - τ • v, v).1 = (ζ.1 - X) - τ • (ζ.2 - v) := by
+      simp only [smul_sub]; abel
+    rw [show ((ζ.1 - τ • ζ.2, ζ.2) - (X - τ • v, v) : Phase).1 =
+      (ζ.1 - τ • ζ.2, ζ.2).1 - (X - τ • v, v).1 from rfl, e]
+    calc ‖(ζ.1 - X) - τ • (ζ.2 - v)‖ ≤ ‖ζ.1 - X‖ + ‖τ • (ζ.2 - v)‖ := norm_sub_le _ _
+      _ = ‖ζ.1 - X‖ + τ * ‖ζ.2 - v‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ]
+      _ ≤ ‖ζ - (X, v)‖ + τ * ‖ζ - (X, v)‖ := by gcongr
+      _ = _ := by ring
+  · calc ‖((ζ.1 - τ • ζ.2, ζ.2) - (X - τ • v, v) : Phase).2‖ = ‖ζ.2 - v‖ := rfl
+      _ ≤ ‖ζ - (X, v)‖ := h2
+      _ ≤ (1 + τ) * ‖ζ - (X, v)‖ := by nlinarith
+
+open Set in
+/-- **Transport of the reference density over a short time** (rev3 L2098-2102; B.6.4):
 for `0 ≤ t`, `0 ≤ s ≤ 1`, `t + s ≤ T` and `|w| ≤ 1`,
 `|g_t(X - s v + w, v) - g_{t+s}(X, v)| ≤ C (s + |w|) W(X - (t + s) v, v)`.
 
-Informal proof: `g_t = g_{t+s} ∘ φ_{t+s,t}` (`g_τ = g_0 ∘ φ_{0,τ}` and the cocycle
-`φ_{0,t+s} ∘ φ_{t+s,t} = φ_{0,t}`, `IsVlasovCharacteristic.comp_aux`). With the field bounded by
-`C_E` on `[-1, T+1]` (`vp_bounds_long`, `field_le`), `z₁ = φ_{t+s,t}(X - s v + w, v)` satisfies
-`|z₁ - (X + w, v)| ≤ C_E (s + s²)` (integrate `ẋ = v`, `v̇ = E`, as in `char_free_dist_le`,
-`char_snd_sub_le`), so `|z₁ - (X, v)| ≤ 2 C_E s + |w| ≤ 2 C_E + 1`. On the segment `[(X, v), z₁]`,
-`|∇g_{t+s}| ≤ C W_{t+s} ≤ C' W(· - (t + s) ·)` (`referenceDensity_bounds`, `weight_bound`) and
-`W(y - (t+s) v'', v'') ≤ e^{C (2 + T)(2 C_E + 1)} W(X - (t + s) v, v)` there (`harnack_of_grad_le`,
-`|∇W| ≤ C W`); conclude by the mean value inequality
-(`Convex.norm_image_sub_le_of_norm_fderiv_le`). Risk: M. -/
+Proof: `g_t = g_{t+s} ∘ φ_{t+s,t}` (`IsVlasovCharacteristic.comp_aux`). With the field bounded by
+`C_E` on `[-1, T+1]` (`vp_bounds_long`), `z₁ = φ_{t+s,t}(X - s v + w, v)` satisfies
+`|z₁ - (X + w, v)| ≤ C_E s` (`char_flow_free_dist_le`), so `|z₁ - (X, v)| ≤ C_E s + |w| ≤ C_E + 1`.
+On the segment `[(X, v), z₁]`, `|∇g_{t+s}| ≤ C W_{t+s} ≤ C' W(· - (t + s) ·)`
+(`referenceDensity_bounds`, `weight_bound`) and
+`W(y - (t+s) v'', v'') ≤ e^{|C_W| (1 + T)(C_E + 1)} W(X - (t + s) v, v)` there
+(`harnack_of_grad_le`, `cylPhase_shear_norm_le`); conclude by the mean value inequality
+(`Convex.norm_image_sub_le_of_norm_fderiv_le`). -/
 theorem refDensity_transport_sub_le :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
@@ -758,7 +1024,97 @@ theorem refDensity_transport_sub_le :
       |referenceDensity ϕ Cg W fin φ N t (X - s • v + w, v) -
           referenceDensity ϕ Cg W fin φ N (t + s) (X, v)| ≤
         C * (s + ‖w‖) * W (X - (t + s) • v, v) := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Cb, Cσ, Csα, hrb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  obtain ⟨Cw, hCw, hW⟩ := weight_bound ω hD.sign T hD.time_pos W n fin hD.datum
+  obtain ⟨C1, α, hV⟩ := vp_bounds_long ω hD.sign T hD.time_pos W n fin hD.datum
+  obtain ⟨Cd, hCd⟩ := hD.datum.W_grad
+  have hT := hD.time_pos
+  set CE : ℝ := |C1| with hCE
+  set K : ℝ := Real.exp (|Cd| * ((1 + T) * (CE + 1))) with hK
+  have hK0 : 0 < K := Real.exp_pos _
+  refine ⟨|Cb| * Cw * K * (CE + 1), by positivity,
+    fun f φ hsol N hN t s ht hs hs1 hts X v w hw => ?_⟩
+  have hφ := hsol.characteristic
+  set τ : ℝ := t + s with hτ_def
+  have hτ0 : 0 ≤ τ := by positivity
+  have hτI : τ ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith, by linarith⟩
+  have htI : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith, by linarith⟩
+  obtain ⟨-, -, hg3⟩ := hrb f hsol.solution hsol.initial φ hφ N hN
+  obtain ⟨hC2, hpos, -, -, -, -, hbd, -⟩ := hg3 τ hτI
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  have hVB := hV f hsol.solution hsol.initial φ hφ
+  have hE : ∀ r ∈ Icc (-1 : ℝ) (T + 1), ∀ y, ‖selfField ω f r y‖ ≤ CE :=
+    fun r hr y => (hVB.field_le r hr y).trans (le_abs_self _)
+  set z : Phase := (X - s • v + w, v) with hz
+  set z₁ : Phase := φ τ t z with hz₁
+  -- the cocycle: `g_t = g_{t+s} ∘ φ_{t+s,t}`
+  have hco : g t z = g τ z₁ := by
+    simp only [hg, referenceDensity, hz₁]
+    rw [hφ.comp_aux hsol.solution]
+  -- the displacement of `z₁` from `(X, v)`
+  have hdisp : ‖z₁ - (X, v)‖ ≤ CE * s + ‖w‖ := by
+    have hts' : |τ - t| ≤ 1 := by rw [hτ_def, add_sub_cancel_left, abs_of_nonneg hs]; exact hs1
+    have h1 := char_flow_free_dist_le hφ hE hτI htI hts' z
+    have e1 : ((z.1 + (τ - t) • z.2, z.2) : Phase) = (X + w, v) := by
+      simp only [hz, hτ_def, add_sub_cancel_left]
+      congr 1
+      abel
+    rw [e1, hτ_def, add_sub_cancel_left, abs_of_nonneg hs] at h1
+    have e2 : z₁ - (X, v) = (z₁ - (X + w, v)) + ((w, 0) : Phase) := by
+      refine Prod.ext ?_ ?_ <;>
+        simp only [Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add] <;> abel
+    have e3 : ‖((w, 0) : Phase)‖ = ‖w‖ := by
+      rw [Prod.norm_def, norm_zero]; exact max_eq_left (norm_nonneg _)
+    rw [e2]
+    exact (norm_add_le _ _).trans (by rw [e3]; linarith)
+  have hCE0 : 0 ≤ CE := abs_nonneg _
+  have hΔ1 : ‖z₁ - (X, v)‖ ≤ CE + 1 := by nlinarith
+  have hΔ2 : ‖z₁ - (X, v)‖ ≤ (CE + 1) * (s + ‖w‖) := by nlinarith [norm_nonneg w]
+  -- the gradient bound on the segment `[(X, v), z₁]`
+  set M : ℝ := |Cb| * Cw * K * W (X - τ • v, v) with hM
+  have hgrad : ∀ ζ ∈ segment ℝ ((X, v) : Phase) z₁, ‖fderiv ℝ (g τ) ζ‖ ≤ M := by
+    intro ζ hζ
+    have hζd : ‖ζ - (X, v)‖ ≤ CE + 1 := by
+      have h := segment_subset_closedBall_left ((X, v) : Phase) z₁ hζ
+      rw [Metric.mem_closedBall, dist_eq_norm, dist_comm, dist_eq_norm] at h
+      exact h.trans hΔ1
+    have b1 := hbd ζ
+    have g0 := (hpos ζ).le
+    have n3 : 0 ≤ g τ ζ * ‖score g τ ζ‖ ^ 2 := by positivity
+    unfold transportedWeight at b1
+    have hgζ : ‖fderiv ℝ (g τ) ζ‖ ≤ Cb * W (φ 0 τ ζ) := by linarith
+    obtain ⟨-, w1, -⟩ := hW f hsol.solution hsol.initial φ hφ τ hτI ζ.1 ζ.2
+    have hH := harnack_of_grad_le hD.datum.W_contDiff hD.datum.W_pos hCd (X - τ • v, v)
+      (ζ.1 - τ • ζ.2, ζ.2)
+    have hsh := cylPhase_shear_norm_le ζ X v hτ0
+    have hexp : Real.exp (|Cd| * ‖((ζ.1 - τ • ζ.2, ζ.2) : Phase) - (X - τ • v, v)‖) ≤ K := by
+      rw [hK]
+      refine Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ (abs_nonneg _))
+      calc _ ≤ (1 + τ) * ‖ζ - (X, v)‖ := hsh
+        _ ≤ (1 + T) * (CE + 1) := by gcongr
+    have hWp := hD.datum.W_pos
+    have hWζ : W (φ 0 τ ζ) ≤ Cw * (K * W (X - τ • v, v)) := by
+      rw [show ζ = (ζ.1, ζ.2) from rfl] at w1 ⊢
+      calc W (φ 0 τ (ζ.1, ζ.2)) ≤ Cw * W (ζ.1 - τ • ζ.2, ζ.2) := w1
+        _ ≤ Cw * (K * W (X - τ • v, v)) := by
+          gcongr
+          exact hH.trans (mul_le_mul_of_nonneg_right hexp (hWp _).le)
+    calc ‖fderiv ℝ (g τ) ζ‖ ≤ Cb * W (φ 0 τ ζ) := hgζ
+      _ ≤ |Cb| * W (φ 0 τ ζ) := mul_le_mul_of_nonneg_right (le_abs_self _) (hWp _).le
+      _ ≤ |Cb| * (Cw * (K * W (X - τ • v, v))) := mul_le_mul_of_nonneg_left hWζ (abs_nonneg _)
+      _ = M := by rw [hM]; ring
+  have hdiff : ∀ ζ ∈ segment ℝ ((X, v) : Phase) z₁, DifferentiableAt ℝ (g τ) ζ :=
+    fun ζ _ => (hC2.differentiable (by norm_num)) ζ
+  have hmv := Convex.norm_image_sub_le_of_norm_fderiv_le hdiff hgrad (convex_segment _ _)
+    (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _)
+  have hM0 : 0 ≤ M := by
+    rw [hM]; have := hD.datum.W_pos (X - τ • v, v); positivity
+  rw [hco, ← Real.norm_eq_abs]
+  calc ‖g τ z₁ - g τ (X, v)‖ ≤ M * ‖z₁ - (X, v)‖ := hmv
+    _ ≤ M * ((CE + 1) * (s + ‖w‖)) := mul_le_mul_of_nonneg_left hΔ2 hM0
+    _ = |Cb| * Cw * K * (CE + 1) * (s + ‖w‖) * W (X - τ • v, v) := by rw [hM]; ring
 
 /-! ### The untrimmed cylinder: assembly pieces -/
 
