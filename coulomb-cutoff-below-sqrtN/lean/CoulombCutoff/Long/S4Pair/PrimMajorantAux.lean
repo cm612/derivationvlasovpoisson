@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S4Pair.RowgAux
 public import CoulombCutoff.Long.S4Pair.MeasPre
 public import CoulombCutoff.Long.S3Shift.Domination
 public import CoulombCutoff.Long.S3Shift.ShiftImageAux
+public import CoulombCutoff.Long.S4Pair.PrimIntegralAux
 
 /-!
 # rev3 §4.2-§4.5: pointwise majorants of `g^τ`, `h^τ` along the characteristics (node B.4.12)
@@ -25,17 +26,20 @@ keeps the time weight `|∂_v x_s| ≤ 2s` inside the integral.
 
 Then the three expectation leaves are reduced to pointwise bounds (`primMaj_pos_pointwise`,
 `primMaj_vel_pointwise`, `primMaj_res_pointwise`, from the majorants, `shift_domination` and
-`cap_cutoffKernel_norm_le`) and to integral leaves on the majorants (`primMaj_pos_integral`,
-`primMaj_vel_integral`, `primMaj_res_integral`: Tonelli and `eq:two`) through the combinator
-`primExp_of_pointwise`.
+`cap_cutoffKernel_norm_le`) and to integral bounds on the majorants (`primMaj_pos_integral`,
+`primMaj_vel_integral`, `primMaj_res_integral`: Tonelli and `eq:two`, from the setting
+`PrimIntSetting` of `PrimIntegralAux`) through the combinator `primExp_of_pointwise`.
 
 Differs from the paper: `h^τ` is majorised by `k_3` alone (`k_2 ≤ k_3` is not used; `k_3` comes
 from the shell scales `r_k^{-3}`); the number of shells `≲ log N` and the score bound are absorbed
 in `L^σ`; the one-body terms are the explicit centring costs `τ²/N`; for `C_{ik}` the bound
-`|Y| ≤ N⁻¹ 8(|C₀| + 1) k_2(0) + 2 N⁻¹ sup|E_t|`, `|A| ≤ B/m` is used.
+`|Y| ≤ N⁻¹ 8(|C₀| + 1) k_2(0) + 2 N⁻¹ sup|E_t|`, `|A| ≤ B/m` is used; in the integral bounds
+the time integrals are bounded through `(ε + s + s')^{-2} ≤ (ε + s)^{-1}(ε + s')^{-1}` (a `log² N`
+instead of `log N`, absorbed in `L^σ`).
 
 Main declarations: `PairEnv.kPow`, `PairEnv.gMaj`, `PairEnv.hMaj`, `prim_h_majorant`,
-`prim_g_majorant`, `PrimExpBound`, `PrimPointwise`, `primExp_of_pointwise`.
+`prim_g_majorant`, `PrimExpBound`, `PrimPointwise`, `primExp_of_pointwise`,
+`primMaj_pos_integral`, `primMaj_vel_integral`, `primMaj_res_integral`.
 -/
 
 @[expose] public section
@@ -916,9 +920,9 @@ theorem primMaj_vel_pointwise : PrimPointwise
         mul_le_mul hg hC (norm_nonneg _) ((norm_nonneg _).trans hg)
     _ = _ := by ring
 
-/-! ### The integral leaves (Tonelli and `eq:two`) -/
+/-! ### The integral bounds (Tonelli and `eq:two`) -/
 
-/-- **Leaf: the position majorant in expectation** (rev3 L1355-1358, `eq:two`):
+/-- **The position majorant in expectation** (rev3 L1355-1358, `eq:two`):
 `N² E_{μ_t ⊗ μ_t} (N⁻¹ ∫_0^τ k_3 + τ²/N) B^{(1)} ≾ 1`.  Informal proof:
 `B^{(1)} ≤ N⁻¹ ∫_0^m k_2(-s') ds'`; the two-body part is
 `∫_0^τ ∫_0^m E k_3(s) k_2(-s') ds' ds` (Tonelli in `(z', s, s')`, the relative paths being jointly
@@ -927,13 +931,108 @@ continuous) `≾ ∫_0^τ ∫_0^m (ε + s + s')^{-2} ≤ ∫_0^m (ε + s')^{-1} 
 without `t` in the numerator of the second term, integrated also over `[0, m]`".  The one-body
 part `N τ² E B^{(1)} ≤ τ² ∫_0^m E k_2(-s') ≲ τ² m log N` (single-time bound `E k_j(s) ≲ log N`
 from the ball mass of `bjR_setting` by dyadic layers, or `eq:bj`).
-Risk: M (Tonelli with measurability of the paths, elementary integrals; `eq:two` exists). -/
+Lean proof: `primInt_setting` at `σ/3` (`A = C L^{σ/3}`), the pointwise bound in `ℝ≥0∞` by
+`ofReal_mul_intervalIntegral_le`/`eNorm_bPairR_le`, then `PrimIntSetting.int_k3_k2` (with
+`(ε + s + s')^{-2} ≤ (ε + s)^{-1}(ε + s')^{-1}`) and `.int_bwd`: `N² E M ≤ A³ + τ² m A ≤ 2A³`. -/
 theorem primMaj_pos_integral : PrimExpBound (fun _ _ _ => 1)
     (fun _ e N t z z' => ((N : ℝ)⁻¹ * e.hMaj N t z z' + tauLong e.β e.κ N ^ 2 / N) *
       e.Bik 1 N t z z') := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
+    (by positivity)
+  refine ⟨2 * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  have hN1 : 1 ≤ N := le_of_max_le_right hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hP := H f φ hLS N (le_of_max_le_left hN) t ht
+  dsimp only
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  set ε := cutoffScale β N with hεd
+  set τ := tauLong β κ N with hτd
+  set m := mLong β κ N with hmd
+  set A := C * lScale N ^ (σ / 3) with hAd
+  have hε := hP.eps_pos
+  have hm0 := hP.m_pos
+  have hτ0 : 0 < τ := hm0.trans_le hP.m_le
+  have hA1 := hP.one_le
+  have hA0 : 0 ≤ A := by linarith
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hNi : (0 : ℝ) ≤ (N : ℝ)⁻¹ := by positivity
+  have hτN : (0 : ℝ) ≤ τ ^ 2 / N := by positivity
+  have hk : ∀ j s z z', e.kPow N j t s z z' = c'.kInv ε j t s z z' :=
+    fun j s z z' => e.kPow_eq hN1 j t s z z'
+  -- the pointwise bound in `ℝ≥0∞`
+  have hpt : ∀ z z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.hMaj N t z z' + τ ^ 2 / N) *
+      e.Bik 1 N t z z') ≤
+      ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹) *
+        ((∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (c'.kInv ε 3 t s z z')) *
+          (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z'))) +
+      ENNReal.ofReal (τ ^ 2 / N * (N : ℝ)⁻¹) *
+        (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z')) := by
+    intro z z'
+    have hH0 : 0 ≤ e.hMaj N t z z' :=
+      intervalIntegral.integral_nonneg hτ0.le fun s _ => e.kPow_nonneg N 3 t s z z'
+    have hB0 : 0 ≤ e.Bik 1 N t z z' :=
+      AvgCtx.bPair_nonneg _ zero_le_one hε.le N hm0.le t z z'
+    have hH : ENNReal.ofReal ((N : ℝ)⁻¹ * e.hMaj N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+        ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (c'.kInv ε 3 t s z z') := by
+      have h : ‖(N : ℝ)⁻¹ * e.hMaj N t z z'‖ₑ ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+          ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (e.kPow N 3 t s z z') :=
+        eNorm_mul_intervalIntegral_le (q := fun s => e.kPow N 3 t s z z') hNi hτ0.le
+          (fun s => e.kPow_nonneg N 3 t s z z')
+      rw [Real.eNorm_eq_ofReal (mul_nonneg hNi hH0)] at h
+      simpa only [hk] using h
+    have hB : ENNReal.ofReal (e.Bik 1 N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+        ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z') := by
+      have h : ‖e.Bik 1 N t z z'‖ₑ ≤ ENNReal.ofReal (1 / N) * ∫⁻ s in Set.Ioc 0 m,
+          ENNReal.ofReal (if ‖c'.relPos t (-s) z z'‖ ≤ 4 * m then
+            ((ε + ‖c'.relPos t (-s) z z'‖) ^ 2)⁻¹ else 0) :=
+        c'.eNorm_bPairR_le (a := 4) zero_le_one hε.le N hm0.le t z z'
+      rw [Real.eNorm_eq_ofReal hB0, one_div] at h
+      refine h.trans (mul_le_mul_right (lintegral_mono fun s => ENNReal.ofReal_le_ofReal ?_) _)
+      split_ifs
+      · exact le_rfl
+      · exact c'.kInv_nonneg hε.le 2 t (-s) z z'
+    have hX0 : 0 ≤ (N : ℝ)⁻¹ * e.hMaj N t z z' + τ ^ 2 / N := by positivity
+    rw [ENNReal.ofReal_mul hX0, ENNReal.ofReal_add (mul_nonneg hNi hH0) hτN]
+    calc (ENNReal.ofReal ((N : ℝ)⁻¹ * e.hMaj N t z z') + ENNReal.ofReal (τ ^ 2 / N)) *
+          ENNReal.ofReal (e.Bik 1 N t z z') ≤
+        (ENNReal.ofReal (N : ℝ)⁻¹ * (∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (c'.kInv ε 3 t s z z')) +
+          ENNReal.ofReal (τ ^ 2 / N)) * (ENNReal.ofReal (N : ℝ)⁻¹ *
+            ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z')) :=
+          mul_le_mul' (add_le_add hH le_rfl) hB
+      _ = _ := by
+          rw [ENNReal.ofReal_mul hNi, ENNReal.ofReal_mul hτN]
+          ring
+  -- integrate in `z'`, then in `z`
+  have hz : ∀ z, ∫⁻ z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.hMaj N t z z' + τ ^ 2 / N) *
+      e.Bik 1 N t z z') ∂μ ≤ ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (A * (A * A)) +
+        τ ^ 2 / N * (N : ℝ)⁻¹ * (m * A)) := by
+    intro z
+    refine (lintegral_mono (hpt z)).trans ?_
+    exact lintegral_add_le_ofReal ((hP.measurable_Q 2 z).const_mul _) (by positivity)
+      (by positivity) (lintegral_const_mul_le_ofReal (by positivity) (hP.int_k3_k2 z))
+      (lintegral_const_mul_le_ofReal (by positivity) (hP.int_bwd 2 (Or.inl rfl) z))
+  refine (mul_le_mul_right (hP.lintegral_outer_le hz) _).trans ?_
+  rw [primInt_natCast_sq_mul]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have e1 : (N : ℝ) ^ 2 * ((N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (A * (A * A)) +
+      τ ^ 2 / N * (N : ℝ)⁻¹ * (m * A)) = A * (A * A) + τ ^ 2 * m * A := by
+    field_simp
+  have hτ1 := hP.tau_le
+  have hm1 : m ≤ 1 := hP.m_le.trans hτ1
+  have h1 : τ ^ 2 * m ≤ 1 := by
+    have : τ ^ 2 ≤ 1 := pow_le_one₀ hτ0.le hτ1
+    nlinarith
+  have h2 : τ ^ 2 * m * A ≤ A * (A * A) := by nlinarith
+  have h3 : A * (A * A) = C ^ 3 * lScale N ^ σ := by rw [← primInt_cube]; ring
+  rw [e1]
+  nlinarith
 
-/-- **Leaf: the velocity majorant in expectation** (rev3 L1351-1354, `eq:two`):
+/-- **The velocity majorant in expectation** (rev3 L1351-1354, `eq:two`):
 `N² E (N⁻¹ ∫_0^τ (k_2 + s k_3) + τ²/N)(N⁻¹ k_2(0) + N⁻¹ + B^{(1)}/m) ≾ 1`.  Informal proof: rev3
 "for a force at time `-s'` use `∫_0^τ ((ε+s'+s)^{-1} + s (ε+s'+s)^{-2}) ds ≼ 1`, at `s' = 0` for `Y`
 and averaged over `[0, m]` for `A`": by Tonelli and `two_time_integral_long`
@@ -941,21 +1040,271 @@ and averaged over `[0, m]` for `A`": by Tonelli and `two_time_integral_long`
 `N⁻¹ k_2(0)` and `B^{(1)}/m ≤ (N m)⁻¹ ∫_0^m k_2(-s')` give `≾ ∫_0^τ (ε+s)^{-1} ≲ log N`; the
 products with `N⁻¹` (the one-body force `E_t/(N-1)`) and the centring terms `τ²/N` need only the
 single-time bound `E k_j(s) ≲ log N` (or `eq:rowg`, `eq:bj`).
-Risk: M (as `primMaj_pos_integral`). -/
+Lean proof: as `primMaj_pos_integral`, six terms (`PrimIntSetting.int_G_zero`, `.int_G`,
+`.int_G_k2`, `.int_zero`, the mass `1`, `.int_bwd`): `N² E M ≤ 4A² + 2A + 2τ²A + τ² ≤ 9A³`. -/
 theorem primMaj_vel_integral : PrimExpBound (fun _ _ _ => 1)
     (fun _ e N t z z' => ((N : ℝ)⁻¹ * e.gMaj N t z z' + tauLong e.β e.κ N ^ 2 / N) *
       ((N : ℝ)⁻¹ * e.kPow N 2 t 0 z z' + (N : ℝ)⁻¹ + e.Bik 1 N t z z' / mLong e.β e.κ N)) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
+    (by positivity)
+  refine ⟨9 * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  have hN1 : 1 ≤ N := le_of_max_le_right hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hP := H f φ hLS N (le_of_max_le_left hN) t ht
+  dsimp only
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  set ε := cutoffScale β N with hεd
+  set τ := tauLong β κ N with hτd
+  set m := mLong β κ N with hmd
+  set A := C * lScale N ^ (σ / 3) with hAd
+  have hε := hP.eps_pos
+  have hm0 := hP.m_pos
+  have hτ0 : 0 < τ := hm0.trans_le hP.m_le
+  have hA1 := hP.one_le
+  have hA0 : 0 ≤ A := by linarith
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hNi : (0 : ℝ) ≤ (N : ℝ)⁻¹ := by positivity
+  have hτN : (0 : ℝ) ≤ τ ^ 2 / N := by positivity
+  have hk : ∀ j s z z', e.kPow N j t s z z' = c'.kInv ε j t s z z' :=
+    fun j s z z' => e.kPow_eq hN1 j t s z z'
+  -- `g`-majorant: `N⁻¹ ∫_0^τ (k_2 + s k_3) ≤ N⁻¹ G`
+  have hGm : ∀ z z', ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+      ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z') := by
+    intro z z'
+    have h : ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+        ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (e.kPow N 2 t s z z' + s * e.kPow N 3 t s z z') :=
+      ofReal_mul_intervalIntegral_le (C := (N : ℝ)⁻¹) (m := τ)
+      (q := fun s => e.kPow N 2 t s z z' + s * e.kPow N 3 t s z z') hNi hτ0.le
+      (fun s hs => add_nonneg (e.kPow_nonneg N 2 t s z z')
+        (mul_nonneg hs.1.le (e.kPow_nonneg N 3 t s z z')))
+      (intervalIntegral.integral_nonneg hτ0.le fun s hs => add_nonneg
+        (e.kPow_nonneg N 2 t s z z') (mul_nonneg hs.1 (e.kPow_nonneg N 3 t s z z')))
+    simpa only [hk] using h
+  have hG0 : ∀ z z', 0 ≤ e.gMaj N t z z' := fun z z' =>
+    intervalIntegral.integral_nonneg hτ0.le fun s hs => add_nonneg
+      (e.kPow_nonneg N 2 t s z z') (mul_nonneg hs.1 (e.kPow_nonneg N 3 t s z z'))
+  have hmi : (0 : ℝ) ≤ m⁻¹ := by positivity
+  -- the pointwise bound in `ℝ≥0∞`
+  have hpt : ∀ z z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N) *
+      ((N : ℝ)⁻¹ * e.kPow N 2 t 0 z z' + (N : ℝ)⁻¹ + e.Bik 1 N t z z' / m)) ≤
+      ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹) *
+          ((∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) *
+            ENNReal.ofReal (c'.kInv ε 2 t 0 z z')) +
+        ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹) *
+          (∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) +
+        ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹ * m⁻¹) *
+          ((∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) *
+            (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z'))) +
+        ENNReal.ofReal (τ ^ 2 / N * (N : ℝ)⁻¹) * ENNReal.ofReal (c'.kInv ε 2 t 0 z z') +
+        ENNReal.ofReal (τ ^ 2 / N * (N : ℝ)⁻¹) * 1 +
+        ENNReal.ofReal (τ ^ 2 / N * (N : ℝ)⁻¹ * m⁻¹) *
+          (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z')) := by
+    intro z z'
+    have hB0 : 0 ≤ e.Bik 1 N t z z' :=
+      AvgCtx.bPair_nonneg _ zero_le_one hε.le N hm0.le t z z'
+    have hk0 : 0 ≤ e.kPow N 2 t 0 z z' := e.kPow_nonneg N 2 t 0 z z'
+    have hB : ENNReal.ofReal (e.Bik 1 N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+        ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z') := by
+      have h : ‖e.Bik 1 N t z z'‖ₑ ≤ ENNReal.ofReal (1 / N) * ∫⁻ s in Set.Ioc 0 m,
+          ENNReal.ofReal (if ‖c'.relPos t (-s) z z'‖ ≤ 4 * m then
+            ((ε + ‖c'.relPos t (-s) z z'‖) ^ 2)⁻¹ else 0) :=
+        c'.eNorm_bPairR_le (a := 4) zero_le_one hε.le N hm0.le t z z'
+      rw [Real.eNorm_eq_ofReal hB0, one_div] at h
+      refine h.trans (mul_le_mul_right (lintegral_mono fun s => ENNReal.ofReal_le_ofReal ?_) _)
+      split_ifs
+      · exact le_rfl
+      · exact c'.kInv_nonneg hε.le 2 t (-s) z z'
+    have hY : ENNReal.ofReal ((N : ℝ)⁻¹ * e.kPow N 2 t 0 z z' + (N : ℝ)⁻¹ +
+        e.Bik 1 N t z z' / m) ≤ ENNReal.ofReal (N : ℝ)⁻¹ * ENNReal.ofReal (c'.kInv ε 2 t 0 z z') +
+          ENNReal.ofReal (N : ℝ)⁻¹ + (ENNReal.ofReal (N : ℝ)⁻¹ *
+            ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z')) *
+              ENNReal.ofReal m⁻¹ := by
+      rw [ENNReal.ofReal_add (by positivity) (by positivity),
+        ENNReal.ofReal_add (by positivity) hNi, ENNReal.ofReal_mul hNi, div_eq_mul_inv,
+        ENNReal.ofReal_mul hB0, hk]
+      exact add_le_add le_rfl (mul_le_mul_left hB _)
+    have hX0 : 0 ≤ (N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N := by
+      have := hG0 z z'; positivity
+    rw [ENNReal.ofReal_mul hX0, ENNReal.ofReal_add (mul_nonneg hNi (hG0 z z')) hτN]
+    calc (ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') + ENNReal.ofReal (τ ^ 2 / N)) *
+          ENNReal.ofReal ((N : ℝ)⁻¹ * e.kPow N 2 t 0 z z' + (N : ℝ)⁻¹ + e.Bik 1 N t z z' / m) ≤
+        (ENNReal.ofReal (N : ℝ)⁻¹ * (∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) +
+          ENNReal.ofReal (τ ^ 2 / N)) *
+          (ENNReal.ofReal (N : ℝ)⁻¹ * ENNReal.ofReal (c'.kInv ε 2 t 0 z z') +
+            ENNReal.ofReal (N : ℝ)⁻¹ + (ENNReal.ofReal (N : ℝ)⁻¹ *
+              ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 2 t (-s') z z')) *
+                ENNReal.ofReal m⁻¹) :=
+          mul_le_mul' (add_le_add (hGm z z') le_rfl) hY
+      _ = _ := by
+          simp (disch := positivity) only [ENNReal.ofReal_mul]
+          ring
+  -- integrate in `z'`, then in `z`
+  have h1μ : ∫⁻ _x, (1 : ℝ≥0∞) ∂μ ≤ ENNReal.ofReal 1 := by
+    have := hP.prob
+    rw [lintegral_const, measure_univ, mul_one, ENNReal.ofReal_one]
+  have hz : ∀ z, ∫⁻ z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N) *
+      ((N : ℝ)⁻¹ * e.kPow N 2 t 0 z z' + (N : ℝ)⁻¹ + e.Bik 1 N t z z' / m)) ∂μ ≤
+      ENNReal.ofReal ((N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (2 * A * A) + (N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (2 * A) +
+        (N : ℝ)⁻¹ * (N : ℝ)⁻¹ * m⁻¹ * (2 * A * (A * m)) + τ ^ 2 / N * (N : ℝ)⁻¹ * A +
+        τ ^ 2 / N * (N : ℝ)⁻¹ * 1 + τ ^ 2 / N * (N : ℝ)⁻¹ * m⁻¹ * (m * A)) := by
+    intro z
+    refine (lintegral_mono (hpt z)).trans ?_
+    exact lintegral_add_le_ofReal ((hP.measurable_Q 2 z).const_mul _) (by positivity)
+      (by positivity)
+      (lintegral_add_le_ofReal measurable_const (by positivity) (by positivity)
+        (lintegral_add_le_ofReal ((hP.measurable_at 2 0 z).const_mul _) (by positivity)
+          (by positivity)
+          (lintegral_add_le_ofReal (((hP.measurable_G z).mul (hP.measurable_Q 2 z)).const_mul _)
+            (by positivity) (by positivity)
+            (lintegral_add_le_ofReal ((hP.measurable_G z).const_mul _) (by positivity)
+              (by positivity)
+              (lintegral_const_mul_le_ofReal (by positivity) (hP.int_G_zero z))
+              (lintegral_const_mul_le_ofReal (by positivity) (hP.int_G z)))
+            (lintegral_const_mul_le_ofReal (by positivity) (hP.int_G_k2 z)))
+          (lintegral_const_mul_le_ofReal (by positivity) (hP.int_zero z)))
+        (lintegral_const_mul_le_ofReal (by positivity) h1μ))
+      (lintegral_const_mul_le_ofReal (by positivity) (hP.int_bwd 2 (Or.inl rfl) z))
+  refine (mul_le_mul_right (hP.lintegral_outer_le hz) _).trans ?_
+  rw [primInt_natCast_sq_mul]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have e1 : (N : ℝ) ^ 2 * ((N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (2 * A * A) + (N : ℝ)⁻¹ * (N : ℝ)⁻¹ * (2 * A) +
+        (N : ℝ)⁻¹ * (N : ℝ)⁻¹ * m⁻¹ * (2 * A * (A * m)) + τ ^ 2 / N * (N : ℝ)⁻¹ * A +
+        τ ^ 2 / N * (N : ℝ)⁻¹ * 1 + τ ^ 2 / N * (N : ℝ)⁻¹ * m⁻¹ * (m * A)) =
+      4 * (A * A) + 2 * A + 2 * (τ ^ 2 * A) + τ ^ 2 := by
+    field_simp
+    ring
+  have hτ1 : τ ^ 2 ≤ 1 := pow_le_one₀ hτ0.le hP.tau_le
+  have h3 : A * (A * A) = C ^ 3 * lScale N ^ σ := by rw [← primInt_cube]; ring
+  have hAA : A ≤ A * A := le_mul_of_one_le_right hA0 hA1
+  have hAAA : A * A ≤ A * (A * A) := by nlinarith
+  rw [e1]
+  nlinarith [mul_le_mul_of_nonneg_right hτ1 hA0]
 
-/-- **Leaf: the residual majorant in expectation** (rev3 L1346-1350, `eq:two`):
+/-- **The residual majorant in expectation** (rev3 L1346-1350, `eq:two`):
 `N² E (N⁻¹ ∫_0^τ (k_2 + s k_3) + τ²/N) J ≾ m`.  Informal proof: `J ≤ (C_b m/N) ∫_0^m k_3(-s')`;
 Tonelli and `two_time_integral_long` give the rev3 display
 `m ∫_0^m ∫_0^τ ((ε+s+s')^{-2} + s (ε+s+s')^{-3}) ds ds' ≲ m ∫_0^m (ε + s')^{-1} ds' ≲ m log N`;
 the centring term `N τ² E J ≲ τ² m² log N` by the single-time bound (or `eq:bj`).
-Risk: M (as `primMaj_pos_integral`). -/
+Lean proof: as `primMaj_pos_integral` with `eNorm_jPairR_le`, `PrimIntSetting.int_G_k3` and
+`.int_bwd`: `N² E M ≤ C_b m (2A³ + τ² m A) ≤ 3 C_b m A³`. -/
 theorem primMaj_res_integral : PrimExpBound (fun β κ N => mLong β κ N)
     (fun Cb e N t z z' => ((N : ℝ)⁻¹ * e.gMaj N t z z' + tauLong e.β e.κ N ^ 2 / N) *
       e.Jik Cb N t z z') := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
+    (by positivity)
+  refine ⟨3 * Cb * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  have hN1 : 1 ≤ N := le_of_max_le_right hN
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hP := H f φ hLS N (le_of_max_le_left hN) t ht
+  dsimp only
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  set ε := cutoffScale β N with hεd
+  set τ := tauLong β κ N with hτd
+  set m := mLong β κ N with hmd
+  set A := C * lScale N ^ (σ / 3) with hAd
+  have hε := hP.eps_pos
+  have hm0 := hP.m_pos
+  have hτ0 : 0 < τ := hm0.trans_le hP.m_le
+  have hA1 := hP.one_le
+  have hA0 : 0 ≤ A := by linarith
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  have hNi : (0 : ℝ) ≤ (N : ℝ)⁻¹ := by positivity
+  have hτN : (0 : ℝ) ≤ τ ^ 2 / N := by positivity
+  have hk : ∀ j s z z', e.kPow N j t s z z' = c'.kInv ε j t s z z' :=
+    fun j s z z' => e.kPow_eq hN1 j t s z z'
+  -- `g`-majorant: `N⁻¹ ∫_0^τ (k_2 + s k_3) ≤ N⁻¹ G`
+  have hGm : ∀ z z', ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+      ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z') := by
+    intro z z'
+    have h : ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') ≤ ENNReal.ofReal (N : ℝ)⁻¹ *
+        ∫⁻ s in Set.Ioc 0 τ, ENNReal.ofReal (e.kPow N 2 t s z z' + s * e.kPow N 3 t s z z') :=
+      ofReal_mul_intervalIntegral_le (C := (N : ℝ)⁻¹) (m := τ)
+      (q := fun s => e.kPow N 2 t s z z' + s * e.kPow N 3 t s z z') hNi hτ0.le
+      (fun s hs => add_nonneg (e.kPow_nonneg N 2 t s z z')
+        (mul_nonneg hs.1.le (e.kPow_nonneg N 3 t s z z')))
+      (intervalIntegral.integral_nonneg hτ0.le fun s hs => add_nonneg
+        (e.kPow_nonneg N 2 t s z z') (mul_nonneg hs.1 (e.kPow_nonneg N 3 t s z z')))
+    simpa only [hk] using h
+  have hG0 : ∀ z z', 0 ≤ e.gMaj N t z z' := fun z z' =>
+    intervalIntegral.integral_nonneg hτ0.le fun s hs => add_nonneg
+      (e.kPow_nonneg N 2 t s z z') (mul_nonneg hs.1 (e.kPow_nonneg N 3 t s z z'))
+  have hCmN : (0 : ℝ) ≤ Cb * m / N := by positivity
+  -- the pointwise bound in `ℝ≥0∞`
+  have hpt : ∀ z z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N) *
+      e.Jik Cb N t z z') ≤
+      ENNReal.ofReal ((N : ℝ)⁻¹ * (Cb * m / N)) *
+        ((∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) *
+          (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 3 t (-s') z z'))) +
+      ENNReal.ofReal (τ ^ 2 / N * (Cb * m / N)) *
+        (∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 3 t (-s') z z')) := by
+    intro z z'
+    have hJ0 : 0 ≤ e.Jik Cb N t z z' :=
+      AvgCtx.jPair_nonneg _ hCb.le hε.le N hm0.le t z z'
+    have hJ : ENNReal.ofReal (e.Jik Cb N t z z') ≤ ENNReal.ofReal (Cb * m / N) *
+        ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 3 t (-s') z z') := by
+      have h : ‖e.Jik Cb N t z z'‖ₑ ≤ ENNReal.ofReal (Cb * m / N) * ∫⁻ s in Set.Ioc 0 m,
+          ENNReal.ofReal (if ‖c'.relPos t (-s) z z'‖ ≤ 4 * m then
+            ((ε + ‖c'.relPos t (-s) z z'‖) ^ 3)⁻¹ else 0) :=
+        c'.eNorm_jPairR_le (a := 4) hCb.le hε.le N hm0.le t z z'
+      rw [Real.eNorm_eq_ofReal hJ0] at h
+      refine h.trans (mul_le_mul_right (lintegral_mono fun s => ENNReal.ofReal_le_ofReal ?_) _)
+      split_ifs
+      · exact le_rfl
+      · exact c'.kInv_nonneg hε.le 3 t (-s) z z'
+    have hX0 : 0 ≤ (N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N := by
+      have := hG0 z z'; positivity
+    rw [ENNReal.ofReal_mul hX0, ENNReal.ofReal_add (mul_nonneg hNi (hG0 z z')) hτN]
+    calc (ENNReal.ofReal ((N : ℝ)⁻¹ * e.gMaj N t z z') + ENNReal.ofReal (τ ^ 2 / N)) *
+          ENNReal.ofReal (e.Jik Cb N t z z') ≤
+        (ENNReal.ofReal (N : ℝ)⁻¹ * (∫⁻ s in Set.Ioc 0 τ,
+            ENNReal.ofReal (c'.kInv ε 2 t s z z' + s * c'.kInv ε 3 t s z z')) +
+          ENNReal.ofReal (τ ^ 2 / N)) * (ENNReal.ofReal (Cb * m / N) *
+            ∫⁻ s' in Set.Ioc 0 m, ENNReal.ofReal (c'.kInv ε 3 t (-s') z z')) :=
+          mul_le_mul' (add_le_add (hGm z z') le_rfl) hJ
+      _ = _ := by
+          rw [ENNReal.ofReal_mul hNi, ENNReal.ofReal_mul hτN]
+          ring
+  -- integrate in `z'`, then in `z`
+  have hz : ∀ z, ∫⁻ z', ENNReal.ofReal (((N : ℝ)⁻¹ * e.gMaj N t z z' + τ ^ 2 / N) *
+      e.Jik Cb N t z z') ∂μ ≤ ENNReal.ofReal ((N : ℝ)⁻¹ * (Cb * m / N) * (2 * A * (A * A)) +
+        τ ^ 2 / N * (Cb * m / N) * (m * A)) := by
+    intro z
+    refine (lintegral_mono (hpt z)).trans ?_
+    exact lintegral_add_le_ofReal ((hP.measurable_Q 3 z).const_mul _) (by positivity)
+      (by positivity) (lintegral_const_mul_le_ofReal (by positivity) (hP.int_G_k3 z))
+      (lintegral_const_mul_le_ofReal (by positivity) (hP.int_bwd 3 (Or.inr rfl) z))
+  refine (mul_le_mul_right (hP.lintegral_outer_le hz) _).trans ?_
+  rw [primInt_natCast_sq_mul]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have e1 : (N : ℝ) ^ 2 * ((N : ℝ)⁻¹ * (Cb * m / N) * (2 * A * (A * A)) +
+      τ ^ 2 / N * (Cb * m / N) * (m * A)) = Cb * m * (2 * (A * (A * A)) + τ ^ 2 * m * A) := by
+    field_simp
+  have hτ1 := hP.tau_le
+  have hm1 : m ≤ 1 := hP.m_le.trans hτ1
+  have h1 : τ ^ 2 * m ≤ 1 := by
+    have : τ ^ 2 ≤ 1 := pow_le_one₀ hτ0.le hτ1
+    nlinarith
+  have h2 : τ ^ 2 * m * A ≤ A * (A * A) := by nlinarith
+  have h3 : A * (A * A) = C ^ 3 * lScale N ^ σ := by rw [← primInt_cube]; ring
+  rw [e1]
+  have hCbm : 0 ≤ Cb * m := by positivity
+  calc Cb * m * (2 * (A * (A * A)) + τ ^ 2 * m * A) ≤ Cb * m * (3 * (A * (A * A))) :=
+        mul_le_mul_of_nonneg_left (by linarith) hCbm
+    _ = 3 * Cb * C ^ 3 * lScale N ^ σ * m := by rw [h3]; ring
 
 end CoulombCutoff

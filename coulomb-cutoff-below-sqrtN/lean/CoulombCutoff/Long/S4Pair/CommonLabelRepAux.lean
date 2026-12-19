@@ -29,16 +29,21 @@ Helpers for `cl_pos_repeated`, `cl_vel_repeated` and `cl_vel_residual` of `Commo
   `prim_h_majorant`) through `primExp_of_pointwise`, with the integral leaves
   `primMaj_pos_integral`, `primMaj_vel_integral`, `primMaj_res_integral` (`eq:two`).
 * The triple sum `cl_res_triple`: Lemma `disjoint`, `r = 3` (`clr_triple_disjoint`), with the
-  sorried leaves `clr_res_triple_expectation` and `clr_res_triple_incident` (tuple form).
+  expectation `clr_res_triple_expectation` (`clr_lintegral_tuples_three_le₂`, `rowg_rows`,
+  `bjR_row_one`, `clr_triple_numerics`) and the incident bound `clr_res_triple_incident`
+  (`clr_incident_triple_generic`), in tuple form.
 
 Differs from the paper: the expectation bounds are stated as separate leaves, in the `≾ 1`
 form `N² E_{μ_t ⊗ μ_t} K ≤ C_σ L^σ` (D16), with `C_{ik}` written as a function of the two points
 (`PairEnv.cPairLong`); the residual pair and triple sums carry the factor `D_0 A_*` (the bound
-of `q_i + q_k` on `𝒢`) inside the kernel.
+of `q_i + q_k` on `𝒢`) inside the kernel; in `clr_res_triple_expectation` the `≼` of the row
+bounds (`eq:rowg`, `eq:bj`) is taken at `σ = κ` and the constants are absorbed by `L^κ` for
+`N ≥ N₀`.
 
 Main declarations: `clr_pair_disjoint`, `clr_repeated_of_parts`, `clr_pos_incident`,
 `clr_vel_incident`, `clr_res_generic`, `clr_res_pair`, `cl_pos_expectation`,
-`cl_vel_expectation`, `cl_res_pair_expectation`, `clr_triple_disjoint`, `cl_res_triple`.
+`cl_vel_expectation`, `cl_res_pair_expectation`, `clr_triple_disjoint`,
+`clr_res_triple_expectation`, `clr_res_triple_incident`, `cl_res_triple`.
 -/
 
 @[expose] public section
@@ -1160,7 +1165,118 @@ def CLResTripleExpStatement : Prop :=
               ∂Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
             ENNReal.ofReal (lScale N ^ (-κ) * pLong β κ N)
 
-/-- **Leaf: the expectation of the residual triple kernel** (rev3 L1343-1345; B.4.12).
+/-- **Expectation over triples with two kernels** (rev3 L1343-1345): for nonnegative jointly
+measurable kernels `F, G` with `∫ F(z, ·) dμ ≤ a` and `∫ G(z, ·) dμ ≤ b` for every `z`,
+`∑_{(i,j,k) distinct} E F(z_i, z_j) G(z_i, z_k) ≤ N³ a b` (condition on `z_i`; the two partners are
+independent; as `qr_lintegral_tuples_three_le`). -/
+theorem clr_lintegral_tuples_three_le₂ {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    [IsProbabilityMeasure μ] {N : ℕ} (F G : α → α → ℝ) (hF : Measurable (Function.uncurry F))
+    (hG : Measurable (Function.uncurry G)) (hF0 : ∀ z z', 0 ≤ F z z') {a b : ℝ≥0∞}
+    (ha : ∀ z, ∫⁻ w, ENNReal.ofReal (F z w) ∂μ ≤ a)
+    (hb : ∀ z, ∫⁻ w, ENNReal.ofReal (G z w) ∂μ ≤ b) :
+    ∑ T ∈ tuples N 3, ∫⁻ Z, ENNReal.ofReal (F (Z (T 0)) (Z (T 1)) * G (Z (T 0)) (Z (T 2)))
+        ∂Measure.pi (fun _ : Fin N => μ) ≤ (N : ℝ≥0∞) ^ 3 * (a * b) := by
+  classical
+  have hFz : ∀ z, Measurable (F z) := fun z => hF.comp measurable_prodMk_left
+  have hGz : ∀ z, Measurable (G z) := fun z => hG.comp measurable_prodMk_left
+  have hpt : ∀ T ∈ tuples N 3, ∫⁻ Z, ENNReal.ofReal (F (Z (T 0)) (Z (T 1)) * G (Z (T 0)) (Z (T 2)))
+      ∂Measure.pi (fun _ : Fin N => μ) ≤ a * b := by
+    intro T hT
+    have hinj : Function.Injective T := (Finset.mem_filter.1 hT).2
+    have h10 : T 1 ≠ T 0 := hinj.ne (by decide)
+    have h20 : T 2 ≠ T 0 := hinj.ne (by decide)
+    have h12 : T 1 ≠ T 2 := hinj.ne (by decide)
+    set g : α → (Fin N → α) → ℝ≥0∞ := fun z Z =>
+      ENNReal.ofReal (F z (Z (T 1))) * ENNReal.ofReal (G z (Z (T 2))) with hg
+    have hgm : Measurable (Function.uncurry g) := by
+      have h1 : Measurable fun q : α × (Fin N → α) => F q.1 (q.2 (T 1)) :=
+        hF.comp (measurable_fst.prodMk ((measurable_pi_apply (T 1)).comp measurable_snd))
+      have h2 : Measurable fun q : α × (Fin N → α) => G q.1 (q.2 (T 2)) :=
+        hG.comp (measurable_fst.prodMk ((measurable_pi_apply (T 2)).comp measurable_snd))
+      exact h1.ennreal_ofReal.mul h2.ennreal_ofReal
+    have e1 : ∫⁻ Z, ENNReal.ofReal (F (Z (T 0)) (Z (T 1)) * G (Z (T 0)) (Z (T 2)))
+        ∂Measure.pi (fun _ : Fin N => μ) = ∫⁻ Z, g (Z (T 0)) Z ∂Measure.pi (fun _ : Fin N => μ) :=
+      lintegral_congr fun Z => ENNReal.ofReal_mul (hF0 _ _)
+    rw [e1, lintegral_pi_centre μ (T 0) g hgm]
+    calc ∫⁻ z, ∫⁻ Z, g z (Function.update Z (T 0) z) ∂Measure.pi (fun _ : Fin N => μ) ∂μ
+        ≤ ∫⁻ _z, a * b ∂μ := by
+          refine lintegral_mono fun z => ?_
+          have e : ∀ Z : Fin N → α, g z (Function.update Z (T 0) z) =
+              ENNReal.ofReal (F z (Z (T 1))) * ENNReal.ofReal (G z (Z (T 2))) := by
+            intro Z
+            simp only [hg, Function.update_of_ne h10, Function.update_of_ne h20]
+          simp_rw [e]
+          have hFm : Measurable fun w : α => ENNReal.ofReal (F z w) := (hFz z).ennreal_ofReal
+          have hGm : Measurable fun w : α => ENNReal.ofReal (G z w) := (hGz z).ennreal_ofReal
+          have hind := ((ProbabilityTheory.iIndepFun_pi (μ := fun _ : Fin N => μ)
+            (X := fun _ => fun w : α => (ENNReal.ofReal (F z w), ENNReal.ofReal (G z w)))
+            (fun _ => (hFm.prodMk hGm).aemeasurable)).indepFun h12).comp measurable_fst
+              measurable_snd
+          have hprod := ProbabilityTheory.lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun''
+            ((hFm.comp (measurable_pi_apply (T 1))).aemeasurable)
+            ((hGm.comp (measurable_pi_apply (T 2))).aemeasurable) hind
+          refine (le_of_eq hprod).trans ?_
+          have e1 := lintegral_pi_eval μ (T 1) _ hFm
+          have e2 := lintegral_pi_eval μ (T 2) _ hGm
+          refine le_trans (le_of_eq (congrArg₂ (· * ·) e1 e2)) ?_
+          exact mul_le_mul' (ha z) (hb z)
+      _ = a * b := by simp
+  have hcard : (tuples N 3).card ≤ N ^ 3 := by
+    unfold tuples
+    refine (Finset.card_filter_le _ _).trans ?_
+    simp [Finset.card_univ]
+  calc _ ≤ ∑ T ∈ tuples N 3, a * b := Finset.sum_le_sum hpt
+    _ = ((tuples N 3).card : ℝ≥0∞) * (a * b) := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ (N : ℝ≥0∞) ^ 3 * (a * b) := by
+        gcongr
+        exact_mod_cast hcard
+
+/-- `42 + 3κ - 2γ + κ/4 + (max(0, 9y/10 - 21/10) + 7κ) - 2e ≤ -κ + a`, i.e.
+`N L^{3κ} τ² D_0 A_* m² ≤ L^{-κ} p` (rev3 L1343-1345: `42 - 3a_0 - 2e_0 + max(0, 9y/10 - 21/10) ≤ 0`
+by `e_0 ≥ 21 - 3a_*/2`, `a_0 ≥ a_*` if `y ≤ 7/3`, and `e_0 ≥ (21 + 3y)/2`, `a_0 ≥ (29y - 21)/10`
+if `y ≥ 7/3`). -/
+theorem clr_exp_triple {β κ : ℝ} (hκ : 0 ≤ κ) :
+    42 + 3 * κ - 2 * gammaExp β κ + κ / 4 + (max 0 (9 * yExp β / 10 - 21 / 10) + 7 * κ) -
+      2 * eExp β κ ≤ -κ + aExp β κ := by
+  have hg : gammaExp β κ = aZero β + 9 * κ := rfl
+  have ha : aExp β κ = aZero β + 10 * κ := rfl
+  have he : eExp β κ = eZero β + 12 * κ := rfl
+  have h2 : aStar β ≤ aZero β := le_max_left _ _
+  have h3 : (29 * yExp β - 21) / 10 ≤ aZero β := le_max_right _ _
+  have h4 : 21 - 3 * aStar β / 2 ≤ eZero β := le_max_left _ _
+  have h5 : (21 + 3 * yExp β) / 2 ≤ eZero β := le_max_right _ _
+  rw [hg, ha, he]
+  rcases le_total (9 * yExp β / 10 - 21 / 10) 0 with h | h
+  · rw [max_eq_left h]; linarith
+  · rw [max_eq_right h]; linarith
+
+/-- **Numerics of the residual triple** (rev3 L1343-1345): `N L^{3κ} τ² D_0 A_* m² ≤ L^{-κ} p`
+(`clr_exp_triple`, logarithms base `L`). -/
+theorem clr_triple_numerics {β κ : ℝ} (hκ : 0 ≤ κ) {N : ℕ} (hN : 1 ≤ N) :
+    (N : ℝ) * (lScale N ^ κ * lScale N ^ κ * lScale N ^ κ) * (tauLong β κ N * tauLong β κ N) *
+      (D0Long κ N * AStarLong β κ N) * mLong β κ N ^ 2 ≤ lScale N ^ (-κ) * pLong β κ N := by
+  obtain ⟨hx, hx1, hlN, -, -, -, hlp, hlτ, hlm, -, hlA⟩ := largecost_logs β κ hN
+  set ℓ := Real.log (lScale N) with hℓ
+  have hℓ0 : 0 ≤ ℓ := Real.log_nonneg hx1
+  have hNp : (0 : ℝ) < N := by exact_mod_cast hN
+  have hτp : 0 < tauLong β κ N := Real.rpow_pos_of_pos hx _
+  have hAp : 0 < AStarLong β κ N := Real.rpow_pos_of_pos hx _
+  have hDp : 0 < D0Long κ N := Real.rpow_pos_of_pos hx _
+  have hmp : 0 < mLong β κ N := Real.rpow_pos_of_pos hx _
+  have hpp : 0 < pLong β κ N := Real.rpow_pos_of_pos hx _
+  have hσp : 0 < lScale N ^ κ := Real.rpow_pos_of_pos hx _
+  have hcp : 0 < lScale N ^ (-κ) := Real.rpow_pos_of_pos hx _
+  have hlD : Real.log (D0Long κ N) = κ / 4 * ℓ := by unfold D0Long; rw [Real.log_rpow hx]
+  have hlσ : Real.log (lScale N ^ κ) = κ * ℓ := Real.log_rpow hx _
+  have hlc : Real.log (lScale N ^ (-κ)) = -κ * ℓ := Real.log_rpow hx _
+  refine (Real.log_le_log_iff (by positivity) (by positivity)).1 ?_
+  simp (disch := positivity) only [Real.log_mul, Real.log_pow, hlσ, hlD, hlN, hlτ, hlA, hlc,
+    hlm, hlp, Nat.cast_ofNat]
+  have h1 := mul_le_mul_of_nonneg_right (clr_exp_triple (β := β) hκ) hℓ0
+  nlinarith
+
+/-- **The expectation of the residual triple kernel** (rev3 L1343-1345; B.4.12).
 Informal proof: for distinct `i, j, k` the three points are independent; integrating `z_k`, then
 `z_j` (Tonelli, as `qr_lintegral_tuples_three_le` with two kernels),
 `E |g^τ(z_1, z_2)| J(z_1, z_3) ≤ ‖g^τ‖_{row,1} ‖J‖_{row,1}`, so the sum is
@@ -1168,9 +1284,120 @@ Informal proof: for distinct `i, j, k` the three points are independent; integra
 `N ‖g^τ‖_{row,1} ≼ τ²`; `eq:bj`: `N ‖J‖_{row,1} ≼ m²`).  Exponents: `log_L (D_0 A_* N τ² m²/p) =
 42 - 3a_0 - 2e_0 + max(0, 9y/10 - 21/10) - 44.75 κ ≤ -44.75 κ` (`e_0 ≥ 21 - 3a_*/2`, `a_0 ≥ a_*` for
 `y ≤ 7/3`; `e_0 ≥ (21 + 3y)/2`, `a_0 ≥ (29y - 21)/10` for `y > 7/3`), so with `σ = κ` the bound is
-`≤ L^{-κ} p` for `N ≥ N₀`.  Risk: M (Tonelli over triples with two kernels; exponent arithmetic). -/
+`≤ L^{-κ} p` for `N ≥ N₀`.
+Lean proof: `clr_lintegral_tuples_three_le₂` with the row bounds `rowg_rows` (`l = τ`, `σ = κ`;
+`|g^τ| ≤ |P^τ| + τ|B^τ| + |g^τ|`) and `bjR_row_one` (`a = 4`, `σ = κ`; `J ≤ B + J`), the constants
+absorbed by `|C| ≤ L^κ` (`eventually_le_lScale_rpow`) and `clr_triple_numerics`. -/
 theorem clr_res_triple_expectation : CLResTripleExpStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨K, -, hset⟩ := bjR_setting ω T β c κ W n fin ϕ Cg hLD χ
+  obtain ⟨Cr, Nr, Hr⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD κ hκ
+  obtain ⟨Cj, Nj, Hj⟩ := bjR_row_one 4 (by norm_num) ω T β c κ W n fin ϕ Cg hLD χ hD.profile
+    Cb hCb κ hκ
+  obtain ⟨Nc, hNc⟩ := eventually_le_lScale_rpow (|Cr| * |Cj|) hκ
+  refine ⟨max (max (max Nr Nj) Nc) 3, fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNr, hNj⟩, hNc'⟩, hN3⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  obtain ⟨hprob, -, -⟩ := hset f φ hLS N hS.two_le t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
+  set L := lScale N with hL
+  set τ := tauLong β κ N with hτ
+  set m := mLong β κ N with hm
+  set a0 : ℝ := D0Long κ N * AStarLong β κ N with ha0
+  have hL0 : 0 < L := lScale_pos' hN1
+  have hτ0 : 0 ≤ τ := (clr_tau_mem hD hS.two_le).1
+  have hm0 : 0 < m := mLong_pos' β κ hN1
+  have hε0 : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have ha00 : 0 ≤ a0 := mul_nonneg (Real.rpow_pos_of_pos hL0 _).le (Real.rpow_pos_of_pos hL0 _).le
+  have hLκ : 0 < L ^ κ := Real.rpow_pos_of_pos hL0 κ
+  have hJ0 : ∀ z z', 0 ≤ e.Jik Cb N t z z' := fun z z' =>
+    AvgCtx.jPair_nonneg _ hCb.le hε0.le N hm0.le t z z'
+  have hB0 : ∀ z z', 0 ≤ e.Bik Cb N t z z' := fun z z' =>
+    AvgCtx.bPair_nonneg _ hCb.le hε0.le N hm0.le t z z'
+  -- the row bound of `|g^τ|`
+  set H : Phase → Phase → ℝ := fun z z' =>
+    |e.primP N τ t z z'| + τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖ with hH
+  have hrow : ENNReal.ofReal (N : ℝ) * rowNormQ 1 μ H ≤
+      ENNReal.ofReal (Cr * L ^ κ * (τ * τ)) := (Hr f φ N Kε hS hNr t ht τ (Or.inr rfl)).1
+  have hFa : ∀ z, ∫⁻ w, ENNReal.ofReal ‖e.gP N τ t z w‖ ∂μ ≤ rowNormQ 1 μ H := by
+    intro z
+    calc ∫⁻ w, ENNReal.ofReal ‖e.gP N τ t z w‖ ∂μ ≤ ∫⁻ w, ‖H z w‖ₑ ∂μ := by
+          refine lintegral_mono fun w => ?_
+          have h1 : 0 ≤ |e.primP N τ t z w| + τ * |e.primB N τ t z w| := by positivity
+          have h0 : 0 ≤ H z w := by
+            show 0 ≤ |e.primP N τ t z w| + τ * |e.primB N τ t z w| + ‖e.gP N τ t z w‖
+            positivity
+          rw [Real.eNorm_of_nonneg h0]
+          refine ENNReal.ofReal_le_ofReal ?_
+          show ‖e.gP N τ t z w‖ ≤ |e.primP N τ t z w| + τ * |e.primB N τ t z w| + ‖e.gP N τ t z w‖
+          linarith
+      _ ≤ eLpNorm (fun w => H z w) 1 μ := by
+          by_cases hmeas : AEStronglyMeasurable (fun w => H z w) μ
+          · exact (eLpNorm_one_eq_lintegral_eNorm hmeas).ge
+          · rw [eLpNorm_of_not_aestronglyMeasurable hmeas]
+            exact le_top
+      _ ≤ ⨆ z, eLpNorm (fun w => H z w) 1 μ := le_iSup (fun z => eLpNorm (fun w => H z w) 1 μ) z
+      _ ≤ rowNormQ 1 μ H := le_max_left _ _
+  have hNa : (N : ℝ≥0∞) * rowNormQ 1 μ H ≤ ENNReal.ofReal (|Cr| * L ^ κ * (τ * τ)) := by
+    rw [← ENNReal.ofReal_natCast]
+    exact hrow.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hLκ.le) (mul_nonneg hτ0 hτ0)))
+  -- the row bound of `D_0 A_* J`
+  have hGb : ∀ z, (N : ℝ≥0∞) * ∫⁻ w, ENNReal.ofReal (a0 * e.Jik Cb N t z w) ∂μ ≤
+      ENNReal.ofReal a0 * ENNReal.ofReal (|Cj| * L ^ κ * m ^ 2) := by
+    intro z
+    have h1 : (N : ℝ≥0∞) * ∫⁻ w, ‖e.Bik Cb N t z w + e.Jik Cb N t z w‖ₑ ∂μ ≤
+        ENNReal.ofReal (Cj * L ^ κ * m ^ 2) := Hj f φ hLS N hNj t ht z
+    have e2 : ∫⁻ w, ENNReal.ofReal (a0 * e.Jik Cb N t z w) ∂μ =
+        ENNReal.ofReal a0 * ∫⁻ w, ENNReal.ofReal (e.Jik Cb N t z w) ∂μ := by
+      rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      exact lintegral_congr fun w => ENNReal.ofReal_mul ha00
+    have h3 : ∫⁻ w, ENNReal.ofReal (e.Jik Cb N t z w) ∂μ ≤
+        ∫⁻ w, ‖e.Bik Cb N t z w + e.Jik Cb N t z w‖ₑ ∂μ := by
+      refine lintegral_mono fun w => ?_
+      rw [Real.eNorm_of_nonneg (add_nonneg (hB0 z w) (hJ0 z w))]
+      exact ENNReal.ofReal_le_ofReal (le_add_of_nonneg_left (hB0 z w))
+    rw [e2, mul_left_comm]
+    gcongr
+    refine (mul_le_mul' le_rfl h3).trans (h1.trans (ENNReal.ofReal_le_ofReal ?_))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLκ.le)
+      (sq_nonneg _)
+  set b : ℝ≥0∞ := ⨆ z, ∫⁻ w, ENNReal.ofReal (a0 * e.Jik Cb N t z w) ∂μ with hb
+  have hNb : (N : ℝ≥0∞) * b ≤ ENNReal.ofReal a0 * ENNReal.ofReal (|Cj| * L ^ κ * m ^ 2) := by
+    rw [hb, ENNReal.mul_iSup]
+    exact iSup_le hGb
+  have hFm : Measurable (Function.uncurry fun z z' : Phase => ‖e.gP N τ t z z'‖) :=
+    (clr_gP_measurable hD hS ht).norm
+  have hGm : Measurable (Function.uncurry fun z z' : Phase => a0 * e.Jik Cb N t z z') :=
+    (clr_Jik_measurable hS Cb t).const_mul a0
+  have hmain := clr_lintegral_tuples_three_le₂ (N := N) μ (fun z z' => ‖e.gP N τ t z z'‖)
+    (fun z z' => a0 * e.Jik Cb N t z z') hFm hGm (fun _ _ => norm_nonneg _) hFa
+    (fun z => le_iSup (fun z => ∫⁻ w, ENNReal.ofReal (a0 * e.Jik Cb N t z w) ∂μ) z)
+  refine hmain.trans ?_
+  have hreal : (N : ℝ) * ((|Cr| * L ^ κ * (τ * τ)) * (a0 * (|Cj| * L ^ κ * m ^ 2))) ≤
+      L ^ (-κ) * pLong β κ N := by
+    calc (N : ℝ) * ((|Cr| * L ^ κ * (τ * τ)) * (a0 * (|Cj| * L ^ κ * m ^ 2)))
+        = (|Cr| * |Cj|) * ((N : ℝ) * L ^ κ * L ^ κ * (τ * τ) * a0 * m ^ 2) := by ring
+      _ ≤ L ^ κ * ((N : ℝ) * L ^ κ * L ^ κ * (τ * τ) * a0 * m ^ 2) :=
+          mul_le_mul_of_nonneg_right (hNc N hNc') (by positivity)
+      _ = (N : ℝ) * (L ^ κ * L ^ κ * L ^ κ) * (τ * τ) * a0 * m ^ 2 := by ring
+      _ ≤ L ^ (-κ) * pLong β κ N := clr_triple_numerics hκ.le hN1
+  calc (N : ℝ≥0∞) ^ 3 * (rowNormQ 1 μ H * b)
+      = (N : ℝ≥0∞) * (((N : ℝ≥0∞) * rowNormQ 1 μ H) * ((N : ℝ≥0∞) * b)) := by ring
+    _ ≤ (N : ℝ≥0∞) * (ENNReal.ofReal (|Cr| * L ^ κ * (τ * τ)) *
+        (ENNReal.ofReal a0 * ENNReal.ofReal (|Cj| * L ^ κ * m ^ 2))) := by gcongr
+    _ = ENNReal.ofReal ((N : ℝ) * ((|Cr| * L ^ κ * (τ * τ)) * (a0 * (|Cj| * L ^ κ * m ^ 2)))) := by
+        have hX : 0 ≤ |Cr| * L ^ κ * (τ * τ) := by positivity
+        rw [← ENNReal.ofReal_mul ha00, ← ENNReal.ofReal_mul hX, ← ENNReal.ofReal_natCast,
+          ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+    _ ≤ ENNReal.ofReal (L ^ (-κ) * pLong β κ N) := ENNReal.ofReal_le_ofReal hreal
 
 /-- The incident sums of the residual triple kernel, in tuple form (all ordered triples of
 distinct labels containing `a`). -/
@@ -1182,20 +1409,286 @@ def CLResTripleIncStatement : Prop :=
           (D0Long e.κ N * AStarLong e.β e.κ N * e.Jik Cb N t (Zn (I 0)) (Zn (I 2)))) ≤
       CA * lScale N ^ (-c₁)
 
-/-- **Leaf: the incident sums of the residual triple kernel** (rev3 L1343-1345, L1360-1361;
+/-- Deterministic incident bound for the triple kernel `w_a w_b w_c F_{ab} D_{ac}`: if the
+row-and-column sums of `F ≥ 0` and the row sums of the symmetric `D ≥ 0` at labels with `w > 0` are
+`≤ R`, `≤ Q`, the sum over the ordered triples of distinct labels containing `i` is `≤ 3 R Q`
+(`i` in the first, second or third place; sum the free partner first; `0 ≤ w ≤ 1`). -/
+theorem clr_incident_triple_generic {N : ℕ} (w : Fin N → ℝ) (F D : Fin N → Fin N → ℝ)
+    {R Q : ℝ} (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∀ i, w i ≤ 1) (hF0 : ∀ a b, 0 ≤ F a b)
+    (hD0 : ∀ a b, 0 ≤ D a b) (hDs : ∀ a b, D a b = D b a) (hR : 0 ≤ R) (hQ : 0 ≤ Q)
+    (hrow : ∀ a, 0 < w a → ∑ b ∈ Finset.univ.erase a, (F a b + F b a) ≤ R)
+    (hDrow : ∀ a, 0 < w a → ∑ b ∈ Finset.univ.erase a, D a b ≤ Q) (i : Fin N) :
+    ∑ T ∈ (tuples N 3).filter (fun I => ∃ b, I b = i),
+      w (T 0) * w (T 1) * w (T 2) * (F (T 0) (T 1) * D (T 0) (T 2)) ≤ 3 * (R * Q) := by
+  classical
+  set f : Fin N → Fin N → ℝ := fun a b => if a = b then 0 else F a b with hf
+  set d : Fin N → Fin N → ℝ := fun a b => if a = b then 0 else D a b with hd
+  have hf0 : ∀ a b, 0 ≤ f a b := fun a b => by
+    simp only [hf]; split_ifs
+    · exact le_rfl
+    · exact hF0 a b
+  have hd0 : ∀ a b, 0 ≤ d a b := fun a b => by
+    simp only [hd]; split_ifs
+    · exact le_rfl
+    · exact hD0 a b
+  have hsplit : ∀ (g : Fin N → ℝ) (a : Fin N), g a = 0 →
+      ∑ b, g b = ∑ b ∈ Finset.univ.erase a, g b := fun g a h => by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a), h, zero_add]
+  have hfrow : ∀ a, 0 < w a → ∑ b, f a b ≤ R := by
+    intro a hpos
+    rw [hsplit (f a) a (by simp [hf])]
+    refine le_trans (Finset.sum_le_sum fun b hb => ?_) (hrow a hpos)
+    have hba : a ≠ b := (Finset.ne_of_mem_erase hb).symm
+    simp only [hf, hba, ↓reduceIte]
+    linarith [hF0 b a]
+  have hfcol : ∀ a, 0 < w a → ∑ b, f b a ≤ R := by
+    intro a hpos
+    rw [hsplit (fun b => f b a) a (by simp [hf])]
+    refine le_trans (Finset.sum_le_sum fun b hb => ?_) (hrow a hpos)
+    have hba : b ≠ a := Finset.ne_of_mem_erase hb
+    simp only [hf, hba, ↓reduceIte]
+    linarith [hF0 a b]
+  have hdrow : ∀ a, 0 < w a → ∑ b, d a b ≤ Q := by
+    intro a hpos
+    rw [hsplit (d a) a (by simp [hd])]
+    refine le_trans (le_of_eq (Finset.sum_congr rfl fun b hb => ?_)) (hDrow a hpos)
+    have hba : a ≠ b := (Finset.ne_of_mem_erase hb).symm
+    simp only [hd, hba, ↓reduceIte]
+  have hds : ∀ a b, d a b = d b a := fun a b => by
+    simp only [hd]
+    by_cases h : a = b
+    · subst h; rfl
+    · simp [h, Ne.symm h, hDs a b]
+  have hww : ∀ a b c, w a * w b * w c ≤ 1 := fun a b c =>
+    (mul_le_mul ((mul_le_mul (hw1 a) (hw1 b) (hw0 b) zero_le_one).trans (one_mul 1).le) (hw1 c)
+      (hw0 c) zero_le_one).trans (one_mul 1).le
+  set κ3 : Fin N → Fin N → Fin N → ℝ := fun a b c => w a * w b * w c * (f a b * d a c) with hκ3
+  have hκ0 : ∀ a b c, 0 ≤ κ3 a b c := fun a b c =>
+    mul_nonneg (mul_nonneg (mul_nonneg (hw0 a) (hw0 b)) (hw0 c)) (mul_nonneg (hf0 a b) (hd0 a c))
+  have hκle : ∀ a b c, κ3 a b c ≤ f a b * d a c := fun a b c =>
+    mul_le_of_le_one_left (mul_nonneg (hf0 a b) (hd0 a c)) (hww a b c)
+  have hκw : ∀ a b c, w a = 0 ∨ w b = 0 ∨ w c = 0 → κ3 a b c = 0 := by
+    intro a b c h
+    simp only [hκ3]
+    rcases h with h | h | h <;> rw [h] <;> ring
+  -- the tuple form
+  rw [Finset.sum_filter]
+  have e0 : ∀ T ∈ tuples N 3, (if ∃ b, T b = i then
+      w (T 0) * w (T 1) * w (T 2) * (F (T 0) (T 1) * D (T 0) (T 2)) else 0) =
+      (fun a b c => if a = i ∨ b = i ∨ c = i then κ3 a b c else 0) (T 0) (T 1) (T 2) := by
+    intro T hT
+    have hinj : Function.Injective T := (Finset.mem_filter.1 hT).2
+    have h01 : T 0 ≠ T 1 := hinj.ne (by decide)
+    have h02 : T 0 ≠ T 2 := hinj.ne (by decide)
+    simp only [exists_fin_three_iff, hκ3, hf, hd, h01, h02, ↓reduceIte]
+  rw [Finset.sum_congr rfl e0,
+    sum_tuples_three (fun a b c => if a = i ∨ b = i ∨ c = i then κ3 a b c else 0)]
+  have hg : ∀ a b c, 0 ≤ (if a = i ∨ b = i ∨ c = i then κ3 a b c else 0) := by
+    intro a b c
+    split_ifs
+    · exact hκ0 a b c
+    · exact le_rfl
+  have hpt : ∀ a b c, (if a = i ∨ b = i ∨ c = i then κ3 a b c else 0) ≤
+      (if a = i then κ3 a b c else 0) + (if b = i then κ3 a b c else 0) +
+        (if c = i then κ3 a b c else 0) := by
+    intro a b c
+    have := hκ0 a b c
+    split_ifs <;> first | linarith | (exfalso; tauto)
+  have e1 : ∑ a, ∑ b, ∑ c, (if a = i then κ3 a b c else 0) = ∑ b, ∑ c, κ3 i b c := by
+    rw [Finset.sum_eq_single i (fun a _ ha => by simp [ha])
+      (fun h => absurd (Finset.mem_univ i) h)]
+    simp
+  have e2 : ∑ a, ∑ b, ∑ c, (if b = i then κ3 a b c else 0) = ∑ a, ∑ c, κ3 a i c := by
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_eq_single i (fun b _ hb => by simp [hb])
+      (fun h => absurd (Finset.mem_univ i) h)]
+    simp
+  have e3 : ∑ a, ∑ b, ∑ c, (if c = i then κ3 a b c else 0) = ∑ a, ∑ b, κ3 a b i := by
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    rw [Finset.sum_eq_single i (fun c _ hc => by simp [hc])
+      (fun h => absurd (Finset.mem_univ i) h)]
+    simp
+  -- the three positions
+  have b1 : ∑ b, ∑ c, κ3 i b c ≤ R * Q := by
+    rcases (hw0 i).eq_or_lt with h0 | hpos
+    · rw [Finset.sum_eq_zero fun b _ => Finset.sum_eq_zero fun c _ =>
+        hκw i b c (Or.inl h0.symm)]
+      exact mul_nonneg hR hQ
+    · calc ∑ b, ∑ c, κ3 i b c ≤ ∑ b, ∑ c, f i b * d i c :=
+            Finset.sum_le_sum fun b _ => Finset.sum_le_sum fun c _ => hκle i b c
+        _ = (∑ b, f i b) * ∑ c, d i c := by rw [Finset.sum_mul_sum]
+        _ ≤ R * Q := mul_le_mul (hfrow i hpos) (hdrow i hpos)
+            (Finset.sum_nonneg fun c _ => hd0 i c) hR
+  have b2 : ∑ a, ∑ c, κ3 a i c ≤ R * Q := by
+    rcases (hw0 i).eq_or_lt with h0 | hpos
+    · rw [Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun c _ =>
+        hκw a i c (Or.inr (Or.inl h0.symm))]
+      exact mul_nonneg hR hQ
+    · have ha : ∀ a, ∑ c, κ3 a i c ≤ f a i * Q := by
+        intro a
+        rcases (hw0 a).eq_or_lt with ha0 | hapos
+        · rw [Finset.sum_eq_zero fun c _ => hκw a i c (Or.inl ha0.symm)]
+          exact mul_nonneg (hf0 a i) hQ
+        · calc ∑ c, κ3 a i c ≤ ∑ c, f a i * d a c := Finset.sum_le_sum fun c _ => hκle a i c
+            _ = f a i * ∑ c, d a c := by rw [Finset.mul_sum]
+            _ ≤ f a i * Q := mul_le_mul_of_nonneg_left (hdrow a hapos) (hf0 a i)
+      calc ∑ a, ∑ c, κ3 a i c ≤ ∑ a, f a i * Q := Finset.sum_le_sum fun a _ => ha a
+        _ = (∑ a, f a i) * Q := by rw [Finset.sum_mul]
+        _ ≤ R * Q := mul_le_mul_of_nonneg_right (hfcol i hpos) hQ
+  have b3 : ∑ a, ∑ b, κ3 a b i ≤ R * Q := by
+    rcases (hw0 i).eq_or_lt with h0 | hpos
+    · rw [Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ =>
+        hκw a b i (Or.inr (Or.inr h0.symm))]
+      exact mul_nonneg hR hQ
+    · have ha : ∀ a, ∑ b, κ3 a b i ≤ R * d a i := by
+        intro a
+        rcases (hw0 a).eq_or_lt with ha0 | hapos
+        · rw [Finset.sum_eq_zero fun b _ => hκw a b i (Or.inl ha0.symm)]
+          exact mul_nonneg hR (hd0 a i)
+        · calc ∑ b, κ3 a b i ≤ ∑ b, f a b * d a i := Finset.sum_le_sum fun b _ => hκle a b i
+            _ = (∑ b, f a b) * d a i := by rw [Finset.sum_mul]
+            _ ≤ R * d a i := mul_le_mul_of_nonneg_right (hfrow a hapos) (hd0 a i)
+      calc ∑ a, ∑ b, κ3 a b i ≤ ∑ a, R * d a i := Finset.sum_le_sum fun a _ => ha a
+        _ = R * ∑ a, d i a := by rw [← Finset.mul_sum]; simp only [hds _ i]
+        _ ≤ R * Q := mul_le_mul_of_nonneg_left (hdrow i hpos) hR
+  calc ∑ a, ∑ b ∈ Finset.univ.erase a, ∑ c ∈ (Finset.univ.erase a).erase b,
+        (if a = i ∨ b = i ∨ c = i then κ3 a b c else 0)
+      ≤ ∑ a, ∑ b, ∑ c, (if a = i ∨ b = i ∨ c = i then κ3 a b c else 0) := by
+        refine Finset.sum_le_sum fun a _ => ?_
+        calc _ ≤ ∑ b ∈ Finset.univ.erase a, ∑ c,
+              (if a = i ∨ b = i ∨ c = i then κ3 a b c else 0) :=
+            Finset.sum_le_sum fun b _ => Finset.sum_le_sum_of_subset_of_nonneg
+              ((Finset.erase_subset _ _).trans (Finset.erase_subset _ _)) (fun c _ _ => hg a b c)
+          _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
+              (fun b _ _ => Finset.sum_nonneg fun c _ => hg a b c)
+    _ ≤ ∑ a, ∑ b, ∑ c, ((if a = i then κ3 a b c else 0) + (if b = i then κ3 a b c else 0) +
+        (if c = i then κ3 a b c else 0)) :=
+        Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => Finset.sum_le_sum fun c _ =>
+          hpt a b c
+    _ = ∑ b, ∑ c, κ3 i b c + ∑ a, ∑ c, κ3 a i c + ∑ a, ∑ b, κ3 a b i := by
+        simp only [Finset.sum_add_distrib, e1, e2, e3]
+    _ ≤ R * Q + R * Q + R * Q := add_le_add (add_le_add b1 b2) b3
+    _ = 3 * (R * Q) := by ring
+
+/-- **The incident sums of the residual triple kernel** (rev3 L1343-1345, L1360-1361;
 B.4.12).  Informal proof: as `clr_res_pair_incident` (`active_and_omission_long` at `σ₀ = κ/16`,
 a maximal row-good set): a triple containing `a` has `a` as `i`, `j` or `k`; with
 `R = C_A L^{σ₀} D_0 τ M` (row and column sums of `|g^τ|` at labels with `w > 0`) and
 `J_b = C_A L^{σ₀} D_0 A_* m²/ε` (row sums of `J`, `J` symmetric) each of the three partial sums is
 `≤ D_0 A_* R J_b` (sum the free partner first), so the incident sum is
 `≤ 3 D_0 A_* R J_b ≤ 3 C_A² L^{-κ/8}` by `cl_res_numerics` (`A_* ≤ M_1`).
-Risk: M (tuple bookkeeping as `qr_incident_three`/`tuple3_row`; the analytic input exists). -/
+Lean proof: the deterministic bound `clr_incident_triple_generic` with the inputs of
+`clr_res_pair_incident`. -/
 theorem clr_res_triple_incident : CLResTripleIncStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hβ := hD.β_mem
+  have hκ := hD.κ_mem.1
+  obtain ⟨cA, -, HA⟩ := active_and_omission_long ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hσ₀ : (0 : ℝ) < κ / 16 := by positivity
+  refine ⟨κ / 8, by positivity, fun Cb hCb σ hσ => ?_⟩
+  obtain ⟨_, HA⟩ := HA Cb hCb (κ / 16) hσ₀
+  refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨CAa, Na, HA⟩ := HA A hA C₁ C₂ hC₁
+  refine ⟨3 * (|CAa| * |CAa|), max Na 1, fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨hNa, hN1⟩ := hN
+  refine le_trans (measure_mono ?_) (HA f φ N Kε hS hNa t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  rintro Z ⟨hO, hZ⟩
+  refine ⟨hO, fun hAct => hZ fun i => ?_⟩
+  obtain ⟨𝒢, h𝒢⟩ := clr_exists_maximalRowGood e hN1 t Z (κ / 16)
+  obtain ⟨-, -, hrowA, -⟩ := hAct 𝒢 h𝒢
+  -- scales
+  set L := lScale N with hLd
+  have hL1 : 1 ≤ L := lScale_one_le hN1
+  have hL0 : 0 < L := by linarith
+  have hm : 0 < mLong β κ N := mLong_pos' β κ hN1
+  have hε : 0 < cutoffScale β N := cutoffScale_pos' β hN1
+  have hLσ : 0 ≤ L ^ (κ / 16) := Real.rpow_nonneg hL0.le _
+  have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg hL0.le _
+  have hM : 0 ≤ MLong β N := by unfold MLong cutoffScale; positivity
+  have hτ : 0 ≤ tauLong β κ N := Real.rpow_nonneg hL0.le _
+  have hAs : 0 ≤ AStarLong β κ N := Real.rpow_nonneg hL0.le _
+  have hM1 : 0 ≤ M1Long β N := Real.rpow_nonneg hL0.le _
+  obtain ⟨hAM, -, -, -⟩ := cl_res_scales hβ hD.κ_mem hN1
+  have hJ0 : ∀ z z', 0 ≤ e.Jik Cb N t z z' := fun z z' =>
+    AvgCtx.jPair_nonneg _ hCb.le hε.le N hm.le t z z'
+  set Jb : ℝ := |CAa| * L ^ (κ / 16) *
+    (D0Long κ N * AStarLong β κ N * mLong β κ N ^ 2 / cutoffScale β N) with hJbd
+  set Q : ℝ := D0Long κ N * AStarLong β κ N * Jb with hQd
+  have hQ0 : 0 ≤ Q := by positivity
+  have hJQ : ∀ a b, a ≠ b → 0 < e.weight N t Z a →
+      D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z a) (Z b) ≤ Q := by
+    intro a b hab hpos
+    have h1 : e.Jik Cb N t (Z a) (Z b) ≤ ∑ k ∈ Finset.univ.erase a, e.Jik Cb N t (Z a) (Z k) :=
+      Finset.single_le_sum (f := fun k => e.Jik Cb N t (Z a) (Z k)) (fun k _ => hJ0 _ _)
+        (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ _⟩)
+    have h2 : e.Ji Cb N t Z a ≤ _ := (hrowA a hpos).2.2.2
+    have h3 : ∑ k ∈ Finset.univ.erase a, e.Jik Cb N t (Z a) (Z k) ≤ Jb :=
+      h2.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ)
+        (by positivity))
+    exact mul_le_mul_of_nonneg_left (h1.trans h3) (by positivity)
+  set R : ℝ := |CAa| * L ^ (κ / 16) * (D0Long κ N * tauLong β κ N * MLong β N) with hRd
+  have hR0 : 0 ≤ R := by positivity
+  have hw : ∀ i, 0 ≤ e.weight N t Z i ∧ e.weight N t Z i ≤ 1 := fun i =>
+    hD.profile.mem_Icc_fixedCore _
+  have hDrow : ∀ a, 0 < e.weight N t Z a → ∑ b ∈ Finset.univ.erase a,
+      D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z a) (Z b) ≤ Q := by
+    intro a hpos
+    rw [← Finset.mul_sum]
+    have h2 : e.Ji Cb N t Z a ≤ _ := (hrowA a hpos).2.2.2
+    have h3 : ∑ k ∈ Finset.univ.erase a, e.Jik Cb N t (Z a) (Z k) ≤ Jb :=
+      h2.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ)
+        (by positivity))
+    exact mul_le_mul_of_nonneg_left h3 (by positivity)
+  have hgen := clr_incident_triple_generic (fun a => e.weight N t Z a)
+    (fun a b => ‖e.gP N (tauLong β κ N) t (Z a) (Z b)‖)
+    (fun a b => D0Long κ N * AStarLong β κ N * e.Jik Cb N t (Z a) (Z b))
+    (fun a => (hw a).1) (fun a => (hw a).2) (fun _ _ => norm_nonneg _)
+    (fun _ _ => mul_nonneg (by positivity) (hJ0 _ _))
+    (fun a b => by
+      show D0Long κ N * AStarLong β κ N * e.sctx.jPair Cb (cutoffScale β N) N (mLong β κ N) t
+        (Z a) (Z b) = D0Long κ N * AStarLong β κ N * e.sctx.jPair Cb (cutoffScale β N) N
+          (mLong β κ N) t (Z b) (Z a)
+      rw [AvgCtx.jPair_symm])
+    hR0 hQ0
+    (fun a hpos => ((hrowA a hpos).1).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hLσ) (by positivity)))
+    hDrow i
+  refine hgen.trans ?_
+  suffices hRQ : R * Q ≤ |CAa| * |CAa| * L ^ (-(κ / 8)) by linarith
+  -- numerics
+  have hσ8 : κ / 16 ≤ κ / 8 := by linarith
+  have hnum := cl_res_numerics hβ hκ hN1 hσ8
+  have hLσ1 : 1 ≤ L ^ (κ / 16) := Real.one_le_rpow hL1 hσ₀.le
+  set X : ℝ := (D0Long κ N * tauLong β κ N * MLong β N) *
+    (D0Long κ N * AStarLong β κ N * mLong β κ N ^ 2 / cutoffScale β N) *
+    (D0Long κ N * M1Long β N) with hX
+  have hX0 : 0 ≤ X := by positivity
+  have e1 : R * Q ≤ |CAa| * |CAa| * (L ^ (κ / 16) * L ^ (κ / 16) * X) := by
+    have : R * Q = |CAa| * |CAa| * (L ^ (κ / 16) * L ^ (κ / 16) *
+        ((D0Long κ N * tauLong β κ N * MLong β N) *
+          (D0Long κ N * AStarLong β κ N * mLong β κ N ^ 2 / cutoffScale β N) *
+          (D0Long κ N * AStarLong β κ N))) := by
+      rw [hRd, hQd, hJbd]; ring
+    rw [this]
+    refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity))
+      (by positivity)
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hAM hD0) (by positivity)
+  refine e1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+  calc L ^ (κ / 16) * L ^ (κ / 16) * X ≤
+      L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) * X := by
+        have h1 : L ^ (κ / 16) * L ^ (κ / 16) ≤ L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) :=
+          le_mul_of_one_le_right (by positivity) hLσ1
+        have h2 : L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) ≤
+            L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) * L ^ (κ / 16) :=
+          le_mul_of_one_le_right (by positivity) hLσ1
+        exact mul_le_mul_of_nonneg_right (h1.trans h2) hX0
+    _ ≤ L ^ (-(κ / 8)) := hnum
 
 /-- rev3 L1343-1345, L1360-1361 (B.4.12): Lemma `disjoint`, `r = 3` (`clr_triple_disjoint` at
-`c₁ = κ`, `c₂ = c_I/2`) with the expectation leaf `clr_res_triple_expectation` and the incident leaf
-`clr_res_triple_incident` (joined by `each_paramExc_union`, as `clr_repeated_of_parts`). -/
+`c₁ = κ`, `c₂ = c_I/2`) with the expectation bound `clr_res_triple_expectation` and the incident
+bound `clr_res_triple_incident` (joined by `each_paramExc_union`, as `clr_repeated_of_parts`). -/
 theorem cl_res_triple : CLResTripleStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
   have hLD : LongData ω T β c κ W n fin ϕ Cg :=
