@@ -371,3 +371,16 @@ the paper takes its comparison constant large. Not reported as false. To be sett
 reference flow restarted at `a` is `O(Hη)` on a window of length `L_J ≲ H` (then the zones match
 for C_c large) and how `C_c` is chosen by the consumers in ProofPaths; restate with
 `∃ C_c₀, ∀ C_c ≥ C_c₀` if needed.
+
+### 2026-12-19 — §5 `impulse_pair_dom` caveat settled: aux statements restated (orchestrator, B.5.9)
+
+Verdict of the §5 prover: the deviation of the actual path from the reference flow restarted at `a`
+is `O(Hη)` (`|e_j(s)| ≤ C_e Hη`, `C_e = (1+2Lp)C_s max(T,1)`), so the near zone sits inside the
+very-slow zone iff `C_c ≥ 1 + 2C_e`. Counter-scenario (global scale, `C_c = 1`, `C_s` large: a pair
+at reference distance 2η kicked by fast third particles into a slow close passage) shows the
+non-frozen `ImpulsePairDomStatement` and `ImpulseBelowVDetStatement` false for small `C_c`; the
+frozen `ImpulseBelowVFixedStatement` (∀ C_c ≥ 1) is believed true. Restatement (authorised, both
+statements written this session): `∃ Cv Ck Cdom, Cc ≤ Cv ∧ … ¬ VerySlow Z₀ Cv …`; new leaf
+`SlowPartnersHalfTwoStatement` (∀ Cv ≥ Cc: partners at `C_c` with a very slow encounter at `C_v`
+number ≤ `C_c ℳ/2` w.h.p.); `impulse_below_V_fixed` = marks at `C_c` + half-two at `(C_c, C_v)`.
+Frozen statements unchanged.
