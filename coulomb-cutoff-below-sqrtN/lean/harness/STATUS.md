@@ -4,6 +4,11 @@ Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infra
 Counts: 145 open sorry declarations, 2243 proved, 317 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
+Resume notes (2026-12-19, session 3, Stage B Phase 3 checkpoint):
+- Headline theorems (MainTheoremLong: long_main, paths, log_correction, visits, fluct) rest on 23 sorry leaves (sorry_leaves.py on fluct_holds ∪ visits_holds): §4 Prop 5 — adiff_P_lipschitz, adiff_path_bound, pairtotal_hQ_opNorm, shell_grad_long, int_R_small, weightDeriv_abs_long, weight_row_sum_long, wd_exponent_gap, PairEnv.measGN_score_neg, smla2_* (7); §5 Prop 6 — impulse_pair_dom (caveat, DEVLOG 2026-12-19), slow_kernel_bounds, partner_excluded, partner_impulse_one, paths_far_impulse_det, paths_bootstrap_det; §7 — fluct_correction (the ψ-generic S4Pair layer, harness/notes/repeat_plan/PLAN.md). §6 and the rest of §7 are sorry-free.
+- Off the headline paths (still to prove before Phase 4): Infra (Osgood, FournierGuillin, Sobolev, Khintchine, VP/SolutionOn), S1Intro (Bias, DataCriterion, DataExamples, DiracSobolev, FluctDefs, ManyTests, Remark2i/2ii/8/9, VisitCorollary), S2Law (Cayley, Disjoint, Remark7), S4Pair/Cap, S5Paths (LowMid, Partner), S6Visits/Sharpness (eq:lower).
+- Parallel S4Pair agents compile only their own files; the orchestrator regenerates downstream S4Pair oleans at a quiet moment (statements unchanged, so stale timestamps are harmless meanwhile).
+
 Resume notes (2026-12-17, session 3, Stage B Phase 3 checkpoint):
 - MILESTONE: rev3 Theorem 1 (`long_main_of_pieces`) has 0 sorry leaves given Props 5 and 6; `long_deduction`, `return_from_g_to_f`, `vacuum_estimate`, `referenceDensity_bounds`, `vp_bounds_long`, `transfer_g` proved.
 - Prop 5 (`log_correction_of_pieces`): 21 leaves (§3: rowsBPlus_core, quadrows_bound, H_row_bound, transfer_through_change; §4: adiff_* x3, taylor_dzero_score, rowg_measurable_HDg, Bi_ei_small, taylor_remainder_bound, replace_bound, position_common_label, common_label_long, pairtotal_bound, dot_weight_long, active_and_omission_long, P0_sub_long_le, rows_abs_bound, conditional_second_moment, int_R_small).
