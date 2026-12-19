@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S6Visits.Cylinders
 public import CoulombCutoff.Long.S6Visits.Flux
 public import CoulombCutoff.Long.S6Visits.FluxFree
 public import CoulombCutoff.Long.S6Visits.RefBound
+public import CoulombCutoff.Long.S6Visits.CylGeomAux
 
 /-!
 # The geometric computation of the cylinder probabilities (rev3 §6.1, auxiliary)
@@ -35,9 +36,9 @@ Differs from the paper: the cost of the ends is computed from the pointwise boun
 since `g` itself is transported exactly by the characteristics (no comparison with `f` here; that
 is `sum_cylinder_prob_transfer`).
 
-Proof status: `cylinder_trim`, `cylJ_bounds`, `cylGeom_interval`, `cylGeom_large`,
-`cylGeom_small` and the arithmetic lemmas are proved; the leaves are `cylCore_transport`
-(risk H), `cylEnds_row_le` (risk M) and `cylJ_slow` (risk M).
+Proof status: all declarations of this file are proved. `cylCore_transport` rests on the leaves
+of `CylGeomAux.lean`: `cylPair_flat_eq`, `cylFlat_lintegral_eq` (via `cylAxis_lintegral`) and
+`refDensity_transport_sub_le` (risk M each).
 
 Main declarations: `cylPairProb`, `cylCore`, `cylEnds`, `cylJ`, `cylFlux`, `cylCore_transport`,
 `cylEnds_row_le`, `cylJ_slow`, `cylinder_trim`, `cylGeom_interval`, `cylGeom_large`,
@@ -85,24 +86,25 @@ theorem cylJ_zero (g : ℝ → Phase → ℝ) (t : ℝ) :
   ext q
   simp only [norm_nonneg, ↓reduceIte]
 
-/-! ### Leaves -/
+/-! ### The untrimmed cylinder -/
 
-/-- **Leaf: the untrimmed cylinder** (rev3 L2091-2104; B.6.4): for `t ≥ 0`, `0 ≤ l ≤ 1`,
+/-- **The untrimmed cylinder** (rev3 L2091-2104; B.6.4): for `t ≥ 0`, `0 ≤ l ≤ 1`,
 `t + l ≤ T`, `0 ≤ ρ ≤ 1`, `c_v > 0`,
 `|(μ_t ⊗ μ_t){cylCore c_v ρ l} - π ρ² ∫_t^{t+l} J^{c_v}_g| ≤ C ρ² (l + ρ) cylFlux W t l`.
 
-Informal proof (the paper's): for fixed `(x, v, v')`, `|u| ≥ c_v`, write `x' = x + s u + w`,
-`w ⊥ u` (volume element `|u| ds dw`, `s ∈ [0, l]`, `|w| ≤ ρ`). Transport both densities to time
-`t + s`: `g_t(x, v) = g_{t+s}(φ_{t+s,t}(x, v))` with `φ_{t+s,t}(x, v) = (x + sv, v) + O(s)`
-(bounded field), and likewise `g_t(x + su + w, v') = g_{t+s}(x + sv + w, v') + O(s)`; then
-replace `x + sv + w` by `x + sv` (`|w| ≤ ρ`). By `|∇g_τ| ≤ C W_τ` (`eq:score`) and the local
-comparability of `W_τ ≍ W(x - τv, v)` (`weight_bound`, Harnack), the product error is
-`≤ C (s + ρ) W_{t+s}(x + sv, v) W_{t+s}(x + sv, v')`. Change variables `X = x + sv`: the main
-term is `π ρ² ∫_0^l J^{c_v}_g(t + s) ds` and the error is `C (l + ρ) π ρ² ∫_t^{t+l} ∫ |u| W_s W_s`,
-bounded by `cylFlux` via `W_s ≤ C W(x - sv, v)`. Mathlib: an orthonormal frame for `u^⊥`
-(reflection as in `cylSet_ball_volume_le`), `MeasurePreserving` of linear isometries, the area
-`π ρ²` of a disc (`EuclideanSpace.volume_ball`), Tonelli/Fubini (`lintegral_prod`,
-`integral_prod`). Risk: H (change of variables in `ℝ³ × ℝ` and the transport estimate). -/
+Proof: in the flat coordinates `p = (v, v', y, X)`, `x = X - s_* v`, `x' = x + y`
+(`cylPair_flat_eq`), the probability is
+`A = ∫_{cylFlatSet} g_t(X - s_* v, v) g_t(X - s_* v + y, v')`.
+Transport (`refDensity_transport_sub_le`, `|y + s_* u| ≤ ρ`) and `g_τ ≤ C W(x - τv, v)`
+(`refDensity_free_le`) give `|A - B| ≤ E` (`cylFlat_sandwich`), with
+`B = ∫_{cylFlatSet} g_{t+s_*}(X, v) g_{t+s_*}(X, v')` and
+`E = ∫_{cylFlatSet} 4 C₀² (l + ρ) W(X - (t+s_*)v, v) W(X - (t+s_*)v', v')`. Integrating over the
+axis of the cylinder (`cylFlat_lintegral_eq`), `B = π ρ² ∫_t^{t+l} J^{c_v}_g` (`cylFlat_main`) and
+`E ≤ π ρ² 4 C₀² (l + ρ) cylFlux W t l` (`cylFlat_err`).
+
+Differs from the paper: the paper transports `f` and compares with `g` (`O(H + ε + N^{-1})`); here
+`g` is transported exactly along the characteristics, so the error is `O(l + ρ)`, and the
+comparison runs in `[0, ∞]` (`A ≤ B + E`, `B ≤ A + E`). -/
 theorem cylCore_transport :
     ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
     LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
@@ -112,46 +114,131 @@ theorem cylCore_transport :
       |cylPairProb (referenceDensity ϕ Cg W fin φ N) t (cylCore cv ρ l) -
           Real.pi * ρ ^ 2 * ∫ s in Set.Icc t (t + l), cylJ (referenceDensity ϕ Cg W fin φ N) cv s| ≤
         C * ρ ^ 2 * (l + ρ) * cylFlux W t l := by
-  sorry
+  intro ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Ca, hCa, hfree⟩ := refDensity_free_le ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Cd, hCd, hsub⟩ := refDensity_transport_sub_le ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨K, -, hb⟩ := visitRef_bounds ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Cb, Cσ, Csα, hrb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  set C₀ : ℝ := Ca + Cd with hC₀
+  have hC₀0 : 0 ≤ C₀ := by positivity
+  refine ⟨Real.pi * (4 * C₀ ^ 2), by positivity,
+    fun f φ hsol N hN t l ρ cv ht hl hl1 htl hρ hρ1 hcv => ?_⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  obtain ⟨hgc1, -, hg3⟩ := hrb f hsol.solution hsol.initial φ hsol.characteristic N hN
+  have hgc : Continuous (fun q : ℝ × Phase => g q.1 q.2) := hgc1.continuous
+  have hWc : Continuous W := hD.datum.W_contDiff.continuous
+  have hWp := hD.datum.W_pos
+  have hgt : Continuous (g t) := (hg3 t ⟨by linarith, by linarith⟩).1.continuous
+  have htT : t ∈ Set.Icc (0 : ℝ) T := ⟨ht, by linarith⟩
+  have hprob : IsProbabilityMeasure (vlasovMeasure g t) := (hb f φ hsol N hN t htT).1
+  -- the two bounds with the common constant `C₀`
+  have hfr : ∀ τ ∈ Set.Icc (0 : ℝ) T, ∀ X v : Pos,
+      0 ≤ g τ (X, v) ∧ g τ (X, v) ≤ C₀ * W (X - τ • v, v) := by
+    intro τ hτ X v
+    obtain ⟨h1, h2⟩ := hfree f φ hsol N hN τ hτ X v
+    exact ⟨h1, h2.trans (mul_le_mul_of_nonneg_right (by linarith) (hWp _).le)⟩
+  have hsb : ∀ s, 0 ≤ s → s ≤ 1 → t + s ≤ T → ∀ X v w : Pos, ‖w‖ ≤ 1 →
+      |g t (X - s • v + w, v) - g (t + s) (X, v)| ≤ C₀ * (s + ‖w‖) * W (X - (t + s) • v, v) := by
+    intro s hs0 hs1 hts X v w hw
+    refine (hsub f φ hsol N hN t s ht hs0 hs1 hts X v w hw).trans ?_
+    have h0 : 0 ≤ (s + ‖w‖) * W (X - (t + s) • v, v) := by
+      have := hWp (X - (t + s) • v, v); positivity
+    calc Cd * (s + ‖w‖) * W (X - (t + s) • v, v) = Cd * ((s + ‖w‖) * W (X - (t + s) • v, v)) := by
+          ring
+      _ ≤ C₀ * ((s + ‖w‖) * W (X - (t + s) • v, v)) :=
+          mul_le_mul_of_nonneg_right (by linarith) h0
+      _ = _ := by ring
+  clear_value g
+  clear hg3 hgc1 hrb hfree hsub hb
+  -- the flat integrands
+  have hsp := cylFlatS_measurable
+  obtain ⟨Φb, hΦb⟩ : ∃ Φb : ℝ → Pos × Pos × Pos → ENNReal, ∀ s q, Φb s q =
+      ENNReal.ofReal (g (t + s) (q.1, q.2.1)) * ENNReal.ofReal (g (t + s) (q.1, q.2.2)) :=
+    ⟨_, fun _ _ => rfl⟩
+  obtain ⟨Φe, hΦe⟩ : ∃ Φe : ℝ → Pos × Pos × Pos → ENNReal, ∀ s q, Φe s q =
+      ENNReal.ofReal (4 * C₀ ^ 2 * (l + ρ) * (W (q.1 - (t + s) • q.2.1, q.2.1) *
+        W (q.1 - (t + s) • q.2.2, q.2.2))) := ⟨_, fun _ _ => rfl⟩
+  obtain ⟨aF, haF⟩ : ∃ aF : Pos × Pos × Pos × Pos → ENNReal, ∀ p, aF p =
+      ENNReal.ofReal (g t (p.2.2.2 - cylFlatS p • p.1, p.1)) *
+        ENNReal.ofReal (g t (p.2.2.2 - cylFlatS p • p.1 + p.2.2.1, p.2.1)) := ⟨_, fun _ => rfl⟩
+  have hΦbm : Measurable (Function.uncurry Φb) := by
+    have e : Function.uncurry Φb = fun x : ℝ × (Pos × Pos × Pos) =>
+        ENNReal.ofReal (g (t + x.1) (x.2.1, x.2.2.1)) *
+          ENNReal.ofReal (g (t + x.1) (x.2.1, x.2.2.2)) := funext fun x => hΦb x.1 x.2
+    rw [e]; fun_prop
+  have hΦem : Measurable (Function.uncurry Φe) := by
+    have e : Function.uncurry Φe = fun x : ℝ × (Pos × Pos × Pos) =>
+        ENNReal.ofReal (4 * C₀ ^ 2 * (l + ρ) * (W (x.2.1 - (t + x.1) • x.2.2.1, x.2.2.1) *
+          W (x.2.1 - (t + x.1) • x.2.2.2, x.2.2.2))) := funext fun x => hΦe x.1 x.2
+    rw [e]; fun_prop
+  have haFm : Measurable aF := by
+    rw [show aF = _ from funext haF]; fun_prop
+  have hbFm : Measurable
+      (fun p : Pos × Pos × Pos × Pos => Φb (cylFlatS p) (p.2.2.2, p.1, p.2.1)) := by
+    have e : (fun p : Pos × Pos × Pos × Pos => Φb (cylFlatS p) (p.2.2.2, p.1, p.2.1)) =
+        fun p => ENNReal.ofReal (g (t + cylFlatS p) (p.2.2.2, p.1)) *
+          ENNReal.ofReal (g (t + cylFlatS p) (p.2.2.2, p.2.1)) := funext fun p => hΦb _ _
+    rw [e]; fun_prop
+  -- the sandwich, the main term and the error term
+  obtain ⟨hAB, hBA⟩ := cylFlat_sandwich (cv := cv) hWp hC₀0 ht hl1 htl hρ1 hfr hsb haF
+    (bF := fun p => Φb (cylFlatS p) (p.2.2.2, p.1, p.2.1)) (fun p => hΦb _ _)
+    (eF := fun p => Φe (cylFlatS p) (p.2.2.2, p.1, p.2.1)) (fun p => hΦe _ _) haFm hbFm
+  have hBJ := cylFlat_main (l := l) hcv hρ hΦbm hΦb
+    (fun τ hτ z => (hfr τ ⟨by linarith [hτ.1], by linarith [hτ.2]⟩ z.1 z.2).1)
+  have hEle := cylFlat_err hWc (K₀ := 4 * C₀ ^ 2 * (l + ρ)) (l := l) (by positivity) hcv hρ hΦem
+    hΦe
+  have hPA : (vlasovMeasure g t).prod (vlasovMeasure g t)
+      {p : Phase × Phase | cylCore cv ρ l p.1 p.2} =
+      ∫⁻ p, (cylFlatSet cv ρ l).indicator aF p := by
+    rw [show aF = _ from funext haF]
+    exact cylPair_flat_eq hgt cv ρ l
+  set A := ∫⁻ p, (cylFlatSet cv ρ l).indicator aF p with hAdef
+  set B := ∫⁻ p, (cylFlatSet cv ρ l).indicator
+    (fun p => Φb (cylFlatS p) (p.2.2.2, p.1, p.2.1)) p with hBdef
+  set E := ∫⁻ p, (cylFlatSet cv ρ l).indicator
+    (fun p => Φe (cylFlatS p) (p.2.2.2, p.1, p.2.1)) p with hEdef
+  set Jl := ∫⁻ τ in Set.Icc t (t + l), ∫⁻ q : Pos × Pos × Pos,
+    ENNReal.ofReal (if cv ≤ ‖q.2.1 - q.2.2‖ then
+      ‖q.2.1 - q.2.2‖ * g τ (q.1, q.2.1) * g τ (q.1, q.2.2) else 0) with hJl
+  set Fl := ∫⁻ τ in Set.Icc t (t + l), ∫⁻ q : Pos × Pos × Pos,
+    ENNReal.ofReal (visitFluxFree W τ q) with hFl
+  -- finiteness
+  have hFlfin : Fl < ⊤ := by
+    refine lt_of_le_of_lt (lintegral_mono_set (Set.Icc_subset_Icc ht htl)) ?_
+    exact flux_free_lintegral_lt_top hD.datum hD.time_pos
+  have hAfin : A ≠ ⊤ := by rw [← hPA]; exact measure_ne_top _ _
+  have hRfin : ENNReal.ofReal (Real.pi * ρ ^ 2) * (ENNReal.ofReal (4 * C₀ ^ 2 * (l + ρ)) * Fl)
+      ≠ ⊤ := (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hFlfin)).ne
+  have hEfin : E ≠ ⊤ := ne_top_of_le_ne_top hRfin hEle
+  have hBfin : B ≠ ⊤ := ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hAfin, hEfin⟩) hBA
+  -- back to real numbers
+  have hP : cylPairProb g t (cylCore cv ρ l) = A.toReal := by
+    unfold cylPairProb
+    rw [Measure.real, hPA]
+  have hJ : ∫ s in Set.Icc t (t + l), cylJ g cv s = Jl.toReal :=
+    cylJ_setIntegral_eq_toReal cv hgc hWc hWp ht htl hfr hFlfin
+  have hF : cylFlux W t l = Fl.toReal := flux_setIntegral_eq_toReal hWc hWp t (t + l) hFlfin.ne
+  have r1 : A.toReal ≤ B.toReal + E.toReal := by
+    rw [← ENNReal.toReal_add hBfin hEfin]
+    exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hBfin, hEfin⟩) hAB
+  have r2 : B.toReal ≤ A.toReal + E.toReal := by
+    rw [← ENNReal.toReal_add hAfin hEfin]
+    exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hAfin, hEfin⟩) hBA
+  have r3 : B.toReal = Real.pi * ρ ^ 2 * Jl.toReal := by
+    rw [hBJ, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+  have r4 : E.toReal ≤ Real.pi * ρ ^ 2 * (4 * C₀ ^ 2 * (l + ρ) * Fl.toReal) := by
+    refine (ENNReal.toReal_mono hRfin hEle).trans (le_of_eq ?_)
+    rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity),
+      ENNReal.toReal_ofReal (by positivity)]
+  rw [hP, hJ, hF, abs_le]
+  have e : Real.pi * (4 * C₀ ^ 2) * ρ ^ 2 * (l + ρ) * Fl.toReal =
+      Real.pi * ρ ^ 2 * (4 * C₀ ^ 2 * (l + ρ) * Fl.toReal) := by ring
+  rw [e]
+  constructor <;> linarith
 
-/-- **Leaf: the ends of the cylinder, row bound** (rev3 L2094-2097; B.6.4): for every `z`,
-`μ_s{z' : cylEnds c_v C₂ H η ε ρ l z z'} ≤ C ρ² C₂ (Hη + εη)`.
 
-Informal proof: `g_s ≤ K ⟨v'⟩^{-n}` (`visitRef_bounds`). For fixed `v'` (`|u| ≥ c_v > 0`) the
-`x'`-section consists of two solid cylinders of radius `ρ` and axial length `2 b(u) |u|`
-(`s_* = (x' - x)·u/|u|²`), of volume `≤ 4π ρ² b(u) |u| = 4π ρ² C₂ (Hη + εη/|u|)`. Integrate
-against `K ⟨v'⟩^{-n}`: `∫ ⟨v'⟩^{-n} dv' < ∞` (`n > 3`) and
-`sup_v ∫ ⟨v'⟩^{-n}/|v - v'| dv' ≤ ∫_{B(v,1)} |v - v'|^{-1} + ∫ ⟨v'⟩^{-n} < ∞` (the paper's
-"`∫ W_t(x', v')/|v - v'| dv'` is uniformly bounded"). Mathlib: the box bound of
-`cylSet_ball_volume_le` (reflection to `e₀`), `integrable_rpow_neg_one_add_norm_sq`-type
-integrability of `|v'|^{-1}` near `0` in `ℝ³`. Risk: M. -/
-theorem cylEnds_row_le :
-    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
-    LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
-    ∀ N : ℕ, 2 ≤ N → ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z : Phase,
-    ∀ cv C₂ H η ε ρ l : ℝ, 0 < cv → 0 ≤ C₂ → 0 ≤ H → 0 ≤ η → 0 ≤ ε → 0 ≤ ρ →
-      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) s {z' | cylEnds cv C₂ H η ε ρ l z z'} ≤
-        ENNReal.ofReal (C * ρ ^ 2 * C₂ * (H * η + ε * η)) := by
-  sorry
-
-/-- **Leaf: the slow velocities** (rev3 L2103-2104; B.6.4): for `[t, t + l] ⊆ [0, T]`, `c_v ≥ 0`,
-`|∫_t^{t+l} J^{c_v}_g - ∫_t^{t+l} J^0_g| ≤ C l c_v⁴` ("omitting the slow velocities in the flux
-costs `O_D(η⁴)` by the phase density bound").
-
-Informal proof: the difference is `-∫_t^{t+l} ∫ 1_{|u| < c_v} |u| g_s(x, v) g_s(x, v')`
-(Fubini on `[t, t+l] × ℝ⁹`, the integrands being dominated by the free flux, `cylJ_bounds`);
-bound `|u| < c_v`, `g_s(x, v') ≤ K` (`visitRef_bounds`), integrate `v'` over `B(v, c_v)`
-(volume `(4π/3) c_v³`) and `(x, v)` against `g_s` (mass one). Risk: M. -/
-theorem cylJ_slow :
-    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
-    LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
-    ∀ N : ℕ, 2 ≤ N → ∀ t l cv : ℝ, 0 ≤ t → 0 ≤ l → t + l ≤ T → 0 ≤ cv →
-      |(∫ s in Set.Icc t (t + l), cylJ (referenceDensity ϕ Cg W fin φ N) cv s) -
-          ∫ s in Set.Icc t (t + l), cylJ (referenceDensity ϕ Cg W fin φ N) 0 s| ≤
-        C * l * cv ^ 4 := by
-  sorry
 
 /-! ### Measurability and the flux -/
 
@@ -293,7 +380,89 @@ theorem cylJ_bounds :
   · rw [integral_const_mul, integral_prod _ hΦi']
     rfl
 
+/-- **The slow velocities** (rev3 L2103-2104; B.6.4): for `[t, t + l] ⊆ [0, T]`, `c_v ≥ 0`,
+`|∫_t^{t+l} J^{c_v}_g - ∫_t^{t+l} J^0_g| ≤ C l c_v⁴` ("omitting the slow velocities in the flux
+costs `O_D(η⁴)` by the phase density bound").
+
+Proof: at each time `s` the difference of the integrands is the slow part
+`1_{|u| < c_v} |u| g_s(x, v) g_s(x, v') ≤ c_v K g_s(x, v) 1_{B(v, c_v)}(v')` (`g_s ≤ K`,
+`visitRef_bounds`), of integral `≤ K c_v⁴ |B₁|` (`cylJ_sub_abs_le`; this holds whether or not the
+Bochner integrals `J^{c_v}_g(s)`, `J^0_g(s)` converge); integrate over `[t, t + l]` (both
+integrable, `cylJ_bounds`). Differs from the paper: no Fubini in time is needed. -/
+theorem cylJ_slow :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ N : ℕ, 2 ≤ N → ∀ t l cv : ℝ, 0 ≤ t → 0 ≤ l → t + l ≤ T → 0 ≤ cv →
+      |(∫ s in Set.Icc t (t + l), cylJ (referenceDensity ϕ Cg W fin φ N) cv s) -
+          ∫ s in Set.Icc t (t + l), cylJ (referenceDensity ϕ Cg W fin φ N) 0 s| ≤
+        C * l * cv ^ 4 := by
+  intro ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨K, hK, hb⟩ := visitRef_bounds ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨K₂, -, hJ⟩ := cylJ_bounds ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨Cb, Cσ, Csα, hrb⟩ := referenceDensity_bounds hD.sign hD.time_pos hD.datum hD.mollifier
+    hD.mollifierConstant
+  set V : ℝ := (volume (Metric.ball (0 : Pos) 1)).toReal with hV
+  have hV0 : 0 ≤ V := ENNReal.toReal_nonneg
+  refine ⟨K * V, by positivity, fun f φ hsol N hN t l cv ht hl htl hcv => ?_⟩
+  set g := referenceDensity ϕ Cg W fin φ N with hg
+  obtain ⟨-, -, hg3⟩ := hrb f hsol.solution hsol.initial φ hsol.characteristic N hN
+  have hsub : Set.Icc t (t + l) ⊆ Set.Icc (0 : ℝ) T := Set.Icc_subset_Icc ht htl
+  have hpt : ∀ s ∈ Set.Icc t (t + l), ‖cylJ g cv s - cylJ g 0 s‖ ≤ K * cv ^ 4 * V := by
+    intro s hs
+    have hsT := hsub hs
+    obtain ⟨hprob, hbd⟩ := hb f φ hsol N hN s hsT
+    have hs' : s ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [hsT.1], by linarith [hsT.2]⟩
+    have hcont := (hg3 s hs').1.continuous
+    have hmass : ∫⁻ z, ENNReal.ofReal (g s z) ≤ 1 := by
+      have h1 := hprob.measure_univ
+      unfold vlasovMeasure at h1
+      rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at h1
+      exact h1.le
+    have hgK : ∀ z, g s z ≤ K := fun z =>
+      (hbd z).2.trans (mul_le_of_le_one_right hK.le (Real.rpow_le_one_of_one_le_of_nonpos
+        (one_le_angleBr _) (by linarith [hD.datum.n_gt])))
+    rw [Real.norm_eq_abs]
+    exact cylJ_sub_abs_le hcont.measurable (fun z => (hbd z).1) hgK hmass hcv
+  have hI := ((hJ f φ hsol N hN cv).1).mono_set hsub
+  have hI0 := ((hJ f φ hsol N hN 0).1).mono_set hsub
+  rw [← integral_sub hI hI0, ← Real.norm_eq_abs]
+  refine (norm_setIntegral_le_of_norm_le_const measure_Icc_lt_top hpt).trans (le_of_eq ?_)
+  rw [Measure.real, Real.volume_Icc, ENNReal.toReal_ofReal (by linarith)]
+  ring
+
 /-! ### The ends of the cylinder -/
+
+/-- **The ends of the cylinder, row bound** (rev3 L2094-2097; B.6.4): for every `z`,
+`μ_s{z' : cylEnds c_v C₂ H η ε ρ l z z'} ≤ C ρ² C₂ (Hη + εη)`.
+
+Informal proof: `g_s ≤ K ⟨v'⟩^{-n}` (`visitRef_bounds`). For fixed `v'` (`|u| ≥ c_v > 0`) the
+`x'`-section consists of two solid cylinders of radius `ρ` and axial length `2 b(u) |u|`
+(`s_* = (x' - x)·u/|u|²`), of volume `≤ 4π ρ² b(u) |u| = 4π ρ² C₂ (Hη + εη/|u|)`. Integrate
+against `K ⟨v'⟩^{-n}`: `∫ ⟨v'⟩^{-n} dv' < ∞` (`n > 3`) and
+`sup_v ∫ ⟨v'⟩^{-n}/|v - v'| dv' ≤ ∫_{B(v,1)} |v - v'|^{-1} + ∫ ⟨v'⟩^{-n} < ∞` (the paper's
+"`∫ W_t(x', v')/|v - v'| dv'` is uniformly bounded").
+Proof: `cylEnds_row_withDensity_le` (the box of
+`cylSlab_volume_le` gives `8 b(u) |u| ρ²` per end instead of `2π ρ² b(u) |u|`). -/
+theorem cylEnds_row_le :
+    ∀ ω T β c κ : ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ,
+    LongData ω T β c κ W n fin ϕ Cg → ∃ C : ℝ, 0 ≤ C ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, LongSolution ω T β c fin f φ →
+    ∀ N : ℕ, 2 ≤ N → ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z : Phase,
+    ∀ cv C₂ H η ε ρ l : ℝ, 0 < cv → 0 ≤ C₂ → 0 ≤ H → 0 ≤ η → 0 ≤ ε → 0 ≤ ρ →
+      vlasovMeasure (referenceDensity ϕ Cg W fin φ N) s {z' | cylEnds cv C₂ H η ε ρ l z z'} ≤
+        ENNReal.ofReal (C * ρ ^ 2 * C₂ * (H * η + ε * η)) := by
+  intro ω T β c κ W n fin ϕ Cg hD
+  obtain ⟨K, hK, hb⟩ := visitRef_bounds ω T β c κ W n fin ϕ Cg hD
+  have hn := hD.datum.n_gt
+  have hI0 : 0 ≤ ∫ w : Pos, angleBr w ^ (-n) :=
+    integral_nonneg fun w => by unfold angleBr; positivity
+  refine ⟨16 * K * (2 * Real.pi + ∫ w : Pos, angleBr w ^ (-n)), by positivity,
+    fun f φ hsol N hN s hs z cv C₂ H η ε ρ l hcv hC₂ hH hη hε hρ => ?_⟩
+  have hbd := (hb f φ hsol N hN s hs).2
+  have hS : MeasurableSet {z' | cylEnds cv C₂ H η ε ρ l z z'} :=
+    measurable_prodMk_left (cylEnds_measurableSet cv C₂ H η ε ρ l)
+  exact cylEnds_row_withDensity_le hn hK.le (fun z' => (hbd z').2) z l hcv hC₂ hH hη hε hρ hS
 
 /-- **Changing the ends of the cylinder** (rev3 L2094-2097; B.6.4): with `r = ε + σ C₂ H η ≥ 0`,
 `|m^σ(t, l) - (μ_t ⊗ μ_t){cylCore (C₁η) r l}| ≤ C r² (Hη + εη)`.
