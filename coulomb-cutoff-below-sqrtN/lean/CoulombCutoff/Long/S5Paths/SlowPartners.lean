@@ -30,7 +30,8 @@ the time integral and kept there; `C` of the kernel is the comparison constant `
 are made explicit (the start is reached before the stop).
 
 Main declarations: `slowKernel`, `slowEvent`, `slow_partners_local`, `slow_partners_global` (leaves), `slow_partners_excluded`,
-`slow_kernel_bounds`, `impulseEvent`, `impulse_below_V_fixed` (leaf), `impulse_below_V`.
+`slow_kernel_bounds`, `impulseEvent`, `impulse_below_V_det`, `impulse_below_V_marks`,
+`slow_partners_half` (leaves), `impulse_below_V_fixed`, `impulse_below_V`.
 The union over the `O(N²)` starts and `eq:transfer` are `initialLaw_scale_union`
 (`SlowPartnersAux`).
 -/
@@ -580,9 +581,188 @@ def ImpulseBelowVFixedStatement : Prop :=
               PathData N) Cc U H a LJ ts Z₀ i} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
-/-- rev3 L1790-1798 (B.5.9), leaf; see `ImpulseBelowVFixedStatement` (risk H). -/
-theorem impulse_below_V_fixed : ImpulseBelowVFixedStatement := by
+/-- `j` has a *very slow encounter* at the start `a` (rev3 L1752-1756; the filter of `slowEvent`):
+some `k ≠ j` with `d(z_j, z_k) ≤ C_c S` and `min_J |x_s(z_j) - x_s(z_k)| ≤ C_c H η`. -/
+def PathData.VerySlow {N : ℕ} (pd : PathData N) (Z₀ : Config N) (Cc U H a LJ : ℝ) (j : Fin N) :
+    Prop :=
+  ∃ k, k ≠ j ∧
+    phaseDist (pd.Φ a Z₀ j) (pd.Φ a Z₀ k) ≤ Cc * (rangeOf pd.β).Sslow pd.β N H U ∧
+    ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+      ‖refPos pd.φ a s (pd.Φ a Z₀ j) - refPos pd.φ a s (pd.Φ a Z₀ k)‖ ≤ Cc * H * etaScale pd.β N
+
+/-- The absolute impulse of `G/N` received by `j` on `[a, min(a + L_J, ts)]` from third particles
+at relative speed `< V` (the sum in `impulseEvent`, rev3 L1790-1798). -/
+noncomputable def PathData.impulseBelowV {N : ℕ} (pd : PathData N) (Z₀ : Config N)
+    (U H a LJ ts : ℝ) (j : Fin N) : ℝ :=
+  ∑ k ∈ Finset.univ.erase j,
+    ∫ s in a..(min (a + LJ) ts),
+      if ‖(pd.Φ s Z₀ j).2 - (pd.Φ s Z₀ k).2‖ < (rangeOf pd.β).Vcut N H U then
+        (N : ℝ)⁻¹ * ‖pd.Kε ((pd.Φ s Z₀ j).1 - (pd.Φ s Z₀ k).1) -
+          farKernelLong pd.χ pd.Kε ((rangeOf pd.β).bsc N)
+            ((pd.Φ s Z₀ j).1 - (pd.Φ s Z₀ k).1)‖ else 0
+
+/-- Row sum `∑_{k ≠ j} B(z_j, z_k)` of the kernel `slowKernel` (comparison constant `Ck`) at the
+marks `Z` (rev3 L1773-1780). -/
+noncomputable def slowRowSum (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (N : ℕ) (a LJ H U Ck : ℝ)
+    (Z : Config N) (j : Fin N) : ℝ :=
+  ∑ k ∈ Finset.univ.erase j, slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U)
+    ((rangeOf β).Sslow β N H U) ((rangeOf β).bsc N) Ck (Z j) (Z k)
+
+/-- **Domination by the kernel `B`** (rev3 L1776-1786; B.5.9; deterministic leaf, risk H): there
+are a kernel constant `C_k ≥ 1` and `C_dom > 0` such that up to the stop, for every possible
+partner `j` of `i` without a very slow encounter, the impulse below `V` is at most `C_dom` times the
+row sum of `slowKernel` (constant `C_k`) at the marks `Φ_a(Z₀)`.
+
+Informal proof: up to the stop, `|ė_j| ≲ η` (`BeforeStop`: `d(Z_j, Z̄_j) ≤ C_s η`, and the
+reference flow is Lipschitz in the mark on `[0, T]`), so `|e_j(s)| ≲ η s ≲ H η` on `J`
+(`L_J ≤ H`, or `H = 1`, `L_J = T` globally).  On the support `|x| ≤ b` of `G = K_ε - K_far`,
+`|G(x)| ≲ (ε + |x|)⁻²` (`IsCutoffKernel`, `farKernelLong`).  Actual distances `≥ C' H η`:
+`|Y_s| ≤ |x| + O(Hη) ≤ C_k b` and `(ε + |x|)⁻² ≲ (Hη + |Y_s|)⁻²`, the first term of `B` (time
+integral, `1_{Hη ≤ b}` as there is nothing to bound if `Hη > b`).  Actual distances `< C' H η`:
+no very slow encounter gives `d(z_j, z_k) ≥ C_c S ≫ H η`, the relative speed at contact is
+comparable to `d(z_j, z_k)` (reference flow over `J`), `< V` gives `d(z_j, z_k) ≤ C_k V`, and
+contacts are sustained approaches (`contact_speed_stable`), so `impulse_of_speed` bounds the impulse
+of the `O(1)` contacts of the pair by `C η²/max(S, d)`, the second term of `B`. -/
+def ImpulseBelowVDetStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∃ Ck Cdom : ℝ, 1 ≤ Ck ∧ 0 < Cdom ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ U H a LJ ts : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ts ≤ T →
+    ∀ Z₀ : Config N,
+      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+        B Cs ts Z₀ →
+    ∀ i j : Fin N,
+      j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).partners
+        Z₀ Cc U H a LJ i →
+      ¬ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).VerySlow
+        Z₀ Cc U H a LJ j →
+      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).impulseBelowV
+          Z₀ U H a LJ ts j ≤
+        Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j
+
+/-- rev3 L1776-1786 (B.5.9), deterministic leaf; see `ImpulseBelowVDetStatement` (risk H). -/
+theorem impulse_below_V_det : ImpulseBelowVDetStatement := by
   sorry
+
+/-- **Large kernel row sums are rare** (rev3 L1786-1803; B.5.9; probabilistic leaf, risk M):
+for any kernel constant `C_k ≥ 1` and `C_dom > 0`, up to the stop, at a fixed start `(U, H, a)`, more
+than `C_c ℳ/2` possible partners `j` of some `i` with `C_dom ∑_{k ≠ j} B(z_j, z_k) > C_c L^{-δ/4} ξ`
+(marks `z = Φ_a(Z₀)`) occur with `initialLaw`-measure `≤ C N^{-D}`.
+
+Informal proof: by `eq:transfer` (`transfer_g`, `λ(a) ≤ B p` up to the stop) pass to the product
+of the reference law `μ = g_a dz` at the cost `e^{B p}`.  `slow_kernel_bounds` (constant `C_k`)
+gives `N sup ∫ B dμ ≲ H b + N H³ η⁴ V³` and `‖B‖_∞ ≲ (N H η²)⁻¹ + η²/S`, both `O(L^{-δ} ξ)`
+(numerology B.5.12), so `H' = C_dom L^{δ/2} B/(C_c ξ)` satisfies `0 ≤ H' ≤ 1` and
+`N sup ∫ H' dμ ≲ L^{-δ/2}` for `N ≥ N₀`; `H'` is symmetric and measurable.  Lemma `delete`
+(symmetric, `delete_lemma_symmetric`, `θ = δ/168` so that `N^θ = L^{δ/4}`, `P_* = C_c ℳ/(2 C)`,
+`ℳ ≥ L^{4.5} ≥ N^θ`) leaves every retained centre with full row sum `≤ L^{δ/4}`, i.e.
+`C_dom ∑_k B ≤ C_c L^{-δ/4} ξ`, outside `C_c ℳ/2` labels, except on probability
+`e^{-c P_* log N} ≤ C N^{-D} e^{-B p}` (`ℳ log N ≫ p`; small `N` absorbed in `C`). -/
+def ImpulseBelowVMarksStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ B Cs Δ Cc Ck Cdom D : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → 1 ≤ Ck → 0 < Cdom → 0 < D →
+  ∃ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+    ∀ U H a : ℝ,
+      initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+          (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
+            B Cs ts Z₀ ∧
+          ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+            Cc / 2 * (rangeOf β).Mcal N H U <
+              ((((⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
+                  PathData N).partners Z₀ Cc U H a LJ i).filter (fun j =>
+                Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+                  Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ≤
+        ENNReal.ofReal (C * (N : ℝ) ^ (-D))
+
+/-- rev3 L1786-1803 (B.5.9), probabilistic leaf; see `ImpulseBelowVMarksStatement` (risk M). -/
+theorem impulse_below_V_marks : ImpulseBelowVMarksStatement := by
+  sorry
+
+/-- **Very slow partners, half budget** (rev3 L1752-1771; B.5.9; probabilistic leaf, risk M): as
+`SlowPartnersStatement` with the budget `C_c ℳ/2` instead of `C_c ℳ` (the printed budget is
+`O(ℳ)`; the comparison constants stay `C_c`).
+
+Informal proof: the proof of `slow_partners_excluded` (`slow_partners_local`, `slow_partners_global`,
+Lemma `forest` with `P_*` replaced by `P_*/2`, union over the starts, `eq:transfer`); the forest
+bound `e^{-c ℳ}` only changes `c`. -/
+def SlowPartnersHalfStatement : Prop :=
+  PathProb fun N pd _ _ Δ Cc ts Z₀ =>
+    ∃ U H a LJ : ℝ, IsPathScale (rangeOf pd.β) N pd.T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+      Cc / 2 * (rangeOf pd.β).Mcal N H U <
+        (((pd.partners Z₀ Cc U H a LJ i).filter (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)
+
+/-- rev3 L1752-1771 (B.5.9), probabilistic leaf; see `SlowPartnersHalfStatement` (risk M). -/
+theorem slow_partners_half : SlowPartnersHalfStatement := by
+  sorry
+
+/-- rev3 L1790-1798 (B.5.9); see `ImpulseBelowVFixedStatement`.  Route: a bad possible partner
+either has a very slow encounter (`slow_partners_half`, budget `C_c ℳ/2`) or, by the deterministic
+domination `impulse_below_V_det`, a kernel row sum `> C_c L^{-δ/4} ξ / C_dom`
+(`impulse_below_V_marks`, budget `C_c ℳ/2`); union bound. -/
+theorem impulse_below_V_fixed : ImpulseBelowVFixedStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
+  obtain ⟨Ck, Cdom, hCk, hCdom, hdet⟩ := impulse_below_V_det ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc
+    hB hCs hΔ hCc
+  obtain ⟨C₂, hC₂⟩ := impulse_below_V_marks ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Ck Cdom D hB
+    hCs hΔ hCc hCk hCdom hD
+  obtain ⟨C₃, hC₃⟩ := slow_partners_half ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
+  refine ⟨max C₂ 0 + max C₃ 0, ?_⟩
+  intro f φ N Kε hS Φ hΦ U H a
+  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
+  have hsub : {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+      ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+        impulseEvent pd Cc U H a LJ ts Z₀ i} ⊆
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+          ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+            Cc / 2 * (rangeOf β).Mcal N H U <
+              (((pd.partners Z₀ Cc U H a LJ i).filter (fun j =>
+                Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+                  Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ∪
+      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
+          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
+            Cc / 2 * (rangeOf β).Mcal N H U <
+              (((pd.partners Z₀ Cc U H a LJ i).filter
+                (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} := by
+    rintro Z₀ ⟨ts, hts, hbs, LJ, hscale, hats, i, hi⟩
+    set P := pd.partners Z₀ Cc U H a LJ i with hPdef
+    set Bad := P.filter (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+      pd.impulseBelowV Z₀ U H a LJ ts j) with hBad
+    set VS := P.filter (fun j => pd.VerySlow Z₀ Cc U H a LJ j) with hVS
+    set KL := P.filter (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
+      Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j) with hKL
+    have hBadsub : Bad ⊆ VS ∪ KL := by
+      intro j hj
+      rw [Finset.mem_filter] at hj
+      rcases Classical.em (pd.VerySlow Z₀ Cc U H a LJ j) with hvs | hvs
+      · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨hj.1, hvs⟩)
+      · refine Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hj.1, ?_⟩)
+        exact hj.2.trans_le (hdet f φ N Kε hS Φ hΦ U H a LJ ts hscale hats hts.2 Z₀ hbs i j hj.1 hvs)
+    have hcard : (Bad.card : ℝ) ≤ VS.card + KL.card := by
+      exact_mod_cast (Finset.card_le_card hBadsub).trans (Finset.card_union_le _ _)
+    have hi' : Cc * (rangeOf β).Mcal N H U < (Bad.card : ℝ) := hi
+    by_cases hv : Cc / 2 * (rangeOf β).Mcal N H U < (VS.card : ℝ)
+    · exact Or.inr ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hv⟩
+    · refine Or.inl ⟨ts, hts, hbs, LJ, hscale, hats, i, ?_⟩
+      show Cc / 2 * (rangeOf β).Mcal N H U < (KL.card : ℝ)
+      linarith
+  refine le_trans (measure_mono hsub) ((measure_union_le _ _).trans ?_)
+  have h2 := hC₂ f φ N Kε hS Φ hΦ U H a
+  have h3 := hC₃ f φ N Kε hS Φ hΦ
+  have hpos : (0 : ℝ) ≤ (N : ℝ) ^ (-D) := by positivity
+  refine (add_le_add h2 h3).trans ?_
+  calc ENNReal.ofReal (C₂ * (N : ℝ) ^ (-D)) + ENNReal.ofReal (C₃ * (N : ℝ) ^ (-D))
+      ≤ ENNReal.ofReal (max C₂ 0 * (N : ℝ) ^ (-D)) +
+          ENNReal.ofReal (max C₃ 0 * (N : ℝ) ^ (-D)) :=
+        add_le_add (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos))
+          (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos))
+    _ = ENNReal.ofReal ((max C₂ 0 + max C₃ 0) * (N : ℝ) ^ (-D)) := by
+        rw [add_mul, ENNReal.ofReal_add (mul_nonneg (le_max_right _ _) hpos)
+          (mul_nonneg (le_max_right _ _) hpos)]
 
 /-- rev3 L1790-1798 (B.5.9). Route: union bound over the `O(N²)` starts (`scaleFamily`) of
 `impulse_below_V_fixed`; the row sums of `slowKernel` and Lemma `delete` (B.2.7) are in the leaf. -/

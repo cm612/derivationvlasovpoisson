@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S5Paths.Defs
+public import CoulombCutoff.Long.S5Paths.GroupAux
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
@@ -191,8 +192,8 @@ def GroupPairImpulseStatement : Prop :=
     ∫ s in t₀..t₁, ‖G (y s)‖ ≤ 4 * C / (w * ε)
 
 /-- rev3 L1560-1563 (B.5.1), risk M; see `GroupPairImpulseStatement`. -/
-theorem group_pair_impulse : GroupPairImpulseStatement := by
-  sorry
+theorem group_pair_impulse : GroupPairImpulseStatement :=
+  fun _ _ hε _ hG _ _ ht _ _ _ he _ hw hy hsp => group_pair_impulse_aux hε hG ht he hw hy hsp
 
 /-- **Mean-zero case of Lemma 13** (rev3 L1549-1563; B.5.1; risk H).  Route: induction on `r`,
 projection on the relative velocity, using `group_pair_impulse` (impulse between two separating
@@ -205,9 +206,10 @@ accelerations of `L¹` norm `≤ 6B` after centring, so the induction hypothesis
 `A > 4 C'_r` the relative positions of components separate with projection derivative `≥ AB/2`,
 `group_pair_impulse` bounds each pair's impulse by `4C η²/(A B) ≤ B/(2 r²)` for `A` large (using
 `η² ≤ B²`... i.e. `η ≤ B`), which excludes the stop; hence the diameter stays `< r A B` and each
-`|V_i - V_i(t_0)| ≤ r A B`. -/
-theorem group_motion_mean_zero : GroupMotionMeanZeroStatement := by
-  sorry
+`|V_i - V_i(t_0)| ≤ r A B`.  Lean: `group_mean_zero_all` (`GroupAux`), strong induction; the
+bootstrap after the split is the leaf `group_split_bootstrap`. -/
+theorem group_motion_mean_zero : GroupMotionMeanZeroStatement :=
+  fun C r hr => group_mean_zero_all C r hr
 
 /-- rev3 Lemma 13 (`lem:group`, L1536-1547; B.5.1): `group_motion_of_mean_zero` and
 `group_motion_mean_zero`. -/

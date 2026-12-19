@@ -305,8 +305,10 @@ public import CoulombCutoff.Long.S5Paths.Exponents
 public import CoulombCutoff.Long.S5Paths.FarFieldProbAux
 public import CoulombCutoff.Long.S5Paths.FarField
 public import CoulombCutoff.Long.S5Paths.Group
+public import CoulombCutoff.Long.S5Paths.GroupAux
 public import CoulombCutoff.Long.S5Paths.FarFieldAux
 public import CoulombCutoff.Long.S5Paths.Impulse
+public import CoulombCutoff.Long.S5Paths.ImpulseAux
 public import CoulombCutoff.Long.S5Paths.LowMid
 public import CoulombCutoff.Long.S5Paths.Partner
 public import CoulombCutoff.Long.S5Paths.PathcountAux
