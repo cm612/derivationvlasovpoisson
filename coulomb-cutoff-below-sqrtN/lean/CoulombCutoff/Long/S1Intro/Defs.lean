@@ -126,15 +126,29 @@ def OccupationCondition (β C₁ C₂ : ℝ) {N : ℕ} (Z : Config N) : Prop :=
 /-- rev3 §2.2 (L602): `y = 42β - 21 ∈ [0, 2.52]` for `1/2 ≤ β ≤ 14/25` (B.1.12). -/
 theorem yExp_mem_Icc {β : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25)) :
     yExp β ∈ Set.Icc (0 : ℝ) (252 / 100) := by
-  sorry
+  obtain ⟨h1, h2⟩ := hβ
+  unfold yExp
+  constructor <;> linarith
 
 /-- rev3 §2.2 (L603): `M = (N ε²)^{-1} = L^{2y}` for `N ≥ 1` (B.1.12). -/
 theorem MLong_eq_lScale_rpow (β : ℝ) {N : ℕ} (hN : 1 ≤ N) :
     MLong β N = lScale N ^ (2 * yExp β) := by
-  sorry
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  unfold MLong lScale yExp cutoffScale
+  have h1 : ((N : ℝ) ^ (-β)) ^ 2 = (N : ℝ) ^ (-2 * β) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hN0.le]; congr 1; push_cast; ring
+  have h2 : (N : ℝ) * (N : ℝ) ^ (-2 * β) = (N : ℝ) ^ (1 - 2 * β) := by
+    have := Real.rpow_add hN0 1 (-2 * β)
+    rw [Real.rpow_one] at this
+    rw [← this]; congr 1; ring
+  rw [h1, h2, ← Real.rpow_neg hN0.le, ← Real.rpow_mul hN0.le]
+  congr 1
+  ring
 
 /-- rev3 §2.2 (L610, Q13): `a_0/42 = α_β` (B.1.12). -/
 theorem aZero_div_eq_alphaBeta (β : ℝ) : aZero β / 42 = alphaBeta β := by
-  sorry
+  unfold aZero aStar alphaBeta yExp
+  rw [← max_div_div_right (by norm_num : (0 : ℝ) ≤ 42)]
+  congr 1 <;> ring
 
 end CoulombCutoff
