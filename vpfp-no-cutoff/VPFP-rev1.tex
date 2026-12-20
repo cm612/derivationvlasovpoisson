@@ -1,0 +1,1186 @@
+% v2 [AI-assisted draft for CM review] 19 December 2026.
+% Revision of VPFP.tex, left unchanged. One spatial sum replaces the
+% dyadic counts. Explicit incoming test, exit measures and likelihood.
+% Added comparisons and references. No author or funding assigned.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=24mm,vmargin=23mm,headsep=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=ForestGreen,citecolor=ForestGreen,
+ urlcolor=ForestGreen,pdfstartview=Fit]{hyperref}
+\hypersetup{pdftitle={The mean-field limit for the three-dimensional
+ Vlasov-Poisson-Fokker-Planck equation with Coulomb or Newton interaction}}
+\allowdisplaybreaks[2]
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}}
+\setlength{\emergencystretch}{1.8em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nv}{\nabla_v}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dif}{\,\dd}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Law}{Law}
+
+\title[The Vlasov--Poisson--Fokker--Planck limit for both signs]{The
+mean-field limit for the three-dimensional Vlasov--Poisson--Fokker--Planck
+equation with Coulomb or Newton interaction}
+\date{\today}
+
+\begin{document}
+\begin{abstract}
+We derive the three-dimensional Vlasov--Poisson--Fokker--Planck
+equation for the repulsive Coulomb and attractive Newton forces
+without cut-off, in the whole space and on the torus. For independent,
+identically distributed initial data we estimate by $C/\log N$ the probability that the
+maximal particle dynamics ceases to exist before a positive time
+independent of $N$. Giving all paths a cemetery value on failure, we prove
+quantitative propagation of chaos in total variation on path space. The main difficulty for
+attraction is to estimate the probability of the first very close
+encounter among all pairs. We construct a test function of the angular
+momentum adapted to velocity diffusion and estimate it by a weighted
+bound on the hierarchy of surviving marginals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question at hand}
+Consider $N$ particles subject to their mutual gravitational
+attraction and to independent Brownian forces. Can one derive the
+Vlasov--Poisson--Fokker--Planck equation without modifying the force
+at short distances? There is a difficulty already in formulating the
+question. For the repulsive sign, a bound on the energy prevents
+collisions. For the attractive sign two particles can acquire
+arbitrarily large velocities at bounded energy. We work with the
+maximal dynamics and estimate the probability of losing a trajectory
+as part of the derivation.
+
+Let $\mathcal X:=\R^3$ or $\T^3$, $\Omega:=\mathcal X\times\R^3$
+and $c,\sigma>0$. On $\R^3$ set $g(x):=\eps c/|x|$, with
+$\eps=1$ for repulsion and $\eps=-1$ for attraction. On the unit
+torus take the zero mean solution of
+$-\Delta g=4\pi\eps c(\delta_0-1)$, with the same singular part.
+Write $K:=-\nabla g$, $Z_i:=(X_i,V_i)$ and consider
+\begin{equation}\label{eq:sde}
+ \dd X_i=V_i\dd t,\qquad
+ \dd V_i=F_i(X)\dd t+\sqrt{2\sigma}\dd B_i,\qquad
+ F_i(X):=\frac1N\sum_{j\ne i}K(X_i-X_j),
+\end{equation}
+where the $B_i$ are independent standard Brownian motions in $\R^3$,
+independent of the initial data. Denote by $\xi_N$ the lifetime of
+the unique solution obtained by exhausting the open set
+$\mathcal O:=\{X_i\ne X_j\ \text{for }i\ne j\}\subset\Omega^N$ by compacts.
+The limiting equation reads
+\begin{equation}\label{eq:pde}
+ \partial_t f+v\cdot\nabla_x f+E_t\cdot\nv f=\sigma\Delta_v f,
+ \qquad E_t:=K*\rho_t,\qquad
+ \rho_t(x):=\int_{\R^3}f_t(x,v)\dif v .
+\end{equation}
+Probability solutions are narrowly continuous distributional solutions
+with the prescribed initial trace. By bounded field we mean a bounded
+Borel representative of the drift in the weak equation. Given such an
+$f$ with bounded field, denote by $P$ the law on $C([0,T],\Omega)$ of one particle
+with initial density $f_{in}$ and force $E_t(X)$.
+
+\subsection{Main result}
+We give all paths the isolated value $\dagger$ if $\xi_N\le T$.
+Denote by $P_N$ their law on
+$(C([0,T],\Omega)\sqcup\{\dagger\})^N$ for initial law $\mu_N$ and by
+$P_N^{(k)}$ its marginal on the first $k$ paths. We use
+$\|\nu\|_{\TV}:=\sup_{|\psi|\le1}|\int\psi\dif\nu|$ and the total
+relative entropy $H(\mu\mid\nu):=\int\log(\dd\mu/\dd\nu)\dif\mu$,
+infinite if $\mu\not\ll\nu$.
+
+\begin{theorem}\label{theo:main}
+Let $f_{in}$ be a bounded probability density on $\Omega$ satisfying
+\begin{equation}\label{eq:initial}
+ \exists\,\alpha>0,\qquad M_\alpha:=
+ \int_{\Omega}e^{\alpha |v|^2} f_{in}(x,v)\dif x\dif v<\infty.
+\end{equation}
+For either sign there exist $T>0$ and $C>0$ depending only on
+$\mathcal X,c,\sigma,\alpha,M_\alpha,\|f_{in}\|_\infty$ and
+computable from the proof, such that \eqref{eq:pde} has a unique
+probability solution with bounded field on $[0,T]$ and the following
+holds. For $\mu_N=f_{in}^{\otimes N}$ we have
+\begin{equation}\label{eq:claim}
+ \forall\,N\ge3,\ 1\le k\le N,\quad
+ \PP(\xi_N\le T)\le\frac C{\log N},\qquad
+ \|P_N^{(k)}-P^{\otimes k}\|_{\TV}
+ \le C\left(\frac1{\log N}+\sqrt k\,N^{-4/25}\right).
+\end{equation}
+For any symmetric initial laws $\mu_N$ satisfying
+\begin{equation}\label{eq:entr}
+ \sup_N H(\mu_N\mid f_{in}^{\otimes N})<\infty,
+\end{equation}
+$\PP(\xi_N\le T)$ tends to zero and $P_N^{(k)}$ converges to
+$P^{\otimes k}$ in total variation for $k=o(N^{8/25})$. The empirical
+measure of the paths converges weakly in probability to $P$.
+For any probability solution of the forward equation associated
+with~\eqref{eq:sde} with these initial laws, even if the equation is
+only imposed on $\mathcal O$, the $k$-particle marginal converges
+to $f_t^{\otimes k}$ in total variation uniformly on $[0,T]$ in the
+same range of $k$.
+\end{theorem}
+
+\begin{remark}
+For repulsion $\xi_N=\infty$ almost surely. For attraction we can
+keep the surviving subprobability or assign arbitrary paths on failure.
+Convergence on path space
+applies, for instance, to the law conditioned on survival up to $T$ for large $N$,
+since this changes the law by at most $2\PP(\xi_N\le T)$ in total
+variation. We do not prove almost sure global existence for fixed $N$ in
+this case. We make no assumption on continuation after $\xi_N$.
+\end{remark}
+
+\subsection{Previous results}
+Havlak and Victory~\cite{HV} studied a random particle method with
+regularised forces and initial points on a mesh. For independent data
+Carrillo, Choi and Salem~\cite{CCS} proved propagation of chaos for
+both signs with a cut-off $N^{-\delta}$, $\delta<1/d$ in dimension
+$d>1$. Huang, Liu and Pickl~\cite{HLP} used the diffusion to reach
+some $\delta>1/3$ in dimension three. Chen, Jung, Pickl and
+Wang~\cite{CJ} deduced quantitative $L^1$ estimates on the marginals.
+For a related approximation with an additional cut-off in relative
+velocity see Hao, Jabir, Menozzi, R\"ockner and Zhang~\cite{HJM}.
+
+For the one-dimensional Poisson equation the force is bounded. Hauray
+and Salem~\cite{HS}
+treated both signs with friction by coupling. In dimension two
+Bresch, Jabin and Soler~\cite{BJS} derived the repulsive equation by
+weighted estimates on the BBGKY hierarchy. Building on the duality
+method of Bresch, Duerinckx and Jabin~\cite{BDJ}, Duerinckx and
+Jabin~\cite[Theorem~1.1]{DJ} treated both signs in dimension two
+with or without velocity diffusion. See also Nam and Nguyen~\cite{NN}
+for vanishing diffusion. Both duality arguments in dimension three stop short
+of the Coulomb singularity.
+
+For the three-dimensional repulsive force Feng and Wang~\cite{FW}
+introduced a modulated Gibbs measure and proved weak convergence of
+the marginals for short times. Theorem~\ref{theo:main} recovers the
+convergence assertion of~\cite[Theorem~1.3]{FW} for $d=3$, $s=1$, $c=c_{3,1}$
+and $\sigma=1/\beta$, with the periodic Green function on the torus,
+on a possibly shorter interval. Their entropy
+is $H/N$, so their initial bound is~\eqref{eq:entr}.
+For regular product data Jiang and Wu~\cite{JW,JWall} obtained algebraic rates in total
+variation, first for short times by conditioning the initial product,
+then on arbitrary finite intervals. For smooth compactly supported
+product data in $\R^3$, Jiang, Qiao, Wu and Zhang~\cite[Theorem~2.1]{JQWZ}
+give the bound $C_\eta k N^{-1+\eta}$, $0<\eta<1$, uniformly in time.
+These bounds concern marginals at a single time. Here we estimate
+the joint law of the trajectories and include the gravitational case.
+
+\subsection{Two distances for close encounters}
+The weight in~\cite{BJS} is a function of the internal energy,
+hence invariant under the internal Hamiltonian flow. For attraction the
+inverse weight contains a factor
+$e^{c'/(Nr)}$, $c'>0$, which is not locally integrable at $r=0$.
+We stop the whole system at the first approach to $r_*=(N\log N)^{-1}$.
+We can then confine the loss in adding a particle to a set of volume
+$O(N^{-2})$. An independent exponential threshold on the integral of the
+absolute potential of the close pairs produces a loss term. This
+absorbs the cost of differentiating the weight in time. The probability
+of reaching the threshold is then estimated from the pair density.
+
+Why can one go as far as $r_*$? Even disregarding the weight, a
+direct estimate of the flux with a fixed $L^p$ bound costs
+$N^2r_*^{2-3/p}$, which diverges. At the first approach the angular
+momentum is small in two components. We propagate a Gaussian in
+these two variables whose variance depends on the incoming speed
+and distance. Velocity diffusion cancels the most singular radial
+derivative. On outgoing trajectories the centrifugal term has a favourable sign.
+A one-sided estimate suffices, giving
+a cost $O(N^{-2}/\log N)$ per pair.
+
+Finally, relative entropy and exponential estimates for centred
+forces were combined by Jabin and Wang~\cite{JW16,JW18}.
+For estimates on path space see Jabir~\cite{Jabir},
+Lacker~\cite{Lacker}, Li, Wang and Wang~\cite{LWW} and, for singular
+kinetic interactions, Hao, Zhang and Zhao~\cite{HZZ}.
+The kinetic Kato condition in the latter work concerns the square
+of the force. Here $|K|^2$ is not even locally integrable.
+We stop comparing the drift of a given particle as soon as it has a
+neighbour at distance $N^{-2/3}$. This balances the number of such
+particles with the cost of the squared force on the others. We adapt
+the likelihood transfer and disjoint tuples argument of~\cite{cut}
+to a random selection of the remaining particles. The force in the
+original system~\eqref{eq:sde} is unchanged throughout.
+
+\subsection{The limiting equation}\label{sec:limit}
+We give the local argument for the class of data of the theorem.
+For the classical theory see Bouchut~\cite{Bouchut,Bsmooth}.
+Fix $p:=256$, $p':=p/(p-1)$, $d_0:=3/p'$ and
+$\ang v:=(1+|v|^2)^{1/2}$. We write $a\lesssim b$ for $a\le Cb$
+with the dependencies of the theorem, indicating additional ones by
+subscripts. Define
+$\|h\|_{\mathcal B}:=\|h\|_1+\|\ang v^4h\|_p$. Then
+$f_{in}\in\mathcal B$ by~\eqref{eq:initial}. By H\"older's inequality
+$\|\rho_h\|_{L^1\cap L^p}+\|K*\rho_h\|_\infty\lesssim\|h\|_{\mathcal B}$,
+since $K$ is locally in $L^{p'}$ and bounded away from the origin.
+The free kinetic semigroup $S_t$ satisfies
+\begin{equation*}
+ \forall\,0<t\le1,\qquad
+ \|S_t h\|_{\mathcal B}\lesssim\|h\|_{\mathcal B},\qquad
+ \|S_t\nv\cdot h\|_{\mathcal B}\lesssim t^{-1/2}\|h\|_{\mathcal B}.
+\end{equation*}
+Indeed its kernel $\Gamma_t(x-y-tw,v-w)$ is Gaussian with scales
+$t^{3/2},t^{1/2}$, periodised in $x$ on the torus. The $w$ derivative
+acts by $-(t\nabla_x+\nv)$. Apply Young's inequality after the free
+shear, using $\ang v\le2\ang w\ang{v-w}$. The second estimate holds
+also in total variation for finite measures.
+
+Hence $h\mapsto S_t f_{in}-\int_0^t S_{t-s}\nv\cdot((K*\rho_h)h)_s\dif s$
+is a contraction on a closed ball of $C([0,T],\mathcal B)$ for $T\le1$
+small. Indeed on the ball of radius
+$B:=2\sup_{t\le1}\|S_t f_{in}\|_{\mathcal B}$ its Lipschitz constant
+is at most $CB\sqrt T$. For any given bounded measurable field, Girsanov's theorem
+applied to the free process gives existence and uniqueness in law.
+Its marginals and any probability solution with this field solve the
+linear integral equation, by testing against the free backward
+semigroup on compactly supported smooth functions. Spatial and velocity
+cut-offs can be removed since these tests and their derivatives decay
+rapidly at large velocities, uniformly up to the terminal time.
+The total variation estimate yields uniqueness on successive short
+intervals. This identifies the fixed point as a probability solution.
+Conversely the linear equation with any such field and datum $f_{in}$
+can first be solved in $C([0,T],\mathcal B)$ by the same estimates.
+Any probability solution with bounded field therefore belongs to
+this space, which proves uniqueness by the integral inequality.
+
+We record why the limiting drift can also be used pathwise. For the
+Picard iterates $h_j$ starting from $S_t f_{in}$, set
+$A_{j,n}(t):=t^{3n/2}\|\nabla_{x,v}^n h_j(t)\|_{\mathcal B}$.
+By induction on $n\ge1$,
+\begin{equation*}
+ A_{j+1,n}(t)\le C_n+C_n\int_0^t(t-s)^{-1/2}A_{j,n}(s)\dif s .
+\end{equation*}
+Indeed for $s<t/2$ put the derivatives on the Gaussian at cost
+$C_n(t-s)^{-3n/2}$ in addition to $(t-s)^{-1/2}$. For $s\ge t/2$ use
+$\nv S_a=S_a(\nv-a\nabla_x)$, transfer spatial derivatives of the
+field to its density and apply Leibniz's formula. Iteration gives a
+uniform bound since the $m$-fold time integral has denominator
+$\Gamma(1+m/2)$. Pass to the limit by weak compactness in $L^p$ and
+duality with compact tests for $L^1$. In particular, splitting $K$
+smoothly at $r:=t^{3/2}/8$, differentiating $\rho_t$ on the near part
+and $K$ on the far part, gives
+\begin{equation}\label{eq:lip}
+ \|\nabla E_t\|_\infty\lesssim
+ r^{1-3/p}t^{-3/2}+r^{-3/p}+1\lesssim t^{-9/(2p)}\in L^1(0,T).
+\end{equation}
+The solution is smooth for positive times. Indeed solving the linear
+equation with field $E$ first propagates all polynomial velocity
+weights in both norms by~\eqref{eq:initial}. Away from zero the field
+has bounded spatial derivatives of all orders. The same argument
+restarted at positive times gives the phase derivatives with these
+weights. Equation~\eqref{eq:pde} then gives successive time derivatives,
+using one extra velocity weight for transport, and we conclude by
+Sobolev embedding.
+
+\begin{remark}
+Let us verify the identification with a prescribed smooth probability
+solution $h$ as in~\cite[Theorem~1.3]{FW}, with local $L^1$ initial
+trace. The field is locally integrable in space uniformly in time by
+unit mass and local integrability of $K$. The truncation
+$u:=h\wedge\|f_{in}\|_\infty$ is a supersolution
+for the field $E[h]:=K*\rho_h$, by smooth concave approximation.
+For $R\ge1$ put $q:=u\ind_{|v|<R}$, $j(x):=\int |v|^9 q\dif v$ and
+\begin{equation*}
+ m_R:=R^{10}-\int (R^{10}-|v|^{10})_+ u
+ =\int |v|^{10}q+R^{10}\int(h-q).
+\end{equation*}
+Testing yields $m_R'\lesssim 1+m_R+\int|E[h]|j$. The boundary part
+of the Laplacian of the test is nonnegative, as seen by convex
+approximation of the positive part. Splitting in velocity and optimising
+gives $\|\rho_q\|_{13/3}\lesssim m_R^{3/13}$, whence
+$\|E[q]\|_\infty\lesssim1+m_R^{3/13}$. Split the convolution at $R^{-2}$
+to get
+\begin{equation*}
+ \int |E[h-q]|j\lesssim m_R R^{-10}
+ (R^{-2}\|j\|_\infty+R^4\|j\|_1)\lesssim m_R(1+m_R),
+\end{equation*}
+since $\|j\|_\infty\lesssim R^{12}$. These bounds justify removing
+spatial cut-offs at fixed $R$, and tightness gives the initial test.
+Hence $m_R'\lesssim(1+m_R)^2$ with uniformly bounded initial values.
+On a common short interval, letting $R\to\infty$ yields $h=u$ and
+a bounded tenth moment, so $E[h]$ is bounded. Reducing $T$ accordingly,
+uniqueness gives $h=f$.
+\end{remark}
+
+\section{Estimates on the hierarchy before the first exit}
+\label{sec:hier}
+
+Until the last part of the proof we take $\mu_N=f_{in}^{\otimes N}$.
+All estimates concern the original forces. We take $N$ large and
+decrease $T\le1$ a finite number of times.
+
+\subsection{Stopping times}
+Write $r_{ij}:=|x_i-x_j|$ for the spatial distance and set
+\begin{equation*}
+ L:=\log N,\; r_*:=(NL)^{-1},\; R:=N^{-13/20},\;
+ D:=N^{-3/8},\quad Q(r):=(r\vee D)^{-2},\;
+ Q_i:=\frac1N\sum_{j=1}^N Q(r_{ij}).
+\end{equation*}
+The same sum will control the potential for $r\ge D^2$ and the
+force for $r\ge D$. Indeed $1/r\le Q(r)$ for $D^2\le r\le1$.
+For independent positions with law $\rho_t$,
+$\sup_x\int Q(|x-y|)\rho_t(y)\dif y\lesssim1$ by H\"older's
+inequality. Since $Q\le N^{3/4}$, conditioning on $x_i$ and using
+$e^u\le1+(e-1)u$ for $0\le u\le1$ gives for large fixed $A_0$
+\begin{equation}\label{eq:iid}
+ \sup_{0\le t\le T}\rho_t^{\otimes N}(\max_i Q_i\ge A_0)
+ \le N\exp(1-(A_0-C)N^{1/4})\lesssim N^{-10}.
+\end{equation}
+Discard initially the configurations with some $Q_i\ge A_0$ or
+$r_{ij}\le D^2$ for $i\ne j$. This costs $O(N^{-1/4})$ since the
+initial probability of a given pair at distance at most $s$ is at
+most $C s^3\|\rho_0\|_2^2$ by Cauchy--Schwarz.
+
+Stop at the first time, including zero, when a pair $i\ne j$ has
+$r_{ij}\le r_*$, some $|V_i|\ge M\sqrt L$ or $Q_i\ge A$, or a particle
+has two neighbours
+at distance at most $R$. Take $A>A_0$ and $M\ge1$ to be chosen
+later. Stop also when $\int_0^t W_N(X(s))\dif s$ reaches an independent
+exponential variable of mean one, where
+\begin{equation*}
+ U_{ij}:=\frac1{Nr_{ij}},\qquad
+ W_k:=C_*\sum_{i<j\le k}U_{ij}\ind_{r_{ij}\le R}.
+\end{equation*}
+Write $\zeta$ for the earliest stop, zero on the initial discard.
+We can realise the stops by a smooth extension of the dynamics below
+$r_*$. Up to any positive stop the separation and speed bounds keep
+each path in a compact subset of $\mathcal O$ on bounded time
+intervals. Before stopping, edges of length at most $R$ form a matching,
+i.e. no two share a vertex, and
+\begin{equation}\label{eq:row}
+ \sum_{j\ne i:\,r_{ij}\ge R}U_{ij}\le 1+A.
+\end{equation}
+Initially the full sum is at most $1+A_0$ after discard.
+
+\subsection{A change of origin}
+In $\R^3$ we need an integrable weight in one position in the dual
+estimates. In order to avoid any moment condition in space, take
+$Y,B_0$ independently and uniformly distributed on the unit ball,
+independent of all inputs, and put
+\begin{equation}\label{eq:frame}
+ X_i':=X_i-X_1(0)+Y+tB_0,\qquad V_i':=V_i+B_0 .
+\end{equation}
+Take the identity on the torus. This preserves the equation and all
+relative positions and velocities. The stops concern the original
+variables. Write $g_k(t)$ for the unnormalised density of the first
+$k$ transformed particles on $\{t<\zeta\}$. By symmetry any particle
+can play the role of label $1$. All other labels remain exchangeable.
+
+We omit primes in the hierarchy. Set $\omega(x):=e^{\ang x}$ in
+$\R^3$ and $\omega:=1$ on the torus. Following
+Bresch, Jabin and Soler~\cite[Proposition~5 and Lemma~9]{BJS}, define
+\begin{equation*}
+ H_k:=\sum_{i\le k}|v_i|^2+\frac2N\sum_{i<j\le k}g(x_i-x_j),
+ \qquad w_k:=\omega(x_1)e^{\lambda(t)H_k},\qquad
+ Y_k(t):=\int g_k^p w_k .
+\end{equation*}
+Take $\lambda(t):=\lambda_0 e^{-\kappa t}$ with $2c\lambda_0\le1$,
+$0<4\lambda_0<\alpha$, and restrict $T$ so that
+$\lambda\ge\lambda_0/2$. Write $\|u\|_{L^p(w)}^p:=\int |u|^p w$
+and $Z_{1:k}:=(Z_1,\ldots,Z_k)$. Define the external force density by
+\begin{equation*}
+ J_{i,k}(Z_{1:k}):=\frac{N-k}N\int K(x_i-y)g_{k+1}(Z_{1:k},y,u)\dif y\dif u
+ \quad (i\le k<N),\qquad J_{i,N}:=0 .
+\end{equation*}
+We estimate all orders of the hierarchy before estimating the mass lost.
+\begin{proposition}\label{prop:weights}
+There is $C_0\ge1$ independent of $A,M$ such that, for fixed
+$A,M$, choosing first $\kappa$, then $C_*$ large enough and $T>0$
+small enough independently of $N$ gives
+\begin{equation}\label{eq:weights}
+ \forall\,t\in[0,T],\quad 1\le i\le k\le N,\qquad
+ Y_k(t)\le C_0^k,\qquad
+ \|J_{i,k}\|_{L^p(w_k)}\lesssim_A C_0^{(k+1)/p}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The initial potential contribution to $H_k$ is bounded in absolute
+value by $C_{A_0}k$ on the retained set. On the torus this yields
+$Y_k(0)\le C_{in}^k$ by boundedness and~\eqref{eq:initial}.
+In~\eqref{eq:frame} condition on the original first point $(x,v)$.
+The new first point has bounded density supported on
+$|x_1|\le1$, $|v_1-v|\le1$. Given both points, the other particles
+before discard have independent densities
+$f_{in}(x_i+x-x_1,v_i-v_1+v)$. The retained conditional density
+given $(x,v)$ is dominated by this joint density restricted to the
+initial bounds. Its $L^p(w_k)$ norm is at most
+$C^k e^{2\lambda_0 |v|^2/p}$ by~\eqref{eq:initial} and $|B_0|\le1$.
+Minkowski's inequality in $(x,v)$ gives the same initial estimate
+with $C_{in}$ independent of $A,M$.
+
+Let us estimate the cost of adding a particle, cf.~\cite[Propositions~3.4
+and~3.5]{FW} and~\cite[Lemma~3.2]{JW}. Restrict the integral in
+$J_{i,k}$ to extensions satisfying the spatial bounds, as $g_{k+1}$
+vanishes elsewhere. By~\eqref{eq:row} there is at most one further
+term below $R$, bounded unless $y$ belongs to
+$\mathcal U:=\bigcup_{h\le k} B_{1/N}(x_h)$. Hence
+\begin{equation*}
+ H_{k+1}-H_k\ge |u|^2-C_A-2c L\ind_{\mathcal U}(y).
+\end{equation*}
+The loss in the dual weight on $\mathcal U$ is at most
+$N^{1/(p-1)}$, whereas $|\mathcal U|\lesssim N^{-2}$. Integrating
+$|x_i-y|^{-2p'}$ over a centred ball of this volume bounds its
+integral on $\mathcal U$ from above. We deduce
+\begin{equation*}
+ \int_{\substack{|x_i-y|\le1\\\text{admissible}}}|K(x_i-y)|^{p'}
+ (w_k/w_{k+1})^{1/(p-1)}\dif y\dif u
+ \lesssim_A 1+N^{1/(p-1)}(N^{-2})^{1-2p'/3}\lesssim_A 1 .
+\end{equation*}
+Use H\"older's inequality in the added point and bound the flux
+beyond radius one by $Cg_k$ to get
+\begin{equation}\label{eq:flux}
+ \|J_{i,k}\|_{L^p(w_k)}\lesssim_A Y_k^{1/p}+Y_{k+1}^{1/p},
+ \qquad Y_{N+1}:=0 .
+\end{equation}
+
+Let $\mathcal T_k$ be transport by the first $k$ particles interacting
+among themselves with coefficient $1/N$. It is divergence free and
+$\mathcal T_k H_k=0$. Integrating out the exponential variable gives
+the factor $\exp(-\int_0^t W_N\dif s)$ up to the other exits. Stopped
+It\^o testing then gives
+\begin{equation}\label{eq:marginal}
+ (\partial_t+\mathcal T_k)g_k
+ =\sigma\Delta_v g_k-\sum_{i\le k}\nabla_{v_i}\cdot J_{i,k}
+ -W_k g_k-\nu_k,\qquad \nu_k\ge0 .
+\end{equation}
+On $(s,t]$, $0\le s<t$, $\nu_k$ is the projection of the exit measure
+for all stops other than the exponential clock
+in this interval weighted by the above factor, plus the projection of
+the surviving density times $W_N-W_k\ge0$. Exits at zero enter only
+through $g_k(0)$. This holds also for stops based on the original velocities.
+
+Test with $p g_k^{p-1}w_k$. Absorb the velocity gradients of $g_k$
+by diffusion and apply Young's inequality to the flux paired with
+$\nv w_k$. Dropping the nonpositive loss yields
+\begin{align}
+ Y_k'&\le\int g_k^p w_k
+ \left(\frac{(\partial_t+\mathcal T_k+\sigma\Delta_v)w_k}{w_k}
+       +C_{p,\sigma}|\nv\log w_k|^2-pW_k\right)
+ +C_{p,\sigma}\sum_{i\le k}\int g_k^{p-2}|J_{i,k}|^2w_k .
+ \label{eq:test}
+\end{align}
+The expression in parentheses is at most
+\begin{equation*}
+ C_{A,\kappa} k+|v_1|+
+ (C_{p,\sigma}\lambda^2-\kappa\lambda)\sum_{i\le k}|v_i|^2+
+ (2c\kappa\lambda-p C_*)\sum_{i<j\le k:\,r_{ij}\le R}U_{ij},
+\end{equation*}
+by~\eqref{eq:row}. Choose $\kappa$ large to absorb $|v_1|$ up to
+a constant, then $pC_*\ge 2c\kappa\lambda_0$. The latter choice
+compensates the derivative of the negative part of the potential.
+
+Let us justify~\eqref{eq:test} in integrated form. At fixed $N$
+restrict all original initial positions to a large ball without renormalising.
+The surviving densities then have compact support. They are bounded
+by projection on this support of the full density for the smooth
+extension, which is bounded since the initial density is bounded
+also in the new frame and the additive noise flow preserves phase
+volume pathwise. Regularise the pair potential and its force smoothly
+below $r_*/2$ to extend $w_k$ and the transport drift, which remains
+divergence free. Convolve
+\eqref{eq:marginal} in phase space with a nonnegative smooth
+approximation of the identity. At each point the result for $g_k$
+is nonnegative and of bounded variation in time. Its singular
+derivative is nonpositive and jumps are downwards. The chain rule
+for the $p$th power therefore permits dropping the convolved loss.
+The transport commutator tends to zero in space-time $L^p$ by
+approximation by smooth functions, since the Lipschitz bound on the
+extended drift gives a uniform bound by convolution with
+$C|z||\nabla\varphi_\delta(z)|$ for a mollifier $\varphi_\delta$.
+The convolved $W_k g_k$ and $J_{i,k}$ converge in $L^p$.
+Absorb the gradients before passing to the limit. At both endpoints
+use spatial $L^p$ convergence with the right-continuous convention
+$t<\zeta$.
+
+By H\"older's inequality and~\eqref{eq:flux} we obtain
+$Y_k'\le C_A k(Y_k+Y_{k+1})$. Compare in descending order with
+$y(t)^k$, where $y'=C_A y(1+y)$ and $y(0):=\max(1,C_{in})$.
+Restrict $T$ so that $y(t)\le2y(0)=:C_0$. Remove the initial ball
+by monotone convergence for $Y_k$ and apply~\eqref{eq:flux} again
+for the signed fluxes, which proves~\eqref{eq:weights}.
+\end{proof}
+
+\section{The probability of an exit}\label{sec:stops}
+
+\subsection{The auxiliary exits}
+Let $\mathcal A_k$ be the set where, among the first $k$ labels,
+$r_{ij}>r_*$ for $i\ne j$, edges of length at most $R$ form a matching,
+and $N^{-1}\sum_{j\le k}Q(r_{ij})<A$ for each $i\le k$. This holds for $t<\zeta$.
+By duality in~\eqref{eq:weights}, for any nonnegative test $h$,
+\begin{equation}\label{eq:dual}
+ \E[\ind_{t<\zeta}h(Z_1',\dots,Z_k')]
+ \le C_0^{k/p}\left(\int_{\mathcal A_k}
+ h^{p'}w_k^{-1/(p-1)}\right)^{1/p'} .
+\end{equation}
+We choose $A,M$ so that all exits by time $T$, except a first hit
+of $r_*$ at positive time, have total probability $O(N^{-1/5})$.
+
+Consider a first failure of $Q_i<A$ at positive time. At the strictly
+preceding point of a mesh of step $R/(10M\sqrt L)$ the sum is at
+least $A/4$, since distances have changed by at most $R/5<D$.
+Keep only distances at most one, losing at most one in the sum.
+Choose $l:=\lceil L\rceil$ neighbours successively, excluding $i$ and
+its partner, and each prior choice and its partner, if present.
+At each step this removes at most $(2l+2)N^{-1/4}=o(1)$.
+Hence the sum over ordered choices of the products of the $l$
+weights $Q(r_{ij})/N$ is at least $(A/8)^l$ for $A$ large.
+For fixed $i$ and mesh point its expectation before exit is at
+most $C^{l+1}$, independently of $A,M$. Indeed take $i$ as origin
+in~\eqref{eq:dual} and retain the mutual separation $>R$ of all
+$l+1$ points. The potential contribution is $O(l^2/(NR))=o(1)$.
+The first position and all velocities cost at most $C^{l+1}$, and
+$\|Q\ind_{r\le1}\|_{p'}\lesssim1$. The normalisation cancels the factor
+$N^l$ from the choices. Taking $A$ large gives $O_M(N^{-5})$ after
+summing over
+labels and mesh points, by Markov's inequality.
+
+At a first failure of the matching condition the same mesh gives
+a triple with two distances to one centre at most $2R$. For fixed
+$k$ the potential in~\eqref{eq:dual} costs at most
+$C_k N^{\binom k2/p}$ as $2c\lambda_0\le1$. The union bound is
+therefore $C_M\sqrt L\,N^{3+3/p}R^{2d_0-1}=O(N^{-1/5})$.
+At zero use independence to get $C N^3 R^{2d_0}$.
+For the exponential threshold, integrating out the clock gives
+\begin{equation*}
+ \PP(\text{clock rings first by }T)
+ \le\E\int_0^T\ind_{t<\zeta}W_N\dif t
+ \lesssim N^{1+1/p}R^{d_0-1}=O(N^{-1/4})
+\end{equation*}
+by~\eqref{eq:dual} with $h=r_{12}^{-1}\ind_{r_{12}\le R}$.
+
+For velocities take a mesh of step $N^{-3}$. The force is bounded
+by $C(NL)^2$ before exit. By the Brownian maximum bound the noise
+increment from the left endpoint stays below one on all intervals
+for all labels except with probability $O(N^{-10})$. A speed hit
+requires $|V_i'|\ge M\sqrt L-3$ at the preceding point by
+\eqref{eq:frame}. Taking that label as origin in~\eqref{eq:dual}
+bounds the probability there by $C e^{-c_1 M^2 L}$, with $c_1>0$
+independent of $M$. Choose $M$ large to sum over labels and times,
+including the initial test by~\eqref{eq:initial}. This proves the
+assertion, with $T$ as in Proposition~\ref{prop:weights}.
+
+\subsection{An incoming test function}
+Write $z:=x_1-x_2$, $u:=v_1-v_2$, $r:=|z|$ and set
+\begin{equation*}
+ a:=\frac{2c}N,\qquad d:=r_*\sqrt L,\qquad
+ \calD:=u\cdot\nabla_z+\eps a\frac z{r^3}\cdot\nabla_u+2\sigma\Delta_u.
+\end{equation*}
+Fix $0<r_0<1/4$. We use Euclidean coordinates for $r<r_0$ and
+include the regular part of the periodic force in the external field.
+Write $\|h\|_*:=\|h\|_{L^{p'}(\widehat w^{-1/(p-1)}\ind_{r\ge r_*})}$,
+where the measure is on $\Omega^2$ and
+$\widehat w:=\omega(x_1)e^{\lambda(|v_1|^2+|v_2|^2-a/r)}$.
+The following bound is uniform in $\lambda\in[\lambda_0/2,\lambda_0]$.
+
+\begin{lemma}\label{lem:angular}
+There is a smooth function $0\le\Phi\le1$ on $r>0$, supported in
+$r\le r_0$, satisfying
+\begin{equation}\label{eq:angular}
+ \|\Phi\|_*+\|(\calD\Phi)_+\|_*+\|\nabla_u\Phi\|_*\lesssim d^2 .
+\end{equation}
+At $r=r_*$, $z\cdot u\le0$ and $|u|\le2M\sqrt L$ we have
+$\Phi\ge e^{-4M^2}/2$ for $N$ sufficiently large.
+\end{lemma}
+
+\begin{proof}
+Use the incoming speed $s:=-z\cdot u/r$ and the angular momentum
+$\ell:=|z\times u|$. Under $\calD$ only the stochastic torque changes
+$z\times u$ (cf.~\cite{Pierret}). In $z^\perp$, $z\times u$ is the
+transverse velocity rotated and scaled by $r$.
+Hence on functions of $r,s,\ell$,
+\begin{equation}\label{eq:generator}
+ \calD=-s\partial_r+
+ \left(-\frac{\eps a}{r^2}-\frac{\ell^2}{r^3}\right)\partial_s
+ +2\sigma\partial_{ss}
+ +2\sigma r^2(\partial_{\ell\ell}+\ell^{-1}\partial_\ell).
+\end{equation}
+There is no mixed diffusion since the radial and transverse directions
+are orthogonal. The expression at $\ell=0$ is taken by continuity.
+
+For an auxiliary radial flight at speed $s>0$ in a fixed direction,
+the variance of each angular component is $4\sigma\int_0^r y^2\dif y/s$.
+This suggests adding twice this variance to $d^2$. A related change
+of time occurs in the small angular momentum approximation of Cohn
+and Kulsrud~\cite[eqs.~(30)--(33)]{CK} and Magorrian and
+Tremaine~\cite[eqs.~(14)--(17)]{MT}. Here we verify the estimate
+directly for~\eqref{eq:generator}.
+
+Take $\gamma:=1/8$ and a smooth positive $h_0$ equal to one on
+$(-\infty,1]$ and to the identity on $[2,\infty)$. Put
+\begin{equation*}
+ S:=r^\gamma h_0(s/r^\gamma),\quad B:=\sqrt{4a/r+r^{2\gamma}},\quad
+ \Theta:=d^2+\frac{8\sigma r^3}{3S},\quad
+ F:=\frac{d^2}{\Theta} e^{-\ell^2/\Theta},\quad
+ \Phi:=\chi(r)\eta(s/B)F,
+\end{equation*}
+where $0\le\chi,\eta\le1$ are smooth, $\chi=1$ up to $r_0/2$ and
+zero from $r_0$ onwards, and $\eta$ is nondecreasing, zero up to
+$-2$ and one from $-1$ onwards. At the indicated approach $s\ge0$,
+$\ell\le2Md$ and $\Theta/d^2=1+O(r_*^{3-\gamma}/d^2)=1+o(1)$,
+giving the lower bound. On $s\ge2r^\gamma$, $S=s$ and
+$\partial_r \Theta=8\sigma r^2/s$ at fixed $s$. The two-dimensional
+Gaussian satisfies $(\partial_{\ell\ell}+\ell^{-1}\partial_\ell)F
+=4\partial_\Theta F$. We obtain the cancellation
+\begin{equation}\label{eq:cancel}
+ -s\partial_r F+2\sigma r^2
+ (\partial_{\ell\ell}+\ell^{-1}\partial_\ell)F=0.
+\end{equation}
+
+Set $G:=(d^2/\Theta)e^{-\ell^2/(2\Theta)}$ and
+$\tau:=(\Theta-d^2)/\Theta\le\min(1,C r^{3-\gamma}/d^2)$.
+Since $|\partial_r S|\lesssim S/r$, $|\partial_s S|\lesssim1$ and
+$|\partial_{ss}S|\lesssim1/S$, differentiation gives
+\begin{equation*}
+ r|\partial_r F|+S|\partial_s F|+S^2|\partial_{ss}F|
+ \lesssim\tau G,\qquad \sqrt \Theta|\partial_\ell F|\lesssim G .
+\end{equation*}
+The estimates hold also with any fixed power of $\ell^2/\Theta$ on the
+left by Gaussian decay. Using $a^{23/10}\lesssim d^2$ and
+$\min(1,y)\le y^{10/23}$ yields
+\begin{equation*}
+ a\tau\lesssim r^{5/4},\qquad B\tau\lesssim
+ r^\gamma+(a\tau/r)^{1/2}\lesssim r^\gamma .
+\end{equation*}
+For $-2B\le s\le2r^\gamma$ the left hand side of~\eqref{eq:cancel}
+in absolute value is bounded by $C(|s|+S)\tau G/r\lesssim r^{-7/8}G$,
+since $r^2/\Theta=3S\tau/(8\sigma r)$. In the remaining terms,
+\begin{equation*}
+ \frac a{r^2}|\partial_s F|\lesssim r^{-7/8}G,\qquad
+ \frac{\ell^2}{r^3}|\partial_s F|\lesssim
+ \frac{\Theta\tau}{r^3 S}G\lesssim r^{-2\gamma}G,\qquad
+ |\partial_{ss}F|\lesssim r^{-2\gamma}G .
+\end{equation*}
+
+At the outgoing cut-off we need a one-sided estimate. On the support
+of $\eta'(s/B)$, $1\le s^2/B^2\le4$, so for either sign
+\begin{equation*}
+ \left(-s\partial_r-
+ \left(\frac{\eps a}{r^2}+\frac{\ell^2}{r^3}\right)\partial_s\right)
+ \eta(s/B)=\frac{\eta'(s/B)}B
+ \left[\frac{s^2}{B^2}\left(-\frac{2a}{r^2}+\gamma r^{2\gamma-1}\right)
+ -\frac{\eps a}{r^2}-\frac{\ell^2}{r^3}\right]
+ \le C r^{\gamma-1}.
+\end{equation*}
+The first two $s$ derivatives of the cut-off cost at most $C r^{-\gamma}$
+and $C r^{-2\gamma}$. The mixed term vanishes since $\partial_s S=0$
+there. The derivative of $\chi$ costs $C|s|G$. Using also
+$r/\sqrt \Theta\lesssim\sqrt{S/r}$ for the transverse derivative, we get
+\begin{equation*}
+ (\calD\Phi)_+\lesssim(1+|s|)r^{-7/8}G,\qquad
+ |\nabla_u\Phi|\lesssim(1+|s|)r^{-1/2}G .
+\end{equation*}
+
+Integrate first in $x_1$ and $(v_1+v_2)/2$ at fixed $z,u$.
+The inverse weight is integrable in both variables. Since
+$\ell=r|u_\perp|$ with $u_\perp$ the transverse velocity,
+\begin{equation*}
+ r^2\int_{\R^2}G^{p'}\dif u_\perp
+ =\frac{2\pi}{p'} d^{2p'} \Theta^{1-p'}
+ \lesssim d^{2p'} r^{-3/(p-1)}(1+|s|)^{1/(p-1)}.
+\end{equation*}
+The polynomial in $s$ is integrable against $e^{-\lambda_0s^2/(4(p-1))}$.
+Splitting at $1/N$ gives $e^{\lambda a/r}\lesssim1/r$ on
+$[r_*,r_0]$. The sum of the $p'$th powers in~\eqref{eq:angular}
+is therefore at most
+$C d^{2p'}\int_0^{r_0} r^{-7p'/8-4/(p-1)}\dif r$.
+The exponent of $1/r$ is $76/85<1$, which concludes the proof.
+\end{proof}
+
+\subsection{First approach to the singularity}
+Li~\cite{Li} studies first approach for independent integrated
+Ornstein--Uhlenbeck paths in a different scaling.
+For the pair $1,2$ write $J$ for $J_{1,2}-J_{2,2}$ plus the bounded
+regular part of the mutual acceleration times $g_2$ on the torus.
+The primed and original relative variables agree. Apply It\^o's
+formula on $\{\zeta>0\}$ up to $\zeta\wedge T$ in the filtration
+including the independent threshold at time zero. The martingale
+integrand is bounded for fixed $N$. At each deterministic time first
+integrate the signed external drift, giving
+$\int\nabla_u\Phi\cdot J$. Since $\widehat w\lesssim w_2$ on the support
+of the test,~\eqref{eq:weights} and~\eqref{eq:angular} imply
+\begin{equation*}
+ \E[\ind_{\zeta>0}\Phi(z_{\zeta\wedge T},u_{\zeta\wedge T})]
+ \le \int\Phi g_2(0)+
+ \int_0^T\int\left((\calD\Phi)_+g_2+|\nabla_u\Phi|\,|J|\right)\dif t
+ \lesssim d^2 .
+\end{equation*}
+Only the time integrals use the surviving law at positive times.
+The terminal value is taken at the exit itself. If this pair
+reaches $r_*$ at $0<\zeta\le T$ then $s\ge0$ by differentiability of $r$ and
+$|u|\le2M\sqrt L$ by continuity. At all other exits the test is
+nonnegative. Summing over pairs and including the auxiliary exits,
+we deduce
+\begin{equation}\label{eq:survive}
+ \PP(\xi_N\le T)\le\PP(\zeta\le T)\lesssim
+ N^{-1/5}+N^2 d^2\lesssim1/\log N .
+\end{equation}
+
+\begin{remark}\label{rem:rep}
+For repulsion one can replace $1/\log N$ in~\eqref{eq:claim} by
+$N^{-1/5}$. Take $r_*=(NL^2)^{-1}$ for this sign. The positive
+singularity only improves the dual weights and the velocity mesh
+still applies. Since $r_{ij}(0)>D^2>2r_*$ after discard, a hit
+requires at least $r_*/(2M\sqrt L)$ in $[r_*,2r_*]$ before exit.
+By~\eqref{eq:dual} its probability is at most $C N^2\sqrt
+L\,r_*^{d_0-1}e^{-c' L^2}$ for some
+$c'>0$. This suffices for the first hit in place of Lemma~\ref{lem:angular}.
+\end{remark}
+
+\section{Comparison of the laws on path space}\label{sec:paths}
+
+\subsection{A different stopping time for each label}
+Put $b:=N^{-2/3}$ and
+$\tau_i:=\zeta\wedge\inf\{t:\min_{j\ne i}r_{ij}(t)\le b\}$.
+Define $\widetilde Z_i$ to be $Z_i$ until $\tau_i$ and continue
+it with the force $E_t(\widetilde X_i)$ and the same Brownian motion
+afterwards. Use the continuous spatial representative $K*\rho_t$.
+The integrable Lipschitz bound~\eqref{eq:lip} gives pathwise
+existence and uniqueness from any starting time.
+The other particles in~\eqref{eq:sde} still interact with the original
+trajectory of $i$ after $\tau_i$, for as long as the system exists. The
+comparison paths
+are adapted and exchangeable. For changes of drift on prescribed
+subsets of labels see also~\cite{JTT,GLT}.
+
+Write $\PP$ for the original probability on the filtration consisting
+of all initial variables, the independent threshold and all Brownian
+motions up to the time considered. Define
+\begin{equation*}
+ \delta_i(t):=\ind_{t<\tau_i}\frac{F_i(X(t))-E_t(X_i(t))}{\sqrt{2\sigma}},
+ \qquad \mathcal A(t):=2\sigma\,\E\int_0^t\sum_i|\delta_i(s)|^2\dif s ,
+\end{equation*}
+with the integrand zero after stopping. For fixed $N$ this change
+of drift is bounded. By Girsanov's theorem there is a probability
+$\QQ$ with
+\begin{equation}\label{eq:likelihood}
+ \Lambda_t:=\log\frac{\dd\PP|_{\mathcal F_t}}{\dd\QQ|_{\mathcal F_t}}
+ =\int_0^t\delta\cdot\dd B+\frac12\int_0^t|\delta|^2\dif s,\qquad
+ \E_\PP\Lambda_t=\frac{\mathcal A(t)}{4\sigma}.
+\end{equation}
+Under $\QQ$ the initial law is unchanged and
+$B+\int_0^\cdot\delta\dif s$ is Brownian. Hence the comparison
+paths have joint law $P^{\otimes N}$ under $\QQ$. Projecting to
+these paths up to time $t$ gives, as in~\cite{Lacker,LWW},
+\begin{equation}\label{eq:entropy}
+ H(\Law_\PP(\widetilde Z_{[0,t]})\mid P_{[0,t]}^{\otimes N})
+ \le \mathcal A(t)/(4\sigma).
+\end{equation}
+We use~\eqref{eq:likelihood} on the full filtration since the stopping
+rules can depend on trajectories which have already been replaced.
+
+\subsection{Close encounters}
+At time $t<\zeta$ let $I:=\{i:t<\tau_i\}$ and $m:=N-|I|$. Put
+$I:=\varnothing$ and $m:=0$ for $t\ge\zeta$. A pair which reaches
+$b$ from outside $2b$ before $\zeta$ satisfies
+\begin{equation*}
+ b\le\int_0^{T\wedge\zeta}|V_i-V_j|\ind_{b\le r_{ij}\le 2b}\dif s
+\end{equation*}
+if it reaches $b$ by $T$. On this shell $1/(Nr_{ij})$ is bounded.
+Apply~\eqref{eq:dual} to the integrand, which is unchanged
+by~\eqref{eq:frame}. The velocity factor is integrable against
+the Gaussian in the dual weight. Including the initial pairs at
+distance at most $2b$ gives
+\begin{equation}\label{eq:labels}
+ \sup_{t\le T}\E m(t)\lesssim N^2(b^3+b^{d_0-1})
+ \lesssim N^2 b^{d_0-1}.
+\end{equation}
+
+Write $K_{b,D}:=K\ind_{b\le |x|<D}$ and $K_D:=K\ind_{|x|\ge D}$,
+with value zero at the origin. Expanding the square gives
+\begin{equation}\label{eq:inner}
+ \E\sum_{i\in I}\left|\frac1N\sum_{j\ne i}K_{b,D}(X_i-X_j)\right|^2
+ \lesssim b^{d_0-4}+N^{1+1/p}D^{2(d_0-2)}.
+\end{equation}
+Indeed drop the restriction $i\in I$ after taking absolute values,
+retaining $t<\zeta$. Apply~\eqref{eq:dual} for two labels to the
+diagonal terms, using $\|K_{b,D}\|_{2p'}^2\lesssim b^{d_0-4}$.
+For three distinct labels use $\|K_{b,D}\|_{p'}\lesssim D^{d_0-2}$
+twice. Only the mutual potential of the two partners can cost
+$N^{1/p}$ in the dual norm. We also have
+$\|K_D*\rho_t-E_t\|_\infty\lesssim D^{d_0-2}$.
+
+\subsection{The centred force on the remaining labels}
+Let $x:=\widetilde X(t)$ and $h:=K_D*\rho_t$. Put $\mathcal Y_i:=0$ off
+$I$ and, for $i\in I$,
+\begin{equation*}
+ \mathcal Y_i:=\frac1N\sum_{j\in I\setminus\{i\}}
+ [K_D(x_i-x_j)-h(x_i)]
+ =\frac1N\sum_{j\in I\setminus\{i\}}K_D(x_i-x_j)-h(x_i)+\frac{m+1}N h(x_i).
+\end{equation*}
+Before $\zeta$ the original matrix of entries
+$N^{-1}|K_D(X_i-X_j)|$ has bounded row and column sums by the
+bound on $Q_i$. By Schur's test applied to the indicator of the
+$m$ removed columns, deleting these columns costs at most $Cm$
+in squared $\ell^2$ norm. The remaining positions agree with $x_i$.
+The missing means cost at most $C(m+1)^2/N$ since $h$ is bounded.
+
+To account for the dependence of $I$ on the whole system we use
+a random partition as in~\cite{RV}, allowing labels to be omitted.
+With the original realisation fixed, draw $x'\sim\rho_t^{\otimes N}$
+and independently assign each label to $S_1$, $S_2$ or neither
+with probabilities $1/4,1/4,1/2$. Write $\E_*$ for this auxiliary average. Put
+\begin{equation*}
+ \mathsf M_{ij}:=\frac1N\ind_{i\in S_1,\,j\in S_2}
+ [K_D(x_i-x_j)-K_D(x_i-x'_j)],\qquad
+ \mathcal V(x):=\log\E_*\exp(q\ind_{\mathcal G}|\mathsf M\mathbf1|^2),
+\end{equation*}
+where $\mathcal G$ requires the row and column sums of $|\mathsf M_{ij}|$
+to be at most $C_A$. Fix $0<q\le\min\{1/4,1/(4C_A^2)\}$. For $t<\zeta$ the
+auxiliary event $\mathcal C:=\{S_1\cup S_2\subseteq I\}$ has probability
+$2^{-m}$. Conditional on $\mathcal C$ the assignments within $I$
+are unchanged, whence $\mathcal Y=16\E_*[\mathsf M\mathbf1\mid\mathcal C]$.
+On $\mathcal C$ the row and column bounds hold if the second sample
+satisfies $\max_i Q_i(x')<A_0$, for $C_A$ large enough.
+Indeed a sample with sums bounded by $A$ at its points has sums
+bounded by $4A$ at any centre, by recentering at the nearest point.
+Apply this to the active sample and to $x'$, with normalisation $1/N$.
+
+The failure probability in~\eqref{eq:iid} times the bound
+$CND^{-4}$ on $|\mathsf M\mathbf1|^2$ is $o(1)$. Jensen's inequality first
+for the square, then for the exponential, therefore gives
+\begin{equation}\label{eq:thin}
+ \frac q{256}|\mathcal Y|^2\le C+m\log2+\mathcal V(x).
+\end{equation}
+Indeed dropping the conditioning in the exponential average costs
+at most $2^m$. After $\zeta$ the inequality holds since $\mathcal Y=0$.
+
+We claim that $\log\E_{\rho_t^{\otimes N}}e^{\mathcal V}\lesssim D^{-1}$.
+Under this product law, swapping $x_j$ and $x'_j$ independently
+for $j\in S_2$ preserves $\mathcal G$ and introduces independent
+fair signs $\epsilon_j$ on the columns. On $\mathcal G$, Schur's test
+gives $\|\mathsf M\|_{\mathrm{op}}\le C_A$ as a map from $\R^N$ to
+$\R^{3N}$. With $G$ a standard Gaussian in $\R^{3N}$,
+the Gaussian comparison of~\cite[Remark~2.3]{HKZ} reads
+\begin{equation*}
+ \E_\epsilon e^{q|\mathsf M\epsilon|^2}
+ =\E_{G,\epsilon}e^{\sqrt{2q}\,G\cdot \mathsf M\epsilon}
+ \le\det(1-2q\mathsf M^*\mathsf M)^{-1/2}
+ \le e^{2q\sum_{i,j}|\mathsf M_{ij}|^2},
+\end{equation*}
+using $\cosh y\le e^{y^2/2}$ and integrating in $G$.
+
+Here is an exponential form of the disjoint tuples argument
+of~\cite[Section~2.4]{cut}. At fixed assignment put
+$w_e:=\ind_{\mathcal G}|\mathsf M_{ij}|^2$ for $e=(i,j)\in S_1\times S_2$.
+The sum incident to any label is bounded by
+$J:=C/(ND^2)=o(1)$ by the row and column bounds. Use the matching
+partition function~\cite{HL}
+$Z(s):=\sum_{\mathcal M}\prod_{e\in\mathcal M}s w_e$ over matchings,
+including the empty one. Under the law $\PP_s$ proportional to these
+products, removing $e$ gives $\PP_s(e\in\mathcal M)\le s w_e$. Differentiating gives
+\begin{equation*}
+ \forall\,s\in[0,1],\qquad
+ (\log Z)'(s)=\sum_e w_e\,\PP_s(\text{both ends of }e\text{ free})
+ \ge (1-2sJ)\sum_e w_e .
+\end{equation*}
+Hence $e^{2q\sum w_e}\le Z(1)$ for $q\le1/4$ and large $N$.
+Drop the common indicator in each product. Disjoint edges depend
+on independent marks $(x_i,x'_i)$, so
+$\E Z(1)\le\exp(\sum_{i,j}\E |\mathsf M_{ij}|^2)\le e^{C/D}$
+under the two product samples. Indeed the density of a difference
+is bounded by $\|\rho_t\|_2^2$ and $\|K_D\|_2^2\lesssim D^{-1}$.
+Averaging the sign bound, with value one off $\mathcal G$, proves
+the claim.
+
+\subsection{End of the comparison}
+Use the likelihood transfer of~\cite[Sections~2.2--2.3]{cut} on the
+comparison paths. By~\eqref{eq:likelihood},
+$\E_\PP e^{\mathcal V(\widetilde X(t))-\Lambda_t}\le e^{C/D}$. Jensen's
+inequality and~\eqref{eq:thin} give
+$\E_\PP |\mathcal Y|^2\lesssim\mathcal A(t)+D^{-1}+\E m$.
+Combining this with the cost of the missing columns, the bias
+and~\eqref{eq:labels}--\eqref{eq:inner} yields for a.e. $t$
+\begin{equation}\label{eq:close}
+ \mathcal A'(t)\lesssim\mathcal A(t)+D^{-1}+N^2b^{d_0-1}
+ +b^{d_0-4}+N^{1+1/p}D^{2(d_0-2)}
+ \lesssim\mathcal A(t)+N^{2/3+2/p}.
+\end{equation}
+The balanced terms are $N^2b^{d_0-1}=b^{d_0-4}=N^{2/3+2/p}$.
+Gronwall's inequality gives $\mathcal A(T)\lesssim N^{17/25}$.
+By~\eqref{eq:likelihood} and the martingale maximal inequality also
+$\E_\PP\sup_{t\le T}|\Lambda_t|\lesssim N^{17/25}$.
+This estimate concerns the comparison only.
+
+By exchangeability and superadditivity of relative entropy on
+$\lfloor N/k\rfloor$ disjoint blocks,~\eqref{eq:entropy} and
+Pinsker's inequality give a total variation error at most
+$C\sqrt{k/N^{8/25}}$ for the first $k$ comparison paths.
+These agree with the original ones except at cost
+$2\PP(\zeta\le T)+2k\E m(T)/N$ in total variation. By
+\eqref{eq:survive},~\eqref{eq:labels} and the trivial bound by two
+for $k>N^{8/25}$ we obtain~\eqref{eq:claim}. Increasing $C$
+covers the finitely many smaller $N$.
+
+\begin{remark}
+The exponent $8/25$ is chosen for simplicity. For any $\beta<1/3$
+one can take $p\ge256$ with $2/p<1/3-\beta$ in~\eqref{eq:close}.
+All integrability and exit estimates above persist, giving
+\eqref{eq:claim} with $\beta/2$ in place of $4/25$ and $T,C$ depending
+also on $\beta$. The companion note \emph{Pair occupation and the range
+$k=o(N^{1/3})$} treats the endpoint $\beta=1/3$ by integrating
+the two-particle estimate in time.
+\end{remark}
+
+\section{Initial laws and solutions of the forward equation}
+\label{sec:minimal}
+
+\begin{proof}[End of the proof of Theorem~\ref{theo:main}]
+We adapt~\cite[Lemma~3.3]{FW} to growing blocks. It remains to
+treat~\eqref{eq:entr} and the forward equation. Write
+$P_N^\circ$ for the path law starting from $f_{in}^{\otimes N}$. Since
+both initial laws pass through the same Markov kernel,
+$H(P_N\mid P_N^\circ)\le C$ by~\eqref{eq:entr}. For $0\le W\le1$,
+\begin{equation}\label{eq:transfer}
+ \E_{P_N}W\le\frac{C+\log 2}{\log(1+1/\E_{P_N^\circ}W)} .
+\end{equation}
+Indeed use the entropy inequality with
+$a:=\log(1+1/\E_{P_N^\circ}W)$ and $e^{aW}\le1+(e^a-1)W$, interpreting
+the bound by continuity at zero. Taking the indicator of
+$\{\dagger^N\}$ proves the lifetime assertion by~\eqref{eq:claim}.
+
+For $2k\le N$ and $|\psi|\le1$ on $k$ paths, denote by $\bar\psi$
+its average over $\lfloor N/k\rfloor$ disjoint blocks. Put
+$W:=|\bar\psi-P^{\otimes k}\psi|/2$. Expanding the square and
+using symmetry gives
+\begin{equation*}
+ \E_{P_N^\circ}W^2\lesssim k/N+\|(P_N^\circ)^{(2k)}-P^{\otimes 2k}\|_{\TV},
+\end{equation*}
+since the cross terms vanish under the product law. For
+$k=o(N^{8/25})$ this tends to zero uniformly in $\psi$.
+By symmetry $|P_N^{(k)}\psi-P^{\otimes k}\psi|\le2\E_{P_N}W$,
+so~\eqref{eq:transfer} gives the claim. Taking $k=1$ and a countable
+convergence-determining family of bounded continuous tests gives weak
+convergence in probability of the empirical measures.
+
+Let us turn to the forward equation. For a related minimality
+property in the locally elliptic case with a stationary probability
+see~\cite[Corollary~2.4]{BKS}.
+Let $\nu_t$ be a probability solution with $\nu_0=\mu_N$, and
+$\mathcal L$ the generator of~\eqref{eq:sde}. Even for solutions
+given a.e.\ in time, testing against $\psi\in C_c^\infty(\mathcal O)$
+identifies the continuous representative of $\nu_t\psi$ since
+$\mathcal L\psi$ is bounded. Positivity and the mass bound extend
+by continuity, defining a subprobability on $\mathcal O$ at each time.
+We claim
+\begin{equation}\label{eq:dominate}
+ \nu_t|_{\mathcal O}\ge\PP_{\mu_N}(Z(t)\in\cdot,\ t<\xi_N).
+\end{equation}
+For $\psi\ge0$ choose a compact $D_1$ containing its support and
+open sets $D_1\Subset U\Subset V\Subset\mathcal O$. Extend the drift
+from $\overline V$ smoothly to a bounded drift with bounded derivatives
+and denote the resulting diffusion by $\widehat Z$. Choose smooth
+$0\le\eta\le1$ zero on $D_1$ and one on $U^c$. Put
+\begin{equation*}
+ u_j(s,z):=\E_z\left[\psi(\widehat Z(t-s))
+ \exp\left(-j\int_0^{t-s}\eta(\widehat Z(a))\dif a\right)\right].
+\end{equation*}
+Differentiating the smooth additive noise flow and using the semigroup
+property gives $(\partial_s+\mathcal L)u_j=j\eta u_j$ on $V$.
+Uniformly for $s\le t$ and $z\notin V$, $u_j\to0$. Indeed the
+probability of reaching $U$ by $j^{-1/2}$ tends uniformly to zero
+by boundedness of the drift and the Brownian maximum bound. Later
+entry costs a factor at most $e^{-\sqrt j}$.
+
+Average $(y-a)_+$ against a smooth probability density supported
+in $(\delta,2\delta)$ to obtain $\varphi_\delta(y)$. For large $j$,
+$w:=\varphi_\delta(u_j)$ is supported in $\overline V$ and satisfies
+$(\partial_s+\mathcal L)w\ge0$ by convexity and monotonicity.
+Since $w(t)\le\psi$, testing gives
+\begin{equation*}
+ \nu_t\psi\ge\mu_N w(0)\ge
+ \E_{\mu_N}[\psi(Z(t))\ind_{\{t<\xi_N,\ Z([0,t])\subset D_1\}}]-2\delta .
+\end{equation*}
+Let $\delta\downarrow0$ and exhaust $\mathcal O$ by compacts to
+obtain~\eqref{eq:dominate}.
+
+For the probability representatives of the theorem, $\nu_t^{(k)}$ dominates the time-$t$ projection of the paths
+surviving to $T$. Evaluate ordinary paths at $t$ and send $\dagger^k$
+to the normalised excess of $\nu_t^{(k)}$ over this projection,
+arbitrarily if the excess vanishes. This kernel contracts total
+variation, giving
+\begin{equation*}
+ \sup_{t\le T}\|\nu_t^{(k)}-f_t^{\otimes k}\|_{\TV}
+ \le\|P_N^{(k)}-P^{\otimes k}\|_{\TV}.
+\end{equation*}
+For repulsion choose $C_N$ so that $H_N+C_N\ge1+\sum_i|v_i|^2$. Its drift is $6\sigma N$. Starting
+at any point of $\mathcal O$, stopping at increasing energy levels
+rules out finite time explosion by the first moment bound, since
+bounded energy prevents collisions and bounds displacement on finite
+intervals. Hence $\xi_N=\infty$ almost surely and~\eqref{eq:dominate}
+is equality. This also identifies the narrowly continuous version
+in the repulsive case for solutions given a.e.\ in time.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BKS} V.~I.~Bogachev, T.~I.~Krasovitskii and S.~V.~Shaposhnikov,
+\emph{On uniqueness of probability solutions of the
+Fokker--Planck--Kolmogorov equation},
+\href{https://doi.org/10.1070/SM9427}{Sb. Math. \textbf{212} (2021), 745--781}.
+
+\bibitem{Bouchut} F.~Bouchut,
+\emph{Existence and uniqueness of a global smooth solution for the
+Vlasov--Poisson--Fokker--Planck system in three dimensions},
+\href{https://doi.org/10.1006/jfan.1993.1011}{J. Funct. Anal. \textbf{111} (1993), 239--258}.
+
+\bibitem{Bsmooth} F.~Bouchut,
+\emph{Smoothing effect for the non-linear Vlasov--Poisson--Fokker--Planck system},
+\href{https://doi.org/10.1006/jdeq.1995.1146}{J. Differential Equations \textbf{122} (1995), 225--238}.
+
+\bibitem{BDJ} D.~Bresch, M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions},
+\arxiv{2402.04695v3} (2026).
+
+\bibitem{BJS} D.~Bresch, P.-E.~Jabin and J.~Soler,
+\emph{A new approach to the mean-field limit of Vlasov--Fokker--Planck equations},
+\href{https://doi.org/10.2140/apde.2025.18.1037}{Anal. PDE \textbf{18} (2025), 1037--1064}.
+
+\bibitem{CCS} J.~A.~Carrillo, Y.-P.~Choi and S.~Salem,
+\emph{Propagation of chaos for the Vlasov--Poisson--Fokker--Planck
+equation with a polynomial cut-off},
+\href{https://doi.org/10.1142/S0219199718500396}{Commun. Contemp. Math. \textbf{21} (2019), 1850039}.
+
+\bibitem{CJ} L.~Chen, J.~Jung, P.~Pickl and Z.~Wang,
+\emph{On the mean-field limit of Vlasov--Poisson--Fokker--Planck equations},
+\href{https://doi.org/10.1063/5.0272160}{J. Math. Phys. \textbf{67} (2026), 061503}.
+
+\bibitem{CK} H.~Cohn and R.~M.~Kulsrud,
+\emph{The stellar distribution around a black hole: Numerical
+integration of the Fokker--Planck equation},
+\href{https://doi.org/10.1086/156685}{Astrophys. J. \textbf{226} (1978), 1087--1108}.
+
+\bibitem{DJ} M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions:
+The 2D Vlasov--Poisson equation and fluctuations},
+\arxiv{2608.04104v3} (2026).
+
+\bibitem{FW} X.~Feng and Z.~Wang,
+\emph{Modulated Gibbs measure and mean-field limit for 3D
+Vlasov--Poisson--Fokker--Planck equations},
+\arxiv{2609.08640} (2026).
+
+\bibitem{GLT} G.~Guo, M.~Latypov and M.~Toma\v{s}evi\'c,
+\emph{Mean-field limit of particle systems with absorption},
+\arxiv{2310.10742v3} (2026).
+
+\bibitem{HJM} Z.~Hao, J.-F.~Jabir, S.~Menozzi, M.~R\"ockner and X.~Zhang,
+\emph{Propagation of chaos for moderately interacting particle systems
+related to singular kinetic McKean--Vlasov SDEs},
+\href{https://doi.org/10.1137/25M1762671}{SIAM J. Math. Anal. \textbf{58} (2026), 4854--4915}.
+
+\bibitem{HZZ} Z.~Hao, X.~Zhang and X.~Zhao,
+\emph{Quantitative propagation of chaos and fluctuations for kinetic
+McKean--Vlasov SDEs with singular interaction kernels},
+\arxiv{2607.13379} (2026).
+
+\bibitem{HS} M.~Hauray and S.~Salem,
+\emph{Propagation of chaos for the Vlasov--Poisson--Fokker--Planck system in 1D},
+\href{https://doi.org/10.3934/krm.2019012}{Kinet. Relat. Models \textbf{12} (2019), 269--302}.
+
+\bibitem{HV} K.~J.~Havlak and H.~D.~Victory, Jr.,
+\emph{The numerical analysis of random particle methods applied to
+Vlasov--Poisson Fokker--Planck kinetic equations},
+\href{https://doi.org/10.1137/0733016}{SIAM J. Numer. Anal. \textbf{33} (1996), 291--317}.
+
+\bibitem{HL} O.~J.~Heilmann and E.~H.~Lieb,
+\emph{Theory of monomer-dimer systems},
+\href{https://doi.org/10.1007/BF01877590}{Commun. Math. Phys. \textbf{25} (1972), 190--232}.
+
+\bibitem{HKZ} D.~Hsu, S.~M.~Kakade and T.~Zhang,
+\emph{A tail inequality for quadratic forms of subgaussian random vectors},
+\href{https://doi.org/10.1214/ECP.v17-2079}{Electron. Commun. Probab. \textbf{17} (2012), no.~52, 1--6}.
+
+\bibitem{HLP} H.~Huang, J.-G.~Liu and P.~Pickl,
+\emph{On the mean-field limit for the Vlasov--Poisson--Fokker--Planck system},
+\href{https://doi.org/10.1007/s10955-020-02648-3}{J. Stat. Phys. \textbf{181} (2020), 1915--1965}.
+
+\bibitem{JW16} P.-E.~Jabin and Z.~Wang,
+\emph{Mean field limit and propagation of chaos for Vlasov systems with
+bounded forces},
+\href{https://doi.org/10.1016/j.jfa.2016.09.014}{J. Funct. Anal. \textbf{271} (2016), 3588--3627}.
+
+\bibitem{JW18} P.-E.~Jabin and Z.~Wang,
+\emph{Quantitative estimates of propagation of chaos for stochastic
+systems with $W^{-1,\infty}$ kernels},
+\href{https://doi.org/10.1007/s00222-018-0808-y}{Invent. Math. \textbf{214} (2018), 523--591}.
+
+\bibitem{Jabir} J.-F.~Jabir,
+\emph{Rate of propagation of chaos for diffusive stochastic particle
+systems via Girsanov transformation},
+\arxiv{1907.09096} (2019).
+
+\bibitem{JTT} J.-F.~Jabir, D.~Talay and M.~Toma\v{s}evi\'c,
+\emph{Mean-field limit of a particle approximation of the one-dimensional
+parabolic--parabolic Keller--Segel model without smoothing},
+\href{https://doi.org/10.1214/18-ECP183}{Electron. Commun. Probab. \textbf{23} (2018), no.~84, 1--14}.
+
+\bibitem{JQWZ} N.~Jiang, Z.~Qiao, J.~Wu and J.~Zhang,
+\emph{Uniform-in-time propagation of chaos for the three-dimensional
+repulsive Vlasov--Poisson--Fokker--Planck system},
+\arxiv{2612.26355} (2026).
+
+\bibitem{JW} N.~Jiang and J.~Wu,
+\emph{Quantitative propagation of chaos in total variation for
+unregularized Vlasov--Riesz--Fokker--Planck systems},
+\arxiv{2609.23709v2} (2026).
+
+\bibitem{JWall} N.~Jiang and J.~Wu,
+\emph{Quantitative propagation of chaos on arbitrary finite time
+intervals for the three-dimensional repulsive
+Vlasov--Poisson--Fokker--Planck equation},
+\arxiv{2610.40422} (2026).
+
+\bibitem{Lacker} D.~Lacker,
+\emph{Hierarchies, entropy, and quantitative propagation of chaos for
+mean field diffusions},
+\href{https://doi.org/10.2140/pmp.2023.4.377}{Probab. Math. Phys. \textbf{4} (2023), 377--432}.
+
+\bibitem{Li} G.~Li,
+\emph{Effects of microscopic dynamics on Brownian coagulation},
+\arxiv{1412.5645} (2014).
+
+\bibitem{LWW} L.~Li, Yuelin Wang and Yuliang Wang,
+\emph{Propagation of chaos in path spaces via information theory},
+\arxiv{2312.00339v3} (2025).
+
+\bibitem{MT} J.~Magorrian and S.~Tremaine,
+\emph{Rates of tidal disruption of stars by massive central black holes},
+\href{https://doi.org/10.1046/j.1365-8711.1999.02853.x}{Mon. Not. R. Astron. Soc. \textbf{309} (1999), 447--460}.
+
+\bibitem{NN} P.~T.~Nam and T.~T.~Nguyen,
+\emph{Propagation of chaos with singular potentials: A weighted duality approach},
+\arxiv{2611.25687} (2026).
+
+\bibitem{Pierret} F.~Pierret,
+\emph{Stochastic Gauss equations},
+\href{https://doi.org/10.1007/s10569-015-9652-1}{Celest. Mech. Dyn. Astron. \textbf{124} (2016), 109--126}.
+
+\bibitem{RV} M.~Rudelson and R.~Vershynin,
+\emph{Hanson--Wright inequality and sub-gaussian concentration},
+\href{https://doi.org/10.1214/ECP.v18-2865}{Electron. Commun. Probab. \textbf{18} (2013), no.~82, 1--9}.
+
+\bibitem{cut} \emph{The three-dimensional Vlasov--Poisson limit and its fluctuations
+below the square root scale}, manuscript, revision 3, 12 December 2026,
+\href{https://github.com/cm612/derivationvlasovpoisson/blob/12a7f1783dffaae0a34414b752b82ac0674c268d/coulomb-cutoff-below-sqrtN/Coulomb-cutoff-rev3.tex}{\texttt{Coulomb-cutoff-rev3.tex}}.
+\end{thebibliography}
+\end{document}
