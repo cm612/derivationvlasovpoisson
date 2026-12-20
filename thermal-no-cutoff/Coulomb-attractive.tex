@@ -1,0 +1,1011 @@
+% AI-assisted research manuscript, 20 December 2026. Compile twice with pdfLaTeX.
+% Based on the Many-particle notes Coulomb-thermal-signs.tex,
+% Coulomb-thermal-stability.tex and Riesz-partition.tex. The proof
+% below uses a linear-growth remainder and a relative energy stop.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=29mm,vmargin=25mm,headsep=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=ForestGreen,citecolor=ForestGreen,
+ urlcolor=MidnightBlue,pdfstartview=Fit,
+ pdftitle={The attractive Vlasov-Poisson limit without cutoff for thermal data}]{hyperref}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\setlength{\emergencystretch}{1.5em}
+
+\title[The attractive Vlasov--Poisson limit for thermal data]
+{The attractive Vlasov--Poisson limit\\ without cutoff for thermal data}
+\date{\today}
+\keywords{Vlasov--Poisson equation, gravitation, propagation of chaos,
+partition function}
+
+\begin{document}
+\begin{abstract}
+We prove propagation of chaos for the attractive Vlasov--Poisson
+system in three dimensions without cutoff, for independent initial
+data sampled from a Maxwell--Boltzmann equilibrium. On any fixed time
+interval the particle dynamics exists with probability at least
+$1-CN^{-\alpha}$ for some $C,\alpha>0$ and the marginals of
+order $o(N)$ converge in total variation. We give a short probabilistic
+proof of the repulsive partition function estimate at any temperature and
+obtain quantitative estimates on trajectories and close encounters
+for both signs.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+\subsection{The problem at hand}
+Distribute $N$ particles independently and uniformly on the flat
+torus $\mathbb T^3:=\R^3/\mathbb Z^3$ and give them independent
+Maxwellian velocities. In the attractive Vlasov--Poisson equation
+the density remains constant and the characteristics are straight
+lines. The particles, however, attract each other with a force
+of order $1/(Nr^2)$ at distance $r$. We prove that on any fixed
+time interval their trajectories remain close on average to the
+straight lines with the same initial data. We also prove convergence
+in total variation of the joint law of any $o(N)$ particles.
+
+More generally let $G$ be the zero mean solution of
+$-\Delta G=4\pi(\delta_0-1)$ on $\mathbb T^3$ and $W=0$, or take
+$G(x)=1/|x|$ and $W(x)=\omega^2|x|^2/2$ in $\R^3$, $\omega>0$.
+With $q:=1/N$, $Z_i:=(X_i,V_i)$ and $Z:=(Z_1,\ldots,Z_N)$,
+consider Newton's equations
+\begin{equation}\label{eq:motion}
+ \dot X_i=V_i,\qquad
+ \dot V_i=-\nabla W(X_i)+\sigma q\sum_{j\ne i}\nabla G(X_i-X_j),
+ \qquad 1\le i\le N .
+\end{equation}
+Since $\nabla G(x)=-x/|x|^3$ up to a smooth correction near the
+origin, $\sigma=1$ corresponds to attraction and $\sigma=-1$ to
+repulsion. The corresponding Vlasov--Poisson equation is
+\begin{equation*}
+ \partial_t f+v\cdot\nabla_x f+
+ \left(-\nabla W+\sigma\nabla G*\rho_f\right)\cdot\nabla_v f=0,
+ \qquad \rho_f(t,x):=\int_{\R^3} f(t,x,v)\dd v .
+\end{equation*}
+
+\subsection{Thermal data}
+We assume that $\beta>0$ and $\rho$ is a bounded probability
+density such that, with $U:=G*\rho$,
+\begin{equation}\label{eq:equilibrium}
+ \rho=\frac{e^{-\beta(W-\sigma U)}}{\int e^{-\beta(W-\sigma U)}\dd x},
+ \qquad f(x,v):=\rho(x)\left(\frac{\beta}{2\pi}\right)^{3/2}
+                        e^{-\beta|v|^2/2}.
+\end{equation}
+Then $f$ is stationary. We denote by $\phi_t$ its characteristic
+flow with field $E:=-\nabla W+\sigma\nabla U$. The mass and
+boundedness of $\rho$ bound $U$ and $\nabla U$. Hence
+\eqref{eq:equilibrium} gives a bounded integrable $\nabla\rho$
+with Gaussian decay in the trap. Writing
+$\nabla^2U=\nabla G*\nabla\rho$ yields a Lipschitz bound on $E$.
+
+The choice $\rho=1$ works on the torus at any temperature.
+In the trap we assume existence. For instance if $\beta\omega^2=1$
+and $\beta$ is small, the right-hand side of~\eqref{eq:equilibrium}
+defines a contraction on probability densities bounded by twice
+the unit Gaussian $\gamma$, for the norm $\|u/\gamma\|_\infty$.
+Indeed $\|G*u\|_\infty\le C\|u/\gamma\|_\infty$, so normalising
+$\gamma e^{\sigma\beta U}$ gives a map into this set with Lipschitz
+constant $C\beta$. Without confinement in $\R^3$ boundedness of
+$U$ precludes a probability density of this form.
+
+Let $N\ge2$. Take $Z(0)$ of law $Q:=f^{\otimes N}$, write $\mu(\dd x):=\rho(x)\dd x$
+and denote by $\zeta_N$ the maximal lifetime of~\eqref{eq:motion}
+with distinct positions. We send the system to a cemetery state
+upon failure and denote by $F_N(t)$ their law, by $F_N^{(k)}(t)$
+its marginal of order $k$. We use $\|\cdot\|_{\TV}$ for total
+variation distance, i.e. the supremum over events, and
+$H(P\mid Q):=\int\log(\dd P/\dd Q)\dd P$ for relative entropy
+when $P\ll Q$. The constants below are computable from the proofs.
+They depend only on $\beta$, $\|\rho\|_\infty$, the geometry
+(including $\omega$ in the trap), and on the indicated time $T$
+for finite time estimates.
+
+\subsection{Main results}
+For attraction there is no finite Gibbs measure for the particle
+system. We obtain an entropy estimate on a single set of initial
+conditions for the whole time interval.
+
+\begin{theorem}[Attraction]\label{theo:main}
+Assume~\eqref{eq:equilibrium} with $\sigma=1$. Given $T>0$,
+there are $C_T,\alpha>0$ such that for $N$ sufficiently large
+there exists a symmetric event $\mathcal G\subset\{\zeta_N>T\}$
+with
+\begin{equation*}
+ \PP(\mathcal G^c)\le C_T N^{-\alpha},\qquad
+ \sup_{0\le t\le T} H\big(\mathrm{Law}(Z(t)\mid\mathcal G)\mid Q\big)
+       \le C_T .
+\end{equation*}
+In particular the original marginals satisfy
+\begin{equation}\label{eq:chaos}
+ \forall\,1\le k\le N,\qquad
+ \sup_{0\le t\le T}\|F_N^{(k)}(t)-f^{\otimes k}\|_{\TV}
+ \le C_T\left(\sqrt{k/N}+N^{-\alpha}\right).
+\end{equation}
+\end{theorem}
+
+Remark~\ref{rem:time} gives convergence up to times of order
+$\log\log N$. The lifetime estimate does not imply almost sure
+global existence for fixed $N$. The stationarity
+assumption is used in the change of density~\eqref{eq:ratio}.
+Maxwellian velocities alone would leave a sum of $N$ one-particle
+terms in its logarithm.
+
+For repulsion we give a probabilistic proof of the following
+Coulomb estimates, with the normalisation $1/N$ in~\eqref{eq:motion}.
+Denote by
+$G^\circ(x,y):=G(x-y)-U(x)-U(y)+\int U\dd\mu$ the centred
+potential and put $B_G:=q\sum_{i<j}G^\circ(X_i,X_j)$.
+
+\begin{proposition}[Repulsion]\label{prop:repulsion}
+For any bounded probability density $\rho$ in either geometry,
+\begin{equation}\label{eq:partition}
+ \forall\, s\ge0,\qquad
+ 0\le\log\E_{\mu^{\otimes N}}e^{-sB_G}\le C\min(s^2,s^{3/2}),
+\end{equation}
+where $C$ depends only on $\|\rho\|_\infty$ and the geometry.
+Under~\eqref{eq:equilibrium} with $\sigma=-1$ the particle flow
+is global and $\sup_{t\ge0}H(F_N(t)\mid Q)\le C$.
+\end{proposition}
+
+In particular for repulsion~\eqref{eq:chaos} holds uniformly
+in time without the term $N^{-\alpha}$. To compare trajectories,
+let $\bar Z_i(t):=(\bar X_i(t),\bar V_i(t)):=\phi_t Z_i(0)$
+and $r_{ij}:=|X_i-X_j|$. We use the periodic distance when
+appropriate and the sum of position and velocity distances in
+phase space. In the following estimates a failure before or at
+$T$ counts as an exceptional event in each probability.
+
+\begin{theorem}[Trajectories and close encounters]\label{theo:paths}
+Assume~\eqref{eq:equilibrium} with either sign. For any $T>0$
+there are $C_T,\alpha>0$ such that
+\begin{equation}\label{eq:paths}
+ \PP\left(q\sum_i\left(\sup_{0\le t\le T}|Z_i(t)-\bar Z_i(t)|
+     +\int_0^T|\dot V_i(t)-E(\bar X_i(t))|\dd t\right)
+      >C_T N^{-1/3}\right)\le C_T N^{-\alpha}.
+\end{equation}
+Moreover
+\begin{align}
+ \forall\,0<\delta\le1,\quad
+ \PP\left(\min_{i<j,\,0\le t\le T} r_{ij}(t)\le\delta/N\right)
+ &\le C_T(\delta+N^{-1})^\alpha ,\label{eq:min}\\
+ \forall\, b>0,\quad
+ \PP\left(\min_{j\ne1,\,0\le t\le T} r_{1j}(t)\le b\right)
+ &\le C_T(Nb^2+N^{-\alpha}).\label{eq:tag}
+\end{align}
+\end{theorem}
+
+In particular the probability of a close encounter tends to zero
+at distance $o(N^{-1})$ for the whole system and $o(N^{-1/2})$
+for a tagged particle. The order $N^{-1/3}$ in~\eqref{eq:paths}
+is attained by the acceleration term (Remark~\ref{rem:sharp}).
+By the law of large numbers for the independent characteristics,
+\eqref{eq:paths} also gives weak convergence in probability of the
+empirical measure on continuous trajectories to the law of $\phi_t Z_1(0)$.
+
+\begin{remark}\label{rem:motion}
+All conclusions hold for the moving profiles
+$f_t(x,v):=f(x-a(t),v-\dot a(t))$ with $\ddot a=-\omega^2a$ in the trap
+and $\ddot a=0$ on the torus. Indeed the common translation by
+$(a,\dot a)$ preserves both equations and all differences. The
+reference law is now $f_t^{\otimes N}$ and the field is
+$E_t(x)=E(x-a(t))+\ddot a(t)$.
+\end{remark}
+
+
+\subsection{Previous results and contribution}
+For the passage from Newton's equations to Vlasov characteristics
+with regular interactions see Braun and Hepp~\cite{BH}. In three
+dimensions Lazarovici and Pickl~\cite{LP}, Gra\ss{}~\cite{Grass}
+and Feistl-Held and Pickl~\cite{FHP} treated both signs of the
+Coulomb force with a cutoff, down to $N^{-5/12+\varepsilon}$
+in the latter work. They control the maximum over particles
+and allow the density to evolve.
+
+Comparison of the logarithms of densities up to a stopping time in~\cite{Cut} applies with a
+cutoff $N^{-51/100}$. Here we use stationarity to dispense with
+the cutoff. Without cutoff see Duerinckx and Jabin~\cite{DJ2}
+in two dimensions and, for milder singularities in dimension
+three, Nam and Nguyen~\cite{NN} with vanishing noise and
+the manuscript~\cite{Rosenzweig} for kinetic Riesz systems.
+
+The use of Gibbs invariance to compare trajectories for singular
+forces below the Coulomb singularity appears in Barr\'e, Hauray and
+Jabin~\cite{BHJ}. For comparison with a Maxwellian product see
+also Duerinckx and Saint-Raymond~\cite{DSR}. Duerinckx and
+Jabin~\cite{DJ} derive the linearised equation for fluctuations
+around Gibbs equilibrium, including the three-dimensional repulsive
+Coulomb case at high temperature.
+
+The centring in both variables in~\eqref{eq:partition} is familiar
+from the exponential estimates of Jabin and Wang~\cite[Theorem~4]{JW}.
+For the Coulomb potential the high temperature estimate
+in~\cite[Theorem~2.1]{DJ} was extended to arbitrary temperatures
+by Wang and Zhao~\cite[Theorem~1.1]{WZ} and Delgadino, Gvalani
+and Rosenzweig~\cite[Remark~2.1 and Theorem~2.2]{DGR}.
+Wang and Zhao give the dependence on $s$ in~\eqref{eq:partition}
+in Euclidean space and deduce the kinetic entropy estimate with
+normalisation $1/(N-1)$ in~\cite[Proposition~4.2]{WZ}. The bound
+at fixed temperature in~\cite{DGR} includes the torus, see also
+\cite[Lemma~3.3]{GLNW}.
+
+Wang and Zhao use a graph expansion and Delgadino, Gvalani and
+Rosenzweig use decoupling.
+We use the same separation of a positive definite regular part
+from a small singular remainder. We reveal one particle at a time
+and use a one-sided bound on the martingale increments.
+The error in the exponential estimate grows only linearly in
+a large negative increment. This gives the dependence on $s$ in
+\eqref{eq:partition} by estimating the effect of replacing one
+particle. For attraction we impose the upper bound on the
+increments by restricting the potential seen by each particle.
+We estimate the probability of leaving this set in
+Section~\ref{sec:attraction}. For a related
+restriction on local counts in the attractive logarithmic gas
+see~\cite[Lemma~6.1]{DGRlog}.
+
+There is a further difficulty specific to Newtonian attraction.
+One pair already gives $\int_0^a r^2 e^{\beta q/r}\dd r=\infty$
+in the partition function (see also~\cite{Kiessling} on the
+regularised gravitational gas). The classical results on the
+improbability of collisions at fixed $N$ in Euclidean space~\cite{Saari,FK} do not estimate the probability of close encounters
+at scales depending on $N$ in~\eqref{eq:motion}.
+
+Let us explain the role of the kinetic energy. Two particles at distance $2q$ have
+relative energy $|w|^2/4-q/r\ge-1/2$, where $w$ denotes their
+relative velocity. Until this energy falls below $-1$, the
+Maxwellian factor $e^{-\beta|w|^2/4}$ compensates $e^{\beta q/r}$.
+Integration in $w$ with one power of the speed leaves a factor
+of order $1+q/r$. This suffices both to bound the flux through
+a sphere of radius $o(q)$ and to estimate the work of the other
+particles before the relative energy reaches $-1$. Indeed
+$|X_i-X_\ell|^{-2}$ is locally integrable in $X_\ell$
+and integration in the relative position of the pair contributes
+$O(q^3)$ when $r\le 2q$.
+Summing over pairs gives $N^2q^3=1/N$. The same compensation
+therefore controls the probability of losing the energy bound
+on which it relies.
+
+\section{A probabilistic proof of the partition function bound}
+\label{sec:partition}
+We prove~\eqref{eq:partition} and the repulsive entropy estimate.
+We keep track of the restriction needed for attraction.
+
+\subsection{A one-sided exponential estimate}
+
+Let $X_1,\ldots,X_n$ be independent with law $\mu$, $n\le N$ and
+$q=1/N$. For a symmetric kernel $h\ge0$ define
+\begin{equation*}
+ h_\mu(x):=\int h(x,y)\dd\mu(y),\qquad
+ b:=\sup_x h_\mu(x),\qquad v:=\sup_x\int h(x,y)^2\dd\mu(y)<\infty ,
+\end{equation*}
+\begin{equation*}
+ h^\circ(x,y):=h(x,y)-h_\mu(x)-h_\mu(y)+\int h_\mu\dd\mu,
+ \qquad B_h:=q\sum_{i<j\le n}h^\circ(X_i,X_j).
+\end{equation*}
+For a potential we use $h(x,y):=h(x-y)$. Let $\lambda\in\R$,
+$\Lambda\ge1$ and put
+\begin{equation*}
+ z_m(y):=2\lambda q\sum_{i<m}h^\circ(X_i,y),\qquad
+ \mathcal C_{\Lambda}:=\{z_m(X_m)\le \Lambda\ \text{for all }m\le n\}.
+\end{equation*}
+We claim that for constants $c_{\Lambda},C_{\Lambda}>0$ depending only on $\Lambda$,
+\begin{equation}\label{eq:one}
+ |\lambda|b\le c_{\Lambda}\quad\Longrightarrow\quad
+ \log\E\left[\ind_{\mathcal C_{\Lambda}}\exp(\lambda B_h)\right]
+ \le C_{\Lambda}\lambda^2 v .
+\end{equation}
+Note that for $\lambda<0$ the restriction is void since $h^\circ\ge-2b$
+and we take $4c_{\Lambda}\le1$.
+
+We use the martingale decomposition of a centred $U$-statistic
+as in~\cite[Lemma~2.1 and proof of Theorem~3.1]{HRB}. We modify
+the one-sided bound in~\cite[Corollary~3.2 and Proposition~3.3]{Freedman}
+to keep a remainder of linear growth at $-\infty$. Indeed for $\psi(u):=\sqrt{1+u^2}-1$,
+\begin{equation*}
+ e^u\ind_{\{u\le \Lambda\}}\le 1+u+A_{\Lambda}\psi(u)
+ \qquad(u\in\R)
+\end{equation*}
+with $A_{\Lambda}:=4e^\Lambda$, by Taylor's formula for $|u|\le1$ and
+$\psi(u)\ge |u|/3$ for $|u|\ge1$. Since $\int z_m\dd\mu=0$, conditioning
+successively on the preceding variables gives, with
+$F:=\sum_{m\le n}\int\psi(z_m)\dd\mu$,
+\begin{equation*}
+ \E\left[\ind_{\mathcal C_{\Lambda}}e^{2\lambda B_h-A_{\Lambda} F}\right]\le1.
+\end{equation*}
+In fact the conditional expectation of each factor is at most
+$(1+u)e^{-u}$ with $u:=A_{\Lambda}\int\psi(z_m)\dd\mu$.
+Taking the square root and applying Cauchy--Schwarz leaves us
+to bound $\log\E e^{A_{\Lambda} F}$.
+By $\psi(u)\le u^2/2$ and independence,
+$\E F\le 2\lambda^2 q^2\sum_m(m-1)\iint |h^\circ|^2\dd\mu\dd\mu
+\le C\lambda^2 v$.
+We prove $\log\E e^{A_{\Lambda} F}\le 2 A_{\Lambda}\E F$.
+
+Replace $X_i$ by an independent copy $X_i'$ to obtain $F^{(i)}$,
+and denote by $\E'$ expectation over the copies. By convexity
+of $\psi$,
+\begin{equation*}
+ (F-F^{(i)})_+\le 2|\lambda|q\sum_{m>i}
+ \int |\psi'(z_m(y))|
+ \big(h(X_i,y)+h(X_i',y)+2b\big)\dd\mu(y).
+\end{equation*}
+The integral of the weights on the right, including $2|\lambda|q$,
+is at most $8|\lambda|b$. Squaring by Cauchy--Schwarz, averaging
+and summing in $i$ gives
+\begin{equation*}
+ \sum_i\E'(F-F^{(i)})_+^2
+ \le C|\lambda|b\sum_m\int
+ |\psi'(z_m)|^2\big(|z_m|+C|\lambda|b\big)\dd\mu
+ \le C|\lambda|b F .
+\end{equation*}
+Indeed $2|\lambda|q\sum_{i<m}h(X_i,y)\le |z_m(y)|+4|\lambda|b$,
+and $(1+|u|)|\psi'(u)|^2\le C\psi(u)$.
+
+Finally put $\Phi(s):=\log\E e^{sF}$, finite since
+$F\le Cn|\lambda|b$. By tensorisation of entropy
+(see~\cite[Eq.~(6.1) and Theorem~6.15]{BLM}), for $s>0$,
+\begin{equation*}
+ s\Phi'(s)-\Phi(s)\le
+ s^2\frac{\E[e^{sF}\sum_i\E'(F-F^{(i)})_+^2]}{\E e^{sF}}
+ \le C|\lambda|b\,s^2 \Phi'(s).
+\end{equation*}
+Indeed convexity of $Y\mapsto\E(Y\log Y)-\E Y\log\E Y$
+and successive conditioning bound the entropy by the sum of
+expected one-variable entropies. Each is bounded by the conditional
+covariance of $e^{sF}$ and $sF$ by Jensen's inequality.
+Writing the covariance with an independent copy and using symmetry
+restricts the difference to $F>F^{(i)}$, where
+$e^{sF}-e^{sF^{(i)}}\le s e^{sF}(F-F^{(i)})$.
+Divide by $s^2$ and integrate from zero to $A_{\Lambda}$ to get
+$\Phi(A_{\Lambda})/A_{\Lambda}\le\E F+C|\lambda|b \Phi(A_{\Lambda})$.
+Taking $C c_{\Lambda} A_{\Lambda}\le1/2$ proves~\eqref{eq:one}.
+
+
+\subsection{Separation of the Coulomb singularity}
+We regularise the potential only in the estimates. Let $\eta_a$ be
+the rescaling to radius $a<1/16$ of a fixed smooth radial probability
+density supported in the unit ball. Set $\nu_a:=\eta_a*\eta_a$,
+$g:=G*\nu_a$ and
+\begin{equation*}
+ H_a(x):=|x|^{-1}-(|\cdot|^{-1}*\nu_a)(x)
+ \quad\hbox{in }\R^3 .
+\end{equation*}
+The spherical average of $|x-s\theta|^{-1}$ is $1/\max(|x|,s)$
+by integration in the polar angle. Hence
+$0\le H_a\le\ind_{\{|x|\le2a\}}/|x|$. On the torus we periodise
+$H_a$ and $\nu_a$. Applying $-\Delta$ shows that $G=g+H_a$ up to
+a constant, which disappears upon centring.
+
+The Fourier transform or Fourier coefficients of $g$ are
+nonnegative by the Poisson equation and
+$\widehat{\nu_a}=|\widehat{\eta_a}|^2$. Its quadratic form on
+$\sum_i(\delta_{X_i}-\mu)$ is therefore nonnegative. Subtracting
+the diagonal, bounded by $CN/a$, gives $B_g\ge-C/a$.
+On the other hand $H_a$ satisfies $b\le Ca^2$, $v\le Ca$.
+Applying~\eqref{eq:one} with $\lambda=-s$ and $\Lambda=1$, we get
+\begin{equation*}
+ \log\E_{\mu^{\otimes N}} e^{-sB_G}\le C(s/a+s^2a)
+ \quad\hbox{if }sa^2\le c .
+\end{equation*}
+Taking $a=c'(1+s)^{-1/2}$ with $c'$ small gives the bound for
+$s\ge1$. For $s$ small apply~\eqref{eq:one} directly to $G$
+shifted by a constant to be nonnegative. The two estimates
+also give the bound on the intervening compact interval. Jensen's
+inequality gives the lower bound in~\eqref{eq:partition}.
+
+\begin{remark}\label{rem:fixed}
+For fixed $s>0$ the upper bound on $\E_{\mu^{\otimes N}} e^{-sB_G}$ remains
+uniform in $N$ if we prescribe any fixed number $k$ of positions,
+with a constant depending also on $k$. Indeed we retain the lower
+bound on $B_g$ and delete from $B_{H_a}$ the terms involving
+these positions. Their sum is bounded below by $-2kb$, and
+\eqref{eq:one} applies with $n=N-k$.
+\end{remark}
+
+\subsection{The repulsive dynamics}
+Let us relate the partition function to the motion for either
+sign. Define
+\begin{align*}
+ \mathcal H&:=\sum_i\left(\tfrac12|V_i|^2+W(X_i)\right)
+          -\sigma q\sum_{i<j} G(X_i-X_j),\\
+ B&:=q\sum_{i<j}G(X_i-X_j)-\sum_i U(X_i)+\tfrac N2\int U\dd\mu .
+\end{align*}
+Then $Q$ has density proportional to
+$e^{-\beta(\mathcal H+\sigma B)}$ and
+\begin{equation}\label{eq:correction}
+ B=B_G-q\sum_i U(X_i)+\tfrac12\int U\dd\mu = B_G+O(1).
+\end{equation}
+The flow is smooth, injective and preserves phase volume on its
+open domain of existence at time $t$. By conservation of
+$\mathcal H$ the ratio of the product densities satisfies
+\begin{equation}\label{eq:ratio}
+ \frac{Q(Z(0))}{Q(Z(t))}
+   =\exp\big\{\sigma\beta(B(X(t))-B(X(0)))\big\}.
+\end{equation}
+
+For repulsion the energy bounds all velocities and prevents
+collisions for fixed $N$, so the flow is global. We use the
+entropy argument of~\cite[Proposition~4.2]{WZ}. By~\eqref{eq:ratio},
+\begin{equation*}
+ H(F_N(t)\mid Q)=\beta\E_Q B-\beta\int B\dd F_N(t),\quad
+ -2\beta\int B\dd F_N(t)
+ \le H(F_N(t)\mid Q)+\log\E_Q e^{-2\beta B}.
+\end{equation*}
+The integrals are finite by the energy bound. The inequality
+follows by applying Jensen to $e^{-2\beta B}\dd Q/\dd F_N(t)$
+under $F_N(t)$.
+Combining the two formulas with~\eqref{eq:correction}
+and~\eqref{eq:partition} proves Proposition~\ref{prop:repulsion}.
+
+
+\section{Proof of the attractive mean-field limit}\label{sec:attraction}
+
+We prove Theorem~\ref{theo:main}. We keep both signs in the
+estimates in order to apply them to trajectories in
+Section~\ref{sec:paths}. In this section $N$ is sufficiently large.
+We write $C,c$ for constants independent of time and $C_T$ when
+dependence on $T$ matters.
+
+\subsection{Restriction of the short range interaction}
+Set $r:=|x|$, with the periodic distance on the torus, and define
+\begin{equation*}
+ j(x):=(1/r-1/q)_+,\qquad h:=H_a-j,\qquad
+ R:=\max_i q\sum_{j\ne i} h(X_i-X_j).
+\end{equation*}
+We extend $h$ continuously at zero. For $q$ small compared with $a$ we have $0\le h\le H_a$
+since the potential of $\nu_a$ is bounded by $C/a$. Moreover
+$qh\le1$ and $h$ is Lipschitz with constant $Cq^{-2}$.
+Let
+\begin{equation}\label{eq:split}
+ L:=B_g,\qquad D:=B_h,\qquad J:=q\sum_{i<j} j(X_i-X_j),
+ \qquad B=L+D+J+O(1),
+\end{equation}
+where the last equality follows from~\eqref{eq:correction} and
+$\|j*\rho\|_\infty\le Cq^2$.
+
+Fix $a$ so small that for any fixed $k$ and $|\lambda|\le8\beta$,
+\begin{equation}\label{eq:row}
+ \sup_{x_1,\ldots,x_k}\int \ind_{\{R\le100\}}e^{\lambda D}
+       \prod_{i>k}\dd\mu(x_i)\le C_k,\qquad
+ Q(R>50)\le CN^{-30}.
+\end{equation}
+Indeed deleting the first $k$ positions changes $D$ by at most
+$Ck$ on $\{R\le100\}$ and decreases the remaining row sums.
+For the remaining positions $|z_m(X_m)|\le 16\beta(100+3b)$.
+Apply~\eqref{eq:one} with threshold $1+1616\beta$,
+choosing $a$ small afterwards since $b\le Ca^2$.
+For the second estimate, condition on $X_i$. The summands
+$Y_j:=qh(X_i-X_j)$ in row $i$ are independent in $[0,1]$,
+with sums of means and second moments at most $1$ and $Ca/N$
+respectively. The power series gives
+$N^{Y_j}\le1+Y_j\log N+N Y_j^2$, so
+$\E_Q N^{\sum_{j\ne i}Y_j}\le CN$. Summation over $i$ proves
+\eqref{eq:row}. Finally $\E_Q e^{c|L|}\le C$ by~\eqref{eq:one}
+for the bounded kernel $g$ shifted by a constant, taking both
+signs of a sufficiently small parameter so that the restriction
+is void.
+
+\subsection{The stopping time}
+Let $M\ge1$, $K(t):=2M e^{At}$ with $A$ to be chosen later.
+We require initially
+\begin{equation*}
+ |B(0)|\le M,\qquad |L(0)|\le M,\qquad R(0)\le50,\qquad
+ \min_{i<j}r_{ij}(0)>4q .
+\end{equation*}
+The probability of failure is at most $Ce^{-cM}+C/N$ by
+\eqref{eq:split}--\eqref{eq:row}, since $J(0)=0$ under the
+last restriction and $N^2q^3=1/N$.
+
+Write $w_{ij}:=V_i-V_j$ and introduce the relative energy
+$e_{ij}:=|w_{ij}|^2/4-\sigma q/r_{ij}$. Set $\tau_M=0$ if the
+initial conditions above fail. Otherwise $\tau_M$ is the first
+time at which one of the following events occurs, with the
+convention $\inf\varnothing=+\infty$.
+\begin{enumerate}
+\item[(i)] $|L|\ge K(t)$ or $R\ge100$.
+\item[(ii)] Two distinct unordered pairs have distance at most
+$2q$ simultaneously, possibly with one particle in common.
+\item[(iii)] Some pair satisfies $e_{ij}\le-1$.
+\item[(iv)] Some distance reaches $q^2$.
+\end{enumerate}
+As long as all distances exceed $q^2$ the forces for fixed $N$
+grow at most linearly. Hence the usual continuation criterion
+excludes a finite lifetime before the stopping time.
+We prove
+\begin{equation}\label{eq:loss}
+ \PP(\tau_M\le T)\le C_T e^{-cM}+C_T e^{C_T M}/N .
+\end{equation}
+
+\subsection{Integration in the relative velocity}
+For fixed $t$ let $\E_{M,t}Y:=\E[\ind_{\{t<\tau_M\}}Y(Z(t))]$.
+Let $\mathcal U$ denote the instantaneous restrictions that
+at most one pair lies within $2q$ and all $e_{ij}>-1$.
+Changing variables on the surviving initial set in~\eqref{eq:ratio}
+and using~\eqref{eq:split} gives, for $Y\ge0$,
+\begin{equation}\label{eq:transfer}
+ \E_{M,t}Y\le C e^{\beta(M+K(t))}
+   \E_Q[\ind_{\mathcal U}\,P\,e^{\sigma\beta J}Y],
+ \qquad P:=\ind_{\{R\le100\}}e^{\sigma\beta D}.
+\end{equation}
+In particular this change of variables requires no invariance
+of a probability measure for the attractive dynamics.
+
+Put $S:=\max(1,\max_{i<j}q/r_{ij})$. On $\mathcal U$,
+$J=S-1$. If $S>1$, denote by $w$ the relative velocity of
+the unique pair at distance $r<q$. For $p=0,1$ we have
+\begin{equation}\label{eq:maxwell}
+ e^{\sigma\beta(S-1)}
+ \int_{|w|^2/4>\sigma S-1}
+     |w|^p\left(\frac{\beta}{4\pi}\right)^{3/2}
+         e^{-\beta|w|^2/4}\dd w
+ \le C S^{(1+p)/2}.
+\end{equation}
+For attraction the substitution $u:=|w|^2/4-(S-1)$ leaves
+the integral of $C(u+S-1)^{(1+p)/2}e^{-\beta u}$ on $\R_+$.
+For repulsion the exponential prefactor is at most one.
+
+By~\eqref{eq:maxwell} we can also estimate a linear function of all
+the velocities. The remaining orthogonal Gaussian coordinates,
+including the centre of mass velocity, are independent of $w$. Consequently
+for $Y=Y(X)\ge0$ and any vector field $d(X)\in\R^{3N}$,
+\begin{align}
+ \E_{M,t}Y &\le C e^{\beta(M+K(t))}\E_Q[P S^{1/2}Y],
+ \label{eq:position}\\
+ \E_{M,t}(|d\cdot V|Y)
+ &\le C e^{\beta(M+K(t))}\E_Q[P S|d|Y].
+ \label{eq:speed}
+\end{align}
+Indeed the conditional first absolute moment of $d\cdot V$
+given $X,w$ is at most $C|d|(1+|w|)$. When $S=1$ one integrates
+directly in $V$. Applying~\eqref{eq:speed} componentwise also controls
+$|V_i|$ and $|w_{ij}|$. In both estimates we can retain on the
+right the restriction that at most one pair lies within $2q$.
+
+We use two consequences of these estimates. First
+\begin{equation}\label{eq:l2}
+ \|P S\|_{L^2(Q)}\le C
+\end{equation}
+by H\"older's inequality with exponents $8$ and $8/3$ for the two
+factors, since $\E_Q S^{8/3}\le1+CN^2q^3$ by radial integration
+and~\eqref{eq:row} bounds $\E_Q P^8$.
+As in Remark~\ref{rem:fixed}, we can prescribe $k$ positions.
+For $p=1/2,1$ we obtain
+\begin{equation}\label{eq:marked}
+ \E_Q[P S^p\mid X_1,\ldots,X_k]
+ \le C_k\left(1+\sum_{i<j\le k}\ind_{\{r_{ij}<q\}}
+                    (q/r_{ij})^p\right).
+\end{equation}
+Indeed bound the maximum by one plus the corresponding sum over
+all pairs. For each pair prescribe its endpoints in addition to the
+first $k$ positions in~\eqref{eq:row}. A pair with at least one
+free endpoint contributes at most $C_k q^3$ upon integration.
+
+
+\subsection{Work of the other particles}
+We first bound the probability of stopping through (iii).
+In local coordinates $x:=X_i-X_j$, $r:=|x|\le2q$, the equations
+of motion give
+\begin{equation*}
+ \dot w_{ij}=-2\sigma q\,x/r^3+F_{ij},\quad
+ \dot e_{ij}=\tfrac12 w_{ij}\cdot F_{ij},\quad
+ |F_{ij}|\le C\left(1+q\sum_{\ell\ne i,j}
+                 (r_{i\ell}^{-2}+r_{j\ell}^{-2})\right).
+\end{equation*}
+Here we used the smoothness of the periodic correction to $1/r$
+and the Lipschitz continuity of $\nabla W$. Up to time $\tau_M$
+we have
+\begin{equation}\label{eq:work}
+ \int_0^T \E_{M,t}\sum_{i<j}
+   \ind_{\{r_{ij}\le2q\}}|w_{ij}|\,|F_{ij}|\dd t
+ \le C_T e^{C_T M} N^2 q^3 .
+\end{equation}
+On $r_{ij}\le2q$ we keep in~\eqref{eq:speed} the restriction that
+no other pair lies within $2q$. Hence $S=\max(1,q/r_{ij})$.
+Apply~\eqref{eq:row} with $X_i,X_j,X_\ell$ fixed, then use
+$\int r_{i\ell}^{-2}\dd\mu(X_\ell)\le C$ and the same bound
+for $r_{j\ell}^{-2}$.
+The integral for the visiting pair is bounded by
+$C\int_0^{2q}(1+q/r)r^2\dd r\le Cq^3$.
+In particular no estimate of the duration of a close encounter
+is needed.
+
+Only attraction can cause (iii), and then $r_{ij}\le q$.
+At the last entry through $2q$ the relative energy was at least
+$-1/2$. On exit through (iii) the stopped integral whose expectation
+appears in~\eqref{eq:work} is therefore at least one. We deduce
+from Markov's inequality the bound $C_T e^{C_T M}/N$.
+For a different estimate of the work on a binary pair, in
+the five-body problem, see~\cite[Proposition~3.3]{Tanaka}.
+
+\subsection{Crossing an annulus}
+A pair reaching $b\le q$ from outside $2b$ travels a relative
+distance at least $b$ while $b\le r_{ij}\le2b$. By
+\eqref{eq:speed} and~\eqref{eq:marked}, the probability that
+some pair does so by $T\wedge\tau_M$ on $\{\tau_M>0\}$ is at most
+\begin{equation}\label{eq:flux}
+ \frac{C_T e^{C_T M} N^2}{b}\int_b^{2b}r^2(1+q/r)\dd r
+ \le C_T e^{C_T M}(N^2b^2+Nb).
+\end{equation}
+In particular $b=q^2$ gives the required bound for (iv).
+The two terms in this calculation correspond to the geometrical
+cross-section and gravitational focusing in the Maxwellian encounter
+rate, see for instance~\cite[Eq.~(3.11)]{Alexander}.
+
+For (ii), fix two different pairs. Their maximum distance
+decreases from $3q$ to $2q$, so the sum of the endpoint speeds
+integrated while both distances are at most $3q$ is at least $q$.
+The spatial integral in~\eqref{eq:marked} for the three or four
+endpoints is $O(q^6)$. Indeed each of the two distance restrictions
+gives $O(q^3)$ by integrating a free endpoint. For a term
+$q/r_{ij}$ with $r_{ij}<q$ in~\eqref{eq:marked}, retain this
+restriction and one of the two original restrictions on a different
+pair. They still have a free endpoint each and
+$\int_{|x|\le q}q/|x|\dd x=O(q^3)$. Hence~\eqref{eq:speed}
+and summation give the bound $C_T e^{C_T M} N^4q^5$ for (ii).
+
+\subsection{The smooth energy and the row sums}
+The derivative of $L$ is $d\cdot V$ with
+$d_i:=q\sum_{j\ne i}\nabla_1g^\circ(X_i,X_j)$.
+Under $Q$, conditionally on $X_i$, these summands are centred,
+independent and bounded by $Cq$. Hoeffding's inequality
+\cite[Theorem~2]{Hoeffding} applied componentwise gives
+$\E_Q e^{cN|d_i|^2}\le C$. By Jensen's inequality for the
+average over $i$ and the conditional Gaussian law of $\dot L$
+of variance $|d|^2/\beta$,
+\begin{equation*}
+ \E_Q e^{c|d|^2}+\E_Q e^{c|\dot L|}\le C .
+\end{equation*}
+Also $\E_Q[|d|^2\mid X_i,X_j]\le C$ uniformly in the prescribed
+pair. Indeed for each component $d_\ell$, conditioning also on
+$X_\ell$ leaves at most two prescribed summands of size $Cq$
+besides the centred sum of variance $O(q)$.
+
+If $|L|$ reaches $K$ at $\tau_M\in(0,T]$, then
+\begin{equation*}
+ M\le\int_0^{\tau_M} |\dot L|\ind_{\{|\dot L|>A K(t)\}}\dd t ,
+\end{equation*}
+by subtracting $\int_0^{\tau_M} A K(t)\dd t=K(\tau_M)-2M$
+from the required variation. On $J=0$, Cauchy--Schwarz in
+\eqref{eq:transfer} bounds the stopped expectation of this
+integrand by
+\begin{equation*}
+ C e^{\beta(M+K(t))-c' A K(t)}\le C e^{-K(t)}
+\end{equation*}
+upon fixing $A$ sufficiently large, independently of $M$ and $T$.
+On $J>0$ we drop the derivative
+restriction. By~\eqref{eq:speed} the bound is then
+\begin{equation*}
+ C e^{\beta(M+K(t))}\sum_{i<j}
+  \E_Q[P|d|\ind_{\{r_{ij}<q\}}q/r_{ij}]
+ \le C e^{\beta(M+K(t))}/N .
+\end{equation*}
+Here we used Cauchy--Schwarz conditional on $X_i,X_j$,
+\eqref{eq:row} and the preceding second moment estimate.
+
+Finally $|\dot R|\le Cq^{-2}\sum_i |V_i|$ almost everywhere.
+Reaching $100$ requires a variation of at least $50$ on $R>50$.
+By~\eqref{eq:speed}, \eqref{eq:l2} and~\eqref{eq:row} the expected
+variation there up to $T\wedge\tau_M$ is at most
+$C_T e^{C_T M}q^{-2}N Q(R>50)^{1/2}$. This proves~\eqref{eq:loss}
+upon adding the bounds, including the initial loss.
+All estimates include a possible equality of stopping times.
+
+\subsection{Relative entropy on a common set of trajectories}
+Take $M_*:=\lfloor\kappa\log N\rfloor$ with $\kappa>0$ so small
+that the factors $e^{C_T M_*}$ above are at most $N^{1/12}$.
+Write $\mathcal G_m:=\{\tau_m>T\}$ and
+$\mathcal G:=\mathcal G_{M_*}$. These sets are symmetric and
+increase with $m$. By~\eqref{eq:loss},
+$\PP(\mathcal G^c)\le C_T N^{-\alpha}$ for some $\alpha>0$.
+On $\mathcal G$ denote by $m$ the least positive integer for
+which the trajectory belongs to $\mathcal G_m$. Summing
+\eqref{eq:loss} up to $M_*$ gives $\E[m\mid\mathcal G]\le C_T$.
+
+Denote by $P_t$ the law at time $t\le T$ given $\mathcal G$.
+By injectivity its density relative to $Q$ at $Z(t)$ is
+the ratio in~\eqref{eq:ratio} divided by $\PP(\mathcal G)$. For attraction,
+\eqref{eq:split} gives on this set
+\begin{equation*}
+ \log\frac{\dd P_t}{\dd Q}(Z(t))
+ \le C_T m+\beta D(X(t))+\beta J(X(t)).
+\end{equation*}
+By~\eqref{eq:position} and~\eqref{eq:marked},
+\begin{equation*}
+ \int J\dd P_t
+ \le C_T N^{1/12}N^2\int_0^q(q/r)^{3/2}r^2\dd r
+ \le C_T N^{-11/12}.
+\end{equation*}
+The entropy is finite for fixed $N$ by (iv). Since $P_t$ is
+supported on $R\le100$, Jensen's inequality as in
+Section~\ref{sec:partition} gives
+\begin{equation*}
+ 2\beta\int D\dd P_t\le H(P_t\mid Q)+
+   \log\E_Q[\ind_{\{R\le100\}}e^{2\beta D}]\le H(P_t\mid Q)+C.
+\end{equation*}
+Absorbing half the entropy yields the asserted uniform bound.
+
+For $n:=\lfloor N/k\rfloor$, superadditivity of relative
+entropy on disjoint blocks and symmetry give
+$n H(P_t^{(k)}\mid f^{\otimes k})\le H(P_t\mid Q)$.
+Pinsker's inequality and the mass lost outside $\mathcal G$
+give~\eqref{eq:chaos}. For repulsion apply the same argument
+directly to $F_N(t)$ using Proposition~\ref{prop:repulsion}.
+This concludes the proof of Theorem~\ref{theo:main}.
+
+\begin{remark}\label{rem:time}
+For attraction one can take $T=(2A)^{-1}\log\log N$ and
+$k=o(N/\sqrt{\log N})$ for convergence in total variation.
+Indeed the first term of~\eqref{eq:loss} is bounded by $Ce^{-cM}$
+since $\int_0^\infty e^{-K(t)}\dd t\le Ce^{-2M}$. In the other
+terms the time dependence comes from~\eqref{eq:transfer} and one
+time integration, giving $C(1+T)e^{CM e^{AT}}/N$. With
+$M_*:=\lfloor\kappa\sqrt{\log N}\rfloor$ and $\kappa$ small,
+the discarded mass tends to zero and the conditional mean of
+$m$ remains bounded. The bound on $J$ is unchanged and
+$|L(t)|\le2m\sqrt{\log N}$ on $\mathcal G$. Absorbing $D$ as
+above gives $H(P_t\mid Q)\le C\sqrt{\log N}$, as required.
+\end{remark}
+
+
+\section{Proof of the trajectory and encounter estimates}
+\label{sec:paths}
+
+We work on the same set $\mathcal G$ for either sign. We first
+estimate the force at the interacting positions, then compare
+the trajectories with identical initial conditions.
+
+\subsection{Mean absolute force error}
+For $d>0$ let
+\begin{equation*}
+ Y_d(X):=q\sum_i\left|q\sum_{j\ne i}
+ \ind_{\{r_{ij}\ge d\}}\nabla G(X_i-X_j)-\nabla U(X_i)\right|
+\end{equation*}
+and denote by $Y_0$ the full expression. Set $\ell:=N^{-1/3}$.
+Under $Q$, conditional on $X_i$, the mean absolute contribution
+from $q\le r_{ij}<\ell$ is at most $C\ell$ by radial integration.
+The sum over $r_{ij}\ge \ell$ has variance at most $Cq/\ell$ by
+integration of $r^{-4}$ and its mean differs from $\nabla U(X_i)$
+by at most $C(\ell+q)$. Hence $\E_Q Y_q\le C\ell$.
+
+Averaging over the particles gives a smaller error around this
+mean. Replacing $X_i$ by an independent copy changes $Y_q$ by
+at most $Cq(1+A_i+A_i')$ where
+\begin{equation*}
+ A_i:=q\sum_{j\ne i}r_{ij}^{-2}\ind_{\{r_{ij}\ge q\}}
+\end{equation*}
+and $A_i'$ is the same expression after replacement. This
+accounts both for the term at $i$ and for the change of all
+other terms. Conditional independence given $X_i$ gives
+$\E_Q A_i^2\le C(1+q\int_q^1 r^{-2}\dd r)\le C$.
+By the Efron--Stein inequality~\cite{ES} we deduce
+$\mathrm{Var}_Q Y_q\le C/N$. Indeed the martingale differences
+obtained by revealing the positions successively are conditional
+expectations of the replacement differences, so summing their
+second moments gives this bound.
+
+Apply~\eqref{eq:position} and~\eqref{eq:l2} to $|Y_q-\E_QY_q|$.
+To bound $|Y_0-Y_q|$ integrate the force over $r<q$ using
+\eqref{eq:marked} with $p=1/2$ and two positions. Uniformly for $t\le T$ we get
+\begin{equation}\label{eq:error}
+ \E\left[\ind_{\mathcal G}|Y_0(X(t))-\E_Q Y_q|\right]
+ \le C_T N^{1/12}\left(N^{-1/2}
+               +\int_0^q(q/r)^{1/2}\dd r\right)
+ \le C_T N^{-5/12}.
+\end{equation}
+In particular the integral of $Y_0$ up to $T$ differs from
+$T\E_Q Y_q$ by at most $T\ell$ except on a set of probability
+$\le C_T N^{-\alpha}$, decreasing $\alpha$ if needed.
+
+On each trajectory the forcing error relative to the
+Vlasov equation is $\dot V_i-E(X_i)$. Since $E$ is Lipschitz,
+subtraction of the two equations and Gronwall's inequality give
+\begin{equation*}
+ \sup_{t\le T}|Z_i(t)-\bar Z_i(t)|+
+ \int_0^T|\dot V_i-E(\bar X_i)|\dd t
+ \le C_T\int_0^T|\dot V_i-E(X_i)|\dd t.
+\end{equation*}
+Averaging and using~\eqref{eq:error} proves~\eqref{eq:paths}.
+
+\begin{remark}\label{rem:sharp}
+The order $N^{-1/3}$ is sharp for the acceleration term alone.
+For independent particles this is the Holtsmark scale
+\cite{Holtsmark,Chandrasekhar}.
+Indeed $\E_Q Y_q\ge c\ell$. Restrict $X_i$ to a ball on a
+neighbourhood of which $\rho$ is bounded below. With probability
+bounded below, just one partner lies in $\ell\le r_{ij}\le2\ell$,
+since the conditional mass of the annulus is comparable to $1/N$.
+Given its index and all other positions, two opposite cones in
+the annulus each have conditional probability bounded below.
+The two sets of possible force contributions are separated by
+at least $cq/\ell^2=c\ell$, by the Coulomb singularity. Whatever the
+other forces, the triangle inequality gives the claimed lower
+bound. Apply~\eqref{eq:error} with tolerance $cT\ell/2$ and use
+\begin{equation*}
+ \int_0^T Y_0(X(t))\dd t\le
+ (1+T^2\mathrm{Lip}(E)/2)\,q\sum_i\int_0^T|\dot V_i-E(\bar X_i)|\dd t
+\end{equation*}
+by integrating the acceleration difference twice. This gives
+the matching lower bound with the same probability estimate.
+\end{remark}
+
+\subsection{Close encounters}
+For $0<\delta\le1$, applying~\eqref{eq:flux} at $b=\delta q$
+and adding~\eqref{eq:loss} gives an upper bound
+$C_T(e^{-cM}+e^{C_T M}(\delta+q))$ for the probability in
+\eqref{eq:min}. Taking $M$ equal to one plus a sufficiently
+small multiple of $\log^+(1/(\delta+q))$ proves~\eqref{eq:min}.
+
+For the tagged particle we can retain the factor $Nb^2$ by
+averaging the number of crossings. Assume $0<b\le N^{-1/2}$
+and put
+\begin{equation*}
+ Y:=\frac{1}{Nb}\sum_{i\ne j}\ind_{\{r_{ij}\le2b\}}|w_{ij}|.
+\end{equation*}
+Write $Y'$ for the same expression with $|w_{ij}|$ replaced by
+one. Both variables have mean at most $CNb^2$ under $Q$ and
+variance at most $C(b+Nb^4)$. Indeed disjoint pairs are independent.
+Before division by $(Nb)^2$ the repeated pairs contribute
+$O(N^2b^3)$ and the pairs sharing one endpoint $O(N^3b^6)$,
+by conditioning on this endpoint.
+
+On $\{J=0\}$ apply~\eqref{eq:transfer} to $|Y-\E_QY|$.
+On $\{J>0\}$ integration in the velocities as in~\eqref{eq:speed}
+gives the upper bound $C_T N^{1/12}\E_Q[PS\ind_{\{J>0\}}Y']$.
+Subtract the mean of $Y'$ under $Q$ in this last expression.
+Since $Q(J>0)\le C/N$, Cauchy--Schwarz and~\eqref{eq:l2} give
+\begin{align*}
+ \E[\ind_{\mathcal G} Y(Z(t))]
+ &\le \E_Q Y+C_T N^{1/12}
+ \left(\sqrt{\mathrm{Var}_Q Y}+\sqrt{\mathrm{Var}_Q Y'}
+                 +N^{-1/2}\E_QY'\right)
+ \\
+ &\le C_T(Nb^2+N^{-1/6}).
+\end{align*}
+An encounter starting outside $2b$ requires relative travel
+at least $b$ within $2b$. By symmetry, integration in time of
+the last bound, plus the initial probability $CNb^3$ and
+$\PP(\mathcal G^c)$, proves~\eqref{eq:tag}. This concludes
+the proof of Theorem~\ref{theo:paths}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Alexander} T.~Alexander,
+\href{https://doi.org/10.1016/j.physrep.2005.08.002}{\emph{Stellar processes near the massive black hole in the Galactic Center}},
+Phys. Rep. \textbf{419} (2005), 65--142.
+
+\bibitem{BHJ} J.~Barr\'e, M.~Hauray and P.-E.~Jabin,
+\href{https://doi.org/10.1088/1742-5468/2010/07/P07005}{\emph{Stability
+of trajectories for $N$-particle dynamics with a singular potential}},
+J. Stat. Mech. Theory Exp. (2010), P07005.
+
+\bibitem{BLM} S.~Boucheron, G.~Lugosi and P.~Massart,
+\href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{\emph{Concentration inequalities: a nonasymptotic theory of independence}},
+Oxford University Press, Oxford, 2013.
+
+\bibitem{BH} W.~Braun and K.~Hepp,
+\href{https://doi.org/10.1007/BF01611497}{\emph{The Vlasov dynamics
+and its fluctuations in the $1/N$ limit of interacting classical
+particles}}, Comm. Math. Phys. \textbf{56} (1977), 101--113.
+
+\bibitem{Chandrasekhar} S.~Chandrasekhar,
+\href{https://doi.org/10.1103/RevModPhys.15.1}{\emph{Stochastic problems in physics and astronomy}},
+Rev. Mod. Phys. \textbf{15} (1943), 1--89.
+
+\bibitem{DGR} M.~G.~Delgadino, R.~Gvalani and M.~Rosenzweig,
+\emph{Sharp mean-field estimates for diffusive log/Riesz gases in the Hilbert--Schmidt regime},
+\href{https://arxiv.org/abs/2609.02743}{arXiv:2609.02743} (2026).
+
+\bibitem{DGRlog} M.~G.~Delgadino, R.~Gvalani and M.~Rosenzweig,
+\emph{Sharp partition function bound for the attractive logarithmic gas},
+\href{https://arxiv.org/abs/2611.14914}{arXiv:2611.14914} (2026).
+
+\bibitem{DJ} M.~Duerinckx and P.-E.~Jabin,
+\emph{Singular mean-field limits for fluctuations around equilibrium},
+\href{https://arxiv.org/abs/2605.28979}{arXiv:2605.28979} (2026).
+
+\bibitem{DJ2} M.~Duerinckx and P.-E.~Jabin,
+\emph{A duality method for mean-field limits with singular interactions:
+the 2D Vlasov--Poisson equation and fluctuations},
+\href{https://arxiv.org/abs/2608.04104}{arXiv:2608.04104} (2026).
+
+\bibitem{DSR} M.~Duerinckx and L.~Saint-Raymond,
+\href{https://doi.org/10.2140/pmp.2021.2.27}{\emph{Lenard--Balescu
+correction to mean-field theory}}, Probab. Math. Phys. \textbf{2}
+(2021), 27--69.
+
+\bibitem{ES} B.~Efron and C.~Stein,
+\href{https://doi.org/10.1214/aos/1176345462}{\emph{The jackknife
+estimate of variance}}, Ann. Statist. \textbf{9} (1981), 586--596.
+
+\bibitem{FHP} M.~Feistl-Held and P.~Pickl,
+\href{https://doi.org/10.1007/s10955-026-03687-y}{\emph{On the mean-field limit for the Vlasov--Poisson system}},
+J. Stat. Phys. \textbf{193} (2026), Paper No.~129.
+
+\bibitem{FK} S.~Fleischer and A.~Knauf,
+\href{https://doi.org/10.1007/s00205-019-01406-4}{\emph{Improbability of collisions in $n$-body systems}},
+Arch. Ration. Mech. Anal. \textbf{234} (2019), 1007--1039.
+
+\bibitem{Freedman} D.~A.~Freedman,
+\href{https://doi.org/10.1214/aop/1176996452}{\emph{On tail probabilities for martingales}},
+Ann. Probab. \textbf{3} (1975), 100--118.
+
+\bibitem{Grass} P.~Gra\ss{},
+\emph{Microscopic derivation of Vlasov equations with singular potentials},
+\href{https://doi.org/10.5282/edoc.23584}{PhD thesis, LMU M\"unchen (2019)}.
+
+\bibitem{GLNW} A.~Guillin, W.~Liu, B.~Nectoux and L.~Wu,
+\emph{From one particle to $N$ particles: uniform transport-information and log-Sobolev inequalities for Coulomb gases on the torus},
+\href{https://arxiv.org/abs/2610.35350}{arXiv:2610.35350} (2026).
+
+\bibitem{Hoeffding} W.~Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability
+inequalities for sums of bounded random variables}},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{Holtsmark} J.~Holtsmark,
+\emph{\"Uber die Verbreiterung von Spektrallinien},
+Ann. Phys. (4) \textbf{58} (1919), 577--630.
+
+\bibitem{HRB} C.~Houdr\'e and P.~Reynaud-Bouret,
+\href{https://doi.org/10.1007/978-3-0348-8069-5_5}{\emph{Exponential inequalities, with constants, for $U$-statistics of order two}},
+in \emph{Stochastic inequalities and applications}, Progr. Probab. \textbf{56},
+Birkh\"auser, Basel, 2003, 55--69.
+
+\bibitem{JW} P.-E.~Jabin and Z.~Wang,
+\href{https://doi.org/10.1007/s00222-018-0808-y}{\emph{Quantitative
+estimates of propagation of chaos for stochastic systems with
+$W^{-1,\infty}$ kernels}}, Invent. Math. \textbf{214} (2018), 523--591.
+
+\bibitem{Kiessling} M.~K.-H.~Kiessling,
+\href{https://doi.org/10.1007/BF01042598}{\emph{On the equilibrium statistical mechanics of isothermal classical self-gravitating matter}},
+J. Stat. Phys. \textbf{55} (1989), 203--257.
+
+\bibitem{LP} D.~Lazarovici and P.~Pickl,
+\href{https://doi.org/10.1007/s00205-017-1125-0}{\emph{A mean field limit for the Vlasov--Poisson system}},
+Arch. Ration. Mech. Anal. \textbf{225} (2017), 1201--1231.
+
+\bibitem{Cut} \emph{Mean-field derivation of the three-dimensional
+Vlasov--Poisson system with cutoff below $N^{-1/2}$},
+\href{https://github.com/cm612/derivationvlasovpoisson/tree/main/coulomb-cutoff-below-sqrtN}{working manuscript, revision 4} (2026).
+
+\bibitem{NN} P.~T.~Nam and T.~T.~Nguyen,
+\emph{Propagation of chaos with singular potentials: a weighted duality approach},
+\href{https://arxiv.org/abs/2611.25687}{arXiv:2611.25687} (2026).
+
+\bibitem{Rosenzweig} M.~Rosenzweig (contributor),
+\emph{On the propagation of chaos for kinetic Riesz systems},
+\href{https://hexagonmath.org/2612.02022v1}{Hexagon 2612.02022v1} (2026).
+
+\bibitem{Saari} D.~G.~Saari,
+\href{https://doi.org/10.1090/S0002-9947-1971-0295648-8}{\emph{Improbability of collisions in Newtonian gravitational systems}},
+Trans. Amer. Math. Soc. \textbf{162} (1971), 267--271,
+\href{https://doi.org/10.2307/1996191}{erratum}, \textbf{168} (1972), 521,
+\href{https://doi.org/10.1090/S0002-9947-1973-0321386-0}{\emph{II}}, \textbf{181} (1973), 351--368.
+
+\bibitem{Tanaka} T.~Tanaka (contributor),
+\emph{Almost-everywhere global classical motion for five Newtonian bodies},
+\href{https://hexagonmath.org/2612.03496v1}{Hexagon 2612.03496v1} (2026).
+
+\bibitem{WZ} Z.~Wang and X.~Zhao,
+\emph{Uniform partition-function estimates for Coulomb modulated energy at all positive temperatures},
+\href{https://arxiv.org/abs/2609.00867}{arXiv:2609.00867} (2026).
+\end{thebibliography}
+\end{document}
