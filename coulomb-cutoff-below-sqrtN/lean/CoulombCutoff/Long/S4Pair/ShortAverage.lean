@@ -8,6 +8,7 @@ public import CoulombCutoff.Long.S4Pair.ShortAveragePairCost
 public import CoulombCutoff.Long.S4Pair.ShortAverageFar
 public import CoulombCutoff.Long.S4Pair.ShortAverageVerySlow
 public import CoulombCutoff.Long.S4Pair.ShortAverageAssemblyAux
+public import CoulombCutoff.Long.S4Pair.ShortAverageStoppedTimes
 
 /-!
 # rev3 §4.7: the short average in time, `∫ R ≪ p` (node B.4.14)
