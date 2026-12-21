@@ -12,7 +12,8 @@ public import CoulombCutoff.Infra.Flow.Existence
 
 States `shortMainStatement_holds : ShortMainStatement` (rev4 Theorem 1, A.S1.1), proved from the
 fixed-time estimate (`fixed_time_of_averaging`, A.S4.23) by `main_of_fixedTime` (A.S2.16), and
-`shortMainNonVacuity_holds`.  Both rest on the sorried infrastructure for now.
+`shortMainNonVacuity_holds`. The scoped rev4 audit checks that neither declaration depends on
+unfinished proofs.
 -/
 
 @[expose] public section

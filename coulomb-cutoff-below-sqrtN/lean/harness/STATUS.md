@@ -1,8 +1,29 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 145 open sorry declarations, 2243 proved, 317 files
+Counts: 51 open sorry declarations, 3882 proved, 411 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
+
+## Checkpoint: 21 December 2026
+
+This package is README **Part A** (both short rev4 and long rev3). Harness Stage B
+below refers to long rev3, not README Part B (uncut Riesz). The counts above
+track direct source placeholders, not transitive axiom dependencies.
+
+- A clean replay of `scripts/audit-rev4.sh` confirmed the short main theorem,
+  non-vacuity and fluctuation result with only the three standard axioms.
+- Eight rev3 declarations were checked against pinned Lean and Mathlib with
+  only the standard axioms: the positive-data example, numerical exponents,
+  short-time dispersion, the power-integrability consequence of a moment,
+  the three Dirac-mass Sobolev declarations, and `wd_exponent_gap`.
+- The last item closes a leaf of Proposition 5, with a bound of
+  `15 L^{-κ/2}` for the product of the two weights. The long headline
+  theorems still have unfinished dependencies in Propositions 5 and 6.
+- The unused `vp_solution_unique_on` is stated for arbitrary solutions in a
+  weaker class than the available weighted-data uniqueness result. It is
+  not used by the scoped rev4 audit; no general uniqueness claim is made here.
+
+### Historical resume notes
 
 Resume notes (2026-12-19, session 3, Stage B Phase 3 checkpoint):
 - Headline theorems (MainTheoremLong: long_main, paths, log_correction, visits, fluct) rest on 23 sorry leaves (sorry_leaves.py on fluct_holds ∪ visits_holds): §4 Prop 5 — adiff_P_lipschitz, adiff_path_bound, pairtotal_hQ_opNorm, shell_grad_long, int_R_small, weightDeriv_abs_long, weight_row_sum_long, wd_exponent_gap, PairEnv.measGN_score_neg, smla2_* (7); §5 Prop 6 — impulse_pair_dom (caveat, DEVLOG 2026-12-19), slow_kernel_bounds, partner_excluded, partner_impulse_one, paths_far_impulse_det, paths_bootstrap_det; §7 — fluct_correction (the ψ-generic S4Pair layer, harness/notes/repeat_plan/PLAN.md). §6 and the rest of §7 are sorry-free.
@@ -56,31 +77,14 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 |---|---|---|---|---|---|---|---|---|---|
 | A.I1.6 |  | ode_unique_of_logLipschitz | CoulombCutoff/Infra/Flow/Osgood.lean:28 | M | SKELETON | L0 | 0 |  |  |
 | B.I7.7 |  | fournierGuillin_W1 | CoulombCutoff/Infra/Fluct/FournierGuillin.lean:55 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.4 |  | convergence_in_law_C | CoulombCutoff/Infra/Fluct/GaussianProcess.lean:70 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.4 |  | isGaussian_of_isGaussianProcessLaw | CoulombCutoff/Infra/Fluct/GaussianProcess.lean:94 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.4 |  | integral_eq_zero_of_forall_eval | CoulombCutoff/Infra/Fluct/GaussianProcess.lean:103 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.2 |  | hilbert_clt | CoulombCutoff/Infra/Fluct/HilbertCLT.lean:74 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.2 |  | hilbert_clt_pi | CoulombCutoff/Infra/Fluct/HilbertCLT.lean:93 | H | SKELETON | L0 | 0 |  |  |
 | B.I7.1 |  | hNegPairing_fluctElement | CoulombCutoff/Infra/Fluct/Sobolev.lean:67 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.3 |  | kolmogorov_tightness | CoulombCutoff/Infra/Fluct/Tightness.lean:48 | H | SKELETON | L0 | 0 |  |  |
 | A.I6.7 |  | khintchine_rademacher | CoulombCutoff/Infra/Probability/Khintchine.lean:21 | H | SKELETON | L0 | 0 |  |  |
 | A.I5.5 |  | vp_solution_unique_on | CoulombCutoff/Infra/VP/SolutionOn.lean:97 | M | SKELETON | L0 | 0 |  |  |
 | B.1.10 |  | bias_bound | CoulombCutoff/Long/S1Intro/Bias.lean:33 | M | SKELETON | L0 | 0 |  |  |
-| B.1.7 |  | isLongDatum_of_decay_holder | CoulombCutoff/Long/S1Intro/DataCriterion.lean:39 | H | SKELETON | L0 | 0 |  |  |
-| B.1.7 |  | integrable_rpow_of_moment | CoulombCutoff/Long/S1Intro/DataCriterion.lean:52 | H | SKELETON | L0 | 0 |  |  |
-| B.1.6 |  | positive_isLongDatum | CoulombCutoff/Long/S1Intro/DataExamples.lean:49 | L | SKELETON | L0 | 0 |  |  |
-| B.1.6 |  | gaussian_isLongDatum | CoulombCutoff/Long/S1Intro/DataExamples.lean:59 | L | SKELETON | L0 | 0 |  |  |
-| B.1.12 |  | yExp_mem_Icc | CoulombCutoff/Long/S1Intro/Defs.lean:127 | L | SKELETON | L0 | 0 |  |  |
-| B.1.12 |  | MLong_eq_lScale_rpow | CoulombCutoff/Long/S1Intro/Defs.lean:132 | L | SKELETON | L0 | 0 |  |  |
-| B.1.12 |  | aZero_div_eq_alphaBeta | CoulombCutoff/Long/S1Intro/Defs.lean:137 | L | SKELETON | L0 | 0 |  |  |
-| B.1.11 |  | dirac_notMem_hneg_of_le_three | CoulombCutoff/Long/S1Intro/DiracSobolev.lean:32 | M | SKELETON | L0 | 0 |  |  |
-| B.1.11 |  | dirac_mem_hneg_of_three_lt | CoulombCutoff/Long/S1Intro/DiracSobolev.lean:37 | M | SKELETON | L0 | 0 |  |  |
-| B.1.11 |  | dirac_memLp_hneg_iff | CoulombCutoff/Long/S1Intro/DiracSobolev.lean:42 | M | SKELETON | L0 | 0 |  |  |
-| B.1.13 |  | linFluctFourier_zero | CoulombCutoff/Long/S1Intro/FluctDefs.lean:102 | L | SKELETON | L0 | 0 |  |  |
-| B.1.13 |  | hNegPairing_linFluctElement | CoulombCutoff/Long/S7Fluct/PairingIdentity.lean | L | SKELETON | L0 | 0 |  |  |
+| B.1.7 |  | isLongDatum_of_decay_holder | CoulombCutoff/Long/S1Intro/DataCriterion.lean:40 | H | SKELETON | L0 | 0 |  |  |
+| B.1.6 |  | gaussian_isLongDatum | CoulombCutoff/Long/S1Intro/DataExamples.lean:108 | L | SKELETON | L0 | 0 |  |  |
+| B.1.13 |  | linFluctFourier_zero | CoulombCutoff/Long/S1Intro/FluctDefs.lean:103 | L | SKELETON | L0 | 0 |  |  |
 | B.1.9 |  | manytests_bound | CoulombCutoff/Long/S1Intro/ManyTests.lean:29 | L | SKELETON | L0 | 0 |  |  |
-| B.1.2 |  | remark2i_values | CoulombCutoff/Long/S1Intro/Remark2i.lean:37 | M | SKELETON | L0 | 0 |  |  |
-| B.1.2 |  | remark2i_dispersion | CoulombCutoff/Long/S1Intro/Remark2i.lean:56 | M | SKELETON | L0 | 0 |  |  |
 | B.1.3 |  | remark2ii_entropy | CoulombCutoff/Long/S1Intro/Remark2ii.lean:34 | M | SKELETON | L0 | 0 |  |  |
 | B.1.14 |  | remark8_holds | CoulombCutoff/Long/S1Intro/Remark8.lean:86 | M | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_upper | CoulombCutoff/Long/S1Intro/Remark9.lean:74 | H | SKELETON | L0 | 0 |  |  |
@@ -91,114 +95,37 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.1.16 |  | visits_order_at_67_120 | CoulombCutoff/Long/S1Intro/VisitCorollary.lean:66 | L | SKELETON | L0 | 0 |  |  |
 | B.2.6 |  | card_labelled_trees | CoulombCutoff/Long/S2Law/Cayley.lean:47 | M | SKELETON | L0 | 0 |  |  |
 | B.2.6 |  | card_rooted_forests | CoulombCutoff/Long/S2Law/Cayley.lean:68 | M | SKELETON | L0 | 0 |  |  |
-| B.2.7 |  | delete_greedy_card_prob | CoulombCutoff/Long/S2Law/DeleteAux.lean:160 | H | SKELETON | L0 | 0 |  |  |
 | B.2.4 |  | disjoint_corollary_coinciding | CoulombCutoff/Long/S2Law/Disjoint.lean:208 | M | SKELETON | L0 | 0 |  |  |
 | B.2.4 |  | tree_incident_sum_le | CoulombCutoff/Long/S2Law/Disjoint.lean:242 | M | SKELETON | L0 | 0 |  |  |
-| B.2.5 |  | forest_lemma_general | CoulombCutoff/Long/S2Law/Forest.lean:46 | H | SKELETON | L0 | 0 |  |  |
-| B.2.10 |  | UQ_eq_explicit | CoulombCutoff/Long/S2Law/LogDerivative.lean:198 | M | SKELETON | L0 | 0 |  |  |
-| B.2.10 |  | canonical_decomposition | CoulombCutoff/Long/S2Law/LogDerivative.lean:218 | M | SKELETON | L0 | 0 |  |  |
 | B.2.3 |  | remark7_holds | CoulombCutoff/Long/S2Law/Remark7.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| B.3.5 |  | bj_row_one | CoulombCutoff/Long/S3Shift/Bj.lean:77 | M | SKELETON | L0 | 0 |  |  |
-| B.3.5 |  | bj_row_two_b | CoulombCutoff/Long/S3Shift/Bj.lean:91 | M | SKELETON | L0 | 0 |  |  |
-| B.3.5 |  | bj_row_two_B | CoulombCutoff/Long/S3Shift/Bj.lean:106 | M | SKELETON | L0 | 0 |  |  |
-| B.3.8 |  | det_expansion | CoulombCutoff/Long/S3Shift/Det.lean:67 | H | SKELETON | L0 | 0 |  |  |
-| B.3.8 |  | hShift_integral_zero | CoulombCutoff/Long/S3Shift/Det.lean:90 | H | SKELETON | L0 | 0 |  |  |
-| B.3.9 |  | H_row_bound | CoulombCutoff/Long/S3Shift/ExpLinear.lean:246 | H | SKELETON | L0 | 0 |  |  |
-| B.3.9 |  | exp_linear_term_le | CoulombCutoff/Long/S3Shift/ExpLinear.lean:437 | H | SKELETON | L0 | 0 |  |  |
-| B.3.6 |  | quadrows_bound | CoulombCutoff/Long/S3Shift/Quadrows.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| B.3.4 |  | rowsBPlus_core | CoulombCutoff/Long/S3Shift/RowsBAux.lean:149 | H | SKELETON | L0 | 0 |  |  |
-| B.3.10 |  | transfer_through_change | CoulombCutoff/Long/S3Shift/Transfer.lean:37 | H | SKELETON | L0 | 0 |  |  |
-| B.4.15 |  | adiff_tl_lipschitz | CoulombCutoff/Long/S4Pair/ADiffAux.lean:94 | M | SKELETON | L0 | 0 |  |  |
-| B.4.15 |  | adiff_P_lipschitz | CoulombCutoff/Long/S4Pair/ADiffAux.lean:103 | M | SKELETON | L0 | 0 |  |  |
-| B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:113 | M | SKELETON | L0 | 0 |  |  |
-| B.4.8 |  | active_and_omission_long | CoulombCutoff/Long/S4Pair/Active.lean:59 | H | SKELETON | L0 | 0 |  |  |
-| B.4.7 |  | bad_pair_visits | CoulombCutoff/Long/S4Pair/BadPairs.lean:46 | H | SKELETON | L0 | 0 |  |  |
-| B.4.7 |  | bad_pair_prob | CoulombCutoff/Long/S4Pair/BadPairs.lean:63 | H | SKELETON | L0 | 0 |  |  |
-| B.4.7 |  | bad_pair_exponent | CoulombCutoff/Long/S4Pair/BadPairs.lean:67 | H | SKELETON | L0 | 0 |  |  |
-| B.4.7 |  | bad_pairs_count | CoulombCutoff/Long/S4Pair/BadPairs.lean:82 | H | SKELETON | L0 | 0 |  |  |
-|  |  | shellKernelLong_sum | CoulombCutoff/Long/S4Pair/Cap.lean:47 |  | SKELETON | L0 | 0 |  |  |
-| B.4.3 |  | cap_bound_long | CoulombCutoff/Long/S4Pair/Cap.lean:85 | H | SKELETON | L0 | 0 |  |  |
-| B.4.12 |  | position_common_label | CoulombCutoff/Long/S4Pair/CommonLabel.lean:181 | H | SKELETON | L0 | 0 |  |  |
-| B.4.12 |  | common_label_long | CoulombCutoff/Long/S4Pair/CommonLabel.lean:197 | H | SKELETON | L0 | 0 |  |  |
-| B.4.2 |  | ei_row_bounds | CoulombCutoff/Long/S4Pair/Each.lean:39 | M | SKELETON | L0 | 0 |  |  |
-| B.4.5 |  | pairtotal_bound | CoulombCutoff/Long/S4Pair/PairTotal.lean:34 | H | SKELETON | L0 | 0 |  |  |
-| B.4.10 |  | P0_sub_long_le | CoulombCutoff/Long/S4Pair/R.lean:39 | H | SKELETON | L0 | 0 |  |  |
-| B.4.10 |  | rows_abs_bound | CoulombCutoff/Long/S4Pair/R.lean:60 | H | SKELETON | L0 | 0 |  |  |
-| B.4.10 |  | rowg_measurable_HDg | CoulombCutoff/Long/S4Pair/RAux.lean:165 | H | SKELETON | L0 | 0 |  |  |
-| B.4.4 |  | rowg_bound | CoulombCutoff/Long/S4Pair/Rowg.lean:39 | M | SKELETON | L0 | 0 |  |  |
-| B.4.13 |  | conditional_second_moment | CoulombCutoff/Long/S4Pair/SecondMoment.lean:70 | H | SKELETON | L0 | 0 |  |  |
+| B.4.15 |  | adiff_P_lipschitz | CoulombCutoff/Long/S4Pair/ADiffAux.lean:139 | M | SKELETON | L0 | 0 |  |  |
+| B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:149 | M | SKELETON | L0 | 0 |  |  |
+| B.4.8 |  | shell_grad_long | CoulombCutoff/Long/S4Pair/ActivePairGAux.lean:74 | H | SKELETON | L0 | 0 |  |  |
+|  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
+| B.4.10 |  | PairEnv.measGN_score_neg | CoulombCutoff/Long/S4Pair/MeasGlobalLeafAux.lean:44 | H | SKELETON | L0 | 0 |  |  |
+|  |  | pairtotal_hQ_opNorm | CoulombCutoff/Long/S4Pair/PairTotalAux.lean:1466 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_primP_lip_fst | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:168 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_primP_ae_diff_fst | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:184 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_expand | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:250 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_glz_sub | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:267 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_vel_kernel | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:286 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_vel_mean_bound | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:301 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_vel_H1 | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:317 |  | SKELETON | L0 | 0 |  |  |
 | B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:75 | H | SKELETON | L0 | 0 |  |  |
-| B.4.11 |  | taylor_remainder_bound | CoulombCutoff/Long/S4Pair/Taylor.lean:53 | H | SKELETON | L0 | 0 |  |  |
-| B.4.11 |  | Bi_ei_small | CoulombCutoff/Long/S4Pair/Taylor.lean:206 | H | SKELETON | L0 | 0 |  |  |
-| B.4.11 |  | replace_bound | CoulombCutoff/Long/S4Pair/Taylor.lean:220 | H | SKELETON | L0 | 0 |  |  |
-| B.4.11 |  | taylor_dzero_score | CoulombCutoff/Long/S4Pair/TaylorAux.lean:99 | H | SKELETON | L0 | 0 |  |  |
-| B.4.6 |  | visit_long | CoulombCutoff/Long/S4Pair/Visit.lean:39 | M | SKELETON | L0 | 0 |  |  |
-|  |  | Nτr0sq_eq_one | CoulombCutoff/Long/S4Pair/Visit.lean:43 |  | SKELETON | L0 | 0 |  |  |
-| B.4.9 |  | dot_weight_long | CoulombCutoff/Long/S4Pair/WeightDeriv.lean:63 | H | SKELETON | L0 | 0 |  |  |
-| B.5.3 |  | tree_prob_le | CoulombCutoff/Long/S5Paths/Connectivity.lean:43 | M | SKELETON | L0 | 0 |  |  |
-| B.5.3 |  | initial_components_small | CoulombCutoff/Long/S5Paths/Connectivity.lean:57 | M | SKELETON | L0 | 0 |  |  |
-| B.5.2 |  | far_field_prob | CoulombCutoff/Long/S5Paths/FarField.lean:59 | M | SKELETON | L0 | 0 |  |  |
-| B.5.2 |  | far_field_numerics | CoulombCutoff/Long/S5Paths/FarField.lean:63 | M | SKELETON | L0 | 0 |  |  |
-| B.5.2 |  | far_field_kernel | CoulombCutoff/Long/S5Paths/FarField.lean:80 | M | SKELETON | L0 | 0 |  |  |
-| B.5.2 |  | far_field_times | CoulombCutoff/Long/S5Paths/FarField.lean:102 | M | SKELETON | L0 | 0 |  |  |
-| B.5.1 |  | group_motion | CoulombCutoff/Long/S5Paths/Group.lean:49 | H | SKELETON | L0 | 0 |  |  |
-| B.5.4 |  | contact_speed_stable | CoulombCutoff/Long/S5Paths/Impulse.lean:42 | H | SKELETON | L0 | 0 |  |  |
-| B.5.4 |  | impulse_of_speed | CoulombCutoff/Long/S5Paths/Impulse.lean:60 | H | SKELETON | L0 | 0 |  |  |
-| B.5.4 |  | faster_contacts | CoulombCutoff/Long/S5Paths/Impulse.lean:82 | H | SKELETON | L0 | 0 |  |  |
-| B.5.6 |  | mid_speed_count | CoulombCutoff/Long/S5Paths/LowMid.lean:57 | H | SKELETON | L0 | 0 |  |  |
-| B.5.6 |  | low_mid_sum | CoulombCutoff/Long/S5Paths/LowMid.lean:63 | H | SKELETON | L0 | 0 |  |  |
-| B.5.6 |  | low_mid_sum_ext | CoulombCutoff/Long/S5Paths/LowMid.lean:75 | H | SKELETON | L0 | 0 |  |  |
+| B.4.9 |  | weightDeriv_abs_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:94 | H | SKELETON | L0 | 0 |  |  |
+| B.4.9 |  | weight_row_sum_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:114 | H | SKELETON | L0 | 0 |  |  |
+| B.5.6 |  | low_mid_sum | CoulombCutoff/Long/S5Paths/LowMid.lean:417 | H | SKELETON | L0 | 0 |  |  |
+| B.5.6 |  | low_mid_sum_ext | CoulombCutoff/Long/S5Paths/LowMid.lean:429 | H | SKELETON | L0 | 0 |  |  |
 | B.5.8 |  | partner_bound | CoulombCutoff/Long/S5Paths/Partner.lean:49 | H | SKELETON | L0 | 0 |  |  |
-| B.5.7 |  | pathcount_of_partner | CoulombCutoff/Long/S5Paths/Pathcount.lean:48 | H | SKELETON | L0 | 0 |  |  |
-| B.5.5 |  | pathtube_bound | CoulombCutoff/Long/S5Paths/Pathtube.lean:49 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | visit_two_time | CoulombCutoff/Long/S5Paths/ProofPaths.lean:103 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | visit_close_time | CoulombCutoff/Long/S5Paths/ProofPaths.lean:122 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | visit_twice_of_two_time | CoulombCutoff/Long/S5Paths/ProofPaths.lean:135 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | multiplicity_ext_of_visit | CoulombCutoff/Long/S5Paths/ProofPaths.lean:196 | H | SKELETON | L0 | 0 |  |  |
-| B.5.8 |  | partner_impulse_of_estimates | CoulombCutoff/Long/S5Paths/ProofPaths.lean:246 | H | SKELETON | L0 | 0 |  |  |
-| B.5.8 |  | partner_of_impulse | CoulombCutoff/Long/S5Paths/ProofPaths.lean:260 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | paths_far_impulse | CoulombCutoff/Long/S5Paths/ProofPaths.lean:298 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | paths_stopped_of_impulse | CoulombCutoff/Long/S5Paths/ProofPaths.lean:431 | H | SKELETON | L0 | 0 |  |  |
-| B.5.9 |  | slow_partners_excluded | CoulombCutoff/Long/S5Paths/SlowPartners.lean:66 | H | SKELETON | L0 | 0 |  |  |
-| B.5.9 |  | slow_kernel_bounds | CoulombCutoff/Long/S5Paths/SlowPartners.lean:83 | H | SKELETON | L0 | 0 |  |  |
-| B.5.9 |  | impulse_below_V | CoulombCutoff/Long/S5Paths/SlowPartners.lean:103 | H | SKELETON | L0 | 0 |  |  |
-| B.5.10 |  | first_estimate | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:99 | H | SKELETON | L0 | 0 |  |  |
-| B.5.10 |  | multiplicity_bound | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:121 | H | SKELETON | L0 | 0 |  |  |
-| B.5.10 |  | second_estimate | CoulombCutoff/Long/S5Paths/ThirdParticle.lean:144 | H | SKELETON | L0 | 0 |  |  |
-| B.5.10 |  | same_third_particle_bound | CoulombCutoff/Long/S5Paths/ProofPaths.lean:915 | H | SKELETON | L0 | 0 |  |  |
-| B.6.5 |  | pair_ustat_concentration | CoulombCutoff/Long/S6Visits/Concentration.lean:150 | H | SKELETON | L0 | 0 |  |  |
-| B.6.5 |  | cylinder_row_le | CoulombCutoff/Long/S6Visits/Concentration.lean:172 | H | SKELETON | L0 | 0 |  |  |
-| B.6.3 |  | cylinder_pair_kinematics | CoulombCutoff/Long/S6Visits/Cylinders.lean:157 | H | SKELETON | L0 | 0 |  |  |
+| B.5.8 |  | partner_excluded | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:236 | H | SKELETON | L0 | 0 |  |  |
+| B.5.8 |  | partner_impulse_one | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:300 | H | SKELETON | L0 | 0 |  |  |
+| B.5.11 |  | paths_far_impulse_det | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:381 | H | SKELETON | L0 | 0 |  |  |
+| B.5.11 |  | paths_bootstrap_det | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:430 | H | SKELETON | L0 | 0 |  |  |
+| B.5.9 |  | slow_kernel_bounds | CoulombCutoff/Long/S5Paths/SlowPartners.lean:528 | H | SKELETON | L0 | 0 |  |  |
+| B.5.9 |  | impulse_pair_dom | CoulombCutoff/Long/S5Paths/SlowPartners.lean:708 | H | SKELETON | L0 | 0 |  |  |
 | B.6.7 |  | trajectory_cluster_events | CoulombCutoff/Long/S6Visits/Sharpness.lean:157 | H | SKELETON | L0 | 0 |  |  |
 | B.6.7 |  | trajectory_constant_lower_bound | CoulombCutoff/Long/S6Visits/Sharpness.lean:319 | H | SKELETON | L0 | 0 |  |  |
-| B.6.4 |  | sum_cylinder_prob_geom | CoulombCutoff/Long/S6Visits/SumProb.lean:78 | H | SKELETON | L0 | 0 |  |  |
-| B.7.1 |  | adjoint_bounds | CoulombCutoff/Long/S7Fluct/Adjoint.lean:36 | H | SKELETON | L0 | 0 |  |  |
-| B.7.1 |  | adjoint_unique | CoulombCutoff/Long/S7Fluct/Adjoint.lean:48 | H | SKELETON | L0 | 0 |  |  |
-| B.7.1 |  | exists_adjointFamily | CoulombCutoff/Long/S7Fluct/Adjoint.lean:59 | H | SKELETON | L0 | 0 |  |  |
-| B.7.5 |  | ball_count_bound | CoulombCutoff/Long/S7Fluct/BallCount.lean:92 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | shear_fluct_increment_moments | CoulombCutoff/Long/S7Fluct/Convergence.lean:90 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | linFluctPath_eq_unshearPath | CoulombCutoff/Long/S7Fluct/Convergence.lean:105 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | fluct_clt_fidi | CoulombCutoff/Long/S7Fluct/Convergence.lean:118 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | fluct_Y_path_limit | CoulombCutoff/Long/S7Fluct/Convergence.lean:158 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | fluct_limit_of_rate | CoulombCutoff/Long/S7Fluct/Convergence.lean:163 | H | SKELETON | L0 | 0 |  |  |
-| B.7.6 |  | gaussian_majorant | CoulombCutoff/Long/S7Fluct/HighFreq.lean:46 | H | SKELETON | L0 | 0 |  |  |
-| B.7.6 |  | high_frequency_bound | CoulombCutoff/Long/S7Fluct/HighFreq.lean:52 | H | SKELETON | L0 | 0 |  |  |
-| B.7.6 |  | fluct_rate_mean_square | CoulombCutoff/Long/S7Fluct/HighFreq.lean:72 | H | SKELETON | L0 | 0 |  |  |
-| B.7.2 |  | fluct_derivative_identity_long | CoulombCutoff/Long/S7Fluct/Identity.lean:37 | M | SKELETON | L0 | 0 |  |  |
-| B.7.4 |  | adjoint_signed_kernel | CoulombCutoff/Long/S7Fluct/Pairings.lean:67 | H | SKELETON | L0 | 0 |  |  |
-| B.7.4 |  | adjoint_shear_lipschitz | CoulombCutoff/Long/S7Fluct/Pairings.lean:80 | H | SKELETON | L0 | 0 |  |  |
-| B.7.4 |  | pairing_bounds_sqrtN | CoulombCutoff/Long/S7Fluct/Pairings.lean:92 | H | SKELETON | L0 | 0 |  |  |
-| B.7.4 |  | pairing_sup_bounds | CoulombCutoff/Long/S7Fluct/Pairings.lean:111 | H | SKELETON | L0 | 0 |  |  |
-|  |  | memLp_fluctFourier | CoulombCutoff/Long/S7Fluct/Regularity.lean:43 |  | SKELETON | L0 | 0 |  |  |
-| B.1.5 |  | continuous_fluctElement_time | CoulombCutoff/Long/S7Fluct/Regularity.lean:57 | H | SKELETON | L0 | 0 |  |  |
-| B.1.5 |  | measurable_fluctPath | CoulombCutoff/Long/S7Fluct/Regularity.lean:71 | H | SKELETON | L0 | 0 |  |  |
-| B.1.5 |  | aemeasurable_sup_fluct | CoulombCutoff/Long/S7Fluct/Regularity.lean:85 | H | SKELETON | L0 | 0 |  |  |
-| B.7.3 |  | Zn_sub_Yn_bound | CoulombCutoff/Long/S7Fluct/Repeat.lean:34 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | continuous_hNegVShear_apply | CoulombCutoff/Long/S7Fluct/Shear.lean:148 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | continuous_linFluctElement_config | CoulombCutoff/Long/S7Fluct/Shear.lean:275 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | continuous_shearLinFluctPath_config | CoulombCutoff/Long/S7Fluct/Shear.lean:291 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | linFluctFourier_bounded | CoulombCutoff/Long/S7Fluct/ShearAux.lean:198 | H | SKELETON | L0 | 0 |  |  |
-| B.7.7 |  | linFluctFourier_aestronglyMeasurable | CoulombCutoff/Long/S7Fluct/ShearAux.lean:209 | H | SKELETON | L0 | 0 |  |  |
+| B.7.3 |  | fluct_correction | CoulombCutoff/Long/S7Fluct/Repeat.lean:50 | H | SKELETON | L0 | 0 |  |  |
 
 ## Fable log
 

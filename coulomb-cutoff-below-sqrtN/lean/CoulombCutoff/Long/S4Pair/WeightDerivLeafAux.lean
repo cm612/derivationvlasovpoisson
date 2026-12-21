@@ -119,17 +119,133 @@ theorem weight_row_sum_long : WeightRowSumStatement := by
 `wdX1 · wdX3 ≤ C L^{-c}` for `N ≥ 2`.
 Informal proof: with `L = N^{1/42}`, `ε = L^{-(21+y)}`, `m = L^{-e}`, `τ = L^{-γ}`,
 `r_0 = L^{-(42-γ)/2}`, `D_0 = L^{κ/4}`, `p = L^a`, `M_1 = L^{max(a_*,2y)}`, `b = L^{-16}`, both are
-finite sums of powers of `L`: `wdX1 = L^e + L^{21+y-e+M} + L^{21+M-3γ/2}` (`M = max(a_*, 2y) ≤ a_0`,
-so the last is `≤ L^{21-a_0/2-27κ/2}`, and the first two are smaller as `e_0 ≤ 21 - a_0/2`), and
-`wdX3 = L^{κ/4}(L^{y-21} + L^{-16-γ}) + L^{-16-γ} + L^{(κ-42)/2} + L^{a-26}`.  Each of the 15
-products has a negative exponent; the critical ones are `L^{21-a_0/2}·L^{κ/4+y-21}` (exponent
-`y - a_0/2 - 53κ/4 < 0` since `y ≤ a_0/2`, with equality at `y = 7/3`, saved by `κ > 0`) and
-`L^{21-a_0/2}·L^{-16-γ}` (exponent `5 - 3a_0/2 - 45κ/2 ≤ 5 - 3·42/22 < 0`).  Take `c` the least
-gap and `C = 15`. -/
+finite sums of powers of `L`. The three exponents of `wdX1` are at most
+`B = 21 - a₀/2 - κ`, while the five exponents of `wdX3` are at most `-B - κ/2`.
+The inequality `2y ≤ a₀` controls the critical term at `y = 7/3`, and the positive `κ`
+gives a strict gap. The product is bounded by `15 L^{-κ/2}`. -/
 theorem wd_exponent_gap {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (14 / 25))
     (hκ : κ ∈ Set.Ioo (0 : ℝ) (1 / 100000)) :
     ∃ c C : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → wdX1 β κ N * wdX3 β κ N ≤ C * lScale N ^ (-c) := by
-  sorry
+  refine ⟨κ / 2, 15, by linarith [hκ.1], ?_⟩
+  intro N hN
+  have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  let L := lScale N
+  have hL1 : 1 ≤ L := by
+    unfold L lScale
+    exact Real.one_le_rpow (by exact_mod_cast (show 1 ≤ N by omega)) (by norm_num)
+  have hL : 0 < L := zero_lt_one.trans_le hL1
+  have hpow {x z : ℝ} (h : x ≤ z) : L ^ x ≤ L ^ z :=
+    Real.rpow_le_rpow_of_exponent_le hL1 h
+  have hNL : (N : ℝ) = L ^ (42 : ℝ) := by
+    unfold L lScale
+    rw [← Real.rpow_mul hn.le]
+    norm_num
+  have hε : cutoffScale β N = L ^ (-(42 * β)) := by
+    unfold L lScale cutoffScale
+    rw [← Real.rpow_mul hn.le]
+    congr 1
+    ring
+  let y := yExp β
+  let A := aZero β
+  let M := max (aStar β) (2 * y)
+  let e := eExp β κ
+  let g := gammaExp β κ
+  let a := aExp β κ
+  let B := 21 - A / 2 - κ
+  have hε' : cutoffScale β N = L ^ (-(21 + y)) := by
+    rw [hε]
+    congr 1
+    unfold y yExp
+    ring
+  have hm : mLong β κ N = L ^ (-e) := rfl
+  have ht : tauLong β κ N = L ^ (-g) := rfl
+  have hp : pLong β κ N = L ^ a := rfl
+  have hM : M1Long β N = L ^ M := rfl
+  have hD : D0Long κ N = L ^ (κ / 4) := rfl
+  have hr : r0Long β κ N = L ^ ((42 - g) * (-(1 / 2 : ℝ))) := by
+    unfold r0Long
+    rw [hNL, ht, ← Real.rpow_add hL, ← Real.rpow_mul hL.le]
+    congr 1
+  have hr2 : r0Long β κ N ^ 2 = L ^ (g - 42) := by
+    rw [hr, ← Real.rpow_mul_natCast hL.le]
+    congr 1
+    push_cast
+    ring
+  have h1 : wdX1 β κ N =
+      L ^ e + L ^ (-e + M + 21 + y) + L ^ (21 + M - 3 * g / 2) := by
+    rw [wdX1, hm, hM, hε', ht, hr]
+    simp only [← Real.rpow_add hL, ← Real.rpow_sub hL, ← Real.rpow_neg hL.le]
+    rw [neg_neg, show -e + M - (-(21 + y)) = -e + M + 21 + y by ring,
+      show -g + M - (42 - g) * (-(1 / 2 : ℝ)) = 21 + M - 3 * g / 2 by ring]
+  have h2 : wdX3 β κ N =
+      L ^ (κ / 4 + y - 21) + L ^ (κ / 4 - 16 - g) + L ^ (-16 - g) +
+        L ^ ((κ - 42) / 2) + L ^ (a - 26) := by
+    rw [wdX3, hD, hε', ht, hp, hr2, hNL, mul_add]
+    change L ^ (κ / 4) * (L ^ (42 : ℝ) * L ^ (-(21 + y)))⁻¹ +
+      L ^ (κ / 4) * (L ^ (-16 : ℝ) / (L ^ (42 : ℝ) * L ^ (g - 42))) +
+      L ^ (-g) * L ^ (-16 : ℝ) + Real.sqrt (L ^ a * L ^ (-g) / L ^ (42 : ℝ)) +
+      L ^ a / (L ^ (42 : ℝ) * L ^ (-16 : ℝ)) = _
+    simp only [← Real.rpow_add hL, ← Real.rpow_sub hL, ← Real.rpow_neg hL.le,
+      Real.sqrt_eq_rpow, ← Real.rpow_mul hL.le]
+    have hag : a - g = κ := by unfold a g aExp gammaExp; ring
+    rw [show κ / 4 + -(42 + -(21 + y)) = κ / 4 + y - 21 by ring,
+      show κ / 4 + (-16 - (42 + (g - 42))) = κ / 4 - 16 - g by ring,
+      show -g + -16 = -16 - g by ring,
+      show (a + -g - 42) * (1 / 2 : ℝ) = (κ - 42) / 2 by linarith,
+      show a - (42 + -16) = a - 26 by ring]
+  have hy : 0 ≤ y ∧ y ≤ 252 / 100 := yExp_mem_Icc hβ
+  have h2y : 2 * y ≤ A := by
+    unfold A aZero
+    rcases le_total y (7 / 3) with h | h
+    · apply le_max_of_le_left
+      change 2 * y ≤ (42 + 4 * y) / 11
+      linarith
+    · apply le_max_of_le_right
+      change 2 * y ≤ (29 * y - 21) / 10
+      linarith
+  have hMA : M ≤ A :=
+    max_le (by unfold A aZero; exact le_max_left _ _) h2y
+  have hA : 42 / 11 ≤ A ∧ A ≤ 53 / 10 := by
+    change 42 / 11 ≤ max ((42 + 4 * y) / 11) ((29 * y - 21) / 10) ∧
+      max ((42 + 4 * y) / 11) ((29 * y - 21) / 10) ≤ 53 / 10
+    exact ⟨le_max_of_le_left (by linarith [hy.1]), max_le (by linarith [hy.2]) (by linarith [hy.2])⟩
+  have he1 : e ≤ B := by
+    change max (21 - 3 * ((42 + 4 * y) / 11) / 2) ((21 + 3 * y) / 2) + 12 * κ ≤
+      21 - A / 2 - κ
+    rw [max_def]
+    split <;> linarith [hy.1, hy.2, hA.2, hκ.2]
+  have he2 : -e + M + 21 + y ≤ B := by
+    have helo : (21 + 3 * y) / 2 + 12 * κ ≤ e := by
+      change (21 + 3 * y) / 2 + 12 * κ ≤
+        max (21 - 3 * aStar β / 2) ((21 + 3 * y) / 2) + 12 * κ
+      exact add_le_add (le_max_right _ _) le_rfl
+    dsimp [B]
+    linarith [hy.1, hA.2, hκ.1]
+  have he3 : 21 + M - 3 * g / 2 ≤ B := by
+    change 21 + M - 3 * (A + 9 * κ) / 2 ≤ 21 - A / 2 - κ
+    linarith [hκ.1]
+  let E := -B - κ / 2
+  have hf1 : κ / 4 + y - 21 ≤ E := by dsimp [E, B]; linarith [hκ.1]
+  have hf2 : κ / 4 - 16 - g ≤ E := by
+    change κ / 4 - 16 - (A + 9 * κ) ≤ -(21 - A / 2 - κ) - κ / 2
+    linarith [hA.1, hκ.1]
+  have hf3 : -16 - g ≤ E := by linarith [hκ.1]
+  have hf4 : (κ - 42) / 2 ≤ E := by dsimp [E, B]; linarith [hA.1]
+  have hf5 : a - 26 ≤ E := by
+    change A + 10 * κ - 26 ≤ -(21 - A / 2 - κ) - κ / 2
+    linarith [hA.2, hκ.2]
+  have hx : wdX1 β κ N ≤ 3 * L ^ B := by
+    rw [h1]
+    linarith [hpow he1, hpow he2, hpow he3]
+  have hz : wdX3 β κ N ≤ 5 * L ^ E := by
+    rw [h2]
+    linarith [hpow hf1, hpow hf2, hpow hf3, hpow hf4, hpow hf5]
+  calc
+    wdX1 β κ N * wdX3 β κ N ≤ (3 * L ^ B) * (5 * L ^ E) :=
+      mul_le_mul hx hz (wdX3_nonneg β κ N) (by positivity)
+    _ = 15 * lScale N ^ (-(κ / 2)) := by
+      rw [show (3 * L ^ B) * (5 * L ^ E) = 15 * (L ^ B * L ^ E) by ring,
+        ← Real.rpow_add hL, show B + E = -(κ / 2) by dsimp [E]; ring]
 
 /-- `w_i ∈ {0, 1}` implies `\dot w_i = 0` (rev3 L1252-1253, "`w_i = 0` implies `\dot w_i = 0`
 almost everywhere"): since `0 ≤ χ ≤ 1`, the point `(t, Z̃)` is a global extremum of
