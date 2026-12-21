@@ -9,13 +9,13 @@ public import CoulombCutoff.Long.S2Law.RefDensityScore
 # `P^m, P^τ` are locally Lipschitz (auxiliary to node B.2.1)
 
 Auxiliary to `PairEnv.measAuxAe_primP_locLip` (`MeasAuxAe`); realises no numbered statement.
-For `0 < l < 1`, `(t, z, z') ↦ P^l(t, z, z')` is locally Lipschitz on `(0, T) × Phase × Phase`:
+For `0 < l < 1`, `(t, z, z') ↦ P^l(t, z, z')` is locally Lipschitz on `[0, T] × Phase × Phase`:
 `U_σ = U^{K^τ}_σ` of the reference density is bounded and Lipschitz in `(a, b)` uniformly in
 `σ ∈ [0, T + l]` (`UQ_bdd_lip`; the score is bounded and Lipschitz by `referenceDensity_bounds`,
 `K^τ` bounded and Lipschitz), continuous by `measAux_Ukernel_rep`, and
 `locLip_timeIntegral` gives the result.
 
-Main declarations: `PairEnv.primP_locLip_of_lt_one`.
+Main declarations: `PairEnv.primP_locLip_Icc_of_lt_one`, `PairEnv.primP_locLip_of_lt_one`.
 -/
 
 @[expose] public section
@@ -59,15 +59,15 @@ theorem score_differentiable {g : ℝ → Phase → ℝ} {t : ℝ} (hC2 : ContDi
   intro y
   exact velocityRiesz.differentiableAt.comp y (((hd y).inv (hp y).ne').smul (hdd y))
 
-/-- **`P^l` is locally Lipschitz for `0 < l < 1`** (the content of
+/-- **`P^l` is locally Lipschitz on the closed interval for `0 < l < 1`** (the content of
 `PairEnv.measAuxAe_primP_locLip`; see the module docstring). -/
-theorem PairEnv.primP_locLip_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+theorem PairEnv.primP_locLip_Icc_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
     (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
     (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 < l)
     (hl1 : l < 1) :
-    LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
+    LocallyLipschitzOn (Icc (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) := by
   obtain ⟨U, hUc, hU⟩ := e.measAux_Ukernel_rep hD hS he hl0.le hl1
   subst he
@@ -127,7 +127,7 @@ theorem PairEnv.primP_locLip_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     refine ⟨fun a b => ?_, fun a a' b b' => ?_⟩
     · rw [← hU σ hσ a b]; exact this.1 a b
     · rw [← hU σ hσ a b, ← hU σ hσ a' b']; exact this.2 a a' b b'
-  have hmain := locLip_timeIntegral hS.sol hS.char hT hl0
+  have hmain := locLip_timeIntegral_Icc hS.sol hS.char hT hl0
     (U := U) (BU := 4 * ((B1 + B1) * BQ)) (LU := 2 * (B1 * BQ + (B1 + B1) * LQ))
     hUc.continuousOn (fun σ hσ a b => (hUbL σ hσ).1 a b) (fun σ hσ => (hUbL σ hσ).2)
   have hmain' := locLipOn_const_mul hmain (N : ℝ)⁻¹
@@ -142,5 +142,18 @@ theorem PairEnv.primP_locLip_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → �
   have hm : q.1 + s ∈ Icc (0 : ℝ) (T + l) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
   rw [hU _ hm]
   rfl
+
+/-- **`P^l` is locally Lipschitz for `0 < l < 1`** (the content of
+`PairEnv.measAuxAe_primP_locLip`; see the module docstring). -/
+theorem PairEnv.primP_locLip_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 < l)
+    (hl1 : l < 1) :
+    LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
+      (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) :=
+  (e.primP_locLip_Icc_of_lt_one hD hS he hl0 hl1).mono
+    (Set.prod_mono Ioo_subset_Icc_self subset_rfl)
 
 end CoulombCutoff

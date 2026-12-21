@@ -9,11 +9,11 @@ Auxiliary to `PairEnv.measAuxAe_primP_locLip` (`MeasAuxAe`); realises no numbere
 Abstract form: if `U_σ(a, b)` is bounded, jointly continuous in `(σ, a, b)` and Lipschitz in
 `(a, b)` uniformly in `σ ∈ [0, T + l]`, then
 `(t, z, z') ↦ ∫_0^l (1 - s/l) U_{t+s}(φ_{t+s,t} z, φ_{t+s,t} z') ds` is locally Lipschitz on
-`(0, T) × Phase × Phase`.  No Lipschitz continuity of `U` in `σ` is needed: substituting
+`[0, T] × Phase × Phase`.  No Lipschitz continuity of `U` in `σ` is needed: substituting
 `σ = t + s` moves the `t`-dependence into the endpoints, the weight `1 - (σ - t)/l` and the
 characteristics `φ_{σ,t}` (Lipschitz in `(t, z)` uniformly in `σ`, `MeasAuxLipFlow`).
 
-Main declarations: `shift_integral_diff`, `locLip_timeIntegral`.
+Main declarations: `shift_integral_diff`, `locLip_timeIntegral_Icc`, `locLip_timeIntegral`.
 -/
 
 @[expose] public section
@@ -66,9 +66,9 @@ theorem shift_integral_diff {G G' : ℝ → ℝ} {a a' l c d D B : ℝ} (hl : 0 
     _ ≤ D * l + B * |a' - a| + B * |a' - a| := by linarith
     _ = _ := by ring
 
-/-- **`P^l`-type time integrals are locally Lipschitz**, given a bounded, continuous,
+/-- **`P^l`-type time integrals are locally Lipschitz on closed time intervals**, given a bounded, continuous,
 `(a, b)`-Lipschitz centred kernel `U_σ(a, b)` on `σ ∈ [0, T + l]` (see the module docstring). -/
-theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClassicalVPSolution ω F)
+theorem locLip_timeIntegral_Icc {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClassicalVPSolution ω F)
     {φ : ℝ → ℝ → Phase → Phase} (hφ : IsVlasovCharacteristic ω F φ) {T l BU LU : ℝ}
     (hT : 0 < T) (hl : 0 < l) {U : ℝ → Phase → Phase → ℝ}
     (hUc : ContinuousOn (fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2)
@@ -76,7 +76,7 @@ theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClass
     (hUb : ∀ σ ∈ Icc 0 (T + l), ∀ a b, |U σ a b| ≤ BU)
     (hUL : ∀ σ ∈ Icc 0 (T + l), ∀ a a' b b',
       |U σ a b - U σ a' b'| ≤ LU * (dist a a' + dist b b')) :
-    LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
+    LocallyLipschitzOn (Icc (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase =>
         ∫ s in (0 : ℝ)..l, (1 - s / l) * U (q.1 + s) (φ (q.1 + s) q.1 q.2.1)
           (φ (q.1 + s) q.1 q.2.2)) := by
@@ -138,7 +138,7 @@ theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClass
   have hρ0 : 0 ≤ ρ := by positivity
   obtain ⟨M, hM0, hM⟩ := flow_lipschitz_box hF hφ hTf0 hρ0
   refine ⟨(l * (B₀ / l + 4 * Bw * L₀ * M) + 2 * (Bw * B₀)).toNNReal,
-    Metric.ball q₀ 1 ∩ (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase))),
+    Metric.ball q₀ 1 ∩ (Icc (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase))),
     inter_mem (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds _ one_pos)) self_mem_nhdsWithin,
     ?_⟩
   have hLn : 0 ≤ l * (B₀ / l + 4 * Bw * L₀ * M) + 2 * (Bw * B₀) := by positivity
@@ -148,8 +148,8 @@ theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClass
   have hqb' := ball_subset_lipBox q₀ hq'.1
   obtain ⟨⟨ht0, htT⟩, -⟩ := hq.2
   obtain ⟨⟨ht0', htT'⟩, -⟩ := hq'.2
-  have htm : q.1 ∈ Icc 0 Tf := ⟨ht0.le, by linarith⟩
-  have htm' : q'.1 ∈ Icc 0 Tf := ⟨ht0'.le, by linarith⟩
+  have htm : q.1 ∈ Icc 0 Tf := ⟨ht0, by linarith⟩
+  have htm' : q'.1 ∈ Icc 0 Tf := ⟨ht0', by linarith⟩
   have htl : q.1 + l ∈ Icc 0 Tf := ⟨by linarith, by linarith⟩
   have htl' : q'.1 + l ∈ Icc 0 Tf := ⟨by linarith, by linarith⟩
   have htf : ∀ r ∈ Icc 0 Tf, r ∈ Icc (-Tf) Tf := fun r hr => ⟨by linarith [hr.1], hr.2⟩
@@ -204,5 +204,22 @@ theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClass
             (abs_nonneg _) (by linarith)
       _ = _ := by ring
   · exact hFb σ hσ q'.1 htm' _ _
+
+/-- **`P^l`-type time integrals are locally Lipschitz**, given a bounded, continuous,
+`(a, b)`-Lipschitz centred kernel `U_σ(a, b)` on `σ ∈ [0, T + l]` (see the module docstring). -/
+theorem locLip_timeIntegral {ω : ℝ} {F : ℝ → Phase → ℝ} (hF : IsClassicalVPSolution ω F)
+    {φ : ℝ → ℝ → Phase → Phase} (hφ : IsVlasovCharacteristic ω F φ) {T l BU LU : ℝ}
+    (hT : 0 < T) (hl : 0 < l) {U : ℝ → Phase → Phase → ℝ}
+    (hUc : ContinuousOn (fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2)
+      (Icc 0 (T + l) ×ˢ (univ : Set (Phase × Phase))))
+    (hUb : ∀ σ ∈ Icc 0 (T + l), ∀ a b, |U σ a b| ≤ BU)
+    (hUL : ∀ σ ∈ Icc 0 (T + l), ∀ a a' b b',
+      |U σ a b - U σ a' b'| ≤ LU * (dist a a' + dist b b')) :
+    LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
+      (fun q : ℝ × Phase × Phase =>
+        ∫ s in (0 : ℝ)..l, (1 - s / l) * U (q.1 + s) (φ (q.1 + s) q.1 q.2.1)
+          (φ (q.1 + s) q.1 q.2.2)) :=
+  (locLip_timeIntegral_Icc hF hφ hT hl hUc hUb hUL).mono
+    (Set.prod_mono Ioo_subset_Icc_self subset_rfl)
 
 end CoulombCutoff

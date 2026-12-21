@@ -13,9 +13,9 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
   as `AvgCtx.integral_gP_snd_eq_zero` of the Short paper, which differentiates in `v` only) and
   reads off the two partial gradients (`hasFDerivAt_prodMk_left`, `_right`).  The inputs for
   `P = P^τ` are `pairtotal_PB_centred`, `pairtotal_PB_sup`, the continuity
-  `PairEnv.measAux_continuous_primPB_clamp` and two sorried leaves: the Lipschitz bound of
+  `PairEnv.measAux_continuous_primPB_clamp` and two inputs: the Lipschitz bound of
   `P^τ(·, z)` uniform in `z` (`smla2_primP_lip_fst`) and its differentiability at a given point
-  for `μ_t`-a.e. `z` (`smla2_primP_ae_diff_fst`).
+  for `μ_t`-a.e. `z` (open leaf `smla2_primP_ae_diff_fst`).
 * **Mean square of the velocity coefficients** (rev3 L1384-1399, `smla2_vel_mean_sq`): with
   `c̄(z) = ∫ C(z, y) dμ(y)` (`smla2Mean`) and
   `H_1(y, y') = N² ∫ (C(z, y) - c̄(z))·(C(z, y') - c̄(z)) dμ(z)` (`smla2H1`):
@@ -25,7 +25,7 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
   `eq:glz` on the sub-family `K'` (`smla2_glz_sub`) at order `q = L^{a+2κ}` when `|K'|² > N`,
   the trivial bound `|K'|² sup|H_1|` when `|K'|² ≤ N`; `N m³ ≤ 1` (`smla2_vel_num`).
 
-Sorried leaves: `smla2_primP_lip_fst` (risk L), `smla2_primP_ae_diff_fst` (risk M),
+Sorried leaves: `smla2_primP_ae_diff_fst` (risk M),
 `smla2_vel_kernel` (risk L), `smla2_vel_mean_bound` (risk H), `smla2_vel_H1` (risk H),
 `smla2_expand` (risk M), `smla2_glz_sub` (risk M).
 
@@ -158,9 +158,9 @@ theorem smla2_grad_centred (μ : Measure Phase) [IsProbabilityMeasure μ] {P : P
     rfl
 
 /-- **`P^τ` is Lipschitz in its first variable, uniformly in the second** (leaf).
-Informal proof: by `PairEnv.measAux_Ukernel_rep` and `UQ_bdd_lip` (score bounded and Lipschitz
+Informal proof: by `PairEnv.measAux_Ukernel_rep` and `UQ_lip_first` (score bounded and Lipschitz
 with constant `C_σ N^σ`, `referenceDensity_bounds`; `K^τ` bounded and Lipschitz,
-`kernelCut_global_bdd_lip`), `|U_σ(a, b) - U_σ(a', b)| ≤ L_U dist(a, a')` for `σ ∈ [0, T + τ]`;
+`cap_cutoffKernel_norm_le` and `smul_lip_bound`), `|U_σ(a, b) - U_σ(a', b)| ≤ L_U dist(a, a')` for `σ ∈ [0, T + τ]`;
 the characteristics `φ_{t+s,t}` are `C`-Lipschitz for `t, t + s ∈ [-1, T+1]` (`flow_bounds` of
 `vp_bounds_long`: `‖∇φ‖ ≤ C`, mean value inequality); hence
 `|P^τ(a, z) - P^τ(a', z)| ≤ N⁻¹ τ L_U C dist(a, a')`.  Risk L (as
@@ -169,7 +169,138 @@ theorem smla2_primP_lip_fst : PairDet fun N _ _ e t =>
     ∃ LP : ℝ, 0 ≤ LP ∧ ∀ z a a' : Phase,
       dist (e.primP N (tauLong e.β e.κ N) t a z) (e.primP N (tauLong e.β e.κ N) t a' z) ≤
         LP * dist a a' := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨N₀, hN₀⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
+  refine ⟨0, N₀, fun f φ N Kε hS hN t ht => ?_⟩
+  let l := tauLong β κ N
+  let g := referenceDensity ϕ Cg W fin φ N
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  change ∃ LP : ℝ, 0 ≤ LP ∧ ∀ z a a' : Phase,
+    dist (e.primP N l t a z) (e.primP N l t a' z) ≤ LP * dist a a'
+  have hl0 : 0 < l := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
+  have hl1 : l < 1 := (hN₀ N hN).trans_lt (by norm_num)
+  obtain ⟨U, hUc, hU⟩ := e.measAux_Ukernel_rep hD hS rfl hl0.le hl1
+  have hε : 0 < cutoffScale β N := by
+    have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+    unfold cutoffScale
+    positivity
+  have hC₀ := hS.kernel.nonneg_C₀ hε
+  let BQ : ℝ := (|C₀| + 1) / cutoffScale β N ^ 2
+  have hBQ0 : 0 ≤ BQ := by dsimp [BQ]; positivity
+  have hKb (x : Pos) : ‖Kε x‖ ≤ BQ := by
+    refine (cap_cutoffKernel_norm_le hD.ω_mem hε hS.kernel x).trans ?_
+    dsimp [BQ]
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_left₀ hε.le (le_max_right _ _) 2)
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hD.profile
+  have h01 (x : Pos) : |χ (‖x‖ / l)| ≤ 1 := by
+    obtain ⟨h0, h1⟩ := hD.profile.mem_Icc_fixedCore (‖x‖ / l)
+    rwa [abs_of_nonneg h0]
+  have hQb (x : Pos) : ‖e.Ktau N x‖ ≤ BQ := by
+    change ‖χ (‖x‖ / l) • Kε x‖ ≤ BQ
+    rw [norm_smul, Real.norm_eq_abs]
+    simpa only [one_mul] using mul_le_mul (h01 x) (hKb x) (norm_nonneg _) zero_le_one
+  let LQ := M / l * BQ + C₀ * (cutoffScale β N ^ 3)⁻¹
+  have hLQ0 : 0 ≤ LQ := by dsimp [LQ]; positivity
+  have hQL (x y : Pos) : ‖e.Ktau N x - e.Ktau N y‖ ≤ LQ * ‖x - y‖ :=
+    smul_lip_bound h01 (radial_profile_lip hM0 hl0 hM) hKb (fun x y => hS.kernel.lipschitz x y) x y
+  have hQc : Continuous (e.Ktau N) := by
+    refine (LipschitzWith.of_dist_le_mul (K := LQ.toNNReal) fun x y => ?_).continuous
+    rw [Real.coe_toNNReal _ hLQ0, dist_eq_norm, dist_eq_norm]
+    exact hQL x y
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  let B1 : ℝ := Cσ 1 * (N : ℝ) ^ (1 : ℝ)
+  have htime : ∀ s ∈ Icc (0 : ℝ) (T + l), s ∈ Icc (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (score g s) ∧
+      (∀ z, ‖score g s z‖ ≤ B1) ∧ ∀ z z', ‖score g s z - score g s z'‖ ≤ B1 * dist z z' := by
+    intro s hs
+    obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hbt s (htime s hs)
+    have hs' : s ∈ Ioo (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have hd : Differentiable ℝ (score g s) := fun z => by
+      have hpair : DifferentiableAt ℝ (fun y : Phase => (s, y)) z := by fun_prop
+      exact (hψd s hs' z).comp z hpair
+    have hb : ∀ z, ‖score g s z‖ ≤ B1 := fun z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hsc 1 one_pos z)
+    have hfd : ∀ z, ‖fderiv ℝ (score g s) z‖ ≤ B1 := fun z =>
+      (le_add_of_nonneg_left (norm_nonneg _)).trans (hsc 1 one_pos z)
+    refine ⟨hd, hb, fun z z' => ?_⟩
+    have hh := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score g s) (s := univ)
+      (fun x _ => hd x) (fun x _ => hfd x) convex_univ (mem_univ z') (mem_univ z)
+    rwa [dist_eq_norm]
+  have hB1 : 0 ≤ B1 := (norm_nonneg _).trans ((hscore 0 ⟨le_rfl, by linarith [hD.T_pos]⟩).2.1 0)
+  let LU := 2 * (B1 * BQ + 2 * B1 * LQ)
+  have hLU : 0 ≤ LU := by dsimp [LU]; positivity
+  have hUL : ∀ s ∈ Icc (0 : ℝ) (T + l), ∀ a a' b, |U s a b - U s a' b| ≤ LU * dist a a' := by
+    intro s hs a a' b
+    obtain ⟨hd, hb, hL⟩ := hscore s hs
+    obtain ⟨-, hpos, hint, -⟩ := hbt s (htime s hs)
+    have : IsProbabilityMeasure (vlasovMeasure g s) :=
+      vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
+    rw [← hU s hs a b, ← hU s hs a' b, dist_eq_norm]
+    exact UQ_lip_first (vlasovMeasure g s) hd.continuous hb
+      (fun z z' => by rw [← dist_eq_norm]; exact hL z z') hQc hQb hQL a a' b
+  obtain ⟨C, α, hb⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  have htime' : ∀ s ∈ Icc (0 : ℝ) l, t + s ∈ Icc (0 : ℝ) (T + l) := fun s hs =>
+    ⟨by linarith [hs.1, ht.1], by linarith [hs.2, ht.2]⟩
+  have htI : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hfb := (hb f hS.sol hS.init φ hS.char).flow_bounds
+  have hC : 0 ≤ C := (norm_nonneg _).trans ((hfb t htI t htI).2 0).1
+  have hflow (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) (a a' : Phase) :
+      dist (φ (t + s) t a) (φ (t + s) t a') ≤ C * dist a a' := by
+    obtain ⟨hcd, hb⟩ := hfb (t + s) (htime _ (htime' s hs)) t htI
+    simp only [dist_eq_norm]
+    exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := φ (t + s) t) (s := univ)
+      (fun x _ => (hcd.differentiable (by norm_num)).differentiableAt)
+      (fun x _ => (hb x).1) convex_univ (mem_univ a') (mem_univ a)
+  let F : Phase → Phase → ℝ → ℝ := fun a z s =>
+    (1 - s / l) * U (t + s) (φ (t + s) t a) (φ (t + s) t z)
+  have hφc := IsVlasovCharacteristic.continuous_aux hS.sol hS.char
+  have hex (a : Phase) : Continuous (fun s : ℝ => φ (t + s) t a) :=
+    hφc.comp ((continuous_const.add continuous_id).prodMk (continuous_const.prodMk continuous_const))
+  have hFc (a z : Phase) : Continuous (F a z) := by
+    dsimp [F]
+    exact (continuous_const.sub (continuous_id.div_const l)).mul
+      (hUc.comp ((continuous_const.add continuous_id).prodMk ((hex a).prodMk (hex z))))
+  have hrep (a z : Phase) : e.primP N l t a z = (N : ℝ)⁻¹ * ∫ s in (0 : ℝ)..l, F a z s := by
+    unfold PairEnv.primP AvgCtx.primPQ
+    congr 1
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [uIcc_of_le hl0.le] at hs
+    dsimp [F]
+    rw [← hU (t + s) (htime' s hs)]
+    rfl
+  refine ⟨(N : ℝ)⁻¹ * (LU * C * l), by positivity, fun z a a' => ?_⟩
+  have hdiff : ∀ s ∈ uIoc (0 : ℝ) l, ‖F a z s - F a' z s‖ ≤ LU * C * dist a a' := by
+    intro s hs
+    rw [uIoc_of_le hl0.le] at hs
+    have hs' : s ∈ Icc (0 : ℝ) l := ⟨hs.1.le, hs.2⟩
+    have hw : 0 ≤ 1 - s / l := sub_nonneg.mpr ((div_le_one hl0).2 hs.2)
+    have hw' : 1 - s / l ≤ 1 := sub_le_self _ (div_nonneg hs.1.le hl0.le)
+    dsimp [F]
+    rw [← mul_sub, abs_mul, abs_of_nonneg hw]
+    calc
+      _ ≤ |U (t + s) (φ (t + s) t a) (φ (t + s) t z) -
+          U (t + s) (φ (t + s) t a') (φ (t + s) t z)| := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hw' (abs_nonneg _)
+      _ ≤ LU * dist (φ (t + s) t a) (φ (t + s) t a') := hUL _ (htime' s hs') _ _ _
+      _ ≤ LU * (C * dist a a') := mul_le_mul_of_nonneg_left (hflow s hs' a a') hLU
+      _ = _ := by ring
+  have hib := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f := fun s => F a z s - F a' z s) (C := LU * C * dist a a') hdiff
+  rw [Real.norm_eq_abs, sub_zero, abs_of_pos hl0] at hib
+  rw [hrep a z, hrep a' z, Real.dist_eq, ← mul_sub, abs_mul,
+    abs_of_nonneg (inv_nonneg.mpr (Nat.cast_nonneg N)),
+    ← intervalIntegral.integral_sub ((hFc a z).intervalIntegrable _ _)
+      ((hFc a' z).intervalIntegrable _ _)]
+  calc
+    _ ≤ (N : ℝ)⁻¹ * ((LU * C * dist a a') * l) :=
+      mul_le_mul_of_nonneg_left hib (inv_nonneg.mpr (Nat.cast_nonneg N))
+    _ = _ := by ring
+
 
 /-- **`P^τ(·, z)` is differentiable at a given point for `μ_t`-a.e. `z`** (leaf).
 Informal proof: as `AvgCtx.primP_vel_ae_differentiableAt` (Short, `Centring.lean`), in the full
@@ -608,3 +739,4 @@ theorem smla2_vel_mean_sq :
           linarith
 
 end CoulombCutoff
+
