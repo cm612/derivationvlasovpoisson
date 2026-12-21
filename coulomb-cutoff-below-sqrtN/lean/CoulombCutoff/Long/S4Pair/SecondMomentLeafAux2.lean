@@ -25,7 +25,7 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
   `eq:glz` on the sub-family `K'` (`smla2_glz_sub`) at order `q = L^{a+2κ}` when `|K'|² > N`,
   the trivial bound `|K'|² sup|H_1|` when `|K'|² ≤ N`; `N m³ ≤ 1` (`smla2_vel_num`).
 
-Open leaves: `smla2_vel_mean_bound` and `smla2_vel_H1`.
+Open leaf: `smla2_vel_H1`.
 
 Differs from the paper: the diagonal and the off-diagonal part of `∑_{k,l} H_1` are bounded
 separately; for `|K'|² ≤ N` the off-diagonal sum is bounded by its number of terms times the
@@ -867,7 +867,192 @@ so with `N/(N-1) E_t - E_t = O(1/N)` the `K_ε` and `E_t` terms cancel up to `O(
 `dPair_transport` and `eq:bj` for `A`, `|N A| ≤ C N B/m`, `∫ N B dμ ≼ m`).  Risk H. -/
 theorem smla2_vel_mean_bound : PairDet fun N σ C e t => ∀ z : Phase,
     (N : ℝ) * ‖smla2Mean (e.mu t) (e.cPairLong N t) z‖ ≤ C * lScale N ^ σ * mLong e.β e.κ N := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  let Cb := 8 * max 1 |C₀|
+  have hCb : 0 < Cb := by dsimp [Cb]; positivity
+  obtain ⟨CA, NA, hbj⟩ := bjR_row_one 4 (by norm_num) ω T β c κ W n fin ϕ Cg
+    hLD χ hD.profile Cb hCb σ hσ
+  obtain ⟨R, hR0, hR⟩ := yrows_spatial_le ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨Bias, hBias⟩ := field_bias_bound hLD C₀
+  obtain ⟨Cs, Cd, Cρ, Lρ, hdesc⟩ := refDensity_setup hLD
+  obtain ⟨_, NK, hkernel⟩ := smla2_vel_kernel ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  let CM := R * (1 + max C₀ 0) * (8 * Real.pi)
+  refine ⟨4 * |Bias| + CM + |CA|, max NA NK, ?_⟩
+  intro f φ N Kε hS hN t ht z
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  obtain ⟨hG, -⟩ := hdesc f φ hLS N hS.two_le t ht
+  let g := referenceDensity ϕ Cg W fin φ N
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  let μ := e.mu t
+  let ε := cutoffScale β N
+  let m := mLong β κ N
+  have hN2 : (2 : ℝ) ≤ N := by exact_mod_cast hS.two_le
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  have hNp : 0 < (N : ℝ) := by linarith
+  have hN1' : (1 : ℝ) < N := by linarith
+  have hN1le : (1 : ℝ) ≤ N := hN1'.le
+  obtain ⟨hε, hεm, hm, hm1⟩ := bjR_scales hD.β_mem hD.κ_mem hN1
+  have hL : 1 ≤ lScale N ^ σ := Real.one_le_rpow (lScale_one_le hN1) hσ.le
+  let Ccut := (|C₀| + 1) / ε ^ 2
+  have hkcut (y : Pos) : ‖Kε y‖ ≤ Ccut := by
+    refine (cap_cutoffKernel_norm_le hD.ω_mem hε hS.kernel y).trans ?_
+    dsimp [Ccut]
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_left₀ hε.le (le_max_right _ _) 2)
+  have hkmeas : Measurable Kε := hS.kernel.continuous.measurable
+  have hmidc : Continuous (e.Kmid N) := by
+    change Continuous (fun x : Pos => χ (‖x‖ / m) • Kε x)
+    exact (hD.profile.contDiff.continuous.comp (continuous_norm.div_const m)).smul hS.kernel.continuous
+  have hmid (y : Pos) : ‖e.Kmid N y‖ ≤ Ccut := by
+    change ‖χ (‖y‖ / m) • Kε y‖ ≤ Ccut
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hD.profile.zero_le _)]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (hD.profile.le_one _)).trans (hkcut y)
+  have hprob : IsProbabilityMeasure μ := hG.isProbabilityMeasure
+  let x := z.1
+  let K : Phase → Pos := fun y => Kε (x - y.1)
+  let Kmid : Phase → Pos := fun y => e.Kmid N (x - y.1)
+  let A : Phase → Pos := e.Aik N t z
+  let E := selfField ω f t x
+  let IK := ∫ y, K y ∂μ
+  let IM := ∫ y, Kmid y ∂μ
+  let IA := ∫ y, A y ∂μ
+  have hKi : Integrable K μ :=
+    Integrable.of_bound (hkmeas.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable
+      Ccut (Filter.Eventually.of_forall fun y => hkcut (x - y.1))
+  have hMi : Integrable Kmid μ :=
+    Integrable.of_bound (hmidc.measurable.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable
+      Ccut (Filter.Eventually.of_forall fun y => hmid (x - y.1))
+  have hAi : Integrable A μ := by
+    have h := (hkernel f φ N Kε hS ((le_max_right _ _).trans hN) t ht).2.2 z
+    have hU := (hKi.sub hMi).smul ((N : ℝ)⁻¹)
+    have hV : Integrable (fun _ : Phase => ((N : ℝ) - 1)⁻¹ • E) μ := integrable_const _
+    refine (h.sub (hU.sub hV)).congr (Filter.Eventually.of_forall fun y => ?_)
+    change ((N : ℝ)⁻¹ • (K y - Kmid y) - ((N : ℝ) - 1)⁻¹ • E + A y) -
+      ((N : ℝ)⁻¹ • (K y - Kmid y) - ((N : ℝ) - 1)⁻¹ • E) = A y
+    abel
+  have hApoint (y : Phase) :
+      m * ‖A y‖ ≤ e.Bik Cb N t z y + e.Jik Cb N t z y := by
+    have hrel := hS.relPos_continuous e rfl t z y
+    have hω : |ω| ≤ 1 := by
+      have hh : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+      rcases hh with hh | hh <;> simp [hh]
+    have h := dPair_aPair_le (c := e.sctx) hD.profile hS.kernel hω hε hm N t z y
+      (hrel.comp continuous_neg)
+    have hB : m * ‖A y‖ ≤ e.Bik Cb N t z y :=
+      (le_add_of_nonneg_left (norm_nonneg _)).trans h
+    exact hB.trans (le_add_of_nonneg_right (AvgCtx.jPair_nonneg _ hCb.le hε.le _ hm.le _ _ _))
+  have hAEnn :
+      ENNReal.ofReal ((N : ℝ) * (m * ∫ y, ‖A y‖ ∂μ)) ≤
+        ENNReal.ofReal (|CA| * lScale N ^ σ * m ^ 2) := by
+    rw [ENNReal.ofReal_mul hNp.le, ENNReal.ofReal_natCast, ← integral_const_mul,
+      ofReal_integral_eq_lintegral_ofReal (hAi.norm.const_mul m)
+        (Filter.Eventually.of_forall fun y => mul_nonneg hm.le (norm_nonneg _))]
+    calc
+      _ ≤ (N : ℝ≥0∞) * ∫⁻ y, ‖e.Bik Cb N t z y + e.Jik Cb N t z y‖ₑ ∂μ := by
+        gcongr with y
+        rw [← ofReal_norm]
+        exact ENNReal.ofReal_le_ofReal ((hApoint y).trans (Real.le_norm_self _))
+      _ ≤ ENNReal.ofReal (CA * lScale N ^ σ * m ^ 2) :=
+        hbj f φ hLS N ((le_max_left _ _).trans hN) t ht z
+      _ ≤ _ := ENNReal.ofReal_le_ofReal
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))
+          (sq_nonneg _))
+  have hAbound : (N : ℝ) * ‖IA‖ ≤ |CA| * lScale N ^ σ * m := by
+    have h := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 hAEnn
+    have h' : (N : ℝ) * (m * ‖IA‖) ≤ |CA| * lScale N ^ σ * m ^ 2 := by
+      refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hm.le) hNp.le).trans h
+      exact norm_integral_le_integral_norm A
+    apply (mul_le_mul_iff_right₀ hm).1
+    convert h' using 1 <;> ring
+  have hMbound : ‖IM‖ ≤ CM * m := by
+    have hP : 0 ≤ 1 + max C₀ 0 := by positivity
+    refine (norm_integral_le_integral_norm Kmid).trans ?_
+    have h := trows_integral_le hG.continuous_g.measurable hR0 (hR f φ N Kε hS t ht)
+      (measurable_const.mul (trowsNear_measurable (2 * m)))
+      (fun y => mul_nonneg hP (trowsNear_nonneg _ _))
+      ((trowsNear_integrable (by positivity : 0 < 2 * m)).const_mul (1 + max C₀ 0))
+      hmidc.norm.measurable (fun y => norm_nonneg _)
+      (trows_cut_norm_le hD.ω_mem hS.kernel hε hD.profile hm) x
+    change (∫ y, ‖Kmid y‖ ∂μ) ≤ R * ∫ y, (1 + max C₀ 0) * trowsNear (2 * m) y at h
+    rw [integral_const_mul, trowsNear_integral (by positivity : 0 < 2 * m)] at h
+    exact h.trans (le_of_eq (by dsimp [CM]; ring))
+  let k := 1 - (N : ℝ)⁻¹
+  have hk2 : 1 / 2 ≤ k := by
+    have h := inv_anti₀ (by norm_num : (0 : ℝ) < 2) hN2
+    dsimp [k]; linarith
+  have hk : 0 < k := by linarith
+  have hkinv : k⁻¹ ≤ 2 := by
+    have h := inv_anti₀ (by norm_num : (0 : ℝ) < 1 / 2) hk2
+    norm_num at h
+    exact h
+  have hkc : k⁻¹ = (N : ℝ) * ((N : ℝ) - 1)⁻¹ := by
+    have hn0 : (N : ℝ) ≠ 0 := hNp.ne'
+    have hn1 : ((N : ℝ) - 1) ≠ 0 := sub_ne_zero.mpr hN1'.ne'
+    apply mul_left_cancel₀ hk.ne'
+    rw [mul_inv_cancel₀ hk.ne']
+    dsimp [k]
+    field_simp
+  have hNk : (N : ℝ)⁻¹ + ε ^ 2 ≤ 2 * m := by
+    have hni : (N : ℝ)⁻¹ ≤ ε := by
+      dsimp [ε, cutoffScale]
+      rw [← Real.rpow_neg_one]
+      exact Real.rpow_le_rpow_of_exponent_le hN1le (by linarith [hD.β_mem.2])
+    have hε1 : ε ≤ 1 := hεm.trans hm1
+    nlinarith
+  have hBiasK : ‖E - k • IK‖ ≤ |Bias| * (2 * m) := by
+    change ‖selfField ω f t x - (1 - (N : ℝ)⁻¹) •
+      (∫ y : Phase, Kε (x - y.1) ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t))‖ ≤
+      |Bias| * (2 * m)
+    rw [trows_mean_eq_field hG hkmeas hkcut]
+    calc
+      _ ≤ Bias * ((N : ℝ)⁻¹ + ε ^ 2) := hBias f φ hLS N hS.two_le Kε hS.kernel t ht x
+      _ ≤ |Bias| * (2 * m) :=
+        (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)).trans
+          (mul_le_mul_of_nonneg_left hNk (abs_nonneg _))
+  have hFbound : ‖IK - ((N : ℝ) * ((N : ℝ) - 1)⁻¹) • E‖ ≤ 4 * |Bias| * m := by
+    rw [← hkc]
+    have h : IK - k⁻¹ • E = -(k⁻¹ • (E - k • IK)) := by
+      rw [smul_sub, smul_smul, inv_mul_cancel₀ hk.ne', one_smul]
+      abel
+    rw [h, norm_neg, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hk.le)]
+    calc
+      _ ≤ 2 * (|Bias| * (2 * m)) := mul_le_mul hkinv hBiasK (norm_nonneg _) (by norm_num)
+      _ = _ := by ring
+  have hMean :
+      smla2Mean μ (e.cPairLong N t) z = (N : ℝ)⁻¹ • (IK - IM) - ((N : ℝ) - 1)⁻¹ • E + IA := by
+    have hU : Integrable (fun y => (N : ℝ)⁻¹ • (K y - Kmid y)) μ :=
+      (hKi.sub hMi).smul ((N : ℝ)⁻¹)
+    have hV : Integrable (fun _ : Phase => ((N : ℝ) - 1)⁻¹ • E) μ := integrable_const _
+    change (∫ y, (N : ℝ)⁻¹ • (K y - Kmid y) - ((N : ℝ) - 1)⁻¹ • E + A y ∂μ) = _
+    calc
+      _ = (∫ y, (N : ℝ)⁻¹ • (K y - Kmid y) - ((N : ℝ) - 1)⁻¹ • E ∂μ) + IA :=
+        integral_add (hU.sub hV) hAi
+      _ = ((∫ y, (N : ℝ)⁻¹ • (K y - Kmid y) ∂μ) -
+          (∫ _ : Phase, ((N : ℝ) - 1)⁻¹ • E ∂μ)) + IA :=
+        congrArg (· + IA) (integral_sub hU hV)
+      _ = _ := by
+        have hKM : (∫ y, K y - Kmid y ∂μ) = IK - IM := integral_sub hKi hMi
+        rw [integral_smul, hKM]
+        simp
+  have hfull :
+      (N : ℝ) • smla2Mean μ (e.cPairLong N t) z =
+        IK - ((N : ℝ) * ((N : ℝ) - 1)⁻¹) • E - IM + (N : ℝ) • IA := by
+    rw [hMean, smul_add, smul_sub, smul_smul, mul_inv_cancel₀ hNp.ne', one_smul, smul_smul]
+    abel
+  change (N : ℝ) * ‖smla2Mean μ (e.cPairLong N t) z‖ ≤ (4 * |Bias| + CM + |CA|) * lScale N ^ σ * m
+  rw [← Real.norm_of_nonneg hNp.le, ← norm_smul, hfull]
+  calc
+    _ ≤ (‖IK - ((N : ℝ) * ((N : ℝ) - 1)⁻¹) • E‖ + ‖IM‖) + ‖(N : ℝ) • IA‖ :=
+      (norm_add_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
+    _ ≤ (4 * |Bias| * m + CM * m) + |CA| * lScale N ^ σ * m := by
+      rw [norm_smul, Real.norm_of_nonneg hNp.le]
+      exact add_le_add (add_le_add hFbound hMbound) hAbound
+    _ ≤ _ := by
+      have hC : 0 ≤ 4 * |Bias| + CM := by dsimp [CM]; positivity
+      have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hL hC) hm.le
+      linarith
 
 /-- **The `eq:glz` data of `H_1`** (leaf; rev3 L1388-1393): `H_1` is measurable, symmetric,
 centred, with `‖H_1‖_{L²(μ⊗μ)}, ‖H_1‖_{row,2} ≼ (1/m)^{1/2}`, `‖H_1‖_{op} ≼ 1` and

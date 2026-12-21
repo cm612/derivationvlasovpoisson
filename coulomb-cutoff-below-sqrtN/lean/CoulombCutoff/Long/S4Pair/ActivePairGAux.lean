@@ -34,8 +34,8 @@ Main declarations: `ShellGradStatement`, `shell_grad_long`, `PairEnv.shell_bound
 
 namespace CoulombCutoff
 
-open MeasureTheory
-open scoped Classical
+open MeasureTheory Filter
+open scoped Classical Topology
 
 /-- Truncated shell radius `ρ_k = min(r_k, 2τ)`. -/
 noncomputable def rhoShell (β κ : ℝ) (N k : ℕ) : ℝ :=
@@ -63,17 +63,419 @@ def ShellGradStatement : Prop :=
               (N * rhoShell e.β e.κ N k ^ 2 * angleBr (z.2 - z'.2)) else 0) +
           C * lScale N ^ σ * tauLong e.β e.κ N * rhoShell e.β e.κ N k / N)
 
-/-- Leaf: `eq:cap` summed over the shells (rev3 L1219-1224; B.4.8), through the Lipschitz form of
-the shell bounds (rev4 `caps_g_lip`, `caps_g_lip_explicit`, `caps_centre_grad_lip`,
-`primPB_eq_sum`, `norm_gradient_le_of_lip`).  Informal proof: `P^τ = ∑_k P_k`
-(`shellKernelLong_sum`, linearity of `Q ↦ U^Q`); on shell `k` the uncentred primitive is locally
-constant in `v` (position) without a visit, and otherwise has gradient `≼ τ/(N r² ⟨u⟩)` (`h`:
-`1/(N r² ⟨u⟩)`) by `eq:cap` (for the last shell, whose radius exceeds `2τ`, as the shell of radius
-`2τ`); the centring costs `≼ τ r_k/N`.  Risk: M-H (port of the rev4 Lipschitz caps to the
-environment `e.ctx`, needing its `Admissible` bounds from `referenceDensity_bounds`). -/
-theorem shell_grad_long : ShellGradStatement := by
-  sorry
+/-- The two coordinate-wise local Lipschitz bounds for the uncentred shell primitive.
+Inside the visit condition the constants come from the visit-time estimate, which uses
+an enlarged radius. Outside the condition, compactness of the time interval gives a
+uniform positive gap from the support, hence local vanishing. -/
+theorem pgLocalUncentred {c : AvgCtx} (hchar : IsVlasovCharacteristic c.ω c.f c.φ)
+    {t l L Λ AQ LQ r : ℝ} {N : ℕ} (hN : 1 ≤ N) (hL : 0 ≤ L) (hl0 : 0 < l)
+    (hk : (L + 1) * 3 * l ≤ 1 / 32)
+    (hLip : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ x y : Pos,
+      ‖selfField c.ω c.f (t + s) x - selfField c.ω c.f (t + s) y‖ ≤ L * ‖x - y‖)
+    (hΛ0 : 0 ≤ Λ) (hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖c.ψ (t + s) w‖ ≤ Λ)
+    (hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖c.ψ (t + s) a - c.ψ (t + s) b‖ ≤ Λ * ‖a - b‖)
+    (hψc : ∀ w, ContinuousOn (fun s => c.ψ (t + s) (c.pathAt t s w)) (Set.Icc 0 l))
+    (hr0 : 0 < r) (hr1 : r ≤ 1) {Q : Pos → Pos} (hQc : Continuous Q) (hAQ : 0 ≤ AQ)
+    (hQb : ∀ x, ‖Q x‖ ≤ AQ / r ^ 2) (hQ0 : ∀ x, 2 * r < ‖x‖ → Q x = 0) (hLQ : 0 ≤ LQ)
+    (hQl : ∀ x y, ‖Q x - Q y‖ ≤ LQ / r ^ 3 * ‖x - y‖) (z z' : Phase) :
+    r ≤ 2 * l →
+      (∀ᶠ x in nhds z.1, ‖c.primPUncQ Q N l t (x, z.2) z' - c.primPUncQ Q N l t z z'‖ ≤
+        (if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖c.relPos t s z z'‖ ≤ 2 * r then
+          16 * (24 * (L + 1) + 2) ^ 2 * (AQ + LQ) * Λ / (N * r ^ 2 * angleBr (z.2 - z'.2))
+          else 0) * ‖x - z.1‖) ∧
+      (∀ᶠ v in nhds z.2, ‖c.primPUncQ Q N l t (z.1, v) z' - c.primPUncQ Q N l t z z'‖ ≤
+        (if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖c.relPos t s z z'‖ ≤ 2 * r then
+          16 * (24 * (L + 1) + 2) ^ 2 * (AQ + LQ) * Λ * l / (N * r ^ 2 * angleBr (z.2 - z'.2))
+          else 0) * ‖v - z.2‖) := by
+  intro hrl
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hl1 : l ≤ 1 := by nlinarith
+  have hLl : L * l ≤ 1 / 2 := by nlinarith
+  have hLl2 : L * l ^ 2 ≤ 1 / 4 := by
+    have : L * l ^ 2 = (L * l) * l := by ring
+    rw [this]
+    have : 0 ≤ L * l := by positivity
+    nlinarith
+  set u := ‖z.2 - z'.2‖ with hu
+  set A := 24 * (L + 1) with hA
+  have hA0 : 0 ≤ A := by positivity
+  set V := visitTimeR c (3 * r) l t z z' with hV
+  obtain ⟨hV0, hVl, hVu⟩ := visitTimeR_bounds hchar hL hl0 hk hLip hr0 z z'
+  set W := min (2 * Λ) (Λ * (A + 2) * (r + u)) with hWdef
+  have hW0 : 0 ≤ W := le_min (by positivity) (by positivity)
+  have hW := fun s hs hsS => capAux_psi_visit hchar hL hl0 hk hLip hΛ0 hψb hψl hr0 z z' s hs hsS
+  set X := (N : ℝ)⁻¹ * (2 * (Λ * AQ / r ^ 2 + W * LQ / r ^ 3) * V) with hX
+  set Y := (N : ℝ)⁻¹ * (2 * (Λ * AQ / r ^ 2 + W * LQ * l / r ^ 3) * V) with hY
+  have hr2 : 0 < r / 2 := half_pos hr0
+  have hevX : ∀ᶠ x in nhds z.1,
+      ‖c.primPUncQ Q N l t (x, z.2) z' - c.primPUncQ Q N l t z z'‖ ≤
+        ((N : ℝ)⁻¹ * (2 * (Λ * AQ / r ^ 2 + W * LQ / r ^ 3) * V)) * ‖x - z.1‖ := by
+    filter_upwards [Metric.ball_mem_nhds z.1 hr2] with x hx
+    rw [mem_ball_iff_norm] at hx
+    have hd0 : 0 ≤ ‖x - z.1‖ := norm_nonneg _
+    have hp := fun s (hs : s ∈ Set.Icc (0 : ℝ) l) =>
+      pathAt_sub_le_gen hchar hL hl0.le hLl hLl2 hLip (x, z.2) z hs
+    have key := capsDiff_gen hchar hN hl0 hΛ0 hψl hψc hr0 hQc hQb hQ0 hLQ hQl z z' (x, z.2) hW0 hW
+      (ρ := 2 * ‖x - z.1‖) (ρx := 2 * ‖x - z.1‖) (by linarith)
+      (fun s hs => by simpa using (hp s hs).1)
+      (fun s hs => by
+        rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
+        have h1 := (hp s hs).1
+        have h2 := (hp s hs).2
+        simp only [sub_self, norm_zero, mul_zero, add_zero, zero_add] at h1 h2
+        exact ⟨h1, by linarith⟩)
+    rw [Real.norm_eq_abs]
+    refine key.trans (le_of_eq ?_)
+    ring
+  have hevV : ∀ᶠ v in nhds z.2,
+      ‖c.primPUncQ Q N l t (z.1, v) z' - c.primPUncQ Q N l t z z'‖ ≤
+        ((N : ℝ)⁻¹ * (2 * (Λ * AQ / r ^ 2 + W * LQ * l / r ^ 3) * V)) * ‖v - z.2‖ := by
+    filter_upwards [Metric.ball_mem_nhds z.2 hr2] with v hv
+    rw [mem_ball_iff_norm] at hv
+    have hd0 : 0 ≤ ‖v - z.2‖ := norm_nonneg _
+    have hp := fun s (hs : s ∈ Set.Icc (0 : ℝ) l) =>
+      pathAt_sub_le_gen hchar hL hl0.le hLl hLl2 hLip (z.1, v) z hs
+    have hld : l * ‖v - z.2‖ ≤ ‖v - z.2‖ := mul_le_of_le_one_left hd0 hl1
+    have key := capsDiff_gen hchar hN hl0 hΛ0 hψl hψc hr0 hQc hQb hQ0 hLQ hQl z z' (z.1, v) hW0 hW
+      (ρ := 2 * ‖v - z.2‖) (ρx := 2 * (l * ‖v - z.2‖)) (by linarith)
+      (fun s hs => by simpa using (hp s hs).1)
+      (fun s hs => by
+        rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
+        have h1 := (hp s hs).1
+        have h2 := (hp s hs).2
+        simp only [sub_self, norm_zero, zero_add] at h1 h2
+        exact ⟨by linarith, by linarith⟩)
+    rw [Real.norm_eq_abs]
+    refine key.trans (le_of_eq ?_)
+    ring
+  have hU1 := one_le_angleBr (z.2 - z'.2)
+  have hXY := (capGrad_arith hNpos hΛ0 hAQ hLQ hA0 hr0 hr1 hl0 hl1 hU1 (fun h => angleBr_le_two h)
+    (fun h => angleBr_le_two_mul h) hV0 hVl hVu hW0 (min_le_left _ _) (min_le_right _ _)
+    (le_refl X) (le_refl Y)).2 hrl
+  split_ifs with hvisit
+  · have hXP : 0 ≤ X := by rw [hX]; positivity
+    have hYP : 0 ≤ Y := by rw [hY]; positivity
+    have hinvY : 0 ≤ l⁻¹ * Y := by positivity
+    constructor
+    · filter_upwards [hevX] with x hx
+      exact hx.trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
+    · filter_upwards [hevV] with v hv
+      refine hv.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+      have hY' : l⁻¹ * Y ≤ _ := le_trans (le_add_of_nonneg_left hXP) hXY
+      have hh := mul_le_mul_of_nonneg_right hY' hl0.le
+      rwa [inv_mul_eq_div, div_mul_cancel₀ _ hl0.ne', div_mul_eq_mul_div] at hh
+  · push Not at hvisit
+    have hR : Continuous fun s => ‖c.relPos t s z z'‖ := by
+      exact ((continuous_fst.comp (capAux_continuous_path hchar t z)).sub
+        (continuous_fst.comp (capAux_continuous_path hchar t z'))).norm
+    obtain ⟨s₀, hs₀, hmin⟩ := isCompact_Icc.exists_isMinOn
+      (Set.nonempty_Icc.mpr hl0.le) hR.continuousOn
+    let d := ‖c.relPos t s₀ z z'‖ - 2 * r
+    have hd : 0 < d := sub_pos.mpr (hvisit s₀ hs₀)
+    have hzero (w : Phase) (hclose : ∀ s ∈ Set.Icc 0 l,
+        ‖(c.pathAt t s w).1 - (c.pathAt t s z).1‖ < d) :
+        c.primPUncQ Q N l t w z' = 0 := by
+      have hz : ∀ s ∈ Set.uIcc (0 : ℝ) l, (1 - s / l) *
+          hQ (c.ψ (t+s)) Q (c.pathAt t s w) (c.pathAt t s z') = 0 := by
+        intro s hs
+        rw [Set.uIcc_of_le hl0.le] at hs
+        have hm : ‖c.relPos t s₀ z z'‖ ≤ ‖c.relPos t s z z'‖ := hmin hs
+        have hrel : c.relPos t s z z' - c.relPos t s w z' =
+            (c.pathAt t s z).1 - (c.pathAt t s w).1 := by unfold AvgCtx.relPos; abel
+        have ht' := norm_le_norm_add_norm_sub' (c.relPos t s z z') (c.relPos t s w z')
+        rw [hrel, norm_sub_rev] at ht'
+        have hf := hclose s hs
+        have hqr : 2 * r < ‖c.relPos t s w z'‖ := by dsimp [d] at hf; linarith
+        have hQzero := hQ0 _ hqr
+        change (1 - s / l) * inner ℝ _ (Q (c.relPos t s w z')) = 0
+        rw [hQzero, inner_zero_right, mul_zero]
+      unfold AvgCtx.primPUncQ
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) hz]
+      simp
+    have hz := hzero z (fun _ _ => by simpa using hd)
+    constructor
+    · filter_upwards [Metric.ball_mem_nhds z.1 (half_pos hd)] with x hx
+      rw [mem_ball_iff_norm] at hx
+      have hx' := hzero (x, z.2) (fun s hs => by
+        have hp := (pathAt_sub_le_gen hchar hL hl0.le hLl hLl2 hLip (x, z.2) z hs).1
+        simp only [sub_self, norm_zero, mul_zero, add_zero] at hp
+        linarith)
+      simp [hx', hz]
+    · filter_upwards [Metric.ball_mem_nhds z.2 (half_pos hd)] with v hv
+      rw [mem_ball_iff_norm] at hv
+      have hv' := hzero (z.1, v) (fun s hs => by
+        have hp := (pathAt_sub_le_gen hchar hL hl0.le hLl hLl2 hLip (z.1, v) z hs).1
+        simp only [sub_self, norm_zero, zero_add] at hp
+        have hld := mul_le_of_le_one_left (norm_nonneg (v - z.2)) hl1
+        linarith)
+      simp [hv', hz]
 
+/-- Sum the centred shell Lipschitz bounds before taking gradients of the total primitive.
+This does not require the individual shell primitives to be differentiable at the base point. -/
+theorem shell_grad_long : ShellGradStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨L, K, hL0, hK0, Cs, henv⟩ := capEnv_facts hD
+  obtain ⟨Cp, hCp0, hCp⟩ := capAux_projSecond_lip hD.datum.n_gt (K := K)
+  obtain ⟨LQ, hLQ0, hLQ⟩ := shellKernelLong_lipschitz hD.profile C₀
+  obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
+    (δ := 1 / (96 * (L + 1))) (by positivity)
+  let AQ := 4 * (|C₀| + 1)
+  let Cunc := 16 * (24 * (L + 1) + 2) ^ 2 * (AQ + LQ) * |Cs (σ / 42)|
+  let Ccentre := 2 * Cp * |Cs (σ / 42)| * AQ
+  let Ctotal := Cunc + Ccentre
+  have hCunc : 0 ≤ Cunc := by dsimp [Cunc, AQ]; positivity
+  have hCcentre : 0 ≤ Ccentre := by dsimp [Ccentre, AQ]; positivity
+  refine ⟨Ctotal, max N₄ 2, fun f φ N Kε hS hN t ht => ⟨by dsimp [Ctotal]; positivity, ?_⟩⟩
+  intro z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  set l := tauLong β κ N with hl
+  obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 (l := l) (Or.inr hl)
+  have hk' : (L + 1) * 3 * l ≤ 1 / 32 := by
+    have h1 : l ≤ 1 / (96 * (L + 1)) := hlτ.trans (hN₄ N ((le_max_left _ _).trans hN))
+    rw [le_div_iff₀ (by positivity)] at h1; nlinarith
+  have hl1 : l < 1 := by nlinarith
+  have hLl : L * l ≤ 1 / 2 := by nlinarith
+  have hLl2 : L * l ^ 2 ≤ 1 / 4 := by
+    have : L * l ^ 2 = (L * l) * l := by ring
+    rw [this]
+    have : 0 ≤ L * l := by positivity
+    nlinarith
+  have hsmem : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Icc (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  have hsmem' : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+  set Λ := |Cs (σ / 42)| * lScale N ^ σ with hΛ
+  have hΛ0 : 0 ≤ Λ := mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)
+  have hψb : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ctx.ψ τ z‖ ≤ Λ := fun τ hτ z =>
+    (capAux_score_bounds (hsc (σ / 42) (by positivity) τ hτ) z).1
+
+  have hLσ : 0 ≤ lScale N ^ σ := capAux_lScale_rpow_nonneg N σ
+  have hang : 0 < angleBr (z.2 - z'.2) := zero_lt_one.trans_le (one_le_angleBr _)
+  let I := Finset.range (shellCountLong β κ N + 1)
+  let ρ (k : ℕ) := rhoShell β κ N k
+  let Q (k : ℕ) := e.shellKernelLong N k
+  let U (k : ℕ) (w : Phase) := e.ctx.primPUncQ (Q k) N l t w z'
+  let P (k : ℕ) (w : Phase) := e.ctx.primPQ (Q k) N l t w z'
+  let vTerm (C : ℝ) (k : ℕ) :=
+    if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.relPos t s z z'‖ ≤ 2 * ρ k then
+      C * lScale N ^ σ * l / (N * (ρ k) ^ 2 * angleBr (z.2 - z'.2)) else 0
+  let xTerm (C : ℝ) (k : ℕ) :=
+    if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.relPos t s z z'‖ ≤ 2 * ρ k then
+      C * lScale N ^ σ / (N * (ρ k) ^ 2 * angleBr (z.2 - z'.2)) else 0
+  let cTerm (C : ℝ) (k : ℕ) := C * lScale N ^ σ * l * ρ k / N
+  have hLp : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ x y, ‖selfField e.sctx.ω e.sctx.f (t+s) x -
+      selfField e.sctx.ω e.sctx.f (t+s) y‖ ≤ L * ‖x - y‖ :=
+    fun s hs x y => hsh.lip _ (hsmem s hs) x y
+  have hQl (k : ℕ) (hk : k ∈ I) : ∀ x y, ‖Q k x - Q k y‖ ≤ LQ / (ρ k) ^ 3 * ‖x - y‖ := by
+    have hr := shellScaleLong_pos β hN1 k
+    have hρ : 0 < ρ k := lt_min hr (by positivity)
+    have hρr : ρ k ≤ shellScaleLong β N k := min_le_left _ _
+    have hr4 := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1
+      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
+    intro x y
+    refine (hLQ e rfl hD.ω_mem N hN1 hS.kernel k hr4 x y).trans ?_
+    exact mul_le_mul_of_nonneg_right
+      (div_le_div_of_nonneg_left hLQ0 (by positivity) (pow_le_pow_left₀ hρ.le hρr 3))
+      (norm_nonneg _)
+  have hQc (k : ℕ) (hk : k ∈ I) : Continuous (Q k) := by
+    have hρ : 0 < ρ k := lt_min (shellScaleLong_pos β hN1 k) (by positivity)
+    exact cap_continuous_of_lip (by positivity) (hQl k hk)
+  have hQb (k : ℕ) (x : Pos) : ‖Q k x‖ ≤ AQ / (ρ k) ^ 2 := by
+    have hr := shellScaleLong_pos β hN1 k
+    have hρ : 0 < ρ k := lt_min hr (by positivity)
+    have hρr : ρ k ≤ shellScaleLong β N k := min_le_left _ _
+    have hQk := shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k x
+    by_cases hx : ‖x‖ ≤ 2 * shellScaleLong β N k
+    · exact (hQk.1 hx).trans (div_le_div_of_nonneg_left (by positivity)
+        (by positivity) (pow_le_pow_left₀ hρ.le hρr 2))
+    · change ‖e.shellKernelLong N k x‖ ≤ _
+      rw [hQk.2 (not_le.mp hx), norm_zero]
+      positivity
+  have hQ0 (k : ℕ) (x : Pos) (hx : 2 * ρ k < ‖x‖) : Q k x = 0 := by
+    change 2 * min (shellScaleLong β N k) (2 * l) < ‖x‖ at hx
+    by_cases h : shellScaleLong β N k ≤ 2 * l
+    · rw [min_eq_left h] at hx
+      exact (shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k x).2 hx
+    · rw [min_eq_right (le_of_not_ge h)] at hx
+      have hKt : e.Ktau N x = 0 := by
+        unfold PairEnv.Ktau PairEnv.Kcut kernelCut
+        change χ (‖x‖ / l) • Kε x = 0
+        rw [hD.profile.eq_zero _ ((le_div_iff₀ hl0).2 (by linarith)), zero_smul]
+      simp [Q, PairEnv.shellKernelLong, hKt]
+  have hsum (w : Phase) : e.primP N l t w z' = ∑ k ∈ I, P k w := by
+    have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
+      capAux_continuous_path (c := e.sctx) hsh.char t w
+    have iU : ∀ k ∈ I, IntervalIntegrable (fun s => e.ctx.Ukernel (Q k) (t + s)
+        (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) volume 0 l := fun k hk =>
+      capAux_intervalIntegrable_Ukernel (c := e.ctx) hpc hgc
+        (fun τ hτ z => (hgpos τ hτ z).le) hprob (fun τ hτ z => (hdiff τ hτ z).continuousAt) hψb ht
+        hl0.le hl1 (hQc k hk) (hQb k) w z'
+    have hw : ContinuousOn (fun s : ℝ => 1 - s / l) (Set.uIcc 0 l) := by fun_prop
+    have eU : ∫ s in (0 : ℝ)..l, (1 - s / l) * e.ctx.Ukernel (e.Ktau N) (t + s)
+          (e.ctx.pathAt t s w) (e.ctx.pathAt t s z') =
+        ∑ k ∈ I, ∫ s in (0 : ℝ)..l, (1 - s / l) * e.ctx.Ukernel (Q k) (t + s)
+          (e.ctx.pathAt t s w) (e.ctx.pathAt t s z') := by
+      rw [← intervalIntegral.integral_finsetSum (fun k hk => (iU k hk).continuousOn_mul hw)]
+      refine intervalIntegral.integral_congr fun s hs => ?_
+      rw [Set.uIcc_of_le hl0.le] at hs
+      have hmem := hsmem s hs
+      have : IsProbabilityMeasure (vlasovMeasure e.ctx.f (t+s)) := hprob _ hmem
+      have hK : e.Ktau N = fun x => ∑ k ∈ I, Q k x :=
+        funext fun x => (shellKernelLong_sum e hD.profile hN1 x).symm
+      conv_lhs => rw [hK]
+      rw [AvgCtx.Ukernel, UQ_finset_sum _ _ _ _
+        (show Measurable (e.ctx.ψ (t+s)) from
+          (show Differentiable ℝ (e.ctx.ψ (t+s)) from fun v =>
+            (hdiff _ (hsmem' s hs) v).comp v ((differentiableAt_const _).prodMk differentiableAt_id)).continuous.measurable)
+        ⟨Λ, hψb _ hmem⟩ (fun k hk => (hQc k hk).measurable) (fun k hk => ⟨_, hQb k⟩) _ _,
+        Finset.mul_sum]
+      rfl
+    simp only [PairEnv.primP, P, AvgCtx.primPQ, eU, Finset.mul_sum]
+  have hpair : ∀ k ∈ I,
+      (∀ᶠ x in nhds z.1, ‖P k (x, z.2) - P k z‖ ≤
+        (xTerm Ctotal k + cTerm Ctotal k) * ‖x - z.1‖) ∧
+      (∀ᶠ v in nhds z.2, ‖P k (z.1, v) - P k z‖ ≤
+        (vTerm Ctotal k + cTerm Ctotal k) * ‖v - z.2‖) := by
+    intro k hk
+    set r := ρ k with hr
+    have hr0 : 0 < r := lt_min (shellScaleLong_pos β hN1 k) (by positivity)
+    have hrτ : r ≤ 2 * l := min_le_right _ _
+    have hr1 : r ≤ 1 := by nlinarith
+    have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.ctx.ψ (t+s) a - e.ctx.ψ (t+s) b‖ ≤
+      Λ * ‖a - b‖ := fun s hs a b =>
+      capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w)
+        (fun w => (capAux_score_bounds (hsc (σ/42) (by positivity) _ (hsmem s hs)) w).2) a b
+    have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
+      capAux_continuous_path (c := e.sctx) hsh.char t w
+    have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
+      fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+        (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
+    have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (Q k) (t + s)
+        (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
+      capAux_intervalIntegrable_Ukernel (c := e.ctx) hpc hgc
+        (fun τ hτ z => (hgpos τ hτ z).le) hprob (fun τ hτ z => (hdiff τ hτ z).continuousAt) hψb ht
+        hl0.le hl1 (hQc k hk) (hQb k) w z'
+    have iG : ∀ w, IntervalIntegrable (fun s => hQ (e.ctx.ψ (t + s)) (Q k)
+        (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := by
+      intro w
+      apply ContinuousOn.intervalIntegrable
+      rw [Set.uIcc_of_le hl0.le]
+      have hR : Continuous fun s => (e.ctx.pathAt t s w).1 - (e.ctx.pathAt t s z').1 :=
+        (continuous_fst.comp (hpc w)).sub (continuous_fst.comp (hpc z'))
+      exact ((hψc w).sub (hψc z')).inner ((hQc k hk).comp hR).continuousOn
+    -- the centring part moves by `≤ C_p Λ A_Q r ρ l/N` when the paths stay `ρ`-close
+    have hLipD : ∀ (w : Phase) (ρ : ℝ),
+        (∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.pathAt t s w - e.ctx.pathAt t s z‖ ≤ ρ) →
+        |(e.ctx.primPQ (Q k) N l t w z' -
+            e.ctx.primPUncQ (Q k) N l t w z') -
+          (e.ctx.primPQ (Q k) N l t z z' -
+            e.ctx.primPUncQ (Q k) N l t z z')| ≤
+          Cp * Λ * AQ * r * ρ * l / N := by
+      intro w ρ hp
+      refine capCentreDiff_gen hN1 hl0 (iU w) (iG w) (iU z) (iG z) (fun s hs => ?_)
+      rw [Set.uIoc_of_le hl0.le] at hs
+      have hs' : s ∈ Set.Icc (0 : ℝ) l := ⟨hs.1.le, hs.2⟩
+      have hmem := hsmem s hs'
+      have hd' : Differentiable ℝ (e.ctx.ψ (t + s)) := fun w =>
+        (hdiff _ (hsmem' s hs') w).comp w ((differentiableAt_const _).prodMk differentiableAt_id)
+      have hb := capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) hmem)
+      have hψl : ∀ a b, ‖e.ctx.ψ (t + s) a - e.ctx.ψ (t + s) b‖ ≤ Λ * ‖a - b‖ := fun a b =>
+        capAux_score_lip (fun w => hdiff _ (hsmem' s hs') w) (fun w => (hb w).2) a b
+      have := hCp e.g (t + s) (hgK _ hmem) (hgfd _ hmem)
+        ((hgC2 _ hmem).differentiable (by norm_num)) (fun w => (hgpos _ hmem w).le) (hprob _ hmem)
+        (e.ctx.ψ (t + s)) Λ hd'.continuous (hψb _ hmem) hψl (Q k) AQ r hr0
+        (by positivity) (hQc k hk) (hQb k) (hQ0 k) (e.ctx.pathAt t s w) (e.ctx.pathAt t s z)
+      refine this.trans ?_
+      exact mul_le_mul_of_nonneg_left (hp s hs') (by positivity)
+
+    obtain ⟨hx, hv⟩ := pgLocalUncentred (c := e.sctx) hsh.char hN1 hL0 hl0 hk' hLp hΛ0
+      (fun s hs => hψb _ (hsmem s hs)) hψl hψc hr0 hr1 (hQc k hk)
+      (by positivity) (hQb k) (hQ0 k) hLQ0 (hQl k hk) z z' hrτ
+    have hCM : cTerm Ccentre k ≤ cTerm Ctotal k := by
+      dsimp only [cTerm, Ctotal]
+      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
+          hl0.le) hr0.le) hNpos.le
+    have hXM : xTerm Cunc k ≤ xTerm Ctotal k := by
+      dsimp only [xTerm, Ctotal]
+      split_ifs
+      · exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (by positivity)
+      · exact le_rfl
+    have hVM : vTerm Cunc k ≤ vTerm Ctotal k := by
+      dsimp only [vTerm, Ctotal]
+      split_ifs
+      · exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) hl0.le) (by positivity)
+      · exact le_rfl
+    have hclose (w : Phase) (d : ℝ) (hd : 0 ≤ d)
+        (hs : ‖w.1 - z.1‖ + l * ‖w.2 - z.2‖ ≤ d)
+        (hv : ‖w.2 - z.2‖ ≤ d) :
+        ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.pathAt t s w - e.ctx.pathAt t s z‖ ≤ 2 * d := by
+      intro s hss
+      obtain ⟨ha, hb⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2 hLp w z hss
+      rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
+      change ‖(e.sctx.pathAt t s w).1 - (e.sctx.pathAt t s z).1‖ ≤ 2 * d ∧
+        ‖(e.sctx.pathAt t s w).2 - (e.sctx.pathAt t s z).2‖ ≤ 2 * d
+      exact ⟨by linarith, by linarith⟩
+    have hcDiff (w : Phase) (d : ℝ)
+        (hp : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.pathAt t s w - e.ctx.pathAt t s z‖ ≤ 2 * d) :
+        ‖(P k w - U k w) - (P k z - U k z)‖ ≤ cTerm Ctotal k * d := by
+      have hh := hLipD w (2*d) hp
+      change |(P k w - U k w) - (P k z - U k z)| ≤ _ at hh
+      rw [Real.norm_eq_abs]
+      refine hh.trans ((le_of_eq ?_).trans (mul_le_mul_of_nonneg_right hCM ?_))
+      · dsimp [cTerm, Ccentre]; rw [hΛ]; ring
+      · have hb := hp 0 ⟨le_rfl, hl0.le⟩
+        linarith [(norm_nonneg (e.ctx.pathAt t 0 w - e.ctx.pathAt t 0 z))]
+    have hcomb (w : Phase) (d c₁ c₂ : ℝ)
+        (hU : ‖U k w - U k z‖ ≤ c₁ * d)
+        (hc : ‖(P k w - U k w) - (P k z - U k z)‖ ≤ c₂ * d) :
+        ‖P k w - P k z‖ ≤ (c₁ + c₂) * d := by
+      rw [show P k w - P k z = (U k w - U k z) + ((P k w - U k w) - (P k z - U k z)) by ring]
+      exact (norm_add_le _ _).trans ((add_le_add hU hc).trans_eq (by ring))
+    constructor
+    · filter_upwards [hx] with x hx
+      apply hcomb
+      · refine hx.trans (mul_le_mul_of_nonneg_right (?_ : _ ≤ xTerm Ctotal k) (norm_nonneg _))
+        refine (le_of_eq ?_).trans hXM
+        dsimp only [xTerm, Cunc]
+        rw [hΛ]
+        change (if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.relPos t s z z'‖ ≤ 2 * ρ k then _ else 0) = _
+        split_ifs <;> ring
+      · exact hcDiff (x, z.2) _ (hclose _ _ (norm_nonneg _) (by simp) (by simp))
+    · filter_upwards [hv] with v hv
+      apply hcomb
+      · refine hv.trans (mul_le_mul_of_nonneg_right (?_ : _ ≤ vTerm Ctotal k) (norm_nonneg _))
+        refine (le_of_eq ?_).trans hVM
+        dsimp only [vTerm, Cunc]
+        rw [hΛ]
+        change (if ∃ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.relPos t s z z'‖ ≤ 2 * ρ k then _ else 0) = _
+        split_ifs <;> ring
+      · exact hcDiff (z.1, v) _ (hclose _ _ (norm_nonneg _)
+          (by simpa using mul_le_of_le_one_left (norm_nonneg (v - z.2)) hl1.le) le_rfl)
+  have hCtotal : 0 ≤ Ctotal := add_nonneg hCunc hCcentre
+  have hx0 (k : ℕ) : 0 ≤ xTerm Ctotal k + cTerm Ctotal k := by
+    have hρ : 0 < ρ k := lt_min (shellScaleLong_pos β hN1 k) (by positivity)
+    dsimp only [xTerm, cTerm]; split_ifs <;> positivity
+  have hv0 (k : ℕ) : 0 ≤ vTerm Ctotal k + cTerm Ctotal k := by
+    have hρ : 0 < ρ k := lt_min (shellScaleLong_pos β hN1 k) (by positivity)
+    dsimp only [vTerm, cTerm]; split_ifs <;> positivity
+  change ‖e.gP N l t z z'‖ ≤ (∑ k ∈ I, (vTerm Ctotal k + cTerm Ctotal k)) ∧
+    ‖e.hP N l t z z'‖ ≤ (∑ k ∈ I, (xTerm Ctotal k + cTerm Ctotal k))
+  constructor
+  · unfold PairEnv.gP gradV
+    apply norm_gradient_le_of_lip (Finset.sum_nonneg fun k _ => hv0 k)
+    filter_upwards [(Filter.eventually_all_finset I).mpr (fun k hk => (hpair k hk).2)] with v hv
+    rw [hsum, hsum, ← Finset.sum_sub_distrib, Finset.sum_mul]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum hv)
+  · unfold PairEnv.hP gradX
+    apply norm_gradient_le_of_lip (Finset.sum_nonneg fun k _ => hx0 k)
+    filter_upwards [(Filter.eventually_all_finset I).mpr (fun k hk => (hpair k hk).1)] with x hx
+    rw [hsum, hsum, ← Finset.sum_sub_distrib, Finset.sum_mul]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum hx)
 /-! ### Scale facts -/
 
 theorem pg_lScale_pos {N : ℕ} (hN : 1 ≤ N) : 0 < lScale N :=
