@@ -41,7 +41,14 @@ theorem remark2i_values {N : ℕ} (hN : 1 ≤ N) :
       bBeta (67 / 120) = 1057 / 2400) ∧
     (etaScale (14 / 25) N = (N : ℝ) ^ (-(11 / 50 : ℝ)) ∧ alphaBeta (14 / 25) = 31 / 250 ∧
       bBeta (14 / 25) = 219 / 500) := by
-  sorry
+  have hp : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have heta (β : ℝ) : etaScale β N = (N : ℝ) ^ (-(1 - β) / 2) := by
+    unfold etaScale cutoffScale
+    nth_rewrite 1 [← Real.rpow_one (N : ℝ)]
+    rw [← Real.rpow_add hp, ← Real.rpow_mul hp.le]
+    congr 1
+    ring
+  norm_num [heta, alphaBeta, bBeta, max_def]
 
 /-- `eq:disp` on `[0, T']` follows from `eq:disp` on `[0, T]` for `T' ≤ T` (B.1.2; the hypothesis
 is monotone in `T`). -/

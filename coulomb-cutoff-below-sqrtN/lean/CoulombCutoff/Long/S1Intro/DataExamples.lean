@@ -52,7 +52,56 @@ theorem positive_isLongDatum {fin : Phase → ℝ} {n B : ℝ} (hn : 3 < n) (hpo
     (hgrad : ∀ z, ‖fderiv ℝ (fun z => Real.log (fin z)) z‖ ≤ B)
     (hhess : ∀ z, ‖iteratedFDeriv ℝ 2 (fun z => Real.log (fin z)) z‖ ≤ B) :
     IsLongDatum fin n fin := by
-  sorry
+  have hB : 0 ≤ B := (norm_nonneg _).trans (hgrad 0)
+  let L : Phase → (Phase →L[ℝ] ℝ) := fun z => fderiv ℝ (fun z => Real.log (fin z)) z
+  have hlogC : ContDiff ℝ 2 (fun z => Real.log (fin z)) := hC2.log fun z => (hpos z).ne'
+  have hLd : Differentiable ℝ L := hlogC.fderiv_right (m := 1) (by norm_num) |>.differentiable
+    (by norm_num)
+  have hfd : Differentiable ℝ fin := hC2.differentiable (by norm_num)
+  have hlog : ∀ z, fderiv ℝ fin z = fin z • L z := by
+    intro z
+    dsimp [L]
+    rw [((hfd z).hasFDerivAt.log (hpos z).ne').fderiv, smul_smul,
+      mul_inv_cancel₀ (hpos z).ne', one_smul]
+  have hWgrad : ∀ z, ‖fderiv ℝ fin z‖ ≤ B * fin z := fun z => by
+    rw [hlog, norm_smul, Real.norm_eq_abs, abs_of_pos (hpos z), mul_comm]
+    exact mul_le_mul_of_nonneg_right (hgrad z) (hpos z).le
+  refine ⟨hn, hpos, hC2, hint, hone, fun z => (hpos z).le, hint, hone, hdecay,
+    ⟨B, hWgrad⟩, ⟨B + B ^ 2, fun z => ?_⟩, ?_⟩
+  · have hD : HasFDerivAt (fun z => fin z • L z)
+        (fin z • fderiv ℝ L z + (fderiv ℝ fin z).smulRight (L z)) z :=
+      (hfd z).hasFDerivAt.smul (hLd z).hasFDerivAt
+    have e₁ : ‖iteratedFDeriv ℝ 2 fin z‖ = ‖fderiv ℝ (fderiv ℝ fin) z‖ := by
+      rw [← norm_iteratedFDeriv_one (𝕜 := ℝ), norm_iteratedFDeriv_fderiv]
+    have e₂ : ‖fderiv ℝ L z‖ ≤ B := by
+      have := hhess z
+      rwa [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one] at this
+    rw [e₁, funext hlog, hD.fderiv]
+    refine (norm_add_le (fin z • fderiv ℝ L z) ((fderiv ℝ fin z).smulRight (L z))).trans ?_
+    have e₃ : ‖fin z • fderiv ℝ L z‖ ≤ fin z * ‖fderiv ℝ L z‖ := by
+      refine (ContinuousLinearMap.opNorm_smul_le (fin z) (fderiv ℝ L z)).trans (le_of_eq ?_)
+      rw [Real.norm_eq_abs, abs_of_pos (hpos z)]
+    rw [ContinuousLinearMap.norm_smulRight_apply]
+    have e₄ : ‖L z‖ ≤ B := hgrad z
+    refine (add_le_add e₃ le_rfl).trans ?_
+    calc
+      fin z * ‖fderiv ℝ L z‖ + ‖fderiv ℝ fin z‖ * ‖L z‖ ≤
+          fin z * B + (B * fin z) * B :=
+        add_le_add (mul_le_mul_of_nonneg_left e₂ (hpos z).le)
+          (mul_le_mul (hWgrad z) e₄ (norm_nonneg _) (mul_nonneg hB (hpos z).le))
+      _ = (B + B ^ 2) * fin z := by ring
+  · intro s _ _ α _ _
+    have hconst : (fun z => (fin z / fin z) ^ s) = fun _ => (1 : ℝ) := by
+      funext z
+      rw [div_self (hpos z).ne', Real.one_rpow]
+    rw [hconst]
+    refine ⟨contDiff_const, ⟨1, fun z => ?_⟩, 0, ?_⟩
+    · simp [div_self (hpos z).ne']
+    · have hzero : fderiv ℝ (fun _ : Phase => (1 : ℝ)) = fun _ => 0 := by
+        funext z
+        exact fderiv_const_apply 1
+      rw [hzero]
+      exact HolderWith.const
 
 /-- **Gaussians satisfy `eq:data`** (rev3 L142-143, R3.1.1; B.1.6, D9): for `σ > 0` and `m ∈ ℝ⁶`
 there are a reference density `W` and `n > 3` with `IsLongDatum W n (phaseGaussian σ m)`. -/
