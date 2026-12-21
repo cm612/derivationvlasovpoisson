@@ -5,6 +5,7 @@ public import CoulombCutoff.Long.S5Paths.Connectivity
 public import CoulombCutoff.Long.S5Paths.Pathcount
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SecondTransferAux
+public import CoulombCutoff.Long.S5Paths.PartnerGridAux
 
 /-!
 # rev3 §5.6-5.7: deterministic cores of three leaves of `ProofPaths` (node B.5.11)
@@ -164,10 +165,6 @@ def PartnerImpulseDetStatement : Prop :=
             leafGImpulse χ Kε ((rangeOf β).bsc N) Φ Z₀ j Finset.univ a (a + s))).card : ℝ) ≤
         C' * (rangeOf β).Mcal N H U * Real.log N ^ 2
 
-/-- The size of the grid of tests of the partner impulse: `W = V 2^m`, `l = min(ε 2^p, b)` with
-`m, p ≤ 3 ⌈log₂ N⌉` (this covers `W ≤ N²`, as `V ≥ N^{-1}`, and `l ≤ b`, as `b/ε ≤ N`). -/
-noncomputable def partnerGrid (N : ℕ) : ℕ := 3 * ⌈Real.logb 2 N⌉₊
-
 /-- **The excluded partners** (rev3 L1752-1798, L1884-1912; B.5.8, sub-lemma of
 `partner_impulse_det`): on the good events of `SlowPartnersStatement`, `ImpulseBelowVStatement`
 and `ThirdParticleConclusionStatement`, at every scale with `a ≤ ts` and every `i` there is a set
@@ -224,6 +221,7 @@ def PartnerExcludedStatement : Prop :=
             lScale N ^ (-(0.005 : ℝ)) * N * lGrid β N p * lScale N ^ (-wGrid β N H U m) *
               (rangeOf β).xi β N H U
 
+set_option maxHeartbeats 600000 in
 /-- rev3 L1752-1798, L1884-1912 (B.5.8).  Informal proof: `E = O_slow ∪ O_V ∪ ⋃_{m,p} (𝒪_{m,p} ∪
 Bad_{m,p})`, where `O_slow`, `O_V` are the filters of `slowEvent`, `impulseEvent` (each of card
 `≤ C_c ℳ` by the good events) and for the grid test `(w, l) = (wGrid m, lGrid p)`
@@ -234,7 +232,131 @@ third-particle good event and `Bad_{m,p}` its `< n` remaining bad partners.  Car
 `j ∉ E` is in none of the filters, which gives the three properties.  Risk: M (finite unions of
 finsets, `Finset.card_biUnion_le`, the logarithm bound). -/
 theorem partner_excluded : PartnerExcludedStatement := by
-  sorry
+  classical
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Δ Cc hΔ hCc
+  refine ⟨(2 * Cc + 49 * (Cc + 2)) / Real.log 2 ^ 2, ?_⟩
+  intro f φ N Kε hS Φ Z₀ ts hts hslow himp hthird U H a LJ hscale hats i
+  let pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+  let P := pd.partners Z₀ Cc U H a LJ i
+  let M := (rangeOf β).Mcal N H U
+  let th := Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U
+  let Slow (j : Fin N) := ∃ k, k ≠ j ∧
+    phaseDist (Φ a Z₀ j) (Φ a Z₀ k) ≤ Cc * (rangeOf β).Sslow β N H U ∧
+    ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+      ‖refPos φ a s (Φ a Z₀ j) - refPos φ a s (Φ a Z₀ k)‖ ≤ Cc * H * etaScale β N
+  let Imp (j : Fin N) := ∑ k ∈ Finset.univ.erase j,
+    ∫ s in a..(min (a + LJ) ts),
+      if ‖(Φ s Z₀ j).2 - (Φ s Z₀ k).2‖ < (rangeOf β).Vcut N H U then
+        (N : ℝ)⁻¹ * ‖Kε ((Φ s Z₀ j).1 - (Φ s Z₀ k).1) -
+          farKernelLong χ Kε ((rangeOf β).bsc N) ((Φ s Z₀ j).1 - (Φ s Z₀ k).1)‖
+      else 0
+  let Bad (mp : ℕ × ℕ) (j : Fin N) :=
+    lScale N ^ (-(0.005 : ℝ)) * N * lGrid β N mp.2 * lScale N ^ (-wGrid β N H U mp.1) *
+      (rangeOf β).xi β N H U <
+    (indivEncounterCount pd Z₀ a ((rangeOf β).xi β N H U) j (pd.countedThird Z₀ a i)
+      (min LJ (ts - a)) (lGrid β N mp.2) (lScale N ^ (-wGrid β N H U mp.1)) : ℝ)
+  let A := P.filter Slow
+  let I := P.filter (fun j => th < Imp j)
+  have hA : (A.card : ℝ) ≤ Cc * M := le_of_not_gt (hslow U H a LJ hscale hats i)
+  have hI : (I.card : ℝ) ≤ Cc * M := le_of_not_gt (himp U H a LJ hscale hats i)
+  have hN := hS.two_le
+  have hL := one_lt_lScale hN
+  have hL0 : 0 < lScale N := by linarith
+  have hNr : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
+  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+    unfold rangeOf
+    split_ifs <;> simp
+  obtain ⟨hH, -, -, -, -, -, -, -⟩ := scale_exponents hr hN hscale
+  have hV : 0 < (rangeOf β).Vcut N H U := by
+    unfold PathRange.Vcut
+    positivity
+  have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
+  have hεb : cutoffScale β N ≤ (rangeOf β).bsc N := by
+    unfold cutoffScale PathRange.bsc lScale
+    rw [← Real.rpow_mul (by positivity)]
+    apply Real.rpow_le_rpow_of_exponent_le hNr
+    have := hD.β_mem.1
+    rcases hr with h | h <;> rw [h] <;> norm_num [stdRange, extRange] <;> linarith
+  have hgrid : ∀ mp : ℕ × ℕ, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Cc * M ∧
+      (((P \ O).filter (Bad mp)).card : ℝ) < (rangeOf β).nSet N H U := by
+    intro mp
+    apply hthird U H a LJ hscale hats i (wGrid β N H U mp.1) (lGrid β N mp.2)
+    · unfold wGrid
+      rw [neg_neg, Real.rpow_logb hL0 hL.ne' (by positivity)]
+      exact le_mul_of_one_le_right hV.le (one_le_pow₀ (by norm_num))
+    · unfold lGrid
+      exact le_min (le_mul_of_one_le_right hε.le (one_le_pow₀ (by norm_num))) hεb
+    · exact min_le_right _ _
+  choose O hO hB using hgrid
+  have hM : 1 ≤ M := by
+    exact (Real.one_le_rpow hL.le (by norm_num : (0 : ℝ) ≤ 4)).trans (Mcal_ge_four hN hscale)
+  have hn : ((rangeOf β).nSet N H U : ℝ) ≤ 2 * M := by
+    let x := lScale N ^ ((rangeOf β).eN - (rangeOf β).zStar N H U)
+    have hx : x ≤ M := by
+      unfold x M PathRange.Mcal PathRange.Pcal
+      rw [← Real.rpow_add hL0]
+      refine (Real.rpow_le_rpow_of_exponent_le hL.le ?_).trans
+        (le_mul_of_one_le_right (by positivity) (le_max_right _ _))
+      rcases hr with h | h <;> rw [h] <;> norm_num [stdRange, extRange] <;> linarith
+    have hc := Nat.ceil_lt_add_one (show 0 ≤ x by dsimp [x]; positivity)
+    change ((⌈x⌉₊ : ℕ) : ℝ) ≤ 2 * M
+    linarith
+  let G := (Finset.range (partnerGrid N + 1)).product (Finset.range (partnerGrid N + 1))
+  let J (mp : ℕ × ℕ) := O mp ∪ (P \ O mp).filter (Bad mp)
+  have hJ (mp : ℕ × ℕ) : ((J mp).card : ℝ) ≤ (Cc + 2) * M := by
+    have hc : ((J mp).card : ℝ) ≤ (O mp).card + (((P \ O mp).filter (Bad mp)).card : ℝ) := by
+      exact_mod_cast Finset.card_union_le (O mp) ((P \ O mp).filter (Bad mp))
+    linarith [hO mp, hB mp, hn]
+  have hGc : ((G.biUnion J).card : ℝ) ≤ (partnerGrid N + 1 : ℝ) ^ 2 * ((Cc + 2) * M) := by
+    calc
+      _ ≤ ∑ mp ∈ G, ((J mp).card : ℝ) := by exact_mod_cast Finset.card_biUnion_le
+      _ ≤ ∑ _mp ∈ G, (Cc + 2) * M := Finset.sum_le_sum (fun mp _ => hJ mp)
+      _ = _ := by simp [G, pow_two]
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlog : Real.log 2 ≤ Real.log N := Real.log_le_log (by norm_num) (by exact_mod_cast hN)
+  have hLdiv : 1 ≤ Real.log N / Real.log 2 := (le_div_iff₀ hlog2).2 (by simpa using hlog)
+  have hGlog := partnerGrid_count_le hN
+  have hsq : 1 ≤ (Real.log N / Real.log 2) ^ 2 := by nlinarith
+  have hGsq : (partnerGrid N + 1 : ℝ) ^ 2 ≤ 49 * (Real.log N / Real.log 2) ^ 2 := by
+    calc
+      _ ≤ (7 * (Real.log N / Real.log 2)) ^ 2 := by gcongr
+      _ = _ := by ring
+  refine ⟨A ∪ I ∪ G.biUnion J, ?_, ?_⟩
+  · have hc : (((A ∪ I) ∪ G.biUnion J).card : ℝ) ≤
+        (A.card : ℝ) + I.card + (G.biUnion J).card := by
+      exact_mod_cast (Finset.card_union_le (A ∪ I) (G.biUnion J)).trans
+        (Nat.add_le_add_right (Finset.card_union_le A I) _)
+    have h₁ := mul_le_mul_of_nonneg_right hsq
+      (show 0 ≤ 2 * Cc * M by positivity)
+    have h₂ := mul_le_mul_of_nonneg_right hGsq
+      (show 0 ≤ (Cc + 2) * M by positivity)
+    calc
+      _ ≤ 2 * Cc * M + (partnerGrid N + 1 : ℝ) ^ 2 * ((Cc + 2) * M) := by
+        linarith only [hc, hA, hI, hGc]
+      _ ≤ (Real.log N / Real.log 2) ^ 2 * (2 * Cc * M) +
+          (49 * (Real.log N / Real.log 2) ^ 2) * ((Cc + 2) * M) :=
+        add_le_add (by simpa only [one_mul] using h₁) h₂
+      _ = _ := by rw [div_pow]; ring
+  · intro j hj hjE
+    have hjP : j ∈ P := hj
+    refine ⟨?_, ?_, ?_⟩
+    · change ¬ Slow j
+      intro h
+      exact hjE (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hjP, h⟩)))
+    · change Imp j ≤ th
+      apply le_of_not_gt
+      intro h
+      exact hjE (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hjP, h⟩)))
+    · intro m p hm hp
+      apply le_of_not_gt
+      change ¬ Bad (m, p) j
+      intro hb
+      have hG : (m, p) ∈ G := Finset.mem_product.mpr
+        ⟨Finset.mem_range.mpr (by omega), Finset.mem_range.mpr (by omega)⟩
+      have hJ' : j ∉ J (m, p) := fun h =>
+        hjE (Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨(m, p), hG, h⟩))
+      have hno : j ∉ O (m, p) := fun h => hJ' (Finset.mem_union_left _ h)
+      exact hJ' (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr ⟨hjP, hno⟩, hb⟩))
 
 /-- **The impulse on one good partner** (rev3 L1790-1798, L1884-1912, L1976-1980; B.5.8,
 sub-lemma of `partner_impulse_det`): for `N ≥ N₀`, up to the stops at `ts`, on the near-label

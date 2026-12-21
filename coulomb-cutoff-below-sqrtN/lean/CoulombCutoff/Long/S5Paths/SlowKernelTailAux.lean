@@ -130,4 +130,33 @@ theorem slowKernel_inverse_lintegral_le {α : Type*} [MeasurableSpace α] (μ : 
   gcongr
   exact slowKernel_inverse_moment μ hE hd hd0 hR hA hp hpk hmass hball
 
+/-- The spatial part of the kernel is integrable against a cubic ball-mass estimate, uniformly
+in its positive regularization parameter. -/
+theorem slowKernel_spatial_lintegral_le {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    {d : α → ℝ} (hd : Measurable d) (hd0 : ∀ x, 0 ≤ d x)
+    {a R A : ℝ} (ha : 0 < a) (hR : 0 < R) (hA : 0 ≤ A)
+    (hball : ∀ r ≥ 0, μ {x | d x ≤ r} ≤ ENNReal.ofReal (A * r ^ 3)) :
+    (∫⁻ x, ENNReal.ofReal (({y | d y ≤ R} : Set α).indicator
+      (fun y => (a + d y) ^ (-(2 : ℝ))) x) ∂μ) ≤ ENNReal.ofReal (3 * A * R) := by
+  let E : Set α := {x | d x ≤ R}
+  have hE : MeasurableSet E := measurableSet_le hd measurable_const
+  have haD : ∀ x, 0 < a + d x := fun x => add_pos_of_pos_of_nonneg ha (hd0 x)
+  have hm : μ E ≤ ENNReal.ofReal (A * R ^ (3 : ℝ)) := by
+    rw [show R ^ (3 : ℝ) = R ^ (3 : ℕ) by norm_num]
+    exact hball R hR.le
+  have hh (r : ℝ) (hr : r ∈ Ioc (0 : ℝ) 1) :
+      μ (E ∩ {x | a + d x ≤ R * r}) ≤ ENNReal.ofReal ((A * R ^ (3 : ℝ)) * r ^ (3 : ℝ)) := by
+    refine (measure_mono (show E ∩ {x | a + d x ≤ R * r} ⊆ {x | d x ≤ R * r} from
+      fun x hx => (le_add_of_nonneg_left ha.le).trans hx.2)).trans ?_
+    rw [show R ^ (3 : ℝ) = R ^ (3 : ℕ) by norm_num,
+      show r ^ (3 : ℝ) = r ^ (3 : ℕ) by norm_num, mul_assoc, ← mul_pow]
+    exact hball (R * r) (mul_nonneg hR.le hr.1.le)
+  have hi := slowKernel_inverse_lintegral_le μ hE (measurable_const.add hd) haD hR
+    (show 0 ≤ A * R ^ (3 : ℝ) by positivity) (p := 2) (by norm_num) (by norm_num) hm hh
+  refine hi.trans_eq ?_
+  congr 1
+  norm_num [Real.rpow_neg, hR.le, Real.rpow_two, Real.rpow_natCast]
+  field_simp
+  <;> ring
+
 end CoulombCutoff

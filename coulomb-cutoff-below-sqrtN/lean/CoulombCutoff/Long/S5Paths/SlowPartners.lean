@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S5Paths.LowMid
+public import CoulombCutoff.Long.S5Paths.SlowKernelTailAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersAux
 public import CoulombCutoff.Long.S5Paths.SlowPartnersGlobal
 public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
@@ -523,11 +524,6 @@ def SlowKernelBoundsStatement : Prop :=
         (r.bsc N) Cc z z'| ≤
       C * (((N : ℝ) * H * etaScale e.β N ^ 2)⁻¹ + etaScale e.β N ^ 2 / r.Sslow e.β N H U))
 
-/-- rev3 L1782-1790 (B.5.9). Route: spatial integration and `eq:pathtube` on dyadic phase
-distances. -/
-theorem slow_kernel_bounds : SlowKernelBoundsStatement := by
-  sorry
-
 /-- **Impulse below speed `V`** (rev3 L1790-1798; B.5.9): outside `O(ℳ)` possible partners, the
 absolute impulse of `G/N` (`G = χ(2|·|/b) K_ε`) received by `j` during `J` (up to the stop) from
 third particles at relative speed `< V` is at most `C_c L^{-δ/4} ξ`. -/
@@ -812,6 +808,51 @@ theorem slowKernel_integrand_bound {ω T β c C₀ : ℝ} {fin : Phase → ℝ} 
         (le_add_of_nonneg_right (norm_nonneg _)) (by norm_num)⟩
     · exact ⟨le_rfl, Real.rpow_nonneg hHη.le _⟩
 
+/-- The uniform part of the kernel bound, for any window of length at most `K * H`. -/
+theorem slowKernel_abs_le {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) (hω : ω = 1 ∨ ω = -1)
+    {a LJ H V S b Cc K : ℝ} (hH : 0 < H) (hslow : 0 < S)
+    (hLJ : 0 ≤ LJ) (hwin : LJ ≤ K * H) (z z' : Phase) :
+    |slowKernel φ β N a LJ H V S b Cc z z'| ≤
+      K * (((N : ℝ) * H * etaScale β N ^ 2)⁻¹) + etaScale β N ^ 2 / S := by
+  have hN0 : (0 : ℝ) < N := by
+    exact_mod_cast (show 0 < N from lt_of_lt_of_le (by decide : 0 < 2) hS.two_le)
+  have hη : 0 < etaScale β N := by
+    unfold etaScale cutoffScale
+    exact Real.rpow_pos_of_pos (mul_pos hN0 (Real.rpow_pos_of_pos hN0 _)) _
+  have hHη := mul_pos hH hη
+  obtain ⟨hm, hb⟩ := slowKernel_integrand_bound hS hω (a := a) b Cc hHη z z'
+  rw [abs_of_nonneg (slowKernel_nonneg φ β N V S b Cc hLJ hH.le z z')]
+  unfold slowKernel
+  refine add_le_add ?_ ?_
+  · have hi : IntervalIntegrable (fun s : ℝ =>
+        if H * etaScale β N ≤ b ∧ ‖refPos φ a s z - refPos φ a s z'‖ ≤ Cc * b
+        then (H * etaScale β N + ‖refPos φ a s z - refPos φ a s z'‖) ^ (-(2 : ℝ)) else 0)
+        volume 0 LJ := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hLJ]
+      refine Integrable.mono' (g := fun _ => (H * etaScale β N) ^ (-(2 : ℝ)))
+        (integrable_const _) hm.aestronglyMeasurable (Filter.Eventually.of_forall (fun s => ?_))
+      rw [Real.norm_eq_abs, abs_of_nonneg (hb s).1]
+      exact (hb s).2
+    calc
+      _ ≤ (N : ℝ)⁻¹ * (∫ _s in (0 : ℝ)..LJ, (H * etaScale β N) ^ (-(2 : ℝ))) := by
+        exact mul_le_mul_of_nonneg_left
+          (intervalIntegral.integral_mono_on hLJ hi intervalIntegrable_const
+            (fun s _ => (hb s).2)) (by positivity)
+      _ = (N : ℝ)⁻¹ * (LJ * (H * etaScale β N) ^ (-(2 : ℝ))) := by simp
+      _ ≤ (N : ℝ)⁻¹ * ((K * H) * (H * etaScale β N) ^ (-(2 : ℝ))) := by gcongr
+      _ = _ := by
+        rw [Real.rpow_neg hHη.le, Real.rpow_two]
+        field_simp
+        <;> ring
+  · rw [div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
+    split_ifs
+    · simpa only [one_div, one_mul] using
+        (inv_anti₀ hslow (le_max_left S (phaseDist z z')))
+    · exact inv_nonneg.mpr hslow.le
+
 /-- **`slowKernel` is monotone in `L_J`**: for `0 ≤ L_J ≤ L_J'` (and `H > 0`)
 `B_{L_J} ≤ B_{L_J'}`: the first term is `N⁻¹ ∫_0^{L_J}` of a nonnegative integrand, bounded by
 `(H η)^{-2}` and measurable (`slowKernel_integrand_bound`), hence interval integrable on
@@ -892,6 +933,296 @@ theorem slowKernel_measurable {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : 
     Measurable.ite ((isClosed_le hd continuous_const).measurableSet.inter hex.measurableSet)
       (measurable_const.div (measurable_const.max hd.measurable)) measurable_const
   exact (hI.const_mul _).add (hII.const_mul _)
+
+set_option maxHeartbeats 900000 in
+/-- Spatial integration and a path-tube estimate for the two terms of the kernel. -/
+theorem slow_kernel_bounds : SlowKernelBoundsStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hP Δ Cc hΔ hCc
+  let K := max T 1
+  let Cp := max K Cc
+  have hK : 1 ≤ K := le_max_right _ _
+  have hCp : 1 ≤ Cp := hK.trans (le_max_left _ _)
+  have hc : 0 < Cc := by linarith
+  obtain ⟨_, D, _, _, hD, _, hconst⟩ := pathAux_consts hP
+  obtain ⟨C, hTube⟩ := pathtube_bound ω T β c C₀ κ χ W n fin ϕ Cg hP Cp hCp
+  let J := (volume (Metric.ball (0 : Pos) 1)).toReal
+  let A := J * D
+  let E := max C 0 * Cc ^ 5
+  let Ctot := K + 3 * A * Cc * K + 2 * E + 1
+  have hA : 0 ≤ A := mul_nonneg ENNReal.toReal_nonneg hD
+  have hE : 0 ≤ E := by dsimp [E]; positivity
+  have hCtot : 1 ≤ Ctot := by dsimp [Ctot]; nlinarith [mul_nonneg hA (mul_nonneg hc.le (zero_le_one.trans hK))]
+  refine ⟨Ctot, ?_⟩
+  intro f φ N Kε hS U H a LJ hs
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
+  have hN := hS.two_le
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  obtain ⟨hH, hH1, _, _, hηS, hS0, _, _⟩ := slow_path_exp hP.β_mem hN hs
+  have hη : 0 < etaScale β N := by unfold etaScale cutoffScale; positivity
+  have hLJ0 : 0 ≤ LJ := by
+    rcases hs with ⟨_, _, h, _, _⟩ | ⟨_, _, _, _, h, _, _⟩
+    · rw [h]; exact hP.T_pos.le
+    · exact h
+  have hLJ : LJ ≤ K * H := by
+    rcases hs with ⟨h, _, hLJ', _, _⟩ | ⟨_, _, _, _, _, hLJ', _⟩
+    · rw [h, hLJ', mul_one]
+      exact le_max_left _ _
+    · exact hLJ'.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hK hH.le)
+  have htime : 0 ≤ a ∧ a + LJ ≤ T := by
+    rcases hs with ⟨_, h, hLJ', _, _⟩ | ⟨_, _, _, ⟨q, p, h, _, _⟩, _, _, hT⟩
+    · rw [h, hLJ', zero_add]
+      exact ⟨le_rfl, le_rfl⟩
+    · refine ⟨?_, hT⟩
+      rw [h]
+      positivity
+  obtain ⟨ha0, haT⟩ := htime
+  have ha : a ∈ Set.Icc (0 : ℝ) T := ⟨ha0, by linarith⟩
+  let V := (rangeOf β).Vcut N H U
+  let S := (rangeOf β).Sslow β N H U
+  let b := (rangeOf β).bsc N
+  let η := etaScale β N
+  have hV : 0 < V := by
+    dsimp [V, PathRange.Vcut]
+    exact mul_pos (inv_pos.mpr hH) (Real.rpow_pos_of_pos (by linarith [one_lt_lScale hN]) _)
+  have hb : 0 < b := Real.rpow_pos_of_pos (by linarith [one_lt_lScale hN]) _
+  have hηV : η ≤ V := by
+    have hL := one_lt_lScale hN
+    have hL0 : 0 < lScale N := by linarith
+    have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+      unfold rangeOf
+      split_ifs <;> simp
+    obtain ⟨_, _, hh0, hh1, hz0, _, _, _⟩ := scale_exponents hr hN hs
+    have hQ : 9 ≤ QExp β := by unfold QExp; linarith [hP.β_mem.2]
+    have hHinv : H⁻¹ = lScale N ^ hExpo N H := by
+      unfold hExpo
+      rw [Real.rpow_neg hL0.le, Real.rpow_logb hL0 hL.ne' hH]
+    unfold η V PathRange.Vcut
+    rw [etaScale_eq β (by omega), hHinv, ← Real.rpow_add hL0]
+    refine Real.rpow_le_rpow_of_exponent_le hL.le ?_
+    unfold PathRange.theta
+    rcases hr with h | h <;> rw [h] at hh1 hz0 ⊢ <;>
+      norm_num [stdRange, extRange] at hh1 hz0 ⊢ <;> linarith
+  let g := referenceDensity ϕ Cg W fin φ N
+  let μ := vlasovMeasure g a
+  letI : IsProbabilityMeasure μ := vlasovMeasure_ref_isProb hP hS ha
+  obtain ⟨_, hR, _⟩ := hconst f φ N Kε hS
+  have hball1 : ∀ s ∈ Set.Icc (0 : ℝ) LJ, ∀ z r, 0 ≤ r →
+      μ {z' | ‖refPos φ a s z - refPos φ a s z'‖ ≤ r} ≤ ENNReal.ofReal (A * r ^ 3) := by
+    intro s hst z r hr
+    have ht : a + s ∈ Set.Icc (0 : ℝ) T := ⟨by linarith [hst.1], by linarith [hst.2]⟩
+    have hx := pathAux_pos_ball_le hω hS.sol hS.char (g := g)
+      (ι := initialReference ϕ Cg W fin N) (fun t z => rfl) (t₀ := a) (s := s) (hR _ ht) (refPos φ a s z) hr
+    rw [show {z' | ‖refPos φ a s z - refPos φ a s z'‖ ≤ r} =
+      {z' | ‖refPos φ a s z' - refPos φ a s z‖ ≤ r} by
+        ext z'; exact Eq.to_iff (congrArg (· ≤ r) (norm_sub_rev _ _))]
+    refine hx.trans_eq ?_
+    have hj : volume (Metric.ball (0 : Pos) 1) = ENNReal.ofReal J :=
+      (ENNReal.ofReal_toReal measure_ball_lt_top.ne).symm
+    rw [hj, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    dsimp [A]
+    ring
+  change (∀ z : Phase, (N : ℝ) * ∫ z', slowKernel φ β N a LJ H V S b Cc z z' ∂μ ≤
+       Ctot * (H * b + N * H ^ 3 * η ^ 4 * V ^ 3)) ∧ _
+  refine ⟨?_, ?_⟩
+  swap
+  · intro z z'
+    refine (slowKernel_abs_le hS hω hH hS0 hLJ0 hLJ z z').trans ?_
+    exact (add_le_add (mul_le_mul_of_nonneg_right
+      (by dsimp [Ctot]; nlinarith [mul_nonneg hA (mul_nonneg hc.le (zero_le_one.trans hK))]) (by positivity))
+      (le_mul_of_one_le_left (by positivity) hCtot)).trans_eq (mul_add _ _ _).symm
+  intro z
+  let d (s : ℝ) (z' : Phase) := ‖refPos φ a s z - refPos φ a s z'‖
+  let F (z' : Phase) (s : ℝ) := if H * η ≤ b ∧ d s z' ≤ Cc * b
+    then (H * η + d s z') ^ (-(2 : ℝ)) else 0
+  let Q : Set Phase := {z' | phaseDist z z' ≤ Cc * V ∧
+    ∃ s ∈ Set.Icc (0 : ℝ) LJ, d s z' ≤ Cc * H * η}
+  let Dp (z' : Phase) := max S (phaseDist z z')
+  let B (z' : Phase) := Q.indicator (fun x => (Dp x) ^ (-(1 : ℝ))) z'
+  have hcφ := IsVlasovCharacteristic.continuous hω hS.sol hS.char
+  have hd : Continuous (Function.uncurry (fun z' s => d s z')) := by
+    unfold Function.uncurry d refPos
+    exact ((continuous_fst.comp (hcφ.comp (by fun_prop :
+      Continuous fun p : Phase × ℝ => (a + p.2, a, z)))).sub
+      (continuous_fst.comp (hcφ.comp (by fun_prop :
+        Continuous fun p : Phase × ℝ => (a + p.2, a, p.1))))).norm
+  have hF : Measurable (Function.uncurry F) :=
+    Measurable.ite ((MeasurableSet.const _).inter (measurableSet_le hd.measurable measurable_const))
+      ((measurable_const.add hd.measurable).pow_const _) measurable_const
+  have hFd (s : ℝ) (z' : Phase) : 0 ≤ F z' s := by
+    dsimp [F, d, η]
+    split_ifs <;> positivity
+  have hDp : Continuous Dp := by unfold Dp phaseDist; fun_prop
+  have hdphase : Continuous (fun z' => phaseDist z z') := by unfold phaseDist; fun_prop
+  have hQ : MeasurableSet Q := by
+    have hh := isClosed_exists_refPos_le_loc hω hS.sol hS.char a LJ (Cc * H * η)
+    exact (isClosed_le hdphase continuous_const).measurableSet.inter
+      (hh.preimage (continuous_const.prodMk continuous_id)).measurableSet
+  have hB : Measurable B := (hDp.measurable.pow_const _).indicator hQ
+  have hB0 (z' : Phase) : 0 ≤ B z' := by
+    change 0 ≤ Q.indicator (fun x => (Dp x) ^ (-(1 : ℝ))) z'
+    by_cases hz : z' ∈ Q
+    · rw [Set.indicator_of_mem hz]
+      exact Real.rpow_nonneg (hS0.le.trans (le_max_left _ _)) _
+    · rw [Set.indicator_of_notMem hz]
+  have hFint (z' : Phase) : IntegrableOn (F z') (Set.Ioc 0 LJ) := by
+    obtain ⟨hm, hh⟩ := slowKernel_integrand_bound hS hω (a := a) b Cc (mul_pos hH hη) z z'
+    exact Integrable.mono' (g := fun _ => (H * η) ^ (-(2 : ℝ))) (integrable_const _)
+      hm.aestronglyMeasurable (Filter.Eventually.of_forall (fun s => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (hFd s z')]
+        exact (hh s).2))
+  have hFsingle (s : ℝ) (hst : s ∈ Set.Ioc 0 LJ) :
+      (∫⁻ z', ENNReal.ofReal (F z' s) ∂μ) ≤ ENNReal.ofReal (3 * A * (Cc * b)) := by
+    let R : ℝ := Cc * b
+    let B0 : Set Phase := {z' | d s z' ≤ R}
+    have hR0 : 0 < R := mul_pos hc hb
+    have hds : Measurable (d s) := hd.measurable.of_uncurry_right (y := s)
+    have hh := slowKernel_spatial_lintegral_le μ hds (fun x => norm_nonneg _)
+      (mul_pos hH hη) hR0 hA (fun r hr => hball1 s ⟨hst.1.le, hst.2⟩ z r hr)
+    refine (lintegral_mono fun x => ENNReal.ofReal_le_ofReal (show F x s ≤
+        B0.indicator (fun y => (H * η + d s y) ^ (-(2 : ℝ))) x from ?_)).trans hh
+    by_cases hx : x ∈ B0
+    · rw [Set.indicator_of_mem hx]
+      dsimp [F]
+      split_ifs
+      · exact le_rfl
+      · exact Real.rpow_nonneg (by positivity) _
+    · rw [Set.indicator_of_notMem hx]
+      dsimp [F]
+      split_ifs with h
+      · exact (hx h.2).elim
+      · exact le_rfl
+  have hT : (∫⁻ z', ENNReal.ofReal (∫ s in (0 : ℝ)..LJ, F z' s) ∂μ) ≤
+      ENNReal.ofReal (LJ * (3 * A * (Cc * b))) := by
+    simp_rw [intervalIntegral.integral_of_le hLJ0,
+      fun z' => ofReal_integral_eq_lintegral_ofReal (hFint z') (Filter.Eventually.of_forall
+        (fun s => hFd s z'))]
+    rw [lintegral_lintegral_swap (μ := μ) (ν := volume.restrict (Set.Ioc (0 : ℝ) LJ))
+      (f := fun z' s => ENNReal.ofReal (F z' s))
+      (ENNReal.measurable_ofReal.comp hF).aemeasurable]
+    calc
+      _ ≤ ∫⁻ _s in Set.Ioc (0 : ℝ) LJ, ENNReal.ofReal (3 * A * (Cc * b)) :=
+        lintegral_mono_ae (ae_restrict_of_forall_mem measurableSet_Ioc hFsingle)
+      _ = _ := by rw [setLIntegral_const, Real.volume_Ioc, sub_zero, mul_comm,
+        ← ENNReal.ofReal_mul hLJ0]
+  have hqball (w : ℝ) (hw : η ≤ w) :
+      μ {z' | phaseDist z z' ≤ Cp * w ∧ ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+        d s z' ≤ Cc * H * η} ≤ ENNReal.ofReal (max C 0 * Cc ^ 2 * H ^ 3 * η ^ 2 * w ^ 4) := by
+    have hw' : 0 ≤ w := hη.le.trans hw
+    have hx := hTube f φ N Kε hS a ha H LJ w (Cc * H * η) hH hH1 hLJ0
+      (hLJ.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hH.le)) haT hw
+      (by positivity) (by
+        calc Cc * H * η ≤ Cc * H * w := mul_le_mul_of_nonneg_left hw (by positivity)
+             _ ≤ Cp * H * w := mul_le_mul_of_nonneg_right
+               (mul_le_mul_of_nonneg_right (le_max_right _ _) hH.le) hw')
+      z (fun _ => 0) rfl (fun s s' => by simp; positivity)
+    simp only [add_zero] at hx
+    refine hx.trans (ENNReal.ofReal_le_ofReal ?_)
+    have hm' : 0 ≤ min (w ^ 3) 1 := by positivity
+    calc C * H * w * min (w ^ 3) 1 * (Cc * H * η) ^ 2
+        ≤ max C 0 * H * w * min (w ^ 3) 1 * (Cc * H * η) ^ 2 := by
+          exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hH.le) hw')
+            hm') (sq_nonneg _)
+      _ ≤ max C 0 * H * w * w ^ 3 * (Cc * H * η) ^ 2 := by
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (min_le_left _ _)
+          (by positivity)) (sq_nonneg _)
+      _ = _ := by ring
+  have hBin : (∫⁻ z', ENNReal.ofReal (B z') ∂μ) ≤ ENNReal.ofReal (2 * E * H ^ 3 * η ^ 2 * V ^ 3) := by
+    let R := Cc * V
+    let M := max C 0 * Cc ^ 2 * H ^ 3 * η ^ 2
+    have hR0 : 0 < R := mul_pos hc hV
+    have hηR : η ≤ R := hηV.trans (le_mul_of_one_le_left hV.le hCc)
+    have hM : 0 ≤ M := by dsimp [M]; positivity
+    have hsmall : μ Q ≤ ENNReal.ofReal (M * R ^ (4 : ℝ)) := by
+      rw [show R ^ (4 : ℝ) = R ^ (4 : ℕ) by norm_num]
+      refine (measure_mono ?_).trans (hqball R hηR)
+      intro x hx
+      exact ⟨hx.1.trans (le_mul_of_one_le_left hR0.le hCp), hx.2⟩
+    have hball (r : ℝ) (hr : r ∈ Set.Ioc (0 : ℝ) 1) :
+        μ (Q ∩ {x | Dp x ≤ R * r}) ≤ ENNReal.ofReal ((M * R ^ (4 : ℝ)) * r ^ (4 : ℝ)) := by
+      by_cases hw : η ≤ R * r
+      · have hsub : Q ∩ {x | Dp x ≤ R * r} ⊆
+            {x | phaseDist z x ≤ Cp * (R * r) ∧ ∃ s ∈ Set.Icc (0 : ℝ) LJ,
+              d s x ≤ Cc * H * η} := by
+          intro x hx
+          exact ⟨((le_max_right S (phaseDist z x)).trans hx.2).trans
+            (le_mul_of_one_le_left (hη.le.trans hw) hCp), hx.1.2⟩
+        refine (measure_mono hsub).trans ?_
+        rw [show R ^ (4 : ℝ) = R ^ (4 : ℕ) by norm_num,
+          show r ^ (4 : ℝ) = r ^ (4 : ℕ) by norm_num,
+          mul_assoc M (R ^ (4 : ℕ)) (r ^ (4 : ℕ)), ← mul_pow R r 4]
+        exact hqball (R * r) hw
+      · have he : Q ∩ {x | Dp x ≤ R * r} = ∅ := by
+          apply Set.eq_empty_iff_forall_notMem.2
+          intro x hx
+          exact hw (hηS.trans ((le_max_left _ _).trans hx.2))
+        rw [he, measure_empty]
+        positivity
+    have hi := slowKernel_inverse_lintegral_le μ hQ hDp.measurable
+      (fun x => hS0.trans_le (le_max_left S (phaseDist z x))) hR0
+      (show 0 ≤ M * R ^ (4 : ℝ) by positivity) (p := 1) (by norm_num) (by norm_num) hsmall hball
+    refine hi.trans (ENNReal.ofReal_le_ofReal ?_)
+    have hx : R ^ (-(1 : ℝ)) * (M * R ^ (4 : ℝ) + M * R ^ (4 : ℝ) * (-(-(4 : ℝ) / 1 + 1)⁻¹)) =
+        (4 / 3) * M * R ^ 3 := by
+      norm_num [Real.rpow_neg_one, Real.rpow_natCast]
+      field_simp
+      <;> ring
+    rw [hx]
+    have heq : M * R ^ 3 = E * H ^ 3 * η ^ 2 * V ^ 3 := by dsimp [M, R, E]; ring
+    calc _ = (4 / 3) * (M * R ^ 3) := by ring
+         _ ≤ 2 * (M * R ^ 3) := by gcongr; norm_num
+         _ = _ := by rw [heq]; ring
+  have hmeas : Measurable (slowKernel φ β N a LJ H V S b Cc z) :=
+    (slowKernel_measurable hS hω a LJ H V S b Cc).of_uncurry_left
+  have hK0 := slowKernel_nonneg φ β N (a := a) V S b Cc hLJ0 hH.le z
+  have hsplit (z' : Phase) : slowKernel φ β N a LJ H V S b Cc z z' =
+      (N : ℝ)⁻¹ * (∫ s in (0 : ℝ)..LJ, F z' s) + η ^ 2 * B z' := by
+    unfold slowKernel
+    congr 1
+    congr 1
+    change (if z' ∈ Q then 1 / Dp z' else 0) =
+      Q.indicator (fun x => (Dp x) ^ (-(1 : ℝ))) z'
+    by_cases hz : z' ∈ Q
+    · rw [Set.indicator_of_mem hz, Real.rpow_neg_one, if_pos hz, one_div]
+    · rw [Set.indicator_of_notMem hz, if_neg hz]
+  have hsum : (∫⁻ z', ENNReal.ofReal (slowKernel φ β N a LJ H V S b Cc z z') ∂μ) ≤
+      ENNReal.ofReal ((N : ℝ)⁻¹ * (LJ * (3 * A * (Cc * b))) +
+        η ^ 2 * (2 * E * H ^ 3 * η ^ 2 * V ^ 3)) := by
+    have hf0 z' : 0 ≤ ∫ s in (0 : ℝ)..LJ, F z' s :=
+      intervalIntegral.integral_nonneg hLJ0 (fun s _ => hFd s z')
+    simp_rw [hsplit, fun z' => ENNReal.ofReal_add
+      (mul_nonneg (inv_nonneg.mpr hN0.le) (hf0 z')) (mul_nonneg (sq_nonneg η) (hB0 z')),
+      ENNReal.ofReal_mul (inv_nonneg.mpr hN0.le), ENNReal.ofReal_mul (sq_nonneg η)]
+    have hmB : Measurable (fun z' : Phase => ENNReal.ofReal (η ^ 2) * ENNReal.ofReal (B z')) :=
+      measurable_const.mul (ENNReal.measurable_ofReal.comp hB)
+    rw [lintegral_add_right (μ := μ)
+      (fun z' : Phase => ENNReal.ofReal ((N : ℝ)⁻¹) *
+        ENNReal.ofReal (∫ s in (0 : ℝ)..LJ, F z' s)) hmB,
+      lintegral_const_mul' (ENNReal.ofReal ((N : ℝ)⁻¹))
+        (fun z' => ENNReal.ofReal (∫ s in (0 : ℝ)..LJ, F z' s)) ENNReal.ofReal_ne_top,
+      lintegral_const_mul' (ENNReal.ofReal (η ^ 2))
+        (fun z' => ENNReal.ofReal (B z')) ENNReal.ofReal_ne_top]
+    refine le_trans ?_ (show ENNReal.ofReal ((N : ℝ)⁻¹) *
+        ENNReal.ofReal (LJ * (3 * A * (Cc * b))) + ENNReal.ofReal (η ^ 2) *
+          ENNReal.ofReal (2 * E * H ^ 3 * η ^ 2 * V ^ 3) = _ by
+      rw [ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (inv_nonneg.mpr hN0.le),
+        ENNReal.ofReal_mul (sq_nonneg η)]).le
+    gcongr
+  rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall hK0) hmeas.aestronglyMeasurable]
+  have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hsum
+  rw [ENNReal.toReal_ofReal (by positivity)] at hreal
+  refine (mul_le_mul_of_nonneg_left hreal hN0.le).trans ?_
+  rw [show (N : ℝ) * ((N : ℝ)⁻¹ * (LJ * (3 * A * (Cc * b))) +
+    η ^ 2 * (2 * E * H ^ 3 * η ^ 2 * V ^ 3)) =
+      LJ * (3 * A * (Cc * b)) + 2 * E * (N * H ^ 3 * η ^ 4 * V ^ 3) by
+    field_simp
+    <;> ring]
+  refine (add_le_add (mul_le_mul_of_nonneg_right hLJ (by positivity)) le_rfl).trans ?_
+  rw [mul_add, show K * H * (3 * A * (Cc * b)) = (3 * A * Cc * K) * (H * b) by ring]
+  exact add_le_add (mul_le_mul_of_nonneg_right (by dsimp [Ctot]; linarith) (by positivity))
+    (mul_le_mul_of_nonneg_right (by dsimp [Ctot]; nlinarith [mul_nonneg hA (mul_nonneg hc.le (zero_le_one.trans hK))])
+      (by positivity))
 
 /-- For `e > 0` and any `A`, eventually `A ≤ L^e`. -/
 theorem lScale_rpow_eventually {e : ℝ} (he : 0 < e) (A : ℝ) :
