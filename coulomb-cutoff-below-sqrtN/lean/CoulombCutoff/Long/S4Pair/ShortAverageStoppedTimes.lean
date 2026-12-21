@@ -342,4 +342,80 @@ theorem shortAvg_representative_speed {a b d A ε : ℝ} {V VR acc : ℝ → Pos
   calc ‖w‖ ≤ ‖w-V s‖ + ‖V s-u‖ + ‖u‖ := by nth_rw 1 [heq]; exact norm_add₃_le
     _ ≤ _ := by linarith [h0 s hs, norm_nonneg u]
 
+/-- Compose the two probability transfers for the short average: first move the
+shifted exceptional test back to the original reference product law at each time,
+then bound its occupation time before the likelihood threshold on particle paths.
+The possibly nonmeasurable good-image witnesses occur only in the slice estimates. -/
+theorem shortAvg_stopped_shifted_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
+    (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    (hΦ : IsParticleFlow Kε Φ)
+    (tl : ℝ → Config N → Config N) (htl : Measurable (fun q : ℝ × Config N => (q.1,tl q.1 q.2)))
+    {A B : ℝ} {O : Set (Config N)} {R S : Set (ℝ × Config N)}
+    (hO : MeasurableSet O) (hR : MeasurableSet R) (hS' : MeasurableSet S)
+    (hp : Real.log 2 ≤ pLong β κ N)
+    (hrare : ∀ t ∈ Icc (0 : ℝ) T,
+      let μ := Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+      let b := ENNReal.ofReal (Real.exp (-((A+1)*pLong β κ N)))
+      ∃ (G I : Set (Config N)) (inv : Config N → Config N),
+        μ (O \ G) ≤ b ∧ μ (inv '' (I ∩ {Z | (t,Z) ∈ S})) ≤ b ∧
+        ∀ Z ∈ G, Z ∈ O → inv (tl t Z) = Z ∧ tl t Z ∈ I ∧ (t,Z) ∈ R) :
+    let a := Real.exp ((B-A)*pLong β κ N/2)
+    initialLaw fin N {Z₀ | ∃ ts ∈ Icc (0 : ℝ) T,
+      (∀ t ∈ Icc (0 : ℝ) ts, logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤
+        B*pLong β κ N) ∧ ENNReal.ofReal a <
+      volume {t | t ∈ Icc (0 : ℝ) ts ∧ Φ t Z₀ ∈ O ∧
+        ((t,Φ t Z₀) ∉ R ∨ (t,tl t (Φ t Z₀)) ∈ S)}} ≤ ENNReal.ofReal (T*a) := by
+  let p := pLong β κ N
+  let E : Set (ℝ × Config N) := Prod.snd ⁻¹' O ∩
+    (Rᶜ ∪ (fun q : ℝ × Config N => (q.1,tl q.1 q.2)) ⁻¹' S)
+  have hE : MeasurableSet E := (hO.preimage measurable_snd).inter
+    (hR.compl.union (hS'.preimage htl))
+  apply shortAvg_stopped_times_transfer_of_datum hP hS hΦ hE
+  intro t ht
+  obtain ⟨G, I, inv, hG, hBad, hgood⟩ := hrare t ht
+  have h := shortAvg_shifted_exception_le _ (tl t) inv O G I {Z | (t,Z) ∈ S}
+    (fun Z => (t,Z) ∈ R) hG hBad hgood
+  refine h.trans ?_
+  change ENNReal.ofReal (Real.exp (-((A+1)*p))) + ENNReal.ofReal (Real.exp (-((A+1)*p))) ≤ _
+  rw [← ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le]
+  apply ENNReal.ofReal_le_ofReal
+  have hp' : 2 ≤ Real.exp p := (Real.log_le_iff_le_exp (by norm_num)).1 hp
+  have hrewrite : Real.exp (-((A+1)*p)) * Real.exp p = Real.exp (-(A*p)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  calc _ = Real.exp (-((A+1)*p)) * 2 := by ring
+    _ ≤ Real.exp (-((A+1)*p)) * Real.exp p :=
+      mul_le_mul_of_nonneg_left hp' (Real.exp_pos _).le
+    _ = _ := hrewrite
+
+/-- A bound proved only above a threshold that depends on the stopping constants
+can use a single earlier threshold (N≥1): enlarging the prefactor covers the
+finite initial range by the trivial probability bound. -/
+theorem shortAvg_enlarge_prefactor {Ω : Type*} [MeasurableSpace Ω]
+    (μ : ℕ → Measure Ω) (hμ : ∀ N, μ N univ ≤ 1) (bad : ℕ → ℝ → Set Ω)
+    (hanti : ∀ N, Antitone (bad N)) {D C : ℝ} (hD : 0 < D) {N₀ : ℕ}
+    (hlarge : ∀ N ≥ N₀, μ N (bad N C) ≤ ENNReal.ofReal (C * (N : ℝ)^(-D))) :
+    ∃ C' : ℝ, C ≤ C' ∧ ∀ N : ℕ, 1 ≤ N →
+      μ N (bad N C') ≤ ENNReal.ofReal (C' * (N : ℝ)^(-D)) := by
+  let C' := max C ((N₀ : ℝ)^D)
+  have hc : C ≤ C' := le_max_left _ _
+  refine ⟨C',hc,fun N hN => ?_⟩
+  have hn : (0 : ℝ) < N := by exact_mod_cast hN
+  have hpow : 0 ≤ (N : ℝ)^(-D) := Real.rpow_nonneg hn.le _
+  by_cases h : N₀ ≤ N
+  · exact (measure_mono (hanti N hc)).trans ((hlarge N h).trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hc hpow)))
+  · have hh : (N : ℝ)^D ≤ (N₀ : ℝ)^D :=
+      Real.rpow_le_rpow hn.le (by exact_mod_cast (not_le.mp h).le) hD.le
+    have hh' : 1 ≤ C'*(N : ℝ)^(-D) := by
+      calc 1 = (N : ℝ)^D*(N : ℝ)^(-D) := by rw [← Real.rpow_add hn, add_neg_cancel, Real.rpow_zero]
+        _ ≤ _ := mul_le_mul_of_nonneg_right (hh.trans (le_max_right _ _)) hpow
+    exact (measure_mono (subset_univ _)).trans ((hμ N).trans (by
+      rw [← ENNReal.ofReal_one]
+      exact ENNReal.ofReal_le_ofReal hh'))
+
 end CoulombCutoff
