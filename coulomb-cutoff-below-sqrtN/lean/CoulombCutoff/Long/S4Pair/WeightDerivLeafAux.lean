@@ -1,6 +1,8 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Active
+public import CoulombCutoff.Long.S4Pair.Each
+public import CoulombCutoff.Short.S4Average.WeightDerivAux3
 public import CoulombCutoff.Short.S4Average.Translation
 public import CoulombCutoff.Short.S4Average.AssemblyBadAux
 public import CoulombCutoff.Long.S4Pair.RAbs
@@ -34,7 +36,7 @@ Main declarations: `wdX1`, `wdX3`, `WeightDerivAbsStatement`, `weightDeriv_abs_l
 
 namespace CoulombCutoff
 
-open MeasureTheory
+open MeasureTheory Set Filter Topology
 open scoped ENNReal
 
 /-- `m⁻¹ + m M_1/ε + τ M_1/r_0`, the bound of `|\dot w_i|` (L1240) without the subpower. -/
@@ -92,10 +94,6 @@ def WeightDerivAbsStatement : Prop :=
   PairFixedTimeShift fun N σ _ _ _ _ CA e t Zn =>
     ∀ ev : Fin N → Pos, e.ResidualEq N t Zn ev →
       ∀ i, |e.DNew N (fun s Y => e.weight N s Y i) t Zn ev| ≤ CA * lScale N ^ σ * wdX1 e.β e.κ N
-
-/-- rev3 L1235-1240 (leaf of B.4.9, risk M); see `WeightDerivAbsStatement`. -/
-theorem weightDeriv_abs_long : WeightDerivAbsStatement := by
-  sorry
 
 /-- **Clause 3 of B.4.9** (leaf, risk H; rev3 L1241-1250): with parameter `A` on `eq:occ`, for
 `w_i > 0` and `l ∈ {m, τ}`, `|∑_{j≠i} w_j P^l_{ij}| ≤ C_A L^σ (D_0(1/(Nε) + b/(N r_0²)) + τ b +
@@ -1093,6 +1091,921 @@ theorem PairEnv.wdLeaf_DNew_weight_eq_zero (e : PairEnv) (hχ : IsCutoffProfile 
         exact (hb q.1 q.2).2
     rw [hm.fderiv_eq_zero]
     rfl
+
+/-- Derivative of the inverse-square kernel in the long occupation weight. -/
+noncomputable def longInvSqD (r : ℝ) (x v : Pos) : ℝ :=
+  -(2 * inner ℝ x v) / (r ^ 2 + ‖x‖ ^ 2) ^ 2
+
+/-- Chain rule for the inverse-square kernel in the long occupation weight. -/
+theorem hasDerivAt_longInvSq {r : ℝ} (hr : 0 < r) {x : ℝ → Pos} {v : Pos} {t : ℝ}
+    (hx : HasDerivAt x v t) :
+    HasDerivAt (fun s => (r ^ 2 + ‖x s‖ ^ 2)⁻¹) (longInvSqD r (x t) v) t := by
+  have hd : HasDerivAt (fun s => r ^ 2 + ‖x s‖ ^ 2) (2 * inner ℝ (x t) v) t :=
+    (hx.norm_sq).const_add _
+  exact hd.inv (by positivity)
+
+/-- The relative cost of differentiating the inverse-square kernel is at most `‖v‖/r`. -/
+theorem abs_longInvSqD_le {r : ℝ} (hr : 0 < r) (x v : Pos) :
+    |longInvSqD r x v| ≤ ‖v‖ / r * (r ^ 2 + ‖x‖ ^ 2)⁻¹ := by
+  let den := r ^ 2 + ‖x‖ ^ 2
+  have hp : 0 < den := by dsimp [den]; positivity
+  have hx : 2 * r * ‖x‖ ≤ den := by dsimp [den]; nlinarith [sq_nonneg (r - ‖x‖)]
+  have hi := abs_real_inner_le_norm x v
+  change |-(2 * inner ℝ x v) / den ^ 2| ≤ ‖v‖ / r * den⁻¹
+  rw [abs_div, abs_neg, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
+    abs_of_pos (sq_pos_of_pos hp), ← div_eq_mul_inv, div_div, div_le_div_iff₀ (sq_pos_of_pos hp) (mul_pos hr hp)]
+  have h1 := mul_le_mul_of_nonneg_left hi (show 0 ≤ 2 * r * den by positivity)
+  have h2 := mul_le_mul_of_nonneg_right hx (show 0 ≤ ‖v‖ * den by positivity)
+  nlinarith
+
+/-- Differentiation under a fixed exponential window with a local uniform integrand derivative
+bound. The function (F) is not required to be globally uniformly differentiable. -/
+theorem longWindow_hasDerivAt {F F' : ℝ → ℝ → ℝ} {l W δ M : ℝ} (hl : 0 < l)
+    (hW : 0 ≤ W) (hδ : 0 < δ)
+    (hF : ∀ t, Continuous (F t))
+    (hFc' : ContinuousOn (F' 0) (Icc (-W) W))
+    (hD : ∀ s ∈ Icc (-W) W, ∀ t ∈ Ioo (-δ) δ,
+      HasDerivAt (fun u => F u s) (F' t s) t)
+    (hB : ∀ s ∈ Icc (-W) W, ∀ t ∈ Ioo (-δ) δ, ‖F' t s‖ ≤ M) :
+    HasDerivAt
+      (fun t => ∫ s in (-W)..W, Real.exp (-|s| / l) * F t s)
+      (∫ s in (-W)..W, Real.exp (-|s| / l) * F' 0 s) 0 := by
+  have hwc : Continuous (fun s : ℝ => Real.exp (-|s| / l)) := by fun_prop
+  have hsub : uIoc (-W) W ⊆ Icc (-W) W := by
+    rw [uIoc_of_le (by linarith)]
+    exact Ioc_subset_Icc_self
+  have hFc : ∀ t, Continuous (fun s => Real.exp (-|s| / l) * F t s) :=
+    fun t => hwc.mul (hF t)
+  have hF'c : ContinuousOn (fun s => Real.exp (-|s| / l) * F' 0 s) (uIoc (-W) W) :=
+    (hwc.continuousOn.mul hFc').mono hsub
+  refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := volume) (a := -W) (b := W) (x₀ := (0 : ℝ)) (bound := fun _ => M)
+    (Ioo_mem_nhds (by linarith) hδ)
+    (Eventually.of_forall fun t => (hFc t).aestronglyMeasurable)
+    ((hFc 0).intervalIntegrable _ _)
+    (hF'c.aestronglyMeasurable measurableSet_uIoc)
+    (Eventually.of_forall fun s hs t ht => ?_)
+    intervalIntegrable_const
+    (Eventually.of_forall fun s hs t ht =>
+      (hD s (hsub hs) t ht).const_mul (Real.exp (-|s| / l)))).2
+  calc ‖Real.exp (-|s| / l) * F' t s‖
+      = Real.exp (-|s| / l) * ‖F' t s‖ := by rw [norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    _ ≤ 1 * ‖F' t s‖ :=
+      mul_le_mul_of_nonneg_right
+        (Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 (abs_nonneg _)) hl.le))
+        (norm_nonneg _)
+    _ ≤ M := by rw [one_mul]; exact hB s (hsub hs) t ht
+
+/-- In a translated occupation window the transport term costs `l⁻¹` times the
+occupation itself plus an exponentially small endpoint term. The relative pointwise
+bound `B * g` for the extra drift costs only `B` times occupation. -/
+theorem longWindow_abs_deriv_le {g g' b : ℝ → ℝ} {l W M B : ℝ}
+    (hl : 0 < l) (hW : 0 ≤ W) (hg : ∀ s ∈ Icc (-W) W, HasDerivAt g (g' s) s)
+    (hg' : ContinuousOn g' (Icc (-W) W)) (hb : ContinuousOn b (Icc (-W) W))
+    (h0 : ∀ s ∈ Icc (-W) W, 0 ≤ g s) (hM : ∀ s ∈ Icc (-W) W, g s ≤ M)
+    (hB : ∀ s ∈ Icc (-W) W, |b s| ≤ B * g s) :
+    |∫ s in (-W)..W, Real.exp (-|s| / l) * (g' s + b s)| ≤
+      M * Real.exp (-W / l) + (l⁻¹ + B) * ∫ s in (-W)..W, Real.exp (-|s| / l) * g s := by
+  let w : ℝ → ℝ := fun s => Real.exp (-|s| / l)
+  have hw : Continuous w := by unfold w; fun_prop
+  have hgc : ContinuousOn g (Icc (-W) W) := fun s hs => (hg s hs).continuousAt.continuousWithinAt
+  have hneg : -W ≤ W := by linarith
+  have hi {k : ℝ → ℝ} (hk : ContinuousOn k (Icc (-W) W)) : IntervalIntegrable k volume (-W) W :=
+    ContinuousOn.intervalIntegrable (by rwa [uIcc_of_le hneg])
+  have hbd : |∫ s in (-W)..W, w s * b s| ≤ B * ∫ s in (-W)..W, w s * g s := by
+    rw [← intervalIntegral.integral_const_mul]
+    have hPoint : ∀ s ∈ Icc (-W) W, ‖w s * b s‖ ≤ B * (w s * g s) := by
+      intro s hs
+      rw [norm_mul, Real.norm_eq_abs (w s), abs_of_pos (Real.exp_pos _), Real.norm_eq_abs]
+      calc w s * |b s| ≤ w s * (B * g s) :=
+        mul_le_mul_of_nonneg_left (hB _ hs) (Real.exp_pos _).le
+        _ = _ := by ring
+    have hi' : IntervalIntegrable (fun s => B * (w s * g s)) volume (-W) W :=
+      (hi (show ContinuousOn (fun s => w s * g s) (Icc (-W) W) from hw.continuousOn.mul hgc)).const_mul _
+    have := intervalIntegral.norm_integral_le_of_norm_le (f := fun s => w s * b s) hneg
+      (Eventually.of_forall fun s hs => hPoint s (Ioc_subset_Icc_self hs)) hi'
+    simpa only [Real.norm_eq_abs] using this
+  change |∫ s in (-W)..W, w s * (g' s + b s)| ≤
+    M * Real.exp (-W / l) + (l⁻¹ + B) * ∫ s in (-W)..W, w s * g s
+  have hI₁ : IntervalIntegrable (fun s => w s * g' s) volume (-W) W :=
+    hi (hw.continuousOn.mul hg')
+  have hI₂ : IntervalIntegrable (fun s => w s * b s) volume (-W) W :=
+    hi (hw.continuousOn.mul hb)
+  simp_rw [mul_add]
+  rw [intervalIntegral.integral_add hI₁ hI₂]
+  refine (abs_add_le _ _).trans ?_
+  have hA := abs_integral_exp_mul_deriv_le hl hW hg hg' h0 hM
+  change |∫ s in (-W)..W, w s * g' s| ≤
+    M * Real.exp (-W / l) + l⁻¹ * ∫ s in (-W)..W, w s * g s at hA
+  linarith [add_le_add hA hbd]
+
+/-- The configuration affine path corresponding to the directional derivative `DNew`. -/
+noncomputable def PairEnv.wdAffine (e : PairEnv) {N : ℕ} (t : ℝ) (Z : Config N)
+    (ev : Fin N → Pos) (s : ℝ) : Config N :=
+  Z + s • e.shiftedVel N t Z ev
+
+/-- Turn relative bounds on the long visibility-pair derivatives into a bound for one weight.
+The endpoint error is paid once per label; all relative derivative errors are paid only over the
+row mass, which is at most `2 D₀` where the weight is positive. -/
+theorem PairEnv.wdAbs_of_pairDeriv (e : PairEnv) (hχ : IsCutoffProfile e.χ) {N : ℕ}
+    (t : ℝ) (Z : Config N) (ev : Fin N → Pos) (i : Fin N) {K B E : ℝ}
+    (hK : 0 ≤ K) (hχ' : ∀ x, |deriv e.χ x| ≤ K) (hB : 0 ≤ B) (hE : 0 ≤ E)
+    (hD : 0 < D0Long e.κ N) (d : Fin N → ℝ)
+    (hd : ∀ j ∈ Finset.univ.erase i, HasDerivAt (fun s =>
+      e.Hvis N (t + s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j) +
+      e.Zstar N (t + s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)) (d j) 0)
+    (hb : ∀ j ∈ Finset.univ.erase i, |d j| ≤ E +
+      B * (e.Hvis N t (Z i) (Z j) + e.Zstar N t (Z i) (Z j))) :
+    |e.DNew N (fun s Y => e.weight N s Y i) t Z ev| ≤
+      K * ((N : ℝ) * E / D0Long e.κ N + 2 * B) := by
+  let D := D0Long e.κ N
+  let R := K * ((N : ℝ) * E / D + 2 * B)
+  have hR : 0 ≤ R := by dsimp [R]; positivity
+  have hw : 0 ≤ e.weight N t Z i := (hχ.mem_Icc_fixedCore _).1
+  rcases hw.eq_or_lt with hz | hp
+  · rw [e.wdLeaf_DNew_weight_eq_zero hχ t Z ev i (Or.inl hz.symm), abs_zero]
+    exact hR
+  let F : ℝ × Config N → ℝ := fun q => e.weight N q.1 q.2 i
+  by_cases hf : DifferentiableAt ℝ F (t, Z)
+  swap
+  · change |fderiv ℝ F (t, Z) (1, e.shiftedVel N t Z ev)| ≤ R
+    simpa [fderiv_zero_of_not_differentiableAt hf] using hR
+  let J := Finset.univ.erase i
+  let S := e.rowS N t Z i
+  have hS : S < 2 * D := rowS_lt_of_weight_pos e hχ t Z hD hp
+  have hsum : HasDerivAt (fun s => e.rowS N (t + s) (e.wdAffine t Z ev s) i)
+      (∑ j ∈ J, d j) 0 := HasDerivAt.fun_sum hd
+  have hsum' := hsum.const_mul D⁻¹
+  have h0 : D⁻¹ * e.rowS N (t + 0) (e.wdAffine t Z ev 0) i = D⁻¹ * S := by
+    simp [PairEnv.wdAffine, S]
+  have hcd : HasDerivAt (fun s => F (t + s, e.wdAffine t Z ev s))
+      (deriv e.χ (D⁻¹ * S) * (D⁻¹ * ∑ j ∈ J, d j)) 0 := by
+    have hc := (hχ.contDiff.differentiable (by norm_num) (D⁻¹ * S)).hasDerivAt
+    exact hc.comp_of_eq 0 hsum' h0.symm
+  have hA : HasDerivAt (fun s : ℝ => (t + s, e.wdAffine t Z ev s))
+      (1, e.shiftedVel N t Z ev) 0 := by
+    refine ((hasDerivAt_id (0 : ℝ)).const_add t).prodMk ?_
+    have h := (hasDerivAt_id (0 : ℝ)).smul_const (e.shiftedVel N t Z ev)
+    rw [one_smul] at h
+    exact h.const_add Z
+  have hpt : (t + 0, e.wdAffine t Z ev 0) = (t, Z) := by simp [PairEnv.wdAffine]
+  have hf' : HasFDerivAt F (fderiv ℝ F (t, Z)) (t + 0, e.wdAffine t Z ev 0) := by
+    rw [hpt]; exact hf.hasFDerivAt
+  have hId : e.DNew N (fun s Y => e.weight N s Y i) t Z ev =
+      deriv e.χ (D⁻¹ * S) * (D⁻¹ * ∑ j ∈ J, d j) := by
+    have hff : HasDerivAt (fun s => F (t + s, e.wdAffine t Z ev s))
+        (fderiv ℝ F (t, Z) (1, e.shiftedVel N t Z ev)) 0 :=
+      HasFDerivAt.comp_hasDerivAt (l := F) (l' := fderiv ℝ F (t, Z)) 0 hf' hA
+    exact hff.unique hcd
+  have hCard : (J.card : ℝ) ≤ N := by
+    have h : J.card ≤ N := by simpa using Finset.card_le_univ J
+    exact_mod_cast h
+  have hSum : |∑ j ∈ J, d j| ≤ (N : ℝ) * E + B * S := by
+    calc |∑ j ∈ J, d j| ≤ ∑ j ∈ J, |d j| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ j ∈ J, (E + B * (e.Hvis N t (Z i) (Z j) + e.Zstar N t (Z i) (Z j))) :=
+        Finset.sum_le_sum hb
+      _ = (J.card : ℝ) * E + B * S := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
+        rfl
+      _ ≤ (N : ℝ) * E + B * S := add_le_add (mul_le_mul_of_nonneg_right hCard hE) le_rfl
+  change |e.DNew N (fun s Y => e.weight N s Y i) t Z ev| ≤ R
+  rw [hId, abs_mul, abs_mul, abs_of_nonneg (inv_nonneg.2 hD.le)]
+  calc |deriv e.χ (D⁻¹ * S)| * (D⁻¹ * |∑ j ∈ J, d j|)
+      ≤ K * (D⁻¹ * |∑ j ∈ J, d j|) :=
+        mul_le_mul_of_nonneg_right (hχ' _) (by positivity)
+    _ ≤ K * (D⁻¹ * ((N : ℝ) * E + B * S)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hSum (inv_nonneg.2 hD.le)) hK
+    _ ≤ K * (D⁻¹ * ((N : ℝ) * E + B * (2 * D))) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+        (add_le_add le_rfl (mul_le_mul_of_nonneg_left hS.le hB)) (inv_nonneg.2 hD.le)) hK
+    _ = R := by
+      have hD1 : D⁻¹ * (2 * D) = 2 := by
+        calc D⁻¹ * (2 * D) = 2 * (D⁻¹ * D) := by ring
+          _ = 2 := by rw [inv_mul_cancel₀ hD.ne', mul_one]
+      calc _ = K * ((N : ℝ) * E / D + B * (D⁻¹ * (2 * D))) := by
+            simp only [div_eq_mul_inv]; ring
+        _ = R := by rw [hD1]; unfold R; ring
+
+/-- The spatial component of a flow derivative applied to a mixed drift is the sum of
+an unsuppressed position drift and a velocity drift with one factor of elapsed time. -/
+theorem longFlow_position_mixed_le {ω : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolution ω f) {φ : ℝ → ℝ → Phase → Phase}
+    (hφ : IsVlasovCharacteristic ω f φ) {a b k : ℝ} (hab : a ≤ b)
+    (hK : ∀ τ ∈ Icc a b, ∀ x, ‖fderiv ℝ (selfField ω f τ) x‖ ≤ k)
+    {r t : ℝ} (hr : r ∈ Icc a b) (ht : t ∈ Icc a b) (z : Phase) (d v : Pos) :
+    ‖(fderiv ℝ (φ r t) z (d, v)).1‖ ≤
+      Real.exp ((1 + k) * (b - a)) * ‖d‖ +
+      |r - t| * Real.exp ((1 + k) * |r - t|) * ‖v‖ := by
+  obtain ⟨hC, hV⟩ := charC1Data_of_fderiv_bound hf hφ hab hK (‖z‖ + 1)
+  have hn := hC.norm_le r hr t ht z (by linarith)
+  have hpos : ‖(fderiv ℝ (φ r t) z (d, 0)).1‖ ≤
+      Real.exp ((1 + k) * (b - a)) * ‖d‖ := by
+    refine (norm_fst_le _).trans (((fderiv ℝ (φ r t) z).le_opNorm _).trans ?_)
+    rw [show ‖((d, 0) : Phase)‖ = ‖d‖ by simp [Prod.norm_def]]
+    exact mul_le_mul_of_nonneg_right hn (norm_nonneg _)
+  rw [show ((d, v) : Phase) = (d, 0) + (0, v) by simp, map_add]
+  exact (norm_add_le _ _).trans (add_le_add hpos (hV r hr t ht z v))
+
+/-- Moving affine particle pairs: the unperturbed relative velocity is the exact translation
+term in the occupation integral; the rest is the spatial component of the flow derivative applied
+to the shifted defects. -/
+theorem PairEnv.wdRelPos_hasDerivAt (e : PairEnv)
+    (hf : IsClassicalVPSolution e.ω e.f) (hφ : IsVlasovCharacteristic e.ω e.f e.φ)
+    {N : ℕ} (t s : ℝ) (Z : Config N) (ev : Fin N → Pos) (i j : Fin N)
+    (hi : DifferentiableAt ℝ (e.φ (t + s) t) (Z i))
+    (hj : DifferentiableAt ℝ (e.φ (t + s) t) (Z j)) :
+    HasDerivAt (fun u => e.ctx.relPos (t + u) s (e.wdAffine t Z ev u i) (e.wdAffine t Z ev u j))
+      (e.ctx.relVel t s (Z i) (Z j) +
+        ((fderiv ℝ (e.φ (t + s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+         (fderiv ℝ (e.φ (t + s) t) (Z j) (-e.dRow N t Z j, ev j)).1)) 0 := by
+  have H (l : Fin N) (hl : DifferentiableAt ℝ (e.φ (t + s) t) (Z l)) :
+      HasDerivAt (fun u => (e.ctx.pathAt (t + u) s (e.wdAffine t Z ev u l)).1)
+        ((e.ctx.pathAt t s (Z l)).2 +
+          (fderiv ℝ (e.φ (t + s) t) (Z l) (-e.dRow N t Z l, ev l)).1) 0 := by
+    have hu : HasDerivAt (fun u => e.wdAffine t Z ev u l) (e.shiftedVel N t Z ev l) 0 := by
+      have hh := (hasDerivAt_id (0 : ℝ)).smul_const (e.shiftedVel N t Z ev l)
+      rw [one_smul] at hh
+      exact hh.const_add (Z l)
+    have hD : HasFDerivAt (e.φ (t + 0 + s) (t + 0)) (fderiv ℝ (e.φ (t + s) t) (Z l))
+        (e.wdAffine t Z ev 0 l) := by
+      simpa only [add_zero, PairEnv.wdAffine, zero_smul, Pi.add_apply, Pi.zero_apply] using hl.hasFDerivAt
+    have hv := hφ.hasDerivAt_path (t := t) (σ := s) hf hu hD
+    have hdiff : e.shiftedVel N t Z ev l - vlasovField (selfField e.ω e.f) t (Z l) =
+        (-e.dRow N t Z l, ev l) := by
+      apply Prod.ext
+      · change (Z l).2 - e.dRow N t Z l - (Z l).2 = -e.dRow N t Z l
+        abel
+      · change selfField e.ω e.f t (Z l).1 + ev l - selfField e.ω e.f t (Z l).1 = ev l
+        abel
+    have hp := HasFDerivAt.comp_hasDerivAt (l := Prod.fst) (l' := ContinuousLinearMap.fst ℝ Pos Pos)
+      0 hasFDerivAt_fst hv
+    have hz : e.wdAffine t Z ev 0 l = Z l := by simp [PairEnv.wdAffine]
+    simp only [add_zero, hz] at hp
+    rw [hdiff] at hp
+    exact hp
+  convert (H i hi).sub (H j hj) using 1
+  · rfl
+  · unfold AvgCtx.relVel
+    abel
+
+/-- The saturating visibility weight preserves a relative derivative bound. -/
+theorem longVisibility_deriv_le {I : ℝ → ℝ} {a d E B : ℝ}
+    (hi : HasDerivAt I d a) (h0 : 0 ≤ I a) (hE : 0 ≤ E) (hB : 0 ≤ B)
+    (hd : |d| ≤ E + B * I a) :
+    HasDerivAt (fun s => I s / (1 + I s)) (d / (1 + I a) ^ 2) a ∧
+      |d / (1 + I a) ^ 2| ≤ E + B * (I a / (1 + I a)) := by
+  have hp : 0 < 1 + I a := by linarith
+  refine ⟨?_, ?_⟩
+  · convert hi.div (hi.const_add 1) hp.ne' using 1
+    ring
+  · rw [abs_div, abs_of_nonneg (sq_nonneg (1 + I a))]
+    refine (div_le_div_of_nonneg_right hd (sq_nonneg _)).trans ?_
+    have hI : I a ≤ I a * (1 + I a) := by nlinarith [sq_nonneg (I a)]
+    calc (E + B * I a) / (1 + I a) ^ 2
+        = E / (1 + I a) ^ 2 + B * (I a / (1 + I a) ^ 2) := by ring
+      _ ≤ E + B * (I a / (1 + I a)) := by
+        refine add_le_add (div_le_self hE (by nlinarith [sq_nonneg (I a)]))
+          (mul_le_mul_of_nonneg_left ?_ hB)
+        rw [div_le_div_iff₀ (sq_pos_of_pos hp) hp]
+        simpa [pow_two, mul_assoc] using mul_le_mul_of_nonneg_right hI hp.le
+
+/-- A log-squared exponential endpoint beats any prescribed power once the logarithm is large
+enough. -/
+theorem longEndpoint_le_rpow {N q : ℝ} (hN : 0 < N) (hq : q ≤ Real.log N)
+    (hN1 : 1 ≤ N) : Real.exp (-(Real.log N ^ 2)) ≤ N ^ (-q) := by
+  rw [Real.rpow_def_of_pos hN]
+  apply Real.exp_le_exp.mpr
+  have hn := Real.log_nonneg hN1
+  nlinarith [mul_le_mul_of_nonneg_right hq hn]
+
+/-- Differentiation of a bounded-window kernel along two moving phase curves,
+with an arbitrary continuously varying directional derivative and a global derivative norm bound. -/
+theorem AvgCtx.wdWindow_curve {c : AvgCtx} (hf : IsClassicalVPSolution c.ω c.f)
+    (hφ : IsVlasovCharacteristic c.ω c.f c.φ) {a b ρ B ε₀ t l W : ℝ} (hl : 0 < l) (hW0 : 0 ≤ W)
+    (hC1 : CharC1Data c.φ a b ρ B) (hε₀ : 0 < ε₀)
+    (ha : a ≤ t - ε₀ - W)
+    (hb : t + ε₀ + W ≤ b)
+    {Y₁ Y₂ Y₁' Y₂' : ℝ → Phase} (hY₁ : ∀ s, HasDerivAt Y₁ (Y₁' s) s)
+    (hY₂ : ∀ s, HasDerivAt Y₂ (Y₂' s) s) (hY₁' : Continuous Y₁') (hY₂' : Continuous Y₂')
+    (hρ₁ : ∀ s, |s| ≤ ε₀ → ‖Y₁ s‖ < ρ) (hρ₂ : ∀ s, |s| ≤ ε₀ → ‖Y₂ s‖ < ρ)
+    {K : Pos → ℝ} (hK : Continuous K) {KD : Pos → Pos → ℝ}
+    (hKD : Continuous (Function.uncurry KD)) {M₀ : ℝ} (hM₀ : 0 ≤ M₀)
+    (hKDb : ∀ x v, ‖KD x v‖ ≤ M₀ * ‖v‖)
+    (hKDeriv : ∀ (X : ℝ → Pos) (v : Pos) (s : ℝ), HasDerivAt X v s →
+      HasDerivAt (fun u => K (X u)) (KD (X s) v) s) :
+    HasDerivAt (fun s => ∫ σ in (-W)..W, Real.exp (-|σ|/l) * K (c.relPos (t+s) σ (Y₁ s) (Y₂ s)))
+      (∫ σ in (-W)..W, Real.exp (-|σ|/l) *
+        KD (c.relPos t σ (Y₁ 0) (Y₂ 0))
+          ((c.pathDeriv t (t+σ) (Y₁ 0) (Y₁' 0)).1 -
+            (c.pathDeriv t (t+σ) (Y₂ 0) (Y₂' 0)).1)) 0 := by
+  have hφc := hφ.continuous_aux hf
+  have hVc := hf.continuous_vlasovField
+  have hY₁c : Continuous Y₁ := continuous_iff_continuousAt.2 fun s => (hY₁ s).continuousAt
+  have hY₂c : Continuous Y₂ := continuous_iff_continuousAt.2 fun s => (hY₂ s).continuousAt
+  -- membership of the times in the window
+  have hmem : ∀ s σ : ℝ, |s| ≤ ε₀ → σ ∈ Icc (-W) W → t + s + σ ∈ Icc a b ∧ t + s ∈ Icc a b := by
+    intro s σ hs hσ
+    obtain ⟨hs1, hs2⟩ := abs_le.1 hs
+    exact ⟨⟨by linarith [hσ.1], by linarith [hσ.2]⟩, ⟨by linarith, by linarith⟩⟩
+  -- bounds
+  have hbd : ∀ (Y Y' : ℝ → Phase), Continuous Y → Continuous Y' →
+      (∀ s, |s| ≤ ε₀ → ‖Y s‖ < ρ) → ∃ P : ℝ, ∀ s, |s| ≤ ε₀ → ∀ σ ∈ Icc (-W) W,
+        ‖c.pathDeriv (t + s) (t + s + σ) (Y s) (Y' s)‖ ≤ P := by
+    intro Y Y' hYc hY'c hYρ
+    obtain ⟨M₁, hM₁⟩ := exists_bound_rect (g := fun p : ℝ × ℝ =>
+      vlasovField (selfField c.ω c.f) (t + p.1 + p.2) (c.φ (t + p.1 + p.2) (t + p.1) (Y p.1)))
+      (hVc.comp ((by fun_prop : Continuous fun p : ℝ × ℝ => t + p.1 + p.2).prodMk
+        (hφc.comp ((by fun_prop : Continuous fun p : ℝ × ℝ => t + p.1 + p.2).prodMk
+          ((by fun_prop : Continuous fun p : ℝ × ℝ => t + p.1).prodMk
+            (hYc.comp continuous_fst)))))) ε₀ W
+    obtain ⟨M₂, hM₂⟩ := exists_bound_rect (g := fun p : ℝ × ℝ =>
+      Y' p.1 - vlasovField (selfField c.ω c.f) (t + p.1) (Y p.1))
+      ((hY'c.comp continuous_fst).sub (hVc.comp
+        ((by fun_prop : Continuous fun p : ℝ × ℝ => t + p.1).prodMk (hYc.comp continuous_fst))))
+      ε₀ W
+    refine ⟨M₁ + max B 0 * M₂, fun s hs σ hσ => ?_⟩
+    have hs' : s ∈ Icc (-ε₀) ε₀ := abs_le.1 hs
+    obtain ⟨hr, hb'⟩ := hmem s σ hs hσ
+    have hn := hC1.norm_le _ hr _ hb' (Y s) (hYρ s hs)
+    unfold AvgCtx.pathDeriv
+    refine (norm_add_le _ _).trans (add_le_add (hM₁ s hs' σ hσ) ?_)
+    refine ((ContinuousLinearMap.le_opNorm _ _)).trans (mul_le_mul (hn.trans (le_max_left _ _))
+      (hM₂ s hs' σ hσ) (norm_nonneg _) (le_max_right _ _))
+  obtain ⟨P₁, hP₁⟩ := hbd Y₁ Y₁' hY₁c hY₁' hρ₁
+  obtain ⟨P₂, hP₂⟩ := hbd Y₂ Y₂' hY₂c hY₂' hρ₂
+  let F' (s σ : ℝ) := KD (c.relPos (t+s) σ (Y₁ s) (Y₂ s))
+    ((c.pathDeriv (t+s) (t+s+σ) (Y₁ s) (Y₁' s)).1 -
+      (c.pathDeriv (t+s) (t+s+σ) (Y₂ s) (Y₂' s)).1)
+  have hcRel (s : ℝ) : Continuous fun σ => c.relPos (t+s) σ (Y₁ s) (Y₂ s) := by
+    have hp (y : Phase) : Continuous fun σ : ℝ => c.pathAt (t+s) σ y :=
+      hφc.comp ((continuous_const.add continuous_id).prodMk (continuous_const.prodMk continuous_const))
+    exact (continuous_fst.comp (hp _)).sub (continuous_fst.comp (hp _))
+  have hFc' : ContinuousOn (F' 0) (Icc (-W) W) := by
+    have hpd : ∀ (y y' : Phase), ‖y‖ < ρ → ContinuousOn
+        (fun σ => c.pathDeriv (t + 0) (t + 0 + σ) y y') (Icc (-W) W) := by
+      intro y y' hy
+      have hmaps : MapsTo (fun σ : ℝ => t + 0 + σ) (Icc (-W) W) (Icc a b) := fun σ hσ =>
+        (hmem 0 σ (by rw [abs_zero]; exact hε₀.le) hσ).1
+      have h0 : t + 0 ∈ Icc a b := (hmem 0 0 (by rw [abs_zero]; exact hε₀.le)
+        ⟨by linarith, hW0⟩).2
+      have h1 : ContinuousOn (fun σ => fderiv ℝ (c.φ (t + 0 + σ) (t + 0)) y) (Icc (-W) W) :=
+        (hC1.continuousOn _ h0 y hy).comp (continuousOn_const.add continuousOn_id) hmaps
+      have hl : Continuous fun σ : ℝ => t + 0 + σ := by fun_prop
+      have h3 : Continuous fun σ : ℝ => c.φ (t + 0 + σ) (t + 0) y :=
+        hφc.comp (hl.prodMk (continuous_const : Continuous fun _ : ℝ => ((t + 0 : ℝ), y)))
+      have h2 : Continuous fun σ : ℝ =>
+          vlasovField (selfField c.ω c.f) (t + 0 + σ) (c.φ (t + 0 + σ) (t + 0) y) :=
+        hVc.comp (hl.prodMk h3)
+      exact h2.continuousOn.add (h1.clm_apply continuousOn_const)
+    have hR : Continuous fun σ : ℝ => c.relPos (t + 0) σ (Y₁ 0) (Y₂ 0) := by
+      have hp : ∀ y : Phase, Continuous fun σ : ℝ => c.pathAt (t + 0) σ y := fun y =>
+        hφc.comp ((continuous_const.add continuous_id).prodMk
+          (continuous_const.prodMk continuous_const))
+      exact (continuous_fst.comp (hp (Y₁ 0))).sub (continuous_fst.comp (hp (Y₂ 0)))
+    have hd : ContinuousOn (fun σ => (c.pathDeriv (t + 0) (t + 0 + σ) (Y₁ 0) (Y₁' 0)).1 -
+        (c.pathDeriv (t + 0) (t + 0 + σ) (Y₂ 0) (Y₂' 0)).1) (Icc (-W) W) :=
+      (continuous_fst.comp_continuousOn (hpd _ _ (hρ₁ 0 (by rw [abs_zero]; exact hε₀.le)))).sub
+        (continuous_fst.comp_continuousOn (hpd _ _ (hρ₂ 0 (by rw [abs_zero]; exact hε₀.le))))
+    exact hKD.comp_continuousOn (hR.continuousOn.prodMk hd)
+  have hdiff : ∀ σ ∈ Icc (-W) W, ∀ s, |s| ≤ ε₀ →
+      HasDerivAt (fun s => K (c.relPos (t+s) σ (Y₁ s) (Y₂ s))) (F' s σ) s := by
+    intro σ hσ s hs
+    obtain ⟨hr, hb'⟩ := hmem s σ hs hσ
+    have hp : ∀ (Y Y' : ℝ → Phase), (∀ s, HasDerivAt Y (Y' s) s) → ‖Y s‖ < ρ →
+        HasDerivAt (fun s => (c.φ (t + s + σ) (t + s) (Y s)).1)
+          (c.pathDeriv (t + s) (t + s + σ) (Y s) (Y' s)).1 s := by
+      intro Y Y' hY hYρ
+      have := hφ.hasDerivAt_path hf (hY s) (hC1.hasFDerivAt _ hr _ hb' (Y s) hYρ)
+      exact HasFDerivAt.comp_hasDerivAt (l := Prod.fst) (l' := ContinuousLinearMap.fst ℝ Pos Pos)
+        s hasFDerivAt_fst this
+    have hR : HasDerivAt (fun s => c.relPos (t + s) σ (Y₁ s) (Y₂ s))
+        ((c.pathDeriv (t + s) (t + s + σ) (Y₁ s) (Y₁' s)).1 -
+          (c.pathDeriv (t + s) (t + s + σ) (Y₂ s) (Y₂' s)).1) s :=
+      (hp Y₁ Y₁' hY₁ (hρ₁ s hs)).sub (hp Y₂ Y₂' hY₂ (hρ₂ s hs))
+    exact hKDeriv _ _ _ hR
+  have hbound : ∀ σ ∈ Icc (-W) W, ∀ s, |s| ≤ ε₀ → ‖F' s σ‖ ≤ M₀ * (P₁ + P₂) := by
+    intro σ hσ s hs
+    have hn : ‖(c.pathDeriv (t + s) (t + s + σ) (Y₁ s) (Y₁' s)).1 -
+        (c.pathDeriv (t + s) (t + s + σ) (Y₂ s) (Y₂' s)).1‖ ≤ P₁ + P₂ :=
+      (norm_sub_le _ _).trans (add_le_add ((norm_fst_le _).trans (hP₁ s hs σ hσ))
+        ((norm_fst_le _).trans (hP₂ s hs σ hσ)))
+    exact (hKDb _ _).trans (mul_le_mul_of_nonneg_left hn hM₀)
+  have hsmall : ∀ s ∈ Ioo (-ε₀) ε₀, |s| ≤ ε₀ := fun s hs => abs_le.mpr ⟨hs.1.le, hs.2.le⟩
+  have hW := longWindow_hasDerivAt (F' := F') hl hW0 hε₀ (fun s => hK.comp (hcRel s)) hFc'
+    (fun σ hσ s hs => hdiff σ hσ s (hsmall s hs))
+    (fun σ hσ s hs => hbound σ hσ s (hsmall s hs))
+  simpa only [F', add_zero, Function.comp_apply] using hW
+
+/-- Along the affine configuration path, split the moving-window derivative into translation
+of the unperturbed orbit and the derivative in the shifted defects. -/
+theorem PairEnv.wdWindow_affine
+    (e : PairEnv) (hf : IsClassicalVPSolution e.ω e.f)
+    (hφ : IsVlasovCharacteristic e.ω e.f e.φ)
+    {a b ρ B ε₀ t l W : ℝ} (hl : 0 < l) (hW0 : 0 ≤ W)
+    (hC1 : CharC1Data e.φ a b ρ B) (hε₀ : 0 < ε₀)
+    (ha : a ≤ t - ε₀ - W) (hb : t + ε₀ + W ≤ b)
+    {N : ℕ} (Z : Config N) (ev : Fin N → Pos) (i j : Fin N)
+    (hρi : ∀ s, |s| ≤ ε₀ → ‖e.wdAffine t Z ev s i‖ < ρ)
+    (hρj : ∀ s, |s| ≤ ε₀ → ‖e.wdAffine t Z ev s j‖ < ρ)
+    {K : Pos → ℝ} (hK : Continuous K) {KD : Pos → Pos → ℝ}
+    (hKD : Continuous (Function.uncurry KD)) {M C D : ℝ}
+    (hK0 : ∀ x, 0 ≤ K x) (hKM : ∀ x, K x ≤ M) (hC : 0 ≤ C)
+    (hKDb : ∀ x v, |KD x v| ≤ C * ‖v‖ * K x)
+    (hKDadd : ∀ x u v, KD x (u+v) = KD x u + KD x v)
+    (hKDeriv : ∀ (X : ℝ → Pos) (v : Pos) (s : ℝ), HasDerivAt X v s →
+      HasDerivAt (fun u => K (X u)) (KD (X s) v) s)
+    (_hD : 0 ≤ D)
+    (hDb : ∀ s ∈ Icc (-W) W,
+      ‖((fderiv ℝ (e.φ (t+s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+          (fderiv ℝ (e.φ (t+s) t) (Z j) (-e.dRow N t Z j, ev j)).1)‖ ≤ D) :
+    let I : ℝ → ℝ := fun u => ∫ s in (-W)..W, Real.exp (-|s|/l) *
+      K (e.ctx.relPos (t+u) s (e.wdAffine t Z ev u i) (e.wdAffine t Z ev u j))
+    ∃ d : ℝ, HasDerivAt I d 0 ∧
+      |d| ≤ M * Real.exp (-W/l) + (l⁻¹ + C * D) * I 0 := by
+  intro I
+  have hM : 0 ≤ M := (hK0 0).trans (hKM 0)
+  have hadi (k : Fin N) (u : ℝ) :
+      HasDerivAt (fun s => e.wdAffine t Z ev s k) (e.shiftedVel N t Z ev k) u := by
+    have hh := (hasDerivAt_id u).smul_const (e.shiftedVel N t Z ev k)
+    rw [one_smul] at hh
+    exact hh.const_add (Z k)
+  have hKd (x v : Pos) : ‖KD x v‖ ≤ (C * M) * ‖v‖ := by
+    rw [Real.norm_eq_abs]
+    refine (hKDb x v).trans ?_
+    have h := mul_le_mul_of_nonneg_left (hKM x) (show 0 ≤ C * ‖v‖ by positivity)
+    exact h.trans_eq (by ring)
+  have H := AvgCtx.wdWindow_curve (c := e.sctx) hf hφ hl hW0 hC1 hε₀ ha hb
+    (hadi i) (hadi j) continuous_const continuous_const hρi hρj hK hKD
+    (mul_nonneg hC hM) hKd hKDeriv
+  let R (s : ℝ) := e.ctx.relPos t s (Z i) (Z j)
+  let V (s : ℝ) := e.ctx.relVel t s (Z i) (Z j)
+  let Δ (s : ℝ) := (fderiv ℝ (e.φ (t+s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+    (fderiv ℝ (e.φ (t+s) t) (Z j) (-e.dRow N t Z j, ev j)).1
+  let g (s : ℝ) := K (R s)
+  let g' (s : ℝ) := KD (R s) (V s)
+  let err (s : ℝ) := KD (R s) (Δ s)
+  let d : ℝ := ∫ s in (-W)..W, Real.exp (-|s|/l) * (g' s + err s)
+  have hz (k : Fin N) : e.wdAffine t Z ev 0 k = Z k := by simp [PairEnv.wdAffine]
+  have hDvel (k : Fin N) : e.shiftedVel N t Z ev k -
+      vlasovField (selfField e.ω e.f) t (Z k) = (-e.dRow N t Z k, ev k) := by
+    apply Prod.ext
+    · change (Z k).2 - e.dRow N t Z k - (Z k).2 = -e.dRow N t Z k
+      abel
+    · change selfField e.ω e.f t (Z k).1 + ev k - selfField e.ω e.f t (Z k).1 = ev k
+      abel
+  have hvel (s : ℝ) (k : Fin N) :
+      (e.sctx.pathDeriv t (t+s) (Z k) (e.shiftedVel N t Z ev k)).1 =
+        (e.ctx.pathAt t s (Z k)).2 +
+          (fderiv ℝ (e.φ (t+s) t) (Z k) (-e.dRow N t Z k, ev k)).1 := by
+    unfold AvgCtx.pathDeriv
+    change (e.ctx.pathAt t s (Z k)).2 +
+        (fderiv ℝ (e.φ (t+s) t) (Z k) (e.shiftedVel N t Z ev k -
+          vlasovField (selfField e.ω e.f) t (Z k))).1 = _
+    rw [hDvel]
+  have hdiff : HasDerivAt I d 0 := by
+    simp only [hz, hvel] at H
+    convert H using 1
+    · rfl
+    · unfold d
+      refine intervalIntegral.integral_congr fun s _ => ?_
+      simp only [g', err, ← hKDadd]
+      congr 2
+      change (e.ctx.pathAt t s (Z i)).2 - (e.ctx.pathAt t s (Z j)).2 +
+          ((fderiv ℝ (e.φ (t+s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+            (fderiv ℝ (e.φ (t+s) t) (Z j) (-e.dRow N t Z j, ev j)).1) = _
+      abel
+  have hgc (s : ℝ) : HasDerivAt g (g' s) s := by
+    have hpath (k : Fin N) := (AvgCtx.pathAt_hasDerivAt_char (c := e.sctx) hφ t (Z k) s).1
+    exact hKDeriv _ _ _ ((hpath i).sub (hpath j))
+  have hφc := hφ.continuous_aux hf
+  have hpath (k : Fin N) : Continuous fun s : ℝ => e.ctx.pathAt t s (Z k) :=
+    hφc.comp ((continuous_const.add continuous_id).prodMk (continuous_const.prodMk continuous_const))
+  have hRc : Continuous R :=
+    (continuous_fst.comp (hpath i)).sub (continuous_fst.comp (hpath j))
+  have hVc : Continuous V :=
+    (continuous_snd.comp (hpath i)).sub (continuous_snd.comp (hpath j))
+  have ht : t ∈ Icc a b := ⟨by linarith, by linarith⟩
+  have hmaps : MapsTo (fun s : ℝ => t+s) (Icc (-W) W) (Icc a b) := fun s hs =>
+    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  have hρi0 : ‖Z i‖ < ρ := by simpa [hz] using hρi 0 (by simpa using hε₀.le)
+  have hρj0 : ‖Z j‖ < ρ := by simpa [hz] using hρj 0 (by simpa using hε₀.le)
+  have hDbc (k : Fin N) (hk : ‖Z k‖ < ρ) :
+      ContinuousOn (fun s => (fderiv ℝ (e.φ (t+s) t) (Z k) (-e.dRow N t Z k, ev k)).1) (Icc (-W) W) :=
+    continuous_fst.comp_continuousOn (((hC1.continuousOn _ ht _ hk).comp
+      (continuousOn_const.add continuousOn_id) hmaps).clm_apply continuousOn_const)
+  have hΔc : ContinuousOn Δ (Icc (-W) W) := (hDbc i hρi0).sub (hDbc j hρj0)
+  have herr : ContinuousOn err (Icc (-W) W) := hKD.comp_continuousOn (hRc.continuousOn.prodMk hΔc)
+  have hgc' : ContinuousOn g' (Icc (-W) W) := (hKD.comp (hRc.prodMk hVc)).continuousOn
+  have hdBound := longWindow_abs_deriv_le hl hW0 (fun s _ => hgc s) hgc' herr
+    (fun s _ => hK0 _) (fun s _ => hKM _)
+    (fun s hs => (hKDb _ _).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (hDb s hs) hC) (hK0 _)))
+  refine ⟨d, hdiff, ?_⟩
+  simpa only [I, hz, add_zero, g, R] using hdBound
+
+set_option maxHeartbeats 800000 in
+/-- Uniform displacement bound at a window length implies a relative derivative bound for
+each of the two occupation weights. -/
+theorem PairEnv.wdPair_deriv (e : PairEnv) (hf : IsClassicalVPSolution e.ω e.f)
+    (hφ : IsVlasovCharacteristic e.ω e.f e.φ)
+    {a b ρ B δ t : ℝ} {N : ℕ} (hN : 1 ≤ N)
+    (hC1 : CharC1Data e.φ a b ρ B) (hδ : 0 < δ)
+    (hβ : e.β ∈ Icc (1/2 : ℝ) (14/25)) (hκ : 0 < e.κ)
+    (ha : a ≤ t - δ - tauLong e.β e.κ N * Real.log N ^ 2)
+    (hb : t + δ + tauLong e.β e.κ N * Real.log N ^ 2 ≤ b)
+    (Z : Config N) (ev : Fin N → Pos) (i j : Fin N)
+    (hρi : ∀ s, |s| ≤ δ → ‖e.wdAffine t Z ev s i‖ < ρ)
+    (hρj : ∀ s, |s| ≤ δ → ‖e.wdAffine t Z ev s j‖ < ρ)
+    {D : ℝ} (hD : 0 ≤ D)
+    (hDb : ∀ l, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) →
+      ∀ s ∈ Icc (-(l * Real.log N ^ 2)) (l * Real.log N ^ 2),
+      ‖((fderiv ℝ (e.φ (t+s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+          (fderiv ℝ (e.φ (t+s) t) (Z j) (-e.dRow N t Z j, ev j)).1)‖ ≤ D * l) :
+    ∃ d : ℝ, HasDerivAt (fun s => e.Hvis N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j) +
+      e.Zstar N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)) d 0 ∧
+        |d| ≤ ( (r0Long e.β e.κ N)⁻¹ +
+            ((N:ℝ) * mLong e.β e.κ N * AStarLong e.β e.κ N)⁻¹ * (cutoffScale e.β N ^ 2)⁻¹) *
+              Real.exp (-(Real.log N ^ 2)) +
+          ((mLong e.β e.κ N)⁻¹ +
+            2 * D * (mLong e.β e.κ N / cutoffScale e.β N +
+              tauLong e.β e.κ N / r0Long e.β e.κ N)) *
+            (e.Hvis N t (Z i) (Z j) + e.Zstar N t (Z i) (Z j)) := by
+  let m := mLong e.β e.κ N
+  let τ := tauLong e.β e.κ N
+  let r := r0Long e.β e.κ N
+  let ε := cutoffScale e.β N
+  let A := AStarLong e.β e.κ N
+  let E := Real.exp (-(Real.log N ^ 2))
+  let C := ((N:ℝ)*m*A)⁻¹
+  have hm : 0 < m := mLong_pos' _ _ hN
+  have hτ : 0 < τ := pg_tau_pos _ _ hN
+  have hε : 0 < ε := pg_cutoff_pos _ hN
+  have hNr : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hr : 0 < r := Real.rpow_pos_of_pos (mul_pos hNr hτ) _
+  have hA : 0 < A := AStarLong_pos' _ _ hN
+  have hmτ : m ≤ τ := mLong_le_tauLong hβ hκ hN
+  have hC0 : 0 ≤ C := by dsimp [C]; positivity
+  have hEform (l : ℝ) (hl : 0 < l) : Real.exp (-(l*Real.log N^2)/l) = E := by
+    congr 1; field_simp
+  have hK (x : Pos) : r ^ 2 / (r ^ 2 + ‖x‖ ^ 2) ^ (3 / 2 : ℝ) ≤ r⁻¹ := by
+    have hrq : r ^ 2 / (r^2) ^ (3/2 : ℝ) = r⁻¹ := by
+      rw [← Real.rpow_natCast_mul hr.le]
+      rw [show ((2 : ℕ) : ℝ) * (3/2) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+      field_simp
+    have hden : (r^2) ^ (3/2 : ℝ) ≤ (r ^ 2 + ‖x‖ ^ 2) ^ (3 / 2 : ℝ) :=
+      Real.rpow_le_rpow (by positivity) (le_add_of_nonneg_right (sq_nonneg _)) (by norm_num)
+    exact (div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) hden).trans_eq hrq
+  have hkcont : Continuous fun x : Pos => r ^ 2 / (r ^ 2 + ‖x‖ ^ 2) ^ (3 / 2 : ℝ) := by
+    refine continuous_const.div ((by fun_prop : Continuous fun x : Pos =>
+      r^2+‖x‖^2).rpow_const (fun _ => Or.inr (by norm_num))) (fun x => ne_of_gt (Real.rpow_pos_of_pos (show 0 < r^2+‖x‖^2 by positivity) _))
+  have hz (k : Fin N) : e.wdAffine t Z ev 0 k = Z k := by simp [PairEnv.wdAffine]
+  obtain ⟨dI, hI, hIb⟩ := e.wdWindow_affine hf hφ hτ (by positivity : 0 ≤ τ * Real.log N ^ 2)
+    hC1 hδ ha hb Z ev i j hρi hρj hkcont (KD := kernD r) (continuous_kernD hr) (C := 3/(2*r)) (D := D*τ)
+    (fun _ => by positivity) hK (by positivity)
+    (fun x v => (abs_kernD_le hr x v).trans_eq (by ring))
+    (kernD_add r) (fun _ _ _ h => hasDerivAt_kernel_comp hr h) (by positivity) (hDb τ (Or.inr rfl))
+  have hIform (s : ℝ) : (∫ u in (-(τ * Real.log N^2))..(τ * Real.log N^2),
+      Real.exp (-|u|/τ) * (r^2 / (r^2 + ‖e.ctx.relPos (t+s) u
+        (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)‖^2) ^ (3 / 2 : ℝ))) =
+      e.Iint N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j) := by
+    unfold PairEnv.Iint
+    exact intervalIntegral.integral_congr fun _ _ => (mul_div_assoc _ _ _).symm
+  dsimp only at hI hIb
+  simp_rw [hIform] at hI hIb
+  rw [hEform _ hτ, add_zero, hz, hz] at hIb
+  have hI0 : 0 ≤ e.Iint N t (Z i) (Z j) := by
+    unfold PairEnv.Iint
+    exact intervalIntegral.integral_nonneg (by dsimp [τ] at hτ; nlinarith [sq_nonneg (Real.log N)])
+      (fun s hs => by positivity)
+  obtain ⟨hH, hHb⟩ := longVisibility_deriv_le hI
+    (by simpa only [add_zero, hz] using hI0) (E := r⁻¹ * E)
+    (B := τ⁻¹ + 3 / (2 * r) * (D * τ)) (by positivity) (by positivity)
+    (by simpa only [add_zero, hz] using hIb)
+  have hZkc : Continuous fun x : Pos => (ε ^ 2 + ‖x‖ ^ 2)⁻¹ :=
+    (by fun_prop : Continuous fun x : Pos => ε ^ 2 + ‖x‖ ^ 2).inv₀ (fun _ => by positivity)
+  have hZkdc : Continuous (Function.uncurry (longInvSqD ε)) := by
+    unfold Function.uncurry longInvSqD
+    have hh : Continuous fun p : Pos × Pos => (ε^2 + ‖p.1‖^2)^2 := by fun_prop
+    exact ((continuous_fst.inner continuous_snd).const_mul 2).neg.div hh
+      (fun p => ne_of_gt (sq_pos_of_pos (show 0 < ε^2 + ‖p.1‖^2 by positivity)))
+  have hWm : m * Real.log N ^ 2 ≤ τ * Real.log N ^ 2 :=
+    mul_le_mul_of_nonneg_right hmτ (sq_nonneg _)
+  obtain ⟨dZ, hZ, hZb⟩ := e.wdWindow_affine hf hφ hm (by positivity : 0 ≤ m * Real.log N ^ 2)
+    hC1 hδ (by linarith) (by linarith) Z ev i j hρi hρj hZkc (KD := longInvSqD ε) hZkdc (C := ε⁻¹) (D := D*m)
+    (fun _ => by positivity)
+    (fun x => inv_anti₀ (by positivity) (le_add_of_nonneg_right (sq_nonneg ‖x‖))) (by positivity)
+    (fun x v => (abs_longInvSqD_le hε x v).trans_eq (by ring))
+    (fun x u v => by simp only [longInvSqD, inner_add_right]; ring)
+    (fun _ _ _ h => hasDerivAt_longInvSq hε h) (by positivity) (hDb m (Or.inl rfl))
+  let Zint (s : ℝ) := ∫ u in (-(m * Real.log N^2))..(m * Real.log N^2),
+    Real.exp (-|u|/m) * (ε^2 + ‖e.ctx.relPos (t+s) u
+      (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)‖^2)⁻¹
+  have hZ' : HasDerivAt (fun s =>
+      e.Zstar N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)) (C*dZ) 0 :=
+    (show HasDerivAt Zint dZ 0 from hZ).const_mul C
+  have hZ0 : 0 ≤ Zint 0 := by
+    unfold Zint
+    exact intervalIntegral.integral_nonneg (by nlinarith [sq_nonneg (Real.log N)]) (fun _ _ => by positivity)
+  have hZb' : |C*dZ| ≤ C * ((ε^2)⁻¹ * E) + (m⁻¹ + ε⁻¹ * (D*m)) * e.Zstar N t (Z i) (Z j) := by
+    have hZeq : C * Zint 0 = e.Zstar N t (Z i) (Z j) := by simp only [Zint, add_zero, hz]; rfl
+    change |dZ| ≤ _ + _ * Zint 0 at hZb
+    rw [hEform _ hm] at hZb
+    rw [abs_mul, abs_of_nonneg hC0, ← hZeq]
+    exact (mul_le_mul_of_nonneg_left hZb hC0).trans_eq (by ring)
+  have hHN : 0 ≤ e.Hvis N t (Z i) (Z j) := div_nonneg hI0 (by positivity)
+  have hZN : 0 ≤ e.Zstar N t (Z i) (Z j) := by
+    rw [← show C * Zint 0 = e.Zstar N t (Z i) (Z j) by simp only [Zint, add_zero, hz]; rfl]
+    exact mul_nonneg hC0 hZ0
+  let M := m⁻¹ + 2 * D * (m / ε + τ / r)
+  have hMT : τ⁻¹ + 3/(2*r)*(D*τ) ≤ M := by
+    have h1 := inv_anti₀ hm hmτ
+    have h2 : 0 ≤ 2*D*(m/ε) := by positivity
+    have h3 : 0 ≤ D * (τ/r) := by positivity
+    dsimp [M]
+    linarith [show 3/(2*r)*(D*τ) = (3/2)*D*(τ/r) by ring]
+  have hMZ : m⁻¹ + ε⁻¹ * (D*m) ≤ M := by
+    have h2 : 0 ≤ D * (m/ε) := by positivity
+    have h3 : 0 ≤ 2*D*(τ/r) := by positivity
+    dsimp [M]
+    linarith [show ε⁻¹*(D*m) = D*(m/ε) by ring]
+  have hHb' : |dI / (1 + e.Iint N (t + 0) (e.wdAffine t Z ev 0 i) (e.wdAffine t Z ev 0 j)) ^ 2| ≤
+      r⁻¹ * E + M * e.Hvis N t (Z i) (Z j) := by
+    have h := hHb
+    simp only [add_zero, hz] at h
+    change _ ≤ r⁻¹ * E + (τ⁻¹ + 3/(2*r)*(D*τ)) * e.Hvis N t (Z i) (Z j) at h
+    simpa only [add_zero, hz] using h.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right hMT hHN))
+  refine ⟨_, hH.add hZ', (abs_add_le _ _).trans ((add_le_add hHb'
+    (hZb'.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right hMZ hZN)))).trans_eq ?_)⟩
+  change r⁻¹ * E + M * e.Hvis N t (Z i) (Z j) +
+    (C * ((ε^2)⁻¹ * E) + M * e.Zstar N t (Z i) (Z j)) =
+      (r⁻¹ + C * (ε^2)⁻¹) * E + M * (e.Hvis N t (Z i) (Z j) + e.Zstar N t (Z i) (Z j))
+  ring
+
+theorem wd_endpoint_bound {β κ : ℝ} (hβ : β ∈ Icc (1/2 : ℝ) (14/25))
+    (hκ : κ ∈ Ioo (0 : ℝ) (1/100000)) {N : ℕ} (hN : 1 ≤ N) (hlog : 3 ≤ Real.log N) :
+    (N : ℝ) *
+      (((r0Long β κ N)⁻¹ + ((N:ℝ) * mLong β κ N * AStarLong β κ N)⁻¹ *
+        (cutoffScale β N ^ 2)⁻¹) * Real.exp (-(Real.log N ^ 2))) / D0Long κ N ≤ 2 := by
+  let m := mLong β κ N
+  let τ := tauLong β κ N
+  let ε := cutoffScale β N
+  let r := r0Long β κ N
+  let A := AStarLong β κ N
+  let D := D0Long κ N
+  let E := Real.exp (-(Real.log N ^ 2))
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hn : (0 : ℝ) < N := zero_lt_one.trans_le hN1
+  have hL : 0 < lScale N := pg_lScale_pos hN
+  have hm := pg_cutoff_le_tau hβ hκ hN
+  have ht : 0 < τ := pg_tau_pos _ _ hN
+  have ht1 : τ ≤ 1 := pg_tau_le_one hβ hκ.1 hN
+  have hr : 0 < r := Real.rpow_pos_of_pos (mul_pos hn ht) _
+  have hε : 0 < ε := pg_cutoff_pos _ hN
+  have hA : 1 ≤ A := Real.one_le_rpow (lScale_one_le hN) (by
+    have hh := le_max_left (0 : ℝ) (9 * yExp β / 10 - 21 / 10)
+    linarith [hκ.1])
+  have hD : 1 ≤ D := Real.one_le_rpow (lScale_one_le hN) (by linarith [hκ.1])
+  have hεN : (N : ℝ)⁻¹ ≤ ε := by
+    rw [← Real.rpow_neg_one]
+    exact Real.rpow_le_rpow_of_exponent_le hN1 (by linarith [hβ.2])
+  have hεm : ε ≤ m := cutoffScale_le_mLong hβ hκ hN
+  have hNm : 1 ≤ N * m * A := by
+    have hh : 1 ≤ N * m := calc
+      (1 : ℝ) = N * (N : ℝ)⁻¹ := (mul_inv_cancel₀ hn.ne').symm
+      _ ≤ _ := mul_le_mul_of_nonneg_left (hεN.trans hεm) hn.le
+    exact hh.trans (le_mul_of_one_le_right (zero_le_one.trans hh) hA)
+  have hQ : ((N:ℝ)*m*A)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hNm
+  have hεI : ε⁻¹ ≤ (N : ℝ) := by
+    simpa only [inv_inv] using inv_anti₀ (inv_pos.mpr hn) hεN
+  have hεI2 : (ε^2)⁻¹ ≤ (N : ℝ)^2 := by
+    rw [← inv_pow]
+    exact pow_le_pow_left₀ (inv_nonneg.mpr hε.le) hεI 2
+  have hrI : r⁻¹ ≤ (N : ℝ) := by
+    have h1 : (N : ℝ) * τ * r^2 = 1 := pg_N_tau_r0_sq β κ hN
+    have h2 : (N : ℝ) * τ ≤ N := mul_le_of_le_one_right hn.le ht1
+    have h3 : 1 ≤ (N : ℝ)^2 * r^2 := by
+      exact h1.symm.le.trans (mul_le_mul_of_nonneg_right
+        (h2.trans (show (N : ℝ) ≤ N^2 by nlinarith)) (sq_nonneg _))
+    rw [← one_div, div_le_iff₀ hr]
+    have h4 : 0 ≤ (N : ℝ) * r := by positivity
+    nlinarith [show ((N : ℝ) * r)^2 = (N : ℝ)^2 * r^2 by ring]
+  have hExp : E ≤ (N : ℝ)^(-(3:ℝ)) := longEndpoint_le_rpow hn hlog hN1
+  have hExp' : E ≤ ((N : ℝ)^3)⁻¹ := by
+    rw [Real.rpow_neg hn.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at hExp
+    exact hExp
+  have hP : r⁻¹ + ((N:ℝ)*m*A)⁻¹ * (ε^2)⁻¹ ≤ 2 * (N:ℝ)^2 := by
+    have hS : ((N:ℝ)*m*A)⁻¹ * (ε^2)⁻¹ ≤ (N:ℝ)^2 :=
+      (mul_le_of_le_one_left (by positivity) hQ).trans hεI2
+    nlinarith [hrI]
+  change (N:ℝ) * ((r⁻¹ + ((N:ℝ)*m*A)⁻¹ * (ε^2)⁻¹) * E) / D ≤ 2
+  refine (div_le_self (by dsimp [E]; positivity) hD).trans ?_
+  calc (N:ℝ) * ((r⁻¹ + ((N:ℝ)*m*A)⁻¹ * (ε^2)⁻¹) * E) ≤
+      (N:ℝ) * ((2 * (N:ℝ)^2) * ((N:ℝ)^3)⁻¹) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul hP hExp' (Real.exp_pos _).le (by positivity)) hn.le
+    _ = 2 := by field_simp
+
+
+set_option maxHeartbeats 1000000 in
+theorem weightDeriv_abs_long : WeightDerivAbsStatement := by
+  classical
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
+  obtain ⟨ce, hce, HE⟩ := ei_row_bounds ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨Cd, Nd, Hd⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
+  obtain ⟨F, α, HF⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  obtain ⟨Kχ, hKχ, hχ⟩ := profile_lipschitz hD.profile
+  obtain ⟨NW, hNW⟩ := two_tau_log_sq_le hD.β_mem.1 hD.κ_mem.1 (δ := 1) one_pos
+  obtain ⟨Nlog, hNlog⟩ := exists_nat_ge (Real.exp 3)
+  let F' := max F 0
+  let Bf := Real.exp ((1 + F') * (T+2))
+  refine ⟨ce, hce, fun Cb hCb σ hσ => ?_⟩
+  have hs : 0 < σ/2 := by positivity
+  obtain ⟨Ce, HE⟩ := HE Cb hCb (σ/2) hs
+  obtain ⟨Cl, hCl, hlog⟩ := log_sq_le_lScale (σ := σ/2) hs
+  refine ⟨Ce, fun A hA C₁ C₂ hC₁ => ?_⟩
+  obtain ⟨Cev, Nev, HE⟩ := HE (A+1) (by linarith) C₁ C₂ hC₁
+  obtain ⟨c₀, hc₀, HB⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
+  obtain ⟨Cσ, NB, HB⟩ := HB (σ/2) hs (A+1) (by linarith)
+  let Cr := |Cd| / Cb * |Cσ|
+  let Cv := |Cev|
+  let Cw := 2 * Bf * (Cr + Cl * Cv)
+  have hCr : 0 ≤ Cr := by dsimp [Cr]; positivity
+  have hCv : 0 ≤ Cv := by dsimp [Cv]; positivity
+  have hBf : 0 < Bf := Real.exp_pos _
+  have hCw : 0 ≤ Cw := by dsimp [Cw]; positivity
+  let CA := Kχ * (4 + 4*Cw)
+  refine ⟨CA, max (max (max Nev NB) (max Nd NW)) (max Nlog 2), fun f φ N Kε hS hN t ht => ?_⟩
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hNev, hNB⟩, hNd, hNW'⟩, hNlog', hN2⟩ := hN
+  have hN1 : 1 ≤ N := by omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hn3 : 3 ≤ Real.log N := (Real.le_log_iff_exp_le hNpos).2
+    (hNlog.trans (by exact_mod_cast hNlog'))
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
+  have hE := HE f φ N Kε hS hNev t ht
+  have hB := HB f φ hLS N hNB t ht
+  unfold ParamExceptionalAt at hB
+  refine each_paramExc_union hD.β_mem hD.κ_mem.1 hN1 ?_ hE hB
+  intro Z hZ
+  by_contra hZ'
+  have hgE : ∀ ev : Fin N → Pos, e.ResidualEq N t Z ev →
+        (∀ i, ‖ev i‖ ≤ Cev * lScale N ^ (σ/2) * M1Long β N) ∧
+        (∀ i, ‖ev i‖ ≤ Cev * e.qLab Cb N t Z i) ∧
+        (∀ i, ‖e.Rstar N t Z ev i‖ ≤
+          Cev * ∑ k ∈ Finset.univ.erase i, e.Jik Cb N t (Z i) (Z k) *
+            (e.qLab Cb N t Z i + e.qLab Cb N t Z k)) := by
+    by_contra hh
+    exact hZ' (Or.inl ⟨hZ.1, hh⟩)
+  have hgB : ∀ i, e.Bi Cb N t Z i ≤ Cσ * lScale N ^ (σ/2) * (mLong β κ N * M1Long β N) := by
+    by_contra hh
+    exact hZ' (Or.inr ⟨hZ.1, fun h => hh h.1⟩)
+  apply hZ.2
+  intro ev hev i
+  let m := mLong β κ N
+  let τ := tauLong β κ N
+  let ε := cutoffScale β N
+  let r := r0Long β κ N
+  let Lh := lScale N ^ (σ/2)
+  let Ls := lScale N ^ σ
+  let M₁ := M1Long β N
+  let Wh := τ * Real.log N ^ 2
+  let D := Cw * Ls * M₁
+  let BW := m⁻¹ + 2 * D * (m/ε + τ/r)
+  let EW := (r⁻¹ + ((N:ℝ)*m*AStarLong β κ N)⁻¹ * (ε^2)⁻¹) * Real.exp (-(Real.log N ^ 2))
+  have hm : 0 < m := mLong_pos' _ _ hN1
+  have hτ : 0 < τ := pg_tau_pos _ _ hN1
+  have hε : 0 < ε := pg_cutoff_pos _ hN1
+  have hr : 0 < r := Real.rpow_pos_of_pos (mul_pos hNpos hτ) _
+  have hApos := AStarLong_pos' β κ hN1
+  have hD₀ : 0 < D0Long κ N := Real.rpow_pos_of_pos (pg_lScale_pos hN1) _
+  have hL : 0 < lScale N := pg_lScale_pos hN1
+  have hLh : 0 ≤ Lh := capAux_lScale_rpow_nonneg _ _
+  have hLs : 1 ≤ Ls := Real.one_le_rpow (lScale_one_le hN1) hσ.le
+  have hLsh : Lh ≤ Ls := Real.rpow_le_rpow_of_exponent_le (lScale_one_le hN1) (by linarith)
+  have hLL : Lh*Lh = Ls := by dsimp [Lh,Ls]; rw [← Real.rpow_add hL]; congr 1; ring
+  have hM : 0 ≤ M₁ := capAux_lScale_rpow_nonneg _ _
+  have hDpos : 0 ≤ D := by dsimp [D]; positivity
+  have hsAB : -(1:ℝ) ≤ T+1 := by linarith [hD.T_pos]
+  have hF : ∀ t' ∈ Icc (-1 : ℝ) (T+1), ∀ x, ‖fderiv ℝ (selfField e.ω e.f t') x‖ ≤ F' :=
+    fun t' ht' x => ((HF f hS.sol hS.init φ hS.char).fderiv_field_le t' ht' x).trans (le_max_left _ _)
+  have htn : t ∈ Icc (-1 : ℝ) (T+1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hW : 2 * Wh ≤ 1 := by dsimp [Wh,τ]; linarith [hNW N hNW']
+  have hwχ : ∀ x, |deriv e.χ x| ≤ Kχ := fun x => by
+    rw [← Real.norm_eq_abs]
+    exact norm_deriv_le_of_lip' hKχ (Eventually.of_forall fun y => by
+      simpa only [Real.norm_eq_abs] using hχ y x)
+  have heV (j : Fin N) : ‖ev j‖ ≤ Cv * Lh * M₁ :=
+    ((hgE ev hev).1 j).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self _) hLh) hM)
+  have hdR (j : Fin N) : ‖e.dRow N t Z j‖ ≤ Cr * Lh * (m * M₁) := by
+    have hDom (u v : Phase) : ‖e.dik N t u v‖ ≤ (|Cd| / Cb) * e.Bik Cb N t u v := by
+      have hh := (Hd f φ hLS N hNd Kε hS.kernel t ht u v).1
+      have hB0 := PairEnv.Bik_nonneg e hCb.le (N := N) hm.le t u v
+      have hAux : ‖e.dik N t u v‖ + m * ‖e.Aik N t u v‖ ≤ e.sctx.bPair Cd ε N m t u v := hh
+      rw [e.each_bPair_rescale hCb.ne' Cd N t u v] at hAux
+      exact (le_add_of_nonneg_right (by positivity : 0 ≤ m * ‖e.Aik N t u v‖)).trans
+        (hAux.trans (mul_le_mul_of_nonneg_right
+          (div_le_div_of_nonneg_right (le_abs_self Cd) hCb.le) hB0))
+    have hsum : ‖e.dRow N t Z j‖ ≤ (|Cd| / Cb) * e.Bi Cb N t Z j := by
+      change ‖∑ k ∈ Finset.univ.erase j, e.dik N t (Z j) (Z k)‖ ≤
+        (|Cd| / Cb) * ∑ k ∈ Finset.univ.erase j, e.Bik Cb N t (Z j) (Z k)
+      rw [Finset.mul_sum]
+      exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => hDom _ _)
+    refine hsum.trans ((mul_le_mul_of_nonneg_left (hgB j) (by positivity)).trans ?_)
+    have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (le_abs_self Cσ) hLh) (mul_nonneg hm.le hM)
+    exact (mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ |Cd|/Cb)).trans_eq (by dsimp [Cr]; ring)
+  have hpair (j : Fin N) : ∃ d : ℝ, HasDerivAt (fun s =>
+      e.Hvis N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j) +
+      e.Zstar N (t+s) (e.wdAffine t Z ev s i) (e.wdAffine t Z ev s j)) d 0 ∧
+      |d| ≤ EW + BW * (e.Hvis N t (Z i) (Z j) + e.Zstar N t (Z i) (Z j)) := by
+    let δ : ℝ := 1/2
+    let ρ := ‖Z i‖ + ‖Z j‖ + ‖e.shiftedVel N t Z ev i‖ + ‖e.shiftedVel N t Z ev j‖ + 1
+    have hρ (k : Fin N) (s : ℝ) (hs : |s| ≤ δ) :
+        ‖e.wdAffine t Z ev s k‖ ≤ ‖Z k‖ + ‖e.shiftedVel N t Z ev k‖ := by
+      change ‖Z k + s • e.shiftedVel N t Z ev k‖ ≤ _
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, Real.norm_eq_abs]
+      have h := mul_le_of_le_one_left (norm_nonneg (e.shiftedVel N t Z ev k))
+        (show |s| ≤ 1 by dsimp [δ] at hs; linarith)
+      linarith
+    have hρi : ∀ s, |s| ≤ δ → ‖e.wdAffine t Z ev s i‖ < ρ := fun s hs => by
+      have := hρ i s hs; dsimp [ρ]; linarith [norm_nonneg (Z j), norm_nonneg (e.shiftedVel N t Z ev j)]
+    have hρj : ∀ s, |s| ≤ δ → ‖e.wdAffine t Z ev s j‖ < ρ := fun s hs => by
+      have := hρ j s hs; dsimp [ρ]; linarith [norm_nonneg (Z i), norm_nonneg (e.shiftedVel N t Z ev i)]
+    obtain ⟨hC1, -⟩ := charC1Data_of_fderiv_bound hS.sol hS.char hsAB hF ρ
+    have hDwind (l : ℝ) (hl : l = m ∨ l = τ)
+        (s : ℝ) (hs : s ∈ Icc (-(l * Real.log N ^ 2)) (l * Real.log N ^ 2)) :
+        ‖((fderiv ℝ (e.φ (t+s) t) (Z i) (-e.dRow N t Z i, ev i)).1 -
+          (fderiv ℝ (e.φ (t+s) t) (Z j) (-e.dRow N t Z j, ev j)).1)‖ ≤ D*l := by
+      obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
+      have hml : m ≤ l := by
+        rcases hl with h | h
+        · exact le_of_eq h.symm
+        · rw [h]
+          exact mLong_le_tauLong hD.β_mem hD.κ_mem.1 hN1
+      have hwl : l * Real.log N ^ 2 ≤ Wh := mul_le_mul_of_nonneg_right hlτ (sq_nonneg _)
+      have hsW : |s| ≤ l * Real.log N ^ 2 := abs_le.mpr hs
+      have htS : t+s ∈ Icc (-1 : ℝ) (T+1) := ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
+      have hshort : |t+s-t| ≤ T+2 := by rw [add_sub_cancel_left]; linarith [hD.T_pos]
+      have hfv : Real.exp ((1+F') * |t+s-t|) ≤ Bf :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hshort (by dsimp [F']; positivity))
+      have hSingle (k : Fin N) : ‖(fderiv ℝ (e.φ (t+s) t) (Z k) (-e.dRow N t Z k, ev k)).1‖ ≤
+          Bf * (Cr + Cl * Cv) * (Ls * M₁) * l := by
+        have h := longFlow_position_mixed_le hS.sol hS.char hsAB hF htS htn (Z k)
+          (-e.dRow N t Z k) (ev k)
+        rw [norm_neg, add_sub_cancel_left] at h
+        have hE : Real.exp ((1+F')*(T+1-(-1))) = Bf := by congr 1; ring
+        rw [hE] at h
+        have hposTerm : Bf * ‖e.dRow N t Z k‖ ≤ Bf * Cr * (Ls*M₁) * l := by
+          refine (mul_le_mul_of_nonneg_left (hdR k) hBf.le).trans ?_
+          have hA := mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_right (mul_le_mul hLsh hml hm.le (by linarith)) hM)
+            (show 0 ≤ Bf * Cr by positivity)
+          linarith
+        have hvelTerm : |s| * Real.exp ((1+F')*|s|) * ‖ev k‖ ≤ Bf * (Cl*Cv) * (Ls*M₁) * l := by
+          have h1 := mul_le_mul hsW (by simpa only [add_sub_cancel_left] using hfv)
+            (Real.exp_pos _).le (show 0 ≤ l * Real.log N^2 by positivity)
+          have h2 := mul_le_mul h1 (heV k) (norm_nonneg _) (by positivity : 0 ≤ l * Real.log N ^ 2 * Bf)
+          have h3 := mul_le_mul_of_nonneg_left (hlog N hN1)
+            (show 0 ≤ l * Bf * (Cv * Lh * M₁) by positivity)
+          rw [← hLL]
+          linarith
+        exact h.trans ((add_le_add hposTerm hvelTerm).trans_eq (by ring))
+      refine (norm_sub_le _ _).trans ((add_le_add (hSingle i) (hSingle j)).trans_eq ?_)
+      dsimp [D,Cw]; ring
+    exact e.wdPair_deriv hS.sol hS.char hN1 hC1 (show 0 < δ by norm_num) hD.β_mem hD.κ_mem.1
+      (by dsimp [δ]; linarith [ht.1]) (by dsimp [δ]; linarith [ht.2])
+      Z ev i j hρi hρj hDpos hDwind
+  choose d hd hb using hpair
+  have hmain := e.wdAbs_of_pairDeriv hD.profile t Z ev i hKχ hwχ
+    (show 0 ≤ BW from by dsimp [BW]; positivity) (show 0 ≤ EW from by dsimp [EW]; positivity)
+    hD₀ d (fun j _ => hd j) (fun j _ => hb j)
+  refine hmain.trans (mul_le_mul_of_nonneg_left (add_le_add (wd_endpoint_bound hD.β_mem hD.κ_mem hN1 hn3) le_rfl) hKχ |>.trans ?_)
+  have hm1 : m ≤ 1 := (mLong_le_tauLong hD.β_mem hD.κ_mem.1 hN1).trans (pg_tau_le_one hD.β_mem hD.κ_mem.1 hN1)
+  have hmI : 1 ≤ m⁻¹ := (one_le_inv₀ hm).mpr hm1
+  have h1 : 1 ≤ Ls * m⁻¹ := le_trans hmI (le_mul_of_one_le_left (inv_nonneg.mpr hm.le) hLs)
+  have h2 : m⁻¹ ≤ Ls*m⁻¹ := le_mul_of_one_le_left (inv_nonneg.mpr hm.le) hLs
+  have h3 : 0 ≤ m*M₁/ε + τ*M₁/r := by positivity
+  change Kχ * (2 + 2*BW) ≤ CA * Ls * (m⁻¹ + m*M₁/ε + τ*M₁/r)
+  change Kχ * (2 + 2*(m⁻¹ + 2*(Cw*Ls*M₁)*(m/ε+τ/r))) ≤
+    Kχ * (4+4*Cw) * Ls * (m⁻¹ + m*M₁/ε + τ*M₁/r)
+  let Q := m*M₁/ε + τ*M₁/r
+  have Hleft : 2 + 2*(m⁻¹ + 2*(Cw*Ls*M₁)*(m/ε+τ/r)) =
+      (2 + 2*m⁻¹) + 4*Cw*Ls*Q := by dsimp [Q]; ring
+  have Hright : (4+4*Cw) * Ls * (m⁻¹ + m*M₁/ε + τ*M₁/r) =
+      4*(Ls*m⁻¹) + 4*Cw*Ls*Q + (4*Ls*Q + 4*Cw*Ls*m⁻¹) := by dsimp [Q]; ring
+  have h4 : 0 ≤ 4*Ls*Q + 4*Cw*Ls*m⁻¹ := by
+    have hQ : 0 ≤ Q := h3
+    positivity
+  have h5 : 2 + 2*m⁻¹ ≤ 4*(Ls*m⁻¹) := by linarith
+  have hh : 2 + 2*(m⁻¹ + 2*(Cw*Ls*M₁)*(m/ε+τ/r)) ≤
+      (4+4*Cw) * Ls * (m⁻¹ + m*M₁/ε + τ*M₁/r) := by
+    rw [Hleft, Hright]
+    exact (add_le_add h5 le_rfl).trans (le_add_of_nonneg_right h4)
+  exact (mul_le_mul_of_nonneg_left hh hKχ).trans_eq (by ring)
 
 /-- `K^τ` of the environment is odd (as `PairEnv.comm_Ktau_neg`, which lives downstream). -/
 theorem PairEnv.wdLeaf_Ktau_neg (e : PairEnv) {ε C₀ : ℝ} (hK : IsCutoffKernel e.ω ε C₀ e.Kε)
