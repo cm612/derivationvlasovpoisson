@@ -6,6 +6,7 @@ public import CoulombCutoff.Short.S4Average.AssemblyFlowAux
 public import CoulombCutoff.Long.S4Pair.MeasAuxLipAe
 public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S4Pair.ADiffTl
+public import CoulombCutoff.Long.S4Pair.ADiffHelpers
 public import CoulombCutoff.Long.S4Pair.TaylorAux
 
 /-!

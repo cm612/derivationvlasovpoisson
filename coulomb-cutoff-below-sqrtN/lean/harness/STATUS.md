@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 36 open sorry declarations, 3964 proved, 414 files
+Counts: 36 open sorry declarations, 3986 proved, 415 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## Checkpoint: 21 December 2026
@@ -54,6 +54,11 @@ track direct source placeholders, not transitive axiom dependencies.
   standard axioms as stated, using moving-window differentiation and an
   endpoint bound integrated into the fixed-time event. Together with the
   row estimate and scale gap this closes the weight-derivative subassembly.
+- `ADiffHelpers` contains checked co-moving parameter increment and shifted
+  acceleration bounds through the cutoff transition, without bounded absolute
+  velocities. The constants still need polynomial specialization and the
+  full correction derivative requires its own bound. `adiff_path_bound`
+  therefore remains open.
 - The unused `vp_solution_unique_on` is stated for arbitrary solutions in a
   weaker class than the available weighted-data uniqueness result. It is
   not used by the scoped rev4 audit; no general uniqueness claim is made here.
@@ -131,7 +136,7 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.2.4 |  | disjoint_corollary_coinciding | CoulombCutoff/Long/S2Law/Disjoint.lean:208 | M | SKELETON | L0 | 0 |  |  |
 | B.2.4 |  | tree_incident_sum_le | CoulombCutoff/Long/S2Law/Disjoint.lean:242 | M | SKELETON | L0 | 0 |  |  |
 | B.2.3 |  | remark7_holds | CoulombCutoff/Long/S2Law/Remark7.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:380 | M | SKELETON | L0 | 0 |  |  |
+| B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:381 | M | SKELETON | L0 | 0 |  |  |
 |  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
 | B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:76 | H | SKELETON | L0 | 0 |  |  |
 | B.5.6 |  | low_mid_sum | CoulombCutoff/Long/S5Paths/LowMid.lean:417 | H | SKELETON | L0 | 0 |  |  |
