@@ -3,6 +3,11 @@ module
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverageTransfer
 public import CoulombCutoff.Long.S4Pair.ShortAverageDeterministic
+public import CoulombCutoff.Long.S4Pair.ShortAverageShell
+public import CoulombCutoff.Long.S4Pair.ShortAveragePairCost
+public import CoulombCutoff.Long.S4Pair.ShortAverageFar
+public import CoulombCutoff.Long.S4Pair.ShortAverageVerySlow
+public import CoulombCutoff.Long.S4Pair.ShortAverageAssemblyAux
 
 /-!
 # rev3 §4.7: the short average in time, `∫ R ≪ p` (node B.4.14)
@@ -25,9 +30,8 @@ chosen before `f`, `N`, `K_ε`.  `Z̃(t) = tl(t, Φ_t Z₀)` for the map `tl` of
 evaluated at the original variables), `e_i(t) = eVelPath`, `𝒢(t) = 𝒢fun t Z̃(t)` for any function
 `𝒢fun` returning maximal row-good sets with measurable membership sets (as `goodSet_maximal`,
 B.4.10, provides).  The time integral is the lower Lebesgue integral of `R ≥ 0` over `[0, t_*]`,
-so no junk value can make the bound vacuous (G25).  The continuation of the trajectories after
-`t_*` by the Vlasov characteristics (L1453) is not needed in this form (the statement only
-integrates up to `t_*`).
+so no junk value can make the bound vacuous (G25).  The statement only integrates up to `t_*`. The proof uses the Vlasov continuation after `t_*`
+(L1453) for the short inner windows that begin just before the stopping time.
 Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D19; `N ≥ N₀` (for smaller `N` Proposition 5 is
 satisfied with `R = 0`); the integral is a lower Lebesgue integral (equal to the Bochner integral
 when `R` is integrable along the path, B.4.15).
