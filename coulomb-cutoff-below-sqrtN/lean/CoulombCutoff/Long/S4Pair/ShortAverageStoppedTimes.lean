@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.ShortAverageTransfer
 public import CoulombCutoff.Long.S4Pair.ShortAverageAssemblyAux
+public import CoulombCutoff.Long.S4Pair.RAbs
 public import CoulombCutoff.Long.S2Law.DeductionAux4
 public import CoulombCutoff.Long.S3Shift.ExpLinear
 public import CoulombCutoff.Long.S4Pair.CapAux
@@ -240,5 +241,105 @@ theorem shortAvg_medium_pair_window {c : AvgCtx} {X V : ℝ → Pos} (u : Pos)
     measurableSet_Icc.inter (isClosed_le hc.norm continuous_const).measurableSet
   exact (hdom t ht).trans (mul_le_mul' le_rfl
     (shortAvg_visitTime_le_window he (z t) (z' t) (htravel t ht h)))
+
+/-- The counting estimate needed for shell costs is sharper than the polynomial
+bound sufficient for the block-start probability union. -/
+theorem shortAvgBlockIndices_card_sharp {T h : ℝ} (hT : 0 ≤ T) (hh : 0 < h) (hh1 : h ≤ 1) :
+    ((shortAvgBlockIndices T h).card : ℝ) ≤ (T+1)/h := by
+  have hh' : 1 ≤ 1/h := (le_div_iff₀ hh).2 (by simpa using hh1)
+  rw [shortAvgBlockIndices, Finset.card_range, Nat.cast_add, Nat.cast_one, add_div]
+  linarith [Nat.floor_le (div_nonneg hT hh.le)]
+
+/-- The contribution of (O(p^2)) pairs per block, each costing (O(L^σ/(Nr))),
+sums over shells and blocks with a uniform power saving for (σ<1/4). -/
+theorem shortAvg_retained_budget {β κ T C σ : ℝ} (hβ : β ≤ 14/25)
+    (hκ : κ < 1/100000) (hT : 0 ≤ T) (hC : 0 ≤ C) {N : ℕ} (hN : 1 ≤ N) (K : ℕ) :
+    let h := lScale N^(-(13 : ℝ))
+    ((shortAvgBlockIndices T h).card : ℝ) *
+        (C * lScale N^σ * pLong β κ N^2 / (N : ℝ)) *
+        (∑ k ∈ Finset.range (K+1), (shellScaleLong β N k)⁻¹) ≤
+      2*C*(T+1)*lScale N^(σ-1/4)*pLong β κ N := by
+  intro h
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have hL1 : 1 ≤ lScale N := lScale_one_le hN
+  have hL0 : 0 < lScale N := zero_lt_one.trans_le hL1
+  have hh0 : 0 < h := Real.rpow_pos_of_pos hL0 _
+  have hh1 : h ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hL1 (by norm_num)
+  have heps : 0 < cutoffScale β N := capAux_cutoffScale_pos β hN
+  have hcards := shortAvgBlockIndices_card_sharp hT hh0 hh1
+  have hshell := rabs_shell_inv_sum_le β hN K
+  have hshell0 : 0 ≤ ∑ k ∈ Finset.range (K+1), (shellScaleLong β N k)⁻¹ :=
+    Finset.sum_nonneg fun k _ => (inv_pos.mpr (shellScaleLong_pos β hN k)).le
+  have hpow := shortAvg_retained_block_scale hβ hκ hN
+  have hp0 : 0 ≤ pLong β κ N := Real.rpow_nonneg hL0.le _
+  have hT1 : 0 ≤ T+1 := by linarith
+  calc _ ≤ (T+1)/h * (C * lScale N^σ * pLong β κ N^2 / (N : ℝ)) *
+          (2*(cutoffScale β N)⁻¹) := by
+        gcongr
+    _ = 2*C*(T+1) * (lScale N^σ *
+          (pLong β κ N / ((N : ℝ)*h*cutoffScale β N))) * pLong β κ N := by
+        field_simp
+        <;> ring
+    _ ≤ 2*C*(T+1) * (lScale N^σ * lScale N^(-(1/4 : ℝ))) * pLong β κ N := by
+        gcongr
+    _ = _ := by rw [← Real.rpow_add hL0, sub_eq_add_neg]
+
+/-- The window length fits inside the block with a full power of (L) to spare.
+The block-start position and speed errors also fit strictly inside their
+respective close-radius and moderate-speed thresholds. -/
+theorem shortAvg_block_geometry_scales {β κ : ℝ} (hβ : β ≤ 14/25)
+    (hκ : 0 ≤ κ) {N : ℕ} (hN : 1 ≤ N) :
+    let h := lScale N^(-(13 : ℝ))
+    mLong β κ N ≤ lScale N^(-(14 : ℝ)) ∧ mLong β κ N ≤ h ∧
+    h * etaScale β N ≤ lScale N^(-(22 : ℝ)) ∧
+    etaScale β N + h ≤ 2*lScale N^(-(9 : ℝ)) := by
+  intro h
+  obtain ⟨hL0,hL1,-,-,hlogη,-⟩ := largecost_logs β κ hN
+  have hn : (0 : ℝ) < N := by exact_mod_cast hN
+  have hη0 : 0 < etaScale β N := by unfold etaScale cutoffScale; positivity
+  have hη : etaScale β N = lScale N ^ (-(21*(1-β))) :=
+    (Real.log_injOn_pos hη0 (Real.rpow_pos_of_pos hL0 _))
+      (hlogη.trans (Real.log_rpow hL0 _).symm)
+  have he : 14 ≤ eExp β κ := by
+    unfold eExp eZero aStar
+    by_cases hY : yExp β ≤ 7/3
+    · have h := le_max_left (21 - 3*((42+4*yExp β)/11)/2) ((21+3*yExp β)/2)
+      linarith
+    · have h := le_max_right (21 - 3*((42+4*yExp β)/11)/2) ((21+3*yExp β)/2)
+      linarith
+  have hm : mLong β κ N ≤ lScale N^(-(14 : ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  refine ⟨hm, hm.trans (Real.rpow_le_rpow_of_exponent_le hL1 (by norm_num)), ?_, ?_⟩
+  · rw [hη]
+    change lScale N^(-(13 : ℝ)) * lScale N^(-(21*(1-β))) ≤ _
+    rw [← Real.rpow_add hL0]
+    exact Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+  · rw [hη]
+    have hη' : lScale N^(-(21*(1-β))) ≤ lScale N^(-(9 : ℝ)) :=
+      Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+    have hh : h ≤ lScale N^(-(9 : ℝ)) :=
+      Real.rpow_le_rpow_of_exponent_le hL1 (by norm_num)
+    linarith
+
+/-- A representative speed picked at one contributing time controls the whole
+expanded block. A second shifted velocity measurement is allowed at another
+contributing time, without imposing any bounds on actual accelerations. -/
+theorem shortAvg_representative_speed {a b d A ε : ℝ} {V VR acc : ℝ → Pos}
+    (hVR : ∀ s ∈ Icc a b, HasDerivWithinAt VR (acc s) (Icc a b) s)
+    (hA : 0 ≤ A) (ha : ∀ s ∈ Icc a b, ‖acc s‖ ≤ A)
+    (hv : ∀ s ∈ Icc a b, ‖V s - VR s‖ ≤ d)
+    {t : ℝ} (ht : t ∈ Icc a b) (u : Pos)
+    (hstart : ‖V t-u‖ ≤ ε) (hsmall : 2*d+A*(b-a)+2*ε ≤ ‖u‖/2) :
+    (∀ s ∈ Icc a b, ‖V s-u‖ ≤ ‖u‖/2) ∧
+    (∀ s ∈ Icc a b, ∀ w : Pos, ‖w-V s‖ ≤ ε → ‖w‖ ≤ 2*‖u‖) := by
+  have he : 0 ≤ ε := (norm_nonneg _).trans hstart
+  have h0 (s : ℝ) (hs : s ∈ Icc a b) : ‖V s-u‖ ≤ 2*d + A*(b-a) + ε := by
+    rw [show V s-u = (V s-V t) + (V t-u) by abel]
+    exact (norm_add_le _ _).trans
+      (add_le_add (shortAvg_velocity_variation hVR hA ha hv hs ht) hstart)
+  refine ⟨fun s hs => (h0 s hs).trans (by linarith), fun s hs w hw => ?_⟩
+  have heq : w = (w-V s) + (V s-u) + u := by abel
+  calc ‖w‖ ≤ ‖w-V s‖ + ‖V s-u‖ + ‖u‖ := by nth_rw 1 [heq]; exact norm_add₃_le
+    _ ≤ _ := by linarith [h0 s hs, norm_nonneg u]
 
 end CoulombCutoff
