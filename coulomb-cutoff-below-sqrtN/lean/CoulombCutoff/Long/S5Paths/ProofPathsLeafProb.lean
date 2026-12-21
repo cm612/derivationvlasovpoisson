@@ -14,6 +14,9 @@ public import CoulombCutoff.Long.S5Paths.PartnerTailAux
 public import CoulombCutoff.Long.S5Paths.FarImpulseRegularAux
 public import CoulombCutoff.Long.S5Paths.FarImpulseMidAux
 public import CoulombCutoff.Long.S5Paths.FarImpulseScaleAux
+public import CoulombCutoff.Long.S5Paths.PathsBootstrapLocalAux
+public import CoulombCutoff.Long.S5Paths.PathsBootstrapFieldAux
+public import CoulombCutoff.Long.S5Paths.PathsBootstrapTimeAux
 
 /-!
 # rev3 §5.6-5.7: deterministic cores of three leaves of `ProofPaths` (node B.5.11)
@@ -27,8 +30,8 @@ here into
   (written out as hypotheses), the conclusion holds;
 * the union bound (proved in `ProofPaths.lean` with `leafProb_union2/3/4` and `leafProb_small_N`
   of this file).
-The deterministic cores are the sorried leaves `partner_impulse_det`, `paths_far_impulse_det`,
-`paths_bootstrap_det` (risk H; informal proofs in their docstrings).
+The deterministic cores are the declarations `partner_impulse_det`, `paths_far_impulse_det`,
+`paths_bootstrap_det` (the estimates are summarized in their docstrings).
 
 `leafGImpulse` is the absolute impulse of `G/N` (the body of `gImpulseFrom` of `ProofPaths.lean`,
 which is not visible here; the two agree by `rfl`).
@@ -715,22 +718,10 @@ def PathsFarImpulseDetStatement : Prop :=
         lScale N ^ (-(deltaPath / 8)) * etaScale β N
 
 set_option maxHeartbeats 1500000 in
-/-- rev3 L1613-1641, L1656-1669, L1688-1696 (B.5.11).  Informal proof: a label `j` outside the
-component of `i` has `d(Z_i(0), Z_j(0)) > N^{-1/5}`; up to the stops the errors are `≤ C_s η`, so by
-inverse stability every contact (`|X_i - X_j| ≤ b`) has relative speed `w ≥ c N^{-1/5} - 2C_s η ≫
-C_s η` and is a sustained approach on sub-intervals of a small length `Δ'`
-(`contact_speed_stable`; `O(1 + T/Δ')` contacts per pair).  Speeds `≥ N²`: `faster_contacts`.
-Speeds in `[U, 2U]`, `L^{-eSlow} ≤ U ≤ N²` (dyadic): on the path scales `J` (global `J = [0, T]`
-for `U ≤ R`, the local `J` otherwise) the pathcount good event bounds the number of `j` meeting
-`i` within `l` (dyadic `l ∈ [ε, b]`) by `L^{-δ} N l U H η`, each meeting costs `C/(N l U)`
-(`impulse_of_speed`, shells and ball): `C L^{-δ} H η` per `(J, U, l)`, `O(L^{-δ} η log² N)` in
-total (`Σ_J H = O(T)`).  Speeds `< L^{-eSlow}`: the initial phase distance is in
-`[L^δ η, C_m L^{-eSlow}]` (inverse stability, `w ≥ N^{-1/5}/C ≥ L^δ η`) and the reference paths
-from time `0` approach within `C_m η` (stability up to the stops), so the mid-speed good event and
-clause 3 of `impulse_of_speed` give `C Σ_W (η²/W) C_D (N η² W⁴ + log N) = O(η (L^{-0.015} +
-L^{-δ} log N))` (`low_mid_sum`/`_ext`, `N η³ ≤ L^{14.175}`).  The sum is `≤ L^{-δ/8} η` for
-`N ≥ N₀(C_D)`.  Risk: H (uses the sorried `impulse_of_speed`, `contact_speed_stable`,
-`faster_contacts`). -/
+/-- The stopped impulse from outside the initial component splits into three speed bands.
+Below the regular-speed threshold, the initial phase-distance count controls the dyadic
+sum. The regular band uses the pathcount tests on their actual global and local windows.
+Above the upper grid endpoint, the uniform pair bound and the number of labels suffice. -/
 theorem paths_far_impulse_det : PathsFarImpulseDetStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ _hB hCs hΔ
   have hT := hD.T_pos
@@ -950,24 +941,231 @@ def PathsBootstrapDetStatement : Prop :=
         lScale N ^ (-(deltaPath / 8)) * etaScale β N) →
     ∀ i : Fin N, phaseDist (Φ ts Z₀ i) (φ ts 0 (Z₀ i)) ≤ Cs / 2 * etaScale β N
 
-/-- rev3 L1610-1626, L1920-1940 (B.5.11).  Informal proof: `C'_{m_D}` from `GroupMotionStatement`
-for `r ≤ m_D` and the force constant of `IsCutoffKernel`; `Δ` small and `C_*` large with
-`(1 + C'_{m_D})(Δ + 1/C_*) < 1/4` and `Δ` below the `Δ₀` of `contact_speed_stable`
-(`Λ = ‖∇E‖_∞`, `vp_bounds_long`); `C_s = 2 C_* 2^{⌈T/Δ⌉}`.  Induction on the intervals
-`[aΔ, (a+1)Δ] ∩ [0, ts]` with `η_a = C_* 2^a η`: at the start of interval `a` the errors are
-`< η_a/2`; form groups by joining initial marks within `200 L_T η_a` (inside components of
-`initialGraph Z₀ N^{-1/5}`, `200 L_T η_a ≤ N^{-1/5}` for large `N`, so `≤ m_D` members).  External
-accelerations of a group: the far field (`FarFieldKernelStatement` bounds the error everywhere by
-`C`, the exceptional time set is `≤ C' e^{-c'𝒫}`, so its time integral is
-`O(Δ L^{-eFar}) + o(η) = o(η)`), the `G/N` impulse from outside the component (`≤ L^{-δ/8} η`)
-and from the other groups of the component (`≤ m_D` labels at speed `≥ 100 η_a` at contacts,
-clause 4 of `impulse_of_speed`: `C_{m_D} η²/η_a`).  Lemma `group` bounds the velocity error
-increase by `C'_{m_D}(Δ η_a + η) + o(η)`, the position error increases by `≤ Δ η_a`, so the error
-stays `< 3η_a/4 + o(η) < η_a` on interval `a` and is `< η_{a+1}/2` at its end; hence
-`≤ C_* 2^{⌈T/Δ⌉} η = C_s η / 2` at `ts` for `N ≥ N₀`.  Risk: H (uses `GroupMotionStatement`,
-`FarFieldKernelStatement` and the sorried `impulse_of_speed`, `contact_speed_stable`). -/
+set_option maxHeartbeats 1500000 in
+/-- On each clipped time window, small groups at the current error scale obey the
+group motion estimate. The far-field error and exterior near-force impulses have small
+integrals. A local first-hitting argument gives a strict improvement, and the doubling
+schedule propagates that improvement to the final stopped time. -/
 theorem paths_bootstrap_det (hg : GroupMotionStatement) (hfk : FarFieldKernelStatement) :
     PathsBootstrapDetStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B _hB m
+  have hT := hD.T_pos
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  obtain ⟨Lf, α, hBounds⟩ := vp_bounds_long ω hD.ω_mem T hT W n fin hD.datum
+  obtain ⟨Kfar, Nf, hKfar⟩ := hfk ω T β c C₀ κ χ W n fin ϕ Cg hD 1 zero_lt_one
+  obtain ⟨K, hK0, hGroup⟩ := pathsBootstrap_group_uniform hg (4 * max 1 |C₀|) m
+  let Λ := |Lf|
+  let Lip := max Λ 1
+  have hL : 1 ≤ Lip := le_max_right _ _
+  have hΛ : 0 ≤ Λ := abs_nonneg _
+  let M := (m : ℝ)
+  let Kimp := (⌈T / partnerWindowLength Λ Lip⌉₊ : ℝ) * (16 * max 1 |C₀|)
+  let K₀ := K + (2 * K + 1) * M * (2 + M * Kimp)
+  let K₁ := 1 + (2 * K + 1) * M * (Λ * (1 + 256 * Lip^2 * M))
+  have hK₀ : 0 ≤ K₀ := by dsimp [K₀, M, Kimp]; positivity
+  have hK₁ : 0 < K₁ := by dsimp [K₁, M]; positivity
+  let A₀ := 8 * K₀ + 1
+  let Δ := 1 / (8 * K₁)
+  have hA₀ : 0 < A₀ := by dsimp [A₀]; positivity
+  have hA₁ : 1 ≤ A₀ := by dsimp [A₀]; linarith
+  have hΔ : 0 < Δ := by dsimp [Δ]; positivity
+  let nT := ⌈T / Δ⌉₊
+  let Cs := 2 * A₀ * (2 : ℝ)^nT
+  have hCs : 0 < Cs := by dsimp [Cs]; positivity
+  refine ⟨Cs, hCs, fun c' C' CF hc' => ?_⟩
+  let Dfar := T * max CF 0
+  let Efar := (|Kfar| + Λ) * max C' 0
+  obtain ⟨N₁, hn₁⟩ := pathsBootstrap_field_budget hD.β_mem Dfar Efar
+    (by dsimp [Dfar]; positivity) (by dsimp [Efar]; positivity) hc'
+  obtain ⟨N₂, hn₂⟩ := farImpulse_graph_margin hD.β_mem (128 * Lip * (A₀ * (2 : ℝ)^nT))
+  refine ⟨max Nf (max N₁ N₂), ?_⟩
+  intro f φ N Kε hS hN₀ Φ hΦ Z₀ ts hts _hstop hcap hbad hout
+  let pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+  let L := lScale N
+  let η := etaScale β N
+  let b := (rangeOf β).bsc N
+  let ρ := (N : ℝ) ^ (-(1 / 5 : ℝ))
+  have hN := hS.two_le
+  have hNp : 0 < N := by omega
+  have hn : (0 : ℝ) < N := by exact_mod_cast hNp
+  have hLl : 1 < L := one_lt_lScale hN
+  have hL0 : 0 < L := by linarith
+  have hη : 0 < η := by dsimp [η, etaScale, cutoffScale]; positivity
+  obtain ⟨_, hεb, hbη, _, _, _, _, _, _, _, _⟩ := farImpulse_scale_data hD.β_mem hN
+  have hb : 0 < b := (Real.rpow_pos_of_pos hn (-β)).trans_le hεb
+  have hbd : b = L ^ (-(12.5 : ℝ)) := by
+    have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
+      unfold rangeOf
+      split_ifs <;> simp
+    rcases hr with h | h <;> unfold b PathRange.bsc <;> rw [h] <;> rfl
+  have hbInv : (b^2)⁻¹ = L ^ (25 : ℝ) := by
+    rw [hbd, ← Real.rpow_mul_natCast hL0.le, ← Real.rpow_neg hL0.le]
+    congr 1 <;> norm_num
+  have hVB := hBounds f hS.sol hS.init φ hS.char
+  have hLip : ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ u ∈ Set.Icc (-1 : ℝ) (T + 1),
+      ∀ z z' : Phase, ‖φ t u z - φ t u z'‖ ≤ Lip * ‖z - z'‖ := by
+    intro t ht u hu z z'
+    have hfl := hVB.flow_bounds t ht u hu
+    have hd : Differentiable ℝ (φ t u) := hfl.1.differentiable (by norm_num)
+    have h := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := φ t u) (s := Set.univ)
+      (x := z') (y := z) (fun x _ => hd x) (fun x _ => (hfl.2 x).1) convex_univ
+      (Set.mem_univ _) (Set.mem_univ _)
+    refine h.trans ?_
+    rw [norm_sub_rev z z']
+    exact mul_le_mul_of_nonneg_right ((le_abs_self Lf).trans (le_max_left _ _)) (norm_nonneg _)
+  have hfield : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x y : Pos,
+      ‖selfField ω f t x - selfField ω f t y‖ ≤ Λ * ‖x - y‖ := by
+    intro t ht x y
+    have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hd : Differentiable ℝ (selfField ω f t) :=
+      (hVB.field_contDiff t hmem).differentiable (by norm_num)
+    exact Convex.norm_image_sub_le_of_norm_fderiv_le (f := selfField ω f t)
+      (s := Set.univ) (C := Λ) (fun x _ => hd x)
+      (fun x _ => (hVB.fderiv_field_le t hmem x).trans (le_abs_self Lf))
+      convex_univ (Set.mem_univ _) (Set.mem_univ _)
+  let d := max CF 0 * L ^ (-(rangeOf β).eFar)
+  let Bad := {s ∈ Set.Icc (0 : ℝ) ts | ∃ j, d < farError ω f χ Kε b s (Φ s Z₀) j}
+  let Ubad := (|Kfar| + Λ) * L ^ (25 : ℝ)
+  have hd : 0 ≤ d := by dsimp [d]; exact mul_nonneg (le_max_right _ _) (Real.rpow_nonneg hL0.le _)
+  have hUbad : 0 ≤ Ubad := by dsimp [Ubad]; positivity
+  have hbad' : (volume Bad).toReal ≤ max C' 0 * Real.exp (-(c' * (rangeOf β).Pcal N)) := by
+    let B₀ := {s ∈ Set.Icc (0 : ℝ) ts | ∃ j,
+      CF * L ^ (-(rangeOf β).eFar) < farError ω f χ Kε b s (Φ s Z₀) j}
+    have hs : Bad ⊆ B₀ := by
+      intro r hr
+      obtain ⟨htr, j, hj⟩ := hr
+      exact ⟨htr, j, lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_max_left _ _)
+        (Real.rpow_nonneg hL0.le _)) hj⟩
+    have hBvol : volume B₀ ≠ ⊤ := ne_of_lt
+      ((measure_mono (show B₀ ⊆ Set.Icc (0 : ℝ) ts from fun _ hs => hs.1)).trans_lt measure_Icc_lt_top)
+    exact (measureReal_mono hs hBvol).trans (hbad.trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le))
+  have hFarPoint (j : Fin N) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) ts) :
+      farError ω f χ Kε b s (Φ s Z₀) j ≤ Ubad := by
+    have hsT : s ∈ Set.Icc (0 : ℝ) T := ⟨hs.1, hs.2.trans hts.2⟩
+    have hkernel (x : Pos) : ‖farKernelLong χ Kε b x‖ ≤ |Kfar| / b^2 :=
+      ((hKfar f φ N Kε hS (by omega) s hsT).1 x).trans
+        (div_le_div_of_nonneg_right (le_abs_self _) (sq_nonneg _))
+    have hfieldB : ‖selfField ω f s (Φ s Z₀ j).1‖ ≤ Λ :=
+      (hVB.field_le s ⟨by linarith [hs.1], by linarith [hsT.2]⟩ _).trans (le_abs_self _)
+    have hh := pathsBootstrap_far_error_bound hNp (Φ s Z₀) ω f χ Kε b s j
+      (div_nonneg (abs_nonneg _) (sq_nonneg _)) hkernel hfieldB
+    refine hh.trans ?_
+    dsimp [Ubad]
+    rw [div_eq_mul_inv, hbInv, add_mul]
+    exact add_le_add le_rfl (le_mul_of_one_le_right hΛ (Real.one_le_rpow hLl.le (by norm_num)))
+  have hfar (a t : ℝ) (ha : 0 ≤ a) (hat : a ≤ t) (ht : t ≤ ts) (j : Fin N) :
+      (∫ s in a..t, farError ω f χ Kε b s (Φ s Z₀) j) ≤ η := by
+    have hh := pathsBootstrap_far_integral hS.sol hD.profile hS.kernel hΦ Z₀ b
+      ha hat ht hd hUbad j (hFarPoint j)
+    change _ ≤ (t-a)*d + Ubad * (volume Bad).toReal at hh
+    refine hh.trans ?_
+    calc
+      _ ≤ T * d + Ubad * (max C' 0 * Real.exp (-(c' * (rangeOf β).Pcal N))) :=
+        add_le_add (mul_le_mul_of_nonneg_right (by linarith [hts.2]) hd)
+          (mul_le_mul_of_nonneg_left hbad' hUbad)
+      _ = Dfar * L ^ (-(rangeOf β).eFar) +
+          Efar * L ^ (25 : ℝ) * Real.exp (-(c' * (rangeOf β).Pcal N)) := by
+        dsimp only [d, Ubad, Dfar, Efar]
+        ring
+      _ ≤ _ := hn₁ N (by omega)
+  have hout' (j : Fin N) :
+      (∫ s in (0 : ℝ)..ts, ∑ k ∈ Finset.univ.filter (fun k => ¬ (initialGraph Z₀ ρ).Reachable j k),
+        pathsBootstrapAbsNear χ Kε b (Φ s Z₀) j k) ≤ η := by
+    let D := Finset.univ.filter (fun k => ¬ (initialGraph Z₀ ρ).Reachable j k)
+    have hD₀ : j ∉ D := by
+      intro hj
+      exact ((Finset.mem_filter.mp hj).2) (by rfl)
+    have he : D.erase j = D := Finset.erase_eq_of_notMem hD₀
+    have hh := hout j
+    change (∫ s in (0 : ℝ)..ts, ∑ k ∈ D.erase j, pathsBootstrapAbsNear χ Kε b (Φ s Z₀) j k) ≤
+      L ^ (-(deltaPath / 8)) * η at hh
+    rw [he] at hh
+    exact hh.trans (mul_le_of_le_one_left hη.le
+      (Real.rpow_le_one_of_one_le_of_nonpos hLl.le (by norm_num [deltaPath])))
+  let err (i : Fin N) (s : ℝ) := phaseDist (Φ s Z₀ i) (φ s 0 (Z₀ i))
+  have hem : (Finset.univ : Finset (Fin N)).Nonempty :=
+    ⟨⟨0, hNp⟩, Finset.mem_univ _⟩
+  let g (s : ℝ) := Finset.univ.sup' hem (fun i : Fin N => err i s)
+  have hcont (i : Fin N) : Continuous (err i) := by
+    have h₁ : Continuous (fun s => Φ s Z₀ i) :=
+      continuous_iff_continuousAt.2 (fun s => (hasDerivAt_pi.mp (hΦ.deriv Z₀ s) i).continuousAt)
+    have h₂ : Continuous (fun s => φ s 0 (Z₀ i)) :=
+      continuous_iff_continuousAt.2 (fun s => (hS.char.deriv 0 (Z₀ i) s).continuousAt)
+    unfold err phaseDist
+    exact ((continuous_fst.comp h₁).sub (continuous_fst.comp h₂)).norm.add
+      (((continuous_snd.comp h₁).sub (continuous_snd.comp h₂)).norm)
+  have hg : Continuous g := Continuous.finset_sup'_apply hem (fun i _ => hcont i)
+  have hlg (i : Fin N) (s : ℝ) : err i s ≤ g s := Finset.le_sup' (fun j => err j s) (Finset.mem_univ _)
+  have hg0 : g 0 ≤ (A₀ * η) / 2 := by
+    apply Finset.sup'_le
+    intro i _
+    simp only [err, hΦ.zero, hS.char.self, phaseDist, sub_self, norm_zero, add_zero]
+    positivity
+  have hboot :
+      g ts ≤ (A₀ * η) * (2 : ℝ)^⌈T / Δ⌉₊ / 2 := by
+    refine pathsBootstrap_doubling hΔ (mul_pos hA₀ hη) hts hg.continuousOn hg0 ?_
+    intro k
+    dsimp only
+    intro hstart t ht hpref
+    let a := min ((k : ℝ) * Δ) ts
+    let b' := min (((k : ℝ) + 1) * Δ) ts
+    let E := (A₀ * η) * (2 : ℝ)^k
+    change g a ≤ E/2 at hstart
+    change t ∈ Set.Icc a b' at ht
+    change ∀ s ∈ Set.Icc a t, g s ≤ E at hpref
+    change g t < E
+    have hE : 0 < E := by dsimp [E]; positivity
+    by_cases hk : k ≤ nT
+    · have hEmin : A₀ * η ≤ E := le_mul_of_one_le_right (by positivity) (one_le_pow₀ (by norm_num))
+      have hηE : η ≤ E := (le_mul_of_one_le_left hη.le hA₁).trans hEmin
+      have ha : 0 ≤ a := le_min (by positivity) hts.1
+      have htts : t ≤ ts := ht.2.trans (min_le_right _ _)
+      have hwidth : t - a ≤ Δ := by
+        by_cases hh : (k : ℝ)*Δ ≤ ts
+        · have hh' := ht.2.trans (min_le_left _ _)
+          dsimp [a]
+          rw [min_eq_left hh]
+          linarith only [hh']
+        · dsimp [a]
+          rw [min_eq_right (le_of_not_ge hh)]
+          linarith only [htts, hΔ.le]
+      have hR : 128 * Lip * E ≤ ρ := by
+        have hδ : 1 ≤ L ^ deltaPath := Real.one_le_rpow hLl.le (by norm_num [deltaPath])
+        calc
+          _ ≤ 128 * Lip * ((A₀ * η) * (2 : ℝ)^nT) := by
+            dsimp only [E]
+            exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+              (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hk) (by positivity)) (by positivity)
+          _ = (128 * Lip * (A₀ * (2 : ℝ)^nT)) * η := by ring
+          _ ≤ (128 * Lip * (A₀ * (2 : ℝ)^nT)) * (L ^ deltaPath * η) :=
+            mul_le_mul_of_nonneg_left (le_mul_of_one_le_left hη.le hδ) (by positivity)
+          _ ≤ _ := hn₂ N (by omega)
+      change Finset.univ.sup' hem (fun i => err i t) < E
+      rw [Finset.sup'_lt_iff]
+      intro i _
+      have hh := pathsBootstrap_local_step pd Z₀ hS.sol hω hS.char hΦ hD.profile hΛ hL hK0 hLip hfield
+        (fun s hs j => (hlg j s).trans (hpref s hs)) ha ht.1 htts hts.2 hwidth hS.kernel hNp
+        hb hbη hηE hR hcap hout' (hfar a t ha ht.1 htts) hGroup i ((hlg i a).trans hstart)
+      change err i t ≤ E / 2 + K₀ * η + K₁ * (Δ * E) at hh
+      have h₀ : K₀ * η ≤ E / 8 := by
+        have hh₀ := mul_le_mul_of_nonneg_right (show 8 * K₀ ≤ A₀ by dsimp [A₀]; linarith) hη.le
+        linarith only [hh₀, hEmin]
+      have h₁ : K₁ * (Δ * E) = E / 8 := by dsimp [Δ]; field_simp [hK₁.ne']
+      linarith only [hh, h₀, h₁, hE]
+    · have hnk : nT ≤ k := by omega
+      have hnT : T ≤ (nT : ℝ) * Δ := by
+        exact (div_le_iff₀ hΔ).mp (Nat.le_ceil _)
+      have hclamp : a = ts := min_eq_right (hts.2.trans (hnT.trans
+        (mul_le_mul_of_nonneg_right (by exact_mod_cast hnk) hΔ.le)))
+      have ht' : t = ts := le_antisymm (ht.2.trans (min_le_right _ _)) (by simpa only [hclamp] using ht.1)
+      rw [hclamp] at hstart
+      rw [ht']
+      linarith only [hstart, hE]
+  intro i
+  exact (hlg i ts).trans (hboot.trans (by
+    change A₀ * η * (2 : ℝ)^nT / 2 ≤ Cs / 2 * η
+    dsimp [Cs]
+    nlinarith only [show 0 ≤ A₀ * η * (2 : ℝ)^nT by positivity]))
 
 end CoulombCutoff
