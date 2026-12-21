@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Setting.Data
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -52,6 +53,43 @@ theorem isLongDatum_of_decay_holder {n d₀ : ℝ} (hn : 3 < n) (hd₀ : 0 < d�
 theorem integrable_rpow_of_moment {fin : Phase → ℝ} (hnn : ∀ z, 0 ≤ fin z) (hint : Integrable fin)
     {q : ℝ} (hq : 0 < q) (hmom : Integrable (fun z : Phase => (1 + ‖z‖) ^ q * fin z)) :
     ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ < 1 ∧ Integrable (fun z => fin z ^ (1 - d₀)) := by
-  sorry
+  let d : ℝ := q / (q + 7)
+  have hqp : 0 < q + 7 := by linarith
+  have hd : 0 < d := div_pos hq hqp
+  have hd' : d < 1 := (div_lt_one hqp).2 (by linarith)
+  have hsplit : 0 ≤ 1 - d := sub_nonneg.mpr hd'.le
+  have hbalance : q * (1 - d) + (-7) * d = 0 := by
+    have hc : (q + 7) * d = q := by
+      dsimp [d]
+      field_simp
+    nlinarith
+  have : (volume : Measure Phase).IsAddHaarMeasure :=
+    inferInstanceAs (Measure.prod (volume : Measure Pos) (volume : Measure Pos)).IsAddHaarMeasure
+  have hdim : Module.finrank ℝ Phase = 6 := by simp [Module.finrank_prod, finrank_euclideanSpace]
+  have htail : Integrable (fun z : Phase => (1 + ‖z‖) ^ (-(7 : ℝ))) volume :=
+    integrable_one_add_norm (by rw [hdim]; norm_num)
+  -- The weighted geometric mean is bounded by the sum of its two integrable factors.
+  refine ⟨d, hd, hd', (hmom.add htail).mono' ?_ (Filter.Eventually.of_forall fun z => ?_)⟩
+  · exact (Real.continuous_rpow_const hsplit).comp_aestronglyMeasurable hint.aestronglyMeasurable
+  · let w : ℝ := 1 + ‖z‖
+    let A : ℝ := w ^ q * fin z
+    let B : ℝ := w ^ (-(7 : ℝ))
+    have hw : 0 < w := by dsimp [w]; positivity
+    have hA : 0 ≤ A := mul_nonneg (Real.rpow_nonneg hw.le _) (hnn z)
+    have hB : 0 < B := Real.rpow_pos_of_pos hw _
+    have hAB : 0 < A + B := add_pos_of_nonneg_of_pos hA hB
+    have hfactor : A ^ (1 - d) * B ^ d = fin z ^ (1 - d) := by
+      dsimp [A, B]
+      rw [Real.mul_rpow (Real.rpow_nonneg hw.le _) (hnn z), ← Real.rpow_mul hw.le,
+        ← Real.rpow_mul hw.le, mul_right_comm, ← Real.rpow_add hw, hbalance, Real.rpow_zero, one_mul]
+    change ‖fin z ^ (1 - d)‖ ≤ A + B
+    rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (hnn z) _), ← hfactor]
+    calc
+      A ^ (1 - d) * B ^ d ≤ (A + B) ^ (1 - d) * (A + B) ^ d :=
+        mul_le_mul
+          (Real.rpow_le_rpow hA (le_add_of_nonneg_right hB.le) hsplit)
+          (Real.rpow_le_rpow hB.le (le_add_of_nonneg_left hA) hd.le)
+          (Real.rpow_nonneg hB.le _) (Real.rpow_nonneg hAB.le _)
+      _ = A + B := by rw [← Real.rpow_add hAB, sub_add_cancel, Real.rpow_one]
 
 end CoulombCutoff
