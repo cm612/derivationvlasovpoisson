@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 39 open sorry declarations, 3914 proved, 411 files
+Counts: 37 open sorry declarations, 3943 proved, 413 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## Checkpoint: 21 December 2026
@@ -38,6 +38,14 @@ track direct source placeholders, not transitive axiom dependencies.
   velocity kernel `smla2_vel_mean_bound` now check without extra axioms.
   The shell proof retains the closed visit predicate; a path avoiding
   the closed balls has a uniform positive gap on the compact time interval.
+- The centred velocity Gram estimate `smla2_vel_H1` and weighted-row estimate
+  `weight_row_sum_long` now check without extra axioms. The latter splits
+  already-centred shell primitives, concentrates the whole far row, then
+  bounds the omitted-column loss.
+- `ShortAverageTube` and `ShortAverageDelete` check the reference block-start
+  encounter mass and sparse graph at the deterministic block start, including
+  blocks extending past the stop. This is infrastructure for `int_R_small`,
+  which remains open (transfer to the actual law and time/shell integration).
 - The unused `vp_solution_unique_on` is stated for arbitrary solutions in a
   weaker class than the available weighted-data uniqueness result. It is
   not used by the scoped rev4 audit; no general uniqueness claim is made here.
@@ -117,10 +125,8 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.2.3 |  | remark7_holds | CoulombCutoff/Long/S2Law/Remark7.lean:31 | M | SKELETON | L0 | 0 |  |  |
 | B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:380 | M | SKELETON | L0 | 0 |  |  |
 |  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_vel_H1 | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:1069 |  | SKELETON | L0 | 0 |  |  |
-| B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:75 | H | SKELETON | L0 | 0 |  |  |
-| B.4.9 |  | weightDeriv_abs_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:94 | H | SKELETON | L0 | 0 |  |  |
-| B.4.9 |  | weight_row_sum_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:114 | H | SKELETON | L0 | 0 |  |  |
+| B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:76 | H | SKELETON | L0 | 0 |  |  |
+| B.4.9 |  | weightDeriv_abs_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:97 | H | SKELETON | L0 | 0 |  |  |
 | B.5.6 |  | low_mid_sum | CoulombCutoff/Long/S5Paths/LowMid.lean:417 | H | SKELETON | L0 | 0 |  |  |
 | B.5.6 |  | low_mid_sum_ext | CoulombCutoff/Long/S5Paths/LowMid.lean:429 | H | SKELETON | L0 | 0 |  |  |
 | B.5.8 |  | partner_bound | CoulombCutoff/Long/S5Paths/Partner.lean:49 | H | SKELETON | L0 | 0 |  |  |

@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.SecondMoment
+public import CoulombCutoff.Long.S4Pair.ShortAverageDelete
 
 /-!
 # rev3 §4.7: the short average in time, `∫ R ≪ p` (node B.4.14)
