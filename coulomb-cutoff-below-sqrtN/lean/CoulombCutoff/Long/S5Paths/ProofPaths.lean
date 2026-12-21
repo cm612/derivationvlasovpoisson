@@ -11,6 +11,7 @@ public import CoulombCutoff.Long.S5Paths.MultiplicityExtAux
 public import CoulombCutoff.Long.S5Paths.ThirdDetAux
 public import CoulombCutoff.Long.S5Paths.ProofPathsLeafAux
 public import CoulombCutoff.Long.S5Paths.ProofPathsLeafProb
+public import CoulombCutoff.Long.S5Paths.SlowDomAssembly
 
 /-!
 # rev3 §5.6-5.7: proof of Proposition `paths` and the extended range (node B.5.11)
@@ -2098,7 +2099,7 @@ theorem paths_of_section5 : PathsStatement :=
   paths_of_pathcount group_motion far_field_times far_field_kernel initial_components_small
     mid_speed_count
     (pathcount_of_partner
-      (partner_of_estimates slow_partners_excluded impulse_below_V same_third_particle_bound
+      (partner_of_estimates slow_partners_excluded slowDom_below_V same_third_particle_bound
         near_labels far_field_times far_field_kernel)
       pathtube_bound)
 
