@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S5Paths.MultiplicityAux
+public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Long.S5Paths.PartnerSpeedAux
 
 @[expose] public section
@@ -86,5 +86,38 @@ theorem partner_omitted_contact_speed {φ : ℝ → ℝ → Phase → Phase}
   have hU : U / (4 * Cc) * (4 * Cc) = U := by field_simp
   rw [hU] at he
   nlinarith only [he]
+
+/-- Omission in the extended range discards at most the near labels and the centre. -/
+theorem partner_omitted_card {N : ℕ} (pd : PathData N) (Z₀ : Config N) (a : ℝ)
+    (i j : Fin N) (Cn : ℝ) (hext : 67 / 120 < pd.β)
+    (hnear : (((Finset.univ.erase i).filter (fun k =>
+      phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k) < lScale N ^ (-(6.35 : ℝ)))).card : ℝ)
+        ≤ Cn * lScale N ^ (3.9 : ℝ))
+    (hL : 1 ≤ lScale N) :
+    (((Finset.univ.erase j) \ pd.countedThird Z₀ a i).card : ℝ) ≤
+      (max Cn 0 + 1) * lScale N ^ (3.9 : ℝ) := by
+  classical
+  let A := (Finset.univ.erase i).filter (fun k =>
+    phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k) < lScale N ^ (-(6.35 : ℝ)))
+  have hsub : (Finset.univ.erase j) \ pd.countedThird Z₀ a i ⊆ insert i A := by
+    intro k hk
+    by_cases hki : k = i
+    · simp [hki]
+    · apply Finset.mem_insert_of_mem
+      have hom := (Finset.mem_sdiff.mp hk).2
+      have hclose : phaseDist (pd.Φ a Z₀ i) (pd.Φ a Z₀ k) < lScale N ^ (-(6.35 : ℝ)) := by
+        apply lt_of_not_ge
+        intro h
+        exact hom (by simp [PathData.countedThird, hext.not_ge, h])
+      exact Finset.mem_filter.mpr ⟨by simp [hki], hclose⟩
+  have hc : (((Finset.univ.erase j) \ pd.countedThird Z₀ a i).card : ℝ) ≤ (A.card : ℝ) + 1 := by
+    exact_mod_cast (Finset.card_le_card hsub |>.trans (Finset.card_insert_le _ _))
+  have hP : 1 ≤ lScale N ^ (3.9 : ℝ) := Real.one_le_rpow hL (by norm_num)
+  calc
+    _ ≤ _ := hc
+    _ ≤ Cn * lScale N ^ (3.9 : ℝ) + 1 := add_le_add hnear le_rfl
+    _ ≤ _ := by
+      rw [add_mul, one_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)) hP
 
 end CoulombCutoff
