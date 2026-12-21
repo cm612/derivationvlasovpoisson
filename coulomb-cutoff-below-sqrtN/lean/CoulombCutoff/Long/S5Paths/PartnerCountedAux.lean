@@ -4,6 +4,7 @@ public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Long.S5Paths.PartnerSpeedAux
 public import CoulombCutoff.Long.S5Paths.SecondTransferAux
 public import CoulombCutoff.Long.S5Paths.PartnerPairAux
+public import CoulombCutoff.Long.S5Paths.PartnerMaskAux
 
 @[expose] public section
 
@@ -132,5 +133,61 @@ theorem partner_counted_bin_le {N : ℕ} (pd : PathData N) (Z₀ : Config N)
   change (∑ k ∈ KK.erase j, J k) ≤ C * gain * ξ
   rw [← Finset.sum_subset hsubset hzero]
   exact partner_count_times_impulse S hden hC hcard J hJ
+
+/-- The mask for a radius and speed bin of the counted contribution. -/
+noncomputable def partnerGridTest {N : ℕ} (pd : PathData N) (Z₀ : Config N)
+    (j k : Fin N) (U H : ℝ) (mp : ℕ × ℕ) : Set ℝ :=
+  {t |
+    ‖(pd.Φ t Z₀ j).1 - (pd.Φ t Z₀ k).1‖ ≤ lGrid pd.β N mp.2 ∧
+    lGrid pd.β N mp.2 ≤ 2 * (cutoffScale pd.β N + ‖(pd.Φ t Z₀ j).1 - (pd.Φ t Z₀ k).1‖) ∧
+    ‖(pd.Φ t Z₀ j).2 - (pd.Φ t Z₀ k).2‖ ∈
+      Set.Icc (lScale N ^ (-wGrid pd.β N H U mp.1)) (2 * lScale N ^ (-wGrid pd.β N H U mp.1))}
+
+open MeasureTheory in
+/-- The grid covers the whole intermediate-speed impulse of the counted labels. The
+contributions may overlap, so the estimate is by an upper bound on the number of bins. -/
+theorem partner_counted_grid_le {N : ℕ} (hN : 2 ≤ N) (pd : PathData N) (Z₀ : Config N)
+    (j : Fin N) (KK : Finset (Fin N)) {a U H ξ hi s C : ℝ}
+    (hs : 0 ≤ s) (hshi : s ≤ hi) (hstop : pd.BeforeIndivStop Z₀ a ξ j s)
+    (hV : (N : ℝ)⁻¹ ≤ (rangeOf pd.β).Vcut N H U)
+    (hεN : (N : ℝ)⁻¹ ≤ cutoffScale pd.β N)
+    (hεb : cutoffScale pd.β N ≤ (rangeOf pd.β).bsc N) (hb : (rangeOf pd.β).bsc N ≤ 1)
+    (F : Fin N → ℝ → ℝ)
+    (hnonneg : ∀ k ∈ KK.erase j, ∀ t ∈ Set.Icc a (a + s), 0 ≤ F k t)
+    (hpos : ∀ k ∈ KK.erase j, ∀ t ∈ Set.Icc a (a + s), 0 < F k t →
+      ‖(pd.Φ t Z₀ j).1 - (pd.Φ t Z₀ k).1‖ ≤ (rangeOf pd.β).bsc N ∧
+      (rangeOf pd.β).Vcut N H U ≤ ‖(pd.Φ t Z₀ j).2 - (pd.Φ t Z₀ k).2‖ ∧
+      ‖(pd.Φ t Z₀ j).2 - (pd.Φ t Z₀ k).2‖ ≤ (N : ℝ) ^ 2)
+    (hInt : ∀ k ∈ KK.erase j, IntervalIntegrable (F k) volume a (a + s))
+    (hMask : ∀ k ∈ KK.erase j, ∀ mp : ℕ × ℕ,
+      IntervalIntegrable ((partnerGridTest pd Z₀ j k U H mp).indicator (F k)) volume a (a + s))
+    (hbin : ∀ m p : ℕ, m ≤ partnerGrid N → p ≤ partnerGrid N →
+      (∑ k ∈ KK.erase j, ∫ t in a..(a + s),
+        (partnerGridTest pd Z₀ j k U H (m, p)).indicator (F k) t) ≤ C) :
+    (∑ k ∈ KK.erase j, ∫ t in a..(a + s), F k t) ≤ (partnerGrid N + 1 : ℝ) ^ 2 * C := by
+  let G := (Finset.range (partnerGrid N + 1)).product (Finset.range (partnerGrid N + 1))
+  have hcov (k : Fin N) (hk : k ∈ KK.erase j) (t : ℝ) (ht : t ∈ Set.Icc a (a + s))
+      (hFk : 0 < F k t) : ∃ mp ∈ G, t ∈ partnerGridTest pd Z₀ j k U H mp := by
+    obtain ⟨hx, hv, hv'⟩ := hpos k hk t ht hFk
+    let r := t - a
+    have hr : r ∈ Set.Icc (0 : ℝ) s := ⟨by dsimp [r]; linarith [ht.1], by dsimp [r]; linarith [ht.2]⟩
+    have ht' : a + r = t := by dsimp [r]; ring
+    obtain ⟨m, p, hm, hp, _, hxl, hxl', hw⟩ :=
+      partnerGrid_active_cover hN pd Z₀ j k KK hk hr hshi hstop hV hεN hεb hb
+        (by rwa [ht']) (by rwa [ht']) (by rwa [ht'])
+    refine ⟨(m, p), Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),
+      Finset.mem_range.mpr (by omega)⟩, ?_⟩
+    rw [ht'] at hxl hxl' hw
+    exact ⟨hxl, hxl', hw⟩
+  have hb' (mp : ℕ × ℕ) (hmp : mp ∈ G) :
+      (∑ k ∈ KK.erase j, ∫ t in a..(a + s),
+        (partnerGridTest pd Z₀ j k U H mp).indicator (F k) t) ≤ C := by
+    obtain ⟨hm, hp⟩ := Finset.mem_product.mp hmp
+    exact hbin mp.1 mp.2 (by have := Finset.mem_range.mp hm; omega)
+      (by have := Finset.mem_range.mp hp; omega)
+  simpa [G, pow_two] using
+    partner_mask_cover_sum (KK.erase j) G (le_add_of_nonneg_right hs) F
+      (fun mp k => partnerGridTest pd Z₀ j k U H mp) hnonneg hcov hInt
+      (fun k hk mp _ => hMask k hk mp) hb'
 
 end CoulombCutoff
