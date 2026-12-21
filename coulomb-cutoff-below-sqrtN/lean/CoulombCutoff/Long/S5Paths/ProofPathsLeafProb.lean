@@ -11,6 +11,9 @@ public import CoulombCutoff.Long.S5Paths.PartnerOmittedAux
 public import CoulombCutoff.Long.S5Paths.PartnerLowAux
 public import CoulombCutoff.Long.S5Paths.PartnerSplitAux
 public import CoulombCutoff.Long.S5Paths.PartnerTailAux
+public import CoulombCutoff.Long.S5Paths.FarImpulseRegularAux
+public import CoulombCutoff.Long.S5Paths.FarImpulseMidAux
+public import CoulombCutoff.Long.S5Paths.FarImpulseScaleAux
 
 /-!
 # rev3 §5.6-5.7: deterministic cores of three leaves of `ProofPaths` (node B.5.11)
@@ -711,6 +714,7 @@ def PathsFarImpulseDetStatement : Prop :=
           ¬ (initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).Reachable i j) 0 ts ≤
         lScale N ^ (-(deltaPath / 8)) * etaScale β N
 
+set_option maxHeartbeats 1500000 in
 /-- rev3 L1613-1641, L1656-1669, L1688-1696 (B.5.11).  Informal proof: a label `j` outside the
 component of `i` has `d(Z_i(0), Z_j(0)) > N^{-1/5}`; up to the stops the errors are `≤ C_s η`, so by
 inverse stability every contact (`|X_i - X_j| ≤ b`) has relative speed `w ≥ c N^{-1/5} - 2C_s η ≫
@@ -728,7 +732,193 @@ L^{-δ} log N))` (`low_mid_sum`/`_ext`, `N η³ ≤ L^{14.175}`).  The sum is `�
 `N ≥ N₀(C_D)`.  Risk: H (uses the sorried `impulse_of_speed`, `contact_speed_stable`,
 `faster_contacts`). -/
 theorem paths_far_impulse_det : PathsFarImpulseDetStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD B Cs Δ _hB hCs hΔ
+  have hT := hD.T_pos
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  obtain ⟨Lf, α, hBounds⟩ := vp_bounds_long ω hD.ω_mem T hT W n fin hD.datum
+  let Λ := |Lf|
+  let Lip := max Λ 1
+  have hL : 1 ≤ Lip := le_max_right _ _
+  have hL0 : 0 ≤ Lip := zero_le_one.trans hL
+  let Cm := max (4 * Lip) (max (1 + 2 * Cs) 1)
+  have hCm : 1 ≤ Cm := (le_max_right _ _).trans (le_max_right _ _)
+  have hCm₁ : 4 * Lip ≤ Cm := le_max_left _ _
+  have hCm₂ : 1 + 2 * Cs ≤ Cm := (le_max_left _ _).trans (le_max_right _ _)
+  refine ⟨Cm, hCm, fun CD => ?_⟩
+  let K := (⌈T / partnerWindowLength Λ Lip⌉₊ : ℝ) * (16 * max 1 |C₀|)
+  let Kreg := (⌈T / partnerWindowLength Λ Lip⌉₊ : ℝ) * (256 * max 1 |C₀|)
+  let Cmid := K * (4 * Lip) * max CD 0
+  let M := (T / Δ + 1) * (Δ + 1) + 1
+  let Cgrid := 2 * M * Kreg
+  have hCmid : 0 ≤ Cmid := by dsimp [Cmid, K]; positivity
+  have hK0 : 0 ≤ K := by dsimp [K]; positivity
+  obtain ⟨N₁, hn₁⟩ := farImpulse_graph_margin hD.β_mem (max (4 * Lip * (2 * Cs + 1)) 1)
+  obtain ⟨N₂, hn₂⟩ := lScale_rpow_eventually (e := deltaPath) (by norm_num [deltaPath])
+    (64 * Lip * (Cs + 1))
+  obtain ⟨N₃, hn₃⟩ := lScale_rpow_eventually (e := 4) (by norm_num) (16 * (Cs + 1))
+  obtain ⟨N₄, hn₄⟩ := farImpulse_budget_eventually Cgrid (2 * Cmid * Cm^3) (2 * Cmid) K (by positivity)
+  refine ⟨max (max N₁ N₂) (max N₃ N₄), ?_⟩
+  intro f φ N Kε hS hN₀ Φ hΦ Z₀ ts hts hstop hcount hmid i
+  let pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩
+  let L := lScale N
+  let b := (rangeOf β).bsc N
+  let V₀ := L ^ (-(rangeOf β).eSlow)
+  let R := (rangeOf β).Rsc N
+  let η := etaScale β N
+  let ε := cutoffScale β N
+  let E := L ^ (-deltaPath) * η
+  let ρ := (N : ℝ) ^ (-(1 / 5 : ℝ))
+  have hN := hS.two_le
+  have hNpos : 0 < N := by omega
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hNpos
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
+  have hLl : 1 < L := one_lt_lScale hN
+  have hLpos : 0 < L := by linarith
+  obtain ⟨hεN, hεb, hbη, hηL, hL91, hNV, hVlow, hVR, hR1, hρV, hNL⟩ :=
+    farImpulse_scale_data hD.β_mem hN
+  have hη : 0 < η := by dsimp [η, etaScale, cutoffScale]; positivity
+  have hη1 : η ≤ 1 := hηL.trans hL91
+  have hε : 0 < ε := Real.rpow_pos_of_pos hNr _
+  have hb : 0 < b := hε.trans_le hεb
+  have hb1 : b ≤ 1 := hbη.trans hη1
+  have hV0 : 0 < V₀ := Real.rpow_pos_of_pos hLpos _
+  have hR0 : 0 < R := hV0.trans_le hVR
+  have hV1 : V₀ ≤ 1 := hVR.trans hR1
+  have hVBig : 16 * (Cs + 1) * η ≤ V₀ := by
+    calc
+      _ ≤ L ^ (4 : ℝ) * L ^ (-(9 : ℝ)) :=
+        mul_le_mul (hn₃ N (by omega)) hηL hη.le (by positivity)
+      _ = L ^ (-(5 : ℝ)) := by rw [← Real.rpow_add hLpos]; norm_num
+      _ ≤ _ := hVlow
+  have hρ := hn₁ N (by omega)
+  have hW0 : L ^ deltaPath * η ≤ ρ := by
+    exact (le_mul_of_one_le_left (by positivity : 0 ≤ L ^ deltaPath * η) (le_max_right _ _)).trans hρ
+  have hsep : 4 * Lip * (2 * (Cs * η) + b) ≤ ρ := by
+    have hδ : 1 ≤ L ^ deltaPath := Real.one_le_rpow hLl.le (by norm_num [deltaPath])
+    calc
+      _ ≤ 4 * Lip * (2 * (Cs * η) + η) := by gcongr
+      _ = (4 * Lip * (2 * Cs + 1)) * η := by ring
+      _ ≤ max (4 * Lip * (2 * Cs + 1)) 1 * (L ^ deltaPath * η) :=
+        mul_le_mul (le_max_left _ _) (le_mul_of_one_le_left hη.le hδ) hη.le (by positivity)
+      _ ≤ _ := hρ
+  have hVB := hBounds f hS.sol hS.init φ hS.char
+  have hLip : ∀ t ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ u ∈ Set.Icc (-1 : ℝ) (T + 1),
+      ∀ z z' : Phase, ‖φ t u z - φ t u z'‖ ≤ Lip * ‖z - z'‖ := by
+    intro t ht u hu z z'
+    have hfl := hVB.flow_bounds t ht u hu
+    have hd : Differentiable ℝ (φ t u) := hfl.1.differentiable (by norm_num)
+    have h := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := φ t u) (s := Set.univ)
+      (x := z') (y := z) (fun x _ => hd x) (fun x _ => (hfl.2 x).1) convex_univ
+      (Set.mem_univ _) (Set.mem_univ _)
+    refine h.trans ?_
+    rw [norm_sub_rev z z']
+    exact mul_le_mul_of_nonneg_right ((le_abs_self Lf).trans (le_max_left _ _)) (norm_nonneg _)
+  have hΛ : 0 ≤ Λ := abs_nonneg _
+  have hfield : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x y : Pos,
+      ‖selfField ω f t x - selfField ω f t y‖ ≤ Λ * ‖x - y‖ := by
+    intro t ht x y
+    have hmem : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hd : Differentiable ℝ (selfField ω f t) :=
+      (hVB.field_contDiff t hmem).differentiable (by norm_num)
+    exact Convex.norm_image_sub_le_of_norm_fderiv_le (f := selfField ω f t)
+      (s := Set.univ) (C := Λ) (fun x _ => hd x)
+      (fun x _ => (hVB.fderiv_field_le t hmem x).trans (le_abs_self Lf))
+      convex_univ (Set.mem_univ _) (Set.mem_univ _)
+  let P := Finset.univ.filter (fun j => ¬ (initialGraph Z₀ ρ).Reachable i j)
+  let A := P.erase i
+  let X (k : Fin N) (r : ℝ) := (Φ r Z₀ i).1 - (Φ r Z₀ k).1
+  let v (k : Fin N) (r : ℝ) := ‖(Φ r Z₀ i).2 - (Φ r Z₀ k).2‖
+  let F (k : Fin N) (r : ℝ) := (N : ℝ)⁻¹ * ‖Kε (X k r) - farKernelLong χ Kε b (X k r)‖
+  let J (q : ℕ) (k : Fin N) := ∫ r in (0 : ℝ)..ts,
+    (partnerSpeedMask True V₀ ((N : ℝ)^2) (v k) q).indicator (F k) r
+  let Qfast (k : Fin N) : Set ℝ := {r | (N : ℝ)^2 ≤ v k r}
+  have hc (j : Fin N) : Continuous (fun r => Φ r Z₀ j) :=
+    continuous_iff_continuousAt.2 (fun r => (hasDerivAt_pi.mp (hΦ.deriv Z₀ r) j).continuousAt)
+  have hv (k : Fin N) : Continuous (v k) :=
+    ((continuous_snd.comp (hc i)).sub (continuous_snd.comp (hc k))).norm
+  have hf (k : Fin N) : Continuous (F k) := by
+    have hx : Continuous (X k) := (continuous_fst.comp (hc i)).sub (continuous_fst.comp (hc k))
+    have hcK := hS.kernel.continuous.comp hx
+    have hcχ := hD.profile.contDiff.continuous.comp
+      (((continuous_const.mul hx.norm).div_const b) : Continuous (fun r => 2 * ‖X k r‖ / b))
+    unfold F farKernelLong
+    exact continuous_const.mul (hcK.sub (hcK.sub (hcχ.smul hcK))).norm
+  have hf0 (k : Fin N) (r : ℝ) : 0 ≤ F k r := by dsimp [F]; positivity
+  have hmid' : (∑ k ∈ A, J 0 k) ≤ 2 * Cmid * Cm^3 * L ^ (-(0.015 : ℝ)) * η +
+      2 * Cmid * L ^ (-deltaPath) * Real.log N * η := by
+    have hh := farImpulse_mid_actual pd Z₀ hS.sol hω hS.char hΦ hD.profile (CD := CD) hΛ hL hCs.le hLip
+      hfield hstop hts hS.kernel hD.β_mem hN hb hbη hCm₁ hCm₂ (hn₂ N (by omega))
+      (hW0.trans (hρV.trans (le_mul_of_one_le_left hV0.le hCm))) i A (by
+        intro k hk
+        have hdist := farImpulse_outside_distance Z₀ ρ i k
+          ((Finset.mem_filter.mp (Finset.mem_of_mem_erase hk)).2)
+        exact ⟨(Finset.mem_erase.mp hk).1, hsep.trans hdist.le, hW0.trans hdist.le⟩) (by
+        intro m
+        dsimp only
+        simpa only [pd, Set.mem_Icc, and_assoc] using hmid i m)
+    change (∑ k ∈ A, J 0 k) ≤ Cmid * (2 * η *
+      (Cm^3 * L ^ (-(0.015 : ℝ)) + L ^ (-deltaPath) * Real.log N)) at hh
+    exact hh.trans_eq (by ring)
+  have hreg : (∑ k ∈ A, J 1 k) ≤ Cgrid * (partnerGrid N + 1 : ℝ)^2 * L ^ (-deltaPath) * η := by
+    have hnon : 0 ≤ M * ((partnerGrid N + 1 : ℝ) * (Kreg * E)) := by
+      have hE : 0 ≤ E := mul_nonneg (Real.rpow_nonneg hLpos.le _) hη.le
+      dsimp [M, Kreg]; positivity
+    have hh := farImpulse_regular_grid_sum hN (hNV.trans hVlow) hVR hts.1 hnon A v F
+      (fun k _ => hv k) (fun k _ => hf k) (fun k _ r _ => hf0 k r) (by
+        intro U hU
+        have hVU : V₀ ≤ U := by
+          rcases hU with ⟨m, hm, _⟩ | ⟨m, hm, _⟩
+          · rw [hm]; exact le_mul_of_one_le_right hV0.le (one_le_pow₀ (by norm_num))
+          · rw [hm]; exact hVR.trans (le_mul_of_one_le_right hR0.le (one_le_pow₀ (by norm_num)))
+        have hU0 : 0 < U := hV0.trans_le hVU
+        have hh := farImpulse_regular_single_speed pd Z₀ hS.sol hω hS.char hΦ hD.profile
+          hΛ hL0 hCs.le hLip hfield hstop hts.2 hS.kernel hε hb hU0 hNpos (hVBig.trans hVU)
+          hbη i hN hεN hεb hb1 hts.1 hΔ (fun u h a lj hs ha l hl => hcount u h a lj hs ha i l hl.1 hl.2)
+          hU hR0 hR1
+        refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset_erase i (Finset.subset_univ P)) ?_).trans hh
+        intro k _ _
+        exact intervalIntegral.integral_nonneg hts.1 (fun _ _ =>
+          Set.indicator_nonneg (fun _ _ => hf0 k _) _))
+    have hJ (k : Fin N) : J 1 k = ∫ t in (0 : ℝ)..ts,
+        ({t | v k t ∈ Set.Icc V₀ ((N : ℝ)^2)} : Set ℝ).indicator (F k) t := by
+      simp only [J, partnerSpeedMask, true_and]
+    simp_rw [hJ]
+    exact hh.trans_eq (by dsimp [Cgrid, E]; ring)
+  have hfast : (∑ k ∈ A, J 2 k) ≤ K * L ^ (-(1 : ℝ)) * η := by
+    have hcard : (A.card : ℝ) ≤ N := by
+      exact_mod_cast ((Finset.card_le_card ((Finset.erase_subset i P).trans (Finset.subset_univ P))).trans_eq (by simp))
+    have hVFast : V₀ ≤ (N : ℝ)^2 := hV1.trans (one_le_pow₀ hN1)
+    have hh := partner_tail_sum_le pd Z₀ hS.sol hω hS.char hΦ hD.profile hΛ hL0 hCs.le
+      hLip hfield hstop (Set.Subset.rfl) hts.2 hts.1 hS.kernel hb (pow_pos hNr _) hNpos
+      (hVBig.trans hVFast) hbη i A Qfast hcard
+      (fun k _ => measurableSet_le measurable_const (hv k).measurable)
+      (fun _ _ _ _ hr _ => hr)
+    change (∑ k ∈ A, J 2 k) ≤ K * L ^ (-(1 : ℝ)) * η
+    refine hh.trans ?_
+    change K * ((N : ℝ) * η^2 / (N : ℝ)^2) ≤ K * L ^ (-(1 : ℝ)) * η
+    rw [show (N : ℝ) * η^2 / (N : ℝ)^2 = (N : ℝ)⁻¹ * η * η by field_simp [hNr.ne']]
+    calc
+      _ ≤ K * ((L ^ (-(1 : ℝ)) * 1) * η) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+        (mul_le_mul hNL hη1 hη.le (Real.rpow_nonneg hLpos.le _)) hη.le) hK0
+      _ = _ := by ring
+  have hz : (∑ k ∈ A, J 3 k) = 0 := by
+    apply Finset.sum_eq_zero
+    intro k _
+    simp [J, partnerSpeedMask]
+  have hsplit := partner_impulse_fourway A (fun _ => True) hts.1 F v (fun k _ => hf k)
+    (fun k _ => hv k) (fun k _ r _ => hf0 k r) (V := V₀) (M := (N : ℝ)^2)
+  change (∑ k ∈ A, ∫ r in (0 : ℝ)..ts, F k r) ≤ ∑ q ∈ Finset.range 4, ∑ k ∈ A, J q k at hsplit
+  unfold leafGImpulse
+  change (∫ r in (0 : ℝ)..ts, ∑ k ∈ A, F k r) ≤ _
+  rw [intervalIntegral.integral_finsetSum (fun k _ => (hf k).intervalIntegrable _ _)]
+  refine hsplit.trans ?_
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, hz, add_zero]
+  refine (add_le_add (add_le_add hmid' hreg) hfast).trans ?_
+  calc
+    _ = (Cgrid * (partnerGrid N + 1 : ℝ)^2 * L ^ (-deltaPath) +
+        (2 * Cmid * Cm^3) * L ^ (-(0.015 : ℝ)) +
+        (2 * Cmid) * L ^ (-deltaPath) * Real.log N + K * L ^ (-(1 : ℝ))) * η := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (hn₄ N (by omega)) hη.le
 
 /-! ### `paths_stopped_of_impulse`: the deterministic bootstrap -/
 
