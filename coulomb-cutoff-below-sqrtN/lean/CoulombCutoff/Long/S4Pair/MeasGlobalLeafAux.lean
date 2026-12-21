@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.MeasPre
+public import CoulombCutoff.Infra.VP.Apriori.Reduction
 
 /-!
 # Measurability of `g^τ` at negative times, decomposition (node B.4.10)
@@ -25,6 +26,128 @@ Main declarations: `PairEnv.measGN_score_neg`, `PairEnv.measGN_Ukernel_rep`,
 namespace CoulombCutoff
 
 open MeasureTheory Set Filter Topology
+open scoped ENNReal
+
+/-- Velocity reflection is an involution. -/
+private theorem measGN_reflect_reflect (z : Phase) : phaseReflect (phaseReflect z) = z := by
+  simp [phaseReflect_apply]
+
+/-- Reflection preserves the long-datum hypotheses, including Hölder control of the gradient. -/
+private theorem measGN_longDatum_reflect {W fin : Phase → ℝ} {n : ℝ} (h : IsLongDatum W n fin) :
+    IsLongDatum (W ∘ phaseReflect) n (fin ∘ phaseReflect) := by
+  refine ⟨h.n_gt, fun z => h.W_pos _, h.W_contDiff.comp phaseReflect.contDiff,
+    integrable_comp_phaseReflect h.W_integrable, ?_, fun z => h.nonneg _,
+    integrable_comp_phaseReflect h.integrable, ?_, ?_, ?_, ?_, ?_⟩
+  · exact (integral_comp_phaseReflect W).trans h.W_integral
+  · exact (integral_comp_phaseReflect fin).trans h.integral_eq_one
+  · obtain ⟨C, hC⟩ := h.W_decay
+    refine ⟨C, fun z => ?_⟩
+    simpa only [phaseReflect_apply, norm_neg, Function.comp_apply] using hC (phaseReflect z)
+  · obtain ⟨C, hC⟩ := h.W_grad
+    refine ⟨C, fun z => ?_⟩
+    change ‖fderiv ℝ (W ∘ phaseReflect) z‖ ≤ C * W (phaseReflect z)
+    rw [← norm_iteratedFDeriv_one, LinearIsometryEquiv.norm_iteratedFDeriv_comp_right,
+      norm_iteratedFDeriv_one]
+    exact hC _
+  · obtain ⟨C, hC⟩ := h.W_hess
+    exact ⟨C, fun z => by
+      rw [LinearIsometryEquiv.norm_iteratedFDeriv_comp_right]
+      exact hC _⟩
+  · intro s hs hs' α hα hα'
+    let G : Phase → ℝ := fun z => (fin z / W z) ^ s
+    obtain ⟨hG, ⟨C, hC⟩, C', hC'⟩ := h.holder s hs hs' α hα hα'
+    change ContDiff ℝ 1 (G ∘ phaseReflect) ∧
+      (∃ D : ℝ, ∀ z, |(G ∘ phaseReflect) z| ≤ D ∧ ‖fderiv ℝ (G ∘ phaseReflect) z‖ ≤ D) ∧
+      ∃ D : NNReal, HolderWith D α (fderiv ℝ (G ∘ phaseReflect))
+    refine ⟨hG.comp phaseReflect.contDiff, ⟨C, fun z => ⟨(hC _).1, ?_⟩⟩, C', ?_⟩
+    · rw [← norm_iteratedFDeriv_one, LinearIsometryEquiv.norm_iteratedFDeriv_comp_right,
+        norm_iteratedFDeriv_one]
+      exact (hC _).2
+    · let R : Phase →L[ℝ] Phase := phaseReflect.toContinuousLinearEquiv.toContinuousLinearMap
+      have hR : ‖R‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound R zero_le_one fun z => by
+        change ‖phaseReflect z‖ ≤ 1 * ‖z‖
+        rw [phaseReflect.norm_map, one_mul]
+      have hL : LipschitzWith 1 (fun L : Phase →L[ℝ] ℝ => L.comp R) :=
+        LipschitzWith.of_dist_le_mul fun A B => by
+          rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm,
+            ← ContinuousLinearMap.sub_comp]
+          exact ((A - B).opNorm_comp_le R).trans (mul_le_of_le_one_right (norm_nonneg _) hR)
+      have hd : ∀ z, fderiv ℝ (G ∘ phaseReflect) z = (fderiv ℝ G (phaseReflect z)).comp R :=
+        fun z => phaseReflect.toContinuousLinearEquiv.comp_right_fderiv
+      intro x y
+      rw [hd, hd]
+      calc edist ((fderiv ℝ G (phaseReflect x)).comp R) ((fderiv ℝ G (phaseReflect y)).comp R)
+          ≤ edist (fderiv ℝ G (phaseReflect x)) (fderiv ℝ G (phaseReflect y)) := by
+            simpa using hL.edist_le_mul (fderiv ℝ G (phaseReflect x)) (fderiv ℝ G (phaseReflect y))
+        _ ≤ (C' : ℝ≥0∞) * edist (phaseReflect x) (phaseReflect y) ^ (α : ℝ) :=
+          hC'.edist_le _ _
+        _ = _ := by rw [phaseReflect.isometry.edist_eq]
+
+/-- Reflection preserves the mollifier hypotheses. -/
+private theorem measGN_mollifier_reflect {ϕ : Phase → ℝ} (hϕ : IsMollifier ϕ) :
+    IsMollifier (ϕ ∘ phaseReflect) := by
+  refine ⟨hϕ.contDiff.comp phaseReflect.contDiff, fun z => hϕ.nonneg _, ?_,
+    (integral_comp_phaseReflect ϕ).trans hϕ.integral_eq_one⟩
+  intro z hz
+  simpa only [phaseReflect_apply, norm_neg] using hϕ.support (phaseReflect z) hz
+
+/-- Mollification commutes with simultaneous reflection of its kernel and datum. -/
+private theorem measGN_mollify_reflect (ϕ fin : Phase → ℝ) (h : ℝ) (z : Phase) :
+    mollify (ϕ ∘ phaseReflect) h (fin ∘ phaseReflect) z = mollify ϕ h fin (phaseReflect z) := by
+  unfold mollify
+  rw [← integral_comp_phaseReflect (fun y : Phase =>
+    (h ^ 6)⁻¹ * ϕ (h⁻¹ • (phaseReflect z - y)) * fin y)]
+  congr 1
+  funext y
+  simp only [Function.comp_apply, map_smul, map_sub, phaseReflect_apply]
+
+/-- The reflected mollifier uses the same constant. -/
+private theorem measGN_mollifierConstant_reflect {ϕ W fin : Phase → ℝ} {Cg : ℝ}
+    (h : MollifierConstant ϕ Cg W fin) :
+    MollifierConstant (ϕ ∘ phaseReflect) Cg (W ∘ phaseReflect) (fin ∘ phaseReflect) := by
+  refine ⟨h.1, fun N hN z => ?_⟩
+  rw [measGN_mollify_reflect]
+  exact h.2 N hN _
+
+/-- Time and velocity reversal of a global solution. -/
+private theorem measGN_sol_reverse {ω : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : IsClassicalVPSolution ω f) : IsClassicalVPSolution ω (timeReverse f) := by
+  have hr := ((isClassicalVPSolution_iff_on_univ ω f).1 hf).timeReverse
+  rw [Set.preimage_univ] at hr
+  exact (isClassicalVPSolution_iff_on_univ ω _).2 hr
+
+/-- Characteristics under time and velocity reversal. -/
+private noncomputable def measGN_reverseFlow (φ : ℝ → ℝ → Phase → Phase) :
+    ℝ → ℝ → Phase → Phase :=
+  fun s t z => phaseReflect (φ (-s) (-t) (phaseReflect z))
+
+private theorem measGN_char_reverse {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hφ : IsVlasovCharacteristic ω f φ) :
+    IsVlasovCharacteristic ω (timeReverse f) (measGN_reverseFlow φ) := by
+  refine ⟨fun t z => ?_, fun t z s => ?_⟩
+  · rw [measGN_reverseFlow, hφ.self, measGN_reflect_reflect]
+  · have h := (hφ.deriv (-t) (phaseReflect z) (-s)).scomp s (hasDerivAt_neg' s)
+    have h' : HasDerivAt (fun r => phaseReflect (φ (-r) (-t) (phaseReflect z)))
+        (phaseReflect ((-1 : ℝ) • ((φ (-s) (-t) (phaseReflect z)).2,
+          selfField ω f (-s) (φ (-s) (-t) (phaseReflect z)).1))) s :=
+      phaseReflect.toContinuousLinearEquiv.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt s h
+    simpa [measGN_reverseFlow, selfField_timeReverse, neg_one_smul, phaseReflect_apply] using h'
+
+/-- The score is odd under simultaneous time and velocity reversal. -/
+private theorem measGN_score_reverse (g : ℝ → Phase → ℝ) (t : ℝ) (z : Phase) :
+    score (timeReverse g) t z = -score g (-t) (phaseReflect z) := by
+  let R : Pos ≃ₗᵢ[ℝ] Pos := LinearIsometryEquiv.neg ℝ
+  let k : Pos → ℝ := fun v => Real.log (g (-t) (z.1, v))
+  change (InnerProductSpace.toDual ℝ Pos).symm (fderiv ℝ (k ∘ R) z.2) =
+    -(InnerProductSpace.toDual ℝ Pos).symm (fderiv ℝ k (-z.2))
+  have hD : fderiv ℝ (k ∘ R) z.2 = (fderiv ℝ k (R z.2)).comp
+      R.toContinuousLinearEquiv.toContinuousLinearMap := R.toContinuousLinearEquiv.comp_right_fderiv
+  rw [hD]
+  rw [← map_neg]
+  congr 1
+  ext v
+  change (fderiv ℝ k (-z.2)) (-v) = -fderiv ℝ k (-z.2) v
+  rw [map_neg]
 
 /-- **The score at negative times** (leaf, risk M; node B.4.10): for `T' > 0` there is `C` with
 `(s, z) ↦ ψ_s(z) = ∇_v log g_s(z)` continuous at every `(s, z)`, `s ∈ (-(T'+1), 1)`, and
@@ -50,7 +173,46 @@ theorem PairEnv.measGN_score_neg {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W
         (fun q : ℝ × Phase => score (referenceDensity ϕ Cg W fin φ N) q.1 q.2) (s, z)) ∧
       ∀ s ∈ Icc (-(T' + 1)) 1, ∀ z : Phase,
         ‖score (referenceDensity ϕ Cg W fin φ N) s z‖ ≤ Cs := by
-  sorry
+  let g := referenceDensity ϕ Cg W fin φ N
+  let gR := referenceDensity (ϕ ∘ phaseReflect) Cg (W ∘ phaseReflect)
+    (fin ∘ phaseReflect) (measGN_reverseFlow φ) N
+  have hfR : timeReverse f 0 = fin ∘ phaseReflect := by
+    funext z
+    simp only [timeReverse, neg_zero, hS.init, Function.comp_apply, phaseReflect_apply]
+  have hgR : gR = timeReverse g := by
+    funext t z
+    change initialReference (ϕ ∘ phaseReflect) Cg (W ∘ phaseReflect) (fin ∘ phaseReflect) N
+      (phaseReflect (φ (-0) (-t) (phaseReflect z))) =
+      initialReference ϕ Cg W fin N (φ 0 (-t) (phaseReflect z))
+    rw [neg_zero]
+    unfold initialReference
+    simp only [measGN_mollify_reflect, Function.comp_apply, measGN_reflect_reflect]
+  have hscore (t : ℝ) (z : Phase) : score g t z = -score gR (-t) (phaseReflect z) := by
+    rw [hgR, measGN_score_reverse, neg_neg, measGN_reflect_reflect, neg_neg]
+  obtain ⟨_, Cσ, _, hB⟩ := referenceDensity_bounds hD.ω_mem hT'
+    (measGN_longDatum_reflect hD.datum) (measGN_mollifier_reflect hD.mollifier)
+    (measGN_mollifierConstant_reflect hD.moll_const)
+  obtain ⟨_, hd, hb⟩ := hB (timeReverse f) (measGN_sol_reverse hS.sol) hfR
+    (measGN_reverseFlow φ) (measGN_char_reverse hS.char) N hS.two_le
+  refine ⟨Cσ 1 * (N : ℝ) ^ (1 : ℝ), ?_, ?_⟩
+  · intro s hs z
+    change ContinuousAt (fun p : ℝ × Phase => score g p.1 p.2) (s, z)
+    have he : (fun p : ℝ × Phase => score g p.1 p.2) =
+        fun p : ℝ × Phase => -score gR (-p.1) (phaseReflect p.2) := funext fun p => hscore _ _
+    rw [he]
+    have harg : Continuous (fun p : ℝ × Phase => (-p.1, phaseReflect p.2)) :=
+      continuous_fst.neg.prodMk (phaseReflect.continuous.comp continuous_snd)
+    have hmem : -s ∈ Ioo (-1 : ℝ) (T' + 1) := ⟨by linarith [hs.2], by linarith [hs.1]⟩
+    have hc : ContinuousAt (fun p : ℝ × Phase => score gR p.1 p.2) (-s, phaseReflect z) :=
+      (hd (-s) hmem (phaseReflect z)).continuousAt
+    exact (hc.comp (f := fun p : ℝ × Phase => (-p.1, phaseReflect p.2))
+      (harg.continuousAt (x := (s, z)))).neg
+  · intro s hs z
+    change ‖score g s z‖ ≤ _
+    rw [hscore, norm_neg]
+    have hmem : -s ∈ Icc (-1 : ℝ) (T' + 1) := ⟨by linarith [hs.2], by linarith [hs.1]⟩
+    obtain ⟨_, _, _, _, _, _, _, hbd, _⟩ := hb (-s) hmem
+    exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hbd 1 one_pos (phaseReflect z))
 
 /-- **A jointly continuous representative of `U^{K^τ}` on a negative window** (as
 `PairEnv.measG_Ukernel_rep`): for `T' > 0` and `[a, b] ⊂ (-(T'+1), 1)` there is a jointly

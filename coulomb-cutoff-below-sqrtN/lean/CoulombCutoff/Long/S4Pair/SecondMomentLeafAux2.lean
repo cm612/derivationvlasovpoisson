@@ -15,7 +15,7 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
   `P = P^τ` are `pairtotal_PB_centred`, `pairtotal_PB_sup`, the continuity
   `PairEnv.measAux_continuous_primPB_clamp` and two inputs: the Lipschitz bound of
   `P^τ(·, z)` uniform in `z` (`smla2_primP_lip_fst`) and its differentiability at a given point
-  for `μ_t`-a.e. `z` (open leaf `smla2_primP_ae_diff_fst`).
+  for `μ_t`-a.e. `z` (`smla2_primP_ae_diff_fst`).
 * **Mean square of the velocity coefficients** (rev3 L1384-1399, `smla2_vel_mean_sq`): with
   `c̄(z) = ∫ C(z, y) dμ(y)` (`smla2Mean`) and
   `H_1(y, y') = N² ∫ (C(z, y) - c̄(z))·(C(z, y') - c̄(z)) dμ(z)` (`smla2H1`):
@@ -25,9 +25,7 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
   `eq:glz` on the sub-family `K'` (`smla2_glz_sub`) at order `q = L^{a+2κ}` when `|K'|² > N`,
   the trivial bound `|K'|² sup|H_1|` when `|K'|² ≤ N`; `N m³ ≤ 1` (`smla2_vel_num`).
 
-Sorried leaves: `smla2_primP_ae_diff_fst` (risk M),
-`smla2_vel_kernel` (risk L), `smla2_vel_mean_bound` (risk H), `smla2_vel_H1` (risk H),
-`smla2_glz_sub` (risk M).
+Open leaves: `smla2_vel_mean_bound` and `smla2_vel_H1`.
 
 Differs from the paper: the diagonal and the off-diagonal part of `∑_{k,l} H_1` are bounded
 separately; for `|K'|² ≤ N` the off-diagonal sum is bounded by its number of terms times the
@@ -314,7 +312,216 @@ for the Lipschitz `K^τ`); Fubini (`Measure.ae_ae_comm`, the good set is Borel b
 integrand is Lipschitz in `a` uniformly in `s`, as in `smla2_primP_lip_fst`).  Risk M. -/
 theorem smla2_primP_ae_diff_fst : PairDet fun N _ _ e t => ∀ y : Phase,
     ∀ᵐ z ∂(e.mu t), DifferentiableAt ℝ (fun a => e.primP N (tauLong e.β e.κ N) t a z) y := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨N₀, hN₀⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
+  refine ⟨0, N₀, fun f φ N Kε hS hN t ht => ?_⟩
+  let l := tauLong β κ N
+  let g := referenceDensity ϕ Cg W fin φ N
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  change ∀ y : Phase, ∀ᵐ z ∂(vlasovMeasure g t),
+    DifferentiableAt ℝ (fun a => e.primP N l t a z) y
+  have hl0 : 0 < l := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
+  have hl1 : l < 1 := (hN₀ N hN).trans_lt (by norm_num)
+  obtain ⟨U, hUc, hU⟩ := e.measAux_Ukernel_rep hD hS rfl hl0.le hl1
+  have hε : 0 < cutoffScale β N := by
+    have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
+    unfold cutoffScale
+    positivity
+  have hC₀ := hS.kernel.nonneg_C₀ hε
+  let BQ : ℝ := (|C₀| + 1) / cutoffScale β N ^ 2
+  have hBQ0 : 0 ≤ BQ := by dsimp [BQ]; positivity
+  have hKb (x : Pos) : ‖Kε x‖ ≤ BQ := by
+    refine (cap_cutoffKernel_norm_le hD.ω_mem hε hS.kernel x).trans ?_
+    dsimp [BQ]
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_left₀ hε.le (le_max_right _ _) 2)
+  obtain ⟨M, hM0, hM⟩ := profile_lipschitz hD.profile
+  have h01 (x : Pos) : |χ (‖x‖ / l)| ≤ 1 := by
+    obtain ⟨h0, h1⟩ := hD.profile.mem_Icc_fixedCore (‖x‖ / l)
+    rwa [abs_of_nonneg h0]
+  have hQb (x : Pos) : ‖e.Ktau N x‖ ≤ BQ := by
+    change ‖χ (‖x‖ / l) • Kε x‖ ≤ BQ
+    rw [norm_smul, Real.norm_eq_abs]
+    simpa only [one_mul] using mul_le_mul (h01 x) (hKb x) (norm_nonneg _) zero_le_one
+  let LQ := M / l * BQ + C₀ * (cutoffScale β N ^ 3)⁻¹
+  have hLQ0 : 0 ≤ LQ := by dsimp [LQ]; positivity
+  have hQL (x y : Pos) : ‖e.Ktau N x - e.Ktau N y‖ ≤ LQ * ‖x - y‖ :=
+    smul_lip_bound h01 (radial_profile_lip hM0 hl0 hM) hKb (fun x y => hS.kernel.lipschitz x y) x y
+  have hQc : Continuous (e.Ktau N) := by
+    refine (LipschitzWith.of_dist_le_mul (K := LQ.toNNReal) fun x y => ?_).continuous
+    rw [Real.coe_toNNReal _ hLQ0, dist_eq_norm, dist_eq_norm]
+    exact hQL x y
+  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  let B1 : ℝ := Cσ 1 * (N : ℝ) ^ (1 : ℝ)
+  have htime : ∀ s ∈ Icc (0 : ℝ) (T + l), s ∈ Icc (-1 : ℝ) (T + 1) := fun s hs =>
+    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (score g s) ∧
+      (∀ z, ‖score g s z‖ ≤ B1) ∧ ∀ z z', ‖score g s z - score g s z'‖ ≤ B1 * dist z z' := by
+    intro s hs
+    obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hbt s (htime s hs)
+    have hs' : s ∈ Ioo (-1 : ℝ) (T + 1) :=
+      ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have hd : Differentiable ℝ (score g s) := fun z => by
+      have hpair : DifferentiableAt ℝ (fun y : Phase => (s, y)) z := by fun_prop
+      exact (hψd s hs' z).comp z hpair
+    have hb : ∀ z, ‖score g s z‖ ≤ B1 := fun z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hsc 1 one_pos z)
+    have hfd : ∀ z, ‖fderiv ℝ (score g s) z‖ ≤ B1 := fun z =>
+      (le_add_of_nonneg_left (norm_nonneg _)).trans (hsc 1 one_pos z)
+    refine ⟨hd, hb, fun z z' => ?_⟩
+    have hh := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score g s) (s := univ)
+      (fun x _ => hd x) (fun x _ => hfd x) convex_univ (mem_univ z') (mem_univ z)
+    rwa [dist_eq_norm]
+  have hB1 : 0 ≤ B1 := (norm_nonneg _).trans ((hscore 0 ⟨le_rfl, by linarith [hD.T_pos]⟩).2.1 0)
+  let LU := 2 * (B1 * BQ + 2 * B1 * LQ)
+  have hLU : 0 ≤ LU := by dsimp [LU]; positivity
+  have hUL : ∀ s ∈ Icc (0 : ℝ) (T + l), ∀ a a' b, |U s a b - U s a' b| ≤ LU * dist a a' := by
+    intro s hs a a' b
+    obtain ⟨hd, hb, hL⟩ := hscore s hs
+    obtain ⟨-, hpos, hint, -⟩ := hbt s (htime s hs)
+    have : IsProbabilityMeasure (vlasovMeasure g s) :=
+      vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
+    rw [← hU s hs a b, ← hU s hs a' b, dist_eq_norm]
+    exact UQ_lip_first (vlasovMeasure g s) hd.continuous hb
+      (fun z z' => by rw [← dist_eq_norm]; exact hL z z') hQc hQb hQL a a' b
+  obtain ⟨C, α, hb⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  have htime' : ∀ s ∈ Icc (0 : ℝ) l, t + s ∈ Icc (0 : ℝ) (T + l) := fun s hs =>
+    ⟨by linarith [hs.1, ht.1], by linarith [hs.2, ht.2]⟩
+  have htI : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hfb := (hb f hS.sol hS.init φ hS.char).flow_bounds
+  have hC : 0 ≤ C := (norm_nonneg _).trans ((hfb t htI t htI).2 0).1
+  have hflow (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) (a a' : Phase) :
+      dist (φ (t + s) t a) (φ (t + s) t a') ≤ C * dist a a' := by
+    obtain ⟨hcd, hb⟩ := hfb (t + s) (htime _ (htime' s hs)) t htI
+    simp only [dist_eq_norm]
+    exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := φ (t + s) t) (s := univ)
+      (fun x _ => (hcd.differentiable (by norm_num)).differentiableAt)
+      (fun x _ => (hb x).1) convex_univ (mem_univ a') (mem_univ a)
+  let F : Phase → Phase → ℝ → ℝ := fun a z s =>
+    (1 - s / l) * U (t + s) (φ (t + s) t a) (φ (t + s) t z)
+  have hφc := IsVlasovCharacteristic.continuous_aux hS.sol hS.char
+  have hex (a : Phase) : Continuous (fun s : ℝ => φ (t + s) t a) :=
+    hφc.comp ((continuous_const.add continuous_id).prodMk (continuous_const.prodMk continuous_const))
+  have hFc (a z : Phase) : Continuous (F a z) := by
+    dsimp [F]
+    exact (continuous_const.sub (continuous_id.div_const l)).mul
+      (hUc.comp ((continuous_const.add continuous_id).prodMk ((hex a).prodMk (hex z))))
+  have hrep (a z : Phase) : e.primP N l t a z = (N : ℝ)⁻¹ * ∫ s in (0 : ℝ)..l, F a z s := by
+    unfold PairEnv.primP AvgCtx.primPQ
+    congr 1
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [uIcc_of_le hl0.le] at hs
+    dsimp [F]
+    rw [← hU (t + s) (htime' s hs)]
+    rfl
+  have hKL : LipschitzWith LQ.toNNReal (e.Ktau N) := by
+    refine LipschitzWith.of_dist_le_mul fun x y => ?_
+    rw [Real.coe_toNNReal _ hLQ0, dist_eq_norm, dist_eq_norm]
+    exact hQL x y
+  have hFD (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) (a a' z : Phase) :
+      dist (F a z s) (F a' z s) ≤ LU * C * dist a a' := by
+    have hw : 0 ≤ 1 - s / l := sub_nonneg.mpr ((div_le_one hl0).2 hs.2)
+    have hw' : 1 - s / l ≤ 1 := sub_le_self _ (div_nonneg hs.1 hl0.le)
+    rw [Real.dist_eq]
+    dsimp [F]
+    rw [← mul_sub, abs_mul, abs_of_nonneg hw]
+    calc
+      _ ≤ |U (t + s) (φ (t + s) t a) (φ (t + s) t z) -
+          U (t + s) (φ (t + s) t a') (φ (t + s) t z)| := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hw' (abs_nonneg _)
+      _ ≤ LU * dist (φ (t + s) t a) (φ (t + s) t a') := hUL _ (htime' s hs) _ _ _
+      _ ≤ LU * (C * dist a a') := mul_le_mul_of_nonneg_left (hflow s hs a a') hLU
+      _ = _ := by ring
+  have hFjoint : Continuous (fun q : ℝ × Phase × Phase => F q.2.1 q.2.2 q.1) := by
+    change Continuous (fun q : ℝ × Phase × Phase => (1 - q.1 / l) *
+      U (t + q.1) (φ (t + q.1) t q.2.1) (φ (t + q.1) t q.2.2))
+    refine (by fun_prop : Continuous (fun q : ℝ × Phase × Phase => 1 - q.1 / l)).mul
+      (hUc.comp (f := fun q : ℝ × Phase × Phase =>
+        (t + q.1, φ (t + q.1) t q.2.1, φ (t + q.1) t q.2.2)) ?_)
+    exact (continuous_const.add continuous_fst).prodMk
+      ((hφc.comp (by fun_prop : Continuous (fun q : ℝ × Phase × Phase => (t + q.1, t, q.2.1)))).prodMk
+        (hφc.comp (by fun_prop : Continuous (fun q : ℝ × Phase × Phase => (t + q.1, t, q.2.2)))))
+  have hF_eq (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) (a z : Phase) :
+      F a z s = (1 - s / l) * e.ctx.Ukernel (e.Ktau N) (t + s) (φ (t + s) t a) (φ (t + s) t z) := by
+    dsimp [F]
+    rw [hU _ (htime' s hs)]
+  obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
+  have hShift := (henv f φ N Kε hS).1
+  have hprob_t : IsProbabilityMeasure (vlasovMeasure g t) := by
+    obtain ⟨-, hpos, hint, -⟩ := hbt t htI
+    exact vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
+  have hmap (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) :
+      (vlasovMeasure g t).map (φ (t + s) t) = vlasovMeasure g (t + s) :=
+    AvgCtx.map_pathAt_ref hShift g (initialReference ϕ Cg W fin N) (fun _ _ => rfl)
+      htI (htime _ (htime' s hs))
+  intro y
+  let G : (ℝ × Phase) → Phase → ℝ := fun q a => F a q.2 q.1
+  have hGc : Continuous (Function.uncurry G) :=
+    hFjoint.comp ((continuous_fst.fst).prodMk (continuous_snd.prodMk continuous_fst.snd))
+  have hgood : MeasurableSet
+      {q : ℝ × Phase | DifferentiableAt ℝ (fun a => F a q.2 q.1) y} :=
+    (measurableSet_of_differentiableAt_with_param ℝ hGc).preimage
+      (measurable_id.prodMk (measurable_const (a := y)))
+  have h1 : ∀ᵐ s ∂(volume.restrict (Ioc (0 : ℝ) l)), ∀ᵐ z ∂(vlasovMeasure g t),
+      DifferentiableAt ℝ (fun a => F a z s) y := by
+    rw [ae_restrict_iff' measurableSet_Ioc]
+    refine Filter.Eventually.of_forall fun s hs => ?_
+    have hsI : s ∈ Icc (0 : ℝ) l := ⟨hs.1.le, hs.2⟩
+    have hts := htime' s hsI
+    have hm := htime _ hts
+    obtain ⟨-, hpos, hint, -⟩ := hbt (t + s) hm
+    have : IsProbabilityMeasure (vlasovMeasure g (t + s)) :=
+      vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
+    have hpc : Continuous (φ (t + s) t) := hφc.comp
+      (continuous_const.prodMk (continuous_const.prodMk continuous_id))
+    have hac : vlasovMeasure g (t + s) ≪ volume := withDensity_absolutelyContinuous _ _
+    have hae := ae_differentiableAt_sub_fst hKL hac (φ (t + s) t y).1
+    rw [← hmap s hsI] at hae
+    have hae' := ae_of_ae_map hpc.aemeasurable hae
+    obtain ⟨hψd, hψb, hψL⟩ := hscore (t + s) hts
+    filter_upwards [hae'] with z hz
+    rw [show (fun a => F a z s) = fun a => (1 - s / l) *
+      e.ctx.Ukernel (e.Ktau N) (t + s) (φ (t + s) t a) (φ (t + s) t z) from
+        funext fun a => hF_eq s hsI a z]
+    refine DifferentiableAt.const_mul ?_ _
+    have hinner : DifferentiableAt ℝ (φ (t + s) t) y :=
+      ((hfb (t + s) hm t htI).1.differentiable (by norm_num)).differentiableAt
+    have houter : DifferentiableAt ℝ
+        (fun a => e.ctx.Ukernel (e.Ktau N) (t + s) a (φ (t + s) t z)) (φ (t + s) t y) :=
+      UQ_differentiableAt_fst (vlasovMeasure g (t + s)) hac hB1 hψd hψb
+        (fun a b => by rw [← dist_eq_norm]; exact hψL a b) hQb hKL hz
+    exact houter.comp y hinner
+  have h2 := (Measure.ae_ae_comm hgood).1 h1
+  filter_upwards [h2] with z hz
+  let H : ℝ → Phase → ℝ := fun s a => F a z s
+  have hHc : Continuous (Function.uncurry H) :=
+    hFjoint.comp (continuous_fst.prodMk (continuous_snd.prodMk continuous_const))
+  have hcont (a : Phase) : Continuous (fun s => H s a) :=
+    hHc.comp (continuous_id.prodMk continuous_const)
+  have hmeas : Measurable (fun s => fderiv ℝ (H s) y) :=
+    (measurable_fderiv_with_param ℝ hHc).comp (measurable_id.prodMk measurable_const)
+  have hlip : ∀ᵐ s ∂(volume.restrict (Ioc (0 : ℝ) l)),
+      LipschitzOnWith (Real.nnabs (LU * C)) (H s) univ := by
+    rw [ae_restrict_iff' measurableSet_Ioc]
+    refine Filter.Eventually.of_forall fun s hs => ?_
+    refine (LipschitzWith.of_dist_le_mul fun a a' => ?_).lipschitzOnWith
+    rw [Real.coe_nnabs, abs_of_nonneg (mul_nonneg hLU hC)]
+    exact hFD s ⟨hs.1.le, hs.2⟩ a a' z
+  have hdiff : ∀ᵐ s ∂(volume.restrict (Ioc (0 : ℝ) l)),
+      HasFDerivAt (H s) (fderiv ℝ (H s) y) y := by
+    filter_upwards [hz] with s hs
+    exact hs.hasFDerivAt
+  have key := hasFDerivAt_integral_of_dominated_loc_of_lip (𝕜 := ℝ)
+    (μ := volume.restrict (Ioc (0 : ℝ) l)) (F := fun a s => H s a)
+    (F' := fun s => fderiv ℝ (H s) y) (x₀ := y) (s := univ) (bound := fun _ => LU * C)
+    Filter.univ_mem
+    (Filter.Eventually.of_forall fun a => (hcont a).aestronglyMeasurable)
+    ((hcont y).integrableOn_Ioc) hmeas.aestronglyMeasurable hlip (integrable_const _) hdiff
+  rw [show (fun a => e.primP N l t a z) = fun a => (N : ℝ)⁻¹ * ∫ s in Ioc (0 : ℝ) l, H s a from
+    funext fun a => by rw [hrep a z, intervalIntegral.integral_of_le hl0.le]]
+  exact (key.2.const_mul _).differentiableAt
 
 /-- **Centring of `h^τ`, `g^τ` in the second variable** (rev3 L1405-1406): `smla2_grad_centred`
 for `P = P^τ` with `pairtotal_PB_centred`, `pairtotal_PB_sup`, the continuity
@@ -485,13 +692,13 @@ theorem smla2_expand (μ : Measure Phase) [IsProbabilityMeasure μ] (C : Phase �
       field_simp
       ring
 
-/-- **`eq:glz` on a sub-family of the labels** (leaf): the tail bound of `glz_tail_exp` for the
+/-- **`eq:glz` on a sub-family of the labels**: the tail bound of `glz_tail_exp` for the
 U-statistic over the labels of `K'` (with `|K'|` in place of `N`).  Informal proof: `Cg` from
 `glz_tail_exp`; enumerate `K'` increasingly by `e : Fin |K'| ≃o K'` (`Finset.orderIsoOfFin`);
 `Z ↦ (Z (e i))_i` pushes `μ^{⊗N}` forward to `μ^{⊗|K'|}` (marginal of a product measure,
 `measurePreserving_piEquivPiSubtypeProd`); the sum over `k < l` in `K'` is the sum over `i < j`
 in `Fin |K'|` (`e` is monotone), so the event is the preimage of the event of `glz_tail_exp`
-for `N := |K'|`.  Risk M. -/
+for `N := |K'|`. -/
 theorem smla2_glz_sub : ∃ Cg : ℝ, 0 < Cg ∧ ∀ (μ : Measure Phase) [IsProbabilityMeasure μ]
     (H : Phase → Phase → ℝ) {a b c d : ℝ}, GLZBounds μ H a b c d →
     ∀ N : ℕ, ∀ K' : Finset (Fin N), 1 ≤ K'.card → ∀ q : ℝ, 2 ≤ q → ∀ u : ℝ, 0 < u →
@@ -503,7 +710,65 @@ theorem smla2_glz_sub : ∃ Cg : ℝ, 0 < Cg ∧ ∀ (μ : Measure Phase) [IsPro
         {Z | u ≤ |((K'.card : ℕ) : ℝ)⁻¹ * ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l),
           H (Z k) (Z l)|} ≤
       ENNReal.ofReal (Real.exp (-q)) := by
-  sorry
+  classical
+  obtain ⟨Cg, hCg, htail⟩ := glz_tail_exp
+  refine ⟨Cg, hCg, ?_⟩
+  intro μ _ H a b c d hH N K' hK q hq u hu h1 h2 h3 h4
+  let _ : Fintype {j // j ∈ K'} := Subtype.fintype _
+  let e : Fin K'.card ≃o K' := K'.orderIsoOfFin rfl
+  let restrictK (Z : Fin N → Phase) (i : Fin K'.card) : Phase := Z (e i)
+  have hmp0 := measurePreserving_piEquivPiSubtypeProd (fun _ : Fin N => μ) (fun j => j ∈ K')
+  have hmp1 : MeasurePreserving (Prod.fst : ((K' → Phase) × ({j // j ∉ K'} → Phase)) → K' → Phase)
+      ((Measure.pi (fun _ : K' => μ)).prod (Measure.pi (fun _ : {j // j ∉ K'} => μ)))
+      (Measure.pi (fun _ : K' => μ)) := measurePreserving_fst
+  have hmp2 := measurePreserving_piCongrLeft (fun _ : Fin K'.card => μ) e.toEquiv.symm
+  have hmp : MeasurePreserving restrictK (Measure.pi (fun _ : Fin N => μ))
+      (Measure.pi (fun _ : Fin K'.card => μ)) := by
+    convert hmp2.comp (hmp1.comp hmp0) using 1
+    funext Z i
+    change Z (e i) =
+      MeasurableEquiv.piCongrLeft (fun _ : Fin K'.card => Phase) e.toEquiv.symm
+        (fun j : K' => Z j) i
+    simpa using
+      (MeasurableEquiv.piCongrLeft_apply_apply e.toEquiv.symm (β := fun _ : Fin K'.card => Phase)
+        (fun j : K' => Z j) (e i)).symm
+  have hsum (F : Fin N → ℝ) :
+      (∑ i : Fin K'.card, F (e i)) = ∑ j ∈ K', F j := by
+    calc
+      _ = ∑ j : K', F j := Equiv.sum_comp e.toEquiv (fun j : K' => F j)
+      _ = _ := (Finset.sum_subtype K' (fun _ => Iff.rfl) F).symm
+  have hpairs (Z : Fin N → Phase) :
+      (∑ i, ∑ j ∈ Finset.Ioi i, H (restrictK Z i) (restrictK Z j)) =
+        ∑ i ∈ K', ∑ j ∈ K'.filter (fun j => i < j), H (Z i) (Z j) := by
+    have hIoi (i : Fin K'.card) : Finset.Ioi i = Finset.univ.filter (fun j => i < j) := by
+      ext j
+      simp only [Finset.mem_Ioi, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp_rw [hIoi, Finset.sum_filter]
+    dsimp [restrictK]
+    have hlt (i j : Fin K'.card) : i < j ↔ (e i : Fin N) < (e j : Fin N) :=
+      e.lt_iff_lt.symm
+    simp_rw [hlt]
+    have hinner (i : Fin K'.card) :
+        (∑ j, if (e i : Fin N) < e j then H (Z (e i)) (Z (e j)) else 0) =
+          ∑ j ∈ K', if (e i : Fin N) < j then H (Z (e i)) (Z j) else 0 := by
+      exact hsum (fun j => if (e i : Fin N) < j then H (Z (e i)) (Z j) else 0)
+    simp_rw [hinner]
+    exact hsum (fun i => ∑ j ∈ K', if i < j then H (Z i) (Z j) else 0)
+  let S : Set (Fin K'.card → Phase) := {Z | u ≤ |(K'.card : ℝ)⁻¹ *
+    ∑ i, ∑ j ∈ Finset.Ioi i, H (Z i) (Z j)|}
+  have hSm : MeasurableSet S := by
+    refine measurableSet_le measurable_const (Measurable.abs (measurable_const.mul ?_))
+    refine Finset.measurable_sum _ fun i _ => Finset.measurable_sum _ fun j _ => ?_
+    have hm : Measurable (fun Z : Fin K'.card → Phase => (Z i, Z j)) :=
+      (measurable_pi_apply i).prodMk (measurable_pi_apply j)
+    exact hH.1.comp hm
+  have hpre :
+      {Z : Fin N → Phase | u ≤ |(K'.card : ℝ)⁻¹ *
+        ∑ i ∈ K', ∑ j ∈ K'.filter (fun j => i < j), H (Z i) (Z j)|} = restrictK ⁻¹' S := by
+    ext Z
+    simp only [S, Set.mem_ofPred_eq, Set.mem_preimage, hpairs]
+  rw [hpre, hmp.measure_preimage hSm.nullMeasurableSet]
+  exact htail μ H hH K'.card hK q hq u hu h1 h2 h3 h4
 
 set_option maxHeartbeats 1000000 in
 /-- **Regularity of `C`** (leaf): `(z, y) ↦ C(z, y)` is measurable, `C(·, y) ∈ L²(μ_t)` and
