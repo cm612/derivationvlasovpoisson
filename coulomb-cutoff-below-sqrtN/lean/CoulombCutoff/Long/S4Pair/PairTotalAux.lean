@@ -27,10 +27,10 @@ Route (rev3 L1153-1167): apply `eq:glz` (`glz_tail`, A.I6.5, Markov at order `q 
   along the flow, `pairtotal_weighted_centred`, `PairEnv.pairtotal_prim_centred`), suprema
   (`pairtotal_PB_sup`, a copy of the downstream `rabs_sup_bound`), row norms
   (`pairtotal_PB_rows`, from `rowg_bound`);
-* `pairtotal_data_U` (reduced to one leaf): row `L²` norm (`pairtotal_U_row_sq`, kernel moments
+* `pairtotal_data_U` (proved): row `L²` norm (`pairtotal_U_row_sq`, kernel moments
   over annuli), supremum (`UQ_abs_le`), and the operator norm split into "centring is a
   contraction" (`pairtotal_opNorm_UQ_le`, proved) and the uniform operator norm of
-  `h^{K_ε-K^τ}` (`pairtotal_hQ_opNorm`, the remaining leaf, risk H).
+  `h^{K_ε-K^τ}` (`pairtotal_hQ_opNorm`, by weighted Schur).
 
 Differs from the paper: the data of `U^{K_ε-K^τ}` is allowed a loss `L^σ` in the row norm and the
 supremum (not in the operator norm); the paper's `≲` there is stronger.  The density bounds are the
@@ -1454,15 +1454,73 @@ theorem pairtotal_opNorm_UQ_le (μ : Measure Phase) [IsProbabilityMeasure μ] {�
   exact (pairtotal_eLpNorm_centre_le μ hFi.aestronglyMeasurable).trans
     (le_iSup_of_le (fun z' => g z' - m) (le_iSup_of_le hgtm (le_iSup_of_le hgt2 le_rfl)))
 
-/-- **Uniform operator norm of `h^{K_ε - K^τ}`** (sub-leaf of `pairtotal_data_U`, risk H; rev3
-L1159-1162).  Informal proof: `(h g)(z) = ψ_t(z) · (Q ∗ ρ_g)(x) - (Q ∗ j_g)(x)` with
-`ρ_g(y) = ∫ g g_t(y, v) dv`, `j_g(y) = ∫ ψ_t g g_t(y, v) dv`, `Q = K_ε - K^τ`.  By Cauchy-Schwarz
-in `v` and `g_t + g_t |ψ_t|² ≤ C W_t ≤ C' ⟨v⟩^{-n}` (`eq:score`, `referenceDensity_bounds`,
-`capEnv_facts`), `ρ_g, j_g ∈ L¹_x ∩ L²_x` with norms `≤ C ‖g‖_{L²(μ)}`.  Split
-`Q = Q 1_{|x| ≤ 1} + Q 1_{|x| > 1}`: `‖Q 1_{|x|≤1}‖_{L¹} ≤ C` (Young: `L²_x → L²_x`) and
-`|Q 1_{|x|>1}| ≤ C` (`L¹_x → L^∞_x`), uniformly in `τ, ε`.  Finally
-`‖ψ_t(z) F(x)‖_{L²(μ)}² = ∫ |F|² (∫ |ψ_t|² g_t dv) dx ≤ C (‖F‖²_{L²_x} + ‖F‖²_{L^∞_x})` and the same
-without `ψ_t`.  The constant depends only on the datum. -/
+/-- Dividing by a positive weight and absorbing its square into the reference measure preserves the
+`L²` norm. -/
+private theorem pairtotal_eLpNorm_div_weight {μ : Measure Phase} {w G : Phase → ℝ}
+    (hw : Measurable w) (hwp : ∀ z, 0 < w z) (hG : Measurable G) :
+    eLpNorm (fun z => G z / w z) 2 (μ.withDensity fun z => ENNReal.ofReal (w z ^ 2)) =
+      eLpNorm G 2 μ := by
+  have hm := (hw.pow_const 2).ennreal_ofReal
+  have hdiv : AEStronglyMeasurable (fun z => G z / w z)
+      (μ.withDensity fun z => ENNReal.ofReal (w z ^ 2)) := (hG.div hw).aestronglyMeasurable
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hdiv,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hG.aestronglyMeasurable]
+  congr 1
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+  rw [lintegral_withDensity_eq_lintegral_mul _ hm (by fun_prop)]
+  refine lintegral_congr fun z => ?_
+  simp only [Pi.mul_apply]
+  rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _),
+    ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (sq_nonneg _)]
+  congr 1
+  rw [norm_div, Real.norm_of_nonneg (hwp z).le]
+  field_simp [(hwp z).ne']
+
+/-- Weighted Schur test in `L²(μ)` by conjugation with a strictly positive weight. -/
+private theorem pairtotal_weighted_schur {μ : Measure Phase} [SFinite μ] {H : Phase → Phase → ℝ}
+    (hH : Measurable (Function.uncurry H)) {w : Phase → ℝ} (hw : Measurable w) (hwp : ∀ z, 0 < w z)
+    (ν : Measure Phase := μ.withDensity fun z => ENNReal.ofReal (w z ^ 2))
+    (hν : ν = μ.withDensity fun z => ENNReal.ofReal (w z ^ 2))
+    [SFinite ν] (J : Phase → Phase → ℝ := fun x y => H x y / (w x * w y))
+    (hJ : J = fun x y => H x y / (w x * w y))
+    {A : ℝ} (hA0 : 0 ≤ A) (hAi : ∀ x, Integrable (J x) ν)
+    (hBi : ∀ y, Integrable (fun x => J x y) ν)
+    (hA : ∀ x, ∫ y, |J x y| ∂ν ≤ A) (hB : ∀ y, ∫ x, |J x y| ∂ν ≤ A) :
+    opNormL2 μ H ≤ ENNReal.ofReal A := by
+  have hJm : Measurable (Function.uncurry J) := by
+    rw [hJ]
+    exact hH.div ((hw.comp measurable_fst).mul (hw.comp measurable_snd))
+  unfold opNormL2
+  refine iSup_le fun G => iSup_le fun hG => iSup_le fun hG2 => ?_
+  let T : Phase → ℝ := fun x => ∫ y, H x y * G y ∂μ
+  have hT : Measurable T :=
+    (StronglyMeasurable.integral_prod_right'
+      (hH.mul (hG.comp measurable_snd)).stronglyMeasurable).measurable
+  have hSch := eLpNorm_integral_operator_le_of_schur hJm hAi hBi hA hB
+    (g := fun y => G y / w y) (hG.div hw)
+  have hId : (fun x => ∫ y, J x y * (G y / w y) ∂ν) = fun x => T x / w x := by
+    funext x
+    rw [hν, integral_withDensity_eq_integral_toReal_smul (hw.pow_const 2).ennreal_ofReal
+      (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+    dsimp [T]
+    rw [div_eq_mul_inv, ← integral_mul_const]
+    apply integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+    rw [hJ, ENNReal.toReal_ofReal (sq_nonneg _)]
+    field_simp [(hwp x).ne', (hwp y).ne']
+  have e1 := pairtotal_eLpNorm_div_weight (μ := μ) hw hwp hT
+  have e2 := pairtotal_eLpNorm_div_weight (μ := μ) hw hwp hG
+  rw [hId, hν, e1, e2, show Real.sqrt (A * A) = A by rw [← pow_two, Real.sqrt_sq hA0]] at hSch
+  refine hSch.trans ?_
+  calc
+    ENNReal.ofReal A * eLpNorm G 2 μ ≤ ENNReal.ofReal A * 1 := by gcongr
+    _ = _ := mul_one _
+
+/-- **Uniform operator norm of `h^{K_ε - K^τ}`** (rev3 L1159-1162).
+Use weighted Schur instead of the paper's Young inequality. For `w = 1 + |ψ|`, passing from
+`μ` to `ν = w² μ` conjugates the kernel to `J(z,z') = h^Q(z,z')/(w(z)w(z'))`.
+Then `|J| ≤ 2 |Q(x-x')|`, and `ν ≤ 2 |Cr| W_t dz` by the weighted score bound.
+The transported probability density `W_t` has a uniformly bounded spatial marginal, so
+`pairtotal_kernel_rows` bounds the Schur rows uniformly. Symmetry gives the columns. -/
 theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
     ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ CU : ℝ, 0 < CU ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
@@ -1470,7 +1528,162 @@ theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
       opNormL2 (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         (hQ (score (referenceDensity ϕ Cg W fin φ N) t)
           (fun x => Kε x - kernelCut χ Kε (tauLong β κ N) x)) ≤ ENNReal.ofReal CU := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  obtain ⟨Cw, hCw, hWb⟩ := weight_bound ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  obtain ⟨Cr, _, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨K₁, hK₁, hrows⟩ := pairtotal_kernel_rows hD.datum.n_gt (K := Cw * Cw)
+  obtain ⟨Cs, henv⟩ := pairtotal_U_env hD
+  let D := |C₀| + 1
+  let A := 2 * (2 * |Cr| * (D * K₁))
+  have hD0 : 0 ≤ D := by dsimp [D]; positivity
+  have hA0 : 0 ≤ A := by dsimp [A]; positivity
+  refine ⟨A + 1, by positivity, fun f φ N Kε hS t ht => ?_⟩
+  let g := referenceDensity ϕ Cg W fin φ N
+  let ψ := score g t
+  let Wt := transportedWeight W φ
+  let μ := vlasovMeasure g t
+  let τ := tauLong β κ N
+  let Q : Pos → Pos := fun x => Kε x - kernelCut χ Kε τ x
+  let H := hQ ψ Q
+  let w : Phase → ℝ := fun z => 1 + ‖ψ z‖
+  let ν := μ.withDensity fun z => ENNReal.ofReal (w z ^ 2)
+  let G : ℝ → Phase → ℝ := fun _ z => w z ^ 2 * g t z
+  let J : Phase → Phase → ℝ := fun x y => H x y / (w x * w y)
+  change opNormL2 μ H ≤ ENNReal.ofReal (A + 1)
+  have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  obtain ⟨hprob, hψc, -, hQc, hQodd, hQb⟩ := henv f φ N Kε hS t ht
+  have : IsProbabilityMeasure μ := hprob
+  have hψc : Continuous ψ := hψc
+  have hQc : Continuous Q := hQc
+  have hQodd : ∀ x, Q (-x) = -Q x := hQodd
+  have hQb : ∀ x, ‖Q x‖ ≤ D / τ ^ 2 := hQb
+  have hN1 : 1 ≤ N := by have := hS.two_le; omega
+  have hτ : 0 < τ := capAux_tauLong_pos β κ hN1
+  have hτ1 : τ ≤ 1 := capAux_tauLong_le_one hD.β_mem.1 hD.κ_mem.1 hN1
+  have hε := capAux_cutoffScale_pos β hN1
+  obtain ⟨hQ0, hQ1⟩ := pairtotal_Q_shell hD.profile hD.ω_mem hε hS.kernel hτ
+  obtain ⟨hgc, hgpos, -, -, -, -, hgw, -, -⟩ := (hRD f hS.sol hS.init φ hS.char N hS.two_le).2.2 t htI
+  have hgc : Continuous (g t) := hgc.continuous
+  have hgpos (z : Phase) : 0 < g t z := hgpos z
+  have hwc : Continuous w := continuous_const.add hψc.norm
+  have hw1 (z : Phase) : 1 ≤ w z := le_add_of_nonneg_right (norm_nonneg _)
+  have hwp (z : Phase) : 0 < w z := zero_lt_one.trans_le (hw1 z)
+  have hGc : Continuous (G t) := (hwc.pow 2).mul hgc
+  have hG0 (z : Phase) : 0 ≤ G t z := mul_nonneg (sq_nonneg _) (hgpos z).le
+  have hWc : Continuous (Wt t) := hD.datum.W_contDiff.continuous.comp
+    ((IsVlasovCharacteristic.continuous_aux hS.sol hS.char).comp
+      (continuous_const.prodMk (continuous_const.prodMk continuous_id)))
+  have hW0 (z : Phase) : 0 ≤ Wt t z := (hD.datum.W_pos (φ 0 t z)).le
+  have hWi : ∫ z, Wt t z = 1 := by
+    change ∫ z, W (φ 0 t z) = 1
+    rw [(IsVlasovCharacteristic.measurePreserving_of_classical hω hS.sol hS.char 0 t).integral_comp
+      (IsVlasovCharacteristic.measurableEmbedding hω hS.sol hS.char 0 t) W]
+    exact hD.datum.W_integral
+  have hWt_i : Integrable (Wt t) := by
+    by_contra hn
+    rw [integral_undef hn] at hWi
+    exact zero_ne_one hWi
+  have hWprob : IsProbabilityMeasure (vlasovMeasure Wt t) :=
+    vlasovMeasure_isProbability_of hW0 hWi
+  have hWt_b (z : Phase) : Wt t z ≤ (Cw * Cw) * angleBr z.2 ^ (-n) := by
+    obtain ⟨-, h1, h2⟩ := hWb f hS.sol hS.init φ hS.char t htI z.1 z.2
+    exact h1.trans ((mul_le_mul_of_nonneg_left h2 hCw.le).trans (le_of_eq (by ring)))
+  have hGr (z : Phase) : G t z ≤ (2 * |Cr|) * Wt t z := by
+    have hsq : w z ^ 2 ≤ 2 * (1 + ‖ψ z‖ ^ 2) := by
+      change (1 + ‖ψ z‖) ^ 2 ≤ _
+      nlinarith [sq_nonneg (‖ψ z‖ - 1)]
+    have hh := hgw z
+    have hh' : g t z + g t z * ‖ψ z‖ ^ 2 ≤ Cr * Wt t z := by
+      exact le_trans (by linarith [norm_nonneg (fderiv ℝ (g t) z)]) hh
+    calc
+      G t z ≤ (2 * (1 + ‖ψ z‖ ^ 2)) * g t z := mul_le_mul_of_nonneg_right hsq (hgpos z).le
+      _ = 2 * (g t z + g t z * ‖ψ z‖ ^ 2) := by ring
+      _ ≤ 2 * (Cr * Wt t z) := mul_le_mul_of_nonneg_left hh' (by norm_num)
+      _ ≤ (2 * |Cr|) * Wt t z := by
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (le_abs_self _) (hW0 z)) (by norm_num)
+  have hGi : Integrable (G t) := by
+    refine (hWt_i.const_mul (2 * |Cr|)).mono' hGc.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun z => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (hG0 z)]
+    exact hGr z
+  have hνeq : ν = vlasovMeasure G t := by
+    change ((volume : Measure Phase).withDensity (fun z => ENNReal.ofReal (g t z))).withDensity
+      (fun z => ENNReal.ofReal (w z ^ 2)) = (volume : Measure Phase).withDensity
+        (fun z => ENNReal.ofReal (G t z))
+    rw [← withDensity_mul _ hgc.measurable.ennreal_ofReal (hwc.measurable.pow_const 2).ennreal_ofReal]
+    congr 1
+    funext z
+    rw [Pi.mul_apply, ← ENNReal.ofReal_mul (hgpos z).le, mul_comm]
+  have : IsFiniteMeasure ν := by
+    refine ⟨?_⟩
+    rw [hνeq, vlasovMeasure, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hGi (Filter.Eventually.of_forall hG0)]
+    exact ENNReal.ofReal_lt_top
+  have hQi (a : Pos) (m : Measure Phase) [IsFiniteMeasure m] :
+      Integrable (fun z => ‖Q (a - z.1)‖) m :=
+    Integrable.of_bound (hQc.norm.comp (continuous_const.sub continuous_fst)).aestronglyMeasurable
+      (D / τ ^ 2) (Filter.Eventually.of_forall fun z => by
+        rw [Real.norm_of_nonneg (norm_nonneg _)]
+        exact hQb _)
+  have hQv (a : Pos) : ∫ z, ‖Q (a - z.1)‖ ∂ν ≤ 2 * |Cr| * (D * K₁) := by
+    have : IsProbabilityMeasure (vlasovMeasure Wt t) := hWprob
+    have hr := (hrows Wt t hWc hW0 hWt_b hWprob Q τ D hτ hτ1 hD0 hQc.measurable hQ0 hQ1 a).1
+    calc
+      ∫ z, ‖Q (a - z.1)‖ ∂ν ≤ (2 * |Cr|) * ∫ z, ‖Q (a - z.1)‖ ∂(vlasovMeasure Wt t) := by
+        rw [hνeq, integral_vlasovMeasure hGc hG0, integral_vlasovMeasure hWc hW0, ← integral_const_mul]
+        have hcm : AEStronglyMeasurable (fun z : Phase => ‖Q (a - z.1)‖) volume :=
+          (hQc.norm.comp (continuous_const.sub continuous_fst)).aestronglyMeasurable
+        have hi := (hWt_i.const_mul (2 * |Cr|)).mul_bdd (c := D / τ ^ 2) hcm
+          (Filter.Eventually.of_forall fun z => by
+            rw [Real.norm_of_nonneg (norm_nonneg _)]
+            exact hQb (a - z.1))
+        refine integral_mono_of_nonneg
+          (Filter.Eventually.of_forall fun z => mul_nonneg (hG0 z) (norm_nonneg _)) ?_
+          (Filter.Eventually.of_forall fun z => ?_)
+        · convert hi using 1
+          funext z
+          ring
+        · dsimp
+          rw [← mul_assoc]
+          exact mul_le_mul_of_nonneg_right (hGr z) (norm_nonneg _)
+      _ ≤ _ := mul_le_mul_of_nonneg_left hr (by positivity)
+  have hHm : Measurable (Function.uncurry H) := measurable_hQ ψ Q hψc.measurable hQc.measurable
+  have hJm : Measurable (Function.uncurry J) :=
+    hHm.div ((hwc.measurable.comp measurable_fst).mul (hwc.measurable.comp measurable_snd))
+  have hJsymm (x y : Phase) : J x y = J y x := by
+    change H x y / (w x * w y) = H y x / (w y * w x)
+    have hh : H x y = H y x := hQ_symm ψ Q hQodd x y
+    rw [hh, mul_comm (w y) (w x)]
+  have hJb (x y : Phase) : |J x y| ≤ 2 * ‖Q (x.1 - y.1)‖ := by
+    have hx : w x ≤ w x * w y := by simpa only [mul_one] using mul_le_mul_of_nonneg_left (hw1 y) (hwp x).le
+    have hy : w y ≤ w x * w y := by simpa only [one_mul] using mul_le_mul_of_nonneg_right (hw1 x) (hwp y).le
+    have hs : ‖ψ x - ψ y‖ ≤ 2 * (w x * w y) := by
+      refine (norm_sub_le _ _).trans ?_
+      change _ ≤ 2 * (w x * w y)
+      have ex : ‖ψ x‖ ≤ w x := le_add_of_nonneg_left zero_le_one
+      have ey : ‖ψ y‖ ≤ w y := le_add_of_nonneg_left zero_le_one
+      linarith
+    change |H x y / (w x * w y)| ≤ _
+    rw [abs_div, abs_of_pos (mul_pos (hwp x) (hwp y)), div_le_iff₀ (mul_pos (hwp x) (hwp y))]
+    exact (abs_real_inner_le_norm _ _).trans
+      ((mul_le_mul_of_nonneg_right hs (norm_nonneg _)).trans (le_of_eq (by ring)))
+  have hJi (x : Phase) : Integrable (J x) ν :=
+    ((hQi x.1 ν).const_mul 2).mono' (hJm.comp measurable_prodMk_left).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun y => by rw [Real.norm_eq_abs]; exact hJb x y)
+  have hJrow (x : Phase) : ∫ y, |J x y| ∂ν ≤ A := by
+    calc
+      ∫ y, |J x y| ∂ν ≤ ∫ y, 2 * ‖Q (x.1 - y.1)‖ ∂ν :=
+        integral_mono (hJi x).abs ((hQi x.1 ν).const_mul 2) (hJb x)
+      _ ≤ A := by rw [integral_const_mul]; exact mul_le_mul_of_nonneg_left (hQv x.1) (by norm_num)
+  have hJcol_i (y : Phase) : Integrable (fun x => J x y) ν :=
+    (hJi y).congr (Filter.Eventually.of_forall fun x => hJsymm y x)
+  have hJcol (y : Phase) : ∫ x, |J x y| ∂ν ≤ A := by
+    simpa only [hJsymm _ y] using hJrow y
+  exact (pairtotal_weighted_schur hHm hwc.measurable hwp ν rfl J rfl hA0 hJi hJcol_i hJrow hJcol).trans
+    (ENNReal.ofReal_le_ofReal (by linarith))
 
 /-- **Uniform operator norm of `U^{K_ε - K^τ}`** (rev3 L1159-1162): `pairtotal_opNorm_UQ_le` and
 `pairtotal_hQ_opNorm`. -/
@@ -1611,3 +1824,4 @@ theorem pairtotal_condsU {E Cg A CU K p τ x n : ℝ} (hE : 0 < E) (hCg : 0 < Cg
     exact mul_le_mul_of_nonneg_right e7 (by positivity)
 
 end CoulombCutoff
+

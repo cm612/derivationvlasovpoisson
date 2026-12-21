@@ -30,8 +30,8 @@ Differs from the paper: none in substance (the paper's "uniformly bounded norms"
 factor `(1 + T)^{2r}`; the radial integrals are done by dyadic shells instead of polar
 coordinates).
 
-Main declarations: `zSharp_eq`, `ySharp_eq`, `hNeg_sq_le_sharp`, `lintegral_weight_tail`,
-`lintegral_weight_ball`, `sharp_sup_measurable`, `rate_combine`.
+Main declarations: `zSharp_eq`, `ySharp_eq`, `linFluctFourier_zero`, `hNeg_sq_le_sharp`,
+`lintegral_weight_tail`, `lintegral_weight_ball`, `sharp_sup_measurable`, `rate_combine`.
 -/
 
 @[expose] public section
@@ -104,6 +104,18 @@ theorem fluctPairing_cos_sub_sin {f : ℝ → Phase → ℝ} {t : ℝ}
   rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
+
+/-- Sanity check of the definitions (B.1.13): `𝒴_N(0) = 𝒵_N(0)` on the Fourier side, since
+`b_0^{0,φ} = φ`. -/
+theorem linFluctFourier_zero {ω T : ℝ} (hT : 0 ≤ T) {f : ℝ → Phase → ℝ}
+    (hf : Integrable (f 0)) {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ}
+    (hb : IsAdjointFamily ω f T b) {N : ℕ} (Z₀ : Config N) (ξ : Phase) :
+    linFluctFourier f b 0 Z₀ ξ = fluctFourier f 0 Z₀ ξ := by
+  have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, hT⟩
+  have hc := (hb 0 h0 (cosTest ξ) (isC2Bounded_cosTest ξ)).1.terminal
+  have hs := (hb 0 h0 (sinTest ξ) (isC2Bounded_sinTest ξ)).1.terminal
+  simp only [linFluctFourier, linFluctPairing, hc, hs]
+  exact fluctPairing_cos_sub_sin (isFiniteMeasure_vlasovMeasure hf) Z₀ ξ
 
 /-- `Z^♯(t, ξ) = 𝒵̂_N(t)(S_tᵀ ξ)` (rev3 L2256-2257; B.7.6 helper). -/
 theorem zSharp_eq {f : ℝ → Phase → ℝ} {t : ℝ} (hμ : IsFiniteMeasure (vlasovMeasure f t)) {N : ℕ}

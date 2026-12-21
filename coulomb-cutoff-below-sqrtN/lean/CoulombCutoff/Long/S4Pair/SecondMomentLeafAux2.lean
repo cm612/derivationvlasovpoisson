@@ -27,7 +27,7 @@ Auxiliary to `SecondMomentLeafAux`; realises no numbered statement.
 
 Sorried leaves: `smla2_primP_ae_diff_fst` (risk M),
 `smla2_vel_kernel` (risk L), `smla2_vel_mean_bound` (risk H), `smla2_vel_H1` (risk H),
-`smla2_expand` (risk M), `smla2_glz_sub` (risk M).
+`smla2_glz_sub` (risk M).
 
 Differs from the paper: the diagonal and the off-diagonal part of `∑_{k,l} H_1` are bounded
 separately; for `|K'|² ≤ N` the off-diagonal sum is bounded by its number of terms times the
@@ -370,14 +370,44 @@ noncomputable def smla2H1 (μ : Measure Phase) (C : Phase → Phase → Pos) (N 
     ℝ :=
   (N : ℝ) ^ 2 * ∫ z, inner ℝ (C z y - smla2Mean μ C z) (C z y' - smla2Mean μ C z) ∂μ
 
+/-- A symmetric double sum is its diagonal plus twice its strict upper triangle. -/
+private theorem smla2_sum_symm {ι : Type*} [LinearOrder ι] (K : Finset ι)
+    (J : ι → ι → ℝ) (hJ : ∀ i j, J i j = J j i) :
+    (∑ i ∈ K, ∑ j ∈ K, J i j) =
+      (∑ i ∈ K, J i i) + 2 * ∑ i ∈ K, ∑ j ∈ K.filter (fun j => i < j), J i j := by
+  classical
+  have hsplit (i : ι) (hi : i ∈ K) :
+      (∑ j ∈ K, J i j) = J i i +
+        (∑ j ∈ K, if i < j then J i j else 0) +
+        (∑ j ∈ K, if j < i then J i j else 0) := by
+    calc
+      _ = ∑ j ∈ K, ((if i = j then J i j else 0) +
+          (if i < j then J i j else 0) + (if j < i then J i j else 0)) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rcases lt_trichotomy i j with hij | rfl | hji
+        · simp [hij, hij.ne, not_lt_of_ge hij.le]
+        · simp
+        · simp [hji, hji.ne', not_lt_of_ge hji.le]
+      _ = _ := by simp [Finset.sum_add_distrib, Finset.sum_ite_eq, hi]
+  have htranspose :
+      (∑ i ∈ K, ∑ j ∈ K, if j < i then J i j else 0) =
+        ∑ i ∈ K, ∑ j ∈ K, if i < j then J i j else 0 := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ => by rw [hJ j i]
+  rw [Finset.sum_congr rfl hsplit]
+  simp only [Finset.sum_add_distrib, htranspose, Finset.sum_filter, two_mul, add_assoc]
+
 /-- **Expansion of `N ∫ |a|²`** (leaf; rev3 L1394-1396): for `a(z) = ∑_{k∈K'} C(z, w_k)`,
 `N ∫ |a|² dμ ≤ 2N (|K'| B)² + (2/N) ∑_{k∈K'} H_1(w_k, w_k) + (4/N) ∑_{k<l ∈ K'} H_1(w_k, w_l)`
 where `|c̄| ≤ B`.  Informal proof: `a(z) = |K'| c̄(z) + ∑_k D(z, w_k)`, `D = C - c̄`, so
 `|a|² ≤ 2|K'|²|c̄|² + 2|∑_k D(z, w_k)|²`; `∫ |∑_k D(z, w_k)|² dμ = ∑_{k,l} ∫ D(z, w_k)·D(z, w_l) dμ
 = N⁻² ∑_{k,l} H_1(w_k, w_l)` (the rows `D(·, w_k)` are in `L²(μ)`: `C(·, y) ∈ L²`, `c̄` bounded),
 and `∑_{k,l} = ∑_k (diagonal) + 2 ∑_{k<l}` by the symmetry of `H_1`; `lintegral` of the
-square of a norm of an `L²` function is the `ofReal` of its integral.  Risk M (Bochner
-bookkeeping). -/
+square of a norm of an `L²` function is the `ofReal` of its integral. The column-integrability
+hypothesis is retained for the original interface; joint measurability and the bound on the mean
+suffice for this estimate. -/
 theorem smla2_expand (μ : Measure Phase) [IsProbabilityMeasure μ] (C : Phase → Phase → Pos)
     (hCm : Measurable (Function.uncurry C)) (hrow : ∀ y, MemLp (fun z => C z y) 2 μ)
     (hcol : ∀ z, Integrable (C z) μ) {B : ℝ} (hB : ∀ z, ‖smla2Mean μ C z‖ ≤ B) {N : ℕ}
@@ -386,7 +416,74 @@ theorem smla2_expand (μ : Measure Phase) [IsProbabilityMeasure μ] (C : Phase �
       ENNReal.ofReal (2 * N * ((K'.card : ℝ) * B) ^ 2 +
         2 / N * ∑ k ∈ K', smla2H1 μ C N (w k) (w k) +
         4 / N * ∑ k ∈ K', ∑ l ∈ K'.filter (fun l => k < l), smla2H1 μ C N (w k) (w l)) := by
-  sorry
+  classical
+  let M := smla2Mean μ C
+  let D : Fin N → Phase → Pos := fun k z => C z (w k) - M z
+  let a : Phase → Pos := fun z => ∑ k ∈ K', C z (w k)
+  let d : Phase → Pos := fun z => ∑ k ∈ K', D k z
+  let b : ℝ := (K'.card : ℝ) * B
+  have hM : AEStronglyMeasurable M μ :=
+    (hCm.stronglyMeasurable.integral_prod_right' (ν := μ)).aestronglyMeasurable
+  have hML2 : MemLp M 2 μ := MemLp.of_bound hM B (Filter.Eventually.of_forall hB)
+  have hDL2 (k : Fin N) : MemLp (D k) 2 μ := (hrow (w k)).sub hML2
+  have haL2 : MemLp a 2 μ := memLp_finsetSum K' fun k _ => hrow (w k)
+  have hdL2 : MemLp d 2 μ := memLp_finsetSum K' fun k _ => hDL2 k
+  have ha2 : Integrable (fun z => ‖a z‖ ^ 2) μ := haL2.integrable_norm_pow two_ne_zero
+  have hd2 : Integrable (fun z => ‖d z‖ ^ 2) μ := hdL2.integrable_norm_pow two_ne_zero
+  have hpoint (z : Phase) : ‖a z‖ ^ 2 ≤ 2 * b ^ 2 + 2 * ‖d z‖ ^ 2 := by
+    have hz : a z = (K'.card : ℝ) • M z + d z := by
+      dsimp [a, d, D]
+      rw [Finset.sum_sub_distrib, Finset.sum_const, ← Nat.cast_smul_eq_nsmul ℝ]
+      abel
+    have hb : 0 ≤ B := (norm_nonneg (M z)).trans (hB z)
+    have hmean : ‖(K'.card : ℝ) • M z‖ ≤ b := by
+      rw [norm_smul, Real.norm_of_nonneg (Nat.cast_nonneg _)]
+      exact mul_le_mul_of_nonneg_left (hB z) (Nat.cast_nonneg _)
+    have hma : ‖a z‖ ≤ b + ‖d z‖ :=
+      hz ▸ (norm_add_le _ _).trans (add_le_add hmean le_rfl)
+    have hsq := pow_le_pow_left₀ (norm_nonneg _) hma 2
+    nlinarith [sq_nonneg (b - ‖d z‖)]
+  have hbound : ∫ z, ‖a z‖ ^ 2 ∂μ ≤ 2 * b ^ 2 + 2 * ∫ z, ‖d z‖ ^ 2 ∂μ := by
+    calc
+      _ ≤ ∫ z, (2 * b ^ 2 + 2 * ‖d z‖ ^ 2) ∂μ :=
+        integral_mono ha2 ((integrable_const _).add (hd2.const_mul 2)) hpoint
+      _ = _ := by
+        rw [integral_add (integrable_const _) (hd2.const_mul 2)]
+        simp [integral_const_mul]
+  let J : Fin N → Fin N → ℝ := fun k l => ∫ z, inner ℝ (D k z) (D l z) ∂μ
+  have hJL1 (k l : Fin N) : Integrable (fun z => inner ℝ (D k z) (D l z)) μ := by
+    refine (L2.integrable_inner (𝕜 := ℝ) ((hDL2 k).toLp (D k)) ((hDL2 l).toLp (D l))).congr ?_
+    filter_upwards [(hDL2 k).coeFn_toLp, (hDL2 l).coeFn_toLp] with z hz hz'
+    rw [hz, hz']
+  have hJ (k l : Fin N) : J k l = J l k := by
+    dsimp [J]
+    simp_rw [real_inner_comm (D k _) (D l _)]
+  have hJsum : (∫ z, ‖d z‖ ^ 2 ∂μ) = ∑ k ∈ K', ∑ l ∈ K', J k l := by
+    have hz (z : Phase) : ‖d z‖ ^ 2 =
+        ∑ k ∈ K', ∑ l ∈ K', inner ℝ (D k z) (D l z) := by
+      dsimp [d]
+      rw [← real_inner_self_eq_norm_sq, sum_inner]
+      simp_rw [inner_sum]
+    simp_rw [hz]
+    rw [integral_finsetSum _ (fun k _ => integrable_finsetSum _ fun l _ => hJL1 k l)]
+    exact Finset.sum_congr rfl fun k _ => integral_finsetSum _ fun l _ => hJL1 k l
+  have hH (k l : Fin N) : smla2H1 μ C N (w k) (w l) = (N : ℝ) ^ 2 * J k l := rfl
+  have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hconvert : (∫⁻ z, ‖a z‖ₑ ^ 2 ∂μ) = ENNReal.ofReal (∫ z, ‖a z‖ ^ 2 ∂μ) := by
+    rw [ofReal_integral_eq_lintegral_ofReal ha2 (Filter.Eventually.of_forall fun z => by positivity)]
+    refine lintegral_congr fun z => ?_
+    rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+  calc
+    _ = ENNReal.ofReal ((N : ℝ) * ∫ z, ‖a z‖ ^ 2 ∂μ) := by
+      rw [hconvert, ENNReal.ofReal_mul hn.le, ENNReal.ofReal_natCast]
+    _ ≤ ENNReal.ofReal ((N : ℝ) * (2 * b ^ 2 + 2 * ∫ z, ‖d z‖ ^ 2 ∂μ)) :=
+      ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hbound hn.le)
+    _ = _ := by
+      congr 1
+      rw [hJsum, smla2_sum_symm K' J hJ]
+      simp_rw [hH, ← Finset.mul_sum]
+      field_simp
+      ring
 
 /-- **`eq:glz` on a sub-family of the labels** (leaf): the tail bound of `glz_tail_exp` for the
 U-statistic over the labels of `K'` (with `|K'|` in place of `N`).  Informal proof: `Cg` from
@@ -408,6 +505,7 @@ theorem smla2_glz_sub : ∃ Cg : ℝ, 0 < Cg ∧ ∀ (μ : Measure Phase) [IsPro
       ENNReal.ofReal (Real.exp (-q)) := by
   sorry
 
+set_option maxHeartbeats 1000000 in
 /-- **Regularity of `C`** (leaf): `(z, y) ↦ C(z, y)` is measurable, `C(·, y) ∈ L²(μ_t)` and
 `C(z, ·) ∈ L¹(μ_t)`.  Informal proof: `K_ε`, `K^m` are continuous and bounded by `C₀/ε²`,
 `E_t` is continuous and bounded (`vp_bounds_long`), `A` is measurable
@@ -418,7 +516,80 @@ theorem smla2_vel_kernel : PairDet fun N _ _ e t =>
     Measurable (Function.uncurry (e.cPairLong N t)) ∧
     (∀ y, MemLp (fun z => e.cPairLong N t z y) 2 (e.mu t)) ∧
     (∀ z, Integrable (e.cPairLong N t z) (e.mu t)) := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨CE, α, hb⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
+  refine ⟨0, 0, fun f φ N Kε hS _ t ht => ?_⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  have : IsProbabilityMeasure (e.mu t) := hprob t ht'
+  have hn : 1 ≤ N := by have := hS.two_le; omega
+  have hn' : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
+  let m := mLong β κ N
+  let ε := cutoffScale β N
+  have hm : 0 < m := Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hn' _) _
+  have hε : 0 < ε := Real.rpow_pos_of_pos hn' _
+  have hK : Continuous Kε := by
+    refine (LipschitzWith.of_dist_le_mul (K := Real.toNNReal (C₀ * (ε ^ 3)⁻¹)) fun x y => ?_).continuous
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal']
+    exact (hS.kernel.lipschitz x y).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+  have hφ := hS.char.continuous hω hS.sol
+  have hc : Continuous χ := hD.profile.contDiff.continuous
+  have hmid : Continuous (e.Kmid N) := by
+    unfold PairEnv.Kmid PairEnv.Kcut kernelCut
+    exact (hc.comp (continuous_norm.div_const m)).smul hK
+  have ha : Measurable fun q : Phase × Phase => e.Aik N t q.1 q.2 :=
+    clr_measurable_aPair_pair e.ctx hφ t hm.le hc hK N
+  have hE : Continuous (selfField ω f t) :=
+    (hb f hS.sol hS.init φ hS.char).field_contDiff _ ht' |>.continuous
+  have hC : Measurable (Function.uncurry (e.cPairLong N t)) := by
+    change Measurable (fun q : Phase × Phase =>
+      ((N : ℝ)⁻¹ • (Kε (q.1.1 - q.2.1) - e.Kmid N (q.1.1 - q.2.1))) -
+        ((N : ℝ) - 1)⁻¹ • selfField ω f t q.1.1 + e.Aik N t q.1 q.2)
+    have hsub : Continuous (fun q : Phase × Phase => q.1.1 - q.2.1) := by fun_prop
+    exact ((((hK.comp hsub).sub (hmid.comp hsub)).measurable.const_smul ((N : ℝ)⁻¹)).sub
+      ((hE.comp (by fun_prop : Continuous (fun q : Phase × Phase => q.1.1))).measurable.const_smul (((N : ℝ) - 1)⁻¹))).add ha
+  let K := (|C₀| + 1) / ε ^ 2
+  have hK0 : 0 ≤ K := by dsimp [K]; positivity
+  have hku (x : Pos) : ‖Kε x‖ ≤ K := by
+    exact (cap_cutoffKernel_norm_le hD.ω_mem hε hS.kernel x).trans
+      (div_le_div_of_nonneg_left (by positivity) (by positivity) (by gcongr; exact le_max_right _ _))
+  have hmidb (x : Pos) : ‖e.Kmid N x‖ ≤ K := by
+    change ‖χ (‖x‖ / m) • Kε x‖ ≤ K
+    have hu := hD.profile.mem_Icc_fixedCore (‖x‖ / m)
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hu.1]
+    exact (mul_le_mul_of_nonneg_right hu.2 (norm_nonneg _)).trans (by simpa using hku x)
+  have hab (z y : Phase) : ‖e.Aik N t z y‖ ≤ |((N : ℝ) * m)⁻¹| * (K * m) := by
+    change ‖((N : ℝ) * m)⁻¹ • ∫ r in (0 : ℝ)..m,
+      e.ctx.shiftK Kε m (e.ctx.relPos t (-r) z y)‖ ≤ _
+    rw [norm_smul, Real.norm_eq_abs]
+    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+    have hi := intervalIntegral.norm_integral_le_of_norm_le_const
+      (a := (0 : ℝ)) (b := m) (C := K)
+      (f := fun r => e.ctx.shiftK Kε m (e.ctx.relPos t (-r) z y))
+      (fun r _ => hmidb (e.ctx.relPos t (-r) z y))
+    simpa [abs_of_pos hm] using hi
+  let B := |(N : ℝ)⁻¹| * (K + K) + |((N : ℝ) - 1)⁻¹| * |CE| + |((N : ℝ) * m)⁻¹| * (K * m)
+  have hB (z y : Phase) : ‖e.cPairLong N t z y‖ ≤ B := by
+    let x := z.1 - y.1
+    have hdiff : ‖Kε x - e.Kmid N x‖ ≤ K + K :=
+      (norm_sub_le _ _).trans (add_le_add (hku _) (hmidb _))
+    have hEf : ‖selfField ω f t z.1‖ ≤ |CE| :=
+      ((hb f hS.sol hS.init φ hS.char).field_le t ht' z.1).trans (le_abs_self _)
+    change ‖(N : ℝ)⁻¹ • (Kε x - e.Kmid N x) -
+      ((N : ℝ) - 1)⁻¹ • selfField ω f t z.1 + e.Aik N t z y‖ ≤ B
+    refine (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans ?_) (hab _ _))
+    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+    exact add_le_add (mul_le_mul_of_nonneg_left hdiff (abs_nonneg _))
+      (mul_le_mul_of_nonneg_left hEf (abs_nonneg _))
+  exact ⟨hC,
+    fun y => MemLp.of_bound (hC.comp measurable_prodMk_right).aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun z => hB z y),
+    fun z => Integrable.of_bound (hC.comp measurable_prodMk_left).aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun y => hB z y)⟩
 
 /-- **The subtracted mean is `O(m)`** (leaf; rev3 L1387-1388: "by spatial integration and field
 comparison"): `N |∫ C(z, y) dμ_t(y)| ≼ m`.  Informal proof: `N C(z, y) = (K_ε - K^m)(x - y_x)

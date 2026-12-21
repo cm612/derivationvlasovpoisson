@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 49 open sorry declarations, 3890 proved, 411 files
+Counts: 44 open sorry declarations, 3900 proved, 411 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## Checkpoint: 21 December 2026
@@ -22,6 +22,13 @@ track direct source placeholders, not transitive axiom dependencies.
   helper statements preserved) and `smla2_primP_lip_fst` (uniform Lipschitz
   bound on the pair primitive). Proposition 5 and Proposition 6 still have
   unfinished dependencies.
+- Further checked: `pairtotal_hQ_opNorm` (weighted Schur), which closes
+  the transitive proof of `pairtotal_data_U`; `smla2_expand` and
+  `smla2_vel_kernel` (variance expansion and integrability of its velocity
+  kernel); `linFluctFourier_zero` (initial-time adjoint identity).
+- The many-tests inequality is now proved conditionally on the rev3 main
+  theorem, with a standard-axiom audit of the conditional result. Its
+  unconditional wrapper inherits the existing gaps of the main theorem.
 - The unused `vp_solution_unique_on` is stated for arbitrary solutions in a
   weaker class than the available weighted-data uniqueness result. It is
   not used by the scoped rev4 audit; no general uniqueness claim is made here.
@@ -86,8 +93,6 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.1.10 |  | bias_bound | CoulombCutoff/Long/S1Intro/Bias.lean:33 | M | SKELETON | L0 | 0 |  |  |
 | B.1.7 |  | isLongDatum_of_decay_holder | CoulombCutoff/Long/S1Intro/DataCriterion.lean:40 | H | SKELETON | L0 | 0 |  |  |
 | B.1.6 |  | gaussian_isLongDatum | CoulombCutoff/Long/S1Intro/DataExamples.lean:108 | L | SKELETON | L0 | 0 |  |  |
-| B.1.13 |  | linFluctFourier_zero | CoulombCutoff/Long/S1Intro/FluctDefs.lean:103 | L | SKELETON | L0 | 0 |  |  |
-| B.1.9 |  | manytests_bound | CoulombCutoff/Long/S1Intro/ManyTests.lean:29 | L | SKELETON | L0 | 0 |  |  |
 | B.1.3 |  | remark2ii_entropy | CoulombCutoff/Long/S1Intro/Remark2ii.lean:34 | M | SKELETON | L0 | 0 |  |  |
 | B.1.14 |  | remark8_holds | CoulombCutoff/Long/S1Intro/Remark8.lean:86 | M | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_upper | CoulombCutoff/Long/S1Intro/Remark9.lean:74 | H | SKELETON | L0 | 0 |  |  |
@@ -105,13 +110,10 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 | B.4.8 |  | shell_grad_long | CoulombCutoff/Long/S4Pair/ActivePairGAux.lean:74 | H | SKELETON | L0 | 0 |  |  |
 |  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
 | B.4.10 |  | PairEnv.measGN_score_neg | CoulombCutoff/Long/S4Pair/MeasGlobalLeafAux.lean:44 | H | SKELETON | L0 | 0 |  |  |
-|  |  | pairtotal_hQ_opNorm | CoulombCutoff/Long/S4Pair/PairTotalAux.lean:1466 |  | SKELETON | L0 | 0 |  |  |
 |  |  | smla2_primP_ae_diff_fst | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:315 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_expand | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:381 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_glz_sub | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:398 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_vel_kernel | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:417 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_vel_mean_bound | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:432 |  | SKELETON | L0 | 0 |  |  |
-|  |  | smla2_vel_H1 | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:448 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_glz_sub | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:495 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_vel_mean_bound | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:603 |  | SKELETON | L0 | 0 |  |  |
+|  |  | smla2_vel_H1 | CoulombCutoff/Long/S4Pair/SecondMomentLeafAux2.lean:619 |  | SKELETON | L0 | 0 |  |  |
 | B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:75 | H | SKELETON | L0 | 0 |  |  |
 | B.4.9 |  | weightDeriv_abs_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:94 | H | SKELETON | L0 | 0 |  |  |
 | B.4.9 |  | weight_row_sum_long | CoulombCutoff/Long/S4Pair/WeightDerivLeafAux.lean:114 | H | SKELETON | L0 | 0 |  |  |

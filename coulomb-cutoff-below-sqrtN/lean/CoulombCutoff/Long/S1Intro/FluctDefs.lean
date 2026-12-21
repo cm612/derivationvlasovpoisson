@@ -42,7 +42,8 @@ definition is `hNegPairing_linFluctElement`, stated and proved in
 
 Main declarations: `pairEncounterCount`, `encounterCount_eq_pairEncounterCount`,
 `IsAdjointFamily`, `cosTest`, `sinTest`, `linFluctPairing`, `linFluctFourier`,
-`linFluctElement`, `linFluctFourier_zero`.
+`linFluctElement`. The time-zero identity `linFluctFourier_zero` is proved in
+`Long/S7Fluct/HighFreqAux.lean` using the trigonometric test pairing identity.
 -/
 
 @[expose] public section
@@ -97,13 +98,5 @@ noncomputable def linFluctElement (r : ℝ) (f : ℝ → Phase → ℝ)
     (b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ) (t : ℝ) {N : ℕ} (Z₀ : Config N) : HNeg r :=
   open scoped Classical in
   if h : MemLp (linFluctFourier f b t Z₀) 2 (hNegWeight r) then h.toLp _ else 0
-
-/-- Sanity check of the definitions (B.1.13): `𝒴_N(0) = 𝒵_N(0)` on the Fourier side, since
-`b_0^{0,φ} = φ`. -/
-theorem linFluctFourier_zero {ω T : ℝ} (hT : 0 ≤ T) {f : ℝ → Phase → ℝ}
-    (hf : Integrable (f 0)) {b : ℝ → (Phase → ℝ) → ℝ → Phase → ℝ}
-    (hb : IsAdjointFamily ω f T b) {N : ℕ} (Z₀ : Config N) (ξ : Phase) :
-    linFluctFourier f b 0 Z₀ ξ = fluctFourier f 0 Z₀ ξ := by
-  sorry
 
 end CoulombCutoff
