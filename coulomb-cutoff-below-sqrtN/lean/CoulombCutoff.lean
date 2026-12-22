@@ -301,6 +301,8 @@ public import CoulombCutoff.Long.S4Pair.ShortAverageSetupRegular
 public import CoulombCutoff.Long.S4Pair.ShortAverageRemainderShells
 public import CoulombCutoff.Long.S4Pair.ShortAverageCenteredShell
 public import CoulombCutoff.Long.S4Pair.ShortAverageMediumCap
+public import CoulombCutoff.Long.S4Pair.ShortAverageMediumWeightedWindow
+public import CoulombCutoff.Long.S4Pair.ShortAverageSetupTests
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor

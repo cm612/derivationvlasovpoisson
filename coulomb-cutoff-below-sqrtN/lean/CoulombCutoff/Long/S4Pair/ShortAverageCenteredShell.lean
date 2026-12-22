@@ -93,4 +93,30 @@ theorem shortAvg_centered_anchored_shell : CapShell fun N σ C e t l k z z' =>
   · exact hXV.trans (by gcongr)
   · exact hYV.trans (by gcongr)
 
+
+/-- Once the acceleration factors are inserted, each centred shell
+contributes a one-body charge proportional to its radius. This is the
+summable charge used by `shortAvg_centre_sum`. -/
+theorem shortAvg_weighted_centre_charge {N m r M Λ B Bu X Y b e : ℝ}
+    (hN : 0 < N) (hm : 0 ≤ m) (hm1 : m ≤ 1) (hr : 0 ≤ r)
+    (hM : 0 ≤ M) (hΛ : 0 ≤ Λ) (hMm : m*M ≤ 1)
+    (hb : b ≤ m*M) (he : e ≤ M) (hB : B ≤ Bu + Λ*r/N) :
+    B + (X+Λ*m*r/N)*b + (Y+Λ*m*r/N)*e ≤
+      (Bu+X*b+Y*e) + 3*Λ*r/N := by
+  let K := Λ*r/N
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  have hmM0 : 0 ≤ m*M := mul_nonneg hm hM
+  have hmb : m*b ≤ 1 := by
+    calc m*b ≤ m*(m*M) := mul_le_mul_of_nonneg_left hb hm
+      _ ≤ m*M := mul_le_of_le_one_left hmM0 hm1
+      _ ≤ 1 := hMm
+  have hme : m*e ≤ 1 := (mul_le_mul_of_nonneg_left he hm).trans hMm
+  have hbK := mul_le_mul_of_nonneg_left hmb hK
+  have heK := mul_le_mul_of_nonneg_left hme hK
+  calc
+    _ = B + X*b + Y*e + K*(m*b) + K*(m*e) := by dsimp [K]; ring
+    _ ≤ (Bu+K) + X*b + Y*e + K*1 + K*1 :=
+      add_le_add (add_le_add (add_le_add (add_le_add hB le_rfl) le_rfl) hbK) heK
+    _ = _ := by dsimp [K]; ring
+
 end CoulombCutoff
