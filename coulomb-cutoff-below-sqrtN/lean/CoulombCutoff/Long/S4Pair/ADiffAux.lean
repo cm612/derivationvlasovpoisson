@@ -8,6 +8,8 @@ public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Long.S4Pair.ADiffTl
 public import CoulombCutoff.Long.S4Pair.ADiffHelpers
 public import CoulombCutoff.Long.S4Pair.TaylorAux
+public import CoulombCutoff.Long.S4Pair.Cap
+public import CoulombCutoff.Long.S4Pair.CapAux
 
 /-!
 # rev3 §4.7: decomposition of `P_locally_lipschitz` (node B.4.15)
@@ -25,7 +27,7 @@ realised here.  `ADiffStatement` is the conjunction of four claims, with common 
   composed with `tl`);
 * `adiff_ae_differentiable` (proved): Rademacher from the local Lipschitz property, the boundary
   `{0, T} × Config N` being null;
-* `ADiffBoundStatement` (`adiff_path_bound`, sorried, risk H): `|q| + R ≤ N^k` along paths,
+* `ADiffBoundStatement` (`adiff_path_bound`): `|q| + R ≤ N^k` along paths,
   "polynomial bounds even outside the good sets" (translation of the time integrals, the variation
   equation and the uniform contraction).
 
@@ -371,15 +373,554 @@ theorem adiff_P_lipschitz : ADiffPStatement := by
     exact (hlogold.sub hlognew).add (adiff_locLip_inner hscnew (hvnew.sub (hvel i)))
   exact hP0shift.sub hT1
 
-/-- **Polynomial bound along paths** (B.4.15, claim (3)).  Risk H.  Informal proof: along the path
-`Z̃(s) = tl(s, Φ_s Z₀)`, `|q| ≤ |𝔇_N P|` is bounded by the Lipschitz constants of `P` (polynomial
-in `N`: `|∇P^l| ≲ N^a` by the translation of the time integral and the variation equation),
-`R = ∑ (|B^m| + |h^m| B_i + |g^m| |e_i|)` has `|B^m|, |h^m|, |g^m|` polynomially bounded
-(`primPB_poly_le`-type bounds for `K^τ`, uniform contraction), `B_i ≤ N^a` and `|e_i|` is bounded by
-`∑ |C_{ik}| + |R^*_i|` (`eq:res`) with `‖R^*‖ ≲ N^a` by the uniform contraction (`∇d` bounded by
-`J_i`, `J_i ≤ N^a`). -/
+/-- Combine the co-moving increment estimates and the independently bounded omitted
+pair remainder. The bound is uniform in the starting configuration once the input
+constants are, and never requires a bound on the derivative of an individual summand. -/
+theorem adiff_q_Rlong_of_increments (e : PairEnv) {N : ℕ} (X Y : ℝ → Config N)
+    (Cb t : ℝ) (G : Finset (Fin N)) {q W P L T₁ P' H V B E : ℝ}
+    (hW : 0 ≤ W) (hP : 0 ≤ P) (hL : 0 ≤ L) (hT₁ : 0 ≤ T₁)
+    (hP' : 0 ≤ P') (hH : 0 ≤ H) (hV : 0 ≤ V) (hB : 0 ≤ B) (hE : 0 ≤ E)
+    (hq : HasDerivAt (fun s => e.P0 N s (Y s) - e.T1of s (X s) (Y s)) q t)
+    (hw : ∀ᶠ s in 𝓝 t, ∀ i, e.weight N s (Y s) i ∈ Icc (0 : ℝ) 1)
+    (hdw : ∀ᶠ s in 𝓝 t, ∀ i, ‖e.weight N s (Y s) i - e.weight N t (Y t) i‖ ≤ W * ‖s-t‖)
+    (hp : ∀ l ∈ ({tauLong e.β e.κ N, mLong e.β e.κ N} : Set ℝ), ∀ i j,
+      ‖e.primP N l t (Y t i) (Y t j)‖ ≤ P)
+    (hdp : ∀ᶠ s in 𝓝 t, ∀ l ∈ ({tauLong e.β e.κ N, mLong e.β e.κ N} : Set ℝ), ∀ i j,
+      ‖e.primP N l s (Y s i) (Y s j) - e.primP N l t (Y t i) (Y t j)‖ ≤ L * ‖s-t‖)
+    (hdt : ∀ᶠ s in 𝓝 t, ‖e.T1of s (X s) (Y s) - e.T1of t (X t) (Y t)‖ ≤ T₁ * ‖s-t‖)
+    (hp' : ∀ i j, |e.primB N (mLong e.β e.κ N) t (Y t i) (Y t j)| ≤ P')
+    (hh : ∀ i j, ‖e.hP N (mLong e.β e.κ N) t (Y t i) (Y t j)‖ ≤ H)
+    (hv : ∀ i j, ‖e.gP N (mLong e.β e.κ N) t (Y t i) (Y t j)‖ ≤ V)
+    (hb : ∀ i, e.Bi Cb N t (Y t) i ≤ B) (he : ∀ i, ‖e.eVelPath Y t i‖ ≤ E) :
+    |q| + e.Rlong Cb N t (Y t) (e.eVelPath Y t) G ≤
+      (N : ℝ)^2 * (2*L + 4*W*P) + T₁ + (N : ℝ)^2 * (P' + H*B + V*E) := by
+  exact add_le_add
+    (adiff_q_of_increments (by positivity) hT₁ hq
+      (adiff_P0_increment e Y hW hP hL hw hdw hp hdp) hdt)
+    (adiff_Rlong_bound e Cb N t (Y t) (e.eVelPath Y t) G hP' hH hV hB hE hp' hh hv hb he)
+
+/-- A non-asymptotic coefficient can be absorbed in one more power of N for large N;
+this envelope therefore needs no separate leading constant. -/
+private def ADiffPoly (a : ℕ → ℝ) : Prop :=
+  ∃ k : ℕ, ∀ᶠ N in atTop, |a N| ≤ (N : ℝ)^k
+
+private theorem adiff_poly_const (a : ℝ) : ADiffPoly (fun _ => a) := by
+  obtain ⟨k, hk⟩ := exists_nat_ge |a|
+  refine ⟨1, eventually_atTop.2 ⟨k, fun n hn => ?_⟩⟩
+  simpa only [pow_one] using hk.trans (by exact_mod_cast hn)
+
+private theorem adiff_poly_add {a b : ℕ → ℝ} (ha : ADiffPoly a) (hb : ADiffPoly b) :
+    ADiffPoly (fun n => a n+b n) := by
+  obtain ⟨p,hp⟩ := ha
+  obtain ⟨q,hq⟩ := hb
+  refine ⟨max p q + 1, ?_⟩
+  filter_upwards [hp, hq, eventually_ge_atTop (2 : ℕ)] with n han hbn hn
+  have hn₂ : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hn₁ : (1 : ℝ) ≤ n := by linarith
+  calc
+    _ ≤ (n : ℝ)^p + (n : ℝ)^q := (abs_add_le _ _).trans (add_le_add han hbn)
+    _ ≤ (n : ℝ)^max p q + (n : ℝ)^max p q :=
+      add_le_add (pow_le_pow_right₀ hn₁ (le_max_left _ _)) (pow_le_pow_right₀ hn₁ (le_max_right _ _))
+    _ = 2 * (n : ℝ)^max p q := by ring
+    _ ≤ _ := by
+      rw [pow_succ, mul_comm ((n : ℝ)^max p q)]
+      exact mul_le_mul_of_nonneg_right hn₂ (by positivity)
+
+private theorem adiff_poly_mul {a b : ℕ → ℝ} (ha : ADiffPoly a) (hb : ADiffPoly b) :
+    ADiffPoly (fun n => a n*b n) := by
+  obtain ⟨p,hp⟩ := ha
+  obtain ⟨q,hq⟩ := hb
+  refine ⟨p+q, ?_⟩
+  filter_upwards [hp,hq] with n han hbn
+  rw [abs_mul, pow_add]
+  exact mul_le_mul han hbn (abs_nonneg _) (by positivity)
+
+private theorem adiff_poly_rpow (p : ℝ) : ADiffPoly (fun n => (n : ℝ)^p) := by
+  obtain ⟨k,hk⟩ := exists_nat_ge p
+  refine ⟨k, ?_⟩
+  filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
+  rw [abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _), ← Real.rpow_natCast]
+  exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn) hk
+
+private theorem adiff_poly_eventuallyEq {a b : ℕ → ℝ} (ha : ADiffPoly a) (hab : a =ᶠ[atTop] b) :
+    ADiffPoly b := by
+  obtain ⟨k,hk⟩ := ha
+  exact ⟨k, hab.mp (hk.mono fun _ h h' => h' ▸ h)⟩
+
+private theorem adiff_poly_log : ADiffPoly (fun n => Real.log (n : ℝ)) := by
+  refine ⟨1, ?_⟩
+  filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
+  have hn₁ : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  rw [abs_of_nonneg (Real.log_nonneg hn₁), pow_one]
+  exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+
+/-- Uniform kernel bounds with explicit dependence on the cutoff radii. -/
+theorem adiff_kernel_bounds {ω ε C₀ m M : ℝ} {K : Pos → Pos} {χ : ℝ → ℝ}
+    (hω : ω ∈ ({1,-1} : Set ℝ)) (hε : 0 < ε) (hm : 0 < m)
+    (hK : IsCutoffKernel ω ε C₀ K) (hχ : IsCutoffProfile χ) (hM : 0 ≤ M)
+    (hMl : ∀ a b, |χ a-χ b| ≤ M* |a-b|) :
+    let B := (|C₀|+1) * (ε^2)⁻¹
+    let L := M / m * B + C₀ * (ε^3)⁻¹
+    (∀ x, ‖K x‖ ≤ B) ∧ (∀ x, ‖kernelCut χ K m x‖ ≤ B) ∧
+    ∀ x y, ‖kernelCut χ K m x - kernelCut χ K m y‖ ≤ L*‖x-y‖ := by
+  let B := (|C₀|+1) * (ε^2)⁻¹
+  have hb (x : Pos) : ‖K x‖ ≤ B := by
+    have hh := cap_cutoffKernel_norm_le hω hε hK x
+    refine hh.trans ?_
+    dsimp [B]
+    exact (div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_left₀ hε.le (le_max_right _ _) 2)).trans_eq (by ring)
+  have hc (x : Pos) : |χ (‖x‖/m)| ≤ 1 := by
+    obtain ⟨h0,h1⟩ := hχ.mem_Icc_fixedCore (‖x‖/m)
+    rwa [abs_of_nonneg h0]
+  refine ⟨hb, ?_, ?_⟩
+  · intro x
+    unfold kernelCut
+    rw [norm_smul, Real.norm_eq_abs]
+    simpa only [one_mul] using mul_le_mul (hc x) (hb x) (norm_nonneg _) zero_le_one
+  · exact smul_lip_bound hc (radial_profile_lip hM hm hMl) hb hK.lipschitz
+
+/-- A common set of primitive estimates used for both averaging lengths, with
+constants that can be bounded once for all configurations and times. -/
+private theorem adiff_primitive_env {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+    (hS : PairSol ω T β c C₀ fin f φ N Kε)
+    {l B L F : ℝ} (hl : 0 < l) (hl1 : l < 1) (hB : 0 ≤ B) (hL : 0 ≤ L) (hF : 0 ≤ F)
+    (hU_bdd : let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+      ∀ σ ∈ Icc 0 (T+1), (∀ a b, ‖e.ctx.Ukernel (e.Ktau N) σ a b‖ ≤ B) ∧
+      ∀ a a' b b', ‖e.ctx.Ukernel (e.Ktau N) σ a b - e.ctx.Ukernel (e.Ktau N) σ a' b'‖ ≤
+        L*(‖a-a'‖+‖b-b'‖))
+    (hflow : ∀ s ∈ Icc (-1 : ℝ) (T+1), ∀ u ∈ Icc (-1 : ℝ) (T+1), ∀ a a',
+      ‖φ s u a - φ s u a'‖ ≤ F*‖a-a'‖) :
+    let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+    ∀ u ∈ Icc 0 T,
+      (∀ a b, ‖e.primP N l u a b‖ ≤ B) ∧
+      (∀ a b, ‖e.primB N l u a b‖ ≤ B) ∧
+      (∀ a b a' b', ‖e.primP N l u a b - e.primP N l u a' b'‖ ≤ (L*F)*(‖a-a'‖+‖b-b'‖)) ∧
+      (∀ a b, ‖e.hP N l u a b‖ ≤ L*F ∧ ‖e.gP N l u a b‖ ≤ L*F) ∧
+      (∀ a b, u ∈ Ioo 0 T → ∃ δ > 0, ContinuousOn
+        (fun v => e.ctx.Ukernel (e.Ktau N) v (e.φ v u a) (e.φ v u b)) (Ioo (u-δ) (u+l+δ))) := by
+  intro e u hu
+  obtain ⟨U,hUc,hUr⟩ := e.measAux_Ukernel_rep hD hS rfl hl.le hl1
+  have hc := IsVlasovCharacteristic.continuous_aux hS.sol hS.char
+  have hex (a : Phase) : Continuous (fun v : ℝ => φ v u a) :=
+    hc.comp (continuous_id.prodMk (continuous_const.prodMk continuous_const))
+  have hcv (a b : Phase) : Continuous fun v : ℝ => U v (φ v u a) (φ v u b) :=
+    hUc.comp (continuous_id.prodMk ((hex a).prodMk (hex b)))
+  have ht (s : ℝ) (hs : s ∈ Icc 0 l) : u+s ∈ Icc 0 (T+l) :=
+    ⟨by linarith [hs.1,hu.1], by linarith [hs.2,hu.2]⟩
+  have ht' (s : ℝ) (hs : s ∈ Icc 0 l) : u+s ∈ Icc 0 (T+1) :=
+    ⟨(ht s hs).1, by linarith [(ht s hs).2]⟩
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N from le_trans (by decide) hS.two_le)
+  have hi : (N : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hN
+  have hn : (0 : ℝ) < N := by linarith
+  obtain ⟨hP,hB',hL',hG'⟩ := adiff_primitive_bounds e (N := N) (t := u) hl hB hL hF
+    (fun a b => ((hcv a b).comp (continuous_const.add continuous_id)).continuousOn.congr fun s hs => by
+      rw [uIcc_of_le hl.le] at hs
+      exact hUr _ (ht s hs) _ _)
+    (fun s hs => (hU_bdd _ (ht' s hs)).1)
+    (fun s hs a b a' b' => (hU_bdd _ (ht' s hs)).2 a a' b b')
+    (fun s hs => hflow _ ⟨by linarith [(ht' s hs).1],(ht' s hs).2⟩ _
+      ⟨by linarith [hu.1],by linarith [hu.2]⟩)
+  have hbl : B*l ≤ B := mul_le_of_le_one_right hB hl1.le
+  have hll : (N : ℝ)⁻¹ * (L*F*l) ≤ L*F :=
+    (mul_le_of_le_one_left (by positivity) hi).trans (mul_le_of_le_one_right (by positivity) hl1.le)
+  refine ⟨fun a b => (hP a b).trans ((mul_le_of_le_one_left (by positivity) hi).trans hbl),
+    ?_, fun a b a' b' => (hL' a b a' b').trans (mul_le_mul_of_nonneg_right hll (by positivity)),
+    fun a b => ⟨((hG' a b).1).trans hll,((hG' a b).2).trans hll⟩, ?_⟩
+  · intro a b
+    refine (hB' a b).trans ?_
+    calc
+      _ = (N : ℝ)⁻¹ * B := by field_simp [hn.ne',hl.ne']
+      _ ≤ B := mul_le_of_le_one_left hB hi
+  · intro a b hu'
+    let δ := min u (T-u)
+    have hδ : 0 < δ := lt_min hu'.1 (sub_pos.2 hu'.2)
+    refine ⟨δ, hδ, (hcv a b).continuousOn.congr ?_⟩
+    intro v hv
+    apply hUr
+    exact ⟨by linarith [hv.1,show δ ≤ u from min_le_left _ _],
+      by linarith [hv.2,show δ ≤ T-u from min_le_right _ _]⟩
+
+private theorem adiff_poly_nat : ADiffPoly (fun n => (n : ℝ)) := by
+  simpa only [Real.rpow_one] using adiff_poly_rpow 1
+
+private theorem adiff_poly_abs {a : ℕ → ℝ} (ha : ADiffPoly a) : ADiffPoly (fun n => |a n|) := by
+  obtain ⟨k,hk⟩ := ha
+  exact ⟨k, hk.mono fun _ h => by simpa only [abs_abs] using h⟩
+
+private theorem adiff_poly_pow {a : ℕ → ℝ} (ha : ADiffPoly a) (k : ℕ) :
+    ADiffPoly (fun n => a n ^ k) := by
+  induction k with
+  | zero => simpa only [pow_zero] using adiff_poly_const 1
+  | succ k hk => simpa only [pow_succ] using adiff_poly_mul hk ha
+
+private theorem adiff_poly_eps (β : ℝ) : ADiffPoly (cutoffScale β) :=
+  adiff_poly_rpow (-β)
+
+private theorem adiff_poly_eps_inv (β : ℝ) : ADiffPoly (fun N => (cutoffScale β N)⁻¹) :=
+  adiff_poly_eventuallyEq (adiff_poly_rpow β) (Eventually.of_forall fun N => by
+    simp only [cutoffScale, ← Real.rpow_neg (Nat.cast_nonneg N), neg_neg])
+
+private theorem adiff_poly_lscale (v : ℝ) : ADiffPoly (fun n => lScale n ^ v) :=
+  adiff_poly_eventuallyEq (adiff_poly_rpow ((1/42:ℝ)*v)) (Eventually.of_forall fun N => by
+    change (N : ℝ)^((1/42:ℝ)*v) = ((N : ℝ)^(1/42:ℝ))^v
+    rw [Real.rpow_mul (Nat.cast_nonneg N)])
+
+private theorem adiff_poly_lscale_inv (v : ℝ) : ADiffPoly (fun n => (lScale n ^ v)⁻¹) :=
+  adiff_poly_eventuallyEq (adiff_poly_lscale (-v)) (Eventually.of_forall fun N => by
+    change lScale N ^ (-v) = (lScale N ^ v)⁻¹
+    exact Real.rpow_neg (x := lScale N) (Real.rpow_nonneg (Nat.cast_nonneg N) _) v)
+
+private theorem adiff_poly_r0_inv (β κ : ℝ) : ADiffPoly (fun n => (r0Long β κ n)⁻¹) := by
+  refine adiff_poly_eventuallyEq (adiff_poly_rpow ((1+(1/42:ℝ)*(-gammaExp β κ)) * (1/2:ℝ))) ?_
+  filter_upwards [eventually_ge_atTop (1:ℕ)] with N hN
+  have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hτ : tauLong β κ N = (N : ℝ)^((1/42:ℝ)*(-gammaExp β κ)) := by
+    rw [tauLong,lScale,Real.rpow_mul hn.le]
+  have hNτ : (N : ℝ) * tauLong β κ N = (N : ℝ)^(1+(1/42:ℝ)*(-gammaExp β κ)) := by
+    rw [hτ, Real.rpow_add hn, Real.rpow_one]
+  rw [r0Long,hNτ, ← Real.rpow_neg (Real.rpow_nonneg hn.le _),neg_neg, ← Real.rpow_mul hn.le]
+
+set_option maxHeartbeats 2500000 in
+/-- **Polynomial bound along paths** (B.4.15, claim (3)).
+For the derivative of `Pfull`, compare each shifted state to the Vlasov characteristic
+through the base point. Translation controls the moving integral endpoints and weights;
+fixed-time spatial estimates multiply only the shifted velocity and acceleration defects.
+The omitted-pair remainder uses the same acceleration estimate, obtained by perturbing
+the entire soft-cutoff fixed-point equation rather than assuming the cutoff equals one.
+Crude polynomial envelopes suffice here; no optimal exponent is asserted. -/
 theorem adiff_path_bound : ADiffBoundStatement := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb
+  have hLD : LongData ω T β c κ W n fin ϕ Cg :=
+    ⟨hD.ω_mem,hD.T_pos,hD.β_mem,hD.c_pos,hD.κ_mem,hD.datum,hD.mollifier,hD.moll_const⟩
+  obtain ⟨K₂,hK₂,N₂,H₂⟩ := dPair_ball_lipschitz ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀ Cb hCb
+  obtain ⟨N₁,hN₁⟩ := two_tau_log_sq_le hD.β_mem.1 hD.κ_mem.1 (δ := 1/2) (by norm_num)
+  obtain ⟨Nτ,hNτ⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1/2) (by norm_num)
+  obtain ⟨M,hM,hMl⟩ := profile_lipschitz hD.profile
+  obtain ⟨Cv,α,hvp⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
+  obtain ⟨_,Cσ,_,href⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier hD.moll_const
+  refine ⟨1/64,1/(8*(K₂+1)),by norm_num,by positivity,?_⟩
+  intro c₁ hc₁ hc₁le cc hcc hccle
+  have hθ : cc*(K₂+1) ≤ 1/8 := by
+    have hh : cc ≤ 1 / (8*(K₂+1)) := hccle.trans
+      (mul_le_of_le_one_right (by positivity) (hc₁le.trans (by norm_num)))
+    rw [le_div_iff₀ (by positivity : 0 < 8*(K₂+1))] at hh
+    linarith
+  let m := mLong β κ
+  let τ := tauLong β κ
+  let ε := cutoffScale β
+  let r := r0Long β κ
+  let F := |Cv|
+  let S (N : ℕ) := |Cσ 1| * (N : ℝ)
+  let B (N : ℕ) := (|C₀|+1) * (ε N ^ 2)⁻¹
+  let K (l : ℝ) (N : ℕ) := M/l * B N + C₀ * (ε N ^ 3)⁻¹
+  let U (N : ℕ) := B N + F
+  let LB (N : ℕ) := 2*Cb*m N*(M/(4*m N)*(ε N^2)⁻¹+(ε N^3)⁻¹)*F
+  let LD (N : ℕ) := 2*m N*K (m N) N*F
+  let d (N : ℕ) := c₁*ε N/m N
+  let Ae (N : ℕ) := (M*m N/(cc*ε N))*(LB N*(1+U N)+1+2*Cb/ε N^2)
+  let Le (N : ℕ) := LD N*(1+d N)+1+2*B N
+  let E (N : ℕ) := 2*(1+U N+Ae N*(m N*B N)+Le N)
+  let H (N : ℕ) := d N+E N
+  let BU (N : ℕ) := 4*((S N+S N)*B N)
+  let LU (N : ℕ) := 2*(S N*B N+(S N+S N)*K (τ N) N)
+  let J (N : ℕ) := LU N*F
+  let LP (N : ℕ) := 2*J N*(1+H N)+1+2*BU N
+  let A (N : ℕ) := 2*(τ N*Real.log N^2)*(2*(3/(2*r N)*(r N)⁻¹)*F*(1+H N)) +
+    2*(τ N*Real.log N^2)*(τ N)⁻¹*(r N)⁻¹+2*(r N)⁻¹
+  let C (N : ℕ) := ((N : ℝ)*m N*AStarLong β κ N)⁻¹
+  let G (N : ℕ) := C N*(2*(m N*Real.log N^2)*(2*(ε N^3)⁻¹*F*(1+H N)) +
+    2*(m N*Real.log N^2)*(m N)⁻¹*(ε N^2)⁻¹+2*(ε N^2)⁻¹)
+  let LW (N : ℕ) := M* |(D0Long κ N)⁻¹| * (N : ℝ)*(A N+G N)
+  let LT (N : ℕ) := 1+(N : ℝ)*(2*S N*U N+S N*(E N+d N)*d N)
+  let BB (N : ℕ) := Cb*m N/ε N^2
+  let Total (N : ℕ) := (N : ℝ)^2*(2*LP N+4*LW N*BU N)+LT N+
+    (N : ℝ)^2*(BU N+J N*BB N+J N*E N)
+  have heps : ADiffPoly ε := adiff_poly_eps β
+  have hepsi : ADiffPoly fun N => (ε N)⁻¹ := adiff_poly_eps_inv β
+  have hmP : ADiffPoly m := adiff_poly_lscale (-eExp β κ)
+  have hmPi : ADiffPoly fun N => (m N)⁻¹ := adiff_poly_lscale_inv (-eExp β κ)
+  have hτP : ADiffPoly τ := adiff_poly_lscale (-gammaExp β κ)
+  have hτPi : ADiffPoly fun N => (τ N)⁻¹ := adiff_poly_lscale_inv (-gammaExp β κ)
+  have hrPi : ADiffPoly fun N => (r N)⁻¹ := adiff_poly_r0_inv β κ
+  have haPi : ADiffPoly fun N => (AStarLong β κ N)⁻¹ := adiff_poly_lscale_inv _
+  have hdPi : ADiffPoly fun N => (D0Long κ N)⁻¹ := adiff_poly_lscale_inv _
+  have hnPi : ADiffPoly fun N => (N : ℝ)⁻¹ :=
+    adiff_poly_eventuallyEq (adiff_poly_rpow (-1)) (Eventually.of_forall fun N => by
+      change (N : ℝ)^(-1:ℝ) = (N : ℝ)⁻¹
+      rw [Real.rpow_neg (Nat.cast_nonneg N),Real.rpow_one])
+  have hpS : ADiffPoly S := by
+    exact (adiff_poly_mul (adiff_poly_const (|Cσ 1| : ℝ)) adiff_poly_nat)
+  have hpB : ADiffPoly B := by
+    dsimp only [B]
+    simpa only [← inv_pow] using
+      (adiff_poly_mul (adiff_poly_const (|C₀|+1 : ℝ)) (adiff_poly_pow hepsi 2))
+  have hpKm : ADiffPoly (fun N => K (m N) N) := by
+    dsimp only [K]
+    simpa only [div_eq_mul_inv, ← inv_pow] using
+      (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (M : ℝ)) hmPi) hpB) (adiff_poly_mul (adiff_poly_const (C₀ : ℝ)) (adiff_poly_pow hepsi 3)))
+  have hpKτ : ADiffPoly (fun N => K (τ N) N) := by
+    dsimp only [K]
+    simpa only [div_eq_mul_inv, ← inv_pow] using
+      (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (M : ℝ)) hτPi) hpB) (adiff_poly_mul (adiff_poly_const (C₀ : ℝ)) (adiff_poly_pow hepsi 3)))
+  have hpU : ADiffPoly U := by
+    exact (adiff_poly_add hpB (adiff_poly_const (F : ℝ)))
+  have hpLB : ADiffPoly LB := by
+    dsimp only [LB]
+    simpa only [div_eq_mul_inv, mul_inv_rev, ← inv_pow] using
+      (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_const (Cb : ℝ))) hmP) (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (M : ℝ)) (adiff_poly_mul hmPi (adiff_poly_const (4⁻¹ : ℝ)))) (adiff_poly_pow hepsi 2)) (adiff_poly_pow hepsi 3))) (adiff_poly_const (F : ℝ)))
+  have hpLD : ADiffPoly LD := by
+    exact (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hmP) hpKm) (adiff_poly_const (F : ℝ)))
+  have hpd : ADiffPoly d := by
+    dsimp only [d]
+    simpa only [div_eq_mul_inv] using
+      (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (c₁ : ℝ)) heps) hmPi)
+  have hpAe : ADiffPoly Ae := by
+    dsimp only [Ae]
+    simpa only [div_eq_mul_inv, mul_inv_rev, ← inv_pow] using
+      (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (M : ℝ)) hmP) (adiff_poly_mul hepsi (adiff_poly_const (cc⁻¹ : ℝ)))) (adiff_poly_add (adiff_poly_add (adiff_poly_mul hpLB (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpU)) (adiff_poly_const (1 : ℝ))) (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_const (Cb : ℝ))) (adiff_poly_pow hepsi 2))))
+  have hpLe : ADiffPoly Le := by
+    exact (adiff_poly_add (adiff_poly_add (adiff_poly_mul hpLD (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpd)) (adiff_poly_const (1 : ℝ))) (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hpB))
+  have hpE : ADiffPoly E := by
+    exact (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_add (adiff_poly_add (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpU) (adiff_poly_mul hpAe (adiff_poly_mul hmP hpB))) hpLe))
+  have hpH : ADiffPoly H := by
+    exact (adiff_poly_add hpd hpE)
+  have hpBU : ADiffPoly BU := by
+    exact (adiff_poly_mul (adiff_poly_const (4 : ℝ)) (adiff_poly_mul (adiff_poly_add hpS hpS) hpB))
+  have hpLU : ADiffPoly LU := by
+    exact (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_add (adiff_poly_mul hpS hpB) (adiff_poly_mul (adiff_poly_add hpS hpS) hpKτ)))
+  have hpJ : ADiffPoly J := by
+    exact (adiff_poly_mul hpLU (adiff_poly_const (F : ℝ)))
+  have hpLP : ADiffPoly LP := by
+    exact (adiff_poly_add (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hpJ) (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpH)) (adiff_poly_const (1 : ℝ))) (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hpBU))
+  have hpA : ADiffPoly A := by
+    dsimp only [A]
+    simpa only [div_eq_mul_inv, mul_inv_rev] using
+      (adiff_poly_add (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_mul hτP (adiff_poly_pow adiff_poly_log 2))) (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (3 : ℝ)) (adiff_poly_mul hrPi (adiff_poly_const (2⁻¹ : ℝ)))) hrPi)) (adiff_poly_const (F : ℝ))) (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpH))) (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_mul hτP (adiff_poly_pow adiff_poly_log 2))) hτPi) hrPi)) (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hrPi))
+  have hpC : ADiffPoly C := by
+    dsimp only [C]
+    simpa only [mul_inv_rev] using
+      (adiff_poly_mul haPi (adiff_poly_mul hmPi hnPi))
+  have hpG : ADiffPoly G := by
+    dsimp only [G]
+    simpa only [← inv_pow] using
+      (adiff_poly_mul hpC (adiff_poly_add (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_mul hmP (adiff_poly_pow adiff_poly_log 2))) (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_pow hepsi 3)) (adiff_poly_const (F : ℝ))) (adiff_poly_add (adiff_poly_const (1 : ℝ)) hpH))) (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_mul hmP (adiff_poly_pow adiff_poly_log 2))) hmPi) (adiff_poly_pow hepsi 2))) (adiff_poly_mul (adiff_poly_const (2 : ℝ)) (adiff_poly_pow hepsi 2))))
+  have hpLW : ADiffPoly LW := by
+    exact (adiff_poly_mul (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (M : ℝ)) (adiff_poly_abs hdPi)) adiff_poly_nat) (adiff_poly_add hpA hpG))
+  have hpLT : ADiffPoly LT := by
+    exact (adiff_poly_add (adiff_poly_const (1 : ℝ)) (adiff_poly_mul adiff_poly_nat (adiff_poly_add (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hpS) hpU) (adiff_poly_mul (adiff_poly_mul hpS (adiff_poly_add hpE hpd)) hpd))))
+  have hpBB : ADiffPoly BB := by
+    dsimp only [BB]
+    simpa only [div_eq_mul_inv, ← inv_pow] using
+      (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (Cb : ℝ)) hmP) (adiff_poly_pow hepsi 2))
+  have hpoly : ADiffPoly Total := by
+    exact (adiff_poly_add (adiff_poly_add (adiff_poly_mul (adiff_poly_pow adiff_poly_nat 2) (adiff_poly_add (adiff_poly_mul (adiff_poly_const (2 : ℝ)) hpLP) (adiff_poly_mul (adiff_poly_mul (adiff_poly_const (4 : ℝ)) hpLW) hpBU))) hpLT) (adiff_poly_mul (adiff_poly_pow adiff_poly_nat 2) (adiff_poly_add (adiff_poly_add hpBU (adiff_poly_mul hpJ hpBB)) (adiff_poly_mul hpJ hpE))))
+  obtain ⟨k,hk⟩ := hpoly
+  obtain ⟨Np,hNp⟩ := eventually_atTop.1 hk
+  refine ⟨k, max 2 (max N₁ (max Nτ (max N₂ Np))), ?_⟩
+  intro f φ N Kε hS hN tl htl Φ hΦ Z₀ G₀ t ht q hq hY
+  have hN1 : 1 ≤ N := by omega
+  have hN₂ : N₂ ≤ N := by omega
+  have hN₁' : N₁ ≤ N := by omega
+  have hNτ' : Nτ ≤ N := by omega
+  have hNp' : Np ≤ N := by omega
+  have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hm0 : 0 < m N := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by omega)) _
+  have hτ0 : 0 < τ N := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by omega)) _
+  have hε0 : 0 < ε N := Real.rpow_pos_of_pos hn _
+  have hr0 : 0 < r N := Real.rpow_pos_of_pos (mul_pos hn hτ0) _
+  have hAStar : 0 < AStarLong β κ N := Real.rpow_pos_of_pos (fixedCore_lScale_pos hN1) _
+  have hτ1 : τ N < 1 := (hNτ N hNτ').trans_lt (by norm_num)
+  have hmτ : m N ≤ τ N := mLong_le_tauLong hD.β_mem hD.κ_mem.1 hN1
+  have hm1 : m N < 1 := hmτ.trans_lt hτ1
+  have ht' : t ∈ Icc 0 T := Ioo_subset_Icc_self ht
+  have hτlog : τ N * Real.log N ^ 2 ≤ 1 := by
+    have hh := hN₁ N hN₁'
+    linarith
+  have hmlog : m N * Real.log N ^ 2 ≤ 1 :=
+    (mul_le_mul_of_nonneg_right hmτ (sq_nonneg _)).trans hτlog
+  let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+  let X : ℝ → Config N := fun s => Φ s Z₀
+  let Y : ℝ → Config N := fun s => tl s (X s)
+  have hshift (s : ℝ) (hs : s ∈ Icc 0 T) := htl s hs (X s)
+  have hnear : ∀ᶠ s in 𝓝 t, s ∈ Icc 0 T :=
+    mem_of_superset (isOpen_Ioo.mem_nhds ht) Ioo_subset_Icc_self
+  have hposXY : ∀ᶠ s in 𝓝 t, ∀ i, (Y s i).1 = (X s i).1 :=
+    hnear.mono fun s hs i => ((hshift s hs).2 i).1
+  let hV := hvp f hS.sol hS.init φ hS.char
+  have hflow (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) (T+1)) (u : ℝ)
+      (hu : u ∈ Icc (-1 : ℝ) (T+1)) (z z' : Phase) :
+      ‖φ s u z-φ s u z'‖ ≤ F*‖z-z'‖ := by
+    obtain ⟨hcd,hdd⟩ := hV.flow_bounds s hs u hu
+    exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := φ s u) (s := univ)
+      (fun x _ => (hcd.differentiable (by norm_num)) x)
+      (fun x _ => ((hdd x).1).trans (le_abs_self _)) convex_univ (mem_univ z') (mem_univ z)
+  have htime (s u : ℝ) (hs : s ∈ Icc 0 T) (hu : u ∈ Icc (-1 : ℝ) 1) :
+      s+u ∈ Icc (-1 : ℝ) (T+1) :=
+    ⟨by linarith [hs.1,hu.1],by linarith [hs.2,hu.2]⟩
+  have htime₀ (s : ℝ) (hs : s ∈ Icc 0 T) : s ∈ Icc (-1 : ℝ) (T+1) :=
+    ⟨by linarith [hs.1],by linarith [hs.2]⟩
+  have hBc : 0 ≤ B N := by dsimp [B]; positivity
+  have hC₀ := hS.kernel.nonneg_C₀ hε0
+  have hKL (l : ℝ) (hl : 0 < l) : 0 ≤ K l N := by dsimp [K]; positivity
+  obtain ⟨hKε, hKm, hKmL⟩ := adiff_kernel_bounds hD.ω_mem hε0 hm0 hS.kernel hD.profile hM hMl
+  obtain ⟨_, hKτ, hKτL⟩ := adiff_kernel_bounds hD.ω_mem hε0 hτ0 hS.kernel hD.profile hM hMl
+  have hKτc : Continuous (e.Ktau N) := by
+    refine (LipschitzWith.of_dist_le_mul (K := (K (τ N) N).toNNReal) fun a b => ?_).continuous
+    rw [Real.coe_toNNReal _ (hKL _ hτ0),dist_eq_norm,dist_eq_norm]
+    exact hKτL a b
+  have hforce (i : Fin N) :
+      ‖particleForce Kε (X t) i - selfField ω f t (X t i).1‖ ≤ U N := by
+    refine (norm_sub_le _ _).trans (add_le_add ?_ ((hV.field_le t (htime₀ t ht') _).trans (le_abs_self _)))
+    have hh := adiff_pair_row_norm (N := N) (fun z z' : Phase => Kε (z.1-z'.1)) hBc
+      (fun _ _ => hKε _) (X t)
+    unfold particleForce
+    rw [norm_smul,Real.norm_of_nonneg (by positivity : 0 ≤ (N : ℝ)⁻¹)]
+    exact (mul_le_mul_of_nonneg_left ((norm_le_pi_norm _ i).trans hh) (by positivity)).trans_eq (by field_simp)
+  have hflowBack : ∀ᶠ s in 𝓝 t, ∀ u ∈ Icc 0 (m N), ∀ z z',
+      ‖e.sctx.pathAt s (-u) z - e.sctx.pathAt s (-u) z'‖ ≤ F*‖z-z'‖ := by
+    filter_upwards [hnear] with s hs u hu z z'
+    exact hflow _ (htime s (-u) hs ⟨by linarith [hu.2],by linarith [hu.1]⟩) _ (htime₀ s hs) z z'
+  have hev : ∀ i, ‖e.eVelPath Y t i‖ ≤ E N := by
+    exact adiff_eVel_of_flow_bound e X Y ht hN1 hS.sol hS.char hD.profile (hΦ.deriv Z₀ t) hY
+      hm0 hε0 hcc hCb.le hK₂ hθ hc₁le hS.kernel hBc hKm hKmL
+      (by dsimp [U,F]; positivity) hM (hKL _ hm0) (abs_nonneg _) hc₁.le hMl hforce hflowBack
+      (H₂ f φ ⟨hS.sol,hS.init,hS.disp,hS.char⟩ N hN₂ Kε hS.kernel) hshift
+  have hE0 : 0 ≤ E N := (norm_nonneg _).trans (hev ⟨0,by omega⟩)
+  have hd0 : 0 ≤ d N := by dsimp [d]; positivity
+  have hv (i : Fin N) : ‖(Y t i).2-(X t i).2‖ ≤ d N := (hshift t ht').1 i
+  have hYc := adiff_shifted_path_increment e X Y hS.char (hΦ.deriv Z₀ t) hY hposXY
+    (H := H N) (add_nonneg hd0 hE0) (fun i => by rw [norm_sub_rev]; exact (hv i).trans (by dsimp [H]; linarith))
+    (fun i => (hev i).trans (by dsimp [H]; linarith))
+  have hflowW : ∀ᶠ s in 𝓝 t, ∀ l ∈ ({τ N,m N} : Set ℝ),
+      ∀ u ∈ Icc (-(l*Real.log N^2)) (l*Real.log N^2), ∀ z z',
+      ‖φ (s+u) s z-φ (s+u) s z'‖ ≤ F*‖z-z'‖ := by
+    filter_upwards [hnear] with s hs l hl u hu z z'
+    have hle : l*Real.log N^2 ≤ 1 := by
+      simp only [mem_insert_iff,mem_singleton_iff] at hl
+      rcases hl with rfl | rfl
+      · exact hτlog
+      · exact hmlog
+    exact hflow _ (htime s u hs ⟨by linarith [hu.1],by linarith [hu.2]⟩) _ (htime₀ s hs) z z'
+  have hweight := adiff_long_weight_path e Y hN1 hS.sol hS.char (add_nonneg hd0 hE0) (abs_nonneg _)
+    hM hMl hYc hflowW
+  obtain ⟨hg,hψ,hbt⟩ := href f hS.sol hS.init φ hS.char N hS.two_le
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  have htr : ∀ s u z, e.g s (φ s u z) = e.g u z := fun s u z => by
+    show initialReference ϕ Cg W fin N (φ 0 s (φ s u z)) = initialReference ϕ Cg W fin N (φ 0 u z)
+    rw [IsVlasovCharacteristic.comp hω hS.sol hS.char 0 s u z]
+  have hgpos : ∀ s z, 0 < e.g s z := fun s z => by
+    rw [← htr 0 s z]
+    exact (hbt 0 (htime₀ 0 ⟨le_rfl,hD.T_pos.le⟩)).2.1 _
+  have hscore (u : ℝ) (hu : u ∈ Icc (-1 : ℝ) (T+1)) (z : Phase) :
+      ‖score e.g u z‖ + ‖fderiv ℝ (score e.g u) z‖ ≤ S N := by
+    have hh := (hbt u hu).2.2.2.2.2.2.2.1 1 one_pos z
+    rw [Real.rpow_one] at hh
+    exact hh.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (Nat.cast_nonneg _))
+  have hUbdd (u : ℝ) (hu : u ∈ Icc 0 (T+1)) :
+      (∀ a b, ‖e.ctx.Ukernel (e.Ktau N) u a b‖ ≤ BU N) ∧
+      ∀ a a' b b', ‖e.ctx.Ukernel (e.Ktau N) u a b -
+        e.ctx.Ukernel (e.Ktau N) u a' b'‖ ≤ LU N*(‖a-a'‖+‖b-b'‖) := by
+    have hu' : u ∈ Icc (-1 : ℝ) (T+1) := ⟨by linarith [hu.1],hu.2⟩
+    obtain ⟨hC2,hg0,hgint,-⟩ := hbt u hu'
+    have hd := score_differentiable hC2 hg0
+    have hLip (a b : Phase) : ‖score e.g u a - score e.g u b‖ ≤ S N * dist a b := by
+      rw [dist_eq_norm]
+      exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score e.g u) (s := univ)
+        (fun z _ => hd z) (fun z _ => (le_add_of_nonneg_left (norm_nonneg _)).trans (hscore u hu' z))
+        convex_univ (mem_univ b) (mem_univ a)
+    have : IsProbabilityMeasure (vlasovMeasure e.g u) :=
+      vlasovMeasure_isProbability_of (fun z => (hg0 z).le) hgint
+    have hh := UQ_bdd_lip (vlasovMeasure e.g u) (ψ := score e.g u) (Q := e.Ktau N)
+      (Bψ := S N) (Lψ := S N) (BQ := B N) (LQ := K (τ N) N) hd.continuous hKτc
+      (fun z => (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore u hu' z))
+      hLip hKτ hKτL (hKL _ hτ0) (by dsimp [S]; positivity)
+    simpa only [PairEnv.ctx,AvgCtx.Ukernel, PairEnv.mu,Real.norm_eq_abs,dist_eq_norm, BU, LU]
+      using hh
+  have hB0 : 0 ≤ BU N := by dsimp [BU,S]; positivity
+  have hL0 : 0 ≤ LU N := by dsimp [LU,S]; positivity
+  have hJ0 : 0 ≤ J N := mul_nonneg hL0 (abs_nonneg _)
+  have hscale (l : ℝ) (hl : l ∈ ({τ N,m N} : Set ℝ)) : 0 < l ∧ l < 1 := by
+    simp only [mem_insert_iff,mem_singleton_iff] at hl
+    rcases hl with rfl | rfl
+    · exact ⟨hτ0,hτ1⟩
+    · exact ⟨hm0,hm1⟩
+  have hprim (l : ℝ) (hl : l ∈ ({τ N,m N} : Set ℝ)) :=
+    adiff_primitive_env hD hS (hscale l hl).1 (hscale l hl).2
+      hB0 hL0 (abs_nonneg _) hUbdd hflow
+  have hPinc (l : ℝ) (hl : l ∈ ({τ N,m N} : Set ℝ)) :
+      ∀ᶠ s in 𝓝 t, ∀ i j, ‖e.primP N l s (Y s i) (Y s j) -
+        e.primP N l t (Y t i) (Y t j)‖ ≤ LP N * ‖s-t‖ := by
+    have hl0 : 0 < l := by
+      simp only [mem_insert_iff,mem_singleton_iff] at hl
+      rcases hl with rfl | rfl <;> assumption
+    have hbn (i j : Fin N) : ‖-(e.ctx.Ukernel (e.Ktau N) t (Y t i) (Y t j))/(N:ℝ) +
+        e.primB N l t (Y t i) (Y t j)‖ ≤ 2*BU N := by
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_div,norm_neg,Real.norm_eq_abs (N:ℝ),abs_of_pos hn]
+      have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN1
+      have hh := (div_le_self (norm_nonneg (e.ctx.Ukernel (e.Ktau N) t (Y t i) (Y t j))) hN').trans
+        ((hUbdd t ⟨ht'.1,by linarith [ht'.2]⟩).1 _ _)
+      exact (add_le_add hh ((hprim l hl t ht').2.1 _ _)).trans_eq (by ring)
+    exact adiff_primitive_path_increment e Y hS.sol hS.char hl0 hJ0 hYc
+      (hnear.mono fun s hs => (hprim l hl s hs).2.2.1)
+      (fun i j => (hprim l hl t ht').2.2.2.2 _ _ ht) hbn
+  have hPinc' : ∀ᶠ s in 𝓝 t, ∀ l ∈ ({τ N,m N} : Set ℝ), ∀ i j,
+      ‖e.primP N l s (Y s i) (Y s j) - e.primP N l t (Y t i) (Y t j)‖ ≤ LP N*‖s-t‖ := by
+    filter_upwards [hPinc (τ N) (by simp), hPinc (m N) (by simp)] with s h1 h2 l hl
+    simp only [mem_insert_iff,mem_singleton_iff] at hl
+    rcases hl with rfl | rfl <;> assumption
+  have htm : t ∈ Ioo (-1 : ℝ) (T+1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hder (i : Fin N) :
+      ‖fderiv ℝ (fun v : Pos => score e.g t ((Y t i).1,v)) (Y t i).2‖ ≤ S N ∧
+      ‖fderiv ℝ (fun x : Pos => score e.g t (x,(Y t i).2)) (Y t i).1‖ ≤ S N := by
+    let ψ := fun z => score e.g t z
+    have hψ' : DifferentiableAt ℝ ψ (Y t i) := (score_differentiable (hbt t (htime₀ t ht')).1
+      (hbt t (htime₀ t ht')).2.1) _
+    have hb : ‖fderiv ℝ ψ (Y t i)‖ ≤ S N :=
+      (le_add_of_nonneg_left (norm_nonneg _)).trans (hscore t (htime₀ t ht') (Y t i))
+    have hS0 : 0 ≤ S N := by dsimp [S]; positivity
+    constructor
+    · have hι : HasFDerivAt (fun v : Pos => ((Y t i).1,v))
+          ((0 : Pos →L[ℝ] Pos).prod (ContinuousLinearMap.id ℝ Pos)) (Y t i).2 :=
+        (hasFDerivAt_const (Y t i).1 (Y t i).2).prodMk (hasFDerivAt_id (Y t i).2)
+      change ‖fderiv ℝ (ψ ∘ fun v : Pos => ((Y t i).1,v)) (Y t i).2‖ ≤ S N
+      rw [(hψ'.hasFDerivAt.comp (Y t i).2 hι).fderiv]
+      apply ContinuousLinearMap.opNorm_le_bound _ hS0
+      intro v
+      change ‖fderiv ℝ ψ (Y t i) (0,v)‖ ≤ _
+      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))).trans_eq
+        (by simp [Prod.norm_def])
+    · have hι : HasFDerivAt (fun x : Pos => (x,(Y t i).2))
+          ((ContinuousLinearMap.id ℝ Pos).prod (0 : Pos →L[ℝ] Pos)) (Y t i).1 :=
+        (hasFDerivAt_id (Y t i).1).prodMk (hasFDerivAt_const (Y t i).2 (Y t i).1)
+      change ‖fderiv ℝ (ψ ∘ fun x : Pos => (x,(Y t i).2)) (Y t i).1‖ ≤ S N
+      rw [(hψ'.hasFDerivAt.comp (Y t i).1 hι).fderiv]
+      apply ContinuousLinearMap.opNorm_le_bound _ hS0
+      intro v
+      change ‖fderiv ℝ ψ (Y t i) (v,0)‖ ≤ _
+      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))).trans_eq
+        (by simp [Prod.norm_def])
+  have hT := adiff_T1_increment e hS.sol hS.char hg hgpos htr Φ hΦ Z₀ Y t hposXY hY
+    (fun i => hψ t htm (Y t i)) (by dsimp [S]; positivity) (by dsimp [S]; positivity)
+    hE0 (by dsimp [U,F]; positivity) hd0
+    (fun z => (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore t (htime₀ t ht') z))
+    hder hforce hev hv
+  have hMprim := hprim (m N) (by simp) t ht'
+  have hW0 : 0 ≤ LW N := by dsimp [LW,A,G,C,F]; positivity
+  have hP0 : 0 ≤ LP N := by dsimp [LP,H]; positivity
+  have hT0 : 0 ≤ LT N := by dsimp [LT,S,U,F]; positivity
+  have hBB : 0 ≤ BB N := by dsimp [BB]; positivity
+  have hbound := adiff_q_Rlong_of_increments e X Y Cb t G₀ hW0 hB0 hP0 hT0 hB0 hJ0 hJ0 hBB hE0 hq
+    (Eventually.of_forall fun _ _ => hD.profile.mem_Icc_fixedCore _) hweight
+    (fun l hl i j => (hprim l hl t ht').1 (Y t i) (Y t j)) hPinc' hT
+    (fun i j => by simpa only [Real.norm_eq_abs, e, adiffEnv, m] using hMprim.2.1 (Y t i) (Y t j))
+    (fun i j => (hMprim.2.2.2.1 _ _).1) (fun i j => (hMprim.2.2.2.1 _ _).2)
+    (fun i => adiff_Bi_bound e hCb.le hN1 hε0 hm0.le t (Y t) i) hev
+  rw [Real.rpow_natCast]
+  exact hbound.trans ((le_abs_self (Total N)).trans (hNp N hNp'))
 
 /-- **Rademacher on an open set** for a locally Lipschitz function (copy of
 `measAuxAe_ae_differentiableAt_of_locallyLipschitzOn`, which lives downstream of this module). -/

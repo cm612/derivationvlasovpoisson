@@ -203,6 +203,46 @@ theorem pathAux_box_le {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ 
     _ = _ := by
         rw [setLIntegral_const, pathAux_vol_closedBall y hr, mul_comm]
 
+/-- Single-time spatial ball bound with no restriction on the flowed velocity. -/
+theorem pathAux_pos_ball_le {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
+    (hω : ω = 1 ∨ ω = -1) (hf : IsClassicalVPSolution ω f) (hφ : IsVlasovCharacteristic ω f φ)
+    {g : ℝ → Phase → ℝ} {ι : Phase → ℝ} (hg : ∀ t z, g t z = ι (φ 0 t z))
+    {R t₀ s : ℝ}
+    (hR : ∀ x : Pos, ∫⁻ v : Pos, ENNReal.ofReal (g (t₀ + s) (x, v)) ≤ ENNReal.ofReal R)
+    (y : Pos) {r : ℝ} (hr : 0 ≤ r) :
+    vlasovMeasure g t₀ {z' | ‖refPos φ t₀ s z' - y‖ ≤ r} ≤
+      ENNReal.ofReal (r ^ 3) * volume (ball (0 : Pos) 1) * ENNReal.ofReal R := by
+  let ψ := φ (t₀ + s) t₀
+  have hmp : MeasurePreserving ψ volume volume :=
+    hφ.measurePreserving_of_classical hω hf (t₀ + s) t₀
+  have hemb : MeasurableEmbedding ψ := hφ.measurableEmbedding hω hf (t₀ + s) t₀
+  let B : Set Phase := closedBall y r ×ˢ Set.univ
+  have hBm : MeasurableSet B := measurableSet_closedBall.prod MeasurableSet.univ
+  have hsub : {z' | ‖refPos φ t₀ s z' - y‖ ≤ r} ⊆ ψ ⁻¹' B := by
+    intro z' hz'
+    exact ⟨by simpa only [mem_closedBall, dist_eq_norm, Set.mem_setOf_eq, refPos, ψ] using hz', trivial⟩
+  refine (measure_mono hsub).trans ?_
+  unfold vlasovMeasure
+  rw [withDensity_apply _ (hemb.measurable hBm)]
+  have hcomp (z : Phase) : φ t₀ (t₀ + s) (ψ z) = z := by
+    dsimp [ψ]
+    rw [IsVlasovCharacteristic.comp hω hf hφ, hφ.self]
+  have h₁ : ∫⁻ z in ψ ⁻¹' B, ENNReal.ofReal (g t₀ z) =
+      ∫⁻ w in B, ENNReal.ofReal (g (t₀ + s) w) := by
+    have h := hmp.setLIntegral_comp_preimage_emb hemb
+      (fun w => ENNReal.ofReal (g t₀ (φ t₀ (t₀ + s) w))) B
+    simp only [hcomp] at h
+    rw [h]
+    refine setLIntegral_congr_fun hBm fun w _ => ?_
+    rw [hg t₀, hg (t₀ + s) w, IsVlasovCharacteristic.comp hω hf hφ]
+  rw [h₁, show B = closedBall y r ×ˢ Set.univ from rfl, Measure.volume_eq_prod,
+    ← Measure.prod_restrict, Measure.restrict_univ]
+  refine (lintegral_prod_le _).trans ?_
+  calc
+    _ ≤ ∫⁻ _x in closedBall y r, ENNReal.ofReal R := lintegral_mono hR
+    _ = _ := by
+      rw [setLIntegral_const, pathAux_vol_closedBall y hr, mul_comm (ENNReal.ofReal R)]
+
 /-- `d/ds x_s(z) = v_s(z)` (the characteristic equation `ẋ = v`, rev3 L1640). -/
 theorem pathAux_refPos_hasDerivAt {ω : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
     (hφ : IsVlasovCharacteristic ω f φ) (a : ℝ) (z : Phase) (r : ℝ) :
