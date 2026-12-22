@@ -56,12 +56,12 @@ theorem shortAvg_badTests_measurable_of_datum {ω T β c C₀ κ : ℝ} {χ : �
       hφc hP.profile.contDiff.continuous hε hN s
   exact shortAvg_badTests_measurable e hP.T_pos.le hO htl (funext hΦ.zero) hc hf' hc' hfield hcut hG
 
-theorem shortAvg_stopped_basic_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {Cb : ℝ} (hCb : 0 < Cb) :
+    {Cb : ℝ} (hCb : 0 < Cb) {σcap : ℝ} (hcap : 0 < σcap) :
     ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
     ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ*c₁ →
-    ∀ σ : ℝ, 0 < σ → ∃ σ' : ℝ, 0 < σ' ∧ σ' ≤ σ ∧
+    ∀ σ : ℝ, 0 < σ → ∃ σ' : ℝ, 0 < σ' ∧ σ' ≤ σ ∧ σ' ≤ σcap ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
     ∃ CA : ℝ, ∃ N₀ : ℕ,
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
@@ -89,15 +89,16 @@ theorem shortAvg_stopped_basic_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ
   obtain ⟨Cref, -, HΛ⟩ := hShift_dominated ω T β c κ W n fin ϕ Cg hLD χ hP.profile C₀
   obtain ⟨_, _, HN⟩ := shortAvg_shifted_basic ω T β c C₀ κ χ W n fin ϕ Cg hP
   refine ⟨c₁₀, θ, hc₁₀, hθ, fun c₁ hc₁ hc₁le cc hcc hccle σ hσ => ?_⟩
-  let σ' := min σ (min σO σT)
-  have hσ' : 0 < σ' := lt_min hσ (lt_min hσO hσT)
-  have hσ's : σ' ≤ σ := min_le_left _ _
-  have hσ'o : σ' ≤ σO := (min_le_right _ _).trans (min_le_left _ _)
-  have hσ't : σ' ≤ σT := (min_le_right _ _).trans (min_le_right _ _)
+  let σ' := min σcap (min σ (min σO σT))
+  have hσ' : 0 < σ' := lt_min hcap (lt_min hσ (lt_min hσO hσT))
+  have hσ'cap : σ' ≤ σcap := min_le_left _ _
+  have hσ's : σ' ≤ σ := (min_le_right _ _).trans (min_le_left _ _)
+  have hσ'o : σ' ≤ σO := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hσ't : σ' ≤ σT := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   obtain ⟨_, HN⟩ := HN Cb hCb σ' hσ'
   obtain ⟨Λ, NΛ, HΛ⟩ := HΛ σ' hσ'
   let CΛ := Λ * (Cref/Cb)
-  refine ⟨σ',hσ',hσ's,fun A hA C₁ C₂ hC₁ => ?_⟩
+  refine ⟨σ',hσ',hσ's,hσ'cap,fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨c₀,hc₀,HO⟩ := HO c₁ hc₁ hc₁le cc hcc hccle σ' hσ' hσ'o CΛ C₁ C₂ hC₁
   obtain ⟨Cσ,NO,HO⟩ := HO (A+1) (by linarith)
   obtain ⟨CA,NN,HN⟩ := HN (2*A+3) (by linarith) C₁ (Kocc*C₂) hC₁
@@ -156,6 +157,37 @@ theorem shortAvg_stopped_basic_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ
     apply shortAvg_badTests_shifted hP hS e he hΦ htl G (hnear hpair Φ hΦ) hclose hbad
     subst e
     exact ⟨hn.1.1,hcnt,hn.2⟩
+
+theorem shortAvg_stopped_basic_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {Cb : ℝ} (hCb : 0 < Cb) :
+    ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
+    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ*c₁ →
+    ∀ σ : ℝ, 0 < σ → ∃ σ' : ℝ, 0 < σ' ∧ σ' ≤ σ ∧
+    ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
+    ∃ CA : ℝ, ∃ N₀ : ℕ,
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ tl : ℝ → Config N → Config N, e.IsShiftMap Cb cc c₁ T N tl →
+      ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+      ∀ G : ℝ → Config N → Finset (Fin N),
+      (∀ t Z, IsMaximalRowGood e N t Z σ (G t Z)) →
+      ∀ B M : ℝ,
+      let tests := shortAvgBadTests e Cb cc T M C₁ C₂ (CA*lScale N^σ'*M1Long β N)
+        (CA*lScale N^σ'*pLong β κ N) (CA*lScale N^σ'*(mLong β κ N*M1Long β N)) tl Φ G
+      MeasurableSet tests →
+      let a := Real.exp ((B-A)*pLong β κ N/2)
+      initialLaw fin N {Z₀ | ∃ ts ∈ Icc (0 : ℝ) T,
+        (∀ t ∈ Icc (0 : ℝ) ts, logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤
+          B*pLong β κ N) ∧ ENNReal.ofReal a <
+        volume {t | t ∈ Icc (0 : ℝ) ts ∧ (t,Φ t Z₀) ∈ tests}} ≤ ENNReal.ofReal (T*a) := by
+  obtain ⟨c₁₀, θ, hc₁₀, hθ, H⟩ :=
+    shortAvg_stopped_basic_tests_capped hP hCb (σcap := 1) zero_lt_one
+  refine ⟨c₁₀, θ, hc₁₀, hθ, ?_⟩
+  intro c₁ hc₁ hc₁le cc hcc hccle σ hσ
+  obtain ⟨σ', hσ', hσs, _, H'⟩ := H c₁ hc₁ hc₁le cc hcc hccle σ hσ
+  exact ⟨σ', hσ', hσs, H'⟩
 
 end CoulombCutoff
 
