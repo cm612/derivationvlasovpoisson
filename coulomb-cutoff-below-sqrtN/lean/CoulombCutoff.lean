@@ -294,6 +294,11 @@ public import CoulombCutoff.Long.S4Pair.SecondMomentLeafAux2
 public import CoulombCutoff.Long.S4Pair.SecondMomentColAux
 public import CoulombCutoff.Long.S4Pair.SecondMoment
 public import CoulombCutoff.Long.S4Pair.ShortAverage
+public import CoulombCutoff.Long.S4Pair.ShortAverageEventAssembly
+public import CoulombCutoff.Long.S4Pair.ShortAveragePairEnvelopes
+public import CoulombCutoff.Long.S4Pair.ShortAverageRetainedCharge
+public import CoulombCutoff.Long.S4Pair.ShortAverageSetupRegular
+public import CoulombCutoff.Long.S4Pair.ShortAverageRemainderShells
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
@@ -396,6 +401,7 @@ public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
 public import CoulombCutoff.Long.S7Fluct.PairingIdentity
 public import CoulombCutoff.Long.S7Fluct.OneParticle
 public import CoulombCutoff.Long.S7Fluct.Convergence
+public import CoulombCutoff.Long.S7Fluct.CorrectionPairTotal
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.Remark2ii
 public import CoulombCutoff.Long.S1Intro.DataExamples
