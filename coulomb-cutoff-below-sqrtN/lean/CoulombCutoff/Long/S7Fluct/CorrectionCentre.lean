@@ -396,4 +396,124 @@ theorem fluct_cap_centre_grad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
     simpa only [hn] using hLipD (z.1,v)
   exact (add_le_add gx gv).trans_eq (by rw [abs_of_nonneg hΛ]; ring)
 
+/-- The fluctuation analogue of the full shell Cap estimate. Since the
+adjoint derivative is bounded independently of N, no subpower loss is
+necessary in these six clauses. -/
+def FluctCapStatement : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
+  ∀ fin ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∀ Λ : ℝ, ∃ C : ℝ, ∃ N₀ : ℕ, 0 ≤ C ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
+    ∀ t ∈ Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
+    ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
+      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩
+      let a := fluctCtx e b
+      let Q := e.shellKernelLong N k
+      let r := shellScaleLong β N k
+      ((∀ s ∈ Icc (0 : ℝ) l, 2*r < ‖a.relPos t s z z'‖) →
+        a.primPUncQ Q N l t z z' = 0 ∧ a.primBUncQ Q N l t z z' = 0) ∧
+      (|a.primPUncQ Q N l t z z'| + l* |a.primBUncQ Q N l t z z'| ≤
+        C/(N*r*angleBr (z.2-z'.2))) ∧
+      (‖gradX (a.primPUncQ Q N l t) z z'‖ + l⁻¹*‖gradV (a.primPUncQ Q N l t) z z'‖ ≤ C/(N*r^2)) ∧
+      (r ≤ 2*l → ‖gradX (a.primPUncQ Q N l t) z z'‖ + l⁻¹*‖gradV (a.primPUncQ Q N l t) z z'‖ ≤
+        C/(N*r^2*angleBr (z.2-z'.2))) ∧
+      (|a.primPQ Q N l t z z' - a.primPUncQ Q N l t z z'| +
+        l* |a.primBQ Q N l t z z' - a.primBUncQ Q N l t z z'| ≤ C*l*r/N) ∧
+      (‖gradX (a.primPQ Q N l t) z z' - gradX (a.primPUncQ Q N l t) z z'‖ +
+        ‖gradV (a.primPQ Q N l t) z z' - gradV (a.primPUncQ Q N l t) z z'‖ ≤ C*l*r/N)
+
+theorem fluct_cap_bound : FluctCapStatement := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Λ
+  obtain ⟨L,K,hL0,hK0,Cs,henv⟩ := capEnv_facts hD
+  obtain ⟨LQ,hLQ0,hLQ⟩ := shellKernelLong_lipschitz hD.profile C₀
+  obtain ⟨C₁,hC₁,hcentre⟩ := fluct_shell_primitive_centre (K := K) hD.datum.n_gt
+  obtain ⟨C₂,N₂,hC₂,hgrad⟩ := fluct_cap_centre_grad hD Λ
+  obtain ⟨N₄,hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
+    (δ := 1/(96*(L+1))) (by positivity)
+  let AQ := 4*(|C₀|+1)
+  have hAQ0 : 0 ≤ AQ := by dsimp [AQ]; positivity
+  let CP := 20*AQ* |Λ| *(16*(L+1)+2)^2
+  let CG := 16*(24*(L+1)+2)^2*(AQ+LQ)* |Λ|
+  let CC := C₁* |Λ| *AQ
+  let C := CP+CG+CC+C₂
+  have hCP : 0 ≤ CP := by dsimp [CP]; positivity
+  have hCG : 0 ≤ CG := by dsimp [CG]; positivity
+  have hCC : 0 ≤ CC := by dsimp [CC]; positivity
+  refine ⟨C,max N₂ (max N₄ 2),by dsimp [C]; positivity,?_⟩
+  intro f φ N Kε hS hN b hb hbC t ht l hl k hk z z'
+  obtain ⟨hsh,hgb,_,_,hgpos,hprob,-,-,hgc⟩ := henv f φ N Kε hS
+  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩ with he
+  let a := fluctCtx e b
+  have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans ((le_max_right _ _).trans hN); omega
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
+  obtain ⟨hl0,hlτ,_⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
+  have hτδ := hN₄ N ((le_max_left _ _).trans ((le_max_right _ _).trans hN))
+  have hk' : (L+1)*3*l ≤ 1/32 := by
+    have hh := hlτ.trans hτδ
+    rw [le_div_iff₀ (by positivity)] at hh
+    nlinarith
+  have hl1 : l < 1 := by nlinarith [mul_nonneg hL0 hl0.le]
+  have hsmem (s : ℝ) (hs : s ∈ Icc (0 : ℝ) l) : t+s ∈ Icc (-1 : ℝ) (T+1) :=
+    ⟨by linarith [ht.1,hs.1],by linarith [ht.2,hs.2]⟩
+  have hψc : ∀ τ ∈ Ioo (-1 : ℝ) (T+1), ∀ w : Phase,
+      ContinuousAt (fun p : ℝ × Phase => vGrad b p.1 p.2) (τ,w) :=
+    fun τ hτ w => (vGrad_differentiableAt_window hD.ω_mem hD.T_pos hD.datum hS.sol hS.init hb hbC hτ w).continuousAt
+  have hΛ := hbC.nonneg_of_mem (hsmem 0 ⟨le_rfl,hl0.le⟩)
+  let r := shellScaleLong β N k
+  have hr0 : 0 < r := shellScaleLong_pos β hN1 k
+  have hr4 : r ≤ 4*tauLong β κ N := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk
+  have hr1 : r ≤ 1 := by
+    have hh : 4*(1/(96*(L+1))) ≤ 1 := by rw [mul_one_div,div_le_one (by positivity)]; nlinarith
+    linarith
+  let Q := e.shellKernelLong N k
+  have hQk := shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k
+  have hQb : ∀ x, ‖Q x‖ ≤ AQ/r^2 := by
+    intro x
+    by_cases hx : ‖x‖ ≤ 2*r
+    · exact (hQk x).1 hx
+    · change ‖e.shellKernelLong N k x‖ ≤ _
+      rw [(hQk x).2 (not_le.1 hx),norm_zero]; positivity
+  have hQ0 : ∀ x, 2*r < ‖x‖ → Q x = 0 := fun x hx => (hQk x).2 hx
+  have hQl := hLQ e rfl hD.ω_mem N hN1 hS.kernel k hr4
+  have hQc : Continuous Q := cap_continuous_of_lip (by positivity) hQl
+  have hodd (x : Pos) : Q (-x) = -Q x := by
+    simp only [Q,PairEnv.shellKernelLong,PairEnv.Ktau,PairEnv.Kcut,kernelCut,norm_neg,he,hS.kernel.odd,smul_neg]
+  obtain ⟨hp,hg,hg'⟩ := fluct_shell_two_body e hbC hsh.char hN1 ht hL0 hl0 hk'
+    (fun s hs x y => hsh.lip _ (hsmem s hs) x y) hψc hr0 hr1 hAQ0 hLQ0 hQc hQb hQ0 hQl z z'
+  have hc := hcentre e T Λ b hbC t ht l hl0 hl1 N hN1 hgb
+    (fun τ hτ w => (hgpos τ hτ w).le) hprob hgc hsh.char hψc Q AQ r hr0 hAQ0 hQc hQb hQ0 hodd z z'
+  have hd := (hgrad f φ N Kε hS ((le_max_left _ _).trans hN) b hb hbC t ht l hl k hk z z').2
+  have hP_C : CP ≤ C := by dsimp [C]; linarith
+  have hG_C : CG ≤ C := by dsimp [C]; linarith
+  have hC_C : CC ≤ C := by dsimp [C]; linarith
+  have hD_C : C₂ ≤ C := by dsimp [C]; linarith
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  · intro hfar
+    have hz : ∀ s ∈ uIcc (0 : ℝ) l, hQ (a.ψ (t+s)) Q (a.pathAt t s z) (a.pathAt t s z') = 0 := by
+      intro s hs
+      rw [uIcc_of_le hl0.le] at hs
+      show inner ℝ _ (Q (a.relPos t s z z')) = 0
+      rw [hQ0 _ (hfar s hs),inner_zero_right]
+    constructor
+    · unfold AvgCtx.primPUncQ
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) (fun s hs => by
+        change (1-s/l)*hQ (a.ψ (t+s)) Q (a.pathAt t s z) (a.pathAt t s z') = 0
+        rw [hz s hs,mul_zero])]
+      simp
+    · unfold AvgCtx.primBUncQ
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) hz]; simp
+  · exact hp.trans (div_le_div_of_nonneg_right (by simpa [CP,abs_of_nonneg hΛ] using hP_C)
+      (mul_nonneg (mul_nonneg hNpos.le hr0.le) (zero_le_one.trans (one_le_angleBr _))))
+  · exact hg.trans (div_le_div_of_nonneg_right (by simpa [CG,abs_of_nonneg hΛ] using hG_C) (by positivity))
+  · intro hh
+    exact (hg' hh).trans (div_le_div_of_nonneg_right (by simpa [CG,abs_of_nonneg hΛ] using hG_C)
+      (mul_nonneg (mul_nonneg hNpos.le (sq_nonneg r)) (zero_le_one.trans (one_le_angleBr _))))
+  · exact hc.trans (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (by simpa [CC,abs_of_nonneg hΛ] using hC_C) hl0.le) hr0.le) hNpos.le)
+  · exact hd.trans (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hD_C hl0.le) hr0.le) hNpos.le)
+
 end CoulombCutoff
