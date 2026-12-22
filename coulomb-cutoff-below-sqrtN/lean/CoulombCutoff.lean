@@ -304,6 +304,10 @@ public import CoulombCutoff.Long.S4Pair.ShortAverageMediumCap
 public import CoulombCutoff.Long.S4Pair.ShortAverageMediumWeightedWindow
 public import CoulombCutoff.Long.S4Pair.ShortAverageSetupTests
 public import CoulombCutoff.Long.S4Pair.ShortAverageContinuedPair
+public import CoulombCutoff.Long.S4Pair.ShortAverageContinuedGraph
+public import CoulombCutoff.Long.S4Pair.ShortAverageAbsoluteWindow
+public import CoulombCutoff.Long.S4Pair.ShortAverageActualMedium
+public import CoulombCutoff.Long.S4Pair.ShortAverageGoodInputs
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
