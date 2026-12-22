@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S5Paths.Pathtube
+public import CoulombCutoff.Long.S5Paths.LowMidSums
 public import CoulombCutoff.Long.S2Law.OccupationAux
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
@@ -410,28 +411,5 @@ theorem mid_speed_count : MidSpeedCountStatement := by
           _ ≤ _ := by
               have : 0 ≤ Cm' := le_max_right _ _
               nlinarith
-
-/-- The sum over dyadic speeds: for `β ≤ 67/120`,
-`∑_W (η²/W)(N η² W⁴ + log N) ≤ C η (L^{-0.015} + L^{-δ} log N)` over `W_k = L^{-4.73} 2^{-k}`,
-`W_k ≥ L^δ η`, using `N η³ ≤ L^{14.175}` (rev3 L1665-1668; B.5.6). -/
-theorem low_mid_sum : ∃ C : ℝ, ∀ β ∈ Set.Icc (1 / 2 : ℝ) (67 / 120), ∀ N : ℕ, 2 ≤ N →
-    ∑ k ∈ Finset.range ⌈Real.logb 2 (lScale N ^ (-(4.73 : ℝ)) /
-        (lScale N ^ deltaPath * etaScale β N))⌉₊,
-      (etaScale β N ^ 2 / (lScale N ^ (-(4.73 : ℝ)) / 2 ^ k)) *
-        (N * etaScale β N ^ 2 * (lScale N ^ (-(4.73 : ℝ)) / 2 ^ k) ^ 4 + Real.log N) ≤
-      C * etaScale β N * (lScale N ^ (-(0.015 : ℝ)) + lScale N ^ (-deltaPath) * Real.log N) := by
-  sorry
-
-/-- The sum over dyadic speeds in the extended range (rev3 L1957-1959: `4.73` replaced by `4.77`,
-`N η³ ≤ L^{14.28}`): for `67/120 < β ≤ 14/25`,
-`∑_W (η²/W)(N η² W⁴ + log N) ≤ C η (L^{-0.03} + L^{-δ} log N)` over `W_k = L^{-4.77} 2^{-k}`,
-`W_k ≥ L^δ η` (B.5.6). -/
-theorem low_mid_sum_ext : ∃ C : ℝ, ∀ β ∈ Set.Ioc (67 / 120 : ℝ) (14 / 25), ∀ N : ℕ, 2 ≤ N →
-    ∑ k ∈ Finset.range ⌈Real.logb 2 (lScale N ^ (-(4.77 : ℝ)) /
-        (lScale N ^ deltaPath * etaScale β N))⌉₊,
-      (etaScale β N ^ 2 / (lScale N ^ (-(4.77 : ℝ)) / 2 ^ k)) *
-        (N * etaScale β N ^ 2 * (lScale N ^ (-(4.77 : ℝ)) / 2 ^ k) ^ 4 + Real.log N) ≤
-      C * etaScale β N * (lScale N ^ (-(0.03 : ℝ)) + lScale N ^ (-deltaPath) * Real.log N) := by
-  sorry
 
 end CoulombCutoff

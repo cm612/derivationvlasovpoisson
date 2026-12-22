@@ -2,7 +2,7 @@ module
 
 public import CoulombCutoff.Long.S5Paths.ThirdParticle
 public import CoulombCutoff.Long.S5Paths.Connectivity
-public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.PathcountCore
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SecondTransferAux
 public import CoulombCutoff.Long.S5Paths.PartnerGridAux

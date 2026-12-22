@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.PathcountCore
 public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S5Paths.ProofPathsAux
 public import CoulombCutoff.Long.S5Paths.SublevelAux
@@ -2093,14 +2093,19 @@ theorem paths_of_pathcount (hg : GroupMotionStatement) (hff : FarFieldTimesState
   paths_of_stopped (paths_stopped_of_impulse hg hff hfk hc
     (paths_far_impulse hpc hm))
 
+/-- rev3 `eq:partner` (B.5.8), assembled using the two-radius slow-impulse proof. -/
+theorem partner_bound : PartnerStatement :=
+  partner_of_estimates slow_partners_excluded impulse_below_V same_third_particle_bound
+    near_labels far_field_times far_field_kernel
+
+/-- rev3 `eq:pathcount` (B.5.7), using the checked partner bound. -/
+theorem pathcount_bound : PathCountStatement :=
+  pathcount_of_partner partner_bound pathtube_bound
+
 /-- **Proposition 6 from the statements of §5** (B.5.11): the composition of
 `partner_of_estimates`, `pathcount_of_partner` and `paths_of_pathcount`. -/
 theorem paths_of_section5 : PathsStatement :=
   paths_of_pathcount group_motion far_field_times far_field_kernel initial_components_small
-    mid_speed_count
-    (pathcount_of_partner
-      (partner_of_estimates slow_partners_excluded slowDom_below_V same_third_particle_bound
-        near_labels far_field_times far_field_kernel)
-      pathtube_bound)
+    mid_speed_count pathcount_bound
 
 end CoulombCutoff
