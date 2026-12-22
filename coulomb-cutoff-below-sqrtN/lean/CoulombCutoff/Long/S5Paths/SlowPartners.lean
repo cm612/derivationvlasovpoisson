@@ -700,7 +700,10 @@ def ImpulsePairDomStatement : Prop :=
         Cdom * slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U) ((rangeOf β).Sslow β N H U)
           ((rangeOf β).bsc N) Ck (Φ a Z₀ j) (Φ a Z₀ k)
 
-/-- rev3 L1776-1786 (B.5.9); see `ImpulsePairDomStatement` (deterministic leaf, risk H). -/
+/-- Legacy deterministic auxiliary statement (rev3 L1776-1786, B.5.9).
+The arbitrary small comparison radius has an analytic counterexample, documented
+in `CounterexampleImpulsePairDom.md` (not a Lean refutation). This declaration and the
+row-sum version below are not used by the verified Proposition 6. -/
 theorem impulse_pair_dom : ImpulsePairDomStatement := by
   sorry
 
@@ -1973,130 +1976,8 @@ theorem slow_partners_half : SlowPartnersHalfStatement := by
         have h0 : (0 : ℝ) ≤ (N₃ : ℝ) ^ D := by positivity
         nlinarith))
 
-/-- rev3 L1790-1798 (B.5.9); see `ImpulseBelowVFixedStatement`.  Route: a bad possible partner
-either has a very slow encounter (`slow_partners_half`, budget `C_c ℳ/2`) or, by the deterministic
-domination `impulse_below_V_det`, a kernel row sum `> C_c L^{-δ/4} ξ / C_dom`
-(`impulse_below_V_marks`, budget `C_c ℳ/2`); union bound. -/
-theorem impulse_below_V_fixed : ImpulseBelowVFixedStatement := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
-  obtain ⟨Ck, Cdom, hCk, hCdom, hdet⟩ := impulse_below_V_det ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc
-    hB hCs hΔ hCc
-  obtain ⟨C₂, hC₂⟩ := impulse_below_V_marks ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc Ck Cdom D hB
-    hCs hΔ hCc hCk hCdom hD
-  obtain ⟨C₃, hC₃⟩ := slow_partners_half ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
-  refine ⟨max C₂ 0 + max C₃ 0, ?_⟩
-  intro f φ N Kε hS Φ hΦ U H a
-  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
-  have hsub : {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-      ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
-        impulseEvent pd Cc U H a LJ ts Z₀ i} ⊆
-      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-          ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
-            Cc / 2 * (rangeOf β).Mcal N H U <
-              (((pd.partners Z₀ Cc U H a LJ i).filter (fun j =>
-                Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
-                  Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j)).card : ℝ)} ∪
-      {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-          ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
-            Cc / 2 * (rangeOf β).Mcal N H U <
-              (((pd.partners Z₀ Cc U H a LJ i).filter
-                (fun j => pd.VerySlow Z₀ Cc U H a LJ j)).card : ℝ)} := by
-    rintro Z₀ ⟨ts, hts, hbs, LJ, hscale, hats, i, hi⟩
-    set P := pd.partners Z₀ Cc U H a LJ i with hPdef
-    set Bad := P.filter (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
-      pd.impulseBelowV Z₀ U H a LJ ts j) with hBad
-    set VS := P.filter (fun j => pd.VerySlow Z₀ Cc U H a LJ j) with hVS
-    set KL := P.filter (fun j => Cc * lScale N ^ (-(deltaPath / 4)) * (rangeOf β).xi β N H U <
-      Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j) with hKL
-    have hBadsub : Bad ⊆ VS ∪ KL := by
-      intro j hj
-      rw [Finset.mem_filter] at hj
-      rcases Classical.em (pd.VerySlow Z₀ Cc U H a LJ j) with hvs | hvs
-      · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨hj.1, hvs⟩)
-      · refine Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hj.1, ?_⟩)
-        exact hj.2.trans_le (hdet f φ N Kε hS Φ hΦ U H a LJ ts hscale hats hts.2 Z₀ hbs i j hj.1 hvs)
-    have hcard : (Bad.card : ℝ) ≤ VS.card + KL.card := by
-      exact_mod_cast (Finset.card_le_card hBadsub).trans (Finset.card_union_le _ _)
-    have hi' : Cc * (rangeOf β).Mcal N H U < (Bad.card : ℝ) := hi
-    by_cases hv : Cc / 2 * (rangeOf β).Mcal N H U < (VS.card : ℝ)
-    · exact Or.inr ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hv⟩
-    · refine Or.inl ⟨ts, hts, hbs, LJ, hscale, hats, i, ?_⟩
-      show Cc / 2 * (rangeOf β).Mcal N H U < (KL.card : ℝ)
-      linarith
-  refine le_trans (measure_mono hsub) ((measure_union_le _ _).trans ?_)
-  have h2 := hC₂ f φ N Kε hS Φ hΦ U H a
-  have h3 := hC₃ f φ N Kε hS Φ hΦ
-  have hpos : (0 : ℝ) ≤ (N : ℝ) ^ (-D) := by positivity
-  refine (add_le_add h2 h3).trans ?_
-  calc ENNReal.ofReal (C₂ * (N : ℝ) ^ (-D)) + ENNReal.ofReal (C₃ * (N : ℝ) ^ (-D))
-      ≤ ENNReal.ofReal (max C₂ 0 * (N : ℝ) ^ (-D)) +
-          ENNReal.ofReal (max C₃ 0 * (N : ℝ) ^ (-D)) :=
-        add_le_add (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos))
-          (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos))
-    _ = ENNReal.ofReal ((max C₂ 0 + max C₃ 0) * (N : ℝ) ^ (-D)) := by
-        rw [add_mul, ENNReal.ofReal_add (mul_nonneg (le_max_right _ _) hpos)
-          (mul_nonneg (le_max_right _ _) hpos)]
-
-/-- rev3 L1790-1798 (B.5.9). Route: union bound over the `O(N²)` starts (`scaleFamily`) of
-`impulse_below_V_fixed`; the row sums of `slowKernel` and Lemma `delete` (B.2.7) are in the leaf. -/
-theorem impulse_below_V : ImpulseBelowVStatement := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc D hB hCs hΔ hCc hD
-  obtain ⟨C₁, hC₁⟩ := impulse_below_V_fixed ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc (D + 2) hB hCs
-    hΔ hCc (by linarith)
-  set Q : ℝ := (⌈T / Δ⌉₊ : ℝ) + 1 with hQ
-  set K : ℝ := 1 + 3 * Q * (Δ + 2) with hK
-  have hQ0 : 0 ≤ Q := by positivity
-  have hK0 : 0 ≤ K := by positivity
-  refine ⟨K * max C₁ 0, ?_⟩
-  intro f φ N Kε hS Φ hΦ
-  have hN2 := hS.two_le
-  have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
-  have hr : rangeOf β = stdRange ∨ rangeOf β = extRange := by
-    unfold rangeOf; split_ifs <;> simp
-  set pd : PathData N := ⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ with hpd
-  set Ev : ℝ × ℝ × ℝ → Set (Config N) := fun x =>
-    {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-      ∃ LJ : ℝ, IsPathScale (rangeOf β) N T Δ x.1 x.2.1 x.2.2 LJ ∧ x.2.2 ≤ ts ∧ ∃ i : Fin N,
-        impulseEvent pd Cc x.1 x.2.1 x.2.2 LJ ts Z₀ i} with hEv
-  have hsub : {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T, pd.BeforeStop B Cs ts Z₀ ∧
-      ∃ U H a LJ : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ ∧ a ≤ ts ∧ ∃ i : Fin N,
-        impulseEvent pd Cc U H a LJ ts Z₀ i} ⊆ ⋃ x ∈ scaleFamily (rangeOf β) N T Δ, Ev x := by
-    rintro Z₀ ⟨ts, hts, hbs, U, H, a, LJ, hscale, hats, i, hi⟩
-    exact Set.mem_iUnion₂.2 ⟨(U, H, a), mem_scaleFamily hr hN2 hΔ hscale (hats.trans hts.2),
-      ts, hts, hbs, LJ, hscale, hats, i, hi⟩
-  refine le_trans (measure_mono hsub) ?_
-  refine (measure_biUnion_finset_le _ _).trans ?_
-  have hterm : ∀ x ∈ scaleFamily (rangeOf β) N T Δ,
-      initialLaw fin N (Ev x) ≤ ENNReal.ofReal (max C₁ 0 * (N : ℝ) ^ (-(D + 2))) :=
-    fun x _ => (hC₁ f φ N Kε hS Φ hΦ x.1 x.2.1 x.2.2).trans
-      (ENNReal.ofReal_le_ofReal (by gcongr; exact le_max_left _ _))
-  refine (Finset.sum_le_sum hterm).trans ?_
-  rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
-    ← ENNReal.ofReal_mul (by positivity)]
-  refine ENNReal.ofReal_le_ofReal ?_
-  have hcard := scaleFamily_card_le (rangeOf β) N T Δ
-  have hcard' : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤ K * (N : ℝ) ^ 2 := by
-    have h1 : (⌈Δ * N⌉₊ : ℝ) + 1 ≤ (Δ + 2) * N := by
-      have := Nat.ceil_lt_add_one (show 0 ≤ Δ * (N : ℝ) by positivity)
-      nlinarith
-    have h2 : ((scaleFamily (rangeOf β) N T Δ).card : ℝ) ≤
-        N + 3 * N * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) := by exact_mod_cast hcard
-    refine h2.trans ?_
-    have h3 : (N : ℝ) * ((⌈T / Δ⌉₊ + 1) * (⌈Δ * N⌉₊ + 1)) ≤ N * (Q * ((Δ + 2) * N)) := by
-      gcongr
-    have h4 : (N : ℝ) ≤ N ^ 2 := by nlinarith
-    nlinarith [mul_nonneg hN0.le hQ0]
-  have hpw : (N : ℝ) ^ (-(D + 2)) = (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹ := by
-    rw [show -(D + 2) = -D + -(2 : ℝ) by ring, Real.rpow_add hN0, Real.rpow_neg hN0.le (2 : ℝ),
-      Real.rpow_two]
-  calc ((scaleFamily (rangeOf β) N T Δ).card : ℝ) * (max C₁ 0 * (N : ℝ) ^ (-(D + 2)))
-      ≤ (K * (N : ℝ) ^ 2) * (max C₁ 0 * (N : ℝ) ^ (-(D + 2))) := by gcongr
-    _ = K * max C₁ 0 * (N : ℝ) ^ (-D) := by
-        rw [hpw]
-        have : (N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹ = 1 := by field_simp
-        calc K * (N : ℝ) ^ 2 * (max C₁ 0 * ((N : ℝ) ^ (-D) * ((N : ℝ) ^ 2)⁻¹))
-            = K * max C₁ 0 * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) := by ring
-          _ = _ := by rw [this]; ring
+/-! The final two probabilistic proofs `impulse_below_V_fixed` and `impulse_below_V`
+are in `SlowDomAssembly`. They use the two-radius comparison instead of the
+standalone deterministic assertion `impulse_pair_dom`. -/
 
 end CoulombCutoff

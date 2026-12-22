@@ -175,4 +175,13 @@ theorem slowDom_below_V : ImpulseBelowVStatement := by
             = K * max C₁ 0 * (N : ℝ) ^ (-D) * ((N : ℝ) ^ 2 * ((N : ℝ) ^ 2)⁻¹) := by ring
           _ = _ := by rw [this]; ring
 
+/-- rev3 L1790-1798 (B.5.9), the original fixed-start probabilistic statement.
+The geometric exclusion radius is separated from the original count budget. -/
+theorem impulse_below_V_fixed : ImpulseBelowVFixedStatement :=
+  slowDom_below_V_fixed
+
+/-- rev3 L1790-1798 (B.5.9), the original all-starts probabilistic statement. -/
+theorem impulse_below_V : ImpulseBelowVStatement :=
+  slowDom_below_V
+
 end CoulombCutoff

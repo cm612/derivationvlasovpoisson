@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S5Paths.Pathcount
+public import CoulombCutoff.Long.S5Paths.PathcountCore
 public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S2Law.OccupationAux
 public import CoulombCutoff.Long.S1Intro.VacuumEst

@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S5Paths.Partner
+public import CoulombCutoff.Long.S5Paths.PartnerStatement
 
 /-!
 # rev3 §5.3: ingredients of the deduction of `eq:pathcount` (node B.5.7)
