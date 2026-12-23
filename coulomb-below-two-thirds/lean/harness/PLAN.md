@@ -175,3 +175,65 @@ Core new proof (no analogue in D). The exact target new:sum is signed sum over t
 | F-R23 | 9799–9908 | signed shifted vs Vlasov current by 8 moment cancellation; slow-speed omission; exact telescoping nested grids, final canonical lists and projections | R2,R9,R16,R21,R22,FP14 | NEW 1000 |
 
 Dependency note: R18's apparent use of R19 is a forward reference to independent moment estimates; R19 uses geometry based on coarse positive trees, not signed estimate R18. R17 weighted-tail refined ball mass also uses the independent weight-cover lemma in R18 before applying conditional concentration. R13 and R17 preserve S0 source array through all new output deletions. R4 is the explicit repair of the false extension of inner h²a1/ε to h1,d1. R21's translated probes require proof of the same global near-identity derivative in arbitrary-time joint map, with Jhat fixed on revealed array. This closes only fine reference work; physical comparison and closure in §8.
+
+## Section 8 — closure, longer blocks and consequences (L9909–11572)
+This is a third independent scale/selection mechanism, not the old block argument with its horizon renamed. In particular `macro:score` is signed after summing old blocks, never an absolute bound for each old block. The local T is N^(-160558/10^6), not the final physical horizon; local D is N^(-163409/10^6), not spacing.
+
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-M1 | 9909–9971 | longer-block deterministic grouping, exact macro scales and interpolants | S3,G1 | NEW 500 |
+| F-M2 | 9972–10081 | ordinary/secondary and mild/strong tests, common acceleration removal, trigger and pre-threshold tracking | G3–G8,M1 | NEW 1000 |
+| F-M3 | 10082–10256 macro:occupation | integrated exterior occupation on tents including high absolute velocity subdivision, provisional exterior budget and old-block deferral | M2,G2,G15, stress | NEW 1400 |
+| F-M4 | 10257–10445 reg:choices | four partner rows, direct cases, strict feasibility for slab/spacing parameters, deterministic-slab product erasures | M1–2,P1–5 | NEW 1100 |
+| F-M5 | 10446–10519 | separated double visits to sampled erased sources, bounded per-slab catalogue, independence by disjoint witnesses | M4 | NEW 900 |
+| F-M6 | 10520–10602 | small-speed capacity via new negative scalar cutoff and integrated occupation | M3, stress | NEW 950 |
+| F-M7 | 10603–10679 macro:list,macro:one | large/small-speed slab lists, box refinement, secondary witness, length and probability budget | M4,M6,G10 | NEW 900 |
+| F-M8 | 10680–10839 | ordinary first-attainment intervals, rescue predecessor h, three reference tree tests and separated source/target visits | M4–7 | NEW 1500 |
+| F-M9 | 10840–11014 | transported phase centres, sampled source lists, fast first list and slow regular matching, chronological rooted forest | M3,M7–8 | NEW 1800 |
+| F-M10 | 11015–11135 macro:moderate | arbitrary prefix moderate-impulse count with R'=D/D', one final-list factor, separate two-time position witness and velocity catalogue, continuity of exterior stop | M5–9 | NEW 1400 |
+| F-M11 | 11136–11179 macro:score | compare two fixed sets on old blocks, missing versus added labels, bounded group virial and displaced charge | M10,G15,stress | NEW 700 |
+| F-M12 | 11180–11273 eq:omittedabs | projections, annular absolute rows, summation of bounded omitted and exceptional regular component work | M11,C2,C5,G15 | NEW 900 |
+| F-M13 | 11274–11311 main | one common list, telescoping exact endpoint primitive, fine remainder on shortened interval, signed total | M12,R23,LG17,C17 | NEW 550 |
+| F-M14 | 11312–11335 I:close | mesh extension; positive likelihood stop; KL and marginal TV; constants independent of confidence B in leading term | M13,L3 | D final pattern, NEW dependency audit, 500 |
+| F-M15 | 11336–11465 paths:results,paths:fixed,paths:integrated | small-distance per-step and large-distance flux count, full trajectory mean error, uncut reference force | M14,C2,C17,X1–5 | NEW 1200 |
+| F-M16 | 11466–11503 corework:bound | uniform core absolute weighted work O(ε), use encounter count at ε and selected-set stress | M12,M15,stress | NEW 450 |
+| F-M17 | 11504–11572 flux:eq | conditional expectation flux, density bound via common translation and spatial log Hessian, excess mass convolution, marginal weak equation | M14–15,S2 | NEW 1000 |
+
+Proof order within M3–M11: work on every prefix satisfying provisional budgets; prove integrated occupation independent of final score; derive regular estimates and small-speed capacity, entry/forest count, moderate-impulse bound; improve exterior bound, exclude stop, then compare signed scores. No use of M11 to prove its own provisional hypotheses. M14 cannot be applied until deterministic stress/fast/long theorems in §§10–12 are proved.
+
+## Section 9 — weak observables and Maxwellian tails (L11573–11830)
+Headline weak:result: fix scalar φ with bounded continuous phase derivatives through order 4 (including 0), defined on a neighbourhood of time interval; φ and D_v²φ have continuous time derivatives; |D₀φ|≤Cφ(1+|v|), |D₀D_v²φ|≤Cφ. Let μ_N=q∑δ_Z, ν_N=μ_N−f_t, Jφ=∫f∇vφ dv, L_fφ=D₀φ+E·∇vφ−K*Jφ (scalar contraction). Under I:result, with probability ≥1−Cφ exp(−cφ p), uniform t residual |⟨ν_N(t),φ_t⟩−⟨ν_N(0),φ₀⟩−∫⟨ν_N,L_fφ⟩|≤Cφ p/N. Signed marginal flux against ∇vφ has time-primitive sup ≤Cφ p²/N. For weak:clt, additionally decay of derivatives f through 5 and bounded field derivatives through 4; for any fixed finite family times t_j and ψ^j∈C_b⁴, vector √N⟨ν_N(t_j),ψ^j⟩ converges in law to centered Gaussian with covariance Cov_f₀(φ^i₀,φ^j₀) for the backward adjoint L_fφ=0, terminal ψ^j. Allow singular covariance. Thermal: replace score assumption with bounded phase derivatives of A^b=−∇v log f−γv through 3 for fixed γ>0; all other hypotheses unchanged (including strengthened CLT regularity when used). Example exact initial density proportional to exp(−√(1+|x|²)−γ|v|²/2+ψ), arbitrary ψ∈C_b^∞, no smallness or symmetry.
+
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-W1 | 11573–11643 weak:result | observable-parametric centered rows and pair work, signed weak residual and exact projection sign | M13–14,LG/FP/R,stress | Part A fluctuation patterns, NEW 1200 plus generalization of upstream |
+| F-W2 | 11644–11667 | signed marginal flux via expectation and excess/bounded pieces | W1,M17 | NEW 500 |
+| F-W3 | 11668–11714 weak:clt | backward Volterra adjoint on C_b⁴, uniform derivative bounds, terminal time and iid vector CLT | S2,W1 | A adjoint pattern, NEW 900 |
+| F-W4 | 11715–11761 I:thermal | smooth Maxwellian perturbation local solution and modified score derivatives, spatial log bounds | S2,S4,M17 | E energy/score pattern, NEW 850 |
+| F-W5 | 11762–11802 I:coretails | exact centered energy derivative, positive definite softened Coulomb, lower bound with tunable small operator norm | W4,L2,P4, shared potential | NEW 800 |
+| F-W6 | 11803–11830 | thermal likelihood stop and entropy, transfer all path/weak results | W1–5,M14–17 | NEW 550 |
+
+Use the observable-parametric interfaces from the outset for row moments, endpoint primitives, guard/weight propagation, and stress tests. Specializing score only at closure avoids duplicating dozens of fine predictor estimates; no alteration to the previously checked Part A declarations.
+
+## Section 10 — repulsive stress (L11831–12336): exact D/F crosswalk
+Compared the two frozen TeX sections directly (D L1424–1872; F L11831–12336), including unlabelled transitions. D nodes below refer to its approved PLAN. For every SAME WITH OTHER PARAMETERS row the intended general interface is D's statement with a radial-profile record replacing its hardwired `dimForce p r = p.lam * min(r^(1−sigma),r^-2)`; do not edit D. Prove comparability c g₀≤g≤C g₀, exact outer branch r≥1, exact inner branch r≤3/4, smooth/derivative bounds on positive r; constants depend on ζ. No monotonicity in transition is assumed. Generic infrastructure independent of the force can actually be shared.
+
+| F node/label and lines | D node/lines | classification; exact difference | deps/size |
+|---|---|---|---|
+| F-T1 III:eq:data L11843–11854 | D1 1436–1447 | SAME WITH OTHER PARAMETERS; g instead of min, ζ constant, otherwise same N^D, kλ,E | S1 / 250 |
+| F-T2 III:eq:action L11855–11880 | D1 1448–1470 | SAME WITH OTHER PARAMETERS; identical kinetic/chord density except force profile | T1 / 500 |
+| F-T3 III:eq:Y and budgets L11881–11912 | D2 1472–1501 | SAME WITH OTHER PARAMETERS; excursions identical, μ F specifies 1/r beyond2 | T1,T2,V2 / 800 |
+| F-T4 III:thm:goal,input L11913–11921 | D3 1503–1510 | SAME WITH OTHER PARAMETERS; J≤C₀Z and prefix input identical | T5–T12 / 250 |
+| F-T5 III:eq:acc,U L11922–11959 | D4 1514–1548 | SAME WITH OTHER PARAMETERS; need F≍λμ² outside and μ derivative bounds | T2 / 750 |
+| F-T6 III:eq:C L11960–12033 | D5,D6 1550–1622 | SAME WITH OTHER PARAMETERS; c₀=∫g not 1+1/(1+a), use ∫₀ʳg not r^(1+a)/(1+a), derivative and comparability | T3,T5 / 1100 |
+| F-T7 III:eq:slack L12034–12044 | D7 1624–1633 | SAME; force-free convex chord variation | X / 100 |
+| F-T8 determinant bound L12045–12077 | D8 1645–1666 | SAME; F explicitly clarifies clipped Lipschitz potential has same transport. D X1–X4 as shared proof | X / 500 adapter |
+| F-T9 III:eq:cube L12078–12104 | D9 1668–1690 | SAME WITH OTHER PARAMETERS; actual pressure uses g, matrix identity and overlap force-free | T8 / 650 |
+| F-T10 III:eq:fast L12105–12123 | D10 1692–1709 | SAME WITH OTHER PARAMETERS; F upper envelope suffices | T9 / 600 |
+| F-T11 III:eq:mix, B L12124–12148 | D11 1711–1734 | SAME WITH OTHER PARAMETERS; replaces monotonicity inside core by two-sided comparability; use uniform C not monotone g | T9–10 / 800 |
+| F-T12 III:eq:plane,III:eq:CIgoals L12149–12169,12049 | D12,D13 1736–1757 | SAME WITH OTHER PARAMETERS; geometric sums and continuation same | T9–11 / 750 |
+| F-T13 III:cor:growing,III:eq:score,III:eq:scalar L12170–12229 | D14 1759–1817 | SAME WITH OTHER PARAMETERS; use new c and profile, no norm bound on g scalar itself | T3,T4,T6 / 950 |
+| F-T14 sel:signed L12230–12281 | none | DIFFERENT; endpoint Hessian instead of chord Hessian, time jumps/free derivative weighted by s²μ with coefficient independent of L, no spatial error folded in | T13 / NEW 900 |
+| F-T15 III:cor:bumps L12282–12336 | D15 1819–1871 | SAME WITH OTHER PARAMETERS; same bumps and absorption, new c; nominal T≥k | T13 / 700 |
+
+Actual D Lean implementation ties `StressParams` to a hardwired `dimForce` in Stress/Setting.lean, `correctionC` in Stress/Correction.lean. Do not instantiate D force-specific conclusions directly. A hypothetical generalization changes that structure and the correction primitive only at the interface level, with proved profile contracts (not new headline hypotheses). Reuse force-free Coarea/Convex/Packing parts as available; otherwise create F-local wrappers/statements once approved.

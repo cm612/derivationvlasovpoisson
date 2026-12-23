@@ -26,3 +26,15 @@ Key points for chief:
 4. For S:step, h²a1/ε has exponent +0.081618 at β=.700 and +0.120618 at β=.739 **on outer parameters**. The paper supplies a separate §7 bootstrap that is not yet audited; the inner proof is valid numerically only with its own h,d. Recommend distinct interfaces (inner full signed work vs outer square and specialized predictor comparisons) rather than a generic theorem applied at both.
 5. Transition 3ε/4<r<ε requires explicit radial derivative/secant/Taylor bounds with constants depending on ζ; the exact inner power identity does not apply. Retain positive score data and a.e. actual collision-free flow (not everywhere differentiable force); reference paths may meet at r=0.
 Next: §5 (coarse two-characteristic correction), §6/7 fine predictor/restarts, closure and weak consequences, then statement-by-statement D/F crosswalk for §10–12 and obstruction. D2b/E2a corrections take priority once on main. No Lean statement work before full F1 approval.
+
+## 2026-12-23 — Section 8 checkpoint
+Read L9909–11572, 17 new inventory nodes M1–M17 and F114–F129. Independent exact rational script check_f1_section8.py passes both cutoff endpoints, all four regular partner rows at both interpolation endpoints, rescue and moderate-impulse margins, and closure scales. The audit explicitly separates the new macro integrated occupation and small-speed capacity from earlier stress, and identifies the critical uniform-in-B coefficient at likelihood closure. No Lean statements. Next §9 weak observables, then §§10–12 D/F crosswalk, §13 probability obstruction.
+
+## 2026-12-23 — Section 9 checkpoint
+Read L11573–11830, six nodes W1–W6 and F130–F135. Exact arithmetic script check_f1_section9.py passes. General observable projection must preserve its nonzero product mean; scalar thermal primitive may be unbounded, with work depending only on its bounded derivative observables. The thermal lower energy bound must be uniform in confidence. Backward Volterra construction requires compact-local continuity, not strong time-continuity in C_b⁴. Next full statement-by-statement §§10–12 crosswalk, §13 obstruction.
+
+## 2026-12-23 — Section 10 checkpoint
+Read L11831–12336 and compared directly to D L1424–1872. PLAN has 15 rows of exact statement-level crosswalk and hypothetical general radial profile interface, no D edits. F136–F141 include all inherited D35–D41 obligations and separate NEW endpoint-Hessian jump correction sel:signed. Next §11 fast passages, §12 long encounters, §13 obstruction. No Lean statements.
+
+## 2026-12-23 — Chief's §7 review and priority switch
+Latest main ffcf66f approves §7 conventions and changes sequence: §§8–10, then D Infra/Product P1–P5 and Infra/Coarea V1–V2, then §§11–13. Sections 8–10 are pushed. Added a class (i)/(ii)/(iii) line to every existing BLOCKING item and a priority class (iii) list at the top of AUDIT-TEX.md; class (iii) records proof I cannot yet complete, not counterexamples. No F statements. Pausing F here per chief while proving assigned D infrastructure.

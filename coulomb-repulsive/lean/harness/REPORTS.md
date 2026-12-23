@@ -108,3 +108,13 @@ Base read: 49f882e35530c59b92b0d1c6b6751d745275f5d4; this report is included in 
 * DECISIONS.md — conventions and recommendations for approval. No Lean declaration written, so build/axiom audit not applicable at D1. All mathematical proof nodes OPEN pending phase 2/3. No frozen/shared file changed.
 
 Request chief approval of D1 decisions before D2. Work now moves to independent E1 while awaiting ORDERS.md on main.
+
+## 2026-12-23 — D proof P1 READY (per F ORDERS ffcf66f)
+Completed `RepulsiveChaos.disjoint_tuple_test` without changing its statement, with proof in `RepulsiveChaos/Infra/Product/P1.lean` and exact wrapper in `Infra/Product.lean`. Reused checked, generic `CoulombCutoff.sum_disjoint_ge` and `lintegral_prod_indep` (not the fixed-arity theorem). Unweighted tuple product defines a single measurable event; arbitrary adaptive weights are handled deterministically. The zero-mean case is separate via a.e. vanishing. Empty coordinate supports are allowed.
+Verification at pinned Lean 4.37.0/Mathlib v4.37.0: `lake build RepulsiveChaos.Infra.Product` succeeds, 6432 jobs, only the five unrelated existing OPEN declarations in Product. `lake env lean /tmp/p1-axioms.lean` succeeds:
+```
+'RepulsiveChaos.disjoint_tuple_test_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.disjoint_tuple_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pair_glz' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+P4 was checked wrapper already. Next P2 measurable logarithmic row omissions; P3, P5, Coarea V1–V2 then F §§11–13. No F Lean work.
