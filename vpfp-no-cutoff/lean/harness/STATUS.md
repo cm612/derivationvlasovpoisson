@@ -23,3 +23,4 @@
 | Limit equation, group N and singular Gronwall | norms of `B`, `‖ρ‖_{1,p} ≲ ‖h‖_B`, `K ∗ ρ` bounded and continuous, near part `≲ r^{1-3/p}`, canonical field, size of the data in `B` | `Limit/{Norms,Field,Gronwall}.lean` | PROVED, standard axioms |
 | Limit equation, group G (kernel) | the explicit kinetic Gaussian kernel: positivity, mass one, factorisation, weighted moments uniform in `τ ≤ 1` | `Limit/Gauss.lean` | PROVED, standard axioms |
 | Limit equation, groups G (operators), D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
+| Hierarchy E1 | `pow_increment_le`: chain inequality for `a^p ϖ` when `a` has downward jumps | `Hierarchy/PowIncrement.lean` | PROVED, standard axioms |

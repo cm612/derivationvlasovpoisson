@@ -1,5 +1,6 @@
 module
 
+public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Infra.Dynkin.Hitting
 public import VPFPChaos.Infra.Dynkin.Mesh
 public import VPFPChaos.Infra.Dynkin.Moments
