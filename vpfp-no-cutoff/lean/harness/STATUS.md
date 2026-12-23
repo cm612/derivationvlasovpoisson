@@ -70,3 +70,4 @@
 | LIMIT R1 | `translation_bound`: `‖h_t(·+ξ) - h_t‖_B ≤ C|ξ| t^{-3/2}` | `Limit/TransBound.lean` | PROVED, standard axioms |
 | FORWARD F-G | `mollify_backward` (dot W1) | `Forward/Mollify.lean` | PROVED, standard axioms |
 | HIERARCHY I1 | `initial_Y_bound`: `Y_k(0) ≤ C_in^k`, `C_in` independent of `N, k, ρ_0, A, M` and of `λ_0` (shorter proof than the paper: interpolation between a density bound and an exponential moment) | `Hierarchy/InitialBound.lean` | PROVED, standard axioms |
+| FORWARD item 5 (F1, F2) | `exists_cutoff`, `Pk_props`: the killed particle semigroup and the cutoff on configurations (dot W1) | `Forward/Semigroup.lean` | PROVED, standard axioms |

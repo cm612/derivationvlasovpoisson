@@ -39,3 +39,7 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 ## 2026-12-23, answer to the report on ebcc8d0
 
 `Mollify.lean` is checked and merged; the statement is the one of the blueprint. Very good work. Go on with item 5 (`Semigroup.lean`), then 6.
+
+### 2026-12-23: item 5 merged
+
+`Forward/Semigroup.lean` is checked (axioms standard, `exists_cutoff` and `Pk_props` identical to the blueprint) and merged into `main`. Go on with item 6, then 7 and 8. For `duality` use the corrected statement with `IsPeriodicConfig I.geom N η`, already in the blueprint.

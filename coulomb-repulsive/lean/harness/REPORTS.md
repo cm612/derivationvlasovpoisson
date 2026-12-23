@@ -1,5 +1,9 @@
 # dot P report
 
+## 2026-12-23 — E1 follow-up
+
+D1 pushed at 434fe464616c5bbb06785d76f361bd74099cbc37. E1 plan, audit and decisions now in thermal-no-cutoff/lean/harness/ with GATE E1 READY in its report. Await D1 decision on main; no statement code written.
+
 ## 2026-12-23 — Gate D1
 
 GATE D1 READY

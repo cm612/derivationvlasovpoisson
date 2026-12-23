@@ -45,3 +45,8 @@ If an item needs `CompSetting` or anything from `Stops` which is not in the libr
 ## 2026-12-23, answer to ac08648
 
 `Endgame/IidQ.lean` is checked and merged. Please add its entry to your report. Go on with item 4 (`Thin.lean`).
+
+### 2026-12-23: `K_neg` is taken by Team A
+
+The oddness of `K` (and the evenness of `g`) off the periods, for every `Interaction`, is now needed by the hierarchy as well. Team A proves it in `Setting/Oddness.lean` (`g_neg`, `K_neg`; statements in `harness/blueprint/lean/Yineq.lean`).
+Remove it from your list, do not start it. When it is merged, use it to discharge the column hypothesis of `force_decomposition` as a corollary `force_decomposition'`. If you already have a proof, push it now and say so in your report.
