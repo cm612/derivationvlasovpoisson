@@ -98,3 +98,28 @@ The full square+linear+signed work lemma is for original inner h,d. Section 7 L6
 | F-C17 | 4149–4170 | verify exact P_I allowance and output-only deletions, same source lists both orientations | C4,C5,C10,C16 | NEW 250 |
 
 Critical path C2→C3/C5→C4→C7→C10 (first S:miss independent of C8, prove before C8)→C8→C9→C11→C12–C16→C17. Forward and reverse use each deterministic endpoint product law; do not test a random stop time as if it were deterministic. C5 uses fixed block U and actual aggregate counts, not replace sum P_I by number-of-steps times p_+. C13–C16 new signed derivative correction necessary because total absolute error hC_+ need not be o(ph).
+
+## Section 5 — correction along two characteristics (L4171–5332)
+Only middle force K^mid=χ_R Ktilde_ρ; all physical step errors/impulses still Kε. R=τ, ρ=N^-565751η, R1=N^-1/5 (different from sparse lemma R1). Define reference kernel centring by law f_t only. The canonical list at each array uses reference-only tests; freeze source lists. The signed correction is like D restart only in first variation; central shells require new cubic/trapezoid cancellation.
+
+| ID | Lines | target | deps | reuse / size |
+|---|---|---|---|---|
+| F-LG1 | 4174–4193 outer | GLZ outer force confidence slices, C independent of confidence for N large after B, integrated Gronwall input | L2,L3,P4 | D A04/A08 pattern 500 |
+| F-LG2 | 4194–4247 I:average,visit,avgsum | mid kernel plus future fine difference, two characteristic primitive transport, visit duration and shell caps, GLZ tails | S2, fine construction, P4 | A averages/D A01–03 pattern 950 |
+| F-LG3 | 4248–4303 I:end | canonical row lists split R1, arbitrary target deletions, full vs list doubly omitted pair cap, primitive telescoping endpoint target | LG2,C5,C17 | DIFFERENT D L1 900 |
+| F-LG4 | 4304–4349 I:der | dyadic space/lag splitting, I_ij visit majorant stable under scaled perturbations, total derivatives through 3 | LG2,S2 | D L2–3 modified C³, 1300 |
+| F-LG5 | 4350–4361 I:gram | gradient centred, op/row/sup, positive Gram incl diagonal and omission bounds | LG4,P2 | D L5/A Schur pattern 500 |
+| F-LG6 | 4362–4447 w:lemma,w:square | future sparse visits times past residual, matrix square tree/cycle expectation and incidence incl repeated visit | C8–C11,LG4–5,P1,P3 | NEW 1300 |
+| F-LG7 | 4448–4532 w:joint,w:gain,w:all | past/future two-mark joint measure with velocity condition, repeated-source/tuple weights, shell-uniform weighted residual bound | LG6,C7,C8,LG4 | NEW 1100 |
+| F-LG8 | 4533–4604 central:powers | central shell Q_r threshold, t*, ell, t_c, capped vectors and receiver-matrix transformed backward impulse | LG4,C6,S3 | NEW 500 |
+| F-LG9 | 4605–4644 central:large | large impulse directed degree uniform toward all sources and reverse, energy square and point cap, speed/position localization | LG8,P2,X2,P1 | NEW 750 |
+| F-LG10 | 4645–4764 central:Bmax,V,light | clipped-near row violation spatial cover and far shell bad field covers; universal union of balls and restricted future pair weight | LG9,LG4–5,P1,P5,L3 | NEW 1600 |
+| F-LG11 | 4765–4813 I:coeff | clipped partial source row max + square, large/small impulse cost and symmetry restoration, reference-only G | LG9,X1–X4 | D L4 pattern, NEW 700 |
+| F-LG12 | 4814–4967 central:linear,positive,I:cap | remove repeated source via joint time product, condition on colour class, signed centred and positive remainder, restore omitted targets with exceptional-cell incidence | LG5,LG9–11,P3,P5 | DIFFERENT D L6–7 1500 |
+| F-LG13 | 4968–5001 | noncentral Taylor, clipped flags, small-pair secant and endpoint control for large displacement | LG7,LG12 | D L8 pattern, 600 |
+| F-LG14 | 5002–5099 central:row,rare,diag | backward matrix propagation and O(h³|e|²) residual, large-edge coincidence estimates incl lag factor for shared source and repeated diagonal | LG7,LG8–12 | NEW 1100 |
+| F-LG15 | 5100–5165 central:cubes | exceptional far spatial balls, small row cubic and mixed positive remainder; disjoint multi-shell atomic union tests | LG10,LG12,LG14 | NEW 1000 |
+| F-LG16 | 5166–5244 central:cub,dcub,theta,defect | smooth cutoff trapezoid defect, first/third derivative bound, one-impulse centred kernel, Gram variance and arbitrary sublist extension | LG4,LG9,LG12,LG14 | NEW 1400 |
+| F-LG17 | 5245–5332 | separate endpoint exceptional sets, deterministic largest-edge inequalities and product cutoff trapezoid decomposition; conclude I:end | LG13–16 | NEW 1200 |
+
+Critical path LG2→LG4→LG5→LG6/7; independent LG8→LG9→LG10/11→LG12. LG13 noncentral, LG14–17 central. Need independently check conditional law of backward impulse matrix and signs when evaluating at z, not assume two actual arrays independent. For one impulse defect, k is fixed in conditioned class and j fresh; if j=k handle diagonal separately. The central error requires the two-endpoint algebra with cutoffs, not a third-order Taylor estimate for the whole displacement on one array.

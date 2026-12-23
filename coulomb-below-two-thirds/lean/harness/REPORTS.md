@@ -1,5 +1,10 @@
 # Dot P — Part F
 
+## 2026-12-23 — Section 5 checkpoint (full F1 continues)
+Read L4171–5332. 17 new inventory nodes LG1–LG17, 16 audit items F63–F78, 240 additional exact exponent records (170 matched frozen script). Independent check_f1_section5.py exits 0.
+Key new proof obligations: weighted step error conditioned on future visits, near/far spatial covers with universal grid tests, central rare-edge coincidences with lag factor, one-impulse centred trapezoid defect, deterministic two-ended algebra with separate exceptional sets. These are not the one-ended Taylor layer of D; cannot assume any of them. The soft physical core remains in the impulse estimates while only rho force enters primitive. All intended numerical comparisons checked here passed. No new Lean declarations.
+Next read §6, followed by §7 outer bootstrap and fine restarts. D/E corrections priority on main.
+
 ## 2026-12-23 — GATE F1a READY
 Sections 1–4 of frozen Coulomb-739.tex (L66–4170) read and audited. Separate commits for each section; this report is the gate marker. Main was merged at d363ef499; latest chief orders checked again at d0e9605, no D2b/E2a/S3 decisions. No D/E files changed and no Lean statements, new axioms, or source-paper changes. No build requested at this planning gate.
 
