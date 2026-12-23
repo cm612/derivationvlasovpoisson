@@ -1,0 +1,74 @@
+CoulombCutoff.exists_global_solution.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : NNReal} {F : ℝ → E → E} (hcont : Continuous (Function.uncurry F))
+  (hF : ∀ (t : ℝ), LipschitzWith K (F t)) (s : ℝ) (x : E) : ∃ y, y s = x ∧ ∀ (t : ℝ), HasDerivAt y (F t (y t)) t
+CoulombCutoff.IsSolOn.eq_of_lt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : NNReal}
+  {F : ℝ → E → E} (hF : ∀ (t : ℝ), LipschitzWith K (F t)) {f g : ℝ → E} {s r₁ r₂ : ℝ}
+  (hf : CoulombCutoff.IsSolOn F f (s - r₁) (s + r₁)) (hg : CoulombCutoff.IsSolOn F g (s - r₂) (s + r₂))
+  (hfg : f s = g s) {t : ℝ} (ht : |t - s| < min r₁ r₂) : f t = g t
+CoulombCutoff.hamFlow_measurePreserving.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] [ℙ.IsAddHaarMeasure] {K : NNReal} {G : ℝ → E → E}
+  (hcont : Continuous fun p => G p.1 p.2) (hG : ∀ (t : ℝ), LipschitzWith K (G t)) {φ : ℝ → ℝ → E × E → E × E}
+  (hφ : CoulombCutoff.IsTimeDepFlow (CoulombCutoff.hamField G) φ) (t s : ℝ) : MeasurePreserving (φ t s) ℙ ℙ
+CoulombCutoff.splitCLM (N : ℕ) : CoulombCutoff.Config N →L[ℝ] (Fin N → CoulombCutoff.Pos) × (Fin N → CoulombCutoff.Pos)
+CoulombCutoff.map_withDensity_of_measurePreserving.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : Measure X}
+  {T S : X → X} (hT : MeasurePreserving T μ μ) (hemb : MeasurableEmbedding T) (hS : ∀ (x : X), S (T x) = x)
+  (g : X → ENNReal) : Measure.map T (μ.withDensity g) = μ.withDensity (g ∘ S)
+CoulombCutoff.initialLaw_eq_withDensity {N : ℕ} {fin : CoulombCutoff.Phase → ℝ} (hmeas : Measurable fin) :
+  CoulombCutoff.initialLaw fin N = ℙ.withDensity fun Z => ∏ i, ENNReal.ofReal (fin (Z i))
+CoulombCutoff.productLaw_eq_pi (f : ℝ → CoulombCutoff.Phase → ℝ) (t : ℝ) (k : ℕ) :
+  CoulombCutoff.productLaw f t k = Measure.pi fun x => ℙ.withDensity fun z => ENNReal.ofReal (f t z)
+CoulombCutoff.glz_undecoupled_moment.{u} :
+  ∃ C,
+    0 < C ∧
+      ∀ (α : Type u) [inst : MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ] (N : ℕ),
+        1 ≤ N →
+          ∀ (q : ℝ),
+            2 ≤ q →
+              ∀ (H : α → α → ℝ),
+                Measurable (Function.uncurry H) →
+                  (∀ (z z' : α), H z z' = H z' z) →
+                    (∀ (z : α), ∫ (z' : α), H z z' ∂μ = 0) →
+                      eLpNorm (fun Z => (↑N)⁻¹ * ∑ i, ∑ j > i, H (Z i) (Z j)) (ENNReal.ofReal q)
+                          (Measure.pi fun x => μ) ≤
+                        ENNReal.ofReal C *
+                          (ENNReal.ofReal √q * CoulombCutoff.HNorm2 μ H +
+                                ENNReal.ofReal q * CoulombCutoff.opNormL2 μ H +
+                              ENNReal.ofReal (q ^ (3 / 2) / √↑N) * CoulombCutoff.rowNorm μ H +
+                            ENNReal.ofReal (q ^ 2 / ↑N) * CoulombCutoff.supNorm H)
+LipschitzWith.ae_differentiableAt.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {C : NNReal} {μ : Measure E}
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [μ.IsAddHaarMeasure] {f : E → F} (h : LipschitzWith C f) :
+  ∀ᵐ (x : E) ∂μ, DifferentiableAt ℝ f x
+MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E]
+  [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x)
+  (h'f' : ∀ x ∈ s, (f' x).det = 0) : μ (f '' s) = 0
+MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
+  [μ.IsAddHaarMeasure] (hf : DifferentiableOn ℝ f s) (hs : μ s = 0) : μ (f '' s) = 0
+MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E] [BorelSpace E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] (hs : MeasurableSet s) (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) :
+  μ (f '' s) ≤ ∫⁻ (x : E) in s, ENNReal.ofReal |(f' x).det| ∂μ
+MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E]
+  [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : Set.InjOn f s) (g : E → ENNReal) :
+  ∫⁻ (x : E) in f '' s, g x ∂μ = ∫⁻ (x : E) in s, ENNReal.ofReal |(f' x).det| * g (f x) ∂μ
+MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul {s : Set ℝ} {f f' : ℝ → ℝ} (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (hf : Set.InjOn f s) (g : ℝ → ENNReal) :
+  ∫⁻ (x : ℝ) in f '' s, g x = ∫⁻ (x : ℝ) in s, ENNReal.ofReal |f' x| * g (f x)
+Besicovitch.ae_tendsto_measure_inter_div.{u} {β : Type u} [MetricSpace β] [MeasurableSpace β] [BorelSpace β]
+  [SecondCountableTopology β] [HasBesicovitchCovering β] (μ : Measure β) [IsLocallyFiniteMeasure μ] (s : Set β) :
+  ∀ᵐ (x : β) ∂μ.restrict s,
+    Filter.Tendsto (fun r => μ (s ∩ Metric.closedBall x r) / μ (Metric.closedBall x r)) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds 1)
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+LinearMap.det.{u_2, u_5} {M : Type u_2} [AddCommGroup M] {A : Type u_5} [CommRing A] [Module A M] : (M →ₗ[A] M) →* A
+Matrix.det.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) : R
+MeasureTheory.lintegral_liminf_le.{u_1, u_3} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_3}
+  {f : ι → α → ENNReal} {u : Filter ι} [u.IsCountablyGenerated] (h_meas : ∀ (i : ι), Measurable (f i)) :
+  ∫⁻ (a : α), Filter.liminf (fun i => f i a) u ∂μ ≤ Filter.liminf (fun i => ∫⁻ (a : α), f i a ∂μ) u
+Real.rpow_add {x : ℝ} (hx : 0 < x) (y z : ℝ) : x ^ (y + z) = x ^ y * x ^ z
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
