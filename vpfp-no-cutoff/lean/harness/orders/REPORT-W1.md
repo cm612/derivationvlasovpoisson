@@ -1,5 +1,20 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: Part D F1 core force (this commit; merged main 3630135)
+
+**PROVED**: `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow/Core.lean`: `coreForce_bound`, `coreForce_secant`, `continuedForce_bound`, `core_inner_derivative`, `core_outer_derivative`, `coreForce_odd`, exact D2a statements. Target build passed (6408 jobs). Independent imported-file audit:
+```
+'RepulsiveChaos.coreForce_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.coreForce_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.continuedForce_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.core_inner_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.core_outer_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.coreForce_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Rather than decomposing line segments into sphere crossings, factor the continued force as the bounded radial unit map x/max(ε,‖x‖) times the scalar ε⁻² (min(ε,max(η,‖x‖))/ε)^(−σ) (max(ε,‖x‖)/ε)^(−2). The radial unit map is 2/ε-Lipschitz and norm ≤1, scalar powers are Lipschitz on positive half-lines by the one-dimensional derivative bound, and the bounded product is globally Lipschitz. Factorization is verified in all three radial branches; the uniform ε⁻² norm bound follows separately, including x=0, using the inner exact norm ε⁻²(‖x‖/ε)^(1−σ). This also yields continuity of the true force at zero, while each point away from zero has a neighborhood where the continued force agrees. For the derivatives use the squared-norm chain rule, valid for every real power away from zero, and the scalar-times-vector derivative. No statement differences, no sorry or nonstandard axioms in the new file. In keeping with the ownership rule I did not edit the skeleton `Infra/Flow.lean`; Team A can replace its six declarations by importing `Infra.Flow.Core` at merge. REPORT-W1 stays here (the Part D reports file belongs to the planner). Next `Regular.lean`.
+
+
 ## 2026-12-23 — dot W1: stopping time and lifetime (this commit; merged main 5b8e1a4)
 
 **PROVED**: `Stops/Lifetime.lean`, all T2/T3 declarations: `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta`. No mathematical statement change: N arguments explicit for the existing hierarchy Aint and zeta1 definitions, and blueprint Hier.theta is the library's thetaInit. Target build passed (6924 jobs), signatures and transitive axioms:
