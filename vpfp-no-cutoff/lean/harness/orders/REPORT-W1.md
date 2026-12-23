@@ -1,5 +1,31 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: time-dependent weak formulation (this commit; base main 51b4150)
+
+**PROVED:** `VPFPChaos/Forward/WeakTime.lean`, `VPFPChaos.weak_timedep`.
+The blueprint statement is unchanged, including its uniform spatial support
+and collision separation hypotheses. No additional assumptions, no sorry,
+no heartbeat override. Verify spatial periodicity of the generator and its
+vanishing near collisions; use uniform compact-domain continuity and clipped
+periodic tests to deduce joint continuity of the integrals against the
+narrowly continuous probability. Differentiate directly: a uniform Taylor
+remainder from the time derivative controls the moving-test term in little-o
+form; the frozen-test term follows from the given weak equation. FTC gives the
+same identity as the blueprint mesh proof. The degenerate T=0 case is explicit.
+
+Direct Lean check succeeded; canonical build passed (6710 jobs).
+```
+'VPFPChaos.weak_timedep' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A has checked and merged Wiener reversal (4f7f4d8). The whole-library
+setup build had progressed to 7077/7125 when the cloud execution session
+disconnected; this is not a source failure. Targeted dependencies and the
+assigned file were separately built and verified. Resume the full setup
+after the next independent proof batch.
+
+**OPEN:** next `mollify_backward` (item 4).
+
 ## 2026-12-23 — dot W1: Wiener reversal (this commit; base main d28d6b6)
 
 **PROVED:** `VPFPChaos/Forward/WienerRev.lean`, `VPFPChaos.wiener_rev`.
