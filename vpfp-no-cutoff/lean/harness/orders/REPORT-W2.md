@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-23 — `e38f7d75` — X3 uniform first-order estimates
+
+- **PROVED**, `ProxExpansion.lean`: `proximal_lift_local` and `proximal_inverse_expansion`, both using only `[propext, Classical.choice, Quot.sound]`. First, compactness of the image of the bounded marks outside a neighborhood controls all nearby supporting marks simultaneously. Then inversion of the local derivative transfers its remainder bound to the supporting slopes, uniformly over the whole subdifferential.
+- Next: combine these with almost-everywhere regularity and proximal symmetry, derive the quadratic expansion, and then prove the local volume bound.
+
 ## 2026-12-23 — `cecb5f0d` — X3 proximal symmetry
 
 - **PROVED**, `ProxSymmetry.lean`: `prox_fderiv_symmetric`, audit `[propext, Classical.choice, Quot.sound]`. The proximal map is the gradient of the scalar function obtained by maximizing the affine score minus the convex energy and its quadratic penalty. Testing the optimizers at both data points gives a derivative remainder bounded by `‖u‖²`. Symmetry is then the general second-derivative symmetry theorem, so no line-integration around a parallelogram is needed.
