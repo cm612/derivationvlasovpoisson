@@ -8,6 +8,7 @@ public import VPFPChaos.Forward.Defs
 public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
+public import VPFPChaos.Hierarchy.Density
 public import VPFPChaos.Hierarchy.EnergyMollId
 public import VPFPChaos.Hierarchy.EnergyStatic
 public import VPFPChaos.Hierarchy.Exchange

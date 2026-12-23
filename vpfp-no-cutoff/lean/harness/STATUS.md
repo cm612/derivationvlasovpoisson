@@ -56,3 +56,4 @@
 | ENDGAME E4 (part) | definitions of the centred force and of the thinning; `force_decomposition` with `0 < D`, `0 ≤ b` and the column bound as a hypothesis. **Debt:** `K` odd off the periods on the torus, needed for the column bound (dot W2) | `Endgame/DefsForce.lean`, `Endgame/Columns.lean` | PROVED, standard axioms |
 | ENDGAME E6 (part) | `transfer_small`, `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` (dot W2) | `Endgame/Transfer.lean` | PROVED, standard axioms |
 | HIERARCHY D2 (exchange) | relabelling: `Zr_permS_ae`, invariance of `ζ_1` and of the clock, `integral_exch_swap`, `integral_muK_succ_eq` | `Hierarchy/Exchange.lean` | PROVED, standard axioms |
+| HIERARCHY B2 | `isRegProcess_eq_regSol`, `muK_density` (bounded density with compact support, uniformly in `t ≤ T`), `muK_measurable_coe`; added `IsWienerMeasure W`, `0 ≤ Cs`, s-finite `ν` | `Hierarchy/Density.lean` | PROVED, standard axioms |
