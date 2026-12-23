@@ -22,6 +22,7 @@ public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.FrameShift
 public import VPFPChaos.Hierarchy.InitMarg
+public import VPFPChaos.Hierarchy.InitialBound
 public import VPFPChaos.Hierarchy.InitialDens
 public import VPFPChaos.Hierarchy.InitialY
 public import VPFPChaos.Hierarchy.Mollify

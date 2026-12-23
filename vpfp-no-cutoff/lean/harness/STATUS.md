@@ -69,3 +69,4 @@
 | ENDGAME E-F | `iid_Q_bound`, `Vfun_bounded` (dot W2; local `maxHeartbeats 900000` for one lemma) | `Endgame/IidQ.lean` | PROVED, standard axioms |
 | LIMIT R1 | `translation_bound`: `‖h_t(·+ξ) - h_t‖_B ≤ C|ξ| t^{-3/2}` | `Limit/TransBound.lean` | PROVED, standard axioms |
 | FORWARD F-G | `mollify_backward` (dot W1) | `Forward/Mollify.lean` | PROVED, standard axioms |
+| HIERARCHY I1 | `initial_Y_bound`: `Y_k(0) ≤ C_in^k`, `C_in` independent of `N, k, ρ_0, A, M` and of `λ_0` (shorter proof than the paper: interpolation between a density bound and an exponential moment) | `Hierarchy/InitialBound.lean` | PROVED, standard axioms |
