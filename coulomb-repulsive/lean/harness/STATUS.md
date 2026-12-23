@@ -26,3 +26,4 @@
 | D4 (part) | `stress_chord_first`: the acceleration bound, first half of `stress_chord_bound` | `Stress/Correction.lean` | PROVED (haikuC25); second half open |
 | LONG | `convex_shell_time` (time of a convex function in a shell) | `Long/{ConvexShellProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
 | D8 (part) | translation of tests, exchange of integrals for the smeared action | `Stress/Pressure/Translate.lean` | PROVED (dot P), standard axioms |
+| A02 | `characteristic_visit`: time spent close together by two reference paths | `Likelihood/{VisitProof,Average}.lean` | PROVED (haikuC23), standard axioms |
