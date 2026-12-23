@@ -1,5 +1,11 @@
 # dot W2 report
 
+## 2026-12-23 — `c0b8f7ba` — E8 path bound; Part C assignment complete
+
+- **PROVED**, `Endgame/PathBound.lean`: `path_bound_part_of` (from the good-stop statement) and `path_bound_part` (discharging that input using the checked exit estimates for both signs). Exact blueprint statement; no extra hypotheses and no heartbeat override. Both axiom audits: `[propext, Classical.choice, Quot.sound]`.
+- The path error combines the comparison block entropy and the switching cost: when `k/N^(1/3) ≤ 1`, the switching cost at scale `k/N^(1/3)` is at most its square root. Otherwise use the trivial total variation bound. Small particle numbers are covered by increasing the constant.
+- Part C assignment is complete. Next, Part D `Infra/Convex` as directed.
+
 ## 2026-12-23 — E8 occupation costs
 
 - `fbcf4946`, `Endgame/Close.lean`: exposed the existing shell-crossing integrand and added a reusable Markov bound and the summation of pair-reaching probabilities. This reuses the pathwise crossing, including a first hit at the global stop.
