@@ -5,8 +5,10 @@ public import VPFPChaos.Endgame.Assembly
 public import VPFPChaos.Endgame.Bias
 public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
+public import VPFPChaos.Endgame.CompEntropy
 public import VPFPChaos.Endgame.CompExch
 public import VPFPChaos.Endgame.CompPaths
+public import VPFPChaos.Endgame.Comparison
 public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.DeltaGood
 public import VPFPChaos.Endgame.EntropyCase

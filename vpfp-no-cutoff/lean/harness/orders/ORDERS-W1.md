@@ -114,3 +114,8 @@ Files `VPFPChaos/Forward/{Repulsion,Contraction,Part}.lean`, statements in `harn
 
 `Stops/Original.lean` is compiled, all theorems with standard axioms, statement equal to the blueprint with `htot : ExitTotalStatement I` in place of `hang`. In the root module. Excellent work, in particular the stop below the lifetime through a strict separation at the endpoint, and the constant for small `N`.
 `CF = 2 C_A C_0³`: accepted; enlarge it if the flux needs it. Next: `Stops/OriginalPair.lean` (T5), `stop_exists_of`, then E7.
+
+## 2026-12-23: E7 (forward) goes to Team A
+
+To shorten the critical path, Team A writes `Forward/{Repulsion,Contraction,Part}.lean` from now on. If you have already begun one of these files, push it now and say so at the top of REPORT-W1; otherwise do not start it.
+Yours: `Stops/OriginalPair.lean` (T5), then `stop_exists_of`. `exit_Q` and `exit_M` are proved and on `main`, so for the repulsive sign `exit_total` has no open input any more; for the attractive sign `exit_R_attractive` is in progress here. After `stop_exists_of`, go to Part D, `RepulsiveChaos/Infra/Flow` (F1–F3).

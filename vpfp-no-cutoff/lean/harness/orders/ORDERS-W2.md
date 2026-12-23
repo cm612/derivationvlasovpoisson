@@ -118,3 +118,4 @@ News: `Endgame/Assembly.lean` proves the frozen statements from the named parts;
 
 ## 2026-12-23, information
 `occ_shell`, `occ_pair` (as `occ_pair_of`, `Endgame/OccPair.lean`) and the whole occupation claim (`occupation_part_of`, `Endgame/OccupationPart.lean`) are proved here and are on `main`. `dual_duhamel` has no stub any more. E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`) is proved in `Endgame/{DeltaGood,CompPaths,CompExch}.lean`; `comp_entropy_time` follows soon in `Endgame/Comparison.lean`. Merge `main` before E8 and use these theorems directly instead of named hypotheses. The order of your work is unchanged: E5, E6, E8.
+* 2026-12-23: `Endgame/Comparison.lean` is complete and on `main` (all five facts of E2, statements of the blueprint, no hypothesis): replace `DeltaGood`, `CompEqOriginal`, `CompEntropyTime` by the theorems when it is convenient.
