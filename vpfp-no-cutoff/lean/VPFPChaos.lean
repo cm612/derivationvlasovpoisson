@@ -47,6 +47,7 @@ public import VPFPChaos.Setting.Particles
 public import VPFPChaos.Setting.Sanity
 public import VPFPChaos.Setting.SecondaryStatements
 public import VPFPChaos.Stops.AngularAlgebra
+public import VPFPChaos.Stops.AngularBounds
 public import VPFPChaos.Stops.AngularDefs
 public import VPFPChaos.Stops.AngularDeriv
 public import VPFPChaos.Stops.AngularProfile
