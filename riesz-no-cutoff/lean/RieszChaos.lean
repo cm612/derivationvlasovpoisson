@@ -8,6 +8,7 @@ public import RieszChaos.Infra.SecondChaos
 public import RieszChaos.Estimates.Micro
 public import RieszChaos.Estimates.Schatten
 public import RieszChaos.Estimates.Backward
+public import RieszChaos.Estimates.Mid
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Main.Covariance
