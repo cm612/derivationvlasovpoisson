@@ -81,3 +81,4 @@
 | LIMIT R2 | `lip_bound`: `‖E_t(x) − E_t(y)‖ ≤ C t^{-9/512}‖x − y‖` (paper `eq:lip`) | `Limit/LipBound.lean` | PROVED, standard axioms |
 | FORWARD F3 | `duality` (killed semigroup, periodic killing rate) | `Forward/Duality.lean` (dot W1) | PROVED, standard axioms |
 | ENDGAME H | `force_decomposition'` (column hypothesis removed by `K_neg`) | `Endgame/Columns.lean` (dot W2) | PROVED, standard axioms |
+| LIMIT (section 6) | `duhamel_weak_continuous`, `field_continuous` | `Limit/WeakCont.lean` | PROVED, standard axioms |

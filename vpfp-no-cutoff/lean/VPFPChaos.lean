@@ -110,6 +110,7 @@ public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.TransBound
 public import VPFPChaos.Limit.Translate
+public import VPFPChaos.Limit.WeakCont
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Occupation.ValueBound
 public import VPFPChaos.Setting.Basic
