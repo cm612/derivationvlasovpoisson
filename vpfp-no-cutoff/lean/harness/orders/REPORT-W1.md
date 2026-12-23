@@ -1,0 +1,46 @@
+# W1 report — Part C, forward equation
+
+## 2026-12-23 — dot W1: forward definitions (this commit; base main 5ee725f)
+
+**PROVED (definitions):** `VPFPChaos/Forward/Defs.lean`: `Phi`, `flipV`,
+`revNoise`, `Pk`, `genReg`, `genAdj`, `Kcl`, `Kop`.
+F0 exactly, using the existing `VPFPChaos.Dynkin.genK`, `regSol` and
+`forceReg`; no duplicate library definitions or scratch imports.
+The public namespace is `VPFPChaos`, not `Blueprint`. No change to the
+mathematical definitions or to the given statements.
+
+Lean/Mathlib v4.37.0, direct check and build succeeded (6684 jobs, no
+Mathlib rebuild). `#print axioms` for all eight:
+
+```
+'VPFPChaos.Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.flipV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.revNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kcl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kop' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** item 2 `wiener_rev` is next; remaining F1–F11 not yet verified.
+
+**STATEMENT_ISSUE (F3 / future item 8, `duality`):** the statement lacks
+periodicity of the killing function `η` in the torus case. This is not
+just a missing proof input. For N=1 (zero force), r=1, choose
+`η(x,v)=1_{x_1≥1}` on the lifted configuration, `χ=1` and `ψ` the
+indicator of a velocity box of volume one with first component in
+[H,H+1]. Both test functions are periodic and meet the stated bounds.
+Choose M so that the probability of `sup_{s≤1}|c w(s)|≤M` exceeds 3/4.
+For each fixed noise, change the left initial velocity to the final
+velocity u (a translation); on that event the lifted forward position
+satisfies `X_s^1 ≥ s(H-2M)` for x in the unit cell. If H>2M+2, for at
+least half the time the killing equals one. The left side is at most
+1/4 + exp(-j/2). On the right the reversed path starts at position in
+the cell and velocity -u; on the same bounded-noise event its first
+position never exceeds 1, so the right side is at least 3/4. For large
+j these contradict the stated identity. Recommendation: add
+`hηp : IsPeriodicConfig I.geom N η` to the blueprint F3 statement
+(as already required by F4). The paper's killing is periodic, so this
+does not alter its intended argument. No given statement edited;
+continue independent items.
