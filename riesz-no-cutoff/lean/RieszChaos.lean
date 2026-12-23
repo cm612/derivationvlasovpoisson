@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Basic
+public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
