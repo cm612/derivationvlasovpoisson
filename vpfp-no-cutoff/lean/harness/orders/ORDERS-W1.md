@@ -61,3 +61,16 @@ When Part C's forward group is complete, your next task is **Part D, `coulomb-re
 
 `Forward/PkWeak.lean` is checked and merged (statement identical). `stoppedSys_of_regProcess_no_sep` and `killRate_state` are useful for STOPS too. Go on with F9–F11.
 `survLaw` and `wrapConfig`: you define them, exactly as in `harness/blueprint/lean/Endgame.lean`, in a small file `Forward/SurvDefs.lean`; Team A will import them from there.
+
+### 2026-12-23: group FORWARD complete; new orders (Section 3, STOPS)
+
+`Forward/SurvDefs.lean` and `Forward/Dominate.lean` are compiled, checked and merged; the four statements are those of the blueprint (`I` explicit). Excellent work: E7 of ENDGAME is closed.
+
+The critical path of Part C is now Section 3. **Do these before Part D `Infra/Flow`.** Statements: `harness/blueprint/lean/Stops.lean`; proofs on paper: `harness/blueprint/STOPS.md`; definitions on `main`: `VPFPChaos/Stops/Defs.lean`
+(namespace `VPFPChaos.Stops`; `zeta1`, `Aint`, `muK` take `N` explicitly there, which is the only change from the blueprint). You own these new files:
+
+1. `VPFPChaos/Stops/Mesh.lean`: group **M**, section 4 of STOPS.md: `Qf_move`, `ordered_sum_lower`, `rd_move`, `exitQ_mesh`, `exitM_mesh`, `noise_event`, `exitV_mesh`. In `exitQ_mesh` use the constant which you get from `Qf_move`, as in the statement.
+2. `VPFPChaos/Stops/Repulsion.lean`: group **E**, section 8: `energy_exit_prob`, then `repulsion_no_explosion : RepulsionNoExplosionPart`. This is a theorem of the paper by itself.
+3. `VPFPChaos/Stops/Lifetime.lean`: T2 and T3, section 7: `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta`. Your `solAt` replaces the one of the blueprint.
+
+Then Part D `Infra/Flow`. Not yours, written by Team A now: groups Q, R, X, A and T1, T4, T5.

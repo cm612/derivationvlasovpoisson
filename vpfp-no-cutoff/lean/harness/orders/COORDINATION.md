@@ -6,8 +6,8 @@ Written only by the chief orchestrator (Team A), on `main`. Every team reads thi
 |---|---|---|---|
 | Team A | chief orchestrator, Part C, merges, `main` | `main` and its own branch | everything not listed below |
 | Team B | Part B, statements and proofs | `team-b/*` | `riesz-no-cutoff/lean/**` except `harness/ORDERS.md` |
-| dot W1 | writer, Part C, forward equation | `dot/w1` | `vpfp-no-cutoff/lean/VPFPChaos/Forward/**`, `vpfp-no-cutoff/lean/harness/orders/REPORT-W1.md` |
-| dot W2 | writer, Part C, separate lemmas | `dot/w2` | `vpfp-no-cutoff/lean/VPFPChaos/Endgame/**`, `VPFPChaos/Occupation/**`, `VPFPChaos/Infra/Torus/**` (same package), `harness/orders/REPORT-W2.md` |
+| dot W1 | writer, Part C, forward equation | `dot/w1` | `vpfp-no-cutoff/lean/VPFPChaos/Forward/**`, `VPFPChaos/Stops/{Mesh,Repulsion,Lifetime}.lean`, `vpfp-no-cutoff/lean/harness/orders/REPORT-W1.md` |
+| dot W2 | writer, Part C, separate lemmas | `dot/w2` | `vpfp-no-cutoff/lean/VPFPChaos/Endgame/**`, `VPFPChaos/Occupation/**`, `VPFPChaos/Infra/Torus/**`, `VPFPChaos/Stops/{Potential,Initial}.lean` (same package), `harness/orders/REPORT-W2.md` |
 | dot P | planner, Part D (then Part E) | `dot/p` | `coulomb-repulsive/lean/**` (then `thermal-no-cutoff/lean/**`) except `harness/ORDERS.md` there |
 
 ## Common rules
