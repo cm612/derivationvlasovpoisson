@@ -469,3 +469,117 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 3	inner	739/1000	q N H BE²/(b s²)<1	<	1090068363/5000000000	yes: impact multiple
 3	inner	739/1000	NHb²<P^r	<	3/25000	yes: repeated partner count
 3	inner	739/1000	two-time sampled mean	<	513426293/2500000000	yes: sampled list
+4	inner	7/10	Nhd²	<	999/500000	yes: contact forest
+4	inner	7/10	Nh_c r_+²	<=	0	not identified
+4	inner	7/10	h(h+d_s)<d	<	20761/1000000	not identified
+4	inner	7/10	pq/d²	<	158567/1000000	yes: instantaneous Bernstein
+4	inner	7/10	h_c'<h	<	3/50000	not identified
+4	inner	7/10	h_c'<w	<	3047/20000	not identified
+4	inner	7/10	Nh_c'd²	<	1029/500000	not identified
+4	inner	7/10	(W/w)^3<H/h_c'	<	2019/1000000	not identified
+4	inner	7/10	k sqrt(qW/H)<w²	<	271307/2000000	not identified
+4	inner	7/10	d<dplus	<	999/1000000	yes: physical radius below near radius
+4	inner	7/10	dplus<D	<	2717/75000	yes: near radius below spacing
+4	inner	7/10	D<h	<	2717/37500	yes: spacing below step
+4	inner	7/10	dplus<r0	<	13933/200000	yes: near radius vs force split
+4	inner	7/10	C+<pN^.0098	<	287/200000	not identified
+4	inner	7/10	core within d	<	329441/1000000	yes: core inside contact scale
+4	inner	7/10	self violation count	<	72239/200000	yes: self price violations
+4	inner	7/10	mixed violation count	<	28767/200000	yes: crossing price violations
+4	inner	7/10	signed strengthened self	<	55679/200000	not identified
+4	inner	7/10	signed strengthened mixed	<	12207/200000	not identified
+4	inner	7/10	flat mixed N h³dflat<ph	<	317/500000	yes: signed positive mixed
+4	inner	7/10	h²a1/eps<1	<	40321/500000	not identified
+4	inner	7/10	h²a1/eps<N^-nu1	<	29971/500000	not identified
+4	inner	7/10	h(h+ds)/d<N^-nu1	<	61/1000000	not identified
+4	inner	7/10	exclude slow core	<	215711/200000	yes: exclude slow core visits
+4	inner	7/10	exterior absorption	<	410083/500000	yes: exterior comparison, absorption
+4	inner	7/10	hp_+²(q/d²+h)²	<	270071/500000	not identified
+4	inner	7/10	mu_+(h+ds)<1	<	6969/62500	not identified
+4	inner	7/10	weighted row incidence	<	676331/1000000	yes: weighted row incidence
+4	inner	7/10	near T refined	<	79643/1000000	not identified
+4	inner	7/10	projected spatial shift	<	91829/1000000	yes: score increments, spatial
+4	inner	7/10	score square row	<	98501/125000	yes: score squared row
+4	inner	7/10	score sqrt(h/d)	<	90951/2000000	yes: score revised
+4	inner	7/10	score enlarged radius	<	12169/500000	yes: score increments, enlarged radius
+4	inner	7/10	score error factor	<	4883/40000	not identified
+4	inner	7/10	Taylor remainder	<	39699793/20000000000	not identified
+4	inner	7/10	flat scale	<	321441/1000000	yes: signed flat scale
+4	inner	7/10	flat abs	<	142567/1000000	yes: signed flat abs
+4	inner	7/10	flat row sq	<	281689/500000	yes: signed flat rows
+4	inner	7/10	flat retarded	<	445699/1000000	yes: signed flat retarded
+4	inner	7/10	flat force aggregate	<	23639/500000	yes: signed force aggregate
+4	inner	7/10	flat omission term	<	240243/4000000	not identified
+4	inner	7/10	far repeated incidence	<	133793/200000	yes: signed repeated
+4	inner	7/10	distinct incidence	<	659601/2000000	yes: signed distinct
+4	inner	7/10	flat far matrix	<	188859/500000	yes: signed far matrix
+4	inner	7/10	flat omitted far	<	133793/200000	not identified
+4	inner	7/10	missing mean share	<	10761/12500	yes: signed missing
+4	inner	7/10	centered variance	<	8883/40000	yes: signed gram
+4	inner	7/10	centered max	<	51881/500000	not identified
+4	inner	7/10	replace by G	<	42413/500000	not identified
+4	inner	7/10	mean shift N h² dflat²	<	379193/1000000	not identified
+4	inner	7/10	mean projection	<	28767/400000	yes: signed mean projection
+4	inner	7/10	mean GLZ square	<	176591/400000	yes: signed mean square
+4	inner	7/10	mean GLZ operator	<	3261/6250	not identified
+4	inner	7/10	mean GLZ row	<	67293/80000	not identified
+4	inner	7/10	mean GLZ sup	<	664327/1000000	yes: signed mean sup
+4	inner	7/10	mixed expectation N³ h³q²d <= h sqrt(Nh³)	<=	999/1000000	yes: mixed price
+4	outer (unsupported inner guard)	7/10	h²a1/eps<1	FAIL	-40809/500000	paper uses separate §7 bootstrap
+4	inner	739/1000	Nhd²	<	999/500000	yes: contact forest
+4	inner	739/1000	Nh_c r_+²	<=	0	not identified
+4	inner	739/1000	h(h+d_s)<d	<	20761/1000000	not identified
+4	inner	739/1000	pq/d²	<	158567/1000000	yes: instantaneous Bernstein
+4	inner	739/1000	h_c'<h	<	3/50000	not identified
+4	inner	739/1000	h_c'<w	<	3047/20000	not identified
+4	inner	739/1000	Nh_c'd²	<	1029/500000	not identified
+4	inner	739/1000	(W/w)^3<H/h_c'	<	2019/1000000	not identified
+4	inner	739/1000	k sqrt(qW/H)<w²	<	271307/2000000	not identified
+4	inner	739/1000	d<dplus	<	999/1000000	yes: physical radius below near radius
+4	inner	739/1000	dplus<D	<	2717/75000	yes: near radius below spacing
+4	inner	739/1000	D<h	<	2717/37500	yes: spacing below step
+4	inner	739/1000	dplus<r0	<	13933/200000	yes: near radius vs force split
+4	inner	739/1000	C+<pN^.0098	<	287/200000	not identified
+4	inner	739/1000	core within d	<	368441/1000000	yes: core inside contact scale
+4	inner	739/1000	self violation count	<	72239/200000	yes: self price violations
+4	inner	739/1000	mixed violation count	<	28767/200000	yes: crossing price violations
+4	inner	739/1000	signed strengthened self	<	55679/200000	not identified
+4	inner	739/1000	signed strengthened mixed	<	12207/200000	not identified
+4	inner	739/1000	flat mixed N h³dflat<ph	<	317/500000	yes: signed positive mixed
+4	inner	739/1000	h²a1/eps<1	<	20821/500000	not identified
+4	inner	739/1000	h²a1/eps<N^-nu1	<	10471/500000	not identified
+4	inner	739/1000	h(h+ds)/d<N^-nu1	<	61/1000000	not identified
+4	inner	739/1000	exclude slow core	<	254711/200000	yes: exclude slow core visits
+4	inner	739/1000	exterior absorption	<	410083/500000	yes: exterior comparison, absorption
+4	inner	739/1000	hp_+²(q/d²+h)²	<	270071/500000	not identified
+4	inner	739/1000	mu_+(h+ds)<1	<	6969/62500	not identified
+4	inner	739/1000	weighted row incidence	<	676331/1000000	yes: weighted row incidence
+4	inner	739/1000	near T refined	<	40643/1000000	not identified
+4	inner	739/1000	projected spatial shift	<	91829/1000000	yes: score increments, spatial
+4	inner	739/1000	score square row	<	98501/125000	yes: score squared row
+4	inner	739/1000	score sqrt(h/d)	<	90951/2000000	yes: score revised
+4	inner	739/1000	score enlarged radius	<	12169/500000	yes: score increments, enlarged radius
+4	inner	739/1000	score error factor	<	4883/40000	not identified
+4	inner	739/1000	Taylor remainder	<	39699793/20000000000	not identified
+4	inner	739/1000	flat scale	<	360441/1000000	yes: signed flat scale
+4	inner	739/1000	flat abs	<	142567/1000000	yes: signed flat abs
+4	inner	739/1000	flat row sq	<	281689/500000	yes: signed flat rows
+4	inner	739/1000	flat retarded	<	445699/1000000	yes: signed flat retarded
+4	inner	739/1000	flat force aggregate	<	4139/500000	yes: signed force aggregate
+4	inner	739/1000	flat omission term	<	6243/4000000	not identified
+4	inner	739/1000	far repeated incidence	<	133793/200000	yes: signed repeated
+4	inner	739/1000	distinct incidence	<	659601/2000000	yes: signed distinct
+4	inner	739/1000	flat far matrix	<	188859/500000	yes: signed far matrix
+4	inner	739/1000	flat omitted far	<	133793/200000	not identified
+4	inner	739/1000	missing mean share	<	4893/6250	yes: signed missing
+4	inner	739/1000	centered variance	<	5763/40000	yes: signed gram
+4	inner	739/1000	centered max	<	12881/500000	not identified
+4	inner	739/1000	replace by G	<	3413/500000	not identified
+4	inner	739/1000	mean shift N h² dflat²	<	379193/1000000	not identified
+4	inner	739/1000	mean projection	<	28767/400000	yes: signed mean projection
+4	inner	739/1000	mean GLZ square	<	176591/400000	yes: signed mean square
+4	inner	739/1000	mean GLZ operator	<	3261/6250	not identified
+4	inner	739/1000	mean GLZ row	<	67293/80000	not identified
+4	inner	739/1000	mean GLZ sup	<	664327/1000000	yes: signed mean sup
+4	inner	739/1000	mixed expectation N³ h³q²d <= h sqrt(Nh³)	<=	999/1000000	yes: mixed price
+4	outer (unsupported inner guard)	739/1000	h²a1/eps<1	FAIL	-60309/500000	paper uses separate §7 bootstrap

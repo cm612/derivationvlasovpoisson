@@ -73,3 +73,28 @@ This is NOT D's block theorem. New adaptive occupation/sparse action, three grou
 | F-G28 | 3083–3146 groups:conclusion | encounter-entry bumps, all ordinary roots counted o(k)+O_a(p); forest excludes exceptional slower additions; bootstrap stop in k/Y | G13,G14,G17,G23,G26,G27 | NEW 750 |
 
 Critical paths within §3: G2→G3→G4→G5, independent of G6→G7→G8→G9→G14. G10→G11→G12/13 independent once group edge tests. Full stress §10–12→G16→G17→G18–22, and independently G23→G24→G25; combine G26→G27→G28. No circularity allowed: G15's exterior estimate uses guards and capped prefixes, not G28. For stress input use occupation of complement of the FIXED final set. G27 uses fixed-start tests under likelihood, not launch independence after selection.
+
+## Section 4 — contacts and step comparison (L3147–4170)
+The full square+linear+signed work lemma is for original inner h,d. Section 7 L6061–6477 supplies genuinely different outer contact and small-pair bootstrap; only square and selected comparison estimates are needed there. Do not instantiate the inner proof with h₁,d₁. The original inner P_I=p+m_I counts actual omissions; outer P_I is separately defined L6029.
+
+| ID | Lines | target | deps | reuse / size |
+|---|---|---|---|---|
+| F-C1 | 3148–3189 C:contact,C:rows | contact graph actual path, fixed U and regular vs physical components, h_c,r_+,μ_+,p_+, two reference arrays, whole-component omissions and rows | G28,L3 | D C1/5 pattern, NEW 450 |
+| F-C2 | 3191–3250 C:far | regular path vs free flights, fixed-time absolute force row, free contact forest incl high-speed omissions, two tube-count tests | C1,G6,G7 | NEW 850 |
+| F-C3 | 3251–3333 | U contacts: chosen contact per retained mark, speed classes/windows, transported exponential insertion and removal test, stress with jump absorption | C2,G16 | NEW 1050 |
+| F-C4 | 3334–3351 | omit touching components, reference near contacts to omitted flights (both directions), no iteration, reverse integrated row omission | C2,C3 | D C11 pattern, NEW 500 |
+| F-C5 | 3352–3475 ag:count | aggregate over block fixed final U, w<W, rolling test with smooth time cutoff and velocity multiplier, jump and potential-price use, P_I and sharper omission allowance | C2,G16,G18 | NEW 1300 |
+| F-C6 | 3476–3515 S:step,S:lin,S:work | normalized errors d_i,R_i, reference impulses A^0, backward orientation; square and L¹ residual, uniform signed work sublists | C1–C5,C7–C17 | D C3/C12 pattern, NEW 350 |
+| F-C7 | 3516–3601 S:prices | two-array spatial occupancy, reference near graph d_+, dyadic r,u cost, positive price truncation and mixed incidences, N^-2ν₁ and dflat strengthening, Ω cap | C2,F-P1,P2 | DIFFERENT D C7/8, 1150 |
+| F-C8 | 3602–3668 S:ratio,internal | freeze source list, exterior displacement h²a1, simultaneous first ratio stop, self displacement weighted by time gap, near-core weighted derivative and transition | C7,X1–X5 | D C9/10 pattern; NEW 1300 |
+| F-C9 | 3669–3714 S:kernel,pointwise,omitted | secant matrix B row/column sums, arbitrary omitted source displacements via speed tails, square absorption | C8,C10 | NEW 650 |
+| F-C10 | 3715–3771 S:miss,missplus | omitted near/far split, refined min(1,bar B) reverse sums; J0,S0,S2 and neighbor target deletion, fixed source list | C4,C7,P2 | NEW 900 |
+| F-C11 | 3772–3879 S:refined | far B^+ row² via two-time, refined near U² and Ω; conditional positive colored exterior pairing, list union and Jensen, L¹ residual | C8–C10,X1–X5 | NEW 1250 |
+| F-C12 | 3880–3928 | score-increment pairing and projection gradient, inner/mid/far rows, y=D p_+^(1/3), arbitrary sublist | C9,C11 | NEW 700 |
+| F-C13 | 3930–3968 | signed first variation of force at reference, exclude tiny radius, Taylor remainder integrated incl physical transition | C8,C11,C12 | A/D Taylor patterns, NEW 750 |
+| F-C14 | 3969–4057 signed:main | finer exterior split dflat, self and distinct source terms and two-time repeated force cost, frozen-source comparison, main triple sum | C13,C7,C10,C11 | NEW 1100 |
+| F-C15 | 4058–4101 | integrated derivative H kernel, row/op/Gram bounds, reference-only omissions, replace S' by G, missing share | C14,P2 | NEW 850 |
+| F-C16 | 4102–4148 | distinct triple conditional centered variance, colours, mean decomposition and GLZ, uniform fixed symmetric multiplier | C15,P4,P5 | A centered row pattern, NEW 1000 |
+| F-C17 | 4149–4170 | verify exact P_I allowance and output-only deletions, same source lists both orientations | C4,C5,C10,C16 | NEW 250 |
+
+Critical path C2→C3/C5→C4→C7→C10 (first S:miss independent of C8, prove before C8)→C8→C9→C11→C12–C16→C17. Forward and reverse use each deterministic endpoint product law; do not test a random stop time as if it were deterministic. C5 uses fixed block U and actual aggregate counts, not replace sum P_I by number-of-steps times p_+. C13–C16 new signed derivative correction necessary because total absolute error hC_+ need not be o(ph).
