@@ -75,7 +75,7 @@ and interface lemmas are complete and use only standard axioms.
 @[expose] public section
 
 open MeasureTheory
-open scoped InnerProduct InnerProductSpace ENNReal
+open scoped InnerProduct InnerProductSpace NNReal ENNReal
 
 namespace RieszChaos
 
@@ -720,8 +720,8 @@ The bounds use lintegrals, so a nonintegrable kernel cannot pass through the
 real-integral junk convention. -/
 structure IsSchurKernel (μ : Measure Phase) (K : Phase → Phase → ℝ) : Prop where
   measurable : Measurable (Function.uncurry K)
-  row : ∃ C : ℝ≥0∞, ∀ᵐ z ∂μ, ∫⁻ z' : Phase, ‖K z z'‖ₑ ∂μ ≤ C
-  column : ∃ C : ℝ≥0∞, ∀ᵐ z' ∂μ, ∫⁻ z : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+  row : ∃ C : ℝ≥0, ∀ᵐ z ∂μ, ∫⁻ z' : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+  column : ∃ C : ℝ≥0, ∀ᵐ z' ∂μ, ∫⁻ z : Phase, ‖K z z'‖ₑ ∂μ ≤ C
 
 /-- The zero kernel satisfies both Schur bounds. -/
 theorem isSchurKernel_zero (μ : Measure Phase) :
@@ -729,6 +729,17 @@ theorem isSchurKernel_zero (μ : Measure Phase) :
   measurable := measurable_const
   row := ⟨0, by simp⟩
   column := ⟨0, by simp⟩
+
+/-- A non-example showing that the finite `ℝ≥0` bounds have content: the
+constant-one kernel has infinite row mass under counting measure. -/
+example : ¬ IsSchurKernel Measure.count (fun (_ _ : Phase) => (1 : ℝ)) := by
+  intro h
+  rcases h.row with ⟨C, hC⟩
+  have hbound := (MeasureTheory.Measure.ae_count_iff.mp hC) (0 : Phase)
+  have htop : (∫⁻ z' : Phase, ‖(1 : ℝ)‖ₑ ∂Measure.count) = ⊤ := by
+    simp [Measure.count_apply_infinite Set.infinite_univ]
+  rw [htop] at hbound
+  exact ENNReal.not_top_le_coe hbound
 
 /-- **Open proof node (adjoint kernel representation through Schur bounds,
 Phase 3).** If `K` satisfies the two Schur bounds and `T` is represented by
