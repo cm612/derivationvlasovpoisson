@@ -188,3 +188,9 @@
   The statements were replayed with the pinned Lean 4.37 toolchain
   and have only standard axioms. Periodization and Fourier inversion
   are still needed for the full torus witness.
+
+- `Infra/Torus/Periodize.lean` at `b10c4a09dfacba9fb3acadb79b74ce552c05d476`
+  proves periodicity, local smoothness and commutation with the ordinary
+  Laplacian, and preservation of the integral from the cover to the unit
+  cell (whose volume is exactly one). The four audit declarations,
+  including integrability on the cell, use only standard axioms.
