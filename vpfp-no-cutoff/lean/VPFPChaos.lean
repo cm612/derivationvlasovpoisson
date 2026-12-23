@@ -39,12 +39,14 @@ public import VPFPChaos.Hierarchy.JointDensity
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
+public import VPFPChaos.Hierarchy.PropWeights
 public import VPFPChaos.Hierarchy.Scales
 public import VPFPChaos.Hierarchy.Stop
 public import VPFPChaos.Hierarchy.WeakHier
 public import VPFPChaos.Hierarchy.WeakTop
 public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Hierarchy.WeightReg
+public import VPFPChaos.Hierarchy.YIneq
 public import VPFPChaos.Hierarchy.YnormLemmas
 public import VPFPChaos.Infra.Dynkin.Formula
 public import VPFPChaos.Infra.Dynkin.FormulaBase
