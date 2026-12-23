@@ -4,6 +4,7 @@ public import RepulsiveChaos.Setting.Basic
 public import RepulsiveChaos.Infra.Product.P1
 public import RepulsiveChaos.Infra.Product.P2
 public import RepulsiveChaos.Infra.Product.P3
+public import RepulsiveChaos.Infra.Product.P5
 public import CoulombCutoff.Infra.Probability.Undecouple
 
 @[expose] public section
@@ -105,7 +106,7 @@ theorem conditional_signed_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < θ) (h
         {Z | (∀ j, |X j (Z j)| ≤ b*(N : ℝ)^(-γ)) ∧
           b*(N : ℝ)^(θ-η) ≤ |∑ j, X j (Z j)|} ≤
         ENNReal.ofReal (Real.exp (-a*(N : ℝ)^(θ+η))) := by
-  sorry
+  exact conditional_signed_test_proof a γ θ hγ hθ ha
 
 /-- P5 nonnegative case, same event logic. -/
 theorem conditional_nonnegative_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < θ) (ha : 0 < a) :
@@ -118,7 +119,7 @@ theorem conditional_nonnegative_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < �
         {Z | (∀ j, X j (Z j) ≤ b*(N : ℝ)^(-γ)) ∧
           b*(N : ℝ)^(θ-η) ≤ ∑ j, X j (Z j)} ≤
         ENNReal.ofReal (Real.exp (-a*(N : ℝ)^(θ+η))) := by
-  sorry
+  exact conditional_nonnegative_test_proof a γ θ hγ hθ ha
 
 /-- P5: almost all fixed colourings succeed on a single configuration, from
     the product-measure test bound; this is ordinary Markov over finite uniform colours. -/
@@ -131,6 +132,6 @@ theorem bad_colour_fraction {α : Type u} [MeasurableSpace α] (μ : Measure α)
       ((Finset.univ.filter (fun i : ι => z ∈ B i)).card : ℝ)} ≤
       ENNReal.ofReal (p/ε) := by
   classical
-  sorry
+  exact bad_colour_fraction_proof μ B hB p ε hp hε hprob
 
 end RepulsiveChaos

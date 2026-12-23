@@ -154,3 +154,24 @@ Verification pinned Lean/Mathlib: `lake build RepulsiveChaos.Infra.Product` succ
 'RepulsiveChaos.two_time_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 P4 checked earlier. Next P5 and V1/V2 per chief. No Part F statements.
+
+## 2026-12-23 — D proof P5 READY; Product complete
+Completed `conditional_signed_test`, `conditional_nonnegative_test`, `bad_colour_fraction` with unchanged statements, separate `Infra/Product/P5.lean`. Global nonnegative polynomials dominate the exponential only on tested samples; no truncation of centring/variance. Product Fubini and Markov, choose η=γ/16 and explicit eventual N^γ/8≥a+4, absorb both signed tails. Colour fraction Markov uses finite sum of measurable indicators.
+Pinned verification: `lake build RepulsiveChaos.Infra.Product` succeeds 6670 jobs, **no remaining OPEN proofs in Product**. `lake env lean /tmp/p5-axioms.lean` succeeds:
+```
+'RepulsiveChaos.product_polynomial_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.signed_poly_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.exp_le_signed_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.exp_le_positive_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.signed_polynomial_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.nonnegative_polynomial_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.conditional_test_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.two_tails_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.conditional_signed_test_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.conditional_nonnegative_test_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.bad_colour_fraction_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.conditional_signed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.conditional_nonnegative_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.bad_colour_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Chief main a8b1189 accepted P2/P3 and assigned nine small nodes to Team A; I have not touched their files. Continue V2 Coarea and V1/projected_virial per assignments (check order on main), then remaining F1 and fully quantified specified blockers.
