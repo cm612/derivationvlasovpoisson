@@ -104,3 +104,111 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 - Blocked: none. Next: B12 path loss, separating both reference laws and the finite/infinite-`λ` cases.
 - Questions for chief: none.
 - Commits: B10 `e867407`; B11 `4ea4195`; root exports `2a0e5c1` and `7453262`.
+
+## 2026-12-23 — Main merged; order-by-order compliance and open-node audit
+
+`main` is merged into `team-b/main` by `a57d4538378ded33d9ed221f5ec8da75dd2871de` (including `0f95fa6`). `ORDERS.md` has been read from beginning to end after that merge. Status below means `done` only for the specifically identified implementation, not for an unproved Phase-2 theorem. No B12–B19 statement work has been started.
+
+### Initial orders
+
+- done — Phase 0 and Phase 1 (`da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303`).
+- done — Part A imports are limited to the permitted setting/infrastructure; no direct `CoulombCutoff.Short` or `CoulombCutoff.Long` import occurs (`a49eef21649881f6e93539e6f6680df62c8b0cca`, checked again after `a57d453`).
+
+### Gate 1 answers and further orders
+
+- open — Finish all B01–B19 statements, the unnumbered claims and independent `AUDIT.md`; only B01–B11 have statement files and several are not accepted.
+- done — SI-1: the TeX `eq:three` is retained and the old “likely typo” wording is removed (`a49eef21649881f6e93539e6f6680df62c8b0cca`).
+- done — SI-2: the outer `s` and inner terminal `t` suprema are distinct in `backwardErrorSupremum` (`a2534285fbf123c85f5496c9c88c6565fc0eb811`); the separate B07 representative issue remains open below.
+- done — SI-3: three separate micro theorems, explicit time/configuration corrections, regularity conclusions, and `limsup_N` before `R↓0` (`3fdb3c91cd1a1787566f589865528cf607fcbfdd`); later B05 corrections remain open below.
+- done — SI-4: `MidScaleData` has separate relation fields and explicit `H` (`d35788b266425d943347e8969da67be2d50ef3c5`); shell-uniformity and explicit-table orders remain open below.
+- open — SI-5: finite- and infinite-`λ` path-loss theorems, without `EReal` arithmetic, have not been written.
+- open — SI-6: the three `theo:fixed` statements with constants and time set chosen before the datum have not been written.
+- open — SI-7: regularised Section 8 and exact-Coulomb `σ<1/6` statements have not been written.
+- open — SI-8: external Gaussian, multiple-Wiener and local-approximation obligations remain explicit unproved nodes; they must not become headline hypotheses.
+- open — SI-9: the table imprecision is logged in `PLAN.md`, but the required exact values have not been proved.
+- open — SI-10: the field and characteristic derivative bounds must still be derived from uniform Schwartz regularity, without new hypotheses.
+- done — Further 1: no direct `Short` or `Long` result is imported (`a49eef21649881f6e93539e6f6680df62c8b0cca`).
+- done — Further 2: `tvDistPaper_eq_iSup_measurableSet` and attainment are proved (`fc35f06443651afd37ff196ab39007cf2e295396`).
+- done — Further 3: `IsRieszParticleFlow` and separate `exists_rieszParticleFlow` are present (`8564fa7cdb1bafaf234f1f183b84ce639475a856`); the existence proof remains an intentional open node.
+- open — Further 4: the no-paper-proved-hypothesis rule is violated by `LinearisedData.spectral` and by underspecified chosen prediction data; these must be repaired before Gate 2.
+- done — Further 5: statement order was followed through B11, and no B12 statement work was started (`a57d4538378ded33d9ed221f5ec8da75dd2871de`).
+- open — Further 6: the independent TeX-vs-Lean-statement audit in `AUDIT.md` has not been completed.
+
+### Early smoothness review
+
+- done — Correct smooth exponent and removal of bare analytic `ContDiff ℝ ⊤` (`3cc863cde500b763b6479515d5a8d818a89afcfa`).
+- open — Every hypothesis structure still needs a valid non-vacuity witness: the profile ranges are too broad, `PredictionData` is trivially inhabited by non-paper paths, and several newer witnesses remain unproved.
+- open — The systematic `N=0`/`N=1` audit is incomplete for the newer scale, correction, sign and zero-density statements.
+- done — The correction was reported and B03/B01 were subsequently written (`e06da69ad97e790a5153df1ed60cbbbae5549ede`, `c13c371240ed3b34650a4a0fcc916540db9e3b08`).
+
+### Smoothness-correction review (six orders)
+
+- open — 1: restrict `exists_baseProfile` and `exists_strongProfile` to `1 < α ≤ 2`, derive the base example from the strong one, and record D2 in `DEVLOG.md`.
+- open — 2: state `exists_isLinearisedPropagator` on an interval with `ContinuousOn`, and add norm-continuity of `T_t` on `[0,T+1]`.
+- open — 3: replace the adjoint hypothesis by the two Schur bounds; keep the HS version separately, and re-audit `T_t`, `b_s`, `J_t` for invalid HS assumptions.
+- done — 4, B01: the covariance is on `centredL2`, and `CountableCentredBasis` includes orthonormality and density, accepted by the reviewer (`adba151df4342fbcdb75bb223f280ec15c606727`, `d0384e0c13ed1c2bc0ae559590987e384b468a35`).
+- done — 4, B03 docstring: it explicitly says that full `L²` is used because `A_t` kills constants and `U_t^*φ_t` is centred (`c155b74`); the other B03 corrections remain open.
+- open — 4, B05: the required centred-Hilbert-space propagator interface has not been supplied.
+- open — 5: B01, B03, B06 and B11 must quantify over all data satisfying their interfaces; uniqueness of `U` by Gronwall is not proved.
+- open — 6: the generic spectral and second-chaos nodes have not been delegated to proof agents or proved.
+
+### B03/B01 review
+
+- done — Merge the earlier review before further work (`a57d4538378ded33d9ed221f5ec8da75dd2871de`).
+- open — B03.1: `continuous_processJointPath` needs `BaseProfile`, `IsRieszParticleFlow`, and `IsCollisionFree Z`; the path needs a default only on the null collision set.
+- open — B03.2: the residual needs a jointly continuous bounded representative `ψ t =ᵐ U_t^*φ_t` for each `t`, plus the separate existence node.
+- open — B03.3: `exists_continuousLimitModel` needs the theorem's full profile and exponent hypotheses.
+- open — B03.4 and global order 5: remove `spectral` from `LinearisedData`, pass resolutions separately, add the HS/positivity existence node, and quantify over every `D`, `W`, basis and limit model.
+- open — B03.5: add `ContDiff ℝ 1 (timeDerivOn T toFun t)` for every admissible process test.
+- done — Every current file containing `sorry` has been re-read for missing hypotheses and underspecified chosen objects; the result is the per-file audit below. Corrections themselves remain open as listed.
+- open — Delegate or prove `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, and `exists_countableCentredBasis`.
+
+### B05–B09 review
+
+- done — The residuals, `ℝ≥0∞` suprema and integrability conditions were checked in the review; the scale formulas and backward operator equation require no algebraic correction.
+- open — B09.1: replace `PredictionData`/`Classical.choice` by the explicit `Q_l` curl, independent characteristics, explicit integral update, recursive background updates and tested-particle updates; prove initial value, measurability and omission.
+- open — B09.2: state `lemma_sign` with an `n₀` threshold and all `n ≥ n₀`; document that applications of the switch estimate must first cut off velocities.
+- open — B08.1: add `sc.d ≤ 2 - α` to `lemma_mid`.
+- open — B08.2: make the scale parameter range over a compact shell-exponent interval, with one uniform margin and constants, and `σ`, `C_η`, `N₀` independent of that parameter.
+- open — B08.3: prove the relations for the explicit `eq:scales`/`eq:midtable` rows and affine interpolants, not merely `Nonempty MidScaleData`.
+- open — B07: require a jointly continuous phase-`C¹` `Pkernel` with bounded derivatives, differentiability in `s`, symmetry and separate centring; quantify over all such data.
+- open — B05.1: locality must give equality only for `r ∈ [0,s]`, plus equality of transport residuals on collision-free configurations.
+- open — B05.2: require the symbol and its phase derivatives to be jointly continuous on `[0,T+1] × Phase`.
+- open — B05.3: weaken the subcritical correction regularity from joint `C^∞` to `ContDiffOn ℝ 1`.
+- open — B05.4: document the time cutoff after `T` for lags leaving the profile interval.
+- open — B06/global order 5: `lemma_schatten` must quantify over every `D : LinearisedPropagatorData α T f`, rather than use `chosenLinearisedPropagatorData`.
+- open — Delegate or prove the explicit B08 scale table and the explicit B09 prediction lemmas.
+
+### B10/B11 review
+
+- done — B10 is accepted with its exact hypotheses and conclusions (`e86740748939b7e78165ff100a1b4e3fdc3f5217`).
+- open — B11.1: repair `continuous_zeroEmpiricalPath` with flow and collision-free hypotheses and a null-set default, using ONE common field-component lemma shared with B03; pass `hS` through the path and conclusion.
+- open — B11.2: restrict `exists_flatProfile` to `α ≤ 2`.
+- open — B11.3: quantify `corollary_zero_*` over all linearised data, centred bases and continuous modifications.
+- open — B11.4: prove each `zeroTVError ≤ 1` and `BddAbove`, or replace `zeroTVSupremum` by an `ℝ≥0∞` supremum.
+- done — Stopped before B12: no B12–B19 statement file or commit was produced after this order (`a57d4538378ded33d9ed221f5ec8da75dd2871de`).
+
+### Per-file open-node audit
+
+Each row covers every current file containing `sorry` (53 nodes in total). “Open” is the required action, not a new statement acceptance judgment.
+
+- open — `Setting/Profile` (2): profile existence proofs and their `α≤2` range; non-vacuity must be proved from the strong example.
+- open — `Setting/ParticleFlow` (1): global flow existence; interface and collision-nullity support are accepted.
+- open — `Setting/Empirical` (1): pair second-moment identity; boundedness, measurability, symmetry and separate centring are present.
+- open — `Infra/Schatten` (3): basis independence and the two integral-operator bridges; the adjoint bridge needs the Schur formulation before use.
+- open — `Infra/TraceLog` (2): spectral-resolution existence and resolution independence, both available for generic proof agents.
+- open — `Infra/SecondChaos` (2): second-chaos limit existence and almost-every uniqueness, both available for generic proof agents.
+- open — `Setting/Linearised` (9): interval propagator existence/continuity, Schur adjoint, centring and frame/operator existence; chosen propagator data must not replace universal quantification.
+- open — `Main/TheoremOverlap` (1): accepted statement; proof remains for Phase 3.
+- open — `Main/TheoremProcess` (4): B03 corrections 1–5 above; no currently open B03 declaration is accepted.
+- open — `Main/Covariance` (4): basis existence, covariance positivity, HS defect and strict loss; B01's statement is accepted subject to universal data quantification.
+- open — `Main/TheoremMain` (3): TV formula, dichotomy and contiguity are accepted statements subject to universal data quantification; proofs remain.
+- open — `Estimates/Micro` (3): all three theorem statements need the B05 corrections above before proof.
+- open — `Estimates/Schatten` (1): accepted statement except universal `D`; the underlying propagator existence node is in `Setting/Linearised`.
+- open — `Estimates/Backward` (4): backward data existence and all three analytic nodes require the concrete `Pkernel` regularity and universal data quantification.
+- open — `Estimates/Mid` (2): explicit scale-table arithmetic and `lemma_mid` require the exponent bound and compact-shell-uniform formulation.
+- open — `Estimates/Sign` (2): explicit prediction construction and the `n≥n₀` sign estimate; the current chosen-data statement is not accepted.
+- open — `Variants/ZeroDensity` (9): all B11 corrections above; the accepted pieces are only `FlatProfile`, likelihood separation and `velocityScore`.
+- done — `Estimates/LimitsRemark` (0): both B10 proofs are accepted and use standard axioms only.
+
+No new statement batch will be submitted before the open review corrections are addressed and this checklist is pushed.
