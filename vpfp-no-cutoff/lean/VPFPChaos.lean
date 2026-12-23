@@ -6,6 +6,7 @@ public import VPFPChaos.Hierarchy.EnergyStatic
 public import VPFPChaos.Hierarchy.Flux
 public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
+public import VPFPChaos.Hierarchy.FrameShift
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement

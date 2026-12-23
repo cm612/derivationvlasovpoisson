@@ -341,3 +341,7 @@ The paper (L1000-1029) uses a Feynman-Kac function `u_j` that is smooth ("by reg
 Library (confirmed by `#check`): `VPFPChaos.regSol`, `VPFPChaos.forceReg`, `VPFPChaos.forceReg_lipschitz`, `regSol_isParticleSol`, `lt_lifetime_of_sep`, `solOf_eq_regSol`, `CoulombCutoff.hamFlow_measurePreserving`, `IsPeriodicConfig`, `domainConfig`, `IsForwardTest`, `IsForwardSol`, `configGen`, `wiener_osc_tail_uniform`, `oscSup`.
 Scratch: `Blueprint.genK`, `Blueprint.Stops.solAt`, `Blueprint.Endgame.survLaw`, `weak_timedep`.
 To confirm when proving: `Measure.map` for `revNoise`, Mathlib `convolution` API for `conv` (`ContDiff.convolution...` hypotheses for smoothness of `U * m` with `m` compactly supported smooth), `MeasurePreserving` composition lemmas, `measurePreserving_arrowProdEquivProdArrow`.
+
+## Correction (found by dot W1)
+
+`duality` needs `(hηp : IsPeriodicConfig I.geom N η)`; without it the statement is false on the torus (counterexample in `harness/orders/REPORT-W1.md`).

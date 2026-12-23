@@ -20,3 +20,10 @@ Read first: `CLAUDE.md` of the package, `harness/DECISIONS.md`, `harness/bluepri
 Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin/` (`dynkin_killed`, `stoppedSys_of_regProcess` in `Glue.lean`), the Brownian estimates in `Infra/Wiener/`, the flow in `Infra/ODE/`.
 
 **Report** in `harness/orders/REPORT-W1.md` after each file. Push each finished file; do not wait for the review.
+
+## 2026-12-23, answer to the report on 442b3ed
+
+* `Forward/Defs.lean`: accepted. It will be merged with the next batch.
+* `duality`: your counterexample is correct. Add `(hηp : IsPeriodicConfig I.geom N η)`; the two statements which use `duality` have it already.
+  Look also at `Pk_props`, `mollify_backward` and `Pk_small_off` for the same omission on the torus, and add periodicity only where it is needed.
+* Go on with item 2.
