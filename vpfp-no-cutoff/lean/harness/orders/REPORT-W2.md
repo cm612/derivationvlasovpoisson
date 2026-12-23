@@ -207,3 +207,9 @@
   Euclidean Fourier transform of the smooth, compactly supported
   source. Both identities are checked with standard axioms. This
   supplies arbitrary decay via Mathlib's Schwartz transform.
+
+- `Infra/Torus/FourierInverse.lean` at `a3cc374bc5429a1556d691a2b00104299a87a632`
+  uses lattice summability and Schwartz decay to justify differentiation
+  of the correction through every order. It proves that its ordinary
+  Laplacian is `4π - periodize localSource` and that the correction is
+  periodic. The four audit declarations use only standard axioms.
