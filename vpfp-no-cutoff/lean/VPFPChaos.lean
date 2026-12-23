@@ -1,5 +1,6 @@
 module
 
+public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Infra.Dynkin.Hitting
 public import VPFPChaos.Infra.Dynkin.Mesh
@@ -43,11 +44,13 @@ public import VPFPChaos.Infra.Wiener.Kolmogorov
 public import VPFPChaos.Infra.Wiener.Limit
 public import VPFPChaos.Infra.Wiener.MaxBound
 public import VPFPChaos.Infra.Wiener.Modification
+public import VPFPChaos.Limit.Estimates
 public import VPFPChaos.Limit.Field
 public import VPFPChaos.Limit.Gauss
 public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
 public import VPFPChaos.Limit.KernelLemma
+public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Norms
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Setting.Basic
