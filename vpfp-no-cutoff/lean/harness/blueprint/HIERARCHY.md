@@ -882,4 +882,8 @@ So in *this* blueprint any `p ≥ 9/2` works; `p = 256` is dictated by the exit 
 `ae_le_of_forall_setLIntegral_le_of_sigmaFinite`; `Measure.withDensity_rnDeriv_le`, `Measure.absolutelyContinuous_of_le`; `LocallyBoundedVariationOn.ae_differentiableWithinAt`;
 `ContDiffBump.convolution_tendsto_right`; `ENNReal.lintegral_mul_le_Lp_mul_Lq`, `ConvexOn.map_integral_le`, `MemLp.exists_hasCompactSupport_eLpNorm_sub_le`,
 `hasFDerivAt_integral_of_dominated_of_fderiv_le`, `measurePreserving_add_right`, `Measure.pi_map_piCongrLeft`, `Measurable.lintegral_prod_right'`, `Measure.measurable_of_measurable_coe`, `Real.add_one_le_exp`.
-Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's integral inequality (see LIMIT.md), monotonicity of `rnDeriv` under `≤` (derived from the lemma above), the bi-Lipschitz flow of a Lipschitz ODE (backward uniqueness; item O2 of `Infra/ODE`).
+Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's integral inequality (see LIMIT.md), monotonicity of `rnDeriv` under `≤` (derived from the lemma above), the antilipschitz bound of the flow of a Lipschitz ODE (`regSol_antilipschitz`, Gronwall run backwards between two existing solutions; item of `Infra/ODE/RegFlow`).
+
+## Addition for STOPS (orchestrator): the frame centred at any label
+
+`nuH_exchangeable` covers permutations that fix the first label. STOPS `dual_relabel` also needs, for every label `i`, that the law of the data in the frame centred at `i`, relabelled by a permutation sending the first label to `i`, is again `nuH`. Same computation (symmetry of the product law, the common marks `(Y, B_0)` do not move), 10-20 lines; belongs to group D.
