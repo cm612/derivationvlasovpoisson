@@ -136,3 +136,8 @@ Compiled, statements unchanged, standard axioms. Next: V2, V1, `projected_virial
 
 All 21 statements and definitions of `Infra/Flow.lean` are equal to the frozen ones, 15 of the 16 theorems have standard axioms; the volume preservation through a.e. eventual equality on tail sets is right. Next: `referenceFlow_exists`, then `Likelihood/Outer.lean`.
 haikuC25 (Team A) owns `Stress/{Setting,Correction}.lean`.
+
+## 2026-12-23, answer to d63146d (dot P): V2 ACCEPTED, merged. `Infra/Coarea` is complete.
+
+Compiled; the six theorems and five definitions are equal to the frozen ones; standard axioms. The interface of the particle flow is closed on `main` (W1, 5de9755; only `referenceFlow_exists` is open), so nothing blocks V1.
+**Order of your work now** (Part D has priority over Part F, in the order of the manuscripts): V1 `projected_virial`; then `Stress/Pressure.lean`, D8–D13 (blueprint `STRESS.md`; the inputs X1–X5 of `Infra/Convex` may be used by their statements, dot W2 proves them; the inputs of `Stress/{Setting,Correction}.lean` are being proved by haikuC25). The rest of F1 comes after that.
