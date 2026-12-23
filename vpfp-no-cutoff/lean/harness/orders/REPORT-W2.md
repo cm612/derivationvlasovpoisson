@@ -1,5 +1,33 @@
 # dot W2 report
 
+## 2026-12-23 — `66e3dbc2`, `b16f72bf`, `3a880bfb` — Part C extension complete
+
+- **PROVED**, `Stops/Potential.lean`: `potential_on_Aset` with the
+  now-frozen `2 ≤ N` hypothesis. `g_lower_bound` and
+  `potential_separated` are unchanged. All three: `#print axioms`
+  `[propext, Classical.choice, Quot.sound]`. Team A has merged group P.
+- **PROVED**, `Stops/Initial.lean`: `initial_discard`, `initial_speed`,
+  `initial_matching`, unchanged statements. All three: `#print axioms`
+  `[propext, Classical.choice, Quot.sound]`. The global exponential
+  velocity moment and bounded phase density give finite spatial Lp norms
+  by velocity Hölder. Spatial L2 and L3 with the symmetric ball kernel
+  give the exact pair and triple volume powers; L6 and the local
+  Coulomb majorant give a uniform mean for the row Chernoff estimate.
+- **PROVED**, `Endgame/KernelIntegrals.lean`: `shell_integral`,
+  `inner_integrals`. Both: `#print axioms`
+  `[propext, Classical.choice, Quot.sound]`. The two statements
+  use explicit parameters instead of `CompSetting` as ordered:
+  `0 < l0`, `0 ≤ κ`, `κ*T ≤ log 2`, `t ≤ T`, and
+  `2*I.c*l0 ≤ 1` only for `inner_integrals`. The constants come
+  before N and the time parameters. The shell uses (N_0=1\);
+  the inner bounds use (N_0=2\). The lifted torus has a summable
+  weight over cells, and only the mutual potential of the two
+  partner labels costs the extra (N^{1/256}\).
+- Next: Part D, `RepulsiveChaos/Infra/Convex/*`. Proof modules use
+  `RepulsiveChaos.ConvexProof` so that the frozen interfaces can remain
+  untouched until Team A links the checked proofs.
+
+
 ## 2026-12-23 — `190660ff` — Part C stop potential
 
 - **PROVED**, `VPFPChaos/Stops/Potential.lean`: `g_lower_bound` and
