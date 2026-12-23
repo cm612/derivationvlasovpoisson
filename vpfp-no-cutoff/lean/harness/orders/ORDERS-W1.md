@@ -82,3 +82,14 @@ Then Part D `Infra/Flow`. Not yours, written by Team A now: groups Q, R, X, A an
 ### 2026-12-23: group E merged
 
 `Stops/Repulsion.lean` (`energy_exit_prob`, `repulsion_no_explosion`) is checked and merged. Go on with `Stops/Lifetime.lean` (T2, T3), then Part D `RepulsiveChaos/Infra/Flow/*`.
+
+### 2026-12-23: Lifetime merged; new Part C work, which has priority over Part D
+
+`Stops/Lifetime.lean` is checked and merged, and so are your first files in `RepulsiveChaos/Infra/Flow` (`Core`, `Regular`). Very good work. The manuscripts are done in order, so please come back to Part C now; leave Infra/Flow at its last commit.
+You own from now on (new files): `VPFPChaos/Stops/{ExitRepulsive,Total,Original,OriginalPair}.lean`.
+
+1. `Stops/ExitRepulsive.lean`: `exit_R_repulsive` (`harness/blueprint/lean/Stops.lean`, section `firstApproach`). Tools: `Stops/ExitTools.lean`, `Stops/ExitClock.lean` (the same two-particle integral), `Stops/Potential.lean`, `rd_move` in `Stops/Mesh.lean`. Check the claimed exponent: for `ε = 1` the weight has no loss, and `N² √L r_*^{d_0-1}` with `d_0 - 1 = 509/256` is `N^{2 - 509/256}` up to logarithms, which is **not** small by itself; the gain must come from `e^{-c'a/r}` with `a/r ≥ cL²`. So keep that factor.
+2. `Stops/Total.lean`: `exit_total`. `exit_V`, `exit_M`, `exit_Q` are being written by Team A (`Stops/ExitV.lean`, `ExitM.lean`, `ExitQ.lean`) and `exit_R_attractive` as well: use the propositions `ExitRAttractiveStatement`, `ExitTotalStatement` in `Stops/TotalStatement.lean` (new, on `main`), and state V, M, Q in the same way as hypotheses if they are not yet on `main`.
+   Result: `exit_total_of (h… ) : ExitTotalStatement I`.
+3. `Stops/Original.lean`: T4, `stop_in_original_variables` in the form `… (htot : ExitTotalStatement I) …` with otherwise the blueprint statement (`StopExtras` included). Read STOPS.md, section T4. Your `Lifetime.lean` gives `zetaFull`.
+4. `Stops/OriginalPair.lean`: T5, `FluxBound` and `DynkinPair` for this stop (STOPS.md, section T5), as soon as `VPFPChaos/Endgame/Setting.lean` is on `main`; then `stop_exists` (ENDGAME E1).
