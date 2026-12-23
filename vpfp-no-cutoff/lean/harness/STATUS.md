@@ -78,3 +78,4 @@
 | FORWARD item 7 (F7, F8) | `Pk_small_off`, `Phi_eq_solAt`, definition `solAt` (dot W1) | `Forward/SmallOff.lean` | PROVED, standard axioms |
 | ENDGAME `eq:thin` | `thin_inequality`, `thin_exp_bound` (dot W2) | `Endgame/Thin.lean` | PROVED, standard axioms |
 | ENDGAME E8 (part) | `occ_value_star_bound`: first of the three weighted bounds of `OccStar` (dot W2) | `Occupation/ValueBound.lean` | PROVED, standard axioms |
+| LIMIT R2 | `lip_bound`: `‖E_t(x) − E_t(y)‖ ≤ C t^{-9/512}‖x − y‖` (paper `eq:lip`) | `Limit/LipBound.lean` | PROVED, standard axioms |
