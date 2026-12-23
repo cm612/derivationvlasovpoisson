@@ -1,5 +1,20 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: killed semigroup and convex cutoff (this commit)
+
+**PROVED:** `VPFPChaos/Forward/Semigroup.lean`, `Pk_props` (F1), `exists_cutoff` (F6); exact blueprint statements, no new hypotheses. Public helper `Pk_integrand_continuous_noise` establishes continuity in the noise for continuous input and killing rate, useful in duality. The uniform spatial Lipschitz constant is `(Lψ + B*j*Lη*t) * exp((1+L)*t)`. Joint continuity uses a clamped regularised path on a compact time interval, its continuous parametric primitive, then dominated convergence on the product Wiener probability. The cutoff is the primitive of `smoothTransition ((y-δ)/δ)`, so `φ'∈[0,1]`, `φ''≥0`, `φ=0` on `y≤δ` and `y-2δ≤φ(y)≤y` for nonnegative arguments. No statement modification, approximation of the flow derivative, sorry, or heartbeat override.
+
+`Pk_props` as stated does not assert periodicity, so does not need periodicity hypotheses. The separate periodicity lemma will use periodic input and killing rate with flow equivariance in the unfolding/duality steps.
+
+Direct Lean check passed without diagnostics; canonical target build passed (6832 jobs).
+```
+'VPFPChaos.Pk_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.exists_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_integrand_continuous_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** next `Phi_measurePreserving`, `Phi_reverse` (item 6).
+
 ## 2026-12-23 — dot W1: mollify the backward equation (this commit; base main d8972f1)
 
 **PROVED:** `VPFPChaos/Forward/Mollify.lean`, `VPFPChaos.mollify_backward` (F5).
