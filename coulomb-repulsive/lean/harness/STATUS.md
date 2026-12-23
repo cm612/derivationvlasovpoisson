@@ -27,3 +27,4 @@
 | LONG | `convex_shell_time` (time of a convex function in a shell) | `Long/{ConvexShellProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
 | D8 (part) | translation of tests, exchange of integrals for the smeared action | `Stress/Pressure/Translate.lean` | PROVED (dot P), standard axioms |
 | A02 | `characteristic_visit`: time spent close together by two reference paths | `Likelihood/{VisitProof,Average}.lean` | PROVED (haikuC23), standard axioms |
+| A05 (part) | regularity of flow and score, rows of the middle kernel | `Likelihood/Outer/{Regularity,MiddleKernel}.lean` | PROVED (dot W1), standard axioms |
