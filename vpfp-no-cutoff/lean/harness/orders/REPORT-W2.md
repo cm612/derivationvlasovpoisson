@@ -1,5 +1,13 @@
 # dot W2 report
 
+## 2026-12-23 — E8 occupation costs
+
+- `fbcf4946`, `Endgame/Close.lean`: exposed the existing shell-crossing integrand and added a reusable Markov bound and the summation of pair-reaching probabilities. This reuses the pathwise crossing, including a first hit at the global stop.
+- `c5291d9d`, `Endgame/Inner.lean`: factored the diagonal/off-diagonal count and proved its integrated version by joint measurability and Tonelli. No change to the uniform E3 conclusion.
+- `74fca104`, `Endgame/Integrand.lean`: exposed the already checked integrability of the instantaneous inner-cost observable.
+- **PROVED** `3b3278b6`, `Endgame/Note.lean`: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`. Exact blueprint conclusions, with no extra hypotheses. Audit for all three (including their helpers): `[propext, Classical.choice, Quot.sound]`; no heartbeat override. The improved shell occupation bounds the hitting cost; the integrated diagonal terms use pair occupation, while off-diagonal terms use the E3 triple estimate. The generic Gronwall step now yields exponent `2/3`.
+- Next: final E8 assembly `path_bound_part` with the checked good stop for both signs, then Part D.
+
 ## 2026-12-23 — `b2ca9a5d` — E5 complete
 
 - **PROVED**, `Endgame/CalA.lean`: `calA_bound`, with the exact blueprint conclusion and no extra hypotheses; the comparison facts are taken directly from `Endgame/Comparison.lean`.
