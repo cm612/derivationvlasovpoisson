@@ -213,13 +213,14 @@ noncomputable def midResidualL1 {N : ℕ} (T : ℝ) (f : ℝ → Phase → ℝ)
 /-! ## Lemma 8 -/
 
 /-- Lemma 8 (`lem:mid`) of `Coulomb-subcritical-rev1.tex`, TeX 1001–1028.
-The scale data include every smallness relation of `eq:mid0`–`eq:mid3`.
+The scale data include every smallness relation of `eq:mid0`–`eq:mid3`,
+together with the shell exponent condition `sc.d ≤ 2 - α`.
 The conclusion constructs a symmetric correction with `‖P_r^*‖∞ ≪ 1`,
 the stated first-moment bound, and the transport bound with one fixed
 positive margin `σ`. -/
 theorem lemma_mid {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hα2 : α ≤ 2) (hf : StrongProfile α T f)
-    (sc : MidScaleData) (χ : ℝ → ℝ) (hχ : SmoothCutoff χ)
+    (sc : MidScaleData) (hd : sc.d ≤ 2 - α) (χ : ℝ → ℝ) (hχ : SmoothCutoff χ)
     (S : (N : ℕ) → ℝ → Config N → Config N)
     (hS : ∀ N, IsRieszParticleFlow α (S N)) :
     ∃ P : (N : ℕ) → ConfigObservable N,
