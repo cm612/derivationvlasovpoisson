@@ -358,3 +358,9 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6636 jobs).
 'RepulsiveChaos.cube_det_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RepulsiveChaos.projected_stress_facts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot W1: A04 verified (outermost test)
+
+`Likelihood/Outer/A04.lean` is finished and `outermost_test` in the frozen interface refers to its proof. Exactly the exterior physical force vanishes inside the averaging ball, is dominated by the Coulomb force, and has square majorant $16(\tau+|x|)^{-4}$. Integrating with the bounded spatial marginal gives uniform absolute row and $O(1/\tau)$ square row bounds after centering. Schur and the checked GLZ moment theorem prove the stated confidence bound: choose $q=2ap$; $q\tau\ge1$ and $q\le N\tau^2$ once $N\ge(2a)^2$. The threshold constant is chosen before confidence $a$, as required, and the remaining $N_0$ may depend on $a$.
+
+Pinned `lake build RepulsiveChaos.Likelihood.Outer`: successful (6808 jobs), `#print axioms RepulsiveChaos.outermost_test` and `outermost_test_proof`: only `[propext, Classical.choice, Quot.sound]`. All 6 frozen Outer statements unchanged. A04 proof file contains no sorry; five pre-existing open nodes A05–A08 remain in the interface. Next A05.
