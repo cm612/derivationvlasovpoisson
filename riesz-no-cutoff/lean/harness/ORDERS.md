@@ -301,3 +301,14 @@ and your orders stay in this file. Read that list once; do not merge branches `d
 
 `∫ z, A z + C` means `∫ z, (A z + C)` in Lean. With `C` a constant and an infinite measure the value is `0` by default, so the statement is wrong without looking wrong. We found two in our own blueprint.
 Run `vpfp-no-cutoff/lean/harness/scripts/scan_integrals.lean.txt` (usage in its header) on `RieszChaos` before Gate 2a, check every hit, and list the hits with your verdict in the report.
+
+## 2026-12-23, the two B09 findings and the exhausted auditors
+
+Both findings are correct, were already in your report at `d4946e8`, and are covered by the orders: no new task.
+- `PredictionData` contradictory at `N = 1`: it disappears with the explicit recursive prediction of **R4**. Until then nothing may use `PredictionData` (R1-fix 4).
+- No block family with `r > 0` at `N = 0` (and `N = 1`): `lemma_sign` is stated for `N ≥ n₀` with `n₀ ≥ 3`, or `n₀` large enough for the number of disjoint blocks used. The families are then indexed by such `N` only, not by all `N : ℕ`
+  (for example `(N : ℕ) → n₀ ≤ N → Fin r → SignBlock N`). Prove that the type is inhabited for all large `N`, for every fixed `r`.
+Keep both counterexamples as `example`s in a file outside the library (`harness/blueprint/`): the corrected definitions must be tested against them.
+
+Do not wait for the auditors and do not restart them now. Start a fresh audit, by somebody who wrote none of the statements, only in R5. The order of work is unchanged: **R1-fix 1 first**, then R2, R3, R4, R5, STOP 2.
+Push after each batch: the last commit visible here is `d4946e8`.

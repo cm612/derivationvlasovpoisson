@@ -50,3 +50,8 @@ If an item needs `CompSetting` or anything from `Stops` which is not in the libr
 
 The oddness of `K` (and the evenness of `g`) off the periods, for every `Interaction`, is now needed by the hierarchy as well. Team A proves it in `Setting/Oddness.lean` (`g_neg`, `K_neg`; statements in `harness/blueprint/lean/Yineq.lean`).
 Remove it from your list, do not start it. When it is merged, use it to discharge the column hypothesis of `force_decomposition` as a corollary `force_decomposition'`. If you already have a proof, push it now and say so in your report.
+
+### 2026-12-23: thinning and the first occupation bound merged; `K_neg` available
+
+`Endgame/Thin.lean` and `Occupation/ValueBound.lean` are checked and merged. `g_neg` and `K_neg` are on `main` in `Setting/Oddness.lean`: write `force_decomposition'` now (short), then the gradient and generator bounds of `OccStar`,
+then `occStar_holds`, then the torus potential.

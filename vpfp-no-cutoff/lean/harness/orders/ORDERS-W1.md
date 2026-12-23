@@ -47,3 +47,7 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 ### 2026-12-23: item 6 merged
 
 `Forward/Liouville.lean` and `Forward/Unfold.lean` are checked and merged (statements identical to the blueprint). Go on with items 7 and 8.
+
+### 2026-12-23: item 7 merged
+
+`Forward/SmallOff.lean` is checked and merged. Your definition of `solAt` becomes the library definition; STOPS will import it. Go on with item 8 (`duality`, then the rest of F).
