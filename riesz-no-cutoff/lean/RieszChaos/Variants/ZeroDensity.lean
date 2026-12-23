@@ -46,7 +46,7 @@ structure FlatProfile (α T : ℝ) (f : ℝ → Phase → ℝ) : Prop where
 
 /-- **Non-vacuity node (flat profiles).**  Gaussian data and the smooth
 compactly supported example of TeX 2058–2061 satisfy `FlatProfile`. -/
-theorem exists_flatProfile (α : ℝ) (hα : IsRieszExponent α) :
+theorem exists_flatProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
     ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ FlatProfile α T f := by
   sorry
 

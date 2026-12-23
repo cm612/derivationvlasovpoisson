@@ -14,3 +14,10 @@
   not a weakening. All other hypothesis structures were checked for elements;
   constructive witnesses were added for the Vlasov, propagator, centring,
   Schatten, covariance and second-chaos predicates as appropriate.
+
+## D2 — Local profile existence is restricted to `1 < α ≤ 2`
+
+- **Before:** `exists_baseProfile`, `exists_strongProfile` and `exists_flatProfile` accepted any `IsRieszExponent α`, asserting local existence for all `1 < α < 3`.
+- **Review:** for `α > 2` the field loses `α - 2` derivatives and no suitable local smooth-space theory is available here.
+- **Now:** all three existence statements require `1 < α ≤ 2`. `exists_baseProfile` is derived from `exists_strongProfile` via `StrongProfile.toBaseProfile`; only the strong and flat examples remain open proof nodes.
+- **Effect:** no headline theorem loses any case, since every use lies in the restricted range.
