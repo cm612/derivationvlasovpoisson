@@ -1,6 +1,9 @@
 # dot W2 report
 
 ## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
+ 
+- **PROVED** at `2293c98c`: `Endgame.shell_crossing_interval`, the continuous-radius crossing from 2b to b. Axiom audit: `[propext, Classical.choice, Quot.sound]`. The subsequent pathwise cost can use the Lipschitz bound on the distance to the period lattice rather than differentiating that distance.
+
 
 - **PROVED**, `Endgame/Close.lean`: `Endgame.initial_pair_close` with
   the given `CompSetting` statement and explicit parameters. Its raw
