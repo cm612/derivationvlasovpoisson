@@ -122,6 +122,7 @@ public import VPFPChaos.Limit.Marginals
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
+public import VPFPChaos.Limit.ProbIsBDual
 public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.TransBound
