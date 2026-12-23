@@ -71,6 +71,7 @@ public import VPFPChaos.Infra.Wiener.Kolmogorov
 public import VPFPChaos.Infra.Wiener.Limit
 public import VPFPChaos.Infra.Wiener.MaxBound
 public import VPFPChaos.Infra.Wiener.Modification
+public import VPFPChaos.Limit.Duhamel
 public import VPFPChaos.Limit.Estimates
 public import VPFPChaos.Limit.Field
 public import VPFPChaos.Limit.Gauss

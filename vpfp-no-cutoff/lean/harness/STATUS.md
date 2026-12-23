@@ -51,3 +51,4 @@
 | ENDGAME E5 (part) | `gronwall_source`, `exponents` (dot W2) | `Endgame/Arith.lean` | PROVED, standard axioms |
 | ENDGAME E4 (part) | `deleted_columns` (dot W2) | `Endgame/Columns.lean` | PROVED, standard axioms |
 | HIERARCHY D2 (top) | `hier_weak_ineq_top` (weak inequality for `k = N`; added `2 ≤ N`, `0 ≤ M`) | `Hierarchy/WeakTop.lean` | PROVED, standard axioms |
+| Limit D1 | the Duhamel map: measurability, periodicity, `duhamel_estimate` and the bounds for differences of solutions | `Limit/Duhamel.lean` | PROVED, standard axioms |
