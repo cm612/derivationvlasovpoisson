@@ -398,3 +398,7 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6638 jobs).
 'RepulsiveChaos.pressure_raw_zero_far' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_entry_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot W1: A05 regularity infrastructure
+
+Verified `Likelihood/Outer/Regularity.lean` contains genuine jointly continuous spatial derivative of clamped field, equality of an arbitrary padded reference flow with frozen global extension, joint C³ score, joint C¹ characteristic map, derivative in initial velocity of phase bounded by $e^{K(r-s)}$ and derivative of position bounded by $(r-s)e^{K(r-s)}$. No strengthened data/flow hypotheses. All six helpers standard axioms. The public A05 statement is not yet closed.
