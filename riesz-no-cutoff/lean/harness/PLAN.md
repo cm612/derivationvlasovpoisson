@@ -23,10 +23,12 @@ the bibliography.
   Dependency resolution is bootstrap-only; no later `lake update`.
 * Only Mathlib and the local `coulomb_cutoff` dependency are allowed. Import
   candidates are restricted to `CoulombCutoff.Setting` and
-  `CoulombCutoff.Infra`; no `Short` or `Long` import, direct or transitive.
-  Every candidate name must be elaborated against the package-local pin during
-  Phase 2. Names below are source-located planning candidates, not yet claims
-  that the final statements elaborate.
+  `CoulombCutoff.Infra`; do not use results of `Short` or `Long` directly.
+  By the Gate 1 orders, `Infra/Fluct/{HilbertCLT,IidCLT,GaussianProcess,Sobolev}`
+  may be imported even though their dependency chain reaches the now-frozen
+  `Short`. Every candidate name must be elaborated against the package-local
+  pin during Phase 2. Names below are source-located planning candidates, not
+  yet claims that the final statements elaborate.
 * `RieszChaos.Setting.Prelude`: `Pos = EuclideanSpace ℝ (Fin 3)`,
   `Phase = Pos × Pos`, configurations, `α : ℝ`, and
   `rieszKernel α x = x / ‖x‖^(1+α)` away from zero, with the explicit total
@@ -124,11 +126,10 @@ and shell estimates → `lem:mid`/`lem:sign` → `lem:micro` →
 * **Lean:** `theorem_process` in `Main/TheoremProcess.lean`; stopping removal,
   finite-time CLT and path tightness are separate nodes.
 * **Available:** Mathlib `TendstoInDistribution`, Gaussian and product-measure
-  API; clean Part A `Infra/Fluct/Tightness.lean` and
-  `Infra/Fluct/GaussianProcessAux.lean`. **Must build:** `I_2`, multiple-Wiener
+  API; Part A `Infra/Fluct/{Tightness,GaussianProcessAux,HilbertCLT,IidCLT,GaussianProcess,Sobolev}.lean`
+  under the Gate 1 import permission. **Must build:** `I_2`, multiple-Wiener
   CLT, joint empirical/likelihood limit, stopping removal and scalar term.
-  Part A `HilbertCLT`, `IidCLT`, `GaussianProcess`, and `Sobolev` are excluded
-  because their import chain reaches `CoulombCutoff.Short`.
+  No result of `Short` or `Long` may be used directly.
 * **Risk H:** process topology, common-noise coupling, double limits
   `N→∞`, `R↓0`, `M→∞`, and cited Dynkin–Mandelbaum result absent from Mathlib.
 
@@ -197,9 +198,10 @@ and shell estimates → `lem:mid`/`lem:sign` → `lem:micro` →
   `MomentInequalities.lean`, `Potential/Schur.lean`, `Flow/Variation.lean`.
   **Must build:** trace-log derivative, kernel integration by parts, exact
   remainder definition and its uniform estimate.
-* **Risk H:** TeX 539 has a likely extra `−E_s(x_i)` in `eq:three`, and TeX 520
-  binds `s` in both an outer and inner supremum. Both require statement issues,
-  not silent correction.
+* **Risk H:** the extra `−E_s(x_i)` in `eq:three` must be derived from the
+  force sum's `N−1` terms and its mean must be shown to vanish by centring.
+  The uniform error statement fixes `s` by its outer supremum and quantifies
+  only `t` in the inner supremum.
 
 ### B08 — `lem:mid`, Lemma 8, TeX 1012–1028
 
@@ -459,9 +461,10 @@ literature discussion:
    laws, density/TV/affinity formulas, `I_2`, multiple-Wiener CLT and common
    noise coupling. Bogachev and Dynkin–Mandelbaum are cited at 694 and 631 but
    their required special cases must be proved.
-4. **Process limits:** clean Hilbert CLT/Gaussian-process path construction and
-   Brownian laws on continuous paths. The useful Part A modules with a `Short`
-   import in their transitive closure cannot be used.
+4. **Process limits:** quadratic-Gaussian process path construction and
+   Brownian laws on continuous paths. The Gate 1 orders permit Part A's four
+   `Infra.Fluct` CLT/process modules; use only their general statements, never
+   a result of `Short` or `Long` directly.
 5. **Prediction/graph machinery:** velocity-dependent curl flows, iterated
    path derivatives, cofactor inversion, forest Jacobians and moment bounds.
 6. **Growing-dimensional information theory:** the specialised Gaussian
@@ -471,14 +474,13 @@ literature discussion:
 
 ## 6. Statement issues and paper gaps to carry to Phase 2
 
-* **SI-1 (`eq:three`, TeX 535–546):** `L_{ik}` is already defined as
-  `K(x_i−x_k)−E_s(x_i)`, yet the repeated-pair sum uses `L_{ij}−E_s(x_i)`.
-  The following mean identity appears to require `L_{ij}` alone. Derive the
-  identity independently; if confirmed, report the extra field as a TeX typo
-  and record the correction in `DEVLOG.md`.
-* **SI-2 (`lem:backward`, TeX 520):** `sup_s ‖sup_{s≤t≤T}…‖` has a shadowed
-  time variable. Phase 2 must write the intended uniform bound explicitly and
-  flag it for chief review.
+* **SI-1 (resolved; `eq:three`, TeX 535–546):** the TeX is correct. Since the
+  force sum has `N−1` terms, its discrepancy contains an additional `−E_s/N`;
+  in the repeated-pair sum this supplies the printed `−E_s(x_i)`. Its mean
+  against `g_ij` vanishes because `P` is centred in `j`.
+* **SI-2 (resolved; `lem:backward`, TeX 520):** the TeX is correct. Formalise
+  the explicit uniform statement: for every `η>0`, eventually in `N`, for all
+  `s∈[0,T]`, the `G_s`-expectation of `sup_{t∈[s,T]} |E_{s,t}|` is at most `η`.
 * **SI-3 (`lem:micro`, 396–417):** time dependence, regularity and “bounded”
   correction are implicit. Do not guess a weaker meaning to make proofs pass.
 * **SI-4 (`lem:mid`, 987–1028):** forward references and inherited scale
@@ -500,11 +502,10 @@ literature discussion:
   bounds, but they are not the direct substitution/max values claimed by the
   prose. Rederive every cell and log the table imprecision; there is no sign
   error and no need to weaken `lem:mid`.
-* **SI-10 (regularity derivations, especially 1060–1225):** repeated variation,
-  Taylor and integration-by-parts steps need regularity of characteristics and
-  fields beyond a bare invocation of Lipschitz continuity. Derive the required
-  bounds from the Vlasov/profile hypotheses or report a genuine gap; never add
-  a convenient derivative hypothesis silently.
+* **SI-10 (regularity derivations, especially 1060–1225):** as confirmed by
+  the Gate 1 orders, uniform Schwartz regularity in `eq:base` yields bounded
+  derivatives of the field and characteristics. Derive the required bounds;
+  no additional regularity hypothesis is permitted.
 * **SI-11 (Section 8 proof obligations):** the spatial tensor identity at
   3073–3076 needs a full distribution or direct-cutoff proof, and continuity
   of `s↦I_s`/`β` needs a dominated-convergence argument from the smoothness

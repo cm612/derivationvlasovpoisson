@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Basic
+public import RieszChaos.Infra.TV
 
 /-!
 # Riesz chaos
