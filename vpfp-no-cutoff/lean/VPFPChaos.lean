@@ -202,6 +202,7 @@ public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
 public import VPFPChaos.Stops.Original
+public import VPFPChaos.Stops.OriginalPair
 public import VPFPChaos.Stops.PairGen
 public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions

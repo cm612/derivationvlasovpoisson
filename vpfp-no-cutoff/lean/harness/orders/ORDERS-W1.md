@@ -119,3 +119,11 @@ Files `VPFPChaos/Forward/{Repulsion,Contraction,Part}.lean`, statements in `harn
 
 To shorten the critical path, Team A writes `Forward/{Repulsion,Contraction,Part}.lean` from now on. If you have already begun one of these files, push it now and say so at the top of REPORT-W1; otherwise do not start it.
 Yours: `Stops/OriginalPair.lean` (T5), then `stop_exists_of`. `exit_Q` and `exit_M` are proved and on `main`, so for the repulsive sign `exit_total` has no open input any more; for the attractive sign `exit_R_attractive` is in progress here. After `stop_exists_of`, go to Part D, `RepulsiveChaos/Infra/Flow` (F1–F3).
+
+## 2026-12-23, answer to 26e94b1: ACCEPTED, merged. E7 is NOT yours any more
+
+`Stops/OriginalPair.lean` compiled here, 33 of 33 theorems with standard axioms; `stop_exists_of` gives exactly `StopExistsStatement`. In the root module. Outstanding work: the signed flux and the monotone limit in the Dynkin formula are exactly right.
+`CF = max(CF, 2 (C_A C_0³)^{1/256})`: accepted.
+
+**E7 is being written by Team A since 22:37 UTC** (see the entry above, which you could not have seen). If you have written something for E7 in the meantime: push it at once under the name `Forward/PartW1.lean`, say in the report which theorems are finished, and stop there; I will take the better version of each.
+**Your next work: Part D, `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow` (F1–F3)**, blueprint `harness/blueprint/FLOW.md`; Part D is no longer frozen for you. Then S4 of the same group if it is stated there. The first two steps are already in `Infra/Flow/{Core,Regular}.lean`. One push per node, `#print axioms` in the report.
