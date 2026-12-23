@@ -25,7 +25,7 @@ Auxiliary to `second_moment_coeff_one_colouring` and `second_moment_sums_one_col
 * `H_{h^τ}` (`PairEnv.HDh`, L1405-1407, `D = h^τ`), the Bernstein bound on its sampled rows
   (`secmom_HDh_rows`, L1411-1412; from `hrow_bernstein_rows` and `SecondMomentLeafAux`) and the
   velocity coefficient bound for one prescribed omission (`secmom_vel_sq_omission`, L1384-1404;
-  conditional Bernstein `smla_bernstein_cond` given the sorried leaf `smla_vel_mean_sq`).
+  conditional Bernstein `smla_bernstein_cond` with the mean bound `smla_vel_mean_sq`).
 
 Differs from the paper: the union over omissions is made over all `G` with
 `|Gᶜ| ≤ C L^{κ/16} p` (the paper: `≤ C_A p`); the size of the omission of a maximal row-good set
@@ -522,8 +522,8 @@ supremum, off the diagonal `eq:glz` at order `q = L^{a+2κ}`, exception `e^{-q}`
 (`I ∩ K' = ∅`), the `min(|a(z_i)|², L)`, `i ∈ I`, are independent with values in `[0, L]`;
 Bernstein at the same order gives `∑_{i∈I} min(|a(z_i)|², L) ≼ 1/m + L^{1+a+2κ} ≲ 1/m`
 (`1 + a + 2κ < e`), exception `e^{-c p L^{2κ}} ≤ e^{-p L^{κ/8}}`.
-Lean route: the mean bound `N ∫ |a|² dμ ≼ L^σ/m` outside `e^{-2 p L^{κ/8}}` is the sorried leaf
-`smla_vel_mean_sq` (risk H: `eq:glz`, the field comparison); Bernstein conditional on `K'` is
+Lean route: the mean bound `N ∫ |a|² dμ ≼ L^σ/m` outside `e^{-2 p L^{κ/8}}` is
+`smla_vel_mean_sq` (`eq:glz` and the field comparison); Bernstein conditional on `K'` is
 `smla_bernstein_cond`. -/
 theorem secmom_vel_sq_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,

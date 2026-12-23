@@ -57,3 +57,30 @@ Further orders for Phase 2.
    parts: Gate 2a (sections 1-4 of the paper) and Gate 2b (sections 5-8). After the approval of 2a, start
    the proofs of section 2 of the paper while you write 2b.
 6. In the audit, the auditor sees only the TeX and the Lean statements, not your comments.
+
+## 2026-12-23, early review of Phase 2 (your commits up to a448a93). URGENT: one definition is empty
+
+I read `Setting/Prelude`, `Setting/ParticleFlow`, `Setting/Profile` and `Main/TheoremOverlap`. The structure
+of `theorem_overlap` (hypotheses, order of quantifiers, laws, distance, N = 0) is correct and accepted.
+`IsRieszParticleFlow` is accepted.
+
+**Error to correct first.** In Mathlib the smoothness exponent lives in `WithTop ℕ∞`, and there `⊤` is `ω`:
+`ContDiff ℝ ⊤ f` means that `f` is real-ANALYTIC. Smooth is `ContDiff ℝ (⊤ : ℕ∞) f`, that is `ContDiff ℝ ∞ f`
+with `open scoped ContDiff`. Consequences:
+
+* `SmoothCutoff χ` (Prelude.lean:218) has no element: an analytic function on `(0, ∞)` which is 1 on `[0,1]`
+  is 1 everywhere, but `χ 2 = 0`. I proved `SmoothCutoff χ → False` in Lean. Everything stated with it is
+  vacuous.
+* `UniformSchwartz.contDiff` (Profile.lean:148) restricts the theorems to analytic solutions. The paper has
+  uniformly Schwartz solutions.
+
+Orders:
+1. Replace `⊤` by `(⊤ : ℕ∞)` at Prelude.lean:218 and Profile.lean:148, 217, 227, and search all modules
+   for `ContDiff… ⊤`, `iteratedFDeriv` orders and `ContMDiff` with the same question.
+2. New rule for every structure or predicate which occurs as a hypothesis: a lemma that it has an element,
+   in the file of the definition (`exists_smoothCutoff` now; for `BaseProfile` and `StrongProfile` the example
+   of TeX L123-126 is a node of its own, `sorry` allowed until Phase 3). An audit report without this check
+   is not complete. Your eight audits did not find this error: tell the auditor to try to CONSTRUCT an
+   element of each hypothesis.
+3. The same check for the parameters: no hypothesis `∀ N, …` which fails only at N = 0 or N = 1.
+4. Report the correction in REPORTS.md. Then continue with B03 and B01 as planned.

@@ -14,7 +14,7 @@ Realises step 8 of the proof of rev4 Theorem 1 (node A.S2.15): superadditivity o
 entropy on `⌊N/k⌋` disjoint blocks, exchangeability of `F_N` and Pinsker's inequality give
 `eq:tv`; the arithmetic is `√(k p / N) = √k N^{-43/100}`.
 
-Black boxes used (sorry'd, separate nodes): `klDiv_marginal_mul_le` (A.I6.9),
+Results used, proved in other files: `klDiv_marginal_mul_le` (A.I6.9),
 `law_exchangeable` (A.I6.10) and `vp_bounds_holds` (A.S2.1; only for `∫ f_t = 1`).
 
 Differs from the paper (D2, Q7): `tvDist` is the full `L¹` mass `|μ - ν|(univ)`, the paper's "total variation" (same

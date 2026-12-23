@@ -262,3 +262,9 @@
 | 2026-12-23 | B.I7 (Fournier-Guillin, W1, d = 6) | fournierGuillin_W1 | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged (dual form, dyadic shells and cells) | Infra/Fluct/FournierGuillin.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_cluster_lower, sharp_cluster_pair | L1 (haiku) | 1 | PROVED, standard axioms | SharpnessCluster.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_glue | L1 (haiku) | 1 | PROVED: statement of trajectory_cluster_events from SharpClusterLower, SharpClusterPair, SharpDeterministic, SharpRemMean | SharpnessGlue.lean |
+| 2026-12-23 | B.6.7 (sharpness) | sharp_rem_mean | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | SharpnessMean.lean |
+| 2026-12-23 | B.1 (non-vacuity) | long_hypotheses_satisfiable | orchestrator (L0) | 1 | PROVED, standard axioms; new statement, asked for by the final audit | Long/NonVacuity.lean |
+| 2026-12-23 | B.6.7 | sharp_deterministic | haiku8 | 1 | PROVED, standard axioms | Long/S6Visits/SharpnessDet.lean |
+| 2026-12-23 | B.6.7 | trajectory_cluster_events | orchestrator (L0) | 1 | PROVED from sharp_glue and its four parts; LAST open lemma of Part A; full build and both axiom audits pass | Long/S6Visits/Sharpness.lean |
+| 2026-12-23 | B.1.15 | aemeasurable_wasserstein1_pathEmpirical | haikuA10 | 1 | PROVED, standard axioms; addition of the final audit | Long/S1Intro/Remark9Measurable.lean |
+| 2026-12-23 | B.1.3 | remark2ii_general | haikuA10 | 1 | PROVED, standard axioms; addition of the final audit | Long/S1Intro/Remark2iiGeneral.lean |

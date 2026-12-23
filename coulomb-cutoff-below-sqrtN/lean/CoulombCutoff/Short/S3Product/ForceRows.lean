@@ -21,7 +21,7 @@ The paper's "max over `i`" costs a union bound over `N` labels, absorbed by taki
 (Q16: stated for `A` as in the paper, so `N₀` is chosen after enlarging `A` internally).
 
 Route: the paper's Bernstein is proved here as `row_bernstein_nonneg` (conditioning on the centre by
-`pi_centre_le`), so `bernstein_row_conditional` (Infra/Probability/BernsteinRow.lean, still `sorry`)
+`pi_centre_le`), so `bernstein_row_conditional` (Infra/Probability/BernsteinRow.lean)
 is not used. This file also holds the shared analytic infrastructure of A.S3.3-A.S3.6: radial
 integrals of `|K_ε|`, integrals against `f_t dz` (`lintegral_slice_le`), conditioning on the
 centre (`pi_centre_le`, `lintegral_pi_centre`), and the conditional Bernstein bounds

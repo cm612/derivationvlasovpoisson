@@ -22,8 +22,7 @@ The top module of Stage B: the theorems `long_main_holds` (Theorem 1), `visits_h
 The assemblies are `long_main_of_pieces` (`Long/S1Intro/Vacuum.lean`, §2.3 and B.1.8),
 `visits_of_pieces` (`Long/S6Visits/Assembly.lean`, §6.1), `fluct_of_pieces`
 (`Long/S7Fluct/Convergence.lean`, §7), `log_correction_of_pieces` (`Long/S4Pair/Assembly.lean`,
-§§3-4) and `paths_of_section5` (`Long/S5Paths/ProofPaths.lean`, §5). No `sorry` is written here:
-the remaining ones are at the pieces.
+§§3-4) and `paths_of_section5` (`Long/S5Paths/ProofPaths.lean`, §5). All pieces are proved.
 
 Main declarations: `log_correction_holds`, `paths_holds`, `long_main_holds`, `visits_holds`,
 `fluct_holds`.

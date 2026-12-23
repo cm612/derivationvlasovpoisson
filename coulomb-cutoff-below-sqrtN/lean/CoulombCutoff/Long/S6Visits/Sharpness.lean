@@ -5,6 +5,9 @@ public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.Densities
 public import CoulombCutoff.Setting.CutoffKernel
 public import CoulombCutoff.Long.S1Intro.VacuumAux
+public import CoulombCutoff.Long.S6Visits.SharpnessGlue
+public import CoulombCutoff.Long.S6Visits.SharpnessMean
+public import CoulombCutoff.Long.S6Visits.SharpnessDet
 
 /-!
 # Sharpness of the trajectory estimate (rev3 §6.2, `eq:lower`)
@@ -36,7 +39,7 @@ Proof status: `trajectory_lower_bound` is proved from the leaf `trajectory_clust
 cluster events `E_S` of the paper: probability `≥ c u^{k-1}` and total overlap
 `≤ C (N^{2k} u^{2k-2} + ∑_{1 ≤ j < k} N^{2k-j} u^{2k-j-1})`) by Bonferroni
 (`visitSharp_bonferroni`), `N² u ≤ N^{-1/4}` (`visitSharp_N2u_le`) and
-`binom(N, k) ≥ (N/2)^k/k!`, which uses the leaf `trajectory_cluster_events` (still sorried).
+`binom(N, k) ≥ (N/2)^k/k!`, which uses `trajectory_cluster_events`.
 `trajectory_constant_lower_bound` is proved from `trajectory_lower_bound` by contraposition. It assumes
 `4 ≤ C₀`, which was added by the orchestrator (DEVLOG). For `C₀` below the universal constant of
 the class `eq:core` there is no cutoff kernel at all, so the hypothesis would be vacuous; with
@@ -198,10 +201,8 @@ theorem trajectory_cluster_events :
             (initialLaw fin N (E S ∩ E S')).toReal ≤
           C₂ * ((N : ℝ) ^ (2 * k) * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - 2) +
             ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) *
-              (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1))
-
-  := by
-  sorry
+              (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1)) :=
+  sharp_glue sharp_cluster_lower sharp_cluster_pair sharp_deterministic sharp_rem_mean
 
 /-- **`eq:lower`** (rev3 L2137-2140, R3.6.7; B.6.7): `ℙ(ℰ_N > (k-1)/(10√k) η) ≥ c_k N^k (ε³η³)^{k-1}`
 for `N ≥ N₀`. -/

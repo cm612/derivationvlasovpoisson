@@ -23,7 +23,7 @@ and `second_moment_sums_omission` (`SecondMoment`); no numbered statement is rea
   (`smla_hg_sup`) and the numerics (`smla_exponents`, `smla_sums_numerics`).
 
 `smla_vel_mean_sq` and `smla_hg_centred` are proved in `SecondMomentLeafAux2` (`smla2_vel_mean_sq`,
-`smla2_hg_centred`) from the sorried leaves listed there.
+`smla2_hg_centred`) from the lemmas listed there.
 
 Differs from the paper: the polynomial majorant is `1 + x + x²` (not `1 + x + 2x²`); the colour
 sums use `λ = L^{κ/2}`, variance threshold `p L^{-κ}` and supremum threshold `L^{-κ/2}` (the

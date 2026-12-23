@@ -62,7 +62,7 @@ statements make explicit the covariance and the `HNeg r` structure. The probabil
 `μ𝒵` are produced (existence), not given. `linFluctPath` carries the junk value `0` off the event
 that `t ↦ 𝒴_N(t)` is continuous (it is, by the Lipschitz estimate, for `r > 3`).
 
-Assembly of Theorem 4 (proved from the sorry'd pieces): `fluct_rate_of_pieces` (the rate, from
+Assembly of Theorem 4 (proved from its pieces): `fluct_rate_of_pieces` (the rate, from
 `fluct_rate_mean_square` and `rate_exponent_inequality`, B.7.6, with `a = a₀`,
 `κ := min(κ₀/2, 1/200000)`, a mollifier, `C_g` and the characteristics chosen inside) and
 `fluct_of_pieces` (`FluctStatement`, with `fluct_regularity`, `fluct_Y_path_limit` and

@@ -168,6 +168,7 @@ public import CoulombCutoff.Long.S2Law.RefDensityCore
 public import CoulombCutoff.Long.S2Law.RefDensityFlow
 public import CoulombCutoff.Long.S2Law.RefDensityMollifier
 public import CoulombCutoff.Long.S2Law.RefDensityScore
+public import CoulombCutoff.Long.NonVacuity
 public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.MainTheoremLong
 public import CoulombCutoff.Long.S1Intro.Visits
@@ -394,6 +395,8 @@ public import CoulombCutoff.Long.S6Visits.Grid
 public import CoulombCutoff.Long.S6Visits.SharpnessDefs
 public import CoulombCutoff.Long.S6Visits.SharpnessCluster
 public import CoulombCutoff.Long.S6Visits.SharpnessGlue
+public import CoulombCutoff.Long.S6Visits.SharpnessMean
+public import CoulombCutoff.Long.S6Visits.SharpnessDet
 public import CoulombCutoff.Long.S6Visits.Sharpness
 public import CoulombCutoff.Long.S6Visits.Assembly
 public import CoulombCutoff.Long.S6Visits.AssemblyAux
@@ -429,6 +432,7 @@ public import CoulombCutoff.Long.S7Fluct.CorrectionPairTotal
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.EntropyAux
 public import CoulombCutoff.Long.S1Intro.Remark2ii
+public import CoulombCutoff.Long.S1Intro.Remark2iiGeneral
 public import CoulombCutoff.Long.S1Intro.DataExamples
 public import CoulombCutoff.Long.S1Intro.DataCriterionAux
 public import CoulombCutoff.Long.S1Intro.DataCriterion
@@ -441,6 +445,7 @@ public import CoulombCutoff.Long.S1Intro.DiracSobolev
 public import CoulombCutoff.Long.S1Intro.Remark8
 public import CoulombCutoff.Long.S1Intro.Remark9Aux
 public import CoulombCutoff.Long.S1Intro.Remark9
+public import CoulombCutoff.Long.S1Intro.Remark9Measurable
 public import CoulombCutoff.Long.S1Intro.VisitCorollary
 
 /-!
