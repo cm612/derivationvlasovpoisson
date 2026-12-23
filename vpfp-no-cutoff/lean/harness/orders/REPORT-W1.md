@@ -1,5 +1,19 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: repulsive non-explosion (this commit; merged main b2aa66a)
+
+**PROVED**: `Stops/Repulsion.lean`: both E1 `energy_exit_prob` and E2 `repulsion_no_explosion : RepulsionNoExplosionPart`, exactly as given in the STOPS blueprint. Both standard-axiom-only, direct Lean check with both autoImplicit flags false passed, canonical target build passed (7086 jobs), then imported-file axiom and signature audit:
+
+```
+'VPFPChaos.Stops.energy_exit_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.repulsion_no_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Proof: shift the energy h=H_N+C_gN+1 so that each shifted pair term is nonnegative, using the exact ordered-pair count. Use the repulsive Coulomb pole uniformly near the period set (nearest lattice representative on the torus) to separate its finite sublevels. Rather than mollifying min(h,E) as in the blueprint sketch, use a positive-sublevel test ψ=χ(E−h), localized by a smooth compactly supported cutoff χ=1 on the separated bounded configurations reachable before the stop up to T. On the live set ψ>0 implies h<E, hence speed ≤√E and separation; integration of the position equation bounds the reachable spatial region, so χ is identically one in a neighborhood of each pre-stop configuration up to T. Thus genK ψ=−6σN there, via the exact kinetic/potential drift cancellation and the velocity Laplacian. The first hit of ψ≤0 is a stopping time and attains the closed set. The stopped Dynkin formula with zero rate gives E−E[ψ(Z_{T∧τ})] ≤ h(z0)+6σNT; since ψ≤E globally and ψ≤0 at a hit, the stated probability estimate follows. If h(z0)≥E the bound follows directly from the total mass 1. Compact support gives IsC3b, without requiring a global derivative bound for a potential on the lifted torus. The elementary squared-norm Laplacian was proved privately, following the existing occupation proof, to avoid a dependency on that separate group. No assumptions or statement changes. For E2, pass E=m+1→∞ and intersect over integer horizons, transferring the a.e. event from the Dirac-marked product to the noise law. N=0 (which the secondary statement permits) has an explicit constant empty configuration. 
+
+No sorry, admit, nonstandard axioms, forbidden declarations, or heartbeat override; no out-of-scope edits. Next: Lifetime.lean (T2/T3).
+
+
 ## 2026-12-23 — dot W1: Section 3 mesh group M (this commit; merged main aa9ba67)
 
 **PROVED**: `Stops/Mesh.lean`: all seven blueprint declarations `Qf_move`, `ordered_sum_lower`, `rd_move`, `exitQ_mesh`, `exitM_mesh`, `noise_event`, `exitV_mesh`. The statements match the blueprint with the existing explicit-N definitions. Standard axioms only, no sorry, no changes outside the file and this report. The target `lake build VPFPChaos.Stops.Mesh` passed (6922 jobs); the following independent audit checked all seven signatures and their transitive axioms.
