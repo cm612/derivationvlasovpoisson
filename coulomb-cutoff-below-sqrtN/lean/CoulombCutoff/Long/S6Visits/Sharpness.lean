@@ -33,9 +33,11 @@ the datum and are chosen before the solution (a sign `ω = -1` changes the direc
 but not the estimate, Q24). `f_in` is bounded below on a ball (it has integral one and is continuous).
 
 Proof status: `trajectory_lower_bound` is proved from the leaf `trajectory_cluster_events` (the
-cluster events `E_S` of the paper: probability `≥ c u^{k-1}` and total overlap `≤ C ∑_j N^{2k-j}
-u^{2k-j-1}`) by Bonferroni (`visitSharp_bonferroni`), `N u ≤ 1/N` (`visitSharp_Nu_le`) and
-`binom(N, k) ≥ (N/2)^k/k!`. `trajectory_constant_lower_bound` is still sorried. It assumes
+cluster events `E_S` of the paper: probability `≥ c u^{k-1}` and total overlap
+`≤ C (N^{2k} u^{2k-2} + ∑_{1 ≤ j < k} N^{2k-j} u^{2k-j-1})`) by Bonferroni
+(`visitSharp_bonferroni`), `N² u ≤ N^{-1/4}` (`visitSharp_N2u_le`) and
+`binom(N, k) ≥ (N/2)^k/k!`, which uses the leaf `trajectory_cluster_events` (still sorried).
+`trajectory_constant_lower_bound` is proved from `trajectory_lower_bound` by contraposition. It assumes
 `4 ≤ C₀`, which was added by the orchestrator (DEVLOG). For `C₀` below the universal constant of
 the class `eq:core` there is no cutoff kernel at all, so the hypothesis would be vacuous; with
 `4 ≤ C₀` the class contains `maxCutoffKernel` (`maxCutoffKernel_isCutoffKernel`).
@@ -136,10 +138,31 @@ theorem visitSharp_Nu_le {β : ℝ} (hβ : 1 / 2 ≤ β) {N : ℕ} (hN : 1 ≤ N
   rw [e1, e2, e3, ← Real.rpow_neg_one]
   exact Real.rpow_le_rpow_of_exponent_le hn (by linarith)
 
+/-- `N² ε³ η³ ≤ N^{-1/4}` for `β ≥ 1/2`, `N ≥ 1` (auxiliary to B.6.7; the paper's `N² u ≪ 1`,
+rev3 L2180): the exponent is `(1 - 3β)/2`. -/
+theorem visitSharp_N2u_le {β : ℝ} (hβ : 1 / 2 ≤ β) {N : ℕ} (hN : 1 ≤ N) :
+    (N : ℝ) ^ 2 * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ≤ (N : ℝ) ^ (-(1 / 4 : ℝ)) := by
+  have hn : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hn0 : (0 : ℝ) < N := by linarith
+  have e1 : cutoffScale β N ^ 3 = (N : ℝ) ^ (-3 * β) := by
+    unfold cutoffScale
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]; push_cast; congr 1; ring
+  have e2 : etaScale β N ^ 3 = (N : ℝ) ^ (-(3 * (1 - β) / 2)) := by
+    unfold etaScale cutoffScale
+    have : (N : ℝ) * (N : ℝ) ^ (-β) = (N : ℝ) ^ (1 - β) := by
+      rw [sub_eq_add_neg, Real.rpow_add hn0, Real.rpow_one]
+    rw [this, ← Real.rpow_natCast, ← Real.rpow_mul (Real.rpow_nonneg hn0.le _),
+      ← Real.rpow_mul hn0.le]
+    push_cast; congr 1; ring
+  rw [e1, e2, ← Real.rpow_add hn0, ← Real.rpow_natCast, ← Real.rpow_add hn0]
+  refine Real.rpow_le_rpow_of_exponent_le hn ?_
+  push_cast; linarith
+
 /-- **Leaf of `trajectory_lower_bound`: the cluster events** (rev3 L2144-2180, R3.6.7; B.6.7): for
 each `k`-set `S` of labels there is a measurable event `E_S ⊆ {ℰ_N > (k-1)/(10√k) η}` of probability
 `≥ c u^{k-1}`, `u = ε³η³`, and the total pairwise overlap
-`∑_{S ≠ S'} ℙ(E_S ∩ E_{S'}) ≤ C ∑_{j<k} N^{2k-j} u^{2k-j-1}` (disjoint `S, S'` correspond to `j = 0`).
+`∑_{S ≠ S'} ℙ(E_S ∩ E_{S'}) ≤ C (N^{2k} u^{2k-2} + ∑_{1 ≤ j < k} N^{2k-j} u^{2k-j-1})`: the first term
+is the cost of disjoint `S, S'` (two independent clusters), the others that of `j` common indices.
 
 Informal proof (the paper's): `E_S` = "the first mark of `S` (in index order) lies in a ball where `f_in` is
 bounded below on a slightly larger ball; relative to it, in units `ε` in space and `η` in velocity,
@@ -173,8 +196,9 @@ theorem trajectory_cluster_events :
         ∑ S ∈ Finset.powersetCard k (Finset.univ : Finset (Fin N)),
           ∑ S' ∈ (Finset.powersetCard k (Finset.univ : Finset (Fin N))).erase S,
             (initialLaw fin N (E S ∩ E S')).toReal ≤
-          C₂ * ∑ j ∈ Finset.range k, (N : ℝ) ^ (2 * k - j) *
-            (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1)
+          C₂ * ((N : ℝ) ^ (2 * k) * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - 2) +
+            ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) *
+              (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1))
 
   := by
   sorry
@@ -199,11 +223,11 @@ theorem trajectory_lower_bound :
   set P : ℝ := 2 ^ (k + 1) * (k.factorial : ℝ) with hP
   have hP0 : 0 < P := by positivity
   refine ⟨c₁ / P, by positivity,
-    max (max N₀' (2 * k)) (⌈P * (|C₂| * k) / c₁⌉₊ + 1), ?_⟩
+    max (max N₀' (2 * k)) (⌈(P * (|C₂| * k) / c₁) ^ 4⌉₊ + 1), ?_⟩
   intro f hf hf0 φ hφ N hN Kε hK Φ hΦ
   have hN₀' : N₀' ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
   have hN2k : 2 * k ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
-  have hNc : ⌈P * (|C₂| * k) / c₁⌉₊ + 1 ≤ N := (le_max_right _ _).trans hN
+  have hNc : ⌈(P * (|C₂| * k) / c₁) ^ 4⌉₊ + 1 ≤ N := (le_max_right _ _).trans hN
   have hN1 : 1 ≤ N := by omega
   have hnr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
   have hn0 : (0 : ℝ) < N := by linarith
@@ -216,6 +240,9 @@ theorem trajectory_lower_bound :
   have hu0 : 0 < u := by positivity
   have hNu : (N : ℝ) * u ≤ (N : ℝ)⁻¹ := visitSharp_Nu_le hβ.1 hN1
   have hNinv : (N : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hnr
+  set q : ℝ := (N : ℝ) ^ (-(1 / 4 : ℝ)) with hq
+  have hN2u : (N : ℝ) ^ 2 * u ≤ q := visitSharp_N2u_le hβ.1 hN1
+  have hq0 : 0 < q := Real.rpow_pos_of_pos hn0 _
   clear_value u
   have hk1 : ((k : ℝ) - 1) = ((k - 1 : ℕ) : ℝ) := by
     rw [Nat.cast_sub (by omega)]; simp
@@ -245,28 +272,48 @@ theorem trajectory_lower_bound :
     have := Finset.card_nsmul_le_sum s (fun S => μ.real (E S)) (c₁ * u ^ (k - 1)) hlow
     simpa using this
   -- the overlap term
-  have hterm : ∀ j ∈ Finset.range k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) ≤
-      (N : ℝ) ^ k * u ^ (k - 1) * (N : ℝ)⁻¹ := by
+  have hNu1 : (N : ℝ) * u ≤ 1 := hNu.trans hNinv
+  have hNu0 : 0 ≤ (N : ℝ) * u := by positivity
+  have hterm : ∀ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) ≤
+      (N : ℝ) ^ k * u ^ (k - 1) * q := by
     intro j hj
-    have hj' : j < k := Finset.mem_range.mp hj
+    have hj' : j < k := (Finset.mem_Ico.mp hj).2
     have e1 : (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) =
         (N : ℝ) ^ k * u ^ (k - 1) * ((N : ℝ) * u) ^ (k - j) := by
       rw [show 2 * k - j - 1 = (k - 1) + (k - j) by omega,
         show 2 * k - j = k + (k - j) by omega, mul_pow, pow_add, pow_add]
       ring
     rw [e1]
-    have hNu0 : 0 ≤ (N : ℝ) * u := by positivity
-    have : ((N : ℝ) * u) ^ (k - j) ≤ (N : ℝ) * u :=
-      pow_le_of_le_one hNu0 (hNu.trans hNinv) (by omega)
-    calc _ ≤ (N : ℝ) ^ k * u ^ (k - 1) * ((N : ℝ) * u) := by gcongr
-      _ ≤ _ := by gcongr
-  have hover : C₂ * ∑ j ∈ Finset.range k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) ≤
-      |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * (N : ℝ)⁻¹) := by
-    calc _ ≤ |C₂| * ∑ j ∈ Finset.range k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) := by
+    have h1 : ((N : ℝ) * u) ^ (k - j) ≤ (N : ℝ) * u := pow_le_of_le_one hNu0 hNu1 (by omega)
+    have h2 : (N : ℝ) * u ≤ (N : ℝ) ^ 2 * u := by
+      have : (N : ℝ) ≤ (N : ℝ) ^ 2 := by nlinarith
+      gcongr
+    exact mul_le_mul_of_nonneg_left (h1.trans (h2.trans hN2u)) (by positivity)
+  have hterm0 : (N : ℝ) ^ (2 * k) * u ^ (2 * k - 2) ≤ (N : ℝ) ^ k * u ^ (k - 1) * q := by
+    have e1 : (N : ℝ) ^ (2 * k) * u ^ (2 * k - 2) =
+        (N : ℝ) ^ k * u ^ (k - 1) * ((N : ℝ) ^ 2 * u * ((N : ℝ) * u) ^ (k - 2)) := by
+      obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
+      rw [show 2 * (m + 2) - 2 = (m + 1) + (m + 1) by omega, show m + 2 - 1 = m + 1 by omega,
+        show m + 2 - 2 = m by omega]
+      ring
+    rw [e1]
+    have h1 : ((N : ℝ) * u) ^ (k - 2) ≤ 1 := pow_le_one₀ hNu0 hNu1
+    have h2 : (N : ℝ) ^ 2 * u * ((N : ℝ) * u) ^ (k - 2) ≤ (N : ℝ) ^ 2 * u * 1 := by gcongr
+    exact mul_le_mul_of_nonneg_left (h2.trans (by rw [mul_one]; exact hN2u)) (by positivity)
+  have hover : C₂ * ((N : ℝ) ^ (2 * k) * u ^ (2 * k - 2) +
+      ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1)) ≤
+      |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * q) := by
+    have h1 : ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1) ≤
+        ((k : ℝ) - 1) * ((N : ℝ) ^ k * u ^ (k - 1) * q) := by
+      refine (Finset.sum_le_sum hterm).trans (le_of_eq ?_)
+      rw [Finset.sum_const, Nat.card_Ico, nsmul_eq_mul, hk1]
+    calc _ ≤ |C₂| * ((N : ℝ) ^ (2 * k) * u ^ (2 * k - 2) +
+          ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) * u ^ (2 * k - j - 1)) := by
           gcongr; exact le_abs_self _
-      _ ≤ |C₂| * ∑ _j ∈ Finset.range k, ((N : ℝ) ^ k * u ^ (k - 1) * (N : ℝ)⁻¹) :=
-          mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm) (abs_nonneg _)
-      _ = _ := by simp; ring
+      _ ≤ |C₂| * ((N : ℝ) ^ k * u ^ (k - 1) * q +
+          ((k : ℝ) - 1) * ((N : ℝ) ^ k * u ^ (k - 1) * q)) :=
+          mul_le_mul_of_nonneg_left (add_le_add hterm0 h1) (abs_nonneg _)
+      _ = _ := by ring
   -- the choose bound
   have hch : ((N : ℝ) ^ k) / (2 ^ k * (k.factorial : ℝ)) ≤ (N.choose k : ℝ) := by
     have h1 := Nat.pow_le_choose (α := ℝ) k N
@@ -280,14 +327,22 @@ theorem trajectory_lower_bound :
     calc (N : ℝ) ^ k / (2 ^ k * (k.factorial : ℝ)) = ((N : ℝ) / 2) ^ k / (k.factorial : ℝ) := by
           rw [div_pow]; field_simp
       _ ≤ _ := by gcongr
-  have hNge : P * (|C₂| * k) / c₁ ≤ N := by
-    have := Nat.le_ceil (P * (|C₂| * k) / c₁)
-    have h2 : ((⌈P * (|C₂| * k) / c₁⌉₊ + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hNc
+  have hNge : (P * (|C₂| * k) / c₁) ^ 4 ≤ N := by
+    have := Nat.le_ceil ((P * (|C₂| * k) / c₁) ^ 4)
+    have h2 : ((⌈(P * (|C₂| * k) / c₁) ^ 4⌉₊ + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hNc
     push_cast at h2
     linarith
-  have hNge' : P * (|C₂| * k) ≤ c₁ * N := by
-    have := (div_le_iff₀ hc₁).mp hNge
-    linarith
+  have hNge' : P * (|C₂| * k) * q ≤ c₁ := by
+    have h0 : 0 ≤ P * (|C₂| * k) / c₁ := by positivity
+    have h1 : P * (|C₂| * k) / c₁ ≤ (N : ℝ) ^ (1 / 4 : ℝ) := by
+      have := Real.rpow_le_rpow (by positivity) hNge (by norm_num : (0 : ℝ) ≤ 1 / 4)
+      rwa [← Real.rpow_natCast, ← Real.rpow_mul h0,
+        show ((4 : ℕ) : ℝ) * (1 / 4) = 1 by norm_num, Real.rpow_one] at this
+    have h2 : (N : ℝ) ^ (1 / 4 : ℝ) * q = 1 := by
+      rw [hq, ← Real.rpow_add hn0]; norm_num
+    have h3 := mul_le_mul_of_nonneg_right h1 hq0.le
+    rw [h2, div_mul_eq_mul_div, div_le_one hc₁] at h3
+    exact h3
   have hck : c₁ / P * (N : ℝ) ^ k * u ^ (k - 1) ≤ μ.real T' := by
     have hpos : 0 ≤ (N : ℝ) ^ k * u ^ (k - 1) := by positivity
     have e3 : (s.card : ℝ) * (c₁ * u ^ (k - 1)) ≥
@@ -297,20 +352,92 @@ theorem trajectory_lower_bound :
       calc _ = (N : ℝ) ^ k / (2 ^ k * (k.factorial : ℝ)) * (c₁ * u ^ (k - 1)) := by ring
         _ ≤ _ := this
     have hovr : ∑ S ∈ s, ∑ S' ∈ s.erase S, μ.real (E S ∩ E S') ≤
-        |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * (N : ℝ)⁻¹) := hE3.trans hover
-    have hc : |C₂| * k * (N : ℝ)⁻¹ ≤ c₁ / P := by
-      have : |C₂| * k * (N : ℝ)⁻¹ = (|C₂| * k) / N := by ring
-      rw [this, div_le_div_iff₀ hn0 hP0]
+        |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * q) := hE3.trans hover
+    have hc : |C₂| * k * q ≤ c₁ / P := by
+      rw [le_div_iff₀ hP0]
       linarith
     have e4 : c₁ * ((N : ℝ) ^ k * u ^ (k - 1)) / (2 ^ k * (k.factorial : ℝ)) =
         2 * (c₁ / P) * ((N : ℝ) ^ k * u ^ (k - 1)) := by
       rw [hP]; field_simp; ring
-    have hmul : |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * (N : ℝ)⁻¹) ≤
+    have hmul : |C₂| * k * ((N : ℝ) ^ k * u ^ (k - 1) * q) ≤
         c₁ / P * ((N : ℝ) ^ k * u ^ (k - 1)) := by
-      calc _ = (|C₂| * k * (N : ℝ)⁻¹) * ((N : ℝ) ^ k * u ^ (k - 1)) := by ring
+      calc _ = (|C₂| * k * q) * ((N : ℝ) ^ k * u ^ (k - 1)) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_right hc hpos
     linarith [hB, hmono, hsum1, hovr, e3, e4, hmul]
   exact (ENNReal.ofReal_le_iff_le_toReal (hfin _)).mpr hck
+
+/-- The kernel `maxCutoffKernel` lies in the class `eq:core` with the constant `4`: the proof of
+`maxCutoffKernel_isCutoffKernel`, with its constant made explicit (the existential there does not
+say which constant it is, so it cannot give a kernel for a prescribed `C₀ ≥ 4`). -/
+theorem sharp_maxCutoffKernel_four (ω ε : ℝ) (hω : ω ∈ ({1, -1} : Set ℝ)) (hε : 0 < ε) :
+    IsCutoffKernel ω ε 4 (maxCutoffKernel ω ε) := by
+  have hω1 : |ω| = 1 := by
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hω
+    rcases hω with rfl | rfl <;> simp
+  refine ⟨?_, ?_, ?_⟩
+  · intro x
+    simp [maxCutoffKernel]
+  · intro x hx
+    simp [maxCutoffKernel, coulombKernel, max_eq_left hx]
+  · intro x y
+    set a := max ‖x‖ ε with ha
+    set b := max ‖y‖ ε with hb
+    have hεa : ε ≤ a := le_max_right _ _
+    have hεb : ε ≤ b := le_max_right _ _
+    have ha0 : 0 < a := hε.trans_le hεa
+    have hyb : ‖y‖ ≤ b := le_max_left _ _
+    have hab : |a - b| ≤ ‖x - y‖ := by
+      have := abs_max_sub_max_le_max ‖x‖ ε ‖y‖ ε
+      simp only [sub_self, abs_zero] at this
+      refine this.trans ?_
+      simp only [max_le_iff]
+      exact ⟨abs_norm_sub_norm_le x y, norm_nonneg _⟩
+    have hA : (a ^ 3)⁻¹ ≤ (ε ^ 3)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_left₀ hε.le hεa 3)
+    have heq : maxCutoffKernel ω ε x - maxCutoffKernel ω ε y
+        = ω • ((a ^ 3)⁻¹ • (x - y) + ((a ^ 3)⁻¹ - (b ^ 3)⁻¹) • y) := by
+      simp only [maxCutoffKernel, ← ha, ← hb, smul_sub, sub_smul, smul_add, smul_smul]
+      module
+    rw [heq, norm_smul, Real.norm_eq_abs, hω1, one_mul]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_pos (by positivity : 0 < (a ^ 3)⁻¹)]
+    have h1 := abs_inv_cube_sub_mul_le hε hεa hεb
+    have h2 : |(a ^ 3)⁻¹ - (b ^ 3)⁻¹| * ‖y‖ ≤ 3 * (ε ^ 3)⁻¹ * |a - b| :=
+      (mul_le_mul_of_nonneg_left hyb (abs_nonneg _)).trans h1
+    have h3 : (a ^ 3)⁻¹ * ‖x - y‖ ≤ (ε ^ 3)⁻¹ * ‖x - y‖ :=
+      mul_le_mul_of_nonneg_right hA (norm_nonneg _)
+    have h4 : 3 * (ε ^ 3)⁻¹ * |a - b| ≤ 3 * (ε ^ 3)⁻¹ * ‖x - y‖ :=
+      mul_le_mul_of_nonneg_left hab (by positivity)
+    nlinarith
+
+/-- The rescaled cutoff of `trajectory_lower_bound`: `ε³η³ = N^{-3(1+β)/2}` (rev3 L2140 exponent
+bookkeeping). -/
+lemma sharp_u_eq {β : ℝ} {N : ℕ} (hN : 1 ≤ N) :
+    cutoffScale β N ^ 3 * etaScale β N ^ 3 = (N : ℝ) ^ (-(3 * (1 + β) / 2)) := by
+  have hn0 : (0 : ℝ) < N := Nat.cast_pos.2 (by omega)
+  have hA : (N : ℝ) * cutoffScale β N = (N : ℝ) ^ (1 - β) := by
+    unfold cutoffScale
+    rw [sub_eq_add_neg, Real.rpow_add hn0, Real.rpow_one]
+  have hη : etaScale β N = (N : ℝ) ^ (-(1 - β) / 2) := by
+    unfold etaScale
+    rw [hA, ← Real.rpow_mul hn0.le]
+    congr 1
+    ring
+  have hε : cutoffScale β N = (N : ℝ) ^ (-β) := rfl
+  rw [hη, hε, ← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hn0.le,
+    ← Real.rpow_mul hn0.le, ← Real.rpow_add hn0]
+  congr 1
+  push_cast
+  ring
+
+/-- The lower-bound power of `trajectory_lower_bound`: `N^k (ε³η³)^{k-1} = N^{1-(1+3β)(k-1)/2}`. -/
+lemma sharp_lower_power {β : ℝ} {N k : ℕ} (hN : 1 ≤ N) :
+    (N : ℝ) ^ k * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ ((k : ℝ) - 1) =
+      (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) := by
+  have hn0 : (0 : ℝ) < N := Nat.cast_pos.2 (by omega)
+  rw [sharp_u_eq hN, ← Real.rpow_mul hn0.le, ← Real.rpow_natCast, ← Real.rpow_add hn0]
+  congr 1
+  ring
 
 /-- **The constant in `eq:max` grows like `√D`** (rev3 L2140-2142, R3.6.7; B.6.7), for `C₀ ≥ 4` (so
 that the class `eq:core` contains `maxCutoffKernel`; see the module docstring). Informally: a constant `C`
@@ -330,6 +457,77 @@ theorem trajectory_constant_lower_bound :
             C * etaScale β N < phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))} ≤
             ENNReal.ofReal (C' * (N : ℝ) ^ (-D))) →
       ((k : ℝ) - 1) / (10 * Real.sqrt k) ≤ C := by
-  sorry
+  intro ω hω T hT β hβ C₀ hC₀ W n fin hD k hk D hDk f hf hf0 φ hφ C C' N₁ H
+  obtain ⟨ck, hck, N₀, HL⟩ := trajectory_lower_bound ω hω T hT β hβ C₀ W n fin hD k hk
+  by_contra hneg
+  have hCx : C < ((k : ℝ) - 1) / (10 * Real.sqrt k) := not_le.1 hneg
+  have hg : 0 < D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) := by linarith
+  -- the exponent of `N` in the bound is `1 - (1 + 3β)(k-1)/2`, and `D` beats it
+  have hevent : ∀ᶠ N : ℕ in Filter.atTop,
+      C' * (N : ℝ) ^ (-(D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2))) < ck := by
+    have ht : Filter.Tendsto
+        (fun N : ℕ => (N : ℝ) ^ (-(D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2))))
+        Filter.atTop (nhds 0) :=
+      (tendsto_rpow_neg_atTop hg).comp tendsto_natCast_atTop_atTop
+    have ht2 := ht.const_mul C'
+    rw [mul_zero] at ht2
+    exact ht2.eventually (gt_mem_nhds hck)
+  obtain ⟨N, hNm, hNlt⟩ := ((Filter.eventually_ge_atTop (max (max N₁ N₀) 1)).and hevent).exists
+  have h1 : 1 ≤ N := (le_max_right _ _).trans hNm
+  have h2 : N₁ ≤ N := (le_max_left N₁ N₀).trans ((le_max_left _ _).trans hNm)
+  have h3 : N₀ ≤ N := (le_max_right N₁ N₀).trans ((le_max_left _ _).trans hNm)
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.2 (by omega)
+  have hεp : 0 < cutoffScale β N := by
+    unfold cutoffScale
+    exact Real.rpow_pos_of_pos hNpos _
+  have hηp : 0 < etaScale β N := by
+    unfold etaScale
+    exact Real.rpow_pos_of_pos (mul_pos hNpos hεp) _
+  -- the kernel of `maxCutoffKernel` with constant `C₀ ≥ 4`, and a particle flow for it
+  have hK : IsCutoffKernel ω (cutoffScale β N) C₀ (maxCutoffKernel ω (cutoffScale β N)) := by
+    have h4 := sharp_maxCutoffKernel_four ω (cutoffScale β N) hω hεp
+    refine ⟨h4.odd, h4.eq_outside, fun x y => (h4.lipschitz x y).trans ?_⟩
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hC₀ (inv_nonneg.2 (pow_nonneg hεp.le 3))) (norm_nonneg _)
+  obtain ⟨Φ, hΦ⟩ := exists_particleFlow (N := N) hεp (by linarith) hK
+  -- the event for `xη` is contained in the event for `Cη`
+  have hmono : initialLaw fin N {Z₀ | ∃ i : Fin N, ∃ t ∈ Set.Icc (0 : ℝ) T,
+      ((k : ℝ) - 1) / (10 * Real.sqrt k) * etaScale β N < phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))} ≤
+      initialLaw fin N {Z₀ | ∃ i : Fin N, ∃ t ∈ Set.Icc (0 : ℝ) T,
+        C * etaScale β N < phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i))} := by
+    apply measure_mono
+    intro Z hZ
+    simp only [Set.mem_setOf_eq] at hZ ⊢
+    obtain ⟨i, t, ht, hd⟩ := hZ
+    exact ⟨i, t, ht, lt_of_le_of_lt (mul_le_mul_of_nonneg_right hCx.le hηp.le) hd⟩
+  have hL := HL f hf hf0 φ hφ N h3 _ hK Φ hΦ
+  have hH := H N h2 _ hK Φ hΦ
+  have hchain := hL.trans (hmono.trans hH)
+  have heq : ck * (N : ℝ) ^ k * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ ((k : ℝ) - 1) =
+      ck * (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) := by
+    rw [mul_assoc, sharp_lower_power h1]
+  rw [heq] at hchain
+  have hNe : 0 < (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) :=
+    Real.rpow_pos_of_pos hNpos _
+  have hle : ck * (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) ≤ C' * (N : ℝ) ^ (-D) := by
+    rcases ENNReal.ofReal_le_ofReal_iff'.1 hchain with h | h
+    · exact h
+    · exact absurd h (not_le.2 (mul_pos hck hNe))
+  have hsplit : (N : ℝ) ^ (-D) = (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) *
+      (N : ℝ) ^ (-(D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2))) := by
+    rw [← Real.rpow_add hNpos]
+    congr 1
+    ring
+  have h5 : ck * (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) ≤
+      C' * (N : ℝ) ^ (-(D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2))) *
+        (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) := by
+    calc ck * (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2)
+        ≤ C' * (N : ℝ) ^ (-D) := hle
+      _ = C' * (N : ℝ) ^ (-(D + (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2))) *
+          (N : ℝ) ^ (1 - (1 + 3 * β) * ((k : ℝ) - 1) / 2) := by
+        rw [hsplit]
+        ring
+  exact absurd (le_of_mul_le_mul_right h5 hNe) (not_le.2 hNlt)
+
 
 end CoulombCutoff

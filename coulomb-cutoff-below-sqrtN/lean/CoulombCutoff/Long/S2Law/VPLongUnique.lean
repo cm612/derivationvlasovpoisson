@@ -24,8 +24,7 @@ halves `U`, so `E_f = E_g` and `f = g` there; finitely many windows cover `[-(T+
 Differs from the paper / Stage A: Stage A (`vp_field_apriori_bound`) proves a uniform a priori
 bound by Pfaffelmoser's argument, which uses the kinetic energy; for `eq:data` with
 `3 < n ≤ 5` the kinetic energy `∫ |v|² f_in` may be infinite (e.g. `f_in = W ∝ ⟨x⟩^{-4}⟨v⟩^{-4}`),
-so the uniform bound is obtained from uniqueness instead. Stage A's `vp_solution_unique_on`
-(general data, open) is not used.
+so the uniform bound is obtained from uniqueness instead.
 
 Main declarations: `vpLong_duhamel`, `vpLong_field_sub_le`, `vpLong_solution_unique_on`,
 `vpLong_solution_unique`, `vpLong_field_uniform`.

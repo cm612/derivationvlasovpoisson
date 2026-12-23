@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 36 open sorry declarations, 3998 proved, 416 files
+Counts: 12 open sorry declarations, 4459 proved, 505 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## Checkpoint: 21 December 2026
@@ -115,41 +115,17 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 
 | Node | Label | Lean name | File | Risk | State | Level | Attempts | Deviations | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| A.I1.6 |  | ode_unique_of_logLipschitz | CoulombCutoff/Infra/Flow/Osgood.lean:28 | M | SKELETON | L0 | 0 |  |  |
 | B.I7.7 |  | fournierGuillin_W1 | CoulombCutoff/Infra/Fluct/FournierGuillin.lean:55 | H | SKELETON | L0 | 0 |  |  |
-| B.I7.1 |  | hNegPairing_fluctElement | CoulombCutoff/Infra/Fluct/Sobolev.lean:67 | H | SKELETON | L0 | 0 |  |  |
-| A.I6.7 |  | khintchine_rademacher | CoulombCutoff/Infra/Probability/Khintchine.lean:21 | H | SKELETON | L0 | 0 |  |  |
-| A.I5.5 |  | vp_solution_unique_on | CoulombCutoff/Infra/VP/SolutionOn.lean:97 | M | SKELETON | L0 | 0 |  |  |
-| B.1.10 |  | bias_bound | CoulombCutoff/Long/S1Intro/Bias.lean:33 | M | SKELETON | L0 | 0 |  |  |
 | B.1.7 |  | isLongDatum_of_decay_holder | CoulombCutoff/Long/S1Intro/DataCriterion.lean:40 | H | SKELETON | L0 | 0 |  |  |
-| B.1.6 |  | gaussian_isLongDatum | CoulombCutoff/Long/S1Intro/DataExamples.lean:108 | L | SKELETON | L0 | 0 |  |  |
 | B.1.3 |  | remark2ii_entropy | CoulombCutoff/Long/S1Intro/Remark2ii.lean:34 | M | SKELETON | L0 | 0 |  |  |
 | B.1.14 |  | remark8_holds | CoulombCutoff/Long/S1Intro/Remark8.lean:86 | M | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_upper | CoulombCutoff/Long/S1Intro/Remark9.lean:74 | H | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_lower | CoulombCutoff/Long/S1Intro/Remark9.lean:90 | H | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_lln | CoulombCutoff/Long/S1Intro/Remark9.lean:102 | H | SKELETON | L0 | 0 |  |  |
-| B.1.16 |  | fewEntries_of_visits | CoulombCutoff/Long/S1Intro/VisitCorollary.lean:38 | L | SKELETON | L0 | 0 |  |  |
-| B.1.16 |  | fewEntries_o_N | CoulombCutoff/Long/S1Intro/VisitCorollary.lean:52 | L | SKELETON | L0 | 0 |  |  |
-| B.1.16 |  | visits_order_at_67_120 | CoulombCutoff/Long/S1Intro/VisitCorollary.lean:66 | L | SKELETON | L0 | 0 |  |  |
-| B.2.6 |  | card_labelled_trees | CoulombCutoff/Long/S2Law/Cayley.lean:47 | M | SKELETON | L0 | 0 |  |  |
-| B.2.6 |  | card_rooted_forests | CoulombCutoff/Long/S2Law/Cayley.lean:68 | M | SKELETON | L0 | 0 |  |  |
-| B.2.4 |  | disjoint_corollary_coinciding | CoulombCutoff/Long/S2Law/Disjoint.lean:208 | M | SKELETON | L0 | 0 |  |  |
-| B.2.4 |  | tree_incident_sum_le | CoulombCutoff/Long/S2Law/Disjoint.lean:242 | M | SKELETON | L0 | 0 |  |  |
 | B.2.3 |  | remark7_holds | CoulombCutoff/Long/S2Law/Remark7.lean:31 | M | SKELETON | L0 | 0 |  |  |
-| B.4.15 |  | adiff_path_bound | CoulombCutoff/Long/S4Pair/ADiffAux.lean:381 | M | SKELETON | L0 | 0 |  |  |
 |  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
-| B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:77 | H | SKELETON | L0 | 0 |  |  |
-| B.5.6 |  | low_mid_sum | CoulombCutoff/Long/S5Paths/LowMid.lean:417 | H | SKELETON | L0 | 0 |  |  |
-| B.5.6 |  | low_mid_sum_ext | CoulombCutoff/Long/S5Paths/LowMid.lean:429 | H | SKELETON | L0 | 0 |  |  |
-| B.5.8 |  | partner_bound | CoulombCutoff/Long/S5Paths/Partner.lean:49 | H | SKELETON | L0 | 0 |  |  |
-| B.5.8 |  | partner_excluded | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:236 | H | SKELETON | L0 | 0 |  |  |
-| B.5.8 |  | partner_impulse_one | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:300 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | paths_far_impulse_det | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:381 | H | SKELETON | L0 | 0 |  |  |
-| B.5.11 |  | paths_bootstrap_det | CoulombCutoff/Long/S5Paths/ProofPathsLeafProb.lean:430 | H | SKELETON | L0 | 0 |  |  |
-| B.5.9 |  | slow_kernel_bounds | CoulombCutoff/Long/S5Paths/SlowPartners.lean:528 | H | SKELETON | L0 | 0 |  |  |
-| B.5.9 |  | impulse_pair_dom | CoulombCutoff/Long/S5Paths/SlowPartners.lean:708 | H | SKELETON | L0 | 0 |  |  |
-| B.6.7 |  | trajectory_cluster_events | CoulombCutoff/Long/S6Visits/Sharpness.lean:157 | H | SKELETON | L0 | 0 |  |  |
-| B.6.7 |  | trajectory_constant_lower_bound | CoulombCutoff/Long/S6Visits/Sharpness.lean:319 | H | SKELETON | L0 | 0 |  |  |
+| B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:83 | H | SKELETON | L0 | 0 |  |  |
+| B.6.7 |  | trajectory_cluster_events | CoulombCutoff/Long/S6Visits/Sharpness.lean:180 | H | SKELETON | L0 | 0 |  |  |
 | B.7.3 |  | fluct_correction | CoulombCutoff/Long/S7Fluct/Repeat.lean:50 | H | SKELETON | L0 | 0 |  |  |
 
 ## Fable log

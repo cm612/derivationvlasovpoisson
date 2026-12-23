@@ -1,6 +1,8 @@
 module
 
-public import CoulombCutoff.Long.S2Law.Cayley
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Fintype.Card
 public import CoulombCutoff.Long.S2Law.ForestAux
 public import CoulombCutoff.Setting.PhaseSpace
 public import Mathlib.MeasureTheory.Constructions.Pi
@@ -15,7 +17,7 @@ have a distinct partner in the relation is at most `e^{-c u log N}` for `u ≥ 1
 Route: first moment over depth-one forests (`ForestAux`): a maximal family of vertex-disjoint
 (mark, partner) pairs either has `≈ ε u` pairs (probability `≤ C(N², s)(bπ)^s`) or its vertex
 set, of size `< 2ε u`, receives a partner edge from `≥ u/2` other marks (probability
-`≤ N^{2εu} C(N, t)(2εu π)^t`); L861-872 use the spanning forests of B.2.6 instead.
+`≤ N^{2εu} C(N, t)(2εu π)^t`); L861-872 use spanning forests instead.
 
 Reading of the printed statement (Q37, D14):
 * the marks `Z 1, …, Z N` are i.i.d. from a probability measure `μ` on `ℝ⁶`; the set is a
