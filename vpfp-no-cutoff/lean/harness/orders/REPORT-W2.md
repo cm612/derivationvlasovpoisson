@@ -1,5 +1,12 @@
 # dot W2 report
 
+## 2026-12-23 — `059c02c6`, `b4945222` — E3 complete
+
+- **PROVED**, `Endgame/Inner.lean`: `inner_bound`. Expand the square after the triangle inequality; the pair-dual estimate covers the diagonal and the triple-dual estimate covers distinct partners. The number of off-diagonal terms leaves one factor of `N` after normalization. The global stop remains inside each expectation.
+- **PROVED**, `Endgame/Bias.lean`: `bias_bound`. The density is restricted to the cell using its support, and its `L¹` norm is one. Absolute integrability justifies subtracting the convolutions. The near-field bound gives the exact exponent.
+- Both match the blueprint, with no additional assumptions or heartbeat overrides. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- Next: likelihood wrapper and `Y_second_moment`, then E5–E6 and the newly assigned E8. Keep the Gronwall inputs reusable for the improved E8 sources.
+
 ## 2026-12-23 — `da613db` — E3 reach and label count
 
 - **PROVED**, `Endgame/Close.lean`: `pair_reach_bound`, `mAct_le_reach`, and `labels_bound`. Exact blueprint conclusions; no additional assumptions. Axiom audit for all three: `[propext, Classical.choice, Quot.sound]`. No heartbeat override.
