@@ -5,8 +5,27 @@
 | U5, U6 (entropy tools) | Gibbs inequality, `eq:transfer`, Donsker-Varadhan, lower semicontinuity, exponential density | `Infra/Entropy/` | PROVED, standard axioms |
 | C3 (noise) | existence of Wiener measure (`exists_isWienerMeasure`) | `Infra/Wiener/`, `Setting/NoiseExists.lean` | PROVED, standard axioms |
 | G0 | statement of the main theorem and of the secondary claims | `Setting/` | FROZEN 2026-12-23 (read against the paper by the orchestrator) |
-| G1 (particle equation) | local existence, uniqueness, exit from compacts, one-particle path (existence, uniqueness, Lipschitz dependence, measurability) PROVED; `pathMap_aemeasurable` open (1 sorry in `Setting/Sanity.lean`), route: regularised system | `Infra/ODE/` | in progress |
+| G1 (particle equation) | local existence, uniqueness, exit from compacts, one-particle path (existence, uniqueness, Lipschitz dependence, measurability) ; the path map is a.e. measurable (`pathMap_aemeasurable`, by the regularised system), so `particleLaw` is a genuine image law | `Infra/ODE/` | PROVED, standard axioms; no `sorry` left in the package |
 | C4 (exponential moment) | `exp_moment_bound` (L840-905 at fixed assignment): PROVED, standard axioms. Still to do: random partition, `eq:thin` | `Infra/Matching/` | PROVED |
-| Dynkin D0-D3, D5 | probability space, increments, Taylor | `Infra/Dynkin/`; plan `harness/blueprint/DYNKIN.md` | in progress |
+| Dynkin D0-D3, D5 | probability space, filtration, independent Gaussian increments, second-order Taylor formula | `Infra/Dynkin/{Space,Moments,Taylor}.lean` | PROVED, standard axioms |
+| Dynkin D6, D7, D8a, D8b | hitting times are stopping times, stopped systems, exact mean of the step polynomial, decomposition of the step remainder | `Infra/Dynkin/{Hitting,System,StepAlg,Step}.lean` | PROVED, standard axioms |
+| Dynkin D8c-D8e | the sums of Taylor remainders, of Riemann errors and of the steps containing the stopping time tend to `0` | `Infra/Dynkin/{Remainder,Straddle}.lean` | PROVED, standard axioms |
+| Dynkin D8 (assembly)-D10 | stopped formulas with killing, for finite measures | plan `harness/blueprint/DYNKIN.md` | in progress |
+| Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
+| Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
+| Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |
+| Girsanov G9, G11 | `girsanov_klDiv`: entropy of the comparison paths `≤ ½ E∫∑|δ_i|²` (`T ≠ 0`); `compPaths_eq_of_sol`: they agree with the true particles up to `τ_i` | `Infra/Girsanov/Main.lean` | PROVED, standard axioms |
+| Girsanov G10 | `girsanov_klDiv_entropy`: general initial law, entropy `≤ H(μ | f^{⊗N}) + ½ E∫∑|δ_i|²` | `Infra/Girsanov/Entropy.lean` | PROVED, standard axioms: the Girsanov block is complete |
 | Dynkin D4 | Brownian maximal bound (`wiener_osc_tail_uniform`, `wiener_osc_moment`) | `Infra/Wiener/MaxBound.lean` | PROVED, standard axioms |
-| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation PROVED; derivative bounds and norm integral open |
+| `prop:weights`, `eq:dual` | hierarchy before the first exit | plan `harness/blueprint/HIERARCHY.md` | planned, corrections being entered |
+| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral and `angular_holds : AngularStatement` PROVED, standard axioms |
+| Limit equation, group K | `K` Borel, periodic, `|K| ≲ d^{-2}`, `|DK| ≲ d^{-3}`, exact near integral over the cell, both geometries | `Limit/Kernel.lean` | PROVED, standard axioms |
+| Limit equation, group N and singular Gronwall | norms of `B`, `‖ρ‖_{1,p} ≲ ‖h‖_B`, `K ∗ ρ` bounded and continuous, near part `≲ r^{1-3/p}`, canonical field, size of the data in `B` | `Limit/{Norms,Field,Gronwall}.lean` | PROVED, standard axioms |
+| Limit equation, group G (kernel) | the explicit kinetic Gaussian kernel: positivity, mass one, factorisation, weighted moments uniform in `τ ≤ 1` | `Limit/Gauss.lean` | PROVED, standard axioms |
+| Limit equation, G3, G4 | the operators `S_τ`, `S_τ∇_v·`; the shear preserves volume, also over the periodic cell; `‖T_κ h‖_B ≤ 4 ∫|κ|⟨b⟩⁴ ‖h‖_B` (by weighted Jensen) | `Limit/{Shear,KernelLemma}.lean` | PROVED, standard axioms |
+| Limit equation, G0, G5 (first half) | Minkowski integral inequality (`μ` σ-finite); `‖S_τ h‖_B ≲ ‖h‖_B`, `‖S_τ∇_v·g‖_B ≲ τ^{-1/2}‖g‖_B` | `Limit/{Minkowski,Estimates}.lean` | PROVED, standard axioms |
+| Limit equation, G5 (translations), G6, G7, groups D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
+| Hierarchy E1 | `pow_increment_le`: chain inequality for `a^p ϖ` when `a` has downward jumps | `Hierarchy/PowIncrement.lean` | PROVED, standard axioms |
+| End of Part C | comparison, centred force, transfer, forward equation, occupation: plans `harness/blueprint/{ENDGAME,FORWARD}.md`, reviewed and corrected | | to be proved |
+| Hierarchy E2, first part | mollifiers, `L¹` commutator bound uniform in `δ`, commutator identity for divergence-free fields | `Hierarchy/Mollify.lean` | PROVED, standard axioms; the limit `δ → 0` and `energy_inequality` remain |
+| Hierarchy W1 | definitions of scales, weights, energies, fluxes; `weight_bracket_bound`: the bracket of `eq:test` is `≤ C_b k` (both geometries, both signs) | `Hierarchy/{Defs,Weight}.lean` | PROVED, standard axioms |

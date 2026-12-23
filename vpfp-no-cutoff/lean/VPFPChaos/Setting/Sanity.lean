@@ -3,6 +3,8 @@ module
 public import VPFPChaos.Setting.MainStatement
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.OnePath
+public import VPFPChaos.Infra.ODE.RegKernel
+public import VPFPChaos.Infra.ODE.Measurability
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -19,11 +21,10 @@ public import Mathlib.Analysis.Normed.Group.Basic
 Decision C10 of `harness/DECISIONS.md`: every default value of a definition (`sSup`/`⨆`,
 `toReal`, Bochner integral, `tvDist`, `klDiv`, `Classical.choose`, `if`, `Measure.map` of a
 non-measurable map) is shown harmless here, and the basic facts used by the statement are
-checked. Each statement below is either proved, or stated with `sorry` and listed in the report.
-This file is the only one that may contain `sorry`.
+checked. Every statement below is proved.
 
-Sorried lemmas (not yet proved):
-* `pathMap_aemeasurable`: a.e. measurability of the path map (the default of `Measure.map`).
+The deepest one is `pathMap_aemeasurable`, a.e. measurability of the path map (the default of
+`Measure.map`).
 
 The probability property of `particleLaw` and `onePathLaw` is proved from these two
 measurability lemmas.
@@ -136,14 +137,14 @@ theorem pathMap_allCem_iff (I : Interaction) {N : ℕ} (hN : 0 < N) (T : ℝ≥0
 essential sanity fact for `particleLaw`: in this Mathlib version, `Measure.map f μ` for a map
 that is not a.e. measurable is the Dirac mass at an arbitrary point (`Classical.ofNonempty`),
 which is a probability measure. So the statement "is a probability measure" holds for junk, and
-only this lemma shows that `particleLaw` is the genuine image law. Sorried: measurability follows
-from the continuous dependence of the solution on `(z0, w)` on the open sets `{T < lifetime}`
-(Gronwall, with uniqueness), and from the cemetery map on the complement. -/
+only this lemma shows that `particleLaw` is the genuine image law. Measurability follows
+from the regularised system (`Infra/ODE/Measurability.lean`): the path map is a countable
+piecewise limit of continuous maps on the sets where the solution is strictly separated. -/
 theorem pathMap_aemeasurable (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : Measure (Config N))
     [IsProbabilityMeasure μ] (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W) :
     AEMeasurable (fun p : Config N × (Fin N → C(ℝ≥0, Pos)) => pathMap I T p.1 p.2)
-      (μ.prod (Measure.pi fun _ : Fin N => W)) := by
-  sorry
+      (μ.prod (Measure.pi fun _ : Fin N => W)) :=
+  pathMap_aemeasurable_of I T μ W hW
 
 /-- The law of the `N` particle paths is a probability measure (by the instance for pushforward
 measures; the genuine content is `pathMap_aemeasurable`). -/
@@ -219,41 +220,6 @@ theorem etvDist_ne_top_of_probability (μ ν : Measure Phase) [IsProbabilityMeas
 
 /-! ## The whole-space interaction satisfies the structure -/
 
-/-- `(‖y‖²)^{-1/2} = ‖y‖⁻¹`, for every `y` (both sides vanish at `0`). -/
-theorem rpow_norm_sq_neg_half (y : Pos) : (‖y‖ ^ 2) ^ (-(1 / 2 : ℝ)) = ‖y‖⁻¹ := by
-  rw [← Real.rpow_two, ← Real.rpow_mul (norm_nonneg y)]
-  norm_num
-  exact Real.rpow_neg_one _
-
-/-- The derivative of `y ↦ ‖y‖⁻¹` at `x ≠ 0`, as a dual vector. -/
-theorem hasFDerivAt_norm_inv {x : Pos} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : Pos => ‖y‖⁻¹) (InnerProductSpace.toDual ℝ Pos (-(‖x‖⁻¹ ^ 3) • x)) x := by
-  have hsq : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
-  have h := ((hasStrictFDerivAt_norm_sq x).rpow_const (p := -(1 / 2 : ℝ)) (Or.inl hsq)).hasFDerivAt
-  have hP : (‖x‖ ^ 2) ^ (-(1 / 2 : ℝ) - 1) = ‖x‖⁻¹ ^ 3 := by
-    rw [← Real.rpow_two, ← Real.rpow_mul (norm_nonneg x)]
-    rw [show (2 : ℝ) * (-(1 / 2 : ℝ) - 1) = ((-3 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
-    simp [zpow_neg, inv_pow]
-  convert h using 1
-  · funext y
-    exact (rpow_norm_sq_neg_half y).symm
-  · ext v
-    rw [hP]
-    simp [InnerProductSpace.toDual_apply_apply, innerSL_apply_apply]
-    ring
-
-/-- The gradient of `y ↦ a / ‖y‖` at `x ≠ 0`. -/
-theorem gradient_div_norm {a : ℝ} {x : Pos} (hx : x ≠ 0) :
-    gradient (fun y : Pos => a / ‖y‖) x = -(a * ‖x‖⁻¹ ^ 3) • x := by
-  have h : HasFDerivAt (fun y : Pos => a / ‖y‖)
-      (InnerProductSpace.toDual ℝ Pos (-(a * ‖x‖⁻¹ ^ 3) • x)) x := by
-    convert (hasFDerivAt_norm_inv hx).const_mul a using 1
-    · funext y
-      simp [div_eq_mul_inv]
-    · ext v
-      simp [InnerProductSpace.toDual_apply_apply]
-      ring
-  exact (hasGradientAt_iff_hasFDerivAt.mpr h).gradient
 
 /-- The whole-space potential `ε c / |x|` is smooth off the origin. -/
 theorem whole_g_contDiffOn (c ε : ℝ) :

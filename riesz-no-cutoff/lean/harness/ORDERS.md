@@ -84,3 +84,166 @@ Orders:
    element of each hypothesis.
 3. The same check for the parameters: no hypothesis `∀ N, …` which fails only at N = 0 or N = 1.
 4. Report the correction in REPORTS.md. Then continue with B03 and B01 as planned.
+
+## 2026-12-23, review of `3cc863c` and `32d761c`: smoothness correction ACCEPTED
+
+I read the corrected `Prelude` and `Profile`, the new `Linearised`, and the interfaces of `Gaussian`,
+`Isonormal`, `SecondChaos`, `CentredL2`. The correction is right, no other occurrence of `ContDiff ℝ ⊤` is
+left, and the kernels, `IsVlasovFrame`, `IsonormalProcess`, `GaussianCoordinateLaw` and `centredL2` are
+faithful. Good work. Six orders, 1-4 before the statements B03 and B01:
+
+1. **Range of `exists_baseProfile`, `exists_strongProfile`.** They claim local existence for all 1 < α < 3.
+   For α > 2 the field `K * ρ` is less regular than `ρ` (loss of α - 2 derivatives) and a local theory in
+   smooth spaces is not available in general. State both for `1 < α ≤ 2`, which contains the range of all
+   the headline theorems, and record it as D2 in the DEVLOG. Prove only the strong one;
+   `exists_baseProfile` follows by `StrongProfile.toBaseProfile`.
+2. **`exists_isLinearisedPropagator` cannot be applied.** It asks for the representation and the continuity of
+   `T` for all real times, but `exists_pulledBackOperator` gives them on `[0, T+1]` only. State it on an
+   interval `S = Set.Icc a b`, with `ContinuousOn T S`. Add the missing node: `T_t` is norm-continuous on
+   `[0, T+1]`. Beware: `sup_z` of the difference of the kernels in Schur's test is NOT small, since the
+   displacement along the characteristics grows with |v|. Argument: the part of the kernel with
+   |x - x'| < r has small Schur norm uniformly in t, and the rest is a bounded kernel, continuous in t for
+   each (z, z'), so its Hilbert-Schmidt norm with respect to the probability measure `f_0 ⊗ f_0` is
+   continuous by dominated convergence.
+3. **`representsIntegralOperator_adjoint` does not cover the case we need.** For α ≥ 3/2, |K|² is not locally
+   integrable and `T_t` is not Hilbert-Schmidt. Replace the hypothesis by the two Schur bounds
+   (`∃ C`, for a.e. z, `∫ |K z z'| dμ(z') ≤ C`, and the same with the variables exchanged, `K` measurable);
+   keep the Hilbert-Schmidt version as a second lemma if you use it. Check every other place where a kernel
+   is assumed to be Hilbert-Schmidt: `T_t`, `b_s`, `J_t` are not for α ≥ 3/2. That `A_t` is, is a theorem of
+   the paper.
+4. **The space of B01, B03, B05.** State them on `HH = centredL2 (f_0 dz)` as in the paper, not on all of `L²`.
+   So the propagator interface needs a version on `HH` (`T_t` maps `HH` into `HH` by the second centring).
+   The Gaussian laws `N_C` need a complete basis: `HilbertBasis ℕ ℝ HH`, an orthonormal sequence is not
+   enough. Add the node that such a basis exists.
+5. In the headline theorems quantify over all `Φ`, `U` which satisfy the interfaces, with separate
+   nodes for existence, as you did for the particle flow. Uniqueness of `U` is then a lemma worth having
+   (Gronwall), since it makes the statement independent of the choice.
+6. The nodes `exists_secondChaosLimit` and `isSecondChaosLimit_eq_ae_of_resolution` do not depend on
+   anything open: you may give them, and the generic part of 2, to free provers now, before Gate 2a.
+
+Next: Gate 2a with B04, B03, B01 and the statements of sections 1-4.
+
+## 2026-12-23, review of `c13c371` (B03, B01, covariance layer): B01 ACCEPTED with order 4; B03 NOT accepted
+
+**Your branch does not contain my previous review** (commit `127d2eb` on `main`, the section above this one).
+Before each batch run `git fetch` and merge `main`, then read this file. Orders 1, 2, 3 and 5 of that section
+are still to be done; order 4 is done for B01 (your `CountableCentredBasis` is a complete basis, fine), and for
+B03 the full `L²` with zero-average tests is accepted, since `A_t` kills the constants: say so in the docstring.
+
+B01 (`TheoremMain`, `Covariance`): read against TeX 130-156. The supremum, the dichotomy, the contiguity, the
+covariance `I + (k/N)(Σ_t - I)` on `L²₀` and the distance are faithful. Good work.
+
+B03 (`TheoremProcess`), corrections in order of importance:
+
+1. **`continuous_processJointPath` is FALSE.** It is stated for an arbitrary `S : ℝ → Config N → Config N`, with
+   no flow hypothesis and no profile hypothesis: take `S t = id` for rational `t` and a translation otherwise.
+   Since `processJointPath` is built on it, everything after it rests on a false statement. Even with
+   `IsRieszParticleFlow` nothing is known when `Z` lies in the collision set. Correct form: the lemma takes
+   `BaseProfile`, `IsRieszParticleFlow α S` and `IsCollisionFree Z`; the definition of the path uses
+   `if h : Continuous (…) then ⟨_, h⟩ else 0`, and a lemma says that the default is taken only on a null set
+   of `G_0` (the collision set is Lebesgue-null: you have proved it). This default is harmless; say so.
+2. **The residual is not well defined.** `processResidualValue` evaluates `U_t^* φ_t`, a class in `L²`, at the
+   points `Z_i`, for ALL `t` in an interval at once. The representative of a class is arbitrary for each `t`,
+   and an uncountable union of null sets need not be null, so the statement cannot be proved. Correct form:
+   for every `ψ : ℝ → Phase → ℝ`, jointly continuous on `[0,T] × Phase` and bounded, with
+   `ψ t =ᵐ U_t^* φ_t` for each `t`, the residual with `ψ` tends to zero uniformly in probability; and a separate node:
+   such a `ψ` exists (`T_t^*` maps bounded functions to bounded continuous functions, since `K` is locally
+   integrable and bounded at infinity, and `U_t^* φ` solves the adjoint integral equation).
+3. **`exists_continuousLimitModel`** is stated for any `D` and any `α`, without profile hypotheses. The continuity of
+   `t ↦ A_t` in Hilbert-Schmidt norm, which the modification of `I_2(A_t)` needs, is not known then. Add the
+   hypotheses of the theorem (`1 < α ≤ 1927/1000`, `BaseProfile`, `StrongProfile` above the threshold).
+4. **Quantify over all data, as in order 5 of the previous review, for B01 and B03.** Replace the chosen
+   `D`, `W`, basis and limit path by `∀ D : LinearisedData α T f`, `∀ W : IsonormalData _`, `∀ B : CountableCentredBasis _`,
+   `∀ L : ContinuousLimitModel D W φ`, with the existence nodes separate. But first remove the field `spectral`
+   from `LinearisedData`: it contains `Σ λ_i² < ∞`, i.e. that `A_t` is Hilbert-Schmidt, which is an ASSERTION of the
+   theorem and must not become a hypothesis. Take instead a family of resolutions `res t` of `A_t` as a separate
+   argument of the limit, and state as a node that `A_t` is Hilbert-Schmidt with `I + A_t > 0`, hence that resolutions exist.
+   The other fields are consequences of the propagator equation: keep them, with a lemma that they follow.
+5. **`ProcessTest`**: Mathlib's `fderiv` is `0` where the function is not differentiable, so
+   `bound_time_deriv_spatial` says nothing for a time derivative which is not differentiable in `z`. The paper asks
+   `∂_t φ_t ∈ C_b^1`: add `ContDiff ℝ 1 (timeDerivOn T toFun t)` for each `t ∈ [0,T]`.
+
+General rule from 1 and 3, to add to your checklist: **an open node is an axiom until it is proved, so it needs all its
+hypotheses**. For each `sorry` ask: which hypotheses does the paper use here, and are they all in the statement? Please
+review in this way every open node you already have, and list the result in REPORTS.md.
+
+Next: these corrections and the outstanding orders, then Gate 2a. The generic nodes `exists_hasSpectralResolution`,
+`spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution` and
+`exists_countableCentredBasis` do not depend on the above: give them to free provers now.
+
+## 2026-12-23, review of `b625b41` (B05-B09): B06 ACCEPTED; B05, B07, B08, B09 NOT accepted
+
+**Your branch still does not contain `main`** (`git merge-base` says that the reviews `127d2eb` and `f603121` are missing).
+All the orders of the two sections above are outstanding. FIRST ACTION, before anything else:
+`git fetch origin && git merge origin/main`, read this file to the end, and list in REPORTS.md each order with "done" or "open".
+Do not start B10-B19 before this.
+
+What is good: the exact residuals, the suprema in `ℝ≥0∞`, the explicit integrability conclusions, the propagator without the
+spectral field. I compared `eq:mid0`-`eq:mid3`, `𝒰`, the scale quantities, `eq:backward` and the operator equation with the TeX: they agree.
+
+**General error of this batch: `Classical.choice` of an underspecified object.** A theorem about a chosen object can only use the
+fields of its structure. If the fields do not determine the object, the theorem is about an arbitrary one, and is false or unprovable.
+Order 5 of the first review (quantify over ALL data satisfying the interface) is a test for this: if the theorem becomes false
+for some data, the interface is too weak.
+
+**B09 (`Sign`), blocking.** `PredictionData` asks only for the initial value, measurability and omission. The CONSTANT path
+`predicted N i j k u Z = Z k` satisfies all four fields, and so does any `Z k + u • c`. So `chosenPredictionData` is not the prediction
+of the paper, `exists_predictionData` is trivial, and `lemma_sign` does not say anything about `eq:update`. Correct form: DEFINE
+the paths. (a) `Q_l` of `eq:curl`; (b) the independent characteristics `Z_i^0`, from the Vlasov flow; (c) one update `eq:update`: the paths solve
+`X' = V`, `V'(u) = N^{-1} ∑ Q_l(Ẑ_k(u) - Ẑ_{p'}(u))` with GIVEN right-hand side, so they are explicit time integrals, not an ODE;
+(d) `n` updates of the background without `i, j`, radius `b`, the last with `b'`; (e) `n` updates of `i` and of `j` along the background.
+All this is an explicit recursion on `n`, with no choice and no existence node. Then initial value, measurability and omission are lemmas (prove them now).
+`lemma_sign` reads: there is `n₀` such that for each `n ≥ n₀` the estimate holds. You will need the same definitions for `eq:good`, `eq:twopred`, `eq:trpred`.
+Second point: `C_ik` satisfies `|m D_0 C_ik| ≲_* S_ik` only for `|v_i|, |v_k| ≤ N^η` (TeX after `eq:switch`). As the multiplier hypothesis is for all marks,
+write in the docstring that the application must first cut off the velocities.
+
+**B08 (`Mid`), blocking.**
+1. The hypothesis `d ≤ 2 - α` is missing (TeX: "Write `d` for a number in `[0, 2-α]`, `d < 1/2`"). Without it the shell bound
+   `|K| ≲ r^{-2+d}` fails, for example `α = 2`, `d = 0.07`. Add `sc.d ≤ 2 - α` to `lemma_mid`.
+2. Uniformity in the shell. The lemma is used for `O(log N)` shells `r = 2^{-m}`, whose exponent `z` depends on `N` and runs over an interval.
+   A statement for one fixed power `N^{-p}`, with constants depending on the sequence, cannot be summed. State it for scales depending on a parameter `z` in a
+   compact interval, with all `≪` uniform in `z` (one `c > 0` and one constant), and conclude with `σ`, `C_η` and `N₀` independent of `z`. The fixed-power version is a special case.
+3. `exists_midScaleData` says only `Nonempty`, while its docstring speaks of the table. What is used is that THE ROWS of `eq:scales` and `eq:midtable`
+   (affine in `z`) satisfy the relations: state it for these explicit scales. This is rational arithmetic at the end points, since the exponents are affine in `z`
+   (the final table of Section 4.4 gives them). Give it to a free prover: it also checks the numbers of the paper.
+
+**B07 (`Backward`), blocking.** `Pkernel s t` is an arbitrary representative of an `L²` class for each `(s,t)`, so
+`particleTransportDerivative` of `r ↦ B_N(P_{r,t})` along ONE trajectory is not determined (change the representative on a null set which depends on `r`), and
+`lemma_backward_error` cannot be proved for the chosen data. This is point 2 of the B03 review again. The paper says (TeX 560-562) that for fixed `R` the kernel
+`P`, its first phase derivatives and their terminal derivatives are bounded by `C_R`: put it in the structure. Fields: `Pkernel` jointly continuous in `(s,t,z,z')`,
+`C¹` in the phase variables with bounded derivatives (uniformly in `s,t`), differentiable in `s`; symmetric and separately centred. Then the representative is unique, and the theorem can
+quantify over all data. The existence node has these properties as its content.
+
+**B05 (`Micro`).**
+1. (iii), locality: too strong. The correction at time `r` uses `f, a` on `[r, r + N^{-2ω}]`. If the data agree on `[0, s + N^{-2ω}]`, the corrections agree for `r ≤ s`, NOT for `r ≤ s + N^{-2ω}`.
+   Your form implies (take `s = r - N^{-2ω}`) that `P` at `r` depends on the past only. Correct: `∀ r ∈ [0, s]`, `P N f a r = P N f' a' r`, and the residuals
+   `D_N P + B_N(·)` agree at each `r ∈ [0, s]` on collision-free `Z` (this is what the paper uses).
+2. (iii), time regularity of the symbol: `UniformPolynomialSymbolBounds` says nothing about `s ↦ a s`, which may be non-measurable; then the statement is false. Add that `a` and
+   its phase derivatives are jointly continuous on `[0,T+1] × Phase` (the derivative of `∫_0^h (1-u/h) a_{s+u} du` needs continuity in time).
+3. (i), joint `C^∞` in `(s,Z)` is more than what is used: `ContDiffOn ℝ 1` is enough for Theorems 1 and 2. Weaken it (less to prove).
+4. For `s` close to `T + 1` the lag leaves the interval of the profile; the statement remains true with a cut-off in time after `T`. Say so in the docstring.
+
+**B06 (`Schatten`): accepted**, with order 5: `∀ D : LinearisedPropagatorData α T f` instead of the chosen data (its fields determine `U` by Gronwall).
+
+Next: merge `main`; the outstanding orders; the corrections above; the review of every open node ("which hypotheses does the paper use here, are they all in the statement?
+is every chosen object determined by its fields?"), with the result in REPORTS.md; only then B10-B19 and Gate 2a.
+Free provers can start now with: the scale table of B08.3, the lemmas on the explicit prediction of B09, `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`,
+`exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, `exists_countableCentredBasis`.
+
+## 2026-12-23, review of `19a08ac` (B10, B11): B10 ACCEPTED; B11 NOT accepted. STOP before B12: merge `main` first
+
+**Your branch STILL does not contain `main`.** Three reviews (`127d2eb`, `f603121`, `11c0ff5`) and this one are only on `main`. Until they are merged you repeat errors that
+are already described there: point 1 below is point 1 of the first review, copied into a new file. Do now, before any other work:
+`git fetch origin && git merge origin/main`, read this file from the beginning, and answer each order in REPORTS.md with "done" (commit) or "open".
+Do not start B12-B19. I review no further statement batch before this is done.
+
+**B10 (`Estimates/LimitsRemark`): accepted.** I recomputed the arithmetic of `rem:limits` from the TeX; hypotheses and conclusions agree.
+
+**B11 (`Variants/ZeroDensity`).** `FlatProfile` agrees with `eq:flat`; the separation of the empirical path from the likelihood is right; the change of `velocityScore` is accepted. To correct:
+1. `continuous_zeroEmpiricalPath` is FALSE: `S` is an arbitrary map without any flow hypothesis. Even with `IsRieszParticleFlow` nothing is known for `Z` in the collision set.
+   Correct form, as ordered for `continuous_processJointPath`: hypotheses `IsRieszParticleFlow α S` and `IsCollisionFree Z`; the path-valued variable is this path for collision-free `Z`
+   and a fixed default otherwise (the collision set is null). `zeroEmpiricalPath` and `ZeroEmpiricalConclusion` then take `hS`. Repair both files with ONE common lemma for the field component.
+2. `exists_flatProfile` is claimed for every `1 < α < 3`. For `α > 2` no local existence theory is available to us. Restrict it to `α ≤ 2`; this covers every use in `cor:zero`.
+3. Order 5: `corollary_zero_*` must quantify over all `D : LinearisedData α T f`, not over the chosen one. The same for the centred basis and for the continuous modification
+   (its law on `C([0,T])` is determined by `ae_eq`, so nothing is lost).
+4. `zeroTVSupremum` is a real `sSup`, equal to `0` when the set is unbounded. Prove that each error is `≤ 1` (both distances lie in `[0,1]`), hence `BddAbove`, or use the supremum in `ℝ≥0∞` as in B05-B09.

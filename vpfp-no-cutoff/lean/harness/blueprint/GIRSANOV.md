@@ -1,5 +1,7 @@
 # BLUEPRINT GIRSANOV: entropy of the comparison paths (paper L750-790)
 
+CORRECTED (coordinator review of this file): (1) `onePath_lipschitz` now has the hypotheses `w 0 = 0`, `w' 0 = 0` (off this set `onePath` is the constant default path; `measurable_onePath` stays true for all `w`: continuous on the closed set `{w 0 = 0}` and equal to the constant path `z0` off it, glue by `Measurable.piecewise`). In G8 all noises have value `0` at `0` (`w` a.e. by `IsBrownianReal.eval_zero_ae_eq_zero`, `interp` starts at `0`, `driftPath` adds `∫_0^0 = 0`). (2) In `compPaths_eq_of_sol` the drift carries the indicator `u ≤ T ∧ u < τ_j`, so that `δ` vanishes after `T` (where `OneField` says nothing on `E`) and `driftPath` never uses its fallback; joint measurability of `δ` then follows from `ContinuousOn` of `E` on the closed strip `[0,T] × ℝ³` (`OneField.cont`) together with progressive measurability of `Z`; the same indicator must be used in HIERARCHY.
+
 Status: statements elaborated in `scratch/blueprint/Girsanov.lean` (compiles with `sorry`; it imports the scratch file
 `Dynkin.lean`, compiled to `scratch/blueprint/Dynkin.olean`, via `LEAN_PATH=$LEAN_PATH:$PWD/scratch/blueprint`). Statements below are copied
 verbatim from that file. Binding decisions: P2 (explicit discrete density, induction on the mesh, data processing `klDiv_map_withDensity_exp_neg_le`),
@@ -132,6 +134,7 @@ on the start and on the noise path in the sup norm on `[0,T]` (Gronwall with the
 `ℓ`); `onePath` is the chosen solution of `Setting/Limit.lean`. -/
 theorem onePath_lipschitz (I : Interaction) {T : ℝ≥0} {E : ℝ → Pos → Pos} {ℓ : ℝ → ℝ}
     (hF : OneField T E ℓ) : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (z z' : Phase) (w w' : C(ℝ≥0, Pos)),
+      w 0 = 0 → w' 0 = 0 →
       dist (onePath I T E z w) (onePath I T E z' w') ≤ Cg * (‖z - z'‖ + supDist T w w') := by
   sorry
 ```
@@ -149,8 +152,8 @@ noncomputable def compMap (I : Interaction) (T : ℝ≥0) (E : ℝ → Pos → P
 ```
 Proofs. `interp`: continuity of each path (finite sum of continuous clamps; the `by sorry` of the scratch file is `continuity`/`fun_prop`); `interp_mesh`: for `m < k` the clamp is `1`, for `m ≥ k` it is `0` (`mesh` is increasing, `mesh_step` of DYNKIN D7).
 `continuous_interp`: finite sum of continuous maps in `y`; topology of `C(ℝ≥0, Pos)` is compact-open, use `ContinuousMap.continuous_of_continuous_uncurry`. `supDist_interp_le`: for `s ∈ [t_k, t_{k+1}]`, `interp(s) = w(t_k) + θ (w(t_{k+1}) - w(t_k))` with `θ ∈ [0,1]`, hence `interp(s) - w(s) = (1-θ)(w(t_k) - w(s)) + θ (w(t_{k+1}) - w(s))` is a convex combination of two vectors of norm `≤ η` (both `|t_k - s|, |t_{k+1} - s| ≤ h`), so `‖interp(s) - w(s)‖ ≤ η` (`norm_add_le`, `θ + (1-θ) = 1`).
-`onePath_lipschitz` is the difference estimate `oneEq_difference`/Gronwall of `Infra/ODE/OnePath.lean` (`‖ΔZ‖_∞ ≤ C(‖Δz‖ + √(2σ) ‖Δw‖_∞)` by the finite partition on which `∫(1+ℓ) ≤ 1/2`, constants multiply over the pieces). It is stated here because it is used twice (G9, G11).
-`measurable_onePath`: continuous hence Borel (`Continuous.measurable`; `C(Icc, Phase)` carries the Borel structure). Dependencies: haikuC1.
+`onePath_lipschitz` (for `w 0 = w' 0 = 0`) is the difference estimate `oneEq_difference`/Gronwall of `Infra/ODE/OnePath.lean` (`‖ΔZ‖_∞ ≤ C(‖Δz‖ + √(2σ) ‖Δw‖_∞)` by the finite partition on which `∫(1+ℓ) ≤ 1/2`, constants multiply over the pieces). It is stated here because it is used twice (G9, G11).
+`measurable_onePath`: on the closed set `{w 0 = 0}` (closed in `C(ℝ≥0,Pos)`: evaluation is continuous) `onePath` is continuous by `onePath_lipschitz`, off it equal to the constant path `z0`; `Measurable.piecewise`. Dependencies: haikuC1.
 
 ### G5 (group C). Pair lower semicontinuity (`Infra/Entropy/LowerSemicontinuity.lean`, 80 lines)
 ```lean
@@ -311,13 +314,17 @@ Chain rule for `P_Y ≪ μ ⊗ γ ≪ f^N ⊗ γ`: `llr(P_Y, f^N ⊗ γ) = llr(P
 `(μ.prod γ).rnDeriv (f.prod γ) = (μ.rnDeriv f) ∘ fst`; if no such lemma, prove through `withDensity_rnDeriv_eq` and `Measure.prod_withDensity_left`), and `∫ llr(μ,f^N)(z) dP_Y = KL(μ|f^N)` since the `z`-marginal of `P_Y` is `μ`: so
 `KL(P_Y | f^N⊗γ) = KL(P_Y|μ⊗γ) + KL(μ|f^N)` (`klDiv_of_ac_of_integrable` (confirmed), integrability from `hent`). Then data processing and the limit as before.
 
+**Simpler route (adopted).** (i) G9 with a general initial law `μ`: `KL(P̃ | R_μ) ≤ ½ driftEnergy`, `R_ρ` = law of the driftless comparison paths started from `ρ` (`(Pr ρ W).map (compPathsM I T E id 0)`), same proof as G9.
+(ii) With `e(X) = (X_i(0))_i`, `R_μ = R_{f^N}.withDensity ((dμ/df^N) ∘ e)` since `e ∘ compPathsM = fst` and `(μ.prod W^N) = (f^N.prod W^N).withDensity ((dμ/df^N) ∘ fst)`.
+(iii) Abstract lemma: if `P ≪ R_μ = R.withDensity (ρ ∘ e)`, `P.map e = μ = f.withDensity ρ`, then `KL(P|R) = KL(P|R_μ) + KL(μ|f)` (only `≤` needed). `T = 0` excluded as in G9.
+
 ### G11. Identification with the true particles (`Main.lean`, ~100 lines; group F)
 ```lean
 open Classical in
 /-- **The comparison paths agree with the true particles up to `τ_i`.** If `Z_i` solves the
 particle equation with drift `b_i` on `[0, τ_i]`, then with
 `δ_i(u) = 1_{u<τ_i} (b_i(u) - E_u(X_i(u)))/√(2σ)` the comparison path `Z̃_i = Ψ(z_i(0), w_i + ∫δ_i)`
-equals `Z_i` on `[0, τ_i ∧ T]` (uniqueness for the one-particle equation, `oneEq_global_unique`). -/
+equals `Z_i` on `[0, τ_i ∧ T]`; the indicator `u ≤ T` keeps `δ` supported in `[0,T]`, where `OneField` controls `E` (uniqueness for the one-particle equation, `oneEq_global_unique`). -/
 theorem compPaths_eq_of_sol (I : Interaction) {T : ℝ≥0} {E : ℝ → Pos → Pos} {ℓ : ℝ → ℝ}
     (hF : OneField T E ℓ) (z0 : U → Config N) (τ : Fin N → Samp U N → ℝ≥0∞)
     (Z : ℝ≥0 → Samp U N → Config N) (b : ℝ≥0 → Samp U N → Fin N → Pos) {Cδ : ℝ}
@@ -331,7 +338,7 @@ theorem compPaths_eq_of_sol (I : Interaction) {T : ℝ≥0} {E : ℝ → Pos →
         + Real.sqrt (2 * I.σ) • p.2 i t)
     (i : Fin N) (t : Set.Icc (0 : ℝ) (T : ℝ)) (ht : ((t : ℝ).toNNReal : ℝ≥0∞) ≤ τ i p) :
     compPaths I T E z0
-      (fun u q j => if (u : ℝ≥0∞) < τ j q then
+      (fun u q j => if u ≤ T ∧ (u : ℝ≥0∞) < τ j q then
         (Real.sqrt (2 * I.σ))⁻¹ • (b u q j - E u (Z u q j).1) else 0) p i t = Z t.1.toNNReal p i := by
   sorry
 ```
