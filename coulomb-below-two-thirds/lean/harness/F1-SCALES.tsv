@@ -1,0 +1,93 @@
+section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
+2	inner	7/10	polynomial position box	<	8/5	yes
+2	inner	7/10	confidence grows	<	20063/200000	yes
+2	inner	7/10	averaging confidence	<	121/1000000	yes
+2	inner	7/10	primitive individual row	<	489/12500	yes
+2	inner	7/10	bias N eps^2	<	2/5	yes
+2	inner	7/10	derivative on time mesh	<	1540063/200000	yes
+2	inner	7/10	acceleration on speed mesh	<	13/5	yes
+2	inner	7/10	instantaneous bias	<	111677/1000000	yes
+2	inner	7/10	integrated bias	<	999/500000	yes
+2	inner	7/10	instantaneous Bernstein	<	158567/1000000	yes
+2	inner	7/10	Gram GLZ instantaneous	<	67561/250000	yes
+2	inner	7/10	Gram GLZ integrated	<	32113/200000	yes
+2	inner	7/10	Gram GLZ supremum	<	79937/100000	yes
+2	inner	7/10	truncated row squares instantaneous	<	293689/500000	yes
+2	inner	7/10	truncated row squares integrated	<	477699/1000000	yes
+2	inner	7/10	far centred rows, variance	=	0	yes
+2	inner	7/10	far centred rows, supremum	=	0	yes
+2	inner	7/10	Gram GLZ variance, instantaneous	<	67561/500000	yes
+2	inner	7/10	Gram GLZ row, instantaneous	<	534807/1000000	yes
+2	inner	7/10	Gram GLZ variance, integrated	<	32113/400000	yes
+2	inner	7/10	Gram GLZ row, integrated	<	191987/400000	yes
+2	inner	7/10	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	inner	7/10	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	inner	739/1000	polynomial position box	<	761/500	yes
+2	inner	739/1000	confidence grows	<	20063/200000	yes
+2	inner	739/1000	averaging confidence	<	121/1000000	yes
+2	inner	739/1000	primitive individual row	<	3/25000	yes
+2	inner	739/1000	bias N eps^2	<	239/500	yes
+2	inner	739/1000	derivative on time mesh	<	1524463/200000	yes
+2	inner	739/1000	acceleration on speed mesh	<	1261/500	yes
+2	inner	739/1000	instantaneous bias	<	111677/1000000	yes
+2	inner	739/1000	integrated bias	<	999/500000	yes
+2	inner	739/1000	instantaneous Bernstein	<	158567/1000000	yes
+2	inner	739/1000	Gram GLZ instantaneous	<	67561/250000	yes
+2	inner	739/1000	Gram GLZ integrated	<	32113/200000	yes
+2	inner	739/1000	Gram GLZ supremum	<	79937/100000	yes
+2	inner	739/1000	truncated row squares instantaneous	<	293689/500000	yes
+2	inner	739/1000	truncated row squares integrated	<	477699/1000000	yes
+2	inner	739/1000	far centred rows, variance	=	0	yes
+2	inner	739/1000	far centred rows, supremum	=	0	yes
+2	inner	739/1000	Gram GLZ variance, instantaneous	<	67561/500000	yes
+2	inner	739/1000	Gram GLZ row, instantaneous	<	534807/1000000	yes
+2	inner	739/1000	Gram GLZ variance, integrated	<	32113/400000	yes
+2	inner	739/1000	Gram GLZ row, integrated	<	191987/400000	yes
+2	inner	739/1000	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	inner	739/1000	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	outer	7/10	polynomial position box	<	8/5	yes
+2	outer	7/10	confidence grows	<	20063/200000	yes
+2	outer	7/10	averaging confidence	<	121/1000000	yes
+2	outer	7/10	primitive individual row	<	80417/1000000	yes
+2	outer	7/10	bias N eps^2	<	2/5	yes
+2	outer	7/10	derivative on time mesh	<	1540063/200000	yes
+2	outer	7/10	acceleration on speed mesh	<	13/5	yes
+2	outer	7/10	instantaneous bias	<	170807/1000000	yes
+2	outer	7/10	integrated bias	<	121/1000000	yes
+2	outer	7/10	instantaneous Bernstein	<	119147/1000000	yes
+2	outer	7/10	Gram GLZ instantaneous	<	144977/500000	yes
+2	outer	7/10	Gram GLZ integrated	<	29817/250000	yes
+2	outer	7/10	Gram GLZ supremum	<	79937/100000	yes
+2	outer	7/10	truncated row squares instantaneous	<	66031/125000	yes
+2	outer	7/10	truncated row squares integrated	<	178781/500000	yes
+2	outer	7/10	far centred rows, variance	=	0	yes
+2	outer	7/10	far centred rows, supremum	=	0	yes
+2	outer	7/10	Gram GLZ variance, instantaneous	<	144977/1000000	yes
+2	outer	7/10	Gram GLZ row, instantaneous	<	272331/500000	yes
+2	outer	7/10	Gram GLZ variance, integrated	<	29817/500000	yes
+2	outer	7/10	Gram GLZ row, integrated	<	459319/1000000	yes
+2	outer	7/10	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	outer	7/10	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	outer	739/1000	polynomial position box	<	761/500	yes
+2	outer	739/1000	confidence grows	<	20063/200000	yes
+2	outer	739/1000	averaging confidence	<	121/1000000	yes
+2	outer	739/1000	primitive individual row	<	41417/1000000	yes
+2	outer	739/1000	bias N eps^2	<	239/500	yes
+2	outer	739/1000	derivative on time mesh	<	1524463/200000	yes
+2	outer	739/1000	acceleration on speed mesh	<	1261/500	yes
+2	outer	739/1000	instantaneous bias	<	170807/1000000	yes
+2	outer	739/1000	integrated bias	<	121/1000000	yes
+2	outer	739/1000	instantaneous Bernstein	<	119147/1000000	yes
+2	outer	739/1000	Gram GLZ instantaneous	<	144977/500000	yes
+2	outer	739/1000	Gram GLZ integrated	<	29817/250000	yes
+2	outer	739/1000	Gram GLZ supremum	<	79937/100000	yes
+2	outer	739/1000	truncated row squares instantaneous	<	66031/125000	yes
+2	outer	739/1000	truncated row squares integrated	<	178781/500000	yes
+2	outer	739/1000	far centred rows, variance	=	0	yes
+2	outer	739/1000	far centred rows, supremum	=	0	yes
+2	outer	739/1000	Gram GLZ variance, instantaneous	<	144977/1000000	yes
+2	outer	739/1000	Gram GLZ row, instantaneous	<	272331/500000	yes
+2	outer	739/1000	Gram GLZ variance, integrated	<	29817/500000	yes
+2	outer	739/1000	Gram GLZ row, integrated	<	459319/1000000	yes
+2	outer	739/1000	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	outer	739/1000	Gram GLZ row, trajectory	<	619433/1200000	yes

@@ -19,3 +19,21 @@ Exact target I:result: N≥2, β∈[7/10,739/1000], η=σ*=10^-6, ε=N^-β, q=N^
 | F-H7 | 282–390 | proof roadmap; suppression of repeated work, coarse marks/offset predictor, two restart gains, obstruction at ε=N^-1 | F-S3 and respective proofs | explanatory; no hypotheses |
 
 Architecture: law → centered likelihood → product tests → deterministic stress/fast/long → block selection plus exterior estimates → step comparison → coarse primitive and fine displacement/restarts → signed work and closure → consequences. All event tests must be simultaneous on fixed finite choices BEFORE selecting adaptively. No use of Part D theorem with its β<2/3 scale hypotheses. Structural lemmas may be copied with provenance only if rechecked under F's hypotheses; Part A is frozen. The final statements have no assumption of successful intermediate bounds.
+
+## Section 2 — likelihood/product/exterior/virial (L391–735)
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-L1 | 394–408 | regularise radially at varrho, global Lipschitz flow, Hamiltonian volume, uniform speed on compact boxes; collision hit tube O_N(varrho²) mesh, invariant conull two-sided limit, density | F-S1,S2 | D F1–F3 SAME except transition; A generic flow, 3050 |
+| F-L2 | 409–427 | A=-grad_v log f, odd K', H symmetric, two projections, cutoff bias N(q+ε²); JW cancellation by IBP | F-L1,S2 | D F4 SAME WITH PARAMETERS, A cancellation 700 |
+| F-L3 | 428–448 | positive likelihood stop, law transfer before stop, polynomial grids, exceptional integration times, speed cap O_a(p), reversibility for reference trajectories | F-L1,L2 | D F5 SAME WITH PARAMETERS, 800 |
+| F-P1 | 480–496 | weighted disjoint tuples simultaneous over weights, m=0 | F-L3 | D P1/A disjoint SAME, 450 |
+| F-P2 | 498–517 | dyadic row omission, greedily delete neighbors; all centres, not merely survivors | F-P1 | D P2/A omission SAME, 650 |
+| F-P3 | 519–529 I:twotime | conditional two-time tube probability min(y³,r³,y³r³/u³), short time uniform characteristic Jacobian | F-S2 | D P3 statement SAME, A TwoTime, 850 |
+| F-P4 | 531–543 | GLZ decouple normalized unordered pair U, row/op/sup norms and moment choice integer; tail | F-P1 | D P4/A GLZ SAME, 300 |
+| F-P5 | 545–560 I:conditional | conditional signed/nonnegative polynomial exponential estimate on restricted good data, exp(pL^C) list union, rare bad colour fraction | F-P4,S3 | D P5 SAME WITH PARAMETERS, 800 |
+| F-X1 | 564–608 ext:Y,ext:A,ext:max | fixed-source partial exterior force, centering mean error, integrated prefixes and terminal restriction; exact statement decomposed by X2–X6 | F-S3,P1–P5 | DIFFERENT D C4 (d≠D, longer prefix), 150 |
+| F-X2 | 609–633 ext:norms | two-variable row L¹,L², sup, integrated shells and short interval sharper bound, Bernstein | F-P3,P4 | NEW 700 |
+| F-X3 | 635–663 ext:mean | conditional Gram kernel, Schur, centred pair and diagonal; truncate squared receiver rows and Bernstein, colour recovery | F-X2,P4 | A Gram pattern NEW 950 |
+| F-X4 | 664–674 | dyadic prefix cover, maxima/square sum, position double integral normalized by h, reverse orientation | F-X3 | NEW 350 |
+| F-X5 | 675–692 ext:max | r₀=Dp^(1/3), far Bernstein, near shell omission reversed by symmetry; keep all sources remove receivers; terminal restriction | F-X2,P2 | NEW 650 |
+| F-V1 | 696–735 I:wbglobal | increasing ≤k labels projected virial, smooth sign, direct and third particle forces, endpoints/entries and exterior impulse | F-S1,L1 | D V1 SAME (only cap/symmetry), 1300 |
