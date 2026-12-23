@@ -85,3 +85,7 @@ Then Part D `Infra/Convex`.
 * `potential_on_Aset`: your counterexample at `N = 1` is right. The statement now has `2 ≤ N →` directly after `[NeZero N]` (blueprint updated). Prove it in this form.
 * For `Stops/Initial.lean`: the proofs on paper of I1 and I3 used a bounded position density. This is not available: `IsInitialDensity` has only a global exponential moment. The statements are true with `ρ ∈ L^p`, `p < ∞`; the corrected argument is at the end of section 3 of `STOPS.md`.
   Look for the `L^p` bound of `ρ` in the library first (your `Endgame/IidQ.lean`, `Limit/Field.lean`).
+
+### 2026-12-23: group P complete
+
+`potential_on_Aset` is checked and merged. Go on with `Stops/Initial.lean` (group I), then `Endgame/KernelIntegrals.lean`, then Part D `RepulsiveChaos/Infra/Convex/*`.

@@ -1,0 +1,180 @@
+RepulsiveChaos.deepExcursion_finite (r : ℝ → ℝ) {T ρ M : ℝ} (hT : 0 ≤ T) (hρ : 0 < ρ) (hM : 0 ≤ M) (hr : ContDiff ℝ 1 r)
+  (hbound : ∀ t ∈ Icc 0 T, |deriv r t| ≤ M) :
+  ∃ es,
+    (∀ (e : ℝ × ℝ), e ∈ es ↔ RepulsiveChaos.DeepExcursion r T ρ e) ∧
+      (∀ e ∈ es, ∀ e' ∈ es, e ≠ e' → Disjoint (Ioo e.1 e.2) (Ioo e'.1 e'.2)) ∧ ↑es.card * ρ ≤ M * T
+RepulsiveChaos.excursions_enumerable (r : ℝ → ℝ) {T M : ℝ} (hT : 0 ≤ T) (hr : ContDiff ℝ 1 r) (hM : 0 ≤ M)
+  (hbound : ∀ t ∈ Icc 0 T, |deriv r t| ≤ M) :
+  ∃ count pairs,
+    Measurable count ∧
+      (∀ (n : ℕ), Measurable (pairs n)) ∧
+        ∀ ρ ∈ Icc (1 / 2) 1,
+          (∀ n < count ρ, RepulsiveChaos.DeepExcursion r T ρ (pairs n ρ)) ∧
+            (∀ (e : ℝ × ℝ), RepulsiveChaos.DeepExcursion r T ρ e → ∃ n < count ρ, pairs n ρ = e) ∧
+              ∀ (i j : ℕ), i < count ρ → j < count ρ → pairs i ρ = pairs j ρ → i = j
+RepulsiveChaos.deep_exits_increment (r : ℝ → ℝ) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (hr : ContDiff ℝ 1 r)
+  (w : ℝ → ℝ × ℝ → ENNReal) (hwm : Measurable (Function.uncurry w)) (B : ℝ) (hB : 0 ≤ B)
+  (hwb : ∀ (ρ : ℝ) (e : ℝ × ℝ), w ρ e ≤ ENNReal.ofReal B) :
+  (∫⁻ (ρ : ℝ) in Icc (1 / 2) 1, ∑' (e : ℝ × ℝ), if RepulsiveChaos.DeepExcursion r t ρ e ∧ s < e.2 then w ρ e else 0) ≤
+    ENNReal.ofReal B * ∫⁻ (u : ℝ) in Ioc s t, ENNReal.ofReal |deriv r u|
+RepulsiveChaos.crossing_pairs (r : ℝ → ℝ) {T ρ : ℝ} (hT : 0 ≤ T) (hr : ContDiff ℝ 1 r)
+  (hreg : ρ ∉ RepulsiveChaos.CriticalValues r T) (h0 : r 0 ≠ ρ) (hTρ : r T ≠ ρ) :
+  ∃ crossings passages unmatched,
+    (∀ (t : ℝ), t ∈ crossings ↔ RepulsiveChaos.regularCrossing r T ρ t) ∧
+      (∀ (e : ℝ × ℝ), e ∈ passages ↔ RepulsiveChaos.CompleteExcursion r T ρ e) ∧
+        (∀ e ∈ passages, e.1 ∈ crossings ∧ e.2 ∈ crossings ∧ deriv r e.1 < 0 ∧ 0 < deriv r e.2) ∧
+          unmatched ⊆ crossings ∧
+            unmatched.card ≤ 2 ∧ ∀ t ∈ crossings, t ∈ unmatched ↔ ∀ e ∈ passages, t ≠ e.1 ∧ t ≠ e.2
+RepulsiveChaos.level_coarea (r : ℝ → ℝ) {T : ℝ} (hT : 0 ≤ T) (hr : ContDiff ℝ 1 r) (w : ℝ → ENNReal)
+  (hw : Measurable w) :
+  AEMeasurable (RepulsiveChaos.crossingWeight r T w) volume ∧
+    ∫⁻ (ρ : ℝ), RepulsiveChaos.crossingWeight r T w ρ = ∫⁻ (t : ℝ) in Ioo 0 T, w t * ENNReal.ofReal |deriv r t|
+RepulsiveChaos.criticalValues_null (r : ℝ → ℝ) (T : ℝ) (hr : ContDiff ℝ 1 r) :
+  volume (RepulsiveChaos.CriticalValues r T) = 0
+RepulsiveChaos.determinant_integrability (d : ℕ) (hd : 1 ≤ d) :
+  ∃ C,
+    0 < C ∧
+      ∀ (M : RepulsiveChaos.Space (d + 1) → Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ),
+        (∀ (i j : Fin (d + 1)), Measurable fun z => M z i j) →
+          (∀ (i j : Fin (d + 1)), Integrable (fun z => M z i j) volume) →
+            (∀ (z : RepulsiveChaos.Space (d + 1)), RepulsiveChaos.PSD (M z)) →
+              ∀ (B : ℝ),
+                0 ≤ B →
+                  (∀ (φ : RepulsiveChaos.Space (d + 1) → ℝ),
+                      RepulsiveChaos.AdmissibleTest φ →
+                        ∫ (z : RepulsiveChaos.Space (d + 1)),
+                            RepulsiveChaos.pairTrace (M z) (RepulsiveChaos.hessianMatrix φ z) ≤
+                          B) →
+                    ∫⁻ (z : RepulsiveChaos.Space (d + 1)), ENNReal.ofReal ((M z).det ^ (1 / ↑d)) ≤
+                      ENNReal.ofReal (C * B ^ (1 + 1 / ↑d))
+RepulsiveChaos.determinant_superadditive {d : ℕ} (hd : 1 ≤ d) (M A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ)
+  (hM : RepulsiveChaos.PSD M) (hA : RepulsiveChaos.PSD A) : M.det ^ (1 / ↑d) + A.det ^ (1 / ↑d) ≤ (M + A).det ^ (1 / ↑d)
+RepulsiveChaos.cube_det_identity {d m : ℕ} (hm : 1 ≤ m) (V : Fin m → RepulsiveChaos.Space d)
+  (S : Matrix (Fin d) (Fin d) ℝ) :
+  (∑ i, RepulsiveChaos.outerMatrix (RepulsiveChaos.spaceTimeVector 1 (V i)) +
+        Matrix.of fun i j => Fin.cases 0 (fun a => Fin.cases 0 (fun b => S a b) j) i).det =
+    ↑m * ((↑m)⁻¹ • ∑ i, ∑ j > i, RepulsiveChaos.outerMatrix (V i - V j) + S).det
+RepulsiveChaos.mixed_plane_minors (A S : Matrix (Fin 3) (Fin 3) ℝ) (hA : RepulsiveChaos.PSD A)
+  (hS : RepulsiveChaos.PSD S) :
+  ∑ i, ∑ j > i, (A i i * S j j + S i i * A j j - A i j * S j i - S i j * A j i) =
+    (∑ i, A i i) * ∑ j, S j j - RepulsiveChaos.pairTrace A S
+RepulsiveChaos.transverse_tensor_bound {m : ℕ} (v n : Fin m → RepulsiveChaos.Space 3) (a : Fin m → ℝ)
+  (ha : ∀ (i : Fin m), 0 ≤ a i) (hn : ∀ (i : Fin m), ‖n i‖ = 1) :
+  have A := ∑ i, RepulsiveChaos.outerMatrix (v i);
+  have S := ∑ i, a i • RepulsiveChaos.outerMatrix (n i);
+  ∑ i, √(a i) * ‖v i - inner ℝ (v i) (n i) • n i‖ ≤ √6 * √((∑ i, A i i) * ∑ j, S j j - RepulsiveChaos.pairTrace A S)
+RepulsiveChaos.rankOne_sine (v w : RepulsiveChaos.Space 3) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+  (∀ (u : RepulsiveChaos.Space 3), ‖inner ℝ v u • v - inner ℝ w u • w‖ ≤ RepulsiveChaos.sineAngle v w * ‖u‖) ∧
+    ∃ u, ‖u‖ = 1 ∧ ‖inner ℝ v u • v - inner ℝ w u • w‖ = RepulsiveChaos.sineAngle v w
+RepulsiveChaos.grid_translation_mass (R : ℝ) (hR : 0 < R) (m : ℕ) (hm : 1 ≤ m) (x : Fin m → RepulsiveChaos.Space 3)
+  (hdiam : ∀ (i j : Fin m), ‖x i - x j‖ ≤ R / 4) :
+  volume
+      {y |
+        (∀ (i : Fin 3), 0 ≤ y.ofLp i ∧ y.ofLp i < R) ∧
+          ∀ (i j : Fin m), RepulsiveChaos.cubeIndex R y (x i) = RepulsiveChaos.cubeIndex R y (x j)} ≥
+    ENNReal.ofReal (R ^ 3 / 4)
+RepulsiveChaos.atomic_support_volume {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n) (z : Fin n → RepulsiveChaos.Space d)
+  (a : Fin n → ℝ) (ha : ∀ (i : Fin n), 0 ≤ a i) (hm : ∑ i, a i = 1) :
+  ∃ φ,
+    RepulsiveChaos.ConvexLip φ ∧
+      ∀ (i : Fin n),
+        ENNReal.ofReal (a i) * volume (Metric.closedBall 0 1) ≤ volume (RepulsiveChaos.supportSlopes φ (z i))
+RepulsiveChaos.determinant_widths {d : ℕ} (K : Set (RepulsiveChaos.Space d)) (hK : IsCompact K) (_hK' : K.Nonempty)
+  (y : Fin d → RepulsiveChaos.Space d) :
+  ENNReal.ofReal |Matrix.det fun i j => (y i).ofLp j| * volume K ≤ ENNReal.ofReal (∏ i, RepulsiveChaos.width K (y i))
+RepulsiveChaos.supportSlopes_compact {d : ℕ} {φ : RepulsiveChaos.Space d → ℝ} (hφ : RepulsiveChaos.ConvexLip φ)
+  (x : RepulsiveChaos.Space d) :
+  (RepulsiveChaos.supportSlopes φ x).Nonempty ∧
+    IsCompact (RepulsiveChaos.supportSlopes φ x) ∧ RepulsiveChaos.supportSlopes φ x ⊆ Metric.closedBall 0 1
+RepulsiveChaos.log_power_small (k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → RepulsiveChaos.logScale N ^ k ≤ C * ↑N ^ γ
+RepulsiveChaos.primary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 100) :
+  (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N ^ 2 * RepulsiveChaos.spacingD N) fun x => 1) ∧
+    RepulsiveChaos.PowerSmall
+        (fun N => RepulsiveChaos.scatterS δ N ^ 2 + RepulsiveChaos.avgTau δ N * RepulsiveChaos.radiusR δ N)
+        RepulsiveChaos.spacingD ∧
+      (RepulsiveChaos.PowerSmall (RepulsiveChaos.radiusR δ) fun N =>
+          RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.spacingD N) ∧
+        (RepulsiveChaos.PowerSmall (fun x => 1) fun N =>
+            RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.avgTau δ N) ∧
+          RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.scatterS δ N ^ 2)
+              (RepulsiveChaos.avgTau δ) ∧
+            (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.avgTau δ N * RepulsiveChaos.spacingD N) fun N =>
+                RepulsiveChaos.radiusR δ N ^ 2) ∧
+              (RepulsiveChaos.PowerSmall
+                  (fun N => RepulsiveChaos.coreM δ N * RepulsiveChaos.avgTau δ N ^ 3 + RepulsiveChaos.avgTau δ N ^ 4)
+                  fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.spacingD N) ∧
+                RepulsiveChaos.PowerSmall
+                  (fun N =>
+                    RepulsiveChaos.coreM δ N * RepulsiveChaos.avgTau δ N + RepulsiveChaos.avgTau δ N ^ 2 +
+                      RepulsiveChaos.avgTau δ N ^ 3 / RepulsiveChaos.coreRadius δ N)
+                  (RepulsiveChaos.likelihoodScale δ)
+RepulsiveChaos.block_scale_gaps (δ σ Cstar : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 100) (hσ : 0 < σ) (hσ' : σ < δ / 2)
+  (hC : 0 < Cstar) :
+  ∃ N₀,
+    ∀ N ≥ N₀,
+      ↑⌈Cstar * RepulsiveChaos.likelihoodScale δ N⌉₊ * RepulsiveChaos.localLambda δ N ≤ ↑N ^ (-δ) ∧
+        RepulsiveChaos.localTime δ N ≤ ↑N ^ (5 / 12) ∧
+          ↑⌈Cstar * RepulsiveChaos.likelihoodScale δ N⌉₊ ≤ RepulsiveChaos.localTime δ N ∧ ↑N ^ (σ / 2) ≤ ↑N ^ (δ / 4)
+RepulsiveChaos.hessianMatrix {d : ℕ} (φ : RepulsiveChaos.Space d → ℝ) (x : RepulsiveChaos.Space d) :
+  Matrix (Fin d) (Fin d) ℝ
+PiLp.toLp_apply.{u_2, u_3} (p : ENNReal) {ι : Type u_2} (α : ι → Type u_3) (x : (i : ι) → α i) (i : ι) :
+  (WithLp.toLp p x).ofLp i = x i
+EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp.{u_4} (ι : Type u_4) [Fintype ι] :
+  MeasurePreserving (⇑(MeasurableEquiv.toLp 2 (ι → ℝ)).symm) volume volume
+MeasureTheory.integral_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) (hf : Integrable f (μ.prod ν)) : ∫ (z : α × β), f z ∂μ.prod ν = ∫ (x : α), ∫ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.integral_integral_swap.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  ⦃f : α → β → E⦄ (hf : Integrable (Function.uncurry f) (μ.prod ν)) :
+  ∫ (x : α), ∫ (y : β), f x y ∂ν ∂μ = ∫ (y : β), ∫ (x : α), f x y ∂μ ∂ν
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ENNReal) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.integral_mono_ae.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) (h : f ≤ᵐ[μ] g) :
+  ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+ConvexOn.map_integral_le.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [CompleteSpace E] {μ : Measure α} {s : Set E} {f : α → E} {g : E → ℝ} [IsProbabilityMeasure μ]
+  (hg : ConvexOn ℝ s g) (hgc : ContinuousOn g s) (hsc : IsClosed s) (hfs : ∀ᵐ (x : α) ∂μ, f x ∈ s)
+  (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) : g (∫ (x : α), f x ∂μ) ≤ ∫ (x : α), g (f x) ∂μ
+LipschitzWith.ae_differentiableAt.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {C : NNReal} {μ : Measure E}
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [μ.IsAddHaarMeasure] {f : E → F} (h : LipschitzWith C f) :
+  ∀ᵐ (x : E) ∂μ, DifferentiableAt ℝ f x
+MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul {s : Set ℝ} {f f' : ℝ → ℝ} (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (hf : InjOn f s) (g : ℝ → ENNReal) :
+  ∫⁻ (x : ℝ) in f '' s, g x = ∫⁻ (x : ℝ) in s, ENNReal.ofReal |f' x| * g (f x)
+Finset.min'.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : α
+Int.floor_le.{u_1} {α : Type u_1} [Ring α] [LinearOrder α] [FloorRing α] (a : α) : ↑⌊a⌋ ≤ a
+Int.lt_floor_add_one.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] (a : R) : a < ↑⌊a⌋ + 1
+Real.exp_le_exp {x y : ℝ} : Real.exp x ≤ Real.exp y ↔ x ≤ y
+Real.rpow_add {x : ℝ} (hx : 0 < x) (y z : ℝ) : x ^ (y + z) = x ^ y * x ^ z
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+convexOn_exp : ConvexOn ℝ univ Real.exp
+AbsolutelyContinuousOnInterval.ae_differentiableAt {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
+  ∀ᵐ (x : ℝ), x ∈ uIcc a b → DifferentiableAt ℝ f x
+AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {a b : ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
+  ∫ (x : ℝ) in a..b, deriv f x = f b - f a
+AbsolutelyContinuousOnInterval.intervalIntegrable_deriv {f : ℝ → ℝ} {a b : ℝ}
+  (hf : AbsolutelyContinuousOnInterval f a b) : IntervalIntegrable (deriv f) volume a b
+absolutelyContinuousOnInterval_iff.{u_1} {X : Type u_1} [PseudoMetricSpace X] (f : ℝ → X) (a b : ℝ) :
+  AbsolutelyContinuousOnInterval f a b ↔
+    ∀ ε > 0,
+      ∃ δ > 0,
+        ∀ E ∈ AbsolutelyContinuousOnInterval.disjWithin a b,
+          ∑ i ∈ Finset.range E.1, dist (E.2 i).1 (E.2 i).2 < δ →
+            ∑ i ∈ Finset.range E.1, dist (f (E.2 i).1) (f (E.2 i).2) < ε
+LipschitzOnWith.comp_absolutelyContinuousOnInterval.{u_1, u_3} {X : Type u_1} [PseudoMetricSpace X] {Y : Type u_3}
+  [PseudoMetricSpace Y] {f : X → Y} {K : NNReal} {t : Set X} (hf : LipschitzOnWith K f t) {g : ℝ → X} {a b : ℝ}
+  (hg : MapsTo g (uIcc a b) t) (h : AbsolutelyContinuousOnInterval g a b) : AbsolutelyContinuousOnInterval (f ∘ g) a b
+LipschitzWith.comp_absolutelyContinuousOnInterval.{u_1, u_3} {X : Type u_1} [PseudoMetricSpace X] {Y : Type u_3}
+  [PseudoMetricSpace Y] {f : X → Y} {K : NNReal} (hf : LipschitzWith K f) {g : ℝ → X} {a b : ℝ}
+  (h : AbsolutelyContinuousOnInterval g a b) : AbsolutelyContinuousOnInterval (f ∘ g) a b
+IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral {f : ℝ → ℝ} {a b c : ℝ}
+  (h : IntervalIntegrable f volume a b) (hc : c ∈ uIcc a b) :
+  AbsolutelyContinuousOnInterval (fun x => ∫ (v : ℝ) in c..x, f v) a b

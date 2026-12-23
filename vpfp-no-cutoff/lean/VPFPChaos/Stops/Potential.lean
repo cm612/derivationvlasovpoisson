@@ -89,4 +89,54 @@ theorem potential_separated :
   ext j
   split_ifs <;> ring
 
+
+/-- The negative potential on the dual-bound set. The lower bound `2 ≤ N`
+ensures the attractive separation radius is strictly positive. -/
+theorem potential_on_Aset :
+    ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (N : ℕ) [NeZero N], 2 ≤ N → ∀ (A : ℝ) (k : ℕ) (z : Fin k → Phase),
+      z ∈ Aset I.ε I.geom N A k →
+        -(2 / (N : ℝ)) * ∑ i, ∑ j, (if i < j then I.g ((z i).1 - (z j).1) else 0) ≤
+          (k : ℝ) ^ 2 * ((if I.ε = 1 then 0 else I.c * Lg N) + Cg / N) := by
+  obtain ⟨C, hC, hg⟩ := g_lower_bound (I := I)
+  refine ⟨C, hC, fun N _ hN A k z hz => ?_⟩
+  have hN' : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by omega)
+  have hNp : (0 : ℝ) < N := by linarith
+  have hL : 0 < Lg N := Real.log_pos hN'
+  have hc := I.c_pos
+  let B := (if I.ε = 1 then 0 else I.c * Lg N) + C / N
+  let f (i j : Fin k) := -I.g ((z i).1 - (z j).1) / (N : ℝ)
+  have hf (i j : Fin k) (hij : i < j) : f i j ≤ B := by
+    have hr := hz.1 i j hij.ne
+    have hd := (rStarE_nonneg N I.ε).trans_lt hr
+    have hp : (z i).1 - (z j).1 ∉ I.geom.periods := by
+      intro hm
+      rw [rd, Metric.infDist_zero_of_mem hm] at hd
+      linarith
+    have h := hg _ hp
+    dsimp [f, B]
+    by_cases he : I.ε = 1
+    · rw [if_pos he, zero_add]
+      exact div_le_div_of_nonneg_right (by linarith [h.2 he]) hNp.le
+    · rw [if_neg he]
+      have hr' : ((N : ℝ) * Lg N)⁻¹ < rd I.geom (z i).1 (z j).1 := by
+        simpa [rStarE, he, rStar, Lg] using hr
+      have hi : (rd I.geom (z i).1 (z j).1)⁻¹ ≤ (N : ℝ) * Lg N := by
+        simpa using inv_anti₀ (inv_pos.mpr (mul_pos hNp hL)) hr'.le
+      have hlow := h.1
+      change -(I.c / rd I.geom (z i).1 (z j).1) - C ≤ _ at hlow
+      rw [div_eq_mul_inv] at hlow
+      rw [div_le_iff₀ hNp]
+      have hcn : (I.c * Lg N + C / N) * N = I.c * ((N : ℝ) * Lg N) + C := by
+        field_simp
+      rw [hcn]
+      linarith [mul_le_mul_of_nonneg_left hi hc.le]
+  have hB : 0 ≤ B := by dsimp [B]; split_ifs <;> positivity
+  convert upper_pair_sum f B hB hf using 1
+  simp only [f, Finset.mul_sum]
+  congr 1
+  ext i
+  congr 1
+  ext j
+  split_ifs <;> ring
+
 end VPFPChaos.Stops

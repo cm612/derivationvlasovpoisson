@@ -156,3 +156,4 @@ public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
+public import VPFPChaos.Stops.Repulsion

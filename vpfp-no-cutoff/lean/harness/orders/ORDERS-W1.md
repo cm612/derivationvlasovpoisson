@@ -78,3 +78,7 @@ Then Part D `Infra/Flow`. Not yours, written by Team A now: groups Q, R, X, A an
 ### 2026-12-23: group M merged
 
 `Stops/Mesh.lean` is checked and merged: seven statements identical to the blueprint. Your remark on the repulsive radius (`C N² L⁴`, not `C(NL)²`) is right. Go on with `Stops/Repulsion.lean`, then `Stops/Lifetime.lean`.
+
+### 2026-12-23: group E merged
+
+`Stops/Repulsion.lean` (`energy_exit_prob`, `repulsion_no_explosion`) is checked and merged. Go on with `Stops/Lifetime.lean` (T2, T3), then Part D `RepulsiveChaos/Infra/Flow/*`.
