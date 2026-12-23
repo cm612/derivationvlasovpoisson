@@ -22,6 +22,7 @@ public import VPFPChaos.Endgame.Inner
 public import VPFPChaos.Endgame.Integrand
 public import VPFPChaos.Endgame.KernelIntegrals
 public import VPFPChaos.Endgame.Likelihood
+public import VPFPChaos.Endgame.Note
 public import VPFPChaos.Endgame.OccDefs
 public import VPFPChaos.Endgame.OccDual
 public import VPFPChaos.Endgame.OccMaj
@@ -30,6 +31,7 @@ public import VPFPChaos.Endgame.OccPointwise
 public import VPFPChaos.Endgame.OccShell
 public import VPFPChaos.Endgame.OccTest
 public import VPFPChaos.Endgame.OccupationPart
+public import VPFPChaos.Endgame.PathBound
 public import VPFPChaos.Endgame.Setting
 public import VPFPChaos.Endgame.SolutionData
 public import VPFPChaos.Endgame.SolutionUniform

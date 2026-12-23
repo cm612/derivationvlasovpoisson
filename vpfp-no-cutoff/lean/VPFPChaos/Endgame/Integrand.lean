@@ -566,7 +566,7 @@ namespace CompSetting
 
 variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
 
-private theorem innerSq_integrable (hδ : S.DeltaGood) (t : ℝ≥0) :
+theorem innerSq_integrable (hδ : S.DeltaGood) (t : ℝ≥0) :
     Integrable (S.innerSq t) S.P := by
   classical
   let K := KbD I (bR S.N) (Dd S.N)

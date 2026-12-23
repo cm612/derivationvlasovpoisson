@@ -1,7 +1,7 @@
 module
 
 public import RepulsiveChaos.Infra.Flow.Defs
-public import RepulsiveChaos.Infra.Flow.Density
+public import RepulsiveChaos.Infra.Flow.Reference
 public import CoulombCutoff.Infra.Flow.Liouville
 public import CoulombCutoff.Infra.Flow.Density
 
@@ -124,7 +124,7 @@ theorem referenceFlow_exists {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
       MeasurePreserving (φ s t) volume volume ∧
       (CoulombCutoff.initialMeasure (f t)).map (φ s t) =
         CoulombCutoff.initialMeasure (f s) := by
-  sorry
+  exact referenceFlow_exists_proof hf
 
 /-- D01: derivative formula on the core's smooth side. -/
 theorem core_inner_derivative {ε σ : ℝ} (hε : 0 < ε) (x : Pos)

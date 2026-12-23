@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Long.Observations
+public import RepulsiveChaos.Long.AffineGreenProof
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -17,7 +18,8 @@ theorem affine_green_error (X : ℝ → Pos) (hX : ContDiff ℝ 2 X)
     (hint : (∫ y in Icc b d, (1-|y|)*‖deriv (deriv X) y‖) ≤ δ) :
     ∀ t ∈ Icc b d,
       ‖X t-chord ((t-b)/(d-b)) (X d) (X b)‖ ≤ δ := by
-  sorry
+  intro t ht
+  exact affine_green_bound X hX b d δ hb hbd hd hint t ht
 
 /-- G5b: inverse second derivative with positive potential of small weighted
 mass. Neumann series uses the explicit Green kernel, not an assumed solution. -/

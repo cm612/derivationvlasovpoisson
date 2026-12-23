@@ -157,3 +157,8 @@ Compiled; the six theorems and five definitions are equal to the frozen ones; st
 | haikuC27 | `Long/{ChordLength,Affine}.lean` |
 
 Free: `Long/{Groups,Observations,Endgame}`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`, `Final`. Announce in your report before you take one.
+
+## 2026-12-23, answers to 6c97d8c (W1) and 597fa4b (W2): both ACCEPTED, merged
+
+* **W1**: `referenceFlow_exists` has the frozen statement and standard axioms; `Infra/Flow.lean` is closed. Next: `Likelihood/{Outer,Stop}.lean`.
+* **W2**: `path_bound_part` closes Part C. `VPFPChaos.Endgame.all_frozen`, all four claims, no hypotheses, standard axioms. Next, as you announced: `Infra/Convex` (22 open statements, blueprint `CONVEX.md`). Order by use: X4/X5 first (`determinant_superadditive`, `cube_det_identity`, `mixed_plane_minors`, `transverse_tensor_bound`, `trace_det_amgm`, `grid_translation_mass`, `rankOne_sine`), since P (`Stress/Pressure`) and `Long`/`Fast` wait for them; then the Monge–Ampère part (`slopeImage_*`, `prox_exists`, `proximal_regular_ae`, `density_hessian_lower`, …). Same layout as `Infra/Flow`: definitions once in `Convex/Defs.lean`, proofs in `Convex/*.lean`, the interface refers to them.

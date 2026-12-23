@@ -642,6 +642,388 @@ theorem centredScore_facts {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
           (1-charge N) * ∑ i, inner ℝ (score f t (Z i)) (forceMean K f t (Z i).1)) :=
   centredScore_facts_proof hf K hKm hKodd hKb
 
+/-! ### Cutoff bias helpers (F4) -/
+
+lemma coul_neg (ω : ℝ) (x : Pos) :
+    CoulombCutoff.coulombKernel ω (-x) = -CoulombCutoff.coulombKernel ω x := by
+  unfold CoulombCutoff.coulombKernel
+  rw [norm_neg, smul_neg]
+
+lemma coul_norm (x : Pos) :
+    ‖CoulombCutoff.coulombKernel 1 x‖ = (‖x‖ ^ 3)⁻¹ * ‖x‖ := by
+  unfold CoulombCutoff.coulombKernel
+  rw [norm_smul, Real.norm_eq_abs, one_mul, abs_of_nonneg (by positivity)]
+
+lemma coul_measurable : Measurable (CoulombCutoff.coulombKernel 1 : Pos → Pos) := by
+  unfold CoulombCutoff.coulombKernel
+  exact ((measurable_norm.pow_const 3).inv.const_mul 1).smul measurable_id
+
+lemma core_zero' (ε σ : ℝ) : coreForce ε σ 0 = 0 := by
+  simp [coreForce]
+
+lemma core_neg' (ε σ : ℝ) (x : Pos) : coreForce ε σ (-x) = -coreForce ε σ x := by
+  by_cases hx : x = 0
+  · subst hx; simp [core_zero']
+  · have hx' : -x ≠ 0 := neg_ne_zero.mpr hx
+    unfold coreForce
+    rw [if_neg hx, if_neg hx']
+    by_cases hc : ε ≤ ‖x‖
+    · rw [if_pos hc, if_pos (by rwa [norm_neg]), coul_neg]
+    · rw [if_neg hc, if_neg (by rwa [norm_neg]), norm_neg, smul_neg]
+
+lemma core_of_ge {ε σ : ℝ} {x : Pos} (hε : 0 < ε) (hx : ε ≤ ‖x‖) :
+    coreForce ε σ x = CoulombCutoff.coulombKernel 1 x := by
+  have hx0 : x ≠ 0 := by
+    intro h; rw [h, norm_zero] at hx; linarith
+  unfold coreForce; rw [if_neg hx0, if_pos hx]
+
+lemma core_measurable (ε σ : ℝ) : Measurable (coreForce ε σ) := by
+  have hD : Measurable (fun x : Pos => (ε ^ (-3:ℝ) * (‖x‖ / ε) ^ (-σ)) • x) :=
+    (((measurable_norm.div_const ε).pow_const (-σ)).const_mul _).smul measurable_id
+  unfold coreForce
+  exact Measurable.ite (measurableSet_singleton _) measurable_const
+    (Measurable.ite (measurableSet_le measurable_const measurable_norm) coul_measurable hD)
+
+/-- Core inequality for `0 < ‖x‖ < ε`. -/
+lemma core_small_bounds {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) {x : Pos}
+    (hx0 : x ≠ 0) (hxε : ‖x‖ < ε) :
+    ‖coreForce ε σ x‖ = (ε ^ 3)⁻¹ * (‖x‖ / ε) ^ (-σ) * ‖x‖ ∧
+      (‖x‖ / ε) ^ (-σ) * (‖x‖ / ε) ≤ 1 ∧ (‖x‖ / ε) ^ (-σ) * (‖x‖ / ε) ^ 3 ≤ 1 := by
+  have hs : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+  have hu0 : 0 < ‖x‖ / ε := div_pos hs hε
+  have hu1 : ‖x‖ / ε ≤ 1 := by rw [div_le_one hε]; exact hxε.le
+  have e3 : ε ^ (-3:ℝ) = (ε ^ 3)⁻¹ := by
+    rw [show (-3:ℝ) = -((3:ℕ):ℝ) by norm_num, Real.rpow_neg hε.le, Real.rpow_natCast]
+  refine ⟨?_, ?_, ?_⟩
+  · unfold coreForce
+    rw [if_neg hx0, if_neg (not_le.mpr hxε), norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (mul_nonneg (Real.rpow_nonneg hε.le _) (Real.rpow_nonneg hu0.le _)), e3]
+  · rw [← Real.rpow_add_one hu0.ne']
+    exact Real.rpow_le_one hu0.le hu1 (by linarith)
+  · rw [← Real.rpow_natCast, ← Real.rpow_add hu0]
+    exact Real.rpow_le_one hu0.le hu1 (by push_cast; linarith)
+
+lemma core_norm_le_coul {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (x : Pos) :
+    ‖coreForce ε σ x‖ ≤ ‖CoulombCutoff.coulombKernel 1 x‖ := by
+  by_cases hx0 : x = 0
+  · subst hx0; simp [core_zero', CoulombCutoff.coulombKernel]
+  by_cases hxε : ε ≤ ‖x‖
+  · rw [core_of_ge hε hxε]
+  · push_neg at hxε
+    obtain ⟨hn, hP, hP3⟩ := core_small_bounds hε hσ0 hσ1 hx0 hxε
+    have hs : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+    rw [hn, coul_norm]
+    set u := ‖x‖ / ε with hu
+    have hu0 : 0 < u := div_pos hs hε
+    have hsu : ‖x‖ = u * ε := by rw [hu, div_mul_cancel₀ _ hε.ne']
+    have key1 : u ^ (-σ) ≤ (u ^ 3)⁻¹ := by
+      rw [← one_div, le_div_iff₀ (by positivity)]; linarith
+    have hε3 : 0 ≤ (ε ^ 3)⁻¹ := by positivity
+    apply mul_le_mul_of_nonneg_right _ hs.le
+    rw [hsu, mul_pow, mul_inv]
+    calc (ε ^ 3)⁻¹ * u ^ (-σ) ≤ (ε ^ 3)⁻¹ * (u ^ 3)⁻¹ := mul_le_mul_of_nonneg_left key1 hε3
+      _ = (u ^ 3)⁻¹ * (ε ^ 3)⁻¹ := mul_comm _ _
+
+lemma core_norm_le_eps {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (x : Pos) :
+    ‖coreForce ε σ x‖ ≤ (ε ^ 2)⁻¹ := by
+  by_cases hx0 : x = 0
+  · subst hx0; simp [core_zero']; positivity
+  by_cases hxε : ε ≤ ‖x‖
+  · rw [core_of_ge hε hxε, coul_norm]
+    have hs : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+    have h2 : (‖x‖ ^ 3)⁻¹ * ‖x‖ = (‖x‖ ^ 2)⁻¹ := by
+      field_simp
+    rw [h2]
+    exact inv_anti₀ (by positivity) (pow_le_pow_left₀ hε.le hxε 2)
+  · push_neg at hxε
+    obtain ⟨hn, hP, _⟩ := core_small_bounds hε hσ0 hσ1 hx0 hxε
+    rw [hn]
+    have hs : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+    have hu0 : 0 < ‖x‖ / ε := div_pos hs hε
+    have hsu : ‖x‖ = (‖x‖ / ε) * ε := by rw [div_mul_cancel₀ _ hε.ne']
+    have h2 : (ε ^ 3)⁻¹ * (‖x‖ / ε) ^ (-σ) * ‖x‖ = (ε ^ 2)⁻¹ * ((‖x‖ / ε) ^ (-σ) * (‖x‖ / ε)) := by
+      rw [hsu]; field_simp
+    rw [h2]
+    calc (ε ^ 2)⁻¹ * ((‖x‖ / ε) ^ (-σ) * (‖x‖ / ε)) ≤ (ε ^ 2)⁻¹ * 1 :=
+          mul_le_mul_of_nonneg_left hP (by positivity)
+      _ = (ε ^ 2)⁻¹ := mul_one _
+
+lemma core_integrable_mark {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (x : Pos) :
+    Integrable (fun z => coreForce ε σ (x - z.1)) (markLaw f t) := by
+  haveI : IsProbabilityMeasure (markLaw f t) := (markLaw_facts hf t ht).1
+  exact Integrable.of_bound
+    ((core_measurable ε σ).comp (measurable_const.sub measurable_fst)).aestronglyMeasurable
+    ((ε ^ 2)⁻¹) (Filter.Eventually.of_forall fun z => core_norm_le_eps hε hσ0 hσ1 _)
+
+lemma mark_integral_eq_vec {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (g : Phase → Pos) :
+    ∫ z, g z ∂(markLaw f t) = ∫ z, f t z • g z := by
+  unfold markLaw CoulombCutoff.initialMeasure
+  rw [integral_withDensity_eq_integral_toReal_smul
+    (dens_contDiff hf ht).continuous.measurable.ennreal_ofReal
+    (Filter.Eventually.of_forall fun z => ENNReal.ofReal_lt_top) g]
+  congr 1
+  funext z
+  rw [ENNReal.toReal_ofReal (hf.positive t ht z).le]
+
+lemma phase_probability_integrable {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
+    Integrable (f t) (volume : Measure Phase) := (hf.probability t ht).1
+
+lemma rho_integrable {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
+    Integrable (CoulombCutoff.spatialDensity f t) := by
+  have hint := phase_probability_integrable hf ht
+  rw [Measure.volume_eq_prod] at hint
+  exact hint.integral_prod_left
+
+lemma dens_fderiv_bound' {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y v : Pos) :
+    ‖fderiv ℝ (f t) (y, v)‖ ≤ |C| * Real.exp (-(c * ‖v‖)) := by
+  have h1 : Real.exp (-c * (‖y‖ + ‖v‖)) ≤ Real.exp (-(c * ‖v‖)) := by
+    apply Real.exp_le_exp.2
+    have := mul_nonneg hf.c_pos.le (norm_nonneg y)
+    nlinarith
+  calc ‖fderiv ℝ (f t) (y, v)‖ ≤ C * Real.exp (-c * (‖y‖ + ‖v‖)) := dens_fderiv_bound hf ht (y, v)
+    _ ≤ |C| * Real.exp (-c * (‖y‖ + ‖v‖)) := mul_le_mul_of_nonneg_right (le_abs_self C) (Real.exp_pos _).le
+    _ ≤ |C| * Real.exp (-(c * ‖v‖)) := mul_le_mul_of_nonneg_left h1 (abs_nonneg C)
+
+lemma dens_val_bound' {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y v : Pos) :
+    ‖f t (y, v)‖ ≤ |C| * Real.exp (-(c * ‖v‖)) := by
+  have h1 : Real.exp (-c * (‖y‖ + ‖v‖)) ≤ Real.exp (-(c * ‖v‖)) := by
+    apply Real.exp_le_exp.2
+    have := mul_nonneg hf.c_pos.le (norm_nonneg y)
+    nlinarith
+  rw [Real.norm_of_nonneg (hf.positive t ht (y, v)).le]
+  calc f t (y, v) ≤ C * Real.exp (-c * (‖y‖ + ‖v‖)) := dens_val_bound hf ht (y, v)
+    _ ≤ |C| * Real.exp (-c * (‖y‖ + ‖v‖)) := mul_le_mul_of_nonneg_right (le_abs_self C) (Real.exp_pos _).le
+    _ ≤ |C| * Real.exp (-(c * ‖v‖)) := mul_le_mul_of_nonneg_left h1 (abs_nonneg C)
+
+lemma slice_integrable' {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
+    Integrable (fun v : Pos => f t (y, v)) := by
+  refine Integrable.mono' ((CoulombCutoff.integrable_exp_neg_const_mul_norm hf.c_pos).const_mul |C|)
+    ((((dens_contDiff hf ht).continuous.comp (continuous_const.prodMk continuous_id))).aestronglyMeasurable)
+    (Filter.Eventually.of_forall fun v => dens_val_bound' hf ht y v)
+
+lemma rho_bound' {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y : Pos) :
+    ‖CoulombCutoff.spatialDensity f t y‖ ≤ |C| * ∫ v : Pos, Real.exp (-(c * ‖v‖)) := by
+  unfold CoulombCutoff.spatialDensity
+  rw [← integral_const_mul]
+  exact norm_integral_le_of_norm_le
+    ((CoulombCutoff.integrable_exp_neg_const_mul_norm hf.c_pos).const_mul |C|)
+    (Filter.Eventually.of_forall fun v => dens_val_bound' hf ht y v)
+
+lemma rho_lip' {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) (y y' : Pos) :
+    ‖CoulombCutoff.spatialDensity f t y - CoulombCutoff.spatialDensity f t y'‖ ≤
+      |C| * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * ‖y - y'‖ := by
+  have hdiff : CoulombCutoff.spatialDensity f t y - CoulombCutoff.spatialDensity f t y' =
+      ∫ v : Pos, (f t (y, v) - f t (y', v)) :=
+    (integral_sub (slice_integrable' hf ht y) (slice_integrable' hf ht y')).symm
+  rw [hdiff]
+  have hmv : ∀ v : Pos, ‖f t (y, v) - f t (y', v)‖ ≤ |C| * Real.exp (-(c * ‖v‖)) * ‖y - y'‖ := by
+    intro v
+    have hg : ∀ x : Pos, HasFDerivAt (fun w : Pos => f t (w, v))
+        ((fderiv ℝ (f t) (x, v)).comp (ContinuousLinearMap.inl ℝ Pos Pos)) x := fun x =>
+      ((dens_contDiffAt hf ht (x, v)).differentiableAt (by norm_num)).hasFDerivAt.comp x
+        (hasFDerivAt_prodMk_left x v)
+    have hinl : ‖ContinuousLinearMap.inl ℝ Pos Pos‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun u => by simp)
+    have hbd : ∀ x ∈ (Set.univ : Set Pos),
+        ‖fderiv ℝ (fun w : Pos => f t (w, v)) x‖ ≤ |C| * Real.exp (-(c * ‖v‖)) := by
+      intro x _
+      calc ‖fderiv ℝ (fun w : Pos => f t (w, v)) x‖
+          = ‖(fderiv ℝ (f t) (x, v)).comp (ContinuousLinearMap.inl ℝ Pos Pos)‖ := by
+            rw [(hg x).fderiv]
+        _ ≤ ‖fderiv ℝ (f t) (x, v)‖ * ‖ContinuousLinearMap.inl ℝ Pos Pos‖ :=
+            ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ ‖fderiv ℝ (f t) (x, v)‖ * 1 := mul_le_mul_of_nonneg_left hinl (norm_nonneg _)
+        _ ≤ |C| * Real.exp (-(c * ‖v‖)) := by
+            rw [mul_one]; exact dens_fderiv_bound' hf ht x v
+    have := Convex.norm_image_sub_le_of_norm_fderiv_le (f := fun w : Pos => f t (w, v))
+      (C := |C| * Real.exp (-(c * ‖v‖))) (s := Set.univ)
+      (fun x _ => (hg x).differentiableAt) hbd convex_univ (Set.mem_univ y') (Set.mem_univ y)
+    exact this
+  calc ‖∫ v : Pos, (f t (y, v) - f t (y', v))‖
+      ≤ ∫ v : Pos, |C| * Real.exp (-(c * ‖v‖)) * ‖y - y'‖ :=
+        norm_integral_le_of_norm_le
+          (((CoulombCutoff.integrable_exp_neg_const_mul_norm hf.c_pos).const_mul |C|).mul_const _)
+          (Filter.Eventually.of_forall hmv)
+    _ = |C| * (∫ v : Pos, Real.exp (-(c * ‖v‖))) * ‖y - y'‖ := by
+        rw [integral_mul_const, integral_const_mul]
+
+lemma rho_measurable {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad) :
+    Measurable (CoulombCutoff.spatialDensity f t) := by
+  have hc : Continuous (f t) := (dens_contDiff hf ht).continuous
+  exact (hc.stronglyMeasurable.integral_prod_right' (ν := (volume : Measure Pos))).measurable
+
+lemma core_conv_integrable {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1)
+    (ρ : Pos → ℝ) (hρ : Integrable ρ) (x : Pos) :
+    Integrable (fun y => ρ y • coreForce ε σ (x - y)) := by
+  refine Integrable.mono' (hρ.norm.mul_const ((ε ^ 2)⁻¹))
+    (hρ.aestronglyMeasurable.smul
+      ((core_measurable ε σ).comp (measurable_const.sub measurable_id)).aestronglyMeasurable)
+    (Filter.Eventually.of_forall fun y => ?_)
+  rw [norm_smul]
+  exact mul_le_mul_of_nonneg_left (core_norm_le_eps hε hσ0 hσ1 _) (norm_nonneg _)
+
+lemma forceMean_eq_spatial {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (x : Pos) :
+    forceMean (coreForce ε σ) f t x =
+      ∫ y, CoulombCutoff.spatialDensity f t y • coreForce ε σ (x - y) := by
+  have hint : Integrable (fun z : Phase => f t z • coreForce ε σ (x - z.1)) (volume : Measure Phase) := by
+    refine Integrable.mono' ((phase_probability_integrable hf ht).norm.mul_const ((ε ^ 2)⁻¹))
+      ((((dens_contDiff hf ht).continuous).aestronglyMeasurable).smul
+        ((core_measurable ε σ).comp (measurable_const.sub measurable_fst)).aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun z => ?_)
+    rw [norm_smul]
+    exact mul_le_mul_of_nonneg_left (core_norm_le_eps hε hσ0 hσ1 _) (norm_nonneg _)
+  unfold forceMean
+  rw [mark_integral_eq_vec hf ht]
+  rw [Measure.volume_eq_prod] at hint ⊢
+  rw [integral_prod _ hint]
+  congr 1
+  funext y
+  exact integral_smul_const (fun v => f t (y, v)) (coreForce ε σ (x - y))
+
+noncomputable def biasKernel (ε σ : ℝ) (r : Pos) : Pos :=
+  coreForce ε σ r - CoulombCutoff.coulombKernel 1 r
+
+lemma biasKernel_measurable (ε σ : ℝ) : Measurable (biasKernel ε σ) :=
+  (core_measurable ε σ).sub coul_measurable
+
+lemma biasKernel_norm_le {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (r : Pos) :
+    ‖biasKernel ε σ r‖ ≤ (Metric.ball (0 : Pos) ε).indicator
+      (fun r => 2 * ‖CoulombCutoff.coulombKernel 1 r‖) r := by
+  by_cases hr : ‖r‖ < ε
+  · rw [Set.indicator_of_mem (mem_ball_zero_iff.2 hr)]
+    unfold biasKernel
+    have := core_norm_le_coul hε hσ0 hσ1 r
+    calc ‖coreForce ε σ r - CoulombCutoff.coulombKernel 1 r‖
+        ≤ ‖coreForce ε σ r‖ + ‖CoulombCutoff.coulombKernel 1 r‖ := norm_sub_le _ _
+      _ ≤ 2 * ‖CoulombCutoff.coulombKernel 1 r‖ := by linarith
+  · rw [Set.indicator_of_notMem (fun h => hr (mem_ball_zero_iff.1 h))]
+    simp [biasKernel, core_of_ge hε (not_lt.1 hr)]
+
+lemma biasKernel_integrable {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) :
+    Integrable (biasKernel ε σ) := by
+  refine Integrable.mono'
+    (IntegrableOn.integrable_indicator
+      (show IntegrableOn (fun r : Pos => 2 * ‖CoulombCutoff.coulombKernel 1 r‖) (Metric.ball (0 : Pos) ε)
+          (volume : Measure Pos) from
+        ((CoulombCutoff.integrableOn_coulombKernel_ball 1 hε).norm).const_mul 2) measurableSet_ball)
+    (biasKernel_measurable ε σ).aestronglyMeasurable
+    (Filter.Eventually.of_forall fun r => biasKernel_norm_le hε hσ0 hσ1 r)
+
+lemma biasKernel_odd (ε σ : ℝ) (r : Pos) : biasKernel ε σ (-r) = -biasKernel ε σ r := by
+  unfold biasKernel
+  rw [core_neg', coul_neg]
+  abel
+
+lemma biasKernel_integral_zero (ε σ : ℝ) : ∫ r, biasKernel ε σ r = 0 := by
+  have h := integral_neg_eq_self (biasKernel ε σ) (volume : Measure Pos)
+  simp only [biasKernel_odd, integral_neg] at h
+  have h2 : (2:ℝ) • ∫ r, biasKernel ε σ r = 0 := by
+    calc (2:ℝ) • ∫ r, biasKernel ε σ r = (∫ r, biasKernel ε σ r) + ∫ r, biasKernel ε σ r :=
+          two_smul ℝ _
+      _ = -(∫ r, biasKernel ε σ r) + ∫ r, biasKernel ε σ r := by rw [h]
+      _ = 0 := neg_add_cancel _
+  exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+
+lemma bias_bound {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
+    (hf : RepulsiveData T pad C c f) {t : ℝ} (ht : t ∈ paddedWindow T pad)
+    {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 < σ) (hσ1 : σ < 1) (x : Pos) :
+    ‖forceMean (coreForce ε σ) f t x - E f t x‖ ≤
+      8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) * ε ^ 2 := by
+  obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = |C| * ∫ v : Pos, Real.exp (-(c * ‖v‖)) := ⟨_, rfl⟩
+  have hL0 : 0 ≤ L := by
+    rw [hLdef]; exact mul_nonneg (abs_nonneg C) (integral_nonneg fun v => (Real.exp_pos _).le)
+  have hlip : ∀ y y' : Pos, ‖CoulombCutoff.spatialDensity f t y - CoulombCutoff.spatialDensity f t y'‖
+      ≤ L * ‖y - y'‖ := fun y y' => by
+    rw [hLdef]; exact rho_lip' hf ht y y'
+  have hρb : ∀ y : Pos, ‖CoulombCutoff.spatialDensity f t y‖ ≤ L := fun y => by
+    rw [hLdef]; exact rho_bound' hf ht y
+  have hρint := rho_integrable hf ht
+  have hρm := rho_measurable hf ht
+  have hcoreI := core_conv_integrable hε hσ0 hσ1 _ hρint x
+  have hcoulI := CoulombCutoff.integrable_kernelConv_integrand 1 hρint (R := L)
+    (fun y => by rw [← Real.norm_eq_abs]; exact hρb y) x
+  rw [forceMean_eq_spatial hf ht hε hσ0 hσ1 x]
+  show ‖(∫ y, CoulombCutoff.spatialDensity f t y • coreForce ε σ (x - y)) -
+      ∫ y, CoulombCutoff.spatialDensity f t y • CoulombCutoff.coulombKernel 1 (x - y)‖ ≤ _
+  rw [← integral_sub hcoreI hcoulI]
+  have hD : ∀ y : Pos, CoulombCutoff.spatialDensity f t y • coreForce ε σ (x - y) -
+      CoulombCutoff.spatialDensity f t y • CoulombCutoff.coulombKernel 1 (x - y) =
+      CoulombCutoff.spatialDensity f t y • biasKernel ε σ (x - y) := fun y => by
+    rw [← smul_sub]; rfl
+  simp only [hD]
+  have hsub := integral_sub_left_eq_self
+    (fun y => CoulombCutoff.spatialDensity f t y • biasKernel ε σ (x - y)) (volume : Measure Pos) x
+  simp only [sub_sub_cancel] at hsub
+  rw [← hsub]
+  have gb_int : Integrable ((Metric.ball (0 : Pos) ε).indicator
+      (fun r => (2 * L * ε) * ‖CoulombCutoff.coulombKernel 1 r‖)) :=
+    IntegrableOn.integrable_indicator
+      (show IntegrableOn (fun r : Pos => (2 * L * ε) * ‖CoulombCutoff.coulombKernel 1 r‖)
+        (Metric.ball (0 : Pos) ε) (volume : Measure Pos) from
+        ((CoulombCutoff.integrableOn_coulombKernel_ball 1 hε).norm).const_mul (2 * L * ε))
+      measurableSet_ball
+  have diff_bound : ∀ r : Pos,
+      ‖(CoulombCutoff.spatialDensity f t (x - r) - CoulombCutoff.spatialDensity f t x) •
+        biasKernel ε σ r‖ ≤ (Metric.ball (0 : Pos) ε).indicator
+        (fun r => (2 * L * ε) * ‖CoulombCutoff.coulombKernel 1 r‖) r := by
+    intro r
+    rw [norm_smul]
+    by_cases hr : ‖r‖ < ε
+    · rw [Set.indicator_of_mem (mem_ball_zero_iff.2 hr)]
+      have ha : ‖CoulombCutoff.spatialDensity f t (x - r) - CoulombCutoff.spatialDensity f t x‖
+          ≤ L * ε := by
+        have h1 := hlip (x - r) x
+        have hn : ‖(x - r) - x‖ = ‖r‖ := by rw [sub_sub_cancel_left, norm_neg]
+        rw [hn] at h1
+        exact h1.trans (mul_le_mul_of_nonneg_left hr.le hL0)
+      have hb := biasKernel_norm_le hε hσ0 hσ1 r
+      rw [Set.indicator_of_mem (mem_ball_zero_iff.2 hr)] at hb
+      exact mul_le_mul ha hb (norm_nonneg _) (mul_nonneg hL0 hε.le)
+        |>.trans_eq (by ring)
+    · rw [Set.indicator_of_notMem (fun h => hr (mem_ball_zero_iff.1 h))]
+      simp [biasKernel, core_of_ge hε (not_lt.1 hr)]
+  have hdiff_int : Integrable (fun r => (CoulombCutoff.spatialDensity f t (x - r) -
+      CoulombCutoff.spatialDensity f t x) • biasKernel ε σ r) :=
+    Integrable.mono' gb_int
+      ((((hρm.comp (measurable_const.sub measurable_id)).sub measurable_const).smul
+        (biasKernel_measurable ε σ)).aestronglyMeasurable)
+      (Filter.Eventually.of_forall diff_bound)
+  have hpart : ∫ r, CoulombCutoff.spatialDensity f t (x - r) • biasKernel ε σ r =
+      ∫ r, (CoulombCutoff.spatialDensity f t (x - r) - CoulombCutoff.spatialDensity f t x) •
+        biasKernel ε σ r := by
+    have e : (fun r => CoulombCutoff.spatialDensity f t (x - r) • biasKernel ε σ r) =
+        fun r => (CoulombCutoff.spatialDensity f t (x - r) - CoulombCutoff.spatialDensity f t x) •
+          biasKernel ε σ r + CoulombCutoff.spatialDensity f t x • biasKernel ε σ r := by
+      funext r; rw [← add_smul, sub_add_cancel]
+    rw [e, integral_add hdiff_int (show Integrable (fun r => CoulombCutoff.spatialDensity f t x • biasKernel ε σ r)
+      from (biasKernel_integrable hε hσ0 hσ1).smul (CoulombCutoff.spatialDensity f t x)), integral_smul, biasKernel_integral_zero,
+      smul_zero, add_zero]
+  rw [hpart]
+  calc ‖∫ r, (CoulombCutoff.spatialDensity f t (x - r) - CoulombCutoff.spatialDensity f t x) •
+        biasKernel ε σ r‖
+      ≤ ∫ r, (Metric.ball (0 : Pos) ε).indicator
+          (fun r => (2 * L * ε) * ‖CoulombCutoff.coulombKernel 1 r‖) r :=
+        norm_integral_le_of_norm_le gb_int (Filter.Eventually.of_forall diff_bound)
+    _ = 8 * Real.pi * L * ε ^ 2 := by
+        rw [integral_indicator measurableSet_ball, integral_const_mul,
+          CoulombCutoff.integral_norm_coulombKernel_ball 1 hε]
+        simp only [abs_one]
+        ring
+    _ = 8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) * ε ^ 2 := by rw [hLdef]
+
 /-- F4: cutoff bias from oddness and gradient of the spatial density. -/
 theorem cutoff_mean_bias (T pad C c : ℝ) :
     ∃ B : ℝ, 0 < B ∧
@@ -649,7 +1031,18 @@ theorem cutoff_mean_bias (T pad C c : ℝ) :
     ∀ t ∈ paddedWindow T pad, ∀ ε σ : ℝ, 0 < ε → ε ≤ 1 → 0 < σ → σ < 1 →
       ∀ x, Integrable (fun z => coreForce ε σ (x-z.1)) (markLaw f t) ∧
         ‖forceMean (coreForce ε σ) f t x-E f t x‖ ≤ B*ε^2 := by
-  sorry
+  have h0 : 0 ≤ |C| * ∫ v : Pos, Real.exp (-(c * ‖v‖)) :=
+    mul_nonneg (abs_nonneg C) (integral_nonneg fun v => (Real.exp_pos _).le)
+  have h1 : 0 ≤ 8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) :=
+    mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le) h0
+  refine ⟨8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) + 1, by linarith, ?_⟩
+  intro f hf t ht ε σ hε _hε1 hσ0 hσ1 x
+  refine ⟨core_integrable_mark hf ht hε hσ0 hσ1 x, ?_⟩
+  calc ‖forceMean (coreForce ε σ) f t x - E f t x‖
+      ≤ 8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) * ε ^ 2 :=
+        bias_bound hf ht hε hσ0 hσ1 x
+    _ ≤ (8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) + 1) * ε ^ 2 :=
+        mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg ε)
 
 /-- F4: exact derivative from the density version (F3) and VP equation, then O(1)
 bias from cutoff_mean_bias; uniform in the absolute velocities and N. -/
