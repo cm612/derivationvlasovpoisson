@@ -28,3 +28,4 @@
 | Hierarchy E1 | `pow_increment_le`: chain inequality for `a^p ϖ` when `a` has downward jumps | `Hierarchy/PowIncrement.lean` | PROVED, standard axioms |
 | End of Part C | comparison, centred force, transfer, forward equation, occupation: plans `harness/blueprint/{ENDGAME,FORWARD}.md`, reviewed and corrected | | to be proved |
 | Hierarchy E2, first part | mollifiers, `L¹` commutator bound uniform in `δ`, commutator identity for divergence-free fields | `Hierarchy/Mollify.lean` | PROVED, standard axioms; the limit `δ → 0` and `energy_inequality` remain |
+| Hierarchy W1 | definitions of scales, weights, energies, fluxes; `weight_bracket_bound`: the bracket of `eq:test` is `≤ C_b k` (both geometries, both signs) | `Hierarchy/{Defs,Weight}.lean` | PROVED, standard axioms |

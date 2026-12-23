@@ -645,6 +645,10 @@ With `λ ≥ λ_0/2`, `κ ≥ (4σ+2p)λ_0 + 1`: `−κλ + (4σ+2p)λ² ≤ −
 `≤ [6σλ_0 + 2cκλ_0(1+A) + 2κλ_0C_geom + 1/(2λ_0)] k + (2cκλ − pC_*)∑_{i<j}U1_{r≤R} ≤ C_b k` as `2cκλ ≤ 2cκλ_0 ≤ pC_*` (`hCs`). The hypothesis `2cλ_0 ≤ 1` is not used here (it enters F). ∎
 Degenerate: `k = 1` (no pairs, `W = 0`, `H = |v|²`); `κ`, `Cs > 0` forced by hypotheses (`hκ ⇒ κ ≥ 1`). `t ≤ log 2 / κ ⇒ λ ≥ λ_0/2`. The matching hypothesis is not needed here (it only enters `W_N ≤ C_*NL`); we keep it so that the statement matches the support `Good` (`W_k` only needs `Cs`). Wrong-sign check: the sign of the `κ` term: `−κλ(2/N)∑ g`; when `g` is positive and large (repulsive, `ε = +1`) this term is `≤ 0` and `g ≥ -c/r` is the only used bound; for the attractive sign `g ≈ −c/r` it is `+2cκλ∑U`, compensated by `W_k`, which is the whole point of the killing rate.
 
+**F1, note on the sign (orchestrator).** In step 2(b) use the sign of the interaction. For `ε = 1` the stop radius is `r_* = (N L²)^{-1}`, so the crude bound `g ≥ -c/r - C` would give a loss
+`2cL²` in the exponent and a factor `N^{L/(p-1)}`: false route. For `ε = 1` one has `g ≥ -C_geom` (a lemma to prove: `0` on `ℝ³`, compactness on the torus), so there is no loss at all; for `ε = -1`, `r > r_* = (NL)^{-1}` gives the loss `2cL`.
+In step 3 no bathtub principle is needed: for `|U| ≤ m`, `ρ³ = m`, `∫_U |y|^{-2p'} ≤ ∫_{B_ρ} |y|^{-2p'} + ρ^{-2p'} m ≤ C ρ^{3-2p'}`.
+
 ### F1. `flux_bound`  (paper L453-466; 100-150 lines)
 
 ```lean

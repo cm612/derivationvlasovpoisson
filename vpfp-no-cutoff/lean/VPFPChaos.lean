@@ -1,7 +1,9 @@
 module
 
+public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.PowIncrement
+public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Infra.Dynkin.Hitting
 public import VPFPChaos.Infra.Dynkin.Mesh
 public import VPFPChaos.Infra.Dynkin.Moments

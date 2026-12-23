@@ -229,3 +229,21 @@ Next: merge `main`; the outstanding orders; the corrections above; the review of
 is every chosen object determined by its fields?"), with the result in REPORTS.md; only then B10-B19 and Gate 2a.
 Free provers can start now with: the scale table of B08.3, the lemmas on the explicit prediction of B09, `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`,
 `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, `exists_countableCentredBasis`.
+
+## 2026-12-23, review of `19a08ac` (B10, B11): B10 ACCEPTED; B11 NOT accepted. STOP before B12: merge `main` first
+
+**Your branch STILL does not contain `main`.** Three reviews (`127d2eb`, `f603121`, `11c0ff5`) and this one are only on `main`. Until they are merged you repeat errors that
+are already described there: point 1 below is point 1 of the first review, copied into a new file. Do now, before any other work:
+`git fetch origin && git merge origin/main`, read this file from the beginning, and answer each order in REPORTS.md with "done" (commit) or "open".
+Do not start B12-B19. I review no further statement batch before this is done.
+
+**B10 (`Estimates/LimitsRemark`): accepted.** I recomputed the arithmetic of `rem:limits` from the TeX; hypotheses and conclusions agree.
+
+**B11 (`Variants/ZeroDensity`).** `FlatProfile` agrees with `eq:flat`; the separation of the empirical path from the likelihood is right; the change of `velocityScore` is accepted. To correct:
+1. `continuous_zeroEmpiricalPath` is FALSE: `S` is an arbitrary map without any flow hypothesis. Even with `IsRieszParticleFlow` nothing is known for `Z` in the collision set.
+   Correct form, as ordered for `continuous_processJointPath`: hypotheses `IsRieszParticleFlow α S` and `IsCollisionFree Z`; the path-valued variable is this path for collision-free `Z`
+   and a fixed default otherwise (the collision set is null). `zeroEmpiricalPath` and `ZeroEmpiricalConclusion` then take `hS`. Repair both files with ONE common lemma for the field component.
+2. `exists_flatProfile` is claimed for every `1 < α < 3`. For `α > 2` no local existence theory is available to us. Restrict it to `α ≤ 2`; this covers every use in `cor:zero`.
+3. Order 5: `corollary_zero_*` must quantify over all `D : LinearisedData α T f`, not over the chosen one. The same for the centred basis and for the continuous modification
+   (its law on `C([0,T])` is determined by `ae_eq`, so nothing is lost).
+4. `zeroTVSupremum` is a real `sSup`, equal to `0` when the set is unbounded. Prove that each error is `≤ 1` (both distances lie in `[0,1]`), hence `BddAbove`, or use the supremum in `ℝ≥0∞` as in B05-B09.
