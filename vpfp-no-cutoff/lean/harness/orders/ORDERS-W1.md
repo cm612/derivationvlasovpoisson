@@ -56,3 +56,8 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 
 `Forward/Duality.lean` is checked and merged; the only change from the blueprint is the agreed `hηp`. Your plan for `Pk_weak` (nonnegative rate first, then a shift of `η` by a constant and an integrating factor) is approved. Then finish group F.
 When Part C's forward group is complete, your next task is **Part D, `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow.lean`** (F1–F3, statements and proof on paper on `main`, `harness/blueprint/FLOW.md`): one new file per group, `Infra/Flow/Core.lean`, `Regular.lean`, `Tube.lean`, `Good.lean`, `Density.lean`, `Reference.lean`; you own that folder.
+
+### 2026-12-23: `Pk_weak` merged
+
+`Forward/PkWeak.lean` is checked and merged (statement identical). `stoppedSys_of_regProcess_no_sep` and `killRate_state` are useful for STOPS too. Go on with F9–F11.
+`survLaw` and `wrapConfig`: you define them, exactly as in `harness/blueprint/lean/Endgame.lean`, in a small file `Forward/SurvDefs.lean`; Team A will import them from there.

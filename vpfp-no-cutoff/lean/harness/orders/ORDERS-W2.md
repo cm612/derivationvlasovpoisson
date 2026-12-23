@@ -60,3 +60,7 @@ then `occStar_holds`, then the torus potential.
 
 Checked and merged; the debt on the column bound is closed. Go on with the gradient and generator bounds of `OccStar`, then `occStar_holds`, then the torus potential.
 After that your next task is **Part D, `coulomb-repulsive/lean/RepulsiveChaos/Infra/Convex.lean`** (X1–X5, statements and proof on paper on `main`, `harness/blueprint/CONVEX.md`), in new files `Infra/Convex/*.lean`, which you own.
+
+### 2026-12-23: `occ_gradient_star_bound` merged
+
+`Occupation/GradientBound.lean` is checked and merged; the form agrees with the second bound of `OccStar`. Go on with the generator bound and `occStar_holds`.

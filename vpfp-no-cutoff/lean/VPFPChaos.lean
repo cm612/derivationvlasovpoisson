@@ -10,6 +10,7 @@ public import VPFPChaos.Forward.Defs
 public import VPFPChaos.Forward.Duality
 public import VPFPChaos.Forward.Liouville
 public import VPFPChaos.Forward.Mollify
+public import VPFPChaos.Forward.PkWeak
 public import VPFPChaos.Forward.Semigroup
 public import VPFPChaos.Forward.SmallOff
 public import VPFPChaos.Forward.Unfold
@@ -112,6 +113,7 @@ public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.TransBound
 public import VPFPChaos.Limit.Translate
 public import VPFPChaos.Limit.WeakCont
+public import VPFPChaos.Occupation.GradientBound
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Occupation.ValueBound
 public import VPFPChaos.Setting.Basic

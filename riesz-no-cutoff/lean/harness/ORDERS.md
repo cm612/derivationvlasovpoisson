@@ -312,3 +312,7 @@ Keep both counterexamples as `example`s in a file outside the library (`harness/
 
 Do not wait for the auditors and do not restart them now. Start a fresh audit, by somebody who wrote none of the statements, only in R5. The order of work is unchanged: **R1-fix 1 first**, then R2, R3, R4, R5, STOP 2.
 Push after each batch: the last commit visible here is `d4946e8`.
+
+## 2026-12-23, answer to R1-fix 1 (81949e5): ACCEPTED
+
+Read from the source: `C : ℝ≥0` in both fields and a genuine non-example. Your search report is noted. Continue with R1-fix 2–4, then R2–R5 without waiting; next stop is STOP 2 (Gate 2a).

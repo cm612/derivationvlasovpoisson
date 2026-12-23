@@ -83,3 +83,5 @@
 | ENDGAME H | `force_decomposition'` (column hypothesis removed by `K_neg`) | `Endgame/Columns.lean` (dot W2) | PROVED, standard axioms |
 | LIMIT (section 6) | `duhamel_weak_continuous`, `field_continuous` | `Limit/WeakCont.lean` | PROVED, standard axioms |
 | HIERARCHY P1 (file 3) | `muK_ae_good`, `exists_joint_density`, `Jreg` and its properties | `Hierarchy/JointDensity.lean` | PROVED, standard axioms |
+| FORWARD F4 | `Pk_weak` (weak equation of the killed semigroup, signed bounded rate) | `Forward/PkWeak.lean` (dot W1) | PROVED, standard axioms |
+| OCCUPATION | `occ_gradient_star_bound` (second bound of `OccStar`) | `Occupation/GradientBound.lean` (dot W2) | PROVED, standard axioms |
