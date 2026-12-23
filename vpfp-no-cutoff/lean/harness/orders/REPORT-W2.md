@@ -1,5 +1,22 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 6c45ffa
+
+- **PROVED** `VPFPChaos/Occupation/ValueBound.lean`:
+  `occ_value_star_bound`, the first weighted bound in `OccStar`, for
+  both signs. This estimate holds for every fixed positive width
+  multiplier and amplitude, and for every positive `h ≤ 1/4`. In the
+  original regime take `N_0` large enough that `Dd N ≤ 1/4`.
+- The inner bound separates the ball integral and the Gaussian velocity
+  moment. For the outer bound the same transverse Gaussian fiber
+  integral works with an effective velocity temperature, preserving
+  the signed radial factor. The angular integral is uniform in the
+  width and radial coefficient.
+- `#print axioms` for the first bound and its inner, outer, and
+  two-term combination lemmas: `[propext, Classical.choice, Quot.sound]`.
+  No raised heartbeat limit. The gradient and generator bounds, hence
+  `occStar_holds`, remain **OPEN**.
+
 ## 2026-12-23 — proof commit 299e9af
 
 - **PROVED** `VPFPChaos/Endgame/Thin.lean`: `thin_inequality` and
