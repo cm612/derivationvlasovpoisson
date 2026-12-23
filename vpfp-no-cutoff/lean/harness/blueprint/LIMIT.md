@@ -15,7 +15,7 @@ Modules proposed: `Limit/{Kernel,Gauss,Shear,Norms,Duhamel,Measures,Probability,
    Dual: `∇_v P_τφ(z) = -∫ φ(z'') gamD(...) dz''`, so `|∇_v P_τ φ| ≤ ‖gamD‖_{L¹} ‖φ‖_∞ ≲ τ^{-1/2}‖φ‖_∞`: this is all that the TV-uniqueness needs.
 3. **Probability and positivity without continuous-time Girsanov.** The paper builds the probability solution of the linear equation from Girsanov. Decision P1 forbids stochastic integrals. Instead:
    (i) solve the nonlinear Duhamel equation in `C([0,T],B)`; (ii) prove eq:lip for it (group R); (iii) then `E = K∗ρ_h` satisfies `OneField`, the one-particle law `onePathLaw` exists pathwise, its wrapped
-   marginals are narrowly continuous probability measures solving the weak form with `E` (DYNKIN `dynkin_surviving` with `N = k = 1`, `ζ = ∞`, drift `b = E_t(X_t)`; `onePath_marginals_weak`);
+   marginals are narrowly continuous probability measures solving the weak form with `E` (DYNKIN `dynkin_killed` with `N = k = 1`, `ζ = ζ_M` the hitting time of `{|V| ≥ M}`, `M → ∞`, drift `b = E_{t∧T}(X_t)`; `onePath_marginals_weak`);
    (iv) TV uniqueness for the linear equation (group M) identifies them with `h dz`, so `h ≥ 0` and `h` is a probability solution. This is a different order of arguments from the paper (paper: Girsanov first); the statement is the same.
 4. **eq:lip through translation differences.** `lip_bound` and `translation_bound` use `‖h_t(·+ξ) - h_t‖_B ≲ |ξ| t^{-3/2}` instead of `∇_x`: no weak derivatives, Lipschitz constants come out directly (what `OneField.lip` needs).
    Only `n = 1` and only spatial translations are needed (so the paper's `A_{j,n}` with `∇_{x,v}^n` and the commutation `∇_v S_a = S_a(∇_v - a∇_x)` are not needed). The kernel facts are `gamX` bounds.
@@ -183,12 +183,14 @@ Proof. `gam σ τ (a,b) = g₁(a - τb/2) g₂(b)` with `g₁` the density of `N
 (`measurePreserving_add_prod`-type shear, or `MeasurePreserving.skew_product`, `MeasureTheory.measurePreserving_add_right`, confirmed). Each factor integrates to one by `integral_gaussian` coordinatewise (`Real.exp`, `integral_gaussian`, confirmed) via the product measure on `Fin 3 → ℝ`
 (`integral_fin_nat_prod_eq_prod`, `EuclideanSpace` volume as a product: `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp`, `volume_preserving_piFinTwo`).
 
-**G2** (`gam_moments`, ~150 lines)
+**G2** (`gam_moments`, ~150 lines; the conclusion contains the integrability of the integrand, so that the Bochner integral is genuine, and `0 ≤ C`)
 ```lean
 /-- Scaled Gaussian moments: for `u = (a - τb/2)/τ^{3/2}`, `w = b/τ^{1/2}`, any `m, n`:
 `∫ |u|^m |w|^n Γ_τ ≤ C_{m,n}` (`Γ_τ(a,b) d(a,b) = γ(u,w) d(u,w)` with `γ` fixed). Also with the
 weight `⟨b⟩⁴` for `τ ≤ 1`. -/
-theorem gam_moments (σ : ℝ) (hσ : 0 < σ) (m n : ℕ) : ∃ C : ℝ, ∀ τ ∈ Ioc (0 : ℝ) 1,
+theorem gam_moments (σ : ℝ) (hσ : 0 < σ) (m n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ ∈ Ioc (0 : ℝ) 1,
+    Integrable (fun q : Pos × Pos => (‖q.1 - (τ / 2) • q.2‖ / τ ^ (3 / 2 : ℝ)) ^ m
+        * (‖q.2‖ / τ ^ (1 / 2 : ℝ)) ^ n * jb q.2 ^ 4 * gam σ τ q) ∧
     ∫ q, (‖q.1 - (τ / 2) • q.2‖ / τ ^ (3 / 2 : ℝ)) ^ m * (‖q.2‖ / τ ^ (1 / 2 : ℝ)) ^ n
         * jb q.2 ^ 4 * gam σ τ q ≤ C := by sorry
 ```
@@ -342,11 +344,11 @@ noncomputable def fieldOf (I : Interaction) (h : ℝ → Phase → ℝ) : ℝ �
   fun t x => kconv I (rhoOf (h t)) x
 
 ```
-**N1** (`rho_bounds`, 80 lines).
+**N1** (`rho_bounds`, 80 lines; `C` depends on `G` only and is quantified before `h`).
 ```lean
-theorem rho_bounds (G : Geometry) {h : Phase → ℝ} (hh : Measurable h)
-    (hper : ∀ y ∈ G.periods, ∀ z : Phase, h (z.1 + y, z.2) = h z) :
-    ∃ C : ℝ, 0 ≤ C ∧ eLpNorm (rhoOf h) 1 (volume.restrict G.cell) + eLpNorm (rhoOf h) 256 (volume.restrict G.cell)
+theorem rho_bounds (G : Geometry) : ∃ C : ℝ, 0 ≤ C ∧ ∀ {h : Phase → ℝ}, Measurable h →
+    (∀ y ∈ G.periods, ∀ z : Phase, h (z.1 + y, z.2) = h z) →
+    eLpNorm (rhoOf h) 1 (volume.restrict G.cell) + eLpNorm (rhoOf h) 256 (volume.restrict G.cell)
       ≤ ENNReal.ofReal C * normB G h := by sorry
 ```
 Proof. `‖ρ‖_1 ≤ ‖h‖_1` (Tonelli); `|ρ(y)| ≤ ‖⟨v⟩⁻⁴‖_{L^{p'}}‖⟨v⟩⁴h(y,·)‖_{L^p}` (Hölder, `ENNReal.lintegral_mul_le_Lp_mul_Lq`) with `‖⟨v⟩⁻⁴‖_{p'}^{p'} = ∫⟨v⟩^{-4p'} dv < ∞` since `4p' > 3` (`integrable_rpow_neg_one_add_norm_sq`, confirmed in `Mathlib.Analysis.SpecialFunctions.JapaneseBracket`: `∫ (1+‖x‖²)^{-r/2} < ∞` iff `r > dim`; here `r = 4p' > 3`);
@@ -385,7 +387,15 @@ theorem kconv_continuous (I : Interaction) {ρ : Pos → ℝ} (hρ : Measurable 
 Proof. Fix `x₀`, `ε`; by `kconv_near_bound`, choose `r` with `C r^{1-3/p}‖ρ‖_p < ε`, uniformly in `x`. The far part `x ↦ ∫_{cell} ρ(y) K(x-y)1_{d(x-y) ≥ r}` is continuous: the integrand is continuous in `x` for every `y` outside the null set `{y : d(x₀ - y) = r}` (`kernel_continuousOn` and the indicator of a set whose boundary is null), bounded by `C r^{-2}|ρ(y)|` integrable
 (`continuous_of_dominated`, confirmed; `tendsto_integral_of_dominated_convergence`, confirmed). Dependencies: K, N2.
 
-**N4** (`data_normB_le`, 80 lines) and `canonicalField_eq` (60 lines).
+**N4** (`data_normB_le`, 80 lines), `canonicalField_eq` (60 lines) and `fieldOf_periodic` (40 lines).
+```lean
+/-- `fieldOf` is periodic in `x` (the cell integral of the periodic kernel; `K` is periodic off the null set
+`periods`). -/
+theorem fieldOf_periodic (I : Interaction) (h : ℝ → Phase → ℝ) (t : ℝ) :
+    ∀ y ∈ I.geom.periods, ∀ x : Pos, fieldOf I h t (x + y) = fieldOf I h t x := by sorry
+```
+`fieldOf_periodic`: `K` is periodic off `periods` (`kernel_periodic`), and `∫_{cell} ρ(y)K(x + y' - y)dy = ∫_{cell + y'}ρ(y - y')K(x - y)dy` with `ρ` periodic (`ρ_h` is, as `h` is), `cell` and `cell + y'` both fundamental domains (tiling as in `lintegral_shear_domain`). On `ℝ³`, `periods = {0}` and there is nothing to prove.
+This periodicity is essential on the torus: `E` must be periodic for `h E` to be periodic (so that `S_τ` acts on it, group G) and for `onePath_marginals_weak` (the path is unwrapped, the marginal wrapped).
 ```lean
 /-- The size of the initial datum in `B` depends only on the data parameters. -/
 theorem data_normB_le (I : Interaction) (α Mα Λ : ℝ) (hα : 0 < α) : ∃ B0 : ℝ, 0 ≤ B0 ∧
@@ -402,6 +412,18 @@ theorem canonicalField_eq (I : Interaction) (h : ℝ → Phase → ℝ) (f : ℝ
 Proof of `canonicalField_eq`: `marginalX (withDensity ρ-part) = (volume.restrict cell).withDensity (ofReal ∘ rhoOf h_t)` (`Measure.map_apply`, Tonelli in `v`), then `integral_withDensity_eq_integral_toReal_smul` (confirmed, root namespace, `Integral/Bochner/ContinuousLinearMap.lean:322`).
 
 ### Group D. Duhamel in `C([0,T],B)` (~1000 lines; needs G, N)
+**D0** (`weighted_gronwall`, 100 lines, independent; used in D3, D4, D5, M2, R1; first item of group D)
+```lean
+/-- **Weighted singular Gronwall** (used in D3, D4, D5, M2, R1): `u` measurable, bounded by a finite constant on `[0,T]`,
+`u(t) ≤ A + B ∫_{(0,t)} (t-s)^{-1/2} u(s) ds` on `[0,T]`, `T ≤ 1` ⇒ `u ≤ C(B) A` (`A = 0` gives `u = 0`).
+Proof: with `u_λ = sup_t e^{-λ t} u(t) < ∞` and `∫_0^t (t-s)^{-1/2} e^{λ s} ds ≤ e^{λ t} √(π/λ)`, choose `λ` with
+`B √(π/λ) ≤ 1/2`: `u_λ ≤ A + u_λ/2`. -/
+theorem weighted_gronwall (B : ℝ≥0) : ∃ C : ℝ≥0, ∀ T ∈ Ioc (0 : ℝ) 1, ∀ (u : ℝ → ℝ≥0∞) (A : ℝ≥0∞),
+    Measurable u → (∃ K : ℝ≥0, ∀ t ∈ Icc (0 : ℝ) T, u t ≤ K) →
+    (∀ t ∈ Icc (0 : ℝ) T, u t ≤ A + B * ∫⁻ s in Ioc 0 t, ENNReal.ofReal ((t - s) ^ (-(1 / 2 : ℝ))) * u s) →
+    ∀ t ∈ Icc (0 : ℝ) T, u t ≤ C * A := by sorry
+```
+Proof. `λ > 0` to be fixed. `u_λ := sup_{t ≤ T} e^{-λt}u(t) ≤ K < ∞`; multiply the hypothesis by `e^{-λt}`: `e^{-λt}u(t) ≤ A + B ∫_0^t (t-s)^{-1/2}e^{-λ(t-s)} e^{-λ s}u(s) ds ≤ A + B u_λ ∫_0^∞ r^{-1/2}e^{-λ r}dr = A + B u_λ √(π/λ)` (`Real.integral_rpow_mul_exp_neg_mul_Ioi`-type lemma or `Real.Gamma_one_half_eq`: `∫_0^∞ r^{-1/2}e^{-λr} dr = Γ(1/2)λ^{-1/2}`; names to be confirmed by the writer). Take `λ = (2B√π)²`: `u_λ ≤ A + u_λ/2`, so `u_λ ≤ 2A` (`u_λ` finite; trivial if `A = ⊤`), `u(t) ≤ 2e^{λ}A` for `t ≤ T ≤ 1`: `C = 2e^{λ}`. Measurability of `u` only makes the integral meaningful.
 ```lean
 /-- The Duhamel map for a bounded Borel field `E` (paper L240): `S_t f_in - ∫_0^t S_{t-s} ∇_v·(E_s h_s) ds`. -/
 noncomputable def duhamel (σ : ℝ) (fIn : Phase → ℝ) (E : ℝ → Pos → Pos) (h : ℝ → Phase → ℝ)
@@ -427,6 +449,7 @@ norm-continuous in `t` (continuity of the Volterra term uses `Sfree_semigroup`, 
 and dominated convergence). -/
 theorem duhamel_estimate (G : Geometry) (σ : ℝ) (hσ : 0 < σ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ), T ∈ Ioc (0 : ℝ) 1 →
     ∀ (E : ℝ → Pos → Pos) (M : ℝ), Measurable (fun p : ℝ × Pos => E p.1 p.2) →
+      (∀ t, ∀ y ∈ G.periods, ∀ x : Pos, E t (x + y) = E t x) →
       (∀ t ∈ Icc (0 : ℝ) T, ∀ x, ‖E t x‖ ≤ M) →
     ∀ (g : ℝ → Phase → ℝ) (Bd : ℝ), BSolution G T g Bd →
     ∀ (fIn : Phase → ℝ) , Measurable fIn → (∀ y ∈ G.periods, ∀ z : Phase, fIn (z.1 + y, z.2) = fIn z) →
@@ -449,7 +472,8 @@ The statement keeps `∫⁻` of the singular kernel against `normB (g s)` (measu
 `h = duhamel σ fIn E h` has a solution in `C([0,T],B)`, `T ≤ 1`, unique (singular Gronwall,
 `Γ(1+n/2)` denominators). -/
 theorem linear_exists_unique (G : Geometry) (σ : ℝ) (hσ : 0 < σ) (T : ℝ) (hT : T ∈ Ioc (0 : ℝ) 1)
-    (E : ℝ → Pos → Pos) (hE : Measurable (fun p : ℝ × Pos => E p.1 p.2)) (M : ℝ)
+    (E : ℝ → Pos → Pos) (hE : Measurable (fun p : ℝ × Pos => E p.1 p.2))
+    (hEper : ∀ t, ∀ y ∈ G.periods, ∀ x : Pos, E t (x + y) = E t x) (M : ℝ)
     (hM : ∀ t ∈ Icc (0 : ℝ) T, ∀ x, ‖E t x‖ ≤ M) (fIn : Phase → ℝ) (hf : Measurable fIn)
     (hper : ∀ y ∈ G.periods, ∀ z : Phase, fIn (z.1 + y, z.2) = fIn z) (hfin : normB G fIn < ⊤) :
     ∃ Bd : ℝ, ∃ h : ℝ → Phase → ℝ, BSolution G T h Bd ∧
@@ -461,7 +485,7 @@ theorem linear_exists_unique (G : Geometry) (σ : ℝ) (hσ : 0 < σ) (T : ℝ) 
 Proof. Existence: Picard iterates `h_0 = S_t f_in`, `h_{j+1} = duhamel(h_j)`; by D1 and induction `‖h_{j+1}-h_j‖_B(t) ≤ C_*^{j+1}(CM)^{j+1} Γ(1/2)^{j+1} t^{(j+1)/2}/Γ(1+(j+1)/2) · (sup‖h_1 - h_0‖)`, using `∫_0^t (t-s)^{-1/2} s^{m/2} ds = B(1/2, 1+m/2) t^{(m+1)/2}` (Beta function, `Complex.betaIntegral`/`Real.Gamma`; or avoid the Beta function:
 compare with the explicit sequence `U_{n+1}(t) = A ∫_0^t (t-s)^{-1/2} U_n(s) ds`, `U_0 ≡ 1`, and prove `U_n(t) ≤ (2A√T)^n`·`2^{-n}...`: simplest is the *exponentially weighted sup norm* `‖g‖_λ = sup_t e^{-λ t}‖g_t‖_B`: `∫_0^t (t-s)^{-1/2} e^{λ s} ds ≤ e^{λ t} ∫_0^∞ r^{-1/2}e^{-λ r} dr = e^{λ t} √(π/λ)`, so the Duhamel term is a contraction in `‖·‖_λ` once `A√(π/λ) ≤ 1/2`; no Gamma function and no smallness of `T`.)
 Limit: the series `h_0 + ∑ (h_{j+1} - h_j)` converges absolutely in `B` for each `t`, uniformly in `t`; define `h` by the pointwise a.e. limit (`tendsto` of the partial sums where it exists; joint measurability from `measurableSet_exists_tendsto`/`measurable_of_tendsto_metrizable`), `normB` of the limit by Fatou (`lintegral_liminf_le`, `eLpNorm_lim_le_liminf_eLpNorm`).
-This avoids constructing the Banach space `C([0,T],B)`. Continuity in `B` follows from D2 passing to the uniform limit (`BSolution.cont` is closed under uniform limits in `normB`: triangle inequality). Uniqueness: difference `δ` of two solutions satisfies `‖δ_t‖_B ≤ CM ∫(t-s)^{-1/2}‖δ_s‖_B ds`, apply the contraction estimate in `‖·‖_λ` (`δ_t` has finite norm: `BSolution`), so `δ = 0`.
+This avoids constructing the Banach space `C([0,T],B)`. Continuity in `B` follows from D2 passing to the uniform limit (`BSolution.cont` is closed under uniform limits in `normB`: triangle inequality). Uniqueness: difference `δ` of two solutions satisfies `‖δ_t‖_B ≤ CM ∫(t-s)^{-1/2}‖δ_s‖_B ds` (D1), apply `weighted_gronwall` (D0) with `A = 0` (`‖δ_t‖_B ≤ Bd + Bd'` and measurable in `t`: `BSolution`), so `δ = 0`. `E` periodic is a hypothesis of `duhamel_estimate` and `linear_exists_unique`: `h_s E_s` is then periodic, so `SdivV` applies (D1) and the Duhamel term is again periodic.
 Dependencies: D1, D2.
 
 **D4** (`nonlinear_exists`, ~200 lines)
@@ -492,7 +516,7 @@ theorem nonlinear_unique_B (I : Interaction) (T : ℝ) (hT : T ∈ Ioc (0 : ℝ)
     (e' : ∀ t ∈ Icc (0 : ℝ) T, ∀ᵐ z ∂(volume.restrict I.geom.domain), h' t z = duhamel I.σ fIn (fieldOf I h') h' t z) :
     ∀ t ∈ Icc (0 : ℝ) T, h' t =ᵐ[volume.restrict I.geom.domain] h t := by sorry
 ```
-Proof. Both `h, h'` are bounded by `Bd, Bd'` on `[0,T]`, `T ≤ 1`; `δ = h - h'` satisfies `‖δ_t‖_B ≤ C(C_N Bd' + C_N Bd + ...) ∫_0^t (t-s)^{-1/2}‖δ_s‖_B ds` as in D4; apply the weighted-sup contraction estimate of D3 (no smallness of `T`, `λ` large) to get `δ = 0`. (The paper: "uniqueness by the integral inequality".) Dependencies: D1, D3.
+Proof. Both `h, h'` are bounded by `Bd, Bd'` on `[0,T]`, `T ≤ 1`; `δ = h - h'` satisfies `‖δ_t‖_B ≤ C(C_N Bd' + C_N Bd + ...) ∫_0^t (t-s)^{-1/2}‖δ_s‖_B ds` as in D4; apply `weighted_gronwall` (D0) with `A = 0` (no smallness of `T`) to get `δ = 0`. (The paper: "uniqueness by the integral inequality".) Dependencies: D1, D3.
 
 ### Group M. Measure-valued linear theory: upgrading the weak form to the Duhamel formula (~800 lines)
 ```lean
@@ -505,13 +529,31 @@ structure IsLinSol (I : Interaction) (T : ℝ≥0) (fIn : Phase → ℝ) (f : �
   initial : f 0 = initialMeasure fIn
   narrow : ∀ φ : Phase → ℝ, IsPhaseBCF I.geom φ → ContinuousOn (fun t => ∫ z, φ z ∂(f t)) (Icc (0 : ℝ) T)
   bdd : ∃ M : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : Pos, ‖E t x‖ ≤ M
+  periodic : ∀ t, ∀ y ∈ I.geom.periods, ∀ x : Pos, E t (x + y) = E t x
   borel : Measurable (fun p : ℝ × Pos => E p.1 p.2)
   weak : ∀ φ : Phase → ℝ, IsPhaseTest I.geom φ → ∀ t ∈ Icc (0 : ℝ) T,
     IntervalIntegrable (fun s => ∫ z, pdeOp I (E s) φ z ∂(f s)) volume 0 t ∧
       ∫ z, φ z ∂(f t) = ∫ z, φ z ∂(initialMeasure fIn)
         + ∫ s in (0 : ℝ)..t, ∫ z, pdeOp I (E s) φ z ∂(f s)
 ```
-{{stmt:IsProbSolution.toLin}}
+```lean
+/-- A probability solution is a linear solution for the periodised field `E_t(wrap x)`: the weak form only
+integrates `E_s(x)` against `f_s`, which is carried by `Ω` where `wrap x = x` on the torus (on `ℝ³`, `wrap = id`). -/
+theorem IsProbSolution.toLin {I : Interaction} {T : ℝ≥0} {fIn : Phase → ℝ} {f : ℝ → Measure Phase}
+    {E : ℝ → Pos → Pos} (h : IsProbSolution I T fIn f E) :
+    IsLinSol I T fIn f (fun t x => E t (I.geom.wrap x)) := by sorry
+```
+`IsProbSolution.toLin`: the weak form integrates `E_s(x)` only against `f_s`, carried by `Ω`, where `wrap x = x`; hence the periodised field `E_s(wrap x)` (periodic, bounded, Borel since `wrap` is) has the same weak form; the other fields are verbatim. (`IsProbSolution` has no periodicity of `E`; `IsLinSol` is stated for the periodised field and the frozen statement is untouched.)
+```lean
+/-- `s ↦ f_s` is a kernel on `[0,T]`: `s ↦ ∫ H(s,z) df_s(z)` is measurable for every bounded Borel `H` (narrow
+continuity gives `s ↦ ∫ φ df_s` continuous for bounded continuous periodic `φ`; these generate the Borel
+sets of `Ω`; monotone class in `(s,z)` for products, then `H`). -/
+theorem narrow_kernel (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : ℝ → Measure Phase}
+    {E : ℝ → Pos → Pos} (hf : IsLinSol I T fIn f E) {H : ℝ × Phase → ℝ} (hH : Measurable H) {C0 : ℝ}
+    (hC0 : ∀ p, |H p| ≤ C0) :
+    AEStronglyMeasurable (fun s => ∫ z, H (s, z) ∂(f s)) (volume.restrict (Icc (0 : ℝ) T)) := by sorry
+```
+**M0** (`narrow_kernel`, ~120 lines). Proof: for `H(s,z) = φ(z) 1_{(a,b]}(s)` with `φ` bounded continuous periodic, `s ↦ ∫φ df_s` is continuous on `[0,T]` (`narrow`) so the claim holds; bounded continuous periodic functions generate the Borel `σ`-algebra of `Ω` (`HasOuterApproxClosed`: indicators of closed sets are monotone limits of such functions), and the class of bounded Borel `H` for which the claim holds is closed under linear combinations and bounded monotone limits (`MeasurableSpace.induction_on_inter`, `Measurable.induction`-type monotone class on products `(a,b] × A`). Needed in M1 for the time integral and the Riemann sums to be meaningful.
 **M1** (`dual_duhamel`, ~350 lines)
 ```lean
 /-- **Dual Duhamel formula.** If `(f, E)` is a probability solution on `[0,T]`, `T ≤ 1`, then for every bounded Borel
@@ -544,12 +586,14 @@ On the torus `ψ` is periodic in `x`: no `x`-cutoff, only `v`.
 `u(t) = sup_{|G| ≤ 1} |∫ G d(f_t - h_t dz)|`, the non-measurable `u` is replaced by its monotone majorant). -/
 theorem prob_solution_is_B (I : Interaction) {T : ℝ} (hT : T ∈ Ioc (0 : ℝ) 1) {fIn : Phase → ℝ}
     {f : ℝ → Measure Phase} {E : ℝ → Pos → Pos} (hf : IsLinSol I (T.toNNReal) fIn f E)
-    (hfm : Measurable fIn) (hfin : normB I.geom (perExt I.geom fIn) < ⊤) :
+    (hfm : Measurable fIn) (hnn : ∀ z, 0 ≤ fIn z) (hfin : normB I.geom (perExt I.geom fIn) < ⊤) :
     ∃ (Bd : ℝ) (h : ℝ → Phase → ℝ), BSolution I.geom T h Bd ∧
+      (∀ t ∈ Icc (0 : ℝ) T, ∀ᵐ z ∂(volume.restrict I.geom.domain),
+        h t z = duhamel I.σ (perExt I.geom fIn) E h t z) ∧
       (∀ t ∈ Icc (0 : ℝ) T, f t = (volume.restrict I.geom.domain).withDensity
           (fun z => ENNReal.ofReal (h t z)) ∧ ∀ᵐ z ∂(volume.restrict I.geom.domain), 0 ≤ h t z) := by sorry
 ```
-Proof (hypothesis `IsLinSol`, so that it applies to `f^P` before `fieldIdentified` is known). `E` is Borel and bounded by the `IsLinSol` fields; let `h` be the solution of the linear equation with `E` and `perExt f_in` (D3, `fIn` in `B` by `data_normB_le`/hypothesis). Put `g_t := h_t dz` (signed) and `μ_t := f_t - g_t`.
+Proof (hypotheses: `IsLinSol`, so that it applies to `f^P` before `fieldIdentified` is known; `0 ≤ f_in`, because `initialMeasure` takes the positive part `ofReal f_in` while the Duhamel formula with `perExt f_in` uses `f_in` itself; the conclusion contains the Duhamel equation of `h` with `E` and the datum `perExt f_in`, which group F uses for the uniqueness argument). `E` is Borel and bounded by the `IsLinSol` fields; let `h` be the solution of the linear equation with `E` and `perExt f_in` (D3, `fIn` in `B` by `data_normB_le`/hypothesis). Put `g_t := h_t dz` (signed) and `μ_t := f_t - g_t`.
 Step 1. `g` satisfies the dual Duhamel formula of M1 with the same `E`: pair the direct Duhamel formula against bounded Borel `G` and move `S` to `P` (`∫ (S_τ h)G dz = ∫ h (P_τ G) dz`, Fubini + `shearPt` change of variables; `∫ S_{t-s}(∇_v·(E h))G = -∫ E h·∇_v P_{t-s}G`: integration by parts in `v` for the Gaussian kernel, i.e. the identity `gamD`/`∇_vP` of G7).
 Step 2. `μ` satisfies the homogeneous formula `∫G dμ_t = ∫_0^t ∫ E_s·∇_vP_{t-s}G dμ_s ds`. Let `u(t) = sup{|∫G dμ_t| : G Borel (periodic), |G| ≤ 1}` (`≤ 2` since `|μ_t| ≤ f_t + |g_t|` and `‖h_t‖_{L¹} ≤ Bd`) and `ū(t) = sup_{s ≤ t}u(s)`, non-decreasing hence measurable. Then
 `|∫G dμ_t| ≤ ∫_0^t M C (t-s)^{-1/2} ū(s) ds` for `|G| ≤ 1` (the integrand `s ↦ ∫E_s·∇_vP_{t-s}G dμ_s` is bounded by `M C(t-s)^{-1/2}u(s)`: apply the definition of `u(s)` to the Borel function `E_s·∇_vP_{t-s}G / (M C (t-s)^{-1/2})`, which has sup norm `≤ 1` by G7). So `ū(t) ≤ A ∫_0^t (t-s)^{-1/2}ū(s)ds` (monotonicity, as `ū` is monotone, absorbing `sup_{s ≤ t}`).
@@ -568,12 +612,13 @@ noncomputable def margAt (I : Interaction) (T : ℝ≥0) (fIn : Phase → ℝ) (
 **P1** (`onePath_marginals_weak`, ~350 lines)
 ```lean
 /-- **One-particle marginals solve the linear weak equation** (the only place where `DYNKIN` is used for
-the limit equation, with `N = k = 1`, `ζ = ∞`, drift `b = E_t(X_t)`): for `E` continuous bounded with
+the limit equation, with `N = k = 1`, `ζ = ζ_M` the hitting time of `{|V| ≥ M}` and `M → ∞`, drift `b = E_{t∧T}(X_t)`): for `E` continuous bounded with
 `OneField`, `f_t := margAt` is a narrowly continuous family of probability measures carried by `Ω`,
 `f_0 = f_in dz`, satisfying the weak form with the field `E` for every `IsPhaseTest`. -/
 theorem onePath_marginals_weak (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ}
     (hfIn : ∃ α Mα Λ : ℝ, 0 < α ∧ IsInitialDensity I.geom α Mα Λ fIn) {E : ℝ → Pos → Pos} {ℓ : ℝ → ℝ}
     (hF : OneField T E ℓ) (hb : ∃ M, ∀ t ∈ Icc (0 : ℝ) T, ∀ x, ‖E t x‖ ≤ M)
+    (hEper : ∀ t, ∀ y ∈ I.geom.periods, ∀ x : Pos, E t (x + y) = E t x)
     {W : Measure C(ℝ≥0, Pos)} (hW : IsWienerMeasure W) :
     (∀ t ∈ Icc (0 : ℝ) T, IsProbabilityMeasure (margAt I T fIn E W t)) ∧
     margAt I T fIn E W 0 = initialMeasure fIn ∧
@@ -585,13 +630,13 @@ theorem onePath_marginals_weak (I : Interaction) {T : ℝ≥0} {fIn : Phase → 
 ```
 Proof. (a) Probability measure and initial datum: `margAt` is a pushforward of the probability measure `onePathLaw` (a pushforward of `initialMeasure fIn ⊗ W`) under measurable maps (`measurable_onePath`, `Measurable.piecewise` as in GIRSANOV G4); `margAt 0 = initialMeasure fIn` since `onePath ... 0 = z0` for `w 0 = 0` (a.e. `W`: `IsBrownianReal.eval_zero_ae_eq_zero`, confirmed) and `wrap` is the identity on `Ω` ⊇ support of `initialMeasure` (`IsInitialDensity`: `f z = 0` off the domain).
 (b) Narrow continuity: for `φ ∈ BCF`, `t ↦ φ(wrap(γ_t))` is continuous (`γ` continuous, `φ` periodic hence `φ∘wrap = φ`), bounded, dominated convergence (`tendsto_integral_of_dominated_convergence` along a sequence; `ContinuousOn` via `continuousOn_of_dominated`, confirmed name `MeasureTheory.continuousOn_of_dominated`).
-(c) Weak form. For `φ` of class `IsPhaseTest`, `φ∘wrap = φ`. By DYNKIN `dynkin_surviving` (D9) with `N = k = 1`, `ζ ≡ ⊤` (`StoppedSys` with `Z` = the one-particle solution `onePath` extended constantly after `T`, `b(t) = E_t(X_t)`, `C = M = ` sup bounds; adaptedness: `onePath` is a continuous function of `(z0, w|_{[0,t]})` by `onePath_lipschitz`), we get
-`E φ(Z_t) - E φ(Z_0) = E ∫_0^t (genK φ)(Z_s) ds` with `genK = v·∇_xφ + b·∇_vφ + σΔ_vφ = pdeOp I (E_s) φ`; Fubini turns it into `∫_0^t ∫ pdeOp(E_s)φ d(margAt s) ds`. The interval integrability: bounded measurable integrand (`Measurable.lintegral_prod_right'`; boundedness: `φ` has compact support in `v`, `E` bounded).
-Dependencies: DYNKIN D5-D9 (`dynkin_surviving`, `StoppedSys`), ODE `onePath_exists_unique`/`measurable_onePath`, GIRSANOV's interface `measurable_onePath`.
+(c) Weak form. For `φ` of class `IsPhaseTest`, `φ∘wrap = φ`. By DYNKIN `dynkin_killed` (D9, `c = 0`) with `N = k = 1`: `ζ = ζ_M` := the first time that `‖V‖ ≥ M` (hitting time of a closed set, D6; `ζ ≡ ⊤` is not admissible because `StoppedSys` requires `‖V‖ ≤ M` before `ζ` and the one-particle velocity is unbounded), `Z` = the one-particle solution `onePath` extended constantly after `T`, `b(t) = E_{t∧T}(X_t)` (extension of `E` by `E_{t∧T}` so that `b_cont` holds: `E` is continuous on `[0,T] × ℝ³`, `OneField.cont`), `C` = sup bound of `E`; adaptedness: `onePath` is a continuous function of `(z0, w|_{[0,t]})` by `onePath_lipschitz` (for `w 0 = 0`). On `[0, t∧ζ_M]` we get `E φ(Z_{t∧ζ_M}) - E φ(Z_0) = E ∫_0^{t∧ζ_M} (genK φ)(Z_s) ds`; let `M → ∞`: `ζ_M → ∞` pointwise (the path is continuous on `[0,T]`, hence bounded) and `φ`, `genK φ` are bounded (compact support in `v`, `E` bounded), so bounded convergence gives, for `t ≤ T`,
+`E φ(Z_t) - E φ(Z_0) = E ∫_0^t (genK φ)(Z_s) ds` with `genK = v·∇_xφ + b·∇_vφ + σΔ_vφ = pdeOp I (E_s) φ` (`E`, `φ` periodic: `φ∘wrap = φ`, `E∘wrap = E`, so the unwrapped path and the wrapped marginal give the same integrals); Fubini turns it into `∫_0^t ∫ pdeOp(E_s)φ d(margAt s) ds`. The interval integrability: bounded measurable integrand (`Measurable.lintegral_prod_right'`; boundedness: `φ` has compact support in `v`, `E` bounded).
+Dependencies: DYNKIN D5-D9 (`dynkin_killed`, `StoppedSys`), ODE `onePath_exists_unique`/`measurable_onePath`, GIRSANOV's interface `measurable_onePath`.
 
 
 ### Group R. Regularity: translation bound, eq:lip, continuity of the field (~800 lines; needs D, N)
-**R1** (`translation_bound`, ~350 lines)
+**R1** (`translation_bound`, ~150 lines; no Picard iterates, no splitting of `K`)
 ```lean
 /-- Translation Lipschitz seminorm of a `B`-solution for `t > 0` (the Picard recursion of paper L252-266, only for
 `n = 1`, spatial translations): for the solution `h` of the nonlinear Duhamel equation,
@@ -604,14 +649,13 @@ theorem translation_bound (I : Interaction) {T : ℝ} (hT : T ∈ Ioc (0 : ℝ) 
       normB I.geom (fun z => h t (z.1 + ξ, z.2) - h t z) ≤ ENNReal.ofReal (C * ‖ξ‖ * t ^ (-(3 / 2 : ℝ))) := by
   sorry
 ```
-Proof. `A(t) := t^{3/2} sup_{ξ ≠ 0}‖h_t(·+ξ) - h_t‖_B / ‖ξ‖ ∈ [0, ∞]` for the *solution* `h`. Step 1 (a priori finiteness through Picard iterates). Let `h_j` be the Picard iterates of D4 (`h_0 = S_tf_in`, `h_{j+1} = Φ(h_j)`), `A_j(t)` the corresponding quantity. Claim: `A_{j+1}(t) ≤ C_0 + C_1∫_0^t (t-s)^{-1/2} A_j(s) ds · (sup norms) + C t^{1/2}(…)`: 
-`h_{j+1}(t)(·+ξ) - h_{j+1}(t) = [S_t f_in]_ξ - ∫_0^t S_{t-s}∇_v·( [E_j h_j]_ξ ) ds`, where `[g]_ξ = g(·+ξ) - g` and `[E h]_ξ = E(·+ξ)[h]_ξ + [E]_ξ h`; `S` commutes with translations in `x` (the kernel depends on `z' - ...`: `shearOp` commutes since `shearPt` is equivariant).
-Term 0: `‖[S_tf_in]_ξ‖_B ≤ C|ξ|t^{-3/2}‖f_in‖_B` (E3 of S_estimates). Terms `s ∈ (0,t/2)`: put the translation on the kernel: `‖[S_{t-s}∇_v·G]_ξ‖_B ≤ C |ξ|(t-s)^{-2}‖G‖_B ≤ C|ξ| t^{-2}‖G‖_B` (E4, `t-s ≥ t/2`) with `‖G‖_B = ‖E_j h_j‖_B ≤ M Bd`; integral over `(0,t/2)` gives `C|ξ|t^{-1}`, which is `≤ C|ξ| t^{-3/2}·t^{1/2}`. Terms `s ∈ (t/2,t)`: `‖S_{t-s}∇_v·[E_j h_j]_ξ‖_B ≤ C(t-s)^{-1/2}(M‖[h_j]_ξ‖_B + ‖[E_j]_ξ‖_∞ ‖h_j‖_B)`;
-`‖[h_j(s)]_ξ‖_B ≤ A_j(s)|ξ|s^{-3/2}` and `‖[E_j(s)]_ξ‖_∞ ≤ C(r^{1-3/p} s^{-3/2}A_{j-1}(s)|ξ|... + r^{-3/p} + 1)|ξ|` with `r = s^{3/2}/8` (the content of `lip_bound`, applied to `h_{j}` with its own translation bound; note the cyclic dependence is resolved by induction on `j`: `E_j` is built from `h_{j-1}`, whose `A_{j-1}` is finite by the induction hypothesis). So
-`t^{3/2}‖[…]_ξ‖/|ξ| ≲ ∫_{t/2}^t (t-s)^{-1/2}(1 + A_{j-1}(s)) (s^{3/2-9/(2p)}...) ds`, and with `s ∈ (t/2,t)`, `t^{3/2}s^{-3/2} ≤ 2^{3/2}`: `A_{j+1}(t) ≤ C + C∫_0^t (t-s)^{-1/2}(A_j(s) + A_{j-1}(s)) ds`.
-Step 2: Gronwall (weighted sup in `‖·‖_λ`, with `A_j` finite by induction; the recursion for the *sup over `j`* gives `sup_j sup_t A_j(t) ≤ C'` (Beta/`λ` argument of D3). Step 3: `h_j(t) → h(t)` in `B` and `‖[h_j]_ξ‖ ≤ C'|ξ|t^{-3/2}` passes to the limit (lower semicontinuity of `normB` under `B`-convergence). 
-Paper: "iteration gives a uniform bound since the `m`-fold time integral has denominator `Γ(1+m/2)`" — the same statement, with `n = 1` and translations.
-Dependencies: D1, D3, D4, G5 (E3, E4), R2 (the field Lipschitz estimate in the induction; R2 is proved first for an arbitrary `h` with `‖[h_t]_ξ‖ ≤ A|ξ|t^{-3/2}`: it is the lemma below).
+Proof. Fix `ξ ≠ 0` and write `[g]_ξ = g(·+ξ) - g`. Put `b(s) := ‖[h_s]_ξ‖_B ≤ 2Bd` (finite for free; measurable in `s` as `h` is jointly measurable, `Measurable.lintegral_prod_right'`). Since `kconv` is linear and commutes with translations in `x` (periodic `ρ`, `fieldOf_periodic` on the torus),
+`[E_s]_ξ = K ∗ [ρ_s]_ξ` with `[ρ_s]_ξ = ρ_{[h_s]_ξ}`, hence `‖[E_s]_ξ‖_∞ ≤ C_N b(s)` by `kconv_bound` and `rho_bounds` (that is all that is needed from the field: `kconv_bound` for the density difference, no near/far splitting).
+Apply `[·]_ξ` to the Duhamel formula (`S` commutes with `x`-translations: `shearPt` is equivariant): `[h_t]_ξ = [S_tf_in]_ξ - ∫_0^t S_{t-s}∇_v·([E_s h_s]_ξ) ds`, where `[E h]_ξ = E(·+ξ)[h]_ξ + [E]_ξ h`, so `‖[E_s h_s]_ξ‖_B ≤ M‖[h_s]_ξ‖_B + ‖[E_s]_ξ‖_∞ ‖h_s‖_B ≤ C(M + Bd) b(s)` (and it is periodic, so `S` applies).
+By regions: `[S_tf_in]_ξ`: E3 of `S_estimates`: `≤ C|ξ| t^{-3/2}‖f_in‖_B`. `s < t/2`: translate the kernel, E4: `‖[S_{t-s}∇_v·(E_sh_s)]_ξ‖_B ≤ C|ξ|(t-s)^{-2}M Bd ≤ C|ξ| t^{-2}`, integral over `(0,t/2)`: `C|ξ| t^{-1} ≤ C|ξ|t^{-3/2}`. `s ≥ t/2`: translate the function, E2: `≤ C(t-s)^{-1/2}(M + Bd) b(s)`. So
+`b(t) ≤ C|ξ| t^{-3/2} + C ∫_{t/2}^t (t-s)^{-1/2} b(s) ds`, `C` independent of `ξ`. Put `a(t) = t^{3/2} b(t)` (bounded: `a ≤ 2Bd` on `[0,T]`, `T ≤ 1`); for `s ∈ (t/2,t)`, `t^{3/2} ≤ 2^{3/2} s^{3/2}`, so `a(t) ≤ C|ξ| + C ∫_0^t (t-s)^{-1/2} a(s) ds` and `weighted_gronwall` (D0) gives `a ≤ C'|ξ|`, i.e. `b(t) ≤ C'|ξ| t^{-3/2}` with `C'` independent of `ξ`.
+This is the paper's `A_{j,1}` recursion (L252-266) without the iteration: the a priori bound `b ≤ 2Bd` makes the right side finite for the solution itself. `R2` is used once afterwards, for eq:lip.
+Dependencies: D0, D1, D4 (the solution), G5 (E3, E4), N1, N2.
 
 **R2** (`lip_bound`, ~200 lines)
 ```lean
@@ -630,7 +674,7 @@ in `Infra/Potential/Derivative.lean`: `kNear ω z = kcut z • K z` with the *fi
 Near: `‖K_{near} ∗ [ρ]_ξ‖_∞ ≤ C r^{1-3/p} ‖[ρ_t]_ξ‖_{L^p} ≤ C r^{1-3/p} A |ξ| t^{-3/2}` (`kconv_near_bound` on the translation difference, `rho_bounds`). Far: `K_{far} ∗ [ρ]_ξ(x) = ∫ ρ(y) [K_{far}]_{-ξ}(x - y) dy` (translate the kernel instead of the density), `‖[K_far]_{-ξ}(z)‖ ≤ ‖ξ‖ sup_{s∈[0,1]}‖DK_far(z + sξ)‖ ≤ C‖ξ‖ d(z)^{-3} 1_{d ≥ r/2}` for `‖ξ‖ ≤ r/2` (mean value inequality, `Convex.norm_image_sub_le_of_norm_fderiv_le`)
 (`kernel_bounds`), and `∫ d^{-3}1_{d≥r/2}ρ ≤ ‖ρ‖_p (∫_{d ≥ r/2, cell} d^{-3p'})^{1/p'} + ... ≲ r^{-3/p}`: `∫_{r/2}^1 s^{2-3p'}ds ≲ r^{3-3p'}`, `^{1/p'}` gives `r^{3/p' - 3} = r^{-3/p}`; the tail `d ≥ 1` bounded by `‖ρ‖_1`. Only `|ξ| ≤ r/2` is treated: the Lipschitz constant on a convex set is the supremum of the local ones (`‖E(x) - E(y)‖ ≤ ∑_k ‖E(x_{k+1}) - E(x_k)‖` along the segment cut into pieces of length `≤ r/2`; `dist_le_range_sum_dist`-type telescoping, `Finset.sum_range_sub`).
 Exponent: `r^{1-3/p}t^{-3/2} = c t^{(3/2)(1-3/p) - 3/2} = c t^{-9/(2p)}`, `r^{-3/p} = c t^{-9/(2p)}`, `1 ≤ t^{-9/(2p)}` for `t ≤ 1`. `9/(2p) = 9/512 < 1`: `t^{-9/512} ∈ L¹(0,T)` (`intervalIntegral.intervalIntegrable_rpow'`, confirmed form `intervalIntegrable_rpow'` for `-1 < r`).
-Dependencies: K, N2, G5 (none of Part G beyond the translation statement), R1 supplies `htr`.
+Dependencies: K, N2; R1 supplies `htr` (R2 is used once, after R1, for eq:lip; it is not used inside R1).
 
 **R3** (`field_continuous`, ~100 lines)
 ```lean
@@ -654,7 +698,7 @@ theorem limit_equation_part (I : Interaction) (α Mα Λ : ℝ) (hα : 0 < α) :
 Proof. `B0 = B0(α,Mα,Λ)` from `data_normB_le`; `T0, Bd` from `nonlinear_exists`, with `T0 ≤ 1`; for `T ≤ T0` restrict.
 Let `fper = perExt G fIn`, `h` the `B`-solution of D4 (restricted to `[0,T]`), `E = fieldOf I h`.
 (1) *Existence.* `field_continuous`, `lip_bound` (with `translation_bound`) give `OneField T E ℓ`, `ℓ(t) = C t^{-9/512}`, bounded, continuous. By `onePath_marginals_weak` the wrapped marginals `f^P_t` form a narrowly continuous family of probability measures solving the weak form with `E` and `f^P_0 = f_in dz`. By `linear_exists_unique` (`E` is bounded Borel) and `h` solving the linear equation with `E`,
-and `prob_solution_is_B` applied to `(f^P, E)` — it is stated for `IsLinSol` (the weak-form fields of `IsProbSolution`, `IsProbSolution.toLin`), because `fieldIdentified` is not yet known for `f^P` — we get `f^P_t = h_t dz` with `h_t ≥ 0`. `IsProbSolution I T fIn (f^P) E`: `carried` (`wrap` lands in the cell), `fieldBounded`, `fieldBorel` (continuity), `fieldIdentified` (`E t x = ∫K(x-y)ρ_t(dy)` for *every* `t, x`, `canonicalField_eq`, `integral_withDensity_eq_integral_toReal_smul`).
+and `prob_solution_is_B` applied to `(f^P, E)` (`0 ≤ f_in` from `IsInitialDensity`) — it is stated for `IsLinSol` (the weak-form fields of `IsProbSolution`, `IsProbSolution.toLin`), because `fieldIdentified` is not yet known for `f^P` — we get `f^P_t = h_t dz` with `h_t ≥ 0`. `IsProbSolution I T fIn (f^P) E`: `carried` (`wrap` lands in the cell), `fieldBounded`, `fieldBorel` (continuity), `fieldIdentified` (`E t x = ∫K(x-y)ρ_t(dy)` for *every* `t, x`, `canonicalField_eq`, `integral_withDensity_eq_integral_toReal_smul`).
 (2) *Uniqueness* (the second conjunct): two probability solutions `(f,E)`, `(f',E')`; `prob_solution_is_B` gives `B`-solutions `g, g'` with `f_t = g_t dz`, `f'_t = g'_t dz`, each solving the *linear* Duhamel equation with its own field. On `fIn`-a.e. identification `E_s h_s = (K∗ρ_{g_s}) g_s` (as the `x`-marginal of `g_s dz` is `ρ_{g_s}dx` and `fieldIdentified`, a.e. `s`): the `E_s g_s` in the Duhamel formula may be replaced by `fieldOf I g` since the formula only integrates `E_s` against `g_s dz`.
 So `g, g'` are `B`-solutions of the nonlinear Duhamel equation and `nonlinear_unique_B` gives `g_t = g'_t`.
 (3) *Properties of an arbitrary solution:* by (2) `f = f^P`-solution, in particular `f_t = h_t dz`: `canonicalField I f = fieldOf I h` on `[0,T]` (`canonicalField_eq`): continuity, integrability and boundedness are `field_continuous`.
