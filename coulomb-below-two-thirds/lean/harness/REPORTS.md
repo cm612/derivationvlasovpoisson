@@ -29,3 +29,6 @@ Next: §5 (coarse two-characteristic correction), §6/7 fine predictor/restarts,
 
 ## 2026-12-23 — Section 8 checkpoint
 Read L9909–11572, 17 new inventory nodes M1–M17 and F114–F129. Independent exact rational script check_f1_section8.py passes both cutoff endpoints, all four regular partner rows at both interpolation endpoints, rescue and moderate-impulse margins, and closure scales. The audit explicitly separates the new macro integrated occupation and small-speed capacity from earlier stress, and identifies the critical uniform-in-B coefficient at likelihood closure. No Lean statements. Next §9 weak observables, then §§10–12 D/F crosswalk, §13 probability obstruction.
+
+## 2026-12-23 — Section 9 checkpoint
+Read L11573–11830, six nodes W1–W6 and F130–F135. Exact arithmetic script check_f1_section9.py passes. General observable projection must preserve its nonzero product mean; scalar thermal primitive may be unbounded, with work depending only on its bounded derivative observables. The thermal lower energy bound must be uniform in confidence. Backward Volterra construction requires compact-local continuity, not strong time-continuity in C_b⁴. Next full statement-by-statement §§10–12 crosswalk, §13 obstruction.

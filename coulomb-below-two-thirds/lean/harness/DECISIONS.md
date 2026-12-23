@@ -37,3 +37,8 @@ No Lean statements before F1 approval.
 * Macro occupation is an integrated tent interface including arbitrary absolute velocities, not a re-use of old instantaneous reference occupancy. Preserve both old final-block sets and macro final set; signed comparison only after summation.
 * First attainment Option Time (absence agrees with +∞ for truncated t_j); moderate test observes impulse without altering entry schedule. Lists encode (slab, source) and independent test paths before launch-law tests; adaptive erasures are counting only.
 * Prove confidence dependence explicitly: leading coefficient uniform in B and other work o_B(p), otherwise closure invalid. Distinguish path count per-step sum from distinct visits; define counted events using continuous distance minima. Flux uses a.e. spatial densities and excess-density bound via common translation rather than assuming uniform spatial L∞.
+
+## Weak and thermal extensions (Section 9)
+* Introduce centred observable-parametric pair kernel with separate two one-variable integrals and full mean; reuse oddness only for cutoff bias, not for annihilating general observable projections. Fix test before law transfer; finite family for CLT.
+* Distinguish bounded vector observable from scalar primitive (thermal scalar itself not bounded). Include phase derivative and transported-Hessian assumptions exactly. Use compact-local joint continuity plus uniform derivative norms for Volterra series rather than strong norm continuity of general translations.
+* Thermal energy-corrected likelihood M and full likelihood Λ separate; stop remains Λ. Positive-definite softened potential lower bound must have coefficient independent of confidence, upper bound need not. All cutoff potential and diagonal terms explicit.

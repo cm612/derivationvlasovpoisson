@@ -200,3 +200,17 @@ This is a third independent scale/selection mechanism, not the old block argumen
 | F-M17 | 11504–11572 flux:eq | conditional expectation flux, density bound via common translation and spatial log Hessian, excess mass convolution, marginal weak equation | M14–15,S2 | NEW 1000 |
 
 Proof order within M3–M11: work on every prefix satisfying provisional budgets; prove integrated occupation independent of final score; derive regular estimates and small-speed capacity, entry/forest count, moderate-impulse bound; improve exterior bound, exclude stop, then compare signed scores. No use of M11 to prove its own provisional hypotheses. M14 cannot be applied until deterministic stress/fast/long theorems in §§10–12 are proved.
+
+## Section 9 — weak observables and Maxwellian tails (L11573–11830)
+Headline weak:result: fix scalar φ with bounded continuous phase derivatives through order 4 (including 0), defined on a neighbourhood of time interval; φ and D_v²φ have continuous time derivatives; |D₀φ|≤Cφ(1+|v|), |D₀D_v²φ|≤Cφ. Let μ_N=q∑δ_Z, ν_N=μ_N−f_t, Jφ=∫f∇vφ dv, L_fφ=D₀φ+E·∇vφ−K*Jφ (scalar contraction). Under I:result, with probability ≥1−Cφ exp(−cφ p), uniform t residual |⟨ν_N(t),φ_t⟩−⟨ν_N(0),φ₀⟩−∫⟨ν_N,L_fφ⟩|≤Cφ p/N. Signed marginal flux against ∇vφ has time-primitive sup ≤Cφ p²/N. For weak:clt, additionally decay of derivatives f through 5 and bounded field derivatives through 4; for any fixed finite family times t_j and ψ^j∈C_b⁴, vector √N⟨ν_N(t_j),ψ^j⟩ converges in law to centered Gaussian with covariance Cov_f₀(φ^i₀,φ^j₀) for the backward adjoint L_fφ=0, terminal ψ^j. Allow singular covariance. Thermal: replace score assumption with bounded phase derivatives of A^b=−∇v log f−γv through 3 for fixed γ>0; all other hypotheses unchanged (including strengthened CLT regularity when used). Example exact initial density proportional to exp(−√(1+|x|²)−γ|v|²/2+ψ), arbitrary ψ∈C_b^∞, no smallness or symmetry.
+
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-W1 | 11573–11643 weak:result | observable-parametric centered rows and pair work, signed weak residual and exact projection sign | M13–14,LG/FP/R,stress | Part A fluctuation patterns, NEW 1200 plus generalization of upstream |
+| F-W2 | 11644–11667 | signed marginal flux via expectation and excess/bounded pieces | W1,M17 | NEW 500 |
+| F-W3 | 11668–11714 weak:clt | backward Volterra adjoint on C_b⁴, uniform derivative bounds, terminal time and iid vector CLT | S2,W1 | A adjoint pattern, NEW 900 |
+| F-W4 | 11715–11761 I:thermal | smooth Maxwellian perturbation local solution and modified score derivatives, spatial log bounds | S2,S4,M17 | E energy/score pattern, NEW 850 |
+| F-W5 | 11762–11802 I:coretails | exact centered energy derivative, positive definite softened Coulomb, lower bound with tunable small operator norm | W4,L2,P4, shared potential | NEW 800 |
+| F-W6 | 11803–11830 | thermal likelihood stop and entropy, transfer all path/weak results | W1–5,M14–17 | NEW 550 |
+
+Use the observable-parametric interfaces from the outset for row moments, endpoint primitives, guard/weight propagation, and stress tests. Specializing score only at closure avoids duplicating dozens of fine predictor estimates; no alteration to the previously checked Part A declarations.

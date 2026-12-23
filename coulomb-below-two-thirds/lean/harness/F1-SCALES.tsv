@@ -1835,3 +1835,19 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 8	macro	739/1000	-219583/1000000 trajectory exceptional regular	<	207479/750000	not identified
 8	macro	739/1000	-219583/1000000 core step	<	89083/1000000	not identified
 8	macro	739/1000	-219583/1000000 r small	<	109731/1000000	not identified
+9	weak/thermal	7/10	weak residual	<	79937/200000	yes: weak fluctuation remainder
+9	weak/thermal	7/10	signed flux excess	<	29937/100000	yes: flux, weak error below fluctuations
+9	weak/thermal	7/10	entropy per mark	<	179937/200000	yes: entropy per particle
+9	weak/thermal	7/10	cutoff bias	<	2/5	yes: bias N eps^2
+9	weak/thermal	7/10	thermal GLZ cap	<	39937/200000	not identified
+9	weak/thermal	7/10	thermal GLZ row loss	<	179937/200000	not identified
+9	weak/thermal	7/10	average speed tail confidence	<	179937/200000	not identified
+9	weak/thermal	7/10	weak CLT remainder	<	79937/200000	yes: weak fluctuation remainder
+9	weak/thermal	739/1000	weak residual	<	79937/200000	yes: weak fluctuation remainder
+9	weak/thermal	739/1000	signed flux excess	<	29937/100000	yes: flux, weak error below fluctuations
+9	weak/thermal	739/1000	entropy per mark	<	179937/200000	yes: entropy per particle
+9	weak/thermal	739/1000	cutoff bias	<	239/500	yes: bias N eps^2
+9	weak/thermal	739/1000	thermal GLZ cap	<	32137/200000	not identified
+9	weak/thermal	739/1000	thermal GLZ row loss	<	179937/200000	not identified
+9	weak/thermal	739/1000	average speed tail confidence	<	179937/200000	not identified
+9	weak/thermal	739/1000	weak CLT remainder	<	79937/200000	yes: weak fluctuation remainder
