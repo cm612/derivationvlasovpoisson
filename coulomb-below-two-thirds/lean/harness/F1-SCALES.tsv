@@ -1445,3 +1445,393 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 7	outer	739/1000	weighted impulse 197499/500000 m=1 weighted variance	<	47807/200000	not identified
 7	outer	739/1000	weighted impulse 197499/500000 m=1 repeat mean	<	387317/2000000	not identified
 7	outer	739/1000	weighted impulse 197499/500000 m=1 repeat overlap	<	1057/100000	not identified
+8	macro	7/10	T small	<	127/1000000	yes: macro t
+8	macro	7/10	W² large	<	133/1000000	yes: macro w
+8	macro	7/10	T>D	<	2851/1000000	yes: macro d
+8	macro	7/10	T>H	<	13421/1000000	yes: ad mac3
+8	macro	7/10	Wr>T	<	927/12500	yes: macro minimum t
+8	macro	7/10	W>Wr	<	3061/500000	yes: macro r>w
+8	macro	7/10	hatd<e	<	36419/1000000	yes: macro drift index
+8	macro	7/10	e-d<f	<	81673/1000000	yes: macro regular witness mesh
+8	macro	7/10	hatm>r	<	623/1000000	yes: macro new late
+8	macro	7/10	r<vs	<	169/31250	yes: macro r<vs
+8	macro	7/10	vs<m	<	1157/200000	yes: macro last
+8	macro	7/10	m<f	<	31071/1000000	yes: macro late vs secondary
+8	macro	7/10	m<p	<	681/250000	yes: macro late vs confidence
+8	macro	7/10	f<d	<	34747/1000000	yes: macro f<d
+8	macro	7/10	2f<S	<	919/250000	yes: macro s
+8	macro	7/10	n<6r	<	31/500000	yes: macro r local
+8	macro	7/10	t+r<1/3	<	64783/750000	yes: macro occupancy phase
+8	macro	7/10	co-moving variation	<	2037/200000	not identified
+8	macro	7/10	small phase count	<	31901/1000000	not identified
+8	macro	7/10	cold speed	<	33199/500000	yes: macro co-moving speed
+8	macro	7/10	eps/s small	<	13/60	yes: macro occupancy scale
+8	macro	7/10	b<b0	<	3227/1000000	yes: macro radius
+8	macro	7/10	b<T D_J	<	11747/500000	yes: macro small radius
+8	macro	7/10	bias	<	34461/100000	yes: macro bias
+8	macro	7/10	variance	<	81111/400000	yes: macro force variance
+8	macro	7/10	cap	<	12189/200000	yes: macro force loss
+8	macro	7/10	sT<H	<	136579/1000000	yes: macro short time
+8	macro	7/10	s²/Wr<H	<	39623/1000000	yes: macro short pulse
+8	macro	7/10	T²D<DJ	<	274127/1000000	yes: macro long duration
+8	macro	7/10	secondary rare	<	53111/500000	yes: macro second
+8	macro	7/10	secondary spatial count	<	2711/62500	yes: macro secondary occupancy
+8	macro	7/10	secondary mixed	<	63/1000000	not identified
+8	macro	7/10	secondary full	<	347/200000	not identified
+8	macro	7/10	mild speed	<	102757/2000000	yes: macro mild speed
+8	macro	7/10	early	<	61/1000000	yes: macro early
+8	macro	7/10	refine high	<	179/3000000	yes: macro high
+8	macro	7/10	refine low	<	611/40000	yes: macro low
+8	macro	7/10	m/3<S/2-w	<	53081/3000000	yes: macro narrow slabs
+8	macro	7/10	slab core	<	291851/1000000	yes: macro slab length
+8	macro	7/10	rescue d	<	9941/500000	yes: macro rescue gain
+8	macro	7/10	rescue max	<	3/50000	yes: macro rescue choice
+8	macro	7/10	rescue speed	<	6091/1000000	yes: macro rescue ref
+8	macro	7/10	rescue exponent	<	881/250000	yes: macro rescue speed valid
+8	macro	7/10	rescue graph	<	17869/500000	yes: macro rescue graph
+8	macro	7/10	rescue count all	<	1/15625	not identified
+8	macro	7/10	Lambda	<	85597/1000000	yes: macro rescue base
+8	macro	7/10	Lambda + cdagger	<	5781/500000	not identified
+8	macro	7/10	Lambda + broad moderate	<	5533/1000000	yes: macro rescue moderate
+8	macro	7/10	Lambda + phase centre	<	12381/1000000	yes: macro rescue phase
+8	macro	7/10	rescue neighbour	<	31197/1000000	not identified
+8	macro	7/10	two-mesh first	<	5821/50000	yes: macro rescue mesh
+8	macro	7/10	two-list geometric branch	<	230177/1000000	yes: macro high early
+8	macro	7/10	strong witness	<	210463/1000000	not identified
+8	macro	7/10	macro above b	<	22157/200000	not identified
+8	macro	7/10	macro centre exterior gain	<	40141/500000	not identified
+8	macro	7/10	macro signed scale 1	<	39119/2000000	yes: ad mac
+8	macro	7/10	macro signed scale 2	<	19563/500000	yes: ad mac2
+8	macro	7/10	moderate minimum below H	<	1/1000000	not identified
+8	macro	7/10	moderate minimum above DJ	<	18209/500000	not identified
+8	macro	7/10	D contribution below T	<	2851/1000000	not identified
+8	macro	7/10	old group mixed work	<	13943/100000	not identified
+8	macro	7/10	old group s²	<	126021/1000000	not identified
+8	macro	7/10	core count	<	2/5	yes: cutoff encounters per label
+8	macro	7/10	trajectory rc	<	2/25	yes: trajectory core below rc
+8	macro	7/10	trajectory rc small	<	3/25	yes: trajectory rc below occupancy
+8	macro	7/10	trajectory cap count	<	67811/300000	yes: trajectory inner Bernstein
+8	macro	7/10	trajectory small components	<	17/300	yes: trajectory small components
+8	macro	7/10	trajectory exceptional selected	<	256307/750000	yes: trajectory fixed exceptional
+8	macro	7/10	trajectory exceptional exterior	<	139811/300000	yes: trajectory exceptional exterior
+8	macro	7/10	core velocity work	<	155667/1000000	yes: core, velocity work
+8	macro	7/10	core spatial work	<	39937/100000	yes: core, spatial work
+8	macro	7/10	core omitted	<	39937/200000	yes: core, grouped terms
+8	macro	7/10	flux bounded	<	139811/1200000	yes: flux, bounded-density terms
+8	macro	7/10	flux excess	<	39811/300000	yes: flux, excess-density terms
+8	macro	7/10	flux weak	<	29937/100000	yes: flux, weak error below fluctuations
+8	macro	7/10	large radius weighted	<	39811/200000	yes: larger radius, speed-weighted occupancy
+8	macro	7/10	large radius bulk	<	79937/100000	yes: larger radius, bulk occupancy
+8	macro	7/10	trajectory square	<	139811/200000	yes: instantaneous truncated squares at mean spacing
+8	macro	7/10	mesh derivative	<	1540063/200000	not identified
+8	macro	7/10	visit work identity	=	0	yes: core, sum over visits
+8	macro	7/10	excess convolution identity	=	0	yes: flux, two excess factors
+8	macro	7/10	j0 positive v	<	16191/250000	yes: step0 v0
+8	macro	7/10	j0 v<w	<	1939/125000	yes: step0 w
+8	macro	7/10	j0 v<  m_j	<	32827/1000000	yes: step0 gain
+8	macro	7/10	j0 late count	<	3/50000	yes: step0 late
+8	macro	7/10	j0 regular multiple	<	5631/1000000	yes: step0 multiple
+8	macro	7/10	j0 two-list refined	<	454349/3000000	yes: step0 two
+8	macro	7/10	j0 v<vprime	<	1/125	yes: step0 regular increment
+8	macro	7/10	j0 vprime<mj	<	24827/1000000	yes: step0 regular gain
+8	macro	7/10	j0 vprime<vg	<	1421/1000000	yes: step0 regular speed
+8	macro	7/10	j0 row1 speed	<	24827/1000000	not identified
+8	macro	7/10	j0 row1 secondary direct	<	11763/250000	not identified
+8	macro	7/10	j0 row1 K	<	70483/1000000	not identified
+8	macro	7/10	j0 row1 A−M	<	47049/1000000	not identified
+8	macro	7/10	j0 row1 A+2J	<	20253/200000	not identified
+8	macro	7/10	j0 row1 A+3(J+K)	<	24857/125000	not identified
+8	macro	7/10	j0 row1 J+K	<	97591/1000000	not identified
+8	macro	7/10	j0 row1 A−M min	<	17373/250000	not identified
+8	macro	7/10	j0 row1 J+(A−M)/3	<	39631/300000	not identified
+8	macro	7/10	j0 row1 last	<	42343/1000000	not identified
+8	macro	7/10	j0 row2 speed	<	881/250000	not identified
+8	macro	7/10	j0 row2 secondary direct	<	2717/100000	not identified
+8	macro	7/10	j0 row2 K	<	50601/1000000	not identified
+8	macro	7/10	j0 row2 A−M	<	27167/1000000	not identified
+8	macro	7/10	j0 row2 A+2J	<	41619/1000000	not identified
+8	macro	7/10	j0 row2 A+3(J+K)	<	29841/500000	not identified
+8	macro	7/10	j0 row2 J+K	<	57827/1000000	not identified
+8	macro	7/10	j0 row2 A−M min	<	4961/100000	not identified
+8	macro	7/10	j0 row2 J+(A−M)/3	<	31369/250000	not identified
+8	macro	7/10	j0 row2 last	<	42343/1000000	not identified
+8	macro	7/10	j0 row3 speed	<	623/1000000	not identified
+8	macro	7/10	j0 row3 secondary direct	<	18241/500000	not identified
+8	macro	7/10	j0 row3 K	<	70483/1000000	not identified
+8	macro	7/10	j0 row3 A−M	<	36479/1000000	not identified
+8	macro	7/10	j0 row3 A+2J	<	13911/200000	not identified
+8	macro	7/10	j0 row3 A+3(J+K)	<	4893/31250	not identified
+8	macro	7/10	j0 row3 J+K	<	87021/1000000	not identified
+8	macro	7/10	j0 row3 A−M min	<	29461/500000	not identified
+8	macro	7/10	j0 row3 J+(A−M)/3	<	6429/50000	not identified
+8	macro	7/10	j0 row3 last	<	63/1000000	not identified
+8	macro	7/10	j0 row4 speed	<	623/1000000	not identified
+8	macro	7/10	j0 row4 secondary direct	<	347/200000	not identified
+8	macro	7/10	j0 row4 K	<	70483/1000000	not identified
+8	macro	7/10	j0 row4 A−M	<	36479/1000000	not identified
+8	macro	7/10	j0 row4 A+2J	<	61/1000000	not identified
+8	macro	7/10	j0 row4 A+3(J+K)	<	10467/200000	not identified
+8	macro	7/10	j0 row4 J+K	<	26137/500000	not identified
+8	macro	7/10	j0 row4 A−M min	<	967/40000	not identified
+8	macro	7/10	j0 row4 J+(A−M)/3	<	29543/500000	not identified
+8	macro	7/10	j0 row4 last	<	36791/1000000	not identified
+8	macro	7/10	j1 positive v	<	16719/500000	yes: step1 v0
+8	macro	7/10	j1 v<w	<	23419/500000	yes: step1 w
+8	macro	7/10	j1 v<  m_j	<	4291/250000	yes: step1 gain
+8	macro	7/10	j1 late count	<	3/50000	yes: step1 late
+8	macro	7/10	j1 regular multiple	<	10561/1000000	yes: step1 multiple
+8	macro	7/10	j1 two-list refined	<	47111/3000000	yes: step1 two
+8	macro	7/10	j1 v<vprime	<	2133/125000	yes: step1 regular increment
+8	macro	7/10	j1 vprime<mj	<	1/10000	yes: step1 regular gain
+8	macro	7/10	j1 vprime<vg	<	23683/1000000	yes: step1 regular speed
+8	macro	7/10	j1 row1 speed	<	1/10000	not identified
+8	macro	7/10	j1 row1 secondary direct	<	63/1000000	not identified
+8	macro	7/10	j1 row1 K	<	50541/1000000	not identified
+8	macro	7/10	j1 row1 A−M	<	3/50000	not identified
+8	macro	7/10	j1 row1 A+2J	<	31/500000	not identified
+8	macro	7/10	j1 row1 A+3(J+K)	<	12621/250000	not identified
+8	macro	7/10	j1 row1 J+K	<	25271/500000	not identified
+8	macro	7/10	j1 row1 A−M min	<	82149/1000000	not identified
+8	macro	7/10	j1 row1 J+(A−M)/3	<	149577/1000000	not identified
+8	macro	7/10	j1 row1 last	<	13683/1000000	not identified
+8	macro	7/10	j1 row2 speed	<	881/250000	not identified
+8	macro	7/10	j1 row2 secondary direct	<	2717/100000	not identified
+8	macro	7/10	j1 row2 K	<	50601/1000000	not identified
+8	macro	7/10	j1 row2 A−M	<	27167/1000000	not identified
+8	macro	7/10	j1 row2 A+2J	<	41619/1000000	not identified
+8	macro	7/10	j1 row2 A+3(J+K)	<	29841/500000	not identified
+8	macro	7/10	j1 row2 J+K	<	57827/1000000	not identified
+8	macro	7/10	j1 row2 A−M min	<	4961/100000	not identified
+8	macro	7/10	j1 row2 J+(A−M)/3	<	31369/250000	not identified
+8	macro	7/10	j1 row2 last	<	42343/1000000	not identified
+8	macro	7/10	j1 row3 speed	<	623/1000000	not identified
+8	macro	7/10	j1 row3 secondary direct	<	18241/500000	not identified
+8	macro	7/10	j1 row3 K	<	70483/1000000	not identified
+8	macro	7/10	j1 row3 A−M	<	36479/1000000	not identified
+8	macro	7/10	j1 row3 A+2J	<	13911/200000	not identified
+8	macro	7/10	j1 row3 A+3(J+K)	<	4893/31250	not identified
+8	macro	7/10	j1 row3 J+K	<	87021/1000000	not identified
+8	macro	7/10	j1 row3 A−M min	<	29461/500000	not identified
+8	macro	7/10	j1 row3 J+(A−M)/3	<	6429/50000	not identified
+8	macro	7/10	j1 row3 last	<	63/1000000	not identified
+8	macro	7/10	j1 row4 speed	<	623/1000000	not identified
+8	macro	7/10	j1 row4 secondary direct	<	347/200000	not identified
+8	macro	7/10	j1 row4 K	<	70483/1000000	not identified
+8	macro	7/10	j1 row4 A−M	<	36479/1000000	not identified
+8	macro	7/10	j1 row4 A+2J	<	61/1000000	not identified
+8	macro	7/10	j1 row4 A+3(J+K)	<	10467/200000	not identified
+8	macro	7/10	j1 row4 J+K	<	26137/500000	not identified
+8	macro	7/10	j1 row4 A−M min	<	967/40000	not identified
+8	macro	7/10	j1 row4 J+(A−M)/3	<	29543/500000	not identified
+8	macro	7/10	j1 row4 last	<	36791/1000000	not identified
+8	macro	7/10	-3261/12500 annulus projections	<	40629/500000	not identified
+8	macro	7/10	-3261/12500 annulus rows	<	139631/1000000	not identified
+8	macro	7/10	-3261/12500 omission refined virial	<	1953/50000	not identified
+8	macro	7/10	-3261/12500 omission speed	<	16383/125000	not identified
+8	macro	7/10	-3261/12500 omitted visit count	<	59777/500000	not identified
+8	macro	7/10	-3261/12500 trajectory exceptional regular	<	30581/120000	not identified
+8	macro	7/10	-3261/12500 core step	<	693/6250	not identified
+8	macro	7/10	-3261/12500 r small	<	129441/1000000	not identified
+8	macro	7/10	-219583/1000000 annulus projections	<	39961/1000000	not identified
+8	macro	7/10	-219583/1000000 annulus rows	<	29457/500000	not identified
+8	macro	7/10	-219583/1000000 omission refined virial	<	1953/50000	not identified
+8	macro	7/10	-219583/1000000 omission speed	<	89767/1000000	not identified
+8	macro	7/10	-219583/1000000 omitted visit count	<	59777/500000	not identified
+8	macro	7/10	-219583/1000000 trajectory exceptional regular	<	27763/93750	not identified
+8	macro	7/10	-219583/1000000 core step	<	69583/1000000	not identified
+8	macro	7/10	-219583/1000000 r small	<	109731/1000000	not identified
+8	macro	739/1000	T small	<	127/1000000	yes: macro t
+8	macro	739/1000	W² large	<	133/1000000	yes: macro w
+8	macro	739/1000	T>D	<	2851/1000000	yes: macro d
+8	macro	739/1000	T>H	<	13421/1000000	yes: ad mac3
+8	macro	739/1000	Wr>T	<	927/12500	yes: macro minimum t
+8	macro	739/1000	W>Wr	<	3061/500000	yes: macro r>w
+8	macro	739/1000	hatd<e	<	36419/1000000	yes: macro drift index
+8	macro	739/1000	e-d<f	<	81673/1000000	yes: macro regular witness mesh
+8	macro	739/1000	hatm>r	<	623/1000000	yes: macro new late
+8	macro	739/1000	r<vs	<	169/31250	yes: macro r<vs
+8	macro	739/1000	vs<m	<	1157/200000	yes: macro last
+8	macro	739/1000	m<f	<	31071/1000000	yes: macro late vs secondary
+8	macro	739/1000	m<p	<	681/250000	yes: macro late vs confidence
+8	macro	739/1000	f<d	<	34747/1000000	yes: macro f<d
+8	macro	739/1000	2f<S	<	919/250000	yes: macro s
+8	macro	739/1000	n<6r	<	31/500000	yes: macro r local
+8	macro	739/1000	t+r<1/3	<	64783/750000	yes: macro occupancy phase
+8	macro	739/1000	co-moving variation	<	2037/200000	not identified
+8	macro	739/1000	small phase count	<	31901/1000000	not identified
+8	macro	739/1000	cold speed	<	33199/500000	yes: macro co-moving speed
+8	macro	739/1000	eps/s small	<	1651/6000	yes: macro occupancy scale
+8	macro	739/1000	b<b0	<	3227/1000000	yes: macro radius
+8	macro	739/1000	b<T D_J	<	11747/500000	yes: macro small radius
+8	macro	739/1000	bias	<	34461/100000	yes: macro bias
+8	macro	739/1000	variance	<	81111/400000	yes: macro force variance
+8	macro	739/1000	cap	<	12189/200000	yes: macro force loss
+8	macro	739/1000	sT<H	<	117079/1000000	yes: macro short time
+8	macro	739/1000	s²/Wr<H	<	623/1000000	yes: macro short pulse
+8	macro	739/1000	T²D<DJ	<	274127/1000000	yes: macro long duration
+8	macro	739/1000	secondary rare	<	53111/500000	yes: macro second
+8	macro	739/1000	secondary spatial count	<	2711/62500	yes: macro secondary occupancy
+8	macro	739/1000	secondary mixed	<	63/1000000	not identified
+8	macro	739/1000	secondary full	<	347/200000	not identified
+8	macro	739/1000	mild speed	<	102757/2000000	yes: macro mild speed
+8	macro	739/1000	early	<	61/1000000	yes: macro early
+8	macro	739/1000	refine high	<	179/3000000	yes: macro high
+8	macro	739/1000	refine low	<	611/40000	yes: macro low
+8	macro	739/1000	m/3<S/2-w	<	53081/3000000	yes: macro narrow slabs
+8	macro	739/1000	slab core	<	350351/1000000	yes: macro slab length
+8	macro	739/1000	rescue d	<	9941/500000	yes: macro rescue gain
+8	macro	739/1000	rescue max	<	3/50000	yes: macro rescue choice
+8	macro	739/1000	rescue speed	<	6091/1000000	yes: macro rescue ref
+8	macro	739/1000	rescue exponent	<	881/250000	yes: macro rescue speed valid
+8	macro	739/1000	rescue graph	<	17869/500000	yes: macro rescue graph
+8	macro	739/1000	rescue count all	<	1/15625	not identified
+8	macro	739/1000	Lambda	<	85597/1000000	yes: macro rescue base
+8	macro	739/1000	Lambda + cdagger	<	5781/500000	not identified
+8	macro	739/1000	Lambda + broad moderate	<	5533/1000000	yes: macro rescue moderate
+8	macro	739/1000	Lambda + phase centre	<	12381/1000000	yes: macro rescue phase
+8	macro	739/1000	rescue neighbour	<	31197/1000000	not identified
+8	macro	739/1000	two-mesh first	<	5821/50000	yes: macro rescue mesh
+8	macro	739/1000	two-list geometric branch	<	230177/1000000	yes: macro high early
+8	macro	739/1000	strong witness	<	210463/1000000	not identified
+8	macro	739/1000	macro above b	<	22157/200000	not identified
+8	macro	739/1000	macro centre exterior gain	<	40141/500000	not identified
+8	macro	739/1000	macro signed scale 1	<	119/2000000	yes: ad mac
+8	macro	739/1000	macro signed scale 2	<	63/500000	yes: ad mac2
+8	macro	739/1000	moderate minimum below H	<	1/1000000	not identified
+8	macro	739/1000	moderate minimum above DJ	<	18209/500000	not identified
+8	macro	739/1000	D contribution below T	<	2851/1000000	not identified
+8	macro	739/1000	old group mixed work	<	11993/100000	not identified
+8	macro	739/1000	old group s²	<	87021/1000000	not identified
+8	macro	739/1000	core count	<	239/500	yes: cutoff encounters per label
+8	macro	739/1000	trajectory rc	<	119/1000	yes: trajectory core below rc
+8	macro	739/1000	trajectory rc small	<	3/25	yes: trajectory rc below occupancy
+8	macro	739/1000	trajectory cap count	<	67811/300000	yes: trajectory inner Bernstein
+8	macro	739/1000	trajectory small components	<	223/6000	yes: trajectory small components
+8	macro	739/1000	trajectory exceptional selected	<	120841/375000	yes: trajectory fixed exceptional
+8	macro	739/1000	trajectory exceptional exterior	<	139811/300000	yes: trajectory exceptional exterior
+8	macro	739/1000	core velocity work	<	97167/1000000	yes: core, velocity work
+8	macro	739/1000	core spatial work	<	32137/100000	yes: core, spatial work
+8	macro	739/1000	core omitted	<	32137/200000	yes: core, grouped terms
+8	macro	739/1000	flux bounded	<	139811/1200000	yes: flux, bounded-density terms
+8	macro	739/1000	flux excess	<	39811/300000	yes: flux, excess-density terms
+8	macro	739/1000	flux weak	<	29937/100000	yes: flux, weak error below fluctuations
+8	macro	739/1000	large radius weighted	<	39811/200000	yes: larger radius, speed-weighted occupancy
+8	macro	739/1000	large radius bulk	<	79937/100000	yes: larger radius, bulk occupancy
+8	macro	739/1000	trajectory square	<	139811/200000	yes: instantaneous truncated squares at mean spacing
+8	macro	739/1000	mesh derivative	<	1524463/200000	not identified
+8	macro	739/1000	visit work identity	=	0	yes: core, sum over visits
+8	macro	739/1000	excess convolution identity	=	0	yes: flux, two excess factors
+8	macro	739/1000	j0 positive v	<	16191/250000	yes: step0 v0
+8	macro	739/1000	j0 v<w	<	1939/125000	yes: step0 w
+8	macro	739/1000	j0 v<  m_j	<	32827/1000000	yes: step0 gain
+8	macro	739/1000	j0 late count	<	3/50000	yes: step0 late
+8	macro	739/1000	j0 regular multiple	<	5631/1000000	yes: step0 multiple
+8	macro	739/1000	j0 two-list refined	<	454349/3000000	yes: step0 two
+8	macro	739/1000	j0 v<vprime	<	1/125	yes: step0 regular increment
+8	macro	739/1000	j0 vprime<mj	<	24827/1000000	yes: step0 regular gain
+8	macro	739/1000	j0 vprime<vg	<	1421/1000000	yes: step0 regular speed
+8	macro	739/1000	j0 row1 speed	<	24827/1000000	not identified
+8	macro	739/1000	j0 row1 secondary direct	<	11763/250000	not identified
+8	macro	739/1000	j0 row1 K	<	70483/1000000	not identified
+8	macro	739/1000	j0 row1 A−M	<	47049/1000000	not identified
+8	macro	739/1000	j0 row1 A+2J	<	20253/200000	not identified
+8	macro	739/1000	j0 row1 A+3(J+K)	<	24857/125000	not identified
+8	macro	739/1000	j0 row1 J+K	<	97591/1000000	not identified
+8	macro	739/1000	j0 row1 A−M min	<	17373/250000	not identified
+8	macro	739/1000	j0 row1 J+(A−M)/3	<	39631/300000	not identified
+8	macro	739/1000	j0 row1 last	<	42343/1000000	not identified
+8	macro	739/1000	j0 row2 speed	<	881/250000	not identified
+8	macro	739/1000	j0 row2 secondary direct	<	2717/100000	not identified
+8	macro	739/1000	j0 row2 K	<	50601/1000000	not identified
+8	macro	739/1000	j0 row2 A−M	<	27167/1000000	not identified
+8	macro	739/1000	j0 row2 A+2J	<	41619/1000000	not identified
+8	macro	739/1000	j0 row2 A+3(J+K)	<	29841/500000	not identified
+8	macro	739/1000	j0 row2 J+K	<	57827/1000000	not identified
+8	macro	739/1000	j0 row2 A−M min	<	4961/100000	not identified
+8	macro	739/1000	j0 row2 J+(A−M)/3	<	31369/250000	not identified
+8	macro	739/1000	j0 row2 last	<	42343/1000000	not identified
+8	macro	739/1000	j0 row3 speed	<	623/1000000	not identified
+8	macro	739/1000	j0 row3 secondary direct	<	18241/500000	not identified
+8	macro	739/1000	j0 row3 K	<	70483/1000000	not identified
+8	macro	739/1000	j0 row3 A−M	<	36479/1000000	not identified
+8	macro	739/1000	j0 row3 A+2J	<	13911/200000	not identified
+8	macro	739/1000	j0 row3 A+3(J+K)	<	4893/31250	not identified
+8	macro	739/1000	j0 row3 J+K	<	87021/1000000	not identified
+8	macro	739/1000	j0 row3 A−M min	<	29461/500000	not identified
+8	macro	739/1000	j0 row3 J+(A−M)/3	<	6429/50000	not identified
+8	macro	739/1000	j0 row3 last	<	63/1000000	not identified
+8	macro	739/1000	j0 row4 speed	<	623/1000000	not identified
+8	macro	739/1000	j0 row4 secondary direct	<	347/200000	not identified
+8	macro	739/1000	j0 row4 K	<	70483/1000000	not identified
+8	macro	739/1000	j0 row4 A−M	<	36479/1000000	not identified
+8	macro	739/1000	j0 row4 A+2J	<	61/1000000	not identified
+8	macro	739/1000	j0 row4 A+3(J+K)	<	10467/200000	not identified
+8	macro	739/1000	j0 row4 J+K	<	26137/500000	not identified
+8	macro	739/1000	j0 row4 A−M min	<	967/40000	not identified
+8	macro	739/1000	j0 row4 J+(A−M)/3	<	29543/500000	not identified
+8	macro	739/1000	j0 row4 last	<	36791/1000000	not identified
+8	macro	739/1000	j1 positive v	<	16719/500000	yes: step1 v0
+8	macro	739/1000	j1 v<w	<	23419/500000	yes: step1 w
+8	macro	739/1000	j1 v<  m_j	<	4291/250000	yes: step1 gain
+8	macro	739/1000	j1 late count	<	3/50000	yes: step1 late
+8	macro	739/1000	j1 regular multiple	<	10561/1000000	yes: step1 multiple
+8	macro	739/1000	j1 two-list refined	<	47111/3000000	yes: step1 two
+8	macro	739/1000	j1 v<vprime	<	2133/125000	yes: step1 regular increment
+8	macro	739/1000	j1 vprime<mj	<	1/10000	yes: step1 regular gain
+8	macro	739/1000	j1 vprime<vg	<	23683/1000000	yes: step1 regular speed
+8	macro	739/1000	j1 row1 speed	<	1/10000	not identified
+8	macro	739/1000	j1 row1 secondary direct	<	63/1000000	not identified
+8	macro	739/1000	j1 row1 K	<	50541/1000000	not identified
+8	macro	739/1000	j1 row1 A−M	<	3/50000	not identified
+8	macro	739/1000	j1 row1 A+2J	<	31/500000	not identified
+8	macro	739/1000	j1 row1 A+3(J+K)	<	12621/250000	not identified
+8	macro	739/1000	j1 row1 J+K	<	25271/500000	not identified
+8	macro	739/1000	j1 row1 A−M min	<	82149/1000000	not identified
+8	macro	739/1000	j1 row1 J+(A−M)/3	<	149577/1000000	not identified
+8	macro	739/1000	j1 row1 last	<	13683/1000000	not identified
+8	macro	739/1000	j1 row2 speed	<	881/250000	not identified
+8	macro	739/1000	j1 row2 secondary direct	<	2717/100000	not identified
+8	macro	739/1000	j1 row2 K	<	50601/1000000	not identified
+8	macro	739/1000	j1 row2 A−M	<	27167/1000000	not identified
+8	macro	739/1000	j1 row2 A+2J	<	41619/1000000	not identified
+8	macro	739/1000	j1 row2 A+3(J+K)	<	29841/500000	not identified
+8	macro	739/1000	j1 row2 J+K	<	57827/1000000	not identified
+8	macro	739/1000	j1 row2 A−M min	<	4961/100000	not identified
+8	macro	739/1000	j1 row2 J+(A−M)/3	<	31369/250000	not identified
+8	macro	739/1000	j1 row2 last	<	42343/1000000	not identified
+8	macro	739/1000	j1 row3 speed	<	623/1000000	not identified
+8	macro	739/1000	j1 row3 secondary direct	<	18241/500000	not identified
+8	macro	739/1000	j1 row3 K	<	70483/1000000	not identified
+8	macro	739/1000	j1 row3 A−M	<	36479/1000000	not identified
+8	macro	739/1000	j1 row3 A+2J	<	13911/200000	not identified
+8	macro	739/1000	j1 row3 A+3(J+K)	<	4893/31250	not identified
+8	macro	739/1000	j1 row3 J+K	<	87021/1000000	not identified
+8	macro	739/1000	j1 row3 A−M min	<	29461/500000	not identified
+8	macro	739/1000	j1 row3 J+(A−M)/3	<	6429/50000	not identified
+8	macro	739/1000	j1 row3 last	<	63/1000000	not identified
+8	macro	739/1000	j1 row4 speed	<	623/1000000	not identified
+8	macro	739/1000	j1 row4 secondary direct	<	347/200000	not identified
+8	macro	739/1000	j1 row4 K	<	70483/1000000	not identified
+8	macro	739/1000	j1 row4 A−M	<	36479/1000000	not identified
+8	macro	739/1000	j1 row4 A+2J	<	61/1000000	not identified
+8	macro	739/1000	j1 row4 A+3(J+K)	<	10467/200000	not identified
+8	macro	739/1000	j1 row4 J+K	<	26137/500000	not identified
+8	macro	739/1000	j1 row4 A−M min	<	967/40000	not identified
+8	macro	739/1000	j1 row4 J+(A−M)/3	<	29543/500000	not identified
+8	macro	739/1000	j1 row4 last	<	36791/1000000	not identified
+8	macro	739/1000	-3261/12500 annulus projections	<	40629/500000	not identified
+8	macro	739/1000	-3261/12500 annulus rows	<	139631/1000000	not identified
+8	macro	739/1000	-3261/12500 omission refined virial	<	3/50000	not identified
+8	macro	739/1000	-3261/12500 omission speed	<	27891/250000	not identified
+8	macro	739/1000	-3261/12500 omitted visit count	<	20777/500000	not identified
+8	macro	739/1000	-3261/12500 trajectory exceptional regular	<	28241/120000	not identified
+8	macro	739/1000	-3261/12500 core step	<	6519/50000	not identified
+8	macro	739/1000	-3261/12500 r small	<	129441/1000000	not identified
+8	macro	739/1000	-219583/1000000 annulus projections	<	39961/1000000	not identified
+8	macro	739/1000	-219583/1000000 annulus rows	<	29457/500000	not identified
+8	macro	739/1000	-219583/1000000 omission refined virial	<	3/50000	not identified
+8	macro	739/1000	-219583/1000000 omission speed	<	70267/1000000	not identified
+8	macro	739/1000	-219583/1000000 omitted visit count	<	20777/500000	not identified
+8	macro	739/1000	-219583/1000000 trajectory exceptional regular	<	207479/750000	not identified
+8	macro	739/1000	-219583/1000000 core step	<	89083/1000000	not identified
+8	macro	739/1000	-219583/1000000 r small	<	109731/1000000	not identified
