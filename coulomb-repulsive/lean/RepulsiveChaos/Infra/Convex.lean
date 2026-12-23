@@ -111,7 +111,7 @@ noncomputable def pairTrace {d : ℕ} (M A : Matrix (Fin d) (Fin d) ℝ) : ℝ :
   ∑ i, ∑ j, M i j * A j i
 
 def AdmissibleTest {d : ℕ} (φ : Space d → ℝ) : Prop :=
-  ConvexLip φ ∧ ContDiff ℝ ⊤ φ ∧
+  ConvexLip φ ∧ ContDiff ℝ (⊤ : ℕ∞) φ ∧
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x, ‖fderiv ℝ (gradient φ) x‖ ≤ B
 
 /-- X4: smooth convex approximants; a.e. Hessian limit from X3's expansion. -/

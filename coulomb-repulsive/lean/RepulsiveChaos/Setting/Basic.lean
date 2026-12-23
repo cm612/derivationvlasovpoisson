@@ -72,7 +72,7 @@ structure RepulsiveData (T pad C c : ℝ) (f : ℝ → Phase → ℝ) : Prop whe
   pad_pos : 0 < pad
   C_pos : 0 < C
   c_pos : 0 < c
-  smooth : ContDiffOn ℝ ⊤ (fun p : ℝ × Phase => f p.1 p.2)
+  smooth : ContDiffOn ℝ 4 (fun p : ℝ × Phase => f p.1 p.2)
     (paddedWindow T pad ×ˢ (univ : Set Phase))
   positive : ∀ t ∈ paddedWindow T pad, ∀ z, 0 < f t z
   probability : ∀ t ∈ paddedWindow T pad,

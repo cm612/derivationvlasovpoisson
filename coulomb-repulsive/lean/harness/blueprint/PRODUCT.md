@@ -77,13 +77,13 @@ theorem omit_rows {α : Type u} [MeasurableSpace α] (θ A B : ℝ) (k : ℕ)
 Nonvacuity / order: S4 data and its reference flow; B,u₀ before t,s,z,y,r.
 
 ```lean
-theorem two_time_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) (φ : ℝ → ℝ → Phase → Phase)
-    (hφ : ReferenceFlow T pad f φ)
-    (htransport : ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
-      (CoulombCutoff.initialMeasure (f t)).map (φ s t) =
-        CoulombCutoff.initialMeasure (f s)) :
+theorem two_time_mass (T pad C c : ℝ) :
     ∃ B u₀ : ℝ, 0 < B ∧ 0 < u₀ ∧
+      ∀ (f : ℝ → Phase → ℝ), RepulsiveData T pad C c f →
+      ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
+      (∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
+        (CoulombCutoff.initialMeasure (f t)).map (φ s t) =
+          CoulombCutoff.initialMeasure (f s)) →
       ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
       0 < s-t → s-t ≤ u₀ →
       ∀ (z : Phase) (y r : ℝ), 0 < y → 0 < r →

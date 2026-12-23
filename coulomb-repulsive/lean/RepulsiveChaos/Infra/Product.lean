@@ -54,13 +54,13 @@ theorem omit_rows {α : Type u} [MeasurableSpace α] (θ A B : ℝ) (k : ℕ)
 
 /-- P3: two-time conditional joint spatial mass (transport from S2/referenceFlow_exists).
     The fixed marked path is arbitrary, not bounded in absolute speed. -/
-theorem two_time_mass {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : RepulsiveData T pad C c f) (φ : ℝ → ℝ → Phase → Phase)
-    (hφ : ReferenceFlow T pad f φ)
-    (htransport : ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
-      (CoulombCutoff.initialMeasure (f t)).map (φ s t) =
-        CoulombCutoff.initialMeasure (f s)) :
+theorem two_time_mass (T pad C c : ℝ) :
     ∃ B u₀ : ℝ, 0 < B ∧ 0 < u₀ ∧
+      ∀ (f : ℝ → Phase → ℝ), RepulsiveData T pad C c f →
+      ∀ (φ : ℝ → ℝ → Phase → Phase), ReferenceFlow T pad f φ →
+      (∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
+        (CoulombCutoff.initialMeasure (f t)).map (φ s t) =
+          CoulombCutoff.initialMeasure (f s)) →
       ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
       0 < s-t → s-t ≤ u₀ →
       ∀ (z : Phase) (y r : ℝ), 0 < y → 0 < r →
