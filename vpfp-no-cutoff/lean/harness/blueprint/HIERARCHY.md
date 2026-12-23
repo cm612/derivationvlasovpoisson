@@ -1,0 +1,851 @@
+# HIERARCHY: definitions of Section 3.1 and `prop:weights` (paper L331-523)
+
+Scope: `VPFP-rev1.tex` L331-523 (scales, stops, change of origin, hierarchy, `prop:weights`), up to and including the dual form
+`eq:dual` (L526-530). The exit estimates after L525 (probability of each exit) belong to a later blueprint and consume only
+`prop_weights`, `dual_estimate`, `frame_shift` and the definition of `Good`/`ζ_1` below.
+Scratch file: `scratch/blueprint/Hierarchy.lean` (namespace `VPFPChaos.Blueprint.Hier`; imports the scratch file `Dynkin`, so it compiles
+with `LEAN_PATH=$LEAN_PATH:$PWD/scratch/blueprint`; `sorry` only). Every statement below is copied from it.
+Conventions: `p = 256`, `p' = 256/255`; `L = log N`; constants `C` depend on `I` (`σ, c, geometry`), `A_0, A, α, M_α, Λ`, never on `N, k, ρ_0, t`.
+
+## 0. Plan, design decisions, what is not in the paper
+
+* **No exponential variable among the marks.** The clock of the paper (stop when `∫W_N` reaches `Exp(1)`) is averaged out *at once*:
+  `survMeasure` (DYNKIN D10) is the unnormalised law with density `e^{-A_t} 1_{t<ζ_1}`, and `clock_survival` identifies it with the paper's
+  `{t < ζ}`, `ζ = ζ_1 ∧ clock`. So `ζ` of the paper is `ζ_1` plus the clock; every statement about `g_k` is a statement about `muK`.
+* **The frame change is done at the level of the datum.** We never construct the original process: the regularised process `Zr` is started
+  from `θ(z_0, Y, B_0)` (marks `(z_0', B_0)`), and the stops that concern the original velocities use `V' - B_0` (`Good`). The torus has
+  `θ = id`, `B_0eff = 0`. `frame_shift` (ℝ³) records that this *is* the paper's `eq:frame` (needed by the later blueprint for exits).
+  "By symmetry any particle can play the role of label 1": apply the results to the datum permuted by a transposition (`μ_N = f_in^{⊗N}` is
+  permutation invariant); no extra lemma.
+* **`g_k` as a density.** The paper's `g_k(t)` is `rnDeriv (muK … t) volume`. Why it exists: group B (bi-Lipschitz flow of the regularised
+  system for fixed noise + bounded density of the datum on the retained ball), so before the energy argument `g_k` is bounded with compact
+  support and `Y_k < ∞` a priori. The passage `ρ_0 → ∞` is the monotone lemma `Ynorm_iSup_le` (where `μ ≪ dz` is *proved* from the
+  `L^p(w)` bound, not assumed).
+* **`ν` is a finite, not a probability measure** (`nuH` restricts the positions to `B_{ρ_0}` and does not renormalise, L489). DYNKIN's lemmas
+  are stated for `[IsProbabilityMeasure ν]`. Take the option: apply them to `ν/ν(univ)` and multiply by `ν(univ)` (all of D8-D10 are linear
+  in `ν`); if `ν(univ) = 0` everything is `0`. No change to DYNKIN.md.
+* **Regularisation.** Process `Zr` = regularised system with `Kt` (`RegKernel`, `ρ = r_*/2`, DYNKIN D11). Before `ζ_1` all pair distances
+  exceed `r_*`, so `Kt = K` there (`regProcess_eq_solOf`), and `forceReg` is the true force. The weight `w_k`, the drift `b` and `W_k`
+  used inside the energy inequality are the regularised ones (smooth/Lipschitz/bounded); they agree with the true ones on the support of
+  `g_k` (a.e.), because `g_k(t) = 0` a.e. outside `{all pair distances > r_*}` (`t < ζ_1 ⇒ Good`). The statements `hier_weak_ineq` and
+  `energy_inequality` are written with the *true* (singular) objects resp. the regularised ones accordingly; the glue is item P1 below.
+* **Where the paper is imprecise / differs** (everything is also in section 7):
+  (i) `Q_i` has the term `j = i` (`Q(0) = D^{-2}`, contributes `N^{-1/4}`), as in the paper's formula; (ii) the stop "`r_ij ≤ r_*`, `|V_i| ≥ M√L`,
+  `Q_i ≥ A`, two neighbours within `R`" is the first exit from the *open* set `Good`, i.e. a hitting time of a closed set (D6), and it is `0`
+  when the datum is outside `Good` or in the discard; (iii) the constant in the energy inequality is not sharp (`p(p-1)/(2σ)+p/2` instead of
+  `p(p-1)/(4σ)+p/2`); (iv) `Y_k' ≤ …` is used only in integrated form `Y_k(t)-Y_k(s) ≤ ∫_s^t …` (this is all the paper's argument gives).
+
+### Independent groups (for different writers)
+
+* **S** (scales, `Good`, `row_bound`, `isStopTime_zeta1`): needs only D6; independent of everything else.
+* **B** (`regFlow_biLipschitz`, `muK_density`, `muK_measurable_coe`, `frame_shift`): needs D11 + Lebesgue/Hausdorff measure facts; independent of E, W, F, I, G.
+* **D** (`muK_zero_le`, `Ynorm_mono`, `nuH_exchangeable`, `hier_weak_ineq`): needs DYNKIN D9/D10/D11, S.
+* **E** (`pow_increment_le`, `energy_inequality`): pure analysis, no probability, no `Interaction`; independent of all others. Biggest item.
+* **W** (`weight_bracket_bound`): pure algebra/inequalities; independent.
+* **F** (`flux_bound`): pure inequalities on `ℝ^{3k}`; independent (needs only `Qf`, `rd`, `Hk`).
+* **I** (`initial_Y_bound`): independent (Minkowski integral inequality: see LIMIT.md `minkowski_integral`, group G0 there, shared statement).
+* **G** (`logistic_bound`, `gronwall_int`, `descending_comparison`, `Ynorm_iSup_le`): independent, elementary.
+* **P** (`Y_ineq`, `prop_weights`, `dual_estimate`): assembly, needs everything.
+
+## 1. Scales, stops, change of origin (paper L331-380)
+
+### S0. Definitions
+
+```lean
+/-- `L = log N`. -/
+noncomputable def Lg : ℝ := Real.log N
+/-- `r_* = (N L)^{-1}`. -/
+noncomputable def rStar : ℝ := ((N : ℝ) * Real.log N)⁻¹
+/-- `R = N^{-13/20}`. -/
+noncomputable def Rr : ℝ := (N : ℝ) ^ (-(13 / 20 : ℝ))
+/-- `D = N^{-3/8}`. -/
+noncomputable def Dd : ℝ := (N : ℝ) ^ (-(3 / 8 : ℝ))
+/-- `Q(r) = (r ∨ D)^{-2}`. -/
+noncomputable def Qf (r : ℝ) : ℝ := (max r (Dd N)) ^ (-(2 : ℝ))
+end scales
+
+```
+
+```lean
+/-- `r_* = (N L)^{-1}`. -/
+noncomputable def rStar : ℝ := ((N : ℝ) * Real.log N)⁻¹
+/-- `R = N^{-13/20}`. -/
+noncomputable def Rr : ℝ := (N : ℝ) ^ (-(13 / 20 : ℝ))
+/-- `D = N^{-3/8}`. -/
+noncomputable def Dd : ℝ := (N : ℝ) ^ (-(3 / 8 : ℝ))
+/-- `Q(r) = (r ∨ D)^{-2}`. -/
+noncomputable def Qf (r : ℝ) : ℝ := (max r (Dd N)) ^ (-(2 : ℝ))
+end scales
+
+```
+
+```lean
+/-- `R = N^{-13/20}`. -/
+noncomputable def Rr : ℝ := (N : ℝ) ^ (-(13 / 20 : ℝ))
+/-- `D = N^{-3/8}`. -/
+noncomputable def Dd : ℝ := (N : ℝ) ^ (-(3 / 8 : ℝ))
+/-- `Q(r) = (r ∨ D)^{-2}`. -/
+noncomputable def Qf (r : ℝ) : ℝ := (max r (Dd N)) ^ (-(2 : ℝ))
+end scales
+
+```
+
+```lean
+/-- `D = N^{-3/8}`. -/
+noncomputable def Dd : ℝ := (N : ℝ) ^ (-(3 / 8 : ℝ))
+/-- `Q(r) = (r ∨ D)^{-2}`. -/
+noncomputable def Qf (r : ℝ) : ℝ := (max r (Dd N)) ^ (-(2 : ℝ))
+end scales
+
+```
+
+```lean
+/-- `Q(r) = (r ∨ D)^{-2}`. -/
+noncomputable def Qf (r : ℝ) : ℝ := (max r (Dd N)) ^ (-(2 : ℝ))
+end scales
+
+```
+
+`rd G x y` is the spatial distance modulo the lattice (`infDist (x-y) G.periods`, equal to `|x-y|` for `periods = {0}`; for `ℤ³` it is the
+usual torus distance, `≤ √3/2`). `periods` is closed, nonempty, so `infDist` is attained and `rd = 0 ↔ x - y ∈ periods`.
+
+```lean
+/-- Spatial distance of two positions, modulo the periods (`|x - y|` on `ℝ³`, distance to `ℤ³` of `x - y` on the torus). -/
+noncomputable def rd (G : Geometry) (x y : Pos) : ℝ := Metric.infDist (x - y) G.periods
+
+```
+
+```lean
+/-- `Q_i = N^{-1} ∑_{j=1}^N Q(r_ij)` (the sum includes `j = i`, `Q(0) = D^{-2}`, as in the paper). -/
+noncomputable def Qi (G : Geometry) (N : ℕ) (z : Config N) (i : Fin N) : ℝ :=
+  (N : ℝ)⁻¹ * ∑ j, Qf N (rd G (z i).1 (z j).1)
+
+```
+
+```lean
+/-- `U_ij = 1/(N r_ij)`. -/
+noncomputable def Uij (G : Geometry) (N : ℕ) (x y : Pos) : ℝ := ((N : ℝ) * rd G x y)⁻¹
+
+```
+
+```lean
+/-- `W_k = C_* ∑_{i<j≤k} U_ij 1_{r_ij ≤ R}` on the first `k` particles (denominator `N`). -/
+noncomputable def Wk (G : Geometry) (N k : ℕ) (Cs : ℝ) (z : Fin k → Phase) : ℝ :=
+  Cs * ∑ i, ∑ j, if i < j ∧ rd G (z i).1 (z j).1 ≤ Rr N then Uij G N (z i).1 (z j).1 else 0
+
+```
+
+```lean
+/-- Velocity shift `B_0` of the frame change (`0` on the torus, where the frame is the identity). -/
+def B0eff (G : Geometry) (B0 : Pos) : Pos := if G = .torus then 0 else B0
+
+```
+
+`Good` is the open set on which the process lives before `ζ_1` (`<` in all four conditions, exactly the complement of the stop):
+
+```lean
+/-- The *good* configurations (paper L355-361), in the transformed variables with the mark `B_0`
+(the stops concern the original velocities `V = V' - B_0`): all pairs `r_ij > r_*`,
+`|V_i| < M √L`, `Q_i < A`, and the edges of length `≤ R` form a matching (no particle has two
+neighbours within `R`). It is an open set. -/
+def Good (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) (z : Config N) : Prop :=
+  (∀ i j, i ≠ j → rStar N < rd G (z i).1 (z j).1) ∧
+  (∀ i, ‖(z i).2 - B0eff G B0‖ < M * Real.sqrt (Lg N)) ∧
+  (∀ i, Qi G N z i < A) ∧
+  (∀ i j j', j ≠ i → j' ≠ i → j ≠ j' →
+    ¬ (rd G (z i).1 (z j).1 ≤ Rr N ∧ rd G (z i).1 (z j').1 ≤ Rr N))
+
+```
+
+```lean
+/-- Initial discard (paper L350-354): some `Q_i ≥ A_0` or some pair at distance `≤ D²`. -/
+def Disc (G : Geometry) (N : ℕ) (A0 : ℝ) (z : Config N) : Prop :=
+  (∃ i, A0 ≤ Qi G N z i) ∨ ∃ i j, i ≠ j ∧ rd G (z i).1 (z j).1 ≤ Dd N ^ 2
+
+```
+
+### S1. `rd_continuous`, `good_isOpen`, `disc_isClosed`  (30-50 lines, Mathlib: `Metric.continuous_infDist_pt`, `continuous_finset_sum`, `Continuous.min`)
+
+```lean
+theorem rd_continuous (G : Geometry) : Continuous fun q : Pos × Pos => rd G q.1 q.2 := by sorry
+```
+
+```lean
+theorem good_isOpen (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) :
+    IsOpen {z : Config N | Good G N M A B0 z} := by sorry
+```
+
+```lean
+theorem disc_isClosed (G : Geometry) (N : ℕ) (A0 : ℝ) : IsClosed {z : Config N | Disc G N A0 z} := by sorry
+```
+
+*Proof.* `rd` is continuous (`Metric.infDist` is 1-Lipschitz in the first argument). `Qf N` is continuous (`max r D` is continuous and `≥ D > 0` when `N ≥ 1`, so `rpow (-2)` is continuous there). **Degenerate case:** for `N = 0`, `D = 0^{-3/8} = 0` (junk value), `Qf = (r ∨ 0)^{-2}` is discontinuous at `r = 0`. For `N = 0`, `Config 0` is a point and both sets are trivially open/closed, so the statements are true as written; only the proof splits `N = 0` / `N ≥ 1`.
+`Good` is a finite intersection of strict inequalities between continuous functions (the matching condition is `¬(a ≤ R ∧ b ≤ R)` = `a > R ∨ b > R`, open);
+`Disc` is a finite union of non-strict inequalities, closed. ∎
+
+### S2. `row_bound`  (paper `eq:row`, 40-70 lines)
+
+```lean
+/-- **eq:row** (paper L367-369): on `Good`, `∑_{j ≠ i, r_ij ≥ R} U_ij ≤ 1 + A` (`1/r ≤ Q(r)` for `D² ≤ r ≤ 1`, `R ≥ D²`,
+terms with `r > 1` are at most `1/N` each; on the torus `r ≤ √3/2 < 1`). -/
+theorem row_bound (G : Geometry) {N : ℕ} {M A : ℝ} {B0 : Pos} {z : Config N} (hz : Good G N M A B0 z) (i : Fin N) :
+    ∑ j ∈ Finset.univ.erase i, (if Rr N ≤ rd G (z i).1 (z j).1 then Uij G N (z i).1 (z j).1 else 0) ≤ 1 + A := by
+  sorry
+```
+
+*Proof.* On `Good`: `Q_i < A` and `1/r ≤ Q(r)` for `D² ≤ r ≤ 1` (`r ≥ D`: `Q = r^{-2} ≥ r^{-1}` as `r ≤ 1`; `D² ≤ r ≤ D`: `Q = D^{-2} ≥ r^{-1}` since
+`r ≥ D²`). For `j` with `r_ij ≥ R ≥ D²` (`N^{-13/20} ≥ N^{-3/4}`: true for `N ≥ 1`) and `r_ij ≤ 1`: `U_ij = 1/(N r) ≤ Q(r)/N`; the sum of these is
+`≤ Q_i < A`. For `r_ij > 1`: `U_ij < 1/N`, at most `N` terms: `≤ 1`. Total `≤ A + 1`. Torus: `r ≤ √3/2 < 1`, no second case.
+Degenerate: `N = 0` no terms; `A < 0` impossible on `Good` as `Q_i ≥ 0` (then `Good` is empty, the statement is vacuous). ∎
+
+### S3. `isStopTime_zeta1`  (60-100 lines; DYNKIN D6)
+
+```lean
+/-- The stop `ζ_1`: `0` on the initial discard, otherwise the first time the (regularised, hence global) process leaves `Good`. -/
+noncomputable def zeta1 (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) (p : Samp (UH N) N) : ℝ≥0∞ :=
+  open Classical in
+  if Disc G N A0 (Zr 0 p) then 0
+  else ⨅ (t : ℝ≥0) (_ : ¬ Good G N M A p.1.2 (Zr t p)), (t : ℝ≥0∞)
+
+```
+
+```lean
+/-- The stop `ζ_1` is a stopping time (D6: the hitting time of the closed set `¬Good(B_0)`, whose section depends measurably
+on the mark `B_0`: `infEDist z (S b)` is lower semicontinuous in `b` for a jointly closed set in a proper space; the initial-discard case is `ℱ_0`-measurable). -/
+theorem isStopTime_zeta1 (hZc : ∀ p, Continuous fun t => Zr t p) (hZa : ∀ t, Measurable[filt t] (Zr t)) :
+    IsStopTime (zeta1 A0 A M I.geom Zr) := by sorry
+```
+
+*Proof.* Same as D6, with the mark-dependent closed set `S(u) = (Good(B_0(u)))ᶜ` (jointly closed in `(z, B_0)`: complement of the jointly open set).
+`Metric.infEDist z (S b)` is then lower semicontinuous in `b`, hence Borel. The discard branch is an `ℱ_0`-measurable event (`Disc` is closed, `Zr 0` is `ℱ_0`-measurable) on which `ζ_1 = 0`;
+`{ζ_1 ≤ t} = {Disc(Zr 0)} ∪ ({¬Disc(Zr 0)} ∩ {hitting ≤ t})`, a union of `ℱ_t`-measurable sets, so `ζ_1` is a stopping time. (The branch cannot be absorbed into the hitting
+time: `Disc` is not contained in `¬Good`.) ∎
+
+### S4. The clock and the killing rate
+
+```lean
+/-- The killing rate `W_N` of the clock, truncated at a level it never reaches before `ζ_1` (matching ⇒ `W_N ≤ C_* N L`). -/
+noncomputable def cW (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) (u : ℝ≥0) (p : Samp (UH N) N) : ℝ :=
+  min (Wk G N N Cs (Zr u p)) (Cs * (N : ℝ) ^ 2 * Lg N)
+
+```
+
+```lean
+/-- `A_t = ∫_0^{t ∧ ζ_1} W_N(Z_s) ds`; the clock rings at the first `t` with `A_t ≥ e`. -/
+noncomputable def Aint (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) (t : ℝ≥0) (p : Samp (UH N) N) : ℝ :=
+  open Classical in
+  ∫ u in (0 : ℝ)..(t : ℝ), (if live (zeta1 A0 A M G Zr p) u then cW Cs G Zr u.toNNReal p else 0)
+
+```
+
+`cW` is `W_N` truncated at `C_* N² L` (so that `KillRate` holds with `Cc = C_* N² L`; before `ζ_1` the matching gives `W_N ≤ C_* N L`, so the
+truncation is inactive: `W_N ≤ C_* ∑_i max_j U_ij 1 ≤ C_* N · (1/(N r_*)) = C_* N L`). Measurability/progressivity of `c` and adaptedness of `A_t` are the
+`KillRate.meas/A_adapted` fields, immediate from continuity of `Zr`.
+
+### S5. The marks, the frame change, `muK`
+
+```lean
+/-- Marks `(z_0', B_0)`: the transformed initial datum and the velocity shift (kept to express the stops through the
+original velocities). The exponential clock of the paper is *not* a mark: it is averaged out at once by `clock_survival`
+(`survMeasure` carries the density `e^{-A_t} 1_{t<ζ_1}`). -/
+abbrev UH (N : ℕ) : Type := Config N × Pos
+
+```
+
+```lean
+/-- The frame change of the initial datum (paper `eq:frame` at `t = 0`): `X_i' = X_i - X_1(0) + Y`, `V_i' = V_i + B_0`;
+the identity on the torus. -/
+noncomputable def theta (z : Config N) (Y B0 : Pos) : Config N :=
+  if I.geom = .torus then z else fun i => ((z i).1 - (z 0).1 + Y, (z i).2 + B0)
+
+```
+
+```lean
+/-- The normalised uniform measure on the unit ball of `ℝ³`. -/
+noncomputable def unifBall : Measure Pos :=
+  (volume (Metric.ball (0 : Pos) 1))⁻¹ • volume.restrict (Metric.ball (0 : Pos) 1)
+
+```
+
+```lean
+/-- The law of the marks: from `μ_N` restricted to positions in the ball `B_{ρ_0}` (not renormalised, paper L489-490), `Y, B_0`
+independent uniform on the unit ball. A finite (not probability) measure of mass `≤ 1`; the Dynkin lemmas are linear in `ν`
+(statement change to be made in D1-D11: `[IsFiniteMeasure ν]`, or normalise and multiply by the mass at the end). -/
+noncomputable def nuH (μN : Measure (Config N)) (ρ0 : ℝ) : Measure (UH N) :=
+  ((μN.restrict {z | ∀ i, ‖(z i).1‖ ≤ ρ0}).prod (unifBall.prod unifBall)).map
+    (fun q => (theta I N q.1 q.2.1 q.2.2, B0eff I.geom q.2.2))
+
+```
+
+```lean
+/-- The first `k` particles of the process, frozen at `ζ_1`. -/
+noncomputable def Zk (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) {k : ℕ} (hk : k ≤ N) (t : ℝ≥0)
+    (p : Samp (UH N) N) : Fin k → Phase :=
+  fun i => Zr (stopT (zeta1 A0 A M G Zr p) t) p (Fin.castLE hk i)
+
+```
+
+```lean
+/-- `g_k(t) dz`: the unnormalised law of the first `k` particles of the transformed system on `{t < ζ}`, `ζ = ζ_1 ∧ clock`
+(clock averaged out, `clock_survival`). -/
+noncomputable def muK (G : Geometry) (ν : Measure (UH N)) (W : Measure C(ℝ≥0, Pos)) (Zr : ℝ≥0 → Samp (UH N) N → Config N)
+    {k : ℕ} (hk : k ≤ N) (t : ℝ≥0) : Measure (Fin k → Phase) :=
+  survMeasure ν W (zeta1 A0 A M G Zr) (Zk A0 A M G Zr hk) (Aint A0 A M Cs G Zr) t
+
+```
+
+```lean
+/-- **Frame change** (paper `eq:frame`, `ℝ³`): the regularised process started from `θ(z_0, Y, B_0)` is the pathwise shift
+`X' = X - X_1(0) + Y + t B_0`, `V' = V + B_0` of the process started from `z_0` (same noise). Both solve the same Lipschitz
+system (the force depends on differences only, so it is unchanged, `dX' = (V + B_0) dt`); uniqueness (Gronwall) gives equality.
+On the torus `θ = id` and there is nothing to prove. This is how the stops, written for the original velocities, are expressed
+through the transformed process (`Good` uses `V' - B_0`), and how the exit estimates of the later blueprint come back to the original system. -/
+theorem frame_shift {U' : Type} [MeasurableSpace U'] {I : Interaction} {N : ℕ} [NeZero N] (hG : I.geom = .whole) {Kt : Pos → Pos}
+    (z0 : U' → Config N) (Y B : U' → Pos) {ν' : Measure U'} {W : Measure C(ℝ≥0, Pos)}
+    {Zr0 Zr1 : ℝ≥0 → Samp U' N → Config N} (h0 : IsRegProcess Kt z0 I.σ ν' W Zr0)
+    (h1 : IsRegProcess Kt (fun u => theta I N (z0 u) (Y u) (B u)) I.σ ν' W Zr1) :
+    ∀ᵐ p ∂(Pr ν' W), ∀ (t : ℝ≥0) (i : Fin N), Zr1 t p i =
+      (((Zr0 t p i).1 - (z0 p.1 0).1 + Y p.1 + (t : ℝ) • B p.1), (Zr0 t p i).2 + B p.1) := by sorry
+```
+
+*Proof of `frame_shift`* (40-80 lines): the shifted process `Zs_t := (X - x_1(0) + Y + tB_0, V + B_0)` satisfies the integral equations of
+`IsRegProcess` for the datum `θ(z_0,Y,B_0)` (position: `∫ (V + B_0)`; velocity: `forceReg` depends on differences, noise unchanged), is continuous and adapted
+(`Y, B_0` are `ℱ_0`-measurable). Uniqueness for the globally Lipschitz system with additive noise (Gronwall on the difference of two solutions, for each
+fixed noise path) gives the pathwise equality `Zr1 = Zs`. ∎
+
+## 2. Existence and regularity of `g_k` (group B, "why is `g_k` a density")
+
+### B1. `regFlow_biLipschitz`  (80-140 lines; to be added to `Infra/ODE` as item O2)
+
+```lean
+/-- **Bi-Lipschitz flow.** For the regularised system (`RegKernel`, `Kt` Lipschitz with constant `L`), fixed noise `w` and time `t`,
+the map `z_0 ↦ Z_t(z_0, w)` of `Config N` is bijective, Lipschitz with Lipschitz inverse, with constants depending only on `(N, L, t)`
+(Gronwall, forward and backward; `Infra/ODE`, new item O2). -/
+theorem regFlow_biLipschitz {ρ : ℝ} (hK : RegKernel I ρ Kt) (T : ℝ≥0) :
+    ∃ Lf : ℝ≥0, ∃ Φ : (Fin N → C(ℝ≥0, Pos)) → ℝ≥0 → Config N ≃ Config N,
+      (∀ w t, t ≤ T → LipschitzWith Lf (Φ w t) ∧ LipschitzWith Lf (Φ w t).symm) ∧
+      ∀ {U' : Type} [MeasurableSpace U'] (z0 : U' → Config N) (ν' : Measure U') (W' : Measure C(ℝ≥0, Pos))
+        (Zr' : ℝ≥0 → Samp U' N → Config N), IsRegProcess Kt z0 I.σ ν' W' Zr' →
+          ∀ᵐ p ∂(Pr ν' W'), ∀ t ≤ T, Zr' t p = Φ p.2 t (z0 p.1) := by sorry
+```
+
+*Proof.* For fixed `w`, put `Ṽ_i = V_i - √(2σ) w_i(t)`: `Ẋ_i = Ṽ_i + √(2σ) w_i(t)`, `Ṽ_i' = forceReg(X)_i`, a non-autonomous ODE on `Config N` with a vector field
+Lipschitz in the state with constant `L_N ≤ 1 + 2 L_{Kt}` (norm: `max`), continuous in `t`. Gronwall for two solutions: `|Φ_t z - Φ_t z'| ≤ e^{L_N t}|z - z'|`; and for the
+backward equation, the same with `t ↦ T - t` shows that `Φ_t` is bijective with `Lipschitz` inverse `e^{L_N t}` (existence of backward solutions: global Lipschitz ODE, Picard–Lindelöf is
+already in `Infra/ODE/Uniqueness` for the forward direction; the backward flow is the forward flow of the time-reversed field). `Lf = e^{L_N T}` depends on `N, Kt, σ, T` only (`Kt` depends on `N`;
+that is allowed: this is the *a priori* finiteness step, not the quantitative one). The identification `Zr' t p = Φ p.2 t (z0 p.1)` is the uniqueness (a.e.). ∎
+
+### B2. `muK_density`  (100-160 lines)
+
+```lean
+/-- **`g_k(t)` exists, is bounded and compactly supported** (the answer to "why is `g_k` a density"): `μ^{(k)}_t ≪ dz`, with a bounded
+density vanishing outside a compact set `𝒦` (depending on `N, ρ_0, M, A, T` but not on `t ∈ [0,T]`). Proof: before `ζ_1` all
+original velocities are `< M√L` and positions in `B_{ρ_0} + t(M√L)`; the law of the transformed datum is bounded by `Λ^N vol(B_{ρ_0})`
+(sup of `f_in^{⊗N}` times the ball factor, integrating out `x_1`, `Y`, `B_0`); `Z_t = Φ_w(z_0')` with `Φ_w` bi-Lipschitz, so the law of `Z_t`
+has density `≤ Λ^N vol(B) Lf^{6N}` (`LipschitzWith` image of Lebesgue measure: `volume (Ψ '' s) ≤ Lf^{6N} volume s`); restrict to `{t < ζ}`
+(density below the same bound, weight `e^{-A_t} ≤ 1`), marginalise over the compact set `𝒦` for the first `k` coordinates. -/
+theorem muK_density {ρ : ℝ} (hK : RegKernel I ρ Kt) (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
+    {Λ : ℝ} {μN : Measure (Config N)} {ρ0 : ℝ} (hμ : μN ≤ ENNReal.ofReal Λ • (volume : Measure (Config N)))
+    (hν : ν = nuH I N μN ρ0) {k : ℕ} (hk : k ≤ N) (T : ℝ≥0) :
+    ∃ (Cg : ℝ) (𝒦 : Set (Fin k → Phase)), IsCompact 𝒦 ∧ ∀ t ≤ T, muK A0 A M Cs I.geom ν W Zr hk t ≪ volume ∧
+      ∀ᵐ z, (muK A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z ≤ ENNReal.ofReal Cg ∧
+        (z ∉ 𝒦 → (muK A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z = 0) := by sorry
+```
+
+*Proof* (the paper's L483-489).
+1. *Density of the datum.* `ν = map (z,Y,B_0) ↦ (θ(z,Y,B_0), B_0)` of `μ_N|_{B_{ρ_0}} ⊗ unif ⊗ unif` with `μ_N ≤ Λ vol` (`Λ = ‖f_in‖_∞^N` in the application). The law of `θ`
+has `vol`-density `≤ Λ vol(B_{ρ_0}^{...})·|B_1|^{-2}`: given `(Y, B_0, x_1)` the map `z ↦ θ(z)` is a translation of `Config N` (Lebesgue preserving: `measurePreserving_add_right`),
+and `Y = x_1'` is read off from the transformed first position, so only the integral over `x_1 ∈ B_{ρ_0}` remains: density `≤ Λ |B_1|^{-2} |B_{ρ_0}|`. Torus: `θ = id`, density `≤ Λ`.
+2. *Push forward.* `law(Z_t)` restricted to `{t < ζ_1}` with weight `e^{-A_t} ≤ 1` is `≤` the law of `Φ_{w}(z_0')` and `Φ_w` is `L_f`-Lipschitz with `L_f`-Lipschitz inverse: for a
+Borel `s`, `P(Φ(z_0') ∈ s) = P(z_0' ∈ Φ.symm '' s) ≤ Λ' vol(Φ.symm '' s) ≤ Λ' c_d L_f^{d} vol(s)` with `d = 6N`
+(`LipschitzWith.hausdorffMeasure_image_le`, `isAddHaarMeasure_hausdorffMeasure`, uniqueness of Haar measure for the constant `c_d`). Averaging over the noise `w` (Fubini; `Pr = ν ⊗ W^{⊗N}`, `Φ` measurable in `w` by
+continuous dependence): `law ≤ Λ' c_d L_f^d vol`, uniformly in `t ≤ T`.
+3. *Compact support.* On `{t < ζ_1}`: `|V_i'| ≤ M√L + 1`, `|X_i'| ≤ 2ρ_0 + 1 + T(M√L + 1)` (positions move at speed `≤ M√L` in the original frame, `|X_1(0)|,|X_i(0)| ≤ ρ_0`;
+torus: unwrapped positions, same bound). So the `N`-point measure is carried by a fixed compact `𝒦_N`; the first-`k` marginal has density `≤ Cg vol(𝒦_N slice)`, carried by the projection of `𝒦_N`.
+4. *Absolute continuity* follows from the density bound. ∎
+
+```lean
+/-- **Measurability in time** (needed to pick a jointly measurable density: `Kernel.rnDeriv`, whose sections are a.e. the `rnDeriv` of each `μ_t`).
+`t ↦ muK … t s` is measurable: the integrand `(t,p) ↦ 1_{t<ζ_1(p)} e^{-A_t(p)} 1_s(Z_{t∧ζ_1}(p))` is jointly measurable
+(continuous paths, `{(t,p) : t < ζ_1 p}` measurable as `ζ_1` is measurable) and one applies `Measurable.lintegral_prod_right'`. -/
+theorem muK_measurable_coe {ρ : ℝ} (hK : RegKernel I ρ Kt) (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
+    {k : ℕ} (hk : k ≤ N) {s : Set (Fin k → Phase)} (hs : MeasurableSet s) :
+    Measurable fun t : ℝ≥0 => muK A0 A M Cs I.geom ν W Zr hk t s := by sorry
+```
+
+*Proof.* Joint measurability of `(t,p) ↦ 1_{t<ζ_1 p} e^{-A_t p} 1_s(Zk t p)` (continuity of `Zk`, `A` in `t`; `{(t,p): t < ζ_1 p}` is measurable since `ζ_1` is measurable
+and `t ↦ ⊤`-comparison is monotone), then `Measurable.lintegral_prod_right'` and `lintegral_map`. (≈40 lines.) Consequence used in P: `t ↦ muK … t` is a kernel; Mathlib's
+`ProbabilityTheory.Kernel.rnDeriv` (confirmed, with `Kernel.measurable_rnDeriv`, `Kernel.rnDeriv_eq_rnDeriv_measure`) gives a jointly measurable `g(t,z)` whose `t`-sections are a.e. the
+`rnDeriv` of `μ_t` (all that `Ynorm` and the energy inequality see). The kernel needs `IsFiniteKernel` (uniformly finite: total mass `≤ ν(univ)`) and `Kernel.rnDeriv` needs `CountableOrCountablyGenerated`
+(true on `ℝ^{6k}`).
+
+## 3. The weak hierarchy (group D; Dynkin consequences in the form `eq:marginal` needs)
+
+### D1. Three small lemmas (50-100 lines in total)
+
+```lean
+/-- The first-`k` marginal of the retained initial law (restricted to `B_{ρ_0}`, minus the discard `Disc`), not renormalised. -/
+noncomputable def initMarg (I : Interaction) (N : ℕ) [NeZero N] (A0 : ℝ) {k : ℕ} (hk : k ≤ N) (μN : Measure (Config N)) (ρ0 : ℝ) :
+    Measure (Fin k → Phase) :=
+  ((nuH I N μN ρ0).restrict {u | ¬ Disc I.geom N A0 u.1}).map (fun u i => u.1 (Fin.castLE hk i))
+
+```
+
+```lean
+/-- At time `0` the survival measure is dominated by the retained initial law (`e^{-A_0} = 1`, `1_{0 < ζ_1} ≤ 1_{¬Disc}`, `Zr 0 = z_0'`). -/
+theorem muK_zero_le {Kt : Pos → Pos} {A0 A M Cs : ℝ} {ν : Measure (UH N)} {W : Measure C(ℝ≥0, Pos)}
+    {Zr : ℝ≥0 → Samp (UH N) N → Config N} (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
+    (hW : IsWienerMeasure W) {μN : Measure (Config N)} {ρ0 : ℝ} (hν : ν = nuH I N μN ρ0) {k : ℕ} (hk : k ≤ N) :
+    muK A0 A M Cs I.geom ν W Zr hk 0 ≤ initMarg I N A0 hk μN ρ0 := by sorry
+```
+
+```lean
+/-- Monotonicity of `Y_k` in the measure (`rnDeriv` is monotone a.e. for `μ ≤ μ' ≪ volume`). -/
+theorem Ynorm_mono {k : ℕ} (hk : 0 < k) (l0 κ t : ℝ) {μ μ' : Measure (Fin k → Phase)} (hle : μ ≤ μ') (hμ' : μ' ≪ volume) :
+    Ynorm I N hk l0 κ t μ ≤ Ynorm I N hk l0 κ t μ' := by sorry
+```
+
+```lean
+/-- The marks of `nuH` for an exchangeable law (`μ_N = f_in^{⊗N}`) are invariant under permutations of the labels `2, …, N`
+(`theta` commutes with such permutations: it uses only particle `1`; on the torus `theta = id`). -/
+theorem nuH_exchangeable (μ1 : Measure Phase) [IsProbabilityMeasure μ1] (ρ0 : ℝ) (π : Equiv.Perm (Fin N)) (hπ : ∀ i : Fin N, i.val = 0 → π i = i) :
+    (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0).map (fun u : UH N => ((fun i => u.1 (π i)), u.2)) = nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0 := by sorry
+```
+
+* `muK_zero_le`: at `t = 0` `Zk 0 = (Zr 0)∘castLE = z_0'∘castLE` (`IsRegProcess.start`), `A_0 = 0`, `{0 < ζ_1} ⊂ {¬Disc(z_0')}`; apply `integral_survMeasure`-type
+  identity, or directly `Measure.map_mono`/`withDensity_mono`.
+* `Ynorm_mono`: `μ ≤ μ' ≪ dz` ⇒ `μ ≪ dz` (`Measure.absolutelyContinuous_of_le`), and `rnDeriv μ ≤ rnDeriv μ'` a.e.: `withDensity_rnDeriv_eq` for both and
+  `ae_le_of_forall_setLIntegral_le_of_sigmaFinite` (confirmed in `Function/AEEqOfLIntegral.lean`); then `lintegral_mono_ae`.
+* `nuH_exchangeable`: `Measure.pi_map_piCongrLeft`/`measurePreserving_piCongrLeft` for the permutation (fixing label `0`), and `θ` commutes with such permutations
+  (`θ` uses only `z 0`).
+
+### D2. `hier_weak_ineq`  (the weak form of `eq:marginal`; 100-160 lines)
+
+```lean
+/-- The internal force among the first `k` particles with coefficient `1/N`. -/
+noncomputable def intForce (I : Interaction) (N : ℕ) {k : ℕ} (z : Fin k → Phase) (i : Fin k) : Pos :=
+  ((N : ℝ)⁻¹) • ∑ j ∈ Finset.univ.erase i, I.K ((z i).1 - (z j).1)
+
+```
+
+```lean
+/-- **The weak form of `eq:marginal`** (`k < N`): for `ψ ∈ C_c^∞`, `ψ ≥ 0`, and `0 ≤ s ≤ t ≤ T`,
+`∫ψ dμ^{(k)}_t ≤ ∫ψ dμ^{(k)}_s + ∫_s^t [∫(𝒢_k^{int}ψ - W_kψ) dμ^{(k)}_u + ((N-k)/N) ∫ ∑_i ⟨K(x_i - y), ∇_{v_i}ψ(z)⟩ dμ^{(k+1)}_u(z,y,u')] du`.
+Proof: `dynkin_marginal` (D9) for the frame-changed regularised process (`stoppedSys_of_regProcess`, `ρ = r_*/2`, `C` from `Kt`,
+`M' = M√L + 1`), `b0 = intForce` (true force, bounded by `(NL)²k` before `ζ_1`, `hb0b`), `c' = W_k ≤ W_N = c`, `ψ ≥ 0`; the external drift is
+`(1/N) ∑_{j>k} K(X_i - X_j)`; labels `k+1..N` are exchangeable (`ν`, `W^{⊗N}` and `ζ_1`, `A` are invariant under permutations of those
+labels; `Zr` is equivariant) so each `j > k` contributes the same, `= ∫ ⟨K(x_i - y), ∇ψ⟩ dμ^{(k+1)}_u`
+(`integral_survMeasure` for the first `k+1` labels); the clock is averaged out by `clock_survival` (D10). -/
+theorem hier_weak_ineq {ρ : ℝ} (hK : RegKernel I ρ Kt) (hρ : ρ = rStar N / 2)
+    (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr) (hW : IsWienerMeasure W)
+    (hsym : ∀ π : Equiv.Perm (Fin N), (∀ i : Fin N, i.val = 0 → π i = i) → ν.map (fun u => (fun i => u.1 (π i), u.2)) = ν)
+    {k : ℕ} (hk : k < N) (T : ℝ≥0) {ψ : (Fin k → Phase) → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψc : HasCompactSupport ψ) (hψ0 : ∀ z, 0 ≤ ψ z) {s t : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T) :
+    ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr hk.le t) ≤ ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr hk.le s)
+      + ∫ u in (s : ℝ)..(t : ℝ),
+        ((∫ z, (genK I.σ ψ z (intForce I N z) - Wk I.geom N k Cs z * ψ z) ∂(muK A0 A M Cs I.geom ν W Zr hk.le u.toNNReal))
+          + ((N - k : ℝ) / N) * ∫ zyu : Fin (k + 1) → Phase, ∑ i : Fin k,
+              inner ℝ (I.K ((zyu (Fin.castSucc i)).1 - (zyu (Fin.last k)).1))
+                (gradient (fun v => ψ (Function.update (fun j : Fin k => zyu (Fin.castSucc j)) i
+                  ((zyu (Fin.castSucc i)).1, v))) (zyu (Fin.castSucc i)).2)
+              ∂(muK A0 A M Cs I.geom ν W Zr (Nat.succ_le_of_lt hk) u.toNNReal)) := by sorry
+```
+
+*Proof.*
+1. *Glue.* `stoppedSys_of_regProcess` (D11) with the first `k` labels, `ζ = ζ_1` (`hsep` since `t < ζ_1 ⇒ Good ⇒ r_ij > r_* > ρ`, `ρ = r_*/2`), `M' = M√L + 1`: gives `StoppedSys` with
+`b = forceReg` for the first `k` particles (internal + external), `C = C(ρ,N,I)`. `KillRate` for `c = cW`, `Cc = C_* N² L`.
+2. *Splitting the drift.* `b_i = b0_i(Z_{1:k}) + ext_i`, `b0_i = intForce` computed with `Kt` (= `K` while `t < ζ_1`), `ext_i = N^{-1} ∑_{j>k} Kt(X_i - X_j)`. `dynkin_marginal` (D9;
+form: `ψ ≥ 0`, `ψ ∈ C³_b`, `c ≥ c'(Z)`, drift `= b0(Z)+ext`) with `c' = W_k ≤ W_N = c` (`W_N - W_k ≥ 0` is the sum over pairs not both `≤ k`) gives
+`∫ψ dμ_t ≤ ∫ψ dμ_s + ∫_s^t [∫(genK ψ − W_kψ) dμ_u + E_u(ext·∇_vψ)] du`, where `E_u(f) = E[1_{u<ζ_1} e^{-A_u} f]` (the clock is already integrated: this *is* `survMeasure`, D10).
+3. *Exchangeability.* `ν`, `W^{⊗N}`, `ζ_1`, `A`, `Zr` are invariant (equivariant) under permutations of the labels `{2..N}` (`nuH_exchangeable`; the regularised ODE is equivariant;
+`Good`, `Disc`, `W_N` are symmetric; `Wiener^{⊗N}` is permutation invariant). Hence `E_u(∑_{j>k} ⟨Kt(X_i − X_j), ∇_{v_i}ψ⟩) = (N−k) E_u(⟨Kt(X_i − X_{k+1}), ∇_{v_i}ψ(Z_{1:k})⟩)`, and the
+latter is an integral against `muK … (k+1) u` by `integral_survMeasure` (integrand bounded since `Kt` bounded). On the support `r > r_*`, `Kt = K`, `muK`-a.e.: replace `Kt` by `K`.
+4. *`ψ` class.* `C_c^∞ ⊂ C³_b`. ∎
+
+Degenerate cases: `k = N` is excluded (`hk : k < N`); `k = N` has `ext = 0` and the inequality is the statement with `J = 0`: take `dynkin_marginal` with `ext ≡ 0`. `s = t`: trivial.
+
+## 4. The energy inequality (group E; independent analysis)
+
+### E1. `pow_increment_le`  (80-130 lines)
+
+```lean
+/-- Pointwise chain inequality behind `energy_inequality`: if `a ≥ 0` is bounded measurable and `a(t) - a(s) ≤ ∫_s^t F` for all `s ≤ t`
+(`F` bounded measurable), and `ϖ > 0` is `C¹`, then `a(t)^p ϖ(t) - a(s)^p ϖ(s) ≤ ∫_s^t (p a^{p-1} F ϖ + a^p ϖ')`, `p ≥ 1`
+(mesh sums, convexity `φ(y) - φ(x) ≤ φ'(y)(y - x)`, `a` is BV hence continuous a.e.; no chain rule for BV functions needed). -/
+theorem pow_increment_le (p : ℝ) (hp : 1 ≤ p) {a F : ℝ → ℝ} (ha0 : ∀ t, 0 ≤ a t) (haM : Measurable a)
+    {Ca : ℝ} (hab : ∀ t, a t ≤ Ca) (hFm : Measurable F) {CF : ℝ} (hFb : ∀ t, |F t| ≤ CF)
+    (hinc : ∀ s t, s ≤ t → a t - a s ≤ ∫ u in s..t, F u) {ϖ : ℝ → ℝ} (hϖ : ContDiff ℝ 1 ϖ) (hϖ0 : ∀ t, 0 < ϖ t) (s t : ℝ)
+    (hst : s ≤ t) :
+    a t ^ p * ϖ t - a s ^ p * ϖ s ≤ ∫ u in s..t, (p * a u ^ (p - 1) * F u * ϖ u + a u ^ p * deriv ϖ u) := by sorry
+```
+
+*Proof* (the paper's "chain rule for the p-th power ... jumps are downwards", made elementary). Let `Φ(t) = a(t) - ∫_0^t F`; the hypothesis says `Φ` is nonincreasing, so `a = Φ + ∫F` is of bounded
+variation, with at most countably many discontinuities (`Monotone.countable_not_continuousAt`, applied to `-Φ`; `∫F` is Lipschitz). Mesh `t_m = s + m(t-s)/n`. By convexity of `x ↦ x^p` on `[0,∞)`
+(`p ≥ 1`) `φ(y)-φ(x) ≤ φ'(y)(y-x)` with `φ'(y) = p y^{p-1} ≥ 0`. Hence
+`a(t_{m+1})^pϖ(t_{m+1}) − a(t_m)^pϖ(t_m) = (φ(a_{m+1})−φ(a_m))ϖ_{m+1} + φ(a_m)(ϖ_{m+1}−ϖ_m) ≤ φ'(a_{m+1}) ϖ_{m+1} ∫_{t_m}^{t_{m+1}}F + φ(a_m)∫_{t_m}^{t_{m+1}}ϖ'`
+(`ϖ_{m+1} > 0` is used to multiply the one-sided hypothesis by it). Sum over `m` and let `n → ∞`: the right side equals `∫ [φ'(a(⌈u⌉_n))ϖ(⌈u⌉_n) F(u) + φ(a(⌊u⌋_n))ϖ'(u_n)] du`, and at every
+continuity point `u` of `a` the integrand converges (`⌈u⌉_n, ⌊u⌋_n → u`); dominated convergence (all bounded). Left telescopes. Mathlib: `ConvexOn.slope_le`/`ConvexOn.deriv_le_slope` for the convexity inequality
+(`convexOn_rpow` for `p ≥ 1` and `ConvexOn.deriv_le_slope`/`ConvexOn.slope_le_of_hasDerivAt`, all confirmed; the inequality `y^p − x^p ≤ p y^{p-1}(y−x)` is the tangent line at `y`). Degenerate: `s = t`: both sides zero;
+`p = 1` is allowed; `a` may vanish (then `a^{p-1}` with `p-1 ≥ 0`: `Real.rpow` at `0` is `0` for `p > 1`, `1` for `p = 1`, consistent with `φ'`). ∎
+
+### E2. `energy_inequality`  (the `L^p(w)` estimate behind `eq:test`; 5 sub-lemmas EN1-EN5, 60-150 lines each; the paper's "integrated form" L470-497)
+
+```lean
+/-- **`L^p(w)` energy inequality for measure-valued weak subsolutions** (paper `eq:test` with its integrated-form justification, L470-497).
+Data: `b` globally Lipschitz drift of the first `k` particles (the internal force with the regularised kernel, `b_i` depends only on positions),
+`W ≥ 0` bounded measurable, `J_i` flux densities, `g_t ≥ 0` bounded, compactly supported densities (`μ_t = g_t dz`), a weight `w > 0`
+of class `C²`. Hypothesis (HI): for every `ψ ∈ C_c^∞`, `ψ ≥ 0` and `s ≤ t` in `[0,T]`
+`∫ψ g_t ≤ ∫ψ g_s + ∫_s^t (∫ (𝒢ψ - Wψ) g_u dz + ∑_i ∫ ⟨J_i(u,z), ∇_{v_i}ψ⟩ dz) du`. Conclusion: with `Y(t) = ∫ g_t^p w_t`,
+`Y(t) - Y(s) ≤ ∫_s^t [∫ g^p w ((∂_u w + b·∇_z w + σΔ_v w)/w + (p/2)|∇_v log w|² - pW) + C_{p,σ} ∑_i ∫ g^{p-2}|J_i|² w] du`,
+`C_{p,σ} = p(p-1)/(2σ) + p/2`, `p = 256`, `|∇_v log w|² = ∑_i|∇_{v_i} log w|²`. -/
+theorem energy_inequality (σ : ℝ) (hσ : 0 < σ) (b : (Fin k → Phase) → Fin k → Pos) {Lb : ℝ≥0}
+    (hb : LipschitzWith Lb b) (hbx : ∀ z z' : Fin k → Phase, (∀ i, (z i).1 = (z' i).1) → b z = b z')
+    (Wf : (Fin k → Phase) → ℝ) (hWm : Measurable Wf) (hW0 : ∀ z, 0 ≤ Wf z) {CW : ℝ} (hWb : ∀ z, Wf z ≤ CW)
+    (J : ℝ → Fin k → (Fin k → Phase) → Pos) (hJ : ∀ i, Measurable fun q : ℝ × (Fin k → Phase) => J q.1 i q.2)
+    (g : ℝ → (Fin k → Phase) → ℝ) (hg : Measurable fun q : ℝ × (Fin k → Phase) => g q.1 q.2)
+    (hg0 : ∀ t z, 0 ≤ g t z) {T : ℝ} (hT : 0 ≤ T) {Cg : ℝ} (𝒦 : Set (Fin k → Phase)) (h𝒦 : IsCompact 𝒦)
+    (hgb : ∀ t ∈ Icc (0 : ℝ) T, ∀ z, g t z ≤ Cg) (hgs : ∀ t ∈ Icc (0 : ℝ) T, ∀ z, z ∉ 𝒦 → g t z = 0)
+    (w : ℝ → (Fin k → Phase) → ℝ) (hw : ContDiff ℝ 2 fun q : ℝ × (Fin k → Phase) => w q.1 q.2) (hw0 : ∀ t z, 0 < w t z)
+    (hJp : ∀ i, ∃ CJ : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∫⁻ z, (‖J t i z‖₊ : ℝ≥0∞) ^ (256 : ℝ) ≤ ENNReal.ofReal CJ)
+    (HI : ∀ ψ : (Fin k → Phase) → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → (∀ z, 0 ≤ ψ z) →
+      ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
+        ∫ z, ψ z * g t z ≤ ∫ z, ψ z * g s z
+          + ∫ u in s..t, ((∫ z, (genK σ ψ z (b z) - Wf z * ψ z) * g u z)
+            + ∑ i : Fin k, ∫ z, inner ℝ (J u i z)
+                (gradient (fun v => ψ (Function.update z i ((z i).1, v))) (z i).2))) :
+    ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
+      ∫ z, g t z ^ (256 : ℕ) * w t z ≤ ∫ z, g s z ^ (256 : ℕ) * w s z
+        + ∫ u in s..t, ((∫ z, g u z ^ (256 : ℕ) * w u z *
+            ((fderiv ℝ (fun r : ℝ => w r z) u 1 + (∑ i : Fin k,
+                (inner ℝ (z i).2 (gradient (fun x => w u (Function.update z i (x, (z i).2))) (z i).1)
+                + inner ℝ (b z i) (gradient (fun v => w u (Function.update z i ((z i).1, v))) (z i).2)
+                + σ * Laplacian.laplacian (fun v => w u (Function.update z i ((z i).1, v))) (z i).2))) / w u z
+              + (256 / 2) * ∑ i : Fin k, ‖gradient (fun v => Real.log (w u (Function.update z i ((z i).1, v)))) (z i).2‖ ^ 2
+              - 256 * Wf z))
+          + (256 * 255 / (2 * σ) + 256 / 2) * ∑ i : Fin k,
+              ∫ z, g u z ^ (254 : ℕ) * ‖J u i z‖ ^ 2 * w u z) := by sorry
+```
+
+Reading the statement: `T(z) = (v_i, b_i(x))_i` is the transport field (`hbx`: `b` depends on positions only, so `T` is divergence free, and Lipschitz). `HI` is the weak
+inequality (paper `eq:marginal`) *integrated against test functions*, with the exit measure already dropped (`≤`). The conclusion is `eq:test` in integrated form. `g, J` are jointly
+measurable, bounded, with compact support, `w ∈ C²` positive.
+
+*Sub-lemmas.*
+* **EN1 (mollify).** `φ_δ` a standard mollifier on `ℝ^{6k}` (`ContDiffBump`, `Analysis/Calculus/BumpFunction/Convolution.lean`: confirmed `ContDiffBump.convolution_tendsto_right`). Put `g^δ_t = φ_δ ⋆ g_t`,
+`J^δ = φ_δ ⋆ J`, `(Wg)^δ = φ_δ ⋆ (W g)`. For a fixed `z_0`, apply `HI` with the test function `ψ = φ_δ(z_0 − ·)` (smooth, compactly supported, `≥ 0`; `φ_δ` even for definiteness):
+`g^δ_t(z_0) − g^δ_s(z_0) ≤ ∫_s^t F_δ(u,z_0) du`, `F_δ = σΔ_v g^δ − T·∇g^δ − (Wg)^δ − ∑_i ∇_{v_i}·J^δ_i − R_δ`, with the **commutator** `R_δ = φ_δ ⋆ (T·∇g) − T·∇(φ_δ ⋆ g)` (as distributions;
+`φ_δ ⋆ ∇·(Tg) − ∇·(T g^δ)`; `div T = 0` converts `∇·(Tg) = T·∇g`). Explicitly `R_δ(z) = ∫ g(y) (T(y) − T(z))·∇φ_δ(z−y) dy`. `F_δ` is bounded and measurable in `u` (dominated differentiation under the integral: `hasFDerivAt_integral_of_dominated_of_fderiv_le`, confirmed).
+* **EN2 (pointwise `p`-th power).** Apply E1 (`pow_increment_le`, `p = 256`) pointwise in `z_0` to `a = g^δ(·,z_0)`, `F = F_δ(·,z_0)`, `ϖ = w(·,z_0)` (`C²`, positive): get the inequality for `(g^δ)^p w`; integrate in `z_0` (Fubini/Tonelli; everything bounded with compact support).
+* **EN3 (integration by parts, `δ` fixed, `g^δ ∈ C_c^∞`).** With `Θ = (g^δ)^{p−1}w`: 
+  `∫ p Θ σΔ_v g^δ = −σp(p−1)∫ (g^δ)^{p−2}|∇_v g^δ|² w + σ∫(g^δ)^pΔ_v w`;
+  `−∫ pΘ T·∇g^δ = ∫(g^δ)^p T·∇w` (`div T = 0`);
+  `−∫pΘ ∇_{v_i}·J^δ_i = p(p−1)∫(g^δ)^{p−2}w J^δ_i·∇_{v_i}g^δ + p∫(g^δ)^{p−1} J^δ_i·∇_{v_i}w`.
+* **EN4 (Young).** `p(p−1) g^{p−2}w|J||∇_v g| ≤ σp(p−1)g^{p−2}w|∇_vg|² + (p(p−1)/(4σ)) g^{p−2}w|J|²` (absorbed by the first term of EN3) and
+  `p g^{p−1}|J||∇_vw| ≤ (p/2)(g^{p−2}|J|²w + g^p w |∇_v log w|²)`. This gives the constant `p(p−1)/(4σ)+p/2 ≤ 256·255/(2σ)+256/2` and the `(p/2)|∇_v log w|²` of the statement. `−p(g^δ)^{p−1}w (Wg)^δ`: drop nothing; it converges, see EN5.
+* **EN5 (δ → 0).** `g_u ∈ L^∞ ∩ L^1` with compact support so `g^δ_u → g_u` in every `L^q`, `q < ∞`, **for each `u`** (mollifier convergence in `L^q`: `ContDiffBump.convolution_tendsto_right` for continuous
+compactly supported functions + density, `MemLp.exists_hasCompactSupport_eLpNorm_sub_le`, confirmed), and `‖g^δ_u‖_∞ ≤ ‖g_u‖_∞`; likewise `J^δ_u → J_u` in `L^p` (`J ∈ L^p`), `(Wg)^δ → Wg`. The terms are of the form `∫ (g^δ)^{p−1}w(\cdot)`,
+so by Hölder they converge for each `u`, dominated in `u` by the uniform `L^p` bounds (`hgb`, `hJp`). Endpoints: `∫(g^δ_t)^p w_t → ∫ g_t^p w_t` for every `t` (spatial `L^p` convergence, no time regularity: this is the paper's
+"right-continuous convention"). **Commutator** (DiPerna–Lions): `‖R_δ(u)‖_{L^p} ≤ C Lip(T) ‖g_u‖_{L^p}` uniformly in `δ` (Minkowski again, using `|T(y)−T(z)| ≤ Lip|y−z|` and `∫|z||∇φ_δ(z)|dz ≤ C`) and `R_δ(u) → 0`
+in `L^p` for `g_u` continuous with compact support (then `R_δ = ∫ g(y)(T(y)-T(z))·∇φ_δ(z−y)dy` converges to `g(z) · (∇·T)(z) = 0` after the integration by parts `∇_y φ_δ(z−y) = −∇_zφ_δ(z−y)`, using `div T = 0`; or: `T·∇g^δ − φ_δ⋆(T·∇g) → 0` uniformly for `g ∈ C_c^1`), then for `g_u` by density (`g_u^δ`-approximation in `L^p`, the uniform bound). Then
+`∫ p (g^δ)^{p−1}w R_δ → 0` (Hölder with `L^{p'}×L^p`).
+Not in Mathlib: the commutator lemma, the mollifier `L^p`-convergence for `L^p` (not continuous) functions in the form needed (use `Lp` density + `Convolution` norm bounds: `ENNReal`
+Young is *not* in Mathlib; use the pointwise-Jensen version: `|φ_δ ⋆ g|^p ≤ φ_δ ⋆ |g|^p`, `ConvexOn.map_integral_le`, confirmed).
+
+Dependencies: E1 for E2 (EN2); nothing else. Hypothesis `hJp` (finite `L^p` norm of `J`) and `hgb, hgs` (bounded, compact support) are exactly what group B delivers (`J` is bounded with compact support too: `K ∈ L¹_loc`, `g_{k+1}` bounded and compactly supported).
+
+*Degenerate review.* `k = 0`: `Fin 0 → Phase` is a point; `Lebesgue = δ`, all sums empty; the statement degenerates to `g^p`-monotone along `a_t ≤ a_s − ∫Wg…`; fine but not used (`k ≥ 1`). `s = t`: equality. `W` truncation: the lemma needs `W ≤ C_W`, we use `min(W_k, C_* k² N² L)` (agrees with `W_k` on the support).
+`σ > 0` is needed for the Young constant (`hσ`).
+
+## 5. The weight computation (group W), the flux estimate (group F)
+
+### W1. `weight_bracket_bound`  (paper L440-452; 80-140 lines)
+
+```lean
+/-- `ω(x) = e^{⟨x⟩}` on `ℝ³`, `ω = 1` on the torus. -/
+noncomputable def omegaW (G : Geometry) (x : Pos) : ℝ := if G = .whole then Real.exp (Real.sqrt (1 + ‖x‖ ^ 2)) else 1
+
+```
+
+```lean
+/-- `H_k = ∑_{i≤k}|v_i|² + (2/N) ∑_{i<j≤k} g(x_i - x_j)`. -/
+noncomputable def Hk (I : Interaction) (N : ℕ) {k : ℕ} (z : Fin k → Phase) : ℝ :=
+  ∑ i, ‖(z i).2‖ ^ 2 + 2 / (N : ℝ) * ∑ i, ∑ j, if i < j then I.g ((z i).1 - (z j).1) else 0
+
+```
+
+```lean
+/-- `λ(t) = λ_0 e^{-κ t}`. -/
+noncomputable def lam (l0 κ t : ℝ) : ℝ := l0 * Real.exp (-κ * t)
+
+```
+
+```lean
+/-- `w_k = ω(x_1) e^{λ(t) H_k}` (`k ≥ 1`). -/
+noncomputable def wk (I : Interaction) (N : ℕ) {k : ℕ} (hk : 0 < k) (l0 κ t : ℝ) (z : Fin k → Phase) : ℝ :=
+  omegaW I.geom (z ⟨0, hk⟩).1 * Real.exp (lam l0 κ t * Hk I N z)
+
+```
+
+```lean
+/-- **The bracket of `eq:test`** (paper L440-452). On the support (`z` with all pair distances `> r_*`, edge matching, row bound `≤ 1 + A`),
+with `λ ∈ [λ_0/2, λ_0]`, `2cλ_0 ≤ 1`, `κ ≥ (4σ + 2p)λ_0 + 1`, `p C_* ≥ 2cκλ_0`:
+`(∂_t + 𝒯_k + σΔ_v) w/w + (p/2)|∇_v log w|² - pW_k ≤ C_{A,κ} k` (the `|v_1|` term from `𝒯_k ω(x_1) = v_1·∇ω ≤ |v_1| ω` is absorbed by
+`-(κλ - (4σ + 2p)λ²)|v_1|²`). `𝒯_k H_k = 0` is the cancellation `K = -∇g`; `Δ_v e^{λH} = (6kλ + 4λ²∑|v_i|²) e^{λH}`;
+`-κλ (2/N) ∑ g(x_i - x_j) ≤ 2cκλ ∑ U_ij` (`g ≥ -c/r - C_geom`, `C_geom = 0` on `ℝ³`). The statement is for a smooth weight with the
+regularised potential, equal to the true one on the support. -/
+theorem weight_bracket_bound (I : Interaction) (A Cs l0 κ : ℝ)
+    (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1) (hκ : (4 * I.σ + 2 * 256) * l0 + 1 ≤ κ) (hCs : 2 * I.c * κ * l0 ≤ 256 * Cs) :
+    ∃ Cb : ℝ, 0 ≤ Cb ∧ ∀ (N : ℕ) [NeZero N] {k : ℕ} (hk : 0 < k) (hkN : k ≤ N),
+      ∀ (t : ℝ), 0 ≤ t → t ≤ Real.log 2 / κ → ∀ (z : Fin k → Phase),
+      (∀ i j, i ≠ j → rStar N < rd I.geom (z i).1 (z j).1) →
+      (∀ i, ∑ j ∈ Finset.univ.erase i, (if Rr N ≤ rd I.geom (z i).1 (z j).1 then Uij I.geom N (z i).1 (z j).1 else 0) ≤ 1 + A) →
+      (∀ i j j', j ≠ i → j' ≠ i → j ≠ j' → ¬ (rd I.geom (z i).1 (z j).1 ≤ Rr N ∧ rd I.geom (z i).1 (z j').1 ≤ Rr N)) →
+      (-(κ * lam l0 κ t) * Hk I N z
+        + (6 * I.σ * lam l0 κ t) * k + (4 * I.σ * lam l0 κ t ^ 2 + 2 * 256 * lam l0 κ t ^ 2) * ∑ i, ‖(z i).2‖ ^ 2
+        + ‖(z ⟨0, hk⟩).2‖ - 256 * Wk I.geom N k Cs z) ≤ Cb * k := by sorry
+```
+
+*Proof.* Write `w = ω(x_1) e^{λH}` (`λ = λ(t)`, `λ' = −κλ`). Then, with `𝒯 = ∑ v_i·∇_{x_i} + b_i·∇_{v_i}`, `b_i = −(1/N)∑_j ∇g(x_i − x_j)` (i.e. `K = −∇g`, field `K_eq` of `Interaction`):
+* `∂_t w / w = −κλ H`;
+* `𝒯 e^{λH}/e^{λH} = 0` (`𝒯H = ∑ 2 v_i·b_i + (2/N)∑_{i<j} (v_i−v_j)·∇g(x_i−x_j) = 0`: the cancellation, pair by pair: for the pair `(i,j)`, `2 b_{ij}`-terms and `v_i − v_j` terms sum to zero); `𝒯ω(x_1)/ω = v_1·∇ω/ω ≤ |v_1|` (`|∇ω| ≤ ω` as `|∇⟨x⟩| ≤ 1`);
+* `Δ_v e^{λH}/e^{λH} = λΔ_vH + λ²|∇_vH|² = 6kλ + 4λ²∑|v_i|²`; `(p/2)|∇_v log w|² = 2pλ²∑|v_i|²`.
+Total: `−κλ(H) + 6σkλ + (4σ+2p)λ²∑|v_i|² + |v_1| − pW_k`. Now `−κλH = −κλ∑|v_i|² − κλ(2/N)∑_{i<j}g(x_i−x_j)`, and `g ≥ −c/r − C_geom` (`g_singular` field; `C_geom = 0` on `ℝ³`, a constant on the torus) gives
+`−κλ(2/N)∑_{i<j} g ≤ 2cκλ ∑_{i<j}U_{ij} + 2κλC_geom k²/N ≤ 2cκλ ∑_{i<j}U_{ij} + 2κλC_geom k`. Split `∑_{i<j}U_{ij} = ∑ U 1_{r≤R} + ∑ U 1_{r>R} ≤ ∑ U1_{r ≤ R} + k(1+A)` (`eq:row`).
+With `λ ≥ λ_0/2`, `κ ≥ (4σ+2p)λ_0 + 1`: `−κλ + (4σ+2p)λ² ≤ −λ(κ − (4σ+2p)λ_0) ≤ −λ ≤ −λ_0/2·1`... precisely `−λ|v_1|² + |v_1| ≤ 1/(4λ) ≤ 1/(2λ_0)`; sum:
+`≤ [6σλ_0 + 2cκλ_0(1+A) + 2κλ_0C_geom + 1/(2λ_0)] k + (2cκλ − pC_*)∑_{i<j}U1_{r≤R} ≤ C_b k` as `2cκλ ≤ 2cκλ_0 ≤ pC_*` (`hCs`). The hypothesis `2cλ_0 ≤ 1` is not used here (it enters F). ∎
+Degenerate: `k = 1` (no pairs, `W = 0`, `H = |v|²`); `κ`, `Cs > 0` forced by hypotheses (`hκ ⇒ κ ≥ 1`). `t ≤ log 2 / κ ⇒ λ ≥ λ_0/2`. The matching hypothesis is not needed here (it only enters `W_N ≤ C_*NL`); we keep it so that the statement matches the support `Good`. Wrong-sign check: the sign of the `κ` term: `−κλ(2/N)∑ g`; when `g` is positive and large (repulsive, `ε = +1`) this term is `≤ 0` and `g ≥ -c/r` is the only used bound; for the attractive sign `g ≈ −c/r` it is `+2cκλ∑U`, compensated by `W_k`, which is the whole point of the killing rate.
+
+### F1. `flux_bound`  (paper L453-466; 100-150 lines)
+
+```lean
+/-- `J_{i,k}(z) = (N-k)/N ∫ K(x_i - y) g_{k+1}(z, y, u) dy du` (`i < k < N`). -/
+noncomputable def Jflux (I : Interaction) (N k : ℕ) (i : Fin k) (μ1 : Measure (Fin (k + 1) → Phase))
+    (z : Fin k → Phase) : Pos :=
+  (((N : ℝ) - k) / N) • ∫ yu : Phase, (μ1.rnDeriv volume (Fin.snoc (α := fun _ => Phase) z yu)).toReal • I.K ((z i).1 - yu.1)
+
+```
+
+```lean
+/-- **Flux estimate** `eq:flux` (paper L453-466) for `k < N`: on the support of `g_{k+1}` (`Good`), for `p = 256 > 9/2`,
+`‖J_{i,k}‖_{L^p(w_k)}^p ≤ C_A (Y_k + Y_{k+1})`. Hölder in the added point with the weight ratio `(w_k/w_{k+1})^{1/(p-1)}`;
+`H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_𝒰(y)`; `N^{1/(p-1)} (N^{-2})^{1 - 2p'/3} ≤ 1` iff `p > 9/2`; far field `≤ C g_k` as `∫ g_{k+1} dy du = g_k`. -/
+theorem flux_bound (I : Interaction) (N : ℕ) [NeZero N] (A Cs l0 κ : ℝ) (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1)
+    {k : ℕ} (hk : 0 < k) (hkN : k < N) (t : ℝ) (ht : lam l0 κ t ≥ l0 / 2) (μ : Measure (Fin k → Phase))
+    (μ1 : Measure (Fin (k + 1) → Phase))
+    (hmarg : μ = μ1.map (fun z => fun i : Fin k => z (Fin.castSucc i)))
+    (hsupp : ∀ᵐ z ∂μ1, (∀ i j, i ≠ j → rStar N < rd I.geom (z i).1 (z j).1) ∧
+      (∀ i : Fin (k + 1), (N : ℝ)⁻¹ * ∑ j : Fin (k + 1), Qf N (rd I.geom (z i).1 (z j).1) < A)) (i : Fin k) :
+    ∃ CA : ℝ, 0 ≤ CA ∧
+      LpW I N hk l0 κ t (Jflux I N k i μ1) ≤
+        ENNReal.ofReal CA * (Ynorm I N hk l0 κ t μ + Ynorm I N (Nat.succ_pos k) l0 κ t μ1) := by sorry
+```
+
+*Proof.* (`p = 256`, `p' = 256/255`.) For `z ∈ Fin k → Phase` in the support:
+1. *Hölder in the added point.* `|J_i(z)| ≤ ∫|K(x_i − y)| g_{k+1}(z,y,u) dy du`. Split `|x_i − y| ≤ 1` and `> 1` (`|K| ≤ C_K` there, from Part A: `LocalIntegrability`/`SupBound`, constant `C_K` of `Interaction`;
+torus: `|x_i−y|` is the lattice distance, `≤ √3/2`: only the near part). Far part: `|J^{far}| ≤ C_K ∫ g_{k+1}dy du·(N−k)/N ≤ C_K g_k(z)` (marginal), so `∫|J^{far}|^pw_k ≤ C Y_k` (`dual` marginal, `w_k` does not depend on `y,u`).
+Near part: `|J^{near}| ≤ (∫|K|^{p'}w_{k+1}^{-p'/p})^{1/p'}(∫g_{k+1}^p w_{k+1})^{1/p}` over `{|x_i−y|≤1}`, whence
+`∫|J^{near}|^p w_k dz ≤ 𝒦^{p−1}·Y_{k+1}`, `𝒦 := sup_z ∫_{admissible}|K(x_i−y)|^{p'} (w_k/w_{k+1})^{1/(p−1)} dy du` (`p'/p = 1/(p−1)`). Since `w_k/w_{k+1} = e^{−λ(H_{k+1}−H_k)}` (`ω(x_1)` cancels, `k ≥ 1`).
+2. *Lower bound for `H_{k+1} − H_k`* `= |u|² + (2/N)∑_{h≤k} g(x_h − y)`; `g(r) ≥ −c/r − C_geom`: (a) distances `≥ R` from `y` to the `x_h`: `∑ 2c/(N r) ≤ 2c(1+A)` by `row_bound` for the particle `k+1`
+(**the hypothesis on the support must give this**: row bound for the `(k+1)`-st particle; on the support of the marginal it follows from `Q_{k+1} < A` restricted to the first `k+1` labels, which is what `hsupp` states: `N^{-1}∑_{j≤k+1}Q < A` for each `i ≤ k+1`); (b) at most one `h` with `r < R` (matching), contributing `≥ −2c/(N r) ≥ −2cL` (`r > r_*`), and `≥ −2c` if `r ≥ 1/N`; so the bad set is `𝒰 = ∪_h B_{1/N}(x_h)`. Therefore
+`H_{k+1} − H_k ≥ |u|² − C_A − 2cL·1_𝒰(y)` and `(w_k/w_{k+1})^{1/(p−1)} ≤ e^{λ C_A/(p−1)} e^{−λ|u|²/(p−1)} e^{2cλL 1_𝒰/(p−1)}`, with `λ ≤ λ_0`, `2cλ_0 ≤ 1`: `e^{2cλL/(p−1)} ≤ N^{1/(p−1)}`. The `u`-integral gives a constant.
+3. *Spatial integral.* `∫_{|x_i−y|≤1}|x_i−y|^{−2p'}dy` is finite iff `2p' < 3 ⇔ p > 3`; the part on `𝒰` is, by the bathtub principle, at most the integral over a centred ball of volume `|𝒰| ≤ k N^{−3} ≤ N^{−2}`: `∫_𝒰 |x_i−y|^{−2p'} dy ≤ C |𝒰|^{1−2p'/3} ≤ C N^{−2(1−2p'/3)}`. Hence `𝒦 ≲ 1 + N^{1/(p−1)}N^{−2(p−3)/(3(p−1))}` since `1−2p'/3 = (p−3)/(3(p−1))`. The exponent is `≤ 0` iff `3 ≤ 2(p−3) ⇔ p ≥ 9/2`
+(for `p = 256`: `1/255 − 2·253/765 = −503/765`). Constants `C_A` depend on `A` (and `C_K, c, C_geom, λ_0`), not on `N, k`.
+4. Combine: `‖J_i‖^p_{L^p(w_k)} ≤ C_A(Y_k + Y_{k+1})`. ∎
+Degenerate: `k = N` has no `J` (`Jflux` has factor `(N−k)/N = 0`, and `μ1` would be a `(N+1)`-particle measure: excluded by `hkN : k < N`); the statement is only used with `Y_{N+1} := 0`; `N = 0, k = 0` excluded (`0 < k`). The `K ∈ L^{p'}_{loc}` requirement fails for the exponent `p ≤ 3`: noted in the table below. Wrong-sign: the lower bound on `g` is the only place where the sign `ε` enters; for repulsive `g ≥ 0 ≥ −c/r − C_geom`.
+
+## 6. Initial estimate, comparison, assembly (groups I, G, P)
+
+### I1. `initial_Y_bound`  (paper L420-430; 100-170 lines)
+
+```lean
+/-- **Initial estimate** (paper L420-430). For `f_in` with `‖f_in‖_∞ ≤ Λ`, `∫ e^{α|v|²} f_in ≤ M_α`, `4λ_0 < α`, `A_0` fixed, the first-`k`
+marginal of the retained initial law (restricted to `B_{ρ_0}`, not renormalised) satisfies `Y_k(0) ≤ C_in^k` with `C_in` depending on
+`(I, Λ, α, M_α, A_0)` only (not on `A, M, N, k, ρ_0`). Proof: condition on the original first point `(x,v)`; the transformed first point has density
+`|B_1|^{-2} 1_{|x_1'| ≤ 1} 1_{|v_1' - v| ≤ 1}`, the others have density `f_in(x_i' + x - x_1', v_i' - v_1' + v)` (paper's formula); on the retained set
+`|(2/N)∑ g| ≤ C_{A_0} k` (`1/r ≤ Q(r)`); Minkowski's integral inequality in `(x,v)` and `|v_i'|² ≤ 2|u_i|² + 2`. -/
+theorem initial_Y_bound (α Mα Λ : ℝ) (hα : 0 < α) (A0 : ℝ) : ∃ Cin : ℝ, 1 ≤ Cin ∧
+    ∀ (fIn : Phase → ℝ), IsInitialDensity I.geom α Mα Λ fIn → ∀ (l0 κ : ℝ), 0 < l0 → 4 * l0 < α → 2 * I.c * l0 ≤ 1 →
+      ∀ (ρ0 : ℝ) (N : ℕ) [NeZero N] {k : ℕ} (hk0 : 0 < k) (hk : k ≤ N),
+        Ynorm I N hk0 l0 κ 0 (initMarg I N A0 hk (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0)
+          ≤ ENNReal.ofReal (Cin ^ k) := by sorry
+```
+
+*Proof.* On the retained set (`¬Disc`): `Q_i < A_0`, so `|(2/N)∑_{i<j≤k} g(x_i − x_j)| ≤ C_{A_0}k` (`g ≤ c/r + C_geom`, `∑_j 1/(N r_ij) ≤ A_0 + 1` as in `row_bound` for all `r ≥ D²` — exactly the retained set: `r_ij > D²`, `1/r ≤ Q(r)` for `D² ≤ r ≤ 1`).
+So `w_k(z) ≤ C^k ω(x_1) e^{λ_0∑|v_i|²}` at `t=0`, `λ(0) = λ_0` (`l0`). The marginal density of `z'_{1:k}` is (condition on the original first point `(x,v)`): the transformed first point has density
+`|B_1|^{−2}1_{|x_1'|≤1}1_{|v_1'−v|≤1}`, the others `f_in(x_i' + x − x_1', v_i' − v_1' + v)`, `i = 2..k`, and the unobserved labels integrate to `≤ 1` (product measure, restricted to `¬Disc` only decreases). Then
+Write `h_{x,v}(z')` for the retained conditional density of `z'_{1:k}` given the original first point `(x,v)` (density `f_in(x,v)`); it is dominated by
+`|B_1|^{−2}1_{|x_1'|≤1}1_{|v_1'−v|≤1}∏_{i=2}^k f_in(x_i'+x−x_1', v_i'−v_1'+v)` (restriction to the retained set only lowers it; unobserved labels integrate to `≤ 1`).
+Its `L^p(w_k)`-norm is `≤ C^k e^{2λ_0|v|²/p}`: `f_in^p ≤ Λ^{p−1}f_in`, `|v_i'|² ≤ 2|v_i'−v_1'+v|² + 2|v_1'−v|² + …`, so `∫ f_in(·, u) e^{cλ_0|u|²}du ≤ M_α` for `cλ_0 ≤ 4λ_0 < α`
+(this is where `4λ_0 < α` is used), while particle 1 contributes `C e^{2λ_0|v|²}` (`|v_1'−v| ≤ 1`), hence the factor `e^{2λ_0|v|²/p}` after the `1/p`. Then **Minkowski's integral inequality** in `(x,v)` (`minkowski_integral`, the shared statement G0 of LIMIT.md):
+`‖∫ h_{x,v} f_in(x,v) dxdv‖_{L^p(w_k)} ≤ ∫ ‖h_{x,v}‖_{L^p(w_k)} f_in(x,v) dxdv ≤ C^k ∫ e^{2λ_0|v|²/p} f_in(x,v) dxdv ≤ C^k M_α`, as `2λ_0/p < α`. Take `p`-th powers: `Y_k(0) ≤ C_in^k`. Torus: `θ = id`, `f_in ≤ Λ`, `ω = 1`: `g_k(0) ≤ Λ^k` on the retained set and `∫ g^p w ≤ Λ^{p−1}∫ g e^{λ_0∑|v|²} ≤ (Λ^{p−1} C)^k` by `∫ f_in e^{4λ_0|v|²} ≤ M_α`. Output `C_in`: independent of `A, M, N, k, ρ_0` (only `A_0` enters: `C_{A_0}`). **Check:** `Y_k` of the *restricted* measure is `≤` the unrestricted one (`Ynorm_mono`), so `ρ_0` drops out.
+Degenerate: `k = N` is covered (no extra particles to integrate out); `k = 1`: `H_1 = |v_1|²`, `Y_1(0) ≤ ∫ g_1^p ω e^{λ_0|v|²} ≤ Λ^{p−1}∫ ... ≤ C`. `C_in ≥ 1` by taking max.
+
+### G1. `logistic_bound`, `gronwall_int`  (30-60 lines each)
+
+```lean
+/-- The logistic bound `y(t) ≤ 2 y_0` for `t ≤ T_0 = (1/C) log(2(1+y_0)/(1+2y_0))` (explicit solution of `y' = C y (1+y)`). -/
+theorem logistic_bound (C y0 : ℝ) (hC : 0 < C) (hy0 : 0 < y0) (t : ℝ) (ht0 : 0 ≤ t)
+    (ht : t ≤ Real.log (2 * (1 + y0) / (1 + 2 * y0)) / C) :
+    y0 * Real.exp (C * t) / (1 + y0 - y0 * Real.exp (C * t)) ≤ 2 * y0 := by sorry
+```
+
+*Proof.* `y = y_0e^{Ct}/(1 + y_0 − y_0e^{Ct})` (denominator `> 0` on the range: `e^{Ct} ≤ 2(1+y_0)/(1+2y_0) < (1+y_0)/y_0 ⇔ 2y_0 < 1 + 2y_0`); `y ≤ 2y_0 ⇔ e^{Ct} ≤ 2(1+y_0)/(1+2y_0)`, the hypothesis `ht` (`Real.exp_log`). `T_0 > 0` since `2(1+y_0) > 1+2y_0`. ∎ (Nothing says this is the *solution* of the ODE; only the closed form is used.)
+
+```lean
+/-- Integral Gronwall for one-sided integral inequalities (no regularity beyond boundedness/measurability). -/
+theorem gronwall_int (C : ℝ) (hC : 0 ≤ C) {u : ℝ → ℝ} (hum : Measurable u) {Cu : ℝ} (hub : ∀ t, |u t| ≤ Cu) {T : ℝ}
+    (h : ∀ t ∈ Icc (0 : ℝ) T, u t ≤ u 0 + ∫ s in (0 : ℝ)..t, C * u s) : ∀ t ∈ Icc (0 : ℝ) T, u t ≤ u 0 * Real.exp (C * t) := by sorry
+```
+
+*Proof.* `v(t) = u_0 + ∫_0^t C u`, continuous, `v' = C u ≤ C v` a.e.; `(v e^{−Ct})' ≤ 0` a.e.; this needs monotonicity from an a.e. derivative for absolutely continuous functions, awkward in Mathlib. **Recommended instead**: iterate the inequality `n` times, `u(t) ≤ u_0∑_{j<n}(Ct)^j/j! + C_u (Ct)^n/n!` for all `n` and `t ∈ [0,T]` (induction on `n`: `n = 0` is `u ≤ C_u`; the step inserts the bound for `n` under `∫_0^t C u`; this uses only `C ≥ 0`
+(monotonicity of `∫`) and holds for either sign of `u_0`). Let `n → ∞`: `∑_{j<n}(Ct)^j/j! → e^{Ct}` (`Real.exp` series, `NormedSpace.expSeries`/`Real.summable_pow_div_factorial`) and `(Ct)^n/n! → 0`
+(`FloorSemiring.tendsto_pow_div_factorial_atTop`, confirmed). Needs only `intervalIntegral.integral_mono_on`. ∎
+
+### G2. `descending_comparison`  (paper L510-520; 60-100 lines)
+
+```lean
+/-- **Descending comparison** (paper L510-520). `Y_k` (`1 ≤ k ≤ N`) bounded measurable with
+`Y_k(t) - Y_k(s) ≤ ∫_s^t C k (Y_k + Y_{k+1})` (`Y_{N+1} = 0`) and `Y_k(0) ≤ y_0^k`, `y_0 ≥ 1`, then
+`Y_k(t) ≤ y(t)^k ≤ (2y_0)^k` for `t ≤ T_0`, where `y' = C y (1 + y)`, `y(0) = y_0`. Descending induction on `k` from `k = N`;
+`u = Y_k - y^k` satisfies `u(t) ≤ ∫_0^t C k u^+`, so `u^+ = 0` by `gronwall_int`. -/
+theorem descending_comparison (N : ℕ) (C y0 : ℝ) (hC : 0 < C) (hy0 : 1 ≤ y0) (Y : ℕ → ℝ → ℝ) {CY : ℝ}
+    (hYm : ∀ k, Measurable (Y k)) (hYb : ∀ k t, |Y k t| ≤ CY) (hY0 : ∀ k, 1 ≤ k → k ≤ N → Y k 0 ≤ y0 ^ k)
+    (hYN : ∀ t, Y (N + 1) t = 0) (hYnn : ∀ k t, 0 ≤ Y k t) {T : ℝ}
+    (hY : ∀ k, 1 ≤ k → k ≤ N → ∀ s t, 0 ≤ s → s ≤ t → t ≤ T →
+      Y k t - Y k s ≤ ∫ u in s..t, C * k * (Y k u + Y (k + 1) u))
+    (hT : T ≤ Real.log (2 * (1 + y0) / (1 + 2 * y0)) / C) :
+    ∀ k, 1 ≤ k → k ≤ N → ∀ t, 0 ≤ t → t ≤ T → Y k t ≤ (2 * y0) ^ k := by sorry
+```
+
+*Proof.* Let `y(t) = y_0e^{Ct}/(1+y_0−y_0e^{Ct})`, `y' = Cy(1+y)`, so `(y^k)' = Ck(y^k + y^{k+1})`, `y ≥ y_0 ≥ 1`, `y ≤ 2y_0` on `[0,T]` (`logistic_bound`, `T ≤ T_0`). Descending induction on `k = N+1, N, …, 1`: claim `Y_k ≤ y^k` on `[0,T]`
+(`k = N+1`: `Y_{N+1} = 0 ≤ y^{N+1}`). Given the claim for `k+1`, `u = Y_k − y^k` satisfies `u(t) ≤ u(0) + ∫_0^t Ck[u + (Y_{k+1} − y^{k+1})] ≤ u(0) + ∫_0^t Ck u` and `u(0) ≤ y_0^k − y_0^k = 0`; `gronwall_int` with `C·k`
+gives `u ≤ 0`. Finally `y^k ≤ (2y_0)^k`. Hypotheses on `Y`: measurable, bounded, `Y(0) ≤ y_0^k`. ∎
+
+```lean
+/-- Monotone limit `ρ_0 → ∞` (paper L519-520): if `μ_n ≪ dz` increase (`μ_n ≤ μ_{n+1}`) to a measure `μ`
+and `Y(μ_n) ≤ B`, then `μ ≪ dz` and `Y(μ) ≤ B`. Proof: `μ(s) = sup μ_n(s) ≤ B^{1/p} (∫_s w^{-1/(p-1)})^{1/p'}` (Hölder), so `μ ≪ dz`
+(`w > 0` is locally bounded below); `g_n = rnDeriv μ_n` increases a.e. to `g = rnDeriv μ` (`rnDeriv` monotone: `μ_n ≤ μ_{n+1}` and
+`ae_le_of_forall_setLIntegral_le_of_sigmaFinite`), `lintegral_iSup`. -/
+theorem Ynorm_iSup_le {I : Interaction} {N : ℕ} {k : ℕ} (hk : 0 < k) (l0 κ t : ℝ) (μs : ℕ → Measure (Fin k → Phase))
+    (hmono : Monotone μs) (hac : ∀ n, μs n ≪ volume) (μ : Measure (Fin k → Phase))
+    (hlim : ∀ s, MeasurableSet s → μ s = ⨆ n, μs n s) {B : ℝ≥0∞} (hB : ∀ n, Ynorm I N hk l0 κ t (μs n) ≤ B) :
+    μ ≪ volume ∧ Ynorm I N hk l0 κ t μ ≤ B := by sorry
+```
+
+### P1. `Y_ineq`  (the integrated differential inequality; 100-150 lines of assembly, no new analysis)
+
+```lean
+/-- `Y_k(t)` as a real number, `0` outside `1 ≤ k ≤ N` (so that `Y_{N+1} = 0`). -/
+noncomputable def Yr (I : Interaction) (N : ℕ) (l0 κ : ℝ) (μs : (k : ℕ) → k ≤ N → ℝ≥0 → Measure (Fin k → Phase)) (k : ℕ) (t : ℝ≥0) : ℝ :=
+  if h : 0 < k ∧ k ≤ N then (Ynorm I N h.1 l0 κ t (μs k h.2 t)).toReal else 0
+
+```
+
+```lean
+/-- **The differential inequality** `Y_k' ≤ C k (Y_k + Y_{k+1})` (paper L506-509): the assembly of `muK_density`, `muK_measurable_coe`,
+`hier_weak_ineq`, `energy_inequality` (with `b` the regularised internal force, `W` truncated, `w` with the regularised potential: they agree
+with the true objects `g_u`-a.e., because `g_u` vanishes unless all pair distances `> r_*`), `weight_bracket_bound`, `flux_bound`
+and the bound `‖J‖² g^{p-2} ≤ (g^p ‖J‖^p)^{2/p} ... ` i.e. Hölder `∫ g^{p-2}|J|² w ≤ Y_k^{(p-2)/p} ‖J‖_{L^p(w)}²`
+and Young (all exponents are written out in the blueprint, section 5). `C` depends on `(I, A, Cs, l0, κ)` but not on `N, k, ρ_0, M`. -/
+theorem Y_ineq (A0 A M Cs l0 κ : ℝ) (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1) (hκ : (4 * I.σ + 2 * 256) * l0 + 1 ≤ κ)
+    (hCs : 2 * I.c * κ * l0 ≤ 256 * Cs) (hAA : A0 < A) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ N0 : ℕ, ∀ N ≥ N0, ∀ [NeZero N] (μ1 : Measure Phase) [IsProbabilityMeasure μ1] (hμ1 : μ1 ≪ volume)
+      (hbd : ∃ Λ : ℝ, μ1 ≤ ENNReal.ofReal Λ • volume) (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStar N / 2) Kt)
+      (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W) (Zr : ℝ≥0 → Samp (UH N) N → Config N),
+      IsRegProcess Kt (fun u : UH N => u.1) I.σ (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr →
+      ∀ (k : ℕ), 1 ≤ k → k ≤ N → ∀ s t : ℝ≥0, s ≤ t → (t : ℝ) ≤ Real.log 2 / κ →
+        Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k t
+          - Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k s
+          ≤ ∫ u in (s : ℝ)..(t : ℝ), C * k *
+              (Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k u.toNNReal
+                + Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) (k + 1) u.toNNReal) := by
+  sorry
+```
+
+*Proof* (paper L497-509). Fix `1 ≤ k ≤ N`, `ρ_0`, `N ≥ N_0`.
+1. *Inputs.* `muK_density` (`g_k, g_{k+1}` bounded, carried by a compact set, **for fixed `ρ_0`**), `muK_measurable_coe` (joint version `g(t,z)` by `Kernel.rnDeriv`), `hier_weak_ineq` (HI with `J_i = Jflux`, `b =` regularised internal force with `Kt`).
+2. *Regularised data for `energy_inequality`.* `b = forceReg`-internal (Lipschitz, positions only); `W_f = min(W_k, C_* k²N²L)` (measurable, `0 ≤ W_f ≤ C_W`); weight `w̃_k = ω(x_1)e^{λ(t)H̃_k}` with `H̃_k` the energy with `g̃` regularised below `r_*/2` and equal to `g` for `r ≥ r_*/2`: `C²` jointly in `(t,z)`, positive. By `Good ⇒ r_ij > r_*` and `g_k` a.e. supported there, all of `b, W_f, w̃` agree with the true objects `muK`-a.e. in `HI` and in the conclusion (`g^p w`: on the complement `g = 0`). The measure inequality `HI` for the *true* `genK` with `intForce` holds with `b` replaced by the regularised internal force (same on the support).
+3. *Apply `energy_inequality`* (`σ>0`): `Y_k(t) − Y_k(s) ≤ ∫_s^t [∫ g^pw·(bracket) + C_{p,σ}∑_i∫g^{p−2}|J_i|²w]`, `bracket = (∂_t + 𝒯 + σΔ_v)w/w + (p/2)|∇_v log w|² − pW_k ≤ C_b k` pointwise on the support (`weight_bracket_bound`, using `row_bound`, `Good`).
+4. *Flux term.* Hölder: `∫g^{p−2}|J_i|²w ≤ Y_k^{1−2/p}‖J_i‖_{L^p(w)}^2`; `flux_bound`: `‖J_i‖_{L^p(w)}^p ≤ C_A(Y_k + Y_{k+1})`, so `‖J_i‖² ≤ C(Y_k^{2/p}+Y_{k+1}^{2/p})`; Young `ab ≤ ((p−2)/p)a^{p/(p−2)} + (2/p)b^{p/2}`: `Y_k^{1−2/p}Y_{k+1}^{2/p} ≤ Y_k + Y_{k+1}`. Sum over `i ≤ k`: `≤ C_A k (Y_k + Y_{k+1})`. Total: `C k(Y_k + Y_{k+1})` with `C = C_b + C_{p,σ}C_A`, independent of `N, k, ρ_0`.
+5. *Finiteness.* `Y_k(t) ≤ Cg^p ∫_𝒦 w < ∞` (group B) so `Yr` is a real number; `Y_{N+1} := 0` (the case `k = N`: `J_{N} = 0`, no flux term at all). `t ≤ log 2/κ` gives `λ ≥ λ_0/2` for the bracket. ∎
+
+### P2. `prop_weights`
+
+```lean
+/-- **`prop:weights`** (paper L406-415; `p = 256`). Fix `λ_0` with `0 < 4λ_0 < α`, `2cλ_0 ≤ 1`. There is `C_0 ≥ 1` independent of `A, M`
+such that for fixed `A_0 < A`, `M ≥ 1` there are `κ, C_*, C_A, T > 0` and `N_0` such that for `N ≥ N_0`, every initial law
+`μ_N = f_in^{⊗N}`, every `ρ_0`, the transformed system (for a regularised process `Zr` with `ρ = r_*/2`) satisfies, for `t ∈ [0,T]`
+and `1 ≤ i ≤ k ≤ N`: `Y_k(t) ≤ C_0^k` and (`k < N`) `‖J_{i,k}‖_{L^p(w_k)}^p ≤ C_A C_0^{k+1}`. The statement is for the full `g_k`
+(`ρ_0 = ∞`, by monotone convergence from the large-ball versions, where the a priori finiteness holds); here it is stated for each
+finite `ρ_0` with constants independent of `ρ_0`, which is what the limit needs. -/
+theorem prop_weights (α Mα Λ : ℝ) (hα : 0 < α) (A0 : ℝ) :
+    ∃ l0 : ℝ, 0 < l0 ∧ 4 * l0 < α ∧ 2 * I.c * l0 ≤ 1 ∧
+    ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ A M : ℝ, A0 < A → 1 ≤ M → ∃ (κ Cs CA : ℝ) (T : ℝ≥0) (N0 : ℕ), 0 < κ ∧ 0 < Cs ∧ 0 ≤ CA ∧ 0 < T ∧
+      ∀ N ≥ N0, ∀ [NeZero N] (fIn : Phase → ℝ), IsInitialDensity I.geom α Mα Λ fIn →
+        ∀ (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStar N / 2) Kt) (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W)
+          (Zr : ℝ≥0 → Samp (UH N) N → Config N),
+          IsRegProcess Kt (fun u : UH N => u.1) I.σ
+            (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr →
+          ∀ t : ℝ≥0, t ≤ T → ∀ k (hk : 0 < k) (hkN : k ≤ N),
+            Ynorm I N hk l0 κ t
+              (muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr hkN t)
+              ≤ ENNReal.ofReal (C0 ^ k) ∧
+            (∀ (hlt : k < N) (i : Fin k),
+              LpW I N hk l0 κ t (Jflux I N k i
+                (muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr (Nat.succ_le_of_lt hlt) t))
+              ≤ ENNReal.ofReal (CA * C0 ^ (k + 1))) := by sorry
+```
+
+*Proof.* (i) *Choice of constants (the paper's "choosing first κ, then C_*, then T").* `λ_0` (`l0`): fix with `4λ_0 < α`, `2cλ_0 ≤ 1`, `λ_0 > 0`. `C_in = initial_Y_bound`, `y_0 := max(1, C_in)` (`≥ 1`), `C_0 := 2y_0` (independent of `A, M`; it depends on `A_0` through `C_in`). Given `A > A_0`, `M ≥ 1`:
+`κ := (4σ+2p)λ_0 + 1` (so `hκ`), `C_* := 2cκλ_0/p + 1` (`hCs`, `> 0`), `C = Y_ineq`'s constant (depends on `A, C_*, κ, λ_0`), `T := min(1, log 2/κ, (1/C) log(2(1+y_0)/(1+2y_0)))` and `N_0` from `Y_ineq` (and from the later blueprint's requirement `N ≥ N_0`).
+(ii) *Finite `ρ_0`.* `Yr` for `ρ_0` fixed: `Y_ineq` gives the differential inequality; the initial condition `Y_k(0) ≤ Y(initMarg) ≤ C_in^k ≤ y_0^k` (`muK_zero_le`, `Ynorm_mono`, `initial_Y_bound`); `Y_k` is measurable (Tonelli with the joint density) and bounded (group B); `descending_comparison` gives
+`Y_k(t) ≤ (2y_0)^k = C_0^k` for `t ≤ T`. (iii) *Flux.* `flux_bound` at each `t` gives `‖J_{i,k}‖^p_{L^p(w_k)} ≤ C_A(C_0^k + C_0^{k+1}) ≤ 2C_AC_0^{k+1}`.
+(iv) The statement for the whole `g_k` (no ball) is the monotone limit in `ρ_0` (`Ynorm_iSup_le`; `muK` is monotone in `ν`, `ν_{ρ_0} ↑ ν_∞` by monotone convergence, `survMeasure` is linear in `ν`); the flux bound for `ρ_0 = ∞` is then `flux_bound` again, **applied to the limit measure** ("apply (eq:flux) again for the signed fluxes", L520).
+Degenerate: the constants are chosen *before* `N` and `ρ_0` (quantifier order `l0, C0, ∀ A M, ∃ κ Cs CA T N0, ∀ N, ρ_0`); `k = N` has `Y_{N+1} = 0` and no `J`. `T > 0`: all three entries are positive (`log 2/κ > 0` since `κ ≥ 1`). ∎
+
+### P3. `dual_estimate` (paper `eq:dual`, L526-530)
+
+```lean
+/-- **`eq:dual`** (paper L526-530), the form used by the exit estimates: for `h ≥ 0` measurable,
+`E[1_{t<ζ} h(Z'_{1:k})] = ∫ h dμ^{(k)}_t ≤ Y_k(t)^{1/p} (∫ h^{p'} w_k^{-1/(p-1)})^{1/p'}` (clock averaged out by `clock_survival`;
+Hölder against the density, `p' = p/(p-1)`). -/
+theorem dual_estimate (I : Interaction) (N : ℕ) [NeZero N] {k : ℕ} (hk : 0 < k) (l0 κ t : ℝ) (μ : Measure (Fin k → Phase))
+    (hμ : μ ≪ volume) {h : (Fin k → Phase) → ℝ≥0∞} (hm : Measurable h) :
+    ∫⁻ z, h z ∂μ ≤ (Ynorm I N hk l0 κ t μ) ^ (1 / (256 : ℝ)) *
+      (∫⁻ z, h z ^ (256 / 255 : ℝ) * ENNReal.ofReal (wk I N hk l0 κ t z) ^ (-(1 / 255 : ℝ))) ^ (255 / 256 : ℝ) := by sorry
+```
+
+*Proof.* `μ = g dz`: `∫ h dμ = ∫ h g = ∫ (h w^{-1/p}) (g w^{1/p}) ≤ (∫ h^{p'} w^{−p'/p})^{1/p'}(∫ g^pw)^{1/p}` (`ENNReal.lintegral_mul_le_Lp_mul_Lq`, confirmed; the `rpow` of `w` is applied to `ENNReal.ofReal w` with `w > 0`, `p'/p = 1/(p−1) = 1/255`).
+This is the form used for exits: `E[1_{t<ζ}h(Z'_{1:k})] = ∫ h dμ^{(k)}_t` (`clock_survival` for the clock; the other stops are in `ζ_1` and the original `1_{t<ζ}`). The result has to be applied with `h` the indicator of an exit event expressed in the first `k` transformed labels. ∎
+
+## 7. Where `p = 256` enters; exponent table (computed)
+
+| step | condition on `p` | at `p = 256` |
+|---|---|---|
+| `K ∈ L^{p'}_{loc}(ℝ³)`, `|K| ≲ r^{-2}` (flux, near part) | `2p' < 3 ⇔ p > 3` | `2p' = 512/255 ≈ 2.008 < 3` |
+| flux step `N^{1/(p−1)}(N^{-2})^{1−2p'/3} ≲ 1` | `1/(p−1) ≤ 2(p−3)/(3(p−1)) ⇔ p ≥ 9/2` | exponent `−503/765 ≈ −0.657` |
+| energy inequality (`g^{p−2}`, Young) | `p ≥ 2` | ok |
+| initial estimate | none beyond `4λ_0 < α`, `2λ_0/p < α` (`f_in^p ≤ Λ^{p−1}f_in`) | independent of `p` |
+| `|𝒰| ≲ N^{-2}` | none (`k ≤ N`) | |
+| later exit estimates (later blueprint; computed from L560-575) | `N^{3+3/p}R^{2d_0−1}`, `R = N^{−13/20}`, `d_0 = 3(1−1/p)`: exponent `−1/4 + 6.9/p ≤ −1/5 ⇔ p ≥ 138` (`p = 256`: `−0.223`); clock: `N^{1+1/p}R^{d_0−1}`: `−0.3 + 2.95/p ≤ −1/4 ⇔ p ≥ 59`; zero-set term `C N³R^{2d_0}`: `−0.9 + 3.9/p` | `p = 256 ≥ 138` |
+
+So in *this* blueprint any `p ≥ 9/2` works; `p = 256` is dictated by the exit estimates (`p ≥ 138`) and is a power of two for convenience. All statements above carry `256` literally; a writer who prefers a parameter `p` should use `(hp : 9/2 ≤ p)` in `flux_bound`, `(hp : 2 ≤ p)` in `energy_inequality`, `weight_bracket_bound`, `Y_ineq`.
+
+## 8. Degenerate-case review (consolidated)
+
+* `N` small / `N = 0`: every theorem about `Good`, `row_bound`, `Qf` continuity needs `N ≥ 2` (`log N > 0`, `D, R > 0`); all uses are for `N ≥ N_0`.
+* `k = 0`: excluded everywhere (`Y_k` needs `0 < k` for `w_k = ω(x_1)…`); `k = N`: `J = 0`, `Y_{N+1} = 0` (`Yr` returns `0` outside `1 ≤ k ≤ N`).
+* Empty sets: `Good` or retained set empty ⇒ `muK = 0`, `Y = 0`, all inequalities trivial; `Ynorm` of the zero measure is `0` (`rnDeriv 0 = 0` a.e.).
+* `s > t`: every integrated inequality carries `s ≤ t`; `∫ u in s..t` is never used with `t < s`.
+* Large steps: `t ≤ log 2/κ` (`λ ≥ λ_0/2`) and `T ≤ T_0` (denominator of `y` positive) are explicit hypotheses.
+* Non-measurable functions under integrals: `Ynorm` uses `rnDeriv` (measurable) and `ENNReal` `lintegral` (no integrability needed); `Jflux` uses a Bochner integral of a measurable function (junk `0` if not integrable: it is integrable, `K ∈ L¹_loc`, `g_{k+1}` bounded and compactly supported). `Kernel.rnDeriv` replaces a non-measurable choice of the time-dependent density.
+* Wrong-sign constants: `hCs : 2cκλ_0 ≤ pC_*` and `hκ` are the only sign-sensitive choices (checked in W1); `g ≥ −c/r − C_geom` covers both signs of `ε`; the Young constant is positive for `σ > 0`; `logistic_bound` needs `C > 0, y_0 > 0`.
+* `ν` finite not probability: handled by scaling (section 0). `Zr` regularised vs singular: handled in P1 step 2.
+
+## 9. Mathlib names confirmed in this blueprint
+
+`ProbabilityTheory.Kernel.rnDeriv`, `Kernel.measurable_rnDeriv`, `Kernel.rnDeriv_eq_rnDeriv_measure`; `LipschitzWith.hausdorffMeasure_image_le`, instance `isAddHaarMeasure_hausdorffMeasure`;
+`ae_le_of_forall_setLIntegral_le_of_sigmaFinite`; `Measure.withDensity_rnDeriv_le`, `Measure.absolutelyContinuous_of_le`; `LocallyBoundedVariationOn.ae_differentiableWithinAt`;
+`ContDiffBump.convolution_tendsto_right`; `ENNReal.lintegral_mul_le_Lp_mul_Lq`, `ConvexOn.map_integral_le`, `MemLp.exists_hasCompactSupport_eLpNorm_sub_le`,
+`hasFDerivAt_integral_of_dominated_of_fderiv_le`, `measurePreserving_add_right`, `Measure.pi_map_piCongrLeft`, `Measurable.lintegral_prod_right'`, `Measure.measurable_of_measurable_coe`, `Real.add_one_le_exp`.
+Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's integral inequality (see LIMIT.md), monotonicity of `rnDeriv` under `≤` (derived from the lemma above), the bi-Lipschitz flow of a Lipschitz ODE (backward uniqueness; item O2 of `Infra/ODE`).

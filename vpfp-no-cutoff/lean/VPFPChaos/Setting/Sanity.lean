@@ -4,6 +4,7 @@ public import VPFPChaos.Setting.MainStatement
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.OnePath
 public import VPFPChaos.Infra.ODE.RegKernel
+public import VPFPChaos.Infra.ODE.Measurability
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -20,11 +21,10 @@ public import Mathlib.Analysis.Normed.Group.Basic
 Decision C10 of `harness/DECISIONS.md`: every default value of a definition (`sSup`/`⨆`,
 `toReal`, Bochner integral, `tvDist`, `klDiv`, `Classical.choose`, `if`, `Measure.map` of a
 non-measurable map) is shown harmless here, and the basic facts used by the statement are
-checked. Each statement below is either proved, or stated with `sorry` and listed in the report.
-This file is the only one that may contain `sorry`.
+checked. Every statement below is proved.
 
-Sorried lemmas (not yet proved):
-* `pathMap_aemeasurable`: a.e. measurability of the path map (the default of `Measure.map`).
+The deepest one is `pathMap_aemeasurable`, a.e. measurability of the path map (the default of
+`Measure.map`).
 
 The probability property of `particleLaw` and `onePathLaw` is proved from these two
 measurability lemmas.
@@ -137,14 +137,14 @@ theorem pathMap_allCem_iff (I : Interaction) {N : ℕ} (hN : 0 < N) (T : ℝ≥0
 essential sanity fact for `particleLaw`: in this Mathlib version, `Measure.map f μ` for a map
 that is not a.e. measurable is the Dirac mass at an arbitrary point (`Classical.ofNonempty`),
 which is a probability measure. So the statement "is a probability measure" holds for junk, and
-only this lemma shows that `particleLaw` is the genuine image law. Sorried: measurability follows
-from the continuous dependence of the solution on `(z0, w)` on the open sets `{T < lifetime}`
-(Gronwall, with uniqueness), and from the cemetery map on the complement. -/
+only this lemma shows that `particleLaw` is the genuine image law. Measurability follows
+from the regularised system (`Infra/ODE/Measurability.lean`): the path map is a countable
+piecewise limit of continuous maps on the sets where the solution is strictly separated. -/
 theorem pathMap_aemeasurable (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : Measure (Config N))
     [IsProbabilityMeasure μ] (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W) :
     AEMeasurable (fun p : Config N × (Fin N → C(ℝ≥0, Pos)) => pathMap I T p.1 p.2)
-      (μ.prod (Measure.pi fun _ : Fin N => W)) := by
-  sorry
+      (μ.prod (Measure.pi fun _ : Fin N => W)) :=
+  pathMap_aemeasurable_of I T μ W hW
 
 /-- The law of the `N` particle paths is a probability measure (by the instance for pushforward
 measures; the genuine content is `pathMap_aemeasurable`). -/

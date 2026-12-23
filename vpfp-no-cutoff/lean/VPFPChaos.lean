@@ -19,6 +19,7 @@ public import VPFPChaos.Infra.Matching.SignComparison
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.Field
 public import VPFPChaos.Infra.ODE.LocalExistence
+public import VPFPChaos.Infra.ODE.Measurability
 public import VPFPChaos.Infra.ODE.OnePath
 public import VPFPChaos.Infra.ODE.RegFlow
 public import VPFPChaos.Infra.ODE.RegKernel
