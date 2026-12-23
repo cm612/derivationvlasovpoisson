@@ -432,3 +432,6 @@ To prove both at once, the section 4 chain (`Long/S4Pair`) is now stated for an 
 * New file `S4Pair/CapCentreDiff.lean`; `cap_centre_differentiable_long` is proved.
 * The files `S7Fluct/Correction{Centre,PairTotal,RowMeas,RowShell,Rows}.lean` (direct estimates for the
   adjoint observable) are kept, with the environment `.score`; the proof does not need them.
+
+The proof of `int_R_small` is in `S4Pair/ShortAverageProof.lean` (it needs modules which import
+`ShortAverage.lean`); its statement is unchanged.
