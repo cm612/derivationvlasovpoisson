@@ -1,5 +1,17 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: volume preservation and path reversal (this commit; merged main 5151729)
+
+**PROVED:** `VPFPChaos/Forward/Liouville.lean`, `Phi_measurePreserving` and `Phi_reverse` (F2a/b). Both statements unchanged, no new assumptions. For volume preservation, subtract the primitive of the velocity noise increment from the position slot of the split deterministic ODE. The resulting Hamiltonian flow has the time-dependent force evaluated at translated positions. Global Lipschitz continuity and the existing Part A Lie–Trotter Liouville theorem apply; conjugation by the split equivalence and translation preserve volume. For reversal, the reversed noise increment is exactly the difference between the forward increments at the terminal and reversed times. Reverse the shifted ODE on the closed interval; the initial state is the flipped terminal state and Gronwall gives equality on the interval. No requirement that the initial noise value be zero. No differentiating the flow, sorry, or heartbeat override.
+
+Direct Lean check passed; canonical target build passed (6716 jobs); targeted Part A dependency build passed (5842 jobs), with no edits to Part A.
+```
+'VPFPChaos.Phi_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** `Phi_cell_invariant` (Unfold.lean), with periodic equivariance.
+
 ## 2026-12-23 — dot W1: killed semigroup and convex cutoff (this commit)
 
 **PROVED:** `VPFPChaos/Forward/Semigroup.lean`, `Pk_props` (F1), `exists_cutoff` (F6); exact blueprint statements, no new hypotheses. Public helper `Pk_integrand_continuous_noise` establishes continuity in the noise for continuous input and killing rate, useful in duality. The uniform spatial Lipschitz constant is `(Lψ + B*j*Lη*t) * exp((1+L)*t)`. Joint continuity uses a clamped regularised path on a compact time interval, its continuous parametric primitive, then dominated convergence on the product Wiener probability. The cutoff is the primitive of `smoothTransition ((y-δ)/δ)`, so `φ'∈[0,1]`, `φ''≥0`, `φ=0` on `y≤δ` and `y-2δ≤φ(y)≤y` for nonnegative arguments. No statement modification, approximation of the flow derivative, sorry, or heartbeat override.
