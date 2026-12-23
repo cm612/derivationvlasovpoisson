@@ -12,3 +12,4 @@
 | S2 `referenceFlow_exists` | flow of the characteristics on the padded window, transport of the law | `Infra/Flow/Reference.lean` | PROVED (dot W1), checked, standard axioms; **no open statement left in `Infra/Flow.lean`** |
 | STRESS D5, D7 | `correction_primitive_facts`, `chord_slack` | `Stress/{CorrectionPrimitiveProof,ChordSlackProof,Correction}.lean` | PROVED (haikuC25), standard axioms |
 | LONG G3 | `affine_green_error`, `green_neumann` | `Long/{AffineGreenProof,GreenNeumannProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
+| STEP (geometry) | `component_geometry` | `Step/Geometry.lean` | PROVED (haikuC26), standard axioms |
