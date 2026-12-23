@@ -239,3 +239,10 @@ No new statement batch will be submitted before the open review corrections are 
 - Checks: full `lake build RieszChaos` succeeds (6861 jobs). The R1 dependency overlay also passes. There are 55 remaining direct `sorry` nodes; no R2 work was started.
 - open — R2 process/zero-density repairs and the independent lemmas assigned to free provers.
 - R1 commit: `be1303a`. STOP 1 for review.
+
+## 2026-12-23 — R1-fix 1: finite Schur bounds
+
+- done — `IsSchurKernel.row` and `.column` now use `C : ℝ≥0`, so `C = ⊤` no longer trivialises the structure (`c077a7c`).
+- done — Added a compiled non-example: the constant-one kernel under `Measure.count` does not satisfy `IsSchurKernel`, since its row lintegral is `⊤`.
+- Search report: only the two Schur fields used the `∃ C : ℝ≥0∞` pattern. No other real-integral bound lacking an integrability hypothesis was found; remaining real constants occur in pointwise or asymptotic bounds.
+- Check: `lake build RieszChaos.Setting.Linearised` succeeds (6280 jobs). R1-fix 2–4 follow next; R2 has not been started.
