@@ -50,3 +50,4 @@
 | FORWARD F0 | definitions of the regularised flow, reversed noise, killed semigroup (dot W1) | `Forward/Defs.lean` | done |
 | ENDGAME E5 (part) | `gronwall_source`, `exponents` (dot W2) | `Endgame/Arith.lean` | PROVED, standard axioms |
 | ENDGAME E4 (part) | `deleted_columns` (dot W2) | `Endgame/Columns.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (top) | `hier_weak_ineq_top` (weak inequality for `k = N`; added `2 ≤ N`, `0 ≤ M`) | `Hierarchy/WeakTop.lean` | PROVED, standard axioms |
