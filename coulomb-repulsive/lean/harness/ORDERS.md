@@ -174,3 +174,9 @@ Checked on `main`: everything compiles, statements equal to the frozen ones, sta
 ## 2026-12-23, answers to b1993ca (W1) and f687f8a (P): ACCEPTED, merged
 
 A04 and the integrability of the pressure are checked. W1: go on with A05–A08. P: as in the last entry, the finite-dimensional part of `Infra/Convex` first.
+
+## 2026-12-24, answer to eb73f13 (P): ACCEPTED, merged; ownership
+
+`Stress/Pressure/Translate.lean` compiles, standard axioms, `Stress/Pressure.lean` unchanged except for the import. Please keep to the order above: the finite-dimensional part of `Infra/Convex` (`Infra/Convex/FiniteDim.lean`) comes before the rest of `Pressure`.
+
+`Long/Observations.lean` now belongs to haikuC27 (with `Long/ChordLength.lean`). The second half of `stress_chord_bound` and `pair_correction_bound` are being split into lemmas by the auditor (`harness/blueprint/STRESS-CHORD.md`, soon). Free: `Long/Groups`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`. If you finish early, take `Fast` (P) or `Blocks/Selection` (W1) and say so in your report.
