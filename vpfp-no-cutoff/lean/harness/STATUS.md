@@ -16,6 +16,6 @@
 | Girsanov G9-G11 | main theorem, entropy of the comparison paths | plan `harness/blueprint/GIRSANOV.md` | in progress |
 | Dynkin D4 | Brownian maximal bound (`wiener_osc_tail_uniform`, `wiener_osc_moment`) | `Infra/Wiener/MaxBound.lean` | PROVED, standard axioms |
 | `prop:weights`, `eq:dual` | hierarchy before the first exit | plan `harness/blueprint/HIERARCHY.md` | planned, corrections being entered |
-| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral open |
+| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral and `angular_holds : AngularStatement` PROVED, standard axioms |
 | Limit equation, group K | `K` Borel, periodic, `|K| ≲ d^{-2}`, `|DK| ≲ d^{-3}`, exact near integral over the cell, both geometries | `Limit/Kernel.lean` | PROVED, standard axioms |
 | Limit equation, groups G, N, D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | N in progress |
