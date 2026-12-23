@@ -1,0 +1,26 @@
+import RepulsiveChaos
+
+open MeasureTheory ProbabilityTheory
+
+-- Actual pinned signatures for D2a proof writers.
+#check CoulombCutoff.exists_global_solution
+#check CoulombCutoff.IsSolOn.eq_of_lt
+#check CoulombCutoff.hamFlow_measurePreserving
+#check CoulombCutoff.splitCLM
+#check CoulombCutoff.map_withDensity_of_measurePreserving
+#check CoulombCutoff.initialLaw_eq_withDensity
+#check CoulombCutoff.productLaw_eq_pi
+#check CoulombCutoff.glz_undecoupled_moment
+#check LipschitzWith.ae_differentiableAt
+#check MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+#check MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero
+#check MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv
+#check MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul
+#check MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul
+#check Besicovitch.ae_tendsto_measure_inter_div
+#check EuclideanSpace.single
+#check LinearMap.det
+#check Matrix.det
+#check lintegral_liminf_le
+#check Real.rpow_add
+#check Real.rpow_mul

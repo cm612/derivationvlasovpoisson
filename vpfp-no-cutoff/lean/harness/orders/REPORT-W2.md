@@ -1,5 +1,32 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 8e395a5
+
+- **PROVED** `Occupation/GradientBound.lean`: `occ_gradient_star_bound`,
+  the second weighted bound in `OccStar`, with both signs and for
+  every fixed positive width multiplier and amplitude.
+- The inner velocity derivatives are explicit. For the outer
+  derivative the available angular estimate with exponent `7/8`
+  suffices: the soft reciprocal adds `1/16`, so the spatial
+  exponent after transverse integration is `754/255 < 3`.
+- `#print axioms` for the combined bound, its inner and outer
+  integrals, and both pointwise gradient bounds returned
+  `[propext, Classical.choice, Quot.sound]`. No raised heartbeat
+  limit. The generator bound, `occStar_holds`, and torus potential
+  existence remain **OPEN**.
+
+## 2026-12-23 — proof commit 4205d0c
+
+- **PROVED** `Endgame/Columns.lean`: `force_decomposition'`.
+  Team A's `K_neg` in `Setting/Oddness.lean` gives equal norms for
+  reversed far-kernel entries, including both zero entries below the
+  cutoff. The existing row assumption therefore supplies the column
+  assumption with the same constant.
+- This discharges the deferred column input, retaining only the
+  already approved `0 < D` and `0 ≤ b` additions to the original
+  blueprint. `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+  No raised heartbeat limit.
+
 ## 2026-12-23 — proof commit 6c45ffa
 
 - **PROVED** `VPFPChaos/Occupation/ValueBound.lean`:

@@ -1,5 +1,43 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: weak backward equation (this commit; merged main 93bc619)
+
+**PROVED:** `Forward/PkWeak.lean`, `Pk_weak` (F4), exact statement of the blueprint, including arbitrary signed bounded measurable periodic η. No additional hypotheses. First prove that the smooth periodic tests with compact velocity support have bounded derivatives through order three and bounded generator; use the velocity reflection identity `genAdj_eq_genReg_flip`. A regularised process is a stopped system at the first velocity-bound hit, without any separation requirement: the separation hypothesis in Glue.O4 is unused, so the local variant `stoppedSys_of_regProcess_no_sep` retains its proof verbatim except for removing that hypothesis. `isRegProcess_regSol` exposes the explicit witness from O1; `killRate_state` gives the adapted clock for arbitrary nonnegative bounded measurable state killing. Remove the velocity stop by dominated convergence: each continuous path is eventually live through the entire fixed interval, and compact velocity support bounds the generator independently of the stop level. Duality identifies pairings with expectations under the finite initial law `ψ dy|domain` and Wiener noise, then Fubini gives the weak identity. Finally shift η by a bound B, apply the nonnegative rate result, and remove the shift with the integrating factor exp(j B r); the scalar primitive is absolutely continuous, so this step handles merely measurable η.
+
+Direct Lean check passed (autoImplicit=false, relaxedAutoImplicit=false); canonical `lake build VPFPChaos.Forward.PkWeak` passed (6922 jobs). No sorry, forbidden declarations, heartbeat override, or edits outside owned files. Axiom checks:
+```
+'VPFPChaos.Pk_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_weak_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.regProcess_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genAdj_eq_genReg_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genReg_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Dynkin.isRegProcess_regSol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Dynkin.stoppedSys_of_regProcess_no_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Dynkin.killRate_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_pair_eq_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_integrable_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** F9–F11, final assembly in `Dominate.lean`. The exact `survLaw` and `wrapConfig` definitions are in the Endgame blueprint, not yet present in main's library. I will use the exact blueprint definitions in Forward's assembly if they have not appeared by then; please import them rather than duplicate. The proof will account for the a.e. zero-start property of Wiener paths and the measurable survival-event/path-map construction.
+
+
+## 2026-12-23 — dot W1: killed semigroup duality (this commit; merged main a7fe396)
+
+**PROVED:** `Forward/Duality.lean`, `duality` (F3), with the chief's explicitly approved periodicity hypothesis `hηp : IsPeriodicConfig I.geom N η` and otherwise unchanged statement. No positivity assumptions on η, ψ, χ, or j. The pathwise identity uses `Phi_reverse`, reversal of the primitive of the killing rate, and `Phi_cell_invariant`; Fubini is justified by joint measurability and integrability. The bound for the exponential factor is `exp (|j|*Bη*r)`. On the cell, composition of a bounded velocity-supported integrable test with the flow is integrable: in whole space by volume preservation, on the torus by the bounded initial position and a velocity bound from the regularised path equation. `wiener_rev` transfers the noise integral to the original Wiener law. The new public measurability and integrability helpers are intended for `Pk_weak` and final assembly.
+
+Direct Lean check passed; canonical target build passed (6906 jobs).
+```
+'VPFPChaos.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_cell_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_measurable_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_cost_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_weight_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No sorry, or heartbeat override.
+
+**OPEN:** `Pk_weak`. Note that the blueprint permits signed bounded η and the existing `KillRate` requires nonnegative killing. Plan to prove the nonnegative case using the stopped Dynkin theorem and then shift η by a constant and recover the signed case by the integrating factor. No additional sign assumption on the final theorem.
+
 ## 2026-12-23 — dot W1: killing outside the safe region (this commit; base main e23cc1d)
 
 **PROVED:** `Forward/SmallOff.lean`, `Pk_small_off` (F7) and `Phi_eq_solAt` (F8), exact blueprint statements; public `solAt_eq_solOf` consistency helper. `solAt` was not in the library, so it is defined exactly as prescribed in the STOPS blueprint, with the initial configuration as the junk value after the lifetime. **Coordination:** Team A can import this definition from `Forward/SmallOff.lean` instead of duplicating it in Stops.

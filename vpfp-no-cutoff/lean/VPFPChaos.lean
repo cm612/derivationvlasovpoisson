@@ -7,8 +7,10 @@ public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
+public import VPFPChaos.Forward.Duality
 public import VPFPChaos.Forward.Liouville
 public import VPFPChaos.Forward.Mollify
+public import VPFPChaos.Forward.PkWeak
 public import VPFPChaos.Forward.Semigroup
 public import VPFPChaos.Forward.SmallOff
 public import VPFPChaos.Forward.Unfold
@@ -31,6 +33,7 @@ public import VPFPChaos.Hierarchy.InitMarg
 public import VPFPChaos.Hierarchy.InitialBound
 public import VPFPChaos.Hierarchy.InitialDens
 public import VPFPChaos.Hierarchy.InitialY
+public import VPFPChaos.Hierarchy.JointDensity
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
@@ -39,6 +42,7 @@ public import VPFPChaos.Hierarchy.Stop
 public import VPFPChaos.Hierarchy.WeakHier
 public import VPFPChaos.Hierarchy.WeakTop
 public import VPFPChaos.Hierarchy.Weight
+public import VPFPChaos.Hierarchy.WeightReg
 public import VPFPChaos.Hierarchy.YnormLemmas
 public import VPFPChaos.Infra.Dynkin.Formula
 public import VPFPChaos.Infra.Dynkin.FormulaBase
@@ -101,6 +105,7 @@ public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
 public import VPFPChaos.Limit.KernelLemma
 public import VPFPChaos.Limit.Linear
+public import VPFPChaos.Limit.LipBound
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
@@ -108,6 +113,8 @@ public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.TransBound
 public import VPFPChaos.Limit.Translate
+public import VPFPChaos.Limit.WeakCont
+public import VPFPChaos.Occupation.GradientBound
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Occupation.ValueBound
 public import VPFPChaos.Setting.Basic
@@ -128,3 +135,4 @@ public import VPFPChaos.Stops.AngularDefs
 public import VPFPChaos.Stops.AngularDeriv
 public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
+public import VPFPChaos.Stops.Defs
