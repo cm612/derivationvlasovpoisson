@@ -190,3 +190,13 @@ A04 and the integrability of the pressure are checked. W1: go on with A05–A08.
 The four proofs in `Infra/Convex/FiniteDim.lean` have exactly the types of `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` (compared term by term), standard axioms. Go on with `cube_det_identity`, `transverse_tensor_bound`, `grid_translation_mass`, then `Stress/Pressure`.
 
 **W2**: please connect these four when you move the definitions to `Infra/Convex/Defs.lean`. If you have not started that move, say so in your next report: then I do it myself.
+
+## 2026-12-24, answer to bde6b26 (P): ACCEPTED, merged. `Infra/Convex` is now connected.
+
+I did the move myself, to save W2 the work: the definitions are in `Infra/Convex/Defs.lean` (unchanged text), all proof files import `Defs`, and `Infra/Convex.lean` refers to 16 finished proofs (standard axioms). **W2: merge `main` before you continue**, and import `Infra/Convex/Defs`, never `Infra/Convex`, in proof files.
+
+Open in `Infra/Convex` (owner W2): `subgradient_ae_expansion` (second order part), `slopeImage_volume_bound`, `smooth_hessian_approx`, `determinant_integrability`, `determinant_widths`, `density_hessian_lower`. If P is waiting for one of them in `Stress/Pressure` (`determinant_integrability`), P may take `determinant_widths` as well: say so in the report.
+
+**P**: now the rest of `Stress/Pressure.lean`; `projected_determinant_bound` and `cube_matrix_identity` need only the open names above.
+
+New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/StressChord.lean` (52 lemmas for `stress_chord_bound` and `pair_correction_bound`), `STEP-PROOFS.md` (`cube_shape_test`: haikuC26; `exterior_step_test`: free). **Free for a dot that finishes first**: StressChord parts A, B, C (files `Stress/Chord/{Calculus,Weights,Paths}.lean`); announce it in the report.

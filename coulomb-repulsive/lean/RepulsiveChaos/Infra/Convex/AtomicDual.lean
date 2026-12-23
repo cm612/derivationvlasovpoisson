@@ -1,6 +1,6 @@
 module
 
-public import RepulsiveChaos.Infra.Convex
+public import RepulsiveChaos.Infra.Convex.Defs
 import Mathlib.Topology.Order.Lattice
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Measure.OpenPos

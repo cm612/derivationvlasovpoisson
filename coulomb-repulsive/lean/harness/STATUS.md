@@ -30,3 +30,4 @@
 | A05 (part) | regularity of flow and score, rows of the middle kernel | `Likelihood/Outer/{Regularity,MiddleKernel}.lean` | PROVED (dot W1), standard axioms |
 | X4, X5 (part) | `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` | `Infra/Convex/FiniteDim.lean` | PROVED (dot P), standard axioms; to be connected with `Infra/Convex.lean` |
 | D-LIK identity | `likelihood_identity`: the likelihood ratio along good paths, its derivative and a priori bounds | `Likelihood/{IdentityProof,Identity}.lean` | PROVED (haikuC26), standard axioms; `Identity.lean` is closed |
+| X1–X5 | `Infra/Convex.lean` connected with its proofs: 16 of 22 closed | `Infra/Convex/*.lean` | standard axioms (W2, P); open: six names, see ORDERS |

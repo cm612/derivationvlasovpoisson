@@ -1,6 +1,6 @@
 module
 
-public import RepulsiveChaos.Infra.Convex
+public import RepulsiveChaos.Infra.Convex.Defs
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.Metrizable.ContinuousMap

@@ -1,5 +1,8 @@
 module
-public import RepulsiveChaos.Setting.Basic
+public import RepulsiveChaos.Infra.Convex.Defs
+public import RepulsiveChaos.Infra.Convex.FiniteDim
+public import RepulsiveChaos.Infra.Convex.DensitySupport
+public import RepulsiveChaos.Infra.Convex.ProxExpansion
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -7,7 +10,8 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! # X1–X5: finite-site transport and determinant pressure.
-All transport/volume statements below are OPEN proof nodes, not assumptions of Part D.
+The definitions are in `Infra/Convex/Defs.lean`, the proofs in `Infra/Convex/*.lean`. A statement with `sorry` is an open
+proof node, not an assumption of Part D.
 -/
 
 @[expose] public section
@@ -15,23 +19,12 @@ namespace RepulsiveChaos
 open MeasureTheory Set Filter
 open scoped ENNReal Topology
 
-abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
-
-def ConvexLip {d : ℕ} (φ : Space d → ℝ) : Prop :=
-  ConvexOn ℝ univ φ ∧ LipschitzWith 1 φ
-
-def supportSlopes {d : ℕ} (φ : Space d → ℝ) (x : Space d) : Set (Space d) :=
-  {ξ | ∀ y, φ x + inner ℝ ξ (y-x) ≤ φ y}
-
-def slopeImage {d : ℕ} (φ : Space d → ℝ) (S : Set (Space d)) : Set (Space d) :=
-  ⋃ x ∈ S, supportSlopes φ x
-
 /-- X1: subgradients of finite convex Lip1 functions. -/
 theorem supportSlopes_compact {d : ℕ} {φ : Space d → ℝ}
     (hφ : ConvexLip φ) (x : Space d) :
     (supportSlopes φ x).Nonempty ∧ IsCompact (supportSlopes φ x) ∧
-      supportSlopes φ x ⊆ Metric.closedBall 0 1 := by
-  sorry
+      supportSlopes φ x ⊆ Metric.closedBall 0 1 :=
+  ConvexProof.supportSlopes_compact hφ x
 
 /-- X1: allocation of atomic masses by a finite-site convex potential.
 Repeated sites are allowed (merge their weights); no optimal-transport assumption. -/
@@ -40,14 +33,14 @@ theorem atomic_support_volume {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n)
     (ha : ∀ i, 0 ≤ a i) (hm : ∑ i, a i = 1) :
     ∃ φ : Space d → ℝ, ConvexLip φ ∧
       ∀ i, ENNReal.ofReal (a i) * volume (Metric.closedBall (0 : Space d) 1) ≤
-        volume (supportSlopes φ (z i)) := by
-  sorry
+        volume (supportSlopes φ (z i)) :=
+  ConvexProof.atomic_support_volume hd hn z a ha hm
 
 /-- X2: compact subgradient image and closed graph under local uniform convergence. -/
 theorem slopeImage_compact {d : ℕ} {φ : Space d → ℝ} (hφ : ConvexLip φ)
     {S : Set (Space d)} (hS : IsCompact S) :
-    IsCompact (slopeImage φ S) := by
-  sorry
+    IsCompact (slopeImage φ S) :=
+  ConvexProof.slopeImage_compact hφ hS
 
 /-- X2: approximate a density by atoms using X1 and pass to local uniform limits.
 Exact lower mass bound on every closed ball, no transport theorem assumed. -/
@@ -58,19 +51,15 @@ theorem density_support_volume {d : ℕ} (hd : 1 ≤ d) (g : Space d → ℝ)
     ∃ φ : Space d → ℝ, ConvexLip φ ∧ ∀ x r, 0 < r →
       volume (Metric.closedBall (0 : Space d) 1) *
         ENNReal.ofReal ((∫ y in Metric.ball x r, g y) / (∫ y, g y)) ≤
-      volume (slopeImage φ (Metric.closedBall x r)) := by
-  sorry
+      volume (slopeImage φ (Metric.closedBall x r)) :=
+  ConvexProof.density_support_volume hd g hg hg0 hgi hgb hgc hm
 
 /-- X3: proximal map exists uniquely and is 1-Lipschitz. -/
 theorem prox_exists {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ) :
     ∃ P : Space d → Space d, LipschitzWith 1 P ∧
       ∀ y, y - P y ∈ supportSlopes φ (P y) ∧
-        ∀ x, y-x ∈ supportSlopes φ x → x = P y := by
-  sorry
-
-def SelfAdjointNonneg {d : ℕ} (L : Space d →L[ℝ] Space d) : Prop :=
-  (∀ x y, inner ℝ (L x) y = inner ℝ x (L y)) ∧
-  ∀ x, 0 ≤ inner ℝ (L x) x
+        ∀ x, y-x ∈ supportSlopes φ x → x = P y :=
+  ConvexProof.prox_exists φ hφ
 
 /-- X3: at almost every x all nearby subgradients admit the same first order approximation,
 not merely a default fderiv at nondifferentiable points. -/
@@ -95,24 +84,6 @@ theorem slopeImage_volume_bound {d : ℕ} (φ : Space d → ℝ) (x ξ : Space d
         ENNReal.ofReal (|LinearMap.det L.toLinearMap| + ε) *
           volume (Metric.closedBall (0 : Space d) r) := by
   sorry
-
-noncomputable def mapMatrix {d : ℕ} (L : Space d →L[ℝ] Space d) : Matrix (Fin d) (Fin d) ℝ :=
-  fun i j => (L (EuclideanSpace.single j 1)) i
-
-noncomputable def hessianMatrix {d : ℕ} (φ : Space d → ℝ) (x : Space d) :
-    Matrix (Fin d) (Fin d) ℝ :=
-  mapMatrix (fderiv ℝ (gradient φ) x)
-
-def PSD {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ) : Prop :=
-  (∀ i j, M i j = M j i) ∧
-  ∀ x : Space d, 0 ≤ ∑ i, ∑ j, x i * M i j * x j
-
-noncomputable def pairTrace {d : ℕ} (M A : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
-  ∑ i, ∑ j, M i j * A j i
-
-def AdmissibleTest {d : ℕ} (φ : Space d → ℝ) : Prop :=
-  ConvexLip φ ∧ ContDiff ℝ (⊤ : ℕ∞) φ ∧
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ x, ‖fderiv ℝ (gradient φ) x‖ ≤ B
 
 /-- X4: smooth convex approximants; a.e. Hessian limit from X3's expansion. -/
 theorem smooth_hessian_approx {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ) :
@@ -144,14 +115,8 @@ theorem determinant_integrability (d : ℕ) (hd : 1 ≤ d) :
 /-- X5: superadditivity in dimension d+1. -/
 theorem determinant_superadditive {d : ℕ} (hd : 1 ≤ d)
     (M A : Matrix (Fin (d+1)) (Fin (d+1)) ℝ) (hM : PSD M) (hA : PSD A) :
-    M.det^(1/(d:ℝ)) + A.det^(1/(d:ℝ)) ≤ (M+A).det^(1/(d:ℝ)) := by
-  sorry
-
-noncomputable def outerMatrix {d : ℕ} (x : Space d) : Matrix (Fin d) (Fin d) ℝ :=
-  fun i j => x i * x j
-
-noncomputable def spaceTimeVector {d : ℕ} (t : ℝ) (x : Space d) : Space (d+1) :=
-  ∑ i : Fin (d+1), EuclideanSpace.single i (Fin.cases t (fun j => x j) i)
+    M.det^(1/(d:ℝ)) + A.det^(1/(d:ℝ)) ≤ (M+A).det^(1/(d:ℝ)) :=
+  determinant_superadditive_proof hd M A hM hA
 
 /-- X5: determinant Schur complement identity, including explicit positive m. -/
 theorem cube_det_identity {d m : ℕ} (hm : 1 ≤ m) (V : Fin m → Space d)
@@ -161,17 +126,15 @@ theorem cube_det_identity {d m : ℕ} (hm : 1 ≤ m) (V : Fin m → Space d)
         Matrix.of (fun (i j : Fin (d+1)) => Fin.cases (0 : ℝ) (fun a =>
           Fin.cases (0 : ℝ) (fun b => S a b) j) i)) =
     (m : ℝ) * Matrix.det
-      ((m : ℝ)⁻¹ • (∑ i, ∑ j ∈ Finset.Ioi i, outerMatrix (V i-V j)) + S) := by
-  sorry
+      ((m : ℝ)⁻¹ • (∑ i, ∑ j ∈ Finset.Ioi i, outerMatrix (V i-V j)) + S) :=
+  cube_det_identity_proof hm V S
 
 /-- X5: the mixed two-dimensional minors sum in three dimensions. -/
 theorem mixed_plane_minors (A S : Matrix (Fin 3) (Fin 3) ℝ) (hA : PSD A) (hS : PSD S) :
     (∑ i : Fin 3, ∑ j ∈ Finset.Ioi i,
       (A i i * S j j + S i i * A j j - A i j*S j i-S i j*A j i)) =
-      (∑ i, A i i) * (∑ j, S j j) - pairTrace A S := by
-  sorry
-
-noncomputable def sineAngle (v w : Space 3) : ℝ := Real.sqrt (1-(inner ℝ v w)^2)
+      (∑ i, A i i) * (∑ j, S j j) - pairTrace A S :=
+  mixed_plane_minors_proof A S hA hS
 
 /-- X5: weighted cross terms controlled by stress mixture. -/
 theorem transverse_tensor_bound {m : ℕ} (v n : Fin m → Space 3)
@@ -179,11 +142,8 @@ theorem transverse_tensor_bound {m : ℕ} (v n : Fin m → Space 3)
     let A := ∑ i, outerMatrix (v i)
     let S := ∑ i, a i • outerMatrix (n i)
     (∑ i, Real.sqrt (a i) * ‖v i - (inner ℝ (v i) (n i)) • n i‖) ≤
-      Real.sqrt 6 * Real.sqrt ((∑ i, A i i)*(∑ j, S j j)-pairTrace A S) := by
-  sorry
-
-noncomputable def width {d : ℕ} (K : Set (Space d)) (y : Space d) : ℝ :=
-  sSup {r | ∃ ξ ∈ K, ∃ ζ ∈ K, r = inner ℝ (ξ-ζ) y}
+      Real.sqrt 6 * Real.sqrt ((∑ i, A i i)*(∑ j, S j j)-pairTrace A S) :=
+  transverse_tensor_bound_proof v n a ha hn
 
 /-- X5: determinant times volume bounded by widths along the rows. -/
 theorem determinant_widths {d : ℕ} (K : Set (Space d)) (hK : IsCompact K)
@@ -197,11 +157,8 @@ theorem rankOne_sine (v w : Space 3) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
     (∀ u : Space 3, ‖(inner ℝ v u) • v - (inner ℝ w u) • w‖ ≤
       sineAngle v w * ‖u‖) ∧
     (∃ u : Space 3, ‖u‖ = 1 ∧
-      ‖(inner ℝ v u) • v - (inner ℝ w u) • w‖ = sineAngle v w) := by
-  sorry
-
-noncomputable def cubeIndex (R : ℝ) (offset x : Space 3) : Fin 3 → ℤ :=
-  fun i => Int.floor ((x i - offset i)/R)
+      ‖(inner ℝ v u) • v - (inner ℝ w u) • w‖ = sineAngle v w) :=
+  rankOne_sine_proof v w hv hw
 
 /-- X5: uniform translation of a physical cube grid puts a small cluster in one cube. -/
 theorem grid_translation_mass (R : ℝ) (hR : 0 < R) (m : ℕ) (hm : 1 ≤ m)
@@ -209,27 +166,15 @@ theorem grid_translation_mass (R : ℝ) (hR : 0 < R) (m : ℕ) (hm : 1 ≤ m)
     (hdiam : ∀ i j, ‖x i - x j‖ ≤ R/4) :
     volume {y : Space 3 | (∀ i, 0 ≤ y i ∧ y i < R) ∧
       ∀ i j, cubeIndex R y (x i) = cubeIndex R y (x j)} ≥
-      ENNReal.ofReal (R^3/4) := by
-  sorry
-
-/-- X1: finite-site dual functional with positive weights.
-    For n=0 it is never used; all statements require n≥1. -/
-noncomputable def atomicDual {d n : ℕ} (z : Fin n → Space d) (a b : Fin n → ℝ) : ℝ :=
-  (∫ v in Metric.closedBall (0 : Space d) 1,
-    sSup (Set.range (fun i : Fin n => inner ℝ (z i) v-b i))) /
-    (volume (Metric.closedBall (0 : Space d) 1)).toReal + ∑ i, a i * b i
-
-def winningCell {d n : ℕ} (z : Fin n → Space d) (b : Fin n → ℝ) (i : Fin n) :
-    Set (Space d) :=
-  {v | v ∈ Metric.closedBall (0 : Space d) 1 ∧
-    ∀ j, inner ℝ (z j) v-b j ≤ inner ℝ (z i) v-b i}
+      ENNReal.ofReal (R^3/4) :=
+  grid_translation_mass_proof R hR m hm x hdiam
 
 /-- X1: coercivity modulo adding constants, hence a minimizer. -/
 theorem atomicDual_minimizer {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n)
     (z : Fin n → Space d) (a : Fin n → ℝ) (ha : ∀ i, 0 < a i)
     (hm : ∑ i, a i = 1) :
-    ∃ b : Fin n → ℝ, ∀ b', atomicDual z a b ≤ atomicDual z a b' := by
-  sorry
+    ∃ b : Fin n → ℝ, ∀ b', atomicDual z a b ≤ atomicDual z a b' :=
+  ConvexProof.atomicDual_minimizer hd hn z a ha hm
 
 /-- X1: variation at a minimizer; distinct sites ensure null ties.
 atomicDual_minimizer supplies b. -/
@@ -238,8 +183,8 @@ theorem winningCell_mass {d n : ℕ} (hd : 1 ≤ d) (hn : 1 ≤ n)
     (ha : ∀ i, 0 < a i) (hm : ∑ i, a i = 1)
     (hb : ∀ b', atomicDual z a b ≤ atomicDual z a b') :
     ∀ i, volume (winningCell z b i) =
-      ENNReal.ofReal (a i) * volume (Metric.closedBall (0 : Space d) 1) := by
-  sorry
+      ENNReal.ofReal (a i) * volume (Metric.closedBall (0 : Space d) 1) :=
+  ConvexProof.winningCell_mass hd hn z hz a b ha hm hb
 
 /-- X2: compact slope-image upper semicontinuity under local uniform convergence. -/
 theorem slopeImage_limit {d : ℕ} (φn : ℕ → Space d → ℝ) (φ : Space d → ℝ)
@@ -247,8 +192,8 @@ theorem slopeImage_limit {d : ℕ} (φn : ℕ → Space d → ℝ) (φ : Space d
     (hlim : ∀ R : ℝ, TendstoUniformlyOn φn φ atTop (Metric.closedBall 0 R))
     (S : Set (Space d)) (hS : IsCompact S) :
     ∀ ε > 0, ∀ᶠ n in atTop, ∀ ξ ∈ slopeImage (φn n) S,
-      ∃ ζ ∈ slopeImage φ S, ‖ξ-ζ‖ ≤ ε := by
-  sorry
+      ∃ ζ ∈ slopeImage φ S, ‖ξ-ζ‖ ≤ ε :=
+  ConvexProof.slopeImage_limit φn φ hn hφ hlim S hS
 
 /-- X3: bad proximal images null; prox_exists supplies P. -/
 theorem proximal_regular_ae {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ)
@@ -257,8 +202,8 @@ theorem proximal_regular_ae {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ
       ∀ x, y-x ∈ supportSlopes φ x → x = P y) :
     ∀ᵐ x ∂(volume : Measure (Space d)), ∃ ξ : Space d,
       supportSlopes φ x = {ξ} ∧ DifferentiableAt ℝ P (x+ξ) ∧
-      LinearMap.det (fderiv ℝ P (x+ξ)).toLinearMap ≠ 0 := by
-  sorry
+      LinearMap.det (fderiv ℝ P (x+ξ)).toLinearMap ≠ 0 :=
+  ConvexProof.proximal_regular_ae φ hφ P hP hprox
 
 /-- X3/X4: density-support lower bound (X2/density_support_volume) plus X3
 gives the required determinant of the actual a.e. Hessian. -/
@@ -281,7 +226,7 @@ theorem density_hessian_lower {d : ℕ} (hd : 1 ≤ d) (g : Space d → ℝ)
 /-- X4/X5: PSD trace arithmetic-geometric mean. -/
 theorem trace_det_amgm {d : ℕ} (hd : 1 ≤ d)
     (M A : Matrix (Fin d) (Fin d) ℝ) (hM : PSD M) (hA : PSD A) :
-    (d : ℝ) * (M.det * A.det) ^ (1/(d:ℝ)) ≤ pairTrace M A := by
-  sorry
+    (d : ℝ) * (M.det * A.det) ^ (1/(d:ℝ)) ≤ pairTrace M A :=
+  trace_det_amgm_proof hd M A hM hA
 
 end RepulsiveChaos

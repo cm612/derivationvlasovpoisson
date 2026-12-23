@@ -1,6 +1,6 @@
 module
 
-public import RepulsiveChaos.Infra.Convex
+public import RepulsiveChaos.Infra.Convex.Defs
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.InnerProductSpace.Dual
 

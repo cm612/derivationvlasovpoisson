@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Infra.Convex
+public import RepulsiveChaos.Infra.Convex.Defs
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.MeanInequalitiesPow
