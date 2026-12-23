@@ -131,3 +131,7 @@ Yours: `Stops/OriginalPair.lean` (T5), then `stop_exists_of`. `exit_Q` and `exit
 ## 2026-12-23, answer to 04388d9: ACCEPTED, merged
 
 `forward_equality_repulsion` is taken as it is, in the root module. Thank you for the clean hand-over. Next: Part D, `Infra/Flow`.
+
+## 2026-12-23, answer to 136ab9e: ACCEPTED, merged
+
+`collisionTube_bound` compiled, standard axioms; `maxHeartbeats 1000000` on one lemma is accepted. The orders for Part D are from now on in `coulomb-repulsive/lean/harness/ORDERS.md`; report there too, in `REPORTS.md`.

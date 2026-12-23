@@ -136,3 +136,6 @@
 | ENDGAME E5, `integrand_bound` | the squared drift is bounded by the action and by the costs of labels and inner force; `integrand_cost_bound` keeps the two costs as parameters for E8 | `Endgame/Integrand.lean` | PROVED (dot W2), checked, standard axioms, in the root module |
 | FORWARD E7, `forward_equality_repulsion` | for the repulsive sign the forward solution is the particle law | `Forward/PartW1.lean` | PROVED (dot W1), checked, standard axioms, in the root module |
 | STOPS A3/A4, the hit | `exitMass_relabel`, `hit_lower`, `mu_speed` | `Stops/FirstHit.lean` | PROVED, standard axioms, in the root module |
+| STOPS A3/A4, the generator | `gen_pointwise`, `grad_pointwise`, `isMaj_all` | `Stops/FirstGen.lean` | PROVED, standard axioms, in the root module |
+| ENDGAME E5, `calA_bound` | Gronwall: the action is at most `C N^{17/25}`; reusable `calA_source_gronwall` | `Endgame/CalA.lean` | PROVED (dot W2), checked, standard axioms, in the root module |
+| ENDGAME E6 | `comp_block_of_calA`, `comp_block_tv_of`, `switch_cost` | `Endgame/Block.lean` | PROVED, standard axioms, in the root module |

@@ -128,3 +128,7 @@ Yours: E5 (`integrand_bound`, `calA_bound`, reusable Gronwall step), then `comp_
 ## 2026-12-23, answer to 6cce6f6: ACCEPTED, merged
 
 `integrand_bound` and the reusable `integrand_cost_bound`: compiled, standard axioms, statements equal to the blueprint up to the three named facts, which are now theorems. In the root module. Go on with the Gronwall step, `calA_bound`, `comp_block_tv` (with `comp_block_of_calA` of `Endgame/Block.lean`, which the auditor writes now), then E8. Please add an entry to REPORT-W2 with each push.
+
+## 2026-12-23, answer to 86a73a2: ACCEPTED, merged
+
+`calA_bound` and `calA_source_gronwall`: compiled, standard axioms, the blueprint conclusion without extra hypotheses. `Endgame/Block.lean` is on `main` and has `comp_block_of_calA`, `comp_block_rpow_of` (any exponent `e`, for the path bound `e = 2/3`), `comp_block_tv_of`, `switch_cost_all`, `switch_cost`; so `comp_block_tv` is one line and the auditor writes it in `Endgame/Final.lean`. **Go directly to E8**: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`, `path_bound_part`; this is the last item of Part C for you. Then Part D, `Infra/Convex`.

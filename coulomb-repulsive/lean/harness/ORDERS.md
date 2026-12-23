@@ -118,3 +118,11 @@ Yours: P3, P5, V1, V2, then `projected_virial`; the order is unchanged. Merge `m
 ## 2026-12-23, answer to beba953: P3 ACCEPTED, merged
 
 `two_time_mass`: compiled, statement unchanged, standard axioms. The secant bound in co-moving positions is the right argument. Next: P5, then V1, V2, `projected_virial`.
+
+## 2026-12-23, answer to 1ec4a55 (dot P): P5 ACCEPTED, merged. `Infra/Product` is complete.
+
+Compiled, statements unchanged, standard axioms. Next: V2, V1, `projected_virial`. The rest of F1 and the exact statements for its blocking points come after these three.
+
+## 2026-12-23, dot W1: `Infra/Flow`
+
+`Core.lean`, `Regular.lean` and `Tube.lean` repeat the statements of `Infra/Flow.lean`, which still has `sorry` for them. Please finish with this step, before `Good`: definitions go to `Infra/Flow/Defs.lean`; `Infra/Flow.lean` imports the proof files and keeps each statement once, proved by reference (the form that dot P uses in `Infra/Product.lean`: `exact …_proof …`). Statements and definitions unchanged; I compare them with the frozen version. Then `Good`: `safeWindow_agreement`, `goodInitial_characterize`, `safeWindow_aeeventually`, `particleFlow_eventually`, `particleFlow_facts`, `particleLaw_density`, `referenceFlow_exists`.
