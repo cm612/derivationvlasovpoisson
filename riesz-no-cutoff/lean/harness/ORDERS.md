@@ -366,3 +366,17 @@ Add the counterexample of R4-fix 1 to `harness/blueprint/SignCounterexamples.lea
 **Search for the same two patterns** in all statements with `∃ C` and a family indexed by `N` (micro, backward, mid, main, variants): (a) a hypothesis for large `N` only and a conclusion for all `N`; (b) a constant chosen after an object over which the application takes a supremum. Report the list in `AUDIT.md`.
 
 Do R3-fix 1, 2 and R4-fix 1, 2 first, then R5. Next stop: STOP 2 (Gate 2a), where I compile the branch.
+
+## 2026-12-23, review of `3b9240f` (R5, Gate 2a): B01–B11 APPROVED, except one statement (R5-fix 1)
+
+I compiled the whole branch here (every module, no errors, `sorry` only at the declared open nodes) and I have read the new and the corrected statements against the TeX. My reviews of R1–R5 count as the independent audit: you need not start another one. R3-fix 1, 2 and R4-fix 1, 2 are done correctly; `lemma_mid` and `lemma_sign` are now right.
+
+**R5-fix 1 (`remark_timeShift_necessity_uniform`, and the last clause of `remark_timeShift`): FALSE as stated.** If `δ > T`, the type `processTimeGap T δ` is empty, `timeShiftGapTVSupremum` is `sSup ∅ = 0`, the hypothesis holds, and the conclusion `k = o(N)` would hold for every `k`, for instance `k N = N`. Moreover, when the domain is not empty the statement is weaker than the statement for one fixed pair, hence it does not express the uniformity of the paper. Replace it by the statement with sequences: for all `s t : ℕ → ℝ` with `s N, t N ∈ [0,T]` and `δ ≤ t N - s N` for every `N`, if `tvDistPaper (timeShiftMarginalLaw (S N) f (s N) (t N) (k N) _) (productLaw f (t N) (k N)) → 0`, then `k = o(N)`. (Then `δ > T` is a contradictory hypothesis, and the fixed pair is the case of constant sequences.) Delete `timeShiftGapTVSupremum` and its lemma, or keep them unused.
+Search for the same pattern once: *a supremum, over a domain which can be empty or in the hypothesis of a statement*. A supremum in a hypothesis must be read twice: it makes the theorem weaker.
+
+After this fix, push; I then merge `riesz-no-cutoff` into `main` without a further review of B01–B11, which are frozen from that moment: any change needs an entry in DEVLOG and my approval.
+
+**Next work, two lines in parallel:**
+1. *Proofs, Phase 3(a)* (free provers): first the existence nodes and Section 2, which the headline theorems need: `exists_rieszParticleFlow`, `exists_linearisedPropagatorData`, the covariance defect `A_t` (Hilbert–Schmidt, self-adjoint, positive), `lemma_schatten`, `exists_independentVlasovFlow`. Before writing a flow or a Volterra construction look at Part A (`CoulombCutoff/Infra/**`, flows and time-dependent flows, dependence on the data) and at Part C (`vpfp-no-cutoff/lean/VPFPChaos/Infra/ODE`): Part A may be imported, from Part C you may copy with a reference. One node per prover, each split into lemmas with exact statements first.
+2. *Statements B12–B19* (Gate 2b): one item per commit, in the form of R1–R5, with these checks in the report of each item: empty domains and degenerate parameters (`N = 0, 1`, `k = 0`, `T = 0`, empty time or index sets), order of the constants, suprema in hypotheses, integrability of each Bochner integral.
+Stop for review after B12–B15 (GATE 2b, part 1). Proofs need no stop: report each proved node with its axioms.

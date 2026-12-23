@@ -1,5 +1,18 @@
 # dot W2 report
 
+## 2026-12-23 — `f255e893` — E4 centered force
+
+- **PROVED**, `Endgame/Integrand.lean`: `CompSetting.likelihood_transfer` and `Y_second_moment`, with the exact E2 hypotheses `delta_good`, `comp_eq_original` (for the second estimate), and `comp_entropy_time` supplied as conditional inputs until Comparison is merged. Both audited `[propext, Classical.choice, Quot.sound]`; no heartbeat override.
+- The comparison map uses an a.e.-equal measurable version for entropy and integration. On the active labels, the original good row bound survives torus wrapping; thinning and likelihood transfer then give the stated moment. The auxiliary exceptional probability `C N^{-10}` is absorbed into `N^{-9}` by increasing the threshold for `N`.
+- Next: E5 force decomposition and Gronwall, factoring out the label and inner-force costs as reusable inputs for the E8 improvement.
+
+## 2026-12-23 — `059c02c6`, `b4945222` — E3 complete
+
+- **PROVED**, `Endgame/Inner.lean`: `inner_bound`. Expand the square after the triangle inequality; the pair-dual estimate covers the diagonal and the triple-dual estimate covers distinct partners. The number of off-diagonal terms leaves one factor of `N` after normalization. The global stop remains inside each expectation.
+- **PROVED**, `Endgame/Bias.lean`: `bias_bound`. The density is restricted to the cell using its support, and its `L¹` norm is one. Absolute integrability justifies subtracting the convolutions. The near-field bound gives the exact exponent.
+- Both match the blueprint, with no additional assumptions or heartbeat overrides. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- Next: likelihood wrapper and `Y_second_moment`, then E5–E6 and the newly assigned E8. Keep the Gronwall inputs reusable for the improved E8 sources.
+
 ## 2026-12-23 — `da613db` — E3 reach and label count
 
 - **PROVED**, `Endgame/Close.lean`: `pair_reach_bound`, `mAct_le_reach`, and `labels_bound`. Exact blueprint conclusions; no additional assumptions. Axiom audit for all three: `[propext, Classical.choice, Quot.sound]`. No heartbeat override.

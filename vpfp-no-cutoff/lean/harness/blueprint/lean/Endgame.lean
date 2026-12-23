@@ -266,7 +266,7 @@ variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
 Proof. Continuity of `t ↦ Z(t ∧ ζ)`: a.s. `ζ < lifetime` or `ζ = ∞ = lifetime` (`lt_life`), and `solOf` is continuous on `[0,t]` for `t < lifetime`. Adaptedness: `IsGoodStop.adapted`. `τ_i` is the minimum of `ζ` (a stopping time) and the
 hitting time of the closed set `{min_{j ≠ i} r_ij ≤ b}` by a continuous adapted process (`isStopTime_hitting`, D6); `δ` is `isProg_indicator_lt` (with `τ_i`) applied to the continuous adapted process
 `(F_i(Z) - E(X_i))/√(2σ)` (`isProg_of_continuous_adapted`, `isProg_comp`; `F_i` is continuous on `{r_ij > b}` and `E` continuous: `OneField.cont`). Bound: for `u < τ_i`, `u ≤ ζ`, `Good` gives `Q_i < A`; `|K(x)| ≤ C_K Q(r)` for
-`r ≥ b ≥ D` (`kernel_bounds`), so `|F_i| ≤ C_K A`; `|E| ≤ ME`. The bound is `C_δ = (C_K A + ME)/√(2σ)`, independent of `N`. -/
+`r ≥ b ≥ D` (`kernel_bounds`), so `|F_i| ≤ C_K A`; `|E| ≤ ME`. For `b ≤ r < D` the kernel is bounded by `C b^{-2}`; the bound depends on `N` (the statement is for fixed `N`, as in the paper). -/
 theorem delta_good : IsProg S.delta ∧ (Measurable fun q : ℝ≥0 × Sp S.N => S.delta q.1 q.2) ∧
     (∃ Cδ : ℝ, ∀ u p i, ‖S.delta u p i‖ ≤ Cδ) ∧ (∀ i, IsStopTime (S.tau i)) := by sorry
 

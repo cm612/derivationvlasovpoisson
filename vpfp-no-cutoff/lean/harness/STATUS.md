@@ -122,3 +122,9 @@
 | ENDGAME E8 `occ_shell` | plan: 18 small lemmas, assembly compiled | `harness/blueprint/lean/OccShellPlan.lean` | OPEN, not yet assigned |
 | STOPS T4 | `stop_in_original_variables`, from `ExitTotalStatement` | `Stops/Original.lean` | PROVED (dot W1), standard axioms, in the root module |
 | ENDGAME E3, labels | `pair_reach_bound`, `mAct_le_reach`, `labels_bound` | `Endgame/Close.lean` | PROVED (dot W2), standard axioms, in the root module |
+| ENDGAME E6, E9 | `entropy_case_part_of`, `empirical_part_of`, `entropy_range_part_of`; `main_statement_of`, `repulsive_claim_of`, `occupation_claim_of` (the frozen statements from the named parts) | `Endgame/{EntropyCase,EntropyRange,Assembly}.lean` | PROVED (parts as hypotheses), standard axioms, in the root module |
+| ENDGAME E8, `occ_shell` | test function, majorants, dual bound for both signs; generator of a pair in relative variables | `Endgame/{OccDefs,OccTest,OccMaj,OccDual}.lean`, `Stops/PairGen.lean` | PROVED, standard axioms; pointwise bounds and assembly next |
+| ENDGAME E3, E4 | `inner_bound`, `bias_bound`, `likelihood_transfer`, `Y_second_moment` (E2 facts as hypotheses) | `Endgame/{Inner,Bias,Integrand}.lean` | PROVED (dot W2), standard axioms, in the root module |
+| ENDGAME E8, `occ_shell` | the time spent by a pair at distances `≤ 2h` is at most `C h³`; from `OccStar` (proved) and a good stop | `Endgame/{OccPointwise,OccShell}.lean` | PROVED, standard axioms; `OccShell` enters the root module after the stub of `dual_duhamel` is removed |
+| STOPS A3/A4, dual bounds | `pair_dual_integral`, `pair_mu_bound`, `pair_flux_bound` | `Stops/FirstDual.lean` | PROVED, standard axioms, in the root module |
+| ENDGAME E2 | `delta_good`, `comp_eq_original`, `comp_exchangeable` | `Endgame/{DeltaGood,CompPaths,CompExch}.lean` | PROVED, standard axioms, in the root module; `comp_entropy_time` in progress |
