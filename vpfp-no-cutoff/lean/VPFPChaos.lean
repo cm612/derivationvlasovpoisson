@@ -157,6 +157,7 @@ public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
 public import VPFPChaos.Stops.ExitMass
+public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.HierStopped
@@ -169,4 +170,5 @@ public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
 public import VPFPChaos.Stops.Repulsion
+public import VPFPChaos.Stops.Total
 public import VPFPChaos.Stops.TotalStatement

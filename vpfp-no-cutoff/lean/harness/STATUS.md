@@ -111,3 +111,5 @@
 | STOPS A (part) | `hit_sign` | `Stops/HitSign.lean` | PROVED, standard axioms |
 | ENDGAME E3 (part) | `initial_pair_close` | `Endgame/Close.lean` | PROVED, standard axioms |
 | STOPS X1 | `exit_V` (velocity exits), with the common mesh reduction | `Stops/{ExitMass,ExitV}.lean` | PROVED, standard axioms |
+| STOPS A5 | `exit_R_repulsive` | `Stops/ExitRepulsive.lean` | PROVED (dot W1), standard axioms |
+| STOPS T1 | `exit_total_of`: total exit probability from `exit_V`, `exit_Q`, `exit_M`, `exit_R_attractive` | `Stops/Total.lean` | PROVED (dot W1), standard axioms; open inputs: `exit_Q`, `exit_M`, `exit_R_attractive` |
