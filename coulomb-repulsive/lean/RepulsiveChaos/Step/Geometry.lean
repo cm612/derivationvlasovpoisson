@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Likelihood.Outer
 public import RepulsiveChaos.Infra.Coarea
+public import RepulsiveChaos.Step.Shapes.Defs
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -24,12 +25,6 @@ noncomputable def stepLength (s : StepTuning) (N : ℕ) : ℝ := s.c₁*stepSide
 noncomputable def shortTimes (s : StepTuning) (N : ℕ) (t : ℝ) : List ℝ :=
   (List.range (⌈t / stepLength s N⌉₊ + 1)).map
     (fun j => min t ((j:ℝ)*stepLength s N))
-
-def GridCell := Fin 3 → ℤ
-
-/-- Closed cubes; common boundary is an intersection (not a half-open partition). -/
-def closedCube (d : ℝ) (c : GridCell) : Set Pos :=
-  {x | ∀ k : Fin 3, d*(c k:ℝ) ≤ x k ∧ x k ≤ d*((c k:ℝ)+1)}
 
 def touchesCube {N : ℕ} (γ : ℝ → Config N) (a b d : ℝ)
     (i : Fin N) (c : GridCell) : Prop :=
@@ -864,21 +859,6 @@ theorem exterior_step_test (δ σ T pad Cdata cdata a c₀ : ℝ)
             radialForce χ (coreForce (coreRadius δ N) σ) (c₀*spacingD N/4)
               ((Z i).1-(Z j).1)‖) ≤ C := by
   sorry
-
-/-- C5: cube-shape product estimate for all disjoint connected occupied sets.
-This is the deterministic combinatorial family of shapes, not actual selected
-particle paths. Cardinality count and speed sum are separate inequalities. -/
-def CubeConnected (d : ℝ) (S : Finset GridCell) : Prop :=
-  ∀ c ∈ S, ∀ c' ∈ S, Relation.ReflTransGen
-    (fun x y => x ∈ S ∧ y ∈ S ∧ ((closedCube d x) ∩ (closedCube d y)).Nonempty) c c'
-
-def inCubes (d : ℝ) (S : Finset GridCell) (x : Pos) : Prop :=
-  ∃ c ∈ S, x ∈ closedCube d c
-
-noncomputable def occupiedLabels {N : ℕ} (d : ℝ) (S : Finset GridCell)
-    (Z : Config N) : Finset (Fin N) := by
-  classical
-  exact Finset.univ.filter (fun i => inCubes d S (Z i).1)
 
 /-- C5: choose c₀ after η, before the confidence, f and N. Cube families
 are finite and disjoint and each set contains an anchor mark. -/
