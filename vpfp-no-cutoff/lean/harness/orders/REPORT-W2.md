@@ -178,3 +178,13 @@
   `propext`, `Classical.choice`, and `Quot.sound`. No statement changes.
 - The periodic Coulomb potential remains open; proceeding with the
   previously approved cutoff/Fourier construction.
+
+### Torus construction: cutoff kernel checked
+
+- `Infra/Torus/Cutoff.lean` at `4c04bf7c4c6321396d1f184ad98764bc11511fbd`
+  proves integrability of the cutoff Newton kernel, identifies its
+  classical Laplacian off the origin with a globally smooth compactly
+  supported source, and computes that source's total mass as `4π`.
+  The statements were replayed with the pinned Lean 4.37 toolchain
+  and have only standard axioms. Periodization and Fourier inversion
+  are still needed for the full torus witness.
