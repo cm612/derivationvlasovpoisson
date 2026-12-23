@@ -14,7 +14,8 @@
 | Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
 | Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
 | Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |
-| Girsanov G9-G11 | main theorem, entropy of the comparison paths | plan `harness/blueprint/GIRSANOV.md` | in progress |
+| Girsanov G9, G11 | `girsanov_klDiv`: entropy of the comparison paths `≤ ½ E∫∑|δ_i|²` (`T ≠ 0`); `compPaths_eq_of_sol`: they agree with the true particles up to `τ_i` | `Infra/Girsanov/Main.lean` | PROVED, standard axioms |
+| Girsanov G10 | general initial law with finite entropy: route by the density `(dμ/df^N)(X_0)` of the reference path laws, no disintegration | plan `harness/blueprint/GIRSANOV.md` | in progress |
 | Dynkin D4 | Brownian maximal bound (`wiener_osc_tail_uniform`, `wiener_osc_moment`) | `Infra/Wiener/MaxBound.lean` | PROVED, standard axioms |
 | `prop:weights`, `eq:dual` | hierarchy before the first exit | plan `harness/blueprint/HIERARCHY.md` | planned, corrections being entered |
 | A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral and `angular_holds : AngularStatement` PROVED, standard axioms |

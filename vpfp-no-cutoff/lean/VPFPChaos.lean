@@ -18,6 +18,7 @@ public import VPFPChaos.Infra.Girsanov.Freeze
 public import VPFPChaos.Infra.Girsanov.Gauss
 public import VPFPChaos.Infra.Girsanov.Interp
 public import VPFPChaos.Infra.Girsanov.Limit
+public import VPFPChaos.Infra.Girsanov.Main
 public import VPFPChaos.Infra.Girsanov.Mesh
 public import VPFPChaos.Infra.Girsanov.Paths
 public import VPFPChaos.Infra.Girsanov.Prog

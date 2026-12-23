@@ -14,7 +14,7 @@ Blueprint `harness/blueprint/GIRSANOV.md`, groups G7 and G8.
   processing (`klDiv_map_le`) and the discrete Girsanov bound `klDiv_meshVec_le`.
 * G8: the comparison paths of the mesh converge in probability to the true comparison paths
   (`tendstoInMeasure_meshPaths`), the reference laws `R_n` converge to the product law
-  (`klDiv_mesh_le_pair`), and the energies converge (`tendsto_mesh_energy`).
+  (`map_compPathsM_zero`), and the energies converge (`tendsto_energy`).
 
 Main declarations: `meshPaths`, `measurable_meshPaths`, `klDiv_meshPaths_le`.
 -/

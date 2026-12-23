@@ -314,6 +314,10 @@ Chain rule for `P_Y ≪ μ ⊗ γ ≪ f^N ⊗ γ`: `llr(P_Y, f^N ⊗ γ) = llr(P
 `(μ.prod γ).rnDeriv (f.prod γ) = (μ.rnDeriv f) ∘ fst`; if no such lemma, prove through `withDensity_rnDeriv_eq` and `Measure.prod_withDensity_left`), and `∫ llr(μ,f^N)(z) dP_Y = KL(μ|f^N)` since the `z`-marginal of `P_Y` is `μ`: so
 `KL(P_Y | f^N⊗γ) = KL(P_Y|μ⊗γ) + KL(μ|f^N)` (`klDiv_of_ac_of_integrable` (confirmed), integrability from `hent`). Then data processing and the limit as before.
 
+**Simpler route (adopted).** (i) G9 with a general initial law `μ`: `KL(P̃ | R_μ) ≤ ½ driftEnergy`, `R_ρ` = law of the driftless comparison paths started from `ρ` (`(Pr ρ W).map (compPathsM I T E id 0)`), same proof as G9.
+(ii) With `e(X) = (X_i(0))_i`, `R_μ = R_{f^N}.withDensity ((dμ/df^N) ∘ e)` since `e ∘ compPathsM = fst` and `(μ.prod W^N) = (f^N.prod W^N).withDensity ((dμ/df^N) ∘ fst)`.
+(iii) Abstract lemma: if `P ≪ R_μ = R.withDensity (ρ ∘ e)`, `P.map e = μ = f.withDensity ρ`, then `KL(P|R) = KL(P|R_μ) + KL(μ|f)` (only `≤` needed). `T = 0` excluded as in G9.
+
 ### G11. Identification with the true particles (`Main.lean`, ~100 lines; group F)
 ```lean
 open Classical in
