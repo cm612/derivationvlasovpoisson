@@ -393,6 +393,7 @@ public import CoulombCutoff.Long.S6Visits.UnionAux
 public import CoulombCutoff.Long.S6Visits.Grid
 public import CoulombCutoff.Long.S6Visits.SharpnessDefs
 public import CoulombCutoff.Long.S6Visits.SharpnessCluster
+public import CoulombCutoff.Long.S6Visits.SharpnessGlue
 public import CoulombCutoff.Long.S6Visits.Sharpness
 public import CoulombCutoff.Long.S6Visits.Assembly
 public import CoulombCutoff.Long.S6Visits.AssemblyAux
@@ -438,6 +439,7 @@ public import CoulombCutoff.Long.S1Intro.ManyTests
 public import CoulombCutoff.Long.S1Intro.Bias
 public import CoulombCutoff.Long.S1Intro.DiracSobolev
 public import CoulombCutoff.Long.S1Intro.Remark8
+public import CoulombCutoff.Long.S1Intro.Remark9Aux
 public import CoulombCutoff.Long.S1Intro.Remark9
 public import CoulombCutoff.Long.S1Intro.VisitCorollary
 
