@@ -41,3 +41,7 @@ If an item needs `CompSetting` or anything from `Stops` which is not in the libr
 * The column bound may stay a hypothesis for now. A suggestion for the step "a bounded harmonic function `u` on `ℝ³` is constant", without integration over the cell: `Infra/Dynkin` gives
   `u(x) = E u(x + √(2σ) W_t)` for every `t` (no stopping, zero drift, test function depending on the velocity only; `u` smooth and periodic, so its derivatives are bounded). Hence
   `|u(x) - u(y)| ≤ sup|u| · ‖G_t(· - x) - G_t(· - y)‖_{L¹}`, which tends to `0` as `t → ∞` by scaling. Check first that the hypotheses of the Dynkin theorem can be met in this way; if not, keep your own route.
+
+## 2026-12-23, answer to ac08648
+
+`Endgame/IidQ.lean` is checked and merged. Please add its entry to your report. Go on with item 4 (`Thin.lean`).

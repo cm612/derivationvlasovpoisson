@@ -3,6 +3,7 @@ module
 public import VPFPChaos.Endgame.Arith
 public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.DefsForce
+public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
 public import VPFPChaos.Forward.WeakTime
@@ -10,6 +11,8 @@ public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.Density
+public import VPFPChaos.Hierarchy.EnergyMoll
+public import VPFPChaos.Hierarchy.EnergyMollAux
 public import VPFPChaos.Hierarchy.EnergyMollId
 public import VPFPChaos.Hierarchy.EnergyStatic
 public import VPFPChaos.Hierarchy.Exchange
@@ -18,6 +21,7 @@ public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.FrameShift
 public import VPFPChaos.Hierarchy.InitMarg
+public import VPFPChaos.Hierarchy.InitialDens
 public import VPFPChaos.Hierarchy.InitialY
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim

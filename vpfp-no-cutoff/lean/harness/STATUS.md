@@ -64,3 +64,6 @@
 | HIERARCHY D2 (`k < N`) | `hier_weak_ineq`: weak form of the hierarchy for `k < N`, with `2 ≤ N`, `0 ≤ M` | `Hierarchy/WeakHier.lean` | PROVED, standard axioms |
 | HIERARCHY I1 (part) | pair energy and weight at time `0` on the retained set, whole space | `Hierarchy/InitialY.lean` | PROVED, standard axioms |
 | LIMIT D4, D5 | `nonlinear_exists` (time depending only on the interaction and the size of the data), `nonlinear_unique_B` | `Limit/Nonlinear.lean` | PROVED, standard axioms |
+| HIERARCHY E2 | `energy_moll`: energy inequality for the mollified density (local `maxHeartbeats 4000000` for one lemma) | `Hierarchy/EnergyMollAux.lean`, `Hierarchy/EnergyMoll.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | `Ynorm_le_of_le_smul`, `pi_map_castLE`, `initMarg_le`, `theta_law_le`: density of the initial marginals `≤ S^k`, `S` independent of `N, k, ρ_0` | `Hierarchy/InitialDens.lean` | PROVED, standard axioms |
+| ENDGAME E-F | `iid_Q_bound`, `Vfun_bounded` (dot W2; local `maxHeartbeats 900000` for one lemma) | `Endgame/IidQ.lean` | PROVED, standard axioms |
