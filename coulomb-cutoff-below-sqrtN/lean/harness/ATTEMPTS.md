@@ -262,3 +262,4 @@
 | 2026-12-23 | B.I7 (Fournier-Guillin, W1, d = 6) | fournierGuillin_W1 | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged (dual form, dyadic shells and cells) | Infra/Fluct/FournierGuillin.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_cluster_lower, sharp_cluster_pair | L1 (haiku) | 1 | PROVED, standard axioms | SharpnessCluster.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_glue | L1 (haiku) | 1 | PROVED: statement of trajectory_cluster_events from SharpClusterLower, SharpClusterPair, SharpDeterministic, SharpRemMean | SharpnessGlue.lean |
+| 2026-12-23 | B.6.7 (sharpness) | sharp_rem_mean | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | SharpnessMean.lean |
