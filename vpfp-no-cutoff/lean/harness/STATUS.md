@@ -58,3 +58,4 @@
 | HIERARCHY D2 (exchange) | relabelling: `Zr_permS_ae`, invariance of `ζ_1` and of the clock, `integral_exch_swap`, `integral_muK_succ_eq` | `Hierarchy/Exchange.lean` | PROVED, standard axioms |
 | HIERARCHY B2 | `isRegProcess_eq_regSol`, `muK_density` (bounded density with compact support, uniformly in `t ≤ T`), `muK_measurable_coe`; added `IsWienerMeasure W`, `0 ≤ Cs`, s-finite `ν` | `Hierarchy/Density.lean` | PROVED, standard axioms |
 | ENDGAME E-N (part) | occupation test function `occPsi`, `OccStar` (statement), sign, support and smoothness; **open:** the three weighted bounds and `occStar_holds` (dot W2) | `Occupation/Profile.lean` | PROVED, standard axioms |
+| LIMIT D3 | `linear_exists_unique`: the linear Duhamel equation with a bounded field has a unique solution bounded in `B` (uniqueness without continuity in time, so in a larger class than in the paper) | `Limit/Linear.lean` | PROVED, standard axioms |

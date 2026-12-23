@@ -83,6 +83,7 @@ public import VPFPChaos.Limit.Gauss
 public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
 public import VPFPChaos.Limit.KernelLemma
+public import VPFPChaos.Limit.Linear
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Norms
 public import VPFPChaos.Limit.Semigroup
