@@ -157,7 +157,9 @@ noncomputable def switchS (row : ScalesRow) (N : ℕ) (zi zk : Phase) : ℝ :=
   then 1 else 0
 
 /-- The pointwise multiplier hypothesis `|Θ_ik| ≲_* S_ik`, with one
-eventual constant family uniform in `N` and in the two marks. -/
+eventual constant family uniform in `N` and in the two marks.  Applications
+must first cut off the velocities to `|v_i|, |v_k| ≤ N^η`, as required by the
+switch derivative estimate at TeX 1508–1514. -/
 def MultiplierStarBound (Θ S : (N : ℕ) → Phase → Phase → ℝ) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ zi zk : Phase,
     |Θ N zi zk| ≤ C * (N : ℝ) ^ η * S N zi zk

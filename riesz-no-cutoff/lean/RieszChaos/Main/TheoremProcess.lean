@@ -199,6 +199,10 @@ structure ProcessTest (f : ℝ → Phase → ℝ) (T : ℝ) where
   bound). -/
   bound_spatial_deriv : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ processTimeInterval T, ∀ z : Phase,
     ‖fderiv ℝ (toFun t) z‖ ≤ C
+  /-- The time derivative is itself `C¹` in the phase variables, so the
+  `fderiv` bound below is not a junk-value condition (TeX 198–200). -/
+  contDiff_time_deriv : ∀ t ∈ processTimeInterval T,
+    ContDiff ℝ 1 (timeDerivOn T toFun t)
   /-- Uniform bound on the time derivative `∂_t φ_t` (TeX 198–200, 660–662:
   the tests and their time derivatives have uniformly bounded `C_b¹` norms). -/
   bound_time_deriv : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ processTimeInterval T, ∀ z : Phase,
@@ -229,6 +233,13 @@ theorem exists_processTest (f : ℝ → Phase → ℝ) (T : ℝ)
     contDiff := contDiffOn_const
     bound_value := ⟨0, le_rfl, by simp⟩
     bound_spatial_deriv := ⟨0, le_rfl, by simp⟩
+    contDiff_time_deriv := by
+      intro t ht
+      have h : timeDerivOn T (fun _ _ => (0 : ℝ)) t = fun _ => 0 := by
+        funext z
+        simp [timeDerivOn]
+      rw [h]
+      exact contDiff_const
     bound_time_deriv := ⟨0, le_rfl, by simp [timeDerivOn]⟩
     bound_time_deriv_spatial := ⟨0, le_rfl, by simp [timeDerivOn]⟩ }⟩
 

@@ -19,10 +19,12 @@ variant proved at TeX 1997–2016.
 A correction is a time-dependent observable on `N`-particle configurations.
 `particleTransportDerivative` is the space-time derivative along the actual
 Newton flow, and `configL1Norm` is the expectation norm under the product law
-`G_s`.  Smooth subcritical corrections are jointly smooth, permutation
-symmetric and bounded, and all corrections are differentiable along
-collision-free particle trajectories.  Integrability of every observable and
-transport residual is an explicit conclusion of the three lemma statements.
+`G_s`.  Subcritical corrections are jointly `C¹`, permutation symmetric and
+bounded, and all corrections are differentiable along collision-free particle
+trajectories.  Integrability of every observable and transport residual is an
+explicit conclusion of the three lemma statements.  For times close to `T+1`,
+the lag is cut off after `T`, so the construction remains in the profile
+interval.
 
 The general-symbol statement includes the polynomial-growth relaxation for
 positive-order log-density derivatives and an extensional short-horizon
@@ -71,12 +73,12 @@ structure BoundedTransportCorrection {N : ℕ} (T : ℝ)
     ∀ s ∈ profileTimeInterval T, ∀ Z : Config N, |P s Z| ≤ C
   transport : TransportDifferentiable T S P
 
-/-- A smooth permutation-symmetric subcritical correction.  Symmetry is
+/-- A `C¹` permutation-symmetric subcritical correction.  Symmetry is
 invariance under every permutation of the particle labels. -/
 structure SmoothSymmetricCorrection {N : ℕ} (T : ℝ)
     (S : ℝ → Config N → Config N) (P : ConfigObservable N) : Prop
     extends BoundedTransportCorrection T S P where
-  smooth : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry P)
+  smooth : ContDiffOn ℝ 1 (Function.uncurry P)
     (profileTimeInterval T ×ˢ (Set.univ : Set (Config N)))
   symmetric : ∀ (s : ℝ) (σ : Equiv.Perm (Fin N)) (Z : Config N),
     P s (Z ∘ σ) = P s Z
