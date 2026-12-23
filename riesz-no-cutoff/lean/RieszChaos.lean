@@ -4,6 +4,7 @@ public import RieszChaos.Basic
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Gaussian
 public import RieszChaos.Infra.Isonormal
+public import RieszChaos.Infra.SecondChaos
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
