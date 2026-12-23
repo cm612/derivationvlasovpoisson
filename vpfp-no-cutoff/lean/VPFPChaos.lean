@@ -4,7 +4,9 @@ public import VPFPChaos.Infra.Entropy.Density
 public import VPFPChaos.Infra.Entropy.DonskerVaradhan
 public import VPFPChaos.Infra.Entropy.Gibbs
 public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
+public import VPFPChaos.Infra.Matching.ExpMoment
 public import VPFPChaos.Infra.Matching.Partition
+public import VPFPChaos.Infra.Matching.PartitionMean
 public import VPFPChaos.Infra.Matching.SignComparison
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.Field
