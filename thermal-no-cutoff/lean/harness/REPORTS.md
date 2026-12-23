@@ -1,5 +1,25 @@
 # dot P report — Part E
 
+## 2026-12-23 — Gate E2a
+
+GATE E2a READY
+
+D2b submitted on dot/p at 34249a750b831552c5177c59f1630927f630e6f4. E2a prepared under approved E1 and D2a order corrections; current E2a SHA is the enclosing commit. No main merge requested.
+
+* ThermalChaos package, Lean 4.37.0 and the pinned Mathlib/Part A path dependency. Six modules implement S1–S4, K1–K3, F1–F3, P1–P5 and the paper attraction/repulsion/trajectory statements. Actual position domain is the canonical half-open cell in torus geometry; proof of wrap membership checked, all law/distance and cemetery interfaces explicit. Equilibrium uses a.e. bounded probability density and Gibbs equation only; positive finite normalizer proved separately. Headline constants before choices of ρ and N; KL in ENNReal, half-TV explicit. No assumed particle or reference flow.
+* Four proof blueprints: GEOMETRY-GREEN.md (K1, Newton split and PSD K3), SETTING.md (S2/S3/headlines), FLOW.md (maximal positive lifetime, canonical-volume patches, transported sublaw), ONE-SIDED.md (scalar/tensorised entropy, proxy, exact partition). Complete on-paper routes for E01/E04/E06/E07; exact statement, proof size, witness and constant order per declaration. The generic W2 periodic Green construction is not yet on main (W2 still completing OccStar); do not duplicate it or assume it. Reuse when W2 checked and merged, with provenance. Part C local-flow files are stochastic and use different geometry; exact adaptations of the checked generic patch/continuation arguments specified, no Part C dependency.
+* Verification: lake build ThermalChaos passed (6505 jobs). 135 named declarations checked with #print axioms: 40 OPEN theorem proofs explicitly sorryAx; wrapVec_mem_cell PROVED with only standard axioms, no sorryAx in any definition or checked theorem. AXIOMS-E2a.txt contains exact output. NAMES-E2a.txt and lean/Names.lean contain checked signatures. Integral scanner thermal prefix: 204 scanned, 0 suspicious. Smooth means (⊤ : ℕ∞), not analytic.
+* No changes outside thermal-no-cutoff/lean, and no edits to ORDERS.md. No later E nodes attempted. Request approval and allocation; rest of Part E waits while chief reviews.
+
+### Declaration inventory (full axiom output in AXIOMS-E2a.txt)
+* Infra/Flow.lean: local_particle_flow (OPEN), lifetime_facts (OPEN), finite_lifetime_close (OPEN), flow_measurable (OPEN), flow_volume (OPEN), laws_probability (OPEN), B_correction (OPEN), flow_likelihood (OPEN), sublaw_density (OPEN), path_events_measurable (OPEN).
+* Infra/Green.lean: geometry_facts (OPEN), torusGreen_exists_unique (OPEN), torusGreen_facts (OPEN), torusGreen_poisson_off (OPEN), green_bounds (OPEN), mollifier_facts (OPEN), green_split (OPEN), smooth_positive_form (OPEN), smooth_B_lower (OPEN).
+* Infra/OneSided.lean: psi_facts (OPEN), centered_facts (OPEN), restricted_martingale (OPEN), remainder_expectation (OPEN), remainder_proxy (OPEN), entropy_tensorisation (OPEN), entropy_proxy (OPEN), selfBounding_exponential (OPEN), one_sided_exponential (OPEN), negative_restriction (OPEN), partition_estimate (OPEN).
+* Setting/Equilibrium.lean: mu_probability (OPEN), thermalNorm_facts (OPEN), potential_bounds (OPEN), equilibrium_regular (OPEN), referenceFlow_facts (OPEN), torus_equilibrium (OPEN), trap_equilibrium_example (OPEN).
+* Setting/Geometry.lean: wrapVec_mem_cell (PROVED).
+* Setting/Law.lean: attraction (OPEN), repulsive_entropy (OPEN), paths (OPEN).
+
+
 ## 2026-12-23 — Phase 1
 GATE E1 READY
 

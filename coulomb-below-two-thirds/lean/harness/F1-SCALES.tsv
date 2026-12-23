@@ -1,0 +1,585 @@
+section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
+2	inner	7/10	polynomial position box	<	8/5	yes
+2	inner	7/10	confidence grows	<	20063/200000	yes
+2	inner	7/10	averaging confidence	<	121/1000000	yes
+2	inner	7/10	primitive individual row	<	489/12500	yes
+2	inner	7/10	bias N eps^2	<	2/5	yes
+2	inner	7/10	derivative on time mesh	<	1540063/200000	yes
+2	inner	7/10	acceleration on speed mesh	<	13/5	yes
+2	inner	7/10	instantaneous bias	<	111677/1000000	yes
+2	inner	7/10	integrated bias	<	999/500000	yes
+2	inner	7/10	instantaneous Bernstein	<	158567/1000000	yes
+2	inner	7/10	Gram GLZ instantaneous	<	67561/250000	yes
+2	inner	7/10	Gram GLZ integrated	<	32113/200000	yes
+2	inner	7/10	Gram GLZ supremum	<	79937/100000	yes
+2	inner	7/10	truncated row squares instantaneous	<	293689/500000	yes
+2	inner	7/10	truncated row squares integrated	<	477699/1000000	yes
+2	inner	7/10	far centred rows, variance	=	0	yes
+2	inner	7/10	far centred rows, supremum	=	0	yes
+2	inner	7/10	Gram GLZ variance, instantaneous	<	67561/500000	yes
+2	inner	7/10	Gram GLZ row, instantaneous	<	534807/1000000	yes
+2	inner	7/10	Gram GLZ variance, integrated	<	32113/400000	yes
+2	inner	7/10	Gram GLZ row, integrated	<	191987/400000	yes
+2	inner	7/10	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	inner	7/10	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	inner	739/1000	polynomial position box	<	761/500	yes
+2	inner	739/1000	confidence grows	<	20063/200000	yes
+2	inner	739/1000	averaging confidence	<	121/1000000	yes
+2	inner	739/1000	primitive individual row	<	3/25000	yes
+2	inner	739/1000	bias N eps^2	<	239/500	yes
+2	inner	739/1000	derivative on time mesh	<	1524463/200000	yes
+2	inner	739/1000	acceleration on speed mesh	<	1261/500	yes
+2	inner	739/1000	instantaneous bias	<	111677/1000000	yes
+2	inner	739/1000	integrated bias	<	999/500000	yes
+2	inner	739/1000	instantaneous Bernstein	<	158567/1000000	yes
+2	inner	739/1000	Gram GLZ instantaneous	<	67561/250000	yes
+2	inner	739/1000	Gram GLZ integrated	<	32113/200000	yes
+2	inner	739/1000	Gram GLZ supremum	<	79937/100000	yes
+2	inner	739/1000	truncated row squares instantaneous	<	293689/500000	yes
+2	inner	739/1000	truncated row squares integrated	<	477699/1000000	yes
+2	inner	739/1000	far centred rows, variance	=	0	yes
+2	inner	739/1000	far centred rows, supremum	=	0	yes
+2	inner	739/1000	Gram GLZ variance, instantaneous	<	67561/500000	yes
+2	inner	739/1000	Gram GLZ row, instantaneous	<	534807/1000000	yes
+2	inner	739/1000	Gram GLZ variance, integrated	<	32113/400000	yes
+2	inner	739/1000	Gram GLZ row, integrated	<	191987/400000	yes
+2	inner	739/1000	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	inner	739/1000	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	outer	7/10	polynomial position box	<	8/5	yes
+2	outer	7/10	confidence grows	<	20063/200000	yes
+2	outer	7/10	averaging confidence	<	121/1000000	yes
+2	outer	7/10	primitive individual row	<	80417/1000000	yes
+2	outer	7/10	bias N eps^2	<	2/5	yes
+2	outer	7/10	derivative on time mesh	<	1540063/200000	yes
+2	outer	7/10	acceleration on speed mesh	<	13/5	yes
+2	outer	7/10	instantaneous bias	<	170807/1000000	yes
+2	outer	7/10	integrated bias	<	121/1000000	yes
+2	outer	7/10	instantaneous Bernstein	<	119147/1000000	yes
+2	outer	7/10	Gram GLZ instantaneous	<	144977/500000	yes
+2	outer	7/10	Gram GLZ integrated	<	29817/250000	yes
+2	outer	7/10	Gram GLZ supremum	<	79937/100000	yes
+2	outer	7/10	truncated row squares instantaneous	<	66031/125000	yes
+2	outer	7/10	truncated row squares integrated	<	178781/500000	yes
+2	outer	7/10	far centred rows, variance	=	0	yes
+2	outer	7/10	far centred rows, supremum	=	0	yes
+2	outer	7/10	Gram GLZ variance, instantaneous	<	144977/1000000	yes
+2	outer	7/10	Gram GLZ row, instantaneous	<	272331/500000	yes
+2	outer	7/10	Gram GLZ variance, integrated	<	29817/500000	yes
+2	outer	7/10	Gram GLZ row, integrated	<	459319/1000000	yes
+2	outer	7/10	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	outer	7/10	Gram GLZ row, trajectory	<	619433/1200000	yes
+2	outer	739/1000	polynomial position box	<	761/500	yes
+2	outer	739/1000	confidence grows	<	20063/200000	yes
+2	outer	739/1000	averaging confidence	<	121/1000000	yes
+2	outer	739/1000	primitive individual row	<	41417/1000000	yes
+2	outer	739/1000	bias N eps^2	<	239/500	yes
+2	outer	739/1000	derivative on time mesh	<	1524463/200000	yes
+2	outer	739/1000	acceleration on speed mesh	<	1261/500	yes
+2	outer	739/1000	instantaneous bias	<	170807/1000000	yes
+2	outer	739/1000	integrated bias	<	121/1000000	yes
+2	outer	739/1000	instantaneous Bernstein	<	119147/1000000	yes
+2	outer	739/1000	Gram GLZ instantaneous	<	144977/500000	yes
+2	outer	739/1000	Gram GLZ integrated	<	29817/250000	yes
+2	outer	739/1000	Gram GLZ supremum	<	79937/100000	yes
+2	outer	739/1000	truncated row squares instantaneous	<	66031/125000	yes
+2	outer	739/1000	truncated row squares integrated	<	178781/500000	yes
+2	outer	739/1000	far centred rows, variance	=	0	yes
+2	outer	739/1000	far centred rows, supremum	=	0	yes
+2	outer	739/1000	Gram GLZ variance, instantaneous	<	144977/1000000	yes
+2	outer	739/1000	Gram GLZ row, instantaneous	<	272331/500000	yes
+2	outer	739/1000	Gram GLZ variance, integrated	<	29817/500000	yes
+2	outer	739/1000	Gram GLZ row, integrated	<	459319/1000000	yes
+2	outer	739/1000	Gram GLZ variance, trajectory	<	139811/1200000	yes
+2	outer	739/1000	Gram GLZ row, trajectory	<	619433/1200000	yes
+3	inner	7/10	h<H	<	86901/1000000	not identified
+3	inner	7/10	H<Wr	<	8743/100000	yes: regular speed vs phase width
+3	inner	7/10	Wr<W	<	6273/1000000	not identified
+3	inner	7/10	NH3Wr6	<	41231/1000000	yes: group test one
+3	inner	7/10	d<D	<	111677/3000000	not identified
+3	inner	7/10	b<D	<	173669/3000000	not identified
+3	inner	7/10	bm<Ba	<	213955609/10000000000	yes: medium threshold
+3	inner	7/10	Ba<BE	<	60207/500000000	yes: dynamic threshold
+3	inner	7/10	BE<bs	<	437708363/10000000000	yes: primary versus secondary
+3	inner	7/10	bs<he	<	437702503/10000000000	yes: secondary flight
+3	inner	7/10	he<HWr	<	597497/10000000000	yes: flight vs block
+3	inner	7/10	Nh0b2	<	3/50000	yes: primary count
+3	inner	7/10	d0<s	<	13461/200000	not identified
+3	inner	7/10	s<ds	<	489/25000	yes: secondary speed separation
+3	inner	7/10	ds<Wr	<	43891/1000000	yes: secondary speed vs reference
+3	inner	7/10	dm<DE	<	215159749/10000000000	yes: medium below last exposure
+3	inner	7/10	DE<ds	<	437708363/10000000000	not identified
+3	inner	7/10	ds<Um	<	40766757/625000000	yes: intermediate speed
+3	inner	7/10	s2/d0<U*	<	1953/50000	yes: primary threshold
+3	inner	7/10	Wr<U*	<	21457/500000	yes: group separation
+3	inner	7/10	bs<H Um	<	5091079/78125000	yes: secondary mesh
+3	inner	7/10	Ba<H Um	<	218114123/2000000000	yes: intermediate width
+3	inner	7/10	H2 U*<ds	<	261153/1000000	yes: relative drift
+3	inner	7/10	H d0<b	<	61/1000000	yes: primary radius
+3	inner	7/10	H ds<bs	<	61/1000000	yes: secondary drift
+3	inner	7/10	ds P^E<U*	<	437108363/10000000000	yes: speed group
+3	inner	7/10	rho_m	<	26193/200000	yes: trigger medium
+3	inner	7/10	rho_s	<	108825861/625000000	yes: trigger secondary
+3	inner	7/10	Nh0bm2 rho_m	<	54917889/625000000	yes: group volume medium
+3	inner	7/10	Nh0bs2 rho_s	<	282111/625000000	yes: group volume secondary
+3	inner	7/10	H bs<d0	<	32629/125000	yes: pre-entry variation, slow radius
+3	inner	7/10	H sqrt(pq/b)<d0	<	42181/200000	yes: pre-entry variation, Bernstein variance
+3	inner	7/10	H pq/b2<d0	<	73913/1000000	yes: pre-entry variation, Bernstein maximum
+3	inner	7/10	s2/U*<d0	<	1953/50000	yes: primary threshold
+3	inner	7/10	s2H/h0<d0	<	1953/50000	yes: regular impulse, later visits
+3	inner	7/10	s2/Wr<Da	<	391197497/10000000000	yes: first mixed visit
+3	inner	7/10	s2H/he<Da	<	1953/50000	not identified
+3	inner	7/10	Da<H	<	3522503/10000000000	not identified
+3	inner	7/10	NHbs2Um4	<	27217347/625000000	yes: secondary edges
+3	inner	7/10	s2<hs	<	6/125	yes: floor impulse
+3	inner	7/10	hs<h0	<	17193/500000	yes: floor length
+3	inner	7/10	Nhs3ds2	<	211/12500	yes: floor count
+3	inner	7/10	HP^E<1	<	1308848363/10000000000	yes: time group
+3	inner	7/10	NHbs2U4<P^2l	<	244611/625000000	yes: secondary shadow
+3	inner	7/10	eps <= H Wr	<=	27467/62500	not identified
+3	inner	7/10	kq/(H Wr3)<=N^-nu	<=	466053/1000000	not identified
+3	inner	7/10	s<=s_up	<=	39121/2000000	not identified
+3	inner	7/10	N^2nu W<R0	<	1251/200000	not identified
+3	inner	7/10	W<Rflat	<	9/2000000	not identified
+3	inner	7/10	Rflat<R1	<	3/2000000	not identified
+3	inner	7/10	R1<R0	<	6261/1000000	not identified
+3	inner	7/10	(W/Wr)^3<sqrt p	<	62677/2000000	not identified
+3	inner	7/10	1<n(Wr)	<	75259/2000000	not identified
+3	inner	7/10	n(V) capacity group	<	125371/2000000	yes: adaptive capacity group
+3	inner	7/10	H/HV<n(V) group	<	75259/2000000	yes: adaptive occupancy group
+3	inner	7/10	NH HV² V^6<n(V) group	<	157721/2000000	yes: adaptive volume group
+3	inner	7/10	s² n(V)/V²<=N^-nu group	<=	178533/2000000	not identified
+3	inner	7/10	n(V) capacity switch	<	112813/2000000	yes: adaptive capacity switch
+3	inner	7/10	H/HV<n(V) switch	<	87817/2000000	yes: adaptive occupancy switch
+3	inner	7/10	NH HV² V^6<n(V) switch	<	94931/2000000	yes: adaptive volume switch
+3	inner	7/10	s² n(V)/V²<=N^-nu switch	<=	191091/2000000	not identified
+3	inner	7/10	n(V) capacity maximum	<	75211/2000000	yes: adaptive capacity maximum
+3	inner	7/10	H/HV<n(V) maximum	<	22577/400000	yes: adaptive occupancy maximum
+3	inner	7/10	NH HV² V^6<n(V) maximum	<	82397/2000000	yes: adaptive volume maximum
+3	inner	7/10	s² n(V)/V²<=N^-nu maximum	<=	178557/2000000	not identified
+3	inner	7/10	s n(V)/V<=N^-nu group	<=	51631/2000000	not identified
+3	inner	7/10	s² n(V)/(Wr V)<=N^-nu group	<=	178533/2000000	not identified
+3	inner	7/10	s n(V)/V<=N^-nu flat	<=	51631/2000000	not identified
+3	inner	7/10	s² n(V)/(Wr V)<=N^-nu flat	<=	178533/2000000	not identified
+3	inner	7/10	s n(V)/V<=N^-nu switch	<=	51631/2000000	not identified
+3	inner	7/10	s² n(V)/(Wr V)<=N^-nu switch	<=	178533/2000000	not identified
+3	inner	7/10	s_up R0²/(Wr W R1)<1	<	2509/80000	not identified
+3	inner	7/10	k s_up²/(Wr R0) R1²/Rflat²<1	<	3/1000000	not identified
+3	inner	7/10	NH BE²U⁴	<	223883363/5000000000	yes: broad trigger
+3	inner	7/10	bP^2E<H U*	<	437103363/5000000000	yes: dynamic meshes
+3	inner	7/10	B_a³<h0 bm²	<	175688257/2000000000	not identified
+3	inner	7/10	bs<h0	<	10843/125000	not identified
+3	inner	7/10	H³ U*<b	<	174349/1000000	yes: relative motion
+3	inner	7/10	h_e B_a²<h0 bm²	<	1826279/10000000000	yes: dynamic tube
+3	inner	7/10	b<h0 Um	<	33873691/312500000	yes: shadow speed separation
+3	inner	7/10	shadow regular	<	54880389/625000000	yes: shadow regular
+3	inner	7/10	shadow regular fast	<	8739/200000	yes: shadow fixed
+3	inner	7/10	shadow ball	<	1756527509/10000000000	yes: shadow volume
+3	inner	7/10	mixed additional witness	<	4413/50000	not identified
+3	inner	7/10	N h_e B_a² U*³	<	879912503/10000000000	not identified
+3	inner	7/10	N h_e b²P^a	<	3/50000	yes: primary count
+3	inner	7/10	H B speed	<	8497329/78125000	yes: shadow duration
+3	inner	7/10	D_E<s	<	242108363/10000000000	yes: primary velocity
+3	inner	7/10	H² D_E<d0	<	3048638363/10000000000	yes: primary group drift
+3	inner	7/10	s²/Um<dm	<	1953/50000	yes: shadow medium
+3	inner	7/10	s²H<b	<	20689/250000	yes: regular restart
+3	inner	7/10	N eps³<1	<	11/10	yes: occupation outside unit radius
+3	inner	7/10	H<h_s? no: s²<h_s	<	6/125	yes: floor impulse
+3	inner	7/10	k lambda<-Delta	<	39129/1000000	yes: stress smallness
+3	inner	7/10	k<T*	<	34543/100000	yes: stress removal times
+3	inner	7/10	T*<sqrt N	<	10851/200000	yes: stress time ceiling
+3	inner	7/10	N^delta sqrt k Ws<W²	<	39131/2000000	yes: stress continuation
+3	inner	7/10	Y/k<H	<	2318363/10000000000	yes: ordinary velocity at entry
+3	inner	7/10	Y/k<ds	<	437708363/10000000000	not identified
+3	inner	7/10	a<2c	<	622139/10000000000	yes: upper threshold
+3	inner	7/10	2c<E	<	582001/10000000000	yes: final exposure
+3	inner	7/10	mixed medium radius	<	2182967509/20000000000	yes: mixed medium radius
+3	inner	7/10	mixed medium trajectory	<	597497/10000000000	yes: mixed medium trajectory
+3	inner	7/10	mixed medium velocity	<	225312491/20000000000	yes: mixed medium velocity
+3	inner	7/10	mixed medium drift	<	425832491/20000000000	yes: mixed medium drift
+3	inner	7/10	mixed medium pressure	<	1345367491/10000000000	yes: mixed medium pressure
+3	inner	7/10	mixed medium free derivative	<	605757497/4000000000	yes: mixed medium free derivative
+3	inner	7/10	mixed medium reference acceleration	<	874897497/10000000000	yes: mixed medium reference acceleration
+3	inner	7/10	mixed medium angular derivative	<	391142467/20000000000	yes: mixed medium angular derivative
+3	inner	7/10	mixed medium full interval cost	<	1953/50000	yes: mixed medium full interval cost
+3	inner	7/10	mixed medium first impulse	<	391197497/10000000000	yes: mixed medium first impulse
+3	inner	7/10	mixed secondary radius	<	437702503/10000000000	yes: mixed secondary radius
+3	inner	7/10	mixed secondary trajectory	<	597497/10000000000	yes: mixed secondary trajectory
+3	inner	7/10	mixed secondary velocity	<	766437497/10000000000	yes: mixed secondary velocity
+3	inner	7/10	mixed secondary drift	<	866697497/10000000000	yes: mixed secondary drift
+3	inner	7/10	mixed secondary pressure	<	1326464997/5000000000	yes: mixed secondary pressure
+3	inner	7/10	mixed secondary free derivative	<	1084087497/5000000000	yes: mixed secondary free derivative
+3	inner	7/10	mixed secondary reference acceleration	<	874897497/10000000000	yes: mixed secondary reference acceleration
+3	inner	7/10	mixed secondary angular derivative	<	539228747/2500000000	yes: mixed secondary angular derivative
+3	inner	7/10	mixed secondary full interval cost	<	1953/50000	yes: mixed secondary full interval cost
+3	inner	7/10	mixed secondary first impulse	<	391197497/10000000000	yes: mixed secondary first impulse
+3	inner	7/10	mixed unrestricted radius	<	545275273/5000000000	yes: mixed unrestricted radius
+3	inner	7/10	mixed unrestricted trajectory	<	304909/2500000000	yes: mixed unrestricted trajectory
+3	inner	7/10	mixed unrestricted velocity	<	56794727/5000000000	yes: mixed unrestricted velocity
+3	inner	7/10	mixed unrestricted drift	<	106924727/5000000000	yes: mixed unrestricted drift
+3	inner	7/10	mixed unrestricted pressure	<	336808477/2500000000	yes: mixed unrestricted pressure
+3	inner	7/10	mixed unrestricted free derivative	<	151594909/1000000000	yes: mixed unrestricted free derivative
+3	inner	7/10	mixed unrestricted reference acceleration	<	218879909/2500000000	yes: mixed unrestricted reference acceleration
+3	inner	7/10	mixed unrestricted angular derivative	<	99496499/5000000000	yes: mixed unrestricted angular derivative
+3	inner	7/10	mixed unrestricted full interval cost	<	1953/50000	yes: mixed unrestricted full interval cost
+3	inner	7/10	mixed unrestricted first impulse	<	97954909/2500000000	yes: mixed unrestricted first impulse
+3	inner	7/10	mixed restricted initial radius	<	545275273/5000000000	not identified
+3	inner	7/10	mixed restricted initial trajectory	<	304909/2500000000	not identified
+3	inner	7/10	mixed restricted initial velocity	<	56794727/5000000000	not identified
+3	inner	7/10	mixed restricted initial drift	<	106924727/5000000000	not identified
+3	inner	7/10	mixed restricted initial pressure	<	336808477/2500000000	not identified
+3	inner	7/10	mixed restricted initial free derivative	<	151594909/1000000000	not identified
+3	inner	7/10	mixed restricted initial reference acceleration	<	218879909/2500000000	not identified
+3	inner	7/10	mixed restricted initial angular derivative	<	199294033/10000000000	not identified
+3	inner	7/10	mixed restricted initial full interval cost	<	1953/50000	not identified
+3	inner	7/10	mixed restricted initial first impulse	<	97954909/2500000000	not identified
+3	inner	7/10	mixed restricted final radius	<	545275273/5000000000	yes: mixed restricted final radius
+3	inner	7/10	mixed restricted final trajectory	<	304909/2500000000	yes: mixed restricted final trajectory
+3	inner	7/10	mixed restricted final velocity	<	56794727/5000000000	yes: mixed restricted final velocity
+3	inner	7/10	mixed restricted final drift	<	106924727/5000000000	yes: mixed restricted final drift
+3	inner	7/10	mixed restricted final pressure	<	336808477/2500000000	yes: mixed restricted final pressure
+3	inner	7/10	mixed restricted final free derivative	<	151594909/1000000000	yes: mixed restricted final free derivative
+3	inner	7/10	mixed restricted final reference acceleration	<	218879909/2500000000	yes: mixed restricted final reference acceleration
+3	inner	7/10	mixed restricted final angular derivative	<	33890123/1250000000	yes: mixed restricted final angular derivative
+3	inner	7/10	mixed restricted final full interval cost	<	1953/50000	yes: mixed restricted final full interval cost
+3	inner	7/10	mixed restricted final first impulse	<	97954909/2500000000	yes: mixed restricted final first impulse
+3	inner	7/10	5361/5000 J grows	<	509090323/30000000000	yes: narrow growth 5361/5000
+3	inner	7/10	5361/5000 J³<P^T2	<	60207/1000000000	yes: narrow slabs 5361/5000
+3	inner	7/10	5361/5000 eps/s<theta2	<	3250517607/10000000000	yes: narrow length 5361/5000
+3	inner	7/10	5361/5000 J s<W	<	1582629677/30000000000	yes: narrow rate 5361/5000
+3	inner	7/10	5361/5000 BE J<theta2W	<	778047587/30000000000	yes: narrow coverage 5361/5000
+3	inner	7/10	5361/5000 restricted aperture	<	180621/2000000000	not identified
+3	inner	7/10	5361/5000 restricted cap	<	545275273/5000000000	not identified
+3	inner	7/10	5361/5000 H²<separation	<	173979/1000000	not identified
+3	inner	7/10	5361/5000 forest rate	<	585872713/15000000000	yes: forest mean 5361/5000
+3	inner	7/10	5361/5000 first width	<	620658089/5000000000	yes: width at exposure 5361/5000 slot 1
+3	inner	7/10	5361/5000 second width	<	3051038253/10000000000	yes: width at exposure 5361/5000 slot 2
+3	inner	7/10	5361/5000 first list length	<	195304901/5000000000	yes: list length at exposure 5361/5000 slot 1
+3	inner	7/10	5361/5000 second list length	<	106367071/2000000000	yes: list length at exposure 5361/5000 slot 2
+3	inner	7/10	5361/5000 capacity mean	<	653626583/7500000000	yes: capacity mean 5361/5000 0 0
+3	inner	7/10	21473/10000 J grows	<	292866917/15000000000	yes: narrow growth 21473/10000
+3	inner	7/10	21473/10000 J³<P^T2	<	60207/1000000000	yes: narrow slabs 21473/10000
+3	inner	7/10	21473/10000 eps/s<theta2	<	198367131/625000000	yes: narrow length 21473/10000
+3	inner	7/10	21473/10000 J s<W	<	752993083/15000000000	yes: narrow rate 21473/10000
+3	inner	7/10	21473/10000 BE J<theta2W	<	471473543/30000000000	yes: narrow coverage 21473/10000
+3	inner	7/10	21473/10000 restricted aperture	<	622139/10000000000	not identified
+3	inner	7/10	21473/10000 restricted cap	<	874788727/10000000000	not identified
+3	inner	7/10	21473/10000 H²<separation	<	1524028181/10000000000	not identified
+3	inner	7/10	21473/10000 forest rate	<	14648323/375000000	yes: forest mean 21473/10000
+3	inner	7/10	21473/10000 first width	<	289135761/2000000000	yes: width at exposure 21473/10000 slot 1
+3	inner	7/10	21473/10000 second width	<	71009349/250000000	yes: width at exposure 21473/10000 slot 2
+3	inner	7/10	21473/10000 first list length	<	390589733/10000000000	yes: list length at exposure 21473/10000 slot 1
+3	inner	7/10	21473/10000 second list length	<	527299761/10000000000	yes: list length at exposure 21473/10000 slot 2
+3	inner	7/10	21473/10000 capacity mean	<	585472259/7500000000	yes: capacity mean 21473/10000 0 0
+3	inner	7/10	r>E-xi	<	396610433/10000000000	yes: width
+3	inner	7/10	2xi<r	<	41287293/500000000	yes: demand
+3	inner	7/10	NHb²s²<d0	<	489/12500	yes: repeated partner count
+3	inner	7/10	s²P^(2E/3)<d0	<	809483363/15000000000	yes: displacement list length
+3	inner	7/10	bP^(3E+xi)<H	<	879013019/10000000000	yes: sampled separator
+3	inner	7/10	bP^(E+xi)<HU*	<	1304546293/10000000000	yes: sampled cover
+3	inner	7/10	q/(s² b U*)<1	<	132571/500000	yes: impact single
+3	inner	7/10	q N H BE²/(b s²)<1	<	895068363/5000000000	yes: impact multiple
+3	inner	7/10	NHb²<P^r	<	489/12500	yes: repeated partner count
+3	inner	7/10	two-time sampled mean	<	708426293/2500000000	yes: sampled list
+3	inner	739/1000	h<H	<	86901/1000000	not identified
+3	inner	739/1000	H<Wr	<	8743/100000	yes: regular speed vs phase width
+3	inner	739/1000	Wr<W	<	6273/1000000	not identified
+3	inner	739/1000	NH3Wr6	<	41231/1000000	yes: group test one
+3	inner	739/1000	d<D	<	111677/3000000	not identified
+3	inner	739/1000	b<D	<	173669/3000000	not identified
+3	inner	739/1000	bm<Ba	<	213955609/10000000000	yes: medium threshold
+3	inner	739/1000	Ba<BE	<	60207/500000000	yes: dynamic threshold
+3	inner	739/1000	BE<bs	<	437708363/10000000000	yes: primary versus secondary
+3	inner	739/1000	bs<he	<	437702503/10000000000	yes: secondary flight
+3	inner	739/1000	he<HWr	<	597497/10000000000	yes: flight vs block
+3	inner	739/1000	Nh0b2	<	3/50000	yes: primary count
+3	inner	739/1000	d0<s	<	17361/200000	not identified
+3	inner	739/1000	s<ds	<	3/50000	yes: secondary speed separation
+3	inner	739/1000	ds<Wr	<	43891/1000000	yes: secondary speed vs reference
+3	inner	739/1000	dm<DE	<	215159749/10000000000	yes: medium below last exposure
+3	inner	739/1000	DE<ds	<	437708363/10000000000	not identified
+3	inner	739/1000	ds<Um	<	40766757/625000000	yes: intermediate speed
+3	inner	739/1000	s2/d0<U*	<	3/50000	yes: primary threshold
+3	inner	739/1000	Wr<U*	<	21457/500000	yes: group separation
+3	inner	739/1000	bs<H Um	<	5091079/78125000	yes: secondary mesh
+3	inner	739/1000	Ba<H Um	<	218114123/2000000000	yes: intermediate width
+3	inner	739/1000	H2 U*<ds	<	261153/1000000	yes: relative drift
+3	inner	739/1000	H d0<b	<	61/1000000	yes: primary radius
+3	inner	739/1000	H ds<bs	<	61/1000000	yes: secondary drift
+3	inner	739/1000	ds P^E<U*	<	437108363/10000000000	yes: speed group
+3	inner	739/1000	rho_m	<	26193/200000	yes: trigger medium
+3	inner	739/1000	rho_s	<	108825861/625000000	yes: trigger secondary
+3	inner	739/1000	Nh0bm2 rho_m	<	54917889/625000000	yes: group volume medium
+3	inner	739/1000	Nh0bs2 rho_s	<	282111/625000000	yes: group volume secondary
+3	inner	739/1000	H bs<d0	<	32629/125000	yes: pre-entry variation, slow radius
+3	inner	739/1000	H sqrt(pq/b)<d0	<	42181/200000	yes: pre-entry variation, Bernstein variance
+3	inner	739/1000	H pq/b2<d0	<	73913/1000000	yes: pre-entry variation, Bernstein maximum
+3	inner	739/1000	s2/U*<d0	<	3/50000	yes: primary threshold
+3	inner	739/1000	s2H/h0<d0	<	3/50000	yes: regular impulse, later visits
+3	inner	739/1000	s2/Wr<Da	<	1197497/10000000000	yes: first mixed visit
+3	inner	739/1000	s2H/he<Da	<	3/50000	not identified
+3	inner	739/1000	Da<H	<	3522503/10000000000	not identified
+3	inner	739/1000	NHbs2Um4	<	27217347/625000000	yes: secondary edges
+3	inner	739/1000	s2<hs	<	9/1000	yes: floor impulse
+3	inner	739/1000	hs<h0	<	17193/500000	yes: floor length
+3	inner	739/1000	Nhs3ds2	<	211/12500	yes: floor count
+3	inner	739/1000	HP^E<1	<	1308848363/10000000000	yes: time group
+3	inner	739/1000	NHbs2U4<P^2l	<	244611/625000000	yes: secondary shadow
+3	inner	739/1000	eps <= H Wr	<=	59809/125000	not identified
+3	inner	739/1000	kq/(H Wr3)<=N^-nu	<=	466053/1000000	not identified
+3	inner	739/1000	s<=s_up	<=	121/2000000	not identified
+3	inner	739/1000	N^2nu W<R0	<	1251/200000	not identified
+3	inner	739/1000	W<Rflat	<	9/2000000	not identified
+3	inner	739/1000	Rflat<R1	<	3/2000000	not identified
+3	inner	739/1000	R1<R0	<	6261/1000000	not identified
+3	inner	739/1000	(W/Wr)^3<sqrt p	<	62677/2000000	not identified
+3	inner	739/1000	1<n(Wr)	<	75259/2000000	not identified
+3	inner	739/1000	n(V) capacity group	<	125371/2000000	yes: adaptive capacity group
+3	inner	739/1000	H/HV<n(V) group	<	75259/2000000	yes: adaptive occupancy group
+3	inner	739/1000	NH HV² V^6<n(V) group	<	157721/2000000	yes: adaptive volume group
+3	inner	739/1000	s² n(V)/V²<=N^-nu group	<=	100533/2000000	not identified
+3	inner	739/1000	n(V) capacity switch	<	112813/2000000	yes: adaptive capacity switch
+3	inner	739/1000	H/HV<n(V) switch	<	87817/2000000	yes: adaptive occupancy switch
+3	inner	739/1000	NH HV² V^6<n(V) switch	<	94931/2000000	yes: adaptive volume switch
+3	inner	739/1000	s² n(V)/V²<=N^-nu switch	<=	113091/2000000	not identified
+3	inner	739/1000	n(V) capacity maximum	<	75211/2000000	yes: adaptive capacity maximum
+3	inner	739/1000	H/HV<n(V) maximum	<	22577/400000	yes: adaptive occupancy maximum
+3	inner	739/1000	NH HV² V^6<n(V) maximum	<	82397/2000000	yes: adaptive volume maximum
+3	inner	739/1000	s² n(V)/V²<=N^-nu maximum	<=	100557/2000000	not identified
+3	inner	739/1000	s n(V)/V<=N^-nu group	<=	12631/2000000	not identified
+3	inner	739/1000	s² n(V)/(Wr V)<=N^-nu group	<=	100533/2000000	not identified
+3	inner	739/1000	s n(V)/V<=N^-nu flat	<=	12631/2000000	not identified
+3	inner	739/1000	s² n(V)/(Wr V)<=N^-nu flat	<=	100533/2000000	not identified
+3	inner	739/1000	s n(V)/V<=N^-nu switch	<=	12631/2000000	not identified
+3	inner	739/1000	s² n(V)/(Wr V)<=N^-nu switch	<=	100533/2000000	not identified
+3	inner	739/1000	s_up R0²/(Wr W R1)<1	<	2509/80000	not identified
+3	inner	739/1000	k s_up²/(Wr R0) R1²/Rflat²<1	<	3/1000000	not identified
+3	inner	739/1000	NH BE²U⁴	<	223883363/5000000000	yes: broad trigger
+3	inner	739/1000	bP^2E<H U*	<	437103363/5000000000	yes: dynamic meshes
+3	inner	739/1000	B_a³<h0 bm²	<	175688257/2000000000	not identified
+3	inner	739/1000	bs<h0	<	10843/125000	not identified
+3	inner	739/1000	H³ U*<b	<	174349/1000000	yes: relative motion
+3	inner	739/1000	h_e B_a²<h0 bm²	<	1826279/10000000000	yes: dynamic tube
+3	inner	739/1000	b<h0 Um	<	33873691/312500000	yes: shadow speed separation
+3	inner	739/1000	shadow regular	<	54880389/625000000	yes: shadow regular
+3	inner	739/1000	shadow regular fast	<	8739/200000	yes: shadow fixed
+3	inner	739/1000	shadow ball	<	1756527509/10000000000	yes: shadow volume
+3	inner	739/1000	mixed additional witness	<	4413/50000	not identified
+3	inner	739/1000	N h_e B_a² U*³	<	879912503/10000000000	not identified
+3	inner	739/1000	N h_e b²P^a	<	3/50000	yes: primary count
+3	inner	739/1000	H B speed	<	8497329/78125000	yes: shadow duration
+3	inner	739/1000	D_E<s	<	437108363/10000000000	yes: primary velocity
+3	inner	739/1000	H² D_E<d0	<	3048638363/10000000000	yes: primary group drift
+3	inner	739/1000	s²/Um<dm	<	3/50000	yes: shadow medium
+3	inner	739/1000	s²H<b	<	10939/250000	yes: regular restart
+3	inner	739/1000	N eps³<1	<	1217/1000	yes: occupation outside unit radius
+3	inner	739/1000	H<h_s? no: s²<h_s	<	9/1000	yes: floor impulse
+3	inner	739/1000	k lambda<-Delta	<	129/1000000	yes: stress smallness
+3	inner	739/1000	k<T*	<	38443/100000	yes: stress removal times
+3	inner	739/1000	T*<sqrt N	<	3051/200000	yes: stress time ceiling
+3	inner	739/1000	N^delta sqrt k Ws<W²	<	131/2000000	yes: stress continuation
+3	inner	739/1000	Y/k<H	<	2318363/10000000000	yes: ordinary velocity at entry
+3	inner	739/1000	Y/k<ds	<	437708363/10000000000	not identified
+3	inner	739/1000	a<2c	<	622139/10000000000	yes: upper threshold
+3	inner	739/1000	2c<E	<	582001/10000000000	yes: final exposure
+3	inner	739/1000	mixed medium radius	<	2182967509/20000000000	yes: mixed medium radius
+3	inner	739/1000	mixed medium trajectory	<	597497/10000000000	yes: mixed medium trajectory
+3	inner	739/1000	mixed medium velocity	<	225312491/20000000000	yes: mixed medium velocity
+3	inner	739/1000	mixed medium drift	<	425832491/20000000000	yes: mixed medium drift
+3	inner	739/1000	mixed medium pressure	<	1345367491/10000000000	yes: mixed medium pressure
+3	inner	739/1000	mixed medium free derivative	<	605757497/4000000000	yes: mixed medium free derivative
+3	inner	739/1000	mixed medium reference acceleration	<	874897497/10000000000	yes: mixed medium reference acceleration
+3	inner	739/1000	mixed medium angular derivative	<	1142467/20000000000	yes: mixed medium angular derivative
+3	inner	739/1000	mixed medium full interval cost	<	3/50000	yes: mixed medium full interval cost
+3	inner	739/1000	mixed medium first impulse	<	1197497/10000000000	yes: mixed medium first impulse
+3	inner	739/1000	mixed secondary radius	<	437702503/10000000000	yes: mixed secondary radius
+3	inner	739/1000	mixed secondary trajectory	<	597497/10000000000	yes: mixed secondary trajectory
+3	inner	739/1000	mixed secondary velocity	<	766437497/10000000000	yes: mixed secondary velocity
+3	inner	739/1000	mixed secondary drift	<	866697497/10000000000	yes: mixed secondary drift
+3	inner	739/1000	mixed secondary pressure	<	1326464997/5000000000	yes: mixed secondary pressure
+3	inner	739/1000	mixed secondary free derivative	<	1084087497/5000000000	yes: mixed secondary free derivative
+3	inner	739/1000	mixed secondary reference acceleration	<	874897497/10000000000	yes: mixed secondary reference acceleration
+3	inner	739/1000	mixed secondary angular derivative	<	490478747/2500000000	yes: mixed secondary angular derivative
+3	inner	739/1000	mixed secondary full interval cost	<	3/50000	yes: mixed secondary full interval cost
+3	inner	739/1000	mixed secondary first impulse	<	1197497/10000000000	yes: mixed secondary first impulse
+3	inner	739/1000	mixed unrestricted radius	<	545275273/5000000000	yes: mixed unrestricted radius
+3	inner	739/1000	mixed unrestricted trajectory	<	304909/2500000000	yes: mixed unrestricted trajectory
+3	inner	739/1000	mixed unrestricted velocity	<	56794727/5000000000	yes: mixed unrestricted velocity
+3	inner	739/1000	mixed unrestricted drift	<	106924727/5000000000	yes: mixed unrestricted drift
+3	inner	739/1000	mixed unrestricted pressure	<	336808477/2500000000	yes: mixed unrestricted pressure
+3	inner	739/1000	mixed unrestricted free derivative	<	151594909/1000000000	yes: mixed unrestricted free derivative
+3	inner	739/1000	mixed unrestricted reference acceleration	<	218879909/2500000000	yes: mixed unrestricted reference acceleration
+3	inner	739/1000	mixed unrestricted angular derivative	<	1996499/5000000000	yes: mixed unrestricted angular derivative
+3	inner	739/1000	mixed unrestricted full interval cost	<	3/50000	yes: mixed unrestricted full interval cost
+3	inner	739/1000	mixed unrestricted first impulse	<	454909/2500000000	yes: mixed unrestricted first impulse
+3	inner	739/1000	mixed restricted initial radius	<	545275273/5000000000	not identified
+3	inner	739/1000	mixed restricted initial trajectory	<	304909/2500000000	not identified
+3	inner	739/1000	mixed restricted initial velocity	<	56794727/5000000000	not identified
+3	inner	739/1000	mixed restricted initial drift	<	106924727/5000000000	not identified
+3	inner	739/1000	mixed restricted initial pressure	<	336808477/2500000000	not identified
+3	inner	739/1000	mixed restricted initial free derivative	<	151594909/1000000000	not identified
+3	inner	739/1000	mixed restricted initial reference acceleration	<	218879909/2500000000	not identified
+3	inner	739/1000	mixed restricted initial angular derivative	<	4294033/10000000000	not identified
+3	inner	739/1000	mixed restricted initial full interval cost	<	3/50000	not identified
+3	inner	739/1000	mixed restricted initial first impulse	<	454909/2500000000	not identified
+3	inner	739/1000	mixed restricted final radius	<	545275273/5000000000	yes: mixed restricted final radius
+3	inner	739/1000	mixed restricted final trajectory	<	304909/2500000000	yes: mixed restricted final trajectory
+3	inner	739/1000	mixed restricted final velocity	<	56794727/5000000000	yes: mixed restricted final velocity
+3	inner	739/1000	mixed restricted final drift	<	106924727/5000000000	yes: mixed restricted final drift
+3	inner	739/1000	mixed restricted final pressure	<	336808477/2500000000	yes: mixed restricted final pressure
+3	inner	739/1000	mixed restricted final free derivative	<	151594909/1000000000	yes: mixed restricted final free derivative
+3	inner	739/1000	mixed restricted final reference acceleration	<	218879909/2500000000	yes: mixed restricted final reference acceleration
+3	inner	739/1000	mixed restricted final angular derivative	<	9515123/1250000000	yes: mixed restricted final angular derivative
+3	inner	739/1000	mixed restricted final full interval cost	<	3/50000	yes: mixed restricted final full interval cost
+3	inner	739/1000	mixed restricted final first impulse	<	454909/2500000000	yes: mixed restricted final first impulse
+3	inner	739/1000	5361/5000 J grows	<	509090323/30000000000	yes: narrow growth 5361/5000
+3	inner	739/1000	5361/5000 J³<P^T2	<	60207/1000000000	yes: narrow slabs 5361/5000
+3	inner	739/1000	5361/5000 eps/s<theta2	<	3835517607/10000000000	yes: narrow length 5361/5000
+3	inner	739/1000	5361/5000 J s<W	<	997629677/30000000000	yes: narrow rate 5361/5000
+3	inner	739/1000	5361/5000 BE J<theta2W	<	778047587/30000000000	yes: narrow coverage 5361/5000
+3	inner	739/1000	5361/5000 restricted aperture	<	180621/2000000000	not identified
+3	inner	739/1000	5361/5000 restricted cap	<	545275273/5000000000	not identified
+3	inner	739/1000	5361/5000 H²<separation	<	173979/1000000	not identified
+3	inner	739/1000	5361/5000 forest rate	<	872713/15000000000	yes: forest mean 5361/5000
+3	inner	739/1000	5361/5000 first width	<	620658089/5000000000	yes: width at exposure 5361/5000 slot 1
+3	inner	739/1000	5361/5000 second width	<	3051038253/10000000000	yes: width at exposure 5361/5000 slot 2
+3	inner	739/1000	5361/5000 first list length	<	304901/5000000000	yes: list length at exposure 5361/5000 slot 1
+3	inner	739/1000	5361/5000 second list length	<	28367071/2000000000	yes: list length at exposure 5361/5000 slot 2
+3	inner	739/1000	5361/5000 capacity mean	<	68626583/7500000000	yes: capacity mean 5361/5000 0 0
+3	inner	739/1000	21473/10000 J grows	<	292866917/15000000000	yes: narrow growth 21473/10000
+3	inner	739/1000	21473/10000 J³<P^T2	<	60207/1000000000	yes: narrow slabs 21473/10000
+3	inner	739/1000	21473/10000 eps/s<theta2	<	234929631/625000000	yes: narrow length 21473/10000
+3	inner	739/1000	21473/10000 J s<W	<	460493083/15000000000	yes: narrow rate 21473/10000
+3	inner	739/1000	21473/10000 BE J<theta2W	<	471473543/30000000000	yes: narrow coverage 21473/10000
+3	inner	739/1000	21473/10000 restricted aperture	<	622139/10000000000	not identified
+3	inner	739/1000	21473/10000 restricted cap	<	874788727/10000000000	not identified
+3	inner	739/1000	21473/10000 H²<separation	<	1524028181/10000000000	not identified
+3	inner	739/1000	21473/10000 forest rate	<	23323/375000000	yes: forest mean 21473/10000
+3	inner	739/1000	21473/10000 first width	<	289135761/2000000000	yes: width at exposure 21473/10000 slot 1
+3	inner	739/1000	21473/10000 second width	<	71009349/250000000	yes: width at exposure 21473/10000 slot 2
+3	inner	739/1000	21473/10000 first list length	<	589733/10000000000	yes: list length at exposure 21473/10000 slot 1
+3	inner	739/1000	21473/10000 second list length	<	137299761/10000000000	yes: list length at exposure 21473/10000 slot 2
+3	inner	739/1000	21473/10000 capacity mean	<	472259/7500000000	yes: capacity mean 21473/10000 0 0
+3	inner	739/1000	r>E-xi	<	6610433/10000000000	yes: width
+3	inner	739/1000	2xi<r	<	21787293/500000000	yes: demand
+3	inner	739/1000	NHb²s²<d0	<	3/25000	yes: repeated partner count
+3	inner	739/1000	s²P^(2E/3)<d0	<	224483363/15000000000	yes: displacement list length
+3	inner	739/1000	bP^(3E+xi)<H	<	879013019/10000000000	yes: sampled separator
+3	inner	739/1000	bP^(E+xi)<HU*	<	1304546293/10000000000	yes: sampled cover
+3	inner	739/1000	q/(s² b U*)<1	<	152071/500000	yes: impact single
+3	inner	739/1000	q N H BE²/(b s²)<1	<	1090068363/5000000000	yes: impact multiple
+3	inner	739/1000	NHb²<P^r	<	3/25000	yes: repeated partner count
+3	inner	739/1000	two-time sampled mean	<	513426293/2500000000	yes: sampled list
+4	inner	7/10	Nhd²	<	999/500000	yes: contact forest
+4	inner	7/10	Nh_c r_+²	<=	0	not identified
+4	inner	7/10	h(h+d_s)<d	<	20761/1000000	not identified
+4	inner	7/10	pq/d²	<	158567/1000000	yes: instantaneous Bernstein
+4	inner	7/10	h_c'<h	<	3/50000	not identified
+4	inner	7/10	h_c'<w	<	3047/20000	not identified
+4	inner	7/10	Nh_c'd²	<	1029/500000	not identified
+4	inner	7/10	(W/w)^3<H/h_c'	<	2019/1000000	not identified
+4	inner	7/10	k sqrt(qW/H)<w²	<	271307/2000000	not identified
+4	inner	7/10	d<dplus	<	999/1000000	yes: physical radius below near radius
+4	inner	7/10	dplus<D	<	2717/75000	yes: near radius below spacing
+4	inner	7/10	D<h	<	2717/37500	yes: spacing below step
+4	inner	7/10	dplus<r0	<	13933/200000	yes: near radius vs force split
+4	inner	7/10	C+<pN^.0098	<	287/200000	not identified
+4	inner	7/10	core within d	<	329441/1000000	yes: core inside contact scale
+4	inner	7/10	self violation count	<	72239/200000	yes: self price violations
+4	inner	7/10	mixed violation count	<	28767/200000	yes: crossing price violations
+4	inner	7/10	signed strengthened self	<	55679/200000	not identified
+4	inner	7/10	signed strengthened mixed	<	12207/200000	not identified
+4	inner	7/10	flat mixed N h³dflat<ph	<	317/500000	yes: signed positive mixed
+4	inner	7/10	h²a1/eps<1	<	40321/500000	not identified
+4	inner	7/10	h²a1/eps<N^-nu1	<	29971/500000	not identified
+4	inner	7/10	h(h+ds)/d<N^-nu1	<	61/1000000	not identified
+4	inner	7/10	exclude slow core	<	215711/200000	yes: exclude slow core visits
+4	inner	7/10	exterior absorption	<	410083/500000	yes: exterior comparison, absorption
+4	inner	7/10	hp_+²(q/d²+h)²	<	270071/500000	not identified
+4	inner	7/10	mu_+(h+ds)<1	<	6969/62500	not identified
+4	inner	7/10	weighted row incidence	<	676331/1000000	yes: weighted row incidence
+4	inner	7/10	near T refined	<	79643/1000000	not identified
+4	inner	7/10	projected spatial shift	<	91829/1000000	yes: score increments, spatial
+4	inner	7/10	score square row	<	98501/125000	yes: score squared row
+4	inner	7/10	score sqrt(h/d)	<	90951/2000000	yes: score revised
+4	inner	7/10	score enlarged radius	<	12169/500000	yes: score increments, enlarged radius
+4	inner	7/10	score error factor	<	4883/40000	not identified
+4	inner	7/10	Taylor remainder	<	39699793/20000000000	not identified
+4	inner	7/10	flat scale	<	321441/1000000	yes: signed flat scale
+4	inner	7/10	flat abs	<	142567/1000000	yes: signed flat abs
+4	inner	7/10	flat row sq	<	281689/500000	yes: signed flat rows
+4	inner	7/10	flat retarded	<	445699/1000000	yes: signed flat retarded
+4	inner	7/10	flat force aggregate	<	23639/500000	yes: signed force aggregate
+4	inner	7/10	flat omission term	<	240243/4000000	not identified
+4	inner	7/10	far repeated incidence	<	133793/200000	yes: signed repeated
+4	inner	7/10	distinct incidence	<	659601/2000000	yes: signed distinct
+4	inner	7/10	flat far matrix	<	188859/500000	yes: signed far matrix
+4	inner	7/10	flat omitted far	<	133793/200000	not identified
+4	inner	7/10	missing mean share	<	10761/12500	yes: signed missing
+4	inner	7/10	centered variance	<	8883/40000	yes: signed gram
+4	inner	7/10	centered max	<	51881/500000	not identified
+4	inner	7/10	replace by G	<	42413/500000	not identified
+4	inner	7/10	mean shift N h² dflat²	<	379193/1000000	not identified
+4	inner	7/10	mean projection	<	28767/400000	yes: signed mean projection
+4	inner	7/10	mean GLZ square	<	176591/400000	yes: signed mean square
+4	inner	7/10	mean GLZ operator	<	3261/6250	not identified
+4	inner	7/10	mean GLZ row	<	67293/80000	not identified
+4	inner	7/10	mean GLZ sup	<	664327/1000000	yes: signed mean sup
+4	inner	7/10	mixed expectation N³ h³q²d <= h sqrt(Nh³)	<=	999/1000000	yes: mixed price
+4	outer (unsupported inner guard)	7/10	h²a1/eps<1	FAIL	-40809/500000	paper uses separate §7 bootstrap
+4	inner	739/1000	Nhd²	<	999/500000	yes: contact forest
+4	inner	739/1000	Nh_c r_+²	<=	0	not identified
+4	inner	739/1000	h(h+d_s)<d	<	20761/1000000	not identified
+4	inner	739/1000	pq/d²	<	158567/1000000	yes: instantaneous Bernstein
+4	inner	739/1000	h_c'<h	<	3/50000	not identified
+4	inner	739/1000	h_c'<w	<	3047/20000	not identified
+4	inner	739/1000	Nh_c'd²	<	1029/500000	not identified
+4	inner	739/1000	(W/w)^3<H/h_c'	<	2019/1000000	not identified
+4	inner	739/1000	k sqrt(qW/H)<w²	<	271307/2000000	not identified
+4	inner	739/1000	d<dplus	<	999/1000000	yes: physical radius below near radius
+4	inner	739/1000	dplus<D	<	2717/75000	yes: near radius below spacing
+4	inner	739/1000	D<h	<	2717/37500	yes: spacing below step
+4	inner	739/1000	dplus<r0	<	13933/200000	yes: near radius vs force split
+4	inner	739/1000	C+<pN^.0098	<	287/200000	not identified
+4	inner	739/1000	core within d	<	368441/1000000	yes: core inside contact scale
+4	inner	739/1000	self violation count	<	72239/200000	yes: self price violations
+4	inner	739/1000	mixed violation count	<	28767/200000	yes: crossing price violations
+4	inner	739/1000	signed strengthened self	<	55679/200000	not identified
+4	inner	739/1000	signed strengthened mixed	<	12207/200000	not identified
+4	inner	739/1000	flat mixed N h³dflat<ph	<	317/500000	yes: signed positive mixed
+4	inner	739/1000	h²a1/eps<1	<	20821/500000	not identified
+4	inner	739/1000	h²a1/eps<N^-nu1	<	10471/500000	not identified
+4	inner	739/1000	h(h+ds)/d<N^-nu1	<	61/1000000	not identified
+4	inner	739/1000	exclude slow core	<	254711/200000	yes: exclude slow core visits
+4	inner	739/1000	exterior absorption	<	410083/500000	yes: exterior comparison, absorption
+4	inner	739/1000	hp_+²(q/d²+h)²	<	270071/500000	not identified
+4	inner	739/1000	mu_+(h+ds)<1	<	6969/62500	not identified
+4	inner	739/1000	weighted row incidence	<	676331/1000000	yes: weighted row incidence
+4	inner	739/1000	near T refined	<	40643/1000000	not identified
+4	inner	739/1000	projected spatial shift	<	91829/1000000	yes: score increments, spatial
+4	inner	739/1000	score square row	<	98501/125000	yes: score squared row
+4	inner	739/1000	score sqrt(h/d)	<	90951/2000000	yes: score revised
+4	inner	739/1000	score enlarged radius	<	12169/500000	yes: score increments, enlarged radius
+4	inner	739/1000	score error factor	<	4883/40000	not identified
+4	inner	739/1000	Taylor remainder	<	39699793/20000000000	not identified
+4	inner	739/1000	flat scale	<	360441/1000000	yes: signed flat scale
+4	inner	739/1000	flat abs	<	142567/1000000	yes: signed flat abs
+4	inner	739/1000	flat row sq	<	281689/500000	yes: signed flat rows
+4	inner	739/1000	flat retarded	<	445699/1000000	yes: signed flat retarded
+4	inner	739/1000	flat force aggregate	<	4139/500000	yes: signed force aggregate
+4	inner	739/1000	flat omission term	<	6243/4000000	not identified
+4	inner	739/1000	far repeated incidence	<	133793/200000	yes: signed repeated
+4	inner	739/1000	distinct incidence	<	659601/2000000	yes: signed distinct
+4	inner	739/1000	flat far matrix	<	188859/500000	yes: signed far matrix
+4	inner	739/1000	flat omitted far	<	133793/200000	not identified
+4	inner	739/1000	missing mean share	<	4893/6250	yes: signed missing
+4	inner	739/1000	centered variance	<	5763/40000	yes: signed gram
+4	inner	739/1000	centered max	<	12881/500000	not identified
+4	inner	739/1000	replace by G	<	3413/500000	not identified
+4	inner	739/1000	mean shift N h² dflat²	<	379193/1000000	not identified
+4	inner	739/1000	mean projection	<	28767/400000	yes: signed mean projection
+4	inner	739/1000	mean GLZ square	<	176591/400000	yes: signed mean square
+4	inner	739/1000	mean GLZ operator	<	3261/6250	not identified
+4	inner	739/1000	mean GLZ row	<	67293/80000	not identified
+4	inner	739/1000	mean GLZ sup	<	664327/1000000	yes: signed mean sup
+4	inner	739/1000	mixed expectation N³ h³q²d <= h sqrt(Nh³)	<=	999/1000000	yes: mixed price
+4	outer (unsupported inner guard)	739/1000	h²a1/eps<1	FAIL	-60309/500000	paper uses separate §7 bootstrap

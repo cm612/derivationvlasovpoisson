@@ -1,0 +1,19 @@
+name = "thermal_chaos"
+version = "0.1.0"
+defaultTargets = ["ThermalChaos"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[require]]
+name = "coulomb_cutoff"
+path = "../../coulomb-cutoff-below-sqrtN/lean"
+
+[[lean_lib]]
+name = "ThermalChaos"
