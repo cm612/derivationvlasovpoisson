@@ -1,7 +1,7 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 12 open sorry declarations, 4459 proved, 505 files
+Counts: 10 open sorry declarations, 4544 proved, 509 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## Checkpoint: 21 December 2026
@@ -117,12 +117,10 @@ Papers: ../Coulomb-cutoff-rev4.tex (short, "rev4"), ../Coulomb-cutoff-rev3.tex (
 |---|---|---|---|---|---|---|---|---|---|
 | B.I7.7 |  | fournierGuillin_W1 | CoulombCutoff/Infra/Fluct/FournierGuillin.lean:55 | H | SKELETON | L0 | 0 |  |  |
 | B.1.7 |  | isLongDatum_of_decay_holder | CoulombCutoff/Long/S1Intro/DataCriterion.lean:40 | H | SKELETON | L0 | 0 |  |  |
-| B.1.3 |  | remark2ii_entropy | CoulombCutoff/Long/S1Intro/Remark2ii.lean:34 | M | SKELETON | L0 | 0 |  |  |
 | B.1.14 |  | remark8_holds | CoulombCutoff/Long/S1Intro/Remark8.lean:86 | M | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_upper | CoulombCutoff/Long/S1Intro/Remark9.lean:74 | H | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_lower | CoulombCutoff/Long/S1Intro/Remark9.lean:90 | H | SKELETON | L0 | 0 |  |  |
 | B.1.15 |  | remark9_lln | CoulombCutoff/Long/S1Intro/Remark9.lean:102 | H | SKELETON | L0 | 0 |  |  |
-| B.2.3 |  | remark7_holds | CoulombCutoff/Long/S2Law/Remark7.lean:31 | M | SKELETON | L0 | 0 |  |  |
 |  |  | cap_centre_differentiable_long | CoulombCutoff/Long/S4Pair/Cap.lean:655 |  | SKELETON | L0 | 0 |  |  |
 | B.4.14 |  | int_R_small | CoulombCutoff/Long/S4Pair/ShortAverage.lean:83 | H | SKELETON | L0 | 0 |  |  |
 | B.6.7 |  | trajectory_cluster_events | CoulombCutoff/Long/S6Visits/Sharpness.lean:180 | H | SKELETON | L0 | 0 |  |  |

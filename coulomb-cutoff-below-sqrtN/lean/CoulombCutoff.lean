@@ -424,6 +424,7 @@ public import CoulombCutoff.Long.S7Fluct.OneParticle
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S7Fluct.CorrectionPairTotal
 public import CoulombCutoff.Long.S1Intro.Remark2i
+public import CoulombCutoff.Long.S1Intro.EntropyAux
 public import CoulombCutoff.Long.S1Intro.Remark2ii
 public import CoulombCutoff.Long.S1Intro.DataExamples
 public import CoulombCutoff.Long.S1Intro.DataCriterion
