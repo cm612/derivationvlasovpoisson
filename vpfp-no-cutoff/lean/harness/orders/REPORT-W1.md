@@ -1,5 +1,34 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: Wiener reversal (this commit; base main d28d6b6)
+
+**PROVED:** `VPFPChaos/Forward/WienerRev.lean`, `VPFPChaos.wiener_rev`.
+The given statement is unchanged. Prove that each reversed scalar process
+is Gaussian by finite linear combinations and compute covariance using
+`min(max r s,max r t)=max r s` and truncated subtraction. Equality of
+finite-dimensional distributions, independence across coordinates and
+the fact that the coordinate evaluations generate the path Borel
+sigma algebra give invariance of the one-particle measure. The finite
+product map gives the stated N-particle result, including N=0. All
+maps are measurable; no stochastic integral or new axioms.
+Direct Lean check and canonical build succeeded (6688 jobs).
+
+```
+'VPFPChaos.wiener_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A accepted F0 and confirmed the F3 correction in d28d6b6.
+The additional periodicity audit: `Pk_props` asserts no periodicity
+conclusion, so no hypothesis needed for its stated bounds/continuity;
+a separate periodicity lemma will require periodic η and ψ for assembly.
+`mollify_backward` already assumes periodic η and every U_r, hence ψ
+by the identity at zero. `Pk_small_off` uses only pointwise support
+and killing bounds in periodic exhaustion sets, so requires no
+periodicity of η or ψ. Recommendation: keep these three given statements;
+add the periodicity auxiliary lemma at the semigroup step.
+
+**OPEN:** next `weak_timedep` (item 3).
+
 ## 2026-12-23 — dot W1: forward definitions (this commit; base main 5ee725f)
 
 **PROVED (definitions):** `VPFPChaos/Forward/Defs.lean`: `Phi`, `flipV`,
