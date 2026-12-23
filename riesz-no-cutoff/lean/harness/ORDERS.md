@@ -343,3 +343,26 @@ Add to `ShellMidScaleData` a field: `∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∀ z
 Check the same two points, "same exponent in hypothesis and conclusion" and "power scale only pointwise in a parameter", in all other statements, and report the list, also if it is empty.
 
 Continue with R4 and R5 without waiting. Next stop: STOP 2 (Gate 2a), where I compile the branch.
+
+## 2026-12-23, review of batch R4 (`882766d`, `88af62d`): the prediction is ACCEPTED, `lemma_sign` must be restated
+
+Read from the source and compared with TeX 1262–1326, 1492–1530, 1707–1724. `predictionQ` (with `½ ∇_W × (K × W) = K` beyond `2B_l`), the radii `b` and `b'` (last background update only), the omitted labels, `predictedPath` and the omission lemmas are exactly the paper's. Very good work.
+
+**R4-fix 1 (`lemma_sign` is false as stated).** `SignBlocksValidFrom` bounds the multipliers only for `N` large (`∀ᶠ N`), but the conclusion claims `Integrable` for **every** `N ≥ n₀`.
+Take `Θ = exp(|z_i|^{10})` at one value of `N ≥ n₀` and `Θ = 0` afterwards: all hypotheses hold and the product is not integrable at that `N`.
+
+**R4-fix 2 (uniformity).** The constant `C` is chosen after the block family, which does not depend on `s` or on the offsets. In the application (TeX 1910–1916) the lemma is used for all `i, j, k`, all offsets, and for `Θ_ik = m D_0 C_ik`, which depends on the time `s` through the field.
+So the constant must depend only on the constants in `|Θ_ik| ≲_* S_ik`. Both points are repaired by a statement at fixed `N`, without families indexed by `N`:
+
+    ∃ n₀, ∀ n ≥ n₀, ∀ flow, ∀ (KΘ : ℝ → ℝ) (NΘ : ℝ → ℕ), ∀ η > 0, ∃ (C : ℝ) (N₁ : ℕ), 0 ≤ C ∧ ∀ N ≥ N₁,
+      ∀ blocks : Fin r → SignBlock N, SignBlocksDisjoint blocks → (∀ e, (blocks e).valid) →
+      (∀ e, ∀ η' > 0, NΘ η' ≤ N → ∀ zi zk, |multiplier| ≤ KΘ η' * N ^ η' * (if triple then switchS … else 1)) →
+      ∀ s ∈ Icc 0 T, ∀ u, (∀ e, u e ∈ Icc 0 (signH row N)) →
+        Integrable (signProduct …) (productLaw f s N) ∧ |∫ …| ≤ C * N ^ η * M ^ r' * (R_*^{2+d}/h) ^ r
+
+The number of updates `n` and the threshold in `N` are then two different numbers, as they should be. `signBlocksPairs` and `signBlocksTriples` with `Θ = switchS` remain the witnesses of non-vacuity. The families `…From` and their lemmas can be deleted.
+Add the counterexample of R4-fix 1 to `harness/blueprint/SignCounterexamples.lean`.
+
+**Search for the same two patterns** in all statements with `∃ C` and a family indexed by `N` (micro, backward, mid, main, variants): (a) a hypothesis for large `N` only and a conclusion for all `N`; (b) a constant chosen after an object over which the application takes a supremum. Report the list in `AUDIT.md`.
+
+Do R3-fix 1, 2 and R4-fix 1, 2 first, then R5. Next stop: STOP 2 (Gate 2a), where I compile the branch.
