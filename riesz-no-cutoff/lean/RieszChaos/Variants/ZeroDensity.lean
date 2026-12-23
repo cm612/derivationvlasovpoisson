@@ -255,6 +255,18 @@ structure ZeroEmpiricalLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
     ∀ t : processTimeInterval T, ∀ᵐ ω ∂W.μ,
       path ω t = zeroEmpiricalLimitAt D W φ ω t
 
+/-- **Open existence node (flat-profile continuous adjoint representative).**
+The zero-density approximation gives a jointly continuous bounded
+representative of `U_t^*φ_t`. This is the flat-profile counterpart of
+`exists_adjointRepresentative`, and its hypotheses are exactly those of the
+subcritical zero-density corollaries. -/
+theorem exists_adjointRepresentative_flat {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hf : FlatProfile α T f)
+    (D : LinearisedData α T f) (φ : ProcessTest f T) :
+    Nonempty (AdjointRepresentative D φ) := by
+  sorry
+
 /-- **Open existence node (empirical continuous modification).** -/
 theorem exists_zeroEmpiricalLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)

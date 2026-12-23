@@ -7,6 +7,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # Hilbert–Schmidt and Schatten `S_4` operators and kernels
@@ -18,10 +19,10 @@ class and norm for bounded operators on real Hilbert spaces, the Schatten
 `μ.prod μ`, their Hilbert–Schmidt norm, symmetric/self-adjoint kernels, and
 the kernel–operator bridge.
 
-Open proof nodes (`sorry`): basis independence of the Hilbert–Schmidt sum
-(`hsNormSqAlong_eq_of_basis`), the Hilbert–Schmidt kernel-to-operator bridge
-(`isHilbertSchmidt_of_representsIntegralOperator`), and the symmetry-to-self-adjoint
-kernel bridge (`isSelfAdjoint_of_representsIntegralOperator`).
+Open proof nodes (`sorry`): the Hilbert–Schmidt kernel-to-operator bridge
+(`isHilbertSchmidt_of_representsIntegralOperator`) and the symmetry-to-self-adjoint
+kernel bridge (`isSelfAdjoint_of_representsIntegralOperator`). Basis independence
+(`hsNormSqAlong_eq_of_basis`) is proved.
 
 Not defined here (design blockers): general Schatten `S_q` norms for `q > 2`
 (TeX 3111–3128) are deferred to the B19 module. The trace-log functional
@@ -122,15 +123,114 @@ theorem hsNorm_sq (A : E →L[ℝ] E) (hA : IsHilbertSchmidt A) :
     hsNorm A hA ^ 2 = hsNormSq A hA :=
   Real.sq_sqrt (hsNormSq_nonneg A hA)
 
-/-- **Open node (basis independence).** The squared Hilbert–Schmidt sum of a
-bounded operator is independent of the chosen Hilbert basis. (TeX 184–186,
-476–481; needed to make `hsNorm` canonical. Proof deferred to Phase 3.) -/
-theorem hsNormSqAlong_eq_of_basis {ι ι' : Type*} (b : HilbertBasis ι ℝ E)
-    (b' : HilbertBasis ι' ℝ E) (A : E →L[ℝ] E)
+variable {ι ι' : Type*}
+
+private lemma summable_double_inner_sq
+    (b : HilbertBasis ι ℝ E) (b' : HilbertBasis ι' ℝ E) (A : E →L[ℝ] E)
+    (hb : Summable fun i => ‖A (b i)‖ ^ 2) :
+    Summable (fun p : ι × ι' => ‖⟪b' p.2, A (b p.1)⟫_ℝ‖ ^ 2) := by
+  refine (summable_prod_of_nonneg (f := fun p : ι × ι' => ‖⟪b' p.2, A (b p.1)⟫_ℝ‖ ^ 2)
+    (fun p => sq_nonneg _)).2 ⟨?_, ?_⟩
+  · intro i
+    exact b'.summable_norm_inner_sq (A (b i))
+  · simpa only [b'.tsum_norm_inner_sq] using hb
+
+private lemma summable_norm_adjoint_sq [CompleteSpace E]
+    (b : HilbertBasis ι ℝ E) (A : E →L[ℝ] E)
+    (hb : Summable fun i => ‖A (b i)‖ ^ 2) :
+    Summable fun i => ‖(A†) (b i)‖ ^ 2 := by
+  let f : ι × ι → ℝ := fun p => ‖⟪b p.2, A (b p.1)⟫_ℝ‖ ^ 2
+  have hf_slice : ∀ i, Summable fun j => f (i, j) := by
+    intro i
+    simpa only [f] using b.summable_norm_inner_sq (A (b i))
+  have hf_outer : Summable fun i => ∑' j, f (i, j) := by
+    simpa only [f, b.tsum_norm_inner_sq] using hb
+  have hf : Summable f :=
+    (summable_prod_of_nonneg (f := f) (fun _ => sq_nonneg _)).2 ⟨hf_slice, hf_outer⟩
+  have hf_swap : Summable fun j => ∑' i, f (i, j) := hf.prod_symm.prod
+  have h_eq : ∀ j, (∑' i, f (i, j)) = ‖(A†) (b j)‖ ^ 2 := by
+    intro j
+    calc
+      ∑' i, f (i, j) = ∑' i, ‖⟪b i, (A†) (b j)⟫_ℝ‖ ^ 2 := by
+        apply tsum_congr
+        intro i
+        simp only [f]
+        rw [← ContinuousLinearMap.adjoint_inner_left A (b i) (b j), real_inner_comm]
+      _ = ‖(A†) (b j)‖ ^ 2 := b.tsum_norm_inner_sq ((A†) (b j))
+  have hfun : (fun j => ∑' i, f (i, j)) = fun j => ‖(A†) (b j)‖ ^ 2 := funext h_eq
+  rwa [hfun] at hf_swap
+
+private lemma tsum_norm_adjoint_sq_eq [CompleteSpace E]
+    (b : HilbertBasis ι ℝ E) (A : E →L[ℝ] E)
+    (hb : Summable fun i => ‖A (b i)‖ ^ 2) :
+    ∑' i, ‖(A†) (b i)‖ ^ 2 = ∑' i, ‖A (b i)‖ ^ 2 := by
+  let f : ι → ι → ℝ := fun i j => ‖⟪b j, A (b i)⟫_ℝ‖ ^ 2
+  have hf_slice : ∀ i, Summable (f i) := by
+    intro i
+    exact b.summable_norm_inner_sq (A (b i))
+  have hf_outer : Summable fun i => ∑' j, f i j := by
+    simpa only [f, b.tsum_norm_inner_sq] using hb
+  have hf_prod : Summable (fun p : ι × ι => f p.1 p.2) :=
+    (summable_prod_of_nonneg (f := fun p : ι × ι => f p.1 p.2)
+      (fun _ => sq_nonneg _)).2 ⟨hf_slice, hf_outer⟩
+  have hf_uncurry : Summable (Function.uncurry f) := hf_prod
+  calc
+    ∑' i, ‖(A†) (b i)‖ ^ 2 = ∑' j, ∑' i, f i j := by
+      apply tsum_congr
+      intro j
+      calc
+        ‖(A†) (b j)‖ ^ 2 = ∑' i, ‖⟪b i, (A†) (b j)⟫_ℝ‖ ^ 2 :=
+          (b.tsum_norm_inner_sq ((A†) (b j))).symm
+        _ = ∑' i, f i j := by
+          apply tsum_congr
+          intro i
+          simp only [f]
+          rw [← ContinuousLinearMap.adjoint_inner_left A (b i) (b j), real_inner_comm]
+    _ = ∑' i, ∑' j, f i j := Summable.tsum_comm hf_uncurry
+    _ = ∑' i, ‖A (b i)‖ ^ 2 := by
+      apply tsum_congr
+      intro i
+      exact b.tsum_norm_inner_sq (A (b i))
+
+/-- Basis independence of the squared Hilbert–Schmidt sum, proved by
+double Parseval expansion and nonnegative `tsum` interchange. -/
+theorem hsNormSqAlong_eq_of_basis
+    (b : HilbertBasis ι ℝ E) (b' : HilbertBasis ι' ℝ E) (A : E →L[ℝ] E)
     (hb : Summable fun i => ‖A (b i)‖ ^ 2)
     (hb' : Summable fun i' => ‖A (b' i')‖ ^ 2) :
     hsNormSqAlong b A = hsNormSqAlong b' A := by
-  sorry
+  have : CompleteSpace E :=
+    (completeSpace_congr (e := b.repr.toEquiv) b.repr.isometry.isUniformEmbedding).mpr inferInstance
+  let f : ι → ι' → ℝ := fun i j => ‖⟪b' j, A (b i)⟫_ℝ‖ ^ 2
+  have hf_i : ∀ i, Summable (f i) := by
+    intro i
+    exact b'.summable_norm_inner_sq (A (b i))
+  have hf_outer : Summable fun i => ∑' j, f i j := by
+    simpa only [f, b'.tsum_norm_inner_sq] using hb
+  have hf_prod : Summable (fun p : ι × ι' => f p.1 p.2) :=
+    (summable_prod_of_nonneg (f := fun p : ι × ι' => f p.1 p.2)
+      (fun _ => sq_nonneg _)).2 ⟨hf_i, hf_outer⟩
+  have hf_uncurry : Summable (Function.uncurry f) := hf_prod
+  calc
+    hsNormSqAlong b A = ∑' i, ‖A (b i)‖ ^ 2 := rfl
+    _ = ∑' i, ∑' j, f i j := by
+      apply tsum_congr
+      intro i
+      exact (b'.tsum_norm_inner_sq (A (b i))).symm
+    _ = ∑' j, ∑' i, f i j := (Summable.tsum_comm hf_uncurry).symm
+    _ = ∑' j, ‖(A†) (b' j)‖ ^ 2 := by
+      apply tsum_congr
+      intro j
+      calc
+        ∑' i, f i j = ∑' i, ‖⟪b i, (A†) (b' j)⟫_ℝ‖ ^ 2 := by
+          apply tsum_congr
+          intro i
+          simp only [f]
+          rw [← ContinuousLinearMap.adjoint_inner_left A (b i) (b' j), real_inner_comm]
+        _ = ‖(A†) (b' j)‖ ^ 2 := b.tsum_norm_inner_sq ((A†) (b' j))
+    _ = ∑' j, ‖A (b' j)‖ ^ 2 := tsum_norm_adjoint_sq_eq b' A hb'
+    _ = hsNormSqAlong b' A := rfl
+
 
 /-- The zero operator is Hilbert–Schmidt (non-vacuity example).
 (TeX 184–186, 476–481.) -/

@@ -27,9 +27,10 @@ the lag is cut off after `T`, so the construction remains in the profile
 interval.
 
 The general-symbol statement includes the polynomial-growth relaxation for
-positive-order log-density derivatives and an extensional short-horizon
-property: agreement of two profiles and symbols on `[0,s+N^{-2ω}]` forces
-agreement of their correction observables up to that horizon.
+positive-order log-density derivatives, joint time continuity of the symbol
+and its phase derivatives, and the sharp short-horizon property: agreement of
+two profiles and symbols on `[0,s+N^{-2ω}]` forces equality of corrections
+and of collision-free transport residuals for every `r ∈ [0,s]`.
 -/
 
 @[expose] public section
@@ -199,6 +200,15 @@ and all its phase derivatives (TeX 406–413, 1997–2016). -/
 structure UniformPolynomialSymbolBounds (T : ℝ)
     (a : ℝ → Phase → Pos) : Prop where
   smooth : ∀ s ∈ profileTimeInterval T, ContDiff ℝ (⊤ : ℕ∞) (a s)
+  /-- The symbol is jointly continuous in time and phase, so its short-time
+  averaged primitive has genuine time derivatives. -/
+  continuous : ContinuousOn (Function.uncurry a)
+    (profileTimeInterval T ×ˢ (Set.univ : Set Phase))
+  /-- Every positive-order phase derivative is likewise jointly continuous
+  on `[0,T+1] × Phase`. -/
+  continuous_iteratedFDeriv : ∀ n : ℕ, 0 < n → ContinuousOn
+    (fun p : ℝ × Phase => iteratedFDeriv ℝ n (a p.1) p.2)
+    (profileTimeInterval T ×ˢ (Set.univ : Set Phase))
   bound : ∀ n : ℕ, ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧
     ∀ s ∈ profileTimeInterval T, ∀ z : Phase,
       ‖iteratedFDeriv ℝ n (a s) z‖ ≤ C * japaneseBracket z ^ k
@@ -206,9 +216,21 @@ structure UniformPolynomialSymbolBounds (T : ℝ)
 /-- The zero symbol satisfies the smooth polynomial bounds. -/
 theorem exists_uniformPolynomialSymbolBounds (T : ℝ) :
     ∃ a : ℝ → Phase → Pos, UniformPolynomialSymbolBounds T a := by
-  refine ⟨fun _ _ => 0, ⟨?_, ?_⟩⟩
+  refine ⟨fun _ _ => 0, ⟨?_, ?_, ?_, ?_⟩⟩
   · intro s hs
     exact contDiff_const
+  · simpa only [Function.uncurry_def] using (continuousOn_const : ContinuousOn
+      (fun _ : ℝ × Phase => (0 : Pos))
+      (profileTimeInterval T ×ˢ (Set.univ : Set Phase)))
+  · intro n hn
+    have hzero : (fun p : ℝ × Phase =>
+        iteratedFDeriv ℝ n ((fun _ _ => (0 : Pos)) p.1) p.2) = 0 := by
+      funext p
+      change iteratedFDeriv ℝ n (0 : Phase → Pos) p.2 = 0
+      rw [iteratedFDeriv_zero]
+      rfl
+    rw [hzero]
+    exact continuousOn_const
   · intro n
     exact ⟨0, 0, le_rfl, by simp⟩
 
@@ -272,10 +294,10 @@ theorem lemma_micro_coulomb {T : ℝ} {f : ℝ → Phase → ℝ}
 /-! ## Lemma 5(iii): general smooth symbols and short horizon -/
 
 /-- The general-symbol part of `lem:micro` (TeX 405–417, 1997–2016).
-The log-density derivatives may grow polynomially.  The last conjunct is the
-short-horizon assertion: if `f,f'` and `a,a'` agree on
-`[0,s+N^{-2ω}]`, then the corresponding correction functions agree up to
-that horizon, so their transport residuals at `s` use no later values. -/
+The log-density derivatives may grow polynomially. The last conjunct is the
+sharp short-horizon assertion: if `f,f'` and `a,a'` agree on
+`[0,s+N^{-2ω}]`, then the corrections and their transport residuals agree
+for each `r ∈ [0,s]`, the latter on collision-free configurations. -/
 theorem lemma_micro_symbol {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile 2 T f) (hpoly : UniformPolynomialLogDerivativeBounds T f)
     (a : ℝ → Phase → Pos) (ha : UniformPolynomialSymbolBounds T a)
@@ -302,8 +324,15 @@ theorem lemma_micro_symbol {T : ℝ} {f : ℝ → Phase → ℝ}
         s ∈ Set.Icc (0 : ℝ) T →
         (∀ t ∈ Set.Icc (0 : ℝ) (s + (N : ℝ) ^ (-2 * coulombOmega)), f t = f' t) →
         (∀ t ∈ Set.Icc (0 : ℝ) (s + (N : ℝ) ^ (-2 * coulombOmega)), a t = a' t) →
-        ∀ r ∈ profileTimeInterval T, r ≤ s + (N : ℝ) ^ (-2 * coulombOmega) →
-          P N f a r = P N f' a' r) := by
+        ∀ r ∈ Set.Icc (0 : ℝ) s,
+          P N f a r = P N f' a' r ∧
+          ∀ Z : Config N, IsCollisionFree Z →
+            particleTransportDerivative T (S N) (P N f a) r Z +
+              pairKernelAverage
+                (separatelyCentredKernel (vlasovMeasure f r) (symbolKernel 2 a r)) Z =
+            particleTransportDerivative T (S N) (P N f' a') r Z +
+              pairKernelAverage
+                (separatelyCentredKernel (vlasovMeasure f' r) (symbolKernel 2 a' r)) Z) := by
   sorry
 
 end RieszChaos

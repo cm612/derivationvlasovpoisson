@@ -14,9 +14,10 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 This module states Lemma 7 (`lem:backward`, `eq:backward`) of
 `Coulomb-subcritical-rev1.tex`, TeX 496–558.  It uses the regularised
-propagator but the true Newton transport, and chooses a kernel representative
-of `P_{s,t}^R = I-(U_{t,s}^R)^*U_{t,s}^R` and a spectral resolution of
-`A_t^R` for the trace-log identity.
+propagator but the true Newton transport, and carries a concrete jointly
+continuous phase-`C¹` representative of `P_{s,t}^R = I-(U_{t,s}^R)^*U_{t,s}^R`
+and a spectral resolution of `A_t^R` for the trace-log identity. All backward
+data are universally quantified in the lemma statements.
 
 The error `backwardError` is defined as the exact residual of `eq:backward`;
 thus the transport identity is proved by algebra.  The analytic assertion is
@@ -44,13 +45,41 @@ structure RegularisedBackwardData (α T : ℝ) (f : ℝ → Phase → ℝ)
   regularisedPropagator : IsLinearisedPropagator (profileTimeInterval T)
     (regularisedPulledBackKernel α χ R f base.Φ) TR UR
   Pkernel : ℝ → ℝ → Phase → Phase → ℝ
+  /-- Joint continuity in both time variables and both phase variables. -/
+  joint_continuous : ContinuousOn
+    (fun p : (ℝ × ℝ) × (Phase × Phase) => Pkernel p.1.1 p.1.2 p.2.1 p.2.2)
+    ((profileTimeInterval T ×ˢ profileTimeInterval T) ×ˢ
+      (Set.univ : Set (Phase × Phase)))
+  /-- Joint `C¹` regularity in the two phase variables. -/
+  phase_contDiff : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+    ContDiff ℝ 1 (fun p : Phase × Phase => Pkernel s t p.1 p.2)
+  /-- A uniform bound on the kernel representative. -/
+  bounded : ∃ C : ℝ, 0 ≤ C ∧ ∀ s ∈ profileTimeInterval T,
+    ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase, |Pkernel s t z z'| ≤ C
+  /-- A uniform bound on the first phase derivative. -/
+  bounded_phase_deriv : ∃ C : ℝ, 0 ≤ C ∧ ∀ s ∈ profileTimeInterval T,
+    ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
+      ‖fderiv ℝ (fun p : Phase × Phase => Pkernel s t p.1 p.2) (z, z')‖ ≤ C
+  /-- Differentiability in the initial time variable, not merely an `fderiv`
+  junk value at nondifferentiable points. -/
+  differentiable_s : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+    ∀ z z' : Phase, DifferentiableWithinAt ℝ (fun r : ℝ => Pkernel r t z z')
+      (profileTimeInterval T) s
+  /-- Pointwise symmetry in the phase variables. -/
+  symmetric : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+    ∀ z z' : Phase, Pkernel s t z z' = Pkernel s t z' z
+  /-- Separate centring in the fixed initial Vlasov measure. -/
+  centred : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
+    IsSeparatelyCentredKernel (vlasovMeasure f 0) (Pkernel s t)
   represents_Pkernel : ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
     RepresentsIntegralOperator (Pkernel s t) (P_R UR s t)
   spectral : ∀ t ∈ profileTimeInterval T, HasSpectralResolution (A_t_R UR t)
 
-/-- **Open existence node (regularised backward data).**  For `R > 0`, the
-regularised propagator has the kernel and spectral data required by
-`lem:backward` (TeX 496–505, 523–537). -/
+/-- **Open existence node (regularised backward data).** For `R > 0`, the
+regularised propagator has spectral data and a jointly continuous phase-`C¹`
+kernel representative with bounded phase derivatives, initial-time
+differentiability, symmetry and separate centring, as required by
+`lem:backward` (TeX 496–505, 523–537, 560–562). -/
 theorem exists_regularisedBackwardData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :

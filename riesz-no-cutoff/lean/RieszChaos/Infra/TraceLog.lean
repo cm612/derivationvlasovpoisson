@@ -7,6 +7,10 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # Trace-log functional `m(A)` for Hilbert--Schmidt operators
@@ -41,14 +45,12 @@ statement in diagonal form, and provides non-vacuity examples for the zero
 operator (`m_zero`) and nonzero rank-one operators (`m_rankOne_self`,
 `m_rankOne_self_pos`).
 
-## Open proof nodes (`sorry`)
+## Proof status
 
-* `exists_hasSpectralResolution`: existence of a spectral resolution for every
-  self-adjoint Hilbert--Schmidt operator with strictly positive `I + A`
-  (the spectral theorem for compact self-adjoint operators). This is a
-  separate open existence theorem, not a hidden hypothesis (TeX 184–194).
-* `spectralLogMass_eq_of_resolution`: independence of the spectral series of
-  the chosen Hilbert basis and eigenvalues (TeX 186–192).
+Both `exists_hasSpectralResolution` and `spectralLogMass_eq_of_resolution`
+are proved. The resolution existence uses the compact self-adjoint spectral
+theorem; independence follows by comparing finite nonzero eigenspaces and
+summing by eigenvalue fibres.
 
 No other declarations in this module use `sorry`; all remaining proofs use
 standard axioms only.
@@ -249,26 +251,657 @@ a spectral resolution `res` of `A`. (TeX 189–192.) -/
 noncomputable def spectralLogMass {A : E →L[ℝ] E} (res : HasSpectralResolution A) : ℝ :=
   (1 / 2) * ∑' i, (res.lam i - Real.log (1 + res.lam i))
 
-/-- **Open node (existence of a spectral resolution).** Every self-adjoint
-Hilbert–Schmidt operator `A` on a real Hilbert space with `I + A` strictly
-positive admits a spectral resolution in the sense of `HasSpectralResolution`
-(the spectral theorem for compact self-adjoint operators). This is a standard
-spectral fact, kept as a separate open existence statement rather than a hidden
-hypothesis. (TeX 184–194.) -/
+section SpectralResolutionAux
+
+variable {ι : Type*}
+
+private lemma norm_sq_finset_sum_orthonormal_specRes {v : ι → E} (hv : Orthonormal ℝ v)
+    (s : Finset ι) (c : ι → ℝ) :
+    ‖∑ i ∈ s, c i • v i‖ ^ 2 = ∑ i ∈ s, (c i) ^ 2 := by
+  rw [← real_inner_self_eq_norm_sq, Orthonormal.inner_sum hv c c s]
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  rw [show ((starRingEnd ℝ) (c i)) = c i by simp]
+  ring
+
+private lemma norm_sq_sub_finset_proj_specRes (b : HilbertBasis ι ℝ E) (s : Finset ι) (y : E) :
+    ‖y - ∑ i ∈ s, ⟪b i, y⟫_ℝ • b i‖ ^ 2
+      = ∑' i : {i : ι // i ∉ s}, ‖⟪b i, y⟫_ℝ‖ ^ 2 := by
+  set p : E := ∑ i ∈ s, ⟪b i, y⟫_ℝ • b i with hp
+  have hpn : ‖p‖ ^ 2 = ∑ i ∈ s, ‖⟪b i, y⟫_ℝ‖ ^ 2 := by
+    rw [hp, norm_sq_finset_sum_orthonormal_specRes b.orthonormal]
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    rw [Real.norm_eq_abs, sq_abs]
+  have hpy : ⟪p, y⟫_ℝ = ∑ i ∈ s, ‖⟪b i, y⟫_ℝ‖ ^ 2 := by
+    rw [hp, sum_inner]
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    rw [inner_smul_left]
+    simp only [RCLike.conj_to_real]
+    rw [Real.norm_eq_abs, sq_abs]
+    ring
+  have hpp : ⟪p, p⟫_ℝ = ∑ i ∈ s, ‖⟪b i, y⟫_ℝ‖ ^ 2 := by
+    rw [real_inner_self_eq_norm_sq, hpn]
+  have horth : ⟪p, y - p⟫_ℝ = 0 := by
+    rw [inner_sub_right, hpy, hpp, sub_self]
+  have hdecomp : ‖y‖ ^ 2 = ‖y - p‖ ^ 2 + ‖p‖ ^ 2 := by
+    have hzero : ⟪y - p, p⟫_ℝ = 0 := by rw [real_inner_comm]; exact horth
+    have h := norm_add_sq_eq_norm_sq_add_norm_sq_real (x := y - p) (y := p) hzero
+    have h2 : (y - p) + p = y := sub_add_cancel y p
+    rw [h2] at h
+    calc ‖y‖ ^ 2 = ‖y‖ * ‖y‖ := by ring
+      _ = ‖y - p‖ * ‖y - p‖ + ‖p‖ * ‖p‖ := h
+      _ = ‖y - p‖ ^ 2 + ‖p‖ ^ 2 := by ring
+  have hpar := b.hasSum_norm_inner_sq y
+  have hsplit := hpar.summable.sum_add_tsum_compl (s := s)
+  have htot : ∑' i, ‖⟪b i, y⟫_ℝ‖ ^ 2 = ‖y‖ ^ 2 := b.tsum_norm_inner_sq y
+  rw [htot] at hsplit
+  have hcomp : ∑' i : {i : ι // i ∉ s}, ‖⟪b i, y⟫_ℝ‖ ^ 2
+      = ‖y‖ ^ 2 - ∑ i ∈ s, ‖⟪b i, y⟫_ℝ‖ ^ 2 := by
+    have hsplit' : ∑ i ∈ s, ‖⟪b i, y⟫_ℝ‖ ^ 2 +
+        ∑' i : {i : ι // i ∉ s}, ‖⟪b i, y⟫_ℝ‖ ^ 2 = ‖y‖ ^ 2 := hsplit
+    linarith
+  rw [hcomp, hdecomp, hpn]
+  ring
+
+
+private lemma isCompactOperator_rankOne_specRes (x y : E) :
+    IsCompactOperator (⇑(InnerProductSpace.rankOne ℝ x y)) := by
+  have hinner : IsCompactOperator (⇑(innerSL ℝ y)) :=
+    isCompactOperator_of_locallyCompactSpace_dom (innerSL ℝ y)
+  have hEq : InnerProductSpace.rankOne ℝ x y =
+      (ContinuousLinearMap.toSpanSingleton ℝ x).comp (innerSL ℝ y) := by
+    ext z
+    simp [InnerProductSpace.rankOne_apply, ContinuousLinearMap.toSpanSingleton_apply]
+  rw [hEq]
+  exact hinner.clm_comp (ContinuousLinearMap.toSpanSingleton ℝ x)
+
+private noncomputable def projFinset_specRes (b : HilbertBasis ι ℝ E) (s : Finset ι) : E →L[ℝ] E :=
+  ∑ i ∈ s, InnerProductSpace.rankOne ℝ (b i) (b i)
+
+private lemma projFinset_specRes_apply (b : HilbertBasis ι ℝ E) (s : Finset ι) (x : E) :
+    projFinset_specRes b s x = ∑ i ∈ s, ⟪b i, x⟫_ℝ • b i := by
+  simp [projFinset_specRes, InnerProductSpace.rankOne_apply]
+
+private lemma isCompactOperator_projFinset_specRes [CompleteSpace E] (b : HilbertBasis ι ℝ E)
+    (s : Finset ι) : IsCompactOperator (⇑(projFinset_specRes b s)) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      have hzero : projFinset_specRes b ∅ = 0 := by simp [projFinset_specRes]
+      rw [hzero]
+      exact isCompactOperator_zero
+  | insert a s ha ih =>
+      have hsplit : projFinset_specRes b (insert a s) =
+          InnerProductSpace.rankOne ℝ (b a) (b a) + projFinset_specRes b s := by
+        simp [projFinset_specRes, Finset.sum_insert ha]
+      rw [hsplit]
+      simpa using (isCompactOperator_rankOne_specRes (b a) (b a)).add ih
+
+private lemma isCompactOperator_of_isHilbertSchmidt_specRes [CompleteSpace E]
+    {A : E →L[ℝ] E} (hA : IsHilbertSchmidt A) (hsa : IsSelfAdjoint A) :
+    IsCompactOperator (⇑A) := by
+  obtain ⟨w, b, hb⟩ := hA
+  let P : Finset w → E →L[ℝ] E := fun F => (projFinset_specRes b F).comp A
+  have hPtend : Tendsto P atTop (𝓝 A) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have hbound : ∀ F : Finset w,
+        ‖P F - A‖ ≤ Real.sqrt (∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2) := by
+      intro F
+      have htail_nonneg : 0 ≤ ∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2 :=
+        tsum_nonneg fun _ => sq_nonneg _
+      apply ContinuousLinearMap.opNorm_le_bound
+      · exact Real.sqrt_nonneg _
+      · intro x
+        have hPx : P F x = ∑ i ∈ F, ⟪b i, A x⟫_ℝ • b i := by
+          simp [P, projFinset_specRes_apply]
+        have hnorm : ‖(P F - A) x‖ = ‖A x - ∑ i ∈ F, ⟪b i, A x⟫_ℝ • b i‖ := by
+          have hval : (P F - A) x = P F x - A x := rfl
+          rw [hval, hPx, norm_sub_rev]
+        rw [hnorm]
+        have hsq := norm_sq_sub_finset_proj_specRes b F (A x)
+        have hsym : (fun i : {i : w // i ∉ F} => ‖⟪b i, A x⟫_ℝ‖ ^ 2) =
+            fun i : {i : w // i ∉ F} => ‖⟪A (b i), x⟫_ℝ‖ ^ 2 := by
+          funext i
+          have hs : ⟪A (b i), x⟫_ℝ = ⟪b i, A x⟫_ℝ := hsa.isSymmetric (b i) x
+          rw [hs]
+        rw [hsym] at hsq
+        have hcs : ∀ i : {i : w // i ∉ F},
+            ‖⟪A (b i), x⟫_ℝ‖ ^ 2 ≤ ‖A (b i)‖ ^ 2 * ‖x‖ ^ 2 := by
+          intro i
+          have h1 : ‖⟪A (b i), x⟫_ℝ‖ ≤ ‖A (b i)‖ * ‖x‖ := norm_inner_le_norm _ _
+          calc ‖⟪A (b i), x⟫_ℝ‖ ^ 2 ≤ (‖A (b i)‖ * ‖x‖) ^ 2 :=
+                pow_le_pow_left₀ (norm_nonneg _) h1 2
+            _ = ‖A (b i)‖ ^ 2 * ‖x‖ ^ 2 := by ring
+        have hsumTail : Summable fun i : {i : w // i ∉ F} =>
+            ‖A (b i)‖ ^ 2 * ‖x‖ ^ 2 :=
+          (hb.subtype _).mul_right (‖x‖ ^ 2)
+        have htail_lhs : Summable fun i : {i : w // i ∉ F} =>
+            ‖⟪A (b i), x⟫_ℝ‖ ^ 2 :=
+          Summable.of_nonneg_of_le (fun _ => sq_nonneg _) hcs hsumTail
+        have hle : ∑' i : {i : w // i ∉ F}, ‖⟪A (b i), x⟫_ℝ‖ ^ 2
+            ≤ (∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2) * ‖x‖ ^ 2 := by
+          calc ∑' i : {i : w // i ∉ F}, ‖⟪A (b i), x⟫_ℝ‖ ^ 2
+              ≤ ∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2 * ‖x‖ ^ 2 :=
+                htail_lhs.tsum_le_tsum hcs hsumTail
+            _ = (∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2) * ‖x‖ ^ 2 :=
+                tsum_mul_right
+        have hsq2 : ‖A x - ∑ i ∈ F, ⟪b i, A x⟫_ℝ • b i‖ ^ 2
+            ≤ (Real.sqrt (∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2) * ‖x‖) ^ 2 := by
+          rw [hsq, mul_pow, Real.sq_sqrt htail_nonneg]
+          exact hle
+        exact le_of_sq_le_sq hsq2 (by positivity)
+    have htend : Tendsto (fun F : Finset w =>
+        Real.sqrt (∑' i : {i : w // i ∉ F}, ‖A (b i)‖ ^ 2)) atTop (𝓝 0) := by
+      simpa using (tendsto_tsum_compl_atTop_zero (fun i : w => ‖A (b i)‖ ^ 2)).sqrt
+    refine squeeze_zero (fun F => norm_nonneg _) hbound ?_
+    simpa using htend
+  refine isCompactOperator_of_tendsto hPtend (Eventually.of_forall ?_)
+  intro F
+  change IsCompactOperator (⇑(projFinset_specRes b F) ∘ ⇑A)
+  exact (isCompactOperator_projFinset_specRes b F).comp_clm A
+
+
+private lemma inner_eigenspace_eq_zero_specRes {A : E →L[ℝ] E} [CompleteSpace E] (hsa : IsSelfAdjoint A)
+    {μ ν : ℝ} (hμν : μ ≠ ν) {x y : E}
+    (hx : x ∈ Module.End.eigenspace (A : E →ₗ[ℝ] E) μ)
+    (hy : y ∈ Module.End.eigenspace (A : E →ₗ[ℝ] E) ν) :
+    ⟪x, y⟫_ℝ = 0 := by
+  have hx' : (A : E →ₗ[ℝ] E) x = μ • x := Module.End.mem_eigenspace_iff.mp hx
+  have hy' : (A : E →ₗ[ℝ] E) y = ν • y := Module.End.mem_eigenspace_iff.mp hy
+  have h1 : ⟪(A : E →ₗ[ℝ] E) x, y⟫_ℝ = ⟪x, (A : E →ₗ[ℝ] E) y⟫_ℝ := hsa.isSymmetric x y
+  rw [hx', hy', inner_smul_left, inner_smul_right] at h1
+  simp only [RCLike.conj_to_real] at h1
+  have h2 : (μ - ν) * ⟪x, y⟫_ℝ = 0 := by
+    rw [sub_mul, h1, sub_self]
+  exact (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hμν)
+
+private lemma summable_norm_apply_sq_of_basis_specRes {A : E →L[ℝ] E} [CompleteSpace E] (hsa : IsSelfAdjoint A)
+    {ι' : Type*} {b : HilbertBasis ι ℝ E} (c : HilbertBasis ι' ℝ E)
+    (hc : Summable fun j => ‖A (c j)‖ ^ 2) :
+    Summable fun i => ‖A (b i)‖ ^ 2 := by
+  have hfin : ∀ s : Finset ι, ∑ i ∈ s, ‖A (b i)‖ ^ 2 ≤ ∑' j, ‖A (c j)‖ ^ 2 := by
+    intro s
+    calc ∑ i ∈ s, ‖A (b i)‖ ^ 2
+        = ∑ i ∈ s, ∑' j, ‖⟪c j, A (b i)⟫_ℝ‖ ^ 2 := by
+          refine Finset.sum_congr rfl ?_
+          intro i hi
+          exact (c.tsum_norm_inner_sq (A (b i))).symm
+      _ = ∑' j, ∑ i ∈ s, ‖⟪c j, A (b i)⟫_ℝ‖ ^ 2 := by
+          exact (Summable.tsum_finsetSum (s := s)
+            (f := fun i j => ‖⟪c j, A (b i)⟫_ℝ‖ ^ 2)
+            (fun i _ => c.summable_norm_inner_sq (A (b i)))).symm
+      _ ≤ ∑' j, ‖A (c j)‖ ^ 2 := by
+          refine Real.tsum_le_of_sum_le (f := fun j : ι' =>
+            ∑ i ∈ s, ‖⟪c j, A (b i)⟫_ℝ‖ ^ 2) ?_ ?_
+          · intro j
+            exact Finset.sum_nonneg fun i _ => sq_nonneg _
+          · intro u
+            calc ∑ j ∈ u, ∑ i ∈ s, ‖⟪c j, A (b i)⟫_ℝ‖ ^ 2
+                = ∑ j ∈ u, ∑ i ∈ s, ‖⟪b i, A (c j)⟫_ℝ‖ ^ 2 := by
+                  refine Finset.sum_congr rfl ?_
+                  intro j hj
+                  refine Finset.sum_congr rfl ?_
+                  intro i hi
+                  have h1 : ⟪c j, A (b i)⟫_ℝ = ⟪b i, A (c j)⟫_ℝ := by
+                    rw [real_inner_comm]
+                    exact hsa.isSymmetric (b i) (c j)
+                  rw [h1]
+              _ ≤ ∑ j ∈ u, ‖A (c j)‖ ^ 2 := by
+                  refine Finset.sum_le_sum ?_
+                  intro j hj
+                  exact b.orthonormal.sum_inner_products_le (s := s) (A (c j))
+              _ ≤ ∑' j, ‖A (c j)‖ ^ 2 := hc.sum_le_tsum u (fun _ _ => sq_nonneg _)
+  exact summable_of_sum_le (fun i => sq_nonneg _) hfin
+
+
+end SpectralResolutionAux
+
+/-- Every self-adjoint Hilbert–Schmidt operator `A` on a real Hilbert space
+with `I + A` strictly positive admits a spectral resolution in the sense of
+`HasSpectralResolution`. The proof uses the spectral theorem for compact
+self-adjoint operators; no resolution is assumed as a hypothesis.
+(TeX 184–194.) -/
 theorem exists_hasSpectralResolution (A : E →L[ℝ] E) [CompleteSpace E]
     (hA : IsHilbertSchmidt A) (hsa : IsSelfAdjoint A)
     (hpos : IsStrictlyPositive (1 + A)) :
     Nonempty (HasSpectralResolution A) := by
-  sorry
+  classical
+  let T : E →ₗ[ℝ] E := (A : E →ₗ[ℝ] E)
+  let K : Submodule ℝ E := LinearMap.ker T
+  have hcomp : IsCompactOperator (⇑A) :=
+    isCompactOperator_of_isHilbertSchmidt_specRes hA hsa
+  have hsymm : T.IsSymmetric := hsa.isSymmetric
+  have hcompl : (⨆ μ, Module.End.eigenspace T μ)ᗮ = ⊥ :=
+    ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot hcomp hsymm
+  have hK_eig : Module.End.eigenspace T 0 = K := by
+    ext x
+    rw [Module.End.mem_eigenspace_iff, LinearMap.mem_ker]
+    simp
+  have hKclosed : IsClosed (K : Set E) := by
+    simpa [K, T] using ContinuousLinearMap.isClosed_ker A
+  haveI : CompleteSpace K := inferInstance
+  obtain ⟨wK, bK, hbK⟩ := exists_hilbertBasis ℝ K
+  let S : Type := {μ : ℝ // μ ≠ 0 ∧ Module.End.HasEigenvalue T μ}
+  have hfind : ∀ μ : S, FiniteDimensional ℝ (Module.End.eigenspace T μ.1) :=
+    fun μ => ContinuousLinearMap.finite_dimensional_eigenspace (T := A) hcomp μ.1 μ.2.1
+  let eBasis : ∀ μ : S, OrthonormalBasis (Fin (Module.finrank ℝ (Module.End.eigenspace T μ.1))) ℝ
+      (Module.End.eigenspace T μ.1) := fun μ => by
+    haveI := hfind μ
+    exact stdOrthonormalBasis ℝ _
+  let ι : Type u := Sum wK (Σ μ : S, Fin (Module.finrank ℝ (Module.End.eigenspace T μ.1)))
+  let v : ι → E := fun i =>
+    match i with
+    | Sum.inl j => ((bK j : K) : E)
+    | Sum.inr p => ((eBasis p.1 p.2 : Module.End.eigenspace T p.1.1) : E)
+  have hv : Orthonormal ℝ v := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    by_cases hij : i = j
+    · subst hij
+      rw [ite_eq_left rfl]
+      cases i with
+      | inl a =>
+          have h := orthonormal_iff_ite.mp bK.orthonormal a a
+          rw [ite_eq_left rfl] at h
+          exact (Submodule.coe_inner K (bK a) (bK a)).symm.trans h
+      | inr p =>
+          have h := orthonormal_iff_ite.mp (eBasis p.1).orthonormal p.2 p.2
+          rw [ite_eq_left rfl] at h
+          exact (Submodule.coe_inner _ (eBasis p.1 p.2) (eBasis p.1 p.2)).symm.trans h
+    · rw [ite_eq_right hij]
+      cases i with
+      | inl a =>
+          cases j with
+          | inl a' =>
+              have h := orthonormal_iff_ite.mp bK.orthonormal a a'
+              have hne : a ≠ a' := by
+                intro hEq; exact hij (by rw [hEq])
+              rw [ite_eq_right hne] at h
+              exact (Submodule.coe_inner K (bK a) (bK a')).symm.trans h
+          | inr p =>
+              refine inner_eigenspace_eq_zero_specRes hsa (Ne.symm p.1.2.1) ?_ (eBasis p.1 p.2).2
+              change ((bK a : K) : E) ∈ Module.End.eigenspace T 0
+              rw [hK_eig]
+              exact (bK a).2
+      | inr p =>
+          cases j with
+          | inl a' =>
+              refine inner_eigenspace_eq_zero_specRes hsa p.1.2.1 (eBasis p.1 p.2).2 ?_
+              change ((bK a' : K) : E) ∈ Module.End.eigenspace T 0
+              rw [hK_eig]
+              exact (bK a').2
+          | inr q =>
+              rcases p with ⟨μ, n⟩
+              rcases q with ⟨ν, m⟩
+              by_cases hμν : μ = ν
+              · subst hμν
+                have h := orthonormal_iff_ite.mp (eBasis μ).orthonormal n m
+                have hnm : n ≠ m := by
+                  intro hEq
+                  exact hij (by simp [hEq])
+                rw [ite_eq_right hnm] at h
+                exact (Submodule.coe_inner _ (eBasis μ n) (eBasis μ m)).symm.trans h
+              · have hμν' : μ.1 ≠ ν.1 := fun h => hμν (Subtype.ext h)
+                exact inner_eigenspace_eq_zero_specRes hsa hμν' (eBasis μ n).2 (eBasis ν m).2
+  -- dense span
+  have horth : (Submodule.span ℝ (Set.range v))ᗮ = ⊥ := by
+    rw [eq_bot_iff]
+    intro z hz
+    have hz_v : ∀ i : ι, ⟪v i, z⟫_ℝ = 0 := by
+      intro i
+      have hmem : v i ∈ Submodule.span ℝ (Set.range v) :=
+        Submodule.subset_span ⟨i, rfl⟩
+      exact (Submodule.mem_orthogonal _ z).mp hz (v i) hmem
+    have hzK : z ∈ Kᗮ := by
+      rw [Submodule.mem_orthogonal]
+      intro x hxK
+      let xK : K := ⟨x, hxK⟩
+      let φ : K →L[ℝ] ℝ := (innerSL ℝ z).comp K.subtypeL
+      have hφ : φ xK = ⟪z, x⟫_ℝ := by
+        simp [φ, xK]
+      have hφi : ∀ i : wK, φ (bK i) = 0 := by
+        intro i
+        have h0 : ⟪((bK i : K) : E), z⟫_ℝ = 0 := hz_v (Sum.inl i)
+        have hφeq : φ (bK i) = ⟪z, ((bK i : K) : E)⟫_ℝ := by
+          simp [φ]
+        rw [hφeq, real_inner_comm]
+        exact h0
+      have hsum := (bK.hasSum_repr xK).mapL φ
+      have hterm : (fun i => φ (bK.repr xK i • bK i)) = fun _ : wK => (0 : ℝ) := by
+        funext i
+        rw [map_smul, hφi i, smul_zero]
+      rw [hterm] at hsum
+      have hzero : φ xK = 0 := hsum.unique hasSum_zero
+      rw [hφ] at hzero
+      rw [real_inner_comm]
+      exact hzero
+    have hz_eig : ∀ μ : ℝ, z ∈ (Module.End.eigenspace T μ)ᗮ := by
+      intro μ
+      rw [Submodule.mem_orthogonal]
+      intro x hx
+      by_cases hμ0 : μ = 0
+      · subst hμ0
+        rw [hK_eig] at hx
+        exact (Submodule.mem_orthogonal K z).mp hzK x hx
+      · by_cases hμe : Module.End.HasEigenvalue T μ
+        · let μS : S := ⟨μ, hμ0, hμe⟩
+          let xS : Module.End.eigenspace T μ := ⟨x, hx⟩
+          have hbasis_orth : ∀ n, ⟪((eBasis μS n : Module.End.eigenspace T μ) : E), z⟫_ℝ = 0 := by
+            intro n
+            exact hz_v (Sum.inr ⟨μS, n⟩)
+          have hrepr := (eBasis μS).sum_repr xS
+          have hx_eq : x = ((xS : Module.End.eigenspace T μ) : E) := rfl
+          rw [hx_eq]
+          conv_lhs => rw [← hrepr]
+          simp only [Submodule.coe_sum, Submodule.coe_smul]
+          rw [sum_inner]
+          refine Finset.sum_eq_zero ?_
+          intro n hn
+          rw [inner_smul_left]
+          simp only [RCLike.conj_to_real]
+          rw [hbasis_orth n, mul_zero]
+        · have hbot : Module.End.eigenspace T μ = ⊥ := not_not.mp hμe
+          rw [hbot] at hx
+          rw [Submodule.mem_bot] at hx
+          simp [hx]
+    have hz_all : z ∈ ⨅ μ : ℝ, (Module.End.eigenspace T μ)ᗮ := by
+      rw [Submodule.mem_iInf]
+      exact hz_eig
+    rw [Submodule.iInf_orthogonal] at hz_all
+    rw [hcompl] at hz_all
+    simpa using hz_all
+  let b : HilbertBasis ι ℝ E := HilbertBasis.mkOfOrthogonalEqBot hv horth
+  have hb_coe : ⇑b = v := HilbertBasis.coe_mkOfOrthogonalEqBot hv horth
+  let lam : ι → ℝ := fun i =>
+    match i with
+    | Sum.inl _ => 0
+    | Sum.inr p => p.1.1
+  have heigen : ∀ i, A (b i) = lam i • b i := by
+    intro i
+    rw [hb_coe]
+    cases i with
+    | inl a =>
+        have hmem : ((bK a : K) : E) ∈ K := (bK a).2
+        have hker : T ((bK a : K) : E) = 0 := LinearMap.mem_ker.mp hmem
+        change A ((bK a : K) : E) = (0 : ℝ) • ((bK a : K) : E)
+        rw [zero_smul]
+        exact hker
+    | inr p =>
+        have hmem : ((eBasis p.1 p.2 : Module.End.eigenspace T p.1.1) : E) ∈
+            Module.End.eigenspace T p.1.1 := (eBasis p.1 p.2).2
+        have he := Module.End.mem_eigenspace_iff.mp hmem
+        change A ((eBasis p.1 p.2 : Module.End.eigenspace T p.1.1) : E)
+          = p.1.1 • ((eBasis p.1 p.2 : Module.End.eigenspace T p.1.1) : E)
+        exact he
+  have hb_norm : ∀ i : ι, ‖b i‖ = 1 := fun i => b.orthonormal.norm_eq_one i
+  have hsumm_norm : Summable fun i : ι => ‖A (b i)‖ ^ 2 :=
+    summable_norm_apply_sq_of_basis_specRes hsa (hsBasis A hA) (hsBasis_summable A hA)
+  have hlam_eq : (fun i : ι => (lam i) ^ 2) = fun i => ‖A (b i)‖ ^ 2 := by
+    funext i
+    rw [heigen i, norm_smul, hb_norm i, mul_one, Real.norm_eq_abs, sq_abs]
+  have hsumm_sq : Summable fun i : ι => (lam i) ^ 2 := by
+    rw [hlam_eq]
+    exact hsumm_norm
+  have hone_add_pos : ∀ i : ι, 0 < 1 + lam i := by
+    intro i
+    have hb_ne : b i ≠ 0 := by
+      intro h
+      have h1 := hb_norm i
+      rw [h, norm_zero] at h1
+      norm_num at h1
+    have hposi := hpos (b i) hb_ne
+    have h1 : (1 + A) (b i) = (1 + lam i) • b i := by
+      change b i + A (b i) = (1 + lam i) • b i
+      rw [heigen i, add_smul, one_smul]
+    have hinner : ⟪(1 + A) (b i), b i⟫_ℝ = 1 + lam i := by
+      rw [h1, inner_smul_left]
+      simp only [RCLike.conj_to_real]
+      rw [real_inner_self_eq_norm_sq, hb_norm i]
+      ring
+    linarith
+  refine ⟨{
+    ι := ι
+    b := b
+    lam := lam
+    eigen := heigen
+    summable_sq := hsumm_sq
+    one_add_pos := hone_add_pos }⟩
 
-/-- **Open node (basis/eigenvalue independence).** The spectral series for `m(A)`
-does not depend on the chosen Hilbert basis / spectral resolution. This is the
-basis-independence statement needed to make `m(A)` canonical. (TeX 186–192.) -/
+
+section Helpers
+
+/-- Two continuous linear maps out of a Hilbert space that agree on a Hilbert basis
+are equal. -/
+lemma clm_ext_of_hilbertBasis {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {ι : Type*} (b : HilbertBasis ι ℝ E) (T S : E →L[ℝ] F)
+    (h : ∀ i, T (b i) = S (b i)) : T = S := by
+  have hker : (T - S).ker = ⊤ := by
+    apply top_unique
+    rw [← b.dense_span]
+    refine Submodule.topologicalClosure_minimal (Submodule.span ℝ (Set.range b)) ?_
+      (ContinuousLinearMap.isClosed_ker (T - S))
+    rw [Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    simpa using sub_eq_zero.mpr (h i)
+  ext x
+  have hx : x ∈ (T - S).ker := by rw [hker]; trivial
+  have hx' : T x - S x = 0 := by simpa using hx
+  exact sub_eq_zero.mp hx'
+
+namespace HasSpectralResolution
+
+variable {A : E →L[ℝ] E}
+
+/-- Diagonal coefficient formula: `⟪b i, A x⟫ = λ i ⟪b i, x⟫`. -/
+lemma inner_b_apply (res : HasSpectralResolution A) (x : E) (i : res.ι) :
+    ⟪res.b i, A x⟫_ℝ = res.lam i * ⟪res.b i, x⟫_ℝ := by
+  let T : E →L[ℝ] ℝ := (innerSL ℝ (res.b i)).comp A
+  let S : E →L[ℝ] ℝ := res.lam i • innerSL ℝ (res.b i)
+  have hTS : T = S := by
+    apply clm_ext_of_hilbertBasis res.b T S
+    intro j
+    change ⟪res.b i, A (res.b j)⟫_ℝ = res.lam i * ⟪res.b i, res.b j⟫_ℝ
+    rw [res.eigen j, inner_smul_right]
+    by_cases hij : i = j
+    · subst j
+      simp
+    · have horth : ⟪res.b i, res.b j⟫_ℝ = 0 := res.b.orthonormal.inner_eq_zero hij
+      simp [horth]
+  exact congrArg (fun f : E →L[ℝ] ℝ => f x) hTS
+
+/-- For `z ≠ 0`, the fibre of a spectral eigenvalue is finite. -/
+lemma fiber_finite (res : HasSpectralResolution A) {z : ℝ} (hz : z ≠ 0) :
+    {i : res.ι | res.lam i = z}.Finite := by
+  let S : Set res.ι := {i | res.lam i = z}
+  have hsumm : Summable (fun _ : S => z ^ 2) := by
+    have h := res.summable_sq.subtype (fun i => res.lam i = z)
+    refine h.congr ?_
+    intro i
+    have hi : res.lam (i : res.ι) = z := by simpa [S] using i.property
+    change res.lam (i : res.ι) ^ 2 = z ^ 2
+    rw [hi]
+  have hfinU : (Set.univ : Set S).Finite :=
+    Set.Finite.of_summable_const (sq_pos_of_ne_zero hz) hsumm
+  exact Set.finite_coe_iff.mp (Set.finite_univ_iff.mp hfinU)
+
+/-- For `z ≠ 0`, the `z`-eigenspace is the span of the `z`-eigenbasis vectors. -/
+lemma eigenspace_eq_span_fiber (res : HasSpectralResolution A) {z : ℝ} (hz : z ≠ 0) :
+    Module.End.eigenspace A.toLinearMap z =
+      Submodule.span ℝ
+        (Set.range (fun i : {i : res.ι // res.lam i = z} => res.b (i : res.ι))) := by
+  classical
+  let S : Set res.ι := {i | res.lam i = z}
+  have hfin : S.Finite := res.fiber_finite hz
+  apply le_antisymm
+  · intro x hx
+    rw [Module.End.mem_eigenspace_iff] at hx
+    have hAx : A x = z • x := hx
+    have hzero : ∀ i : res.ι, res.lam i ≠ z → (res.b.repr x) i = 0 := by
+      intro i hiz
+      have hdiag := res.inner_b_apply x i
+      have h1 : ⟪res.b i, A x⟫_ℝ = z * ⟪res.b i, x⟫_ℝ := by
+        rw [hAx, inner_smul_right]
+      have hci : ⟪res.b i, x⟫_ℝ = 0 := by
+        have hsub : (res.lam i - z) * ⟪res.b i, x⟫_ℝ = 0 := by
+          rw [sub_mul]
+          linarith
+        exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hiz)
+      rw [res.b.repr_apply_apply, hci]
+    have hrepr := res.b.hasSum_repr x
+    have hxsum : x = ∑ i ∈ hfin.toFinset, (res.b.repr x) i • res.b i := by
+      calc x = ∑' i : res.ι, (res.b.repr x) i • res.b i := hrepr.tsum_eq.symm
+        _ = ∑ i ∈ hfin.toFinset, (res.b.repr x) i • res.b i := by
+          apply tsum_eq_sum
+          intro i hi
+          have hiz : res.lam i ≠ z := by
+            intro h
+            exact hi (hfin.mem_toFinset.mpr (by simpa [S] using h))
+          rw [hzero i hiz, zero_smul]
+    rw [hxsum]
+    apply Submodule.sum_mem
+    intro i hi
+    apply Submodule.smul_mem
+    apply Submodule.subset_span
+    exact ⟨⟨i, hfin.mem_toFinset.mp hi⟩, rfl⟩
+  · rw [Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    refine Module.End.mem_eigenspace_iff.mpr ?_
+    change A (res.b (i : res.ι)) = z • res.b (i : res.ι)
+    rw [res.eigen (i : res.ι), i.property]
+
+/-- The cardinality of the `z`-eigenvalue fibre equals the dimension of the `z`-eigenspace. -/
+lemma natCard_fiber_eq_finrank (res : HasSpectralResolution A) {z : ℝ} (hz : z ≠ 0) :
+    Nat.card {i : res.ι // res.lam i = z} =
+      Module.finrank ℝ (Module.End.eigenspace A.toLinearMap z) := by
+  classical
+  have hfin : {i : res.ι | res.lam i = z}.Finite := res.fiber_finite hz
+  let _ : Fintype {i : res.ι // res.lam i = z} := hfin.fintype
+  rw [Nat.card_eq_fintype_card]
+  have hli : LinearIndependent ℝ
+      (fun i : {i : res.ι // res.lam i = z} => res.b (i : res.ι)) :=
+    res.b.orthonormal.linearIndependent.comp
+      (Subtype.val : {i : res.ι // res.lam i = z} → res.ι) Subtype.val_injective
+  have h := finrank_span_eq_card hli
+  rw [res.eigenspace_eq_span_fiber hz]
+  exact h.symm
+
+end HasSpectralResolution
+
+/-- Cardinality of the `z`-eigenvalue fibre is independent of the spectral resolution. -/
+lemma natCard_fiber_eq_of_resolution {A : E →L[ℝ] E}
+    (res₁ res₂ : HasSpectralResolution A) {z : ℝ} (hz : z ≠ 0) :
+    Nat.card {i : res₁.ι // res₁.lam i = z} =
+      Nat.card {j : res₂.ι // res₂.lam j = z} := by
+  rw [res₁.natCard_fiber_eq_finrank hz, res₂.natCard_fiber_eq_finrank hz]
+
+namespace HasSpectralResolution
+
+variable {A : E →L[ℝ] E}
+
+/-- The fibre sum of the scalar spectral energy at `z` is `0` at `z = 0` and
+multiplicity times the scalar value otherwise. -/
+lemma tsum_fiber_logTerm (res : HasSpectralResolution A) (z : ℝ) :
+    (∑' i : {i : res.ι // res.lam i = z},
+        (res.lam i - Real.log (1 + res.lam i))) =
+      if z = 0 then 0 else
+        (Nat.card {i : res.ι // res.lam i = z} : ℝ) * (z - Real.log (1 + z)) := by
+  classical
+  by_cases hz : z = 0
+  · subst z
+    simp only [↓reduceIte]
+    have hzero : ∀ i : {i : res.ι // res.lam i = 0},
+        (res.lam i - Real.log (1 + res.lam i)) = 0 := by
+      intro i
+      rw [i.property]
+      norm_num
+    rw [tsum_congr hzero]
+    simp
+  · rw [ite_eq_right hz]
+    have hfin : {i : res.ι | res.lam i = z}.Finite := res.fiber_finite hz
+    let _ : Fintype {i : res.ι // res.lam i = z} := hfin.fintype
+    rw [tsum_fintype]
+    calc (∑ i : {i : res.ι // res.lam i = z},
+            (res.lam i - Real.log (1 + res.lam i)))
+        = ∑ _i : {i : res.ι // res.lam i = z},
+            (z - Real.log (1 + z)) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [i.property]
+      _ = Fintype.card {i : res.ι // res.lam i = z} •
+            (z - Real.log (1 + z)) := Finset.sum_const _
+      _ = (Nat.card {i : res.ι // res.lam i = z} : ℝ) *
+            (z - Real.log (1 + z)) := by
+          rw [nsmul_eq_mul, ← Nat.card_eq_fintype_card]
+
+end HasSpectralResolution
+
+/-- **Basis/eigenvalue independence of the spectral series `m(A)`.**
+The spectral series does not depend on the chosen Hilbert basis / spectral resolution. -/
 theorem spectralLogMass_eq_of_resolution {A : E →L[ℝ] E}
     (res₁ res₂ : HasSpectralResolution A) :
     spectralLogMass res₁ = spectralLogMass res₂ := by
-  sorry
+  classical
+  unfold spectralLogMass
+  have hsum1 : Summable
+      (fun i => res₁.lam i - Real.log (1 + res₁.lam i)) := res₁.summable_logTerm
+  have hsum2 : Summable
+      (fun j => res₂.lam j - Real.log (1 + res₂.lam j)) := res₂.summable_logTerm
+  have hf1 := hsum1.hasSum.tsum_fiberwise (fun i => res₁.lam i)
+  have hf2 := hsum2.hasSum.tsum_fiberwise (fun j => res₂.lam j)
+  have hfun : (fun z : ℝ => ∑' i : ((fun i => res₁.lam i) ⁻¹' {z}),
+        (res₁.lam i - Real.log (1 + res₁.lam i))) =
+      (fun z : ℝ => ∑' j : ((fun j => res₂.lam j) ⁻¹' {z}),
+        (res₂.lam j - Real.log (1 + res₂.lam j))) := by
+    funext z
+    by_cases hz : z = 0
+    · subst z
+      have hzero1 : ∀ i : ((fun i => res₁.lam i) ⁻¹' {0}),
+          (res₁.lam i - Real.log (1 + res₁.lam i)) = 0 := by
+        intro i
+        have hi : res₁.lam (i : res₁.ι) = 0 := by
+          have h := i.property
+          rw [Set.mem_preimage, Set.mem_singleton_iff] at h
+          exact h
+        rw [hi]
+        norm_num
+      have hzero2 : ∀ j : ((fun j => res₂.lam j) ⁻¹' {0}),
+          (res₂.lam j - Real.log (1 + res₂.lam j)) = 0 := by
+        intro j
+        have hj : res₂.lam (j : res₂.ι) = 0 := by
+          have h := j.property
+          rw [Set.mem_preimage, Set.mem_singleton_iff] at h
+          exact h
+        rw [hj]
+        norm_num
+      rw [tsum_congr hzero1, tsum_congr hzero2]
+      simp
+    · have hpre1 : ∀ i : res₁.ι,
+          i ∈ (fun i => res₁.lam i) ⁻¹' {z} ↔ res₁.lam i = z := by
+        intro i; simp
+      have hpre2 : ∀ j : res₂.ι,
+          j ∈ (fun j => res₂.lam j) ⁻¹' {z} ↔ res₂.lam j = z := by
+        intro j; simp
+      rw [tsum_congr_subtype
+        (fun i : res₁.ι => res₁.lam i - Real.log (1 + res₁.lam i)) hpre1]
+      rw [tsum_congr_subtype
+        (fun j : res₂.ι => res₂.lam j - Real.log (1 + res₂.lam j)) hpre2]
+      rw [res₁.tsum_fiber_logTerm z, res₂.tsum_fiber_logTerm z]
+      simp only [ite_eq_right hz]
+      rw [natCard_fiber_eq_of_resolution res₁ res₂ hz]
+  have hsum_eq :
+      (∑' i, (res₁.lam i - Real.log (1 + res₁.lam i))) =
+      (∑' j, (res₂.lam j - Real.log (1 + res₂.lam j))) := by
+    calc (∑' i, (res₁.lam i - Real.log (1 + res₁.lam i)))
+        = ∑' z : ℝ, ∑' i : ((fun i => res₁.lam i) ⁻¹' {z}),
+            (res₁.lam i - Real.log (1 + res₁.lam i)) := hf1.tsum_eq.symm
+      _ = ∑' z : ℝ, ∑' j : ((fun j => res₂.lam j) ⁻¹' {z}),
+            (res₂.lam j - Real.log (1 + res₂.lam j)) := by rw [hfun]
+      _ = ∑' j, (res₂.lam j - Real.log (1 + res₂.lam j)) := hf2.tsum_eq
+  rw [hsum_eq]
 
+end Helpers
 /-- The chosen scalar `m(A)` of TeX 189–192, defined from the spectral series
 `(1/2) ∑ i, (λ i - log (1 + λ i))` by choosing a spectral resolution when one
 exists. By `exists_hasSpectralResolution` this applies to every self-adjoint
