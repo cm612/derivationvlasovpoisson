@@ -2,6 +2,7 @@ module
 
 public import VPFPChaos.Setting.MainStatement
 public import VPFPChaos.Infra.ODE.Continuation
+public import VPFPChaos.Infra.ODE.OnePath
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -22,8 +23,7 @@ checked. Each statement below is either proved, or stated with `sorry` and liste
 This file is the only one that may contain `sorry`.
 
 Sorried lemmas (not yet proved):
-* `pathMap_aemeasurable`: a.e. measurability of the path map (the default of `Measure.map`);
-* `onePath_aemeasurable`: a.e. measurability of the one-particle path map.
+* `pathMap_aemeasurable`: a.e. measurability of the path map (the default of `Measure.map`).
 
 The probability property of `particleLaw` and `onePathLaw` is proved from these two
 measurability lemmas.
@@ -180,20 +180,16 @@ theorem lifetime_exit (I : Interaction) {N : ℕ} (z0 : Config N) (w : Fin N →
 
 /-! ## The one-particle path -/
 
-/-- The one-particle path map is a.e. measurable, given continuity of the field and existence and
-uniqueness of the one-particle solutions (part (a) of the main statement provides all three for
-the canonical field). Sorried: as for `pathMap_aemeasurable`. -/
+/-- The one-particle path map is a.e. measurable, given the field hypotheses packaged in `OneField`
+(continuity of `E` on `[0,T]`, an integrable nonnegative Lipschitz constant `ℓ`). Existence and
+uniqueness of the one-particle solutions are proved in `Infra/ODE/OnePath.lean`. -/
 theorem onePath_aemeasurable (I : Interaction) (T : ℝ≥0) (fIn : Phase → ℝ)
     (E : ℝ → Pos → Pos) (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W)
-    [IsProbabilityMeasure (initialMeasure fIn)]
-    (hE : ContinuousOn (fun p : ℝ × Pos => E p.1 p.2) (Set.Icc (0 : ℝ) T ×ˢ Set.univ))
-    (hex : ∀ (z0 : Phase) (w : C(ℝ≥0, Pos)), w 0 = 0 → ∃ γ : ℝ → Phase, IsOneParticleSol I E T z0 w γ)
-    (huniq : ∀ (z0 : Phase) (w : C(ℝ≥0, Pos)) (γ γ' : ℝ → Phase),
-      IsOneParticleSol I E T z0 w γ → IsOneParticleSol I E T z0 w γ' →
-        ∀ t ∈ Set.Icc (0 : ℝ) T, γ' t = γ t) :
+    [IsProbabilityMeasure (initialMeasure fIn)] (ℓ : ℝ → ℝ) (hF : OneField (T : ℝ) E ℓ) :
     AEMeasurable (fun p : Phase × C(ℝ≥0, Pos) => onePath I T E p.1 p.2)
       ((initialMeasure fIn).prod W) := by
-  sorry
+    haveI := hW.isProbabilityMeasure
+    exact onePath_aemeasurable_of T hF (initialMeasure fIn) W (wiener_ae_zero hW)
 
 /-- The one-particle law is a probability measure (by the instance for pushforward measures; the
 genuine content is `onePath_aemeasurable`). -/
