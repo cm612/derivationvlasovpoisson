@@ -1,0 +1,75 @@
+PiLp.toLp_apply.{u_2, u_3} (p : ENNReal) {ι : Type u_2} (α : ι → Type u_3) (x : (i : ι) → α i) (i : ι) :
+  (WithLp.toLp p x).ofLp i = x i
+Int.floor_le.{u_1} {α : Type u_1} [Ring α] [LinearOrder α] [FloorRing α] (a : α) : ↑⌊a⌋ ≤ a
+Int.lt_floor_add_one.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] (a : R) : a < ↑⌊a⌋ + 1
+MeasurableEmbedding.comap_apply.{u_2, u_3} {α : Type u_2} {β : Type u_3} {m0 : MeasurableSpace α}
+  {m1 : MeasurableSpace β} {f : α → β} (hf : MeasurableEmbedding f) (μ : Measure β) (s : Set α) :
+  (Measure.comap f μ) s = μ (f '' s)
+EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp.{u_4} (ι : Type u_4) [Fintype ι] :
+  MeasurePreserving ⇑(MeasurableEquiv.toLp 2 (ι → ℝ)).symm ℙ ℙ
+CoulombCutoff.exists_global_solution.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : NNReal} {F : ℝ → E → E} (hcont : Continuous (Function.uncurry F))
+  (hF : ∀ (t : ℝ), LipschitzWith K (F t)) (s : ℝ) (x : E) : ∃ y, y s = x ∧ ∀ (t : ℝ), HasDerivAt y (F t (y t)) t
+CoulombCutoff.IsSolOn.eq_of_lt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : NNReal}
+  {F : ℝ → E → E} (hF : ∀ (t : ℝ), LipschitzWith K (F t)) {f g : ℝ → E} {s r₁ r₂ : ℝ}
+  (hf : CoulombCutoff.IsSolOn F f (s - r₁) (s + r₁)) (hg : CoulombCutoff.IsSolOn F g (s - r₂) (s + r₂))
+  (hfg : f s = g s) {t : ℝ} (ht : |t - s| < min r₁ r₂) : f t = g t
+CoulombCutoff.hamFlow_measurePreserving.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] [ℙ.IsAddHaarMeasure] {K : NNReal} {G : ℝ → E → E}
+  (hcont : Continuous fun p => G p.1 p.2) (hG : ∀ (t : ℝ), LipschitzWith K (G t)) {φ : ℝ → ℝ → E × E → E × E}
+  (hφ : CoulombCutoff.IsTimeDepFlow (CoulombCutoff.hamField G) φ) (t s : ℝ) : MeasurePreserving (φ t s) ℙ ℙ
+CoulombCutoff.splitCLM (N : ℕ) : CoulombCutoff.Config N →L[ℝ] (Fin N → CoulombCutoff.Pos) × (Fin N → CoulombCutoff.Pos)
+CoulombCutoff.map_withDensity_of_measurePreserving.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : Measure X}
+  {T S : X → X} (hT : MeasurePreserving T μ μ) (hemb : MeasurableEmbedding T) (hS : ∀ (x : X), S (T x) = x)
+  (g : X → ENNReal) : Measure.map T (μ.withDensity g) = μ.withDensity (g ∘ S)
+CoulombCutoff.integrableOn_rpow_norm_ball {s r : ℝ} (hs : s < 3) (hr : 0 < r) :
+  IntegrableOn (fun x => ‖x‖ ^ (-s)) (Metric.ball 0 r) ℙ
+CoulombCutoff.integral_rpow_norm_ball {s r : ℝ} (hs : s < 3) (hr : 0 < r) :
+  ∫ (x : CoulombCutoff.Pos) in Metric.ball 0 r, ‖x‖ ^ (-s) = 4 * Real.pi * r ^ (3 - s) / (3 - s)
+MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E]
+  [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : Set.InjOn f s) (g : E → ENNReal) :
+  ∫⁻ (x : E) in f '' s, g x ∂μ = ∫⁻ (x : E) in s, ENNReal.ofReal |(f' x).det| * g (f x) ∂μ
+MeasureTheory.integral_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) (hf : Integrable f (μ.prod ν)) : ∫ (z : α × β), f z ∂μ.prod ν = ∫ (x : α), ∫ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.integral_integral_swap.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  ⦃f : α → β → E⦄ (hf : Integrable (Function.uncurry f) (μ.prod ν)) :
+  ∫ (x : α), ∫ (y : β), f x y ∂ν ∂μ = ∫ (y : β), ∫ (x : α), f x y ∂μ ∂ν
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ENNReal) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.integral_prod_mul.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] {L : Type u_5} [RCLike L] (f : α → L) (g : β → L) :
+  ∫ (z : α × β), f z.1 * g z.2 ∂μ.prod ν = (∫ (x : α), f x ∂μ) * ∫ (y : β), g y ∂ν
+MeasureTheory.Measure.pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasurableSpace (α i)]
+  (μ : (i : ι) → Measure (α i)) : Measure ((i : ι) → α i)
+MeasureTheory.integral_mono_ae.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) (h : f ≤ᵐ[μ] g) :
+  ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+MeasureTheory.integral_mul_const.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), f a * r ∂μ = (∫ (a : α), f a ∂μ) * r
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+integral_gaussian (b : ℝ) : ∫ (x : ℝ), Real.exp (-b * x ^ 2) = √(Real.pi / b)
+integral_gaussian_Ioi (b : ℝ) : ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-b * x ^ 2) = √(Real.pi / b) / 2
+Real.exp_le_exp {x y : ℝ} : Real.exp x ≤ Real.exp y ↔ x ≤ y
+Real.log_le_sub_one_of_pos {x : ℝ} (hx : 0 < x) : Real.log x ≤ x - 1
+Real.log_le_iff_le_exp {x y : ℝ} (hx : 0 < x) : Real.log x ≤ y ↔ x ≤ Real.exp y
+Real.strictMonoOn_log : StrictMonoOn Real.log (Set.Ioi 0)
+convexOn_exp : ConvexOn ℝ Set.univ Real.exp
+ConvexOn.map_integral_le.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [CompleteSpace E] {μ : Measure α} {s : Set E} {f : α → E} {g : E → ℝ} [IsProbabilityMeasure μ]
+  (hg : ConvexOn ℝ s g) (hgc : ContinuousOn g s) (hsc : IsClosed s) (hfs : ∀ᵐ (x : α) ∂μ, f x ∈ s)
+  (hfi : Integrable f μ) (hgi : Integrable (g ∘ f) μ) : g (∫ (x : α), f x ∂μ) ≤ ∫ (x : α), g (f x) ∂μ
+CoulombCutoff.pi_map_perm.{u_1} {α : Type u_1} [MeasurableSpace α] (ν : Measure α) [SigmaFinite ν] {N : ℕ}
+  (σ : Equiv.Perm (Fin N)) : Measure.map (fun Z i => Z (σ i)) (Measure.pi fun x => ν) = Measure.pi fun x => ν
+CoulombCutoff.klDiv_withDensity_eq_integral_log.{u_1} {α : Type u_1} [MeasurableSpace α] (ν : Measure α)
+  [IsProbabilityMeasure ν] (g : α → ℝ) (hg : Measurable g) (hpos : ∀ (x : α), 0 < g x)
+  (hmass : ∫⁻ (x : α), ENNReal.ofReal (g x) ∂ν = 1)
+  (hint : Integrable (fun x => Real.log (g x)) (ν.withDensity fun x => ENNReal.ofReal (g x))) :
+  InformationTheory.klDiv (ν.withDensity fun x => ENNReal.ofReal (g x)) ν =
+    ENNReal.ofReal (∫ (x : α), Real.log (g x) ∂ν.withDensity fun x => ENNReal.ofReal (g x))

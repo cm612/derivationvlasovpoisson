@@ -73,3 +73,5 @@ theorem secondary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
     PowerSmall blockH (bumpW δ) ∧ PowerSmall (scatterS δ) (bumpW δ) ∧
     PowerSmall (fun N => scatterS δ N ^ 2) (fun N => bumpW δ N * blockH N)
 ```
+
+**PROVED checkpoint:** all four unchanged statements now refer to Infra/Scales/Proofs.lean. The proof normalizes true real-power expressions (including square roots, inverse and integer powers); strict gaps are solved by rational arithmetic. Sum gains use min; log bound chooses gamma/k for k>0; ceil threshold explicit via powers. See AXIOMS-S3.txt and AXIOMS-S3-helpers.txt: only standard axioms.
