@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+public import RepulsiveChaos.Likelihood.IdentityProof
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -1044,6 +1045,39 @@ theorem cutoff_mean_bias (T pad C c : ℝ) :
     _ ≤ (8 * Real.pi * (|C| * ∫ v : Pos, Real.exp (-(c * ‖v‖))) + 1) * ε ^ 2 :=
         mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg ε)
 
+lemma likelihoodRate_norm_le {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : RepulsiveData T pad C c f)
+    {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ} (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1)
+    {u : ℝ} (hu : u ∈ paddedWindow T pad) (Z : Config N) :
+    |∑ i, inner ℝ (score f u (Z i)) (force δ σ Z i - E f u (Z i).1)| ≤
+      (N:ℝ) * (C * (1 + C) * ((coreRadius δ N)^2)⁻¹) := by
+  have hε0 := coreRadius_pos' δ hN
+  have hε1 := coreRadius_le_one' hδ' hN
+  have hCnn : 0 ≤ C := (norm_nonneg _).trans (score_E_bounds hf hu (0, 0)).1
+  set M := ((coreRadius δ N)^2)⁻¹ with hMdef
+  have hM1 : 1 ≤ M := by
+    rw [hMdef, one_le_inv₀ (by positivity)]
+    exact pow_le_one₀ hε0.le hε1
+  calc |∑ i, inner ℝ (score f u (Z i)) (force δ σ Z i - E f u (Z i).1)|
+      ≤ ∑ i, |inner ℝ (score f u (Z i)) (force δ σ Z i - E f u (Z i).1)| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _i : Fin N, C * (1 + C) * M := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        have hs := (score_E_bounds hf hu (Z i)).1
+        have hE := (score_E_bounds hf hu (Z i)).2
+        have hF : ‖force δ σ Z i‖ ≤ M := by
+          unfold force CoulombCutoff.particleForce
+          exact force_sum_norm_le hN _ (core_norm_le_eps hε0 hσ hσ') (fun j => (Z j).1) i
+        have hFE : ‖force δ σ Z i - E f u (Z i).1‖ ≤ M + C :=
+          (norm_sub_le _ _).trans (add_le_add hF hE)
+        have hab := abs_real_inner_le_norm (score f u (Z i)) (force δ σ Z i - E f u (Z i).1)
+        have hsn := norm_nonneg (score f u (Z i))
+        calc |inner ℝ (score f u (Z i)) (force δ σ Z i - E f u (Z i).1)|
+            ≤ ‖score f u (Z i)‖ * ‖force δ σ Z i - E f u (Z i).1‖ := hab
+          _ ≤ C * (M + C) := mul_le_mul hs hFE (norm_nonneg _) hCnn
+          _ ≤ C * (1 + C) * M := by nlinarith [mul_nonneg (mul_nonneg hCnn hCnn) (sub_nonneg.2 hM1)]
+    _ = (N:ℝ) * (C * (1 + C) * M) := by
+        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
 /-- F4: exact derivative from the density version (F3) and VP equation, then O(1)
 bias from cutoff_mean_bias; uniform in the absolute velocities and N. -/
 theorem likelihood_identity (δ σ T pad C c : ℝ)
@@ -1061,6 +1095,132 @@ theorem likelihood_identity (δ σ T pad C c : ℝ)
            scoreSum f (coreForce (coreRadius δ N) σ) t Z| ≤ B) ∧
       (∀ (Z : Config N), ∀ t ∈ Icc 0 T,
         |likelihood δ σ f t Z| ≤ B * (N:ℝ) * (coreRadius δ N)⁻¹^2 * t) := by
-  sorry
+  obtain ⟨B₀, hB₀, hbias⟩ := cutoff_mean_bias T pad C c
+  have hBpos : (0:ℝ) < 2 * (|C| + 1) ^ 2 * (B₀ + 1) :=
+    mul_pos (mul_pos two_pos (by positivity)) (by linarith)
+  refine ⟨2 * (|C| + 1) ^ 2 * (B₀ + 1), hBpos, ?_⟩
+  intro f hf N hN
+  refine ⟨fun Z => likelihood_zero hf hN hσ hσ' Z, ?_, ?_, ?_⟩
+  · intro Z hZ t ht
+    exact likelihood_hasDerivAt hf hN hσ hσ' hZ (mem_window_of_Icc hf ht)
+  · intro t ht Z
+    have htw : t ∈ paddedWindow T pad := mem_window_of_Icc hf ht
+    have hε0 := coreRadius_pos' δ hN
+    have hε1 := coreRadius_le_one' hδ' hN
+    have hε2 : (coreRadius δ N)^2 ≤ 1 := pow_le_one₀ hε0.le hε1
+    have hNε := coreRadius_mul_sq_le hδ' hN
+    have hC0 : 0 ≤ C := (norm_nonneg _).trans (score_E_bounds hf htw (0, 0)).1
+    have hq : 0 < charge N := by
+      unfold charge; exact inv_pos.2 (Nat.cast_pos.2 (by omega))
+    have hN0 : (N:ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+    have hF : ∑ i, inner ℝ (score f t (Z i))
+        (charge N • ∑ j ∈ Finset.univ.erase i, coreForce (coreRadius δ N) σ ((Z i).1 - (Z j).1))
+        = charge N * ∑ i, ∑ j ∈ Finset.Ioi i,
+            pairScore f (coreForce (coreRadius δ N) σ) t (Z i) (Z j) :=
+      pair_force_sum (coreForce (coreRadius δ N) σ) (core_neg' _ _)
+        (fun i => score f t (Z i)) (fun i => (Z i).1) (charge N)
+    have hsf := scoreSum_formula hf htw (coreForce (coreRadius δ N) σ)
+      (core_measurable _ _) (core_neg' _ _) ((coreRadius δ N)^2)⁻¹
+      (core_norm_le_eps hε0 hσ hσ') Z hN
+    have hrate : likelihoodRate δ σ f t Z =
+        ∑ i, inner ℝ (score f t (Z i))
+          (charge N • ∑ j ∈ Finset.univ.erase i, coreForce (coreRadius δ N) σ ((Z i).1 - (Z j).1))
+        - ∑ i, inner ℝ (score f t (Z i)) (E f t (Z i).1) := by
+      unfold likelihoodRate force CoulombCutoff.particleForce charge
+      simp only [inner_sub_right, Finset.sum_sub_distrib]
+    have hdiff : likelihoodRate δ σ f t Z - scoreSum f (coreForce (coreRadius δ N) σ) t Z =
+        ∑ i, inner ℝ (score f t (Z i))
+          (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1)
+        - charge N * ∑ i, inner ℝ (score f t (Z i))
+          (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1) := by
+      rw [hrate, hsf, hF]
+      simp only [inner_sub_right, Finset.sum_sub_distrib]
+      ring
+    have hGE : ∀ i, ‖forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1‖
+        ≤ B₀ * (coreRadius δ N)^2 :=
+      fun i => (hbias f hf t htw (coreRadius δ N) σ hε0 hε1 hσ hσ' (Z i).1).2
+    have hs : ∀ i, ‖score f t (Z i)‖ ≤ C := fun i => (score_E_bounds hf htw (Z i)).1
+    have hG : ∀ i, ‖forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1‖ ≤ C + B₀ := by
+      intro i
+      have h3 : ‖forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1‖
+          ≤ ‖forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1‖
+            + ‖E f t (Z i).1‖ := by
+        have := norm_add_le (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1)
+          (E f t (Z i).1)
+        simpa using this
+      have h4 : B₀ * (coreRadius δ N)^2 ≤ B₀ := mul_le_of_le_one_right hB₀.le hε2
+      linarith [hGE i, (score_E_bounds hf htw (Z i)).2]
+    have hA : |∑ i, inner ℝ (score f t (Z i))
+        (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1)| ≤ C * B₀ := by
+      have h1 : |∑ i, inner ℝ (score f t (Z i))
+          (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1 - E f t (Z i).1)|
+          ≤ ∑ _i : Fin N, C * (B₀ * (coreRadius δ N)^2) :=
+        (Finset.abs_sum_le_sum_abs _ _).trans
+          (Finset.sum_le_sum fun i _ => (abs_real_inner_le_norm _ _).trans
+            (mul_le_mul (hs i) (hGE i) (norm_nonneg _) hC0))
+      have h2 : ∑ _i : Fin N, C * (B₀ * (coreRadius δ N)^2)
+          = (N:ℝ) * (C * (B₀ * (coreRadius δ N)^2)) := by
+        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      have h3 : (N:ℝ) * (C * (B₀ * (coreRadius δ N)^2)) ≤ C * B₀ := by
+        have := mul_le_mul_of_nonneg_left hNε (mul_nonneg hC0 hB₀.le)
+        nlinarith [this]
+      linarith
+    have hb : |∑ i, inner ℝ (score f t (Z i))
+        (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1)| ≤ (N:ℝ) * (C * (C + B₀)) := by
+      have h1 : |∑ i, inner ℝ (score f t (Z i))
+          (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1)|
+          ≤ ∑ _i : Fin N, C * (C + B₀) :=
+        (Finset.abs_sum_le_sum_abs _ _).trans
+          (Finset.sum_le_sum fun i _ => (abs_real_inner_le_norm _ _).trans
+            (mul_le_mul (hs i) (hG i) (norm_nonneg _) hC0))
+      have h2 : ∑ _i : Fin N, C * (C + B₀) = (N:ℝ) * (C * (C + B₀)) := by
+        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      linarith
+    have hbc : |charge N * ∑ i, inner ℝ (score f t (Z i))
+        (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1)| ≤ C * (C + B₀) := by
+      rw [abs_mul, abs_of_pos hq]
+      calc charge N * |∑ i, inner ℝ (score f t (Z i))
+            (forceMean (coreForce (coreRadius δ N) σ) f t (Z i).1)|
+          ≤ charge N * ((N:ℝ) * (C * (C + B₀))) := mul_le_mul_of_nonneg_left hb hq.le
+        _ = C * (C + B₀) := by unfold charge; field_simp
+    have hfin : C * B₀ + C * (C + B₀) ≤ 2 * (|C| + 1) ^ 2 * (B₀ + 1) := by
+      rw [abs_of_nonneg hC0]
+      nlinarith [mul_nonneg hC0 hB₀.le, mul_nonneg (mul_nonneg hC0 hC0) hB₀.le,
+        sq_nonneg C, mul_nonneg hC0 hC0]
+    rw [hdiff]
+    refine (abs_sub _ _).trans ?_
+    linarith [hA, hbc, hfin]
+  · intro Z t ht
+    by_cases hZ : Z ∈ goodInitial δ σ
+    · have hmv := norm_image_sub_le_of_norm_deriv_le_segment'
+        (f := fun u => likelihood δ σ f u Z)
+        (f' := fun u => ∑ i, inner ℝ (score f u (particleFlow δ σ u Z i))
+          (force δ σ (particleFlow δ σ u Z) i - E f u (particleFlow δ σ u Z i).1))
+        (C := (N:ℝ) * (C * (1 + C) * ((coreRadius δ N)^2)⁻¹))
+        (a := 0) (b := t)
+        (fun x hx => (likelihood_hasDerivAt hf hN hσ hσ' hZ
+          (mem_window_of_Icc hf ⟨hx.1, hx.2.trans ht.2⟩)).hasDerivWithinAt)
+        (fun x hx => by
+          rw [Real.norm_eq_abs]
+          exact likelihoodRate_norm_le hf hN hδ' hσ hσ'
+            (mem_window_of_Icc hf ⟨hx.1, hx.2.le.trans ht.2⟩) (particleFlow δ σ x Z))
+        t ⟨ht.1, le_rfl⟩
+      have hL : |likelihood δ σ f t Z| ≤
+          (N:ℝ) * (C * (1 + C) * ((coreRadius δ N)^2)⁻¹) * t := by
+        have h := hmv
+        simp only [likelihood_zero hf hN hσ hσ' Z, sub_zero, Real.norm_eq_abs] at h
+        exact h
+      have hC0 : 0 ≤ C := (norm_nonneg _).trans (score_E_bounds hf
+        (mem_window_of_Icc hf ⟨le_rfl, hf.T_pos.le⟩) (0, 0)).1
+      have hCB : C * (1 + C) ≤ 2 * (|C| + 1) ^ 2 * (B₀ + 1) := by
+        rw [abs_of_nonneg hC0]
+        nlinarith [mul_nonneg hC0 hB₀.le, sq_nonneg (C + 1), mul_nonneg (sq_nonneg (C + 1)) hB₀.le]
+      have hNMt : 0 ≤ (N:ℝ) * ((coreRadius δ N)^2)⁻¹ * t :=
+        mul_nonneg (mul_nonneg (Nat.cast_nonneg N) (inv_nonneg.2 (sq_nonneg _))) ht.1
+      rw [inv_pow]
+      nlinarith [mul_le_mul_of_nonneg_right hCB hNMt]
+    · unfold likelihood
+      rw [if_neg hZ, abs_zero]
+      exact mul_nonneg (mul_nonneg (mul_nonneg hBpos.le (Nat.cast_nonneg N)) (sq_nonneg _)) ht.1
 
 end RepulsiveChaos
