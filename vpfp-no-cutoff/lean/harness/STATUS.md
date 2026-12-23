@@ -108,3 +108,5 @@
 | STOPS A (part) | `hier_stopped_ineq` (corrected left side: integral over `{0 < ζ_1}`) | `Stops/HierStopped.lean` | PROVED, standard axioms |
 | ENDGAME E0 | sample space, stop constants, `IsGoodStop`, `CompSetting` and its definitions; `toSp_measurePreserving`, `IsGoodStop.mono` (field `dynkin` for all horizons) | `Endgame/Setting.lean` | PROVED, standard axioms |
 | ENDGAME E4 (part) | `likelihood_transfer`, for a general law with entropy at most `E`; the form for `CompSetting` follows with `comp_entropy_time` | `Endgame/Likelihood.lean` | PROVED, standard axioms |
+| STOPS A (part) | `hit_sign` | `Stops/HitSign.lean` | PROVED, standard axioms |
+| ENDGAME E3 (part) | `initial_pair_close` | `Endgame/Close.lean` | PROVED, standard axioms |
