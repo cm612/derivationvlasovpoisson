@@ -227,3 +227,9 @@ Pinned verification `lake build RepulsiveChaos.Infra.Coarea` succeeds 6414 jobs,
 'RepulsiveChaos.crossing_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 Chief main 63d362d accepted P5; next V1/projected_virial. W1 is completing particleFlow_facts so no use of its open statement as a proof dependency. Will work on the independent deterministic projected virial first if actual-law interface still open.
+
+## 2026-12-23 — dot W1: S2 reference flow complete
+
+`RepulsiveChaos.referenceFlow_exists` is proved, with the exact original statement, in `Infra/Flow/Reference.lean` and referenced by the frozen interface. The proof derives the spatial marginal's uniform $L^\infty$, mass, Lipschitz and $1/2$-Hölder bounds directly from the data; kernel elliptic regularity proves genuine differentiability of the field before using the stated derivative bound. Continuous clamped fields follow by dominated convergence, Scheffé, and the near/far convolution estimate. Every interior pair of times lies in a closed subwindow where a frozen global flow is available. ODE uniqueness on intersections glues these flows, including continuous dependence and Liouville. The PDE chain rule on the padded interval proves exactly the pushforward law. No global VP solution or additional differentiability assumption is used.
+ 
+Pinned `lake build RepulsiveChaos.Infra.Flow`: successful (6692 jobs). `#print axioms RepulsiveChaos.referenceFlow_exists`: `[propext, Classical.choice, Quot.sound]`. The entire public Flow interface is now closed. Next: `Likelihood/Outer.lean` and `Likelihood/Stop.lean` (latest main eb06704).
