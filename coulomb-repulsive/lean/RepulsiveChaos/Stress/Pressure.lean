@@ -4,6 +4,7 @@ public import RepulsiveChaos.Stress.Pressure.Kernel
 public import RepulsiveChaos.Stress.Pressure.Cube
 public import RepulsiveChaos.Stress.Pressure.Determinant
 public import RepulsiveChaos.Stress.Pressure.Meas
+public import RepulsiveChaos.Stress.Pressure.Translate
 
 @[expose] public section
 namespace RepulsiveChaos
