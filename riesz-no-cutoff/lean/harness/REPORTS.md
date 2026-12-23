@@ -38,3 +38,14 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 - Statement issues: none new. `m(A)` is a genuine spectral series, not a placeholder; no hidden trace-class or Gaussian existence hypothesis was added.
 - Questions for chief: none.
 - Commit: `c6a12888fd6ab14d33591b352efb45fc101fbced`.
+
+## 2026-12-23 — Phase 2 B04 statement and audits
+
+- Added: `Main/TheoremOverlap.lean` with exact B04 statement, `overlapError`, and fully proved endpoint/positivity helpers.
+- Audits accepted: statement, edge cases, quantifier order, red-team acceptance, module style, TeX fidelity, external provenance, and real-rpow support (8 reports).
+- Proved: all support declarations use standard axioms only. `theorem_overlap` remains an intentional Phase-2 `sorry`.
+- Open: B03 and B01 statements; Linearised and Gaussian interfaces; B05–B09 thereafter; Gate 2a independent audit.
+- Blocked: none.
+- Statement issues: none found in B04. The all-`N` form is justified by positivity for `N≥1` and a proved `N=0` case.
+- Questions for chief: none.
+- Commit: `d713481efd66997fb08ae2fc38af163856771c1f`.
