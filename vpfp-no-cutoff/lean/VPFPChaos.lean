@@ -6,6 +6,7 @@ public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
+public import VPFPChaos.Hierarchy.Scales
 public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Infra.Dynkin.Formula
 public import VPFPChaos.Infra.Dynkin.FormulaBase
