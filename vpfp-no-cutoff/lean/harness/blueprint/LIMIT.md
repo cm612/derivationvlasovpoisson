@@ -713,7 +713,7 @@ and `prob_solution_is_B` applied to `(f^P, E)` (`0 ≤ f_in` from `IsInitialDens
 (2) *Uniqueness* (the second conjunct): two probability solutions `(f,E)`, `(f',E')`; `prob_solution_is_B` gives `B`-solutions `g, g'` with `f_t = g_t dz`, `f'_t = g'_t dz`, each solving the *linear* Duhamel equation with its own field. On `fIn`-a.e. identification `E_s h_s = (K∗ρ_{g_s}) g_s` (as the `x`-marginal of `g_s dz` is `ρ_{g_s}dx` and `fieldIdentified`, a.e. `s`): the `E_s g_s` in the Duhamel formula may be replaced by `fieldOf I g` since the formula only integrates `E_s` against `g_s dz`.
 So `g, g'` are `B`-solutions of the nonlinear Duhamel equation and `nonlinear_unique_B` gives `g_t = g'_t`.
 (3) *Properties of an arbitrary solution:* by (2) `f = f^P`-solution, in particular `f_t = h_t dz`: `canonicalField I f = fieldOf I h` on `[0,T]` (`canonicalField_eq`): continuity, integrability and boundedness are `field_continuous`.
-(4) *One particle:* `onePath_exists_unique` (haikuC1, `Infra/ODE/OnePath.lean`), whose hypotheses are `OneField T (canonicalField I f) ℓ` (from `lip_bound`, `field_continuous`) and `w 0 = 0`.
+(4) *One particle:* `onePath_exists_unique` (writer C1, `Infra/ODE/OnePath.lean`), whose hypotheses are `OneField T (canonicalField I f) ℓ` (from `lip_bound`, `field_continuous`) and `w 0 = 0`.
 Dependencies: everything.
 
 ## 3. Dependency graph and sizes

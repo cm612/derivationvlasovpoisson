@@ -21,8 +21,8 @@ Modules: `Infra/Girsanov/{Gauss,Prog,Mesh,Interp,Freeze,Limit,Main}.lean`; the p
    variant of the existing `klDiv_law_le_of_tendstoInMeasure` (G6). This replaces the bridge factorisation of the path (which would need `IsGaussianProcess.indepFun_of_covariance_eq_zero` and ~400 lines).
 3. **Comparison paths are `Z̃_i = Ψ(z_i(0), w_i + ∫δ_i)`** with `Ψ = onePath I T E` (the chosen solution of the one-particle equation, `Setting/Limit.lean`), defined for EVERY sample point
    (no cemetery: the one-particle equation with bounded Lipschitz `E` has global solutions). That `Z̃_i` equals the true particle up to `τ_i` is lemma G12 (uniqueness), not part of the entropy bound.
-4. **Hypotheses on the field**: `OneField T E ℓ` of `Infra/ODE/OnePath.lean` (haikuC1): `E` jointly continuous on `[0,T] × ℝ³`, `‖E_t x - E_t y‖ ≤ ℓ(t) ‖x - y‖`, `ℓ ≥ 0` integrable. LIMIT.md item (4) supplies it.
-   Facts about `Ψ` taken from haikuC1: `onePath_lipschitz` (G4) and `measurable_onePath` (consequence); names to be matched with `oneEq_global_lipschitz` when it lands.
+4. **Hypotheses on the field**: `OneField T E ℓ` of `Infra/ODE/OnePath.lean` (writer C1): `E` jointly continuous on `[0,T] × ℝ³`, `‖E_t x - E_t y‖ ≤ ℓ(t) ‖x - y‖`, `ℓ ≥ 0` integrable. LIMIT.md item (4) supplies it.
+   Facts about `Ψ` taken from writer C1: `onePath_lipschitz` (G4) and `measurable_onePath` (consequence); names to be matched with `oneEq_global_lipschitz` when it lands.
 5. **Initial law.** `girsanov_klDiv`: `ν.map z0 = f_in^{⊗N}` and reference `P^{⊗N} = Measure.pi (onePathLaw …)`; `girsanov_klDiv_entropy`: arbitrary `μ` with `H(μ | f_in^{⊗N}) < ∞` and the extra summand
    `H(μ | f_in^{⊗N})` (EntropyCasePart). The marks and any stopping rule are carried by `U`; they only enter through `δ`.
 6. Constants: the paper's `δ_i = 1_{t<τ_i}(F_i - E_t(X_i))/√(2σ)` and `𝒜(T) = 2σ E∫∑|δ_i|²`; hence `H ≤ ½ E∫∑|δ_i|² = 𝒜(T)/(4σ)` (eq:likelihood-eq:entropy), no stochastic integral.
@@ -129,7 +129,7 @@ theorem supDist_interp_le (T : ℝ≥0) (n : ℕ) (hn : 0 < n) (w : C(ℝ≥0, P
   sorry
 ```
 ```lean
-/-- Interface (haikuC1, `Infra/ODE/OnePath`): Lipschitz dependence of the one-particle solution
+/-- Interface (writer C1, `Infra/ODE/OnePath`): Lipschitz dependence of the one-particle solution
 on the start and on the noise path in the sup norm on `[0,T]` (Gronwall with the integrable
 `ℓ`); `onePath` is the chosen solution of `Setting/Limit.lean`. -/
 theorem onePath_lipschitz (I : Interaction) {T : ℝ≥0} {E : ℝ → Pos → Pos} {ℓ : ℝ → ℝ}
@@ -153,7 +153,7 @@ noncomputable def compMap (I : Interaction) (T : ℝ≥0) (E : ℝ → Pos → P
 Proofs. `interp`: continuity of each path (finite sum of continuous clamps; the `by sorry` of the scratch file is `continuity`/`fun_prop`); `interp_mesh`: for `m < k` the clamp is `1`, for `m ≥ k` it is `0` (`mesh` is increasing, `mesh_step` of DYNKIN D7).
 `continuous_interp`: finite sum of continuous maps in `y`; topology of `C(ℝ≥0, Pos)` is compact-open, use `ContinuousMap.continuous_of_continuous_uncurry`. `supDist_interp_le`: for `s ∈ [t_k, t_{k+1}]`, `interp(s) = w(t_k) + θ (w(t_{k+1}) - w(t_k))` with `θ ∈ [0,1]`, hence `interp(s) - w(s) = (1-θ)(w(t_k) - w(s)) + θ (w(t_{k+1}) - w(s))` is a convex combination of two vectors of norm `≤ η` (both `|t_k - s|, |t_{k+1} - s| ≤ h`), so `‖interp(s) - w(s)‖ ≤ η` (`norm_add_le`, `θ + (1-θ) = 1`).
 `onePath_lipschitz` (for `w 0 = w' 0 = 0`) is the difference estimate `oneEq_difference`/Gronwall of `Infra/ODE/OnePath.lean` (`‖ΔZ‖_∞ ≤ C(‖Δz‖ + √(2σ) ‖Δw‖_∞)` by the finite partition on which `∫(1+ℓ) ≤ 1/2`, constants multiply over the pieces). It is stated here because it is used twice (G9, G11).
-`measurable_onePath`: on the closed set `{w 0 = 0}` (closed in `C(ℝ≥0,Pos)`: evaluation is continuous) `onePath` is continuous by `onePath_lipschitz`, off it equal to the constant path `z0`; `Measurable.piecewise`. Dependencies: haikuC1.
+`measurable_onePath`: on the closed set `{w 0 = 0}` (closed in `C(ℝ≥0,Pos)`: evaluation is continuous) `onePath` is continuous by `onePath_lipschitz`, off it equal to the constant path `z0`; `Measurable.piecewise`. Dependencies: writer C1.
 
 ### G5 (group C). Pair lower semicontinuity (`Infra/Entropy/LowerSemicontinuity.lean`, 80 lines)
 ```lean
@@ -344,7 +344,7 @@ theorem compPaths_eq_of_sol (I : Interaction) {T : ℝ≥0} {E : ℝ → Pos →
 ```
 Proof. Fix `p` with `w_i(0) = 0` (a.e., `IsBrownianReal.eval_zero_ae_eq_zero`, confirmed), and `t ≤ T` with `t ≤ τ_i(p)`. On `[0,t]` the true `Z_i` is continuous (`hZc`) and satisfies, using `δ_i(u) = (b_i - E_u(X_i))/√(2σ)` for `u < τ_i` (and a.e. `u ≤ t`):
 `V_i(s) = V_i(0) + ∫_0^s b_i + √(2σ) w_i(s) = V_i(0) + ∫_0^s E_u(X_i(u)) du + √(2σ) (w_i(s) + ∫_0^s δ_i)`, which is `OneEq` with noise `driftPath δ p i` on `[0,s]` (uniqueness of the one-particle solution on `[0,t]`, `oneEq_global_unique` of `Infra/ODE/OnePath`
-applied to the restriction of the solution of `onePath` and `Z_i` to `[0,t]`). Dependencies: haikuC1 (`oneEq_global_unique`), G2.
+applied to the restriction of the solution of `onePath` and `Z_i` to `[0,t]`). Dependencies: writer C1 (`oneEq_global_unique`), G2.
 Application in HIERARCHY H9: `τ_i = ζ ∧ inf{t : min_{j≠i} r_ij(t) ≤ b}` (stopping time by DYNKIN D6), `b_i(u) = F_i(Z(u))` on `u < ζ`, `b = 0` after (bounded by the force bound at `r_* ≤ r_ij`), `δ_i` is progressive (G2) and bounded by `(C + sup|E|)/√(2σ)`.
 
 ## 2. Dependency graph, sizes

@@ -1,0 +1,22 @@
+# Orders for dot W1 (writer): the forward equation of Part C
+
+Written only by the chief orchestrator. Common rules: `COORDINATION.md` in this folder. Package: `vpfp-no-cutoff/lean`, namespace `VPFPChaos`.
+
+**Goal.** Prove `forward_dominate` (paper `VPFP-rev1.tex`, `eq:dominate`, L1000-1065) along `harness/blueprint/FORWARD.md`.
+Every statement is in `harness/blueprint/lean/Forward.lean` (and `weak_timedep` in `harness/blueprint/lean/Endgame.lean`); these files compile with `sorry` only.
+Read first: `CLAUDE.md` of the package, `harness/DECISIONS.md`, `harness/blueprint/FORWARD.md`, `VPFPChaos/Setting/Forward.lean`. For you, the orders here replace the sentences of `CLAUDE.md` on git commands and on `lake build`.
+
+**Files, in this order** (all in `VPFPChaos/Forward/`; each file is one commit):
+
+1. `Defs.lean`: the definitions of section F0 of the blueprint. Use the library versions where they exist (`regSol`, `forceKt`, `genK`, `solAt`, `survMeasure`, `IsForwardSol`, `IsForwardTest`); search before defining. Do not copy the namespace `Blueprint`.
+2. `WienerRev.lean` (F-C: `wiener_rev`).
+3. `WeakTime.lean` (F-I: `weak_timedep`).
+4. `Mollify.lean` (F-G: `mollify_backward`); see also `Hierarchy/Mollify.lean`, `Hierarchy/MollifyLim.lean`.
+5. `Semigroup.lean` (F-A: `Pk_props`, `exists_cutoff`).
+6. `Liouville.lean` (F-B: `Phi_measurePreserving`, `Phi_reverse`), then `Unfold.lean` (F-D: `Phi_cell_invariant`).
+7. `SmallOff.lean` (F-H: `Pk_small_off`, `Phi_eq_solAt`).
+8. `Duality.lean` (F-E), `PkWeak.lean` (F-F), `Dominate.lean` (F-J: `forward_test_inequality`, `measure_le_of_forall_test`, `forward_dominate_from_parts`).
+
+Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin/` (`dynkin_killed`, `stoppedSys_of_regProcess` in `Glue.lean`), the Brownian estimates in `Infra/Wiener/`, the flow in `Infra/ODE/`.
+
+**Report** in `harness/orders/REPORT-W1.md` after each file. Push each finished file; do not wait for the review.

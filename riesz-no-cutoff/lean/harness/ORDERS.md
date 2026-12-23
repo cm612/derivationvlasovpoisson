@@ -290,3 +290,9 @@ constructor `LinearisedPropagatorData → LinearisedData` which derives them, so
 `exists_predictionData` (false as stated) before R4. Mark both in the docstring as "to be replaced in R4".
 
 Continue with R2, then R3, R4, R5 without waiting. The next stop is STOP 2 (Gate 2a). The free provers continue.
+
+## 2026-12-23, three more helpers
+
+Three helpers join: W1 and W2 (writers, Part C) and P (planner, Part D, then E). The list of who may write where is
+`vpfp-no-cutoff/lean/harness/orders/COORDINATION.md`. Nothing changes for you: Part B is yours alone, your branches stay `team-b/*`,
+and your orders stay in this file. Read that list once; do not merge branches `dot/*`. Go on with R2-R5 and stop at Gate 2a.
