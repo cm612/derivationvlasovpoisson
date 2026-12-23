@@ -212,3 +212,4 @@ Each row covers every current file containing `sorry` (53 nodes in total). “Op
 - done — `Estimates/LimitsRemark` (0): both B10 proofs are accepted and use standard axioms only.
 
 No new statement batch will be submitted before the open review corrections are addressed and this checklist is pushed.
+- done — `ORDERS.md` was read from the beginning after merging `main`, and every numbered order has been answered above with `done` plus a commit or `open`; the completed checklist is recorded in `a55b5d5221ad18373399943f21995239667922e1`.
