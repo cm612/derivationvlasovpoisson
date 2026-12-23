@@ -58,13 +58,14 @@ theorem meshR_bounds {t : ℝ} (ht : 0 < t) {n : ℕ} (hn : 0 < n) {s : ℝ} (hs
   refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith
 
 /-- **The mesh argument.** If `D b - D a = ∫_a^b (A s b - B s a) ds` for all `a ≤ b` in `[0,t]`, with `A`, `B` bounded and continuous in the
-second variable for every `s`, then `D t - D 0 = ∫_0^t (A s s - B s s) ds`. -/
-theorem mesh_limit {t : ℝ} (ht : 0 < t) {D : ℝ → ℝ} {A B : ℝ → ℝ → ℝ} {K : ℝ}
+second variable for every `s`, then `s ↦ A s s - B s s` is integrable on `[0,t]` (its measurability is part of the conclusion: it is a limit
+of step functions) and `D t - D 0 = ∫_0^t (A s s - B s s) ds`. -/
+theorem mesh_limit_int {t : ℝ} (ht : 0 < t) {D : ℝ → ℝ} {A B : ℝ → ℝ → ℝ} {K : ℝ}
     (hA : ∀ s ∈ Icc 0 t, ∀ b ∈ Icc 0 t, |A s b| ≤ K) (hB : ∀ s ∈ Icc 0 t, ∀ a ∈ Icc 0 t, |B s a| ≤ K)
     (hAc : ∀ s ∈ Icc 0 t, ContinuousOn (A s) (Icc 0 t)) (hBc : ∀ s ∈ Icc 0 t, ContinuousOn (B s) (Icc 0 t))
     (hint : ∀ a b, 0 ≤ a → a ≤ b → b ≤ t → IntervalIntegrable (fun s => A s b - B s a) volume a b)
     (hD : ∀ a b, 0 ≤ a → a ≤ b → b ≤ t → D b - D a = ∫ s in a..b, (A s b - B s a)) :
-    D t - D 0 = ∫ s in (0 : ℝ)..t, (A s s - B s s) := by
+    IntervalIntegrable (fun s => A s s - B s s) volume 0 t ∧ D t - D 0 = ∫ s in (0 : ℝ)..t, (A s s - B s s) := by
   let F : ℕ → ℝ → ℝ := fun n s => A s (meshR t (n + 1) s) - B s (meshR t (n + 1) s - t / ((n + 1 : ℕ) : ℝ))
   -- the integral of `F n` telescopes
   have key : ∀ n : ℕ, IntervalIntegrable (F n) volume 0 t ∧ ∫ s in (0 : ℝ)..t, F n s = D t - D 0 := by
@@ -107,6 +108,23 @@ theorem mesh_limit {t : ℝ} (ht : 0 < t) {D : ℝ → ℝ} {A B : ℝ → ℝ �
       exact (heq i hi' hs).symm
     rw [Finset.sum_congr rfl this, Finset.sum_range_sub (fun i : ℕ => D ((i : ℝ) * d))]
     simp only [Nat.cast_zero, zero_mul, hnd]
+  have hpt : ∀ s ∈ Ioc (0 : ℝ) t, Tendsto (fun n => F n s) atTop (𝓝 (A s s - B s s)) := by
+    intro s hs
+    have hs' : s ∈ Icc 0 t := ⟨hs.1.le, hs.2⟩
+    have hd : Tendsto (fun n : ℕ => t / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 0) :=
+      (tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop (R := ℝ))).comp (tendsto_add_atTop_nat 1)
+    have hR : Tendsto (fun n : ℕ => meshR t (n + 1) s) atTop (𝓝 s) := by
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (by simpa using tendsto_const_nhds.add hd)
+        (fun n => (meshR_bounds ht (Nat.succ_pos n) hs).1) (fun n => (meshR_bounds ht (Nat.succ_pos n) hs).2.1.le)
+    have hL : Tendsto (fun n : ℕ => meshR t (n + 1) s - t / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 s) := by simpa using hR.sub hd
+    refine Tendsto.sub ?_ ?_
+    · refine (hAc s hs' s hs').tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hR, Eventually.of_forall fun n => ?_⟩)
+      obtain ⟨b1, b2, b3, b4⟩ := meshR_bounds ht (Nat.succ_pos n) hs
+      exact ⟨hs.1.le.trans b1, b3⟩
+    · refine (hBc s hs' s hs').tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hL, Eventually.of_forall fun n => ?_⟩)
+      obtain ⟨b1, b2, b3, b4⟩ := meshR_bounds ht (Nat.succ_pos n) hs
+      have hd0 : 0 < t / ((n + 1 : ℕ) : ℝ) := by positivity
+      exact ⟨b4, by linarith⟩
   -- dominated convergence
   have hlim : Tendsto (fun n => ∫ s in (0 : ℝ)..t, F n s) atTop (𝓝 (∫ s in (0 : ℝ)..t, (A s s - B s s))) := by
     refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun _ => K + K) ?_ ?_ ?_ ?_
@@ -123,23 +141,25 @@ theorem mesh_limit {t : ℝ} (ht : 0 < t) {D : ℝ → ℝ} {A B : ℝ → ℝ �
     · exact intervalIntegrable_const
     · refine ae_of_all _ fun s hs => ?_
       rw [uIoc_of_le ht.le] at hs
-      have hs' : s ∈ Icc 0 t := ⟨hs.1.le, hs.2⟩
-      have hd : Tendsto (fun n : ℕ => t / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 0) :=
-        (tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop (R := ℝ))).comp (tendsto_add_atTop_nat 1)
-      have hR : Tendsto (fun n : ℕ => meshR t (n + 1) s) atTop (𝓝 s) := by
-        refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (by simpa using tendsto_const_nhds.add hd)
-          (fun n => (meshR_bounds ht (Nat.succ_pos n) hs).1) (fun n => (meshR_bounds ht (Nat.succ_pos n) hs).2.1.le)
-      have hL : Tendsto (fun n : ℕ => meshR t (n + 1) s - t / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 s) := by simpa using hR.sub hd
-      refine Tendsto.sub ?_ ?_
-      · refine (hAc s hs' s hs').tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hR, Eventually.of_forall fun n => ?_⟩)
-        obtain ⟨b1, b2, b3, b4⟩ := meshR_bounds ht (Nat.succ_pos n) hs
-        exact ⟨hs.1.le.trans b1, b3⟩
-      · refine (hBc s hs' s hs').tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hL, Eventually.of_forall fun n => ?_⟩)
-        obtain ⟨b1, b2, b3, b4⟩ := meshR_bounds ht (Nat.succ_pos n) hs
-        have hd0 : 0 < t / ((n + 1 : ℕ) : ℝ) := by positivity
-        exact ⟨b4, by linarith⟩
+      exact hpt s hs
   have hc : (fun n => ∫ s in (0 : ℝ)..t, F n s) = fun _ => D t - D 0 := funext fun n => (key n).2
   rw [hc] at hlim
-  exact tendsto_nhds_unique tendsto_const_nhds hlim
+  refine ⟨?_, tendsto_nhds_unique tendsto_const_nhds hlim⟩
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.le]
+  refine Integrable.mono' (g := fun _ => K + K) (integrableOn_const measure_Ioc_lt_top.ne) ?_ ?_
+  · refine aestronglyMeasurable_of_tendsto_ae atTop (fun n => (key n).1.aestronglyMeasurable) ?_
+    exact (ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ hpt)
+  · refine (ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ fun s hs => ?_)
+    have hs' : s ∈ Icc 0 t := ⟨hs.1.le, hs.2⟩
+    rw [Real.norm_eq_abs]
+    exact (abs_sub _ _).trans (add_le_add (hA s hs' s hs') (hB s hs' s hs'))
+
+/-- The identity of `mesh_limit_int`. -/
+theorem mesh_limit {t : ℝ} (ht : 0 < t) {D : ℝ → ℝ} {A B : ℝ → ℝ → ℝ} {K : ℝ}
+    (hA : ∀ s ∈ Icc 0 t, ∀ b ∈ Icc 0 t, |A s b| ≤ K) (hB : ∀ s ∈ Icc 0 t, ∀ a ∈ Icc 0 t, |B s a| ≤ K)
+    (hAc : ∀ s ∈ Icc 0 t, ContinuousOn (A s) (Icc 0 t)) (hBc : ∀ s ∈ Icc 0 t, ContinuousOn (B s) (Icc 0 t))
+    (hint : ∀ a b, 0 ≤ a → a ≤ b → b ≤ t → IntervalIntegrable (fun s => A s b - B s a) volume a b)
+    (hD : ∀ a b, 0 ≤ a → a ≤ b → b ≤ t → D b - D a = ∫ s in a..b, (A s b - B s a)) :
+    D t - D 0 = ∫ s in (0 : ℝ)..t, (A s s - B s s) := (mesh_limit_int ht hA hB hAc hBc hint hD).2
 
 end VPFPChaos

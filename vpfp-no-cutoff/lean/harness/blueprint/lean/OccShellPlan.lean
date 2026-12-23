@@ -97,10 +97,10 @@ theorem genO_pointwise (I : Interaction) : ∃ CK : ℝ, 0 ≤ CK ∧ ∀ {N : �
       ENNReal.ofReal (max (genK I.σ (psiRel I ρ U Ψ) w (intForce I N w) + occObs I.geom h w / 2) 0) ≤
         perSum I.geom (genO I N h ρ Ψ + (fun _ => ENNReal.ofReal CK) * gradO ρ Ψ) (relOf w) := by sorry
 
-/-- The velocity gradients, for every `u`: `|∇_u(χ(|u|²/U²)Ψ)| ≤ |∇_uΨ| + C Ψ` (`U ≥ 1`; the derivative of `smoothTransition` is bounded). -/
+/-- The velocity gradients, for every `u`: `|∇_u(χ(|u|²/U²)Ψ)| ≤ |∇_uΨ| + C Ψ`, twice (`gradV` sums over the two particles) (`U ≥ 1`; the derivative of `smoothTransition` is bounded). -/
 theorem gradO_pointwise (I : Interaction) : ∃ Cχ : ℝ, 0 ≤ Cχ ∧ ∀ {N : ℕ} {l0 B h ρ U : ℝ}, 0 < ρ → 1 ≤ U →
     ∀ {Ψ : Pos → Pos → ℝ}, IsOcc I N l0 B h Ψ → ∀ w : Fin 2 → Phase, ρ < rd I.geom (w 0).1 (w 1).1 →
-      ENNReal.ofReal (gradV (psiRel I ρ U Ψ) w) ≤ perSum I.geom (gradO ρ Ψ + (fun _ => ENNReal.ofReal Cχ) * valO ρ Ψ) (relOf w) := by sorry
+      ENNReal.ofReal (gradV (psiRel I ρ U Ψ) w) ≤ perSum I.geom ((fun _ => ENNReal.ofReal 2) * gradO ρ Ψ + (fun _ => ENNReal.ofReal Cχ) * valO ρ Ψ) (relOf w) := by sorry
 
 /-! ## C. The majorants (file `Endgame/OccMaj.lean`) -/
 
@@ -220,7 +220,7 @@ theorem occ_shell (hocc : OccStar) (T : ℝ≥0) (c : StopConsts) (hc : c.Ok I T
   obtain ⟨Cχ, hCχ, hgrad⟩ := gradO_pointwise I
   obtain ⟨Cm, hCm, hmu⟩ := occ_mu_bound (I := I) hc
   obtain ⟨Cf, hCf, hfl⟩ := occ_flux_bound (I := I) hc
-  set K1 : ℝ := Cm + T * (Cm * (2 * (1 + CK)) + Cf * (2 * (1 + Cχ))) with hK1
+  set K1 : ℝ := Cm + T * (Cm * (2 * (1 + CK)) + Cf * (2 * (2 + Cχ))) with hK1
   refine ⟨2 * (K1 * C), N0, ?_⟩
   intro N fIn W ζ hN hζ i j hij h hh1 hh2
   have hN3 : 3 ≤ N := hN03.trans hN
@@ -242,7 +242,7 @@ theorem occ_shell (hocc : OccStar) (T : ℝ≥0) (c : StopConsts) (hc : c.Ok I T
                          linarith
   obtain ⟨m1, m2, m3⟩ := isMajE_all hρ hB0 h8 hO
   have mg := m3.add hB0 (by positivity) (m2.const_mul hCK hB0)
-  have mf := m2.add hB0 (by positivity) (m1.const_mul hCχ hB0)
+  have mf := (m2.const_mul (show (0 : ℝ) ≤ 2 by norm_num) hB0).add (by positivity) (by positivity) (m1.const_mul hCχ hB0)
   obtain ⟨K, hK⟩ := psiRel_C3b hρ (zero_lt_one.trans_le hU1) hO
   let ι : Fin 2 → Fin N := ![i, j]
   have hι : Function.Injective ι := by
@@ -275,14 +275,14 @@ theorem occ_shell (hocc : OccStar) (T : ℝ≥0) (c : StopConsts) (hc : c.Ok I T
                 (intForce I N (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l))) + occObs I.geom h (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l)) / 2) 0)
               else 0) ∂(PP fIn N W)
             + ENNReal.ofReal |∫ p, (if (u.toNNReal : ℝ≥0∞) < ζ p then fluxTerm I N ι (psiRel I ρ U Ψ) (solAt I p.2 p.1.1 u.toNNReal) else 0) ∂(PP fIn N W)|)
-        ≤ ENNReal.ofReal ((Cm * (2 * (1 + CK)) + Cf * (2 * (1 + Cχ))) * B) := by
+        ≤ ENNReal.ofReal ((Cm * (2 * (1 + CK)) + Cf * (2 * (2 + Cχ))) * B) := by
     intro u hu
     have hu' : u.toNNReal ≤ T := by
       rw [← Real.toNNReal_coe (r := T)]; exact Real.toNNReal_le_toNNReal hu.2
     have g1 := hmu N fIn W ζ (by omega) hζ ι hι u.toNNReal hu' _ _ (by positivity) mg
     have g2 := hfl N fIn W ζ hN3 hζ ι hι u.toNNReal hu' _ _ (by positivity) mf (psiRel I ρ U Ψ) K hK hψsh
       (fun w hw => hgrad hρ hU1 hO w (hw.1 0 1 (by decide)))
-    have : (Cm * (2 * (1 + CK)) + Cf * (2 * (1 + Cχ))) * B = Cm * (2 * (B + CK * B)) + Cf * (2 * (B + Cχ * B)) := by ring
+    have : (Cm * (2 * (1 + CK)) + Cf * (2 * (2 + Cχ))) * B = Cm * (2 * (B + CK * B)) + Cf * (2 * (2 * B + Cχ * B)) := by ring
     rw [this, ENNReal.ofReal_add (by positivity) (by positivity)]
     refine add_le_add ((lintegral_mono fun p => ?_).trans g1) g2
     by_cases hp : (u.toNNReal : ℝ≥0∞) < ζ p

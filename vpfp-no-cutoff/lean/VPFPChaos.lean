@@ -1,12 +1,17 @@
 module
 
 public import VPFPChaos.Endgame.Arith
+public import VPFPChaos.Endgame.Assembly
 public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.DefsForce
+public import VPFPChaos.Endgame.EntropyCase
+public import VPFPChaos.Endgame.EntropyRange
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.KernelIntegrals
 public import VPFPChaos.Endgame.Likelihood
+public import VPFPChaos.Endgame.OccDefs
+public import VPFPChaos.Endgame.OccTest
 public import VPFPChaos.Endgame.Setting
 public import VPFPChaos.Endgame.Statements
 public import VPFPChaos.Endgame.Thin
@@ -170,6 +175,7 @@ public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
 public import VPFPChaos.Stops.Original
+public import VPFPChaos.Stops.PairGen
 public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
