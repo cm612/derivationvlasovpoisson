@@ -32,3 +32,4 @@
 | Hierarchy W1 | definitions of scales, weights, energies, fluxes; `weight_bracket_bound`: the bracket of `eq:test` is `≤ C_b k` (both geometries, both signs) | `Hierarchy/{Defs,Weight}.lean` | PROVED, standard axioms |
 | Hierarchy F1, geometry | cost of an added particle: `H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_U(y)` for attraction, `≥ |u|² - C` for repulsion | `Hierarchy/FluxGeom.lean` | PROVED, standard axioms; kernel integral and Hölder step remain |
 | Hierarchy E2, limits | mollifications converge in `L¹` and `L²`; the commutator tends to `0` in `L¹` (Lipschitz divergence-free field, `g ∈ L¹`) | `Hierarchy/MollifyLim.lean` | PROVED, standard axioms |
+| Dynkin D9 | `dynkin_killed`: stopped and killed Dynkin formula for `C³_b` functions, `E[G(e^{-A_t}ψ(Z_t) - e^{-A_s}ψ(Z_s))] = E[G∫_s^t 1_{u<ζ} e^{-A_u}(𝒢ψ - cψ)du]`, `ν` finite, `σ ≥ 0` | `Infra/Dynkin/{GenK,Formula*}.lean` | PROVED, standard axioms |
