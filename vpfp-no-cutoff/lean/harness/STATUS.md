@@ -105,3 +105,4 @@
 | STOPS T2, T3 | `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta` | `Stops/Lifetime.lean` (dot W1) | PROVED, standard axioms |
 | STOPS X (part) | common tools; `exit_clock` (total exponent -1457/5120) | `Stops/ExitTools.lean`, `Stops/ExitClock.lean` | PROVED, standard axioms |
 | ENDGAME E3 (part) | `shell_integral`, `inner_integrals`, stated without `CompSetting` (uniform in `κ`, `T` with `κT ≤ log 2`) | `Endgame/KernelIntegrals.lean` (dot W2) | PROVED, standard axioms |
+| STOPS A (part) | `hier_stopped_ineq` (corrected left side: integral over `{0 < ζ_1}`) | `Stops/HierStopped.lean` | PROVED, standard axioms |

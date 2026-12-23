@@ -154,6 +154,7 @@ public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
 public import VPFPChaos.Stops.ExitTools
+public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
