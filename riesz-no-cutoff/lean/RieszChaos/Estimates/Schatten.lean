@@ -53,6 +53,8 @@ theorem lemma_schatten {α T : ℝ} {f : ℝ → Phase → ℝ}
       (hR : ∀ t ∈ Set.Icc (0 : ℝ) T,
         IsHilbertSchmidt (schattenAdjointRemainder D t) ∧
         IsHilbertSchmidt (schattenCovarianceRemainder D t))
+      (hJ : ∀ t ∈ Set.Icc (0 : ℝ) T,
+        IntervalIntegrable (fun s : ℝ => b_s D.Tfam s) volume 0 t)
       (C : ℝ), 0 ≤ C ∧
         (∀ s hs, schatten4Norm (D.Tfam s) (hT s hs) ≤ C) ∧
         (∀ t ht, hsNorm (schattenAdjointRemainder D t) (hR t ht).1 +
