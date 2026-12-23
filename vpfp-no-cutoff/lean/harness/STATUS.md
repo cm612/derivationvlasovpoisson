@@ -9,7 +9,8 @@
 | C4 (exponential moment) | `exp_moment_bound` (L840-905 at fixed assignment): PROVED, standard axioms. Still to do: random partition, `eq:thin` | `Infra/Matching/` | PROVED |
 | Dynkin D0-D3, D5 | probability space, filtration, independent Gaussian increments, second-order Taylor formula | `Infra/Dynkin/{Space,Moments,Taylor}.lean` | PROVED, standard axioms |
 | Dynkin D6, D7, D8a, D8b | hitting times are stopping times, stopped systems, exact mean of the step polynomial, decomposition of the step remainder | `Infra/Dynkin/{Hitting,System,StepAlg,Step}.lean` | PROVED, standard axioms |
-| Dynkin D8c-D9 | summation of the remainders, the step containing the stopping time, stopped formulas | plan `harness/blueprint/DYNKIN.md` | in progress |
+| Dynkin D8c-D8e | the sums of Taylor remainders, of Riemann errors and of the steps containing the stopping time tend to `0` | `Infra/Dynkin/{Remainder,Straddle}.lean` | PROVED, standard axioms |
+| Dynkin D8 (assembly)-D10 | stopped formulas with killing, for finite measures | plan `harness/blueprint/DYNKIN.md` | in progress |
 | Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
 | Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
 | Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |

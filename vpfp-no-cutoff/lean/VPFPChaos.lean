@@ -3,9 +3,11 @@ module
 public import VPFPChaos.Infra.Dynkin.Hitting
 public import VPFPChaos.Infra.Dynkin.Mesh
 public import VPFPChaos.Infra.Dynkin.Moments
+public import VPFPChaos.Infra.Dynkin.Remainder
 public import VPFPChaos.Infra.Dynkin.Space
 public import VPFPChaos.Infra.Dynkin.Step
 public import VPFPChaos.Infra.Dynkin.StepAlg
+public import VPFPChaos.Infra.Dynkin.Straddle
 public import VPFPChaos.Infra.Dynkin.System
 public import VPFPChaos.Infra.Dynkin.Taylor
 public import VPFPChaos.Infra.Entropy.Density
