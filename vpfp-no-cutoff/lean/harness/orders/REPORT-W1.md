@@ -1,5 +1,32 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: final forward domination (this commit; merged main 4b748bd)
+
+**PROVED:** `Forward/Dominate.lean`: F9 `forward_test_inequality`, F10 `measure_le_of_forall_test`, F11 `forward_dominate_from_parts`, and ENDGAME E7 `forward_dominate`. Each exact blueprint statement, no extra hypotheses. The intermediate proofs are all closed. **Part C forward group complete.**
+
+Proof architecture and checks:
+- The cutoff is a Lipschitz periodic distance-to-safe-set cutoff (this is sufficient for the existing semigroup and convolution theorems). Compact supports of the forward tests lie in some uniform exhaustion stage. The spatial convolution is globally smooth, its derivative is jointly continuous, and its local bounds follow from positivity and mass one. We use the smaller mollifier scale ε≤1/(32n) to obtain the strict separation margin 3/(16n)>ρ=1/(8n); outside the regularisation region the test vanishes locally so both generators vanish, including their second-order terms. The kernel-checked chain rule gives the nonnegative velocity square contribution. The time-dependent weak identity yields the lower comparison with loss Cεt, and uniform Lipschitz-convolution error removes ε without requiring differentiability of the semigroup flow.
+- For each safe exhaustion stage, the killing factor equals one on the entire safe path event, and the nonnegative killed semigroup dominates that event payoff. The cutoff error 3δ disappears, then dominated convergence over the exhaustion gives the true surviving law. On Wiener paths starting at zero (a.e.), the safe regularised events are equivalent to the corresponding true separated trajectories. The actual survival event is null-measurable and the stopped evaluation is a.e.-measurable under its restricted law, so the mapped measure and its integrals are genuine, not a junk value. Cell wrapping preserves collision freedom and periodic test values. The t=0 endpoint uses the initial law directly.
+- For F10, saturate a compact subset of the carried collision-free domain by periods, and prove its saturation is closed by projection of a closed relation with compact fibre. Its intersection with the fundamental cell is precisely the original compact set, including half-open boundary faces. Smooth periodic cutoffs of the saturation via mollification are bounded in [0,1], eventually equal its indicator pointwise, and have uniformly safe compact support modulo periods. Dominated convergence for the two finite carried measures and inner regularity of the first measure on measurable subsets give domination on the restricted collision-free domain. The argument only needs eventual pointwise equality, not monotonicity of cutoff functions.
+
+The proof follows the blueprint's strategy, with the internal stricter mollification reserve and bounded approximants just described; none alters the theorem statements. Direct Lean check passed with -DautoImplicit=false and -DrelaxedAutoImplicit=false. Canonical target `lake build VPFPChaos.Forward.Dominate` passed (6956 jobs) after the survivor definitions were separated as ordered. All new code in owned files; no sorry, admit, axioms, forbidden declarations, or heartbeat overrides. No Mathlib/pin changes. Team A should add imports `Forward.SurvDefs` and `Forward.Dominate` to its root, and reuse the canonical survival definitions.
+
+```
+'VPFPChaos.forward_test_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.measure_le_of_forall_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forward_dominate_from_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forward_dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.survLaw_carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.survLaw_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forward_mollified_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forward_killed_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forwardTest_approx_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.safeEvent_payoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.solAt_aemeasurable_surviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The current user assignment was explicitly confined to Part C Forward and this report. The subsequent proposed Part D order is recorded, but no modification to Part D has been made within this assignment.
+
 ## 2026-12-23 — dot W1: survival-law definitions (this commit; merged main 4b748bd)
 
 **PROVED:** `Forward/SurvDefs.lean` contains `wrapConfig` and `survLaw` exactly as specified in E7 of the Endgame blueprint, separated at the chief's request. It imports the canonical `solAt` from `SmallOff.lean`. Both definitions compile (target build 6852 jobs).
