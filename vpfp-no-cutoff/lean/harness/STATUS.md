@@ -37,3 +37,4 @@
 | Hierarchy F1 (kernel) | uniform bound of the kernel integral over the added particle, weighted Hölder inequality (exponents 256, 256/255), lower bound of the energy increment | `Hierarchy/FluxKernel.lean` | PROVED, standard axioms |
 | Hierarchy S1, S2 | good configurations form an open set, initial discard is closed, `eq:row` (`row_bound`) | `Hierarchy/Scales.lean` | PROVED, standard axioms |
 | Hierarchy F1 | flux estimate `eq:flux` (`flux_bound`), p = 256, both signs, both geometries | `Hierarchy/Flux.lean` | PROVED, standard axioms |
+| Hierarchy E2 (fixed time) | static energy inequality `energy_static` (integration by parts, Young), `p ≥ 3`; divergence-free transport field | `Hierarchy/EnergyStatic.lean` | PROVED, standard axioms; `EnergyMoll`, `Energy` to do |
