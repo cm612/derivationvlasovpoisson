@@ -196,6 +196,7 @@ public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.FirstDefs
 public import VPFPChaos.Stops.FirstDual
+public import VPFPChaos.Stops.FirstHit
 public import VPFPChaos.Stops.FirstTest
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign

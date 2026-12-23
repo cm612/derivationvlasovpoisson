@@ -135,3 +135,4 @@
 | STOPS T5, `stop_exists_of` | signed flux and pair Dynkin formula for the original stop; the stop exists as soon as `exit_total` holds | `Stops/OriginalPair.lean` | PROVED (dot W1), checked, standard axioms, in the root module |
 | ENDGAME E5, `integrand_bound` | the squared drift is bounded by the action and by the costs of labels and inner force; `integrand_cost_bound` keeps the two costs as parameters for E8 | `Endgame/Integrand.lean` | PROVED (dot W2), checked, standard axioms, in the root module |
 | FORWARD E7, `forward_equality_repulsion` | for the repulsive sign the forward solution is the particle law | `Forward/PartW1.lean` | PROVED (dot W1), checked, standard axioms, in the root module |
+| STOPS A3/A4, the hit | `exitMass_relabel`, `hit_lower`, `mu_speed` | `Stops/FirstHit.lean` | PROVED, standard axioms, in the root module |
