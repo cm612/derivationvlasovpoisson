@@ -45,13 +45,13 @@ theorem energy_moll (σ : ℝ) (hσ : 0 < σ) (b : (Fin k → Phase) → Fin k �
     (hJp : ∀ i, ∃ CJ : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∫⁻ z, (‖J t i z‖₊ : ℝ≥0∞) ^ (256 : ℝ) ≤ ENNReal.ofReal CJ)
     (HI : ∀ ψ : (Fin k → Phase) → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → (∀ z, 0 ≤ ψ z) →
       ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
-        ∫ z, ψ z * g t z ≤ ∫ z, ψ z * g s z
+        ∫ z, ψ z * g t z ≤ (∫ z, ψ z * g s z)
           + ∫ u in s..t, ((∫ z, (genK σ ψ z (b z) - Wf z * ψ z) * g u z)
             + ∑ i : Fin k, ∫ z, inner ℝ (J u i z)
                 (gradient (fun v => ψ (Function.update z i ((z i).1, v))) (z i).2)))
     (δ : ℝ) (hδ : 0 < δ) (s t : ℝ) (hs : 0 ≤ s) (hst : s ≤ t) (htT : t ≤ T) :
       ∫ z, mollConv (mollifier δ hδ) (g t) z ^ (256 : ℕ) * w t z
-        ≤ ∫ z, mollConv (mollifier δ hδ) (g s) z ^ (256 : ℕ) * w s z
+        ≤ (∫ z, mollConv (mollifier δ hδ) (g s) z ^ (256 : ℕ) * w s z)
         + ∫ u in s..t, ((∫ z, mollConv (mollifier δ hδ) (g u) z ^ (256 : ℕ) * w u z *
             ((fderiv ℝ (fun r : ℝ => w r z) u 1 + (∑ i : Fin k,
                 (inner ℝ (z i).2 (gradient (fun x => w u (Function.update z i (x, (z i).2))) (z i).1)

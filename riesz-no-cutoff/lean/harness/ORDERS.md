@@ -296,3 +296,8 @@ Continue with R2, then R3, R4, R5 without waiting. The next stop is STOP 2 (Gate
 Three helpers join: W1 and W2 (writers, Part C) and P (planner, Part D, then E). The list of who may write where is
 `vpfp-no-cutoff/lean/harness/orders/COORDINATION.md`. Nothing changes for you: Part B is yours alone, your branches stay `team-b/*`,
 and your orders stay in this file. Read that list once; do not merge branches `dot/*`. Go on with R2-R5 and stop at Gate 2a.
+
+## 2026-12-23, check all statements for `+` after an integral
+
+`∫ z, A z + C` means `∫ z, (A z + C)` in Lean. With `C` a constant and an infinite measure the value is `0` by default, so the statement is wrong without looking wrong. We found two in our own blueprint.
+Run `vpfp-no-cutoff/lean/harness/scripts/scan_integrals.lean.txt` (usage in its header) on `RieszChaos` before Gate 2a, check every hit, and list the hits with your verdict in the report.
