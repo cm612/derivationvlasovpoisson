@@ -93,3 +93,4 @@ You own from now on (new files): `VPFPChaos/Stops/{ExitRepulsive,Total,Original,
    Result: `exit_total_of (h… ) : ExitTotalStatement I`.
 3. `Stops/Original.lean`: T4, `stop_in_original_variables` in the form `… (htot : ExitTotalStatement I) …` with otherwise the blueprint statement (`StopExtras` included). Read STOPS.md, section T4. Your `Lifetime.lean` gives `zetaFull`.
 4. `Stops/OriginalPair.lean`: T5, `FluxBound` and `DynkinPair` for this stop (STOPS.md, section T5), as soon as `VPFPChaos/Endgame/Setting.lean` is on `main`; then `stop_exists` (ENDGAME E1).
+* `VPFPChaos/Endgame/Setting.lean` is on `main`. Note the field `dynkin` of `IsGoodStop`: the pair formula is required for every horizon `T' ≤ T`.

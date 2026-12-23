@@ -106,3 +106,4 @@
 | STOPS X (part) | common tools; `exit_clock` (total exponent -1457/5120) | `Stops/ExitTools.lean`, `Stops/ExitClock.lean` | PROVED, standard axioms |
 | ENDGAME E3 (part) | `shell_integral`, `inner_integrals`, stated without `CompSetting` (uniform in `κ`, `T` with `κT ≤ log 2`) | `Endgame/KernelIntegrals.lean` (dot W2) | PROVED, standard axioms |
 | STOPS A (part) | `hier_stopped_ineq` (corrected left side: integral over `{0 < ζ_1}`) | `Stops/HierStopped.lean` | PROVED, standard axioms |
+| ENDGAME E0 | sample space, stop constants, `IsGoodStop`, `CompSetting` and its definitions; `toSp_measurePreserving`, `IsGoodStop.mono` (field `dynkin` for all horizons) | `Endgame/Setting.lean` | PROVED, standard axioms |
