@@ -14,14 +14,9 @@ namespace RepulsiveChaos
 open CoulombCutoff MeasureTheory Set Filter Topology Metric
 open scoped NNReal ENNReal
 
-noncomputable def etaSequence (δ : ℝ) (N n : ℕ) : ℝ :=
-  min (coreRadius δ N) 1 / (2 : ℝ) ^ (n+1)
 
-def safeWindow {N : ℕ} (δ σ : ℝ) (m n : ℕ) (Z : Config N) : Prop :=
-  ∀ t ∈ Icc (-(m : ℝ)) (m : ℝ), ∀ i j : Fin N, i ≠ j →
-    etaSequence δ N n <
-      ‖(regularFlow (coreRadius δ N) σ (etaSequence δ N n) t Z i).1 -
-        (regularFlow (coreRadius δ N) σ (etaSequence δ N n) t Z j).1‖
+
+
 
 theorem coreRadius_pos {N : ℕ} (hN : 1 ≤ N) (δ : ℝ) : 0 < coreRadius δ N := by
   unfold coreRadius; exact Real.rpow_pos_of_pos (by exact_mod_cast hN) _
@@ -86,7 +81,7 @@ theorem sol_eq_closed_window {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     exact hss ht
 
 /-- Finer continuations agree on any safe time window. -/
-theorem safeWindow_agreement {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
+theorem safeWindow_agreement_proof {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
     (hσ : 0 < σ) (hσ' : σ < 1) (m n n' : ℕ) (hn : n ≤ n') (Z : Config N)
     (hsafe : safeWindow δ σ m n Z) :
     safeWindow δ σ m n' Z ∧
@@ -106,7 +101,7 @@ theorem safeWindow_agreement {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
   let γ' := fun t => regularFlow ε σ η' t Z
   have hg := regularFlow_trajectory hε hσ hσ' hη hηε Z
   have hg' := regularFlow_trajectory hε hσ hσ' hη' hη'ε Z
-  obtain ⟨L,hL⟩ := (continuedForce_bound hε hσ hσ' hη' hη'ε).1
+  obtain ⟨L,hL⟩ := (continuedForce_bound_proof hε hσ hσ' hη' hη'ε).1
   have hwin : IsSolOn (fun _ => CoulombCutoff.particleField (continuedForce ε σ η')) γ (-(m:ℝ)) m := by
     intro t ht
     have hD (i j : Fin N) (hij : i ≠ j) : η ≤ ‖(γ t i).1-(γ t j).1‖ :=
@@ -149,17 +144,17 @@ theorem safeWindow_measurable {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
   rw [hset]
   apply MeasurableSet.iUnion
   intro R
-  obtain ⟨C,hC,hbound⟩ := collisionTube_bound (N := N) hε hσ hσ' (Nat.cast_nonneg (α := ℝ) R) (Nat.cast_nonneg (α := ℝ) m)
+  obtain ⟨C,hC,hbound⟩ := collisionTube_bound_proof (N := N) hε hσ hσ' (Nat.cast_nonneg (α := ℝ) R) (Nat.cast_nonneg (α := ℝ) m)
   exact (hbound _ hη hη').1
 
 /-- Borel–Cantelli on bounded boxes and then a countable spatial exhaustion. -/
-theorem safeWindow_aeeventually {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
+theorem safeWindow_aeeventually_proof {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
     (hσ : 0 < σ) (hσ' : σ < 1) (m : ℕ) :
     ∀ᵐ Z ∂(volume : Measure (Config N)), ∃ n₀ : ℕ, ∀ n ≥ n₀, safeWindow δ σ m n Z := by
   have hε := coreRadius_pos hN δ
   let S := fun R n : ℕ => collisionTube (N := N) (coreRadius δ N) σ (etaSequence δ N n) R m
   have hsum (R : ℕ) : (∑' n, volume (S R n)) ≠ ⊤ := by
-    obtain ⟨C,hC,hbound⟩ := collisionTube_bound (N := N) hε hσ hσ' (Nat.cast_nonneg (α := ℝ) R) (Nat.cast_nonneg (α := ℝ) m)
+    obtain ⟨C,hC,hbound⟩ := collisionTube_bound_proof (N := N) hε hσ hσ' (Nat.cast_nonneg (α := ℝ) R) (Nat.cast_nonneg (α := ℝ) m)
     have hs : Summable (fun n : ℕ => C * (1/4:ℝ)^n) :=
       (summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/4:ℝ)) (by norm_num)).mul_left C
     apply ne_top_of_le_ne_top hs.tsum_ofReal_ne_top
@@ -192,8 +187,8 @@ theorem safe_overlap {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ} (hσ : 0 < σ) (hσ'
     (h' : safeWindow δ σ m' n' Z) (t : ℝ) (ht : t ∈ Icc (-(m:ℝ)) m) (ht' : t ∈ Icc (-(m':ℝ)) m') :
     regularFlow (coreRadius δ N) σ (etaSequence δ N n) t Z =
       regularFlow (coreRadius δ N) σ (etaSequence δ N n') t Z :=
-  ((safeWindow_agreement hN hσ hσ' m n (max n n') (le_max_left _ _) Z h).2 t ht).symm.trans
-    ((safeWindow_agreement hN hσ hσ' m' n' (max n n') (le_max_right _ _) Z h').2 t ht')
+  ((safeWindow_agreement_proof hN hσ hσ' m n (max n n') (le_max_left _ _) Z h).2 t ht).symm.trans
+    ((safeWindow_agreement_proof hN hσ hσ' m' n' (max n n') (le_max_right _ _) Z h').2 t ht')
 
 /-- Any entire collision-free trajectory coincides with sufficiently fine regularizations
 on each fixed window (pointwise, with no probabilistic qualification). -/
@@ -225,7 +220,7 @@ theorem entire_regular_eventually {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ} (hσ : 
   have hηε := (etaSequence_le hN δ n).trans (min_le_left _ _)
   let γ' := fun t => regularFlow ε σ η t Z
   have hg' := regularFlow_trajectory hε hσ hσ' hη hηε Z
-  obtain ⟨L,hL⟩ := (continuedForce_bound hε hσ hσ' hη hηε).1
+  obtain ⟨L,hL⟩ := (continuedForce_bound_proof hε hσ hσ' hη hηε).1
   have hwin : IsSolOn (fun _ => CoulombCutoff.particleField (continuedForce ε σ η)) γ (-(m:ℝ)) m := by
     intro t ht
     change HasDerivWithinAt γ (CoulombCutoff.particleField (continuedForce ε σ η) (γ t)) _ t
@@ -280,7 +275,7 @@ theorem entire_of_safe {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ} (hσ : 0 < σ) (h�
   exact hder.congr_of_eventuallyEq hloc
 
 /-- Exact characterization, Borel measurability, conullness and uniqueness of the entire trajectory. -/
-theorem goodInitial_characterize {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
+theorem goodInitial_characterize_proof {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
     (hσ : 0 < σ) (hσ' : σ < 1) :
     (∀ Z : Config N, Z ∈ goodInitial δ σ ↔ ∀ m : ℕ, ∃ n : ℕ, safeWindow δ σ m n Z) ∧
     MeasurableSet (goodInitial (N := N) δ σ) ∧
@@ -300,7 +295,7 @@ theorem goodInitial_characterize {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
     rw [hs]
     exact MeasurableSet.iInter fun m => MeasurableSet.iUnion fun n => safeWindow_measurable hN hσ hσ' m n
   · have hae : ∀ᵐ Z ∂(volume : Measure (Config N)), ∀ m : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, safeWindow δ σ m n Z :=
-      ae_all_iff.mpr (safeWindow_aeeventually hN hσ hσ')
+      ae_all_iff.mpr (safeWindow_aeeventually_proof hN hσ hσ')
     have hgood : ∀ᵐ Z ∂(volume : Measure (Config N)), Z ∈ goodInitial δ σ := by
       filter_upwards [hae] with Z hZ
       apply (he Z).mpr
@@ -320,13 +315,13 @@ theorem goodInitial_characterize {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
       ((hn (max n n') (le_max_left _ _)).2 t ht)
 
 /-- The chosen entire flow agrees eventually with finite continuations on each window. -/
-theorem particleFlow_eventually {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
+theorem particleFlow_eventually_proof {N : ℕ} (hN : 1 ≤ N) {δ σ : ℝ}
     (hσ : 0 < σ) (hσ' : σ < 1) (m : ℕ) :
     ∀ᵐ Z ∂(volume : Measure (Config N)),
       ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc (-(m:ℝ)) m,
         regularFlow (coreRadius δ N) σ (etaSequence δ N n) t Z = particleFlow δ σ t Z := by
   have hae : ∀ᵐ Z ∂(volume : Measure (Config N)), Z ∈ goodInitial δ σ :=
-    ae_iff.mpr (goodInitial_characterize hN hσ hσ').2.2.1
+    ae_iff.mpr (goodInitial_characterize_proof hN hσ hσ').2.2.1
   filter_upwards [hae] with Z hZ
   have hγ : IsEntireTrajectory δ σ Z (Classical.choose hZ) := Classical.choose_spec hZ
   obtain ⟨n,hn⟩ := entire_regular_eventually hN hσ hσ' hγ m

@@ -11,15 +11,8 @@ namespace RepulsiveChaos
 open CoulombCutoff MeasureTheory Set Filter Topology
 open scoped NNReal
 
-/-- The regularized trajectory solves the global Lipschitz ODE with its given initial condition. -/
-def IsRegularTrajectory {N : ℕ} (ε σ η : ℝ) (Z : Config N)
-    (γ : ℝ → Config N) : Prop :=
-  γ 0 = Z ∧ ∀ t, HasDerivAt γ
-    (CoulombCutoff.particleField (continuedForce ε σ η) (γ t)) t
 
-noncomputable def regularFlow {N : ℕ} (ε σ η : ℝ) (t : ℝ) (Z : Config N) : Config N := by
-  classical
-  exact if h : ∃ γ, IsRegularTrajectory ε σ η Z γ then (Classical.choose h) t else Z
+
 
 private theorem particleForce_bound {N : ℕ} {K : Pos → Pos} {B : ℝ}
     (hB : 0 ≤ B) (hK : ∀ x, ‖K x‖ ≤ B) (z : Config N) (i : Fin N) :
@@ -90,11 +83,11 @@ private theorem regular_unique {N : ℕ} {ε σ η : ℝ}
   exact dist_eq_zero.mp (le_antisymm h dist_nonneg)
 
 /-- The regularized trajectories exist for all times and are unique. -/
-theorem regular_trajectory_exists_unique {N : ℕ} {ε σ η : ℝ}
+theorem regular_trajectory_exists_unique_proof {N : ℕ} {ε σ η : ℝ}
     (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) (hη : 0 < η) (hηε : η ≤ ε)
     (Z : Config N) :
     ∃! γ : ℝ → Config N, IsRegularTrajectory ε σ η Z γ := by
-  obtain ⟨⟨L,hL⟩,_,_⟩ := continuedForce_bound hε hσ hσ' hη hηε
+  obtain ⟨⟨L,hL⟩,_,_⟩ := continuedForce_bound_proof hε hσ hσ' hη hηε
   have hf := regular_particleField_lip (N:=N) hL
   obtain ⟨Φ,hΦ⟩ := exists_flow_of_lipschitz hf
   refine ⟨fun t => Φ t Z,⟨hΦ.zero Z,hΦ.deriv Z⟩,fun γ hγ => ?_⟩
@@ -104,7 +97,7 @@ theorem regularFlow_trajectory {N : ℕ} {ε σ η : ℝ}
     (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) (hη : 0 < η) (hηε : η ≤ ε)
     (Z : Config N) : IsRegularTrajectory ε σ η Z (fun t => regularFlow ε σ η t Z) := by
   classical
-  have he := (regular_trajectory_exists_unique hε hσ hσ' hη hηε Z).exists
+  have he := (regular_trajectory_exists_unique_proof hε hσ hσ' hη hηε Z).exists
   unfold regularFlow
   simp only [dif_pos he]
   exact Classical.choose_spec he
@@ -165,7 +158,7 @@ private theorem bound_deriv_segment {E : Type*} [NormedAddCommGroup E] [NormedSp
   simpa [Real.norm_eq_abs,mul_comm] using h
 
 /-- Continuity, autonomous group, volume preservation, and uniform speed/displacement bounds. -/
-theorem regularFlow_facts {N : ℕ} {ε σ η : ℝ}
+theorem regularFlow_facts_proof {N : ℕ} {ε σ η : ℝ}
     (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) (hη : 0 < η) (hηε : η ≤ ε) :
     Continuous (fun p : ℝ × Config N => regularFlow ε σ η p.1 p.2) ∧
     (∀ Z : Config N, regularFlow ε σ η 0 Z = Z) ∧
@@ -176,7 +169,7 @@ theorem regularFlow_facts {N : ℕ} {ε σ η : ℝ}
       ‖(regularFlow ε σ η t Z i).2‖ ≤ ‖(Z i).2‖ + |t| * ε ^ (-2 : ℝ) ∧
       ‖(regularFlow ε σ η t Z i).1 - (Z i).1‖ ≤
         |t| * ‖(Z i).2‖ + t^2 * ε ^ (-2 : ℝ)) := by
-  obtain ⟨⟨L,hL⟩,hK,_⟩ := continuedForce_bound hε hσ hσ' hη hηε
+  obtain ⟨⟨L,hL⟩,hK,_⟩ := continuedForce_bound_proof hε hσ hσ' hη hηε
   have hLip := regular_particleField_lip (N:=N) hL
   let Φ := regularFlow (N:=N) ε σ η
   have htraj (Z : Config N) := regularFlow_trajectory hε hσ hσ' hη hηε Z

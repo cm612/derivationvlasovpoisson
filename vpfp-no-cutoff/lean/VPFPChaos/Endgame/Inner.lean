@@ -3,6 +3,7 @@ module
 public import VPFPChaos.Endgame.Setting
 import VPFPChaos.Endgame.KernelIntegrals
 import VPFPChaos.Endgame.IidQ
+import VPFPChaos.Endgame.Close
 
 /-! The stopped second moment of the inner force. -/
 
@@ -31,24 +32,24 @@ private theorem distinct3 {N : ℕ} {i j l : Fin N} (h : i ≠ j) (h' : i ≠ l)
 variable {I : Interaction} {α Mα Λ Cρ Cℓ : ℝ} {T : ℝ≥0} {c : StopConsts}
 variable (S : CompSetting I α Mα Λ T c Cρ Cℓ) (t : ℝ≥0)
 
-private noncomputable def q (p : Sp S.N) (i j : Fin S.N) : ℝ :=
+noncomputable def innerKernelNorm (p : Sp S.N) (i j : Fin S.N) : ℝ :=
   ‖KbD I (bR S.N) (Dd S.N) ((S.Z t p i).1 - (S.Z t p j).1)‖
 
 open Classical in
-private noncomputable def pairProd (p : Sp S.N) (i j l : Fin S.N) : ℝ≥0∞ :=
-  if (t : ℝ≥0∞) < S.ζ p then ENNReal.ofReal (q S t p i j * q S t p i l) else 0
+noncomputable def pairProd (p : Sp S.N) (i j l : Fin S.N) : ℝ≥0∞ :=
+  if (t : ℝ≥0∞) < S.ζ p then ENNReal.ofReal (innerKernelNorm S t p i j * innerKernelNorm S t p i l) else 0
 
 private theorem pairProd_meas (i j l : Fin S.N) : Measurable (fun p => pairProd S t p i j l) := by
   have hZ : Measurable (S.Z t) := (S.hstop.adapted t).mono (filt_le _) le_rfl
   have hx (k : Fin S.N) : Measurable (fun p : Sp S.N => (S.Z t p k).1) :=
     measurable_fst.comp ((measurable_pi_apply k).comp hZ)
-  have hq (k : Fin S.N) : Measurable (fun p => q S t p i k) :=
+  have hq (k : Fin S.N) : Measurable (fun p => innerKernelNorm S t p i k) :=
     ((mevKbD I _ _).comp (f := fun p => (S.Z t p i).1 - (S.Z t p k).1)
       ((hx i).sub (hx k))).norm
   exact Measurable.ite (measurableSet_lt measurable_const S.hstop.meas)
     (ENNReal.measurable_ofReal.comp ((hq j).mul (hq l))) measurable_const
 
-private theorem pairProd_dual (ht : t ≤ T) (i j l : Fin S.N) (hij : i ≠ j) (hil : i ≠ l) :
+theorem pairProd_dual (ht : t ≤ T) (i j l : Fin S.N) (hij : i ≠ j) (hil : i ≠ l) :
     let A := ENNReal.ofReal (c.C0 ^ 2) ^ (1 / 256 : ℝ)
     let B := ENNReal.ofReal (c.C0 ^ 3) ^ (1 / 256 : ℝ)
     (j = l → (∫⁻ p, pairProd S t p i j l ∂S.P) ≤ A *
@@ -75,7 +76,7 @@ private theorem pairProd_dual (ht : t ≤ T) (i j l : Fin S.N) (hij : i ≠ j) (
     apply lintegral_mono
     intro p
     by_cases hz : (t : ℝ≥0∞) < S.ζ p
-    · simp [pairProd, q, h, hz, CompSetting.Z, min_eq_left hz.le, pow_two]
+    · simp [pairProd, innerKernelNorm, h, hz, CompSetting.Z, min_eq_left hz.le, pow_two]
     · simp [pairProd, hz]
   · intro hjl
     let h (z : Fin 3 → Phase) := ENNReal.ofReal
@@ -87,20 +88,16 @@ private theorem pairProd_dual (ht : t ≤ T) (i j l : Fin S.N) (hij : i ≠ j) (
     apply lintegral_mono
     intro p
     by_cases hz : (t : ℝ≥0∞) < S.ζ p
-    · simp [pairProd, q, h, hz, CompSetting.Z, min_eq_left hz.le]
+    · simp [pairProd, innerKernelNorm, h, hz, CompSetting.Z, min_eq_left hz.le]
     · simp [pairProd, hz]
 
 open Classical in
-private theorem inner_lintegral_le (A B : ℝ≥0∞)
-    (hd : ∀ i j : Fin S.N, i ≠ j → ∫⁻ p, pairProd S t p i j j ∂S.P ≤ A)
-    (ho : ∀ i j l : Fin S.N, i ≠ j → i ≠ l → j ≠ l →
-      ∫⁻ p, pairProd S t p i j l ∂S.P ≤ B) :
+private theorem inner_lintegral_expanded :
     ∫⁻ p, ENNReal.ofReal (∑ i ∈ S.Iact t p, ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
         KbD I (bR S.N) (Dd S.N) ((S.Z t p i).1 - (S.Z t p j).1)‖ ^ 2) ∂S.P
-      ≤ A + (S.N : ℝ≥0∞) * B := by
+      ≤ (((S.N : ℝ≥0∞)^2)⁻¹) * ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i,
+        ∑ l ∈ Finset.univ.erase i, ∫⁻ p, pairProd S t p i j l ∂S.P := by
   let n : ℝ≥0∞ := S.N
-  have hn0 : n ≠ 0 := by have := S.hN; simp [n]; omega
-  have hnT : n ≠ ⊤ := ENNReal.natCast_ne_top _
   have hscale : ENNReal.ofReal (((S.N : ℝ)⁻¹) ^ 2) = (n ^ 2)⁻¹ := by
     have hN : 0 < (S.N : ℝ) := by exact_mod_cast (show 0 < S.N by have := S.hN; omega)
     rw [ENNReal.ofReal_pow (inv_nonneg.mpr hN.le), ENNReal.ofReal_inv_of_pos hN,
@@ -118,12 +115,12 @@ private theorem inner_lintegral_le (A B : ℝ≥0∞)
       have hterm (i : Fin S.N) :
           ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
             KbD I (bR S.N) (Dd S.N) ((S.Z t p i).1 - (S.Z t p j).1)‖ ^ 2 ≤
-          ((S.N : ℝ)⁻¹) ^ 2 * (∑ j ∈ Finset.univ.erase i, q S t p i j) ^ 2 := by
+          ((S.N : ℝ)⁻¹) ^ 2 * (∑ j ∈ Finset.univ.erase i, innerKernelNorm S t p i j) ^ 2 := by
         rw [norm_smul, Real.norm_of_nonneg (by positivity), mul_pow]
         gcongr
         exact norm_sum_le _ _
-      have hsum (i : Fin S.N) : (∑ j ∈ Finset.univ.erase i, q S t p i j) ^ 2 =
-          ∑ j ∈ Finset.univ.erase i, ∑ l ∈ Finset.univ.erase i, q S t p i j * q S t p i l := by
+      have hsum (i : Fin S.N) : (∑ j ∈ Finset.univ.erase i, innerKernelNorm S t p i j) ^ 2 =
+          ∑ j ∈ Finset.univ.erase i, ∑ l ∈ Finset.univ.erase i, innerKernelNorm S t p i j * innerKernelNorm S t p i l := by
         rw [pow_two, Finset.sum_mul]
         simp only [Finset.mul_sum]
       refine (ENNReal.ofReal_le_ofReal
@@ -134,7 +131,7 @@ private theorem inner_lintegral_le (A B : ℝ≥0∞)
       apply Finset.sum_congr rfl
       intro i _
       rw [hsum i]
-      have hnn (j l : Fin S.N) : 0 ≤ q S t p i j * q S t p i l :=
+      have hnn (j l : Fin S.N) : 0 ≤ innerKernelNorm S t p i j * innerKernelNorm S t p i l :=
         mul_nonneg (norm_nonneg _) (norm_nonneg _)
       rw [ENNReal.ofReal_sum_of_nonneg (fun j _ => Finset.sum_nonneg fun l _ => hnn j l)]
       apply Finset.sum_congr rfl
@@ -153,6 +150,16 @@ private theorem inner_lintegral_le (A B : ℝ≥0∞)
       apply Finset.sum_congr rfl
       intro j _
       exact lintegral_finsetSum _ fun l _ => pairProd_meas S t i j l
+open Classical in
+private theorem sum_triples_le (F : Fin S.N → Fin S.N → Fin S.N → ℝ≥0∞) (A B : ℝ≥0∞)
+    (hd : ∀ i j, i ≠ j → F i j j ≤ A)
+    (ho : ∀ i j l, i ≠ j → i ≠ l → j ≠ l → F i j l ≤ B) :
+    (((S.N : ℝ≥0∞)^2)⁻¹) * ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i,
+        ∑ l ∈ Finset.univ.erase i, F i j l ≤ A + (S.N : ℝ≥0∞) * B := by
+  let n : ℝ≥0∞ := S.N
+  have hn0 : n ≠ 0 := by have := S.hN; simp [n]; omega
+  have hnT : n ≠ ⊤ := ENNReal.natCast_ne_top _
+  calc
     _ ≤ (n ^ 2)⁻¹ * ∑ i : Fin S.N, ∑ _j : Fin S.N, (A + n * B) := by
       gcongr with i hi
       refine (Finset.sum_le_sum ?_).trans (Finset.sum_le_sum_of_subset (Finset.subset_univ _))
@@ -169,6 +176,16 @@ private theorem inner_lintegral_le (A B : ℝ≥0∞)
       change (n^2)⁻¹ * (n * (n * (A + n*B))) = _
       rw [← mul_assoc n n, ← pow_two, ← mul_assoc, ENNReal.inv_mul_cancel
         (pow_ne_zero _ hn0) (ENNReal.pow_ne_top hnT), one_mul]
+
+open Classical in
+private theorem inner_lintegral_le (A B : ℝ≥0∞)
+    (hd : ∀ i j : Fin S.N, i ≠ j → ∫⁻ p, pairProd S t p i j j ∂S.P ≤ A)
+    (ho : ∀ i j l : Fin S.N, i ≠ j → i ≠ l → j ≠ l →
+      ∫⁻ p, pairProd S t p i j l ∂S.P ≤ B) :
+    ∫⁻ p, ENNReal.ofReal (∑ i ∈ S.Iact t p, ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
+        KbD I (bR S.N) (Dd S.N) ((S.Z t p i).1 - (S.Z t p j).1)‖ ^ 2) ∂S.P
+      ≤ A + (S.N : ℝ≥0∞) * B := by
+  exact (inner_lintegral_expanded S t).trans (sum_triples_le S _ A B hd ho)
 
 /-- The contribution of the inner cutoff field to the active-label second moment. -/
 theorem inner_bound (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts) (Cρ Cℓ : ℝ) :
@@ -231,4 +248,59 @@ theorem inner_bound (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopC
       _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) hb)
         (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
 
+
+/-- Joint measurability of the stopped cutoff-force products, also in time. -/
+theorem pairProd_joint (i j l : Fin S.N) :
+    Measurable (fun r : ℝ × Sp S.N => pairProd S r.1.toNNReal r.2 i j l) := by
+  have hz : Measurable (Function.uncurry S.Z) :=
+    measurable_uncurry_of_continuous_of_measurable (Z_continuous S)
+      (fun t => (S.hstop.adapted t).mono (filt_le _) le_rfl)
+  have hZ : Measurable (fun r : ℝ × Sp S.N => S.Z r.1.toNNReal r.2) :=
+    hz.comp ((continuous_real_toNNReal.measurable.comp measurable_fst).prodMk measurable_snd)
+  have hx (k : Fin S.N) :
+      Measurable (fun r : ℝ × Sp S.N => (S.Z r.1.toNNReal r.2 k).1) :=
+    measurable_fst.comp ((measurable_pi_apply k).comp hZ)
+  have hf (k : Fin S.N) :
+      Measurable (fun r : ℝ × Sp S.N => innerKernelNorm S r.1.toNNReal r.2 i k) := by
+    have hh : Measurable (fun r : ℝ × Sp S.N =>
+      (S.Z r.1.toNNReal r.2 i).1 - (S.Z r.1.toNNReal r.2 k).1) := (hx i).sub (hx k)
+    exact ((mevKbD I _ _).comp hh).norm
+  exact Measurable.ite
+    (measurableSet_lt (ENNReal.continuous_coe.measurable.comp
+      (continuous_real_toNNReal.measurable.comp measurable_fst)) (S.hstop.meas.comp measurable_snd))
+    (ENNReal.measurable_ofReal.comp ((hf j).mul (hf l))) measurable_const
+
+open Classical in
+/-- Count the diagonal and off-diagonal terms after integrating each in time. -/
+theorem inner_lintegral_time_le [SFinite S.P] (A B : ℝ≥0∞)
+    (hd : ∀ i j : Fin S.N, i ≠ j →
+      ∫⁻ u in Icc (0 : ℝ) T, (∫⁻ p, pairProd S u.toNNReal p i j j ∂S.P) ≤ A)
+    (ho : ∀ i j l : Fin S.N, i ≠ j → i ≠ l → j ≠ l →
+      ∫⁻ u in Icc (0 : ℝ) T, (∫⁻ p, pairProd S u.toNNReal p i j l ∂S.P) ≤ B) :
+    ∫⁻ u in Icc (0 : ℝ) T, (∫⁻ p, ENNReal.ofReal (∑ i ∈ S.Iact u.toNNReal p,
+      ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i, KbD I (bR S.N) (Dd S.N)
+        ((S.Z u.toNNReal p i).1 - (S.Z u.toNNReal p j).1)‖^2) ∂S.P) ≤
+      A + (S.N : ℝ≥0∞) * B := by
+  let F (i j l : Fin S.N) (u : ℝ) := ∫⁻ p, pairProd S u.toNNReal p i j l ∂S.P
+  let G (i j : Fin S.N) (u : ℝ) := ∑ l ∈ Finset.univ.erase i, F i j l u
+  have hf (i j l : Fin S.N) : Measurable (F i j l) := (pairProd_joint S i j l).lintegral_prod_right'
+  have hg (i j : Fin S.N) : Measurable (G i j) :=
+    Finset.measurable_sum _ fun l _ => hf i j l
+  let n : ℝ≥0∞ := S.N
+  calc
+    _ ≤ ∫⁻ u in Icc (0 : ℝ) T, (n^2)⁻¹ * ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i, G i j u :=
+      lintegral_mono fun u => inner_lintegral_expanded S u.toNNReal
+    _ = (n^2)⁻¹ * ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i,
+        ∑ l ∈ Finset.univ.erase i, ∫⁻ u in Icc (0 : ℝ) T, F i j l u := by
+      rw [lintegral_const_mul _ (Finset.measurable_sum _ fun i _ =>
+        Finset.measurable_sum _ fun j _ => hg i j)]
+      congr 1
+      rw [lintegral_finsetSum _ (fun i _ => Finset.measurable_sum _ fun j _ => hg i j)]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [lintegral_finsetSum _ (fun j _ => hg i j)]
+      apply Finset.sum_congr rfl
+      intro j _
+      exact lintegral_finsetSum _ fun l _ => hf i j l
+    _ ≤ _ := sum_triples_le S _ A B hd ho
 end VPFPChaos.Endgame
