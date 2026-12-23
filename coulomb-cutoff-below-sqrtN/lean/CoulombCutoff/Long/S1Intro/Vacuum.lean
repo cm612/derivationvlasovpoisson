@@ -46,7 +46,7 @@ Assembly (`long_main_of_pieces`): Theorem 1 (`LongMainStatement`) from Propositi
 Liouville (`law_eq_withDensity_jointDensity`, A.I2.5), the event is `long_deduction` (clause 1)
 followed by `return_from_g_to_f`, and `eq:tv` is `tv_of_likelihood` applied to the same event with
 `D = 1` (`M = C N^{α_β + ν}`, `δ = C N^{-1}`, so `δ + √(k(M + 2δ)/N) ≲ √k N^{-b_β + ν/2}`,
-`long_main_tv_arith`). The assembly is proved from these (sorry'd) pieces.
+`long_main_tv_arith`). The assembly is proved from these pieces.
 Auxiliary facts used there and stated here: `IsLongDatum.continuous_fin` (`f_in` is continuous,
 from `(f_in/W)^s ∈ C¹` and `W > 0` continuous) and `IsCutoffKernel.nonneg_const` (`C₀ ≥ 0` for
 `ε > 0`).

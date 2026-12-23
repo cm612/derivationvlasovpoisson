@@ -36,7 +36,7 @@ Proof status: `trajectory_lower_bound` is proved from the leaf `trajectory_clust
 cluster events `E_S` of the paper: probability `≥ c u^{k-1}` and total overlap
 `≤ C (N^{2k} u^{2k-2} + ∑_{1 ≤ j < k} N^{2k-j} u^{2k-j-1})`) by Bonferroni
 (`visitSharp_bonferroni`), `N² u ≤ N^{-1/4}` (`visitSharp_N2u_le`) and
-`binom(N, k) ≥ (N/2)^k/k!`, which uses the leaf `trajectory_cluster_events` (still sorried).
+`binom(N, k) ≥ (N/2)^k/k!`, which uses `trajectory_cluster_events`.
 `trajectory_constant_lower_bound` is proved from `trajectory_lower_bound` by contraposition. It assumes
 `4 ≤ C₀`, which was added by the orchestrator (DEVLOG). For `C₀` below the universal constant of
 the class `eq:core` there is no cutoff kernel at all, so the hypothesis would be vacuous; with

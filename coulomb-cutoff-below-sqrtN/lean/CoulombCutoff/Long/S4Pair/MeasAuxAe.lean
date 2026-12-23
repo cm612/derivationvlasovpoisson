@@ -28,7 +28,7 @@ Route (the informal proof of `extraDiff_ae_along_flow`):
   `(0, T) × Config N` to null sets, the bad set `{cutoff one, ¬ExtraDiff at (t, tl t Z)}` is null,
   and volume preservation with Fubini (`ae_ae_flow_of_ae_prod`) gives the statement along almost
   every trajectory.
-Left to their own nodes (sorry): the local Lipschitz bounds `PairEnv.measAuxAe_primP_locLip`,
+Proved in other files: the local Lipschitz bounds `PairEnv.measAuxAe_primP_locLip`,
 `PairEnv.measAuxAe_weight_locLip`, `PairEnv.measAuxAe_dik_locLip` (analytic, B.2.9 regularity of
 the characteristics and of `ψ`); `PairEnv.measAuxAe_orig_locLip` follows from the bound on `d`
 (`PairEnv.measAuxAe_orig_locLip_of`).
