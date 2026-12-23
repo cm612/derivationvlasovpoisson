@@ -8,6 +8,7 @@ public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.KernelIntegrals
 public import VPFPChaos.Endgame.Likelihood
 public import VPFPChaos.Endgame.Setting
+public import VPFPChaos.Endgame.Statements
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
@@ -161,15 +162,19 @@ public import VPFPChaos.Stops.ExitMass
 public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
+public import VPFPChaos.Stops.FirstDefs
+public import VPFPChaos.Stops.FirstTest
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
+public import VPFPChaos.Stops.Original
 public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
 public import VPFPChaos.Stops.Repulsion
+public import VPFPChaos.Stops.StarIntegral
 public import VPFPChaos.Stops.Total
 public import VPFPChaos.Stops.TotalStatement

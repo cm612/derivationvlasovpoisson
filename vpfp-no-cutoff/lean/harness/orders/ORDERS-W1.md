@@ -100,3 +100,17 @@ You own from now on (new files): `VPFPChaos/Stops/{ExitRepulsive,Total,Original,
 `exit_R_repulsive` (statement identical to the blueprint) and `exit_total_of` are compiled, with standard axioms only, and are in the root module. `exit_V` is now proved on `main`, so the open inputs are `exit_Q`, `exit_M` and `exit_R_attractive`; our writers have all three.
 `BLOCKER` on `duality` in your older report (periodicity of the killing function): already corrected in `main`, Section FORWARD is complete.
 **Next, as planned:** `Stops/Original.lean` (T4) and `Stops/OriginalPair.lean` (T5), with `ExitTotalStatement I` as hypothesis, then `stop_exists`. After that write in the report that you are free; I will then give you a group of ENDGAME (E7, forward part) before Part D.
+
+## 2026-12-23, group E7 (forward part): assigned to W1, after `Stops/OriginalPair.lean` and `stop_exists`
+
+Files `VPFPChaos/Forward/{Repulsion,Contraction,Part}.lean`, statements in `harness/blueprint/lean/Endgame.lean`, section E7:
+1. `forward_equality_repulsion`: from `forward_dominate` (proved, `Forward/Dominate.lean`) and `repulsion_no_explosion` (yours). Two finite measures `μ ≤ ν` with `μ(univ) = ν(univ) < ∞` are equal.
+2. `forward_contraction`: the kernel argument is in the docstring. `particleLaw`, `pathMap_allCem_iff`: `Setting/Sanity.lean`. Data processing for a measurable map: `tvDist_map_le` in `Endgame/IidBound.lean` (new); for the kernel you may avoid kernels: compare the two measures directly, `ν_t^{(k)} = (π_t^k)_*(P_N^{(k)}|_{C^k}) + e` with `e ≥ 0` of mass `P_N^{(k)}(†^k)`, and `tvDist ≤` (part on `C^k`) + (mass of `†^k`). Note the normalisation: Mathlib's `tvDist` is the full `L¹` distance.
+3. `forward_part_of (h : EntropyCaseStatement I α Mα Λ) : ∃ T0, 0 < T0 ∧ ∀ T, 0 < T → T ≤ T0 → ∀ fIn, IsInitialDensity … → ForwardPart I T fIn`, with `solution_data` for `margAt = f_t` and `WienerExists` for a measure `W` (`Setting`, `Infra`: search `IsWienerMeasure` and existence). `EntropyCaseStatement` is in `Endgame/Statements.lean` (new).
+
+`stop_exists`: the conclusion is `StopExistsStatement I α Mα Λ` in `Endgame/Statements.lean`; deliver it as `stop_exists_of (htot : ExitTotalStatement I) (hang : AngularStatement) … : StopExistsStatement I α Mα Λ`.
+
+## 2026-12-23, answer to 499b5b4: ACCEPTED, merged
+
+`Stops/Original.lean` is compiled, all theorems with standard axioms, statement equal to the blueprint with `htot : ExitTotalStatement I` in place of `hang`. In the root module. Excellent work, in particular the stop below the lifetime through a strict separation at the endpoint, and the constant for small `N`.
+`CF = 2 C_A C_0³`: accepted; enlarge it if the flux needs it. Next: `Stops/OriginalPair.lean` (T5), `stop_exists_of`, then E7.

@@ -611,7 +611,7 @@ Proof of the two bounds for fixed `N ≥ N_0`, `1 ≤ k ≤ N`, a probability so
 (2) triangle inequality: `‖P_N^{(k)} - P^{⊗k}‖ ≤ switch_cost + comp_block_tv` (with `onePathLawCem = Sum.inl_*`): `≤ 2(C q_N + k C N^{-125/384}) + C√(k/N^{8/25})`; for `k ≤ N^{8/25}`: `k N^{-125/384} ≤ √k N^{-4/25}` (`exponents`), for `k > N^{8/25}` the trivial bound `tvDist ≤ 2 ≤ 2√k N^{-4/25}`.
 For `ε = 1` use `q_N = N^{-1/5}` throughout (`failureRate`). -/
 theorem iid_bound_part (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∃ C : ℝ, 0 < C ∧ ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       IIDBoundPart I T C fIn ∧ (I.ε = 1 → RepulsiveIIDBoundPart I T C fIn) := by sorry
 
 /-- **The entropy case** `EntropyCasePart` (paper L964-1000, first two parts of `(c)`). Let `μ_N` be symmetric probabilities with `sup_N H(μ_N | f_in^{⊗N}) ≤ H_0 < ∞`. (i) `P_N(†^N) → 0`: `particle_klDiv_le` gives `KL(P_N | P_N°) ≤ H_0`; `W = 1_{†^N}` has `E_{P_N°}W ≤ C q_N → 0` (`iid_bound_part`);
@@ -620,14 +620,14 @@ theorem iid_bound_part (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α
 `|P_N^{(k)}ψ - P^{⊗k}ψ| ≤ 2E_{P_N}W` and the supremum over `ψ` is `tvDist` (`L¹` normalisation: `tvDist = sup_{|ψ| ≤ 1} |∫ψ d(μ-ν)|`).
 The constants `T_0` are those of `iid_bound_part` (the proof applies to every `T ≤ T_0`); `C` is not used in the conclusion. -/
 theorem entropy_case_part (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       EntropyCasePart I T fIn := by sorry
 
 /-- **Empirical measures** `EmpiricalPart` (paper L991-993: "Taking `k = 1` and a countable convergence-determining family of bounded continuous tests gives weak convergence in probability"). For `φ` bounded continuous and `ε > 0`, `W := 1_{|⟨L_N, φ⟩ - Pφ| > ε}`
 (measurable; `empiricalPairing T N φ` is the block average of `ψ = Sum.elim φ 0` with `k = 1`, `n = N`; `φ` is scaled to `|φ| ≤ 1`): `block_variance` with `Q = P_N°` and `tvDist(P_N°^{(2)}, P^{⊗2}) → 0` gives `E_{P_N°}(⟨L,φ⟩ - Pφ)² ≤ 4/N + o(1)`, Chebyshev gives
 `E_{P_N°}W ≤ ε^{-2}(4/N + o(1)) → 0`, and `transfer_small` gives `E_{P_N}W → 0`. (The convergence-determining family is not needed: the frozen statement is for each `φ` separately.) -/
 theorem empirical_part (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       EmpiricalPart I T fIn := by sorry
 
 end entropycase
@@ -694,7 +694,7 @@ theorem forward_contraction (T : ℝ≥0) {N : ℕ} (μ : Measure (Config N)) [I
 /-- **`ForwardPart`** (paper L135-137, L1000-1050): from `entropy_case_part` (`EntropyCasePart`: `tvDist(P_N^{(k)}, P^{⊗k}) → 0` for `k = o(N^{8/25})`), `forward_dominate` and `forward_contraction`, for every `t ≤ T` with a bound that does not depend on `t` (the right side of `forward_contraction`
 does not); hence `∀ ε > 0, ∀ᶠ N, ∀ t ∈ [0,T], tvDist ≤ ε`. (For `t ∈ [0,T]` real, `t = (t.toNNReal)`.) -/
 theorem forward_part (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       ForwardPart I T fIn := by sorry
 
 end forward
@@ -774,7 +774,7 @@ theorem occ_pair (hocc : OccStar) (T : ℝ≥0) (c : StopConsts) (hc : c.Ok I T)
 preserving map); for `3 ≤ N < N_0` take `ζ' = 0`: then `pairOccupation = 0` (empty time set) and `P(ζ' ≤ T) = 1 ≤ C q_N` for `C ≥ 1/q_{N_0}`-type constant (`q_N ≥ 1/log N_0`, resp. `N_0^{-1/5}`).
 **Order of the constants**: `T, c` from `stop_exists`; `K_0, C_1, C_occ` of `OccStar` (depends on `ε, c, σ, λ_0, r_0` with `r_0` the radius of `Φ`, fixed `< 1/4`); `C_pair`, `N_0`; `C := max(C_stop, C_pair, 1/q_{N_0}...)`. No solution `(f, E)` is involved (the statement `OccupationPart` quantifies over `W, N` only). -/
 theorem occupation_part (hang : AngularStatement) (hocc : OccStar) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn → OccupationPart I T C fIn := by sorry
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∃ C : ℝ, 0 < C ∧ ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn → OccupationPart I T C fIn := by sorry
 
 section withS
 variable (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts) (Cρ Cℓ : ℝ)
@@ -799,12 +799,12 @@ end withS
 /-- **`PathBoundPart`** (companion L48-55): `‖P_N^{(k)} - P^{⊗k}‖_TV ≲ q_N + √(k/N^{1/3})`. Block entropy with `𝒜(T) ≲ N^{2/3}` (`calA_bound_note`, `comp_block_tv`'s proof with `N^{2/3}` in place of `N^{17/25}`: `KL_k ≤ 2k𝒜/(4σN) ≲ k N^{-1/3}`, Pinsker) and the switching cost
 `2(ℙ(ζ ≤ T) + k E m(T)/N) ≲ q_N + k N b² = q_N + k N^{-1/3}` (`labels_bound_note`); `k N^{-1/3} ≤ √(k N^{-1/3})` for `k ≤ N^{1/3}`, and for `k > N^{1/3}` the trivial bound `tvDist ≤ 2 ≤ 2√(k/N^{1/3})`. Same order of constants as `iid_bound_part`, with `OccStar` for the occupation constants. -/
 theorem path_bound_part (hang : AngularStatement) (hocc : OccStar) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn → PathBoundPart I T C fIn := by sorry
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∃ C : ℝ, 0 < C ∧ ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn → PathBoundPart I T C fIn := by sorry
 
 /-- **`EntropyRangePart`** (companion L187-190: "The same block transfer for symmetric initial laws of bounded total relative entropy applies whenever `k = o(N^{1/3})`"): exactly the proof of `entropy_case_part` (ii) with `PathBoundPart` (for `2k`: `tvDist(P_N°^{(2k)}, P^{⊗2k}) ≲ q_N + √(2k/N^{1/3}) → 0`)
 in place of `IIDBoundPart`. -/
 theorem entropy_range_part (hang : AngularStatement) (hocc : OccStar) (α Mα Λ : ℝ) (hα : 0 < α) :
-    ∃ (T0 : ℝ≥0) (C : ℝ), 0 < T0 ∧ 0 < C ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
+    ∃ T0 : ℝ≥0, 0 < T0 ∧ ∀ T : ℝ≥0, 0 < T → T ≤ T0 → ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       EntropyRangePart I T fIn := by sorry
 
 end occupation
