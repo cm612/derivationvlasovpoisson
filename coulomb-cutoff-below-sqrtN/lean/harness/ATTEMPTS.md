@@ -253,3 +253,4 @@
 | 2026-12-23 | B.2 (Remark 7) | remark7_holds | L1 (haiku) | 1 | PROVED, statement unchanged; rests on Theorem 1 (moments of order 2b on the bad event) | S2Law/Remark7.lean |
 | 2026-12-23 | B.1 (data criterion, L560-590) | isLongDatum_of_decay_holder | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | DataCriterion.lean, DataCriterionAux.lean |
 | 2026-12-23 | B.1 (Remark 8) | remark8_holds | L1 (haiku) | 1 | PROVED, statement unchanged; rests on Theorems 1 and 3 | Remark8.lean |
+| 2026-12-23 | B.6.7 (cluster events) | trajectory_cluster_events | L1 (haiku) | 1 | OPEN: overlap counting proved; then cut by the orchestrator into four statements (SharpnessDefs) | SharpnessCluster.lean, SharpnessDefs.lean |

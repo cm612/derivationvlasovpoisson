@@ -391,6 +391,8 @@ public import CoulombCutoff.Long.S6Visits.CylinderRowAux
 public import CoulombCutoff.Long.S6Visits.Concentration
 public import CoulombCutoff.Long.S6Visits.UnionAux
 public import CoulombCutoff.Long.S6Visits.Grid
+public import CoulombCutoff.Long.S6Visits.SharpnessDefs
+public import CoulombCutoff.Long.S6Visits.SharpnessCluster
 public import CoulombCutoff.Long.S6Visits.Sharpness
 public import CoulombCutoff.Long.S6Visits.Assembly
 public import CoulombCutoff.Long.S6Visits.AssemblyAux
