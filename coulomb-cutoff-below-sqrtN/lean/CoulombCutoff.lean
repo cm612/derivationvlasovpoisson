@@ -316,6 +316,8 @@ public import CoulombCutoff.Long.S4Pair.ShortAverageFinalDefs
 public import CoulombCutoff.Long.S4Pair.ShortAverageFinal
 public import CoulombCutoff.Long.S4Pair.ShortAverageFinalNumerics
 public import CoulombCutoff.Long.S4Pair.ShortAverageFinalPointwise
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinalBlock
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinalEvents
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
