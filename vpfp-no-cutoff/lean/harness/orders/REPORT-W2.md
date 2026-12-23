@@ -1,5 +1,20 @@
 # dot W2 report
 
+## 2026-12-23 — `190660ff` — Part C stop potential
+
+- **PROVED**, `VPFPChaos/Stops/Potential.lean`: `g_lower_bound` and
+  `potential_separated`, as stated in STOPS P1/P2. Each `#print axioms`
+  reports `[propext, Classical.choice, Quot.sound]` (Lean 4.37.0).
+- **STATEMENT_ISSUE**, `potential_on_Aset`: for the attractive whole-space
+  potential take `N = 1`, `k = 2`, `A = 3`, and two positions at distance
+  `δ ∈ (0,1)`. Then `Lg 1 = 0`, `rStarE 1 (-1) = 0`, `Dd 1 = 1`,
+  and both rows have sum 2; with two labels the matching condition is automatic.
+  Thus this configuration belongs to `Aset`. Its negative potential is
+  `2c/δ` while the asserted upper bound is `4 Cg`. No fixed `Cg` works.
+  Recommend adding `2 ≤ N` (or `k ≤ N`, which makes the `N = 1` case
+  pair-free). The frozen statement was not changed.
+
+
 ## 2026-12-23 — proof commit 8e395a5
 
 - **PROVED** `Occupation/GradientBound.lean`: `occ_gradient_star_bound`,
