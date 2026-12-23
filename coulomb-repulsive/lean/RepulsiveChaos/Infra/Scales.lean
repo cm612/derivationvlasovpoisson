@@ -1,6 +1,6 @@
 module
 
-public import RepulsiveChaos.Setting.Basic
+public import RepulsiveChaos.Infra.Scales.Proofs
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -13,7 +13,7 @@ def PowerSmall (f g : ℕ → ℝ) : Prop :=
 /-- S3: absorb every fixed log power into a positive polynomial gain. -/
 theorem log_power_small (k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
     ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → logScale N ^ k ≤ C * (N : ℝ) ^ γ := by
-  sorry
+  exact log_power_small_proof k γ hγ
 
 /-- S3: all inequalities I:par1–2, with the direction of large ratios reversed. -/
 theorem primary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
@@ -27,7 +27,7 @@ theorem primary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
       (fun N => likelihoodScale δ N * spacingD N) ∧
     PowerSmall (fun N => coreM δ N * avgTau δ N + avgTau δ N ^ 2 +
       avgTau δ N ^ 3 / coreRadius δ N) (likelihoodScale δ) := by
-  sorry
+  exact primary_scale_gaps_proof δ hδ hδ'
 
 /-- S3: secondary scales used for the independent block/velocity estimates. -/
 theorem block_scale_gaps (δ σ Cstar : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100)
@@ -38,7 +38,7 @@ theorem block_scale_gaps (δ σ Cstar : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100
       localTime δ N ≤ (N : ℝ) ^ (5/12 : ℝ) ∧
       (Nat.ceil (Cstar * likelihoodScale δ N) : ℝ) ≤ localTime δ N ∧
       (N : ℝ) ^ (σ/2) ≤ (N : ℝ) ^ (δ/4) := by
-  sorry
+  exact block_scale_gaps_proof δ σ Cstar hδ hδ' hσ hσ' hC
 
 /-- S3: auxiliary strict power gaps exercised by the exterior, restart and block proofs.
 See the rational exponent ledger in AUDIT-TEX.md. -/
@@ -62,6 +62,6 @@ theorem secondary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
     PowerSmall (fun N => bumpW δ N ^ 2) blockH ∧
     PowerSmall blockH (bumpW δ) ∧ PowerSmall (scatterS δ) (bumpW δ) ∧
     PowerSmall (fun N => scatterS δ N ^ 2) (fun N => bumpW δ N * blockH N) := by
-  sorry
+  exact secondary_scale_gaps_proof δ hδ hδ'
 
 end RepulsiveChaos

@@ -1,5 +1,12 @@
 # dot P report
 
+## 2026-12-23 — S3 PROVED while waiting for gate review
+
+Under the D2a follow-up order to take Infra/Scales first while waiting, all four existing public statements are proved, unchanged: log_power_small, primary_scale_gaps, block_scale_gaps, secondary_scale_gaps. Proof code in Infra/Scales/Proofs.lean; Scales.lean imports it and references the checked proofs. RawPowerSmall is exactly the definitional expansion of PowerSmall to avoid cyclic import; public predicate and statements unchanged. Normalize charge, scattering, coreM, block scales as explicit real powers, combine exponents by checked rational algebra; positive gains for sums use their minimum. Log proof uses a=gamma/k for k>0 and exact log(x^a) bound; ceil proof chooses explicit natural thresholds from C^(1/a) (no unproved eventual lemma).
+
+Verification: lake build RepulsiveChaos succeeded (6731 jobs). #print axioms of all four public statements and their proof declarations: only [propext, Classical.choice, Quot.sound], no sorryAx. Full outputs in AXIOMS-S3.txt and AXIOMS-S3-helpers.txt (helper proof source checked with #print axioms in a scratch copy). Integral scanner: 540 scanned, 0 suspicious. No edits to other mathematical nodes. E2a submitted at 17ca102969bd129f8191560bbfa84e73f2e0f698 and D2b at 34249a750b831552c5177c59f1630927f630e6f4; waiting for the chief's gate answers.
+
+
 ## 2026-12-23 — Gate D2b
 
 GATE D2b READY
