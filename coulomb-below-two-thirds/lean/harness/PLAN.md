@@ -37,3 +37,39 @@ Architecture: law → centered likelihood → product tests → deterministic st
 | F-X4 | 664–674 | dyadic prefix cover, maxima/square sum, position double integral normalized by h, reverse orientation | F-X3 | NEW 350 |
 | F-X5 | 675–692 ext:max | r₀=Dp^(1/3), far Bernstein, near shell omission reversed by symmetry; keep all sources remove receivers; terminal restriction | F-X2,P2 | NEW 650 |
 | F-V1 | 696–735 I:wbglobal | increasing ≤k labels projected virial, smooth sign, direct and third particle forces, endpoints/entries and exterior impulse | F-S1,L1 | D V1 SAME (only cap/symmetry), 1300 |
+
+## Section 3 — growing exceptional set (L736–3146)
+This is NOT D's block theorem. New adaptive occupation/sparse action, three group classes, repeated observations and sampled conditional lists, capacity and two-level forest are all preconditions for later closure. Fixed final A=U is always followed from block launch even before entry; current B is right-continuous with finitely many ordered entries. On prefixes with |U|≤k and Y≤kH derive strict improvements before extending. All group selection is on product marks before selecting actual paths.
+
+| ID | Lines | target | deps | reuse / size |
+|---|---|---|---|---|
+| F-G1 | 736–790 | deterministic blocks, scales P=W^-1/4, affine speed/duration exponents at c*,E*, dyadic levels plus endpoints, three radii, all scale gaps | F-S3 | NEW 900 |
+| F-G2 | 795–898 ad:lemma | transported phase, two lattice/slab crowd tests, growing K_t, D(R), input on full fixed A; statement sparse bound D(L^C R_flat)≪k | G1,stress | NEW 400 |
+| F-G3 | 900–1001 ad:low,hi,mix,stress | local line action using exponential velocity cutoff, convex chord defect IBP and absorption s²n(V)/V², endpoint bump | G2,D stress/X infrastructure | NEW 1800 |
+| F-G4 | 1002–1080 | 2×2 determinant after convolving projection; positive matrix superadditivity; grid translation incidence; shell square and triple product pressure, exponentially tiny core discarded | G3,D X1–X5 | generalized D line estimate, 1400 |
+| F-G5 | 1081–1216 ad:sum,iter | partition each active cell by budget n(V); overlap, low speed/local vs high speed/slab; iterate Z(R) with polynomial bound and fixed-power margin | G3,G4,G1 | NEW 1700 |
+| F-G6 | 1218–1270 | launch/reference group edge conditional volume Hr²V⁴, direct medium/secondary and post-omission additional medium; large forest bound | F-P3,G1 | D B3 forest pattern, NEW 1000 |
+| F-G7 | 1271–1363 groups:tracks | all-mark tubes/balls and class-dependent direct witnesses, finite grids, disjoint-batch deletion, fixed m₀ | G6,F-P1 | NEW 1100 |
+| F-G8 | 1364–1460 | additional medium: distinct two-group witnesses, fixed-secondary multiplicity via root/relative coordinates and cylinder volume; recompute class when witnesses omitted | G6,G7 | NEW 1050 |
+| F-G9 | 1461–1492 ad:count | transported mark count for every slab,size with M(V), weighted batch deletion, M(V)H/(H_V n(V)) small | G2,G6 | NEW 800 |
+| F-G10 | 1493–1552 pc:two | additional tube scales, initial speed omission, one/two-time estimates including straight test path and large-mesh case; simultaneous batched counts, large means direct tail | F-P3,G7 | NEW 950 |
+| F-G11 | 1553–1579 | two designated members of one bounded group; root/relative change of variables and Jacobian injectivity if H²≪D'; one visit with other's launch velocity | G6,G10 | NEW 650 |
+| F-G12 | 1580–1626 pc:list | adaptive lists with exp(o(p log N)) choices, uniform two-visit small count, existence weighted sampling | G10,G11 | NEW 850 |
+| F-G13 | 1627–1706 forest:rate | one-list launch velocity condition, prescribed velocity list count, rooted forest including auxiliary grid roots, no chronological factorial | G11,G12,G1 | NEW 1100 |
+| F-G14 | 1707–1805 II:eq:regular,occupation | group-contiguous entry/marking, A_j,C_j, displacement, simultaneous ties and continuity, transfer occupation to physical paths | G7–G9,L1 | NEW 1200 |
+| F-G15 | 1806–1947 II:eq:regularcross,pc:velocity,pc:shift,groups:ext | regular speed separation/per-pair impulse, restarted tube counts (including displaced/floor), improved guards; secondary co-moving virial; exterior E_B+E_U≤kH+Y | G14,G7,G8,V1,L3 | DIFFERENT D B4/5, 1500 |
+| F-G16 | 1948–1999 II:eq:units,absolute,signed,test | physical rescaling of fixed-set full stress and growing-set score/removed bump work; signed scalar variant; arbitrary prefix | G15,stress/fast/long | D B1 only pattern, 700 |
+| F-G17 | 2000–2097 ad:result,marked | sparse lemma fed by stress; remove relevant crowded-cell bumps, local charge small and signed large tests, slab count, marked labels o(k) | G5,G9,G16 | NEW 1000 |
+| F-G18 | 2098–2153 II:eq:Y,ay:par,pot | three mixed impulse cases and temporary scales distinct from physical b_j, pair-potential bound from long stress | G16,G17,G1 | NEW 300 |
+| F-G19 | 2154–2283 | stopped source paths, smooth speed factor Γ, B_j(v), G(x), permanent/additional test, one-sided jumps, positive transport Q, endpoint/exterior/annular bounds | G18,G7,G8 | NEW 1500 |
+| F-G20 | 2284–2327 ay:abs | permanent gradient split, monotone spatial part, rank-one remainder, signed Hessian derivative absorption | G19,G16 | D mixed impulse pattern, NEW 900 |
+| F-G21 | 2328–2387 ad:active | additional test near sparse unmarked centres, local counts and D(R) charge, rank-one and local absorption | G19,G17,G16 | NEW 800 |
+| F-G22 | 2388–2491 ay:avg | Vlasov moving-window primitive for annular transport, derivatives through 3, signed scalar estimate and integrated pair potential, close all mixed cases | G19–G21,G7,F-S2 | A averages pattern, NEW 1200 |
+| F-G23 | 2492–2532 | velocity cover by previous launch members and o(k) auxiliary centres, one-sided removal at recording | G16,G14 | NEW 600 |
+| F-G24 | 2533–2609 pc:capacity | moving boxes, one maximizer per box, freely transported exponential test, signed work absorption | G16,G19 | NEW 850 |
+| F-G25 | 2610–2780 refine:cap,row,nu | refine boxes J₀, slab Hessian jumps, tent sizes with squared truncated row budget; weighted ν_i and charge short instances and speeds | G24,long stress,fast | NEW 2100 |
+| F-G26 | 2781–2873 pc:bound,main | D_c,D_g crossings, separated impulse; sample faster two lists, slower velocity centres, bound A(g), layer-cake Y≪k min(H,d_s) | G18–G25,G12,G13 | NEW 1150 |
+| F-G27 | 2874–3082 gg:partners | displaced recipients, median separation, large/small f+g-v, extra deterministic-start likelihood test, localized impulse, sampled slab lists and refined two-time count | G26,G10,G12,G15,L3 | NEW 1900 |
+| F-G28 | 3083–3146 groups:conclusion | encounter-entry bumps, all ordinary roots counted o(k)+O_a(p); forest excludes exceptional slower additions; bootstrap stop in k/Y | G13,G14,G17,G23,G26,G27 | NEW 750 |
+
+Critical paths within §3: G2→G3→G4→G5, independent of G6→G7→G8→G9→G14. G10→G11→G12/13 independent once group edge tests. Full stress §10–12→G16→G17→G18–22, and independently G23→G24→G25; combine G26→G27→G28. No circularity allowed: G15's exterior estimate uses guards and capped prefixes, not G28. For stress input use occupation of complement of the FIXED final set. G27 uses fixed-start tests under likelihood, not launch independence after selection.
