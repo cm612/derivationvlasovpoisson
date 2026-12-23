@@ -1,5 +1,52 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 4205d0c
+
+- **PROVED** `Endgame/Columns.lean`: `force_decomposition'`.
+  Team A's `K_neg` in `Setting/Oddness.lean` gives equal norms for
+  reversed far-kernel entries, including both zero entries below the
+  cutoff. The existing row assumption therefore supplies the column
+  assumption with the same constant.
+- This discharges the deferred column input, retaining only the
+  already approved `0 < D` and `0 ≤ b` additions to the original
+  blueprint. `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+  No raised heartbeat limit.
+
+## 2026-12-23 — proof commit 6c45ffa
+
+- **PROVED** `VPFPChaos/Occupation/ValueBound.lean`:
+  `occ_value_star_bound`, the first weighted bound in `OccStar`, for
+  both signs. This estimate holds for every fixed positive width
+  multiplier and amplitude, and for every positive `h ≤ 1/4`. In the
+  original regime take `N_0` large enough that `Dd N ≤ 1/4`.
+- The inner bound separates the ball integral and the Gaussian velocity
+  moment. For the outer bound the same transverse Gaussian fiber
+  integral works with an effective velocity temperature, preserving
+  the signed radial factor. The angular integral is uniform in the
+  width and radial coefficient.
+- `#print axioms` for the first bound and its inner, outer, and
+  two-term combination lemmas: `[propext, Classical.choice, Quot.sound]`.
+  No raised heartbeat limit. The gradient and generator bounds, hence
+  `occStar_holds`, remain **OPEN**.
+
+## 2026-12-23 — proof commit 299e9af
+
+- **PROVED** `VPFPChaos/Endgame/Thin.lean`: `thin_inequality` and
+  `thin_exp_bound`. Both declaration heads match the frozen blueprint
+  after making the section argument `I` explicit.
+- The conditional proof uses the exact active-label mean, Jensen's
+  inequalities, finite row/column recentering, and the bad-cloud bound.
+  The unconditional proof reuses the signed matching estimate. For
+  the pair moment, layer cake in inverse-radius coordinates gives the
+  cutoff-scale volume bound; symmetry and the density square estimate
+  avoid a periodic difference-density lemma.
+- `#print axioms` for both statements, `thin_mean_row`,
+  `thinLawOn_entry_mean`, and `thinLawOn_ae_support` returned
+  `[propext, Classical.choice, Quot.sound]`. No raised heartbeat limit.
+- Next: the three `OccStar` weighted bounds. Team A owns `g_neg` and
+  `K_neg`; after their merge W2 will discharge the column hypothesis
+  in `force_decomposition'`. Torus existence remains **OPEN**.
+
 ## 2026-12-23 — proof commit ac08648
 
 - **PROVED** `VPFPChaos/Endgame/IidQ.lean`: `iid_Q_bound` and

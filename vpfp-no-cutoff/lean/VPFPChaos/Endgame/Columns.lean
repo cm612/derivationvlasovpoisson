@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import VPFPChaos.Endgame.DefsForce
+public import VPFPChaos.Hierarchy.FluxGeom
+public import VPFPChaos.Setting.Oddness
 
 /-! Row and column bounds for the cost of deleting labels. -/
 
@@ -183,5 +185,39 @@ theorem force_decomposition (I : Interaction) :
       simp only [← Finset.mul_sum, Finset.sum_add_distrib]
       change 5 * _ ≤ 5 * ((∑ i ∈ J, ‖W i‖^2) + _ + _ + _ + _)
       linarith only [hYsum,hGsum,hMsum,hBsum]
+
+
+/-- Kernel parity converts the row assumption into the missing column
+assumption, with the same constant. -/
+theorem force_decomposition' (I : Interaction) :
+    ∃ C : ℝ, ∀ (N : ℕ) (z : Config N) (J : Finset (Fin N)) (x : Fin N → Pos)
+    (E h : Pos → Pos) (b D A1 Bb Bh : ℝ) (m : ℕ), 0 < D → 0 ≤ b →
+    0 ≤ A1 → J.card + m = N → (∀ i ∈ J, x i = (z i).1) →
+    (∀ i ∈ J, ∀ j, j ≠ i → b < rd I.geom (z i).1 (z j).1) →
+    (∀ i, (N : ℝ)⁻¹ * ∑ j, ‖KD I D ((z i).1 - (z j).1)‖ ≤ A1) →
+    (∀ y, ‖h y - E y‖ ≤ Bb) → (∀ y, ‖h y‖ ≤ Bh) →
+      ∑ i ∈ J, ‖force I N z i - E (x i)‖ ^ 2 ≤ C * (∑ i ∈ J, ‖(N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i, KbD I b D ((z i).1 - (z j).1)‖ ^ 2
+        + ∑ i, ‖Yvec I N D h x J i‖ ^ 2 + A1 ^ 2 * m + ((m : ℝ) + 1) ^ 2 * Bh ^ 2 / N + N * Bb ^ 2) := by
+  obtain ⟨C,hC⟩ := force_decomposition I
+  refine ⟨C,?_⟩
+  intro N z J x E h b D A1 Bb Bh m hD hb hA1 hm hx hsep hrow hBb hBh
+  refine hC N z J x E h b D A1 Bb Bh m hD hb hA1 hm hx hsep hrow ?_ hBb hBh
+  intro j
+  refine (le_of_eq (congrArg ((N : ℝ)⁻¹ * ·) ?_)).trans (hrow j)
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  have he : dper I.geom ((z i).1-(z j).1) = dper I.geom ((z j).1-(z i).1) :=
+    VPFPChaos.Hierarchy.rd_comm I.geom (z i).1 (z j).1
+  by_cases hg : D ≤ dper I.geom ((z i).1-(z j).1)
+  · have hn : (z i).1-(z j).1 ∉ I.geom.periods := by
+      intro hx'
+      have hz : dper I.geom ((z i).1-(z j).1) = 0 := Metric.infDist_zero_of_mem hx'
+      rw [hz] at hg
+      exact hD.not_ge hg
+    have hgr : D ≤ dper I.geom ((z j).1-(z i).1) := he ▸ hg
+    simp only [KD,ite_eq_left hg,ite_eq_left hgr]
+    rw [show (z j).1-(z i).1 = -((z i).1-(z j).1) from (neg_sub _ _).symm,
+      K_neg I hn,norm_neg]
+  · have hgr : ¬ D ≤ dper I.geom ((z j).1-(z i).1) := he ▸ hg
+    simp only [KD,ite_eq_right hg,ite_eq_right hgr]
 
 end VPFPChaos

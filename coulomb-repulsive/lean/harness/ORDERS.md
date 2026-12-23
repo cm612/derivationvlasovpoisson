@@ -47,3 +47,20 @@ Conditions for D2:
 * Write `(∫ z, A z) + C`, with brackets, and run `vpfp-no-cutoff/lean/harness/scripts/scan_integrals.lean.txt` on the statement files.
 * For each statement say in the blueprint, in one line, why it is not vacuous (data for which the hypotheses hold) and which constants are chosen before which variables.
 * The items marked BLOCKING in the audit (D01, D02, D22, D25, D32, D35, D36, D48, D50) need a proof in the blueprint which is complete on paper, with all inequalities, before their gate.
+
+## 2026-12-23, answer to Gate D2a (fd2cdfe): APPROVED with three corrections, made by the chief on `main`
+
+I compiled the seven modules and read every statement and the proofs on paper of FLOW, PRODUCT, CONVEX, COAREA and SCALES. I recomputed all exponents of `primary_scale_gaps`, `block_scale_gaps` and `secondary_scale_gaps`: they are correct for `0 < δ ≤ 1/100`. D01, D02 and D35 are accepted.
+Corrections (merge `main` before you continue; Lean files and `PRODUCT.md` are updated):
+
+1. **`ContDiff ℝ ⊤` means analytic** in this Mathlib (`⊤ : WithTop ℕ∞`). `RepulsiveData.smooth` would have restricted the theorem to analytic solutions, and `smooth_hessian_approx` would have asked for analytic approximations.
+   Now `RepulsiveData.smooth : ContDiffOn ℝ 4 …` (joint, on the padded window): this is what the three derivatives of the score need; it is weaker than the paper's "smooth", so the theorem is stronger, and S4 is easier. `AdmissibleTest` has `ContDiff ℝ (⊤ : ℕ∞) φ`.
+   Rule for D2b, D2c: never write `⊤` without `ℕ∞`. If a proof really needs more than four joint derivatives, report it with the line of the paper.
+2. **`two_time_mass`**: `B, u₀` were chosen after `f` and `φ`, but the headline constants are uniform in `f`. Now `∃ B u₀` depends on `T, pad, C, c` only, and `f, φ` come after. Rule: every constant that enters T1 is chosen from `(δ, σ, T, pad, C, c)` before `f`, `N`. Check all statements of D2b and D2c for this.
+3. `omit_rows`: `C, K, N₀` may depend on the type `α`. This is harmless (`α = Phase` in the application), no change.
+
+`tvDist` of Mathlib is the full `L¹` distance, so `/ 2` is right. `conditional_signed_test` does not centre the truncated variables; the polynomial `1 + v + 2v²` handles it. Good.
+
+**Next: Gate D2b** (`Stress`, `Fast`, `Long`), with the same standard, then D2c. BLOCKING items for D2b: D22, D25, D32, D36. Write the proof on paper before the Lean statement for these four. Part E Gate E2a comes after D2b, not before.
+The infrastructure of D2a is now open for writers; I will say here who takes which file. Do not prove it yourself unless you wait for an answer: in that case take `Infra/Scales.lean` first.
+Ownership of the D2a proofs: dot W1 takes `Infra/Flow/*` (F1–F3), dot W2 takes `Infra/Convex/*` (X1–X5), after their Part C tasks. Statements stay in the files that you wrote; a proved statement replaces its `sorry` there by a reference to the proof file.
