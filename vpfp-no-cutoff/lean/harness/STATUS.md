@@ -94,3 +94,7 @@
 | HIERARCHY, `eq:Yineq` | `Yr`, `Ynorm_muK_bdd`, `Y_ineq` | `Hierarchy/YIneq.lean` | PROVED, standard axioms (local maxHeartbeats: 1000000 three times, 4000000 for `Y_ineq`) |
 | HIERARCHY, `prop:weights` | `prop_weights`: `Y_k(t) ≤ C_0^k` on `[0,T]`, `C_0` before `A, M`, `T` before `N`. **Group HIERARCHY complete.** Stronger than the blueprint: no `A_0 < A`, and also `2 ≤ N_0`, `T ≤ log 2/κ` | `Hierarchy/PropWeights.lean` | PROVED, standard axioms |
 | STOPS Q, R | `exit_decomposition`, `clock_mass_eq`, `clock_pair_reduction`, `mu_supported`, `E_eq_mu`, `good_iff_not_bad`; `dual_relabel` (`eq:dual` for any labels), `dual_free_bound` | `Stops/{Reductions,RelabelAlg,Relabel}.lean` | PROVED, standard axioms |
+| LIMIT, backward equation | `Pfree_backward_full` (equation, derivatives, joint continuity down to `τ = 0`), `Pfree_backward` | `Limit/Backward.lean` | PROVED, standard axioms (one local maxHeartbeats 1000000) |
+| LIMIT, group P | `margAt`, `onePath_marginals_weak`: the law of one particle solves the linear weak equation | `Limit/Marginals.lean` | PROVED, standard axioms |
+| STOPS P | `g_lower_bound`, `potential_separated` (`potential_on_Aset`: statement corrected to `2 ≤ N`, open) | `Stops/Potential.lean` (dot W2) | PROVED, standard axioms |
+| STOPS M | `Qf_move`, `ordered_sum_lower`, `rd_move`, `exitQ_mesh`, `exitM_mesh`, `noise_event`, `exitV_mesh` | `Stops/Mesh.lean` (dot W1) | PROVED, standard axioms |

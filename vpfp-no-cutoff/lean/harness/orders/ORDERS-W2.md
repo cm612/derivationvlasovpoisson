@@ -78,3 +78,10 @@ After that your next task is **Part D, `coulomb-repulsive/lean/RepulsiveChaos/In
    and take as hypotheses exactly the facts on `λ_0, κ, T, A, t` which the proof uses (`0 < l0`, `0 ≤ κ`, `κ T ≤ log 2`, `t ≤ T`, …). The constants `C`, `N0` must come before `N` and `t`, and may depend on `I, A, l0`. Team A will then deduce the two blueprint statements in a few lines.
 
 Then Part D `Infra/Convex`.
+
+### 2026-12-23, answer to 26cb471 (`Stops/Potential.lean`)
+
+* `g_lower_bound`, `potential_separated`: checked and merged.
+* `potential_on_Aset`: your counterexample at `N = 1` is right. The statement now has `2 ≤ N →` directly after `[NeZero N]` (blueprint updated). Prove it in this form.
+* For `Stops/Initial.lean`: the proofs on paper of I1 and I3 used a bounded position density. This is not available: `IsInitialDensity` has only a global exponential moment. The statements are true with `ρ ∈ L^p`, `p < ∞`; the corrected argument is at the end of section 3 of `STOPS.md`.
+  Look for the `L^p` bound of `ρ` in the library first (your `Endgame/IidQ.lean`, `Limit/Field.lean`).

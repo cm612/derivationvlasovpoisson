@@ -316,3 +316,14 @@ Push after each batch: the last commit visible here is `d4946e8`.
 ## 2026-12-23, answer to R1-fix 1 (81949e5): ACCEPTED
 
 Read from the source: `C : ℝ≥0` in both fields and a genuine non-example. Your search report is noted. Continue with R1-fix 2–4, then R2–R5 without waiting; next stop is STOP 2 (Gate 2a).
+
+## 2026-12-23, review of batch R2 (5dc515d, d00c837): ACCEPTED
+
+Read from the source, not compiled (this is done at Gate 2a). The collision-safe paths, the constructor `LinearisedData.ofPropagatorData`, the covariance positivity and the two `BddAbove` lemmas are right, and the proofs are real proofs.
+`kernel_schur` and `kernel_centred` as fields are legitimate: `eq:base` bounds the velocity score, so both hold; they are to be delivered by `exists_linearisedPropagatorData`.
+`AdjointRepresentative` is well chosen: two representatives agree for all `t` for `f_0`-a.e. `z` by continuity in `t`, so the residual does not depend on the choice up to a null set. Two additions, in R3 or R4:
+
+1. `corollary_zero_*` quantify over all `AdjointRepresentative`s under `FlatProfile`, but `exists_adjointRepresentative` assumes `BaseProfile`. Add the existence node for the flat profile; otherwise the corollaries could be empty.
+2. The same check for every object over which a headline quantifies (`D`, `B`, `W`, `res`, `L`, `ψ`): give in `AUDIT.md` a table "object / existence node / hypotheses", one line for each headline, and check that the hypotheses of the headline imply those of the node.
+
+Continue with R3, R4, R5 without waiting. Next stop: STOP 2 (Gate 2a).
