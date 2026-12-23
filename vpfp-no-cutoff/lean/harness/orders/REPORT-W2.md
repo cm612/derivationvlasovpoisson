@@ -1,5 +1,13 @@
 # dot W2 report
 
+## 2026-12-23 — Part D resumed: X2 and the first X3 lemmas
+
+- **PROVED** `e2ed62ca` (`SlopeLimit.lean`), `30f2ee2d` (`NormalizedCompact.lean`), `c009ca94` (`AtomicLaw.lean`), and `077bd69e` (`DensitySupport.lean`): the closed-ball density-support estimate and the slope-image upper limit. Finite measurable approximations of the identity give the atomic laws; local uniform compactness and the closed support graph pass the mass bound to the limit.
+- **PROVED** `ab79e93c` (`Proximal.lean`) and `2088c281` (`ProxRegular.lean`): `prox_exists` and `proximal_regular_ae`. At differentiability points the support slope is unique. The nondifferentiability set has null Lipschitz image by Euclidean Hausdorff measure, and the differentiable singular set has null image by the zero-Jacobian lemma.
+- All four main declarations in `RepulsiveChaos.ConvexProof` match the given statements and audit `[propext, Classical.choice, Quot.sound]`. The already checked helper imports were retained.
+- The proposed move into `Infra/Convex/Defs.lean` and rewiring of the frozen interface are held back: `Infra/Convex.lean` still contains the original unfinished X3–X5 placeholders and is not a finished file. Only the separate checked proof files were pushed; the shared interface remains unchanged.
+- Next: X3 uniform subgradient expansion and quadratic expansion, then local volume and the remaining determinant estimates.
+
 ## 2026-12-23 — `c0b8f7ba` — E8 path bound; Part C assignment complete
 
 - **PROVED**, `Endgame/PathBound.lean`: `path_bound_part_of` (from the good-stop statement) and `path_bound_part` (discharging that input using the checked exit estimates for both signs). Exact blueprint statement; no extra hypotheses and no heartbeat override. Both axiom audits: `[propext, Classical.choice, Quot.sound]`.
