@@ -61,3 +61,5 @@
 | LIMIT D3 | `linear_exists_unique`: the linear Duhamel equation with a bounded field has a unique solution bounded in `B` (uniqueness without continuity in time, so in a larger class than in the paper) | `Limit/Linear.lean` | PROVED, standard axioms |
 | HIERARCHY D1 | `muK_zero_le`, `nuH_exchangeable`, `nuH_frame_relabel` (frame centred at any label) | `Hierarchy/InitMarg.lean` | PROVED, standard axioms |
 | FORWARD F-I | `weak_timedep`: weak forward equation for time-dependent tests (dot W1) | `Forward/WeakTime.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (`k < N`) | `hier_weak_ineq`: weak form of the hierarchy for `k < N`, with `2 ≤ N`, `0 ≤ M` | `Hierarchy/WeakHier.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | pair energy and weight at time `0` on the retained set, whole space | `Hierarchy/InitialY.lean` | PROVED, standard axioms |

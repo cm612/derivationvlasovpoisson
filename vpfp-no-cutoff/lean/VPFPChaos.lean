@@ -18,11 +18,13 @@ public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.FrameShift
 public import VPFPChaos.Hierarchy.InitMarg
+public import VPFPChaos.Hierarchy.InitialY
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Hierarchy.Scales
 public import VPFPChaos.Hierarchy.Stop
+public import VPFPChaos.Hierarchy.WeakHier
 public import VPFPChaos.Hierarchy.WeakTop
 public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Hierarchy.YnormLemmas

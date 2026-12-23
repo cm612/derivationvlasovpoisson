@@ -915,3 +915,15 @@ All measures are assumed `SFinite` (in `Ynorm_iSup_le`: each `μs n` and the lim
 
 `zeta1 p = 0` also if `1 < ‖B0eff G B_0‖`, not only on `Disc`. Reason: before `ζ_1` the set `Good` bounds only `V - B_0`, whereas `StoppedSys.v_bdd` asks for a bound of `V` for *all* marks. The added event is null for `nuH` (`B_0` in the open unit ball), so `muK` and all exit probabilities are unchanged.
 Bound before `ζ_1`: `‖V_i‖ ≤ M√L + 1`. In STOPS, `exit_decomposition` holds a.e.; at time `0` the new event is a null set.
+
+## Shorter proof of I1 `initial_Y_bound` (orchestrator; replaces the text of I1; statements in `harness/blueprint/lean/InitY.lean`)
+
+No Minkowski inequality and no explicit density. If `μ ≤ S dz` then `g = dμ/dz ≤ S`, so `∫ g^p w dz ≤ S^{p-1} ∫ g w dz = S^{p-1} ∫ w dμ`. It remains to bound the density of the initial marginal by `S^k` and to bound `∫ w_k dμ` by `C^k`.
+1. `Ynorm_le_of_le_smul`: the interpolation above (`p - 1 = 255`).
+2. `pi_map_castLE`: the first `k` factors of a product of `N` equal probability measures.
+3. `initMarg_le`: drop the retained set and the ball `B_{ρ_0}` (both only lower the measure). `θ` on the first `k` particles depends only on `z_1,…,z_k,Y,B_0`, and the centre is label `0 < k`; so the marginal is `≤` the law of `θ_k` under `μ_1^{⊗k} ⊗ unif ⊗ unif`.
+4. `theta_law_le`. Torus: `θ = id`, `μ_1^{⊗k} ≤ Λ^k dz`, `unif` has mass `1`. `ℝ³`: for `φ ≥ 0`, `∫ φ dlaw = |B_1|^{-2} ∫ μ_1(dz_1) ∫_{B×B} dY dB_0 ∫ ∏_{i≥2} μ_1(dz_i) φ((Y, v_1+B_0), (x_i-x_1+Y, v_i+B_0)_i)`; bound `μ_1(dz_i) ≤ Λ dz_i` for `i ≥ 2`,
+   translate `z_i` for fixed `(z_1,Y,B_0)`, drop the restriction to the balls, translate `B_0`; there remains `|B_1|^{-2} Λ^{k-1} ∫ φ dz · μ_1(1)`. Take `S = max(1, Λ, |B_1|^{-2})`, so that `|B_1|^{-2}Λ^{k-1} ≤ S^k`.
+5. `pair_g_sum`: `ℝ³` is `pair_g_sum_whole` (proved). Torus: `|g(x)| ≤ c/dist(x,ℤ³) + C_g` (`g_singular` near the lattice, `g_smooth`, periodicity and compactness of the cell away from it), then the same sum.
+6. `initMarg_weight`: on the retained set `w_k ≤ Ω e^{l0 ∑|v_i|²} e^{l0 C k}` (`wk_zero_le_whole` is proved; same for the torus), `|v_i + B_0|² ≤ 2|v_i|² + 2`; `Ω ≤ e^{√2}` on `ℝ³` (`|Y| ≤ 1`) and `Ω ≤ e^{2k}` on the torus (`f_in = 0` off the cell, so the positions are in the cell a.e.).
+   The integral factorises over particles: `(e^{…} ∫ e^{2 l0 |v|²} f_in)^k ≤ C^k`, as `2 l0 < α`. `l0 < α/4` bounds all constants independently of `l0`.
