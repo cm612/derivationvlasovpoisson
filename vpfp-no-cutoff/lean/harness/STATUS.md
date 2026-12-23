@@ -96,3 +96,4 @@
 | STOPS Q, R | `exit_decomposition`, `clock_mass_eq`, `clock_pair_reduction`, `mu_supported`, `E_eq_mu`, `good_iff_not_bad`; `dual_relabel` (`eq:dual` for any labels), `dual_free_bound` | `Stops/{Reductions,RelabelAlg,Relabel}.lean` | PROVED, standard axioms |
 | LIMIT, backward equation | `Pfree_backward_full` (equation, derivatives, joint continuity down to `τ = 0`), `Pfree_backward` | `Limit/Backward.lean` | PROVED, standard axioms (one local maxHeartbeats 1000000) |
 | LIMIT, group P | `margAt`, `onePath_marginals_weak`: the law of one particle solves the linear weak equation | `Limit/Marginals.lean` | PROVED, standard axioms |
+| STOPS P | `g_lower_bound`, `potential_separated` (`potential_on_Aset`: statement corrected to `2 ≤ N`, open) | `Stops/Potential.lean` (dot W2) | PROVED, standard axioms |
