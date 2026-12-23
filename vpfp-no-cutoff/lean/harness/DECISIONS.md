@@ -65,3 +65,7 @@ They complete and, where they differ, replace `PLAN.md`.
 ## Order
 
 M0 Wiener measure exists; G0 statements; M1 i.i.d. theorem; M2 entropy case; M3 forward equation; M4 occupation note; M5 torus potential exists.
+
+## 2026-12-23: Remark 3 of `VPFP-rev1.tex`
+
+`harness/blueprint/{REMARK3.md, lean/Remark3.lean}` are approved: the class `IsSmoothProbSolution` (smooth for `0 < t < T`, unit mass, the equation for a.e. `z`, local `L¹` trace, no decay in `v` and no bound assumed) and the conclusions `remark3`, `remark3_forward` say what the Remark and L172-176 say. The library files are `VPFPChaos/Remark3/*.lean`. The four claims of `Challenge.lean` do not change; Remark 3 and `forward_range_part` are further theorems.

@@ -22,3 +22,5 @@
 | X2, X3 (part) | support volume, limit of slope images, proximal map | `Infra/Convex/*.lean` | PROVED (dot W2) in `ConvexProof`, not yet connected with the interface |
 | A04 `outermost_test` | concentration of the outermost part | `Likelihood/Outer/A04.lean` | PROVED (dot W1), checked, standard axioms |
 | D8 (part) | the pressure entries are measurable and integrable | `Stress/Pressure/Meas.lean` | PROVED (dot P), checked |
+| A01 `primitive_transport` | transport of the averaged pair kernel | `Likelihood/{TransportCalc,TransportProof,PrimitiveProof,Average}.lean` | PROVED (haikuC23), standard axioms |
+| D4 (part) | `stress_chord_first`: the acceleration bound, first half of `stress_chord_bound` | `Stress/Correction.lean` | PROVED (haikuC25); second half open |

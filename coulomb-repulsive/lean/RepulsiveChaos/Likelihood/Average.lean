@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Likelihood.Stop
 public import RepulsiveChaos.Infra.Scales
+public import RepulsiveChaos.Likelihood.PrimitiveProof
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
@@ -79,7 +80,68 @@ theorem primitive_transport {T pad C c : ℝ} {f : ℝ → Phase → ℝ}
     ∀ z z', HasDerivAt (fun u =>
       primitiveP f φ K N τ u (φ u t z) (φ u t z'))
       (-charge N * centredScore f K t z z' + primitiveB f φ K N τ t z z') t := by
-  sorry
+  obtain ⟨hflow, hmap⟩ := hφ
+  obtain ⟨B, hB0, hBb⟩ := hKb
+  obtain ⟨htT, hcov, hτ⟩ := ht
+  have hpad : 0 < pad := hf.pad_pos
+  have htW : t ∈ paddedWindow T pad := by
+    refine ⟨?_, ?_⟩
+    · linarith [htT.1]
+    · linarith [htT.2]
+  have hmapt : ∀ s ∈ paddedWindow T pad, (markLaw f t).map (φ s t) = markLaw f s :=
+    fun s hs => hmap t htW s hs
+  have hKb' : ∃ B : ℝ, 0 ≤ B ∧ ∀ x, ‖K x‖ ≤ B := ⟨B, hB0, hBb⟩
+  have hb1 : ∀ u ∈ Icc (0:ℝ) τ, ‖(fun u : ℝ => 1 - u / τ) u‖ ≤ 1 := by
+    intro u hu
+    have h0 : 0 ≤ u / τ := div_nonneg hu.1 hτ.le
+    have h1 : u / τ ≤ 1 := (div_le_one hτ).2 hu.2
+    show ‖1 - u / τ‖ ≤ 1
+    rw [Real.norm_eq_abs, abs_le]
+    constructor <;> linarith
+  have hbB : ∀ u ∈ Icc (0:ℝ) τ, ‖(fun _ : ℝ => τ⁻¹) u‖ ≤ τ⁻¹ := by
+    intro u _
+    show ‖τ⁻¹‖ ≤ τ⁻¹
+    rw [Real.norm_of_nonneg (inv_nonneg.2 hτ.le)]
+  have key : ∀ (w : ℝ → ℝ) (Wb : ℝ), Continuous w → 0 ≤ Wb →
+      (∀ u ∈ Icc (0:ℝ) τ, ‖w u‖ ≤ Wb) → ∀ (N : ℕ) (Q : Phase → Phase → ℝ),
+      (∀ z z', Q z z' = charge N * ∫ u in Icc (0:ℝ) τ,
+        w u * centredScore f K (t + u) (φ (t + u) t z) (φ (t + u) t z')) →
+      (Measurable (Function.uncurry Q) ∧ (∀ z z', Q z z' = Q z' z) ∧
+        ∀ z, Integrable (Q z) (markLaw f t) ∧ (∫ z', Q z z' ∂markLaw f t) = 0) := by
+    intro w Wb hw hWb0 hwb N Q hQ
+    refine ⟨?_, ?_, fun z => ?_⟩
+    · have hU : Function.uncurry Q = fun p : Phase × Phase => charge N *
+          ∫ u in Icc (0:ℝ) τ, w u * centredScore f K (t + u) (φ (t + u) t p.1) (φ (t + u) t p.2) :=
+        funext fun p => hQ p.1 p.2
+      rw [hU]
+      exact (tp_prim_measurable hf hK hodd hBb hB0 hflow hτ htW hcov hw).const_mul _
+    · intro z z'
+      rw [hQ, hQ]
+      congr 1
+      apply setIntegral_congr_fun measurableSet_Icc
+      intro u hu
+      have hs : t + u ∈ paddedWindow T pad := hcov ⟨by linarith [hu.1], by linarith [hu.2]⟩
+      beta_reduce
+      rw [tp_centredScore_symm hf hodd hs (φ (t + u) t z) (φ (t + u) t z')]
+    · have hQz : Q z = fun z' => charge N * ∫ u in Icc (0:ℝ) τ,
+          w u * centredScore f K (t + u) (φ (t + u) t z) (φ (t + u) t z') :=
+        funext fun z' => hQ z z'
+      have h := tp_prim_int_centred hf hK hodd hKb' hflow hτ htW hcov hmapt hw hWb0 hwb z
+      simp only [hQz]
+      refine ⟨h.1.const_mul _, ?_⟩
+      rw [integral_const_mul, h.2, mul_zero]
+  refine ⟨?_, ?_⟩
+  · intro Q hQ
+    rcases hQ with rfl | hQ
+    · exact key (fun u => 1 - u / τ) 1 (by fun_prop) zero_le_one hb1 N _ (fun z z' => rfl)
+    · rcases hQ with rfl
+      exact key (fun _ => τ⁻¹) τ⁻¹ continuous_const (inv_nonneg.2 hτ.le) hbB N _
+        (fun z z' => rfl)
+  · intro z z'
+    have hd := (tp_prim_deriv hf hK hodd hBb hB0 hflow hτ htW hcov z z').const_mul (charge N)
+    unfold primitiveP primitiveB
+    convert hd using 1
+    ring
 
 /-- A02: co-moving visit estimate (no bound on absolute initial speeds).
 The proof is uniform on padded short intervals. -/
