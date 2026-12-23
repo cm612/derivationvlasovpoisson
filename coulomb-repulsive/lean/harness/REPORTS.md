@@ -118,3 +118,20 @@ Verification at pinned Lean 4.37.0/Mathlib v4.37.0: `lake build RepulsiveChaos.I
 'RepulsiveChaos.pair_glz' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 P4 was checked wrapper already. Next P2 measurable logarithmic row omissions; P3, P5, Coarea V1–V2 then F §§11–13. No F Lean work.
+
+## 2026-12-23 — D proof P2 READY
+Completed `RepulsiveChaos.omit_rows` with unchanged statement; `Infra/Product/P2.lean` contains independent proof. At each dyadic level maximize neighbour union surplus over the finite centre sets. Every retained row then has bounded threshold-neighbour cardinality and the removed union is small. For any fixed disjoint targets/centres, sum over target-to-centre assignments using checked generic `CoulombCutoff.pi_event_le`; binomial bound and union over cardinalities of centre sets give simultaneous surplus tail. Aggregate dyadic levels and choose the first valid subset using measurable Nat.find; no conditioning on adaptively chosen centres. Constants explicit, works for N≥2.
+Pinned verification `lake build RepulsiveChaos.Infra.Product` succeeds 6458 jobs; four unrelated OPEN declarations (P3 and P5). `lake env lean /tmp/p2-axioms.lean` succeeds:
+```
+'RepulsiveChaos.omissionNeighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_level_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_prescribed_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_fixed_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_union_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omissionNeighbours_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_level_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omission_dyadic_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omit_rows_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.omit_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Next P3; no Part F Lean declarations. 

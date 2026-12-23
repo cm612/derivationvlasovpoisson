@@ -2,6 +2,7 @@ module
 
 public import RepulsiveChaos.Setting.Basic
 public import RepulsiveChaos.Infra.Product.P1
+public import RepulsiveChaos.Infra.Product.P2
 public import CoulombCutoff.Infra.Probability.Undecouple
 
 @[expose] public section
@@ -51,7 +52,7 @@ theorem omit_rows {α : Type u} [MeasurableSpace α] (θ A B : ℝ) (k : ℕ)
           ((removed Z).card : ℝ) ≤ C * (N : ℝ)^θ * logScale N ^ K ∧
           ∀ i, (∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ j ∉ removed Z), U (Z i) (Z j))
             ≤ C * logScale N ^ K := by
-  sorry
+  exact omit_rows_proof θ A B k hθ hA hB
 
 /-- P3: two-time conditional joint spatial mass (transport from S2/referenceFlow_exists).
     The fixed marked path is arbitrary, not bounded in absolute speed. -/
