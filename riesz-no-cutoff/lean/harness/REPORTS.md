@@ -143,7 +143,8 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 
 ### Smoothness-correction review (six orders)
 
-- open — 1: restrict `exists_baseProfile` and `exists_strongProfile` to `1 < α ≤ 2`, derive the base example from the strong one, and record D2 in `DEVLOG.md`.
+- done — 1a: `exists_baseProfile`, `exists_strongProfile` and `exists_flatProfile` are restricted to `1 < α ≤ 2`; the base example is derived from the strong one, and D2 is recorded in `DEVLOG.md` (`d6343cbee7b0eb804b120704dd3c10b9c4c2f49a`).
+- open — 1b: the strong profile existence example itself remains an unproved node.
 - open — 2: state `exists_isLinearisedPropagator` on an interval with `ContinuousOn`, and add norm-continuity of `T_t` on `[0,T+1]`.
 - open — 3: replace the adjoint hypothesis by the two Schur bounds; keep the HS version separately, and re-audit `T_t`, `b_s`, `J_t` for invalid HS assumptions.
 - done — 4, B01: the covariance is on `centredL2`, and `CountableCentredBasis` includes orthonormality and density, accepted by the reviewer (`adba151df4342fbcdb75bb223f280ec15c606727`, `d0384e0c13ed1c2bc0ae559590987e384b468a35`).
@@ -159,7 +160,7 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 - open — B03.2: the residual needs a jointly continuous bounded representative `ψ t =ᵐ U_t^*φ_t` for each `t`, plus the separate existence node.
 - open — B03.3: `exists_continuousLimitModel` needs the theorem's full profile and exponent hypotheses.
 - open — B03.4 and global order 5: remove `spectral` from `LinearisedData`, pass resolutions separately, add the HS/positivity existence node, and quantify over every `D`, `W`, basis and limit model.
-- open — B03.5: add `ContDiff ℝ 1 (timeDerivOn T toFun t)` for every admissible process test.
+- done — B03.5: added `contDiff_time_deriv : ContDiff ℝ 1 (timeDerivOn T toFun t)` for every admissible process test (`4550ca8511ab5131ce4ed81c09284674f5613ec2`).
 - done — Every current file containing `sorry` has been re-read for missing hypotheses and underspecified chosen objects; the result is the per-file audit below. Corrections themselves remain open as listed.
 - open — Delegate or prove `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, and `exists_countableCentredBasis`.
 
@@ -167,15 +168,16 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 
 - done — The residuals, `ℝ≥0∞` suprema and integrability conditions were checked in the review; the scale formulas and backward operator equation require no algebraic correction.
 - open — B09.1: replace `PredictionData`/`Classical.choice` by the explicit `Q_l` curl, independent characteristics, explicit integral update, recursive background updates and tested-particle updates; prove initial value, measurability and omission. Independent audit also proved that the current `PredictionData` is contradictory at `N=1` (`left_omission` forces two distinct initial configurations to coincide), and that no family with `r>0` can be defined at `N=0`; both Lean probes elaborated successfully.
-- open — B09.2: state `lemma_sign` with an `n₀` threshold and all `n ≥ n₀`; document that applications of the switch estimate must first cut off velocities.
-- open — B08.1: add `sc.d ≤ 2 - α` to `lemma_mid`.
+- open — B09.2a: state `lemma_sign` with an `n₀` threshold and all `n ≥ n₀`.
+- done — B09.2b: documented that applications of the switch estimate must first cut off velocities (`4550ca8511ab5131ce4ed81c09284674f5613ec2`).
+- done — B08.1: added `sc.d ≤ 2 - α` to `lemma_mid` (`9afecbdef662bc2e02968caa926d571170e28b02`).
 - open — B08.2: make the scale parameter range over a compact shell-exponent interval, with one uniform margin and constants, and `σ`, `C_η`, `N₀` independent of that parameter.
 - open — B08.3: prove the relations for the explicit `eq:scales`/`eq:midtable` rows and affine interpolants, not merely `Nonempty MidScaleData`.
 - open — B07: require a jointly continuous phase-`C¹` `Pkernel` with bounded derivatives, differentiability in `s`, symmetry and separate centring; quantify over all such data.
 - open — B05.1: locality must give equality only for `r ∈ [0,s]`, plus equality of transport residuals on collision-free configurations.
 - open — B05.2: require the symbol and its phase derivatives to be jointly continuous on `[0,T+1] × Phase`.
-- open — B05.3: weaken the subcritical correction regularity from joint `C^∞` to `ContDiffOn ℝ 1`.
-- open — B05.4: document the time cutoff after `T` for lags leaving the profile interval.
+- done — B05.3: weakened the subcritical correction regularity from joint `C^∞` to `ContDiffOn ℝ 1` (`4550ca8511ab5131ce4ed81c09284674f5613ec2`).
+- done — B05.4: documented the time cutoff after `T` for lags leaving the profile interval (`4550ca8511ab5131ce4ed81c09284674f5613ec2`).
 - open — B06/global order 5: `lemma_schatten` must quantify over every `D : LinearisedPropagatorData α T f`, rather than use `chosenLinearisedPropagatorData`.
 - open — Delegate or prove the explicit B08 scale table and the explicit B09 prediction lemmas.
 
@@ -183,16 +185,16 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 
 - done — B10 is accepted with its exact hypotheses and conclusions (`e86740748939b7e78165ff100a1b4e3fdc3f5217`).
 - open — B11.1: repair `continuous_zeroEmpiricalPath` with flow and collision-free hypotheses and a null-set default, using ONE common field-component lemma shared with B03; pass `hS` through the path and conclusion.
-- open — B11.2: restrict `exists_flatProfile` to `α ≤ 2`.
+- done — B11.2: restricted `exists_flatProfile` to `α ≤ 2` (`d6343cbee7b0eb804b120704dd3c10b9c4c2f49a`).
 - open — B11.3: quantify `corollary_zero_*` over all linearised data, centred bases and continuous modifications.
 - open — B11.4: prove each `zeroTVError ≤ 1` and `BddAbove`, or replace `zeroTVSupremum` by an `ℝ≥0∞` supremum.
 - done — Stopped before B12: no B12–B19 statement file or commit was produced after this order (`a57d4538378ded33d9ed221f5ec8da75dd2871de`).
 
 ### Per-file open-node audit
 
-Each row covers every current file containing `sorry` (53 nodes in total). “Open” is the required action, not a new statement acceptance judgment.
+Each row covers every current file containing `sorry` (52 nodes in total). “Open” is the required action, not a new statement acceptance judgment.
 
-- open — `Setting/Profile` (2): profile existence proofs and their `α≤2` range; non-vacuity must be proved from the strong example.
+- open — `Setting/Profile` (1): the strong profile existence proof remains; the base example is now derived from it, and both ranges are `α≤2` (`d6343cb`).
 - open — `Setting/ParticleFlow` (1): global flow existence; interface and collision-nullity support are accepted.
 - open — `Setting/Empirical` (1): pair second-moment identity; boundedness, measurability, symmetry and separate centring are present.
 - open — `Infra/Schatten` (3): basis independence and the two integral-operator bridges; the adjoint bridge needs the Schur formulation before use.
@@ -220,3 +222,9 @@ No new statement batch will be submitted before the open review corrections are 
 - `m2` exhausted its step budget without a solution; it was not stopped by the coordinator. Its `probe_sign.lean` was checked locally with `lake env lean ../../.ultramath/smy0ehgst/m2/probe_sign.lean` and elaborated: there is no `SignBlock 0` or `SignBlock 1`, and no `(N : ℕ) → Fin r → SignBlock N` family for `r>0`.
 - `m1`'s `check_sign.lean` was checked locally with `lake env lean ../../.ultramath/smy0ehgst/m1/check_sign.lean` and elaborated: `PredictionData.initial` and `left_omission` imply `False` at `N=1`. This independently confirms that the B09 data structure and all-`N` block quantification require correction, beyond the review's explicit-recursion order.
 - done — The additional B09 findings are incorporated above; they remain `open` for correction. Both audit directions subsequently exhausted their step budgets without formal submissions (`smy0ehgst` is `exhausted`); neither member was stopped by the coordinator, and no solution was accepted.
+
+### Review corrections integrated
+
+- done — Merged `d6343cb` (profile ranges and D2), `9afecbd` (B08.1), and `4550ca8` (B03.5, B05.3–4 and B09.2b) into `team-b/main`; the corresponding entries above are marked done individually.
+- done — After those merges, `lake build RieszChaos` succeeded again (6853 jobs). The only warnings are the remaining intentional Phase-2 `sorry` declarations, now 52 direct nodes.
+- open — All other corrections retain their previous status; no B12–B19 work was started.
