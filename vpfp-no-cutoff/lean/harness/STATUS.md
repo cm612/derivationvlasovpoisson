@@ -15,7 +15,7 @@
 | Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
 | Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |
 | Girsanov G9, G11 | `girsanov_klDiv`: entropy of the comparison paths `≤ ½ E∫∑|δ_i|²` (`T ≠ 0`); `compPaths_eq_of_sol`: they agree with the true particles up to `τ_i` | `Infra/Girsanov/Main.lean` | PROVED, standard axioms |
-| Girsanov G10 | general initial law with finite entropy: route by the density `(dμ/df^N)(X_0)` of the reference path laws, no disintegration | plan `harness/blueprint/GIRSANOV.md` | in progress |
+| Girsanov G10 | `girsanov_klDiv_entropy`: general initial law, entropy `≤ H(μ | f^{⊗N}) + ½ E∫∑|δ_i|²` | `Infra/Girsanov/Entropy.lean` | PROVED, standard axioms: the Girsanov block is complete |
 | Dynkin D4 | Brownian maximal bound (`wiener_osc_tail_uniform`, `wiener_osc_moment`) | `Infra/Wiener/MaxBound.lean` | PROVED, standard axioms |
 | `prop:weights`, `eq:dual` | hierarchy before the first exit | plan `harness/blueprint/HIERARCHY.md` | planned, corrections being entered |
 | A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral and `angular_holds : AngularStatement` PROVED, standard axioms |
@@ -24,3 +24,4 @@
 | Limit equation, group G (kernel) | the explicit kinetic Gaussian kernel: positivity, mass one, factorisation, weighted moments uniform in `τ ≤ 1` | `Limit/Gauss.lean` | PROVED, standard axioms |
 | Limit equation, groups G (operators), D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
 | Hierarchy E1 | `pow_increment_le`: chain inequality for `a^p ϖ` when `a` has downward jumps | `Hierarchy/PowIncrement.lean` | PROVED, standard axioms |
+| End of Part C | comparison, centred force, transfer, forward equation, occupation: plans `harness/blueprint/{ENDGAME,FORWARD}.md`, reviewed and corrected | | to be proved |

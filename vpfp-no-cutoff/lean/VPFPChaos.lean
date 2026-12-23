@@ -15,6 +15,7 @@ public import VPFPChaos.Infra.Entropy.Density
 public import VPFPChaos.Infra.Entropy.DonskerVaradhan
 public import VPFPChaos.Infra.Entropy.Gibbs
 public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
+public import VPFPChaos.Infra.Girsanov.Entropy
 public import VPFPChaos.Infra.Girsanov.Freeze
 public import VPFPChaos.Infra.Girsanov.Gauss
 public import VPFPChaos.Infra.Girsanov.Interp

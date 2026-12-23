@@ -765,6 +765,24 @@ noncomputable def solAt (I : Interaction) {N : ℕ} (w : Fin N → C(ℝ≥0, Po
 ```
 
 ```lean
+/-- **Structural properties of the stop** needed by the comparison paths of ENDGAME (gap G-E1; all are properties of the construction of `stop_in_original_variables`, no new estimate).
+With `ζ' (z_0, e, w) = ζ ((z_0, w), e)` (the sample space `Samp (Config N × ℝ) N` of DYNKIN):
+(v) `ζ'` is a stopping time of `filt` (so that `τ_i` and the comparison drift `δ_i` are progressive);
+(vi) `ζ'` is invariant under relabelling `(z_0 ∘ σ, e, w ∘ σ)` (exchangeability of the comparison paths);
+(vii) `solAt(t ∧ ζ)` is `ℱ_t`-measurable (adapted; `regProcess_eq_solOf` identifies it with the adapted regularised process up to `ζ`);
+(viii) for **every** sample point: `ζ = 0 ∨ ζ = ⊤ ∨ ζ < lifetime` (`ζ = 0` when the datum is bad: `w(0) ≠ 0`, `z_0` a collision, or `¬Good` at time `0`; otherwise `ζ` is the first exit time at which the configuration is `r_*`-separated, so by `lt_lifetime_of_sep` the solution exists beyond `ζ`).
+Everywhere, not almost everywhere: `Z(t ∧ ζ)` must be continuous for every `p` so that `IsProg`/`IsStopTime` for the comparison hold pointwise. -/
+def StopExtras (I : Interaction) {N : ℕ} (ζ : (Config N × (Fin N → C(ℝ≥0, Pos))) × ℝ → ℝ≥0∞) : Prop :=
+  IsStopTime (fun p : Samp (Config N × ℝ) N => ζ ((p.1.1, p.2), p.1.2)) ∧
+  (∀ (σ : Equiv.Perm (Fin N)) (p : Samp (Config N × ℝ) N),
+    ζ (((fun i => p.1.1 (σ i)), fun i => p.2 (σ i)), p.1.2) = ζ ((p.1.1, p.2), p.1.2)) ∧
+  (∀ t : ℝ≥0, Measurable[filt t] (fun p : Samp (Config N × ℝ) N =>
+    solAt I p.2 p.1.1 (min (t : ℝ≥0∞) (ζ ((p.1.1, p.2), p.1.2))).toNNReal)) ∧
+  (∀ ω : (Config N × (Fin N → C(ℝ≥0, Pos))) × ℝ, ζ ω = 0 ∨ ζ ω = ⊤ ∨ ζ ω < lifetime I ω.1.2 ω.1.1)
+
+```
+
+```lean
 /-- **The stop in the original variables** (the interface used by `OccupationPart` and by the comparison paths of ENDGAME).
 For the data class of the theorem (`∀ I α Mα Λ`) there are `T, C, A, M, l_0, κ, C_0` such that for every initial density and every `N ≥ 3` there is a **measurable** stop
 `ζ(z_0, w, e)` with: (i) `ζ ≤ lifetime`; (ii) `P(ζ ≤ T) ≤ C q_N`; (iii) before `ζ` the configuration is `Good` (original variables, `B_0 = 0`); (iv) **the dual bound for the original
@@ -773,11 +791,12 @@ Construction: `ζ := ζ_1 ∧ clock` computed from the *regularised* process wit
 set `ζ := 0` on the null set `{∃ i, w_i(0) ≠ 0}`) and with `B_0 = 0`; `ζ_1` is invariant under the frame change (`Good` uses `V'-B_0`, `Disc` and `Good` are translation invariant), so
 `ζ` has the law of the `ζ` of `exit_total` for the marked process; (i) is `z1_le_lifetime` and `lifetime_theta` (for *every* `(z_0, w)` with `w(0) = 0`, from `lt_lifetime_of_sep` in `Infra/ODE/Measurability`);
 (ii) is `exit_total` and `totalExit_eq` after `ρ_0 → ∞` (monotone convergence; on the torus the ball restriction is void for `ρ_0 ≥ 2`; `ν(univ) → 1`);
-(iv) is `dual_relabel` for each `ρ_0`, then monotone convergence in `ρ_0` (`Ynorm` bounds are uniform in `ρ_0`, `prop_weights`). For `N < N_0` take `ζ = 0` (then (ii) holds with `C ≥ 1/q_3` and (iv) is trivial). -/
+(iv) is `dual_relabel` for each `ρ_0`, then monotone convergence in `ρ_0` (`Ynorm` bounds are uniform in `ρ_0`, `prop_weights`). For `N < N_0` take `ζ = 0` (then (ii) holds with `C ≥ 1/q_3` and (iv) is trivial).
+**Added after ENDGAME (gap G-E1)**: `StopExtras` (stopping time, relabelling invariance, adaptedness of `solAt(t ∧ ζ)`, `ζ = 0 ∨ ⊤ ∨ < lifetime` everywhere). Two further consequences, `FluxBound` and `DynkinPair`, are stated with their definitions in ENDGAME.md (E0) because they use `fluxTerm`, `IsC3b`: see section T5 of STOPS.md. -/
 theorem stop_in_original_variables (hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) :
     ∃ (T : ℝ≥0) (C A M l0 κ C0 : ℝ), 0 < T ∧ ∀ fIn : Phase → ℝ, IsInitialDensity I.geom α Mα Λ fIn →
       ∀ W : Measure C(ℝ≥0, Pos), IsWienerMeasure W → ∀ N : ℕ, 3 ≤ N → ∃ ζ : (Config N × (Fin N → C(ℝ≥0, Pos))) × ℝ → ℝ≥0∞,
-        Measurable ζ ∧ (∀ ω, ζ ω ≤ lifetime I ω.1.2 ω.1.1) ∧
+        Measurable ζ ∧ StopExtras I ζ ∧ (∀ ω, ζ ω ≤ lifetime I ω.1.2 ω.1.1) ∧
         (((Measure.pi fun _ : Fin N => initialMeasure fIn).prod (Measure.pi fun _ : Fin N => W)).prod
           (ProbabilityTheory.expMeasure 1)) {ω | ζ ω ≤ (T : ℝ≥0∞)} ≤ ENNReal.ofReal (C * failureRate I N) ∧
         (∀ (ω : (Config N × (Fin N → C(ℝ≥0, Pos))) × ℝ) (t : ℝ≥0) (h : (t : ℝ≥0∞) < lifetime I ω.1.2 ω.1.1), (t : ℝ≥0∞) < ζ ω →
@@ -798,6 +817,44 @@ Everything is then a measurable function of `(z_0,w,e)` *everywhere*: `regSol` i
 (3) *(i):* `z1_le_lifetime` holds for all `(z_0,w)` with `w(0) = 0` (`lt_lifetime_of_sep`, `Infra/ODE/Measurability`, deterministic) and `lifetime_theta`. (4) *(ii):* `totalExit_eq` for each `ρ_0` and `exit_total`: `P_{ρ_0}(ζ ≤ T) ≤ Cq_N`; the unrestricted law differs from the `ρ_0`-restricted one on `{max|x_i| > ρ_0}`, mass `→ 0` as `ρ_0 → ∞` (torus: for `ρ_0 ≥ 2` the cell lies in the ball, no restriction); monotone convergence.
 (5) *(iii):* definition of `ζ_1`. (6) *(iv):* `dual_relabel` for each `ρ_0` (`hY` from `prop_weights`, uniform in `ρ_0`), then monotone convergence in `ρ_0` on the left side (nonnegative integrand); the right side does not depend on `ρ_0`. For `N < N_0` set `ζ ≡ 0`. ∎
 *Why this is needed:* `OccupationPart` asks for `ζ` measurable on the original sample space with `ζ ≤ lifetime`, `P(ζ ≤ T) ≤ Cq_N`: items (i)-(ii) with the `T` of the theorem; ENDGAME uses (iii)-(iv) for the comparison paths (valid up to `ζ`).
+
+### T5. The flux and the pair Dynkin formula for the original process (added after ENDGAME; gaps G-E2, G-E3; 60-100 lines each)
+
+ENDGAME (comparison, companion note) uses, besides (i)-(iv) and `StopExtras`, two more consequences of the construction. They are **stated in ENDGAME.md E0** (`FluxBound`, `DynkinPair`; definitions of `fluxTerm`, `gradV`, `IsC3b`); they belong to this blueprint for their proofs. Corrected form (orchestrator, review of ENDGAME): the absolute value is **outside** the expectation, because `prop_weights` bounds the signed conditional average `J`, and `ψ` must be `IsC3b`.
+
+```lean
+/-- **The flux bound for the original process** (the analogue of `DualBound` for the second conclusion of `prop_weights`, `LpW (Jflux) ≤ C_A C_0^{k+1}`, relabelled and transported like `stop_in_original_variables` (iv); gap G-E2). `prop_weights` bounds the *signed conditional average* `J`,
+so the absolute value is **outside** the expectation: for `ψ` of class `C³_b` (`IsC3b`; for arbitrary `ψ` the Bochner integral below would be a default value) and shift invariant,
+`|E[1_{t<ζ} fluxTerm(ψ)]| ≤ C_F (∫_{𝒜_2} |∇_vψ|^{p'} w_2^{-1/(p-1)})^{1/p'}`. On `{t < ζ}` the configuration is `Good`, so `fluxTerm` is bounded by `C(A) ‖∇_vψ‖_∞` and the Bochner integral is a genuine integral (measurability from `adapted`). -/
+def FluxBound (I : Interaction) (N : ℕ) (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (T : ℝ≥0) (c : StopConsts) (ζ : Sp N → ℝ≥0∞) : Prop :=
+  ∀ (ι : Fin 2 → Fin N), Function.Injective ι → ∀ t : ℝ≥0, t ≤ T → ∀ (ψ : (Fin 2 → Phase) → ℝ) (K : ℝ), IsC3b ψ K → (∀ a b z, ψ (shift a b z) = ψ z) →
+    ENNReal.ofReal |∫ p, (if (t : ℝ≥0∞) < ζ p then fluxTerm I N ι ψ (solAt I p.2 p.1.1 t) else 0) ∂(PP fIn N W)|
+      ≤ ENNReal.ofReal c.CF * (∫⁻ z in Aset I.ε I.geom N c.A 2, ENNReal.ofReal (gradV ψ z) ^ (256 / 255 : ℝ) *
+          ENNReal.ofReal (wk I N (by norm_num : 0 < 2) c.l0 c.κ t z) ^ (-(1 / 255 : ℝ))) ^ (255 / 256 : ℝ)
+
+```
+
+```lean
+/-- **Dynkin's formula for a pair, stopped at `ζ`, for the original process** (the original-variable form of `hier_stopped_ineq`; gap G-E3). For `ψ ≥ 0` of class `C³_b` on two labels and `φ ≥ 0`:
+`(1/2) E ∫_0^{T∧ζ} φ(Z_ι) du ≤ E[1_{0<ζ} ψ(Z_ι(0))] + ∫_0^T E[1_{u<ζ} (𝒢^{int}ψ + φ/2)_+(Z_ι(u))] du + ∫_0^T |E[1_{u<ζ} fluxTerm(ψ)(Z(u))]| du`,
+where `𝒢^{int}ψ = genK σ ψ z (intForce z)`. The signed flux average (`J` of `prop_weights`) is taken **before** the absolute value, as in `FluxBound` and in the companion ("pair the signed external drift"). Proof: `dynkin_killed` (D8) for the regularised original process (`stoppedSys_of_regProcess`, `IsRegProcess`; killing rate `W_N ≥ W_2 ≥ 0`, dropped since `ψ ≥ 0`), `1_{u<ζ} = 1_{u<ζ_1}1_{A_u<e}` and the average over `e` (`clock_survival`),
+exchangeability to reduce the `N`-label generator to the pair `ι` (`genK_eq_configGen`, splitting `b = b⁰ + ext` as in `hier_weak_ineq`); `ψ(Z_{T∧ζ}) ≥ 0` is dropped. -/
+def DynkinPair (I : Interaction) (N : ℕ) (fIn : Phase → ℝ) (W : Measure C(ℝ≥0, Pos)) (T : ℝ≥0) (ζ : Sp N → ℝ≥0∞) : Prop :=
+  ∀ (ι : Fin 2 → Fin N), Function.Injective ι → ∀ (ψ : (Fin 2 → Phase) → ℝ) (K : ℝ), IsC3b ψ K → (∀ z, 0 ≤ ψ z) →
+    ∀ φ : (Fin 2 → Phase) → ℝ, Measurable φ → (∀ z, 0 ≤ φ z) →
+      (1 / 2 : ℝ≥0∞) * ∫⁻ p, (∫⁻ u in Icc (0 : ℝ) T, (if (u.toNNReal : ℝ≥0∞) < ζ p then
+          ENNReal.ofReal (φ (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l))) else 0)) ∂(PP fIn N W)
+        ≤ (∫⁻ p, (if 0 < ζ p then ENNReal.ofReal (ψ (fun l => solAt I p.2 p.1.1 0 (ι l))) else 0) ∂(PP fIn N W))
+          + ∫⁻ u in Icc (0 : ℝ) T, (∫⁻ p, (if (u.toNNReal : ℝ≥0∞) < ζ p then
+              ENNReal.ofReal (max (genK I.σ ψ (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l))
+                (intForce I N (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l))) + φ (fun l => solAt I p.2 p.1.1 u.toNNReal (ι l)) / 2) 0)
+              else 0) ∂(PP fIn N W)
+            + ENNReal.ofReal |∫ p, (if (u.toNNReal : ℝ≥0∞) < ζ p then fluxTerm I N ι ψ (solAt I p.2 p.1.1 u.toNNReal) else 0) ∂(PP fIn N W)|)
+
+```
+
+*Proof of `FluxBound`.* `dual_relabel`-type transport of the second conclusion of `prop_weights` (`LpW (Jflux) ≤ C_A C_0^{k+1}` for `k = 2`, `J` the conditional average of the external drift pairing `⟨K(x_{ι m} - x_l), ∇_{v_m}ψ⟩` given the pair): relabelling (exchangeability of the datum), the frame change `θ` (the pair term depends on `x_{ιm} - x_l` and `∇_vψ`, shift invariant), monotone convergence in `ρ_0`. Size 60-90 lines.
+*Proof of `DynkinPair`.* `hier_stopped_ineq` for `k = 2` in the regularised variables (`dynkin_killed` with rate `W_N ≥ W_2 ≥ 0` dropped since `ψ ≥ 0`), transported to the original process by `regProcess_eq_solOf` and `ρ_0 → ∞`; the flux term is the average of the signed external drift (`fluxTerm`), its absolute value taken after the expectation; `ψ(Z_{T∧ζ}) ≥ 0` dropped. Size 60-100 lines.
 
 ## 8. `RepulsionNoExplosionPart` (group E)
 
@@ -896,3 +953,8 @@ To confirm when proving: `Metric.lipschitz_infDist_pt`, a one-sided-minimum deri
 3. `energy_exit_prob`: hypothesis `z0 ∈ collisionFree`. Without it the statement is false: `g` has a default value at a collision, so the right side tends to `0` as `E → ∞` and the left side is `1`. In the proof, use the closed set `{ψ ≥ E}` with the continuous `ψ`, not `{h ≥ E}`, which need not be closed at collisions.
 4. `stop_in_original_variables` (iv): `h` must also be invariant under a common shift of the velocities, since the marked process has velocities `V + B_0` and the dual bound is averaged over `B_0`. The uses (distances, relative velocities) satisfy this. `dual_relabel` keeps position translations only (same `B_0` in all frames).
 5. `T` in `stop_in_original_variables`: replace the `T` of `prop_weights` by `min(T, log 2/κ)` to have `hT`.
+
+### 11b. Corrections entered after the review of ENDGAME
+
+6. `stop_in_original_variables` now has `StopExtras` (stopping time of `filt`, relabelling invariance, adaptedness of `solAt(t ∧ ζ)`, and `ζ = 0 ∨ ζ = ⊤ ∨ ζ < lifetime` for **every** sample point) as an extra conclusion (gap G-E1; compiled in `Stops.lean`).
+7. New section T5: `FluxBound` and `DynkinPair` for the original process, with the signed flux inside the absolute value (gaps G-E2, G-E3).
