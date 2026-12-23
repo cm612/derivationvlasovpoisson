@@ -181,8 +181,8 @@ theorem isProg_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Meas
 average over `[t_{m-1}, t_m]` is `filt (t_m)`-measurable as a function of the path (Fubini for the
 clamped integrand, which is `filt (t_m)`-measurable because the integration domain ends at
 `t_m`). -/
-theorem measurable_winAvg_filt (T : ℝ≥0) (n : ℕ) {δ : ℝ≥0 → Samp U N → ℝ} (hδ : IsProg δ)
-    (m : ℕ) :
+theorem measurable_winAvg_filt [CompleteSpace E] [SecondCountableTopology E] (T : ℝ≥0) (n : ℕ)
+    {δ : ℝ≥0 → Samp U N → E} (hδ : IsProg δ) (m : ℕ) :
     Measurable[filt (mesh 0 T n m)] (fun p : Samp U N => winAvg T n (fun u : ℝ => δ u.toNNReal p) m) := by
   rcases eq_or_ne m 0 with rfl | hm
   · have hzero : (fun p : Samp U N => winAvg T n (fun u : ℝ => δ u.toNNReal p) 0) = fun _ => 0 := by
@@ -215,7 +215,7 @@ theorem measurable_winAvg_filt (T : ℝ≥0) (n : ℕ) {δ : ℝ≥0 → Samp U 
       hcl.prodMk measurable_fst
     have hF : Measurable[(filt b).prod (inferInstance : MeasurableSpace ℝ)]
         (fun x : Samp U N × ℝ => δ (c x.2) x.1) := hδb.comp hΦ
-    let Gp : Samp U N × ℝ → ℝ := (Prod.snd ⁻¹' Set.Ioc a' b').indicator
+    let Gp : Samp U N × ℝ → E := (Prod.snd ⁻¹' Set.Ioc a' b').indicator
       (fun x : Samp U N × ℝ => δ (c x.2) x.1)
     have hGp : Measurable[(filt b).prod (inferInstance : MeasurableSpace ℝ)] Gp :=
       hF.indicator (measurableSet_Ioc.preimage measurable_snd)

@@ -44,6 +44,11 @@ Conventions: `p = 256`, `p' = 256/255`; `L = log N`; constants `C` depend on `I`
   All other integrals over `ℝ³` or `ℝ^{3k}` in this blueprint are over *transformed* variables (`ℝ³` case, weight in `x_1`) or carried by the cell plus a bounded displacement
   (compact `𝒦` in `muK_density`), hence finite; the LIMIT blueprint works with densities carried by the cell and the periodic extension `perExt`, which has no such problem.
 
+* **`r_*` depends on the sign (added when writing STOPS).** The paper uses `r_* = (NL)^{-1}` and changes it to `(NL²)^{-1}` for `ε = 1` in `rem:rep` only. All
+  HIERARCHY statements are insensitive to the numerical value: it enters through `Good`, `ρ = r_*/2` and `hsupp`; the potential lower bound `g ≥ −c/r − C_geom` with `r > r_*`
+  (cost `2cL` on `𝒰`) is used only for `ε = −1`, for `ε = 1` one has `g ≥ −C_geom`. In the Lean file `rStarE N ε` is used (`Good`, `zeta1`, `muK`, … take `ε` first, `I.ε` in the statements);
+  `rStar N = (NL)^{-1}` is kept for `ε = −1` (and in `Stops/Angular`).
+
 ### Independent groups (for different writers)
 
 * **S** (scales, `Good`, `row_bound`, `isStopTime_zeta1`): needs only D6; independent of everything else.
@@ -132,8 +137,8 @@ def B0eff (G : Geometry) (B0 : Pos) : Pos := if G = .torus then 0 else B0
 (the stops concern the original velocities `V = V' - B_0`): all pairs `r_ij > r_*`,
 `|V_i| < M √L`, `Q_i < A`, and the edges of length `≤ R` form a matching (no particle has two
 neighbours within `R`). It is an open set. -/
-def Good (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) (z : Config N) : Prop :=
-  (∀ i j, i ≠ j → rStar N < rd G (z i).1 (z j).1) ∧
+def Good (ε : ℝ) (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) (z : Config N) : Prop :=
+  (∀ i j, i ≠ j → rStarE N ε < rd G (z i).1 (z j).1) ∧
   (∀ i, ‖(z i).2 - B0eff G B0‖ < M * Real.sqrt (Lg N)) ∧
   (∀ i, Qi G N z i < A) ∧
   (∀ i j j', j ≠ i → j' ≠ i → j ≠ j' →
@@ -155,8 +160,8 @@ theorem rd_continuous (G : Geometry) : Continuous fun q : Pos × Pos => rd G q.1
 ```
 
 ```lean
-theorem good_isOpen (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) :
-    IsOpen {z : Config N | Good G N M A B0 z} := by sorry
+theorem good_isOpen (ε : ℝ) (G : Geometry) (N : ℕ) (M A : ℝ) (B0 : Pos) :
+    IsOpen {z : Config N | Good ε G N M A B0 z} := by sorry
 ```
 
 ```lean
@@ -172,7 +177,7 @@ theorem disc_isClosed (G : Geometry) (N : ℕ) (A0 : ℝ) : IsClosed {z : Config
 ```lean
 /-- **eq:row** (paper L367-369): on `Good`, `∑_{j ≠ i, r_ij ≥ R} U_ij ≤ 1 + A` (`1/r ≤ Q(r)` for `D² ≤ r ≤ 1`, `R ≥ D²`,
 terms with `r > 1` are at most `1/N` each; on the torus `r ≤ √3/2 < 1`). -/
-theorem row_bound (G : Geometry) {N : ℕ} {M A : ℝ} {B0 : Pos} {z : Config N} (hz : Good G N M A B0 z) (i : Fin N) :
+theorem row_bound (ε : ℝ) (G : Geometry) {N : ℕ} {M A : ℝ} {B0 : Pos} {z : Config N} (hz : Good ε G N M A B0 z) (i : Fin N) :
     ∑ j ∈ Finset.univ.erase i, (if Rr N ≤ rd G (z i).1 (z j).1 then Uij G N (z i).1 (z j).1 else 0) ≤ 1 + A := by
   sorry
 ```
@@ -189,7 +194,7 @@ Degenerate: `N = 0` no terms; `A < 0` impossible on `Good` as `Q_i ≥ 0` (then 
 noncomputable def zeta1 (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) (p : Samp (UH N) N) : ℝ≥0∞ :=
   open Classical in
   if Disc G N A0 (Zr 0 p) then 0
-  else ⨅ (t : ℝ≥0) (_ : ¬ Good G N M A p.1.2 (Zr t p)), (t : ℝ≥0∞)
+  else ⨅ (t : ℝ≥0) (_ : ¬ Good ε G N M A p.1.2 (Zr t p)), (t : ℝ≥0∞)
 
 ```
 
@@ -197,7 +202,7 @@ noncomputable def zeta1 (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Confi
 /-- The stop `ζ_1` is a stopping time (D6: the hitting time of the closed set `¬Good(B_0)`, whose section depends measurably
 on the mark `B_0`: `infEDist z (S b)` is lower semicontinuous in `b` for a jointly closed set in a proper space; the initial-discard case is `ℱ_0`-measurable). -/
 theorem isStopTime_zeta1 (hZc : ∀ p, Continuous fun t => Zr t p) (hZa : ∀ t, Measurable[filt t] (Zr t)) :
-    IsStopTime (zeta1 A0 A M I.geom Zr) := by sorry
+    IsStopTime (zeta1 I.ε A0 A M I.geom Zr) := by sorry
 ```
 
 *Proof.* Same as D6, with the mark-dependent closed set `S(u) = (Good(B_0(u)))ᶜ` (jointly closed in `(z, B_0)`: complement of the jointly open set).
@@ -218,7 +223,7 @@ noncomputable def cW (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N
 /-- `A_t = ∫_0^{t ∧ ζ_1} W_N(Z_s) ds`; the clock rings at the first `t` with `A_t ≥ e`. -/
 noncomputable def Aint (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) (t : ℝ≥0) (p : Samp (UH N) N) : ℝ :=
   open Classical in
-  ∫ u in (0 : ℝ)..(t : ℝ), (if live (zeta1 A0 A M G Zr p) u then cW Cs G Zr u.toNNReal p else 0)
+  ∫ u in (0 : ℝ)..(t : ℝ), (if live (zeta1 ε A0 A M G Zr p) u then cW Cs G Zr u.toNNReal p else 0)
 
 ```
 
@@ -265,7 +270,7 @@ noncomputable def nuH (μN : Measure (Config N)) (ρ0 : ℝ) : Measure (UH N) :=
 /-- The first `k` particles of the process, frozen at `ζ_1`. -/
 noncomputable def Zk (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N) {k : ℕ} (hk : k ≤ N) (t : ℝ≥0)
     (p : Samp (UH N) N) : Fin k → Phase :=
-  fun i => Zr (stopT (zeta1 A0 A M G Zr p) t) p (Fin.castLE hk i)
+  fun i => Zr (stopT (zeta1 ε A0 A M G Zr p) t) p (Fin.castLE hk i)
 
 ```
 
@@ -274,7 +279,7 @@ noncomputable def Zk (G : Geometry) (Zr : ℝ≥0 → Samp (UH N) N → Config N
 (clock averaged out, `clock_survival`). -/
 noncomputable def muK (G : Geometry) (ν : Measure (UH N)) (W : Measure C(ℝ≥0, Pos)) (Zr : ℝ≥0 → Samp (UH N) N → Config N)
     {k : ℕ} (hk : k ≤ N) (t : ℝ≥0) : Measure (Fin k → Phase) :=
-  survMeasure ν W (zeta1 A0 A M G Zr) (Zk A0 A M G Zr hk) (Aint A0 A M Cs G Zr) t
+  survMeasure ν W (zeta1 ε A0 A M G Zr) (Zk ε A0 A M G Zr hk) (Aint ε A0 A M Cs G Zr) t
 
 ```
 
@@ -355,9 +360,9 @@ has density `≤ Λ^N vol(B) Lf^{6N}` (`LipschitzWith` image of Lebesgue measure
 theorem muK_density {ρ : ℝ} (hK : RegKernel I ρ Kt) (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
     {Λ : ℝ} {μN : Measure (Config N)} {ρ0 : ℝ} (hμ : μN ≤ ENNReal.ofReal Λ • (volume : Measure (Config N)))
     (hν : ν = nuH I N μN ρ0) {k : ℕ} (hk : k ≤ N) (T : ℝ≥0) :
-    ∃ (Cg : ℝ) (𝒦 : Set (Fin k → Phase)), IsCompact 𝒦 ∧ ∀ t ≤ T, muK A0 A M Cs I.geom ν W Zr hk t ≪ volume ∧
-      ∀ᵐ z, (muK A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z ≤ ENNReal.ofReal Cg ∧
-        (z ∉ 𝒦 → (muK A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z = 0) := by sorry
+    ∃ (Cg : ℝ) (𝒦 : Set (Fin k → Phase)), IsCompact 𝒦 ∧ ∀ t ≤ T, muK I.ε A0 A M Cs I.geom ν W Zr hk t ≪ volume ∧
+      ∀ᵐ z, (muK I.ε A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z ≤ ENNReal.ofReal Cg ∧
+        (z ∉ 𝒦 → (muK I.ε A0 A M Cs I.geom ν W Zr hk t).rnDeriv volume z = 0) := by sorry
 ```
 
 *Proof* (the paper's L483-489).
@@ -378,7 +383,7 @@ torus: unwrapped positions, same bound). So the `N`-point measure is carried by 
 (continuous paths, `{(t,p) : t < ζ_1 p}` measurable as `ζ_1` is measurable) and one applies `Measurable.lintegral_prod_right'`. -/
 theorem muK_measurable_coe {ρ : ℝ} (hK : RegKernel I ρ Kt) (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
     {k : ℕ} (hk : k ≤ N) {s : Set (Fin k → Phase)} (hs : MeasurableSet s) :
-    Measurable fun t : ℝ≥0 => muK A0 A M Cs I.geom ν W Zr hk t s := by sorry
+    Measurable fun t : ℝ≥0 => muK I.ε A0 A M Cs I.geom ν W Zr hk t s := by sorry
 ```
 
 *Proof.* Joint measurability of `(t,p) ↦ 1_{t<ζ_1 p} e^{-A_t p} 1_s(Zk t p)` (continuity of `Zk`, `A` in `t`; `{(t,p): t < ζ_1 p}` is measurable since `ζ_1` is measurable
@@ -404,7 +409,7 @@ noncomputable def initMarg (I : Interaction) (N : ℕ) [NeZero N] (A0 : ℝ) {k 
 theorem muK_zero_le {Kt : Pos → Pos} {A0 A M Cs : ℝ} {ν : Measure (UH N)} {W : Measure C(ℝ≥0, Pos)}
     {Zr : ℝ≥0 → Samp (UH N) N → Config N} (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr)
     (hW : IsWienerMeasure W) {μN : Measure (Config N)} {ρ0 : ℝ} (hν : ν = nuH I N μN ρ0) {k : ℕ} (hk : k ≤ N) :
-    muK A0 A M Cs I.geom ν W Zr hk 0 ≤ initMarg I N A0 hk μN ρ0 := by sorry
+    muK I.ε A0 A M Cs I.geom ν W Zr hk 0 ≤ initMarg I N A0 hk μN ρ0 := by sorry
 ```
 
 ```lean
@@ -444,19 +449,19 @@ Proof: `dynkin_marginal` (D9) for the frame-changed regularised process (`stoppe
 `(1/N) ∑_{j>k} K(X_i - X_j)`; labels `k+1..N` are exchangeable (`ν`, `W^{⊗N}` and `ζ_1`, `A` are invariant under permutations of those
 labels; `Zr` is equivariant) so each `j > k` contributes the same, `= ∫ ⟨K(x_i - y), ∇ψ⟩ dμ^{(k+1)}_u`
 (`integral_survMeasure` for the first `k+1` labels); the clock is averaged out by `clock_survival` (D10). -/
-theorem hier_weak_ineq {ρ : ℝ} (hK : RegKernel I ρ Kt) (hρ : ρ = rStar N / 2)
+theorem hier_weak_ineq {ρ : ℝ} (hK : RegKernel I ρ Kt) (hρ : ρ = rStarE N I.ε / 2)
     (hCs : 0 ≤ Cs) (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr) (hW : IsWienerMeasure W)
     (hsym : ∀ π : Equiv.Perm (Fin N), (∀ i : Fin N, i.val = 0 → π i = i) → ν.map (fun u => (fun i => u.1 (π i), u.2)) = ν)
     {k : ℕ} (hk : k < N) (T : ℝ≥0) {ψ : (Fin k → Phase) → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψ0 : ∀ z, 0 ≤ ψ z) {s t : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T) :
-    ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr hk.le t) ≤ ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr hk.le s)
+    ∫ z, ψ z ∂(muK I.ε A0 A M Cs I.geom ν W Zr hk.le t) ≤ ∫ z, ψ z ∂(muK I.ε A0 A M Cs I.geom ν W Zr hk.le s)
       + ∫ u in (s : ℝ)..(t : ℝ),
-        ((∫ z, (genK I.σ ψ z (intForce I N z) - Wk I.geom N k Cs z * ψ z) ∂(muK A0 A M Cs I.geom ν W Zr hk.le u.toNNReal))
+        ((∫ z, (genK I.σ ψ z (intForce I N z) - Wk I.geom N k Cs z * ψ z) ∂(muK I.ε A0 A M Cs I.geom ν W Zr hk.le u.toNNReal))
           + ((N - k : ℝ) / N) * ∫ zyu : Fin (k + 1) → Phase, ∑ i : Fin k,
               inner ℝ (I.K ((zyu (Fin.castSucc i)).1 - (zyu (Fin.last k)).1))
                 (gradient (fun v => ψ (Function.update (fun j : Fin k => zyu (Fin.castSucc j)) i
                   ((zyu (Fin.castSucc i)).1, v))) (zyu (Fin.castSucc i)).2)
-              ∂(muK A0 A M Cs I.geom ν W Zr (Nat.succ_le_of_lt hk) u.toNNReal)) := by sorry
+              ∂(muK I.ε A0 A M Cs I.geom ν W Zr (Nat.succ_le_of_lt hk) u.toNNReal)) := by sorry
 ```
 
 *Proof.*
@@ -477,13 +482,13 @@ Hypothesis `0 ≤ Cs` is needed (`W_k ≤ W_N` fails for `Cs < 0`: the pair sum 
 ```lean
 /-- **The top level `k = N`** (no external particles, no flux term): the same inequality for `ψ ∈ C_c^∞(Config N)`, `ψ ≥ 0`.
 Proof: `dynkin_marginal` with `ext ≡ 0`, `b = b0 = intForce`, `c' = W_N = c`. -/
-theorem hier_weak_ineq_top {ρ : ℝ} (hK : RegKernel I ρ Kt) (hρ : ρ = rStar N / 2) (hCs : 0 ≤ Cs)
+theorem hier_weak_ineq_top {ρ : ℝ} (hK : RegKernel I ρ Kt) (hρ : ρ = rStarE N I.ε / 2) (hCs : 0 ≤ Cs)
     (hZ : IsRegProcess Kt (fun u : UH N => u.1) I.σ ν W Zr) (hW : IsWienerMeasure W)
     (T : ℝ≥0) {ψ : Config N → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψ0 : ∀ z, 0 ≤ ψ z) {s t : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T) :
-    ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr (le_refl N) t) ≤ ∫ z, ψ z ∂(muK A0 A M Cs I.geom ν W Zr (le_refl N) s)
+    ∫ z, ψ z ∂(muK I.ε A0 A M Cs I.geom ν W Zr (le_refl N) t) ≤ ∫ z, ψ z ∂(muK I.ε A0 A M Cs I.geom ν W Zr (le_refl N) s)
       + ∫ u in (s : ℝ)..(t : ℝ),
-        ∫ z, (genK I.σ ψ z (intForce I N z) - Wk I.geom N N Cs z * ψ z) ∂(muK A0 A M Cs I.geom ν W Zr (le_refl N) u.toNNReal) := by sorry
+        ∫ z, (genK I.σ ψ z (intForce I N z) - Wk I.geom N N Cs z * ψ z) ∂(muK I.ε A0 A M Cs I.geom ν W Zr (le_refl N) u.toNNReal) := by sorry
 ```
 
 *Proof.* The same glue with `k = N` (`Fin N → Phase = Config N`, `castLE` the identity), `ext ≡ 0`, `b = b0 = intForce` (with `Kt`; equal to the true force on the support), `c' = W_N = c`: `dynkin_marginal`
@@ -622,7 +627,7 @@ theorem weight_bracket_bound (I : Interaction) (A Cs l0 κ : ℝ)
     (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1) (hκ : (4 * I.σ + 2 * 256) * l0 + 1 ≤ κ) (hCs : 2 * I.c * κ * l0 ≤ 256 * Cs) :
     ∃ Cb : ℝ, 0 ≤ Cb ∧ ∀ (N : ℕ) [NeZero N] {k : ℕ} (hk : 0 < k) (hkN : k ≤ N),
       ∀ (t : ℝ), 0 ≤ t → t ≤ Real.log 2 / κ → ∀ (z : Fin k → Phase),
-      (∀ i j, i ≠ j → rStar N < rd I.geom (z i).1 (z j).1) →
+      (∀ i j, i ≠ j → rStarE N I.ε < rd I.geom (z i).1 (z j).1) →
       (∀ i, ∑ j ∈ Finset.univ.erase i, (if Rr N ≤ rd I.geom (z i).1 (z j).1 then Uij I.geom N (z i).1 (z j).1 else 0) ≤ 1 + A) →
       (∀ i j j', j ≠ i → j' ≠ i → j ≠ j' → ¬ (rd I.geom (z i).1 (z j).1 ≤ Rr N ∧ rd I.geom (z i).1 (z j').1 ≤ Rr N)) →
       (-(κ * lam l0 κ t) * Hk I N z
@@ -658,11 +663,11 @@ neighbours within `R`, used in step 2(b): at most one `h` with `r < R`), and the
 Hölder in the added point with the weight ratio `(w_k/w_{k+1})^{1/(p-1)}` (on the torus this contains `ω(y)^{-1/(p-1)}`, which makes the sum over lattice cells
 converge, with `|𝒰 ∩ cell| ≲ N^{-2}` per cell); `H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_𝒰(y)`; `N^{1/(p-1)} (N^{-2})^{1 - 2p'/3} ≲ 1` iff `p ≥ 9/2`;
 far field `≤ C g_k` as `∫ g_{k+1} dy du = g_k`. -/
-theorem flux_bound (I : Interaction) (A l0 κ : ℝ) (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1) :
+theorem flux_bound (I : Interaction) (A l0 κ : ℝ) (hl0 : 0 < l0) (hκ : 0 ≤ κ) (h2c : 2 * I.c * l0 ≤ 1) :
     ∃ CA : ℝ, 0 ≤ CA ∧ ∃ N0 : ℕ, ∀ (N : ℕ) [NeZero N], N0 ≤ N → ∀ {k : ℕ} (hk : 0 < k) (hkN : k < N) (t : ℝ), 0 ≤ t →
       l0 / 2 ≤ lam l0 κ t → ∀ (μ : Measure (Fin k → Phase)) (μ1 : Measure (Fin (k + 1) → Phase)) [IsFiniteMeasure μ1],
       μ = μ1.map (fun z => fun i : Fin k => z (Fin.castSucc i)) →
-      (∀ᵐ z ∂μ1, (∀ i j, i ≠ j → rStar N < rd I.geom (z i).1 (z j).1) ∧
+      (∀ᵐ z ∂μ1, (∀ i j, i ≠ j → rStarE N I.ε < rd I.geom (z i).1 (z j).1) ∧
         (∀ i j j', j ≠ i → j' ≠ i → j ≠ j' → ¬ (rd I.geom (z i).1 (z j).1 ≤ Rr N ∧ rd I.geom (z i).1 (z j').1 ≤ Rr N)) ∧
         (∀ i : Fin (k + 1), (N : ℝ)⁻¹ * ∑ j : Fin (k + 1), Qf N (rd I.geom (z i).1 (z j).1) < A)) →
       μ1 ≪ volume → ∀ i : Fin k,
@@ -679,7 +684,7 @@ Near part: `|J^{near}| ≤ (∫|K|^{p'}w_{k+1}^{-p'/p})^{1/p'}(∫g_{k+1}^p w_{k
 (the row bound `eq:row` for the `(k+1)`-st particle against the first `k` labels; it follows from the partial sum `N^{-1}∑_{j≤k+1}Q(r_{ij}) < A`, part of `hsupp`, exactly as in `row_bound`: `1/r ≤ Q(r)` for `D² ≤ r ≤ 1`, and `R ≥ D²`); (b) at most one `h` with `r < R`: the *matching* condition, now part of `hsupp` (`Q < A` alone does *not* control `∑ 1/(N r)` below `D²`, where `Q` is capped at `D^{-2}` and `1/r > Q`), contributing `≥ −2c/(N r) ≥ −2cL` (`r > r_*`), and `≥ −2c` if `r ≥ 1/N`; so the bad set is `𝒰 = ∪_h B_{1/N}(x_h)`. Therefore
 `H_{k+1} − H_k ≥ |u|² − C_A − 2cL·1_𝒰(y)` and `(w_k/w_{k+1})^{1/(p−1)} ≤ e^{λ C_A/(p−1)} e^{−λ|u|²/(p−1)} e^{2cλL 1_𝒰/(p−1)}`, with `λ ≤ λ_0`, `2cλ_0 ≤ 1`: `e^{2cλL/(p−1)} ≤ N^{1/(p−1)}`. The `u`-integral gives a constant.
 3. *Spatial integral.* `∫_{|x_i−y|≤1}|x_i−y|^{−2p'}dy` is finite iff `2p' < 3 ⇔ p > 3`; the part on `𝒰` is, by the bathtub principle, at most the integral over a centred ball of volume `|𝒰| ≤ k N^{−3} ≤ N^{−2}`: `∫_𝒰 |x_i−y|^{−2p'} dy ≤ C |𝒰|^{1−2p'/3} ≤ C N^{−2(1−2p'/3)}`. Hence `𝒦 ≲ 1 + N^{1/(p−1)}N^{−2(p−3)/(3(p−1))}` since `1−2p'/3 = (p−3)/(3(p−1))`. The exponent is `≤ 0` iff `3 ≤ 2(p−3) ⇔ p ≥ 9/2`
-(for `p = 256`: `1/255 − 2·253/765 = −503/765`). Constants `C_A` depend on `A` (and `C_K, c, C_geom, λ_0`), not on `N, k, t, μ_1`: this is the quantifier order of the statement (`∃ CA N0` first). `[IsFiniteMeasure μ1]` and `μ1 ≪ volume` are used to write `μ1 = g_{k+1} dz` and apply Hölder/Tonelli.
+(for `p = 256`: `1/255 − 2·253/765 = −503/765`). `0 ≤ κ` is needed (`hκ`): for `κ < 0`, `λ(t) = λ_0e^{-κt}` is unbounded in `t` and the proof uses `λ ≤ λ_0` (hence `2cλ ≤ 1`); `0 ≤ t` gives `λ ≤ λ_0`. (`initial_Y_bound` is at `t = 0`, `dual_estimate` does not use the size of `λ`: no change.) Constants `C_A` depend on `A` (and `C_K, c, C_geom, λ_0`), not on `N, k, t, μ_1`: this is the quantifier order of the statement (`∃ CA N0` first). `[IsFiniteMeasure μ1]` and `μ1 ≪ volume` are used to write `μ1 = g_{k+1} dz` and apply Hölder/Tonelli.
 4. Combine: `‖J_i‖^p_{L^p(w_k)} ≤ C_A(Y_k + Y_{k+1})`. ∎
 Degenerate: `k = N` has no `J` (`Jflux` has factor `(N−k)/N = 0`, and `μ1` would be a `(N+1)`-particle measure: excluded by `hkN : k < N`); the statement is only used with `Y_{N+1} := 0`; `N = 0, k = 0` excluded (`0 < k`). The `K ∈ L^{p'}_{loc}` requirement fails for the exponent `p ≤ 3`: noted in the table below. Wrong-sign: the lower bound on `g` is the only place where the sign `ε` enters; for repulsive `g ≥ 0 ≥ −c/r − C_geom`.
 
@@ -779,15 +784,15 @@ and Young (all exponents are written out in the blueprint, section 5). `C` depen
 theorem Y_ineq (A0 A M Cs l0 κ : ℝ) (hl0 : 0 < l0) (h2c : 2 * I.c * l0 ≤ 1) (hκ : (4 * I.σ + 2 * 256) * l0 + 1 ≤ κ)
     (hCs : 2 * I.c * κ * l0 ≤ 256 * Cs) (hAA : A0 < A) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ N0 : ℕ, ∀ N ≥ N0, ∀ [NeZero N] (μ1 : Measure Phase) [IsProbabilityMeasure μ1] (hμ1 : μ1 ≪ volume)
-      (hbd : ∃ Λ : ℝ, μ1 ≤ ENNReal.ofReal Λ • volume) (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStar N / 2) Kt)
+      (hbd : ∃ Λ : ℝ, μ1 ≤ ENNReal.ofReal Λ • volume) (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStarE N I.ε / 2) Kt)
       (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W) (Zr : ℝ≥0 → Samp (UH N) N → Config N),
       IsRegProcess Kt (fun u : UH N => u.1) I.σ (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr →
       ∀ (k : ℕ), 1 ≤ k → k ≤ N → ∀ s t : ℝ≥0, s ≤ t → (t : ℝ) ≤ Real.log 2 / κ →
-        Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k t
-          - Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k s
+        Yr I N l0 κ (fun k hk t => muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k t
+          - Yr I N l0 κ (fun k hk t => muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k s
           ≤ ∫ u in (s : ℝ)..(t : ℝ), C * k *
-              (Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k u.toNNReal
-                + Yr I N l0 κ (fun k hk t => muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) (k + 1) u.toNNReal) := by
+              (Yr I N l0 κ (fun k hk t => muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) k u.toNNReal
+                + Yr I N l0 κ (fun k hk t => muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => μ1) ρ0) W Zr hk t) (k + 1) u.toNNReal) := by
   sorry
 ```
 
@@ -811,17 +816,17 @@ theorem prop_weights (α Mα Λ : ℝ) (hα : 0 < α) (A0 : ℝ) :
     ∃ l0 : ℝ, 0 < l0 ∧ 4 * l0 < α ∧ 2 * I.c * l0 ≤ 1 ∧
     ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ A M : ℝ, A0 < A → 1 ≤ M → ∃ (κ Cs CA : ℝ) (T : ℝ≥0) (N0 : ℕ), 0 < κ ∧ 0 < Cs ∧ 0 ≤ CA ∧ 0 < T ∧
       ∀ N ≥ N0, ∀ [NeZero N] (fIn : Phase → ℝ), IsInitialDensity I.geom α Mα Λ fIn →
-        ∀ (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStar N / 2) Kt) (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W)
+        ∀ (ρ0 : ℝ) {Kt : Pos → Pos} (hK : RegKernel I (rStarE N I.ε / 2) Kt) (W : Measure C(ℝ≥0, Pos)) (hW : IsWienerMeasure W)
           (Zr : ℝ≥0 → Samp (UH N) N → Config N),
           IsRegProcess Kt (fun u : UH N => u.1) I.σ
             (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr →
           ∀ t : ℝ≥0, t ≤ T → ∀ k (hk : 0 < k) (hkN : k ≤ N),
             Ynorm I N hk l0 κ t
-              (muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr hkN t)
+              (muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr hkN t)
               ≤ ENNReal.ofReal (C0 ^ k) ∧
             (∀ (hlt : k < N) (i : Fin k),
               LpW I N hk l0 κ t (Jflux I N k i
-                (muK A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr (Nat.succ_le_of_lt hlt) t))
+                (muK I.ε A0 A M Cs I.geom (nuH I N (Measure.pi fun _ : Fin N => initialMeasure fIn) ρ0) W Zr (Nat.succ_le_of_lt hlt) t))
               ≤ ENNReal.ofReal (CA * C0 ^ (k + 1))) := by sorry
 ```
 

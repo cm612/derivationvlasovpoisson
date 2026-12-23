@@ -15,6 +15,7 @@ public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
 public import VPFPChaos.Infra.Girsanov.Freeze
 public import VPFPChaos.Infra.Girsanov.Gauss
 public import VPFPChaos.Infra.Girsanov.Interp
+public import VPFPChaos.Infra.Girsanov.Mesh
 public import VPFPChaos.Infra.Girsanov.Prog
 public import VPFPChaos.Infra.Matching.ExpMoment
 public import VPFPChaos.Infra.Matching.Partition
