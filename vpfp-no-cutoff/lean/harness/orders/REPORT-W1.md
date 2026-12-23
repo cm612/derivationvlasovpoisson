@@ -1,5 +1,16 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: survival-law definitions (this commit; merged main 4b748bd)
+
+**PROVED:** `Forward/SurvDefs.lean` contains `wrapConfig` and `survLaw` exactly as specified in E7 of the Endgame blueprint, separated at the chief's request. It imports the canonical `solAt` from `SmallOff.lean`. Both definitions compile (target build 6852 jobs).
+
+```
+'VPFPChaos.survLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.wrapConfig' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+No differences from given definitions. The measurable-event, measurable-map and carrier lemmas, and F9–F11, are checked in the following `Dominate.lean` assembly.
+
 ## 2026-12-23 — dot W1: weak backward equation (this commit; merged main 93bc619)
 
 **PROVED:** `Forward/PkWeak.lean`, `Pk_weak` (F4), exact statement of the blueprint, including arbitrary signed bounded measurable periodic η. No additional hypotheses. First prove that the smooth periodic tests with compact velocity support have bounded derivatives through order three and bounded generator; use the velocity reflection identity `genAdj_eq_genReg_flip`. A regularised process is a stopped system at the first velocity-bound hit, without any separation requirement: the separation hypothesis in Glue.O4 is unused, so the local variant `stoppedSys_of_regProcess_no_sep` retains its proof verbatim except for removing that hypothesis. `isRegProcess_regSol` exposes the explicit witness from O1; `killRate_state` gives the adapted clock for arbitrary nonnegative bounded measurable state killing. Remove the velocity stop by dominated convergence: each continuous path is eventually live through the entire fixed interval, and compact velocity support bounds the generator independently of the stop level. Duality identifies pairings with expectations under the finite initial law `ψ dy|domain` and Wiener noise, then Fubini gives the weak identity. Finally shift η by a bound B, apply the nonnegative rate result, and remove the shift with the integrating factor exp(j B r); the scalar primitive is absolutely continuous, so this step handles merely measurable η.
