@@ -1,5 +1,13 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 2545bdc
+
+- **PROVED** `VPFPChaos/Endgame/Columns.lean`: `deleted_columns`.
+  `#print axioms`: `[propext, Classical.choice, Quot.sound]`. Exact
+  statement; proof applies the row bound before exchanging the finite
+  sums and applying the column bound. No raised heartbeat limit.
+- **OPEN / STATEMENT_ISSUE**: `force_decomposition`; see below.
+
 ## 2026-12-23 — proof commit 173dacd
 
 - **PROVED** `VPFPChaos/Endgame/Arith.lean`: `gronwall_source`,
