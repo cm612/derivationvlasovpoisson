@@ -1,5 +1,37 @@
 # dot W2 report
 
+## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
+
+- **PROVED**, `Endgame/Close.lean`: `Endgame.initial_pair_close` with
+  the given `CompSetting` statement and explicit parameters. Its raw
+  product-law helper is `Stops.initial_phase_pair_probability` in
+  `Stops/Initial.lean`. Both axiom audits:
+  `[propext, Classical.choice, Quot.sound]`.
+- The law `S.P` is projected to the untransformed i.i.d. initial points
+  using `toSp_measurePreserving`. The estimate uses the L2 spatial
+  marginal proved for the initial discard, with no cutoff at (s=1/2\)
+  needed in the raw bound.
+- Next: `pair_reach_bound`, then the deterministic count and
+  `labels_bound` in group E3.
+
+
+## 2026-12-23 — `c6a5378a` — priority returned to Part C
+
+- **PROVED**, `Endgame/Likelihood.lean`: `likelihood_transfer`,
+  setting-independent. The inputs are a probability law, a measurable position
+  map, and a nonnegative real upper bound on its marginal entropy. Substitute
+  the blueprint's (\mathcal{A}(t)/(4\sigma)\) using `comp_entropy_time`
+  when `CompSetting` lands. `#print axioms`:
+  `[propext, Classical.choice, Quot.sound]`.
+- Part D X1 is merged: `Support` (`d90301b4`), `AtomicDual` (`1fe9357e`),
+  `AtomicMass` (`0bd06af6`), and `AtomicSupport` (`6c331071`). The target
+  statements and also `slopeImage_compact` were audited to standard axioms.
+  Per the new order no further convex modules were published. Checked local X2
+  proofs are preserved for when Part D reopens.
+- Next: `Close` (initial pairs, shell crossing and counting) when the
+  shared Endgame setting is available.
+
+
 ## 2026-12-23 — `66e3dbc2`, `b16f72bf`, `3a880bfb` — Part C extension complete
 
 - **PROVED**, `Stops/Potential.lean`: `potential_on_Aset` with the

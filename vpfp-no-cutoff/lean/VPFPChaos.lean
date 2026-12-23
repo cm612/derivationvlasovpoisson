@@ -1,10 +1,13 @@
 module
 
 public import VPFPChaos.Endgame.Arith
+public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.KernelIntegrals
+public import VPFPChaos.Endgame.Likelihood
+public import VPFPChaos.Endgame.Setting
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
@@ -155,6 +158,7 @@ public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.HierStopped
+public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
