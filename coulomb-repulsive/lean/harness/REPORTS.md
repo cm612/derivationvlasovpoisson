@@ -398,3 +398,31 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6638 jobs).
 'RepulsiveChaos.pressure_raw_zero_far' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_entry_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot P: D8 translation and generic Fubini
+
+`Stress/Pressure/Translate.lean` proves the exact time-space Lebesgue equivalence, invariance of admissibility and Hessian under translation, outer-matrix trace identity, uniform Hessian quadratic bound, compact-domain Fubini, and generic `pressure_smear_swap` for any compact parameter domain (in particular actual time or time × chord parameter). All 21 declarations are independent of OPEN analytic inputs and checked. Next specialize the generic swap to the kinetic action and chord action, exchange the finite sums and chord/time integral, then use normalized kernel mass and the frame supremum. 
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6640 jobs).
+```
+'RepulsiveChaos.pressureCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureCoordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureCoordinates_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureCoordinates_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_spacetime_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translate_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_gradient_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translate_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translate_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pairTrace_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pairTrace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pairTrace_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pairTrace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_quad_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_quad_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_swap_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_spacetime_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_zero_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_smear_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
