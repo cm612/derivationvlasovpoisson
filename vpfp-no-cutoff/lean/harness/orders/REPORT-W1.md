@@ -1,5 +1,21 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: stopping time and lifetime (this commit; merged main 5b8e1a4)
+
+**PROVED**: `Stops/Lifetime.lean`, all T2/T3 declarations: `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta`. No mathematical statement change: N arguments explicit for the existing hierarchy Aint and zeta1 definitions, and blueprint Hier.theta is the library's thetaInit. Target build passed (6924 jobs), signatures and transitive axioms:
+
+```
+'VPFPChaos.Stops.zetaFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.totalExit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.z1_le_lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.lifetime_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The full clock uses the closed superlevel of the continuous nondecreasing primitive. Its finite first hit is attained; the strict survivor at T is exactly A_T<e, including the T=0 endpoint and any real clock mark. Instead of normalizing the finite mark measure, directly permute the product measure and apply Tonelli to the survivor event: each clock fibre has Exp(1) mass exp(−A_T) when T<ζ₁ and zero otherwise. E_eq_mu identifies total survivor mass, and subtraction from the finite mass ν(univ) gives totalExit exactly, without assuming ν nonzero. For ζ₁≤lifetime, compare the regularized path on every strictly pre-stop compact time interval using the positive radius rStarE/2 and regProcess_eq_solOf. If the finite lifetime were strictly earlier than ζ₁, this yields strict inequality at the lifetime itself, a contradiction. N=1 necessarily has ζ₁=0 by the strict speed cutoff (log 1=0). The frame identity is deterministic: shift any admissible particle solution by common position A+tB and velocity B, preserve all singular differences and the genuine integrals, and apply the inverse shift; torus thetaInit is identity. Hence the sets of admissible horizons, and their suprema, coincide for every noise, not just a.e.
+
+No sorry, admit, forbidden declarations or heartbeat override. All three assigned STOPS files complete: seven mesh lemmas, two repulsion theorems and four lifetime declarations. Proceeding to Part D Infra/Flow under the explicit scope extension.
+
+
 ## 2026-12-23 — dot W1: repulsive non-explosion (this commit; merged main b2aa66a)
 
 **PROVED**: `Stops/Repulsion.lean`: both E1 `energy_exit_prob` and E2 `repulsion_no_explosion : RepulsionNoExplosionPart`, exactly as given in the STOPS blueprint. Both standard-axiom-only, direct Lean check with both autoImplicit flags false passed, canonical target build passed (7086 jobs), then imported-file axiom and signature audit:
