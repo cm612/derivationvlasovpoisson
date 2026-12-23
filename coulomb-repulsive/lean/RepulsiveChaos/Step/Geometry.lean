@@ -577,6 +577,207 @@ theorem component_geometry {N : ℕ} (γ : ℝ → Config N)
     sameComponent_equiv γ a b d, fun i j hij t ht => separation_of_not_same γ a b d hd i j hij t ht,
     fun i j hij t u ht hu => component_dist_bound hd hγ hij ht hu⟩
 
+/-! ### C1/F5 measurability helpers -/
+
+lemma particleFlow_cont_all {N : ℕ} (δ σ : ℝ) (Z : Config N) :
+    Continuous (fun t => particleFlow δ σ t Z) := by
+  by_cases hZ : Z ∈ goodInitial δ σ
+  · have hex : ∃ γ : ℝ → Config N, IsEntireTrajectory δ σ Z γ := hZ
+    have hfl : (fun t => particleFlow δ σ t Z) = Classical.choose hex := by
+      funext t
+      simp only [particleFlow, dif_pos hZ]
+    rw [hfl]
+    exact continuous_iff_continuousAt.2 fun t => ((Classical.choose_spec hex).2.2 t).continuousAt
+  · have hfl : (fun t => particleFlow δ σ t Z) = fun _ => Z := by
+      funext t
+      simp only [particleFlow, dif_neg hZ]
+    rw [hfl]
+    exact continuous_const
+
+instance gridCell_countable : Countable GridCell := by
+  unfold GridCell
+  infer_instance
+
+lemma closedCube_isClosed (d : ℝ) (c : GridCell) : IsClosed (closedCube d c) := by
+  have h : closedCube d c = ⋂ k : Fin 3, {x : Pos | d*(c k:ℝ) ≤ x k ∧ x k ≤ d*((c k:ℝ)+1)} := by
+    ext x
+    simp [closedCube]
+  rw [h]
+  have hk : ∀ k : Fin 3, Continuous (fun x : Pos => x k) := fun k =>
+    (EuclideanSpace.proj k : Pos →L[ℝ] ℝ).continuous
+  exact isClosed_iInter fun k => (isClosed_le continuous_const (hk k)).inter
+    (isClosed_le (hk k) continuous_const)
+
+lemma closedCube_nonempty {d : ℝ} (hd : 0 < d) (c : GridCell) : (closedCube d c).Nonempty :=
+  ⟨WithLp.toLp 2 (fun k => d * (c k : ℝ)), fun k => by
+    simp only [PiLp.toLp_apply]
+    exact ⟨le_refl _, by nlinarith⟩⟩
+
+lemma exists_dense_Icc {a b : ℝ} (hab : a ≤ b) :
+    ∃ D : Set ℝ, D.Countable ∧ D ⊆ Icc a b ∧
+      ∀ t ∈ Icc a b, ∀ η > 0, ∃ q ∈ D, dist q t < η := by
+  refine ⟨({x : ℝ | ∃ q : ℚ, (q:ℝ) = x} ∩ Icc a b) ∪ {a}, ?_, ?_, ?_⟩
+  · refine Set.Countable.union ((Set.countable_range (fun q : ℚ => (q:ℝ))).mono ?_)
+      (Set.countable_singleton a)
+    intro x hx
+    obtain ⟨q, hq⟩ := hx.1
+    exact ⟨q, hq⟩
+  · rintro x (hx | hx)
+    · exact hx.2
+    · rw [Set.mem_singleton_iff.1 hx]
+      exact ⟨le_rfl, hab⟩
+  · intro t ht η hη
+    by_cases hab' : a = b
+    · refine ⟨a, Or.inr rfl, ?_⟩
+      have ht' : t = a := by linarith [ht.1, ht.2]
+      rw [ht', dist_self]
+      exact hη
+    · have hlt : a < b := lt_of_le_of_ne hab hab'
+      have h1 : a < min b (t+η) := lt_min hlt (by linarith [ht.1])
+      have h2 : t - η < min b (t+η) := lt_min (by linarith [ht.2]) (by linarith)
+      obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (max_lt h1 h2)
+      refine ⟨(q:ℝ), Or.inl ⟨⟨q, rfl⟩, ?_, ?_⟩, ?_⟩
+      · linarith [le_max_left a (t-η)]
+      · linarith [min_le_left b (t+η)]
+      · rw [Real.dist_eq, abs_sub_lt_iff]
+        constructor
+        · linarith [min_le_right b (t+η)]
+        · linarith [le_max_right a (t-η)]
+
+lemma measurableSet_touch {Ω : Type*} [MeasurableSpace Ω] {N : ℕ} (Φ : Ω → ℝ → Config N)
+    (hc : ∀ Z, Continuous (fun t => Φ Z t)) (hm : ∀ t, Measurable (fun Z => Φ Z t))
+    {a b : ℝ} (hab : a ≤ b) (i : Fin N) {K : Set Pos} (hK : IsClosed K) (hKne : K.Nonempty) :
+    MeasurableSet {Z | ∃ t ∈ Icc a b, (Φ Z t i).1 ∈ K} := by
+  obtain ⟨D, hDc, hDI, hDapp⟩ := exists_dense_Icc hab
+  have hgc : ∀ Z, Continuous (fun t => Metric.infDist (Φ Z t i).1 K) := fun Z =>
+    (Metric.continuous_infDist_pt K).comp (continuous_fst.comp ((continuous_apply i).comp (hc Z)))
+  have hmeas : ∀ (t : ℝ) (ε : ℝ), MeasurableSet {Z | Metric.infDist (Φ Z t i).1 K < ε} := fun t ε =>
+    measurableSet_lt ((Metric.continuous_infDist_pt K).measurable.comp
+      (measurable_fst.comp ((measurable_pi_apply i).comp (hm t)))) measurable_const
+  have key : {Z | ∃ t ∈ Icc a b, (Φ Z t i).1 ∈ K} =
+      ⋂ n : ℕ, ⋃ q ∈ D, {Z | Metric.infDist (Φ Z q i).1 K < 1/((n:ℝ)+1)} := by
+    ext Z
+    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion]
+    constructor
+    · rintro ⟨t0, ht0, hmem⟩ n
+      have hg0 : Metric.infDist (Φ Z t0 i).1 K = 0 := Metric.infDist_zero_of_mem hmem
+      have hε : (0:ℝ) < 1/((n:ℝ)+1) := by positivity
+      have hev : ∀ᶠ t in nhds t0, Metric.infDist (Φ Z t i).1 K < 1/((n:ℝ)+1) :=
+        ((hgc Z).tendsto t0).eventually (gt_mem_nhds (by rw [hg0]; exact hε))
+      obtain ⟨η, hη, hball⟩ := Metric.eventually_nhds_iff.1 hev
+      obtain ⟨q, hqD, hq⟩ := hDapp t0 ht0 η hη
+      exact ⟨q, hqD, hball hq⟩
+    · intro hall
+      obtain ⟨t0, ht0, hmin⟩ := (isCompact_Icc (a := a) (b := b)).exists_isMinOn
+        (nonempty_Icc.2 hab) (hgc Z).continuousOn
+      have h0 : Metric.infDist (Φ Z t0 i).1 K ≤ 0 := by
+        by_contra h
+        push_neg at h
+        obtain ⟨n, hn⟩ := exists_nat_one_div_lt h
+        obtain ⟨q, hqD, hq⟩ := hall n
+        have hle := isMinOn_iff.1 hmin q (hDI hqD)
+        linarith
+      exact ⟨t0, ht0, (hK.mem_iff_infDist_zero hKne).2 (le_antisymm h0 Metric.infDist_nonneg)⟩
+  rw [key]
+  exact MeasurableSet.iInter fun n => MeasurableSet.biUnion hDc fun q _ => hmeas q _
+
+lemma measurableSet_stepEdge {Ω : Type*} [MeasurableSpace Ω] {N : ℕ} (Φ : Ω → ℝ → Config N)
+    (hc : ∀ Z, Continuous (fun t => Φ Z t)) (hm : ∀ t, Measurable (fun Z => Φ Z t))
+    {a b d : ℝ} (hab : a ≤ b) (hd : 0 < d) (x y : Fin N ⊕ GridCell) :
+    MeasurableSet {Z | stepEdge (fun t => Φ Z t) a b d x y} := by
+  have htouch : ∀ (i : Fin N) (c : GridCell),
+      MeasurableSet {Z | touchesCube (fun t => Φ Z t) a b d i c} := fun i c =>
+    measurableSet_touch Φ hc hm hab i (closedCube_isClosed d c) (closedCube_nonempty hd c)
+  have hused : ∀ c : GridCell, MeasurableSet {Z | usedCube (fun t => Φ Z t) a b d c} := by
+    intro c
+    have h : {Z | usedCube (fun t => Φ Z t) a b d c} =
+        ⋃ i : Fin N, {Z | touchesCube (fun t => Φ Z t) a b d i c} := by
+      ext Z
+      simp [usedCube]
+    rw [h]
+    exact MeasurableSet.iUnion fun i => htouch i c
+  rcases x with i | c <;> rcases y with j | c'
+  · have h : {Z | stepEdge (fun t => Φ Z t) a b d (Sum.inl i) (Sum.inl j)} = ∅ := by
+      ext Z
+      simp [stepEdge]
+    rw [h]
+    exact MeasurableSet.empty
+  · exact htouch i c'
+  · exact htouch j c
+  · exact (hused c).inter ((hused c').inter (MeasurableSet.const _))
+
+def stepsUpTo {Ω V : Type*} (R : Ω → V → V → Prop) : ℕ → Ω → V → V → Prop
+  | 0, _, x, y => x = y
+  | n+1, Z, x, y => stepsUpTo R n Z x y ∨ ∃ z, stepsUpTo R n Z x z ∧ R Z z y
+
+lemma rtg_iff_stepsUpTo {Ω V : Type*} (R : Ω → V → V → Prop) (Z : Ω) (x y : V) :
+    Relation.ReflTransGen (R Z) x y ↔ ∃ n, stepsUpTo R n Z x y := by
+  constructor
+  · intro h
+    induction h with
+    | refl => exact ⟨0, rfl⟩
+    | @tail b c _ hbc ih =>
+      obtain ⟨n, hn⟩ := ih
+      exact ⟨n+1, Or.inr ⟨b, hn, hbc⟩⟩
+  · rintro ⟨n, hn⟩
+    induction n generalizing y with
+    | zero =>
+      have hxy : x = y := hn
+      subst hxy
+      exact Relation.ReflTransGen.refl
+    | succ n ih =>
+      rcases hn with h | ⟨z, hz, hR⟩
+      · exact ih y h
+      · exact Relation.ReflTransGen.tail (ih z hz) hR
+
+lemma measurableSet_stepsUpTo {Ω V : Type*} [MeasurableSpace Ω] [Countable V]
+    (R : Ω → V → V → Prop) (hR : ∀ x y, MeasurableSet {Z | R Z x y}) (x : V) (n : ℕ) :
+    ∀ y, MeasurableSet {Z | stepsUpTo R n Z x y} := by
+  induction n with
+  | zero => intro y; exact MeasurableSet.const (x = y)
+  | succ n ih =>
+    intro y
+    have h : {Z : Ω | stepsUpTo R (n+1) Z x y} = {Z | stepsUpTo R n Z x y} ∪
+        ⋃ z, ({Z | stepsUpTo R n Z x z} ∩ {Z | R Z z y}) := by
+      ext Z
+      simp only [stepsUpTo, Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff]
+    rw [h]
+    exact (ih y).union (MeasurableSet.iUnion fun z => (ih z).inter (hR z y))
+
+lemma measurableSet_rtg' {Ω V : Type*} [MeasurableSpace Ω] [Countable V]
+    (R : Ω → V → V → Prop) (hR : ∀ x y, MeasurableSet {Z | R Z x y}) (x y : V) :
+    MeasurableSet {Z | Relation.ReflTransGen (R Z) x y} := by
+  have h : {Z | Relation.ReflTransGen (R Z) x y} = ⋃ n, {Z | stepsUpTo R n Z x y} := by
+    ext Z
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    exact rtg_iff_stepsUpTo R Z x y
+  rw [h]
+  exact MeasurableSet.iUnion fun n => measurableSet_stepsUpTo R hR x n y
+
+lemma ncard_eq_box {S : Set GridCell} (hS : S.Finite) :
+    ∃ M : ℕ, ∀ M' : ℕ, M ≤ M' →
+      (Finset.filter (fun c : Fin 3 → ℤ => c ∈ S)
+        (Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(M':ℤ)) (M':ℤ) : Finset (Fin 3 → ℤ))).card
+        = S.ncard := by
+  obtain ⟨B, hB⟩ := (hS.image (fun c : Fin 3 → ℤ => |c 0| + |c 1| + |c 2|)).bddAbove
+  refine ⟨B.toNat, fun M' hM' => ?_⟩
+  have hSub : ∀ c ∈ S, ∀ k : Fin 3, -(M':ℤ) ≤ c k ∧ c k ≤ M' := by
+    intro c hc k
+    have h1 : |c 0| + |c 1| + |c 2| ≤ B := hB ⟨c, hc, rfl⟩
+    have hk : |c k| ≤ |c 0| + |c 1| + |c 2| := by
+      fin_cases k <;> simp <;> linarith [abs_nonneg (c 0), abs_nonneg (c 1), abs_nonneg (c 2)]
+    have hB' : B ≤ (M':ℤ) := by omega
+    exact abs_le.1 (hk.trans (h1.trans hB'))
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext c
+  rw [Finset.mem_coe, Finset.mem_filter]
+  constructor
+  · rintro ⟨-, hc⟩
+    exact hc
+  · intro hc
+    exact ⟨Fintype.mem_piFinset.2 fun k => Finset.mem_Icc.2 (hSub c hc k), hc⟩
+
 /-- C1/F5: label component relation and size are measurable as the physical
 paths vary with the initial marks, at each deterministic pair of step endpoints. -/
 theorem physical_component_measurable {N : ℕ} (hN : 1 ≤ N) (δ σ a b d : ℝ)
@@ -585,7 +786,54 @@ theorem physical_component_measurable {N : ℕ} (hN : 1 ≤ N) (δ σ a b d : �
       {Z : Config N | sameComponent (fun t => particleFlow δ σ t Z) a b d i j}) ∧
     (∀ i : Fin N, Measurable (fun Z : Config N =>
       componentSize (fun t => particleFlow δ σ t Z) a b d i)) := by
-  sorry
+  have hc : ∀ Z : Config N, Continuous (fun t => particleFlow δ σ t Z) :=
+    fun Z => particleFlow_cont_all δ σ Z
+  have hm : ∀ t : ℝ, Measurable (fun Z : Config N => particleFlow δ σ t Z) := fun t =>
+    (particleFlow_joint_measurable hN hσ hσ').comp (measurable_const.prodMk measurable_id)
+  have hR : ∀ (x y : Fin N ⊕ GridCell),
+      MeasurableSet {Z : Config N | stepEdge (fun t => particleFlow δ σ t Z) a b d x y} :=
+    fun x y => measurableSet_stepEdge (fun Z t => particleFlow δ σ t Z) hc hm ha hd x y
+  have hsame : ∀ i j : Fin N,
+      MeasurableSet {Z : Config N | sameComponent (fun t => particleFlow δ σ t Z) a b d i j} :=
+    fun i j => measurableSet_rtg' (fun Z => stepEdge (fun t => particleFlow δ σ t Z) a b d) hR
+      (Sum.inl i) (Sum.inl j)
+  refine ⟨fun i j => hsame i j, fun i => ?_⟩
+  have hlab : Measurable
+      (fun Z : Config N => (componentLabels (fun t => particleFlow δ σ t Z) a b d i).card) := by
+    have h : (fun Z : Config N => (componentLabels (fun t => particleFlow δ σ t Z) a b d i).card) =
+        fun Z => ∑ j : Fin N,
+          if sameComponent (fun t => particleFlow δ σ t Z) a b d i j then 1 else 0 := by
+      funext Z
+      unfold componentLabels
+      rw [Finset.card_filter]
+    rw [h]
+    exact Finset.measurable_sum _ fun j _ =>
+      Measurable.ite (hsame i j) measurable_const measurable_const
+  have hcub : Measurable
+      (fun Z : Config N => (componentCubes (fun t => particleFlow δ σ t Z) a b d i).ncard) := by
+    refine measurable_of_tendsto_metrizable (f := fun M : ℕ => fun Z : Config N =>
+      (Finset.filter (fun c : Fin 3 → ℤ => c ∈ componentCubes (fun t => particleFlow δ σ t Z) a b d i)
+        (Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(M:ℤ)) (M:ℤ) : Finset (Fin 3 → ℤ))).card) ?_ ?_
+    · intro M
+      have h : (fun Z : Config N =>
+          (Finset.filter (fun c : Fin 3 → ℤ =>
+            c ∈ componentCubes (fun t => particleFlow δ σ t Z) a b d i)
+            (Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(M:ℤ)) (M:ℤ) : Finset (Fin 3 → ℤ))).card) =
+          fun Z => ∑ c ∈ (Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(M:ℤ)) (M:ℤ) : Finset (Fin 3 → ℤ)),
+            if c ∈ componentCubes (fun t => particleFlow δ σ t Z) a b d i then 1 else 0 := by
+        funext Z
+        rw [Finset.card_filter]
+      rw [h]
+      exact Finset.measurable_sum _ fun c _ =>
+        Measurable.ite (measurableSet_rtg' (fun Z => stepEdge (fun t => particleFlow δ σ t Z) a b d)
+          hR (Sum.inl i) (Sum.inr c)) measurable_const measurable_const
+    · rw [tendsto_pi_nhds]
+      intro Z
+      obtain ⟨M0, hM0⟩ := ncard_eq_box
+        (componentCubes_finite (fun t => particleFlow δ σ t Z) (hc Z).continuousOn hd i)
+      exact tendsto_atTop_of_eventually_const fun M' hM' => hM0 M' hM'
+  unfold componentSize
+  exact hlab.add hcub
 
 noncomputable def exteriorStepRow {N : ℕ} (χ : ℝ → ℝ) (δ σ d : ℝ)
     (f : ℝ → Phase → ℝ) (t : ℝ) (Z : Config N) (J : Finset (Fin N))
@@ -620,14 +868,14 @@ theorem exterior_step_test (δ σ T pad Cdata cdata a c₀ : ℝ)
 /-- C5: cube-shape product estimate for all disjoint connected occupied sets.
 This is the deterministic combinatorial family of shapes, not actual selected
 particle paths. Cardinality count and speed sum are separate inequalities. -/
-def CubeConnected (d : ℝ) (S : Finset GridCell) : Prop :=
+def CubeConnected (d : ℝ) (S : Finset (Fin 3 → ℤ)) : Prop :=
   ∀ c ∈ S, ∀ c' ∈ S, Relation.ReflTransGen
     (fun x y => x ∈ S ∧ y ∈ S ∧ ((closedCube d x) ∩ (closedCube d y)).Nonempty) c c'
 
-def inCubes (d : ℝ) (S : Finset GridCell) (x : Pos) : Prop :=
+def inCubes (d : ℝ) (S : Finset (Fin 3 → ℤ)) (x : Pos) : Prop :=
   ∃ c ∈ S, x ∈ closedCube d c
 
-noncomputable def occupiedLabels {N : ℕ} (d : ℝ) (S : Finset GridCell)
+noncomputable def occupiedLabels {N : ℕ} (d : ℝ) (S : Finset (Fin 3 → ℤ))
     (Z : Config N) : Finset (Fin N) := by
   classical
   exact Finset.univ.filter (fun i => inCubes d S (Z i).1)
