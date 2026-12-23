@@ -122,3 +122,51 @@ faithful. Good work. Six orders, 1-4 before the statements B03 and B01:
    anything open: you may give them, and the generic part of 2, to free provers now, before Gate 2a.
 
 Next: Gate 2a with B04, B03, B01 and the statements of sections 1-4.
+
+## 2026-12-23, review of `c13c371` (B03, B01, covariance layer): B01 ACCEPTED with order 4; B03 NOT accepted
+
+**Your branch does not contain my previous review** (commit `127d2eb` on `main`, the section above this one).
+Before each batch run `git fetch` and merge `main`, then read this file. Orders 1, 2, 3 and 5 of that section
+are still to be done; order 4 is done for B01 (your `CountableCentredBasis` is a complete basis, fine), and for
+B03 the full `L²` with zero-average tests is accepted, since `A_t` kills the constants: say so in the docstring.
+
+B01 (`TheoremMain`, `Covariance`): read against TeX 130-156. The supremum, the dichotomy, the contiguity, the
+covariance `I + (k/N)(Σ_t - I)` on `L²₀` and the distance are faithful. Good work.
+
+B03 (`TheoremProcess`), corrections in order of importance:
+
+1. **`continuous_processJointPath` is FALSE.** It is stated for an arbitrary `S : ℝ → Config N → Config N`, with
+   no flow hypothesis and no profile hypothesis: take `S t = id` for rational `t` and a translation otherwise.
+   Since `processJointPath` is built on it, everything after it rests on a false statement. Even with
+   `IsRieszParticleFlow` nothing is known when `Z` lies in the collision set. Correct form: the lemma takes
+   `BaseProfile`, `IsRieszParticleFlow α S` and `IsCollisionFree Z`; the definition of the path uses
+   `if h : Continuous (…) then ⟨_, h⟩ else 0`, and a lemma says that the default is taken only on a null set
+   of `G_0` (the collision set is Lebesgue-null: you have proved it). This default is harmless; say so.
+2. **The residual is not well defined.** `processResidualValue` evaluates `U_t^* φ_t`, a class in `L²`, at the
+   points `Z_i`, for ALL `t` in an interval at once. The representative of a class is arbitrary for each `t`,
+   and an uncountable union of null sets need not be null, so the statement cannot be proved. Correct form:
+   for every `ψ : ℝ → Phase → ℝ`, jointly continuous on `[0,T] × Phase` and bounded, with
+   `ψ t =ᵐ U_t^* φ_t` for each `t`, the residual with `ψ` tends to zero uniformly in probability; and a separate node:
+   such a `ψ` exists (`T_t^*` maps bounded functions to bounded continuous functions, since `K` is locally
+   integrable and bounded at infinity, and `U_t^* φ` solves the adjoint integral equation).
+3. **`exists_continuousLimitModel`** is stated for any `D` and any `α`, without profile hypotheses. The continuity of
+   `t ↦ A_t` in Hilbert-Schmidt norm, which the modification of `I_2(A_t)` needs, is not known then. Add the
+   hypotheses of the theorem (`1 < α ≤ 1927/1000`, `BaseProfile`, `StrongProfile` above the threshold).
+4. **Quantify over all data, as in order 5 of the previous review, for B01 and B03.** Replace the chosen
+   `D`, `W`, basis and limit path by `∀ D : LinearisedData α T f`, `∀ W : IsonormalData _`, `∀ B : CountableCentredBasis _`,
+   `∀ L : ContinuousLimitModel D W φ`, with the existence nodes separate. But first remove the field `spectral`
+   from `LinearisedData`: it contains `Σ λ_i² < ∞`, i.e. that `A_t` is Hilbert-Schmidt, which is an ASSERTION of the
+   theorem and must not become a hypothesis. Take instead a family of resolutions `res t` of `A_t` as a separate
+   argument of the limit, and state as a node that `A_t` is Hilbert-Schmidt with `I + A_t > 0`, hence that resolutions exist.
+   The other fields are consequences of the propagator equation: keep them, with a lemma that they follow.
+5. **`ProcessTest`**: Mathlib's `fderiv` is `0` where the function is not differentiable, so
+   `bound_time_deriv_spatial` says nothing for a time derivative which is not differentiable in `z`. The paper asks
+   `∂_t φ_t ∈ C_b^1`: add `ContDiff ℝ 1 (timeDerivOn T toFun t)` for each `t ∈ [0,T]`.
+
+General rule from 1 and 3, to add to your checklist: **an open node is an axiom until it is proved, so it needs all its
+hypotheses**. For each `sorry` ask: which hypotheses does the paper use here, and are they all in the statement? Please
+review in this way every open node you already have, and list the result in REPORTS.md.
+
+Next: these corrections and the outstanding orders, then Gate 2a. The generic nodes `exists_hasSpectralResolution`,
+`spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution` and
+`exists_countableCentredBasis` do not depend on the above: give them to free provers now.
