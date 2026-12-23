@@ -34,6 +34,7 @@ noncomputable def wReg (G : Geometry) (gt : Pos → ℝ) (N : ℕ) {k : ℕ} (hk
   omegaFac G hk z * Real.exp (lam l0 κ t *
     (∑ i, ‖(z i).2‖ ^ 2 + 2 / (N : ℝ) * ∑ i, ∑ j, if i < j then gt ((z i).1 - (z j).1) else 0))
 
+/-- Positivity of the spatial weight factor `omegaFac`. -/
 theorem omegaFac_pos' (G : Geometry) {k : ℕ} (hk : 0 < k) (z : Fin k → Phase) : 0 < omegaFac G hk z := by
   unfold omegaFac omegaW
   split_ifs
@@ -58,6 +59,7 @@ theorem wReg_eq (I : Interaction) {gt : Pos → ℝ} {ρ : ℝ} (hgt : ∀ x, ρ
   unfold wReg wk Hk
   rw [hsum]
 
+/-- The distance to the periods is nonnegative. -/
 theorem periods_nonneg_dist (I : Interaction) (x : Pos) : 0 ≤ Metric.infDist x I.geom.periods :=
   Metric.infDist_nonneg
 
@@ -101,6 +103,7 @@ theorem exists_regPot (I : Interaction) {ρ : ℝ} (hρ : 0 < ρ) :
     simp [this]
 
 
+/-- The spatial weight `omegaW` is smooth. -/
 theorem omegaW_contDiff : ContDiff ℝ (⊤ : ℕ∞) fun x : Pos => omegaW x := by
   unfold omegaW
   have h1 : ContDiff ℝ (⊤ : ℕ∞) fun x : Pos => Real.sqrt (1 + ‖x‖ ^ 2) :=
@@ -142,15 +145,18 @@ theorem wReg_contDiff (G : Geometry) {gt : Pos → ℝ} (hgt : ContDiff ℝ (⊤
 
 -- from c26_W2.lean
 
+/-- Derivative of `exp(c‖x‖²)`. -/
 theorem gauss_hasFDerivAt (c : ℝ) (w : Pos) :
     HasFDerivAt (fun x : Pos => Real.exp (c * ‖x‖ ^ 2))
       (Real.exp (c * ‖w‖ ^ 2) • (c • (2 • innerSL ℝ w))) w :=
   ((hasStrictFDerivAt_norm_sq w).hasFDerivAt.const_mul c).exp
 
+/-- Fréchet derivative of `exp(c‖x‖²)`. -/
 theorem gauss_fderiv (c : ℝ) (w : Pos) :
     fderiv ℝ (fun x : Pos => Real.exp (c * ‖x‖ ^ 2)) w = Real.exp (c * ‖w‖ ^ 2) • (c • (2 • innerSL ℝ w)) :=
   (gauss_hasFDerivAt c w).fderiv
 
+/-- Second derivative of `exp(c‖x‖²)` in directions `b, b`. -/
 theorem gauss_fderiv_fderiv (c : ℝ) (v b : Pos) :
     fderiv ℝ (fderiv ℝ (fun x : Pos => Real.exp (c * ‖x‖ ^ 2))) v b b
       = Real.exp (c * ‖v‖ ^ 2) * (2 * c * inner ℝ b b + 4 * c ^ 2 * (inner ℝ v b) ^ 2) := by
@@ -166,6 +172,7 @@ theorem gauss_fderiv_fderiv (c : ℝ) (v b : Pos) :
   ring
 
 
+/-- Laplacian of `exp(c‖x‖²)`. -/
 theorem gauss_lap (c : ℝ) (v : Pos) :
     Laplacian.laplacian (fun x : Pos => Real.exp (c * ‖x‖ ^ 2)) v
       = Real.exp (c * ‖v‖ ^ 2) * (6 * c + 4 * c ^ 2 * ‖v‖ ^ 2) := by
@@ -184,6 +191,7 @@ theorem gauss_lap (c : ℝ) (v : Pos) :
 
 -- from c26_W3.lean
 
+/-- The Fréchet derivative of `g` off the periods is `-K`. -/
 theorem fderiv_g_eq (I : Interaction) {y : Pos} (hy : y ∉ I.geom.periods) :
     fderiv ℝ I.g y = innerSL ℝ (-I.K y) := by
   have hg : fderiv ℝ I.g y = innerSL ℝ (gradient I.g y) := by
@@ -199,12 +207,14 @@ noncomputable def pairW (I : Interaction) {k : ℕ} (z : Fin k → Phase) (i a b
   if a < b then (if a = i then -I.K ((z i).1 - (z b).1) else 0)
     + (if b = i then I.K ((z a).1 - (z i).1) else 0) else 0
 
+/-- Splitting of the pair derivative vector into its two indicator parts. -/
 theorem pairW_split (I : Interaction) {k : ℕ} (z : Fin k → Phase) (i a b : Fin k) :
     pairW I z i a b = (if a = i then (if i < b then -I.K ((z i).1 - (z b).1) else 0) else 0)
       + (if b = i then (if a < i then I.K ((z a).1 - (z i).1) else 0) else 0) := by
   unfold pairW
   by_cases ha : a = i <;> by_cases hb : b = i <;> subst_vars <;> simp_all [lt_irrefl]
 
+/-- The pair derivative vectors sum to minus the force on particle `i`. -/
 theorem pairW_sum (I : Interaction) {k : ℕ} (z : Fin k → Phase) (i : Fin k)
     (hne : ∀ j, j ≠ i → (z i).1 - (z j).1 ∉ I.geom.periods) :
     ∑ a, ∑ b, pairW I z i a b = -∑ j ∈ Finset.univ.erase i, I.K ((z i).1 - (z j).1) := by
@@ -242,11 +252,13 @@ theorem pairW_sum (I : Interaction) {k : ℕ} (z : Fin k → Phase) (i : Fin k)
   rw [hs, Finset.sum_neg_distrib]
 
 
+/-- `g` is Fréchet differentiable off the periods. -/
 theorem g_hasFDerivAt (I : Interaction) {y : Pos} (hy : y ∉ I.geom.periods) :
     HasFDerivAt I.g (fderiv ℝ I.g y) y :=
   ((I.g_smooth.contDiffAt ((VPFPChaos.Oddness.periods_isClosed I).isOpen_compl.mem_nhds hy)).differentiableAt
     (by simp)).hasFDerivAt
 
+/-- Derivative in `x_i` of one pair term of `H_k`. -/
 theorem pair_hasFDerivAt (I : Interaction) {k : ℕ} (z : Fin k → Phase) (i a b : Fin k)
     (hne : ∀ j, j ≠ i → (z i).1 - (z j).1 ∉ I.geom.periods) :
     HasFDerivAt (fun x : Pos => if a < b then
@@ -364,6 +376,7 @@ theorem inner_gradient_eq (f : Pos → ℝ) (x v : Pos) :
 
 -- from c26_W5.lean
 
+/-- Derivative of the spatial weight `omegaW`. -/
 theorem omegaW_hasFDerivAt (x : Pos) :
     HasFDerivAt omegaW ((omegaW x / Real.sqrt (1 + ‖x‖ ^ 2)) • innerSL ℝ x) x := by
   have hs : HasFDerivAt (fun y : Pos => 1 + ‖y‖ ^ 2) (2 • innerSL ℝ x) x :=
@@ -378,6 +391,7 @@ theorem omegaW_hasFDerivAt (x : Pos) :
   simp [innerSL_apply_apply]
   field_simp
 
+/-- Bound on the directional derivative of `omegaW`. -/
 theorem omegaW_bound (x u : Pos) :
     |(omegaW x / Real.sqrt (1 + ‖x‖ ^ 2)) * inner ℝ x u| ≤ omegaW x * ‖u‖ := by
   have hs : 0 < Real.sqrt (1 + ‖x‖ ^ 2) := Real.sqrt_pos.2 (by positivity)
@@ -392,11 +406,13 @@ theorem omegaW_bound (x u : Pos) :
   linarith [h3]
 
 
+/-- Derivative of `omegaW` times a constant. -/
 theorem omegaW_mul_const_hasFDerivAt (x : Pos) (P : ℝ) :
     HasFDerivAt (fun y : Pos => omegaW y * P)
       (P • ((omegaW x / Real.sqrt (1 + ‖x‖ ^ 2)) • innerSL ℝ x)) x :=
   (omegaW_hasFDerivAt x).mul_const P
 
+/-- Bound on the directional derivative of `omegaW` times a constant. -/
 theorem omegaW_mul_const_bound (x u : Pos) (P : ℝ) (hP : 0 ≤ P) :
     |P * ((omegaW x / Real.sqrt (1 + ‖x‖ ^ 2)) * inner ℝ x u)| ≤ omegaW x * P * ‖u‖ := by
   rw [abs_mul, abs_of_nonneg hP]
@@ -405,6 +421,7 @@ theorem omegaW_mul_const_bound (x u : Pos) (P : ℝ) (hP : 0 ≤ P) :
       ≤ P * (omegaW x * ‖u‖) := mul_le_mul_of_nonneg_left h hP
     _ = omegaW x * P * ‖u‖ := by ring
 
+/-- Product of the spatial weights after moving one particle. -/
 theorem prod_update_fst {k : ℕ} (z : Fin k → Phase) (i : Fin k) (y : Pos) :
     ∏ j, omegaW ((Function.update z i (y, (z i).2) j).1)
       = omegaW y * ∏ j ∈ Finset.univ.erase i, omegaW ((z j).1) := by
@@ -417,6 +434,7 @@ theorem prod_update_fst {k : ℕ} (z : Fin k → Phase) (i : Fin k) (y : Pos) :
   rw [← h, he]
   simp only [Function.update_self]
 
+/-- `omegaFac` is differentiable in the position of particle `i`, with a bound by `omegaFac`. -/
 theorem omegaFac_hasFDerivAt (G : Geometry) {k : ℕ} (hk : 0 < k) (z : Fin k → Phase) (i : Fin k) :
     ∃ D : Pos →L[ℝ] ℝ, HasFDerivAt (fun y : Pos => omegaFac G hk (Function.update z i (y, (z i).2)))
       D (z i).1 ∧ ∀ u : Pos, |D u| ≤ omegaFac G hk z * ‖u‖ := by
@@ -470,12 +488,14 @@ theorem omegaFac_hasFDerivAt (G : Geometry) {k : ℕ} (hk : 0 < k) (z : Fin k �
       simpa [innerSL_apply_apply, mul_comm, mul_left_comm, mul_assoc] using h
 
 
+/-- Positions are unchanged by a velocity update. -/
 theorem fst_update_eq {k : ℕ} (z : Fin k → Phase) (i : Fin k) (x w w' : Pos) (a : Fin k) :
     (Function.update z i (x, w) a).1 = (Function.update z i (x, w') a).1 := by
   by_cases h : a = i
   · subst h; simp
   · simp [Function.update_of_ne h]
 
+/-- Velocities of particles other than `i` are unchanged by `update`. -/
 theorem snd_update_eq {k : ℕ} (z : Fin k → Phase) (i : Fin k) (x w : Pos) (a : Fin k) (h : a ≠ i) :
     (Function.update z i (x, w) a).2 = (z a).2 := by
   simp [Function.update_of_ne h]
@@ -549,6 +569,7 @@ theorem gaussC_hasFDerivAt (C c : ℝ) (w : Pos) :
   refine ((gauss_hasFDerivAt c w).const_mul C).congr_fderiv ?_
   exact smul_smul _ _ _
 
+/-- Gradient of `C exp(c‖x‖²)`. -/
 theorem gaussC_gradient (C c : ℝ) (w : Pos) :
     gradient (fun x : Pos => C * Real.exp (c * ‖x‖ ^ 2)) w
       = (C * Real.exp (c * ‖w‖ ^ 2) * (2 * c)) • w := by
@@ -565,6 +586,7 @@ theorem gaussC_gradient (C c : ℝ) (w : Pos) :
   ext u
   rw [InnerProductSpace.toDual_apply_apply, innerSL_apply_apply]
 
+/-- Second derivative of `C exp(c‖x‖²)` in directions `b, b`. -/
 theorem gaussC_fderiv_fderiv (C c : ℝ) (v b : Pos) :
     fderiv ℝ (fderiv ℝ (fun x : Pos => C * Real.exp (c * ‖x‖ ^ 2))) v b b
       = C * Real.exp (c * ‖v‖ ^ 2) * (2 * c * inner ℝ b b + 4 * c ^ 2 * (inner ℝ v b) ^ 2) := by
@@ -580,6 +602,7 @@ theorem gaussC_fderiv_fderiv (C c : ℝ) (v b : Pos) :
   rw [innerSL_apply_apply, real_inner_self_eq_norm_sq]
   ring
 
+/-- Laplacian of `C exp(c‖x‖²)`. -/
 theorem gaussC_lap (C c : ℝ) (v : Pos) :
     Laplacian.laplacian (fun x : Pos => C * Real.exp (c * ‖x‖ ^ 2)) v
       = C * Real.exp (c * ‖v‖ ^ 2) * (6 * c + 4 * c ^ 2 * ‖v‖ ^ 2) := by
@@ -610,6 +633,7 @@ theorem gradient_const_add_mul_norm_sq (a c : ℝ) (x : Pos) :
   ext u
   rw [InnerProductSpace.toDual_apply_apply, innerSL_apply_apply]
 
+/-- `omegaFac` depends only on the positions. -/
 theorem omegaFac_update_fst (G : Geometry) {k : ℕ} (hk : 0 < k) (z : Fin k → Phase) (i : Fin k)
     (x w w' : Pos) : omegaFac G hk (Function.update z i (x, w)) = omegaFac G hk (Function.update z i (x, w')) := by
   unfold omegaFac

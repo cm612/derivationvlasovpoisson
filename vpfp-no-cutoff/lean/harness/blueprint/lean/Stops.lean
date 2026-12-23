@@ -373,7 +373,7 @@ Proof: `dynkin_killed` (D8) for the frozen system (`StoppedSys`, `ζ = ζ_1`), k
 (Itô formula replaced by Dynkin: no martingale is needed); the same splitting `b = b⁰ + ext`, the same exchangeability (`k = 2 < N`), `c ≥ W_2 ≥ 0` and `ψ ≥ 0` as in `hier_weak_ineq`; the difference is that the left side is the
 *stopped* value, which is where the exit contributes. -/
 theorem hier_stopped_ineq (h2 : 2 ≤ D.N) (h3 : 3 ≤ D.N) {ψ : (Fin 2 → Phase) → ℝ} {K : ℝ} (hψ : IsC3b ψ K) (hψ0 : ∀ z, 0 ≤ ψ z) :
-    ∫ p in {p | ¬ Disc I.geom D.N D.A0 (D.Zr 0 p)}, Real.exp (-Aint I.ε D.A0 D.A D.M D.Cs I.geom D.Zr D.T p) *
+    ∫ p in {p | 0 < D.z1 p}, Real.exp (-Aint I.ε D.A0 D.A D.M D.Cs I.geom D.Zr D.T p) *
         ψ (Zk I.ε D.A0 D.A D.M I.geom D.Zr h2 D.T p) ∂D.P
       ≤ ∫ z, ψ z ∂(D.mu h2 0) + ∫ u in (0 : ℝ)..(D.T : ℝ),
         ((∫ z, (genK I.σ ψ z (intForce I D.N z) - Wk I.geom D.N 2 D.Cs z * ψ z) ∂(D.mu h2 u.toNNReal))
