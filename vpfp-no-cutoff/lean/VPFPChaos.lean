@@ -1,7 +1,11 @@
 module
 
+public import VPFPChaos.Endgame.Arith
+public import VPFPChaos.Endgame.Columns
+public import VPFPChaos.Forward.Defs
 public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
+public import VPFPChaos.Hierarchy.EnergyMollId
 public import VPFPChaos.Hierarchy.EnergyStatic
 public import VPFPChaos.Hierarchy.Flux
 public import VPFPChaos.Hierarchy.FluxGeom
