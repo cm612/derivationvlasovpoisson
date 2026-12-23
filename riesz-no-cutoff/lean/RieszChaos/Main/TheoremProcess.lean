@@ -37,11 +37,13 @@ Conventions recorded in this module:
 * `1 < α ≤ maxSubcriticalAlpha` (`maxSubcriticalAlpha = 1927/1000`, TeX 141)
   is converted internally to `IsRieszExponent α` (TeX 75); `StrongProfile α T f`
   is required only when `shortProofThreshold ≤ α` (`9 - √51`, TeX 142).
-* The Vlasov frame, propagator, constant action and spectral resolutions for
-  `A_t = U_t^* U_t - I` are packaged in `LinearisedData` and supplied by the
-  separate open existence node `exists_linearisedData`; an object is chosen by
-  `chosenLinearisedData`.  The isonormal process is packaged in
-  `IsonormalData` and chosen from the proved `exists_isonormalProcess`.
+* The Vlasov frame, norm-continuous propagator and constant action are packaged
+  in `LinearisedData`, supplied by `exists_linearisedData`, and universally
+  quantified in the headline theorem. Spectral resolutions of
+  `A_t = U_t^* U_t - I` are separate arguments supplied by
+  `A_t_hilbertSchmidt_selfAdjoint_positive` and
+  `exists_A_t_spectralResolution`. The isonormal process is packaged in
+  `IsonormalData` and also universally quantified.
 * `ProcessTest` carries both a physical test function `φ_t : ℝ⁶ → ℝ` and its
   `L²(f_0 dz)` class `φ_t.toLp`, with explicit a.e. equality, zero average via
   `integralCLM₂`, joint `C¹` regularity in time and phase, and uniform
@@ -276,6 +278,7 @@ structure LinearisedData (α T : ℝ) (f : ℝ → Phase → ℝ) where
   /-- `U_{t,s}` is the linearised propagator with generator `T_t`
   represented by the pulled-back linearised kernels `T_t(Φ_{t,0}·, Φ_{t,0}·)`
   on `[0,T+1]` (TeX 172–180). -/
+  T_continuous : ContinuousOn Tfam (profileTimeInterval T)
   propagator : IsLinearisedPropagator (profileTimeInterval T)
     (pulledBackKernel α f Φ) Tfam Ufam
   /-- `U_t = U_{t,0}` fixes constants (constant extension of the `L²₀`
@@ -292,18 +295,11 @@ structure LinearisedData (α T : ℝ) (f : ℝ → Phase → ℝ) where
   to `L²₀` (TeX 168–194). -/
   adjoint_preserves_average : ∀ t ∈ profileTimeInterval T, ∀ x : Lp ℝ 2 (vlasovMeasure f 0),
     integralCLM₂ (vlasovMeasure f 0) (((Ufam t 0)†) x) = integralCLM₂ (vlasovMeasure f 0) x
-  /-- A spectral resolution of `A_t = U_t^* U_t - I` for every `t ∈ [0,T+1]`
-  (TeX 184–194). -/
-  spectral : ∀ t ∈ profileTimeInterval T, HasSpectralResolution (A_t Ufam t)
-
 /-- **Open existence node (linearised Vlasov data, Phase 2/3).** Under
 `eq:base` with `1 < α ≤ maxSubcriticalAlpha` and `eq:strong` when
-`shortProofThreshold ≤ α`, the Vlasov frame, the pulled-back linearised
-propagator, its constant action and spectral resolutions of `A_t` exist as
-packaged in `LinearisedData` (TeX 88–92, 106–120, 141–142, 168–194,
-196–199).  This keeps all these objects out of the headline hypotheses as
-arbitrary inputs; the isonormal process is handled separately by the proved
-`exists_isonormalProcess`. -/
+`shortProofThreshold ≤ α`, the Vlasov frame, its norm-continuous generator,
+the pulled-back propagator and its constant action exist as packaged in
+`LinearisedData` (TeX 88–92, 106–120, 141–142, 168–194, 196–199). -/
 theorem exists_linearisedData {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)
@@ -311,14 +307,29 @@ theorem exists_linearisedData {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
     Nonempty (LinearisedData α T f) := by
   sorry
 
-/-- The chosen `LinearisedData` object for the profile `f`, selected from the
-open existence node `exists_linearisedData` (TeX 168–194, 196–199). -/
-noncomputable def chosenLinearisedData {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
+/-- **Open operator node (the covariance defect, stated once).** Under the
+hypotheses of `theo:main`, `A_t = U_t^*U_t-I` is Hilbert–Schmidt,
+self-adjoint, and `I + A_t = U_t^*U_t` is strictly positive. -/
+theorem A_t_hilbertSchmidt_selfAdjoint_positive {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)
-    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f) :
-    LinearisedData α T f :=
-  Classical.choice (exists_linearisedData hα1 hαmax hbase hstrong)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (D : LinearisedData α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    IsHilbertSchmidt (A_t D.Ufam t) ∧ IsSelfAdjoint (A_t D.Ufam t) ∧
+      IsStrictlyPositive (1 + A_t D.Ufam t) := by
+  sorry
+
+/-- Spectral resolutions are supplied separately from `LinearisedData` by
+`A_t_hilbertSchmidt_selfAdjoint_positive` and the generic spectral theorem. -/
+theorem exists_A_t_spectralResolution {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (D : LinearisedData α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    Nonempty (HasSpectralResolution (A_t D.Ufam t)) := by
+  obtain ⟨hHS, hsa, hpos⟩ := A_t_hilbertSchmidt_selfAdjoint_positive
+    hα1 hαmax hbase hstrong D ht
+  exact exists_hasSpectralResolution _ hHS hsa hpos
 
 /-! ## Path-valued empirical fields, likelihood and residual -/
 
@@ -393,6 +404,8 @@ field `W` drives both components. -/
 noncomputable def processLimitAt {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
+    (res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T,
+      HasSpectralResolution (A_t D.Ufam t))
     {m : ℕ} (φ : Fin m → ProcessTest f T) (ω : W.Ω)
     (t : processTimeInterval T) : (Fin m → ℝ) × ℝ := by
   letI : MeasurableSpace W.Ω := W.mΩ
@@ -401,7 +414,7 @@ noncomputable def processLimitAt {α T : ℝ} {f : ℝ → Phase → ℝ}
     mem_profileTimeInterval_of_mem_processTimeInterval t.2
   exact
     (fun k : Fin m => W.W (adjointTestClass D (φ k) t.1) ω,
-      (1 / 2 : ℝ) * secondChaos (D.spectral t.1 ht) W.W W.μ ω +
+      (1 / 2 : ℝ) * secondChaos (res t.1 ht) W.W W.μ ω +
         RieszChaos.m (A_t D.Ufam t.1))
 
 /-- A continuous modification of the limiting Gaussian path (TeX 196–209).
@@ -411,6 +424,8 @@ replaced by the zero path. -/
 structure ContinuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
+    (res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T,
+      HasSpectralResolution (A_t D.Ufam t))
     {m : ℕ} (φ : Fin m → ProcessTest f T) where
   /-- The continuous-map-valued limiting path (TeX 196–209). -/
   path : W.Ω → C(processTimeInterval T, (Fin m → ℝ) × ℝ)
@@ -419,35 +434,35 @@ structure ContinuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
   /-- Every time evaluation agrees with the explicit Gaussian limit almost surely
   (TeX 202–206). -/
   ae_eq : letI : MeasurableSpace W.Ω := W.mΩ; ∀ t : processTimeInterval T, ∀ᵐ ω ∂W.μ,
-    path ω t = processLimitAt D W φ ω t
+    path ω t = processLimitAt D W res φ ω t
 
 /-- Existence of a continuous modification of the limiting Gaussian process
 (TeX 196–209).  This is a separate Phase-2 proof node: the arbitrary isonormal
 path need not itself be continuous, so a continuous modification, not a zero
 fallback, is required. -/
 theorem exists_continuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
+    (res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T,
+      HasSpectralResolution (A_t D.Ufam t))
     {m : ℕ} (φ : Fin m → ProcessTest f T) :
-    Nonempty (ContinuousLimitModel D W φ) := by
+    Nonempty (ContinuousLimitModel D W res φ) := by
   sorry
 
-/-- The chosen continuous modification of the limiting Gaussian process
-(TeX 196–209). -/
-noncomputable def chosenContinuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (D : LinearisedData α T f)
-    (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    {m : ℕ} (φ : Fin m → ProcessTest f T) : ContinuousLimitModel D W φ :=
-  Classical.choice (exists_continuousLimitModel D W φ)
-
-/-- The limiting path-valued random variable of `theorem_process`: the chosen
-continuous modification of `processLimitAt` (TeX 196–209, 202–206). -/
+/-- The limiting path-valued random variable determined by an arbitrary
+continuous modification `L` (TeX 196–209, 202–206). -/
 noncomputable def processLimitPath {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    {m : ℕ} (φ : Fin m → ProcessTest f T) (ω : W.Ω) :
+    (res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T,
+      HasSpectralResolution (A_t D.Ufam t))
+    {m : ℕ} (φ : Fin m → ProcessTest f T)
+    (L : ContinuousLimitModel D W res φ) (ω : W.Ω) :
     C(processTimeInterval T, (Fin m → ℝ) × ℝ) :=
-  (chosenContinuousLimitModel D W φ).path ω
+  L.path ω
 
 /-! ## The phase-2 headline statement `theo:process` -/
 
@@ -469,10 +484,9 @@ each in `HH = L²₀(f_0 dz)` via zero average `integralCLM₂`, jointly `C¹` i
 time and phase and uniformly bounded in `C_b¹` together with its time
 derivative.
 
-Then, with `D = chosenLinearisedData …` (`LinearisedData`: Vlasov frame,
-linearised propagator, constant action and spectral resolutions of
-`A_t = U_t^* U_t - I`, TeX 168–194) and `W = chosenIsonormalData …`
-(isonormal on `L²(f_0 dz)`, TeX 184–188), we have:
+Then, for arbitrary `D : LinearisedData α T f`, isonormal data `W`, a
+separately supplied spectral family `res`, and continuous modification `L`,
+we have:
 
 1. **Joint convergence in `C([0,T])`** (TeX 200–206):
    the `C([0,T], (Fin m → ℝ) × ℝ)`-valued random variables
@@ -482,7 +496,7 @@ linearised propagator, constant action and spectral resolutions of
    Here `X_{N,t}(φ^k_t) = N^{-1/2} ∑_i φ^k_t(Φ_{0,t}(S_N(t)Z)_i)` is the
    existing `pulledBackEmpiricalField` (TeX 168–171, 181–182),
    `Λ_{N,t}` is the existing `pathLogRatio` (`eq:log`, TeX 97–100),
-   `I₂(A_t)` is `secondChaos` along the chosen resolution `D.spectral t`, and
+   `I₂(A_t)` is `secondChaos` along the supplied resolution `res t`, and
    `m` is `TraceLog.m` (TeX 184–194).  The same isonormal `W` drives both the
    empirical and likelihood components.
 
@@ -493,18 +507,19 @@ linearised propagator, constant action and spectral resolutions of
 
 The quantifiers over `α, T, f`, the conditional strong hypothesis, the flow
 family `S` and the finite test list `φ` are all outside the limits `N → ∞`;
-`D` and `W` are chosen objects, not headline hypotheses. -/
+`D`, `W`, `res` and `L` are universally quantified, not chosen objects. -/
 theorem theorem_process {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
     (hS : ∀ N, IsRieszParticleFlow α (S N))
-    {m : ℕ} (φ : Fin m → ProcessTest f T) :
-    let D : LinearisedData α T f :=
-      chosenLinearisedData hα1 hαmax hbase hstrong
-    let W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)) :=
-      chosenIsonormalData (Lp ℝ 2 (vlasovMeasure f 0))
+    {m : ℕ} (φ : Fin m → ProcessTest f T)
+    (D : LinearisedData α T f)
+    (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
+    (res : ∀ t : ℝ, ∀ _ht : t ∈ profileTimeInterval T,
+      HasSpectralResolution (A_t D.Ufam t))
+    (L : ContinuousLimitModel D W res φ) :
     letI : MeasurableSpace W.Ω := W.mΩ
     haveI : IsProbabilityMeasure W.μ := W.prob
     letI : ∀ N : ℕ, IsProbabilityMeasure (initialProductLaw (f 0) N) :=
@@ -512,7 +527,7 @@ theorem theorem_process {T : ℝ} {f : ℝ → Phase → ℝ} {α : ℝ}
     TendstoInDistribution
         (fun (N : ℕ) (Z : Config N) => processJointPath D (S N) φ Z)
         atTop
-        (fun ω => processLimitPath D W φ ω)
+        (fun ω => processLimitPath D W res φ L ω)
         (fun N => initialProductLaw (f 0) N)
         W.μ ∧
       ∀ ε : ℝ, 0 < ε → Tendsto

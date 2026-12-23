@@ -84,13 +84,6 @@ theorem exists_predictionData {α T : ℝ} {f : ℝ → Phase → ℝ}
     Nonempty (PredictionData α T f row χ) := by
   sorry
 
-/-- The predicted paths chosen from `exists_predictionData`. -/
-noncomputable def chosenPredictionData {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : StrongProfile α T f)
-    (row : ScalesRow) (hrow : IsSignScaleRow row)
-    (χ : ℝ → ℝ) (hχ : SmoothCutoff χ) : PredictionData α T f row χ :=
-  Classical.choice (exists_predictionData hα hf row hrow χ hχ)
-
 /-! ## The predicted force and multiplier `L_{ij}` -/
 
 /-- The force `q(Y) = K(Y)(χ(|Y|/R_*)-χ(|Y|/a))` of Section 4. -/
@@ -273,8 +266,8 @@ theorem lemma_sign {α T : ℝ} {f : ℝ → Phase → ℝ}
     (r : ℕ) (hr : r ≤ 64)
     (blocks : (N : ℕ) → Fin r → SignBlock N)
     (hvalid : SignBlocksValid row blocks)
-    (hdisjoint : ∀ N, SignBlocksDisjoint (blocks N)) :
-    let D : PredictionData α T f row χ := chosenPredictionData hα hf row hrow χ hχ
+    (hdisjoint : ∀ N, SignBlocksDisjoint (blocks N))
+    (D : PredictionData α T f row χ) :
     (∀ N s, s ∈ Set.Icc (0 : ℝ) T → ∀ u : Fin r → ℝ,
       (∀ e, u e ∈ Set.Icc (0 : ℝ) (signH row N)) →
       Integrable (signProduct D (blocks N) s u) (productLaw f s N)) ∧

@@ -34,33 +34,36 @@ namespace RieszChaos
 
 /-- The error in `eq:TV` at a time in `[0,T]` (TeX 146–151). -/
 noncomputable def mainProcessTVError {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f)
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     {N : ℕ} (S : ℝ → Config N → Config N)
     {t : ℝ} (ht : t ∈ processTimeInterval T) (k : ℕ) (hk : k ≤ N) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
   letI := D.finiteMeasure
-  exact mainTVError hbase D S t
+  exact mainTVError D B S t
     (mem_profileTimeInterval_of_mem_processTimeInterval ht) k hk
 
 /-- The literal supremum in `eq:TV`, over `t ∈ [0,T]` and `1 ≤ k ≤ N`
 (TeX 146–151).  At `N = 0` the indexing type is empty and `sSup ∅ = 0` in
 `ℝ`, which is consistent with the limit as `N → ∞`. -/
 noncomputable def mainTVSupremum {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f)
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     (S : (N : ℕ) → ℝ → Config N → Config N) (N : ℕ) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
   letI := D.finiteMeasure
   exact sSup (Set.range (fun q : (processTimeInterval T) ×
       {k : ℕ // 1 ≤ k ∧ k ≤ N} =>
-    mainProcessTVError hbase D (S N) q.1.2 q.2.1 q.2.2.2))
+    mainProcessTVError D B (S N) q.1.2 q.2.1 q.2.2.2))
 
 /-- The `N = 0` supremum is empty and hence vanishes under the real `sSup`
 convention. -/
 theorem mainTVSupremum_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f)
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     (S : (N : ℕ) → ℝ → Config N → Config N) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
-    mainTVSupremum hbase D S 0 = 0 := by
+    mainTVSupremum D B S 0 = 0 := by
   let _ := D.finiteMeasure
   let _ : IsEmpty {k : ℕ // 1 ≤ k ∧ k ≤ 0} :=
     ⟨fun k => by
@@ -77,13 +80,10 @@ theorem theorem_main_hilbertSchmidt {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
-    (t : ℝ) (ht : t ∈ profileTimeInterval T) :
-    let D : LinearisedData α T f :=
-      chosenLinearisedData hα1 hαmax hbase hstrong
+    (D : LinearisedData α T f) (t : ℝ) (ht : t ∈ profileTimeInterval T) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     IsHilbertSchmidt (centredSigmaOperator D t ht - 1) := by
-  exact sigma_sub_one_hilbertSchmidt hα1 hαmax hbase hstrong
-    (chosenLinearisedData hα1 hαmax hbase hstrong) t ht
+  exact sigma_sub_one_hilbertSchmidt hα1 hαmax hbase hstrong D t ht
 
 /-! ## Uniform Gaussian approximation -/
 
@@ -93,11 +93,11 @@ theorem theorem_main_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (_hS : ∀ N, IsRieszParticleFlow α (S N)) :
-    let D : LinearisedData α T f :=
-      chosenLinearisedData hα1 hαmax hbase hstrong
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
-    Tendsto (mainTVSupremum hbase D S) atTop (𝓝 0) := by
+    Tendsto (mainTVSupremum D B S) atTop (𝓝 0) := by
   sorry
 
 /-! ## The `k = o(N)` dichotomy -/
@@ -157,13 +157,13 @@ theorem theorem_main {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (hS : ∀ N, IsRieszParticleFlow α (S N)) :
-    let D : LinearisedData α T f :=
-      chosenLinearisedData hα1 hαmax hbase hstrong
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     (∀ t : ℝ, ∀ ht : t ∈ profileTimeInterval T,
       IsHilbertSchmidt (centredSigmaOperator D t ht - 1)) ∧
-    Tendsto (mainTVSupremum hbase D S) atTop (𝓝 0) ∧
+    Tendsto (mainTVSupremum D B S) atTop (𝓝 0) ∧
     (∀ {t : ℝ}, t ∈ Set.Ioc 0 T → ∀ (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N),
       Tendsto (fun N : ℕ => tvDistPaper
         (marginalLaw (S N) (f 0) t (k N) (hk N)) (productLaw f t (k N)))
@@ -174,10 +174,10 @@ theorem theorem_main {α T : ℝ} {f : ℝ → Phase → ℝ}
         (Tendsto (fun N : ℕ =>
           (particleLaw (S N) (f 0) (t N)).real (A N)) atTop (𝓝 0) ↔
         Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0))) := by
-  refine ⟨?_, theorem_main_tv hα1 hαmax hbase hstrong S hS,
+  refine ⟨?_, theorem_main_tv hα1 hαmax hbase hstrong S hS D B,
     ?_, ?_⟩
   · intro t ht
-    exact theorem_main_hilbertSchmidt hα1 hαmax hbase hstrong t ht
+    exact theorem_main_hilbertSchmidt hα1 hαmax hbase hstrong D t ht
   · intro t ht k hk
     exact theorem_main_dichotomy hα1 hαmax hbase hstrong S hS ht k hk
   · intro t ht A hA

@@ -42,12 +42,12 @@ noncomputable def schattenCovarianceRemainder {α T : ℝ} {f : ℝ → Phase �
 Under `eq:base` and `1 < α ≤ 2`, there are a uniform `S₄` proof and bound for
 the pulled-back generator `T_s`, and Hilbert–Schmidt proofs for
 `U_t^*U_t-I+J_t` and `U_tU_t^*-I+J_t`, whose summed Hilbert–Schmidt norms are
-at most `C t²`.  The chosen data are the actual Vlasov frame and linearised
-propagator, not additional operator hypotheses. -/
+at most `C t²`.  The theorem is quantified over every propagator-only data
+structure; `IsLinearisedPropagator.unique` shows that its fields determine
+`U`. -/
 theorem lemma_schatten {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f) :
-    let hα : IsRieszExponent α := ⟨hα1, hα2.trans_lt (by norm_num)⟩
-    let D : LinearisedPropagatorData α T f := chosenLinearisedPropagatorData hα hbase
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
+    (D : LinearisedPropagatorData α T f) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     ∃ (hT : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))
       (hR : ∀ t ∈ Set.Icc (0 : ℝ) T,

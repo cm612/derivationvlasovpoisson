@@ -2,6 +2,9 @@ module
 
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Infra.Schatten
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # The linearised Vlasov equation and its propagator
@@ -72,7 +75,7 @@ and interface lemmas are complete and use only standard axioms.
 @[expose] public section
 
 open MeasureTheory
-open scoped InnerProduct InnerProductSpace
+open scoped InnerProduct InnerProductSpace ENNReal
 
 namespace RieszChaos
 
@@ -469,6 +472,119 @@ lemma IsLinearisedPropagator.inverse_right {μ : Measure Phase} {S : Set ℝ}
     U s t ∘L U t s = 1 :=
   (hU.inverse hs ht).2
 
+/-! ## Uniqueness of the propagator -/
+
+/-- Two propagators on a closed interval with the same norm-continuous
+operator family coincide.  The proof differentiates the two Picard integrals
+and applies Gronwall to their difference; the two inverse identities extend
+the result to either time order. -/
+theorem IsLinearisedPropagator.unique {μ : Measure Phase} {a b : ℝ}
+    {K : ℝ → Phase → Phase → ℝ}
+    {T : ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)}
+    {U V : ℝ → ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)}
+    (hU : IsLinearisedPropagator (Set.Icc a b) K T U)
+    (hV : IsLinearisedPropagator (Set.Icc a b) K T V)
+    (hT : ContinuousOn T (Set.Icc a b)) :
+    ∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc a b, U t s = V t s := by
+  have hforward : ∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc a b, s ≤ t →
+      ∀ x : Lp ℝ 2 μ, U t s x = V t s x := by
+    intro s hs t ht hst x
+    have hsub : Set.Icc s t ⊆ Set.Icc a b := Set.Icc_subset_Icc hs.1 ht.2
+    have hs' : s ∈ Set.Icc s t := ⟨le_rfl, hst⟩
+    have hcontT : ContinuousOn T (Set.Icc s t) := hT.mono hsub
+    have hUcont : ContinuousOn (fun r : ℝ => U r s x) (Set.Icc s t) := by
+      have hprim := intervalIntegral.continuousOn_primitive_interval'
+        (hU.integrable s (hsub hs') t ht x) Set.left_mem_uIcc
+      rw [Set.uIcc_of_le hst] at hprim
+      refine ((continuousOn_const (c := x)).sub hprim).congr ?_
+      intro r hr
+      exact hU.integral_eq s (hsub hs') r (hsub hr) x
+    have hVcont : ContinuousOn (fun r : ℝ => V r s x) (Set.Icc s t) := by
+      have hprim := intervalIntegral.continuousOn_primitive_interval'
+        (hV.integrable s (hsub hs') t ht x) Set.left_mem_uIcc
+      rw [Set.uIcc_of_le hst] at hprim
+      refine ((continuousOn_const (c := x)).sub hprim).congr ?_
+      intro r hr
+      exact hV.integral_eq s (hsub hs') r (hsub hr) x
+    have hcompU : ContinuousOn (fun r : ℝ => T r (U r s x)) (Set.Icc s t) :=
+      hcontT.clm_apply hUcont
+    have hcompV : ContinuousOn (fun r : ℝ => T r (V r s x)) (Set.Icc s t) :=
+      hcontT.clm_apply hVcont
+    let w : ℝ → Lp ℝ 2 μ := fun r =>
+      (x - ∫ u in s..r, T u (U u s x)) - (x - ∫ u in s..r, T u (V u s x))
+    let w' : ℝ → Lp ℝ 2 μ := fun r => -(T r) (U r s x - V r s x)
+    have hwcont : ContinuousOn w (Set.Icc s t) := by
+      have hprimU := intervalIntegral.continuousOn_primitive_interval'
+        (hU.integrable s (hsub hs') t ht x) Set.left_mem_uIcc
+      have hprimV := intervalIntegral.continuousOn_primitive_interval'
+        (hV.integrable s (hsub hs') t ht x) Set.left_mem_uIcc
+      rw [Set.uIcc_of_le hst] at hprimU hprimV
+      exact ((continuousOn_const (c := x)).sub hprimU).sub ((continuousOn_const (c := x)).sub hprimV)
+    have hwderiv : ∀ r ∈ Set.Ico s t, HasDerivWithinAt w (w' r) (Set.Ici r) r := by
+      intro r hr
+      have hrIcc : r ∈ Set.Icc s t := Set.Ico_subset_Icc_self hr
+      let _ : Fact (r ∈ Set.Icc s t) := ⟨hrIcc⟩
+      have hderivU : HasDerivWithinAt (fun r : ℝ => x - ∫ u in s..r, T u (U u s x))
+          (-(T r) (U r s x)) (Set.Ici r) r := by
+        apply HasDerivWithinAt.mono_of_mem_nhdsWithin _
+          (Icc_mem_nhdsGE_of_mem hr)
+        exact (intervalIntegral.integral_hasDerivWithinAt_right
+          (hU.integrable s (hsub hs') r (hsub hrIcc) x)
+          (hcompU.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc r)
+          (hcompU.continuousWithinAt hrIcc)).const_sub x
+      have hderivV : HasDerivWithinAt (fun r : ℝ => x - ∫ u in s..r, T u (V u s x))
+          (-(T r) (V r s x)) (Set.Ici r) r := by
+        apply HasDerivWithinAt.mono_of_mem_nhdsWithin _
+          (Icc_mem_nhdsGE_of_mem hr)
+        exact (intervalIntegral.integral_hasDerivWithinAt_right
+          (hV.integrable s (hsub hs') r (hsub hrIcc) x)
+          (hcompV.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc r)
+          (hcompV.continuousWithinAt hrIcc)).const_sub x
+      convert hderivU.sub hderivV using 1 <;> (simp only [w', map_sub]; abel)
+    obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hcontT
+    let K : ℝ := max C 0
+    have hK : ∀ r ∈ Set.Icc s t, ‖T r‖ ≤ K := by
+      intro r hr
+      exact (hC r hr).trans (le_max_left _ _)
+    have hw_eq : ∀ r ∈ Set.Icc s t, w r = U r s x - V r s x := by
+      intro r hr
+      simp only [w]
+      rw [hU.integral_eq s (hsub hs') r (hsub hr) x,
+        hV.integral_eq s (hsub hs') r (hsub hr) x]
+    have hwbound : ∀ r ∈ Set.Ico s t, ‖w' r‖ ≤ K * ‖w r‖ := by
+      intro r hr
+      calc
+        ‖w' r‖ = ‖T r (U r s x - V r s x)‖ := by simp only [w', norm_neg]
+        _ ≤ ‖T r‖ * ‖U r s x - V r s x‖ := (T r).le_opNorm _
+        _ ≤ K * ‖U r s x - V r s x‖ :=
+          mul_le_mul_of_nonneg_right (hK r (Set.Ico_subset_Icc_self hr)) (norm_nonneg _)
+        _ = K * ‖w r‖ := by rw [hw_eq r (Set.Ico_subset_Icc_self hr)]
+    have hwzero : w t = 0 := by
+      apply eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
+        (f := w) (f' := w') (K := K) hwcont hwderiv
+      · simp [w]
+      · exact hwbound
+      · exact ⟨hst, le_rfl⟩
+    calc
+      U t s x = x - ∫ u in s..t, T u (U u s x) := hU.integral_eq s (hsub hs') t ht x
+      _ = x - ∫ u in s..t, T u (V u s x) := sub_eq_zero.mp hwzero
+      _ = V t s x := (hV.integral_eq s (hsub hs') t ht x).symm
+  intro s hs t ht
+  by_cases hst : s ≤ t
+  · apply ContinuousLinearMap.ext
+    exact hforward s hs t ht hst
+  · have hts : t ≤ s := le_of_not_ge hst
+    have hrev : U s t = V s t := by
+      apply ContinuousLinearMap.ext
+      exact hforward t ht s hs hts
+    calc
+      U t s = 1 ∘L U t s := by ext x; simp
+      _ = (V t s ∘L V s t) ∘L U t s := by rw [hV.inverse_right ht hs]
+      _ = V t s ∘L (V s t ∘L U t s) := by rw [ContinuousLinearMap.comp_assoc]
+      _ = V t s ∘L (U s t ∘L U t s) := by rw [← hrev]
+      _ = V t s ∘L 1 := by rw [hU.inverse_left ht hs]
+      _ = V t s := by ext x; simp
+
 /-! ## Propagator-only data, without a spectral Hilbert–Schmidt hypothesis -/
 
 /-- The Vlasov frame and linearised propagator under `eq:base`, without the
@@ -481,6 +597,7 @@ structure LinearisedPropagatorData (α T : ℝ) (f : ℝ → Phase → ℝ) wher
   Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))
   Ufam : ℝ → ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))
   frame : IsVlasovFrame α T f Φ
+  T_continuous : ContinuousOn Tfam (profileTimeInterval T)
   propagator : IsLinearisedPropagator (profileTimeInterval T)
     (pulledBackKernel α f Φ) Tfam Ufam
 
@@ -492,13 +609,6 @@ theorem exists_linearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
     Nonempty (LinearisedPropagatorData α T f) := by
   sorry
-
-/-- The propagator-only data chosen from
-`exists_linearisedPropagatorData`. -/
-noncomputable def chosenLinearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
-    LinearisedPropagatorData α T f :=
-  Classical.choice (exists_linearisedPropagatorData hα hbase)
 
 /-! ## Centring, constants and the centred `L²₀` frame (TeX 134–138, 176–180, 380–382) -/
 
@@ -605,11 +715,37 @@ lemma A_t_R_killsConstants {μ : Measure Phase} [IsFiniteMeasure μ]
   intro c
   simp [A_t_R, P_R, hU c, hUstar c]
 
-/-- **Open proof node (adjoint kernel representation, Phase 3).** If `K`
-is a Hilbert–Schmidt kernel on `μ × μ` and `T` is a bounded operator on
-`L²(μ)` represented by `K`, then the `L²(μ)`-adjoint `T†` is represented
-by the transposed kernel `K^*(z,z') = K(z',z)` (TeX 176–188, 376–382). -/
+/-- A real kernel with measurability and the two Schur row/column bounds.
+The bounds use lintegrals, so a nonintegrable kernel cannot pass through the
+real-integral junk convention. -/
+structure IsSchurKernel (μ : Measure Phase) (K : Phase → Phase → ℝ) : Prop where
+  measurable : Measurable (Function.uncurry K)
+  row : ∃ C : ℝ≥0∞, ∀ᵐ z ∂μ, ∫⁻ z' : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+  column : ∃ C : ℝ≥0∞, ∀ᵐ z' ∂μ, ∫⁻ z : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+
+/-- The zero kernel satisfies both Schur bounds. -/
+theorem isSchurKernel_zero (μ : Measure Phase) :
+    IsSchurKernel μ (fun (_ _ : Phase) => (0 : ℝ)) where
+  measurable := measurable_const
+  row := ⟨0, by simp⟩
+  column := ⟨0, by simp⟩
+
+/-- **Open proof node (adjoint kernel representation through Schur bounds,
+Phase 3).** If `K` satisfies the two Schur bounds and `T` is represented by
+`K`, then `T†` is represented by the transposed kernel (TeX 176–188,
+376–382). -/
 theorem representsIntegralOperator_adjoint {μ : Measure Phase} [SFinite μ]
+    {K : Phase → Phase → ℝ} (hK : IsSchurKernel μ K)
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : RepresentsIntegralOperator K T) :
+    RepresentsIntegralOperator (transposedKernel K) (T†) := by
+  sorry
+
+/-- **Open proof node (adjoint kernel representation, Hilbert–Schmidt form,
+Phase 3).** If `K` is a Hilbert–Schmidt kernel on `μ × μ` and `T` is a
+bounded operator on `L²(μ)` represented by `K`, then the `L²(μ)`-adjoint
+`T†` is represented by the transposed kernel `K^*(z,z') = K(z',z)`
+(TeX 176–188, 376–382). -/
+theorem representsIntegralOperator_adjoint_of_hilbertSchmidt {μ : Measure Phase} [SFinite μ]
     {K : Phase → Phase → ℝ} (hK : IsHilbertSchmidtKernel μ K)
     {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : RepresentsIntegralOperator K T) :
     RepresentsIntegralOperator (transposedKernel K) (T†) := by
@@ -683,6 +819,18 @@ theorem exists_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
       RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam := by
   sorry
 
+/-- **Open proof node (norm continuity of the pulled-back generator, Phase 3).**
+Under `eq:base`, the pulled-back integral operator `T_t` is norm-continuous
+on `[0,T+1]` (TeX 176–181 and the review's Schur/dominated-convergence
+argument). -/
+theorem continuousOn_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
+    {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ)
+    (Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)))
+    (hrep : RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam) :
+    ContinuousOn Tfam (profileTimeInterval T) := by
+  sorry
+
 /-- **Open proof node (bounded regularised operator, Phase 3).** For
 `χ` a smooth cutoff, `R > 0` and `t ∈ [0,T+1]`, the regularised
 pulled-back kernel defines a bounded integral operator on `L²(f_0 dz)`
@@ -695,18 +843,17 @@ theorem exists_regularisedPulledBackOperator {α T : ℝ} {f : ℝ → Phase →
       RepresentsRegularisedPulledBackKernelsOn α χ R f Φ (profileTimeInterval T) Tfam := by
   sorry
 
-/-- **Open proof node (propagator existence, Phase 3).** If `T_s` is a
-continuous (in operator norm) bounded operator family represented by
-kernels `K_s`, then the forward integral equation
-`U_{t,s} = I - ∫_s^t T_r U_{r,s} dr` has a bounded two-parameter
-propagator on `L²(μ)` for all `s,t ∈ ℝ` (TeX 172–175, 484–494). -/
-theorem exists_isLinearisedPropagator {μ : Measure Phase}
+/-- **Open proof node (propagator existence on an interval, Phase 3).** If
+`T_s` is norm-continuous on `S = [a,b]` and represented by kernels `K_s`,
+then the forward integral equation has a bounded two-parameter propagator on
+`L²(μ)` for all `s,t ∈ S` (TeX 172–175, 484–494). -/
+theorem exists_isLinearisedPropagator {μ : Measure Phase} {a b : ℝ}
     {K : ℝ → Phase → Phase → ℝ}
     {T : ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)}
-    (hrep : ∀ t : ℝ, RepresentsIntegralOperator (K t) (T t))
-    (hcont : Continuous T) :
+    (hrep : ∀ t ∈ Set.Icc a b, RepresentsIntegralOperator (K t) (T t))
+    (hcont : ContinuousOn T (Set.Icc a b)) :
     ∃ U : ℝ → ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ),
-      IsLinearisedPropagator Set.univ K T U := by
+      IsLinearisedPropagator (Set.Icc a b) K T U := by
   sorry
 
 /-- The zero operator kills constants (TeX 134–138, 176–180). -/
