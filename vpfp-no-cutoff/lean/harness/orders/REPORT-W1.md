@@ -1,5 +1,21 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: killing outside the safe region (this commit; base main e23cc1d)
+
+**PROVED:** `Forward/SmallOff.lean`, `Pk_small_off` (F7) and `Phi_eq_solAt` (F8), exact blueprint statements; public `solAt_eq_solOf` consistency helper. `solAt` was not in the library, so it is defined exactly as prescribed in the STOPS blueprint, with the initial configuration as the junk value after the lifetime. **Coordination:** Team A can import this definition from `Forward/SmallOff.lean` instead of duplicating it in Stops.
+
+For F7, the probability of uniformly small noise on a sufficiently short positive interval is obtained by continuity of each of the finitely many paths and continuity from above of the complement measures. No quantitative Brownian estimate is needed for this qualitative existence of the killing constant; all blueprint assumptions retained. The deterministic short-time estimate uses a uniform regularised force bound and velocity increments; an entry into U would imply bounded initial/intermediate velocities, small displacement, and membership of the initial configuration in V, a contradiction. The integrable majorant is `B*(1_{Eᶜ}+exp(-j*τ))`. For F8 both directions use separation, the existing lifetime and regularised-solution lemmas, and uniqueness on restricted time intervals.
+
+Direct Lean check passed; canonical target build passed (6850 jobs).
+```
+'VPFPChaos.Pk_small_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_eq_solAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.solAt_eq_solOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No statement changes, sorry, or heartbeat overrides.
+
+**OPEN:** item 8, starting `duality` with the agreed periodicity of η.
+
 ## 2026-12-23 — dot W1: torus unfolding and periodic equivariance (this commit; merged main bf5a1ce)
 
 **PROVED:** `Forward/Unfold.lean`, `Phi_cell_invariant` (F2c), exact blueprint statement; auxiliary `Phi_lattice_equivariant`, `Phi_periodic_update`, `Pk_periodic`. The proof compares fundamental domains rather than expanding a finite lattice sum: periodic equivariance of the lifted flow follows by uniqueness of the shifted regular ODE; the pullback of the configuration cell is another fundamental domain. Mathlib's `IsAddFundamentalDomain.setIntegral_eq` equates the periodic integrals, and volume preservation and the indicator integral-map identity give the desired result. The original support/boundedness/integrability inputs are retained; the fundamental-domain equality is more general (integrability is equivalent on the two domains). In whole space the cell is univ. The semigroup periodicity lemma explicitly requires periodic killing rate and input.
