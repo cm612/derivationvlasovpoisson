@@ -586,6 +586,21 @@ Dependencies: E1 for E2 (EN2); nothing else. Hypothesis `hJp` (finite `L^p` norm
 *Degenerate review.* `k = 0`: `Fin 0 → Phase` is a point; `Lebesgue = δ`, all sums empty; the statement degenerates to `g^p`-monotone along `a_t ≤ a_s − ∫Wg…`; fine but not used (`k ≥ 1`). `s = t`: equality. `W` truncation: the lemma needs `W ≤ C_W`, we use `min(W_k, C_* k² N² L)` (agrees with `W_k` on the support).
 `σ > 0` is needed for the Young constant (`hσ`).
 
+### E2, division into files (orchestrator)
+
+Notation: `p = 256`, `T(z) = (v_i, b_i(z))_i`, `φ = φ_δ`, `G = φ_δ ⋆ g` , `𝒥_i = φ_δ ⋆ J_i`, `R = commK δ T g`.
+**Signs, checked.** With `ψ(y) = φ(z - y)`: `∇ψ(y) = -(∇φ)(z-y)`, `Δ_vψ(y) = (Δ_vφ)(z-y)`, so
+`∫ (𝒢ψ) g = σΔ_vG(z) - ∫ g(y) Dφ(z-y)(T y) dy = σΔ_vG(z) - T(z)·∇G(z) - R(z)`, and `∑_i ∫⟨J_i, ∇_{v_i}ψ⟩ = -∑_i ∇_{v_i}·𝒥_i(z)`. Hence
+`F_δ = σΔ_vG - T·∇G - R - φ⋆(W g) - ∑_i ∇_{v_i}·𝒥_i`.
+
+* **`EnergyStatic.lean`** (EN3 + EN4, one fixed time, no mollifier). Let `G ≥ 0` be `C²` with compact support, `𝒥_i` of class `C¹`, `w > 0` of class `C²` (in `z`), `b` Lipschitz depending on positions only. Then
+  `∫ p G^{p-1} w (σΔ_vG - T·∇G - ∑_i ∇_{v_i}·𝒥_i) ≤ ∫ G^p (T·∇w + σΔ_v w) + (p/2) ∫ G^p w ∑_i|∇_{v_i} log w|² + (p(p-1)/(2σ) + p/2) ∑_i ∫ G^{p-2}|𝒥_i|² w`.
+  Ingredients: (i) `∫ Dχ(T) = 0` for `χ ∈ C¹_c` (Fubini in one coordinate: each component of `T` does not depend on the conjugate variable; also needed as `hdiv` for the commutator), applied to `χ = G^p w`;
+  (ii) integration by parts in `v_i`; (iii) Young, pointwise. `𝒥_i` need not have compact support: every integrand contains `G` or `∇G`.
+* **`EnergyMoll.lean`** (EN1 + EN2, `δ` fixed): the pointwise increment of `G` with `F_δ`, `pow_increment_le` for each `z`, and integration in `z`:
+  `∫ G_t^p w_t ≤ ∫ G_s^p w_s + ∫_s^t ∫ (p G^{p-1} w F_δ + G^p ∂_u w) dz du`; then insert the static inequality.
+* **`Energy.lean`** (EN5): `δ_n → 0` with `MollifyLim`, dominated convergence in `u`.
+
 ## 5. The weight computation (group W), the flux estimate (group F)
 
 ### W1. `weight_bracket_bound`  (paper L440-452; 80-140 lines)

@@ -3,6 +3,7 @@ module
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.Mollify
+public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Infra.Dynkin.Hitting
