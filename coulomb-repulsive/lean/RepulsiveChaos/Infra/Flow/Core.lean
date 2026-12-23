@@ -1,5 +1,7 @@
 module
 
+public import RepulsiveChaos.Infra.Flow.Defs
+
 public import RepulsiveChaos.Setting.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.NormPow
@@ -233,7 +235,7 @@ private theorem core_norm_bound {ε σ : ℝ} (hε : 0 < ε) (hσ' : σ < 1) (x 
     exact Real.rpow_le_rpow_of_nonpos hε hx (by norm_num)
 
 /-- The continued force is globally Lipschitz, uniformly bounded, and agrees with the core away from eta. -/
-theorem continuedForce_bound {ε σ η : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1)
+theorem continuedForce_bound_proof {ε σ η : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1)
     (hη : 0 < η) (hηε : η ≤ ε) :
     (∃ L : NNReal, LipschitzWith L (continuedForce ε σ η)) ∧
     (∀ x, ‖continuedForce ε σ η x‖ ≤ ε ^ (-2 : ℝ)) ∧
@@ -266,7 +268,7 @@ theorem continuedForce_bound {ε σ η : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ
   · rw [continuedForce,if_neg (not_lt.mpr hx)]
 
 /-- The core is continuous, including zero, and uniformly bounded. -/
-theorem coreForce_bound {ε σ : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) :
+theorem coreForce_bound_proof {ε σ : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) :
     Continuous (coreForce ε σ) ∧ ∀ x, ‖coreForce ε σ x‖ ≤ ε ^ (-2 : ℝ) := by
   refine ⟨continuous_iff_continuousAt.mpr fun x => ?_,core_norm_bound hε hσ'⟩
   by_cases hx : x = 0
@@ -285,17 +287,17 @@ theorem coreForce_bound {ε σ : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ <
     have hη : 0 < η := lt_min (by have := norm_pos_iff.mpr hx; positivity) hε
     have hηε : η ≤ ε := min_le_right _ _
     have hηx : η < ‖x‖ := (min_le_left _ _).trans_lt (by have := norm_pos_iff.mpr hx; linarith)
-    obtain ⟨⟨L,hL⟩,_,ha⟩ := continuedForce_bound hε hσ hσ' hη hηε
+    obtain ⟨⟨L,hL⟩,_,ha⟩ := continuedForce_bound_proof hε hσ hσ' hη hηε
     apply hL.continuous.continuousAt.congr
     filter_upwards [continuous_norm.continuousAt.eventually (lt_mem_nhds hηx)] with y hy
     exact ha y hy.le
 
 /-- A secant bound when both arguments avoid the origin. -/
-theorem coreForce_secant {ε σ η : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1)
+theorem coreForce_secant_proof {ε σ η : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1)
     (hη : 0 < η) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ x y : Pos, η ≤ ‖x‖ → η ≤ ‖y‖ →
       ‖coreForce ε σ x - coreForce ε σ y‖ ≤ L * ‖x-y‖ := by
-  obtain ⟨⟨L,hL⟩,_,ha⟩ := continuedForce_bound hε hσ hσ' (lt_min hη hε) (min_le_right η ε)
+  obtain ⟨⟨L,hL⟩,_,ha⟩ := continuedForce_bound_proof hε hσ hσ' (lt_min hη hε) (min_le_right η ε)
   refine ⟨L,L.2,fun x y hx hy => ?_⟩
   rw [← ha x ((min_le_left _ _).trans hx),← ha y ((min_le_left _ _).trans hy)]
   exact hL.norm_sub_le x y
@@ -319,7 +321,7 @@ private theorem radial_deriv {x : Pos} (hx : x ≠ 0) (p c : ℝ) :
     simp [smul_smul,mul_assoc]
 
 /-- The derivative on the inner smooth region. -/
-theorem core_inner_derivative {ε σ : ℝ} (hε : 0 < ε) (x : Pos)
+theorem core_inner_derivative_proof {ε σ : ℝ} (hε : 0 < ε) (x : Pos)
     (hx : 0 < ‖x‖) (hxε : ‖x‖ < ε) :
     DifferentiableAt ℝ (coreForce ε σ) x ∧
       ∀ v : Pos, fderiv ℝ (coreForce ε σ) x v =
@@ -345,7 +347,7 @@ theorem core_inner_derivative {ε σ : ℝ} (hε : 0 < ε) (x : Pos)
   module
 
 /-- The derivative on the exterior smooth region. -/
-theorem core_outer_derivative {ε σ : ℝ} (hε : 0 < ε) (x : Pos) (hx : ε < ‖x‖) :
+theorem core_outer_derivative_proof {ε σ : ℝ} (hε : 0 < ε) (x : Pos) (hx : ε < ‖x‖) :
     DifferentiableAt ℝ (coreForce ε σ) x ∧
       ∀ v : Pos, fderiv ℝ (coreForce ε σ) x v =
       (‖x‖^(-3:ℝ)) • (v - (3 * inner ℝ x v / ‖x‖^2) • x) := by
@@ -365,7 +367,7 @@ theorem core_outer_derivative {ε σ : ℝ} (hε : 0 < ε) (x : Pos) (hx : ε < 
   rw [hp]
   module
 
-theorem coreForce_odd (ε σ : ℝ) (x : Pos) :
+theorem coreForce_odd_proof (ε σ : ℝ) (x : Pos) :
     coreForce ε σ (-x) = -coreForce ε σ x := by
   unfold coreForce CoulombCutoff.coulombKernel
   simp only [neg_eq_zero,norm_neg]
