@@ -1,5 +1,52 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: Part D F1 regularized flow (this commit; merged main 3630135)
+
+**PROVED**: `RepulsiveChaos/Infra/Flow/Regular.lean` in Part D: exact definitions `IsRegularTrajectory`, `regularFlow`, exact statements `regular_trajectory_exists_unique`, `regularFlow_facts`. Also reusable `regular_particleField_lip` and `regularFlow_trajectory`. Canonical target build passed (6496 jobs), independent signature/axiom audit:
+
+```
+'RepulsiveChaos.IsRegularTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_trajectory_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_particleField_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Use the generic global ODE existence and two-sided Gronwall uniqueness in Part A. The particle field is (1+2L)-Lipschitz for any L-Lipschitz kernel, from the sup norm on configurations and the normalized finite sums; the empty system needs no nonzero-N hypothesis. The chosen regularFlow satisfies the global ODE, hence group by autonomous time translation and uniqueness, and joint continuity by continuous dependence. Conjugate by the product permutation splitting position and velocity coordinates, apply the Part A generic Liouville theorem for Lipschitz Hamiltonian-type fields, and conjugate back; does not assume a Part A cutoff or differentiability at the radii. The force bound and coordinate mean-value inequality on the interval between 0 and t give the stated speed and displacement inequalities for both signs of t. No theorem statement changes, sorry, nonstandard axioms, forbidden declarations or heartbeat overrides. Team A should replace the duplicate skeleton definitions and declarations by importing Core and Regular at merge. Next: Tube.lean.
+
+
+## 2026-12-23 — dot W1: Part D F1 core force (this commit; merged main 3630135)
+
+**PROVED**: `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow/Core.lean`: `coreForce_bound`, `coreForce_secant`, `continuedForce_bound`, `core_inner_derivative`, `core_outer_derivative`, `coreForce_odd`, exact D2a statements. Target build passed (6408 jobs). Independent imported-file audit:
+```
+'RepulsiveChaos.coreForce_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.coreForce_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.continuedForce_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.core_inner_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.core_outer_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.coreForce_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Rather than decomposing line segments into sphere crossings, factor the continued force as the bounded radial unit map x/max(ε,‖x‖) times the scalar ε⁻² (min(ε,max(η,‖x‖))/ε)^(−σ) (max(ε,‖x‖)/ε)^(−2). The radial unit map is 2/ε-Lipschitz and norm ≤1, scalar powers are Lipschitz on positive half-lines by the one-dimensional derivative bound, and the bounded product is globally Lipschitz. Factorization is verified in all three radial branches; the uniform ε⁻² norm bound follows separately, including x=0, using the inner exact norm ε⁻²(‖x‖/ε)^(1−σ). This also yields continuity of the true force at zero, while each point away from zero has a neighborhood where the continued force agrees. For the derivatives use the squared-norm chain rule, valid for every real power away from zero, and the scalar-times-vector derivative. No statement differences, no sorry or nonstandard axioms in the new file. In keeping with the ownership rule I did not edit the skeleton `Infra/Flow.lean`; Team A can replace its six declarations by importing `Infra.Flow.Core` at merge. REPORT-W1 stays here (the Part D reports file belongs to the planner). Next `Regular.lean`.
+
+
+## 2026-12-23 — dot W1: stopping time and lifetime (this commit; merged main 5b8e1a4)
+
+**PROVED**: `Stops/Lifetime.lean`, all T2/T3 declarations: `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta`. No mathematical statement change: N arguments explicit for the existing hierarchy Aint and zeta1 definitions, and blueprint Hier.theta is the library's thetaInit. Target build passed (6924 jobs), signatures and transitive axioms:
+
+```
+'VPFPChaos.Stops.zetaFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.totalExit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.z1_le_lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.lifetime_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The full clock uses the closed superlevel of the continuous nondecreasing primitive. Its finite first hit is attained; the strict survivor at T is exactly A_T<e, including the T=0 endpoint and any real clock mark. Instead of normalizing the finite mark measure, directly permute the product measure and apply Tonelli to the survivor event: each clock fibre has Exp(1) mass exp(−A_T) when T<ζ₁ and zero otherwise. E_eq_mu identifies total survivor mass, and subtraction from the finite mass ν(univ) gives totalExit exactly, without assuming ν nonzero. For ζ₁≤lifetime, compare the regularized path on every strictly pre-stop compact time interval using the positive radius rStarE/2 and regProcess_eq_solOf. If the finite lifetime were strictly earlier than ζ₁, this yields strict inequality at the lifetime itself, a contradiction. N=1 necessarily has ζ₁=0 by the strict speed cutoff (log 1=0). The frame identity is deterministic: shift any admissible particle solution by common position A+tB and velocity B, preserve all singular differences and the genuine integrals, and apply the inverse shift; torus thetaInit is identity. Hence the sets of admissible horizons, and their suprema, coincide for every noise, not just a.e.
+
+No sorry, admit, forbidden declarations or heartbeat override. All three assigned STOPS files complete: seven mesh lemmas, two repulsion theorems and four lifetime declarations. Proceeding to Part D Infra/Flow under the explicit scope extension.
+
+
 ## 2026-12-23 — dot W1: repulsive non-explosion (this commit; merged main b2aa66a)
 
 **PROVED**: `Stops/Repulsion.lean`: both E1 `energy_exit_prob` and E2 `repulsion_no_explosion : RepulsionNoExplosionPart`, exactly as given in the STOPS blueprint. Both standard-axiom-only, direct Lean check with both autoImplicit flags false passed, canonical target build passed (7086 jobs), then imported-file axiom and signature audit:
