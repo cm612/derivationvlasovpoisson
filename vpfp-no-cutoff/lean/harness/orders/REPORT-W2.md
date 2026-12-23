@@ -1,5 +1,19 @@
 # dot W2 report
 
+## 2026-12-23 — proof commits bce2da2, 6c12eaa
+
+- **PROVED** `Endgame/DefsForce.lean`: all twelve exact definitions
+  (`PosLaw`, `KD`, `KbD`, `hD`, `Yvec`, `assignLaw`, `thinLaw`,
+  `Mmat`, `Mone`, `GoodM`, `Vfun`, `QiP`). The previous missing-input
+  note is superseded by the updated W2 orders and this file.
+- **PROVED** `Endgame/Transfer.lean`: `transfer_small`,
+  `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` and
+  `blockAvg`, unchanged. For data processing use a single measurable
+  representative with respect to the sum of the two product laws.
+  In the variance proof use the centered product as one bounded
+  two-block test. Both files: every named `#print axioms` returned
+  `[propext, Classical.choice, Quot.sound]`; no raised heartbeats.
+
 ## 2026-12-23 — proof commit 2545bdc
 
 - **PROVED** `VPFPChaos/Endgame/Columns.lean`: `deleted_columns`.
