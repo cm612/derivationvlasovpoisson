@@ -59,7 +59,8 @@ Conventions recorded here:
 * The trace-log functional `m(A) = (1/2) tr(A - log(I + A))` of
   TeX 184–194 is not defined here; it belongs to the trace-log layer.
 
-Open proof nodes (`sorry`): `linearisedKernel_separatelyCentred`,
+Open proof nodes (`sorry`): `exists_linearisedPropagatorData`,
+`linearisedKernel_separatelyCentred`,
 `regularisedLinearisedKernel_separatelyCentred`,
 `pulledBackKernel_separatelyCentred`, `exists_vlasovFrame`,
 `exists_pulledBackOperator`, `exists_regularisedPulledBackOperator`,
@@ -467,6 +468,37 @@ lemma IsLinearisedPropagator.inverse_right {μ : Measure Phase} {S : Set ℝ}
     (hU : IsLinearisedPropagator S K T U) {s t : ℝ} (hs : s ∈ S) (ht : t ∈ S) :
     U s t ∘L U t s = 1 :=
   (hU.inverse hs ht).2
+
+/-! ## Propagator-only data, without a spectral Hilbert–Schmidt hypothesis -/
+
+/-- The Vlasov frame and linearised propagator under `eq:base`, without the
+spectral-resolution field needed only for the Gaussian scalar terms.  This
+lighter package remains valid at `α = 2`, where the covariance defect need
+not be Hilbert–Schmidt. -/
+structure LinearisedPropagatorData (α T : ℝ) (f : ℝ → Phase → ℝ) where
+  [finiteMeasure : IsFiniteMeasure (vlasovMeasure f 0)]
+  Φ : ℝ → ℝ → Phase → Phase
+  Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))
+  Ufam : ℝ → ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))
+  frame : IsVlasovFrame α T f Φ
+  propagator : IsLinearisedPropagator (profileTimeInterval T)
+    (pulledBackKernel α f Φ) Tfam Ufam
+
+/-- **Open existence node (propagator-only linearised data).**  Under
+`eq:base` and `1 < α < 3`, the Vlasov frame, pulled-back generator and
+bounded propagator exist.  No spectral resolution or Hilbert–Schmidt
+assertion is included (TeX 88–92, 106–114, 168–180, 475–482). -/
+theorem exists_linearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
+    Nonempty (LinearisedPropagatorData α T f) := by
+  sorry
+
+/-- The propagator-only data chosen from
+`exists_linearisedPropagatorData`. -/
+noncomputable def chosenLinearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
+    LinearisedPropagatorData α T f :=
+  Classical.choice (exists_linearisedPropagatorData hα hbase)
 
 /-! ## Centring, constants and the centred `L²₀` frame (TeX 134–138, 176–180, 380–382) -/
 
