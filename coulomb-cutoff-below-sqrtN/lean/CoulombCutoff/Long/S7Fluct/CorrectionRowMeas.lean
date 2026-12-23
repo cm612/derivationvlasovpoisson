@@ -19,13 +19,13 @@ theorem fluct_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
     {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
     (hS : PairSol ω T β c C₀ fin f φ N Kε) {Λ : ℝ} {adj : ℝ → Phase → ℝ}
     (hadj : IsAdjointEquation ω f T adj) (hbC : AdjointC2b T Λ adj) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩) {l : ℝ} (hl0 : 0 ≤ l)
     (hl1 : l < 1) :
     ∃ U : ℝ → Phase → Phase → ℝ, Continuous (fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2) ∧
       ∀ σ ∈ Icc (0 : ℝ) (T + l), ∀ a b, (fluctCtx e adj).Ukernel (e.Ktau N) σ a b = U σ a b := by
   subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, .score⟩ with he
   have hT := hD.T_pos
   have hω' : ω = 1 ∨ ω = -1 := by
     have := hD.ω_mem
@@ -182,14 +182,14 @@ theorem fluct_continuous_primPB_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
     (hS : PairSol ω T β c C₀ fin f φ N Kε) {Λ : ℝ} {adj : ℝ → Phase → ℝ}
     (hadj : IsAdjointEquation ω f T adj) (hbC : AdjointC2b T Λ adj) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩) {l : ℝ} (hl0 : 0 ≤ l)
     (hl1 : l < 1) :
     Continuous (fun p : ℝ × Phase × Phase => fluctPrimP e adj N l (clampT T p.1) p.2.1 p.2.2) ∧
       Continuous (fun p : ℝ × Phase × Phase => fluctPrimB e adj N l (clampT T p.1) p.2.1 p.2.2) := by
   obtain ⟨U, hUc, hU⟩ := fluct_Ukernel_rep hD hS hadj hbC e he hl0 hl1
   have hT := hD.T_pos
   have hφc : Continuous fun p : ℝ × ℝ × Phase => e.φ p.1 p.2.1 p.2.2 :=
-    e.measAux_continuous_φ hD hS he
+    e.measAux_continuous_φ hD hS.toObs he
   have hweighted : ∀ w : ℝ → ℝ, Continuous w → Continuous fun p : ℝ × Phase × Phase =>
       ∫ s in (0 : ℝ)..l, w s * (fluctCtx e adj).Ukernel (e.Ktau N) (clampT T p.1 + s)
         ((fluctCtx e adj).pathAt (clampT T p.1) s p.2.1) ((fluctCtx e adj).pathAt (clampT T p.1) s p.2.2) := by
@@ -291,7 +291,7 @@ theorem fluct_rowg_continuous {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : 
     (hS : PairSol ω T β c C₀ fin f φ N Kε) {Λ : ℝ} {adj : ℝ → Phase → ℝ}
     (hadj : IsAdjointEquation ω f T adj) (hbC : AdjointC2b T Λ adj) {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+    let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩
     Continuous (fun p : Phase × Phase => fluctPrimP e adj N l t p.1 p.2) ∧
       Continuous (fun p : Phase × Phase => fluctPrimB e adj N l t p.1 p.2) ∧
       Measurable (fun p : Phase × Phase => fluctGP e adj N l t p.1 p.2) ∧

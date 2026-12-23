@@ -250,7 +250,7 @@ theorem fluct_cap_centre_grad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
       ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
       ∀ t ∈ Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
       ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
-      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩
+      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩
       let a := fluctCtx e b
       let Q := e.shellKernelLong N k
       DifferentiableAt ℝ (fun w => a.primPQ Q N l t w z' - a.primPUncQ Q N l t w z') z ∧
@@ -266,8 +266,8 @@ theorem fluct_cap_centre_grad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   have hAQ0 : 0 ≤ AQ := by dsimp [AQ]; positivity
   refine ⟨8*Cp* |Λ| * AQ,max N₄ 2,by positivity,?_⟩
   intro f φ N Kε hS hN b hb hbC t ht l hl k hk z z'
-  obtain ⟨hsh,hgb,hgd,hgC2,hgpos,hprob,-,-,hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩ with he
+  obtain ⟨hsh,hgb,hgd,hgC2,hgpos,hprob,-,-,hgc⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩ with he
   let a := fluctCtx e b
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
@@ -408,7 +408,7 @@ def FluctCapStatement : Prop :=
     ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
     ∀ t ∈ Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
     ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
-      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩
+      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩
       let a := fluctCtx e b
       let Q := e.shellKernelLong N k
       let r := shellScaleLong β N k
@@ -443,8 +443,8 @@ theorem fluct_cap_bound : FluctCapStatement := by
   have hCC : 0 ≤ CC := by dsimp [CC]; positivity
   refine ⟨C,max N₂ (max N₄ 2),by dsimp [C]; positivity,?_⟩
   intro f φ N Kε hS hN b hb hbC t ht l hl k hk z z'
-  obtain ⟨hsh,hgb,_,_,hgpos,hprob,-,-,hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩ with he
+  obtain ⟨hsh,hgb,_,_,hgpos,hprob,-,-,hgc⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩ with he
   let a := fluctCtx e b
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans ((le_max_right _ _).trans hN); omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1

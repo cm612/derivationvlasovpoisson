@@ -128,7 +128,7 @@ theorem far_field_kernel : FarFieldKernelStatement := by
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
     rcases h with h | h <;> simp [h]
   refine ⟨max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)), 0, ?_⟩
-  intro f φ N Kε hS _ t ht
+  intro f φ N Kε _ hS _ t ht
   have hN2 := hS.two_le
   have hN1 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hb : 0 < (rangeOf β).bsc N := by
@@ -170,7 +170,7 @@ theorem far_field_kernel : FarFieldKernelStatement := by
     intro z hz
     unfold farKernelLong
     rw [sub_sub_cancel, hP.profile.eq_zero _ (by rw [le_div_iff₀ hb]; linarith), zero_smul]
-  have hρ := fun x => hR f φ N Kε hS t ht x
+  have hρ := fun x => hR f φ N Kε hS.toPairSol t ht x
   have hCa : 4 * M ≤ max (4 * M) (max (8 * Real.pi * R * M ^ 2) (4 * Real.pi * R * M)) :=
     le_max_left _ _
   have hCb : 8 * Real.pi * R * M ^ 2 ≤
@@ -280,7 +280,7 @@ theorem far_field_prob : FarFieldProbStatement := by
   have hNk : Nk ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
   have hN1 : N₁ ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  obtain ⟨hk1, hk2, hk3⟩ := hker f φ N Kε hS hNk t ht
+  obtain ⟨hk1, hk2, hk3⟩ := hker f φ N Kε .score hS.toObs hNk t ht
   obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hN2
   obtain ⟨-, hpos, hint1, -⟩ := hbt t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   set g := referenceDensity ϕ Cg W fin φ N with hg

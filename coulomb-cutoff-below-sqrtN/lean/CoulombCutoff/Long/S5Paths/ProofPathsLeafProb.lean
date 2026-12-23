@@ -1044,7 +1044,7 @@ theorem paths_bootstrap_det (hg : GroupMotionStatement) (hfk : FarFieldKernelSta
       farError ω f χ Kε b s (Φ s Z₀) j ≤ Ubad := by
     have hsT : s ∈ Set.Icc (0 : ℝ) T := ⟨hs.1, hs.2.trans hts.2⟩
     have hkernel (x : Pos) : ‖farKernelLong χ Kε b x‖ ≤ |Kfar| / b^2 :=
-      ((hKfar f φ N Kε hS (by omega) s hsT).1 x).trans
+      ((hKfar f φ N Kε .score hS.toObs (by omega) s hsT).1 x).trans
         (div_le_div_of_nonneg_right (le_abs_self _) (sq_nonneg _))
     have hfieldB : ‖selfField ω f s (Φ s Z₀ j).1‖ ≤ Λ :=
       (hVB.field_le s ⟨by linarith [hs.1], by linarith [hsT.2]⟩ _).trans (le_abs_self _)

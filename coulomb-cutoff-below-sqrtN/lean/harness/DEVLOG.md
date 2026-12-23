@@ -411,3 +411,24 @@ Two disjoint clusters are independent, of probability `u^{k-1}` each, so the bou
 
 The statement is unchanged but now lives, proved, in `Long/S7Fluct/ElementPairing.lean`: its proof
 uses the Fourier inversion lemmas of `PairingIdentity`, which imports `Infra/Fluct/Sobolev.lean`.
+
+### 2026-12-23 — B.4, B.7.3: section 4 for a general observable (orchestrator)
+
+rev3 L2228-2242 repeats the proof of Proposition 5 with `-√N d/ds⟨𝒵_N(s), b_s⟩` in place of `𝓡`.
+To prove both at once, the section 4 chain (`Long/S4Pair`) is now stated for an observable.
+
+* `PairObs` is `.score` (`ψ = ∇_v log g`) or `.adj b` (`ψ = ∇_v b`); `PairEnv` has the new last field
+  `obs`; `PairSolObs … ob` is `PairSol …` together with the hypotheses on `ob` (nothing for `.score`;
+  the adjoint equation and `AdjointC2b` for `.adj b`). `PairSol.toObs` gives the case `.score`.
+* The statements of the chain (`PairDet`, `CapShell`, `CapStatement`, …) quantify over `ob` after
+  `Kε`: each contains its former version as the case `.score`. The constants are chosen before `ob`.
+* `ObsCorrectionEventually` / `obs_correction_eventually`: the assembled statement.
+  `log_correction_eventually` is its instance `.score`, statement unchanged.
+  `fluct_correction_eventually` is its instance `.adj b` with `max C₀ Λ` in place of `C₀`; the bounded
+  difference between `-fluctDerivLong` and `fluctRcalU` is absorbed in the constant.
+* `GoodSetMaximalStatement` is restricted to `t ∈ [0,T]`, the only times at which it is used. For
+  `.adj b` nothing is known outside the window. `MeasGlobal.lean` and `MeasGlobalLeafAux.lean`, which
+  served the times outside `[0,T]`, are removed.
+* New file `S4Pair/CapCentreDiff.lean`; `cap_centre_differentiable_long` is proved.
+* The files `S7Fluct/Correction{Centre,PairTotal,RowMeas,RowShell,Rows}.lean` (direct estimates for the
+  adjoint observable) are kept, with the environment `.score`; the proof does not need them.
