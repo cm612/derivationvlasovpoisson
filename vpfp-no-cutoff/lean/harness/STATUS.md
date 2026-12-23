@@ -52,3 +52,6 @@
 | ENDGAME E4 (part) | `deleted_columns` (dot W2) | `Endgame/Columns.lean` | PROVED, standard axioms |
 | HIERARCHY D2 (top) | `hier_weak_ineq_top` (weak inequality for `k = N`; added `2 ≤ N`, `0 ≤ M`) | `Hierarchy/WeakTop.lean` | PROVED, standard axioms |
 | Limit D1 | the Duhamel map: measurability, periodicity, `duhamel_estimate` and the bounds for differences of solutions | `Limit/Duhamel.lean` | PROVED, standard axioms |
+| FORWARD F-C | `wiener_rev`: time reversal preserves the Wiener measure (dot W1) | `Forward/WienerRev.lean` | PROVED, standard axioms |
+| ENDGAME E4 (part) | definitions of the centred force and of the thinning; `force_decomposition` with `0 < D`, `0 ≤ b` and the column bound as a hypothesis. **Debt:** `K` odd off the periods on the torus, needed for the column bound (dot W2) | `Endgame/DefsForce.lean`, `Endgame/Columns.lean` | PROVED, standard axioms |
+| ENDGAME E6 (part) | `transfer_small`, `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` (dot W2) | `Endgame/Transfer.lean` | PROVED, standard axioms |

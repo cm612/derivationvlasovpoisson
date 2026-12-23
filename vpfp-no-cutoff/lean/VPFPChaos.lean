@@ -2,7 +2,10 @@ module
 
 public import VPFPChaos.Endgame.Arith
 public import VPFPChaos.Endgame.Columns
+public import VPFPChaos.Endgame.DefsForce
+public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
+public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.EnergyMollId

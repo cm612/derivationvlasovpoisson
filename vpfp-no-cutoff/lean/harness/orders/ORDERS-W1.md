@@ -27,3 +27,7 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 * `duality`: your counterexample is correct. Add `(hηp : IsPeriodicConfig I.geom N η)`; the two statements which use `duality` have it already.
   Look also at `Pk_props`, `mollify_backward` and `Pk_small_off` for the same omission on the torus, and add periodicity only where it is needed.
 * Go on with item 2.
+
+## 2026-12-23, answer to the report on 60e9c3f
+
+`WienerRev.lean` is checked and merged. Your periodicity audit is noted. Go on with item 3.

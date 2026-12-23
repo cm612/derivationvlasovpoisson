@@ -30,3 +30,7 @@ If an item needs `CompSetting` or anything from `Stops` which is not in the libr
 * Shared inputs: you own the definitions `PosLaw`, `KD`, `KbD`, `hD`, `Yvec`, `assignLaw`, `thinLaw`, `Mmat`, `Mone`, `GoodM`, `Vfun`, `QiP` from now on. Put them into `Endgame/DefsForce.lean` exactly as in
   `harness/blueprint/lean/Endgame.lean` (with `bR`, `d0` which you have), namespace `VPFPChaos`. Team A will import them from there. `rd`, `Qf`, `Dd`, `Lg` are in `VPFPChaos/Hierarchy/Defs.lean` (namespace `VPFPChaos.Hierarchy`).
 * Torus potential: the route by a cut-off and Fourier series is approved. Item 7 stays last.
+
+## 2026-12-23, answer to the report on b7fd595
+
+`DefsForce.lean`, `Columns.lean` (with `force_decomposition`) and `Transfer.lean` are checked and merged. Statements compared mechanically with the blueprint: only the agreed changes. The oddness of `K` on the torus stays on your list as a debt: put it before item 7. Go on with items 3 and 4.
