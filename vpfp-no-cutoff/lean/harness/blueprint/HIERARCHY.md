@@ -906,3 +906,7 @@ Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's 
 ## Addition for STOPS (orchestrator): the frame centred at any label
 
 `nuH_exchangeable` covers permutations that fix the first label. STOPS `dual_relabel` also needs, for every label `i`, that the law of the data in the frame centred at `i`, relabelled by a permutation sending the first label to `i`, is again `nuH`. Same computation (symmetry of the product law, the common marks `(Y, B_0)` do not move), 10-20 lines; belongs to group D.
+
+## Correction to `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (orchestrator)
+
+All measures are assumed `SFinite` (in `Ynorm_iSup_le`: each `μs n` and the limit `μ`). `Measure.rnDeriv` is the density only if a Lebesgue decomposition exists; otherwise it is `0` by default and `dual_estimate` is false. All measures in the application are finite.
