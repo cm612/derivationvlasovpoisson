@@ -109,3 +109,8 @@ Files `VPFPChaos/Forward/{Repulsion,Contraction,Part}.lean`, statements in `harn
 3. `forward_part_of (h : EntropyCaseStatement I α Mα Λ) : ∃ T0, 0 < T0 ∧ ∀ T, 0 < T → T ≤ T0 → ∀ fIn, IsInitialDensity … → ForwardPart I T fIn`, with `solution_data` for `margAt = f_t` and `WienerExists` for a measure `W` (`Setting`, `Infra`: search `IsWienerMeasure` and existence). `EntropyCaseStatement` is in `Endgame/Statements.lean` (new).
 
 `stop_exists`: the conclusion is `StopExistsStatement I α Mα Λ` in `Endgame/Statements.lean`; deliver it as `stop_exists_of (htot : ExitTotalStatement I) (hang : AngularStatement) … : StopExistsStatement I α Mα Λ`.
+
+## 2026-12-23, answer to 499b5b4: ACCEPTED, merged
+
+`Stops/Original.lean` is compiled, all theorems with standard axioms, statement equal to the blueprint with `htot : ExitTotalStatement I` in place of `hang`. In the root module. Excellent work, in particular the stop below the lifetime through a strict separation at the endpoint, and the constant for small `N`.
+`CF = 2 C_A C_0³`: accepted; enlarge it if the flux needs it. Next: `Stops/OriginalPair.lean` (T5), `stop_exists_of`, then E7.

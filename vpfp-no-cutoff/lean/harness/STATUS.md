@@ -120,3 +120,5 @@
 | ENDGAME interfaces, E5 | `iid_bound_part_of`: part (b) from `StopExistsStatement`, `LabelsBoundStatement`, `CompBlockStatement`, `SwitchCostStatement` | `Endgame/{Statements,IidBound}.lean` | PROVED up to `dual_duhamel` (through `solution_data`); `IidBound` not yet in the root module |
 | STOPS A3, files 1 and 2 | cut-offs, periodised test function | `Stops/{FirstDefs,FirstTest}.lean` | PROVED, standard axioms |
 | ENDGAME E8 `occ_shell` | plan: 18 small lemmas, assembly compiled | `harness/blueprint/lean/OccShellPlan.lean` | OPEN, not yet assigned |
+| STOPS T4 | `stop_in_original_variables`, from `ExitTotalStatement` | `Stops/Original.lean` | PROVED (dot W1), standard axioms, in the root module |
+| ENDGAME E3, labels | `pair_reach_bound`, `mAct_le_reach`, `labels_bound` | `Endgame/Close.lean` | PROVED (dot W2), standard axioms, in the root module |

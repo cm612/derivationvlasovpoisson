@@ -105,3 +105,8 @@ You own `VPFPChaos/Endgame/{Likelihood,Close,Inner,Bias,Integrand,CalA,Block}.le
 ## 2026-12-23, information (no change for you)
 
 The blueprint statements of the parts now have the constant `C` after `T` (DECISIONS C12), exactly so that your statements (`labels_bound`, `calA_bound`, `comp_block_tv`, `switch_cost`, with `T` a parameter) stay as they are. Their conclusions are available as propositions in `Endgame/Statements.lean` (`LabelsBoundStatement`, `CompBlockStatement`, `SwitchCostStatement`), and `iid_bound_part_of` in `Endgame/IidBound.lean` uses them. `solution_data` is on `main`. `Endgame/Comparison.lean` (`comp_eq_original`, `comp_exchangeable`, `comp_entropy_path`, `comp_entropy_time`) is being written by Team A: use its statements from the blueprint as hypotheses where you need them.
+
+## 2026-12-23, answer to 2812679: ACCEPTED, merged
+
+`pair_reach_bound`, `mAct_le_reach`, `labels_bound`: compiled, standard axioms, statements equal to the blueprint; in the root module. Go on with `inner_bound`, `bias_bound`, E4 to E6 as planned.
+**After E6, also yours (they repeat your own proofs with better inputs):** `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note` and `path_bound_part` (blueprint section E8), in `VPFPChaos/Endgame/{Note,PathBound}.lean`. Take `occ_shell` and `occ_pair` as hypotheses (propositions with exactly the blueprint statements); Team A proves them (`harness/blueprint/lean/OccShellPlan.lean`). For `path_bound_part` use the lemmas of `Endgame/IidBound.lean` and `PathBoundStatement` in `Endgame/Statements.lean`. So please write E3 to E6 in such a way that the bound for the labels and the bound for the inner force enter as hypotheses of the Gronwall step; then E8 reuses it.
