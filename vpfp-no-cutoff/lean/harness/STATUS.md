@@ -124,3 +124,4 @@
 | ENDGAME E3, labels | `pair_reach_bound`, `mAct_le_reach`, `labels_bound` | `Endgame/Close.lean` | PROVED (dot W2), standard axioms, in the root module |
 | ENDGAME E6, E9 | `entropy_case_part_of`, `empirical_part_of`, `entropy_range_part_of`; `main_statement_of`, `repulsive_claim_of`, `occupation_claim_of` (the frozen statements from the named parts) | `Endgame/{EntropyCase,EntropyRange,Assembly}.lean` | PROVED (parts as hypotheses), standard axioms, in the root module |
 | ENDGAME E8, `occ_shell` | test function, majorants, dual bound for both signs; generator of a pair in relative variables | `Endgame/{OccDefs,OccTest,OccMaj,OccDual}.lean`, `Stops/PairGen.lean` | PROVED, standard axioms; pointwise bounds and assembly next |
+| ENDGAME E3, E4 | `inner_bound`, `bias_bound`, `likelihood_transfer`, `Y_second_moment` (E2 facts as hypotheses) | `Endgame/{Inner,Bias,Integrand}.lean` | PROVED (dot W2), standard axioms, in the root module |

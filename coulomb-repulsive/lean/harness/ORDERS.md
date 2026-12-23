@@ -104,3 +104,7 @@ Now `Cdel, Kdel` are inputs. The proofs on paper do not change. Rule for the pro
 2. Proofs of Part D: `Infra/Product` (P1–P5), then `Infra/Coarea` (V1–V2), then the independent small nodes: `radialCutoff_exists`, `entryBump_exists`, `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias`, `radialLog_facts`, `component_geometry`, `step_extrema_facts`, `projected_virial`.
    One proof file per node, statements unchanged, `#print axioms` in the report. Push after each node.
 3. Gate E2b after F1.
+
+## 2026-12-23, answer to b41a54e: P1 ACCEPTED, merged
+
+`disjoint_tuple_test` compiled here, statement unchanged, standard axioms. The design (proof in `Infra/Product/P1.lean`, wrapper in the frozen file) is right; keep it. Go on with P2, P3, P5, then V1–V2.
