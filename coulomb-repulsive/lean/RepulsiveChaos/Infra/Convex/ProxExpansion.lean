@@ -120,4 +120,77 @@ theorem proximal_inverse_expansion {d : ℕ} {φ : Space d → ℝ} (hφ : Conve
     _ = (2*M^2*c)*‖a‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hcε (norm_nonneg _)
 
+
+private theorem slope_linear_nonneg {d : ℕ} {φ : Space d → ℝ} (hφ : ConvexLip φ)
+    {x ξ : Space d} (hξ : ξ ∈ supportSlopes φ x) {L : Space d →L[ℝ] Space d}
+    (h : ∀ ε > 0, ∃ r > 0, ∀ y, ‖y-x‖ ≤ r →
+      ∀ ζ ∈ supportSlopes φ y, ‖ζ-ξ-L (y-x)‖ ≤ ε*‖y-x‖) (v : Space d) :
+    0 ≤ inner ℝ (L v) v := by
+  by_contra! hn
+  let ε := -inner ℝ (L v) v / (2*(‖v‖^2 + 1))
+  have hε : 0 < ε := div_pos (neg_pos.mpr hn) (by positivity)
+  obtain ⟨r,hr,hh⟩ := h ε hε
+  let t := r/(‖v‖+1)
+  have ht : 0 < t := div_pos hr (by positivity)
+  let y := x+t • v
+  have hy : y-x = t • v := by dsimp [y]; abel
+  have hyn : ‖y-x‖ = t*‖v‖ := by rw [hy,norm_smul,Real.norm_of_nonneg ht.le]
+  have hyr : ‖y-x‖ ≤ r := by
+    rw [hyn]; dsimp only [t]; rw [div_mul_eq_mul_div,div_le_iff₀ (show 0 < ‖v‖+1 by positivity)]
+    nlinarith only [hr]
+  obtain ⟨ζ,hζ⟩ := (supportSlopes_compact hφ y).1
+  have hmo : 0 ≤ inner ℝ (ζ-ξ) (y-x) := by
+    have h1 := hξ y
+    have h2 := hζ x
+    rw [← neg_sub y x, inner_neg_right] at h2
+    rw [inner_sub_left]
+    linarith
+  have hrem := hh y hyr ζ hζ
+  let e := ζ-ξ-L (y-x)
+  have hb : inner ℝ e (y-x) ≤ ε*‖y-x‖^2 := by
+    refine (real_inner_le_norm _ _).trans ?_
+    exact (mul_le_mul_of_nonneg_right hrem (norm_nonneg _)).trans_eq (by ring)
+  have hmo' : 0 ≤ inner ℝ e (y-x) + inner ℝ (L (y-x)) (y-x) := by
+    rw [← inner_add_left, show e + L (y-x) = ζ-ξ by dsimp [e]; abel]
+    exact hmo
+  have hbad : 0 ≤ (t^2) * (ε*‖v‖^2 + inner ℝ (L v) v) := by
+    rw [hyn] at hb
+    rw [hy, map_smul, real_inner_smul_left, real_inner_smul_right] at hmo'
+    rw [hy] at hb
+    simp only [real_inner_smul_right] at hb hmo'
+    nlinarith only [hmo',hb]
+  have hpos : 0 ≤ ε*‖v‖^2 + inner ℝ (L v) v :=
+    nonneg_of_mul_nonneg_right hbad (sq_pos_of_pos ht)
+  have hh' : ε * (2*(‖v‖^2+1)) = -inner ℝ (L v) v :=
+    div_mul_cancel₀ _ (by positivity)
+  nlinarith only [hpos,hh',hε,hn]
+
+/-- The first-order part of the desired almost-everywhere subgradient
+expansion, with a self-adjoint nonnegative linear map. -/
+theorem subgradient_ae_first_order {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ) :
+    ∀ᵐ x ∂(volume : Measure (Space d)),
+      ∃ ξ : Space d, ∃ L : Space d →L[ℝ] Space d,
+        supportSlopes φ x = {ξ} ∧ SelfAdjointNonneg L ∧
+        ∀ ε > 0, ∃ r > 0, ∀ y, ‖y-x‖ ≤ r →
+          ∀ ζ ∈ supportSlopes φ y, ‖ζ-ξ-L (y-x)‖ ≤ ε * ‖y-x‖ := by
+  obtain ⟨P,hP,hprox⟩ := prox_exists φ hφ
+  filter_upwards [proximal_regular_ae φ hφ P hP hprox] with x hx
+  obtain ⟨ξ,hξ,hd,hdet⟩ := hx
+  let J := fderiv ℝ P (x+ξ)
+  let e := J.toLinearMap.equivOfDetNeZero hdet
+  let Ji : Space d →L[ℝ] Space d := e.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let L := Ji-ContinuousLinearMap.id ℝ (Space d)
+  have hJe (w : Space d) : J w = e w := rfl
+  have hleft (w : Space d) : Ji (J w) = w := by rw [hJe]; exact e.symm_apply_apply w
+  have hright (w : Space d) : J (Ji w) = w := by rw [hJe]; exact e.apply_symm_apply w
+  have he := proximal_inverse_expansion hφ hP hprox hξ hd.hasFDerivAt hleft
+  have hJs : ∀ v w, inner ℝ (J v) w = inner ℝ v (J w) :=
+    prox_fderiv_symmetric hP (fun y => (hprox y).1) hd
+  have hLs (v w : Space d) : inner ℝ (L v) w = inner ℝ v (L w) := by
+    have h := hJs (Ji v) (Ji w)
+    rw [hright,hright] at h
+    change inner ℝ (Ji v-v) w = inner ℝ v (Ji w-w)
+    simpa only [inner_sub_left,inner_sub_right] using congrArg (fun r : ℝ => r - inner ℝ v w) h.symm
+  have hmem : ξ ∈ supportSlopes φ x := by rw [hξ]; exact mem_singleton _
+  exact ⟨ξ,L,hξ,⟨hLs,slope_linear_nonneg hφ hmem he⟩,he⟩
 end RepulsiveChaos.ConvexProof
