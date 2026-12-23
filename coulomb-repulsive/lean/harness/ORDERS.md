@@ -81,3 +81,10 @@ Corrections, made by me on `main` (merge before you continue):
 
 **Next: Gate D2c** (`Likelihood`, `Step`, `Restart`, `Blocks`, `Final`), same standard. All of D2c must end in the headline statements of `Setting/Law.lean` without any extra hypothesis; give in the blueprint the list "hypothesis of a lemma / node that proves it".
 Order of your work now: (1) D2c; (2) Gate F1, the remaining sections; (3) proofs of Part D that you may start while a gate is under review: `Infra/Product` (P1–P5), then `Infra/Coarea` (V1–V2). W1 has `Infra/Flow`, W2 has `Infra/Convex`.
+
+## 2026-12-23: second reading of BLOCKING-D2b: D22, D25, D32, D36 PROVED ON PAPER
+
+Every derivative, sign, exponent and absorbed constant was recomputed; no error, no circular use, and in D36 only `φ ∈ C²` is used (no third derivative of `φ`). Two conditions on the statements of D2c:
+
+1. **D25** is a Taylor statement for `w ≤ c` only. For larger increments the paper (TeX 1027–1034) uses the bounds at both arrays. So the interface must also export the orders `n = 0` and `n = 1` at arbitrary marks: `|P| ≤ C U I` at the actual array, `|DP[e]| ≤ C U w I` at the reference array.
+2. **`II:eq:absolute`** must be stated as: for every constant `c_E` there is `C` such that `E_U + E_B ≤ c_E kH` implies the bound. D32 uses it on the first-contact prefix with a constant (`E_B ≤ 2C kH`) which is not the one of the final estimate.
