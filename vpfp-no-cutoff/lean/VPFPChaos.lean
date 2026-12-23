@@ -114,6 +114,7 @@ public import VPFPChaos.Setting.Limit
 public import VPFPChaos.Setting.MainStatement
 public import VPFPChaos.Setting.Noise
 public import VPFPChaos.Setting.NoiseExists
+public import VPFPChaos.Setting.Oddness
 public import VPFPChaos.Setting.Particles
 public import VPFPChaos.Setting.Sanity
 public import VPFPChaos.Setting.SecondaryStatements
