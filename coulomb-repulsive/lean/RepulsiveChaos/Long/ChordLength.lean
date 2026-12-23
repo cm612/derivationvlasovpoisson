@@ -344,6 +344,53 @@ theorem radial_groundstate_transform (g r z u f : ℝ → ℝ)
     (hu' : ∀ t ∈ Ioo (-1:ℝ) 1, u (z t)=r t/g t) :
     ∀ t ∈ Ioo (-1:ℝ) 1,
       deriv (deriv u) (z t)=(g t)^3*(deriv (deriv r) t+f t*r t) := by
-  sorry
+  intro t ht
+  have hgD : Differentiable ℝ g := ((contDiff_succ_iff_deriv (n := 1)).mp hg).1
+  have hrD : Differentiable ℝ r := ((contDiff_succ_iff_deriv (n := 1)).mp hr).1
+  have hzD : Differentiable ℝ z := ((contDiff_succ_iff_deriv (n := 1)).mp hz).1
+  have huD : Differentiable ℝ u := ((contDiff_succ_iff_deriv (n := 1)).mp hu).1
+  have hdgD : Differentiable ℝ (deriv g) :=
+    ((contDiff_succ_iff_deriv (n := 1)).mp hg).2.2.differentiable (by norm_num)
+  have hdrD : Differentiable ℝ (deriv r) :=
+    ((contDiff_succ_iff_deriv (n := 1)).mp hr).2.2.differentiable (by norm_num)
+  have hduD : Differentiable ℝ (deriv u) :=
+    ((contDiff_succ_iff_deriv (n := 1)).mp hu).2.2.differentiable (by norm_num)
+  have hp : ∀ s, 0 < g s → g s ^ (-2:ℝ) = ((g s)^2)⁻¹ :=
+    fun s hs => by rw [Real.rpow_neg hs.le, Real.rpow_two]
+  set W : ℝ → ℝ := fun s => deriv r s * g s - r s * deriv g s with hW
+  have hA : ∀ s ∈ Ioo (-1:ℝ) 1, deriv u (z s) = W s := by
+    intro s hs
+    have hgs : 0 < g s := hpos s hs
+    have hUs : Ioo (-1:ℝ) 1 ∈ nhds s := Ioo_mem_nhds hs.1 hs.2
+    have h1 : HasDerivAt (fun x => u (z x)) (deriv u (z s) * deriv z s) s :=
+      HasDerivAt.comp s (huD (z s)).hasDerivAt (hzD s).hasDerivAt
+    have h2 : HasDerivAt (fun x => r x / g x)
+        ((deriv r s * g s - r s * deriv g s) / (g s)^2) s :=
+      ((hrD s).hasDerivAt).div ((hgD s).hasDerivAt) hgs.ne'
+    have heq : (fun x => u (z x)) =ᶠ[nhds s] (fun x => r x / g x) :=
+      Filter.eventually_of_mem hUs (fun x hx => hu' x hx)
+    have h4 := h1.unique (h2.congr_of_eventuallyEq heq)
+    rw [hz' s hs, hp s hgs] at h4
+    show deriv u (z s) = deriv r s * g s - r s * deriv g s
+    calc deriv u (z s) = (deriv u (z s) * ((g s)^2)⁻¹) * (g s)^2 := by field_simp
+      _ = ((deriv r s * g s - r s * deriv g s) / (g s)^2) * (g s)^2 := by rw [h4]
+      _ = deriv r s * g s - r s * deriv g s := by field_simp
+  have hWd : HasDerivAt W (deriv (deriv r) t * g t - r t * deriv (deriv g) t) t := by
+    have a1 := ((hdrD t).hasDerivAt).mul (hgD t).hasDerivAt
+    have a2 := (hrD t).hasDerivAt.mul (hdgD t).hasDerivAt
+    refine HasDerivAt.congr_deriv (a1.sub a2) ?_
+    ring
+  have hEq : (fun x => deriv u (z x)) =ᶠ[nhds t] W :=
+    Filter.eventually_of_mem (Ioo_mem_nhds ht.1 ht.2) (fun x hx => hA x hx)
+  have hB : HasDerivAt (fun x => deriv u (z x)) (deriv (deriv u) (z t) * deriv z t) t :=
+    HasDerivAt.comp t (hduD (z t)).hasDerivAt (hzD t).hasDerivAt
+  have hfin := hB.unique (hWd.congr_of_eventuallyEq hEq)
+  have hgt : 0 < g t := hpos t ht
+  have hode' : deriv (deriv g) t = -(f t * g t) := by linarith [hode t ht]
+  rw [hz' t ht, hp t hgt, hode'] at hfin
+  calc deriv (deriv u) (z t) = (deriv (deriv u) (z t) * ((g t)^2)⁻¹) * (g t)^2 := by
+        field_simp
+    _ = (deriv (deriv r) t * g t - r t * (-(f t * g t))) * (g t)^2 := by rw [hfin]
+    _ = (g t)^3 * (deriv (deriv r) t + f t * r t) := by ring
 
 end RepulsiveChaos

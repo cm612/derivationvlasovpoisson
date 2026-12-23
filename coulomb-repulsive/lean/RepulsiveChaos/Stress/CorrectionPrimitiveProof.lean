@@ -13,20 +13,6 @@ is `C¹` on `(0,∞)`: both pieces have value `ℓ` and derivative `-ℓ` at `r 
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 
-/-- The project step function is Mathlib's smooth transition. -/
-theorem smoothSwitch_eq_smoothTransition (r : ℝ) : smoothSwitch r = Real.smoothTransition r := by
-  unfold smoothSwitch
-  by_cases h0 : r ≤ 0
-  · rw [if_pos h0, Real.smoothTransition.zero_of_nonpos h0]
-  · rw [if_neg h0]
-    by_cases h1 : 1 ≤ r
-    · rw [if_pos h1, Real.smoothTransition.one_of_one_le h1]
-    · rw [if_neg h1]
-      have hr : 0 < r := lt_of_not_ge h0
-      have h1r : 0 < 1 - r := by linarith [not_le.1 h1]
-      unfold Real.smoothTransition expNegInvGlue
-      rw [if_neg h0, if_neg (not_le.2 h1r)]
-
 theorem stressTheta_eq (r : ℝ) : stressTheta r = Real.smoothTransition (2 * r - 1) := by
   unfold stressTheta
   exact smoothSwitch_eq_smoothTransition _
@@ -156,14 +142,6 @@ theorem dimForce_eq_of_one_le {p : StressParams} (hσ1 : p.sigma < 1) {r : ℝ} 
   unfold dimForce
   rw [min_eq_right]
   exact Real.rpow_le_rpow_of_exponent_le hr (by linarith)
-
-theorem dimForce_continuousOn (p : StressParams) : ContinuousOn (dimForce p) (Ioi 0) := by
-  unfold dimForce
-  have h1 : ContinuousOn (fun r : ℝ => r ^ (1 - p.sigma)) (Ioi 0) :=
-    continuousOn_id.rpow_const (fun x hx => Or.inl (ne_of_gt hx))
-  have h2 : ContinuousOn (fun r : ℝ => r ^ (-2 : ℝ)) (Ioi 0) :=
-    continuousOn_id.rpow_const (fun x hx => Or.inl (ne_of_gt hx))
-  exact continuousOn_const.mul ((continuous_fst.min continuous_snd).comp_continuousOn (h1.prodMk h2))
 
 /-- Pointwise bound of the primitive's piece `A θ - r^{2-σ}/(2-σ)` for `0 < r ≤ 1`. -/
 theorem primX_bound {σ : ℝ} (hσ0 : 0 < σ) (hσ1 : σ < 1) {r : ℝ} (hr0 : 0 < r) (hr : r ≤ 1) :

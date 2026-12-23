@@ -13,3 +13,10 @@
 | STRESS D5, D7 | `correction_primitive_facts`, `chord_slack` | `Stress/{CorrectionPrimitiveProof,ChordSlackProof,Correction}.lean` | PROVED (haikuC25), standard axioms |
 | LONG G3 | `affine_green_error`, `green_neumann` | `Long/{AffineGreenProof,GreenNeumannProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
 | STEP (geometry) | `component_geometry` | `Step/Geometry.lean` | PROVED (haikuC26), standard axioms |
+| F5 `Likelihood/Stop.lean` | stopping time, transfer of the likelihood, tests at the stopping time, path caps | `Likelihood/Stop.lean` | PROVED (dot W1), checked, standard axioms; file closed |
+| V1 `projected_virial` | projected virial estimate | `Step/Virial/{Defs,Proofs}.lean` | PROVED (dot P), checked, standard axioms |
+| D8 (part) | reductions of the pressure to determinants | `Stress/Pressure/*.lean` | PROVED (dot P); `projected_determinant_bound`, `cube_matrix_identity` depend on `Infra/Convex` |
+| D1 `action_facts` | the action is integrable and nonnegative | `Stress/Setting.lean` | PROVED (haikuC25), standard axioms |
+| `step_extrema_facts` | extrema over a step | `Step/Prices.lean` | PROVED (haikuC26), standard axioms |
+| `radial_groundstate_transform` | transformation with the ground state | `Long/ChordLength.lean` | PROVED (haikuC27), standard axioms |
+| X2, X3 (part) | support volume, limit of slope images, proximal map | `Infra/Convex/*.lean` | PROVED (dot W2) in `ConvexProof`, not yet connected with the interface |
