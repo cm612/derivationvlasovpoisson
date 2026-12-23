@@ -200,3 +200,10 @@
   characters and proves the exact Laplacian eigenvalue and uniform
   bounds for every derivative. All four audited statements use only
   standard axioms.
+
+- `Infra/Torus/FourierCoefficients.lean` at `cee4879042089abc3c2b46aa78146141a76fac58`
+  descends the periodized source through the product-circle quotient
+  and identifies its exact Fourier coefficients as samples of the
+  Euclidean Fourier transform of the smooth, compactly supported
+  source. Both identities are checked with standard axioms. This
+  supplies arbitrary decay via Mathlib's Schwartz transform.
