@@ -170,3 +170,62 @@ review in this way every open node you already have, and list the result in REPO
 Next: these corrections and the outstanding orders, then Gate 2a. The generic nodes `exists_hasSpectralResolution`,
 `spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution` and
 `exists_countableCentredBasis` do not depend on the above: give them to free provers now.
+
+## 2026-12-23, review of `b625b41` (B05-B09): B06 ACCEPTED; B05, B07, B08, B09 NOT accepted
+
+**Your branch still does not contain `main`** (`git merge-base` says that the reviews `127d2eb` and `f603121` are missing).
+All the orders of the two sections above are outstanding. FIRST ACTION, before anything else:
+`git fetch origin && git merge origin/main`, read this file to the end, and list in REPORTS.md each order with "done" or "open".
+Do not start B10-B19 before this.
+
+What is good: the exact residuals, the suprema in `ℝ≥0∞`, the explicit integrability conclusions, the propagator without the
+spectral field. I compared `eq:mid0`-`eq:mid3`, `𝒰`, the scale quantities, `eq:backward` and the operator equation with the TeX: they agree.
+
+**General error of this batch: `Classical.choice` of an underspecified object.** A theorem about a chosen object can only use the
+fields of its structure. If the fields do not determine the object, the theorem is about an arbitrary one, and is false or unprovable.
+Order 5 of the first review (quantify over ALL data satisfying the interface) is a test for this: if the theorem becomes false
+for some data, the interface is too weak.
+
+**B09 (`Sign`), blocking.** `PredictionData` asks only for the initial value, measurability and omission. The CONSTANT path
+`predicted N i j k u Z = Z k` satisfies all four fields, and so does any `Z k + u • c`. So `chosenPredictionData` is not the prediction
+of the paper, `exists_predictionData` is trivial, and `lemma_sign` does not say anything about `eq:update`. Correct form: DEFINE
+the paths. (a) `Q_l` of `eq:curl`; (b) the independent characteristics `Z_i^0`, from the Vlasov flow; (c) one update `eq:update`: the paths solve
+`X' = V`, `V'(u) = N^{-1} ∑ Q_l(Ẑ_k(u) - Ẑ_{p'}(u))` with GIVEN right-hand side, so they are explicit time integrals, not an ODE;
+(d) `n` updates of the background without `i, j`, radius `b`, the last with `b'`; (e) `n` updates of `i` and of `j` along the background.
+All this is an explicit recursion on `n`, with no choice and no existence node. Then initial value, measurability and omission are lemmas (prove them now).
+`lemma_sign` reads: there is `n₀` such that for each `n ≥ n₀` the estimate holds. You will need the same definitions for `eq:good`, `eq:twopred`, `eq:trpred`.
+Second point: `C_ik` satisfies `|m D_0 C_ik| ≲_* S_ik` only for `|v_i|, |v_k| ≤ N^η` (TeX after `eq:switch`). As the multiplier hypothesis is for all marks,
+write in the docstring that the application must first cut off the velocities.
+
+**B08 (`Mid`), blocking.**
+1. The hypothesis `d ≤ 2 - α` is missing (TeX: "Write `d` for a number in `[0, 2-α]`, `d < 1/2`"). Without it the shell bound
+   `|K| ≲ r^{-2+d}` fails, for example `α = 2`, `d = 0.07`. Add `sc.d ≤ 2 - α` to `lemma_mid`.
+2. Uniformity in the shell. The lemma is used for `O(log N)` shells `r = 2^{-m}`, whose exponent `z` depends on `N` and runs over an interval.
+   A statement for one fixed power `N^{-p}`, with constants depending on the sequence, cannot be summed. State it for scales depending on a parameter `z` in a
+   compact interval, with all `≪` uniform in `z` (one `c > 0` and one constant), and conclude with `σ`, `C_η` and `N₀` independent of `z`. The fixed-power version is a special case.
+3. `exists_midScaleData` says only `Nonempty`, while its docstring speaks of the table. What is used is that THE ROWS of `eq:scales` and `eq:midtable`
+   (affine in `z`) satisfy the relations: state it for these explicit scales. This is rational arithmetic at the end points, since the exponents are affine in `z`
+   (the final table of Section 4.4 gives them). Give it to a free prover: it also checks the numbers of the paper.
+
+**B07 (`Backward`), blocking.** `Pkernel s t` is an arbitrary representative of an `L²` class for each `(s,t)`, so
+`particleTransportDerivative` of `r ↦ B_N(P_{r,t})` along ONE trajectory is not determined (change the representative on a null set which depends on `r`), and
+`lemma_backward_error` cannot be proved for the chosen data. This is point 2 of the B03 review again. The paper says (TeX 560-562) that for fixed `R` the kernel
+`P`, its first phase derivatives and their terminal derivatives are bounded by `C_R`: put it in the structure. Fields: `Pkernel` jointly continuous in `(s,t,z,z')`,
+`C¹` in the phase variables with bounded derivatives (uniformly in `s,t`), differentiable in `s`; symmetric and separately centred. Then the representative is unique, and the theorem can
+quantify over all data. The existence node has these properties as its content.
+
+**B05 (`Micro`).**
+1. (iii), locality: too strong. The correction at time `r` uses `f, a` on `[r, r + N^{-2ω}]`. If the data agree on `[0, s + N^{-2ω}]`, the corrections agree for `r ≤ s`, NOT for `r ≤ s + N^{-2ω}`.
+   Your form implies (take `s = r - N^{-2ω}`) that `P` at `r` depends on the past only. Correct: `∀ r ∈ [0, s]`, `P N f a r = P N f' a' r`, and the residuals
+   `D_N P + B_N(·)` agree at each `r ∈ [0, s]` on collision-free `Z` (this is what the paper uses).
+2. (iii), time regularity of the symbol: `UniformPolynomialSymbolBounds` says nothing about `s ↦ a s`, which may be non-measurable; then the statement is false. Add that `a` and
+   its phase derivatives are jointly continuous on `[0,T+1] × Phase` (the derivative of `∫_0^h (1-u/h) a_{s+u} du` needs continuity in time).
+3. (i), joint `C^∞` in `(s,Z)` is more than what is used: `ContDiffOn ℝ 1` is enough for Theorems 1 and 2. Weaken it (less to prove).
+4. For `s` close to `T + 1` the lag leaves the interval of the profile; the statement remains true with a cut-off in time after `T`. Say so in the docstring.
+
+**B06 (`Schatten`): accepted**, with order 5: `∀ D : LinearisedPropagatorData α T f` instead of the chosen data (its fields determine `U` by Gronwall).
+
+Next: merge `main`; the outstanding orders; the corrections above; the review of every open node ("which hypotheses does the paper use here, are they all in the statement?
+is every chosen object determined by its fields?"), with the result in REPORTS.md; only then B10-B19 and Gate 2a.
+Free provers can start now with: the scale table of B08.3, the lemmas on the explicit prediction of B09, `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`,
+`exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, `exists_countableCentredBasis`.
