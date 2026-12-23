@@ -174,5 +174,6 @@ public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
 public import VPFPChaos.Stops.Repulsion
+public import VPFPChaos.Stops.StarIntegral
 public import VPFPChaos.Stops.Total
 public import VPFPChaos.Stops.TotalStatement
