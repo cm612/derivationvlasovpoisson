@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Basic
+public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.TV
 public import RieszChaos.Setting.Prelude
 
