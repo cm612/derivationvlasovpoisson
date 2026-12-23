@@ -35,3 +35,6 @@ Read L11573–11830, six nodes W1–W6 and F130–F135. Exact arithmetic script 
 
 ## 2026-12-23 — Section 10 checkpoint
 Read L11831–12336 and compared directly to D L1424–1872. PLAN has 15 rows of exact statement-level crosswalk and hypothetical general radial profile interface, no D edits. F136–F141 include all inherited D35–D41 obligations and separate NEW endpoint-Hessian jump correction sel:signed. Next §11 fast passages, §12 long encounters, §13 obstruction. No Lean statements.
+
+## 2026-12-23 — Chief's §7 review and priority switch
+Latest main ffcf66f approves §7 conventions and changes sequence: §§8–10, then D Infra/Product P1–P5 and Infra/Coarea V1–V2, then §§11–13. Sections 8–10 are pushed. Added a class (i)/(ii)/(iii) line to every existing BLOCKING item and a priority class (iii) list at the top of AUDIT-TEX.md; class (iii) records proof I cannot yet complete, not counterexamples. No F statements. Pausing F here per chief while proving assigned D infrastructure.
