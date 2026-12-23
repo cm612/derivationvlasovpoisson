@@ -1,5 +1,19 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit ac08648
+
+- **PROVED** `VPFPChaos/Endgame/IidQ.lean`: `iid_Q_bound` and
+  `Vfun_bounded`, exact blueprint statements. The row tail uses the
+  near-cutoff Hölder integral, a conditional product Laplace estimate
+  with the diagonal kept, and a Chernoff union bound. A single term
+  of the exponential series gives the numerical polynomial tail.
+  The `#print axioms` outputs for both and `iid_Q_row_mean`,
+  `measurable_Mmat`, `measurableSet_GoodM` were all
+  `[propext, Classical.choice, Quot.sound]`.
+- Local `maxHeartbeats 900000` only on `iid_Q_bound`. No changed
+  hypotheses or proof conclusions. The two thinning inequalities
+  remain **OPEN**.
+
 ## 2026-12-23 — proof commits 0ff6683, b7fd595
 
 - **PROVED** `Occupation/Profile.lean`: the exact profile and `OccStar`
