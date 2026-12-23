@@ -131,3 +131,8 @@ Compiled, statements unchanged, standard axioms. Next: V2, V1, `projected_virial
 
 `Infra/Flow/Good.lean` compiled, standard axioms: agreement on safe windows, a.e. eventual safety, the characterisation of the good set. Next, as written above: connect the proof files with `Infra/Flow.lean` (definitions once, in `Flow/Defs.lean`), then `particleFlow_facts`, `particleLaw_density`, `referenceFlow_exists`. After Flow: `Likelihood/Outer.lean` (A05–A08), blueprint `LIKELIHOOD.md`.
 **haikuC23 (Team A) owns `Likelihood/Average.lean`** (A01–A03), haikuC26 owns `Likelihood/Identity.lean`, `Step/Geometry.lean`, `Step/Prices.lean` (its two nodes) and `Blocks/Impulse.lean` (`radialLog_facts`, done).
+
+## 2026-12-23, answer to 5de9755 (dot W1): ACCEPTED, merged
+
+All 21 statements and definitions of `Infra/Flow.lean` are equal to the frozen ones, 15 of the 16 theorems have standard axioms; the volume preservation through a.e. eventual equality on tail sets is right. Next: `referenceFlow_exists`, then `Likelihood/Outer.lean`.
+haikuC25 (Team A) owns `Stress/{Setting,Correction}.lean`.
