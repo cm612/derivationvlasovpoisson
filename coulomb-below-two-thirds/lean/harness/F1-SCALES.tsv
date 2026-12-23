@@ -891,3 +891,557 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 6	inner	739/1000	v S pJ part<pτ²	<	558693/1000000	not identified
 6	inner	739/1000	depth interval left bound<right bound	<	3373/50000	not identified
 6	inner	739/1000	tiny speed threshold fine	<	13033/500000	yes: slow threshold fine
+7	inner	7/10	s*²<h	<	489/12500	different margin: jitter cap (99903/500000)
+7	inner	7/10	h₁<H	<	11401/250000	not identified
+7	inner	7/10	H<τ	<	14757/200000	not identified
+7	inner	7/10	h_c'<h_in	<	3/50000	yes: contact step
+7	inner	7/10	s*²<h_c'	<	1953/50000	yes: fine omits
+7	inner	7/10	R≪hb	<	151039/1000000	yes: short motion
+7	inner	7/10	tau R≪b	<	512113/1000000	yes: velocity shifts
+7	inner	7/10	h a1 <R/tau	<	118037/1000000	not identified
+7	inner	7/10	N τ⁴ρ<p	<	33421/500000	yes: fine future marker
+7	inner	7/10	sqrt(τh)<ph	<	4993/250000	yes: fine displacement
+7	inner	7/10	p_+<N	<	880749/1000000	yes: weighted signed row loss
+7	inner	7/10	N dplus³<1	<	2717/25000	yes: annulus packing
+7	inner	7/10	d<dplus	<	999/1000000	yes: physical radius below near radius
+7	inner	7/10	q/R<h	<	237201/1000000	yes: marker incidence
+7	inner	7/10	eps<R_boundary	<	14961/125000	yes: boundary scale eps
+7	inner	7/10	Rh/tau<R_boundary	<	82293/1000000	yes: boundary scale h
+7	inner	7/10	qτ/R<R_boundary	<	17963/1000000	yes: boundary scale g
+7	inner	7/10	N R_boundary²<ph	<	59/1000000	yes: boundary charge
+7	inner	7/10	h qτ/R<d²	<	118037/1000000	yes: past scale
+7	inner	7/10	R≪h	<	241039/1000000	yes: past speed
+7	inner	7/10	h′<τ	<	80343/500000	yes: ramp scale
+7	inner	7/10	h′<rho/R	<	24631/125000	yes: ramp density
+7	inner	7/10	h f′≪ph²	<	104153/1000000	yes: ramp current
+7	inner	7/10	ell f′/Jt²≪ph²	<	7857/125000	yes: marker variance
+7	inner	7/10	A f′ (h′)^2	<	145929/500000	yes: marker repeated
+7	inner	7/10	A f′ g h′/τ R/dplus	<	159499/1000000	yes: marker extra
+7	inner	7/10	A f′ g (h′/τ)^2	<	93913/500000	yes: marker extra2
+7	inner	7/10	A f′ g⁴	<	77761/500000	yes: marker heavy
+7	inner	7/10	A f′ N16ζ (ρ/R)^8	<	3509421/12500000	yes: marker smooth
+7	inner	7/10	A f′ R/b	<	182017/1000000	yes: marker velocity
+7	inner	7/10	A f′ τ² f f′ R/ρ	<	68851/250000	yes: marker swap
+7	inner	7/10	pJ*≪ph	<	301033/1000000	not identified
+7	inner	7/10	N rho h′q/R≪ph	<	164147/1000000	yes: ramp boundary
+7	inner	7/10	A f_h g⁴	<	77761/500000	not identified
+7	inner	7/10	N rho N12ζ τ²g³<p	<	972011/6250000	yes: tail early
+7	inner	7/10	D_y q/z<h worst constant	<	489/12500	different margin: fine omits (1953/50000)
+7	inner	7/10	D_y q/z<h worst dense	<	33421/500000	yes: fine future marker
+7	inner	7/10	large-source count mean hτ³	<	280731/500000	not identified
+7	inner	7/10	arbitrary derivative	<	55143/250000	yes: arbitrary derivative
+7	inner	7/10	arbitrary qM	<	40023/125000	yes: arbitrary cap
+7	inner	7/10	arbitrary τ³	<	10383/500000	yes: arbitrary absolute
+7	inner	7/10	omitted dense F_z q/z	<	168769/1000000	yes: omitted target charge wide
+7	inner	7/10	omitted sparse columns	<	79749/500000	yes: omitted sparse
+7	inner	7/10	omitted dense columns	<	110583/250000	different margin: omitted sparse (79749/500000)
+7	inner	7/10	weighted derivative mean	<	132359/1000000	yes: weighted derivative mean
+7	inner	7/10	mean row bias	<	999/1000000	yes: mean row bias
+7	inner	7/10	p sqrt(h/p)<Nh dplus	<	179937/400000	yes: transfer degree
+7	inner	7/10	pM²<τ³/ε²	<	199103/1000000	yes: transfer weighted variance
+7	inner	7/10	matrix dense τ h^2 sqrt h τ^(5/2)/ε	<	71157/500000	yes: transfer matrix dense
+7	inner	7/10	sparse incidence	<	283343/2000000	yes: sparse incidence
+7	inner	7/10	sparse mate	<	192023/1000000	yes: sparse mate
+7	inner	7/10	sparse disjoint	<	392411/1000000	yes: sparse disjoint
+7	inner	7/10	h²B*<τ²	<	41939/200000	yes: sparse repeated impulse
+7	inner	7/10	matrix heavy fixed a1	<	59881/200000	not identified
+7	inner	7/10	matrix deterministic	<	281733/1000000	not identified
+7	inner	7/10	near repeated suffix	<	140017/1000000	yes: transfer repeated suffix
+7	inner	7/10	near repeated past	<	3729/62500	yes: transfer repeated past
+7	inner	7/10	L0 τ²≪1	<	45097/250000	yes: transfer middle tau
+7	inner	7/10	L0 fρ≪1	<	13231/62500	yes: transfer middle degree
+7	inner	7/10	middle deletion	<	148769/1000000	yes: transfer middle deletion
+7	inner	7/10	omitted dense condition	<	10033/62500	not identified
+7	inner	7/10	marker charge omitted	<	65891/200000	yes: ramp omissions
+7	inner	7/10	marker field variation	<	7071/15625	not identified
+7	inner	7/10	marker direct q/R	<	268179/1000000	not identified
+7	inner	7/10	marker weights cap	<	80343/500000	not identified
+7	inner	7/10	multiplier uniform	<	2857121/25000000	yes: multiplier uniform
+7	inner	7/10	D_ell ha1<R/τ	<	117977/1000000	not identified
+7	inner	7/10	D_ell R<hg	<	144623/1000000	yes: multiplier time
+7	inner	7/10	D_ell^5G³<1	<	7219197/25000000	yes: multiplier speed
+7	inner	7/10	multiplier repeated	<	6869771/25000000	yes: multiplier repeated
+7	inner	7/10	multiplier direct	<	12321421/25000000	yes: multiplier direct
+7	inner	7/10	multiplier fourth	<	14288371/25000000	yes: multiplier three
+7	inner	7/10	N τ f(RG)^2<1	<	5009699/12500000	not identified
+7	inner	7/10	mass current	<	634967/1000000	yes: mass current
+7	inner	7/10	envelope bulk current	<	511189/1000000	yes: envelope currentbulk
+7	inner	7/10	envelope atom current	<	101759/250000	yes: envelope currentatom
+7	inner	7/10	variance bulk current	<	141629/1000000	yes: variance currentbulk
+7	inner	7/10	variance atom current	<	101759/250000	yes: variance currentatom
+7	inner	7/10	repeat cap current	<	526287/1000000	yes: diagonal current
+7	inner	7/10	mass transfer	<	119053/200000	yes: mass transfer
+7	inner	7/10	envelope bulk transfer	<	511189/1000000	yes: envelope transferbulk
+7	inner	7/10	envelope atom transfer	<	183667/500000	yes: envelope transferatom
+7	inner	7/10	variance bulk transfer	<	141629/1000000	yes: variance transferbulk
+7	inner	7/10	variance atom transfer	<	183667/500000	yes: variance transferatom
+7	inner	7/10	repeat cap transfer	<	97317/200000	yes: diagonal transfer
+7	inner	7/10	inner propagation exterior	<	109429/1000000	yes: transfer exterior time
+7	inner	7/10	inner propagation near	<	109429/1000000	yes: transfer near time
+7	inner	7/10	inner heavy transfer	<	140367/500000	yes: transfer inner heavy
+7	inner	7/10	R<current r	<	120859/1000000	yes: current cutoff lower
+7	inner	7/10	current r<d	<	10501/1000000	yes: current cutoff upper
+7	inner	7/10	r0<q/r²	<	12403/200000	yes: current max
+7	inner	7/10	current shift<rho	<	193889/1000000	yes: current shift
+7	inner	7/10	current shift/h<b	<	10219/25000	yes: current speed
+7	inner	7/10	current omitted	<	627/200000	yes: current omitted
+7	inner	7/10	current frozen	<	61997/500000	yes: current frozen
+7	inner	7/10	current incidence	<	219619/1000000	yes: current frozen incidence
+7	inner	7/10	current variance	<	15779/200000	yes: current variance
+7	inner	7/10	current mean score	<	15597/200000	yes: current mean score
+7	inner	7/10	current mean smooth	<	88361/500000	yes: current mean smooth
+7	inner	7/10	slow omitted	<	13033/500000	yes: slow threshold fine
+7	inner	7/10	current geom mass	<	634967/1000000	not identified
+7	outer	7/10	s*²<h	<	80417/1000000	different margin: jitter cap (99903/500000)
+7	outer	7/10	h₁<H	<	11401/250000	not identified
+7	outer	7/10	H<τ	<	14757/200000	not identified
+7	outer	7/10	h_c'<h_in	<	3/50000	yes: contact step
+7	outer	7/10	s*²<h_c'	<	1953/50000	yes: fine omits
+7	outer	7/10	R≪hb	<	12021/62500	yes: short motion
+7	outer	7/10	tau R≪b	<	512113/1000000	yes: velocity shifts
+7	outer	7/10	h a1 <R/tau	<	933/25000	not identified
+7	outer	7/10	N τ⁴ρ<p	<	33421/500000	yes: fine future marker
+7	outer	7/10	sqrt(τh)<ph	<	81241/2000000	yes: fine displacement
+7	outer	7/10	p_+<N	<	209863/250000	yes: weighted signed row loss
+7	outer	7/10	N dplus³<1	<	341251/2000000	yes: annulus packing
+7	outer	7/10	d<dplus	<	121/2000000	yes: physical radius below near radius
+7	outer	7/10	q/R<h	<	139249/500000	yes: marker incidence
+7	outer	7/10	eps<R_boundary	<	14961/125000	yes: boundary scale eps
+7	outer	7/10	Rh/tau<R_boundary	<	10249/250000	yes: boundary scale h
+7	outer	7/10	qτ/R<R_boundary	<	17963/1000000	yes: boundary scale g
+7	outer	7/10	N R_boundary²<ph	<	10339/250000	yes: boundary charge
+7	outer	7/10	h qτ/R<d²	<	933/25000	yes: past scale
+7	outer	7/10	R≪h	<	8823/31250	yes: past speed
+7	outer	7/10	h′<τ	<	52047/500000	yes: ramp scale
+7	outer	7/10	h′<rho/R	<	17557/125000	yes: ramp density
+7	outer	7/10	h f′≪ph²	<	44429/500000	yes: ramp current
+7	outer	7/10	ell f′/Jt²≪ph²	<	59/1000000	yes: marker variance
+7	outer	7/10	A f′ (h′)^2	<	163379/1000000	yes: marker repeated
+7	outer	7/10	A f′ g h′/τ R/dplus	<	133927/2000000	yes: marker extra
+7	outer	7/10	A f′ g (h′/τ)^2	<	59347/1000000	yes: marker extra2
+7	outer	7/10	A f′ g⁴	<	140227/1000000	yes: marker heavy
+7	outer	7/10	A f′ N16ζ (ρ/R)^8	<	6636467/25000000	yes: marker smooth
+7	outer	7/10	A f′ R/b	<	83361/500000	yes: marker velocity
+7	outer	7/10	A f′ τ² f f′ R/ρ	<	203517/1000000	yes: marker swap
+7	outer	7/10	pJ*≪ph	<	34233/100000	not identified
+7	outer	7/10	N rho h′q/R≪ph	<	37213/250000	yes: ramp boundary
+7	outer	7/10	A f_h g⁴	<	77761/500000	not identified
+7	outer	7/10	N rho N12ζ τ²g³<p	<	972011/6250000	yes: tail early
+7	outer	7/10	D_y q/z<h worst constant	<	80417/1000000	different margin: fine omits (1953/50000)
+7	outer	7/10	D_y q/z<h worst dense	<	33421/500000	yes: fine future marker
+7	outer	7/10	large-source count mean hτ³	<	104033/200000	not identified
+7	outer	7/10	arbitrary derivative	<	55143/250000	yes: arbitrary derivative
+7	outer	7/10	arbitrary qM	<	40023/125000	yes: arbitrary cap
+7	outer	7/10	arbitrary τ³	<	10383/500000	yes: arbitrary absolute
+7	outer	7/10	omitted dense F_z q/z	<	22439/500000	yes: omitted target charge wide
+7	outer	7/10	omitted sparse columns	<	40159/200000	yes: omitted sparse
+7	outer	7/10	omitted dense columns	<	179869/500000	different margin: omitted sparse (40159/200000)
+7	outer	7/10	weighted derivative mean	<	223421/2000000	yes: weighted derivative mean
+7	outer	7/10	mean row bias	<	121/2000000	yes: mean row bias
+7	outer	7/10	p sqrt(h/p)<Nh dplus	<	179937/400000	yes: transfer degree
+7	outer	7/10	pM²<τ³/ε²	<	199103/1000000	yes: transfer weighted variance
+7	outer	7/10	matrix dense τ h^2 sqrt h τ^(5/2)/ε	<	160737/2000000	yes: transfer matrix dense
+7	outer	7/10	sparse incidence	<	39863/500000	yes: sparse incidence
+7	outer	7/10	sparse mate	<	52031/400000	yes: sparse mate
+7	outer	7/10	sparse disjoint	<	660931/2000000	yes: sparse disjoint
+7	outer	7/10	h²B*<τ²	<	67971/1000000	yes: sparse repeated impulse
+7	outer	7/10	matrix heavy fixed a1	<	7809/80000	not identified
+7	outer	7/10	matrix deterministic	<	159719/1000000	not identified
+7	outer	7/10	near repeated suffix	<	90657/500000	yes: transfer repeated suffix
+7	outer	7/10	near repeated past	<	18367/1000000	yes: transfer repeated past
+7	outer	7/10	L0 τ²≪1	<	45097/250000	yes: transfer middle tau
+7	outer	7/10	L0 fρ≪1	<	13231/62500	yes: transfer middle degree
+7	outer	7/10	middle deletion	<	12439/500000	yes: transfer middle deletion
+7	outer	7/10	omitted dense condition	<	79811/1000000	not identified
+7	outer	7/10	marker charge omitted	<	103087/1000000	yes: ramp omissions
+7	outer	7/10	marker field variation	<	267473/1000000	not identified
+7	outer	7/10	marker direct q/R	<	63221/250000	not identified
+7	outer	7/10	marker weights cap	<	52047/500000	not identified
+7	outer	7/10	multiplier uniform	<	904821/25000000	yes: multiplier uniform
+7	outer	7/10	D_ell ha1<R/τ	<	1863/50000	not identified
+7	outer	7/10	D_ell R<hg	<	581/3125	yes: multiplier time
+7	outer	7/10	D_ell^5G³<1	<	7219197/25000000	yes: multiplier speed
+7	outer	7/10	multiplier repeated	<	1942523/12500000	yes: multiplier repeated
+7	outer	7/10	multiplier direct	<	6676923/12500000	yes: multiplier direct
+7	outer	7/10	multiplier fourth	<	5651823/12500000	yes: multiplier three
+7	outer	7/10	N τ f(RG)^2<1	<	5009699/12500000	not identified
+7	outer	7/10	mass current	<	84533/125000	yes: mass current
+7	outer	7/10	envelope bulk current	<	898487/2000000	yes: envelope currentbulk
+7	outer	7/10	envelope atom current	<	690181/2000000	yes: envelope currentatom
+7	outer	7/10	variance bulk current	<	11807/200000	yes: variance currentbulk
+7	outer	7/10	variance atom current	<	690181/2000000	yes: variance currentatom
+7	outer	7/10	repeat cap current	<	1011277/2000000	yes: diagonal current
+7	outer	7/10	mass transfer	<	119053/200000	yes: mass transfer
+7	outer	7/10	envelope bulk transfer	<	898487/2000000	yes: envelope transferbulk
+7	outer	7/10	envelope atom transfer	<	528183/2000000	yes: envelope transferatom
+7	outer	7/10	variance bulk transfer	<	11807/200000	yes: variance transferbulk
+7	outer	7/10	variance atom transfer	<	528183/2000000	yes: variance transferatom
+7	outer	7/10	repeat cap transfer	<	849279/2000000	yes: diagonal transfer
+7	outer	7/10	h_c<h_in	<	2367/125000	yes: tiny inner wide
+7	outer	7/10	d<d_in	<	1971/100000	yes: tiny local radius
+7	outer	7/10	h²<d	<	48897/1000000	not identified
+7	outer	7/10	h_in<h_m	<	27097/1000000	yes: aux length
+7	outer	7/10	D'<h_m u0	<	813/31250	yes: aux speed
+7	outer	7/10	h_m³<pd²	<	10563/500000	yes: aux drift
+7	outer	7/10	h³ h_in<p d² h_m	<	5623/1000000	yes: outer cumulative drift
+7	outer	7/10	h^2 B*<1	<	268359/1000000	yes: local matrix
+7	outer	7/10	h_in H<d	<	4459/100000	yes: inheritance
+7	outer	7/10	h s²/Um<d	<	40063007/625000000	yes: piecewise affine, first visit
+7	outer	7/10	h² s²/h_s<d	<	96897/1000000	not identified
+7	outer	7/10	H h_in/d<1	<	4459/100000	not identified
+7	outer	7/10	eps<sigma	<	41433/1000000	yes: tiny lower eps
+7	outer	7/10	sigma<d	<	134149/500000	yes: tiny cap
+7	outer	7/10	d<D'<D	<	40217/1000000	yes: tiny Dp lower
+7	outer	7/10	D'<D	<	12539/750000	yes: tiny Dp upper
+7	outer	7/10	D'<h u0	<	5027/125000	yes: tiny speed
+7	outer	7/10	h²a1<sigma	<	61/1000000	not identified
+7	outer	7/10	h_m²a1_m<sigma	<	28461/1000000	not identified
+7	outer	7/10	N²h⁴sigma²	<	97733/500000	yes: tiny hball
+7	outer	7/10	N²hε²u0⁴	<	8091/100000	yes: tiny violations
+7	outer	7/10	N³h²ε²d²u0⁴	<	81031/1000000	yes: tiny violations triple
+7	outer	7/10	tiny degree	<	280699/1000000	yes: tiny degree
+7	outer	7/10	h q/(d u0)≪eps	<	39061/1000000	not identified
+7	outer	7/10	h² q/D'²<eps	<	19531/500000	not identified
+7	outer	7/10	h²r0<eps	<	39061/1000000	yes: tiny bootstrap far
+7	outer	7/10	p_+q<eps	<	34863/250000	yes: tiny bootstrap omitted
+7	outer	7/10	pD<h	<	20153/1500000	yes: sum marker far clip
+7	outer	7/10	um<1	<	63253/1000000	yes: marker speed
+7	outer	7/10	marked slow charge	<	3041/62500	yes: marker repeated charge
+7	outer	7/10	marked fourth charge	<	11203/100000	yes: marker fourth charge
+7	outer	7/10	marked fourth degree	<	253133/1000000	yes: marker fourth degree
+7	outer	7/10	marked far exterior	<	6053/600000	not identified
+7	outer	7/10	marked omitted	<	77041/1000000	not identified
+7	outer	7/10	marked near	<	73/20000	not identified
+7	outer	7/10	P/lambda	<	117/2000000	yes: signed main
+7	outer	7/10	R<r	<	5903/2000000	yes: signed cut
+7	outer	7/10	q/eps<h	<	80417/1000000	yes: signed signed cap
+7	outer	7/10	near cap	<	682167/2000000	yes: signed near cap
+7	outer	7/10	hR<A0/λ	<	5903/2000000	yes: signed hats mean
+7	outer	7/10	hq<A0/λ	<	200413/400000	yes: signed hats mean bias
+7	outer	7/10	τ²<bulk target	<	362511/2000000	yes: signed repeat one
+7	outer	7/10	q/h<target	<	123733/2000000	yes: signed repeat two
+7	outer	7/10	qh/T0<target	<	3/50000	yes: signed tail
+7	outer	7/10	far variance cap	<	123453/1000000	not identified
+7	outer	7/10	far sup cap	<	876591/2000000	yes: signed split max
+7	outer	7/10	positive tail row	<	194341/1000000	yes: signed tail pos
+7	outer	7/10	weighted ignored pB qh/r²	<	7869/80000	yes: signed incidence
+7	outer	7/10	envelope bulk	<	680969/2000000	yes: signed envelope bulk
+7	outer	7/10	envelope atom	<	76259/2000000	yes: signed envelope atom
+7	outer	7/10	variance bulk	<	21517/1000000	yes: signed variance bulk
+7	outer	7/10	variance atom	<	76259/2000000	yes: signed variance atom
+7	outer	7/10	Z0/r small	<	3307/15625	yes: signed matrix new speed
+7	outer	7/10	excluded near count	<	6577/40000	yes: signed matrix new tube
+7	outer	7/10	heavy far impulse τ^4 γ0 r/h²	<	702619/2000000	yes: signed matrix new
+7	outer	7/10	heavy far impulse τ³ γ0	<	95657/500000	yes: signed matrix new2
+7	outer	7/10	heavy count p q/r³	<	161113/400000	yes: signed matrix count
+7	outer	7/10	h³a1<target	<	319321/2000000	not identified
+7	outer	7/10	τ⁴a1<ph	<	50097/100000	not identified
+7	outer	7/10	τ³h²a1/r<ph	<	681949/2000000	not identified
+7	outer	7/10	Δ<ρ	<	70831/2000000	yes: signed suff shift
+7	outer	7/10	Δ<R	<	39699/400000	not identified
+7	outer	7/10	T0<b	<	164389/400000	not identified
+7	outer	7/10	P N4ζ (ρ/R)^2	<	948171/50000000	yes: signed signed mean
+7	outer	7/10	P g τ A0 /R	<	97861/500000	yes: signed suff linear
+7	outer	7/10	p ≪ n τ²f	<	491233/1000000	yes: signed degree B
+7	outer	7/10	p ≪ n τ²g	<	498909/1000000	yes: signed degree C
+7	outer	7/10	τ²<g	<	3251/31250	yes: signed degree D
+7	outer	7/10	M Δ P g/Γ	<	39029/500000	yes: signed signed variance
+7	outer	7/10	v restoration first	<	3787423/50000000	yes: signed shift prop
+7	outer	7/10	v restoration second	<	156111/2000000	yes: signed shift joint bulk
+7	outer	7/10	weighted impulse 349709/500000 m=1 weight atom	<	426213/1000000	not identified
+7	outer	7/10	weighted impulse 349709/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	7/10	weighted impulse 349709/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	7/10	weighted impulse 349709/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	7/10	weighted impulse 349709/500000 m=1 repeat overlap	<	1057/100000	not identified
+7	outer	7/10	weighted impulse 301531/500000 m=2 weight atom	<	110519/500000	not identified
+7	outer	7/10	weighted impulse 301531/500000 m=2 weighted incidence	<	860849/2000000	not identified
+7	outer	7/10	weighted impulse 301531/500000 m=2 weighted variance	<	21397/1000000	not identified
+7	outer	7/10	weighted impulse 301531/500000 m=2 repeat mean	<	169679/2000000	not identified
+7	outer	7/10	weighted impulse 301531/500000 m=2 repeat overlap	<	1057/100000	not identified
+7	outer	7/10	weighted impulse 297693/500000 m=1 weight atom	<	322181/1000000	not identified
+7	outer	7/10	weighted impulse 297693/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	7/10	weighted impulse 297693/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	7/10	weighted impulse 297693/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	7/10	weighted impulse 297693/500000 m=1 repeat overlap	<	1057/100000	not identified
+7	outer	7/10	weighted impulse 197499/500000 m=1 weight atom	<	121793/1000000	not identified
+7	outer	7/10	weighted impulse 197499/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	7/10	weighted impulse 197499/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	7/10	weighted impulse 197499/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	7/10	weighted impulse 197499/500000 m=1 repeat overlap	<	1057/100000	not identified
+7	inner	739/1000	s*²<h	<	3/25000	different margin: jitter cap (80403/500000)
+7	inner	739/1000	h₁<H	<	11401/250000	not identified
+7	inner	739/1000	H<τ	<	14757/200000	not identified
+7	inner	739/1000	h_c'<h_in	<	3/50000	yes: contact step
+7	inner	739/1000	s*²<h_c'	<	3/50000	yes: fine omits
+7	inner	739/1000	R≪hb	<	151039/1000000	yes: short motion
+7	inner	739/1000	tau R≪b	<	512113/1000000	yes: velocity shifts
+7	inner	739/1000	h a1 <R/tau	<	118037/1000000	not identified
+7	inner	739/1000	N τ⁴ρ<p	<	33421/500000	yes: fine future marker
+7	inner	739/1000	sqrt(τh)<ph	<	4993/250000	yes: fine displacement
+7	inner	739/1000	p_+<N	<	880749/1000000	yes: weighted signed row loss
+7	inner	739/1000	N dplus³<1	<	2717/25000	yes: annulus packing
+7	inner	739/1000	d<dplus	<	999/1000000	yes: physical radius below near radius
+7	inner	739/1000	q/R<h	<	237201/1000000	yes: marker incidence
+7	inner	739/1000	eps<R_boundary	<	4959/31250	yes: boundary scale eps
+7	inner	739/1000	Rh/tau<R_boundary	<	82293/1000000	yes: boundary scale h
+7	inner	739/1000	qτ/R<R_boundary	<	17963/1000000	yes: boundary scale g
+7	inner	739/1000	N R_boundary²<ph	<	59/1000000	yes: boundary charge
+7	inner	739/1000	h qτ/R<d²	<	118037/1000000	yes: past scale
+7	inner	739/1000	R≪h	<	241039/1000000	yes: past speed
+7	inner	739/1000	h′<τ	<	80343/500000	yes: ramp scale
+7	inner	739/1000	h′<rho/R	<	24631/125000	yes: ramp density
+7	inner	739/1000	h f′≪ph²	<	104153/1000000	yes: ramp current
+7	inner	739/1000	ell f′/Jt²≪ph²	<	7857/125000	yes: marker variance
+7	inner	739/1000	A f′ (h′)^2	<	145929/500000	yes: marker repeated
+7	inner	739/1000	A f′ g h′/τ R/dplus	<	159499/1000000	yes: marker extra
+7	inner	739/1000	A f′ g (h′/τ)^2	<	93913/500000	yes: marker extra2
+7	inner	739/1000	A f′ g⁴	<	77761/500000	yes: marker heavy
+7	inner	739/1000	A f′ N16ζ (ρ/R)^8	<	3509421/12500000	yes: marker smooth
+7	inner	739/1000	A f′ R/b	<	182017/1000000	yes: marker velocity
+7	inner	739/1000	A f′ τ² f f′ R/ρ	<	68851/250000	yes: marker swap
+7	inner	739/1000	pJ*≪ph	<	301033/1000000	not identified
+7	inner	739/1000	N rho h′q/R≪ph	<	164147/1000000	yes: ramp boundary
+7	inner	739/1000	A f_h g⁴	<	77761/500000	not identified
+7	inner	739/1000	N rho N12ζ τ²g³<p	<	972011/6250000	yes: tail early
+7	inner	739/1000	D_y q/z<h worst constant	<	3/25000	different margin: fine omits (3/50000)
+7	inner	739/1000	D_y q/z<h worst dense	<	33421/500000	yes: fine future marker
+7	inner	739/1000	large-source count mean hτ³	<	280731/500000	not identified
+7	inner	739/1000	arbitrary derivative	<	45393/250000	yes: arbitrary derivative
+7	inner	739/1000	arbitrary qM	<	30273/125000	yes: arbitrary cap
+7	inner	739/1000	arbitrary τ³	<	10383/500000	yes: arbitrary absolute
+7	inner	739/1000	omitted dense F_z q/z	<	168769/1000000	yes: omitted target charge wide
+7	inner	739/1000	omitted sparse columns	<	40749/500000	yes: omitted sparse
+7	inner	739/1000	omitted dense columns	<	110583/250000	different margin: omitted sparse (40749/500000)
+7	inner	739/1000	weighted derivative mean	<	132359/1000000	yes: weighted derivative mean
+7	inner	739/1000	mean row bias	<	999/1000000	yes: mean row bias
+7	inner	739/1000	p sqrt(h/p)<Nh dplus	<	179937/400000	yes: transfer degree
+7	inner	739/1000	pM²<τ³/ε²	<	121103/1000000	yes: transfer weighted variance
+7	inner	739/1000	matrix dense τ h^2 sqrt h τ^(5/2)/ε	<	51657/500000	yes: transfer matrix dense
+7	inner	739/1000	sparse incidence	<	127343/2000000	yes: sparse incidence
+7	inner	739/1000	sparse mate	<	192023/1000000	yes: sparse mate
+7	inner	739/1000	sparse disjoint	<	392411/1000000	yes: sparse disjoint
+7	inner	739/1000	h²B*<τ²	<	41939/200000	yes: sparse repeated impulse
+7	inner	739/1000	matrix heavy fixed a1	<	59881/200000	not identified
+7	inner	739/1000	matrix deterministic	<	281733/1000000	not identified
+7	inner	739/1000	near repeated suffix	<	140017/1000000	yes: transfer repeated suffix
+7	inner	739/1000	near repeated past	<	3729/62500	yes: transfer repeated past
+7	inner	739/1000	L0 τ²≪1	<	45097/250000	yes: transfer middle tau
+7	inner	739/1000	L0 fρ≪1	<	13231/62500	yes: transfer middle degree
+7	inner	739/1000	middle deletion	<	148769/1000000	yes: transfer middle deletion
+7	inner	739/1000	omitted dense condition	<	2579/31250	not identified
+7	inner	739/1000	marker charge omitted	<	65891/200000	yes: ramp omissions
+7	inner	739/1000	marker field variation	<	7071/15625	not identified
+7	inner	739/1000	marker direct q/R	<	268179/1000000	not identified
+7	inner	739/1000	marker weights cap	<	80343/500000	not identified
+7	inner	739/1000	multiplier uniform	<	2857121/25000000	yes: multiplier uniform
+7	inner	739/1000	D_ell ha1<R/τ	<	117977/1000000	not identified
+7	inner	739/1000	D_ell R<hg	<	144623/1000000	yes: multiplier time
+7	inner	739/1000	D_ell^5G³<1	<	7219197/25000000	yes: multiplier speed
+7	inner	739/1000	multiplier repeated	<	6869771/25000000	yes: multiplier repeated
+7	inner	739/1000	multiplier direct	<	12321421/25000000	yes: multiplier direct
+7	inner	739/1000	multiplier fourth	<	14288371/25000000	yes: multiplier three
+7	inner	739/1000	N τ f(RG)^2<1	<	5009699/12500000	not identified
+7	inner	739/1000	mass current	<	634967/1000000	yes: mass current
+7	inner	739/1000	envelope bulk current	<	511189/1000000	yes: envelope currentbulk
+7	inner	739/1000	envelope atom current	<	101759/250000	yes: envelope currentatom
+7	inner	739/1000	variance bulk current	<	141629/1000000	yes: variance currentbulk
+7	inner	739/1000	variance atom current	<	101759/250000	yes: variance currentatom
+7	inner	739/1000	repeat cap current	<	526287/1000000	yes: diagonal current
+7	inner	739/1000	mass transfer	<	119053/200000	yes: mass transfer
+7	inner	739/1000	envelope bulk transfer	<	511189/1000000	yes: envelope transferbulk
+7	inner	739/1000	envelope atom transfer	<	183667/500000	yes: envelope transferatom
+7	inner	739/1000	variance bulk transfer	<	141629/1000000	yes: variance transferbulk
+7	inner	739/1000	variance atom transfer	<	183667/500000	yes: variance transferatom
+7	inner	739/1000	repeat cap transfer	<	97317/200000	yes: diagonal transfer
+7	inner	739/1000	inner propagation exterior	<	109429/1000000	yes: transfer exterior time
+7	inner	739/1000	inner propagation near	<	109429/1000000	yes: transfer near time
+7	inner	739/1000	inner heavy transfer	<	140367/500000	yes: transfer inner heavy
+7	inner	739/1000	R<current r	<	120859/1000000	yes: current cutoff lower
+7	inner	739/1000	current r<d	<	10501/1000000	yes: current cutoff upper
+7	inner	739/1000	r0<q/r²	<	12403/200000	yes: current max
+7	inner	739/1000	current shift<rho	<	193889/1000000	yes: current shift
+7	inner	739/1000	current shift/h<b	<	10219/25000	yes: current speed
+7	inner	739/1000	current omitted	<	627/200000	yes: current omitted
+7	inner	739/1000	current frozen	<	61997/500000	yes: current frozen
+7	inner	739/1000	current incidence	<	141619/1000000	yes: current frozen incidence
+7	inner	739/1000	current variance	<	179/200000	yes: current variance
+7	inner	739/1000	current mean score	<	15597/200000	yes: current mean score
+7	inner	739/1000	current mean smooth	<	88361/500000	yes: current mean smooth
+7	inner	739/1000	slow omitted	<	13033/500000	yes: slow threshold fine
+7	inner	739/1000	current geom mass	<	634967/1000000	not identified
+7	outer	739/1000	s*²<h	<	41417/1000000	different margin: jitter cap (80403/500000)
+7	outer	739/1000	h₁<H	<	11401/250000	not identified
+7	outer	739/1000	H<τ	<	14757/200000	not identified
+7	outer	739/1000	h_c'<h_in	<	3/50000	yes: contact step
+7	outer	739/1000	s*²<h_c'	<	3/50000	yes: fine omits
+7	outer	739/1000	R≪hb	<	12021/62500	yes: short motion
+7	outer	739/1000	tau R≪b	<	512113/1000000	yes: velocity shifts
+7	outer	739/1000	h a1 <R/tau	<	933/25000	not identified
+7	outer	739/1000	N τ⁴ρ<p	<	33421/500000	yes: fine future marker
+7	outer	739/1000	sqrt(τh)<ph	<	81241/2000000	yes: fine displacement
+7	outer	739/1000	p_+<N	<	209863/250000	yes: weighted signed row loss
+7	outer	739/1000	N dplus³<1	<	341251/2000000	yes: annulus packing
+7	outer	739/1000	d<dplus	<	121/2000000	yes: physical radius below near radius
+7	outer	739/1000	q/R<h	<	139249/500000	yes: marker incidence
+7	outer	739/1000	eps<R_boundary	<	4959/31250	yes: boundary scale eps
+7	outer	739/1000	Rh/tau<R_boundary	<	10249/250000	yes: boundary scale h
+7	outer	739/1000	qτ/R<R_boundary	<	17963/1000000	yes: boundary scale g
+7	outer	739/1000	N R_boundary²<ph	<	10339/250000	yes: boundary charge
+7	outer	739/1000	h qτ/R<d²	<	933/25000	yes: past scale
+7	outer	739/1000	R≪h	<	8823/31250	yes: past speed
+7	outer	739/1000	h′<τ	<	52047/500000	yes: ramp scale
+7	outer	739/1000	h′<rho/R	<	17557/125000	yes: ramp density
+7	outer	739/1000	h f′≪ph²	<	44429/500000	yes: ramp current
+7	outer	739/1000	ell f′/Jt²≪ph²	<	59/1000000	yes: marker variance
+7	outer	739/1000	A f′ (h′)^2	<	163379/1000000	yes: marker repeated
+7	outer	739/1000	A f′ g h′/τ R/dplus	<	133927/2000000	yes: marker extra
+7	outer	739/1000	A f′ g (h′/τ)^2	<	59347/1000000	yes: marker extra2
+7	outer	739/1000	A f′ g⁴	<	140227/1000000	yes: marker heavy
+7	outer	739/1000	A f′ N16ζ (ρ/R)^8	<	6636467/25000000	yes: marker smooth
+7	outer	739/1000	A f′ R/b	<	83361/500000	yes: marker velocity
+7	outer	739/1000	A f′ τ² f f′ R/ρ	<	203517/1000000	yes: marker swap
+7	outer	739/1000	pJ*≪ph	<	34233/100000	not identified
+7	outer	739/1000	N rho h′q/R≪ph	<	37213/250000	yes: ramp boundary
+7	outer	739/1000	A f_h g⁴	<	77761/500000	not identified
+7	outer	739/1000	N rho N12ζ τ²g³<p	<	972011/6250000	yes: tail early
+7	outer	739/1000	D_y q/z<h worst constant	<	41417/1000000	different margin: fine omits (3/50000)
+7	outer	739/1000	D_y q/z<h worst dense	<	33421/500000	yes: fine future marker
+7	outer	739/1000	large-source count mean hτ³	<	104033/200000	not identified
+7	outer	739/1000	arbitrary derivative	<	45393/250000	yes: arbitrary derivative
+7	outer	739/1000	arbitrary qM	<	30273/125000	yes: arbitrary cap
+7	outer	739/1000	arbitrary τ³	<	10383/500000	yes: arbitrary absolute
+7	outer	739/1000	omitted dense F_z q/z	<	22439/500000	yes: omitted target charge wide
+7	outer	739/1000	omitted sparse columns	<	24559/200000	yes: omitted sparse
+7	outer	739/1000	omitted dense columns	<	179869/500000	different margin: omitted sparse (24559/200000)
+7	outer	739/1000	weighted derivative mean	<	223421/2000000	yes: weighted derivative mean
+7	outer	739/1000	mean row bias	<	121/2000000	yes: mean row bias
+7	outer	739/1000	p sqrt(h/p)<Nh dplus	<	179937/400000	yes: transfer degree
+7	outer	739/1000	pM²<τ³/ε²	<	121103/1000000	yes: transfer weighted variance
+7	outer	739/1000	matrix dense τ h^2 sqrt h τ^(5/2)/ε	<	82737/2000000	yes: transfer matrix dense
+7	outer	739/1000	sparse incidence	<	863/500000	yes: sparse incidence
+7	outer	739/1000	sparse mate	<	52031/400000	yes: sparse mate
+7	outer	739/1000	sparse disjoint	<	660931/2000000	yes: sparse disjoint
+7	outer	739/1000	h²B*<τ²	<	67971/1000000	yes: sparse repeated impulse
+7	outer	739/1000	matrix heavy fixed a1	<	7809/80000	not identified
+7	outer	739/1000	matrix deterministic	<	159719/1000000	not identified
+7	outer	739/1000	near repeated suffix	<	90657/500000	yes: transfer repeated suffix
+7	outer	739/1000	near repeated past	<	18367/1000000	yes: transfer repeated past
+7	outer	739/1000	L0 τ²≪1	<	45097/250000	yes: transfer middle tau
+7	outer	739/1000	L0 fρ≪1	<	13231/62500	yes: transfer middle degree
+7	outer	739/1000	middle deletion	<	12439/500000	yes: transfer middle deletion
+7	outer	739/1000	omitted dense condition	<	1811/1000000	not identified
+7	outer	739/1000	marker charge omitted	<	103087/1000000	yes: ramp omissions
+7	outer	739/1000	marker field variation	<	267473/1000000	not identified
+7	outer	739/1000	marker direct q/R	<	63221/250000	not identified
+7	outer	739/1000	marker weights cap	<	52047/500000	not identified
+7	outer	739/1000	multiplier uniform	<	904821/25000000	yes: multiplier uniform
+7	outer	739/1000	D_ell ha1<R/τ	<	1863/50000	not identified
+7	outer	739/1000	D_ell R<hg	<	581/3125	yes: multiplier time
+7	outer	739/1000	D_ell^5G³<1	<	7219197/25000000	yes: multiplier speed
+7	outer	739/1000	multiplier repeated	<	1942523/12500000	yes: multiplier repeated
+7	outer	739/1000	multiplier direct	<	6676923/12500000	yes: multiplier direct
+7	outer	739/1000	multiplier fourth	<	5651823/12500000	yes: multiplier three
+7	outer	739/1000	N τ f(RG)^2<1	<	5009699/12500000	not identified
+7	outer	739/1000	mass current	<	84533/125000	yes: mass current
+7	outer	739/1000	envelope bulk current	<	898487/2000000	yes: envelope currentbulk
+7	outer	739/1000	envelope atom current	<	690181/2000000	yes: envelope currentatom
+7	outer	739/1000	variance bulk current	<	11807/200000	yes: variance currentbulk
+7	outer	739/1000	variance atom current	<	690181/2000000	yes: variance currentatom
+7	outer	739/1000	repeat cap current	<	1011277/2000000	yes: diagonal current
+7	outer	739/1000	mass transfer	<	119053/200000	yes: mass transfer
+7	outer	739/1000	envelope bulk transfer	<	898487/2000000	yes: envelope transferbulk
+7	outer	739/1000	envelope atom transfer	<	528183/2000000	yes: envelope transferatom
+7	outer	739/1000	variance bulk transfer	<	11807/200000	yes: variance transferbulk
+7	outer	739/1000	variance atom transfer	<	528183/2000000	yes: variance transferatom
+7	outer	739/1000	repeat cap transfer	<	849279/2000000	yes: diagonal transfer
+7	outer	739/1000	h_c<h_in	<	2367/125000	yes: tiny inner wide
+7	outer	739/1000	d<d_in	<	1971/100000	yes: tiny local radius
+7	outer	739/1000	h²<d	<	48897/1000000	not identified
+7	outer	739/1000	h_in<h_m	<	27097/1000000	yes: aux length
+7	outer	739/1000	D'<h_m u0	<	813/31250	yes: aux speed
+7	outer	739/1000	h_m³<pd²	<	10563/500000	yes: aux drift
+7	outer	739/1000	h³ h_in<p d² h_m	<	5623/1000000	yes: outer cumulative drift
+7	outer	739/1000	h^2 B*<1	<	268359/1000000	yes: local matrix
+7	outer	739/1000	h_in H<d	<	4459/100000	yes: inheritance
+7	outer	739/1000	h s²/Um<d	<	15688007/625000000	yes: piecewise affine, first visit
+7	outer	739/1000	h² s²/h_s<d	<	57897/1000000	not identified
+7	outer	739/1000	H h_in/d<1	<	4459/100000	not identified
+7	outer	739/1000	eps<sigma	<	80433/1000000	yes: tiny lower eps
+7	outer	739/1000	sigma<d	<	134149/500000	yes: tiny cap
+7	outer	739/1000	d<D'<D	<	40217/1000000	yes: tiny Dp lower
+7	outer	739/1000	D'<D	<	12539/750000	yes: tiny Dp upper
+7	outer	739/1000	D'<h u0	<	5027/125000	yes: tiny speed
+7	outer	739/1000	h²a1<sigma	<	61/1000000	not identified
+7	outer	739/1000	h_m²a1_m<sigma	<	28461/1000000	not identified
+7	outer	739/1000	N²h⁴sigma²	<	97733/500000	yes: tiny hball
+7	outer	739/1000	N²hε²u0⁴	<	15891/100000	yes: tiny violations
+7	outer	739/1000	N³h²ε²d²u0⁴	<	159031/1000000	yes: tiny violations triple
+7	outer	739/1000	tiny degree	<	280699/1000000	yes: tiny degree
+7	outer	739/1000	h q/(d u0)≪eps	<	61/1000000	not identified
+7	outer	739/1000	h² q/D'²<eps	<	31/500000	not identified
+7	outer	739/1000	h²r0<eps	<	61/1000000	yes: tiny bootstrap far
+7	outer	739/1000	p_+q<eps	<	25113/250000	yes: tiny bootstrap omitted
+7	outer	739/1000	pD<h	<	20153/1500000	yes: sum marker far clip
+7	outer	739/1000	um<1	<	63253/1000000	yes: marker speed
+7	outer	739/1000	marked slow charge	<	3041/62500	yes: marker repeated charge
+7	outer	739/1000	marked fourth charge	<	11203/100000	yes: marker fourth charge
+7	outer	739/1000	marked fourth degree	<	253133/1000000	yes: marker fourth degree
+7	outer	739/1000	marked far exterior	<	6053/600000	not identified
+7	outer	739/1000	marked omitted	<	77041/1000000	not identified
+7	outer	739/1000	marked near	<	73/20000	not identified
+7	outer	739/1000	P/lambda	<	117/2000000	yes: signed main
+7	outer	739/1000	R<r	<	5903/2000000	yes: signed cut
+7	outer	739/1000	q/eps<h	<	41417/1000000	yes: signed signed cap
+7	outer	739/1000	near cap	<	682167/2000000	yes: signed near cap
+7	outer	739/1000	hR<A0/λ	<	5903/2000000	yes: signed hats mean
+7	outer	739/1000	hq<A0/λ	<	200413/400000	yes: signed hats mean bias
+7	outer	739/1000	τ²<bulk target	<	362511/2000000	yes: signed repeat one
+7	outer	739/1000	q/h<target	<	123733/2000000	yes: signed repeat two
+7	outer	739/1000	qh/T0<target	<	3/50000	yes: signed tail
+7	outer	739/1000	far variance cap	<	123453/1000000	not identified
+7	outer	739/1000	far sup cap	<	876591/2000000	yes: signed split max
+7	outer	739/1000	positive tail row	<	194341/1000000	yes: signed tail pos
+7	outer	739/1000	weighted ignored pB qh/r²	<	7869/80000	yes: signed incidence
+7	outer	739/1000	envelope bulk	<	680969/2000000	yes: signed envelope bulk
+7	outer	739/1000	envelope atom	<	76259/2000000	yes: signed envelope atom
+7	outer	739/1000	variance bulk	<	21517/1000000	yes: signed variance bulk
+7	outer	739/1000	variance atom	<	76259/2000000	yes: signed variance atom
+7	outer	739/1000	Z0/r small	<	3307/15625	yes: signed matrix new speed
+7	outer	739/1000	excluded near count	<	6577/40000	yes: signed matrix new tube
+7	outer	739/1000	heavy far impulse τ^4 γ0 r/h²	<	702619/2000000	yes: signed matrix new
+7	outer	739/1000	heavy far impulse τ³ γ0	<	95657/500000	yes: signed matrix new2
+7	outer	739/1000	heavy count p q/r³	<	161113/400000	yes: signed matrix count
+7	outer	739/1000	h³a1<target	<	319321/2000000	not identified
+7	outer	739/1000	τ⁴a1<ph	<	50097/100000	not identified
+7	outer	739/1000	τ³h²a1/r<ph	<	681949/2000000	not identified
+7	outer	739/1000	Δ<ρ	<	70831/2000000	yes: signed suff shift
+7	outer	739/1000	Δ<R	<	39699/400000	not identified
+7	outer	739/1000	T0<b	<	164389/400000	not identified
+7	outer	739/1000	P N4ζ (ρ/R)^2	<	948171/50000000	yes: signed signed mean
+7	outer	739/1000	P g τ A0 /R	<	97861/500000	yes: signed suff linear
+7	outer	739/1000	p ≪ n τ²f	<	491233/1000000	yes: signed degree B
+7	outer	739/1000	p ≪ n τ²g	<	498909/1000000	yes: signed degree C
+7	outer	739/1000	τ²<g	<	3251/31250	yes: signed degree D
+7	outer	739/1000	M Δ P g/Γ	<	29/500000	yes: signed signed variance
+7	outer	739/1000	v restoration first	<	1837423/50000000	yes: signed shift prop
+7	outer	739/1000	v restoration second	<	111/2000000	yes: signed shift joint bulk
+7	outer	739/1000	weighted impulse 349709/500000 m=1 weight atom	<	426213/1000000	not identified
+7	outer	739/1000	weighted impulse 349709/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	739/1000	weighted impulse 349709/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	739/1000	weighted impulse 349709/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	739/1000	weighted impulse 349709/500000 m=1 repeat overlap	<	1057/100000	not identified
+7	outer	739/1000	weighted impulse 301531/500000 m=2 weight atom	<	110519/500000	not identified
+7	outer	739/1000	weighted impulse 301531/500000 m=2 weighted incidence	<	860849/2000000	not identified
+7	outer	739/1000	weighted impulse 301531/500000 m=2 weighted variance	<	21397/1000000	not identified
+7	outer	739/1000	weighted impulse 301531/500000 m=2 repeat mean	<	169679/2000000	not identified
+7	outer	739/1000	weighted impulse 301531/500000 m=2 repeat overlap	<	1057/100000	not identified
+7	outer	739/1000	weighted impulse 297693/500000 m=1 weight atom	<	322181/1000000	not identified
+7	outer	739/1000	weighted impulse 297693/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	739/1000	weighted impulse 297693/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	739/1000	weighted impulse 297693/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	739/1000	weighted impulse 297693/500000 m=1 repeat overlap	<	1057/100000	not identified
+7	outer	739/1000	weighted impulse 197499/500000 m=1 weight atom	<	121793/1000000	not identified
+7	outer	739/1000	weighted impulse 197499/500000 m=1 weighted incidence	<	1078487/2000000	not identified
+7	outer	739/1000	weighted impulse 197499/500000 m=1 weighted variance	<	47807/200000	not identified
+7	outer	739/1000	weighted impulse 197499/500000 m=1 repeat mean	<	387317/2000000	not identified
+7	outer	739/1000	weighted impulse 197499/500000 m=1 repeat overlap	<	1057/100000	not identified
