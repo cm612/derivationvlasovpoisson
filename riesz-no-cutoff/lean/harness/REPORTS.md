@@ -273,3 +273,17 @@ No new statement batch will be submitted before the open review corrections are 
 - Axiom audit: every declaration marked PROVED above prints exactly `[propext, Classical.choice, Quot.sound]`; `lemma_mid` and `exists_adjointRepresentative_flat` retain explicit `sorryAx` and are not claimed as proved.
 - Checks: full `lake build RieszChaos` succeeded (6871 jobs); focused audit covered 46 declarations. There are 45 direct open nodes after the eight closures and the one new flat-profile existence node.
 - R3 code commit: `bf0812433739e6de3bbe5e08f142a0ba26f8f964`.
+
+## 2026-12-23 — R4 explicit prediction
+
+- done — Merged `main` through `9985319`; no B12–B19 work was started and no production `PredictionData` remains.
+- done — Defined `smoothExtend`, `crossPos`, `curlSecond`, `predictionQField` and `predictionQ` with the exact `eq:curl` radius `B_l(W)`; continuity and measurability are PROVED.
+- done — Defined `IndependentVlasovFlow`, `independentPath`, explicit double-integral updates, `backgroundPath` (`b` except last `b'`), `testedPath` and `predictedPath`, matching TeX 1305–1326 without choice.
+- done — `backgroundPath_zero`, `testedPath_zero`, `predictedPath_initial`, all path-measurability lemmas, `backgroundPath_eq_of_agree`, `testedPath_eq_of_agree` and both omission lemmas are PROVED.
+- done — `exists_signBlocksFamily`, `exists_signBlocksTriplesFamily`, `eventually_exists_signBlocksFamily`, `eventually_signBlocksAt_nonempty` and `exists_signBlocksAt` prove fixed-count inhabitance for large `N`.
+- done — `lemma_sign` is stated with `n₀ ≥ 3`, update count `n ≥ n₀`, block families indexed by `N ≥ n₀`, explicit integrability and the `eq:sign` bound; its analytic proof remains OPEN.
+- done — Added `exists_independentVlasovFlow` under the headline's strong-profile hypotheses; it remains OPEN, while `exists_independentVlasovFlow_zero` proves non-vacuity at the zero profile.
+- done — `harness/blueprint/SignCounterexamples.lean` compiles: the obsolete `N=1` contradiction, empty `SignBlock 0/1`, impossible all-`N` family, and positive regression checks are all retained outside the library.
+- Audit: 60 structural declarations print exactly `[propext, Classical.choice, Quot.sound]`; only `lemma_sign` and `exists_independentVlasovFlow` print `sorryAx` and are OPEN. No raised heartbeats or forbidden declarations.
+- Checks: full `lake build RieszChaos` succeeded (6875 jobs), and the counterexample file elaborated independently. There are 45 direct open nodes after removing the obsolete existence node and adding flow existence.
+- R4 code commit: `882766d2b25d156d579a81582536bc5ec6939017`.
