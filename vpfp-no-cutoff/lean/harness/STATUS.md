@@ -99,3 +99,5 @@
 | STOPS P | `g_lower_bound`, `potential_separated` (`potential_on_Aset`: statement corrected to `2 ≤ N`, open) | `Stops/Potential.lean` (dot W2) | PROVED, standard axioms |
 | STOPS M | `Qf_move`, `ordered_sum_lower`, `rd_move`, `exitQ_mesh`, `exitM_mesh`, `noise_event`, `exitV_mesh` | `Stops/Mesh.lean` (dot W1) | PROVED, standard axioms |
 | LIMIT M1 (dual) | `dual_h_borel` | `Limit/ProbIsBDual.lean` | PROVED, standard axioms |
+| STOPS E | `energy_exit_prob`, `repulsion_no_explosion` | `Stops/Repulsion.lean` (dot W1) | PROVED, standard axioms |
+| STOPS P (end) | `potential_on_Aset` | `Stops/Potential.lean` (dot W2) | PROVED, standard axioms |

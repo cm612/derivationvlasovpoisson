@@ -1,0 +1,100 @@
+# Part F — Phase 1 plan (incremental)
+Source: frozen Coulomb-739.tex at main d363ef499741d75ddbc7212aee6e2384bf6ead24; L denotes source lines. F1a covers §§1–4, L66–4170; §5 onward and the detailed D/F stress crosswalk are pending full F1. No Lean statements or changes to D/E. Estimated proof lines refer to split declarations of at most 150 lines.
+
+## Section 1 — setting and headline (L66–390)
+Exact target I:result: N≥2, β∈[7/10,739/1000], η=σ*=10^-6, ε=N^-β, q=N^-1, p=N^(100315η). Fixed smooth nonincreasing ζ:[0,∞)→[0,1], 1 through 3/4 and 0 from 1. g(r)=ζ(r)r^(1-σ*)+(1-ζ(r))r^-2; Kε(0)=0 and ε^-2 g(|x|/ε)x/|x| otherwise. Positive smooth probability VP solution on a neighbourhood of [0,T], T>0; for each j=0..3 joint phase spatial/velocity derivatives |D_z^j f|≤C₀ exp(-c₀(|x|+|v|)), |D_x^j E|+|D_z^j ∇v log f|≤C₀. E=K*ρ, uncut. Initial law f₀^⊗N. Construct the actual Newton flow, pushforward law F_N, reference G_t=f_t^⊗N, Λ=log(F_N/G_t)(Z(t)). There exist c,C>0 depending only on β, ζ, T, padded neighbourhood, C₀,c₀, **before** particular f,N,m, such that P(sup_{[0,T]}|Λ|>Cp)≤Ce^-cp, sup_t H(F_N|G_t)≤Cp and sup_t TV(F_N^(m), f_t^⊗m)≤C√(mp/N) for 1≤m≤N. TV is half L¹. All sublinear powers are fixed.
+
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-S1 | 68–99 eq:core,eq:newton | exact smooth transition, continuous odd force, positive, cap and derivative away from zero, radial potential | none | D S1 pattern, NEW transition, 450 |
+| F-S2 | 100–124 eq:vp,eq:data | datum, field, normalisation, padded characteristic flow and law | F-S1 | D S2 / A generic VP, 600 |
+| F-S3 | 445–560 plus all comparisons | fixed rational scales, log absorption, integer rounding, fine/outer-local namespaces | F-S1 | NEW 1800+ (certificate partition) |
+| F-S4 | 154–161 | nonempty exact example, local existence and inverse flow order four, nonstationarity | F-S2 | D S4 same 2200 |
+| F-H1 | 138–153 I:result | likelihood and entropy/TV bound as above | F-L3, final closure, F-S3 | D law and A entropy, NEW assembly 600 |
+| F-H2 | 154–156 | m=o(N^0.899685) chaos | F-H1 | 100 |
+| F-H3 | 175–208 | mean of sup trajectory distance ≤CN^-1/3, simultaneous count all r≥0 ≤CN²max(r,ε)² with prob ≥1-Ce^-cp; tagged core hit ≤CNε² by exchangeability plus bad event; core work, flux, O(p/N) signed residual and finite-dimensional CLT | final closure/weak | NEW; separate nodes below |
+| F-H4 | 209–231 | smooth-core replacement r_N=e^-p², equality before hit, union of exponential mesh using single likelihood good event; second-moment entropy, path/flux transfers | F-H1,F-H3,F-L1 | NEW 850 |
+| F-H5 | 163–172 | Maxwellian score +γv, energy correction, example | final thermal | D patterns, NEW |
+| F-H6 | 233–281 | historical remarks (not formal dependencies except GLZ, JW, convex results below), projected disk antiderivative | none | elementary 100 |
+| F-H7 | 282–390 | proof roadmap; suppression of repeated work, coarse marks/offset predictor, two restart gains, obstruction at ε=N^-1 | F-S3 and respective proofs | explanatory; no hypotheses |
+
+Architecture: law → centered likelihood → product tests → deterministic stress/fast/long → block selection plus exterior estimates → step comparison → coarse primitive and fine displacement/restarts → signed work and closure → consequences. All event tests must be simultaneous on fixed finite choices BEFORE selecting adaptively. No use of Part D theorem with its β<2/3 scale hypotheses. Structural lemmas may be copied with provenance only if rechecked under F's hypotheses; Part A is frozen. The final statements have no assumption of successful intermediate bounds.
+
+## Section 2 — likelihood/product/exterior/virial (L391–735)
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-L1 | 394–408 | regularise radially at varrho, global Lipschitz flow, Hamiltonian volume, uniform speed on compact boxes; collision hit tube O_N(varrho²) mesh, invariant conull two-sided limit, density | F-S1,S2 | D F1–F3 SAME except transition; A generic flow, 3050 |
+| F-L2 | 409–427 | A=-grad_v log f, odd K', H symmetric, two projections, cutoff bias N(q+ε²); JW cancellation by IBP | F-L1,S2 | D F4 SAME WITH PARAMETERS, A cancellation 700 |
+| F-L3 | 428–448 | positive likelihood stop, law transfer before stop, polynomial grids, exceptional integration times, speed cap O_a(p), reversibility for reference trajectories | F-L1,L2 | D F5 SAME WITH PARAMETERS, 800 |
+| F-P1 | 480–496 | weighted disjoint tuples simultaneous over weights, m=0 | F-L3 | D P1/A disjoint SAME, 450 |
+| F-P2 | 498–517 | dyadic row omission, greedily delete neighbors; all centres, not merely survivors | F-P1 | D P2/A omission SAME, 650 |
+| F-P3 | 519–529 I:twotime | conditional two-time tube probability min(y³,r³,y³r³/u³), short time uniform characteristic Jacobian | F-S2 | D P3 statement SAME, A TwoTime, 850 |
+| F-P4 | 531–543 | GLZ decouple normalized unordered pair U, row/op/sup norms and moment choice integer; tail | F-P1 | D P4/A GLZ SAME, 300 |
+| F-P5 | 545–560 I:conditional | conditional signed/nonnegative polynomial exponential estimate on restricted good data, exp(pL^C) list union, rare bad colour fraction | F-P4,S3 | D P5 SAME WITH PARAMETERS, 800 |
+| F-X1 | 564–608 ext:Y,ext:A,ext:max | fixed-source partial exterior force, centering mean error, integrated prefixes and terminal restriction; exact statement decomposed by X2–X6 | F-S3,P1–P5 | DIFFERENT D C4 (d≠D, longer prefix), 150 |
+| F-X2 | 609–633 ext:norms | two-variable row L¹,L², sup, integrated shells and short interval sharper bound, Bernstein | F-P3,P4 | NEW 700 |
+| F-X3 | 635–663 ext:mean | conditional Gram kernel, Schur, centred pair and diagonal; truncate squared receiver rows and Bernstein, colour recovery | F-X2,P4 | A Gram pattern NEW 950 |
+| F-X4 | 664–674 | dyadic prefix cover, maxima/square sum, position double integral normalized by h, reverse orientation | F-X3 | NEW 350 |
+| F-X5 | 675–692 ext:max | r₀=Dp^(1/3), far Bernstein, near shell omission reversed by symmetry; keep all sources remove receivers; terminal restriction | F-X2,P2 | NEW 650 |
+| F-V1 | 696–735 I:wbglobal | increasing ≤k labels projected virial, smooth sign, direct and third particle forces, endpoints/entries and exterior impulse | F-S1,L1 | D V1 SAME (only cap/symmetry), 1300 |
+
+## Section 3 — growing exceptional set (L736–3146)
+This is NOT D's block theorem. New adaptive occupation/sparse action, three group classes, repeated observations and sampled conditional lists, capacity and two-level forest are all preconditions for later closure. Fixed final A=U is always followed from block launch even before entry; current B is right-continuous with finitely many ordered entries. On prefixes with |U|≤k and Y≤kH derive strict improvements before extending. All group selection is on product marks before selecting actual paths.
+
+| ID | Lines | target | deps | reuse / size |
+|---|---|---|---|---|
+| F-G1 | 736–790 | deterministic blocks, scales P=W^-1/4, affine speed/duration exponents at c*,E*, dyadic levels plus endpoints, three radii, all scale gaps | F-S3 | NEW 900 |
+| F-G2 | 795–898 ad:lemma | transported phase, two lattice/slab crowd tests, growing K_t, D(R), input on full fixed A; statement sparse bound D(L^C R_flat)≪k | G1,stress | NEW 400 |
+| F-G3 | 900–1001 ad:low,hi,mix,stress | local line action using exponential velocity cutoff, convex chord defect IBP and absorption s²n(V)/V², endpoint bump | G2,D stress/X infrastructure | NEW 1800 |
+| F-G4 | 1002–1080 | 2×2 determinant after convolving projection; positive matrix superadditivity; grid translation incidence; shell square and triple product pressure, exponentially tiny core discarded | G3,D X1–X5 | generalized D line estimate, 1400 |
+| F-G5 | 1081–1216 ad:sum,iter | partition each active cell by budget n(V); overlap, low speed/local vs high speed/slab; iterate Z(R) with polynomial bound and fixed-power margin | G3,G4,G1 | NEW 1700 |
+| F-G6 | 1218–1270 | launch/reference group edge conditional volume Hr²V⁴, direct medium/secondary and post-omission additional medium; large forest bound | F-P3,G1 | D B3 forest pattern, NEW 1000 |
+| F-G7 | 1271–1363 groups:tracks | all-mark tubes/balls and class-dependent direct witnesses, finite grids, disjoint-batch deletion, fixed m₀ | G6,F-P1 | NEW 1100 |
+| F-G8 | 1364–1460 | additional medium: distinct two-group witnesses, fixed-secondary multiplicity via root/relative coordinates and cylinder volume; recompute class when witnesses omitted | G6,G7 | NEW 1050 |
+| F-G9 | 1461–1492 ad:count | transported mark count for every slab,size with M(V), weighted batch deletion, M(V)H/(H_V n(V)) small | G2,G6 | NEW 800 |
+| F-G10 | 1493–1552 pc:two | additional tube scales, initial speed omission, one/two-time estimates including straight test path and large-mesh case; simultaneous batched counts, large means direct tail | F-P3,G7 | NEW 950 |
+| F-G11 | 1553–1579 | two designated members of one bounded group; root/relative change of variables and Jacobian injectivity if H²≪D'; one visit with other's launch velocity | G6,G10 | NEW 650 |
+| F-G12 | 1580–1626 pc:list | adaptive lists with exp(o(p log N)) choices, uniform two-visit small count, existence weighted sampling | G10,G11 | NEW 850 |
+| F-G13 | 1627–1706 forest:rate | one-list launch velocity condition, prescribed velocity list count, rooted forest including auxiliary grid roots, no chronological factorial | G11,G12,G1 | NEW 1100 |
+| F-G14 | 1707–1805 II:eq:regular,occupation | group-contiguous entry/marking, A_j,C_j, displacement, simultaneous ties and continuity, transfer occupation to physical paths | G7–G9,L1 | NEW 1200 |
+| F-G15 | 1806–1947 II:eq:regularcross,pc:velocity,pc:shift,groups:ext | regular speed separation/per-pair impulse, restarted tube counts (including displaced/floor), improved guards; secondary co-moving virial; exterior E_B+E_U≤kH+Y | G14,G7,G8,V1,L3 | DIFFERENT D B4/5, 1500 |
+| F-G16 | 1948–1999 II:eq:units,absolute,signed,test | physical rescaling of fixed-set full stress and growing-set score/removed bump work; signed scalar variant; arbitrary prefix | G15,stress/fast/long | D B1 only pattern, 700 |
+| F-G17 | 2000–2097 ad:result,marked | sparse lemma fed by stress; remove relevant crowded-cell bumps, local charge small and signed large tests, slab count, marked labels o(k) | G5,G9,G16 | NEW 1000 |
+| F-G18 | 2098–2153 II:eq:Y,ay:par,pot | three mixed impulse cases and temporary scales distinct from physical b_j, pair-potential bound from long stress | G16,G17,G1 | NEW 300 |
+| F-G19 | 2154–2283 | stopped source paths, smooth speed factor Γ, B_j(v), G(x), permanent/additional test, one-sided jumps, positive transport Q, endpoint/exterior/annular bounds | G18,G7,G8 | NEW 1500 |
+| F-G20 | 2284–2327 ay:abs | permanent gradient split, monotone spatial part, rank-one remainder, signed Hessian derivative absorption | G19,G16 | D mixed impulse pattern, NEW 900 |
+| F-G21 | 2328–2387 ad:active | additional test near sparse unmarked centres, local counts and D(R) charge, rank-one and local absorption | G19,G17,G16 | NEW 800 |
+| F-G22 | 2388–2491 ay:avg | Vlasov moving-window primitive for annular transport, derivatives through 3, signed scalar estimate and integrated pair potential, close all mixed cases | G19–G21,G7,F-S2 | A averages pattern, NEW 1200 |
+| F-G23 | 2492–2532 | velocity cover by previous launch members and o(k) auxiliary centres, one-sided removal at recording | G16,G14 | NEW 600 |
+| F-G24 | 2533–2609 pc:capacity | moving boxes, one maximizer per box, freely transported exponential test, signed work absorption | G16,G19 | NEW 850 |
+| F-G25 | 2610–2780 refine:cap,row,nu | refine boxes J₀, slab Hessian jumps, tent sizes with squared truncated row budget; weighted ν_i and charge short instances and speeds | G24,long stress,fast | NEW 2100 |
+| F-G26 | 2781–2873 pc:bound,main | D_c,D_g crossings, separated impulse; sample faster two lists, slower velocity centres, bound A(g), layer-cake Y≪k min(H,d_s) | G18–G25,G12,G13 | NEW 1150 |
+| F-G27 | 2874–3082 gg:partners | displaced recipients, median separation, large/small f+g-v, extra deterministic-start likelihood test, localized impulse, sampled slab lists and refined two-time count | G26,G10,G12,G15,L3 | NEW 1900 |
+| F-G28 | 3083–3146 groups:conclusion | encounter-entry bumps, all ordinary roots counted o(k)+O_a(p); forest excludes exceptional slower additions; bootstrap stop in k/Y | G13,G14,G17,G23,G26,G27 | NEW 750 |
+
+Critical paths within §3: G2→G3→G4→G5, independent of G6→G7→G8→G9→G14. G10→G11→G12/13 independent once group edge tests. Full stress §10–12→G16→G17→G18–22, and independently G23→G24→G25; combine G26→G27→G28. No circularity allowed: G15's exterior estimate uses guards and capped prefixes, not G28. For stress input use occupation of complement of the FIXED final set. G27 uses fixed-start tests under likelihood, not launch independence after selection.
+
+## Section 4 — contacts and step comparison (L3147–4170)
+The full square+linear+signed work lemma is for original inner h,d. Section 7 L6061–6477 supplies genuinely different outer contact and small-pair bootstrap; only square and selected comparison estimates are needed there. Do not instantiate the inner proof with h₁,d₁. The original inner P_I=p+m_I counts actual omissions; outer P_I is separately defined L6029.
+
+| ID | Lines | target | deps | reuse / size |
+|---|---|---|---|---|
+| F-C1 | 3148–3189 C:contact,C:rows | contact graph actual path, fixed U and regular vs physical components, h_c,r_+,μ_+,p_+, two reference arrays, whole-component omissions and rows | G28,L3 | D C1/5 pattern, NEW 450 |
+| F-C2 | 3191–3250 C:far | regular path vs free flights, fixed-time absolute force row, free contact forest incl high-speed omissions, two tube-count tests | C1,G6,G7 | NEW 850 |
+| F-C3 | 3251–3333 | U contacts: chosen contact per retained mark, speed classes/windows, transported exponential insertion and removal test, stress with jump absorption | C2,G16 | NEW 1050 |
+| F-C4 | 3334–3351 | omit touching components, reference near contacts to omitted flights (both directions), no iteration, reverse integrated row omission | C2,C3 | D C11 pattern, NEW 500 |
+| F-C5 | 3352–3475 ag:count | aggregate over block fixed final U, w<W, rolling test with smooth time cutoff and velocity multiplier, jump and potential-price use, P_I and sharper omission allowance | C2,G16,G18 | NEW 1300 |
+| F-C6 | 3476–3515 S:step,S:lin,S:work | normalized errors d_i,R_i, reference impulses A^0, backward orientation; square and L¹ residual, uniform signed work sublists | C1–C5,C7–C17 | D C3/C12 pattern, NEW 350 |
+| F-C7 | 3516–3601 S:prices | two-array spatial occupancy, reference near graph d_+, dyadic r,u cost, positive price truncation and mixed incidences, N^-2ν₁ and dflat strengthening, Ω cap | C2,F-P1,P2 | DIFFERENT D C7/8, 1150 |
+| F-C8 | 3602–3668 S:ratio,internal | freeze source list, exterior displacement h²a1, simultaneous first ratio stop, self displacement weighted by time gap, near-core weighted derivative and transition | C7,X1–X5 | D C9/10 pattern; NEW 1300 |
+| F-C9 | 3669–3714 S:kernel,pointwise,omitted | secant matrix B row/column sums, arbitrary omitted source displacements via speed tails, square absorption | C8,C10 | NEW 650 |
+| F-C10 | 3715–3771 S:miss,missplus | omitted near/far split, refined min(1,bar B) reverse sums; J0,S0,S2 and neighbor target deletion, fixed source list | C4,C7,P2 | NEW 900 |
+| F-C11 | 3772–3879 S:refined | far B^+ row² via two-time, refined near U² and Ω; conditional positive colored exterior pairing, list union and Jensen, L¹ residual | C8–C10,X1–X5 | NEW 1250 |
+| F-C12 | 3880–3928 | score-increment pairing and projection gradient, inner/mid/far rows, y=D p_+^(1/3), arbitrary sublist | C9,C11 | NEW 700 |
+| F-C13 | 3930–3968 | signed first variation of force at reference, exclude tiny radius, Taylor remainder integrated incl physical transition | C8,C11,C12 | A/D Taylor patterns, NEW 750 |
+| F-C14 | 3969–4057 signed:main | finer exterior split dflat, self and distinct source terms and two-time repeated force cost, frozen-source comparison, main triple sum | C13,C7,C10,C11 | NEW 1100 |
+| F-C15 | 4058–4101 | integrated derivative H kernel, row/op/Gram bounds, reference-only omissions, replace S' by G, missing share | C14,P2 | NEW 850 |
+| F-C16 | 4102–4148 | distinct triple conditional centered variance, colours, mean decomposition and GLZ, uniform fixed symmetric multiplier | C15,P4,P5 | A centered row pattern, NEW 1000 |
+| F-C17 | 4149–4170 | verify exact P_I allowance and output-only deletions, same source lists both orientations | C4,C5,C10,C16 | NEW 250 |
+
+Critical path C2→C3/C5→C4→C7→C10 (first S:miss independent of C8, prove before C8)→C8→C9→C11→C12–C16→C17. Forward and reverse use each deterministic endpoint product law; do not test a random stop time as if it were deterministic. C5 uses fixed block U and actual aggregate counts, not replace sum P_I by number-of-steps times p_+. C13–C16 new signed derivative correction necessary because total absolute error hC_+ need not be o(ph).

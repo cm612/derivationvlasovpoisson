@@ -1,0 +1,65 @@
+module
+public import RepulsiveChaos.Long.Affine
+
+@[expose] public section
+namespace RepulsiveChaos
+open MeasureTheory Set
+open scoped ENNReal
+
+/-- Occupation of labels outside the fixed final selected set. This is B4,
+after scaling length by epsilon; holds on every prefix of the same full set. -/
+def ExteriorOccupation {n : ℕ} (p : StressParams) (a : StressPaths n)
+    (full : FullStress p a) (C : ℝ) : Prop :=
+  ∀ t ∈ Icc 0 p.T, ∀ i : Fin n,
+    localCountM full.paths 1 t (full.embed i)-localCountM a 1 t i ≤ C*(logScale p.N)^4
+
+/-- G13: actual occupation bound implies the negative tent budget uniformly
+at every prefix. -/
+theorem negative_from_occupation (C : ℝ) (hC : 0 ≤ C) :
+    ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    N₀ ≤ p.N → StressData p a → ∀ full : FullStress p a, full.Valid p a →
+    ExteriorOccupation p a full C →
+    ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
+      negativeTentBudget p a full H s rho := by
+  sorry
+
+/-- G13: complete prefix input. Fast and long estimates (F8,G12) apply on
+every prefix of the *same* A. The strict gap sigma/2 < delta/4 absorbs
+each fixed logarithmic exponent. -/
+theorem prefix_input_from_occupation (D delta sigma B Cocc : ℝ)
+    (hD : 0 < D) (hdelta : 0 < delta) (hdelta' : delta ≤ 1/100)
+    (hsigma : 0 < sigma) (hsigma' : sigma < delta/2) (hB : 0 ≤ B) (hC : 0 ≤ Cocc) :
+    ∃ Cinput : ℝ, 0 < Cinput ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a →
+    p.T ≤ (p.N:ℝ)^(5/12:ℝ) →
+    ∀ full : FullStress p a, full.Valid p a → ExteriorOccupation p a full Cocc →
+      prefixInput p a (delta/4) Cinput := by
+  sorry
+
+/-- D16: dimensionless estimates rescaled to physical velocity W and force
+scale s. The actual full dynamics and occupation furnish the input (G13);
+no prescribed signed or absolute work bound is assumed.
+B1 still constructs the block/scaled data in the next gate. -/
+theorem block_work_rescaled (delta sigma B Cocc Cscore Cbump Cext : ℝ)
+    (hdelta : 0 < delta) (hdelta' : delta ≤ 1/100)
+    (hsigma : 0 < sigma) (hsigma' : sigma < delta/2)
+    (hB : 0 ≤ B) (hCocc : 0 ≤ Cocc) (hCscore : 0 ≤ Cscore)
+    (hCbump : 0 ≤ Cbump) (hCext : 0 ≤ Cext) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p 5 delta sigma B → N₀ ≤ p.N → StressData p a →
+    p.T ≤ (p.N:ℝ)^(5/12:ℝ) → p.lam=localLambda delta p.N →
+    ∀ full : FullStress p a, full.Valid p a → ExteriorOccupation p a full Cocc →
+    ∀ m : ℝ → Finset (Fin n), GrowingList p m →
+      let W := bumpW delta p.N
+      let s := scatterS delta p.N
+      W^2*growingImpulse p a m ≤ C*(p.k:ℝ)^2*W*s ∧
+      (∀ g : ℝ × Phase → ℝ, StressScore p Cscore g →
+        W^2*|signedGrowingWork p a m g| ≤
+          C*(p.N:ℝ)^(delta/4)*((p.k:ℝ)^(3/2:ℝ)*W*s+(p.k:ℝ)^2*s^2)) ∧
+      ((p.k:ℝ) ≤ p.T → growingExterior p a m ≤ Cext*p.k →
+        ∀ b : RemovableBumps, b.Valid p Cbump →
+        W^2*|signedGrowingWork p a m (removableTest p b)| ≤
+          C*(p.N:ℝ)^(delta/4)*((p.k:ℝ)^(3/2:ℝ)*W*s+(p.k:ℝ)^2*s^2)) := by
+  sorry
+
+end RepulsiveChaos
