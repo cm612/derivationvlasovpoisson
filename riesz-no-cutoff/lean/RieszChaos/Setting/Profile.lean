@@ -94,7 +94,25 @@ of `f_t` and smoothness in the velocity variable ensure this is a
 genuine gradient; see `BaseProfile.log_contDiff` and
 `BaseProfile.differentiableAt_log_velocity`. -/
 noncomputable def velocityScore (f : ℝ → Phase → ℝ) (t : ℝ) (z : Phase) : Pos :=
-  gradient (fun w : Pos => Real.log (f t (z.1, w))) z.2
+  if f t z = 0 then 0 else gradient (fun w : Pos => Real.log (f t (z.1, w))) z.2
+
+/-- At a zero of the density the score is set to zero, as required by
+`cor:zero` (TeX 2051–2052). -/
+@[simp] lemma velocityScore_of_zero (f : ℝ → Phase → ℝ) (t : ℝ) (z : Phase)
+    (hz : f t z = 0) : velocityScore f t z = 0 := by
+  simp [velocityScore, hz]
+
+/-- At a nonzero density the score is the velocity gradient of `log f`. -/
+lemma velocityScore_of_ne_zero (f : ℝ → Phase → ℝ) (t : ℝ) (z : Phase)
+    (hz : f t z ≠ 0) : velocityScore f t z =
+      gradient (fun w : Pos => Real.log (f t (z.1, w))) z.2 := by
+  simp [velocityScore, hz]
+
+/-- At a positive density the score is the velocity gradient of `log f`. -/
+lemma velocityScore_of_pos (f : ℝ → Phase → ℝ) (t : ℝ) (z : Phase)
+    (hz : 0 < f t z) : velocityScore f t z =
+      gradient (fun w : Pos => Real.log (f t (z.1, w))) z.2 :=
+  velocityScore_of_ne_zero f t z (ne_of_gt hz)
 
 /-- Classical solution of the Vlasov equation
 `∂_t f + v·∇_x f + E_t·∇_v f = 0` on the interval `[0, T+1]` with the
