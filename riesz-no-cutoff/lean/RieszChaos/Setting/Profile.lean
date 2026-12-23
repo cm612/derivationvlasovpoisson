@@ -320,19 +320,19 @@ structure StrongProfile (α T : ℝ) (f : ℝ → Phase → ℝ) : Prop extends 
   `log f_t` on `[0, T+1]` (TeX 117–120). -/
   strong_log_derivatives : UniformLogDerivativeBounds T f
 
-/-- Existence of a positive initial probability density satisfying
-`eq:base` locally in time (TeX 122–126). This is the paper's example
-`f_in ∝ exp(-⟨z⟩ + u(z))`, with `u ∈ C_b^∞`, and is a separate Phase-2
-open node rather than a hidden assumption. -/
-theorem exists_baseProfile (α : ℝ) (hα : IsRieszExponent α) :
-    ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ BaseProfile α T f := by
-  sorry
-
 /-- Existence of a positive initial probability density satisfying both
-`eq:base` and `eq:strong` locally in time (TeX 117–126), using the same
-example class as `exists_baseProfile`. -/
-theorem exists_strongProfile (α : ℝ) (hα : IsRieszExponent α) :
+`eq:base` and `eq:strong` locally in time for `1 < α ≤ 2` (TeX 117–126),
+using the example class `f_in ∝ exp(-⟨z⟩ + u(z))`, with `u ∈ C_b^∞`. -/
+theorem exists_strongProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
     ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ StrongProfile α T f := by
   sorry
+
+/-- Existence of a positive initial probability density satisfying
+`eq:base` locally in time for `1 < α ≤ 2` (TeX 122–126), derived from the
+strong example rather than asserted independently. -/
+theorem exists_baseProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
+    ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ BaseProfile α T f := by
+  rcases exists_strongProfile α hα1 hα2 with ⟨T, f, hT, hf⟩
+  exact ⟨T, f, hT, hf.toBaseProfile⟩
 
 end RieszChaos
