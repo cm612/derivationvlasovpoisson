@@ -175,3 +175,45 @@ Pinned verification: `lake build RepulsiveChaos.Infra.Product` succeeds 6670 job
 'RepulsiveChaos.bad_colour_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 Chief main a8b1189 accepted P2/P3 and assigned nine small nodes to Team A; I have not touched their files. Continue V2 Coarea and V1/projected_virial per assignments (check order on main), then remaining F1 and fully quantified specified blockers.
+
+## 2026-12-23 — D proof V2 READY; Coarea complete
+All six frozen Coarea theorems proved unchanged: criticalValues_null, deepExcursion_finite, level_coarea, excursions_enumerable, deep_exits_increment, crossing_pairs. Proof in `Infra/Coarea/V2.lean`; five original definitions moved unchanged to `Infra/Coarea/Defs.lean` to avoid duplicated definitions/circular imports (same layout as chief's Flow instruction); original statement module imports and refers to checked proofs.
+Sard: Mathlib determinant-zero image. Deep finite: disjoint intervals and variation bound by slope. Weighted coarea: countable rational intervals on which derivative sign is fixed, disjointify and use measurable embedding per piece, then change variables, Tonelli including zero-derivative remainder. Excursions: monotone left/right endpoints from rational deep witness, smallest index for duplicate endpoints, finite representative set, measurable finite enumeration via order embedding. Exit increment uses a.e. regular levels and injective assignment to exit crossings. Complete crossings form compact discrete finite preimage, endpoint signs from local strict monotonicity, consecutive crossing pairing via IVT, at most two unmatched by sign/extremal indices.
+Pinned verification `lake build RepulsiveChaos.Infra.Coarea` succeeds 6414 jobs, no sorry. `lake env lean /tmp/v2-axioms2.lean` exits 0; all 34 named declarations (including moved definitions and frozen wrappers) depend only on [propext, Classical.choice, Quot.sound]:
+```
+'RepulsiveChaos.criticalValues_null_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deep_excursion_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deep_excursion_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deep_excursion_family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deepExcursion_finite_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_crossing_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.level_coarea_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.leftExcursionEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rightExcursionEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.leftExcursionEnd_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rightExcursionEnd_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.leftExcursionEnd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rightExcursionEnd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.leftExcursionEnd_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rightExcursionEnd_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.excursion_ends_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.excursions_enumerable_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deep_exits_increment_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_crossing_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.complete_excursion_endpoint_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.below_of_no_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.crossing_pairs_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.DeepExcursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.CriticalValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.crossingWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.CompleteExcursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.criticalValues_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deepExcursion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.level_coarea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.excursions_enumerable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.deep_exits_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.crossing_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Chief main 63d362d accepted P5; next V1/projected_virial. W1 is completing particleFlow_facts so no use of its open statement as a proof dependency. Will work on the independent deterministic projected virial first if actual-law interface still open.
