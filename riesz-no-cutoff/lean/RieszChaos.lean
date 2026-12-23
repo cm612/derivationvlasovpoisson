@@ -8,6 +8,7 @@ public import RieszChaos.Infra.SecondChaos
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Main.Covariance
+public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
