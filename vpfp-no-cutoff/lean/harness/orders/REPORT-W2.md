@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-23 — `5ca94dcf` — X3 almost-everywhere first order
+
+- **PROVED**, `ProxExpansion.lean`: `subgradient_ae_first_order`, with a symmetric nonnegative map and a uniform estimate over all nearby supporting slopes. Standard axiom audit: `[propext, Classical.choice, Quot.sound]`. Symmetry is inherited from the inverse proximal derivative; positive semidefiniteness follows by the monotonicity of supporting slopes.
+- The exact `subgradient_ae_expansion` still needs the radial quadratic estimate; work proceeds on that and the local volume bound.
+
 ## 2026-12-23 — `e38f7d75` — X3 uniform first-order estimates
 
 - **PROVED**, `ProxExpansion.lean`: `proximal_lift_local` and `proximal_inverse_expansion`, both using only `[propext, Classical.choice, Quot.sound]`. First, compactness of the image of the bounded marks outside a neighborhood controls all nearby supporting marks simultaneously. Then inversion of the local derivative transfers its remainder bound to the supporting slopes, uniformly over the whole subdifferential.
