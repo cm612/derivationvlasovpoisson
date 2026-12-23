@@ -38,6 +38,7 @@ public import VPFPChaos.Forward.Dominate
 public import VPFPChaos.Forward.Duality
 public import VPFPChaos.Forward.Liouville
 public import VPFPChaos.Forward.Mollify
+public import VPFPChaos.Forward.PartW1
 public import VPFPChaos.Forward.PkWeak
 public import VPFPChaos.Forward.Semigroup
 public import VPFPChaos.Forward.SmallOff

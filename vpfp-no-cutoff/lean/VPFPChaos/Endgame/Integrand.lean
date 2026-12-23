@@ -5,6 +5,7 @@ public import VPFPChaos.Endgame.Likelihood
 import VPFPChaos.Endgame.Bias
 import VPFPChaos.Endgame.Close
 import VPFPChaos.Endgame.Inner
+import VPFPChaos.Endgame.Columns
 import VPFPChaos.Limit.Field
 
 /-! Likelihood transfer and the centered moment for the stopped comparison. -/
@@ -275,11 +276,13 @@ end CompSetting
 
 open Classical in
 /-- The centered field of the surviving labels, after likelihood transfer. -/
-theorem Y_second_moment (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts)
+private theorem Y_second_moment_integrable (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts)
     (Cρ Cℓ : ℝ) :
     ∃ (C : ℝ) (N0 : ℕ), ∀ S : CompSetting I α Mα Λ T c Cρ Cℓ,
       S.DeltaGood → S.CompEqOriginal → S.CompEntropyTime →
       N0 ≤ S.N → ∀ (t : ℝ≥0) (ht : t ≤ T),
+        Integrable (fun p => ∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+          (S.cmpX t ht p) (S.Iact t p) i‖ ^ 2) S.P ∧
         ∫ p, ∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
           (S.cmpX t ht p) (S.Iact t p) i‖ ^ 2 ∂S.P
           ≤ C * (S.calA t + (Dd S.N)⁻¹ + ∫ p, (S.mAct t p : ℝ) ∂S.P) := by
@@ -382,9 +385,538 @@ theorem Y_second_moment (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : S
         exact add_le_add (add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) hE)
           (mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_right _ _)) (inv_nonneg.mpr hd.le)))
           (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) hM)
-  change (∫ p, Y p ∂S.P) ≤ _
-  apply le_of_mul_le_mul_left ?_ (show 0 < q/256 by positivity)
-  refine hbound.trans_eq ?_
-  field_simp [hq.ne']
+  refine ⟨?_,?_⟩
+  · refine (hYi.const_mul ((q/256)⁻¹)).congr (Filter.Eventually.of_forall fun p => ?_)
+    change (q/256)⁻¹ * ((q/256) * Y p) = Y p
+    rw [← mul_assoc, inv_mul_cancel₀ (by positivity : q / 256 ≠ 0), one_mul]
+  · change (∫ p, Y p ∂S.P) ≤ _
+    apply le_of_mul_le_mul_left ?_ (show 0 < q/256 by positivity)
+    refine hbound.trans_eq ?_
+    field_simp [hq.ne']
 
+
+/-- The centered field of the surviving labels, after likelihood transfer. -/
+theorem Y_second_moment (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts)
+    (Cρ Cℓ : ℝ) :
+    ∃ (C : ℝ) (N0 : ℕ), ∀ S : CompSetting I α Mα Λ T c Cρ Cℓ,
+      S.DeltaGood → S.CompEqOriginal → S.CompEntropyTime →
+      N0 ≤ S.N → ∀ (t : ℝ≥0) (ht : t ≤ T),
+        ∫ p, ∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+          (S.cmpX t ht p) (S.Iact t p) i‖ ^ 2 ∂S.P
+          ≤ C * (S.calA t + (Dd S.N)⁻¹ + ∫ p, (S.mAct t p : ℝ) ∂S.P) := by
+  obtain ⟨C,N,h⟩ := Y_second_moment_integrable I α Mα Λ T c Cρ Cℓ
+  exact ⟨C,N,fun S hd he ht hN t ht' => (h S hd he ht hN t ht').2⟩
+
+
+private theorem KD_period (I : Interaction) {D : ℝ} (hD : 0 < D) {a : Pos}
+    (ha : a ∈ I.geom.periods) (x : Pos) : KD I D (x+a) = KD I D x := by
+  cases hg : I.geom with
+  | whole =>
+    have ha0 : a = 0 := by simpa [hg,Geometry.periods] using ha
+    simp [ha0]
+  | torus =>
+    have hd : dper I.geom (x+a) = dper I.geom x := by
+      rw [hg]
+      have ha' : a ∈ Geometry.torus.periods := hg ▸ ha
+      exact dper_torus_add_lattice ha' x
+    unfold KD
+    rw [hd]
+    split_ifs with h
+    · apply kernel_periodic I hg x _ a ha
+      intro hx
+      have he : dper I.geom x = 0 := Metric.infDist_zero_of_mem hx
+      linarith
+    · rfl
+
+private theorem KD_wrap_sub (I : Interaction) {D : ℝ} (hD : 0 < D) (x y : Pos) :
+    KD I D (I.geom.wrap x - I.geom.wrap y) = KD I D (x-y) := by
+  let a := x - I.geom.wrap x
+  let b := y - I.geom.wrap y
+  have ha : a ∈ I.geom.periods := sub_wrap_mem_periods_gen I.geom x
+  have hb : b ∈ I.geom.periods := sub_wrap_mem_periods_gen I.geom y
+  have hab : a-b ∈ I.geom.periods := by
+    cases hg : I.geom with
+    | whole =>
+      have ha0 : a = 0 := by simpa [hg,Geometry.periods] using ha
+      have hb0 : b = 0 := by simpa [hg,Geometry.periods] using hb
+      simp [ha0,hb0,hg,Geometry.periods]
+    | torus =>
+      have ha' : a ∈ Geometry.torus.periods := hg ▸ ha
+      have hb' : b ∈ Geometry.torus.periods := hg ▸ hb
+      exact sub_mem (show a ∈ latticeSub from ha') (show b ∈ latticeSub from hb')
+  rw [← KD_period I hD hab (I.geom.wrap x - I.geom.wrap y)]
+  congr 1
+  dsimp [a,b]
+  abel
+
+private theorem hD_wrap (I : Interaction) {D : ℝ} (hDpos : 0 < D)
+    (ρ : Measure Pos) (x : Pos) : hD I D ρ (I.geom.wrap x) = hD I D ρ x := by
+  unfold hD
+  apply integral_congr_ae
+  exact Filter.Eventually.of_forall fun y => by
+    change KD I D (I.geom.wrap x - y) = KD I D (x-y)
+    rw [← KD_period I hDpos (sub_wrap_mem_periods_gen I.geom x) (I.geom.wrap x - y)]
+    congr 1
+    abel
+
+namespace CompSetting
+
+variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
+
+theorem tau_le_stop (p : Sp S.N) (i : Fin S.N) : S.tau i p ≤ S.ζ p := min_le_left _ _
+
+open Classical in
+private theorem active_sep (t : ℝ≥0) (p : Sp S.N) (i : Fin S.N) (hi : i ∈ S.Iact t p)
+    (j : Fin S.N) (hji : j ≠ i) :
+    bR S.N < rd I.geom (S.Z t p i).1 (S.Z t p j).1 := by
+  have hti : (t : ℝ≥0∞) < S.tau i p := by
+    by_cases hs : (t : ℝ≥0∞) < S.ζ p <;> simpa [Iact,hs] using hi
+  by_contra! hnear
+  have he : ∃ j, j ≠ i ∧ rd I.geom (S.Z t p i).1 (S.Z t p j).1 ≤ bR S.N :=
+    ⟨j,hji,hnear⟩
+  have hh : S.tau i p ≤ (t : ℝ≥0∞) :=
+    (min_le_right _ _).trans (iInf_le_of_le t (iInf_le_of_le he le_rfl))
+  exact not_le_of_gt hti hh
+
+open Classical in
+private theorem Yvec_cmpX (h : S.CompEqOriginal) (t : ℝ≥0) (ht : t ≤ T)
+    (hDpos : 0 < Dd S.N) :
+    ∀ᵐ p ∂S.P, ∀ i, Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+      (S.cmpX t ht p) (S.Iact t p) i = Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+      (fun j => (S.Z t p j).1) (S.Iact t p) i := by
+  filter_upwards [h] with p hp
+  have he (i : Fin S.N) (hi : i ∈ S.Iact t p) : S.cmpX t ht p i = I.geom.wrap (S.Z t p i).1 := by
+    have hjt : (t : ℝ≥0∞) < S.tau i p := by
+      by_cases hs : (t : ℝ≥0∞) < S.ζ p <;> simpa [Iact,hs] using hi
+    let s : Icc (0 : ℝ) (T : ℝ) := ⟨t,t.2,NNReal.coe_le_coe.mpr ht⟩
+    have hst : s.1.toNNReal = t := Real.toNNReal_coe
+    have hh := hp i s (by rw [hst]; exact hjt.le)
+    rw [hst] at hh
+    exact congrArg (fun z : Phase => I.geom.wrap z.1) hh
+  intro i
+  unfold Yvec
+  split_ifs with hi
+  · congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [he i hi, he j (Finset.mem_erase.mp hj).2, KD_wrap_sub I hDpos, hD_wrap I hDpos]
+  · rfl
+
+end CompSetting
+
+namespace CompSetting
+
+variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
+
+/-- Pointwise squared inner force on the active labels. -/
+noncomputable def innerSq (t : ℝ≥0) (p : Sp S.N) : ℝ :=
+  ∑ i ∈ S.Iact t p, ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
+    KbD I (bR S.N) (Dd S.N) ((S.Z t p i).1 - (S.Z t p j).1)‖ ^ 2
+
+/-- The mean inner-force cost. The time integral of this quantity is the
+input needed in the sharper Gronwall estimate. -/
+noncomputable def innerCost (t : ℝ≥0) : ℝ := ∫ p, S.innerSq t p ∂S.P
+
+/-- The mean number of labels removed before the global stop. -/
+noncomputable def labelCost (t : ℝ≥0) : ℝ := ∫ p, (S.mAct t p : ℝ) ∂S.P
+
+theorem innerSq_nonnegative (t : ℝ≥0) (p : Sp S.N) : 0 ≤ S.innerSq t p :=
+  Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem innerCost_nonnegative (t : ℝ≥0) : 0 ≤ S.innerCost t :=
+  integral_nonneg (S.innerSq_nonnegative t)
+
+theorem labelCost_nonnegative (t : ℝ≥0) : 0 ≤ S.labelCost t :=
+  integral_nonneg fun _ => Nat.cast_nonneg _
+
+open Classical in
+private theorem delta_sq_eq (t : ℝ≥0) (ht : t ≤ T) (p : Sp S.N) :
+    (2*I.σ) * (∑ i, ‖S.delta t p i‖ ^ 2) =
+      ∑ i ∈ S.Iact t p, ‖force I S.N (S.Z t p) i - canonicalField I S.f (t:ℝ) (S.Z t p i).1‖ ^ 2 := by
+  have he (i : Fin S.N) : i ∈ S.Iact t p ↔ (t : ℝ≥0∞) < S.tau i p := by
+    by_cases hh : (t : ℝ≥0∞) < S.ζ p
+    · simp [Iact,hh]
+    · have hn : ¬ (t : ℝ≥0∞) < S.tau i p := fun hii => hh (hii.trans_le (S.tau_le_stop p i))
+      simp [Iact,hh,hn]
+  let F (i : Fin S.N) := ‖force I S.N (S.Z t p) i - canonicalField I S.f (t:ℝ) (S.Z t p i).1‖ ^ 2
+  have hf : (2*I.σ) * ((Real.sqrt (2*I.σ))⁻¹ ^ 2) = 1 := by
+    have hσ : 0 < 2*I.σ := by linarith [I.σ_pos]
+    rw [inv_pow, Real.sq_sqrt hσ.le, mul_inv_cancel₀ hσ.ne']
+  rw [Finset.mul_sum]
+  calc
+    _ = ∑ i : Fin S.N, if i ∈ S.Iact t p then F i else 0 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : i ∈ S.Iact t p
+      · rw [ite_eq_left hi]
+        unfold delta
+        rw [ite_eq_left ⟨ht,(he i).mp hi⟩, norm_smul,
+          Real.norm_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)), mul_pow, ← mul_assoc, hf, one_mul]
+      · simp only [ite_eq_right hi, delta, ht, true_and, ite_eq_right (mt (he i).mpr hi),
+          norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero]
+    _ = _ := by
+      rw [← Finset.sum_filter]
+      congr 1
+      ext i
+      simp
+
+end CompSetting
+
+namespace CompSetting
+
+variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
+
+private theorem innerSq_integrable (hδ : S.DeltaGood) (t : ℝ≥0) :
+    Integrable (S.innerSq t) S.P := by
+  classical
+  let K := KbD I (bR S.N) (Dd S.N)
+  let z (p : Sp S.N) := S.Z t p
+  have hzm : Measurable z := (S.hstop.adapted t).mono (filt_le _) le_rfl
+  have hxm (i : Fin S.N) : Measurable (fun p => (z p i).1) :=
+    measurable_fst.comp ((measurable_pi_apply i).comp hzm)
+  have hKm : Measurable K := by
+    unfold K KbD
+    have h := measurable_dper I.geom
+    exact Measurable.ite ((measurableSet_le measurable_const h).inter
+      (measurableSet_lt h measurable_const)) (kernel_measurable I) measurable_const
+  let F (i : Fin S.N) (p : Sp S.N) := ‖(S.N : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i, K ((z p i).1 - (z p j).1)‖^2
+  have hFm (i : Fin S.N) : Measurable (F i) :=
+    ((measurable_const (a := (S.N : ℝ)⁻¹)).smul (Finset.measurable_sum _ fun j _ =>
+      hKm.comp ((hxm i).sub (hxm j)))).norm.pow_const 2
+  have hsm : Measurable (S.innerSq t) := by
+    have hm : Measurable (fun p => ∑ i, if i ∈ S.Iact t p then F i p else 0) :=
+      Finset.measurable_sum _ fun i _ => Measurable.ite (S.Iact_mem_measurable hδ t i)
+        (hFm i) measurable_const
+    convert hm using 1
+    funext p
+    unfold innerSq
+    change ∑ i ∈ S.Iact t p, F i p = _
+    rw [← Finset.sum_filter]
+    congr 1
+    ext i
+    simp
+  obtain ⟨C,hC,hKb⟩ := kernel_bounds I
+  let b := bR S.N
+  have hb : 0 < b := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < S.N by have := S.hN; omega)) _
+  let B := C * b ^ (-(2 : ℝ))
+  have hB : 0 ≤ B := mul_nonneg hC (Real.rpow_nonneg hb.le _)
+  have hKbound (x : Pos) : ‖K x‖ ≤ B := by
+    by_cases hcut : b ≤ dper I.geom x ∧ dper I.geom x < Dd S.N
+    · have hn : x ∉ I.geom.periods := by
+        intro hx
+        have hh : dper I.geom x = 0 := Metric.infDist_zero_of_mem hx
+        linarith [hcut.1]
+      calc
+        _ = ‖I.K x‖ := by simp [K,KbD,b] at hcut ⊢; split_ifs <;> simp_all
+        _ ≤ C * dper I.geom x ^ (-(2 : ℝ)) := (hKb x hn).1
+        _ ≤ B := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hb hcut.1 (by norm_num)) hC
+    · simpa [K,KbD,b] using (show ‖(if b ≤ dper I.geom x ∧ dper I.geom x < Dd S.N then I.K x else 0)‖ ≤ B by
+        simp [hcut,hB])
+  let B' := ((S.N : ℝ)⁻¹ * ((S.N : ℝ)*B))^2
+  refine Integrable.of_bound hsm.aestronglyMeasurable ((S.N : ℝ)*B') ?_
+  exact Filter.Eventually.of_forall fun p => by
+    rw [Real.norm_of_nonneg (S.innerSq_nonnegative t p)]
+    calc
+      _ ≤ ∑ _i : Fin S.N, B' := by
+        refine (Finset.sum_le_sum ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.subset_univ _) fun _ _ _ => sq_nonneg _)
+        intro i _
+        change F i p ≤ B'
+        unfold F B'
+        rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+        gcongr
+        refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun j _ => hKbound _).trans ?_)
+        have h : (∑ _j : Fin S.N, B) = (S.N : ℝ) * B := by simp [nsmul_eq_mul]
+        rw [← h]
+        exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => hB
+      _ = _ := by simp [nsmul_eq_mul]
+
+end CompSetting
+
+open Classical in
+private theorem pointwise_drift_decomp (I : Interaction) :
+    ∃ C ≥ 0, ∃ K > 0, ∀ {α Mα Λ Cρ Cℓ : ℝ} {T : ℝ≥0} {c : StopConsts}
+      (S : CompSetting I α Mα Λ T c Cρ Cℓ) (he : S.CompEqOriginal) (t : ℝ≥0) (ht : t ≤ T)
+      (Bb Bh : ℝ) (hbias : ∀ y, ‖hD I (Dd S.N) (S.rho t) y - canonicalField I S.f t y‖ ≤ Bb)
+      (hfar : ∀ y, ‖hD I (Dd S.N) (S.rho t) y‖ ≤ Bh),
+    ∀ᵐ p ∂S.P, (2*I.σ) * (∑ i, ‖S.delta t p i‖ ^ 2) ≤
+      C * (S.innerSq t p + (∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+        (S.cmpX t ht p) (S.Iact t p) i‖ ^ 2) + (K * max c.A 0) ^ 2 * (S.mAct t p : ℝ) +
+        ((S.mAct t p : ℝ) + 1) ^ 2 * Bh ^ 2 / S.N + S.N * Bb ^ 2) := by
+  obtain ⟨Cf,hCf⟩ := VPFPChaos.force_decomposition' I
+  obtain ⟨K,hK,hKb⟩ := thin_KD_bounds I
+  -- The row constant also depends on the stops; keep it explicit below.
+  refine ⟨max Cf 0, le_max_right _ _, K, hK, ?_⟩
+  intro α Mα Λ Cρ Cℓ T c S he t ht Bb Bh hbias hfar
+  let A1 := K * max c.A 0
+  -- The exact deletion cost retains the squared row constant.
+  have hN1 : 1 ≤ S.N := by have := S.hN; omega
+  have hn : (0 : ℝ) < S.N := by exact_mod_cast Nat.zero_lt_of_lt hN1
+  have hDpos : 0 < Dd S.N := Real.rpow_pos_of_pos hn _
+  have hbpos : 0 < bR S.N := Real.rpow_pos_of_pos hn _
+  have hA1 : 0 ≤ A1 := mul_nonneg hK.le (le_max_right _ _)
+  filter_upwards [S.Yvec_cmpX he t ht hDpos] with p hY
+  rw [S.delta_sq_eq t ht p]
+  by_cases hz : (t : ℝ≥0∞) < S.ζ p
+  swap
+  · simp only [CompSetting.Iact, hz, ite_false, Finset.sum_empty]
+    have hY0 : 0 ≤ ∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t))
+        (S.cmpX t ht p) ∅ i‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    exact mul_nonneg (le_max_right _ _) (add_nonneg (add_nonneg (add_nonneg
+      (add_nonneg (S.innerSq_nonnegative t p) hY0) (mul_nonneg (sq_nonneg _) (Nat.cast_nonneg _)))
+      (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hn.le))
+      (mul_nonneg hn.le (sq_nonneg _)))
+  let z := S.Z t p
+  let J := S.Iact t p
+  let m := S.mAct t p
+  let E := canonicalField I S.f t
+  let H := hD I (Dd S.N) (S.rho t)
+  have hcard : J.card + m = S.N := by
+    unfold m CompSetting.mAct
+    rw [ite_eq_left hz]
+    have hh : (S.Iact t p).card ≤ S.N := (Finset.card_le_univ _).trans_eq (Fintype.card_fin _)
+    change (S.Iact t p).card + (S.N - (S.Iact t p).card) = S.N
+    omega
+  have hlt := hz.trans_le (S.hstop.le_life p)
+  have hgood := S.hstop.good p t hlt hz
+  have hsol : z = solOf I hlt t := by
+    dsimp only [z, CompSetting.Z]
+    rw [min_eq_left hz.le, ENNReal.toNNReal_coe, solAt_eq_solOf I hlt le_rfl]
+  have hrow (i : Fin S.N) :
+      (S.N : ℝ)⁻¹ * ∑ j, ‖KD I (Dd S.N) ((z i).1 - (z j).1)‖ ≤ A1 := by
+    calc
+      _ ≤ (S.N : ℝ)⁻¹ * ∑ j, K * Qf S.N (rd I.geom (z i).1 (z j).1) :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j _ => (hKb S.N hN1 _).1) (inv_nonneg.mpr hn.le)
+      _ = K * Qi I.geom S.N z i := by rw [← Finset.mul_sum, Qi]; ring
+      _ ≤ A1 := mul_le_mul_of_nonneg_left (by rw [hsol]; exact (hgood.2.2.1 i).le.trans (le_max_left _ _)) hK.le
+  have hh := hCf S.N z J (fun j => (z j).1) E H (bR S.N) (Dd S.N) A1 Bb Bh m
+    hDpos hbpos.le hA1 hcard (fun _ _ => rfl)
+    (fun i hi j hj => S.active_sep t p i hi j hj) hrow hbias hfar
+  have hy : (∑ i, ‖Yvec I S.N (Dd S.N) H (fun j => (z j).1) J i‖^2) =
+      ∑ i, ‖Yvec I S.N (Dd S.N) (hD I (Dd S.N) (S.rho t)) (S.cmpX t ht p)
+        (S.Iact t p) i‖^2 := Finset.sum_congr rfl fun i _ =>
+    congrArg (fun v : Pos => ‖v‖^2) (hY i).symm
+  rw [hy] at hh
+  refine hh.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
+  change 0 ≤ S.innerSq t p + _ + A1 ^ 2 * (m : ℝ) +
+    ((m : ℝ) + 1) ^ 2 * Bh ^ 2 / S.N + S.N * Bb ^ 2
+  exact add_nonneg (add_nonneg (add_nonneg (add_nonneg (S.innerSq_nonnegative t p)
+      (Finset.sum_nonneg fun _ _ => sq_nonneg _)) (mul_nonneg (sq_nonneg _) (Nat.cast_nonneg _)))
+      (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hn.le))
+      (mul_nonneg hn.le (sq_nonneg _))
+
+namespace CompSetting
+
+variable (S : CompSetting I α Mα Λ T c Cρ Cℓ)
+
+theorem driftSum_measurable (hδ : S.DeltaGood) :
+    Measurable (fun q : ℝ≥0 × Sp S.N => ∑ i, ‖S.delta q.1 q.2 i‖ ^ 2) :=
+  by
+    have hm (i : Fin S.N) : Measurable (fun q : ℝ≥0 × Sp S.N => S.delta q.1 q.2 i) :=
+      (measurable_pi_apply i).comp hδ.2.1
+    exact Finset.measurable_sum _ fun i _ => (hm i).norm.pow_const 2
+
+theorem driftSum_integrable (hδ : S.DeltaGood) (t : ℝ≥0) :
+    Integrable (fun p => ∑ i, ‖S.delta t p i‖ ^ 2) S.P := by
+  obtain ⟨B,hB⟩ := hδ.2.2.1
+  have hj : Measurable (fun p : Sp S.N => S.delta t p) :=
+    hδ.2.1.comp (f := fun p : Sp S.N => (t,p)) (measurable_const.prodMk measurable_id)
+  apply integrable_finsetSum Finset.univ
+  intro i _
+  have hi : Measurable (fun p : Sp S.N => S.delta t p i) := (measurable_pi_apply i).comp hj
+  refine Integrable.of_bound (hi.norm.pow_const 2).aestronglyMeasurable (B^2)
+    (Filter.Eventually.of_forall fun p => ?_)
+  have hnon : 0 ≤ ‖S.delta t p i‖ := norm_nonneg _
+  have hle := hB t p i
+  rw [Real.norm_of_nonneg (sq_nonneg _)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hle) (show 0 ≤ B + ‖S.delta t p i‖ by linarith)]
+
+theorem innerCost_eq_lintegral (hδ : S.DeltaGood) (t : ℝ≥0) :
+    S.innerCost t = (∫⁻ p, ENNReal.ofReal (S.innerSq t p) ∂S.P).toReal :=
+  integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall (S.innerSq_nonnegative t))
+    (S.innerSq_integrable hδ t).aestronglyMeasurable
+
+theorem labelCost_eq_lintegral (hδ : S.DeltaGood) (t : ℝ≥0) :
+    S.labelCost t = (∫⁻ p, (S.mAct t p : ℝ≥0∞) ∂S.P).toReal := by
+  unfold labelCost
+  rw [integral_eq_lintegral_of_nonneg_ae
+    (Filter.Eventually.of_forall fun _ => Nat.cast_nonneg _) (S.mAct_integrable hδ t).aestronglyMeasurable]
+  simp [ENNReal.ofReal_natCast]
+
+end CompSetting
+
+/-- The drift estimate before substituting uniform bounds on the two costs.
+The costs can instead be integrated in time before applying Gronwall. -/
+theorem integrand_cost_bound (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts) (Cρ Cℓ : ℝ) :
+    ∃ C ≥ 0, ∃ N0 : ℕ, ∀ S : CompSetting I α Mα Λ T c Cρ Cℓ, S.DeltaGood →
+      S.CompEqOriginal → S.CompEntropyTime → N0 ≤ S.N → ∀ t : ℝ≥0, t ≤ T →
+    S.drift2 t ≤ C * (S.calA t + (Dd S.N)⁻¹ + S.labelCost t + S.innerCost t +
+      (S.N : ℝ) * Dd S.N ^ (2 * (d0 - 2))) := by
+  obtain ⟨C0,hC0,K,hK,hpt⟩ := pointwise_drift_decomp I
+  obtain ⟨Bh,hBh,hfar⟩ := hD_uniform I Cρ
+  obtain ⟨B0,Nb,hbias⟩ := bias_bound I α Mα Λ T c Cρ Cℓ
+  obtain ⟨Cy,Ny,hy⟩ := Y_second_moment_integrable I α Mα Λ T c Cρ Cℓ
+  let A := (K * max c.A 0)^2 + 2*Bh^2
+  let B := max B0 0
+  let C := max Cy 0 + 2*Bh^2 + A + 1 + B^2
+  have hC : 0 ≤ C := by dsimp [C,A]; positivity
+  have hσ : 0 < 2*I.σ := by linarith [I.σ_pos]
+  refine ⟨C0*C/(2*I.σ), by positivity, max Nb Ny,
+    fun S hδ he hEt hN t ht => ?_⟩
+  have hn1 : 1 ≤ S.N := by have := S.hN; omega
+  have hn : 0 < (S.N : ℝ) := by exact_mod_cast Nat.zero_lt_of_lt hn1
+  have hnr : 1 ≤ (S.N : ℝ) := by exact_mod_cast hn1
+  let D := Dd S.N
+  have hD : 0 < D := Real.rpow_pos_of_pos hn _
+  have hD1 : D ≤ 1 :=
+    (Real.rpow_le_rpow_of_nonpos (by norm_num) hnr (by norm_num)).trans_eq (Real.one_rpow _)
+  have hDi : 1 ≤ D⁻¹ := (one_le_inv₀ hD).2 hD1
+  let R := (S.N : ℝ) * D ^ (2 * (d0 - 2))
+  have hR : 0 ≤ R := by dsimp [R]; positivity
+  have : IsProbabilityMeasure (S.rho t) := S.probabilityRho t ht
+  have hρ := S.hρ t ⟨t.2, NNReal.coe_le_coe.mpr ht⟩
+  let Y (p : Sp S.N) := ∑ i, ‖Yvec I S.N D (VPFPChaos.hD I D (S.rho t)) (S.cmpX t ht p) (S.Iact t p) i‖ ^ 2
+  have hYi := (hy S hδ he hEt (by omega) t ht).1
+  have hYb := (hy S hδ he hEt (by omega) t ht).2
+  have hI := S.innerSq_integrable hδ t
+  have hM := S.mAct_integrable hδ t
+  let Bb := B * D ^ (d0-2)
+  have hbias' (x : Pos) :
+      ‖VPFPChaos.hD I D (S.rho t) x - canonicalField I S.f t x‖ ≤ Bb :=
+    (hbias S (by omega) t ht x).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg hD.le _))
+  have hh := hpt S he t ht Bb Bh hbias' (hfar S.N hn1 (S.rho t) hρ)
+  let main (p : Sp S.N) := S.innerSq t p + Y p + A * (S.mAct t p : ℝ) + 2*Bh^2 + B^2*R
+  have hmain : Integrable main S.P := (((hI.add hYi).add (hM.const_mul A)).add (integrable_const _)).add (integrable_const _)
+  have hh' : ∀ᵐ p ∂S.P, (2*I.σ) * (∑ i, ‖S.delta t p i‖ ^ 2) ≤ C0 * main p := by
+    filter_upwards [hh] with p hp
+    refine hp.trans (mul_le_mul_of_nonneg_left ?_ hC0)
+    let m := (S.mAct t p : ℝ)
+    have hm0 : 0 ≤ m := Nat.cast_nonneg _
+    have hmN : m ≤ S.N := by
+      change (S.mAct t p : ℝ) ≤ S.N
+      exact_mod_cast (show S.mAct t p ≤ S.N by unfold CompSetting.mAct; split <;> omega)
+    have hm2 : (m+1)^2 * Bh^2 / S.N ≤ 2*(m+1)*Bh^2 := by
+      apply (div_le_iff₀ hn).mpr
+      have hml : m+1 ≤ 2*(S.N : ℝ) := by linarith
+      have hm1 : 0 ≤ m+1 := by positivity
+      calc
+        _ ≤ (2*(S.N : ℝ)) * (m+1) * Bh^2 :=
+          mul_le_mul_of_nonneg_right (by rw [sq]; exact mul_le_mul_of_nonneg_right hml hm1) (sq_nonneg _)
+        _ = _ := by ring
+    have hBpow : (S.N : ℝ) * Bb^2 = B^2 * R := by
+      unfold Bb R
+      rw [mul_pow, ← Real.rpow_natCast (D ^ (d0-2)) 2, ← Real.rpow_mul hD.le]
+      norm_num [mul_comm, mul_left_comm, mul_assoc]
+    change S.innerSq t p + Y p + (K * max c.A 0)^2 * m + _ + _ ≤ _
+    rw [hBpow]
+    unfold main A
+    change _ ≤ S.innerSq t p + Y p + ((K * max c.A 0)^2 + 2*Bh^2)*m + 2*Bh^2 + B^2*R
+    nlinarith only [hm2]
+  have hInt := integral_mono_ae ((S.driftSum_integrable hδ t).const_mul (2*I.σ))
+    (hmain.const_mul C0) hh'
+  have heq : (∫ p, main p ∂S.P) = S.innerCost t + (∫ p, Y p ∂S.P) + A*S.labelCost t + 2*Bh^2 + B^2*R := by
+    let M (p : Sp S.N) := (S.mAct t p : ℝ)
+    have ha : Integrable (fun p => S.innerSq t p + Y p) S.P := hI.add hYi
+    have hb : Integrable (fun p => (S.innerSq t p + Y p) + A * M p) S.P := ha.add (hM.const_mul A)
+    have hc' : Integrable (fun p => (S.innerSq t p + Y p) + A * M p + 2*Bh^2) S.P :=
+      hb.add (integrable_const _)
+    calc
+      _ = (∫ p, (S.innerSq t p + Y p) + A * M p + 2*Bh^2 ∂S.P) + (∫ _p : Sp S.N, B^2*R ∂S.P) :=
+        integral_add hc' (integrable_const _)
+      _ = ((∫ p, (S.innerSq t p + Y p) + A * M p ∂S.P) + 2*Bh^2) + B^2*R := by
+        have hEq : (∫ p, (S.innerSq t p + Y p) + A * M p + 2*Bh^2 ∂S.P) =
+          (∫ p, (S.innerSq t p + Y p) + A * M p ∂S.P) + ∫ _p : Sp S.N, 2*Bh^2 ∂S.P :=
+          integral_add hb (integrable_const _)
+        rw [hEq]; simp
+      _ = _ := by
+        have hEq : (∫ p, (S.innerSq t p + Y p) + A * M p ∂S.P) =
+          (∫ p, S.innerSq t p + Y p ∂S.P) + ∫ p, A * M p ∂S.P := integral_add ha (hM.const_mul A)
+        rw [hEq, integral_add hI hYi, integral_const_mul]
+        rfl
+  rw [integral_const_mul, integral_const_mul, heq] at hInt
+  change (2*I.σ) * S.drift2 t ≤ _ at hInt
+  let F := S.calA t + D⁻¹ + S.labelCost t + S.innerCost t + R
+  have hF : 0 ≤ F := add_nonneg (add_nonneg (add_nonneg (add_nonneg (S.calA_nonnegative t)
+    (inv_nonneg.mpr hD.le)) (S.labelCost_nonnegative t)) (S.innerCost_nonnegative t)) hR
+  have hmainMax : S.innerCost t + (∫ p, Y p ∂S.P) + A*S.labelCost t + 2*Bh^2 + B^2*R ≤ C*F := by
+    have hY : (∫ p, Y p ∂S.P) ≤ max Cy 0 * F := by
+      change (∫ p, Y p ∂S.P) ≤ Cy * (S.calA t + D⁻¹ + S.labelCost t) at hYb
+      refine hYb.trans ?_
+      exact (mul_le_mul_of_nonneg_right (le_max_left _ _) (by
+        change 0 ≤ S.calA t + D⁻¹ + S.labelCost t
+        exact add_nonneg (add_nonneg (S.calA_nonnegative t) (inv_nonneg.mpr hD.le)) (S.labelCost_nonnegative t))).trans
+        (mul_le_mul_of_nonneg_left (by dsimp [F]; linarith [S.innerCost_nonnegative t]) (le_max_right _ _))
+    have hM' : A*S.labelCost t ≤ A*F := by
+      apply mul_le_mul_of_nonneg_left _ (by dsimp [A]; positivity)
+      dsimp [F]
+      linarith [S.calA_nonnegative t,S.innerCost_nonnegative t]
+    have hC' : 2*Bh^2 ≤ (2*Bh^2)*F := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left
+        (show 1 ≤ F by dsimp [F]; linarith [S.calA_nonnegative t,S.labelCost_nonnegative t,S.innerCost_nonnegative t])
+        (mul_nonneg (by norm_num) (sq_nonneg _))
+    have hI' : S.innerCost t ≤ F := by
+      dsimp [F]
+      linarith [S.calA_nonnegative t,S.labelCost_nonnegative t]
+    have hR' : B^2 * R ≤ B^2 * F := mul_le_mul_of_nonneg_left
+      (by dsimp [F]; linarith [S.calA_nonnegative t,S.labelCost_nonnegative t,S.innerCost_nonnegative t]) (sq_nonneg _)
+    dsimp [C]
+    nlinarith only [hY,hM',hC',hI',hR']
+  have hh'' := hInt.trans (mul_le_mul_of_nonneg_left hmainMax hC0)
+  change S.drift2 t ≤ C0*C/(2*I.σ)*F
+  rw [div_mul_eq_mul_div, le_div_iff₀ hσ]
+  simpa only [mul_comm (S.drift2 t), mul_assoc] using hh''
+
+/-- The uniform E5 drift bound, obtained by substituting the E3 cost estimates. -/
+theorem integrand_bound (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c : StopConsts) (Cρ Cℓ : ℝ) :
+    ∃ (C : ℝ) (N0 : ℕ), ∀ S : CompSetting I α Mα Λ T c Cρ Cℓ, S.DeltaGood →
+      S.CompEqOriginal → S.CompEntropyTime → N0 ≤ S.N → ∀ t : ℝ≥0, t ≤ T →
+    S.drift2 t ≤ C * (S.calA t + (Dd S.N)⁻¹ + (S.N : ℝ) ^ 2 * bR S.N ^ (d0 - 1) +
+      bR S.N ^ (d0 - 4) + (S.N : ℝ) ^ (1 + 1 / 256 : ℝ) * Dd S.N ^ (2 * (d0 - 2))) := by
+  obtain ⟨C,hC,N,h⟩ := integrand_cost_bound I α Mα Λ T c Cρ Cℓ
+  obtain ⟨Cl,Nl,hl⟩ := labels_bound I α Mα Λ T c Cρ Cℓ
+  obtain ⟨Ci,Ni,hi⟩ := inner_bound I α Mα Λ T c Cρ Cℓ
+  let K := 2 + max Cl 0 + max Ci 0
+  refine ⟨C*K,max N (max Nl Ni),fun S hd he hEt hN t ht => ?_⟩
+  have hn1 : (1 : ℝ) ≤ S.N := by exact_mod_cast (show 1 ≤ S.N by have := S.hN; omega)
+  have hn : (0 : ℝ) < S.N := by linarith
+  have hb : 0 < bR S.N := Real.rpow_pos_of_pos hn _
+  have hD : 0 < Dd S.N := Real.rpow_pos_of_pos hn _
+  let L := (S.N : ℝ)^2 * bR S.N ^ (d0-1)
+  let P := bR S.N ^ (d0-4)
+  let Q := (S.N : ℝ) ^ (1 + 1/256 : ℝ) * Dd S.N ^ (2*(d0-2))
+  let F := S.calA t + (Dd S.N)⁻¹ + L + P + Q
+  have hL : 0 ≤ L := mul_nonneg (sq_nonneg _) (Real.rpow_nonneg hb.le _)
+  have hP : 0 ≤ P := Real.rpow_nonneg hb.le _
+  have hQ : 0 ≤ Q := mul_nonneg (Real.rpow_nonneg hn.le _) (Real.rpow_nonneg hD.le _)
+  have hE := S.calA_nonnegative t
+  have hDinv := inv_nonneg.mpr hD.le
+  have hLab : S.labelCost t ≤ max Cl 0 * L := by
+    rw [S.labelCost_eq_lintegral hd]
+    have hraw : (∫⁻ p, (S.mAct t p : ℝ≥0∞) ∂S.P) ≤ ENNReal.ofReal (Cl*L) := by
+      simpa only [L,mul_assoc] using hl S (by omega) t ht
+    have hh := hraw.trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left Cl 0) hL))
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hh).trans_eq
+      (ENNReal.toReal_ofReal (mul_nonneg (le_max_right Cl 0) hL))
+  have hIn : S.innerCost t ≤ max Ci 0 * (P+Q) := by
+    rw [S.innerCost_eq_lintegral hd]
+    have hh := (hi S (by omega) t ht).trans
+      (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left Ci 0) (add_nonneg hP hQ)))
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hh).trans_eq
+      (ENNReal.toReal_ofReal (mul_nonneg (le_max_right Ci 0) (add_nonneg hP hQ)))
+  have hBI : (S.N : ℝ)*Dd S.N ^ (2*(d0-2)) ≤ Q := by
+    refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hD.le _)
+    nth_rw 1 [← Real.rpow_one (S.N : ℝ)]
+    exact Real.rpow_le_rpow_of_exponent_le hn1 (by norm_num)
+  have hLF : L ≤ F := by dsimp [F]; linarith
+  have hIQF : P+Q ≤ F := by dsimp [F]; linarith
+  have hQF : Q ≤ F := by dsimp [F]; linarith
+  have hAF : S.calA t + (Dd S.N)⁻¹ ≤ F := by dsimp [F]; linarith
+  change S.drift2 t ≤ C*K*F
+  rw [mul_assoc]
+  refine (h S hd he hEt (by omega) t ht).trans (mul_le_mul_of_nonneg_left ?_ hC)
+  have hLab' := hLab.trans (mul_le_mul_of_nonneg_left hLF (le_max_right Cl 0))
+  have hIn' := hIn.trans (mul_le_mul_of_nonneg_left hIQF (le_max_right Ci 0))
+  dsimp [K]
+  nlinarith only [hAF,hLab',hIn',hBI.trans hQF]
 end VPFPChaos.Endgame

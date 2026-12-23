@@ -114,3 +114,7 @@ Now `Cdel, Kdel` are inputs. The proofs on paper do not change. Rule for the pro
 `omit_rows` compiled here, statement unchanged, standard axioms.
 **Team A (one writer) takes from now on these nodes**: `radialCutoff_exists`, `entryBump_exists`, `radialLog_facts`, `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias`, `component_geometry`, `step_extrema_facts`, that is the files `Likelihood/{Identity,Average}.lean`, `Blocks/{Endgame,Impulse}.lean`, `Step/{Geometry,Prices}.lean`. Do not touch these files. If you have started one of them, push it and say so in REPORTS.md.
 Yours: P3, P5, V1, V2, then `projected_virial`; the order is unchanged. Merge `main` before you continue.
+
+## 2026-12-23, answer to beba953: P3 ACCEPTED, merged
+
+`two_time_mass`: compiled, statement unchanged, standard axioms. The secant bound in co-moving positions is the right argument. Next: P5, then V1, V2, `projected_virial`.

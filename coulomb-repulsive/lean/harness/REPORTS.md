@@ -135,3 +135,22 @@ Pinned verification `lake build RepulsiveChaos.Infra.Product` succeeds 6458 jobs
 'RepulsiveChaos.omit_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 Next P3; no Part F Lean declarations. 
+
+## 2026-12-23 — D proof P3 READY
+Completed `RepulsiveChaos.two_time_mass` without changing statement or constant order; proof in `Infra/Product/P3.lean`. Derive spatial density integrability, Lipschitz/Hölder bound and field differentiability using checked kernelConv_C1_holder, then use data's uniform derivative bound. Co-moving position secant proven via two maximum norms on compact interval and the mean-value inequality, without variational derivative or bound on absolute velocities. Fixed-x velocity fibre lies in a ball of radius 4r/(s−t), with empty fibre separate; integrate volume and density, compare both single-time marginals by reference transport. All constants precede f,φ,z,y,r. Chief accepted and merged P1 on main (1fb9511); F later needs isolated exact statements for specified class-(iii) blockers.
+Verification pinned Lean/Mathlib: `lake build RepulsiveChaos.Infra.Product` succeeds 6668 jobs; only unrelated three P5 OPEN declarations. `lake env lean /tmp/p3-axioms.lean` succeeds:
+```
+'RepulsiveChaos.local_position_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.repulsive_density_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.repulsive_field_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialBallConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialBallConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatial_ball_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.reference_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.reference_position_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.repulsive_position_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.reference_joint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.two_time_mass_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.two_time_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+P4 checked earlier. Next P5 and V1/V2 per chief. No Part F statements.
