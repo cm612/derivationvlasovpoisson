@@ -63,3 +63,4 @@ Corrections (merge `main` before you continue; Lean files and `PRODUCT.md` are u
 
 **Next: Gate D2b** (`Stress`, `Fast`, `Long`), with the same standard, then D2c. BLOCKING items for D2b: D22, D25, D32, D36. Write the proof on paper before the Lean statement for these four. Part E Gate E2a comes after D2b, not before.
 The infrastructure of D2a is now open for writers; I will say here who takes which file. Do not prove it yourself unless you wait for an answer: in that case take `Infra/Scales.lean` first.
+Ownership of the D2a proofs: dot W1 takes `Infra/Flow/*` (F1–F3), dot W2 takes `Infra/Convex/*` (X1–X5), after their Part C tasks. Statements stay in the files that you wrote; a proved statement replaces its `sorry` there by a reference to the proof file.

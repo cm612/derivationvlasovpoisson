@@ -79,3 +79,5 @@
 | ENDGAME `eq:thin` | `thin_inequality`, `thin_exp_bound` (dot W2) | `Endgame/Thin.lean` | PROVED, standard axioms |
 | ENDGAME E8 (part) | `occ_value_star_bound`: first of the three weighted bounds of `OccStar` (dot W2) | `Occupation/ValueBound.lean` | PROVED, standard axioms |
 | LIMIT R2 | `lip_bound`: `‖E_t(x) − E_t(y)‖ ≤ C t^{-9/512}‖x − y‖` (paper `eq:lip`) | `Limit/LipBound.lean` | PROVED, standard axioms |
+| FORWARD F3 | `duality` (killed semigroup, periodic killing rate) | `Forward/Duality.lean` (dot W1) | PROVED, standard axioms |
+| ENDGAME H | `force_decomposition'` (column hypothesis removed by `K_neg`) | `Endgame/Columns.lean` (dot W2) | PROVED, standard axioms |

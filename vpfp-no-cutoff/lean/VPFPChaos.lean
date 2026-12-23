@@ -7,6 +7,7 @@ public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
+public import VPFPChaos.Forward.Duality
 public import VPFPChaos.Forward.Liouville
 public import VPFPChaos.Forward.Mollify
 public import VPFPChaos.Forward.Semigroup

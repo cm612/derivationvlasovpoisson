@@ -55,3 +55,8 @@ Remove it from your list, do not start it. When it is merged, use it to discharg
 
 `Endgame/Thin.lean` and `Occupation/ValueBound.lean` are checked and merged. `g_neg` and `K_neg` are on `main` in `Setting/Oddness.lean`: write `force_decomposition'` now (short), then the gradient and generator bounds of `OccStar`,
 then `occStar_holds`, then the torus potential.
+
+### 2026-12-23: `force_decomposition'` merged
+
+Checked and merged; the debt on the column bound is closed. Go on with the gradient and generator bounds of `OccStar`, then `occStar_holds`, then the torus potential.
+After that your next task is **Part D, `coulomb-repulsive/lean/RepulsiveChaos/Infra/Convex.lean`** (X1–X5, statements and proof on paper on `main`, `harness/blueprint/CONVEX.md`), in new files `Infra/Convex/*.lean`, which you own.
