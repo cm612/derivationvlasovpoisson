@@ -63,3 +63,4 @@
 | FORWARD F-I | `weak_timedep`: weak forward equation for time-dependent tests (dot W1) | `Forward/WeakTime.lean` | PROVED, standard axioms |
 | HIERARCHY D2 (`k < N`) | `hier_weak_ineq`: weak form of the hierarchy for `k < N`, with `2 ≤ N`, `0 ≤ M` | `Hierarchy/WeakHier.lean` | PROVED, standard axioms |
 | HIERARCHY I1 (part) | pair energy and weight at time `0` on the retained set, whole space | `Hierarchy/InitialY.lean` | PROVED, standard axioms |
+| LIMIT D4, D5 | `nonlinear_exists` (time depending only on the interaction and the size of the data), `nonlinear_unique_B` | `Limit/Nonlinear.lean` | PROVED, standard axioms |
