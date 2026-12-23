@@ -3,6 +3,7 @@ public import RepulsiveChaos.Long.Observations
 public import RepulsiveChaos.Long.AffineGreenProof
 public import RepulsiveChaos.Long.GreenNeumannProof
 public import RepulsiveChaos.Long.ConvexShellProof
+public import RepulsiveChaos.Long.RadialProof
 public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
@@ -320,7 +321,13 @@ theorem radial_repulsion_lower (sigma : ℝ) (hsigma : 0 < sigma) (hsigma' : sig
       deriv (deriv (fun u => scaledR a H u i l)) τ ≥
         c*ell p H*(nearRanks a H τ i l:ℝ)*(scaledR a H τ i l)^(1-p.sigma) -
         C*ell p H*prefixFullM p a full H s τ i*scaledR a H τ i l := by
-  sorry
+  refine ⟨(1 - sigma) * (2:ℝ) ^ (-sigma), 600000,
+    mul_pos (by linarith) (Real.rpow_pos_of_pos (by norm_num) _), by norm_num, ?_⟩
+  intro n p a hpσ ha full hfull H s τ hH hs hτ i l hil hr
+  have h := radial_core p a ha full hfull H s τ hH hs hτ i l hil hr
+  rw [← hpσ]
+  unfold nearRanks
+  exact h
 
 /-- G5d: convex shell traversal. High-curvature set is arbitrary measurable;
 monotone derivative gives the bound for both large and small derivative parts. -/
