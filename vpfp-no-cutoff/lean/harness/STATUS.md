@@ -87,3 +87,10 @@
 | OCCUPATION | `occ_gradient_star_bound` (second bound of `OccStar`) | `Occupation/GradientBound.lean` (dot W2) | PROVED, standard axioms |
 | HIERARCHY P1 (file 2) | `exists_regPot`, `wReg`, `wReg_bracket_le` (regularised weight and its differential inequality) | `Hierarchy/WeightReg.lean` | PROVED, standard axioms |
 | STOPS S0 | exit data, bad sets, masses; measurability and finiteness | `Stops/Defs.lean` | DEFINED (verbatim from the blueprint), lemmas PROVED |
+| LIMIT M0 | `IsLinSol`, `IsProbSolution.toLin`, `narrow_kernel` | `Limit/LinSol.lean` | PROVED, standard axioms |
+| FORWARD F9–F11, E7 | `forward_dominate`: a weak forward solution dominates the law of the surviving system. **Group complete** | `Forward/{SurvDefs,Dominate}.lean` (dot W1) | PROVED, standard axioms |
+| OCCUPATION | `occ_generator_star_bound`, `occStar_holds` (all three weighted bounds) | `Occupation/GeneratorBound.lean` (dot W2) | PROVED, standard axioms |
+| SETTING, non-vacuity | `exists_torus_interaction`: the periodic Coulomb interaction exists for both signs | `Infra/Torus/*.lean` (dot W2) | PROVED, standard axioms |
+| HIERARCHY, `eq:Yineq` | `Yr`, `Ynorm_muK_bdd`, `Y_ineq` | `Hierarchy/YIneq.lean` | PROVED, standard axioms (local maxHeartbeats: 1000000 three times, 4000000 for `Y_ineq`) |
+| HIERARCHY, `prop:weights` | `prop_weights`: `Y_k(t) ≤ C_0^k` on `[0,T]`, `C_0` before `A, M`, `T` before `N`. **Group HIERARCHY complete.** Stronger than the blueprint: no `A_0 < A`, and also `2 ≤ N_0`, `T ≤ log 2/κ` | `Hierarchy/PropWeights.lean` | PROVED, standard axioms |
+| STOPS Q, R | `exit_decomposition`, `clock_mass_eq`, `clock_pair_reduction`, `mu_supported`, `E_eq_mu`, `good_iff_not_bad`; `dual_relabel` (`eq:dual` for any labels), `dual_free_bound` | `Stops/{Reductions,RelabelAlg,Relabel}.lean` | PROVED, standard axioms |
