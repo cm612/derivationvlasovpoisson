@@ -126,7 +126,7 @@ structure IsGoodStop (I : Interaction) (T : ℝ≥0) (N : ℕ) (fIn : Phase → 
     Good I.ε I.geom N c.M c.A 0 (solOf I h t)
   dual : DualBound I N fIn W T c ζ
   flux : FluxBound I N fIn W T c ζ
-  dynkin : DynkinPair I N fIn W T ζ
+  dynkin : ∀ T' : ℝ≥0, T' ≤ T → DynkinPair I N fIn W T' ζ
 
 /-- The wrapped position law `ρ_t` of the solution (a probability measure on `ℝ³`, carried by the cell, with density `r ∈ L^p`, `p = 256`; `‖r‖_1 = 1`). -/
 structure PosLaw (G : Geometry) (ρ : Measure Pos) (Cρ : ℝ) : Prop where

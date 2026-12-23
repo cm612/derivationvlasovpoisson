@@ -5,6 +5,8 @@ public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.KernelIntegrals
+public import VPFPChaos.Endgame.Likelihood
+public import VPFPChaos.Endgame.Setting
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
