@@ -1,5 +1,16 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: total exit assembly (merged main 2a4b2e4)
+
+**PROVED**: `Stops/Total.lean`, `exit_total_of (hV : ExitVStatement I) (hQ : ExitQStatement I) (hM : ExitMStatement I) (hR : ExitRAttractiveStatement I) : ExitTotalStatement I`. The V, Q, M interfaces reproduce their blueprint statements, as authorized, since the actual files are not yet on main. Target build passed (7000 jobs); imported-file audit:
+
+```
+'VPFPChaos.Stops.exit_total_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Preserves all quantifier dependencies: initial-discard threshold chosen first, then max A0m A1 and M1 after l0,C0, then M, CA, T0,Cs0 before the six estimate constants and the maximum threshold N0. For attraction, log N ≤ N^(1/5) eventually by a checked little-o limit; for repulsion the comparison is immediate. Signs of supplied constants need not be assumed positive: each coefficient is increased to its nonnegative part before multiplying the rate. The six weighted masses from exit_decomposition then add with one common failureRate. No sorry, nonstandard axioms, or heartbeat override. Remaining dependencies precisely the four stated hypotheses; assembler itself closed. Next: Original.lean.
+
+
 ## 2026-12-23 — dot W1: repulsive first-distance exit (merged main 2a4b2e4)
 
 **PROVED**: `VPFPChaos/Stops/ExitRepulsive.lean`, `exit_R_repulsive` with the exact blueprint statement and no added hypotheses. Canonical build passed (6938 jobs); independent imported-file audit:
