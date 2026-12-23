@@ -97,6 +97,7 @@ public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
 public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
+public import VPFPChaos.Limit.TransBound
 public import VPFPChaos.Limit.Translate
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Setting.Basic
