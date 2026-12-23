@@ -15,6 +15,7 @@ CoulombCutoff.visits_holds
 CoulombCutoff.fluct_holds
 CoulombCutoff.log_correction_holds
 CoulombCutoff.paths_holds
+CoulombCutoff.long_hypotheses_satisfiable
 CoulombCutoff.trajectory_lower_bound
 CoulombCutoff.trajectory_constant_lower_bound
 CoulombCutoff.isLongDatum_of_decay_holder

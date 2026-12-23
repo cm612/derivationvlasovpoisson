@@ -263,3 +263,4 @@
 | 2026-12-23 | B.6.7 (sharpness) | sharp_cluster_lower, sharp_cluster_pair | L1 (haiku) | 1 | PROVED, standard axioms | SharpnessCluster.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_glue | L1 (haiku) | 1 | PROVED: statement of trajectory_cluster_events from SharpClusterLower, SharpClusterPair, SharpDeterministic, SharpRemMean | SharpnessGlue.lean |
 | 2026-12-23 | B.6.7 (sharpness) | sharp_rem_mean | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | SharpnessMean.lean |
+| 2026-12-23 | B.1 (non-vacuity) | long_hypotheses_satisfiable | orchestrator (L0) | 1 | PROVED, standard axioms; new statement, asked for by the final audit | Long/NonVacuity.lean |

@@ -168,6 +168,7 @@ public import CoulombCutoff.Long.S2Law.RefDensityCore
 public import CoulombCutoff.Long.S2Law.RefDensityFlow
 public import CoulombCutoff.Long.S2Law.RefDensityMollifier
 public import CoulombCutoff.Long.S2Law.RefDensityScore
+public import CoulombCutoff.Long.NonVacuity
 public import CoulombCutoff.Long.Statement
 public import CoulombCutoff.MainTheoremLong
 public import CoulombCutoff.Long.S1Intro.Visits
