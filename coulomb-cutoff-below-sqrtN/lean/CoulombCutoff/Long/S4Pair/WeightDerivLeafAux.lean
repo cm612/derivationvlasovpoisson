@@ -216,8 +216,8 @@ theorem wdRow_split : PairDet fun N _ _ e t =>
   classical
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C, N₀, h⟩ := rowgS_linear ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨C, N₀, fun f φ N Kε hS hN t ht l hl z z' => ?_⟩
-  rw [(h f φ N Kε hS hN t ht l hl z z').1]
+  refine ⟨C, N₀, fun f φ N Kε ob hS hN t ht l hl z z' => ?_⟩
+  rw [(h f φ N Kε ob hS hN t ht l hl z z').1]
   exact (Finset.sum_filter_add_sum_filter_not _ _ _).symm
 
 theorem wdRow_near_bound : PairDet fun N σ C e t => 0 ≤ C ∧
@@ -235,14 +235,14 @@ theorem wdRow_near_bound : PairDet fun N σ C e t => 0 ≤ C ∧
   obtain ⟨Cv, Nv, hv⟩ := visit_long ω T β c C₀ κ χ W n fin ϕ Cg hD (σ/2) hs2
   obtain ⟨Cl, hCl, hlog⟩ := pg_log_le_lScale hs2
   let C := 5 * Cl * (4 * |Cp| * |Cv| + |Cc|)
-  refine ⟨C, max (max Nz Np) (max (max Nc Nv) 3), fun f φ N Kε hS hN t ht =>
+  refine ⟨C, max (max Nz Np) (max (max Nc Nv) 3), fun f φ N Kε ob hS hN t ht =>
     ⟨by dsimp [C]; positivity, ?_⟩⟩
   intro l hl z z'
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNz, hNp⟩, ⟨hNc, hNv⟩, hN3⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let b := lScale N ^ (-(16 : ℝ))
   let r₀ := r0Long β κ N
   let ε := cutoffScale β N
@@ -287,7 +287,7 @@ theorem wdRow_near_bound : PairDet fun N σ C e t => 0 ≤ C ∧
     let P := e.ctx.primPQ (e.shellKernelLong N k) N l t z z'
     let U := e.ctx.primPUncQ (e.shellKernelLong N k) N l t z z'
     have hcent : |P - U| ≤ |Cc| * Lh * (τ * b / N) := by
-      have hh := hc f φ N Kε hS hNc t ht l hl k hk' z z'
+      have hh := hc f φ N Kε ob hS hNc t ht l hl k hk' z z'
       have hB : 0 ≤ l * |e.ctx.primBQ (e.shellKernelLong N k) N l t z z' -
           e.ctx.primBUncQ (e.shellKernelLong N k) N l t z z'| := by positivity
       have hc₁ : |P - U| ≤ Cc * Lh * l * r / N := (le_add_of_nonneg_right hB).trans hh
@@ -302,11 +302,11 @@ theorem wdRow_near_bound : PairDet fun N σ C e t => 0 ≤ C ∧
     have hU : |U| ≤ 4 * |Cp| * |Cv| * Lh * (H * X) := by
       by_cases hvis : ∃ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.relPos t s z z'‖ ≤ 2 * r
       · obtain ⟨s, hs, hs'⟩ := hvis
-        have hvisit := (hv f φ N Kε hS hNv t ht).1 z z' (2*r)
+        have hvisit := (hv f φ N Kε ob hS hNv t ht).1 z z' (2*r)
           (by linarith) (by linarith) ⟨s, ⟨hs.1, hs.2.trans hlτ⟩, hs'⟩
         have hvisit' : min 1 (r₀ ^ 2 / (2 * r) ^ 2) / angleBr (z.2 - z'.2) ≤ |Cv| * H :=
           hvisit.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hH)
-        have hkcap := hp f φ N Kε hS hNp t ht l hl k hk' z z'
+        have hkcap := hp f φ N Kε ob hS hNp t ht l hl k hk' z z'
         have hB : 0 ≤ l * |e.ctx.primBUncQ (e.shellKernelLong N k) N l t z z'| := by positivity
         have hu : 0 < angleBr (z.2 - z'.2) := zero_lt_one.trans_le (one_le_angleBr _)
         have hkcap' : |U| ≤ |Cp| * Lh * (1 / (N * r * angleBr (z.2 - z'.2))) := by
@@ -319,7 +319,7 @@ theorem wdRow_near_bound : PairDet fun N σ C e t => 0 ≤ C ∧
           change |Cp| * Lh * (4 * |Cv| * H * X) = _
           ring))
       · push Not at hvis
-        have hzero : U = 0 := (hz f φ N Kε hS hNz t ht l hl k hk' z z' hvis).1
+        have hzero : U = 0 := (hz f φ N Kε ob hS hNz t ht l hl k hk' z z' hvis).1
         rw [hzero, abs_zero]
         positivity
     calc |e.ctx.primPQ (e.shellKernelLong N k) N l t z z'| = |(P - U) + U| := by
@@ -346,22 +346,24 @@ open Set
 -- General bounded continuous kernel version of the clamped representative.
 theorem wdRow_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l : ℝ} (hl0 : 0 ≤ l)
     (hl1 : l < 1) (Q : Pos → Pos) (hτc : Continuous Q) {BK : ℝ} (hτb : ∀ x, ‖Q x‖ ≤ BK) :
     ∃ U : ℝ → Phase → Phase → ℝ, Continuous (fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2) ∧
       ∀ σ ∈ Icc (0 : ℝ) (T + l), ∀ a b, e.ctx.Ukernel Q σ a b = U σ a b := by
   subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   have hT := hD.T_pos
   have hω' : ω = 1 ∨ ω = -1 := by
     have := hD.ω_mem
     simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using this
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
-  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, -, hψb, hψd, -⟩ := hEnv f φ N Kε ob hS
   have htr : ∀ s r z, g s (φ s r z) = g r z := fun s r z => by
     show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
     rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char 0 s r z]
@@ -386,10 +388,9 @@ theorem wdRow_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
       ← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun z => (hpos z).le),
       hint1]
     simp
-  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖score g s z‖ ≤ Cσ 1 * (N : ℝ) ^ (1 : ℝ) :=
-    fun s hs z => by
-      obtain ⟨-, -, -, -, -, -, -, hscore, -⟩ := hbt s hs
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos z)
+  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ψ s z‖ ≤ Cs 1 * (N : ℝ) ^ (1 : ℝ) :=
+    fun s hs z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hψb 1 one_pos s hs z)
   have hφc := IsVlasovCharacteristic.continuous hω' hS.sol hS.char
   -- the clamp to `[0, T + l] ⊂ (-1, T + 1)`
   set a : ℝ := 0 with ha
@@ -404,18 +405,18 @@ theorem wdRow_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
   have hcl_eq : ∀ s ∈ Icc a b, cl s = s := fun s hs => by
     simp only [hcl]
     rw [min_eq_right hs.2, max_eq_right hs.1]
-  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (score g (cl s)) Q x y with hh
+  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (e.ψ (cl s)) Q x y with hh
   set ζ : ℝ → Phase → Phase := fun s w => φ (cl s) 0 w with hζ
-  have hψc : Continuous fun p : ℝ × Phase => score g (cl p.1) p.2 := by
+  have hψc : Continuous fun p : ℝ × Phase => e.ψ (cl p.1) p.2 := by
     refine continuous_iff_continuousAt.2 fun p => ?_
     have h1 := (hψd (cl p.1) (hclm p.1) p.2).continuousAt
     exact h1.comp (f := fun p : ℝ × Phase => ((cl p.1, p.2) : ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk continuous_snd).continuousAt
   have hc : Continuous fun p : ℝ × Phase × Phase => h p.1 p.2.1 p.2.2 := by
     simp only [hh, hQ]
-    have h1 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.1 :=
+    have h1 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.1 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase)) (by fun_prop)
-    have h2 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.2 :=
+    have h2 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.2 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.2) : ℝ × Phase)) (by fun_prop)
     exact (h1.sub h2).inner (hτc.comp ((continuous_fst.comp (continuous_fst.comp
       continuous_snd)).sub (continuous_fst.comp (continuous_snd.comp continuous_snd))))
@@ -423,45 +424,45 @@ theorem wdRow_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
     hφc.comp (f := fun p : ℝ × Phase => ((cl p.1, 0, p.2) : ℝ × ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
   have hhb : ∀ s x y, |h s x y| ≤
-      (Cσ 1 * (N : ℝ) ^ (1 : ℝ) + Cσ 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
+      (Cs 1 * (N : ℝ) ^ (1 : ℝ) + Cs 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
     fun s x y => abs_hQ_le _ _ (hB (cl s) (Ioo_subset_Icc_self (hclm s))) hτb x y
   refine ⟨Wabs (vlasovMeasure g 0) h ζ, Wabs_continuous (vlasovMeasure g 0) h ζ hc hζc hhb, ?_⟩
   intro u hu x y
   have hcu : cl u = u := hcl_eq u hu
   have huI : u ∈ Ioo (-1 : ℝ) (T + 1) := hcu ▸ hclm u
-  have hψu : Continuous (score g u) := continuous_iff_continuousAt.2 fun w =>
+  have hψu : Continuous (e.ψ u) := continuous_iff_continuousAt.2 fun w =>
     (hψd u huI w).continuousAt.comp (f := fun w : Phase => ((u, w) : ℝ × Phase))
       (continuous_const.prodMk continuous_id).continuousAt
   have hpc : Continuous (φ u 0) :=
     hφc.comp (f := fun w : Phase => ((u, 0, w) : ℝ × ℝ × Phase))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id))
-  have hcontr : Continuous fun p : Phase × Phase => hQ (score g u) Q p.1 p.2 := by
+  have hcontr : Continuous fun p : Phase × Phase => hQ (e.ψ u) Q p.1 p.2 := by
     unfold hQ
     exact ((hψu.comp continuous_fst).sub (hψu.comp continuous_snd)).inner
       (hτc.comp ((continuous_fst.comp continuous_fst).sub (continuous_fst.comp continuous_snd)))
-  have hm : Measurable fun p : Phase × Phase => hQ (score g u) Q p.1 p.2 :=
+  have hm : Measurable fun p : Phase × Phase => hQ (e.ψ u) Q p.1 p.2 :=
     hcontr.measurable
-  show UQ (vlasovMeasure g u) (score g u) Q x y = Wabs (vlasovMeasure g 0) h ζ u x y
+  show UQ (vlasovMeasure g u) (e.ψ u) Q x y = Wabs (vlasovMeasure g 0) h ζ u x y
   unfold UQ projFirst projSecond Wabs
   simp only [hh, hζ, hcu]
   rw [← hmap u]
   have e1 : ∀ F : Phase → ℝ, AEStronglyMeasurable F ((vlasovMeasure g 0).map (φ u 0)) →
       ∫ w, F w ∂((vlasovMeasure g 0).map (φ u 0)) = ∫ w, F (φ u 0 w) ∂(vlasovMeasure g 0) :=
     fun F hF => integral_map hpc.aemeasurable hF
-  have m1 : AEStronglyMeasurable (fun w => hQ (score g u) Q w y)
+  have m1 : AEStronglyMeasurable (fun w => hQ (e.ψ u) Q w y)
       ((vlasovMeasure g 0).map (φ u 0)) :=
     (hcontr.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
-  have m2 : AEStronglyMeasurable (fun w => hQ (score g u) Q x w)
+  have m2 : AEStronglyMeasurable (fun w => hQ (e.ψ u) Q x w)
       ((vlasovMeasure g 0).map (φ u 0)) :=
     (hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
-  have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (score g u) Q w w'
+  have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (e.ψ u) Q w w'
       ∂((vlasovMeasure g 0).map (φ u 0))) ((vlasovMeasure g 0).map (φ u 0)) := by
     have := hm.stronglyMeasurable.integral_prod_right' (ν := (vlasovMeasure g 0).map (φ u 0))
     exact this.aestronglyMeasurable
-  have e4 : ∀ w, ∫ w', hQ (score g u) Q (φ u 0 w) w'
+  have e4 : ∀ w, ∫ w', hQ (e.ψ u) Q (φ u 0 w) w'
       ∂((vlasovMeasure g 0).map (φ u 0)) =
-      ∫ w', hQ (score g u) Q (φ u 0 w) (φ u 0 w') ∂(vlasovMeasure g 0) := fun w =>
-    e1 (fun w' => hQ (score g u) Q (φ u 0 w) w')
+      ∫ w', hQ (e.ψ u) Q (φ u 0 w) (φ u 0 w') ∂(vlasovMeasure g 0) := fun w =>
+    e1 (fun w' => hQ (e.ψ u) Q (φ u 0 w) w')
       ((hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
   rw [e1 _ m1, e1 _ m2, e1 _ m3]
   simp only [e4]
@@ -469,9 +470,9 @@ theorem wdRow_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
 /-- For an arbitrary bounded continuous kernel, the long-reference primitive is continuous and has mean zero in each sampled row. -/
 theorem wdRow_prim_struct {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l t : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l t : ℝ}
     (hl0 : 0 < l) (hl1 : l < 1) (ht : t ∈ Icc (0 : ℝ) T)
     (Q : Pos → Pos) (hQc : Continuous Q) {BQ : ℝ} (hQb : ∀ x, ‖Q x‖ ≤ BQ) :
     Continuous (fun p : Phase × Phase => e.ctx.primPQ Q N l t p.1 p.2) ∧
@@ -479,7 +480,7 @@ theorem wdRow_prim_struct {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
   obtain ⟨U, hUc, hU⟩ := wdRow_Ukernel_rep hD hS e he hl0.le hl1 Q hQc hQb
   have hφc := e.measAux_continuous_φ hD hS he
   subst e
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let G (p : Phase × Phase) (s : ℝ) := (1 - s / l) *
     U (t + s) (e.ctx.pathAt t s p.1) (e.ctx.pathAt t s p.2)
   have hGc : Continuous (Function.uncurry G) := by
@@ -511,11 +512,11 @@ theorem wdRow_prim_struct {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
     exact (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hGc 0 l).const_mul _
   · intro z
     obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
-    obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε hS
+    obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
     have htI : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
     let Λ := Cs 1 * (N : ℝ) ^ (1 : ℝ)
     have hψ (s : ℝ) (hs : s ∈ Icc 0 l) :
-        Measurable (score e.g (t+s)) ∧ ∀ z, ‖score e.g (t+s) z‖ ≤ Λ := by
+        Measurable (e.ψ (t+s)) ∧ ∀ z, ‖e.ψ (t+s) z‖ ≤ Λ := by
       exact ⟨(pairtotal_score_continuous (hdiff _ (htO s hs))).measurable,
         fun z => le_trans (le_add_of_nonneg_right (norm_nonneg _)) (hsc 1 one_pos _ (htl s hs) z)⟩
     have hUb : ∀ s ∈ Icc 0 l, ∀ a b, |U (t+s) a b| ≤ 8 * Λ * BQ := by
@@ -555,7 +556,7 @@ theorem wdRow_far_bound : PairDet fun N σ C e t => 0 < C ∧
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
   let C := 25 * Cl * |Cm| + 50 * (|Cv| + 16) * |Cm| ^ 2 * Cq + 1
   have hC : 0 < C := by dsimp [C]; positivity
-  refine ⟨C, max (max Nm Nv) 3, fun f φ N Kε hS hN t ht => ⟨hC, ?_⟩⟩
+  refine ⟨C, max (max Nm Nv) 3, fun f φ N Kε ob hS hN t ht => ⟨hC, ?_⟩⟩
   intro l hl
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNm, hNv⟩, hN3⟩ := hN
@@ -563,7 +564,7 @@ theorem wdRow_far_bound : PairDet fun N σ C e t => 0 < C ∧
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hNr : (3 : ℝ) ≤ N := by exact_mod_cast hN3
   have hL : 0 < lScale N := pg_lScale_pos hN1
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let J := wdRow_farShells e N
   let r (k : ℕ) := shellScaleLong β N k
   let b := lScale N ^ (-(16 : ℝ))
@@ -576,9 +577,9 @@ theorem wdRow_far_bound : PairDet fun N σ C e t => 0 < C ∧
   have hτlt : τ < 1 := Real.rpow_lt_one_of_one_lt_of_neg
     (Real.one_lt_rpow (by linarith : (1 : ℝ) < N) (by norm_num)) (by
       linarith [gammaExp_pos hD.β_mem.1 hD.κ_mem.1])
-  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := henv f φ N Kε ob hS
   have hμ : IsProbabilityMeasure (e.mu t) := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨hCm, hm⟩ := hm f φ N Kε hS hNm t ht
+  obtain ⟨hCm, hm⟩ := hm f φ N Kε ob hS hNm t ht
   have hΛ : 0 ≤ Λ := mul_nonneg hCm (capAux_lScale_rpow_nonneg _ _)
   have hrr (k : ℕ) : 0 < r k := shellScaleLong_pos β hN1 k
   have hJ' {k} (hk : k ∈ J) : k ≤ shellCountLong β κ N :=
@@ -682,11 +683,11 @@ theorem wdRow_far_bound : PairDet fun N σ C e t => 0 < C ∧
     have hV0 (k : ℕ) (z' : Phase) : 0 ≤ V k z' := (e.shellVisit_bounds N k hl0.le t z z').1
     have hVl (k : ℕ) (z' : Phase) : V k z' ≤ l := (e.shellVisit_bounds N k hl0.le t z z').2
     have hVm (k : ℕ) (hk : k ∈ R) : Measurable (V k) :=
-      (hv f φ N Kε hS hNv t ht l hl k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) z).1
+      (hv f φ N Kε ob hS hNv t ht l hl k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) z).1
     have hVi (k : ℕ) (hk : k ∈ R) : ∫ z', V k z' ∂(e.mu t) ≤ |Cv| * l * r k ^ 3 := by
       have hint : Integrable (V k) (e.mu t) := Integrable.of_bound (hVm k hk).aestronglyMeasurable l
         (Filter.Eventually.of_forall fun w => by rw [Real.norm_eq_abs, abs_of_nonneg (hV0 k w)]; exact hVl k w)
-      have hh := (hv f φ N Kε hS hNv t ht l hl k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) z).2
+      have hh := (hv f φ N Kε ob hS hNv t ht l hl k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) z).2
       have hle : Cv * l * r k ^ 3 ≤ |Cv| * l * r k ^ 3 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hl0.le)
         (pow_nonneg (hrr k).le _)
       refine (ENNReal.ofReal_le_ofReal_iff (show 0 ≤ |Cv| * l * r k ^ 3 from by have := hrr k; positivity)).mp ?_
@@ -757,14 +758,14 @@ theorem weight_row_sum_long : WeightRowSumStatement := by
   let CA := 3 * |Cn| + Real.sqrt 3 *
     (Real.sqrt (2 * Cf * (A+5)) + 2/3 * Cf * (A+5)) + Cf * |CgA|
   refine ⟨CA, max (max Nsplit Nnear) (max (max Nfar Nrow) Ns), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNsplit, hNnear⟩, ⟨hNfar, hNrow⟩, hNs⟩ := hN
   obtain ⟨hN3, -, -, hlog, -, hp1⟩ := hscales N hNs
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hL : 0 < lScale N := pg_lScale_pos hN1
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let μ := e.mu t
   let τ := tauLong β κ N
   let m := mLong β κ N
@@ -798,10 +799,10 @@ theorem weight_row_sum_long : WeightRowSumStatement := by
   have hTn : 0 ≤ Tn := by dsimp [Tn]; positivity
   have hY : 0 ≤ Y := by dsimp [Y]; positivity
   have hZb : 0 ≤ Zb := by dsimp [Zb]; positivity
-  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := henv f φ N Kε ob hS
   have hμ : IsProbabilityMeasure μ := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨hCn, hnear⟩ := hnear f φ N Kε hS hNnear t ht
-  obtain ⟨hCf, hfar⟩ := hfar f φ N Kε hS hNfar t ht
+  obtain ⟨hCn, hnear⟩ := hnear f φ N Kε ob hS hNnear t ht
+  obtain ⟨hCf, hfar⟩ := hfar f φ N Kε ob hS hNfar t ht
   have hR : R ≤ (Real.sqrt 3 * (Real.sqrt (2 * Cf * (A+5)) + 2/3 * Cf * (A+5))) *
       Ls * (Real.sqrt Y + Zb) := by
     have haB : a + Real.log N ≤ (A+5)*p := by dsimp [a]; linarith
@@ -854,7 +855,7 @@ theorem weight_row_sum_long : WeightRowSumStatement := by
     nlinarith [Real.exp_pos (-((A+1)*p)), Real.exp_pos (-(3*p))]
   have hFarEv := (measure_union_le (E m) (E τ)).trans
     ((add_le_add (hB m (Or.inl rfl)) (hB τ (Or.inr rfl))).trans hExp)
-  have hG := hg f φ N Kε hS hNrow t ht
+  have hG := hg f φ N Kε ob hS hNrow t ht
   unfold ParamExcLong at hG ⊢
   let EG : Set (Config N) := {Z | OccupationCondition β C₁ C₂ Z ∧
     ¬ ∃ G : Finset (Fin N), IsRowGoodLong e N t Z (σ/2) G ∧ (Gᶜ.card : ℝ) ≤ CgA * Lh * p}
@@ -895,7 +896,7 @@ theorem weight_row_sum_long : WeightRowSumStatement := by
     (d := B) (B := R) (X := 2*D) (by positivity)
     (fun j _ => hD.profile.mem_Icc_fixedCore _)
     (fun j hj => weight_eq_one_of_rowGood e hD.profile t z (σ/2) hG' hD0 hj)
-    hHi (fun j _ => hsplit f φ N Kε hS hNsplit t ht l hl _ _)
+    hHi (fun j _ => hsplit f φ N Kε ob hS hNsplit t ht l hl _ _)
     (fun j _ => (hnear l hl _ _).trans_eq (by
       change Cn * Ls * (e.Hvis N t (z i) (z j) * X + Tn/N) = _
       ring))
@@ -1835,16 +1836,16 @@ theorem weightDeriv_abs_long : WeightDerivAbsStatement := by
   have hBf : 0 < Bf := Real.exp_pos _
   have hCw : 0 ≤ Cw := by dsimp [Cw]; positivity
   let CA := Kχ * (4 + 4*Cw)
-  refine ⟨CA, max (max (max Nev NB) (max Nd NW)) (max Nlog 2), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨CA, max (max (max Nev NB) (max Nd NW)) (max Nlog 2), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNev, hNB⟩, hNd, hNW'⟩, hNlog', hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   have hn3 : 3 ≤ Real.log N := (Real.le_log_iff_exp_le hNpos).2
     (hNlog.trans (by exact_mod_cast hNlog'))
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  have hE := HE f φ N Kε hS hNev t ht
+  have hE := HE f φ N Kε ob hS hNev t ht
   have hB := HB f φ hLS N hNB t ht
   unfold ParamExceptionalAt at hB
   refine each_paramExc_union hD.β_mem hD.κ_mem.1 hN1 ?_ hE hB

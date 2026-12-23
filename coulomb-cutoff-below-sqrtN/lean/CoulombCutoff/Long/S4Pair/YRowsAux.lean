@@ -191,7 +191,7 @@ theorem yrows_spatial_le :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ R : ℝ, 0 ≤ R ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-      ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x : Pos,
+      ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x : Pos,
         ∫⁻ v : Pos, ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N t (x, v)) ≤
           ENNReal.ofReal R := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hP
@@ -207,7 +207,7 @@ theorem yrows_spatial_le :
   have hint := vpLong_integrable_angleBr_rpow_neg hP.datum.n_gt
   have hI0 : 0 ≤ I := integral_nonneg fun v => Real.rpow_nonneg (Real.sqrt_nonneg _) _
   refine ⟨|Cr| * (|CW| * (Real.sqrt (2 + 2 * D ^ 2) ^ n * I)), by positivity, ?_⟩
-  intro f φ N Kε hS t ht x
+  intro f φ N Kε ob hS t ht x
   have hB := hCb f hS.sol hS.init φ hS.char
   obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
   obtain ⟨-, hpos, -, -, -, -, hb, -⟩ := hbt t ⟨by linarith [ht.1], by linarith [ht.2]⟩

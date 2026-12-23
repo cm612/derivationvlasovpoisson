@@ -82,10 +82,10 @@ theorem active_and_omission_long : ActiveStatement := by
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CAe, Ne, HE₂⟩ := HE₁ A hA C₁ C₂ hC₁
   refine ⟨|CAe| + |CAe| + 1 + 4 * (Cp + 1) ^ 2, max (max Ne Np) 1,
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNe, hNp⟩, hN1⟩ := hN
-  refine le_trans (measure_mono ?_) (HE₂ f φ N Kε hS hNe t ht)
+  refine le_trans (measure_mono ?_) (HE₂ f φ N Kε ob hS hNe t ht)
   intro Zn ⟨hO, hZ⟩
   refine ⟨hO, fun hev => hZ ?_⟩
   obtain ⟨⟨𝒢₀, h𝒢₀, hcard⟩, hYr, hYc⟩ := hev
@@ -106,7 +106,7 @@ theorem active_and_omission_long : ActiveStatement := by
     calc (N : ℝ) * cutoffScale β N ^ 2 ≤ N * (N : ℝ)⁻¹ :=
           mul_le_mul_of_nonneg_left hε2 hNpos.le
       _ = 1 := mul_inv_cancel₀ hNpos.ne'
-  have hpair : ∀ i k, _ := fun i k => HP f φ N Kε hS hNp t ht (Zn i) (Zn k)
+  have hpair : ∀ i k, _ := fun i k => HP f φ N Kε ob hS hNp t ht (Zn i) (Zn k)
   exact active_core _ hD.profile t Zn σ Cb Cp CAe CAe hCp
     (Real.rpow_pos_of_pos hL _)
     (Real.rpow_le_one_of_one_le_of_nonpos hL1 (by

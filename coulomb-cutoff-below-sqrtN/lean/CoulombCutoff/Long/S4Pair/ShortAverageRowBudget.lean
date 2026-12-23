@@ -113,8 +113,8 @@ theorem shortAvg_clipped_rows_bad_measurable (c : AvgCtx) {N : ℕ}
 No velocity-change Jacobian is needed for these enlarged-radius rows. -/
 theorem shortAvg_stopped_clipped_rows {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N K : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N K : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ) (cx : AvgCtx)
     (hφ : Continuous (fun p : ℝ × ℝ × Phase => cx.φ p.1 p.2.1 p.2.2))
     {m M Λ Bcap C A B α : ℝ} (hm : 0 < m) (hm1 : m ≤ 1)
@@ -156,8 +156,8 @@ theorem shortAvg_stopped_clipped_rows_of_datum {ω T β c C₀ κ : ℝ}
     {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ} {fin ϕ : Phase → ℝ} {Cg R : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) (hR : 0 ≤ R) :
     ∃ C : ℝ, 0 ≤ C ∧
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε →
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob →
       ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
       ∀ (K : ℕ) (m M Λ Bcap A B α : ℝ), 0 < m → m ≤ 1 → 0 ≤ M → 0 ≤ Λ → 0 < Bcap →
       0 ≤ A*pLong β κ N+α → (K : ℝ) ≤ Real.exp α → m*M ≤ 1 →
@@ -165,7 +165,7 @@ theorem shortAvg_stopped_clipped_rows_of_datum {ω T β c C₀ κ : ℝ}
       let p := pLong β κ N
       let a := Real.exp ((B-A)*p/2)
       let g := referenceDensity ϕ Cg W fin φ N
-      let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+      let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
       let E : Set (ℝ × Config N) := {q | ∃ k ∈ Finset.range K, ∃ i : Fin N,
         2*(2*Λ*C*(r k+m^2*M)+(A*p+α+Real.log N)*Bcap) ≤
           ∑ j ∈ Finset.univ.erase i,
@@ -178,16 +178,16 @@ theorem shortAvg_stopped_clipped_rows_of_datum {ω T β c C₀ κ : ℝ}
   obtain ⟨C₀', hC₀', Hmean⟩ := shortAvg_reference_visit_mean hP
   obtain ⟨L, K₀, -, -, Cs, Henv⟩ := capEnv_facts hP
   refine ⟨C₀'*R^3, by positivity, ?_⟩
-  intro f φ N Kε hS Φ hΦ K m M Λ Bcap A B α hm hm1 hM hΛ hBcap hA hK hmM r hr p a g e E
+  intro f φ N Kε ob hS Φ hΦ K m M Λ Bcap A B α hm hm1 hM hΛ hBcap hA hK hmM r hr p a g e E
   have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
   have hφc := IsVlasovCharacteristic.continuous hω hS.sol hS.char
-  obtain ⟨-, -, -, -, -, hprob, -⟩ := Henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := Henv f φ N Kε ob hS
   have hp' (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) : IsProbabilityMeasure (vlasovMeasure g t) :=
     hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   refine shortAvg_stopped_clipped_rows hP hS hΦ e.sctx hφc hm hm1 hM hΛ hBcap
     (by positivity : 0 ≤ C₀'*R^3) hA hK hmM r (fun k => R*r k) hr hp' ?_
   intro t ht k hk z
-  have H := Hmean f φ N Kε hS t ht m hm1 z (R*r k) (mul_nonneg hR (hr k hk).le)
+  have H := Hmean f φ N Kε ob hS t ht m hm1 z (R*r k) (mul_nonneg hR (hr k hk).le)
   rw [show C₀'*R^3 * m * r k^3 = C₀' * (R*r k)^3 * m by ring]
   exact H
 

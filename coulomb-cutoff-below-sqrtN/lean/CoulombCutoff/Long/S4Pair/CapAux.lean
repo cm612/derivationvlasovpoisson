@@ -1,5 +1,6 @@
 module
 
+public import CoulombCutoff.Long.S7Fluct.RepeatInputs
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Short.S4Average.Caps
 public import CoulombCutoff.Long.S3Shift.BjGeneric
@@ -89,18 +90,30 @@ theorem capAux_lip_of_fderiv {ψ : Phase → Pos} {Λ : ℝ} (hd : Differentiabl
     (fun _ _ => hd.differentiableAt) (fun x _ => hb x) convex_univ (Set.mem_univ b)
     (Set.mem_univ a)
 
+/-- `ShiftHyp` does not involve the observable, so it passes from `sctx` to `vctx`. -/
+theorem ShiftHyp.vctx {e : PairEnv} {T L : ℝ} (h : ShiftHyp e.sctx T L) : ShiftHyp e.vctx T L :=
+  ⟨h.hω, h.sol, h.char, h.L_nonneg, h.lip⟩
+
+/-- `|∇_v b_τ| ≤ Λ` and `|∇(∇_v b_τ)| ≤ Λ` for `b_τ` in the `C²_b` ball of radius `Λ`. -/
+theorem capAux_vGrad_bounds {T Λ : ℝ} {b : ℝ → Phase → ℝ} (hb : AdjointC2b T Λ b) {τ : ℝ}
+    (hτ : τ ∈ Set.Icc (-1 : ℝ) (T + 1)) (z : Phase) :
+    ‖vGrad b τ z‖ ≤ Λ ∧ ‖fderiv ℝ (vGrad b τ) z‖ ≤ Λ :=
+  ⟨norm_vGrad_le_of_isC2Bounded ⟨hb.contDiff τ hτ, hb.bound τ hτ⟩ z,
+    norm_fderiv_le_of_lip' ℝ (hb.nonneg_of_mem hτ)
+      (Filter.Eventually.of_forall fun w => hb.norm_vGrad_sub_le_of_mem hτ w z)⟩
+
 /-- **The environment of `eq:cap`** (from `vp_bounds_long`, `weight_bound`,
 `referenceDensity_bounds`): constants `L, K ≥ 0` and `C_σ` such that for every solution, `N` and
 kernel: the §3 context satisfies `ShiftHyp` with constant `L`; `g_τ` and `|∇g_τ|` are
 `≤ K ⟨v⟩^{-n}`, `g_τ > 0` is `C²` and `μ_τ` is a probability measure (`τ ∈ [-1, T+1]`);
-`|ψ_τ| + |∇ψ_τ| ≤ C_σ N^σ`; `ψ` is jointly continuous on `(-1, T+1) × Phase` and differentiable in
+`|ψ_τ| + |∇ψ_τ| ≤ C_σ N^σ` for both observables (for `∇_v b` the bound is `2Λ`); `ψ` is jointly continuous on `(-1, T+1) × Phase` and differentiable in
 `z` there; `g` is jointly continuous. -/
 theorem capEnv_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
     ∃ L K : ℝ, 0 ≤ L ∧ 0 ≤ K ∧ ∃ Cs : ℝ → ℝ, ∀ f : ℝ → Phase → ℝ,
-      ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε →
-        ShiftHyp (PairEnv.sctx ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) T L ∧
+      ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob →
+        ShiftHyp (PairEnv.sctx ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) T L ∧
         (∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z : Phase,
           referenceDensity ϕ Cg W fin φ N τ z ≤ K * angleBr z.2 ^ (-n)) ∧
         (∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z : Phase,
@@ -110,11 +123,14 @@ theorem capEnv_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase →
         (∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1),
           IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) τ)) ∧
         (∀ σ : ℝ, 0 < σ → ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z : Phase,
-          ‖score (referenceDensity ϕ Cg W fin φ N) τ z‖ +
-            ‖fderiv ℝ (score (referenceDensity ϕ Cg W fin φ N) τ) z‖ ≤ Cs σ * (N : ℝ) ^ σ) ∧
+          ‖PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ τ z‖ +
+            ‖fderiv ℝ (PairEnv.ψ
+              ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ τ) z‖ ≤
+            Cs σ * (N : ℝ) ^ σ) ∧
         (∀ τ ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
           DifferentiableAt ℝ (fun q : ℝ × Phase =>
-            score (referenceDensity ϕ Cg W fin φ N) q.1 q.2) (τ, z)) ∧
+            PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ q.1 q.2)
+            (τ, z)) ∧
         Continuous (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N q.1 q.2) := by
   have hω := hD.ω_mem
   have hT := hD.T_pos
@@ -122,8 +138,9 @@ theorem capEnv_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase →
   obtain ⟨C1, α, hV⟩ := vp_bounds_long ω hω T hT W n fin hdat
   obtain ⟨Cw, hCw0, hCw⟩ := weight_bound ω hω T hT W n fin hdat
   obtain ⟨Cr, Cs, Csα, hR⟩ := referenceDensity_bounds hω hT hdat hD.mollifier hD.moll_const
-  refine ⟨|C1|, |Cr| * Cw * Cw, abs_nonneg _, by positivity, Cs, ?_⟩
-  intro f φ N Kε hS
+  refine ⟨|C1|, |Cr| * Cw * Cw, abs_nonneg _, by positivity,
+    fun σ => |Cs σ| + 2 * |C₀|, ?_⟩
+  intro f φ N Kε ob hS
   have hVB := hV f hS.sol hS.init φ hS.char
   obtain ⟨hC1, hdiff, hRt⟩ := hR f hS.sol hS.init φ hS.char N hS.two_le
   set g := referenceDensity ϕ Cg W fin φ N with hgdef
@@ -176,9 +193,27 @@ theorem capEnv_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase →
     obtain ⟨-, hpos, hint, -⟩ := hRt τ hτ
     exact vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
   · intro σ hσ τ hτ z
-    obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hRt τ hτ
-    exact hsc σ hσ z
-  · exact hdiff
+    have hNσ : (1 : ℝ) ≤ (N : ℝ) ^ σ :=
+      Real.one_le_rpow (by exact_mod_cast (by have := hS.two_le; omega : 1 ≤ N)) hσ.le
+    have hadm := hS.adm
+    cases ob with
+    | score =>
+      obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hRt τ hτ
+      refine (hsc σ hσ z).trans (mul_le_mul_of_nonneg_right ?_ (by linarith))
+      have := le_abs_self (Cs σ)
+      have := abs_nonneg C₀
+      linarith
+    | adj b =>
+      obtain ⟨h1, h2⟩ := capAux_vGrad_bounds hadm.2 hτ z
+      have h3 := le_abs_self C₀
+      have h4 := abs_nonneg (Cs σ)
+      have h5 : ‖vGrad b τ z‖ + ‖fderiv ℝ (vGrad b τ) z‖ ≤ |Cs σ| + 2 * |C₀| := by linarith
+      exact h5.trans (le_mul_of_one_le_right (by positivity) hNσ)
+  · have hadm := hS.adm
+    cases ob with
+    | score => exact hdiff
+    | adj b =>
+      exact fun τ hτ z => vGrad_differentiableAt_window hω hT hdat hS.sol hS.init hadm.1 hadm.2 hτ z
   · exact hC1.continuous
 
 /-! ### Visits for the characteristics of a Lipschitz field -/
@@ -468,25 +503,25 @@ theorem capAux_tau_small {β κ : ℝ} (hβ : 1 / 2 ≤ β) (hκ : 0 < κ) {δ :
   have : 1 ≤ Real.log N ^ 2 := by nlinarith
   nlinarith
 
-/-- The score is `Λ`-Lipschitz at a time where it is differentiable with `|∇ψ| ≤ Λ`. -/
-theorem capAux_score_lip {g : ℝ → Phase → ℝ} {τ Λ : ℝ}
-    (hd : ∀ z, DifferentiableAt ℝ (fun q : ℝ × Phase => score g q.1 q.2) (τ, z))
-    (hb : ∀ z, ‖fderiv ℝ (score g τ) z‖ ≤ Λ) (a b : Phase) :
-    ‖score g τ a - score g τ b‖ ≤ Λ * ‖a - b‖ := by
-  have hd' : Differentiable ℝ (score g τ) := fun z =>
+/-- The observable is `Λ`-Lipschitz at a time where it is differentiable with `|∇ψ| ≤ Λ`. -/
+theorem capAux_score_lip {ψ : ℝ → Phase → Pos} {τ Λ : ℝ}
+    (hd : ∀ z, DifferentiableAt ℝ (fun q : ℝ × Phase => ψ q.1 q.2) (τ, z))
+    (hb : ∀ z, ‖fderiv ℝ (ψ τ) z‖ ≤ Λ) (a b : Phase) :
+    ‖ψ τ a - ψ τ b‖ ≤ Λ * ‖a - b‖ := by
+  have hd' : Differentiable ℝ (ψ τ) := fun z =>
     (hd z).comp z ((differentiableAt_const τ).prodMk differentiableAt_id)
   exact capAux_lip_of_fderiv hd' hb a b
 
-/-- The score bound of `capEnv_facts` with `σ/42`: `|ψ| ≤ |C| L^σ`, `|∇ψ| ≤ |C| L^σ`. -/
-theorem capAux_score_bounds {g : ℝ → Phase → ℝ} {τ σ Cs : ℝ} {N : ℕ}
-    (h : ∀ z, ‖score g τ z‖ + ‖fderiv ℝ (score g τ) z‖ ≤ Cs * (N : ℝ) ^ (σ / 42)) (z : Phase) :
-    ‖score g τ z‖ ≤ |Cs| * lScale N ^ σ ∧ ‖fderiv ℝ (score g τ) z‖ ≤ |Cs| * lScale N ^ σ := by
+/-- The bound on `ψ` of `capEnv_facts` with `σ/42`: `|ψ| ≤ |C| L^σ`, `|∇ψ| ≤ |C| L^σ`. -/
+theorem capAux_score_bounds {ψ : ℝ → Phase → Pos} {τ σ Cs : ℝ} {N : ℕ}
+    (h : ∀ z, ‖ψ τ z‖ + ‖fderiv ℝ (ψ τ) z‖ ≤ Cs * (N : ℝ) ^ (σ / 42)) (z : Phase) :
+    ‖ψ τ z‖ ≤ |Cs| * lScale N ^ σ ∧ ‖fderiv ℝ (ψ τ) z‖ ≤ |Cs| * lScale N ^ σ := by
   have h1 := h z
   rw [capAux_rpow_eq_lScale] at h1
   have h2 : Cs * lScale N ^ σ ≤ |Cs| * lScale N ^ σ :=
     mul_le_mul_of_nonneg_right (le_abs_self _) (capAux_lScale_rpow_nonneg N σ)
-  have := norm_nonneg (score g τ z)
-  have := norm_nonneg (fderiv ℝ (score g τ) z)
+  have := norm_nonneg (ψ τ z)
+  have := norm_nonneg (fderiv ℝ (ψ τ) z)
   constructor <;> linarith
 
 /-! ### Visit times and path perturbations -/
@@ -970,5 +1005,35 @@ theorem capGrad_gen {c : AvgCtx} (hchar : IsVlasovCharacteristic c.ω c.f c.φ)
   have hU1 := one_le_angleBr (z.2 - z'.2)
   exact capGrad_arith hNpos hΛ0 hAQ hLQ hA0 hr0 hr1 hl0 hl1 hU1 (fun h => angleBr_le_two h)
     (fun h => angleBr_le_two_mul h) hV0 hVl hVu hW0 (min_le_left _ _) (min_le_right _ _) gX gV
+
+/-- For one environment: `ψ_s` is differentiable, bounded and Lipschitz with one constant `B₁`, for
+all `s ∈ (-1, T+1)` (`capEnv_facts` with `σ = 1`). -/
+theorem PairEnv.psi_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
+    ∃ B₁ : ℝ, 0 ≤ B₁ ∧ ∀ s ∈ Set.Ioo (-1 : ℝ) (T + 1), Differentiable ℝ (e.ψ s) ∧
+      (∀ z, ‖e.ψ s z‖ ≤ B₁) ∧ (∀ z z', ‖e.ψ s z - e.ψ s z'‖ ≤ B₁ * dist z z') ∧
+      ∀ z, ‖fderiv ℝ (e.ψ s) z‖ ≤ B₁ := by
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, -, hψb, hψd, -⟩ := hEnv f φ N Kε ob hS
+  subst he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  have hT := hD.T_pos
+  have h0 : (0 : ℝ) ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith⟩
+  refine ⟨Cs 1 * (N : ℝ) ^ (1 : ℝ),
+    (add_nonneg (norm_nonneg _) (norm_nonneg _)).trans (hψb 1 one_pos 0 h0 0), fun s hs => ?_⟩
+  have hs' := Set.Ioo_subset_Icc_self hs
+  have hd : Differentiable ℝ (e.ψ s) := fun z => by
+    have hpair : DifferentiableAt ℝ (fun y : Phase => (s, y)) z := by fun_prop
+    exact (hψd s hs z).comp z hpair
+  have hfd : ∀ z, ‖fderiv ℝ (e.ψ s) z‖ ≤ Cs 1 * (N : ℝ) ^ (1 : ℝ) := fun z =>
+    (le_add_of_nonneg_left (norm_nonneg _)).trans (hψb 1 one_pos s hs' z)
+  refine ⟨hd, fun z => (le_add_of_nonneg_right (norm_nonneg _)).trans (hψb 1 one_pos s hs' z),
+    fun z z' => ?_, hfd⟩
+  rw [dist_eq_norm]
+  exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := e.ψ s) (s := Set.univ)
+    (fun x _ => hd x) (fun x _ => hfd x) convex_univ (Set.mem_univ z') (Set.mem_univ z)
 
 end CoulombCutoff

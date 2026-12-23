@@ -84,7 +84,7 @@ noncomputable def shortAvgCost {ω T β c C₀ κ Cb cc c₁ σ : ℝ} {χ : ℝ
     {fin ϕ : Phase → ℝ} {Cg : ℝ} {N : ℕ}
     (q : ShortAvgSetup ω T β c C₀ κ Cb cc c₁ σ χ W fin ϕ Cg N)
     (Z₀ : Config N) (t : ℝ) : ℝ :=
-  let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε, q.ob⟩
   e.Rlong Cb N t (q.tl t (q.Φ t Z₀))
     (fun i => e.eVelPath (fun s => q.tl s (q.Φ s Z₀)) t i) (q.good t (q.tl t (q.Φ t Z₀)))
 

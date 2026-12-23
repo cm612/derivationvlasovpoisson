@@ -42,7 +42,7 @@ theorem shortAvgVp_block_delete {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W 
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {Cr Cd : ℝ} (hr : 0 < Cr) (hd : 0 < Cd) {A : ℝ} :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
-      {N : ℕ} {Kε : Pos → Pos}, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
       ∀ {b J : ℝ}, b ∈ Set.Icc (0 : ℝ) T → 0 ≤ J → b + J ≤ T + 1 →
       J ≤ 2 * lScale N ^ (-(13 : ℝ)) →
       Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) b)
@@ -57,7 +57,7 @@ theorem shortAvgVp_block_delete {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W 
   obtain ⟨_, _, _, hRD⟩ := referenceDensity_bounds hP.ω_mem hP.T_pos
     hP.datum hP.mollifier hP.moll_const
   refine ⟨max C₁ 0, le_max_right _ _, max N₁ ⌈Real.exp (A / c₁)⌉₊, ?_⟩
-  intro f φ N Kε hS hN b J hb hJ hJT hJscale
+  intro f φ N Kε ob hS hN b J hb hJ hJT hJscale
   have hN₁ : N₁ ≤ N := (le_max_left _ _).trans hN
   have hposN : (0 : ℝ) < N := by exact_mod_cast (show 0 < N from lt_of_lt_of_le (by decide) hS.two_le)
   have honeN : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N from le_trans (by decide) hS.two_le)

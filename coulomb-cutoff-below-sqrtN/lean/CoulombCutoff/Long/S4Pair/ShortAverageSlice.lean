@@ -21,8 +21,8 @@ space-time, and use outer measure for the two sets covering each slice. -/
 theorem shortAvg_stopped_shifted_cover {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ) {A B : ℝ} {E : Set (ℝ × Config N)}
     (hE : MeasurableSet E) (hp : Real.log 2 ≤ pLong β κ N)
     (hcover : ∀ t ∈ Icc (0 : ℝ) T,
@@ -147,9 +147,9 @@ the two remaining bad tests then imply failure of the uniform shifted tests
 for every residual solution and for the chosen omitted-label bound. -/
 theorem shortAvg_badTests_shifted {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩)
     {Cb cc c₁ M C₁ C₂ A B U t : ℝ} {Z : Config N}
     {tl Ψ : ℝ → Config N → Config N} (hΨ : IsParticleFlow Kε Ψ)
     (htl : e.IsShiftMap Cb cc c₁ T N tl)
@@ -221,8 +221,8 @@ theorem shortAvg_shifted_accel_omission :
     obtain ⟨C,H⟩ := H Cb hCb σ hσ
     refine ⟨C,fun A hA C₁ C₂ hC₁ => ?_⟩
     obtain ⟨CA,N₀,H⟩ := H A hA C₁ C₂ hC₁
-    refine ⟨CA,N₀,fun f φ N Kε hS hN t ht => ?_⟩
-    have hRare := H f φ N Kε hS hN t ht
+    refine ⟨CA,N₀,fun f φ N Kε ob hS hN t ht => ?_⟩
+    have hRare := H f φ N Kε ob hS hN t ht
     unfold ParamExcLong at hRare ⊢
     refine (measure_mono ?_).trans hRare
     intro Z hZ
@@ -251,7 +251,7 @@ theorem shortAvg_shifted_rowsB :
   refine ⟨1,one_pos,fun Cb hCb σ hσ => ⟨0,fun A hA C₁ C₂ hC₁ => ?_⟩⟩
   obtain ⟨_, _, H⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hP.profile Cb hCb C₁ C₂ hC₁
   obtain ⟨CA,N₀,H⟩ := H σ hσ A hA
-  refine ⟨CA,N₀,fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨CA,N₀,fun f φ N Kε ob hS hN t ht => ?_⟩
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol,hS.init,hS.disp,hS.char⟩
   have hRare := H f φ hLS N hN t ht
   unfold ParamExcLong ParamExceptionalAt at *

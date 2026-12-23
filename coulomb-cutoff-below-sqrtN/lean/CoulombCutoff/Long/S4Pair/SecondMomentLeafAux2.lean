@@ -169,10 +169,10 @@ theorem smla2_primP_lip_fst : PairDet fun N _ _ e t =>
         LP * dist a a' := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨N₀, hN₀⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
-  refine ⟨0, N₀, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨0, N₀, fun f φ N Kε ob hS hN t ht => ?_⟩
   let l := tauLong β κ N
   let g := referenceDensity ϕ Cg W fin φ N
-  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
   change ∃ LP : ℝ, 0 ≤ LP ∧ ∀ z a a' : Phase,
     dist (e.primP N l t a z) (e.primP N l t a' z) ≤ LP * dist a a'
   have hl0 : 0 < l := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
@@ -209,27 +209,14 @@ theorem smla2_primP_lip_fst : PairDet fun N _ _ e t =>
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
   obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
-  let B1 : ℝ := Cσ 1 * (N : ℝ) ^ (1 : ℝ)
+  obtain ⟨B1, hB1, hpsi⟩ := PairEnv.psi_facts hD hS e rfl
   have htime : ∀ s ∈ Icc (0 : ℝ) (T + l), s ∈ Icc (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (score g s) ∧
-      (∀ z, ‖score g s z‖ ≤ B1) ∧ ∀ z z', ‖score g s z - score g s z'‖ ≤ B1 * dist z z' := by
+  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (e.ψ s) ∧
+      (∀ z, ‖e.ψ s z‖ ≤ B1) ∧ ∀ z z', ‖e.ψ s z - e.ψ s z'‖ ≤ B1 * dist z z' := by
     intro s hs
-    obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hbt s (htime s hs)
-    have hs' : s ∈ Ioo (-1 : ℝ) (T + 1) :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hd : Differentiable ℝ (score g s) := fun z => by
-      have hpair : DifferentiableAt ℝ (fun y : Phase => (s, y)) z := by fun_prop
-      exact (hψd s hs' z).comp z hpair
-    have hb : ∀ z, ‖score g s z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_right (norm_nonneg _)).trans (hsc 1 one_pos z)
-    have hfd : ∀ z, ‖fderiv ℝ (score g s) z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_left (norm_nonneg _)).trans (hsc 1 one_pos z)
-    refine ⟨hd, hb, fun z z' => ?_⟩
-    have hh := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score g s) (s := univ)
-      (fun x _ => hd x) (fun x _ => hfd x) convex_univ (mem_univ z') (mem_univ z)
-    rwa [dist_eq_norm]
-  have hB1 : 0 ≤ B1 := (norm_nonneg _).trans ((hscore 0 ⟨le_rfl, by linarith [hD.T_pos]⟩).2.1 0)
+    obtain ⟨h1, h2, h3, -⟩ := hpsi s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    exact ⟨h1, h2, h3⟩
   let LU := 2 * (B1 * BQ + 2 * B1 * LQ)
   have hLU : 0 ≤ LU := by dsimp [LU]; positivity
   have hUL : ∀ s ∈ Icc (0 : ℝ) (T + l), ∀ a a' b, |U s a b - U s a' b| ≤ LU * dist a a' := by
@@ -314,10 +301,10 @@ theorem smla2_primP_ae_diff_fst : PairDet fun N _ _ e t => ∀ y : Phase,
     ∀ᵐ z ∂(e.mu t), DifferentiableAt ℝ (fun a => e.primP N (tauLong e.β e.κ N) t a z) y := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨N₀, hN₀⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
-  refine ⟨0, N₀, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨0, N₀, fun f φ N Kε ob hS hN t ht => ?_⟩
   let l := tauLong β κ N
   let g := referenceDensity ϕ Cg W fin φ N
-  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
   change ∀ y : Phase, ∀ᵐ z ∂(vlasovMeasure g t),
     DifferentiableAt ℝ (fun a => e.primP N l t a z) y
   have hl0 : 0 < l := Real.rpow_pos_of_pos (fixedCore_lScale_pos (by have := hS.two_le; omega)) _
@@ -354,27 +341,14 @@ theorem smla2_primP_ae_diff_fst : PairDet fun N _ _ e t => ∀ y : Phase,
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
   obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
-  let B1 : ℝ := Cσ 1 * (N : ℝ) ^ (1 : ℝ)
+  obtain ⟨B1, hB1, hpsi⟩ := PairEnv.psi_facts hD hS e rfl
   have htime : ∀ s ∈ Icc (0 : ℝ) (T + l), s ∈ Icc (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (score g s) ∧
-      (∀ z, ‖score g s z‖ ≤ B1) ∧ ∀ z z', ‖score g s z - score g s z'‖ ≤ B1 * dist z z' := by
+  have hscore : ∀ s ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (e.ψ s) ∧
+      (∀ z, ‖e.ψ s z‖ ≤ B1) ∧ ∀ z z', ‖e.ψ s z - e.ψ s z'‖ ≤ B1 * dist z z' := by
     intro s hs
-    obtain ⟨-, -, -, -, -, -, -, hsc, -⟩ := hbt s (htime s hs)
-    have hs' : s ∈ Ioo (-1 : ℝ) (T + 1) :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hd : Differentiable ℝ (score g s) := fun z => by
-      have hpair : DifferentiableAt ℝ (fun y : Phase => (s, y)) z := by fun_prop
-      exact (hψd s hs' z).comp z hpair
-    have hb : ∀ z, ‖score g s z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_right (norm_nonneg _)).trans (hsc 1 one_pos z)
-    have hfd : ∀ z, ‖fderiv ℝ (score g s) z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_left (norm_nonneg _)).trans (hsc 1 one_pos z)
-    refine ⟨hd, hb, fun z z' => ?_⟩
-    have hh := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score g s) (s := univ)
-      (fun x _ => hd x) (fun x _ => hfd x) convex_univ (mem_univ z') (mem_univ z)
-    rwa [dist_eq_norm]
-  have hB1 : 0 ≤ B1 := (norm_nonneg _).trans ((hscore 0 ⟨le_rfl, by linarith [hD.T_pos]⟩).2.1 0)
+    obtain ⟨h1, h2, h3, -⟩ := hpsi s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    exact ⟨h1, h2, h3⟩
   let LU := 2 * (B1 * BQ + 2 * B1 * LQ)
   have hLU : 0 ≤ LU := by dsimp [LU]; positivity
   have hUL : ∀ s ∈ Icc (0 : ℝ) (T + l), ∀ a a' b, |U s a b - U s a' b| ≤ LU * dist a a' := by
@@ -448,7 +422,7 @@ theorem smla2_primP_ae_diff_fst : PairDet fun N _ _ e t => ∀ y : Phase,
     dsimp [F]
     rw [hU _ (htime' s hs)]
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
-  have hShift := (henv f φ N Kε hS).1
+  have hShift := (henv f φ N Kε ob hS).1
   have hprob_t : IsProbabilityMeasure (vlasovMeasure g t) := by
     obtain ⟨-, hpos, hint, -⟩ := hbt t htI
     exact vlasovMeasure_isProbability_of (fun z => (hpos z).le) hint
@@ -537,11 +511,11 @@ theorem smla2_hg_centred : PairDet fun N _ _ e t => ∀ y : Phase,
   obtain ⟨_, N₄, h₄⟩ := smla2_primP_ae_diff_fst ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨N₅, hN₅⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
-  refine ⟨0, max (max (max N₁ N₂) (max N₃ N₄)) N₅, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨0, max (max (max N₁ N₂) (max N₃ N₄)) N₅, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hN₁, hN₂⟩, hN₃, hN₄⟩, hN₅'⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε ob hS
   have : IsProbabilityMeasure (e.mu t) := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hτ0 : 0 ≤ tauLong β κ N := (capAux_tauLong_pos β κ hN1).le
@@ -553,7 +527,7 @@ theorem smla2_hg_centred : PairDet fun N _ _ e t => ∀ y : Phase,
       continuous_const.prodMk continuous_id)
     simp only [Function.comp_def, hcl] at h
     exact h
-  obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε hS hN₂ t ht
+  obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε ob hS hN₂ t ht
   have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
   have hB : ∀ y z, |e.primP N (tauLong β κ N) t y z| ≤ C₂ * lScale N ^ σ / cutoffScale β N := by
     intro y z
@@ -562,9 +536,9 @@ theorem smla2_hg_centred : PairDet fun N _ _ e t => ∀ y : Phase,
     have h1 : |e.primP N (tauLong β κ N) t y z| ≤ (N : ℝ) * |e.primP N (tauLong β κ N) t y z| :=
       le_mul_of_one_le_left (abs_nonneg _) hNr
     nlinarith
-  obtain ⟨LP, hLP0, hlip⟩ := h₃ f φ N Kε hS hN₃ t ht
-  exact fun y => smla2_grad_centred (e.mu t) hPc' (h₁ f φ N Kε hS hN₁ t ht).1 hLP0 hlip hB
-    (h₄ f φ N Kε hS hN₄ t ht) y
+  obtain ⟨LP, hLP0, hlip⟩ := h₃ f φ N Kε ob hS hN₃ t ht
+  exact fun y => smla2_grad_centred (e.mu t) hPc' (h₁ f φ N Kε ob hS hN₁ t ht).1 hLP0 hlip hB
+    (h₄ f φ N Kε ob hS hN₄ t ht) y
 
 /-! ### The velocity coefficients -/
 
@@ -784,11 +758,11 @@ theorem smla2_vel_kernel : PairDet fun N _ _ e t =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨CE, α, hb⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
   obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
-  refine ⟨0, 0, fun f φ N Kε hS _ t ht => ?_⟩
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  refine ⟨0, 0, fun f φ N Kε ob hS _ t ht => ?_⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
   have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε ob hS
   have : IsProbabilityMeasure (e.mu t) := hprob t ht'
   have hn : 1 ≤ N := by have := hS.two_le; omega
   have hn' : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
@@ -880,11 +854,11 @@ theorem smla2_vel_mean_bound : PairDet fun N σ C e t => ∀ z : Phase,
   obtain ⟨_, NK, hkernel⟩ := smla2_vel_kernel ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   let CM := R * (1 + max C₀ 0) * (8 * Real.pi)
   refine ⟨4 * |Bias| + CM + |CA|, max NA NK, ?_⟩
-  intro f φ N Kε hS hN t ht z
+  intro f φ N Kε ob hS hN t ht z
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   obtain ⟨hG, -⟩ := hdesc f φ hLS N hS.two_le t ht
   let g := referenceDensity ϕ Cg W fin φ N
-  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
   let μ := e.mu t
   let ε := cutoffScale β N
   let m := mLong β κ N
@@ -925,7 +899,7 @@ theorem smla2_vel_mean_bound : PairDet fun N σ C e t => ∀ z : Phase,
     Integrable.of_bound (hmidc.measurable.comp (measurable_const.sub measurable_fst)).aestronglyMeasurable
       Ccut (Filter.Eventually.of_forall fun y => hmid (x - y.1))
   have hAi : Integrable A μ := by
-    have h := (hkernel f φ N Kε hS ((le_max_right _ _).trans hN) t ht).2.2 z
+    have h := (hkernel f φ N Kε ob hS ((le_max_right _ _).trans hN) t ht).2.2 z
     have hU := (hKi.sub hMi).smul ((N : ℝ)⁻¹)
     have hV : Integrable (fun _ : Phase => ((N : ℝ) - 1)⁻¹ • E) μ := integrable_const _
     refine (h.sub (hU.sub hV)).congr (Filter.Eventually.of_forall fun y => ?_)
@@ -969,7 +943,7 @@ theorem smla2_vel_mean_bound : PairDet fun N σ C e t => ∀ z : Phase,
   have hMbound : ‖IM‖ ≤ CM * m := by
     have hP : 0 ≤ 1 + max C₀ 0 := by positivity
     refine (norm_integral_le_integral_norm Kmid).trans ?_
-    have h := trows_integral_le hG.continuous_g.measurable hR0 (hR f φ N Kε hS t ht)
+    have h := trows_integral_le hG.continuous_g.measurable hR0 (hR f φ N Kε ob hS t ht)
       (measurable_const.mul (trowsNear_measurable (2 * m)))
       (fun y => mul_nonneg hP (trowsNear_nonneg _ _))
       ((trowsNear_integrable (by positivity : 0 < 2 * m)).const_mul (1 + max C₀ 0))
@@ -1289,10 +1263,10 @@ private theorem smla2_raw_rows : PairDet fun N δ P e t =>
   obtain ⟨_, K, -, -, _, henv⟩ := capEnv_facts hD
   obtain ⟨P₀, hP₀, hKrow⟩ := pairtotal_kernel_rows (by linarith [hD.datum.n_gt] : 3 < n) (K := K)
   refine ⟨2 * (P₀ + |CA| + |CB|), max NA NB, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   let g := referenceDensity ϕ Cg W fin φ N
-  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
   let μ := e.mu t
   let ε := cutoffScale β N
   let m := mLong β κ N
@@ -1301,7 +1275,7 @@ private theorem smla2_raw_rows : PairDet fun N δ P e t =>
   obtain ⟨hε, hεm, hm, hm1⟩ := bjR_scales hD.β_mem hD.κ_mem hN1
   have hL : 1 ≤ lScale N ^ δ := Real.one_le_rpow (lScale_one_le hN1) hδ.le
   have ht' : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨-, henvbd, -, henvc, henvp, henvprob, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, henvbd, -, henvc, henvp, henvprob, -⟩ := henv f φ N Kε ob hS
   have : IsProbabilityMeasure μ := henvprob t ht'
   have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
   have hφ := hS.char.continuous hω hS.sol
@@ -1525,15 +1499,15 @@ theorem smla2_vel_H1 : PairDet fun N σ C e t => 0 ≤ C ∧
   have hU : 0 ≤ U := by dsimp [U]; positivity
   have hC : 0 ≤ C := by dsimp [C]; positivity
   refine ⟨C, max N₁ N₂, ?_⟩
-  intro f φ N Kε hS hN t ht
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  intro f φ N Kε ob hS hN t ht
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let μ := e.mu t
   let F : Phase → Phase → Pos := smla2Raw e N t
   let D : Phase → Phase → Pos := fun z y => F z y - ∫ w, F z w ∂μ
   let m := mLong β κ N
   let L := lScale N ^ δ
   obtain ⟨hP, hprob, hFm, ⟨M, hM⟩, hFs, hFr⟩ :=
-    hr f φ N Kε hS ((le_max_left _ _).trans hN) t ht
+    hr f φ N Kε ob hS ((le_max_left _ _).trans hN) t ht
   have : IsProbabilityMeasure μ := hprob
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hNp : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
@@ -1562,7 +1536,7 @@ theorem smla2_vel_H1 : PairDet fun N σ C e t => 0 ≤ C ∧
       rw [show ∀ a b : Pos, a - V + b + V = a + b by intro a b; abel,
         smul_add, smul_inv_smul₀ hNp.ne']
     have hci : Integrable (e.cPairLong N t z) μ :=
-      (hc f φ N Kε hS ((le_max_right _ _).trans hN) t ht).2.2 z
+      (hc f φ N Kε ob hS ((le_max_right _ _).trans hN) t ht).2.2 z
     change F z y - (∫ w, F z w ∂μ) = _
     simp_rw [hFdef]
     rw [integral_smul, integral_add hci (integrable_const V)]
@@ -1749,13 +1723,13 @@ theorem smla2_vel_mean_sq :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
     ∀ K' : Finset (Fin N),
       Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         {Z | OccupationCondition β C₁ C₂ Z ∧
           ¬ (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K',
-              PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z
+              PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z
                 (Z k)‖ₑ ^ 2 ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
             ENNReal.ofReal (C * lScale N ^ σ / mLong β κ N)} ≤
         ENNReal.ofReal (Real.exp (-(2 * (pLong β κ N * lScale N ^ (κ / 8))))) := by
@@ -1768,20 +1742,20 @@ theorem smla2_vel_mean_sq :
   obtain ⟨Nn, hNn⟩ := smla2_vel_num hD.β_mem hD.κ_mem.1 (by linarith [hD.κ_mem.2])
   obtain ⟨_, _, -, -, _, henv⟩ := capEnv_facts hD
   refine ⟨2 * Ca ^ 2 + 6 * Cb + 4 * (4 * Real.exp 1 * Cgl * (Cb + 1)),
-    max (max Nk Na) (max Nb Nn), fun f φ N Kε hS hN t ht K' => ?_⟩
+    max (max Nk Na) (max Nb Nn), fun f φ N Kε ob hS hN t ht K' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNk, hNa⟩, hNb, hNn'⟩ := hN
-  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -⟩ := henv f φ N Kε ob hS
   obtain ⟨hN1, hq2, hqp, hqm, hq3, hq4, hNm⟩ := hNn N hNn'
-  obtain ⟨hCm, hrow, hcol⟩ := hk f φ N Kε hS hNk t ht
-  have hmean := ha f φ N Kε hS hNa t ht
-  obtain ⟨hCb0, hGLZ, hH1sup⟩ := hb f φ N Kε hS hNb t ht
-  have hμ : PairEnv.mu ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t =
+  obtain ⟨hCm, hrow, hcol⟩ := hk f φ N Kε ob hS hNk t ht
+  have hmean := ha f φ N Kε ob hS hNa t ht
+  obtain ⟨hCb0, hGLZ, hH1sup⟩ := hb f φ N Kε ob hS hNb t ht
+  have hμ : PairEnv.mu ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t =
       vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t := rfl
   rw [hμ] at hrow hcol hmean hGLZ hH1sup
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμdef
   have : IsProbabilityMeasure μ := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set E := Real.exp 1 with hE
   have hE0 : 0 < E := Real.exp_pos 1
   set L := lScale N with hL

@@ -3,6 +3,7 @@ module
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Short.S4Average.Caps
 public import CoulombCutoff.Long.S4Pair.CapCentreAux
+public import CoulombCutoff.Long.S4Pair.CapCentreDiff
 
 /-!
 # rev3 §4.2: pointwise caps on a dyadic shell (`eq:cap`, node B.4.3)
@@ -393,11 +394,11 @@ def CapStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
     ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
-      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
       let Q := e.shellKernelLong N k
       let c₀ := e.ctx
       -- two-body terms vanish without a visit to `|R_s| ≤ 2 r_k`
@@ -429,11 +430,11 @@ def CapShell (est : (N : ℕ) → ℝ → ℝ → PairEnv → ℝ → ℝ → �
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
     ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
-      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t l k z z'
+      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t l k z z'
 
 /-- **`eq:cap`, vanishing clause** (rev3 L1129-1130): without a visit to `|R_s| ≤ 2 r_k` the
 uncentred (two-body) primitives of shell `k` vanish (the shell kernel is supported in `B_{2 r_k}`). -/
@@ -442,8 +443,8 @@ theorem cap_vanish_long : CapShell fun N _ _ e t l k z z' =>
       e.ctx.primPUncQ (e.shellKernelLong N k) N l t z z' = 0 ∧
         e.ctx.primBUncQ (e.shellKernelLong N k) N l t z z' = 0 := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ _
-  refine ⟨0, 2, fun f φ N Kε hS hN t _ l hl k _ z z' hfar => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine ⟨0, 2, fun f φ N Kε ob hS hN t _ l hl k _ z z' hfar => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := le_trans (by norm_num) hS.two_le
   have hl0 := (capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl).1
   have hzero : ∀ s ∈ Set.uIcc (0 : ℝ) l,
@@ -475,9 +476,9 @@ theorem cap_P_long : CapShell fun N σ C e t l k z z' =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
     (δ := 1 / (64 * (L + 1))) (by positivity)
   refine ⟨20 * (4 * (|C₀| + 1)) * |Cs (σ / 42)| * (16 * (L + 1) + 2) ^ 2, max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hτδ := hN₄ N ((le_max_left _ _).trans hN)
@@ -490,9 +491,9 @@ theorem cap_P_long : CapShell fun N σ C e t l k z z' =>
   have hsmem' : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
   have hb := fun s hs => capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs))
-  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.sctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
+  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.vctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
     fun s hs w => (hb s hs w).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       |Cs (σ / 42)| * lScale N ^ σ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w) (fun w => (hb s hs w).2) a b
   have hQ := shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k
@@ -500,8 +501,8 @@ theorem cap_P_long : CapShell fun N σ C e t l k z z' =>
     have := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk
     have := capAux_tauLong_le_one hD.β_mem.1 hD.κ_mem.1 hN1
     linarith
-  have key := capsP_gen (c := e.sctx) hsh.char hN1 hL0 hl0 hk'
-    (fun s hs x y => hsh.lip _ (hsmem s hs) x y)
+  have key := capsP_gen (c := e.vctx) hsh.vctx.char hN1 hL0 hl0 hk'
+    (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y)
     (mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)) hψb hψl
     (shellScaleLong_pos β hN1 k) hr4 (by positivity) (fun x hx => (hQ x).1 hx)
     (fun x hx => (hQ x).2 hx) z z'
@@ -524,9 +525,9 @@ theorem cap_grad_long : CapShell fun N σ C e t l k z z' =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨16 * (24 * (L + 1) + 2) ^ 2 * (4 * (|C₀| + 1) + LQ) * |Cs (σ / 42)|, max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hτδ := hN₄ N ((le_max_left _ _).trans hN)
@@ -539,12 +540,12 @@ theorem cap_grad_long : CapShell fun N σ C e t l k z z' =>
   have hsmem' : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
   have hb := fun s hs => capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs))
-  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.sctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
+  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.vctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
     fun s hs w => (hb s hs w).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       |Cs (σ / 42)| * lScale N ^ σ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w) (fun w => (hb s hs w).2) a b
-  have hψc := cap_continuousOn_psi_path (c := e.sctx) hsh.char
+  have hψc := cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
     (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1
   have hr0 := shellScaleLong_pos β hN1 k
   have hr4τ := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk
@@ -561,8 +562,8 @@ theorem cap_grad_long : CapShell fun N σ C e t l k z z' =>
     · exact (hQ x).1 hx
     · rw [(hQ x).2 (not_le.1 hx), norm_zero]; positivity
   have hQc := cap_continuous_of_lip (by positivity) hQl
-  have key := capGrad_gen (c := e.sctx) hsh.char hN1 hL0 hl0 hk'
-    (fun s hs x y => hsh.lip _ (hsmem s hs) x y)
+  have key := capGrad_gen (c := e.vctx) hsh.vctx.char hN1 hL0 hl0 hk'
+    (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y)
     (mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)) hψb hψl hψc hr0 hr1 hQc
     (by positivity) hQb (fun x hx => (hQ x).2 hx) hLQ0 hQl z z'
   refine ⟨key.1.trans (le_of_eq ?_), fun h => (key.2 h).trans (le_of_eq ?_)⟩ <;> ring
@@ -581,9 +582,9 @@ theorem cap_centre_long : CapShell fun N σ C e t l k z z' =>
   obtain ⟨LQ, hLQ0, hLQ⟩ := shellKernelLong_lipschitz hD.profile C₀
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   refine ⟨12 * |Cs (σ / 42)| * Cm * (4 * (|C₀| + 1)), max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hl1 : l < 1 := by linarith [hN₄ N ((le_max_left _ _).trans hN)]
@@ -613,9 +614,9 @@ theorem cap_centre_long : CapShell fun N σ C e t l k z z' =>
       (fun y hy => hQ0 _ (by rwa [norm_neg])) x
     simpa [neg_sub] using this
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-    fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+    fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
       (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
   have iU := capAux_intervalIntegrable_Ukernel (c := e.ctx) hpc hgc
     (fun τ hτ z => (hgpos τ hτ z).le) hprob (fun τ hτ z => (hdiff τ hτ z).continuousAt) hψb ht
@@ -641,14 +642,14 @@ theorem cap_centre_long : CapShell fun N σ C e t l k z z' =>
   refine (capCentre_gen hN1 hl0 iU iG hUG).trans (le_of_eq ?_)
   ring
 
-/-- **Differentiability of the centring part** (leaf, risk H): `x ↦ (P^l - P^l_unc)((x, v), z')` and
+/-- **Differentiability of the centring part** (leaf; `cap_centre_prim_diff`): `x ↦ (P^l - P^l_unc)((x, v), z')` and
 `v ↦ (P^l - P^l_unc)((x, v), z')` are differentiable (shell `k`).  Informal proof: only `Π₂h` depends
 on the first variable (`UQ_sub_hQ_sub_first`), so
 `(P^l - P^l_unc)(z, z') = -N⁻¹ ∫_0^l (1 - s/l) Π₂h_{t+s}(z_s) ds + (terms independent of z)`;
 `Π₂h_τ(a) = ⟨ψ_τ(a), (Q ⋆ ρ_τ)(a.1)⟩ - (Q ⋆ j_τ)(a.1)` with `ρ_τ = ∫ g_τ dv`, `j_τ = ∫ ψ_τ g_τ dv`
 is `C¹` (`ψ_τ` is `C¹`, `g_τ` is `C²` with `|∇g_τ| ≲ ⟨v⟩^{-n}`, `Q` bounded with compact support);
 `z ↦ z_s = φ_{t+s,t}(z)` is `C¹` (the field `E_f` is `C¹`, differentiable dependence of the
-characteristics on the initial point — not available in Mathlib, hence the risk); differentiate
+characteristics on the initial point); differentiate
 under `∫ ds` (bounded derivatives).  Needed because the clause below is a difference of gradients:
 `gradient` is `0` at points of non-differentiability, so without this leaf the difference could be
 `∇P^l_unc` alone (`K_ε` is only Lipschitz). -/
@@ -659,7 +660,82 @@ theorem cap_centre_differentiable_long : CapShell fun N _ _ e t l k z z' =>
     DifferentiableAt ℝ (fun v : Pos =>
       e.ctx.primPQ (e.shellKernelLong N k) N l t (z.1, v) z' -
         e.ctx.primPUncQ (e.shellKernelLong N k) N l t (z.1, v) z') z.2 := by
-  sorry
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
+  obtain ⟨L, K, hL0, hK0, Cs, henv⟩ := capEnv_facts hD
+  obtain ⟨LQ, hLQ0, hLQ⟩ := shellKernelLong_lipschitz hD.profile C₀
+  obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
+  refine ⟨0, max N₄ 2, ?_⟩
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
+  obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
+  have hl1 : l < 1 := by linarith [hN₄ N ((le_max_left _ _).trans hN)]
+  obtain ⟨Λ, hΛdef⟩ : ∃ Λ : ℝ, Λ = |Cs (σ / 42)| * lScale N ^ σ := ⟨_, rfl⟩
+  have hΛ0 : 0 ≤ Λ := by
+    rw [hΛdef]; exact mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)
+  -- shell kernel: bound and Lipschitz constant
+  have hr0 : 0 < shellScaleLong β N k := shellScaleLong_pos β hN1 k
+  have hQk := shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k
+  have hQb : ∀ x, ‖e.shellKernelLong N k x‖ ≤ 4 * (|C₀| + 1) / shellScaleLong β N k ^ 2 := by
+    intro x
+    by_cases hx : ‖x‖ ≤ 2 * shellScaleLong β N k
+    · exact (hQk x).1 hx
+    · rw [(hQk x).2 (not_le.1 hx), norm_zero]; positivity
+  have hQL' : LipschitzWith (Real.toNNReal (LQ / shellScaleLong β N k ^ 3))
+      (e.shellKernelLong N k) := by
+    refine LipschitzWith.of_dist_le_mul fun x y => ?_
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ (div_nonneg hLQ0 (by positivity))]
+    exact hLQ e rfl hD.ω_mem N hN1 hS.kernel k
+      (shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk) x y
+  -- inputs from the environment and the flow
+  have hω0 : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  have hψb : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ctx.ψ τ z‖ ≤ Λ := fun τ hτ z => by
+    rw [hΛdef]; exact (capAux_score_bounds (hsc (σ / 42) (by positivity) τ hτ) z).1
+  have hψL : ∀ τ ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ a b : Phase,
+      ‖e.ctx.ψ τ a - e.ctx.ψ τ b‖ ≤ Λ * ‖a - b‖ := fun τ hτ a b => by
+    rw [hΛdef]
+    exact capAux_score_lip (fun w => hdiff τ hτ w)
+      (fun w => (capAux_score_bounds (hsc (σ / 42) (by positivity) τ
+        (Set.Ioo_subset_Icc_self hτ)) w).2) a b
+  have hφc : Continuous (fun p : ℝ × Phase => φ (t + p.1) t p.2) :=
+    (IsVlasovCharacteristic.continuous hω0 hS.sol hS.char).comp
+      ((continuous_const.add continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
+  have hφd : ∀ s ∈ Set.Icc (0 : ℝ) l, Differentiable ℝ (φ (t + s) t) := fun s _ a => by
+    have hC := IsVlasovCharacteristic.contDiff_one_initial hω0 hS.sol hS.char (t + s)
+    have hC' : ContDiff ℝ 1 (fun a : Phase => φ (t + s) t a) :=
+      hC.comp (contDiff_const.prodMk contDiff_id)
+    exact (hC'.differentiable (by norm_num) a)
+  obtain ⟨Kφ, hKφ⟩ := cap_flow_lipschitz hω0 hS.sol hS.char hD.T_pos hL0
+    (fun σ' hσ' x y => hsh.lip σ' hσ' x y)
+  have hmemT (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) l) : t + s ∈ Set.Icc (-1 : ℝ) (T + 1) :=
+    ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2, hl1]⟩
+  have htT : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hφlip : ∀ s ∈ Set.Icc (0 : ℝ) l, LipschitzWith Kφ (φ (t + s) t) := fun s hs =>
+    hKφ _ (hmemT s hs) _ htT
+  -- transport of the reference density along the characteristics
+  have hmap : ∀ s ∈ Set.Icc (0 : ℝ) l, (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t).map
+      (φ (t + s) t) = vlasovMeasure (referenceDensity ϕ Cg W fin φ N) (t + s) := by
+    intro s hs
+    have hLip : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), LipschitzWith (Real.toNNReal L) (selfField ω f τ) :=
+      fun τ hτ => LipschitzWith.of_dist_le_mul fun x y => by
+        rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hL0]
+        exact hsh.lip τ hτ x y
+    have hg : ∀ s' ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ t' ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z,
+        referenceDensity ϕ Cg W fin φ N s' z =
+          referenceDensity ϕ Cg W fin φ N t' (φ t' s' z) := by
+      intro s' _ t' _ z
+      unfold referenceDensity
+      rw [IsVlasovCharacteristic.comp hω0 hS.sol hS.char 0 t' s' z]
+    exact cap_map_density hω0 hS.sol hLip hS.char hg (hmemT s hs) htT
+  -- the generic centre lemma for the score context
+  have key : DifferentiableAt ℝ (fun a => e.ctx.primPQ (e.shellKernelLong N k) N l t a z' -
+      e.ctx.primPUncQ (e.shellKernelLong N k) N l t a z') z :=
+    cap_centre_prim_diff e.ctx ht hl0 hl1 hQb hQL' hΛ0 hgc
+      (fun τ hτ z => (hgpos τ hτ z).le) hprob
+      (fun τ hτ z => hdiff τ hτ z) hψb hψL hφc hφd hφlip hmap z z'
+  exact ⟨key.comp z.1 (differentiableAt_id.prodMk (differentiableAt_const z.2)),
+    key.comp z.2 ((differentiableAt_const z.1).prodMk differentiableAt_id)⟩
 
 /-- **`eq:cap`, one-body terms of the gradients** (rev3 L1140-1141; rev4 `caps_centre_grad`): the
 centring terms of shell `k` cost `≼ l r_k/N` in `h^l` and `g^l`.  Lipschitz route: the centring part
@@ -680,13 +756,13 @@ theorem cap_centre_grad_long : CapShell fun N σ C e t l k z z' =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨4 * Cp * |Cs (σ / 42)| * (4 * (|C₀| + 1)), max (max N₄ 2) Nd, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN' : max N₄ 2 ≤ N := (le_max_left _ _).trans hN
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN'; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  obtain ⟨hdx, hdv⟩ := hdf f φ N Kε hS ((le_max_right _ _).trans hN) t ht l hl k hk z z'
+  obtain ⟨hdx, hdv⟩ := hdf f φ N Kε ob hS ((le_max_right _ _).trans hN) t ht l hl k hk z z'
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hk' : (L + 1) * 3 * l ≤ 1 / 32 := by
     have h1 : l ≤ 1 / (96 * (L + 1)) := hlτ.trans (hN₄ N ((le_max_left _ _).trans hN'))
@@ -720,9 +796,9 @@ theorem cap_centre_grad_long : CapShell fun N σ C e t l k z z' =>
   have hQc := cap_continuous_of_lip (by positivity)
     (hLQ e rfl hD.ω_mem N hN1 hS.kernel k (shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk))
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-    fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+    fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
       (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
   have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (e.shellKernelLong N k) (t + s)
       (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
@@ -771,8 +847,8 @@ theorem cap_centre_grad_long : CapShell fun N σ C e t l k z z' =>
     have hp : ∀ s ∈ Set.Icc (0 : ℝ) l,
         ‖e.ctx.pathAt t s (x, z.2) - e.ctx.pathAt t s z‖ ≤ 2 * ‖x - z.1‖ := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (x, z.2) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (x, z.2) z hs
       simp only [sub_self, norm_zero, mul_zero, add_zero, zero_add] at h1 h2
       have h2' : ‖(e.ctx.pathAt t s (x, z.2)).2 - (e.ctx.pathAt t s z).2‖ ≤ ‖x - z.1‖ := h2
       rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
@@ -789,8 +865,8 @@ theorem cap_centre_grad_long : CapShell fun N σ C e t l k z z' =>
     have hp : ∀ s ∈ Set.Icc (0 : ℝ) l,
         ‖e.ctx.pathAt t s (z.1, v) - e.ctx.pathAt t s z‖ ≤ 2 * ‖v - z.2‖ := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1, v) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1, v) z hs
       simp only [sub_self, norm_zero, zero_add] at h1 h2
       have hld : l * ‖v - z.2‖ ≤ ‖v - z.2‖ := mul_le_of_le_one_left (norm_nonneg _) hl1.le
       have h1' : ‖(e.ctx.pathAt t s (z.1, v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * (l * ‖v - z.2‖) :=
@@ -822,7 +898,7 @@ theorem cap_bound_long : CapStatement := by
   obtain ⟨C₅, N₅, h₅⟩ := cap_centre_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₆, N₆, h₆⟩ := cap_centre_grad_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   refine ⟨max (max C₂ C₃) (max C₅ C₆), max (max N₁ N₂) (max (max N₃ N₅) (max N₆ 1)), ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, ⟨hN₃, hN₅⟩, hN₆, hN1⟩ := hN
   have hL := capAux_lScale_rpow_nonneg N σ
@@ -834,15 +910,15 @@ theorem cap_bound_long : CapStatement := by
   have hC3 : C₃ ≤ max (max C₂ C₃) (max C₅ C₆) := (le_max_right _ _).trans (le_max_left _ _)
   have hC5 : C₅ ≤ max (max C₂ C₃) (max C₅ C₆) := (le_max_left _ _).trans (le_max_right _ _)
   have hC6 : C₆ ≤ max (max C₂ C₃) (max C₅ C₆) := (le_max_right _ _).trans (le_max_right _ _)
-  obtain ⟨h3a, h3b⟩ := h₃ f φ N Kε hS hN₃ t ht l hl k hk z z'
-  refine ⟨h₁ f φ N Kε hS hN₁ t ht l hl k hk z z',
-    cap_mono_div (h₂ f φ N Kε hS hN₂ t ht l hl k hk z z') hC2 hL (by positivity),
+  obtain ⟨h3a, h3b⟩ := h₃ f φ N Kε ob hS hN₃ t ht l hl k hk z z'
+  refine ⟨h₁ f φ N Kε ob hS hN₁ t ht l hl k hk z z',
+    cap_mono_div (h₂ f φ N Kε ob hS hN₂ t ht l hl k hk z z') hC2 hL (by positivity),
     cap_mono_div h3a hC3 hL (by positivity),
     fun hrl => cap_mono_div (h3b hrl) hC3 hL (by positivity), ?_, ?_⟩
-  · have := h₅ f φ N Kε hS hN₅ t ht l hl k hk z z'
+  · have := h₅ f φ N Kε ob hS hN₅ t ht l hl k hk z z'
     refine this.trans (div_le_div_of_nonneg_right ?_ hNpos.le)
     gcongr
-  · have := h₆ f φ N Kε hS hN₆ t ht l hl k hk z z'
+  · have := h₆ f φ N Kε ob hS hN₆ t ht l hl k hk z z'
     refine this.trans (div_le_div_of_nonneg_right ?_ hNpos.le)
     gcongr
 

@@ -19,13 +19,14 @@ structure ShortAvgSetup (ω T β c C₀ κ Cb cc c₁ σ : ℝ) (χ : ℝ → �
   f : ℝ → Phase → ℝ
   φ : ℝ → ℝ → Phase → Phase
   Kε : Pos → Pos
-  sol : PairSol ω T β c C₀ fin f φ N Kε
+  ob : PairObs
+  sol : PairSolObs ω T β c C₀ fin f φ N Kε ob
   tl : ℝ → Config N → Config N
-  shift : (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+  shift : (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ :
     PairEnv).IsShiftMap Cb cc c₁ T N tl
   good : ℝ → Config N → Finset (Fin N)
-  maximal : ∀ t Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
-    N t Z σ (good t Z)
+  maximal : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood
+    ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ (good t Z)
   good_measurable : ∀ i, MeasurableSet {q : ℝ × Config N | i ∈ good q.1 q.2}
   Φ : ℝ → Config N → Config N
   flow : IsParticleFlow Kε Φ
@@ -36,7 +37,7 @@ noncomputable def shortAvgBadEvent {ω T β c C₀ κ Cb cc c₁ σ : ℝ} {χ :
     {fin ϕ : Phase → ℝ} {Cg : ℝ} {N : ℕ}
     (q : ShortAvgSetup ω T β c C₀ κ Cb cc c₁ σ χ W fin ϕ Cg N)
     (B Cs a C : ℝ) : Set (Config N) :=
-  let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε⟩
+  let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε, q.ob⟩
   {Z₀ | ∃ ts ∈ Icc (0 : ℝ) T,
     (∀ t ∈ Icc (0 : ℝ) ts, logRatio q.Φ e.g fin t Z₀ ≤ B * pLong β κ N ∧
       ∀ i, phaseDist (q.Φ t Z₀ i) (q.φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
@@ -89,7 +90,7 @@ theorem shortAvg_of_eventually (H : ShortAverageEventually) : ShortAverageStatem
     · exact ⟨1, 1, one_pos, fun hB hCs hD => (hpos ⟨hB,hCs,hD⟩).elim⟩
   choose a C ha hC using hh
   refine ⟨a, C, ha, 1, ?_⟩
-  intro f φ N Kε hS hN tl htl G hmax hmeas B Cs D hB hCs hD Φ hΦ
-  exact hC B Cs D hB hCs hD N hN ⟨f, φ, Kε, hS, tl, htl, G, hmax, hmeas, Φ, hΦ⟩
+  intro f φ N Kε ob hS hN tl htl G hmax hmeas B Cs D hB hCs hD Φ hΦ
+  exact hC B Cs D hB hCs hD N hN ⟨f, φ, Kε, ob, hS, tl, htl, G, hmax, hmeas, Φ, hΦ⟩
 
 end CoulombCutoff

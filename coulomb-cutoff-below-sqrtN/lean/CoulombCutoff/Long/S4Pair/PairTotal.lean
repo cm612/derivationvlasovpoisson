@@ -79,13 +79,13 @@ theorem pairtotal_bound_of_data (hPB : PairTotalDataPBStatement)
   obtain ⟨N8, ev8⟩ := eventually_mul_lScale_rpow_le 2 (show (0 : ℝ) < aExp β κ by
     unfold aExp; linarith)
   refine ⟨1, max (max (max NP NU) (max N1 N2)) (max (max N3 N4) (max (max N5 N6) (max N7 N8))),
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNP, hNU⟩, hN1', hN2'⟩, ⟨hN3', hN4'⟩, ⟨hN5', hN6'⟩, hN7', hN8'⟩ := hN
   have hN2 : 2 ≤ N := hS.two_le
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg' W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg' W fin φ N, φ, Kε, ob⟩ with he
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hprob : IsProbabilityMeasure (e.mu t) :=
     referenceDensity_isProbability hLD hLS hN2 ht
@@ -110,8 +110,8 @@ theorem pairtotal_bound_of_data (hPB : PairTotalDataPBStatement)
     have := ev8 N hN8'
     rwa [Real.rpow_zero, mul_one] at this
   -- data
-  obtain ⟨dP, dB⟩ := hPd f φ N Kε hS hNP t ht
-  have dU := hUd' f φ N Kε hS hNU t ht
+  obtain ⟨dP, dB⟩ := hPd f φ N Kε ob hS hNP t ht
+  have dU := hUd' f φ N Kε ob hS hNU t ht
   have hCP : 0 ≤ CP := by
     have hb := dP.2.2.2.2.1
     have : 0 < L ^ (κ / 4) * τ := by positivity

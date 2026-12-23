@@ -321,12 +321,12 @@ theorem bad_pair_prob_sub : ∀ Cv : ℝ, PairDet fun N σ C e t =>
   set B₀ : ℝ := K * V₀ * (8 * C₄ ^ 3 + 216) with hB₀
   have hB₀0 : 0 ≤ B₀ := by positivity
   refine ⟨B₀ * |Cv| ^ 3 * (1 + 4 * Ch * |Cv|), max (max N₁ N₂) 3, ?_⟩
-  intro f φ N Kε hS hN t ht z k
+  intro f φ N Kε ob hS hN t ht z k
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁', hN₂'⟩, hN3⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  obtain ⟨hsh, hgK, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hsh, hgK, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   set L := lScale N with hLdef

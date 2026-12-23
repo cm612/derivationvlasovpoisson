@@ -185,9 +185,9 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨(4 * (|C₀| + 1) + LQ) * (4 * (24 * (L + 1) + 2) + 2 + 2*Cp) * |Cs (σ / 42)|, max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hτδ := hN₄ N ((le_max_left _ _).trans hN)
@@ -200,12 +200,12 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
   have hsmem' : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
   have hb := fun s hs => capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs))
-  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.sctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
+  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.vctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
     fun s hs w => (hb s hs w).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       |Cs (σ / 42)| * lScale N ^ σ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w) (fun w => (hb s hs w).2) a b
-  have hψc := cap_continuousOn_psi_path (c := e.sctx) hsh.char
+  have hψc := cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
     (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1
   have hr0 := shellScaleLong_pos β hN1 k
   have hr4τ := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk
@@ -238,7 +238,7 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
   have hψb' : ∀ τ ∈ Set.Icc (-1 : ℝ) (T+1), ∀ z, ‖e.ctx.ψ τ z‖ ≤ Λ := fun τ hτ z =>
     (capAux_score_bounds (hsc (σ / 42) (by positivity) τ hτ) z).1
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (e.shellKernelLong N k) (t + s)
       (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
     capAux_intervalIntegrable_Ukernel (c := e.ctx) hpc hgc
@@ -274,15 +274,15 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
     refine this.trans ?_
     exact mul_le_mul_of_nonneg_left (hp s hs') (by positivity)
   have hW : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.sctx.relPos t s z z'‖ ≤ 3 * r →
-      ‖e.sctx.ψ (t + s) (e.sctx.pathAt t s z) -
-        e.sctx.ψ (t + s) (e.sctx.pathAt t s z')‖ ≤ 2*Λ*A*u :=
-    shortAvg_score_on_visit (c := e.sctx) hsh.char hL0 hl0 hk'
-      (fun s hs x y => hsh.lip _ (hsmem s hs) x y) hΛ hψb hψl hr0 z z' hru
+      ‖e.vctx.ψ (t + s) (e.vctx.pathAt t s z) -
+        e.vctx.ψ (t + s) (e.vctx.pathAt t s z')‖ ≤ 2*Λ*A*u :=
+    shortAvg_score_on_visit (c := e.vctx) hsh.vctx.char hL0 hl0 hk'
+      (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) hΛ hψb hψl hr0 z z' hru
   have hW0 : 0 ≤ 2*Λ*A*u := by positivity
-  have hB := shortAvg_uncentred_shell (c := e.sctx) hsh.char hN1 hl0 hr0 hW0 hQb
+  have hB := shortAvg_uncentred_shell (c := e.vctx) hsh.vctx.char hN1 hl0 hr0 hW0 hQb
     (fun x hx => (hQshell x).2 hx) z z' hW
-  obtain ⟨hX, hU⟩ := shortAvg_uncentred_shell_lip (c := e.sctx) hsh.char hN1 hL0 hl0 hk'
-    (fun s hs x y => hsh.lip _ (hsmem s hs) x y) hΛ hψl hψc hr0 hQc hAQ hQb
+  obtain ⟨hX, hU⟩ := shortAvg_uncentred_shell_lip (c := e.vctx) hsh.vctx.char hN1 hL0 hl0 hk'
+    (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) hΛ hψl hψc hr0 hQc hAQ hQb
     (fun x hx => (hQshell x).2 hx) hLQ0 hQl z z' hW0 hW
   have hB' : |e.ctx.primBUncQ (e.shellKernelLong N k) N l t z z'| ≤
       (4*A*AQ) * Λ * (u / ((N : ℝ)*l*r^2)) * V := by
@@ -343,8 +343,8 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
     let d := ‖x-z.1‖
     have hd : 0 ≤ d := norm_nonneg _
     have hlip := comb (x,z.2) d hd (fun s hs => by
-      obtain ⟨h1,h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (x,z.2) z hs
+      obtain ⟨h1,h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (x,z.2) z hs
       simp only [sub_self,norm_zero,mul_zero,add_zero,zero_add] at h1 h2
       rw [norm_prod_le_iff,Prod.fst_sub,Prod.snd_sub]
       have h2' : ‖(e.ctx.pathAt t s (x,z.2)).2 - (e.ctx.pathAt t s z).2‖ ≤ d := h2
@@ -359,8 +359,8 @@ theorem shortAvg_speed_shell : CapShell fun N σ C e t l k z z' =>
     have hd : 0 ≤ d := norm_nonneg _
     have hld : l*d ≤ d := mul_le_of_le_one_left hd hl1.le
     have hlip := comb (z.1,v) d hd (fun s hs => by
-      obtain ⟨h1,h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1,v) z hs
+      obtain ⟨h1,h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1,v) z hs
       simp only [sub_self,norm_zero,zero_add] at h1 h2
       rw [norm_prod_le_iff,Prod.fst_sub,Prod.snd_sub]
       have h1' : ‖(e.ctx.pathAt t s (z.1,v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2*(l*d) := h1

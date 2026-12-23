@@ -211,16 +211,16 @@ theorem position_common_label : PositionCommonStatement := by
   set K : ℝ := |Cd| / Cb with hK
   have hK0 : 0 ≤ K := div_nonneg (abs_nonneg _) hCb.le
   refine ⟨3 * |CAa| ^ 2 * (K * |Cσ|) + |CAp|, max (max Na Np) (max NR (max Nd 1)),
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNa, hNp⟩, hNR, hNd, hN1⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hRB := HR f φ hLS N hNR t ht
   unfold ParamExceptionalAt at hRB
   refine each_paramExc_union hβ hκ hN1 ?_ hRB
-    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε hS hNa t ht)
-      (HP f φ N Kε hS hNp t ht))
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε ob hS hNa t ht)
+      (HP f φ N Kε ob hS hNp t ht))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_contra hcon
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
@@ -370,14 +370,14 @@ theorem common_label_long : VelocityCommonStatement := by
   obtain ⟨CA2, N2, H2⟩ := H2 (A + 1 + 1 + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨CA3, N3, H3⟩ := H3 (A + 1 + 1 + 1) (by linarith) C₁ C₂ hC₁
   refine ⟨3 * |CAa| ^ 3 + |CA2| + |CAe| * |CA3|, max (max Na Ne) (max (max N2 N3) 1),
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNa, hNe⟩, ⟨hN2, hN3⟩, hN1⟩ := hN
-  refine each_paramExc_union hβ hκ hN1 ?_ (HA f φ N Kε hS hNa t ht)
-    (each_paramExc_union hβ hκ hN1 subset_rfl (HE f φ N Kε hS hNe t ht)
-      (each_paramExc_union hβ hκ hN1 subset_rfl (H2 f φ N Kε hS hN2 t ht)
-        (H3 f φ N Kε hS hN3 t ht)))
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine each_paramExc_union hβ hκ hN1 ?_ (HA f φ N Kε ob hS hNa t ht)
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HE f φ N Kε ob hS hNe t ht)
+      (each_paramExc_union hβ hκ hN1 subset_rfl (H2 f φ N Kε ob hS hN2 t ht)
+        (H3 f φ N Kε ob hS hN3 t ht)))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_contra hcon
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon

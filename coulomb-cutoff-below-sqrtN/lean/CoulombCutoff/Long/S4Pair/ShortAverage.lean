@@ -54,13 +54,13 @@ def ShortAverageStatement : Prop :=
   ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∀ σ : ℝ, 0 < σ → ∃ cR CR : ℝ → ℝ → ℝ → ℝ, (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ tl : ℝ → Config N → Config N,
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).IsShiftMap Cb cc c₁ T N
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).IsShiftMap Cb cc c₁ T N
         tl →
     ∀ 𝒢fun : ℝ → Config N → Finset (Fin N),
-      (∀ t Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ
+      (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ
         (𝒢fun t Z)) →
       (∀ i, MeasurableSet {q : ℝ × Config N | i ∈ 𝒢fun q.1 q.2}) →
     ∀ B Cs D : ℝ, 0 < B → 0 < Cs → 0 < D →
@@ -71,9 +71,9 @@ def ShortAverageStatement : Prop :=
             ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
           ENNReal.ofReal (CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N) <
             ∫⁻ t in Set.Icc (0 : ℝ) ts, ENNReal.ofReal
-              ((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Rlong Cb N t
+              ((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Rlong Cb N t
                 (tl t (Φ t Z₀))
-                (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+                (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ :
                   PairEnv).eVelPath (fun s => tl s (Φ s Z₀)) t i)
                 (𝒢fun t (tl t (Φ t Z₀))))} ≤
         ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D))

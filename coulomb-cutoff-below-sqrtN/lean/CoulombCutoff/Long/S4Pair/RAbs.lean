@@ -57,14 +57,14 @@ theorem rabs_sup_bound : PairDet fun N σ C e t => 0 ≤ C ∧
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := rowg_shell_facts ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   refine ⟨8 * |C₁|, max N₁ 1, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hN₁ : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hN1 : 1 ≤ N := le_trans (le_max_right _ _) hN
-  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε hS hN₁ t ht
+  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε ob hS hN₁ t ht
   refine ⟨by positivity, fun l hl z z' => ?_⟩
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   obtain ⟨hP, hB, hks⟩ := hsh l hl z z'
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hε := capAux_cutoffScale_pos β hN1
   have hLσ := capAux_lScale_rpow_nonneg N σ
@@ -155,14 +155,14 @@ theorem rabs_row_mean : PairDet fun N σ C e t => 0 ≤ C ∧
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   refine ⟨|C₁|, max N₁ 1, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hN₁ : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hN1 : 1 ≤ N := le_trans (le_max_right _ _) hN
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   refine ⟨abs_nonneg _, fun l hl z => ?_⟩
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
-  have h := (h₁ f φ N Kε hS hN₁ t ht l hl).1
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have h := (h₁ f φ N Kε ob hS hN₁ t ht l hl).1
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set F : Phase → Phase → ℝ := fun z z' =>
     |e.primP N l t z z'| + l * |e.primB N l t z z'| + ‖e.gP N l t z z'‖ with hF
   have hrow : ENNReal.ofReal N * eLpNorm (fun z' => F z z') 1 (e.mu t) ≤
@@ -370,17 +370,17 @@ theorem rabs_rows_abs_bound :
   set K : ℝ := |Cs| + |Cm| + 1 with hK
   have hK0 : 0 < K := by positivity
   refine ⟨4 * K * (A + 4), max (max Ns Nm) Nsc, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNs, hNm⟩, hNsc⟩ := hN
   obtain ⟨hN3, hsm1, -, hlogp, hpN, hp1⟩ := hsc N hNsc
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := hfacts f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := hfacts f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hμ : IsProbabilityMeasure (e.mu t) := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨hCs, hsup⟩ := hs f φ N Kε hS hNs t ht
-  obtain ⟨hCm, hmean⟩ := hm f φ N Kε hS hNm t ht
+  obtain ⟨hCs, hsup⟩ := hs f φ N Kε ob hS hNs t ht
+  obtain ⟨hCm, hmean⟩ := hm f φ N Kε ob hS hNm t ht
   have hε := capAux_cutoffScale_pos β hN1
   have hτ0 := capAux_tauLong_pos β κ hN1
   have hLσ : 0 < lScale N ^ σ := Real.rpow_pos_of_pos (lt_of_lt_of_le one_pos (lScale_one_le hN1)) _
@@ -676,13 +676,13 @@ theorem rabs_P0_sub_long_le :
   obtain ⟨CAr, Nr, hr⟩ := HR' (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨CAg, Ng, hg⟩ := HG' (A + 1) (by linarith) C₁ C₂ hC₁
   refine ⟨4 * |CAg| * |CAr|, max (max Nr Ng) Nsc, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNr, hNg⟩, hNsc⟩ := hN
   obtain ⟨hN3, -, hsm3, -, -, hp1⟩ := hsc N hNsc
   have hN1 : 1 ≤ N := by omega
-  have Er := hr f φ N Kε hS hNr t ht
-  have Eg := hg f φ N Kε hS hNg t ht
+  have Er := hr f φ N Kε ob hS hNr t ht
+  have Eg := hg f φ N Kε ob hS hNg t ht
   unfold ParamExcLong at Er Eg ⊢
   refine le_trans (measure_mono ?_) ((measure_union_le _ _).trans
     ((add_le_add Er Eg).trans (rabs_two_exp_le hp1)))
@@ -693,7 +693,7 @@ theorem rabs_P0_sub_long_le :
   have hrows := h1 hocc
   obtain ⟨𝒢₀, hgood, hcard⟩ := h2 hocc
   apply hne
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hL1 : 1 ≤ lScale N := lScale_one_le hN1
   have hL0 : 0 < lScale N := lt_of_lt_of_le one_pos hL1
   have hD0 : 0 < D0Long κ N := Real.rpow_pos_of_pos hL0 _

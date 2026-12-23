@@ -5,6 +5,7 @@ public import CoulombCutoff.Long.S3Shift.Inverse
 public import CoulombCutoff.Short.S4Average.Defs
 public import CoulombCutoff.Short.S3Product.OmitGreedy
 public import CoulombCutoff.Infra.Probability.Norms
+public import CoulombCutoff.Short.S5Consequences.Adjoint
 
 /-!
 # rev3 Section 4: shared definitions (`sec:pair`, L1073-1517)
@@ -19,9 +20,13 @@ function `R` of `eq:R` (L1256-1266), and the row conditions defining the omitted
 
 Lean form (shared by all nodes):
 * `PairEnv` bundles `ω, β, κ, χ`, the solution `f`, the reference density `g = g_t`
-  (`referenceDensity`), the characteristics `φ` and the cutoff kernel `K_ε`.  The primitives are
-  the existing `AvgCtx.primPQ`/`primBQ` (Stage A, rev4 A.S4.1) applied to the context with
-  `f := g`, `ψ := score g`, kernel `Q = K^τ`; nothing is re-defined.
+  (`referenceDensity`), the characteristics `φ`, the cutoff kernel `K_ε` and the observable
+  (`PairObs`).  The primitives are the existing `AvgCtx.primPQ`/`primBQ` (Stage A, rev4 A.S4.1)
+  applied to the context with `f := g`, `ψ := e.ψ`, kernel `Q = K^τ`; nothing is re-defined.
+* The observable is `score` (`ℓ = log g_t`, `ψ = ∇_v log g_t`: Proposition 5) or `adj b`
+  (`ℓ = b`, `ψ = ∇_v b` for a solution `b` of the adjoint equation).  The second one is the
+  repetition of the proof of Proposition 5 in rev3 §7 (L2228-2242: "repeat the proof of
+  Proposition 5 with `∇_v b_s` in place of `ψ_s`"); §4 is proved once for both.
 * "Estimate valid with parameter `A` on `eq:occ`" (L615-617, L652-654) is `ParamExcLong`
   (exceptional set of `μ_t^{⊗N}`-outer measure `≤ e^{-A p}`, D3) applied to the set of
   configurations satisfying `OccupationCondition` where the estimate fails; the combinators
@@ -56,8 +61,8 @@ Lean form (shared by all nodes):
 Differs from the paper: the sums over `k ≠ i` exclude self-interactions (L977);
 `E_t(x_i)/(N-1)` needs `N ≥ 2`.
 
-Main declarations: `PairEnv`, `PairDatum`, `PairSol`, `PairFixedTime`, `PairFixedTimeShift`,
-`PairEnv.sctx`, `PairEnv.dRow`, `PairEnv.Bi`, `PairEnv.ResidualEq`, `PairEnv.weight`, `PairEnv.P0`,
+Main declarations: `PairObs`, `PairEnv`, `PairDatum`, `PairSol`, `PairSolObs`, `PairFixedTime`, `PairFixedTimeShift`,
+`PairEnv.sctx`, `PairEnv.vctx`, `PairEnv.dRow`, `PairEnv.Bi`, `PairEnv.ResidualEq`, `PairEnv.weight`, `PairEnv.P0`,
 `PairEnv.T1of`, `PairEnv.T1`, `PairEnv.taylorRHS`, `PairEnv.IsShiftMap`, `PairEnv.Pfull`,
 `PairEnv.Rlong`, `IsRowGoodLong`.
 -/
@@ -92,8 +97,23 @@ noncomputable def rowNormQ (q : ℝ≥0∞) (μ : Measure Phase) (F : Phase → 
 
 /-! ### The context -/
 
+/-- The observable of §4: the score of the reference density (Proposition 5) or a solution `b` of
+the adjoint equation (rev3 §7, L2228-2242). -/
+inductive PairObs where
+  /-- `ℓ = log g_t`, `ψ = ∇_v log g_t`. -/
+  | score
+  /-- `ℓ = b_t`, `ψ = ∇_v b_t`. -/
+  | adj (b : ℝ → Phase → ℝ)
+
+/-- Admissibility of the observable: nothing for the score; for `b` the adjoint equation on
+`(-1, T + 1)` and the `C²_b` bound `Λ` (the constant `C₀` of `PairSolObs` is used for both the
+kernel class and this bound). -/
+def PairObs.Adm (ω T Λ : ℝ) (f : ℝ → Phase → ℝ) : PairObs → Prop
+  | .score => True
+  | .adj b => IsAdjointEquation ω f T b ∧ AdjointC2b T Λ b
+
 /-- The data of §4: sign `ω`, exponents `β, κ`, profile `χ`, the solution `f`, the reference
-density `g` (`eq:g`), the characteristics `φ` of `f`, the cutoff kernel `K_ε`. -/
+density `g` (`eq:g`), the characteristics `φ` of `f`, the cutoff kernel `K_ε`, the observable. -/
 structure PairEnv where
   /-- Sign of the interaction. -/
   ω : ℝ
@@ -111,14 +131,46 @@ structure PairEnv where
   φ : ℝ → ℝ → Phase → Phase
   /-- The cutoff kernel `K_ε`. -/
   Kε : Pos → Pos
+  /-- The observable. -/
+  obs : PairObs
 
 namespace PairEnv
 
 variable (e : PairEnv)
 
-/-- The rev4 context with `f := g`, `ψ := ψ_t = ∇_v log g_t`: its `primPQ`, `primBQ`, `Ukernel`
+/-- `ℓ_t`: `log g_t` for the score, `b_t` for an adjoint solution (`eq:taylor`, L1279). -/
+noncomputable def ℓ : ℝ → Phase → ℝ :=
+  match e.obs with
+  | .score => fun t z => Real.log (e.g t z)
+  | .adj b => b
+
+/-- `ψ_t = ∇_v ℓ_t`: `score g_t` or `∇_v b_t`. -/
+noncomputable def ψ : ℝ → Phase → Pos :=
+  match e.obs with
+  | .score => score e.g
+  | .adj b => vGrad b
+
+/-- The source: `𝔇_0 ℓ_t = -src_t(x)` up to a function of time, normalised by `∫ src_t f_t = 0`.
+It vanishes for the score; for `b` it is `A_t(x) - ∫ A_t f_t`, `A = adjointSource` (L2186-2207). -/
+noncomputable def src : ℝ → Pos → ℝ :=
+  match e.obs with
+  | .score => fun _ _ => 0
+  | .adj b => fun t x => adjointSource e.ω e.f b t x - ∫ z, adjointSource e.ω e.f b t z.1 * e.f t z
+
+/-- The rev4 context with `f := g`, `ψ := ψ_t`: its `primPQ`, `primBQ`, `Ukernel`
 are the objects of `eq:prim`, `eq:U` for `μ_t = g_t dz`. -/
-noncomputable def ctx : AvgCtx := { ω := e.ω, χ := e.χ, ψ := score e.g, f := e.g, φ := e.φ }
+noncomputable def ctx : AvgCtx := { ω := e.ω, χ := e.χ, ψ := e.ψ, f := e.g, φ := e.φ }
+
+/-- `𝓡(t, Z) = -∑_i ψ_t(z_i)·(F_i - E_t(x_i)) + ∑_i src_t(x_i)`: `longRcal` for the score
+(`PairEnv.Rcal_score`); for `b` it is `-√N d/ds ⟨𝒵_N, b_s⟩` along the flow (L2208-2226). -/
+noncomputable def Rcal (t : ℝ) {N : ℕ} (Z : Config N) : ℝ :=
+  -∑ i, inner ℝ (e.ψ t (Z i)) (particleForce e.Kε Z i - selfField e.ω e.f t (Z i).1) +
+    ∑ i, e.src t (Z i).1
+
+/-- For the score `𝓡 = longRcal`. -/
+theorem Rcal_score (h : e.obs = .score) (t : ℝ) {N : ℕ} (Z : Config N) :
+    e.Rcal t Z = longRcal e.ω e.f e.g e.Kε t Z := by
+  simp [Rcal, longRcal, ψ, src, h]
 
 /-- `K^r` for the kernel `K_ε` of the environment. -/
 noncomputable def Kcut (r : ℝ) : Pos → Pos := kernelCut e.χ e.Kε r
@@ -198,6 +250,10 @@ noncomputable def P0 (N : ℕ) (t : ℝ) (Z : Config N) : ℝ :=
 `velocityShift`, `shiftInverse` are the objects `d, A, B, J` of `eq:d` and `S` (L1026).  It has the
 same characteristics, profile and score as `ctx`, so the same relative paths. -/
 noncomputable def sctx : AvgCtx := shiftCtx e.ω e.χ e.g e.f e.φ
+
+/-- The context of the solution `f` (characteristics, field) with the observable `ψ` of the
+environment: `sctx` for the score.  Its relative paths and primitives are those of `ctx`. -/
+noncomputable def vctx : AvgCtx := { ω := e.ω, χ := e.χ, ψ := e.ψ, f := e.f, φ := e.φ }
 
 /-- `d_{ik}` of `eq:d` (L947; B.3.3) at the points `z_i, z_k`, `m = mLong`. -/
 noncomputable def dik (N : ℕ) (t : ℝ) (z z' : Phase) : Pos :=
@@ -283,6 +339,18 @@ structure PairSol (ω T β c C₀ : ℝ) (fin : Phase → ℝ) (f : ℝ → Phas
   /-- Cutoff kernel. -/
   kernel : IsCutoffKernel ω (cutoffScale β N) C₀ Kε
 
+/-- `PairSol` with an admissible observable. -/
+structure PairSolObs (ω T β c C₀ : ℝ) (fin : Phase → ℝ) (f : ℝ → Phase → ℝ)
+    (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs) : Prop
+    extends PairSol ω T β c C₀ fin f φ N Kε where
+  /-- The observable is admissible. -/
+  adm : ob.Adm ω T C₀ f
+
+/-- For the score `PairSolObs` is `PairSol`. -/
+theorem PairSol.toObs {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} (h : PairSol ω T β c C₀ fin f φ N Kε) :
+    PairSolObs ω T β c C₀ fin f φ N Kε .score := ⟨h, trivial⟩
+
 /-- "Exceptional with parameter `A`" (rev3 L615-617): the set `S` has `μ_t^{⊗N}`-(outer) measure
 at most `e^{-A p}`, `p = pLong β κ N`, `μ_t = g_t dz` (D3). -/
 def ParamExcLong (β κ : ℝ) (g : ℝ → Phase → ℝ) (A : ℝ) (N : ℕ) (t : ℝ) (S : Set (Config N)) :
@@ -297,11 +365,13 @@ def PairFixedTime
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
   ∃ CA : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧
-          ¬ est N σ c₁ C A CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z}
+          ¬ est N σ c₁ C A CA
+            ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z}
 
 /-- The quantifier shell of a deterministic kernel estimate of §4 (no exceptional set):
 datum, `σ > 0`, constant `C`, then `N₀`, then `f, φ, N, K_ε`, then `t ∈ [0, T]`; `est N σ C e t`.
@@ -310,9 +380,10 @@ def PairDet (est : (N : ℕ) → ℝ → ℝ → PairEnv → ℝ → Prop) : Pro
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
-      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t
 
 /-- Like `PairFixedTime`, for the estimates of §4 that involve the change of variables of §3:
 after the `≪` exponent `c₁`, every constant `Cb > 0` of `B, J` (the constants `C, C_A` and `N₀` may
@@ -325,11 +396,13 @@ def PairFixedTimeShift
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∀ A : ℝ, 1 ≤ A →
   ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ CA : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧
-          ¬ est N σ c₁ Cb C A CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z}
+          ¬ est N σ c₁ Cb C A CA
+            ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z}
 
 /-! ### The shifted variables: `Y, C, e_i, R^*` (`eq:res`) -/
 
@@ -376,12 +449,12 @@ noncomputable def DNew (N : ℕ) (F : ℝ → Config N → ℝ) (t : ℝ) (Zn : 
     (ev : Fin N → Pos) : ℝ :=
   fderiv ℝ (fun q : ℝ × Config N => F q.1 q.2) (t, Zn) (1, e.shiftedVel N t Zn ev)
 
-/-- `T_1 = ∑_i (ℓ(z_i) - ℓ(z̃_i) + ψ_t(z̃_i)·d_i)`, `ℓ = log g_t`, `d_i = ṽ_i - v_i`, for original
+/-- `T_1 = ∑_i (ℓ(z_i) - ℓ(z̃_i) + ψ_t(z̃_i)·d_i)`, `ℓ = ℓ_t` (`log g_t` for the score), `d_i = ṽ_i - v_i`, for original
 variables `Z` and new variables `Z̃` (`eq:taylor`, L1279-1283: "write `d_i = ṽ_i - v_i` also where
 the auxiliary cutoff acts"). -/
 noncomputable def T1of (t : ℝ) {N : ℕ} (Z Zt : Config N) : ℝ :=
-  ∑ i, (Real.log (e.g t (Z i)) - Real.log (e.g t (Zt i)) +
-    inner ℝ (score e.g t (Zt i)) ((Zt i).2 - (Z i).2))
+  ∑ i, (e.ℓ t (Z i) - e.ℓ t (Zt i) +
+    inner ℝ (e.ψ t (Zt i)) ((Zt i).2 - (Z i).2))
 
 /-- `T_1` at a fixed configuration `Zn` of the new variables, with the original variables
 `orig = S(Z̃)` (so `d_i = velocityShift`), as in the fixed-time estimates (L1285). -/
@@ -390,13 +463,13 @@ noncomputable def T1 (N : ℕ) (t : ℝ) (Zn : Config N) : ℝ :=
 
 /-- The right-hand side of the identity for `𝓡 + 𝔇_N T_1` (L1287-1292), at the new variables `Zt`
 with vectors `dv = (d_i)`, `ev = (e_i)`:
-`-∑_i ψ_t(z̃_i)·ΔF_i + ∑_i ((D_vψ_t)(z̃_i) e_i - (D_xψ_t)(z̃_i) d_i)·d_i`, `ΔF_i = F_i - E_t(x_i)`
-(the force depends only on the positions, which the change of variables keeps). -/
+`𝓡(t, Z̃) + ∑_i ((D_vψ_t)(z̃_i) e_i - (D_xψ_t)(z̃_i) d_i)·d_i`
+(the force and the source depend only on the positions, which the change of variables keeps). -/
 noncomputable def taylorRHS (t : ℝ) {N : ℕ} (Zt : Config N) (dv ev : Fin N → Pos) : ℝ :=
-  -∑ i, inner ℝ (score e.g t (Zt i)) (particleForce e.Kε Zt i - selfField e.ω e.f t (Zt i).1) +
+  e.Rcal t Zt +
   ∑ i, inner ℝ
-    (fderiv ℝ (fun v : Pos => score e.g t ((Zt i).1, v)) (Zt i).2 (ev i) -
-      fderiv ℝ (fun x : Pos => score e.g t (x, (Zt i).2)) (Zt i).1 (dv i))
+    (fderiv ℝ (fun v : Pos => e.ψ t ((Zt i).1, v)) (Zt i).2 (ev i) -
+      fderiv ℝ (fun x : Pos => e.ψ t (x, (Zt i).2)) (Zt i).1 (dv i))
     (dv i)
 
 /-- `tl` is the change of variables `Z ↦ Z̃` of `eq:inverse` (L1001-1006; B.3.7) on `[0, T]`:

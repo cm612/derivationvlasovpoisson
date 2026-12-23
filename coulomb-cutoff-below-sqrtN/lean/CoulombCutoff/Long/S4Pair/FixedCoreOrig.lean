@@ -47,8 +47,8 @@ the integrand is jointly continuous in `(u, s, z, z')` (`IsVlasovCharacteristic.
 continuous (`IsParticleFlow.long_facts`).  Risk M. -/
 theorem fixedCore_continuousAt_bPlusRow {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (Cb : ℝ) {Ψ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (Cb : ℝ) {Ψ : ℝ → Config N → Config N}
     (hΨ : IsParticleFlow Kε Ψ) (t : ℝ) (Z : Config N) (i : Fin N) :
     ContinuousAt (fun s => (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPlusRow Cb
       (cutoffScale β N) (mLong β κ N) s (Ψ (s - t) Z) i) t := by
@@ -103,9 +103,9 @@ theorem fixedCore_origGood :
     ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
     ∀ σ : ℝ, 0 < σ → σ ≤ σ₀ → ∀ CΛ C₁ C₂ : ℝ, 0 < C₁ → ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℝ, 1 ≤ A →
     ∃ Cσ : ℝ, ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ →
       ∀ tl : ℝ → Config N → Config N, e.IsShiftMap Cb cc c₁ T N tl →
       ∀ t ∈ Icc (0 : ℝ) T, ∃ G : Set (Config N),
         Measure.pi (fun _ : Fin N => vlasovMeasure e.g t)
@@ -146,7 +146,7 @@ theorem fixedCore_origGood :
   obtain ⟨N1, hN1⟩ := eventually_atTop.1
     ((fixedCoreNew_tendsto_pLong hβ hκ).eventually_ge_atTop (Real.log 3))
   refine ⟨max 1 |CσR|, max (max (max NR NQ) (max NH NI)) (max (max NV1 NV2) N1), ?_⟩
-  intro f φ N Kε hS hN e he tl htl t ht
+  intro f φ N Kε ob hS hN e he tl htl t ht
   subst he
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNR, hNQ⟩, ⟨hNH, hNI⟩⟩, ⟨⟨hNV1, hNV2⟩, hN1'⟩⟩ := hN

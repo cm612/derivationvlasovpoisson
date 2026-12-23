@@ -125,15 +125,15 @@ theorem dot_weight_long : WeightDerivStatement := by
   obtain ⟨CA, N₁, H⟩ := H A hA C₁ C₂ hC₁
   set u : ℝ := |CA| + 1 with hu
   set v : ℝ := |Cw| + 1 with hv
-  refine ⟨2 * u ^ 3 * v, max N₁ 2, fun f φ N Kε hS hN t ht => ?_⟩
-  have h1 := H f φ N Kε hS ((le_max_left _ _).trans hN) t ht
+  refine ⟨2 * u ^ 3 * v, max N₁ 2, fun f φ N Kε ob hS hN t ht => ?_⟩
+  have h1 := H f φ N Kε ob hS ((le_max_left _ _).trans hN) t ht
   have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
   unfold ParamExcLong at h1 ⊢
   refine le_trans (MeasureTheory.measure_mono ?_) h1
   rintro Z ⟨hO, hZ⟩
   refine ⟨hO, fun hP => hZ ?_⟩
   obtain ⟨⟨hd, hr⟩, 𝒢₀, hG, hcard⟩ := hP
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hχ : IsCutoffProfile e.χ := hD.profile
   -- scalar facts
   have hL1 : 1 ≤ lScale N := lScale_one_le (by omega)

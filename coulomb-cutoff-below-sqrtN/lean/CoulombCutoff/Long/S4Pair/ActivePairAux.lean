@@ -158,10 +158,10 @@ def ActivePairLeaf (P : (N : ℕ) → ℝ → ℝ → PairEnv → ℝ → Phase 
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ C₁ : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase, ∀ C : ℝ,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase, ∀ C : ℝ,
       C₁ ≤ C →
-      P N σ Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t z z' C
+      P N σ Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t z z' C
 
 /-- Continuity of `s ↦ R_s` for the characteristics of a solution. -/
 theorem PairSol.relPos_continuous {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {f : ℝ → Phase → ℝ}
@@ -177,7 +177,7 @@ theorem PairSol.relPos_continuous {ω T β c C₀ : ℝ} {fin : Phase → ℝ} {
 theorem active_pair_nonneg :
     ActivePairLeaf fun N _ _ e t z z' _ => 0 ≤ e.Hvis N t z z' ∧ 0 ≤ e.Zstar N t z z' := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  refine ⟨0, 1, fun f φ N Kε hS hN t ht z z' C _ => ?_⟩
+  refine ⟨0, 1, fun f φ N Kε ob hS hN t ht z z' C _ => ?_⟩
   exact ⟨PairEnv.Hvis_nonneg _ hN _ _ _, PairEnv.Zstar_nonneg _ hN _ _ _⟩
 
 /-- Clause `B/m ≤ C A_* Z^*` (rev3 L1185). -/
@@ -185,10 +185,10 @@ theorem active_pair_B :
     ActivePairLeaf fun N _ Cb e t z z' C =>
       e.Bik Cb N t z z' / mLong e.β e.κ N ≤ C * (AStarLong e.β e.κ N * e.Zstar N t z z') := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  refine ⟨Real.exp 1 * Cb, 3, fun f φ N Kε hS hN t ht z z' C hC => ?_⟩
+  refine ⟨Real.exp 1 * Cb, 3, fun f φ N Kε ob hS hN t ht z z' C hC => ?_⟩
   refine (PairEnv.Bik_div_le _ hCb.le hN t z z' (hS.relPos_continuous _ rfl t z z')).trans ?_
   have hA := AStarLong_pos' β κ (by omega : 1 ≤ N)
-  have hZ := PairEnv.Zstar_nonneg ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  have hZ := PairEnv.Zstar_nonneg ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
     (by omega : 1 ≤ N) t z z'
   exact mul_le_mul_of_nonneg_right hC (by positivity)
 
@@ -197,8 +197,8 @@ theorem active_pair_J :
     ActivePairLeaf fun N _ Cb e t z z' C =>
       e.Jik Cb N t z z' ≤ C * (mLong e.β e.κ N / cutoffScale e.β N) * e.Bik Cb N t z z' := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  refine ⟨1, 1, fun f φ N Kε hS hN t ht z z' C hC => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  refine ⟨1, 1, fun f φ N Kε ob hS hN t ht z z' C hC => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   have hm := mLong_pos' β κ hN
   have hε := cutoffScale_pos' β hN
   have hc : Continuous fun s : ℝ => e.sctx.relPos t (-s) z z' :=
@@ -220,12 +220,12 @@ theorem active_pair_A :
   have hLD : LongData ω T β c κ W n fin ϕ Cg :=
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨Cb₀, N₁, H⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
-  refine ⟨|Cb₀| / Cb, max N₁ 1, fun f φ N Kε hS hN t ht z z' C hC => ?_⟩
+  refine ⟨|Cb₀| / Cb, max N₁ 1, fun f φ N Kε ob hS hN t ht z z' C hC => ?_⟩
   have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN2 : 1 ≤ N := (le_max_right _ _).trans hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   obtain ⟨hd, -, -⟩ := H f φ hLS N hN1 Kε hS.kernel t ht z z'
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   have hm := mLong_pos' β κ hN2
   have hB0 : e.sctx.bPair Cb₀ (cutoffScale β N) N (mLong β κ N) t z z' =
       Cb₀ / Cb * e.Bik Cb N t z z' := by
@@ -261,13 +261,13 @@ theorem active_pair_gh :
   obtain ⟨Cl, hCl, Hl⟩ := pg_log_le_lScale hσ2
   set B : ℝ := 20 * Cl * |C| * max |Cv| 1 + 8 * |C| with hB
   have hB0 : 0 ≤ B := by positivity
-  refine ⟨2 * B, max (max N₁ N₂) 3, fun f φ N Kε hS hN t ht z z' C' hC' => ?_⟩
+  refine ⟨2 * B, max (max N₁ N₂) 3, fun f φ N Kε ob hS hN t ht z z' C' hC' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN1, hN2⟩, hN3⟩ := hN
   have hN1' : 1 ≤ N := by omega
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  obtain ⟨hC0, H1⟩ := HS f φ N Kε hS hN1 t ht
-  obtain ⟨hV1, -⟩ := HV f φ N Kε hS hN2 t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  obtain ⟨hC0, H1⟩ := HS f φ N Kε ob hS hN1 t ht
+  obtain ⟨hV1, -⟩ := HV f φ N Kε ob hS hN2 t ht
   have hβ := hD.β_mem
   have hκ := hD.κ_mem
   have hL1 : 1 ≤ lScale N := lScale_one_le hN1'
@@ -372,7 +372,7 @@ theorem active_pair_g :
           tauLong e.β e.κ N ^ 2 / N) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨C₁, N₀, H⟩ := active_pair_gh ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  exact ⟨C₁, N₀, fun f φ N Kε hS hN t ht z z' C hC => (H f φ N Kε hS hN t ht z z' C hC).1⟩
+  exact ⟨C₁, N₀, fun f φ N Kε ob hS hN t ht z z' C hC => (H f φ N Kε ob hS hN t ht z z' C hC).1⟩
 
 /-- Clause `‖h^τ_{ij}‖ + ‖h^τ_{ji}‖ ≼ M H_{ij} + τ/N` (rev3 L1219-1224): as `active_pair_g`, with
 the position gradient (the same shell bounds without the factor `τ`). -/
@@ -382,6 +382,6 @@ theorem active_pair_h :
         C * lScale N ^ σ * (MLong e.β N * e.Hvis N t z z' + tauLong e.β e.κ N / N) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨C₁, N₀, H⟩ := active_pair_gh ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  exact ⟨C₁, N₀, fun f φ N Kε hS hN t ht z z' C hC => (H f φ N Kε hS hN t ht z z' C hC).2⟩
+  exact ⟨C₁, N₀, fun f φ N Kε ob hS hN t ht z z' C hC => (H f φ N Kε ob hS hN t ht z z' C hC).2⟩
 
 end CoulombCutoff

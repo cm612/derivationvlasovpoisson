@@ -372,11 +372,11 @@ theorem secmom_HDh_rows :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧
-          ¬ ∀ i, ∑ i', PairEnv.HDh ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+          ¬ ∀ i, ∑ i', PairEnv.HDh ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
               N t (Z i) (Z i') ≤
             ENNReal.ofReal (C * lScale N ^ σ *
               (pLong β κ N * tauLong β κ N * MLong β N))} := by
@@ -387,13 +387,13 @@ theorem secmom_HDh_rows :
   obtain ⟨Cr, Nr, hr⟩ := smla_hDh_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Nl, hl⟩ := smla_log_le_pLong hD.β_mem hD.κ_mem.1.le
   refine ⟨(2 * A + 5) * (|Cs| + 1) + 2 * |Cr|, max (max Ns Nr) (max Nl 2), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNs, hNr⟩, hNl, hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   have hP : IsProbabilityMeasure (vlasovMeasure g t) :=
     referenceDensity_isProbability hLD hLS hN2 ht
   have : IsProbabilityMeasure (e.mu t) := hP
@@ -414,7 +414,7 @@ theorem secmom_HDh_rows :
   set b : ℝ := (|Cs| + 1) * L ^ σ * (τ * M) with hbd
   have hb : 0 < b := by positivity
   have hsup : ∀ y y', e.HDh N t y y' ≤ ENNReal.ofReal b := fun y y' =>
-    (hs f φ N Kε hS hNs t ht y y').trans (ENNReal.ofReal_le_ofReal (by
+    (hs f φ N Kε ob hS hNs t ht y y').trans (ENNReal.ofReal_le_ofReal (by
       rw [hbd]
       have : 0 ≤ L ^ σ * (τ * M) := by positivity
       nlinarith [le_abs_self Cs]))
@@ -430,7 +430,7 @@ theorem secmom_HDh_rows :
   have ha : ∀ z, ((N - 1 : ℕ) : ℝ) * ∫ z', h z z' ∂(e.mu t) ≤ a := by
     intro z
     have hrow : ENNReal.ofReal N * ∫⁻ y', e.HDh N t z y' ∂(e.mu t) ≤
-        ENNReal.ofReal (Cr * L ^ σ * τ ^ 2) := hr f φ N Kε hS hNr t ht z
+        ENNReal.ofReal (Cr * L ^ σ * τ ^ 2) := hr f φ N Kε ob hS hNr t ht z
     have hint : ∫ z', h z z' ∂(e.mu t) = (∫⁻ y', e.HDh N t z y' ∂(e.mu t)).toReal :=
       integral_toReal (hmeas.comp (measurable_const.prodMk measurable_id)).aemeasurable
         (Filter.Eventually.of_forall fun y' => (hfin z y').lt_top)
@@ -529,13 +529,13 @@ theorem secmom_vel_sq_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
     ∀ I K' : Finset (Fin N), Disjoint I K' →
       Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         {Z | OccupationCondition β C₁ C₂ Z ∧
           ¬ ∑ i ∈ I, min (‖∑ k ∈ K',
-              PairEnv.Cik ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z i k‖ ^ 2)
+              PairEnv.Cik ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z i k‖ ^ 2)
               (lScale N) ≤ C * lScale N ^ σ / mLong β κ N} ≤
         ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ hC₁
@@ -543,13 +543,13 @@ theorem secmom_vel_sq_omission :
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨Cm, Nm, hm⟩ := smla_vel_mean_sq ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ C₁ C₂ hC₁
   refine ⟨2 * |Cm| + 4, max Nm 2, ?_⟩
-  intro f φ N Kε hS hN t ht I K' hIK
+  intro f φ N Kε ob hS hN t ht I K' hIK
   simp only [max_le_iff] at hN
   obtain ⟨hNm, hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   set μ := vlasovMeasure g t with hμ
   have hP : IsProbabilityMeasure μ := referenceDensity_isProbability hLD hLS hN2 ht
   set L := lScale N with hLd
@@ -588,7 +588,7 @@ theorem secmom_vel_sq_omission :
   set tt : ℝ := 2 * (p * L ^ (κ / 8)) with htt
   have htt0 : 0 ≤ tt := by positivity
   have HB := smla_bernstein_cond μ I F hF hFI hL0 hF0 htt0
-  have HM := hm f φ N Kε hS hNm t ht K'
+  have HM := hm f φ N Kε ob hS hNm t ht K'
   -- the inclusion
   have hsub : {Z : Config N | OccupationCondition β C₁ C₂ Z ∧
       ¬ ∑ i ∈ I, min (‖∑ k ∈ K', e.Cik N t Z i k‖ ^ 2) L ≤ (2 * |Cm| + 4) * L ^ σ / m} ⊆

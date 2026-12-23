@@ -25,9 +25,9 @@ theorem shortAvg_centre_increments : CapShell fun N σ C e t l k z z' =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨2 * Cp * |Cs (σ / 42)| * (4 * (|C₀| + 1)), max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -63,9 +63,9 @@ theorem shortAvg_centre_increments : CapShell fun N σ C e t l k z z' =>
   have hQc := cap_continuous_of_lip (by positivity)
     (hLQ e rfl hD.ω_mem N hN1 hS.kernel k (shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk))
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-    fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+    fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
       (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
   have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (e.shellKernelLong N k) (t + s)
       (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
@@ -114,8 +114,8 @@ theorem shortAvg_centre_increments : CapShell fun N σ C e t l k z z' =>
     have hp : ∀ s ∈ Set.Icc (0 : ℝ) l,
         ‖e.ctx.pathAt t s (x, z.2) - e.ctx.pathAt t s z‖ ≤ 2 * ‖x - z.1‖ := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (x, z.2) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (x, z.2) z hs
       simp only [sub_self, norm_zero, mul_zero, add_zero, zero_add] at h1 h2
       have h2' : ‖(e.ctx.pathAt t s (x, z.2)).2 - (e.ctx.pathAt t s z).2‖ ≤ ‖x - z.1‖ := h2
       rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
@@ -132,8 +132,8 @@ theorem shortAvg_centre_increments : CapShell fun N σ C e t l k z z' =>
     have hp : ∀ s ∈ Set.Icc (0 : ℝ) l,
         ‖e.ctx.pathAt t s (z.1, v) - e.ctx.pathAt t s z‖ ≤ 2 * ‖v - z.2‖ := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1, v) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1, v) z hs
       simp only [sub_self, norm_zero, zero_add] at h1 h2
       have hld : l * ‖v - z.2‖ ≤ ‖v - z.2‖ := mul_le_of_le_one_left (norm_nonneg _) hl1.le
       have h1' : ‖(e.ctx.pathAt t s (z.1, v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * (l * ‖v - z.2‖) :=

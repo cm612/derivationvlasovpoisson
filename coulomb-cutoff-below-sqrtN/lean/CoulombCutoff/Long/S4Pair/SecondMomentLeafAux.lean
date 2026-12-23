@@ -433,13 +433,13 @@ theorem smla_vel_mean_sq :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
     ∀ K' : Finset (Fin N),
       Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         {Z | OccupationCondition β C₁ C₂ Z ∧
           ¬ (N : ℝ≥0∞) * ∫⁻ z, ‖∑ k ∈ K',
-              PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z
+              PairEnv.cPairLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z
                 (Z k)‖ₑ ^ 2 ∂(vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
             ENNReal.ofReal (C * lScale N ^ σ / mLong β κ N)} ≤
         ENNReal.ofReal (Real.exp (-(2 * (pLong β κ N * lScale N ^ (κ / 8))))) :=
@@ -476,10 +476,10 @@ theorem smla_hDh_sup : PairDet fun N σ C e t =>
   obtain ⟨Ch, Nh, hh⟩ := active_pair_h ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos (σ / 2)
     (by positivity)
   obtain ⟨Cr, Nr, hr⟩ := rowg_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
-  refine ⟨2 * |Ch| * Cr, max (max Nh Nr) 1, fun f φ N Kε hS hN t ht y y' => ?_⟩
+  refine ⟨2 * |Ch| * Cr, max (max Nh Nr) 1, fun f φ N Kε ob hS hN t ht y y' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNh, hNr⟩, hN1⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτ
   set M := MLong β N with hM
   have hτ0 : 0 < τ := tauLong_pos' β κ hN1
@@ -491,7 +491,7 @@ theorem smla_hDh_sup : PairDet fun N σ C e t =>
   have hS0 : 0 ≤ S := by positivity
   have hhS : ∀ z, ‖e.hP N τ t y z‖ ≤ S := by
     intro z
-    have h := hh f φ N Kε hS hNh t ht y z |Ch| (le_abs_self _)
+    have h := hh f φ N Kε ob hS hNh t ht y z |Ch| (le_abs_self _)
     have hH := e.Hvis_le_one hN1 t y z
     have hH0 := e.Hvis_nonneg hN1 t y z
     have h1 : M * e.Hvis N t y z + τ / N ≤ 2 * M := by
@@ -506,7 +506,7 @@ theorem smla_hDh_sup : PairDet fun N σ C e t =>
       _ ≤ |Ch| * lScale N ^ (σ / 2) * (M * e.Hvis N t y z + τ / N) := h
       _ ≤ |Ch| * lScale N ^ (σ / 2) * (2 * M) := mul_le_mul_of_nonneg_left h1 hL
       _ = S := by rw [hSdef]; ring
-  obtain ⟨-, h2, -⟩ := hr f φ N Kε hS hNr t ht τ (Or.inr rfl)
+  obtain ⟨-, h2, -⟩ := hr f φ N Kε ob hS hNr t ht τ (Or.inr rfl)
   have hrow := (smla_rows_of_rowNormQ h2).1 y'
   have hL2 : lScale N ^ (σ / 2) * lScale N ^ (σ / 2) = lScale N ^ σ := by
     rw [← Real.rpow_add hL0]; ring_nf
@@ -534,16 +534,16 @@ theorem smla_hDh_row : PairDet fun N σ C e t =>
       ENNReal.ofReal (C * lScale N ^ σ * tauLong e.β e.κ N ^ 2) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Cr, Nr, hr⟩ := rowg_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
-  refine ⟨|Cr| * |Cr|, max Nr 1, fun f φ N Kε hS hN t ht y => ?_⟩
+  refine ⟨|Cr| * |Cr|, max Nr 1, fun f φ N Kε ob hS hN t ht y => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨hNr, hN1⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτ
   have hL0 : 0 < lScale N := lScale_pos' hN1
   have hτ0 : 0 < τ := tauLong_pos' β κ hN1
   have hmeas : Measurable (fun p : Phase × Phase => e.hP N τ t p.1 p.2) :=
     clr_hP_measurable hD hS ht
-  obtain ⟨-, h2, -⟩ := hr f φ N Kε hS hNr t ht τ (Or.inr rfl)
+  obtain ⟨-, h2, -⟩ := hr f φ N Kε ob hS hNr t ht τ (Or.inr rfl)
   set R : ℝ := |Cr| * lScale N ^ (σ / 2) * τ with hR
   have hR0 : 0 ≤ R := by rw [hR]; positivity
   have h2' : ENNReal.ofReal N * rowNormQ 1 (e.mu t) (fun z z' => ‖e.hP N τ t z z'‖) ≤
@@ -583,15 +583,15 @@ theorem smla_hDh_row : PairDet fun N σ C e t =>
 `Measurable.lintegral_prod_right'`, and `clr_hP_measurable`). -/
 theorem smla_hDh_measurable {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     Measurable fun p : Phase × Phase =>
-      (N : ℝ≥0∞) * ∫⁻ z, ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+      (N : ℝ≥0∞) * ∫⁻ z, ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ :
           PairEnv).hP N (tauLong β κ N) t p.1 z‖ₑ *
-        ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+        ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ :
           PairEnv).hP N (tauLong β κ N) t p.2 z‖ₑ
-        ∂((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).mu t) := by
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+        ∂((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).mu t) := by
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hsf : SFinite (e.mu t) := PairEnv.mu_sfinite e t
   have hm := clr_hP_measurable hD hS ht
   refine Measurable.const_mul ?_ _
@@ -1127,11 +1127,11 @@ theorem smla_hg_sup : PairDet fun N σ C e t => 0 ≤ C ∧ ∀ y z : Phase,
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Ch, Nh, hh⟩ := active_pair_h ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos σ hσ
   obtain ⟨Cgg, Ng, hg⟩ := active_pair_g ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos σ hσ
-  refine ⟨2 * (|Ch| + |Cgg|), max (max Nh Ng) 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨2 * (|Ch| + |Cgg|), max (max Nh Ng) 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNh, hNg⟩, hN1⟩ := hN
   refine ⟨by positivity, fun y z => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτ
   set M := MLong β N with hM
   have hτ0 : 0 < τ := tauLong_pos' β κ hN1
@@ -1142,8 +1142,8 @@ theorem smla_hg_sup : PairDet fun N σ C e t => 0 ≤ C ∧ ∀ y z : Phase,
   have hNr1 : (1 : ℝ) ≤ N := by exact_mod_cast hN1
   have hH := e.Hvis_le_one hN1 t y z
   have hH0 := e.Hvis_nonneg hN1 t y z
-  have h1 := hh f φ N Kε hS hNh t ht y z |Ch| (le_abs_self _)
-  have h2 := hg f φ N Kε hS hNg t ht y z |Cgg| (le_abs_self _)
+  have h1 := hh f φ N Kε ob hS hNh t ht y z |Ch| (le_abs_self _)
+  have h2 := hg f φ N Kε ob hS hNg t ht y z |Cgg| (le_abs_self _)
   have hτN : τ / N ≤ τ := div_le_self hτ0.le hNr1
   have hτ2N : τ ^ 2 / N ≤ τ * M := by
     refine (div_le_self (by positivity) hNr1).trans ?_

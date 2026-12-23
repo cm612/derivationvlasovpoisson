@@ -66,17 +66,17 @@ theorem shortAvg_reference_visit_mean {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     {W : Phase → ℝ} {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase,
-      ∀ N : ℕ, ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε →
+      ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob →
       let g := referenceDensity ϕ Cg W fin φ N
-      let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩
+      let e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩
       ∀ t ∈ Icc (0 : ℝ) T, ∀ l : ℝ, l ≤ 1 → ∀ z : Phase, ∀ r : ℝ, 0 ≤ r →
       ∫⁻ w, ENNReal.ofReal (visitTimeR e.sctx r l t z w) ∂(vlasovMeasure g t) ≤
         ENNReal.ofReal (C * r ^ 3 * l) := by
   obtain ⟨L, K, -, -, Cs, H⟩ := capEnv_facts hD
   obtain ⟨C, hC, Hmass⟩ := shortAvg_spatial_ball_mass (K := K) hD.datum.n_gt
   refine ⟨C, hC, ?_⟩
-  intro f φ N Kε hS g e t ht l hl z r hr
-  obtain ⟨hshift, hupper, -, -, -, hprob, -⟩ := H f φ N Kε hS
+  intro f φ N Kε ob hS g e t ht l hl z r hr
+  obtain ⟨hshift, hupper, -, -, -, hprob, -⟩ := H f φ N Kε ob hS
   have ht' : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hw (s : ℝ) (hs : s ∈ Ioc (0 : ℝ) l) : t+s ∈ Icc (-1 : ℝ) (T + 1) :=
     ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩

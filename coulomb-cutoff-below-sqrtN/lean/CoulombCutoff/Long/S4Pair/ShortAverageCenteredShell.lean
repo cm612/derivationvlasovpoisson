@@ -35,8 +35,8 @@ theorem shortAvg_centered_anchored_shell : CapShell fun N σ C e t l k z z' =>
   obtain ⟨CP, NP, HP⟩ := shortAvg_centre_increments ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   let C := max CA (max CB CP)
   refine ⟨C, max NA (max NB NP), ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let r := shellScaleLong β N k
   let Q := e.shellKernelLong N k
   let P := fun w => e.ctx.primPQ Q N l t w z'
@@ -56,12 +56,12 @@ theorem shortAvg_centered_anchored_shell : CapShell fun N σ C e t l k z z' =>
   obtain ⟨hl0, _, _⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hLs := capAux_lScale_rpow_nonneg N σ
   obtain ⟨hCA0, X, Y, hX, hY, hx, hy, hbase, hfast, hXV, hYV⟩ :=
-    HA f φ N Kε hS hNA t ht l hl k hk z z'
+    HA f φ N Kε ob hS hNA t ht l hl k hk z z'
   have hV : 0 ≤ V := by
     unfold V visitTimeR
     exact ENNReal.toReal_nonneg
-  have hinc := HP f φ N Kε hS hNP t ht l hl k hk z z'
-  have hcent := HB f φ N Kε hS hNB t ht l hl k hk z z'
+  have hinc := HP f φ N Kε ob hS hNP t ht l hl k hk z z'
+  have hcent := HB f φ N Kε ob hS hNB t ht l hl k hk z z'
   change |P z - Pu z| + l*|B-Bu| ≤ CB*lScale N^σ*l*r/N at hcent
   have hBdiff : |B-Bu| ≤ C*lScale N^σ*r/N := by
     apply (le_of_mul_le_mul_left ?_ hl0)
