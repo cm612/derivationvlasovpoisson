@@ -135,3 +135,4 @@ public import VPFPChaos.Stops.AngularDefs
 public import VPFPChaos.Stops.AngularDeriv
 public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
+public import VPFPChaos.Stops.Defs
