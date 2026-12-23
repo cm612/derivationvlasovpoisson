@@ -24,8 +24,12 @@
 | Limit equation, group G (kernel) | the explicit kinetic Gaussian kernel: positivity, mass one, factorisation, weighted moments uniform in `τ ≤ 1` | `Limit/Gauss.lean` | PROVED, standard axioms |
 | Limit equation, G3, G4 | the operators `S_τ`, `S_τ∇_v·`; the shear preserves volume, also over the periodic cell; `‖T_κ h‖_B ≤ 4 ∫|κ|⟨b⟩⁴ ‖h‖_B` (by weighted Jensen) | `Limit/{Shear,KernelLemma}.lean` | PROVED, standard axioms |
 | Limit equation, G0, G5 (first half) | Minkowski integral inequality (`μ` σ-finite); `‖S_τ h‖_B ≲ ‖h‖_B`, `‖S_τ∇_v·g‖_B ≲ τ^{-1/2}‖g‖_B` | `Limit/{Minkowski,Estimates}.lean` | PROVED, standard axioms |
-| Limit equation, G5 (translations), G6, G7, groups D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
+| Limit equation, G5 | `S_estimates`: also `‖S_τh(·+ξ) - S_τh‖_B ≲ |ξ| τ^{-3/2}‖h‖_B` and the same with `∇_v·` and `τ^{-2}` | `Limit/Translate.lean` | PROVED, standard axioms |
+| Limit equation, G6, G7, groups D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
 | Hierarchy E1 | `pow_increment_le`: chain inequality for `a^p ϖ` when `a` has downward jumps | `Hierarchy/PowIncrement.lean` | PROVED, standard axioms |
 | End of Part C | comparison, centred force, transfer, forward equation, occupation: plans `harness/blueprint/{ENDGAME,FORWARD}.md`, reviewed and corrected | | to be proved |
 | Hierarchy E2, first part | mollifiers, `L¹` commutator bound uniform in `δ`, commutator identity for divergence-free fields | `Hierarchy/Mollify.lean` | PROVED, standard axioms; the limit `δ → 0` and `energy_inequality` remain |
 | Hierarchy W1 | definitions of scales, weights, energies, fluxes; `weight_bracket_bound`: the bracket of `eq:test` is `≤ C_b k` (both geometries, both signs) | `Hierarchy/{Defs,Weight}.lean` | PROVED, standard axioms |
+| Hierarchy F1, geometry | cost of an added particle: `H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_U(y)` for attraction, `≥ |u|² - C` for repulsion | `Hierarchy/FluxGeom.lean` | PROVED, standard axioms; kernel integral and Hölder step remain |
+| Hierarchy E2, limits | mollifications converge in `L¹` and `L²`; the commutator tends to `0` in `L¹` (Lipschitz divergence-free field, `g ∈ L¹`) | `Hierarchy/MollifyLim.lean` | PROVED, standard axioms |
+| Dynkin D9 | `dynkin_killed`: stopped and killed Dynkin formula for `C³_b` functions, `E[G(e^{-A_t}ψ(Z_t) - e^{-A_s}ψ(Z_s))] = E[G∫_s^t 1_{u<ζ} e^{-A_u}(𝒢ψ - cψ)du]`, `ν` finite, `σ ≥ 0` | `Infra/Dynkin/{GenK,Formula*}.lean` | PROVED, standard axioms |

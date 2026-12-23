@@ -260,6 +260,17 @@ so the difference is `T_κ h` with `κ(a,b) = gam(a - ξ, b) - gam(a, b) = -∫_
 `‖gamD(a - sξ... )‖`: the translation form is applied to `∂_a gamD` which is `gamX`-times-polynomial: `∂_a gamD = -(3/(στ²))Γ I + gamX ⊗ (...)` : bound `τ^{-2}` from `gam_moments` with `(m,n) ≤ (2,1)` (write it dimensionless, each `a`-derivative costs `τ^{-3/2}`, each `b`-factor `τ^{-1/2}`).
 Dependencies: G2, G4.
 
+**G6, correction and simpler route (orchestrator; this replaces the first paragraph of the proof below).** The composition formula in the text below is wrong. Correct:
+`shearPt τ_b q₂ (shearPt τ_a q₁ z') = shearPt (τ_a+τ_b) (a₁ + a₂ + τ_a b₂, b₁ + b₂) z'`. No covariance theory is needed. With `g_s(x) = (2πs)^{-3/2} e^{-|x|²/(2s)}` on `ℝ³`, `T = τ_a+τ_b`,
+`s_τ = στ³/6`, `t_τ = 2στ`, `Γ_τ(a,b) = g_{s_τ}(a - τb/2) g_{t_τ}(b)`:
+1. *Convolution* `∫ g_s(x - y) g_t(y) dy = g_{s+t}(x)`, `s,t > 0` (from `integral_cexp_neg_mul_sq_norm_add` or `integral_rexp_neg_mul_sq_norm`, Mathlib `Gaussian/FourierTransform.lean`, after completing the square).
+2. *Product identity* (algebra) `g_{t_{τ_a}}(B - y) g_{t_{τ_b}}(y) = g_{t_T}(B) g_{r}(y - (τ_b/T)B)`, `r = 2στ_aτ_b/T`.
+3. Put `A = a₁+a₂+τ_a b₂`, `B = b₁+b₂`. Integrate over `a₂` with 1: `g_{s_{τ_a}+s_{τ_b}}((A - τ_a B/2) - (T/2) b₂)`. At `b₂ = (τ_b/T)B + y` the argument is `(A - TB/2) - (T/2) y`. Integrate over `y` with 2 and 1
+   (scaled: `g_r(y)` becomes `g_{(T/2)² r}` in the variable `(T/2) y`): the variance is `σ(τ_a³+τ_b³)/6 + (T/2)² r = σT³/6 = s_T`. Result: `Γ_T(A,B)`. (Checked in exact arithmetic.)
+
+**G7, identities (orchestrator, checked numerically).** Two different equations hold for the kernel: forward `∂_τΓ = σΔ_bΓ - b·∇_aΓ`, and backward `∂_τΓ = σ (τ∇_a+∇_b)·(τ∇_a+∇_b)Γ`.
+`Pfree_backward` uses the second: `P_τφ(z) = ∫ φ(z'') Γ_τ(x''-x-τv, v''-v) dz''`; `∂_τ` of the kernel is `∂_τΓ - v·∇_aΓ`, `v·∇_x` of it is `-v·∇_aΓ`, and `Δ_v` of it is `(τ∇_a+∇_b)²Γ`.
+
 **G6** (`Sfree_semigroup`, `Sfree_strongly_continuous`, ~250 lines)
 ```lean
 /-- Semigroup property `S_{a+b} = S_a S_b` (composition of the two Gaussian steps). -/
