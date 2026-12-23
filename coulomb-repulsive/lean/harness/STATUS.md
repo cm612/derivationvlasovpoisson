@@ -2,3 +2,7 @@
 | P2 `omit_rows` | simultaneous logarithmic row omission | `Infra/Product/P2.lean` | PROVED (dot P), checked, standard axioms |
 | P3 `two_time_mass` | two-time conditional spatial mass, constants before `f` | `Infra/Product/P3.lean` | PROVED (dot P), checked, standard axioms |
 | A01 `radialCutoff_exists`, B8 `entryBump_exists` | cut-off functions | `Likelihood/Average.lean`, `Blocks/Endgame.lean` | PROVED, checked, standard axioms |
+| P5 | `conditional_signed_test`, `conditional_nonnegative_test`, `bad_colour_fraction` | `Infra/Product/P5.lean` | PROVED (dot P), checked, standard axioms; `Infra/Product` has no open statement |
+| F2 (tube) | `collisionTube_bound` | `Infra/Flow/Tube.lean` | PROVED (dot W1), checked, standard axioms; to be connected with `Infra/Flow.lean` |
+| B6 `radialLog_facts` | the radial logarithm and its derivatives | `Blocks/Impulse.lean` | PROVED, checked, standard axioms |
+| F1, F2 | regular flow, collision tube, safe windows, a.e. good set (`safeWindow_agreement`, `safeWindow_aeeventually`, `goodInitial_characterize`, `particleFlow_eventually`) | `Infra/Flow/{Core,Regular,Tube,Good}.lean` | PROVED (dot W1), checked, standard axioms; to be connected with `Infra/Flow.lean` |

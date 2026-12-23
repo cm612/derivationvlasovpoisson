@@ -3,6 +3,8 @@ module
 public import VPFPChaos.Endgame.Arith
 public import VPFPChaos.Endgame.Assembly
 public import VPFPChaos.Endgame.Bias
+public import VPFPChaos.Endgame.Block
+public import VPFPChaos.Endgame.CalA
 public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.CompEntropy
@@ -13,6 +15,7 @@ public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.DeltaGood
 public import VPFPChaos.Endgame.EntropyCase
 public import VPFPChaos.Endgame.EntropyRange
+public import VPFPChaos.Endgame.Final
 public import VPFPChaos.Endgame.IidBound
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Inner
@@ -196,6 +199,8 @@ public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.FirstDefs
 public import VPFPChaos.Stops.FirstDual
+public import VPFPChaos.Stops.FirstGen
+public import VPFPChaos.Stops.FirstHit
 public import VPFPChaos.Stops.FirstTest
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign
