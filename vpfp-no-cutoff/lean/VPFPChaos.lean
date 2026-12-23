@@ -32,6 +32,7 @@ public import VPFPChaos.Hierarchy.InitMarg
 public import VPFPChaos.Hierarchy.InitialBound
 public import VPFPChaos.Hierarchy.InitialDens
 public import VPFPChaos.Hierarchy.InitialY
+public import VPFPChaos.Hierarchy.JointDensity
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
