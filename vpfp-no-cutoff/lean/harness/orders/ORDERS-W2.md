@@ -64,3 +64,17 @@ After that your next task is **Part D, `coulomb-repulsive/lean/RepulsiveChaos/In
 ### 2026-12-23: `occ_gradient_star_bound` merged
 
 `Occupation/GradientBound.lean` is checked and merged; the form agrees with the second bound of `OccStar`. Go on with the generator bound and `occStar_holds`.
+
+### 2026-12-23: occupation bounds and torus potential merged; new orders
+
+`Occupation/GeneratorBound.lean` (`occStar_holds`) and the six files of `Infra/Torus/` (`exists_torus_interaction`, both signs) are compiled, checked and merged. Your list is complete: excellent work.
+
+**Do these before Part D `Infra/Convex`.** Statements: `harness/blueprint/lean/Stops.lean` and `Endgame.lean`; proofs on paper: `harness/blueprint/STOPS.md`, `ENDGAME.md`; definitions on `main`: `VPFPChaos/Stops/Defs.lean`
+(namespace `VPFPChaos.Stops`; `zeta1`, `Aint`, `muK` take `N` explicitly there). You own these new files:
+
+1. `VPFPChaos/Stops/Potential.lean`: group **P**, section 2 of STOPS.md: `g_lower_bound`, `potential_on_Aset`, `potential_separated`.
+2. `VPFPChaos/Stops/Initial.lean`: group **I**, section 3: `initial_discard`, `initial_speed`, `initial_matching`.
+3. `VPFPChaos/Endgame/KernelIntegrals.lean`: the deterministic content of `shell_integral` and `inner_integrals` (ENDGAME.md sections 4 and 5). The structure `CompSetting` is not in the library yet, so state them without it: replace `S.N` by `N`
+   and take as hypotheses exactly the facts on `λ_0, κ, T, A, t` which the proof uses (`0 < l0`, `0 ≤ κ`, `κ T ≤ log 2`, `t ≤ T`, …). The constants `C`, `N0` must come before `N` and `t`, and may depend on `I, A, l0`. Team A will then deduce the two blueprint statements in a few lines.
+
+Then Part D `Infra/Convex`.

@@ -1,0 +1,15 @@
+# Orders for Part F (written only by the chief orchestrator)
+
+## 2026-12-23: Gate F1 (dot P), to be done while Gates D2b and E2a are under review
+
+Source: `coulomb-below-two-thirds/Coulomb-739.tex` (frozen; 13430 lines) and `Coulomb-739-check.py`. You own `coulomb-below-two-thirds/lean/**` except this file; branch `dot/p`.
+**Planning only: no Lean statements before the answer to F1.** Files in `coulomb-below-two-thirds/lean/harness/`:
+
+1. `PLAN.md`: the headline results with their exact hypotheses and constants; the inventory of all definitions, lemmas and claims with line ranges; the dependency graph; for each node a size estimate and whether it is new, or already in Part A, C or D.
+   The sections "Estimates on the repulsive system", "Passages through the core" and "Long encounters" repeat arguments of Part D (`III:` labels): make a table statement by statement, SAME / SAME WITH OTHER PARAMETERS / DIFFERENT, with the exact differences. If one general statement serves both, say which hypotheses the Part D statement would need; do not change Part D.
+2. `AUDIT-TEX.md`: a referee report in the style of D1 and E1. For each step: correct, unproved step to be written out, or error (with a counterexample). Recompute every exponent, in particular all conditions at `β = 0.739` and at `β = 0.700`, with rational arithmetic, and compare with the script.
+   Mark as BLOCKING the steps where the paper uses a phrase such as "the same argument" or "similarly" for a statement which is really different.
+3. `DECISIONS.md`: the conventions proposed for Lean (setting shared with `RepulsiveChaos` where possible, order of the constants, extended values, measurability of events).
+
+The paper is long: work section by section, one commit per section, and put a short summary at the top of each file. A partial F1 (sections 1–4) may be submitted first as `GATE F1a READY`. Report in `coulomb-below-two-thirds/lean/harness/REPORTS.md`.
+When an answer to D2b or E2a appears on `main`, corrections there have priority over F1.

@@ -164,3 +164,66 @@
   cell mean, and set `K = -∇g` away from the lattice.
   Recommendation: this cutoff/Fourier route rather than Ewald, to
   avoid formalising small-time heat-kernel estimates at the lattice.
+
+### Occupation generator and full statement checked
+
+- `Occupation/GeneratorBound.lean` at `f9e6da40a1ede8f5b375dd5598a31a5d0b8afe6d` proves
+  `occ_generator_star_bound` and the frozen `occStar_holds : OccStar`.
+  The cutoff transition has the favourable sign outside a shrinking
+  velocity strip. On the outer shell, the proof separates the
+  integrable radial power from the term with the narrower longitudinal
+  strip; on the inner shell it integrates diffusion, mutual drift,
+  the cutoff transition, and the remaining low-velocity source.
+- Pinned Lean 4.37 replay passed. Both final declarations depend only on
+  `propext`, `Classical.choice`, and `Quot.sound`. No statement changes.
+- The periodic Coulomb potential remains open; proceeding with the
+  previously approved cutoff/Fourier construction.
+
+### Torus construction: cutoff kernel checked
+
+- `Infra/Torus/Cutoff.lean` at `4c04bf7c4c6321396d1f184ad98764bc11511fbd`
+  proves integrability of the cutoff Newton kernel, identifies its
+  classical Laplacian off the origin with a globally smooth compactly
+  supported source, and computes that source's total mass as `4π`.
+  The statements were replayed with the pinned Lean 4.37 toolchain
+  and have only standard axioms. Periodization and Fourier inversion
+  are still needed for the full torus witness.
+
+- `Infra/Torus/Periodize.lean` at `b10c4a09dfacba9fb3acadb79b74ce552c05d476`
+  proves periodicity, local smoothness and commutation with the ordinary
+  Laplacian, and preservation of the integral from the cover to the unit
+  cell (whose volume is exactly one). The four audit declarations,
+  including integrability on the cell, use only standard axioms.
+
+- `Infra/Torus/FourierModes.lean` at `4f0b82c0eed47d04c76132b709e82b27fe63eb1f`
+  identifies the lifted characters with Mathlib's product-torus
+  characters and proves the exact Laplacian eigenvalue and uniform
+  bounds for every derivative. All four audited statements use only
+  standard axioms.
+
+- `Infra/Torus/FourierCoefficients.lean` at `cee4879042089abc3c2b46aa78146141a76fac58`
+  descends the periodized source through the product-circle quotient
+  and identifies its exact Fourier coefficients as samples of the
+  Euclidean Fourier transform of the smooth, compactly supported
+  source. Both identities are checked with standard axioms. This
+  supplies arbitrary decay via Mathlib's Schwartz transform.
+
+- `Infra/Torus/FourierInverse.lean` at `a3cc374bc5429a1556d691a2b00104299a87a632`
+  uses lattice summability and Schwartz decay to justify differentiation
+  of the correction through every order. It proves that its ordinary
+  Laplacian is `4π - periodize localSource` and that the correction is
+  periodic. The four audit declarations use only standard axioms.
+
+### W2 Part C task complete
+
+- `Infra/Torus/Coulomb.lean` at `434fe33861f2c504752ce64341684c64011e289a` proves
+  `VPFPChaos.Torus.exists_torus_interaction` for each strength and noise
+  level strictly greater than zero and each sign. The construction gives
+  a smooth periodic potential off the lattice with the required
+  Coulomb singularity, constant off-lattice Laplacian, zero cell mean,
+  and force equal to minus its gradient. The pinned Lean replay uses
+  only `propext`, `Classical.choice`, and `Quot.sound`.
+- `occStar_holds` was replayed together with the torus witness and still
+  has only the same standard axioms. No remaining W2 Part C proof debt
+  is recorded. Historical open entries above are superseded by the
+  checked commits and the approved column-bound resolution.
