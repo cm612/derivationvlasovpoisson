@@ -2,6 +2,7 @@ module
 
 public import VPFPChaos.Limit.LinSol
 public import VPFPChaos.Limit.Backward
+public import VPFPChaos.Limit.MeshLemma
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 /-!
@@ -916,6 +917,425 @@ theorem dd_weak_diff (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : 
   have h1 := intervalIntegral.integral_interval_sub_left hb'.1 ha'.1
   rw [hb'.2, ha'.2, ← h1]
   ring
+
+
+theorem dd_pdeOp_split (I : Interaction) (E : Pos → Pos) (φ : Phase → ℝ) (z : Phase) :
+    pdeOp I E φ z = pdeOp I (fun _ => 0) φ z
+      + inner ℝ (E z.1) (gradient (fun v => φ (z.1, v)) z.2) := by
+  unfold pdeOp
+  simp only [inner_zero_left, zero_add]
+  ring
+
+/-- Uniform bound of the free generator `κ_τ` and of `∇_v P_τ G` for `τ ∈ [0,1]`. -/
+theorem dd_kap_bound (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) :
+    ∃ K0 : ℝ, 0 ≤ K0 ∧ ∀ τ ∈ Icc (0 : ℝ) 1, ∀ z : Phase,
+      |pdeOp I (fun _ => 0) (Pfree I.σ τ G) z|
+        + ‖gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2‖ ≤ K0 := by
+  obtain ⟨C, c, hc, hb⟩ := pfree_gauss_bound I hG
+  have hσ : 0 < I.σ := I.σ_pos
+  have hAC : 0 ≤ |C| := abs_nonneg _
+  have hc1 : 0 ≤ 2 + 1 / c := by positivity
+  refine ⟨|C| * (2 + 1 / c) + I.σ * |C| + |C|, by positivity, fun τ hτ z => ?_⟩
+  have hA := hb τ hτ z
+  set e := Real.exp (-c * ‖z.2‖ ^ 2) with he_def
+  have he0 : 0 ≤ e := (Real.exp_pos _).le
+  have he1 : e ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖z.2‖])
+  have hgauss := dd_gauss_bdd hc ‖z.2‖
+  rw [abs_of_nonneg (norm_nonneg _)] at hgauss
+  have hz1 : ‖z.2‖ * e ≤ 2 + 1 / c := by nlinarith
+  have hpx := norm_nonneg (gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1)
+  have hpv := norm_nonneg (gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2)
+  have hpl := abs_nonneg (Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2)
+  have hpp := abs_nonneg (Pfree I.σ τ G z)
+  have hx : ‖gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1‖ ≤ C * e := by linarith
+  have hv : ‖gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2‖ ≤ C * e := by linarith
+  have hl : |Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2| ≤ C * e := by linarith
+  have hCe : C * e ≤ |C| := by
+    have : C * e ≤ |C| * e := mul_le_mul_of_nonneg_right (le_abs_self C) he0
+    nlinarith
+  have hκ : |pdeOp I (fun _ => 0) (Pfree I.σ τ G) z|
+      ≤ ‖z.2‖ * ‖gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1‖
+        + I.σ * |Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2| := by
+    unfold pdeOp
+    simp only [inner_zero_left, add_zero]
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul, abs_of_pos hσ]
+    have h1 : |inner ℝ z.2 (gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1)|
+        ≤ ‖z.2‖ * ‖gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1‖ :=
+      abs_real_inner_le_norm _ _
+    linarith
+  have hzC : ‖z.2‖ * ‖gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1‖ ≤ |C| * (2 + 1 / c) := by
+    have h1 : ‖z.2‖ * ‖gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1‖ ≤ ‖z.2‖ * (C * e) :=
+      mul_le_mul_of_nonneg_left hx (norm_nonneg _)
+    have h2 : ‖z.2‖ * (C * e) ≤ |C| * (2 + 1 / c) := by
+      have : ‖z.2‖ * (C * e) ≤ ‖z.2‖ * (|C| * e) :=
+        mul_le_mul_of_nonneg_left (by nlinarith [le_abs_self C]) (norm_nonneg _)
+      nlinarith [mul_le_mul_of_nonneg_left hz1 hAC]
+    linarith
+  have hσl : I.σ * |Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2| ≤ I.σ * |C| :=
+    mul_le_mul_of_nonneg_left (hl.trans hCe) hσ.le
+  linarith
+
+/-- Time continuity of `∇_v P_τ G` (for continuous bounded `G`). -/
+theorem dd_e_continuousOn (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) (z : Phase) :
+    ContinuousOn (fun τ => gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2) (Ioi 0) := by
+  obtain ⟨C0, hC0⟩ : ∃ C0 : ℝ, ∀ w : Phase, |G w| ≤ C0 := by
+    obtain ⟨C, hC⟩ := (phaseSmooth_of_test hG).2 0
+    exact ⟨C, fun w => by simpa using hC w⟩
+  exact (Pfree_time_continuous I.σ_pos hG.1.continuous hC0 z).2
+
+
+theorem dd_inner_grad {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    (f : F → ℝ) (x ζ : F) : inner ℝ ζ (gradient f x) = fderiv ℝ f x ζ := by
+  unfold gradient
+  rw [real_inner_comm, InnerProductSpace.toDual_symm_apply]
+
+theorem dd_fderiv_apply_const {φ : Phase → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (s t w : Phase) :
+    fderiv ℝ (fun w' => fderiv ℝ φ w' s) w t = fderiv ℝ (fderiv ℝ φ) w t s := by
+  have hd : DifferentiableAt ℝ (fderiv ℝ φ) w :=
+    ((hφ.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).differentiable (by simp)) w
+  have hfun : (fun w' => fderiv ℝ φ w' s) = (ContinuousLinearMap.apply ℝ ℝ s) ∘ (fderiv ℝ φ) := rfl
+  rw [hfun, fderiv_comp w (ContinuousLinearMap.apply ℝ ℝ s).differentiableAt hd,
+    ContinuousLinearMap.fderiv]
+  simp
+
+theorem dd_shear_inr (τ : ℝ) (b : Pos) :
+    phaseShear τ (ContinuousLinearMap.inr ℝ Pos Pos b)
+      = τ • ContinuousLinearMap.inl ℝ Pos Pos b + ContinuousLinearMap.inr ℝ Pos Pos b := by
+  ext <;> simp [phaseShear_apply]
+
+theorem dd_integrable_phase {k : Phase → ℝ} (hk : Integrable k) {g : Phase → ℝ} (hg : Continuous g)
+    {C : ℝ} (hC : ∀ w, |g w| ≤ C) (T : Phase →L[ℝ] Phase) (z : Phase) :
+    Integrable (fun q => k q * g (T z + q)) := by
+  have hm : AEStronglyMeasurable (fun q : Phase => g (T z + q)) volume :=
+    (hg.comp (continuous_const.add continuous_id)).aestronglyMeasurable
+  have := Integrable.bdd_mul hk hm (c := C) (Eventually.of_forall fun q => by
+    rw [Real.norm_eq_abs]; exact hC _)
+  simpa [mul_comm] using this
+
+theorem dd_phaseAvg_split4 {k : Phase → ℝ} (hk : Integrable k) (T : Phase →L[ℝ] Phase) (z : Phase)
+    {g1 g2 g3 g4 : Phase → ℝ} (h1 : Continuous g1) (h2 : Continuous g2) (h3 : Continuous g3)
+    (h4 : Continuous g4) {C1 C2 C3 C4 : ℝ} (b1 : ∀ w, |g1 w| ≤ C1) (b2 : ∀ w, |g2 w| ≤ C2)
+    (b3 : ∀ w, |g3 w| ≤ C3) (b4 : ∀ w, |g4 w| ≤ C4) (a1 a2 a3 a4 : ℝ) :
+    phaseAvg k T (fun w => a1 * g1 w + a2 * g2 w + a3 * g3 w + a4 * g4 w) z
+      = a1 * phaseAvg k T g1 z + a2 * phaseAvg k T g2 z + a3 * phaseAvg k T g3 z
+        + a4 * phaseAvg k T g4 z := by
+  unfold phaseAvg
+  have hsplit : ∀ q : Phase, k q • (a1 * g1 (T z + q) + a2 * g2 (T z + q) + a3 * g3 (T z + q)
+      + a4 * g4 (T z + q)) = (a1 * (k q * g1 (T z + q)) + a2 * (k q * g2 (T z + q)))
+        + (a3 * (k q * g3 (T z + q)) + a4 * (k q * g4 (T z + q))) := by
+    intro q; simp only [smul_eq_mul]; ring
+  simp_rw [hsplit]
+  have i1 : Integrable (fun q => a1 * (k q * g1 (T z + q))) :=
+    (dd_integrable_phase hk h1 b1 T z).const_mul a1
+  have i2 : Integrable (fun q => a2 * (k q * g2 (T z + q))) :=
+    (dd_integrable_phase hk h2 b2 T z).const_mul a2
+  have i3 : Integrable (fun q => a3 * (k q * g3 (T z + q))) :=
+    (dd_integrable_phase hk h3 b3 T z).const_mul a3
+  have i4 : Integrable (fun q => a4 * (k q * g4 (T z + q))) :=
+    (dd_integrable_phase hk h4 b4 T z).const_mul a4
+  have I12 : Integrable (fun q => a1 * (k q * g1 (T z + q)) + a2 * (k q * g2 (T z + q))) :=
+    i1.add i2
+  have I34 : Integrable (fun q => a3 * (k q * g3 (T z + q)) + a4 * (k q * g4 (T z + q))) :=
+    i3.add i4
+  rw [integral_add I12 I34, integral_add i1 i2, integral_add i3 i4, integral_const_mul,
+    integral_const_mul, integral_const_mul, integral_const_mul]
+  simp only [smul_eq_mul]
+  ring
+
+
+theorem dd_bil_expand (D : Phase →L[ℝ] (Phase →L[ℝ] ℝ)) (τ : ℝ) (a b : Phase) :
+    D (τ • a + b) (τ • a + b) = τ ^ 2 * D a a + τ * D a b + τ * D b a + D b b := by
+  simp [map_add, map_smul, smul_eq_mul]
+  ring
+
+theorem dd_bil_le (D : Phase →L[ℝ] (Phase →L[ℝ] ℝ)) (u v : Phase) :
+    |D u v| ≤ ‖D‖ * ‖u‖ * ‖v‖ := by
+  rw [← Real.norm_eq_abs]
+  calc ‖D u v‖ ≤ ‖D u‖ * ‖v‖ := (D u).le_opNorm v
+    _ ≤ ‖D‖ * ‖u‖ * ‖v‖ := by
+      have := D.le_opNorm u
+      have := norm_nonneg v
+      nlinarith [norm_nonneg u, norm_nonneg D]
+
+theorem dd_second_bound {G : Phase → ℝ} (hGS : PhaseSmooth G) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ w : Phase, ‖fderiv ℝ (fderiv ℝ G) w‖ ≤ C := by
+  obtain ⟨C, hC⟩ := hGS.2 2
+  refine ⟨max C 0, le_max_right _ _, fun w => ?_⟩
+  have h1 : ‖fderiv ℝ (fderiv ℝ G) w‖ = ‖iteratedFDeriv ℝ 2 G w‖ := by
+    rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
+  rw [h1]
+  exact (hC w).trans (le_max_left _ _)
+
+theorem dd_D2_cont {G : Phase → ℝ} (hGc : ContDiff ℝ (⊤ : ℕ∞) G) (u v : Phase) :
+    Continuous (fun w => fderiv ℝ (fderiv ℝ G) w u v) := by
+  have h2 : Continuous (fderiv ℝ (fderiv ℝ G)) :=
+    (hGc.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).continuous_fderiv (by simp)
+  exact (h2.clm_apply continuous_const).clm_apply continuous_const
+
+theorem dd_D2_bound {G : Phase → ℝ} (hGS : PhaseSmooth G) (u v : Phase) :
+    ∃ C : ℝ, ∀ w : Phase, |fderiv ℝ (fderiv ℝ G) w u v| ≤ C := by
+  obtain ⟨C, hC0, hC⟩ := dd_second_bound hGS
+  exact ⟨C * ‖u‖ * ‖v‖, fun w => (dd_bil_le _ u v).trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hC w) (norm_nonneg u)) (norm_nonneg v))⟩
+
+theorem dd_grad_bound {G : Phase → ℝ} (hGS : PhaseSmooth G) (ζ : Pos) :
+    ∃ C : ℝ, ∀ w : Phase, |fderiv ℝ G w (ContinuousLinearMap.inl ℝ Pos Pos ζ)| ≤ C := by
+  obtain ⟨C, hC⟩ := phaseSmooth_fderiv_bound hGS
+  refine ⟨C * ‖ContinuousLinearMap.inl ℝ Pos Pos ζ‖, fun w => ?_⟩
+  rw [← Real.norm_eq_abs]
+  exact ((fderiv ℝ G w).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hC w) (norm_nonneg _))
+
+theorem dd_grad_cont {G : Phase → ℝ} (hGc : ContDiff ℝ (⊤ : ℕ∞) G) (ζ : Pos) :
+    Continuous (fun w => fderiv ℝ G w (ContinuousLinearMap.inl ℝ Pos Pos ζ)) :=
+  (hGc.continuous_fderiv (by simp)).clm_apply continuous_const
+
+/-- Expansion of the Laplacian in `v` of `P_τ G` for `τ > 0`, as a sum of free Gaussian averages
+of fixed continuous functions (the shear contributes the powers of `τ`). -/
+theorem dd_lap_expand (I : Interaction) {G : Phase → ℝ} (hGc : ContDiff ℝ (⊤ : ℕ∞) G)
+    (hGS : PhaseSmooth G) {τ : ℝ} (hτ : 0 < τ) (z : Phase) :
+    Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2 =
+      ∑ i : Fin (Module.finrank ℝ Pos),
+        (τ ^ 2 * Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+            (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+            (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z
+          + τ * (Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+              (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+              (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z
+            + Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+              (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+              (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z)
+          + Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+              (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+              (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z) := by
+  have hσ : 0 < I.σ := I.σ_pos
+  rw [Pfree_laplacian_v hσ hτ hGS z.1 z.2]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  set b := stdOrthonormalBasis ℝ Pos i with hb
+  have hfun : (fun w => fderiv ℝ (fun w' => fderiv ℝ G w' (phaseShear τ
+        (ContinuousLinearMap.inr ℝ Pos Pos b))) w (phaseShear τ (ContinuousLinearMap.inr ℝ Pos Pos b)))
+      = fun w => τ ^ 2 * fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inl ℝ Pos Pos b)
+            (ContinuousLinearMap.inl ℝ Pos Pos b)
+          + τ * fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inl ℝ Pos Pos b)
+              (ContinuousLinearMap.inr ℝ Pos Pos b)
+          + τ * fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inr ℝ Pos Pos b)
+              (ContinuousLinearMap.inl ℝ Pos Pos b)
+          + 1 * fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inr ℝ Pos Pos b)
+              (ContinuousLinearMap.inr ℝ Pos Pos b) := by
+    funext w
+    rw [dd_shear_inr, dd_fderiv_apply_const hGc]
+    rw [dd_bil_expand]
+    ring
+  rw [hfun]
+  obtain ⟨Ca, hCa⟩ := dd_D2_bound hGS (ContinuousLinearMap.inl ℝ Pos Pos b)
+    (ContinuousLinearMap.inl ℝ Pos Pos b)
+  obtain ⟨Cc, hCc⟩ := dd_D2_bound hGS (ContinuousLinearMap.inl ℝ Pos Pos b)
+    (ContinuousLinearMap.inr ℝ Pos Pos b)
+  obtain ⟨Cc', hCc'⟩ := dd_D2_bound hGS (ContinuousLinearMap.inr ℝ Pos Pos b)
+    (ContinuousLinearMap.inl ℝ Pos Pos b)
+  obtain ⟨Cd, hCd⟩ := dd_D2_bound hGS (ContinuousLinearMap.inr ℝ Pos Pos b)
+    (ContinuousLinearMap.inr ℝ Pos Pos b)
+  have hsp := dd_phaseAvg_split4 (gam_integrable_gen hσ hτ) (phaseShear τ) (z.1, z.2)
+    (g1 := fun w => fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inl ℝ Pos Pos b)
+        (ContinuousLinearMap.inl ℝ Pos Pos b))
+    (g2 := fun w => fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inl ℝ Pos Pos b)
+        (ContinuousLinearMap.inr ℝ Pos Pos b))
+    (g3 := fun w => fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inr ℝ Pos Pos b)
+        (ContinuousLinearMap.inl ℝ Pos Pos b))
+    (g4 := fun w => fderiv ℝ (fderiv ℝ G) w (ContinuousLinearMap.inr ℝ Pos Pos b)
+        (ContinuousLinearMap.inr ℝ Pos Pos b))
+    (dd_D2_cont hGc _ _) (dd_D2_cont hGc _ _) (dd_D2_cont hGc _ _) (dd_D2_cont hGc _ _)
+    hCa hCc hCc' hCd (τ ^ 2) τ τ 1
+  simp only [Pfree_eq_phaseAvg I.σ_pos hτ, Prod.mk.eta]
+  rw [hsp]
+  ring
+
+
+/-- The finite sum of free averages appearing in the Laplacian expansion of `P_τ G`. -/
+noncomputable def dd_lapSum (I : Interaction) (G : Phase → ℝ) (τ : ℝ) (z : Phase) : ℝ :=
+  ∑ i : Fin (Module.finrank ℝ Pos),
+    (τ ^ 2 * Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+        (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+        (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z
+      + τ * (Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+          (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+          (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z
+        + Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+          (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+          (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z)
+      + Pfree I.σ τ (fun w => fderiv ℝ (fderiv ℝ G) w
+          (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+          (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))) z)
+
+theorem dd_contOn_sum {ι : Type} [DecidableEq ι] (s : Finset ι) (f : ι → ℝ → ℝ) (S : Set ℝ)
+    (h : ∀ i ∈ s, ContinuousOn (f i) S) : ContinuousOn (fun τ => ∑ i ∈ s, f i τ) S := by
+  induction s using Finset.induction_on with
+  | empty => simp only [Finset.sum_empty]; exact continuousOn_const
+  | insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact (h a (Finset.mem_insert_self a s)).add
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+theorem dd_Pfree_zero (g : Phase → ℝ) (σ : ℝ) (z : Phase) : Pfree σ 0 g z = g z := by
+  unfold Pfree; simp
+
+/-- Formula for the free generator of `P_τ G` for `τ > 0`. -/
+theorem dd_kap_formula (I : Interaction) {G : Phase → ℝ} (hGc : ContDiff ℝ (⊤ : ℕ∞) G)
+    (hGS : PhaseSmooth G) {τ : ℝ} (hτ : 0 < τ) (z : Phase) :
+    pdeOp I (fun _ => 0) (Pfree I.σ τ G) z
+      = Pfree I.σ τ (fun w => fderiv ℝ G w (ContinuousLinearMap.inl ℝ Pos Pos z.2)) z
+        + I.σ * dd_lapSum I G τ z := by
+  have hσ : 0 < I.σ := I.σ_pos
+  unfold pdeOp
+  simp only [inner_zero_left, zero_add]
+  rw [dd_inner_grad, Pfree_fderiv_x hσ hτ hGS z.1 z.2 z.2,
+    dd_lap_expand I hGc hGS hτ z]
+  simp only [dd_lapSum, Pfree_eq_phaseAvg hσ hτ, Prod.mk.eta, Finset.mul_sum, add_zero]
+
+/-- Formula for the free generator of `G` itself (the case `τ = 0`). -/
+theorem dd_kap_zero (I : Interaction) {G : Phase → ℝ} (hGc : ContDiff ℝ (⊤ : ℕ∞) G)
+    (z : Phase) :
+    pdeOp I (fun _ => 0) (Pfree I.σ 0 G) z
+      = Pfree I.σ 0 (fun w => fderiv ℝ G w (ContinuousLinearMap.inl ℝ Pos Pos z.2)) z
+        + I.σ * dd_lapSum I G 0 z := by
+  unfold pdeOp
+  simp only [inner_zero_left, zero_add, dd_Pfree_zero]
+  rw [dd_inner_grad, dd_fderiv_slice_x hGc, dd_lap_slice hGc z.1 z.2]
+  simp [dd_lapSum, dd_Pfree_zero, rightCompL_apply, Finset.mul_sum]
+
+/-- Continuity of the drift-diffusion of `P_τ G` in `τ ∈ [0, ∞)`, at a fixed point. -/
+theorem dd_kap_continuousOn (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G)
+    (z : Phase) :
+    ContinuousOn (fun τ => pdeOp I (fun _ => 0) (Pfree I.σ τ G) z) (Ici 0) := by
+  have hGc : ContDiff ℝ (⊤ : ℕ∞) G := hG.1
+  have hGS : PhaseSmooth G := phaseSmooth_of_test hG
+  have hσ : 0 < I.σ := I.σ_pos
+  have hPc : ∀ g : Phase → ℝ, Continuous g → (∃ C : ℝ, ∀ w, |g w| ≤ C) →
+      ContinuousOn (fun τ => Pfree I.σ τ g z) (Ici 0) := fun g hg hC' => by
+    obtain ⟨C, hC⟩ := hC'
+    exact (Pfree_time_continuous hσ hg hC z).1
+  have hlap : ContinuousOn (fun τ => dd_lapSum I G τ z) (Ici 0) := by
+    unfold dd_lapSum
+    refine dd_contOn_sum _ _ _ fun i _ => ?_
+    have hA := hPc _ (dd_D2_cont hGc (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+      (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i)))
+      (dd_D2_bound hGS _ _)
+    have hC := hPc _ (dd_D2_cont hGc (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+      (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i)))
+      (dd_D2_bound hGS _ _)
+    have hC' := hPc _ (dd_D2_cont hGc (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+      (ContinuousLinearMap.inl ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i)))
+      (dd_D2_bound hGS _ _)
+    have hD := hPc _ (dd_D2_cont hGc (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i))
+      (ContinuousLinearMap.inr ℝ Pos Pos (stdOrthonormalBasis ℝ Pos i)))
+      (dd_D2_bound hGS _ _)
+    exact (((continuousOn_id.pow 2).mul hA).add (continuousOn_id.mul (hC.add hC'))).add hD
+  have hE : ContinuousOn (fun τ => Pfree I.σ τ (fun w => fderiv ℝ G w
+      (ContinuousLinearMap.inl ℝ Pos Pos z.2)) z + I.σ * dd_lapSum I G τ z) (Ici 0) :=
+    (hPc _ (dd_grad_cont hGc z.2) (dd_grad_bound hGS z.2)).add (continuousOn_const.mul hlap)
+  refine hE.congr fun τ hτ => ?_
+  rcases (Set.mem_Ici.1 hτ).eq_or_lt with h0 | hpos
+  · subst h0; exact dd_kap_zero I hGc z
+  · exact dd_kap_formula I hGc hGS hpos z
+
+
+/-- The generator `κ` of the reversed flow `ψ_s = P_{t-s} G` at time `s`. -/
+noncomputable def dd_kapT (I : Interaction) (G : Phase → ℝ) (t s : ℝ) (z : Phase) : ℝ :=
+  pdeOp I (fun _ => 0) (Pfree I.σ (t - s) G) z
+
+/-- Clamped version of `dd_kapT` (so that it is jointly measurable on all of `ℝ × Phase`). -/
+noncomputable def dd_kapC (I : Interaction) (G : Phase → ℝ) (t s : ℝ) (z : Phase) : ℝ :=
+  dd_kapT I G t (max 0 (min s t)) z
+
+theorem dd_clamp_mem {t : ℝ} (ht0 : 0 ≤ t) (s : ℝ) : max 0 (min s t) ∈ Icc (0 : ℝ) t :=
+  ⟨le_max_left _ _, max_le ht0 (min_le_right _ _)⟩
+
+theorem dd_tau_mem {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (s : ℝ) :
+    t - max 0 (min s t) ∈ Icc (0 : ℝ) 1 := by
+  have hc := dd_clamp_mem ht0 s
+  exact ⟨by linarith [hc.2], by linarith [hc.1]⟩
+
+theorem dd_kapT_cont_on (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) (t : ℝ)
+    (z : Phase) : ContinuousOn (fun s => dd_kapT I G t s z) (Icc 0 t) :=
+  (dd_kap_continuousOn I hG z).comp (continuous_const.sub continuous_id).continuousOn
+    (fun s hs => sub_nonneg.2 hs.2)
+
+theorem dd_kapC_cont (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {t : ℝ}
+    (ht0 : 0 ≤ t) (z : Phase) : Continuous (fun s => dd_kapC I G t s z) :=
+  (dd_kapT_cont_on I hG t z).comp_continuous
+    (continuous_const.max (continuous_id.min continuous_const))
+    (fun s => dd_clamp_mem ht0 s)
+
+theorem dd_kapC_meas_z (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {t : ℝ}
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (s : ℝ) : Measurable (fun z => dd_kapC I G t s z) :=
+  dd_pdeOp_meas I (E := fun _ => (0 : Pos)) measurable_const
+    (Pfree_contDiff hG I.σ_pos (dd_tau_mem ht0 ht1 s))
+
+theorem dd_kapC_joint (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {t : ℝ}
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : Measurable (fun p : ℝ × Phase => dd_kapC I G t p.1 p.2) :=
+  measurable_uncurry_of_continuous_of_measurable (u := fun s z => dd_kapC I G t s z)
+    (fun z => dd_kapC_cont I hG ht0 z) (fun s => dd_kapC_meas_z I hG ht0 ht1 s)
+
+theorem dd_kapC_eq {t s : ℝ} (I : Interaction) (G : Phase → ℝ) (hs : s ∈ Icc (0 : ℝ) t) (z : Phase) :
+    dd_kapC I G t s z = dd_kapT I G t s z := by
+  unfold dd_kapC
+  rw [min_eq_left hs.2, max_eq_right hs.1]
+
+theorem dd_Pfree_bdd (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {τ : ℝ}
+    (hτ : τ ∈ Icc (0 : ℝ) 1) : ∃ C : ℝ, ∀ z, |Pfree I.σ τ G z| ≤ C := by
+  obtain ⟨C, c, hc, hb⟩ := pfree_gauss_bound I hG
+  refine ⟨|C|, fun z => ?_⟩
+  have h1 := hb τ hτ z
+  have hn1 := norm_nonneg (gradient (fun x => Pfree I.σ τ G (x, z.2)) z.1)
+  have hn2 := norm_nonneg (gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2)
+  have hn3 := abs_nonneg (Laplacian.laplacian (fun v => Pfree I.σ τ G (z.1, v)) z.2)
+  have h2 : |Pfree I.σ τ G z| ≤ C * Real.exp (-c * ‖z.2‖ ^ 2) := by linarith
+  have he : Real.exp (-c * ‖z.2‖ ^ 2) ≤ 1 := by
+    rw [Real.exp_le_one_iff]
+    nlinarith [mul_nonneg hc.le (sq_nonneg ‖z.2‖)]
+  calc |Pfree I.σ τ G z| ≤ C * Real.exp (-c * ‖z.2‖ ^ 2) := h2
+    _ ≤ |C| * 1 := mul_le_mul (le_abs_self C) he (Real.exp_nonneg _) (abs_nonneg C)
+    _ = |C| := mul_one _
+
+theorem dd_integrable_bdd {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
+    {φ : α → ℝ} (hm : Measurable φ) {C : ℝ} (hC : ∀ z, |φ z| ≤ C) : Integrable φ μ :=
+  (integrable_const C).mono' hm.aestronglyMeasurable
+    (ae_of_all _ fun z => by rw [Real.norm_eq_abs]; exact hC z)
+
+/-- Time derivative of `s ↦ P_{t-s} G (z)` for `s < t`. -/
+theorem dd_psi_hasDeriv (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {t s : ℝ}
+    (hs : s < t) (z : Phase) :
+    HasDerivAt (fun s => Pfree I.σ (t - s) G z) (-dd_kapT I G t s z) s := by
+  have hτ : 0 < t - s := sub_pos.2 hs
+  have h1 := pfree_hasDerivAt_time I (phaseSmooth_of_test hG) hτ z
+  have h2 : HasDerivAt (fun s : ℝ => t - s) (-1) s := by
+    simpa using (hasDerivAt_id s).const_sub t
+  have h3 := h1.comp s h2
+  have e : -dd_kapT I G t s z = pdeOp I (fun _ => 0) (Pfree I.σ (t - s) G) z * (-1) := by
+    unfold dd_kapT; ring
+  rw [e]
+  exact h3
+
+/-- Fundamental theorem of calculus for `s ↦ P_{t-s} G (z)`. -/
+theorem dd_psi_diff (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.geom G) {t a b : ℝ}
+    (ha : 0 ≤ a) (hab : a ≤ b) (hbt : b ≤ t) (z : Phase) :
+    Pfree I.σ (t - b) G z - Pfree I.σ (t - a) G z = -∫ s in a..b, dd_kapT I G t s z := by
+  obtain ⟨C0, hC0⟩ := phaseSmooth_bound (phaseSmooth_of_test hG)
+  have hcont := Pfree_time_continuous I.σ_pos hG.1.continuous
+    (C0 := C0) (fun w => by rw [← Real.norm_eq_abs]; exact hC0 w) z
+  have hfc : ContinuousOn (fun s => Pfree I.σ (t - s) G z) (Icc a b) :=
+    hcont.1.comp (continuous_const.sub continuous_id).continuousOn
+      (fun s hs => sub_nonneg.2 (hs.2.trans hbt))
+  have hderiv : ∀ x ∈ Ioo a b, HasDerivAt (fun s => Pfree I.σ (t - s) G z)
+      (-dd_kapT I G t x z) x := fun x hx => dd_psi_hasDeriv I hG (hx.2.trans_le hbt) z
+  have hint : IntervalIntegrable (fun s => -dd_kapT I G t s z) volume a b := by
+    refine ContinuousOn.intervalIntegrable ?_
+    rw [Set.uIcc_of_le hab]
+    exact ((dd_kapT_cont_on I hG t z).mono (Icc_subset_Icc ha hbt)).neg
+  have key := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hfc hderiv hint
+  rw [intervalIntegral.integral_neg] at key
+  linarith
+
 
 /-- **Dual Duhamel formula** (blueprint M1). Statement fixed by `harness/blueprint/lean/Limit.lean`. -/
 theorem dual_duhamel (I : Interaction) {T : ℝ} (hT : T ∈ Ioc (0 : ℝ) 1) {fIn : Phase → ℝ}

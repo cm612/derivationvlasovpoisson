@@ -116,3 +116,6 @@
 | LIMIT `dual_duhamel` | in progress | `Limit/DualDuhamel.lean` | **OPEN** (one `sorry`); not in the root module |
 | LIMIT `equation_part`, `prob_solution_is_B`; ENDGAME E1 `solution_data` | written | `Limit/{EquationPart,ProbIsB}.lean`, `Endgame/{SolutionUniform,SolutionData}.lean` | proofs complete **except** for the open input `dual_duhamel`; not in the root module |
 | LIMIT mesh argument | `fubini_interval_bounded`, `mesh_limit` (generic inputs of `dual_duhamel`) | `Limit/MeshLemma.lean` | PROVED, standard axioms, in the root module |
+| LIMIT endpoint `τ = 0` | `dd_inner_e_continuousOn` | `Limit/GradEndpoint.lean` | PROVED, standard axioms (root module: with `dual_duhamel`) |
+| ENDGAME interfaces, E5 | `iid_bound_part_of`: part (b) from `StopExistsStatement`, `LabelsBoundStatement`, `CompBlockStatement`, `SwitchCostStatement` | `Endgame/{Statements,IidBound}.lean` | PROVED up to `dual_duhamel` (through `solution_data`); `IidBound` not yet in the root module |
+| STOPS A3, files 1 and 2 | cut-offs, periodised test function | `Stops/{FirstDefs,FirstTest}.lean` | PROVED, standard axioms |

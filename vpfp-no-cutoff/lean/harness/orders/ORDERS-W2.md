@@ -101,3 +101,7 @@ You own `VPFPChaos/Endgame/{Likelihood,Close,Inner,Bias,Integrand,CalA,Block}.le
    The facts of E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`, `comp_entropy_path`, `comp_entropy_time`) are being proved by Team A in `Endgame/Comparison.lean`. Until they are on `main`, take the one you need as an explicit hypothesis with exactly the blueprint statement.
 * `VPFPChaos/Endgame/Setting.lean` is on `main`: groups E3–E5 are open.
 * 2026-12-23: `Endgame/Likelihood.lean` is checked and merged. The general form (any law with `klDiv ≤ E`) is a good choice. When you use it in `Y_second_moment`, derive there the blueprint statement for `CompSetting` from `comp_entropy_time` (name it `CompSetting.likelihood_transfer`). `Endgame/Setting.lean` is on `main`: go on with E3.
+
+## 2026-12-23, information (no change for you)
+
+The blueprint statements of the parts now have the constant `C` after `T` (DECISIONS C12), exactly so that your statements (`labels_bound`, `calA_bound`, `comp_block_tv`, `switch_cost`, with `T` a parameter) stay as they are. Their conclusions are available as propositions in `Endgame/Statements.lean` (`LabelsBoundStatement`, `CompBlockStatement`, `SwitchCostStatement`), and `iid_bound_part_of` in `Endgame/IidBound.lean` uses them. `solution_data` is on `main`. `Endgame/Comparison.lean` (`comp_eq_original`, `comp_exchangeable`, `comp_entropy_path`, `comp_entropy_time`) is being written by Team A: use its statements from the blueprint as hypotheses where you need them.

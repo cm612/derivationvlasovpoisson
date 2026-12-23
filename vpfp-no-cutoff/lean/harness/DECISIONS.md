@@ -41,6 +41,12 @@ They complete and, where they differ, replace `PLAN.md`.
   every noise path, which is false if `w 0 ≠ 0`: now `w 0 = 0 →`; (4) in the note, `ζ` is the earliest stop of section 3,
   not `ξ_N`: `OccupationPart` now asserts the existence of a time `ζ ≤ ξ_N` with the two bounds, and the pair distance is
   taken modulo the periods. The definitions and statements of `Setting/` are frozen: changes only by the orchestrator, recorded here.
+- **C12 (order of `T` and `C` in the blueprint of ENDGAME, 2026-12-23).** Blueprint change, not a change of a frozen statement. The parts
+  `iid_bound_part`, `path_bound_part`, `occupation_part` read now `∃ T_0 > 0, ∀ T ≤ T_0, ∃ C > 0, ∀ f_in, …` (before: one `C` for all
+  `T ≤ T_0`). Reason (found by the auditor): the constants of `labels_bound`, `calA_bound`, `comp_block_tv` depend on `T`, since `T` is a
+  parameter of `CompSetting`. The frozen `VPFPMainStatement`, `RepulsiveIIDBoundClaim`, `OccupationClaim` ask for `∃ T C` only, so the weaker
+  form is enough: `T` is the minimum of the thresholds, then `C` is chosen. The unused `C` of the qualitative parts is dropped. The statements
+  are in `Endgame/Statements.lean`.
 
 ## Proof
 
