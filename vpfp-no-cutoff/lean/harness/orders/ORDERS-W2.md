@@ -89,3 +89,13 @@ Then Part D `Infra/Convex`.
 ### 2026-12-23: group P complete
 
 `potential_on_Aset` is checked and merged. Go on with `Stops/Initial.lean` (group I), then `Endgame/KernelIntegrals.lean`, then Part D `RepulsiveChaos/Infra/Convex/*`.
+
+### 2026-12-23: Initial and KernelIntegrals merged; new Part C work, which has priority over Part D
+
+`Stops/Initial.lean` and `Endgame/KernelIntegrals.lean` are checked and merged, and so are your files in `RepulsiveChaos/Infra/Convex` (`Support`, `AtomicDual`, `AtomicMass`, `AtomicSupport`). Very good work. The manuscripts are done in order, so please come back to Part C now; leave Infra/Convex at its last commit.
+(For later: the proof files import `Infra/Convex.lean`, which contains the open statements; so the statements cannot refer to them. When you return, move the definitions to `Infra/Convex/Defs.lean`, imported by both.)
+You own `VPFPChaos/Endgame/{Likelihood,Close,Inner,Bias,Integrand,CalA,Block}.lean`. Statements: `harness/blueprint/lean/Endgame.lean`; proofs: `harness/blueprint/ENDGAME.md`, sections 4–7.
+
+1. Now, independent of the setting: `likelihood_transfer`.
+2. `VPFPChaos/Endgame/Setting.lean` (`CompSetting` and all definitions of E0–E2) is being written by Team A and will be on `main` soon. Then: E3 `initial_pair_close`, `pair_reach_bound`, `mAct_le_reach`, `labels_bound`, `inner_bound`, `bias_bound`; E4 `Y_second_moment`; E5 `integrand_bound`, `calA_bound`; then E6 `comp_block_tv`, `switch_cost`.
+   The facts of E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`, `comp_entropy_path`, `comp_entropy_time`) are being proved by Team A in `Endgame/Comparison.lean`. Until they are on `main`, take the one you need as an explicit hypothesis with exactly the blueprint statement.
