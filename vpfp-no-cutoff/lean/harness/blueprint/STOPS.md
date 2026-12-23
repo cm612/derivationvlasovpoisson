@@ -599,7 +599,7 @@ Proof: `dynkin_killed` (D8) for the frozen system (`StoppedSys`, `ζ = ζ_1`), k
 (Itô formula replaced by Dynkin: no martingale is needed); the same splitting `b = b⁰ + ext`, the same exchangeability (`k = 2 < N`), `c ≥ W_2 ≥ 0` and `ψ ≥ 0` as in `hier_weak_ineq`; the difference is that the left side is the
 *stopped* value, which is where the exit contributes. -/
 theorem hier_stopped_ineq (h2 : 2 ≤ D.N) (h3 : 3 ≤ D.N) {ψ : (Fin 2 → Phase) → ℝ} {K : ℝ} (hψ : IsC3b ψ K) (hψ0 : ∀ z, 0 ≤ ψ z) :
-    ∫ p in {p | ¬ Disc I.geom D.N D.A0 (D.Zr 0 p)}, Real.exp (-Aint I.ε D.A0 D.A D.M D.Cs I.geom D.Zr D.T p) *
+    ∫ p in {p | 0 < D.z1 p}, Real.exp (-Aint I.ε D.A0 D.A D.M D.Cs I.geom D.Zr D.T p) *
         ψ (Zk I.ε D.A0 D.A D.M I.geom D.Zr h2 D.T p) ∂D.P
       ≤ ∫ z, ψ z ∂(D.mu h2 0) + ∫ u in (0 : ℝ)..(D.T : ℝ),
         ((∫ z, (genK I.σ ψ z (intForce I D.N z) - Wk I.geom D.N 2 D.Cs z * ψ z) ∂(D.mu h2 u.toNNReal))
@@ -612,9 +612,12 @@ theorem hier_stopped_ineq (h2 : 2 ≤ D.N) (h3 : 3 ≤ D.N) {ψ : (Fin 2 → Pha
 
 
 *Proof.* As in `hier_weak_ineq` (glue `stoppedSys_of_regProcess` for the first two labels with `ζ = ζ_1`, `ρ = r_*/2`), but conclude with `dynkin_killed` (D8: `E[e^{-A_T}ψ(Z_{T∧ζ_1})] = Eψ(Z_0) + E∫_0^T1_{u<ζ_1}e^{-A_u}(𝓛ψ - cψ)(Z_u)du`) instead of `dynkin_marginal`, applied to the datum `ν|_{¬Disc}`
-(`ℱ_0`-measurable restriction; the restricted datum has `ζ_1 > 0` a.s. and its marginal at time `0` is exactly the retained `μ^{(2)}_0` of `D`, `muK_zero_le`; this is the paper's "Itô's formula on `{ζ > 0}`", and the restriction is *necessary*: the discarded mass `≤ CN^{-1/4}` is far larger than the target `d²`).
+(`ℱ_0`-measurable restriction; (corrected below: the restriction is to `{ζ_1 > 0}`) its marginal at time `0` is exactly the retained `μ^{(2)}_0` of `D`, `muK_zero_le`; this is the paper's "Itô's formula on `{ζ > 0}`", and the restriction is *necessary*: the discarded mass `≤ CN^{-1/4}` is far larger than the target `d²`).
 Then the same splitting `b = b⁰ + ext` (`b⁰ =` intForce, `ext = N^{-1}∑_{j>2}K̃(X_i - X_j)`), the same exchangeability for `j > 2` (`2 < N`; `nuH_exchangeable`), `c ≥ W_2` and `ψ ≥ 0`. The only difference with `hier_weak_ineq` is that the left side is the *stopped* value (the contribution of the exit is included) and that `1_{u<ζ_1}` appears only in the time integrals. ∎
 *Degenerate:* `N = 3` has `μ^{(3)}` the full measure and `(N-2)/N = 1/3`. The Lean statement is the pair case `k = 2` only; no general `k` is needed.
+
+**Correction (orchestrator, reported by the writer of group A).** The left side was over `{¬Disc}`. This is false in general: `ζ_1 = 0` also when the initial state is not discarded but is not good for another reason
+(initial speed `≥ M√L`, or the matching condition); there the left side contains `ψ(Z_0)` and `μ^{(2)}_0` gives no mass. The set is now `{0 < ζ_1}` (`ℱ_0`-measurable). The application is not affected: by `hit_sign` every hit has `ζ_1 > 0`.
 
 ### A2. `hit_sign`  (60-100 lines)
 
