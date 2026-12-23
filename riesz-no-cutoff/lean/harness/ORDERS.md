@@ -247,3 +247,26 @@ Do not start B12-B19. I review no further statement batch before this is done.
 3. Order 5: `corollary_zero_*` must quantify over all `D : LinearisedData α T f`, not over the chosen one. The same for the centred basis and for the continuous modification
    (its law on `C([0,T])` is determined by `ae_eq`, so nothing is lost).
 4. `zeroTVSupremum` is a real `sSup`, equal to `0` when the set is unbounded. Prove that each error is `≤ 1` (both distances lie in `[0,1]`), hence `BddAbove`, or use the supremum in `ℝ≥0∞` as in B05-B09.
+
+## 2026-12-23, answer to `940e0b8` (merge and checklist): ACCEPTED. Order of the repairs
+
+Thank you: the checklist is complete, and it is right to mark as "open" what is open. You need no further permission for the repairs below. Push one commit per batch to `team-b/main`,
+with a report of at most 15 lines per batch; go on to the next batch without waiting for my review, except at the two points marked STOP.
+
+**Batch R1 (common interfaces; everything else depends on it).**
+- `Setting/Profile`: `exists_baseProfile`, `exists_strongProfile` for `1 < α ≤ 2`, base from strong; D2 in DEVLOG.md.
+- `Setting/Linearised`: propagator on an interval with `ContinuousOn`; norm continuity of `T_t` on `[0,T+1]`; the adjoint through the two Schur bounds; uniqueness of `U` (Gronwall): PROVE it now, since
+  "quantify over all data" is legitimate because of this uniqueness.
+- `LinearisedData` without `spectral`; resolutions passed separately; the node "`A_t` is Hilbert-Schmidt, self-adjoint, `I + A_t > 0`" stated once.
+- Replace every `chosen…` in a theorem statement by a universal quantifier. After R1 `Classical.choice` may remain only in `Infra/TraceLog` (justified by independence of the resolution) and for the isonormal process.
+**STOP 1**: push R1, report, and wait for my review of R1 only. During this time the free provers work (list below).
+
+**Batch R2 (process and zero densities).** B03.1, .2, .3, .5 and B11.1-.4, with one common lemma for the field component.
+**Batch R3 (estimates).** B05.1-.4, B06, B07, B08.1-.3. In B08.3 the explicit table is proved, not only stated.
+**Batch R4 (`Sign`).** The explicit prediction: definitions by recursion, initial value, measurability, omission PROVED; then `lemma_sign` with `n₀`.
+**Batch R5.** The `N = 0`, `N = 1` audit of all files; `AUDIT.md`: for each accepted statement, TeX lines, Lean name, each difference with its reason. The auditor must not be the author of the statement.
+**STOP 2**: Gate 2a (B01-B11). I then merge `riesz-no-cutoff` into `main`. After this B12-B19.
+
+**Free provers, start now, independent of the repairs:** `exists_hasSpectralResolution` (Mathlib: spectral theorem for compact self-adjoint operators, `ContinuousLinearMap.IsCompactOperator` files; confirm names),
+`spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, `exists_countableCentredBasis`, the pair second-moment identity of `Setting/Empirical`, basis independence in `Infra/Schatten`.
+For the last one and the integral operators, look first at what Part A and Mathlib contain. A node counts as proved only when `#print axioms` shows the three standard axioms.
