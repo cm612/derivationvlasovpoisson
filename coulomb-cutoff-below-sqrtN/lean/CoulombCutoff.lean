@@ -427,6 +427,7 @@ public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.EntropyAux
 public import CoulombCutoff.Long.S1Intro.Remark2ii
 public import CoulombCutoff.Long.S1Intro.DataExamples
+public import CoulombCutoff.Long.S1Intro.DataCriterionAux
 public import CoulombCutoff.Long.S1Intro.DataCriterion
 public import CoulombCutoff.Long.S1Intro.Vacuum
 public import CoulombCutoff.Long.S1Intro.VacuumAux
