@@ -1,5 +1,8 @@
 # Dot P — Part F
 
+## 2026-12-23 — Section 6 checkpoint (full F1 continues)
+Read L5333–5901. 14 new dependency nodes FP1–FP14, F79–F89 audit, 68 exact scale comparisons (46 direct matches). check_f1_section6.py exits 0. Entirely new fine predictor: tensor-moment regularisation, bounded log-x from velocity score by invertible short-flow block, weighted forest for unbounded velocities, hatted guards uniform in offsets, density approximation without C⁸ flow, joint different-time Jacobian product bound, conditional signed restoration in nested matching classes. All intended scale checks passed; no main result counterexample. The proof requires explicit new inverse-density and multidimensional Jacobian interfaces, not any assumed independence of actual full predictors. Next §7 two restarts. D2c submitted 14e9cfc; review corrections have priority. No Lean statements for F.
+
 ## 2026-12-23 — Section 5 checkpoint (full F1 continues)
 Read L4171–5332. 17 new inventory nodes LG1–LG17, 16 audit items F63–F78, 240 additional exact exponent records (170 matched frozen script). Independent check_f1_section5.py exits 0.
 Key new proof obligations: weighted step error conditioned on future visits, near/far spatial covers with universal grid tests, central rare-edge coincidences with lag factor, one-impulse centred trapezoid defect, deterministic two-ended algebra with separate exceptional sets. These are not the one-ended Taylor layer of D; cannot assume any of them. The soft physical core remains in the impulse estimates while only rho force enters primitive. All intended numerical comparisons checked here passed. No new Lean declarations.
