@@ -20,3 +20,5 @@
 | `step_extrema_facts` | extrema over a step | `Step/Prices.lean` | PROVED (haikuC26), standard axioms |
 | `radial_groundstate_transform` | transformation with the ground state | `Long/ChordLength.lean` | PROVED (haikuC27), standard axioms |
 | X2, X3 (part) | support volume, limit of slope images, proximal map | `Infra/Convex/*.lean` | PROVED (dot W2) in `ConvexProof`, not yet connected with the interface |
+| A04 `outermost_test` | concentration of the outermost part | `Likelihood/Outer/A04.lean` | PROVED (dot W1), checked, standard axioms |
+| D8 (part) | the pressure entries are measurable and integrable | `Stress/Pressure/Meas.lean` | PROVED (dot P), checked |
