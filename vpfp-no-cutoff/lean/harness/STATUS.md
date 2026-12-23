@@ -42,3 +42,5 @@
 | Hierarchy G1, G2 | logistic bound, integral Gronwall lemma, descending comparison in `k` | `Hierarchy/Comparison.lean` | PROVED, standard axioms |
 | Limit G6 | semigroup law `S_{a+b} = S_a S_b` on integrable functions | `Limit/Semigroup.lean` | PROVED, standard axioms (no longer used after the simplification in LIMIT.md, section 6) |
 | Limit D (plan) | simplified plan without norm continuity in time, statements checked with Lean | `harness/blueprint/LIMIT.md` section 6 | plan |
+| HIERARCHY G2, D1, P3 | `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (with `SFinite` measures: correction of the blueprint) | `Hierarchy/YnormLemmas.lean` | PROVED, standard axioms |
+| HIERARCHY B1 | the regularised flow is antilipschitz in the start point; volumes of preimages, uniformly in the noise and in `t ≤ T` | `Infra/ODE/Antilip.lean` | PROVED, standard axioms |

@@ -11,6 +11,7 @@ public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Hierarchy.Scales
 public import VPFPChaos.Hierarchy.Weight
+public import VPFPChaos.Hierarchy.YnormLemmas
 public import VPFPChaos.Infra.Dynkin.Formula
 public import VPFPChaos.Infra.Dynkin.FormulaBase
 public import VPFPChaos.Infra.Dynkin.FormulaDyn
@@ -47,6 +48,7 @@ public import VPFPChaos.Infra.Matching.ExpMoment
 public import VPFPChaos.Infra.Matching.Partition
 public import VPFPChaos.Infra.Matching.PartitionMean
 public import VPFPChaos.Infra.Matching.SignComparison
+public import VPFPChaos.Infra.ODE.Antilip
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.Field
 public import VPFPChaos.Infra.ODE.LocalExistence
