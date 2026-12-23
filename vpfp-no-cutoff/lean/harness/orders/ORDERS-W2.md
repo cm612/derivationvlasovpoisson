@@ -99,3 +99,4 @@ You own `VPFPChaos/Endgame/{Likelihood,Close,Inner,Bias,Integrand,CalA,Block}.le
 1. Now, independent of the setting: `likelihood_transfer`.
 2. `VPFPChaos/Endgame/Setting.lean` (`CompSetting` and all definitions of E0–E2) is being written by Team A and will be on `main` soon. Then: E3 `initial_pair_close`, `pair_reach_bound`, `mAct_le_reach`, `labels_bound`, `inner_bound`, `bias_bound`; E4 `Y_second_moment`; E5 `integrand_bound`, `calA_bound`; then E6 `comp_block_tv`, `switch_cost`.
    The facts of E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`, `comp_entropy_path`, `comp_entropy_time`) are being proved by Team A in `Endgame/Comparison.lean`. Until they are on `main`, take the one you need as an explicit hypothesis with exactly the blueprint statement.
+* `VPFPChaos/Endgame/Setting.lean` is on `main`: groups E3–E5 are open.

@@ -230,7 +230,7 @@ structure IsGoodStop (I : Interaction) (T : ℝ≥0) (N : ℕ) (fIn : Phase → 
     Good I.ε I.geom N c.M c.A 0 (solOf I h t)
   dual : DualBound I N fIn W T c ζ
   flux : FluxBound I N fIn W T c ζ
-  dynkin : DynkinPair I N fIn W T ζ
+  dynkin : ∀ T' : ℝ≥0, T' ≤ T → DynkinPair I N fIn W T' ζ
 ```
 
 ```lean
@@ -1146,3 +1146,7 @@ Mathlib: `klDiv_map_le`, `Real.smoothTransition`, `gradient`, `Laplacian.laplaci
 ## Correction (found by dot W2)
 
 `force_decomposition` needs `0 < D` and `0 ≤ b` (the values of `K` on the lattice are free in the structure `Interaction`), and a bound for the column sums of `K_D`: from the row sums if `K` is odd off the periods, which must be proved for the torus.
+
+## Correction (found by the writer of `Endgame/Setting.lean`)
+
+In `IsGoodStop` the field `dynkin` is now `∀ T' ≤ T, DynkinPair I N fIn W T' ζ`. The right side of `DynkinPair` contains `∫_0^T`, so the statement at `T` does not give the one at `T' < T`, and `IsGoodStop.mono` was not provable. `stop_exists` has to deliver the formula for every horizon `T' ≤ T` (the stop does not depend on the horizon, and `hier_stopped_ineq` holds for each). No change with respect to the paper.
