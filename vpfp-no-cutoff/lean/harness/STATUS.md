@@ -59,3 +59,4 @@
 | HIERARCHY B2 | `isRegProcess_eq_regSol`, `muK_density` (bounded density with compact support, uniformly in `t ≤ T`), `muK_measurable_coe`; added `IsWienerMeasure W`, `0 ≤ Cs`, s-finite `ν` | `Hierarchy/Density.lean` | PROVED, standard axioms |
 | ENDGAME E-N (part) | occupation test function `occPsi`, `OccStar` (statement), sign, support and smoothness; **open:** the three weighted bounds and `occStar_holds` (dot W2) | `Occupation/Profile.lean` | PROVED, standard axioms |
 | LIMIT D3 | `linear_exists_unique`: the linear Duhamel equation with a bounded field has a unique solution bounded in `B` (uniqueness without continuity in time, so in a larger class than in the paper) | `Limit/Linear.lean` | PROVED, standard axioms |
+| HIERARCHY D1 | `muK_zero_le`, `nuH_exchangeable`, `nuH_frame_relabel` (frame centred at any label) | `Hierarchy/InitMarg.lean` | PROVED, standard axioms |

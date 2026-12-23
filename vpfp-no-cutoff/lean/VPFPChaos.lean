@@ -16,6 +16,7 @@ public import VPFPChaos.Hierarchy.Flux
 public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.FrameShift
+public import VPFPChaos.Hierarchy.InitMarg
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
