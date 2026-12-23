@@ -42,3 +42,28 @@
 | Hierarchy G1, G2 | logistic bound, integral Gronwall lemma, descending comparison in `k` | `Hierarchy/Comparison.lean` | PROVED, standard axioms |
 | Limit G6 | semigroup law `S_{a+b} = S_a S_b` on integrable functions | `Limit/Semigroup.lean` | PROVED, standard axioms (no longer used after the simplification in LIMIT.md, section 6) |
 | Limit D (plan) | simplified plan without norm continuity in time, statements checked with Lean | `harness/blueprint/LIMIT.md` section 6 | plan |
+| HIERARCHY G2, D1, P3 | `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (with `SFinite` measures: correction of the blueprint) | `Hierarchy/YnormLemmas.lean` | PROVED, standard axioms |
+| HIERARCHY B1 | the regularised flow is antilipschitz in the start point; volumes of preimages, uniformly in the noise and in `t ≤ T` | `Infra/ODE/Antilip.lean` | PROVED, standard axioms |
+| HIERARCHY S3-S5 | the stop `ζ_1` (stopping time), the clock rate, the laws `nuH`, `muK`, and the first `k` particles as a stopped system; `ζ_1 = 0` also if `|B_0| > 1` (null event) | `Hierarchy/Stop.lean` | PROVED, standard axioms; `frame_shift` separate |
+| HIERARCHY S5 | `frame_shift`: the process of the transformed data is the shifted process (added hypothesis `RegKernel`) | `Hierarchy/FrameShift.lean` | PROVED, standard axioms |
+| HIERARCHY E2 (1) | `Fdel_eq`: the mollified weak inequality as an explicit expression with the commutator; uniform bounds and measurability | `Hierarchy/EnergyMollId.lean` | PROVED, standard axioms |
+| FORWARD F0 | definitions of the regularised flow, reversed noise, killed semigroup (dot W1) | `Forward/Defs.lean` | done |
+| ENDGAME E5 (part) | `gronwall_source`, `exponents` (dot W2) | `Endgame/Arith.lean` | PROVED, standard axioms |
+| ENDGAME E4 (part) | `deleted_columns` (dot W2) | `Endgame/Columns.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (top) | `hier_weak_ineq_top` (weak inequality for `k = N`; added `2 ≤ N`, `0 ≤ M`) | `Hierarchy/WeakTop.lean` | PROVED, standard axioms |
+| Limit D1 | the Duhamel map: measurability, periodicity, `duhamel_estimate` and the bounds for differences of solutions | `Limit/Duhamel.lean` | PROVED, standard axioms |
+| FORWARD F-C | `wiener_rev`: time reversal preserves the Wiener measure (dot W1) | `Forward/WienerRev.lean` | PROVED, standard axioms |
+| ENDGAME E4 (part) | definitions of the centred force and of the thinning; `force_decomposition` with `0 < D`, `0 ≤ b` and the column bound as a hypothesis. **Debt:** `K` odd off the periods on the torus, needed for the column bound (dot W2) | `Endgame/DefsForce.lean`, `Endgame/Columns.lean` | PROVED, standard axioms |
+| ENDGAME E6 (part) | `transfer_small`, `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` (dot W2) | `Endgame/Transfer.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (exchange) | relabelling: `Zr_permS_ae`, invariance of `ζ_1` and of the clock, `integral_exch_swap`, `integral_muK_succ_eq` | `Hierarchy/Exchange.lean` | PROVED, standard axioms |
+| HIERARCHY B2 | `isRegProcess_eq_regSol`, `muK_density` (bounded density with compact support, uniformly in `t ≤ T`), `muK_measurable_coe`; added `IsWienerMeasure W`, `0 ≤ Cs`, s-finite `ν` | `Hierarchy/Density.lean` | PROVED, standard axioms |
+| ENDGAME E-N (part) | occupation test function `occPsi`, `OccStar` (statement), sign, support and smoothness; **open:** the three weighted bounds and `occStar_holds` (dot W2) | `Occupation/Profile.lean` | PROVED, standard axioms |
+| LIMIT D3 | `linear_exists_unique`: the linear Duhamel equation with a bounded field has a unique solution bounded in `B` (uniqueness without continuity in time, so in a larger class than in the paper) | `Limit/Linear.lean` | PROVED, standard axioms |
+| HIERARCHY D1 | `muK_zero_le`, `nuH_exchangeable`, `nuH_frame_relabel` (frame centred at any label) | `Hierarchy/InitMarg.lean` | PROVED, standard axioms |
+| FORWARD F-I | `weak_timedep`: weak forward equation for time-dependent tests (dot W1) | `Forward/WeakTime.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (`k < N`) | `hier_weak_ineq`: weak form of the hierarchy for `k < N`, with `2 ≤ N`, `0 ≤ M` | `Hierarchy/WeakHier.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | pair energy and weight at time `0` on the retained set, whole space | `Hierarchy/InitialY.lean` | PROVED, standard axioms |
+| LIMIT D4, D5 | `nonlinear_exists` (time depending only on the interaction and the size of the data), `nonlinear_unique_B` | `Limit/Nonlinear.lean` | PROVED, standard axioms |
+| HIERARCHY E2 | `energy_moll`: energy inequality for the mollified density (local `maxHeartbeats 4000000` for one lemma) | `Hierarchy/EnergyMollAux.lean`, `Hierarchy/EnergyMoll.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | `Ynorm_le_of_le_smul`, `pi_map_castLE`, `initMarg_le`, `theta_law_le`: density of the initial marginals `≤ S^k`, `S` independent of `N, k, ρ_0` | `Hierarchy/InitialDens.lean` | PROVED, standard axioms |
+| ENDGAME E-F | `iid_Q_bound`, `Vfun_bounded` (dot W2; local `maxHeartbeats 900000` for one lemma) | `Endgame/IidQ.lean` | PROVED, standard axioms |

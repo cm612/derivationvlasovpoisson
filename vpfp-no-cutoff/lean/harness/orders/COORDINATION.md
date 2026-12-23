@@ -46,3 +46,8 @@ Do not edit the root file `VPFPChaos.lean` (Team A adds the imports at the merge
 
 * `lean/Limit.lean`: section 6 of `LIMIT.md` (file `LimitD.lean`) replaces D2, R3 and the field `cont` of `BSolution`.
 * `lean/Hierarchy.lean`: `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` need `SFinite` measures (end of `HIERARCHY.md`).
+
+## Warning: `+` after an integral
+
+`∫ z, A z + C` means `∫ z, (A z + C)`. Two statements of our blueprint were wrong for this reason (`energy_moll`, `energy_inequality`; corrected). Write `(∫ z, A z) + C`; with an explicit measure, `∫ z, A z ∂μ + C` is safe.
+`harness/scripts/scan_integrals.lean.txt` finds such statements. The libraries of Parts A and C and all blueprints of Part C have been checked with it.

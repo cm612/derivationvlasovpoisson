@@ -1,0 +1,90 @@
+# dot W2 report
+
+## 2026-12-23 — proof commits 0ff6683, b7fd595
+
+- **PROVED** `Occupation/Profile.lean`: the exact profile and `OccStar`
+  predicate, `occ_qy_nonneg_mul_le`, `occCut_eq_one`, `occCut_eq_zero`,
+  `occPsi_nonneg`, `occPsi_eq_zero`, and `occPsi_contDiffOn`.
+  **OPEN**: the three weighted bounds and `occStar_holds`.
+- **PROVED** corrected `Endgame/Columns.lean`: `force_decomposition`
+  with the approved `0 < D`, `0 ≤ b`, and explicit column bound.
+  **OPEN**: discharge that column input in the application. For general
+  torus parity, `g(x)-g(-x)` is already smooth on the small ball: it
+  equals the difference of the smooth remainders, including at zero.
+  Periodicity transports this to lattice points. Coordinate cube
+  integration of the divergence of `u ∇u`, then periodic face
+  cancellation, gives rigidity. This still needs coordinate transport,
+  derivative/Laplacian and cube-integration infrastructure beyond the
+  short proof budget; use the approved explicit column input meanwhile.
+- Both files: every audited `#print axioms` returned
+  `[propext, Classical.choice, Quot.sound]`; no raised heartbeats.
+
+## 2026-12-23 — proof commits bce2da2, 6c12eaa
+
+- **PROVED** `Endgame/DefsForce.lean`: all twelve exact definitions
+  (`PosLaw`, `KD`, `KbD`, `hD`, `Yvec`, `assignLaw`, `thinLaw`,
+  `Mmat`, `Mone`, `GoodM`, `Vfun`, `QiP`). The previous missing-input
+  note is superseded by the updated W2 orders and this file.
+- **PROVED** `Endgame/Transfer.lean`: `transfer_small`,
+  `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` and
+  `blockAvg`, unchanged. For data processing use a single measurable
+  representative with respect to the sum of the two product laws.
+  In the variance proof use the centered product as one bounded
+  two-block test. Both files: every named `#print axioms` returned
+  `[propext, Classical.choice, Quot.sound]`; no raised heartbeats.
+
+## 2026-12-23 — proof commit 2545bdc
+
+- **PROVED** `VPFPChaos/Endgame/Columns.lean`: `deleted_columns`.
+  `#print axioms`: `[propext, Classical.choice, Quot.sound]`. Exact
+  statement; proof applies the row bound before exchanging the finite
+  sums and applying the column bound. No raised heartbeat limit.
+- **OPEN / STATEMENT_ISSUE**: `force_decomposition`; see below.
+
+## 2026-12-23 — proof commit 173dacd
+
+- **PROVED** `VPFPChaos/Endgame/Arith.lean`: `gronwall_source`,
+  `exponents` (and exact blueprint definitions `bR`, `d0`).
+  `#print axioms` for all four: `[propext, Classical.choice, Quot.sound]`.
+  No statement or paper conclusion changed. Instead of an a.e. integrating
+  factor, the proof uses the existing integral Gronwall lemma on
+  `C1 * R + ∫₀ᵗ C1 * u`, with a bounded continuous extension in time.
+  No raised heartbeat limit.
+
+## 2026-12-23 — preflight against main 49f882e
+
+- **OPEN / STATEMENT_ISSUE — `force_decomposition` (E4).** The given
+  statement permits `b < 0` and `D = 0`. Then it allows lattice
+  coincidences on active rows and `KD = K` on the lattice. In the torus
+  `Interaction`, the lattice values of `K` are completely unrestricted.
+  Fix the off-lattice data of a periodic Coulomb interaction, take a unit
+  vector `e`, and set the lattice values `K(n e₁) = n e` and
+  `K(-n e₁) = 0` for integers `n ≥ 1`, with `K(0) = 0`.
+  For each `N ≥ 2`, put `N-1` active labels at `0` and the one
+  deleted label at `-N e₁`. Take `b = -1`, `D = 0`,
+  `E = h = 0`, `A1 = 1` and `Bb = Bh = 0`.
+  All row sums are at most one; the inner term and `Yvec` are zero.
+  The left hand side is `N-1`; the right hand side is `C`.
+  Recommendation: require `0 ≤ b` or `0 < D` to remove this
+  counterexample, and make available the intended column bound for the
+  truncated kernel, either explicitly or using the evenness of the
+  periodic potential off the lattice. No statement changed.
+- **OPEN — shared inputs.** On this main snapshot, `KD`, `KbD`
+  (E3) and `PosLaw` (E0) appear only in the blueprint.
+  Recommendation: Team A publish their exact definitions for W2 to
+  import. Until then W2 will not duplicate them or define alternatives;
+  the affected items are the kernel-dependent E4 definitions,
+  `iid_Q_bound`, `Vfun_bounded`, `thin_inequality`, and `thin_exp_bound`.
+- **OPEN — torus existence route (before proofs).** Choose the
+  periodised radial cutoff `g₀ = ε c χ(r)/r` with support radius
+  smaller than half a period. Its smooth off-lattice Laplacian is the
+  periodisation of `ε c χ''(r)/r`, which is zero near the lattice.
+  In polar coordinates the integral of this smooth part over the cell
+  is `4π ε c ∫ r χ''(r) dr = 4π ε c`. For the smooth mean-zero
+  remainder source `F = 4π ε c - Δg₀` off the lattice, divide each
+  nonzero Fourier mode by `-4π² |k|²`; repeated periodic integration
+  by parts gives summability with every derivative. Add the real part
+  of the resulting smooth periodic function to `g₀`, subtract the
+  cell mean, and set `K = -∇g` away from the lattice.
+  Recommendation: this cutoff/Fourier route rather than Ewald, to
+  avoid formalising small-time heat-kernel estimates at the lattice.

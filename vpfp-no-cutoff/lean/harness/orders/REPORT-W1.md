@@ -1,0 +1,101 @@
+# W1 report — Part C, forward equation
+
+## 2026-12-23 — dot W1: time-dependent weak formulation (this commit; base main 51b4150)
+
+**PROVED:** `VPFPChaos/Forward/WeakTime.lean`, `VPFPChaos.weak_timedep`.
+The blueprint statement is unchanged, including its uniform spatial support
+and collision separation hypotheses. No additional assumptions, no sorry,
+no heartbeat override. Verify spatial periodicity of the generator and its
+vanishing near collisions; use uniform compact-domain continuity and clipped
+periodic tests to deduce joint continuity of the integrals against the
+narrowly continuous probability. Differentiate directly: a uniform Taylor
+remainder from the time derivative controls the moving-test term in little-o
+form; the frozen-test term follows from the given weak equation. FTC gives the
+same identity as the blueprint mesh proof. The degenerate T=0 case is explicit.
+
+Direct Lean check succeeded; canonical build passed (6710 jobs).
+```
+'VPFPChaos.weak_timedep' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A has checked and merged Wiener reversal (4f7f4d8). The whole-library
+setup build had progressed to 7077/7125 when the cloud execution session
+disconnected; this is not a source failure. Targeted dependencies and the
+assigned file were separately built and verified. Resume the full setup
+after the next independent proof batch.
+
+**OPEN:** next `mollify_backward` (item 4).
+
+## 2026-12-23 — dot W1: Wiener reversal (this commit; base main d28d6b6)
+
+**PROVED:** `VPFPChaos/Forward/WienerRev.lean`, `VPFPChaos.wiener_rev`.
+The given statement is unchanged. Prove that each reversed scalar process
+is Gaussian by finite linear combinations and compute covariance using
+`min(max r s,max r t)=max r s` and truncated subtraction. Equality of
+finite-dimensional distributions, independence across coordinates and
+the fact that the coordinate evaluations generate the path Borel
+sigma algebra give invariance of the one-particle measure. The finite
+product map gives the stated N-particle result, including N=0. All
+maps are measurable; no stochastic integral or new axioms.
+Direct Lean check and canonical build succeeded (6688 jobs).
+
+```
+'VPFPChaos.wiener_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A accepted F0 and confirmed the F3 correction in d28d6b6.
+The additional periodicity audit: `Pk_props` asserts no periodicity
+conclusion, so no hypothesis needed for its stated bounds/continuity;
+a separate periodicity lemma will require periodic η and ψ for assembly.
+`mollify_backward` already assumes periodic η and every U_r, hence ψ
+by the identity at zero. `Pk_small_off` uses only pointwise support
+and killing bounds in periodic exhaustion sets, so requires no
+periodicity of η or ψ. Recommendation: keep these three given statements;
+add the periodicity auxiliary lemma at the semigroup step.
+
+**OPEN:** next `weak_timedep` (item 3).
+
+## 2026-12-23 — dot W1: forward definitions (this commit; base main 5ee725f)
+
+**PROVED (definitions):** `VPFPChaos/Forward/Defs.lean`: `Phi`, `flipV`,
+`revNoise`, `Pk`, `genReg`, `genAdj`, `Kcl`, `Kop`.
+F0 exactly, using the existing `VPFPChaos.Dynkin.genK`, `regSol` and
+`forceReg`; no duplicate library definitions or scratch imports.
+The public namespace is `VPFPChaos`, not `Blueprint`. No change to the
+mathematical definitions or to the given statements.
+
+Lean/Mathlib v4.37.0, direct check and build succeeded (6684 jobs, no
+Mathlib rebuild). `#print axioms` for all eight:
+
+```
+'VPFPChaos.Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.flipV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.revNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kcl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kop' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** item 2 `wiener_rev` is next; remaining F1–F11 not yet verified.
+
+**STATEMENT_ISSUE (F3 / future item 8, `duality`):** the statement lacks
+periodicity of the killing function `η` in the torus case. This is not
+just a missing proof input. For N=1 (zero force), r=1, choose
+`η(x,v)=1_{x_1≥1}` on the lifted configuration, `χ=1` and `ψ` the
+indicator of a velocity box of volume one with first component in
+[H,H+1]. Both test functions are periodic and meet the stated bounds.
+Choose M so that the probability of `sup_{s≤1}|c w(s)|≤M` exceeds 3/4.
+For each fixed noise, change the left initial velocity to the final
+velocity u (a translation); on that event the lifted forward position
+satisfies `X_s^1 ≥ s(H-2M)` for x in the unit cell. If H>2M+2, for at
+least half the time the killing equals one. The left side is at most
+1/4 + exp(-j/2). On the right the reversed path starts at position in
+the cell and velocity -u; on the same bounded-noise event its first
+position never exceeds 1, so the right side is at least 3/4. For large
+j these contradict the stated identity. Recommendation: add
+`hηp : IsPeriodicConfig I.geom N η` to the blueprint F3 statement
+(as already required by F4). The paper's killing is periodic, so this
+does not alter its intended argument. No given statement edited;
+continue independent items.

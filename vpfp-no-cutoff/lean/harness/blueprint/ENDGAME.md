@@ -1142,3 +1142,7 @@ theorem all_frozen (hang : AngularStatement) (hocc : OccStar) :
 
 Confirmed in the scratch file (compiled): `Samp, filt, IsStopTime, Pr` (DYNKIN), `IsProg, girsanov_klDiv, driftEnergy, compPaths` (GIRSANOV), `dper, kconv, onePath_marginals_weak` (LIMIT), `Good, Dd, rStarE, wk, LpW` (HIERARCHY), `shift, Aset, solAt, ExitData, stop_in_original_variables` (STOPS), `exp_moment_bound, schur_test, sign_comparison, gibbs_le, transfer_le, tvDist_le_sqrt_klDiv, klDiv_marginal_mul_le, angPhi, pairOp, jb` (project).
 Mathlib: `klDiv_map_le`, `Real.smoothTransition`, `gradient`, `Laplacian.laplacian`, `Measure.pi`, `iteratedFDeriv`.
+
+## Correction (found by dot W2)
+
+`force_decomposition` needs `0 < D` and `0 ≤ b` (the values of `K` on the lattice are free in the structure `Interaction`), and a bound for the column sums of `K_D`: from the row sums if `K` is odd off the periods, which must be proved for the torus.

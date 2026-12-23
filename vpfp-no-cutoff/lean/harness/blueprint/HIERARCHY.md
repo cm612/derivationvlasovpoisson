@@ -539,12 +539,12 @@ theorem energy_inequality (σ : ℝ) (hσ : 0 < σ) (b : (Fin k → Phase) → F
     (hJp : ∀ i, ∃ CJ : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∫⁻ z, (‖J t i z‖₊ : ℝ≥0∞) ^ (256 : ℝ) ≤ ENNReal.ofReal CJ)
     (HI : ∀ ψ : (Fin k → Phase) → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → (∀ z, 0 ≤ ψ z) →
       ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
-        ∫ z, ψ z * g t z ≤ ∫ z, ψ z * g s z
+        ∫ z, ψ z * g t z ≤ (∫ z, ψ z * g s z)
           + ∫ u in s..t, ((∫ z, (genK σ ψ z (b z) - Wf z * ψ z) * g u z)
             + ∑ i : Fin k, ∫ z, inner ℝ (J u i z)
                 (gradient (fun v => ψ (Function.update z i ((z i).1, v))) (z i).2))) :
     ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
-      ∫ z, g t z ^ (256 : ℕ) * w t z ≤ ∫ z, g s z ^ (256 : ℕ) * w s z
+      ∫ z, g t z ^ (256 : ℕ) * w t z ≤ (∫ z, g s z ^ (256 : ℕ) * w s z)
         + ∫ u in s..t, ((∫ z, g u z ^ (256 : ℕ) * w u z *
             ((fderiv ℝ (fun r : ℝ => w r z) u 1 + (∑ i : Fin k,
                 (inner ℝ (z i).2 (gradient (fun x => w u (Function.update z i (x, (z i).2))) (z i).1)
@@ -910,3 +910,20 @@ Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's 
 ## Correction to `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (orchestrator)
 
 All measures are assumed `SFinite` (in `Ynorm_iSup_le`: each `μs n` and the limit `μ`). `Measure.rnDeriv` is the density only if a Lebesgue decomposition exists; otherwise it is `0` by default and `dual_estimate` is false. All measures in the application are finite.
+
+## Correction to the definition of `ζ_1` (orchestrator)
+
+`zeta1 p = 0` also if `1 < ‖B0eff G B_0‖`, not only on `Disc`. Reason: before `ζ_1` the set `Good` bounds only `V - B_0`, whereas `StoppedSys.v_bdd` asks for a bound of `V` for *all* marks. The added event is null for `nuH` (`B_0` in the open unit ball), so `muK` and all exit probabilities are unchanged.
+Bound before `ζ_1`: `‖V_i‖ ≤ M√L + 1`. In STOPS, `exit_decomposition` holds a.e.; at time `0` the new event is a null set.
+
+## Shorter proof of I1 `initial_Y_bound` (orchestrator; replaces the text of I1; statements in `harness/blueprint/lean/InitY.lean`)
+
+No Minkowski inequality and no explicit density. If `μ ≤ S dz` then `g = dμ/dz ≤ S`, so `∫ g^p w dz ≤ S^{p-1} ∫ g w dz = S^{p-1} ∫ w dμ`. It remains to bound the density of the initial marginal by `S^k` and to bound `∫ w_k dμ` by `C^k`.
+1. `Ynorm_le_of_le_smul`: the interpolation above (`p - 1 = 255`).
+2. `pi_map_castLE`: the first `k` factors of a product of `N` equal probability measures.
+3. `initMarg_le`: drop the retained set and the ball `B_{ρ_0}` (both only lower the measure). `θ` on the first `k` particles depends only on `z_1,…,z_k,Y,B_0`, and the centre is label `0 < k`; so the marginal is `≤` the law of `θ_k` under `μ_1^{⊗k} ⊗ unif ⊗ unif`.
+4. `theta_law_le`. Torus: `θ = id`, `μ_1^{⊗k} ≤ Λ^k dz`, `unif` has mass `1`. `ℝ³`: for `φ ≥ 0`, `∫ φ dlaw = |B_1|^{-2} ∫ μ_1(dz_1) ∫_{B×B} dY dB_0 ∫ ∏_{i≥2} μ_1(dz_i) φ((Y, v_1+B_0), (x_i-x_1+Y, v_i+B_0)_i)`; bound `μ_1(dz_i) ≤ Λ dz_i` for `i ≥ 2`,
+   translate `z_i` for fixed `(z_1,Y,B_0)`, drop the restriction to the balls, translate `B_0`; there remains `|B_1|^{-2} Λ^{k-1} ∫ φ dz · μ_1(1)`. Take `S = max(1, Λ, |B_1|^{-2})`, so that `|B_1|^{-2}Λ^{k-1} ≤ S^k`.
+5. `pair_g_sum`: `ℝ³` is `pair_g_sum_whole` (proved). Torus: `|g(x)| ≤ c/dist(x,ℤ³) + C_g` (`g_singular` near the lattice, `g_smooth`, periodicity and compactness of the cell away from it), then the same sum.
+6. `initMarg_weight`: on the retained set `w_k ≤ Ω e^{l0 ∑|v_i|²} e^{l0 C k}` (`wk_zero_le_whole` is proved; same for the torus), `|v_i + B_0|² ≤ 2|v_i|² + 2`; `Ω ≤ e^{√2}` on `ℝ³` (`|Y| ≤ 1`) and `Ω ≤ e^{2k}` on the torus (`f_in = 0` off the cell, so the positions are in the cell a.e.).
+   The integral factorises over particles: `(e^{…} ∫ e^{2 l0 |v|²} f_in)^k ≤ C^k`, as `2 l0 < α`. `l0 < α/4` bounds all constants independently of `l0`.
