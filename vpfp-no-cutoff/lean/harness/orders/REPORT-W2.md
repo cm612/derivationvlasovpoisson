@@ -1,5 +1,11 @@
 # dot W2 report
 
+## 2026-12-23 — `da613db` — E3 reach and label count
+
+- **PROVED**, `Endgame/Close.lean`: `pair_reach_bound`, `mAct_le_reach`, and `labels_bound`. Exact blueprint conclusions; no additional assumptions. Axiom audit for all three: `[propext, Classical.choice, Quot.sound]`. No heartbeat override.
+- A full radial shell crossing costs at least (b) in time-integrated relative speed, from the position increment and the Lipschitz distance to the periods. The crossing endpoint may equal the global stop, and is omitted in the integral. Tonelli, the shell dual bound, and Markov give the dynamic contribution. Compactness gives attainment of each finite cutoff time; for the expectation, a countable dense time set and rational slack establish measurability of the closed cutoff event.
+- Next: `inner_bound`, `bias_bound`, then E4–E6 in order.
+
 ## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
  
 - **PROVED** at `2293c98c`: `Endgame.shell_crossing_interval`, the continuous-radius crossing from 2b to b. Axiom audit: `[propext, Classical.choice, Quot.sound]`. The subsequent pathwise cost can use the Lipschitz bound on the distance to the period lattice rather than differentiating that distance.
