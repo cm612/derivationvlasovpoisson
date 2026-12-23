@@ -27,3 +27,14 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 - Statement issues: Gate 1 answers applied; `eq:three` and TeX 520 retained exactly, and the four permitted Part A fluctuation modules recorded.
 - Questions for chief: none.
 - Commit: `682b8abbee4a0bdf1663e6ded14a0add3188a288`.
+
+## 2026-12-23 — Phase 2 foundations, batch 2
+
+- Proved/merged: Vlasov profiles, collision-free particle-flow structure, measures/likelihood, empirical fields/pair statistics, and spectral trace-log.
+- Proved supporting results: collisionSet is Lebesgue-null; pushforward joint density; pair-sum integrability; scalar spectral integral and absolute spectral-series summability.
+- Open: `exists_rieszParticleFlow`, pair second moment, spectral existence/independence, three Schatten bridges; Gaussian and linearised interfaces remain under review.
+- Headline status: B04 statement is being written first; B03/B01 have not yet been drafted.
+- Checks: independent elaboration, joint-import collision check, module/root builds, and complete axiom audits on every accepted declaration.
+- Statement issues: none new. `m(A)` is a genuine spectral series, not a placeholder; no hidden trace-class or Gaussian existence hypothesis was added.
+- Questions for chief: none.
+- Commit: `c6a12888fd6ab14d33591b352efb45fc101fbced`.
