@@ -426,3 +426,27 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6640 jobs).
 'RepulsiveChaos.pressure_kernel_zero_far' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_smear_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot P: finite-dimensional convex X4/X5, four of seven
+
+Chief c00aa40 reassigns the seven finite-dimensional lemmas to P before further Pressure. In `Infra/Convex/FiniteDim.lean` the following **exact frozen statement proofs** are checked with no OPEN dependencies:
+- `mixed_plane_minors_proof`
+- `rankOne_sine_proof` (norm-residual Cauchy–Schwarz, including collinear cases; maximizing vector v)
+- `trace_det_amgm_proof` (CFC positive square root and spectral AM–GM)
+- `determinant_superadditive_proof` (PD sum inverse trace, epsilon regularization for singular sum, root power inequality).
+
+W2: connect these names when moving definitions unchanged to `Infra/Convex/Defs.lean`; change the import in FiniteDim from Convex to Defs at that integration, keeping the Mathlib imports. Per chief I have not edited the shared interface. The next three are cube determinant, transverse tensor, and translated grid mass.
+Pinned `lake build RepulsiveChaos.Infra.Convex.FiniteDim`: 6588 jobs, success.
+```
+'RepulsiveChaos.mixed_plane_minors_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_residual_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rankOne_sine_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_pairTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.trace_det_amgm_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_detRoot_add_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_detRoot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.determinant_superadditive_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
