@@ -36,6 +36,7 @@ public import VPFPChaos.Endgame.SolutionUniform
 public import VPFPChaos.Endgame.Statements
 public import VPFPChaos.Endgame.Thin
 public import VPFPChaos.Endgame.Transfer
+public import VPFPChaos.Forward.Contraction
 public import VPFPChaos.Forward.Defs
 public import VPFPChaos.Forward.Dominate
 public import VPFPChaos.Forward.Duality
