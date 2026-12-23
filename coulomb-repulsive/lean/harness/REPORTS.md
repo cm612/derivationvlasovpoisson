@@ -1,5 +1,31 @@
 # dot P report
 
+## 2026-12-23 — Gate D2b
+
+GATE D2b READY
+
+Chief D2a corrections on main incorporated. Base 93bc6196ee8fa2874fe2bb3257b75b9ee045ef6a; subsequent main changes synced. This is a statement/blueprint gate, not a claim of completed proofs.
+
+* Implemented D1–D16, F6–F8, G1–G13 in the new Stress, Fast and Long modules. Exact dimensionless fixed-final-set data; full-force embedding and actual occupation input; extended J and level sums until proved finite; constructed constant-order interfaces. All 58 named theorem declarations OPEN, no sorry in definitions. Main theorem not changed.
+* BLOCKING-D2b.md gives the four prerequisite expanded derivations D22/D25/D32/D36, written before statements; LONG.md also completes D48 and D50 calculations. STRESS.md, FAST.md, LONG.md detail the proof routes, exact Lean declarations, per-theorem witness and constant order, and subdivision targets.
+* Verification: lake build RepulsiveChaos succeeded (6729 jobs). #print axioms of all 237 new named declarations: 58 OPEN proofs with sorryAx and only standard propext, Classical.choice, Quot.sound otherwise. All definitions have no sorryAx. AXIOMS-D2b.txt has full per-declaration output. Names-D2b.lean and NAMES-D2b.txt checked API signatures, including actual absolutely-continuous FTC. Adapted common integral scanner: 523 scanned, 0 suspicious (INTEGRALS-D2b.txt).
+* Differences/clarifications: stressJ extended ENNReal, conversion only after D3a; AC velocities specified by integral ODE; frame families finite; cube sets actual filters; full dynamics represented with embedding of selected labels and exact exterior force; metric curve increment stated in ENNReal to avoid default if derivative only L1; smooth tests use approved (⊤ : ℕ∞) via AdmissibleTest; all constants before actual data. No new hypotheses in main theorem.
+* No edits to ORDERS, D2a proof files, Part A, Part C, or E this checkpoint. D2c is not started. E2a draft held locally pending this gate; after submission continue E2a per chief.
+
+### Exact declaration inventory (all OPEN; full axiom dependencies in evidence file)
+* Stress/Correction.lean: stress_chord_bound, correction_primitive_facts, pair_correction_bound, transition_correction_bound, stress_action_bound, chord_slack.
+* Stress/Pressure.lean: projected_stress_facts, projected_determinant_bound, cube_matrix_identity, cube_pressure_bound, cube_plane_bound, stress_line_fast, stress_line_mix, stress_three_budgets, stress_continuation.
+* Stress/Setting.lean: action_facts, excursion_budget_facts.
+* Stress/Work.lean: growing_work_bound, removable_work_bound.
+* Fast/Metric.lean: softmax_test_facts, convex_gap_metric, marked_metric_bound, trim_frame_budget.
+* Fast/Passages.lean: active_duration_finite, fast_ranks, fast_exterior_discard, fast_speed_geometry, impact_geometry, weighted_triple_tensor, fast_impact_budget, fast_passage_bound.
+* Long/Affine.lean: group_cost_sum, group_gap_bound, group_width_price, long_angle_bound, long_passage_bound.
+* Long/ChordLength.lean: affine_green_error, green_neumann, radial_repulsion_lower, convex_shell_time, radial_groundstate_transform.
+* Long/Endgame.lean: negative_from_occupation, prefix_input_from_occupation, block_work_rescaled.
+* Long/Groups.lean: finite_centre_chains, direction_law_facts, direction_chain_bound, group_midpoint_facts, group_tent_facts, group_observer_bound.
+* Long/Observations.lean: tent_height_facts, long_or_fast, observation_mass, observation_incidence, long_discard_budget, full_relative_force, long_chord_lower, observation_normalization.
+
+
 ## 2026-12-23 — Gate D2a
 
 GATE D2a READY
