@@ -1,5 +1,25 @@
 # W1 report — Part C, forward equation
 
+
+## 2026-12-23 — dot W1: original stop, T4 (merged main bd3d104)
+
+**PROVED**: `Stops/Original.lean`, `StopExtras` and exact blueprint
+`stop_in_original_variables (htot : ExitTotalStatement I) ...`.
+Target build passed (7212 jobs); independent imported-file audit:
+
+```
+'VPFPChaos.Stops.stop_in_original_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.original_params_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.stop_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.stop_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.original_marked_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Canonical regular process independent of truncation and law; stop is the marked stop with B=0 and a discard on nonzero initial noise. A positive stop has strict kernel separation through the endpoint (radius half the Good threshold); hence it is strictly below the lifetime when finite and positive, and the stopped singular path is adapted everywhere. Relabelling is pathwise. Augment the restricted original initial law by independent uniform marks, project to each sample space via measure-preserving maps; the two stops coincide a.e. by Galilean invariance, and the clock integration yields the exact weighted marked integral. Restrict the original law by position balls and pass to the union via monotone measure and integral convergence, without requiring any torus special-case support. For small N use the zero stop and enlarge C by a finite sum of reciprocal failure rates, not the erroneous uniform reciprocal at N=3. 
+
+For T5, use `OriginalParams`, `original_params_exists`, `OriginalParams.data`, `OriginalParams.stop`, `stop_big`, `stop_small`, all structural/probability/dual lemmas and the marked/base measure transfer. The data family shares the same stop at every truncation and carries hJ intact; signed flux requires a dominated-convergence step rather than monotone convergence of signed integrals. `CF` provisionally chosen as 2 CA C0³ in the internal parameter bundle; it can be enlarged in E1 if necessary without altering the stop. No sorry or nonstandard axioms. Next: OriginalPair/T5 and stop_exists_of as ordered at bd3d104, then forward E7.
+
+
 ## 2026-12-23 — dot W1: total exit assembly (merged main 2a4b2e4)
 
 **PROVED**: `Stops/Total.lean`, `exit_total_of (hV : ExitVStatement I) (hQ : ExitQStatement I) (hM : ExitMStatement I) (hR : ExitRAttractiveStatement I) : ExitTotalStatement I`. The V, Q, M interfaces reproduce their blueprint statements, as authorized, since the actual files are not yet on main. Target build passed (7000 jobs); imported-file audit:
