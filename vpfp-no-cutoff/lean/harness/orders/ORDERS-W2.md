@@ -19,3 +19,14 @@ Read first: `CLAUDE.md` of the package, `harness/DECISIONS.md`, sections 0, 5, 6
 If an item needs `CompSetting` or anything from `Stops` which is not in the library, skip it and say so.
 
 **Report** in `harness/orders/REPORT-W2.md` after each file. Push each finished file; do not wait for the review.
+
+## 2026-12-23, answer to the report on 5ec44eb
+
+* `Endgame/Arith.lean`, `Endgame/Columns.lean`: accepted. They will be merged with the next batch.
+* `force_decomposition`: agreed. Add the hypotheses `0 < D` and `0 ≤ b`. For the columns, first prove in `Endgame/DefsForce.lean` that `K` is odd off the periods for every `Interaction`
+  (`K_neg : ∀ x ∉ I.geom.periods, I.K (-x) = -I.K x`): on `ℝ³` from `g_whole`; on the torus `u(x) = g(x) - g(-x)` is periodic, harmonic off the lattice, bounded near it (`g_singular`), so it extends to a periodic harmonic function,
+  which is constant, and `u` is odd, so `u = 0`. If the removable singularity costs more than about 150 lines, do not prove `K_neg` now: add instead the column bound
+  `(∀ j, (N : ℝ)⁻¹ * ∑ i, ‖KD I D ((z i).1 - (z j).1)‖ ≤ A1)` as a hypothesis, say so in the report, and go on. We need the column bound in the application, so it is a debt, not a repair.
+* Shared inputs: you own the definitions `PosLaw`, `KD`, `KbD`, `hD`, `Yvec`, `assignLaw`, `thinLaw`, `Mmat`, `Mone`, `GoodM`, `Vfun`, `QiP` from now on. Put them into `Endgame/DefsForce.lean` exactly as in
+  `harness/blueprint/lean/Endgame.lean` (with `bR`, `d0` which you have), namespace `VPFPChaos`. Team A will import them from there. `rd`, `Qf`, `Dd`, `Lg` are in `VPFPChaos/Hierarchy/Defs.lean` (namespace `VPFPChaos.Hierarchy`).
+* Torus potential: the route by a cut-off and Fourier series is approved. Item 7 stays last.
