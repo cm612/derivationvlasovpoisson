@@ -2,6 +2,7 @@ module
 
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.FluxGeom
+public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement

@@ -34,3 +34,4 @@
 | Hierarchy E2, limits | mollifications converge in `L¹` and `L²`; the commutator tends to `0` in `L¹` (Lipschitz divergence-free field, `g ∈ L¹`) | `Hierarchy/MollifyLim.lean` | PROVED, standard axioms |
 | Dynkin D9 | `dynkin_killed`: stopped and killed Dynkin formula for `C³_b` functions, `E[G(e^{-A_t}ψ(Z_t) - e^{-A_s}ψ(Z_s))] = E[G∫_s^t 1_{u<ζ} e^{-A_u}(𝒢ψ - cψ)du]`, `ν` finite, `σ ≥ 0` | `Infra/Dynkin/{GenK,Formula*}.lean` | PROVED, standard axioms |
 | Dynkin D10 | surviving mass inequality, `dynkin_marginal` (weak form of `eq:marginal` for the first `k` particles), exponential clock | `Infra/Dynkin/Surviving.lean` | PROVED, standard axioms |
+| Hierarchy F1 (kernel) | uniform bound of the kernel integral over the added particle, weighted Hölder inequality (exponents 256, 256/255), lower bound of the energy increment | `Hierarchy/FluxKernel.lean` | PROVED, standard axioms; `flux_bound` in progress |
