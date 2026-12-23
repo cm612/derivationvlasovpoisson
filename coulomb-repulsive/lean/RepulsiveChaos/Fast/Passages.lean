@@ -68,7 +68,8 @@ theorem fast_exterior_discard (c : ℝ) (hc : 0 < c) (hc' : c ≤ 1) :
   sorry
 
 /-- F8a: fixed absolute c small enough for fast oscillation/mean-speed estimate.
-This c is reused in the fast/long dichotomy G1. -/
+The dichotomy G1 (`long_or_fast`) holds for every `c > 0`; G13 must use the `c` of
+`fast_passage_bound`, not the one chosen here. -/
 theorem fast_speed_geometry :
     ∃ c C : ℝ, 0 < c ∧ c ≤ 1 ∧ 1 ≤ C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
     StressData p a → p.sigma ≤ 1/2 → ∀ H s rho, speedScale p H →

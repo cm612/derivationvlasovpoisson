@@ -539,3 +539,7 @@ theorem observation_normalization (D Delta sigma B c : ℝ)
       IsProbabilityMeasure (normalizedObservation p a H s t c i) ∧
       normalizedObservation p a H s t c i (observationFilter p a H s t c i)ᶜ=0
 ```
+
+## Difference from the paper (recorded by the chief orchestrator)
+
+`cleanLong` asks the condition for every `t` in the excursion, i.e. for every cell which it meets; the paper (TeX 2250–2275) asks it for some centre. The Lean notion is stronger, so more excursions are discarded; `observation_incidence` holds for each `t` of the cell, and the cost count is unchanged.

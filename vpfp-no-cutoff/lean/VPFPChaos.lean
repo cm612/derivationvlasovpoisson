@@ -106,6 +106,7 @@ public import VPFPChaos.Infra.Wiener.Kolmogorov
 public import VPFPChaos.Infra.Wiener.Limit
 public import VPFPChaos.Infra.Wiener.MaxBound
 public import VPFPChaos.Infra.Wiener.Modification
+public import VPFPChaos.Limit.Backward
 public import VPFPChaos.Limit.Dual
 public import VPFPChaos.Limit.Duhamel
 public import VPFPChaos.Limit.Estimates
@@ -117,9 +118,11 @@ public import VPFPChaos.Limit.KernelLemma
 public import VPFPChaos.Limit.LinSol
 public import VPFPChaos.Limit.Linear
 public import VPFPChaos.Limit.LipBound
+public import VPFPChaos.Limit.Marginals
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
+public import VPFPChaos.Limit.ProbIsBDual
 public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.TransBound
@@ -148,6 +151,9 @@ public import VPFPChaos.Stops.AngularDeriv
 public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
+public import VPFPChaos.Stops.Mesh
+public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
+public import VPFPChaos.Stops.Repulsion

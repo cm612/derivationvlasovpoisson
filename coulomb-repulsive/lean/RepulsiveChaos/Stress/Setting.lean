@@ -258,7 +258,8 @@ theorem excursion_budget_facts :
       (∀ s ∈ Icc 0 p.T, excursionBudget p a s < ⊤) ∧
       (∀ d : ℕ, d=1 ∨ d=2 → ∀ (P : CoordinateProj d) H s,
         speedScale p H → s ∈ Icc 0 p.T → ∀ c : FrameTests d, c.Valid →
-        AEMeasurable (fun rho => levelBudget p a P H s rho c (fun _ _ _ => True)) volume ∧
+        AEMeasurable (fun rho => levelBudget p a P H s rho c (fun _ _ _ => True))
+          (volume.restrict (Icc (1/2:ℝ) 1)) ∧
         ∀ rho ∈ Icc (1/2:ℝ) 1, levelBudget p a P H s rho c (fun _ _ _ => True) < ⊤) ∧
       (∀ s t, 0 ≤ s → s ≤ t → t ≤ p.T →
         excursionBudget p a s ≤ excursionBudget p a t ∧

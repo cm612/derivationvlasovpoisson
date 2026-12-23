@@ -365,12 +365,14 @@ theorem g_lower_bound : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ x : Pos, x ∉ I.geom.per
 *Proof.* `ℝ³`: `g = εc/|x|` (`g_whole`), `≥ -c/|x|` (and `≥ 0` for `ε = 1`), `C_g = 0`. Torus: `g` periodic and smooth off the lattice (`g_smooth`, `g_periodic`); near `0`, `g = εc/|x| + h(x)` with `h` smooth on `B_r` (`g_singular`): `|h| ≤ C` on `B_{r/2}` and `g` is continuous on the compact `{x ∈ cell : infDist(x, periods) ≥ r/2}`, so bounded; `infDist(x,periods)` is the distance to the nearest lattice point, and the lattice translate of `x` into the cell
 preserves it. For `ε = 1`: `εc/|x| ≥ 0`, so `g ≥ -C_g`. ∎
 
+**Correction (orchestrator, counterexample by dot W2).** `potential_on_Aset` has the hypothesis `2 ≤ N`: for `N = 1`, `L = 0`, `r_* = 0`, the set `𝒜_2` contains pairs at any distance.
+
 ### P2. `potential_on_Aset`, `potential_separated`  (30-50 lines each)
 
 ```lean
 /-- **Potential on `𝒜_k`.** On `𝒜_k` (all `r_ij > r_*`, with `r_* = (NL)^{-1}` for `ε = -1`): `-(2/N)∑_{i<j} g ≤ k²(cL + C_g/N)` for `ε = -1`
 and `≤ k² C_g/N` for `ε = 1`. -/
-theorem potential_on_Aset : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (N : ℕ) [NeZero N] (A : ℝ) (k : ℕ) (z : Fin k → Phase),
+theorem potential_on_Aset : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (N : ℕ) [NeZero N], 2 ≤ N → ∀ (A : ℝ) (k : ℕ) (z : Fin k → Phase),
     z ∈ Aset I.ε I.geom N A k →
       -(2 / (N : ℝ)) * ∑ i, ∑ j, (if i < j then I.g ((z i).1 - (z j).1) else 0) ≤
         (k : ℝ) ^ 2 * ((if I.ε = 1 then 0 else I.c * Lg N) + Cg / N) := by sorry
@@ -425,6 +427,10 @@ theorem initial_matching (α Mα Λ : ℝ) (hα : 0 < α) : ∃ C : ℝ, ∃ N0 
 ```
 
 *Proof.* `P(r_ij ≤ R, r_ij' ≤ R) = ∫ρ(x_i)[∫_{r ≤ R}ρ]²≤ ‖ρ‖_∞²|B_R|² = CR⁶` by independence of the three points, `≤ N³` triples. ( `N³R⁶ = N^{3 - 39/10}`.) ∎
+
+**Correction to the proofs of I1 and I3 (orchestrator).** `IsInitialDensity` has only the *global* moment `∫∫e^{α|v|²}f ≤ M_α`, so the position density `ρ` need not be bounded. It is in every `L^p`, `p < ∞`, with a norm bounded by `(α, M_α, Λ, p)`
+(Hölder in `v`: `ρ(x)^p ≤ C_{p,α}∫f(x,v)^p e^{α|v|²}dv ≤ C_{p,α}Λ^{p-1}∫e^{α|v|²}f(x,v)dv`). The statements are true with this:
+pairs `∫ρ(ρ∗1_{B_r}) ≤ ‖ρ‖_2²|B_r|`; mean of `Q`: Hölder with `r^{-2}1_{r ≤ 1} ∈ L^{5/4}`, `ρ ∈ L^5`; triples `∫ρ(ρ∗1_{B_R})² ≤ ‖ρ‖_3‖ρ∗1_{B_R}‖_3² ≤ ‖ρ‖_3³|B_R|²` (Hölder and Young).
 
 ## 4. Pathwise and combinatorial lemmas (group M)
 
