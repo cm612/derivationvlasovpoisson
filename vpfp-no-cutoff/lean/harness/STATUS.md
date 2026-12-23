@@ -85,3 +85,4 @@
 | HIERARCHY P1 (file 3) | `muK_ae_good`, `exists_joint_density`, `Jreg` and its properties | `Hierarchy/JointDensity.lean` | PROVED, standard axioms |
 | FORWARD F4 | `Pk_weak` (weak equation of the killed semigroup, signed bounded rate) | `Forward/PkWeak.lean` (dot W1) | PROVED, standard axioms |
 | OCCUPATION | `occ_gradient_star_bound` (second bound of `OccStar`) | `Occupation/GradientBound.lean` (dot W2) | PROVED, standard axioms |
+| HIERARCHY P1 (file 2) | `exists_regPot`, `wReg`, `wReg_bracket_le` (regularised weight and its differential inequality) | `Hierarchy/WeightReg.lean` | PROVED, standard axioms |

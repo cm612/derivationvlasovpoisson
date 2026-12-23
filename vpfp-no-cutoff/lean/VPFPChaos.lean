@@ -42,6 +42,7 @@ public import VPFPChaos.Hierarchy.Stop
 public import VPFPChaos.Hierarchy.WeakHier
 public import VPFPChaos.Hierarchy.WeakTop
 public import VPFPChaos.Hierarchy.Weight
+public import VPFPChaos.Hierarchy.WeightReg
 public import VPFPChaos.Hierarchy.YnormLemmas
 public import VPFPChaos.Infra.Dynkin.Formula
 public import VPFPChaos.Infra.Dynkin.FormulaBase
