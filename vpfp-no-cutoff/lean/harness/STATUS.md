@@ -45,3 +45,4 @@
 | HIERARCHY G2, D1, P3 | `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (with `SFinite` measures: correction of the blueprint) | `Hierarchy/YnormLemmas.lean` | PROVED, standard axioms |
 | HIERARCHY B1 | the regularised flow is antilipschitz in the start point; volumes of preimages, uniformly in the noise and in `t ≤ T` | `Infra/ODE/Antilip.lean` | PROVED, standard axioms |
 | HIERARCHY S3-S5 | the stop `ζ_1` (stopping time), the clock rate, the laws `nuH`, `muK`, and the first `k` particles as a stopped system; `ζ_1 = 0` also if `|B_0| > 1` (null event) | `Hierarchy/Stop.lean` | PROVED, standard axioms; `frame_shift` separate |
+| HIERARCHY S5 | `frame_shift`: the process of the transformed data is the shifted process (added hypothesis `RegKernel`) | `Hierarchy/FrameShift.lean` | PROVED, standard axioms |
