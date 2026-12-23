@@ -101,6 +101,7 @@ public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
 public import VPFPChaos.Limit.KernelLemma
 public import VPFPChaos.Limit.Linear
+public import VPFPChaos.Limit.LipBound
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
