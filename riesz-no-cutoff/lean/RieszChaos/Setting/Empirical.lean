@@ -104,6 +104,12 @@ def IsSeparatelyCentred (μ : Measure Phase) (P : Phase → Phase → ℝ) : Pro
   (∀ z : Phase, ∫ z' : Phase, P z z' ∂μ = 0) ∧
     (∀ z' : Phase, ∫ z : Phase, P z z' ∂μ = 0)
 
+/-- The zero kernel is separately centred, proving `IsSeparatelyCentred`
+non-vacuous (TeX 380–382). -/
+theorem exists_isSeparatelyCentred (μ : Measure Phase) :
+    ∃ P : Phase → Phase → ℝ, IsSeparatelyCentred μ P :=
+  ⟨fun _ _ => 0, by simp [IsSeparatelyCentred]⟩
+
 /-! ## Pair average and Hilbert--Schmidt norm (TeX 376–383) -/
 
 /-- The squared Hilbert--Schmidt norm of the real integral kernel `P` with

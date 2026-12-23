@@ -240,6 +240,18 @@ theorem schatten4Norm_zero [CompleteSpace E] (h : IsSchatten4 (0 : E →L[ℝ] E
     hsNorm_eq_zero_of_eq_zero _ h' hzero'
   rw [show h = h' from Subsingleton.elim _ _, hnorm, Real.sqrt_zero]
 
+/-- The zero operator witnesses non-vacuity of `IsHilbertSchmidt`
+(TeX 184–188). -/
+theorem exists_isHilbertSchmidt [CompleteSpace E] :
+    ∃ A : E →L[ℝ] E, IsHilbertSchmidt A :=
+  ⟨0, isHilbertSchmidt_zero⟩
+
+/-- The zero operator witnesses non-vacuity of `IsSchatten4`
+(TeX 475–482). -/
+theorem exists_isSchatten4 [CompleteSpace E] :
+    ∃ A : E →L[ℝ] E, IsSchatten4 A :=
+  ⟨0, isSchatten4_zero⟩
+
 end OperatorLayer
 
 /-! ### Hilbert–Schmidt integral kernels on `μ.prod μ` (TeX 172–180, 475–493) -/
@@ -387,6 +399,24 @@ theorem isSymmetricHilbertSchmidtKernel_rankOneKernel {μ : Measure X} {f : X �
       IsSymmetricKernel μ (rankOneKernel f) :=
   ⟨isHilbertSchmidtKernel_rankOneKernel hf, isSymmetricKernel_rankOneKernel μ f⟩
 
+/-- The zero kernel witnesses non-vacuity of `IsHilbertSchmidtKernel`
+(TeX 176–180). -/
+theorem exists_isHilbertSchmidtKernel (μ : Measure X) :
+    ∃ K : X → X → ℝ, IsHilbertSchmidtKernel μ K :=
+  ⟨fun _ _ => 0, isHilbertSchmidtKernel_zero μ⟩
+
+/-- The zero kernel witnesses non-vacuity of `IsSymmetricKernel`
+(TeX 172–186). -/
+theorem exists_isSymmetricKernel (μ : Measure X) :
+    ∃ K : X → X → ℝ, IsSymmetricKernel μ K :=
+  ⟨fun _ _ => 0, isSymmetricKernel_zero μ⟩
+
+/-- The zero kernel witnesses non-vacuity of `IsPointwiseSymmetricKernel`
+(TeX 172–186). -/
+theorem exists_isPointwiseSymmetricKernel {X : Type*} :
+    ∃ K : X → X → ℝ, IsPointwiseSymmetricKernel K :=
+  ⟨fun _ _ => 0, fun _ _ => rfl⟩
+
 /-- A bounded operator on `L²(μ)` represented by an integral kernel with
 measure `μ`: for every `f ∈ L²(μ)`, `(T f)(x) = ∫ y, K(x,y) f(y) dμ(y)` for
 `μ`-almost every `x`. In the intended applications, the Hilbert–Schmidt
@@ -396,6 +426,18 @@ def RepresentsIntegralOperator {μ : Measure X} (K : X → X → ℝ)
     (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) : Prop :=
   ∀ f : Lp ℝ 2 μ, ∀ᵐ x ∂μ,
     (T f : X → ℝ) x = ∫ y, K x y * (f : X → ℝ) y ∂μ
+
+/-- The zero operator and zero kernel give a non-vacuous integral-operator
+representation (TeX 172–180). -/
+theorem exists_representsIntegralOperator {μ : Measure X} :
+    ∃ (K : X → X → ℝ) (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ),
+      RepresentsIntegralOperator K T := by
+  refine ⟨fun _ _ => 0, 0, ?_⟩
+  intro f
+  filter_upwards [Lp.coeFn_zero ℝ 2 μ] with x hx
+  change (0 : Lp ℝ 2 μ) x = ∫ y : X, (0 : ℝ) * (f : X → ℝ) y ∂μ
+  rw [hx]
+  simp
 
 /-- **Open node (kernel–operator Hilbert–Schmidt bridge).** If `K` is a
 Hilbert–Schmidt kernel on `μ.prod μ` and `T` is a bounded operator on `L²(μ)`

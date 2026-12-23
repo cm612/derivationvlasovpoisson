@@ -116,6 +116,12 @@ lemma isCovarianceOperator_zero : IsCovarianceOperator (0 : H →L[ℝ] H) where
     simp
   nonneg x := by simp
 
+/-- Identity and zero are non-vacuous examples of `IsCovarianceOperator`
+(TeX 132–137). -/
+theorem exists_isCovarianceOperator :
+    ∃ C : H →L[ℝ] H, IsCovarianceOperator C :=
+  ⟨ContinuousLinearMap.id ℝ H, isCovarianceOperator_id⟩
+
 /-- The covariance matrix of the coordinates `b i` for a finite set `I ⊆ ℕ`,
 with entries `⟪C (b i), b j⟫_ℝ`. (TeX 132–137.) -/
 def covMatrix (b : ℕ → H) (C : H →L[ℝ] H) (I : Finset ℕ) : Matrix I I ℝ :=

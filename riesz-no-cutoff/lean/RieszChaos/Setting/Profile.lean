@@ -129,6 +129,20 @@ structure IsClassicalVlasovOnInterval (α T : ℝ) (f : ℝ → Phase → ℝ) :
       ((profileTimeInterval T) ×ˢ Set.univ) (t, z)
       (1, (velocity z, rieszField α f t (position z))) = 0
 
+/-- The zero density is a classical Vlasov solution on every interval
+(TeX 88–92), proving `IsClassicalVlasovOnInterval` non-vacuous. -/
+theorem exists_isClassicalVlasovOnInterval (α T : ℝ) :
+    ∃ f : ℝ → Phase → ℝ, IsClassicalVlasovOnInterval α T f := by
+  refine ⟨fun _ _ => 0, contDiffOn_const, ?_, ?_, ?_, ?_⟩
+  · intro t ht
+    simp
+  · intro t ht x
+    simp
+  · intro t ht x
+    simp [spatialDensity]
+  · intro t ht z
+    simp
+
 /-- Uniform Schwartz bounds on `[0, T+1]` in the phase variables
 `(x, v)` (TeX 106–110).
 
@@ -145,12 +159,23 @@ iterated derivatives are genuine rather than junk values. -/
 structure UniformSchwartz (T : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   /-- Every time slice `f_t` is smooth in the phase variable
   (part of being Schwartz, TeX 109–110). -/
-  contDiff : ∀ t ∈ profileTimeInterval T, ContDiff ℝ ⊤ (f t)
+  contDiff : ∀ t ∈ profileTimeInterval T, ContDiff ℝ (⊤ : ℕ∞) (f t)
   /-- Uniform bounds for all phase derivatives with all polynomial
   weights on `[0, T+1]` (TeX 109–110). -/
   bound : ∀ n k : ℕ, ∃ C : ℝ, 0 ≤ C ∧
     ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       japaneseBracket z ^ k * ‖iteratedFDeriv ℝ n (f t) z‖ ≤ C
+
+/-- The zero time-dependent density satisfies `UniformSchwartz`
+(TeX 109–110), so this predicate is non-vacuous. -/
+theorem exists_uniformSchwartz (T : ℝ) : ∃ f : ℝ → Phase → ℝ, UniformSchwartz T f := by
+  refine ⟨fun _ _ => 0, ?_, ?_⟩
+  · intro t ht
+    exact contDiff_const
+  · intro n k
+    refine ⟨0, le_rfl, ?_⟩
+    intro t ht z
+    simp
 
 /-- Uniform boundedness and Lipschitz continuity on `[0, T+1]` in the
 phase variables, with respect to the paper's Euclidean phase distance
@@ -164,6 +189,16 @@ structure UniformBoundedLipschitz (T : ℝ) (g : ℝ → Phase → Pos) : Prop w
   lipschitz : ∃ L : ℝ, 0 ≤ L ∧
     ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
       ‖g t z - g t z'‖ ≤ L * phaseDist z z'
+
+/-- The zero phase-dependent field satisfies `UniformBoundedLipschitz`
+(TeX 111–112), proving non-vacuity of the predicate. -/
+theorem exists_uniformBoundedLipschitz (T : ℝ) :
+    ∃ g : ℝ → Phase → Pos, UniformBoundedLipschitz T g := by
+  refine ⟨fun _ _ => 0, ⟨0, le_rfl, ?_⟩, ⟨0, le_rfl, ?_⟩⟩
+  · intro t ht z
+    simp
+  · intro t ht z z'
+    simp
 
 /-- The field `E_t(x)` viewed as a function of the phase variable
 `z = (x, v)`, uniformly bounded and Lipschitz in the phase variables
@@ -214,7 +249,7 @@ structure BaseProfile (α T : ℝ) (f : ℝ → Phase → ℝ) : Prop where
 positivity of `f_t` (TeX 109–111), so its iterated derivatives and the
 velocity score are genuine. -/
 lemma BaseProfile.log_contDiff {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
-    ∀ t ∈ profileTimeInterval T, ContDiff ℝ ⊤ (fun z : Phase => Real.log (f t z)) := by
+    ∀ t ∈ profileTimeInterval T, ContDiff ℝ (⊤ : ℕ∞) (fun z : Phase => Real.log (f t z)) := by
   intro t ht
   exact (h.schwartz.contDiff t ht).log (fun z => ne_of_gt (h.positive t ht z))
 
@@ -224,7 +259,7 @@ of TeX 111 is a genuine gradient rather than a junk value. -/
 lemma BaseProfile.differentiableAt_log_velocity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (h : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) (z : Phase) :
     DifferentiableAt ℝ (fun w : Pos => Real.log (f t (z.1, w))) z.2 := by
-  have hlog : ContDiff ℝ ⊤ (fun z' : Phase => Real.log (f t z')) :=
+  have hlog : ContDiff ℝ (⊤ : ℕ∞) (fun z' : Phase => Real.log (f t z')) :=
     h.log_contDiff t ht
   have hdiff_phase : DifferentiableAt ℝ (fun z' : Phase => Real.log (f t z')) z :=
     (hlog.contDiffAt (x := z)).differentiableAt (by simp)
@@ -248,6 +283,17 @@ structure UniformLogDerivativeBounds (T : ℝ) (f : ℝ → Phase → ℝ) : Pro
     ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖iteratedFDeriv ℝ n (fun z' : Phase => Real.log (f t z')) z‖ ≤ C
 
+/-- The constant-one density has zero logarithm and therefore satisfies
+`UniformLogDerivativeBounds` (TeX 117–120). -/
+theorem exists_uniformLogDerivativeBounds (T : ℝ) :
+    ∃ f : ℝ → Phase → ℝ, UniformLogDerivativeBounds T f := by
+  refine ⟨fun _ _ => 1, ?_⟩
+  constructor
+  intro n hn
+  refine ⟨0, le_rfl, ?_⟩
+  intro t ht z
+  simp
+
 /-- The strong profile hypotheses: `eq:base` together with `eq:strong`
 (TeX 115–120).  It extends `BaseProfile` by the uniform bounds on every
 positive-order phase derivative of `log f_t` on `[0, T+1]`. -/
@@ -255,5 +301,20 @@ structure StrongProfile (α T : ℝ) (f : ℝ → Phase → ℝ) : Prop extends 
   /-- Uniform bounds on all positive-order phase derivatives of
   `log f_t` on `[0, T+1]` (TeX 117–120). -/
   strong_log_derivatives : UniformLogDerivativeBounds T f
+
+/-- Existence of a positive initial probability density satisfying
+`eq:base` locally in time (TeX 122–126). This is the paper's example
+`f_in ∝ exp(-⟨z⟩ + u(z))`, with `u ∈ C_b^∞`, and is a separate Phase-2
+open node rather than a hidden assumption. -/
+theorem exists_baseProfile (α : ℝ) (hα : IsRieszExponent α) :
+    ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ BaseProfile α T f := by
+  sorry
+
+/-- Existence of a positive initial probability density satisfying both
+`eq:base` and `eq:strong` locally in time (TeX 117–126), using the same
+example class as `exists_baseProfile`. -/
+theorem exists_strongProfile (α : ℝ) (hα : IsRieszExponent α) :
+    ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ StrongProfile α T f := by
+  sorry
 
 end RieszChaos

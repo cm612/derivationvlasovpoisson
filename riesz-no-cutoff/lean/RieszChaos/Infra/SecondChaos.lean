@@ -162,6 +162,12 @@ def IsSecondChaosL4 {A : H →L[ℝ] H} (res : HasSpectralResolution A)
     (W : H → Ω → ℝ) (μ : Measure Ω) : Prop :=
   ∀ i : res.ι, MemLp (W (res.b i)) 4 μ
 
+/-- The zero field satisfies `IsSecondChaosL4`, so this integrability
+predicate is non-vacuous (TeX 184–188). -/
+theorem exists_isSecondChaosL4 {A : H →L[ℝ] H} (res : HasSpectralResolution A)
+    (μ : Measure Ω) : ∃ W : H → Ω → ℝ, IsSecondChaosL4 res W μ :=
+  ⟨fun _ _ => 0, fun _ => MemLp.zero⟩
+
 /-- The `i`-th second-chaos summand is measurable when `W (b i)` is.
 (TeX 184–188.) -/
 theorem measurable_secondChaosTerm {A : H →L[ℝ] H} (res : HasSpectralResolution A)

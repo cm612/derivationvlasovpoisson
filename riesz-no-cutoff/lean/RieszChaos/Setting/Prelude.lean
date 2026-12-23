@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
 # Basic setting for the repulsive Riesz particle system
@@ -138,6 +139,11 @@ lemma IsRieszExponent.pos {α : ℝ} (h : IsRieszExponent α) : 0 < α := by
 lemma IsRieszExponent.one_add_pos {α : ℝ} (h : IsRieszExponent α) : 0 < 1 + α := by
   linarith [h.one_lt]
 
+/-- The exponent `2` is an admissible Riesz exponent (TeX 75), so
+`IsRieszExponent` is non-vacuous. -/
+theorem exists_rieszExponent : ∃ α : ℝ, IsRieszExponent α :=
+  ⟨2, by norm_num [IsRieszExponent]⟩
+
 /-- The repulsive Riesz kernel `K(x) = |x|^{-(1+α)} x = x / |x|^{1+α}` of
 `eq:newton` (TeX 74–76). The definition is total: at `x = 0` it is set to the
 explicit junk value `0` (the kernel is only evaluated at nonzero separations
@@ -215,7 +221,7 @@ lemma coulombKernel_zero : coulombKernel 0 = 0 := by
 zero on `[2, ∞)`. -/
 structure SmoothCutoff (χ : ℝ → ℝ) : Prop where
   /-- `χ` is smooth on `[0, ∞)` (TeX 389–390). -/
-  contDiffOn : ContDiffOn ℝ ⊤ χ (Set.Ici 0)
+  contDiffOn : ContDiffOn ℝ (⊤ : ℕ∞) χ (Set.Ici 0)
   /-- `χ` is non-increasing on `[0, ∞)` (TeX 389–390). -/
   antitoneOn : AntitoneOn χ (Set.Ici 0)
   /-- `χ` equals one on `[0, 1]` (TeX 390). -/
@@ -257,6 +263,34 @@ lemma SmoothCutoff.nonneg {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {r : ℝ} (
 lemma SmoothCutoff.mem_Icc {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {r : ℝ} (hr : 0 ≤ r) :
     χ r ∈ Set.Icc (0 : ℝ) 1 :=
   ⟨hχ.nonneg hr, hχ.le_one hr⟩
+
+/-- The explicit smooth cutoff `x ↦ smoothTransition (2 - x)` used to
+witness non-vacuity of `SmoothCutoff` (TeX 389–390). -/
+noncomputable def standardCutoff (x : ℝ) : ℝ := Real.smoothTransition (2 - x)
+
+/-- `standardCutoff` is smooth in the `ℕ∞` sense (TeX 389–390). -/
+lemma standardCutoff_contDiff : ContDiff ℝ (⊤ : ℕ∞) standardCutoff := by
+  unfold standardCutoff
+  exact Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
+
+/-- `standardCutoff` is a smooth non-increasing cutoff, equal to one on
+`[0,1]` and zero on `[2,∞)` (TeX 389–390). -/
+lemma standardCutoff_smooth : SmoothCutoff standardCutoff where
+  contDiffOn := standardCutoff_contDiff.contDiffOn
+  antitoneOn := by
+    intro x _ y _ hxy
+    exact Real.smoothTransition.monotone (by linarith)
+  eq_one := by
+    intro r hr0 hr1
+    exact Real.smoothTransition.one_of_one_le (by linarith)
+  eq_zero := by
+    intro r hr
+    exact Real.smoothTransition.zero_of_nonpos (by linarith)
+
+/-- Non-vacuity of `SmoothCutoff`: the explicit `standardCutoff` is an
+element (TeX 389–390). -/
+theorem exists_smoothCutoff : ∃ χ : ℝ → ℝ, SmoothCutoff χ :=
+  ⟨standardCutoff, standardCutoff_smooth⟩
 
 /-- The regularised kernel `K^R(x) = K(x) (1 - χ(|x|/R))` of TeX 391–393
 for `R > 0`. The definition is total: outside its stated domain (`R ≤ 0`)
@@ -313,6 +347,20 @@ def collisionSet (N : ℕ) : Set (Config N) :=
 pairwise distinct (TeX 80–82). -/
 def IsCollisionFree {N : ℕ} (Z : Config N) : Prop :=
   ∀ i j : Fin N, i ≠ j → position (Z i) ≠ position (Z j)
+
+/-- There is a collision-free configuration for every `N`
+(TeX 80–82): assign to particle `i` the distinct positions `(i : ℝ) • e₀`
+on a fixed nonzero axis `e₀`. In particular `IsCollisionFree` is non-vacuous. -/
+theorem exists_isCollisionFree (N : ℕ) : ∃ Z : Config N, IsCollisionFree Z := by
+  let e : Pos := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
+  refine ⟨fun i => ((i : ℝ) • e, 0), ?_⟩
+  intro i j hij heq
+  apply hij
+  apply Fin.ext
+  change (i : ℝ) • e = (j : ℝ) • e at heq
+  have h0 := congrArg (fun p : Pos => p (0 : Fin 3)) heq
+  simp [e, EuclideanSpace.single] at h0
+  exact_mod_cast h0
 
 /-- A configuration is collision-free if and only if it is not in the
 collision set (TeX 80–82). -/

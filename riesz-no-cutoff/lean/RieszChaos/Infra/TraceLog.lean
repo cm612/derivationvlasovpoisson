@@ -316,6 +316,23 @@ theorem m_zero [CompleteSpace E] : m (0 : E →L[ℝ] E) = 0 := by
   rw [m_eq_spectralLogMass (hasSpectralResolution_zero (E := E))]
   simp [spectralLogMass, hasSpectralResolution_zero]
 
+/-- The identity operator is strictly positive (TeX 189–192), so
+`IsStrictlyPositive` is non-vacuous. -/
+theorem exists_isStrictlyPositive :
+    ∃ T : E →L[ℝ] E, IsStrictlyPositive T := by
+  refine ⟨1, ?_⟩
+  intro x hx
+  have hx2 : 0 < ⟪x, x⟫_ℝ := by
+    rw [real_inner_self_eq_norm_sq]
+    exact pow_pos (norm_pos_iff.mpr hx) 2
+  simpa using hx2
+
+/-- The zero operator has a spectral resolution (TeX 184–192), so
+`HasSpectralResolution` is non-vacuous. -/
+theorem exists_hasSpectralResolution_zero [CompleteSpace E] :
+    ∃ A : E →L[ℝ] E, Nonempty (HasSpectralResolution A) :=
+  ⟨0, ⟨hasSpectralResolution_zero⟩⟩
+
 /-- Witness data for the rank-one spectral resolution: a spectral resolution of
 `rankOne ℝ x x` together with the unique index `i₀` carrying the nonzero
 eigenvalue `‖x‖²`. (TeX 184–192.) -/

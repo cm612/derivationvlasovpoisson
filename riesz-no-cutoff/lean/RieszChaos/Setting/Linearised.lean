@@ -129,6 +129,34 @@ structure IsVlasovCharacteristicFamily (α T : ℝ) (f : ℝ → Phase → ℝ)
     HasDerivWithinAt (fun r : ℝ => Φ r s z) (vlasovField α f t (Φ t s z))
       (profileTimeInterval T) t
 
+/-- Free transport `z + (t-s)(v,0)`, a characteristic of the zero
+Vlasov field (TeX 88–92, 168–171). -/
+noncomputable def freeCharacteristic (t s : ℝ) (z : Phase) : Phase :=
+  z + (t - s) • (velocity z, (0 : Pos))
+
+/-- Free transport is a two-time characteristic family of the zero
+Vlasov field, proving `IsVlasovCharacteristicFamily` non-vacuous. -/
+theorem freeCharacteristic_isVlasovCharacteristicFamily (α T : ℝ) :
+    IsVlasovCharacteristicFamily α T (fun _ _ => (0 : ℝ)) freeCharacteristic where
+  identity := by
+    intro s hs z
+    simp [freeCharacteristic]
+  composition := by
+    intro t ht s hs r hr z
+    simp [freeCharacteristic, velocity, add_assoc]
+    rw [← add_smul]
+    congr 1
+    ring
+  deriv := by
+    intro t ht s hs z
+    have hsub : HasDerivWithinAt (fun r : ℝ => r - s) 1 (profileTimeInterval T) t :=
+      (hasDerivWithinAt_id (s := profileTimeInterval T) (x := t)).sub_const s
+    have hmul : HasDerivWithinAt (fun r : ℝ => (r - s) • (velocity z, (0 : Pos)))
+        (velocity z, (0 : Pos)) (profileTimeInterval T) t := by
+      simpa using hsub.smul_const (velocity z, (0 : Pos))
+    have h := hmul.const_add z
+    simpa [freeCharacteristic, vlasovField, rieszField, spatialDensity, velocity] using h
+
 /-- A two-time characteristic family of the Riesz Vlasov equation on
 `[0,T+1]` which additionally pushes the initial density `f_0 dz` forward
 to `f_t dz` (Liouville transport of `eq:vlasov`, TeX 88–92, 168–178).
@@ -146,6 +174,24 @@ structure IsVlasovFrame (α T : ℝ) (f : ℝ → Phase → ℝ)
   `f_0 dz` (TeX 88–92, 168–178). -/
   pushes_measure_backward : ∀ t ∈ profileTimeInterval T,
     MeasurePreserving (Φ 0 t) (vlasovMeasure f t) (vlasovMeasure f 0)
+
+/-- Free transport is a Vlasov frame for the zero density, proving
+`IsVlasovFrame` non-vacuous. -/
+theorem freeCharacteristic_isVlasovFrame (α T : ℝ) :
+    IsVlasovFrame α T (fun _ _ => (0 : ℝ)) freeCharacteristic where
+  characteristics := freeCharacteristic_isVlasovCharacteristicFamily α T
+  pushes_measure := by
+    intro t ht
+    have hmeas : Measurable (freeCharacteristic t 0) := by
+      unfold freeCharacteristic velocity
+      fun_prop
+    exact ⟨hmeas, by simp [vlasovMeasure]⟩
+  pushes_measure_backward := by
+    intro t ht
+    have hmeas : Measurable (freeCharacteristic 0 t) := by
+      unfold freeCharacteristic velocity
+      fun_prop
+    exact ⟨hmeas, by simp [vlasovMeasure]⟩
 
 /-- The forward characteristic `Φ_{t,0}` from the initial time `0` to time
 `t` (TeX 168–178). -/
@@ -215,6 +261,11 @@ the product law `G_t = f_t^{⊗ N}`. -/
 def IsSeparatelyCentredKernel (μ : Measure Phase) (P : Phase → Phase → ℝ) : Prop :=
   (∀ z : Phase, ∫ z' : Phase, P z z' ∂μ = 0) ∧
     (∀ z' : Phase, ∫ z : Phase, P z z' ∂μ = 0)
+
+/-- The zero kernel is separately centred (TeX 176–180, 380–382). -/
+theorem exists_isSeparatelyCentredKernel (μ : Measure Phase) :
+    ∃ P : Phase → Phase → ℝ, IsSeparatelyCentredKernel μ P :=
+  ⟨fun _ _ => 0, by simp [IsSeparatelyCentredKernel]⟩
 
 /-! ## Regularised kernels and fields (TeX 389–393) -/
 
@@ -626,6 +677,17 @@ theorem exists_isLinearisedPropagator {μ : Measure Phase}
       IsLinearisedPropagator Set.univ K T U := by
   sorry
 
+/-- The zero operator kills constants (TeX 134–138, 176–180). -/
+theorem exists_killsConstants {μ : Measure Phase} [IsFiniteMeasure μ] :
+    ∃ A : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ, KillsConstants A :=
+  ⟨0, by intro c; simp⟩
+
+/-- The identity operator fixes constants, giving a non-vacuous constant
+extension (TeX 134–138, 169–171). -/
+theorem exists_fixesConstants {μ : Measure Phase} [IsFiniteMeasure μ] :
+    ∃ A : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ, FixesConstants A :=
+  ⟨1, by intro c; rfl⟩
+
 /-- The zero generator and the identity propagator satisfy the
 propagator interface (non-vacuity check; TeX 172–180). -/
 theorem isLinearisedPropagator_zero {μ : Measure Phase} (S : Set ℝ) :
@@ -648,5 +710,18 @@ theorem isLinearisedPropagator_zero {μ : Measure Phase} (S : Set ℝ) :
       ∫ y : Phase, (0 : ℝ) * (f : Phase → ℝ) y ∂μ
     rw [hx]
     simp
+
+/-- The zero generator and identity propagator give a non-vacuous
+`IsLinearisedPropagator` instance (TeX 172–180). -/
+theorem exists_isLinearisedPropagator_zero {μ : Measure Phase} (S : Set ℝ) :
+    ∃ (K : ℝ → Phase → Phase → ℝ)
+      (T : ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ))
+      (U : ℝ → ℝ → (Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)),
+      IsLinearisedPropagator S K T U := by
+  refine ⟨fun (_ : ℝ) (_ : Phase) (_ : Phase) => (0 : ℝ),
+    (fun (_ : ℝ) => (0 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)),
+    (fun (_ : ℝ) (_ : ℝ) => (1 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ)), ?_⟩
+  exact isLinearisedPropagator_zero S
+
 
 end RieszChaos

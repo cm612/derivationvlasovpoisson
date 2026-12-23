@@ -62,19 +62,10 @@ lemma rieszAcceleration_eq_zero_of_le_one {N : ℕ} (hN : N ≤ 1) (α : ℝ)
   simp [hempty]
 
 /-- There is a collision-free configuration for every `N`
-(`Coulomb-subcritical-rev1.tex`, TeX 80–82): assign to particle `i` the
-distinct positions `(i : ℝ) • e₀` on a fixed nonzero axis `e₀`. In
-particular the ODE condition of `IsRieszParticleFlow` is not vacuous. -/
-lemma exists_isCollisionFree_config (N : ℕ) : ∃ Z : Config N, IsCollisionFree Z := by
-  let e : Pos := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
-  refine ⟨fun i => ((i : ℝ) • e, 0), ?_⟩
-  intro i j hij heq
-  apply hij
-  apply Fin.ext
-  change (i : ℝ) • e = (j : ℝ) • e at heq
-  have h0 := congrArg (fun p : Pos => p (0 : Fin 3)) heq
-  simp [e, EuclideanSpace.single] at h0
-  exact_mod_cast h0
+(`Coulomb-subcritical-rev1.tex`, TeX 80–82). This aliases the non-vacuity
+lemma proved beside `IsCollisionFree` in `Setting.Prelude`. -/
+lemma exists_isCollisionFree_config (N : ℕ) : ∃ Z : Config N, IsCollisionFree Z :=
+  exists_isCollisionFree N
 
 /-- Total function `S : ℝ → Config N → Config N` is a flow of the Riesz
 particle system `eq:newton` off the initial collision set
