@@ -156,7 +156,9 @@ public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
+public import VPFPChaos.Stops.ExitMass
 public import VPFPChaos.Stops.ExitTools
+public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial

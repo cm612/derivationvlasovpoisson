@@ -110,3 +110,4 @@
 | ENDGAME E4 (part) | `likelihood_transfer`, for a general law with entropy at most `E`; the form for `CompSetting` follows with `comp_entropy_time` | `Endgame/Likelihood.lean` | PROVED, standard axioms |
 | STOPS A (part) | `hit_sign` | `Stops/HitSign.lean` | PROVED, standard axioms |
 | ENDGAME E3 (part) | `initial_pair_close` | `Endgame/Close.lean` | PROVED, standard axioms |
+| STOPS X1 | `exit_V` (velocity exits), with the common mesh reduction | `Stops/{ExitMass,ExitV}.lean` | PROVED, standard axioms |
