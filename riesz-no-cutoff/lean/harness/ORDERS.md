@@ -327,3 +327,19 @@ Read from the source, not compiled (this is done at Gate 2a). The collision-safe
 2. The same check for every object over which a headline quantifies (`D`, `B`, `W`, `res`, `L`, `ψ`): give in `AUDIT.md` a table "object / existence node / hypotheses", one line for each headline, and check that the hypotheses of the headline imply those of the node.
 
 Continue with R3, R4, R5 without waiting. Next stop: STOP 2 (Gate 2a).
+
+## 2026-12-23, review of batch R3 (`bf08124`, `910a60d`): ACCEPTED, with one correction to `lemma_mid`
+
+Read from the source and compared with the TeX; not compiled (this is done at Gate 2a). The locality clause of `lemma_micro_symbol`, the new fields of `RegularisedBackwardData`, `UniformShellTimeStarBound` and the flat existence node are right.
+
+**R3-fix 1 (the conclusion of `lemma_mid` is stronger than what the paper proves).** The bound on `‖P_r^*‖_∞` is stated as `UniformLittlePowerWith K scData.delta B 1`, that is with the *same* exponent `delta` as the hypotheses.
+The paper says `‖P_r^*‖_∞ ≪ 1`, and its proof (last paragraph, "It remains to truncate the correction at a small power `N^{-η}` … by choosing `η` small enough") gives an exponent `η` which is in general smaller than `delta`.
+Replace it by `∃ η : ℝ, 0 < η ∧ UniformLittlePowerWith K η B (fun _ _ => 1)`, with `η` independent of `z`. Nothing downstream should need more than `η > 0`; report if something does.
+
+**R3-fix 2 (a missing uniformity).** `r_power`, …, `nu_power` hold for each `z` separately, with constants which may depend on `z`. The proof sums over `O(log N)` dyadic shells between these lengths and absorbs the logarithms in `N^η`, uniformly in `z`.
+Add to `ShellMidScaleData` a field: `∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, (N : ℝ) ^ (-C) ≤` each of `r, h, c, B, L, e, nu`. It is immediate for the two rows, whose exponents are affine in `z` on a compact interval.
+(For most of the lengths it follows from the other fields; stating it avoids a detour.)
+
+Check the same two points, "same exponent in hypothesis and conclusion" and "power scale only pointwise in a parameter", in all other statements, and report the list, also if it is empty.
+
+Continue with R4 and R5 without waiting. Next stop: STOP 2 (Gate 2a), where I compile the branch.
