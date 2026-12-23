@@ -1,5 +1,20 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: torus unfolding and periodic equivariance (this commit; merged main bf5a1ce)
+
+**PROVED:** `Forward/Unfold.lean`, `Phi_cell_invariant` (F2c), exact blueprint statement; auxiliary `Phi_lattice_equivariant`, `Phi_periodic_update`, `Pk_periodic`. The proof compares fundamental domains rather than expanding a finite lattice sum: periodic equivariance of the lifted flow follows by uniqueness of the shifted regular ODE; the pullback of the configuration cell is another fundamental domain. Mathlib's `IsAddFundamentalDomain.setIntegral_eq` equates the periodic integrals, and volume preservation and the indicator integral-map identity give the desired result. The original support/boundedness/integrability inputs are retained; the fundamental-domain equality is more general (integrability is equivalent on the two domains). In whole space the cell is univ. The semigroup periodicity lemma explicitly requires periodic killing rate and input.
+
+Direct Lean check passed; canonical target build passed (6750 jobs).
+```
+'VPFPChaos.Phi_cell_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_lattice_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_periodic_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No statement changes, sorry, or heartbeat overrides.
+
+**OPEN:** `Pk_small_off`, `Phi_eq_solAt` (item 7).
+
 ## 2026-12-23 — dot W1: volume preservation and path reversal (this commit; merged main 5151729)
 
 **PROVED:** `VPFPChaos/Forward/Liouville.lean`, `Phi_measurePreserving` and `Phi_reverse` (F2a/b). Both statements unchanged, no new assumptions. For volume preservation, subtract the primitive of the velocity noise increment from the position slot of the split deterministic ODE. The resulting Hamiltonian flow has the time-dependent force evaluated at translated positions. Global Lipschitz continuity and the existing Part A Lie–Trotter Liouville theorem apply; conjugation by the split equivalence and translation preserve volume. For reversal, the reversed noise increment is exactly the difference between the forward increments at the terminal and reversed times. Reverse the shifted ODE on the closed interval; the initial state is the flipped terminal state and Gronwall gives equality on the interval. No requirement that the initial noise value be zero. No differentiating the flow, sorry, or heartbeat override.
