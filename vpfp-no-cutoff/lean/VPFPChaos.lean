@@ -169,6 +169,7 @@ public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
+public import VPFPChaos.Stops.Original
 public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
