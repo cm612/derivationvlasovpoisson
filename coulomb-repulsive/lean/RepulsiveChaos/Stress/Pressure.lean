@@ -3,6 +3,7 @@ public import RepulsiveChaos.Stress.Pressure.Action
 public import RepulsiveChaos.Stress.Pressure.Kernel
 public import RepulsiveChaos.Stress.Pressure.Cube
 public import RepulsiveChaos.Stress.Pressure.Determinant
+public import RepulsiveChaos.Stress.Pressure.Meas
 
 @[expose] public section
 namespace RepulsiveChaos
