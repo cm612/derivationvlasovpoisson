@@ -1,5 +1,24 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: Section 3 mesh group M (this commit; merged main aa9ba67)
+
+**PROVED**: `Stops/Mesh.lean`: all seven blueprint declarations `Qf_move`, `ordered_sum_lower`, `rd_move`, `exitQ_mesh`, `exitM_mesh`, `noise_event`, `exitV_mesh`. The statements match the blueprint with the existing explicit-N definitions. Standard axioms only, no sorry, no changes outside the file and this report. The target `lake build VPFPChaos.Stops.Mesh` passed (6922 jobs); the following independent audit checked all seven signatures and their transitive axioms.
+
+
+```
+'VPFPChaos.Stops.Qf_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.ordered_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.rd_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.exitQ_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.exitM_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.noise_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.exitV_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The preceding mesh construction uses ceil(t/δ)-1, hence always a strictly earlier point for positive stops, also at exact grid times. The deterministic distance bound integrates the relative velocities (the common mark cancels); the endpoint is a Lebesgue-null singleton. The ordered-prefix combinatorial estimate uses induction with the prefix extended by the first chosen label. The Brownian event uses a finite union and the exponential tail, absorbing the horizon into N0. For the repulsive radius rStarE = (N L²)⁻¹, the blueprint prose bound C(NL)² must be C N²L⁴, still o(1) drift impulse on meshes N⁻³; this is explicitly proved using log⁴ N = o(N). The attractive bound is included in that bound. No theorem statement changes. Qf_move actually admits N0=1. Next: Repulsion.lean, then Lifetime.lean.
+
+
+
 ## 2026-12-23 — dot W1: final forward domination (this commit; merged main 4b748bd)
 
 **PROVED:** `Forward/Dominate.lean`: F9 `forward_test_inequality`, F10 `measure_le_of_forall_test`, F11 `forward_dominate_from_parts`, and ENDGAME E7 `forward_dominate`. Each exact blueprint statement, no extra hypotheses. The intermediate proofs are all closed. **Part C forward group complete.**
