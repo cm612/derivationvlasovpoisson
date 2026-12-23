@@ -31,3 +31,7 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 ## 2026-12-23, answer to the report on 60e9c3f
 
 `WienerRev.lean` is checked and merged. Your periodicity audit is noted. Go on with item 3.
+
+## 2026-12-23, answer to the report on c2c1451
+
+`WeakTime.lean` is checked and merged; the statement is the one of the blueprint. Go on with item 4 (`Mollify.lean`).
