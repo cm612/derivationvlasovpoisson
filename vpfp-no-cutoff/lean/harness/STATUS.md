@@ -39,3 +39,4 @@
 | Hierarchy F1 | flux estimate `eq:flux` (`flux_bound`), p = 256, both signs, both geometries | `Hierarchy/Flux.lean` | PROVED, standard axioms |
 | Hierarchy E2 (fixed time) | static energy inequality `energy_static` (integration by parts, Young), `p ≥ 3`; divergence-free transport field | `Hierarchy/EnergyStatic.lean` | PROVED, standard axioms; `EnergyMoll`, `Energy` to do |
 | Hierarchy E2 (plan) | mollified energy inequality and passage to the limit, statements checked with Lean | `harness/blueprint/ENERGY.md` | plan |
+| Hierarchy G1, G2 | logistic bound, integral Gronwall lemma, descending comparison in `k` | `Hierarchy/Comparison.lean` | PROVED, standard axioms |

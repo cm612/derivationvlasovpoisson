@@ -1,5 +1,6 @@
 module
 
+public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.EnergyStatic
 public import VPFPChaos.Hierarchy.Flux
