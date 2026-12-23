@@ -228,6 +228,56 @@ Pinned verification `lake build RepulsiveChaos.Infra.Coarea` succeeds 6414 jobs,
 ```
 Chief main 63d362d accepted P5; next V1/projected_virial. W1 is completing particleFlow_facts so no use of its open statement as a proof dependency. Will work on the independent deterministic projected virial first if actual-law interface still open.
 
+## 2026-12-23 — V1 projected_virial READY
+Completed frozen `projected_virial` in `Step/Virial/Proofs.lean`; exact wrapper in `Step/Virial.lean`, original four definitions relocated unchanged to `Step/Virial/Defs.lean`. Proof uses equivalent C¹ bounded rational tests sat(a,x)=x/(a+|x|), φ=sat(η,·)+sat(ε,·), ψ=U sat(U,·) with U=512ks; η is a positive lower bound on the finitely many distinct-pair separations on the compact interval. This avoids nonsmooth sign limit, and no control on absolute velocities enters. Establish odd-force ordered pair sum swap, third-label monotone term and derivative Lipschitz error, coordinate projection sum of squares, repulsive radial force and cap, slow/fast direct/transport split, absorption. Integrate each ordered pair exactly once on its final active interval using FTC, bound both endpoints; convert to original unordered work. Uses checked coreForce continuity and actual trajectory definition. Constant 200000 explicit, statement and all hypotheses unchanged.
+Pinned `lake build RepulsiveChaos.Step.Virial` succeeds 6898 jobs; warnings elsewhere only and minor local linter warnings, no sorry in Virial. `lake env lean /tmp/virial-axioms.lean` exits 0; all 44 named definitions/theorems have only [propext, Classical.choice, Quot.sound]:
+```
+'RepulsiveChaos.virialSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSatDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSat_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSat_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSat_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialSatDeriv_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhiD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsiD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhi_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsiD_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPhi_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsiD_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPsiD_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_accel_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_coordinate_force_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.coord_abs_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPairRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_array_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_core_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_core_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_core_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_core_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_actual_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPairTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPairTest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virialPairTest_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_active_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_active_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_exterior_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.virial_uniform_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_virial_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.activeLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.physicalPairForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.physicalExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.physicalWeightedWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_virial' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Latest chief main 888f6bd accepts Coarea V2, Flow closed except referenceFlow_exists. Per latest order next Stress/Pressure D8–D13; Part F paused until after Pressure. X1–X5 and Stress Setting/Correction proofs belong to other writers; no edits there. Will prove independent geometry and any downstream statement whose dependencies have passed axiom checks; if their transitive proofs are still OPEN, isolate conditional lemma proofs and report dependencies explicitly.
 ## 2026-12-23 — dot W1: S2 reference flow complete
 
 `RepulsiveChaos.referenceFlow_exists` is proved, with the exact original statement, in `Infra/Flow/Reference.lean` and referenced by the frozen interface. The proof derives the spatial marginal's uniform $L^\infty$, mass, Lipschitz and $1/2$-Hölder bounds directly from the data; kernel elliptic regularity proves genuine differentiability of the field before using the stated derivative bound. Continuous clamped fields follow by dominated convergence, Scheffé, and the near/far convolution estimate. Every interior pair of times lies in a closed subwindow where a frozen global flow is available. ODE uniqueness on intersections glues these flows, including continuous dependence and Liouville. The PDE chain rule on the padded interval proves exactly the pushforward law. No global VP solution or additional differentiability assumption is used.
@@ -239,3 +289,72 @@ Pinned `lake build RepulsiveChaos.Infra.Flow`: successful (6692 jobs). `#print a
 All four frozen statements preserved verbatim, no sorry in `Likelihood/Stop.lean`. `stopTime_facts`: exact transported density on each good path, clamped measurable likelihood extension, compact first hit with inclusive endpoint, and measurable supremum over the compact subinterval (EReal). `likelihood_transfer`: pointwise density-ratio domination on the image of the pre-stop set, with zero particle density on the bad set. `transferred_tests`: deterministic grid union bound, joint measurable exceptional-time set, Tonelli and Markov; no product law at a random time. `preStop_path_caps`: exponential phase tail, polynomial previous-node grid, deterministic acceleration bound and path integration, conull good set. These proofs do not require the derivative part of F4 (the exact transported numerator suffices).
 
 Pinned `lake build RepulsiveChaos.Likelihood.Stop` succeeded (6758 jobs). Direct axiom print for `stopTime_facts`, `likelihood_transfer`, `transferred_tests`, `preStop_path_caps`: each only `[propext, Classical.choice, Quot.sound]`. Latest orders 6f3daf7 accept S2 and authorize Outer/Stop. Next: A04–A08 in `Likelihood/Outer.lean`.
+## 2026-12-23 — dot P: D8 partial, PSD/normalized spatial kernel and joint action supremum
+
+All 15 original Pressure definitions moved verbatim to `Stress/Pressure/Defs.lean`. Original theorem statements unchanged. New `Action.lean` proves the finite and countable sum of independently optimized frame actions is bounded by the single joint J (using exact sSup arithmetic, no selection measurability or optimizer). New `Kernel.lean` proves kernel continuity, compact support, nonnegativity, positive normalization and mass one, PSD rank-one cone closure and PSD of the projected stress. No OPEN interface used in these proofs (including the checked smooth-switch identity). Still required: D8 measurable/integrable matrix entries, translated-test convolution estimate, then determinant theorem X4 and cube/grid bounds. No changes to other writers' files. The original OPEN theorems in Pressure remain explicitly OPEN.
+
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6632 jobs); exact transitive axiom output of all checked helpers and moved definitions:
+```
+'RepulsiveChaos.pressure_actionFamily_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_frameActionSup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_frameActionSup_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_tsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_switch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_integral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_scaledStress_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_projectedStress_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.timeCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spaceCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projectedStress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.frameActionSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projectMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.mixedTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.slowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.slowShellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.prefixInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## 2026-12-23 — dot P: D8 determinant and D9 cube identity reductions
+
+`Stress/Pressure/{Cube,Determinant}.lean`: order-preserving enumeration of the actual filtered label cube, exact projected velocity pair and force block identities, PSD of both 3D tensors, and determinant specializing the two dimension cases to a single uniform constant. The two frozen public statements are now proved by reference to these checked reductions, with the existing inputs `determinant_integrability`, `projected_stress_facts`, `cube_det_identity`. **The public theorems remain transitively OPEN**, not certified until those inputs close. No new axioms or new sorry, no changes to shared interfaces. All reduction lemmas themselves have standard axioms. The remaining analytic D8 input (entry integrability and translated tests) is next. 
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6636 jobs).
+```
+'RepulsiveChaos.pressure_spaceTime_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_sum_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pair_sum_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_projected_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeVel_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeForce_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_pressure_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_velocity_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_det_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_determinant_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_determinant_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_matrix_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.determinant_integrability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_det_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_stress_facts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+```
