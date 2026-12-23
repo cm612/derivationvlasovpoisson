@@ -101,6 +101,8 @@ theorem green_split (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < 
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 →
       ContDiff ℝ (⊤ : ℕ∞) (smoothGreen g a) ∧
       (∀ x, |smoothGreen g a x| ≤ C/a) ∧
+      (∀ x, smoothGreen g a (-x) = smoothGreen g a x ∧
+        shortGreen g a (-x) = shortGreen g a x) ∧
       Measurable (shortGreen g a) ∧
       (∀ x, 0 ≤ shortGreen g a x ∧
         shortGreen g a x ≤ (distance g x 0)⁻¹ ∧

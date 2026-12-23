@@ -69,3 +69,15 @@ Ownership of the D2a proofs: dot W1 takes `Infra/Flow/*` (F1–F3), dot W2 takes
 
 Both gates are being audited against the papers, statement by statement. Do not change these files until the answer is here. The proofs of S3 (2d06381) will be compiled and merged with the answer.
 Meanwhile: Gate F1, the plan and audit of Part F (`coulomb-below-two-thirds/lean/harness/ORDERS.md`). Do not start D2c before the answer to D2b, since its statements consume those of D2b.
+
+## 2026-12-23, answer to Gate D2b (34249a7) and S3 (2d06381): APPROVED
+
+The auditor compared all statements with the paper line by line and recomputed the constants (`correction_primitive_facts`, `weighted_triple_tensor`, `observation_mass`, all scale exponents); no false and no vacuous statement was found. I compiled all modules: only `sorry` warnings. S3 is merged: four theorems, standard axioms. D22, D25, D32 and D36 are accepted as proofs on paper; they get a second detailed reading before anyone formalises them.
+Corrections, made by me on `main` (merge before you continue):
+
+1. `excursion_budget_facts`, measurability in `ρ`: for `volume.restrict (Icc (1/2) 1)`, not on all of `ℝ`. V2 gives it only there, and it is used only there.
+2. `fast_speed_geometry`: the docstring now says that G13 uses the `c` of `fast_passage_bound`. Each of the three theorems chooses its own `c`.
+3. `LONG.md`: the difference between `cleanLong` and the paper is recorded.
+
+**Next: Gate D2c** (`Likelihood`, `Step`, `Restart`, `Blocks`, `Final`), same standard. All of D2c must end in the headline statements of `Setting/Law.lean` without any extra hypothesis; give in the blueprint the list "hypothesis of a lemma / node that proves it".
+Order of your work now: (1) D2c; (2) Gate F1, the remaining sections; (3) proofs of Part D that you may start while a gate is under review: `Infra/Product` (P1–P5), then `Infra/Coarea` (V1–V2). W1 has `Infra/Flow`, W2 has `Infra/Convex`.

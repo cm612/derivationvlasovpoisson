@@ -13,3 +13,8 @@ Source: `coulomb-below-two-thirds/Coulomb-739.tex` (frozen; 13430 lines) and `Co
 
 The paper is long: work section by section, one commit per section, and put a short summary at the top of each file. A partial F1 (sections 1–4) may be submitted first as `GATE F1a READY`. Report in `coulomb-below-two-thirds/lean/harness/REPORTS.md`.
 When an answer to D2b or E2a appears on `main`, corrections there have priority over F1.
+
+## 2026-12-23: Gate F1a (eb7578a) received and merged
+
+Good work; the review comes with the complete F1. Your proposal of two separate interfaces (inner full signed work, outer square with specialised comparisons) is accepted; so is the separation between the restriction of `sel:signed` to a slab and a new continuation argument.
+The answers to D2b and E2a are on `main`: D2c comes first, then F1 sections 5–12 with the statement-by-statement comparison with Part D.

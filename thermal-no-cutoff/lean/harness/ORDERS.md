@@ -17,3 +17,12 @@ Plan, audit and conventions are accepted and merged. Answers and conditions:
 8. **Local flow (F1, F2)**: Part C has local existence, continuation and measurability for the collision-free set (`VPFPChaos/Infra/ODE`). Copy what fits, with provenance. The volume argument by patches with the least safe threshold is approved.
 
 Phase 2 of Part E starts only after Gate D2a of Part D has been submitted; then you may prepare **Gate E2a** (setting, headline statements, and the statements of P1–P5, K1–K3, F1–F3) while Part D waits for a review. The conditions for D2 in `coulomb-repulsive/lean/harness/ORDERS.md` apply here as well.
+
+## 2026-12-23, answer to Gate E2a (17ca102): APPROVED
+
+All statements were compared with the paper and all modules compile. No false or vacuous statement was found. One addition, made by me on `main`:
+
+1. `green_split` now also gives evenness of `smoothGreen g a` and `shortGreen g a`; `KernelData.symmetric` needs it in `partition_estimate`. Proof: `green` is even, `nu` is radial, and for the torus reindex the lattice sum by `k ↦ -k`.
+
+To observe in the later gates: the constants of `attraction`, `paths`, `repulsive_entropy` are uniform in `ρ`, so no later lemma may use a property of `ρ` beyond the bound `C_ρ` (for example a modulus of continuity of `∇²ρ`). In `paths` the `N0` of the proof must not depend on the final `C`.
+The torus Green function: W2's construction is complete and merged in Part C (`VPFPChaos/Infra/Torus/*`, `exists_torus_interaction`); `torusGreen_exists_unique` (existence part), `torusGreen_facts` and `torusGreen_poisson_off` should be obtained by copying these files, with their provenance. Gate E2b (the remaining statements) comes after D2c and F1.
