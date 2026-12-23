@@ -1,9 +1,9 @@
 module
-public import RepulsiveChaos.Likelihood.Average
+public import RepulsiveChaos.Likelihood.Outer.A04
 
 @[expose] public section
 namespace RepulsiveChaos
-open MeasureTheory Set
+open MeasureTheory Set Filter Topology
 open Classical
 open scoped ENNReal
 
@@ -38,7 +38,7 @@ theorem outermost_test (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)
         productLaw f t N {Z | C*a*likelihoodScale δ N <
           |scoreSum f (outerForce χ δ σ N) t Z|} ≤
           ENNReal.ofReal (Real.exp (-a*likelihoodScale δ N)) := by
-  sorry
+  exact outermost_test_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A05: velocity derivative of the smooth middle kernel, separately centred
 in the fresh mark. Both absolute rows are bounded; derivatives are genuine
