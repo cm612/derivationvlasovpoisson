@@ -34,3 +34,4 @@
 | C5 (S1, S2) | adjacency of cubes, number of connected sets of cubes | `Step/Shapes/{Defs,Adjacency,Walks}.lean` | PROVED (haikuC26), standard axioms; five definitions moved from `Step/Geometry.lean` with unchanged text |
 | A03 (first part) | `primitive_shell_bounds` | `Likelihood/{ShellProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | LONG | `radial_repulsion_lower` (elementary strong monotonicity of the core force) | `Long/{RadialProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms; `ChordLength.lean` is closed |
+| G5 | `full_relative_force` | `Long/{ForceBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |
