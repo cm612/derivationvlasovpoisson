@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Long.Observations
 public import RepulsiveChaos.Long.AffineGreenProof
 public import RepulsiveChaos.Long.GreenNeumannProof
+public import RepulsiveChaos.Long.ConvexShellProof
 public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
@@ -330,7 +331,122 @@ theorem convex_shell_time (sigma c : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1)
       ∀ S : Set ℝ, MeasurableSet S → S ⊆ Ioo b d →
       (∀ z ∈ S, R/2 < u z ∧ u z ≤ R ∧ c*a*R^(1-sigma) ≤ deriv (deriv u) z) →
       volume S ≤ ENNReal.ofReal (C*R^(sigma/2)/Real.sqrt a) := by
-  sorry
+  have hsc : 0 < Real.sqrt c := Real.sqrt_pos.2 hc
+  refine ⟨2 / Real.sqrt c, div_pos two_pos hsc, ?_⟩
+  intro u b d R a hbd hR ha hu hconv S hS hSsub hvals
+  have hdiffu : Differentiable ℝ u := hu.differentiable (by norm_num)
+  have hC1 : ContDiff ℝ 1 (deriv u) := ((contDiff_succ_iff_deriv (n := 1)).mp hu).2.2
+  have hmono : MonotoneOn (deriv u) (Icc b d) :=
+    ConvexOn.monotoneOn_deriv hconv (fun x _ => hdiffu x)
+  have hpos_int : ∀ z ∈ Ioo b d, 0 ≤ deriv (deriv u) z := by
+    intro z hz
+    have h0 := hmono.derivWithin_nonneg (x := z)
+    rwa [derivWithin_of_mem_nhds (Icc_mem_nhds hz.1 hz.2)] at h0
+  have hpos2 : ∀ z ∈ Icc b d, 0 ≤ deriv (deriv u) z := by
+    have hcl : closure (Ioo b d) ⊆ {x | 0 ≤ deriv (deriv u) x} :=
+      closure_minimal (fun z hz => hpos_int z hz)
+        (isClosed_le continuous_const (hC1.continuous_deriv le_rfl))
+    rw [closure_Ioo hbd.ne] at hcl
+    exact fun z hz => hcl hz
+  obtain ⟨t, ht, htmin⟩ :=
+    isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hbd.le) hu.continuous.continuousOn
+  have hκ : 0 < c * a * R ^ (1 - sigma) :=
+    mul_pos (mul_pos hc ha) (Real.rpow_pos_of_pos hR _)
+  have hright := right_half hu hbd hpos2 htmin ht hκ hR hS hSsub
+    (fun z hz => ⟨(hvals z hz).1, (hvals z hz).2.1⟩) (fun z hz => (hvals z hz).2.2)
+  -- left half via reflection x ↦ -x
+  have hv : ContDiff ℝ 2 (fun x => u (-x)) := hu.comp contDiff_neg
+  have hdv_fun : deriv (fun x => u (-x)) = fun x => deriv u (-x) * -1 := by
+    funext x
+    have h1 : HasDerivAt (fun x => u (-x)) (deriv u (-x) * -1) x :=
+      (hdiffu (-x)).hasDerivAt.comp x (hasDerivAt_neg x)
+    exact h1.deriv
+  have hdv2 : ∀ x, deriv (deriv (fun x => u (-x))) x = deriv (deriv u) (-x) := by
+    intro x
+    rw [hdv_fun]
+    have h2 : HasDerivAt (fun x => deriv u (-x)) (deriv (deriv u) (-x) * -1) x :=
+      (hC1.differentiable (by norm_num) (-x)).hasDerivAt.comp x (hasDerivAt_neg x)
+    rw [(h2.mul_const (-1)).deriv]
+    ring
+  have hpos2v : ∀ z ∈ Icc (-d) (-b), 0 ≤ deriv (deriv (fun x => u (-x))) z := by
+    intro z hz
+    rw [hdv2]
+    exact hpos2 (-z) ⟨by linarith [hz.2], by linarith [hz.1]⟩
+  have hminv : IsMinOn (fun x => u (-x)) (Icc (-d) (-b)) (-t) := by
+    refine isMinOn_iff.2 (fun x hx => ?_)
+    show u (-(-t)) ≤ u (-x)
+    rw [neg_neg]
+    exact isMinOn_iff.1 htmin (-x) ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  have ht' : -t ∈ Icc (-d) (-b) := ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  have hSm : MeasurableSet ((fun x : ℝ => -x) ⁻¹' S) := hS.preimage measurable_neg
+  have hSm_sub : (fun x : ℝ => -x) ⁻¹' S ⊆ Ioo (-d) (-b) :=
+    fun x hx => ⟨by linarith [(hSsub hx).2], by linarith [(hSsub hx).1]⟩
+  have hleft := right_half hv (by linarith : -d < -b) hpos2v hminv ht' hκ hR hSm hSm_sub
+    (fun z hz => ⟨(hvals (-z) hz).1, (hvals (-z) hz).2.1⟩)
+    (fun z hz => by rw [hdv2]; exact (hvals (-z) hz).2.2)
+  have vneg : ∀ A : Set ℝ, volume ((fun x : ℝ => -x) ⁻¹' A) = volume A :=
+    fun A => Measure.measure_preimage_neg volume A
+  have hset : (fun x : ℝ => -x) ⁻¹' S ∩ Ici (-t) = (fun x : ℝ => -x) ⁻¹' (S ∩ Iic t) := by
+    ext x
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_Ici, Set.mem_Iic]
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨h1, by linarith⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨h1, by linarith⟩
+  rw [hset, vneg] at hleft
+  -- assemble the two halves
+  have hfinP : volume (S ∩ Ici t) ≠ ⊤ :=
+    ne_top_of_le_ne_top (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+      (measure_mono (fun z hz => hSsub hz.1))
+  have hfinM : volume (S ∩ Iic t) ≠ ⊤ :=
+    ne_top_of_le_ne_top (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+      (measure_mono (fun z hz => hSsub hz.1))
+  have hcover : S ⊆ (S ∩ Ici t) ∪ (S ∩ Iic t) := fun x hx => by
+    by_cases h : t ≤ x
+    · exact Or.inl ⟨hx, h⟩
+    · exact Or.inr ⟨hx, (not_le.1 h).le⟩
+  have hvolS : volume S ≤ volume (S ∩ Ici t) + volume (S ∩ Iic t) :=
+    (measure_mono hcover).trans (measure_union_le _ _)
+  rw [← ENNReal.ofReal_toReal hfinP, ← ENNReal.ofReal_toReal hfinM,
+    ← ENNReal.ofReal_add ENNReal.toReal_nonneg ENNReal.toReal_nonneg] at hvolS
+  -- square-root algebra: m² c a R^(1-σ) ≤ R gives m √c √a ≤ R^(σ/2)
+  have hrsq : (R ^ (sigma/2)) ^ 2 = R ^ sigma := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hR.le]
+    norm_num
+  have hRsplit : R ^ (1 - sigma) * R ^ sigma = R := by
+    rw [← Real.rpow_add hR]
+    norm_num
+  have hpowpos : 0 < R ^ (1 - sigma) := Real.rpow_pos_of_pos hR _
+  have key : ∀ m : ℝ, 0 ≤ m → m ^ 2 * (c * a * R ^ (1 - sigma)) ≤ R →
+      m * (Real.sqrt c * Real.sqrt a) ≤ R ^ (sigma/2) := by
+    intro m hm hmR
+    have h1 : (m * (Real.sqrt c * Real.sqrt a)) ^ 2 * R ^ (1 - sigma)
+        ≤ (R ^ (sigma/2)) ^ 2 * R ^ (1 - sigma) := by
+      have e1 : (m * (Real.sqrt c * Real.sqrt a)) ^ 2 * R ^ (1 - sigma)
+          = m ^ 2 * (c * a * R ^ (1 - sigma)) := by
+        rw [mul_pow, mul_pow, Real.sq_sqrt hc.le, Real.sq_sqrt ha.le]
+        ring
+      have e2 : (R ^ (sigma/2)) ^ 2 * R ^ (1 - sigma) = R := by
+        rw [hrsq, mul_comm, hRsplit]
+      rw [e1, e2]
+      exact hmR
+    have h2 := le_of_mul_le_mul_right h1 hpowpos
+    have hy : 0 ≤ R ^ (sigma/2) := Real.rpow_nonneg hR.le _
+    have hx : 0 ≤ m * (Real.sqrt c * Real.sqrt a) :=
+      mul_nonneg hm (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+    nlinarith [h2, hx, hy]
+  have hkp := key _ ENNReal.toReal_nonneg hright
+  have hkm := key _ ENNReal.toReal_nonneg hleft
+  have hP : 0 < Real.sqrt c * Real.sqrt a := mul_pos hsc (Real.sqrt_pos.2 ha)
+  have hEq : 2 / Real.sqrt c * R ^ (sigma/2) / Real.sqrt a
+      = 2 * R ^ (sigma/2) / (Real.sqrt c * Real.sqrt a) := by
+    field_simp
+  have hsum : (volume (S ∩ Ici t)).toReal + (volume (S ∩ Iic t)).toReal
+      ≤ 2 / Real.sqrt c * R ^ (sigma/2) / Real.sqrt a := by
+    rw [hEq, le_div_iff₀ hP, add_mul]
+    linarith [hkp, hkm]
+  exact hvolS.trans (ENNReal.ofReal_le_ofReal hsum)
 
 /-- G5e: exact change of variable removing the negative zeroth-order term.
 The derivative of z is g^(-2) and u(z(y))=r(y)/g(y). Actual C² functions

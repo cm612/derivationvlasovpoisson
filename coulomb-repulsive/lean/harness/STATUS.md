@@ -24,3 +24,4 @@
 | D8 (part) | the pressure entries are measurable and integrable | `Stress/Pressure/Meas.lean` | PROVED (dot P), checked |
 | A01 `primitive_transport` | transport of the averaged pair kernel | `Likelihood/{TransportCalc,TransportProof,PrimitiveProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | D4 (part) | `stress_chord_first`: the acceleration bound, first half of `stress_chord_bound` | `Stress/Correction.lean` | PROVED (haikuC25); second half open |
+| LONG | `convex_shell_time` (time of a convex function in a shell) | `Long/{ConvexShellProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
