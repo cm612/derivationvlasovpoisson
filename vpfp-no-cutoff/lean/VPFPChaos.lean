@@ -5,7 +5,10 @@ public import VPFPChaos.Endgame.Assembly
 public import VPFPChaos.Endgame.Bias
 public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
+public import VPFPChaos.Endgame.CompExch
+public import VPFPChaos.Endgame.CompPaths
 public import VPFPChaos.Endgame.DefsForce
+public import VPFPChaos.Endgame.DeltaGood
 public import VPFPChaos.Endgame.EntropyCase
 public import VPFPChaos.Endgame.EntropyRange
 public import VPFPChaos.Endgame.IidQ
@@ -14,6 +17,7 @@ public import VPFPChaos.Endgame.Integrand
 public import VPFPChaos.Endgame.KernelIntegrals
 public import VPFPChaos.Endgame.Likelihood
 public import VPFPChaos.Endgame.OccDefs
+public import VPFPChaos.Endgame.OccPointwise
 public import VPFPChaos.Endgame.OccTest
 public import VPFPChaos.Endgame.Setting
 public import VPFPChaos.Endgame.Statements
@@ -171,6 +175,7 @@ public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.FirstDefs
+public import VPFPChaos.Stops.FirstDual
 public import VPFPChaos.Stops.FirstTest
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign
