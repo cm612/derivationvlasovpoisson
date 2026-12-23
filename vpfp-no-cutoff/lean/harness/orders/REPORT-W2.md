@@ -1,5 +1,22 @@
 # dot W2 report
 
+## 2026-12-23 — `c6a5378a` — priority returned to Part C
+
+- **PROVED**, `Endgame/Likelihood.lean`: `likelihood_transfer`,
+  setting-independent. The inputs are a probability law, a measurable position
+  map, and a nonnegative real upper bound on its marginal entropy. Substitute
+  the blueprint's (\mathcal{A}(t)/(4\sigma)\) using `comp_entropy_time`
+  when `CompSetting` lands. `#print axioms`:
+  `[propext, Classical.choice, Quot.sound]`.
+- Part D X1 is merged: `Support` (`d90301b4`), `AtomicDual` (`1fe9357e`),
+  `AtomicMass` (`0bd06af6`), and `AtomicSupport` (`6c331071`). The target
+  statements and also `slopeImage_compact` were audited to standard axioms.
+  Per the new order no further convex modules were published. Checked local X2
+  proofs are preserved for when Part D reopens.
+- Next: `Close` (initial pairs, shell crossing and counting) when the
+  shared Endgame setting is available.
+
+
 ## 2026-12-23 — `66e3dbc2`, `b16f72bf`, `3a880bfb` — Part C extension complete
 
 - **PROVED**, `Stops/Potential.lean`: `potential_on_Aset` with the
