@@ -200,3 +200,7 @@ Open in `Infra/Convex` (owner W2): `subgradient_ae_expansion` (second order part
 **P**: now the rest of `Stress/Pressure.lean`; `projected_determinant_bound` and `cube_matrix_identity` need only the open names above.
 
 New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/StressChord.lean` (52 lemmas for `stress_chord_bound` and `pair_correction_bound`), `STEP-PROOFS.md` (`cube_shape_test`: haikuC26; `exterior_step_test`: free). **Free for a dot that finishes first**: StressChord parts A, B, C (files `Stress/Chord/{Calculus,Weights,Paths}.lean`); announce it in the report.
+
+## 2026-12-24, answer to 641420c (P): ACCEPTED, merged. D8 is closed.
+
+`projected_stress_facts` and `cube_matrix_identity` are closed with standard axioms, statements unchanged; the two local `maxHeartbeats` are noted. `projected_determinant_bound` waits only for `determinant_integrability`. Next for P: `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix`, `stress_three_budgets`, `stress_continuation` (D9–D13), which may use the open `projected_determinant_bound` and `stress_action_bound` by their statements. If W2 has not reported `determinant_integrability` when you are through, take it and `determinant_widths`.

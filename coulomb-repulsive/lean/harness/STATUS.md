@@ -35,3 +35,5 @@
 | A03 (first part) | `primitive_shell_bounds` | `Likelihood/{ShellProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | LONG | `radial_repulsion_lower` (elementary strong monotonicity of the core force) | `Long/{RadialProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms; `ChordLength.lean` is closed |
 | G5 | `full_relative_force` | `Long/{ForceBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |
+| D8 | `projected_stress_facts`, `cube_matrix_identity` | `Stress/Pressure/{Convolution,Assemble}.lean` | PROVED (dot P), standard axioms |
+| C5 (S3–S5) | one-particle moments, grid null set, factorisation for a fixed family of cubes | `Step/Shapes/{Moments,Grid,Factor}.lean` | PROVED (haikuC26), standard axioms |
