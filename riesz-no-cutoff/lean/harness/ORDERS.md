@@ -84,3 +84,41 @@ Orders:
    element of each hypothesis.
 3. The same check for the parameters: no hypothesis `∀ N, …` which fails only at N = 0 or N = 1.
 4. Report the correction in REPORTS.md. Then continue with B03 and B01 as planned.
+
+## 2026-12-23, review of `3cc863c` and `32d761c`: smoothness correction ACCEPTED
+
+I read the corrected `Prelude` and `Profile`, the new `Linearised`, and the interfaces of `Gaussian`,
+`Isonormal`, `SecondChaos`, `CentredL2`. The correction is right, no other occurrence of `ContDiff ℝ ⊤` is
+left, and the kernels, `IsVlasovFrame`, `IsonormalProcess`, `GaussianCoordinateLaw` and `centredL2` are
+faithful. Good work. Six orders, 1-4 before the statements B03 and B01:
+
+1. **Range of `exists_baseProfile`, `exists_strongProfile`.** They claim local existence for all 1 < α < 3.
+   For α > 2 the field `K * ρ` is less regular than `ρ` (loss of α - 2 derivatives) and a local theory in
+   smooth spaces is not available in general. State both for `1 < α ≤ 2`, which contains the range of all
+   the headline theorems, and record it as D2 in the DEVLOG. Prove only the strong one;
+   `exists_baseProfile` follows by `StrongProfile.toBaseProfile`.
+2. **`exists_isLinearisedPropagator` cannot be applied.** It asks for the representation and the continuity of
+   `T` for all real times, but `exists_pulledBackOperator` gives them on `[0, T+1]` only. State it on an
+   interval `S = Set.Icc a b`, with `ContinuousOn T S`. Add the missing node: `T_t` is norm-continuous on
+   `[0, T+1]`. Beware: `sup_z` of the difference of the kernels in Schur's test is NOT small, since the
+   displacement along the characteristics grows with |v|. Argument: the part of the kernel with
+   |x - x'| < r has small Schur norm uniformly in t, and the rest is a bounded kernel, continuous in t for
+   each (z, z'), so its Hilbert-Schmidt norm with respect to the probability measure `f_0 ⊗ f_0` is
+   continuous by dominated convergence.
+3. **`representsIntegralOperator_adjoint` does not cover the case we need.** For α ≥ 3/2, |K|² is not locally
+   integrable and `T_t` is not Hilbert-Schmidt. Replace the hypothesis by the two Schur bounds
+   (`∃ C`, for a.e. z, `∫ |K z z'| dμ(z') ≤ C`, and the same with the variables exchanged, `K` measurable);
+   keep the Hilbert-Schmidt version as a second lemma if you use it. Check every other place where a kernel
+   is assumed to be Hilbert-Schmidt: `T_t`, `b_s`, `J_t` are not for α ≥ 3/2. That `A_t` is, is a theorem of
+   the paper.
+4. **The space of B01, B03, B05.** State them on `HH = centredL2 (f_0 dz)` as in the paper, not on all of `L²`.
+   So the propagator interface needs a version on `HH` (`T_t` maps `HH` into `HH` by the second centring).
+   The Gaussian laws `N_C` need a complete basis: `HilbertBasis ℕ ℝ HH`, an orthonormal sequence is not
+   enough. Add the node that such a basis exists.
+5. In the headline theorems quantify over all `Φ`, `U` which satisfy the interfaces, with separate
+   nodes for existence, as you did for the particle flow. Uniqueness of `U` is then a lemma worth having
+   (Gronwall), since it makes the statement independent of the choice.
+6. The nodes `exists_secondChaosLimit` and `isSecondChaosLimit_eq_ae_of_resolution` do not depend on
+   anything open: you may give them, and the generic part of 2, to free provers now, before Gate 2a.
+
+Next: Gate 2a with B04, B03, B01 and the statements of sections 1-4.

@@ -719,6 +719,11 @@ at most the first time `Zr` fails `ρ`-separation; and the stops of the paper ma
 `D0 → D1 → D2 → D3 → D8a`; `D4 → D8e`; `D5 → D8a, D8c`; `D6` stands alone (used by D10, D11, HIERARCHY H1); `D7 → D8 → D9 → D10`; `D11` needs the ODE package.
 Sizes (lines): D0 100, D1 80, D2 150, D3 120, D4 300, D5 100, D6 120, D7 160, D8a 100, D8b 15, D8c 80, D8d 70, D8e 80, D9 150, D10 100+60, D11 200 (+250 in ODE) = about 2200 plus the ODE items.
 
+**Independent groups (for different writers).** (A) D0-D3: filtration, independence of increments, Gaussian increment moments (pure probability on `C(ℝ≥0,Pos)`; starts first). (B) D4: Brownian oscillation moment (`maximal_ineq`; independent of everything).
+(C) D5: Taylor/generator algebra for `C³_b` functions (pure calculus, independent). (D) D6: hitting times are stopping times (needs only D0). (E) D7-D9: mesh, step polynomial and the Dynkin identities (needs A, B, C; D enters only via `dynkin_marginal`'s stopped statements).
+(F) D10: clock lemma (needs D7 only for the definition of `live`, and `expMeasure`; otherwise independent). (G) D11: regularised process glue (needs the ODE package of haikuC1 and D7).
+Groups A, B, C, D are mutually independent, F is nearly so; E and G are the sequential ones.
+
 ## 3. What differs from the paper
 
 * The paper applies Itô's formula to `Φ(Z_{ζ∧T})` and to the marginal test functions. Here the same is obtained for `ψ ∈ C³_b` (bounded derivatives) by the mesh argument; the pair test function `Φ` of Lemma angular (smooth after the modification inside
