@@ -93,3 +93,4 @@
 | SETTING, non-vacuity | `exists_torus_interaction`: the periodic Coulomb interaction exists for both signs | `Infra/Torus/*.lean` (dot W2) | PROVED, standard axioms |
 | HIERARCHY, `eq:Yineq` | `Yr`, `Ynorm_muK_bdd`, `Y_ineq` | `Hierarchy/YIneq.lean` | PROVED, standard axioms (local maxHeartbeats: 1000000 three times, 4000000 for `Y_ineq`) |
 | HIERARCHY, `prop:weights` | `prop_weights`: `Y_k(t) ≤ C_0^k` on `[0,T]`, `C_0` before `A, M`, `T` before `N`. **Group HIERARCHY complete.** Stronger than the blueprint: no `A_0 < A`, and also `2 ≤ N_0`, `T ≤ log 2/κ` | `Hierarchy/PropWeights.lean` | PROVED, standard axioms |
+| STOPS Q, R | `exit_decomposition`, `clock_mass_eq`, `clock_pair_reduction`, `mu_supported`, `E_eq_mu`, `good_iff_not_bad`; `dual_relabel` (`eq:dual` for any labels), `dual_free_bound` | `Stops/{Reductions,RelabelAlg,Relabel}.lean` | PROVED, standard axioms |
