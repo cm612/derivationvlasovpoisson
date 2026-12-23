@@ -1,5 +1,8 @@
 module
 
+public import VPFPChaos.Infra.Dynkin.Moments
+public import VPFPChaos.Infra.Dynkin.Space
+public import VPFPChaos.Infra.Dynkin.Taylor
 public import VPFPChaos.Infra.Entropy.Density
 public import VPFPChaos.Infra.Entropy.DonskerVaradhan
 public import VPFPChaos.Infra.Entropy.Gibbs
