@@ -234,4 +234,715 @@ theorem theorem_main {α T : ℝ} {f : ℝ → Phase → ℝ}
   · intro t ht A hA
     exact theorem_main_contiguity hα1 hαmax hbase hstrong S hS t ht A hA
 
+
+open scoped InnerProduct InnerProductSpace
+
+/-- The flow `S_{t,s}` from time `s` to time `t`, written using the
+autonomous one-parameter flow `S` as `S (t - s)` (TeX 158-166). -/
+def timeShiftFlow {N : ℕ} (S : ℝ → Config N → Config N) (s t : ℝ) : Config N → Config N :=
+  S (t - s)
+
+lemma timeShiftFlow_apply {N : ℕ} (S : ℝ → Config N → Config N) (s t : ℝ) (Z : Config N) :
+    timeShiftFlow S s t Z = S (t - s) Z := rfl
+
+lemma timeShiftFlow_self {N : ℕ} {α : ℝ} {S : ℝ → Config N → Config N}
+    (hS : IsRieszParticleFlow α S) (s : ℝ) :
+    timeShiftFlow S s s = id := by
+  funext Z
+  simp [timeShiftFlow, hS.zero]
+
+lemma timeShiftFlow_comp {N : ℕ} {α : ℝ} {S : ℝ → Config N → Config N}
+    (hS : IsRieszParticleFlow α S) {r s t : ℝ} {Z : Config N}
+    (hZ : IsCollisionFree Z) :
+    timeShiftFlow S s t (timeShiftFlow S r s Z) = timeShiftFlow S r t Z := by
+  unfold timeShiftFlow
+  have h := hS.flow_add (t - s) (s - r) Z hZ
+  have hsum : (t - s) + (s - r) = t - r := by ring
+  rw [hsum] at h
+  exact h.symm
+
+lemma timeShiftFlow_measurable {N : ℕ} {α : ℝ} {S : ℝ → Config N → Config N}
+    (hS : IsRieszParticleFlow α S) (s t : ℝ) :
+    Measurable (timeShiftFlow S s t) :=
+  hS.measurable (t - s)
+
+lemma timeShiftFlow_volumePreserving {N : ℕ} {α : ℝ} {S : ℝ → Config N → Config N}
+    (hS : IsRieszParticleFlow α S) (s t : ℝ) :
+    MeasurePreserving (timeShiftFlow S s t) volume volume :=
+  hS.volume_preserving_global (t - s)
+
+/-- The shifted particle law at time `t`, started at time `s` from
+independent samples of `f_s`: `(S_{t,s})_# (f_s)^{⊗N}` (TeX 158-166). -/
+noncomputable def timeShiftParticleLaw {N : ℕ} (S : ℝ → Config N → Config N)
+    (f : ℝ → Phase → ℝ) (s t : ℝ) : Measure (Config N) :=
+  pushforwardLaw (timeShiftFlow S s t) (initialProductLaw (f s) N)
+
+/-- The first-`k` marginal `(F_{t,s})^{(k)}` of the shifted particle law
+(TeX 158-166). -/
+noncomputable def timeShiftMarginalLaw {N : ℕ} (S : ℝ → Config N → Config N)
+    (f : ℝ → Phase → ℝ) (s t : ℝ) (k : ℕ) (hk : k ≤ N) : Measure (Config k) :=
+  firstKMarginal (timeShiftParticleLaw S f s t) k hk
+
+lemma timeShiftParticleLaw_self {N : ℕ} {α : ℝ} {S : ℝ → Config N → Config N}
+    (hS : IsRieszParticleFlow α S) (f : ℝ → Phase → ℝ) (s : ℝ) :
+    timeShiftParticleLaw S f s s = initialProductLaw (f s) N := by
+  unfold timeShiftParticleLaw pushforwardLaw
+  rw [timeShiftFlow_self hS s, Measure.map_id]
+
+lemma timeShiftParticleLaw_zero {N : ℕ} (S : ℝ → Config N → Config N)
+    (f : ℝ → Phase → ℝ) (t : ℝ) :
+    timeShiftParticleLaw S f 0 t = particleLaw S (f 0) t := by
+  unfold timeShiftParticleLaw particleLaw pushforwardLaw timeShiftFlow
+  simp
+
+lemma timeShiftMarginalLaw_zero {N : ℕ} (S : ℝ → Config N → Config N)
+    (f : ℝ → Phase → ℝ) (t : ℝ) (k : ℕ) (hk : k ≤ N) :
+    timeShiftMarginalLaw S f 0 t k hk = marginalLaw S (f 0) t k hk := by
+  unfold timeShiftMarginalLaw marginalLaw
+  rw [timeShiftParticleLaw_zero]
+
+/-! ## Shifted centred covariance and Gaussian well-definedness -/
+
+universe u
+
+/-- The two-time covariance `Σ_{t,s} := U_{t,s} U_{t,s}^*` (TeX 143 and
+158–166, with `U_{t,s}` in place of `U_t`). -/
+noncomputable def Sigma_ts {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [CompleteSpace E] (U : ℝ → ℝ → E →L[ℝ] E) (t s : ℝ) : E →L[ℝ] E :=
+  (U t s) ∘L (U t s)†
+
+lemma fixesConstants_of_inverse {μ : Measure Phase} [IsFiniteMeasure μ]
+    {U V : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ}
+    (hUV : U ∘L V = 1) (hVU : V ∘L U = 1)
+    (hU : FixesConstants U) : FixesConstants V := by
+  intro c
+  have hinj : Function.Injective U := by
+    intro x y hxy
+    have hVU_x : V (U x) = x := by
+      have := congrArg (fun T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ => T x) hVU
+      simpa using this
+    have hVU_y : V (U y) = y := by
+      have := congrArg (fun T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ => T y) hVU
+      simpa using this
+    rw [← hVU_x, ← hVU_y, hxy]
+  have h1 : U (V (Lp.const 2 μ c)) = Lp.const 2 μ c := by
+    have := congrArg (fun T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ => T (Lp.const 2 μ c)) hUV
+    simpa using this
+  have h2 : U (Lp.const 2 μ c) = Lp.const 2 μ c := hU c
+  exact hinj (h1.trans h2.symm)
+
+lemma preservesAverage_of_inverse {μ : Measure Phase} [IsFiniteMeasure μ]
+    {U V : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ}
+    (hUV : U ∘L V = 1) (hU : PreservesAverage U) : PreservesAverage V := by
+  intro y
+  have h : U (V y) = y := by
+    have := congrArg (fun T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ => T y) hUV
+    simpa using this
+  calc integralCLM₂ μ (V y)
+      = integralCLM₂ μ (U (V y)) := (hU (V y)).symm
+    _ = integralCLM₂ μ y := by rw [h]
+
+lemma fixesConstants_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {s t : ℝ}
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    FixesConstants (D.Ufam t s) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  have h0 : (0 : ℝ) ∈ profileTimeInterval T := ⟨le_rfl, hs.1.trans hs.2⟩
+  have hcomp : D.Ufam t 0 ∘L D.Ufam 0 s = D.Ufam t s :=
+    D.propagator.composition t ht 0 h0 s hs
+  have hinv := D.propagator.inverse hs h0
+  have h0s : FixesConstants (D.Ufam 0 s) :=
+    fixesConstants_of_inverse hinv.2 hinv.1 (D.fixesConstants s hs)
+  intro c
+  rw [← hcomp]
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [h0s c, D.fixesConstants t ht c]
+
+lemma preservesAverage_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {s t : ℝ}
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    PreservesAverage (D.Ufam t s) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  have h0 : (0 : ℝ) ∈ profileTimeInterval T := ⟨le_rfl, hs.1.trans hs.2⟩
+  have hcomp : D.Ufam t 0 ∘L D.Ufam 0 s = D.Ufam t s :=
+    D.propagator.composition t ht 0 h0 s hs
+  have hinv := D.propagator.inverse hs h0
+  have h0s : PreservesAverage (D.Ufam 0 s) :=
+    preservesAverage_of_inverse hinv.2 (D.preserves_average s hs)
+  intro x
+  rw [← hcomp]
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [D.preserves_average t ht (D.Ufam 0 s x), h0s x]
+
+lemma adjoint_fixesConstants_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {s t : ℝ}
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    FixesConstants ((D.Ufam t s)†) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  exact fixesConstants_adjoint_of_preservesAverage (preservesAverage_timeShift D hs ht)
+
+lemma adjoint_preservesAverage_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {s t : ℝ}
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    PreservesAverage ((D.Ufam t s)†) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  exact adjoint_preservesAverage_of_fixesConstants (fixesConstants_timeShift D hs ht)
+
+lemma average_sigmaShifted {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {s t : ℝ}
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T)
+    (x : Lp ℝ 2 (vlasovMeasure f 0)) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    integralCLM₂ (vlasovMeasure f 0) (Sigma_ts D.Ufam t s x) =
+      integralCLM₂ (vlasovMeasure f 0) x := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  unfold Sigma_ts
+  simp only [ContinuousLinearMap.comp_apply]
+  exact (preservesAverage_timeShift D hs ht (((D.Ufam t s)†) x)).trans
+    (adjoint_preservesAverage_timeShift D hs ht x)
+
+/-- `Σ_{t,s} := U_{t,s} U_{t,s}^*` restricted to the zero-average Hilbert
+space `L²₀(f_0)` (TeX 143 and 158–166). -/
+noncomputable def centredSigmaShifted {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) (s t : ℝ)
+    (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    centredL2 (vlasovMeasure f 0) →L[ℝ] centredL2 (vlasovMeasure f 0) := by
+  letI := D.finiteMeasure
+  exact centredRestriction (Sigma_ts D.Ufam t s) (average_sigmaShifted D hs ht)
+
+/-- The shifted covariance `I + (k/N)(Σ_{t,s} - I)` on `L²₀(f_0)`
+(TeX 146–151 and 158–166). -/
+noncomputable def centredCovarianceShifted {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {N : ℕ} (k : ℕ) (_hk : k ≤ N)
+    (s t : ℝ) (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    centredL2 (vlasovMeasure f 0) →L[ℝ] centredL2 (vlasovMeasure f 0) := by
+  letI := D.finiteMeasure
+  exact (1 : centredL2 (vlasovMeasure f 0) →L[ℝ] centredL2 (vlasovMeasure f 0)) +
+    ((k : ℝ) / (N : ℝ)) • (centredSigmaShifted D s t hs ht - 1)
+
+/-- Positivity of `I + (k/N)(Σ_{t,s} - I)` for `k ≤ N` (TeX 146–151 and
+158–166), including `N = 0`, with no Hilbert–Schmidt assumption. -/
+theorem isCovarianceOperator_scaledSigmaShifted {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f) {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    IsCovarianceOperator (centredCovarianceShifted D k hk s t hs ht) := by
+  letI := D.finiteMeasure
+  let c : ℝ := (k : ℝ) / (N : ℝ)
+  have hc0 : 0 ≤ c := by positivity
+  have hc1 : c ≤ 1 := by
+    by_cases hN : N = 0
+    · simp [c, hN]
+    · have hNpos : (0 : ℝ) < (N : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero hN
+      exact (div_le_one hNpos).2 (by exact_mod_cast hk)
+  have hUS : IsSelfAdjoint (Sigma_ts D.Ufam t s) := by
+    rw [isSelfAdjoint_iff_adjoint_eq]
+    simp [Sigma_ts]
+  have hCS : IsSelfAdjoint (centredSigmaShifted D s t hs ht) := by
+    rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric] at hUS ⊢
+    intro x y
+    exact hUS (x : Lp ℝ 2 (vlasovMeasure f 0)) (y : Lp ℝ 2 (vlasovMeasure f 0))
+  have hsigma (x : centredL2 (vlasovMeasure f 0)) :
+      ⟪centredSigmaShifted D s t hs ht x, x⟫_ℝ =
+        ‖((D.Ufam t s)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := by
+    change ⟪(D.Ufam t s) (((D.Ufam t s)†) (x : Lp ℝ 2 (vlasovMeasure f 0))),
+      (x : Lp ℝ 2 (vlasovMeasure f 0))⟫_ℝ = _
+    rw [← ContinuousLinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  constructor
+  · rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric] at hCS ⊢
+    intro x y
+    have h := hCS x y
+    change ⟪centredSigmaShifted D s t hs ht x, y⟫_ℝ =
+      ⟪x, centredSigmaShifted D s t hs ht y⟫_ℝ at h
+    change ⟪x + ((k : ℝ) / (N : ℝ)) • (centredSigmaShifted D s t hs ht x - x), y⟫_ℝ =
+      ⟪x, y + ((k : ℝ) / (N : ℝ)) • (centredSigmaShifted D s t hs ht y - y)⟫_ℝ
+    simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+      inner_smul_left, inner_smul_right, starRingEnd_apply, star_trivial]
+    rw [h]
+  · intro x
+    have hcov : ⟪centredCovarianceShifted D k hk s t hs ht x, x⟫_ℝ =
+        (1 - c) * ‖x‖ ^ 2 +
+          c * ‖((D.Ufam t s)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := by
+      change ⟪x + ((k : ℝ) / (N : ℝ)) • (centredSigmaShifted D s t hs ht x - x), x⟫_ℝ = _
+      rw [inner_add_left, inner_smul_left, inner_sub_left, hsigma,
+        real_inner_self_eq_norm_sq]
+      simp only [starRingEnd_apply, star_trivial]
+      change _ = (1 - (k : ℝ) / (N : ℝ)) * ‖x‖ ^ 2 +
+        (k : ℝ) / (N : ℝ) * ‖((D.Ufam t s)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2
+      ring
+    rw [hcov]
+    have hx : 0 ≤ ‖x‖ ^ 2 := sq_nonneg _
+    have hUx : 0 ≤ ‖((D.Ufam t s)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := sq_nonneg _
+    exact add_nonneg (mul_nonneg (sub_nonneg.mpr hc1) hx) (mul_nonneg hc0 hUx)
+
+/-! ## The shifted particle laws' probability and TV support -/
+
+/-- The triangular time domain `0 ≤ s ≤ t ≤ T` of the shifted remark
+(TeX 158–162). -/
+abbrev processTimeTriangle (T : ℝ) : Type :=
+  {p : ℝ × ℝ // p.1 ∈ processTimeInterval T ∧ p.2 ∈ processTimeInterval T ∧ p.1 ≤ p.2}
+
+lemma isProbabilityMeasure_timeShiftMarginalLaw {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f) {N : ℕ} (S : ℝ → Config N → Config N)
+    {s t : ℝ} (hs : s ∈ profileTimeInterval T) (k : ℕ) (hk : k ≤ N) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    IsProbabilityMeasure (timeShiftMarginalLaw S f s t k hk) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  letI : IsProbabilityMeasure (oneParticleMeasure (f s)) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob hs
+  haveI : IsProbabilityMeasure (initialProductLaw (f s) N) :=
+    isProbabilityMeasure_initialProductLaw (inferInstance)
+  haveI : IsProbabilityMeasure (timeShiftParticleLaw S f s t) := by
+    unfold timeShiftParticleLaw pushforwardLaw
+    infer_instance
+  exact isProbabilityMeasure_firstKMarginal k hk
+
+/-- The time-shifted `eq:TV` error at `0 ≤ s ≤ t ≤ T`, with `U_{t,s}` and
+the shifted initial law `f_s^{⊗N}` (TeX 158–166). -/
+noncomputable def timeShiftTVError {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (S : ℝ → Config N → Config N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (k : ℕ) (hk : k ≤ N) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
+  letI := D.finiteMeasure
+  exact |tvDistPaper (timeShiftMarginalLaw S f s t k hk) (productLaw f t k) -
+    covarianceDistance B (centredCovarianceShifted D k hk s t
+        (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+        (mem_profileTimeInterval_of_mem_processTimeInterval ht))
+      (isCovarianceOperator_scaledSigmaShifted D k hk
+        (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+        (mem_profileTimeInterval_of_mem_processTimeInterval ht))|
+
+/-- The literal supremum of the shifted `eq:TV` error over
+`0 ≤ s ≤ t ≤ T` and `1 ≤ k ≤ N` (TeX 158–166).  At `N = 0` the `k`-index
+is empty and the real `sSup` is `0`. -/
+noncomputable def timeShiftTVSupremum {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (N : ℕ) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
+  letI := D.finiteMeasure
+  exact sSup (Set.range (fun q : processTimeTriangle T ×
+      {k : ℕ // 1 ≤ k ∧ k ≤ N} =>
+    timeShiftTVError D B (S N) q.1.2.1 q.1.2.2.1 q.2.1 q.2.2.2))
+
+/-- Every shifted `eq:TV` error is at most one, since both distances lie in
+`[0,1]`; this also covers `N = 0` and `N = 1`. -/
+theorem timeShiftTVError_le_one {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (S : ℝ → Config N → Config N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (k : ℕ) (hk : k ≤ N) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    timeShiftTVError D B S hs ht k hk ≤ 1 := by
+  let _ := hprob
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  have hs' : s ∈ profileTimeInterval T :=
+    mem_profileTimeInterval_of_mem_processTimeInterval hs
+  have ht' : t ∈ profileTimeInterval T :=
+    mem_profileTimeInterval_of_mem_processTimeInterval ht
+  letI : IsProbabilityMeasure (vlasovMeasure f t) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob ht'
+  letI : IsProbabilityMeasure (oneParticleMeasure (f s)) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob hs'
+  haveI : IsProbabilityMeasure (initialProductLaw (f s) N) :=
+    isProbabilityMeasure_initialProductLaw (inferInstance)
+  haveI : IsProbabilityMeasure (timeShiftParticleLaw S f s t) := by
+    unfold timeShiftParticleLaw pushforwardLaw
+    infer_instance
+  haveI : IsProbabilityMeasure (timeShiftMarginalLaw S f s t k hk) :=
+    isProbabilityMeasure_firstKMarginal k hk
+  letI : IsProbabilityMeasure (productLaw f t k) :=
+    isProbabilityMeasure_productLaw (D.frame.isProbabilityMeasure_vlasovMeasure hprob ht')
+  letI : IsProbabilityMeasure (gaussianLaw B
+      (centredCovarianceShifted D k hk s t hs' ht')
+      (isCovarianceOperator_scaledSigmaShifted D k hk hs' ht')) :=
+    (gaussianLaw_spec B (centredCovarianceShifted D k hk s t hs' ht')
+      (isCovarianceOperator_scaledSigmaShifted D k hk hs' ht')).1
+  letI : IsProbabilityMeasure (gaussianIdentityLaw B) :=
+    (gaussianLaw_spec B (ContinuousLinearMap.id ℝ (centredL2 (vlasovMeasure f 0)))
+      isCovarianceOperator_id).1
+  have h₁ : tvDistPaper (timeShiftMarginalLaw S f s t k hk) (productLaw f t k) ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₂ : covarianceDistance B (centredCovarianceShifted D k hk s t hs' ht')
+      (isCovarianceOperator_scaledSigmaShifted D k hk hs' ht') ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₁0 : 0 ≤ tvDistPaper (timeShiftMarginalLaw S f s t k hk) (productLaw f t k) :=
+    tvDistPaper_nonneg _ _
+  have h₂0 : 0 ≤ covarianceDistance B (centredCovarianceShifted D k hk s t hs' ht')
+      (isCovarianceOperator_scaledSigmaShifted D k hk hs' ht') :=
+    tvDistPaper_nonneg _ _
+  unfold timeShiftTVError
+  exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+
+/-- The range used by `timeShiftTVSupremum` is bounded above by one. -/
+theorem timeShiftTVSupremum_bddAbove {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (N : ℕ) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    BddAbove (Set.range (fun q : processTimeTriangle T ×
+      {k : ℕ // 1 ≤ k ∧ k ≤ N} =>
+        timeShiftTVError D B (S N) q.1.2.1 q.1.2.2.1 q.2.1 q.2.2.2)) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+  refine ⟨1, ?_⟩
+  rintro y ⟨q, rfl⟩
+  exact timeShiftTVError_le_one hprob D B (S N) q.1.2.1 q.1.2.2.1 q.2.1 q.2.2.2
+
+/-- The shifted supremum at `N = 0` is empty and therefore vanishes under
+the real `sSup` convention. -/
+theorem timeShiftTVSupremum_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    (S : (N : ℕ) → ℝ → Config N → Config N) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    timeShiftTVSupremum D B S 0 = 0 := by
+  letI := D.finiteMeasure
+  let _ : IsEmpty {k : ℕ // 1 ≤ k ∧ k ≤ 0} :=
+    ⟨fun k => by
+      have h : 1 ≤ 0 := k.2.1.trans k.2.2
+      omega⟩
+  unfold timeShiftTVSupremum
+  rw [Set.range_eq_empty, Real.sSup_empty]
+
+
+/-! ## The shifted Gaussian expression and its well-definedness -/
+
+/-- The shifted Gaussian total-variation expression
+`‖N_{I+(k/N)(Σ_{t,s}-I)} - N_I‖_TV` in `eq:TV` (TeX 148 and 158–166). -/
+noncomputable def shiftedCovarianceDistance {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
+  letI := D.finiteMeasure
+  exact covarianceDistance B (centredCovarianceShifted D k hk s t
+      (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+      (mem_profileTimeInterval_of_mem_processTimeInterval ht))
+    (isCovarianceOperator_scaledSigmaShifted D k hk
+      (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+      (mem_profileTimeInterval_of_mem_processTimeInterval ht))
+
+/-- For any linearised data (with no Hilbert–Schmidt hypothesis), every
+shifted scaled covariance `I + (k/N)(Σ_{t,s} - I)` is a covariance operator,
+its coordinate Gaussian laws exist on `ℕ → ℝ`, and the shifted Gaussian TV
+expression is a genuine number in `[0,1]`. -/
+theorem gaussianWellDefined_scaledSigmaShifted {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    IsCovarianceOperator (centredCovarianceShifted D k hk s t
+      (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+      (mem_profileTimeInterval_of_mem_processTimeInterval ht)) ∧
+    GaussianCoordinateLaw B.b
+      (centredCovarianceShifted D k hk s t
+        (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+        (mem_profileTimeInterval_of_mem_processTimeInterval ht))
+      (gaussianLaw B
+        (centredCovarianceShifted D k hk s t
+          (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+          (mem_profileTimeInterval_of_mem_processTimeInterval ht))
+        (isCovarianceOperator_scaledSigmaShifted D k hk
+          (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+          (mem_profileTimeInterval_of_mem_processTimeInterval ht))) ∧
+    0 ≤ shiftedCovarianceDistance D B k hk hs ht ∧
+    shiftedCovarianceDistance D B k hk hs ht ≤ 1 := by
+  letI := D.finiteMeasure
+  have hs' := mem_profileTimeInterval_of_mem_processTimeInterval hs
+  have ht' := mem_profileTimeInterval_of_mem_processTimeInterval ht
+  have hC := isCovarianceOperator_scaledSigmaShifted D k hk hs' ht'
+  have hspec := gaussianLaw_spec B
+    (centredCovarianceShifted D k hk s t hs' ht') hC
+  have hI : IsProbabilityMeasure (gaussianIdentityLaw B) :=
+    (gaussianLaw_spec B (ContinuousLinearMap.id ℝ (centredL2 (vlasovMeasure f 0)))
+      isCovarianceOperator_id).1
+  refine ⟨hC, hspec, ?_, ?_⟩
+  · unfold shiftedCovarianceDistance
+    exact tvDistPaper_nonneg _ _
+  · unfold shiftedCovarianceDistance
+    haveI : IsProbabilityMeasure
+        (gaussianLaw B (centredCovarianceShifted D k hk s t hs' ht') hC) := hspec.1
+    haveI : IsProbabilityMeasure (gaussianIdentityLaw B) := hI
+    exact tvDistPaper_le_one _ _
+
+/-- Component of `remark_gaussianWellDefined`: the shifted scaled covariance
+`I + (k/N)(Σ_{t,s} - I)` is a covariance operator, without any
+Hilbert–Schmidt hypothesis. -/
+theorem remark_gaussianWellDefined_operator {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α < 2)
+    (hbase : BaseProfile α T f)
+    (P : LinearisedPropagatorData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) P.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (hst : s ≤ t) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+    let D := LinearisedData.ofPropagatorData P
+    IsCovarianceOperator (centredCovarianceShifted D k hk s t
+      (mem_profileTimeInterval_of_mem_processTimeInterval hs)
+      (mem_profileTimeInterval_of_mem_processTimeInterval ht)) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+  dsimp only
+  exact (gaussianWellDefined_scaledSigmaShifted (LinearisedData.ofPropagatorData P)
+    B k hk hs ht).1
+
+/-- Component of `remark_gaussianWellDefined`: the coordinate Gaussian law
+on `ℕ → ℝ` exists and is a probability measure. -/
+theorem remark_gaussianWellDefined_law {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α < 2)
+    (hbase : BaseProfile α T f)
+    (P : LinearisedPropagatorData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) P.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (hst : s ≤ t) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+    let D := LinearisedData.ofPropagatorData P
+    let hs' := mem_profileTimeInterval_of_mem_processTimeInterval hs
+    let ht' := mem_profileTimeInterval_of_mem_processTimeInterval ht
+    let C := centredCovarianceShifted D k hk s t hs' ht'
+    let hC := isCovarianceOperator_scaledSigmaShifted D k hk hs' ht'
+    GaussianCoordinateLaw B.b C (gaussianLaw B C hC) ∧
+      IsProbabilityMeasure (gaussianLaw B C hC) := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+  dsimp only
+  have h := gaussianWellDefined_scaledSigmaShifted (LinearisedData.ofPropagatorData P)
+    B k hk hs ht
+  exact ⟨h.2.1, h.2.1.1⟩
+
+/-- Component of `remark_gaussianWellDefined`: the Gaussian TV expression
+`‖N_{I+(k/N)(Σ_{t,s}-I)} - N_I‖_TV` is a genuine number in `[0,1]`. -/
+theorem remark_gaussianWellDefined_distance {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α < 2)
+    (hbase : BaseProfile α T f)
+    (P : LinearisedPropagatorData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) P.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (hst : s ≤ t) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+    let D := LinearisedData.ofPropagatorData P
+    0 ≤ shiftedCovarianceDistance D B k hk hs ht ∧
+      shiftedCovarianceDistance D B k hk hs ht ≤ 1 := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+  dsimp only
+  have h := gaussianWellDefined_scaledSigmaShifted (LinearisedData.ofPropagatorData P)
+    B k hk hs ht
+  exact ⟨h.2.2.1, h.2.2.2⟩
+
+/-- **Gaussian well-definedness in the full range `1 < α < 2`** (TeX
+163–165).  The data are the finite-Schur propagator data
+`P : LinearisedPropagatorData α T f` (with `P.kernel_schur` and
+`P.kernel_centred`); no Hilbert–Schmidt or `eq:strong` assumption is used,
+and the particle theorem's bound `α ≤ 1.927` is not imposed. -/
+theorem remark_gaussianWellDefined {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α < 2)
+    (hbase : BaseProfile α T f)
+    (P : LinearisedPropagatorData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) P.finiteMeasure)
+    {N : ℕ} (k : ℕ) (hk : k ≤ N)
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (hst : s ≤ t) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+    let D := LinearisedData.ofPropagatorData P
+    let hs' := mem_profileTimeInterval_of_mem_processTimeInterval hs
+    let ht' := mem_profileTimeInterval_of_mem_processTimeInterval ht
+    let C := centredCovarianceShifted D k hk s t hs' ht'
+    let hC := isCovarianceOperator_scaledSigmaShifted D k hk hs' ht'
+    IsCovarianceOperator C ∧
+    GaussianCoordinateLaw B.b C (gaussianLaw B C hC) ∧
+    0 ≤ shiftedCovarianceDistance D B k hk hs ht ∧
+    shiftedCovarianceDistance D B k hk hs ht ≤ 1 := by
+  letI : IsFiniteMeasure (vlasovMeasure f 0) := P.finiteMeasure
+  dsimp only
+  exact gaussianWellDefined_scaledSigmaShifted (LinearisedData.ofPropagatorData P)
+    B k hk hs ht
+
+
+/-- At `s = 0` the shifted `eq:TV` error is exactly the `theo:main` error;
+this checks that the time-shifted statements extend B01 without changing it. -/
+lemma timeShiftTVError_zero_eq_mainTVError {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (S : ℝ → Config N → Config N) {t : ℝ}
+    (ht : t ∈ processTimeInterval T) (k : ℕ) (hk : k ≤ N) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    timeShiftTVError D B S ⟨le_rfl, ht.1.trans ht.2⟩ ht k hk =
+      mainTVError D B S t (mem_profileTimeInterval_of_mem_processTimeInterval ht) k hk := by
+  letI := D.finiteMeasure
+  unfold timeShiftTVError mainTVError
+  dsimp only [shiftedCovarianceDistance, covarianceDistance]
+  rw [timeShiftMarginalLaw_zero]
+  rfl
+
+/-! ## Remark 2: time-shifted assertions (explicit OPEN analytic nodes) -/
+
+/-- **OPEN (analytic).** Time-shifted `eq:TV` uniformly for `0 ≤ s ≤ t ≤ T`
+with `U_{t,s}` in place of `U_t` and initial law `f_s^{⊗N}`
+(TeX 158–161).  The Gaussian expression uses the shifted covariance
+`I + (k/N)(Σ_{t,s} - I)` with `Σ_{t,s} = U_{t,s}U_{t,s}^*`. -/
+theorem remark_timeShift_tv {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    Tendsto (timeShiftTVSupremum D B S) atTop (𝓝 0) := by
+  sorry
+
+/-- **OPEN (analytic).** Uniform mutual contiguity for independent sampling
+from `f_s` and arbitrary sequences `0 ≤ s_N ≤ t_N ≤ T` (TeX 159–161). -/
+theorem remark_timeShift_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    (s t : ℕ → ℝ) (hs : ∀ N, s N ∈ processTimeInterval T)
+    (ht : ∀ N, t N ∈ processTimeInterval T) (hst : ∀ N, s N ≤ t N)
+    (A : (N : ℕ) → Set (Config N)) (hA : ∀ N, MeasurableSet (A N)) :
+    Tendsto (fun N : ℕ =>
+      (timeShiftParticleLaw (S N) f (s N) (t N)).real (A N)) atTop (𝓝 0) ↔
+    Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0) := by
+  sorry
+
+/-- **OPEN (analytic).** Necessity of `k = o(N)` for the shifted marginal TV
+distance at every fixed `0 ≤ s < t ≤ T` (TeX 161–162). -/
+theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    {s t : ℝ} (hs : s ∈ processTimeInterval T) (ht : t ∈ processTimeInterval T)
+    (hst : s < t) (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) :
+    Tendsto (fun N : ℕ => tvDistPaper
+      (timeShiftMarginalLaw (S N) f s t (k N) (hk N))
+      (productLaw f t (k N))) atTop (𝓝 0) →
+    (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
+  sorry
+
+/-- The domain of time pairs whose gap is at least `δ`. -/
+abbrev processTimeGap (T δ : ℝ) : Type :=
+  {p : processTimeInterval T × processTimeInterval T // δ ≤ p.2.1 - p.1.1}
+
+/-- The marginal TV distance uniformly over every time pair with gap at
+least `δ`. -/
+noncomputable def timeShiftGapTVSupremum (T : ℝ) (f : ℝ → Phase → ℝ)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (δ : ℝ)
+    (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) (N : ℕ) : ℝ :=
+  sSup (Set.range (fun q : processTimeGap T δ =>
+    tvDistPaper (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N))
+      (productLaw f q.1.2.1 (k N))))
+
+/-- The gap-uniform marginal TV range is bounded above by one. -/
+theorem timeShiftGapTVSupremum_bddAbove {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (δ : ℝ)
+    (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) (N : ℕ) :
+    BddAbove (Set.range (fun q : processTimeGap T δ =>
+      tvDistPaper (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N))
+        (productLaw f q.1.2.1 (k N)))) := by
+  letI := D.finiteMeasure
+  refine ⟨1, ?_⟩
+  rintro y ⟨q, rfl⟩
+  letI : IsProbabilityMeasure (vlasovMeasure f q.1.1.1) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob
+      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.1.2)
+  letI : IsProbabilityMeasure (vlasovMeasure f q.1.2.1) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob
+      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2.2)
+  letI : IsProbabilityMeasure
+      (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N)) :=
+    isProbabilityMeasure_timeShiftMarginalLaw hprob D (S N)
+      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.1.2) (k N) (hk N)
+  letI : IsProbabilityMeasure (productLaw f q.1.2.1 (k N)) :=
+    isProbabilityMeasure_productLaw (D.frame.isProbabilityMeasure_vlasovMeasure hprob
+      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2.2))
+  exact tvDistPaper_le_one _ _
+
+/-- **OPEN (analytic).** Uniform necessity of `k = o(N)` when the time gap
+`t - s` is bounded away from zero: convergence of the supremum over the
+whole gap domain implies `k = o(N)` (TeX 161–162). -/
+theorem remark_timeShift_necessity_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (_hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : LinearisedData α T f)
+    {δ : ℝ} (hδ : 0 < δ)
+    (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) :
+    Tendsto (timeShiftGapTVSupremum T f S δ k hk) atTop (𝓝 0) →
+    (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
+  sorry
+
+/-- **Remark 2 (`remark_timeShift`, TeX 158–162): shifted assertion.**
+Under the hypotheses of `theo:main`, for independent sampling from `f_s`:
+
+* `eq:TV` holds uniformly for `0 ≤ s ≤ t ≤ T` with `U_{t,s}` in place of
+  `U_t` and with `f_s^{⊗N}` as the initial law;
+* mutual contiguity holds uniformly for `0 ≤ s ≤ t ≤ T`, for arbitrary
+  time sequences `s_N ≤ t_N` in `[0,T]`;
+* necessity of `k = o(N)` holds for fixed `s < t`, and uniformly when
+  `t - s` is bounded away from zero.
+
+The Gaussian well-definedness part of the remark in the full range
+`1 < α < 2` is `remark_gaussianWellDefined`, kept separate as in `PLAN.md`
+B02.  The four component theorems above are explicit Phase-2 OPEN nodes;
+no proof is supplied in the paper's remark. -/
+theorem remark_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
+    (hbase : BaseProfile α T f)
+    (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
+    (S : (N : ℕ) → ℝ → Config N → Config N)
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    Tendsto (timeShiftTVSupremum D B S) atTop (𝓝 0) ∧
+    (∀ (s t : ℕ → ℝ), (∀ N, s N ∈ processTimeInterval T) →
+      (∀ N, t N ∈ processTimeInterval T) → (∀ N, s N ≤ t N) →
+      ∀ (A : (N : ℕ) → Set (Config N)), (∀ N, MeasurableSet (A N)) →
+        (Tendsto (fun N : ℕ =>
+          (timeShiftParticleLaw (S N) f (s N) (t N)).real (A N)) atTop (𝓝 0) ↔
+        Tendsto (fun N : ℕ => (productLaw f (t N) N).real (A N)) atTop (𝓝 0))) ∧
+    (∀ {s t : ℝ}, s ∈ processTimeInterval T → t ∈ processTimeInterval T → s < t →
+      ∀ (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N),
+        Tendsto (fun N : ℕ => tvDistPaper
+          (timeShiftMarginalLaw (S N) f s t (k N) (hk N))
+          (productLaw f t (k N))) atTop (𝓝 0) →
+        (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ))) ∧
+    (∀ {δ : ℝ}, 0 < δ → ∀ (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N),
+      Tendsto (timeShiftGapTVSupremum T f S δ k hk) atTop (𝓝 0) →
+      (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ))) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact remark_timeShift_tv hα1 hαmax hbase hstrong S hS D B
+  · intro s t hs ht hst A hA
+    exact remark_timeShift_contiguity hα1 hαmax hbase hstrong S hS s t hs ht hst A hA
+  · intro s t hs ht hst k hk
+    exact remark_timeShift_necessity hα1 hαmax hbase hstrong S hS hs ht hst k hk
+  · intro δ hδ k hk
+    exact remark_timeShift_necessity_uniform hα1 hαmax hbase hstrong S hS D hδ k hk
+
 end RieszChaos

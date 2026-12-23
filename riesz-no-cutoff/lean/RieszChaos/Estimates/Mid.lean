@@ -218,6 +218,11 @@ lemma lengthScale_neg_ge_one {b : ℝ} (hb : 0 ≤ b) {N : ℕ} (hN : 1 ≤ N) :
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   simpa using Real.one_le_rpow hN1 hb
 
+lemma lengthScale_one_le_of_le_one {p : ℝ} (hp : p ≤ 1) {N : ℕ} (hN : 1 ≤ N) :
+    (N : ℝ) ^ (-(1 : ℝ)) ≤ lengthScale p N := by
+  have h := lengthScale_le_lengthScale_of_le (p := 1) (q := p) hp hN
+  simpa [lengthScale] using h
+
 lemma lengthScale_zero_eventually_eq_one :
     (lengthScale 0 : ℕ → ℝ) =ᶠ[atTop] fun _ => 1 := by
   filter_upwards [eventually_ge_atTop 1] with N hN
@@ -1735,6 +1740,16 @@ structure ShellMidScaleData (K : Set ℝ) (sc : ℝ → MidScales)
       0 < (sc z).B N ∧ 0 < (sc z).L N ∧ 0 < (sc z).e N ∧ 0 < (sc z).nu N
   r_le_h : ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, (sc z).r N ≤ (sc z).h N
   H_ge_one : ∀ᶠ N : ℕ in atTop, ∀ z ∈ K, 1 ≤ (sc z).H N
+  /-- A uniform polynomial lower bound for every length, used when summing
+  dyadic shells independently of `z`. -/
+  uniform_power_lower : ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, ∀ z ∈ K,
+    (N : ℝ) ^ (-C) ≤ (sc z).r N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).h N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).c N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).B N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).L N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).e N ∧
+    (N : ℝ) ^ (-C) ≤ (sc z).nu N
 
 noncomputable def uniformRelationsSubcritical :
     UniformMidScaleRelations (Set.Icc (17 / 100 : ℝ) (5612 / 10000))
@@ -1855,6 +1870,25 @@ noncomputable def shellMidScaleDataSubcritical : ShellMidScaleData
     intro z hz
     change 1 ≤ lengthScale (-(0 : ℝ)) N
     exact lengthScale_neg_ge_one (by norm_num) hN
+  uniform_power_lower := by
+    refine ⟨1, ?_⟩
+    filter_upwards [eventually_ge_atTop 1] with N hN
+    intro z hz
+    have hxi : midSubXi < 1 := by norm_num [midSubXi]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      apply lengthScale_one_le_of_le_one (hN := hN)
+    · linarith [hz.2]
+    · nlinarith [hz.1, hz.2]
+    · simp only [midSubC]
+      linarith [hz.1, hz.2]
+    · simp only [midSubB]
+      linarith [hz.1, hz.2]
+    · simp only [midSubL]
+      linarith [hz.1, hz.2]
+    · simp only [midSubE]
+      linarith [hz.1, hz.2]
+    · simp only [midSubNu]
+      linarith [hz.1, hz.2]
 
 /-- The explicit Coulomb table with compact-shell uniform hypotheses. -/
 noncomputable def shellMidScaleDataCoulomb : ShellMidScaleData
@@ -1884,6 +1918,19 @@ noncomputable def shellMidScaleDataCoulomb : ShellMidScaleData
     intro z hz
     change 1 ≤ lengthScale (-(19 / 400 : ℝ)) N
     exact lengthScale_neg_ge_one (by norm_num) hN
+  uniform_power_lower := by
+    refine ⟨1, ?_⟩
+    filter_upwards [eventually_ge_atTop 1] with N hN
+    intro z hz
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      apply lengthScale_one_le_of_le_one (hN := hN)
+    · linarith [hz.2]
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
 
 theorem exists_midScaleData_and_uniform_subcritical :
     Nonempty MidScaleData ∧
@@ -2049,7 +2096,7 @@ theorem lemma_mid {α T : ℝ} {f : ℝ → Phase → ℝ}
       (∃ B : ℝ → ℕ → ℝ,
         (∀ z ∈ K, ∀ N s, s ∈ Set.Icc (0 : ℝ) T → ∀ Z : Config N,
           |P z N s Z| ≤ B z N) ∧
-        UniformLittlePowerWith K scData.delta B (fun _ _ => 1)) ∧
+        ∃ η : ℝ, 0 < η ∧ UniformLittlePowerWith K η B (fun _ _ => 1)) ∧
       UniformShellTimeStarBound K T
         (fun z N s => configL1Norm f s (P z N s))
         (fun z N => Real.sqrt ((sc z).h N) * (sc z).r N ^ (sc z).d +

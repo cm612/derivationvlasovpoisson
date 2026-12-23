@@ -1161,20 +1161,14 @@ lemma predictedPath_initial {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-! ## Lemma 9 -/
 
 /-- Lemma 9 (`lem:sign`) of `Coulomb-subcritical-rev1.tex`, TeX 1707–1724,
-formulated with the explicit recursive prediction of Section 4.
+formulated with the explicit recursive prediction of Section 4 and at fixed
+particle number `N`.
 
-The statement has a threshold `n₀ ≥ 3`: the update count `n` must be at
-least `n₀`, and the block families are indexed only by `N ≥ n₀` (there is
-no block of size at least two at `N = 0,1`).  The families are fixed for
-each `n` and threshold; `SignBlocksValidFrom` and `SignBlocksDisjointFrom`
-state the multiplier and disjointness hypotheses on that restricted index.
-
-**Open Phase-2 node.** The analytic proof of `lemma_sign` (the forest
-Jacobian, integration by parts and graph-contraction argument of TeX
-1726–1819) is the explicitly open Phase-2 node of this construction-only
-file and is recorded with `sorry`.  Every definition above and every
-initial-value, measurability, omission and inhabitance result is proved in
-full. -/
+The update threshold `n₀ ≥ 3` and the analytic threshold `N₁` in `N` are
+independent. Integrability is required only after `N₁`. The constant `C` is
+chosen after the multiplier-bound functions but before the blocks, time and
+offsets, so it depends only on those bounds and not on any particular block
+family or its time-dependent multipliers. -/
 theorem lemma_sign {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hf : StrongProfile α T f)
     (row : ScalesRow) (hrow : IsSignScaleRow row)
@@ -1184,19 +1178,21 @@ theorem lemma_sign {α T : ℝ} {f : ℝ → Phase → ℝ}
     ∃ n₀ : ℕ, 3 ≤ n₀ ∧
       ∀ (n : ℕ), n₀ ≤ n →
       ∀ (flow : IndependentVlasovFlow α T f)
-        (blocks : (N : ℕ) → n₀ ≤ N → Fin r → SignBlock N),
-        SignBlocksValidFrom row blocks →
-        SignBlocksDisjointFrom blocks →
-        (∀ (N : ℕ) (hN : n₀ ≤ N) (s : ℝ), s ∈ Set.Icc (0 : ℝ) T →
-          ∀ u : Fin r → ℝ,
+        (KΘ : ℝ → ℝ) (NΘ : ℝ → ℕ) (η : ℝ), 0 < η →
+        ∃ (C : ℝ) (N₁ : ℕ), 0 ≤ C ∧
+        ∀ N ≥ N₁, ∀ blocks : Fin r → SignBlock N,
+          SignBlocksDisjoint blocks →
+          (∀ e, (blocks e).valid) →
+          (∀ e, ∀ η' > 0, NΘ η' ≤ N → ∀ zi zk : Phase,
+            |SignBlock.multiplier (blocks e) zi zk| ≤
+              KΘ η' * (N : ℝ) ^ η' *
+                (if (blocks e).isTriple then switchS row N zi zk else 1)) →
+          ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ u : Fin r → ℝ,
           (∀ e, u e ∈ Set.Icc (0 : ℝ) (signH row N)) →
-          Integrable (signProduct row χ flow n (blocks N hN) s u) (productLaw f s N)) ∧
-        ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
-          ∀ (hN : n₀ ≤ N), ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ u : Fin r → ℝ,
-          (∀ e, u e ∈ Set.Icc (0 : ℝ) (signH row N)) →
-            |∫ Z : Config N, signProduct row χ flow n (blocks N hN) s u Z
+            Integrable (signProduct row χ flow n blocks s u) (productLaw f s N) ∧
+            |∫ Z : Config N, signProduct row χ flow n blocks s u Z
               ∂(productLaw f s N)| ≤
-              C * (N : ℝ) ^ η * signM row N ^ signTripleCount (blocks N hN) *
+              C * (N : ℝ) ^ η * signM row N ^ signTripleCount blocks *
                 (signRstar row N ^ (2 + (row.d : ℝ)) / signH row N) ^ r := by
   sorry
 

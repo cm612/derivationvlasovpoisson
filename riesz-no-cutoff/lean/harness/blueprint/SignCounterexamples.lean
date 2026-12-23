@@ -66,6 +66,40 @@ example (r : ℕ) (hr : 0 < r) : ¬ Nonempty ((N : ℕ) → Fin r → SignBlock 
     | pair i => exact Fin.elim0 i
     | triple i => exact Fin.elim0 i) (blocks 0 e)
 
+/-- The R4-fix 1 multiplier: arbitrary exponential growth at the fixed early
+value `N = 3`, and zero thereafter. -/
+noncomputable def earlyMultiplier (N : ℕ) (zi _zk : Phase) : ℝ :=
+  if N = 3 then Real.exp (‖zi‖ ^ 10) else 0
+
+/-- One triple block per `N ≥ 3`, carrying `earlyMultiplier`. -/
+noncomputable def earlyBlocks (N : ℕ) (hN : 3 ≤ N) : Fin 1 → SignBlock N :=
+  fun _ => SignBlock.triple
+    ⟨0, by omega⟩ ⟨1, by omega⟩ ⟨2, by omega⟩
+    (by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega)
+    (by intro h; have hv : (0 : ℕ) = 2 := congrArg Fin.val h; omega)
+    (by intro h; have hv : (1 : ℕ) = 2 := congrArg Fin.val h; omega)
+    (earlyMultiplier N)
+
+/-- The obsolete family hypotheses hold despite the arbitrary early
+multiplier: from `N = 4` it is identically zero. This is the counterexample
+to requiring product integrability at every earlier `N`. -/
+example (row : ScalesRow) :
+    SignBlocksValidFrom row (fun N hN => earlyBlocks N hN) := by
+  constructor
+  · intro N hN e
+    change Measurable (Function.uncurry (earlyMultiplier N))
+    unfold earlyMultiplier
+    split_ifs <;> fun_prop
+  · intro e η hη
+    refine ⟨0, le_rfl, ?_⟩
+    filter_upwards [Filter.eventually_ge_atTop 4] with N hN
+    intro hN₀ zi zk
+    have hN3 : N ≠ 3 := by omega
+    simp [earlyBlocks, SignBlock.multiplier, SignBlock.isTriple, earlyMultiplier, hN3]
+
+example (zi zk : Phase) : earlyMultiplier 3 zi zk = Real.exp (‖zi‖ ^ 10) := by
+  simp [earlyMultiplier]
+
 /-- A pair block exists as soon as `N = 2`. -/
 example : Nonempty (SignBlock 2) :=
   ⟨SignBlock.pair 0 1 (by decide)⟩
