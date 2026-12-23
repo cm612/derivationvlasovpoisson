@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.A04
+public import RepulsiveChaos.Likelihood.Outer.MiddleKernel
 
 @[expose] public section
 namespace RepulsiveChaos

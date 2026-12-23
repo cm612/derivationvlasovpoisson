@@ -426,3 +426,10 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6640 jobs).
 'RepulsiveChaos.pressure_kernel_zero_far' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_smear_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+## 2026-12-23 — dot W1: A05 regularity infrastructure
+
+Verified `Likelihood/Outer/Regularity.lean` contains genuine jointly continuous spatial derivative of clamped field, equality of an arbitrary padded reference flow with frozen global extension, joint C³ score, joint C¹ characteristic map, derivative in initial velocity of phase bounded by $e^{K(r-s)}$ and derivative of position bounded by $(r-s)e^{K(r-s)}$. No strengthened data/flow hypotheses. All six helpers standard axioms. The public A05 statement is not yet closed.
+
+## 2026-12-23 — dot W1: A05 middle kernel infrastructure
+
+`Likelihood/Outer/MiddleKernel.lean`: smooth physical middle force, support of both force and its derivative in the middle shell, genuine $O(r^{-3})$ derivative coefficient, absolute mark rows $O(\tau)$ for force and $O(\log(2N))$ for derivative. The latter is obtained directly by applying the radial integration formula at power $3-1/\log(2N)$ and exploiting $R\ge N^{-1}$, avoiding an additional shell summation. All checked without external open lemmas. Pinned `lake build RepulsiveChaos.Likelihood.Outer`: 6824 jobs successful. The four principal middle-kernel helpers have standard axioms, and no sorry in either new file. A05 is still OPEN: next are the derivative-under-the-integral and two-way row bounds for the centered primitive and the actual-path chain rule. A06–A08 remain open; latest orders c00aa40 accepted A04 and assign Final/Main after Outer.
