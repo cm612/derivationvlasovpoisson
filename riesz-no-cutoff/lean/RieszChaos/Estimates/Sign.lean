@@ -61,7 +61,11 @@ theorem exists_isSignScaleRow : ∃ row : ScalesRow, IsSignScaleRow row :=
 /-! ## Pair-dependent predicted paths -/
 
 /-- Pair-dependent predicted paths for every label, with the initial-value,
-measurability and omission properties of the construction at TeX 1290–1326. -/
+measurability and omission properties of the construction at TeX 1290–1326.
+
+**To be replaced in R4.** This interface does not determine the paper's
+prediction and is contradictory at `N = 1`; nothing may use it before the
+explicit recursive construction replaces it. -/
 structure PredictionData (α T : ℝ) (f : ℝ → Phase → ℝ)
     (row : ScalesRow) (χ : ℝ → ℝ) where
   predicted : (N : ℕ) → (i j k : Fin N) → ℝ → Config N → Phase
@@ -73,10 +77,10 @@ structure PredictionData (α T : ℝ) (f : ℝ → Phase → ℝ)
   right_omission : ∀ N i j u Z Z', (∀ k, k ≠ i → Z k = Z' k) →
     predicted N i j j u Z = predicted N i j j u Z'
 
-/-- **Open construction node (predicted paths).**  Under `eq:base` and
-`eq:strong`, the finite iteration at TeX 1290–1326 gives pair-dependent
-predicted paths with the stated initial, measurability and omission
-properties. -/
+/-- **To be replaced in R4; do not prove or use this declaration.** The old
+construction node is false as stated because `PredictionData` is contradictory
+at `N = 1`. R4 replaces it by the explicit finite iteration at TeX 1290–1326
+and proves its initial, measurability and omission properties. -/
 theorem exists_predictionData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hf : StrongProfile α T f)
     (row : ScalesRow) (hrow : IsSignScaleRow row)

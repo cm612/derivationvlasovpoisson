@@ -21,11 +21,11 @@ absolute difference in `eq:TV` between the particle-marginal distance and the
 Gaussian covariance-shift distance.
 
 Open nodes: `exists_countableCentredBasis` (existence of a countable centred
-Hilbert basis), `isCovarianceOperator_scaledSigma` (positivity of the scaled
-covariance), `sigma_sub_one_hilbertSchmidt` (the Hilbert–Schmidt assertion of
-`theo:main`), and `strict_loss_of_independence` (non-triviality at positive
-time).  These are paper assertions, not hidden hypotheses of the distance
-functional or the Gaussian-law construction.
+Hilbert basis), `sigma_sub_one_hilbertSchmidt` (the Hilbert–Schmidt assertion
+of `theo:main`), and `strict_loss_of_independence` (non-triviality at positive
+time). Scaled-covariance positivity is proved. These are paper assertions,
+not hidden hypotheses of the distance functional or the Gaussian-law
+construction.
 -/
 
 @[expose] public section
@@ -107,13 +107,60 @@ theorem exists_countableCentredBasis {α T : ℝ} {f : ℝ → Phase → ℝ}
   sorry
 
 /-- Positivity of `I + (k/N)(Sigma_t - I)` for `k ≤ N` (TeX 146–151 and
-184–194).  This is the covariance well-formedness proof for the Gaussian
-expression in `eq:TV`. -/
+184–194).  Its quadratic form is the convex combination
+`(1-k/N) ‖x‖² + (k/N) ‖U_t^*x‖²`; this also covers `N = 0`. -/
 theorem isCovarianceOperator_scaledSigma {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (D : LinearisedData α T f) {N : ℕ} (k : ℕ) (_hk : k ≤ N)
+    (D : LinearisedData α T f) {N : ℕ} (k : ℕ) (hk : k ≤ N)
     (t : ℝ) (ht : t ∈ profileTimeInterval T) :
-    IsCovarianceOperator (centredCovariance D k _hk t ht) := by
-  sorry
+    IsCovarianceOperator (centredCovariance D k hk t ht) := by
+  letI := D.finiteMeasure
+  let c : ℝ := (k : ℝ) / (N : ℝ)
+  have hc0 : 0 ≤ c := by positivity
+  have hc1 : c ≤ 1 := by
+    by_cases hN : N = 0
+    · simp [c, hN]
+    · have hNpos : (0 : ℝ) < (N : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero hN
+      exact (div_le_one hNpos).2 (by exact_mod_cast hk)
+  have hUS : IsSelfAdjoint (Sigma_t D.Ufam t) := by
+    rw [isSelfAdjoint_iff_adjoint_eq]
+    simp [Sigma_t, U_t]
+  have hCS : IsSelfAdjoint (centredSigmaOperator D t ht) := by
+    rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric] at hUS ⊢
+    intro x y
+    exact hUS (x : Lp ℝ 2 (vlasovMeasure f 0)) (y : Lp ℝ 2 (vlasovMeasure f 0))
+  have hsigma (x : centredL2 (vlasovMeasure f 0)) :
+      ⟪centredSigmaOperator D t ht x, x⟫_ℝ =
+        ‖((D.Ufam t 0)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := by
+    change ⟪(D.Ufam t 0) (((D.Ufam t 0)†) (x : Lp ℝ 2 (vlasovMeasure f 0))),
+      (x : Lp ℝ 2 (vlasovMeasure f 0))⟫_ℝ = _
+    rw [← ContinuousLinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  constructor
+  · rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric] at hCS ⊢
+    intro x y
+    have h := hCS x y
+    change ⟪centredSigmaOperator D t ht x, y⟫_ℝ =
+      ⟪x, centredSigmaOperator D t ht y⟫_ℝ at h
+    change ⟪x + ((k : ℝ) / (N : ℝ)) • (centredSigmaOperator D t ht x - x), y⟫_ℝ =
+      ⟪x, y + ((k : ℝ) / (N : ℝ)) • (centredSigmaOperator D t ht y - y)⟫_ℝ
+    simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+      inner_smul_left, inner_smul_right, starRingEnd_apply, star_trivial]
+    rw [h]
+  · intro x
+    have hcov : ⟪centredCovariance D k hk t ht x, x⟫_ℝ =
+        (1 - c) * ‖x‖ ^ 2 +
+          c * ‖((D.Ufam t 0)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := by
+      change ⟪x + ((k : ℝ) / (N : ℝ)) • (centredSigmaOperator D t ht x - x), x⟫_ℝ = _
+      rw [inner_add_left, inner_smul_left, inner_sub_left, hsigma,
+        real_inner_self_eq_norm_sq]
+      simp only [starRingEnd_apply, star_trivial]
+      change _ = (1 - (k : ℝ) / (N : ℝ)) * ‖x‖ ^ 2 +
+        (k : ℝ) / (N : ℝ) * ‖((D.Ufam t 0)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2
+      ring
+    rw [hcov]
+    have hx : 0 ≤ ‖x‖ ^ 2 := sq_nonneg _
+    have hUx : 0 ≤ ‖((D.Ufam t 0)†) (x : Lp ℝ 2 (vlasovMeasure f 0))‖ ^ 2 := sq_nonneg _
+    exact add_nonneg (mul_nonneg (sub_nonneg.mpr hc1) hx) (mul_nonneg hc0 hUx)
 
 /-- `Sigma_t - I` is Hilbert–Schmidt on the centred space under the
 assumptions of `theo:main` (TeX 140–146). -/

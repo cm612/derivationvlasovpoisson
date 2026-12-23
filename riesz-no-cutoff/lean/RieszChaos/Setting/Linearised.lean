@@ -125,6 +125,16 @@ structure IsVlasovCharacteristicFamily (α T : ℝ) (f : ℝ → Phase → ℝ)
   `[0,T+1]` (TeX 168–171). -/
   composition : ∀ t ∈ profileTimeInterval T, ∀ s ∈ profileTimeInterval T,
     ∀ r ∈ profileTimeInterval T, ∀ z : Phase, Φ t s (Φ s r z) = Φ t r z
+  /-- Joint `C¹` regularity in time and phase on `[0,T+1] × Phase`, needed
+  when differentiating test functions along characteristics (TeX 168–171,
+  196–200). -/
+  contDiffOn : ContDiffOn ℝ 1 (fun p : ℝ × Phase => Φ p.1 0 p.2)
+    ((profileTimeInterval T) ×ˢ (Set.univ : Set Phase))
+  /-- Joint `C¹` regularity of the backward characteristic `Φ_{0,t}` in
+  time and phase, used by the empirical field (TeX 168–171, 181–182,
+  196–200). -/
+  contDiffOn_backward : ContDiffOn ℝ 1 (fun p : ℝ × Phase => Φ 0 p.1 p.2)
+    ((profileTimeInterval T) ×ˢ (Set.univ : Set Phase))
   /-- Forward characteristic ODE `∂_t Φ_{t,s} z = (v, E_t(x))` evaluated at
   `Φ_{t,s} z`, in the within-interval form on `[0,T+1]` (TeX 88–92,
   168–171; compare `IsClassicalVlasovOnInterval.equation` in
@@ -151,6 +161,12 @@ theorem freeCharacteristic_isVlasovCharacteristicFamily (α T : ℝ) :
     rw [← add_smul]
     congr 1
     ring
+  contDiffOn := by
+    unfold freeCharacteristic velocity
+    fun_prop
+  contDiffOn_backward := by
+    unfold freeCharacteristic velocity
+    fun_prop
   deriv := by
     intro t ht s hs z
     have hsub : HasDerivWithinAt (fun r : ℝ => r - s) 1 (profileTimeInterval T) t :=
@@ -587,6 +603,32 @@ theorem IsLinearisedPropagator.unique {μ : Measure Phase} {a b : ℝ}
 
 /-! ## Propagator-only data, without a spectral Hilbert–Schmidt hypothesis -/
 
+/-- A real kernel with measurability and the two Schur row/column bounds.
+The bounds use lintegrals, so a nonintegrable kernel cannot pass through the
+real-integral junk convention. -/
+structure IsSchurKernel (μ : Measure Phase) (K : Phase → Phase → ℝ) : Prop where
+  measurable : Measurable (Function.uncurry K)
+  row : ∃ C : ℝ≥0, ∀ᵐ z ∂μ, ∫⁻ z' : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+  column : ∃ C : ℝ≥0, ∀ᵐ z' ∂μ, ∫⁻ z : Phase, ‖K z z'‖ₑ ∂μ ≤ C
+
+/-- The zero kernel satisfies both Schur bounds. -/
+theorem isSchurKernel_zero (μ : Measure Phase) :
+    IsSchurKernel μ (fun (_ _ : Phase) => (0 : ℝ)) where
+  measurable := measurable_const
+  row := ⟨0, by simp⟩
+  column := ⟨0, by simp⟩
+
+/-- A non-example showing that the finite `ℝ≥0` bounds have content: the
+constant-one kernel has infinite row mass under counting measure. -/
+example : ¬ IsSchurKernel Measure.count (fun (_ _ : Phase) => (1 : ℝ)) := by
+  intro h
+  rcases h.row with ⟨C, hC⟩
+  have hbound := (MeasureTheory.Measure.ae_count_iff.mp hC) (0 : Phase)
+  have htop : (∫⁻ z' : Phase, ‖(1 : ℝ)‖ₑ ∂Measure.count) = ⊤ := by
+    simp [Measure.count_apply_infinite Set.infinite_univ]
+  rw [htop] at hbound
+  exact ENNReal.not_top_le_coe hbound
+
 /-- The Vlasov frame and linearised propagator under `eq:base`, without the
 spectral-resolution field needed only for the Gaussian scalar terms.  This
 lighter package remains valid at `α = 2`, where the covariance defect need
@@ -600,11 +642,20 @@ structure LinearisedPropagatorData (α T : ℝ) (f : ℝ → Phase → ℝ) wher
   T_continuous : ContinuousOn Tfam (profileTimeInterval T)
   propagator : IsLinearisedPropagator (profileTimeInterval T)
     (pulledBackKernel α f Φ) Tfam Ufam
+  /-- The pulled-back kernel is separately centred with respect to the fixed
+  initial Vlasov measure `f_0 dz` (TeX 168–180, 380–382). -/
+  kernel_centred : ∀ t ∈ profileTimeInterval T,
+    IsSeparatelyCentredKernel (vlasovMeasure f 0) (pulledBackKernel α f Φ t)
+  /-- The pulled-back kernel satisfies the finite Schur row/column bounds on
+  `[0,T+1]` (TeX 176–181). -/
+  kernel_schur : ∀ t ∈ profileTimeInterval T,
+    IsSchurKernel (vlasovMeasure f 0) (pulledBackKernel α f Φ t)
 
-/-- **Open existence node (propagator-only linearised data).**  Under
+/-- **Open existence node (propagator-only linearised data).** Under
 `eq:base` and `1 < α < 3`, the Vlasov frame, pulled-back generator and
-bounded propagator exist.  No spectral resolution or Hilbert–Schmidt
-assertion is included (TeX 88–92, 106–114, 168–180, 475–482). -/
+bounded propagator exist, with fixed-frame separate centring and finite
+Schur bounds. No spectral resolution or Hilbert–Schmidt assertion is included
+(TeX 88–92, 106–114, 168–180, 380–382, 475–482). -/
 theorem exists_linearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
     Nonempty (LinearisedPropagatorData α T f) := by
@@ -714,32 +765,6 @@ lemma A_t_R_killsConstants {μ : Measure Phase} [IsFiniteMeasure μ]
     KillsConstants (A_t_R UR t) := by
   intro c
   simp [A_t_R, P_R, hU c, hUstar c]
-
-/-- A real kernel with measurability and the two Schur row/column bounds.
-The bounds use lintegrals, so a nonintegrable kernel cannot pass through the
-real-integral junk convention. -/
-structure IsSchurKernel (μ : Measure Phase) (K : Phase → Phase → ℝ) : Prop where
-  measurable : Measurable (Function.uncurry K)
-  row : ∃ C : ℝ≥0, ∀ᵐ z ∂μ, ∫⁻ z' : Phase, ‖K z z'‖ₑ ∂μ ≤ C
-  column : ∃ C : ℝ≥0, ∀ᵐ z' ∂μ, ∫⁻ z : Phase, ‖K z z'‖ₑ ∂μ ≤ C
-
-/-- The zero kernel satisfies both Schur bounds. -/
-theorem isSchurKernel_zero (μ : Measure Phase) :
-    IsSchurKernel μ (fun (_ _ : Phase) => (0 : ℝ)) where
-  measurable := measurable_const
-  row := ⟨0, by simp⟩
-  column := ⟨0, by simp⟩
-
-/-- A non-example showing that the finite `ℝ≥0` bounds have content: the
-constant-one kernel has infinite row mass under counting measure. -/
-example : ¬ IsSchurKernel Measure.count (fun (_ _ : Phase) => (1 : ℝ)) := by
-  intro h
-  rcases h.row with ⟨C, hC⟩
-  have hbound := (MeasureTheory.Measure.ae_count_iff.mp hC) (0 : Phase)
-  have htop : (∫⁻ z' : Phase, ‖(1 : ℝ)‖ₑ ∂Measure.count) = ⊤ := by
-    simp [Measure.count_apply_infinite Set.infinite_univ]
-  rw [htop] at hbound
-  exact ENNReal.not_top_le_coe hbound
 
 /-- **Open proof node (adjoint kernel representation through Schur bounds,
 Phase 3).** If `K` satisfies the two Schur bounds and `T` is represented by

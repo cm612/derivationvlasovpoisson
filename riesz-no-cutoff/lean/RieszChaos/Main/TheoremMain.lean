@@ -17,9 +17,11 @@ contiguity is stated for arbitrary sequences of times in `[0,T]` and
 measurable events, with probabilities converted to real numbers by
 `Measure.real`.
 
-The chosen linearised data are supplied by `exists_linearisedData`; no
-Hilbert–Schmidt, strict-loss, Gaussian-approximation or contiguity assertion
-of the paper is an additional hypothesis.  The four component theorems are
+Arbitrary linearised data and centred bases are universally quantified;
+existence is supplied separately by `exists_linearisedData` and the centred-
+basis node. No Hilbert–Schmidt, strict-loss, Gaussian-approximation or
+contiguity assertion of the paper is an additional hypothesis. The four
+component theorems are
 Phase-2 `sorry` nodes, and `theorem_main` packages exactly their conclusions.
 -/
 
@@ -71,6 +73,55 @@ theorem mainTVSupremum_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
       omega⟩
   unfold mainTVSupremum
   rw [Set.range_eq_empty, Real.sSup_empty]
+
+/-- Every `eq:TV` error is at most one, since both distances lie in `[0,1]`. -/
+theorem mainTVError_le_one {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f) (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (S : ℝ → Config N → Config N)
+    (t : ℝ) (ht : t ∈ profileTimeInterval T) (k : ℕ) (hk : k ≤ N) :
+    mainTVError D B S t ht k hk ≤ 1 := by
+  let _ := hprob
+  letI : IsProbabilityMeasure (vlasovMeasure f t) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob ht
+  letI : IsProbabilityMeasure (initialProductLaw (f 0) N) :=
+    isProbabilityMeasure_initialProductLaw hprob
+  letI : IsProbabilityMeasure (particleLaw S (f 0) t) :=
+    isProbabilityMeasure_particleLaw (isProbabilityMeasure_initialProductLaw hprob) S t
+  letI : IsProbabilityMeasure (marginalLaw S (f 0) t k hk) :=
+    isProbabilityMeasure_firstKMarginal k hk
+  letI : IsProbabilityMeasure (productLaw f t k) :=
+    isProbabilityMeasure_productLaw (D.frame.isProbabilityMeasure_vlasovMeasure hprob ht)
+  letI : IsProbabilityMeasure (gaussianLaw B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht)) :=
+    (gaussianLaw_spec B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht)).1
+  letI : IsProbabilityMeasure (gaussianIdentityLaw B) :=
+    (gaussianLaw_spec B (ContinuousLinearMap.id ℝ (centredL2 (vlasovMeasure f 0)))
+      isCovarianceOperator_id).1
+  have h₁ : tvDistPaper (marginalLaw S (f 0) t k hk) (productLaw f t k) ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₂ : covarianceDistance B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht) ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₁0 : 0 ≤ tvDistPaper (marginalLaw S (f 0) t k hk) (productLaw f t k) :=
+    tvDistPaper_nonneg _ _
+  have h₂0 : 0 ≤ covarianceDistance B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht) :=
+    tvDistPaper_nonneg _ _
+  unfold mainTVError
+  exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+
+/-- The range used by `mainTVSupremum` is bounded above by one. -/
+theorem mainTVSupremum_bddAbove {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f) (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (N : ℕ) :
+    BddAbove (Set.range (fun q : (processTimeInterval T) ×
+      {k : ℕ // 1 ≤ k ∧ k ≤ N} => mainProcessTVError D B (S N) q.1.2 q.2.1 q.2.2.2)) := by
+  refine ⟨1, ?_⟩
+  rintro y ⟨q, rfl⟩
+  exact mainTVError_le_one hprob D B (S N) q.1.1 (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2) q.2.1 q.2.2.2
 
 /-! ## Hilbert–Schmidt covariance defect -/
 

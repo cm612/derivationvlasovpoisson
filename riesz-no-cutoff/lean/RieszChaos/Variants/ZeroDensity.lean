@@ -78,10 +78,11 @@ theorem isProbabilityMeasure_initialProductLaw_of_flat {α T : ℝ}
     exact hf.nonnegative 0 (by exact ⟨le_rfl, by linarith [hf.hT]⟩) z
   · exact hf.initial_mass_one
 
-/-- **Open existence node (flat linearised data).**  For
+/-- **Open existence node (flat linearised data).** For
 `1 < α ≤ maxSubcriticalAlpha`, the zero-density approximation argument gives
-the Vlasov frame, propagator, average preservation and spectral resolutions
-needed by the subcritical statements. -/
+the Vlasov frame, propagator and constant/average action needed by the
+subcritical statements. Spectral resolutions, where required, are separate
+nodes and are not fields of `LinearisedData`. -/
 theorem exists_linearisedData_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hf : FlatProfile α T f) : Nonempty (LinearisedData α T f) := by
@@ -135,6 +136,58 @@ noncomputable def zeroTVSupremum {α T : ℝ} {f : ℝ → Phase → ℝ}
       {k : ℕ // 1 ≤ k ∧ k ≤ N} =>
     zeroProcessTVError D B (S N) q.1.2 q.2.1 q.2.2.2))
 
+/-- Every flat-profile `eq:TV` error is at most one, since both distances
+lie in `[0,1]`. -/
+theorem zeroTVError_le_one {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    {N : ℕ} (S : ℝ → Config N → Config N)
+    (t : ℝ) (ht : t ∈ profileTimeInterval T) (k : ℕ) (hk : k ≤ N) :
+    zeroTVError D B S t ht k hk ≤ 1 := by
+  let _ := hprob
+  letI : IsProbabilityMeasure (vlasovMeasure f t) :=
+    D.frame.isProbabilityMeasure_vlasovMeasure hprob ht
+  letI : IsProbabilityMeasure (initialProductLaw (f 0) N) :=
+    isProbabilityMeasure_initialProductLaw hprob
+  letI : IsProbabilityMeasure (particleLaw S (f 0) t) :=
+    isProbabilityMeasure_particleLaw (isProbabilityMeasure_initialProductLaw hprob) S t
+  letI : IsProbabilityMeasure (marginalLaw S (f 0) t k hk) :=
+    isProbabilityMeasure_firstKMarginal k hk
+  letI : IsProbabilityMeasure (productLaw f t k) :=
+    isProbabilityMeasure_productLaw (D.frame.isProbabilityMeasure_vlasovMeasure hprob ht)
+  letI : IsProbabilityMeasure (gaussianLaw B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht)) :=
+    (gaussianLaw_spec B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht)).1
+  letI : IsProbabilityMeasure (gaussianIdentityLaw B) :=
+    (gaussianLaw_spec B (ContinuousLinearMap.id ℝ (centredL2 (vlasovMeasure f 0)))
+      isCovarianceOperator_id).1
+  have h₁ : tvDistPaper (marginalLaw S (f 0) t k hk) (productLaw f t k) ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₂ : covarianceDistance B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht) ≤ 1 :=
+    tvDistPaper_le_one _ _
+  have h₁0 : 0 ≤ tvDistPaper (marginalLaw S (f 0) t k hk) (productLaw f t k) :=
+    tvDistPaper_nonneg _ _
+  have h₂0 : 0 ≤ covarianceDistance B (centredCovariance D k hk t ht)
+      (isCovarianceOperator_scaledSigma D k hk t ht) :=
+    tvDistPaper_nonneg _ _
+  unfold zeroTVError
+  exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+
+/-- The range used by `zeroTVSupremum` is bounded above by one. -/
+theorem zeroTVSupremum_bddAbove {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
+    (S : (N : ℕ) → ℝ → Config N → Config N) (N : ℕ) :
+    BddAbove (Set.range (fun q : (processTimeInterval T) ×
+      {k : ℕ // 1 ≤ k ∧ k ≤ N} => zeroProcessTVError D B (S N) q.1.2 q.2.1 q.2.2.2)) := by
+  refine ⟨1, ?_⟩
+  rintro y ⟨q, rfl⟩
+  exact zeroTVError_le_one hprob D B (S N) q.1.1 (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2) q.2.1 q.2.2.2
+
 /-- The subcritical TV formula as a reusable proposition. -/
 def ZeroTVFormula {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
@@ -173,23 +226,14 @@ theorem corollary_zero_contiguity {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-! ## Empirical field conclusions, without the likelihood -/
 
-/-- Continuity of the empirical-only path on `[0,T]`; unlike the joint
-process theorem, this node never mentions the likelihood. -/
-theorem continuous_zeroEmpiricalPath {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (D : LinearisedData α T f) {N : ℕ} (S : ℝ → Config N → Config N)
-    {m : ℕ} (φ : Fin m → ProcessTest f T) (Z : Config N) :
-    Continuous (fun t : processTimeInterval T => fun k : Fin m =>
-      processFieldAt D S t.1 ((φ k).toFun t.1) Z) := by
-  sorry
-
-/-- The empirical-only continuous path on `[0,T]`. -/
+/-- The empirical-only continuous path uses the same collision-safe field
+component as `theo:process`. -/
 noncomputable def zeroEmpiricalPath {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (D : LinearisedData α T f) {N : ℕ} (S : ℝ → Config N → Config N)
+    (hT : 0 < T) (D : LinearisedData α T f)
+    {N : ℕ} (S : ℝ → Config N → Config N) (hS : IsRieszParticleFlow α S)
     {m : ℕ} (φ : Fin m → ProcessTest f T) (Z : Config N) :
     C(processTimeInterval T, Fin m → ℝ) :=
-  ⟨fun t : processTimeInterval T => fun k : Fin m =>
-    processFieldAt D S t.1 ((φ k).toFun t.1) Z,
-    continuous_zeroEmpiricalPath D S φ Z⟩
+  processFieldPath hT D S hS φ Z
 
 /-- The empirical-only Gaussian value at time `t`. -/
 noncomputable def zeroEmpiricalLimitAt {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -234,22 +278,24 @@ with no likelihood component. -/
 def ZeroEmpiricalConclusion {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hf : FlatProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
     {m : ℕ} (φ : Fin m → ProcessTest f T)
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    (L : ZeroEmpiricalLimitModel D W φ) : Prop :=
+    (L : ZeroEmpiricalLimitModel D W φ)
+    (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) : Prop :=
   letI : MeasurableSpace W.Ω := W.mΩ
   haveI : IsProbabilityMeasure W.μ := W.prob
   letI : ∀ N : ℕ, IsProbabilityMeasure (initialProductLaw (f 0) N) :=
     fun N => isProbabilityMeasure_initialProductLaw_of_flat hf N
   TendstoInDistribution
-      (fun (N : ℕ) (Z : Config N) => zeroEmpiricalPath D (S N) φ Z)
+      (fun (N : ℕ) (Z : Config N) => zeroEmpiricalPath hf.hT D (S N) (hS N) φ Z)
       atTop (fun ω => zeroEmpiricalLimitPath D W φ L ω)
       (fun N => initialProductLaw (f 0) N) W.μ ∧
     ∀ ε : ℝ, 0 < ε → Tendsto
       (fun N : ℕ => initialProductLaw (f 0) N
         {Z : Config N | ∃ t ∈ processTimeInterval T, ∃ k : Fin m,
-          ε < |processResidualValue D (S N) (φ k) t Z|})
+          ε < |processResidualValue D (S N) (φ k) (ψ k) t Z|})
       atTop (𝓝 0)
 
 /-- The empirical-field part of `cor:zero` (TeX 2051–2053). -/
@@ -261,8 +307,9 @@ theorem corollary_zero_process {α T : ℝ} {f : ℝ → Phase → ℝ}
     {m : ℕ} (φ : Fin m → ProcessTest f T)
     (D : LinearisedData α T f)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    (L : ZeroEmpiricalLimitModel D W φ) :
-    ZeroEmpiricalConclusion hf S φ D W L := by
+    (L : ZeroEmpiricalLimitModel D W φ)
+    (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) :
+    ZeroEmpiricalConclusion hf S hS φ D W L ψ := by
   sorry
 
 /-! ## Coulomb overlap and the packaged corollary -/
@@ -285,13 +332,15 @@ theorem corollary_zero_overlap {T : ℝ} {f : ℝ → Phase → ℝ}
 def ZeroSubcriticalConclusion {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hf : FlatProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
     {m : ℕ} (φ : Fin m → ProcessTest f T)
     (D : LinearisedData α T f)
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    (L : ZeroEmpiricalLimitModel D W φ) : Prop :=
+    (L : ZeroEmpiricalLimitModel D W φ)
+    (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) : Prop :=
   ZeroTVFormula D B S ∧ ZeroMutualContiguity T f S ∧
-    ZeroEmpiricalConclusion hf S φ D W L
+    ZeroEmpiricalConclusion hf S hS φ D W L ψ
 
 /-- The subcritical form of `cor:zero`. -/
 theorem corollary_zero_subcritical {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -303,11 +352,12 @@ theorem corollary_zero_subcritical {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    (L : ZeroEmpiricalLimitModel D W φ) :
-    ZeroSubcriticalConclusion hf S φ D B W L := by
+    (L : ZeroEmpiricalLimitModel D W φ)
+    (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) :
+    ZeroSubcriticalConclusion hf S hS φ D B W L ψ := by
   exact ⟨corollary_zero_tv hα1 hαmax hf S hS D B,
     corollary_zero_contiguity hα1 hαmax hf S hS,
-    corollary_zero_process hα1 hαmax hf S hS φ D W L⟩
+    corollary_zero_process hα1 hαmax hf S hS φ D W L ψ⟩
 
 /-- Corollary 11 (`cor:zero`) of `Coulomb-subcritical-rev1.tex`.
 For either `α ≤ maxSubcriticalAlpha` or `α = 2`, the corresponding
@@ -322,13 +372,14 @@ theorem corollary_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : LinearisedData α T f)
     (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     (W : IsonormalData (Lp ℝ 2 (vlasovMeasure f 0)))
-    (L : ZeroEmpiricalLimitModel D W φ) :
+    (L : ZeroEmpiricalLimitModel D W φ)
+    (ψ : ∀ k : Fin m, AdjointRepresentative D (φ k)) :
     ((hαmax : α ≤ maxSubcriticalAlpha) →
-        ZeroSubcriticalConclusion hf S φ D B W L) ∧
+        ZeroSubcriticalConclusion hf S hS φ D B W L ψ) ∧
       (α = 2 → ZeroOverlapEstimate T f) := by
   constructor
   · intro hαmax
-    exact corollary_zero_subcritical hα1 hαmax hf S hS φ D B W L
+    exact corollary_zero_subcritical hα1 hαmax hf S hS φ D B W L ψ
   · intro hα2
     subst α
     exact corollary_zero_overlap hf
