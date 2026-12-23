@@ -495,3 +495,48 @@ Pinned `lake build RepulsiveChaos.Infra.Convex.FiniteDim` succeeded (6598 jobs),
 'RepulsiveChaos.finiteDim_coord_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.grid_translation_mass_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot P: D8 projected stress facts fully CLOSED; D9 cube identity CLOSED
+
+`Stress/Pressure/{Convolution,Assemble}.lean` specialize the checked compact Fubini to kinetic paths and product time × chord parameter; all individual integrals justified, all finite sums interchanged, change of variables on actual Lebesgue time-space. The action equality is the normalized spatial-kernel average of actions at translated admissible test functions, bounded by the single frame supremum. No absolute position cutoff or global velocity regularity used. The frozen `projected_stress_facts` now references these proofs plus the already checked PSD, entry measurability and integrability. The chief's connected X5 proof also closes `cube_matrix_identity`. Only `determinant_integrability` (W2) remains as the transitive OPEN input of `projected_determinant_bound`. Building against merged main afd8bd1.
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6708 jobs). Exact transitive axiom output, 38 declarations, 37 standard and one (projected_determinant_bound) still transitively OPEN:
+```
+'RepulsiveChaos.pressure_shift_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_original_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_hessian_entry_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_hessian_entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_trace_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_time_space_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_frameZ_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_chord_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureChordWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK_params_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_params_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translated_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK_translated_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_slice_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_time_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_translated_chord_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureP_translated_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_spaceTime_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_spaceTime_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_raw_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_trace_on_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureK_y_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_raw_y_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_convolution_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_stress_action_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_stress_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_matrix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_determinant_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.action_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
