@@ -398,7 +398,7 @@ and linearised data `D`: the finite vector
 `(W(U_t^* φ^k_t))_k` together with
 `	frac12 I₂(A_t) + m(A_t)`, where `A_t = U_t^* U_t - I`, `I₂(A_t)` is the
 second Gaussian chaos along the chosen spectral resolution
-`D.spectral t` (`secondChaos`), and `m` is the trace-log scalar of
+`res t` (`secondChaos`), and `m` is the trace-log scalar of
 `RieszChaos.Infra.TraceLog` (TeX 184–194, 202–206).  The same isonormal
 field `W` drives both components. -/
 noncomputable def processLimitAt {α T : ℝ} {f : ℝ → Phase → ℝ}
