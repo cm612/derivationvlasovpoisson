@@ -15,6 +15,7 @@ public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.Density
+public import VPFPChaos.Hierarchy.Energy
 public import VPFPChaos.Hierarchy.EnergyMoll
 public import VPFPChaos.Hierarchy.EnergyMollAux
 public import VPFPChaos.Hierarchy.EnergyMollId
