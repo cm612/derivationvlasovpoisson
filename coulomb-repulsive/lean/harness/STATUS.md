@@ -31,3 +31,7 @@
 | X4, X5 (part) | `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` | `Infra/Convex/FiniteDim.lean` | PROVED (dot P), standard axioms; to be connected with `Infra/Convex.lean` |
 | D-LIK identity | `likelihood_identity`: the likelihood ratio along good paths, its derivative and a priori bounds | `Likelihood/{IdentityProof,Identity}.lean` | PROVED (haikuC26), standard axioms; `Identity.lean` is closed |
 | X1–X5 | `Infra/Convex.lean` connected with its proofs: 16 of 22 closed | `Infra/Convex/*.lean` | standard axioms (W2, P); open: six names, see ORDERS |
+| C5 (S1, S2) | adjacency of cubes, number of connected sets of cubes | `Step/Shapes/{Defs,Adjacency,Walks}.lean` | PROVED (haikuC26), standard axioms; five definitions moved from `Step/Geometry.lean` with unchanged text |
+| A03 (first part) | `primitive_shell_bounds` | `Likelihood/{ShellProof,Average}.lean` | PROVED (haikuC23), standard axioms |
+| LONG | `radial_repulsion_lower` (elementary strong monotonicity of the core force) | `Long/{RadialProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms; `ChordLength.lean` is closed |
+| G5 | `full_relative_force` | `Long/{ForceBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |

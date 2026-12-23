@@ -3,6 +3,7 @@ public import RepulsiveChaos.Likelihood.Stop
 public import RepulsiveChaos.Infra.Scales
 public import RepulsiveChaos.Likelihood.PrimitiveProof
 public import RepulsiveChaos.Likelihood.VisitProof
+public import RepulsiveChaos.Likelihood.ShellProof
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
@@ -176,7 +177,41 @@ theorem primitive_shell_bounds (T pad C c Cball CK : ℝ)
         (∀ z z', |Q z z'| ≤ B*charge N/r) ∧
         (∀ z, Integrable (fun z' => |Q z z'|) (markLaw f t) ∧
           (∫ z', |Q z z'| ∂markLaw f t) ≤ B*charge N*τ*r) := by
-  sorry
+  obtain ⟨Cvis, τ₀A, hCvis, hτ₀A, hvis⟩ := visit_bound_exists T pad C c Cball hb
+  refine ⟨2 * |C| * (1 + Cball) * CK * Cvis + 7 * shellK2 C c Cball CK + 1, min τ₀A 1,
+    ?_, lt_min hτ₀A one_pos, ?_⟩
+  · have h1 : 0 ≤ 1 + Cball := by linarith
+    have h2 : 0 ≤ shellK2 C c Cball CK := shellK2_nonneg hb.le hCK.le
+    have h0 : 0 ≤ 2 * |C| * (1 + Cball) * CK * Cvis :=
+      mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (abs_nonneg C)) h1) hCK.le)
+        hCvis.le
+    linarith
+  · intro f hf φ hT t τ r ht hτ0 hr hrτ K hKc hKodd hKs hKb N _hN Q hQ
+    obtain ⟨hflow, hmT⟩ := hT
+    obtain ⟨htT, hcov, hτpos⟩ := ht
+    have hτA : τ ≤ τ₀A := hτ0.trans (min_le_left _ _)
+    have hτ1 : τ ≤ 1 := hτ0.trans (min_le_right _ _)
+    have ht' : t ∈ paddedWindow T pad := hcov ⟨le_refl t, by linarith⟩
+    have hV := hvis f hf φ hflow t τ r htT hcov hτpos hτA hr hrτ
+    have hS := shell_final hf hb hCK hCvis hflow (fun s hs => hmT t ht' s hs) ht' hcov hτpos
+      hτ1 hr hrτ hKc hKodd hKs hKb hV N
+    have hB2 : ∀ z z' : Phase, τ * primitiveB f φ K N τ t z z' = charge N *
+        (∫ u in Icc (0:ℝ) τ, (fun _ : ℝ => (1:ℝ)) u *
+          centredScore f K (t + u) (φ (t + u) t z) (φ (t + u) t z')) := by
+      intro z z'
+      have hτne : τ ≠ 0 := hτpos.ne'
+      unfold primitiveB
+      rw [integral_const_mul]
+      simp only [one_mul]
+      field_simp
+    rcases hQ with rfl | rfl
+    · exact hS (fun u => 1 - u / τ) (by fun_prop) (fun u hu => by
+        have h1 : 0 ≤ u / τ := div_nonneg hu.1 hτpos.le
+        have h2 : u / τ ≤ 1 := (div_le_one hτpos).2 hu.2
+        rw [abs_le]
+        constructor <;> linarith)
+    · simp only [hB2]
+      exact hS (fun _ => 1) continuous_const (fun u _ => by simp)
 
 /-- A03: separate centred GLZ bounds with a strict gain. P and B use the
 near and middle physical forces, not arbitrary kernels. A02/A03 and P4. -/
