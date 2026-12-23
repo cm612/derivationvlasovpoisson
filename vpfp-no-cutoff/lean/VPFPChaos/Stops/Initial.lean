@@ -1036,4 +1036,38 @@ theorem initial_discard (α Mα Λ : ℝ) (hα : 0 < α) :
   dsimp [Cq]
   ring
 
+
+/-- Close-pair estimate for the untransformed product initial law. -/
+theorem initial_phase_pair_probability (G : Geometry) (α Mα Λ : ℝ) (hα : 0 < α) :
+    ∃ C : ℝ, ∀ (f : Phase → ℝ), IsInitialDensity G α Mα Λ f →
+      ∀ (N : ℕ) (i j : Fin N), i ≠ j → ∀ s : ℝ, 0 < s →
+        (Measure.pi fun _ : Fin N => initialMeasure f) {z | rd G (z i).1 (z j).1 ≤ s} ≤
+          ENNReal.ofReal (C * s^3) := by
+  obtain ⟨K,hK,hLp⟩ := initial_position_lp α Mα Λ 2 hα (by norm_num)
+  let V := 8 * volume (Metric.ball (0 : Pos) 1)
+  have hV : V < ⊤ := ENNReal.mul_lt_top (by simp) measure_ball_lt_top
+  let C := (V*K).toReal
+  have hC : ENNReal.ofReal C = V*K := ENNReal.ofReal_toReal (ENNReal.mul_lt_top hV hK.lt_top).ne
+  refine ⟨C,fun f hf N i j hij s hs => ?_⟩
+  obtain ⟨ρ,hρ,hρG,hden,hρp⟩ := hLp G f hf
+  let ν := marginalX (initialMeasure f)
+  have hν : ν = ((volume : Measure Pos).restrict G.cell).withDensity ρ :=
+    hden.trans (cell_density G hρ hρG)
+  have hprob := initialMeasure_isProb f hf.2.2.2.2.1
+  letI : IsProbabilityMeasure (initialMeasure f) := hprob
+  haveI : IsProbabilityMeasure ν :=
+    (Measure.isProbabilityMeasure_map_iff measurable_fst.aemeasurable).2 inferInstance
+  let E : Set (Fin N → Pos) := {z | rd G (z i) (z j) ≤ s}
+  have hE : MeasurableSet E := (measurable_closeRel G s).preimage
+    (f := fun z : Fin N → Pos => (z i,z j))
+    ((measurable_pi_apply i).prodMk (measurable_pi_apply j))
+  have hp := position_pi hprob N
+  change (Measure.pi fun _ : Fin N => initialMeasure f)
+    ((fun z : Config N => fun k => (z k).1) ⁻¹' E) ≤ _
+  rw [← Measure.map_apply hp.measurable hE,hp.map_eq]
+  refine (pair_close_pi G s hs ν hρ hν hρp i j hij).trans_eq ?_
+  rw [ENNReal.ofReal_mul (show 0 ≤ C from ENNReal.toReal_nonneg), hC, ENNReal.ofReal_pow hs.le]
+  change V * _ * K = _
+  ac_rfl
+
 end VPFPChaos.Stops
