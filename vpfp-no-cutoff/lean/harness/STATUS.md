@@ -9,5 +9,7 @@
 | C4 (exponential moment) | `exp_moment_bound` (L840-905 at fixed assignment): PROVED, standard axioms. Still to do: random partition, `eq:thin` | `Infra/Matching/` | PROVED |
 | Dynkin D0-D3, D5 | probability space, filtration, independent Gaussian increments, second-order Taylor formula | `Infra/Dynkin/{Space,Moments,Taylor}.lean` | PROVED, standard axioms |
 | Dynkin D6-D9 | hitting times, one-step estimates, stopped formulas | plan `harness/blueprint/DYNKIN.md` | in progress |
+| Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
+| Girsanov G6-G11 | discrete change of measure, limit, entropy of the comparison paths | plan `harness/blueprint/GIRSANOV.md` | in progress |
 | Dynkin D4 | Brownian maximal bound (`wiener_osc_tail_uniform`, `wiener_osc_moment`) | `Infra/Wiener/MaxBound.lean` | PROVED, standard axioms |
 | A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation PROVED; derivative bounds and norm integral open |

@@ -1,5 +1,6 @@
 module
 
+public import VPFPChaos.Infra.Dynkin.Mesh
 public import VPFPChaos.Infra.Dynkin.Moments
 public import VPFPChaos.Infra.Dynkin.Space
 public import VPFPChaos.Infra.Dynkin.Taylor
@@ -7,6 +8,10 @@ public import VPFPChaos.Infra.Entropy.Density
 public import VPFPChaos.Infra.Entropy.DonskerVaradhan
 public import VPFPChaos.Infra.Entropy.Gibbs
 public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
+public import VPFPChaos.Infra.Girsanov.Freeze
+public import VPFPChaos.Infra.Girsanov.Gauss
+public import VPFPChaos.Infra.Girsanov.Interp
+public import VPFPChaos.Infra.Girsanov.Prog
 public import VPFPChaos.Infra.Matching.ExpMoment
 public import VPFPChaos.Infra.Matching.Partition
 public import VPFPChaos.Infra.Matching.PartitionMean
