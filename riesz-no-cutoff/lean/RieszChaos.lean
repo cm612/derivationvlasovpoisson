@@ -6,6 +6,7 @@ public import RieszChaos.Infra.Gaussian
 public import RieszChaos.Infra.Isonormal
 public import RieszChaos.Infra.SecondChaos
 public import RieszChaos.Main.TheoremOverlap
+public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
