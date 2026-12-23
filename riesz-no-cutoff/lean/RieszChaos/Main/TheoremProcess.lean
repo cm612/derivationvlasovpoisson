@@ -273,6 +273,14 @@ structure LinearisedData (α T : ℝ) (f : ℝ → Phase → ℝ) where
   /-- `U_t^* = (U_{t,0})^*` fixes constants (TeX 134–138, 169–171). -/
   adjoint_fixesConstants : ∀ t ∈ profileTimeInterval T,
     FixesConstants ((Ufam t 0)†)
+  /-- `U_t` preserves the average, so the centred `L²₀` frame is invariant
+  (TeX 168–180). -/
+  preserves_average : ∀ t ∈ profileTimeInterval T, ∀ x : Lp ℝ 2 (vlasovMeasure f 0),
+    integralCLM₂ (vlasovMeasure f 0) (Ufam t 0 x) = integralCLM₂ (vlasovMeasure f 0) x
+  /-- `U_t^*` preserves the average, needed for covariance and its restriction
+  to `L²₀` (TeX 168–194). -/
+  adjoint_preserves_average : ∀ t ∈ profileTimeInterval T, ∀ x : Lp ℝ 2 (vlasovMeasure f 0),
+    integralCLM₂ (vlasovMeasure f 0) (((Ufam t 0)†) x) = integralCLM₂ (vlasovMeasure f 0) x
   /-- A spectral resolution of `A_t = U_t^* U_t - I` for every `t ∈ [0,T+1]`
   (TeX 184–194). -/
   spectral : ∀ t ∈ profileTimeInterval T, HasSpectralResolution (A_t Ufam t)
