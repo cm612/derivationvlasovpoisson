@@ -334,7 +334,7 @@ integrating the positive polynomial majorants over `z_J` (all restrictions on `z
 `2 e^{-p L^{κ/4}/2} ≤ e^{-p L^{κ/8}}` for `N` large.
 Lean route: the event minus the failure is `E`; `smla_tail_pos`, `smla_tail_vel`
 (`SecondMomentLeafAux`, conditional `eq:mgf` with the majorant `1 + x + x²`, `λ = L^{κ/2}`,
-thresholds `p L^{-κ}`, `L^{-κ/2}`) and `smla_sums_numerics`; the centring is the sorried leaf
+thresholds `p L^{-κ}`, `L^{-κ/2}`) and `smla_sums_numerics`; the centring is
 `smla_hg_centred`. -/
 theorem second_moment_sums_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,

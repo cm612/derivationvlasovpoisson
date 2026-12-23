@@ -27,7 +27,7 @@ L1319-1362); no numbered statement is realised here.
   (`clr_res_generic`) with the column bound of `J` over `𝒢` (`active_pair_B`, `active_pair_J`,
   `IsRowGoodLong`), `eq:active`, `eq:rowsB` and the pair and triple sums `clr_res_pair`,
   `cl_res_triple`.  The exponent arithmetic (`cl_pos_numerics`, `cl_vel_numerics`,
-  `cl_res_numerics`) and the remaining sorried leaves (the expectations) are in
+  `cl_res_numerics`) and the expectations are in
   `CommonLabelRepAux.lean`.
 
 Differs from the paper: the leaves are stated for the unrestricted sums weighted by `w_i w_j`

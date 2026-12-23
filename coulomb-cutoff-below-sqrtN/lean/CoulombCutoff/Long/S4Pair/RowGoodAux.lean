@@ -16,8 +16,8 @@ analogue `goodSet_exists`, A.S4.12).  The row-good set is
 `H_{g^τ}`.
 
 * `hDg_bounds_long`: `H_{g^τ} ≼ τ³ M` pointwise (`hDg_sup_long`, proved from `active_pair_g`
-  and `rowg_bound`) and `N ∫ H_{g^τ}(y, ·) dμ_t ≼ τ⁴` (`hDg_row_long`, sorried leaf, risk M:
-  Tonelli needs the joint measurability of `g^τ`) (rev3 L1408-1410);
+  and `rowg_bound`) and `N ∫ H_{g^τ}(y, ·) dμ_t ≼ τ⁴` (`hDg_row_long`:
+  Tonelli, with the joint measurability of `g^τ`) (rev3 L1408-1410);
 * symmetry of `V`, `Z^*`, `H_D` (`|R_s|` is symmetric), `0 ≤ V ≤ 2`;
 * `rowgood_measurable_uncurry`: joint measurability in `(z, z')` from the measurability in
   `(t, Z̃)` of `rowg_measurable_Vvis`, `rowg_measurable_HDg` (`N ≥ 2`);

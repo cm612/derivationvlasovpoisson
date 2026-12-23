@@ -33,7 +33,7 @@ Differs from the paper:
 * `eq:occ` is read with open balls, for every centre `(x, v) ∈ ℝ⁶` and every radius
   `L^{-5} ≤ r ≤ 2`, the implicit constant written out as `C₂`.
 The consistency claims printed with the definitions (`y ∈ [0, 2.52]` L602, `M = L^{2y}` L603,
-`a_0/42 = α_β` L610) are stated here with `sorry` (to be proved).
+`a_0/42 = α_β` L610) are proved here.
 
 Main declarations: `etaScale`, `alphaBeta`, `bBeta`, `deltaBeta`, `DispersionHyp`, `lScale`,
 `yExp`, `MLong`, `aStar`, `aZero`, `eZero`, `pLong`, `tauLong`, `mLong`, `M1Long`, `AStarLong`,

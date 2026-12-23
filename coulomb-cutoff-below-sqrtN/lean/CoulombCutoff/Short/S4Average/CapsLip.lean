@@ -352,7 +352,7 @@ theorem caps_centre_grad_lip :
     _ = 2 * Cg * |Ψ| * l * r / N * ‖v - z.2‖ := by field_simp
 
 
-/-- Finite-sum linearity of `Q ↦ U^Q` (from `UQ_add`, sorry in `Defs`). -/
+/-- Finite-sum linearity of `Q ↦ U^Q` (from `UQ_add`). -/
 theorem UQ_finset_sum (μ : Measure Phase) [IsProbabilityMeasure μ] (ψ : Phase → Pos)
     (Q : ℕ → Pos → Pos) (S : Finset ℕ) (hψ : Measurable ψ) (hψb : ∃ B, ∀ z, ‖ψ z‖ ≤ B)
     (hm : ∀ k ∈ S, Measurable (Q k)) (hb : ∀ k ∈ S, ∃ B, ∀ x, ‖Q k x‖ ≤ B) (z z' : Phase) :

@@ -22,7 +22,7 @@ Differs from the paper: row norms are expanded (no `‖·‖_{row,q}` for `q = 1
 
 Route: `K^τ = ∑_k S_k` (dyadic shells of `eq:caps`); per shell the uncentred parts have row/column
 `L¹` norms `≲ l r_k / N` (`P`, `B`) and `≲ (l r_k + l²)/N` (`g`) (spatial integration, via
-`shell_L1_PB`, `shell_L1_g`, sorry); the centring costs are pointwise `≲ l r_k / N` (`caps_bound`)
+`shell_L1_PB`, `shell_L1_g`); the centring costs are pointwise `≲ l r_k / N` (`caps_bound`)
 and sum to `≲ l τ / N`; the squared bound is (sup of `caps_bound`) × (`L¹` bound) per shell and
 Cauchy--Schwarz over the `≲ log N` shells (`rows_core`).  Hence `κ = 2`.
 
@@ -289,8 +289,7 @@ noncomputable def rowB (c : AvgCtx) (N k : ℕ) (l t : ℝ) (z z' : Phase) : ℝ
 
 /-- Linearity of the primitives in the kernel and the shell decomposition `K^τ = ∑_k S_k`
 (`shellKernel_sum`): `|P^l| + l|B^l| ≤ ∑_k (rowA + rowB)` and `‖g^l‖ ≤ ∑_k (rowG + rowGc)`.
-(i) `P^l = ∑_k P^l_{S_k}` (`AvgCtx.primPB_eq_sum`, linearity of `UQ` through `UQ_add`, sorry in
-`Defs`), triangle inequality and `unc_le_rowA`; (ii) the function `v ↦ P^l(z.1, v, z')` is
+(i) `P^l = ∑_k P^l_{S_k}` (`AvgCtx.primPB_eq_sum`, linearity of `UQ` through `UQ_add`), triangle inequality and `unc_le_rowA`; (ii) the function `v ↦ P^l(z.1, v, z')` is
 `∑_k (rowG_k + rowGc_k)`-Lipschitz near `z.2` (sum of the explicit Lipschitz bounds
 `caps_g_lip_explicit` and `caps_centre_grad_lip`; `K_ε` has a kink, so the shell primitives need not
 be differentiable and `gradient` is not additive: no derivative is used), then
@@ -456,8 +455,7 @@ theorem AvgCtx.map_pathAt {c : AvgCtx} {T c' C Ψ : ℝ} (hω : c.ω = 1 ∨ c.�
     simpa using Or.inl (hb.fderiv_field_le x)
   exact map_characteristic_eq_of_lipschitzOn hω adm.sol hLip adm.char hts ht
 
-/-- Joint continuity of the path in `(s, z)` (`IsVlasovCharacteristic.continuous`, sorry in
-`Infra/VP/Characteristics`). -/
+/-- Joint continuity of the path in `(s, z)` (`IsVlasovCharacteristic.continuous`). -/
 theorem AvgCtx.continuous_pathAt_joint {c : AvgCtx} {T c' C Ψ : ℝ} {ω : ℝ}
     (hω : ω ∈ ({1, -1} : Set ℝ)) (hcω : c.ω = ω) (adm : c.Admissible T c' C Ψ) (t : ℝ) :
     Continuous (fun p : ℝ × Phase => c.pathAt t p.1 p.2) := by
