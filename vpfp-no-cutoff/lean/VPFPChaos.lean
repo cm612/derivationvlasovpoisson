@@ -1,6 +1,32 @@
 module
 
-public import VPFPChaos.Infra.Entropy.Gibbs
-public import VPFPChaos.Infra.Entropy.DonskerVaradhan
-public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
 public import VPFPChaos.Infra.Entropy.Density
+public import VPFPChaos.Infra.Entropy.DonskerVaradhan
+public import VPFPChaos.Infra.Entropy.Gibbs
+public import VPFPChaos.Infra.Entropy.LowerSemicontinuity
+public import VPFPChaos.Infra.Matching.Partition
+public import VPFPChaos.Infra.Matching.SignComparison
+public import VPFPChaos.Infra.ODE.Continuation
+public import VPFPChaos.Infra.ODE.Field
+public import VPFPChaos.Infra.ODE.LocalExistence
+public import VPFPChaos.Infra.ODE.Uniqueness
+public import VPFPChaos.Infra.Wiener.Existence
+public import VPFPChaos.Infra.Wiener.Gauss
+public import VPFPChaos.Infra.Wiener.Interp
+public import VPFPChaos.Infra.Wiener.Kolmogorov
+public import VPFPChaos.Infra.Wiener.Limit
+public import VPFPChaos.Infra.Wiener.Modification
+public import VPFPChaos.Setting.Basic
+public import VPFPChaos.Setting.Forward
+public import VPFPChaos.Setting.Kernel
+public import VPFPChaos.Setting.Limit
+public import VPFPChaos.Setting.MainStatement
+public import VPFPChaos.Setting.Noise
+public import VPFPChaos.Setting.NoiseExists
+public import VPFPChaos.Setting.Particles
+public import VPFPChaos.Setting.Sanity
+public import VPFPChaos.Setting.SecondaryStatements
+public import VPFPChaos.Stops.AngularAlgebra
+public import VPFPChaos.Stops.AngularDefs
+public import VPFPChaos.Stops.AngularDeriv
+public import VPFPChaos.Stops.AngularProfile

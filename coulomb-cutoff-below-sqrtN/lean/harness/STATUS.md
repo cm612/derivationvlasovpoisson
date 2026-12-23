@@ -4,6 +4,13 @@ Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infra
 Counts: 0 open sorry declarations, 4767 proved, 516 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
+## 23 December 2026: Part A complete
+
+No `sorry` is left in the package. The full build and the axiom audits of rev4 and rev3
+(`scripts/audit-rev4.sh`, `scripts/audit-rev3.sh`) pass with the three standard axioms.
+Two additions asked for by the final audit are in progress: measurability of the Wasserstein distance in
+Remark 9, and Remark 2(ii) for a general reference density. The text below is history.
+
 ## Checkpoint: 21 December 2026
 
 This package is README **Part A** (both short rev4 and long rev3). Harness Stage B

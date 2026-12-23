@@ -36,6 +36,12 @@ They complete and, where they differ, replace `PLAN.md`.
 - **C10.** No conclusion may hold for a trivial reason: for each definition with a default value (`sSup`, `toReal`, Bochner integral,
   `tvDist`, `klDiv`), a sanity lemma shows that the default case does not occur or is the harmful one.
 
+- **C11 (freeze of G0, 2026-12-23).** Corrections made before the freeze: (1) the noise term stood inside the time integral in the two
+  velocity equations; (2) `1 ≤ k N` for all `N` contradicted `k N ≤ N` at `N = 0`; (3) part (a) asked for a one-particle path for
+  every noise path, which is false if `w 0 ≠ 0`: now `w 0 = 0 →`; (4) in the note, `ζ` is the earliest stop of section 3,
+  not `ξ_N`: `OccupationPart` now asserts the existence of a time `ζ ≤ ξ_N` with the two bounds, and the pair distance is
+  taken modulo the periods. The definitions and statements of `Setting/` are frozen: changes only by the orchestrator, recorded here.
+
 ## Proof
 
 - **P1.** No stochastic integral, no general Itô formula: mesh Dynkin lemmas (PLAN 4.2). The clock factor `exp(-∫W_N)` and the term

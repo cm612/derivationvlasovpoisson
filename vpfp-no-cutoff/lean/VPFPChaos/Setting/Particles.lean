@@ -64,7 +64,7 @@ structure IsParticleSol (I : Interaction) {N : ℕ} (w : Fin N → C(ℝ≥0, Po
     (Z t i).1 = (z0 i).1 + ∫ s in (0 : ℝ)..t, (Z s i).2
   /-- `V_i(t) = V_i(0) + ∫_0^t F_i(Z(s)) ds + √(2σ) w_i(t)`. -/
   velocity : ∀ i : Fin N, ∀ t ∈ Set.Icc (0 : ℝ) T,
-    (Z t i).2 = (z0 i).2 + ∫ s in (0 : ℝ)..t, force I N (Z s) i
+    (Z t i).2 = (z0 i).2 + (∫ s in (0 : ℝ)..t, force I N (Z s) i)
       + Real.sqrt (2 * I.σ) • noiseAt (w i) t
 
 /-- The lifetime `ξ`: the supremum of the times `T` for which a solution on `[0,T]` exists.

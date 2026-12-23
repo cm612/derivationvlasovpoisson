@@ -4,6 +4,7 @@
 |---|---|---|---|
 | U5, U6 (entropy tools) | Gibbs inequality, `eq:transfer`, Donsker-Varadhan, lower semicontinuity, exponential density | `Infra/Entropy/` | PROVED, standard axioms |
 | C3 (noise) | existence of Wiener measure (`exists_isWienerMeasure`) | `Infra/Wiener/`, `Setting/NoiseExists.lean` | PROVED, standard axioms |
-| G0 | statement of the main theorem | `Setting/` | in progress |
+| G0 | statement of the main theorem and of the secondary claims | `Setting/` | FROZEN 2026-12-23 (read against the paper by the orchestrator) |
+| G1 (particle equation) | local existence, uniqueness, exit from compacts PROVED; measurability of the path maps open (2 sorries in `Setting/Sanity.lean`) | `Infra/ODE/` | in progress |
 | C4 (exponential moment) | sign comparison, Schur, matching lower bound PROVED; expectation bound and final form in progress | `Infra/Matching/` | in progress |
-| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | statement written, in progress |
+| A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation PROVED; derivative bounds and norm integral open |

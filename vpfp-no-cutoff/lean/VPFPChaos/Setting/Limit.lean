@@ -132,7 +132,7 @@ structure IsOneParticleSol (I : Interaction) (E : ℝ → Pos → Pos) (T : ℝ�
   position : ∀ t ∈ Set.Icc (0 : ℝ) T, (γ t).1 = z0.1 + ∫ s in (0 : ℝ)..t, (γ s).2
   /-- `V(t) = V(0) + ∫_0^t E_s(X(s)) ds + √(2σ) w(t)`. -/
   velocity : ∀ t ∈ Set.Icc (0 : ℝ) T,
-    (γ t).2 = z0.2 + ∫ s in (0 : ℝ)..t, E s (γ s).1 + Real.sqrt (2 * I.σ) • noiseAt w t
+    (γ t).2 = z0.2 + (∫ s in (0 : ℝ)..t, E s (γ s).1) + Real.sqrt (2 * I.σ) • noiseAt w t
 
 open Classical in
 /-- The one-particle path (C7): a chosen solution on `[0,T]`. The choice is canonical because
