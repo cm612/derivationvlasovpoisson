@@ -5,6 +5,7 @@ public import RepulsiveChaos.Stress.Pressure.Cube
 public import RepulsiveChaos.Stress.Pressure.Determinant
 public import RepulsiveChaos.Stress.Pressure.Meas
 public import RepulsiveChaos.Stress.Pressure.Translate
+public import RepulsiveChaos.Stress.Pressure.Assemble
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -23,7 +24,10 @@ theorem projected_stress_facts {n d : ℕ} (p : StressParams) (a : StressPaths n
     ∀ φ : Space (d+1) → ℝ, AdmissibleTest φ →
       ENNReal.ofReal (∫ z, pairTrace (projectedStress p a P H s R b z) (hessianMatrix φ z)) ≤
         frameActionSup p a P H s b := by
-  sorry
+  exact ⟨pressure_projectedStress_PSD p a ha.valid P H s R b,
+    fun i j => ⟨pressure_entry_measurable p a ha P H s R hH hs hR b i j,
+      pressure_entry_integrable p a ha P H s R hH hs hR b i j⟩,
+    projected_stress_action_proof p a ha P H s R hH hs hR b⟩
 
 /-- D8: determinant pressure using the already specified X1–X4 theorem.
 D3a supplies J finite. -/
