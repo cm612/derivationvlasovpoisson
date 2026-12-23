@@ -11,4 +11,17 @@
 | LIKELIHOOD A04 | `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias` | `Likelihood/Identity.lean` | PROVED (haikuC26), standard axioms |
 | S2 `referenceFlow_exists` | flow of the characteristics on the padded window, transport of the law | `Infra/Flow/Reference.lean` | PROVED (dot W1), checked, standard axioms; **no open statement left in `Infra/Flow.lean`** |
 | STRESS D5, D7 | `correction_primitive_facts`, `chord_slack` | `Stress/{CorrectionPrimitiveProof,ChordSlackProof,Correction}.lean` | PROVED (haikuC25), standard axioms |
-| LONG G3 | `affine_green_error` | `Long/{AffineGreenProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
+| LONG G3 | `affine_green_error`, `green_neumann` | `Long/{AffineGreenProof,GreenNeumannProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
+| STEP (geometry) | `component_geometry`, `physical_component_measurable` | `Step/Geometry.lean` | PROVED (haikuC26), standard axioms |
+| F5 `Likelihood/Stop.lean` | stopping time, transfer of the likelihood, tests at the stopping time, path caps | `Likelihood/Stop.lean` | PROVED (dot W1), checked, standard axioms; file closed |
+| V1 `projected_virial` | projected virial estimate | `Step/Virial/{Defs,Proofs}.lean` | PROVED (dot P), checked, standard axioms |
+| D8 (part) | reductions of the pressure to determinants | `Stress/Pressure/*.lean` | PROVED (dot P); `projected_determinant_bound`, `cube_matrix_identity` depend on `Infra/Convex` |
+| D1 `action_facts` | the action is integrable and nonnegative | `Stress/Setting.lean` | PROVED (haikuC25), standard axioms |
+| `step_extrema_facts` | extrema over a step | `Step/Prices.lean` | PROVED (haikuC26), standard axioms |
+| `radial_groundstate_transform` | transformation with the ground state | `Long/ChordLength.lean` | PROVED (haikuC27), standard axioms |
+| X2, X3 (part) | support volume, limit of slope images, proximal map | `Infra/Convex/*.lean` | PROVED (dot W2) in `ConvexProof`, not yet connected with the interface |
+| A04 `outermost_test` | concentration of the outermost part | `Likelihood/Outer/A04.lean` | PROVED (dot W1), checked, standard axioms |
+| D8 (part) | the pressure entries are measurable and integrable | `Stress/Pressure/Meas.lean` | PROVED (dot P), checked |
+| A01 `primitive_transport` | transport of the averaged pair kernel | `Likelihood/{TransportCalc,TransportProof,PrimitiveProof,Average}.lean` | PROVED (haikuC23), standard axioms |
+| D4 (part) | `stress_chord_first`: the acceleration bound, first half of `stress_chord_bound` | `Stress/Correction.lean` | PROVED (haikuC25); second half open |
+| LONG | `convex_shell_time` (time of a convex function in a shell) | `Long/{ConvexShellProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |

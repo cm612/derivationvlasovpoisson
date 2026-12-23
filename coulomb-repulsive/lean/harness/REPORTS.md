@@ -284,6 +284,11 @@ Latest chief main 888f6bd accepts Coarea V2, Flow closed except referenceFlow_ex
  
 Pinned `lake build RepulsiveChaos.Infra.Flow`: successful (6692 jobs). `#print axioms RepulsiveChaos.referenceFlow_exists`: `[propext, Classical.choice, Quot.sound]`. The entire public Flow interface is now closed. Next: `Likelihood/Outer.lean` and `Likelihood/Stop.lean` (latest main eb06704).
 
+## 2026-12-23 — dot W1: F5 complete (Likelihood/Stop)
+
+All four frozen statements preserved verbatim, no sorry in `Likelihood/Stop.lean`. `stopTime_facts`: exact transported density on each good path, clamped measurable likelihood extension, compact first hit with inclusive endpoint, and measurable supremum over the compact subinterval (EReal). `likelihood_transfer`: pointwise density-ratio domination on the image of the pre-stop set, with zero particle density on the bad set. `transferred_tests`: deterministic grid union bound, joint measurable exceptional-time set, Tonelli and Markov; no product law at a random time. `preStop_path_caps`: exponential phase tail, polynomial previous-node grid, deterministic acceleration bound and path integration, conull good set. These proofs do not require the derivative part of F4 (the exact transported numerator suffices).
+
+Pinned `lake build RepulsiveChaos.Likelihood.Stop` succeeded (6758 jobs). Direct axiom print for `stopTime_facts`, `likelihood_transfer`, `transferred_tests`, `preStop_path_caps`: each only `[propext, Classical.choice, Quot.sound]`. Latest orders 6f3daf7 accept S2 and authorize Outer/Stop. Next: A04–A08 in `Likelihood/Outer.lean`.
 ## 2026-12-23 — dot P: D8 partial, PSD/normalized spatial kernel and joint action supremum
 
 All 15 original Pressure definitions moved verbatim to `Stress/Pressure/Defs.lean`. Original theorem statements unchanged. New `Action.lean` proves the finite and countable sum of independently optimized frame actions is bounded by the single joint J (using exact sSup arithmetic, no selection measurability or optimizer). New `Kernel.lean` proves kernel continuity, compact support, nonnegativity, positive normalization and mass one, PSD rank-one cone closure and PSD of the projected stress. No OPEN interface used in these proofs (including the checked smooth-switch identity). Still required: D8 measurable/integrable matrix entries, translated-test convolution estimate, then determinant theorem X4 and cube/grid bounds. No changes to other writers' files. The original OPEN theorems in Pressure remain explicitly OPEN.
@@ -354,6 +359,11 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6636 jobs).
 'RepulsiveChaos.projected_stress_facts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 ```
 
+## 2026-12-23 — dot W1: A04 verified (outermost test)
+
+`Likelihood/Outer/A04.lean` is finished and `outermost_test` in the frozen interface refers to its proof. Exactly the exterior physical force vanishes inside the averaging ball, is dominated by the Coulomb force, and has square majorant $16(\tau+|x|)^{-4}$. Integrating with the bounded spatial marginal gives uniform absolute row and $O(1/\tau)$ square row bounds after centering. Schur and the checked GLZ moment theorem prove the stated confidence bound: choose $q=2ap$; $q\tau\ge1$ and $q\le N\tau^2$ once $N\ge(2a)^2$. The threshold constant is chosen before confidence $a$, as required, and the remaining $N_0$ may depend on $a$.
+
+Pinned `lake build RepulsiveChaos.Likelihood.Outer`: successful (6808 jobs), `#print axioms RepulsiveChaos.outermost_test` and `outermost_test_proof`: only `[propext, Classical.choice, Quot.sound]`. All 6 frozen Outer statements unchanged. A04 proof file contains no sorry; five pre-existing open nodes A05–A08 remain in the interface. Next A05.
 ## 2026-12-23 — dot P: D8 entry measurability and integrability
 
 New `Stress/Pressure/Meas.lean` checks continuity on the closed time slab (only the actual window is needed), dominated convergence for integration along the velocity/position chord, a uniform frame-position bound on that window, and compact support in time-space for every matrix entry. No global regularity or bound on spatial translations assumed. Thus PSD and both entry claims of `projected_stress_facts` are proved. Remaining clause is the translated Hessian test action bound; next use time-space measure-preserving equivalence and Fubini, preserving the admissible convex tests under spatial translations. These entry proofs have no OPEN dependencies.

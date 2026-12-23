@@ -149,3 +149,4 @@
 | RELEASE | `Challenge.lean` (statement in Mathlib's terms), `scripts/CompareStatements.lean`, `scripts/audit.sh`; `harness/AUDIT-FINAL.md` (comparison with the two papers) | | DONE, audit passes; to be repeated after `OccupationClaim` |
 | E8, `path_bound_part` | the bound on path space of the companion note, `C (q_N + √(k N^{-1/3}))`, both signs | `Endgame/{Note,PathBound}.lean` | PROVED (dot W2), checked, standard axioms, in the root module |
 | **ALL**, `all_frozen` | **`VPFPMainStatement ∧ RepulsionNoExplosionPart ∧ RepulsiveIIDBoundClaim ∧ OccupationClaim`** (the theorem of `Challenge.lean`) | `Endgame/Final.lean` | **PROVED, no open hypotheses, standard axioms; `scripts/audit.sh` passes.** Not formalised: see `AUDIT-FINAL.md`, section 0, item 5 |
+| FULL BUILD | `lake build VPFPChaos` from source, 7555 jobs, then `scripts/audit.sh` | | PASSED 2026-12-23 at `6f3daf7` |
