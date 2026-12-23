@@ -21,6 +21,7 @@ public import VPFPChaos.Infra.Dynkin.Space
 public import VPFPChaos.Infra.Dynkin.Step
 public import VPFPChaos.Infra.Dynkin.StepAlg
 public import VPFPChaos.Infra.Dynkin.Straddle
+public import VPFPChaos.Infra.Dynkin.Surviving
 public import VPFPChaos.Infra.Dynkin.System
 public import VPFPChaos.Infra.Dynkin.Taylor
 public import VPFPChaos.Infra.Entropy.Density

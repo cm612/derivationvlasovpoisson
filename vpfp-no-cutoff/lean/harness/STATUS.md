@@ -10,7 +10,7 @@
 | Dynkin D0-D3, D5 | probability space, filtration, independent Gaussian increments, second-order Taylor formula | `Infra/Dynkin/{Space,Moments,Taylor}.lean` | PROVED, standard axioms |
 | Dynkin D6, D7, D8a, D8b | hitting times are stopping times, stopped systems, exact mean of the step polynomial, decomposition of the step remainder | `Infra/Dynkin/{Hitting,System,StepAlg,Step}.lean` | PROVED, standard axioms |
 | Dynkin D8c-D8e | the sums of Taylor remainders, of Riemann errors and of the steps containing the stopping time tend to `0` | `Infra/Dynkin/{Remainder,Straddle}.lean` | PROVED, standard axioms |
-| Dynkin D8 (assembly)-D10 | stopped formulas with killing, for finite measures | plan `harness/blueprint/DYNKIN.md` | in progress |
+| Dynkin D11 | glue with the regularised particle system | plan `harness/blueprint/DYNKIN.md` | to be proved |
 | Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
 | Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
 | Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |
@@ -33,3 +33,4 @@
 | Hierarchy F1, geometry | cost of an added particle: `H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_U(y)` for attraction, `≥ |u|² - C` for repulsion | `Hierarchy/FluxGeom.lean` | PROVED, standard axioms; kernel integral and Hölder step remain |
 | Hierarchy E2, limits | mollifications converge in `L¹` and `L²`; the commutator tends to `0` in `L¹` (Lipschitz divergence-free field, `g ∈ L¹`) | `Hierarchy/MollifyLim.lean` | PROVED, standard axioms |
 | Dynkin D9 | `dynkin_killed`: stopped and killed Dynkin formula for `C³_b` functions, `E[G(e^{-A_t}ψ(Z_t) - e^{-A_s}ψ(Z_s))] = E[G∫_s^t 1_{u<ζ} e^{-A_u}(𝒢ψ - cψ)du]`, `ν` finite, `σ ≥ 0` | `Infra/Dynkin/{GenK,Formula*}.lean` | PROVED, standard axioms |
+| Dynkin D10 | surviving mass inequality, `dynkin_marginal` (weak form of `eq:marginal` for the first `k` particles), exponential clock | `Infra/Dynkin/Surviving.lean` | PROVED, standard axioms |
