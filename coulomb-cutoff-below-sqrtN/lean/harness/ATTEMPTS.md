@@ -247,3 +247,5 @@
 | 2026-12-23 | B.4.14 (int_R_small, pointwise) | shortAvg_pointwise | L1 (haiku) | 1 | PROVED, standard axioms | ShortAverageFinalPointwise.lean |
 | 2026-12-23 | B.4.14 (int_R_small, numerics) | shortAvg_numerics | L1 (haiku) | 1 | PROVED, standard axioms (sigma_cap = min(c_gs/2, kappa), a = 1/20) | ShortAverageFinalNumerics.lean |
 | 2026-12-23 | B.4.14 (int_R_small, gluing) | shortAverageEventually_of | orchestrator (L0) | 1 | PROVED: the estimate follows from the four statements of ShortAverageFinalDefs; open: ShortAvgEventsStatement, ShortAvgBlockStatement | ShortAverageFinal.lean |
+| 2026-12-23 | B.4.14 (int_R_small, block) | shortAvg_block | L1 (haiku) | 1 | PROVED, standard axioms (Cd = 10, Cr = 5, Cv = 512, sigma0 = c_gs/2) | ShortAverageFinalBlock.lean |
+| 2026-12-23 | B.4.14 (int_R_small, events) | shortAvg_events | L1 (haiku) | 1 | PROVED, standard axioms (visit and very-slow lemmas restated for e.sctx, the actual solution) | ShortAverageFinalEvents.lean |
