@@ -1,5 +1,38 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: mollify the backward equation (this commit; base main d8972f1)
+
+**PROVED:** `VPFPChaos/Forward/Mollify.lean`, `VPFPChaos.mollify_backward` (F5).
+The blueprint statement and all hypotheses are unchanged. The proof works for
+every smooth nonnegative supported probability mollifier, not just a chosen
+scaled bump. The explicit constant is `3 * N * Lu * (1 + Lf)`, independent of
+the time horizon, killing rate, kernel derivative norms, and mollifier radius.
+The unused blueprint inputs are retained. No new hypotheses, sorry, or heartbeat
+override.
+
+The proof uses the entire integer lattice in the position slots, locally finite
+periodised tests (including their derivatives), the fundamental-domain identity
+for the restricted measure, and compact-support integrability in the lifted
+space. The directional estimate transfers the difference quotient to the
+Lipschitz input because the multiplier is invariant in the corresponding
+direction. No weak differentiability of U or force is used. FTC on the closed
+time interval gives the derivative and we extend the error by zero outside
+that interval. Both spatial geometries and the t=0 case are included.
+The helper infrastructure is longer than the blueprint's estimate because
+the periodisation, differentiation and unfolding are all proved explicitly.
+
+Direct Lean check succeeded; canonical target build passed (6734 jobs).
+```
+'VPFPChaos.mollify_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollify_directional_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forceReg_periodic_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollifyConv_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollifyConv_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** next `Pk_props`, `exists_cutoff` (item 5). The periodicity helper
+`forceReg_periodic_update` is available for the flow/semigroup proofs.
+
 ## 2026-12-23 — dot W1: time-dependent weak formulation (this commit; base main 51b4150)
 
 **PROVED:** `VPFPChaos/Forward/WeakTime.lean`, `VPFPChaos.weak_timedep`.
