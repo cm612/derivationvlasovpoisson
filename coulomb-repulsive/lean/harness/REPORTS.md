@@ -450,3 +450,41 @@ Pinned `lake build RepulsiveChaos.Infra.Convex.FiniteDim`: 6588 jobs, success.
 'RepulsiveChaos.finiteDim_detRoot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.determinant_superadditive_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot P: all seven finite-dimensional X4/X5 statements proved
+
+The remaining three exact proofs are in `Infra/Convex/FiniteDim.lean`:
+- `cube_det_identity_proof`: ordered-pair variance via full double sum, reindex into 1 + d block form, exact positive scalar Schur complement, arbitrary d and m≥1.
+- `transverse_tensor_bound_proof`: actual orthonormal eigenbasis of the velocity covariance tensor, conjugation invariance of both traces and the mixed trace; six coordinate terms estimated by two Cauchy–Schwarz inequalities.
+- `grid_translation_mass_proof`: explicit intervals of good 1D offsets based on flooring the minimum and maximum; total length ≥3R/4, regardless of the number of labels, product volume gives ≥27R³/64≥R³/4. No assumptions about positioning of origin or grid endpoints.
+
+Together with previous checkpoint, **all seven proofs closed with standard axioms**. W2 should connect the seven names (suffix `_proof`) after changing the import of FiniteDim from Convex to Defs (keep all mathlib imports), in the same integration of the shared interface. I have not changed Convex.lean. Next resume D8 action estimate and D9–D13 according to chief.
+Pinned `lake build RepulsiveChaos.Infra.Convex.FiniteDim` succeeded (6598 jobs), all 26 independent declaration axiom checks:
+```
+'RepulsiveChaos.mixed_plane_minors_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_residual_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.rankOne_sine_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_pairTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.trace_det_amgm_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_detRoot_add_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_detRoot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.determinant_superadditive_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_pair_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_pair_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_spaceTime_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_det_identity_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_outer_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_outer_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_outer_conjugate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_residual_coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_coord_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_sqrt_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_transverse_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.transverse_tensor_bound_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_grid_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.finiteDim_coord_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.grid_translation_mass_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
