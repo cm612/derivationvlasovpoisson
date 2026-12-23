@@ -1,5 +1,23 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 299e9af
+
+- **PROVED** `VPFPChaos/Endgame/Thin.lean`: `thin_inequality` and
+  `thin_exp_bound`. Both declaration heads match the frozen blueprint
+  after making the section argument `I` explicit.
+- The conditional proof uses the exact active-label mean, Jensen's
+  inequalities, finite row/column recentering, and the bad-cloud bound.
+  The unconditional proof reuses the signed matching estimate. For
+  the pair moment, layer cake in inverse-radius coordinates gives the
+  cutoff-scale volume bound; symmetry and the density square estimate
+  avoid a periodic difference-density lemma.
+- `#print axioms` for both statements, `thin_mean_row`,
+  `thinLawOn_entry_mean`, and `thinLawOn_ae_support` returned
+  `[propext, Classical.choice, Quot.sound]`. No raised heartbeat limit.
+- Next: the three `OccStar` weighted bounds. Team A owns `g_neg` and
+  `K_neg`; after their merge W2 will discharge the column hypothesis
+  in `force_decomposition'`. Torus existence remains **OPEN**.
+
 ## 2026-12-23 — proof commit ac08648
 
 - **PROVED** `VPFPChaos/Endgame/IidQ.lean`: `iid_Q_bound` and
