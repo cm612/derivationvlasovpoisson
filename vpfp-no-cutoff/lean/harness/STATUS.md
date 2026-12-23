@@ -68,3 +68,4 @@
 | HIERARCHY I1 (part) | `Ynorm_le_of_le_smul`, `pi_map_castLE`, `initMarg_le`, `theta_law_le`: density of the initial marginals `≤ S^k`, `S` independent of `N, k, ρ_0` | `Hierarchy/InitialDens.lean` | PROVED, standard axioms |
 | ENDGAME E-F | `iid_Q_bound`, `Vfun_bounded` (dot W2; local `maxHeartbeats 900000` for one lemma) | `Endgame/IidQ.lean` | PROVED, standard axioms |
 | LIMIT R1 | `translation_bound`: `‖h_t(·+ξ) - h_t‖_B ≤ C|ξ| t^{-3/2}` | `Limit/TransBound.lean` | PROVED, standard axioms |
+| FORWARD F-G | `mollify_backward` (dot W1) | `Forward/Mollify.lean` | PROVED, standard axioms |

@@ -6,6 +6,7 @@ public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
+public import VPFPChaos.Forward.Mollify
 public import VPFPChaos.Forward.WeakTime
 public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison

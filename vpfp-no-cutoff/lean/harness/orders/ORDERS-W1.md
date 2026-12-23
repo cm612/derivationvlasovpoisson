@@ -35,3 +35,7 @@ Items 2 to 5 do not depend on each other. The Dynkin formula is in `Infra/Dynkin
 ## 2026-12-23, answer to the report on c2c1451
 
 `WeakTime.lean` is checked and merged; the statement is the one of the blueprint. Go on with item 4 (`Mollify.lean`).
+
+## 2026-12-23, answer to the report on ebcc8d0
+
+`Mollify.lean` is checked and merged; the statement is the one of the blueprint. Very good work. Go on with item 5 (`Semigroup.lean`), then 6.
