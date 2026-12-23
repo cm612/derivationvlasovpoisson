@@ -719,3 +719,8 @@ Parallel assignment: (writer A) K + N + R2 + R3; (writer B) G0-G5; (writer C) G6
 * Degenerate-case check: `τ = 0` (`Sfree`, `Pfree` are the identity there, `SdivV`/`gamD` junk only on the null set `s = t`), `T = 0` excluded by `T ∈ (0,1]`, `normB = ⊤` allowed in every upper bound (all are in `ℝ≥0∞`; the statements with `normB G fIn < ⊤` as hypothesis are where finiteness is needed),
   non-integrable kernels excluded by `hκi`, non-measurable `h` excluded by `Measurable h`, `Sfree_semigroup` only a.e., `M < 0` impossible in `duhamel_estimate` when `E` exists (`M ≥ 0` can be added; if `M < 0` the hypothesis `∀ t x, ‖E t x‖ ≤ M` is false and the statement vacuous), `kconv_bound` for `ρ` with infinite norm excluded by hypotheses.
 * No real paper gap found. One point to watch: the contraction constant is `C B √T` with `B` bounding the *solution*, and the paper's `B = 2 sup_t‖S_tf_in‖_B` makes `Φ` map the ball to itself only if also `C B² √T ≤ B/2`, i.e. the same smallness condition `C B √T ≤ 1/2`: consistent with the paper's "for `T ≤ 1` small"; done explicitly in D4 with `Bd = 2C₁B0+1`.
+
+## 5. Corrections made while proving (orchestrator)
+
+* `canonicalField_eq`: hypothesis `Integrable (h t) (volume.restrict I.geom.domain)` added. Without it the Bochner integral on the left is `0` by default when the velocity integral diverges. Holds in the application (`f t` is a probability measure).
+* `kconv_near_bound`: hypothesis `eLpNorm ρ 256 (volume.restrict I.geom.cell) < ⊤` added. The right-hand side uses `toReal`, which is `0` for an infinite norm.
