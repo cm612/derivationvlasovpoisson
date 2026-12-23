@@ -164,3 +164,17 @@
   cell mean, and set `K = -∇g` away from the lattice.
   Recommendation: this cutoff/Fourier route rather than Ewald, to
   avoid formalising small-time heat-kernel estimates at the lattice.
+
+### Occupation generator and full statement checked
+
+- `Occupation/GeneratorBound.lean` at `f9e6da40a1ede8f5b375dd5598a31a5d0b8afe6d` proves
+  `occ_generator_star_bound` and the frozen `occStar_holds : OccStar`.
+  The cutoff transition has the favourable sign outside a shrinking
+  velocity strip. On the outer shell, the proof separates the
+  integrable radial power from the term with the narrower longitudinal
+  strip; on the inner shell it integrates diffusion, mutual drift,
+  the cutoff transition, and the remaining low-velocity source.
+- Pinned Lean 4.37 replay passed. Both final declarations depend only on
+  `propext`, `Classical.choice`, and `Quot.sound`. No statement changes.
+- The periodic Coulomb potential remains open; proceeding with the
+  previously approved cutoff/Fourier construction.
