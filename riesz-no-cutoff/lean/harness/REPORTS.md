@@ -16,3 +16,14 @@
 - Commit: `da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303`.
 
 GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
+
+## 2026-12-23 — Phase 2 foundations, batch 1
+
+- Proved: paper-TV equals the measurable-set supremum, with Hahn-set attainment; all TV lemmas and 35 prelude lemmas use standard axioms only.
+- Added: Riesz kernel, regularisation, smooth cutoff, phase/configuration definitions and collision set.
+- Checks: independent single-file elaboration, module/root builds with `--wfail`, and `#print axioms` on every declaration.
+- Open: all headline statements B01–B19; Profile, particle flow, linearisation and Gaussian layers; Schatten/asymptotics reviews.
+- Blocked: none.
+- Statement issues: Gate 1 answers applied; `eq:three` and TeX 520 retained exactly, and the four permitted Part A fluctuation modules recorded.
+- Questions for chief: none.
+- Commit: `682b8abbee4a0bdf1663e6ded14a0add3188a288`.
