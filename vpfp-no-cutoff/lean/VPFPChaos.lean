@@ -18,6 +18,7 @@ public import VPFPChaos.Infra.Dynkin.FormulaJ1
 public import VPFPChaos.Infra.Dynkin.FormulaLim
 public import VPFPChaos.Infra.Dynkin.FormulaRem
 public import VPFPChaos.Infra.Dynkin.GenK
+public import VPFPChaos.Infra.Dynkin.Glue
 public import VPFPChaos.Infra.Dynkin.Hitting
 public import VPFPChaos.Infra.Dynkin.Mesh
 public import VPFPChaos.Infra.Dynkin.Moments
