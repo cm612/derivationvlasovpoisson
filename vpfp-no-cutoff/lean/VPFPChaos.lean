@@ -123,6 +123,7 @@ public import VPFPChaos.Limit.LinSol
 public import VPFPChaos.Limit.Linear
 public import VPFPChaos.Limit.LipBound
 public import VPFPChaos.Limit.Marginals
+public import VPFPChaos.Limit.MeshLemma
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms

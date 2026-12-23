@@ -115,3 +115,4 @@
 | STOPS T1 | `exit_total_of`: total exit probability from `exit_V`, `exit_Q`, `exit_M`, `exit_R_attractive` | `Stops/Total.lean` | PROVED (dot W1), standard axioms; open inputs: `exit_Q`, `exit_M`, `exit_R_attractive` |
 | LIMIT `dual_duhamel` | in progress | `Limit/DualDuhamel.lean` | **OPEN** (one `sorry`); not in the root module |
 | LIMIT `equation_part`, `prob_solution_is_B`; ENDGAME E1 `solution_data` | written | `Limit/{EquationPart,ProbIsB}.lean`, `Endgame/{SolutionUniform,SolutionData}.lean` | proofs complete **except** for the open input `dual_duhamel`; not in the root module |
+| LIMIT mesh argument | `fubini_interval_bounded`, `mesh_limit` (generic inputs of `dual_duhamel`) | `Limit/MeshLemma.lean` | PROVED, standard axioms, in the root module |
