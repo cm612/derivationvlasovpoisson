@@ -910,3 +910,8 @@ Not in Mathlib (to be proved): DiPerna–Lions commutator estimate, Minkowski's 
 ## Correction to `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (orchestrator)
 
 All measures are assumed `SFinite` (in `Ynorm_iSup_le`: each `μs n` and the limit `μ`). `Measure.rnDeriv` is the density only if a Lebesgue decomposition exists; otherwise it is `0` by default and `dual_estimate` is false. All measures in the application are finite.
+
+## Correction to the definition of `ζ_1` (orchestrator)
+
+`zeta1 p = 0` also if `1 < ‖B0eff G B_0‖`, not only on `Disc`. Reason: before `ζ_1` the set `Good` bounds only `V - B_0`, whereas `StoppedSys.v_bdd` asks for a bound of `V` for *all* marks. The added event is null for `nuH` (`B_0` in the open unit ball), so `muK` and all exit probabilities are unchanged.
+Bound before `ζ_1`: `‖V_i‖ ≤ M√L + 1`. In STOPS, `exit_decomposition` holds a.e.; at time `0` the new event is a null set.
