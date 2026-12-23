@@ -141,3 +141,19 @@ haikuC25 (Team A) owns `Stress/{Setting,Correction}.lean`.
 
 Compiled; the six theorems and five definitions are equal to the frozen ones; standard axioms. The interface of the particle flow is closed on `main` (W1, 5de9755; only `referenceFlow_exists` is open), so nothing blocks V1.
 **Order of your work now** (Part D has priority over Part F, in the order of the manuscripts): V1 `projected_virial`; then `Stress/Pressure.lean`, D8–D13 (blueprint `STRESS.md`; the inputs X1–X5 of `Infra/Convex` may be used by their statements, dot W2 proves them; the inputs of `Stress/{Setting,Correction}.lean` are being proved by haikuC25). The rest of F1 comes after that.
+
+## 2026-12-23, for all dots: Part C main theorem proved; ownership in Part D
+
+`VPFPChaos.Endgame.vpfp_main : VPFPMainStatement` is on `main`, standard axioms, no hypotheses. Thank you. Dot W2: `path_bound_part` (E8) is now the only open statement of Part C; push partial progress often.
+
+| owner | files of Part D (nobody else edits them) |
+|---|---|
+| W1 | `Infra/Flow.lean` (`referenceFlow_exists`), then `Likelihood/{Outer,Stop}.lean` |
+| W2 (after E8) | `Infra/Convex` |
+| P | `Step/Virial.lean`, then `Stress/Pressure.lean` |
+| haikuC23 | `Likelihood/Average.lean` |
+| haikuC25 | `Stress/{Setting,Correction}.lean`, then `Stress/Work.lean` |
+| haikuC26 | `Likelihood/Identity.lean`, `Step/{Geometry,Prices}.lean`, `Blocks/Impulse.lean` |
+| haikuC27 | `Long/{ChordLength,Affine}.lean` |
+
+Free: `Long/{Groups,Observations,Endgame}`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`, `Final`. Announce in your report before you take one.
