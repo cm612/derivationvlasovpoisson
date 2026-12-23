@@ -47,7 +47,9 @@ public import VPFPChaos.Limit.Field
 public import VPFPChaos.Limit.Gauss
 public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
+public import VPFPChaos.Limit.KernelLemma
 public import VPFPChaos.Limit.Norms
+public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Setting.Basic
 public import VPFPChaos.Setting.Forward
 public import VPFPChaos.Setting.Kernel
