@@ -150,6 +150,7 @@ public import VPFPChaos.Stops.AngularDeriv
 public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
+public import VPFPChaos.Stops.Mesh
 public import VPFPChaos.Stops.Potential
 public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel

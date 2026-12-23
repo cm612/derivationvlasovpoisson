@@ -74,3 +74,7 @@ The critical path of Part C is now Section 3. **Do these before Part D `Infra/Fl
 3. `VPFPChaos/Stops/Lifetime.lean`: T2 and T3, section 7: `zetaFull`, `totalExit_eq`, `z1_le_lifetime`, `lifetime_theta`. Your `solAt` replaces the one of the blueprint.
 
 Then Part D `Infra/Flow`. Not yours, written by Team A now: groups Q, R, X, A and T1, T4, T5.
+
+### 2026-12-23: group M merged
+
+`Stops/Mesh.lean` is checked and merged: seven statements identical to the blueprint. Your remark on the repulsive radius (`C N² L⁴`, not `C(NL)²`) is right. Go on with `Stops/Repulsion.lean`, then `Stops/Lifetime.lean`.
