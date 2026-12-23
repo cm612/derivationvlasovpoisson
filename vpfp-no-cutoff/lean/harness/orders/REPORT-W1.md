@@ -1,5 +1,49 @@
 # W1 report — Part C, forward equation
 
+
+## 2026-12-23 — dot W1: original stop, T4 (merged main bd3d104)
+
+**PROVED**: `Stops/Original.lean`, `StopExtras` and exact blueprint
+`stop_in_original_variables (htot : ExitTotalStatement I) ...`.
+Target build passed (7212 jobs); independent imported-file audit:
+
+```
+'VPFPChaos.Stops.stop_in_original_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.original_params_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.stop_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.stop_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.original_marked_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Canonical regular process independent of truncation and law; stop is the marked stop with B=0 and a discard on nonzero initial noise. A positive stop has strict kernel separation through the endpoint (radius half the Good threshold); hence it is strictly below the lifetime when finite and positive, and the stopped singular path is adapted everywhere. Relabelling is pathwise. Augment the restricted original initial law by independent uniform marks, project to each sample space via measure-preserving maps; the two stops coincide a.e. by Galilean invariance, and the clock integration yields the exact weighted marked integral. Restrict the original law by position balls and pass to the union via monotone measure and integral convergence, without requiring any torus special-case support. For small N use the zero stop and enlarge C by a finite sum of reciprocal failure rates, not the erroneous uniform reciprocal at N=3. 
+
+For T5, use `OriginalParams`, `original_params_exists`, `OriginalParams.data`, `OriginalParams.stop`, `stop_big`, `stop_small`, all structural/probability/dual lemmas and the marked/base measure transfer. The data family shares the same stop at every truncation and carries hJ intact; signed flux requires a dominated-convergence step rather than monotone convergence of signed integrals. `CF` provisionally chosen as 2 CA C0³ in the internal parameter bundle; it can be enlarged in E1 if necessary without altering the stop. No sorry or nonstandard axioms. Next: OriginalPair/T5 and stop_exists_of as ordered at bd3d104, then forward E7.
+
+
+## 2026-12-23 — dot W1: total exit assembly (merged main 2a4b2e4)
+
+**PROVED**: `Stops/Total.lean`, `exit_total_of (hV : ExitVStatement I) (hQ : ExitQStatement I) (hM : ExitMStatement I) (hR : ExitRAttractiveStatement I) : ExitTotalStatement I`. The V, Q, M interfaces reproduce their blueprint statements, as authorized, since the actual files are not yet on main. Target build passed (7000 jobs); imported-file audit:
+
+```
+'VPFPChaos.Stops.exit_total_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Preserves all quantifier dependencies: initial-discard threshold chosen first, then max A0m A1 and M1 after l0,C0, then M, CA, T0,Cs0 before the six estimate constants and the maximum threshold N0. For attraction, log N ≤ N^(1/5) eventually by a checked little-o limit; for repulsion the comparison is immediate. Signs of supplied constants need not be assumed positive: each coefficient is increased to its nonnegative part before multiplying the rate. The six weighted masses from exit_decomposition then add with one common failureRate. No sorry, nonstandard axioms, or heartbeat override. Remaining dependencies precisely the four stated hypotheses; assembler itself closed. Next: Original.lean.
+
+
+## 2026-12-23 — dot W1: repulsive first-distance exit (merged main 2a4b2e4)
+
+**PROVED**: `VPFPChaos/Stops/ExitRepulsive.lean`, `exit_R_repulsive` with the exact blueprint statement and no added hypotheses. Canonical build passed (6938 jobs); independent imported-file audit:
+
+```
+'VPFPChaos.Stops.exit_R_repulsive' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Alternative proof to the occupation-time sketch: use a preceding fine mesh of width N⁻⁵; for N sufficiently large the pre-exit speed control `rd_move` ensures that a pair hitting r* is within 2r* at the preceding mesh point. The stop cannot be zero because the initial discard excludes distances ≤D², and r*<D² for large N. The mesh time is strictly before ζ₁, so the weighted exit integrand is bounded by the corresponding mesh survivor integrand using monotonicity of Aint. The exact positive Coulomb pole, uniform on the torus via the nearest period representative, gives H₂≥Σ|v|²+c(log N)²/2 whenever the pair is in this small sphere and the configuration is in Aset. Since λ≥λ₀/2 the dual weight retains exp(−λ₀c(log N)²/1020), hence after Hölder the gain exp(−λ₀c(log N)²/1024)≤N⁻⁸ for sufficiently large N. A crude radial integral cut off at 1 suffices, with a finite constant independent of N. The N² pairs and O(T₀N⁵) mesh points yield even C N⁻¹≤C N⁻¹/⁵. No hidden exponent loss, no need for angular lemma or occupation estimates. No sorry, forbidden axioms or heartbeat override.
+
+Part D: the collision-tube estimate was independently built with standard axioms, but retained unpublished locally when Team A's new orders at 9985319 requested prioritizing Part C and freezing Infra/Flow at Core/Regular. Next: Total.lean.
+
+
 ## 2026-12-23 — dot W1: Part D F1 regularized flow (this commit; merged main 3630135)
 
 **PROVED**: `RepulsiveChaos/Infra/Flow/Regular.lean` in Part D: exact definitions `IsRegularTrajectory`, `regularFlow`, exact statements `regular_trajectory_exists_unique`, `regularFlow_facts`. Also reusable `regular_particleField_lip` and `regularFlow_trajectory`. Canonical target build passed (6496 jobs), independent signature/axiom audit:

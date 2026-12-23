@@ -111,3 +111,14 @@
 | STOPS A (part) | `hit_sign` | `Stops/HitSign.lean` | PROVED, standard axioms |
 | ENDGAME E3 (part) | `initial_pair_close` | `Endgame/Close.lean` | PROVED, standard axioms |
 | STOPS X1 | `exit_V` (velocity exits), with the common mesh reduction | `Stops/{ExitMass,ExitV}.lean` | PROVED, standard axioms |
+| STOPS A5 | `exit_R_repulsive` | `Stops/ExitRepulsive.lean` | PROVED (dot W1), standard axioms |
+| STOPS T1 | `exit_total_of`: total exit probability from `exit_V`, `exit_Q`, `exit_M`, `exit_R_attractive` | `Stops/Total.lean` | PROVED (dot W1), standard axioms; open inputs: `exit_Q`, `exit_M`, `exit_R_attractive` |
+| LIMIT `dual_duhamel` | `dd_dual_test`: the formula for test functions | `Limit/{DualDuhamel,GradEndpoint,DualDuhamelMain}.lean` | test functions PROVED (standard axioms); **OPEN**: bounded Borel `G` (closure under bounded limits, mollification). Not in the root module |
+| LIMIT `equation_part`, `prob_solution_is_B`; ENDGAME E1 `solution_data` | written | `Limit/{EquationPart,ProbIsB}.lean`, `Endgame/{SolutionUniform,SolutionData}.lean` | proofs complete **except** for the open input `dual_duhamel`; not in the root module |
+| LIMIT mesh argument | `fubini_interval_bounded`, `mesh_limit` (generic inputs of `dual_duhamel`) | `Limit/MeshLemma.lean` | PROVED, standard axioms, in the root module |
+| LIMIT endpoint `τ = 0` | `dd_inner_e_continuousOn` | `Limit/GradEndpoint.lean` | PROVED, standard axioms (root module: with `dual_duhamel`) |
+| ENDGAME interfaces, E5 | `iid_bound_part_of`: part (b) from `StopExistsStatement`, `LabelsBoundStatement`, `CompBlockStatement`, `SwitchCostStatement` | `Endgame/{Statements,IidBound}.lean` | PROVED up to `dual_duhamel` (through `solution_data`); `IidBound` not yet in the root module |
+| STOPS A3, files 1 and 2 | cut-offs, periodised test function | `Stops/{FirstDefs,FirstTest}.lean` | PROVED, standard axioms |
+| ENDGAME E8 `occ_shell` | plan: 18 small lemmas, assembly compiled | `harness/blueprint/lean/OccShellPlan.lean` | OPEN, not yet assigned |
+| STOPS T4 | `stop_in_original_variables`, from `ExitTotalStatement` | `Stops/Original.lean` | PROVED (dot W1), standard axioms, in the root module |
+| ENDGAME E3, labels | `pair_reach_bound`, `mAct_le_reach`, `labels_bound` | `Endgame/Close.lean` | PROVED (dot W2), standard axioms, in the root module |
