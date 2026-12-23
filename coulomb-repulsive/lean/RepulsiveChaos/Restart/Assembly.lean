@@ -8,7 +8,7 @@ open scoped ENNReal
 
 /-- L1: canonical near-primitive list from reference marks alone. Absolute rows
 toward S for all centres; changes of O_L(p) labels cost o(pD) when deleting
-from this list. P2 and A03. -/
+from this list. P2 and A03. The size `Cdel, Kdel` of the deletions is an input: the consumer (L8, C2) has its own constants. -/
 def CanonicalRows {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ)
     (φ : ℝ → ℝ → Phase → Phase) (t : ℝ) (Z : Config N)
     (S : Finset (Fin N)) (γ : ℝ) : Prop :=
@@ -19,10 +19,10 @@ def CanonicalRows {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase 
   ∀ i, (∑ j ∈ S.filter (fun j => j ≠ i), (|P (Z i) (Z j)| +
       avgTau δ N*|B (Z i) (Z j)|)) ≤ spacingD N*(N:ℝ)^(-γ)
 
-theorem canonical_primitive_test (δ σ T pad Cdata cdata a : ℝ)
+theorem canonical_primitive_test (δ σ T pad Cdata cdata a Cdel : ℝ) (Kdel : ℕ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (ha : 0 < a) :
+    (ha : 0 < a) (hCdel : 0 < Cdel) :
     ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ K N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
     ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
@@ -34,7 +34,7 @@ theorem canonical_primitive_test (δ σ T pad Cdata cdata a : ℝ)
           ∀ Z ∈ G,
             ((N-(canon t Z).card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N ∧
             CanonicalRows δ σ χ f φ t Z (canon t Z) γ ∧
-            (∀ S : Finset (Fin N), ((N-S.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N →
+            (∀ S : Finset (Fin N), ((N-S.card:ℕ):ℝ) ≤ Cdel*logScale N^Kdel*likelihoodScale δ N →
               |pairSum S (primitiveB f φ (nearForce χ δ σ N) N (avgTau δ N) t) Z| ≤
                 likelihoodScale δ N*(N:ℝ)^(-γ)) := by
   sorry

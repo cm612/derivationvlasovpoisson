@@ -104,11 +104,12 @@ theorem repeated_source_mass (δ σ T pad Cdata cdata Csh ball B : ℝ)
 
 /-- L6/L7: simultaneous signed first variation and positive Taylor remainder
 on each product endpoint array. Coefficients use ALL sources. Source colours
-are handled inside proof via fixed list tests (P5), not included in hypotheses. -/
-theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ : ℝ)
+are handled inside proof via fixed list tests (P5), not included in hypotheses.
+The size `Cdel, Kdel` of the further deletions is an input: L8 deletes whole components with the constants of C3. -/
+theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ Cdel : ℝ) (Kdel : ℕ)
     (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (ha : 0 < a₀) (hCsh : 0 < Csh) (hball : 0 < ball) (hC₁ : 0 < C₁) :
+    (ha : 0 < a₀) (hCsh : 0 < Csh) (hball : 0 < ball) (hC₁ : 0 < C₁) (hCdel : 0 < Cdel) :
     ∃ B C γ : ℝ, 0 < B ∧ 0 < C ∧ 0 < γ ∧ ∃ K N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
     ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
@@ -125,7 +126,7 @@ theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ : ℝ)
       ∀ Z ∈ G, ∃ S₀ : Finset (Fin N),
         ((N-S₀.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N ∧
         (∀ i ∈ S₀, (∑ j ∈ S₀.filter (fun j => j ≠ i), I (Z i) (Z j)) ≤ C*logScale N^K*(1+m)) ∧
-        ∀ S ⊆ S₀, ((S₀.card-S.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N →
+        ∀ S ⊆ S₀, ((S₀.card-S.card:ℕ):ℝ) ≤ Cdel*logScale N^Kdel*likelihoodScale δ N →
           let coef := coefficient δ σ back ell (B*(spacingD N)^2) f φ a b Z Finset.univ
           ((back = false) →
             |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i ≠ j), g (Z i) (Z j) (coef i).1| ≤
