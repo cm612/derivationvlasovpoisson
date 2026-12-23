@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Hierarchy.Defs
+public import VPFPChaos.Hierarchy.Flux
 public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.Mollify
