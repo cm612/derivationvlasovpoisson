@@ -11,6 +11,7 @@ public import RieszChaos.Estimates.Backward
 public import RieszChaos.Estimates.Mid
 public import RieszChaos.Estimates.Sign
 public import RieszChaos.Estimates.LimitsRemark
+public import RieszChaos.Variants.ZeroDensity
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Main.Covariance
