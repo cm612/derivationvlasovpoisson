@@ -6,6 +6,7 @@ public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Transfer
 public import VPFPChaos.Forward.Defs
+public import VPFPChaos.Forward.Mollify
 public import VPFPChaos.Forward.WeakTime
 public import VPFPChaos.Forward.WienerRev
 public import VPFPChaos.Hierarchy.Comparison
@@ -21,6 +22,7 @@ public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
 public import VPFPChaos.Hierarchy.FrameShift
 public import VPFPChaos.Hierarchy.InitMarg
+public import VPFPChaos.Hierarchy.InitialBound
 public import VPFPChaos.Hierarchy.InitialDens
 public import VPFPChaos.Hierarchy.InitialY
 public import VPFPChaos.Hierarchy.Mollify
@@ -97,6 +99,7 @@ public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
 public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
+public import VPFPChaos.Limit.TransBound
 public import VPFPChaos.Limit.Translate
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Setting.Basic
