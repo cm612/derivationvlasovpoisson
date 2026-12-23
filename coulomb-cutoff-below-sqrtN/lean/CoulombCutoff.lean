@@ -438,6 +438,7 @@ public import CoulombCutoff.Long.S1Intro.ManyTests
 public import CoulombCutoff.Long.S1Intro.Bias
 public import CoulombCutoff.Long.S1Intro.DiracSobolev
 public import CoulombCutoff.Long.S1Intro.Remark8
+public import CoulombCutoff.Long.S1Intro.Remark9Aux
 public import CoulombCutoff.Long.S1Intro.Remark9
 public import CoulombCutoff.Long.S1Intro.VisitCorollary
 

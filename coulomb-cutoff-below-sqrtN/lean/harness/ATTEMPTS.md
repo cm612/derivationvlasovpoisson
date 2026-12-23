@@ -254,3 +254,5 @@
 | 2026-12-23 | B.1 (data criterion, L560-590) | isLongDatum_of_decay_holder | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | DataCriterion.lean, DataCriterionAux.lean |
 | 2026-12-23 | B.1 (Remark 8) | remark8_holds | L1 (haiku) | 1 | PROVED, statement unchanged; rests on Theorems 1 and 3 | Remark8.lean |
 | 2026-12-23 | B.6.7 (cluster events) | trajectory_cluster_events | L1 (haiku) | 1 | OPEN: overlap counting proved; then cut by the orchestrator into four statements (SharpnessDefs) | SharpnessCluster.lean, SharpnessDefs.lean |
+| 2026-12-23 | B.1 (Remark 9) | remark9_lower | L1 (haiku) | 1 | PROVED, standard axioms, statement unchanged | Remark9.lean, Remark9Aux.lean |
+| 2026-12-23 | B.1 (Remark 9) | remark9_upper, remark9_lln | L1 (haiku) | 1 | PROVED, statements unchanged; rest on Theorem 1 and fournierGuillin_W1 (law of large numbers by radial truncation) | Remark9.lean, Remark9Aux.lean |
