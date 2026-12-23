@@ -42,3 +42,6 @@ No Lean statements before F1 approval.
 * Introduce centred observable-parametric pair kernel with separate two one-variable integrals and full mean; reuse oddness only for cutoff bias, not for annihilating general observable projections. Fix test before law transfer; finite family for CLT.
 * Distinguish bounded vector observable from scalar primitive (thermal scalar itself not bounded). Include phase derivative and transported-Hessian assumptions exactly. Use compact-local joint continuity plus uniform derivative norms for Volterra series rather than strong norm continuity of general translations.
 * Thermal energy-corrected likelihood M and full likelihood Λ separate; stop remains Λ. Positive-definite softened potential lower bound must have coefficient independent of confidence, upper bound need not. All cutoff potential and diagonal terms explicit.
+
+## Structural crosswalk, stress (Section 10)
+D's concrete force is hardwired; propose a separately proved profile record for F, with equivalence to hard min envelope, exact inner/outer pieces, positive-r derivative bounds, primitive c from actual integral. Force-independent Coarea and Convex can be directly shared. New endpoint-Hessian signed correction keeps two weighted terms explicit with L-independent coefficients, finite ordered jump record and a separate spatial contribution.

@@ -214,3 +214,26 @@ Headline weak:result: fix scalar φ with bounded continuous phase derivatives th
 | F-W6 | 11803–11830 | thermal likelihood stop and entropy, transfer all path/weak results | W1–5,M14–17 | NEW 550 |
 
 Use the observable-parametric interfaces from the outset for row moments, endpoint primitives, guard/weight propagation, and stress tests. Specializing score only at closure avoids duplicating dozens of fine predictor estimates; no alteration to the previously checked Part A declarations.
+
+## Section 10 — repulsive stress (L11831–12336): exact D/F crosswalk
+Compared the two frozen TeX sections directly (D L1424–1872; F L11831–12336), including unlabelled transitions. D nodes below refer to its approved PLAN. For every SAME WITH OTHER PARAMETERS row the intended general interface is D's statement with a radial-profile record replacing its hardwired `dimForce p r = p.lam * min(r^(1−sigma),r^-2)`; do not edit D. Prove comparability c g₀≤g≤C g₀, exact outer branch r≥1, exact inner branch r≤3/4, smooth/derivative bounds on positive r; constants depend on ζ. No monotonicity in transition is assumed. Generic infrastructure independent of the force can actually be shared.
+
+| F node/label and lines | D node/lines | classification; exact difference | deps/size |
+|---|---|---|---|
+| F-T1 III:eq:data L11843–11854 | D1 1436–1447 | SAME WITH OTHER PARAMETERS; g instead of min, ζ constant, otherwise same N^D, kλ,E | S1 / 250 |
+| F-T2 III:eq:action L11855–11880 | D1 1448–1470 | SAME WITH OTHER PARAMETERS; identical kinetic/chord density except force profile | T1 / 500 |
+| F-T3 III:eq:Y and budgets L11881–11912 | D2 1472–1501 | SAME WITH OTHER PARAMETERS; excursions identical, μ F specifies 1/r beyond2 | T1,T2,V2 / 800 |
+| F-T4 III:thm:goal,input L11913–11921 | D3 1503–1510 | SAME WITH OTHER PARAMETERS; J≤C₀Z and prefix input identical | T5–T12 / 250 |
+| F-T5 III:eq:acc,U L11922–11959 | D4 1514–1548 | SAME WITH OTHER PARAMETERS; need F≍λμ² outside and μ derivative bounds | T2 / 750 |
+| F-T6 III:eq:C L11960–12033 | D5,D6 1550–1622 | SAME WITH OTHER PARAMETERS; c₀=∫g not 1+1/(1+a), use ∫₀ʳg not r^(1+a)/(1+a), derivative and comparability | T3,T5 / 1100 |
+| F-T7 III:eq:slack L12034–12044 | D7 1624–1633 | SAME; force-free convex chord variation | X / 100 |
+| F-T8 determinant bound L12045–12077 | D8 1645–1666 | SAME; F explicitly clarifies clipped Lipschitz potential has same transport. D X1–X4 as shared proof | X / 500 adapter |
+| F-T9 III:eq:cube L12078–12104 | D9 1668–1690 | SAME WITH OTHER PARAMETERS; actual pressure uses g, matrix identity and overlap force-free | T8 / 650 |
+| F-T10 III:eq:fast L12105–12123 | D10 1692–1709 | SAME WITH OTHER PARAMETERS; F upper envelope suffices | T9 / 600 |
+| F-T11 III:eq:mix, B L12124–12148 | D11 1711–1734 | SAME WITH OTHER PARAMETERS; replaces monotonicity inside core by two-sided comparability; use uniform C not monotone g | T9–10 / 800 |
+| F-T12 III:eq:plane,III:eq:CIgoals L12149–12169,12049 | D12,D13 1736–1757 | SAME WITH OTHER PARAMETERS; geometric sums and continuation same | T9–11 / 750 |
+| F-T13 III:cor:growing,III:eq:score,III:eq:scalar L12170–12229 | D14 1759–1817 | SAME WITH OTHER PARAMETERS; use new c and profile, no norm bound on g scalar itself | T3,T4,T6 / 950 |
+| F-T14 sel:signed L12230–12281 | none | DIFFERENT; endpoint Hessian instead of chord Hessian, time jumps/free derivative weighted by s²μ with coefficient independent of L, no spatial error folded in | T13 / NEW 900 |
+| F-T15 III:cor:bumps L12282–12336 | D15 1819–1871 | SAME WITH OTHER PARAMETERS; same bumps and absorption, new c; nominal T≥k | T13 / 700 |
+
+Actual D Lean implementation ties `StressParams` to a hardwired `dimForce` in Stress/Setting.lean, `correctionC` in Stress/Correction.lean. Do not instantiate D force-specific conclusions directly. A hypothetical generalization changes that structure and the correction primitive only at the interface level, with proved profile contracts (not new headline hypotheses). Reuse force-free Coarea/Convex/Packing parts as available; otherwise create F-local wrappers/statements once approved.

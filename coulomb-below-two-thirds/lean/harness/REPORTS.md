@@ -32,3 +32,6 @@ Read L9909–11572, 17 new inventory nodes M1–M17 and F114–F129. Independent
 
 ## 2026-12-23 — Section 9 checkpoint
 Read L11573–11830, six nodes W1–W6 and F130–F135. Exact arithmetic script check_f1_section9.py passes. General observable projection must preserve its nonzero product mean; scalar thermal primitive may be unbounded, with work depending only on its bounded derivative observables. The thermal lower energy bound must be uniform in confidence. Backward Volterra construction requires compact-local continuity, not strong time-continuity in C_b⁴. Next full statement-by-statement §§10–12 crosswalk, §13 obstruction.
+
+## 2026-12-23 — Section 10 checkpoint
+Read L11831–12336 and compared directly to D L1424–1872. PLAN has 15 rows of exact statement-level crosswalk and hypothetical general radial profile interface, no D edits. F136–F141 include all inherited D35–D41 obligations and separate NEW endpoint-Hessian jump correction sel:signed. Next §11 fast passages, §12 long encounters, §13 obstruction. No Lean statements.
