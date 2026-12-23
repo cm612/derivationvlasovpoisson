@@ -15,6 +15,7 @@ public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.DeltaGood
 public import VPFPChaos.Endgame.EntropyCase
 public import VPFPChaos.Endgame.EntropyRange
+public import VPFPChaos.Endgame.Final
 public import VPFPChaos.Endgame.IidBound
 public import VPFPChaos.Endgame.IidQ
 public import VPFPChaos.Endgame.Inner

@@ -139,3 +139,5 @@
 | STOPS A3/A4, the generator | `gen_pointwise`, `grad_pointwise`, `isMaj_all` | `Stops/FirstGen.lean` | PROVED, standard axioms, in the root module |
 | ENDGAME E5, `calA_bound` | Gronwall: the action is at most `C N^{17/25}`; reusable `calA_source_gronwall` | `Endgame/CalA.lean` | PROVED (dot W2), checked, standard axioms, in the root module |
 | ENDGAME E6 | `comp_block_of_calA`, `comp_block_tv_of`, `switch_cost` | `Endgame/Block.lean` | PROVED, standard axioms, in the root module |
+| ENDGAME E9, `repulsive_iid_bound` | **the frozen claim `RepulsiveIIDBoundClaim`** (propagation of chaos on path space for the repulsive sign, independent data, with rate) | `Endgame/Final.lean` | **PROVED, standard axioms, no open hypothesis** |
+| ENDGAME E9, `all_frozen_of` | the four frozen claims from the three statements still open: exit estimate for attraction, forward part, path bound | `Endgame/Final.lean` | PROVED, standard axioms, in the root module |
