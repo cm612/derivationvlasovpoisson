@@ -6,6 +6,8 @@ public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TV
 public import RieszChaos.Setting.Prelude
 public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.ParticleFlow
+public import RieszChaos.Setting.Measures
 
 /-!
 # Riesz chaos
