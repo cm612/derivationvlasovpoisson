@@ -19,6 +19,8 @@ Mean-field limit and propagation of chaos for $N$ particles in $\mathbb R^3$ int
 
 **Status.** Working manuscripts, December 2026. Not yet refereed, not yet on arXiv.
 
+**Lean formalisation.** Part A, both the long (rev3) and the short (rev4) manuscript, is formalised in Lean 4 with Mathlib in [`coulomb-cutoff-below-sqrtN/lean`](coulomb-cutoff-below-sqrtN/lean): no `sorry`, only the three standard axioms, with scripts to check this. The formalisations of Parts B ([`riesz-no-cutoff/lean`](riesz-no-cutoff/lean)) and C ([`vpfp-no-cutoff/lean`](vpfp-no-cutoff/lean)) are in progress and prove no main theorem yet.
+
 ---
 
 ## Repository layout

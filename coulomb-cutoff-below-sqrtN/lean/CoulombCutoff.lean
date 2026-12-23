@@ -432,6 +432,7 @@ public import CoulombCutoff.Long.S7Fluct.CorrectionPairTotal
 public import CoulombCutoff.Long.S1Intro.Remark2i
 public import CoulombCutoff.Long.S1Intro.EntropyAux
 public import CoulombCutoff.Long.S1Intro.Remark2ii
+public import CoulombCutoff.Long.S1Intro.Remark2iiGeneral
 public import CoulombCutoff.Long.S1Intro.DataExamples
 public import CoulombCutoff.Long.S1Intro.DataCriterionAux
 public import CoulombCutoff.Long.S1Intro.DataCriterion
@@ -444,6 +445,7 @@ public import CoulombCutoff.Long.S1Intro.DiracSobolev
 public import CoulombCutoff.Long.S1Intro.Remark8
 public import CoulombCutoff.Long.S1Intro.Remark9Aux
 public import CoulombCutoff.Long.S1Intro.Remark9
+public import CoulombCutoff.Long.S1Intro.Remark9Measurable
 public import CoulombCutoff.Long.S1Intro.VisitCorollary
 
 /-!

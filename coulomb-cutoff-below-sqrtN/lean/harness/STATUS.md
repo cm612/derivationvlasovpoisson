@@ -1,15 +1,16 @@
 # Status
 
 Phase: 3 (proving). Phase 2 done 2026-12-16: skeleton of Stage A (setting, infrastructure I1–I6, rev4 §1–§5, statement layer, Challenge draft) compiles with open sorries; audited (5 auditor calls) and reviewed (lean-expert REVIEW); findings F1–F32 resolved (harness/REVIEW_FINDINGS.md); statements FROZEN (H5). Stage B (rev3) Phase 2 done 2026-12-17: skeleton (Long/, Infra/Fluct) audited (§1-§7 + I7), fixed (3 rounds) and reviewed (lean-expert REVIEW); findings G1-G52 resolved; Stage B statements FROZEN.
-Counts: 0 open sorry declarations, 4767 proved, 516 files
+Counts: 0 open sorry declarations, 4775 proved, 518 files
 Per-node attempt history: harness/ATTEMPTS.md. Refresh the table with `python3 harness/scripts/sorry_table.py --write harness/STATUS.md`.
 
 ## 23 December 2026: Part A complete
 
 No `sorry` is left in the package. The full build and the axiom audits of rev4 and rev3
 (`scripts/audit-rev4.sh`, `scripts/audit-rev3.sh`) pass with the three standard axioms.
-Two additions asked for by the final audit are in progress: measurability of the Wasserstein distance in
-Remark 9, and Remark 2(ii) for a general reference density. The text below is history.
+The three additions asked for by the final audit are proved: `long_hypotheses_satisfiable`,
+`aemeasurable_wasserstein1_pathEmpirical` (Remark 9) and `remark2ii_general` (Remark 2(ii) for a general
+weight). The text below is history.
 
 ## Checkpoint: 21 December 2026
 

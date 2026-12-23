@@ -22,6 +22,8 @@ CoulombCutoff.isLongDatum_of_decay_holder
 CoulombCutoff.remark2i_values
 CoulombCutoff.remark2i_dispersion
 CoulombCutoff.remark2ii_entropy
+CoulombCutoff.remark2ii_general
+CoulombCutoff.aemeasurable_wasserstein1_pathEmpirical
 CoulombCutoff.remark7_holds
 CoulombCutoff.remark8_holds
 CoulombCutoff.remark9_upper
