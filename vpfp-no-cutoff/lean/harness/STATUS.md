@@ -88,3 +88,6 @@
 | HIERARCHY P1 (file 2) | `exists_regPot`, `wReg`, `wReg_bracket_le` (regularised weight and its differential inequality) | `Hierarchy/WeightReg.lean` | PROVED, standard axioms |
 | STOPS S0 | exit data, bad sets, masses; measurability and finiteness | `Stops/Defs.lean` | DEFINED (verbatim from the blueprint), lemmas PROVED |
 | LIMIT M0 | `IsLinSol`, `IsProbSolution.toLin`, `narrow_kernel` | `Limit/LinSol.lean` | PROVED, standard axioms |
+| FORWARD F9–F11, E7 | `forward_dominate`: a weak forward solution dominates the law of the surviving system. **Group complete** | `Forward/{SurvDefs,Dominate}.lean` (dot W1) | PROVED, standard axioms |
+| OCCUPATION | `occ_generator_star_bound`, `occStar_holds` (all three weighted bounds) | `Occupation/GeneratorBound.lean` (dot W2) | PROVED, standard axioms |
+| SETTING, non-vacuity | `exists_torus_interaction`: the periodic Coulomb interaction exists for both signs | `Infra/Torus/*.lean` (dot W2) | PROVED, standard axioms |
