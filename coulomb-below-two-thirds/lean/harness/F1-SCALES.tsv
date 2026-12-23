@@ -583,3 +583,243 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 4	inner	739/1000	mean GLZ sup	<	664327/1000000	yes: signed mean sup
 4	inner	739/1000	mixed expectation N³ h³q²d <= h sqrt(Nh³)	<=	999/1000000	yes: mixed price
 4	outer (unsupported inner guard)	739/1000	h²a1/eps<1	FAIL	-60309/500000	paper uses separate §7 bootstrap
+5	inner	7/10	p tau grows	<	121/1000000	yes: averaging confidence
+5	inner	7/10	outer pq/R²	<	699297/1000000	not identified
+5	inner	7/10	mid GLZ sqrt	<	121/2000000	yes: averaged GLZ square root
+5	inner	7/10	mid op	<	50097/500000	yes: averaged GLZ operator
+5	inner	7/10	mid row	<	799491/2000000	yes: averaged GLZ row
+5	inner	7/10	mid sup	<	11687/50000	not identified
+5	inner	7/10	primitive omitted p² shat²	<	11687/50000	not identified
+5	inner	7/10	near s²	<	154433/1000000	not identified
+5	inner	7/10	near τR1	<	10189/500000	not identified
+5	inner	7/10	far row variance	<	440247/2000000	not identified
+5	inner	7/10	far row omitted	<	400933/1000000	not identified
+5	inner	7/10	tiny shell	<	487887/200000	yes: smallest shell remainder
+5	inner	7/10	B0 grows	<	999/500000	not identified
+5	inner	7/10	matrix absorb (h/d)sqrt(h/p)	<	141837/2000000	not identified
+5	inner	7/10	N tau h²	<	189023/500000	yes: weighted visits time scale
+5	inner	7/10	w all first	<	16269/200000	not identified
+5	inner	7/10	w all second	<	3863/25000	not identified
+5	inner	7/10	w all third	<	74177/1000000	not identified
+5	inner	7/10	w all fourth	<	113787/500000	not identified
+5	inner	7/10	central overhead	<	82427/500000	yes: central overhead
+5	inner	7/10	lower endpoint	<	853878999/200000000	yes: lower endpoint
+5	inner	7/10	lower vs rho	<	32970801/200000000	yes: lower endpoint vs core
+5	inner	7/10	rho<rc	<	32970801/200000000	yes: upper endpoint vs core
+5	inner	7/10	rc<h	<	28003399/200000000	yes: upper endpoint
+5	inner	7/10	mu tau rc	<	44254999/200000000	not identified
+5	inner	7/10	q/h<t*	<	10870899/100000000	yes: threshold vs remote impulse
+5	inner	7/10	qh/t*²	<	2899/50000000	yes: marked edge count
+5	inner	7/10	p t*²<h	<	44981351/50000000	not identified
+5	inner	7/10	Q*(h/τ)^3	<	79301/250000	yes: marked edge location
+5	inner	7/10	mu Mτ t*	<	31928701/100000000	not identified
+5	inner	7/10	mu qτ/rc² E	<	53834601/100000000	not identified
+5	inner	7/10	mu τ² E	<	220167/500000	not identified
+5	inner	7/10	Mτ E	<	113787/500000	not identified
+5	inner	7/10	G τrc	<	4570199/200000000	not identified
+5	inner	7/10	G τ²E	<	24191/100000	not identified
+5	inner	7/10	G τ²t*	<	35255901/100000000	not identified
+5	inner	7/10	backward residual	<	851647/1000000	yes: backward quadratic remainder
+5	inner	7/10	near clip projection physical	<	103046899/100000000	not identified
+5	inner	7/10	near clip self	<	63046899/100000000	yes: near clip, self subtraction
+5	inner	7/10	near sampled centring	<	79103399/100000000	yes: near clip, sampled centring
+5	inner	7/10	far grid variance	<	2899/50000000	yes: far row, grid variance
+5	inner	7/10	far grid maximum	<	10870899/100000000	yes: far row, grid maximum
+5	inner	7/10	near cap hd	<	102799/100000000	yes: near row cap
+5	inner	7/10	sqrt(qh)<t*	<	2899/100000000	not identified
+5	inner	7/10	p b0²<h	<	678329/1000000	yes: marked edge squares
+5	inner	7/10	near squares Nh²d²<h	<	999/500000	yes: integrated bias
+5	inner	7/10	cap small shell	<	19657/500000	not identified
+5	inner	7/10	cap large shell	<	202339/2000000	not identified
+5	inner	7/10	linear conditional variance	<	1703/200000	yes: linear conditional variance, supremum
+5	inner	7/10	linear conditional mean part	<	240211/1000000	yes: linear conditional variance, mean
+5	inner	7/10	mu far Bmax	<	538317/2000000	not identified
+5	inner	7/10	central Gram extra p(shat²+τrc)²	<	173369/500000	not identified
+5	inner	7/10	central cover exceptional U	<	4570199/200000000	not identified
+5	inner	7/10	central cover exceptional grad	<	24191/100000	not identified
+5	inner	7/10	cube first sqrt p q	<	24087649/100000000	not identified
+5	inner	7/10	cube first pq/h	<	42983899/100000000	not identified
+5	inner	7/10	cube first pq	<	69071899/100000000	not identified
+5	inner	7/10	cube first (pq)²/h³	<	80776399/100000000	not identified
+5	inner	7/10	cube second pq/a_th²	<	8031149/50000000	not identified
+5	inner	7/10	cube second pq/a_th	<	53015399/100000000	yes: threshold vs mean
+5	inner	7/10	minimum shell maximum work	<=	4434249/1000000	yes: minimum shell, maximum work
+5	inner	7/10	minimum shell mean work	<=	860519/62500	yes: minimum shell, mean work
+5	inner	7/10	minimum shell gradient	<=	0	yes: minimum shell, gradient
+5	inner	7/10	minimum shell mean gradient	<=	4434249/500000	yes: minimum shell, mean gradient
+5	inner	7/10	minimum shell Gram supremum	<=	4434249/500000	yes: minimum shell, Gram supremum
+5	inner	7/10	minimum shell Gram mean	<=	4434249/250000	yes: minimum shell, Gram mean
+5	inner	7/10	minimum shell quadratic mean	<=	4434249/1000000	yes: minimum shell, quadratic mean
+5	inner	7/10	minimum noncentral boundary quadratic	<	853879/200000	yes: minimum shell, noncentral quadratic
+5	inner	7/10	low shell maximum work	<=	32970801/200000000	yes: low shell, maximum work
+5	inner	7/10	low shell mean work	<=	192023803/200000000	yes: low shell, mean work
+5	inner	7/10	low shell gradient	<=	0	yes: low shell, gradient
+5	inner	7/10	low shell mean gradient	<=	32970801/100000000	yes: low shell, mean gradient
+5	inner	7/10	low shell Gram supremum	<=	32970801/100000000	yes: low shell, Gram supremum
+5	inner	7/10	low shell Gram mean	<=	32970801/50000000	yes: low shell, Gram mean
+5	inner	7/10	low shell quadratic mean	<=	32970801/200000000	yes: low shell, quadratic mean
+5	inner	7/10	low noncentral boundary quadratic	<	1/200000000	yes: low shell, noncentral quadratic
+5	inner	7/10	low t_c≥t*	<=	0	yes: low shell, cutoff
+5	inner	7/10	low kappa<1	<	1/200000000	yes: low shell, small row
+5	inner	7/10	low cubic	<	1/100000000	yes: low shell, cubic
+5	inner	7/10	low overlap	<	96411601/200000000	yes: low shell, overlap
+5	inner	7/10	low two edges	<	5799/100000000	yes: low shell, two edges
+5	inner	7/10	low cond variance	<	33822301/100000000	yes: low shell, conditional variance
+5	inner	7/10	low incidence	<	67644601/200000000	yes: low shell, incident bound
+5	inner	7/10	core shell maximum work	<=	0	yes: core shell, maximum work
+5	inner	7/10	core shell mean work	<=	465557/1000000	yes: core shell, mean work
+5	inner	7/10	core shell gradient	<=	0	yes: core shell, gradient
+5	inner	7/10	core shell mean gradient	<=	0	yes: core shell, mean gradient
+5	inner	7/10	core shell Gram supremum	<=	0	yes: core shell, Gram supremum
+5	inner	7/10	core shell Gram mean	<=	0	yes: core shell, Gram mean
+5	inner	7/10	core shell quadratic mean	<=	0	yes: core shell, quadratic mean
+5	inner	7/10	core t_c≥t*	<=	0	yes: core shell, cutoff
+5	inner	7/10	core kappa<1	<	16485401/100000000	yes: core shell, small row
+5	inner	7/10	core cubic	<	1/100000000	yes: core shell, cubic
+5	inner	7/10	core overlap	<	79301/250000	yes: core shell, overlap
+5	inner	7/10	core two edges	<	5799/100000000	yes: core shell, two edges
+5	inner	7/10	core cond variance	<	1703/200000	yes: core shell, conditional variance
+5	inner	7/10	core incidence	<	173369/1000000	yes: core shell, incident bound
+5	inner	7/10	high shell maximum work	<=	32970801/200000000	yes: high shell, maximum work
+5	inner	7/10	high shell mean work	<=	60140599/200000000	yes: high shell, mean work
+5	inner	7/10	high shell gradient	<=	32970801/100000000	yes: high shell, gradient
+5	inner	7/10	high shell mean gradient	<=	0	yes: high shell, mean gradient
+5	inner	7/10	high shell Gram supremum	<=	32970801/100000000	yes: high shell, Gram supremum
+5	inner	7/10	high shell Gram mean	<=	0	yes: high shell, Gram mean
+5	inner	7/10	high shell quadratic mean	<=	32970801/200000000	yes: high shell, quadratic mean
+5	inner	7/10	high noncentral boundary quadratic	<	1/200000000	yes: high shell, noncentral quadratic
+5	inner	7/10	high t_c≥t*	<=	32970801/100000000	yes: high shell, cutoff
+5	inner	7/10	high kappa<1	<	1/200000000	yes: high shell, small row
+5	inner	7/10	high cubic	<	1/100000000	yes: high shell, cubic
+5	inner	7/10	high overlap	<	96411601/200000000	yes: high shell, overlap
+5	inner	7/10	high two edges	<	65947401/100000000	yes: high shell, two edges
+5	inner	7/10	high cond variance	<	33822301/100000000	yes: high shell, conditional variance
+5	inner	7/10	high incidence	<	67644601/200000000	yes: high shell, incident bound
+5	inner	7/10	maximum shell maximum work	<=	465557/1000000	yes: maximum shell, maximum work
+5	inner	7/10	maximum shell mean work	<=	0	yes: maximum shell, mean work
+5	inner	7/10	maximum shell gradient	<=	465557/500000	yes: maximum shell, gradient
+5	inner	7/10	maximum shell mean gradient	<=	0	yes: maximum shell, mean gradient
+5	inner	7/10	maximum shell Gram supremum	<=	465557/500000	yes: maximum shell, Gram supremum
+5	inner	7/10	maximum shell Gram mean	<=	0	yes: maximum shell, Gram mean
+5	inner	7/10	maximum shell quadratic mean	<=	465557/1000000	yes: maximum shell, quadratic mean
+5	inner	7/10	maximum noncentral boundary quadratic	<	300703/1000000	yes: maximum shell, noncentral quadratic
+5	inner	739/1000	p tau grows	<	121/1000000	yes: averaging confidence
+5	inner	739/1000	outer pq/R²	<	699297/1000000	not identified
+5	inner	739/1000	mid GLZ sqrt	<	121/2000000	yes: averaged GLZ square root
+5	inner	739/1000	mid op	<	50097/500000	yes: averaged GLZ operator
+5	inner	739/1000	mid row	<	799491/2000000	yes: averaged GLZ row
+5	inner	739/1000	mid sup	<	11687/50000	not identified
+5	inner	739/1000	primitive omitted p² shat²	<	11687/50000	not identified
+5	inner	739/1000	near s²	<	154433/1000000	not identified
+5	inner	739/1000	near τR1	<	10189/500000	not identified
+5	inner	739/1000	far row variance	<	440247/2000000	not identified
+5	inner	739/1000	far row omitted	<	400933/1000000	not identified
+5	inner	739/1000	tiny shell	<	472287/200000	yes: smallest shell remainder
+5	inner	739/1000	B0 grows	<	999/500000	not identified
+5	inner	739/1000	matrix absorb (h/d)sqrt(h/p)	<	141837/2000000	not identified
+5	inner	739/1000	N tau h²	<	189023/500000	yes: weighted visits time scale
+5	inner	739/1000	w all first	<	16269/200000	not identified
+5	inner	739/1000	w all second	<	3863/25000	not identified
+5	inner	739/1000	w all third	<	74177/1000000	not identified
+5	inner	739/1000	w all fourth	<	113787/500000	not identified
+5	inner	739/1000	central overhead	<	82427/500000	yes: central overhead
+5	inner	739/1000	lower endpoint	<	853878999/200000000	yes: lower endpoint
+5	inner	739/1000	lower vs rho	<	32970801/200000000	yes: lower endpoint vs core
+5	inner	739/1000	rho<rc	<	32970801/200000000	yes: upper endpoint vs core
+5	inner	739/1000	rc<h	<	28003399/200000000	yes: upper endpoint
+5	inner	739/1000	mu tau rc	<	44254999/200000000	not identified
+5	inner	739/1000	q/h<t*	<	10870899/100000000	yes: threshold vs remote impulse
+5	inner	739/1000	qh/t*²	<	2899/50000000	yes: marked edge count
+5	inner	739/1000	p t*²<h	<	44981351/50000000	not identified
+5	inner	739/1000	Q*(h/τ)^3	<	79301/250000	yes: marked edge location
+5	inner	739/1000	mu Mτ t*	<	31928701/100000000	not identified
+5	inner	739/1000	mu qτ/rc² E	<	53834601/100000000	not identified
+5	inner	739/1000	mu τ² E	<	220167/500000	not identified
+5	inner	739/1000	Mτ E	<	113787/500000	not identified
+5	inner	739/1000	G τrc	<	4570199/200000000	not identified
+5	inner	739/1000	G τ²E	<	24191/100000	not identified
+5	inner	739/1000	G τ²t*	<	35255901/100000000	not identified
+5	inner	739/1000	backward residual	<	851647/1000000	yes: backward quadratic remainder
+5	inner	739/1000	near clip projection physical	<	110846899/100000000	not identified
+5	inner	739/1000	near clip self	<	63046899/100000000	yes: near clip, self subtraction
+5	inner	739/1000	near sampled centring	<	79103399/100000000	yes: near clip, sampled centring
+5	inner	739/1000	far grid variance	<	2899/50000000	yes: far row, grid variance
+5	inner	739/1000	far grid maximum	<	10870899/100000000	yes: far row, grid maximum
+5	inner	739/1000	near cap hd	<	102799/100000000	yes: near row cap
+5	inner	739/1000	sqrt(qh)<t*	<	2899/100000000	not identified
+5	inner	739/1000	p b0²<h	<	678329/1000000	yes: marked edge squares
+5	inner	739/1000	near squares Nh²d²<h	<	999/500000	yes: integrated bias
+5	inner	739/1000	cap small shell	<	19657/500000	not identified
+5	inner	739/1000	cap large shell	<	202339/2000000	not identified
+5	inner	739/1000	linear conditional variance	<	1703/200000	yes: linear conditional variance, supremum
+5	inner	739/1000	linear conditional mean part	<	240211/1000000	yes: linear conditional variance, mean
+5	inner	739/1000	mu far Bmax	<	538317/2000000	not identified
+5	inner	739/1000	central Gram extra p(shat²+τrc)²	<	173369/500000	not identified
+5	inner	739/1000	central cover exceptional U	<	4570199/200000000	not identified
+5	inner	739/1000	central cover exceptional grad	<	24191/100000	not identified
+5	inner	739/1000	cube first sqrt p q	<	24087649/100000000	not identified
+5	inner	739/1000	cube first pq/h	<	42983899/100000000	not identified
+5	inner	739/1000	cube first pq	<	69071899/100000000	not identified
+5	inner	739/1000	cube first (pq)²/h³	<	80776399/100000000	not identified
+5	inner	739/1000	cube second pq/a_th²	<	8031149/50000000	not identified
+5	inner	739/1000	cube second pq/a_th	<	53015399/100000000	yes: threshold vs mean
+5	inner	739/1000	minimum shell maximum work	<=	4434249/1000000	yes: minimum shell, maximum work
+5	inner	739/1000	minimum shell mean work	<=	860519/62500	yes: minimum shell, mean work
+5	inner	739/1000	minimum shell gradient	<=	0	yes: minimum shell, gradient
+5	inner	739/1000	minimum shell mean gradient	<=	4434249/500000	yes: minimum shell, mean gradient
+5	inner	739/1000	minimum shell Gram supremum	<=	4434249/500000	yes: minimum shell, Gram supremum
+5	inner	739/1000	minimum shell Gram mean	<=	4434249/250000	yes: minimum shell, Gram mean
+5	inner	739/1000	minimum shell quadratic mean	<=	4434249/1000000	yes: minimum shell, quadratic mean
+5	inner	739/1000	minimum noncentral boundary quadratic	<	853879/200000	yes: minimum shell, noncentral quadratic
+5	inner	739/1000	low shell maximum work	<=	32970801/200000000	yes: low shell, maximum work
+5	inner	739/1000	low shell mean work	<=	192023803/200000000	yes: low shell, mean work
+5	inner	739/1000	low shell gradient	<=	0	yes: low shell, gradient
+5	inner	739/1000	low shell mean gradient	<=	32970801/100000000	yes: low shell, mean gradient
+5	inner	739/1000	low shell Gram supremum	<=	32970801/100000000	yes: low shell, Gram supremum
+5	inner	739/1000	low shell Gram mean	<=	32970801/50000000	yes: low shell, Gram mean
+5	inner	739/1000	low shell quadratic mean	<=	32970801/200000000	yes: low shell, quadratic mean
+5	inner	739/1000	low noncentral boundary quadratic	<	1/200000000	yes: low shell, noncentral quadratic
+5	inner	739/1000	low t_c≥t*	<=	0	yes: low shell, cutoff
+5	inner	739/1000	low kappa<1	<	1/200000000	yes: low shell, small row
+5	inner	739/1000	low cubic	<	1/100000000	yes: low shell, cubic
+5	inner	739/1000	low overlap	<	96411601/200000000	yes: low shell, overlap
+5	inner	739/1000	low two edges	<	5799/100000000	yes: low shell, two edges
+5	inner	739/1000	low cond variance	<	33822301/100000000	yes: low shell, conditional variance
+5	inner	739/1000	low incidence	<	67644601/200000000	yes: low shell, incident bound
+5	inner	739/1000	core shell maximum work	<=	0	yes: core shell, maximum work
+5	inner	739/1000	core shell mean work	<=	465557/1000000	yes: core shell, mean work
+5	inner	739/1000	core shell gradient	<=	0	yes: core shell, gradient
+5	inner	739/1000	core shell mean gradient	<=	0	yes: core shell, mean gradient
+5	inner	739/1000	core shell Gram supremum	<=	0	yes: core shell, Gram supremum
+5	inner	739/1000	core shell Gram mean	<=	0	yes: core shell, Gram mean
+5	inner	739/1000	core shell quadratic mean	<=	0	yes: core shell, quadratic mean
+5	inner	739/1000	core t_c≥t*	<=	0	yes: core shell, cutoff
+5	inner	739/1000	core kappa<1	<	16485401/100000000	yes: core shell, small row
+5	inner	739/1000	core cubic	<	1/100000000	yes: core shell, cubic
+5	inner	739/1000	core overlap	<	79301/250000	yes: core shell, overlap
+5	inner	739/1000	core two edges	<	5799/100000000	yes: core shell, two edges
+5	inner	739/1000	core cond variance	<	1703/200000	yes: core shell, conditional variance
+5	inner	739/1000	core incidence	<	173369/1000000	yes: core shell, incident bound
+5	inner	739/1000	high shell maximum work	<=	32970801/200000000	yes: high shell, maximum work
+5	inner	739/1000	high shell mean work	<=	60140599/200000000	yes: high shell, mean work
+5	inner	739/1000	high shell gradient	<=	32970801/100000000	yes: high shell, gradient
+5	inner	739/1000	high shell mean gradient	<=	0	yes: high shell, mean gradient
+5	inner	739/1000	high shell Gram supremum	<=	32970801/100000000	yes: high shell, Gram supremum
+5	inner	739/1000	high shell Gram mean	<=	0	yes: high shell, Gram mean
+5	inner	739/1000	high shell quadratic mean	<=	32970801/200000000	yes: high shell, quadratic mean
+5	inner	739/1000	high noncentral boundary quadratic	<	1/200000000	yes: high shell, noncentral quadratic
+5	inner	739/1000	high t_c≥t*	<=	32970801/100000000	yes: high shell, cutoff
+5	inner	739/1000	high kappa<1	<	1/200000000	yes: high shell, small row
+5	inner	739/1000	high cubic	<	1/100000000	yes: high shell, cubic
+5	inner	739/1000	high overlap	<	96411601/200000000	yes: high shell, overlap
+5	inner	739/1000	high two edges	<	65947401/100000000	yes: high shell, two edges
+5	inner	739/1000	high cond variance	<	33822301/100000000	yes: high shell, conditional variance
+5	inner	739/1000	high incidence	<	67644601/200000000	yes: high shell, incident bound
+5	inner	739/1000	maximum shell maximum work	<=	465557/1000000	yes: maximum shell, maximum work
+5	inner	739/1000	maximum shell mean work	<=	0	yes: maximum shell, mean work
+5	inner	739/1000	maximum shell gradient	<=	465557/500000	yes: maximum shell, gradient
+5	inner	739/1000	maximum shell mean gradient	<=	0	yes: maximum shell, mean gradient
+5	inner	739/1000	maximum shell Gram supremum	<=	465557/500000	yes: maximum shell, Gram supremum
+5	inner	739/1000	maximum shell Gram mean	<=	0	yes: maximum shell, Gram mean
+5	inner	739/1000	maximum shell quadratic mean	<=	465557/1000000	yes: maximum shell, quadratic mean
+5	inner	739/1000	maximum noncentral boundary quadratic	<	300703/1000000	yes: maximum shell, noncentral quadratic
