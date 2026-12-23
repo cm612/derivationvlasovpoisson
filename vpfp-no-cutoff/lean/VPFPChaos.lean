@@ -42,6 +42,7 @@ public import VPFPChaos.Infra.Wiener.Limit
 public import VPFPChaos.Infra.Wiener.MaxBound
 public import VPFPChaos.Infra.Wiener.Modification
 public import VPFPChaos.Limit.Field
+public import VPFPChaos.Limit.Gauss
 public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.Kernel
 public import VPFPChaos.Limit.Norms

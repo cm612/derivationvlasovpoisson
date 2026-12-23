@@ -21,4 +21,5 @@
 | A1 (`lem:angular`) | incoming test function, relative variables | `Stops/Angular*` | profile, generator formula, exact cancellation, pointwise bounds of `Φ`, `(𝒟Φ)_+`, `∇_u Φ` (`angBounds_pointwise`) PROVED, standard axioms; the bound of `∇_u Φ` has `r^{-7/8}` in place of the paper's `r^{-1/2}`, which is enough for the integral; one lemma raises `maxHeartbeats` locally; norm integral and `angular_holds : AngularStatement` PROVED, standard axioms |
 | Limit equation, group K | `K` Borel, periodic, `|K| ≲ d^{-2}`, `|DK| ≲ d^{-3}`, exact near integral over the cell, both geometries | `Limit/Kernel.lean` | PROVED, standard axioms |
 | Limit equation, group N and singular Gronwall | norms of `B`, `‖ρ‖_{1,p} ≲ ‖h‖_B`, `K ∗ ρ` bounded and continuous, near part `≲ r^{1-3/p}`, canonical field, size of the data in `B` | `Limit/{Norms,Field,Gronwall}.lean` | PROVED, standard axioms |
-| Limit equation, groups G, D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
+| Limit equation, group G (kernel) | the explicit kinetic Gaussian kernel: positivity, mass one, factorisation, weighted moments uniform in `τ ≤ 1` | `Limit/Gauss.lean` | PROVED, standard axioms |
+| Limit equation, groups G (operators), D, M, P, R, F | plan `harness/blueprint/LIMIT.md` | `Limit/` | G in progress |
