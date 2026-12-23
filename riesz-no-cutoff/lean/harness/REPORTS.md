@@ -246,3 +246,17 @@ No new statement batch will be submitted before the open review corrections are 
 - done — Added a compiled non-example: the constant-one kernel under `Measure.count` does not satisfy `IsSchurKernel`, since its row lintegral is `⊤`.
 - Search report: only the two Schur fields used the `∃ C : ℝ≥0∞` pattern. No other real-integral bound lacking an integrability hypothesis was found; remaining real constants occur in pointwise or asymptotic bounds.
 - Check: `lake build RieszChaos.Setting.Linearised` succeeds (6280 jobs). R1-fix 2–4 follow next; R2 has not been started.
+
+## 2026-12-23 — R2 process and zero densities
+
+- done — Merged `main` through `d363ef4`; no B12–B19 work was started.
+- done — R1-fix 2: `isCovarianceOperator_scaledSigma`, `mainTVError_le_one`, `mainTVSupremum_zero`, `mainTVSupremum_bddAbove`, `zeroTVError_le_one` and `zeroTVSupremum_bddAbove` are PROVED, including `N=0`; covariance positivity is the convex combination of `I` and `UU*`.
+- done — R1-fix 3: propagator data now carry fixed-frame centring and finite Schur bounds; `LinearisedData.ofPropagatorData`, `fixesConstants_and_adjoint`, `fixesConstants_of_killsConstants` and `preservesAverage_of_killsAverage` are PROVED. `exists_linearisedData` has no separate `sorry`, only the existing propagator-existence dependency.
+- done — R1-fix 4: `PredictionData` and `exists_predictionData` are marked “to be replaced in R4”; neither is used.
+- done — B03.1/B11.1: `measurableSet_collisionSet`, `initialProductLaw_collisionSet_eq_zero`, `continuousOn_processFieldAt`, `continuous_processFieldComponent`, `processFieldPath_eq_of_collisionFree` and `processFieldPath_of_mem_collisionSet` are PROVED; both empirical paths share the null-collision default.
+- done — B03.2: `AdjointRepresentative` supplies joint continuity, boundedness and a.e. equality; `processResidualValue` and both residual statements use it. `exists_adjointRepresentative` remains OPEN with the full profile hypotheses.
+- done — B03.3/.5: forward and backward joint `C¹` characteristic fields compile with free-transport witnesses; `continuousOn_processLambdaAt`, `continuous_processJointPath`, `processJointPath_eq_of_collisionFree` and `processJointPath_of_mem_collisionSet` are PROVED. `exists_continuousLimitModel` and `theorem_process` remain OPEN.
+- done — B11.3: all zero-density wrappers quantify over arbitrary `D`, `B`, `W`, `L` and `ψ`; their component corollaries remain OPEN, not claimed as proved.
+- PROVED declarations above have axiom output exactly `[propext, Classical.choice, Quot.sound]`; packaged corollaries retain `sorryAx` only through their listed OPEN components.
+- Checks: full R2 `lake build RieszChaos` succeeded (6865 jobs); focused audits covered 30 declarations. Remaining work is R3, R4, then the independent R5/N=0/N=1 audit and Gate 2a.
+- R2 code commit: `5dc515d3783683816599ca71139b9758977bdcfe`.
