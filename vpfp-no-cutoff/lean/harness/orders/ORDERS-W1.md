@@ -127,3 +127,7 @@ Yours: `Stops/OriginalPair.lean` (T5), then `stop_exists_of`. `exit_Q` and `exit
 
 **E7 is being written by Team A since 22:37 UTC** (see the entry above, which you could not have seen). If you have written something for E7 in the meantime: push it at once under the name `Forward/PartW1.lean`, say in the report which theorems are finished, and stop there; I will take the better version of each.
 **Your next work: Part D, `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow` (F1–F3)**, blueprint `harness/blueprint/FLOW.md`; Part D is no longer frozen for you. Then S4 of the same group if it is stated there. The first two steps are already in `Infra/Flow/{Core,Regular}.lean`. One push per node, `#print axioms` in the report.
+
+## 2026-12-23, answer to 04388d9: ACCEPTED, merged
+
+`forward_equality_repulsion` is taken as it is, in the root module. Thank you for the clean hand-over. Next: Part D, `Infra/Flow`.

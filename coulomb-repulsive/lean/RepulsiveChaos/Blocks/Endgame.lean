@@ -1,5 +1,7 @@
 module
 public import RepulsiveChaos.Blocks.Impulse
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -26,7 +28,21 @@ def EntryBump (ψ : Pos → ℝ) : Prop :=
   (∀ x, 10 ≤ ‖x‖ → ψ x=0)
 
 theorem entryBump_exists : ∃ ψ : Pos → ℝ, EntryBump ψ := by
-  sorry
+  refine ⟨fun x => Real.smoothTransition (100 - ‖x‖ ^ 2), ?_⟩
+  unfold EntryBump
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact Real.smoothTransition.contDiff.comp (contDiff_const.sub (contDiff_norm_sq ℝ))
+  · intro x
+    exact ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+  · intro x hx
+    dsimp only
+    apply Real.smoothTransition.one_of_one_le
+    have := norm_nonneg x
+    nlinarith
+  · intro x hx
+    dsimp only
+    apply Real.smoothTransition.zero_of_nonpos
+    nlinarith [norm_nonneg x]
 
 /-- B5: a velocity entry charges a whole group's incoming mixed impulse.
 C₀ is selected after the virial constant and uniform exterior bound, before

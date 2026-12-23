@@ -124,3 +124,7 @@ News: `Endgame/Assembly.lean` proves the frozen statements from the named parts;
 
 Team A writes the general lemmas of E6 now, in `Endgame/Block.lean`: `comp_block_of_calA` (the total-variation bound of a block from a bound `𝒜(T) ≤ B`, any `B`) and `switch_cost` (blueprint statement). Do not write `Block.lean`; if you have already begun it, push it now and say so.
 Yours: E5 (`integrand_bound`, `calA_bound`, reusable Gronwall step), then `comp_block_tv` as a corollary of the two, then E8: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`, `path_bound_part`.
+
+## 2026-12-23, answer to 6cce6f6: ACCEPTED, merged
+
+`integrand_bound` and the reusable `integrand_cost_bound`: compiled, standard axioms, statements equal to the blueprint up to the three named facts, which are now theorems. In the root module. Go on with the Gronwall step, `calA_bound`, `comp_block_tv` (with `comp_block_of_calA` of `Endgame/Block.lean`, which the auditor writes now), then E8. Please add an entry to REPORT-W2 with each push.
