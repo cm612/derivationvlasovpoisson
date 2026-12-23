@@ -10,7 +10,7 @@
 | Dynkin D0-D3, D5 | probability space, filtration, independent Gaussian increments, second-order Taylor formula | `Infra/Dynkin/{Space,Moments,Taylor}.lean` | PROVED, standard axioms |
 | Dynkin D6, D7, D8a, D8b | hitting times are stopping times, stopped systems, exact mean of the step polynomial, decomposition of the step remainder | `Infra/Dynkin/{Hitting,System,StepAlg,Step}.lean` | PROVED, standard axioms |
 | Dynkin D8c-D8e | the sums of Taylor remainders, of Riemann errors and of the steps containing the stopping time tend to `0` | `Infra/Dynkin/{Remainder,Straddle}.lean` | PROVED, standard axioms |
-| Dynkin D8 (assembly)-D10 | stopped formulas with killing, for finite measures | plan `harness/blueprint/DYNKIN.md` | in progress |
+| Dynkin D11 | regularised particle system as a process; equal to the singular solution while particles are separated; stopped version for the Dynkin formula. `forceKt` is `forceReg` of the plan; `ν` finite; `0 < ρ` in `regProcess_eq_solOf` | `Infra/Dynkin/Glue.lean` | PROVED, standard axioms |
 | Girsanov G1-G5 | Gaussian shift, progressive measurability, window averages, interpolated noise, lower semicontinuity of the entropy when both laws move | `Infra/Girsanov/{Gauss,Prog,Freeze,Interp}.lean`, `Infra/Entropy/LowerSemicontinuity.lean` | PROVED, standard axioms |
 | Girsanov G6 | discrete change of measure on a mesh: density `e^{-Λ}`, law of the shifted steps, entropy `≤ ½ E ∑ h|δ|²` | `Infra/Girsanov/Mesh.lean` | PROVED, standard axioms |
 | Girsanov G7, G8 | entropy of the mesh comparison paths, convergence in probability of paths and reference laws, convergence of energies | `Infra/Girsanov/{Paths,Limit}.lean` | PROVED, standard axioms |
@@ -33,3 +33,48 @@
 | Hierarchy F1, geometry | cost of an added particle: `H_{k+1} - H_k ≥ |u|² - C_A - 2cL 1_U(y)` for attraction, `≥ |u|² - C` for repulsion | `Hierarchy/FluxGeom.lean` | PROVED, standard axioms; kernel integral and Hölder step remain |
 | Hierarchy E2, limits | mollifications converge in `L¹` and `L²`; the commutator tends to `0` in `L¹` (Lipschitz divergence-free field, `g ∈ L¹`) | `Hierarchy/MollifyLim.lean` | PROVED, standard axioms |
 | Dynkin D9 | `dynkin_killed`: stopped and killed Dynkin formula for `C³_b` functions, `E[G(e^{-A_t}ψ(Z_t) - e^{-A_s}ψ(Z_s))] = E[G∫_s^t 1_{u<ζ} e^{-A_u}(𝒢ψ - cψ)du]`, `ν` finite, `σ ≥ 0` | `Infra/Dynkin/{GenK,Formula*}.lean` | PROVED, standard axioms |
+| Dynkin D10 | surviving mass inequality, `dynkin_marginal` (weak form of `eq:marginal` for the first `k` particles), exponential clock | `Infra/Dynkin/Surviving.lean` | PROVED, standard axioms |
+| Hierarchy F1 (kernel) | uniform bound of the kernel integral over the added particle, weighted Hölder inequality (exponents 256, 256/255), lower bound of the energy increment | `Hierarchy/FluxKernel.lean` | PROVED, standard axioms |
+| Hierarchy S1, S2 | good configurations form an open set, initial discard is closed, `eq:row` (`row_bound`) | `Hierarchy/Scales.lean` | PROVED, standard axioms |
+| Hierarchy F1 | flux estimate `eq:flux` (`flux_bound`), p = 256, both signs, both geometries | `Hierarchy/Flux.lean` | PROVED, standard axioms |
+| Hierarchy E2 (fixed time) | static energy inequality `energy_static` (integration by parts, Young), `p ≥ 3`; divergence-free transport field | `Hierarchy/EnergyStatic.lean` | PROVED, standard axioms; `EnergyMoll`, `Energy` to do |
+| Hierarchy E2 (plan) | mollified energy inequality and passage to the limit, statements checked with Lean | `harness/blueprint/ENERGY.md` | plan |
+| Hierarchy G1, G2 | logistic bound, integral Gronwall lemma, descending comparison in `k` | `Hierarchy/Comparison.lean` | PROVED, standard axioms |
+| Limit G6 | semigroup law `S_{a+b} = S_a S_b` on integrable functions | `Limit/Semigroup.lean` | PROVED, standard axioms (no longer used after the simplification in LIMIT.md, section 6) |
+| Limit D (plan) | simplified plan without norm continuity in time, statements checked with Lean | `harness/blueprint/LIMIT.md` section 6 | plan |
+| HIERARCHY G2, D1, P3 | `Ynorm_mono`, `Ynorm_iSup_le`, `dual_estimate` (with `SFinite` measures: correction of the blueprint) | `Hierarchy/YnormLemmas.lean` | PROVED, standard axioms |
+| HIERARCHY B1 | the regularised flow is antilipschitz in the start point; volumes of preimages, uniformly in the noise and in `t ≤ T` | `Infra/ODE/Antilip.lean` | PROVED, standard axioms |
+| HIERARCHY S3-S5 | the stop `ζ_1` (stopping time), the clock rate, the laws `nuH`, `muK`, and the first `k` particles as a stopped system; `ζ_1 = 0` also if `|B_0| > 1` (null event) | `Hierarchy/Stop.lean` | PROVED, standard axioms; `frame_shift` separate |
+| HIERARCHY S5 | `frame_shift`: the process of the transformed data is the shifted process (added hypothesis `RegKernel`) | `Hierarchy/FrameShift.lean` | PROVED, standard axioms |
+| HIERARCHY E2 (1) | `Fdel_eq`: the mollified weak inequality as an explicit expression with the commutator; uniform bounds and measurability | `Hierarchy/EnergyMollId.lean` | PROVED, standard axioms |
+| FORWARD F0 | definitions of the regularised flow, reversed noise, killed semigroup (dot W1) | `Forward/Defs.lean` | done |
+| ENDGAME E5 (part) | `gronwall_source`, `exponents` (dot W2) | `Endgame/Arith.lean` | PROVED, standard axioms |
+| ENDGAME E4 (part) | `deleted_columns` (dot W2) | `Endgame/Columns.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (top) | `hier_weak_ineq_top` (weak inequality for `k = N`; added `2 ≤ N`, `0 ≤ M`) | `Hierarchy/WeakTop.lean` | PROVED, standard axioms |
+| Limit D1 | the Duhamel map: measurability, periodicity, `duhamel_estimate` and the bounds for differences of solutions | `Limit/Duhamel.lean` | PROVED, standard axioms |
+| FORWARD F-C | `wiener_rev`: time reversal preserves the Wiener measure (dot W1) | `Forward/WienerRev.lean` | PROVED, standard axioms |
+| ENDGAME E4 (part) | definitions of the centred force and of the thinning; `force_decomposition` with `0 < D`, `0 ≤ b` and the column bound as a hypothesis. **Debt:** `K` odd off the periods on the torus, needed for the column bound (dot W2) | `Endgame/DefsForce.lean`, `Endgame/Columns.lean` | PROVED, standard axioms |
+| ENDGAME E6 (part) | `transfer_small`, `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` (dot W2) | `Endgame/Transfer.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (exchange) | relabelling: `Zr_permS_ae`, invariance of `ζ_1` and of the clock, `integral_exch_swap`, `integral_muK_succ_eq` | `Hierarchy/Exchange.lean` | PROVED, standard axioms |
+| HIERARCHY B2 | `isRegProcess_eq_regSol`, `muK_density` (bounded density with compact support, uniformly in `t ≤ T`), `muK_measurable_coe`; added `IsWienerMeasure W`, `0 ≤ Cs`, s-finite `ν` | `Hierarchy/Density.lean` | PROVED, standard axioms |
+| ENDGAME E-N (part) | occupation test function `occPsi`, `OccStar` (statement), sign, support and smoothness; **open:** the three weighted bounds and `occStar_holds` (dot W2) | `Occupation/Profile.lean` | PROVED, standard axioms |
+| LIMIT D3 | `linear_exists_unique`: the linear Duhamel equation with a bounded field has a unique solution bounded in `B` (uniqueness without continuity in time, so in a larger class than in the paper) | `Limit/Linear.lean` | PROVED, standard axioms |
+| HIERARCHY D1 | `muK_zero_le`, `nuH_exchangeable`, `nuH_frame_relabel` (frame centred at any label) | `Hierarchy/InitMarg.lean` | PROVED, standard axioms |
+| FORWARD F-I | `weak_timedep`: weak forward equation for time-dependent tests (dot W1) | `Forward/WeakTime.lean` | PROVED, standard axioms |
+| HIERARCHY D2 (`k < N`) | `hier_weak_ineq`: weak form of the hierarchy for `k < N`, with `2 ≤ N`, `0 ≤ M` | `Hierarchy/WeakHier.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | pair energy and weight at time `0` on the retained set, whole space | `Hierarchy/InitialY.lean` | PROVED, standard axioms |
+| LIMIT D4, D5 | `nonlinear_exists` (time depending only on the interaction and the size of the data), `nonlinear_unique_B` | `Limit/Nonlinear.lean` | PROVED, standard axioms |
+| HIERARCHY E2 | `energy_moll`: energy inequality for the mollified density (local `maxHeartbeats 4000000` for one lemma) | `Hierarchy/EnergyMollAux.lean`, `Hierarchy/EnergyMoll.lean` | PROVED, standard axioms |
+| HIERARCHY I1 (part) | `Ynorm_le_of_le_smul`, `pi_map_castLE`, `initMarg_le`, `theta_law_le`: density of the initial marginals `≤ S^k`, `S` independent of `N, k, ρ_0` | `Hierarchy/InitialDens.lean` | PROVED, standard axioms |
+| ENDGAME E-F | `iid_Q_bound`, `Vfun_bounded` (dot W2; local `maxHeartbeats 900000` for one lemma) | `Endgame/IidQ.lean` | PROVED, standard axioms |
+| LIMIT R1 | `translation_bound`: `‖h_t(·+ξ) - h_t‖_B ≤ C|ξ| t^{-3/2}` | `Limit/TransBound.lean` | PROVED, standard axioms |
+| FORWARD F-G | `mollify_backward` (dot W1) | `Forward/Mollify.lean` | PROVED, standard axioms |
+| HIERARCHY I1 | `initial_Y_bound`: `Y_k(0) ≤ C_in^k`, `C_in` independent of `N, k, ρ_0, A, M` and of `λ_0` (shorter proof than the paper: interpolation between a density bound and an exponential moment) | `Hierarchy/InitialBound.lean` | PROVED, standard axioms |
+| FORWARD item 5 (F1, F2) | `exists_cutoff`, `Pk_props`: the killed particle semigroup and the cutoff on configurations (dot W1) | `Forward/Semigroup.lean` | PROVED, standard axioms |
+| LIMIT G7 (first half), pairings | `Pfree_gradv_bound`, `Sfree_pairing`, `SdivV_pairing`, `Pfree_time_continuous`: the dual free semigroup | `Limit/Dual.lean` | PROVED, standard axioms |
+| FORWARD item 6 | `Phi_measurePreserving`, `Phi_reverse`, `Phi_cell_invariant`: volume, path reversal, unfolding of the torus (dot W1) | `Forward/{Liouville,Unfold}.lean` | PROVED, standard axioms |
+| HIERARCHY E2 | `energy_inequality`: the weighted `L^256` inequality for weak subsolutions with a transport term, killing and a flux (mollification, then limit) | `Hierarchy/Energy.lean` | PROVED, standard axioms |
+| Setting | `g_neg`, `K_neg`: `g` even, `K` odd off the periods for every `Interaction` (torus: `div(u∇u)` on the cell) | `Setting/Oddness.lean` | PROVED, standard axioms |
+| FORWARD item 7 (F7, F8) | `Pk_small_off`, `Phi_eq_solAt`, definition `solAt` (dot W1) | `Forward/SmallOff.lean` | PROVED, standard axioms |
+| ENDGAME `eq:thin` | `thin_inequality`, `thin_exp_bound` (dot W2) | `Endgame/Thin.lean` | PROVED, standard axioms |
+| ENDGAME E8 (part) | `occ_value_star_bound`: first of the three weighted bounds of `OccStar` (dot W2) | `Occupation/ValueBound.lean` | PROVED, standard axioms |

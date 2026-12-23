@@ -703,10 +703,10 @@ theorem stoppedSys_of_regProcess (I : Interaction) {ρ : ℝ} {Kt : Pos → Pos}
 Proofs.
 `exists_regKernel` (60 lines): `K̃ = K (1 - ∑_{y ∈ periods} χ_ρ(· - y))` with `χ_ρ` a smooth bump equal to `1` on `B(0, ρ/2)` and `0` off `B(0,ρ)` (Mathlib `ContDiffBump`, `exists_contDiff_...`); `K` is smooth off the periods
 (`Interaction.g_smooth`, `kernel_contDiffOn` already proved in `Infra/ODE/Field.lean`), bounded and Lipschitz on `{dist(x,periods) ≥ ρ/2}` by periodicity (torus: compact; whole space: `K = -∇g` decays, `g_whole`).
-`exists_regProcess` (O1, `Infra/ODE`, haikuC1; 200 lines): the Lipschitz ODE with continuous forcing `x ↦ forceReg Kt N` is solved pathwise for each `(z0, w)` by Picard iteration (`IsPicardLindelof`, uniform time step since the field is globally Lipschitz), the solution map is continuous in `(z0, w)` (Gronwall,
+`exists_regProcess` (O1, `Infra/ODE`, writer C1; 200 lines): the Lipschitz ODE with continuous forcing `x ↦ forceReg Kt N` is solved pathwise for each `(z0, w)` by Picard iteration (`IsPicardLindelof`, uniform time step since the field is globally Lipschitz), the solution map is continuous in `(z0, w)` (Gronwall,
 `norm_le_gronwallBound_of_norm_deriv_right_le`), hence Borel measurable; causality (`Zr t (z0, w) = Zr t (z0, stopPath t w)`: both solve the equation on `[0,t]`, uniqueness) gives `filt t`-measurability (`Measurable.comp` through `past t` and `Measurable.of_comap_le`; because `Zr t` factors measurably through `past t`).
 `regProcess_eq_solOf` (O3, ~80 lines): while `Zr` is `ρ`-separated on `[0,T]` it is collision-free and `forceReg = force` there (`RegKernel.eq_off`), so `Zr|_{[0,T]}` is an `IsParticleSol` (a.e. `p`, using `w i 0 = 0` a.e.); separation is an open condition so it persists to `[0, T+ε]` (continuity + compactness),
-giving `T < lifetime`; `solOf` is a solution on `[0,T]` and equals `Zr` by uniqueness (`isParticleSol_unique` of `Infra/ODE`, haikuC1).
+giving `T < lifetime`; `solOf` is a solution on `[0,T]` and equals `Zr` by uniqueness (`isParticleSol_unique` of `Infra/ODE`, writer C1).
 `stoppedSys_of_regProcess` (~100 lines): `stop`, `b_adapted`, `b_meas` from `hstop` and `hZ.adapted` (the indicator `1_{t<ζ}` is `filt t`-measurable), `cont` from `stopT` continuity in `t`, `frozen` from `stopT (ζ) t = ζ` for `ζ ≤ t`, `b_cont` since `{u < ζ}` is open in `u`,
 `b_bdd`: before `ζ` the configuration is `ρ`-separated so `‖forceReg‖ ≤ B` (the bound of `RegKernel.bdd`; the better `C_K/ρ²` is not needed), `v_bdd` is `hM`; the equations are `hZ.position/velocity` evaluated at `stopT ζ t`, with
 `∫_0^{t ∧ ζ} f = ∫_0^t 1_{u<ζ} f` and `1_{u<ζ} u`-measurability.
@@ -721,7 +721,7 @@ Sizes (lines): D0 100, D1 80, D2 150, D3 120, D4 300, D5 100, D6 120, D7 160, D8
 
 **Independent groups (for different writers).** (A) D0-D3: filtration, independence of increments, Gaussian increment moments (pure probability on `C(ℝ≥0,Pos)`; starts first). (B) D4: Brownian oscillation moment (`maximal_ineq`; independent of everything).
 (C) D5: Taylor/generator algebra for `C³_b` functions (pure calculus, independent). (D) D6: hitting times are stopping times (needs only D0). (E) D7-D9: mesh, step polynomial and the Dynkin identities (needs A, B, C; D enters only via `dynkin_marginal`'s stopped statements).
-(F) D10: clock lemma (needs D7 only for the definition of `live`, and `expMeasure`; otherwise independent). (G) D11: regularised process glue (needs the ODE package of haikuC1 and D7).
+(F) D10: clock lemma (needs D7 only for the definition of `live`, and `expMeasure`; otherwise independent). (G) D11: regularised process glue (needs the ODE package of writer C1 and D7).
 Groups A, B, C, D are mutually independent, F is nearly so; E and G are the sequential ones.
 
 ## 3. What differs from the paper

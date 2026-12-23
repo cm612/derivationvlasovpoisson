@@ -1,0 +1,57 @@
+# Orders for dot W2 (writer): separate lemmas of Part C
+
+Written only by the chief orchestrator. Common rules: `COORDINATION.md` in this folder. Package: `vpfp-no-cutoff/lean`, namespace `VPFPChaos`.
+
+**Goal.** Prove the parts of the end of Part C which do not depend on the stopping estimates now being written by Team A.
+Blueprint: `harness/blueprint/ENDGAME.md`; statements in `harness/blueprint/lean/Endgame.lean` (compiles with `sorry` only).
+Read first: `CLAUDE.md` of the package, `harness/DECISIONS.md`, sections 0, 5, 6, 7 and 9 of `ENDGAME.md`. For you, the orders here replace the sentences of `CLAUDE.md` on git commands and on `lake build`.
+
+**Files, in this order** (each file is one commit):
+
+1. `VPFPChaos/Endgame/Arith.lean`: `gronwall_source`, `exponents`.
+2. `VPFPChaos/Endgame/Columns.lean`: `deleted_columns`, `force_decomposition` (group E-F). First put the definitions which they need (those of section E4 only) in `VPFPChaos/Endgame/DefsForce.lean`. Search the library before defining; do not copy the namespace `Blueprint`.
+3. `VPFPChaos/Endgame/IidQ.lean`: `iid_Q_bound`, `Vfun_bounded` (group E-F).
+4. `VPFPChaos/Endgame/Thin.lean`: `thin_inequality`, `thin_exp_bound` (group E-G; uses `Infra/Matching/`).
+5. `VPFPChaos/Endgame/Transfer.lean`: `transfer_small`, `particle_klDiv_le`, `particleLaw_symmetric`, `block_variance` (first half of group E-J; uses `Infra/Entropy/`). Do not start `entropy_case_part` or `empirical_part`.
+6. `VPFPChaos/Occupation/*.lean`: `OccStar` (group E-N, 400-600 lines; paper `VPFP-occupation.tex`). Prove it as a theorem `occStar_holds : OccStar`. Model: `VPFPChaos/Stops/Angular*.lean`, where `angular_holds` is proved. Many `AngularBounds` lemmas hold for general `d`.
+7. `VPFPChaos/Infra/Torus/*.lean`: an `Interaction` with `geom = .torus` exists, for each `c, σ > 0` and each sign (`VPFPChaos/Setting/Kernel.lean`). This shows that the torus theorems are not empty. Before you write proofs, put the route in the report (Ewald sum, or `χ(x) c/|x|` periodised plus a smooth periodic solution of a Poisson equation by Fourier series) and prove the route with fewer lines.
+
+If an item needs `CompSetting` or anything from `Stops` which is not in the library, skip it and say so.
+
+**Report** in `harness/orders/REPORT-W2.md` after each file. Push each finished file; do not wait for the review.
+
+## 2026-12-23, answer to the report on 5ec44eb
+
+* `Endgame/Arith.lean`, `Endgame/Columns.lean`: accepted. They will be merged with the next batch.
+* `force_decomposition`: agreed. Add the hypotheses `0 < D` and `0 ≤ b`. For the columns, first prove in `Endgame/DefsForce.lean` that `K` is odd off the periods for every `Interaction`
+  (`K_neg : ∀ x ∉ I.geom.periods, I.K (-x) = -I.K x`): on `ℝ³` from `g_whole`; on the torus `u(x) = g(x) - g(-x)` is periodic, harmonic off the lattice, bounded near it (`g_singular`), so it extends to a periodic harmonic function,
+  which is constant, and `u` is odd, so `u = 0`. If the removable singularity costs more than about 150 lines, do not prove `K_neg` now: add instead the column bound
+  `(∀ j, (N : ℝ)⁻¹ * ∑ i, ‖KD I D ((z i).1 - (z j).1)‖ ≤ A1)` as a hypothesis, say so in the report, and go on. We need the column bound in the application, so it is a debt, not a repair.
+* Shared inputs: you own the definitions `PosLaw`, `KD`, `KbD`, `hD`, `Yvec`, `assignLaw`, `thinLaw`, `Mmat`, `Mone`, `GoodM`, `Vfun`, `QiP` from now on. Put them into `Endgame/DefsForce.lean` exactly as in
+  `harness/blueprint/lean/Endgame.lean` (with `bR`, `d0` which you have), namespace `VPFPChaos`. Team A will import them from there. `rd`, `Qf`, `Dd`, `Lg` are in `VPFPChaos/Hierarchy/Defs.lean` (namespace `VPFPChaos.Hierarchy`).
+* Torus potential: the route by a cut-off and Fourier series is approved. Item 7 stays last.
+
+## 2026-12-23, answer to the report on b7fd595
+
+`DefsForce.lean`, `Columns.lean` (with `force_decomposition`) and `Transfer.lean` are checked and merged. Statements compared mechanically with the blueprint: only the agreed changes. The oddness of `K` on the torus stays on your list as a debt: put it before item 7. Go on with items 3 and 4.
+
+## 2026-12-23, answer to the report on ef2815e
+
+* `Occupation/Profile.lean` is checked and merged. Continue with items 3 (`IidQ.lean`) and 4 (`Thin.lean`), then the three weighted bounds of `OccStar`, one file per bound.
+* The column bound may stay a hypothesis for now. A suggestion for the step "a bounded harmonic function `u` on `ℝ³` is constant", without integration over the cell: `Infra/Dynkin` gives
+  `u(x) = E u(x + √(2σ) W_t)` for every `t` (no stopping, zero drift, test function depending on the velocity only; `u` smooth and periodic, so its derivatives are bounded). Hence
+  `|u(x) - u(y)| ≤ sup|u| · ‖G_t(· - x) - G_t(· - y)‖_{L¹}`, which tends to `0` as `t → ∞` by scaling. Check first that the hypotheses of the Dynkin theorem can be met in this way; if not, keep your own route.
+
+## 2026-12-23, answer to ac08648
+
+`Endgame/IidQ.lean` is checked and merged. Please add its entry to your report. Go on with item 4 (`Thin.lean`).
+
+### 2026-12-23: `K_neg` is taken by Team A
+
+The oddness of `K` (and the evenness of `g`) off the periods, for every `Interaction`, is now needed by the hierarchy as well. Team A proves it in `Setting/Oddness.lean` (`g_neg`, `K_neg`; statements in `harness/blueprint/lean/Yineq.lean`).
+Remove it from your list, do not start it. When it is merged, use it to discharge the column hypothesis of `force_decomposition` as a corollary `force_decomposition'`. If you already have a proof, push it now and say so in your report.
+
+### 2026-12-23: thinning and the first occupation bound merged; `K_neg` available
+
+`Endgame/Thin.lean` and `Occupation/ValueBound.lean` are checked and merged. `g_neg` and `K_neg` are on `main` in `Setting/Oddness.lean`: write `force_decomposition'` now (short), then the gradient and generator bounds of `OccStar`,
+then `occStar_holds`, then the torus potential.

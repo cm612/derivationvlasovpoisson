@@ -1,0 +1,192 @@
+# W1 report — Part C, forward equation
+
+## 2026-12-23 — dot W1: killing outside the safe region (this commit; base main e23cc1d)
+
+**PROVED:** `Forward/SmallOff.lean`, `Pk_small_off` (F7) and `Phi_eq_solAt` (F8), exact blueprint statements; public `solAt_eq_solOf` consistency helper. `solAt` was not in the library, so it is defined exactly as prescribed in the STOPS blueprint, with the initial configuration as the junk value after the lifetime. **Coordination:** Team A can import this definition from `Forward/SmallOff.lean` instead of duplicating it in Stops.
+
+For F7, the probability of uniformly small noise on a sufficiently short positive interval is obtained by continuity of each of the finitely many paths and continuity from above of the complement measures. No quantitative Brownian estimate is needed for this qualitative existence of the killing constant; all blueprint assumptions retained. The deterministic short-time estimate uses a uniform regularised force bound and velocity increments; an entry into U would imply bounded initial/intermediate velocities, small displacement, and membership of the initial configuration in V, a contradiction. The integrable majorant is `B*(1_{Eᶜ}+exp(-j*τ))`. For F8 both directions use separation, the existing lifetime and regularised-solution lemmas, and uniqueness on restricted time intervals.
+
+Direct Lean check passed; canonical target build passed (6850 jobs).
+```
+'VPFPChaos.Pk_small_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_eq_solAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.solAt_eq_solOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No statement changes, sorry, or heartbeat overrides.
+
+**OPEN:** item 8, starting `duality` with the agreed periodicity of η.
+
+## 2026-12-23 — dot W1: torus unfolding and periodic equivariance (this commit; merged main bf5a1ce)
+
+**PROVED:** `Forward/Unfold.lean`, `Phi_cell_invariant` (F2c), exact blueprint statement; auxiliary `Phi_lattice_equivariant`, `Phi_periodic_update`, `Pk_periodic`. The proof compares fundamental domains rather than expanding a finite lattice sum: periodic equivariance of the lifted flow follows by uniqueness of the shifted regular ODE; the pullback of the configuration cell is another fundamental domain. Mathlib's `IsAddFundamentalDomain.setIntegral_eq` equates the periodic integrals, and volume preservation and the indicator integral-map identity give the desired result. The original support/boundedness/integrability inputs are retained; the fundamental-domain equality is more general (integrability is equivalent on the two domains). In whole space the cell is univ. The semigroup periodicity lemma explicitly requires periodic killing rate and input.
+
+Direct Lean check passed; canonical target build passed (6750 jobs).
+```
+'VPFPChaos.Phi_cell_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_lattice_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_periodic_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No statement changes, sorry, or heartbeat overrides.
+
+**OPEN:** `Pk_small_off`, `Phi_eq_solAt` (item 7).
+
+## 2026-12-23 — dot W1: volume preservation and path reversal (this commit; merged main 5151729)
+
+**PROVED:** `VPFPChaos/Forward/Liouville.lean`, `Phi_measurePreserving` and `Phi_reverse` (F2a/b). Both statements unchanged, no new assumptions. For volume preservation, subtract the primitive of the velocity noise increment from the position slot of the split deterministic ODE. The resulting Hamiltonian flow has the time-dependent force evaluated at translated positions. Global Lipschitz continuity and the existing Part A Lie–Trotter Liouville theorem apply; conjugation by the split equivalence and translation preserve volume. For reversal, the reversed noise increment is exactly the difference between the forward increments at the terminal and reversed times. Reverse the shifted ODE on the closed interval; the initial state is the flipped terminal state and Gronwall gives equality on the interval. No requirement that the initial noise value be zero. No differentiating the flow, sorry, or heartbeat override.
+
+Direct Lean check passed; canonical target build passed (6716 jobs); targeted Part A dependency build passed (5842 jobs), with no edits to Part A.
+```
+'VPFPChaos.Phi_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** `Phi_cell_invariant` (Unfold.lean), with periodic equivariance.
+
+## 2026-12-23 — dot W1: killed semigroup and convex cutoff (this commit)
+
+**PROVED:** `VPFPChaos/Forward/Semigroup.lean`, `Pk_props` (F1), `exists_cutoff` (F6); exact blueprint statements, no new hypotheses. Public helper `Pk_integrand_continuous_noise` establishes continuity in the noise for continuous input and killing rate, useful in duality. The uniform spatial Lipschitz constant is `(Lψ + B*j*Lη*t) * exp((1+L)*t)`. Joint continuity uses a clamped regularised path on a compact time interval, its continuous parametric primitive, then dominated convergence on the product Wiener probability. The cutoff is the primitive of `smoothTransition ((y-δ)/δ)`, so `φ'∈[0,1]`, `φ''≥0`, `φ=0` on `y≤δ` and `y-2δ≤φ(y)≤y` for nonnegative arguments. No statement modification, approximation of the flow derivative, sorry, or heartbeat override.
+
+`Pk_props` as stated does not assert periodicity, so does not need periodicity hypotheses. The separate periodicity lemma will use periodic input and killing rate with flow equivariance in the unfolding/duality steps.
+
+Direct Lean check passed without diagnostics; canonical target build passed (6832 jobs).
+```
+'VPFPChaos.Pk_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.exists_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_integrand_continuous_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** next `Phi_measurePreserving`, `Phi_reverse` (item 6).
+
+## 2026-12-23 — dot W1: mollify the backward equation (this commit; base main d8972f1)
+
+**PROVED:** `VPFPChaos/Forward/Mollify.lean`, `VPFPChaos.mollify_backward` (F5).
+The blueprint statement and all hypotheses are unchanged. The proof works for
+every smooth nonnegative supported probability mollifier, not just a chosen
+scaled bump. The explicit constant is `3 * N * Lu * (1 + Lf)`, independent of
+the time horizon, killing rate, kernel derivative norms, and mollifier radius.
+The unused blueprint inputs are retained. No new hypotheses, sorry, or heartbeat
+override.
+
+The proof uses the entire integer lattice in the position slots, locally finite
+periodised tests (including their derivatives), the fundamental-domain identity
+for the restricted measure, and compact-support integrability in the lifted
+space. The directional estimate transfers the difference quotient to the
+Lipschitz input because the multiplier is invariant in the corresponding
+direction. No weak differentiability of U or force is used. FTC on the closed
+time interval gives the derivative and we extend the error by zero outside
+that interval. Both spatial geometries and the t=0 case are included.
+The helper infrastructure is longer than the blueprint's estimate because
+the periodisation, differentiation and unfolding are all proved explicitly.
+
+Direct Lean check succeeded; canonical target build passed (6734 jobs).
+```
+'VPFPChaos.mollify_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollify_directional_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.forceReg_periodic_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollifyConv_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.mollifyConv_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** next `Pk_props`, `exists_cutoff` (item 5). The periodicity helper
+`forceReg_periodic_update` is available for the flow/semigroup proofs.
+
+## 2026-12-23 — dot W1: time-dependent weak formulation (this commit; base main 51b4150)
+
+**PROVED:** `VPFPChaos/Forward/WeakTime.lean`, `VPFPChaos.weak_timedep`.
+The blueprint statement is unchanged, including its uniform spatial support
+and collision separation hypotheses. No additional assumptions, no sorry,
+no heartbeat override. Verify spatial periodicity of the generator and its
+vanishing near collisions; use uniform compact-domain continuity and clipped
+periodic tests to deduce joint continuity of the integrals against the
+narrowly continuous probability. Differentiate directly: a uniform Taylor
+remainder from the time derivative controls the moving-test term in little-o
+form; the frozen-test term follows from the given weak equation. FTC gives the
+same identity as the blueprint mesh proof. The degenerate T=0 case is explicit.
+
+Direct Lean check succeeded; canonical build passed (6710 jobs).
+```
+'VPFPChaos.weak_timedep' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A has checked and merged Wiener reversal (4f7f4d8). The whole-library
+setup build had progressed to 7077/7125 when the cloud execution session
+disconnected; this is not a source failure. Targeted dependencies and the
+assigned file were separately built and verified. Resume the full setup
+after the next independent proof batch.
+
+**OPEN:** next `mollify_backward` (item 4).
+
+## 2026-12-23 — dot W1: Wiener reversal (this commit; base main d28d6b6)
+
+**PROVED:** `VPFPChaos/Forward/WienerRev.lean`, `VPFPChaos.wiener_rev`.
+The given statement is unchanged. Prove that each reversed scalar process
+is Gaussian by finite linear combinations and compute covariance using
+`min(max r s,max r t)=max r s` and truncated subtraction. Equality of
+finite-dimensional distributions, independence across coordinates and
+the fact that the coordinate evaluations generate the path Borel
+sigma algebra give invariance of the one-particle measure. The finite
+product map gives the stated N-particle result, including N=0. All
+maps are measurable; no stochastic integral or new axioms.
+Direct Lean check and canonical build succeeded (6688 jobs).
+
+```
+'VPFPChaos.wiener_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Team A accepted F0 and confirmed the F3 correction in d28d6b6.
+The additional periodicity audit: `Pk_props` asserts no periodicity
+conclusion, so no hypothesis needed for its stated bounds/continuity;
+a separate periodicity lemma will require periodic η and ψ for assembly.
+`mollify_backward` already assumes periodic η and every U_r, hence ψ
+by the identity at zero. `Pk_small_off` uses only pointwise support
+and killing bounds in periodic exhaustion sets, so requires no
+periodicity of η or ψ. Recommendation: keep these three given statements;
+add the periodicity auxiliary lemma at the semigroup step.
+
+**OPEN:** next `weak_timedep` (item 3).
+
+## 2026-12-23 — dot W1: forward definitions (this commit; base main 5ee725f)
+
+**PROVED (definitions):** `VPFPChaos/Forward/Defs.lean`: `Phi`, `flipV`,
+`revNoise`, `Pk`, `genReg`, `genAdj`, `Kcl`, `Kop`.
+F0 exactly, using the existing `VPFPChaos.Dynkin.genK`, `regSol` and
+`forceReg`; no duplicate library definitions or scratch imports.
+The public namespace is `VPFPChaos`, not `Blueprint`. No change to the
+mathematical definitions or to the given statements.
+
+Lean/Mathlib v4.37.0, direct check and build succeeded (6684 jobs, no
+Mathlib rebuild). `#print axioms` for all eight:
+
+```
+'VPFPChaos.Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.flipV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.revNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.genAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kcl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Kop' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**OPEN:** item 2 `wiener_rev` is next; remaining F1–F11 not yet verified.
+
+**STATEMENT_ISSUE (F3 / future item 8, `duality`):** the statement lacks
+periodicity of the killing function `η` in the torus case. This is not
+just a missing proof input. For N=1 (zero force), r=1, choose
+`η(x,v)=1_{x_1≥1}` on the lifted configuration, `χ=1` and `ψ` the
+indicator of a velocity box of volume one with first component in
+[H,H+1]. Both test functions are periodic and meet the stated bounds.
+Choose M so that the probability of `sup_{s≤1}|c w(s)|≤M` exceeds 3/4.
+For each fixed noise, change the left initial velocity to the final
+velocity u (a translation); on that event the lifted forward position
+satisfies `X_s^1 ≥ s(H-2M)` for x in the unit cell. If H>2M+2, for at
+least half the time the killing equals one. The left side is at most
+1/4 + exp(-j/2). On the right the reversed path starts at position in
+the cell and velocity -u; on the same bounded-noise event its first
+position never exceeds 1, so the right side is at least 3/4. For large
+j these contradict the stated identity. Recommendation: add
+`hηp : IsPeriodicConfig I.geom N η` to the blueprint F3 statement
+(as already required by F4). The paper's killing is periodic, so this
+does not alter its intended argument. No given statement edited;
+continue independent items.
