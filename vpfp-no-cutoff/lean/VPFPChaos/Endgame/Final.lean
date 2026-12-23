@@ -21,13 +21,12 @@ public import VPFPChaos.Stops.Repulsion
 public import VPFPChaos.Stops.Angular
 public import VPFPChaos.Stops.FirstFinal
 public import VPFPChaos.Forward.Part
+public import VPFPChaos.Endgame.PathBound
 
-/-! # All the frozen statements of Part C, from the statement still open
+/-! # All the claims of Part C
 
-`all_frozen_of`: `VPFPMainStatement ∧ RepulsionNoExplosionPart ∧ RepulsiveIIDBoundClaim ∧ OccupationClaim`.
-Everything already proved is supplied. The remaining hypothesis is exactly the open statement:
-
-* `hpath`: `path_bound_part` (companion note). -/
+`all_frozen : VPFPMainStatement ∧ RepulsionNoExplosionPart ∧ RepulsiveIIDBoundClaim ∧ OccupationClaim`, without hypotheses:
+the main theorem and its remark for repulsion (`VPFP-rev1.tex`), and the companion note (`VPFP-occupation.tex`). -/
 
 @[expose] public section
 
@@ -74,13 +73,18 @@ theorem vpfp_main : VPFPMainStatement := by
   · exact fun I α Mα Λ hα => empirical_part_of I α Mα Λ (hiid I α Mα Λ hα)
   · exact fun I α Mα Λ hα => forward_part_of I α Mα Λ hα (hent I α Mα Λ hα)
 
-/-- **All the frozen statements of Part C**, from the open statement `hpath` (needed only for `OccupationClaim`). -/
-theorem all_frozen_of
-    (hpath : ∀ (I : Interaction) (α Mα Λ : ℝ), 0 < α → PathBoundStatement I α Mα Λ) :
-    VPFPMainStatement ∧ RepulsionNoExplosionPart ∧ RepulsiveIIDBoundClaim ∧ OccupationClaim := by
-  refine ⟨vpfp_main, Stops.repulsion_no_explosion, repulsive_iid_bound, occupation_claim_of hpath ?_ ?_⟩
+/-- **The claims of the companion note** (`VPFP-occupation.tex`). -/
+theorem occupation_claim : OccupationClaim := by
+  have hpath : ∀ (I : Interaction) (α Mα Λ : ℝ), 0 < α → PathBoundStatement I α Mα Λ :=
+    fun I α Mα Λ hα => path_bound_part I angular_holds occStar_holds α Mα Λ hα
+  refine occupation_claim_of hpath ?_ ?_
   · exact fun I α Mα Λ hα => occupation_part_of (stop_exists_all I α Mα Λ hα)
       (occ_pair_of (fun T c hc => occ_shell occStar_holds T c hc))
   · exact fun I α Mα Λ hα => entropy_range_part_of I α Mα Λ (hpath I α Mα Λ hα)
+
+/-- **All the claims of Part C** (the theorem of `Challenge.lean`). -/
+theorem all_frozen :
+    VPFPMainStatement ∧ RepulsionNoExplosionPart ∧ RepulsiveIIDBoundClaim ∧ OccupationClaim :=
+  ⟨vpfp_main, Stops.repulsion_no_explosion, repulsive_iid_bound, occupation_claim⟩
 
 end VPFPChaos.Endgame
