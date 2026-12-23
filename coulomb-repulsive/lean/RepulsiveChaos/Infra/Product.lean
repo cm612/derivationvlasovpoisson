@@ -1,6 +1,7 @@
 module
 
 public import RepulsiveChaos.Setting.Basic
+public import RepulsiveChaos.Infra.Product.P1
 public import CoulombCutoff.Infra.Probability.Undecouple
 
 @[expose] public section
@@ -30,7 +31,7 @@ theorem disjoint_tuple_test {α : Type u} [MeasurableSpace α] (μ : Measure α)
       ∀ J : ℝ, 0 ≤ J →
         (∀ i, (∑ a ∈ Finset.univ.filter (fun a => i ∈ support a), w a * T a Z) ≤ J) →
         (∑ a, w a * T a Z) ≤ 2 * Real.exp 1 * m + 2 * (n : ℝ) * d * J := by
-  sorry
+  exact disjoint_tuple_test_proof μ hd hn support hcard T hTm hT0 hint hdep
 
 /-- P2: measurable retained list with bounds for rows from *all* centres.
     The threshold may depend on confidence and fixed logarithmic powers, not on N or kernel. -/
