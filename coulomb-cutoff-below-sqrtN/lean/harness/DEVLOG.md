@@ -435,3 +435,12 @@ To prove both at once, the section 4 chain (`Long/S4Pair`) is now stated for an 
 
 The proof of `int_R_small` is in `S4Pair/ShortAverageProof.lean` (it needs modules which import
 `ShortAverage.lean`); its statement is unchanged.
+
+### 2026-12-23 — `Solution.lean` written; correction of the release record (orchestrator)
+
+Part A was recorded as released, but `Challenge.lean` was still the draft of 2026-12-16 and nothing in the repository
+proved it: `Solution.lean` did not exist, although the harness asks for it. The library theorem
+`shortMainStatement_holds` was complete and is unaffected. `Solution.lean` now proves the statement of `Challenge.lean`,
+unchanged; `scripts/check-solution-text.py` compares the texts, and `scripts/audit-rev4.sh` runs it and checks the axioms.
+The long manuscript has no Challenge statement of its own. `scripts/audit.sh`, `check-challenge-text.py` and
+`verify-comparator.sh` come from the reference project and are not adapted to this one: Comparator has not been run.

@@ -14,6 +14,10 @@ the remarks and the sharpness results of the long manuscript are in
 [`Long/S1Intro`](CoulombCutoff/Long/S1Intro) and [`Long/S6Visits`](CoulombCutoff/Long/S6Visits), and
 [`Long/NonVacuity.lean`](CoulombCutoff/Long/NonVacuity.lean) proves that their hypotheses can be satisfied.
 
+[`Challenge.lean`](Challenge.lean) states the short main result with Mathlib's notions and sixteen definitions, without
+importing the library; it ends with a deliberate `sorry`. [`Solution.lean`](Solution.lean) proves that same statement
+(`scripts/check-solution-text.py` compares the two texts). So one file is enough to see what is claimed.
+
 Both manuscripts are formalised without `sorry`, and the audited theorems depend only on Lean's
 three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Where a Lean statement differs
 from the text, its docstring says how; the decisions are in [`harness/DECISIONS.md`](harness/DECISIONS.md).
