@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-23 — `cecb5f0d` — X3 proximal symmetry
+
+- **PROVED**, `ProxSymmetry.lean`: `prox_fderiv_symmetric`, audit `[propext, Classical.choice, Quot.sound]`. The proximal map is the gradient of the scalar function obtained by maximizing the affine score minus the convex energy and its quadratic penalty. Testing the optimizers at both data points gives a derivative remainder bounded by `‖u‖²`. Symmetry is then the general second-derivative symmetry theorem, so no line-integration around a parallelogram is needed.
+- This is an auxiliary step toward the exact X3 subgradient expansion; that statement is still open.
+
 ## 2026-12-23 — Part D resumed: X2 and the first X3 lemmas
 
 - **PROVED** `e2ed62ca` (`SlopeLimit.lean`), `30f2ee2d` (`NormalizedCompact.lean`), `c009ca94` (`AtomicLaw.lean`), and `077bd69e` (`DensitySupport.lean`): the closed-ball density-support estimate and the slope-image upper limit. Finite measurable approximations of the identity give the atomic laws; local uniform compactness and the closed support graph pass the mass bound to the limit.
@@ -54,7 +59,7 @@
 - Next: `inner_bound`, `bias_bound`, then E4–E6 in order.
 
 ## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
- 
+
 - **PROVED** at `2293c98c`: `Endgame.shell_crossing_interval`, the continuous-radius crossing from 2b to b. Axiom audit: `[propext, Classical.choice, Quot.sound]`. The subsequent pathwise cost can use the Lipschitz bound on the distance to the period lattice rather than differentiating that distance.
 
 
