@@ -83,7 +83,7 @@ variable {I : Interaction} {T : ℝ≥0} {fIn : Phase → ℝ} {h : ℝ → Phas
 
 /-- Local `L¹` convergence plus equal unit masses give global `L¹` convergence at `t → 0`. -/
 theorem trace_L1 {α Mα Λ : ℝ} (hfI : IsInitialDensity I.geom α Mα Λ fIn)
-    (hS : IsSmoothProbSolution I T fIn h) :
+    (hS : IsSmoothProbSolution I T fIn h) (hT : 0 < T) :
     Tendsto (fun t => ∫⁻ z in I.geom.domain, ENNReal.ofReal |h t z - fIn z|) (𝓝[>] 0) (𝓝 0) := by
   sorry
 
@@ -249,7 +249,7 @@ theorem mR_continuousOn (hS : IsSmoothProbSolution I T fIn h) (Λ R : ℝ) :
 /-- The initial value of `m_R` (L318: "uniformly bounded initial values"): `m_R(t) → ∫ min(R^{10}, |v|^{10}) f_in` as
 `t → 0`, by `trace_L1` and `f_in ≤ Λ` (so `f_in ∧ Λ = f_in`). -/
 theorem mR_initial {α Mα Λ : ℝ} (hfI : IsInitialDensity I.geom α Mα Λ fIn)
-    (hS : IsSmoothProbSolution I T fIn h) (R : ℝ) :
+    (hS : IsSmoothProbSolution I T fIn h) (hT : 0 < T) (R : ℝ) :
     Tendsto (mR I.geom Λ R h) (𝓝[>] 0)
       (𝓝 (∫ z in I.geom.domain, min (R ^ 10) (‖z.2‖ ^ 10) * fIn z)) := by
   sorry

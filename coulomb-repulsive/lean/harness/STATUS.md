@@ -28,3 +28,4 @@
 | D8 (part) | translation of tests, exchange of integrals for the smeared action | `Stress/Pressure/Translate.lean` | PROVED (dot P), standard axioms |
 | A02 | `characteristic_visit`: time spent close together by two reference paths | `Likelihood/{VisitProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | A05 (part) | regularity of flow and score, rows of the middle kernel | `Likelihood/Outer/{Regularity,MiddleKernel}.lean` | PROVED (dot W1), standard axioms |
+| X4, X5 (part) | `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` | `Infra/Convex/FiniteDim.lean` | PROVED (dot P), standard axioms; to be connected with `Infra/Convex.lean` |
