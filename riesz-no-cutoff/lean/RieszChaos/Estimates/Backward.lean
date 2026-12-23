@@ -57,14 +57,6 @@ theorem exists_regularisedBackwardData {α T : ℝ} {f : ℝ → Phase → ℝ}
     Nonempty (RegularisedBackwardData α T f χ R) := by
   sorry
 
-/-- The regularised backward data chosen from
-`exists_regularisedBackwardData`. -/
-noncomputable def chosenRegularisedBackwardData {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
-    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
-    RegularisedBackwardData α T f χ R :=
-  Classical.choice (exists_regularisedBackwardData hα hbase hχ hR)
-
 /-! ## Kernel composition and pairing -/
 
 /-- Composition of two real integral kernels with respect to `μ`. -/
@@ -153,9 +145,8 @@ theorem backward_terminal {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- The backward operator equation of `lem:backward` (TeX 507–510). -/
 theorem lemma_backward_operator {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
-    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
-    let D : RegularisedBackwardData α T f χ R :=
-      chosenRegularisedBackwardData hα hbase hχ hR
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
+    (D : RegularisedBackwardData α T f χ R) :
     ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
       backwardOperatorDerivative D s t =
         -b_s D.TR s + (D.TR s)† ∘L P_R D.UR s t + P_R D.UR s t ∘L D.TR s := by
@@ -195,9 +186,8 @@ def BackwardQuadraticIntegrable {α T : ℝ} {f : ℝ → Phase → ℝ}
 (TeX 507–510, 523–537). -/
 theorem lemma_backward_traceLog {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
-    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
-    let D : RegularisedBackwardData α T f χ R :=
-      chosenRegularisedBackwardData hα hbase hχ hR
+    {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
+    (D : RegularisedBackwardData α T f χ R) :
     (∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
       BackwardPairingIntegrable D s t ∧ BackwardTruePairingIntegrable D s t ∧
         BackwardQuadraticIntegrable D s t) ∧
@@ -238,10 +228,8 @@ theorem lemma_backward_error {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (hS : ∀ N, IsRieszParticleFlow α (S N)) :
-    let hα : IsRieszExponent α := ⟨hα1, hα2.trans_lt (by norm_num)⟩
-    let D : RegularisedBackwardData α T f χ R :=
-      chosenRegularisedBackwardData hα hbase hχ hR
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : RegularisedBackwardData α T f χ R) :
     Tendsto (fun N : ℕ => backwardErrorSupremum D (S N)) atTop (𝓝 0) := by
   sorry
 
@@ -253,10 +241,8 @@ theorem lemma_backward {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     (S : (N : ℕ) → ℝ → Config N → Config N)
-    (hS : ∀ N, IsRieszParticleFlow α (S N)) :
-    let hα : IsRieszExponent α := ⟨hα1, hα2.trans_lt (by norm_num)⟩
-    let D : RegularisedBackwardData α T f χ R :=
-      chosenRegularisedBackwardData hα hbase hχ hR
+    (hS : ∀ N, IsRieszParticleFlow α (S N))
+    (D : RegularisedBackwardData α T f χ R) :
     (∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
       backwardOperatorDerivative D s t =
         -b_s D.TR s + (D.TR s)† ∘L P_R D.UR s t + P_R D.UR s t ∘L D.TR s) ∧
@@ -274,11 +260,9 @@ theorem lemma_backward {α T : ℝ} {f : ℝ → Phase → ℝ}
     (∀ N s t Z, BackwardParticleIdentity D (S N) s t Z) ∧
     Tendsto (fun N : ℕ => backwardErrorSupremum D (S N)) atTop (𝓝 0) := by
   let hα : IsRieszExponent α := ⟨hα1, hα2.trans_lt (by norm_num)⟩
-  let D : RegularisedBackwardData α T f χ R :=
-    chosenRegularisedBackwardData hα hbase hχ hR
-  refine ⟨lemma_backward_operator hα hbase hχ hR, ?_,
-    lemma_backward_traceLog hα hbase hχ hR, ?_,
-    lemma_backward_error hα1 hα2 hbase hχ hR S hS⟩
+  refine ⟨lemma_backward_operator hα hbase hχ hR D, ?_,
+    lemma_backward_traceLog hα hbase hχ hR D, ?_,
+    lemma_backward_error hα1 hα2 hbase hχ hR S hS D⟩
   · intro t ht
     exact backward_terminal D ht
   · intro N s t Z

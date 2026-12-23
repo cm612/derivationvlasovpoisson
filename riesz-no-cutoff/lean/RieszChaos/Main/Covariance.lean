@@ -106,16 +106,6 @@ theorem exists_countableCentredBasis {α T : ℝ} {f : ℝ → Phase → ℝ}
     Nonempty (CountableCentredBasis (vlasovMeasure f 0)) := by
   sorry
 
-/-- The chosen countable orthonormal basis of `L²₀(f_0)` under `eq:base`
-(TeX 132–138). -/
-noncomputable def chosenCentredBasis {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) :
-    letI : IsFiniteMeasure (vlasovMeasure f 0) := by
-      let _ := isProbabilityMeasure_vlasovMeasure_zero hbase
-      infer_instance
-    CountableCentredBasis (vlasovMeasure f 0) :=
-  Classical.choice (exists_countableCentredBasis hbase)
-
 /-- Positivity of `I + (k/N)(Sigma_t - I)` for `k ≤ N` (TeX 146–151 and
 184–194).  This is the covariance well-formedness proof for the Gaussian
 expression in `eq:TV`. -/
@@ -180,14 +170,14 @@ noncomputable def covarianceDistance {X : Type u} [MeasurableSpace X]
 /-- The absolute difference in `eq:TV` between the particle-marginal TV
 distance and the Gaussian covariance-shift distance (TeX 146–151). -/
 noncomputable def mainTVError {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f)
+    (D : LinearisedData α T f)
+    (B : @CountableCentredBasis _ _ (vlasovMeasure f 0) D.finiteMeasure)
     {N : ℕ} (S : ℝ → Config N → Config N)
     (t : ℝ) (ht : t ∈ profileTimeInterval T) (k : ℕ) (hk : k ≤ N) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure; ℝ := by
   letI := D.finiteMeasure
   exact |tvDistPaper (marginalLaw S (f 0) t k hk) (productLaw f t k) -
-    covarianceDistance (chosenCentredBasis hbase)
-      (centredCovariance D k hk t ht)
+    covarianceDistance B (centredCovariance D k hk t ht)
       (isCovarianceOperator_scaledSigma D k hk t ht)|
 
 end RieszChaos
