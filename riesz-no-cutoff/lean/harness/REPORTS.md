@@ -166,7 +166,7 @@ GATE 1 READY da0d50e2d6cfc0b3ae11d77e6c07521b9d6b7303
 ### B05–B09 review
 
 - done — The residuals, `ℝ≥0∞` suprema and integrability conditions were checked in the review; the scale formulas and backward operator equation require no algebraic correction.
-- open — B09.1: replace `PredictionData`/`Classical.choice` by the explicit `Q_l` curl, independent characteristics, explicit integral update, recursive background updates and tested-particle updates; prove initial value, measurability and omission.
+- open — B09.1: replace `PredictionData`/`Classical.choice` by the explicit `Q_l` curl, independent characteristics, explicit integral update, recursive background updates and tested-particle updates; prove initial value, measurability and omission. Independent audit also proved that the current `PredictionData` is contradictory at `N=1` (`left_omission` forces two distinct initial configurations to coincide), and that no family with `r>0` can be defined at `N=0`; both Lean probes elaborated successfully.
 - open — B09.2: state `lemma_sign` with an `n₀` threshold and all `n ≥ n₀`; document that applications of the switch estimate must first cut off velocities.
 - open — B08.1: add `sc.d ≤ 2 - α` to `lemma_mid`.
 - open — B08.2: make the scale parameter range over a compact shell-exponent interval, with one uniform margin and constants, and `σ`, `C_η`, `N₀` independent of that parameter.
@@ -207,9 +207,16 @@ Each row covers every current file containing `sorry` (53 nodes in total). “Op
 - open — `Estimates/Schatten` (1): accepted statement except universal `D`; the underlying propagator existence node is in `Setting/Linearised`.
 - open — `Estimates/Backward` (4): backward data existence and all three analytic nodes require the concrete `Pkernel` regularity and universal data quantification.
 - open — `Estimates/Mid` (2): explicit scale-table arithmetic and `lemma_mid` require the exponent bound and compact-shell-uniform formulation.
-- open — `Estimates/Sign` (2): explicit prediction construction and the `n≥n₀` sign estimate; the current chosen-data statement is not accepted.
+- open — `Estimates/Sign` (2): explicit prediction construction and the `n≥n₀` sign estimate; the current chosen-data statement is not accepted. Independently verified additional defects: `PredictionData` is contradictory at `N=1`, and a block family with `r>0` is uninhabited at `N=0`.
 - open — `Variants/ZeroDensity` (9): all B11 corrections above; the accepted pieces are only `FlatProfile`, likelihood separation and `velocityScore`.
 - done — `Estimates/LimitsRemark` (0): both B10 proofs are accepted and use standard axioms only.
 
 No new statement batch will be submitted before the open review corrections are addressed and this checklist is pushed.
 - done — `ORDERS.md` was read from the beginning after merging `main`, and every numbered order has been answered above with `done` plus a commit or `open`; the completed checklist is recorded in `a55b5d5221ad18373399943f21995239667922e1`.
+
+### Independent DeepSeek audit addendum
+
+- The two-member audit `smy0ehgst` was instructed to perform read-only compliance and constructive checks, with no production edits and no B12 work.
+- `m2` exhausted its step budget without a solution; it was not stopped by the coordinator. Its `probe_sign.lean` was checked locally with `lake env lean ../../.ultramath/smy0ehgst/m2/probe_sign.lean` and elaborated: there is no `SignBlock 0` or `SignBlock 1`, and no `(N : ℕ) → Fin r → SignBlock N` family for `r>0`.
+- `m1`'s `check_sign.lean` was checked locally with `lake env lean ../../.ultramath/smy0ehgst/m1/check_sign.lean` and elaborated: `PredictionData.initial` and `left_omission` imply `False` at `N=1`. This independently confirms that the B09 data structure and all-`N` block quantification require correction, beyond the review's explicit-recursion order.
+- done — The additional B09 findings are incorporated above; they remain `open` for correction. The second audit direction is still running and no audit submission has been accepted.
