@@ -10,6 +10,7 @@ public import VPFPChaos.Hierarchy.Comparison
 public import VPFPChaos.Hierarchy.Defs
 public import VPFPChaos.Hierarchy.EnergyMollId
 public import VPFPChaos.Hierarchy.EnergyStatic
+public import VPFPChaos.Hierarchy.Exchange
 public import VPFPChaos.Hierarchy.Flux
 public import VPFPChaos.Hierarchy.FluxGeom
 public import VPFPChaos.Hierarchy.FluxKernel
