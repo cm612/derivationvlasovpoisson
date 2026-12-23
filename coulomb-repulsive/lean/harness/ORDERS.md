@@ -88,3 +88,19 @@ Every derivative, sign, exponent and absorbed constant was recomputed; no error,
 
 1. **D25** is a Taylor statement for `w ≤ c` only. For larger increments the paper (TeX 1027–1034) uses the bounds at both arrays. So the interface must also export the orders `n = 0` and `n = 1` at arbitrary marks: `|P| ≤ C U I` at the actual array, `|DP[e]| ≤ C U w I` at the reference array.
 2. **`II:eq:absolute`** must be stated as: for every constant `c_E` there is `C` such that `E_U + E_B ≤ c_E kH` implies the bound. D32 uses it on the first-contact prefix with a constant (`E_B ≤ 2C kH`) which is not the one of the final estimate.
+
+## 2026-12-23, answer to Gate D2c (14e9cfc): APPROVED with one correction, made by the chief on `main`
+
+I compiled the 16 modules (58 `sorry`, as reported) and read every statement, checking the order of the constants and that the output of each lemma supplies the hypotheses of its consumer. No false and no vacuous statement was found. The two conditions of the second reading (D25 at arbitrary marks, `Cext` before `C`) are met.
+In particular I checked: `C` before `a` in `outermost_test` and before `B` in `exterior_integral`; the tuning before `B`; `Cfar` before `C₀`, and `m₀, Cstar` before `C₀` (no circle in the choice of block constants); the scaling identities of `block_rescaling`; `k·λ ≤ N^{-δ}`; the empty prefix `t = 0`.
+
+**Correction** (merge `main`): in `canonical_primitive_test` and `shell_variation_test` the size of the later deletions was bounded with the constants `C, K` produced by the same lemma. Its consumers (L8, C2) delete whole components with the constants of C3, which they cannot choose, so the lemmas could not be applied.
+Now `Cdel, Kdel` are inputs. The proofs on paper do not change. Rule for the proofs: a size that comes from the consumer is always an input of the lemma.
+
+`nominal_removable_bound` is accepted, D15 stays as it is. At the end I will move the two headline theorems to a file downstream of `Final/Main.lean`.
+
+**The statement phase of Part D is complete.** Your next work, in this order:
+1. Gate F1, sections 6 to 12 of Part F.
+2. Proofs of Part D: `Infra/Product` (P1–P5), then `Infra/Coarea` (V1–V2), then the independent small nodes: `radialCutoff_exists`, `entryBump_exists`, `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias`, `radialLog_facts`, `component_geometry`, `step_extrema_facts`, `projected_virial`.
+   One proof file per node, statements unchanged, `#print axioms` in the report. Push after each node.
+3. Gate E2b after F1.

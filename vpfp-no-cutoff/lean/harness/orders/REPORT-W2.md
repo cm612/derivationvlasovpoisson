@@ -1,5 +1,23 @@
 # dot W2 report
 
+## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
+ 
+- **PROVED** at `2293c98c`: `Endgame.shell_crossing_interval`, the continuous-radius crossing from 2b to b. Axiom audit: `[propext, Classical.choice, Quot.sound]`. The subsequent pathwise cost can use the Lipschitz bound on the distance to the period lattice rather than differentiating that distance.
+
+
+- **PROVED**, `Endgame/Close.lean`: `Endgame.initial_pair_close` with
+  the given `CompSetting` statement and explicit parameters. Its raw
+  product-law helper is `Stops.initial_phase_pair_probability` in
+  `Stops/Initial.lean`. Both axiom audits:
+  `[propext, Classical.choice, Quot.sound]`.
+- The law `S.P` is projected to the untransformed i.i.d. initial points
+  using `toSp_measurePreserving`. The estimate uses the L2 spatial
+  marginal proved for the initial discard, with no cutoff at (s=1/2\)
+  needed in the raw bound.
+- Next: `pair_reach_bound`, then the deterministic count and
+  `labels_bound` in group E3.
+
+
 ## 2026-12-23 — `c6a5378a` — priority returned to Part C
 
 - **PROVED**, `Endgame/Likelihood.lean`: `likelihood_transfer`,

@@ -108,3 +108,11 @@
 | STOPS A (part) | `hier_stopped_ineq` (corrected left side: integral over `{0 < ζ_1}`) | `Stops/HierStopped.lean` | PROVED, standard axioms |
 | ENDGAME E0 | sample space, stop constants, `IsGoodStop`, `CompSetting` and its definitions; `toSp_measurePreserving`, `IsGoodStop.mono` (field `dynkin` for all horizons) | `Endgame/Setting.lean` | PROVED, standard axioms |
 | ENDGAME E4 (part) | `likelihood_transfer`, for a general law with entropy at most `E`; the form for `CompSetting` follows with `comp_entropy_time` | `Endgame/Likelihood.lean` | PROVED, standard axioms |
+| STOPS A (part) | `hit_sign` | `Stops/HitSign.lean` | PROVED, standard axioms |
+| ENDGAME E3 (part) | `initial_pair_close` | `Endgame/Close.lean` | PROVED, standard axioms |
+| STOPS X1 | `exit_V` (velocity exits), with the common mesh reduction | `Stops/{ExitMass,ExitV}.lean` | PROVED, standard axioms |
+| STOPS A5 | `exit_R_repulsive` | `Stops/ExitRepulsive.lean` | PROVED (dot W1), standard axioms |
+| STOPS T1 | `exit_total_of`: total exit probability from `exit_V`, `exit_Q`, `exit_M`, `exit_R_attractive` | `Stops/Total.lean` | PROVED (dot W1), standard axioms; open inputs: `exit_Q`, `exit_M`, `exit_R_attractive` |
+| LIMIT `dual_duhamel` | in progress | `Limit/DualDuhamel.lean` | **OPEN** (one `sorry`); not in the root module |
+| LIMIT `equation_part`, `prob_solution_is_B`; ENDGAME E1 `solution_data` | written | `Limit/{EquationPart,ProbIsB}.lean`, `Endgame/{SolutionUniform,SolutionData}.lean` | proofs complete **except** for the open input `dual_duhamel`; not in the root module |
+| LIMIT mesh argument | `fubini_interval_bounded`, `mesh_limit` (generic inputs of `dual_duhamel`) | `Limit/MeshLemma.lean` | PROVED, standard axioms, in the root module |

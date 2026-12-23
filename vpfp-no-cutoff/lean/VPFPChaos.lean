@@ -1,6 +1,7 @@
 module
 
 public import VPFPChaos.Endgame.Arith
+public import VPFPChaos.Endgame.Close
 public import VPFPChaos.Endgame.Columns
 public import VPFPChaos.Endgame.DefsForce
 public import VPFPChaos.Endgame.IidQ
@@ -122,6 +123,7 @@ public import VPFPChaos.Limit.LinSol
 public import VPFPChaos.Limit.Linear
 public import VPFPChaos.Limit.LipBound
 public import VPFPChaos.Limit.Marginals
+public import VPFPChaos.Limit.MeshLemma
 public import VPFPChaos.Limit.Minkowski
 public import VPFPChaos.Limit.Nonlinear
 public import VPFPChaos.Limit.Norms
@@ -155,8 +157,12 @@ public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
+public import VPFPChaos.Stops.ExitMass
+public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
+public import VPFPChaos.Stops.ExitV
 public import VPFPChaos.Stops.HierStopped
+public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial
 public import VPFPChaos.Stops.Lifetime
 public import VPFPChaos.Stops.Mesh
@@ -165,4 +171,5 @@ public import VPFPChaos.Stops.Reductions
 public import VPFPChaos.Stops.Relabel
 public import VPFPChaos.Stops.RelabelAlg
 public import VPFPChaos.Stops.Repulsion
+public import VPFPChaos.Stops.Total
 public import VPFPChaos.Stops.TotalStatement

@@ -823,3 +823,71 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 5	inner	739/1000	maximum shell Gram mean	<=	0	yes: maximum shell, Gram mean
 5	inner	739/1000	maximum shell quadratic mean	<=	465557/1000000	yes: maximum shell, quadratic mean
 5	inner	739/1000	maximum noncentral boundary quadratic	<	300703/1000000	yes: maximum shell, noncentral quadratic
+6	inner	7/10	eps<rho	<	134249/1000000	yes: fine residual
+6	inner	7/10	rho<R	<	7979/125000	yes: fine spacing
+6	inner	7/10	q/eps<tau	<	99903/500000	yes: jitter cap
+6	inner	7/10	candidate degree f	<	3251/31250	yes: candidate mean
+6	inner	7/10	J*<tau	<	461719/1000000	not identified
+6	inner	7/10	pτ grows	<	121/1000000	yes: averaging confidence
+6	inner	7/10	R<Y	<	186919/1000000	yes: spatial floor
+6	inner	7/10	Y<Yv	<	17/500	yes: spatial ceiling
+6	inner	7/10	Yv<hUv	<	253/25000	yes: velocity coverage
+6	inner	7/10	tau R<Uv	<	592113/1000000	yes: conditional drift
+6	inner	7/10	Uv<1	<	1/100	yes: velocity flat
+6	inner	7/10	N^4zeta τ²	<	2504849/12500000	yes: fourth guard
+6	inner	7/10	N^16zeta τ²g³	<	1529549/3125000	not identified
+6	inner	7/10	N^3zeta τ²Y<R	<	673447/50000000	yes: small velocity regular
+6	inner	7/10	N^3zeta τ²Yv Uv³<R	<	473447/50000000	yes: small velocity slow
+6	inner	7/10	weighted bad triple A N16zeta τ²g³<pτ	<	1944021/12500000	not identified
+6	inner	7/10	weighted lost pJ<pτ	<	461719/1000000	not identified
+6	inner	7/10	guard offset	<	10019397/50000000	yes: small velocity offset
+6	inner	7/10	guard mean q	<	34923447/50000000	yes: small velocity mean
+6	inner	7/10	guard random	<	2455361/25000000	yes: small velocity random
+6	inner	7/10	guard fixed	<	1807697/50000000	yes: small velocity fixed
+6	inner	7/10	guard projected	<	8647997/50000000	yes: small velocity projected
+6	inner	7/10	tauYv<Uv	<	185597/500000	not identified
+6	inner	7/10	RN^-3zeta/τ<b	<	15586253/50000000	not identified
+6	inner	7/10	Nτρ*(ρ/R)^8<pτ	<	88361/500000	yes: jitter smooth
+6	inner	7/10	Nτρ R/b<pτ	<	15597/200000	yes: jitter velocity
+6	inner	7/10	pJ*(ρ/R)^8<pτ	<	7779/8000	not identified
+6	inner	7/10	pJ R/b<pτ	<	436819/500000	not identified
+6	inner	7/10	pJ*q/ρ<τ	<	795653/1000000	yes: jitter variance loss
+6	inner	7/10	sqrt(pτ)<pτ	<	121/2000000	not identified
+6	inner	7/10	v S weighted A part<pτ²	<	5323/50000	yes: jitter swap
+6	inner	7/10	v S pJ part<pτ²	<	597693/1000000	not identified
+6	inner	7/10	depth interval left bound<right bound	<	5323/50000	not identified
+6	inner	7/10	tiny speed threshold fine	<	13033/500000	yes: slow threshold fine
+6	inner	739/1000	eps<rho	<	173249/1000000	yes: fine residual
+6	inner	739/1000	rho<R	<	7979/125000	yes: fine spacing
+6	inner	739/1000	q/eps<tau	<	80403/500000	yes: jitter cap
+6	inner	739/1000	candidate degree f	<	3251/31250	yes: candidate mean
+6	inner	739/1000	J*<tau	<	461719/1000000	not identified
+6	inner	739/1000	pτ grows	<	121/1000000	yes: averaging confidence
+6	inner	739/1000	R<Y	<	186919/1000000	yes: spatial floor
+6	inner	739/1000	Y<Yv	<	17/500	yes: spatial ceiling
+6	inner	739/1000	Yv<hUv	<	253/25000	yes: velocity coverage
+6	inner	739/1000	tau R<Uv	<	592113/1000000	yes: conditional drift
+6	inner	739/1000	Uv<1	<	1/100	yes: velocity flat
+6	inner	739/1000	N^4zeta τ²	<	2504849/12500000	yes: fourth guard
+6	inner	739/1000	N^16zeta τ²g³	<	1529549/3125000	not identified
+6	inner	739/1000	N^3zeta τ²Y<R	<	673447/50000000	yes: small velocity regular
+6	inner	739/1000	N^3zeta τ²Yv Uv³<R	<	473447/50000000	yes: small velocity slow
+6	inner	739/1000	weighted bad triple A N16zeta τ²g³<pτ	<	1944021/12500000	not identified
+6	inner	739/1000	weighted lost pJ<pτ	<	461719/1000000	not identified
+6	inner	739/1000	guard offset	<	10019397/50000000	yes: small velocity offset
+6	inner	739/1000	guard mean q	<	34923447/50000000	yes: small velocity mean
+6	inner	739/1000	guard random	<	2455361/25000000	yes: small velocity random
+6	inner	739/1000	guard fixed	<	1807697/50000000	yes: small velocity fixed
+6	inner	739/1000	guard projected	<	8647997/50000000	yes: small velocity projected
+6	inner	739/1000	tauYv<Uv	<	185597/500000	not identified
+6	inner	739/1000	RN^-3zeta/τ<b	<	15586253/50000000	not identified
+6	inner	739/1000	Nτρ*(ρ/R)^8<pτ	<	88361/500000	yes: jitter smooth
+6	inner	739/1000	Nτρ R/b<pτ	<	15597/200000	yes: jitter velocity
+6	inner	739/1000	pJ*(ρ/R)^8<pτ	<	7779/8000	not identified
+6	inner	739/1000	pJ R/b<pτ	<	436819/500000	not identified
+6	inner	739/1000	pJ*q/ρ<τ	<	795653/1000000	yes: jitter variance loss
+6	inner	739/1000	sqrt(pτ)<pτ	<	121/2000000	not identified
+6	inner	739/1000	v S weighted A part<pτ²	<	3373/50000	yes: jitter swap
+6	inner	739/1000	v S pJ part<pτ²	<	558693/1000000	not identified
+6	inner	739/1000	depth interval left bound<right bound	<	3373/50000	not identified
+6	inner	739/1000	tiny speed threshold fine	<	13033/500000	yes: slow threshold fine

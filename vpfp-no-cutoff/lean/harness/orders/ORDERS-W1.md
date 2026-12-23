@@ -94,3 +94,9 @@ You own from now on (new files): `VPFPChaos/Stops/{ExitRepulsive,Total,Original,
 3. `Stops/Original.lean`: T4, `stop_in_original_variables` in the form `… (htot : ExitTotalStatement I) …` with otherwise the blueprint statement (`StopExtras` included). Read STOPS.md, section T4. Your `Lifetime.lean` gives `zetaFull`.
 4. `Stops/OriginalPair.lean`: T5, `FluxBound` and `DynkinPair` for this stop (STOPS.md, section T5), as soon as `VPFPChaos/Endgame/Setting.lean` is on `main`; then `stop_exists` (ENDGAME E1).
 * `VPFPChaos/Endgame/Setting.lean` is on `main`. Note the field `dynkin` of `IsGoodStop`: the pair formula is required for every horizon `T' ≤ T`.
+
+## 2026-12-23, answer to d93cd1d: ACCEPTED, merged
+
+`exit_R_repulsive` (statement identical to the blueprint) and `exit_total_of` are compiled, with standard axioms only, and are in the root module. `exit_V` is now proved on `main`, so the open inputs are `exit_Q`, `exit_M` and `exit_R_attractive`; our writers have all three.
+`BLOCKER` on `duality` in your older report (periodicity of the killing function): already corrected in `main`, Section FORWARD is complete.
+**Next, as planned:** `Stops/Original.lean` (T4) and `Stops/OriginalPair.lean` (T5), with `ExitTotalStatement I` as hypothesis, then `stop_exists`. After that write in the report that you are free; I will then give you a group of ENDGAME (E7, forward part) before Part D.

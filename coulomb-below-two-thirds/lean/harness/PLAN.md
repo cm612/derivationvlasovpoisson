@@ -123,3 +123,25 @@ Only middle force K^mid=χ_R Ktilde_ρ; all physical step errors/impulses still 
 | F-LG17 | 5245–5332 | separate endpoint exceptional sets, deterministic largest-edge inequalities and product cutoff trapezoid decomposition; conclude I:end | LG13–16 | NEW 1200 |
 
 Critical path LG2→LG4→LG5→LG6/7; independent LG8→LG9→LG10/11→LG12. LG13 noncentral, LG14–17 central. Need independently check conditional law of backward impulse matrix and signs when evaluating at z, not assume two actual arrays independent. For one impulse defect, k is fixed in conditioned class and j fresh; if j=k handle diagonal separately. The central error requires the two-endpoint algebra with cutoffs, not a third-order Taylor estimate for the whole displacement on one array.
+
+## Section 6 — centred fine predictor (L5333–5901)
+Entirely new compared to Part D. Distinguish D=fine force difference, D_spacing=N^-1/3; R=R_f, not averaging τ; local b=N^-0.09, not group radius. The lemma tests independent launch marks augmented by independent coarse offsets, not actual interacting paths. Each selected pair uses all sources except itself. A matching is chosen on coarse marks only. Restoring offsets has three layers: frozen independent signed integrals; full coupled absolute product bound via near-identity joint Jacobian at pair-dependent times; nested partitions restored using signed conditional Bernstein and a last positive-product bound.
+
+| ID | Lines | node | deps | reuse / size |
+|---|---|---|---|---|
+| F-FP1 | 5333–5370 | exact smooth odd radial regularisation matching first 8 spatial moments of physical core difference, invert ordered moment matrix; force cap and auxiliary rho comparison | S1,S3 | NEW 650 |
+| F-FP2 | 5371–5387 | predictor y_i^(j) actual reference acceleration excluding assigned partner, all sources and time weights, local scale conventions | S2,FP1 | NEW 150 |
+| F-FP3 | 5388–5410 | independent jitter offsets; exact conditional densities/bayes; derive bounded spatial log derivative from velocity score at later time by invert short flow block; pointwise hatted density ratio | S2,P3 | NEW 900 |
+| F-FP4 | 5411–5451 new:predlemma | coarse candidate graph including slow edges for removal; weights J_ij ≤J*, any truncated deterministic horizon; exact fine predictor targets and conditional selection | FP2,FP3 | NEW 350 |
+| F-FP5 | 5452–5486 | weighted tree count unbounded absolute speeds (factor factorial degree, Pruefer sum), large connected components O(p), bounded matchings chosen deterministically | FP3,P1 | NEW 950 |
+| F-FP6 | 5487–5562 | near velocity multiplier Ψ, two radius/speed marks, B,C row moments (1,2,4) over independent hatted marks; full unbounded speed sums | FP3,P3 | NEW 1100 |
+| F-FP7 | 5563–5625 new:sumJ,sumB,sumC | symmetric truncated row omission and reverse restoration; matching-weighted pair/triple/quadruple expectations and uniform incidence; drop c cap, derivative/B_i/C_i bounds | FP5,FP6,P1,P2 | NEW 1000 |
+| F-FP8 | 5626–5667 | centred far fluctuation at coarse centres with Ψ removed, partial time intervals Bernstein, exact bias, two speed-radius individual cap, uniform all-offset position/velocity and row derivatives | FP6,FP7,P3 | NEW 1000 |
+| F-FP9 | 5668–5697 | freeze other matched positions (class version), conditional independence, shell crossing/impulse cap and score locality for full and frozen | FP8,FP3 | NEW 550 |
+| F-FP10 | 5698–5750 | approximate frozen own-offset position map by affine reference Taylor, keep smooth K_R nonlinear; inverse maps on radius-three in R units; C^m density approximation via change of variables | FP8,FP3 | NEW 1500 |
+| F-FP11 | 5751–5765 | convolution density difference, 8 moment cancellation, conditional mean/variance and Bernstein of frozen fine work | FP1,FP9,FP10 | NEW 650 |
+| F-FP12 | 5766–5819 new:product | soft-core translation majorants on dyadic shells with L¹≤min(z,d), joint offset Jacobian even at different pair times, product of positive differences | FP8,FP9,FP1 | NEW 1200 |
+| F-FP13 | 5820–5835 | nested freezing conditional absolute first moment and signed mean uniform outside class | FP11,FP12 | NEW 400 |
+| F-FP14 | 5836–5901 | binary partition price decays by half, feasible depth from vS≪pτ², conditional variance restoration sums, final positive product exponential bound; conclude predictor lemma | FP7,FP11–13 | NEW 900 |
+
+Critical path: moment regularisation and log-density jitter independently (FP1,FP3); FP5 and FP6 independent once hatted law. FP7→FP8→FP9→FP10→FP11. FP12 uses jointly coupled derivative control, not independence; then FP13→FP14. No physical predictor-step comparison here; §7 consumes this one-interval predictor theorem with deterministic truncation. This proof does not by itself remove the slow velocity cutoff or restore all dropped output pairs.

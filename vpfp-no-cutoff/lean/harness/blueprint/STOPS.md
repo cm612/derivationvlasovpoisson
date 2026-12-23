@@ -967,3 +967,9 @@ To confirm when proving: `Metric.lipschitz_infDist_pt`, a one-sided-minimum deri
 
 6. `stop_in_original_variables` now has `StopExtras` (stopping time of `filt`, relabelling invariance, adaptedness of `solAt(t ∧ ζ)`, and `ζ = 0 ∨ ζ = ⊤ ∨ ζ < lifetime` for **every** sample point) as an extra conclusion (gap G-E1; compiled in `Stops.lean`).
 7. New section T5: `FluxBound` and `DynkinPair` for the original process, with the signed flux inside the absolute value (gaps G-E2, G-E3).
+
+### 11c. Decompositions of A3 and X2
+
+* `harness/blueprint/lean/FirstApproachPlan.lean`: `first_approach_pair` proved from 28 lemmas (statements with `sorry`). **Correction:** the angular lemma does not bound the derivatives of `Φ` as `|u| → ∞`, so `Φ` cut only near `r = 0` need not be `C³_b`.
+  The test function is also cut at `|u| ~ 2M√L + 1`. This does not change the argument: `|V_i - V_j| < 2M√L` before `ζ_1` and `≤ 2M√L` at `ζ_1`. The paper applies Itô's formula to a stopped process with bounded velocities, so there is no gap in the paper.
+* `harness/blueprint/lean/ExitQPlan.lean`: `exit_Q` proved from 38 lemmas.
