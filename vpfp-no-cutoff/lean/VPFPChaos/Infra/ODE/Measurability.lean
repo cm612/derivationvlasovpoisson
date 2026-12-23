@@ -338,13 +338,13 @@ theorem perDist_pos_of_not_mem (I : Interaction) {x : Pos} (hx : x ∉ I.geom.pe
   rwa [(isClosed_periods I.geom).closure_eq] at hcl
 
 /-- The regularisation parameter `ρ_n = 1/(n+1)`. -/
-noncomputable def rhoOf (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+noncomputable def sepRadius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 
-theorem rhoOf_pos (n : ℕ) : 0 < rhoOf n := by
-  unfold rhoOf; positivity
+theorem sepRadius_pos (n : ℕ) : 0 < sepRadius n := by
+  unfold sepRadius; positivity
 
-theorem rhoOf_lt (k : ℕ) : rhoOf (k + 1) < 1 / ((k : ℝ) + 1) := by
-  unfold rhoOf
+theorem sepRadius_lt (k : ℕ) : sepRadius (k + 1) < 1 / ((k : ℝ) + 1) := by
+  unfold sepRadius
   push_cast
   exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
 
@@ -435,28 +435,28 @@ theorem pathMap_eq_regComp (I : Interaction) (N : ℕ) (T : ℝ≥0) {ρ : ℝ} 
 `SepSet` for that `n`. -/
 theorem exists_sepSet_of_lt (I : Interaction) (N : ℕ) (T : ℝ≥0)
     (p : Config N × (Fin N → C(ℝ≥0, Pos))) (hG : ∀ i, p.2 i 0 = 0)
-    (hlt : (T : ℝ≥0∞) < lifetime I p.2 p.1) : ∃ n : ℕ, p ∈ SepSet I N T (rhoOf n) := by
+    (hlt : (T : ℝ≥0∞) < lifetime I p.2 p.1) : ∃ n : ℕ, p ∈ SepSet I N T (sepRadius n) := by
   have hsZ := solOf_spec I hlt
   have hcol : ∀ t ∈ Icc (0 : ℝ) (T : ℝ), ∀ i j, i ≠ j →
       0 < perDist I ((solOf I hlt t i).1 - (solOf I hlt t j).1) := fun t ht i j hij =>
     perDist_pos_of_not_mem I (hsZ.mem_collisionFree t ht i j hij)
   obtain ⟨k0, hk0⟩ := exists_margin I (ρ := 0) T.2 hsZ.continuousOn hcol
-  obtain ⟨L, hL⟩ := forceReg_lipschitz (N := N) I (rhoOf_pos (k0 + 1))
+  obtain ⟨L, hL⟩ := forceReg_lipschitz (N := N) I (sepRadius_pos (k0 + 1))
   have hsepN : ∀ t ∈ Icc (0 : ℝ) (T : ℝ), ∀ i j, i ≠ j →
-      rhoOf (k0 + 1) < perDist I ((solOf I hlt t i).1 - (solOf I hlt t j).1) := by
+      sepRadius (k0 + 1) < perDist I ((solOf I hlt t i).1 - (solOf I hlt t j).1) := by
     intro t ht i j hij
     have h1 := hk0 t ht i j hij
     rw [zero_add] at h1
-    exact lt_of_lt_of_le (rhoOf_lt k0) h1
-  have heq := solOf_eq_regSol I (rhoOf_pos (k0 + 1)) hL hG p.1 hsZ hsepN
+    exact lt_of_lt_of_le (sepRadius_lt k0) h1
+  have heq := solOf_eq_regSol I (sepRadius_pos (k0 + 1)) hL hG p.1 hsZ hsepN
   have hstrictR : ∀ t ∈ Icc (0 : ℝ) (T : ℝ), ∀ i j, i ≠ j →
-      rhoOf (k0 + 1) < perDist I
-        ((regSol (Real.sqrt (2 * I.σ)) (forceReg I N (rhoOf (k0 + 1))) p.2 p.1 t i).1 -
-          (regSol (Real.sqrt (2 * I.σ)) (forceReg I N (rhoOf (k0 + 1))) p.2 p.1 t j).1) := by
+      sepRadius (k0 + 1) < perDist I
+        ((regSol (Real.sqrt (2 * I.σ)) (forceReg I N (sepRadius (k0 + 1))) p.2 p.1 t i).1 -
+          (regSol (Real.sqrt (2 * I.σ)) (forceReg I N (sepRadius (k0 + 1))) p.2 p.1 t j).1) := by
     intro t ht i j hij
     rw [← heq t ht]
     exact hsepN t ht i j hij
-  have hcontR : ContinuousOn (regSol (Real.sqrt (2 * I.σ)) (forceReg I N (rhoOf (k0 + 1))) p.2 p.1)
+  have hcontR : ContinuousOn (regSol (Real.sqrt (2 * I.σ)) (forceReg I N (sepRadius (k0 + 1))) p.2 p.1)
       (Icc (0 : ℝ) (T : ℝ)) :=
     (regSol_continuous hL _ p.2 p.1).continuousOn
   obtain ⟨k1, hk1⟩ := exists_margin I T.2 hcontR hstrictR
@@ -469,7 +469,7 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
     AEMeasurable (fun p : Config N × (Fin N → C(ℝ≥0, Pos)) => pathMap I T p.1 p.2)
       (μ.prod (Measure.pi fun _ : Fin N => W)) := by
   have : IsProbabilityMeasure W := hW.isProbabilityMeasure
-  choose L hL using fun n : ℕ => forceReg_lipschitz (N := N) I (rhoOf_pos n)
+  choose L hL using fun n : ℕ => forceReg_lipschitz (N := N) I (sepRadius_pos n)
   have hGm : MeasurableSet {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} := by
     have hset : {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} =
         ⋂ i : Fin N, {p | p.2 i 0 = 0} := by
@@ -478,7 +478,7 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
     refine MeasurableSet.iInter fun i => ?_
     exact (isClosed_eq ((continuous_eval_const (0 : ℝ≥0)).comp
       ((continuous_apply i).comp continuous_snd)) continuous_const).measurableSet
-  have hAm : ∀ n : ℕ, MeasurableSet (SepSet I N T (rhoOf n) ∩
+  have hAm : ∀ n : ℕ, MeasurableSet (SepSet I N T (sepRadius n) ∩
       {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}) := fun n =>
     (measurableSet_sepSet I N T (hL n)).inter hGm
   have hgNm : ∀ n : ℕ, Measurable fun p : Config N × (Fin N → C(ℝ≥0, Pos)) =>
@@ -486,23 +486,23 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
     fun n => measurable_pi_iff.2 fun i =>
       measurable_inl.comp (continuous_regComp I T (hL n) i).measurable
   have hex_unique : ∀ n (p : Config N × (Fin N → C(ℝ≥0, Pos))),
-      p ∈ SepSet I N T (rhoOf n) ∩ {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} →
+      p ∈ SepSet I N T (sepRadius n) ∩ {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} →
         (fun i => (Sum.inl (regComp I T (hL n) p.2 p.1 i) : CemPath T)) =
           pathMap I T p.1 p.2 := fun n p hp =>
-    (pathMap_eq_regComp I N T (rhoOf_pos n) (hL n) p hp.2 hp.1).symm
+    (pathMap_eq_regComp I N T (sepRadius_pos n) (hL n) p hp.2 hp.1).symm
   classical
   let g : Config N × (Fin N → C(ℝ≥0, Pos)) → (Fin N → CemPath T) := fun p =>
-    if h : ∃ n, p ∈ SepSet I N T (rhoOf n) ∩
+    if h : ∃ n, p ∈ SepSet I N T (sepRadius n) ∩
         {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} then
       (fun i => (Sum.inl (regComp I T (hL (Classical.choose h)) p.2 p.1 i) : CemPath T))
     else fun _ => Sum.inr ()
   have hgA : ∀ n (p : Config N × (Fin N → C(ℝ≥0, Pos))),
-      p ∈ SepSet I N T (rhoOf n) ∩ {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} →
+      p ∈ SepSet I N T (sepRadius n) ∩ {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} →
         g p = fun i => (Sum.inl (regComp I T (hL n) p.2 p.1 i) : CemPath T) := by
     intro n p hp
-    have hex : ∃ m, p ∈ SepSet I N T (rhoOf m) ∩
+    have hex : ∃ m, p ∈ SepSet I N T (sepRadius m) ∩
         {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} := ⟨n, hp⟩
-    show (if h : ∃ m, p ∈ SepSet I N T (rhoOf m) ∩
+    show (if h : ∃ m, p ∈ SepSet I N T (sepRadius m) ∩
         {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} then
           (fun i => (Sum.inl (regComp I T (hL (Classical.choose h)) p.2 p.1 i) : CemPath T))
         else fun _ => Sum.inr ()) = _
@@ -511,11 +511,11 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
     have h2 := hex_unique n p hp
     rw [h1, ← h2]
   have hgnone : ∀ p : Config N × (Fin N → C(ℝ≥0, Pos)),
-      ¬ (∃ n, p ∈ SepSet I N T (rhoOf n) ∩
+      ¬ (∃ n, p ∈ SepSet I N T (sepRadius n) ∩
         {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}) →
         g p = fun _ => Sum.inr () := by
     intro p hex
-    show (if h : ∃ m, p ∈ SepSet I N T (rhoOf m) ∩
+    show (if h : ∃ m, p ∈ SepSet I N T (sepRadius m) ∩
         {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0} then
           (fun i => (Sum.inl (regComp I T (hL (Classical.choose h)) p.2 p.1 i) : CemPath T))
         else fun _ => Sum.inr ()) = _
@@ -523,18 +523,18 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
   have hgm : Measurable g := by
     intro B hB
     have hset : g ⁻¹' B =
-        (⋃ n, (SepSet I N T (rhoOf n) ∩
+        (⋃ n, (SepSet I N T (sepRadius n) ∩
           {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}) ∩
           ((fun p : Config N × (Fin N → C(ℝ≥0, Pos)) =>
             fun i => (Sum.inl (regComp I T (hL n) p.2 p.1 i) : CemPath T)) ⁻¹' B)) ∪
-        ((⋃ n, (SepSet I N T (rhoOf n) ∩
+        ((⋃ n, (SepSet I N T (sepRadius n) ∩
           {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0})))ᶜ ∩
           {_p : Config N × (Fin N → C(ℝ≥0, Pos)) | (fun _ : Fin N => (Sum.inr () : CemPath T)) ∈ B} := by
       ext p
       constructor
       · intro hpB
         have hpB' : g p ∈ B := hpB
-        by_cases hp : ∃ n, p ∈ SepSet I N T (rhoOf n) ∩
+        by_cases hp : ∃ n, p ∈ SepSet I N T (sepRadius n) ∩
             {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}
         · obtain ⟨n, hn⟩ := hp
           have hgn := hgA n p hn
@@ -552,7 +552,7 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
           show g p ∈ B
           rw [hgA n p hmem.1]
           exact hmem.2
-        · have hnot : ¬ (∃ n, p ∈ SepSet I N T (rhoOf n) ∩
+        · have hnot : ¬ (∃ n, p ∈ SepSet I N T (sepRadius n) ∩
               {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}) :=
             fun h => hpB.1 (Set.mem_iUnion.2 h)
           show g p ∈ B
@@ -569,7 +569,7 @@ theorem pathMap_aemeasurable_of (I : Interaction) {N : ℕ} (T : ℝ≥0) (μ : 
     exact (Measure.quasiMeasurePreserving_snd).ae h1
   refine ⟨g, hgm, ?_⟩
   filter_upwards [hGae] with p hp
-  by_cases hex : ∃ n, p ∈ SepSet I N T (rhoOf n) ∩
+  by_cases hex : ∃ n, p ∈ SepSet I N T (sepRadius n) ∩
       {p : Config N × (Fin N → C(ℝ≥0, Pos)) | ∀ i, p.2 i 0 = 0}
   · obtain ⟨n, hn⟩ := hex
     rw [hgA n p hn]
