@@ -1,6 +1,8 @@
 module
 public import RepulsiveChaos.Stress.Pressure.Action
 public import RepulsiveChaos.Stress.Pressure.Kernel
+public import RepulsiveChaos.Stress.Pressure.Cube
+public import RepulsiveChaos.Stress.Pressure.Determinant
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -30,7 +32,8 @@ theorem projected_determinant_bound :
     ∀ b : Frame,
       (∫⁻ z, ENNReal.ofReal ((projectedStress p a P H s R b z).det^(1/(d:ℝ)))) ≤
         ENNReal.ofReal (C*((frameActionSup p a P H s b).toReal)^(1+1/(d:ℝ))) := by
-  sorry
+  exact pressure_determinant_of_inputs determinant_integrability
+    (fun p a ha P hd H s R hH hs hR b => projected_stress_facts p a ha P hd H s R hH hs hR b)
 
 /-- D9: determinant identity for nonempty cubes, pressure is zero for empty cubes.
 Cube translation and physical bin membership are actual filtered finite sets. -/
@@ -40,7 +43,7 @@ theorem cube_matrix_identity {n d : ℕ} (p : StressParams) (a : StressPaths n)
       (m.card:ℝ)*(projectMatrix P ((m.card:ℝ)⁻¹ • cubeVel a H τ m +
         cubeForce p a H τ m)).det) ∧
     (m=∅ → cubeMatrix p a P H τ b m=0) := by
-  sorry
+  exact pressure_cube_det_of_input (@cube_det_identity) p a P H τ b m
 
 /-- D9 (III:eq:cube): all bins/cubes, no omitted unbounded sum.
 D8 supplies determinant-integrable convolution. -/

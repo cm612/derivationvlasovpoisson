@@ -331,3 +331,25 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6632 jobs); exac
 'RepulsiveChaos.slowShellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.prefixInput' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-23 — dot P: D8 determinant and D9 cube identity reductions
+
+`Stress/Pressure/{Cube,Determinant}.lean`: order-preserving enumeration of the actual filtered label cube, exact projected velocity pair and force block identities, PSD of both 3D tensors, and determinant specializing the two dimension cases to a single uniform constant. The two frozen public statements are now proved by reference to these checked reductions, with the existing inputs `determinant_integrability`, `projected_stress_facts`, `cube_det_identity`. **The public theorems remain transitively OPEN**, not certified until those inputs close. No new axioms or new sorry, no changes to shared interfaces. All reduction lemmas themselves have standard axioms. The remaining analytic D8 input (entry integrability and translated tests) is next. 
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6636 jobs).
+```
+'RepulsiveChaos.pressure_spaceTime_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_sum_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_pair_sum_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_projected_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeVel_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeForce_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_pressure_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_velocity_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_det_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_determinant_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_determinant_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_matrix_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.determinant_integrability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_det_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RepulsiveChaos.projected_stress_facts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+```
