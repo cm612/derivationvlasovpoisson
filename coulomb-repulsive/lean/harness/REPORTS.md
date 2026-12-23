@@ -283,3 +283,51 @@ Latest chief main 888f6bd accepts Coarea V2, Flow closed except referenceFlow_ex
 `RepulsiveChaos.referenceFlow_exists` is proved, with the exact original statement, in `Infra/Flow/Reference.lean` and referenced by the frozen interface. The proof derives the spatial marginal's uniform $L^\infty$, mass, Lipschitz and $1/2$-Hölder bounds directly from the data; kernel elliptic regularity proves genuine differentiability of the field before using the stated derivative bound. Continuous clamped fields follow by dominated convergence, Scheffé, and the near/far convolution estimate. Every interior pair of times lies in a closed subwindow where a frozen global flow is available. ODE uniqueness on intersections glues these flows, including continuous dependence and Liouville. The PDE chain rule on the padded interval proves exactly the pushforward law. No global VP solution or additional differentiability assumption is used.
  
 Pinned `lake build RepulsiveChaos.Infra.Flow`: successful (6692 jobs). `#print axioms RepulsiveChaos.referenceFlow_exists`: `[propext, Classical.choice, Quot.sound]`. The entire public Flow interface is now closed. Next: `Likelihood/Outer.lean` and `Likelihood/Stop.lean` (latest main eb06704).
+
+## 2026-12-23 — dot P: D8 partial, PSD/normalized spatial kernel and joint action supremum
+
+All 15 original Pressure definitions moved verbatim to `Stress/Pressure/Defs.lean`. Original theorem statements unchanged. New `Action.lean` proves the finite and countable sum of independently optimized frame actions is bounded by the single joint J (using exact sSup arithmetic, no selection measurability or optimizer). New `Kernel.lean` proves kernel continuity, compact support, nonnegativity, positive normalization and mass one, PSD rank-one cone closure and PSD of the projected stress. No OPEN interface used in these proofs (including the checked smooth-switch identity). Still required: D8 measurable/integrable matrix entries, translated-test convolution estimate, then determinant theorem X4 and cube/grid bounds. No changes to other writers' files. The original OPEN theorems in Pressure remain explicitly OPEN.
+
+Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6632 jobs); exact transitive axiom output of all checked helpers and moved definitions:
+```
+'RepulsiveChaos.pressure_actionFamily_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_frameActionSup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_frameActionSup_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_action_tsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_PSD_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_switch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_bump_integral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_kernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_scaledStress_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_projectedStress_PSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spatialKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.timeCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.spaceCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projectedStress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.frameActionSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cubeMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.projectMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.mixedTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.slowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.slowShellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.prefixInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
