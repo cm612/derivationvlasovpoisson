@@ -213,3 +213,17 @@
   of the correction through every order. It proves that its ordinary
   Laplacian is `4π - periodize localSource` and that the correction is
   periodic. The four audit declarations use only standard axioms.
+
+### W2 Part C task complete
+
+- `Infra/Torus/Coulomb.lean` at `434fe33861f2c504752ce64341684c64011e289a` proves
+  `VPFPChaos.Torus.exists_torus_interaction` for each strength and noise
+  level strictly greater than zero and each sign. The construction gives
+  a smooth periodic potential off the lattice with the required
+  Coulomb singularity, constant off-lattice Laplacian, zero cell mean,
+  and force equal to minus its gradient. The pinned Lean replay uses
+  only `propext`, `Classical.choice`, and `Quot.sound`.
+- `occStar_holds` was replayed together with the torus witness and still
+  has only the same standard axioms. No remaining W2 Part C proof debt
+  is recorded. Historical open entries above are superseded by the
+  checked commits and the approved column-bound resolution.
