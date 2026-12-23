@@ -230,7 +230,7 @@ theorem g_lower_bound : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ x : Pos, x ∉ I.geom.per
 
 /-- **Potential on `𝒜_k`.** On `𝒜_k` (all `r_ij > r_*`, with `r_* = (NL)^{-1}` for `ε = -1`): `-(2/N)∑_{i<j} g ≤ k²(cL + C_g/N)` for `ε = -1`
 and `≤ k² C_g/N` for `ε = 1`. -/
-theorem potential_on_Aset : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (N : ℕ) [NeZero N] (A : ℝ) (k : ℕ) (z : Fin k → Phase),
+theorem potential_on_Aset : ∃ Cg : ℝ, 0 ≤ Cg ∧ ∀ (N : ℕ) [NeZero N], 2 ≤ N → ∀ (A : ℝ) (k : ℕ) (z : Fin k → Phase),
     z ∈ Aset I.ε I.geom N A k →
       -(2 / (N : ℝ)) * ∑ i, ∑ j, (if i < j then I.g ((z i).1 - (z j).1) else 0) ≤
         (k : ℝ) ^ 2 * ((if I.ε = 1 then 0 else I.c * Lg N) + Cg / N) := by sorry
