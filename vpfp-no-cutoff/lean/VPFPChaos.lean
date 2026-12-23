@@ -18,6 +18,7 @@ public import VPFPChaos.Infra.Wiener.Gauss
 public import VPFPChaos.Infra.Wiener.Interp
 public import VPFPChaos.Infra.Wiener.Kolmogorov
 public import VPFPChaos.Infra.Wiener.Limit
+public import VPFPChaos.Infra.Wiener.MaxBound
 public import VPFPChaos.Infra.Wiener.Modification
 public import VPFPChaos.Setting.Basic
 public import VPFPChaos.Setting.Forward
