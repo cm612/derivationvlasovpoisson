@@ -3,6 +3,7 @@ module
 public import VPFPChaos.Setting.MainStatement
 public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.OnePath
+public import VPFPChaos.Infra.ODE.RegKernel
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -219,41 +220,6 @@ theorem etvDist_ne_top_of_probability (μ ν : Measure Phase) [IsProbabilityMeas
 
 /-! ## The whole-space interaction satisfies the structure -/
 
-/-- `(‖y‖²)^{-1/2} = ‖y‖⁻¹`, for every `y` (both sides vanish at `0`). -/
-theorem rpow_norm_sq_neg_half (y : Pos) : (‖y‖ ^ 2) ^ (-(1 / 2 : ℝ)) = ‖y‖⁻¹ := by
-  rw [← Real.rpow_two, ← Real.rpow_mul (norm_nonneg y)]
-  norm_num
-  exact Real.rpow_neg_one _
-
-/-- The derivative of `y ↦ ‖y‖⁻¹` at `x ≠ 0`, as a dual vector. -/
-theorem hasFDerivAt_norm_inv {x : Pos} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : Pos => ‖y‖⁻¹) (InnerProductSpace.toDual ℝ Pos (-(‖x‖⁻¹ ^ 3) • x)) x := by
-  have hsq : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
-  have h := ((hasStrictFDerivAt_norm_sq x).rpow_const (p := -(1 / 2 : ℝ)) (Or.inl hsq)).hasFDerivAt
-  have hP : (‖x‖ ^ 2) ^ (-(1 / 2 : ℝ) - 1) = ‖x‖⁻¹ ^ 3 := by
-    rw [← Real.rpow_two, ← Real.rpow_mul (norm_nonneg x)]
-    rw [show (2 : ℝ) * (-(1 / 2 : ℝ) - 1) = ((-3 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
-    simp [zpow_neg, inv_pow]
-  convert h using 1
-  · funext y
-    exact (rpow_norm_sq_neg_half y).symm
-  · ext v
-    rw [hP]
-    simp [InnerProductSpace.toDual_apply_apply, innerSL_apply_apply]
-    ring
-
-/-- The gradient of `y ↦ a / ‖y‖` at `x ≠ 0`. -/
-theorem gradient_div_norm {a : ℝ} {x : Pos} (hx : x ≠ 0) :
-    gradient (fun y : Pos => a / ‖y‖) x = -(a * ‖x‖⁻¹ ^ 3) • x := by
-  have h : HasFDerivAt (fun y : Pos => a / ‖y‖)
-      (InnerProductSpace.toDual ℝ Pos (-(a * ‖x‖⁻¹ ^ 3) • x)) x := by
-    convert (hasFDerivAt_norm_inv hx).const_mul a using 1
-    · funext y
-      simp [div_eq_mul_inv]
-    · ext v
-      simp [InnerProductSpace.toDual_apply_apply]
-      ring
-  exact (hasGradientAt_iff_hasFDerivAt.mpr h).gradient
 
 /-- The whole-space potential `ε c / |x|` is smooth off the origin. -/
 theorem whole_g_contDiffOn (c ε : ℝ) :

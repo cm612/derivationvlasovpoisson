@@ -15,6 +15,7 @@ public import VPFPChaos.Infra.ODE.Continuation
 public import VPFPChaos.Infra.ODE.Field
 public import VPFPChaos.Infra.ODE.LocalExistence
 public import VPFPChaos.Infra.ODE.OnePath
+public import VPFPChaos.Infra.ODE.RegKernel
 public import VPFPChaos.Infra.ODE.Uniqueness
 public import VPFPChaos.Infra.Wiener.Existence
 public import VPFPChaos.Infra.Wiener.Gauss
