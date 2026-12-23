@@ -1,5 +1,11 @@
 # dot W2 report
 
+## 2026-12-23 — `b2ca9a5d` — E5 complete
+
+- **PROVED**, `Endgame/CalA.lean`: `calA_bound`, with the exact blueprint conclusion and no extra hypotheses; the comparison facts are taken directly from `Endgame/Comparison.lean`.
+- **PROVED** reusable `CompSetting.calA_source_gronwall`, from Fubini and the time integrability of the drift. The source need only satisfy its bound after time integration, as required for E8. Both this theorem and the coarse bound audited `[propext, Classical.choice, Quot.sound]`. No heartbeat override.
+- Next: the `comp_block_tv` specialization of Team A’s `comp_block_of_calA`, then E8.
+
 ## 2026-12-23 — `6cce6f6` — E5 drift estimate
 
 - **PROVED**, `Endgame/Integrand.lean`: `integrand_cost_bound` and `integrand_bound`, audited `[propext, Classical.choice, Quot.sound]`. The latter has the blueprint conclusion with the same three E2 hypotheses as E4. No heartbeat override.
