@@ -1,5 +1,24 @@
 # dot W2 report
 
+## 2026-12-23 — proof commits 0ff6683, b7fd595
+
+- **PROVED** `Occupation/Profile.lean`: the exact profile and `OccStar`
+  predicate, `occ_qy_nonneg_mul_le`, `occCut_eq_one`, `occCut_eq_zero`,
+  `occPsi_nonneg`, `occPsi_eq_zero`, and `occPsi_contDiffOn`.
+  **OPEN**: the three weighted bounds and `occStar_holds`.
+- **PROVED** corrected `Endgame/Columns.lean`: `force_decomposition`
+  with the approved `0 < D`, `0 ≤ b`, and explicit column bound.
+  **OPEN**: discharge that column input in the application. For general
+  torus parity, `g(x)-g(-x)` is already smooth on the small ball: it
+  equals the difference of the smooth remainders, including at zero.
+  Periodicity transports this to lattice points. Coordinate cube
+  integration of the divergence of `u ∇u`, then periodic face
+  cancellation, gives rigidity. This still needs coordinate transport,
+  derivative/Laplacian and cube-integration infrastructure beyond the
+  short proof budget; use the approved explicit column input meanwhile.
+- Both files: every audited `#print axioms` returned
+  `[propext, Classical.choice, Quot.sound]`; no raised heartbeats.
+
 ## 2026-12-23 — proof commits bce2da2, 6c12eaa
 
 - **PROVED** `Endgame/DefsForce.lean`: all twelve exact definitions
