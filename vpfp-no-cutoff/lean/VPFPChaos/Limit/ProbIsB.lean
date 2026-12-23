@@ -4,7 +4,7 @@ public import VPFPChaos.Limit.LinSol
 public import VPFPChaos.Limit.Linear
 public import VPFPChaos.Limit.Gronwall
 public import VPFPChaos.Limit.ProbIsBDual
-public import VPFPChaos.Limit.DualDuhamel
+public import VPFPChaos.Limit.DualDuhamelBorel
 
 /-!
 # A probability solution of the linear equation is a B-solution (blueprint `Limit.lean`, M2)

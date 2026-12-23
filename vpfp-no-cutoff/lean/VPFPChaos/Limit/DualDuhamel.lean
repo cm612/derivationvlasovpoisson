@@ -13,7 +13,7 @@ on phase space (periodic on the torus), `∫ G df_t = ∫ P_t G df_in + ∫_0^t 
 
 Stage (1) (`dd_weak_fixed`): the fixed-time weak form extends from phase tests to smooth
 Gaussian-decaying test functions, by dilated cut-offs `χ(R⁻¹ v)` and dominated convergence.
-Helpers are prefixed `dd_`. The statement `dual_duhamel` is still a stub (`sorry`).
+Helpers are prefixed `dd_`. The formula itself is `dual_duhamel` in `Limit/DualDuhamelBorel.lean`.
 -/
 
 @[expose] public section
@@ -1335,16 +1335,5 @@ theorem dd_psi_diff (I : Interaction) {G : Phase → ℝ} (hG : IsPhaseTest I.ge
   have key := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hfc hderiv hint
   rw [intervalIntegral.integral_neg] at key
   linarith
-
-
-/-- **Dual Duhamel formula** (blueprint M1). Statement fixed by `harness/blueprint/lean/Limit.lean`. -/
-theorem dual_duhamel (I : Interaction) {T : ℝ} (hT : T ∈ Ioc (0 : ℝ) 1) {fIn : Phase → ℝ}
-    {f : ℝ → Measure Phase} {E : ℝ → Pos → Pos} (hf : IsLinSol I (T.toNNReal) fIn f E)
-    {G : Phase → ℝ} (hG : Measurable G) {C0 : ℝ} (hC0 : ∀ z : Phase, |G z| ≤ C0)
-    (hper : ∀ y ∈ I.geom.periods, ∀ z : Phase, G (z.1 + y, z.2) = G z) (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) T) :
-    ∫ z, G z ∂(f t) = ∫ z, Pfree I.σ t G z ∂(initialMeasure fIn)
-      + ∫ s in (0 : ℝ)..t, ∫ z, inner ℝ (E s z.1)
-          (gradient (fun v => Pfree I.σ (t - s) G (z.1, v)) z.2) ∂(f s) := by
-  sorry
 
 end VPFPChaos

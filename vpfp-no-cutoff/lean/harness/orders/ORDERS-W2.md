@@ -115,3 +115,6 @@ The blueprint statements of the parts now have the constant `C` after `T` (DECIS
 
 E3 is complete, E4 (`likelihood_transfer`, `Y_second_moment`) is accepted: compiled, standard axioms; the E2 facts as named hypotheses (`DeltaGood`, `CompEqOriginal`, `CompEntropyTime`) are the right form. In the root module. Go on with E5 (reusable for E8), then E6 and E8 as in the previous answer.
 News: `Endgame/Assembly.lean` proves the frozen statements from the named parts; what is needed from you in the end is `IidBoundStatement` (through `CompBlockStatement`, `SwitchCostStatement`) and `PathBoundStatement`.
+
+## 2026-12-23, information
+`occ_shell`, `occ_pair` (as `occ_pair_of`, `Endgame/OccPair.lean`) and the whole occupation claim (`occupation_part_of`, `Endgame/OccupationPart.lean`) are proved here and are on `main`. `dual_duhamel` has no stub any more. E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`) is proved in `Endgame/{DeltaGood,CompPaths,CompExch}.lean`; `comp_entropy_time` follows soon in `Endgame/Comparison.lean`. Merge `main` before E8 and use these theorems directly instead of named hypotheses. The order of your work is unchanged: E5, E6, E8.
