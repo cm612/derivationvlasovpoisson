@@ -1,5 +1,21 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: killed semigroup duality (this commit; merged main a7fe396)
+
+**PROVED:** `Forward/Duality.lean`, `duality` (F3), with the chief's explicitly approved periodicity hypothesis `hηp : IsPeriodicConfig I.geom N η` and otherwise unchanged statement. No positivity assumptions on η, ψ, χ, or j. The pathwise identity uses `Phi_reverse`, reversal of the primitive of the killing rate, and `Phi_cell_invariant`; Fubini is justified by joint measurability and integrability. The bound for the exponential factor is `exp (|j|*Bη*r)`. On the cell, composition of a bounded velocity-supported integrable test with the flow is integrable: in whole space by volume preservation, on the torus by the bounded initial position and a velocity bound from the regularised path equation. `wiener_rev` transfers the noise integral to the original Wiener law. The new public measurability and integrability helpers are intended for `Pk_weak` and final assembly.
+
+Direct Lean check passed; canonical target build passed (6906 jobs).
+```
+'VPFPChaos.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_cell_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_measurable_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Phi_cost_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Pk_weight_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+No sorry, or heartbeat override.
+
+**OPEN:** `Pk_weak`. Note that the blueprint permits signed bounded η and the existing `KillRate` requires nonnegative killing. Plan to prove the nonnegative case using the stopped Dynkin theorem and then shift η by a constant and recover the signed case by the integrating factor. No additional sign assumption on the final theorem.
+
 ## 2026-12-23 — dot W1: killing outside the safe region (this commit; base main e23cc1d)
 
 **PROVED:** `Forward/SmallOff.lean`, `Pk_small_off` (F7) and `Phi_eq_solAt` (F8), exact blueprint statements; public `solAt_eq_solOf` consistency helper. `solAt` was not in the library, so it is defined exactly as prescribed in the STOPS blueprint, with the initial configuration as the junk value after the lifetime. **Coordination:** Team A can import this definition from `Forward/SmallOff.lean` instead of duplicating it in Stops.
