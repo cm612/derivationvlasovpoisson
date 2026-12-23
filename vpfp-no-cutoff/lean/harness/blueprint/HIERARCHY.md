@@ -927,3 +927,32 @@ No Minkowski inequality and no explicit density. If `μ ≤ S dz` then `g = dμ/
 5. `pair_g_sum`: `ℝ³` is `pair_g_sum_whole` (proved). Torus: `|g(x)| ≤ c/dist(x,ℤ³) + C_g` (`g_singular` near the lattice, `g_smooth`, periodicity and compactness of the cell away from it), then the same sum.
 6. `initMarg_weight`: on the retained set `w_k ≤ Ω e^{l0 ∑|v_i|²} e^{l0 C k}` (`wk_zero_le_whole` is proved; same for the torus), `|v_i + B_0|² ≤ 2|v_i|² + 2`; `Ω ≤ e^{√2}` on `ℝ³` (`|Y| ≤ 1`) and `Ω ≤ e^{2k}` on the torus (`f_in = 0` off the cell, so the positions are in the cell a.e.).
    The integral factorises over particles: `(e^{…} ∫ e^{2 l0 |v|²} f_in)^k ≤ C^k`, as `2 l0 < α`. `l0 < α/4` bounds all constants independently of `l0`.
+
+## Assembly of P1 and P2 (orchestrator; statements in `harness/blueprint/lean/Yineq.lean`; replaces the texts of P1, P2 where they differ)
+
+**File 1, `Setting/Oddness.lean`: `g_neg`, `K_neg`.** Whole space: from `g_whole`; `K_neg` by the chain rule from `g_neg` (periods closed, so `g (-·) = g` near `x`), with `K_eq`.
+Torus: put `u x = 0` if `x ∈ ℤ³`, `u x = g x - g (-x)` otherwise. `u` is periodic and `C^∞`: off `ℤ³` from `g_smooth`; near `n ∈ ℤ³`, `u (n + y) = h y - h (-y)` for `|y| < r` (also at `y = 0`) by `g_singular`.
+`Δu = 0` off `ℤ³` by `g_laplacian`, hence everywhere by continuity (the complement of `ℤ³` is dense). Integration by parts on the closed unit cube (`MeasureTheory.integral_divergence_of_hasFDerivAt…` in
+`Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean`, coordinates `Fin 3 → ℝ`) for the field `u ∇u`: opposite faces cancel by periodicity, so `∫_cube |∇u|² = -∫_cube u Δu = 0`, so `∇u = 0` on the cube by continuity,
+everywhere by periodicity, `u` is constant, and `u 0 = 0`. No use of `g_mean`.
+
+**File 2, `Hierarchy/WeightReg.lean`.** `exists_regPot`: `gt = θ g`, `θ` smooth, `0` on the closed set `{infDist ≤ ρ/2}` and `1` on the closed set `{infDist ≥ ρ}` (smooth Urysohn, `Mathlib/Geometry/Manifold/PartitionOfUnity.lean`).
+Neither periodicity nor evenness of `gt` is needed. `wReg_bracket_le`: the set `{z : ∀ i ≠ j, ρ < rd}` with `ρ = r_*/2` is open and contains `z`, so all derivatives may be computed with `g`. With `λ = λ(t)`, `E = H_k(z)`:
+* `∂_t w/w = -κ λ E`;
+* `∇_{x_i} E = -(2/N) ∑_{j≠i} K(x_i - x_j) = -2 b_i` (for `j < i` the term is `+(2/N) K(x_j - x_i)`, use `K_neg`), and `∇_{v_i} E = 2 v_i`, so `∑_i (v_i·∇_{x_i}E + b_i·∇_{v_i}E) = 0`;
+* `v·∇_x log Ω ≤ ∑_i |v_i|`, since `|∇⟨x⟩| ≤ 1`;
+* `σ Δ_{v_i} w/w = σ (6 λ + 4 λ² |v_i|²)`; `|∇_{v_i} log w|² = 4 λ² |v_i|²`, times `128` gives `2·256 λ² |v_i|²`.
+
+The sum is at most the left side of `weight_bracket_bound`, whose row hypothesis follows from `GoodConf` as in `row_bound` (S2).
+
+**File 3, `Hierarchy/JointDensity.lean`.** `muK_ae_good`: `good_of_lt_zeta1` restricted to the first `k` labels (the sum over `j < k` is at most the sum over `j < N`). `exists_joint_density`: `t ↦ muK t` is a kernel (`muK_measurable_coe`), take
+`Kernel.rnDeriv` with respect to the constant kernel `volume`, `t.toNNReal`, and multiply by the indicators of `t ≤ T`, `z ∈ 𝒦`, `GoodConf`, `rnDeriv ≤ Cg` (`muK_density`, `muK_ae_good`). `Jreg_bdd`: where `g ≠ 0` the pair `(i, last)` has
+distance `> r_*`, so `|K| ≤ B` there (`K_region_bound`); integrate over the compact projection. `Jreg_pairing`: Fubini through `Fin.snoc` as in `marginal_withDensity`; everything is bounded with compact support.
+
+**File 4, `Hierarchy/YIneq.lean`.** `energy_inequality` is applied with `b z i = N⁻¹ ∑_{j≠i} Kt (x_i - x_j)` (equal to `intForce` on `GoodConf`, Lipschitz, positions only), `Wf = min (Wk) (Cs N² L)` (equal to `Wk` on `GoodConf`: extend the row argument of
+`Wk_le_of_good`; or use any bound valid on `GoodConf`), `J = Jreg` of the joint density of level `k + 1` (`0` if `k = N`), `g` the joint density, `w = wReg`, `T = t`. As `g = 0` off `GoodConf`, in every integral the regularised
+objects may be replaced by the true ones pointwise. The flux term needs no Hölder inequality: pointwise `g^254 |J|² ≤ g^256 + |J|^256`, so `∑_i ∫ g^254 |J_i|² w ≤ k Y_k + ∑_i LpW(J_i) ≤ k (Y_k + C_A (Y_k + Y_{k+1}))` by `flux_bound`
+(its hypothesis `l0/2 ≤ lam` is `t ≤ log 2/κ`). `C = Cb + C_{p,σ}(1 + C_A) + 1`. The constants come from `wReg_bracket_le` and `flux_bound`, before `N`.
+
+**File 5, `Hierarchy/PropWeights.lean`.** `λ_0 = min(α/8, 1/(2c))`-like, `κ = (4σ+512)λ_0 + 1`, `C_* = 2cκλ_0/256 + 1`, `C_0 = 2 C_in`, `T = min(1, log 2/κ, log(2(1+C_in)/(1+2C_in))/C)`. `descending_comparison` is applied to
+`Y k t = Yr k (max 0 (min t T))`; its measurability and bound come from `Ynorm_muK_bdd`; at `t = 0`: `muK_zero_le`, `Ynorm_mono`, `initial_Y_bound`. Then `flux_bound` with `CA' = 2 C_A`.
