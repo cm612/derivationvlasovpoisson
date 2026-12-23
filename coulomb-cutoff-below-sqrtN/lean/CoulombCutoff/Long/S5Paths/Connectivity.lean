@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 Realises L1605-1609: connect marks at phase distance at most `N^{-1/5}`; outside probability
 `O_D(N^{-D})` each component has size bounded by `m_D`.  Indeed the probability of a prescribed
 tree on `m` labels is bounded by `(C N^{-6/5})^{m-1}` by integration from the leaves, and there are
-at most `N^m m^{m-2}` choices (Cayley, B.2.6).
+at most `N^m m^{m-2}` choices (Cayley).
 
 Lean form: `initialGraph Z ρ` is the graph on `Fin N` with `i ~ j` iff `d(z_i, z_j) ≤ ρ`;
 `initial_components_small`: for every `D` there are `m_D, C` with `initialLaw {max component size >
@@ -74,7 +74,7 @@ def InitialComponentsStatement : Prop :=
             ((initialGraph Z₀ ((N : ℝ) ^ (-(1 / 5 : ℝ)))).connectedComponentMk i))} ≤
         ENNReal.ofReal (C * (N : ℝ) ^ (-D))
 
-/-- rev3 L1605-1609 (B.5.3). Route: `tree_prob_le` and Cayley's count (B.2.6). -/
+/-- rev3 L1605-1609 (B.5.3). Route: `tree_prob_le` and a count of parent maps (`ConnectivityAux`), instead of Cayley's formula. -/
 theorem initial_components_small : InitialComponentsStatement := by
   classical
   intro W n fin hD D hDpos

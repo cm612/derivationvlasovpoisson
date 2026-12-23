@@ -17,7 +17,7 @@ Lean form. The space `H^{-r}(ℝ⁶)` is the existing `HNeg r` of Stage A
 convention of `fluctFourier`: `ĝ(ξ) = ∫ e^{-i⟨ξ, z⟩} g(z) dz`, `⟨ξ, z⟩ = ξ_x·x + ξ_v·v`
 (`phaseChar`, `phaseFourier`). Added here:
 * `hNegPairing r u φ = (2π)^{-6} Re ∫ û(ξ) \overline{φ̂(ξ)} dξ`, the pairing `⟨u, φ⟩` of
-  `u ∈ H^{-r}` with a real test function (Parseval; `hNegPairing_fluctElement` checks it against
+  `u ∈ H^{-r}` with a real test function (Parseval; `hNegPairing_fluctElement` in `Long/S7Fluct/ElementPairing.lean` checks it against
   `⟨𝒵_N(t), φ⟩ = fluctPairing`);
 * the shear `S_t = xShear (-t)` (Stage A, `Infra/Flow/Shears.lean`) acts on Fourier transforms
   by `û ↦ û ∘ S_tᵀ`, `S_tᵀ(ξ_x, ξ_v) = (ξ_x, ξ_v - t ξ_x) = vShear (-t) id ξ`
@@ -29,7 +29,7 @@ the paper's "uniformly bounded norms on `[0,T]`" is the explicit bound `(1 + |t|
 `r ≥ 0` (the paper uses `r > 3`).
 
 Main declarations: `phaseChar`, `phaseFourier`, `phaseFourierMeasure`, `hNegPairing`,
-`hNegPairing_fluctElement`, `phaseFourierMeasure_map_xShear`, `shear_continuous_on_HNeg`.
+`phaseFourierMeasure_map_xShear`, `shear_continuous_on_HNeg`.
 -/
 
 @[expose] public section
@@ -59,17 +59,6 @@ null sets. -/
 noncomputable def hNegPairing (r : ℝ) (u : HNeg r) (φ : Phase → ℝ) : ℝ :=
   (2 * Real.pi) ^ (-(6 : ℝ)) *
     (∫ ξ, (u : Phase → ℂ) ξ * (starRingEnd ℂ) (phaseFourier φ ξ)).re
-
-/-- Consistency of `hNegPairing` with the fluctuation field (B.I7.1; Fourier inversion): for
-`r > 3`, a smooth compactly supported real `φ` and `f_t ≥ 0` integrable,
-`⟨𝒵_N(t), φ⟩ = N^{-1/2} ∑_i (φ(z_i) - ∫ φ f_t dz)` (`fluctPairing`), where `𝒵_N(t)` is
-`fluctElement` (rev3 Theorem 4, L310-311). -/
-theorem hNegPairing_fluctElement {r : ℝ} (hr : 3 < r) (f : ℝ → Phase → ℝ) (t : ℝ)
-    (hf0 : ∀ z, 0 ≤ f t z) (hfi : Integrable (f t)) {φ : Phase → ℝ}
-    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hφc : HasCompactSupport φ) {N : ℕ}
-    (Z : Config N) :
-    hNegPairing r (fluctElement r f t Z) φ = fluctPairing f φ t Z := by
-  sorry
 
 /-- The shear `S_t(x, v) = (x - t v, v)` acts on Fourier transforms of finite measures by
 composition with `S_tᵀ(ξ_x, ξ_v) = (ξ_x, ξ_v - t ξ_x)`:

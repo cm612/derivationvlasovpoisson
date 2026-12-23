@@ -12,8 +12,7 @@ Realises "for global existence ... see Grass [Thm 4.2.1], using time reversal fo
 of `ℝ` (deviation D1 of PLAN S4), for both signs `ω = ±1`. Assembly: forward solution on `(-δ, ∞)`
 (A.I5.3), reversed solution of the reflected datum on `(-∞, δ)` (A.I5.4), glued at `t = 0`
 only (`IsClassicalVPSolutionOn.glue`: both are `C¹` with the same value at `0`, and the equation
-fixes `∂ₜf(0)`). No uniqueness is used; `vp_solution_unique_on` and `exists_vpSolution_on_union`
-(`SolutionOn.lean`) are no longer used here.
+fixes `∂ₜf(0)`). No uniqueness is used.
 -/
 
 @[expose] public section

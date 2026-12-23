@@ -384,3 +384,30 @@ statements written this session): `∃ Cv Ck Cdom, Cc ≤ Cv ∧ … ¬ VerySlow
 `SlowPartnersHalfTwoStatement` (∀ Cv ≥ Cc: partners at `C_c` with a very slow encounter at `C_v`
 number ≤ `C_c ℳ/2` w.h.p.); `impulse_below_V_fixed` = marks at `C_c` + half-two at `(C_c, C_v)`.
 Frozen statements unchanged.
+
+### 2026-12-23 — unused auxiliary statements removed (orchestrator)
+
+Removed, all unused by any theorem of the papers and none of them stated in the papers:
+* A.I1.6 `ode_unique_of_logLipschitz` (Osgood), A.I6.7 `khintchine_rademacher`: sorried, no user.
+* A.I5.5 `vp_solution_unique_on` and `exists_vpSolution_on_union`: superseded by the gluing of
+  `Infra/VP/Glue.lean` and by `vpLong_solution_unique_on` (weighted data).
+* B.2.6 `card_labelled_trees`, `card_rooted_forests`, `card_forests_le` (Cayley): the count of rev3
+  §5.2 is proved through parent maps in `ConnectivityAux`, Lemma 11 through `ForestAux`.
+* B.5.9 `impulse_pair_dom`, `impulse_below_V_det` and their statements: false at small comparison
+  radius (analytic counterexample, `harness/notes/B.5.9-counterexample.md`); Proposition 6 uses the
+  two-radius argument of `SlowDomAssembly`.
+No frozen paper statement changed.
+
+### 2026-12-23 — B.6.7 `trajectory_cluster_events`: overlap bound corrected (orchestrator)
+
+The open leaf bounded the overlap of disjoint clusters by `N^{2k} u^{2k-1}` (term `j = 0` of the sum).
+Two disjoint clusters are independent, of probability `u^{k-1}` each, so the bound is
+`N^{2k} u^{2k-2}`, as printed at rev3 L2176-2180. The leaf now has this term and the sum over
+`1 ≤ j < k`. `trajectory_lower_bound` keeps its statement; its deduction uses the paper's
+`N² u ≪ 1` (`visitSharp_N2u_le`: `N² u ≤ N^{-1/4}`) instead of `N u ≤ 1/N`. Found by the audit
+`harness/notes/audit-open-2026-12-23.md`.
+
+### 2026-12-23 — B.I7.1 `hNegPairing_fluctElement` moved (orchestrator)
+
+The statement is unchanged but now lives, proved, in `Long/S7Fluct/ElementPairing.lean`: its proof
+uses the Fourier inversion lemmas of `PairingIdentity`, which imports `Infra/Fluct/Sobolev.lean`.

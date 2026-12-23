@@ -1,7 +1,8 @@
 module
 
 public import CoulombCutoff.Infra.Flow.Dependence
-public import CoulombCutoff.Infra.Flow.Osgood
+public import CoulombCutoff.Infra.Flow.TimeDependent
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.MeanValue

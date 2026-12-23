@@ -40,7 +40,6 @@ public import CoulombCutoff.Infra.Probability.Pinsker
 public import CoulombCutoff.Infra.Probability.Norms
 public import CoulombCutoff.Infra.Probability.MomentTail
 public import CoulombCutoff.Infra.Probability.Laplace
-public import CoulombCutoff.Infra.Probability.Khintchine
 public import CoulombCutoff.Infra.Probability.MomentInequalities
 public import CoulombCutoff.Infra.Probability.GLZSteps
 public import CoulombCutoff.Infra.Probability.GLZGram
@@ -54,7 +53,6 @@ public import CoulombCutoff.Infra.Flow.Existence
 public import CoulombCutoff.Infra.Flow.Group
 public import CoulombCutoff.Infra.Flow.TimeDependent
 public import CoulombCutoff.Infra.Flow.Dependence
-public import CoulombCutoff.Infra.Flow.Osgood
 public import CoulombCutoff.Infra.Flow.Variation
 public import CoulombCutoff.Infra.Flow.Shears
 public import CoulombCutoff.Infra.Flow.Trotter
@@ -178,7 +176,7 @@ public import CoulombCutoff.Long.S2Law.PropLog
 public import CoulombCutoff.Long.S2Law.PropPaths
 public import CoulombCutoff.Long.S2Law.Conventions
 public import CoulombCutoff.Long.S2Law.Disjoint
-public import CoulombCutoff.Long.S2Law.Cayley
+public import CoulombCutoff.Long.S2Law.DisjointAux
 public import CoulombCutoff.Long.S2Law.ForestAux
 public import CoulombCutoff.Long.S2Law.Forest
 public import CoulombCutoff.Long.S2Law.Delete
@@ -310,6 +308,13 @@ public import CoulombCutoff.Long.S4Pair.ShortAverageGoodInputs
 public import CoulombCutoff.Long.S4Pair.ShortAverageGoodScales
 public import CoulombCutoff.Long.S4Pair.ShortAverageShiftedRows
 public import CoulombCutoff.Long.S4Pair.ShortAverageMixedCap
+public import CoulombCutoff.Long.S4Pair.ShortAverageBadTimes
+public import CoulombCutoff.Long.S4Pair.ShortAverageVisitMean
+public import CoulombCutoff.Long.S4Pair.ShortAverageRowBudget
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinalDefs
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinal
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinalNumerics
+public import CoulombCutoff.Long.S4Pair.ShortAverageFinalPointwise
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
@@ -351,6 +356,7 @@ public import CoulombCutoff.Long.S5Paths.SlowPartnersLocal
 public import CoulombCutoff.Long.S5Paths.SlowPartnersHalfAux
 public import CoulombCutoff.Long.S5Paths.ImpulseMarksAux
 public import CoulombCutoff.Long.S5Paths.SlowPartners
+public import CoulombCutoff.Long.S5Paths.SlowDomObstruction
 public import CoulombCutoff.Long.S5Paths.SecondEstimateAux
 public import CoulombCutoff.Long.S5Paths.MultNetAux
 public import CoulombCutoff.Long.S5Paths.MultArithAux
@@ -410,6 +416,7 @@ public import CoulombCutoff.Long.S7Fluct.RegularityAux
 public import CoulombCutoff.Long.S7Fluct.Regularity
 public import CoulombCutoff.Long.S7Fluct.ConvergenceAux
 public import CoulombCutoff.Long.S7Fluct.PairingIdentity
+public import CoulombCutoff.Long.S7Fluct.ElementPairing
 public import CoulombCutoff.Long.S7Fluct.OneParticle
 public import CoulombCutoff.Long.S7Fluct.Convergence
 public import CoulombCutoff.Long.S7Fluct.CorrectionPairTotal

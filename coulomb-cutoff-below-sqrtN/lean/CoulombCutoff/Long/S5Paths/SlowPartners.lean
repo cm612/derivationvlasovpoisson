@@ -33,7 +33,7 @@ the time integral and kept there; `C` of the kernel is the comparison constant `
 are made explicit (the start is reached before the stop).
 
 Main declarations: `slowKernel`, `slowEvent`, `slow_partners_local`, `slow_partners_global` (leaves), `slow_partners_excluded`,
-`slow_kernel_bounds` (leaf), `impulseEvent`, `impulse_pair_dom` (leaf), `impulse_below_V_det`,
+`slow_kernel_bounds`, `impulseEvent`, `PathData.impulseBelowV_eq_sum`,
 `slowKernel_mono_LJ`, `slowKernel_measurable`, `impulse_below_V_marks`,
 `slow_partners_half`, `impulse_below_V_fixed`, `impulse_below_V`.
 The union over the `O(N²)` starts and `eq:transfer` are `initialLaw_scale_union`
@@ -607,40 +607,6 @@ noncomputable def slowRowSum (φ : ℝ → ℝ → Phase → Phase) (β : ℝ) (
   ∑ k ∈ Finset.univ.erase j, slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U)
     ((rangeOf β).Sslow β N H U) ((rangeOf β).bsc N) Ck (Z j) (Z k)
 
-/-- **Domination by the kernel `B`** (rev3 L1776-1786; B.5.9; deterministic): there
-are a kernel constant `C_k ≥ 1` and `C_dom > 0` such that up to the stop, for every possible
-partner `j` of `i` without a very slow encounter, the impulse below `V` is at most `C_dom` times the
-row sum of `slowKernel` (constant `C_k`) at the marks `Φ_a(Z₀)`.
-
-Informal proof: up to the stop, `|ė_j| ≲ η` (`BeforeStop`: `d(Z_j, Z̄_j) ≤ C_s η`, and the
-reference flow is Lipschitz in the mark on `[0, T]`), so `|e_j(s)| ≲ η s ≲ H η` on `J`
-(`L_J ≤ H`, or `H = 1`, `L_J = T` globally).  On the support `|x| ≤ b` of `G = K_ε - K_far`,
-`|G(x)| ≲ (ε + |x|)⁻²` (`IsCutoffKernel`, `farKernelLong`).  Actual distances `≥ C' H η`:
-`|Y_s| ≤ |x| + O(Hη) ≤ C_k b` and `(ε + |x|)⁻² ≲ (Hη + |Y_s|)⁻²`, the first term of `B` (time
-integral, `1_{Hη ≤ b}` as there is nothing to bound if `Hη > b`).  Actual distances `< C' H η`:
-no very slow encounter gives `d(z_j, z_k) ≥ C_c S ≫ H η`, the relative speed at contact is
-comparable to `d(z_j, z_k)` (reference flow over `J`), `< V` gives `d(z_j, z_k) ≤ C_k V`, and
-contacts are sustained approaches (`contact_speed_stable`), so `impulse_of_speed` bounds the impulse
-of the `O(1)` contacts of the pair by `C η²/max(S, d)`, the second term of `B`. -/
-def ImpulseBelowVDetStatement : Prop :=
-  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
-  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∃ Ck Cdom : ℝ, 1 ≤ Ck ∧ 0 < Cdom ∧
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
-    ∀ U H a LJ ts : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ts ≤ T →
-    ∀ Z₀ : Config N,
-      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
-        B Cs ts Z₀ →
-    ∀ i j : Fin N,
-      j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).partners
-        Z₀ Cc U H a LJ i →
-      ¬ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).VerySlow
-        Z₀ Cc U H a LJ j →
-      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).impulseBelowV
-          Z₀ U H a LJ ts j ≤
-        Cdom * slowRowSum φ β N a LJ H U Ck (Φ a Z₀) j
-
 /-- The impulse of `G/N` received by `j` from the single particle `k` on `[a, min(a + L_J, ts)]`
 at relative speed `< V` (one summand of `PathData.impulseBelowV`). -/
 noncomputable def PathData.pairImpulseBelowV {N : ℕ} (pd : PathData N) (Z₀ : Config N)
@@ -656,69 +622,6 @@ theorem PathData.impulseBelowV_eq_sum {N : ℕ} (pd : PathData N) (Z₀ : Config
     (U H a LJ ts : ℝ) (j : Fin N) :
     pd.impulseBelowV Z₀ U H a LJ ts j =
       ∑ k ∈ Finset.univ.erase j, pd.pairImpulseBelowV Z₀ U H a LJ ts j k := rfl
-
-/-- **Domination of one pair impulse by the kernel** (rev3 L1776-1786; B.5.9; deterministic leaf,
-risk H): the per-pair form of `ImpulseBelowVDetStatement`, for every `k ≠ j`
-`∫_J 1_{|v_j - v_k| < V} N⁻¹ |G(x_j - x_k)| ≤ C_dom B(z_j, z_k)`, `B = slowKernel` with constant
-`C_k` at the marks `z = Φ_a(Z₀)`, `G = K_ε - K_far = χ(2|·|/b) K_ε`.
-
-Informal proof (rev3 L1776-1786).  (1) Errors: up to the stop `d(Z_j(t), φ_{t,0} Z_j(0)) ≤ C_s η`
-(`BeforeStop`) and the reference flow is `Lip`-Lipschitz on `[0, T]` (`hasLip`, composition
-`φ_{t,a} ∘ φ_{a,0} = φ_{t,0}`), so `|e_j(s)| ≤ C_e η`, `C_e = (1 + Lip) C_s`, on `J ∩ [a, ts]`
-(as in `multAux_encounter_dist`).  (2) Kernel: `G(x) = 0` for `|x| ≥ b/2` (`χ` supported in
-`[0, 1]`) and `|G(x)| ≤ |K_ε(x)| ≤ C |x|⁻²` (`IsCutoffKernel`).  (3) Far times
-`|x_j - x_k| ≥ C' H η`: `|Y_{s-a}| ≤ |x| + 2 C_e η ≤ C_k b` and `Hη + |Y_{s-a}| ≤ C |x|`, so the
-integrand is `≤ C N⁻¹ 1_{Hη ≤ b, |Y| ≤ C_k b} (Hη + |Y_{s-a}|)⁻²` (if `Hη > b` then
-`|x| ≥ C'Hη > b/2` and `G = 0`); integrate over `s - a ∈ [0, L_J]`: the first term of `B`.
-(4) Near times `|x_j - x_k| < C' H η`: then `min_J |Y| ≤ (C' + 2C_e) H η ≤ C_k H η` and, at such a
-time with `|v_j - v_k| < V`, `d(z_j, z_k) ≤ 2 Lip (2 C_e η + C' H η + V) ≤ C_k V`; no very slow
-encounter (`¬ VerySlow`, comparison constant `C_c`) gives `d(z_j, z_k) > C_c S`, the relative
-speed at contact is `≳ d(z_j, z_k)`, contacts are sustained approaches (`contact_speed_stable`),
-and `impulse_of_speed` bounds the impulse of the `O(1)` contacts by `C η²/max(S, d)`: the second
-term of `B`.  Caveat (why risk H): step (4) needs the near zone `|Y| ≤ (C' + 2C_e) H η` to be
-inside the very slow zone `|Y| ≤ C_c H η`, i.e. `C_c H ≥ C' + 2 C_e`; the paper takes the
-comparison constant `C` large (depending on `C_s` and the data), while here `C_c ≥ 1` is arbitrary
-and `H = 1` on the global scales.  If this fails, the statement has to be read with `C_c` large. -/
-def ImpulsePairDomStatement : Prop :=
-  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
-  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∀ B Cs Δ Cc : ℝ, 0 < B → 0 < Cs → 0 < Δ → 1 ≤ Cc → ∃ Ck Cdom : ℝ, 1 ≤ Ck ∧ 0 < Cdom ∧
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
-    ∀ U H a LJ ts : ℝ, IsPathScale (rangeOf β) N T Δ U H a LJ → a ≤ ts → ts ≤ T →
-    ∀ Z₀ : Config N,
-      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).BeforeStop
-        B Cs ts Z₀ →
-    ∀ i j : Fin N,
-      j ∈ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).partners
-        Z₀ Cc U H a LJ i →
-      ¬ (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ : PathData N).VerySlow
-        Z₀ Cc U H a LJ j →
-    ∀ k : Fin N, k ≠ j →
-      (⟨β, κ, T, fin, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, χ, Φ⟩ :
-          PathData N).pairImpulseBelowV Z₀ U H a LJ ts j k ≤
-        Cdom * slowKernel φ β N a LJ H ((rangeOf β).Vcut N H U) ((rangeOf β).Sslow β N H U)
-          ((rangeOf β).bsc N) Ck (Φ a Z₀ j) (Φ a Z₀ k)
-
-/-- Legacy deterministic auxiliary statement (rev3 L1776-1786, B.5.9).
-The arbitrary small comparison radius has an analytic counterexample, documented
-in `CounterexampleImpulsePairDom.md` (not a Lean refutation). This declaration and the
-row-sum version below are not used by the verified Proposition 6. -/
-theorem impulse_pair_dom : ImpulsePairDomStatement := by
-  sorry
-
-/-- rev3 L1776-1786 (B.5.9); see `ImpulseBelowVDetStatement`: sum the per-pair domination
-`impulse_pair_dom` over `k ≠ j`. -/
-theorem impulse_below_V_det : ImpulseBelowVDetStatement := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
-  obtain ⟨Ck, Cdom, hCk, hCdom, hpair⟩ :=
-    impulse_pair_dom ω T β c C₀ κ χ W n fin ϕ Cg hP B Cs Δ Cc hB hCs hΔ hCc
-  refine ⟨Ck, Cdom, hCk, hCdom, ?_⟩
-  intro f φ N Kε hS Φ hΦ U H a LJ ts hs hats htsT Z₀ hstop i j hj hslow
-  rw [PathData.impulseBelowV_eq_sum, slowRowSum, Finset.mul_sum]
-  exact Finset.sum_le_sum fun k hk =>
-    hpair f φ N Kε hS Φ hΦ U H a LJ ts hs hats htsT Z₀ hstop i j hj hslow k
-      (Finset.ne_of_mem_erase hk)
 
 /-- **Large kernel row sums are rare** (rev3 L1786-1803; B.5.9; probabilistic):
 for any kernel constant `C_k ≥ 1` and `C_dom > 0`, up to the stop, at a fixed start `(U, H, a)`, more
@@ -1977,7 +1880,7 @@ theorem slow_partners_half : SlowPartnersHalfStatement := by
         nlinarith))
 
 /-! The final two probabilistic proofs `impulse_below_V_fixed` and `impulse_below_V`
-are in `SlowDomAssembly`. They use the two-radius comparison instead of the
-standalone deterministic assertion `impulse_pair_dom`. -/
+are in `SlowDomAssembly`. They use a two-radius comparison: the deterministic domination at a
+single small comparison radius fails (`harness/notes/B.5.9-counterexample.md`). -/
 
 end CoulombCutoff

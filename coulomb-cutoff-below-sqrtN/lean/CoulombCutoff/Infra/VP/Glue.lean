@@ -13,8 +13,8 @@ paper item. The paper (rev4 L277--279) solves forward in time (Grass, Thm 4.2.1)
 reversal for `t < 0`; it needs no uniqueness. Here two classical solutions that agree at one time
 `t₀` are glued *at that time only* (`glueAt`): both are `C¹` and the equation fixes `∂ₜf(t₀)` from
 `f(t₀)` and `E(t₀)`, so the full derivatives agree at `t₀` and the piecewise function is `C¹`.
-This replaces the uniqueness theorem `vp_solution_unique_on` (now unused) in the assembly of
-A.I5.5 and in the continuation argument of A.I5.3.
+No uniqueness theorem is needed in the assembly of A.I5.5 or in the continuation argument of
+A.I5.3.
 
 Main declarations: `glueAt`, `IsClassicalVPSolutionOn.glue`, `IsClassicalVPSolutionOn.timeShift`,
 `IsClassicalVPSolutionOn.of_iUnion`.
@@ -142,7 +142,7 @@ theorem glueAt_eventuallyEq_right {t₀ t : ℝ} {f₁ f₂ : ℝ → Phase → 
 
 /-- The derivative of the glued function is that of `f₁` for `t ≤ t₀` and that of `f₂` for
 `t ≥ t₀` (G3; L). Hint: for `t < t₀` (resp. `t > t₀`) the functions agree near `(t, z)`
-(`Filter.EventuallyEq.fderiv_eq`, as `loc` in `exists_vpSolution_on_union`); at `t = t₀` use
+(`Filter.EventuallyEq.fderiv_eq`); at `t = t₀` use
 `hasFDerivAt_glueAt` and `fderiv_eq_of_eq`. -/
 theorem IsClassicalVPSolutionOn.fderiv_glueAt {ω : ℝ} {J₁ J₂ : Set ℝ} {f₁ f₂ : ℝ → Phase → ℝ}
     (h₁ : IsClassicalVPSolutionOn ω J₁ f₁) (h₂ : IsClassicalVPSolutionOn ω J₂ f₂) {t₀ : ℝ}
@@ -189,7 +189,7 @@ on `(J₁ ∩ (-∞, t₀]) ∪ (J₂ ∩ [t₀, ∞))`. Hint: the domain is an 
 `hasFDerivAt_glueAt`, continuity of `fderiv` by `ContinuousOn.union_of_isClosed` on the two
 relatively closed halves (`fderiv_glueAt`); the field is `E[f₁]` for `t ≤ t₀` and `E[f₂]` for
 `t ≥ t₀` (`selfField_congr_time`), so its continuity, that of `∇ₓE`, differentiability and the
-equation follow piecewise; `field_bounded` split at `t₀` as in `exists_vpSolution_on_union`. -/
+equation follow piecewise; `field_bounded` split at `t₀`. -/
 theorem IsClassicalVPSolutionOn.glue {ω : ℝ} {J₁ J₂ : Set ℝ} {f₁ f₂ : ℝ → Phase → ℝ}
     (h₁ : IsClassicalVPSolutionOn ω J₁ f₁) (h₂ : IsClassicalVPSolutionOn ω J₂ f₂) {t₀ : ℝ}
     (ht₁ : t₀ ∈ J₁) (ht₂ : t₀ ∈ J₂) (h0 : f₁ t₀ = f₂ t₀) :
@@ -332,7 +332,7 @@ theorem IsClassicalVPSolutionOn.timeShift {ω : ℝ} {J : Set ℝ} {f : ℝ → 
 
 /-- Exhaustion (L-M, ~100 lines): if `f` agrees on each `J n` (increasing) with a classical
 solution `F n` on `J n`, then `f` is a classical solution on `⋃ n, J n`. Hint: every property but
-`field_bounded` is local in `t` (copy the `loc` argument of `exists_vpSolution_on_union`); for
+`field_bounded` is local in `t`; for
 `[a, b]` with `a ∈ J n`, `b ∈ J m`, both lie in `J (max n m)` (monotone), so `[a, b] ⊆ J (max n m)`
 (`ordConnected`) and the bound of `F (max n m)` applies; `isOpen_iUnion`, and the union of an
 increasing family of intervals is an interval. -/
