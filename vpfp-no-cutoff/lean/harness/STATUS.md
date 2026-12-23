@@ -141,3 +141,5 @@
 | ENDGAME E6 | `comp_block_of_calA`, `comp_block_tv_of`, `switch_cost` | `Endgame/Block.lean` | PROVED, standard axioms, in the root module |
 | ENDGAME E9, `repulsive_iid_bound` | **the frozen claim `RepulsiveIIDBoundClaim`** (propagation of chaos on path space for the repulsive sign, independent data, with rate) | `Endgame/Final.lean` | **PROVED, standard axioms, no open hypothesis** |
 | ENDGAME E9, `all_frozen_of` | the four frozen claims from the three statements still open: exit estimate for attraction, forward part, path bound | `Endgame/Final.lean` | PROVED, standard axioms, in the root module |
+| STOPS A3/A4, `exit_R_attractive` | exit through a first close approach, attraction: `≤ C e^{4M²}/log N` | `Stops/{FirstTerms,FirstFlux,FirstApproach,FirstUnion,FirstFinal}.lean` | PROVED, standard axioms, in the root module |
+| ENDGAME, `stop_exists_all`, `iid_bound_all` | the good stop, and the bound for independent data with rate, **for both signs, without open hypotheses** | `Endgame/Final.lean` | **PROVED, standard axioms**; open: forward part, path bound |

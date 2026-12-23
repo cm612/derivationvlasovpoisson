@@ -197,11 +197,16 @@ public import VPFPChaos.Stops.ExitQRow
 public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
+public import VPFPChaos.Stops.FirstApproach
 public import VPFPChaos.Stops.FirstDefs
 public import VPFPChaos.Stops.FirstDual
+public import VPFPChaos.Stops.FirstFinal
+public import VPFPChaos.Stops.FirstFlux
 public import VPFPChaos.Stops.FirstGen
 public import VPFPChaos.Stops.FirstHit
+public import VPFPChaos.Stops.FirstTerms
 public import VPFPChaos.Stops.FirstTest
+public import VPFPChaos.Stops.FirstUnion
 public import VPFPChaos.Stops.HierStopped
 public import VPFPChaos.Stops.HitSign
 public import VPFPChaos.Stops.Initial
