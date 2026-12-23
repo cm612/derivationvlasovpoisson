@@ -115,3 +115,16 @@ The blueprint statements of the parts now have the constant `C` after `T` (DECIS
 
 E3 is complete, E4 (`likelihood_transfer`, `Y_second_moment`) is accepted: compiled, standard axioms; the E2 facts as named hypotheses (`DeltaGood`, `CompEqOriginal`, `CompEntropyTime`) are the right form. In the root module. Go on with E5 (reusable for E8), then E6 and E8 as in the previous answer.
 News: `Endgame/Assembly.lean` proves the frozen statements from the named parts; what is needed from you in the end is `IidBoundStatement` (through `CompBlockStatement`, `SwitchCostStatement`) and `PathBoundStatement`.
+
+## 2026-12-23, information
+`occ_shell`, `occ_pair` (as `occ_pair_of`, `Endgame/OccPair.lean`) and the whole occupation claim (`occupation_part_of`, `Endgame/OccupationPart.lean`) are proved here and are on `main`. `dual_duhamel` has no stub any more. E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`) is proved in `Endgame/{DeltaGood,CompPaths,CompExch}.lean`; `comp_entropy_time` follows soon in `Endgame/Comparison.lean`. Merge `main` before E8 and use these theorems directly instead of named hypotheses. The order of your work is unchanged: E5, E6, E8.
+* 2026-12-23: `Endgame/Comparison.lean` is complete and on `main` (all five facts of E2, statements of the blueprint, no hypothesis): replace `DeltaGood`, `CompEqOriginal`, `CompEntropyTime` by the theorems when it is convenient.
+
+## 2026-12-23: division of E6 and E8
+
+Team A writes the general lemmas of E6 now, in `Endgame/Block.lean`: `comp_block_of_calA` (the total-variation bound of a block from a bound `𝒜(T) ≤ B`, any `B`) and `switch_cost` (blueprint statement). Do not write `Block.lean`; if you have already begun it, push it now and say so.
+Yours: E5 (`integrand_bound`, `calA_bound`, reusable Gronwall step), then `comp_block_tv` as a corollary of the two, then E8: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`, `path_bound_part`.
+
+## 2026-12-23, answer to 6cce6f6: ACCEPTED, merged
+
+`integrand_bound` and the reusable `integrand_cost_bound`: compiled, standard axioms, statements equal to the blueprint up to the three named facts, which are now theorems. In the root module. Go on with the Gronwall step, `calA_bound`, `comp_block_tv` (with `comp_block_of_calA` of `Endgame/Block.lean`, which the auditor writes now), then E8. Please add an entry to REPORT-W2 with each push.

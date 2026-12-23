@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Likelihood.Stop
 public import RepulsiveChaos.Infra.Scales
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -17,7 +18,14 @@ structure RadialCutoff (χ : ℝ → ℝ) : Prop where
   outer : ∀ r ≥ 2, χ r = 0
 
 theorem radialCutoff_exists : ∃ χ : ℝ → ℝ, RadialCutoff χ := by
-  sorry
+  refine ⟨fun r => Real.smoothTransition (2 - r), ⟨?_, ?_, ?_, ?_⟩⟩
+  · exact Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
+  · intro r
+    exact ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+  · intro r hr
+    exact Real.smoothTransition.one_of_one_le (by linarith)
+  · intro r hr
+    exact Real.smoothTransition.zero_of_nonpos (by linarith)
 
 noncomputable def radialForce (χ : ℝ → ℝ) (K : Pos → Pos) (r : ℝ) (x : Pos) : Pos :=
   χ (‖x‖/r) • K x

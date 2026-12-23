@@ -335,10 +335,20 @@ theorem dd_Pfree_meas (I : Interaction) {τ : ℝ} (hτ : 0 < τ) {h : Phase →
   rw [e]
   exact (hj.stronglyMeasurable.integral_prod_right (ν := volume)).measurable
 
+/-- The phase space carries a Haar measure (the product of Lebesgue measures). -/
+instance dd_instHaarPhase : (volume : Measure Phase).IsAddHaarMeasure := by
+  show (volume.prod volume : Measure Phase).IsAddHaarMeasure
+  infer_instance
+
+/-- A property which holds almost everywhere holds at `(x + τ v, v) + q` for almost every `q`. -/
+theorem dd_ae_shift {P : Phase → Prop} (h : ∀ᵐ z ∂(volume : Measure Phase), P z) (τ : ℝ) (z : Phase) :
+    ∀ᵐ q : Pos × Pos, P (z.1 + τ • z.2 + q.1, z.2 + q.2) :=
+  (measurePreserving_add_left (volume : Measure Phase) (z.1 + τ • z.2, z.2)).quasiMeasurePreserving.ae h
+
 /-- Pointwise convergence of `Pfree` under bounded pointwise convergence of the test functions. -/
 theorem dd_Pfree_tendsto (I : Interaction) {τ C : ℝ} (hτ : 0 < τ) {Gn : ℕ → Phase → ℝ}
     {G : Phase → ℝ} (hGn : ∀ n, Measurable (Gn n)) (hbd : ∀ n z, |Gn n z| ≤ C)
-    (hlim : ∀ z, Tendsto (fun n => Gn n z) atTop (𝓝 (G z))) (z : Phase) :
+    (hlim : ∀ᵐ z ∂(volume : Measure Phase), Tendsto (fun n => Gn n z) atTop (𝓝 (G z))) (z : Phase) :
     Tendsto (fun n => Pfree I.σ τ (Gn n) z) atTop (𝓝 (Pfree I.σ τ G z)) := by
   unfold Pfree
   simp only [if_pos hτ]
@@ -351,8 +361,8 @@ theorem dd_Pfree_tendsto (I : Interaction) {τ C : ℝ} (hτ : 0 < τ) {Gn : ℕ
     rw [norm_mul, Real.norm_of_nonneg (gam_nonneg I.σ τ I.σ_pos hτ q), Real.norm_eq_abs]
     exact (mul_le_mul_of_nonneg_left (hbd n _) (gam_nonneg I.σ τ I.σ_pos hτ q)).trans_eq
       (mul_comm _ _)
-  · refine ae_of_all _ fun q => ?_
-    exact (hlim _).const_mul _
+  · filter_upwards [dd_ae_shift hlim τ z] with q hq
+    exact hq.const_mul _
 
 /-- The explicit velocity gradient of `Pfree` for a bounded measurable test function. -/
 theorem dd_grad_formula (I : Interaction) {τ : ℝ} (hτ : 0 < τ) {h : Phase → ℝ} (hh : Measurable h)
@@ -364,7 +374,7 @@ theorem dd_grad_formula (I : Interaction) {τ : ℝ} (hτ : 0 < τ) {h : Phase �
 /-- Pointwise convergence of the velocity gradient of `Pfree`. -/
 theorem dd_grad_tendsto (I : Interaction) {τ C : ℝ} (hτ : 0 < τ) {Gn : ℕ → Phase → ℝ}
     {G : Phase → ℝ} (hGn : ∀ n, Measurable (Gn n)) (hbd : ∀ n z, |Gn n z| ≤ C)
-    (hlim : ∀ z, Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
+    (hlim : ∀ᵐ z ∂(volume : Measure Phase), Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
     (hG : Measurable G) (hGb : ∀ z, |G z| ≤ C) (z : Phase) :
     Tendsto (fun n => gradient (fun v => Pfree I.σ τ (Gn n) (z.1, v)) z.2) atTop
       (𝓝 (gradient (fun v => Pfree I.σ τ G (z.1, v)) z.2)) := by
@@ -382,8 +392,8 @@ theorem dd_grad_tendsto (I : Interaction) {τ C : ℝ} (hτ : 0 < τ) {Gn : ℕ 
     refine ae_of_all _ fun q => ?_
     rw [norm_smul, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_right (hbd n _) (norm_nonneg _)
-  · refine ae_of_all _ fun q => ?_
-    exact (hlim _).smul_const _
+  · filter_upwards [dd_ae_shift hlim τ z] with q hq
+    exact hq.smul_const _
 
 /-- Measurability in the phase variable of the velocity gradient of `Pfree`. -/
 theorem dd_grad_meas (I : Interaction) {τ : ℝ} (hτ : 0 < τ) {h : Phase → ℝ} (hh : Measurable h)
@@ -409,21 +419,19 @@ theorem dd_dual_test (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : 
           (gradient (fun v => Pfree I.σ (t - s) G (z.1, v)) z.2) ∂(f s) :=
   (dd_dual_test_ok I hf hG hT ht).2
 
-/-- **Dual identity passes to bounded pointwise limits.** -/
-theorem dd_dual_limit (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : ℝ → Measure Phase}
+/-- **The dual identity passes to bounded limits almost everywhere**, for `f_t` and for the Lebesgue measure. -/
+theorem dd_dual_limit_ae (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : ℝ → Measure Phase}
     {E : ℝ → Pos → Pos} (hf : IsLinSol I T fIn f E) (hT : (T : ℝ) ≤ 1) {t : ℝ}
     (ht : t ∈ Ioc (0 : ℝ) T) {Gn : ℕ → Phase → ℝ} {G : Phase → ℝ} {C : ℝ}
     (hGn : ∀ n, Measurable (Gn n)) (hbd : ∀ n z, |Gn n z| ≤ C)
-    (hlim : ∀ z, Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
+    (hG : Measurable G) (hGb : ∀ z, |G z| ≤ C) (hlim : ∀ᵐ z ∂(volume : Measure Phase), Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
+    (hlimf : ∀ᵐ z ∂(f t), Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
     (hok : ∀ n, dd_DualOK I fIn f E (Gn n) t) :
     dd_DualOK I fIn f E G t := by
   have hint : ∀ n, IntervalIntegrable (fun s => ∫ z, inner ℝ (E s z.1)
       (gradient (fun v => Pfree I.σ (t - s) (Gn n) (z.1, v)) z.2) ∂(f s)) volume 0 t :=
     fun n => (hok n).1
   have hid : ∀ n, dd_DualId I fIn f E (Gn n) t := fun n => (hok n).2
-  have hG : Measurable G := measurable_of_tendsto_metrizable hGn (tendsto_pi_nhds.2 hlim)
-  have hGb : ∀ z, |G z| ≤ C := fun z =>
-    le_of_tendsto (continuous_abs.continuousAt.tendsto.comp (hlim z)) (Eventually.of_forall fun n => hbd n z)
   have ht0 : 0 < t := ht.1
   have htT : t ≤ T := ht.2
   have ht1 : t ≤ 1 := htT.trans hT
@@ -439,7 +447,7 @@ theorem dd_dual_limit (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f :
     tendsto_integral_of_dominated_convergence (fun _ => C)
       (fun n => (hGn n).aestronglyMeasurable) (integrable_const C)
       (fun n => ae_of_all _ fun z => by rw [Real.norm_eq_abs]; exact hbd n z)
-      (ae_of_all _ fun z => hlim z)
+      hlimf
   have hP : Tendsto (fun n => ∫ z, Pfree I.σ t (Gn n) z ∂(initialMeasure fIn)) atTop
       (𝓝 (∫ z, Pfree I.σ t G z ∂(initialMeasure fIn))) :=
     tendsto_integral_of_dominated_convergence (fun _ => C * ∫ q, gam I.σ t q)
@@ -552,10 +560,17 @@ theorem dd_dual_limit (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f :
   refine ⟨?_, hidG⟩
   exact (intervalIntegrable_iff_integrableOn_Ioo_of_le ht0.le).2 hIG
 
-/-- The phase space carries a Haar measure (the product of Lebesgue measures). -/
-instance dd_instHaarPhase : (volume : Measure Phase).IsAddHaarMeasure := by
-  show (volume.prod volume : Measure Phase).IsAddHaarMeasure
-  infer_instance
+/-- The dual identity passes to bounded pointwise limits. -/
+theorem dd_dual_limit (I : Interaction) {T : ℝ≥0} {fIn : Phase → ℝ} {f : ℝ → Measure Phase}
+    {E : ℝ → Pos → Pos} (hf : IsLinSol I T fIn f E) (hT : (T : ℝ) ≤ 1) {t : ℝ}
+    (ht : t ∈ Ioc (0 : ℝ) T) {Gn : ℕ → Phase → ℝ} {G : Phase → ℝ} {C : ℝ}
+    (hGn : ∀ n, Measurable (Gn n)) (hbd : ∀ n z, |Gn n z| ≤ C)
+    (hlim : ∀ z, Tendsto (fun n => Gn n z) atTop (𝓝 (G z)))
+    (hok : ∀ n, dd_DualOK I fIn f E (Gn n) t) :
+    dd_DualOK I fIn f E G t :=
+  dd_dual_limit_ae I hf hT ht hGn hbd (measurable_of_tendsto_metrizable hGn (tendsto_pi_nhds.2 hlim))
+    (fun z => le_of_tendsto (continuous_abs.continuousAt.tendsto.comp (hlim z)) (Eventually.of_forall fun n => hbd n z))
+    (ae_of_all _ hlim) (ae_of_all _ hlim) hok
 
 /-- The Lebesgue measure on phase space is invariant under negation. -/
 instance dd_instNegPhase : (volume : Measure Phase).IsNegInvariant := by
