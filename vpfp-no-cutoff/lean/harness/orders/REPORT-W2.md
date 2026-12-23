@@ -1,5 +1,17 @@
 # dot W2 report
 
+## 2026-12-23 — proof commit 4205d0c
+
+- **PROVED** `Endgame/Columns.lean`: `force_decomposition'`.
+  Team A's `K_neg` in `Setting/Oddness.lean` gives equal norms for
+  reversed far-kernel entries, including both zero entries below the
+  cutoff. The existing row assumption therefore supplies the column
+  assumption with the same constant.
+- This discharges the deferred column input, retaining only the
+  already approved `0 < D` and `0 ≤ b` additions to the original
+  blueprint. `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+  No raised heartbeat limit.
+
 ## 2026-12-23 — proof commit 6c45ffa
 
 - **PROVED** `VPFPChaos/Occupation/ValueBound.lean`:
