@@ -174,8 +174,11 @@ public import VPFPChaos.Occupation.GeneratorBound
 public import VPFPChaos.Occupation.GradientBound
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Occupation.ValueBound
+public import VPFPChaos.Remark3.Approx
 public import VPFPChaos.Remark3.Defs
+public import VPFPChaos.Remark3.Moment
 public import VPFPChaos.Remark3.Range
+public import VPFPChaos.Remark3.Trace
 public import VPFPChaos.Setting.Basic
 public import VPFPChaos.Setting.Forward
 public import VPFPChaos.Setting.Kernel

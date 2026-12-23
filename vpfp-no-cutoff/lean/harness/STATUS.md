@@ -152,3 +152,4 @@
 | FULL BUILD | `lake build VPFPChaos` from source, 7555 jobs, then `scripts/audit.sh` | | PASSED 2026-12-23 at `6f3daf7` |
 
 | R3 (range) | `Remark3.forward_range_part`: the forward equation for `k = o(N^{1/3})` | `Remark3/{Defs,Range}.lean` | PROVED (haikuC28), no hypotheses, standard axioms |
+| R3 (part) | `trace_L1`, `phi_approx`, `trunc_approx`, `moment10_le` | `Remark3/{Trace,Approx,Moment}.lean` | PROVED (haikuC28), standard axioms |
