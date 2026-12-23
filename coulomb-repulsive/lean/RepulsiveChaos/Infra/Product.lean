@@ -3,6 +3,7 @@ module
 public import RepulsiveChaos.Setting.Basic
 public import RepulsiveChaos.Infra.Product.P1
 public import RepulsiveChaos.Infra.Product.P2
+public import RepulsiveChaos.Infra.Product.P3
 public import CoulombCutoff.Infra.Probability.Undecouple
 
 @[expose] public section
@@ -69,7 +70,7 @@ theorem two_time_mass (T pad C c : ℝ) :
       CoulombCutoff.initialMeasure (f t)
         {z' | ‖z.1-z'.1‖ ≤ y ∧ ‖(φ s t z).1-(φ s t z').1‖ ≤ r} ≤
         ENNReal.ofReal (B * min (min (y^3) (r^3)) (y^3*r^3/(s-t)^3)) := by
-  sorry
+  exact two_time_mass_proof T pad C c
 
 /-- P4: direct use of the checked generic Part A inequality. Sup bound is finite. -/
 theorem pair_glz :
