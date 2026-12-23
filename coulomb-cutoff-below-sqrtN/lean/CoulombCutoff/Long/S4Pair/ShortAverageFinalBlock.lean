@@ -225,7 +225,7 @@ theorem shortAvg_block : ShortAvgBlockStatement := by
           rcases hv' with hv'e | hv'
           · rw [hv'e]; exact ⟨by linarith [hts.1], by linarith [hts.2]⟩
           · exact ⟨by linarith [hv'.1, ha.1], by linarith [hv'.2, ha.2, hts.2, hh1]⟩
-        have hh := (hcons q.f q.φ N q.Kε q.sol).2.2 v hvT v' hv'T u u'
+        have hh := (hcons q.f q.φ N q.Kε q.ob q.sol).2.2 v hvT v' hv'T u u'
         exact hh.trans (mul_le_mul_of_nonneg_right hLipC (norm_nonneg _))
       have hfieldL : ∀ s ∈ Icc a (a + 2 * h), ∀ x : Pos, ‖selfField c_l.ω c_l.f s x‖ ≤ A := by
         intro s hs x

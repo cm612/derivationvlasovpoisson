@@ -38,7 +38,7 @@ Differs from the paper: D3 (outer measure), D6 (`N ≥ 2`), D19; `N ≥ N₀` (f
 satisfied with `R = 0`); the integral is a lower Lebesgue integral (equal to the Bochner integral
 when `R` is integrable along the path, B.4.15).
 
-Main declarations: `ShortAverageStatement`, `int_R_small`.
+Main declaration: `ShortAverageStatement`. It is proved as `int_R_small` in `ShortAverageProof.lean`.
 -/
 
 @[expose] public section
@@ -77,10 +77,5 @@ def ShortAverageStatement : Prop :=
                   PairEnv).eVelPath (fun s => tl s (Φ s Z₀)) t i)
                 (𝒢fun t (tl t (Φ t Z₀))))} ≤
         ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D))
-
-/-- rev3 L1448-1507 (B.4.14). Route: shells, interval partition `h = L^{-13}`,
-Lemma `delete`, `eq:transfer` (B.2.13). -/
-theorem int_R_small : ShortAverageStatement := by
-  sorry
 
 end CoulombCutoff

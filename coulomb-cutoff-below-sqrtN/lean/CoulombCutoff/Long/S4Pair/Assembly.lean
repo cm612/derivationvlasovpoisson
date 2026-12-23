@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.ADiff
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed
+public import CoulombCutoff.Long.S4Pair.ShortAverageProof
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S3Shift.Projection
 public import CoulombCutoff.Long.S2Law.LogDerivative
@@ -36,7 +37,7 @@ Route (informal), with the loose ends of G51 resolved without a change of statem
   (`ae_traj_regSet`: Rademacher along the Lipschitz trajectory, Fubini and volume preservation,
   `extraDiff_ae_along_flow`), so `∫ R ≤ ∫ Rlong` and B.4.14 applies (`int_logR_le`); the flow of
   `K_ε` is unique (I1), so the fixed flow `Ψ` in `R` is every `Φ` of the statement;
-* `M ≥ |𝓡| + N^{k₀}` (`longRcal_poly_bound`, `|𝓡| ≤ C N⁴`), so at the irregular points the
+* `M ≥ |𝓡| + N^{k₀}` (`PairEnv.Rcal_poly_bound`, `|𝓡| ≤ C N⁴`), so at the irregular points the
   fixed-time inequality `|𝓡 - Q| ≤ C A p + R` holds trivially;
 * `G` is the graph of `t ↦ LogCorrectionBad(t)` over `[0, T]`, measurable since `P` is continuous,
   `Q, R, 𝓡` are measurable and `eq:occ` is closed (`measurableSet_logCorrectionBad_graph`);
