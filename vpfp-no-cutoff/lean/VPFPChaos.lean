@@ -184,7 +184,10 @@ public import VPFPChaos.Stops.AngularNorm
 public import VPFPChaos.Stops.AngularProfile
 public import VPFPChaos.Stops.Defs
 public import VPFPChaos.Stops.ExitClock
+public import VPFPChaos.Stops.ExitM
 public import VPFPChaos.Stops.ExitMass
+public import VPFPChaos.Stops.ExitQ
+public import VPFPChaos.Stops.ExitQRow
 public import VPFPChaos.Stops.ExitRepulsive
 public import VPFPChaos.Stops.ExitTools
 public import VPFPChaos.Stops.ExitV
