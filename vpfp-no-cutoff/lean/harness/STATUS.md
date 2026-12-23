@@ -73,3 +73,4 @@
 | FORWARD item 5 (F1, F2) | `exists_cutoff`, `Pk_props`: the killed particle semigroup and the cutoff on configurations (dot W1) | `Forward/Semigroup.lean` | PROVED, standard axioms |
 | LIMIT G7 (first half), pairings | `Pfree_gradv_bound`, `Sfree_pairing`, `SdivV_pairing`, `Pfree_time_continuous`: the dual free semigroup | `Limit/Dual.lean` | PROVED, standard axioms |
 | FORWARD item 6 | `Phi_measurePreserving`, `Phi_reverse`, `Phi_cell_invariant`: volume, path reversal, unfolding of the torus (dot W1) | `Forward/{Liouville,Unfold}.lean` | PROVED, standard axioms |
+| HIERARCHY E2 | `energy_inequality`: the weighted `L^256` inequality for weak subsolutions with a transport term, killing and a flux (mollification, then limit) | `Hierarchy/Energy.lean` | PROVED, standard axioms |
