@@ -1,0 +1,156 @@
+CoulombCutoff.klDiv_withDensity_eq_integral_log.{u_1} {α : Type u_1} [MeasurableSpace α] (ν : MeasureTheory.Measure α)
+  [MeasureTheory.IsProbabilityMeasure ν] (g : α → ℝ) (hg : Measurable g) (hpos : ∀ (x : α), 0 < g x)
+  (hmass : ∫⁻ (x : α), ENNReal.ofReal (g x) ∂ν = 1)
+  (hint : MeasureTheory.Integrable (fun x => Real.log (g x)) (ν.withDensity fun x => ENNReal.ofReal (g x))) :
+  InformationTheory.klDiv (ν.withDensity fun x => ENNReal.ofReal (g x)) ν =
+    ENNReal.ofReal (∫ (x : α), Real.log (g x) ∂ν.withDensity fun x => ENNReal.ofReal (g x))
+CoulombCutoff.klDiv_marginal_mul_le.{u_1} {α : Type u_1} [MeasurableSpace α] (ν : MeasureTheory.Measure α)
+  [MeasureTheory.IsProbabilityMeasure ν] {N n k : ℕ} (hnk : n * k ≤ N) (P : MeasureTheory.Measure (Fin N → α))
+  [MeasureTheory.IsProbabilityMeasure P]
+  (hP : ∀ (σ : Equiv.Perm (Fin N)), MeasureTheory.Measure.map (fun Z i => Z (σ i)) P = P) (hkN : k ≤ N) :
+  ↑n *
+      InformationTheory.klDiv (MeasureTheory.Measure.map (fun Z i => Z (Fin.castLE hkN i)) P)
+        (MeasureTheory.Measure.pi fun x => ν) ≤
+    InformationTheory.klDiv P (MeasureTheory.Measure.pi fun x => ν)
+CoulombCutoff.tvDist_le_sqrt_klDiv.{u_1} {α : Type u_1} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α)
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν] (h : InformationTheory.klDiv μ ν ≠ ⊤) :
+  MeasureTheory.tvDist μ ν ≤ √(2 * (InformationTheory.klDiv μ ν).toReal)
+CoulombCutoff.measure_exceptional_times_le.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure P] (B : Set (ℝ × Ω)) (hB : MeasurableSet B) (T δ η : ℝ) (hT : 0 ≤ T) (hη : 0 < η)
+  (h : ∀ t ∈ Set.Icc 0 T, P (Prod.mk t ⁻¹' B) ≤ ENNReal.ofReal δ) :
+  P {ω | ENNReal.ofReal η ≤ MeasureTheory.volume {t | t ∈ Set.Icc 0 T ∧ (t, ω) ∈ B}} ≤ ENNReal.ofReal (T * δ / η)
+/tmp/D2cNames.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `CoulombCutoff.bernstein_signed`
+/tmp/D2cNames.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `CoulombCutoff.bernstein_signed_vector`
+CoulombCutoff.glz_undecoupled_moment.{u} :
+  ∃ C,
+    0 < C ∧
+      ∀ (α : Type u) [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ]
+        (N : ℕ),
+        1 ≤ N →
+          ∀ (q : ℝ),
+            2 ≤ q →
+              ∀ (H : α → α → ℝ),
+                Measurable (Function.uncurry H) →
+                  (∀ (z z' : α), H z z' = H z' z) →
+                    (∀ (z : α), ∫ (z' : α), H z z' ∂μ = 0) →
+                      MeasureTheory.eLpNorm (fun Z => (↑N)⁻¹ * ∑ i, ∑ j > i, H (Z i) (Z j)) (ENNReal.ofReal q)
+                          (MeasureTheory.Measure.pi fun x => μ) ≤
+                        ENNReal.ofReal C *
+                          (ENNReal.ofReal √q * CoulombCutoff.HNorm2 μ H +
+                                ENNReal.ofReal q * CoulombCutoff.opNormL2 μ H +
+                              ENNReal.ofReal (q ^ (3 / 2) / √↑N) * CoulombCutoff.rowNorm μ H +
+                            ENNReal.ofReal (q ^ 2 / ↑N) * CoulombCutoff.supNorm H)
+CoulombCutoff.norm_kernelConv_sub_cutoffConv_le {ω ε C₀ : ℝ} {Kε : CoulombCutoff.Pos → CoulombCutoff.Pos} (hε : 0 < ε)
+  (hC₀ : 0 ≤ C₀) (hK : CoulombCutoff.IsCutoffKernel ω ε C₀ Kε) {ρ : CoulombCutoff.Pos → ℝ} {R L : ℝ}
+  (hint : MeasureTheory.Integrable ρ MeasureTheory.volume) (hR : ∀ (x : CoulombCutoff.Pos), |ρ x| ≤ R)
+  (hL : ∀ (x y : CoulombCutoff.Pos), |ρ x - ρ y| ≤ L * ‖x - y‖) (x : CoulombCutoff.Pos) :
+  ‖CoulombCutoff.kernelConv ω ρ x - CoulombCutoff.cutoffConv Kε ρ x‖ ≤
+    (2 * Real.pi * |ω| + 4 * Real.pi / 5 * C₀) * L * ε ^ 2
+CoulombCutoff.flow_fderiv_self.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {F : ℝ → E → E} {φ : ℝ → ℝ → E → E} (hφ : CoulombCutoff.IsTimeDepFlow F φ) (s : ℝ) (x : E) :
+  fderiv ℝ (φ s s) x = ContinuousLinearMap.id ℝ E
+RepulsiveChaos.log_power_small (k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → RepulsiveChaos.logScale N ^ k ≤ C * ↑N ^ γ
+RepulsiveChaos.primary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 100) :
+  (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N ^ 2 * RepulsiveChaos.spacingD N) fun x => 1) ∧
+    RepulsiveChaos.PowerSmall
+        (fun N => RepulsiveChaos.scatterS δ N ^ 2 + RepulsiveChaos.avgTau δ N * RepulsiveChaos.radiusR δ N)
+        RepulsiveChaos.spacingD ∧
+      (RepulsiveChaos.PowerSmall (RepulsiveChaos.radiusR δ) fun N =>
+          RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.spacingD N) ∧
+        (RepulsiveChaos.PowerSmall (fun x => 1) fun N =>
+            RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.avgTau δ N) ∧
+          RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.scatterS δ N ^ 2)
+              (RepulsiveChaos.avgTau δ) ∧
+            (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.avgTau δ N * RepulsiveChaos.spacingD N) fun N =>
+                RepulsiveChaos.radiusR δ N ^ 2) ∧
+              (RepulsiveChaos.PowerSmall
+                  (fun N => RepulsiveChaos.coreM δ N * RepulsiveChaos.avgTau δ N ^ 3 + RepulsiveChaos.avgTau δ N ^ 4)
+                  fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.spacingD N) ∧
+                RepulsiveChaos.PowerSmall
+                  (fun N =>
+                    RepulsiveChaos.coreM δ N * RepulsiveChaos.avgTau δ N + RepulsiveChaos.avgTau δ N ^ 2 +
+                      RepulsiveChaos.avgTau δ N ^ 3 / RepulsiveChaos.coreRadius δ N)
+                  (RepulsiveChaos.likelihoodScale δ)
+RepulsiveChaos.block_scale_gaps (δ σ Cstar : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 100) (hσ : 0 < σ) (hσ' : σ < δ / 2)
+  (hC : 0 < Cstar) :
+  ∃ N₀,
+    ∀ N ≥ N₀,
+      ↑⌈Cstar * RepulsiveChaos.likelihoodScale δ N⌉₊ * RepulsiveChaos.localLambda δ N ≤ ↑N ^ (-δ) ∧
+        RepulsiveChaos.localTime δ N ≤ ↑N ^ (5 / 12) ∧
+          ↑⌈Cstar * RepulsiveChaos.likelihoodScale δ N⌉₊ ≤ RepulsiveChaos.localTime δ N ∧ ↑N ^ (σ / 2) ≤ ↑N ^ (δ / 4)
+RepulsiveChaos.secondary_scale_gaps (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 100) :
+  (RepulsiveChaos.PowerSmall
+      (fun N =>
+        √(RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.charge N * RepulsiveChaos.avgTau δ N ^ 3 /
+            RepulsiveChaos.radiusR δ N ^ 2))
+      fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.coreRadius δ N) ∧
+    (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.charge N) fun N =>
+        RepulsiveChaos.avgTau δ N * RepulsiveChaos.radiusR δ N ^ 2) ∧
+      (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.charge N * RepulsiveChaos.avgTau δ N) fun N =>
+          RepulsiveChaos.radiusR δ N ^ 2 * RepulsiveChaos.coreRadius δ N) ∧
+        (RepulsiveChaos.PowerSmall (fun N => ↑N * RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.avgTau δ N ^ 4)
+            fun N => RepulsiveChaos.coreM δ N ^ 2) ∧
+          RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.avgTau δ N ^ 2)
+              (RepulsiveChaos.coreM δ) ∧
+            (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.spacingD N ^ 2) fun N =>
+                RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.coreRadius δ N) ∧
+              (RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.spacingD N / RepulsiveChaos.likelihoodScale δ N)
+                  fun N =>
+                  RepulsiveChaos.charge N ^ 2 * RepulsiveChaos.spacingD N ^ 3 / RepulsiveChaos.coreRadius δ N ^ 5) ∧
+                (RepulsiveChaos.PowerSmall
+                    (fun N => RepulsiveChaos.likelihoodScale δ N ^ 2 * RepulsiveChaos.scatterS δ N ^ 2) fun x => 1) ∧
+                  (RepulsiveChaos.PowerSmall
+                      (fun N => RepulsiveChaos.avgTau δ N * RepulsiveChaos.spacingD N / RepulsiveChaos.radiusR δ N)
+                      fun N => RepulsiveChaos.likelihoodScale δ N * RepulsiveChaos.spacingD N) ∧
+                    RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.bumpW δ N ^ 2) RepulsiveChaos.blockH ∧
+                      RepulsiveChaos.PowerSmall RepulsiveChaos.blockH (RepulsiveChaos.bumpW δ) ∧
+                        RepulsiveChaos.PowerSmall (RepulsiveChaos.scatterS δ) (RepulsiveChaos.bumpW δ) ∧
+                          RepulsiveChaos.PowerSmall (fun N => RepulsiveChaos.scatterS δ N ^ 2) fun N =>
+                            RepulsiveChaos.bumpW δ N * RepulsiveChaos.blockH N
+RepulsiveChaos.block_work_rescaled (delta sigma B Cocc Cscore Cbump Cext : ℝ) (hdelta : 0 < delta)
+  (hdelta' : delta ≤ 1 / 100) (hsigma : 0 < sigma) (hsigma' : sigma < delta / 2) (hB : 0 ≤ B) (hCocc : 0 ≤ Cocc)
+  (hCscore : 0 ≤ Cscore) (hCbump : 0 ≤ Cbump) (hCext : 0 ≤ Cext) :
+  ∃ C,
+    0 < C ∧
+      ∃ N₀,
+        ∀ {n : ℕ} (p : RepulsiveChaos.StressParams) (a : RepulsiveChaos.StressPaths n),
+          RepulsiveChaos.fixedStressParams p 5 delta sigma B →
+            N₀ ≤ p.N →
+              RepulsiveChaos.StressData p a →
+                p.T ≤ ↑p.N ^ (5 / 12) →
+                  p.lam = RepulsiveChaos.localLambda delta p.N →
+                    ∀ (full : RepulsiveChaos.FullStress p a),
+                      RepulsiveChaos.FullStress.Valid p a full →
+                        RepulsiveChaos.ExteriorOccupation p a full Cocc →
+                          ∀ (m : ℝ → Finset (Fin n)),
+                            RepulsiveChaos.GrowingList p m →
+                              have W := RepulsiveChaos.bumpW delta p.N;
+                              have s := RepulsiveChaos.scatterS delta p.N;
+                              W ^ 2 * RepulsiveChaos.growingImpulse p a m ≤ C * ↑p.k ^ 2 * W * s ∧
+                                (∀ (g : ℝ × RepulsiveChaos.Phase → ℝ),
+                                    RepulsiveChaos.StressScore p Cscore g →
+                                      W ^ 2 * |RepulsiveChaos.signedGrowingWork p a m g| ≤
+                                        C * ↑p.N ^ (delta / 4) * (↑p.k ^ (3 / 2) * W * s + ↑p.k ^ 2 * s ^ 2)) ∧
+                                  (↑p.k ≤ p.T →
+                                    RepulsiveChaos.growingExterior p a m ≤ Cext * ↑p.k →
+                                      ∀ (b : RepulsiveChaos.RemovableBumps),
+                                        RepulsiveChaos.RemovableBumps.Valid p Cbump b →
+                                          W ^ 2 *
+                                              |RepulsiveChaos.signedGrowingWork p a m
+                                                  (RepulsiveChaos.removableTest p b)| ≤
+                                            C * ↑p.N ^ (delta / 4) * (↑p.k ^ (3 / 2) * W * s + ↑p.k ^ 2 * s ^ 2))
+RepulsiveChaos.prefix_input_from_occupation (D delta sigma B Cocc : ℝ) (hD : 0 < D) (hdelta : 0 < delta)
+  (hdelta' : delta ≤ 1 / 100) (hsigma : 0 < sigma) (hsigma' : sigma < delta / 2) (hB : 0 ≤ B) (hC : 0 ≤ Cocc) :
+  ∃ Cinput,
+    0 < Cinput ∧
+      ∃ N₀,
+        ∀ {n : ℕ} (p : RepulsiveChaos.StressParams) (a : RepulsiveChaos.StressPaths n),
+          RepulsiveChaos.fixedStressParams p D delta sigma B →
+            N₀ ≤ p.N →
+              RepulsiveChaos.StressData p a →
+                p.T ≤ ↑p.N ^ (5 / 12) →
+                  ∀ (full : RepulsiveChaos.FullStress p a),
+                    RepulsiveChaos.FullStress.Valid p a full →
+                      RepulsiveChaos.ExteriorOccupation p a full Cocc →
+                        RepulsiveChaos.prefixInput p a (delta / 4) Cinput

@@ -1,5 +1,52 @@
 # dot P report
 
+## 2026-12-23 — GATE D2c READY (statement gate; proofs OPEN)
+
+Chief approvals D2b/E2a/S3 merged from main 3630135, second paper proof review and latest conditions merged from main 9985319. No changes to approved D2a/D2b/S3 statements, no edits to other teams' files. F1a merged; F §5 checkpoint d903280 remains on this branch. Resume F §§6 onward while D2c review proceeds.
+
+* Added 16 modules across Likelihood (F4–F5/A01–A08), Step (C1–C12, V1), Restart (L1–L8), Blocks (B1–B9 and nominal bump interface), Final (E1/T2). 58 theorem bodies deliberately OPEN, not proved; all definitions are explicit. Exact theorem statements, proof routes, witness and constants in blueprint/LIKELIHOOD.md, STEP.md, RESTART.md, BLOCKS.md, FINAL.md. D2C-INTERFACES.md lists every premise / supplying node.
+* Build: pinned Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a. With frozen Part A bootstrap and full cache, lake build RepulsiveChaos succeeded (6887 jobs); only existing lints and OPEN warnings. No Mathlib compiled from source. lake env lean on Axioms-D2c.lean reports 192 named declarations; EXACTLY the 58 OPEN theorems contain sorryAx, otherwise only propext, Classical.choice, Quot.sound (or no axioms); no definitions depend on sorryAx. Names-D2c.lean checked Part A/D API; INTEGRALS-D2c.txt: scanned 846, suspicious 0.
+* D25 Taylor only small w, exports |P| and derivative cap at arbitrary marks for two-array large increments. B1 block_absolute_and_score quantifies over every fixed Cext before output C; regular geometry/crossing constants before C0. No circular dependence on velocity-entry threshold.
+* **Precise extra interface (not a change):** D15 p.T≥k and freeCoordinate p.T are insufficient on truncated block prefixes whose bumps use nominal HW. Blocks/Rescale introduces nominal_removable_bound, with p.T≤Tnom, k≤Tnom. Complete paper adaptation in D2C-INTERFACES.md: normalize by Tnom, split jumps at r>Tnom and use k/Tnom≤1, no continuation past prefix. Former D15 statement untouched. Score rescaling explicit time extension off padded window.
+* Final/Main.lean repulsive_main_from_plan has exactly T2 hypotheses and MainConclusion (T1 restricts σ), not using original OPEN headline. To insert proof chief should split Law definitions from original theorem declaration or move declaration downstream, to avoid circular imports. Statement unchanged. No extra premise on stress/entry/flow or likelihood event in final theorem.
+
+All OPEN declarations by module (statement names, transitive axioms individually in AXIOMS-D2c.txt):
+
+* RepulsiveChaos/Blocks/Endgame.lean: entryBump_exists, velocity_entry_charge, block_entry_count, growing_block_test, large_work_test — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Blocks/Impulse.lean: regular_crossing, radialLog_facts, mixed_impulse_bound — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Blocks/Rescale.lean: nominal_removable_bound, block_rescaling, block_absolute_and_score — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Blocks/Selection.lean: launch_group_test, construct_entries, regular_block_geometry — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Final/Main.lean: likelihood_stop_removed, entropy_likelihood_identity, entropy_to_marginals, repulsive_main_from_plan — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Likelihood/Average.lean: radialCutoff_exists, primitive_transport, characteristic_visit, primitive_shell_bounds, primitive_product_test — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Likelihood/Identity.lean: markLaw_facts, score_velocity_cancel, centredScore_facts, cutoff_mean_bias, likelihood_identity — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Likelihood/Outer.lean: outermost_test, middleGrad_bounds, middle_primitive_chain, middle_near_repeated_test, middle_distinct_test, exterior_integral — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Likelihood/Stop.lean: stopTime_facts, likelihood_transfer, transferred_tests, preStop_path_caps — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Restart/Assembly.lean: canonical_primitive_test, restart_step_test, inner_primitive_comparison — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Restart/Shells.lean: restart_shell_decompose, primitive_tiny_ball, shell_taylor — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Restart/Variations.lean: clipped_coefficient_test, shell_gradient_gram, repeated_source_mass, shell_variation_test — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Step/Comparison.lean: geometric_step_tests, comparison_from_prices, short_step_comparison — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Step/Geometry.lean: component_geometry, physical_component_measurable, exterior_step_test, cube_shape_test — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Step/Prices.lean: step_extrema_facts, relative_pair_comparison — OPEN; standard axioms + sorryAx for each.
+
+* RepulsiveChaos/Step/Virial.lean: projected_virial — OPEN; standard axioms + sorryAx for each.
+
+Recommend chief review nominal horizon variant plus exact quantifier order and continuity of prefix entry guards. F1 resumes from §6.
+
+
 ## 2026-12-23 — S3 PROVED while waiting for gate review
 
 Under the D2a follow-up order to take Infra/Scales first while waiting, all four existing public statements are proved, unchanged: log_power_small, primary_scale_gaps, block_scale_gaps, secondary_scale_gaps. Proof code in Infra/Scales/Proofs.lean; Scales.lean imports it and references the checked proofs. RawPowerSmall is exactly the definitional expansion of PowerSmall to avoid cyclic import; public predicate and statements unchanged. Normalize charge, scattering, coreM, block scales as explicit real powers, combine exponents by checked rational algebra; positive gains for sums use their minimum. Log proof uses a=gamma/k for k>0 and exact log(x^a) bound; ceil proof chooses explicit natural thresholds from C^(1/a) (no unproved eventual lemma).
