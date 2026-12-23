@@ -225,10 +225,10 @@ theorem shell_grad_long : ShellGradStatement := by
   let Ctotal := Cunc + Ccentre
   have hCunc : 0 ≤ Cunc := by dsimp [Cunc, AQ]; positivity
   have hCcentre : 0 ≤ Ccentre := by dsimp [Ccentre, AQ]; positivity
-  refine ⟨Ctotal, max N₄ 2, fun f φ N Kε hS hN t ht => ⟨by dsimp [Ctotal]; positivity, ?_⟩⟩
+  refine ⟨Ctotal, max N₄ 2, fun f φ N Kε ob hS hN t ht => ⟨by dsimp [Ctotal]; positivity, ?_⟩⟩
   intro z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   set l := tauLong β κ N with hl
@@ -268,7 +268,7 @@ theorem shell_grad_long : ShellGradStatement := by
   let cTerm (C : ℝ) (k : ℕ) := C * lScale N ^ σ * l * ρ k / N
   have hLp : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ x y, ‖selfField e.sctx.ω e.sctx.f (t+s) x -
       selfField e.sctx.ω e.sctx.f (t+s) y‖ ≤ L * ‖x - y‖ :=
-    fun s hs x y => hsh.lip _ (hsmem s hs) x y
+    fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y
   have hQl (k : ℕ) (hk : k ∈ I) : ∀ x y, ‖Q k x - Q k y‖ ≤ LQ / (ρ k) ^ 3 * ‖x - y‖ := by
     have hr := shellScaleLong_pos β hN1 k
     have hρ : 0 < ρ k := lt_min hr (by positivity)
@@ -307,7 +307,7 @@ theorem shell_grad_long : ShellGradStatement := by
       simp [Q, PairEnv.shellKernelLong, hKt]
   have hsum (w : Phase) : e.primP N l t w z' = ∑ k ∈ I, P k w := by
     have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-      capAux_continuous_path (c := e.sctx) hsh.char t w
+      capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
     have iU : ∀ k ∈ I, IntervalIntegrable (fun s => e.ctx.Ukernel (Q k) (t + s)
         (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) volume 0 l := fun k hk =>
       capAux_intervalIntegrable_Ukernel (c := e.ctx) hpc hgc
@@ -349,9 +349,9 @@ theorem shell_grad_long : ShellGradStatement := by
       capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w)
         (fun w => (capAux_score_bounds (hsc (σ/42) (by positivity) _ (hsmem s hs)) w).2) a b
     have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-      capAux_continuous_path (c := e.sctx) hsh.char t w
+      capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
     have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-      fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+      fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
         (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
     have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (Q k) (t + s)
         (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
@@ -391,7 +391,7 @@ theorem shell_grad_long : ShellGradStatement := by
       refine this.trans ?_
       exact mul_le_mul_of_nonneg_left (hp s hs') (by positivity)
 
-    obtain ⟨hx, hv⟩ := pgLocalUncentred (c := e.sctx) hsh.char hN1 hL0 hl0 hk' hLp hΛ0
+    obtain ⟨hx, hv⟩ := pgLocalUncentred (c := e.vctx) hsh.vctx.char hN1 hL0 hl0 hk' hLp hΛ0
       (fun s hs => hψb _ (hsmem s hs)) hψl hψc hr0 hr1 (hQc k hk)
       (by positivity) (hQb k) (hQ0 k) hLQ0 (hQl k hk) z z' hrτ
     have hCM : cTerm Ccentre k ≤ cTerm Ctotal k := by
@@ -415,10 +415,10 @@ theorem shell_grad_long : ShellGradStatement := by
         (hv : ‖w.2 - z.2‖ ≤ d) :
         ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.pathAt t s w - e.ctx.pathAt t s z‖ ≤ 2 * d := by
       intro s hss
-      obtain ⟨ha, hb⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2 hLp w z hss
+      obtain ⟨ha, hb⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2 hLp w z hss
       rw [norm_prod_le_iff, Prod.fst_sub, Prod.snd_sub]
-      change ‖(e.sctx.pathAt t s w).1 - (e.sctx.pathAt t s z).1‖ ≤ 2 * d ∧
-        ‖(e.sctx.pathAt t s w).2 - (e.sctx.pathAt t s z).2‖ ≤ 2 * d
+      change ‖(e.vctx.pathAt t s w).1 - (e.vctx.pathAt t s z).1‖ ≤ 2 * d ∧
+        ‖(e.vctx.pathAt t s w).2 - (e.vctx.pathAt t s z).2‖ ≤ 2 * d
       exact ⟨by linarith, by linarith⟩
     have hcDiff (w : Phase) (d : ℝ)
         (hp : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.ctx.pathAt t s w - e.ctx.pathAt t s z‖ ≤ 2 * d) :

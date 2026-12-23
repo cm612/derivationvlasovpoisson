@@ -72,8 +72,8 @@ theorem shortAvg_stopped_occupation {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {C₁ Cs D : ℝ} (hC₁ : 0 < C₁) (hCs : 0 < Cs) (hD : 0 < D) :
     ∃ C₂ CD : ℝ, ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
       ∀ Φ : ℝ → Config N → Config N,
         initialLaw fin N {Z₀ | ∃ t ∈ Icc (0 : ℝ) T,
           (∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
@@ -82,7 +82,7 @@ theorem shortAvg_stopped_occupation {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   obtain ⟨C₂, CD, hOcc⟩ := occupation_prob_le ω hω T hP.T_pos β hP.β_mem W n fin
     hP.datum (C₁ + Cs) D (add_pos hC₁ hCs) hD
   obtain ⟨N₀, C₂', hNear⟩ := occupation_of_near hP.β_mem C₁ Cs C₂
-  refine ⟨C₂', CD, N₀, fun f φ N Kε hS hN Φ => ?_⟩
+  refine ⟨C₂', CD, N₀, fun f φ N Kε ob hS hN Φ => ?_⟩
   refine (measure_mono ?_).trans (hOcc f hS.sol hS.init φ hS.char N hS.two_le)
   rintro Z₀ ⟨t, ht, htrack, hbad⟩
   exact ⟨t, ht, fun ho => hbad (hNear N hN (Φ t Z₀) (fun i => φ t 0 (Z₀ i)) ho htrack)⟩

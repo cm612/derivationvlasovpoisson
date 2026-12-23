@@ -141,9 +141,9 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
     have h : 2 ≤ 24 * (L+1) + 2 := by nlinarith
     nlinarith
   refine ⟨S*D, max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, -, -, -, -, -, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hτδ := hN₄ N ((le_max_left _ _).trans hN)
@@ -156,12 +156,12 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
   have hsmem' : ∀ s ∈ Set.Icc (0 : ℝ) l, t + s ∈ Set.Ioo (-1 : ℝ) (T + 1) := fun s hs =>
     ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
   have hb := fun s hs => capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs))
-  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.sctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
+  have hψb : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ w, ‖e.vctx.ψ (t + s) w‖ ≤ |Cs (σ / 42)| * lScale N ^ σ :=
     fun s hs w => (hb s hs w).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       |Cs (σ / 42)| * lScale N ^ σ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w) (fun w => (hb s hs w).2) a b
-  have hψc := cap_continuousOn_psi_path (c := e.sctx) hsh.char
+  have hψc := cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
     (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1
   have hr0 := shellScaleLong_pos β hN1 k
   have hr4τ := shellScaleLong_le_four_tau hD.β_mem hD.κ_mem hN1 hk
@@ -178,8 +178,8 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
     · exact (hQ x).1 hx
     · rw [(hQ x).2 (not_le.1 hx), norm_zero]; positivity
   have hQc := cap_continuous_of_lip (by positivity) hQl
-  obtain ⟨X, Y, hX0, hY0, hX, hY, hbase, hfast, hXv, hYv⟩ := shortAvg_anchored_gen (c := e.sctx) hsh.char hN1 hL0 hl0 hk'
-    (fun s hs x y => hsh.lip _ (hsmem s hs) x y)
+  obtain ⟨X, Y, hX0, hY0, hX, hY, hbase, hfast, hXv, hYv⟩ := shortAvg_anchored_gen (c := e.vctx) hsh.vctx.char hN1 hL0 hl0 hk'
+    (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y)
     (mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)) hψb hψl hψc hr0 hr1 hQc
     (by positivity) hQb (fun x hx => (hQ x).2 hx) hLQ0 hQl z z'
   have hLσ : 0 ≤ lScale N ^ σ := capAux_lScale_rpow_nonneg N σ
@@ -193,7 +193,7 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
       _ ≤ _ := by
         simpa only [mul_assoc] using
           (mul_le_mul_of_nonneg_right hS4 (mul_nonneg hD0 hLσ))
-  have hV0 : 0 ≤ visitTimeR e.sctx (3 * shellScaleLong β N k) l t z z' :=
+  have hV0 : 0 ≤ visitTimeR e.vctx (3 * shellScaleLong β N k) l t z z' :=
     ENNReal.toReal_nonneg
   have hn0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   refine ⟨hC0', X, Y, hX0, hY0, hX, hY, hbase.trans (le_of_eq ?_),
@@ -203,7 +203,7 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
   · dsimp [S,D]
     ring
   · let r := shellScaleLong β N k
-    let V := visitTimeR e.sctx (3*r) l t z z'
+    let V := visitTimeR e.vctx (3*r) l t z z'
     change X ≤ (S*D)*lScale N ^ σ * V/((N : ℝ)*r^3)
     refine hXv.trans ?_
     calc _ ≤ (N : ℝ)⁻¹ * (((S*D)*lScale N ^ σ) / r ^ 3 * V) := by gcongr
@@ -211,7 +211,7 @@ theorem shortAvg_anchored_shell : CapShell fun N σ C e t l k z z' =>
         have hr : r ≠ 0 := hr0.ne'
         field_simp [hr, hn0.ne'] <;> ring
   · let r := shellScaleLong β N k
-    let V := visitTimeR e.sctx (3*r) l t z z'
+    let V := visitTimeR e.vctx (3*r) l t z z'
     change Y ≤ (S*D)*lScale N ^ σ*(r+l)*V/((N : ℝ)*r^3)
     refine hYv.trans ?_
     calc _ ≤ (N : ℝ)⁻¹ * (((S*D)*lScale N ^ σ) * (r+l) / r ^ 3 * V) := by gcongr

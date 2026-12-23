@@ -457,8 +457,8 @@ theorem continuous_pathKernel {c : AvgCtx} {T L : ℝ} (h : ShiftHyp c T L) (t l
 theorem visit_env_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
     ∃ L K : ℝ, 0 ≤ L ∧ 0 ≤ K ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-      ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε →
-        ShiftHyp (PairEnv.sctx ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) T L ∧
+      ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob →
+        ShiftHyp (PairEnv.sctx ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) T L ∧
         (∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z : Phase,
           referenceDensity ϕ Cg W fin φ N τ z ≤ K * angleBr z.2 ^ (-n)) ∧
         (∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1),
@@ -470,7 +470,7 @@ theorem visit_env_facts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase 
   obtain ⟨Cw, hCw0, hCw⟩ := weight_bound ω hω T hT W n fin hdat
   obtain ⟨Cr, Cs, Csα, hR⟩ := referenceDensity_bounds hω hT hdat hD.mollifier hD.moll_const
   refine ⟨|C1|, |Cr| * Cw * Cw, abs_nonneg _, by positivity, ?_⟩
-  intro f φ N Kε hS
+  intro f φ N Kε ob hS
   have hVB := hV f hS.sol hS.init φ hS.char
   obtain ⟨-, -, hRt⟩ := hR f hS.sol hS.init φ hS.char N hS.two_le
   set g := referenceDensity ϕ Cg W fin φ N with hgdef

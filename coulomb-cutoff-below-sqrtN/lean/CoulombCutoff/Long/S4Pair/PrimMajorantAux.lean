@@ -82,7 +82,7 @@ theorem PairEnv.continuous_kPow (e : PairEnv) (hchar : IsVlasovCharacteristic e.
     Continuous fun s => e.kPow N j t s z z' := by
   have hε := capAux_cutoffScale_pos e.β hN
   have hR : Continuous fun s => ‖e.ctx.relPos t s z z'‖ :=
-    (capAux_continuous_relPos (c := e.sctx) hchar t z z').norm
+    (capAux_continuous_relPos (c := e.vctx) hchar t z z').norm
   simp_rw [e.kPow_eq hN]
   exact Continuous.inv₀ ((continuous_const.add hR).pow j) fun s => by positivity
 
@@ -184,13 +184,13 @@ theorem prim_h_majorant : PairDet fun N σ C e t => ∀ z z' : Phase,
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := rowg_shell_facts ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
   obtain ⟨Clog, hClog0, hClog⟩ := log_sq_le_lScale (σ := σ / 2) (by positivity)
-  refine ⟨C₁ * (320 * Clog + 8), max N₁ 3, fun f φ N Kε hS hN t ht z z' => ?_⟩
+  refine ⟨C₁ * (320 * Clog + 8), max N₁ 3, fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   have hN₁ : N₁ ≤ N := le_of_max_le_left hN
   have hN3 : 3 ≤ N := le_of_max_le_right hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  obtain ⟨hC₁, H⟩ := h₁ f φ N Kε hS hN₁ t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  obtain ⟨hC₁, H⟩ := h₁ f φ N Kε ob hS hN₁ t ht
   set τ := tauLong β κ N with hτ
   obtain ⟨hPs, -, hk⟩ := H τ (Or.inr rfl) z z'
   have hτ0 : 0 < τ := capAux_tauLong_pos β κ hN1
@@ -211,7 +211,7 @@ theorem prim_h_majorant : PairDet fun N σ C e t => ∀ z z' : Phase,
       rw [hr]; unfold shellScaleLong
       exact le_mul_of_one_le_left hε.le (one_le_pow₀ (by norm_num))
     have hSm : MeasurableSet {s : ℝ | ‖e.ctx.relPos t s z z'‖ ≤ 3 * r} :=
-      (isClosed_le (capAux_continuous_relPos (c := e.sctx) hS.char t z z').norm
+      (isClosed_le (capAux_continuous_relPos (c := e.vctx) hS.char t z z').norm
         continuous_const).measurableSet
     have hV : e.shellVisit N k τ t z z' * (r ^ 3)⁻¹ ≤ 64 * e.hMaj N t z z' := by
       have := primMaj_visit_le hSm hτ0.le (a := (r ^ 3)⁻¹)
@@ -294,9 +294,9 @@ theorem primMaj_g_shell : CapShell fun N σ C e t l k z z' =>
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨|Cs (σ / 42)| * (32 * (4 * (|C₀| + 1)) + 256 * LQ + 2 * Cp * (4 * (|C₀| + 1))),
     max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -319,7 +319,7 @@ theorem primMaj_g_shell : CapShell fun N σ C e t l k z z' =>
   have hΛ0 : 0 ≤ Λ := mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)
   have hψb : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ctx.ψ τ z‖ ≤ Λ := fun τ hτ z =>
     (capAux_score_bounds (hsc (σ / 42) (by positivity) τ hτ) z).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       Λ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w)
       (fun w => (capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs)) w).2) a b
@@ -343,9 +343,9 @@ theorem primMaj_g_shell : CapShell fun N σ C e t l k z z' =>
   have hQl := hLQ e rfl hD.ω_mem N hN1 hS.kernel k hr4τ
   have hQc := cap_continuous_of_lip (by positivity) hQl
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-    fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+    fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
       (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
   have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (e.shellKernelLong N k) (t + s)
       (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
@@ -397,13 +397,13 @@ theorem primMaj_g_shell : CapShell fun N σ C e t l k z z' =>
     have hLs : L * s ≤ 1 / 2 := le_trans (mul_le_mul_of_nonneg_left hs.2 hL0) hLl
     have hLs2 : L * s ^ 2 ≤ 1 / 4 :=
       le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.1 hs.2 2) hL0) hLl2
-    obtain ⟨h1, -⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hs.1 hLs hLs2
-      (fun s' hs' x y => hsh.lip _ (hsmem s' ⟨hs'.1, hs'.2.trans hs.2⟩) x y) (z.1, v) z
+    obtain ⟨h1, -⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hs.1 hLs hLs2
+      (fun s' hs' x y => hsh.vctx.lip _ (hsmem s' ⟨hs'.1, hs'.2.trans hs.2⟩) x y) (z.1, v) z
       (⟨hs.1, le_rfl⟩ : s ∈ Set.Icc (0 : ℝ) s)
-    obtain ⟨-, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-      (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1, v) z hs
-    obtain ⟨h1l, -⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-      (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1, v) z hs
+    obtain ⟨-, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+      (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1, v) z hs
+    obtain ⟨h1l, -⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+      (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1, v) z hs
     simp only [sub_self, norm_zero, zero_add] at h1 h2 h1l
     have hld : l * d ≤ d := mul_le_of_le_one_left hd0 hl1.le
     have h1' : ‖(e.ctx.pathAt t s (z.1, v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * (s * d) := h1
@@ -507,9 +507,9 @@ theorem primMaj_g_shell : CapShell fun N σ C e t l k z z' =>
   have hmain := intervalIntegral.norm_integral_le_of_norm_le hl0.le
     (ae_of_all _ fun s hs => hpt s hs) hFi
   have i1 : IntervalIntegrable (fun s => (1 - s / l) * G s (z.1, v)) volume 0 l :=
-    capAux_intervalIntegrable_hQ hsh.char hl0.le hQc (hψc (z.1, v)) (hψc z')
+    capAux_intervalIntegrable_hQ hsh.vctx.char hl0.le hQc (hψc (z.1, v)) (hψc z')
   have i2 : IntervalIntegrable (fun s => (1 - s / l) * G s z) volume 0 l :=
-    capAux_intervalIntegrable_hQ hsh.char hl0.le hQc (hψc z) (hψc z')
+    capAux_intervalIntegrable_hQ hsh.vctx.char hl0.le hQc (hψc z) (hψc z')
   have hU : |e.ctx.primPUncQ (e.shellKernelLong N k) N l t (z.1, v) z' -
       e.ctx.primPUncQ (e.shellKernelLong N k) N l t z z'| ≤
       (N : ℝ)⁻¹ * ((∫ s in (0 : ℝ)..l, Fk s) * d) := by
@@ -582,13 +582,13 @@ theorem prim_g_majorant : PairDet fun N σ C e t => ∀ z z' : Phase,
   obtain ⟨_, N₁, h₁⟩ := rowg_shell_facts ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
   obtain ⟨C₂, N₂, h₂⟩ := primMaj_g_shell ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
   obtain ⟨Clog, hClog0, hClog⟩ := log_sq_le_lScale (σ := σ / 2) (by positivity)
-  refine ⟨|C₂| * (320 * Clog + 8), max (max N₁ N₂) 3, fun f φ N Kε hS hN t ht z z' => ?_⟩
+  refine ⟨|C₂| * (320 * Clog + 8), max (max N₁ N₂) 3, fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN3⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  obtain ⟨-, H⟩ := h₁ f φ N Kε hS hN₁ t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  obtain ⟨-, H⟩ := h₁ f φ N Kε ob hS hN₁ t ht
   set τ := tauLong β κ N with hτ
   have hτ0 : 0 < τ := capAux_tauLong_pos β κ hN1
   have hε := capAux_cutoffScale_pos β hN1
@@ -615,7 +615,7 @@ theorem prim_g_majorant : PairDet fun N σ C e t => ∀ z z' : Phase,
         unfold shellScaleLong
         exact mul_le_mul_of_nonneg_right (one_le_pow₀ (by norm_num) |>.trans' (by simp))
           hε.le
-      have h := h₂ f φ N Kε hS hN₂ t ht τ (Or.inr rfl) k hk'' z z' v (by linarith)
+      have h := h₂ f φ N Kε ob hS hN₂ t ht τ (Or.inr rfl) k hk'' z z' v (by linarith)
       simp only [Prod.mk.eta]
       refine h.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
       have hr := shellScaleLong_pos β hN1 k
@@ -656,10 +656,10 @@ def PrimExpBound (F : ℝ → ℝ → ℕ → ℝ) (M : ℝ → PairEnv → ℕ 
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb →
       ∀ σ : ℝ, 0 < σ → ∃ (Cσ : ℝ) (N₀ : ℕ),
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
           (N : ℝ≥0∞) ^ 2 * ∫⁻ z, ∫⁻ z', ENNReal.ofReal
-              (M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z')
+              (M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z')
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t ≤
             ENNReal.ofReal (Cσ * lScale N ^ σ * F β κ N)
@@ -670,11 +670,11 @@ def PrimPointwise (Kf M : ℝ → PairEnv → ℕ → ℝ → Phase → Phase �
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb →
       ∀ σ : ℝ, 0 < σ → ∃ (C : ℝ) (N₀ : ℕ),
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
-          0 ≤ M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z' ∧
-          Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z' ≤
-            C * lScale N ^ σ * M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z'
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
+          0 ≤ M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z' ∧
+          Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z' ≤
+            C * lScale N ^ σ * M Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z'
 
 /-- **Expectation from a pointwise majorant**: `K ≤ C L^{σ/2} M` and `N² E M ≤ C_σ L^{σ/2} F`
 give `N² E K ≤ |C| C_σ L^σ F` (monotonicity of the lower integral; `lintegral_const_mul'`). -/
@@ -684,8 +684,8 @@ theorem primExp_of_pointwise {F : ℝ → ℝ → ℕ → ℝ}
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨C, N₁, H₁⟩ := hpt ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb (σ / 2) (by positivity)
   obtain ⟨Cσ, N₂, H₂⟩ := hint ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb (σ / 2) (by positivity)
-  refine ⟨|C| * Cσ, max N₁ N₂, fun f φ N Kε hS hN t ht => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine ⟨|C| * Cσ, max N₁ N₂, fun f φ N Kε ob hS hN t ht => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   have hLh : 0 ≤ lScale N ^ (σ / 2) :=
     Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _
@@ -694,11 +694,11 @@ theorem primExp_of_pointwise {F : ℝ → ℝ → ℕ → ℝ}
   have hpt' : ∀ z z', ENNReal.ofReal (Kf Cb e N t z z') ≤
       ENNReal.ofReal a * ENNReal.ofReal (M Cb e N t z z') := by
     intro z z'
-    obtain ⟨hM0, hK⟩ := H₁ f φ N Kε hS (le_of_max_le_left hN) t ht z z'
+    obtain ⟨hM0, hK⟩ := H₁ f φ N Kε ob hS (le_of_max_le_left hN) t ht z z'
     rw [← ENNReal.ofReal_mul ha0]
     refine ENNReal.ofReal_le_ofReal (hK.trans ?_)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hLh) hM0
-  have hE := H₂ f φ N Kε hS (le_of_max_le_right hN) t ht
+  have hE := H₂ f φ N Kε ob hS (le_of_max_le_right hN) t ht
   calc (N : ℝ≥0∞) ^ 2 * ∫⁻ z, ∫⁻ z', ENNReal.ofReal (Kf Cb e N t z z') ∂μ ∂μ
       ≤ (N : ℝ≥0∞) ^ 2 * ∫⁻ z, ∫⁻ z', ENNReal.ofReal a * ENNReal.ofReal (M Cb e N t z z') ∂μ ∂μ := by
         gcongr with z z'
@@ -730,11 +730,11 @@ theorem primMaj_pos_pointwise : PrimPointwise
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨Ch, Nh, Hh⟩ := prim_h_majorant ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Cb₀, Nd, Hd⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
-  refine ⟨Ch * Cb₀, max (max Nh Nd) 1, fun f φ N Kε hS hN t ht z z' => ?_⟩
+  refine ⟨Ch * Cb₀, max (max Nh Nd) 1, fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNh, hNd⟩, hN1⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hε := capAux_cutoffScale_pos β hN1
   have hm := capAux_mLong_pos β κ hN1
@@ -745,7 +745,7 @@ theorem primMaj_pos_pointwise : PrimPointwise
   have hB0 : 0 ≤ e.Bik 1 N t z z' :=
     AvgCtx.bPair_nonneg _ zero_le_one hε.le N hm.le t z z'
   refine ⟨mul_nonneg hX hB0, ?_⟩
-  have hh := Hh f φ N Kε hS hNh t ht z z'
+  have hh := Hh f φ N Kε ob hS hNh t ht z z'
   have hd : ‖e.dik N t z z'‖ ≤ Cb₀ * e.Bik 1 N t z z' := by
     have h1 := (Hd f φ hLS N hNd Kε hS.kernel t ht z z').1
     have h2 : (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ).bPair Cb₀ (cutoffScale β N) N
@@ -774,9 +774,9 @@ theorem primMaj_res_pointwise : PrimPointwise
       e.Jik Cb N t z z') := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨Cg', Ng, Hg⟩ := prim_g_majorant ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨Cg', max Ng 1, fun f φ N Kε hS hN t ht z z' => ?_⟩
+  refine ⟨Cg', max Ng 1, fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   have hN1 : 1 ≤ N := le_of_max_le_right hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hε := capAux_cutoffScale_pos β hN1
   have hm := capAux_mLong_pos β κ hN1
   have hτ0 := capAux_tauLong_pos β κ hN1
@@ -789,7 +789,7 @@ theorem primMaj_res_pointwise : PrimPointwise
   have hX : 0 ≤ (N : ℝ)⁻¹ * e.gMaj N t z z' + tauLong β κ N ^ 2 / N := by positivity
   have hJ0 : 0 ≤ e.Jik Cb N t z z' := AvgCtx.jPair_nonneg _ hCb.le hε.le N hm.le t z z'
   refine ⟨mul_nonneg hX hJ0, ?_⟩
-  have hg := Hg f φ N Kε hS (le_of_max_le_left hN) t ht z z'
+  have hg := Hg f φ N Kε ob hS (le_of_max_le_left hN) t ht z z'
   calc ‖e.gP N (tauLong β κ N) t z z'‖ * e.Jik Cb N t z z' ≤
       (Cg' * lScale N ^ σ * ((N : ℝ)⁻¹ * e.gMaj N t z z' + tauLong β κ N ^ 2 / N)) *
         e.Jik Cb N t z z' := mul_le_mul_of_nonneg_right hg hJ0
@@ -812,12 +812,12 @@ theorem primMaj_vel_pointwise : PrimPointwise
   obtain ⟨Cb₀, Nd, Hd⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
   obtain ⟨CE, α, hV⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
   set D : ℝ := 8 * (|C₀| + 1) + 2 * |CE| + |Cb₀| with hDdef
-  refine ⟨Cg' * D, max (max Ng Nd) 2, fun f φ N Kε hS hN t ht z z' => ?_⟩
+  refine ⟨Cg' * D, max (max Ng Nd) 2, fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNg, hNd⟩, hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hN2' : (2 : ℝ) ≤ N := by exact_mod_cast hN2
   have hε := capAux_cutoffScale_pos β hN1
@@ -838,8 +838,8 @@ theorem primMaj_vel_pointwise : PrimPointwise
   set x : Pos := z.1 - z'.1 with hx
   -- `K_ε`
   have hR0 : e.ctx.relPos t 0 z z' = x := by
-    show (e.sctx.pathAt t 0 z).1 - (e.sctx.pathAt t 0 z').1 = x
-    rw [AvgCtx.pathAt_zero (c := e.sctx) hS.char, AvgCtx.pathAt_zero (c := e.sctx) hS.char]
+    show (e.vctx.pathAt t 0 z).1 - (e.vctx.pathAt t 0 z').1 = x
+    rw [AvgCtx.pathAt_zero (c := e.vctx) hS.char, AvgCtx.pathAt_zero (c := e.vctx) hS.char]
   have hKe : ‖Kε x‖ ≤ 4 * (|C₀| + 1) * e.kPow N 2 t 0 z z' := by
     rw [e.kPow_eq hN1, hR0]
     refine (cap_cutoffKernel_norm_le hD.ω_mem hε hS.kernel x).trans ?_
@@ -912,7 +912,7 @@ theorem primMaj_vel_pointwise : PrimPointwise
       have : |Cb₀| ≤ D := by rw [hDdef]; have := abs_nonneg C₀; have := abs_nonneg CE; linarith
       exact mul_le_mul_of_nonneg_right this hBm
     nlinarith
-  have hg := Hg f φ N Kε hS hNg t ht z z'
+  have hg := Hg f φ N Kε ob hS hNg t ht z z'
   calc ‖e.gP N (tauLong β κ N) t z z'‖ * ‖(N : ℝ)⁻¹ • (Kε x - e.Kmid N x) -
         ((N : ℝ) - 1)⁻¹ • selfField ω f t z.1 + e.Aik N t z z'‖ ≤
       (Cg' * lScale N ^ σ * ((N : ℝ)⁻¹ * e.gMaj N t z z' + tauLong β κ N ^ 2 / N)) *
@@ -942,12 +942,12 @@ theorem primMaj_pos_integral : PrimExpBound (fun _ _ _ => 1)
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
     (by positivity)
-  refine ⟨2 * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨2 * C ^ 3, max N₁ 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1 : 1 ≤ N := le_of_max_le_right hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hP := H f φ hLS N (le_of_max_le_left hN) t ht
   dsimp only
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   set ε := cutoffScale β N with hεd
@@ -1050,12 +1050,12 @@ theorem primMaj_vel_integral : PrimExpBound (fun _ _ _ => 1)
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
     (by positivity)
-  refine ⟨9 * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨9 * C ^ 3, max N₁ 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1 : 1 ≤ N := le_of_max_le_right hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hP := H f φ hLS N (le_of_max_le_left hN) t ht
   dsimp only
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   set ε := cutoffScale β N with hεd
@@ -1204,12 +1204,12 @@ theorem primMaj_res_integral : PrimExpBound (fun β κ N => mLong β κ N)
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨C, N₁, H⟩ := primInt_setting ω T β c κ W n fin ϕ Cg hLD χ hD.profile (σ / 3)
     (by positivity)
-  refine ⟨3 * Cb * C ^ 3, max N₁ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨3 * Cb * C ^ 3, max N₁ 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1 : 1 ≤ N := le_of_max_le_right hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hP := H f φ hLS N (le_of_max_le_left hN) t ht
   dsimp only
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set c' := shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ with hc'
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   set ε := cutoffScale β N with hεd

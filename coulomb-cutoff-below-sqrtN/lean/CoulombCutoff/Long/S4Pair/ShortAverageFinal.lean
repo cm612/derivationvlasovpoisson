@@ -162,10 +162,10 @@ theorem shortAverageEventually_of (HP : ShortAvgPointwiseStatement) (HB : ShortA
     have hpt := HP q.env N Cb t Λ M Cm (Co * p) As Q (q.Φ t Z₀) (q.tl t (q.Φ t Z₀))
       (fun i => q.env.eVelPath (fun s => q.tl s (q.Φ s Z₀)) t i) (Sg j)
       (q.good t (q.tl t (q.Φ t Z₀))) Kb hCb.le hΛ0 hCm (mul_nonneg hCo hp0) hAs0 hQ0 hsc hG
-      (hlin q.f q.φ N q.Kε q.sol hN₂ t ⟨ht.1, ht.2.trans hts.2⟩ (mLong β κ N)
+      (hlin q.f q.φ N q.Kε q.ob q.sol hN₂ t ⟨ht.1, ht.2.trans hts.2⟩ (mLong β κ N)
         (Or.inl rfl))
       (fun k' hk' i i' => by
-        have := hcaps q.f q.φ N q.Kε q.sol hN₁ t ⟨ht.1, ht.2.trans hts.2⟩ (mLong β κ N)
+        have := hcaps q.f q.φ N q.Kε q.ob q.sol hN₁ t ⟨ht.1, ht.2.trans hts.2⟩ (mLong β κ N)
           (Or.inl rfl) k' hk' (q.tl t (q.Φ t Z₀) i) (q.tl t (q.Φ t Z₀) i')
         rw [hΛ, hCΛ, max_eq_left this.2]
         exact this.1)

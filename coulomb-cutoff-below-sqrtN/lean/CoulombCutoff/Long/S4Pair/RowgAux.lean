@@ -548,10 +548,10 @@ non-measurable function is `∞`).  From `PairEnv.measAux_continuous_primPB_clam
 `PairEnv.measAux_measurable_gP_hP` at the time `t = clampT T t`. -/
 theorem rowg_continuous {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) {t : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+    let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
     Continuous (fun p : Phase × Phase => e.primP N l t p.1 p.2) ∧
       Continuous (fun p : Phase × Phase => e.primB N l t p.1 p.2) ∧
       Measurable (fun p : Phase × Phase => e.gP N l t p.1 p.2) ∧
@@ -628,7 +628,7 @@ theorem rowg_shell_facts : PairDet fun N σ C e t => 0 ≤ C ∧
     have := le_abs_self C₅; have := abs_nonneg C₂; have := abs_nonneg C₃
     have := abs_nonneg C₄; linarith
   refine ⟨C, max (max (max N₁ N₂) (max N₃ N₄)) (max N₅ 2), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hN₁ : N₁ ≤ N := by omega
   have hN₂ : N₂ ≤ N := by omega
   have hN₃ : N₃ ≤ N := by omega
@@ -636,9 +636,9 @@ theorem rowg_shell_facts : PairDet fun N σ C e t => 0 ≤ C ∧
   have hN₅ : N₅ ≤ N := by omega
   have hN1 : 1 ≤ N := by omega
   refine ⟨by positivity, fun l hl z z' => ?_⟩
-  obtain ⟨hP, hB⟩ := h₁ f φ N Kε hS hN₁ t ht l hl z z'
+  obtain ⟨hP, hB⟩ := h₁ f φ N Kε ob hS hN₁ t ht l hl z z'
   refine ⟨hP, hB, fun k hk => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, -, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hr0 := shellScaleLong_pos β hN1 k
@@ -646,11 +646,11 @@ theorem rowg_shell_facts : PairDet fun N σ C e t => 0 ≤ C ∧
   have hV0 : 0 ≤ e.shellVisit N k l t z z' := (e.shellVisit_bounds N k hl0.le t z z').1
   have hVeq : visitTimeR e.ctx (3 * shellScaleLong β N k) l t z z' = e.shellVisit N k l t z z' :=
     rfl
-  have a5 := h₅ f φ N Kε hS hN₅ t ht l hl k hk z z'
+  have a5 := h₅ f φ N Kε ob hS hN₅ t ht l hl k hk z z'
   refine ⟨?_, fun v hv => ?_, fun x hx => ?_⟩
-  · have a2 := h₂ f φ N Kε hS hN₂ t ht l hl k hk z z'
-    have a3 := h₃ f φ N Kε hS hN₃ t ht l hl k hk z z'
-    have a4 := h₄ f φ N Kε hS hN₄ t ht l hl k hk z z'
+  · have a2 := h₂ f φ N Kε ob hS hN₂ t ht l hl k hk z z'
+    have a3 := h₃ f φ N Kε ob hS hN₃ t ht l hl k hk z z'
+    have a4 := h₄ f φ N Kε ob hS hN₄ t ht l hl k hk z z'
     set Pk := e.ctx.primPQ (e.shellKernelLong N k) N l t z z' with hPk
     set Bk := e.ctx.primBQ (e.shellKernelLong N k) N l t z z' with hBk
     set Pu := e.ctx.primPUncQ (e.shellKernelLong N k) N l t z z' with hPu
@@ -705,11 +705,11 @@ theorem rowg_visit_L1 : PairDet fun N _ C e t =>
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨K, hK0, hset⟩ := bjR_setting ω T β c κ W n fin ϕ Cg hLD χ
   refine ⟨27 * K, 1, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k _ z
+  intro f φ N Kε ob hS hN t ht l hl k _ z
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   obtain ⟨hprob, hφc, hball⟩ := hset f φ hLS N hS.two_le t ht
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN hl
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hμ : IsProbabilityMeasure (e.mu t) := hprob
   set ρ : ℝ := 3 * shellScaleLong β N k with hρ
   have hρ0 : 0 ≤ ρ := by have := shellScaleLong_pos β hN k; positivity
@@ -781,21 +781,21 @@ theorem rowg_rows : PairDet fun N σ C e t =>
   have hβ := hD.β_mem
   have hκ := hD.κ_mem
   refine ⟨66 * (|C₁| + 1) ^ 2 * (|C₂| + 16) * Clog, max (max N₁ N₂) 3, ?_⟩
-  intro f φ N Kε hS hN t ht l hl
+  intro f φ N Kε ob hS hN t ht l hl
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN3⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hN3' : (3 : ℝ) ≤ N := by exact_mod_cast hN3
-  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := hfacts f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprob, -, -, -⟩ := hfacts f φ N Kε ob hS
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hβ hκ.1 hN1 hl
   have hτlt : tauLong β κ N < 1 := by
     have hN1' : (1 : ℝ) < N := by linarith
     have hL : 1 < lScale N := Real.one_lt_rpow hN1' (by norm_num)
     exact Real.rpow_lt_one_of_one_lt_of_neg hL (by linarith [gammaExp_pos hβ.1 hκ.1])
   obtain ⟨hPc, hBc, hgm, hhm⟩ := rowg_continuous hD hS hl0.le (hlτ.trans_lt hτlt) ht
-  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε hS hN₁ t ht
-  have hv := h₂ f φ N Kε hS hN₂ t ht l hl
+  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε ob hS hN₁ t ht
+  have hv := h₂ f φ N Kε ob hS hN₂ t ht l hl
   have hlog1 : 1 ≤ Real.log N := by
     have h3 : (1 : ℝ) < Real.log 3 := by
       rw [Real.lt_log_iff_exp_lt (by norm_num)]
@@ -804,7 +804,7 @@ theorem rowg_rows : PairDet fun N σ C e t =>
   have hK := shellCountLong_add_one_le hβ hκ.1 hN3
   have hrs := shellScaleLong_sum_le hβ hκ hN1
   have hε := capAux_cutoffScale_pos β hN1
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hμ : IsProbabilityMeasure (e.mu t) := hprob t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hmem : ∀ k ∈ Finset.range (shellCountLong β κ N + 1), k ≤ shellCountLong β κ N :=
     fun k hk => Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)

@@ -38,7 +38,7 @@ open scoped ENNReal
 noncomputable abbrev ShortAvgSetup.env {ω T β c C₀ κ Cb cc c₁ σ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} {N : ℕ}
     (q : ShortAvgSetup ω T β c C₀ κ Cb cc c₁ σ χ W fin ϕ Cg N) : PairEnv :=
-  ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε⟩
+  ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε, q.ob⟩
 
 /-- The body of `shortAvg_actual_shell_caps` at one pair. -/
 def ShortAvgCapsAt (N : ℕ) (Λ : ℝ) (e : PairEnv) (t l : ℝ) (k : ℕ) (z z' : Phase) : Prop :=
@@ -71,8 +71,8 @@ theorem shortAvg_capsAt : CapShell fun N σ C e t l k z z' =>
     ShortAvgCapsAt N (C * lScale N ^ σ) e t l k z z' ∧ 0 ≤ C := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hP σ hσ
   obtain ⟨C, N₀, h⟩ := shortAvg_actual_shell_caps ω T β c C₀ κ χ W n fin ϕ Cg hP σ hσ
-  refine ⟨C, max N₀ 1, fun f φ N Kε hS hN t ht l hl k hk z z' => ?_⟩
-  have h' := h f φ N Kε hS ((le_max_left _ _).trans hN) t ht l hl k hk z z'
+  refine ⟨C, max N₀ 1, fun f φ N Kε ob hS hN t ht l hl k hk z z' => ?_⟩
+  have h' := h f φ N Kε ob hS ((le_max_left _ _).trans hN) t ht l hl k hk z z'
   have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
   have hL : 0 ≤ lScale N ^ σ := Real.rpow_nonneg (by unfold lScale; positivity) _
   exact ⟨⟨mul_nonneg h'.1 hL, h'.2⟩, h'.1⟩

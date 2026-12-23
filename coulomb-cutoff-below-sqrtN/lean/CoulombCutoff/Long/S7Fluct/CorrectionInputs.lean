@@ -572,7 +572,7 @@ theorem fluct_pairtotal_data_U {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
       PairSol ω T β c C₀ fin f φ N Kε → ∀ b : ℝ → Phase → ℝ, AdjointC2b T Λ b →
       ∀ t ∈ Icc (0 : ℝ) T,
-      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩
+      let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩
       GLZBounds (e.mu t) ((fluctCtx e b).Ukernel (fun x => e.Kε x - e.Ktau N x) t)
         (Real.sqrt (C / tauLong β κ N)) CU
         (Real.sqrt (C / tauLong β κ N)) (C / tauLong β κ N^2) := by
@@ -587,8 +587,8 @@ theorem fluct_pairtotal_data_U {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   have hM : 0 ≤ M := by dsimp [M]; positivity
   refine ⟨CU,M,hCU,hM,?_⟩
   intro f φ N Kε hS b hb t ht
-  obtain ⟨-,hgb,-,-,hgpos,-,-,-,hgc⟩ := henv f φ N Kε hS
-  obtain ⟨hprob,-,-,hQc,hodd,hQb⟩ := henvU f φ N Kε hS t ht
+  obtain ⟨-,hgb,-,-,hgpos,-,-,-,hgc⟩ := henv f φ N Kε .score hS.toObs
+  obtain ⟨hprob,-,-,hQc,hodd,hQb⟩ := henvU f φ N Kε .score hS.toObs t ht
   have htI : t ∈ Icc (-1 : ℝ) (T+1) := ⟨by linarith [ht.1],by linarith [ht.2]⟩
   have hΛ := hb.nonneg_of_mem htI
   have hN : 1 ≤ N := by have := hS.two_le; omega
@@ -597,7 +597,7 @@ theorem fluct_pairtotal_data_U {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   obtain ⟨hQ0,hQ1⟩ := pairtotal_Q_shell hD.profile hD.ω_mem
     (capAux_cutoffScale_pos β hN) hS.kernel hτ
   let g := referenceDensity ϕ Cg W fin φ N
-  let e : PairEnv := ⟨ω,β,κ,χ,f,g,φ,Kε⟩
+  let e : PairEnv := ⟨ω,β,κ,χ,f,g,φ,Kε,.score⟩
   let Q : Pos → Pos := fun x => Kε x - kernelCut χ Kε (tauLong β κ N) x
   have hgc' : Continuous (g t) := Continuous.uncurry_left (f := g) t hgc
   have hGLZ := h g t hgc' (fun z => (hgpos t htI z).le) (hgb t htI) hprob
@@ -628,7 +628,7 @@ theorem fluct_outer_tail {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
       ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
         PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
         ∀ b : ℝ → Phase → ℝ, AdjointC2b T Λ b → ∀ t ∈ Icc (0 : ℝ) T,
-        let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩
+        let e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩
         Measure.pi (fun _ : Fin N => e.mu t)
           {Z | C*A*pLong β κ N ≤ |(N : ℝ)⁻¹ * pairwiseSum
             ((fluctCtx e b).Ukernel (fun x => e.Kε x - e.Ktau N x) t) Z|} ≤
@@ -659,7 +659,7 @@ theorem fluct_outer_tail {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   obtain ⟨⟨hN5,hN6⟩,hN7,hN8⟩ := hN
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
-  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε⟩ with he
+  set e : PairEnv := ⟨ω,β,κ,χ,f,referenceDensity ϕ Cg W fin φ N,φ,Kε,.score⟩ with he
   have hLD : LongData ω T β c κ W n fin ϕ Cg :=
     ⟨hD.ω_mem,hD.T_pos,hD.β_mem,hD.c_pos,hD.κ_mem,hD.datum,hD.mollifier,hD.moll_const⟩
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol,hS.init,hS.disp,hS.char⟩

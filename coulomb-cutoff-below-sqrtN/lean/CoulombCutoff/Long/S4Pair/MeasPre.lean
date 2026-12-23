@@ -1,6 +1,6 @@
 module
 
-public import CoulombCutoff.Long.S4Pair.Defs
+public import CoulombCutoff.Long.S4Pair.CapAux
 public import CoulombCutoff.Long.S2Law.RefDensityScore
 public import CoulombCutoff.Short.S4Average.Pairs
 
@@ -62,15 +62,15 @@ volume preservation), so `U_σ = Wabs μ_0 h ζ σ` with `h_σ = h^{K^τ}` for `
 convergence, `|ψ| ≤ C_σ N`, `K^τ` bounded) gives the continuity. -/
 theorem PairEnv.measAux_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l : ℝ} (hl0 : 0 ≤ l)
     (hl1 : l < 1) :
     ∃ U : ℝ → Phase → Phase → ℝ, Continuous (fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2) ∧
       ∀ σ ∈ Icc (0 : ℝ) (T + l), ∀ a b, e.ctx.Ukernel (e.Ktau N) σ a b = U σ a b := by
   subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   have hT := hD.T_pos
   have hω' : ω = 1 ∨ ω = -1 := by
     have := hD.ω_mem
@@ -79,7 +79,9 @@ theorem PairEnv.measAux_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
-  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, -, hψb, hψd, -⟩ := hEnv f φ N Kε ob hS
   have htr : ∀ s r z, g s (φ s r z) = g r z := fun s r z => by
     show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
     rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char 0 s r z]
@@ -140,10 +142,9 @@ theorem PairEnv.measAux_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
         _ ≤ BK := by
           rw [one_mul, hBK]
           exact h1.trans (mul_le_mul_of_nonneg_left hx (by positivity))
-  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖score g s z‖ ≤ Cσ 1 * (N : ℝ) ^ (1 : ℝ) :=
-    fun s hs z => by
-      obtain ⟨-, -, -, -, -, -, -, hscore, -⟩ := hbt s hs
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos z)
+  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ψ s z‖ ≤ Cs 1 * (N : ℝ) ^ (1 : ℝ) :=
+    fun s hs z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hψb 1 one_pos s hs z)
   have hφc := IsVlasovCharacteristic.continuous hω' hS.sol hS.char
   -- the clamp to `[0, T + l] ⊂ (-1, T + 1)`
   set a : ℝ := 0 with ha
@@ -158,18 +159,18 @@ theorem PairEnv.measAux_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
   have hcl_eq : ∀ s ∈ Icc a b, cl s = s := fun s hs => by
     simp only [hcl]
     rw [min_eq_right hs.2, max_eq_right hs.1]
-  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (score g (cl s)) (e.Ktau N) x y with hh
+  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (e.ψ (cl s)) (e.Ktau N) x y with hh
   set ζ : ℝ → Phase → Phase := fun s w => φ (cl s) 0 w with hζ
-  have hψc : Continuous fun p : ℝ × Phase => score g (cl p.1) p.2 := by
+  have hψc : Continuous fun p : ℝ × Phase => e.ψ (cl p.1) p.2 := by
     refine continuous_iff_continuousAt.2 fun p => ?_
     have h1 := (hψd (cl p.1) (hclm p.1) p.2).continuousAt
     exact h1.comp (f := fun p : ℝ × Phase => ((cl p.1, p.2) : ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk continuous_snd).continuousAt
   have hc : Continuous fun p : ℝ × Phase × Phase => h p.1 p.2.1 p.2.2 := by
     simp only [hh, hQ]
-    have h1 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.1 :=
+    have h1 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.1 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase)) (by fun_prop)
-    have h2 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.2 :=
+    have h2 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.2 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.2) : ℝ × Phase)) (by fun_prop)
     exact (h1.sub h2).inner (hτc.comp ((continuous_fst.comp (continuous_fst.comp
       continuous_snd)).sub (continuous_fst.comp (continuous_snd.comp continuous_snd))))
@@ -177,45 +178,45 @@ theorem PairEnv.measAux_Ukernel_rep {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
     hφc.comp (f := fun p : ℝ × Phase => ((cl p.1, 0, p.2) : ℝ × ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
   have hhb : ∀ s x y, |h s x y| ≤
-      (Cσ 1 * (N : ℝ) ^ (1 : ℝ) + Cσ 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
+      (Cs 1 * (N : ℝ) ^ (1 : ℝ) + Cs 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
     fun s x y => abs_hQ_le _ _ (hB (cl s) (Ioo_subset_Icc_self (hclm s))) hτb x y
   refine ⟨Wabs (vlasovMeasure g 0) h ζ, Wabs_continuous (vlasovMeasure g 0) h ζ hc hζc hhb, ?_⟩
   intro u hu x y
   have hcu : cl u = u := hcl_eq u hu
   have huI : u ∈ Ioo (-1 : ℝ) (T + 1) := hcu ▸ hclm u
-  have hψu : Continuous (score g u) := continuous_iff_continuousAt.2 fun w =>
+  have hψu : Continuous (e.ψ u) := continuous_iff_continuousAt.2 fun w =>
     (hψd u huI w).continuousAt.comp (f := fun w : Phase => ((u, w) : ℝ × Phase))
       (continuous_const.prodMk continuous_id).continuousAt
   have hpc : Continuous (φ u 0) :=
     hφc.comp (f := fun w : Phase => ((u, 0, w) : ℝ × ℝ × Phase))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id))
-  have hcontr : Continuous fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 := by
+  have hcontr : Continuous fun p : Phase × Phase => hQ (e.ψ u) (e.Ktau N) p.1 p.2 := by
     unfold hQ
     exact ((hψu.comp continuous_fst).sub (hψu.comp continuous_snd)).inner
       (hτc.comp ((continuous_fst.comp continuous_fst).sub (continuous_fst.comp continuous_snd)))
-  have hm : Measurable fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 :=
+  have hm : Measurable fun p : Phase × Phase => hQ (e.ψ u) (e.Ktau N) p.1 p.2 :=
     hcontr.measurable
-  show UQ (vlasovMeasure g u) (score g u) (e.Ktau N) x y = Wabs (vlasovMeasure g 0) h ζ u x y
+  show UQ (vlasovMeasure g u) (e.ψ u) (e.Ktau N) x y = Wabs (vlasovMeasure g 0) h ζ u x y
   unfold UQ projFirst projSecond Wabs
   simp only [hh, hζ, hcu]
   rw [← hmap u]
   have e1 : ∀ F : Phase → ℝ, AEStronglyMeasurable F ((vlasovMeasure g 0).map (φ u 0)) →
       ∫ w, F w ∂((vlasovMeasure g 0).map (φ u 0)) = ∫ w, F (φ u 0 w) ∂(vlasovMeasure g 0) :=
     fun F hF => integral_map hpc.aemeasurable hF
-  have m1 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) w y)
+  have m1 : AEStronglyMeasurable (fun w => hQ (e.ψ u) (e.Ktau N) w y)
       ((vlasovMeasure g 0).map (φ u 0)) :=
     (hcontr.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
-  have m2 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) x w)
+  have m2 : AEStronglyMeasurable (fun w => hQ (e.ψ u) (e.Ktau N) x w)
       ((vlasovMeasure g 0).map (φ u 0)) :=
     (hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
-  have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (score g u) (e.Ktau N) w w'
+  have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (e.ψ u) (e.Ktau N) w w'
       ∂((vlasovMeasure g 0).map (φ u 0))) ((vlasovMeasure g 0).map (φ u 0)) := by
     have := hm.stronglyMeasurable.integral_prod_right' (ν := (vlasovMeasure g 0).map (φ u 0))
     exact this.aestronglyMeasurable
-  have e4 : ∀ w, ∫ w', hQ (score g u) (e.Ktau N) (φ u 0 w) w'
+  have e4 : ∀ w, ∫ w', hQ (e.ψ u) (e.Ktau N) (φ u 0 w) w'
       ∂((vlasovMeasure g 0).map (φ u 0)) =
-      ∫ w', hQ (score g u) (e.Ktau N) (φ u 0 w) (φ u 0 w') ∂(vlasovMeasure g 0) := fun w =>
-    e1 (fun w' => hQ (score g u) (e.Ktau N) (φ u 0 w) w')
+      ∫ w', hQ (e.ψ u) (e.Ktau N) (φ u 0 w) (φ u 0 w') ∂(vlasovMeasure g 0) := fun w =>
+    e1 (fun w' => hQ (e.ψ u) (e.Ktau N) (φ u 0 w) w')
       ((hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
   rw [e1 _ m1, e1 _ m2, e1 _ m3]
   simp only [e4]
@@ -270,9 +271,9 @@ theorem PairEnv.measAux_measurable_gP_hP (e : PairEnv) {N : ℕ} {l T : ℝ}
 (`IsVlasovCharacteristic.continuous`). -/
 theorem PairEnv.measAux_continuous_φ {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     Continuous fun p : ℝ × ℝ × Phase => e.sctx.φ p.1 p.2.1 p.2.2 := by
   subst he
   have hω' : ω = 1 ∨ ω = -1 := by
@@ -287,9 +288,9 @@ integrals of the jointly continuous representative of `measAux_Ukernel_rep` alon
 continuous characteristics (`clamp t + s ∈ [0, T + l]` for `s ∈ [0, l]`). -/
 theorem PairEnv.measAux_continuous_primPB_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 ≤ l)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l : ℝ} (hl0 : 0 ≤ l)
     (hl1 : l < 1) :
     Continuous (fun p : ℝ × Phase × Phase => e.primP N l (clampT T p.1) p.2.1 p.2.2) ∧
       Continuous (fun p : ℝ × Phase × Phase => e.primB N l (clampT T p.1) p.2.1 p.2.2) := by

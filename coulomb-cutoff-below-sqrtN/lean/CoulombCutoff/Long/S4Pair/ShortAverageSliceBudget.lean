@@ -19,9 +19,9 @@ and cutoff data of the manuscript. -/
 theorem shortAvg_badTests_measurable_of_datum {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ}
     {W : Phase → ℝ} {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩)
     {Cb cc M C₁ C₂ A B U : ℝ} {tl Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ)
     (htl : ContinuousOn (fun q : ℝ × Config N => tl q.1 q.2) (Icc 0 T ×ˢ univ))
@@ -64,13 +64,13 @@ theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ 
     ∀ σ : ℝ, 0 < σ → ∃ σ' : ℝ, 0 < σ' ∧ σ' ≤ σ ∧ σ' ≤ σcap ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
     ∃ CA : ℝ, ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ →
       ∀ tl : ℝ → Config N → Config N, e.IsShiftMap Cb cc c₁ T N tl →
       ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
       ∀ G : ℝ → Config N → Finset (Fin N),
-      (∀ t Z, IsMaximalRowGood e N t Z σ (G t Z)) →
+      (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood e N t Z σ (G t Z)) →
       ∀ B M : ℝ,
       let tests := shortAvgBadTests e Cb cc T M C₁ C₂ (CA*lScale N^σ'*M1Long β N)
         (CA*lScale N^σ'*pLong β κ N) (CA*lScale N^σ'*(mLong β κ N*M1Long β N)) tl Φ G
@@ -106,7 +106,7 @@ theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ 
   obtain ⟨Np,Hp⟩ := eventually_atTop.1
     ((fixedCoreNew_tendsto_pLong hP.β_mem.1 hP.κ_mem.1.le).eventually_ge_atTop (Real.log 2))
   refine ⟨CA, max (max NΛ NO) (max NN (max NT Np)), ?_⟩
-  intro f φ N Kε hS hN e he tl htl Φ hΦ G hG B M tests htests
+  intro f φ N Kε ob hS hN e he tl htl Φ hΦ G hG B M tests htests
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNΛ,hNO⟩,hNN,hNT,hNp⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol,hS.init,hS.disp,hS.char⟩
@@ -120,7 +120,7 @@ theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ 
       (∃ G₀ : Finset (Fin N), IsRowGoodLong e N t Z σ' G₀ ∧
         (G₀ᶜ.card : ℝ) ≤ CA*lScale N^σ'*pLong e.β e.κ N)) ∧
       (∀ i, e.Bi Cb N t Z i ≤ CA*lScale N^σ'*(mLong e.β e.κ N*M1Long e.β N)))}
-  obtain ⟨Gorig,hGorig,hGO⟩ := HO f φ N Kε hS hNO e he tl htl t ht
+  obtain ⟨Gorig,hGorig,hGO⟩ := HO f φ N Kε ob hS hNO e he tl htl t ht
   have hΛt := HΛ f φ hLS N hNΛ Kε hS.kernel t ht
   have hbound : ∀ z y : Phase, |hShift e.sctx Kε e.g N (mLong β κ N) t z y| ≤
       bHat e.sctx Cb (cutoffScale β N) (CΛ*lScale N^σ') N (mLong β κ N) t z y := by
@@ -130,7 +130,7 @@ theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ 
     rw [hscalar, shortAvg_bHat_rescale _ hCb.ne']
     exact hΛt z y
   have hT := HT f φ hLS N hNT Kε hS.kernel t ht
-    (by subst e; exact hbound) S (by subst e; exact HN f φ N Kε hS hNN t ht)
+    (by subst e; exact hbound) S (by subst e; exact HN f φ N Kε ob hS hNN t ht)
   have hexp : Real.exp (1/2*pLong β κ N - (2*A+3)*pLong β κ N/2) =
       Real.exp (-((A+1)*pLong β κ N)) := by congr 1 <;> ring
   rw [hexp] at hT
@@ -148,7 +148,7 @@ theorem shortAvg_stopped_basic_tests_capped {ω T β c C₀ κ : ℝ} {χ : ℝ 
     obtain ⟨G₀,hG₀,hcard⟩ := hn.1.2
     have hN1 : 1 ≤ N := by have := hS.two_le; omega
     have hcnt := (shortAvg_omitted_card_of_smaller_loss e t (tl t Z) hN1 hσ's hG₀
-      (hG t (tl t Z))).trans hcard
+      (hG t ht (tl t Z))).trans hcard
     have hpair : t ∈ Ioo 0 T := hbad.2.1.1
     have hclose : ∀ i, ‖tl t Z i - Z i‖ ≤ etaScale e.β N := by
       intro i
@@ -166,13 +166,13 @@ theorem shortAvg_stopped_basic_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ
     ∀ σ : ℝ, 0 < σ → ∃ σ' : ℝ, 0 < σ' ∧ σ' ≤ σ ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
     ∃ CA : ℝ, ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ →
       ∀ tl : ℝ → Config N → Config N, e.IsShiftMap Cb cc c₁ T N tl →
       ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
       ∀ G : ℝ → Config N → Finset (Fin N),
-      (∀ t Z, IsMaximalRowGood e N t Z σ (G t Z)) →
+      (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood e N t Z σ (G t Z)) →
       ∀ B M : ℝ,
       let tests := shortAvgBadTests e Cb cc T M C₁ C₂ (CA*lScale N^σ'*M1Long β N)
         (CA*lScale N^σ'*pLong β κ N) (CA*lScale N^σ'*(mLong β κ N*M1Long β N)) tl Φ G

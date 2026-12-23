@@ -25,8 +25,8 @@ times. Only starts in `[0,T]` and before the given likelihood threshold are test
 theorem shortAvg_finite_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ) {A B : ℝ} {ι : Type*} (F : Finset ι) (b : ι → ℝ)
     (S : ι → Set (Config N))
     (hE : ∀ i ∈ F, b i ∈ Set.Icc (0 : ℝ) T →
@@ -78,7 +78,7 @@ theorem shortAvgVp_block_delete_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ →
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {Cr Cd : ℝ} (hr : 0 < Cr) (hd : 0 < Cd) (B : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
-      {N : ℕ} {Kε : Pos → Pos}, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
       ∀ {Φ : ℝ → Config N → Config N}, IsParticleFlow Kε Φ →
       ∀ {ι : Type*} (F : Finset ι) (b J : ι → ℝ),
       (∀ i ∈ F, b i ∈ Set.Icc (0 : ℝ) T → 0 ≤ J i ∧ b i + J i ≤ T + 1 ∧
@@ -93,7 +93,7 @@ theorem shortAvgVp_block_delete_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ →
         ENNReal.ofReal ((F.card : ℝ) * Real.exp (-pLong β κ N)) := by
   obtain ⟨C, hC, N₀, hdelete⟩ := shortAvgVp_block_delete hP hr hd (A := B + 1)
   refine ⟨C, hC, N₀, ?_⟩
-  intro f φ N Kε hS hN Φ hΦ ι F b J hJ
+  intro f φ N Kε ob hS hN Φ hΦ ι F b J hJ
   let S : ι → Set (Config N) := fun i =>
     {Z | ¬ ShortAvgSparseRows (shortAvgBlockVisit (shortAvgRefPos φ (b i)) (J i)
       (Cd * lScale N ^ (11 / 10 : ℝ)) (Cr * lScale N ^ (-(20 : ℝ))))
@@ -205,7 +205,7 @@ theorem shortAvgVp_block_mesh_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ → �
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {Cr Cd : ℝ} (hr : 0 < Cr) (hd : 0 < Cd) (B D : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
-      {N : ℕ} {Kε : Pos → Pos}, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
       ∀ {Φ : ℝ → Config N → Config N}, IsParticleFlow Kε Φ →
       let h := lScale N ^ (-(13 : ℝ))
       initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
@@ -225,7 +225,7 @@ theorem shortAvgVp_block_mesh_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ → �
       tendsto_natCast_atTop_atTop).eventually (gt_mem_nhds (by norm_num))
   obtain ⟨N₃, hsmall⟩ := Filter.eventually_atTop.1 hhEv
   refine ⟨C, hC, max (max N₁ N₂) N₃, ?_⟩
-  intro f φ N Kε hS hN Φ hΦ
+  intro f φ N Kε ob hS hN Φ hΦ
   let h := lScale N ^ (-(13 : ℝ))
   have hN₁ := le_trans (le_trans (le_max_left N₁ N₂) (le_max_left _ N₃)) hN
   have hN₂ := le_trans (le_trans (le_max_right N₁ N₂) (le_max_left _ N₃)) hN

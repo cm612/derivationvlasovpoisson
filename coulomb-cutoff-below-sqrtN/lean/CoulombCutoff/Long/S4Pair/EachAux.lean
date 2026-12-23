@@ -216,15 +216,15 @@ theorem each_bounds_core :
   set C1 : ℝ := CY' + K + 2 * K * CY' * Γ + 5 * K ^ 2 * Γ with hC1
   have hC10 : 0 ≤ C1 := by positivity
   refine ⟨max ((2 * CY' + 3 * K) * Γ) (max (2 * C1) (K * (2 * C1 + K))),
-    max (max NY NR) (max (max Nd NK) 2), fun f φ N Kε hS hN t ht => ?_⟩
+    max (max NY NR) (max (max Nd NK) 2), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNY, hNR⟩, ⟨hNd, hNK'⟩, hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hRB := HR f φ hLS N hNR t ht
   unfold ParamExceptionalAt at hRB
-  refine each_paramExc_union hD.β_mem hD.κ_mem.1 hN1 ?_ (HY f φ N Kε hS hNY t ht) hRB
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine each_paramExc_union hD.β_mem hD.κ_mem.1 hN1 ?_ (HY f φ N Kε ob hS hNY t ht) hRB
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_cases hYr : (∀ i, ∑ k ∈ Finset.univ.erase i, ‖e.Yik N t Z i k‖ ≤ CY) ∧
       (∀ k, ∑ i ∈ Finset.univ.erase k, ‖e.Yik N t Z i k‖ ≤ CY)

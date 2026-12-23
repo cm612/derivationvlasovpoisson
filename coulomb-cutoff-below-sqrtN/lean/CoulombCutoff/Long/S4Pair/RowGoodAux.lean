@@ -124,10 +124,10 @@ theorem hDg_sup_long : PairDet fun N σ C e t =>
   obtain ⟨Cg1, Ng, hg⟩ := active_pair_g ω T β c C₀ κ χ W n fin ϕ Cg hD 1 one_pos (σ / 2)
     (by positivity)
   obtain ⟨Cr, Nr, hr⟩ := rowg_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
-  refine ⟨2 * |Cg1| * Cr, max (max Ng Nr) 1, fun f φ N Kε hS hN t ht y y' => ?_⟩
+  refine ⟨2 * |Cg1| * Cr, max (max Ng Nr) 1, fun f φ N Kε ob hS hN t ht y y' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNg, hNr⟩, hN1⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτ
   set M := MLong β N with hM
   have hτ0 : 0 < τ := tauLong_pos' β κ hN1
@@ -139,7 +139,7 @@ theorem hDg_sup_long : PairDet fun N σ C e t =>
   have hS0 : 0 ≤ S := by positivity
   have hgS : ∀ z, ‖e.gP N τ t y z‖ ≤ S := by
     intro z
-    have h := hg f φ N Kε hS hNg t ht y z |Cg1| (le_abs_self _)
+    have h := hg f φ N Kε ob hS hNg t ht y z |Cg1| (le_abs_self _)
     have hH := e.Hvis_le_one hN1 t y z
     have hH0 := e.Hvis_nonneg hN1 t y z
     have h1 : τ * M * e.Hvis N t y z + τ ^ 2 / N ≤ 2 * (τ * M) := by
@@ -161,7 +161,7 @@ theorem hDg_sup_long : PairDet fun N σ C e t =>
       _ = S := by rw [hSdef]; ring
   have hrow : ENNReal.ofReal N * ∫⁻ z, ‖e.gP N τ t y' z‖ₑ ∂(e.mu t) ≤
       ENNReal.ofReal (Cr * lScale N ^ (σ / 2) * (τ * τ)) := by
-    obtain ⟨h1, -, -⟩ := hr f φ N Kε hS hNr t ht τ (Or.inr rfl)
+    obtain ⟨h1, -, -⟩ := hr f φ N Kε ob hS hNr t ht τ (Or.inr rfl)
     refine le_trans ?_ h1
     gcongr
     refine le_trans ?_ (le_max_left _ _)
@@ -213,7 +213,7 @@ and `PairEnv.measAux_measurable_gP_hP` of `MeasPre.lean`) and `clampT T t = t` f
 theorem gP_tau_measurable_det : PairDet fun N _σ _C e t =>
     Measurable (fun p : Phase × Phase => e.gP N (tauLong e.β e.κ N) t p.1 p.2) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨0, 0, fun f φ N Kε hS _ t ht => ?_⟩
+  refine ⟨0, 0, fun f φ N Kε ob hS _ t ht => ?_⟩
   have h := PairEnv.gP_tau_measurable_clamp hD hS
   have hc : Measurable fun p : Phase × Phase => ((t, p) : ℝ × Phase × Phase) :=
     measurable_const.prodMk measurable_id
@@ -234,15 +234,15 @@ theorem hDg_row_long : PairDet fun N σ C e t =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Cr, Nr, hr⟩ := rowg_bound ω T β c C₀ κ χ W n fin ϕ Cg hD (σ / 2) (by positivity)
   obtain ⟨Cm, Nm, hm⟩ := gP_tau_measurable_det ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨|Cr| * |Cr|, max (max Nr Nm) 1, fun f φ N Kε hS hN t ht y => ?_⟩
+  refine ⟨|Cr| * |Cr|, max (max Nr Nm) 1, fun f φ N Kε ob hS hN t ht y => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNr, hNm⟩, hN1⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτ
   have hL0 : 0 < lScale N := lScale_pos' hN1
   have hmeas : Measurable (fun p : Phase × Phase => e.gP N τ t p.1 p.2) :=
-    hm f φ N Kε hS hNm t ht
-  obtain ⟨h1, -, -⟩ := hr f φ N Kε hS hNr t ht τ (Or.inr rfl)
+    hm f φ N Kε ob hS hNm t ht
+  obtain ⟨h1, -, -⟩ := hr f φ N Kε ob hS hNr t ht τ (Or.inr rfl)
   set R : ℝ := |Cr| * lScale N ^ (σ / 2) * (τ * τ) with hR
   have h1 : (ENNReal.ofReal N * rowNormQ 1 (e.mu t) fun z z' =>
       |e.primP N τ t z z'| + τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖) ≤ ENNReal.ofReal R :=
@@ -345,14 +345,14 @@ theorem hDg_bounds_long : PairDet fun N σ C e t =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := hDg_sup_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₂, N₂, h₂⟩ := hDg_row_long ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨max C₁ C₂, max (max N₁ N₂) 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨max C₁ C₂, max (max N₁ N₂) 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN1⟩ := hN
   have hL : 0 ≤ lScale N ^ σ := Real.rpow_nonneg (lScale_pos' hN1).le _
   have hτ : 0 ≤ tauLong β κ N := (tauLong_pos' β κ hN1).le
   have hM : 0 ≤ MLong β N := (zero_le_one).trans (pg_one_le_MLong hD.β_mem.1 hN1)
-  refine ⟨fun y y' => (h₁ f φ N Kε hS hN₁ t ht y y').trans (ENNReal.ofReal_le_ofReal ?_),
-    fun y => (h₂ f φ N Kε hS hN₂ t ht y).trans (ENNReal.ofReal_le_ofReal ?_)⟩
+  refine ⟨fun y y' => (h₁ f φ N Kε ob hS hN₁ t ht y y').trans (ENNReal.ofReal_le_ofReal ?_),
+    fun y => (h₂ f φ N Kε ob hS hN₂ t ht y).trans (ENNReal.ofReal_le_ofReal ?_)⟩
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hL)
       (by positivity)
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) hL)

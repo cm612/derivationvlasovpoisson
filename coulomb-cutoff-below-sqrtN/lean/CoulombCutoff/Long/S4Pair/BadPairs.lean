@@ -69,11 +69,11 @@ theorem bad_pair_visits : BadPairVisitsStatement := by
     have : 0 ≤ 8 * C₄ * Ch ^ 2 := by positivity
     linarith
   refine ⟨C, max (max N₁ N₂) 3, ?_⟩
-  intro f φ N Kε hS hN t ht z z' hZ
+  intro f φ N Kε ob hS hN t ht z z' hZ
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁', hN₂'⟩, hN3⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   set L := lScale N with hLdef
@@ -365,8 +365,8 @@ integral `Z^*` is measurable in `(z, z')` (`rowg_measurable_param_integral`,
 theorem bad_pair_rel_measurable : PairDet fun N _σ _C e t =>
     MeasurableSet {q : Phase × Phase | 1 ≤ e.Zstar N t q.1 q.2} := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨0, 0, fun f φ N Kε hS _ t _ => ?_⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine ⟨0, 0, fun f φ N Kε ob hS _ t _ => ?_⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN2 : 2 ≤ N := hS.two_le
   let i0 : Fin N := ⟨0, by omega⟩
   let i1 : Fin N := ⟨1, by omega⟩
@@ -401,10 +401,10 @@ theorem bad_pair_row_prob : PairDet fun N σ C e t =>
   have hσ'0 : 0 < σ' := by positivity
   obtain ⟨Cv, Nv, hvis⟩ := bad_pair_visits ω T β c C₀ κ χ W n fin ϕ Cg hD σ' hσ'0
   obtain ⟨Cp, Np, hprob⟩ := bad_pair_prob_sub Cv ω T β c C₀ κ χ W n fin ϕ Cg hD σ' hσ'0
-  refine ⟨2 * |Cp| * (Cv ^ 2 + 1), max (max Nv Np) 2, fun f φ N Kε hS hN t ht z => ?_⟩
+  refine ⟨2 * |Cp| * (Cv ^ 2 + 1), max (max Nv Np) 2, fun f φ N Kε ob hS hN t ht z => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNv, hNp⟩, hN2⟩ := hN
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   set L := lScale N with hLdef
@@ -425,7 +425,7 @@ theorem bad_pair_row_prob : PairDet fun N σ C e t =>
       ‖z.2 - z'.2‖ ≤ Cv * L ^ σ' * ((N : ℝ) * m * shellScaleLong β N k * A)⁻¹} with hE
   have hsub : {z' | 1 ≤ e.Zstar N t z z'} ⊆ ⋃ k ∈ S, E k := by
     intro z' hz'
-    obtain ⟨k, hk1, hk2, hk3⟩ := hvis f φ N Kε hS hNv t ht z z' hz'
+    obtain ⟨k, hk1, hk2, hk3⟩ := hvis f φ N Kε ob hS hNv t ht z z' hz'
     refine Set.mem_biUnion (x := k) ?_ ⟨hk2, hk3⟩
     refine Finset.mem_filter.2 ⟨Finset.mem_range.2 ?_, hk1⟩
     have h1 : (2 : ℝ) ^ k ≤ X / ε := by
@@ -439,7 +439,7 @@ theorem bad_pair_row_prob : PairDet fun N σ C e t =>
   have hTk0 : ∀ k, 0 ≤ Tk k := fun k => by rw [hTk]; positivity
   have hEk : ∀ k ∈ S, e.mu t (E k) ≤ ENNReal.ofReal (|Cp| * L ^ (5 * σ') * Tk k) := by
     intro k _
-    refine (hprob f φ N Kε hS hNp t ht z k).trans (ENNReal.ofReal_le_ofReal ?_)
+    refine (hprob f φ N Kε ob hS hNp t ht z k).trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self Cp)
       (Real.rpow_nonneg hL0.le _)) (hTk0 k)
   set Q : ℝ := Cv ^ 2 * (L ^ σ') ^ 2 with hQ
@@ -509,20 +509,20 @@ theorem bad_pairs_count : BadPairsCountStatement := by
   obtain ⟨N1, ev1⟩ := eventually_mul_lScale_rpow_le |C0| (x := 9 * κ + aZero β) (y := 21)
     (by linarith)
   refine ⟨1, one_pos, fun σ hσ => ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩⟩
-  refine ⟨max |C0| (max 1 (A / cf)), max (max Nf (max Np Nm)) (max N1 3), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨max |C0| (max 1 (A / cf)), max (max Nf (max Np Nm)) (max N1 3), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNf, hNp, hNm⟩, hN1', hN3⟩ := hN
   have hN2 : 2 ≤ N := hS.two_le
   have hN1 : 1 ≤ N := by omega
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hprob : IsProbabilityMeasure (e.mu t) :=
     referenceDensity_isProbability hLD hLS hN2 ht
   have hpz : ∀ z : Phase, e.mu t {z' | 1 ≤ e.Zstar N t z z'} ≤
       ENNReal.ofReal (C0 * lScale N ^ κ * (lScale N ^ (aZero β + 8 * κ) / (N : ℝ) ^ 2)) :=
-    hp f φ N Kε hS hNp t ht
+    hp f φ N Kε ob hS hNp t ht
   have hmz : MeasurableSet {q : Phase × Phase | 1 ≤ e.Zstar N t q.1 q.2} :=
-    hm f φ N Kε hS hNm t ht
+    hm f φ N Kε ob hS hNm t ht
   set L := lScale N with hLdef
   have hL1 : 1 ≤ L := lScale_one_le hN1
   have hL : 0 < L := by linarith

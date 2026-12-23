@@ -122,14 +122,14 @@ theorem second_moment_coeff_one_colouring :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ CA : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧ ∃ ev : Fin N → Pos,
-          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z ev ∧
+          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z ev ∧
           ∃ 𝒢 : Finset (Fin N),
-            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
-            ¬ SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ 𝒢 ∧
+            ¬ SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
               N σ CA t Z 𝒢 ξ} := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ A hA C₁ C₂ hC₁
   have hLD : LongData ω T β c κ W n fin ϕ Cg :=
@@ -160,12 +160,12 @@ theorem second_moment_coeff_one_colouring :
   obtain ⟨Nt, HT⟩ := secmom_trunc_numerics hD.β_mem hD.κ_mem CA₃
   refine ⟨max (max Cσ |CA₃|) Cv, max (max (max Nd NR) (max NQ N₃)) (max (max Nv Nu) (max Nt 1)),
     ?_⟩
-  intro f φ N Kε hS hN t ht ξ
+  intro f φ N Kε ob hS hN t ht ξ
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNd, hNR⟩, hNQ, hN₃⟩, ⟨hNv, hNu⟩, hNt, hN1⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   set ν := MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure g t) with hν
   set L := lScale N with hLd
   set p := pLong β κ N with hpd
@@ -181,7 +181,7 @@ theorem second_moment_coeff_one_colouring :
   have hD0 : 0 < D0Long κ N := Real.rpow_pos_of_pos hL0 _
   have E1 := HR f φ hLS N hNR t ht
   have E2 := HQ f φ hLS N hNQ t ht
-  have E3 := HAct f φ N Kε hS hN₃ t ht
+  have E3 := HAct f φ N Kε ob hS hN₃ t ht
   unfold ParamExceptionalAt at E1 E2
   unfold ParamExcLong at E3
   -- the union over prescribed omissions
@@ -198,7 +198,7 @@ theorem second_moment_coeff_one_colouring :
   have E4 : ν (⋃ G ∈ (Finset.univ : Finset (Finset (Fin N))).filter (fun G => Gᶜ.card ≤ r),
       Sv G) ≤ ENNReal.ofReal (Real.exp (-((A + 3) * p))) := by
     refine (secmom_measure_union_omissions ν r Sv fun G =>
-      HV f φ N Kε hS hNv t ht _ _ (hdisj G)).trans (ENNReal.ofReal_le_ofReal ?_)
+      HV f φ N Kε ob hS hNv t ht _ _ (hdisj G)).trans (ENNReal.ofReal_le_ofReal ?_)
     refine HU N hNu r ?_
     have hp0 : 0 ≤ p := by linarith
     have hx : CA₃ * L ^ σ₂ * p ≤ |CA₃| * L ^ (κ / 16) * p := by
@@ -340,18 +340,18 @@ theorem second_moment_sums_omission :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → σ ≤ κ / 8 → ∀ CA Ch : ℝ, ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
     ∀ G : Finset (Fin N),
       MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         {Z | OccupationCondition β C₁ C₂ Z ∧
-          IsRowGoodLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ G ∧
-          SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+          IsRowGoodLong ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ G ∧
+          SecondMomentCoeffGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
             N σ CA t Z G ξ ∧
-          (∀ i, ∑ i', PairEnv.HDh ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+          (∀ i, ∑ i', PairEnv.HDh ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
               N t (Z i) (Z i') ≤
             ENNReal.ofReal (Ch * lScale N ^ σ * (pLong β κ N * tauLong β κ N * MLong β N))) ∧
-          ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+          ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
             N t Z G ξ} ≤
         ENNReal.ofReal (Real.exp (-(pLong β κ N * lScale N ^ (κ / 8)))) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ CA Ch C₁ C₂ hC₁
@@ -377,21 +377,21 @@ theorem second_moment_sums_omission :
     rw [hKd]; linarith [abs_nonneg CA, abs_nonneg Ch, abs_nonneg Cdg, abs_nonneg Cah])
   obtain ⟨Nn, Hn⟩ := smla_sums_numerics hD.β_mem hκ0 hσκ hK
   refine ⟨max (max (max Nsup Ncen) (max Ndg Nah)) (max Nag (max Nn 2)), ?_⟩
-  intro f φ N Kε hS hN t ht ξ G
+  intro f φ N Kε ob hS hN t ht ξ G
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNsup, hNcen⟩, hNdg, hNah⟩, hNag, hNn, hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hprob := referenceDensity_isProbability hLD hLS hN2 ht
   obtain ⟨n1, n2, n3, n4, n5, n6⟩ := Hn N hNn
-  have hsup := (Hsup f φ N Kε hS hNsup t ht).2
-  have hcen := Hcen f φ N Kε hS hNcen t ht
-  have hdg := Hdg f φ N Kε hS hNdg t ht
+  have hsup := (Hsup f φ N Kε ob hS hNsup t ht).2
+  have hcen := Hcen f φ N Kε ob hS hNcen t ht
+  have hdg := Hdg f φ N Kε ob hS hNdg t ht
   have hhm := clr_hP_measurable hD hS ht
   have hgm := clr_gP_measurable hD hS ht
   have hdm := clr_dik_measurable hD hS t
   have hcm := clr_cPair_measurable hD hS t
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hprob' : MeasureTheory.IsProbabilityMeasure (e.mu t) := hprob
   set L := lScale N with hLd
   have hL0 : 0 < L := lScale_pos' hN1
@@ -403,11 +403,11 @@ theorem second_moment_sums_omission :
   -- the pair bounds with the constant `K`
   have hacth : ∀ y z, ‖e.hP N (tauLong β κ N) t y z‖ ≤
       K * L ^ σ * (MLong β N * e.Hvis N t y z + tauLong β κ N / N) := fun y z =>
-    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hah f φ N Kε hS hNah t ht y z K hCahK)
+    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hah f φ N Kε ob hS hNah t ht y z K hCahK)
   have hactg : ∀ y z, ‖e.gP N (tauLong β κ N) t y z‖ ≤
       K * L ^ σ * (tauLong β κ N * MLong β N * e.Hvis N t y z + tauLong β κ N ^ 2 / N) :=
     fun y z =>
-    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hag f φ N Kε hS hNag t ht y z K hCagK)
+    (le_add_of_nonneg_right (norm_nonneg _)).trans (Hag f φ N Kε ob hS hNag t ht y z K hCagK)
   have hdgK : ∀ y y', e.HDg N t y y' ≤
       ENNReal.ofReal (K * L ^ σ * (tauLong β κ N ^ 3 * MLong β N)) := fun y y' =>
     (hdg y y').trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
@@ -489,14 +489,14 @@ theorem second_moment_sums_one_colouring :
     ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∀ σ : ℝ, 0 < σ → σ ≤ κ / 8 → ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ ξ : Fin N → Fin 3,
       ParamExcLong β κ (referenceDensity ϕ Cg W fin φ N) A N t
         {Z | OccupationCondition β C₁ C₂ Z ∧ ∃ ev : Fin N → Pos,
-          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z ev ∧
+          PairEnv.ResidualEq ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z ev ∧
           ∃ 𝒢 : Finset (Fin N),
-            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ 𝒢 ∧
-            ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+            IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ 𝒢 ∧
+            ¬ SecondMomentSumGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
               N t Z 𝒢 ξ} := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ hσκ A hA C₁ C₂ hC₁
   have hκ0 : 0 < κ := hD.κ_mem.1
@@ -517,11 +517,11 @@ theorem second_moment_sums_one_colouring :
   obtain ⟨Nu, HU⟩ := secmom_union_numerics hκ0 (by linarith [hD.κ_mem.2]) |CA₃| A (pLong β κ)
     (fun N => Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _)
   refine ⟨max (max (max Nc Nh) (max N₃ Ns)) (max Nu 1), ?_⟩
-  intro f φ N Kε hS hN t ht ξ
+  intro f φ N Kε ob hS hN t ht ξ
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNc, hNh⟩, hN₃, hNs⟩, hNu, hN1⟩ := hN
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   set ν := MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure g t) with hν
   set L := lScale N with hLd
   set p := pLong β κ N with hpd
@@ -529,9 +529,9 @@ theorem second_moment_sums_one_colouring :
   have hL0 : 0 < L := by linarith
   have hp1 : 1 ≤ p := Real.one_le_rpow hL1 (by
     have := (aZero_bounds hD.β_mem).1; unfold aExp; linarith)
-  have E1 := HC f φ N Kε hS hNc t ht ξ
-  have E2 := HH f φ N Kε hS hNh t ht
-  have E3 := HAct f φ N Kε hS hN₃ t ht
+  have E1 := HC f φ N Kε ob hS hNc t ht ξ
+  have E2 := HH f φ N Kε ob hS hNh t ht
+  have E3 := HAct f φ N Kε ob hS hN₃ t ht
   unfold ParamExcLong at E1 E2 E3
   set r : ℕ := ⌊CA₃ * L ^ σ₂ * p⌋₊ with hrd
   set Ss : Finset (Fin N) → Set (Config N) := fun G =>
@@ -543,7 +543,7 @@ theorem second_moment_sums_one_colouring :
   have E4 : ν (⋃ G ∈ (Finset.univ : Finset (Finset (Fin N))).filter (fun G => Gᶜ.card ≤ r),
       Ss G) ≤ ENNReal.ofReal (Real.exp (-((A + 3) * p))) := by
     refine (secmom_measure_union_omissions ν r Ss fun G =>
-      HS f φ N Kε hS hNs t ht ξ G).trans (ENNReal.ofReal_le_ofReal ?_)
+      HS f φ N Kε ob hS hNs t ht ξ G).trans (ENNReal.ofReal_le_ofReal ?_)
     refine HU N hNu r ?_
     have hp0 : 0 ≤ p := by linarith
     have hx : CA₃ * L ^ σ₂ * p ≤ |CA₃| * L ^ (κ / 16) * p := by
@@ -586,7 +586,7 @@ theorem conditional_second_moment : SecondMomentStatement := by
   refine ⟨κ / 8, by have := hD.κ_mem.1; positivity, fun Cb _ σ hσ => ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩⟩
   rcases le_or_gt σ (κ / 8) with hσκ | hσκ
   swap
-  · refine ⟨0, 0, fun f φ N Kε hS hN t ht => ?_⟩
+  · refine ⟨0, 0, fun f φ N Kε ob hS hN t ht => ?_⟩
     unfold ParamExcLong
     refine (MeasureTheory.measure_mono_null (fun Z hZ => ?_)
       MeasureTheory.measure_empty).trans_le (by simp)
@@ -597,14 +597,14 @@ theorem conditional_second_moment : SecondMomentStatement := by
     (A + 2) (by linarith) C₁ C₂ hC₁
   obtain ⟨N₃, h3⟩ := second_moment_numerics hD.β_mem hD.κ_mem.1 A
   refine ⟨CA, max (max N₁ N₂) (max N₃ 1), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hN1' : N₁ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
   have hN2' : N₂ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
   have hN3' : N₃ ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
   have hN1 : 1 ≤ N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   set ν := MeasureTheory.Measure.pi (fun _ : Fin N => vlasovMeasure g t) with hν
   set p := pLong β κ N with hp
   set B₁ : (Fin N → Fin 3) → Set (Config N) := fun ξ =>
@@ -620,7 +620,7 @@ theorem conditional_second_moment : SecondMomentStatement := by
     intro ξ
     refine (MeasureTheory.measure_union_le _ _).trans ?_
     rw [show 2 * δ = δ + δ by ring, ENNReal.ofReal_add (Real.exp_pos _).le (Real.exp_pos _).le]
-    exact add_le_add (h1 f φ N Kε hS hN1' t ht ξ) (h2 f φ N Kε hS hN2' t ht ξ)
+    exact add_le_add (h1 f φ N Kε ob hS hN1' t ht ξ) (h2 f φ N Kε ob hS hN2' t ht ξ)
   set η : ℝ := (3 : ℝ) ^ N * (N : ℝ) ^ (-(20 : ℝ)) with hη
   have hη0 : 0 < η := by positivity
   have hFM := measure_card_filter_lt_le ν (fun ξ => B₁ ξ ∪ B₂ ξ) _ (ENNReal.ofReal η) hB

@@ -1,6 +1,7 @@
 module
 
 public import CoulombCutoff.Long.S4Pair.Defs
+public import CoulombCutoff.Long.S7Fluct.RepeatInputs
 public import CoulombCutoff.Infra.Flow.JointC1
 public import CoulombCutoff.Infra.VP.BoundsParts.FlowTools
 
@@ -238,5 +239,95 @@ theorem taylor_dzero_score (e : PairEnv) (hsol : IsClassicalVPSolution e.ω e.f)
   have hz := hjd.unique hj0
   rw [hchar.self, hι_apply] at hz
   linarith
+
+/-! ### The calculus of the observable -/
+
+/-- What `eq:taylor` uses of the observable `(ℓ, ψ)` on the window `(-1, T + 1)`: `ℓ` is jointly
+`C¹`, `ψ = ∇_v ℓ` is jointly differentiable, `𝔇_0 ℓ = a(t) - src_t(x)` and `𝔇_0 ψ = -∇_x ℓ`
+(rev3 L1286-1288 for the score, L2231-2234 for an adjoint solution). -/
+structure PairEnv.ObsCalc (e : PairEnv) (T : ℝ) : Prop where
+  /-- `ℓ ∈ C¹` jointly on the window. -/
+  contDiffOn : ContDiffOn ℝ 1 (fun p : ℝ × Phase => e.ℓ p.1 p.2)
+    (Set.Ioo (-1 : ℝ) (T + 1) ×ˢ (Set.univ : Set Phase))
+  /-- `ψ = ∇_v ℓ`. -/
+  inner_eq : ∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ (z : Phase) (w : Pos),
+    inner ℝ (e.ψ t z) w = fderiv ℝ (fun p : ℝ × Phase => e.ℓ p.1 p.2) (t, z) (0, (0, w))
+  /-- `𝔇_0 ℓ = a(t) - src_t(x)`. -/
+  transport : ∃ a : ℝ → ℝ, ∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+    fderiv ℝ (fun p : ℝ × Phase => e.ℓ p.1 p.2) (t, z) (1, (z.2, selfField e.ω e.f t z.1)) =
+      a t - e.src t z.1
+  /-- `ψ` is jointly differentiable. -/
+  psi_diff : ∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
+    DifferentiableAt ℝ (fun p : ℝ × Phase => e.ψ p.1 p.2) (t, z)
+  /-- `𝔇_0 ψ = -∇_x ℓ`. -/
+  dzero : ∀ t ∈ Set.Ioo (-1 : ℝ) (T + 1), ∀ (z : Phase) (w : Pos),
+    inner ℝ (fderiv ℝ (fun p : ℝ × Phase => e.ψ p.1 p.2) (t, z)
+        (1, (z.2, selfField e.ω e.f t z.1))) w =
+      -fderiv ℝ (fun p : ℝ × Phase => e.ℓ p.1 p.2) (t, z) (0, (w, 0))
+
+/-- `ℓ` is jointly differentiable on the window. -/
+theorem PairEnv.ObsCalc.diff {e : PairEnv} {T : ℝ} (h : e.ObsCalc T) {t : ℝ}
+    (ht : t ∈ Set.Ioo (-1 : ℝ) (T + 1)) (z : Phase) :
+    DifferentiableAt ℝ (fun p : ℝ × Phase => e.ℓ p.1 p.2) (t, z) :=
+  (h.contDiffOn.differentiableOn one_ne_zero).differentiableAt
+    ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, trivial⟩)
+
+/-- The calculus of the observable holds for both observables (B.4.11, B.7.3). -/
+theorem PairEnv.obsCalc_of {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
+    e.ObsCalc T := by
+  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
+  obtain ⟨_, Cσ, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  obtain ⟨hg, hψ, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  cases ob with
+  | score =>
+    set g := referenceDensity ϕ Cg W fin φ N with hgd
+    have htr : ∀ s t z, g s (φ s t z) = g t z := fun s t z => by
+      show initialReference ϕ Cg W fin N (φ 0 s (φ s t z)) = initialReference ϕ Cg W fin N (φ 0 t z)
+      rw [IsVlasovCharacteristic.comp hω hS.sol hS.char 0 s t z]
+    have hpos : ∀ t z, 0 < g t z := fun t z => by
+      rw [← htr 0 t z]
+      exact (hbt 0 ⟨by norm_num, by linarith [hD.T_pos]⟩).2.1 _
+    subst he
+    refine ⟨?_, fun t ht z w => ?_, ⟨fun _ => 0, fun t _ z => ?_⟩, fun t ht z => hψ t ht z,
+      fun t ht z w => ?_⟩
+    · exact (hg.log fun p => (hpos p.1 p.2).ne').contDiffOn
+    · exact (taylor_inner_score g t z w).trans
+        (taylor_slice_v (fun p : ℝ × Phase => Real.log (g p.1 p.2)) t z.1 z.2
+          (taylor_log_differentiable g hg hpos _) w)
+    · refine (taylor_transport_log _ hS.char hg hpos htr t z).trans ?_
+      show (0 : ℝ) = 0 - 0
+      rw [sub_zero]
+    · exact taylor_dzero_score
+        ⟨ω, β, κ, χ, f, g, φ, Kε, .score⟩ hS.sol hS.char hg hpos htr t z (hψ t ht z) w
+  | adj b =>
+    obtain ⟨hb, hbC⟩ := hS.adm
+    subst he
+    refine ⟨hb.contDiffOn, fun t ht z w => inner_vGrad_eq_fderiv hb ht z w,
+      ⟨fun t => -∫ z, adjointSource ω f b t z.1 * f t z, fun t ht z => ?_⟩,
+      fun t ht z => vGrad_differentiableAt_window hD.ω_mem hD.T_pos hD.datum hS.sol hS.init hb hbC
+        ht z, fun t ht z w => ?_⟩
+    · refine (hb.equation t ht z.1 z.2).trans ?_
+      show -adjointSource ω f b t z.1 = -(∫ z, adjointSource ω f b t z.1 * f t z) -
+        (adjointSource ω f b t z.1 - ∫ z, adjointSource ω f b t z.1 * f t z)
+      ring
+    · have hΨ := (vGrad_differentiableAt_window hD.ω_mem hD.T_pos hD.datum hS.sol hS.init hb hbC
+        ht z).hasFDerivAt
+      have hc : HasDerivAt (fun r => φ r t z) (z.2, selfField ω f t z.1) t := by
+        have := hS.char.deriv t z t
+        rwa [hS.char.self] at this
+      have h1 := hΨ.comp_hasDerivAt_of_eq t ((hasDerivAt_id t).prodMk hc)
+        (by simp [hS.char.self])
+      have h2 := vGrad_hasDerivAt_along hD.ω_mem hD.T_pos hD.datum hS.sol hS.init hS.char hb hbC
+        ht z
+      have h3 := h1.unique h2
+      show inner ℝ (fderiv ℝ (fun p : ℝ × Phase => vGrad b p.1 p.2) (t, z)
+        (1, (z.2, selfField ω f t z.1))) w = _
+      rw [h3, inner_neg_left, inner_xGrad_eq_fderiv hb ht z w]
+      rfl
 
 end CoulombCutoff

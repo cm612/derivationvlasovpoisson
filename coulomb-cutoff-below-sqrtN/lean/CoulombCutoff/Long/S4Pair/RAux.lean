@@ -2,7 +2,6 @@ module
 
 public import CoulombCutoff.Long.S4Pair.Defs
 public import CoulombCutoff.Long.S4Pair.MeasPre
-public import CoulombCutoff.Long.S4Pair.MeasGlobal
 
 /-!
 # rev3 §4.3: auxiliary lemmas for `rowGood_measurableSet` (node B.4.10)
@@ -12,9 +11,9 @@ numbered statement is realised here.  The set of `(t, Z̃)` at which a fixed `S 
 is a finite Boolean combination of sublevel sets of the finite sums of `V_{ik}`, `Z^*_{ik}` and
 `H_{g^τ}(z_i, z_k)`, so it is measurable as soon as these three functions of `(t, Z̃)` are
 (`rowg_measurableSet_of_measurable`, proved).  The measurability of the three functions is
-`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg` (`HDg` proved from
-`PairEnv.gP_tau_measurable_global`, itself reduced in `MeasGlobal` to the negative-time leaf
-`PairEnv.gP_tau_measurable_neg`, risk H; the other two are proved).
+`rowg_measurable_Vvis`, `rowg_measurable_Zstar`, `rowg_measurable_HDg`.  The last one is stated
+with the time clamped to `[0, T]` (`clampT T`), from `PairEnv.gP_tau_measurable_clamp`: only these
+times are used, and the observable is controlled only near `[0, T]`.
 
 Main declarations: `rowg_measurableSet_of_measurable`, `rowg_measurable_Vvis`,
 `rowg_measurable_Zstar`, `rowg_measurable_HDg`.
@@ -28,62 +27,63 @@ open MeasureTheory
 open scoped ENNReal
 
 /-- **Assembly**: row-goodness of a fixed `S` is a measurable condition on `(t, Z̃)` once
-`V_{ik}`, `Z^*_{ik}`, `H_{g^τ}(z_i, z_k)` are measurable functions of `(t, Z̃)`. -/
-theorem rowg_measurableSet_of_measurable (e : PairEnv) (N : ℕ) (σ : ℝ) (S : Finset (Fin N))
-    (hV : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.Vvis N q.1 (q.2 i) (q.2 k))
-    (hZ : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.Zstar N q.1 (q.2 i) (q.2 k))
-    (hH : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.HDg N q.1 (q.2 i) (q.2 k)) :
-    MeasurableSet {q : ℝ × Config N | IsRowGoodLong e N q.1 q.2 σ S} := by
+`V_{ik}`, `Z^*_{ik}`, `H_{g^τ}(z_i, z_k)` are measurable functions of `(t, Z̃)`; `c` is a
+reparametrisation of the time. -/
+theorem rowg_measurableSet_of_measurable (e : PairEnv) (c : ℝ → ℝ) (N : ℕ) (σ : ℝ) (S : Finset (Fin N))
+    (hV : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.Vvis N (c q.1) (q.2 i) (q.2 k))
+    (hZ : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.Zstar N (c q.1) (q.2 i) (q.2 k))
+    (hH : ∀ i k : Fin N, Measurable fun q : ℝ × Config N => e.HDg N (c q.1) (q.2 i) (q.2 k)) :
+    MeasurableSet {q : ℝ × Config N | IsRowGoodLong e N (c q.1) q.2 σ S} := by
   classical
   have h1 : MeasurableSet {q : ℝ × Config N | ∀ i ∈ S,
-      ∑ k ∈ Finset.univ.erase i, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
+      ∑ k ∈ Finset.univ.erase i, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
     have : {q : ℝ × Config N | ∀ i ∈ S,
-        ∑ k ∈ Finset.univ.erase i, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} =
+        ∑ k ∈ Finset.univ.erase i, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} =
         ⋂ i, ⋂ (_ : i ∈ S), {q : ℝ × Config N |
-          ∑ k ∈ Finset.univ.erase i, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
+          ∑ k ∈ Finset.univ.erase i, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
       ext q; simp
     rw [this]
     refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ => ?_
     exact measurableSet_le (Finset.measurable_sum _ fun k _ => hV i k) measurable_const
   have h2 : MeasurableSet {q : ℝ × Config N | ∀ k,
-      ∑ i ∈ S.erase k, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
+      ∑ i ∈ S.erase k, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
     have : {q : ℝ × Config N | ∀ k,
-        ∑ i ∈ S.erase k, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} =
+        ∑ i ∈ S.erase k, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} =
         ⋂ k, {q : ℝ × Config N |
-          ∑ i ∈ S.erase k, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
+          ∑ i ∈ S.erase k, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} := by
       ext q; simp
     rw [this]
     refine MeasurableSet.iInter fun k => ?_
     exact measurableSet_le (Finset.measurable_sum _ fun i _ => hV i k) measurable_const
-  have h3 : MeasurableSet {q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N q.1 (q.2 i) (q.2 j) →
+  have h3 : MeasurableSet {q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N (c q.1) (q.2 i) (q.2 j) →
       i ∉ S ∧ j ∉ S} := by
-    have : {q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N q.1 (q.2 i) (q.2 j) →
+    have : {q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N (c q.1) (q.2 i) (q.2 j) →
         i ∉ S ∧ j ∉ S} = ⋂ i, ⋂ j, ⋂ (_ : i ≠ j), ({q : ℝ × Config N |
-          1 ≤ e.Zstar N q.1 (q.2 i) (q.2 j)}ᶜ ∪ {_q | i ∉ S ∧ j ∉ S}) := by
+          1 ≤ e.Zstar N (c q.1) (q.2 i) (q.2 j)}ᶜ ∪ {_q | i ∉ S ∧ j ∉ S}) := by
       ext q; simp [imp_iff_not_or]
     rw [this]
     refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
       MeasurableSet.iInter fun _ => ?_
     exact (measurableSet_le measurable_const (hZ i j)).compl.union (MeasurableSet.const _)
-  have h4 : MeasurableSet {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N q.1 (q.2 i) (q.2 i') ≤
+  have h4 : MeasurableSet {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N (c q.1) (q.2 i) (q.2 i') ≤
       ENNReal.ofReal (D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 * MLong e.β N))} := by
-    have : {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N q.1 (q.2 i) (q.2 i') ≤
+    have : {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N (c q.1) (q.2 i) (q.2 i') ≤
         ENNReal.ofReal (D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 * MLong e.β N))} =
-        ⋂ i, ⋂ (_ : i ∈ S), {q : ℝ × Config N | ∑ i' ∈ S.erase i, e.HDg N q.1 (q.2 i) (q.2 i') ≤
+        ⋂ i, ⋂ (_ : i ∈ S), {q : ℝ × Config N | ∑ i' ∈ S.erase i, e.HDg N (c q.1) (q.2 i) (q.2 i') ≤
           ENNReal.ofReal (D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 *
             MLong e.β N))} := by
       ext q; simp
     rw [this]
     refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ => ?_
     exact measurableSet_le (Finset.measurable_sum _ fun i' _ => hH i i') measurable_const
-  have : {q : ℝ × Config N | IsRowGoodLong e N q.1 q.2 σ S} =
+  have : {q : ℝ × Config N | IsRowGoodLong e N (c q.1) q.2 σ S} =
       {q : ℝ × Config N | ∀ i ∈ S,
-        ∑ k ∈ Finset.univ.erase i, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} ∩
+        ∑ k ∈ Finset.univ.erase i, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} ∩
       ({q : ℝ × Config N | ∀ k,
-        ∑ i ∈ S.erase k, e.Vvis N q.1 (q.2 i) (q.2 k) ≤ D0Long e.κ N} ∩
-      ({q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N q.1 (q.2 i) (q.2 j) →
+        ∑ i ∈ S.erase k, e.Vvis N (c q.1) (q.2 i) (q.2 k) ≤ D0Long e.κ N} ∩
+      ({q : ℝ × Config N | ∀ i j, i ≠ j → 1 ≤ e.Zstar N (c q.1) (q.2 i) (q.2 j) →
         i ∉ S ∧ j ∉ S} ∩
-      {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N q.1 (q.2 i) (q.2 i') ≤
+      {q : ℝ × Config N | ∀ i ∈ S, ∑ i' ∈ S.erase i, e.HDg N (c q.1) (q.2 i) (q.2 i') ≤
         ENNReal.ofReal (D0Long e.κ N * (lScale N ^ σ * tauLong e.β e.κ N ^ 3 *
           MLong e.β N))})) := by
     ext q; simp only [IsRowGoodLong, Set.mem_ofPred_eq, Set.mem_inter_iff]
@@ -161,10 +161,10 @@ clamped time (`τ < 1`), and `PairEnv.measAux_measurable_gP_hP` (`measurable_fde
 gives the measurability of `g^τ = ∇_v P^τ`. -/
 theorem PairEnv.gP_tau_measurable_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) :
     Measurable fun p : ℝ × Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).gP N
         (tauLong β κ N) (clampT T p.1) p.2.1 p.2.2 := by
   have hβ : 1 / 2 ≤ β := hD.β_mem.1
   have hκ : 0 < κ := hD.κ_mem.1
@@ -177,28 +177,6 @@ theorem PairEnv.gP_tau_measurable_clamp {ω T β c C₀ κ : ℝ} {χ : ℝ → 
   exact (PairEnv.measAux_measurable_gP_hP _
     (PairEnv.measAux_continuous_primPB_clamp hD hS _ rfl hτ0 hτ1).1).1
 
-/-- **Global joint measurability of `g^τ` in `(t, y, z)`, all `t ∈ ℝ`** (node B.4.10).  Split at
-`t = -1/2` (`Measurable.piecewise`): for `t ≥ -1/2` by `PairEnv.gP_tau_measurable_upper`
-(`MeasGlobal`: the continuity of `P^τ` with time clamped to `[-1/2, n + 1]` for every `n`,
-`referenceDensity_bounds` holding for every horizon), for `t ≤ -1/2` by the leaf
-`PairEnv.gP_tau_measurable_neg` (risk H: no bound on the score at negative times). -/
-theorem PairEnv.gP_tau_measurable_global {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
-    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) :
-    Measurable fun p : ℝ × Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
-        (tauLong β κ N) p.1 p.2.1 p.2.2 := by
-  classical
-  have hs : MeasurableSet {p : ℝ × Phase × Phase | -1 / 2 ≤ p.1} :=
-    measurableSet_le measurable_const measurable_fst
-  convert Measurable.piecewise hs (PairEnv.gP_tau_measurable_upper hD hS)
-    (PairEnv.gP_tau_measurable_neg hD hS) using 1
-  funext p
-  by_cases hp : -1 / 2 ≤ p.1
-  · rw [Set.piecewise_eq_of_mem _ _ _ hp, max_eq_right hp]
-  · rw [Set.piecewise_eq_of_notMem _ _ _ hp, min_eq_left (not_le.1 hp).le]
-
 /-- **`H_{g^τ}(z_i, z_k)` is measurable in `(t, Z̃)`** (node B.4.10).  Risk H.  Informal proof:
 `H_D(y, y') = N ∫⁻ |g^τ(y, z)| |g^τ(y', z)| g_t(z) dz` (`mu t = volume.withDensity (g_t)`), so by
 Tonelli (`Measurable.lintegral_prod_right'`) it suffices that `(t, y, z) ↦ ‖g^τ_t(y, z)‖ₑ` is
@@ -209,35 +187,37 @@ the dominated-convergence continuity of `U`), and the gradient of a jointly meas
 that is differentiable in the variable is measurable (`measurable_fderiv_with_param`-type
 statement, with the junk value `0` where not differentiable); `g_t` is jointly measurable by
 the construction of `referenceDensity`.  Stated for the environment of the datum (`PairDatum`,
-`PairSol`, `g = referenceDensity`; orchestrator restatement, DEVLOG 2026-12-17: for an arbitrary
-`PairEnv` nothing constrains `e.g`); the solution is global (`IsClassicalVPSolution`), so the
-joint measurability is over all `t ∈ ℝ`. -/
+`PairSolObs`, `g = referenceDensity`; orchestrator restatement, DEVLOG 2026-12-17: for an arbitrary
+`PairEnv` nothing constrains `e.g`), with the time clamped to `[0, T]`. -/
 theorem rowg_measurable_HDg {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (i k : Fin N) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (i k : Fin N) :
     Measurable fun q : ℝ × Config N =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).HDg N q.1
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).HDg N (clampT T q.1)
         (q.2 i) (q.2 k) := by
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  have hG : Measurable fun p : ℝ × Phase × Phase => e.gP N (tauLong β κ N) p.1 p.2.1 p.2.2 :=
-    PairEnv.gP_tau_measurable_global hD hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  have hG : Measurable fun p : ℝ × Phase × Phase => e.gP N (tauLong β κ N) (clampT T p.1) p.2.1 p.2.2 :=
+    PairEnv.gP_tau_measurable_clamp hD hS
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
-  have hgm : Measurable (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N q.1 q.2) :=
-    (hRD f hS.sol hS.init φ hS.char N hS.two_le).1.continuous.measurable
+  have hgm : Measurable
+      (fun q : ℝ × Phase => referenceDensity ϕ Cg W fin φ N (clampT T q.1) q.2) :=
+    ((hRD f hS.sol hS.init φ hS.char N hS.two_le).1.continuous.comp
+      (f := fun q : ℝ × Phase => (clampT T q.1, q.2))
+      (((continuous_clampT T).comp continuous_fst).prodMk continuous_snd)).measurable
   have hρ : Measurable fun q : ℝ × Phase =>
-      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N q.1 q.2) :=
+      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N (clampT T q.1) q.2) :=
     ENNReal.measurable_ofReal.comp hgm
-  have hmain : Measurable fun a : ℝ × Phase × Phase => e.HDg N a.1 a.2.1 a.2.2 := by
-    have hrw : (fun a : ℝ × Phase × Phase => e.HDg N a.1 a.2.1 a.2.2) = fun a =>
-        (N : ENNReal) * ∫⁻ z, ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N a.1 z) *
-          (‖e.gP N (tauLong β κ N) a.1 a.2.1 z‖ₑ * ‖e.gP N (tauLong β κ N) a.1 a.2.2 z‖ₑ) := by
+  have hmain : Measurable fun a : ℝ × Phase × Phase => e.HDg N (clampT T a.1) a.2.1 a.2.2 := by
+    have hrw : (fun a : ℝ × Phase × Phase => e.HDg N (clampT T a.1) a.2.1 a.2.2) = fun a =>
+        (N : ENNReal) * ∫⁻ z, ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N (clampT T a.1) z) *
+          (‖e.gP N (tauLong β κ N) (clampT T a.1) a.2.1 z‖ₑ * ‖e.gP N (tauLong β κ N) (clampT T a.1) a.2.2 z‖ₑ) := by
       funext a
-      have g1 : Measurable fun z : Phase => e.gP N (tauLong β κ N) a.1 a.2.1 z :=
+      have g1 : Measurable fun z : Phase => e.gP N (tauLong β κ N) (clampT T a.1) a.2.1 z :=
         hG.comp (f := fun z : Phase => (a.1, a.2.1, z))
           (measurable_const.prodMk (measurable_const.prodMk measurable_id))
-      have g2 : Measurable fun z : Phase => e.gP N (tauLong β κ N) a.1 a.2.2 z :=
+      have g2 : Measurable fun z : Phase => e.gP N (tauLong β κ N) (clampT T a.1) a.2.2 z :=
         hG.comp (f := fun z : Phase => (a.1, a.2.2, z))
           (measurable_const.prodMk (measurable_const.prodMk measurable_id))
       have key := lintegral_withDensity_eq_lintegral_mul (volume : Measure Phase)
@@ -247,17 +227,17 @@ theorem rowg_measurable_HDg {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Ph
     rw [hrw]
     refine Measurable.const_mul ?_ _
     refine Measurable.lintegral_prod_right' (f := fun b : (ℝ × Phase × Phase) × Phase =>
-      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N b.1.1 b.2) *
-        (‖e.gP N (tauLong β κ N) b.1.1 b.1.2.1 b.2‖ₑ *
-          ‖e.gP N (tauLong β κ N) b.1.1 b.1.2.2 b.2‖ₑ)) ?_
+      ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N (clampT T b.1.1) b.2) *
+        (‖e.gP N (tauLong β κ N) (clampT T b.1.1) b.1.2.1 b.2‖ₑ *
+          ‖e.gP N (tauLong β κ N) (clampT T b.1.1) b.1.2.2 b.2‖ₑ)) ?_
     have h1 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
-        e.gP N (tauLong β κ N) b.1.1 b.1.2.1 b.2 :=
+        e.gP N (tauLong β κ N) (clampT T b.1.1) b.1.2.1 b.2 :=
       hG.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.1.2.1, b.2)) (by fun_prop)
     have h2 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
-        e.gP N (tauLong β κ N) b.1.1 b.1.2.2 b.2 :=
+        e.gP N (tauLong β κ N) (clampT T b.1.1) b.1.2.2 b.2 :=
       hG.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.1.2.2, b.2)) (by fun_prop)
     have h3 : Measurable fun b : (ℝ × Phase × Phase) × Phase =>
-        ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N b.1.1 b.2) :=
+        ENNReal.ofReal (referenceDensity ϕ Cg W fin φ N (clampT T b.1.1) b.2) :=
       hρ.comp (f := fun b : (ℝ × Phase × Phase) × Phase => (b.1.1, b.2)) (by fun_prop)
     exact h3.mul (h1.eNorm.mul h2.eNorm)
   have hc : Measurable fun q : ℝ × Config N => ((q.1, q.2 i, q.2 k) : ℝ × Phase × Phase) :=

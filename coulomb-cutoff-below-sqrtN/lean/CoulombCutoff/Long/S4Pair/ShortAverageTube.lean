@@ -236,8 +236,8 @@ profile of `g_t(x, ·)` has lower integral `≤ R`, and the flows `φ_{s,t}` wit
 theorem shortAvgVp_consts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
     ∃ G R Lip : ℝ, 0 ≤ G ∧ 0 ≤ R ∧ 0 ≤ Lip ∧
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-      PairSol ω T β c C₀ fin f φ N Kε →
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+      PairSolObs ω T β c C₀ fin f φ N Kε ob →
         (∀ t ∈ Set.Icc (0 : ℝ) (T + 1), ∀ z, 0 ≤ referenceDensity ϕ Cg W fin φ N t z ∧
             referenceDensity ϕ Cg W fin φ N t z ≤ G) ∧
         (∀ t ∈ Set.Icc (0 : ℝ) (T + 1), ∀ x : Pos,
@@ -264,7 +264,7 @@ theorem shortAvgVp_consts {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
     exact Real.rpow_le_one_of_one_le_of_nonpos h1 (by linarith)
   refine ⟨|Cr| * |CW|, |Cr| * (|CW| * (Real.sqrt (2 + 2 * D ^ 2) ^ n * I)),
     |Cb|, by positivity, by positivity, abs_nonneg _, ?_⟩
-  intro f φ N Kε hS
+  intro f φ N Kε ob hS
   have hB := hCb f hS.sol hS.init φ hS.char
   obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
   have hgpos : ∀ t ∈ Set.Icc (0 : ℝ) (T + 1), ∀ z, 0 < referenceDensity ϕ Cg W fin φ N t z := by
@@ -443,7 +443,7 @@ theorem shortAvgVp_block_mass {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : 
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
     {Cr Cd : ℝ} (hr : 0 < Cr) (hd : 0 < Cd) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase}
-      {N : ℕ} {Kε : Pos → Pos}, PairSol ω T β c C₀ fin f φ N Kε →
+      {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}, PairSolObs ω T β c C₀ fin f φ N Kε ob →
       ∀ {b J : ℝ}, 0 ≤ b → 0 ≤ J → b + J ≤ T + 1 → J ≤ 2 * lScale N ^ (-(13 : ℝ)) →
       ∀ z : Phase,
         vlasovMeasure (referenceDensity ϕ Cg W fin φ N) b
@@ -456,7 +456,7 @@ theorem shortAvgVp_block_mass {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : 
   have hcball : 0 ≤ cball := by dsimp [cball]; positivity
   have hcv : 0 < cv := by dsimp [cv]; positivity
   refine ⟨cball * (Cr ^ 3 + 2 * cv * Cr ^ 2), by positivity, ?_⟩
-  intro f φ N Kε hS b J hb hJ hJT hJscale z
+  intro f φ N Kε ob hS b J hb hJ hJT hJscale z
   have hω : ω = 1 ∨ ω = -1 := by simpa using hP.ω_mem
   have hL : 1 ≤ lScale N := Real.one_le_rpow
     (by exact_mod_cast (show 1 ≤ N from (le_trans (by decide : 1 ≤ 2) hS.two_le))) (by norm_num)
@@ -467,7 +467,7 @@ theorem shortAvgVp_block_mass {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : 
   have hrp : 0 < r := by dsimp [r]; positivity
   have hvp : 0 < v := by dsimp [v]; positivity
   have hd0 : 0 ≤ d := by dsimp [d]; positivity
-  obtain ⟨_, hR, hLip⟩ := haux f φ N Kε hS
+  obtain ⟨_, hR, hLip⟩ := haux f φ N Kε ob hS
   have hrel z z' (hzz' : phaseDist z z' ≤ d) s (hs : s ∈ Set.Icc (0 : ℝ) J)
       t (ht : t ∈ Set.Icc (0 : ℝ) J) :
       ‖(shortAvgRefPos φ b s z - shortAvgRefPos φ b s z') -

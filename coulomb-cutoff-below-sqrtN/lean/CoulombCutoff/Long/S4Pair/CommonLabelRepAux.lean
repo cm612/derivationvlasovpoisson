@@ -237,7 +237,7 @@ theorem PairEnv.Cik_eq_cPairLong (e : PairEnv) (N : ℕ) (t : ℝ) (Zn : Config 
 section datum
 
 variable {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
-  {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
+  {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
 
 /-- `0 ≤ τ < 1` for `N ≥ 2`. -/
 theorem clr_tau_mem (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) (hN : 2 ≤ N) :
@@ -256,9 +256,9 @@ theorem clr_clampT_eq {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) : clampT T t = 
 
 /-- `(z, z') ↦ h^τ_t(z, z')` is measurable, `t ∈ [0, T]`. -/
 theorem clr_hP_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     Measurable fun q : Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).hP N
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).hP N
         (tauLong β κ N) t q.1 q.2 := by
   obtain ⟨hτ0, hτ1⟩ := clr_tau_mem hD hS.two_le
   have h := (PairEnv.measAux_measurable_gP_hP _
@@ -271,9 +271,9 @@ theorem clr_hP_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
 
 /-- `(z, z') ↦ g^τ_t(z, z')` is measurable, `t ∈ [0, T]`. -/
 theorem clr_gP_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     Measurable fun q : Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).gP N
         (tauLong β κ N) t q.1 q.2 := by
   have h := PairEnv.gP_tau_measurable_clamp hD hS
   have h2 := h.comp (measurable_const.prodMk measurable_id :
@@ -284,18 +284,18 @@ theorem clr_gP_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
 
 /-- `(z, z') ↦ d_t(z, z')` is measurable. -/
 theorem clr_dik_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (t : ℝ) :
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (t : ℝ) :
     Measurable fun q : Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).dik N t q.1 q.2 :=
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).dik N t q.1 q.2 :=
   s3Transfer_measurable_dPair_pair _ (IsVlasovCharacteristic.continuous_aux hS.sol hS.char) t
     (mLong_pos' β κ (show 1 ≤ N by have := hS.two_le; omega)).le
     hD.profile.contDiff.continuous hS.kernel.continuous N
 
 /-- `(z, z') ↦ C_t(z, z')` is measurable. -/
 theorem clr_cPair_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (t : ℝ) :
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (t : ℝ) :
     Measurable fun q : Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).cPairLong N t
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).cPairLong N t
         q.1 q.2 := by
   have hKc : Continuous Kε := hS.kernel.continuous
   have hχ : Continuous χ := hD.profile.contDiff.continuous
@@ -318,9 +318,9 @@ theorem clr_cPair_measurable (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
   exact hY.measurable.add hA
 
 /-- `(z, z') ↦ J_t(z, z')` is measurable. -/
-theorem clr_Jik_measurable (hS : PairSol ω T β c C₀ fin f φ N Kε) (Cb t : ℝ) :
+theorem clr_Jik_measurable (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (Cb t : ℝ) :
     Measurable fun q : Phase × Phase =>
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Jik Cb N t
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Jik Cb N t
         q.1 q.2 :=
   clr_measurable_jPair_pair _ (IsVlasovCharacteristic.continuous_aux hS.sol hS.char) t Cb _ N
     (mLong_pos' β κ (show 1 ≤ N by have := hS.two_le; omega)).le
@@ -336,10 +336,10 @@ def CLPairExpStatement (Kf : ℝ → PairEnv → ℕ → ℝ → Phase → Phase
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb →
       ∀ σ : ℝ, 0 < σ → ∃ (Cσ : ℝ) (N₀ : ℕ),
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
           (N : ℝ≥0∞) ^ 2 * ∫⁻ z, ∫⁻ z', ENNReal.ofReal
-              (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z')
+              (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z')
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t ≤
             ENNReal.ofReal (Cσ * lScale N ^ σ)
@@ -348,10 +348,10 @@ def CLPairExpStatement (Kf : ℝ → PairEnv → ℕ → ℝ → Phase → Phase
 def CLPairMeasStatement (Kf : ℝ → PairEnv → ℕ → ℝ → Phase → Phase → ℝ) : Prop :=
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb →
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T,
           Measurable (Function.uncurry
-            (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t))
+            (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t))
 
 /-- `a - 2κ > 0` (`a = a_0 + 10κ`, `a_0 ≥ a_* > 0`). -/
 theorem clr_aExp_sub_pos {β κ : ℝ} (hβ : 1 / 2 ≤ β) (hκ : 0 < κ) : 0 < aExp β κ - 2 * κ := by
@@ -391,7 +391,7 @@ theorem clr_repeated_of_parts (Kf : ℝ → PairEnv → ℕ → ℝ → Phase �
   obtain ⟨Nd, HD⟩ := HD (A + 1) (by linarith)
   obtain ⟨N1, h1⟩ := eventually_le_lScale_rpow (|CAi|) (half_pos hcI)
   obtain ⟨N2, h2⟩ := eventually_le_lScale_rpow (|Cσ|) (clr_aExp_sub_pos hβ.1 hκ)
-  refine ⟨1, max (max Ni Nd) (max Ne (max N1 (max N2 2))), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨1, max (max Ni Nd) (max Ne (max N1 (max N2 2))), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNi, hNd⟩, hNe, hN1', hN2', hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
@@ -401,7 +401,7 @@ theorem clr_repeated_of_parts (Kf : ℝ → PairEnv → ℕ → ℝ → Phase �
   have hL1 : 1 ≤ L := lScale_one_le hN1
   have hL0 : 0 < L := by linarith
   -- the expectation: `C_σ L^κ ≤ L^{-κ} p`
-  have hE := HE f φ N Kε hS hNe t ht
+  have hE := HE f φ N Kε ob hS hNe t ht
   have hE' := hE.trans (ENNReal.ofReal_le_ofReal (show Cσ * L ^ κ ≤
       L ^ (-κ) * pLong β κ N by
     have h2' : |Cσ| ≤ L ^ (aExp β κ - 2 * κ) := h2 N hN2'
@@ -413,17 +413,17 @@ theorem clr_repeated_of_parts (Kf : ℝ → PairEnv → ℕ → ℝ → Phase �
     exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans h2')
       (Real.rpow_nonneg hL0.le _)))
   have hDis := HD N hNd (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
-    (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t)
-    (hmeas ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb f φ N Kε hS t ht)
+    (Kf Cb ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t)
+    (hmeas ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb f φ N Kε ob hS t ht)
     (fun z z' => hK0 Cb _ N t z z' hCb hN1)
-    (fun i Z => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).weight
+    (fun i Z => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).weight
       N t Z i)
     (fun i => clr_weight_measurable _ hS.two_le hS.sol hS.char
       hD.profile.contDiff.continuous t i)
     (fun i Z => hD.profile.mem_Icc_fixedCore _) hE'
   unfold ParamExceptionalAt at hDis
-  refine each_paramExc_union hβ hκ hN1 ?_ hDis (HI f φ N Kε hS hNi t ht)
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine each_paramExc_union hβ hκ hN1 ?_ hDis (HI f φ N Kε ob hS hNi t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_cases hI : ∀ i, ∑ j ∈ Finset.univ.erase i,
       (e.weight N t Z i * e.weight N t Z j * Kf Cb e N t (Z i) (Z j) +
@@ -663,14 +663,14 @@ theorem clr_pos_incident : PairFixedTimeShift fun N _ c₁ _ _ _ CA e t Zn =>
   obtain ⟨Cσ, NR, HR⟩ := HR (κ / 16) hσ₀ (A + 1) (by linarith)
   set K : ℝ := |Cd| / Cb with hK
   have hK0 : 0 ≤ K := div_nonneg (abs_nonneg _) hCb.le
-  refine ⟨|CAa| * (K * |Cσ|), max (max Na NR) (max Nd 1), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨|CAa| * (K * |Cσ|), max (max Na NR) (max Nd 1), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNa, hNR⟩, hNd, hN1⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hRB := HR f φ hLS N hNR t ht
   unfold ParamExceptionalAt at hRB
-  refine each_paramExc_union hβ hκ hN1 ?_ hRB (HA f φ N Kε hS hNa t ht)
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine each_paramExc_union hβ hκ hN1 ?_ hRB (HA f φ N Kε ob hS hNa t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_contra hcon
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
@@ -765,11 +765,11 @@ theorem clr_vel_incident : PairFixedTimeShift fun N _ c₁ _ _ _ CA e t Zn =>
   obtain ⟨_, HA⟩ := HA Cb hCb (κ / 16) hσ₀
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CAa, Na, HA⟩ := HA A hA C₁ C₂ hC₁
-  refine ⟨|CAa| * |CAa|, max Na 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨|CAa| * |CAa|, max Na 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨hNa, hN1⟩ := hN
-  refine le_trans (measure_mono ?_) (HA f φ N Kε hS hNa t ht)
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine le_trans (measure_mono ?_) (HA f φ N Kε ob hS hNa t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   refine ⟨hO, fun hAct => hZ fun i => ?_⟩
   obtain ⟨𝒢, h𝒢⟩ := clr_exists_maximalRowGood e hN1 t Z (κ / 16)
@@ -836,20 +836,20 @@ theorem clr_vel_incident : PairFixedTimeShift fun N _ c₁ _ _ _ CA e t Zn =>
 /-- The position kernel `|h^τ| |d|` is measurable. -/
 theorem clr_pos_meas : CLPairMeasStatement fun _ e N t z z' =>
     ‖e.hP N (tauLong e.β e.κ N) t z z'‖ * ‖e.dik N t z z'‖ := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε hS t ht
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε ob hS t ht
   exact (clr_hP_measurable hD hS ht).norm.mul (clr_dik_measurable hD hS t).norm
 
 /-- The velocity kernel `|g^τ| |C|` is measurable. -/
 theorem clr_vel_meas : CLPairMeasStatement fun _ e N t z z' =>
     ‖e.gP N (tauLong e.β e.κ N) t z z'‖ * ‖e.cPairLong N t z z'‖ := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε hS t ht
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε ob hS t ht
   exact (clr_gP_measurable hD hS ht).norm.mul (clr_cPair_measurable hD hS t).norm
 
 /-- The residual kernel `|g^τ| D_0 A_* J` is measurable. -/
 theorem clr_res_pair_meas : CLPairMeasStatement fun Cb e N t z z' =>
     ‖e.gP N (tauLong e.β e.κ N) t z z'‖ *
       (D0Long e.κ N * AStarLong e.β e.κ N * e.Jik Cb N t z z') := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε hS t ht
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb _ f φ N Kε ob hS t ht
   exact (clr_gP_measurable hD hS ht).norm.mul ((clr_Jik_measurable hS Cb t).const_mul _)
 
 /-! ### The expectation leaves -/
@@ -869,8 +869,8 @@ theorem cl_pos_expectation : CLPairExpStatement fun _ e N t z z' =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨Cσ, N₀, H⟩ := primExp_of_pointwise primMaj_pos_pointwise
     primMaj_pos_integral ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  exact ⟨Cσ, N₀, fun f φ N Kε hS hN t ht =>
-    le_of_le_of_eq (H f φ N Kε hS hN t ht) (by rw [mul_one])⟩
+  exact ⟨Cσ, N₀, fun f φ N Kε ob hS hN t ht =>
+    le_of_le_of_eq (H f φ N Kε ob hS hN t ht) (by rw [mul_one])⟩
 
 /-- **The expectation of the velocity kernel** (rev3 L1352-1354; B.4.12):
 `N² E_{μ_t ⊗ μ_t} |g^τ(z, z')| |C(z, z')| ≾ 1`, `C = Y + A`.  Informal proof: rev3 "for a force
@@ -887,20 +887,20 @@ theorem cl_vel_expectation : CLPairExpStatement fun _ e N t z z' =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨Cσ, N₀, H⟩ := primExp_of_pointwise primMaj_vel_pointwise
     primMaj_vel_integral ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  exact ⟨Cσ, N₀, fun f φ N Kε hS hN t ht =>
-    le_of_le_of_eq (H f φ N Kε hS hN t ht) (by rw [mul_one])⟩
+  exact ⟨Cσ, N₀, fun f φ N Kε ob hS hN t ht =>
+    le_of_le_of_eq (H f φ N Kε ob hS hN t ht) (by rw [mul_one])⟩
 
 /-- The expectation of the residual kernel with a repeated partner: `N² E |g^τ| J ≾ m`. -/
 def CLResPairExpStatement : Prop :=
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb →
       ∀ σ : ℝ, 0 < σ → ∃ (Cσ : ℝ) (N₀ : ℕ),
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
           (N : ℝ≥0∞) ^ 2 * ∫⁻ z, ∫⁻ z', ENNReal.ofReal
-              (‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+              (‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).gP N
                   (tauLong β κ N) t z z'‖ *
-                (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Jik Cb N t
+                (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Jik Cb N t
                   z z')
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t
               ∂vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t ≤
@@ -923,11 +923,11 @@ theorem clr_res_pair_exp (h : CLResPairExpStatement) : CLPairExpStatement fun Cb
       (D0Long e.κ N * AStarLong e.β e.κ N * e.Jik Cb N t z z') := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   obtain ⟨Cσ, N₀, H⟩ := h ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
-  refine ⟨|Cσ|, max N₀ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨|Cσ|, max N₀ 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN0 : N₀ ≤ N := le_of_max_le_left hN
   have hN1 : 1 ≤ N := le_of_max_le_right hN
-  have H' := H f φ N Kε hS hN0 t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  have H' := H f φ N Kε ob hS hN0 t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   have hL0 : 0 < lScale N := lScale_pos' hN1
   set a : ℝ := D0Long κ N * AStarLong β κ N with had
@@ -987,11 +987,11 @@ theorem clr_res_pair_incident : PairFixedTimeShift fun N _ c₁ Cb _ _ CA e t Zn
   obtain ⟨_, HA⟩ := HA Cb hCb (κ / 16) hσ₀
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CAa, Na, HA⟩ := HA A hA C₁ C₂ hC₁
-  refine ⟨|CAa| * |CAa|, max Na 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨|CAa| * |CAa|, max Na 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨hNa, hN1⟩ := hN
-  refine le_trans (measure_mono ?_) (HA f φ N Kε hS hNa t ht)
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine le_trans (measure_mono ?_) (HA f φ N Kε ob hS hNa t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   refine ⟨hO, fun hAct => hZ fun i => ?_⟩
   obtain ⟨𝒢, h𝒢⟩ := clr_exists_maximalRowGood e hN1 t Z (κ / 16)
@@ -1154,13 +1154,13 @@ theorem clr_triple_disjoint {β κ : ℝ} (hβ : β ∈ Set.Icc (1 / 2 : ℝ) (1
 def CLResTripleExpStatement : Prop :=
   ∀ (ω T β c C₀ κ : ℝ) (χ : ℝ → ℝ) (W : Phase → ℝ) (n : ℝ) (fin ϕ : Phase → ℝ) (Cg : ℝ),
     PairDatum ω T β c C₀ κ χ W n fin ϕ Cg → ∀ Cb : ℝ, 0 < Cb → ∃ N₀ : ℕ,
-      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos),
-        PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ) (Kε : Pos → Pos) (ob : PairObs),
+        PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
           ∑ I ∈ tuples N 3, ∫⁻ Z, ENNReal.ofReal
-              (‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).gP N
+              (‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).gP N
                   (tauLong β κ N) t (Z (I 0)) (Z (I 1))‖ *
                 (D0Long κ N * AStarLong β κ N *
-                  (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Jik Cb N t
+                  (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Jik Cb N t
                     (Z (I 0)) (Z (I 2))))
               ∂Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ≤
             ENNReal.ofReal (lScale N ^ (-κ) * pLong β κ N)
@@ -1299,13 +1299,13 @@ theorem clr_res_triple_expectation : CLResTripleExpStatement := by
   obtain ⟨Cj, Nj, Hj⟩ := bjR_row_one 4 (by norm_num) ω T β c κ W n fin ϕ Cg hLD χ hD.profile
     Cb hCb κ hκ
   obtain ⟨Nc, hNc⟩ := eventually_le_lScale_rpow (|Cr| * |Cj|) hκ
-  refine ⟨max (max (max Nr Nj) Nc) 3, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨max (max (max Nr Nj) Nc) 3, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNr, hNj⟩, hNc'⟩, hN3⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   obtain ⟨hprob, -, -⟩ := hset f φ hLS N hS.two_le t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set μ := vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t with hμ
   set L := lScale N with hL
   set τ := tauLong β κ N with hτ
@@ -1325,7 +1325,7 @@ theorem clr_res_triple_expectation : CLResTripleExpStatement := by
   set H : Phase → Phase → ℝ := fun z z' =>
     |e.primP N τ t z z'| + τ * |e.primB N τ t z z'| + ‖e.gP N τ t z z'‖ with hH
   have hrow : ENNReal.ofReal (N : ℝ) * rowNormQ 1 μ H ≤
-      ENNReal.ofReal (Cr * L ^ κ * (τ * τ)) := (Hr f φ N Kε hS hNr t ht τ (Or.inr rfl)).1
+      ENNReal.ofReal (Cr * L ^ κ * (τ * τ)) := (Hr f φ N Kε ob hS hNr t ht τ (Or.inr rfl)).1
   have hFa : ∀ z, ∫⁻ w, ENNReal.ofReal ‖e.gP N τ t z w‖ ∂μ ≤ rowNormQ 1 μ H := by
     intro z
     calc ∫⁻ w, ENNReal.ofReal ‖e.gP N τ t z w‖ ∂μ ≤ ∫⁻ w, ‖H z w‖ₑ ∂μ := by
@@ -1589,11 +1589,11 @@ theorem clr_res_triple_incident : CLResTripleIncStatement := by
   obtain ⟨_, HA⟩ := HA Cb hCb (κ / 16) hσ₀
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CAa, Na, HA⟩ := HA A hA C₁ C₂ hC₁
-  refine ⟨3 * (|CAa| * |CAa|), max Na 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨3 * (|CAa| * |CAa|), max Na 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨hNa, hN1⟩ := hN
-  refine le_trans (measure_mono ?_) (HA f φ N Kε hS hNa t ht)
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine le_trans (measure_mono ?_) (HA f φ N Kε ob hS hNa t ht)
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   refine ⟨hO, fun hAct => hZ fun i => ?_⟩
   obtain ⟨𝒢, h𝒢⟩ := clr_exists_maximalRowGood e hN1 t Z (κ / 16)
@@ -1704,13 +1704,13 @@ theorem cl_res_triple : CLResTripleStatement := by
   obtain ⟨CAi, Ni, HI⟩ := HI (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨Nd, HD⟩ := HD (A + 1) (by linarith)
   obtain ⟨N1, h1⟩ := eventually_le_lScale_rpow (|CAi|) (half_pos hcI)
-  refine ⟨1, max (max Ni Nd) (max Ne (max N1 2)), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨1, max (max Ni Nd) (max Ne (max N1 2)), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hNi, hNd⟩, hNe, hN1', hN2⟩ := hN
   have hN1 : 1 ≤ N := by omega
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have := referenceDensity_isProbability hLD hLS hS.two_le ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set L := lScale N with hLd
   have hL1 : 1 ≤ L := lScale_one_le hN1
   have hL0 : 0 < L := by linarith
@@ -1727,9 +1727,9 @@ theorem cl_res_triple : CLResTripleStatement := by
     (fun i Z => e.weight N t Z i)
     (fun i => clr_weight_measurable _ hS.two_le hS.sol hS.char
       hD.profile.contDiff.continuous t i)
-    (fun i Z => hD.profile.mem_Icc_fixedCore _) (HE f φ N Kε hS hNe t ht)
+    (fun i Z => hD.profile.mem_Icc_fixedCore _) (HE f φ N Kε ob hS hNe t ht)
   unfold ParamExceptionalAt at hDis
-  refine each_paramExc_union hβ hκ hN1 ?_ hDis (HI f φ N Kε hS hNi t ht)
+  refine each_paramExc_union hβ hκ hN1 ?_ hDis (HI f φ N Kε ob hS hNi t ht)
   rintro Z ⟨hO, hZ⟩
   by_cases hI : ∀ a : Fin N, ∑ I ∈ (tuples N 3).filter (fun I => ∃ b, I b = a),
       e.weight N t Z (I 0) * e.weight N t Z (I 1) * e.weight N t Z (I 2) *

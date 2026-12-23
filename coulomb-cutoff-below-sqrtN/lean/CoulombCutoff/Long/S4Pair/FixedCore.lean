@@ -347,13 +347,13 @@ not in `LogCorrectionBad` for `P = Pfull`, `Q = flowDerivCap`, `R = logR`.  At a
 `R = min(Rlong, M)`. -/
 theorem fixedCore_not_bad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {Cb cc c₁ σ : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {Cb cc c₁ σ : ℝ}
     (hCb : 0 < Cb) {tl : ℝ → Config N → Config N} (htl : e.IsShiftMap Cb cc c₁ T N tl)
-    {𝒢fun : ℝ → Config N → Finset (Fin N)} (h𝒢 : ∀ t Z, IsMaximalRowGood e N t Z σ (𝒢fun t Z))
+    {𝒢fun : ℝ → Config N → Finset (Fin N)} (h𝒢 : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood e N t Z σ (𝒢fun t Z))
     {Ψ : ℝ → Config N → Config N} (hΨ : IsParticleFlow Kε Ψ) {M₀ M : ℝ} (hM₀ : 0 ≤ M₀)
-    (hM : ∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N, |longRcal ω f e.g Kε t Z| + M₀ ≤ M)
+    (hM : ∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N, |e.Rcal t Z| + M₀ ≤ M)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) {Z : Config N} {K c' CU C c₁' A C₁ C₂ : ℝ} (hK : 0 ≤ K)
     (hC : 0 ≤ C) (hA : 0 ≤ A)
     (hSZ : e.orig N t (tl t Z) = Z)
@@ -369,7 +369,7 @@ theorem fixedCore_not_bad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
           54 * (pLong β κ N * lScale N ^ (-(κ / 4)) + (N : ℝ) ^ (-(20 : ℝ)) *
             ((N : ℝ) * (K * lScale N ^ σ) ^ 2 * (D0Long κ N ^ 2 * MLong β N *
               AStarLong β κ N * (tauLong β κ N + mLong β κ N))))) ≤ C * A * pLong β κ N) :
-    Z ∉ LogCorrectionBad ω f e.g Kε (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
+    Z ∉ e.CorrectionBad (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
       (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ C c₁' A C₁ C₂ t := by
   rintro ⟨-, hbad⟩
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
@@ -387,16 +387,16 @@ theorem fixedCore_not_bad {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phas
         lScale N ^ (-c₁') * pLong β κ N := mul_le_mul_of_nonneg_right hnumP hp.le
     linarith
   · have hQ : |flowDerivCap Kε (e.Pfull N tl) M₀ t Z| ≤ M₀ := abs_flowDerivCap_le _ _ hM₀ t Z
-    have hRQ : |longRcal ω f e.g Kε t Z - flowDerivCap Kε (e.Pfull N tl) M₀ t Z| ≤ M := by
+    have hRQ : |e.Rcal t Z - flowDerivCap Kε (e.Pfull N tl) M₀ t Z| ≤ M := by
       have := hM t ht Z
-      have := abs_sub (longRcal ω f e.g Kε t Z) (flowDerivCap Kε (e.Pfull N tl) M₀ t Z)
+      have := abs_sub (e.Rcal t Z) (flowDerivCap Kε (e.Pfull N tl) M₀ t Z)
       linarith
     have hCAp : 0 ≤ C * A * pLong β κ N := by positivity
     by_cases hreg : (t, Z) ∈ e.regSet Cb cc N T M₀ tl Ψ
     · have ht' : t ∈ Ioo (0 : ℝ) T := hreg.1
       obtain ⟨hres, hid⟩ := PairEnv.rcal_sub_flowDerivCap_eq hD hS e he htl hΨ hreg (hnear ht')
       have hU := PairEnv.pairwiseSum_UEps_split hD hS e he ht (tl t Z)
-      have h3 := e.abs_taylorRHS_sub_DP0Expand_le hN1 hχ hCb.le hK hG hres (h𝒢 t (tl t Z))
+      have h3 := e.abs_taylorRHS_sub_DP0Expand_le hN1 hχ hCb.le hK hG hres (h𝒢 t ht (tl t Z))
         (fun i k => (hdom _ _).1) hU
       rw [← hid, heβ, heκ] at h3
       unfold PairEnv.logR at hR
@@ -429,17 +429,17 @@ theorem fixedCore_main :
     ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
     ∃ σ : ℝ, 0 < σ ∧ ∃ C c₁' : ℝ, 0 < c₁' ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ →
       ∀ tl : ℝ → Config N → Config N, e.IsShiftMap Cb cc c₁ T N tl →
-      ∀ 𝒢fun : ℝ → Config N → Finset (Fin N), (∀ t Z, IsMaximalRowGood e N t Z σ (𝒢fun t Z)) →
+      ∀ 𝒢fun : ℝ → Config N → Finset (Fin N), (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood e N t Z σ (𝒢fun t Z)) →
       ∀ Ψ : ℝ → Config N → Config N, IsParticleFlow Kε Ψ →
       ∀ M₀ M : ℝ, 0 ≤ M₀ →
-        (∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N, |longRcal ω f e.g Kε t Z| + M₀ ≤ M) →
+        (∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N, |e.Rcal t Z| + M₀ ≤ M) →
       ∀ t ∈ Icc (0 : ℝ) T,
         Measure.pi (fun _ : Fin N => vlasovMeasure e.g t)
-            (LogCorrectionBad ω f e.g Kε (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
+            (e.CorrectionBad (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
               (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ C c₁' A C₁ C₂ t) ≤
           ENNReal.ofReal (Real.exp (-(A * pLong β κ N))) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
@@ -466,23 +466,23 @@ theorem fixedCore_main :
   obtain ⟨NT, HTA⟩ := HT σ hσ hσσT Cσ CΛ c₀ C₁ C₂ hc₀ (2 * A + 3) (1 / 2) (by norm_num)
   obtain ⟨Nnum, Hnum⟩ := fixedCore_numerics hD.β_mem hD.κ_mem hσ hσc hσ1 hK
   refine ⟨max (max (max NΛ NO) (max NN NT)) (max Nd Nnum), ?_⟩
-  intro f φ N Kε hS hN e he tl htl 𝒢fun h𝒢 Ψ hΨ M₀ M hM₀ hM t ht
+  intro f φ N Kε ob hS hN e he tl htl 𝒢fun h𝒢 Ψ hΨ M₀ M hM₀ hM t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNΛ, hNO⟩, hNN, hNT⟩, hNd, hNnum⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   obtain ⟨hN2, hexp, hnumP, hnumE⟩ := Hnum N hNnum
   have hp : 0 < pLong β κ N := fixedCore_pLong_pos β κ (by omega)
   -- (a) the good set in the original variables
-  obtain ⟨G, hGμ, hGZ⟩ := HOA f φ N Kε hS hNO e he tl htl t ht
+  obtain ⟨G, hGμ, hGZ⟩ := HOA f φ N Kε ob hS hNO e he tl htl t ht
   -- (b) the exceptional set in the new variables
   set Snew : Set (Config N) := {Zn | OccupationCondition β C₁ (Kocc * C₂) Zn ∧
     ¬ e.NewGood N t Zn Cb σ K c₂ (CU * (2 * A + 3))} with hSnew_def
-  have hSμ := HNA f φ N Kε hS hNN e he t ht
+  have hSμ := HNA f φ N Kε ob hS hNN e he t ht
   -- (d) the transfer
   have hΛt := HΛσ f φ hLS N hNΛ Kε hS.kernel t ht
   have hTr := HTA f φ hLS N hNT Kε hS.kernel t ht hΛt Snew (by subst he; exact hSμ)
   -- the covering
-  have hcov : LogCorrectionBad ω f e.g Kε (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
+  have hcov : e.CorrectionBad (e.Pfull N tl) (flowDerivCap Kε (e.Pfull N tl) M₀)
       (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ (5 * CU + 1) (c₂ / 4) A C₁ C₂ t ⊆
       ({Z | OccupationCondition β C₁ C₂ Z} \ G) ∪
         shiftInverse (shiftCtx ω χ (referenceDensity ϕ Cg W fin φ N) f φ) Kε (mLong β κ N) t ''

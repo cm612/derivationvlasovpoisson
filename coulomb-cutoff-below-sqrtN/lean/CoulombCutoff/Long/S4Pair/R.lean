@@ -69,81 +69,95 @@ with measurable membership. -/
 def GoodSetMaximalStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-  ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-  PairSol ω T β c C₀ fin f φ N Kε → ∀ σ : ℝ, 0 < σ →
+  ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+  PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ σ : ℝ, 0 < σ →
     ∃ 𝒢fun : ℝ → Config N → Finset (Fin N),
-      (∀ t Z, IsMaximalRowGood ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t Z σ
-        (𝒢fun t Z)) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z, IsMaximalRowGood
+        ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t Z σ (𝒢fun t Z)) ∧
       ∀ i, MeasurableSet {q : ℝ × Config N | i ∈ 𝒢fun q.1 q.2}
+
+/-- Clamping the time in a function of `(t, Z̃_i, Z̃_k)` keeps it measurable (B.4.10). -/
+theorem rowg_measurable_clamp {α : Type*} [MeasurableSpace α] {T : ℝ} {N : ℕ} {i k : Fin N}
+    {G : ℝ → Phase → Phase → α}
+    (hG : Measurable fun q : ℝ × Config N => G q.1 (q.2 i) (q.2 k)) :
+    Measurable fun q : ℝ × Config N => G (clampT T q.1) (q.2 i) (q.2 k) :=
+  hG.comp (((continuous_clampT T).measurable.comp measurable_fst).prodMk measurable_snd)
 
 /-- **Measurability of the row conditions** (rev3 L1268-1272 "this choice is measurable",
 Q10, Q19; B.4.10): for every fixed `S ⊆ [N]`, the set of `(t, Z̃)` at which `S` is row-good is
-measurable.  Risk: high (measurability of `Vvis`, `Zstar`, `HDg` in `(t, Z̃)` from `PairSol`). -/
+measurable (time clamped to `[0, T]`).  Risk: high (measurability of `Vvis`, `Zstar`, `HDg` in `(t, Z̃)` from `PairSol`). -/
 theorem rowGood_measurableSet : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
     ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → ∀ σ : ℝ, 0 < σ → ∀ S : Finset (Fin N),
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ σ : ℝ, 0 < σ → ∀ S : Finset (Fin N),
     MeasurableSet {q : ℝ × Config N | IsRowGoodLong
-      ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N q.1 q.2 σ S} := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ S
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
-  exact rowg_measurableSet_of_measurable e N σ S
-    (fun i k => rowg_measurable_Vvis e N hS.two_le hS.sol hS.char i k)
-    (fun i k => rowg_measurable_Zstar e N hS.two_le hS.sol hS.char i k)
-    (fun i k => rowg_measurable_HDg hD hS i k)
+      ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N (clampT T q.1) q.2 σ S} := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε ob hS σ hσ S
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
+  have hV : ∀ i k : Fin N,
+      Measurable fun q : ℝ × Config N => e.Vvis N (clampT T q.1) (q.2 i) (q.2 k) := fun i k =>
+    rowg_measurable_clamp (G := e.Vvis N) (rowg_measurable_Vvis e N hS.two_le hS.sol hS.char i k)
+  have hZ : ∀ i k : Fin N,
+      Measurable fun q : ℝ × Config N => e.Zstar N (clampT T q.1) (q.2 i) (q.2 k) := fun i k =>
+    rowg_measurable_clamp (G := e.Zstar N) (rowg_measurable_Zstar e N hS.two_le hS.sol hS.char i k)
+  have hH : ∀ i k : Fin N,
+      Measurable fun q : ℝ × Config N => e.HDg N (clampT T q.1) (q.2 i) (q.2 k) := fun i k =>
+    rowg_measurable_HDg hD hS i k
+  exact rowg_measurableSet_of_measurable e (clampT T) N σ S hV hZ hH
 
 /-- rev3 L1268-1272 (B.4.10, Q10, Q19). Route: greedy by cardinality, ties in a fixed order. -/
 theorem goodSet_maximal : GoodSetMaximalStatement := by
-  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε ob hS σ hσ
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hmeas : ∀ S : Finset (Fin N),
-      MeasurableSet {q : ℝ × Config N | IsRowGoodLong e N q.1 q.2 σ S} :=
-    rowGood_measurableSet ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hS σ hσ
+      MeasurableSet {q : ℝ × Config N | IsRowGoodLong e N (clampT T q.1) q.2 σ S} :=
+    rowGood_measurableSet ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε ob hS σ hσ
   classical
   let r : Finset (Fin N) → ℕ := fun S => (Fintype.equivFin (Finset (Fin N)) S : ℕ)
   have hr : Function.Injective r := fun a b h =>
     (Fintype.equivFin (Finset (Fin N))).injective (Fin.ext h)
   let Sel : ℝ × Config N → Finset (Fin N) → Prop := fun q S =>
-    IsMaximalRowGood e N q.1 q.2 σ S ∧
-      ∀ S', IsMaximalRowGood e N q.1 q.2 σ S' → r S ≤ r S'
+    IsMaximalRowGood e N (clampT T q.1) q.2 σ S ∧
+      ∀ S', IsMaximalRowGood e N (clampT T q.1) q.2 σ S' → r S ≤ r S'
   have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) _
   have hex : ∀ q : ℝ × Config N, ∃ S, Sel q S := by
     intro q
-    have hne : ∃ S, IsRowGoodLong e N q.1 q.2 σ S := by
+    have hne : ∃ S, IsRowGoodLong e N (clampT T q.1) q.2 σ S := by
       refine ⟨∅, ?_, ?_, ?_, ?_⟩ <;> simp
       exact fun _ => hD0
     obtain ⟨S₀, hS₀, hmax⟩ := Finset.exists_max_image
-      (Finset.univ.filter fun S : Finset (Fin N) => IsRowGoodLong e N q.1 q.2 σ S)
+      (Finset.univ.filter fun S : Finset (Fin N) => IsRowGoodLong e N (clampT T q.1) q.2 σ S)
       (fun S => S.card) (by
         obtain ⟨S, hS⟩ := hne
         exact ⟨S, by simpa using hS⟩)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hS₀ hmax
-    have hM : ∃ S, IsMaximalRowGood e N q.1 q.2 σ S :=
+    have hM : ∃ S, IsMaximalRowGood e N (clampT T q.1) q.2 σ S :=
       ⟨S₀, hS₀, fun S' hS' => hmax S' hS'⟩
     obtain ⟨S, hSM, hmin⟩ := Finset.exists_min_image
-      (Finset.univ.filter fun S : Finset (Fin N) => IsMaximalRowGood e N q.1 q.2 σ S) r (by
+      (Finset.univ.filter fun S : Finset (Fin N) => IsMaximalRowGood e N (clampT T q.1) q.2 σ S) r (by
         obtain ⟨S, hS⟩ := hM
         exact ⟨S, by simpa using hS⟩)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hSM hmin
     exact ⟨S, hSM, fun S' hS' => hmin S' hS'⟩
   have huniq : ∀ q S S', Sel q S → Sel q S' → S = S' := fun q S S' h h' =>
     hr (le_antisymm (h.2 S' h'.1) (h'.2 S h.1))
-  refine ⟨fun t Z => Classical.choose (hex (t, Z)), fun t Z =>
-    (Classical.choose_spec (hex (t, Z))).1, fun i => ?_⟩
+  refine ⟨fun t Z => Classical.choose (hex (t, Z)), fun t ht Z => ?_, fun i => ?_⟩
+  · have h := (Classical.choose_spec (hex (t, Z))).1
+    rwa [show clampT T t = t from clampT_of_mem ht] at h
   have hSelMeas : ∀ S, MeasurableSet {q : ℝ × Config N | Sel q S} := by
     intro S
-    have hMax : ∀ S, MeasurableSet {q : ℝ × Config N | IsMaximalRowGood e N q.1 q.2 σ S} := by
+    have hMax : ∀ S, MeasurableSet {q : ℝ × Config N | IsMaximalRowGood e N (clampT T q.1) q.2 σ S} := by
       intro S
-      have : {q : ℝ × Config N | IsMaximalRowGood e N q.1 q.2 σ S} =
-          {q | IsRowGoodLong e N q.1 q.2 σ S} ∩
-            ⋂ S', ({q | IsRowGoodLong e N q.1 q.2 σ S'}ᶜ ∪ {_q | S'.card ≤ S.card}) := by
+      have : {q : ℝ × Config N | IsMaximalRowGood e N (clampT T q.1) q.2 σ S} =
+          {q | IsRowGoodLong e N (clampT T q.1) q.2 σ S} ∩
+            ⋂ S', ({q | IsRowGoodLong e N (clampT T q.1) q.2 σ S'}ᶜ ∪ {_q | S'.card ≤ S.card}) := by
         ext q; simp [IsMaximalRowGood, imp_iff_not_or]
       rw [this]
       refine (hmeas S).inter (MeasurableSet.iInter fun S' => ?_)
       exact (hmeas S').compl.union (MeasurableSet.const _)
     have : {q : ℝ × Config N | Sel q S} =
-        {q | IsMaximalRowGood e N q.1 q.2 σ S} ∩
-          ⋂ S', ({q | IsMaximalRowGood e N q.1 q.2 σ S'}ᶜ ∪ {_q | r S ≤ r S'}) := by
+        {q | IsMaximalRowGood e N (clampT T q.1) q.2 σ S} ∩
+          ⋂ S', ({q | IsMaximalRowGood e N (clampT T q.1) q.2 σ S'}ᶜ ∪ {_q | r S ≤ r S'}) := by
       ext q; simp [Sel, imp_iff_not_or]
     rw [this]
     refine (hMax S).inter (MeasurableSet.iInter fun S' => ?_)

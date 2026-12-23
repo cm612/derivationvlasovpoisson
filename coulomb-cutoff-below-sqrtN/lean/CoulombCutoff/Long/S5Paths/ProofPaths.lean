@@ -1692,7 +1692,7 @@ theorem partner_gronwall_det (hfk : FarFieldKernelStatement) : PartnerGronwallSt
   set b := (rangeOf β).bsc N with hbdef
   have hB' := hCE f hsol.sol hsol.init φ hsol.char
   obtain ⟨hlip, hKc, hCfarj'⟩ := partner_solution_facts hsol hB'
-    (fun t ht => (hK f φ N Kε hsol hNK t ht).1) Φ Z₀ hts
+    (fun t ht => (hK f φ N Kε .score hsol.toObs hNK t ht).1) Φ Z₀ hts
   have hχc : Continuous χ := hD.profile.contDiff.continuous
   set Cfar : ℝ := |CK| / b ^ 2 + |CE| with hCfar
   have hCfar0 : 0 ≤ Cfar := by positivity

@@ -205,14 +205,14 @@ theorem pairtotal_sup_aux : PairDet fun N σ C e t => 0 ≤ C ∧
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := rowg_shell_facts ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   refine ⟨8 * |C₁|, max N₁ 1, ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   have hN₁ : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hN1 : 1 ≤ N := le_trans (le_max_right _ _) hN
-  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε hS hN₁ t ht
+  obtain ⟨hC₁, hsh⟩ := h₁ f φ N Kε ob hS hN₁ t ht
   refine ⟨by positivity, fun l hl z z' => ?_⟩
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   obtain ⟨hP, hB, hks⟩ := hsh l hl z z'
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hε := capAux_cutoffScale_pos β hN1
   have hLσ := capAux_lScale_rpow_nonneg N σ
@@ -415,7 +415,7 @@ theorem PairEnv.pairtotal_prim_centred (e : PairEnv) {T L : ℝ} (h : ShiftHyp e
     (htl : ∀ s ∈ Set.Icc 0 l, t + s ∈ Set.Icc (-1 : ℝ) (T + 1))
     (hprob : ∀ s ∈ Set.Icc 0 l, IsProbabilityMeasure (vlasovMeasure e.g (t + s)))
     {Λ B : ℝ} (hψ : ∀ s ∈ Set.Icc 0 l,
-      Measurable (score e.g (t + s)) ∧ ∀ z, ‖score e.g (t + s) z‖ ≤ Λ)
+      Measurable (e.ψ (t + s)) ∧ ∀ z, ‖e.ψ (t + s) z‖ ≤ Λ)
     (hQm : Measurable (e.Ktau N)) (hQb : ∀ x, ‖e.Ktau N x‖ ≤ B)
     (U : ℝ → Phase → Phase → ℝ) (hUc : Continuous fun p : ℝ × Phase × Phase => U p.1 p.2.1 p.2.2)
     (hU : ∀ s ∈ Set.Icc 0 l, ∀ a b, e.ctx.Ukernel (e.Ktau N) (t + s) a b = U (t + s) a b)
@@ -436,14 +436,14 @@ theorem PairEnv.pairtotal_prim_centred (e : PairEnv) {T L : ℝ} (h : ShiftHyp e
     have := hprob s hs
     simp_rw [← hU s hs a]
     exact UQ_integral_second _ _ _ (hψ s hs).1 (hψ s hs).2 hQm hQb a
-  have hc1 := pairtotal_weighted_centred h e.g g0 hg hl ht htl U hUc hUb hU0
+  have hc1 := pairtotal_weighted_centred h.vctx e.g g0 hg hl ht htl U hUc hUb hU0
     (w := fun s => 1 - s / l) (by fun_prop) z
-  have hc2 := pairtotal_weighted_centred h e.g g0 hg hl ht htl U hUc hUb hU0
+  have hc2 := pairtotal_weighted_centred h.vctx e.g g0 hg hl ht htl U hUc hUb hU0
     (w := fun _ => 1) continuous_const z
   beta_reduce at hc1 hc2
   have hrwP : ∀ z', ∫ s in (0 : ℝ)..l, (1 - s / l) * e.ctx.Ukernel (e.Ktau N) (t + s)
       (e.ctx.pathAt t s z) (e.ctx.pathAt t s z') = ∫ s in (0 : ℝ)..l, (1 - s / l) *
-      U (t + s) (e.sctx.pathAt t s z) (e.sctx.pathAt t s z') := by
+      U (t + s) (e.vctx.pathAt t s z) (e.vctx.pathAt t s z') := by
     intro z'
     refine intervalIntegral.integral_congr fun s hs => ?_
     rw [Set.uIcc_of_le hl.le] at hs
@@ -451,7 +451,7 @@ theorem PairEnv.pairtotal_prim_centred (e : PairEnv) {T L : ℝ} (h : ShiftHyp e
     rfl
   have hrwB : ∀ z', ∫ s in (0 : ℝ)..l, e.ctx.Ukernel (e.Ktau N) (t + s)
       (e.ctx.pathAt t s z) (e.ctx.pathAt t s z') = ∫ s in (0 : ℝ)..l, 1 *
-      U (t + s) (e.sctx.pathAt t s z) (e.sctx.pathAt t s z') := by
+      U (t + s) (e.vctx.pathAt t s z) (e.vctx.pathAt t s z') := by
     intro z'
     refine intervalIntegral.integral_congr fun s hs => ?_
     rw [Set.uIcc_of_le hl.le] at hs
@@ -495,13 +495,13 @@ theorem pairtotal_kernelCut_facts {ω ε C₀ r : ℝ} {χ : ℝ → ℝ} {Kε :
     calc χ (‖x‖ / r) * ‖Kε x‖ ≤ 1 * ‖Kε x‖ := mul_le_mul_of_nonneg_right hm.2 (norm_nonneg _)
       _ ≤ _ := by rw [one_mul]; exact h1.trans h2
 
-/-- Continuity of the score `ψ_σ` from the joint differentiability of `(σ, z) ↦ ψ_σ(z)`. -/
-theorem pairtotal_score_continuous {g : ℝ → Phase → ℝ} {σ : ℝ}
-    (h : ∀ z, DifferentiableAt ℝ (fun q : ℝ × Phase => score g q.1 q.2) (σ, z)) :
-    Continuous (score g σ) := by
+/-- Continuity of the observable `ψ_σ` from the joint differentiability of `(σ, z) ↦ ψ_σ(z)`. -/
+theorem pairtotal_score_continuous {ψ : ℝ → Phase → Pos} {σ : ℝ}
+    (h : ∀ z, DifferentiableAt ℝ (fun q : ℝ × Phase => ψ q.1 q.2) (σ, z)) :
+    Continuous (ψ σ) := by
   rw [continuous_iff_continuousAt]
   intro z
-  exact ContinuousAt.comp (g := fun q : ℝ × Phase => score g q.1 q.2)
+  exact ContinuousAt.comp (g := fun q : ℝ × Phase => ψ q.1 q.2)
     (f := fun z : Phase => (σ, z)) (h z).continuousAt
     (continuous_const.prodMk continuous_id).continuousAt
 
@@ -518,8 +518,8 @@ theorem pairtotal_PB_centred : PairDet fun N _ _ e t =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
-  refine ⟨0, N₄, fun f φ N Kε hS hN t ht => ?_⟩
-  obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε hS
+  refine ⟨0, N₄, fun f φ N Kε ob hS hN t ht => ?_⟩
+  obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
   have hN1 : 1 ≤ N := le_trans (by norm_num) hS.two_le
   have hτ := capAux_tauLong_pos β κ hN1
   have hτ1 : tauLong β κ N < 1 := lt_of_le_of_lt (hN₄ N hN) (by norm_num)
@@ -539,7 +539,7 @@ theorem pairtotal_PB_centred : PairDet fun N _ _ e t =>
   obtain ⟨hQc, hQb⟩ := pairtotal_kernelCut_facts (r := tauLong β κ N) hD.profile hD.ω_mem hε
     hS.kernel
   have H := fun z => PairEnv.pairtotal_prim_centred
-    (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv) hsh
+    (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv) hsh
     (initialReference ϕ Cg W fin N) (fun _ _ => rfl) N hτ htI htl
     (fun s hs => hprob _ (htl s hs)) (Λ := Cs 1 * (N : ℝ) ^ (1 : ℝ))
     (fun s hs => ⟨(pairtotal_score_continuous (hdiff _ (htO s hs))).measurable,
@@ -562,9 +562,9 @@ theorem pairtotal_PB_struct : PairDet fun N _ _ e t =>
   obtain ⟨_, N₁, h₁⟩ := pairtotal_PB_centred ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   refine ⟨0, max N₁ N₄, ?_⟩
-  intro f φ N Kε hS hN t ht
-  obtain ⟨hcP, hcB⟩ := h₁ f φ N Kε hS ((le_max_left _ _).trans hN) t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht
+  obtain ⟨hcP, hcB⟩ := h₁ f φ N Kε ob hS ((le_max_left _ _).trans hN) t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hτ0 : 0 ≤ tauLong β κ N := (capAux_tauLong_pos β κ hN1).le
   have hτ1 : tauLong β κ N < 1 := by linarith [hN₄ N ((le_max_right _ _).trans hN)]
@@ -602,8 +602,8 @@ theorem pairtotal_PB_sup : PairDet fun N σ C e t => 0 ≤ C ∧ ∀ z z' : Phas
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₁, N₁, h₁⟩ := pairtotal_sup_aux ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   refine ⟨2 * C₁, max N₁ 1, ?_⟩
-  intro f φ N Kε hS hN t ht
-  obtain ⟨hC₁, h⟩ := h₁ f φ N Kε hS ((le_max_left _ _).trans hN) t ht
+  intro f φ N Kε ob hS hN t ht
+  obtain ⟨hC₁, h⟩ := h₁ f φ N Kε ob hS ((le_max_left _ _).trans hN) t ht
   have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
   refine ⟨by positivity, fun z z' => ?_⟩
   have hb := h (tauLong β κ N) (Or.inr rfl) z z'
@@ -649,20 +649,20 @@ theorem pairtotal_PB_rows : PairDet fun N σ C e t => 0 ≤ C ∧
   obtain ⟨C₃, N₃, h₃⟩ := pairtotal_PB_sup ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
   refine ⟨|C₁|, max (max N₁ N₂) (max N₃ 1), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN₃, hN1⟩ := hN
-  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτdef
   set μ := e.mu t with hμ
   have : IsProbabilityMeasure μ := hprobE t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hτ : 0 < τ := capAux_tauLong_pos β κ hN1
   have hL := capAux_lScale_rpow_nonneg N σ
-  obtain ⟨hR1, -, hR3⟩ := h₁ f φ N Kε hS hN₁ t ht τ (Or.inr rfl)
-  obtain ⟨⟨hmP, -, -⟩, ⟨hmB, -, -⟩⟩ := h₂ f φ N Kε hS hN₂ t ht
-  obtain ⟨-, hsup⟩ := h₃ f φ N Kε hS hN₃ t ht
+  obtain ⟨hR1, -, hR3⟩ := h₁ f φ N Kε ob hS hN₁ t ht τ (Or.inr rfl)
+  obtain ⟨⟨hmP, -, -⟩, ⟨hmB, -, -⟩⟩ := h₂ f φ N Kε ob hS hN₂ t ht
+  obtain ⟨-, hsup⟩ := h₃ f φ N Kε ob hS hN₃ t ht
   set P := e.primP N τ t with hP
   set B := e.primB N τ t with hB
   set M : ℝ := C₃ * lScale N ^ σ / cutoffScale β N / N with hM
@@ -782,16 +782,16 @@ theorem pairtotal_data_PB : PairTotalDataPBStatement := by
   obtain ⟨C₃, N₃, h₃⟩ := pairtotal_PB_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
   refine ⟨max C₂ C₃, max (max N₁ N₂) (max N₃ 1), ?_⟩
-  intro f φ N Kε hS hN t ht
+  intro f φ N Kε ob hS hN t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN₃, hN1⟩ := hN
-  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε ob hS
   have : IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) :=
     hprobE t ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨⟨hmP, hsP, hcP⟩, ⟨hmB, hsB, hcB⟩⟩ := h₁ f φ N Kε hS hN₁ t ht
-  obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε hS hN₂ t ht
-  obtain ⟨hC₃, r1, r2, r3, r4, r5, r6⟩ := h₃ f φ N Kε hS hN₃ t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨⟨hmP, hsP, hcP⟩, ⟨hmB, hsB, hcB⟩⟩ := h₁ f φ N Kε ob hS hN₁ t ht
+  obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε ob hS hN₂ t ht
+  obtain ⟨hC₃, r1, r2, r3, r4, r5, r6⟩ := h₃ f φ N Kε ob hS hN₃ t ht
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   set τ := tauLong β κ N with hτdef
   set ε := cutoffScale β N with hεdef
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
@@ -882,9 +882,9 @@ def PairTotalDataUStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∃ CU : ℝ, 0 < CU ∧ ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
-      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
       GLZBounds (e.mu t) (e.UDiff N t)
         (Real.sqrt (C * lScale N ^ σ / tauLong β κ N)) CU
         (Real.sqrt (C * lScale N ^ σ / tauLong β κ N))
@@ -932,19 +932,21 @@ theorem pairtotal_glz_of_bounds (μ : Measure Phase) [IsProbabilityMeasure μ]
 `(|C₀| + 1)/τ²` (it vanishes on `B_τ`). -/
 theorem pairtotal_U_env {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
-    ∃ Cs : ℝ → ℝ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∃ Cs : ℝ → ℝ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T,
         IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) ∧
-        Continuous (score (referenceDensity ϕ Cg W fin φ N) t) ∧
-        (∀ σ : ℝ, 0 < σ → ∀ z, ‖score (referenceDensity ϕ Cg W fin φ N) t z‖ ≤
+        Continuous
+          (PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t) ∧
+        (∀ σ : ℝ, 0 < σ → ∀ z,
+          ‖PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t z‖ ≤
           |Cs (σ / 42)| * lScale N ^ σ) ∧
         Continuous (fun x => Kε x - kernelCut χ Kε (tauLong β κ N) x) ∧
         (∀ x, Kε (-x) - kernelCut χ Kε (tauLong β κ N) (-x) =
           -(Kε x - kernelCut χ Kε (tauLong β κ N) x)) ∧
         (∀ x, ‖Kε x - kernelCut χ Kε (tauLong β κ N) x‖ ≤ (|C₀| + 1) / tauLong β κ N ^ 2) := by
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
-  refine ⟨Cs, fun f φ N Kε hS t ht => ?_⟩
-  obtain ⟨-, -, -, -, -, hprobE, hsc, hdiff, -⟩ := henv f φ N Kε hS
+  refine ⟨Cs, fun f φ N Kε ob hS t ht => ?_⟩
+  obtain ⟨-, -, -, -, -, hprobE, hsc, hdiff, -⟩ := henv f φ N Kε ob hS
   have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have htO : t ∈ Set.Ioo (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
@@ -966,7 +968,8 @@ theorem pairtotal_U_env {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase 
   · rw [continuous_iff_continuousAt]
     intro z
     exact ContinuousAt.comp
-      (g := fun q : ℝ × Phase => score (referenceDensity ϕ Cg W fin φ N) q.1 q.2)
+      (g := fun q : ℝ × Phase => PairEnv.ψ
+        ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ q.1 q.2)
       (f := fun z : Phase => (t, z)) (hdiff t htO z).continuousAt
       (continuous_const.prodMk continuous_id).continuousAt
   · unfold kernelCut
@@ -1284,9 +1287,9 @@ theorem pairtotal_U_row_sq : PairDet fun N σ C e t =>
   obtain ⟨Cs, henvU⟩ := pairtotal_U_env hD
   obtain ⟨Cc, hCc⟩ : ∃ Cc : ℝ, Cc = |Cs ((σ / 2) / 42)| ^ 2 * (8 * ((|C₀| + 1) ^ 2 * K₁) +
       72 * ((|C₀| + 1) * K₁) ^ 2) := ⟨_, rfl⟩
-  refine ⟨Cc, 1, fun f φ N Kε hS hN t ht => ?_⟩
-  obtain ⟨-, hgb, -, -, hgpos, -, -, -, hgc⟩ := henv f φ N Kε hS
-  obtain ⟨hprob, hψc, hψb, hQc, hQo, hQb⟩ := henvU f φ N Kε hS t ht
+  refine ⟨Cc, 1, fun f φ N Kε ob hS hN t ht => ?_⟩
+  obtain ⟨-, hgb, -, -, hgpos, -, -, -, hgc⟩ := henv f φ N Kε ob hS
+  obtain ⟨hprob, hψc, hψb, hQc, hQo, hQb⟩ := henvU f φ N Kε ob hS t ht
   have i1 : IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) := hprob
   have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) :=
     ⟨le_trans (by norm_num) ht.1, le_trans ht.2 (le_add_of_nonneg_right zero_le_one)⟩
@@ -1341,14 +1344,14 @@ theorem pairtotal_U_rows : PairDet fun N σ C e t => 0 ≤ C ∧ IsProbabilityMe
   obtain ⟨C₁, N₁, h₁⟩ := pairtotal_U_row_sq ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨Cs, henv⟩ := pairtotal_U_env hD
   refine ⟨max |C₁| (8 * |Cs (σ / 42)| * (|C₀| + 1)), N₁, ?_⟩
-  intro f φ N Kε hS hN t ht
-  obtain ⟨hprob, hψc, hψb, hQc, hQo, hQb⟩ := henv f φ N Kε hS t ht
+  intro f φ N Kε ob hS hN t ht
+  obtain ⟨hprob, hψc, hψb, hQc, hQo, hQb⟩ := henv f φ N Kε ob hS t ht
   have i1 : IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) := hprob
   have i2 : IsProbabilityMeasure
-      ((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).mu t) := hprob
+      ((⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).mu t) := hprob
   have i3 : IsProbabilityMeasure (vlasovMeasure
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).ctx.f t) := hprob
-  have hrow := h₁ f φ N Kε hS hN t ht
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).ctx.f t) := hprob
+  have hrow := h₁ f φ N Kε ob hS hN t ht
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hτ := capAux_tauLong_pos β κ hN1
   have hL := capAux_lScale_rpow_nonneg N σ
@@ -1515,6 +1518,43 @@ private theorem pairtotal_weighted_schur {μ : Measure Phase} [SFinite μ] {H : 
     ENNReal.ofReal A * eLpNorm G 2 μ ≤ ENNReal.ofReal A * 1 := by gcongr
     _ = _ := mul_one _
 
+/-- **Weighted bound of the observable** on `[0, T]` (`eq:score`): `g_t (1 + |ψ_t|²) ≤ C W_t`.  For
+the score it is part of `referenceDensity_bounds`; for `ψ = ∇_v b` one has `|ψ| ≤ C₀`. -/
+theorem pairtotal_weight_psi {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
+    {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
+    ∃ Cr : ℝ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+      ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z,
+        referenceDensity ϕ Cg W fin φ N t z + referenceDensity ϕ Cg W fin φ N t z *
+          ‖PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t z‖ ^ 2 ≤
+            Cr * transportedWeight W φ t z := by
+  obtain ⟨Cr, _, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+    hD.moll_const
+  refine ⟨Cr * (1 + C₀ ^ 2), fun f φ N Kε ob hS t ht z => ?_⟩
+  have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  obtain ⟨-, hgpos, -, -, -, -, hgw, -, -⟩ :=
+    (hRD f hS.sol hS.init φ hS.char N hS.two_le).2.2 t htI
+  have h1 := hgw z
+  have h2 := hgpos z
+  have h3 := norm_nonneg (fderiv ℝ (referenceDensity ϕ Cg W fin φ N t) z)
+  have h4 : 0 ≤ referenceDensity ϕ Cg W fin φ N t z *
+      ‖score (referenceDensity ϕ Cg W fin φ N) t z‖ ^ 2 := by positivity
+  have hadm := hS.adm
+  cases ob with
+  | score =>
+    have h5 : 0 ≤ C₀ ^ 2 * (Cr * transportedWeight W φ t z) :=
+      mul_nonneg (sq_nonneg _) (by linarith)
+    change _ + _ * ‖score (referenceDensity ϕ Cg W fin φ N) t z‖ ^ 2 ≤ _
+    nlinarith
+  | adj b =>
+    change _ + _ * ‖vGrad b t z‖ ^ 2 ≤ _
+    have h5 := (capAux_vGrad_bounds hadm.2 htI z).1
+    have h6 : ‖vGrad b t z‖ ^ 2 ≤ C₀ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h5 2
+    have h7 : referenceDensity ϕ Cg W fin φ N t z ≤ Cr * transportedWeight W φ t z := by linarith
+    calc _ ≤ referenceDensity ϕ Cg W fin φ N t z * (1 + C₀ ^ 2) := by nlinarith
+      _ ≤ (Cr * transportedWeight W φ t z) * (1 + C₀ ^ 2) :=
+        mul_le_mul_of_nonneg_right h7 (by positivity)
+      _ = _ := by ring
+
 /-- **Uniform operator norm of `h^{K_ε - K^τ}`** (rev3 L1159-1162).
 Use weighted Schur instead of the paper's Young inequality. For `w = 1 + |ψ|`, passing from
 `μ` to `ν = w² μ` conjugates the kernel to `J(z,z') = h^Q(z,z')/(w(z)w(z'))`.
@@ -1524,24 +1564,25 @@ The transported probability density `W_t` has a uniformly bounded spatial margin
 theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
     ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ CU : ℝ, 0 < CU ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T,
       opNormL2 (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
-        (hQ (score (referenceDensity ϕ Cg W fin φ N) t)
+        (hQ (PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t)
           (fun x => Kε x - kernelCut χ Kε (tauLong β κ N) x)) ≤ ENNReal.ofReal CU := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
   have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
   obtain ⟨Cw, hCw, hWb⟩ := weight_bound ω hD.ω_mem T hD.T_pos W n fin hD.datum
-  obtain ⟨Cr, _, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
+  obtain ⟨_, _, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
+  obtain ⟨Cr, hgw⟩ := pairtotal_weight_psi hD
   obtain ⟨K₁, hK₁, hrows⟩ := pairtotal_kernel_rows hD.datum.n_gt (K := Cw * Cw)
   obtain ⟨Cs, henv⟩ := pairtotal_U_env hD
   let D := |C₀| + 1
   let A := 2 * (2 * |Cr| * (D * K₁))
   have hD0 : 0 ≤ D := by dsimp [D]; positivity
   have hA0 : 0 ≤ A := by dsimp [A]; positivity
-  refine ⟨A + 1, by positivity, fun f φ N Kε hS t ht => ?_⟩
+  refine ⟨A + 1, by positivity, fun f φ N Kε ob hS t ht => ?_⟩
   let g := referenceDensity ϕ Cg W fin φ N
-  let ψ := score g t
+  let ψ := PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t
   let Wt := transportedWeight W φ
   let μ := vlasovMeasure g t
   let τ := tauLong β κ N
@@ -1553,7 +1594,7 @@ theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
   let J : Phase → Phase → ℝ := fun x y => H x y / (w x * w y)
   change opNormL2 μ H ≤ ENNReal.ofReal (A + 1)
   have htI : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨hprob, hψc, -, hQc, hQodd, hQb⟩ := henv f φ N Kε hS t ht
+  obtain ⟨hprob, hψc, -, hQc, hQodd, hQb⟩ := henv f φ N Kε ob hS t ht
   have : IsProbabilityMeasure μ := hprob
   have hψc : Continuous ψ := hψc
   have hQc : Continuous Q := hQc
@@ -1564,7 +1605,7 @@ theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
   have hτ1 : τ ≤ 1 := capAux_tauLong_le_one hD.β_mem.1 hD.κ_mem.1 hN1
   have hε := capAux_cutoffScale_pos β hN1
   obtain ⟨hQ0, hQ1⟩ := pairtotal_Q_shell hD.profile hD.ω_mem hε hS.kernel hτ
-  obtain ⟨hgc, hgpos, -, -, -, -, hgw, -, -⟩ := (hRD f hS.sol hS.init φ hS.char N hS.two_le).2.2 t htI
+  obtain ⟨hgc, hgpos, -⟩ := (hRD f hS.sol hS.init φ hS.char N hS.two_le).2.2 t htI
   have hgc : Continuous (g t) := hgc.continuous
   have hgpos (z : Phase) : 0 < g t z := hgpos z
   have hwc : Continuous w := continuous_const.add hψc.norm
@@ -1594,9 +1635,7 @@ theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
     have hsq : w z ^ 2 ≤ 2 * (1 + ‖ψ z‖ ^ 2) := by
       change (1 + ‖ψ z‖) ^ 2 ≤ _
       nlinarith [sq_nonneg (‖ψ z‖ - 1)]
-    have hh := hgw z
-    have hh' : g t z + g t z * ‖ψ z‖ ^ 2 ≤ Cr * Wt t z := by
-      exact le_trans (by linarith [norm_nonneg (fderiv ℝ (g t) z)]) hh
+    have hh' : g t z + g t z * ‖ψ z‖ ^ 2 ≤ Cr * Wt t z := hgw f φ N Kε ob hS t ht z
     calc
       G t z ≤ (2 * (1 + ‖ψ z‖ ^ 2)) * g t z := mul_le_mul_of_nonneg_right hsq (hgpos z).le
       _ = 2 * (g t z + g t z * ‖ψ z‖ ^ 2) := by ring
@@ -1690,19 +1729,19 @@ theorem pairtotal_hQ_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ,
 theorem pairtotal_U_opNorm : ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ,
     ∀ fin : Phase → ℝ, ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ CU : ℝ, 0 < CU ∧ ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → ∀ t ∈ Set.Icc (0 : ℝ) T,
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → ∀ t ∈ Set.Icc (0 : ℝ) T,
       opNormL2 (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
         (UQ (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
-          (score (referenceDensity ϕ Cg W fin φ N) t)
+          (PairEnv.ψ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t)
           (fun x => Kε x - kernelCut χ Kε (tauLong β κ N) x)) ≤ ENNReal.ofReal CU := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
   obtain ⟨CU, hCU, h⟩ := pairtotal_hQ_opNorm ω T β c C₀ κ χ W n fin ϕ Cg hD
   obtain ⟨Cs, henv⟩ := pairtotal_U_env hD
-  refine ⟨CU, hCU, fun f φ N Kε hS t ht => ?_⟩
-  obtain ⟨hprob, hψc, hψb, hQc, -, hQb⟩ := henv f φ N Kε hS t ht
+  refine ⟨CU, hCU, fun f φ N Kε ob hS t ht => ?_⟩
+  obtain ⟨hprob, hψc, hψb, hQc, -, hQb⟩ := henv f φ N Kε ob hS t ht
   have : IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) := hprob
   exact (pairtotal_opNorm_UQ_le _ hψc.measurable (hψb 1 one_pos) hQc.measurable hQb).trans
-    (h f φ N Kε hS t ht)
+    (h f φ N Kε ob hS t ht)
 
 /-- Kernel data of `U^{K_ε-K^τ}` (reduced to the leaf `pairtotal_hQ_opNorm` through
 `pairtotal_U_rows`, `pairtotal_U_opNorm`). Proof (rev3 L1158-1163, = rev4 `U_facts`):
@@ -1717,13 +1756,13 @@ theorem pairtotal_data_U : PairTotalDataUStatement := by
   obtain ⟨CU, hCU, hU⟩ := pairtotal_U_opNorm ω T β c C₀ κ χ W n fin ϕ Cg hD
   refine ⟨CU, hCU, fun σ hσ => ?_⟩
   obtain ⟨C₁, N₁, h₁⟩ := pairtotal_U_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨C₁, N₁, fun f φ N Kε hS hN t ht => ?_⟩
-  obtain ⟨hC₁, hprob, hm, hs, hc, hrow, hsup⟩ := h₁ f φ N Kε hS hN t ht
+  refine ⟨C₁, N₁, fun f φ N Kε ob hS hN t ht => ?_⟩
+  obtain ⟨hC₁, hprob, hm, hs, hc, hrow, hsup⟩ := h₁ f φ N Kε ob hS hN t ht
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hτ := capAux_tauLong_pos β κ hN1
   have hL := capAux_lScale_rpow_nonneg N σ
   exact pairtotal_glz_of_bounds _ _ hm hs hc (div_nonneg (mul_nonneg hC₁ hL) (pow_nonneg hτ.le 2))
-    hCU.le hrow hsup (hU f φ N Kε hS t ht)
+    hCU.le hrow hsup (hU f φ N Kε ob hS t ht)
 
 
 /-- `3 e^{-2y} ≤ e^{-y}` for `y ≥ 2` (union of three events of probability `e^{-2Ap}`). -/

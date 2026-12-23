@@ -39,9 +39,9 @@ theorem fixedCore_newGood :
     ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
     ∃ c₂ : ℝ, 0 < c₂ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → σ ≤ c₂ → ∃ CU : ℝ, 0 ≤ CU ∧
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → ∃ K : ℝ, 0 ≤ K ∧ ∃ N₀ : ℕ,
-      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-      PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
-      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ →
+      ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+      PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
+      ∀ e : PairEnv, e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ →
       ∀ t ∈ Icc (0 : ℝ) T,
         Measure.pi (fun _ : Fin N => vlasovMeasure e.g t)
             {Zn | OccupationCondition β C₁ C₂ Zn ∧ ¬ e.NewGood N t Zn Cb σ K c₂ (CU * A)} ≤
@@ -119,7 +119,7 @@ theorem fixedCore_newGood :
   refine ⟨K, hK0,
     max (max (max (max M0 M1) (max M2 M3)) (max (max M4 M5) (max M6 M7)))
       (max (max (max M8 M9) (max M10 MR)) M11), ?_⟩
-  intro f φ N Kε hS hN e he t ht
+  intro f φ N Kε ob hS hN e he t ht
   subst he
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨⟨hN0, hN1⟩, ⟨hN2, hN3⟩⟩, ⟨⟨hN4, hN5⟩, ⟨hN6, hN7⟩⟩⟩,
@@ -127,17 +127,17 @@ theorem fixedCore_newGood :
   have hN1' : 1 ≤ N := le_trans (by norm_num) hS.two_le
   obtain ⟨hpN, hLN⟩ := hM11 N hN11
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  have e0 := H0 f φ N Kε hS hN0 t ht
-  have e1 := H1 f φ N Kε hS hN1 t ht
-  have e2 := H2 f φ N Kε hS hN2 t ht
-  have e3 := H3 f φ N Kε hS hN3 t ht
-  have e4 := H4 f φ N Kε hS hN4 t ht
-  have e5 := H5 f φ N Kε hS hN5 t ht
-  have e6 := H6 f φ N Kε hS hN6 t ht
-  have e7 := H7 f φ N Kε hS hN7 t ht
-  have e8 := H8 f φ N Kε hS hN8 t ht
-  have e9 := H9 f φ N Kε hS hN9 t ht
-  have e10 := H10 f φ N Kε hS hN10 t ht
+  have e0 := H0 f φ N Kε ob hS hN0 t ht
+  have e1 := H1 f φ N Kε ob hS hN1 t ht
+  have e2 := H2 f φ N Kε ob hS hN2 t ht
+  have e3 := H3 f φ N Kε ob hS hN3 t ht
+  have e4 := H4 f φ N Kε ob hS hN4 t ht
+  have e5 := H5 f φ N Kε ob hS hN5 t ht
+  have e6 := H6 f φ N Kε ob hS hN6 t ht
+  have e7 := H7 f φ N Kε ob hS hN7 t ht
+  have e8 := H8 f φ N Kε ob hS hN8 t ht
+  have e9 := H9 f φ N Kε ob hS hN9 t ht
+  have e10 := H10 f φ N Kε ob hS hN10 t ht
   have eR := HR f φ hLS N hNR t ht
   set p := pLong β κ N with hp
   have hp0 : 0 < p := lt_of_lt_of_le (Real.log_pos (by norm_num)) hpN

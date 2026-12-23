@@ -46,27 +46,27 @@ def ADiffStatement : Prop :=
   ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∃ k : ℝ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ tl : ℝ → Config N → Config N,
-      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).IsShiftMap Cb cc c₁ T N
+      (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).IsShiftMap Cb cc c₁ T N
         tl →
       LocallyLipschitzOn (Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Config N)))
           (fun q : ℝ × Config N => tl q.1 q.2) ∧
       LocallyLipschitzOn (Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Config N)))
           (fun q : ℝ × Config N =>
-            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Pfull N tl q.1 q.2) ∧
+            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Pfull N tl q.1 q.2) ∧
       (∀ᵐ p ∂(volume.restrict (Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Config N)))),
         DifferentiableAt ℝ (fun q : ℝ × Config N =>
-          (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Pfull N tl q.1 q.2) p) ∧
+          (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Pfull N tl q.1 q.2) p) ∧
       (∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ → ∀ Z₀ : Config N,
         ∀ 𝒢 : Finset (Fin N), ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ q : ℝ,
           HasDerivAt (fun s =>
-            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Pfull N tl s
+            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Pfull N tl s
               (Φ s Z₀)) q t →
           DifferentiableAt ℝ (fun s => tl s (Φ s Z₀)) t →
-            |q| + (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Rlong Cb N t
+            |q| + (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Rlong Cb N t
                 (tl t (Φ t Z₀))
-                (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ :
+                (fun i => (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ :
                   PairEnv).eVelPath (fun s => tl s (Φ s Z₀)) t i) 𝒢 ≤ (N : ℝ) ^ k)
 
 /-- rev3 L1509-1517 (B.4.15, Q18). Route: contraction with Lipschitz inverse (B.3.7), Fubini,
@@ -92,14 +92,14 @@ theorem P_locally_lipschitz : ADiffStatement := by
   obtain ⟨N₁, HA'⟩ := HA c₁ hc₁ h1 cc hcc g1
   obtain ⟨N₂, HB'⟩ := HB c₁ hc₁ h2 cc hcc g2
   obtain ⟨k, N₃, HC'⟩ := HC c₁ hc₁ h3 cc hcc g3
-  refine ⟨k, max N₁ (max N₂ N₃), fun f φ N Kε hS hN tl htl => ?_⟩
+  refine ⟨k, max N₁ (max N₂ N₃), fun f φ N Kε ob hS hN tl htl => ?_⟩
   have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN2 : N₂ ≤ N := ((le_max_left _ _).trans (le_max_right _ _)).trans hN
   have hN3 : N₃ ≤ N := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
-  have hLP := HB' f φ N Kε hS hN2 tl htl
-  refine ⟨HA' f φ N Kε hS hN1 tl htl, hLP, ?_, ?_⟩
+  have hLP := HB' f φ N Kε ob hS hN2 tl htl
+  refine ⟨HA' f φ N Kε ob hS hN1 tl htl, hLP, ?_, ?_⟩
   · exact adiff_ae_differentiable hLP
   · intro Φ hΦ Z₀ 𝒢 t ht q hq hdiff
-    exact HC' f φ N Kε hS hN3 tl htl Φ hΦ Z₀ 𝒢 t ht q hq hdiff
+    exact HC' f φ N Kε ob hS hN3 tl htl Φ hΦ Z₀ 𝒢 t ht q hq hdiff
 
 end CoulombCutoff

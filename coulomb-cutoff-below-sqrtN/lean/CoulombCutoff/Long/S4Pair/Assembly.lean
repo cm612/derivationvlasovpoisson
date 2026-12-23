@@ -2,6 +2,7 @@ module
 
 public import CoulombCutoff.Long.S4Pair.ADiff
 public import CoulombCutoff.Long.S4Pair.AssemblyAuxFixed
+public import CoulombCutoff.Long.S4Pair.ShortAverageProof
 public import CoulombCutoff.Long.S3Shift.Transfer
 public import CoulombCutoff.Long.S3Shift.Projection
 public import CoulombCutoff.Long.S2Law.LogDerivative
@@ -36,7 +37,7 @@ Route (informal), with the loose ends of G51 resolved without a change of statem
   (`ae_traj_regSet`: Rademacher along the Lipschitz trajectory, Fubini and volume preservation,
   `extraDiff_ae_along_flow`), so `∫ R ≤ ∫ Rlong` and B.4.14 applies (`int_logR_le`); the flow of
   `K_ε` is unique (I1), so the fixed flow `Ψ` in `R` is every `Φ` of the statement;
-* `M ≥ |𝓡| + N^{k₀}` (`longRcal_poly_bound`, `|𝓡| ≤ C N⁴`), so at the irregular points the
+* `M ≥ |𝓡| + N^{k₀}` (`PairEnv.Rcal_poly_bound`, `|𝓡| ≤ C N⁴`), so at the irregular points the
   fixed-time inequality `|𝓡 - Q| ≤ C A p + R` holds trivially;
 * `G` is the graph of `t ↦ LogCorrectionBad(t)` over `[0, T]`, measurable since `P` is continuous,
   `Q, R, 𝓡` are measurable and `eq:occ` is closed (`measurableSet_logCorrectionBad_graph`);
@@ -53,22 +54,59 @@ Decomposition (B.2.1): proved here from `fixed_time_core`, `logR_measurable`,
 Differs from the paper: `R` is capped by `M` and set to `M` off the regular points (the paper
 leaves the a.e. choices implicit, L1509-1517); `Q` is capped by `N^{k₀}`.
 
-Main declarations: `log_correction_eventually`, `log_correction_of_pieces`.
+Main declarations: `ObsCorrectionEventually`, `obs_correction_eventually`, `log_correction_eventually`, `log_correction_of_pieces`.
 -/
 
 @[expose] public section
 
 namespace CoulombCutoff
 
+open MeasureTheory in
+/-- Proposition 5 for large `N` and a general observable (rev3 L668-681 for the score, L2228-2242
+for `ψ = ∇_v b_s`; B.2.1, B.7.3): as `LogCorrectionEventually`, with `𝓡 = PairEnv.Rcal` of the
+observable `ob`; all constants are chosen before `ob`. -/
+def ObsCorrectionEventually : Prop :=
+  ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
+  ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
+  ∃ C c₁ k : ℝ, ∃ N₀ : ℝ → ℝ → ℝ → ℕ, ∃ cR CR : ℝ → ℝ → ℝ → ℝ, ∃ N₁ : ℕ,
+    0 < c₁ ∧ (∀ B Cs D : ℝ, 0 < cR B Cs D) ∧ (∀ B Cs D : ℝ, 0 ≤ CR B Cs D) ∧
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
+      ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₁ ≤ N →
+      ∃ P Q R : ℝ → Config N → ℝ,
+        Measurable (Function.uncurry R) ∧
+        (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Z : Config N, 0 ≤ R t Z ∧ |Q t Z| + R t Z ≤ (N : ℝ) ^ k) ∧
+        (∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+          ∀ᵐ Z₀ ∂(volume : Measure (Config N)),
+            ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ t ∈ Set.Icc s T,
+              IntervalIntegrable (fun r => Q r (Φ r Z₀)) volume s t ∧
+              P t (Φ t Z₀) - P s (Φ s Z₀) = ∫ r in s..t, Q r (Φ r Z₀)) ∧
+        (∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ → N₀ A C₁ C₂ ≤ N →
+          ∃ G : Set (ℝ × Config N), MeasurableSet G ∧
+            ∀ t ∈ Set.Icc (0 : ℝ) T,
+              (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).CorrectionBad
+                  P Q R β κ C c₁ A C₁ C₂ t ⊆
+                Prod.mk t ⁻¹' G ∧
+              Measure.pi (fun _ : Fin N => vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t)
+                  (Prod.mk t ⁻¹' G) ≤
+                ENNReal.ofReal (Real.exp (-(A * pLong β κ N)))) ∧
+        (∀ B Cs D : ℝ, 0 < B → 0 < Cs → 0 < D →
+          ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ →
+            initialLaw fin N {Z₀ | ∃ ts ∈ Set.Icc (0 : ℝ) T,
+                (∀ t ∈ Set.Icc (0 : ℝ) ts,
+                  logRatio Φ (referenceDensity ϕ Cg W fin φ N) fin t Z₀ ≤ B * pLong β κ N ∧
+                  ∀ i, phaseDist (Φ t Z₀ i) (φ t 0 (Z₀ i)) ≤ Cs * etaScale β N) ∧
+                CR B Cs D * lScale N ^ (-cR B Cs D) * pLong β κ N <
+                  ∫ t in (0 : ℝ)..ts, R t (Φ t Z₀)} ≤
+              ENNReal.ofReal (CR B Cs D * (N : ℝ) ^ (-D)))
+
 open MeasureTheory Set in
-/-- **Proposition 5 for large `N`** (rev3 L668-681, L1073-1517; B.2.1). Route in the module
-docstring: `P = Pfull N tl`, `Q = flowDerivCap K_ε P N^{k₀}`, `R = logR` with `M = N^{k₀+5}`, for the
+/-- **Proposition 5 for large `N`** (rev3 L668-681, L1073-1517, L2228-2242; B.2.1, B.7.3), for
+both observables. Route in the module docstring: `P = Pfull N tl`, `Q = flowDerivCap K_ε P N^{k₀}`, `R = logR` with `M = N^{k₀+5}`, for the
 map `tl` of `velocityChange_exists` (B.3.7), the maximal row-good set of `goodSet_maximal`
 (B.4.10) and the particle flow `Ψ` of `exists_particleFlow`. -/
-theorem log_correction_eventually : LogCorrectionEventually := by
-  intro ω hω T hT β hβ c hc C₀ κ hκ W n fin hfin ϕ hϕ Cg hCg
-  obtain ⟨χ, hχ⟩ := exists_cutoffProfile
-  have hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg := ⟨hω, hT, hβ, hc, hκ, hχ, hfin, hϕ, hCg⟩
+theorem obs_correction_eventually : ObsCorrectionEventually := by
+  intro ω T β c C₀ κ χ W n fin ϕ Cg hD
+  obtain ⟨hω, hT, hβ, hc, hκ, hχ, hfin, hϕ, hCg⟩ := id hD
   have hLD : LongData ω T β c κ W n fin ϕ Cg := ⟨hω, hT, hβ, hc, hκ, hfin, hϕ, hCg⟩
   obtain ⟨Cb, hCb, c₁F, θF, hc₁F, hθF, HF⟩ := fixed_time_core ω T β c C₀ κ χ W n fin ϕ Cg hD
   obtain ⟨K, -, HV⟩ := velocityChange_exists
@@ -109,8 +147,7 @@ theorem log_correction_eventually : LogCorrectionEventually := by
   obtain ⟨cR, CR, hcR, N₀S, HS⟩ := HS c₁s hc₁s hcS cc hcc hθS' σ hσ
   obtain ⟨N₀M, HM⟩ := HM c₁s hc₁s hcM cc hcc hθM'
   obtain ⟨N₀X, HX⟩ := HX c₁s hc₁s hcX cc hcc hθX'
-  obtain ⟨Cp, hCp⟩ := longRcal_poly_bound hω hT hβ hfin hϕ hCg C₀
-  obtain ⟨Crd, Cσrd, Csαrd, hRD⟩ := referenceDensity_bounds hω hT hfin hϕ hCg
+  obtain ⟨Cp, hCp⟩ := PairEnv.Rcal_poly_bound hD
   set k₀' := max k₀ 0 with hk₀'_def
   classical
   refine ⟨C, c₁', k₀' + 6,
@@ -118,16 +155,16 @@ theorem log_correction_eventually : LogCorrectionEventually := by
     cR, fun B Cs D => max (CR B Cs D) 0,
     max (max (max N₀V N₀A) (max N₀S N₀M)) (max N₀X ⌈|Cp| + 1⌉₊),
     hc₁', hcR, fun _ _ _ => le_max_right _ _, ?_⟩
-  intro f hf hf0 hdisp φ hφ N hN2 hN₁ Kε hK
+  intro f φ N Kε ob hPS hN₁
+  obtain ⟨⟨hf, hf0, hdisp, hφ, hN2, hK⟩, -⟩ := id hPS
   simp only [max_le_iff] at hN₁
   obtain ⟨⟨⟨hNV, hNA⟩, hNS, hNM⟩, hNX, hNp⟩ := hN₁
-  have hPS : PairSol ω T β c C₀ fin f φ N Kε := ⟨hf, hf0, hdisp, hφ, hN2, hK⟩
   have hLS : LongSolution ω T β c fin f φ := ⟨hf, hf0, hdisp, hφ⟩
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
   have hN0 : (0 : ℝ) < N := by linarith
   have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
   have hC₀ : 0 ≤ C₀ := hK.nonneg_C₀ hε
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he_def
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he_def
   -- the change of variables `tl` of `eq:inverse`
   have hex : ∀ (t : ℝ) (Z : Config N), ∃ Zt : Config N, t ∈ Icc (0 : ℝ) T →
       (∀ i, ‖(Zt i).2 - (Z i).2‖ ≤ c₁s * cutoffScale β N / mLong β κ N) ∧
@@ -141,10 +178,10 @@ theorem log_correction_eventually : LogCorrectionEventually := by
   choose tl htl using hex
   have hTL : e.IsShiftMap Cb cc c₁s T N tl := fun t ht Z => htl t Z ht
   obtain ⟨𝒢fun, h𝒢max, h𝒢meas⟩ :=
-    goodSet_maximal ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε hPS σ hσ
+    goodSet_maximal ω T β c C₀ κ χ W n fin ϕ Cg hD f φ N Kε ob hPS σ hσ
   obtain ⟨Ψ, hΨ⟩ := exists_particleFlow (N := N) hε hC₀ hK
   obtain ⟨-, -, -, hFc⟩ := hΨ.long_facts hε hK
-  obtain ⟨htlL, hPL, hPdiff, hPbd⟩ := HA f φ N Kε hPS hNA tl hTL
+  obtain ⟨htlL, hPL, hPdiff, hPbd⟩ := HA f φ N Kε ob hPS hNA tl hTL
   set M₀ : ℝ := (N : ℝ) ^ k₀' with hM₀_def
   set M : ℝ := (N : ℝ) ^ (k₀' + 5) with hM_def
   have hM₀ : 0 ≤ M₀ := Real.rpow_nonneg hN0.le _
@@ -165,9 +202,9 @@ theorem log_correction_eventually : LogCorrectionEventually := by
     have h3 : (N : ℝ) ^ k₀ ≤ M₀ := Real.rpow_le_rpow_of_exponent_le hN1 (le_max_left _ _)
     linarith
   have hRb : ∀ t ∈ Icc (0 : ℝ) T, ∀ Z : Config N,
-      |longRcal ω f e.g Kε t Z| + M₀ ≤ M := by
+      |e.Rcal t Z| + M₀ ≤ M := by
     intro t ht Z
-    have h1 := hCp f hf hf0 φ hφ N hN2 Kε hK t ht Z
+    have h1 := hCp f φ N Kε ob hPS e rfl t ht Z
     have hNp' : |Cp| + 1 ≤ (N : ℝ) := (Nat.ceil_le).1 hNp
     have hN4 : (1 : ℝ) ≤ (N : ℝ) ^ (4 : ℕ) := one_le_pow₀ hN1
     have h2 : Cp * (N : ℝ) ^ (4 : ℕ) ≤ |Cp| * (N : ℝ) ^ (4 : ℕ) :=
@@ -179,10 +216,9 @@ theorem log_correction_eventually : LogCorrectionEventually := by
       rw [hMeq]; exact mul_le_mul_of_nonneg_left h4 hM₀
     have h6 : |Cp| * (N : ℝ) ^ (4 : ℕ) ≤ M₀ * (|Cp| * (N : ℝ) ^ (4 : ℕ)) :=
       le_mul_of_one_le_left (by positivity) hM₀1
-    show |longRcal ω f (referenceDensity ϕ Cg W fin φ N) Kε t Z| + M₀ ≤ M
     nlinarith
   refine ⟨e.Pfull N tl, flowDerivCap Kε (e.Pfull N tl) M₀, e.logR Cb cc N T M₀ M tl Ψ 𝒢fun,
-    HM f φ N Kε hPS hNM e rfl tl hTL 𝒢fun h𝒢meas Ψ hΨ M₀ M, ?_, ?_, ?_, ?_⟩
+    HM f φ N Kε ob hPS hNM e rfl tl hTL 𝒢fun h𝒢meas Ψ hΨ M₀ M, ?_, ?_, ?_, ?_⟩
   · -- `0 ≤ R` and `|Q| + R ≤ N^k`
     intro t _ Z
     refine ⟨e.logR_nonneg hCb.le cc N T M₀ hM tl Ψ 𝒢fun t Z, ?_⟩
@@ -202,38 +238,34 @@ theorem log_correction_eventually : LogCorrectionEventually := by
     intro A hA C₁ C₂ hC₁ hN₀
     simp only [hA, hC₁, and_self, ↓reduceDIte] at hN₀
     have hspec := Classical.choose_spec (HF A hA C₁ C₂ hC₁)
-    have hcontg : Continuous (fun p : ℝ × Phase => referenceDensity ϕ Cg W fin φ N p.1 p.2) :=
-      (hRD f hf hf0 φ hφ N hN2).1.continuous
-    have hpos : ∀ t ∈ Icc (0 : ℝ) T, ∀ z, 0 < referenceDensity ϕ Cg W fin φ N t z := fun t ht z =>
-      (((hRD f hf hf0 φ hφ N hN2).2.2 t ⟨by linarith [ht.1], by linarith [ht.2]⟩).2.1) z
     refine ⟨{q : ℝ × Config N | q.1 ∈ Icc (0 : ℝ) T ∧
-      q.2 ∈ LogCorrectionBad ω f (referenceDensity ϕ Cg W fin φ N) Kε (e.Pfull N tl)
+      q.2 ∈ e.CorrectionBad (e.Pfull N tl)
         (flowDerivCap Kε (e.Pfull N tl) M₀) (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ C c₁' A C₁ C₂
         q.1}, ?_, ?_⟩
-    · exact measurableSet_logCorrectionBad_graph hPL.continuousOn
-        (measurable_flowDerivCap hFc _ _) (HM f φ N Kε hPS hNM e rfl tl hTL 𝒢fun h𝒢meas Ψ hΨ M₀ M)
-        (measurable_longRcal_clamp hT.le hf hcontg hpos hK.continuous)
+    · exact measurableSet_logCorrectionBad_graph e hPL.continuousOn
+        (measurable_flowDerivCap hFc _ _) (HM f φ N Kε ob hPS hNM e rfl tl hTL 𝒢fun h𝒢meas Ψ hΨ M₀ M)
+        (PairEnv.measurable_Rcal_clamp hD hPS e rfl)
     · intro t ht
       refine ⟨fun Z hZ => ⟨ht, hZ⟩, ?_⟩
       have e1 : Prod.mk t ⁻¹' {q : ℝ × Config N | q.1 ∈ Icc (0 : ℝ) T ∧
-          q.2 ∈ LogCorrectionBad ω f (referenceDensity ϕ Cg W fin φ N) Kε (e.Pfull N tl)
+          q.2 ∈ e.CorrectionBad (e.Pfull N tl)
             (flowDerivCap Kε (e.Pfull N tl) M₀) (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ C c₁' A C₁
             C₂ q.1} =
-          LogCorrectionBad ω f (referenceDensity ϕ Cg W fin φ N) Kε (e.Pfull N tl)
+          e.CorrectionBad (e.Pfull N tl)
             (flowDerivCap Kε (e.Pfull N tl) M₀) (e.logR Cb cc N T M₀ M tl Ψ 𝒢fun) β κ C c₁' A C₁
             C₂ t := by
         ext Z
         simp only [mem_preimage, mem_ofPred_eq, ht, true_and]
       rw [e1]
-      exact hspec f φ N Kε hPS hN₀ e rfl tl hTL 𝒢fun h𝒢max Ψ hΨ M₀ M hM₀ hRb t ht
+      exact hspec f φ N Kε ob hPS hN₀ e rfl tl hTL 𝒢fun h𝒢max Ψ hΨ M₀ M hM₀ hRb t ht
   · -- `∫ R ≪ p` along the flow
     intro B Cs D hB hCs hD' Φ hΦ
     have hΦΨ : Φ = Ψ := hΦ.eq_of_cutoffKernel hε hK hΨ
     rw [← hΦΨ]
     obtain ⟨hg, hc, hmp, hF⟩ := hΦ.long_facts hε hK
     have hreg := ae_traj_regSet e hΦ hc hmp hF hg htlL hPdiff (hbd Φ hΦ)
-      (HX f φ N Kε hPS hNX e rfl tl hTL Φ hΦ)
-    have hS' := HS f φ N Kε hPS hNS tl hTL 𝒢fun h𝒢max h𝒢meas B Cs D hB hCs hD' Φ hΦ
+      (HX f φ N Kε ob hPS hNX e rfl tl hTL Φ hΦ)
+    have hS' := HS f φ N Kε ob hPS hNS tl hTL 𝒢fun h𝒢max h𝒢meas B Cs D hB hCs hD' Φ hΦ
     have hL0 : 0 ≤ lScale N := Real.rpow_nonneg hN0.le _
     have hp0 : 0 ≤ pLong β κ N := Real.rpow_nonneg hL0 _
     have hLc : 0 ≤ lScale N ^ (-cR B Cs D) := Real.rpow_nonneg hL0 _
@@ -248,6 +280,23 @@ theorem log_correction_eventually : LogCorrectionEventually := by
       refine ⟨ts, hts, hcond, lt_of_le_of_lt (ENNReal.ofReal_le_ofReal ?_) hlt⟩
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hLc) hp0
     · exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg hN0.le _)
+
+/-- **Proposition 5 for large `N`** (rev3 L668-681, L1073-1517; B.2.1): `obs_correction_eventually`
+for the score. -/
+theorem log_correction_eventually : LogCorrectionEventually := by
+  intro ω hω T hT β hβ c hc C₀ κ hκ W n fin hfin ϕ hϕ Cg hCg
+  obtain ⟨χ, hχ⟩ := exists_cutoffProfile
+  obtain ⟨C, c₁, k, N₀, cR, CR, N₁, hc₁, hcR, hCR, H⟩ := obs_correction_eventually ω T β c C₀ κ χ
+    W n fin ϕ Cg ⟨hω, hT, hβ, hc, hκ, hχ, hfin, hϕ, hCg⟩
+  refine ⟨C, c₁, k, N₀, cR, CR, N₁, hc₁, hcR, hCR, ?_⟩
+  intro f hf hf0 hdisp φ hφ N hN2 hN₁ Kε hK
+  obtain ⟨P, Q, R, hR, hbd, hflow, hfix, hint⟩ := H f φ N Kε .score
+    (PairSol.toObs ⟨hf, hf0, hdisp, hφ, hN2, hK⟩) hN₁
+  refine ⟨P, Q, R, hR, hbd, hflow, fun A hA C₁ C₂ hC₁ hN₀ => ?_, hint⟩
+  obtain ⟨G, hG, h⟩ := hfix A hA C₁ C₂ hC₁ hN₀
+  refine ⟨G, hG, fun t ht => ⟨?_, (h t ht).2⟩⟩
+  have h1 := (h t ht).1
+  rwa [PairEnv.correctionBad_score _ rfl] at h1
 
 /-- **Proposition 5 from the pieces of §§3-4** (rev3 L668-681, L1073-1517; B.2.1). Route in the
 module docstring: `log_correction_eventually` for `N ≥ N₁`, and `log_correction_of_eventually`

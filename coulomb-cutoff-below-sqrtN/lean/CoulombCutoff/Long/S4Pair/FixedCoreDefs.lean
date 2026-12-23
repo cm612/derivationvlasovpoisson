@@ -43,6 +43,23 @@ namespace PairEnv
 
 variable (e : PairEnv)
 
+/-- `LogCorrectionBad` for a general observable (rev3 L668-676, L2228-2242; B.2.1, B.7.3): the
+configurations satisfying `eq:occ` with constants `C₁, C₂` where `|P(t,Z)| ≤ L^{-c₁} p` or
+`|𝓡(t,Z) - Q(t,Z)| ≤ C A p + R(t,Z)` fails, `𝓡 = e.Rcal`. -/
+def CorrectionBad {N : ℕ} (P Q R : ℝ → Config N → ℝ) (β κ C c₁ A C₁ C₂ t : ℝ) :
+    Set (Config N) :=
+  {Z | OccupationCondition β C₁ C₂ Z ∧
+    (lScale N ^ (-c₁) * pLong β κ N < |P t Z| ∨
+      C * A * pLong β κ N + R t Z < |e.Rcal t Z - Q t Z|)}
+
+/-- For the score `CorrectionBad` is `LogCorrectionBad`. -/
+theorem correctionBad_score (h : e.obs = .score) {N : ℕ} (P Q R : ℝ → Config N → ℝ)
+    (β κ C c₁ A C₁ C₂ t : ℝ) :
+    e.CorrectionBad P Q R β κ C c₁ A C₁ C₂ t =
+      LogCorrectionBad e.ω e.f e.g e.Kε P Q R β κ C c₁ A C₁ C₂ t := by
+  unfold CorrectionBad LogCorrectionBad
+  simp only [e.Rcal_score h]
+
 /-- The derivative of `P^l_{ij}` along the shifted dynamics (rev3 L1313-1318), the right-hand side
 of `pair_derivative`: `-U^{K^τ}_t(z̃_i, z̃_j)/N + B^l_{ij} + g^l_{ij}·e_i + g^l_{ji}·e_j
 - h^l_{ij}·d_i - h^l_{ji}·d_j`, `d = velocityShift(Z̃)`. -/

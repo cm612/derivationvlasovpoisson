@@ -73,12 +73,12 @@ theorem shortAvg_local_B_cap : CapShell fun N σ C e t l k z z' =>
   obtain ⟨L, K, hL0, hK0, Cs, henv⟩ := capEnv_facts hD
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1/2) (by norm_num)
   refine ⟨16 * (|C₀|+1)*|Cs (σ/42)|, N₄, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let r := shellScaleLong β N k
   let C := |Cs (σ/42)| * lScale N ^ σ
   let AQ := 4*(|C₀|+1)
-  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε hS
+  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε ob hS
   have hN1 : 1 ≤ N := (by decide : 1 ≤ 2).trans hS.two_le
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -92,15 +92,15 @@ theorem shortAvg_local_B_cap : CapShell fun N σ C e t l k z z' =>
     · rw [(hQ x).2 (not_le.1 hx), norm_zero]
       dsimp [AQ]; positivity
   have hW : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.sctx.relPos t s z z'‖ ≤ 3*r →
-      ‖e.sctx.ψ (t+s) (e.sctx.pathAt t s z) -
-        e.sctx.ψ (t+s) (e.sctx.pathAt t s z')‖ ≤ 2*C := by
+      ‖e.vctx.ψ (t+s) (e.vctx.pathAt t s z) -
+        e.vctx.ψ (t+s) (e.vctx.pathAt t s z')‖ ≤ 2*C := by
     intro s hs _
     have hs' : t+s ∈ Set.Icc (-1 : ℝ) (T+1) :=
       ⟨by linarith [ht.1, hs.1], by linarith [ht.2, hs.2]⟩
-    have hψ (w : Phase) : ‖e.sctx.ψ (t+s) w‖ ≤ C :=
+    have hψ (w : Phase) : ‖e.vctx.ψ (t+s) w‖ ≤ C :=
       (capAux_score_bounds (hsc (σ/42) (by positivity) (t+s) hs') w).1
-    exact (norm_sub_le _ _).trans (by linarith [hψ (e.sctx.pathAt t s z), hψ (e.sctx.pathAt t s z')])
-  have hB := shortAvg_uncentred_shell (c := e.sctx) hsh.char hN1 hl0 hr
+    exact (norm_sub_le _ _).trans (by linarith [hψ (e.vctx.pathAt t s z), hψ (e.vctx.pathAt t s z')])
+  have hB := shortAvg_uncentred_shell (c := e.vctx) hsh.vctx.char hN1 hl0 hr
     (show 0 ≤ 2*C by positivity) hQb (fun x hx => (hQ x).2 hx) z z' hW
   have hh := (le_add_of_nonneg_left (abs_nonneg (e.ctx.primPUncQ
     (e.shellKernelLong N k) N l t z z'))).trans hB
@@ -149,8 +149,8 @@ theorem shortAvg_actual_shell_caps : CapShell fun N σ C e t l k z z' =>
   obtain ⟨CS, NS, HS⟩ := shortAvg_speed_shell ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   let C := max (max CA CB) (max CL CS)
   refine ⟨C, max (max NA NB) (max NL NS), ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   let r := shellScaleLong β N k
   have hNA := ((le_max_left NA NB).trans (le_max_left (max NA NB) (max NL NS))).trans hN
   have hNB := ((le_max_right NA NB).trans (le_max_left (max NA NB) (max NL NS))).trans hN
@@ -169,9 +169,9 @@ theorem shortAvg_actual_shell_caps : CapShell fun N σ C e t l k z z' =>
   have hV : 0 ≤ visitTimeR e.ctx (3*r) l t z z' := ENNReal.toReal_nonneg
   have hU : 0 ≤ ‖z.2-z'.2‖ := norm_nonneg _
   obtain ⟨hCA0, hcent, X, Y, hX, hY, hx, hy, hbase, hfast, hXV, hYV⟩ :=
-    HA f φ N Kε hS hNA t ht l hl k hk z z'
-  have hB := HB f φ N Kε hS hNB t ht l hl k hk z z'
-  have hlocal := HL f φ N Kε hS hNL t ht l hl k hk z z'
+    HA f φ N Kε ob hS hNA t ht l hl k hk z z'
+  have hB := HB f φ N Kε ob hS hNB t ht l hl k hk z z'
+  have hlocal := HL f φ N Kε ob hS hNL t ht l hl k hk z z'
   dsimp only
   refine ⟨hCA0.trans hCA, hcent.trans (by gcongr), ?_, hlocal.trans (by gcongr),
     ⟨X, Y, hX, hY, ?_, ?_, hbase.trans (by gcongr), ?_, hXV.trans (by gcongr),
@@ -191,7 +191,7 @@ theorem shortAvg_actual_shell_caps : CapShell fun N σ C e t l k z z' =>
   · intro h
     exact (hfast h).trans (by gcongr)
   · intro h
-    obtain ⟨hB', hx', hy'⟩ := HS f φ N Kε hS hNS t ht l hl k hk z z' h
+    obtain ⟨hB', hx', hy'⟩ := HS f φ N Kε ob hS hNS t ht l hl k hk z z' h
     exact ⟨hB'.trans (by gcongr), fun x hs => (hx' x hs).trans (by gcongr),
       fun v hs => (hy' v hs).trans (by gcongr)⟩
 

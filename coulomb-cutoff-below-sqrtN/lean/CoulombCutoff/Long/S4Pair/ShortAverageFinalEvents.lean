@@ -348,7 +348,7 @@ theorem shortAvg_events : ShortAvgEventsStatement := by
       (ENNReal.ofReal (Real.exp ((B - A) * p / 2)))) ≤
       ENNReal.ofReal (T * Real.exp ((B - A) * p / 2)) := by
     by_cases hΛpos : 0 < Λ
-    · have H := HM q.f q.φ N q.Kε q.sol q.Φ q.flow (shellCountLong β κ N + 1) (mLong β κ N) M Λ
+    · have H := HM q.f q.φ N q.Kε q.ob q.sol q.Φ q.flow (shellCountLong β κ N + 1) (mLong β κ N) M Λ
         (shortAvgFarCap β κ N Λ) A B (2 * Real.log N) hm hm1 hM0 hΛnn (hBcap hΛpos) hA0
         hK hmM (fun k => shellScaleLong β N k) hr
       refine le_trans (measure_mono ?_) H
@@ -430,7 +430,7 @@ theorem shortAvg_events : ShortAvgEventsStatement := by
         (lScale N ^ (1 / 10 : ℝ)) Ca (pLong β κ N)
         (q.Φ ((i : ℝ) * lScale N ^ (-(13 : ℝ))) Z₀)}
   have hOcc : initialLaw fin N Focc ≤ ENNReal.ofReal (CD * (N : ℝ) ^ (-D)) :=
-    HO q.f q.φ N q.Kε q.sol hNO q.Φ
+    HO q.f q.φ N q.Kε q.ob q.sol hNO q.Φ
   have hMesh : initialLaw fin N Fsp ≤ ENNReal.ofReal ((T + 1) * (N : ℝ) ^ (-D)) :=
     HMesh q.sol hNM q.flow
   have hFbd : initialLaw fin N (Focc ∪ Fsp) ≤ ENNReal.ofReal (CP * (N : ℝ) ^ (-D)) := by
@@ -453,7 +453,7 @@ theorem shortAvg_events : ShortAvgEventsStatement := by
   refine ⟨Focc ∪ Fsp, Etests ∪ Efar, hEt.1.union hFarMeas, hFbd, hbad, ?_⟩
   -- regularity almost everywhere (for the fixed `σ`, `q`, `N`)
   have hReg := HB' N hN1 σ q
-  have hSH := (Henv q.f q.φ N q.Kε q.sol).1
+  have hSH := (Henv q.f q.φ N q.Kε q.ob q.sol).1
   have hN3 : 3 ≤ N := by omega
   have hlogp : Real.log N ≤ pLong β κ N := HNlp N hNlp
   have hh : 0 < lScale N ^ (-(13 : ℝ)) := Real.rpow_pos_of_pos hlS _

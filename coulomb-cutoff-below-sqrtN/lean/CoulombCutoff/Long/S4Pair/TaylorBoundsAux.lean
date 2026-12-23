@@ -95,10 +95,10 @@ theorem taylor_pfts_one
       ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
       ∀ c₁ : ℝ, 0 < c₁ → ∃ c₂ : ℝ, 0 < c₂ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ CA₁ : ℝ,
       ∃ CA : ℝ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-      ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ∀ Z : Config N,
-        P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z →
-        R N c₂ Cb CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z) :
+        P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z →
+        R N c₂ Cb CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z) :
     PairFixedTimeShift fun N _ c₁ Cb _ _ CA e t Z => R N c₁ Cb CA e t Z := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
   obtain ⟨c₁, hc₁, HP⟩ := hP ω T β c C₀ κ χ W n fin ϕ Cg hD
@@ -108,14 +108,14 @@ theorem taylor_pfts_one
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CA₁, N₁, HP⟩ := HP A hA C₁ C₂ hC₁
   obtain ⟨CA, N₂, HR⟩ := HR Cb hCb CA₁
-  refine ⟨CA, max N₁ N₂, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨CA, max N₁ N₂, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN2 : N₂ ≤ N := (le_max_right _ _).trans hN
-  have h1 := HP f φ N Kε hS hN1 t ht
+  have h1 := HP f φ N Kε ob hS hN1 t ht
   unfold ParamExcLong at h1 ⊢
   refine le_trans (measure_mono ?_) h1
   rintro Z ⟨hO, hZ⟩
-  exact ⟨hO, fun hp => hZ (HR f φ N Kε hS hN2 t ht Z hp)⟩
+  exact ⟨hO, fun hp => hZ (HR f φ N Kε ob hS hN2 t ht Z hp)⟩
 
 /-- **Two estimates imply a third in the shell** (generic): as `taylor_paramExc_union`, the two
 estimates are used at parameter `A + 1`. -/
@@ -127,11 +127,11 @@ theorem taylor_pfts_two
       ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
       ∀ c₁ c₂ : ℝ, 0 < c₁ → 0 < c₂ → ∃ c₃ : ℝ, 0 < c₃ ∧ ∀ Cb : ℝ, 0 < Cb → ∀ CA₁ CA₂ : ℝ,
       ∃ CA : ℝ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-      ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T,
       ∀ Z : Config N,
-        P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z →
-        Q N c₂ Cb CA₂ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z →
-        R N c₃ Cb CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z) :
+        P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z →
+        Q N c₂ Cb CA₂ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z →
+        R N c₃ Cb CA ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z) :
     PairFixedTimeShift fun N _ c₁ Cb _ _ CA e t Z => R N c₁ Cb CA e t Z := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD
   obtain ⟨c₁, hc₁, HP⟩ := hP ω T β c C₀ κ χ W n fin ϕ Cg hD
@@ -144,15 +144,15 @@ theorem taylor_pfts_two
   obtain ⟨CA₁, N₁, HP⟩ := HP (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨CA₂, N₂, HQ⟩ := HQ (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨CA, N₃, HR⟩ := HR Cb hCb CA₁ CA₂
-  refine ⟨CA, max (max N₁ N₂) (max N₃ 1), fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨CA, max (max N₁ N₂) (max N₃ 1), fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN1, hN2⟩, hN3, hN4⟩ := hN
-  refine taylor_paramExc_union hD.β_mem hD.κ_mem.1 hN4 ?_ (HP f φ N Kε hS hN1 t ht)
-    (HQ f φ N Kε hS hN2 t ht)
+  refine taylor_paramExc_union hD.β_mem hD.κ_mem.1 hN4 ?_ (HP f φ N Kε ob hS hN1 t ht)
+    (HQ f φ N Kε ob hS hN2 t ht)
   rintro Z ⟨hO, hZ⟩
-  by_cases hp : P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z
-  · by_cases hq : Q N c₂ Cb CA₂ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ t Z
-    · exact absurd (HR f φ N Kε hS hN3 t ht Z hp hq) hZ
+  by_cases hp : P N c₁ Cb CA₁ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z
+  · by_cases hq : Q N c₂ Cb CA₂ ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ t Z
+    · exact absurd (HR f φ N Kε ob hS hN3 t ht Z hp hq) hZ
     · exact Or.inr ⟨hO, hq⟩
   · exact Or.inl ⟨hO, hp⟩
 
@@ -171,24 +171,24 @@ theorem PairEnv.bPair_rescale (e : PairEnv) {Cb : ℝ} (hCb : Cb ≠ 0) (Cb' : �
 theorem taylor_dom_rows {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin : Phase → ℝ} {ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg) :
     ∃ K : ℝ, 0 ≤ K ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-      ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+      ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
       ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ Cb : ℝ, 0 < Cb → ∀ (Zn : Config N) (i : Fin N),
-        ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).dRow N t Zn i‖ ≤
+        ‖(⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).dRow N t Zn i‖ ≤
             K / Cb *
-              (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Bi Cb N t Zn i ∧
+              (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Bi Cb N t Zn i ∧
         mLong β κ N * ‖∑ k ∈ Finset.univ.erase i,
-            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Aik N t
+            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Aik N t
               (Zn i) (Zn k)‖ ≤
           K / Cb *
-            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv).Bi Cb N t Zn i := by
+            (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ : PairEnv).Bi Cb N t Zn i := by
   have hLD : LongData ω T β c κ W n fin ϕ Cg :=
     ⟨hD.ω_mem, hD.T_pos, hD.β_mem, hD.c_pos, hD.κ_mem, hD.datum, hD.mollifier, hD.moll_const⟩
   obtain ⟨Cb₀, N₁, H⟩ := shift_domination ω T β c κ W n fin ϕ Cg hLD χ hD.profile C₀
-  refine ⟨|Cb₀|, abs_nonneg _, max N₁ 1, fun f φ N Kε hS hN t ht Cb hCb Zn i => ?_⟩
+  refine ⟨|Cb₀|, abs_nonneg _, max N₁ 1, fun f φ N Kε ob hS hN t ht Cb hCb Zn i => ?_⟩
   have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
   have hN2 : 1 ≤ N := (le_max_right _ _).trans hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hm := mLong_pos' β κ hN2
   have hpair : ∀ z z' : Phase,
       ‖e.dik N t z z'‖ + mLong β κ N * ‖e.Aik N t z z'‖ ≤ |Cb₀| / Cb * e.Bik Cb N t z z' := by
@@ -287,14 +287,14 @@ theorem rstar_row_le : RstarRowStatement := by
   obtain ⟨CA₁, N₁, HE⟩ := HE (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨c₀, -, HR⟩ := rowsB_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
   obtain ⟨Cσ, N₂, HR⟩ := HR cL hcL (A + 1) (by linarith)
-  refine ⟨|CA₁| * (2 * (1 + |Cσ|)), max (max N₁ N₂) 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨|CA₁| * (2 * (1 + |Cσ|)), max (max N₁ N₂) 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN1, hN2⟩, hN3⟩ := hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
   have hRB := HR f φ hLS N hN2 t ht
   unfold ParamExceptionalAt at hRB
-  refine taylor_paramExc_union hD.β_mem hD.κ_mem.1 hN3 ?_ (HE f φ N Kε hS hN1 t ht) hRB
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  refine taylor_paramExc_union hD.β_mem hD.κ_mem.1 hN3 ?_ (HE f φ N Kε ob hS hN1 t ht) hRB
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_cases hrow : ∀ i, e.Bi Cb N t Z i ≤ Cσ * lScale N ^ cL * (mLong β κ N * M1Long β N)
   · left
@@ -423,11 +423,11 @@ theorem ei_split_bound : EiSplitStatement := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ c₂ _ _
   obtain ⟨K, hK0, Nd, Hd⟩ := taylor_dom_rows hD
   refine ⟨1, one_pos, fun Cb hCb CA₁ CA₂ => ?_⟩
-  refine ⟨|CA₁| + 1 + K / Cb + |CA₂|, max Nd 2, fun f φ N Kε hS hN t ht Zn hP hQ ev hev i => ?_⟩
+  refine ⟨|CA₁| + 1 + K / Cb + |CA₂|, max Nd 2, fun f φ N Kε ob hS hN t ht Zn hP hQ ev hev i => ?_⟩
   have hNd : Nd ≤ N := (le_max_left _ _).trans hN
   have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
   have hN1 : 1 ≤ N := by omega
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hm := mLong_pos' β κ hN1
   have hr0 : 0 ≤ rTaylor N := Real.rpow_nonneg (lScale_pos' hN1).le _
   have hmid0 : 0 ≤ e.midRow N Zn i := by
@@ -437,7 +437,7 @@ theorem ei_split_bound : EiSplitStatement := by
     show 0 ≤ ∑ k ∈ Finset.univ.erase i, e.Bik Cb N t (Zn i) (Zn k)
     exact Finset.sum_nonneg fun k _ => PairEnv.Bik_nonneg e hCb.le (N := N) hm.le t _ _
   have hBm0 : 0 ≤ e.Bi Cb N t Zn i / mLong β κ N := div_nonneg hB0 hm.le
-  obtain ⟨-, hA⟩ := Hd f φ N Kε hS hNd t ht Cb hCb Zn i
+  obtain ⟨-, hA⟩ := Hd f φ N Kε ob hS hNd t ht Cb hCb Zn i
   have hA' : ‖∑ k ∈ Finset.univ.erase i, e.Aik N t (Zn i) (Zn k)‖ ≤
       K / Cb * (e.Bi Cb N t Zn i / mLong β κ N) := by
     rw [mul_div_assoc', le_div_iff₀ hm]; linarith
@@ -596,7 +596,7 @@ theorem bi_sq_core : BiSqCoreStatement := by
   have hkr0 : 0 ≤ kr := le_max_right _ _
   set Kbig : ℝ := 4 * Real.exp 1 * (k1 ^ 2 + k3) + 18 * (A + 3) * kr ^ 2 + 2 with hKbig
   obtain ⟨Nq, hNq⟩ := eventually_le_lScale_rpow Kbig hc₀0
-  refine ⟨18, max (max (max N1 N3) (max Nr Nq)) 2, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨18, max (max (max N1 N3) (max Nr Nq)) 2, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hN1, hN3⟩, ⟨hNr, hNq'⟩⟩, hN2⟩ := hN
   have hN1' : 1 ≤ N := by omega
@@ -722,7 +722,7 @@ theorem bi_sq_core : BiSqCoreStatement := by
   refine le_trans (measure_mono ?_) ((measure_union_le _ _).trans
     ((add_le_add hrN Ev).trans ?_))
   · rintro Z ⟨hocc, hnot⟩
-    set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
     by_cases hrows : ∀ i, cx.bRowEnl Cb ε m t Z i ≤ Kr * L ^ c₀ * (m * M₁)
     · right
       have hRZ : ∀ a, ∑ b ∈ Finset.univ.erase a, LB (Z a) (Z b) ≤ R := fun a =>
@@ -815,7 +815,7 @@ theorem bi_sq_div_small : BiSqDivStatement := by
       ∑ i, e.Bi Cb N t Zn i ^ 2 / mLong e.β e.κ N ≤ CA * lScale N ^ (-c₁) * pLong e.β e.κ N)
     bi_sq_core ?_
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ _
-  refine ⟨1 / 4, by norm_num, fun Cb _ CA₁ => ⟨2 * |CA₁|, 1, fun f φ N Kε _ hN t _ Z hP => ?_⟩⟩
+  refine ⟨1 / 4, by norm_num, fun Cb _ CA₁ => ⟨2 * |CA₁|, 1, fun f φ N Kε ob _ hN t _ Z hP => ?_⟩⟩
   have hL1 : 1 ≤ lScale N := lScale_one_le hN
   have ha1 : 1 ≤ aExp β κ := by
     have := (aZero_bounds hD.β_mem).1; unfold aExp; linarith [hD.κ_mem.1]
@@ -919,8 +919,8 @@ theorem bi_sum_far_small : BiSumFarStatement := by
     bi_sq_core ?_
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ _
   refine ⟨1 / 8, by norm_num, fun Cb _ CA₁ =>
-    ⟨2 * |CA₁| + 1, 1, fun f φ N Kε _ hN t _ Z hP => ?_⟩⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    ⟨2 * |CA₁| + 1, 1, fun f φ N Kε ob _ hN t _ Z hP => ?_⟩⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hL1 : 1 ≤ lScale N := lScale_one_le hN
   have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
     unfold lScale
@@ -1049,8 +1049,8 @@ theorem bi_mid_small : BiMidStatement := by
     bi_sq_core mid_sq_rows ?_
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ c₂ _ _
   refine ⟨1 / 8, by norm_num, fun Cb _ CA₁ CA₂ =>
-    ⟨2 * (|CA₁| * |CA₂|) + 1, 1, fun f φ N Kε _ hN t _ Z hP hQ => ?_⟩⟩
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    ⟨2 * (|CA₁| * |CA₂|) + 1, 1, fun f φ N Kε ob _ hN t _ Z hP hQ => ?_⟩⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hL1 : 1 ≤ lScale N := lScale_one_le hN
   have hNL : (N : ℝ) = lScale N ^ (42 : ℝ) := by
     unfold lScale
@@ -1087,7 +1087,7 @@ theorem bi_majorant_small : BiMajorantStatement := by
       bi_sum_far_small bi_sq_div_small ?_
     intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ c₂ hc₁ hc₂
     refine ⟨min c₁ c₂, lt_min hc₁ hc₂, fun Cb hCb CA₁ CA₂ => ⟨|CA₁| + |CA₂|, 1,
-      fun f φ N Kε hS hN t ht Zn hP hQ => ?_⟩⟩
+      fun f φ N Kε ob hS hN t ht Zn hP hQ => ?_⟩⟩
     exact taylor_add_small (lScale_one_le hN) (Real.rpow_nonneg (lScale_pos' hN).le _) hP hQ
   refine taylor_pfts_two
     (P := fun N c₁ Cb CA (e : PairEnv) t Zn =>
@@ -1102,7 +1102,7 @@ theorem bi_majorant_small : BiMajorantStatement := by
     h12 bi_mid_small ?_
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD c₁ c₂ hc₁ hc₂
   refine ⟨min c₁ c₂, lt_min hc₁ hc₂, fun Cb hCb CA₁ CA₂ => ⟨|CA₁| + |CA₂|, 1,
-    fun f φ N Kε hS hN t ht Zn hP hQ => ?_⟩⟩
+    fun f φ N Kε ob hS hN t ht Zn hP hQ => ?_⟩⟩
   have := taylor_add_small (lScale_one_le hN) (Real.rpow_nonneg (lScale_pos' hN).le _) hP hQ
   refine le_trans (le_of_eq ?_) this
   rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -1122,7 +1122,7 @@ theorem bi_sq_small : BiSqStatement := by
   refine ⟨1, one_pos, fun Cb hCb σ hσ => ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩⟩
   obtain ⟨c₀, -, HQ⟩ := quadrows_bound ω T β c κ W n fin ϕ Cg hLD χ hD.profile Cb hCb C₁ C₂ hC₁
   obtain ⟨N₀, HQ⟩ := HQ A hA
-  refine ⟨9, max N₀ 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨9, max N₀ 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN0 : N₀ ≤ N := (le_max_left _ _).trans hN
   have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
   have hLS : LongSolution ω T β c fin f φ := ⟨hS.sol, hS.init, hS.disp, hS.char⟩
@@ -1133,7 +1133,7 @@ theorem bi_sq_small : BiSqStatement := by
   rintro Z ⟨hO, hZ⟩
   refine ⟨hO, fun hqq => hZ ?_⟩
   have hq := hqq.2
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hm := mLong_pos' β κ hN1
   have hε := cutoffScale_pos' β hN1
   have hεm : cutoffScale β N ≤ 16 * mLong β κ N := by

@@ -525,7 +525,7 @@ theorem yfar_rows_core : PairFixedTimeShift fun N _ _ _ _ _ CA e t Zn =>
   set Cf : ℝ := Real.sqrt 3 * (Real.sqrt (2 * V₀ * (A + 3)) + 2 / 3 * (1 + M₀) * (A + 3))
     with hCf
   refine ⟨Cf + 2 * |Cbias| + R * (1 + C₀') * (8 * Real.pi), max N₁ 2,
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1' : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hN2 : 2 ≤ N := hS.two_le
   have hN1 : 1 ≤ N := by omega
@@ -537,7 +537,7 @@ theorem yfar_rows_core : PairFixedTimeShift fun N _ _ _ _ _ CA e t Zn =>
   have hGR := (hset f φ hLS N hN2 t ht).1
   have hprob : IsProbabilityMeasure (vlasovMeasure g t) := hGR.isProbabilityMeasure
   have hgm : Measurable (g t) := hGR.continuous_g.measurable
-  have hRt := hR f φ N Kε hS t ht
+  have hRt := hR f φ N Kε ob hS t ht
   obtain ⟨hr0, hr1, hp1, hpr3, -, hεm, hmr, hNr'⟩ := trows_scales hD.β_mem hD.κ_mem hN1
   set r := lScale N ^ (-10 : ℝ) with hr
   set p := pLong β κ N with hp
@@ -762,7 +762,7 @@ theorem mid_rows_core : PairFixedTimeShift fun N _ _ _ _ _ CA e _ Zn =>
   have hK10 : 0 ≤ K1 := by positivity
   set Kbig : ℝ := 2 * Real.exp 1 * K1 + 18 * (A + 3) * Rrow ^ 2 + 1 with hKbig
   obtain ⟨Nq, hNq⟩ := eventually_le_lScale_rpow Kbig hc₀0
-  refine ⟨2, max (max N₁ Nq) 2, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨2, max (max N₁ Nq) 2, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN1', hNq'⟩, -⟩ := hN
   have hN2 : 2 ≤ N := hS.two_le
@@ -775,7 +775,7 @@ theorem mid_rows_core : PairFixedTimeShift fun N _ _ _ _ _ CA e _ Zn =>
   have hGR := (hset f φ hLS N hN2 t ht).1
   have hprob : IsProbabilityMeasure (vlasovMeasure g t) := hGR.isProbabilityMeasure
   have hgm : Measurable (g t) := hGR.continuous_g.measurable
-  have hRt := hR f φ N Kε hS t ht
+  have hRt := hR f φ N Kε ob hS t ht
   obtain ⟨hr0, hr1, hp1, -, hpr2, hεm, hmr, -⟩ := trows_scales hD.β_mem hD.κ_mem hN1
   have hpm : pLong β κ N ≤ N * mLong β κ N ^ 2 := yrows_p_le hD.β_mem hD.κ_mem hN1
   have hKq := hNq N hNq'

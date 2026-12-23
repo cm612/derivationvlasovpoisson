@@ -82,7 +82,7 @@ theorem fluct_PB_centred : FluctPairDet fun N _ _ e b t =>
   obtain ⟨L, K, -, -, Cs, henv⟩ := capEnv_facts hD
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   refine ⟨0, N₄, fun f φ N Kε hS hN b hb hbC t ht => ?_⟩
-  obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε hS
+  obtain ⟨hsh, -, -, -, -, hprob, hsc, hdiff, -⟩ := henv f φ N Kε .score hS.toObs
   have hN1 : 1 ≤ N := le_trans (by norm_num) hS.two_le
   have hτ := capAux_tauLong_pos β κ hN1
   have hτ1 : tauLong β κ N < 1 := lt_of_le_of_lt (hN₄ N hN) (by norm_num)
@@ -102,7 +102,7 @@ theorem fluct_PB_centred : FluctPairDet fun N _ _ e b t =>
   obtain ⟨hQc, hQb⟩ := pairtotal_kernelCut_facts (r := tauLong β κ N) hD.profile hD.ω_mem hε
     hS.kernel
   have H := fun z => fluct_prim_centred
-    (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ : PairEnv) b hsh
+    (⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ : PairEnv) b hsh
     (initialReference ϕ Cg W fin N) (fun _ _ => rfl) N hτ htI htl
     (fun s hs => hprob _ (htl s hs)) (Λ := Λ₀)
     (fun s hs => ⟨(continuous_vGrad_of_contDiff_two (hbC.contDiff _ (htl s hs))).measurable,
@@ -124,7 +124,7 @@ theorem fluct_PB_struct : FluctPairDet fun N _ _ e b t =>
   refine ⟨0, max N₁ N₄, ?_⟩
   intro f φ N Kε hS hN b hb hbC t ht
   obtain ⟨hcP, hcB⟩ := h₁ f φ N Kε hS ((le_max_left _ _).trans hN) b hb hbC t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   have hN1 : 1 ≤ N := by have := hS.two_le; omega
   have hτ0 : 0 ≤ tauLong β κ N := (capAux_tauLong_pos β κ hN1).le
   have hτ1 : tauLong β κ N < 1 := by linarith [hN₄ N ((le_max_right _ _).trans hN)]
@@ -157,7 +157,7 @@ theorem fluct_PB_sup_aux : FluctPairDet fun N σ C e b t => 0 ≤ C ∧
   refine ⟨by positivity, fun l hl z z' => ?_⟩
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   obtain ⟨hP, hB, hks⟩ := hsh l hl z z'
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   have hε := capAux_cutoffScale_pos β hN1
   have hLσ := capAux_lScale_rpow_nonneg N σ
@@ -272,8 +272,8 @@ theorem fluct_PB_rows : FluctPairDet fun N σ C e b t => 0 ≤ C ∧
   intro f φ N Kε hS hN b hb hbC t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN₃, hN1⟩ := hN
-  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   set τ := tauLong β κ N with hτdef
   set μ := e.mu t with hμ
   have : IsProbabilityMeasure μ := hprobE t ⟨by linarith [ht.1], by linarith [ht.2]⟩
@@ -403,13 +403,13 @@ theorem fluct_pairtotal_data_PB : FluctPairTotalDataPBStatement := by
   intro f φ N Kε hS hN b hb hbC t ht
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN₁, hN₂⟩, hN₃, hN1⟩ := hN
-  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, hprobE, -⟩ := henv f φ N Kε .score hS.toObs
   have : IsProbabilityMeasure (vlasovMeasure (referenceDensity ϕ Cg W fin φ N) t) :=
     hprobE t ⟨by linarith [ht.1], by linarith [ht.2]⟩
   obtain ⟨⟨hmP, hsP, hcP⟩, ⟨hmB, hsB, hcB⟩⟩ := h₁ f φ N Kε hS hN₁ b hb hbC t ht
   obtain ⟨hC₂, hsup⟩ := h₂ f φ N Kε hS hN₂ b hb hbC t ht
   obtain ⟨hC₃, r1, r2, r3, r4, r5, r6⟩ := h₃ f φ N Kε hS hN₃ b hb hbC t ht
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   set τ := tauLong β κ N with hτdef
   set ε := cutoffScale β N with hεdef
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1

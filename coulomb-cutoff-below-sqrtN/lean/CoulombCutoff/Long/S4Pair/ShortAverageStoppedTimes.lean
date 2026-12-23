@@ -24,8 +24,8 @@ No selection or measurability of the stopping time itself is required. -/
 theorem shortAvg_stopped_times_transfer {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ)
     (hΦm : Measurable (fun q : ℝ × Config N => Φ q.1 q.2))
     (hlogm : Measurable (fun q : ℝ × Config N =>
@@ -82,8 +82,8 @@ density already provided by the long-paper datum. -/
 theorem shortAvg_stopped_times_transfer_of_datum {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ)
     {A B : ℝ} {E : Set (ℝ × Config N)} (hE : MeasurableSet E)
     (hrare : ∀ t ∈ Icc (0 : ℝ) T,
@@ -95,7 +95,7 @@ theorem shortAvg_stopped_times_transfer_of_datum {ω T β c C₀ κ : ℝ} {χ :
         B*pLong β κ N) ∧ ENNReal.ofReal a <
       volume {t | t ∈ Icc (0 : ℝ) ts ∧ (t,Φ t Z₀) ∈ E}} ≤ ENNReal.ofReal (T*a) := by
   obtain ⟨_, _, _, _, _, henv⟩ := capEnv_facts hP
-  obtain ⟨-, -, -, -, -, -, -, -, hg⟩ := henv f φ N Kε hS
+  obtain ⟨-, -, -, -, -, -, -, -, hg⟩ := henv f φ N Kε ob hS
   have hc := continuous_particleFlow_of_isCutoffKernel hS.kernel hΦ
   have hm := measurable_logRatio_prod hc hg.measurable hP.datum.measurable_fin
   exact shortAvg_stopped_times_transfer hP hS hΦ hc.measurable hm hE hrare
@@ -349,8 +349,8 @@ The possibly nonmeasurable good-image witnesses occur only in the slice estimate
 theorem shortAvg_stopped_shifted_tests {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ}
     (hP : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) {Φ : ℝ → Config N → Config N}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) {Φ : ℝ → Config N → Config N}
     (hΦ : IsParticleFlow Kε Φ)
     (tl : ℝ → Config N → Config N) (htl : Measurable (fun q : ℝ × Config N => (q.1,tl q.1 q.2)))
     {A B : ℝ} {O : Set (Config N)} {R S : Set (ℝ × Config N)}

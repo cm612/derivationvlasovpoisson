@@ -22,7 +22,7 @@ def FluctPairDet (est : (N : ℕ) → ℝ → ℝ → PairEnv → (ℝ → Phase
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
     ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b → ∀ t ∈ Set.Icc (0 : ℝ) T,
-      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ b t
+      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ b t
 
 /-- Shell version of the uniform deterministic estimates. -/
 def FluctCapShell (est : (N : ℕ) → ℝ → ℝ → PairEnv → (ℝ → Phase → ℝ) → ℝ → ℝ → ℕ → Phase → Phase → Prop) : Prop :=
@@ -34,7 +34,7 @@ def FluctCapShell (est : (N : ℕ) → ℝ → ℝ → PairEnv → (ℝ → Phas
     ∀ b : ℝ → Phase → ℝ, IsAdjointEquation ω f T b → AdjointC2b T Λ b →
     ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ l : ℝ, (l = mLong β κ N ∨ l = tauLong β κ N) →
     ∀ k : ℕ, k ≤ shellCountLong β κ N → ∀ z z' : Phase,
-      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ b t l k z z'
+      est N σ C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ b t l k z z'
 noncomputable def fluctPrimP (e : PairEnv) (b : ℝ → Phase → ℝ) (N : ℕ) (l t : ℝ) :=
   (fluctCtx e b).primPQ (e.Ktau N) N l t
 
@@ -60,8 +60,8 @@ theorem fluct_rowgS_linear : FluctPairDet fun N _ _ e b t =>
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   refine ⟨0, max N₄ 2, ?_⟩
   intro f φ N Kε hS hN b hb hbC t ht l hl z z'
-  obtain ⟨hsh, -, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hsh, -, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hl1 : l < 1 := by linarith [hN₄ N ((le_max_left _ _).trans hN)]
@@ -144,8 +144,8 @@ theorem fluct_rowgS_visit : FluctCapShell fun N σ C e b t l k z z' =>
   obtain ⟨L, K, hL0, hK0, Cs, henv⟩ := capEnv_facts hD
   refine ⟨4 * |Λ₀| * (4 * (|C₀| + 1)), 2, ?_⟩
   intro f φ N Kε hS hN b hb hbC t ht l hl k hk z z'
-  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -248,8 +248,8 @@ theorem fluct_rowgS_lip : FluctCapShell fun N σ C e b t l k z z' =>
   refine ⟨|Λ₀| * (2 * (4 * (|C₀| + 1)) + 4 * LQ + 2 * Cp * (4 * (|C₀| + 1))),
     max N₄ 2, ?_⟩
   intro f φ N Kε hS hN b hb hbC t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε .score hS.toObs
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl

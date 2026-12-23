@@ -418,15 +418,15 @@ continuous, on `(-1, T+1) × ℝ⁶` (`referenceDensity_bounds`), `φ` is jointl
 (`continuousOn_of_dominated`, twice for the double integral) concludes.  Risk M. -/
 theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {t : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {t : ℝ}
     (ht : t ∈ Icc (-1 : ℝ) (T + 1)) (z z' : Phase) :
     ContinuousOn (fun u => e.ctx.Ukernel (e.Ktau N) u (e.φ u t z) (e.φ u t z'))
       (Ioo (-1 : ℝ) (T + 1)) := by
   subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   have hω' : ω = 1 ∨ ω = -1 := by
     have := hD.ω_mem
     simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using this
@@ -434,7 +434,9 @@ theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ �
   have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
-  obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, -, hψb, hψd, -⟩ := hEnv f φ N Kε ob hS
   -- `μ_u` is the push-forward of `μ_t` by `φ_{u,t}`
   have htr : ∀ s r z, g s (φ s r z) = g r z := fun s r z => by
     show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
@@ -498,10 +500,9 @@ theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ �
           rw [one_mul, hBK]
           exact h1.trans (mul_le_mul_of_nonneg_left hx (by positivity))
   -- the score is bounded on `[-1, T+1]`
-  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖score g s z‖ ≤ Cσ 1 * (N : ℝ) ^ (1 : ℝ) :=
-    fun s hs z => by
-      obtain ⟨-, -, -, -, -, -, -, hscore, -⟩ := hbt s hs
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos z)
+  have hB : ∀ s ∈ Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ψ s z‖ ≤ Cs 1 * (N : ℝ) ^ (1 : ℝ) :=
+    fun s hs z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hψb 1 one_pos s hs z)
   have hφc := IsVlasovCharacteristic.continuous hω' hS.sol hS.char
   -- continuity at each point: clamp the time to a compact subinterval
   intro u₀ hu₀
@@ -518,18 +519,18 @@ theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ �
   have hcl_eq : ∀ s ∈ Icc a b, cl s = s := fun s hs => by
     simp only [hcl]
     rw [min_eq_right hs.2, max_eq_right hs.1]
-  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (score g (cl s)) (e.Ktau N) x y with hh
+  set h : ℝ → Phase → Phase → ℝ := fun s x y => hQ (e.ψ (cl s)) (e.Ktau N) x y with hh
   set ζ : ℝ → Phase → Phase := fun s w => φ (cl s) t w with hζ
-  have hψc : Continuous fun p : ℝ × Phase => score g (cl p.1) p.2 := by
+  have hψc : Continuous fun p : ℝ × Phase => e.ψ (cl p.1) p.2 := by
     refine continuous_iff_continuousAt.2 fun p => ?_
     have h1 := (hψd (cl p.1) (hclm p.1) p.2).continuousAt
     exact h1.comp (f := fun p : ℝ × Phase => ((cl p.1, p.2) : ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk continuous_snd).continuousAt
   have hc : Continuous fun p : ℝ × Phase × Phase => h p.1 p.2.1 p.2.2 := by
     simp only [hh, hQ]
-    have h1 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.1 :=
+    have h1 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.1 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.1) : ℝ × Phase)) (by fun_prop)
-    have h2 : Continuous fun p : ℝ × Phase × Phase => score g (cl p.1) p.2.2 :=
+    have h2 : Continuous fun p : ℝ × Phase × Phase => e.ψ (cl p.1) p.2.2 :=
       hψc.comp (f := fun p : ℝ × Phase × Phase => ((p.1, p.2.2) : ℝ × Phase)) (by fun_prop)
     exact (h1.sub h2).inner (hτc.comp ((continuous_fst.comp (continuous_fst.comp
       continuous_snd)).sub (continuous_fst.comp (continuous_snd.comp continuous_snd))))
@@ -537,7 +538,7 @@ theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ �
     hφc.comp (f := fun p : ℝ × Phase => ((cl p.1, t, p.2) : ℝ × ℝ × Phase))
       ((hclc.comp continuous_fst).prodMk (continuous_const.prodMk continuous_snd))
   have hhb : ∀ s x y, |h s x y| ≤
-      (Cσ 1 * (N : ℝ) ^ (1 : ℝ) + Cσ 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
+      (Cs 1 * (N : ℝ) ^ (1 : ℝ) + Cs 1 * (N : ℝ) ^ (1 : ℝ)) * BK :=
     fun s x y => abs_hQ_le _ _ (hB (cl s) (Ioo_subset_Icc_self (hclm s))) hτb x y
   have hWc := Wabs_continuous (vlasovMeasure g t) h ζ hc hζc hhb
   have hζz : ∀ y : Phase, Continuous fun u => ζ u y := fun y =>
@@ -551,40 +552,40 @@ theorem PairEnv.continuousOn_Ukernel_char {ω T β c C₀ κ : ℝ} {χ : ℝ �
     intro u hu
     have hcu : cl u = u := hcl_eq u hu
     have huI : u ∈ Ioo (-1 : ℝ) (T + 1) := hcu ▸ hclm u
-    have hψu : Continuous (score g u) := continuous_iff_continuousAt.2 fun w =>
+    have hψu : Continuous (e.ψ u) := continuous_iff_continuousAt.2 fun w =>
       (hψd u huI w).continuousAt.comp (f := fun w : Phase => ((u, w) : ℝ × Phase))
         (continuous_const.prodMk continuous_id).continuousAt
     have hpc : Continuous (φ u t) :=
       hφc.comp (f := fun w : Phase => ((u, t, w) : ℝ × ℝ × Phase))
         (continuous_const.prodMk (continuous_const.prodMk continuous_id))
-    have hcontr : Continuous fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 := by
+    have hcontr : Continuous fun p : Phase × Phase => hQ (e.ψ u) (e.Ktau N) p.1 p.2 := by
       unfold hQ
       exact ((hψu.comp continuous_fst).sub (hψu.comp continuous_snd)).inner
         (hτc.comp ((continuous_fst.comp continuous_fst).sub (continuous_fst.comp continuous_snd)))
-    have hm : Measurable fun p : Phase × Phase => hQ (score g u) (e.Ktau N) p.1 p.2 :=
+    have hm : Measurable fun p : Phase × Phase => hQ (e.ψ u) (e.Ktau N) p.1 p.2 :=
       hcontr.measurable
     show Wabs (vlasovMeasure g t) h ζ u (ζ u z) (ζ u z') =
-      UQ (vlasovMeasure g u) (score g u) (e.Ktau N) (φ u t z) (φ u t z')
+      UQ (vlasovMeasure g u) (e.ψ u) (e.Ktau N) (φ u t z) (φ u t z')
     unfold UQ projFirst projSecond Wabs
     simp only [hh, hζ, hcu]
     rw [← hmap u]
     have e1 : ∀ F : Phase → ℝ, AEStronglyMeasurable F ((vlasovMeasure g t).map (φ u t)) →
         ∫ w, F w ∂((vlasovMeasure g t).map (φ u t)) = ∫ w, F (φ u t w) ∂(vlasovMeasure g t) :=
       fun F hF => integral_map hpc.aemeasurable hF
-    have m1 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) w (φ u t z'))
+    have m1 : AEStronglyMeasurable (fun w => hQ (e.ψ u) (e.Ktau N) w (φ u t z'))
         ((vlasovMeasure g t).map (φ u t)) :=
       (hcontr.comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
-    have m2 : AEStronglyMeasurable (fun w => hQ (score g u) (e.Ktau N) (φ u t z) w)
+    have m2 : AEStronglyMeasurable (fun w => hQ (e.ψ u) (e.Ktau N) (φ u t z) w)
         ((vlasovMeasure g t).map (φ u t)) :=
       (hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
-    have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (score g u) (e.Ktau N) w w'
+    have m3 : AEStronglyMeasurable (fun w => ∫ w', hQ (e.ψ u) (e.Ktau N) w w'
         ∂((vlasovMeasure g t).map (φ u t))) ((vlasovMeasure g t).map (φ u t)) := by
       have := hm.stronglyMeasurable.integral_prod_right' (ν := (vlasovMeasure g t).map (φ u t))
       exact this.aestronglyMeasurable
-    have e4 : ∀ w, ∫ w', hQ (score g u) (e.Ktau N) (φ u t w) w'
+    have e4 : ∀ w, ∫ w', hQ (e.ψ u) (e.Ktau N) (φ u t w) w'
         ∂((vlasovMeasure g t).map (φ u t)) =
-        ∫ w', hQ (score g u) (e.Ktau N) (φ u t w) (φ u t w') ∂(vlasovMeasure g t) := fun w =>
-      e1 (fun w' => hQ (score g u) (e.Ktau N) (φ u t w) w')
+        ∫ w', hQ (e.ψ u) (e.Ktau N) (φ u t w) (φ u t w') ∂(vlasovMeasure g t) := fun w =>
+      e1 (fun w' => hQ (e.ψ u) (e.Ktau N) (φ u t w) w')
         ((hcontr.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
     rw [e1 _ m1, e1 _ m2, e1 _ m3]
     simp only [e4]
@@ -609,18 +610,18 @@ the continuity of `u ↦ U^{K^τ}_u` along characteristics on `(-1, T+1) ⊇ (t 
 `continuousOn_Ukernel_char`, `l ≤ 1`) gives `DP0Expand` (`hasDerivAt_P0_DP0Expand`). -/
 theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {Cb cc c₁ : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {Cb cc c₁ : ℝ}
     {tl : ℝ → Config N → Config N} (htl : e.IsShiftMap Cb cc c₁ T N tl)
     {Ψ : ℝ → Config N → Config N} (hΨ : IsParticleFlow Kε Ψ) {M₀ t : ℝ} {Z : Config N}
     (hreg : (t, Z) ∈ e.regSet Cb cc N T M₀ tl Ψ) (hnear : e.CutoffNear Cb cc N Ψ t Z) :
     e.ResidualEq N t (tl t Z) (fun i => e.eVelPath (shiftPath Ψ tl t Z) t i) ∧
-    longRcal ω f e.g Kε t Z - flowDerivCap Kε (e.Pfull N tl) M₀ t Z =
+    e.Rcal t Z - flowDerivCap Kε (e.Pfull N tl) M₀ t Z =
       e.taylorRHS t (tl t Z) (e.dRow N t (tl t Z)) (fun i => e.eVelPath (shiftPath Ψ tl t Z) t i) -
         e.DP0Expand N t (tl t Z) (fun i => e.eVelPath (shiftPath Ψ tl t Z) t i) := by
   subst he
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   -- basic facts
   have hω' : ω = 1 ∨ ω = -1 := by
     have := hD.ω_mem
@@ -628,9 +629,7 @@ theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ →
   have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
   have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
   obtain ⟨hgrp, -, -, -⟩ := hΨ.long_facts hε hS.kernel
-  obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
-    hD.moll_const
-  obtain ⟨hgC1, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
+  have hO := PairEnv.obsCalc_of hD hS e he
   obtain ⟨ht, hPd, hPb, hZtd, hX⟩ := hreg
   have hExtra := hX hnear
   simp only at ht hPd hPb hZtd
@@ -654,19 +653,9 @@ theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ →
   have hres : e.ResidualEq N t (Zt t) ev :=
     ei_decomposition e N hS.two_le hS.sol hS.char hD.profile C₀ hS.kernel Ψ hΨ Z₀ Zt t hnearZ
       hZtd (fun i k hik => by rw [hZtt]; exact hExtra.2.2 i k hik)
-  -- `g > 0` and `g_s ∘ φ_{s,t} = g_t`
-  have hT0 : (0 : ℝ) ∈ Icc (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith [hD.T_pos]⟩
-  have hpos : ∀ s z, 0 < e.g s z := fun s z => by
-    have h0 := (hbt 0 hT0).2.1 (φ 0 s z)
-    rw [referenceDensity, hS.char.self] at h0
-    exact h0
-  have htr : ∀ s r z, e.g s (e.φ s r z) = e.g r z := fun s r z => by
-    show initialReference ϕ Cg W fin N (φ 0 s (φ s r z)) = initialReference ϕ Cg W fin N (φ 0 r z)
-    rw [IsVlasovCharacteristic.comp hω' hS.sol hS.char 0 s r z]
   -- the derivative of the `T_1` term (B.4.11)
-  have hT1 := taylor_identity e N hS.sol hS.char hgC1 hpos htr Ψ hΨ Z₀ Zt t
-    (hnearZ.mono fun s hs i => (hs i).1) hZtd
-    (fun i => hψd t ⟨by linarith [ht.1], by linarith [ht.2]⟩ _)
+  have hT1 := taylor_identity e N hO Ψ hΨ Z₀ Zt t
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩ (hnearZ.mono fun s hs i => (hs i).1) hZtd
   have hdv : (fun i => (Zt t i).2 - (Ψ t Z₀ i).2) = e.dRow N t (Zt t) := by
     funext i
     rw [(hnearZ.self_of_nhds i).2]
@@ -712,7 +701,7 @@ theorem PairEnv.rcal_sub_flowDerivCap_eq {ω T β c C₀ κ : ℝ} {χ : ℝ →
   -- hence the derivative of `P_0` along the path
   have hP0a : HasDerivAt (fun s => e.P0 N s (Zt s))
       (fderiv ℝ (fun q : ℝ × Config N => e.Pfull N tl q.1 q.2) (t, Z) (1, particleField Kε Z) +
-        (e.taylorRHS t (Zt t) (e.dRow N t (Zt t)) ev - longRcal e.ω e.f e.g e.Kε t Z)) t := by
+        (e.taylorRHS t (Zt t) (e.dRow N t (Zt t)) ev - e.Rcal t Z)) t := by
     refine (hPf.add hT1).congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)
     simp only [Pi.add_apply, Function.comp_apply, PairEnv.Pfull, hZtΨ s]
     ring
@@ -794,41 +783,31 @@ theorem IsCutoffKernel.norm_le_fixedCore {ω ε C₀ : ℝ} {Kε : Pos → Pos}
 (`referenceDensity_bounds`), `K^τ` and `K_ε - K^τ` continuous and bounded (`|K_ε| ≤ C ε⁻²`). -/
 theorem PairEnv.pairwiseSum_UEps_split {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ} {n : ℝ}
     {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {t : ℝ}
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) T) (Zn : Config N) :
     pairwiseSum (e.UEps t) Zn =
       pairwiseSum (e.ctx.Ukernel (e.Ktau N) t) Zn + pairwiseSum (e.UDiff N t) Zn := by
-  subst he
-  obtain ⟨C, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
-    hD.moll_const
-  obtain ⟨-, hdiff, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
   have htI : t ∈ Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have htO : t ∈ Ioo (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  obtain ⟨-, hpos, hint1, -, -, -, -, hscore, -⟩ := hbt t htI
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, hprobI, hscore, -, -⟩ := hEnv f φ N Kε ob hS
+  have hO := PairEnv.obsCalc_of hD hS e he
+  subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  -- `μ_t` is a probability measure
-  have hint : Integrable (g t) volume := by
-    by_contra hni
-    rw [integral_undef hni] at hint1
-    exact zero_ne_one hint1
-  have hprob : IsProbabilityMeasure (vlasovMeasure g t) := by
-    refine ⟨?_⟩
-    rw [vlasovMeasure, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
-      ← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun z => (hpos z).le),
-      hint1]
-    simp
-  -- the score is measurable and bounded
-  have hψm : Measurable (score g t) := by
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
+  have hprob : IsProbabilityMeasure (vlasovMeasure g t) := hprobI t htI
+  -- `ψ_t` is measurable and bounded
+  have hψm : Measurable (e.ψ t) := by
     refine Continuous.measurable (continuous_iff_continuousAt.2 fun z => ?_)
-    have h1 := (hdiff t htO z).continuousAt
+    have h1 := (hO.psi_diff t htO z).continuousAt
     have h2 : ContinuousAt (fun z : Phase => ((t, z) : ℝ × Phase)) z :=
       (continuous_const.prodMk continuous_id).continuousAt
     exact h1.comp h2
-  have hψb : ∃ B, ∀ z, ‖score g t z‖ ≤ B :=
-    ⟨Cσ 1 * (N : ℝ) ^ (1 : ℝ), fun z =>
-      (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos z)⟩
+  have hψb : ∃ B, ∀ z, ‖e.ψ t z‖ ≤ B :=
+    ⟨Cs 1 * (N : ℝ) ^ (1 : ℝ), fun z =>
+      (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore 1 one_pos t htI z)⟩
   -- the kernels
   have hε : 0 < cutoffScale β N := by
     unfold cutoffScale
@@ -844,7 +823,6 @@ theorem PairEnv.pairwiseSum_UEps_split {ω T β c C₀ κ : ℝ} {χ : ℝ → �
   have hKb : ∀ x, ‖Kε x‖ ≤ max C₀ 1 * (cutoffScale β N ^ 2)⁻¹ :=
     hS.kernel.norm_le_fixedCore hD.ω_mem hε
   have hχc : Continuous χ := hD.profile.contDiff.continuous
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
   have hτc : Continuous (e.Ktau N) := by
     unfold PairEnv.Ktau PairEnv.Kcut kernelCut
     exact (hχc.comp (continuous_norm.div_const _)).smul hKc

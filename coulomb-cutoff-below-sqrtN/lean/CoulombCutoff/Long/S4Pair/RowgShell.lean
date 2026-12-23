@@ -42,9 +42,9 @@ theorem rowgS_linear : PairDet fun N _ _ e t =>
   obtain ⟨LQ, hLQ0, hLQ⟩ := shellKernelLong_lipschitz hD.profile C₀
   obtain ⟨N₄, hN₄⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1 / 2) (by norm_num)
   refine ⟨0, max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl z z'
-  obtain ⟨hsh, -, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl z z'
+  obtain ⟨hsh, -, -, -, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
   have hl1 : l < 1 := by linarith [hN₄ N ((le_max_left _ _).trans hN)]
@@ -66,7 +66,7 @@ theorem rowgS_linear : PairDet fun N _ _ e t =>
       have := shellScaleLong_pos β hN1 k
       positivity
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hU : ∀ s ∈ Set.Icc (0 : ℝ) l, e.ctx.Ukernel (e.Ktau N) (t + s) (e.ctx.pathAt t s z)
       (e.ctx.pathAt t s z') = ∑ k ∈ Finset.range (K' + 1),
         e.ctx.Ukernel (e.shellKernelLong N k) (t + s) (e.ctx.pathAt t s z)
@@ -125,9 +125,9 @@ theorem rowgS_visit : CapShell fun N σ C e t l k z z' =>
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨L, K, hL0, hK0, Cs, henv⟩ := capEnv_facts hD
   refine ⟨4 * |Cs (σ / 42)| * (4 * (|C₀| + 1)), 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, -, -, -, -, -, hsc, -, -⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, hτ1⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -144,7 +144,7 @@ theorem rowgS_visit : CapShell fun N σ C e t l k z z' =>
   have hQk := shellKernelLong_le e hD.profile hD.ω_mem hN1 hS.kernel k
   set S : Set ℝ := {s : ℝ | ‖e.ctx.relPos t s z z'‖ ≤ 3 * r} with hSdef
   have hSm : MeasurableSet S :=
-    (isClosed_le (capAux_continuous_relPos (c := e.sctx) hsh.char t z z').norm
+    (isClosed_le (capAux_continuous_relPos (c := e.vctx) hsh.vctx.char t z z').norm
       continuous_const).measurableSet
   set M := 2 * Λ * AQ / r ^ 2 with hM
   set h : ℝ → ℝ := fun s => hQ (e.ctx.ψ (t + s)) (e.shellKernelLong N k) (e.ctx.pathAt t s z)
@@ -287,9 +287,9 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
     (δ := 1 / (96 * (L + 1))) (by positivity)
   refine ⟨|Cs (σ / 42)| * (2 * (4 * (|C₀| + 1)) + 4 * LQ + 2 * Cp * (4 * (|C₀| + 1))),
     max N₄ 2, ?_⟩
-  intro f φ N Kε hS hN t ht l hl k hk z z'
-  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε hS
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+  intro f φ N Kε ob hS hN t ht l hl k hk z z'
+  obtain ⟨hsh, hgK, hgfd, hgC2, hgpos, hprob, hsc, hdiff, hgc⟩ := henv f φ N Kε ob hS
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   have hN1 : 1 ≤ N := by have := (le_max_right _ _).trans hN; omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
   obtain ⟨hl0, hlτ, -⟩ := capAux_l_facts hD.β_mem hD.κ_mem.1 hN1 hl
@@ -312,7 +312,7 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
   have hΛ0 : 0 ≤ Λ := mul_nonneg (abs_nonneg _) (capAux_lScale_rpow_nonneg N σ)
   have hψb : ∀ τ ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ z, ‖e.ctx.ψ τ z‖ ≤ Λ := fun τ hτ z =>
     (capAux_score_bounds (hsc (σ / 42) (by positivity) τ hτ) z).1
-  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.sctx.ψ (t + s) a - e.sctx.ψ (t + s) b‖ ≤
+  have hψl : ∀ s ∈ Set.Icc (0 : ℝ) l, ∀ a b, ‖e.vctx.ψ (t + s) a - e.vctx.ψ (t + s) b‖ ≤
       Λ * ‖a - b‖ := fun s hs a b =>
     capAux_score_lip (fun w => hdiff _ (hsmem' s hs) w)
       (fun w => (capAux_score_bounds (hsc (σ / 42) (by positivity) (t + s) (hsmem s hs)) w).2) a b
@@ -336,9 +336,9 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
   have hQl := hLQ e rfl hD.ω_mem N hN1 hS.kernel k hr4τ
   have hQc := cap_continuous_of_lip (by positivity) hQl
   have hpc : ∀ w, Continuous fun s => e.ctx.pathAt t s w := fun w =>
-    capAux_continuous_path (c := e.sctx) hsh.char t w
+    capAux_continuous_path (c := e.vctx) hsh.vctx.char t w
   have hψc : ∀ w, ContinuousOn (fun s => e.ctx.ψ (t + s) (e.ctx.pathAt t s w)) (Set.Icc 0 l) :=
-    fun w => cap_continuousOn_psi_path (c := e.sctx) hsh.char
+    fun w => cap_continuousOn_psi_path (c := e.vctx) hsh.vctx.char
       (fun τ hτ z => (hdiff τ hτ z).continuousAt) ht hl1 w
   have iU : ∀ w, IntervalIntegrable (fun s => e.ctx.Ukernel (e.shellKernelLong N k) (t + s)
       (e.ctx.pathAt t s w) (e.ctx.pathAt t s z')) MeasureTheory.volume 0 l := fun w =>
@@ -383,15 +383,15 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
         (N : ℝ)⁻¹ * ((Λ * ρ * AQ / r ^ 2 + 2 * Λ * LQ * ρx / r ^ 3) *
             visitTimeR e.ctx (3 * r) l t z z') + Cp * Λ * AQ * r * ρ * l / N := by
     intro w ρ ρx hρx hpx hp
-    have hW : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.sctx.relPos t s z z'‖ ≤ 3 * r →
-        ‖e.sctx.ψ (t + s) (e.sctx.pathAt t s z) - e.sctx.ψ (t + s) (e.sctx.pathAt t s z')‖ ≤
+    have hW : ∀ s ∈ Set.Icc (0 : ℝ) l, ‖e.vctx.relPos t s z z'‖ ≤ 3 * r →
+        ‖e.vctx.ψ (t + s) (e.vctx.pathAt t s z) - e.vctx.ψ (t + s) (e.vctx.pathAt t s z')‖ ≤
           2 * Λ := by
       intro s hs _
       show ‖e.ctx.ψ (t + s) (e.ctx.pathAt t s z) - e.ctx.ψ (t + s) (e.ctx.pathAt t s z')‖ ≤ 2 * Λ
       have := norm_sub_le (e.ctx.ψ (t + s) (e.ctx.pathAt t s z))
         (e.ctx.ψ (t + s) (e.ctx.pathAt t s z'))
       linarith [hψb _ (hsmem s hs) (e.ctx.pathAt t s z), hψb _ (hsmem s hs) (e.ctx.pathAt t s z')]
-    have hU := capsDiff_gen (c := e.sctx) hsh.char hN1 hl0 hΛ0 hψl hψc hr0 hQc hQb hQ0 hLQ0 hQl
+    have hU := capsDiff_gen (c := e.vctx) hsh.vctx.char hN1 hl0 hΛ0 hψl hψc hr0 hQc hQb hQ0 hLQ0 hQl
       z z' w (by positivity) hW hρx hpx hp
     have hC := hLipD w ρ hp
     have e1 : e.ctx.primPQ (e.shellKernelLong N k) N l t w z' -
@@ -414,8 +414,8 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
         ‖(e.ctx.pathAt t s (z.1, v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * (l * d) ∧
           ‖e.ctx.pathAt t s (z.1, v) - e.ctx.pathAt t s z‖ ≤ 2 * d := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (z.1, v) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (z.1, v) z hs
       simp only [sub_self, norm_zero, zero_add] at h1 h2
       have hld : l * d ≤ d := mul_le_of_le_one_left hd0 hl1.le
       have h1' : ‖(e.ctx.pathAt t s (z.1, v)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * (l * d) := h1
@@ -435,8 +435,8 @@ theorem rowgS_lip : CapShell fun N σ C e t l k z z' =>
         ‖(e.ctx.pathAt t s (x, z.2)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * d ∧
           ‖e.ctx.pathAt t s (x, z.2) - e.ctx.pathAt t s z‖ ≤ 2 * d := by
       intro s hs
-      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.sctx) hsh.char hL0 hl0.le hLl hLl2
-        (fun s hs x y => hsh.lip _ (hsmem s hs) x y) (x, z.2) z hs
+      obtain ⟨h1, h2⟩ := pathAt_sub_le_gen (c := e.vctx) hsh.vctx.char hL0 hl0.le hLl hLl2
+        (fun s hs x y => hsh.vctx.lip _ (hsmem s hs) x y) (x, z.2) z hs
       simp only [sub_self, norm_zero, mul_zero, add_zero, zero_add] at h1 h2
       have h1' : ‖(e.ctx.pathAt t s (x, z.2)).1 - (e.ctx.pathAt t s z).1‖ ≤ 2 * d := h1
       have h2' : ‖(e.ctx.pathAt t s (x, z.2)).2 - (e.ctx.pathAt t s z).2‖ ≤ d := h2

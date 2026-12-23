@@ -313,9 +313,9 @@ transport `μ_σ` to the base time `0` as in `measAux_Ukernel_rep`, `K^τ` is Li
 weight `1 - (σ - t)/l` contribute bounded terms. -/
 theorem PairEnv.measAuxAe_primP_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     ∀ l, (l = mLong e.β e.κ N ∨ l = tauLong e.β e.κ N) →
       LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
         (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) := by
@@ -345,9 +345,9 @@ bounded derivatives in `R`), and `(t, z) ↦ φ_{t+s,t} z` is locally Lipschitz 
 the window (characteristics `C¹`, B.2.9). -/
 theorem PairEnv.measAuxAe_weight_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) (i : Fin N) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) (i : Fin N) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Config N)))
       (fun q : ℝ × Config N => e.weight N q.1 q.2 i) := by
   have hβ : e.β = β := by rw [he]
@@ -373,9 +373,9 @@ with constant `C₀ ε⁻³`, bounded on `|x| ≤ 2m`, `χ ∈ C²`), and `(t, z
 Lipschitz uniformly in `s ∈ [0, m]` (characteristics `C¹`, B.2.9). -/
 theorem PairEnv.measAuxAe_dik_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase => e.dik N q.1 q.2.1 q.2.2) := by
   subst he
@@ -427,9 +427,9 @@ projections `(t, Z̃) ↦ (t, z̃_i, z̃_k)` (pass to `LocallyLipschitz` on the 
 `locallyLipschitzOn_iff_restrict`; sums, products and compositions of locally Lipschitz maps). -/
 theorem PairEnv.measAuxAe_orig_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Config N)))
       (fun p : ℝ × Config N => (p.1, e.orig N p.1 p.2)) :=
   e.measAuxAe_orig_locLip_of (e.measAuxAe_dik_locLip hD hS he)
@@ -438,9 +438,9 @@ theorem PairEnv.measAuxAe_orig_locLip {ω T β c C₀ κ : ℝ} {χ : ℝ → �
 `measAuxAe_ae_extraDiff_of` with the local Lipschitz bounds. -/
 theorem PairEnv.measAuxAe_ae_extraDiff {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     ∀ᵐ q ∂(volume : Measure (ℝ × Config N)), q.1 ∈ Ioo (0 : ℝ) T → e.ExtraDiff N q.1 q.2 :=
   e.measAuxAe_ae_extraDiff_of (e.measAuxAe_primP_locLip hD hS he)
     (e.measAuxAe_weight_locLip hD hS he) (e.measAuxAe_dik_locLip hD hS he)
@@ -449,9 +449,9 @@ theorem PairEnv.measAuxAe_ae_extraDiff {ω T β c C₀ κ : ℝ} {χ : ℝ → �
 `measAuxAe_orig_locLip` and `measAuxAe_addHaar_image_null_of_locallyLipschitzOn`. -/
 theorem PairEnv.measAuxAe_null_image_orig {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) :
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) :
     ∀ S ⊆ Ioo (0 : ℝ) T ×ˢ (univ : Set (Config N)), volume S = 0 →
       volume ((fun p : ℝ × Config N => (p.1, e.orig N p.1 p.2)) '' S) = 0 := by
   intro S hSU hS0

@@ -44,8 +44,8 @@ open MeasureTheory Set Filter Topology
 /-- The environment of §4 built from the data (the one displayed in `ADiffStatement`). -/
 noncomputable def adiffEnv (ω β κ : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (W : Phase → ℝ)
     (fin : Phase → ℝ) (ϕ : Phase → ℝ) (Cg : ℝ) (φ : ℝ → ℝ → Phase → Phase) (N : ℕ)
-    (Kε : Pos → Pos) : PairEnv :=
-  ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+    (Kε : Pos → Pos) (ob : PairObs) : PairEnv :=
+  ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
 
 /-- Local Lipschitz continuity of the change of variables `tl` (rev3 L1511-1512: "the implicit
 change is locally Lipschitz by contraction"; B.4.15). -/
@@ -55,9 +55,9 @@ def ADiffTlStatement : Prop :=
   ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ tl : ℝ → Config N → Config N,
-      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).IsShiftMap Cb cc c₁ T N tl →
+      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).IsShiftMap Cb cc c₁ T N tl →
       LocallyLipschitzOn (Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Config N)))
           (fun q : ℝ × Config N => tl q.1 q.2)
 
@@ -68,11 +68,11 @@ def ADiffPStatement : Prop :=
   ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ tl : ℝ → Config N → Config N,
-      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).IsShiftMap Cb cc c₁ T N tl →
+      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).IsShiftMap Cb cc c₁ T N tl →
       LocallyLipschitzOn (Set.Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Config N)))
-          (fun q : ℝ × Config N => (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).Pfull N tl q.1 q.2)
+          (fun q : ℝ × Config N => (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).Pfull N tl q.1 q.2)
 
 /-- Polynomial bound of `|q| + R` along the actual paths (rev3 L1514-1517; B.4.15). -/
 def ADiffBoundStatement : Prop :=
@@ -81,16 +81,16 @@ def ADiffBoundStatement : Prop :=
   ∀ Cb : ℝ, 0 < Cb → ∃ c₁₀ θ : ℝ, 0 < c₁₀ ∧ 0 < θ ∧
   ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ c₁₀ → ∀ cc : ℝ, 0 < cc → cc ≤ θ * c₁ →
   ∃ k : ℝ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ,
-    ∀ Kε : Pos → Pos, PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N →
+    ∀ Kε : Pos → Pos, ∀ ob : PairObs, PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N →
     ∀ tl : ℝ → Config N → Config N,
-      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).IsShiftMap Cb cc c₁ T N tl →
+      (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).IsShiftMap Cb cc c₁ T N tl →
       ∀ Φ : ℝ → Config N → Config N, IsParticleFlow Kε Φ → ∀ Z₀ : Config N,
         ∀ 𝒢 : Finset (Fin N), ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ q : ℝ,
           HasDerivAt (fun s =>
-            (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).Pfull N tl s (Φ s Z₀)) q t →
+            (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).Pfull N tl s (Φ s Z₀)) q t →
           DifferentiableAt ℝ (fun s => tl s (Φ s Z₀)) t →
-            |q| + (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).Rlong Cb N t (tl t (Φ t Z₀))
-                (fun i => (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε).eVelPath
+            |q| + (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).Rlong Cb N t (tl t (Φ t Z₀))
+                (fun i => (adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob).eVelPath
                   (fun s => tl s (Φ s Z₀)) t i) 𝒢 ≤ (N : ℝ) ^ k
 
 /-- **`tl` is locally Lipschitz** (B.4.15, claim (0)).  Informal proof: the map
@@ -107,7 +107,7 @@ theorem adiff_tl_lipschitz : ADiffTlStatement := by
   refine ⟨1 / 64, 1 / (8 * (K₂ + 1)), by norm_num, by positivity, ?_⟩
   intro c₁ hc₁ hc₁le cc hcc hccle
   refine ⟨max N₀ 2, ?_⟩
-  intro f φ N Kε hS hN tl htl
+  intro f φ N Kε ob hS hN tl htl
   have hN0 : N₀ ≤ N := (le_max_left _ _).trans hN
   have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
   have hNp : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
@@ -138,8 +138,8 @@ theorem adiff_tl_lipschitz : ADiffTlStatement := by
 gradient imply local Lipschitz continuity on the closed time window. -/
 private theorem adiff_score_locLip_of_material {T B : ℝ} {ψ : ℝ × Phase → Pos} {ℓ : ℝ × Phase → ℝ}
     {F : ℝ × Phase → Phase}
-    (hℓ : ContDiff ℝ 1 ℓ) (hFc : Continuous F)
-    (hmat : ∀ q : ℝ × Phase, DifferentiableAt ℝ ψ q → ∀ w : Pos,
+    (hℓ : ContDiffOn ℝ 1 ℓ (Ioo (-1 : ℝ) (T + 1) ×ˢ (univ : Set Phase))) (hFc : Continuous F)
+    (hmat : ∀ q : ℝ × Phase, q.1 ∈ Ioo (-1 : ℝ) (T + 1) → ∀ w : Pos,
       inner ℝ (fderiv ℝ ψ q (1, F q)) w = -fderiv ℝ ℓ q (0, (w, 0)))
     (hψ : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
       DifferentiableAt ℝ ψ (t, z))
@@ -160,7 +160,8 @@ private theorem adiff_score_locLip_of_material {T B : ℝ} {ψ : ℝ × Phase �
       by linarith [(abs_le.1 hdist).2, hp.1.2]⟩
   have hcU : IsCompact U := isCompact_closedBall _ _
   obtain ⟨A, hA⟩ := hcU.exists_bound_of_continuousOn
-    (hℓ.continuous_fderiv one_ne_zero).continuousOn
+    ((hℓ.continuousOn_fderiv_of_isOpen (isOpen_Ioo.prod isOpen_univ) le_rfl).mono
+      fun q hq => ⟨htimes q hq, trivial⟩)
   obtain ⟨M, hM⟩ := hcU.exists_bound_of_continuousOn hFc.continuousOn
   have hA0 : 0 ≤ A := (norm_nonneg _).trans (hA p hpU)
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM p hpU)
@@ -174,7 +175,7 @@ private theorem adiff_score_locLip_of_material {T B : ℝ} {ψ : ℝ × Phase �
     let D := fderiv ℝ ψ q
     let W := D (1, F q)
     have hW : ‖W‖ ≤ A := by
-      have hh := hmat q hd W
+      have hh := hmat q (htimes q hq) W
       change inner ℝ W W = -fderiv ℝ ℓ q (0, (W, 0)) at hh
       have hb := (fderiv ℝ ℓ q).le_opNorm (0, (W, 0))
       simp only [Prod.norm_def, norm_zero, max_eq_right (norm_nonneg W),
@@ -221,20 +222,13 @@ private theorem adiff_score_locLip_of_material {T B : ℝ} {ψ : ℝ × Phase �
       _ = (A + B * (1 + M)) * ‖u‖ := by ring
   exact ⟨K, U, mem_nhdsWithin_of_mem_nhds (Metric.closedBall_mem_nhds _ (by norm_num)), hL⟩
 
-/-- The score is locally Lipschitz on the closed time window by its bounded spatial derivative
-and the identity `D₀ ψ = -∇ₓ log g`. -/
+/-- `ψ` is locally Lipschitz on the closed time window by its bounded spatial derivative
+and the identity `D₀ ψ = -∇ₓ ℓ`. -/
 private theorem adiff_score_locLip (e : PairEnv) {T B : ℝ}
-    (hsol : IsClassicalVPSolution e.ω e.f)
-    (hchar : IsVlasovCharacteristic e.ω e.f e.φ)
-    (hg : ContDiff ℝ 1 (fun p : ℝ × Phase => e.g p.1 p.2))
-    (hpos : ∀ t z, 0 < e.g t z)
-    (htr : ∀ s t z, e.g s (e.φ s t z) = e.g t z)
-    (hψ : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), ∀ z : Phase,
-      DifferentiableAt ℝ (fun p : ℝ × Phase => score e.g p.1 p.2) (t, z))
-    (hB : ∀ t ∈ Icc (-1 : ℝ) (T + 1), ∀ z : Phase,
-      ‖fderiv ℝ (score e.g t) z‖ ≤ B) :
+    (hsol : IsClassicalVPSolution e.ω e.f) (hO : e.ObsCalc T)
+    (hB : ∀ t ∈ Icc (-1 : ℝ) (T + 1), ∀ z : Phase, ‖fderiv ℝ (e.ψ t) z‖ ≤ B) :
     LocallyLipschitzOn (Icc (0 : ℝ) T ×ˢ (univ : Set Phase))
-      (fun p : ℝ × Phase => score e.g p.1 p.2) := by
+      (fun p : ℝ × Phase => e.ψ p.1 p.2) := by
   have hc1 : Continuous (fun p : ℝ × Phase => p.2.2) := continuous_snd.snd
   have hp : Continuous (fun p : ℝ × Phase => (p.1, p.2.1)) :=
     continuous_fst.prodMk continuous_snd.fst
@@ -242,13 +236,12 @@ private theorem adiff_score_locLip (e : PairEnv) {T B : ℝ}
     Continuous.comp
       (g := fun p : ℝ × Pos => selfField e.ω e.f p.1 p.2)
       (f := fun p : ℝ × Phase => (p.1, p.2.1)) hsol.field_continuous hp
-  refine adiff_score_locLip_of_material (B := B)
-    (ψ := fun p => score e.g p.1 p.2)
-    (ℓ := fun p => Real.log (e.g p.1 p.2))
+  exact adiff_score_locLip_of_material (B := B)
+    (ψ := fun p => e.ψ p.1 p.2)
+    (ℓ := fun p => e.ℓ p.1 p.2)
     (F := fun p => (p.2.2, selfField e.ω e.f p.1 p.2.1))
-    (hg.log (fun p => (hpos p.1 p.2).ne'))
-    (hc1.prodMk hc2)
-    (fun q hq w => taylor_dzero_score e hsol hchar hg hpos htr q.1 q.2 hq w) hψ hB
+    hO.contDiffOn (hc1.prodMk hc2)
+    (fun q hq w => hO.dzero q.1 hq q.2 w) hO.psi_diff hB
 
 private theorem adiff_locLip_mul {X : Type*} [PseudoEMetricSpace X] {S : Set X} {f g : X → ℝ}
     (hf : LocallyLipschitzOn S f) (hg : LocallyLipschitzOn S g) :
@@ -282,9 +275,9 @@ theorem adiff_P_lipschitz : ADiffPStatement := by
   intro c₁ hc₁ hc₁le cc hcc hccle
   obtain ⟨N₀, HN⟩ := H c₁ hc₁ hc₁le cc hcc hccle
   refine ⟨N₀, ?_⟩
-  intro f φ N Kε hS hN tl htl
-  have htlL := HN f φ N Kε hS hN tl htl
-  let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+  intro f φ N Kε ob hS hN tl htl
+  have htlL := HN f φ N Kε ob hS hN tl htl
+  let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob
   let S := Icc (0 : ℝ) T ×ˢ (univ : Set (Config N))
   let S₁ := Icc (0 : ℝ) T ×ˢ (univ : Set Phase)
   let S₂ := Icc (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase))
@@ -337,20 +330,15 @@ theorem adiff_P_lipschitz : ADiffPStatement := by
   have hmaps : MapsTo (fun q : ℝ × Config N => (q.1, tl q.1 q.2)) S S :=
     fun _ hq => ⟨hq.1, mem_univ _⟩
   have hP0shift := measAuxAe_locallyLipschitzOn_comp hP0 hshift hmaps
-  obtain ⟨_, Cσ, _, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier hD.moll_const
-  obtain ⟨hg, hψ, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
-  have htr : ∀ s t z, e.g s (φ s t z) = e.g t z := fun s t z => by
-    show initialReference ϕ Cg W fin N (φ 0 s (φ s t z)) = initialReference ϕ Cg W fin N (φ 0 t z)
-    rw [IsVlasovCharacteristic.comp hω hS.sol hS.char 0 s t z]
-  have hpos : ∀ t z, 0 < e.g t z := fun t z => by
-    rw [← htr 0 t z]
-    exact (hbt 0 ⟨by norm_num, by linarith [hD.T_pos]⟩).2.1 _
-  have hlog : ContDiff ℝ 1 (fun p : ℝ × Phase => Real.log (e.g p.1 p.2)) :=
-    hg.log (fun p => (hpos p.1 p.2).ne')
-  have hscore : LocallyLipschitzOn S₁ (fun p : ℝ × Phase => score e.g p.1 p.2) :=
-    adiff_score_locLip e hS.sol hS.char hg hpos htr hψ (B := Cσ 1 * (N : ℝ) ^ (1 : ℝ))
-      (fun t ht z => (le_add_of_nonneg_left (norm_nonneg _)).trans
-        ((hbt t ht).2.2.2.2.2.2.2.1 1 one_pos z))
+  obtain ⟨_, _, -, -, Cs, hEnv⟩ := capEnv_facts hD
+  obtain ⟨-, -, -, -, -, -, hψb, -, -⟩ := hEnv f φ N Kε ob hS
+  have hO : e.ObsCalc T := PairEnv.obsCalc_of hD hS e rfl
+  have hlog : LocallyLipschitzOn S₁ (fun p : ℝ × Phase => e.ℓ p.1 p.2) :=
+    (hO.contDiffOn.locallyLipschitzOn ((convex_Ioo _ _).prod convex_univ)).mono
+      (prod_mono (fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩) subset_rfl)
+  have hscore : LocallyLipschitzOn S₁ (fun p : ℝ × Phase => e.ψ p.1 p.2) :=
+    adiff_score_locLip e hS.sol hO (B := Cs 1 * (N : ℝ) ^ (1 : ℝ))
+      (fun t ht z => (le_add_of_nonneg_left (norm_nonneg _)).trans (hψb 1 one_pos t ht z))
   have hproto (i : Fin N) : LocallyLipschitzOn S (fun q : ℝ × Config N => (q.1, q.2 i)) :=
     measAuxAe_locallyLipschitzOn_prodMk hprojT (hev i).locallyLipschitz.locallyLipschitzOn
   have hprot' (i : Fin N) : LocallyLipschitzOn S (fun q : ℝ × Config N => (q.1, tl q.1 q.2 i)) :=
@@ -364,10 +352,9 @@ theorem adiff_P_lipschitz : ADiffPStatement := by
   have hT1 : LocallyLipschitzOn S (fun q : ℝ × Config N => e.T1of q.1 q.2 (tl q.1 q.2)) := by
     unfold PairEnv.T1of
     refine measAuxAe_locallyLipschitzOn_sum _ fun i _ => ?_
-    have hlogold := measAuxAe_locallyLipschitzOn_comp hlog.locallyLipschitz.locallyLipschitzOn
-      (hproto i) (fun _ _ => mem_univ _)
-    have hlognew := measAuxAe_locallyLipschitzOn_comp hlog.locallyLipschitz.locallyLipschitzOn
-      (hprot' i) (fun _ _ => mem_univ _)
+    have hlogold := measAuxAe_locallyLipschitzOn_comp hlog (hproto i)
+      (fun _ hq => ⟨hq.1, mem_univ _⟩)
+    have hlognew := measAuxAe_locallyLipschitzOn_comp hlog (hprot' i) (hprotM' i)
     have hscnew := measAuxAe_locallyLipschitzOn_comp hscore (hprot' i) (hprotM' i)
     have hvnew := measAuxAe_locallyLipschitzOn_comp (hvel i) hshift hmaps
     exact (hlogold.sub hlognew).add (adiff_locLip_inner hscnew (hvnew.sub (hvel i)))
@@ -484,16 +471,16 @@ theorem adiff_kernel_bounds {ω ε C₀ m M : ℝ} {K : Pos → Pos} {χ : ℝ �
 constants that can be bounded once for all configurations and times. -/
 private theorem adiff_primitive_env {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob)
     {l B L F : ℝ} (hl : 0 < l) (hl1 : l < 1) (hB : 0 ≤ B) (hL : 0 ≤ L) (hF : 0 ≤ F)
-    (hU_bdd : let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+    (hU_bdd : let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob
       ∀ σ ∈ Icc 0 (T+1), (∀ a b, ‖e.ctx.Ukernel (e.Ktau N) σ a b‖ ≤ B) ∧
       ∀ a a' b b', ‖e.ctx.Ukernel (e.Ktau N) σ a b - e.ctx.Ukernel (e.Ktau N) σ a' b'‖ ≤
         L*(‖a-a'‖+‖b-b'‖))
     (hflow : ∀ s ∈ Icc (-1 : ℝ) (T+1), ∀ u ∈ Icc (-1 : ℝ) (T+1), ∀ a a',
       ‖φ s u a - φ s u a'‖ ≤ F*‖a-a'‖) :
-    let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+    let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob
     ∀ u ∈ Icc 0 T,
       (∀ a b, ‖e.primP N l u a b‖ ≤ B) ∧
       (∀ a b, ‖e.primB N l u a b‖ ≤ B) ∧
@@ -600,7 +587,7 @@ theorem adiff_path_bound : ADiffBoundStatement := by
   obtain ⟨Nτ,hNτ⟩ := capAux_tau_small hD.β_mem.1 hD.κ_mem.1 (δ := 1/2) (by norm_num)
   obtain ⟨M,hM,hMl⟩ := profile_lipschitz hD.profile
   obtain ⟨Cv,α,hvp⟩ := vp_bounds_long ω hD.ω_mem T hD.T_pos W n fin hD.datum
-  obtain ⟨_,Cσ,_,href⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier hD.moll_const
+  obtain ⟨_, _, -, -, Cσ, hEnv⟩ := capEnv_facts hD
   refine ⟨1/64,1/(8*(K₂+1)),by norm_num,by positivity,?_⟩
   intro c₁ hc₁ hc₁le cc hcc hccle
   have hθ : cc*(K₂+1) ≤ 1/8 := by
@@ -720,7 +707,7 @@ theorem adiff_path_bound : ADiffBoundStatement := by
   obtain ⟨k,hk⟩ := hpoly
   obtain ⟨Np,hNp⟩ := eventually_atTop.1 hk
   refine ⟨k, max 2 (max N₁ (max Nτ (max N₂ Np))), ?_⟩
-  intro f φ N Kε hS hN tl htl Φ hΦ Z₀ G₀ t ht q hq hY
+  intro f φ N Kε ob hS hN tl htl Φ hΦ Z₀ G₀ t ht q hq hY
   have hN1 : 1 ≤ N := by omega
   have hN₂ : N₂ ≤ N := by omega
   have hN₁' : N₁ ≤ N := by omega
@@ -741,7 +728,7 @@ theorem adiff_path_bound : ADiffBoundStatement := by
     linarith
   have hmlog : m N * Real.log N ^ 2 ≤ 1 :=
     (mul_le_mul_of_nonneg_right hmτ (sq_nonneg _)).trans hτlog
-  let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε
+  let e := adiffEnv ω β κ χ f W fin ϕ Cg φ N Kε ob
   let X : ℝ → Config N := fun s => Φ s Z₀
   let Y : ℝ → Config N := fun s => tl s (X s)
   have hshift (s : ℝ) (hs : s ∈ Icc 0 T) := htl s hs (X s)
@@ -806,17 +793,13 @@ theorem adiff_path_bound : ADiffBoundStatement := by
     exact hflow _ (htime s u hs ⟨by linarith [hu.1],by linarith [hu.2]⟩) _ (htime₀ s hs) z z'
   have hweight := adiff_long_weight_path e Y hN1 hS.sol hS.char (add_nonneg hd0 hE0) (abs_nonneg _)
     hM hMl hYc hflowW
-  obtain ⟨hg,hψ,hbt⟩ := href f hS.sol hS.init φ hS.char N hS.two_le
-  have hω : ω = 1 ∨ ω = -1 := by simpa using hD.ω_mem
-  have htr : ∀ s u z, e.g s (φ s u z) = e.g u z := fun s u z => by
-    show initialReference ϕ Cg W fin N (φ 0 s (φ s u z)) = initialReference ϕ Cg W fin N (φ 0 u z)
-    rw [IsVlasovCharacteristic.comp hω hS.sol hS.char 0 s u z]
-  have hgpos : ∀ s z, 0 < e.g s z := fun s z => by
-    rw [← htr 0 s z]
-    exact (hbt 0 (htime₀ 0 ⟨le_rfl,hD.T_pos.le⟩)).2.1 _
+  obtain ⟨-, -, -, -, -, hprob, hψb, -, -⟩ := hEnv f φ N Kε ob hS
+  have hO : e.ObsCalc T := PairEnv.obsCalc_of hD hS e rfl
+  have hψsl (u : ℝ) (hu : u ∈ Icc (-1 : ℝ) (T+1)) : Differentiable ℝ (e.ψ u) :=
+    PairEnv.psi_slice_differentiable hD hS e rfl hu
   have hscore (u : ℝ) (hu : u ∈ Icc (-1 : ℝ) (T+1)) (z : Phase) :
-      ‖score e.g u z‖ + ‖fderiv ℝ (score e.g u) z‖ ≤ S N := by
-    have hh := (hbt u hu).2.2.2.2.2.2.2.1 1 one_pos z
+      ‖e.ψ u z‖ + ‖fderiv ℝ (e.ψ u) z‖ ≤ S N := by
+    have hh := hψb 1 one_pos u hu z
     rw [Real.rpow_one] at hh
     exact hh.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (Nat.cast_nonneg _))
   have hUbdd (u : ℝ) (hu : u ∈ Icc 0 (T+1)) :
@@ -824,16 +807,14 @@ theorem adiff_path_bound : ADiffBoundStatement := by
       ∀ a a' b b', ‖e.ctx.Ukernel (e.Ktau N) u a b -
         e.ctx.Ukernel (e.Ktau N) u a' b'‖ ≤ LU N*(‖a-a'‖+‖b-b'‖) := by
     have hu' : u ∈ Icc (-1 : ℝ) (T+1) := ⟨by linarith [hu.1],hu.2⟩
-    obtain ⟨hC2,hg0,hgint,-⟩ := hbt u hu'
-    have hd := score_differentiable hC2 hg0
-    have hLip (a b : Phase) : ‖score e.g u a - score e.g u b‖ ≤ S N * dist a b := by
+    have hd := hψsl u hu'
+    have hLip (a b : Phase) : ‖e.ψ u a - e.ψ u b‖ ≤ S N * dist a b := by
       rw [dist_eq_norm]
-      exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score e.g u) (s := univ)
+      exact Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := e.ψ u) (s := univ)
         (fun z _ => hd z) (fun z _ => (le_add_of_nonneg_left (norm_nonneg _)).trans (hscore u hu' z))
         convex_univ (mem_univ b) (mem_univ a)
-    have : IsProbabilityMeasure (vlasovMeasure e.g u) :=
-      vlasovMeasure_isProbability_of (fun z => (hg0 z).le) hgint
-    have hh := UQ_bdd_lip (vlasovMeasure e.g u) (ψ := score e.g u) (Q := e.Ktau N)
+    have : IsProbabilityMeasure (vlasovMeasure e.g u) := hprob u hu'
+    have hh := UQ_bdd_lip (vlasovMeasure e.g u) (ψ := e.ψ u) (Q := e.Ktau N)
       (Bψ := S N) (Lψ := S N) (BQ := B N) (LQ := K (τ N) N) hd.continuous hKτc
       (fun z => (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore u hu' z))
       hLip hKτ hKτL (hKL _ hτ0) (by dsimp [S]; positivity)
@@ -874,11 +855,10 @@ theorem adiff_path_bound : ADiffBoundStatement := by
     rcases hl with rfl | rfl <;> assumption
   have htm : t ∈ Ioo (-1 : ℝ) (T+1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hder (i : Fin N) :
-      ‖fderiv ℝ (fun v : Pos => score e.g t ((Y t i).1,v)) (Y t i).2‖ ≤ S N ∧
-      ‖fderiv ℝ (fun x : Pos => score e.g t (x,(Y t i).2)) (Y t i).1‖ ≤ S N := by
-    let ψ := fun z => score e.g t z
-    have hψ' : DifferentiableAt ℝ ψ (Y t i) := (score_differentiable (hbt t (htime₀ t ht')).1
-      (hbt t (htime₀ t ht')).2.1) _
+      ‖fderiv ℝ (fun v : Pos => e.ψ t ((Y t i).1,v)) (Y t i).2‖ ≤ S N ∧
+      ‖fderiv ℝ (fun x : Pos => e.ψ t (x,(Y t i).2)) (Y t i).1‖ ≤ S N := by
+    let ψ := fun z => e.ψ t z
+    have hψ' : DifferentiableAt ℝ ψ (Y t i) := hψsl t (htime₀ t ht') _
     have hb : ‖fderiv ℝ ψ (Y t i)‖ ≤ S N :=
       (le_add_of_nonneg_left (norm_nonneg _)).trans (hscore t (htime₀ t ht') (Y t i))
     have hS0 : 0 ≤ S N := by dsimp [S]; positivity
@@ -903,8 +883,8 @@ theorem adiff_path_bound : ADiffBoundStatement := by
       change ‖fderiv ℝ ψ (Y t i) (v,0)‖ ≤ _
       exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))).trans_eq
         (by simp [Prod.norm_def])
-  have hT := adiff_T1_increment e hS.sol hS.char hg hgpos htr Φ hΦ Z₀ Y t hposXY hY
-    (fun i => hψ t htm (Y t i)) (by dsimp [S]; positivity) (by dsimp [S]; positivity)
+  have hT := adiff_T1_increment e hO Φ hΦ Z₀ Y t htm hposXY hY
+    (by dsimp [S]; positivity) (by dsimp [S]; positivity)
     hE0 (by dsimp [U,F]; positivity) hd0
     (fun z => (le_add_of_nonneg_right (norm_nonneg _)).trans (hscore t (htime₀ t ht') z))
     hder hforce hev hv

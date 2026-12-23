@@ -386,7 +386,7 @@ theorem cl_vel_residual : CLVelResStatement := by
   set CA : ℝ := |CAa| * (2 * (|CAa| * (|CAa| * K₁)) + |CAa| * (K₁ * (|CJ| * |CB|))) +
     2 * |CAa| * (|CAp| + |CAt|) with hCAd
   refine ⟨CA, max (max (max Na Np) (max Nt NR)) (max (max NB NJ) 3),
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNa, hNp⟩, hNt, hNR⟩, ⟨hNB, hNJ⟩, hN3⟩ := hN
   have hN1 : 1 ≤ N := by omega
@@ -394,10 +394,10 @@ theorem cl_vel_residual : CLVelResStatement := by
   have hRB := HR f φ hLS N hNR t ht
   unfold ParamExceptionalAt at hRB
   refine each_paramExc_union hβ hκ hN1 ?_
-    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε hS hNa t ht)
-      (HP f φ N Kε hS hNp t ht))
-    (each_paramExc_union hβ hκ hN1 subset_rfl hRB (HT f φ N Kε hS hNt t ht))
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    (each_paramExc_union hβ hκ hN1 subset_rfl (HA f φ N Kε ob hS hNa t ht)
+      (HP f φ N Kε ob hS hNp t ht))
+    (each_paramExc_union hβ hκ hN1 subset_rfl hRB (HT f φ N Kε ob hS hNt t ht))
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
   rintro Z ⟨hO, hZ⟩
   by_contra hcon
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hcon
@@ -497,10 +497,10 @@ theorem cl_vel_residual : CLVelResStatement := by
       intro i
       have h1 : e.Jik Cb N t (Z i) (Z k) ≤
           |CJ| * (m / cutoffScale β N) * e.Bik Cb N t (Z i) (Z k) :=
-        HJ f φ N Kε hS hNJ t ht (Z i) (Z k) |CJ| (le_abs_self _)
+        HJ f φ N Kε ob hS hNJ t ht (Z i) (Z k) |CJ| (le_abs_self _)
       have h2 : e.Bik Cb N t (Z i) (Z k) / m ≤
           |CB| * (AStarLong β κ N * e.Zstar N t (Z i) (Z k)) :=
-        HB f φ N Kε hS hNB t ht (Z i) (Z k) |CB| (le_abs_self _)
+        HB f φ N Kε ob hS hNB t ht (Z i) (Z k) |CB| (le_abs_self _)
       have h2' : e.Bik Cb N t (Z i) (Z k) ≤
           m * (|CB| * AStarLong β κ N) * e.Zstar N t (Z i) (Z k) := by
         rw [div_le_iff₀ hm] at h2

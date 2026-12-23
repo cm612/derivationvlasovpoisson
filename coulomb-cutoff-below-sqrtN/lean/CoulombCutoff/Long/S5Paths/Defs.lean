@@ -282,7 +282,7 @@ def PathDet
     ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
     PairSol ω T β c C₀ fin f φ N Kε → ∀ U H a LJ : ℝ,
       IsPathScale (rangeOf β) N T Δ U H a LJ →
-        est N T Δ Cc C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ U H a LJ
+        est N T Δ Cc C ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, .score⟩ U H a LJ
 
 open Classical in
 /-- The set of possible partners of `i` (`eq:possible`). -/

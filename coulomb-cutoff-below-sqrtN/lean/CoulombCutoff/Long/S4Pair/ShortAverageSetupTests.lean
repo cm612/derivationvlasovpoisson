@@ -24,7 +24,7 @@ theorem shortAvg_setup_basic_test_budget_capped {ω T β c C₀ κ : ℝ} {χ : 
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
     ∃ CA : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀,
     ∀ q : ShortAvgSetup ω T β c C₀ κ Cb cc c₁ σ χ W fin ϕ Cg N, ∀ B Cs M : ℝ,
-      let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε⟩
+      let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε, q.ob⟩
       let tests := shortAvgBadTests e Cb cc T M C₁ C₂ (CA*lScale N^σ'*M1Long β N)
         (CA*lScale N^σ'*pLong β κ N) (CA*lScale N^σ'*(mLong β κ N*M1Long β N))
         q.tl q.Φ q.good
@@ -48,7 +48,7 @@ theorem shortAvg_setup_basic_test_budget_capped {ω T β c C₀ κ : ℝ} {χ : 
   intro N hN q B Cs M e tests E d
   have hNA := (le_max_left NA NS).trans hN
   have hNS := (le_max_right NA NS).trans hN
-  have htl := (HA q.f q.φ N q.Kε q.sol hNA q.tl q.shift).1.continuousOn
+  have htl := (HA q.f q.φ N q.Kε q.ob q.sol hNA q.tl q.shift).1.continuousOn
   have hmeas : MeasurableSet tests :=
     shortAvg_badTests_measurable_of_datum hP q.sol e rfl q.flow htl q.good_measurable
   have hε : 0 < cutoffScale β N := capAux_cutoffScale_pos β
@@ -56,7 +56,7 @@ theorem shortAvg_setup_basic_test_budget_capped {ω T β c C₀ κ : ℝ} {χ : 
   obtain ⟨_, hc, _, _⟩ := q.flow.long_facts hε q.sol.kernel
   refine ⟨hmeas.preimage (measurable_fst.prodMk hc.measurable), ?_⟩
   refine (measure_mono ?_).trans
-    (HS q.f q.φ N q.Kε q.sol hNS e rfl q.tl q.shift q.Φ q.flow q.good q.maximal B M hmeas)
+    (HS q.f q.φ N q.Kε q.ob q.sol hNS e rfl q.tl q.shift q.Φ q.flow q.good q.maximal B M hmeas)
   intro Z hZ
   obtain ⟨ts, hts, hstop, hbad⟩ := hZ
   exact ⟨ts, hts, fun t ht => (hstop t ht).1, hbad⟩
@@ -70,7 +70,7 @@ theorem shortAvg_setup_basic_test_budget {ω T β c C₀ κ : ℝ} {χ : ℝ →
     ∀ A : ℝ, 1 ≤ A → ∀ C₁ C₂ : ℝ, 0 < C₁ →
     ∃ CA : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀,
     ∀ q : ShortAvgSetup ω T β c C₀ κ Cb cc c₁ σ χ W fin ϕ Cg N, ∀ B Cs M : ℝ,
-      let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε⟩
+      let e : PairEnv := ⟨ω, β, κ, χ, q.f, referenceDensity ϕ Cg W fin q.φ N, q.φ, q.Kε, q.ob⟩
       let tests := shortAvgBadTests e Cb cc T M C₁ C₂ (CA*lScale N^σ'*M1Long β N)
         (CA*lScale N^σ'*pLong β κ N) (CA*lScale N^σ'*(mLong β κ N*M1Long β N))
         q.tl q.Φ q.good

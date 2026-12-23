@@ -59,20 +59,44 @@ theorem score_differentiable {g : ℝ → Phase → ℝ} {t : ℝ} (hC2 : ContDi
   intro y
   exact velocityRiesz.differentiableAt.comp y (((hd y).inv (hp y).ne').smul (hdd y))
 
+/-- `ψ_s` is differentiable on the closed window `[-1, T+1]`, for both observables. -/
+theorem PairEnv.psi_slice_differentiable {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
+    {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {s : ℝ}
+    (hs : s ∈ Icc (-1 : ℝ) (T + 1)) : Differentiable ℝ (e.ψ s) := by
+  subst he
+  cases ob with
+  | score =>
+    obtain ⟨_, _, -, -, _, hEnv⟩ := capEnv_facts hD
+    obtain ⟨-, -, -, hC2, hpos, -⟩ := hEnv f φ N Kε .score hS
+    exact score_differentiable (hC2 s hs) (hpos s hs)
+  | adj b =>
+    have hC2 := hS.adm.2.contDiff s hs
+    have hd : Differentiable ℝ (b s) := hC2.differentiable (by norm_num)
+    have hdd : Differentiable ℝ (fderiv ℝ (b s)) :=
+      (hC2.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
+    have h : vGrad b s = fun y => velGrad (fderiv ℝ (b s) y) :=
+      funext fun z => vGrad_eq_velGrad_of_differentiableAt (hd z)
+    show Differentiable ℝ (vGrad b s)
+    rw [h]
+    exact fun y => velGrad.differentiableAt.comp y (hdd y)
+
 /-- **`P^l` is locally Lipschitz on the closed interval for `0 < l < 1`** (the content of
 `PairEnv.measAuxAe_primP_locLip`; see the module docstring). -/
 theorem PairEnv.primP_locLip_Icc_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 < l)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l : ℝ} (hl0 : 0 < l)
     (hl1 : l < 1) :
     LocallyLipschitzOn (Icc (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) := by
   obtain ⟨U, hUc, hU⟩ := e.measAux_Ukernel_rep hD hS he hl0.le hl1
   subst he
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   have hT := hD.T_pos
   have hN0 : (0 : ℝ) < N := by have := hS.two_le; positivity
   have hε : 0 < cutoffScale β N := by unfold cutoffScale; positivity
@@ -87,7 +111,7 @@ theorem PairEnv.primP_locLip_Icc_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ �
   obtain ⟨Cr, Cσ, Csα, hRD⟩ := referenceDensity_bounds hD.ω_mem hD.T_pos hD.datum hD.mollifier
     hD.moll_const
   obtain ⟨-, hψd, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hS.two_le
-  set B1 : ℝ := Cσ 1 * (N : ℝ) ^ (1 : ℝ) with hB1
+  obtain ⟨B1, hB1, hpsi⟩ := PairEnv.psi_facts hD hS e he
   -- the kernel `K^τ`
   have hLk : 0 ≤ C₀ * (cutoffScale β N ^ 3)⁻¹ := by positivity
   obtain ⟨BQ, LQ, hBQ0, hLQ0, hQb, hQL⟩ := kernelCut_global_bdd_lip hD.profile hLk
@@ -99,21 +123,11 @@ theorem PairEnv.primP_locLip_Icc_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ �
   -- the score
   have hσI : ∀ σ ∈ Icc (0 : ℝ) (T + l), σ ∈ Icc (-1 : ℝ) (T + 1) := fun σ hσ =>
     ⟨by linarith [hσ.1], by linarith [hσ.2]⟩
-  have hscore : ∀ σ ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (score g σ) ∧
-      (∀ z, ‖score g σ z‖ ≤ B1) ∧ ∀ z z', ‖score g σ z - score g σ z'‖ ≤ B1 * dist z z' := by
+  have hscore : ∀ σ ∈ Icc (0 : ℝ) (T + l), Differentiable ℝ (e.ψ σ) ∧
+      (∀ z, ‖e.ψ σ z‖ ≤ B1) ∧ ∀ z z', ‖e.ψ σ z - e.ψ σ z'‖ ≤ B1 * dist z z' := by
     intro σ hσ
-    obtain ⟨hC2, hpos, -, -, -, -, -, hsc, -⟩ := hbt σ (hσI σ hσ)
-    have hd := score_differentiable hC2 hpos
-    have hb : ∀ z, ‖score g σ z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_right (norm_nonneg _)).trans (hsc 1 one_pos z)
-    have hfd : ∀ z, ‖fderiv ℝ (score g σ) z‖ ≤ B1 := fun z =>
-      (le_add_of_nonneg_left (norm_nonneg _)).trans (hsc 1 one_pos z)
-    refine ⟨hd, hb, fun z z' => ?_⟩
-    have := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := score g σ) (s := univ)
-      (fun x _ => hd x) (fun x _ => hfd x) convex_univ (mem_univ z') (mem_univ z)
-    rw [dist_eq_norm]
-    exact this
-  have hB1 : 0 ≤ B1 := (norm_nonneg _).trans ((hscore 0 ⟨le_rfl, by linarith⟩).2.1 0)
+    obtain ⟨h1, h2, h3, -⟩ := hpsi σ ⟨by linarith [hσ.1], by linarith [hσ.2]⟩
+    exact ⟨h1, h2, h3⟩
   -- bounds on `U`
   have hUbL : ∀ σ ∈ Icc (0 : ℝ) (T + l), (∀ a b, |U σ a b| ≤ 4 * ((B1 + B1) * BQ)) ∧
       ∀ a a' b b', |U σ a b - U σ a' b'| ≤
@@ -147,9 +161,9 @@ theorem PairEnv.primP_locLip_Icc_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ �
 `PairEnv.measAuxAe_primP_locLip`; see the module docstring). -/
 theorem PairEnv.primP_locLip_of_lt_one {ω T β c C₀ κ : ℝ} {χ : ℝ → ℝ} {W : Phase → ℝ}
     {n : ℝ} {fin ϕ : Phase → ℝ} {Cg : ℝ} (hD : PairDatum ω T β c C₀ κ χ W n fin ϕ Cg)
-    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos}
-    (hS : PairSol ω T β c C₀ fin f φ N Kε) (e : PairEnv)
-    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩) {l : ℝ} (hl0 : 0 < l)
+    {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {N : ℕ} {Kε : Pos → Pos} {ob : PairObs}
+    (hS : PairSolObs ω T β c C₀ fin f φ N Kε ob) (e : PairEnv)
+    (he : e = ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩) {l : ℝ} (hl0 : 0 < l)
     (hl1 : l < 1) :
     LocallyLipschitzOn (Ioo (0 : ℝ) T ×ˢ (univ : Set (Phase × Phase)))
       (fun q : ℝ × Phase × Phase => e.primP N l q.1 q.2.1 q.2.2) :=

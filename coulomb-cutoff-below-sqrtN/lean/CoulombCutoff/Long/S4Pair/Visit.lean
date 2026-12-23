@@ -58,8 +58,8 @@ theorem visit_long : VisitLongStatement := by
   set C : ℝ := max (432 * Real.exp 1) C₂ with hC
   obtain ⟨N₁, hN₁⟩ := two_tau_log_sq_le hβ.1 hκ.1 (δ := 1 / (64 * (L + 1))) (by positivity)
   refine ⟨C, max N₁ 3, ?_⟩
-  intro f φ N Kε hS hN t ht
-  obtain ⟨hsh, hgK, hprob⟩ := henv f φ N Kε hS
+  intro f φ N Kε ob hS hN t ht
+  obtain ⟨hsh, hgK, hprob⟩ := henv f φ N Kε ob hS
   have hN3 : 3 ≤ N := (le_max_right _ _).trans hN
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN1
@@ -96,7 +96,7 @@ theorem visit_long : VisitLongStatement := by
       _ rfl
     have ha : 0 < angleBr (z.2 - z'.2) := lt_of_lt_of_le one_pos (one_le_angleBr _)
     have hq : 0 ≤ min 1 (r0Long β κ N ^ 2 / r ^ 2) := le_min zero_le_one (by positivity)
-    have hH0 : 0 ≤ PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z' :=
+    have hH0 : 0 ≤ PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z' :=
       le_trans (by positivity) key
     have hC1 : 432 * Real.exp 1 ≤ C := le_max_left _ _
     have he : Real.exp 1 * Real.exp (-1) = 1 := by rw [← Real.exp_add]; norm_num
@@ -106,12 +106,12 @@ theorem visit_long : VisitLongStatement := by
           rw [show 432 * Real.exp 1 * (Real.exp (-1) / 432 * min 1 (r0Long β κ N ^ 2 / r ^ 2) /
             angleBr (z.2 - z'.2)) = (Real.exp 1 * Real.exp (-1)) *
               (min 1 (r0Long β κ N ^ 2 / r ^ 2) / angleBr (z.2 - z'.2)) by ring, he, one_mul]
-      _ ≤ 432 * Real.exp 1 * PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+      _ ≤ 432 * Real.exp 1 * PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
             N t z z' := mul_le_mul_of_nonneg_left key (by positivity)
-      _ ≤ C * PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ N t z z' :=
+      _ ≤ C * PairEnv.Hvis ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ N t z z' :=
           mul_le_mul_of_nonneg_right hC1 hH0
   · -- the row bound
-    set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩ with he
+    set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩ with he
     have hrow := rowNormQ_one_le_of_symm (μ := e.mu t) (F := e.Vvis N t)
       (fun z z' => e.Vvis_nonneg hN1 t z z') (e.visitAux_Vvis_comm N t)
       (fun z => e.continuous_Vvis hsh hN1 t z)

@@ -63,13 +63,13 @@ theorem pairFixedTimeShift_and
   refine ⟨0, fun A hA C₁ C₂ hC₁ => ?_⟩
   obtain ⟨CA₁, N₁, HP⟩ := HP (A + 1) (by linarith) C₁ C₂ hC₁
   obtain ⟨CA₂, N₂, HQ⟩ := HQ (A + 1) (by linarith) C₁ C₂ hC₁
-  refine ⟨max CA₁ CA₂, max (max N₁ N₂) 1, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨max CA₁ CA₂, max (max N₁ N₂) 1, fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨hN1, hN2⟩, hN3⟩ := hN
-  have h1 := HP f φ N Kε hS hN1 t ht
-  have h2 := HQ f φ N Kε hS hN2 t ht
+  have h1 := HP f φ N Kε ob hS hN1 t ht
+  have h2 := HQ f φ N Kε ob hS hN2 t ht
   unfold ParamExcLong at h1 h2 ⊢
-  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+  set e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
   have hsub : {Z : Config N | OccupationCondition β C₁ C₂ Z ∧
       ¬ (P N σ Cb (max CA₁ CA₂) e t Z ∧ Q N σ Cb (max CA₁ CA₂) e t Z)} ⊆
       {Z | OccupationCondition β C₁ C₂ Z ∧ ¬ P N σ Cb CA₁ e t Z} ∪
@@ -139,14 +139,14 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
   obtain ⟨CAbad, Nbad, hbad⟩ := hbad (A + 2) (by linarith) C₁ C₂ hC₁
   refine ⟨2 * |Cδ| + |CAbad|, max (max (max Nv Nh2) (max NdV NdH))
     (max (max Nh1 NL) (max (max Nbad ⌈Real.exp ((A + 2) / cδ)⌉₊) 2)),
-    fun f φ N Kε hS hN t ht => ?_⟩
+    fun f φ N Kε ob hS hN t ht => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNv, hNh2⟩, hNdV, hNdH⟩, ⟨hNh1, hNL'⟩, ⟨hNbad, hNlog⟩, -⟩ := hN
   have hN2 : 2 ≤ N := hS.two_le
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   set g := referenceDensity ϕ Cg W fin φ N with hg
-  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε⟩ with he
+  set e : PairEnv := ⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ with he
   set μ := vlasovMeasure g t with hμ
   have htm : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   obtain ⟨-, -, hbt⟩ := hRD f hS.sol hS.init φ hS.char N hN2
@@ -173,7 +173,7 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
     rowgood_measurable_uncurry hN2 (fun t z z' => e.Vvis N t z z')
       (fun i k => rowg_measurable_Vvis e N hN2 hS.sol hS.char i k) t
   have hVrow : ∀ z, (N : ℝ) * ∫ z', e.Vvis N t z z' ∂μ ≤ (2 * |Cv| + 1) * (N : ℝ) ^ σ₀ := by
-    obtain ⟨-, hvrow⟩ := hv f φ N Kε hS hNv t ht
+    obtain ⟨-, hvrow⟩ := hv f φ N Kε ob hS hNv t ht
     intro z
     refine rowgood_real_row_le hVm (fun z z' => (e.Vvis_mem hN1 t z z').1) (by positivity) z ?_
     have hVz : Measurable (e.Vvis N t z) := hVm.of_uncurry_left
@@ -201,8 +201,8 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
   have hdV := hdelV N hNdV μ hprob (e.Vvis N t) hVm (e.Vvis_comm N t)
     (fun z z' => e.Vvis_mem hN1 t z z') hVrow p hθp
   -- `H_D / b`
-  obtain ⟨hHsup, -⟩ := hh1 f φ N Kε hS hNh1 t ht
-  obtain ⟨-, hHrow⟩ := hh2 f φ N Kε hS hNh2 t ht
+  obtain ⟨hHsup, -⟩ := hh1 f φ N Kε ob hS hNh1 t ht
+  obtain ⟨-, hHrow⟩ := hh2 f φ N Kε ob hS hNh2 t ht
   set b : ℝ := (|Ch1| + 1) * lScale N ^ (σ / 2) * (τ ^ 3 * M) with hb
   have hLs : 1 ≤ lScale N ^ (σ / 2) := Real.one_le_rpow hL1 (by positivity)
   have hb0 : 0 < b := by positivity
@@ -221,9 +221,10 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
     ENNReal.div_ne_top (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hHb _ _)) hbne
   set H₂ : Phase → Phase → ℝ := fun y y' => (e.HDg N t y y' / ENNReal.ofReal b).toReal
     with hH₂
-  have hHm : Measurable (Function.uncurry (e.HDg N t)) :=
-    rowgood_measurable_uncurry hN2 (fun t z z' => e.HDg N t z z')
+  have hHm : Measurable (Function.uncurry (e.HDg N t)) := by
+    have h := rowgood_measurable_uncurry hN2 (fun t z z' => e.HDg N (clampT T t) z z')
       (fun i k => rowg_measurable_HDg hD hS i k) t
+    rwa [clampT_of_mem ht] at h
   have hH₂m : Measurable (Function.uncurry H₂) := (hHm.div_const _).ennreal_toReal
   have hH₂sym : ∀ y y', H₂ y y' = H₂ y' y := fun y y' => by
     simp only [hH₂, e.HDg_comm N t y y']
@@ -264,7 +265,7 @@ theorem rowGood_exists_long : RowGoodExistsStatement := by
             _ ≤ (|Ch2| + 1) * ((N : ℝ) ^ σ₀ * b) := by gcongr
             _ = (|Ch2| + 1) * (N : ℝ) ^ σ₀ * b := by ring
   have hdH := hdelH N hNdH μ hprob H₂ hH₂m hH₂sym hH₂mem hH₂row p hθp
-  have hbad' := hbad f φ N Kε hS hNbad t ht
+  have hbad' := hbad f φ N Kε ob hS hNbad t ht
   -- `b D_0 ≤ D_0 L^σ τ³ M`
   have hbD : b * D0Long κ N ≤ D0Long κ N * (lScale N ^ σ * τ ^ 3 * M) := by
     have hD0 : 0 ≤ D0Long κ N := Real.rpow_nonneg (lScale_pos' hN1).le _
@@ -361,7 +362,7 @@ theorem Y_rows_long : YRowsStatement := by
   refine ⟨1, one_pos, fun Cb _ σ _ => ⟨0, fun A hA C₁ C₂ _ => ?_⟩⟩
   set M₀ : ℝ := 4 * Real.pi * R + 1 with hM₀
   have hM₀0 : 0 ≤ M₀ := by positivity
-  refine ⟨2 * (M₀ + (A + 1)) + |CE|, max N₁ 2, fun f φ N Kε hS hN t ht => ?_⟩
+  refine ⟨2 * (M₀ + (A + 1)) + |CE|, max N₁ 2, fun f φ N Kε ob hS hN t ht => ?_⟩
   have hN1' : N₁ ≤ N := le_trans (le_max_left _ _) hN
   have hN2 : 2 ≤ N := hS.two_le
   have hN1 : 1 ≤ N := by omega
@@ -427,7 +428,7 @@ theorem Y_rows_long : YRowsStatement := by
     · intro z
       rw [integral_const_mul]
       exact mul_le_mul_of_nonneg_left
-        (yrows_mean_le hgm hR0 (hR f φ N Kε hS t ht) hprob hKc'.measurable hK0 hK2 z.1)
+        (yrows_mean_le hgm hR0 (hR f φ N Kε ob hS t ht) hprob hKc'.measurable hK0 hK2 z.1)
         (by positivity)
   have hE1 := hrowB G hGc (fun y => norm_nonneg _) (fun y => (hGb y).1) (fun y => (hGb y).2)
   have hE2 := hrowB (fun y => G (-y)) (hGc.comp continuous_neg) (fun y => norm_nonneg _)
@@ -439,10 +440,10 @@ theorem Y_rows_long : YRowsStatement := by
       Nat.cast_sub hN1, Nat.cast_one]
     exact mul_inv_cancel₀ (by linarith)
   have hYle : ∀ (Z : Config N) (i k : Fin N),
-      ‖(⟨ω, β, κ, χ, f, g, φ, Kε⟩ : PairEnv).Yik N t Z i k‖ ≤
+      ‖(⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ : PairEnv).Yik N t Z i k‖ ≤
         (N : ℝ)⁻¹ * G ((Z i).1 - (Z k).1) + ((N : ℝ) - 1)⁻¹ * |CE| := by
     intro Z i k
-    refine ((⟨ω, β, κ, χ, f, g, φ, Kε⟩ : PairEnv).Yik_norm_le hN2 t Z i k).trans ?_
+    refine ((⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ : PairEnv).Yik_norm_le hN2 t Z i k).trans ?_
     have hN1r : 0 ≤ ((N : ℝ) - 1)⁻¹ := inv_nonneg.2 (by linarith)
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (hE _) hN1r)
   set E1 : Set (Config N) := {Z | ∃ i, 2 * (((N - 1 : ℕ) : ℝ) * ((N : ℝ)⁻¹ * M₀) + s * b) ≤
@@ -476,7 +477,7 @@ theorem Y_rows_long : YRowsStatement := by
   apply hZ
   constructor
   · intro i
-    calc ∑ k ∈ Finset.univ.erase i, ‖(⟨ω, β, κ, χ, f, g, φ, Kε⟩ : PairEnv).Yik N t Z i k‖
+    calc ∑ k ∈ Finset.univ.erase i, ‖(⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ : PairEnv).Yik N t Z i k‖
         ≤ ∑ k ∈ Finset.univ.erase i, ((N : ℝ)⁻¹ * G ((Z i).1 - (Z k).1) +
             ((N : ℝ) - 1)⁻¹ * |CE|) := Finset.sum_le_sum fun k _ => hYle Z i k
       _ = ∑ k ∈ Finset.univ.erase i, (N : ℝ)⁻¹ * G ((Z i).1 - (Z k).1) + |CE| := by
@@ -484,7 +485,7 @@ theorem Y_rows_long : YRowsStatement := by
             one_mul]
       _ ≤ 2 * (M₀ + (A + 1)) + |CE| := by linarith [hc1 i, hthr]
   · intro k
-    calc ∑ i ∈ Finset.univ.erase k, ‖(⟨ω, β, κ, χ, f, g, φ, Kε⟩ : PairEnv).Yik N t Z i k‖
+    calc ∑ i ∈ Finset.univ.erase k, ‖(⟨ω, β, κ, χ, f, g, φ, Kε, ob⟩ : PairEnv).Yik N t Z i k‖
         ≤ ∑ i ∈ Finset.univ.erase k, ((N : ℝ)⁻¹ * G (-((Z k).1 - (Z i).1)) +
             ((N : ℝ) - 1)⁻¹ * |CE|) := Finset.sum_le_sum fun i _ => by
           rw [neg_sub]; exact hYle Z i k
@@ -498,9 +499,9 @@ def ActivePairStatement : Prop :=
   ∀ ω T β c C₀ κ : ℝ, ∀ χ : ℝ → ℝ, ∀ W : Phase → ℝ, ∀ n : ℝ, ∀ fin : Phase → ℝ,
   ∀ ϕ : Phase → ℝ, ∀ Cg : ℝ, PairDatum ω T β c C₀ κ χ W n fin ϕ Cg →
   ∀ Cb : ℝ, 0 < Cb → ∀ σ : ℝ, 0 < σ → ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ,
-    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos,
-    PairSol ω T β c C₀ fin f φ N Kε → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
-      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε⟩
+    ∀ f : ℝ → Phase → ℝ, ∀ φ : ℝ → ℝ → Phase → Phase, ∀ N : ℕ, ∀ Kε : Pos → Pos, ∀ ob : PairObs,
+    PairSolObs ω T β c C₀ fin f φ N Kε ob → N₀ ≤ N → ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ z z' : Phase,
+      let e : PairEnv := ⟨ω, β, κ, χ, f, referenceDensity ϕ Cg W fin φ N, φ, Kε, ob⟩
       0 ≤ e.Hvis N t z z' ∧ 0 ≤ e.Zstar N t z z' ∧
       ‖e.gP N (tauLong β κ N) t z z'‖ + ‖e.gP N (tauLong β κ N) t z' z‖ ≤
         C * lScale N ^ σ * (tauLong β κ N * MLong β N * e.Hvis N t z z' +
@@ -533,7 +534,7 @@ theorem active_pair_long : ActivePairStatement := by
   obtain ⟨c6, N6, h6⟩ := active_pair_J ω T β c C₀ κ χ W n fin ϕ Cg hD Cb hCb σ hσ
   set C := max 0 (max (max (max c1 c2) (max c3 c4)) (max c5 c6)) with hC
   refine ⟨C, le_max_left _ _, max (max (max N1 N2) (max N3 N4)) (max N5 N6),
-    fun f φ N Kε hS hN t ht z z' => ?_⟩
+    fun f φ N Kε ob hS hN t ht z z' => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hN1, hN2⟩, hN3, hN4⟩, hN5, hN6⟩ := hN
   have hc1 : c1 ≤ C := by simp [hC]
@@ -542,11 +543,11 @@ theorem active_pair_long : ActivePairStatement := by
   have hc4 : c4 ≤ C := by simp [hC]
   have hc5 : c5 ≤ C := by simp [hC]
   have hc6 : c6 ≤ C := by simp [hC]
-  exact ⟨(h1 f φ N Kε hS hN1 t ht z z' C hc1).1,
-    (h1 f φ N Kε hS hN1 t ht z z' C hc1).2,
-    h2 f φ N Kε hS hN2 t ht z z' C hc2, h3 f φ N Kε hS hN3 t ht z z' C hc3,
-    h4 f φ N Kε hS hN4 t ht z z' C hc4, h5 f φ N Kε hS hN5 t ht z z' C hc5,
-    h6 f φ N Kε hS hN6 t ht z z' C hc6⟩
+  exact ⟨(h1 f φ N Kε ob hS hN1 t ht z z' C hc1).1,
+    (h1 f φ N Kε ob hS hN1 t ht z z' C hc1).2,
+    h2 f φ N Kε ob hS hN2 t ht z z' C hc2, h3 f φ N Kε ob hS hN3 t ht z z' C hc3,
+    h4 f φ N Kε ob hS hN4 t ht z z' C hc4, h5 f φ N Kε ob hS hN5 t ht z z' C hc5,
+    h6 f φ N Kε ob hS hN6 t ht z z' C hc6⟩
 
 /-! ### Deterministic consequences -/
 

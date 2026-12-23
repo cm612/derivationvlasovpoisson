@@ -1202,18 +1202,15 @@ theorem adiff_shift_rows_uniform (e : PairEnv) {N : ℕ} (hN : 1 ≤ N) (t : ℝ
 
 /-- Uniform Taylor-correction increment from the material score identity.
 The shift variable is the actual velocity displacement, including in the transition region. -/
-theorem adiff_T1_increment (e : PairEnv) {N : ℕ} (hsol : IsClassicalVPSolution e.ω e.f)
-    (hchar : IsVlasovCharacteristic e.ω e.f e.φ)
-    (hg : ContDiff ℝ 1 (fun p : ℝ × Phase => e.g p.1 p.2)) (hpos : ∀ t z, 0 < e.g t z)
-    (htr : ∀ s t z, e.g s (e.φ s t z) = e.g t z)
+theorem adiff_T1_increment (e : PairEnv) {N : ℕ} {T : ℝ} (hO : e.ObsCalc T)
     (Φ : ℝ → Config N → Config N) (hΦ : IsParticleFlow e.Kε Φ) (Z₀ : Config N)
-    (Y : ℝ → Config N) (t : ℝ) (hx : ∀ᶠ s in 𝓝 t, ∀ i, (Y s i).1 = (Φ s Z₀ i).1)
+    (Y : ℝ → Config N) (t : ℝ)
+    (ht : t ∈ Set.Ioo (-1 : ℝ) (T + 1)) (hx : ∀ᶠ s in 𝓝 t, ∀ i, (Y s i).1 = (Φ s Z₀ i).1)
     (hY : DifferentiableAt ℝ Y t)
-    (hψ : ∀ i, DifferentiableAt ℝ (fun p : ℝ × Phase => score e.g p.1 p.2) (t, Y t i))
     {S D A U Δ : ℝ} (hS : 0 ≤ S) (hD : 0 ≤ D) (hA : 0 ≤ A) (hU : 0 ≤ U) (hΔ : 0 ≤ Δ)
-    (hscore : ∀ z, ‖score e.g t z‖ ≤ S)
-    (hder : ∀ i, ‖fderiv ℝ (fun v : Pos => score e.g t ((Y t i).1,v)) (Y t i).2‖ ≤ D ∧
-      ‖fderiv ℝ (fun x : Pos => score e.g t (x,(Y t i).2)) (Y t i).1‖ ≤ D)
+    (hscore : ∀ z, ‖e.ψ t z‖ ≤ S)
+    (hder : ∀ i, ‖fderiv ℝ (fun v : Pos => e.ψ t ((Y t i).1,v)) (Y t i).2‖ ≤ D ∧
+      ‖fderiv ℝ (fun x : Pos => e.ψ t (x,(Y t i).2)) (Y t i).1‖ ≤ D)
     (hforce : ∀ i, ‖particleForce e.Kε (Φ t Z₀) i - selfField e.ω e.f t (Φ t Z₀ i).1‖ ≤ U)
     (hev : ∀ i, ‖e.eVelPath Y t i‖ ≤ A)
     (hdisp : ∀ i, ‖(Y t i).2-(Φ t Z₀ i).2‖ ≤ Δ) :
@@ -1224,8 +1221,8 @@ theorem adiff_T1_increment (e : PairEnv) {N : ℕ} (hsol : IsClassicalVPSolution
   let d (i : Fin N) := (Z i).2-(X i).2
   let a (i : Fin N) := e.eVelPath Y t i
   let E (i : Fin N) := particleForce e.Kε X i - selfField e.ω e.f t (X i).1
-  let V (i : Fin N) := fderiv ℝ (fun v : Pos => score e.g t ((Z i).1,v)) (Z i).2
-  let H (i : Fin N) := fderiv ℝ (fun x : Pos => score e.g t (x,(Z i).2)) (Z i).1
+  let V (i : Fin N) := fderiv ℝ (fun v : Pos => e.ψ t ((Z i).1,v)) (Z i).2
+  let H (i : Fin N) := fderiv ℝ (fun x : Pos => e.ψ t (x,(Z i).2)) (Z i).1
   let B (i : Fin N) := inner ℝ (V i (a i) - H i (d i)) (d i)
   have he (i : Fin N) : particleForce e.Kε Z i - selfField e.ω e.f t (Z i).1 = E i := by
     have hh := hx.self_of_nhds
@@ -1247,18 +1244,22 @@ theorem adiff_T1_increment (e : PairEnv) {N : ℕ} (hsol : IsClassicalVPSolution
       _ ≤ (D*A+D*Δ)*Δ := mul_le_mul ((norm_sub_le _ _).trans (add_le_add hv hh))
         (hdisp i) (norm_nonneg _) (by positivity)
       _ = _ := by ring
-  have hmain := taylor_identity e N hsol hchar hg hpos htr Φ hΦ Z₀ Y t hx hY hψ
-  have hnorm : ‖e.taylorRHS t Z d a - longRcal e.ω e.f e.g e.Kε t X‖ ≤
+  have hmain := taylor_identity e N hO Φ hΦ Z₀ Y t ht hx hY
+  have hnorm : ‖e.taylorRHS t Z d a - e.Rcal t X‖ ≤
       (N : ℝ) * (2*S*U + D*(A+Δ)*Δ) := by
-    unfold PairEnv.taylorRHS longRcal
+    have hsrc : ∑ i, e.src t (Z i).1 = ∑ i, e.src t (X i).1 :=
+      Finset.sum_congr rfl fun i _ => by rw [show (Z i).1 = (X i).1 from hx.self_of_nhds i]
+    unfold PairEnv.taylorRHS PairEnv.Rcal
+    rw [hsrc]
     simp only [he]
-    rw [sub_neg_eq_add, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    rw [show ∀ a b c d : ℝ, -a + b + c - (-d + b) = -a + c + d from fun a b c d => by ring,
+      ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     apply (norm_sum_le _ _).trans
     calc
       _ ≤ ∑ _i : Fin N, (S*U + D*(A+Δ)*Δ + S*U) := by
         apply Finset.sum_le_sum
         intro i _
-        have hh (z : Phase) : ‖inner ℝ (score e.g t z) (E i)‖ ≤ S*U :=
+        have hh (z : Phase) : ‖inner ℝ (e.ψ t z) (E i)‖ ≤ S*U :=
           (abs_real_inner_le_norm _ _).trans
             (mul_le_mul (hscore z) (hforce i) (norm_nonneg _) hS)
         exact (norm_add_le _ _).trans (add_le_add

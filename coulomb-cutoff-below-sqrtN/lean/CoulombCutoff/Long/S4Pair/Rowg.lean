@@ -55,7 +55,7 @@ theorem rowg_PBg_row : PairDet fun N σ C e t =>
           ENNReal.ofReal (C * lScale N ^ σ * (l * tauLong e.β e.κ N)) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).1⟩
+  exact ⟨C, N₀, fun f φ N Kε ob hS hN t ht l hl => (h f φ N Kε ob hS hN t ht l hl).1⟩
 
 /-- **`eq:rowg`, second estimate** (rev3 L1146-1147): `N ‖h^l‖_{row,1} ≼ l`.
 Projection of `rowg_rows`; idea: as `rowg_PBg_row` with the `h^l` clauses of `cap_bound_long`
@@ -66,7 +66,7 @@ theorem rowg_h_row : PairDet fun N σ C e t =>
           ENNReal.ofReal (C * lScale N ^ σ * l) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).2.1⟩
+  exact ⟨C, N₀, fun f φ N Kε ob hS hN t ht l hl => (h f φ N Kε ob hS hN t ht l hl).2.1⟩
 
 /-- **`eq:rowg`, third estimate** (rev3 L1147-1151):
 `N² ‖|P^l| + l|B^l|‖²_{row,2} ≼ l`.  Projection of `rowg_rows`; idea: per shell, (sup of the pointwise cap)
@@ -79,7 +79,7 @@ theorem rowg_sq_row : PairDet fun N σ C e t =>
           ENNReal.ofReal (C * lScale N ^ σ * l) := by
   intro ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C, N₀, h⟩ := rowg_rows ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  exact ⟨C, N₀, fun f φ N Kε hS hN t ht l hl => (h f φ N Kε hS hN t ht l hl).2.2⟩
+  exact ⟨C, N₀, fun f φ N Kε ob hS hN t ht l hl => (h f φ N Kε ob hS hN t ht l hl).2.2⟩
 
 /-- rev3 `eq:rowg` (L1143-1151; B.4.4). Route: integrate `eq:cap` over dyadic shells; the three
 estimates `rowg_PBg_row`, `rowg_h_row`, `rowg_sq_row` (projections of `rowg_rows`); this is their
@@ -89,7 +89,7 @@ theorem rowg_bound : RowgStatement := by
   obtain ⟨C₁, N₁, h₁⟩ := rowg_PBg_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₂, N₂, h₂⟩ := rowg_h_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
   obtain ⟨C₃, N₃, h₃⟩ := rowg_sq_row ω T β c C₀ κ χ W n fin ϕ Cg hD σ hσ
-  refine ⟨max C₁ (max C₂ C₃), max N₁ (max N₂ N₃), fun f φ N Kε hS hN t ht l hl => ?_⟩
+  refine ⟨max C₁ (max C₂ C₃), max N₁ (max N₂ N₃), fun f φ N Kε ob hS hN t ht l hl => ?_⟩
   simp only [max_le_iff] at hN
   obtain ⟨hN₁, hN₂, hN₃⟩ := hN
   have hL : 0 ≤ lScale N ^ σ := Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _
@@ -99,9 +99,9 @@ theorem rowg_bound : RowgStatement := by
     rcases hl with rfl | rfl
     · exact Real.rpow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) _) _
     · exact hτ
-  refine ⟨(h₁ f φ N Kε hS hN₁ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_),
-    (h₂ f φ N Kε hS hN₂ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_),
-    (h₃ f φ N Kε hS hN₃ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_)⟩
+  refine ⟨(h₁ f φ N Kε ob hS hN₁ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_),
+    (h₂ f φ N Kε ob hS hN₂ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_),
+    (h₃ f φ N Kε ob hS hN₃ t ht l hl).trans (ENNReal.ofReal_le_ofReal ?_)⟩
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hL)
       (mul_nonneg hl0 hτ)
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
