@@ -47,4 +47,49 @@ theorem initial_pair_close (I : Interaction) (α Mα Λ : ℝ) (T : ℝ≥0) (c 
   rw [Measure.prod_prod, Measure.prod_prod, measure_univ, measure_univ, mul_one, mul_one]
   exact hC S.fIn S.hfIn S.N i j hij s hs
 
+
+/-- Between an initial point outside the shell and a point reaching its
+inner boundary there is a complete crossing on one closed subinterval.
+Only continuity of the radial coordinate is needed. -/
+theorem shell_crossing_interval {r : ℝ → ℝ} {b t : ℝ} (hb : 0 < b) (ht : 0 ≤ t)
+    (hr : ContinuousOn r (Icc 0 t)) (hstart : 2*b < r 0) (hend : r t ≤ b) :
+    ∃ a e : ℝ, 0 ≤ a ∧ a ≤ e ∧ e ≤ t ∧ r a = 2*b ∧ r e = b ∧
+      ∀ s ∈ Icc a e, b ≤ r s ∧ r s ≤ 2*b := by
+  let E := Icc 0 t ∩ r ⁻¹' {b}
+  have hE : IsCompact E :=
+    isCompact_Icc.of_isClosed_subset (hr.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) inter_subset_left
+  have hEn : E.Nonempty := by
+    obtain ⟨u,hu,hur⟩ := intermediate_value_Icc' ht hr ⟨hend,by linarith⟩
+    exact ⟨u,hu,mem_singleton_iff.mpr hur⟩
+  obtain ⟨e,he,hmin⟩ := hE.exists_isMinOn hEn continuousOn_id
+  have her : r e = b := he.2
+  have he0 : 0 ≤ e := he.1.1
+  have het : e ≤ t := he.1.2
+  have hre : ContinuousOn r (Icc 0 e) := hr.mono (Icc_subset_Icc le_rfl het)
+  let A := Icc 0 e ∩ r ⁻¹' {2*b}
+  have hA : IsCompact A :=
+    isCompact_Icc.of_isClosed_subset (hre.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) inter_subset_left
+  have hAn : A.Nonempty := by
+    obtain ⟨u,hu,hur⟩ := intermediate_value_Icc' he0 hre ⟨by linarith, hstart.le⟩
+    exact ⟨u,hu,mem_singleton_iff.mpr hur⟩
+  obtain ⟨a,ha,hmax⟩ := hA.exists_isMaxOn hAn continuousOn_id
+  have har : r a = 2*b := ha.2
+  have ha0 : 0 ≤ a := ha.1.1
+  have hae : a ≤ e := ha.1.2
+  refine ⟨a,e,ha0,hae,het,har,her,fun s hs => ⟨?_,?_⟩⟩
+  · by_contra! h
+    have hs0 := ha0.trans hs.1
+    have hst := hs.2.trans het
+    obtain ⟨u,hu,hur⟩ := intermediate_value_Icc' hs0
+      (hr.mono (Icc_subset_Icc le_rfl hst)) ⟨h.le,by linarith⟩
+    have heu : e ≤ u := hmin ⟨⟨hu.1,hu.2.trans hst⟩,mem_singleton_iff.mpr hur⟩
+    have hes : e = s := le_antisymm (heu.trans hu.2) hs.2
+    linarith [congrArg r hes]
+  · by_contra! h
+    obtain ⟨u,hu,hur⟩ := intermediate_value_Icc' hs.2
+      (hre.mono (Icc_subset_Icc (ha0.trans hs.1) le_rfl)) ⟨by linarith,h.le⟩
+    have hua : u ≤ a := hmax ⟨⟨(ha0.trans hs.1).trans hu.1,hu.2⟩,mem_singleton_iff.mpr hur⟩
+    have hsa : s = a := le_antisymm (hu.1.trans hua) hs.1
+    linarith [congrArg r hsa]
+
 end VPFPChaos.Endgame
