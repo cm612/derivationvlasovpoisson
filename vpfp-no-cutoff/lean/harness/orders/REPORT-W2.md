@@ -194,3 +194,9 @@
   Laplacian, and preservation of the integral from the cover to the unit
   cell (whose volume is exactly one). The four audit declarations,
   including integrability on the cell, use only standard axioms.
+
+- `Infra/Torus/FourierModes.lean` at `4f0b82c0eed47d04c76132b709e82b27fe63eb1f`
+  identifies the lifted characters with Mathlib's product-torus
+  characters and proves the exact Laplacian eigenvalue and uniform
+  bounds for every derivative. All four audited statements use only
+  standard axioms.
