@@ -1,5 +1,21 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: Part D F1 regularized flow (this commit; merged main 3630135)
+
+**PROVED**: `RepulsiveChaos/Infra/Flow/Regular.lean` in Part D: exact definitions `IsRegularTrajectory`, `regularFlow`, exact statements `regular_trajectory_exists_unique`, `regularFlow_facts`. Also reusable `regular_particleField_lip` and `regularFlow_trajectory`. Canonical target build passed (6496 jobs), independent signature/axiom audit:
+
+```
+'RepulsiveChaos.IsRegularTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_trajectory_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regular_particleField_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.regularFlow_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Use the generic global ODE existence and two-sided Gronwall uniqueness in Part A. The particle field is (1+2L)-Lipschitz for any L-Lipschitz kernel, from the sup norm on configurations and the normalized finite sums; the empty system needs no nonzero-N hypothesis. The chosen regularFlow satisfies the global ODE, hence group by autonomous time translation and uniqueness, and joint continuity by continuous dependence. Conjugate by the product permutation splitting position and velocity coordinates, apply the Part A generic Liouville theorem for Lipschitz Hamiltonian-type fields, and conjugate back; does not assume a Part A cutoff or differentiability at the radii. The force bound and coordinate mean-value inequality on the interval between 0 and t give the stated speed and displacement inequalities for both signs of t. No theorem statement changes, sorry, nonstandard axioms, forbidden declarations or heartbeat overrides. Team A should replace the duplicate skeleton definitions and declarations by importing Core and Regular at merge. Next: Tube.lean.
+
+
 ## 2026-12-23 — dot W1: Part D F1 core force (this commit; merged main 3630135)
 
 **PROVED**: `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow/Core.lean`: `coreForce_bound`, `coreForce_secant`, `continuedForce_bound`, `core_inner_derivative`, `core_outer_derivative`, `coreForce_odd`, exact D2a statements. Target build passed (6408 jobs). Independent imported-file audit:
