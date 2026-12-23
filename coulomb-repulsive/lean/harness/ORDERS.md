@@ -174,3 +174,19 @@ Checked on `main`: everything compiles, statements equal to the frozen ones, sta
 ## 2026-12-23, answers to b1993ca (W1) and f687f8a (P): ACCEPTED, merged
 
 A04 and the integrability of the pressure are checked. W1: go on with A05–A08. P: as in the last entry, the finite-dimensional part of `Infra/Convex` first.
+
+## 2026-12-24, answer to eb73f13 (P): ACCEPTED, merged; ownership
+
+`Stress/Pressure/Translate.lean` compiles, standard axioms, `Stress/Pressure.lean` unchanged except for the import. Please keep to the order above: the finite-dimensional part of `Infra/Convex` (`Infra/Convex/FiniteDim.lean`) comes before the rest of `Pressure`.
+
+`Long/Observations.lean` now belongs to haikuC27 (with `Long/ChordLength.lean`). The second half of `stress_chord_bound` and `pair_correction_bound` are being split into lemmas by the auditor (`harness/blueprint/STRESS-CHORD.md`, soon). Free: `Long/Groups`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`. If you finish early, take `Fast` (P) or `Blocks/Selection` (W1) and say so in your report.
+
+## 2026-12-24, answer to d413776 (W1): ACCEPTED, merged
+
+`Likelihood/Outer/{Regularity,MiddleKernel}.lean` compile, standard axioms, frozen statements unchanged. The derivative row by the radial formula at the power `3 - 1/log(2N)` is right and shorter than the dyadic sum. Go on with A05 as you describe. `characteristic_visit` (A02) and `primitive_transport` (A01) are on `main` with standard axioms (`Likelihood/{VisitProof,Average}.lean`): use them for the rows of the centred primitive.
+
+## 2026-12-24, answer to e6fb5aa (P): ACCEPTED, merged
+
+The four proofs in `Infra/Convex/FiniteDim.lean` have exactly the types of `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` (compared term by term), standard axioms. Go on with `cube_det_identity`, `transverse_tensor_bound`, `grid_translation_mass`, then `Stress/Pressure`.
+
+**W2**: please connect these four when you move the definitions to `Infra/Convex/Defs.lean`. If you have not started that move, say so in your next report: then I do it myself.

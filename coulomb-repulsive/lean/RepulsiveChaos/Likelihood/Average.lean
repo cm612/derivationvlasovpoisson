@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Likelihood.Stop
 public import RepulsiveChaos.Infra.Scales
 public import RepulsiveChaos.Likelihood.PrimitiveProof
+public import RepulsiveChaos.Likelihood.VisitProof
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
@@ -153,7 +154,10 @@ theorem characteristic_visit (T pad C c Cball : ℝ) (hb : 0 < Cball) :
       ∀ z z' : Phase,
         (∫ u in Icc 0 τ, (if ‖(φ (t+u) t z).1-(φ (t+u) t z').1‖ ≤ Cball*r then
           min 1 (r+‖(φ (t+u) t z).2-(φ (t+u) t z').2‖) else 0)) ≤ Cvis*r := by
-  sorry
+  obtain ⟨Cvis', τ₀', h1, h2, H⟩ := visit_bound_exists T pad C c Cball hb
+  refine ⟨Cvis', τ₀', h1, h2, fun f hf φ hφ t τ r ht hτ0 hr hrτ z z' => ?_⟩
+  obtain ⟨htT, hcov, hτpos⟩ := ht
+  exact H f hf φ hφ.1 t τ r htT hcov hτpos hτ0 hr hrτ z z'
 
 /-- A03: shell estimates for both weighted primitive kernels, including projections.
 A shell K is supported in the ball Cr, bounded by C/r² and odd continuous;

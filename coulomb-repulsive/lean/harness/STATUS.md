@@ -25,3 +25,8 @@
 | A01 `primitive_transport` | transport of the averaged pair kernel | `Likelihood/{TransportCalc,TransportProof,PrimitiveProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | D4 (part) | `stress_chord_first`: the acceleration bound, first half of `stress_chord_bound` | `Stress/Correction.lean` | PROVED (haikuC25); second half open |
 | LONG | `convex_shell_time` (time of a convex function in a shell) | `Long/{ConvexShellProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms |
+| D8 (part) | translation of tests, exchange of integrals for the smeared action | `Stress/Pressure/Translate.lean` | PROVED (dot P), standard axioms |
+| A02 | `characteristic_visit`: time spent close together by two reference paths | `Likelihood/{VisitProof,Average}.lean` | PROVED (haikuC23), standard axioms |
+| A05 (part) | regularity of flow and score, rows of the middle kernel | `Likelihood/Outer/{Regularity,MiddleKernel}.lean` | PROVED (dot W1), standard axioms |
+| X4, X5 (part) | `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` | `Infra/Convex/FiniteDim.lean` | PROVED (dot P), standard axioms; to be connected with `Infra/Convex.lean` |
+| D-LIK identity | `likelihood_identity`: the likelihood ratio along good paths, its derivative and a priori bounds | `Likelihood/{IdentityProof,Identity}.lean` | PROVED (haikuC26), standard axioms; `Identity.lean` is closed |

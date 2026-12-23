@@ -175,3 +175,7 @@ theorem) gives the conclusion with `f` and so with `hFam`. The number of initial
 note's L189-190 claim for the forward solutions. Proof: literally `forward_part_of` (Forward/Part.lean, 36 lines) with `EntropyRangeStatement` in place of
 `EntropyCaseStatement` and `hEP f E hf W hW μ hprob hsym hent k hk hko` (no `.2`) in place of `(…).2 k hk hko`; the rest (`solution_data`, `exists_isWienerMeasure`, `forward_dominate`,
 `forward_contraction`) is unchanged. About 40 lines. It is conditional (as `entropy_range_part_of`) on the path bound.
+
+## Correction 2026-12-24
+
+`trace_L1` and `mR_initial` need the hypothesis `0 < T`: for `T = 0` the class only prescribes the local trace, and mass escaping to infinity in `x` is a counterexample (haikuC28). The two theorems of the Remark do not change; for `T = 0` they are vacuous.
