@@ -310,6 +310,7 @@ public import CoulombCutoff.Long.S4Pair.ShortAverageActualMedium
 public import CoulombCutoff.Long.S4Pair.ShortAverageGoodInputs
 public import CoulombCutoff.Long.S4Pair.ShortAverageGoodScales
 public import CoulombCutoff.Long.S4Pair.ShortAverageShiftedRows
+public import CoulombCutoff.Long.S4Pair.ShortAverageMixedCap
 public import CoulombCutoff.Long.S4Pair.TaylorRowsAux
 public import CoulombCutoff.Long.S4Pair.TaylorBoundsAux
 public import CoulombCutoff.Long.S4Pair.Taylor
