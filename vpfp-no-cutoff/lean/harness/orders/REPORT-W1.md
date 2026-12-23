@@ -1,5 +1,29 @@
 # W1 report — Part C, forward equation
 
+## 2026-12-23 — dot W1: total exit assembly (merged main 2a4b2e4)
+
+**PROVED**: `Stops/Total.lean`, `exit_total_of (hV : ExitVStatement I) (hQ : ExitQStatement I) (hM : ExitMStatement I) (hR : ExitRAttractiveStatement I) : ExitTotalStatement I`. The V, Q, M interfaces reproduce their blueprint statements, as authorized, since the actual files are not yet on main. Target build passed (7000 jobs); imported-file audit:
+
+```
+'VPFPChaos.Stops.exit_total_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Preserves all quantifier dependencies: initial-discard threshold chosen first, then max A0m A1 and M1 after l0,C0, then M, CA, T0,Cs0 before the six estimate constants and the maximum threshold N0. For attraction, log N ≤ N^(1/5) eventually by a checked little-o limit; for repulsion the comparison is immediate. Signs of supplied constants need not be assumed positive: each coefficient is increased to its nonnegative part before multiplying the rate. The six weighted masses from exit_decomposition then add with one common failureRate. No sorry, nonstandard axioms, or heartbeat override. Remaining dependencies precisely the four stated hypotheses; assembler itself closed. Next: Original.lean.
+
+
+## 2026-12-23 — dot W1: repulsive first-distance exit (merged main 2a4b2e4)
+
+**PROVED**: `VPFPChaos/Stops/ExitRepulsive.lean`, `exit_R_repulsive` with the exact blueprint statement and no added hypotheses. Canonical build passed (6938 jobs); independent imported-file audit:
+
+```
+'VPFPChaos.Stops.exit_R_repulsive' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Alternative proof to the occupation-time sketch: use a preceding fine mesh of width N⁻⁵; for N sufficiently large the pre-exit speed control `rd_move` ensures that a pair hitting r* is within 2r* at the preceding mesh point. The stop cannot be zero because the initial discard excludes distances ≤D², and r*<D² for large N. The mesh time is strictly before ζ₁, so the weighted exit integrand is bounded by the corresponding mesh survivor integrand using monotonicity of Aint. The exact positive Coulomb pole, uniform on the torus via the nearest period representative, gives H₂≥Σ|v|²+c(log N)²/2 whenever the pair is in this small sphere and the configuration is in Aset. Since λ≥λ₀/2 the dual weight retains exp(−λ₀c(log N)²/1020), hence after Hölder the gain exp(−λ₀c(log N)²/1024)≤N⁻⁸ for sufficiently large N. A crude radial integral cut off at 1 suffices, with a finite constant independent of N. The N² pairs and O(T₀N⁵) mesh points yield even C N⁻¹≤C N⁻¹/⁵. No hidden exponent loss, no need for angular lemma or occupation estimates. No sorry, forbidden axioms or heartbeat override.
+
+Part D: the collision-tube estimate was independently built with standard axioms, but retained unpublished locally when Team A's new orders at 9985319 requested prioritizing Part C and freezing Infra/Flow at Core/Regular. Next: Total.lean.
+
+
 ## 2026-12-23 — dot W1: Part D F1 regularized flow (this commit; merged main 3630135)
 
 **PROVED**: `RepulsiveChaos/Infra/Flow/Regular.lean` in Part D: exact definitions `IsRegularTrajectory`, `regularFlow`, exact statements `regular_trajectory_exists_unique`, `regularFlow_facts`. Also reusable `regular_particleField_lip` and `regularFlow_trajectory`. Canonical target build passed (6496 jobs), independent signature/axiom audit:
