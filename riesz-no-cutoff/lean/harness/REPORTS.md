@@ -260,3 +260,16 @@ No new statement batch will be submitted before the open review corrections are 
 - PROVED declarations above have axiom output exactly `[propext, Classical.choice, Quot.sound]`; packaged corollaries retain `sorryAx` only through their listed OPEN components.
 - Checks: full R2 `lake build RieszChaos` succeeded (6865 jobs); focused audits covered 30 declarations. Remaining work is R3, R4, then the independent R5/N=0/N=1 audit and Gate 2a.
 - R2 code commit: `5dc515d3783683816599ca71139b9758977bdcfe`.
+
+## 2026-12-23 — R3 estimates and generic proof closures
+
+- done — Merged `main` through `3630135`, including the R2 acceptance and its two additions; no B12–B19 work was started.
+- done — B05.1–.4: symbols and every phase derivative are jointly continuous on `[0,T+1] × Phase`; locality is now equality for `r ∈ [0,s]` plus collision-free residual equality. The `C¹` and post-`T` cutoff formulations are retained; `exists_uniformPolynomialSymbolBounds` is PROVED.
+- done — B07: `RegularisedBackwardData.Pkernel` is jointly continuous, phase-`C¹`, bounded with bounded phase derivatives, differentiable in `s`, symmetric and separately centred; `backward_particle_identity` and `backward_terminal` are PROVED. B06 remains universally quantified over propagator data.
+- done — B08.1–.2: `lemma_mid` now takes compact shell families with `d ≤ 2-α`, common `σ`, and constants/thresholds ordered as `eventually N, ∀ z ∈ K`; `UniformShellTimeStarBound` makes the independence explicit.
+- done — B08.3: exact affine `eq:scales`/`eq:midtable` rows, `midScaleDataSubcritical`, `midScaleDataCoulomb`, `exists_midScaleData`, both `shellMidScaleData` witnesses and all 16 uniform-threshold bounds are PROVED by endpoint rational arithmetic.
+- done — Generic closures: `exists_hasSpectralResolution`, `spectralLogMass_eq_of_resolution`, `exists_secondChaosLimit`, `isSecondChaosLimit_eq_ae_of_resolution`, `secondMoment_pairKernelAverage`, `hsNormSqAlong_eq_of_basis` and `exists_countableCentredBasis` are PROVED.
+- done — Added `exists_adjointRepresentative_flat` with the exact flat-profile corollary hypotheses; it is OPEN, as are the analytic micro, backward and `lemma_mid` estimates. The R5 audit will include the required headline object/existence-node table.
+- Axiom audit: every declaration marked PROVED above prints exactly `[propext, Classical.choice, Quot.sound]`; `lemma_mid` and `exists_adjointRepresentative_flat` retain explicit `sorryAx` and are not claimed as proved.
+- Checks: full `lake build RieszChaos` succeeded (6871 jobs); focused audit covered 46 declarations. There are 45 direct open nodes after the eight closures and the one new flat-profile existence node.
+- R3 code commit: `bf0812433739e6de3bbe5e08f142a0ba26f8f964`.
