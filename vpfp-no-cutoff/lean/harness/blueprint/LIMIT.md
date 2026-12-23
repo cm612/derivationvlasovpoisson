@@ -824,3 +824,14 @@ theorem field_continuous (I : Interaction) {T : ℝ} {Bd : ℝ} {h : ℝ → Pha
   `s ∈ (t_0-η, t_0+η)`, which contributes `≤ C η^{1/2}` for all `t`, and use dominated convergence on `s < t_0-η`; or substitute `s = t - r` in the kernel only after bounding.
 * `field_continuous`: for `r > 0`, `E_t(x) = ∫ h_t(y,v) K_c(x-y) dz + O(r^{1-3/256} Bd)` uniformly in `(t,x)` (`Kc`, `kconv_near_bound`). `K_c` is bounded and uniformly continuous (periodic on the torus, `→ 0` at infinity on `ℝ³`), so the first term is continuous in `t` for each `x` (weak continuity, `g(z) = ⟨K_c(x - z.1), e⟩`)
   and equicontinuous in `x` uniformly in `t` (`‖h_t‖_{L¹} ≤ Bd`); hence jointly continuous. A uniform limit of continuous functions is continuous.
+
+## 7. `Pfree_backward` in the form used by M1 (orchestrator; statement `Pfree_backward_full` in `harness/blueprint/lean/LimitM.lean`; implies `Pfree_backward`)
+
+**File `Limit/Backward.lean`.** With the fixed Gaussian `γ(u,w)` (`gam_smul_scale`, `Pfree_time_continuous` in `Limit/Dual.lean`): `P_τφ(z) = ∫ γ(u,w) φ(x + τv + a, v + b)`, `b = τ^{1/2} w`, `a = τ^{3/2}u + τ b/2`, also at `τ = 0`.
+(a) If `φ` is smooth with bounded derivatives, `∂_{x}P_τφ·e = P_τ(∂_xφ·e)`, `∂_vP_τφ·e = P_τ(∂_vφ·e + τ ∂_xφ·e)`. Hence, by induction on the order over the class of smooth functions with all derivatives bounded (closed under directional derivatives), `P_τφ` is smooth, for all `τ ≥ 0`.
+(b) Decay: `φ` and its derivatives vanish for `|v| > R`, so `|P_τ g| ≤ ‖g‖_∞ γ{|v + τ^{1/2}w| ≤ R} ≤ C e^{-c|v|²}` for `τ ≤ 1`. (c) Continuity in `(τ, z)` of `P_τ g` for `g` bounded continuous: dominated convergence, dominated by `‖g‖_∞ γ`; apply to the derivatives through (a);
+`Δ_vP_τφ = P_τ(Δ_vφ + 2τ ∇_v·∇_xφ + τ² Δ_xφ)`. (d) The equation for `τ > 0`: `P_τφ(z) = ∫ φ(z'')Γ_τ(x''-x-τv, v''-v)dz''`, derivative in `τ` under the integral, and the pointwise identity `∂_τΓ = σ(τ∇_a+∇_b)·(τ∇_a+∇_b)Γ` (explicit Gaussian: `field_simp; ring` after
+writing `Γ = Cτ^{-6}e^{-q}`), which gives `σΔ_v` of the kernel, while `-v·∇_aΓ` is `v·∇_x` of it. Alternative for (d) without differentiating the kernel in `τ`: the Taylor expansion of `P_δψ` at `δ = 0` for `ψ = P_τφ`, and the semigroup law; use it only if the first way fails.
+
+**File `Limit/DualDuhamel.lean`.** `IsLinSol`, `IsProbSolution.toLin`, `narrow_kernel` (M0), `dual_duhamel` (M1). Riemann sums as in M1 with the test functions `χ_R(z) P_{t-s_k}φ(z)`, `χ_R(z) = χ(v/R)` on the torus, `χ(x/R)χ(v/R)` on `ℝ³`; then `n → ∞` for fixed `R`, then `R → ∞`.
+Model for the first limit: `weak_timedep` in `Forward/WeakTime.lean` (dot W1), which proves the time-dependent weak form for the particle equation by differentiating `s ↦ ∫ w_s dν_s`.
