@@ -1,5 +1,15 @@
 # dot P report
 
+
+## 2026-12-23 — dot W1: F3 density and Flow interface integration
+
+**PROVED**: `Infra/Flow/Density.lean`, exact `particleFlow_facts` and `particleLaw_density`, now connected in `Infra/Flow.lean` as requested. Definitions moved once to `Infra/Flow/Defs.lean`; Core, Regular, Tube, Good and Density prove the `_proof` declarations and the original interface proves them by reference. Text comparison of all 16 theorem signatures with the frozen interface: identical (including the remaining open reference-flow theorem). Build `lake build RepulsiveChaos.Infra.Flow` succeeded (6582 jobs).
+
+Independent imported-file axiom audit: all 15 closed interface theorems — coreForce_bound, coreForce_secant, continuedForce_bound, regular_trajectory_exists_unique, regularFlow_facts, collisionTube_bound, safeWindow_agreement, goodInitial_characterize, particleFlow_facts, particleLaw_density, core_inner_derivative, core_outer_derivative, coreForce_odd, safeWindow_aeeventually, particleFlow_eventually — exactly `[propext, Classical.choice, Quot.sound]`. The pre-existing open `referenceFlow_exists` is the sole remaining sorryAx in this interface; no new placeholders.
+
+Unique entire flow gives invariant good set, group law and permutation symmetry everywhere, identity off good. The modified regularized maps that equal identity off good are Borel and eventually exactly equal to the singular group at every point in time/configuration, so the joint map is Borel. For each time, a.e. eventual equality on increasing tail sets bounds the volume of a Borel preimage by its original volume. Inverse group gives reverse inequality, hence exact volume preservation. Pushforward of the product initial density by the resulting measurable equivalence is the density given in the statement; conullness permits using zero off the good set, and the exact group gives the value along each good trajectory. No extra regularity assumption. Next `Reference.lean` (referenceFlow_exists), then A05–A08 assigned in `Likelihood/Outer.lean`.
+
+
 ## 2026-12-23 — GATE D2c READY (statement gate; proofs OPEN)
 
 Chief approvals D2b/E2a/S3 merged from main 3630135, second paper proof review and latest conditions merged from main 9985319. No changes to approved D2a/D2b/S3 statements, no edits to other teams' files. F1a merged; F §5 checkpoint d903280 remains on this branch. Resume F §§6 onward while D2c review proceeds.

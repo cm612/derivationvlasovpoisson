@@ -10,9 +10,7 @@ namespace RepulsiveChaos
 open CoulombCutoff MeasureTheory Set Filter Topology Metric
 open scoped NNReal ENNReal
 
-def collisionTube {N : ℕ} (ε σ η R m : ℝ) : Set (Config N) :=
-  {Z | ‖Z‖ ≤ R ∧ ∃ t ∈ Icc (-m) m, ∃ i j : Fin N, i ≠ j ∧
-    ‖(regularFlow ε σ η t Z i).1 - (regularFlow ε σ η t Z j).1‖ ≤ η}
+
 
 private def pairTube {N : ℕ} (B r : ℝ) (i j : Fin N) : Set (Config N) :=
   {Z | ‖Z‖ ≤ B ∧ ‖(Z i).1-(Z j).1‖ ≤ r}
@@ -120,7 +118,7 @@ private theorem tube_closed {N : ℕ} {ε σ η R m : ℝ}
     ((hS i j).image continuous_snd).isClosed
 
 /-- Deterministic mesh collision-tube estimate. -/
-theorem collisionTube_bound {N : ℕ} {ε σ R m : ℝ}
+theorem collisionTube_bound_proof {N : ℕ} {ε σ R m : ℝ}
     (hε : 0 < ε) (hσ : 0 < σ) (hσ' : σ < 1) (hR : 0 ≤ R) (hm : 0 ≤ m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ η : ℝ, 0 < η → η ≤ min ε 1 →
       MeasurableSet (collisionTube (N := N) ε σ η R m) ∧
@@ -145,7 +143,7 @@ theorem collisionTube_bound {N : ℕ} {ε σ R m : ℝ}
     refine ⟨A,hA,fun η hη hηmin => ?_⟩
     have hηε := hηmin.trans (min_le_left _ _)
     have hη1 := hηmin.trans (min_le_right _ _)
-    obtain ⟨hc,_,_,hmp,hbounds⟩ := regularFlow_facts (N:=n+1) hε hσ hσ' hη hηε
+    obtain ⟨hc,_,_,hmp,hbounds⟩ := regularFlow_facts_proof (N:=n+1) hε hσ hσ' hη hηε
     refine ⟨(tube_closed hc).measurableSet,?_⟩
     let δ : ℝ := η/(2*(V+1))
     have hδ : 0 < δ := by dsimp [δ]; positivity
