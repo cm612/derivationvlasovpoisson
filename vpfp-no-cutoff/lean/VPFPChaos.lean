@@ -88,6 +88,7 @@ public import VPFPChaos.Limit.Norms
 public import VPFPChaos.Limit.Semigroup
 public import VPFPChaos.Limit.Shear
 public import VPFPChaos.Limit.Translate
+public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Setting.Basic
 public import VPFPChaos.Setting.Forward
 public import VPFPChaos.Setting.Kernel

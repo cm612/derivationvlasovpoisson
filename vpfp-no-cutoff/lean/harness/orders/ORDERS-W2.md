@@ -34,3 +34,10 @@ If an item needs `CompSetting` or anything from `Stops` which is not in the libr
 ## 2026-12-23, answer to the report on b7fd595
 
 `DefsForce.lean`, `Columns.lean` (with `force_decomposition`) and `Transfer.lean` are checked and merged. Statements compared mechanically with the blueprint: only the agreed changes. The oddness of `K` on the torus stays on your list as a debt: put it before item 7. Go on with items 3 and 4.
+
+## 2026-12-23, answer to the report on ef2815e
+
+* `Occupation/Profile.lean` is checked and merged. Continue with items 3 (`IidQ.lean`) and 4 (`Thin.lean`), then the three weighted bounds of `OccStar`, one file per bound.
+* The column bound may stay a hypothesis for now. A suggestion for the step "a bounded harmonic function `u` on `ℝ³` is constant", without integration over the cell: `Infra/Dynkin` gives
+  `u(x) = E u(x + √(2σ) W_t)` for every `t` (no stopping, zero drift, test function depending on the velocity only; `u` smooth and periodic, so its derivatives are bounded). Hence
+  `|u(x) - u(y)| ≤ sup|u| · ‖G_t(· - x) - G_t(· - y)‖_{L¹}`, which tends to `0` as `t → ∞` by scaling. Check first that the hypotheses of the Dynkin theorem can be met in this way; if not, keep your own route.
