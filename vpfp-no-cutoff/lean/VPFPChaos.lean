@@ -10,6 +10,7 @@ public import VPFPChaos.Hierarchy.Mollify
 public import VPFPChaos.Hierarchy.MollifyLim
 public import VPFPChaos.Hierarchy.PowIncrement
 public import VPFPChaos.Hierarchy.Scales
+public import VPFPChaos.Hierarchy.Stop
 public import VPFPChaos.Hierarchy.Weight
 public import VPFPChaos.Hierarchy.YnormLemmas
 public import VPFPChaos.Infra.Dynkin.Formula
