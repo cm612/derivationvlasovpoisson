@@ -5,6 +5,9 @@ public import CoulombCutoff.Setting.Data
 public import CoulombCutoff.Setting.Densities
 public import CoulombCutoff.Setting.CutoffKernel
 public import CoulombCutoff.Long.S1Intro.VacuumAux
+public import CoulombCutoff.Long.S6Visits.SharpnessGlue
+public import CoulombCutoff.Long.S6Visits.SharpnessMean
+public import CoulombCutoff.Long.S6Visits.SharpnessDet
 
 /-!
 # Sharpness of the trajectory estimate (rev3 §6.2, `eq:lower`)
@@ -198,10 +201,8 @@ theorem trajectory_cluster_events :
             (initialLaw fin N (E S ∩ E S')).toReal ≤
           C₂ * ((N : ℝ) ^ (2 * k) * (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - 2) +
             ∑ j ∈ Finset.Ico 1 k, (N : ℝ) ^ (2 * k - j) *
-              (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1))
-
-  := by
-  sorry
+              (cutoffScale β N ^ 3 * etaScale β N ^ 3) ^ (2 * k - j - 1)) :=
+  sharp_glue sharp_cluster_lower sharp_cluster_pair sharp_deterministic sharp_rem_mean
 
 /-- **`eq:lower`** (rev3 L2137-2140, R3.6.7; B.6.7): `ℙ(ℰ_N > (k-1)/(10√k) η) ≥ c_k N^k (ε³η³)^{k-1}`
 for `N ≥ N₀`. -/
