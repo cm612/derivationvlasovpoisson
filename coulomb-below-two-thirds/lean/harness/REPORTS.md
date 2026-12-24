@@ -323,3 +323,6 @@ Exact theorem term `ChaosF.Proofs.tested_prob_proof`. Import `ChaosF.Section4.Pr
 
 ### W1 — F partition_lengths COMPLETE
 Exact closing term `ChaosF.Proofs.partition_lengths_proof`, import `ChaosF.Section4.Proofs.PartitionLengths`. Lean checked standard axioms. Uses ceiling ratio in [b/2,b], floor multiple in [a/2,a], eventual exact scale comparisons.
+
+### W1 — F S6.Tested.of_family COMPLETE
+Exact closing term `ChaosF.Proofs.tested_of_family_proof`, import `ChaosF.Section6.Proofs.TestedFamily`. Kernel-checked standard axioms. Intersects the tests at each fibre of one deterministic time; count stays ≤N^k, confidence a+1 absorbs all fibre failures.
