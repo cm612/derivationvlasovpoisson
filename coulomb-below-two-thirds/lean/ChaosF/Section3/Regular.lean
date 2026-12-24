@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.HistoryExists
 public import ChaosF.Section3.RegularDefs
 
 /-! # Part F, Section 3: the history of entries and the regular particles (L1708-1947; nodes F-G14, F-G15) -/
@@ -16,8 +17,8 @@ namespace S3
 /-- Every continuous path without coincidences has a history of entries (finitely many labels; each cause is a closed condition for a fixed current set).
 The block must lie in the window on which the reference flow is given (`D.tf < pad`; true for large `N`, as `D.tf ≤ 2H`). -/
 theorem exists_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) (hk : 0 < D.k) :
-    ∃ H : Entries N, H.IsHistory D := by
-  sorry
+    ∃ H : Entries N, H.IsHistory D :=
+  ChaosF.Proofs.exists_history_proof hN D hD hpad hk
 
 /-- **The bounds for the regular particles** (L1766-1947), for every history: from the reference tests, the force tests and the bounded groups.  No bound on the number of entered labels
 is used except in the last clause of `RegularBounds`. -/
