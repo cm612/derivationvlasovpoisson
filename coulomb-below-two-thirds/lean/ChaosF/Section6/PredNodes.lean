@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.ProbeProduct
 public import ChaosF.Section6.Proofs.PriceTotal
 public import ChaosF.Section6.Proofs.CanonShift
 public import ChaosF.Section6.Proofs.CandWeight
@@ -114,8 +115,8 @@ theorem probe_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A �
       (∀ e, scBf N / 2 ≤ ‖(F.rel s Zh (M e).1 (M e).2 F.α).2‖) → ∀ z : Fin n → ℝ, (∀ e, z e ∈ Icc (F.E.ε N) (scRho N)) → ∀ (ξ : Fin N → Pos) (S₁ : Finset (Fin n)),
         ∫⁻ ω, ∏ e ∈ S₁, ENNReal.ofReal (‖(F.rel s Zh (M e).1 (M e).2 F.α).2‖ / z e) *
             volume {t ∈ Icc s F.θ | ‖(F.dz s (shift Zh (glue M ξ ω)) (M e).1 (M e).2 t).1‖ ≤ κ₀ * z e} ∂(Measure.pi (F.pairLaw s Zh M)) ≤
-          ∏ e ∈ S₁, if ∃ t ∈ Icc F.α F.θ, ‖(F.rel s Zh (M e).1 (M e).2 t).1‖ ≤ A * scRf N then ENNReal.ofReal (C * (z e / scRf N) ^ 2) else 0 := by
-  sorry
+          ∏ e ∈ S₁, if ∃ t ∈ Icc F.α F.θ, ‖(F.rel s Zh (M e).1 (M e).2 t).1‖ ≤ A * scRf N then ENNReal.ofReal (C * (z e / scRf N) ^ 2) else 0 :=
+  ChaosF.Proofs.probe_product_proof P hP Bs T pad Cf cf A κ₀ hA hκ
 
 /-- A candidate has a weight comparable to the maximal one: the visit is within `A R` and the weight is computed at the radius `(A+1) R` on the full horizon. -/
 theorem cand_weight (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
