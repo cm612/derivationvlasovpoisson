@@ -196,3 +196,9 @@ the likelihood exponent is derived by conserved Hamiltonian.
 Build: 6914 jobs; both #print axioms lists are exactly
 [propext, Classical.choice, Quot.sound]. Chief may close
 flow_likelihood using FlowProofs.fe_likelihood (check binders).
+
+### P — FE5 checkpoint, 2026-12-24
+`Infra/Flow/Correction.lean`: `fe_pair_add`, `fe_pair_const`,
+and exact `fe_B_identity` compile (6912 jobs), each with
+only propext, Classical.choice, Quot.sound. The correction
+identity is purely algebraic, based on FC ordered-pair counting.
