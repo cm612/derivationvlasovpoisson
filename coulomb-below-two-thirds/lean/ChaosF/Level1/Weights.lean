@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.TreeRowProbability
 import ChaosF.Level1.Proofs.ShellDerivative
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
@@ -149,8 +150,8 @@ theorem tree_row_probability {α : Type u} [MeasurableSpace α] (μ : Measure α
           (∀ i : Fin N, ∑ a with i ∈ Finset.univ.image a.1,
             w a * ∏ u : Fin m, θ u (Z (a.1 (parent u))) (Z (a.1 u.succ)) ≤ J) →
           ∑ a, w a * ∏ u : Fin m, θ u (Z (a.1 (parent u))) (Z (a.1 u.succ)) ≤
-            2 * Real.exp 1 * ((N : ℝ) ^ (m + 1) * ∏ u, ϑ u) + 2 * n * (m + 1) * J := by
-  sorry
+            2 * Real.exp 1 * ((N : ℝ) ^ (m + 1) * ∏ u, ϑ u) + 2 * n * (m + 1) * J :=
+  ChaosF.Proofs.tree_row_probability_proof μ hn parent hparent θ hθ0 hθ ϑ hint hmean
 
 /-! ## 1.9  F110: staged restoration of positions (L9420-9590) -/
 

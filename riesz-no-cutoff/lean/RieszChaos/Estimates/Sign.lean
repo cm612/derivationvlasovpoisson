@@ -4,6 +4,7 @@ public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.Linearised
+public import RieszChaos.ProofsB.IndependentFlowSupport
 public import RieszChaos.Infra.Asymptotics
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -1213,7 +1214,8 @@ flow; it is universally quantified over every such representative. -/
 theorem exists_independentVlasovFlow {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hf : StrongProfile α T f) :
     Nonempty (IndependentVlasovFlow α T f) := by
-  sorry
+  obtain ⟨Φ, hchar, hcont⟩ := ProofsB.exists_vlasovCharacteristicFamily_of_strongProfile hα hf
+  exact ⟨⟨Φ, hchar, hcont.measurable⟩⟩
 
 /-- Non-vacuity of the measurable characteristic data at the zero profile:
 free transport is jointly measurable. -/

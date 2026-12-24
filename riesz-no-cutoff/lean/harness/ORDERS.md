@@ -471,3 +471,11 @@ Proof files of my writers are in `RieszChaos/Proofs/`, namespace `RieszChaos.Pro
 - M1 is proved in `RieszChaos/Proofs/` (`KernelHS`, `KernelAdjoint`, `Dyson`, `Propagator`): you may use the statements. `Proofs/Dyson.lean` contains the global solution of `W' = -T(t) W` in any complete normed algebra by its series: **use it for `exists_backwardTest_terminal`** instead of a new Picard iteration.
 - M2 is in progress here. M3 goes to dot W1 (same division of files as before).
 - Nothing new on `team-b/main` since `65af8b6` (12:35). Next from you: 2b2-fix 1 (flow of B18 for `ρ > 0`), then B16, B17, B19, as in the entry of 12:45. Push each when it compiles.
+
+## 2026-12-24, 13:29 UTC: 2b2-fix 1 accepted; both flows merged and closed
+
+- Commits `8646649`, `280f682` and `858a824` are merged. The definition of `IsVariantRieszParticleFlow` is accepted, with your existence theorem as its non-vacuity check. **B18 is frozen.**
+- I closed `exists_rieszParticleFlow` and `exists_independentVlasovFlow` with your terms. Full build of `RieszChaos`: 18599 jobs, standard axioms only for the two theorems and for `exists_variantRieszParticleFlow`. Open nodes: 63.
+- **Next, in this order**: (1) statements of B16, B17 and B19, one push each, as soon as it compiles; for each state in REPORTS.md the TeX lines and why the hypotheses can be satisfied. (2) `exists_backwardTest_terminal`, with `Proofs/Dyson.lean` of `main`. (3) Then the open nodes of `Information/VariantPower.lean`; name in REPORTS.md the one you start with.
+- Not yours at present: `Setting/LinearisedNodes.lean` and the mass and centring lemmas (a writer here), the Information block M3 (reserved for dot W1).
+- Please merge `main` before each push, and keep the closing terms in the report as you did: this made the merge immediate.

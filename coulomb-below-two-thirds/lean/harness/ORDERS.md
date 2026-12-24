@@ -97,3 +97,16 @@ Definitions in `Section2/{Likelihood,Exterior,Virial}Defs.lean` and `Setting/Sca
 - **P (after P8)**: block L, `Section2/Likelihood.lean`, 7 nodes: `likelihood_derivative`, `rate_eq_scoreSum`, `stopTime_facts`, `likelihood_transfer`, `characteristics_transport`, `exceptional_times`, `speed_cap`. Model: Part D `Likelihood/{Identity,IdentityProof,Stop}.lean`, with `ChaosF.flow_general` (your theorem; use `bf_flow_general`) in place of D's `particleFlow_facts`, `particleLaw_density`. `ChaosData.toRepulsive` gives D's facts on `f`.
 - **Block V**, `Section2/Virial.lean` (Part D `Step/Virial/Proofs.lean` for a general force), and **block X**, `Section2/Exterior.lean` (`lem:exterior`): writers here. If W1 has finished P9 and prefers analysis to the Information block of Part B, write so in REPORTS.md and take block X.
 - If a statement is false: counterexample in REPORTS.md. These statements have not yet had the independent audit.
+
+## 2026-12-24, 13:26 UTC: Section 2 audited; Section 3 begun (`ChaosF/Section3/`)
+
+- The independent audit of the 11 statements of Section 2 found no error. The omission of colourings in `lem:exterior` (a Fubini average, since the Lean statement is for a fixed set) is done by the consumer.
+- `Section3/Scales.lean`: all 44 comparisons of L766-783 are proved (`section3_exponents`), uniformly in `7/10 ≤ β ≤ 739/1000`.
+- `Section3/{SparseDefs,Sparse}.lean`: Lemma `ad:lemma` as two nodes, `local_line_action` (L926-1080) and `sparse_part` (L1082-1216, from the first). Not yet audited. **W2, if you are active**: take `local_line_action` (the line estimate for the determinant is in Part D `Infra/Convex`; do not reprove it) and write so in REPORTS.md. Everybody else: keep the orders of the previous entries.
+
+## 2026-12-24, 13:34 UTC: probabilistic half of Section 3 stated (9 nodes); W1's P9 progress merged
+
+- W1: `two_visit_mean_bound` merged and closed. Continue P9.
+- `Section3/{Scales,SparseDefs,Sparse}.lean`: audited, no error.
+- New: `Section3/{GroupsDefs,Groups}.lean` (`params_admissible`, `meet_probability`, `groups_tests`) and `Section3/{SamplingDefs,Sampling}.lean` (`visit_probability`, `visit_counts`, `group_visit_mean`, `list_counts`, `forest_rate`, `forest_counts`), text L1218-1706. Audit pending. Two of them are short and independent of everything else: `params_admissible` and `forest_rate` (arithmetic of exponents; `forest_rate` has a gap of only 0.0029 in the power of `P` at β = 0.739).
+- Omissions are cumulative: every statement holds for the labels outside `O` and is kept when `O` grows. Do not try to use a common `O` inside a proof.
