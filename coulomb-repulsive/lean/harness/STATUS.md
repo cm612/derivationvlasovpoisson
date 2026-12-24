@@ -159,3 +159,4 @@
 | BLOCKS LG2 | `connected_set_probability` | `Blocks/Launch/{Chain,Connect}.lean` | PROVED (haikuC37), standard axioms |
 | STRESS-REST B9b, B9c | `retained_i1_variation`, `retained_i2_variation` | `Stress/Rest/{FrozenFTC,AffineVariation}.lean` | PROVED (dot W1), standard axioms; for `transition_correction_bound` the splitting and the assembly are left |
 | STEP-REST SM1-SM4, RP2, RP3 | `geometric_output_mono`, `geometric_output_restrict`, `stepAbsoluteError_mono`, `remove_components`, `edge_price_consequences`, `reference_pair_dwell` | `Step/Rest/{Monotonicity,RemoveComponents,EdgePrices,ReferenceDwell}.lean` | PROVED (dot P), standard axioms |
+| BLOCKS LG6 | `ball_batch_tail` | `Blocks/Launch/Ball.lean` | PROVED (haikuC37), standard axioms; LG3 and LG8 left for `launch_group_test` |
