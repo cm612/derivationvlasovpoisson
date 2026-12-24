@@ -1161,3 +1161,47 @@ Exact frozen `ChaosF.Proofs.price_times_impulse_proof` in `Section4/Proofs/Price
 Import `ChaosF.Section6.Proofs.FrozenMean`, then close the frozen theorem with
 `exact ChaosF.S6.frozen_mean_proof P hP Bs T pad Cf cf A hA C m`.
 The proof and all its helpers are on `dot/w2` at `c8274d15`. The statement after the name is byte-identical to `PredNodes.lean`. The pinned ordinary `lake build +ChaosF.Section6.Proofs.FrozenMean` completed successfully (20,914 jobs). A separate Lean replay of the exact import and closing term in a scratch copy of `PredNodes.lean` printed only propext, Classical.choice and Quot.sound for `ChaosF.S6.frozen_mean`. The proof conditions on the right offset, approximates the left predictor by the row-controlled affine-flow model, cancels eight fine-force moments, and integrates the resulting signed conditional estimate on exactly the coarse gate of `Jw`. Main was not edited. Continuing with `sign_matchings`.
+### P — S5.weighted_error: complete assembly with exponent c=1/60
+
+Four new modules `WeightedScales`, `WeightedPieceScales`, `WeightedFinalAssembly`, `WeightedError` prove `w:all` from the exact future-visit theorem and the exact unweighted force-sum theorem. The existing checked `visit_rows_proof` is imported and used in the large-m regime with the common endpoint tests. In the small-m regime, `future_enlarged_radius` gives r≤h and the previously checked `w:gain` is used. Uniformly for the whole β range, CPlus≤7N^(1/8), A_*≤6N^(1/4); the four weighted scales are bounded by 44ph N^(-1/30), the large-m row scale by 28ph N^(-1/30), before logarithmic coefficients. Log absorption gives c=1/60. In the large-m case both orientations' row omissions are removed componentwise from the input retained list. Direct pinned Lean builds of all four modules (and existing VisitRows) succeeded; separate exact frozen-copy check `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/weighted-root-exact.lean` exited 0. All ten new/copy declarations audited with #print axioms: standard only.
+
+Chief closing term (after importing `ChaosF.Section5.Proofs.WeightedError`):
+
+```lean
+exact ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+  (future_visit_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+  (S4.force_difference_sum χ hχ T pad Cf cf (a+1) (by linarith) r hr Cl ml m₁)
+```
+
+The exact theorem inputs are not new axioms; main's theorem will inherit only the still-open Section 4 dependencies of these inputs. No frozen statement changed.
+
+### P — S4.pair_difference: closed proof under corrected Env.Good.core
+
+After merging the chief's corrected main b1c201db, `ChaosF/Section4/Proofs/PairDifference.lean` now proves the exact frozen `S4.pair_difference` statement, with m=0 (no logarithms needed). The new derivative bound `hE.core` is used to obtain a quantitative core secant uniformly over ζ. Near zero the deliberately weaker square-root envelope is valid even when the secant crosses the origin; there is no derivative assumption at zero. When r≤2ε, the actual individual price-square cap forces u to be the issuing relative speed (uniform β), so the projected coordinate has strictly positive derivative, its zero-time set is null, and the compact square-root singularity is integrable by the monotone change-of-variables theorem. The far term uses the price minimum and a time-gap estimate, covering even slow and shortened steps. The final bound is 56 L(1+Cf) b_e Δ for both K_ε and K^R.
+
+New modules: PairRadial, PairUnitSecant, PairKernelSecant, PairProjectionIntegral, PairFarIntegral, PairReference, PairInnerScales, PairEnvelopeIntegral, PairDifference. Direct pinned Lean checks (with actual corrected StepDefs) all succeeded. `/tmp/pair-difference-axioms.lean` printed standard axioms only for 19 declarations, including `pair_difference_proof`; no sorryAx. Chief: import `ChaosF.Section4.Proofs.PairDifference` and close the frozen theorem by
+```lean
+exact ChaosF.Proofs.pair_difference_proof χ hχ T pad Cf cf Cl ml
+```
+Next: pointwise_difference using the corrected ratio bound. No shared or frozen files edited.
+
+### P — S4.pointwise_difference: all deterministic and test interfaces checked
+
+Twelve new modules in Section4/Proofs: PointwiseCutoff, PointwiseExteriorSecant, PointwisePairCosts, PointwiseDisplacement, PointwiseOmissions, PointwiseScales, PointwiseExteriorTests, PointwiseFDiff, PointwiseNearCost, PointwiseSumAssembly, PointwiseRatioInput, PointwiseNearBound. The fixed outer cutoff is Lipschitz in the Coulomb force itself, so the identical missed-source cost works for the full force and K^R even for unbounded omitted-source displacement. Exterior secants on S₀, all-source reference impulse tests at both issuing times on every shortened interval, and the uniform exterior displacement O_L(h² a₁) on the good endpoints are checked. Component omissions use the symmetric near graph only for expanding the bad set; they leave S₀ unchanged. In particular the existing relative bound in InnerLists provides the simultaneous half-bound, so the checked pair-specific ratio_bound_of_half suffices without altering source-list hypotheses. The near-price algebra and the far/miss/internal sum reductions are checked. `/tmp/pointwise-all-helpers.lean` checks all the new public declarations (standard axioms only). The final copied root assembly is under elaboration; the exact ratio theorem will be used from its checked proof module (no frozen-root import).
+
+### P — S4.pointwise_difference: exact frozen root proof assembled
+
+`PointwiseDifference.lean` now proves `ChaosF.Proofs.pointwise_difference_of_ratio`, with the exact unchanged frozen conclusion and `PointwiseRatioInput` as its only explicit theorem input. This input is the exact, already-checked `ratio_bound_of_half` theorem from Section4/Proofs/RatioBound (with ratioHalf and ratioRho definitionally expanded); it is not an extra model assumption. The simultaneous half-bound follows directly from InnerLists.relative, so no new source-list restriction is needed. Both target and all near neighbours are exterior-good after bounded omissions. The proof uses the full fixed S₀ for every near and matrix sum and the identical omitted-source term for both kernels. Direct pinned Lean compilation and `#print axioms` of the root proof succeeded with only [propext, Classical.choice, Quot.sound].
+
+Chief closing term after importing `ChaosF.Section4.Proofs.PointwiseDifference` and the existing `ChaosF.Section4.Proofs.RatioBound`:
+
+```lean
+exact ChaosF.Proofs.pointwise_difference_of_ratio χ hχ T pad Cf cf a ha r hr Cl ml m₁
+  (ChaosF.Proofs.ratio_bound_of_half χ hχ T pad Cf cf Cl ml m₁)
+```
+
+The local rebuild of the long RatioBound dependency chain (after main's Env.Good update) is still running; the local closing-term check with that actual theorem will follow. The 34 helper declarations and the assembled root are checked; no new axioms, sorry, or frozen statement changes.
+
+### P — S4.pointwise_difference unconditional replay
+
+The entire RatioBound dependency chain has now rebuilt locally after the correction on main. `PointwiseDifferenceFinal.lean` imports the actual checked `RatioBound` theorem and the previous assembly, and the exact frozen statement is closed by `ChaosF.Proofs.pointwise_difference_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁`. Pinned Lean direct build and `/tmp/pointwise-final-axioms.lean` exited 0; both `ratio_bound_of_half` and `pointwise_difference_proof` print exactly [propext, Classical.choice, Quot.sound]. **No remaining proof input for this node.** The chief should import PointwiseDifferenceFinal and use the one-line term above. In future_visit_error and weighted_error the only still-open Section 4 dependency is W1's force_difference_sum. Go on with S5.coef_lists.
