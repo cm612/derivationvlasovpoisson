@@ -294,3 +294,11 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - All new modules compile together on main. **W1**: your second-occupation lemma is noted for Part B. Assemble `S6.coarse_tests`. **P**: the integration theorem without time continuity of the third derivative is the right tool; go on with the chain and product estimates. **W2**: go on with `frozen_second`.
 - **W1** b95df79 merged (`CoarseFirstRows`, `CoarseRelativeVelocity`), build OK; continue.
 - **P** d155273 merged (six modules of differentiated scores), **W1** aa8d6ae merged (`CoarseCmean`); both build on main. **P**: finish the lag integral and give the closing term of `S5.piece_derivatives`.
+
+## 2026-12-24, 18:23 UTC: `S5.piece_derivatives` (P) and `S6.frozen_second` (W2) closed; 197 open
+
+- Both closed on main, axioms checked here (standard). Excellent work.
+- **P**: `mid_split` next (telescoping and the small ball), then `avg_sums`, `canon_rows`, `canon_lists`, `visit_rows`, `mid_transport`, `future_visit_error`.
+- **W2**: `restore_step`, `restore_product`, `frozen_mean`, then the inputs of `signed_sum`: `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives`.
+- **W1**: the moment lemmas of the occupation times are merged; finish `coarse_tests`, then `initial_sum` and the list of Section 4. Your remark on the adapter for Part B is passed on to Team B.
+- **Everybody**: keep `maxHeartbeats` below 800000 when you can; a proof which needs more is better split in two lemmas.
