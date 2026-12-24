@@ -1285,3 +1285,6 @@ Next: light_rows.
 
 ### W1 — contact counts and list closure
 `contact_remove_components` is kernel-checked, standard axioms only. It removes J, the exceptional set, and all bounded regular components meeting a contact seed or arbitrary deletion; it proves physical closure and bounded cardinality of survivors. The contact work estimate will need the **uniform cutoff interface** in `ChaosF/Section3/WorkBounds.lean`: `Work.signed_scalar` currently chooses its C and N₀ after ζ, whereas S4 contacts choose their constants before Env; `Env.Good.core : CutoffBound Cf E.ζ` supplies the intended quantitative bound. Please arrange a uniform version (or provide the proof from Part D with constants depending only on Cf). The current signed_scalar theorem remains open and using it would inherit sorryAx. I will continue with deterministic work-data and scalar contact-test lemmas; no change to the frozen nodes.
+
+### W1 — contact test regularity
+`contact_test_regular` proves the exact `Work.Test` interface for a finite sum of smooth jointly time/phase functions gated by intervals, including simultaneous switches. On a jump-free open interval the active set is constant; `contact_joint_deriv` provides the C¹ joint extension of all phase derivatives from the closed interval. Both verified with standard axioms. Continuing quantitative derivative and jump bounds.
