@@ -58,3 +58,8 @@ Total about 9000 lines.  Biggest conceptual risks: (i) `group_pair_comparison` (
 ## Correction 2026-12-24 (GB3, found by haikuC36, checked by the chief)
 
 `gap_square_bound` (GB3): hypotheses `StressData p a` and `0 < H` added. Without them the positions need not be the integral of the velocities (`StressPaths` is a pair of arbitrary functions), and the statement fails for a path that jumps. In GB6–GB8 both follow from `LongData`; no frozen statement changes.
+
+## Clarification 2026-12-24 (GB7, GB8; question of haikuC36, answered by the chief)
+
+The comparison (paper, before `V:gaps`) is symmetric: `|d_ξ(Z_i(t)) - d_ξ(Z_l(s))|² ≤ C (|s-t| ∫ K_i + P_il(s))` along the path of label `i` from `t` to `s` and then the chord at time `s`. In GB7 "backwards" means the same path read in the other direction,
+so only the kinetic term of label `i` occurs. In GB8 the bound of `gap_ξ(Z_l(s))` is independent of `ξ`, so `Real.sSup_le` and `lintegral_mono_ae` suffice: no measurability of the supremum, no compactness.

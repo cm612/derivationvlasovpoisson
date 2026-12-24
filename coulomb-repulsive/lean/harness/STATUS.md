@@ -185,12 +185,14 @@
 | Long/Affine `group_cost_sum` | AC7 `group_cost_integral`, measurability and integrability of all summands | `Long/Affine/{Integrable,Cost}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms, statement unchanged |
 | LONG-PROOFS GB1, GB2, GB4, GB5 | `groupObservation_facts`, `integral_mem_closedBall`, `lintegral_dominated_sum`, `mean_gap_minimal` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB3, WP1 | `gap_square_bound`, `slope_difference_gap` | `Long/Affine/{GapPath,Gap}.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS GB6 | `gap_observed_anchor_slope` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
 | BLOCKS RG5, `regular_block_geometry` | `regular_block_geometry` | `Blocks/Regular/Assembly.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; `Blocks/Selection.lean` has no open statement left. 33 open statements in Part D |
 | BLOCKS RC1 | `regular_groups_fast` | `Blocks/Regular/Fast.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC2 | `projection_dwell_integral` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC5 | `pair_pass_impulse` (now `pair_pass_impulse_of_sigma_le_one`) | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |

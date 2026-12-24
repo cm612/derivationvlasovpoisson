@@ -148,4 +148,112 @@ theorem projection_dwell_integral (ε U : ℝ) (hε : 0 < ε) (hU : 0 < U) (r w 
     nlinarith [mul_le_mul_of_nonneg_right hstep2 hε.le]
   exact le_trans hstep3 hfin
 
+/-- Pointwise bound of the core force by the Coulomb envelope, for `0 ≤ σ ≤ 1`. -/
+lemma coreForce_norm_le_inv {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) (x : Pos) :
+    ‖coreForce ε σ x‖ ≤ 1/(max ε ‖x‖)^2 := by
+  by_cases hx : x = 0
+  · have h0 : coreForce ε σ x = 0 := by simp [coreForce, hx]
+    rw [h0, norm_zero]
+    positivity
+  have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx
+  by_cases hfar : ε ≤ ‖x‖
+  · have hc : ‖coreForce ε σ x‖ = (‖x‖^2)⁻¹ := by
+      unfold coreForce
+      rw [if_neg hx, if_pos hfar]
+      simp only [CoulombCutoff.coulombKernel, one_mul]
+      rw [norm_smul, norm_inv, norm_pow, norm_norm]
+      field_simp
+    rw [hc, max_eq_right hfar, one_div]
+  · push Not at hfar
+    unfold coreForce
+    rw [if_neg hx, if_neg (not_le.2 hfar), norm_smul, Real.norm_of_nonneg (by positivity),
+      max_eq_left hfar.le, one_div]
+    set t := ‖x‖ / ε with ht
+    have ht0 : 0 < t := div_pos hxpos hε
+    have ht1 : t ≤ 1 := (div_le_one hε).2 hfar.le
+    have hx_eq : ‖x‖ = ε * t := by
+      rw [ht]; field_simp
+    have hpow : t^(-σ) * t ≤ 1 := by
+      have e : t^(-σ) * t = t^((-σ)+1) := by rw [Real.rpow_add ht0, Real.rpow_one]
+      rw [e]
+      exact Real.rpow_le_one ht0.le ht1 (by linarith)
+    have hε3 : ε^(-3:ℝ) * ε = ε^(-2:ℝ) := by
+      rw [← Real.rpow_add_one hε.ne']
+      norm_num
+    have hinv : ε^(-2:ℝ) = (ε^2)⁻¹ := by
+      rw [Real.rpow_neg hε.le, Real.rpow_two]
+    calc ε^(-3:ℝ) * t^(-σ) * ‖x‖ = ε^(-2:ℝ) * (t^(-σ) * t) := by
+          rw [hx_eq, ← hε3]; ring
+      _ ≤ ε^(-2:ℝ) * 1 := mul_le_mul_of_nonneg_left hpow (by positivity)
+      _ = (ε^2)⁻¹ := by rw [mul_one, hinv]
+
+/-- RC5 under the extra hypothesis `0 ≤ σ ≤ 1` (the frozen statement has no bound on `σ`
+and is false for `σ` near `2`; see the report). -/
+theorem pair_pass_impulse_of_sigma_le_one (δ σ : ℝ) {N : ℕ} (hN : 2 ≤ N) (hσ0 : 0 ≤ σ)
+    (hσ1 : σ ≤ 1) (U : ℝ) (hU : 0 < U) (r w : ℝ → Pos) (w₀ : Pos) (hw₀ : U ≤ ‖w₀‖)
+    (a v : ℝ) (hav : a ≤ v)
+    (hr : ∀ u ∈ Icc a v, HasDerivAt r (w u) u) (hw : ∀ u ∈ Icc a v, ‖w u-w₀‖ ≤ U/4) :
+    (∫ u in Icc a v, charge N*‖coreForce (coreRadius δ N) σ (r u)‖) ≤ 8*(scatterS δ N)^2/U := by
+  have hN0 : (0:ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hε : 0 < coreRadius δ N := by
+    unfold coreRadius
+    positivity
+  have hcharge : 0 ≤ charge N := by
+    unfold charge
+    positivity
+  have hw0 : w₀ ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hw₀
+    linarith
+  have hnorm0 : ‖w₀‖ ≠ 0 := norm_ne_zero_iff.2 hw0
+  set e : Pos := (‖w₀‖⁻¹) • w₀ with he_def
+  have he : ‖e‖ = 1 := by
+    rw [he_def, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hnorm0]
+  have hinner : ∀ u ∈ Icc a v, U/2 ≤ inner ℝ (w u) e := by
+    intro u hu
+    have h1 : inner ℝ w₀ e = ‖w₀‖ := by
+      rw [he_def, real_inner_smul_right, real_inner_self_eq_norm_sq]
+      field_simp
+    have h2 : |inner ℝ (w u - w₀) e| ≤ U/4 := by
+      have := abs_real_inner_le_norm (w u - w₀) e
+      rw [he] at this
+      linarith [hw u hu]
+    have h3 := inner_sub_left (𝕜 := ℝ) (w u) w₀ e
+    have h4 := (abs_le.1 h2).1
+    linarith
+  have hD := projection_dwell_integral (coreRadius δ N) U hε hU r w e he a v hav hr hinner
+  have hcont : ContinuousOn r (Icc a v) := fun u hu => (hr u hu).continuousAt.continuousWithinAt
+  have hkc : Continuous (fun s : ℝ => 1/(max (coreRadius δ N) s)^2) := by
+    apply Continuous.div continuous_const (by fun_prop)
+    intro s
+    have : 0 < max (coreRadius δ N) s := lt_of_lt_of_le hε (le_max_left _ _)
+    positivity
+  have hIntL : IntegrableOn (fun u => 1/(max (coreRadius δ N) ‖r u‖)^2) (Icc a v) := by
+    have hkn : Continuous (fun s : ℝ => 1/(max (coreRadius δ N) |s|)^2) := by
+      apply Continuous.div continuous_const (by fun_prop)
+      intro s
+      have : 0 < max (coreRadius δ N) |s| := lt_of_lt_of_le hε (le_max_left _ _)
+      positivity
+    have hn : Continuous (fun x : Pos => ‖x‖) := continuous_norm
+    have hcon : ContinuousOn (fun u => 1/(max (coreRadius δ N) |‖r u‖|)^2) (Icc a v) :=
+      (hkn.comp hn).comp_continuousOn hcont
+    have hcon' : ContinuousOn (fun u => 1/(max (coreRadius δ N) ‖r u‖)^2) (Icc a v) := by
+      simpa only [abs_norm] using hcon
+    exact hcon'.integrableOn_Icc
+  have hsq : (scatterS δ N)^2 = charge N / coreRadius δ N := by
+    unfold scatterS
+    rw [Real.sq_sqrt (div_nonneg hcharge hε.le)]
+  calc (∫ u in Icc a v, charge N*‖coreForce (coreRadius δ N) σ (r u)‖)
+      ≤ ∫ u in Icc a v, charge N * (1/(max (coreRadius δ N) ‖r u‖)^2) := by
+        refine integral_mono_of_nonneg (Filter.Eventually.of_forall (fun u => by positivity))
+          (hIntL.const_mul (charge N)) (Filter.Eventually.of_forall (fun u => ?_))
+        exact mul_le_mul_of_nonneg_left (coreForce_norm_le_inv hε hσ0 hσ1 (r u)) hcharge
+    _ = charge N * ∫ u in Icc a v, 1/(max (coreRadius δ N) ‖r u‖)^2 := by
+        rw [integral_const_mul]
+    _ ≤ charge N * (8/(coreRadius δ N * U)) :=
+        mul_le_mul_of_nonneg_left hD hcharge
+    _ = 8*(scatterS δ N)^2/U := by
+        rw [hsq]
+        field_simp
+
 end RepulsiveChaos
