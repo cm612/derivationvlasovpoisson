@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Variants.ZeroDensityDefs
-public import RieszChaos.Main.Covariance
+public import RieszChaos.Main.CentredSigma
 
 /-!
 # Countable centred basis for a flat profile

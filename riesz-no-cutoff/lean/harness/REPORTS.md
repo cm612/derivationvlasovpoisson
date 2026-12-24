@@ -574,3 +574,20 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integration — canonical `GaussianDefs` is preserved; duplicated bounded-kernel helpers were removed from `ShellSum`, and `ShellTime` uses its generic triangle inequality. Import-only deduplication follows the staged route; no frozen statement or `Main` file was edited.
 - Checks — full `lake build RieszChaos` succeeded with 18879 jobs. Coordinator axiom audits covered 96 declarations in the closing chain and 23 d19 support declarations, plus the previously audited visits/norm/sum modules: no `sorryAx`, only standard axioms or none, no forbidden constructs. Local `maxHeartbeats 800000 in` occurs only at `ShellNorm:354` and `VisitTimeBridge:364`.
 - OPEN — `lemma_schatten` remains separate and untouched; no Schatten headline is claimed by this covariance closure.
+
+
+## 2026-12-24 — Flat profiles: `exists_linearisedData_zero` CLOSED
+
+- Branch/code commit: `team-b/main` `eada0db3a44d82407e93293b5ae8dc2ddbf4948b`.
+- Exact frozen closing term: `exact ProofsB.m3_target1_closed hα1 hαmax hf`. `Variants/ZeroDensity.lean` was not edited.
+- Construction — the staged chain builds the rich flat Vlasov frame, weighted Schur representative and its norm continuity, then applies `flat_linearisedData_nonempty_of_operator_noSchur`. This avoids the false unweighted-Schur route for flat profiles with zeros; average-killing follows from separate centring, decay and Fubini.
+- Checks — full `lake build RieszChaos` succeeded with 18911 jobs. The independent audit of all 16 production modules/232 declarations found no `sorryAx`, only standard axioms, no forbidden constructs and no heartbeat increase. The root prints exactly `[propext, Classical.choice, Quot.sound]`.
+- Alternative support — the m1 frame (33 declarations), m9 Liouville transport (75), and m15 backward sup-norm uniqueness (25) were also compiled and axiom-audited. They are not part of the production closure. m1's alternative frame wrapper was removed after it shadowed `FlatVlasovFrameData`; m15 remains sup-norm only, not full `C_b¹` stability or terminal-test existence, with the `Loss.PathLoss` import caveat documented.
+- OPEN — `exists_backwardTest_terminal` and the path-loss field estimates remain. No frozen statement was changed.
+
+
+## 2026-12-24 — Post-merge covariance-definition import check
+
+- Merged upstream through `8a44d12333cd81733b4593c3d6ed0cf433a4897f`, including `Main/CentredSigma.lean` and `Main/CovarianceDefect.lean`.
+- Updated `ProofsB/ZeroBasis.lean` to import `Main/CentredSigma` rather than the covariance statement file; no `ProofsB` module directly imports `Main/Covariance.lean` now.
+- Checks after merge and this edit — full `lake build RieszChaos`: 18915 jobs. `m3_target1_closed` and `exists_countableCentredBasis_zero_closed` each have exactly `[propext, Classical.choice, Quot.sound]`.

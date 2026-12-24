@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.CanonLists
 public import ChaosF.Section5.Proofs.CanonRows
 public import ChaosF.Section5.Proofs.AvgSums
 public import ChaosF.Section5.Proofs.VisitWeightMain
@@ -166,8 +167,8 @@ theorem canon_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ
           let B := primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t
           (((canon t Z)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N) ∧ |pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
           (∀ S' ⊆ canon t Z, (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' P Z - pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
-          ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' B Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+          ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' B Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.canon_lists_proof χ hχ Bs T pad Cf cf a ha
 
 /-- **The transport identity on a step** (L4218-4224): along the reference array from the start of the step. -/
 theorem mid_transport (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :

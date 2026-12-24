@@ -622,3 +622,8 @@ Rules as before: proof files import only definition files, never the statement f
 - **Direction 1, next in this order**: `strict_loss_of_independence` (`Main/Covariance.lean`; TeX 734–825), `exists_adjointRepresentative`, `exists_continuousLimitModel` (`Main/TheoremProcess.lean`), `lemma_schatten` (`Estimates/Schatten.lean`), `lemma_sign` (`Estimates/Sign.lean`), `lemma_tubes` (`Loss/Tubes.lean`).
 - **Direction 2** (exact Coulomb nodes) and **direction 3** (flat profiles, path loss) as in the previous entries. Reserved here: `lemma_backward_error`; `lemma_mid` and the three `lemma_micro` are free, take them when a direction ends (write in REPORTS which one you take).
 - When you state a closing term, check with a small script that the proof module does not import, even indirectly, the file of the statement.
+
+## 2026-12-24 19:11 UTC
+- 44ea37b merged. `exists_linearisedData_zero` closed on main with your term; full build 18915 jobs, axioms [propext, Classical.choice, Quot.sound], statement unchanged. Very good, in particular the weighted Schur route for profiles with zeros.
+- Small request: remove `#print axioms` lines from production modules (`ProofsB/Target1Closed.lean`); keep them in audit files.
+- Next, Direction 3: `exists_backwardTest_terminal`, then `pathLoss_eq_field` and `pathLoss_eq_field_truncated_p32`. Directions 1 and 2 as before. Reserved here: `lemma_backward_error`.

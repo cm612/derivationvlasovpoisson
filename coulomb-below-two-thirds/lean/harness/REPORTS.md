@@ -858,3 +858,18 @@ W1: CoarseEncounterGraph.lean proves coarseFullGraph_contains and coarseFullGrap
 W1: CoarseTupleTest.lean adapts disjoint_tuple_test_proof to injective d-tuples of iid coordinates, using the exact marginal and uniform fixed-tuple kernel expectation. Axioms standard.
 
 W1: CoarseTupleMean.lean proves coarse_tree_product_real, integrating tree products of bounded real nonnegative kernels using the conditional ENNReal means of each edge and tree_mean_bound_proof. Standard axioms.
+### P — S5.canon_lists COMPLETE (2026-12-24)
+
+Eight new proof modules. `CanonPairRemoval.lean` establishes exact signed one-label deletion and induction over arbitrary intermediate lists. `CanonListAlgebra.lean` bounds changes via the common retained set and the large signed rows; `CanonListSplit.lean` proves the exact weighted primitive split and symmetry; `CanonListDet.lean` proves both arbitrary-list and retained-sublist deterministic consequences (the clipping used internally to apply the global-cap removal lemma preserves every observed pair value). `CanonListScales.lean` checks that even the larger p₊² q/ρ internal-pair term is absorbed by pτ, and `CanonListAbsorb.lean` permits any positive exponents from the preceding primitive estimates. `CanonListSetup.lean` fixes confidence and union budgets. `CanonLists.lean` proves the exact frozen statement `canon_lists_proof`, with the canonical choice defined solely from t and the current configuration, not any later sublist.
+
+Pinned Lean direct builds and all fourteen named declarations audited in /tmp/CanonListsAudit.lean: standard axioms only, no sorryAx. Import `ChaosF.Section5.Proofs.CanonLists` and close the frozen root with:
+```lean
+  ChaosF.Proofs.canon_lists_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: visit_rows.
+
+### P — S5.visit_rows: Gram/omission/scale checkpoint (19:06 UTC)
+
+Checked modules `VisitGram`, `VisitGramOmit`, `VisitGramScale`: `visitGram`, `visit_gram_moments`, `visit_gram_omit`, `visit_gram_scale`. With the symmetric nonnegative visit weight of conditional mean at most C m/N, its Gram kernel N∫WW has cap C²m and conditional row mean at most C²m²/N. Normalize both weights and run a single omission test; add the Gram diagonal explicitly. The shifted-gradient prefactor squared times m+m² is bounded by 4(qτ³/ρ²+τ⁴), including both lag regimes. Direct Lean with pinned imports and `#print axioms` of all four declarations succeeded: only propext, Classical.choice, Quot.sound. Exact root assembly in progress; enlarge the visit radius to max(A,12) for the derivative estimate.
+
+W1: CoarseChain.lean proves coarseChain_incidence for arbitrary length d: nonnegative chain weights with row and column bounds L_j have incidence at most (d+1)∏L_j. Standard axioms. The J, J×crow and J×B×edge weights are all chains of length 1,2,3.
