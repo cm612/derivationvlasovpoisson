@@ -533,3 +533,6 @@ Import `ChaosF.Section5.Proofs.VisitTime` in `MidNodes.lean`; replace the sorry 
 
 ### W1 — F probe_product helper ProbeClip
 `Section6/Proofs/ProbeClip.lean`: supremum difference, gamma difference, raw corr bound and normalized-vector quotient rule. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
+
+### W1 — F probe_product helper ProbeClippedStability
+`Section6/Proofs/ProbeClippedStability.lean`: clipped correction Lipschitz bound for arbitrary arrays through max denominator. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
