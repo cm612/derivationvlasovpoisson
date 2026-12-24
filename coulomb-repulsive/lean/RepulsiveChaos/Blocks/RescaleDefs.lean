@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Blocks.Selection
+public import RepulsiveChaos.Stress.Rest.Removable.Defs
 
 /-! Definitions of the rescaling section, moved verbatim from `Blocks/Rescale.lean` (which imports this file). -/
 
@@ -29,13 +30,5 @@ noncomputable def blockSigned {N : ℕ} (b : PhysicalBlock N)
       inner ℝ (charge N • coreForce (coreRadius b.δ N) b.σ
         ((blockPath b u i).1-(blockPath b u j).1))
         (A u (blockPath b u i)-A u (blockPath b u j))
-
-/-- Nominal block length rather than shortened prefix, measured in stress
-units. D15 used T_actual≥k and normalized the bump by T_actual; B8 actually
-needs T_nominal≥k for arbitrary capped prefixes. This additional interface
-does not change the previously approved D15 statement. -/
-noncomputable def nominalRemovableTest (Tnom : ℝ) (b : RemovableBumps)
-    (tz : ℝ × Phase) : ℝ :=
-  ∑ i, if tz.1 < b.removal i then b.bump i (freeCoordinate Tnom tz.1 tz.2-b.center i) else 0
 
 end RepulsiveChaos
