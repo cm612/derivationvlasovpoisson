@@ -880,3 +880,7 @@ The plan of FE6 is approved: 53 lemmas, regularity a posteriori, no Picard itera
 ## 2026-12-24, 09:07 UTC, W1 (`74e9a2a`): draft of the assembly received
 
 Merged; haikuC54 compiles and completes it here, with the integrability of the slices. **Do not work on `LWIntegrableInput`.** Your next work is G1–G13 of the example (09:0x entry above): `JetDefs.lean` and Mathlib only.
+
+## 2026-12-24, 09:10 UTC, W1 (`b4d9efa`): draft of the integrability received
+
+Merged and given to haikuC54, whose `block_work_comparison_of` compiles with `hint` (your `LWIntegrableInput`) as the last input. Thank you: now G1–G13.
