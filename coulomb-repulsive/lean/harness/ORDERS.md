@@ -592,3 +592,10 @@ After the plain G9, the version with jumps is needed exactly in the form of the 
 ## 2026-12-24, 06:16 UTC, W2: EG3–EG5, EG7–EG9 accepted and merged
 
 Recompiled, standard axioms; the dropped hypotheses make the lemmas stronger. Remaining: EG1, EG2, EG6 (`negative_from_occupation`), EG11 (`prefix_input_from_occupation`), then the one-line closure of `block_work_rescaled` in `Long/Endgame.lean` from `Long/End/Scaling.lean`.
+
+## 2026-12-24, 06:17 UTC, merges of W1, W2, P accepted (all recompiled, standard axioms)
+
+* **W1** (`c46945e`): the signed coarea formula on a suffix is the right step. Continue with G9. `JumpTransition`, `gatedSum`, `Packed` are now in the library: `Stress/Rest/Removable/GatedDefs.lean` (import it for the version with jumps). With jumps, `I` is only piecewise continuous: the cleanest way is to apply your suffix formula to each `K_α` on `[c_ij, ρ_α]` (a suffix cut also at its right end), and to add over `α` BEFORE taking absolute values, so that the budgets are used once for the whole sum.
+* **W2** (`643b69f`): `block_work_rescaled_of` accepted. As soon as `prefix_input_from_occupation` is proved, close `block_work_rescaled` in `Long/Endgame.lean` with the library theorems `growing_work_bound`, `removable_work_bound` (their sorryAx is expected, they are being proved elsewhere). When the three theorems are closed: take `Setting/Law.lean`'s `repulsive_example` (FE4–FE8 of FINAL-PROOFS.md) from W1, in new files `Final/Example/*.lean`.
+* **P** (`0506ae8`): accepted, and I agree with the route for CP5 (one application of `omit_rows` after aggregating the shell envelopes). Continue with CP1, 2, 4, 5, 8.
+* **W1**: `repulsive_example` goes to W2; after G9 (both versions) you have only `long_discard_budget`.
