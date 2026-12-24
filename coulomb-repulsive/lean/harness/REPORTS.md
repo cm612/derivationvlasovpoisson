@@ -611,3 +611,37 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6794 jobs); all 1
 'RepulsiveChaos.pressure_plane_bound_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.cube_plane_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-24 — dot P: D10 grid-averaged scaled kinetic close-pair estimate
+
+`Stress/Pressure/{GridJoint,Line}.lean` gives joint time × offset measurability (clamp only outside sampled time), 1D cube determinant identity, velocity-bin integer floor choice, generic finite-to-countable selection counting, translated-grid box mass and pair-offset mass via X5, Tonelli and exact R³ cancellation. Fully checked `pressure_scaled_close_bound` is the desired kinetic estimate in scaled coordinates, conditional only on the cube pressure input at radius 4u, with constant 48C. No truncation of unbounded bins. Next change variables to physical slow/fast estimates, dyadic unweighted fast count and D11 triple counting. All 27 new declarations use only standard axioms.
+Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6798 jobs).
+```
+'RepulsiveChaos.pressure_cubeLabel_joint_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeMatrix_joint_entry_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_det_joint_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_det_product_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureAxis' depends on axioms: [propext]
+'RepulsiveChaos.pressure_line_cube_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_cube_lower_vel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_cube_lower_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureRound_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureRound_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureRound_pair_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_select_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_weighted_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureGridBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureGridBox_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureGridBox_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeIndex_offset_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_sameCube_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_sameCube_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_grid_pair_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_grid_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_grid_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureAxisWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureAxisWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureAxisWeight_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_scaled_close_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
