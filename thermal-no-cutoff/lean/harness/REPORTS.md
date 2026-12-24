@@ -571,3 +571,6 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:44 UTC — CH-2 support-restricted variational bound
 - `Chaos/Entropy/Variational.lean`: `gibbs_on_support` checked in pinned Lean, standard axioms only. The given Gibbs inequality is exactly the existing `PartitionProofs.gibbs_variational_proof` instantiated downstream. Correction to the route: use `f` on the support and `-n` elsewhere, then pass to the limit; using zero elsewhere would add the reference complement mass and would not yield the exact logarithmic constant. No frozen statement change.
+
+### W1 — 2026-12-24 11:49 UTC — CH-2 conditional density
+- `Chaos/Entropy/Density.lean`: `klLiveEmbed_meas` and `kl_live_density` compiled and standard-axiom checked. The conditioned law on the live space is the reference product with normalized likelihood density on the image, and its measurable all-alive embedding equals the killed conditional law; the reference measure is embedded by the same map. This uses the proved flow sublaw/inverse and avoids a global attractive Gibbs law.
