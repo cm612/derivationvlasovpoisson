@@ -385,3 +385,33 @@ Gaussian.lean proves gauss_mgf_vel and single-velocity mgf by completing the squ
 
 ## W1, 2026-12-24 10:47 UTC: ST-3 all three frozen statements completed
 Rows.lean proves row_marked_exponential even with up to two arbitrary marked positions, conditioning via piFinSuccAbove and treating marked summands as bounded bias. Moments.lean proves lg_row, lg_marked, and the exact frozen L_gradient_moments_proof. Uniform vector square-exponential estimate uses Gaussian linearization, scalar Hoeffding and finite product Fubini; Jensen and exact Maxwell mgf then give all four clauses. No assumptions beyond the frozen conclusion. #print axioms row_marked_exponential, lg_row, lg_marked, L_gradient_moments_proof: only propext, Classical.choice, Quot.sound. Chief can import ThermalChaos.Stop.Smooth.Moments and close using StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'. Previous Derivative/Variation exact wrappers likewise checked. ST-3 complete; proceeding CH-1 (Chaos/Prelude) per 10:33 order.
+### P — ST-2 complete, 2026-12-24 10:44 UTC
+`Stop/Time/{Closed,Kernels,Smooth,Symmetry,Assembly}.lean` build
+(6990 jobs). All new declarations print exactly propext,
+Classical.choice, Quot.sound. Exact root closure:
+`exact StopProofs.stopTime_facts_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN A hA`.
+Also exact `StopProofs.exit_markov` now discharges the previous
+measurability input, so ST-0 is unconditional.
+
+Important all-N point: `hKernel_radial` proves the capped
+kernel is exactly (max(r,q))⁻¹ minus the radial Euclidean smooth
+potential, for EVERY N≥2, including r=0 and q>2a. The eventual
+split-kernel bounds alone cannot supply stopTime_facts here.
+Continuity of R is a finite maximum of continuous lifted
+distance rows; smooth L uses the actual bounded smooth kernel,
+dominated convergence for the row potential and periodicity
+under wrapping, never continuity across cell seams. StopEvent
+is closed on each compact surviving time tube; the compact
+attainment and measurable sublevels from the previous checkpoint
+apply. Symmetry handles both orientations of unordered pairs.
+No assumptions added to the frozen conclusion. Next PT-1
+as ordered (E_periodic_lipschitz first).
+
+### P — remaining ST-0 arithmetic exports
+`Stop/Shared/Arithmetic.lean` imports only Stop definitions,
+copies the auditor's seven checked TW/Chernoff proofs.
+Build (6508 jobs), all print only standard axioms.
+
+## W1, 2026-12-24 10:52 UTC: CH-1 conditioning and STATEMENT_ISSUE
+Conditioning.lean proves exact tv_map_conditioned_le using the common submeasure (μ.restrict G).map f: its total mass is μ(G), hence both TV distances to the probability pushforwards equal 1-μ(G), and the triangle inequality yields the desired half-L¹ bound. #print axioms standard only.
+STATEMENT_ISSUE: blueprint ChaosProofs.lean ce_arith is FALSE as written: the universal polynomial bound for every 1 ≤ j ≤ floor(κ log N) includes j=1 for all large N. Its LHS is ≥ C exp(-c)>0 whereas C' N^(-α)→0. The required and valid correction is the bound only at j = floor(κ log N); retain the uniform sum bound separately. No frozen statement needs changing. Seeking corrected helper after chief confirms. Other CH-1 proofs underway; then CH-2 per 10:49 order.
