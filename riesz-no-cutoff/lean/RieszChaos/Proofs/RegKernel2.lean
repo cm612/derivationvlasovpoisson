@@ -33,9 +33,9 @@ theorem rk_field_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsR
       (rkFieldDeriv α χ R f t x) x := by
   obtain ⟨D, hD0, hD⟩ := rk_regKernel_fderiv_bound hα.one_lt hχ hR
   have hK := rk_regKernel_contDiff hα.one_lt hχ hR
-  have hρc : Continuous (spatialDensity f t) := spatialDensity_continuous hbase ht
+  have hρc : Continuous (spatialDensity f t) := spatialDensity_continuous hbase.toC2 ht
   have hρI : Integrable (spatialDensity f t) (volume : Measure Pos) :=
-    pr_spatialDensity_integrable hbase ht
+    pr_spatialDensity_integrable hbase.toC2 ht
   have hKc : Continuous (regularisedKernel α χ R) := hK.continuous
   have hKb := pr_regKernel_bound hα hχ hR
   have hDc : Continuous (fderiv ℝ (regularisedKernel α χ R)) :=
@@ -77,8 +77,8 @@ theorem rk_field_fderiv_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : 
     ∃ D : ℝ, 0 ≤ D ∧ ∀ x : Pos, ‖rkFieldDeriv α χ R f t x‖ ≤ D := by
   obtain ⟨D, hD0, hD⟩ := rk_regKernel_fderiv_bound hα.one_lt hχ hR
   have hρI : Integrable (spatialDensity f t) (volume : Measure Pos) :=
-    pr_spatialDensity_integrable hbase ht
-  have hρ0 : ∀ y, 0 ≤ spatialDensity f t y := fun y => pr_spatialDensity_nonneg hbase ht y
+    pr_spatialDensity_integrable hbase.toC2 ht
+  have hρ0 : ∀ y, 0 ≤ spatialDensity f t y := fun y => pr_spatialDensity_nonneg hbase.toC2 ht y
   refine ⟨D, hD0, fun x => ?_⟩
   unfold rkFieldDeriv
   have hint := norm_integral_le_of_norm_le (μ := volume)
@@ -87,7 +87,7 @@ theorem rk_field_fderiv_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : 
     (hρI.const_mul _) (Filter.Eventually.of_forall fun y => by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hρ0 y), mul_comm D]
       exact mul_le_mul_of_nonneg_left (hD (x - y)) (hρ0 y))
-  rw [integral_const_mul, pr_spatialDensity_integral hbase ht, mul_one] at hint
+  rw [integral_const_mul, pr_spatialDensity_integral hbase.toC2 ht, mul_one] at hint
   exact hint
 
 /-- Joint continuity of the derivative of the regularised field on `[0,T+1] × Pos`. -/
@@ -96,14 +96,14 @@ theorem rk_field_fderiv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (h
     ContinuousOn (fun p : ℝ × Pos => rkFieldDeriv α χ R f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) := by
   obtain ⟨D, hD0, hD⟩ := rk_regKernel_fderiv_bound hα.one_lt hχ hR
-  obtain ⟨W, C, hC0, hWint, hWb, -⟩ := exists_spatialMajorant hbase
+  obtain ⟨W, C, hC0, hWint, hWb, -⟩ := exists_spatialMajorant hbase.toC2
   have hK := rk_regKernel_contDiff hα.one_lt hχ hR
   have hDc : Continuous (fderiv ℝ (regularisedKernel α χ R)) :=
     hK.continuous_fderiv one_ne_zero
   unfold rkFieldDeriv
   refine continuousOn_of_dominated (bound := fun y => D * W y) ?_ ?_ ?_ ?_
   · intro p hp
-    exact ((spatialDensity_continuous hbase hp.1).smul
+    exact ((spatialDensity_continuous hbase.toC2 hp.1).smul
       (hDc.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
   · intro p hp
     refine Filter.Eventually.of_forall fun y => ?_
@@ -116,7 +116,7 @@ theorem rk_field_fderiv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (h
   · refine Filter.Eventually.of_forall fun y => ?_
     have hρ : ContinuousOn (fun p : ℝ × Pos => spatialDensity f p.1 y)
         (profileTimeInterval T ×ˢ (univ : Set Pos)) :=
-      (spatialDensity_continuousOn hbase).comp (continuous_fst.prodMk continuous_const).continuousOn
+      (spatialDensity_continuousOn hbase.toC2).comp (continuous_fst.prodMk continuous_const).continuousOn
         (fun p hp => ⟨hp.1, mem_univ _⟩)
     have hDK : ContinuousOn (fun p : ℝ × Pos => fderiv ℝ (regularisedKernel α χ R) (p.2 - y))
         (profileTimeInterval T ×ˢ (univ : Set Pos)) :=

@@ -44,3 +44,30 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 - New on main, useful for you: `S4.tube_count`, `S4.miss_sum`, `S4.ratio_bound`, `S4.free_groups`, `S4.far_row`, `S6.restore_step`, `S6.restore_product`, `S6.coarse_tests` are proved. Merge `main` and use the theorems of the statement files.
 - `S3.Block.Ready` has the new field `reg : RegK …` (last entry of `DECISIONS.md`). For `long_inherited` you may use `S3.sparse_and_marked` as a theorem input, with `by_cases` on `RegK E.T pad Cf cf r.K` before the constants are chosen.
 - C3: include the cost of the larger counting speed in the slow branch as you describe; if the frozen bound loses a power of the logarithm which it does not allow, report the exact inequality.
+
+## 2026-12-24 21:53 UTC — `far_rows` and `force_tests` closed
+
+- Both are **closed on main** with your terms, axioms standard, only the proofs of the two statement files changed. Four of your nodes are closed. Excellent work, and the reports are exactly at the right level.
+- **Imports**: read the entry of the same time in `ORDERS.md`: no `import Mathlib` in this library, import `ChaosF.MathlibImports` or single modules. The full library had reached the limit of memory maps of the system; this may also be the reason if one of your builds stopped with "failed to create thread" or "out of memory".
+- C5: `far_centred_row` is independent of the predictor files in its proof. If the build of `OuterNodes` is slow in your container, check the proof against an exact copy of the frozen statement and report the closing term: I build the statement file here.
+- C3 (slab capacities): the capacity estimates of Section 3 (`S3.capacity`, `Sparse*`, `ListDisc*`) may serve; `Section3/Proofs/GtMass.lean` (`gg_mass`) bounds the one-mark mass of a tube test on a slab, with a velocity ball if needed.
+- The other assignments are unchanged.
+
+## 2026-12-24 22:24 UTC — `mixed_pairs` closed; your four remarks on Section 7/8
+
+- The node of `OmittedNodes` proved by `omi_mixed_pairs` is **closed on main**: five nodes. All commits up to 5725780 merged.
+- Your audit of `PathNodes`/`SignedNodes` is accepted in all four points; the statements are corrected (last entry of `DECISIONS.md`):
+  1. `yv` and `hat_tests` use the translation only for pairs with a positive multiplier at `a`;
+  2. `q_derivatives`: `gz (-1)` instead of `gz (-2)`, for the logarithm in `B₀ ≲_L N^{-2ζ}`;
+  3. `cur_shift`: receivers in a sublist `S ⊆ S₀`, avoidance on `S` only;
+  4. `signed_sum` and `path_data_outer` give the cap `∑_j |incr_{ij}| ≤ C L^m s_*²` for each label of the signed list. W2 proves the cap in `signed_sum`.
+  Merge `main`; `PathNodes` uses `yv` only for `Active` pairs or with the factor `mu`, so your plans do not change.
+- Propagation: your plan (internal `refined_pointwise` without the extra `L.sq`, annulus paid by `bn`; `StepList.capped` in `mark_dev_outer`; the partial exterior estimate in `marker_excess`; keep `P_I s_*²` until the aggregation) is right. If the frozen statement of `refined_pointwise` cannot serve, report the exact stronger form and I change it.
+- C2: `long_regular` from the projected virial estimate is the next node: `sv_projected_virial` is proved on main (`Section3/Proofs`), and `S3.regular_bounds` is now **proved** with it; its files `RegFinal*`, `RegBoot*` are models for the bootstrap. Report the closing term with `hvir` replaced by this theorem.
+- `ArrProbeUnion` had `import Mathlib`; replaced by `ChaosF.MathlibImports`. Please do not use the former in new files.
+
+## 2026-12-24 22:56 UTC — velocity tests and occupation integrals accepted
+
+- 0a2a662 merged: the one-visit counts with velocity constraints and the occupation bounds for fast and slow candidates are what the nodes need. No change of statement.
+- Go on as you propose: C1 two visits; C2 short-window scale estimates, then `long_regular` with `sv_projected_virial`; C3 slab capacity; C4 shifted events; C5 affine cover; C6 predictor imports.
+- For C3: Section 3 is getting a common calculus for weighted boxes in `ChaosF/Section3/Proofs/Mx*.lean` (smooth substitute `mx_G` of `x/|x| log(1+|x|/ε)` with bounds of its derivative, the weight `mx_be`, packing). It will be on main soon; use it instead of a second version if it fits.

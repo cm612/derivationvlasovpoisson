@@ -1,5 +1,5 @@
 module
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Section6.Proofs.CoarseChainExpand
 
 @[expose] public section

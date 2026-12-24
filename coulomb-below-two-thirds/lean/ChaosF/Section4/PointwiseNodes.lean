@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section4.Proofs.PointwiseDifferenceFinal
+public import ChaosF.Section4.Proofs.PairDifference
 public import ChaosF.Section4.Proofs.PointwiseErr
 public import ChaosF.Section4.StepDefs
 
@@ -27,8 +29,8 @@ theorem pair_difference (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ Z : ℝ → Config N, E.Solution Z → ∀ back, ∀ S₀ : Finset (Fin N),
       I.Prices E back (Cl * logScale N ^ ml) S₀ (Z (I.from' back)) → ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) → ∀ Δ : ℝ, 0 ≤ Δ → Δ ≤ 1 / 2 →
         (∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ Δ * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖) →
-          ∀ K ∈ ({E.K N, nearK E χ N} : Set (Pos → Pos)), I.fdiff E Z K back i j ≤ C * logScale N ^ m * (I.pb E back (Z (I.from' back) i) (Z (I.from' back) j) * Δ) := by
-  sorry
+          ∀ K ∈ ({E.K N, nearK E χ N} : Set (Pos → Pos)), I.fdiff E Z K back i j ≤ C * logScale N ^ m * (I.pb E back (Z (I.from' back) i) (Z (I.from' back) j) * Δ) :=
+  ChaosF.Proofs.pair_difference_proof χ hχ T pad Cf cf Cl ml
 
 /-- **`S:pointwise`, second line** (L3711-3718), with the sources split on `S₀`: on a sublist `S₁` of the targets, for every square witness `s` on `S₀`. -/
 theorem pointwise_difference (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
@@ -40,8 +42,8 @@ theorem pointwise_difference (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad C
               (I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i + I.h ^ 2 * ∑ l ∈ S₀.erase i, I.Bker E back I.d (z i) (z l) * (s i + s l) +
                 ∑ k ∈ (S₀.erase i).filter (fun k => I.near E back (z i) (z k)), (aStep N * I.pb E back (z i) (z k) ^ 2 / I.pu E back (z i) (z k) +
                   ∑ l ∈ ((S₀.erase i).erase k).filter (fun l => I.pr E back (z i) (z l) ≤ I.d), I.h * I.pb E back (z i) (z k) * I.pb E back (z i) (z l) / I.pr E back (z i) (z k) +
-                  ∑ l ∈ ((S₀.erase i).erase k).filter (fun l => I.pr E back (z k) (z l) ≤ I.d), I.h * I.pb E back (z i) (z k) * I.pb E back (z k) (z l) / I.pr E back (z i) (z k))) := by
-  sorry
+                  ∑ l ∈ ((S₀.erase i).erase k).filter (fun l => I.pr E back (z k) (z l) ≤ I.d), I.h * I.pb E back (z i) (z k) * I.pb E back (z k) (z l) / I.pr E back (z i) (z k))) :=
+  ChaosF.Proofs.pointwise_difference_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁
 
 end S4
 

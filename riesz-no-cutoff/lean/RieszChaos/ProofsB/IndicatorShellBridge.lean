@@ -359,7 +359,7 @@ lemma m12_continuousOn_fieldKernel (hbase : BaseProfile α T f)
     have hmap2 : MapsTo (fun r : ℝ => (r, Φ r 0 z)) (profileTimeInterval T)
         (profileTimeInterval T ×ˢ (univ : Set Phase)) :=
       fun r hr => ⟨hr, mem_univ _⟩
-    exact (pr_score_continuousOn hbase).comp hmap hmap2
+    exact (pr_score_continuousOn hbase.toC2).comp hmap hmap2
   have hfield : ContinuousOn (fun r : ℝ => rieszField α f r (position (Φ r 0 z)))
       (profileTimeInterval T) := by
     have hmap : ContinuousOn (fun r : ℝ => (r, position (Φ r 0 z))) (profileTimeInterval T) :=
@@ -403,8 +403,8 @@ lemma m12_field_slice_integrable (hbase : BaseProfile α T f)
   have hae : AEStronglyMeasurable (fun r : ℝ => m12FieldKernel α f Φ r z z')
       (volume.restrict (Set.uIoc 0 s)) :=
     hcont.aemeasurable measurableSet_uIoc |>.aestronglyMeasurable
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase.toC2
   refine Integrable.of_bound hae (B * E) ?_
   filter_upwards [ae_restrict_mem measurableSet_uIoc] with r hr
   have hrmem : r ∈ profileTimeInterval T := hsub hr

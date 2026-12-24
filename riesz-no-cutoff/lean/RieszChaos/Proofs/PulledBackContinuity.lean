@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Proofs.SchurOperator
 public import RieszChaos.Proofs.Centring
 public import RieszChaos.Proofs.VlasovFrame
@@ -100,7 +101,7 @@ theorem pr_tail_tendsto {α : ℝ} (hα : IsRieszExponent α) :
   simp [pr_q, Set.indicator_of_mem hin]
 
 /-- The velocity score is jointly continuous in `(t, z)` on `[0,T+1] × Phase`. -/
-theorem pr_score_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (B : BaseProfile α T f) :
+theorem pr_score_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (B : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Phase => velocityScore f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Phase)) := by
   set S := profileTimeInterval T ×ˢ (univ : Set Phase) with hS
@@ -219,7 +220,7 @@ theorem pr_norm_le_of_sq {μ : Measure Phase} (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
 
 /-- Uniform phase-space mass bound: `∫ G(w.1) dμ_t(w) ≤ c ∫ G dy` for measurable `G ≥ 0`. -/
-theorem pr_phase_spatial {α T : ℝ} {f : ℝ → Phase → ℝ} (B : BaseProfile α T f) :
+theorem pr_phase_spatial {α T : ℝ} {f : ℝ → Phase → ℝ} (B : C2Profile α T f) :
     ∃ c : ENNReal, c < ⊤ ∧ ∀ t ∈ profileTimeInterval T, ∀ G : Pos → ENNReal, Measurable G →
       ∫⁻ w, G w.1 ∂(vlasovMeasure f t) ≤ c * ∫⁻ y, G y ∂(volume : Measure Pos) := by
   obtain ⟨C, hC0, hC⟩ := pr_decay_value B

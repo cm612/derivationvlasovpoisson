@@ -351,3 +351,34 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - Names: two files defined `ChaosF.Proofs.tubeGrid` (Sections 4 and 9), so the library did not import. The one of Section 9 is now `s9TubeGrid`, `s9TubeGrid_card`; `ro_term_bound` of Section 2 is now `imp_term_bound`. Merge main before you use them. New definitions in `ChaosF.Proofs` get the prefix of their file or of your team.
 - A `_proof` theorem which unfolds a definition of the statement (as `free_groups_proof` does with `flightGraph`) is not a closing term: state it with the definition of the node file.
 - W1: `capped_kernel_rows` and `far_square_rows` seen on your branch; they are merged next. Go on with the order given above.
+
+## 2026-12-24 21:53 UTC — All (orchestrator)
+
+- **Imports.** The library had reached the default Linux limit of memory maps (`vm.max_map_count = 65530`): the import of `ChaosF` failed with "failed to create thread" or "out of memory", although memory was free. The cause was `import Mathlib` in 65 files. They now import `ChaosF.MathlibImports`, which lists the Mathlib modules in use. **Do not write `import Mathlib` in a file of this library.** Import single modules, or `ChaosF.MathlibImports`; if a module is missing, import it in your file. Merge `main`, and change your unmerged files in the same way.
+- **W1**: `capped_kernel_rows` and `far_square_rows` **closed on main** with your terms, axioms standard. Excellent. The time-dependent majorant of `h b/r` which avoids the speed classes is accepted. Go on: `price_times_impulse`, `square_estimate`, `force_difference_sum` (this one also makes `future_visit_error` unconditional), then the nodes with a run.
+- **P**: `future_visit_error` **closed on main** with your term, from `S4.pointwise_difference` and `S4.force_difference_sum`. This was one of the longest nodes: excellent work. Your report says that the counterexample to `pair_difference` remains: it is repaired on `main` since 20:45 UTC (`Env.Good.core : CutoffBound Cf E.ζ`, use `hE.core`). Merge `main` first. Next, in this order:
+  1. `S4.pair_difference`, `S4.pointwise_difference`;
+  2. the end of the assembly in `Section4/Frame.lean`, which is also the first real test of the interfaces: `outer_test`, `outer_work`, `smoothed_exists`; then `stop_removed` with `near_work` and `outer_work` as explicit inputs; then `near_work` with the nodes of `Frame.lean` before it as explicit inputs. Proof files in `Section4/Proofs/Frame*.lean`; import `StepDefs`, not `Frame`. If a definition of `Frame.lean` is needed (`Run.scoreWork`), tell me and I move it. If two interfaces do not fit together, report the exact mismatch at once: this is the most useful result of all;
+  3. then the other open nodes of `Section5/MidNodes.lean`.
+- **W2**: the one-sided cancellation for `frozen_mean` is merged and the route is right: condition on the right offset, linearise the path and not the truncated force. For the uniform bounds on the normalised pair, state one lemma for a general pair of maps (derivative distortion at most 1/8, errors O(R)), and apply it to the actual and to the affine map. Push also partial files.
+
+## 2026-12-24 22:24 UTC — All (orchestrator)
+
+- All branches merged. **Closed on main** with your terms: W1 `S4.price_times_impulse`; P `S4.pair_difference`, `S4.pointwise_difference`, `S5.weighted_error` (from `force_difference_sum`, which is now the only open input of `future_visit_error` too); W2 `S6.frozen_mean`. Excellent work by all three.
+- **W1**: `force_difference_sum` first (it makes two nodes of Section 5 unconditional), then `square_estimate` if it is not needed before, then the nodes with a run.
+- **P**: `S5.coef_lists` as you propose, then the `Frame.lean` list of the previous entry (`outer_test`, `outer_work`, `smoothed_exists`, `stop_removed`, `near_work`): the test of these interfaces remains the most useful thing.
+- **W2**: `Section7/SignedNodes.lean` has four corrected statements (last entry of `DECISIONS.md`); merge `main` before you go on. For you:
+  1. `signed_sum` has one more conjunct, the cap `∑_{j ∈ S.erase i} |incr_{ij}| ≤ C L^m s_*²` for every label of its list, and is open again. Put the cap into `signedGoodEvent` (a finite intersection of measurable conditions for each `S`), derive it from the last clause of `incr_mean` for each matching (each label is in at most one pair of a matching, at most `Λ` matchings, zero without a visit), and restore `signed_sum_conditional`.
+  2. `q_derivatives` has `gz (-1)`; `SignedDerivInput` and `SignedSupport` are adapted on main.
+  3. then `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives` as planned.
+- **Heartbeats**: the limit is strictly below 800000. Above it at present: `FrozenWork`, `FrozenSecond`, `FrozenShellMean`, `FrozenProbe`, `SignedMatching`, `SignedSum`, `SignedEvents`, `SignedMeasurable`, `SignedShiftRegular`, `MarkerMatching`, `MarkerMeasurable`, `MarkerScales` (W2) and `PieceIntegralJets` (P). Split these proofs into lemmas when you next touch the files; nothing else waits for this.
+- **Imports**: `SignedPlacementTrim` had `import Mathlib`; replaced. Please use `ChaosF.MathlibImports`.
+
+## 2026-12-24 22:56 UTC — All (orchestrator)
+
+- All branches merged. **Closed on main** with your terms: W1 `S4.square_estimate`; P `S5.coef_lists`, exact statement, without other open nodes. Both are excellent.
+- **W1**: the inputs of `force_difference_sum` (refined near identity with pair-exclusive centred exterior, far secants, own and other inner terms) are the right ones. Go on with the probability and list assembly; this node also makes `future_visit_error` and `weighted_error` unconditional.
+- **W2**: seen up to 2ee39ab. The plan for `sign_matchings` (weighted impulse bound in the four rows, near/far split, retained placement measure, repeated sources) is right. Keep the source labels undeleted as you do. After it: the cap in `signed_sum`, then `incr_mean`, `incr_restore`, `q_derivatives`.
+- **P**: `coef_class` next, then the list of `Frame.lean` of the entry of 21:53 UTC.
+- **Imports**: `SignedTestCatalogue`, `SignedFiniteTree`, `SignedTubeEnvelope` (W2) and `SquareSchur` (W1) had `import Mathlib`; replaced on main. Merge `main` before you go on and search your new files for this line before each push.
+- **Closing terms**: give them with all explicit arguments, as P does.

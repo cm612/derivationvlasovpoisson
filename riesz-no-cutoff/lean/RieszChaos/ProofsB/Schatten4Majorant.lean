@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.Schatten4Bridge
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -28,13 +29,13 @@ open RieszChaos.Proofs
 /-! ## Basic BaseProfile density facts -/
 
 /-- Measurability of the density `ENNReal.ofReal (f t z)`. -/
-lemma base_density_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+lemma base_density_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Measurable (fun z : Phase => ENNReal.ofReal (f t z)) :=
-  (h.schwartz.contDiff t ht).continuous.measurable.ennreal_ofReal
+  (h.contDiff_two t ht).continuous.measurable.ennreal_ofReal
 
 /-- Integral against `vlasovMeasure f t` as a phase-space volume integral. -/
-theorem base_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem base_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (g : Phase → E) :
     ∫ z, g z ∂(vlasovMeasure f t) = ∫ z, f t z • g z ∂(volume : Measure Phase) := by
@@ -47,7 +48,7 @@ theorem base_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseP
 
 /-- Uniform `L∞` bound on the spatial marginal `ρ_t` of a `BaseProfile`. -/
 lemma exists_spatialDensity_uniform_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) :
+    (h : C2Profile α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       |spatialDensity f t x| ≤ M := by
   obtain ⟨C, hC, hbound⟩ := schwartz_value_bound h
@@ -73,7 +74,7 @@ lemma exists_spatialDensity_uniform_bound {α T : ℝ} {f : ℝ → Phase → �
 /-- If `vlasovMeasure f s` is a probability measure, the spatial marginal has
 mass one. -/
 lemma spatialDensity_integral_eq_one_of_prob {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     (hprob : IsProbabilityMeasure (vlasovMeasure f s)) :
     ∫ x : Pos, spatialDensity f s x = 1 := by
   have hf_int : Integrable (f s) (volume : Measure Phase) := h.classical.integrable s hs
@@ -149,15 +150,15 @@ lemma integrableOn_ball_shift_norm_rpow_neg_two (x : Pos) :
 /-- A fixed chosen uniform `L∞` bound on the spatial marginals of a
 `BaseProfile`. -/
 noncomputable def spatialDensityUniformBound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) : ℝ :=
+    (h : C2Profile α T f) : ℝ :=
   Classical.choose (exists_spatialDensity_uniform_bound h)
 
 lemma spatialDensityUniformBound_nonneg {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) : 0 ≤ spatialDensityUniformBound h :=
+    (h : C2Profile α T f) : 0 ≤ spatialDensityUniformBound h :=
   (Classical.choose_spec (exists_spatialDensity_uniform_bound h)).1
 
 lemma spatialDensity_abs_le_uniformBound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) :
+    (h : C2Profile α T f) :
     ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       |spatialDensity f t x| ≤ spatialDensityUniformBound h :=
   (Classical.choose_spec (exists_spatialDensity_uniform_bound h)).2
@@ -165,7 +166,7 @@ lemma spatialDensity_abs_le_uniformBound {α T : ℝ} {f : ℝ → Phase → ℝ
 /-- For a `BaseProfile` spatial marginal `ρ_s`, the weighted singular integral
 `y ↦ ρ_s(y) |x - y|^{-2}` is integrable and bounded uniformly in `x`. -/
 lemma spatialDensity_rpow_neg_two_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     (hprob : IsProbabilityMeasure (vlasovMeasure f s)) :
     ∃ C2 : ℝ, 0 ≤ C2 ∧ C2 = spatialDensityUniformBound h * (4 * Real.pi) + 1 ∧
       (∀ x : Pos, Integrable (fun y : Pos =>
@@ -348,7 +349,7 @@ lemma one_add_rpow_neg_one_sq_le (r : ℝ) (hr : 0 ≤ r) :
 /-- The squared endpoint kernel is integrable against the product of a
 `BaseProfile` spatial marginal, with a uniform bound. -/
 lemma spatialDensity_endpoint_sq_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     (hprob : IsProbabilityMeasure (vlasovMeasure f s)) :
     ∃ D : ℝ, 0 ≤ D ∧
       Integrable (fun p : Pos × Pos =>
@@ -559,7 +560,7 @@ lemma spatialDensity_endpoint_sq_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- Integrability against `vlasovMeasure f t` is equivalent to integrability
 against the Lebesgue density `f_t`. -/
 lemma base_vlasov_integrable_iff {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Phase → E) :
     Integrable g (vlasovMeasure f t) ↔
       Integrable (fun z : Phase => f t z • g z) (volume : Measure Phase) := by
@@ -574,7 +575,7 @@ lemma base_vlasov_integrable_iff {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- For every spatial point `x`, the endpoint square weight times the spatial
 marginal is integrable, with a uniform bound. -/
 lemma spatialDensity_endpoint_fixed_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     (hprob : IsProbabilityMeasure (vlasovMeasure f s)) :
     (∀ x : Pos, Integrable (fun y : Pos =>
         spatialDensity f s y * (1 + ‖x - y‖ ^ (-(1 : ℝ))) ^ 2) volume) ∧
@@ -699,7 +700,7 @@ lemma spatialDensity_endpoint_fixed_bound {α T : ℝ} {f : ℝ → Phase → �
 Hilbert--Schmidt kernel against `vlasovMeasure f s`, with an explicit norm
 bound in terms of the spatial-density singular bound. -/
 lemma vlasovMeasure_physMajorant_memLp {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (h : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     (hprob : IsProbabilityMeasure (vlasovMeasure f s)) (C : ℝ) :
     IsHilbertSchmidtKernel (vlasovMeasure f s) (schatten4PhysMajorant C) ∧
       kernelHSNorm (vlasovMeasure f s) (schatten4PhysMajorant C) ≤
@@ -753,7 +754,7 @@ lemma vlasovMeasure_physMajorant_memLp {α T : ℝ} {f : ℝ → Phase → ℝ}
       have hF_meas : AEStronglyMeasurable
           (fun p : Pos × Pos => f s (p.1, p.2) * wfun p.1) (volume.prod volume) := by
         have hf_cont : Continuous (fun p : Pos × Pos => f s (p.1, p.2)) :=
-          (h.schwartz.contDiff s hs).continuous.comp continuous_id
+          (h.contDiff_two s hs).continuous.comp continuous_id
         have h1 : Measurable (fun p : Pos × Pos => f s (p.1, p.2)) := hf_cont.measurable
         have h2 : Measurable (fun p : Pos × Pos => wfun p.1) :=
           hwfun_meas.comp measurable_fst
@@ -943,7 +944,7 @@ Hilbert--Schmidt property and norm bound of the endpoint majorant are
 automatic from `BaseProfile`; the only remaining analytic input is the
 physical composition inequality against `vlasovMeasure f s`. -/
 theorem hT4_of_physCompOnly {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f)
     {C : ℝ} (hC : 0 ≤ C)
     (hphys_comp : ∀ s (hs : s ∈ profileTimeInterval T),
       ∀ᵐ p ∂((vlasovMeasure f s).prod (vlasovMeasure f s)),

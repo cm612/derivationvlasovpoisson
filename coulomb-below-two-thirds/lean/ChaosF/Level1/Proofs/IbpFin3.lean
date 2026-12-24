@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 @[expose] public section
 

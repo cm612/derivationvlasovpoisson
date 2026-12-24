@@ -39,9 +39,9 @@ theorem pulledBackKernel_uniform_schur (hbase : BaseProfile α T f)
           ∫⁻ z, ‖pulledBackKernel α f Φ t z z'‖ₑ ∂(vlasovMeasure f 0) ≤ C := by
   obtain ⟨χ, hχ⟩ := pr_cutoff_exists
   have hR : (0 : ℝ) < 1 := zero_lt_one
-  obtain ⟨M, hM0, hM⟩ := pr_farK_bound hbase hα hχ hR
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨Kc, hKcT, hcst⟩ := pr_phase_spatial hbase
+  obtain ⟨M, hM0, hM⟩ := pr_farK_bound hbase.toC2 hα hχ hR
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨Kc, hKcT, hcst⟩ := pr_phase_spatial hbase.toC2
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
     isProbabilityMeasure_vlasovMeasure_zero hbase
   have hfr : Module.finrank ℝ Pos = 3 := by

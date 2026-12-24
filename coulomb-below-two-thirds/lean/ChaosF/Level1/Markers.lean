@@ -3,7 +3,7 @@ module
 public import ChaosF.Level1.Proofs.ScalarBernstein
 public import ChaosF.Level1.Proofs.CatalogueFamilyFinal
 public import ChaosF.Level1.Proofs.MarkerProperties
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Level1.Defs
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import CoulombCutoff.Infra.VP.LocalFlow
@@ -133,7 +134,7 @@ theorem exists_vlasovCharacteristicFamily_of_strongProfile {α T : ℝ}
     ∃ Φ : ℝ → ℝ → Phase → Phase,
       IsVlasovCharacteristicFamily α T f Φ ∧
         Continuous (fun p : (ℝ × ℝ) × Phase => Φ p.1.1 p.1.2 p.2) := by
-  let B : BaseProfile α T f := hf.toBaseProfile
+  let B : C2Profile α T f := hf.toBaseProfile.toC2
   let clampT : ℝ → ℝ := flowClamp T
   let G : ℝ → Pos → Pos := fun t x => rieszField α f (clampT t) x
   have hclamp_mem : ∀ t, clampT t ∈ profileTimeInterval T :=

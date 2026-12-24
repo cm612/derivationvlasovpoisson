@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.Setting.C2Linearised
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.KernelNorm
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.ProofsB.RowIntegrability
@@ -344,7 +346,7 @@ theorem isSchatten4_of_compBound {X : Type*} [MeasurableSpace X]
 generator kernels, obtain the uniform `S_4` bound `hT4` required by
 `lem:schatten`. -/
 theorem hT4_of_pulledBack_compBound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f)
     (A : ℝ → Phase → Phase → ℝ) {K : ℝ}
     (hcomp : ∀ s (hs : s ∈ profileTimeInterval T),
       Schatten4CompBound (vlasovMeasure f 0)
@@ -355,7 +357,7 @@ theorem hT4_of_pulledBack_compBound {α T : ℝ} {f : ℝ → Phase → ℝ}
       ∀ s (hs : s ∈ profileTimeInterval T),
         schatten4Norm (D.Tfam s) (hT4 s hs) ≤ Real.sqrt K := by
   haveI : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    isProbabilityMeasure_vlasovMeasure_zero hbase
+    C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hbound : ∀ s (hs : s ∈ profileTimeInterval T),
       ∃ h : IsSchatten4 (D.Tfam s),
         schatten4Norm (D.Tfam s) h ≤ Real.sqrt K := by
@@ -474,7 +476,7 @@ theorem schatten4CompBound_of_phys {α T : ℝ} {f : ℝ → Phase → ℝ}
 Hilbert--Schmidt kernel norm bound, then `hT4` holds with a uniform `S₄`
 norm bound. -/
 theorem hT4_of_physCompBound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f)
     {C K : ℝ} (hC : 0 ≤ C)
     (hphys_hs : ∀ s (hs : s ∈ profileTimeInterval T),
       IsHilbertSchmidtKernel (vlasovMeasure f s) (schatten4PhysMajorant C))

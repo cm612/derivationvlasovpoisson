@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.Setting.C2Linearised
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.Setting.Linearised
 public import Mathlib.MeasureTheory.Function.L2Space
@@ -8,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Quantitative density package for `BaseProfile`
 
-Compile-checked density facts extracted from `BaseProfile α T f` for use by
+Compile-checked density facts extracted from `C2Profile α T f` for use by
 the `hT4` kernel and measure-transport directions.  Nothing here assumes
 `1 < α` or a Hilbert–Schmidt property of the single-time generator: the
 facts are valid for every `BaseProfile` and are uniform on
@@ -43,17 +45,17 @@ open RieszChaos
 
 /-- Every time slice of a `BaseProfile` is strictly positive on phase space. -/
 lemma densityPackage_phase_pos {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     (z : Phase) : 0 < f t z :=
   hf.positive t ht z
 
 /-- The spatial marginal `ρ_t(x) = ∫ v, f_t(x,v)` of a `BaseProfile` is
 strictly positive at every `x : Pos`. -/
 lemma densityPackage_spatialDensity_pos {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     (x : Pos) : 0 < spatialDensity f t x := by
   have hcont : Continuous (fun v : Pos => f t (x, v)) :=
-    (hf.schwartz.contDiff t ht).continuous.comp
+    (hf.contDiff_two t ht).continuous.comp
       (continuous_const.prodMk continuous_id)
   have hint : Integrable (fun v : Pos => f t (x, v)) (volume : Measure Pos) :=
     hf.classical.spatialDensity_integrable t ht x
@@ -67,7 +69,7 @@ lemma densityPackage_spatialDensity_pos {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Nonnegativity of `ρ_t`. -/
 lemma densityPackage_spatialDensity_nonneg {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     (x : Pos) : 0 ≤ spatialDensity f t x :=
   (densityPackage_spatialDensity_pos hf ht x).le
 
@@ -76,7 +78,7 @@ lemma densityPackage_spatialDensity_nonneg {α T : ℝ} {f : ℝ → Phase → �
 /-- Explicit Schwarz decay of the spatial marginal:
 `|ρ_t(x)| ≤ C (1 + |x|²)⁻²`, uniformly on `[0,T+1]`. -/
 lemma densityPackage_spatialDensity_decay {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       |spatialDensity f t x| ≤ C * (1 + ‖x‖ ^ 2) ^ (-2 : ℝ) := by
   obtain ⟨C, hC, hbound⟩ := schwartz_value_bound hf
@@ -116,7 +118,7 @@ lemma densityPackage_spatialDensity_decay {α T : ℝ} {f : ℝ → Phase → �
 /-- A uniform `L∞` bound on the spatial marginal, independent of `t` and
 of the Riesz exponent `α`. -/
 lemma densityPackage_spatialDensity_uniform_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       |spatialDensity f t x| ≤ M := by
   obtain ⟨C, hC, hdecay⟩ := densityPackage_spatialDensity_decay hf
@@ -133,7 +135,7 @@ lemma densityPackage_spatialDensity_uniform_bound {α T : ℝ} {f : ℝ → Phas
 /-- A single integrable spatial majorant `W` for all times together with
 integrability of every marginal `ρ_t`. -/
 lemma densityPackage_spatialMajorant {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ (W : Pos → ℝ) (C : ℝ), 0 ≤ C ∧ Integrable W ∧
       (∀ t ∈ profileTimeInterval T, ∀ x : Pos, |spatialDensity f t x| ≤ W x) ∧
       (∀ t ∈ profileTimeInterval T, Integrable (spatialDensity f t)) :=
@@ -141,14 +143,14 @@ lemma densityPackage_spatialMajorant {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Integrability of the spatial marginal at every time. -/
 lemma densityPackage_spatialDensity_integrable {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Integrable (spatialDensity f t) (volume : Measure Pos) := by
   rcases densityPackage_spatialMajorant hf with ⟨W, C, hC0, hWint, hbound, hint⟩
   exact hint t ht
 
 /-- The phase density `f_t` is integrable on the product phase space. -/
 lemma densityPackage_f_integrable_prod {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Integrable (f t) ((volume : Measure Pos).prod (volume : Measure Pos)) := by
   rw [← Measure.volume_eq_prod]
   exact hf.classical.integrable t ht
@@ -157,7 +159,7 @@ lemma densityPackage_f_integrable_prod {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- The marginal `ρ_t` is square integrable on `ℝ³`. -/
 lemma densityPackage_spatialDensity_memLp_two {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     MemLp (spatialDensity f t) 2 (volume : Measure Pos) := by
   obtain ⟨M, hM0, hM⟩ := densityPackage_spatialDensity_uniform_bound hf
   have hcont : Continuous (spatialDensity f t) := spatialDensity_continuous hf ht
@@ -179,7 +181,7 @@ lemma densityPackage_spatialDensity_memLp_two {α T : ℝ} {f : ℝ → Phase �
 /-- The product density `(x,y) ↦ ρ_t(x) ρ_t(y)` is integrable on
 `ℝ³ × ℝ³`. -/
 lemma densityPackage_density_prod_integrable {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Integrable (fun p : Pos × Pos =>
         spatialDensity f t p.1 * spatialDensity f t p.2)
       ((volume : Measure Pos).prod (volume : Measure Pos)) :=
@@ -190,14 +192,14 @@ lemma densityPackage_density_prod_integrable {α T : ℝ} {f : ℝ → Phase →
 
 /-- Measurability of the density defining `vlasovMeasure f t`. -/
 lemma densityPackage_vlasovMeasure_density_measurable {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Measurable (fun z : Phase => ENNReal.ofReal (f t z)) :=
-  ((hf.schwartz.contDiff t ht).continuous.measurable).ennreal_ofReal
+  ((hf.contDiff_two t ht).continuous.measurable).ennreal_ofReal
 
 /-- Integration against `vlasovMeasure f t` is integration against the
 Lebesgue density `f_t`. -/
 lemma densityPackage_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (g : Phase → E) :
     ∫ z, g z ∂(vlasovMeasure f t) =
@@ -213,7 +215,7 @@ lemma densityPackage_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- Integrability against `vlasovMeasure f t` is equivalent to integrability
 against `f_t dz`. -/
 lemma densityPackage_vlasov_integrable_iff {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Phase → E) :
     Integrable g (vlasovMeasure f t) ↔
       Integrable (fun z => f t z • g z) (volume : Measure Phase) := by
@@ -228,7 +230,7 @@ lemma densityPackage_vlasov_integrable_iff {α T : ℝ} {f : ℝ → Phase → �
 
 /-- The mass integral of `f_t` equals one under an `IsVlasovFrame`. -/
 lemma densityPackage_phase_mass_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ z : Phase, f t z = 1 := by
   have hI := hf.classical.integrable t ht
@@ -241,14 +243,14 @@ lemma densityPackage_phase_mass_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
     rw [vlasovMeasure, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ,
       ofReal_integral_eq_lintegral_ofReal hI hnn]
   have hprob : IsProbabilityMeasure (vlasovMeasure f t) :=
-    hf.isProbabilityMeasure_vlasovMeasure hΦ ht
+    C2Profile.isProbabilityMeasure_vlasovMeasure hf hΦ ht
   have h2 : ENNReal.ofReal (∫ z : Phase, f t z) = 1 := by
     rw [← h1, hprob.measure_univ]
   exact (ENNReal.ofReal_eq_one.mp h2)
 
 /-- The spatial marginal has total mass one under an `IsVlasovFrame`. -/
 lemma densityPackage_spatialDensity_integral_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ x : Pos, spatialDensity f t x = 1 := by
   have hmass := densityPackage_phase_mass_eq_one hf hΦ ht
@@ -259,7 +261,7 @@ lemma densityPackage_spatialDensity_integral_eq_one {α T : ℝ} {f : ℝ → Ph
 
 /-- The product density has total integral one under an `IsVlasovFrame`. -/
 lemma densityPackage_density_prod_integral_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ p : Pos × Pos, spatialDensity f t p.1 * spatialDensity f t p.2
         ∂((volume : Measure Pos).prod (volume : Measure Pos)) = 1 := by
@@ -273,35 +275,35 @@ lemma densityPackage_density_prod_integral_eq_one {α T : ℝ} {f : ℝ → Phas
 /-- Joint continuity of the marginal `(t,x) ↦ ρ_t(x)` on the profile
 cylinder. -/
 lemma densityPackage_spatialDensity_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Pos => spatialDensity f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) :=
   spatialDensity_continuousOn hf
 
 /-- Continuity of every time slice `x ↦ ρ_t(x)`. -/
 lemma densityPackage_spatialDensity_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous (spatialDensity f t) :=
   spatialDensity_continuous hf ht
 
 /-- Joint continuity of the phase density `(t,z) ↦ f_t(z)` on the profile
 cylinder. -/
 lemma densityPackage_phase_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Phase => f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Phase)) :=
   hf.classical.contDiffOn.continuousOn
 
 /-- Every time slice `z ↦ f_t(z)` is continuous. -/
 lemma densityPackage_phase_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous (f t) :=
-  (hf.schwartz.contDiff t ht).continuous
+  (hf.contDiff_two t ht).continuous
 
 /-- The spatial marginal has full support: no compact-support hypothesis is
 available, only the Schwartz decay above. -/
 lemma densityPackage_spatialDensity_support_eq_univ {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Function.support (spatialDensity f t) = univ := by
   ext x
   simp only [Function.mem_support, Set.mem_univ, iff_true]
@@ -309,7 +311,7 @@ lemma densityPackage_spatialDensity_support_eq_univ {α T : ℝ} {f : ℝ → Ph
 
 /-- The phase density has full support. -/
 lemma densityPackage_phase_support_eq_univ {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Function.support (f t) = univ := by
   ext z
   simp only [Function.mem_support, Set.mem_univ, iff_true]
@@ -319,14 +321,14 @@ lemma densityPackage_phase_support_eq_univ {α T : ℝ} {f : ℝ → Phase → �
 
 /-- Explicit Schwartz value decay of the phase density. -/
 lemma densityPackage_f_value_decay {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖f t z‖ ≤ C * (1 + phaseNormSq z) ^ (-4 : ℝ) :=
   schwartz_value_bound hf
 
 /-- A single integrable majorant on phase space for all time slices `f_t`. -/
 lemma densityPackage_f_has_integrable_majorant {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ g : Phase → ℝ, Integrable g (volume : Measure Phase) ∧
       ∀ t ∈ profileTimeInterval T, ∀ z : Phase, ‖f t z‖ ≤ g z := by
   obtain ⟨C, hC, hbound⟩ := schwartz_value_bound hf
@@ -351,14 +353,14 @@ lemma densityPackage_f_has_integrable_majorant {α T : ℝ} {f : ℝ → Phase �
 
 /-- Explicit Schwartz decay of the phase derivative of `f_t`. -/
 lemma densityPackage_f_fderiv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖fderiv ℝ (f t) z‖ ≤ C * (1 + phaseNormSq z) ^ (-5 : ℝ) :=
   schwartz_fderiv_bound hf
 
 /-- Uniform bound on the spatial gradient of the marginal. -/
 lemma densityPackage_spatialDensityDeriv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       ‖spatialDensityDeriv f t x‖ ≤ M :=
   exists_spatialDensityDeriv_bound hf
@@ -367,14 +369,14 @@ lemma densityPackage_spatialDensityDeriv_bound {α T : ℝ} {f : ℝ → Phase �
 
 /-- Uniform bound on the velocity score. -/
 lemma densityPackage_score_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖velocityScore f t z‖ ≤ B :=
   hf.score_boundedLipschitz.bounded
 
 /-- Uniform bound on the Riesz field. -/
 lemma densityPackage_field_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       ‖rieszField α f t x‖ ≤ B := by
   obtain ⟨B, hB0, hB⟩ := hf.field_boundedLipschitz.bounded
@@ -385,21 +387,21 @@ lemma densityPackage_field_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Under a Vlasov frame, every `vlasovMeasure f t` is a probability measure. -/
 lemma densityPackage_vlasovMeasure_isProbability {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     IsProbabilityMeasure (vlasovMeasure f t) :=
-  hf.isProbabilityMeasure_vlasovMeasure hΦ ht
+  C2Profile.isProbabilityMeasure_vlasovMeasure hf hΦ ht
 
 /-- Under a Vlasov frame, `(vlasovMeasure f t) univ = 1`. -/
 lemma densityPackage_vlasovMeasure_univ_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     (vlasovMeasure f t) univ = 1 :=
   (densityPackage_vlasovMeasure_isProbability hf hΦ ht).measure_univ
 
 /-- `L¹` norm of the spatial marginal equals one along a Vlasov frame. -/
 lemma densityPackage_spatialDensity_L1_eq_one {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {Φ : ℝ → ℝ → Phase → Phase}
+    (hf : C2Profile α T f) {Φ : ℝ → ℝ → Phase → Phase}
     (hΦ : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ x : Pos, |spatialDensity f t x| = 1 := by
   have hnonneg : ∀ x : Pos, 0 ≤ spatialDensity f t x :=
@@ -409,7 +411,7 @@ lemma densityPackage_spatialDensity_L1_eq_one {α T : ℝ} {f : ℝ → Phase �
 
 /-- The marginal is essentially bounded (`MemLp` at exponent `∞`). -/
 lemma densityPackage_spatialDensity_memLp_top {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     MemLp (spatialDensity f t) ∞ (volume : Measure Pos) := by
   obtain ⟨M, hM0, hM⟩ := densityPackage_spatialDensity_uniform_bound hf
   refine memLp_top_of_bound (spatialDensity_continuous hf ht).aestronglyMeasurable M ?_
@@ -420,7 +422,7 @@ lemma densityPackage_spatialDensity_memLp_top {α T : ℝ} {f : ℝ → Phase �
 /-- No uniform positive lower bound holds: Schwartz decay forces the
 marginal below any prescribed positive level at sufficiently large `x`. -/
 lemma densityPackage_spatialDensity_tendsto_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Tendsto (fun x : Pos => spatialDensity f t x) (Filter.cocompact Pos) (nhds 0) := by
   obtain ⟨C, hC, hdecay⟩ := densityPackage_spatialDensity_decay hf
   have hdecay_t : ∀ x : Pos,

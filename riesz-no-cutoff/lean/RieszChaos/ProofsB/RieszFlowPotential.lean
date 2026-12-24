@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Setting.Profile
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 public import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -34,10 +35,10 @@ namespace RieszChaos.ProofsB
 /-! ## Schwartz bounds in explicit Japanese-bracket form -/
 
 lemma schwartz_value_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖f t z‖ ≤ C * (1 + phaseNormSq z) ^ (-4 : ℝ) := by
-  obtain ⟨C, hC, hbound⟩ := hf.schwartz.bound 0 8
+  obtain ⟨C, hC, hbound⟩ := hf.rapid_decay_two 0 (by norm_num) 8
   refine ⟨C, hC, ?_⟩
   intro t ht z
   have h := hbound t ht z
@@ -63,10 +64,10 @@ lemma schwartz_value_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
   exact hup.trans_eq hinv
 
 lemma schwartz_fderiv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖fderiv ℝ (f t) z‖ ≤ C * (1 + phaseNormSq z) ^ (-5 : ℝ) := by
-  obtain ⟨C, hC, hbound⟩ := hf.schwartz.bound 1 10
+  obtain ⟨C, hC, hbound⟩ := hf.rapid_decay_two 1 (by norm_num) 10
   refine ⟨C, hC, ?_⟩
   intro t ht z
   have h := hbound t ht z
@@ -144,7 +145,7 @@ lemma integrable_one_add_norm_sq_rpow_neg {p : ℝ} (hp : (3 : ℝ) < 2 * p) :
   simpa [show -(2 * p) / 2 = -p by ring] using h
 
 lemma spatialDensity_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Pos => spatialDensity f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) := by
   obtain ⟨C, hC, hbound⟩ := schwartz_value_bound hf
@@ -161,7 +162,7 @@ lemma spatialDensity_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
       (bound := fun v => C * (1 + ‖v‖ ^ 2) ^ (-4 : ℝ)) ?_ ?_ hb ?_
     · intro p hp
       have h1 : Continuous (fun v : Pos => f p.1 (p.2, v)) :=
-        (hf.schwartz.contDiff p.1 hp.1).continuous.comp
+        (hf.contDiff_two p.1 hp.1).continuous.comp
           (continuous_const.prodMk continuous_id)
       exact h1.aestronglyMeasurable
     · intro p hp
@@ -181,7 +182,7 @@ lemma spatialDensity_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 
 lemma spatialDensity_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous (fun x : Pos => spatialDensity f t x) := by
   have hcont := spatialDensity_continuousOn (f := f) hf
   have hmap : Continuous (fun x : Pos => (t, x)) := continuous_const.prodMk continuous_id
@@ -192,7 +193,7 @@ lemma spatialDensity_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
   simpa [Function.comp_def] using (continuousOn_univ.mp hcomp)
 
 lemma exists_spatialMajorant {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ (W : Pos → ℝ) (C : ℝ), 0 ≤ C ∧ Integrable W ∧
       (∀ t ∈ profileTimeInterval T, ∀ x : Pos, |spatialDensity f t x| ≤ W x) ∧
       (∀ t ∈ profileTimeInterval T, Integrable (spatialDensity f t)) := by
@@ -209,7 +210,7 @@ lemma exists_spatialMajorant {α T : ℝ} {f : ℝ → Phase → ℝ}
       Integrable (fun v : Pos => f t (x, v)) := by
     intro t ht x
     refine (h4.const_mul C).mono' ?_ ?_
-    · exact ((hf.schwartz.contDiff t ht).continuous.comp
+    · exact ((hf.contDiff_two t ht).continuous.comp
         (continuous_const.prodMk continuous_id)).aestronglyMeasurable
     · refine Filter.Eventually.of_forall fun v => ?_
       have h := hbound t ht (x, v)
@@ -311,7 +312,7 @@ noncomputable def spatialDensityDeriv (f : ℝ → Phase → ℝ) (t : ℝ) (x :
   ∫ v : Pos, (fderiv ℝ (f t) (x, v)).comp (ContinuousLinearMap.inl ℝ Pos Pos)
 
 lemma spatialDensity_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     HasFDerivAt (fun x' : Pos => spatialDensity f t x') (spatialDensityDeriv f t x) x := by
   obtain ⟨C, hC, hbound⟩ := schwartz_fderiv_bound hf
   let F : Pos → Pos → ℝ := fun x' v => f t (x', v)
@@ -321,7 +322,7 @@ lemma spatialDensity_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
   have hbound_int : Integrable bound (volume : Measure Pos) :=
     (integrable_one_add_norm_sq_rpow_neg (p := 5) (by norm_num)).const_mul C
   have hderiv_cont : Continuous (fun z : Phase => fderiv ℝ (f t) z) :=
-    (hf.schwartz.contDiff t ht).continuous_fderiv (by simp)
+    (hf.contDiff_two t ht).continuous_fderiv (by simp)
   have hF'_cont : Continuous (fun v : Pos => F' x v) := by
     have h1 : Continuous (fun v : Pos => fderiv ℝ (f t) (x, v)) :=
       hderiv_cont.comp (continuous_const.prodMk continuous_id)
@@ -349,7 +350,7 @@ lemma spatialDensity_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
       (F := F) (F' := F') (bound := bound) (s := (univ : Set Pos))
       (x₀ := x) Filter.univ_mem ?_ ?_ ?_ ?_ hbound_int ?_
     · refine Filter.Eventually.of_forall fun x' => ?_
-      exact (((hf.schwartz.contDiff t ht).continuous.comp
+      exact (((hf.contDiff_two t ht).continuous.comp
         ((continuous_const (y := x')).prodMk continuous_id))).aestronglyMeasurable
     · exact hf.classical.spatialDensity_integrable t ht x
     · exact hF'_cont.aestronglyMeasurable
@@ -357,13 +358,13 @@ lemma spatialDensity_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
       simpa [bound] using hF'_bound x' v
     · refine Filter.Eventually.of_forall fun v x' _ => ?_
       have hd : Differentiable ℝ (f t) :=
-        (hf.schwartz.contDiff t ht).differentiable (by norm_num)
+        (hf.contDiff_two t ht).differentiable (by norm_num)
       have hcomp := (hd (x', v)).hasFDerivAt.comp x' (hasFDerivAt_prodMk_left x' v)
       simpa [F, F', Function.comp_def] using hcomp
   simpa [spatialDensity, spatialDensityDeriv, F, F'] using hD
 
 lemma spatialDensityDeriv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Pos => spatialDensityDeriv f p.1 p.2)
       (profileTimeInterval T ×ˢ (Set.univ : Set Pos)) := by
   obtain ⟨C, hC, hbound⟩ := schwartz_fderiv_bound hf
@@ -379,7 +380,7 @@ lemma spatialDensityDeriv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
   · simpa [spatialDensityDeriv, F] using h
   · intro p hp
     have h1 : Continuous (fun v : Pos => fderiv ℝ (f p.1) (p.2, v)) :=
-      ((hf.schwartz.contDiff p.1 hp.1).continuous_fderiv (by simp)).comp
+      ((hf.contDiff_two p.1 hp.1).continuous_fderiv (by simp)).comp
         (continuous_const.prodMk continuous_id)
     exact (h1.clm_comp continuous_const).aestronglyMeasurable
   · intro p hp
@@ -410,7 +411,7 @@ lemma spatialDensityDeriv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
     exact hcomp.clm_comp continuousOn_const
 
 lemma spatialDensityDeriv_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
+    (hf : C2Profile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous (fun x : Pos => spatialDensityDeriv f t x) := by
   have hcont := spatialDensityDeriv_continuousOn (f := f) hf
   have hmap : Continuous (fun x : Pos => (t, x)) := continuous_const.prodMk continuous_id
@@ -421,7 +422,7 @@ lemma spatialDensityDeriv_continuous {α T : ℝ} {f : ℝ → Phase → ℝ}
   simpa [Function.comp_def] using (continuousOn_univ.mp hcomp)
 
 lemma exists_spatialDensityDeriv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       ‖spatialDensityDeriv f t x‖ ≤ M := by
   obtain ⟨C, hC, hbound⟩ := schwartz_fderiv_bound hf
@@ -436,7 +437,7 @@ lemma exists_spatialDensityDeriv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
       (volume : Measure Pos) := by
     refine ((h5.const_mul C).mono' ?_ ?_)
     · have hderiv_cont : Continuous (fun z : Phase => fderiv ℝ (f t) z) :=
-        (hf.schwartz.contDiff t ht).continuous_fderiv (by simp)
+        (hf.contDiff_two t ht).continuous_fderiv (by simp)
       exact ((hderiv_cont.comp (continuous_const.prodMk continuous_id)).clm_comp
         continuous_const).aestronglyMeasurable
     · refine Filter.Eventually.of_forall fun v => ?_
@@ -734,7 +735,7 @@ lemma exists_bound_fderiv_rkFar {α : ℝ} (hα : 1 < α) :
 
 
 lemma exists_spatialDensity_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hf : BaseProfile α T f) :
+    (hf : C2Profile α T f) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       |spatialDensity f t x| ≤ R := by
   obtain ⟨C, hC, hbound⟩ := schwartz_value_bound hf
@@ -760,7 +761,7 @@ lemma exists_spatialDensity_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
   rw [integral_const_mul, hI4]
 
 lemma rieszField_eq_near_add_far {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : BaseProfile α T f)
+    (hα : IsRieszExponent α) (hf : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     rieszField α f t x =
       (∫ z : Pos, spatialDensity f t (x - z) • rkNear α z) +
@@ -818,7 +819,7 @@ noncomputable def rieszFieldDeriv (α : ℝ) (f : ℝ → Phase → ℝ) (t : �
   (∫ y : Pos, spatialDensity f t y • fderiv ℝ (rkFar α) (x - y))
 
 lemma rieszField_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : BaseProfile α T f)
+    (hα : IsRieszExponent α) (hf : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     HasFDerivAt (fun x' : Pos => rieszField α f t x') (rieszFieldDeriv α f t x) x := by
   let ρ : Pos → ℝ := spatialDensity f t
@@ -959,7 +960,7 @@ lemma rieszField_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 
 lemma rieszField_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : BaseProfile α T f) :
+    (hα : IsRieszExponent α) (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Pos => rieszField α f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) := by
   let s : Set (ℝ × Pos) := profileTimeInterval T ×ˢ (univ : Set Pos)
@@ -1043,7 +1044,7 @@ lemma rieszField_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
   exact rieszField_eq_near_add_far hα hf hp.1 p.2
 
 lemma rieszFieldDeriv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : BaseProfile α T f) :
+    (hα : IsRieszExponent α) (hf : C2Profile α T f) :
     ContinuousOn (fun p : ℝ × Pos => rieszFieldDeriv α f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) := by
   let s : Set (ℝ × Pos) := profileTimeInterval T ×ˢ (univ : Set Pos)
@@ -1133,7 +1134,7 @@ lemma rieszFieldDeriv_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ}
   rfl
 
 lemma exists_rieszFieldDeriv_bound {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hf : BaseProfile α T f) :
+    (hα : IsRieszExponent α) (hf : C2Profile α T f) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos,
       ‖rieszFieldDeriv α f t x‖ ≤ K := by
   obtain ⟨MD, hMD0, hMD⟩ := exists_spatialDensityDeriv_bound hf

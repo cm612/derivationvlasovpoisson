@@ -68,9 +68,9 @@ theorem bi_lin_prod_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase :
     [IsProbabilityMeasure (vlasovMeasure f s)] :
     Integrable (fun p : Phase × Phase => linearisedKernel α f s p.1 p.2)
       ((vlasovMeasure f s).prod (vlasovMeasure f s)) := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase
-  obtain ⟨CK, hCK, hK⟩ := pr_phase_row_bound hbase hα hs
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase.toC2
+  obtain ⟨CK, hCK, hK⟩ := pr_phase_row_bound hbase.toC2 hα hs
   have hCR : ENNReal.ofReal B * CK + ENNReal.ofReal (B * M) < ⊤ :=
     ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top hCK, ENNReal.ofReal_lt_top⟩
   refine bp_prod_integrable (μ := vlasovMeasure f s) (F := fun a b => linearisedKernel α f s a b)

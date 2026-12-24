@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib
+public import ChaosF.MathlibImports
 
 @[expose] public section
 namespace ChaosF.Proofs

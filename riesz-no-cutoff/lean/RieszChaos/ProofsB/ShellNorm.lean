@@ -246,7 +246,7 @@ theorem aeStronglyMeasurable_rawPulledBackKernel_joint
     intro q hq; exact ⟨hq.1, mem_univ _⟩
   have hvelC : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1)) S3 :=
-    (pr_score_continuousOn hbase).comp hmapVel hmapVel_map
+    (pr_score_continuousOn hbase.toC2).comp hmapVel hmapVel_map
   have hvelAE : AEMeasurable
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1))
       (μ3.restrict S3) :=
@@ -1034,7 +1034,7 @@ theorem shellCutKernel_timeIntegral_uniform
             (timeIntegratedKernel (shellCutKernel α f Φ a) 0 s)
           ≤ C * Real.sqrt s * a ^ (2 - α) := by
   obtain ⟨Cvisit, hC0, hvisit'⟩ := hvisit
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
   refine ⟨B * (2 : ℝ) ^ α * Real.sqrt Cvisit, ?_, ?_⟩
   · have h1 : 0 ≤ (2 : ℝ) ^ α := Real.rpow_nonneg (by norm_num) _
     have h2 : 0 ≤ Real.sqrt Cvisit := Real.sqrt_nonneg _

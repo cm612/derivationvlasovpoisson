@@ -85,7 +85,7 @@ theorem be_prob_vlasov {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile
   have hnn : 0 ≤ᵐ[volume] f s := by
     filter_upwards with z
     exact le_of_lt (h.positive s hs z)
-  rw [← ofReal_integral_eq_lintegral_ofReal hint hnn, pr_mass_one h s hs]
+  rw [← ofReal_integral_eq_lintegral_ofReal hint hnn, pr_mass_one h.toC2 s hs]
   simp
 
 /-- Uniform row bound of the full Riesz kernel against `f_s dz`, in `ℝ≥0∞`. -/

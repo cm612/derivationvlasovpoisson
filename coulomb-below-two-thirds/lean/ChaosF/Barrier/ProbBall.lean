@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.Defs
 
 /-! # Section 13, B4: `ball_probability` (one designated mark in a small ball, uniformly in its centre). -/
