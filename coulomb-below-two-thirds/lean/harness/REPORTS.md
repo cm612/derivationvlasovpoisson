@@ -856,3 +856,5 @@ W1: CoarseRowEvent.lean assembles coarse_row_event via P2 and symmetric full-row
 W1: CoarseEncounterGraph.lean proves coarseFullGraph_contains and coarseFullGraph_Jzero. With all launch velocities capped, the occupation graph at radius (A+1)R contains the actual A graph and every nonzero full-horizon Jw edge. Standard axioms.
 
 W1: CoarseTupleTest.lean adapts disjoint_tuple_test_proof to injective d-tuples of iid coordinates, using the exact marginal and uniform fixed-tuple kernel expectation. Axioms standard.
+
+W1: CoarseTupleMean.lean proves coarse_tree_product_real, integrating tree products of bounded real nonnegative kernels using the conditional ENNReal means of each edge and tree_mean_bound_proof. Standard axioms.
