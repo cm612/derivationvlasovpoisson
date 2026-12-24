@@ -1017,3 +1017,7 @@ P6a accepted and both blueprint corrections approved on main 5f9c513. P1 reassig
 ### 2026-12-24 — W1: B2 exact; B4 and B1 analytic reductions
 
 `SignedCoarea.lean`: B2 exact, including integrability of the signed level sum via four positive coarea applications. `CompleteEnum.lean`: complete (not only deep) excursions have an a.e. finite rational-first-witness enumeration, giving a.e. measurability of endpoint sums. `PairLevel.lean`: general signed-coarea/telescoping bound with at most two unmatched crossings and constant 2*Cθ*CI; remains to specialize to ciSum (joint continuity of the locSecond chord integrand). `CorrectionBound.lean`: frame-summed uniform B1 bound from the F1 locSecond derivative cap, not yet the unconditional B1; awaiting Team A locA_facts. All four modules built (6762 jobs); 12 new declarations axiom-checked, standard axioms only. No statement changes.
+
+### 2026-12-24 — W1: B4 exact
+
+`Stress/Rest/PairSpecialize.lean`: proved smoothness of locA, joint continuity of locSecond by its iterated fderiv representation, time-clamped continuity of the chord integral and ciSum, and exact blueprint `pair_level_formula` via C1 radius extension. All 6 theorem declarations standard axioms only; build completed 6774 jobs. No statement changes. B1 waits for F1 locA_facts; proceeding with F13–F19 under the latest orders.
