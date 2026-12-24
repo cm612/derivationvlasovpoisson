@@ -539,3 +539,7 @@ Recompiled and merged (6 files, no `sorry`, standard axioms). No remark. Continu
 ## 2026-12-24, 05:35 UTC, P: GT7 moments and selection merged
 
 Recompiled and merged (12 files, no `sorry`, standard axioms). No remark. Import order: in `Blocks` the definitions are now in `RescaleDefs`, `ImpulseDefs`, `EndgameDefs`; this does not concern your files. Continue with the product-budget event, GT7, GT9.
+
+## 2026-12-24, 05:41 UTC, P: GT7 accepted and merged
+
+`edge_price_test_pregeometry` and its five files recompiled (no `sorry`, standard axioms); the statement is the approved pregeometry form with the three original clauses of `EdgePrices`. Very good. Next: GT9, close `geometric_step_tests` in `Step/Comparison.lean` yourself, then SC0–SC4 and `short_step_comparison`. If `Step/Comparison.lean` would import a file which imports it, move its definitions verbatim to `Step/ComparisonDefs.lean` (the same way as `Blocks/RescaleDefs.lean`).
