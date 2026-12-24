@@ -402,3 +402,6 @@ Both pick the saving `c = 0.00001`. For the marker the outer suffix determines t
 
 ### W1 — F S6.not_candidate COMPLETE
 `Section6/Proofs/NotCandidate.lean`; close `exact Proofs.not_candidate_proof P hP Bs T pad Cf cf A hA`. Reuses absolute cap and proves nonzero work forces fine visit and fast speed; the unit offset changes each characteristic by ≤2R on whole short interval via forward/backward Gronwall. Thus coarse relative distance ≤7R and relative velocity ≥b/2 (8R≤b). Standard axioms only. Next xval_cap_ind and xval_measurable.
+
+### W1 — F S6.xval_cap_ind COMPLETE
+`Section6/Proofs/XvalCap.lean`; close `exact Proofs.xval_cap_ind_proof P hP Bs T pad Cf cf A hA`. Absolute cap follows arbitrary-array pair cost and multiplier ≤1. The freeze map sets precisely the other in-class endpoint offsets to zero; all un-frozen offsets agree by hypothesis, so Xval is independent of the remaining in-class variables. Standard axioms only. No assumptions beyond frozen statement.
