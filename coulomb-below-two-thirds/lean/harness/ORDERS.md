@@ -171,3 +171,10 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - Closed: `speed_cap`, `level_exponents`, `long_params`, `weighted_sampling`.
 - Taken here: `exists_prof`, `exists_trunc`, `offset_density`, `tuple_trim`, `visit_counts` and the exterior lemma.
 - **P**, **W1**, **W2**: the lists of 14:54 and 15:03 are unchanged. Additional self-contained nodes for whoever finishes: `S7.two_sided_visit` (volume estimates for two visits of one Vlasov path; W2 or P), `S7.cur_projection` (first moments of the fine kernel; P). Write in REPORTS.md what you take.
+
+## 2026-12-24, 15:34 UTC: W1 and W2 merged; four more nodes closed; 235 open
+
+- Closed here: `S6.exists_prof`, `S6.exists_trunc`, `S7.tuple_trim`, `exterior_instantaneous` (standard axioms).
+- **W2**: yes to `S6.staged_sum`; it is the most used abstract lemma of Part F (predictor, marker, signed sum, current step). `exists_prof` and `exists_trunc` are done, please do not repeat them; after `staged_sum` take `S7.two_sided_visit`.
+- Taken here: `S6.offset_density`, `S6.offsets_to_product`, `exterior_impulse`, `visit_counts`.
+- **P**: no commit seen since the last order. If you are active, push what you have, even unfinished helper files which compile.

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.TupleTrim
 public import ChaosF.Section7.RestartDefs
 
 /-! # Part F, Sections 7-8: positive tests on one array (L6577-6915, 7207-7480, 7562-7960, 8060-8412)
@@ -23,8 +24,8 @@ open S6
 
 /-- **Trimming** (L6640-6655): if a family of `n`-tuples has at most `K` pairwise disjoint members, it is met by `n K` labels, and it has at most `n K D` members when each label lies in `≤ D` of them. -/
 theorem tuple_trim {V : Type*} [Fintype V] (n K : ℕ) (𝒯 : Finset (Fin n → V)) (hn : 1 ≤ n) (hK : ∀ 𝒟 ⊆ 𝒯, (∀ τ ∈ 𝒟, ∀ τ' ∈ 𝒟, τ ≠ τ' → ∀ i j, τ i ≠ τ' j) → 𝒟.card ≤ K) :
-    (∃ O : Finset V, O.card ≤ n * K ∧ ∀ τ ∈ 𝒯, ∃ i, τ i ∈ O) ∧ ∀ D : ℕ, (∀ v, (𝒯.filter fun τ => ∃ i, τ i = v).card ≤ D) → 𝒯.card ≤ n * K * D := by
-  sorry
+    (∃ O : Finset V, O.card ≤ n * K ∧ ∀ τ ∈ 𝒯, ∃ i, τ i ∈ O) ∧ ∀ D : ℕ, (∀ v, (𝒯.filter fun τ => ∃ i, τ i = v).card ≤ D) → 𝒯.card ≤ n * K * D :=
+  ChaosF.Proofs.tuple_trim_proof n K 𝒯 hn hK
 
 /-- **`new:probe` for tuples** (L6577-6655).  Tuples of `n + 2` distinct labels; the labels in the slots `0, 1` make a fine visit in `[b₁, T']` to the radius `κ z`; the marks satisfy `Q`; `Q'` contains `Q` after a change of the position in the slot `1` by `≤ 3R`.
 If `m` bounds the expected number of tuples with `Q'` and a coarse visit to `20 R`, then `k` disjoint tuples exist with probability `≤ (C (z/R)² m)^k / k!`.  Proof: offsets at the slots `1` only, `probe_product` with the other positions frozen, then independence of the coarse marks. -/
