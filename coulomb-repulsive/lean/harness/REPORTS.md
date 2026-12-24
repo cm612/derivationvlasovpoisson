@@ -1272,3 +1272,7 @@ Checked three files in `Restart/Rest/Canonical/`:
 * `Removal.lean`: `pairSum_restrict_from_rows` (arbitrary list deletion from the full sum using CP6 twice, with the same union of removed labels).
 
 `lake build RepulsiveChaos.Restart.Pure.Pairs RepulsiveChaos.Restart.Rest.Canonical.Arithmetic RepulsiveChaos.Restart.Rest.Canonical.TinyBallB` passed (6788 jobs), `lake build RepulsiveChaos.Restart.Rest.Canonical.Removal` passed (6766 jobs). `#print axioms` in the three corresponding source audits returned exactly `[propext, Classical.choice, Quot.sound]` for all five declarations; no new sorry or axiom. CP1/2/4/5/8 drafted locally while rebuilding the Step/Restart dependencies. The CP5 route aggregates the absolute P and τB shell envelopes first and applies a single omit_rows to a normalisation of scale L D N^(-δ/12), rather than intersecting shell lists; this preserves the exact law and output.
+
+### 2026-12-24, 06:17 UTC — W1: G9 generic level budget
+
+`Stress/Rest/Growing/TransitionInterval.lean` proves `suffix_level_abs_bound` (disjoint complete interiors charge a single common time majorant) and `suffix_integral_le` (real scalar coarea assembled with an extended nonnegative, a.e. measurable level majorant). Both checked under pinned Lean with only propext, Classical.choice, Quot.sound. These reduce G9 to the shallow/frozen increment estimates and the existing level budgets. Continuing.
