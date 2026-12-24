@@ -1145,3 +1145,16 @@ Next: pointwise_difference using the corrected ratio bound. No shared or frozen 
 ### P — S4.pointwise_difference: all deterministic and test interfaces checked
 
 Twelve new modules in Section4/Proofs: PointwiseCutoff, PointwiseExteriorSecant, PointwisePairCosts, PointwiseDisplacement, PointwiseOmissions, PointwiseScales, PointwiseExteriorTests, PointwiseFDiff, PointwiseNearCost, PointwiseSumAssembly, PointwiseRatioInput, PointwiseNearBound. The fixed outer cutoff is Lipschitz in the Coulomb force itself, so the identical missed-source cost works for the full force and K^R even for unbounded omitted-source displacement. Exterior secants on S₀, all-source reference impulse tests at both issuing times on every shortened interval, and the uniform exterior displacement O_L(h² a₁) on the good endpoints are checked. Component omissions use the symmetric near graph only for expanding the bad set; they leave S₀ unchanged. In particular the existing relative bound in InnerLists provides the simultaneous half-bound, so the checked pair-specific ratio_bound_of_half suffices without altering source-list hypotheses. The near-price algebra and the far/miss/internal sum reductions are checked. `/tmp/pointwise-all-helpers.lean` checks all the new public declarations (standard axioms only). The final copied root assembly is under elaboration; the exact ratio theorem will be used from its checked proof module (no frozen-root import).
+
+### P — S4.pointwise_difference: exact frozen root proof assembled
+
+`PointwiseDifference.lean` now proves `ChaosF.Proofs.pointwise_difference_of_ratio`, with the exact unchanged frozen conclusion and `PointwiseRatioInput` as its only explicit theorem input. This input is the exact, already-checked `ratio_bound_of_half` theorem from Section4/Proofs/RatioBound (with ratioHalf and ratioRho definitionally expanded); it is not an extra model assumption. The simultaneous half-bound follows directly from InnerLists.relative, so no new source-list restriction is needed. Both target and all near neighbours are exterior-good after bounded omissions. The proof uses the full fixed S₀ for every near and matrix sum and the identical omitted-source term for both kernels. Direct pinned Lean compilation and `#print axioms` of the root proof succeeded with only [propext, Classical.choice, Quot.sound].
+
+Chief closing term after importing `ChaosF.Section4.Proofs.PointwiseDifference` and the existing `ChaosF.Section4.Proofs.RatioBound`:
+
+```lean
+exact ChaosF.Proofs.pointwise_difference_of_ratio χ hχ T pad Cf cf a ha r hr Cl ml m₁
+  (ChaosF.Proofs.ratio_bound_of_half χ hχ T pad Cf cf Cl ml m₁)
+```
+
+The local rebuild of the long RatioBound dependency chain (after main's Env.Good update) is still running; the local closing-term check with that actual theorem will follow. The 34 helper declarations and the assembled root are checked; no new axioms, sorry, or frozen statement changes.
