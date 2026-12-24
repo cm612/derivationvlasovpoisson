@@ -5,6 +5,7 @@ public import RepulsiveChaos.Fast.Impact.SpeedGeometry
 public import RepulsiveChaos.Fast.Impact.ImpactBound
 public import RepulsiveChaos.Fast.Impact.TripleTensor
 public import RepulsiveChaos.Fast.Count.Ranks
+public import RepulsiveChaos.Fast.Count.Exterior
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -42,7 +43,7 @@ theorem fast_exterior_discard (c : ℝ) (hc : 0 < c) (hc' : c ≤ 1) :
     levelBudget p a P H s rho tests
       (fun i j e => fastPassage p a H c i j e ∧ ¬fastExteriorGood a H c i j e) ≤
       ENNReal.ofReal (C*Real.sqrt (ell p H*p.k)*budgetE a s/H) := by
-  sorry
+  exact fast_exterior_discard_checked c hc hc'
 
 /-- F8a: fixed absolute c small enough for fast oscillation/mean-speed estimate.
 The dichotomy G1 (`long_or_fast`) holds for every `c > 0`; G13 must use the `c` of
