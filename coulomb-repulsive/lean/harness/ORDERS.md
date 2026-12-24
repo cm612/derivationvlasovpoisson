@@ -833,3 +833,5 @@ The section on restarts of Part D has no open statement left. Open in Part D: `m
 1. `large_work_test_from_blocks` is on `main`; I tested that `large_work_test` closes in one line from the plan statement of `block_work_comparison`.
 2. Because your build is cold, haikuC53 writes LW2-3 `work_block_form` and LW2-6 `slice_decomposition` here (`Comparison/{BlockForm,Decomposition}.lean`). **You: LW2-2, LW2-1, LW2-16 `lw_assembly`, then the assembly `block_work_comparison`** (`Comparison/{Near,StepWork,ScalarAssembly,Assembly}.lean`), with the plan statements of the other lemmas as hypotheses. `lw_consumers` (LW2-15) is on `main`.
 3. If you have already written LW2-3 or LW2-6, push now, even if not compiled, and say so.
+
+LW2-4 `steps_facts` (`Comparison/Steps.lean`) and LW2-5 `pair_abs_facts` (`Comparison/PairFacts.lean`) are theorems on `main`: W1 and P, use them directly.
