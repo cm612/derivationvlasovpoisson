@@ -61,3 +61,4 @@
 | D11 | `stress_line_mix`, conditional on `determinant_integrability` | `Stress/Pressure/Mix*.lean` | reduction PROVED (dot P) |
 | A06 (part) | row and pair tests, near and far force rows, exponents | `Likelihood/Outer/{RowTests,PairTest,NearForce,NearAlgebra,NearScales,NearConfidence,NearNumerical}.lean` | PROVED (dot W1), standard axioms |
 | G5 | `observation_normalization` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
+| LONG-CHORD blueprint | nine lemmas for `long_chord_lower`; the theorem moves with unchanged text to `Long/ChordLower.lean` (import order) | `harness/blueprint/LONG-CHORD.md` | written by the chief; haikuC31 proves |
