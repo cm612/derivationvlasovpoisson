@@ -232,7 +232,8 @@
 | BLOCKS GB3-3 | `capped_constants` (with EB2 as a hypothesis) | `Blocks/Growing/{Cut,Constants}.lean` | PROVED (haikuC48); only other open input `mixed_impulse_bound` |
 | BLOCKS GB3-8 to GB3-13, GB3 | `mixedImpulse_continuousOn`, `cut_facts`, `prefixCtx_cut`, `mixed_small_on_prefix`, `step_part_i`, `final_part_ii`, `capped_bounds` (plan statement), GB4 `block_polynomial_bound` | `Blocks/Growing/{Induction,Polynomial}.lean` | PROVED (haikuC48), standard axioms; `capped_bounds` depends on `mixed_impulse_bound` |
 | **BLOCKS GB** (`Blocks/Endgame.lean`) | `growing_block_test` | `Blocks/Growing/Launch.lean` (GE1–GE6, `launch_event_transfer`, `block_from_launch`) | PROVED (haikuC48), statement unchanged; only open input `mixed_impulse_bound` |
-| FINAL FE4, FE5, FE7, FE8 (example) | `repulsive_example` | `Final/Example/*` | haikuC51; plan of FE6 (regularity): auditor |
+| FINAL FE4, FE5 (example) | `example_isShortDatum`, `example_solution_exists` | `Final/Example/{Datum,Solution}.lean` | PROVED (haikuC51), standard axioms |
+| FINAL FE7, FE8 | `example_nonstationary`, `repulsive_example_assembly` | `Final/Example/{Nonstationary,Assembly}.lean` | haikuC51; plan of FE6 (regularity): auditor |
 | BLOCKS blueprint | `BlockTestSplit.lean`: 53 lemmas for the encounter bumps (EB), their sum identity (BE), the capped bounds (GB) and the comparison of the works (LW); LW2 corrected (four hypotheses / factors, see its header) | `harness/blueprint/lean/BlockTestSplit.lean` | written by the auditor, read and approved by the chief 2026-12-24 |
 | Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
