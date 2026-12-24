@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.BackwardPairing
 public import RieszChaos.Proofs.RegBackwardData
 public import RieszChaos.Proofs.RegBackward2
 public import RieszChaos.Estimates.BackwardDefs
@@ -121,8 +122,8 @@ theorem lemma_backward_traceLog {α T : ℝ} {f : ℝ → Phase → ℝ}
         volume 0 t ∧
       (∫ s in (0 : ℝ)..t, kernelPairing (vlasovMeasure f 0)
         (D.Pkernel s t) (regularisedPulledBackKernel α χ R f D.base.Φ s)) =
-        RieszChaos.m (A_t_R D.UR t)) := by
-  sorry
+        RieszChaos.m (A_t_R D.UR t)) :=
+  Proofs.lemma_backward_traceLog_proof hα hbase hχ hR D
 
 /-! ## Uniform terminal-supremum error -/
 
