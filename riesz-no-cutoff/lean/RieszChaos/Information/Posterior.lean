@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Proofs.CubeQuadratic
+public import RieszChaos.Proofs.GoodPoints
 public import RieszChaos.Information.PosteriorDefs
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.ParticleFlow
@@ -86,7 +87,7 @@ theorem gaussian_mixture_affinity_bound :
       ∃ c' : ℝ, 0 < c' ∧ GaussianMixtureAffinityBound c C c' := by
   sorry
 
-/-- **OPEN PROOF NODE** (TeX 2588–2595): Hoeffding estimate for the good
+/-- (TeX 2588–2595): Hoeffding estimate for the good
 points of `P₀` under its own law `F_t`.  The constants `C_h,c_h > 0` are
 chosen before all dimensions, scales, data and parameters. -/
 theorem hoeffding_goodPoint_P0 :
@@ -109,10 +110,10 @@ theorem hoeffding_goodPoint_P0 :
             ENNReal.ofReal
               (C_h * (ell : ℝ) ^ 2 *
                 Real.exp (-c_h * (N : ℝ) ^ ((1 : ℝ) / 50) /
-                  (m : ℝ) ^ 48)) := by
-  sorry
+                  (m : ℝ) ^ 48)) :=
+  Proofs.hoeffding_goodPoint_P0_proof
 
-/-- **OPEN PROOF NODE** (TeX 2588–2595): Hoeffding estimate for the good
+/-- (TeX 2588–2595): Hoeffding estimate for the good
 points of `P₁` under its own law `Q_t^{(k)}`. -/
 theorem hoeffding_goodPoint_P1 :
     ∀ (c C Cstar : ℝ), 0 < c → 0 < C → 0 < Cstar →
@@ -135,8 +136,8 @@ theorem hoeffding_goodPoint_P1 :
             ENNReal.ofReal
               (C_h * (ell : ℝ) ^ 2 *
                 Real.exp (-c_h * (N : ℝ) ^ ((1 : ℝ) / 50) /
-                  (m : ℝ) ^ 48)) := by
-  sorry
+                  (m : ℝ) ^ 48)) :=
+  Proofs.hoeffding_goodPoint_P1_proof
 
 /-! ## Local quadratic/cube approximation (TeX 2599–2617) -/
 

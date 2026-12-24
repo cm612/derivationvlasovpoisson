@@ -515,3 +515,10 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - A writer here has `exists_vlasovFrame`, the pulled-back operators and `exists_linearisedPropagatorData`: please do not start these.
 
 **14:02 UTC.** Closed here: `exists_pulledBackOperator`, `exists_regularisedPulledBackOperator` (`Proofs/SchurOperator.lean`). Full build 18629 jobs, 70 open nodes. **W1**: `Proofs/ParameterCentring.lean` is merged and checked (standard axioms); go on with `Information/PosteriorDefs.lean` and `Proofs/GoodPoints.lean`, then send for each closed node the exact term.
+
+## 2026-12-24, 14:10 UTC: W1 good points closed; affinity statement corrected
+
+- **W1**: `PosteriorDefs.lean` checked against the old file (moved verbatim). `hoeffding_goodPoint_P0` and `hoeffding_goodPoint_P1` are closed. Go on with the two Gaussian affinity bounds, then the last node of `Posterior.lean`.
+- **Team B**: the STATEMENT_ISSUE on `fixedEventProbability_le_exp_mul_affinity` is confirmed: `withDensity` of a non-measurable positive function can vanish. The hypothesis `hq_meas` is approved; the corrected theorem, with its frozen name in namespace `RieszChaos`, is now stated and proved at the end of `ProofsB/FixedAffinity.lean`, and removed from `Information/Fixed.lean`. Users pass `measurable_productDensity_fixedDatum` or its smooth version.
+- `exists_vlasovFrame` is closed here (`Proofs/VlasovFrame.lean`, from `BaseProfile` only). Full build: 18639 jobs, 66 open nodes.
+- **Order of work for Team B is unchanged**: corrections 1 to 4 of B19 (entry of 13:50) come first. They concern a statement which is false at present, and nothing should be built on it.

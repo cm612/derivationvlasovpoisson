@@ -82,9 +82,9 @@ The paper's theorem is split coherently into three headline declarations:
 
 `theorem_fixed_dyadic` is proved from the averaged bound by Markov's
 inequality and dyadic Borel–Cantelli (using the proved summability lemma
-`summable_exp_fixedLN_dyadic`).  The remaining four nodes
+`summable_exp_fixedLN_dyadic`).  The remaining three nodes
 (`theorem_fixed_finite`, `theorem_fixed_distribution`,
-`fixedEventProbability_le_exp_mul_affinity` and
+and
 `theorem_fixed_affinity_modulus`) are explicitly marked OPEN with
 `sorry`.  Every other declaration in this file is proved and passes the
 standard-axiom audit `[propext, Classical.choice, Quot.sound]`; see
@@ -1559,27 +1559,8 @@ lemma fixedAffinity_nonneg (N : ℕ) (choice : FixedQChoice)
 
 /-! ## Event-affinity comparison and affinity modulus (support nodes) -/
 
-/-- **Open support node (event–affinity comparison, TeX 2734).**
-Under the density representation of `F_t` and `Q_t` with positive
-reference density, `F_t {Λ_t ≤ x} ≤ e^{x/2} 𝒜(F_t, Q_t)`, obtained by
-writing `dF = e^{Λ} dQ` and using `e^{Λ} ≤ e^{x/2} e^{Λ/2}` on
-`{Λ ≤ x}`.  The density hypotheses are explicit because without them
-the `Rₙ`-derivative convention is not tied to the Lebesgue density. -/
-theorem fixedEventProbability_le_exp_mul_affinity (N : ℕ) (choice : FixedQChoice)
-    (S : ℝ → Config N → Config N) (f : ℝ → Phase → ℝ) (t x : ℝ)
-    [IsProbabilityMeasure (particleLaw S (f 0) t)]
-    [IsProbabilityMeasure (fixedReferenceLaw choice f N t)]
-    (hF : particleLaw S (f 0) t =
-      (volume : Measure (Config N)).withDensity
-        (fun Z => ENNReal.ofReal (jointDensity S (f 0) t Z)))
-    (hQ : fixedReferenceLaw choice f N t =
-      (volume : Measure (Config N)).withDensity
-        (fun Z => ENNReal.ofReal (productDensity (fixedQ choice f N t) Z)))
-    (hq_pos : ∀ᵐ Z ∂(volume : Measure (Config N)),
-      0 < productDensity (fixedQ choice f N t) Z) :
-    fixedEventProbability N choice S f t x ≤
-      Real.exp (x / 2) * fixedAffinity N choice S f t := by
-  sorry
+/-! `fixedEventProbability_le_exp_mul_affinity` (event–affinity comparison, TeX 2734) is stated and proved in
+`RieszChaos/ProofsB/FixedAffinity.lean`. -/
 
 /-- **Open support node (`eq:aff-mod`, TeX 2748–2751).**  The affinity modulus
 `|𝒜(F_t,Q_t) - 𝒜(F_u,Q_u)| ≤ C_L sqrt{N |t-u|}` on `[0,T]`, with `C_L`
