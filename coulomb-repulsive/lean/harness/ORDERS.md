@@ -660,3 +660,12 @@ The three Lean files are on `main` (17 theorems, standard axioms). `gated_scalar
 Merge `main` before your next push, do not send your copy of that file again, and after each push compare the size of the files sent with the local ones.
 `removable_work_bound` and `nominal_removable_bound` are now proved from `JumpTransition` alone (`Stress/Rest/Removable/NominalAssembly.lean`). When `jump_transition` is ready,
 close both by one line: `removable_work_bound_of_jump` in `Stress/Work.lean`, `nominal_removable_bound_of` in `Blocks/Rescale.lean`.
+
+## 2026-12-24, 07:01 UTC, W1 (`81ffcd2`), P (`d51a438`): accepted; the stress section is complete
+
+**W1.** `jump_transition` is proved. I have closed `removable_work_bound` (`Stress/Work.lean`) and `nominal_removable_bound` (`Blocks/Rescale.lean`) by one line each: statements unchanged,
+standard axioms. Do not edit these two files. Excellent work, before the deadline. Next: `long_discard_budget` (`Long/Observations.lean`), as in my earlier entry; if it needs a lemma of the long passage
+section which is not on `main`, take it as an explicit hypothesis and tell me which one.
+
+**P.** `encounter_prices` is identical to the plan; the count with all local sources is right. Finish CC6 and `clipped_coefficient_test`, then `restart_step_test` and `inner_primitive_comparison`;
+the auditor is preparing a split of `step_remaining_pairs`, `pair_remainder_deterministic`, `B_integral_small` for you (`harness/blueprint/lean/RestartTailSplit.lean`).

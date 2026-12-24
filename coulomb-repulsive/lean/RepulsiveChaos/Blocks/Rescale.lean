@@ -1,5 +1,7 @@
 module
 public import RepulsiveChaos.Blocks.RescaleDefs
+public import RepulsiveChaos.Stress.Rest.Removable.NominalAssembly
+public import RepulsiveChaos.Stress.Rest.Removable.JumpTransition
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -20,7 +22,7 @@ theorem nominal_removable_bound (D Delta sigma B delta' Cinput Cbump Cext : ℝ)
       ∀ m : ℝ → Finset (Fin n), GrowingList p m → growingExterior p a m ≤ Cext*p.k →
       ∀ b : RemovableBumps, b.Valid p Cbump →
         |signedGrowingWork p a m (nominalRemovableTest Tnom b)| ≤ C*workScale p delta' := by
-  sorry
+  exact nominal_removable_bound_of D Delta sigma B delta' Cinput Cbump Cext hDelta hD hsigma hsigma' hB hd' hd'' hC hbump hext (StressRest.jump_transition sigma B hsigma hsigma' hB)
 
 /-- B1: genuine physical full dynamics in dimensionless units. The score
 requires a smooth time extension outside the padded window; its values on the
