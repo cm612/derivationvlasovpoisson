@@ -899,3 +899,5 @@ New modules `FutureJointIntegral`, `FutureJointDwell`, `FutureJointMass`. This i
 W1: CoarseKernelEvents.lean packages measurability, uniform caps and sharp conditional means for all four kernels of the positive pair/triple/quadruple tests. Standard axioms.
 
 W1: CoarsePositiveTests.lean proves coarse_pair_event and coarse_triple_event, with exact e^-ap probabilities and frozen nested sums. Mean scales are Nτρ and Nτρ gz16 τ² gg³ logScale; errors 8(a+1)p LJ and 18(a+1)p LJ LC. Standard axioms.
+
+W1: CoarseQuadTest.lean proves coarse_quad_event for the precise frozen sumC expression, with sharp mean Nτρ τ² ff log³N and adaptive penalty 32(a+1)p LJ LB LE. Uses the slow occupation encounter only for the retained pair k,l. Standard axioms. All three positive tests now checked. Signed displacement and final assembly remain.
