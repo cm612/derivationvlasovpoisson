@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.LngAExists
 public import ChaosF.Section9.Proofs.TubeCounts
 public import ChaosF.Section9.Proofs.WitnessCount
 public import ChaosF.Level0.Proofs.DisjointWitness
@@ -114,8 +115,8 @@ theorem ready_tested (T pad Cf cf a : ℝ) (ha : 0 < a) (m₁ : ℕ) (κ₀ : �
 /-! ## The history on the long interval -/
 
 /-- Existence of a history of entries. -/
-theorem exists_long_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N) (hD : Physical D T pad f) (hk : 0 < D.k) : ∃ H : Entries N, IsHistory D H := by
-  sorry
+theorem exists_long_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N) (hD : Physical D T pad f) (hk : 0 < D.k) : ∃ H : Entries N, IsHistory D H :=
+  ChaosF.Proofs.lngA_exists_history_proof hN D hD hk
 
 /-- **Tracking of the references** (L10058-10110): the guards, `D_mid` for a mild secondary group, and `O(D_j)` for an ordinary label up to the attainment of `D_j` in total impulse within `b`. -/
 theorem long_regular (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
