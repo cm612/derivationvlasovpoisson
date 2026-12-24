@@ -92,3 +92,92 @@ connects the form to the E2a `centered`.  Hidden hypotheses: ρ must be a probab
 ### 1.9 `smooth_B_lower` -- GF4, GF5 (40 lines)
 `Σ_{i<j} = (Σ_{ij} - Σ_{ii})/2` for symmetric arrays; `|centered| ≤ 4C/a`; `q N = 1/N` gives `-2C/a`.  Constant positive, no sign problem
 (a negative `C` is excluded by `|h| ≤ C/a`).
+
+## 2. Flow block (`Infra/Flow.lean`, file `lean/FlowProofs.lean`)
+
+Design decision.  One mechanism gives openness, continuity, measurability and volume: the globally Lipschitz REGULARISATION
+`a_ρ` of the acceleration (FD1, `θ(d/ρ)` cut of the kernel near collisions; `Φ_ρ` its flow, Part A) agrees with the true flow
+as long as pairs stay `ρ`-separated (FD3), every surviving trajectory is eventually `ρ`-separated (FD4).  This is Part C's
+`SepSet`/`regComp` scheme (`Infra/ODE/Measurability.lean`: `exists_margin`, `exists_extension`, `lt_lifetime_of_sep`,
+`exists_sepSet_of_lt`), made autonomous and time-independent; Part C needs `pathMap_aemeasurable_of` only because of its Wiener
+noise, E does not.  The lifted flow is continuous on the survival domain (FD5: open set `U` intersected with the closed half space `t ≥ 0`; every slice `t ≥ 0` is open), so measurability needs no `SepSet` Borel work.
+Part D `Infra/Flow/*` (cutoff `η_n` regularisation with `safeWindow`) is a different, a.e.-based variant and is NOT needed.
+Part A is imported, not copied: `exists_flow_of_lipschitz`, `IsFlow`, `flow_lipschitz_in_initial`, `continuous_flow`, `flow_unique`,
+`flow_neg_comp`, `flow_bijective`, `hamFlow_measurePreserving`, `particleFlow_measurePreserving` (template for the conjugation by
+`MeasurableEquiv.arrowProdEquivProdArrow Pos Pos (Fin N)`: Part A's `particleField` has no `−∇W` and needs `IsCutoffKernel`, so
+it does not apply verbatim; use `hamFlow_measurePreserving` with the E acceleration `a_ρ`), `initialLaw_eq_withDensity`,
+`lintegral_fin_prod_pi`, `map_withDensity_of_measurePreserving`.
+Mathlib: `IsPicardLindelof.of_contDiffAt_one` and `ODE_solution_unique_of_mem_Icc_right` (autonomous `C^1` field: local existence and uniqueness
+without Part C), `LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`, `Measurable.iSup`, `StronglyMeasurable.integral_prod_right'`,
+`MeasurableSet.image_of_measurable_injOn`, `Measure.pi_map_pi`.
+
+Auxiliary statements tested: `N = 0,1` (FD1 and FE5 hold; the frozen statements assume `2 ≤ N`), `b → 0` (FC4 constant `C(1+1/b)` explicit),
+`t < 0` and dead states (junk of `liveFlow`: every statement carries `survives`/`0 ≤ t`), `ρ ≤ 0` (excluded by `0 < ρ`), tsum/sInf junk
+(`per` only under a support hypothesis; `lifetime` is a `sSup` in `ℝ≥0∞`, no junk: empty set gives `0` and `survives` is false),
+quantifier order (the velocity constant `C` of FC4 depends on `g, s` only, before `N, b, Z`; the constants of `B_correction` depend on `g, Cρ`
+only, before `ρ, N, X`).
+
+| frozen | pieces (FlowProofs.lean) | source / change | new lines | risk |
+| --- | --- | --- | --- | --- |
+| `local_particle_flow` | fa_singular_closed, fa_green_smooth, fa_open_smooth, fa_local_exist, fa_unique | Mathlib Picard-Lindelof; Part C `Infra/ODE/{Field,LocalExistence,Uniqueness}.lean` (`isOpen_collisionFree`, `force_contDiffOn`, `exists_local_partSol`, `isParticleSol_unique`) are the noisy analogues; add `−∇W` (`W` polynomial) and `s`; lattice closed, torus lifts in `Pos` | 270 | no |
+| `lifetime_facts` | fb_liftFlow_eq, fb_lifetime_survives, fb_trajectory_restrict | by definition + fa_unique; `liveLift = liftFlow ∘ liftConfig` is `rfl` | 120 | no |
+| `finite_lifetime_close` | fc_shift_invariant, fc_hamiltonian_project, fc_energy_const, fc_velocity_bound, fc_position_bound, fc_compact_set, fc_exit | Part C `Infra/ODE/Continuation.lean` (`particle_lifetime_exit`, `exists_uniform_step`, `particle_lifetime_pos`) for fc_exit (noise-free port); energy conservation is new (no energy lemma in Parts A, C, D) | 400 | fc_exit, fc_energy_const [R] |
+| `flow_measurable` | fd_reg_acc, fd_reg_flow, fd_agree, fd_exhaust, fd_lift_open_continuous, fd_cell_measurable, fd_symmetric | Part C `RegKernel.lean`, `Measurability.lean`, `Field.lean` (`forceReg_lipschitz`); Part A flow API | 650 | fd_reg_acc, fd_lift_open_continuous [R] |
+| `flow_volume` | fd_reverse, fd_lift_injOn, fd_injOn, fd_lift_volume, fd_descent | Part A `hamFlow_measurePreserving`; Part C `Antilip.lean` (`regSol_preimage_volume_le`) is the one-sided analogue and is not needed because Liouville gives equality; the cell descent is new | 400 | fd_injOn, fd_lift_volume [R] |
+| `laws_probability` | fe_pi_withDensity, fe_diagonal_null, fe_initial_density, fe_phase_probability | Part A `initialLaw_eq_withDensity`, `lintegral_fin_prod_pi`; Mathlib `Measure.pi_map_pi` | 190 | no |
+| `B_correction` | fe_B_identity, fe_potential_sup | algebra + `green_bounds` | 60 | no |
+| `flow_likelihood` | fe_likelihood (uses fc_energy_const, fc_hamiltonian_project, fb_liftFlow_eq) | algebra, `thermalNorm_facts` | 70 | no |
+| `sublaw_density` | fe_sublaw (uses fd_*, fe_initial_density, fe_likelihood) | Part A `map_withDensity_of_measurePreserving` (self map; here restricted bijection: adapt), Part D `Infra/Flow/Density.lean` `particleLaw_density_proof` for the pattern | 100 | no |
+| `path_events_measurable` | fe_accel_wrap, fe_path_events | Part C `Measurability.lean` pattern (countable mesh); Mathlib `Measurable.iSup` | 180 | fe_path_events [R] |
+
+Truth checks done (no STATEMENT_ISSUE): `lifetime_facts` clause 2 needs `0 ≤ t` (stated); clause 3 `T > 0`; `finite_lifetime_close` holds for both
+signs because `green ≥ −C` and `green ≤ C(1+1/d)`; `flow_measurable` openness holds in the cell topology (the cell carries the subspace topology and `liftConfig`
+is continuous, no seam problem); `flow_volume` `InjOn` genuinely needs both configurations in the cell (FD9); `B_correction` identity verified algebraically
+(section FE5 of the Lean file); `flow_likelihood` ratio verified, constants and `Ū` cancel; `sublaw_density`: density of the push-forward is
+`p(Φ⁻¹Y) = L(Φ⁻¹Y,t) p(Y)`, as stated.  `path_events_measurable`: `sSup` over the closed interval and the Bochner integral are
+genuine only on the survival domain, and the frozen events contain `¬ survives T Z`, so the junk values are irrelevant.
+
+Copy list for Flow (all with namespace change, `module` format kept): Part C `Infra/ODE/{Field,RegKernel,Measurability}.lean` only for the kernel regularisation
+(`theta`, `regKernel`, `RegKernel` structure, `fderiv_K_region_bound`, `bound_region_torus`, `exists_lattice_shift`, `forceReg_lipschitz`,
+`exists_margin`, `exists_extension`) after removing the Wiener paths; they depend on Part C `Interaction`: instantiate with `K = ∇ green g`.
+Verbatim copies without change in content: none of the ODE files (all carry noise or `Interaction`); the Torus files of section 1 are verbatim.
+
+## 3. OneSided block (`Infra/OneSided.lean`, file `lean/OneSidedProofs.lean`)
+
+All eleven statements were re-derived on paper (not only compared with `ONE-SIDED.md`); no STATEMENT_ISSUE.  Nothing can be copied: Parts A, C, D
+contain no entropy tensorisation, Herbst argument, sequential-conditioning martingale or replacement proxy (Part A `Superadditivity`/`Pinsker`
+and Part C `Gibbs.lean` `gibbs_le` are relative-entropy tools for the later blocks, not for this one).  Everything below is new; only Mathlib is used
+(confirmed names in the file header).  Total about 2100 lines, 40 lemmas.
+
+Truth checks (the hypotheses that matter):
+* `psi_facts`: all five clauses verified, the last for `Λ ≥ 1` and all real `x` (cases `|x| ≤ 1`, `1 ≤ x ≤ Λ`, `x > Λ`, `x < −1`).
+* `centered_facts`: needs `ν` a probability (`∫ c(x,·) = 0`, `r² ≤ ∫h²`); `c ≥ −2b` uses `h ≥ 0`, `r ≤ b`, `r̄ ≥ 0`; `∫∫c² ≤ 16v` is true (uniform in the row,
+  OB3).  The Coulomb kernel is only bounded below, hence the shift `G + C₁` (OB4, centring unchanged) before applying `KernelData`.
+* `restricted_martingale`: true for both signs of `lam` and any `n ≤ N` (even `n > N` only loses `q n ≤ 1`, not used here); the lintegral form needs no integrability.
+* `remainder_expectation`: the bound `8n|lam|b` uses `n ≤ N`; the second moment `32 lam² v` is loose by 2 (exact constant `16`).
+* `remainder_proxy`: `C = 480` universal; needs `|lam| b ≤ 1`, `n ≤ N`; `b = 0` degenerate case consistent (both sides `0`).
+* `entropy_tensorisation`, `entropy_proxy`: require `0 < a ≤ Y` (log safe) and `s > 0` (the inequality `e^{sa} − e^{sb} ≤ s e^{sa}(a−b)` reverses for `s < 0`).
+* `selfBounding_exponential`: OG2 needs `m = E F ≥ 0` (true) and `cA ≤ 1/2`; `A > 0`.
+* `one_sided_exponential`: constants `c, C` depend on `Λ` only (OH3); `lam` of either sign is allowed because the restricted event is built into the integral.
+* `negative_restriction`: only for `lam ≤ 0`; the claim is false for `lam > 0` (no upper bound on `centered`).
+* `partition_estimate`: `C` after `(g, Cρ)`, before `ρ, N, s`; integrability is automatic for fixed `N` (BG bounded below); `1 ≤ ∫` is Jensen with `E BG = 0`; the
+  `min(s², s^{3/2})` rate follows from OJ5 (small `s`), OJ6 (large `s`, `a = c'(1+s)^{-1/2}`) with `s₀` from OJ5 (`min (s²,s^{3/2}) = s²` for `s ≤ 1`).
+  Quantifier hazard checked: `s₀` and `C` depend only on `(g, Cρ)` (via `green_bounds`, `green_split`, `smooth_B_lower` for the same `Cρ`).
+
+| frozen | lemmas | new lines | risk |
+| --- | --- | --- | --- |
+| `psi_facts` | oa_psi_rational, oa_psi_basic, oa_psi_smooth_convex, oa_psi_deriv_sq, oa_psi_exp | 110 | no |
+| `centered_facts` | ob_rowMean, ob_centered_basic, ob_centered_row, ob_centered_shift | 110 | no |
+| `restricted_martingale` | oc_zStep, oc_one_step, oc_lintegral_snoc, oc_product_le_one | 180 | oc_product_le_one [R] (index bookkeeping with `Fin.snoc`) |
+| `remainder_expectation` | od_remainder_bounds, od_sum_sq, od_expectation | 160 | no |
+| `remainder_proxy` | oe_convex_diff, oe_centered_diff, oe_reverse_centering, oe_one_replacement, oe_remainder_proxy_explicit | 215 | oe_one_replacement [R] |
+| `entropy_tensorisation` | of_chain, of_mixture, of_tensorisation_step | 330 | of_mixture [R] (perspective convexity / log-sum), of_tensorisation_step [R] |
+| `entropy_proxy` | of_exp_coordinate, of_proxy_assembly | 150 | no |
+| `selfBounding_exponential` | og_logmgf, og_ode_comparison | 170 | og_ode_comparison [R] |
+| `one_sided_exponential` | oh_cauchy_schwarz, oh_exp_remainder, oh_assembly_constants | 90 | no |
+| `negative_restriction` | oi_zStep_le | 40 | no |
+| `partition_estimate` | oj_kernelData_green, oj_kernelData_short, oj_split_ae, oj_integrable_lower, oj_small, oj_large | 310 | oj_large [R] |
+
+Order for writers: OA, OB, OI (independent, easy) first; then OC, OD, OE; OF and OG (independent of OC-OE) can be done in parallel; OH needs OC-OG; OJ last (needs the Green block).
+Hint for OF2 (`of_mixture`): the cheapest route found is the convex-function Jensen for `(u,v) ↦ u log(u/v)` on `Ici 0 × Ioi 0`; if `ConvexOn.map_integral_le` is awkward in
+two variables, use the variational formula `Ent f = sup_g {∫ f g : ∫ e^g ≤ 1}` for bounded positive `f` -- NOT checked in Mathlib, so reduce first to the log-sum inequality.
