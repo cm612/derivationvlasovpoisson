@@ -405,3 +405,6 @@ Both pick the saving `c = 0.00001`. For the marker the outer suffix determines t
 
 ### W1 — F S6.xval_cap_ind COMPLETE
 `Section6/Proofs/XvalCap.lean`; close `exact Proofs.xval_cap_ind_proof P hP Bs T pad Cf cf A hA`. Absolute cap follows arbitrary-array pair cost and multiplier ≤1. The freeze map sets precisely the other in-class endpoint offsets to zero; all un-frozen offsets agree by hypothesis, so Xval is independent of the remaining in-class variables. Standard axioms only. No assumptions beyond frozen statement.
+
+### W1 — F S4.speed_tail COMPLETE
+`Section4/Proofs/SpeedTail.lean`; close `exact Proofs.speed_tail_proof T pad Cf cf a ha`. Reuses exact Part D one-mark truncated exponential moment, but applies Chernoff at Part F likelihoodScale N=N^(100315η), not Part D exponent. Large N gives L²≥1 and cf L²/4≥L, so weighted sum 1+|v|≤2|v| above threshold. Measurable event, exact failure e^{-ap}. Standard axioms only. Local Part D SpeedTailProduct was compiled unchanged except redundant LargeComponents import replaced by explicit Stop. Now remaining Section 6 list as ordered.
