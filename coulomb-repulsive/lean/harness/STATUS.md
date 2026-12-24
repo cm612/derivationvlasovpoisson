@@ -184,6 +184,7 @@
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |

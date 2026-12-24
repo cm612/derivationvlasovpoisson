@@ -16,8 +16,9 @@ namespace ThermalChaos.GreenProofs
 open ThermalChaos MeasureTheory Set
 open scoped ENNReal
 
-/-- Periodisation over `ℤ³` (Part C `Torus.periodize`, there over `latticeSub`); only used for `f` with
-support in a ball of radius `< 1/2`, where at most one term is non-zero. -/
+/-- Periodisation over `ℤ³` (Part C `Torus.periodize`, there over `latticeSub`).  Junk value: `tsum` is `0` when
+not summable, so every statement using `per` assumes that `f` is supported in a ball of radius `< 1/2` (at most one
+non-zero term, locally finite sum); GB4 has the explicit hypothesis, `Mfun`/`periodised` are only used with `a < 1/16`. -/
 noncomputable def per (f : Pos → ℝ) (x : Pos) : ℝ := ∑' k : Fin 3 → ℤ, f (x - intVec k)
 
 /-! ## GA. `geometry_facts` -/
@@ -38,7 +39,8 @@ theorem ga_cell : MeasurableSet cell ∧ (volume : Measure Pos) cell = 1 := by
 
 /-- GA3. The minimum in the periodic distance is attained at the integer shift `-floor(d+1/2)`:
 `r_i = d_i - floor(d_i+1/2) ∈ [-1/2,1/2)` and `|r_i| ≤ |d_i + k_i|` for all `k_i ∈ ℤ`.  60 lines.
-(`distance .torus x y = sInf {...}` of `geometry_facts` follows by `csInf_eq_of_...`.) -/
+(`sInf` in `geometry_facts` has no junk issue: the set is non-empty, bounded below by `0`, and the minimum is attained, so
+`sInf = min` by `IsLeast.csInf_eq`.) -/
 theorem ga_distance_attained (x y : Pos) :
     ∃ k ∈ lattice, distance .torus x y = ‖x - y + k‖ ∧
       ∀ k' ∈ lattice, distance .torus x y ≤ ‖x - y + k'‖ := by
@@ -323,21 +325,42 @@ theorem gf_torus_form_nonneg {M : Pos → ℝ} (hM : ContDiff ℝ (⊤ : ℕ∞)
     0 ≤ ∫ x in cell, ∫ y in cell, torusGreen (x - y) * (M x * M y) := by
   sorry
 
-/-- GF3. The identity behind the K3 proof: for `X : Fin N → Position g`, `ρ` a density,
+/-- GF3a. The identity behind the K3 proof: for `X : Fin N → Position g`, `ρ` a density,
 `Σ_i Σ_j centered μ (smoothGreen) (X i) (X j) = formIntegral g (green g) (Mfun ..)`.
 Expand `Mfun`: `∫∫ G(x-y) η(x-X_i) η(y-X_j) = (G ⋆ η ⋆ η)(X_i - X_j) = smoothGreen(X_i - X_j)` (η even; the E2a
 `nu = η * η`, Tonelli with the locally integrable `G`); the cross terms give `rowMean`, the last
 `∫ rowMean dμ`; total `Σ_{ij}[h - rowMean_i - rowMean_j + ∫ rowMean]` = `centered`.  Torus: unfold the
-periodisations over `cell × cell` by GB4 (twice).  Also `Mfun` is bounded, integrable (`ρ ≤ M`, `‖η‖∞`),
-mass zero (`N - N ∫ ρ = 0`), and for the torus smooth periodic with `∫_cell = 0`.  Requires
-`probabilityDensity` (so `∫ ρ = 1` and `μ` is a probability); fails for `ρ` with mass `≠ 1` (the form would not
-be positive), which is why the hypothesis is kept.  150 lines [R], split (expansion; properties of `M`). -/
+periodisations over `cell × cell` by GB4 (twice).  Requires `probabilityDensity` (so `∫ ρ = 1`; for `ρ` of mass
+`≠ 1` the form is not the centred one, and `M` would not have mass zero).  `N = 0`: both sides `0` (empty sums;
+`Mfun = 0`).  120 lines [R].  Integrability caveat (coordinator, task 11): `Mfun` is periodic on the torus, so it is NOT
+integrable on `ℝ³`; the integrability statements are therefore given per geometry in GF3b/GF3c. -/
 theorem gf_form_expansion (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < Cρ)
     (ρ : Position g → ℝ) (hρ : probabilityDensity g Cρ ρ) (a : ℝ) (ha : 0 < a) (ha' : a < 1/16)
     (N : ℕ) (X : Fin N → Position g) :
     ∑ i, ∑ j, centered (mu g ρ) (fun x y => smoothGreen g a (x.val - y.val)) (X i) (X j) =
-      formIntegral g (green g) (Mfun g a ρ X) ∧
-    (∃ B, ∀ x, |Mfun g a ρ X x| ≤ B) ∧ Integrable (Mfun g a ρ X) ∧ Measurable (Mfun g a ρ X) := by
+      formIntegral g (green g) (Mfun g a ρ X) := by
+  sorry
+
+/-- GF3b. Properties of `Mfun` needed by GF1 (trap): measurable, bounded (`ρ ≤ Cρ` a.e., `‖η‖∞ < ∞`), integrable on
+`ℝ³` (finite sum of translates of the compactly supported `η` minus `N` times a convolution of `η` with a probability
+measure), total mass `N - N = 0` (Tonelli, `∫ η = 1`, `∫ ρ = 1`; `N = 0` trivial). 70 lines. -/
+theorem gf_Mfun_trap (ω : ℝ) (hω : 0 < ω) (Cρ : ℝ) (hC : 0 < Cρ)
+    (ρ : Position (.trap ω) → ℝ) (hρ : probabilityDensity (.trap ω) Cρ ρ) (a : ℝ) (ha : 0 < a)
+    (ha' : a < 1/16) (N : ℕ) (X : Fin N → Position (.trap ω)) :
+    Measurable (Mfun (.trap ω) a ρ X) ∧ (∃ B, ∀ x, |Mfun (.trap ω) a ρ X x| ≤ B) ∧
+      Integrable (Mfun (.trap ω) a ρ X) ∧ ∫ x, Mfun (.trap ω) a ρ X x = 0 := by
+  sorry
+
+/-- GF3c. Properties of `Mfun` needed by GF2 (torus): smooth, periodic, and mass zero on the CELL (`∫_cell`; it is not
+integrable on `ℝ³`).  Smoothness: `per (eta a)` is a locally finite sum of smooth translates (support radius
+`a < 1/16`), the `ρ`-average is smooth by differentiation under the integral (bounded derivatives of `eta`, probability
+measure).  Periodicity: `per f (x+k) = per f x` by reindexing the tsum (summable by the support bound).  Mass:
+`∫_cell per η(x - y) dx = ∫ η = 1` by GB4 with `φ = 1`.  `N = 0`: `Mfun = 0`.  90 lines. -/
+theorem gf_Mfun_torus (Cρ : ℝ) (hC : 0 < Cρ) (ρ : Position .torus → ℝ)
+    (hρ : probabilityDensity .torus Cρ ρ) (a : ℝ) (ha : 0 < a) (ha' : a < 1/16) (N : ℕ)
+    (X : Fin N → Position .torus) :
+    ContDiff ℝ (⊤ : ℕ∞) (Mfun .torus a ρ X) ∧ Periodic (Mfun .torus a ρ X) ∧
+      ∫ x in cell, Mfun .torus a ρ X x = 0 := by
   sorry
 
 /-- GF4. Algebra of the diagonal subtraction (`smooth_B_lower`): for a symmetric array `c`,

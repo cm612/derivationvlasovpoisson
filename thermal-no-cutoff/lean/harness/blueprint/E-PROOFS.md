@@ -10,11 +10,15 @@ Sections: 0 conventions, 1 Green (9), 2 Flow (10), 3 OneSided (11), 4 Equilibriu
 * No STATEMENT_ISSUE and no interface defect found in the 37 frozen statements (each was checked for the sign of the
   constants, `C < 0`, `a` outside `(0, 1/16)`, `N = 0, 1`, empty sets, zero vectors, and `x` on the singular set).
   Hypotheses that look redundant but are needed are listed per lemma ("hidden hypotheses").
-* All Part C files are `module` files with `public import` and `@[expose] public section`; for copying, drop `module`,
-  turn `public import` into `import`, drop `@[expose] public section`, change `namespace VPFPChaos.Torus` to
-  `namespace ThermalChaos.Torus`, and replace `CoulombCutoff` references by the Part A files that Part E already copied
-  (E may not import A or C).  Part C's `Geometry.torus`/`Geometry.lattice`/`Geometry.cell` coincide definitionally with
-  E's `cell`, `lattice` (checked by reading both).
+* Part A is NOT copied: `coulomb_cutoff` is a path dependency of `ThermalChaos` (lakefile), and E2a `Setting/Geometry`
+  and `Infra/Flow` already import it, so Part A lemmas (`CoulombCutoff.*`: flow, Liouville, density, potential, entropy,
+  Pinsker) are used by `import`/`open CoulombCutoff` with the original names.  Only Parts C and D (other packages) are copied,
+  with the provenance (file, theorem names) in the docstring.  In the library keep the module format of the copied files
+  (`module`, `public import`, `@[expose] public section`); change only the namespace (`VPFPChaos` -> `ThermalChaos`,
+  `RepulsiveChaos` -> `ThermalChaos`) and replace Part C's `import VPFPChaos.*` by the E modules that provide the same
+  definitions (geometry: E2a `Setting/Geometry.lean`; Part C's `Geometry.torus/lattice/cell` coincide definitionally with E's
+  `cell`, `lattice`, checked by reading both).  The blueprint statement files here are plain files (no `module`), as the
+  other blueprint files.
 * Mathlib names confirmed by `#check` in this task: `Laplacian.laplacian`, `InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis`,
   `HasCompactSupport.contDiff_convolution_right`, `IsAddFundamentalDomain.setIntegral_eq`, `integral_fun_norm_addHaar`,
   `Measure.measurePreserving_homeomorphUnitSphereProd`.  `Real.expNegInvGlue` is in the root namespace (`expNegInvGlue`, file
