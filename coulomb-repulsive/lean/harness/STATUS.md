@@ -87,3 +87,5 @@
 | CORRECTION 2026-12-24 | `shell_variation_test`: order of constants, `∃ B C K, ∀ Cdel Kdel, ∃ γ N₀` | `Restart/Variations.lean` | statement corrected by the chief, unused before; see RESTART-PROOFS.md |
 | RESTART-PROOFS blueprint | 85 lemmas for the 10 open statements of `Restart/*` | `harness/blueprint/RESTART-PROOFS.md`, `lean/RestartProofs.lean` | approved |
 | Audit 2026-12-24 (2) | 1949 theorems closed, 70 open, no forbidden axiom | | done |
+| A08 | `exterior_integral`; the likelihood section A01–A08 has no open statement | `Likelihood/Outer/Exterior*.lean`, `Likelihood/Outer.lean` | PROVED (dot W1), standard axioms |
+| F6 (M3) | `convex_gap_metric` | `Fast/Metric/{GapCurve,ACMetric}.lean`, `Fast/Metric.lean` | PROVED (dot P), standard axioms |

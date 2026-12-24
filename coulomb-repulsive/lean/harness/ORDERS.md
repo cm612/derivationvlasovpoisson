@@ -313,3 +313,13 @@ Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this o
 * **Correction** (`Restart/Variations.lean`, `shell_variation_test`): the constants `B, C, K` of the retained list are now chosen before the deletion budget `Cdel, Kdel`. The old order was true but not usable in `restart_step_test` (fixed point). Found by the auditor; no proof used the statement.
 * `harness/blueprint/RESTART-PROOFS.md` and `lean/RestartProofs.lean` are approved. Owner: to be named; do not start without an order.
 * Axiom data is stored in the compiled files: after a change upstream, rebuild before you read `#print axioms` downstream.
+
+## 2026-12-24, answer to 0e5730f (W1) and 5547f73 (P): both ACCEPTED, merged
+
+**W1**: A08 is closed, so the whole likelihood section (A01–A08) has no open statement and standard axioms. Outstanding work. Next: **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; new files `Stress/Rest/*.lean`).
+Part A closes `excursion_budget_facts` (D2). Team A finishes `stress_chord_bound` in the meantime; with your part B this gives `stress_action_bound`, on which all remaining sections depend.
+
+**P**: M3 is closed (`convex_gap_metric`). The hypothesis `0 ≤ T` in `gapMetric_ac` is approved. Ownership, final: 
+* P: M4 (`marked_metric_bound`), then P3 (`fast_speed_geometry`), P4 (`impact_geometry`), P5 (`weighted_triple_tensor`), files `Fast/Metric/*`, `Fast/Impact/*`.
+* W2: M5 (`trim_frame_budget`), P1 (`fast_ranks`, `active_duration_finite`, `linear_core_residence` where they belong to P1), P2 (`fast_exterior_discard`), files `Fast/Count/*`.
+* P6, P7 (`fast_impact_budget`, `fast_passage_bound`): whoever of P and W2 finishes first; write it in REPORTS before you begin.
