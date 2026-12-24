@@ -1,6 +1,7 @@
 module
 
-public import RieszChaos.Soft.ExactCoulomb
+public import RieszChaos.Soft.ExactCoulombDefs
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
