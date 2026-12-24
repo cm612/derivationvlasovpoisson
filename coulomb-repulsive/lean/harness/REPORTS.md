@@ -2036,3 +2036,16 @@ Actual build: FlowJet and HolderJet successful; #print axioms on
 all 18 declarations (including the Ops record and wrappers) passes,
 only [propext, Classical.choice, Quot.sound] or no axioms.
 Next: F6, `VlasovFlow.lean`.
+
+### P — FE6 F6 complete, 2026-12-24
+`vlasov_flow_jet` in `Final/Example/VlasovFlow.lean` is the exact
+frozen statement, proved by reindexing the E-field to clamped time,
+combining the linear transport and force components using the checked
+jet calculus, applying F5, and transporting by the Part A
+characteristic equality on the compact time square.
+`lake build RepulsiveChaos.Final.Example.VlasovFlow` succeeded
+(6698 jobs). Both `vlasov_flow_jet_of` and `vlasov_flow_jet` depend
+transitively only on [propext, Classical.choice, Quot.sound].
+All seven assigned FE6 interfaces F1–F6, V5 are now complete and
+match the blueprint exactly (text comparison ignoring whitespace).
+All G-stream premises are discharged. Ready for Vlasov ladder assembly.
