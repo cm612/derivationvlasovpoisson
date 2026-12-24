@@ -219,3 +219,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — B posterior local quadratic
 `quadratic_at_good_error` and `local_quadratic_gaussian` compile under Lean 4.37.0; #print axioms returns only propext, Classical.choice, Quot.sound. The local error is 6(G+K ell² d) ell d², and the completed-square Gaussian mean is inside the half-trimmed cube by G/(Nc)≤b/2. No frozen statement changed.
+
+### W1 — B posterior opposite test moments
+`translated_precision_tests` and `scaled_precision_tests` compile; only propext, Classical.choice, Quot.sound. The latter gives opposite exponential-moment bounds for N B₀,N B₁ with N-independent exponent in HS(B₁−B₀), uniform over every translate of the first law in the one-sided case, or a single prescribed translate in the full case. This permits estimates before integration in the unobserved variables, without selecting measurable Gaussian witnesses.
