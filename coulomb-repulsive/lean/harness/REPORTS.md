@@ -2013,3 +2013,7 @@ theorem lw_integrable (χ : ℝ → ℝ) (T pad Cdata cdata : ℝ) :
 ## 2026-12-24, 09:19 UTC, W1: FE6 G5, G7, G12
 
 `jet_smooth_compact`, `jet_prod` (using Mathlib's `ContinuousLinearMap.precompL/precompR`), `jet_mono_exponent` all compile and #print axioms gives only propext, Classical.choice, Quot.sound. In particular G7 and G5 are ready for P. Continuing G9–G11; G8 awaiting the requested correction.
+
+## 2026-12-24, 09:24 UTC, W1: FE6 G8–G11 complete
+
+All 13 generic plan lemmas (G1–G12 including G2' re-indexing) now compile in `Final/Example/Jet.lean` (615 lines). The last four, `jet_comp` (corrected G8 exactly as accepted at 09:20), `jet_of_contDiff_succ`, `jet_of_contDiff_zero`, and `jet_to_contDiff`, each pass `#print axioms` with propext, Classical.choice, Quot.sound only. G8 uses derivative-only order drop for positive-order unbounded flows, and SlowW of the preimage weight for the large-separation branch. G9–G11 use the Mathlib right-curry norm-preserving equivalence. No sorry or added axioms, no headline statement change. All G inputs are available for P and the other FE6 streams.
