@@ -861,3 +861,47 @@ unchanged. Pinned Outer build 6882 jobs successful. Both
 `middle_near_repeated_test` and `middle_near_repeated_test_proof`
 depend exactly on [propext, Classical.choice, Quot.sound].
 Next A07, distinct triple sum on r>s².
+
+## 2026-12-24 — dot W1: A07 supporting estimates
+
+Nine proof files for the distinct-triple argument are checked:
+`DistinctForce` (truncated-force cap, square row and bias);
+`DistinctRows` (fixed-subset signed variance/nonnegative Bernstein);
+`DistinctGram` (Gram kernel, conditional variance and size);
+`DistinctScales`, `DistinctNumerical` (source/Gram thresholds,
+strict variance and cap gaps, confidence with polynomial colour loss);
+`DistinctColour`, `DistinctAlgebra` (colour law and exact factor 8,
+exceptional fraction and fixed-colour sum); `DistinctFibre` (fiber
+conditional test and measurable source/column conditions);
+`DistinctSource` (source good-event union bound). All 29 audited
+theorems use only standard axioms. The public A07 statement is OPEN;
+the centered truncated-force row combination and final assembly are next.
+- `outer_subset_row_good_nonneg`
+- `outer_subset_row_good_signed`
+- `outer_subset_row_good_variance`
+- `outer_gram_bounds`
+- `outer_xi_bounds`
+- `outer_xi_variance`
+- `outer_truncated_caps`
+- `outer_truncated_square_row`
+- `outer_truncated_bias`
+- `outer_a07_scales`
+- `outerColourLaw_pattern`
+- `outerColourLaw_real_triple`
+- `outer_colour_fibre_bound`
+- `outer_colour_bad_measure`
+- `outer_colour_expectation`
+- `outer_colour_average_bound`
+- `outer_distinct_zero`
+- `outer_colourSum_eq_fibre`
+- `outer_delta_mix`
+- `outer_gram_source_mix`
+- `outer_colour_cap`
+- `outer_sourceGood_measurable`
+- `outer_columnGood_measurable`
+- `outer_sourceGood_mix`
+- `outer_colourSum_measurable`
+- `outer_distinct_fibre_tail`
+- `outer_a07_numerical`
+- `outer_distinct_confidence`
+- `outer_source_bad_bound`
