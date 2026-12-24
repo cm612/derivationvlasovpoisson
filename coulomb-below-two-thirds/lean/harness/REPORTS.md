@@ -879,3 +879,5 @@ W1: CoarseChainTest.lean combines conditional tree means, disjoint tuple concent
 W1: CoarseChainExpand.lean proves the exact finite sum expansions coarseChain_pair, triple, quad for lengths 1–3. Standard axioms.
 
 W1: CoarseTupleKernels.lean lifts J cap to arbitrary marks and proves mean bounds for min(1,B) and the slow encounter indicator. Slow encounter conditioned on the centre has probability ≤ constant τ R² log²N, retaining the needed ff saving. Standard axioms.
+
+W1: CoarseMasks.lean adapts adaptive mask row/column bounds and the exact pair/triple/quad sums with distinct endpoints. coarseMask_quad orders j–i–k–l. Standard axioms.
