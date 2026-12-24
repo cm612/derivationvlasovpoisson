@@ -11,6 +11,7 @@ public import RepulsiveChaos.Stress.Pressure.Plane
 public import RepulsiveChaos.Stress.Pressure.Line
 public import RepulsiveChaos.Stress.Pressure.PhysicalLine
 public import RepulsiveChaos.Stress.Pressure.FastCount
+public import RepulsiveChaos.Stress.Pressure.MixActual
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -142,7 +143,16 @@ theorem stress_line_mix (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1) :
     p.sigma=sigma → StressData p a → ∀ s, s ∈ Icc 0 p.T → stressJ p a s < ⊤ →
     ∀ u > 0, dimForce p u*(∫ t in Icc 0 s, ∑ i,
       (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) ≤ C*(stressJReal p a s)^2 := by
-  sorry
+  obtain ⟨C,hC,hcube⟩ := cube_pressure_bound
+  refine ⟨768*C,by positivity,?_⟩
+  intro n p a hp ha s hs hJ u hu
+  apply pressure_mix_actual p a ha s hs u hu C hC.le
+  intro k offset
+  have hh := hcube p a ha (pressureAxis k) 1 s (8*u) offset (Or.inl rfl)
+    (pressure_speed_one p ha.valid) hs (by positivity) hJ
+  norm_num at hh
+  exact hh
+
 
 /-- D10–D12: all three unconditional pressure bounds, after D3a finiteness. -/
 theorem stress_three_budgets (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
