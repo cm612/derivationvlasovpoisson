@@ -536,3 +536,6 @@ Import `ChaosF.Section5.Proofs.VisitTime` in `MidNodes.lean`; replace the sorry 
 
 ### W1 — F probe_product helper ProbeClippedStability
 `Section6/Proofs/ProbeClippedStability.lean`: clipped correction Lipschitz bound for arbitrary arrays through max denominator. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
+
+### W1 — F probe_product helper ProbeNearIdentity
+`Section6/Proofs/ProbeNearIdentity.lean`: large-N margins and uniform near-identity error D/4 for the clipped relative position. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
