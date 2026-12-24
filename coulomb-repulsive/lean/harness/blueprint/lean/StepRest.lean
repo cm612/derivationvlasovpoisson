@@ -40,7 +40,7 @@ theorem stepAbsoluteError_mono {N : ℕ} (χ : ℝ → ℝ) (s : PhysicalStep N)
 
 /-- (SM4) Removing whole components: if `R` is a set of labels with `|R| ≤ m` and every component of the step has at most `C L` labels (`SmallStepGeometry`),
 then `S' = S \ ⋃_{i ∈ R} componentLabels i` is a union of whole components with `|S \ S'| ≤ C L m`. -/
-theorem remove_components {N : ℕ} (s : PhysicalStep N) (S R : Finset (Fin N)) (C : ℝ) (K : ℕ)
+theorem remove_components {N : ℕ} (s : PhysicalStep N) (S R : Finset (Fin N)) (C : ℝ) (K : ℕ) (hC : 0 ≤ C)
     (hS : SmallStepGeometry s S C K) :
     ∃ S' : Finset (Fin N), S' ⊆ S ∧ Disjoint S' R ∧ WholeComponents (physical s) s.a s.b (stepSide s.tuning N) S' ∧
       ((S.card-S'.card:ℕ):ℝ) ≤ C*logScale N*R.card := by
@@ -95,7 +95,7 @@ theorem reference_pair_double_dwell (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : 
 
 /-- (RP5) Pointwise force secant for the three kernels of the statement: with `ρ = max(core, |y|)` and `|x - y| ≤ ρ/2`,
 `q ‖F x - F y‖ ≤ C q ρ^{-3} |x - y|` if `|y| ≥ 2 core` (derivative bound of `coreForce` outside the core; `coreForce_secant_proof`, `core_inner_derivative_proof`), and
-`q ‖F x - F y‖ ≤ C M (|x-y|/core)(core/ρ)^σ` for `|y| ≤ 2 core` with `M = q/core²` (power law inside; `σ* = σ < 1`), for `F = coreForce core σ`; for `F = radialForce χ (coreForce …) r` with `r ∈ {side/4, R}` the extra factor `χ(|x|/r)` is
+`q ‖F x - F y‖ ≤ C M (|x-y|/core)(core/max(|x-y|,|y|))^σ` for `|y| ≤ 2 core` with `M = q/core²` (power law inside; `σ* = σ < 1`), for `F = coreForce core σ`; for `F = radialForce χ (coreForce …) r` with `r ∈ {side/4, R}` the extra factor `χ(|x|/r)` is
 Lipschitz with constant `C/r`, and the pairs inside a component have `|x| ≤ C L d`, so only `F = coreForce` or the cutoff region `|x| ~ d/4` matter. -/
 theorem force_secant_three (δ σ : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (c₀ : ℝ) (hc₀ : 0 < c₀) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
@@ -104,7 +104,7 @@ theorem force_secant_three (δ σ : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff 
     ∀ x y : Pos, ‖x-y‖ ≤ max (coreRadius δ N) ‖y‖/2 →
       charge N*‖F x-F y‖ ≤ C*charge N*(‖x-y‖/(max (coreRadius δ N) ‖y‖)^3 +
         (if ‖y‖ ≤ 2*coreRadius δ N then ((coreRadius δ N)^(-2:ℝ)*(‖x-y‖/coreRadius δ N)*
-          (coreRadius δ N/max (coreRadius δ N) ‖y‖)^σ) else 0)) := by
+          (coreRadius δ N/max ‖x-y‖ ‖y‖)^σ) else 0)) := by
   sorry
 
 /-- (RP6) Bootstrap for the relative error (paper `I:self`).  Let `Δ_e(t) = sup_{[a,t]} |R_e - R̄_e|/ρ_e`.  Duhamel on `R_e - R̄_e` with the relative acceleration split as

@@ -419,3 +419,7 @@ F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 
 
 - **P**: P7 accepted (027da41); the section FAST is complete relative to `stress_action_bound`. I repeat the audit of its wrappers when that theorem is closed. Go on with STEP-REST (`Step/Rest/*.lean`). After it, LONG-PROOFS part E (`Long/End/*.lean`), unless W2 has pushed work on it by then.
 - **W1**: B5, B6 accepted (4e107b4). Left in part B: `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, assembly.
+
+## 2026-12-24, P: both corrections of STEP-REST accepted
+
+RP1 accepted (d6dfb8c). Your two objections are right and the blueprint is changed: SM4 with `(hC : 0 ≤ C)` after `(K : ℕ)`; RP5 with the factor `(core/max ‖x-y‖ ‖y‖)^σ`. RP7 and all frozen statements stay as they are; the route for the sub-core zone is in `STEP-REST.md`, section "Corrections". Continue in the order SM, RP, CP, GT, SC.
