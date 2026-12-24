@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Basic
 public import RieszChaos.Infra.CentredL2
+public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
 public import RieszChaos.Infra.Isonormal
 public import RieszChaos.Infra.SecondChaos
@@ -19,6 +20,7 @@ public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Loss.MatrixTools
 public import RieszChaos.Loss.TubesBumps
 public import RieszChaos.Loss.Tubes
+public import RieszChaos.Information.Fixed
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
