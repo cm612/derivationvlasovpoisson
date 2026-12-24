@@ -908,3 +908,25 @@ Checked `FutureRelative`, `FutureDwellRectangle`, `FutureJointTest`, `FutureJoin
 ### P — S5.future_visit_error: single visits and exterior Cauchy checkpoint (19:28 UTC)
 
 Checked `FutureOneTest`, `FutureOneMean`, `FutureOneHit`, `FutureJointShort`, `FutureMatrixCS`. Symmetric measurable 0/1 occupation-threshold kernels (both time orientations, optional velocity restriction); actual one-hit inclusion and conditional mass C H r² v (with velocity restriction C H r² v⁴). The remaining short-future same-label regime of (w:joint) reduces to the past test when y≤r and Hu≤r. The deterministic exterior Cauchy--Schwarz step is proved from exactly the weighted matrix energy in (w:square), with coefficient 2√(L X)√H. Nine new declarations compiled, all standard axioms. Root still open: conditional matrix moments and weighted tuple expectations/omission, deterministic pointwise comparison, lifting tests to both endpoint arrays and component-closed lists. No root changes.
+
+W1: coarse_fast_integral: occupation bound at radius r yields τ+8D/R for the inverse-square integral. Kernel checked; only standard axioms.
+
+W1: coarseDispForce_bound, zero_small, zero_slow, coarseDispPrimitive_meas: exact frozen Ψ cutoff with path clamp. Kernel checked; only standard axioms.
+
+W1: coarseDisp_cap: exact frozen Ψ gives qτ B[τ/Yv²+4(τ+64/(Uv Yf))] uniformly; fast occupation and slow spatial cut separated. Kernel checked; only standard axioms.
+
+W1: coarseDisp_second: q² τ³ log² N, using second occupation moment; avoids the weaker product of cap and first moment. Kernel checked; only standard axioms.
+
+W1: coarse_centered_second, coarse_signed_rows: exact centering squared-norm variance bound and all-centre Bernstein. Kernel checked; only standard axioms.
+
+W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε integral of the vector norm. Kernel checked; only standard axioms.
+
+W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mean error for any frozen KR. Kernel checked; only standard axioms.
+
+W1: coarsePsi_le_Xi, coarse_static_Xi: conditional small spatial mean carrying Yf+Yv Uv³. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias_point: relative-density and cutoff errors O(R), plus removed Ψ mean O(Yf+Yv Uv³). Kernel checked; only standard axioms.
+
+W1: coarse_disp_scale: large-N cap, true variance, bias, omitted mean and time-grid bounds fit frozen R N^-3ζ with explicit slack. Kernel checked; only standard axioms.
+
+W1: coarse_retained_det, coarse_retained_BC_rows: remove whole bounded enlarged components touched by fast and row omissions; all summands of frozen rows/cols bounded. Kernel checked; only standard axioms.
