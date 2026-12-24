@@ -329,3 +329,6 @@ Exact closing term `ChaosF.Proofs.tested_of_family_proof`, import `ChaosF.Sectio
 
 ### W1 — F S7.square_inherit COMPLETE
 Exact closing term `ChaosF.Proofs.square_inherit_proof`, import `ChaosF.Section7.Proofs.SquareInherit`. `#print axioms` both this theorem and `reference_position_propagation`: only propext, Classical.choice, Quot.sound. Position-sensitive forward/backward propagation uses the actual scaled endpoint position error plus lag times full-phase error, then telescopes evolved endpoint marks and Cauchy–Schwarz. Constants preserve A*l^4/l'. Moving on to S7.SmallUpTo.add, S7.err_le_dvv, S4.block_count_scales.
+
+### W1 — F S4.block_count_scales COMPLETE
+`ChaosF.Proofs.block_count_scales_proof` standard axioms only. Import `ChaosF.Section4.Proofs.BlockCountScales`, close via `exact Proofs.block_count_scales_proof` (the definitionally equal scw/rc' expressions are inlined so the proof file does not import the statement). Choice c=10η, N₀=1; h_c' exponent -260940η, scw -108590η, rc' -369530η, hence N h_c' rc'^2 = 1 exactly. The other exponents have positive margins. S7.SmallUpTo.add and err_le_dvv still underway.
