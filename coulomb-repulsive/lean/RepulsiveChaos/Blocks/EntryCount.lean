@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Blocks.EndgameDefs
+public import RepulsiveChaos.Blocks.Bumps.EntryCountAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -30,7 +31,7 @@ theorem block_entry_count (δ σ Cstar C₀ Cext : ℝ)
         C*(b.m₀:ℝ)*(mixedImpulse b es t/blockH N+
           |blockSigned b es t (fun u z => gradient
             (fun v => encounterBump ψ b es u (z.1,v)) z.2)|/(bumpW δ N)^2+
-          blockExterior b es t/bumpW δ N) := by
-  sorry
+          blockExterior b es t/bumpW δ N) :=
+  BlockTestSplit.block_entry_count_assembly δ σ Cstar C₀ Cext ψ hψ hδ hδ' hσ hσ' hCs hC₀ hext
 
 end RepulsiveChaos
