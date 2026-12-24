@@ -1,6 +1,6 @@
 module
 public import RepulsiveChaos.Fast.Metric.Defs
-public import RepulsiveChaos.Fast.Metric.Softmax
+public import RepulsiveChaos.Fast.Metric.Admissible
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -17,7 +17,11 @@ theorem softmax_test_facts {d : ℕ} (hd : 1 ≤ d) (φ : Space d → ℝ) (hφ 
         Real.exp ((inner ℝ ξ z-supportingCost φ center ξ R)/u)) (Metric.closedBall 0 1) ∧
       0 < (∫ ξ in Metric.closedBall (0:Space d) 1,
         Real.exp ((inner ℝ ξ z-supportingCost φ center ξ R)/u)) := by
-  sorry
+  obtain ⟨hconv,hess⟩ := softmax_convexLip_hessian hd hφ center hR hu
+  refine ⟨⟨hconv,softmax_contDiff hd hφ center hR hu,u⁻¹,inv_nonneg.mpr hu.le,hess⟩,?_⟩
+  intro z
+  exact (softmax_weight_facts hd hφ center hR hu z).2
+
 
 /-- F6: metric lemma along AC curves specified by integral of their derivative.
 At a.e. time the bound holds for every slope at once. -/
