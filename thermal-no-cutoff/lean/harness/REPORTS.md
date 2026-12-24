@@ -47,3 +47,6 @@ Build: `lake build ThermalChaos.Infra.Flow.Lifetime` succeeded
 (6504 jobs). All 22 declarations, including the shared lifted
 definitions and helper/assembly lemmas, pass #print axioms,
 only [propext, Classical.choice, Quot.sound]. Next FC.
+## 2026-12-24, 09:32 UTC, W1: GB3 proved
+
+`ThermalChaos/Infra/Torus/Newton.lean`: `gb_inv_radius_distribution` (exact plan statement) compiled with pinned Lean 4.37.0; #print axioms gives only propext, Classical.choice, Quot.sound. The proof uses the smooth exterior Newton potential `invRadius-localNewton`, whose Laplacian is `-localSource`, and the known mass 4π of the source. Scaling, compact-support Green identity (also axiom-clean), and dominated convergence close the distributional identity without a spherical boundary theorem. Next GB5–GB7.
