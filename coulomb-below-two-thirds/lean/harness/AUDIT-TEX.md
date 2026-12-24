@@ -29,6 +29,7 @@ Class (iii) means I cannot currently give a complete proof, not that the stateme
 * F126: The uniform leading closure constant and shortened final interval budget are not fully established.
 
 * Sections 11-13 (completed 2026-12-24): no new class (iii) item. Two BLOCKING items of class (ii) (F152 `sel:mu` for `rho<=r<=1`, F153 `sel:local`), both written out below; all other items VERIFIED or OPEN class (i). Section 13 is fully verified (F158-F164), including every exponent on a grid of 3000 rational parameter points.
+* ISOLATED.md (2026-12-24): F42, F67, F75, F91, F92, F95, F106, F109, F110, F126 isolated and judged; none is a gap or error; new classes: F91, F126 -> (i); the others -> (ii). Script `check_isolated.py`.
 
 ## Section 1 (L66–390)
 * F01 OPEN L74–94: ζ smooth plateau at both transition ends; Kε locally Lipschitz off 0 but not at 0 (derivative ~r^-η). Derive force cap Cζε^-2 and radial derivative bounds with uniform constants away from 0. For inner r≤3ε/4 exact power; 3ε/4<r<ε only comparable power and derivative estimates, not monotonicity of g. Cannot inherit a globally Lipschitz cutoff from A. Construct a.e. flow as in §2.

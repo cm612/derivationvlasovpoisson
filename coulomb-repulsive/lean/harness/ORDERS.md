@@ -401,3 +401,7 @@ Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}
 ## 2026-12-24, W2: only LONG-PROOFS part E
 
 The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2, if you return: part E of LONG-PROOFS (`Long/End/*.lean`, the statements of `Long/Endgame.lean`) is yours, and nothing else.
+
+## 2026-12-24, P: P6 accepted; P7, then STEP-REST
+
+`fast_impact_budget`, `fast_impact_budget_half_at` and `fast_impact_budget_half` are merged (0c1a70e): no own `sorry`, the only open input is `stress_action_bound`. Next P7 (`fast_passage_bound`, with the version for `T ≤ N^{1/2}` if the same argument gives it), then STEP-REST (`Step/Rest/*.lean`). Definitions of the restart section are now in `Restart/Defs.lean`, those of the blocks in `Blocks/Defs.lean`: import these files, not `Restart/Variations.lean`, `Restart/Assembly.lean`, `Blocks/Selection.lean`.

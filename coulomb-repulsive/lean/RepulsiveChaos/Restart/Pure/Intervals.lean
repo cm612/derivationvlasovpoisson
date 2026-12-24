@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Restart.Assembly
+public import RepulsiveChaos.Restart.Defs
 
 @[expose] public section
 namespace RepulsiveChaos

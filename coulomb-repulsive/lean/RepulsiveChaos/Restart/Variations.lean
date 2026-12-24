@@ -1,39 +1,11 @@
 module
 public import RepulsiveChaos.Restart.Shells
+public import RepulsiveChaos.Restart.Defs
 
 @[expose] public section
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
-
-/-- A_{ik} from the endpoint array at b alone; forward uses a→b, backward
-b→a. φ group law identifies the forward endpoint representation with
-fullImpulse. -/
-noncomputable def impulseAtEnd (δ σ : ℝ) (N : ℕ) (back : Bool)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
-    (a b : ℝ) (z z' : Phase) : Phase :=
-  let start := if back then b else a
-  let finish := if back then a else b
-  ∫ u in start..finish,
-    let v := charge N • coreForce (coreRadius δ N) σ
-        ((φ u b z).1-(φ u b z').1) -
-      ((N:ℝ)-1)⁻¹ • E f u (φ u b z).1
-    (((finish-u)/spacingD N) • v,v)
-
-abbrev FlaggedImpulse := Phase × ℝ
-
-noncomputable def clipImpulse (ell bound : ℝ) (A : Phase) : FlaggedImpulse :=
-  if ‖A‖ ≤ ell+2*bound then (A,0) else (0,ell)
-
-noncomputable def coefficient {N : ℕ} (δ σ : ℝ) (back : Bool) (ell bound : ℝ)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
-    (a b : ℝ) (Z : Config N) (J : Finset (Fin N)) (i : Fin N) : FlaggedImpulse :=
-  ∑ j ∈ J.filter (fun j => j ≠ i),
-    clipImpulse ell bound (impulseAtEnd δ σ N back f φ a b (Z i) (Z j))
-
-noncomputable def gradGram (N : ℕ) (μ : Measure Phase)
-    (g : Phase → Phase → Phase →L[ℝ] ℝ) (z z' : Phase) : ℝ :=
-  (N:ℝ)*∫ w, ‖g z w‖*‖g z' w‖ ∂μ
 
 /-- L4: coefficient bounds on a prescribed source class; the geometric
 omissions may be taken common to colour classes, with centred exterior
