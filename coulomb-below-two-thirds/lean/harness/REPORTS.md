@@ -399,3 +399,18 @@ Both pick the saving `c = 0.00001`. For the marker the outer suffix determines t
 
 ### W1 — F S4.packing_row COMPLETE
 `Section4/Proofs/PackingRow.lean`; close `exact Proofs.packing_row_proof`. Reuses Part D's `ball_packing_multiplicity` and `dyadic_inverse_cube_sum`, rescaling by Nd, so tail ≤d⁻³ and shells sum ≤900 M log(2N)/d³ including N=1. Standard axioms only. For local verification I compiled the original Part D packing/column files using a temporary CubeMeasure module retaining exactly the existing pressure_ball_mass/volume declarations and proofs, no changes in repo. Ordinary integrated build for chief. Next speed_tail.
+
+### W1 — F S6.not_candidate COMPLETE
+`Section6/Proofs/NotCandidate.lean`; close `exact Proofs.not_candidate_proof P hP Bs T pad Cf cf A hA`. Reuses absolute cap and proves nonzero work forces fine visit and fast speed; the unit offset changes each characteristic by ≤2R on whole short interval via forward/backward Gronwall. Thus coarse relative distance ≤7R and relative velocity ≥b/2 (8R≤b). Standard axioms only. Next xval_cap_ind and xval_measurable.
+
+### W1 — F S6.xval_cap_ind COMPLETE
+`Section6/Proofs/XvalCap.lean`; close `exact Proofs.xval_cap_ind_proof P hP Bs T pad Cf cf A hA`. Absolute cap follows arbitrary-array pair cost and multiplier ≤1. The freeze map sets precisely the other in-class endpoint offsets to zero; all un-frozen offsets agree by hypothesis, so Xval is independent of the remaining in-class variables. Standard axioms only. No assumptions beyond frozen statement.
+
+### W1 — F S4.speed_tail COMPLETE
+`Section4/Proofs/SpeedTail.lean`; close `exact Proofs.speed_tail_proof T pad Cf cf a ha`. Reuses exact Part D one-mark truncated exponential moment, but applies Chernoff at Part F likelihoodScale N=N^(100315η), not Part D exponent. Large N gives L²≥1 and cf L²/4≥L, so weighted sum 1+|v|≤2|v| above threshold. Measurable event, exact failure e^{-ap}. Standard axioms only. Local Part D SpeedTailProduct was compiled unchanged except redundant LargeComponents import replaced by explicit Stop. Now remaining Section 6 list as ordered.
+
+### W1 — F xval_measurable helper
+`Section6/Proofs/XvalMeasBase.lean`: measurable parameter integrals (varying upper limit via measurable indicator), measurable compact interval sup via countable dense sequence and continuity, clamped path/acceleration/correction jointly measurable and equal to original quantities on relevant interval. Standard axioms only. Headline also compiled; next commit.
+
+### W1 — F S6.xval_measurable COMPLETE
+`Section6/Proofs/XvalMeas.lean`; close `exact Proofs.xval_measurable_proof P hP Bs T pad Cf cf F N s h t₁ t₂ h₁ h₂ h₃`. Clamped extensions agree with original paths, coefficients and predictor on the frozen windows; beta, gamma, denominator, Lrow, multiplier and work measurable via parameter-integral and compact-time supremum rules; glue, freeze and shift measurable. Lean 4.37.0 kernel checked `#print axioms` only propext, Classical.choice, Quot.sound. Normal integrated build by chief. Now guards, cand_weight, canon_shift.
