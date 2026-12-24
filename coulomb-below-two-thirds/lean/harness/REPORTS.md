@@ -288,3 +288,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior uniform HS exponent envelope and spectral sandwiches
 `posterior_exponent_upper` standard axioms: each inf exponent is bounded by ell (2C)^2. Both precisions H₀ and p Ht lie between c/2 and C.
+
+### W1 — B posterior uniform Hoeffding error decay
+`posterior_hoeffding_eventually` standard axioms: for large N the original bad-event bounds are at most exp(-N^(.009)), uniformly in the permitted m and ell.
