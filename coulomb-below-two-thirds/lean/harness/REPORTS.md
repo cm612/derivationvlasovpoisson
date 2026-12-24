@@ -682,3 +682,5 @@ Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Lei
 Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
 
 W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖) ≤16r, combining slow/fast visit-length cap with the visiting relative-velocity variation bound. Both standard axioms only.
+
+W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
