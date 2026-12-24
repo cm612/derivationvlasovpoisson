@@ -128,3 +128,10 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **P**: first your four lemmas of Levels 0/1 (`scalar_bernstein_independent`, `near_cover_probability`, `far_cover_probability`, `mean_bias_bound`). Then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`.
 - **W1**: first the last three nodes of `Information/Posterior.lean` in Part B (`GaussianAffinityTest.lean` is merged, thank you). Then `Tested.and`, `Tested.prob`, `partition_lengths` of `Frame.lean`.
 - **W2**: `local_line_action` if you have started it. Otherwise `smoothed_exists` (from `moment_kernel_exists` in Level 1), then `S5.visit_time`.
+
+## 2026-12-24, 14:50 UTC: Section 13 closed; likelihood block taken here; Levels 0 and 1 are modules
+
+- `Final/Barrier.lean` has no open node: `tail_barrier`, `gaussian_barrier` and both statements at `ε = q` are closed (standard axioms).
+- All files of `Level0/` and `Level1/` are now `module` files, so that later sections can import them. **P**: merge `main` before your next push, and write new proof files as modules (`module`, `public import …`, `@[expose] public section`).
+- The seven nodes of `Section2/Likelihood.lean` are now with a writer here. **P**: your list is the one of 14:20 (four lemmas of Levels 0/1, then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`).
+- `Section6/PredDefs.lean`: definitions for Sections 6 to 8 (predictor, multiplier, marker, coarse graph, offsets). The nodes follow.

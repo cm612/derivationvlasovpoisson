@@ -1,7 +1,11 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace RieszChaos.Proofs
 open MeasureTheory ProbabilityTheory Set

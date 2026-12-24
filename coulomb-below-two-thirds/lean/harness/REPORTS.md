@@ -204,3 +204,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — posterior headline first supporting estimate
 `Proofs/PosteriorFisher.lean`: checked `fisher_matrix_difference` (standard axioms only). For A=Cstar m⁹, B=Cstar m¹⁸, L=ℓ A‖y−x‖, K=ℓ B‖y−x‖, obtains ‖H(y)−H(x)‖≤ℓ(2AK+A² e^L L). Direct score-coordinate Lipschitz and density log-ratio estimate, including closed box faces. Slightly looser polynomial dimension factor than TeX, still easily negligible with ℓ≤C N^.0006; can use generic cube_approximation. Next explicit Gaussian density/uncentered comparison.
+
+### W1 — posterior Gaussian density bridge
+`Proofs/PosteriorGaussianDensity.lean` checked standard axioms: finite Gaussian product density, measure pullback by whitening with determinant factor, `gaussian_precision_density`, `gaussian_translate_density`, explicit center via inverse precision applied to Riesz representer, and `quadratic_likelihood_gaussian` giving exact scalar multiple of translated Gaussian for a general coercive quadratic. No assumptions about a Mathlib multivariate PDF.

@@ -1,13 +1,17 @@
-import ChaosF.Level1.Proofs.CatalogueFamilyFinal
-import ChaosF.Level1.Proofs.MarkerProperties
-import Mathlib
-import ChaosF.Level1.Defs
-import RepulsiveChaos.Blocks.Impulse
-import RepulsiveChaos.Infra.Product
-import RepulsiveChaos.Step.Exterior.Cover
-import RepulsiveChaos.Step.Exterior.Bernstein
-import RepulsiveChaos.Infra.Convex.DeterminantIntegrability
-import RepulsiveChaos.Blocks.MixedBounds
+module
+
+public import ChaosF.Level1.Proofs.CatalogueFamilyFinal
+public import ChaosF.Level1.Proofs.MarkerProperties
+public import Mathlib
+public import ChaosF.Level1.Defs
+public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Infra.Product
+public import RepulsiveChaos.Step.Exterior.Cover
+public import RepulsiveChaos.Step.Exterior.Bernstein
+public import RepulsiveChaos.Infra.Convex.DeterminantIntegrability
+public import RepulsiveChaos.Blocks.MixedBounds
+
+@[expose] public section
 
 /-!
 # Part F, Level1: 1.10-1.13: time markers, marker excess, inner current, erased-list pair counting

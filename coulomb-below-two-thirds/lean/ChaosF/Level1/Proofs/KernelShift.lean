@@ -1,5 +1,9 @@
-import Mathlib
-import ChaosF.Level0.Proofs.FaaScaling
+module
+
+public import Mathlib
+public import ChaosF.Level0.Proofs.FaaScaling
+
+@[expose] public section
 
 namespace ChaosF.Proofs
 open Set Metric

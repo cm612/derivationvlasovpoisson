@@ -1,5 +1,9 @@
-import Mathlib
-import CoulombCutoff.Short.S3Product.Disjoint
+module
+
+public import Mathlib
+public import CoulombCutoff.Short.S3Product.Disjoint
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal

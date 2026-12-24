@@ -1,10 +1,14 @@
-import ChaosF.Level0.Proofs.RlogCore
-import RepulsiveChaos.Blocks.MixedBounds
-import ChaosF.Level0.Proofs.Reference
-import ChaosF.Level0.Proofs.Median
-import Mathlib
-import RepulsiveChaos.Blocks.Impulse
-import RepulsiveChaos.Infra.Product
+module
+
+public import ChaosF.Level0.Proofs.RlogCore
+public import RepulsiveChaos.Blocks.MixedBounds
+public import ChaosF.Level0.Proofs.Reference
+public import ChaosF.Level0.Proofs.Median
+public import Mathlib
+public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Infra.Product
+
+@[expose] public section
 
 /-!
 # Part F, Level0: finite lemmas (medians, sampling, reference positions) and the impulse inequalities of F119

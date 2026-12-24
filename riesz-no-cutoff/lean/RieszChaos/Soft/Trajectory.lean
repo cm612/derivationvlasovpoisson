@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Soft.Coefficient
+public import RieszChaos.ProofsB.SoftPositivity
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
@@ -86,7 +87,8 @@ lemma contDiffOn_log_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBound
     exact ⟨⟨hp.1.1, hp.1.2.trans hT⟩, hp.2⟩
   exact contDiffOn_log_of_contDiffOn
     ((h.regularised.regularity.joint_contDiff N).mono hmono)
-    (fun t ht z => h.regularised.positive N t ⟨ht.1, ht.2.trans hT⟩ z)
+    (fun t ht z => RieszChaos.ProofsB.SoftRegularisedFamilyBounded.positive_at
+      h.cutoff h.regularised N ⟨ht.1, ht.2.trans hT⟩ z)
 
 /-- Joint `C¹` regularity of `log f` on `[0,T]` for `T ≤ T0`. -/
 lemma contDiffOn_log_limiting {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
@@ -100,7 +102,8 @@ lemma contDiffOn_log_limiting {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     exact ⟨⟨hp.1.1, hp.1.2.trans hT⟩, hp.2⟩
   exact contDiffOn_log_of_contDiffOn
     (h.limiting.regularity.joint_contDiff.mono hmono)
-    (fun t ht z => h.limiting.positive t ⟨ht.1, ht.2.trans hT⟩ z)
+    (fun t ht z => RieszChaos.ProofsB.SoftProfileCoulombBounded.positive_at
+      h.limiting ⟨ht.1, ht.2.trans hT⟩ z)
 
 /-- Continuity of `t ↦ pathLogRatio S g fin t Z` on `[0,T]` from joint
 `C¹` regularity of `log g` and continuity of the trajectory. -/
