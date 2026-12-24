@@ -4,6 +4,8 @@ public import RepulsiveChaos.Restart.Shells
 public import RepulsiveChaos.Restart.Defs
 public import RepulsiveChaos.Restart.Shell.Taylor.GramAssembly
 public import RepulsiveChaos.Restart.Repeated.Assembly
+public import RepulsiveChaos.Restart.Variation.Assembly.Final
+public import RepulsiveChaos.Restart.Variation.Assembly.Conclusions
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -111,6 +113,8 @@ theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ : ℝ)
             likelihoodScale δ N*spacingD N*(N:ℝ)^(-γ) ∧
           (∀ i ∈ S₀, (∑ j ∈ S₀.filter (fun j => j ≠ i),
             U*I (Z i) (Z j)/ell) ≤ C*logScale N^K*(coreM δ N*avgTau δ N+(avgTau δ N)^2)) := by
-  sorry
+  exact VariationAssembly.shell_variation_test_assembly δ σ T pad Cdata cdata a₀ Csh ball C₁
+    tuning ht hδ hδ' hσ hσ' ha hCsh hball hC₁
+    VariationAssembly.vt11_signed VariationAssembly.vt11_positive VariationAssembly.vt11_last
 
 end RepulsiveChaos

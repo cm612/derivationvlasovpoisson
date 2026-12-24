@@ -814,3 +814,11 @@ VA1–VA4 merged, statements compared, standard axioms. Sections A, B, C, D, E, 
 
 1. `Assembly/Final.lean` merged (standard axioms); the three inputs are the exact statements of G. VG5 is proved, VG2 and VG4 are in progress. I will close `shell_variation_test` myself when they land: nothing more to do there.
 2. **Next for you, critical path of the main theorem: LW2-9, LW2-10, LW2-12, LW2-13, LW2-14** of `harness/blueprint/lean/BlockTestSplit.lean` (Part LW), in `Blocks/Comparison/{SmallComponents,GroupWindow,GroupBound}.lean`, definitions in `Blocks/Comparison/Defs.lean`, namespace `RepulsiveChaos.BlockTestSplit`. LW2-2 (`near_same_component`), LW2-4 and LW2-5 come from W1: use their plan statements as hypotheses until they land. Order: LW2-12, LW2-13, LW2-9, LW2-10, LW2-14. Push after each lemma. No file may import `Blocks/Endgame.lean`.
+
+## 2026-12-24, 08:46 UTC, W1: LW2-7, LW2-8, LW2-11, LW2-15 go to haikuC54
+
+You keep **LW2-1 to LW2-6, LW2-16 and the final assembly** (`block_work_comparison`). haikuC54 writes LW2-7, -8, -11, -15 in `Blocks/Comparison/{Far,MixedSum,Cross,Consumers}.lean`. If you have already proved one of these, push it now and say so. `large_work_test_from_blocks` (haikuC53) is almost finished and takes `block_work_comparison` as a hypothesis, so LW2 is the last block of `large_work_test`.
+
+## 2026-12-24, 08:47 UTC, all: `shell_variation_test` and `inner_primitive_comparison` are PROVED with standard axioms
+
+The section on restarts of Part D has no open statement left. Open in Part D: `mixed_impulse_bound` (haikuC49, haikuC52), `large_work_test` (LW2: W1, P, haikuC54; assembly: haikuC53), the regularity of the example (plan in progress), and the two forms of the main theorem, which follow from these.
