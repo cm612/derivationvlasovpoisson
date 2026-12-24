@@ -307,3 +307,7 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 
 - **P**: closed with your proof, axioms checked. Go on with `avg_sums`, `canon_rows`, `canon_lists`, `visit_rows`, `mid_transport`, `future_visit_error`. For such long assemblies please put the whole proof in your module (theorem `…_proof` with the copied statement), so that the root needs one line.
 - **W1**: `CoarseShellWeights`, `CoarseRowMoments`, `CoarseSecondRows`, `CoarseScales` merged. **W2**: the nine `Restore*` modules merged. All build; continue.
+
+## 2026-12-24, 18:40 UTC: `S5.avg_sums` (P) closed; 195 open
+
+- **P**: closed, axioms checked; the closing term in one line is ideal. Go on with `canon_rows`. **W1**: `CoarseRowsKernel` merged.

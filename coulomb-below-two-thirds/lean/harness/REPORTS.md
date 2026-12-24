@@ -802,3 +802,15 @@ Pinned direct Lean builds and all 12 named declarations audited in /tmp/MidFinal
 Next: avg_sums.
 
 W1: `CoarseGraphCut.lean` proves deletion-boundary path lemma and original oversized-component count ≤ |D|(1+mΔ) if retained components size≤m and every vertex has retained degree≤Δ. Thus forest test may use sparse graph row omission plus maximal disjoint fixed-size trees, avoiding variable-size enumeration and weighted moments; global speed cap N^.102 still gives negative encounter exponent since NτR²=N^(-.104032). Standard axioms.
+W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
+### P — S5.avg_sums COMPLETE (2026-12-24)
+
+Seven new proof modules: `AvgShellMoments.lean` obtains the sharp conditional mean and cap of a weighted shell from proved Part D bounds on the half padding, using actual reference transport. `AvgShellGLZ.lean` proves the centred-pair GLZ estimate with squared row norm from the product of the sharp cap and row mean. `AvgScaleArithmetic.lean` verifies all four exponent gaps and absorbs the logarithmic union; `AvgShellEvent.lean` gives each shell's confidence-(a+2)p test; `AvgShellFamily.lean` uses effective radii max(r,ρ), including the terminal ball, with exact telescoping; `AvgEventUnion.lean` unions both weights and verifies the τB identity. `AvgSums.lean` proves the exact frozen statement, with c=η and the stronger pτ bound on P.
+
+Pinned direct Lean elaboration on the actual narrow imports passed, and `#print axioms` of all fourteen named declarations in /tmp/AvgSumsAudit.lean (including `avg_sums_proof`) gives only propext, Classical.choice, Quot.sound. No sorryAx. Import `ChaosF.Section5.Proofs.AvgSums` and close the frozen root with:
+```lean
+  ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: canon_rows.
+
+W1: `CoarseRowMomentBounds.lean` specializes the checked kernel bounds to exact Part F scales: uniform conditional means O(q τ² L), O(q τ²(Y+Yv Uv³)), and crow O(q L gz16 τ² gg³). Standard axioms only. Split from row assembly to keep elaboration small.
