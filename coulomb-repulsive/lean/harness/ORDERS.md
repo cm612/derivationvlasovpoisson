@@ -397,3 +397,7 @@ Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}
 
 - **P**: P6.10 accepted. Assembly of P6 and P7 next.
 - **W1**: finish F10 (`ci_ac_deriv`), then B5, B6, B9b, B9c, B11, `transition_correction_bound`. haikuC30 has finished F4-F7 and takes F8, F9, F11, F12 (`Stress/Chord/CorrectionSplit.lean`); if you have already proved one of them, push it at once.
+
+## 2026-12-24, W2: only LONG-PROOFS part E
+
+The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2, if you return: part E of LONG-PROOFS (`Long/End/*.lean`, the statements of `Long/Endgame.lean`) is yours, and nothing else.
