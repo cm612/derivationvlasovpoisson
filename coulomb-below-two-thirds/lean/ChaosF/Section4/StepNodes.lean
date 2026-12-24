@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.FarRow
 public import ChaosF.Section4.Proofs.SpeedTail
 public import ChaosF.Section4.Proofs.PackingRow
 public import ChaosF.Section4.Proofs.BlockCountScales
@@ -47,8 +48,8 @@ theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
 /-- **`C:far`** (L3184-3192): the truncated force rows are bounded, at a fixed time. -/
 theorem far_row (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
-      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i, ∑ j ∈ Finset.univ.erase i, charge N / max d ‖(Z i).1 - (Z j).1‖ ^ 2 ≤ C := by
-  sorry
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i, ∑ j ∈ Finset.univ.erase i, charge N / max d ‖(Z i).1 - (Z j).1‖ ^ 2 ≤ C :=
+  ChaosF.Proofs.far_row_proof T pad Cf cf a ha
 
 /-- **Packing** (used throughout): if every ball of radius `d` contains at most `M` of the points, the sum of `max(d,|x-x_j|)^{-3}` is `O(M log(2N) d^{-3})`. -/
 theorem packing_row : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (X : Fin N → Pos) (S : Finset (Fin N)) (d M : ℝ), 0 < d → 1 ≤ M →
