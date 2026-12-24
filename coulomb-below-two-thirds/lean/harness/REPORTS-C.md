@@ -116,3 +116,11 @@ Four of 75 closed. S9.force_tests in Section9/LongNodes.lean closes with `ChaosF
 The sharp cutoff error is supported on [b/4,b]. The absolute sample with radii b/4 and 6b covers it with a factor 16. The constants mc = 0, mt = 11 and C₁ = A + 16B precede the environment and N. Restricting the pointwise bounds to each long interval gives both tests.
 
 * C1 is working on the initial box containing a secondary group. C2 is separating mixed pairs into current, displaced and regular contributions. In particular the crossing estimate excludes displaced partners, whose impulse must be included explicitly. C3 still needs slab capacities and C4 the probe volume application. C5's reference proofs and C6's multiplier drafts await the predictor imports. The full build continues.
+
+## 2026-12-24 21:41 UTC — secondary group geometry and mixed impulse budget
+
+Four frozen nodes closed cumulatively. No new node in this batch. Added Section9/Proofs/LngAGroupBox.lean, OmiMixedPoint.lean and OmiMixedScales.lean. Exported pth_log_small in Section7/Proofs/PthScales.lean. Independent slot build and axiom checks passed, with only propext, Classical.choice and Quot.sound. No open theorem assumptions, heartbeat changes or new statement issues.
+
+* C1 obtained the launch box by summing along a simple path of length bounded by the group size. Next is the secondary witness estimate.
+* C2 separated the mixed contributions at each time. Pre-entry displaced partners are counted in the opposite order in displacedImpulse. The uniform power saving before logs in the crossing bound is 9/1000, attained for the time term at β = 739/1000. The budget takes c = min (r.c/2) (1/250). Integration and block assembly remain.
+* C3 next needs slab capacities. C4 is combining the probe meshes with fixed-time volume bounds. C5 and C6 await predictor dependencies. The full build continues.

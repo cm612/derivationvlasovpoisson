@@ -55,7 +55,7 @@ theorem pth_scale_small :
   obtain ⟨Nu, hu⟩ := pth_scale_compare (-10000) (by norm_num)
   exact ⟨max Nf (max Nv Nu), fun N hN => ⟨hf N (by omega), hv N (by omega), hu N (by omega)⟩⟩
 
-private theorem pth_log_small (D a : ℝ) (m : ℕ) (ha : 0 < a) :
+theorem pth_log_small (D a : ℝ) (m : ℕ) (ha : 0 < a) :
     ∃ N₀ : ℕ, ∀ N ≥ N₀, D * logScale N ^ m / (N : ℝ) ^ a ≤ 1 / 2 := by
   let A := (2 : ℝ) ^ a
   let ε := (1 / 2 : ℝ) / ((|D| + 1) * A)
