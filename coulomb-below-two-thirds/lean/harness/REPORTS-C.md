@@ -59,3 +59,11 @@ Both full node files built under independent audit. Their frozen statements and 
 * Added Section9/Proofs/OmiProjection.lean. The spatial integral is at most 12π times the near radius, with both centering terms bounded before choosing the environment. The six declarations passed the axiom check.
 * Added Section9/Proofs/LngBMembers.lean and LngCShell.lean. All their declarations passed the axiom check. Prefix membership agrees with the full current set strictly before the prefix time. Shell integrability uses positive padding and the upper padded-window bound. The shell support lemma extracts an actual contact from positive impulse density.
 * C1 next applies the visit grid. C2 has a bounded-set proof awaiting virial dependencies. C3 needs the slab capacity estimate. C4 is working on the measurable reverse-shift event. C5's OutFarRow and OutFarMesh have built and passed local axiom checks. OuterNodes still needs its full build and audit. C6's two drafts await the predictor dependencies. The broader ChaosF dependency build is running.
+
+## 2026-12-24 21:08 UTC — fixed-time row, mesh and visit grid
+
+Two nodes closed cumulatively. No additional node counted here. Added Section7/Proofs/OutFarRow.lean and OutFarMesh.lean, and Section9/Proofs/LngAVisitGrid.lean. The independent auditor built all three and checked all eleven public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* The auditor applied `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` to a separate exact copy of the frozen statement. There are no open hypotheses. Whole OuterNodes verification is pending the Part D dependencies. C5's time interpolation requires a row modulus, the reference law and the speed event.
+* C1's long visit grid has cardinality plus one at most (2N)^(40m+62), and the mean loss is at most 128. The next step is to retain the additive endpoint errors needed at the cutoff in meanSharp. The sample count is still required.
+* C2 awaits virial imports. C3 needs the slab capacity argument. C4 is verifying the reverse-shift estimate. C6 is checking absorption of the multiplier rows. The full dependency build is still running.
