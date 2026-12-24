@@ -2003,3 +2003,9 @@ theorem lw_integrable (χ : ℝ → ℝ) (T pad Cdata cdata : ℝ) :
       (integrable_finsetSum (μ := volume.restrict I) ((launchGroup b.δ (blockInitial b) i).erase i) (fun j _ => hAb i j))
     simpa only [ite_not] using h
 ```
+
+## 2026-12-24, 09:15 UTC, W1: FE6 G1–G4, G6
+
+`Final/Example/Jet.lean`: `jet_postcomp`, `jet_add`, `jet_reindex` (G2'), `jet_precomp_affine`, `jet_linear`, `jet_drop` all independently compiled with pinned Lean and `#print axioms` each reports only propext, Classical.choice, Quot.sound. Next G5, G7, G9–G12.
+
+**STATEMENT_ISSUE G8 `jet_comp`:** at m=0 the conditional `hφ : 1 ≤ m → JetH …` is vacuous. Take all spaces ℝ, both weights 1, β=1, g=sin and φ(i,y)=0 for i≤0, π/2 for i>0, independent of y. Spatial Lipschitz and tail hypotheses hold but g∘φ is discontinuous in i. Please add the unconditional joint continuity `Continuous (fun p : ι × V' => φ p.1 p.2)` to the plan statement only, before hL (the actual characteristic application has it). No change to any headline statement. In its large-image-separation base case, use the tail inequality at both y and y′ and SlowW w′ at the preimage separation ≤1; SlowW w at the image gap >1 is not available.
