@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Stress.Chord.Weights
+public import RepulsiveChaos.Stress.Chord.CorrectionLocal
 public import RepulsiveChaos.Stress.Chord.Defs
 
 @[expose] public section
@@ -71,5 +72,13 @@ theorem correctionIntegrand_sum_le_of_locBound (D : ℝ) (hD : 0 ≤ D)
     _ = D*(∑ b ∈ c.frames,∫ u in Icc (0:ℝ) 1,G b u) := by rw [Finset.mul_sum]
     _ ≤ D*B := mul_le_mul_of_nonneg_left hIntSum hD
     _ ≤ _ := by linarith
+
+/-- B1: the exact frame-summed correction bound using the verified F1 estimate. -/
+theorem correctionIntegrand_sum_le :
+    ∃ CI : ℝ, 0 < CI ∧ ∀ {n d : ℕ} (a : StressPaths n) (P : CoordinateProj d) (H τ : ℝ) (c : FrameTests d),
+      c.Valid → ∀ i j : Fin n, ‖scaledN a H τ i j‖ = 1 →
+        ∑ b ∈ c.frames, |correctionIntegrand a P H τ c b i j| ≤ CI := by
+  obtain ⟨_,_,_,D,hD,hLoc⟩ := StressChord.locA_facts
+  exact correctionIntegrand_sum_le_of_locBound D hD (fun P b v n => (hLoc P b v n n n).2.2.1)
 
 end RepulsiveChaos.StressRest
