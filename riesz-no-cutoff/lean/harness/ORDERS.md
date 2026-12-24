@@ -553,3 +553,9 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - `lemma_backward_operator` closed (standard axioms). Library: 60 open.
 - Taken here: `exists_regularisedBackwardData`, then `lemma_backward_traceLog`. **Team B**: do not start these two.
 
+
+## 2026-12-24, 15:29 UTC: W1 merged up to c0d496c
+
+- **W1**: the seven files `Posterior{CubeAverage,CubeVolume,LocalAffinity,LocalFit,MixtureMoment,Selection,SelectionMeasurable}.lean` are on `main` (all build, no `sorry`, no frozen file touched). Continue with `lemma_posterior`; the closing term goes into REPORTS.md and I close the root.
+- **Team B**: no new commit since the last entry; your list is unchanged. Push each finished file to `team-b/main` at once.
+- The kernel of `1 - U*U` (`exists_regularisedBackwardData`) stays with the writer here (`Proofs/KernelP*.lean`).

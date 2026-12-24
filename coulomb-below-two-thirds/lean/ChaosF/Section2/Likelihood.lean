@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section2.Proofs.LikSpeedCap
 public import ChaosF.Section2.Proofs.LikRateEqScoreSum
 public import ChaosF.Section2.Proofs.LikLikelihoodTransfer
 public import ChaosF.Section2.Proofs.LikStopTimeFacts
@@ -77,7 +78,7 @@ theorem speed_cap (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad C c a B : ℝ) (ha
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad C c f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw f 0 N {Z : Config N | ∃ t ∈ Icc 0 (General.stopTime (coreForce ζ (coreRadius β N)) f T (B * likelihoodScale N) Z),
           ∃ i, C' * likelihoodScale N < ‖(General.flow (coreForce ζ (coreRadius β N)) t Z i).2‖} ≤
-        ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
-  sorry
+        ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+  ChaosF.Proofs.speed_cap_proof ζ hζ T pad C c a B ha hB
 
 end ChaosF

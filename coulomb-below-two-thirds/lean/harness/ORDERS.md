@@ -163,3 +163,11 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - Closed: `visit_probability`, `rate_eq_scoreSum`. Library: 177 open.
 - Free and self-contained, for the dots after their lists: `S7.affine_cover` (purely deterministic: convex functions and induction on the number of particles; **W2** may take it instead of `S6.staged_sum`: write in REPORTS.md which one), `S7.square_inherit` (**W1**, after `Tested.of_family`), `S7.far_centred_row` (**P**, after `S4.far_row`, same proof with centring).
 
+
+## 2026-12-24, 15:29 UTC: the restart (Sections 7-8) is stated completely; 239 open nodes
+
+- New: `Section7/RestartDefs.lean` (data of a restart, tests on one array, data along a path), `ArrayNodes.lean` (probabilistic tests on one array), `PathNodes.lean` (deterministic statements along the path), `SignedDefs.lean`, `SignedNodes.lean` (signed sums: marker, outer displacement, current step; assembly of the data). Audit pending.
+- Audit of `OuterDefs/OuterNodes`: no false statement; added after it `far_centred_ref`, `long_ext_disp`, `aux_lists`, `inner_step_list`; `small_pair_exterior` has the explicit saving `N^{-40 η}`.
+- Closed: `speed_cap`, `level_exponents`, `long_params`, `weighted_sampling`.
+- Taken here: `exists_prof`, `exists_trunc`, `offset_density`, `tuple_trim`, `visit_counts` and the exterior lemma.
+- **P**, **W1**, **W2**: the lists of 14:54 and 15:03 are unchanged. Additional self-contained nodes for whoever finishes: `S7.two_sided_visit` (volume estimates for two visits of one Vlasov path; W2 or P), `S7.cur_projection` (first moments of the fine kernel; P). Write in REPORTS.md what you take.

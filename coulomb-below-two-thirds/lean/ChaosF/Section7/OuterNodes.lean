@@ -83,6 +83,22 @@ theorem far_centred_row (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
         ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((Z i).1 - (Z k).1) - ChaosF.E E.f t (Z i).1‖ ≤ C * r₀ := by
   sorry
 
+/-- The same along the reference paths, at all times of the step at once (time mesh; the flow preserves the product law). -/
+theorem far_centred_ref (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ u ∈ Icc I.a I.b, ∀ i, let r₀ := scD N * likelihoodScale N ^ (1 / 3 : ℝ)
+        ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.path E back u (Z i)).1 - (I.path E back u (Z k)).1) - ChaosF.E E.f u (I.path E back u (Z i)).1‖ ≤ C * r₀ := by
+  sorry
+
+/-- **The exterior displacement on longer steps** (L6256-6276): with position errors `≤ N^{-c₀} d`, for a target whose omitted sources cost `≤ Λ h (q/d² + h)`: the rows of the derivative times `o(d)`, the omitted sources, and `ext:max` for the reference array. -/
+theorem long_ext_disp (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T →
+      ∀ Z : ℝ → Config N, E.Solution Z → ∀ S₁ : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (Cl * logScale N ^ ml) m₁ S₁ → ∀ back,
+        ExteriorImpulseBounds (Cl * logScale N ^ ml) I.h I.d (I.from' back) (I.to' back) (fun u i => outRow (outForce χ E.ζ (E.ε N) I.d) E.f u (I.ref E Z back u) Finset.univ i) →
+        ∀ i ∈ S₁, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₁ i ≤ Cl * logScale N ^ ml * (I.h * (charge N / I.d ^ 2 + I.h)) →
+          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ C * logScale N ^ m * (I.h ^ 2 * (I.h + a0 I.d N)) := by
+  sorry
+
 /-- **The far reference force above `D` on an outer step** (L6340-6388): conditional Bernstein for the impulses projected to the ball of radius `h D/p`; the discarded parts come from slow encounters in the list, counted by `SmallTests.degree`. -/
 theorem far_impulse_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a Cl : ℝ) (ha : 0 < a) (ml : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.h = sch1 N → I.d = scd1 N → I.InTime T → ∀ back,
@@ -90,14 +106,14 @@ theorem far_impulse_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
         (∀ k, k ∉ S → ∀ u ∈ Icc I.a I.b, I.h ≤ ‖(I.path E back u (Z i)).1 - (I.path E back u (Z k)).1‖) → ∀ t ∈ Icc I.a I.b, ‖farImp E I χ (scD N) back Z t i‖ ≤ C * logScale N ^ m * (I.h * scD N) := by
   sorry
 
-/-- **The exterior bound for small pairs** (L6404-6460): at an isolated member `i` of a small pair the exterior displacement error is at most `N^{-c} r_e`.  The far part is `far_centred_row` at all times of the step. -/
+/-- **The exterior bound for small pairs** (L6404-6460): at an isolated member `i` of a small pair the exterior displacement error is at most `N^{-40 η} r_e` (the margin of the scales is `6·10^{-5}`; `ratio_bound` needs `30 η`).  The far part is `far_centred_ref`. -/
 theorem small_pair_exterior (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
-    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T → I.P ≤ Cl * logScale N ^ ml * pPlus I.h N →
+    ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T → I.P ≤ Cl * logScale N ^ ml * pPlus I.h N →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ S₀ : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (Cl * logScale N ^ ml) m₁ S₀ → ∀ back, SmallTests E I back (Cl * logScale N ^ ml) S₀ (Z (I.from' back)) →
         (∀ u ∈ Icc I.a I.b, ∀ i, let r₀ := scD N * likelihoodScale N ^ (1 / 3 : ℝ)
           ‖∑ k ∈ Finset.univ.erase i, charge N • outForce χ E.ζ (E.ε N) r₀ ((I.ref E Z back u i).1 - (I.ref E Z back u k).1) - ChaosF.E E.f u (I.ref E Z back u i).1‖ ≤ Cl * r₀) →
         ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → Small E I back (Z (I.from' back) i) (Z (I.from' back) j) → Isolated E I Z S₀ i →
-          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ (N : ℝ) ^ (-c) * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) := by
+          ∀ t ∈ Icc I.a I.b, ‖extDisp E I χ back Z t i‖ ≤ powScale (-40) N * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) := by
   sorry
 
 /-- **Isolation** (L6392-6404): the labels outside `S₀`, `≤ Λ P_I` in number and of total scaled length `≤ Λ P_I`, approach at most `Λ P_I` members of small pairs of `S₀` within `h`: cover their paths by `Λ P_I` balls of radius `h` and use `SmallTests.ball`. -/
@@ -114,11 +130,34 @@ theorem long_allowance (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
         I.InTime T ∧ likelihoodScale N * (I.h / scH N) ≤ I.P ∧ I.P ≤ C * logScale N ^ m * pPlus I.h N := by
   sorry
 
-/-- **The lists on the longer steps** (assembly): first on the auxiliary intervals, then on the outer steps. -/
+/-- **The gap and the rows at the radius `r`** (L8630-8675), on outer steps: `N² h Z₀² (Z₀/r)² ≪ p`, so `≤ Λ p` labels meet the weak visits; the capped rows and columns have means `≤ Λ`. -/
+theorem gap_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.h = sch1 N → I.d = scd1 N → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+        (∀ i ∈ Dᶜ, ∀ l ∈ Dᶜ, i ≠ l → ∀ y, scrr N ≤ y → I.pr E back (Z i) (Z l) ≤ y → scZ0 N ≤ y * max (y / I.h) ‖(Z i).2 - (Z l).2‖) ∧
+        ∀ i ∈ Dᶜ, ∑ l ∈ Finset.univ.erase i, min 1 (I.Bker E back (scrr N) (Z i) (Z l)) ≤ C * logScale N ^ m ∧ ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back (scrr N) (Z l) (Z i)) ≤ C * logScale N ^ m := by
+  sorry
+
+/-- **The lists on the auxiliary intervals** (assembly): `inherited_set` from the inner lists, `group_tubes`, `long_contacts` (list `S₁`), then the labels of `small_pair_tests`, `capped_kernel_rows`, `near_prices` in both directions and `isolation_cost` are removed
+with their components (`S₀`); `long_ext_disp`, `small_pair_exterior`, `ratio_bound`, `square_estimate`, `miss_sum` give `StepList`. -/
+theorem aux_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ jo < nSteps (outerLen T N) te, ∀ k : ℕ, (auxStep R E Z te ∅ jo k).a < (auxStep R E Z te ∅ jo k).b →
+        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (auxStep R E Z te J jo k) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (auxStep R E Z te J jo k) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ := by
+  sorry
+
+/-- **The lists on the outer steps** (assembly): as for `aux_lists`, with the auxiliary intervals as the shorter steps, and in addition `gap_tests` and `far_impulse_test`. -/
 theorem long_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ jo < nSteps (outerLen T N) te,
-        ∃ J S₀ S : Finset (Fin N), Inherited E Z (outStep R E Z te J jo) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (outStep R E Z te J jo) E χ Z c (C * logScale N ^ m) m₁ S₀ S := by
+        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (outStep R E Z te J jo) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (outStep R E Z te J jo) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ := by
+  sorry
+
+/-- **The frozen list of an inner step** (L3617-3640, 6100): from `inner_lists`, a closed sublist on which all labels outside are treated as omitted; `ratio_bound`, `miss_sum`, `square_estimate` and `S:pointwise`. -/
+theorem inner_step_list (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
+        ∃ S₀ : Finset (Fin N), StepList (R.inner E Z te j) E χ Z c (C * logScale N ^ m) m₁ S₀ := by
   sorry
 
 end S7

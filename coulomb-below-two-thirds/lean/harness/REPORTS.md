@@ -300,3 +300,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior actual data cube estimate
 `posteriorCubeBound` fully Lean checked; #print axioms returns only propext, Classical.choice, Quot.sound. Instantiates selection and product fits on the modified collision-free flow and product marginal, uses actual Hoeffding bad events via the exactly preserved density laws, handles k=N separately through the subsingleton unobserved configuration. All analytic and measure steps for the actual local estimates are now closed; only global rate assembly remains.
+
+### W1 — B posterior large-N assembly COMPLETE
+`posterior_largeN` kernel checked, standard axioms only. Combines the actual particle-law local bound over continuously averaged centres, Fisher variation, Hoeffding failure rate, spectral infimum, exact volume ratios, and the vanishing relative error. Both one-sided positive-part and full HS exponents are covered with the same c'(c,C).
