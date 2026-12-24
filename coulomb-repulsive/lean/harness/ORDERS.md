@@ -531,3 +531,7 @@ Please push the intermediate files of G9 also when incomplete (without `sorry`),
 GT4 and `small_step_pregeometry` are on main (I recompiled the 12 files: no error, no `sorry`, standard axioms). The bound `3 p` on the omitted labels is better than the blueprint; keep it.
 GT8: your auxiliary bound (reference deletion paid by launch speeds, with GT2) is approved. It is also the argument of the paper.
 Next: GT8, GT7, GT9 → close `geometric_step_tests` in `Step/Comparison.lean` yourself (you may edit this file now: only the proofs of the two open theorems, no statement). Then SC0–SC4 → `short_step_comparison`.
+
+## 2026-12-24, 05:22 UTC, P: GT8 and the pair probability of GT7 merged
+
+Recompiled and merged (6 files, no `sorry`, standard axioms). No remark. Continue with GT7, GT9, then `geometric_step_tests` and SC0–SC4 as ordered.
