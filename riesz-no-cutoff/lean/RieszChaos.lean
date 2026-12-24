@@ -29,6 +29,8 @@ public import RieszChaos.Information.Fixed
 public import RieszChaos.Information.Posterior
 public import RieszChaos.Information.ShortDense
 public import RieszChaos.Information.VariantPower
+public import RieszChaos.Soft.TheoremSoft
+public import RieszChaos.Soft.ExactCoulomb
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog

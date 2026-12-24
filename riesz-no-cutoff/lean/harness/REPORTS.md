@@ -395,3 +395,17 @@ READY FOR MERGE
 - Non-vacuity — null-sequence and unbounded-scale examples, positive mass-one `normalizedExpDensity`, `0∈O_A` for `A>0`, countable dense time sets and admissible `k,r` sequences are proved. The subtype seminorm is named `cbSmoothSeminorm`, avoiding the frozen `Loss/TubesBumps.cbSeminorm`.
 - Checks — full `lake build RieszChaos`: 18601 jobs at default heartbeats. Audit of 157 declarations: exactly the two intended headlines use `sorryAx`; all others are standard or axiom-free. Integral scan: 3268 declarations, the same 3 previously cleared hits and no new hit.
 - OPEN — `corollary_short`, `corollary_dense`; B19 and its required exact-Coulomb extension remain before Gate 2b part 2 is ready.
+
+
+## 2026-12-24 — B19 `theo:soft` and the exact-Coulomb extension
+
+- Branch/commit: `team-b/main` `939ac8b1df1612090d33ab9256bf14a5fdd6dd74`; TeX 2986–3039 (`theorem_soft`) and 3354–3396 (`Soft/ExactCoulomb.lean`).
+- done — Joint Brownian/initial-layer limits, independent Brownian models, uniform fraction-TV formula, regularised flows on all configurations, and `I_s,β,κ` are stated with total definitions and proved support lemmas.
+- done — The extension keeps exact flow/profile/`G_s` separate from superscript-`d` operators, assumes `0<σ<1/6`, states first-passage smallness, the first-integral and projection bounds, and the displayed error scale with an explicit `(1+log N)^k` factor for "up to logarithms" (no stronger constant-only estimate).
+- Non-vacuity — scale/probability/trajectory/zero-time lemmas are proved. Regularised flow, Gaussian model, exact frame and operator existence are separate open nodes; a full `SoftSetup` profile-family witness remains an open analytic non-vacuity obligation.
+- STATEMENT_ISSUE — `SoftProfileCoulomb` requires positivity at every time, whereas TeX explicitly assumes a positive initial datum; transport should give this, but it is not yet derived. Review whether the hypothesis must be weakened.
+- STATEMENT_ISSUE — `T` is chosen after the whole `SoftSetup`, so formally it may depend on the profiles rather than only their numerical bounds; review whether an explicit bounds record is required.
+- Checks — full `lake build RieszChaos`: 18619 jobs. Soft audit: 128 declarations, exactly 12 intended `sorryAx` nodes and all others standard. Integral scan: 3561 declarations, the same 3 known-safe hits and no new hit. Direct open total: 74 = 62 inherited + 12 B19/extension.
+- NEXT — `exists_backwardTest_terminal` using `Proofs/Dyson.lean`, then `VariantPower` nodes as ordered.
+
+GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
