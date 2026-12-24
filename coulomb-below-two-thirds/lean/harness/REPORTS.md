@@ -990,3 +990,5 @@ S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset 
 S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
 
 S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Kernel checked.
+
+S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union bound. Kernel checked.
