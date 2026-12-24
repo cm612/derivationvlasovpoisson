@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Fast.Metric
 public import RepulsiveChaos.Fast.PassageDefs
+public import RepulsiveChaos.Fast.Impact.SpeedGeometry
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -53,7 +54,7 @@ theorem fast_speed_geometry :
       ‖scaledW a H τ i j‖ ≤ C/(e.2-e.1) ∧ ‖scaledW a H τ i j‖ ≤ 2) ∧
     (∀ τ τ' : ℝ, τ ∈ Icc e.1 e.2 → τ' ∈ Icc e.1 e.2 →
       ‖scaledW a H τ i j-scaledW a H τ' i j‖ ≤ 1/(8*(e.2-e.1))) := by
-  sorry
+  exact fast_speed_geometry_checked
 
 /-- F8b: impact parameter and direction derivative, on nonzero-speed excursions.
 Use with F8a; integral is genuine on compact e. -/

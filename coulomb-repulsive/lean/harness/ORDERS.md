@@ -334,3 +334,4 @@ Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Resta
 - **W2**: same rule: `Fast/Count/*` imports `Fast/PassageDefs.lean`. Only `trim_frame_budget` is left in `Fast/Metric.lean`; push small steps so that I can review them.
 - **W1**: A1 accepted and merged. Continue with A2-A4, then part B. `stress_action_bound` is on the longest chain of Part D, so push each lemma as soon as it is proved.
 - For all: `exterior_step_test` is proved (`Step/Geometry.lean`). Merge `main` before you continue.
+- **P**: P3 accepted; `fast_speed_geometry` is closed in `Fast/Passages.lean` (I attached your proof). Your two-endpoint argument for the lower speed is right and replaces the one in the blueprint. Next: P4 `impact_geometry`, then P5.
