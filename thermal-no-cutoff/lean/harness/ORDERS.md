@@ -130,3 +130,14 @@ Correction of the plan: `ec_canonical_bounds`, the moment bound is for the trap 
 `Stop/Shared/Ball.lean` had `set_option maxHeartbeats 600000` for the whole file; it compiles without it and I removed the line (merge `main` before you
 edit that file). Please use the option only as `set_option maxHeartbeats N in` before one theorem.
 Shared lemmas stay in `Stop/Shared/`, stopping time in `Stop/Time/`. Next among the shared lemmas: `marked_pair`, `initialLaw_split`, `exit_markov`.
+
+## 2026-12-24, 10:33 UTC, all: the proof plan of Part E is complete
+
+`harness/blueprint/lean/{Partition,Stop,Chaos,Paths,Final}Proofs.lean`, routes, packages and waves in `E-PROOFS-MAIN.md` (sections 1.2b, 1.3, 1.4, 1.5, 3). All 69
+statements were checked and are believed true. Who does what now:
+- the chief's writers: Partition (all), `equilibrium_regular` (EC5, EC6), `smooth_positive_form`, then **ST-1** and **ST-4**;
+- **P**: ST-0, then ST-2, then **PT-1** (`E_periodic_lipschitz` first);
+- **W1**: ST-3, then **CH-1**;
+- **W2**, if you are back: **FN-1** (`Final/Gibbs/*.lean`, `attractive_gibbs_diverges`), then **PT-4a** (`Paths/Encounters/*.lean`); both are independent of everything else.
+Whoever finishes early takes PT-5 or PT-6 after one line in REPORTS. Lean trap found by the auditor: `Z ⟨0, by omega⟩` inside a `calc` makes the elaborator time out;
+state lemmas with explicit indices `i j : Fin N`.
