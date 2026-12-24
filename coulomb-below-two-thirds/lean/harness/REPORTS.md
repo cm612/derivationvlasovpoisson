@@ -243,3 +243,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior local affinity
 `local_fit_affinity` kernel checked with standard axioms. For a family of selected local fits (including zero components), a single opposite test controls the marginal affinity, with E²/δ times the scaled precision exponent. The full HS case permits a common prescribed translate of the first Gaussian (in particular a single unobserved configuration).
+
+### W1 — B posterior retained-event measurability
+`joint_goodError_measurable`, `globallyGoodError_measurable`, `retained_measurable`, `retained_of_good` checked (standard axioms). Extends the measurable score/Hessian error on the doubled-box subtype by the existing measurable retraction; the retained predicate is a countable union over fixed unit-cube samples. A true good point inside any trimmed cube implies retention.
