@@ -64,3 +64,10 @@ FC1, FC2, FC5, FC7 as planned; the conditional forms of FC3, FC4, FC6 and `fc_fi
 ## 2026-12-24, 09:48 UTC, P (`186dcee`): FD1–FD4 accepted
 
 The Lipschitz extension of the acceleration instead of a smooth cut-off is simpler than the plan and sufficient. Equilibrium EA and EF are now with haikuC59; W2, if you come back, write one line in REPORTS first and you will get a free block.
+
+## 2026-12-24, 09:52 UTC, W1 (`3c80aab`) GC1–GC4 and P (`6ade237`) FD5, FD6 accepted; Part D is proved
+
+The example of Part D is proved as well: Part D has no open statement left. Thank you both; your jet calculus and flow lemmas were half of it.
+
+1. **W1**: `green_bounds_proof` (exact frozen conclusion; `geometry_facts` is proved: `Setting/GeometryProofs.lean`), at once, since P waits for it; then GD `mollifier_facts` and GE `green_split`. GF (`smooth_positive_form`, `smooth_B_lower`) is with haikuC60.
+2. **P**: with `green_bounds_proof` discharge FC3, FC4, FC6, FD1–FD6 and `finite_lifetime_close_proof`; FD7–FD11 (`flow_volume`), FE. Please export two additional theorems without any reference to an equilibrium, needed by the main part: `live_distinct` (`survives g s t Z` ⇒ the live positions are pairwise off the singular set) and `flow_energy_const` (`survives g s t Z` ⇒ the Hamiltonian of `liveFlow g s t Z` equals that of `Z`; from FC2, FC3, FB1).

@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 11 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 13 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -8,12 +8,14 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 |---|---|---|
 | Tier 0, 1: prelude of the torus | `Infra/Torus/Prelude.lean` | PROVED (haikuC55), standard axioms |
 | Tier 0, 2: torus Green function, copy of Part C | `Infra/Torus/{Cutoff,FourierModes,Periodize,FourierCoefficients,FourierInverse,Coulomb}.lean` | PROVED (haikuC55), standard axioms; compared with Part C: only the namespace, `cell`, `lattice` and imports differ, and `exists_torus_interaction` is left out (it needs the structure `Interaction` of Part C) |
-| Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean`; GB1, GB2 in `Infra/Torus/Identity.lean` | PROVED (haikuC56), standard axioms; GB4 in `Infra/Torus/Unfold.lean` PROVED (haikuC56); GB3 in `Infra/Torus/Newton.lean` PROVED (dot W1); GB5–GB7 `Infra/Torus/Green.lean` PROVED, `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off` closed; GC: dot W1 |
+| Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean`; GB1, GB2 in `Infra/Torus/Identity.lean` | PROVED (haikuC56), standard axioms; GB4 in `Infra/Torus/Unfold.lean` PROVED (haikuC56); GB3 in `Infra/Torus/Newton.lean` PROVED (dot W1); GB5–GB7 `Infra/Torus/Green.lean` PROVED, `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off` closed; GC1–GC4 `Infra/Torus/Bounds.lean` PROVED; `green_bounds`, GD, GE: dot W1 |
 | Tier 0, 4 and GA: `geometry_facts` | `Setting/GeometryProofs.lean` | PROVED (haikuC58), `geometry_facts` closed |
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |
-| OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE in progress (haikuC60) |
-| Flow FA, FB, FC | `Infra/Flow/{Local,Lifetime,Energy,Exit}.lean` | FA, FB PROVED: `local_particle_flow`, `lifetime_facts` closed; FC PROVED up to `geometry_facts` and `green_bounds` (`fc_finite_lifetime_close_of`); FD1–FD4 PROVED (`Regularized.lean`, `RegularizedPath.lean`; Green bounds as inputs), FD5– in progress (dot P) |
+| OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE PROVED: `remainder_proxy` closed; OH `Exponential.lean` in progress (haikuC60) |
+| Flow FA, FB, FC | `Infra/Flow/{Local,Lifetime,Energy,Exit}.lean` | FA, FB PROVED: `local_particle_flow`, `lifetime_facts` closed; FC PROVED up to `geometry_facts` and `green_bounds` (`fc_finite_lifetime_close_of`); FD1–FD4 PROVED (`Regularized.lean`, `RegularizedPath.lean`; Green bounds as inputs), FD5, FD6 PROVED (`Open.lean`, `Measurable.lean`), FD7–FD11 in progress (dot P) |
 | Equilibrium EA, EF | `Setting/Equilibrium/{Gaussian,TrapExample}.lean` | haikuC59 |
-| OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | haikuC58 |
+| Equilibrium EB, EC, EE | `Setting/Equilibrium/{Potential,Regular,TorusCase}.lean` | haikuC57 |
+| Green GF | `Infra/Smooth/{Lower,TrapPositive,TorusPositive}.lean` | haikuC60 after OH |
+| OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | OF1–OF3 PROVED: `entropy_tensorisation` closed; OF4, OF5, OG in progress (haikuC58) |
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md` | proof plan being written (auditor) |

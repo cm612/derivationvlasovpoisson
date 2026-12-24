@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Infra.OneSided.Entropy
+public import ThermalChaos.Infra.OneSided.Proxy
 public import ThermalChaos.Infra.OneSided.Expectation
 public import ThermalChaos.Infra.OneSidedDefs
 public import ThermalChaos.Infra.OneSided.Martingale
@@ -59,8 +61,8 @@ theorem remainder_proxy :
       [IsProbabilityMeasure ν] (h : α → α → ℝ) (b v : ℝ),
       KernelData ν h b v → ∀ N n : ℕ, 1 ≤ N → n ≤ N → ∀ lam : ℝ, |lam| *b ≤ 1 →
       ∀ X : Fin n → α,
-        replacementProxy ν (remainder ν h N lam) X ≤ C*|lam| *b*remainder ν h N lam X := by
-  sorry
+        replacementProxy ν (remainder ν h N lam) X ≤ C*|lam| *b*remainder ν h N lam X :=
+  OneSidedProofs.remainder_proxy_proof
 
 /-- P4: entropy tensorisation proved by elementary conditional Jensen.
 Bounded positive Y with uniform positive lower bound makes every integral genuine;
@@ -71,8 +73,8 @@ theorem entropy_tensorisation {α : Type u} [MeasurableSpace α]
     (a A : ℝ) (ha : 0 < a) (hY : ∀ X, a ≤ Y X ∧ Y X ≤ A) :
     entropyFunctional (Measure.pi fun _ : Fin n => ν) Y ≤
       ∑ i, ∫ X, entropyFunctional ν (fun y => Y (Function.update X i y))
-        ∂(Measure.pi fun _ : Fin n => ν) := by
-  sorry
+        ∂(Measure.pi fun _ : Fin n => ν) :=
+  OneSidedProofs.entropy_tensorisation_proof ν n Y hYm a A ha hY
 
 /-- P4: one-sided conditional covariance bound. -/
 theorem entropy_proxy {α : Type u} [MeasurableSpace α]
