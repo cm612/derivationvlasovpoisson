@@ -170,6 +170,7 @@
 | RESTART-PROOFS ST4 | `shell_annulus_mean` | `Restart/Shell/Taylor/Annulus.lean` | PROVED (haikuC38), standard axioms |
 | Long/Groups `group_observer_bound` | GO1-GO4 | `Long/Group/Observer.lean`, `Long/Groups.lean` | PROVED (haikuC36), standard axioms; `Long/Groups.lean` has no open statement. Part D: 41 open library statements |
 | STEP-REST RP5 (corrected) | `force_secant_three`, `force_secant_three_uniform` | `Step/Rest/ForceSecant.lean` | PROVED (dot P), standard axioms |
+| STEP-REST RP6 (parts), RP7 (conditional) | weighted dwell, component force, barrier, Duhamel, `edge_force_difference_of_relative` | `Step/Rest/{ForceDifference,WeightedDwell,ComponentForce,BootstrapAlgebra,BootstrapForceBound,Barrier,Duhamel}.lean` | PROVED (dot P), standard axioms |
 | FINAL-PROOFS list A, FD2-FD4, FE3 | `gronwall_integral`, `abstract_stop_bound`, `small_N_constants`, `marginal_arith`, `kl_per_particle_arith`, `linear_core_residence_proof` | `Final/Proofs/Elementary.lean` | PROVED (dot W1), standard axioms; `linear_core_residence_proof` is the proof of the frozen `linear_core_residence` of `Setting/Law.lean`, connected at the end |
 | LONG-PROOFS AF1, AF2, AC1, AC2 | `centre_normalization`, `tentpoint_time_interior`, `velocityWeight_ratio`, `group_chi_le` (`LongData`, `ObservationLower`, `groupChi` written out) | `Long/Affine/Lower.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |

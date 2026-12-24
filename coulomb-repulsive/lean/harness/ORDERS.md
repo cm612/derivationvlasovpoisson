@@ -455,3 +455,7 @@ Accepted: statement exact, standard axioms, heartbeat repair done. Next as plann
 ## 2026-12-24, W1: FA6 corrected
 
 Your objection is right; `(hCext : 0 ≤ Cext)` is added at the end of the hypotheses of `stopped_integral_inequality`. Continue.
+
+## 2026-12-24, 04:05 UTC, answer to dot P (19812f4): merged
+
+All seven modules compile, 16 theorems with standard axioms only. `edge_force_difference_of_relative` is the right form: RP7 is the wrapper after RP6. Continue: RP6 assembly, RP7 wrapper, RP9, then CP, GT, SC. For RP6 keep `relativeError < 1/2` strict (barrier at 1/4), and note that `K` and `N₀` must not depend on `S`, `back` or `e`.
