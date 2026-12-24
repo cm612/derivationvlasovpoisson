@@ -1430,3 +1430,164 @@ and nonempty clipped grid, without waiting for LW2-4 or assuming validity.
 Build: `lake build RepulsiveChaos.Blocks.Comparison.SmallComponents`,
 10354 jobs successful. All six declarations depend transitively only on
 [propext, Classical.choice, Quot.sound]. Next LW2-10.
+### 2026-12-24 08:52 UTC — W1: LW2-2, LW2-1, LW2-16 wrappers (TEXT FOR CHIEF; not locally compiled)
+Chain.lean, PairScalar.lean, GridScalar.lean, SliceScalar.lean are kernel-checked on pinned Lean 4.37, each depends only on the three standard axioms. The last two follow from direct lean and #print axioms. All folder/module imports for the physical wrappers remain blocked behind a cold project dependency build (currently >7278/7766, continuing). At your 08:51 request, here are the complete source drafts to compile in the warm checkout. I have relinquished Steps.lean/PairFacts.lean and LW2-7,8,11,15 to haikuC54 and the earlier items to P, no edits there. Please compile these three wrappers if needed immediately; statements are exact plan statements. No sorry and no changes to frozen statements.
+
+`RepulsiveChaos/Blocks/Comparison/Geometry.lean`:
+
+```lean
+module
+public import RepulsiveChaos.Step.Geometry
+public import RepulsiveChaos.Blocks.Comparison.GridScalar
+
+@[expose] public section
+namespace RepulsiveChaos.BlockTestSplit
+open MeasureTheory Set Classical
+open scoped ENNReal
+variable {N : ℕ}
+
+lemma floorCell_diff_le_closed {d : ℝ} (hd : 0 < d) {x y : Pos} (hxy : ‖x - y‖ ≤ d) (k : Fin 3) :
+    |floorCell d x k - floorCell d y k| ≤ 1 := by
+  have hk : |x k - y k| ≤ d := by
+    have h := PiLp.norm_apply_le (x - y) k
+    rw [Real.norm_eq_abs] at h
+    simp only [PiLp.sub_apply] at h
+    linarith
+  exact lw_floor_close (x k) (y k) d hd hk
+
+lemma cubes_inter_of_closed_close {d : ℝ} (hd : 0 < d) {x y : Pos} (hxy : ‖x - y‖ ≤ d) :
+    (closedCube d (floorCell d x) ∩ closedCube d (floorCell d y)).Nonempty := by
+  refine ⟨WithLp.toLp 2 (fun k => d * ((max (floorCell d x k) (floorCell d y k) : ℤ) : ℝ)), ?_, ?_⟩
+  · intro k
+    have hk := floorCell_diff_le_closed hd hxy k
+    rw [abs_le] at hk
+    simp only [PiLp.toLp_apply]
+    have h1 : floorCell d x k ≤ max (floorCell d x k) (floorCell d y k) := le_max_left _ _
+    have h2 : max (floorCell d x k) (floorCell d y k) ≤ floorCell d x k + 1 := by
+      rcases le_total (floorCell d x k) (floorCell d y k) with h | h
+      · rw [max_eq_right h]; omega
+      · rw [max_eq_left h]; omega
+    have h1' : ((floorCell d x k : ℤ) : ℝ) ≤ ((max (floorCell d x k) (floorCell d y k) : ℤ) : ℝ) := by
+      exact_mod_cast h1
+    have h2' : ((max (floorCell d x k) (floorCell d y k) : ℤ) : ℝ) ≤ ((floorCell d x k : ℤ) : ℝ) + 1 := by
+      exact_mod_cast h2
+    have := mul_le_mul_of_nonneg_left h1' hd.le
+    have := mul_le_mul_of_nonneg_left h2' hd.le
+    constructor <;> nlinarith
+  · intro k
+    have hk := floorCell_diff_le_closed hd hxy k
+    rw [abs_le] at hk
+    simp only [PiLp.toLp_apply]
+    have h1 : floorCell d y k ≤ max (floorCell d x k) (floorCell d y k) := le_max_right _ _
+    have h2 : max (floorCell d x k) (floorCell d y k) ≤ floorCell d y k + 1 := by
+      rcases le_total (floorCell d x k) (floorCell d y k) with h | h
+      · rw [max_eq_right h]; omega
+      · rw [max_eq_left h]; omega
+    have h1' : ((floorCell d y k : ℤ) : ℝ) ≤ ((max (floorCell d x k) (floorCell d y k) : ℤ) : ℝ) := by
+      exact_mod_cast h1
+    have h2' : ((max (floorCell d x k) (floorCell d y k) : ℤ) : ℝ) ≤ ((floorCell d y k : ℤ) : ℝ) + 1 := by
+      exact_mod_cast h2
+    have := mul_le_mul_of_nonneg_left h1' hd.le
+    have := mul_le_mul_of_nonneg_left h2' hd.le
+    constructor <;> nlinarith
+
+/-- (LW2-2) Near pairs are in the same component: if `t ∈ Icc a a₂`, `0 < d`, `‖(γ t i).1 - (γ t j).1‖ ≤ d` then `sameComponent γ a a₂ d i j`.
+Route: coordinatewise `|x_k - y_k| ≤ ‖x-y‖ ≤ d`, so `floorCell d x` and `floorCell d y` differ by at most `1` in each coordinate, their closed cubes meet (`mem_closedCube_floorCell`), both are used (`touchesCube` at time `t`);
+chain `inl i – inr c – inr c' – inl j` in `stepEdge`.  [~50 lines] -/
+theorem near_same_component (γ : ℝ → Config N) (a a₂ d : ℝ) (hd : 0 < d) (t : ℝ) (ht : t ∈ Icc a a₂) (i j : Fin N)
+    (h : ‖(γ t i).1 - (γ t j).1‖ ≤ d) : sameComponent γ a a₂ d i j := by
+  let x := (γ t i).1
+  let y := (γ t j).1
+  let c := floorCell d x
+  let c' := floorCell d y
+  have hi : touchesCube γ a a₂ d i c := ⟨t,ht,mem_closedCube_floorCell hd x⟩
+  have hj : touchesCube γ a a₂ d j c' := ⟨t,ht,mem_closedCube_floorCell hd y⟩
+  have hh : stepEdge γ a a₂ d (Sum.inr c) (Sum.inr c') :=
+    ⟨⟨i,hi⟩,⟨j,hj⟩,cubes_inter_of_closed_close hd h⟩
+  exact ((Relation.ReflTransGen.single (show stepEdge γ a a₂ d (Sum.inl i) (Sum.inr c) from hi)).tail hh).tail hj
+
+end RepulsiveChaos.BlockTestSplit
+
+```
+
+`RepulsiveChaos/Blocks/Comparison/WorkDef.lean`:
+
+```lean
+module
+public import RepulsiveChaos.Blocks.Comparison.Defs
+
+@[expose] public section
+namespace RepulsiveChaos.BlockTestSplit
+open MeasureTheory Set Classical
+open scoped ENNReal
+variable {N : ℕ}
+
+/-- (LW2-1) Unfolding: `largeStepWork χ ⟨δ,σ,tuning,f,φ,Z,a,a₂⟩ = ∫_{Icc a a₂} largeSlice χ b (a,a₂) t dt` for a block with `b.initial = Z`, etc. (`integral_const_mul`; `physical s t = particleFlow δ σ t Z`).  [~10 lines] -/
+theorem largeStepWork_eq (χ : ℝ → ℝ) (b : PhysicalBlock N) (φ : ℝ → ℝ → Phase → Phase) (a a₂ : ℝ) :
+    largeStepWork χ (⟨b.δ,b.σ,b.tuning,b.f,φ,b.initial,a,a₂⟩ : PhysicalStep N) = ∫ t in Icc a a₂, largeSlice χ b (a,a₂) t := by
+  unfold largeStepWork largeSlice stepL stepComp physical
+  rw [integral_const_mul]
+
+end RepulsiveChaos.BlockTestSplit
+
+```
+
+`RepulsiveChaos/Blocks/Comparison/Arithmetic.lean`:
+
+```lean
+module
+public import RepulsiveChaos.Blocks.Comparison.Defs
+public import RepulsiveChaos.Blocks.Comparison.Scalar
+
+@[expose] public section
+namespace RepulsiveChaos.BlockTestSplit
+open MeasureTheory Set Classical
+open scoped ENNReal
+variable {N : ℕ}
+
+/-- (LW2-16) Assembly of the per-step bounds into the final bound (real arithmetic).  For the per-step bounds of LW2-7, LW2-10, LW2-11, LW2-14, namely, for a step of length `ℓ`:
+`2 Cfar k² D ℓ + Csmall L³ k (s² + sD) + Csize p Ccross L^K s² (1 + ℓ/gR) + Cg L^{K+3} (Csize p)(s² + sD + s³/W)`, plus `(Cs + Cg) Ymix` with `Ymix ≤ Y` (LW2-8 and the mixed terms of LW2-6, LW2-14), the sum over the lengths `ℓs` of the steps is at most
+`C L^{K+3} ( Y + k² D H + (H/D) k (s² + sD + s³/W) )`, using `∑ ℓ ≤ H`, `#steps ≤ ∑ℓ/(c₁c₀D) + 1 ≤ (1/(c₁c₀)+1) H/D` (`D ≤ H`, so `1 ≤ H/D`), `p ≤ k/Cstar`, `ℓ ≤ D ≤ gR` so `1 + ℓ/gR ≤ 2` (`L ≥ 1` for `N ≥ 2`), `L ≥ 1`.
+Pure bookkeeping (`List.sum_map_le`, `List.sum_map_mul_left`).  [~70 lines] -/
+theorem lw_assembly (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (Cs Cfar Csmall Ccross Cg Csize Cstar c₀ c₁ : ℝ) (K : ℕ)
+    (hpos : 0 < Cs ∧ 0 < Cfar ∧ 0 < Csmall ∧ 0 < Ccross ∧ 0 < Cg ∧ 0 < Csize ∧ 0 < Cstar ∧ 0 < c₀ ∧ c₀ ≤ 1 ∧ 0 < c₁ ∧ c₁ ≤ 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∀ (k Y Ymix : ℝ) (ℓs : List ℝ),
+      Cstar * likelihoodScale δ N ≤ k → 0 ≤ Ymix → Ymix ≤ Y →
+      (∀ x ∈ ℓs, 0 ≤ x ∧ x ≤ c₁*c₀*spacingD N) → ℓs.sum ≤ blockH N → (ℓs.length:ℝ) ≤ ℓs.sum/(c₁*c₀*spacingD N) + 1 →
+      (ℓs.map (fun ℓ => 2*(Cfar*k^2*spacingD N*ℓ) + Csmall*(logScale N)^3*k*((scatterS δ N)^2+scatterS δ N*spacingD N) +
+        Csize*likelihoodScale δ N*(Ccross*logScale N^K*(scatterS δ N)^2*(1+ℓ/groupRadius N)) +
+        Cg*logScale N^(K+3)*(Csize*likelihoodScale δ N)*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N))).sum +
+        (Cs + Cg) * Ymix ≤
+      C*logScale N^(K+3)*(Y+k^2*spacingD N*blockH N+(blockH N/spacingD N)*k*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N)) := by
+  obtain ⟨C,hC,hbound⟩ := lw_sum_scalar Cs Cfar Csmall Ccross Cg Csize Cstar c₀ c₁ hpos
+  refine ⟨C,hC,?_⟩
+  intro N hN k Y Ymix ℓs hk hYm hYY hstep hsum hcount
+  have hN0 : (0:ℝ) < N := by exact_mod_cast (show 0<N by omega)
+  have hN1 : (1:ℝ) ≤ N := by exact_mod_cast (show 1≤N by omega)
+  have hD : 0 < spacingD N := by unfold spacingD; positivity
+  have hD1 : spacingD N ≤ 1 := by
+    unfold spacingD
+    exact Real.rpow_le_one_of_one_le_of_nonpos hN1 (by norm_num)
+  have hDH : spacingD N ≤ blockH N := by
+    unfold blockH
+    calc
+      _ = (Real.sqrt (spacingD N))^2 := (Real.sq_sqrt hD.le).symm
+      _ ≤ _ := by
+        have h := Real.sqrt_le_sqrt hD1
+        norm_num at h
+        nlinarith [Real.sqrt_nonneg (spacingD N)]
+  have hL : 1 ≤ logScale N := by
+    unfold logScale
+    rw [← Real.log_exp 1]
+    apply Real.log_le_log (Real.exp_pos _)
+    have hn : (2:ℝ) ≤ N := by exact_mod_cast hN
+    linarith [Real.exp_one_lt_d9]
+  have hW : 0 < bumpW δ N := by unfold bumpW; positivity
+  have hs : 0 ≤ scatterS δ N := Real.sqrt_nonneg _
+  have hp : 0 ≤ likelihoodScale δ N := by unfold likelihoodScale; positivity
+  exact hbound (logScale N) (spacingD N) (blockH N) (bumpW δ N) (scatterS δ N)
+    (likelihoodScale δ N) k Y Ymix K ℓs hL hD hDH hW hs hp hk hYm hYY hstep hsum hcount
+
+end RepulsiveChaos.BlockTestSplit
+
+```
