@@ -293,7 +293,7 @@ The last term is the ABSOLUTE near integrand: IP3-6 bounds `∑ |centredScore|` 
 theorem slice_good_bad (a b : ℝ) (hab : a ≤ b) (g gfar gnear : ℝ → ℝ) (hsum : ∀ u ∈ Icc a b, g u = gfar u + gnear u)
     (hg : IntegrableOn g (Icc a b)) (hfar : IntegrableOn gfar (Icc a b)) (hnear : IntegrableOn gnear (Icc a b))
     (Bd : Set ℝ) (hBd : MeasurableSet Bd) (ε : ℝ) (hε : volume (Bd ∩ Icc a b) ≤ ENNReal.ofReal ε) (F Cr : ℝ) (hF : 0 ≤ F) (hCr : 0 ≤ Cr)
-    (hgood : ∀ u ∈ Icc a b, u ∉ Bd → |gfar u| ≤ F) (hcrude : ∀ u ∈ Icc a b, |gfar u| ≤ Cr) :
+    (hε0 : 0 ≤ ε) (hgood : ∀ u ∈ Icc a b, u ∉ Bd → |gfar u| ≤ F) (hcrude : ∀ u ∈ Icc a b, |gfar u| ≤ Cr) :
     |∫ u in Icc a b, g u| ≤ (b-a)*F + ε*Cr + ∫ u in Icc a b, |gnear u| := by
   sorry
 

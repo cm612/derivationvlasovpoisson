@@ -767,11 +767,13 @@ theorem deletion_robustness {N : ℕ} (X : Fin N → Fin N → ℝ) (S₀ S : Fi
       ∑ i ∈ S₀ \ S, ∑ j ∈ S₀, (|X i j| + |X j i|) := by
   sorry
 
-/-- (VT10) The repeated source `k = j` by the disjoint tuple test (`disjoint_tuple_test`, tuples `{i,j}`, `d = 2`, `n = a₀ p`; the tuple kernel `(U/ell) I ‖clip A_ij‖` depends only on `Z i, Z j`,
+/-- (VT10) Correction 2026-12-24 (auditor, accepted): the factor `p` multiplies the row cap, not the mean (`disjoint_tuple_test`: `≤ 2e m + 2 n d J`, `n ~ p`; paper: `Dσ²+R+τD/R ≪ pD` and incident sum `≪ D`);
+the constants `Cr, Kr` of the row hypothesis are INPUTS.
+The repeated source `k = j` by the disjoint tuple test (`disjoint_tuple_test`, tuples `{i,j}`, `d = 2`, `n = a₀ p`; the tuple kernel `(U/ell) I ‖clip A_ij‖` depends only on `Z i, Z j`,
 its total mean is `≤ N²∫∫` which RS6 bounds; the row cap `J` comes from VT1 and `‖clip‖ ≤ ell + 2 B D²`; weights `w = 1` on pairs of `S₀`). -/
 theorem repeated_source_sum (δ σ T pad Cdata cdata Csh a₀ ball B : ℝ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (ha₀ : 0 < a₀)
-    (hCsh : 0 < Csh) (hball : 4 ≤ ball) (hB : 0 < B) :
+    (hCsh : 0 < Csh) (hball : 4 ≤ ball) (hB : 0 < B) (Cr : ℝ) (Kr : ℕ) (hCr : 0 < Cr) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ (N : ℕ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (b : ℝ)
       (late : Bool) (sh : RestartShell), N₀ ≤ N →
       ShellSetting δ σ T pad Cdata cdata Csh N f φ b sh →
@@ -779,14 +781,14 @@ theorem repeated_source_sum (δ σ T pad Cdata cdata Csh a₀ ball B : ℝ)
       ∃ G : Set (Config N), SampleGood δ a₀ 1 (productLaw f b N) G ∧ ∀ Z ∈ G,
         ∀ S₀ : Finset (Fin N),
           (∀ i ∈ S₀, (∑ j ∈ S₀.filter (fun j => j ≠ i), shellVisit δ N late sh.r ball φ b (Z i) (Z j)) ≤
-            C*logScale N^K*(1+shellMass δ N late sh.r)) →
+            Cr*logScale N^Kr*(1+shellMass δ N late sh.r)) →
           (∑ i ∈ S₀, ∑ j ∈ S₀.filter (fun j => j ≠ i),
             (shellU δ N sh.r/shellEll δ N late sh.r)*shellVisit δ N late sh.r ball φ b (Z i) (Z j)*
               ‖clipImpulse (shellEll δ N late sh.r) (B*(spacingD N)^2)
                 (impulseAtEnd δ σ N back f φ a b (Z i) (Z j))‖) ≤
-            C*logScale N^K*(likelihoodScale δ N*(spacingD N*(lagEnd δ N late)^2+radiusR δ N+
+            C*logScale N^K*((spacingD N*(lagEnd δ N late)^2+radiusR δ N+
               avgTau δ N*spacingD N/radiusR δ N)+
-              shellU δ N sh.r/shellEll δ N late sh.r*(1+shellMass δ N late sh.r)*(shellEll δ N late sh.r+B*(spacingD N)^2)) := by
+              likelihoodScale δ N*(shellU δ N sh.r/shellEll δ N late sh.r*(1+shellMass δ N late sh.r)*(shellEll δ N late sh.r+B*(spacingD N)^2))) := by
   sorry
 
 /-- (VT11) Correction 2026-12-24 (chief): use `clipped_coefficient_uniform` (retained list common to all classes of sources), see points (A), (B) in `RestartTailSplit.lean`.
