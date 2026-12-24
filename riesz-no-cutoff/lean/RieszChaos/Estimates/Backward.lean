@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.RegBackwardData
 public import RieszChaos.Proofs.RegBackward2
 public import RieszChaos.Estimates.BackwardDefs
 public import RieszChaos.Setting.Linearised
@@ -43,8 +44,8 @@ differentiability, symmetry and separate centring, as required by
 theorem exists_regularisedBackwardData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
-    Nonempty (RegularisedBackwardData α T f χ R) := by
-  sorry
+    Nonempty (RegularisedBackwardData α T f χ R) :=
+  Proofs.exists_regularisedBackwardData_proof hα hbase hχ hR
 
 /-! ## The exact transport remainder -/
 
