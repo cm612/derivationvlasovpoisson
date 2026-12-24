@@ -146,3 +146,15 @@ equals the globally invertible, volume-preserving flow, so image
 measurability and volume follow from its inverse; injectivity
 keeps disjoint patch images disjoint. No monotonicity assumption
 on arbitrarily chosen extensions. FD11 descent is next.
+
+### P — FD11 descent checkpoint, 2026-12-24
+`Infra/Flow/Descent.lean` builds (6544 jobs); all seven new
+declarations print only propext, Classical.choice, Quot.sound.
+`fd_descent_of` establishes measurability and measure equality
+for injective projection of an arbitrary measurable lifted set.
+Partition the lifted torus into disjoint integer-shifted cells,
+translate each piece using product Haar invariance, and use
+injectivity to ensure disjoint projected images. Trap projection
+is the evident inverse of lift. Only GA cell/project clauses
+are explicit inputs. Next discharge the conditional interfaces
+with actual Green and geometry proofs and assemble flow volume.
