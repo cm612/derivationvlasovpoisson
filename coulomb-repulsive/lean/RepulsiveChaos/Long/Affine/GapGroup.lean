@@ -878,4 +878,64 @@ theorem gap_sup_integral (D Delta sigma B c : ℝ)
     _ ≤ ENNReal.ofReal ((2 * C7 + Ce) * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) :=
         ENNReal.ofReal_le_ofReal (le_trans hfin le_rfl)
 
+/-- The group label cost is nonnegative: `κ/U` plus an integral of a nonnegative integrand over the interior. -/
+theorem groupLabelCost_nonneg {n d : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d)
+    (H s : ℝ) (fam : CentreFamily n) (K : GroupKey) (b : Frame) (φ : Space (d+1) → ℝ) (hφ : ConvexLip φ)
+    (i : Fin n) (ha : StressData p a) (hH0 : 0 < H) (hIm : MeasurableSet (groupInterior p a H s fam K))
+    (hκ : 0 ≤ metricKappa p) (hU : 0 < heightUnit K.scale) :
+    0 ≤ groupLabelCost p a P H s fam K b φ i := by
+  unfold groupLabelCost
+  have h1 : 0 ≤ metricKappa p / heightUnit K.scale := div_nonneg hκ hU.le
+  have h2 : 0 ≤ ∫ t in groupInterior p a H s fam K, (metricKinetic p a P H t b φ i +
+      ∑ j, markedWeight p a H t i j * metricChord p a P H t b φ i j) :=
+    setIntegral_nonneg hIm (fun t _ => add_nonneg (metricKinetic_nn p a P H t b φ hφ i)
+      (Finset.sum_nonneg (fun j _ => mul_nonneg (markedWeight_nonneg_on ha hH0 t i j)
+        (metricChord_nn p a P H t b φ hφ i j))))
+  linarith
+
+/-- The group observation is concentrated, almost surely, in the ball of the frame centre, given the marked
+ball membership on the filtered observation times. The empty-centre case contradicts probability. -/
+theorem groupObservation_ae_ball {n d : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d)
+    (H s c : ℝ) (fam : CentreFamily n) (K : GroupKey) (b : Frame) (ha : StressData p a) (hH0 : 0 < H)
+    (hs : s ∈ Icc 0 p.T) (hprob : IsProbabilityMeasure (groupObservation p a H s c fam K))
+    (hball : ∀ τ ∈ Icc 0 (H * s), ∀ i, frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p)) :
+    ∀ᵐ z ∂(groupObservation p a H s c fam K),
+      frameZ a P H z.1 b z.2 ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) := by
+  by_cases hne : (groupCentres p a H s fam K).Nonempty
+  · obtain ⟨z0, hωeq⟩ : ∃ z0 : Fin n × ℝ,
+        groupObservation p a H s c fam K = normalizedObservation p a H s z0.2 c z0.1 :=
+      ⟨((fam.centre ((groupCentres p a H s fam K).min' hne)).anchor,
+        (fam.centre ((groupCentres p a H s fam K).min' hne)).time), by
+        unfold groupObservation
+        rw [dif_pos hne]⟩
+    rw [hωeq]
+    have hFm : MeasurableSet (observationFilter p a H s z0.2 c z0.1) :=
+      norm_meas_filter ha H s z0.2 c hH0 hs z0.1
+    have hae : ∀ᵐ y ∂(normalizedObservation p a H s z0.2 c z0.1),
+        y ∈ observationFilter p a H s z0.2 c z0.1 := by
+      have hnorm : normalizedObservation p a H s z0.2 c z0.1 =
+          ((((observations p a H s z0.2 z0.1).restrict (observationFilter p a H s z0.2 c z0.1)) univ)⁻¹) •
+          ((observations p a H s z0.2 z0.1).restrict (observationFilter p a H s z0.2 c z0.1)) := rfl
+      rw [hnorm]
+      exact Measure.ae_smul_measure (ae_restrict_mem (μ := observations p a H s z0.2 z0.1) hFm) _
+    filter_upwards [hae] with y hy
+    unfold observationFilter at hy
+    exact hball y.1 hy.1 y.2
+  · exfalso
+    have hz : groupObservation p a H s c fam K = 0 := by
+      unfold groupObservation
+      rw [dif_neg hne]
+    have h := hprob.measure_univ
+    rw [hz] at h
+    simp at h
+
+/-- Monotonicity of the cost constant in the exponent and the leading constant, for nonnegative factors. -/
+theorem cost_mono_aux (C C' A A' L U G : ℝ) (hC : C ≤ C') (hC0 : 0 ≤ C) (hA : A ≤ A') (hL : 1 ≤ L)
+    (hU : 0 ≤ U) (hG : 0 ≤ G) : C * L ^ A * U * G ≤ C' * L ^ A' * U * G := by
+  have h1 : L ^ A ≤ L ^ A' := Real.rpow_le_rpow_of_exponent_le hL hA
+  have hP : 0 ≤ L ^ A := Real.rpow_nonneg (zero_le_one.trans hL) _
+  have h2 : C * L ^ A ≤ C' * L ^ A' := mul_le_mul hC h1 hP (le_trans hC0 hC)
+  have h3 : C * L ^ A * U ≤ C' * L ^ A' * U := mul_le_mul_of_nonneg_right h2 hU
+  exact mul_le_mul_of_nonneg_right h3 hG
+
 end RepulsiveChaos
