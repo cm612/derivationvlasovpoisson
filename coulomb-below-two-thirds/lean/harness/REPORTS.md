@@ -569,3 +569,5 @@ W1: `ProbeTime.lean` proves measurable coarse-time support, fine support contain
 W1: `ProbeCondition.lean` proves conditioning on selected first endpoint offsets while fixing all other offsets, with finite products of arbitrary probability measures. Also `probe_flat_volume` identifies Euclidean product Lebesgue measure with the finite real sup-coordinate product, with inverse coordinate representation. Four lemmas kernel checked, standard axioms only.
 
 W1: `ProbeGeometry.lean` proves matching glue first/second identities and uniform configuration perturbation ≤ min(2R,2R‖X−Y‖∞) for selected first coordinates in unit balls. Four lemmas kernel checked and standard-axiom only.
+
+W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-time selected-pair map has inverse Lipschitz constant 2 in flat sup norm on the unit-offset domain, uniformly in cardinality. Kernel checked, standard axioms only. No differentiability assumption on clipping.
