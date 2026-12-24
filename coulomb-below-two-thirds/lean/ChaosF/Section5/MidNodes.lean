@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.AvgSums
 public import ChaosF.Section5.Proofs.VisitWeightMain
 public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
@@ -140,8 +141,8 @@ theorem avg_sums (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
         |pairSum Finset.univ (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
-        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
 
 /-- **The rows of the averaged kernels** (L4259-4284): absolute rows of the part below `R₁` towards a list `Dᶜ`, signed rows of the part above `R₁` on any list missing `O_L(p_+)` labels. -/
 theorem canon_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
