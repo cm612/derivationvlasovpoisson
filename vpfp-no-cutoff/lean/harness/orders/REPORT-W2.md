@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-24 — `b052fcb4` — X4 mollification infrastructure
+
+- **PROVED**, `Mollifier.lean`: the normalized compactly supported smooth unit kernel and its rescaled averages, including `mollify_convexLip` and `mollify_smooth`. The two theorems audit to `[propext, Classical.choice, Quot.sound]`.
+- **OPEN**, `smooth_hessian_approx`: next establish the uniform Hessian bound and convergence by the second-order expansion and the fixed-kernel convolution derivative formula.
+
 ## 2026-12-24 — `a41667ab` — X3 Hessian density lower bound
 
 - **PROVED**, `DensityHessian.lean`: `density_hessian_lower` has the frozen statement. Divide the slope-volume comparisons by the positive finite ball volume, apply Lebesgue differentiation, and send the determinant slack to zero. `mapMatrix_posSemidef` and `det_mapMatrix` identify the determinant and its sign. All three use only `[propext, Classical.choice, Quot.sound]`.
