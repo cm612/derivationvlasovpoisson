@@ -357,3 +357,20 @@ than assuming endpoints are already prefix marks. Symmetric
 unordered pair sums, Bkernel, Rval and Pfun relabelling are proved
 (the last takes evenness of hKernel, discharged from Green).
 Next assemble marked_pair using uniform ball bound and RowEstimate.
+
+### P — ST-0 complete, 2026-12-24 10:42 UTC
+`Stop/Shared/{MarkPair,MarkPairBound,MarkedPairAssembly,ExitMarkov}.lean`
+build (6954 jobs), all 15 new declarations checked with only
+propext, Classical.choice, Quot.sound. Exact `marked_pair` retains
+the full exponent interval [0,3/2] (indeed the ball estimate covers
+every p<3). No Hölder loss: condition on one free endpoint, or both
+if both are free, using `markLawOn_update`. The enlarged marked set
+has cardinal k+1 or k+2; permute to prefix and apply RowEstimate (1)
+at λ=σβ. The final one-coordinate integral is exactly bounded by
+C q³ using the local-ball estimate, not a weaker power.
+`exit_markov_of` is the audited blueprint proof with only
+`Measurable (stopTime ...)` as an explicit library input;
+all other dependencies use actual closed Flow proofs. Thus ST-1,
+ST-3 and ST-4 can import the shared lemmas without waiting for
+ST-2; once stopTime_facts is closed, discharge its measurability
+clause. Next ST-2 per A.
