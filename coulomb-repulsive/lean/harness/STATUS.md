@@ -196,10 +196,12 @@
 | BLOCKS RC2 | `projection_dwell_integral` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
+| BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG1, GG2 | `shellGradient_measurable`, `shellPrimitive_centred` | `Restart/Shell/Taylor/{GradMeas,Centred}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST8 | `shell_primitive_lipschitz` | `Restart/Shell/Taylor/{FlowLip,PairLip,PrimLip,PtLip,ShellLip}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |
