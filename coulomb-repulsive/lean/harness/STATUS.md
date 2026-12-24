@@ -60,3 +60,4 @@
 | X3 | `density_hessian_lower` | `Infra/Convex/DensityHessian.lean` | PROVED (dot W2), connected, standard axioms; open in `Infra/Convex`: `smooth_hessian_approx`, `determinant_integrability` |
 | D11 | `stress_line_mix`, conditional on `determinant_integrability` | `Stress/Pressure/Mix*.lean` | reduction PROVED (dot P) |
 | A06 (part) | row and pair tests, near and far force rows, exponents | `Likelihood/Outer/{RowTests,PairTest,NearForce,NearAlgebra,NearScales,NearConfidence,NearNumerical}.lean` | PROVED (dot W1), standard axioms |
+| G5 | `observation_normalization` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |

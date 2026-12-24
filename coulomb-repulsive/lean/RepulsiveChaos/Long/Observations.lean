@@ -1262,6 +1262,662 @@ noncomputable def normalizedObservation {n : ℕ} (p : StressParams) (a : Stress
   let ν := (observations p a H s t i).restrict (observationFilter p a H s t c i)
   (ν univ)⁻¹ • ν
 
+theorem norm_meas_le {g : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S) (hg : ContinuousOn g S)
+    (c : ℝ) : MeasurableSet {u | u ∈ S ∧ g u ≤ c} := by
+  have hm : Measurable (S.piecewise g (fun _ => 0)) :=
+    ContinuousOn.measurable_piecewise hg continuousOn_const hS
+  have hset : {u | u ∈ S ∧ g u ≤ c} = S ∩ {u | S.piecewise g (fun _ => 0) u ≤ c} := by
+    ext u
+    by_cases hu : u ∈ S
+    · simp [hu, Set.piecewise]
+    · simp [hu]
+  rw [hset]
+  exact hS.inter (measurableSet_le hm measurable_const)
+
+theorem norm_meas_lt {g : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S) (hg : ContinuousOn g S)
+    (c : ℝ) : MeasurableSet {u | u ∈ S ∧ c < g u} := by
+  have hm : Measurable (S.piecewise g (fun _ => 0)) :=
+    ContinuousOn.measurable_piecewise hg continuousOn_const hS
+  have hset : {u | u ∈ S ∧ c < g u} = S ∩ {u | c < S.piecewise g (fun _ => 0) u} := by
+    ext u
+    by_cases hu : u ∈ S
+    · simp [hu, Set.piecewise]
+    · simp [hu]
+  rw [hset]
+  exact hS.inter (measurableSet_lt measurable_const hm)
+
+theorem norm_meas_z {n : ℕ} (S : Set ℝ) (hS : MeasurableSet S) (i : Fin n)
+    (P : ℝ → Fin n → Prop) (hP : ∀ k, MeasurableSet {u | u ∈ S ∧ P u k}) :
+    MeasurableSet {z : ℝ × Fin n | z.1 ∈ S ∧ z.2 ≠ i ∧ P z.1 z.2} := by
+  have hset : {z : ℝ × Fin n | z.1 ∈ S ∧ z.2 ≠ i ∧ P z.1 z.2} =
+      ⋃ k : Fin n, ({u | u ∈ S ∧ P u k} ∩ (if k = i then ∅ else univ)) ×ˢ ({k} : Set (Fin n)) := by
+    ext ⟨u, k⟩
+    by_cases hk : k = i <;> simp [hk]
+  rw [hset]
+  refine MeasurableSet.iUnion fun k => ?_
+  refine MeasurableSet.prod ?_ (measurableSet_singleton k)
+  by_cases hk : k = i
+  · simp [hk]
+  · simp only [hk, if_false]
+    exact (hP k).inter MeasurableSet.univ
+
+theorem scaledW_continuousOn {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i j : Fin n) :
+    ContinuousOn (fun u => ‖scaledW a H u i j‖) (Icc 0 (H*s)) := by
+  have hmaps : MapsTo (fun u : ℝ => u / H) (Icc 0 (H*s)) (Icc 0 p.T) := by
+    intro u hu
+    refine ⟨div_nonneg hu.1 hH.le, ?_⟩
+    have h1 : u / H ≤ s := by
+      rw [div_le_iff₀ hH]
+      linarith [hu.2, mul_comm H s]
+    exact h1.trans hs.2
+  have hvi : ContinuousOn (fun u : ℝ => a.v (u/H) i) (Icc 0 (H*s)) :=
+    (ha.continuous_v i).comp (continuous_id.div_const H).continuousOn hmaps
+  have hvj : ContinuousOn (fun u : ℝ => a.v (u/H) j) (Icc 0 (H*s)) :=
+    (ha.continuous_v j).comp (continuous_id.div_const H).continuousOn hmaps
+  have hc1 : ContinuousOn (fun u : ℝ => H⁻¹ • a.v (u/H) i) (Icc 0 (H*s)) :=
+    hvi.const_smul (H⁻¹)
+  have hc2 : ContinuousOn (fun u : ℝ => H⁻¹ • a.v (u/H) j) (Icc 0 (H*s)) :=
+    hvj.const_smul (H⁻¹)
+  have hW : ContinuousOn (fun u : ℝ => scaledW a H u i j) (Icc 0 (H*s)) := by
+    unfold scaledW scaledV
+    exact hc1.sub hc2
+  exact hW.norm
+
+
+theorem norm_meas_ge {g : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S) (hg : ContinuousOn g S)
+    (c : ℝ) : MeasurableSet {u | u ∈ S ∧ c ≤ g u} := by
+  have hm : Measurable (S.piecewise g (fun _ => 0)) :=
+    ContinuousOn.measurable_piecewise hg continuousOn_const hS
+  have hset : {u | u ∈ S ∧ c ≤ g u} = S ∩ {u | c ≤ S.piecewise g (fun _ => 0) u} := by
+    ext u
+    by_cases hu : u ∈ S
+    · simp [hu, Set.piecewise]
+    · simp [hu]
+  rw [hset]
+  exact hS.inter (measurableSet_le measurable_const hm)
+
+theorem norm_meas_lt' {g : ℝ → ℝ} {S : Set ℝ} (hS : MeasurableSet S) (hg : ContinuousOn g S)
+    (c : ℝ) : MeasurableSet {u | u ∈ S ∧ g u < c} := by
+  have hm : Measurable (S.piecewise g (fun _ => 0)) :=
+    ContinuousOn.measurable_piecewise hg continuousOn_const hS
+  have hset : {u | u ∈ S ∧ g u < c} = S ∩ {u | S.piecewise g (fun _ => 0) u < c} := by
+    ext u
+    by_cases hu : u ∈ S
+    · simp [hu, Set.piecewise]
+    · simp [hu]
+  rw [hset]
+  exact hS.inter (measurableSet_lt hm measurable_const)
+
+theorem norm_meas_and {S : Set ℝ} (X Y : ℝ → Prop)
+    (hX : MeasurableSet {u | u ∈ S ∧ X u}) (hY : MeasurableSet {u | u ∈ S ∧ Y u}) :
+    MeasurableSet {u | u ∈ S ∧ (X u ∧ Y u)} := by
+  have hset : {u | u ∈ S ∧ (X u ∧ Y u)} = {u | u ∈ S ∧ X u} ∩ {u | u ∈ S ∧ Y u} := by
+    ext u
+    simp only [mem_setOf_eq, mem_inter_iff]
+    tauto
+  rw [hset]
+  exact hX.inter hY
+
+theorem norm_meas_filter {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t c : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    MeasurableSet (observationFilter p a H s t c i) := by
+  unfold observationFilter
+  refine norm_meas_z (Icc 0 (H*s)) measurableSet_Icc i
+    (fun u k => logScale p.N^2 ≤ tent t (tentHeight p a H s t i) u ∧
+      ‖scaledW a H u i k‖ ≤ 1 ∧ observationRadius p c < scaledR a H u i k) (fun k => ?_)
+  have hT : ContinuousOn (fun u => tent t (tentHeight p a H s t i) u) (Icc 0 (H*s)) :=
+    (by unfold tent; fun_prop : Continuous (fun u => tent t (tentHeight p a H s t i) u)).continuousOn
+  refine norm_meas_and _ _ (norm_meas_ge (g := fun u => tent t (tentHeight p a H s t i) u)
+    measurableSet_Icc hT _) (norm_meas_and _ _ ?_ ?_)
+  · exact norm_meas_le (g := fun u => ‖scaledW a H u i k‖) measurableSet_Icc
+      (scaledW_continuousOn ha H s hH hs i k) 1
+  · exact norm_meas_lt (g := fun u => scaledR a H u i k) measurableSet_Icc
+      (scaledR_continuousOn p a ha H s hH hs i k) _
+
+theorem norm_meas_tentSmall {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    MeasurableSet {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+      tent t (tentHeight p a H s t i) z.1 < logScale p.N^2} := by
+  refine norm_meas_z (Icc 0 (H*s)) measurableSet_Icc i
+    (fun u _ => tent t (tentHeight p a H s t i) u < logScale p.N^2) (fun k => ?_)
+  have hT : ContinuousOn (fun u => tent t (tentHeight p a H s t i) u) (Icc 0 (H*s)) :=
+    (by unfold tent; fun_prop : Continuous (fun u => tent t (tentHeight p a H s t i) u)).continuousOn
+  exact norm_meas_lt' (g := fun u => tent t (tentHeight p a H s t i) u) measurableSet_Icc hT _
+
+
+theorem norm_tent_small_mem (t h x L : ℝ) (hx : 0 < tent t h x) (hL : tent t h x < L) :
+    x ∈ Icc (t - h) (t - h + L) ∪ Icc (t + h - L) (t + h) := by
+  unfold tent at hx hL
+  have hpos : 0 < h - |x - t| := by
+    by_contra hc
+    push_neg at hc
+    have : max 0 (h - |x - t|) = 0 := max_eq_left hc
+    linarith
+  rw [max_eq_right hpos.le] at hL
+  have hab : |x - t| < h := by linarith
+  have hab2 : h - L < |x - t| := by linarith
+  rcases le_total 0 (x - t) with h0 | h0
+  · rw [abs_of_nonneg h0] at hab hab2
+    right
+    constructor <;> linarith
+  · rw [abs_of_nonpos h0] at hab hab2
+    left
+    constructor <;> linarith
+
+theorem norm_tentSmall_bound {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+      tent t (tentHeight p a H s t i) z.1 < logScale p.N^2} ≤
+    ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2 * (2 * logScale p.N^2)) := by
+  have hAm := norm_meas_tentSmall ha H s t hH hs i
+  have hLq0 : 0 ≤ logScale p.N^2 := sq_nonneg _
+  have hcoef : 0 ≤ ell p H / tentEta p := div_nonneg (ell_pos ha H hH).le (tentEta_pos ha).le
+  have hIm : MeasurableSet (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+      ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i)) :=
+    measurableSet_Icc.union measurableSet_Icc
+  have hvol : volume (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+      ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i))
+      ≤ ENNReal.ofReal (2 * logScale p.N^2) := by
+    refine (measure_union_le _ _).trans ?_
+    rw [Real.volume_Icc, Real.volume_Icc]
+    have e1 : (t - tentHeight p a H s t i + logScale p.N^2) - (t - tentHeight p a H s t i)
+        = logScale p.N^2 := by ring
+    have e2 : (t + tentHeight p a H s t i) - (t + tentHeight p a H s t i - logScale p.N^2)
+        = logScale p.N^2 := by ring
+    rw [e1, e2, ← ENNReal.ofReal_add hLq0 hLq0]
+    apply le_of_eq
+    congr 1
+    ring
+  have hmeasF : Measurable (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) := by
+    apply Measurable.ennreal_ofReal
+    apply measurable_from_prod_countable_left
+    intro k
+    exact observationDensity_section_measurable p a ha H s t hH hs i k
+  have hmeasInd := hmeasF.indicator hAm
+  have hX0 : 0 ≤ ell p H / tentEta p * n * logScale p.N^2 := by positivity
+  have key : ∀ x : ℝ, ∑ k : Fin n,
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator
+        (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k)
+      ≤ (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+          ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i)).indicator
+          (fun _ => ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2)) x := by
+    intro x
+    by_cases hx : x ∈ (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+          ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i))
+    · rw [indicator_of_mem hx]
+      by_cases hAx : x ∈ Icc 0 (H*s) ∧ tent t (tentHeight p a H s t i) x < logScale p.N^2
+      · calc ∑ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+                tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator
+                  (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k)
+            ≤ ∑ k : Fin n, ENNReal.ofReal (observationDensity p a H s t i (x, k)) := by
+              apply Finset.sum_le_sum
+              intro k _
+              by_cases hk : (x, k) ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+                  tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}
+              · rw [indicator_of_mem hk]
+              · rw [indicator_of_notMem hk]
+                exact zero_le
+          _ = ENNReal.ofReal (ell p H / tentEta p *
+                (tent t (tentHeight p a H s t i) x * prefixLocalM a H s x i)) := by
+              rw [← dens_sum_eq p a H s t i x]
+              exact (ENNReal.ofReal_sum_of_nonneg
+                (fun k _ => observationDensity_nonneg p a ha H s t i hH (x, k))).symm
+          _ ≤ ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2) := by
+              apply ENNReal.ofReal_le_ofReal
+              have hp := mul_le_mul hAx.2.le (prefixLocalM_le a H s x i)
+                (prefixLocalM_nonneg a H s x i) hLq0
+              have hc := mul_le_mul_of_nonneg_left hp hcoef
+              nlinarith [hc]
+      · have hzero : ∀ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+            tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator
+              (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k) = 0 := by
+          intro k
+          rw [indicator_of_notMem]
+          intro hk
+          exact hAx ⟨hk.1, hk.2.2⟩
+        calc _ = 0 := Finset.sum_eq_zero (fun k _ => hzero k)
+          _ ≤ _ := zero_le
+    · have hz : ∀ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator
+            (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k) = 0 := by
+        intro k
+        by_cases hk : (x, k) ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+            tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}
+        · rw [indicator_of_mem hk]
+          have htent0 : tent t (tentHeight p a H s t i) x = 0 := by
+            obtain ⟨-, -, hlt⟩ := hk
+            by_contra hne
+            have hpos : 0 < tent t (tentHeight p a H s t i) x :=
+              lt_of_le_of_ne (le_max_left _ _) (Ne.symm hne)
+            exact hx (norm_tent_small_mem t _ x _ hpos hlt)
+          simp [observationDensity, htent0]
+        · rw [indicator_of_notMem hk]
+      rw [indicator_of_notMem hx]
+      calc _ = 0 := Finset.sum_eq_zero (fun k _ => hz k)
+        _ ≤ _ := zero_le
+  unfold observations observationBase
+  rw [withDensity_apply _ hAm, ← lintegral_indicator hAm, lintegral_prod _ hmeasInd.aemeasurable]
+  simp only [lintegral_count, tsum_fintype]
+  calc _ ≤ ∫⁻ x, (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+          ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i)).indicator
+          (fun _ => ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2)) x :=
+        lintegral_mono key
+    _ = ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2) * volume
+          (Icc (t - tentHeight p a H s t i) (t - tentHeight p a H s t i + logScale p.N^2)
+          ∪ Icc (t + tentHeight p a H s t i - logScale p.N^2) (t + tentHeight p a H s t i)) :=
+        lintegral_indicator_const hIm _
+    _ ≤ ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2) * ENNReal.ofReal (2 * logScale p.N^2) :=
+        by gcongr
+    _ = ENNReal.ofReal (ell p H / tentEta p * n * logScale p.N^2 * (2 * logScale p.N^2)) := by
+        rw [← ENNReal.ofReal_mul hX0]
+
+
+theorem norm_meas_B {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    MeasurableSet {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧ 1 < ‖scaledW a H z.1 i z.2‖} := by
+  refine norm_meas_z (Icc 0 (H*s)) measurableSet_Icc i
+    (fun u k => 1 < ‖scaledW a H u i k‖) (fun k => ?_)
+  exact norm_meas_lt (g := fun u => ‖scaledW a H u i k‖) measurableSet_Icc
+    (scaledW_continuousOn ha H s hH hs i k) 1
+
+theorem norm_fast_pt {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) (U : ℝ) (E : Set ℝ)
+    (hh0 : 0 ≤ tentHeight p a H s t i) (hhU : tentHeight p a H s t i < 2*U)
+    (hsupp : ∀ x, 0 < tent t (tentHeight p a H s t i) x → x ∈ E) (hEI : E ⊆ Icc 0 (H*s)) (x : ℝ) :
+    ∑ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖}.indicator
+          (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k)
+      ≤ E.indicator (fun x => ENNReal.ofReal (ell p H / tentEta p * (2*U) * fastObsM a H x i)) x := by
+  have hcoef : 0 ≤ ell p H / tentEta p := div_nonneg (ell_pos ha H hH).le (tentEta_pos ha).le
+  have htent_nn : 0 ≤ tent t (tentHeight p a H s t i) x := le_max_left _ _
+  have htent_le : tent t (tentHeight p a H s t i) x ≤ 2*U := by
+    unfold tent
+    have h1 : tentHeight p a H s t i - |x - t| ≤ tentHeight p a H s t i := by
+      linarith [abs_nonneg (x - t)]
+    have h2 : max 0 (tentHeight p a H s t i - |x-t|) ≤ tentHeight p a H s t i := max_le hh0 h1
+    linarith
+  have hfast_nn : 0 ≤ fastObsM a H x i := by
+    unfold fastObsM
+    exact Finset.sum_nonneg (fun l _ => Real.rpow_nonneg (by linarith [scaledR_nonneg a H x i l]) _)
+  by_cases hxI : x ∈ Icc 0 (H*s)
+  · have hterm : ∀ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖}.indicator
+          (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k)
+        = ENNReal.ofReal (if k ≠ i ∧ 1 < ‖scaledW a H x i k‖ then
+            ell p H / tentEta p * tent t (tentHeight p a H s t i) x *
+              (1 + scaledR a H x i k)^(-3:ℝ) else 0) := by
+      intro k
+      by_cases hk : k ≠ i ∧ 1 < ‖scaledW a H x i k‖
+      · rw [if_pos hk, indicator_of_mem (show (x, k) ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+            1 < ‖scaledW a H z.1 i z.2‖} from ⟨hxI, hk.1, hk.2⟩)]
+        simp [observationDensity, hxI, hk.1]
+      · rw [if_neg hk, indicator_of_notMem (by rintro ⟨-, h1, h2⟩; exact hk ⟨h1, h2⟩),
+          ENNReal.ofReal_zero]
+    have hnn : ∀ k : Fin n, 0 ≤ (if k ≠ i ∧ 1 < ‖scaledW a H x i k‖ then
+            ell p H / tentEta p * tent t (tentHeight p a H s t i) x *
+              (1 + scaledR a H x i k)^(-3:ℝ) else 0) := by
+      intro k
+      split_ifs
+      · exact mul_nonneg (mul_nonneg hcoef htent_nn)
+          (Real.rpow_nonneg (by linarith [scaledR_nonneg a H x i k]) _)
+      · exact le_rfl
+    have hsum : ∑ k : Fin n, (if k ≠ i ∧ 1 < ‖scaledW a H x i k‖ then
+            ell p H / tentEta p * tent t (tentHeight p a H s t i) x *
+              (1 + scaledR a H x i k)^(-3:ℝ) else 0)
+        = ell p H / tentEta p * tent t (tentHeight p a H s t i) x * fastObsM a H x i := by
+      unfold fastObsM
+      rw [Finset.mul_sum, Finset.sum_filter]
+    rw [Finset.sum_congr rfl (fun k _ => hterm k), ← ENNReal.ofReal_sum_of_nonneg (fun k _ => hnn k),
+      hsum]
+    by_cases hxE : x ∈ E
+    · rw [indicator_of_mem hxE]
+      apply ENNReal.ofReal_le_ofReal
+      have h1 : tent t (tentHeight p a H s t i) x * fastObsM a H x i ≤ 2*U * fastObsM a H x i :=
+        mul_le_mul_of_nonneg_right htent_le hfast_nn
+      have h2 := mul_le_mul_of_nonneg_left h1 hcoef
+      calc _ = ell p H / tentEta p * (tent t (tentHeight p a H s t i) x * fastObsM a H x i) := by ring
+        _ ≤ ell p H / tentEta p * (2*U * fastObsM a H x i) := h2
+        _ = _ := by ring
+    · rw [indicator_of_notMem hxE]
+      have htent0 : tent t (tentHeight p a H s t i) x = 0 := by
+        by_contra hne
+        exact hxE (hsupp x (lt_of_le_of_ne htent_nn (Ne.symm hne)))
+      rw [htent0]
+      simp
+  · have hz : ∀ k : Fin n, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖}.indicator
+          (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) (x, k) = 0 := by
+      intro k
+      rw [indicator_of_notMem (by rintro ⟨h1, -⟩; exact hxI h1)]
+    calc _ = 0 := Finset.sum_eq_zero (fun k _ => hz k)
+      _ ≤ _ := zero_le
+
+
+theorem norm_fast_bound {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) (U : ℝ) (E : Set ℝ)
+    (hE : MeasurableSet E)
+    (hh0 : 0 ≤ tentHeight p a H s t i) (hhU : tentHeight p a H s t i < 2*U)
+    (hsupp : ∀ x, 0 < tent t (tentHeight p a H s t i) x → x ∈ E) (hEI : E ⊆ Icc 0 (H*s))
+    (hint : IntegrableOn (fun u => fastObsM a H u i) E) :
+    observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+      1 < ‖scaledW a H z.1 i z.2‖} ≤
+    ENNReal.ofReal (ell p H / tentEta p * (2*U) * ∫ u in E, fastObsM a H u i) := by
+  have hmeasB := norm_meas_B ha H s hH hs i
+  have hmeasF : Measurable (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) := by
+    apply Measurable.ennreal_ofReal
+    apply measurable_from_prod_countable_left
+    intro k
+    exact observationDensity_section_measurable p a ha H s t hH hs i k
+  have hmeasInd := hmeasF.indicator hmeasB
+  have hcoef : 0 ≤ ell p H / tentEta p * (2*U) := by
+    apply mul_nonneg (div_nonneg (ell_pos ha H hH).le (tentEta_pos ha).le)
+    linarith
+  have hfast_nn : ∀ x, 0 ≤ fastObsM a H x i := fun x => by
+    unfold fastObsM
+    exact Finset.sum_nonneg (fun l _ => Real.rpow_nonneg (by linarith [scaledR_nonneg a H x i l]) _)
+  unfold observations observationBase
+  rw [withDensity_apply _ hmeasB, ← lintegral_indicator hmeasB,
+    lintegral_prod _ hmeasInd.aemeasurable]
+  simp only [lintegral_count, tsum_fintype]
+  calc _ ≤ ∫⁻ x, E.indicator (fun x => ENNReal.ofReal (ell p H / tentEta p * (2*U) *
+          fastObsM a H x i)) x :=
+        lintegral_mono (fun x => norm_fast_pt ha H s t hH hs i U E hh0 hhU hsupp hEI x)
+    _ = ∫⁻ x in E, ENNReal.ofReal (ell p H / tentEta p * (2*U) * fastObsM a H x i) :=
+        lintegral_indicator hE _
+    _ = ENNReal.ofReal (∫ x in E, ell p H / tentEta p * (2*U) * fastObsM a H x i) :=
+        (ofReal_integral_eq_lintegral_ofReal (hint.const_mul _)
+          (ae_of_all _ (fun x => mul_nonneg hcoef (hfast_nn x)))).symm
+    _ = ENNReal.ofReal (ell p H / tentEta p * (2*U) * ∫ u in E, fastObsM a H u i) := by
+        rw [integral_const_mul]
+
+
+theorem norm_fast_integrable {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) (E : Set ℝ)
+    (hE : MeasurableSet E) (hEI : E ⊆ Icc 0 (H*s)) :
+    IntegrableOn (fun u => fastObsM a H u i) E := by
+  set term : Fin n → ℝ → ℝ := fun l u =>
+    if (l ≠ i ∧ 1 < ‖scaledW a H u i l‖) then (1 + scaledR a H u i l)^(-3:ℝ) else 0 with hterm
+  have hfun : (fun u => fastObsM a H u i) = fun u => ∑ l, term l u := by
+    funext u
+    unfold fastObsM
+    rw [Finset.sum_filter]
+  have hterm_aesm : ∀ l : Fin n, AEStronglyMeasurable (term l) (volume.restrict (Icc 0 (H*s))) := by
+    intro l
+    by_cases hl : l ≠ i
+    · have hS : MeasurableSet {u : ℝ | u ∈ Icc 0 (H*s) ∧ 1 < ‖scaledW a H u i l‖} :=
+        norm_meas_lt (g := fun u => ‖scaledW a H u i l‖) measurableSet_Icc
+          (scaledW_continuousOn ha H s hH hs i l) 1
+      have hg : ContinuousOn (fun u => (1 + scaledR a H u i l)^(-3:ℝ)) (Icc 0 (H*s)) := by
+        have hc1 : ContinuousOn (fun u => 1 + scaledR a H u i l) (Icc 0 (H*s)) :=
+          continuousOn_const.add (scaledR_continuousOn p a ha H s hH hs i l)
+        exact hc1.rpow_const (fun u _ => Or.inl (ne_of_gt (by
+          linarith [scaledR_nonneg a H u i l])))
+      have hg' : AEStronglyMeasurable (fun u => (1 + scaledR a H u i l)^(-3:ℝ))
+          (volume.restrict (Icc 0 (H*s))) := hg.aestronglyMeasurable measurableSet_Icc
+      have hind := hg'.indicator hS
+      refine hind.congr ?_
+      filter_upwards [ae_restrict_mem measurableSet_Icc] with u hu
+      by_cases h1 : 1 < ‖scaledW a H u i l‖
+      · have hmem : u ∈ {u : ℝ | u ∈ Icc 0 (H*s) ∧ 1 < ‖scaledW a H u i l‖} := ⟨hu, h1⟩
+        rw [indicator_of_mem hmem, hterm]
+        simp only [hl, h1, ne_eq, not_false_eq_true, true_and, if_true]
+      · have hnmem : u ∉ {u : ℝ | u ∈ Icc 0 (H*s) ∧ 1 < ‖scaledW a H u i l‖} :=
+          fun hm => h1 hm.2
+        rw [indicator_of_notMem hnmem, hterm]
+        simp only [hl, h1, ne_eq, not_false_eq_true, true_and, if_false]
+    · have hz : term l = fun _ => 0 := by
+        funext u
+        simp [hterm, hl]
+      rw [hz]
+      exact aestronglyMeasurable_const
+  have hsum_aesm : AEStronglyMeasurable (fun u => ∑ l, term l u) (volume.restrict (Icc 0 (H*s))) := by
+    have h := Finset.aestronglyMeasurable_sum (Finset.univ : Finset (Fin n)) (fun l _ => hterm_aesm l)
+    convert h using 1
+    funext u
+    simp [Finset.sum_apply]
+  have hfin : volume E ≠ ⊤ := (measure_mono hEI |>.trans_lt measure_Icc_lt_top).ne
+  have hbd : ∀ u, ∑ l, term l u ≤ (n:ℝ) := by
+    intro u
+    have h1 : ∀ l, term l u ≤ 1 := by
+      intro l
+      simp only [hterm]
+      split_ifs with hc
+      · exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith [scaledR_nonneg a H u i l])
+          (by norm_num)
+      · norm_num
+    calc ∑ l, term l u ≤ ∑ _l : Fin n, (1:ℝ) := Finset.sum_le_sum (fun l _ => h1 l)
+      _ = (n:ℝ) := by simp
+  have hnn : ∀ u, 0 ≤ ∑ l, term l u := by
+    intro u
+    apply Finset.sum_nonneg
+    intro l _
+    simp only [hterm]
+    split_ifs
+    · exact Real.rpow_nonneg (by linarith [scaledR_nonneg a H u i l]) _
+    · exact le_rfl
+  rw [hfun]
+  refine Integrable.mono' (integrableOn_const hfin (C := (n:ℝ))) ?_ ?_
+  · exact (hsum_aesm.mono_measure (Measure.restrict_mono hEI le_rfl))
+  · filter_upwards [ae_restrict_mem hE] with u _
+    rw [Real.norm_of_nonneg (hnn u)]
+    exact hbd u
+
+
+theorem norm_meas_C {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) (rad : ℝ) :
+    MeasurableSet {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧ scaledR a H z.1 i z.2 ≤ rad} := by
+  refine norm_meas_z (Icc 0 (H*s)) measurableSet_Icc i
+    (fun u k => scaledR a H u i k ≤ rad) (fun k => ?_)
+  exact norm_meas_le (g := fun u => scaledR a H u i k) measurableSet_Icc
+    (scaledR_continuousOn p a ha H s hH hs i k) rad
+
+theorem norm_height_lt (h : ℝ) (hh : 0 ≤ h) : h < 2 * heightUnit (heightIndex h) := by
+  rcases eq_or_lt_of_le hh with h0 | hpos
+  · have hU : 0 < heightUnit (heightIndex h) := by unfold heightUnit; positivity
+    linarith
+  · have h1 := Int.lt_floor_add_one (Real.log h / Real.log 2)
+    have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+    unfold heightIndex at *
+    rw [div_lt_iff₀ hl2] at h1
+    have hlt : Real.log h < ((Int.floor (Real.log h / Real.log 2) : ℝ) + 1) * Real.log 2 := by
+      linarith
+    have hpow : h < (2:ℝ)^(Int.floor (Real.log h / Real.log 2) + 1) := by
+      rw [← Real.log_lt_log_iff hpos (zpow_pos two_pos _), Real.log_zpow]
+      push_cast
+      linarith
+    unfold heightUnit
+    rw [zpow_add_one₀ two_ne_zero] at hpow
+    linarith
+
+theorem norm_cell_bounds (U t : ℝ) (hU : 0 < U) :
+    ((longCellIndex U t : ℤ) : ℝ) * cellLength U ≤ t ∧
+      t < (((longCellIndex U t : ℤ) : ℝ) + 1) * cellLength U := by
+  have hL : 0 < cellLength U := by
+    unfold cellLength longTheta
+    positivity
+  unfold longCellIndex
+  have h1 := Int.floor_le (t / cellLength U)
+  have h2 := Int.lt_floor_add_one (t / cellLength U)
+  exact ⟨(le_div_iff₀ hL).1 h1, (div_lt_iff₀ hL).1 h2⟩
+
+
+theorem norm_decomp {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t c : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    observations p a H s t i univ ≤
+      observations p a H s t i (observationFilter p a H s t c i) +
+      observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        tent t (tentHeight p a H s t i) z.1 < logScale p.N^2} +
+      observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖} +
+      observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        scaledR a H z.1 i z.2 ≤ observationRadius p c} := by
+  have hint : ∀ S : Set (ℝ × Fin n), MeasurableSet S →
+      observations p a H s t i S = ∫⁻ z, S.indicator
+        (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) z ∂(observationBase n) := by
+    intro S hS
+    unfold observations
+    rw [withDensity_apply _ hS, lintegral_indicator hS]
+  have hmeasF : Measurable (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) := by
+    apply Measurable.ennreal_ofReal
+    apply measurable_from_prod_countable_left
+    intro k
+    exact observationDensity_section_measurable p a ha H s t hH hs i k
+  have hFm := norm_meas_filter ha H s t c hH hs i
+  have hAm := norm_meas_tentSmall ha H s t hH hs i
+  have hBm := norm_meas_B ha H s hH hs i
+  have hCm := norm_meas_C ha H s hH hs i (observationRadius p c)
+  rw [hint univ MeasurableSet.univ, hint _ hFm, hint _ hAm, hint _ hBm, hint _ hCm,
+    Set.indicator_univ]
+  set f := (fun z : ℝ × Fin n => ENNReal.ofReal (observationDensity p a H s t i z)) with hf
+  have hpt : ∀ z : ℝ × Fin n, f z ≤
+      (observationFilter p a H s t c i).indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖}.indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        scaledR a H z.1 i z.2 ≤ observationRadius p c}.indicator f z := by
+    intro z
+    by_cases hz : z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i
+    · by_cases hA' : tent t (tentHeight p a H s t i) z.1 < logScale p.N^2
+      · have hzA : z ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+            tent t (tentHeight p a H s t i) z.1 < logScale p.N^2} := ⟨hz.1, hz.2, hA'⟩
+        rw [indicator_of_mem hzA]
+        exact le_trans (le_add_left le_rfl) (le_trans le_self_add le_self_add)
+      · by_cases hB' : 1 < ‖scaledW a H z.1 i z.2‖
+        · have hzB : z ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+              1 < ‖scaledW a H z.1 i z.2‖} := ⟨hz.1, hz.2, hB'⟩
+          rw [indicator_of_mem hzB]
+          exact le_trans (le_add_left le_rfl) le_self_add
+        · by_cases hC' : scaledR a H z.1 i z.2 ≤ observationRadius p c
+          · have hzC : z ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+                scaledR a H z.1 i z.2 ≤ observationRadius p c} := ⟨hz.1, hz.2, hC'⟩
+            rw [indicator_of_mem hzC]
+            exact le_add_left le_rfl
+          · have hzF : z ∈ observationFilter p a H s t c i := by
+              refine ⟨hz.1, hz.2, ?_, ?_, ?_⟩
+              · exact not_lt.1 hA'
+              · exact not_lt.1 hB'
+              · exact not_le.1 hC'
+            rw [indicator_of_mem hzF]
+            exact le_trans le_self_add (le_trans le_self_add le_self_add)
+    · have hf0 : f z = 0 := by
+        simp only [hf, observationDensity, if_neg hz, ENNReal.ofReal_zero]
+      rw [hf0]
+      exact zero_le
+  have m1 : Measurable (fun z : ℝ × Fin n => (observationFilter p a H s t c i).indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        1 < ‖scaledW a H z.1 i z.2‖}.indicator f z) :=
+    ((hmeasF.indicator hFm).add (hmeasF.indicator hAm)).add (hmeasF.indicator hBm)
+  have m2 : Measurable (fun z : ℝ × Fin n => (observationFilter p a H s t c i).indicator f z +
+      {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+        tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator f z) :=
+    (hmeasF.indicator hFm).add (hmeasF.indicator hAm)
+  calc ∫⁻ z, f z ∂(observationBase n)
+      ≤ ∫⁻ z, ((observationFilter p a H s t c i).indicator f z +
+        {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator f z +
+        {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          1 < ‖scaledW a H z.1 i z.2‖}.indicator f z +
+        {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          scaledR a H z.1 i z.2 ≤ observationRadius p c}.indicator f z) ∂(observationBase n) :=
+        lintegral_mono hpt
+    _ = ∫⁻ z, (observationFilter p a H s t c i).indicator f z + {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          tent t (tentHeight p a H s t i) z.1 < logScale p.N^2}.indicator f z + {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          1 < ‖scaledW a H z.1 i z.2‖}.indicator f z ∂(observationBase n) +
+        ∫⁻ z, {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+          scaledR a H z.1 i z.2 ≤ observationRadius p c}.indicator f z ∂(observationBase n) :=
+        lintegral_add_left m1 _
+    _ = _ := by
+        rw [lintegral_add_left m2, lintegral_add_left (hmeasF.indicator hFm)]
+
+theorem norm_N0 (Δ κ : ℝ) (hΔ : 0 < Δ) (hκ : 0 < κ) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      2 * ((N:ℝ)^Δ)⁻¹ * (Real.log (2*N))^(12:ℝ) ≤ κ := by
+  set ε : ℝ := κ / (2 * 2^Δ) with hε
+  have hε0 : 0 < ε := by rw [hε]; positivity
+  have hlit := (isLittleO_log_rpow_rpow_atTop (12:ℝ) hΔ).def hε0
+  obtain ⟨X, hX⟩ := Filter.eventually_atTop.1 hlit
+  refine ⟨⌈X⌉₊ + 1, fun N hN => ?_⟩
+  have hN1 : (1:ℝ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
+  have hNX : X ≤ 2 * (N:ℝ) := by
+    have h1 : X ≤ (N:ℝ) := (Nat.le_ceil X).trans (by exact_mod_cast (by omega : ⌈X⌉₊ ≤ N))
+    linarith
+  have hbd := hX (2 * (N:ℝ)) hNX
+  have h2N : (1:ℝ) ≤ 2 * N := by linarith
+  have hL0 : 0 ≤ Real.log (2*N) := Real.log_nonneg h2N
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg hL0 _),
+    Real.norm_of_nonneg (Real.rpow_nonneg (by linarith) _)] at hbd
+  have hN0 : (0:ℝ) < (N:ℝ)^Δ := Real.rpow_pos_of_pos (by linarith) Δ
+  have hmul : (2*(N:ℝ))^Δ = 2^Δ * (N:ℝ)^Δ := Real.mul_rpow (by norm_num) (by linarith)
+  have h2Δ : (0:ℝ) < 2^Δ := Real.rpow_pos_of_pos (by norm_num) Δ
+  calc 2 * ((N:ℝ)^Δ)⁻¹ * (Real.log (2*N))^(12:ℝ)
+      ≤ 2 * ((N:ℝ)^Δ)⁻¹ * (ε * (2*(N:ℝ))^Δ) :=
+        mul_le_mul_of_nonneg_left hbd (by positivity)
+    _ = 2 * ε * 2^Δ := by rw [hmul]; field_simp
+    _ = κ := by rw [hε]; field_simp
+
+
+theorem norm_supp (t h U : ℝ) (hU : 0 < U) (hh0 : 0 ≤ h) (hhU : h < 2*U) (x : ℝ)
+    (hx : 0 < tent t h x) : x ∈ longCellExtended U (longCellIndex U t) := by
+  obtain ⟨hc1, hc2⟩ := norm_cell_bounds U t hU
+  unfold tent at hx
+  have hpos : 0 < h - |x - t| := by
+    by_contra hc
+    push_neg at hc
+    have : max 0 (h - |x - t|) = 0 := max_eq_left hc
+    linarith
+  have habs : |x - t| < h := by linarith
+  obtain ⟨hl, hr⟩ := abs_lt.1 habs
+  unfold longCellExtended
+  constructor
+  · linarith
+  · linarith
+
+theorem norm_tent_budget {n : ℕ} (p : StressParams) (H : ℝ) (hH1 : 1 ≤ H) (hlam : 0 < p.lam)
+    (hk : n ≤ p.k) (hkl : (p.k:ℝ) * p.lam ≤ (p.N:ℝ)^(-p.delta)) (hN : 1 ≤ p.N)
+    (hbig : 2 * ((p.N:ℝ)^p.delta)⁻¹ * (logScale p.N)^(12:ℝ) ≤ obsKappa) :
+    ell p H / tentEta p * n * logScale p.N^2 * (2 * logScale p.N^2) ≤ obsKappa := by
+  have hN' : (1:ℝ) ≤ (p.N:ℝ) := by exact_mod_cast hN
+  have hL0 : 0 < logScale p.N := by
+    unfold logScale
+    apply Real.log_pos
+    linarith
+  have hη : tentEta p = (logScale p.N ^ (8:ℝ))⁻¹ := by
+    unfold tentEta
+    rw [Real.rpow_neg hL0.le]
+  have hell0 : 0 ≤ ell p H := div_nonneg hlam.le (by positivity)
+  have hH2 : 1 ≤ H^2 := by nlinarith
+  have hellle : ell p H ≤ p.lam := by
+    unfold ell
+    exact div_le_self hlam.le hH2
+  have hkn : (n:ℝ) ≤ p.k := by exact_mod_cast hk
+  have hk0 : (0:ℝ) ≤ p.k := by positivity
+  have hnell : (n:ℝ) * ell p H ≤ ((p.N:ℝ)^p.delta)⁻¹ := by
+    calc (n:ℝ) * ell p H ≤ (p.k:ℝ) * ell p H := mul_le_mul_of_nonneg_right hkn hell0
+      _ ≤ (p.k:ℝ) * p.lam := mul_le_mul_of_nonneg_left hellle hk0
+      _ ≤ (p.N:ℝ)^(-p.delta) := hkl
+      _ = ((p.N:ℝ)^p.delta)⁻¹ := Real.rpow_neg (by linarith) _
+  have hL8 : logScale p.N ^ (8:ℝ) = logScale p.N ^ 8 := by
+    rw [show (8:ℝ) = ((8:ℕ):ℝ) by norm_num, Real.rpow_natCast]
+  have hL12 : logScale p.N ^ (12:ℝ) = logScale p.N ^ 12 := by
+    rw [show (12:ℝ) = ((12:ℕ):ℝ) by norm_num, Real.rpow_natCast]
+  rw [hη, div_inv_eq_mul, hL8]
+  have key : ell p H * logScale p.N^8 * (n:ℝ) * logScale p.N^2 * (2*logScale p.N^2)
+      = 2 * ((n:ℝ) * ell p H) * logScale p.N^(12:ℝ) := by
+    rw [hL12]
+    ring
+  rw [key]
+  calc 2 * ((n:ℝ) * ell p H) * logScale p.N^(12:ℝ)
+      ≤ 2 * ((p.N:ℝ)^p.delta)⁻¹ * logScale p.N^(12:ℝ) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnell (by norm_num))
+          (Real.rpow_nonneg hL0.le _)
+    _ ≤ obsKappa := hbig
+
 /-- G6: normalization genuinely positive, by G3,G4,G5. -/
 theorem observation_normalization (D Delta sigma B c : ℝ)
     (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2)
@@ -1277,6 +1933,91 @@ theorem observation_normalization (D Delta sigma B c : ℝ)
       ENNReal.ofReal (5*obsKappa) ≤ observations p a H s t i (observationFilter p a H s t c i) ∧
       IsProbabilityMeasure (normalizedObservation p a H s t c i) ∧
       normalizedObservation p a H s t c i (observationFilter p a H s t c i)ᶜ=0 := by
-  sorry
+  have hκ : 0 < obsKappa := by unfold obsKappa longTheta; norm_num
+  obtain ⟨N₀, hN₀⟩ := norm_N0 Delta obsKappa hDelta hκ
+  refine ⟨N₀ + 1, ?_⟩
+  intro n p a hfix hN ha H s rho hH hs hrho i j e hij he hl hclean t ht hC
+  have hHs := hH
+  obtain ⟨j0, -, hH1, -⟩ := hH
+  have hH0 : 0 < H := by linarith
+  obtain ⟨-, hdel, -, -⟩ := hfix
+  have hV := ha.valid
+  unfold StressParams.Valid at hV
+  obtain ⟨-, -, -, -, -, -, -, hlam0, -, -, hkl⟩ := hV
+  have hN1 : 1 ≤ p.N := by omega
+  have hbig : 2 * ((p.N:ℝ)^p.delta)⁻¹ * (logScale p.N)^(12:ℝ) ≤ obsKappa := by
+    rw [hdel]
+    exact hN₀ p.N (by omega)
+  have hAk := le_trans (norm_tentSmall_bound ha H s t hH0 hs i)
+    (ENNReal.ofReal_le_ofReal (norm_tent_budget p H hH1 hlam0 ha.count hkl hN1 hbig))
+  have hh0 : 0 ≤ tentHeight p a H s t i :=
+    le_trans (Real.sqrt_nonneg _) ((tent_height_facts p a ha H s hHs hs i).2 t).1
+  have hcl := hclean.2 t ht
+  obtain ⟨hEI, -, hfast⟩ := hcl
+  have hU : 0 < heightUnit (heightIndex (tentHeight p a H s t i)) := by
+    unfold heightUnit; positivity
+  have hhU := norm_height_lt (tentHeight p a H s t i) hh0
+  have hE : MeasurableSet (longCellExtended (heightUnit (heightIndex (tentHeight p a H s t i)))
+      (longCellIndex (heightUnit (heightIndex (tentHeight p a H s t i))) t)) := by
+    unfold longCellExtended
+    exact measurableSet_Icc
+  have hint := norm_fast_integrable ha H s hH0 hs i _ hE hEI
+  have hBk : observations p a H s t i {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+      1 < ‖scaledW a H z.1 i z.2‖} ≤ ENNReal.ofReal obsKappa := by
+    refine (norm_fast_bound ha H s t hH0 hs i
+      (heightUnit (heightIndex (tentHeight p a H s t i)))
+      (longCellExtended (heightUnit (heightIndex (tentHeight p a H s t i)))
+        (longCellIndex (heightUnit (heightIndex (tentHeight p a H s t i))) t))
+      hE hh0 hhU
+      (fun x hx => norm_supp t _ _ hU hh0 hhU x hx) hEI hint).trans (ENNReal.ofReal_le_ofReal ?_)
+    have e : ell p H / tentEta p * (2 * heightUnit (heightIndex (tentHeight p a H s t i))) *
+        ∫ u in longCellExtended (heightUnit (heightIndex (tentHeight p a H s t i)))
+          (longCellIndex (heightUnit (heightIndex (tentHeight p a H s t i))) t),
+          fastObsM a H u i
+        = 2 * ell p H * heightUnit (heightIndex (tentHeight p a H s t i)) / tentEta p *
+        ∫ u in longCellExtended (heightUnit (heightIndex (tentHeight p a H s t i)))
+          (longCellIndex (heightUnit (heightIndex (tentHeight p a H s t i))) t),
+          fastObsM a H u i := by ring
+    rw [e]
+    exact hfast
+  have hCk := (measure_mono (fun z (hz : z ∈ {z : ℝ × Fin n | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
+      scaledR a H z.1 i z.2 ≤ observationRadius p c}) => hz.2.2)).trans hC
+  have hdec := norm_decomp ha H s t c hH0 hs i
+  have hM := observation_mass p a ha H s rho hHs hs hrho i j e hij he hl t ht
+  have hκ3 : ENNReal.ofReal (3*obsKappa) = ENNReal.ofReal obsKappa + ENNReal.ofReal obsKappa
+      + ENNReal.ofReal obsKappa := by
+    rw [← ENNReal.ofReal_add hκ.le hκ.le, ← ENNReal.ofReal_add (by positivity) hκ.le]
+    congr 1
+    ring
+  have h8 : ENNReal.ofReal (8*obsKappa) = ENNReal.ofReal (5*obsKappa) + ENNReal.ofReal (3*obsKappa) := by
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    congr 1
+    ring
+  have hsum : ENNReal.ofReal (8*obsKappa) ≤
+      observations p a H s t i (observationFilter p a H s t c i) + ENNReal.ofReal obsKappa
+        + ENNReal.ofReal obsKappa + ENNReal.ofReal obsKappa := by
+    calc ENNReal.ofReal (8*obsKappa) ≤ observations p a H s t i univ := hM.1
+      _ ≤ _ := hdec
+      _ ≤ _ := add_le_add (add_le_add (add_le_add le_rfl hAk) hBk) hCk
+  have hF : ENNReal.ofReal (5*obsKappa) ≤ observations p a H s t i (observationFilter p a H s t c i) := by
+    refine ENNReal.le_of_add_le_add_right (a := ENNReal.ofReal (3*obsKappa))
+      ENNReal.ofReal_ne_top ?_
+    calc ENNReal.ofReal (5*obsKappa) + ENNReal.ofReal (3*obsKappa)
+        = ENNReal.ofReal (8*obsKappa) := h8.symm
+      _ ≤ _ := hsum
+      _ = _ := by rw [hκ3]; ring
+  have hFm := norm_meas_filter ha H s t c hH0 hs i
+  have hpos : observations p a H s t i (observationFilter p a H s t c i) ≠ 0 :=
+    (lt_of_lt_of_le (ENNReal.ofReal_pos.2 (by linarith)) hF).ne'
+  have hfin : observations p a H s t i (observationFilter p a H s t c i) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.one_ne_top
+      (le_trans (measure_mono (subset_univ _)) hM.2)
+  refine ⟨hF, ⟨?_⟩, ?_⟩
+  · unfold normalizedObservation
+    simp only [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply_univ]
+    exact ENNReal.inv_mul_cancel hpos hfin
+  · unfold normalizedObservation
+    simp only [Measure.smul_apply, smul_eq_mul]
+    rw [Measure.restrict_apply hFm.compl, compl_inter_self, measure_empty, mul_zero]
 
 end RepulsiveChaos
