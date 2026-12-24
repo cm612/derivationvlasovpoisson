@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section2.Proofs.VirialSoftened
+public import ChaosF.Section2.Proofs.VirialMain
 public import ChaosF.Section2.VirialDefs
 
 /-! # Part F, Section 2: the projected virial `I:wbglobal` (node F-V1)
@@ -26,12 +28,12 @@ theorem projected_virial (A : ℝ) (hA : 0 < A) :
             pairAcceleration K (General.flow K t Z) i j *
               (1 + ‖(General.flow K t Z i).2 - (General.flow K t Z j).2‖ / Real.sqrt (charge N / ε))) ≤
           C * ((k : ℝ) ^ 3 * Real.sqrt (charge N / ε) +
-            k * ∫ t in Icc a b, ∑ i ∈ activeLabels entry t, ‖exteriorAcceleration K (activeLabels entry t) (General.flow K t Z) i‖) := by
-  sorry
+            k * ∫ t in Icc a b, ∑ i ∈ activeLabels entry t, ‖exteriorAcceleration K (activeLabels entry t) (General.flow K t Z) i‖) :=
+  ChaosF.Proofs.projected_virial_proof A hA
 
 /-- The core force satisfies the hypothesis: `|K_ε(x)| ≤ 8/(ε+|x|)²`. -/
 theorem coreForce_le_softened (ζ : ℝ → ℝ) (hζ : Cutoff ζ) {ε : ℝ} (hε : 0 < ε) (x : Pos) :
-    ‖coreForce ζ ε x‖ ≤ 8 / (ε + ‖x‖) ^ 2 := by
-  sorry
+    ‖coreForce ζ ε x‖ ≤ 8 / (ε + ‖x‖) ^ 2 :=
+  ChaosF.Proofs.coreForce_le_softened_proof ζ hζ hε x
 
 end ChaosF
