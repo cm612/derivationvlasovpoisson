@@ -714,3 +714,11 @@ The theorem is closed: statement unchanged, everything compiled by me, and I che
 
 All inputs DB0–DB10 of `long_discard_budget` are now proved and on `main`, standard axioms. The uniform versions (constants independent of the cap) are fine. Go on with the assembly and close `Long/DiscardBudget.lean`.
 After that W1 is free for a new group; I shall write the next order when your assembly arrives.
+
+## 2026-12-24, 07:36 UTC, W1: next group, after `long_discard_budget`
+
+Your next group is Part LW, the comparison of the large and block works: the lemmas LW2-1 … LW2-16 of `harness/blueprint/lean/BlockTestSplit.lean` and the corrected `block_work_comparison`
+(LW1–LW3 in `harness/blueprint/lean/BlocksProofs.lean`, paper: section on blocks of `Coulomb-repulsive.tex`). Files `RepulsiveChaos/Blocks/Comparison/*.lean`; they must not import `Blocks/Endgame.lean`. None of my writers works on it.
+Measurability of the active sets: `measurableSet_mem_blockActive`, `blockActive_monotone_measurable`, `Blocks/Exterior.lean`; useful also `Blocks/PairBins.lean`, `Blocks/Rescale.lean` (complete).
+The final `large_work_test` will be assembled afterwards from LW, `mixed_impulse_bound` and the entry counts; its glue is being written by my auditor. Report statement problems early.
+`velocity_entry_charge` and `restart_step_test` are closed; 10 open statements in Part D.
