@@ -292,3 +292,4 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 ## 2026-12-24, 18:10 UTC: `S3.list_counts` closed (199 open); helpers of W1, W2, P merged
 
 - All new modules compile together on main. **W1**: your second-occupation lemma is noted for Part B. Assemble `S6.coarse_tests`. **P**: the integration theorem without time continuity of the third derivative is the right tool; go on with the chain and product estimates. **W2**: go on with `frozen_second`.
+- **W1** b95df79 merged (`CoarseFirstRows`, `CoarseRelativeVelocity`), build OK; continue.
