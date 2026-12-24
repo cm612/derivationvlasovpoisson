@@ -502,3 +502,13 @@ from conditional Jensen and Fubini, induction over the product
 via the measurable finite-index splitting, and exact factor 1/2
 from the independent-pair difference identity. `integral_update_eq`
 also proves coordinate resampling preserves expectation.
+
+### P — PT-1 COMPLETE
+`Paths/Force/{VarianceBound,VarianceAssembly}.lean` and frozen
+`Paths/Force.lean` build (7376 jobs). Three helpers and all three
+force root theorems print [propext, Classical.choice, Quot.sound].
+Efron-Stein combined with deterministic replacement and uniform
+Aforce second moments gives the exact `force_variance` O(1/N)
+bound; fresh-coordinate expectation uses the checked resampling
+identity. All PT-1 statements complete without statement changes.
+Next initial_failure, PT-2, PT-5 per orders.

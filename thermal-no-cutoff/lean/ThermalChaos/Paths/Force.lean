@@ -1,6 +1,7 @@
 module
 public import ThermalChaos.Paths.Force.Replacement
 public import ThermalChaos.Paths.Force.MeanAssembly
+public import ThermalChaos.Paths.Force.VarianceAssembly
 public import ThermalChaos.Chaos.LongTime
 public import Mathlib.Probability.Moments.Variance
 public import ThermalChaos.Paths.Defs
@@ -42,7 +43,7 @@ theorem assumed): `Var ≤ Σ_i E (Y_q - Y_q^{(i)})_+² ≤ N · C q² = C/N`. -
 theorem force_variance (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0 < Cρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 2 ≤ N →
       evariance (fun X : Fin N → Position g => Yforce g ρ (q N) X)
-        (Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal (C / N) := by
-  sorry
+        (Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal (C / N) :=
+  PathsProofs.force_variance_proof g hg Cρ hCρ
 
 end ThermalChaos
