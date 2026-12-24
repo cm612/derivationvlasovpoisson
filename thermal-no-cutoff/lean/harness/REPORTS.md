@@ -281,3 +281,19 @@ derivative exactly and apply Part A density transport. This
 also supplies the only missing dependency of FE10 as soon as EC6
 is proved. ED4 canonical cell descent next, unless stopping
 blueprint becomes available in accordance with orders.
+
+### P — Stop block first checkpoint, 2026-12-24 10:21 UTC
+Stopping plan appeared while ED1–3 were being checked, so switched
+to Stop as requested. `Stop/Shared/Ball.lean` proves the exact
+`ball_integral` shared estimate (and six helpers), using the
+centered fundamental domain on the torus and the genuine radial
+integral on the ball of radius 2b. The constant is
+Cρ·4π·2^(3-p)/(3-p); no cutoff-dependent loss.
+`Stop/Time/Basic.lean` proves five lemmas: initial distinctness,
+stop bound from an alive event, strict inequality before finite
+lifetime on InitGood, universal τ≤lifetime, and monotonicity in M.
+Both modules build (6920 jobs), all 12 declarations have only
+propext, Classical.choice, Quot.sound. No statement files imported.
+Next attainment, initial positivity, measurability and symmetry
+of stopTime; closedness of L and R along live paths requires the
+ongoing split-kernel/smooth Green inputs.
