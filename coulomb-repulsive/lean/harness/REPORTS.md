@@ -745,3 +745,37 @@ Pinned `lake build RepulsiveChaos.Likelihood.Outer`: 6850 jobs, success.
 `middleGrad_bounds_proof`, `outer_avgTau_eventually` and
 `outer_logScale_one_le`. The remaining A05 actual-pair identity (and
 therefore `middle_primitive_chain`) is next; then A06–A08.
+
+## 2026-12-24 — dot W1: A05 fully closed
+
+`middle_primitive_chain` is now the exact frozen statement proved by
+`Outer/ChainProof.lean`. Pulling the actual marks back to the reference
+flow with base time t gives derivative (0, actual force minus E).
+In these fixed-base variables the primitive is exactly the centered
+triangular time average of the transported raw score under the fixed
+law at t. The mark derivative is continuous and bounded on a clamped
+padded window; dominated integration proves its existence through
+centering. The time partial derivative uses the translated interval
+identity (no time derivative bound on the score). The continuous
+partial derivatives combine, and symmetry gives the two velocity
+gradients. The finite pair-sum assembly is the previously checked one.
+
+Pinned `lake build RepulsiveChaos.Likelihood.Outer`: success, 6862 jobs.
+`#print axioms`: all thirteen declarations below depend precisely on
+`[propext, Classical.choice, Quot.sound]`.
+- `middle_primitive_chain`
+- `outer_chain_joint`
+- `outer_pair_integral`
+- `outer_pair_keep_first_apply`
+- `outer_pair_keep_second_apply`
+- `outer_pair_center`
+- `outer_pair_raw_bound`
+- `outer_base_raw_C1`
+- `outer_base_raw_continuous`
+- `outer_roll_diff`
+- `outer_base_path_deriv`
+- `outer_pair_gradient_eval`
+- `middle_primitive_chain_proof`
+
+A05 has no remaining open input. A06–A08 remain open; next is A06:
+small-separation signed row and repeated-source bound.

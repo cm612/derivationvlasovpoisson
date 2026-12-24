@@ -1,6 +1,5 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.GradBounds
-public import RepulsiveChaos.Likelihood.Outer.ChainAlgebra
+public import RepulsiveChaos.Likelihood.Outer.ChainProof
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -57,7 +56,7 @@ theorem middle_primitive_chain (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ
         (-scoreSum f K t Zt +
           pairSum Finset.univ (primitiveB f φ K N (avgTau δ N) t) Zt +
           tripleForceError χ δ σ f φ t Zt) t := by
-  sorry
+  exact middle_primitive_chain_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A06: near pair and repeated source price, with strict gain in p.
 The small core part is factored through the signed g-row before taking
