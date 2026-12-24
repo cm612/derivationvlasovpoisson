@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.OneSided.ExponentialFinal
 public import ThermalChaos.Infra.OneSided.EntropyProxy
 public import ThermalChaos.Infra.OneSided.Entropy
 public import ThermalChaos.Infra.OneSided.Proxy
@@ -96,8 +97,8 @@ theorem selfBounding_exponential {α : Type u} [MeasurableSpace α]
     (hF : ∀ X, 0 ≤ F X ∧ F X ≤ M)
     (hproxy : ∀ X, replacementProxy ν F X ≤ c*F X) :
     Real.log (∫ X, Real.exp (A*F X) ∂(Measure.pi fun _ : Fin n => ν)) ≤
-      2*A*(∫ X, F X ∂(Measure.pi fun _ : Fin n => ν)) := by
-  sorry
+      2*A*(∫ X, F X ∂(Measure.pi fun _ : Fin n => ν)) :=
+  OneSidedProofs.selfBounding_exponential_proof ν n F hFm M c A hc hA hsmall hF hproxy
 
 /-- P4: eq:one approved expectation form, uniform n≤N, lam of either sign.
 The restricted integral is finite by the bound. -/
@@ -108,8 +109,8 @@ theorem one_sided_exponential (Λ : ℝ) (hΛ : 1 ≤ Λ) :
       ∀ N n : ℕ, 1 ≤ N → n ≤ N → ∀ lam : ℝ, |lam| *b ≤ c →
       (∫⁻ X in restrictedEvent ν h N lam Λ n,
         ENNReal.ofReal (Real.exp (lam*Bkernel ν h N X)) ∂(Measure.pi fun _ : Fin n => ν)) ≤
-          ENNReal.ofReal (Real.exp (C*lam^2*v)) := by
-  sorry
+          ENNReal.ofReal (Real.exp (C*lam^2*v)) :=
+  OneSidedProofs.one_sided_exponential_proof Λ hΛ
 
 /-- P1/P5: the negative-sign restriction disappears when 4|lam|b≤1. -/
 theorem negative_restriction {α : Type u} [MeasurableSpace α] (ν : Measure α)
