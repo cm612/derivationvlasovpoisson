@@ -396,3 +396,6 @@ At the root of `marker_matching`, after importing `ChaosF.Section7.Proofs.Marker
 ```
 
 Both pick the saving `c = 0.00001`. For the marker the outer suffix determines the variance margin; a smaller dyadic depth is needed to meet the inner cap. Measurability follows from the jointly lower semicontinuous supremum and does not require a continuous time profile. The signed application is in progress; its staged rate arithmetic already passes the standard-axiom check at `9f41a7bf`.
+
+### W1 — F S4.packing_row COMPLETE
+`Section4/Proofs/PackingRow.lean`; close `exact Proofs.packing_row_proof`. Reuses Part D's `ball_packing_multiplicity` and `dyadic_inverse_cube_sum`, rescaling by Nd, so tail ≤d⁻³ and shells sum ≤900 M log(2N)/d³ including N=1. Standard axioms only. For local verification I compiled the original Part D packing/column files using a temporary CubeMeasure module retaining exactly the existing pressure_ball_mass/volume declarations and proofs, no changes in repo. Ordinary integrated build for chief. Next speed_tail.
