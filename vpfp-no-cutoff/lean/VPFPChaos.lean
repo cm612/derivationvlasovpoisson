@@ -184,6 +184,7 @@ public import VPFPChaos.Remark3.MomentIneq
 public import VPFPChaos.Remark3.MomentRest
 public import VPFPChaos.Remark3.Range
 public import VPFPChaos.Remark3.RateBound
+public import VPFPChaos.Remark3.ShortTime
 public import VPFPChaos.Remark3.Trace
 public import VPFPChaos.Remark3.Weak
 public import VPFPChaos.Setting.Basic
