@@ -16,6 +16,15 @@ public import RieszChaos.ProofsB.RowBound
 public import RieszChaos.ProofsB.ExactCoulombLeadingLimits
 public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.HSVolterra
+public import RieszChaos.ProofsB.LimitHS
+public import RieszChaos.ProofsB.ClosingTerms
+public import RieszChaos.ProofsB.KernelNorm
+public import RieszChaos.ProofsB.TimeIntegralKernel
+public import RieszChaos.ProofsB.UniformSchurIntegrable
+public import RieszChaos.ProofsB.UniformPulledBack
+public import RieszChaos.ProofsB.JointMeasurable
+public import RieszChaos.ProofsB.PulledBackJointIntegrable
+public import RieszChaos.ProofsB.EqUAssembly
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
