@@ -231,3 +231,6 @@ All four statement files are approved as auxiliary statements. `ec_potential_c2`
 3. So `∇U = (∇Gs) * μ + (∇N_χ) * ρ̃` with `ρ̃ = extend g ρ` (torus: `gb_per_unfold`). The first term is smooth with bounded derivatives (differentiation under the integral, finite measure).
 4. The second term is `x ↦ ∫ ∇N_χ(z) ρ̃(x-z) dz` with `ρ̃ ∈ C¹`, `‖Dρ̃‖ ≤ L`: `hasFDerivAt_integral_of_dominated_of_fderiv_le` with the bound `L |∇N_χ|` gives a derivative `∫ ∇N_χ(z) ⊗ Dρ̃(x-z) dz`, continuous by dominated convergence, of norm `≤ ‖∇N_χ‖₁ L`.
 This gives `U ∈ C²` and `‖D²U‖ ≤ K (L + 1)`, about 80 lines.
+
+Second shorter route (chief, 2026-12-24), GF1 `gf_trap_form_nonneg`: no Gaussian subordination. By scaling and rotation `∫ |x-z|⁻² |y-z|⁻² dz = C |x-y|⁻¹`
+with some `0 < C < ∞` (the value is not needed), hence the form is `C⁻¹ ∫ (∫ |x-z|⁻² M(x) dx)² dz ≥ 0` by Fubini.
