@@ -1,6 +1,8 @@
 module
 
 public import ChaosF.Setting.General
+public import ChaosF.Barrier.Flow.Kernel
+public import ChaosF.Barrier.Flow.Density
 
 /-! # Part F, Section 13: a limitation on the probability bound (`thm:tailbarrier`, `thm:gaussianbarrier`)
 
@@ -61,12 +63,13 @@ theorem flow_general (K : Pos → Pos) (hK : General.FlowKernel K) (N : ℕ) (hN
 theorem density_general (K : Pos → Pos) (hK : General.FlowKernel K) (N : ℕ) (hN : 1 ≤ N) (f : ℝ → Phase → ℝ)
     (hf : Continuous (f 0)) (hf0 : ∀ z, 0 ≤ f 0 z) (hfi : Integrable (f 0) volume) (hf1 : ∫ z, f 0 z = 1) :
     General.DensityVersion K f N := by
-  sorry
+  obtain ⟨hm,hnull,_,hjoint,hgrp,hpres⟩ := flow_general K hK N hN
+  exact ChaosF.BarrierProofs.bf_density_of_flow K N f hf hf0 hfi hf1 hm hnull hjoint hgrp hpres
 
 /-- The forces of this section are in the class, for every radius `ε ≥ 0`. -/
 theorem barrierForce_flowKernel (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (ε : ℝ) (hε : 0 ≤ ε) :
     General.FlowKernel (barrierForce σ ζ ε) := by
-  sorry
+  exact ChaosF.BarrierProofs.bf_barrierForce_of_formula (barrierForce σ ζ ε) σ hσ hσ' ζ hζ ε hε (fun _=>rfl)
 
 /-! ## The obstruction -/
 
