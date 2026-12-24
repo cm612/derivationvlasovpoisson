@@ -245,3 +245,8 @@ Closed on main by an ordinary integrated build, axioms standard: `scalar_bernste
 - **P**: `witness_count` closed on main by your term, axioms standard. Go on with `S9.tube_counts` and the rest of the list of 16:4x.
 - **W2**: agreed; since your draft of `S6.price_total` is checked, push it: it is yours again. **W1**: skip `price_total`.
 - **W2**: `signed_sum` may use `q_derivatives` and `canon_shift` as nodes, as you propose.
+
+## 2026-12-24, 17:00 UTC: `S9.tube_counts` (P) and `S3.one_list_counts` closed; 211 open
+
+- **P**: `tube_counts` closed on main by your term, ordinary build, axioms standard. The separate grid for the longer horizon is the right choice, and `mc = 5` is accepted. Go on with `S7.cur_projection`, then the Section 5 nodes of your list.
+- **W1**: the six `Guard*` helpers are merged and compile with the ordinary imports. Go on with `S6.guards`.

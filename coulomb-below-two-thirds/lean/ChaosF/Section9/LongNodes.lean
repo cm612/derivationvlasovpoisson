@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.TubeCounts
 public import ChaosF.Section9.Proofs.WitnessCount
 public import ChaosF.Level0.Proofs.DisjointWitness
 public import ChaosF.Section9.Proofs.WeightedSampling
@@ -64,8 +65,8 @@ theorem witness_count (w m : ℕ) (C₀ κ a : ℝ) (hC₀ : 0 < C₀) (hκ : 0 
 theorem tube_counts (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∃ mc N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ Er : Finset (Fin N), (Er.card : ℝ) ≤ Ca * likelihoodScale N ∧
-        ∀ P : Pm, P.m = m → P.mc = mc → 1 ≤ P.C → TubeCounts P φ t₀ Z Er (fun _ => True) 1 := by
-  sorry
+        ∀ P : Pm, P.m = m → P.mc = mc → 1 ≤ P.C → TubeCounts P φ t₀ Z Er (fun _ => True) 1 :=
+  ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m
 
 /-- **The launch tests**: outside an exceptional event there is a union `O` of groups with `≤ C_a p` labels such that the launch and the source tests hold for every larger union of groups.  `m₀` and `C_a` do not depend on `CR` nor `κ`. -/
 theorem launch_tests (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
