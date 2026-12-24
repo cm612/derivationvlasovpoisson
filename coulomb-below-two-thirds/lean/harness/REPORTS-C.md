@@ -29,3 +29,11 @@ No frozen node closed. Added Section7/Proofs/ArrProbeCount.lean and Section7/Pro
 * C4 proved the factorial bound from a prescribed-family bound, using measurable supersets. In arr_probe_count_of_mean, hfixed still requires the probability of the intersection for each injective family to be at most (ENNReal.ofReal a * q)^k. Here q denotes the enlarged coarse-event measure and a is the probe factor. C4 next proves independence for the disjoint coarse tuples.
 * C5 proved r₀³ = qp and both exact Bernstein identities. The next file applies xt_row_final to the whole source list.
 * C1 is checking the history construction. C2 has a virial draft and is preparing the near projections. C3 has drafted the slab comparisons. C6 has drafted the multiplier row reduction. Those files are unverified. The initial ChaosF build hit a missing Group.olean while two builds overlapped and was stopped. The dependency build is continuing. No new statement changes requested since the first audit.
+
+## 2026-12-24 20:52 UTC — disjoint tuple laws and time slabs
+
+No frozen node closed. Added Section7/Proofs/ArrProbeIndependent.lean and Section9/Proofs/LngCSlabs.lean. An independent auditor rebuilt both files and checked all six public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* C4 has the product probability for measurable events on prescribed disjoint tuples. The fine-to-coarse offset argument must still establish hfixed in arr_probe_count_of_mean. Q allows an offset in slot 1 only.
+* C3 has integral coverage by truncated slabs under nonnegativity and integrability on Ioc 0 t. The application must restrict the integrand to Ioc t₁ t₂ to obtain a hit inside the observation interval.
+* C1's history files, C2's bounded-set and near-projection proofs, C3's scale bounds, C5's fixed-time row and C6's multiplier row remain unverified. The dependency build is being prioritised for Section 9 and the fixed-time row. C5 is preparing the time grid. Next work for C1 is list_visits, for C2 projection verification, for C3 slab localisation, for C4 offset transfer and for C6 the correction impulse.
