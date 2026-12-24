@@ -190,3 +190,11 @@ Three verified files: Infra/Torus/ShellCalculus.lean (two scalar changes of vari
 Newton shell identity holds for every bounded, nonnegative integrable radial density; no measurability of its trace on a particular line needs to be assumed. The positive-radius weight is integrable by Haar radial integration, and Fubini uses an explicit integrable majorant after the vertical integral. At x=0 the identity is immediate; the Euclidean short part is zero there by definition.
 Pinned Lean successfully checked all three files. #print axioms on gd_cylindrical_radial_change, gd_vertical_integral, gd_newton_shell, gd_euclidH_facts, mollifier_facts_proof gives only propext, Classical.choice, Quot.sound. Chief may import ThermalChaos.Infra.Torus.MollifierAssembly and close mollifier_facts with GreenProofs.mollifier_facts_proof a ha.
 Continuing GE, without changing frozen statements or root files.
+
+## W1, 2026-12-24 10:12 UTC: GE1, GE3, GE5 and convolution Laplacian checked
+- SplitSmooth.lean: ge_smooth, local integrability on trap and on torus via a shifted half-open fundamental cell.
+- SplitShort.lean: ge_short_props (exact blueprint), periodisation via the lattice subgroup and the nearest representative, radiality and evenness.
+- SplitRows.lean: ge_short_rows (exact blueprint), sharp truncated integrals with constant 8πM, via geNear_cell and geNear_row.
+- SplitLaplacian.lean: general ge_conv_lap, differentiation twice under compactly supported smooth convolution (no distributional assumptions), ge_smooth_eq_conv.
+Pinned Lean and #print axioms on all four named exports: propext, Classical.choice, Quot.sound only.
+Remaining GE2 uniform C/a and GE4 torus split identity (analytic plan: use ge_conv_lap, unfold periodisation and distributional equation, smooth correction across lattice, periodic harmonic constancy). Work continuing.

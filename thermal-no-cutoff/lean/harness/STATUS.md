@@ -14,8 +14,8 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE PROVED: `remainder_proxy` closed; OH `Exponential.lean` PROVED with OG as input (haikuC60) |
 | Flow FA–FD | `Infra/Flow/*.lean` | PROVED: `local_particle_flow`, `lifetime_facts`, `finite_lifetime_close`, `flow_measurable`, `flow_volume` closed; also `live_distinct`, `flow_energy_const`, FE6; FE in progress (dot P) |
 | Equilibrium EA, EF | `Setting/Equilibrium/{Gaussian,Norm,TrapExample}.lean`, FE6 `Infra/Flow/Potential.lean` | EA, FE6 PROVED, `mu_probability`, `thermalNorm_facts` closed; EF in progress (haikuC59) |
-| Equilibrium EB, EC, EE | `Setting/Equilibrium/{Potential,Regular,TorusCase}.lean` | EE PROVED, `torus_equilibrium` closed; EB, EC in progress (haikuC57) |
-| Green GF | `Infra/Smooth/{Lower,TrapPositive,Mfun,TorusPositive}.lean` | GF4, GF5 PROVED, `smooth_B_lower_of`; GF1, GF3b, GF3c in progress (haikuC60); GF2, GF3a open |
-| OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | OF PROVED: `entropy_tensorisation`, `entropy_proxy` , `selfBounding_exponential`, `one_sided_exponential` closed; OJ `Partition.lean` in progress (haikuC58) |
+| Equilibrium EB, EC, EE | `Setting/Equilibrium/{Potential,Regular,TorusCase}.lean` | EE PROVED, `torus_equilibrium` closed; EB2 PROVED; EB1, EB3, EC in progress (haikuC62: `Force`, `PotentialBounds`, `Canonical`, `LocalSplit`) |
+| Green GF | `Infra/Smooth/{Lower,TrapPositive,Mfun,TorusPositive}.lean` | GF1, GF4, GF5 PROVED, `smooth_B_lower_of`; GF2, GF3 in progress (haikuC63: `Mfun`, `Expansion`, `TorusPositive`) |
+| OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | OF PROVED: `entropy_tensorisation`, `entropy_proxy` , `selfBounding_exponential`, `one_sided_exponential` closed; OJ1 PROVED, OJ in progress (haikuC61, `OneSided/Partition/{Data,Lower,Small,Split,Large}.lean`) |
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md` | proof plan being written (auditor) |
