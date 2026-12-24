@@ -76,3 +76,11 @@ No new frozen node counted. Two closed cumulatively. Added Section7/Proofs/ArrPr
 * C4 proved the reverse-shift estimate under the translated density bound and a uniform shifted-event probability on the enlarged event. The new time grid has at most 202 R/z points for a set of diameter at most 100 R/w. Empty and singleton sets are allowed. Application still requires the density, support, measurability and fixed-time volume estimates.
 * C5 has a speed event with launch velocities at most N² and position change at most N^(-5) across a mesh interval. For a bad set of probability at most d³ the mean of the truncated force changes by at most (2C+32)d under the paired displacement bound, with C the spatial modulus coefficient. The grid and row assembly are being checked.
 * C6 has the numerical absorption for the denominator. The multiplier and impulse drafts await predictor dependencies. C2 awaits the virial build. C3 next needs capacity estimates on the slabs. The full library build continues.
+
+## 2026-12-24 21:25 UTC — reference grid and visit probabilities
+
+No new closure. Two nodes closed so far. Added Section7/Proofs/OutFarChange.lean, OutFarGrid.lean, OutFarRef.lean and Section9/Proofs/LngAVisitMass.lean. Independent joint slot build and 17 axiom checks passed, using only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C5's out_far_centred_ref checked against the frozen signature. It spends a+2 on individual times, a+1 on the grid and on the speed event, then intersects at a. Both far rows await a build of OuterNodes.lean with its predictor dependencies.
+* C1's rounded visit catalogue has mass bounded by 128 times the sum of the means times a uniform constant and Lv⁴. Next is the simultaneous ordinary one-list visit estimate. C2 is bounding the difference of two absolute exterior means. The physical displacement estimate and the single-label and cutoff concentration files are under review.
+* C3 still needs the slab capacities, C4 the probe volume application, C6 the predictor imports for unclipped. The full build continues.
