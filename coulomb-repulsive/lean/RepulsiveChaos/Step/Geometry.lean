@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Likelihood.Outer
 public import RepulsiveChaos.Infra.Coarea
 public import RepulsiveChaos.Step.Shapes.Defs
+public import RepulsiveChaos.Step.Shapes.Final
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -878,6 +879,6 @@ theorem cube_shape_test (δ T pad Cdata cdata η : ℝ)
           ∃ l : Fin m, inCubes (c₀*spacingD N) (cells l) (Z i).1)
         (S.card:ℝ) ≤ η*n + C*(m*logScale N+a*likelihoodScale δ N) ∧
         (∑ i ∈ S, ‖(Z i).2‖) ≤ C*(n+m*logScale N+a*likelihoodScale δ N) := by
-  sorry
+  exact cube_shape_main δ T pad Cdata cdata η hδ hδ' hη
 
 end RepulsiveChaos
