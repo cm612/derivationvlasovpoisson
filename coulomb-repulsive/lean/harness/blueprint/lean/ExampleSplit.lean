@@ -193,11 +193,14 @@ theorem jet_prod {w₁ : V → ℝ} {w₂ : V → ℝ} (hw₁ : SlowW w₁) (hw�
 `D g ∘ φ_i` (induction hypothesis for `D g`, same `φ`) and `D φ_i` with the bilinear map `(L, M) ↦ L ∘ M`; the weight
 of `D g ∘ φ_i` is `w ∘ φ_i ≤ A w'`.  Base case (checked): if `‖φ y - φ y'‖ ≤ 1` use Hölder of `g` and
 `‖φ y - φ y'‖ ≤ L ‖y-y'‖`; otherwise `L‖y-y'‖ > 1` and `‖g(φ y) - g(φ y')‖ ≤ K (w(φ y) + w(φ y')) ≤ K(1+A_w) w(φ y)
-≤ K (1+A_w) A w'(y) (L‖y-y'‖)^β`.  [~120 lines] -/
+≤ K (1+A_w) A w'(y) (L‖y-y'‖)^β`.  [~120 lines] 
+Correction 2026-12-24 (dot W1): `hφc` added; for `m = 0` nothing else gives continuity in `i`. In the case of a
+large image gap use the tail at `y` and at `y'` and `SlowW w'` (not `SlowW w`). -/
 theorem jet_comp {w : V → ℝ} {w' : V' → ℝ} (hw : SlowW w) (hw' : SlowW w') {β : ℝ} (hβ0 : 0 ≤ β)
     (hβ1 : β ≤ 1) (m : ℕ) {g : V → W} (hg : JetH w β m W (fun (_ : Unit) => g))
     (hg0 : ∃ K : ℝ, ∀ y, ‖g y‖ ≤ K * w y) {φ : ι → V' → V}
-    (hφ : 1 ≤ m → JetH unitW β m V φ) (hL : ∃ L : ℝ, ∀ i y y', ‖φ i y - φ i y'‖ ≤ L * ‖y - y'‖)
+    (hφ : 1 ≤ m → JetH unitW β m V φ)
+    (hφc : Continuous (fun p : ι × V' => φ p.1 p.2)) (hL : ∃ L : ℝ, ∀ i y y', ‖φ i y - φ i y'‖ ≤ L * ‖y - y'‖)
     (htail : ∃ A : ℝ, ∀ i y, w (φ i y) ≤ A * w' y) :
     JetH w' β m W (fun i y => g (φ i y)) := by
   sorry

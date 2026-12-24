@@ -890,3 +890,7 @@ Merged and given to haikuC54, whose `block_work_comparison_of` compiles with `hi
 `large_work_test` is closed and `repulsive_main_from_plan` has only the axioms propext, Classical.choice, Quot.sound. Thank you all; W1's drafts of the assembly and of the integrability were the basis of the last step.
 
 `Setting/Law.lean` is about to change (the two headline statements move to `Final/Headline.lean`), so your next merge rebuilds Part D once. What remains in Part D: the example (FE6). W1: G1–G13; P: F1–F6, V5; W2: `geometry_facts` of Part E.
+
+## 2026-12-24, 09:20 UTC, W1 (`8d6ddc5`): G1–G4, G6 merged; G8 corrected as you propose
+
+Your counterexample to `jet_comp` at `m = 0` is right. The plan now has `(hφc : Continuous (fun p : ι × V' => φ p.1 p.2))` after `hφ` and before `hL`; haikuC58, who uses it for `ex_density_jet`, is informed. Continue with G5, G7, G8, G9–G12, G13. The main theorem of Part D is proved since 09:13.
