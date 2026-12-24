@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Sharp
+public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T6 (`eq:min`, TeX L849-855) and T7 (`eq:tag`, TeX L856-886): close
 encounters.  All distances periodic; failure before or at `T` is part of every bad event
@@ -25,16 +26,6 @@ theorem min_distance_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign
         initialLaw g β ρ N {Z | closeBad g s T (δ / N) Z} ≤
           ENNReal.ofReal (C * (δ + (N:ℝ)⁻¹)^α) := by
   sorry
-
-/-- `Y = (Nb)^{-1} Σ_{i≠j} 1_{r_ij ≤ 2b} |w_ij|` (TeX L871-873), on a phase configuration. -/
-noncomputable def encounterSpeed (g : Geometry) (b : ℝ) {N : ℕ} (Z : Config g N) : ℝ :=
-  ((N:ℝ) * b)⁻¹ * ∑ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    if pairDist g (configPos Z) i j ≤ 2 * b then ‖(Z i).2 - (Z j).2‖ else 0
-
-/-- `Y'`: the same with `|w_ij|` replaced by one (TeX L874). -/
-noncomputable def encounterCount (g : Geometry) (b : ℝ) {N : ℕ} (Z : Config g N) : ℝ :=
-  ((N:ℝ) * b)⁻¹ * ∑ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    if pairDist g (configPos Z) i j ≤ 2 * b then (1 : ℝ) else 0
 
 /-- T7a (TeX L874-880): for `0 < b ≤ N^{-1/2}` both `Y` and `Y'` have mean `≤ C N b²` and variance
 `≤ C (b + N b⁴)` under `Q` (the initial product law).

@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Encounters
+public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T8: empirical measure of paths and encounter corollaries (TeX L195-201). -/
 
@@ -7,23 +8,6 @@ public import ThermalChaos.Paths.Encounters
 namespace ThermalChaos
 open MeasureTheory InformationTheory Set
 open scoped ENNReal
-
-/-- The path of particle `i` (continuous lift, `liveLift`; meaningful while alive). -/
-noncomputable def livePath (g : Geometry) (s : Sign) {N : ℕ} (Z : Config g N) (i : Fin N) :
-    ℝ → LiftPhase := fun t => liveLift g s t Z i
-
-/-- The reference path started at the same initial lift (coupling at time `0`). -/
-noncomputable def refPath (g : Geometry) (s : Sign) (ρ : Position g → ℝ) (z : Phase g) :
-    ℝ → LiftPhase := fun t => referenceLift g s ρ t (lift g z)
-
-/-- Sup distance of two paths on `[0,T]` in `ℝ≥0∞`: sum of position and velocity distances of the
-lifts (a genuine supremum, no junk value for unbounded sets). -/
-noncomputable def pathDist (T : ℝ) (γ γ' : ℝ → LiftPhase) : ℝ≥0∞ :=
-  ⨆ t ∈ Icc 0 T, ENNReal.ofReal (‖(γ t).1 - (γ' t).1‖ + ‖(γ t).2 - (γ' t).2‖)
-
-/-- Bounded-Lipschitz functionals on paths for the sup distance. -/
-def PathBL (T L : ℝ) (Φ : (ℝ → LiftPhase) → ℝ) : Prop :=
-  (∀ γ, |Φ γ| ≤ 1) ∧ ∀ γ γ', ENNReal.ofReal |Φ γ - Φ γ'| ≤ ENNReal.ofReal L * pathDist T γ γ'
 
 /-- T8a (TeX L195-201): convergence in probability of the empirical measure of the trajectories to the
 law of the reference characteristic `φ_t Z_1(0)`, tested against bounded Lipschitz functionals of the

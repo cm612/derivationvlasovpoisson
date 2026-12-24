@@ -1,6 +1,7 @@
 module
 public import ThermalChaos.Chaos.LongTime
 public import Mathlib.Probability.Moments.Variance
+public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T1, T2: mean absolute force error and its variance (TeX L775-802). -/
 
@@ -8,21 +9,6 @@ public import Mathlib.Probability.Moments.Variance
 namespace ThermalChaos
 open MeasureTheory InformationTheory Set ProbabilityTheory
 open scoped ENNReal
-
-/-- `Y_d(X) = q Σ_i | q Σ_{j≠i} 1_{r_ij ≥ d} ∇G(X_i - X_j) - ∇U(X_i) |` (TeX L775-778); `d = 0` is the
-full expression `Y_0`.  `∇G` is `gradient (green g)` (periodic on the torus, so cell representatives
-may be used); at coinciding points Lean's value is junk on a null set only. -/
-noncomputable def Yforce (g : Geometry) (ρ : Position g → ℝ) (d : ℝ) {N : ℕ}
-    (X : Fin N → Position g) : ℝ :=
-  q N * ∑ i, ‖(q N) • ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    (if d ≤ distance g (X i).val (X j).val then gradient (green g) ((X i).val - (X j).val) else 0) -
-      gradient (potential g ρ) (X i).val‖
-
-/-- `A_i = q Σ_{j≠i} r_ij^{-2} 1_{r_ij ≥ q}` (TeX L793-795). -/
-noncomputable def Aforce (g : Geometry) {N : ℕ} (X : Fin N → Position g) (i : Fin N) : ℝ :=
-  q N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    if q N ≤ distance g (X i).val (X j).val
-    then (distance g (X i).val (X j).val) ^ (-2 : ℝ) else 0
 
 /-- T1 (TeX L778-786): `E_Q Y_q ≤ C ℓ`, `ℓ = N^{-1/3}`, `C = C(g, Cρ)`; uniform in `ρ`, valid for all
 `N ≥ 2`.  Conditional on `X_i`: the part `q ≤ r_ij < ℓ` has mean `≤ C ℓ` by radial integration

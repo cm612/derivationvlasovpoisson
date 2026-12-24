@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Chaos.Marginals
+public import ThermalChaos.Chaos.Defs
 
 /-! Gate E2b, block A.  A14: growing time `T = (2A)^{-1} log log N` (TeX L753-765, `rem:time`). -/
 
@@ -7,12 +8,6 @@ public import ThermalChaos.Chaos.Marginals
 namespace ThermalChaos
 open MeasureTheory InformationTheory Set
 open scoped ENNReal
-
-/-- `T_N = (2A)^{-1} log log N` (TeX L754), so that `e^{A T_N} = √(log N)` for `N ≥ 3`. -/
-noncomputable def Tlong (A : ℝ) (N : ℕ) : ℝ := (2 * A)⁻¹ * Real.log (Real.log N)
-
-/-- `M_N = ⌊κ √(log N)⌋` (TeX L757), as a real number. -/
-noncomputable def MstarSqrt (κ : ℝ) (N : ℕ) : ℝ := (⌊κ * Real.sqrt (Real.log N)⌋₊ : ℝ)
 
 /-- A14a (TeX L753-765): entropy on the common set for the growing time `T_N`.  Hypotheses: `a`
 as in `RowEstimate`, `A > 0` with the explicit-time loss estimate `LongLossEstimate` (A3b: the first

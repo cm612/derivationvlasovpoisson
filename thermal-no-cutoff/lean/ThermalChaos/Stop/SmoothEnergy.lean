@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Stop.Flux
+public import ThermalChaos.Stop.Defs
 
 /-! Gate E2b, block A.  A10: the smooth energy `L` (TeX L664-701). -/
 
@@ -7,27 +8,6 @@ public import ThermalChaos.Stop.Flux
 namespace ThermalChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-/-- The potential of the smooth part, `U_s(x) = ∫ smoothGreen(x - y) dμ(y)`, as a function on `Pos`. -/
-noncomputable def smoothRowPotential (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) (x : Pos) : ℝ :=
-  ∫ y, smoothGreen g a (x - y.val) ∂mu g ρ
-
-/-- `d_i := q Σ_{j≠i} ∇_1 g°(X_i, X_j)` with `g° = (smoothGreen)°`, i.e. the gradient of
-`smoothGreen(x-y)` minus the gradient of `U_s` at `x = X_i` (TeX L664-665). -/
-noncomputable def dLvec (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) {N : ℕ}
-    (X : Fin N → Position g) (i : Fin N) : Pos :=
-  q N • ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    (gradient (smoothGreen g a) ((X i).val - (X j).val) -
-      gradient (smoothRowPotential g a ρ) (X i).val)
-
-/-- `L̇ = d · V` on a live state. -/
-noncomputable def Ldot (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) {N : ℕ} (Y : Config g N) : ℝ :=
-  ∑ i, inner ℝ (dLvec g a ρ (configPos Y) i) (Y i).2
-
-/-- `L` evaluated on a lifted configuration (positions wrapped to the cell; `L` is periodic). -/
-noncomputable def LvalLift (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) {N : ℕ}
-    (Y : LiftConfig N) : ℝ :=
-  Lval g a ρ (fun i => wrap g (Y i).1)
 
 /-- A10a (TeX L664): the derivative of `L` along the flow is `d·V`.
 Proof route: `green_split` (smoothGreen is `C^∞`, even, so `∇ smoothGreen` odd), `local_particle_flow`,

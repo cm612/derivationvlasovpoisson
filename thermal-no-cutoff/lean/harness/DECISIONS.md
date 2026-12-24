@@ -9,3 +9,10 @@
 8. Quantifier order: for every geometry/trap ω>0, β>0, density bound Cρ, all admissible ρ, constants for partition depend only Cρ,geometry; for stationary repulsion entropy constants depend also β but not t,N; for every T>0 choose C_T and α>0,N0 uniform in ρ,N,k and δ,b. Attraction common G can depend on initial N,T,data (proved symmetric/measurable), sup_{t∈[0,T]} claims. Choose constants to survive finite N adjustments only where paper asserts all N≥2, no fake universal bound for N=0.
 9. Trajectories: compare common lifts for same initial torus point, periodic metric ≤lift distance; empirical paths on continuous phase paths with cemetery atom; on G all continuous, LLN and average path closeness. Moving profile translation conjugates flows with reference f_t, exact time-dependent field from a''=−ω²a or a''=0.
 10. Technical order and files proposed PLAN. Phase 2 requires separate approval (D first). Pin Lean 4.37.0, Mathlib same as Part A; Part A by path only. Source-verified generic names, actual #check in statement phase. All mathematical statements in own Lean package only, no unresolved result assumed by a final theorem; separate proof nodes for cited results.
+
+## 2026-12-24: two changes of the frozen files of the main part (chief)
+
+1. `Stop/Work.lean`, `lowEnergy_work`: `∃ N₀, ∀ ρ, …` instead of `N₀` chosen after `ρ`. The old form is weaker and does not suffice for `lowEnergy_exit`,
+   whose threshold is uniform in `ρ` (found by the auditor). The paper's argument gives a threshold depending on `g` only.
+2. The definitions of `Partition`, `Stop`, `Chaos`, `Paths` are moved verbatim to `Defs.lean` in each directory (63 definitions; compared line by line). Proof
+   files import `Defs.lean` and never the statement files.
