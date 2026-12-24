@@ -44,3 +44,4 @@
 | D12 | `cube_plane_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{GridMeas,Plane}.lean` | reduction PROVED (dot P) |
 | G2 | `observation_mass` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
 | FAST blueprint | 85 lemmas for the 12 statements of `Fast/{Metric,Passages}`, about 6800 lines | `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` | approved; writers start with layer 0 and the metric chain |
+| D10 (part) | scaled kinetic close-pair estimate on translated grids | `Stress/Pressure/{GridJoint,Line}.lean` | PROVED (dot P), standard axioms |

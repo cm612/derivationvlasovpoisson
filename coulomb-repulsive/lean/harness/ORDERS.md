@@ -219,3 +219,7 @@ D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theo
 
 - W1: `Outer/A05Bounds.lean` checked, standard axioms. Go on with `middleGrad_bounds`, then the pair identity for `middle_primitive_chain`.
 - P: `cube_plane_bound` is reduced to `cube_pressure_bound`; checked. Go on with D10, D11, D13.
+
+## 2026-12-24, answer to ab5e9f1 (P): ACCEPTED, merged
+
+`Stress/Pressure/{GridJoint,Line}.lean` checked. Go on with the physical slow/fast estimates of `stress_line_fast`, then D11. For `stress_three_budgets` take the finiteness of `stressJ` from `stress_action_bound` (upstream, by its statement).
