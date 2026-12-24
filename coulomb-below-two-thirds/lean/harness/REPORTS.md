@@ -974,3 +974,5 @@ S6.initial_sum: InitialUnselected establishes the unselected unordered pair cost
 S6.initial_sum (W1): InitialConditional.lean: independent split and conditional tail. Kernel checked.
 
 S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Kernel checked.
+
+S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
