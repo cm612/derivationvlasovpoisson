@@ -1,0 +1,327 @@
+module
+public import RepulsiveChaos.Long.GroupDefs
+public import RepulsiveChaos.Long.Pure.Cubes
+
+@[expose] public section
+namespace RepulsiveChaos
+open MeasureTheory Set
+open scoped ENNReal
+open Classical
+
+/-- (GM5) At most two centres of one passage in one key: three centres of a passage with the same scale and cell have times in an interval of
+length `< U/64` (cell length), while all steps of the chain except the last are `≥ U/64` (`min b (t + h/64)`, `h ≥ U`); the middle of three is not last. -/
+theorem at_most_two_centres_per_key {n : ℕ} (p : StressParams) (a : StressPaths n) (H s rho : ℝ)
+    (fam : CentreFamily n) (hfam : fam.Valid p a H s rho) (i j : Fin n) (e : ℝ × ℝ)
+    (q1 q2 q3 : Fin fam.count) (h12 : q1 ≠ q2) (h13 : q1 ≠ q3) (h23 : q2 ≠ q3)
+    (hs1 : samePassage (fam.centre q1) i j e) (hs2 : samePassage (fam.centre q2) i j e)
+    (hs3 : samePassage (fam.centre q3) i j e)
+    (hk12 : centreKey p a H s (fam.centre q1) = centreKey p a H s (fam.centre q2))
+    (hk13 : centreKey p a H s (fam.centre q1) = centreKey p a H s (fam.centre q3)) : False := by
+  obtain ⟨-, hV2, hV3⟩ := hfam
+  have hk23 : centreKey p a H s (fam.centre q2) = centreKey p a H s (fam.centre q3) :=
+    hk12.symm.trans hk13
+  -- the chain of this passage
+  have hq1 := hV2 q1
+  obtain ⟨hlt, hret, hlp, hcl, -⟩ := hq1
+  obtain ⟨ha1, hc1, hp1⟩ := id hs1
+  have hij : i < j := by rw [← ha1, ← hc1]; exact hlt
+  have hret' : retainedExcursion a H s rho i j e := by rw [← ha1, ← hc1, ← hp1]; exact hret
+  have hlp' : longPassage p a H s i e := by rw [← ha1, ← hp1]; exact hlp
+  have hcl' : cleanLong p a H s i j e := by rw [← ha1, ← hc1, ← hp1]; exact hcl
+  obtain ⟨m, -, seq, -, hmem, -, -, hstep⟩ := hV3 i j e hij hret' hlp' hcl'
+  -- times strictly increase along the chain
+  have hmono : ∀ r r' : Fin m, r.val < r'.val →
+      (fam.centre (seq r)).time < (fam.centre (seq r')).time := by
+    have key : ∀ d : ℕ, ∀ r r' : Fin m, r'.val = r.val + d + 1 →
+        (fam.centre (seq r)).time < (fam.centre (seq r')).time := by
+      intro d
+      induction d with
+      | zero => intro r r' h; exact (hstep r r' (by omega)).1
+      | succ d ih =>
+        intro r r' h
+        have hmid : r'.val - 1 < m := by omega
+        exact (ih r ⟨r'.val - 1, hmid⟩ (by simp only; omega)).trans
+          (hstep ⟨r'.val - 1, hmid⟩ r' (by simp only; omega)).1
+    intro r r' h
+    exact key (r'.val - r.val - 1) r r' (by omega)
+  -- the times of a passage are at most its end
+  have hTle : ∀ q, samePassage (fam.centre q) i j e → (fam.centre q).time ≤ e.2 := by
+    intro q hq
+    obtain ⟨-, -, -, -, ht⟩ := hV2 q
+    obtain ⟨ha, hc, hp⟩ := hq
+    have := ht.2
+    rw [hp] at this
+    exact this
+  -- distinct centres of the passage have distinct times
+  have hdist : ∀ x y, samePassage (fam.centre x) i j e → samePassage (fam.centre y) i j e →
+      x ≠ y → (fam.centre x).time ≠ (fam.centre y).time := by
+    intro x y hx hy hne heq
+    obtain ⟨rx, hrx⟩ := (hmem x).1 hx
+    obtain ⟨ry, hry⟩ := (hmem y).1 hy
+    rcases Nat.lt_trichotomy rx.val ry.val with h | h | h
+    · have := hmono rx ry h
+      rw [hrx, hry] at this
+      exact absurd heq (ne_of_lt this)
+    · have hrxy : rx = ry := Fin.ext h
+      exact hne (by rw [← hrx, ← hry, hrxy])
+    · have := hmono ry rx h
+      rw [hrx, hry] at this
+      exact absurd heq (ne_of_gt this)
+  -- two centres of one key: the later one ends the passage
+  have hpair : ∀ x y, samePassage (fam.centre x) i j e → samePassage (fam.centre y) i j e →
+      centreKey p a H s (fam.centre x) = centreKey p a H s (fam.centre y) →
+      (fam.centre x).time < (fam.centre y).time → (fam.centre y).time = e.2 := by
+    intro x y hx hy hk hxy
+    have hxa : (fam.centre x).anchor = i := hx.1
+    have hya : (fam.centre y).anchor = i := hy.1
+    obtain ⟨rx, hrx⟩ := (hmem x).1 hx
+    obtain ⟨ry, hry⟩ := (hmem y).1 hy
+    have hlt' : rx.val < ry.val := by
+      rcases Nat.lt_trichotomy rx.val ry.val with h | h | h
+      · exact h
+      · have hrxy : rx = ry := Fin.ext h
+        have hxy' : x = y := by rw [← hrx, ← hry, hrxy]
+        subst hxy'
+        exact absurd hxy (lt_irrefl _)
+      · have := hmono ry rx h
+        rw [hry, hrx] at this
+        linarith
+    have h1lt : rx.val + 1 < m := by omega
+    obtain ⟨hlt1, hdef1, -⟩ := hstep rx ⟨rx.val + 1, h1lt⟩ rfl
+
+    rw [hrx] at hlt1 hdef1
+    -- the successor of x lies no later than y
+    have hle : (fam.centre (seq ⟨rx.val + 1, h1lt⟩)).time ≤ (fam.centre y).time := by
+      rcases Nat.lt_or_ge (rx.val + 1) ry.val with h | h
+      · have := hmono ⟨rx.val + 1, h1lt⟩ ry h
+        rw [hry] at this
+        exact this.le
+      · have hr : (⟨rx.val + 1, h1lt⟩ : Fin m) = ry := Fin.ext (by show rx.val + 1 = ry.val; omega)
+        rw [hr, hry]
+    have hyE := hTle y hy
+    by_contra hne
+    have hlt2 : (fam.centre y).time < e.2 := lt_of_le_of_ne hyE hne
+    -- the successor step is the height step, not the end of the passage
+    have hT1 : (fam.centre (seq ⟨rx.val + 1, h1lt⟩)).time =
+        (fam.centre x).time + tentHeight p a H s (fam.centre x).time i / 64 := by
+      rcases min_choice e.2 ((fam.centre x).time + tentHeight p a H s (fam.centre x).time i / 64) with hm | hm
+      · rw [hm] at hdef1; linarith
+      · rw [hm] at hdef1; exact hdef1
+    have hh : 0 < tentHeight p a H s (fam.centre x).time i := by
+      have : 0 < tentHeight p a H s (fam.centre x).time i / 64 := by linarith
+      linarith
+    -- the height is at least its dyadic unit, which fixes the key
+    have hkS := congrArg GroupKey.scale hk
+    have hkC := congrArg GroupKey.cell hk
+    simp only [centreKey] at hkS hkC
+    rw [hxa, hya] at hkS hkC
+    have hU : heightUnit (heightIndex (tentHeight p a H s (fam.centre x).time i)) ≤
+        tentHeight p a H s (fam.centre x).time i := inc_height_ge_unit hh rfl
+    have hUpos : 0 < heightUnit (heightIndex (tentHeight p a H s (fam.centre x).time i)) := by
+      unfold heightUnit; exact zpow_pos (by norm_num) _
+    rw [← hkS] at hkC
+    unfold longCellIndex at hkC
+    have hL : 0 < cellLength (heightUnit (heightIndex (tentHeight p a H s (fam.centre x).time i))) := by
+      unfold cellLength longTheta
+      exact div_pos (mul_pos (by norm_num) hUpos) (by norm_num)
+    have habs := Int.abs_sub_lt_one_of_floor_eq_floor hkC
+    rw [← sub_div, abs_div, abs_of_pos hL, div_lt_one hL] at habs
+    have hcell := abs_lt.1 habs
+    unfold cellLength longTheta at hcell
+    unfold cellLength longTheta at hL
+    unfold longTheta at hU hUpos
+    have hsx : 0 < (fam.centre y).time - (fam.centre x).time := by linarith
+    linarith [hcell.2, hle, hT1, hU, hUpos, hh]
+  -- three distinct centres of one passage are impossible
+  have hsorted : ∀ x y z : Fin fam.count, samePassage (fam.centre x) i j e →
+      samePassage (fam.centre y) i j e → samePassage (fam.centre z) i j e →
+      centreKey p a H s (fam.centre x) = centreKey p a H s (fam.centre y) →
+      (fam.centre x).time < (fam.centre y).time → (fam.centre y).time < (fam.centre z).time →
+      False := by
+    intro x y z hx hy hz hk hxy hyz
+    have := hpair x y hx hy hk hxy
+    have := hTle z hz
+    linarith
+  have h12' := hdist q1 q2 hs1 hs2 h12
+  have h13' := hdist q1 q3 hs1 hs3 h13
+  have h23' := hdist q2 q3 hs2 hs3 h23
+  rcases lt_or_gt_of_ne h12' with c12 | c12 <;> rcases lt_or_gt_of_ne h13' with c13 | c13 <;>
+    rcases lt_or_gt_of_ne h23' with c23 | c23 <;>
+    first
+    | exact hsorted q1 q2 q3 hs1 hs2 hs3 hk12 c12 c23
+    | exact hsorted q1 q3 q2 hs1 hs3 hs2 hk13 c13 (by linarith)
+    | exact hsorted q2 q1 q3 hs2 hs1 hs3 (hk12.symm) (by linarith) (by linarith)
+    | exact hsorted q2 q3 q1 hs2 hs3 hs1 hk23 (by linarith) (by linarith)
+    | exact hsorted q3 q1 q2 hs3 hs1 hs2 (hk13.symm) (by linarith) (by linarith)
+    | exact hsorted q3 q2 q1 hs3 hs2 hs1 hk23.symm (by linarith) (by linarith)
+
+/-- Distinct excursions of one function at one level have disjoint interiors: the endpoints of each
+lie on the level, while the interior lies strictly below it. -/
+theorem excursion_disjoint {r : ℝ → ℝ} {T ρ : ℝ} {e e' : ℝ × ℝ} (hD : DeepExcursion r T ρ e)
+    (hD' : DeepExcursion r T ρ e') (hne : e ≠ e') : Disjoint (Ioo e.1 e.2) (Ioo e'.1 e'.2) := by
+  obtain ⟨-, hA1, -, hA3, hA4, hA5, -⟩ := hD
+  obtain ⟨-, hB1, -, hB3, hB4, hB5, -⟩ := hD'
+  rw [Set.disjoint_left]
+  intro x hx hx'
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hx1', hx2'⟩ := hx'
+  rcases lt_trichotomy e.1 e'.1 with h1 | h1 | h1
+  · have hmem : e'.1 ∈ Ioo e.1 e.2 := ⟨h1, by linarith⟩
+    have := hA5 _ hmem
+    linarith
+  · rcases lt_trichotomy e.2 e'.2 with h2 | h2 | h2
+    · have hmem : e.2 ∈ Ioo e'.1 e'.2 := ⟨by linarith, h2⟩
+      have := hB5 _ hmem
+      linarith
+    · exact hne (Prod.ext h1 h2)
+    · have hmem : e'.2 ∈ Ioo e.1 e.2 := ⟨by linarith, h2⟩
+      have := hA5 _ hmem
+      linarith
+  · have hmem : e.1 ∈ Ioo e'.1 e'.2 := ⟨h1, by linarith⟩
+    have := hB5 _ hmem
+    linarith
+
+/-- (GM6) Same unordered pair, same key: at most two passages (`GM4`; excursions of one pair at one level are interior-disjoint,
+`excursions_enumerable`/`DeepExcursion`), so at most `2 × 2 = 4` centres per pair of labels in a group. -/
+theorem at_most_four_centres_per_pair {n : ℕ} (p : StressParams) (a : StressPaths n) (full : FullStress p a)
+    (H s rho : ℝ) (hL : StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧
+      rho ∈ Icc (1/2:ℝ) 1 ∧ negativeTentBudget p a full H s rho) (fam : CentreFamily n)
+    (hfam : fam.Valid p a H s rho)
+    (K : GroupKey) (i j : Fin n) (hij : i < j) :
+    ((groupCentres p a H s fam K).filter (fun q =>
+      (fam.centre q).anchor = i ∧ (fam.centre q).companion = j)).card ≤ 4 := by
+  obtain ⟨hsd, -, hspeed, hs, -, -⟩ := hL
+  set S := (groupCentres p a H s fam K).filter (fun q =>
+    (fam.centre q).anchor = i ∧ (fam.centre q).companion = j) with hS
+  have hN2 : (2:ℝ) ≤ p.N := by
+    have := hsd.valid.1
+    exact_mod_cast this
+  have hH : 0 < H := StressChord.speedScale_pos hspeed
+  have hposH : ∀ t : ℝ, ∀ i' : Fin n, 0 < tentHeight p a H s t i' := by
+    intro t i'
+    have hLpos : 0 < logScale p.N := by
+      unfold logScale
+      apply Real.log_pos
+      linarith
+    have hkpos : (0:ℝ) < p.k := by
+      have : (1:ℝ) ≤ p.k := by exact_mod_cast hsd.valid.2.1
+      linarith
+    have hlam : 0 < p.lam := hsd.valid.2.2.2.2.2.2.2.1
+    have hell : 0 < ell p H := by unfold ell; exact div_pos hlam (pow_pos hH 2)
+    have htE : 0 < tentEta p := by unfold tentEta; exact Real.rpow_pos_of_pos hLpos _
+    have hsq : 0 < Real.sqrt (tentEta p/(p.k*ell p H)) :=
+      Real.sqrt_pos.2 (div_pos htE (mul_pos hkpos hell))
+    exact lt_of_lt_of_le hsq ((tent_height_facts p a hsd H s hspeed hs i').2 t).1
+  -- membership in the pair's centres of the key
+  have hcen : ∀ q ∈ S, centreKey p a H s (fam.centre q) = K ∧ (fam.centre q).anchor = i ∧
+      (fam.centre q).companion = j := by
+    intro q hq
+    obtain ⟨hg, hpair⟩ := Finset.mem_filter.1 hq
+    exact ⟨(Finset.mem_filter.1 hg).2, hpair.1, hpair.2⟩
+  -- the scale and cell of the key, read off from any of its centres
+  have hKinfo : ∀ q, centreKey p a H s (fam.centre q) = K → (fam.centre q).anchor = i →
+      K.scale = heightIndex (tentHeight p a H s (fam.centre q).time i) ∧
+      K.cell = longCellIndex (heightUnit K.scale) (fam.centre q).time := by
+    intro q hq ha
+    subst hq
+    refine ⟨?_, ?_⟩ <;> simp [centreKey, ha]
+  -- the centres of one passage: at most two
+  have hfib : ∀ e : ℝ × ℝ, (S.filter (fun q => (fam.centre q).passage = e)).card ≤ 2 := by
+    intro e
+    by_contra hc
+    push_neg at hc
+    obtain ⟨c1, c2, c3, h1, h2, h3, n12, n13, n23⟩ := Finset.two_lt_card_iff.1 hc
+    obtain ⟨m1, p1⟩ := Finset.mem_filter.1 h1
+    obtain ⟨m2, p2⟩ := Finset.mem_filter.1 h2
+    obtain ⟨m3, p3⟩ := Finset.mem_filter.1 h3
+    obtain ⟨k1, a1, b1⟩ := hcen c1 m1
+    obtain ⟨k2, a2, b2⟩ := hcen c2 m2
+    obtain ⟨k3, a3, b3⟩ := hcen c3 m3
+    exact at_most_two_centres_per_key p a H s rho fam hfam i j e c1 c2 c3 n12 n13 n23
+      ⟨a1, b1, p1⟩ ⟨a2, b2, p2⟩ ⟨a3, b3, p3⟩ (k1.trans k2.symm) (k1.trans k3.symm)
+  -- the centres of the pair: retained excursion, time in the passage, long passage
+  have hcent : ∀ q ∈ S, retainedExcursion a H s rho i j (fam.centre q).passage ∧
+      (fam.centre q).time ∈ Icc (fam.centre q).passage.1 (fam.centre q).passage.2 ∧
+      longPassage p a H s i (fam.centre q).passage := by
+    intro q hq
+    obtain ⟨-, ha, hc⟩ := hcen q hq
+    obtain ⟨-, hret, hlp, -, ht⟩ := hfam.2.1 q
+    rw [ha, hc] at hret
+    rw [ha] at hlp
+    exact ⟨hret, ht, hlp⟩
+  -- at most two passages: three passages would give three intervals meeting one cell
+  have hpas : (S.image (fun q => (fam.centre q).passage)).card ≤ 2 := by
+    by_contra hc
+    push_neg at hc
+    obtain ⟨e0, e1, e2, h0, h1, h2, n01, n02, n12⟩ := Finset.two_lt_card_iff.1 hc
+    obtain ⟨q0, hq0, rfl⟩ := Finset.mem_image.1 h0
+    obtain ⟨q1, hq1, rfl⟩ := Finset.mem_image.1 h1
+    obtain ⟨q2, hq2, rfl⟩ := Finset.mem_image.1 h2
+    have hUpos : 0 < heightUnit K.scale := by
+      unfold heightUnit; exact zpow_pos (by norm_num) _
+    have hL0 : 0 < cellLength (heightUnit K.scale) := by
+      unfold cellLength longTheta; exact div_pos (mul_pos (by norm_num) hUpos) (by norm_num)
+    -- per centre of the key: length, and time inside the cell
+    have hone : ∀ q ∈ S, heightUnit K.scale / 200 ≤ (fam.centre q).passage.2 - (fam.centre q).passage.1 ∧
+        ((K.cell : ℝ) * cellLength (heightUnit K.scale) ≤ (fam.centre q).time ∧
+          (fam.centre q).time ≤ ((K.cell : ℝ) + 1) * cellLength (heightUnit K.scale)) := by
+      intro q hq
+      obtain ⟨hk, ha, -⟩ := hcen q hq
+      obtain ⟨hret', ht, hlp⟩ := hcent q hq
+      obtain ⟨hj, hc⟩ := hKinfo q hk ha
+      have hUle : heightUnit K.scale ≤ tentHeight p a H s (fam.centre q).time i :=
+        inc_height_ge_unit (hposH _ i) hj.symm
+      have hlip := (tent_height_facts p a hsd H s hspeed hs i).1
+      have hlen := inc_longPassage_len hlip hlp _ ht
+      refine ⟨by linarith, ?_, ?_⟩
+      · have hfl : ((K.cell : ℤ) : ℝ) ≤ (fam.centre q).time / cellLength (heightUnit K.scale) := by
+          rw [hc]; unfold longCellIndex; exact Int.floor_le _
+        rw [le_div_iff₀ hL0] at hfl
+        exact hfl
+      · have hfl : (fam.centre q).time / cellLength (heightUnit K.scale) < ((K.cell : ℤ) : ℝ) + 1 := by
+          rw [hc]; unfold longCellIndex; exact Int.lt_floor_add_one _
+        rw [div_lt_iff₀ hL0] at hfl
+        linarith
+    obtain ⟨hl0, hc0⟩ := hone q0 hq0
+    obtain ⟨hl1, hc1⟩ := hone q1 hq1
+    obtain ⟨hl2, hc2⟩ := hone q2 hq2
+    obtain ⟨hr0, ht0, -⟩ := hcent q0 hq0
+    obtain ⟨hr1, ht1, -⟩ := hcent q1 hq1
+    obtain ⟨hr2, ht2, -⟩ := hcent q2 hq2
+    have hℓ : 0 < heightUnit K.scale / 200 := by positivity
+    have hcd : ((K.cell : ℝ) + 1) * cellLength (heightUnit K.scale) - (K.cell : ℝ) * cellLength (heightUnit K.scale)
+        < heightUnit K.scale / 200 := by
+      unfold cellLength longTheta at *
+      nlinarith
+    exact three_intervals_impossible hℓ hcd
+      ![(fam.centre q0).passage, (fam.centre q1).passage, (fam.centre q2).passage]
+      (by
+        intro r
+        fin_cases r
+        · exact hl0
+        · exact hl1
+        · exact hl2)
+      (by
+        intro r
+        fin_cases r
+        · exact ⟨(fam.centre q0).time, ⟨ht0.1, ht0.2⟩, hc0.1, hc0.2⟩
+        · exact ⟨(fam.centre q1).time, ⟨ht1.1, ht1.2⟩, hc1.1, hc1.2⟩
+        · exact ⟨(fam.centre q2).time, ⟨ht2.1, ht2.2⟩, hc2.1, hc2.2⟩)
+      (by
+        intro r r' hne
+        fin_cases r <;> fin_cases r'
+        · exact absurd rfl hne
+        · exact excursion_disjoint hr0.1 hr1.1 n01
+        · exact excursion_disjoint hr0.1 hr2.1 n02
+        · exact (excursion_disjoint hr0.1 hr1.1 n01).symm
+        · exact absurd rfl hne
+        · exact excursion_disjoint hr1.1 hr2.1 n12
+        · exact (excursion_disjoint hr0.1 hr2.1 n02).symm
+        · exact (excursion_disjoint hr1.1 hr2.1 n12).symm
+        · exact absurd rfl hne)
+  calc S.card ≤ 2 * (S.image (fun q => (fam.centre q).passage)).card :=
+        Finset.card_le_mul_card_image S 2 (fun e _ => hfib e)
+    _ ≤ 2 * 2 := Nat.mul_le_mul_left _ hpas
+    _ = 4 := by norm_num
+
+end RepulsiveChaos
