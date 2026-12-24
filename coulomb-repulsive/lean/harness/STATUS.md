@@ -209,7 +209,8 @@
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
 | BLOCKS RC6, RC8 | `pair_window_impulse`, `pair_window_work`, `impulse_bins_bound`, `work_bins_bound`, `crossing_partner_count_inactive`, **`regular_crossing`** (library statement) | `Blocks/{Pair,PairBins,PartnerInactive,CrossingScale,CrossingAssembly,Impulse}.lean` | PROVED (haikuC37), standard axioms; statement unchanged. 29 open statements in Part D |
-| BLOCKS MI1, MI2, MI5, MI3 (first clause) | `radialLog_size_bounds`, `velocityJ_bounds`, `mixed_scale_arith`, `mixed_endpoint_bound` | `Blocks/{MixedBounds,MixedScale,MixedEndpoint,MixedJumps}.lean` | PROVED (haikuC37), standard axioms. Blueprint MI3, MI4 corrected (no jump sum) |
+| BLOCKS MI1, MI2, MI3, MI5 | `radialLog_size_bounds`, `velocityJ_bounds`, `mixed_scale_arith`, `mixed_endpoint_and_rows` | `Blocks/{MixedBounds,MixedScale,MixedEndpoint,MixedJumps}.lean` | PROVED (haikuC37), standard axioms. Blueprint MI3, MI4 corrected (no jump sum) |
+| BLOCKS RS1, RS2, RS6, RS7 | `dimForce_scaling`, `coreForce_radial`, `growing_list_of_trace`, `exterior_occupation_of_regular` | `Blocks/Scaling/{Force,Occupation}.lean` | PROVED (haikuC37), standard axioms |
 | Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
