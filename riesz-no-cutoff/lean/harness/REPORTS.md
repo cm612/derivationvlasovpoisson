@@ -425,3 +425,12 @@ GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
 - done — `ProofsB.exists_regularisedKernel_lipschitz` covers `d=0` (zero kernel) and `d>0` (local zero, compact annulus, exact Riesz tail); `ProofsB.exists_regularisedKernel_flow` gives the measurable global group flow and Liouville preservation.
 - Exact term for `exists_regularisedParticleFlow`: `by obtain ⟨S, hflow, hmeas, hadd, hmp⟩ := ProofsB.exists_regularisedKernel_flow (χ := χ) hχ hd N; exact ⟨S, hflow.zero, hmeas, (fun t Z => by change HasDerivAt (fun s => S s Z) (ProofsB.regField (regularisedKernel 2 χ d) (S t Z)) t; exact hflow.deriv Z t), hadd, hmp⟩`.
 - Checks — the exact term and both auxiliary theorems have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18623 jobs. No forbidden construct or direct `Short`/`Long` import.
+
+
+## 2026-12-24 — STATEMENT_ISSUE: event–affinity measurability
+
+- Branch/commit: `team-b/main` `6fca95c1863a6fb34ead529bf2506d8e380fcd58`; frozen `fixedEventProbability_le_exp_mul_affinity` is unchanged and still open.
+- STATEMENT_ISSUE — the statement lacks measurability of `productDensity (fixedQ choice f N t)`. Positive pointwise density alone does not make a nonmeasurable `withDensity` law equivalent to volume, so the RN event–affinity argument can fail; the reported singular mechanism is not yet a compiled counterexample. Review is required before closing the frozen node.
+- done — `ProofsB.fixedEventProbability_le_exp_mul_affinity_of_measurable` proves the estimate with explicit `hq_meas`; `..._of_profile_measurable` derives it from `Measurable (f t)`, and two helpers discharge this for finite/smooth fixed data from `contDiff_time`.
+- Conditional closing term if `hq_meas` is approved: `exact ProofsB.fixedEventProbability_le_exp_mul_affinity_of_measurable N choice S f t x hF hQ hq_pos hq_meas`. Alternatively, with `hf_meas`, use `..._of_profile_measurable N choice S f t x hF hQ hq_pos hf_meas`.
+- Checks — all four repaired/support declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18627 jobs. No frozen statement was edited and no closure is claimed without the extra hypothesis.
