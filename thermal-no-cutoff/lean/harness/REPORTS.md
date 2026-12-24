@@ -181,3 +181,9 @@ every measurable subset of the survival domain, then derives
 inverse measurability by preimage identity and restricted
 MeasurePreserving by image equality. No statement file imported.
 Next FE (excluding FE6 owned by haikuC59).
+
+### P — FE1 and FE9 checkpoint, 2026-12-24
+`Infra/Flow/Laws.lean`: exact generic finite product density
+`fe_pi_withDensity` and periodic acceleration identity
+`fe_accel_wrap` build (6912 jobs); both have only the three
+standard axioms. Next FE2–FE5, FE7–FE8 and FE10.
