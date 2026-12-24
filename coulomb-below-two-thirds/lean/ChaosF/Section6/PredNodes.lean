@@ -104,10 +104,36 @@ theorem probe_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A �
           ∏ e ∈ S₁, if ∃ t ∈ Icc F.α F.θ, ‖(F.rel s Zh (M e).1 (M e).2 t).1‖ ≤ A * scRf N then ENNReal.ofReal (C * (z e / scRf N) ^ 2) else 0 := by
   sorry
 
+/-- A candidate has a weight comparable to the maximal one: the visit is within `A R` and the weight is computed at the radius `(A+1) R` on the full horizon. -/
+theorem cand_weight (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (i j : Fin N), F.Cand s Zh A (Icc F.α F.θ) i j →
+      ‖(Zh i).2‖ ≤ logScale N ^ 2 → ‖(Zh j).2‖ ≤ logScale N ^ 2 → jStar N ≤ C * logScale N ^ 2 * F.Jw s Zh (A + 1) (F.hor N) i j := by
+  sorry
+
+/-- The canonical lists decrease with the radius, also between an array and a shift of it by at most `R` (the graph at the radius `A + 4` contains the graph of the shifted array at the radius `A`). -/
+theorem canon_shift (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (m₁ : ℕ) :
+    ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) →
+      F.canon s Zh (A + 4) m₁ ⊆ F.canon s Zh A m₁ ∧ F.canon s Zh (A + 4) m₁ ⊆ F.canon s (shift Zh ξ) A m₁ ∧ F.canon s (shift Zh ξ) (A + 4) m₁ ⊆ F.canon s Zh A m₁ := by
+  sorry
+
 /-! ## The variables `Z_e^C` of a matching -/
 
+/-- The cap, and the dependence on the positions outside the class: `Z_e^C` does not depend on `ω_d`, `d ∈ C`, `d ≠ e`. -/
+theorem xval_cap_ind (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (n : ℕ) (M : Fin n → Fin N × Fin N), IsMatching M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ →
+      ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)) (e : Fin n), e ∈ C₁ → (∀ ω, |F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω e| ≤ C * sStar2 F.E N) ∧
+        ∀ ω ω' : Fin n → Pos × Pos, ω e = ω' e → (∀ d, d ∉ C₁ → ω d = ω' d) → F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω e = F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω' e := by
+  sorry
+
+/-- The total price of a matching, from `Coarse.sumC`. -/
+theorem price_total (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
+    ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
+      ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M →
+        ∑ e, ∑ d ∈ Finset.univ.erase e, F.price s A Zh M e d ≤ C' * logScale N ^ m * (scRf N / scRho N) * (N * scTau N * scRho N * (scTau N ^ 2 * ff N) + likelihoodScale N * jStar N) := by
+  sorry
+
 theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (F : Pred) (N : ℕ) (s : ℝ) (h : F.Setup s P Bs T pad Cf cf N) (t₁ t₂ : ℝ) (h₁ : s ≤ t₁) (h₂ : t₁ ≤ t₂) (h₃ : t₂ ≤ F.θ) :
-    (∀ (J := Icc t₁ t₂) (i j : Fin N), Measurable fun Z : Config N => F.mult s Z i j * F.work s Z J i j) ∧
+    (∀ i j : Fin N, Measurable fun Z : Config N => F.mult s Z i j * F.work s Z (Icc t₁ t₂) i j) ∧
     ∀ (Zh : Config N) (ξ : Fin N → Pos) (n : ℕ) (M : Fin n → Fin N × Fin N) (C : Finset (Fin n)) (e : Fin n), Measurable fun ω => F.Xval s Zh (Icc t₁ t₂) M ξ C ω e := by
   sorry
 
@@ -115,14 +141,14 @@ theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
 theorem frozen_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)), ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
-        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh A (Icc F.α F.θ) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) := by
+        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) := by
   sorry
 
 /-- **The conditional second moment** (L5816-5823). -/
 theorem frozen_second (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (e : Fin n) (ω : Fin n → Pos × Pos),
-        ∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ Finset.univ (Function.update ω e x) e ^ 2 ∂(F.pairLaw s Zh M e) ≤ C' * logScale N * (charge N / scRho N) * F.Jw s Zh A (Icc F.α F.θ) (M e).1 (M e).2 := by
+        ∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ Finset.univ (Function.update ω e x) e ^ 2 ∂(F.pairLaw s Zh M e) ≤ C' * logScale N * (charge N / scRho N) * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 := by
   sorry
 
 /-- **The price of a change of class** (L5824-5836): for nested classes, conditionally on all the other positions. -/
@@ -152,8 +178,8 @@ theorem matching_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
   sorry
 
 /-- **Lemma `new:predlemma`** for the canonical list of the array itself: under the product law at the launch time, the predictor sum over the canonical list, without marker, is `≪ p τ`.
-From `matching_sum`: greedy colouring of the candidates of the coarse list into `≤ Λ` matchings.  The candidates which are not selected are paid in absolute value (L9889-9893): `probe_product` on each shell gives products of
-`Λ J_e`, whose sum is `≪ p τ` by `Coarse.sumB`, and the exponential moment at the cap `q/ε` costs `Λ p q/ε`.  Exchanging the canonical list of the array and the coarse list costs `Λ p` labels at `≤ Λ q/ε` each, and `q/ε ≪ τ`. -/
+`matching_sum` and `coarse_tests` are applied at the radius `A + 4` (`canon_shift`).  Greedy colouring of the candidates of the coarse list into `≤ Λ` matchings.  The candidates which are not selected are paid in absolute value (L9889-9893): `probe_product` on each shell gives products of
+`Λ J_e` (`cand_weight`), whose sum is `≪ p τ` by `Coarse.sumB`, and the exponential moment at the cap `q/ε` costs `Λ p q/ε`.  Exchanging the canonical list of the array and the coarse list costs `Λ p` labels at `≤ Λ q/ε` each, and `q/ε ≪ τ`. -/
 theorem initial_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ →
       SampleGood a 1 (productLaw F.E.f s N) {Z | |F.Pi s Z (fun _ => 0) (Icc t₁ t₂) (F.canon s Z A m₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N)} := by

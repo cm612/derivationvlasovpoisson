@@ -7,7 +7,8 @@ public import ChaosF.Section6.PredNodes
 `Π_s^E[J]` is `Pred.Pi` on the canonical list at `s`.  With `E_a` the marker at `a`, `I = [a, b₁]` and `T̂` the end of the interval at the level considered,
 `Π_a^{E_a}[a, T̂] = Π_a^{E_a}[I] + Π_{b₁}^{I}[b₁, T̂] + O_L(P_I s_*²) + O(p h N^{-c})` is the sum of `marker_outer`/`marker_inner` (one array: change of the marker) and `outer_restart`/`inner_restart` (two arrays, the same marker).
 Outer level: `T̂ = θ`, markers `outMark`; inner level: `T̂` the end of the outer step, markers `inMark` of the preceding inner step, zero at the start of the outer step.
-`current_step` compares `Π_a^∅[I]` with the reference work on an inner step.  Together with `initial_sum` and `contact_count` they give `fine_work` by telescoping.
+`current_step` compares `Π_a^∅[I]` with the reference work on an inner step.  Together with `initial_sum` and `contact_count` they give `fine_work` by telescoping (`avgLen` is a multiple of `outerLen`, so each outer step lies in one averaging interval).
+The power savings `N^{-c}` in these statements are small: some comparisons have the margin `6·10^{-5}` only, so `c < 6·10^{-5}`.
 -/
 
 @[expose] public section
@@ -21,6 +22,21 @@ namespace S6
 
 /-- The predictor sum on the canonical list. -/
 noncomputable def Pred.PiC (F : Pred) {N : ℕ} (A : ℝ) (m₁ : ℕ) (s : ℝ) (Z : Config N) (Em : ℝ → ℝ) (J : Set ℝ) : ℝ := F.Pi s Z Em J (F.canon s Z A m₁)
+
+/-! ## Rules used in the assembly -/
+
+/-- Finitely many sample events, at most `N^k` of them, give one tested statement; the confidence `a + 1` absorbs their number. -/
+theorem Tested.of_family (a : ℝ) (k : ℕ) : ∃ N₀ : ℕ, ∀ (E : Env) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ (ι : Type) [Fintype ι], (Fintype.card ι : ℝ) ≤ (N : ℝ) ^ k → ∀ (s : ι → ℝ) (G : ι → Set (Config N)),
+    (∀ j, s j ∈ Icc 0 E.T ∧ SampleGood (a + 1) 1 (productLaw E.f (s j) N) (G j)) → ∀ Q : (ℝ → Config N) → ℝ → Prop,
+      (∀ te ∈ obsMesh E.T N, ∀ Z : ℝ → Config N, E.Solution Z → (∀ j, s j ≤ te → Z (s j) ∈ G j) → Q Z te) → Tested E a k Q := by
+  sorry
+
+/-- Additivity in the interval of integration, and the values of the marker. -/
+theorem Pred.Pi_add (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Z : Config N) (Em : ℝ → ℝ) (S : Finset (Fin N)),
+      (∀ t₁ t₂ t₃, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ t₃ → t₃ ≤ F.θ → F.Pi s Z Em (Icc t₁ t₃) S = F.Pi s Z Em (Icc t₁ t₂) S + F.Pi s Z Em (Icc t₂ t₃) S) ∧
+      (∀ t, F.Pi s Z Em (Icc t t) S = 0) ∧ (∀ i j, F.mark s Z (fun _ => 0) i j = 1) ∧ ((∀ t, Em t ∈ Icc (0 : ℝ) 1) → ∀ i j, F.mark s Z Em i j ∈ Icc (0 : ℝ) 1) := by
+  sorry
 
 /-! ## Absolute charges -/
 

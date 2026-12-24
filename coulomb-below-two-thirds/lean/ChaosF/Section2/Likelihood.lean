@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section2.Proofs.LikLikelihoodTransfer
 public import ChaosF.Section2.Proofs.LikStopTimeFacts
 public import ChaosF.Section2.Proofs.LikExceptionalTimes
 public import ChaosF.Section2.Proofs.LikCharacteristicsTransport
@@ -52,8 +53,8 @@ theorem stopTime_facts {K : Pos → Pos} (hK : General.FlowKernel K) {T pad C c 
 theorem likelihood_transfer {K : Pos → Pos} (hK : General.FlowKernel K) {T pad C c H : ℝ} (hH : 0 < H) {f : ℝ → Phase → ℝ}
     (hf : ChaosData T pad C c f) {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : t ∈ Icc 0 T) (A : Set (Config N)) :
     productLaw f 0 N {Z | t ≤ General.stopTime K f T H Z ∧ General.flow K t Z ∈ A} ≤
-      ENNReal.ofReal (Real.exp H) * productLaw f t N A := by
-  sorry
+      ENNReal.ofReal (Real.exp H) * productLaw f t N A :=
+  Proofs.likelihood_transfer_proof hK hH hf hN ht A
 
 /-- **F-L3**, the Vlasov characteristics transport the product law (L427-429), in both time directions: a test at the time `s` on the characteristics issued
 at the time `t` from independent marks is a test under `G_s`. -/

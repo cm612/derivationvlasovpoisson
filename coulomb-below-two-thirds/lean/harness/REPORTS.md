@@ -231,3 +231,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior likelihood derivatives
 `productLog_contDiff`, `productLog_third`, `productLog_local_third`, `local_good_hessian` checked, standard axioms only. Parameter third derivative bound k Cstar m^27 holds across the closed cube, and changing the frozen Hessian between good point and centre costs N ||B−B'|| with within-derivatives unchanged by restriction.
+
+### W1 — B posterior selection
+`unitCubeSample_approximates`, `good_error_continuousOn`, `fisher_continuousOn` kernel checked with standard axioms only. A true good point in a trimmed cube yields a deterministic countable sample with relaxed threshold 2G, using the continuous good-error function on the closed cube. This gives a measurable retained-component event without any measurable choice of quadratic approximation.

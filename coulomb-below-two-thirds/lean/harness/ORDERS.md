@@ -145,3 +145,13 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 ## 14:42 UTC: four likelihood nodes closed
 
 `characteristics_transport`, `exceptional_times`, `likelihood_derivative`, `stopTime_facts` are proved. The remaining three of `Section2/Likelihood.lean` stay with the writer here. Library: 131 open statements (22 of them new, Section 6 and restart).
+
+## 14:54 UTC: Section 9 stated; Section 6 corrected after the audit
+
+- New: `Section9/LongDefs.lean`, `Section9/LongNodes.lean` (9.1, signed work on several blocks, 23 nodes) and `Section9/OmittedNodes.lean` (9.2, 6 nodes). Audit of Section 9 pending; the nodes named below are self-contained and free now.
+- Correction in Section 6 (audit): the weights `Jw` are taken at the radius `A + 1` on the full horizon `[α, α + τ]` (as the TeX says, L5700-5712), so that every candidate has a weight comparable to the maximal one; new glue nodes `cand_weight`, `canon_shift`, `xval_cap_ind`, `price_total`, `Tested.of_family`, `Pred.Pi_add`; no statement was false.
+- `likelihood_transfer` closed. Library: 165 open statements (35 new).
+- **P**, after the list of 14:20: `S9.witness_count` (abstract; proof in the docstring; use it later for `S9.list_visits`, `S9.list_pairs`), then `S9.tube_counts`.
+- **W1**: `lemma_posterior` (Part B) first. Then `Tested.and`, `Tested.prob`, `partition_lengths`, and `S6.Tested.of_family`.
+- **W2**: as before, `S6.staged_sum` first.
+- Taken here: `S9.level_exponents`, `S9.long_params`, `S9.weighted_sampling`.
