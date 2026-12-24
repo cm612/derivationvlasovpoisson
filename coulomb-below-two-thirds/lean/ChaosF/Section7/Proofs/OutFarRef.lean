@@ -13,7 +13,7 @@ open MeasureTheory Set Classical
 open scoped ENNReal
 
 /-- Confidence decrement as in Section 5, canon_inter_good. -/
-private lemma out_grid_inter {N : ℕ} (hN : 2≤N) (a : ℝ) (μ : Measure (Config N)) (G H : Set (Config N))
+lemma out_grid_inter {N : ℕ} (hN : 2≤N) (a : ℝ) (μ : Measure (Config N)) (G H : Set (Config N))
     (hG : SampleGood (a+1) 1 μ G) (hH : SampleGood (a+1) 1 μ H) :
     SampleGood a 1 μ (G∩H) := by
   refine ⟨hG.1.inter hH.1,?_⟩

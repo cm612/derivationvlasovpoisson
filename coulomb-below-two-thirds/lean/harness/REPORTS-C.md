@@ -91,3 +91,11 @@ Two nodes closed cumulatively, no additional node in this batch. Added Section9/
 
 * C1's count handles arbitrary events in a polynomial catalogue, with the constants fixed before the sample size, law and events. Next is its application to all ordinary visits. C2 has the D-cutoff fluctuation estimate with d-scale error for d ≤ D ≤ 1. Next are the annular and absolute row bounds on the same event. With speed at most N² at a test, displacement is at most the fifth power of the charge over the following mesh interval.
 * C5 is extending the far-row comparison to two configurations with prescribed position increments. C3 and C4 next need the capacity and volume applications respectively. C6 awaits predictor imports. The full build is still running.
+
+## 2026-12-24 21:32 UTC — one-list visits and sampled exterior estimates
+
+Two frozen nodes closed cumulatively, none newly closed. Added Section9/Proofs/LngAVisitOne.lean, OmiAbsMean.lean, OmiAbsRows.lean and OmiMesh.lean. Generalized Section7/Proofs/OutFarChange.lean and exported out_grid_inter from OutFarRef.lean. Independent slot build and 16 axiom checks passed, with only propext, Classical.choice and Quot.sound. No new open hypotheses, options or statement issues.
+
+* C1 proved the ordinary first conjunct of OneVisit at the quantifiers of list_visits. The exponent costs are κ/2 for the simultaneous count, κ/5 for enlargement and 3κ/10 for the fixed coefficient. Secondary visits, TwoVisit and VelVisit remain. Next is sharp truncation for force_tests.
+* C2's annular mean and simultaneous absolute rows allow 2d ≤ D ≤ 1. The left-endpoint mesh in omi_tested allows mt = 11. Next is the assembly of far_rows. C5 extended the comparison to arbitrary nearby samples, with the reference flow transporting the law. The fixed-time application is under review.
+* C3 and C4 next need the capacity and volume applications. C6 awaits the predictor imports. The full build continues.
