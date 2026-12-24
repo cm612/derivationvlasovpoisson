@@ -583,3 +583,9 @@ New narrow proof modules `PieceCentring.lean`, `PieceShift.lean`, `PieceKernelMa
 * `piece_value_bound`, `piece_value_parameters`: integrates the bound at actual scales, hence full n=0 inequality, including both marks shifted and baseline τr².
 
 All eleven declarations checked with pinned Lean and standard-only transitive axiom checks. Independently checked the exact frozen Piece definitions and the statement with the three structural facts and n=0 conclusion (not the higher-order conclusions), `ChaosF.S5.piece_derivatives_base` in /tmp/PieceBaseAudit.lean, standard axioms only. The chief can use these proofs when assembling the frozen theorem. This is a partial checkpoint: the remaining interfaces are C³ dependence and scaled first, second and third spatial/velocity derivatives of the reference flow plus differentiated centring/lag integration and chain/product η-weights. Existing Part A `flow_contDiff_two` and Part D `reference_flow_C11` stop at C² / C^{1,1}; no new assumptions or placeholders added. Next working on the higher-order flow/chain interface. S5.visit_weight accepted on main 9940f729.
+
+W1: `ProbeDensity.lean` extends the chief's finite-product Tonelli lemma to any finite index type, proves the finite product density formula and a joint event bound by K^card times volume restricted to unit offsets. Standard axioms only.
+
+W1: `ProbeProbability.lean` proves measurable joint visit event and the simultaneous fixed-time probability estimate ∏ K (4r_e/R)^3 for arbitrary matched product laws with bounded unit-supported first-offset densities. Both standard axioms only.
+
+W1: `ProbeFubini.lean` proves the abstract Tonelli product-of-visit-lengths estimate by simultaneous fixed-time event probabilities and deterministic time supports, with arbitrary finite index set (including empty). Standard axioms only.
