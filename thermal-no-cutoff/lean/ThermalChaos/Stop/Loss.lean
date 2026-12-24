@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Shared.RFlow
 public import ThermalChaos.Stop.SmoothEnergy
 public import ThermalChaos.Stop.Defs
 
@@ -18,8 +19,8 @@ theorem R_lipschitz_flow (g : Geometry) (hg : ValidGeometry g) (s : Sign) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (Z : Config g N) (t₁ t₂ : ℝ), 0 ≤ t₁ → t₁ ≤ t₂ → survives g s t₂ Z →
         |Rval g a (configPos (liveFlow g s t₂ Z)) - Rval g a (configPos (liveFlow g s t₁ Z))| ≤
-          C * (N:ℝ)^2 * ∫ u in Icc t₁ t₂, ∑ i, ‖(liveFlow g s u Z i).2‖ := by
-  sorry
+          C * (N:ℝ)^2 * ∫ u in Icc t₁ t₂, ∑ i, ‖(liveFlow g s u Z i).2‖ :=
+  StopProofs.R_lipschitz_flow_proof g hg s
 
 /-- A11b (TeX L703-709): exit through `R ≥ 100` costs `≤ C(1+T) e^{C M e^{AT}}/N`: reaching `100` from `≤ 50`
 (on `R > 50`) requires variation `≥ 50`; `E_{M,t}` of the variation is bounded via the speed bound
