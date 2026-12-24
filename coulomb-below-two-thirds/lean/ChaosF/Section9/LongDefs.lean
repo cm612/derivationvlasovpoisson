@@ -169,7 +169,7 @@ structure Pm.Big (P : Pm) (m₁ : ℕ) (κ₀ : ℝ) (𝒵₀ : Finset ℝ) : Pr
   m : m₁ ≤ P.m
   κ : 0 < P.κ ∧ P.κ ≤ κ₀
   𝒵 : 𝒵₀ ⊆ P.𝒵 ∧ ∀ x ∈ P.𝒵, 0 < x
-  pos : 0 < P.C ∧ 1 ≤ P.CR ∧ 0 < P.γ
+  pos : 0 < P.C ∧ 1 ≤ P.CR ∧ 0 < P.γ ∧ P.γ ≤ 4
 
 /-- **Budget of `κ`**: a single test uses at most 18 enlargements, hence loses `≤ N^{9κ/10}`, and `witness_count` is applied with `κ/10`; so a count in `ListTests`, `SourceTests` loses at most `N^κ`, where `mean` is the mean of the test before the enlargements.
 The comparisons of exponents with the smallest margins (`6·10^{-5}`, and `10^{-5}` in `level_exponents`) lose at most a fixed multiple of `κ`; `κ₀` in the nodes is chosen accordingly.
@@ -221,7 +221,7 @@ structure SourceTests : Prop where
         (¬ Sec D l' ∧ Meets D (P.Lv N * sc (xT + xDd) N) (P.Lv N * sc xVd N) l l') ∨
         (¬ Sec D l' ∧ Meets D (P.Lv N * sc (xT + xD) N) (P.Lv N * sc xVd N) l l' ∧
           ∃ l'' ∉ D.O, l'' ≠ l ∧ l'' ≠ l' ∧ Meets D (P.Lv N * sc (xT + xf) N) (P.Lv N * sc xVd N) l' l''))).card : ℝ) ≤
-      (N : ℝ) ^ P.κ * (1 + sc (2 * (1 + 3 * xT + 2 * xD) + 4 * xVd - xchi) N * min 1 (U ^ 4))
+      (N : ℝ) ^ P.κ * (1 + sc (2 * (1 + 3 * xT + 2 * xD) + 4 * xVd - xchi) N * (U * min 1 (U ^ 3)))
   centre : ∀ z c : Phase, ‖z‖ ≤ (N : ℝ) ^ P.m → ‖c‖ ≤ (N : ℝ) ^ P.m → ∀ U ∈ Icc (sc xVd N) ((N : ℝ) ^ P.m),
     (((live D.O fun _ => True).filter fun l => Near D z (P.Lv N * sc (xT + xD) N) (P.Lv N * U) l ∧
       ‖Sparse.mark (sc xT N) 0 0 (D.γ 0 l) - c‖ ≤ P.Lv N * sc xVd N).card : ℝ) ≤ P.Lc N
@@ -328,6 +328,8 @@ structure ListTests : Prop where
 structure Ready (T pad Cf cf : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   data : ChaosData T pad Cf cf f
   physical : Physical D T pad f
+  /-- a polynomial box for all labels, also the omitted ones -/
+  box : ∀ i, ‖D.γ 0 i‖ ≤ (N : ℝ) ^ 2
   k_low : likelihoodScale N ≤ D.k
   k_up : D.k ≤ P.CR * likelihoodScale N
   launch : LaunchTests P D
@@ -370,6 +372,23 @@ noncomputable def oldU {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (t
 /-- The deferred terms: the impulse within `b` of the regular members of `𝓤_I` from labels outside their groups. -/
 noncomputable def deferred {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (D : Block N) (H : Entries N) (t : ℝ) : ℝ :=
   ∫ u in (0 : ℝ)..t, ∑ i ∈ oldU R E Z te D u \ cur D H u, ∑ l ∈ Finset.univ.filter (fun l => l ∉ grp D i ∧ D.r u i l ≤ sc xb N), D.F u i l
+
+/-! ## Definitions used by the statements of `LongNodes` and `OmittedNodes` -/
+
+/-- The final lists of the level `x` for the impulse `D'`: straight tubes of width about `T' D_j`, fewer than `N^{-2κ} k D/D'`, with `∑ a U ≤ Λv k (D/D') T' s²/D`. -/
+structure FinalList (P : Pm) {N : ℕ} (D : Block N) (D' x : ℝ) (Lst : Finset VisitTest) : Prop where
+  ok : ∀ τ ∈ Lst, LOk P D τ ∧ τ.B ≤ P.Lv N * sc (xT + x) N ∧ τ.B / τ.U ≤ (N : ℝ) ^ (-P.κ) * sc (xT + x - xD) N
+  card : (Lst.card : ℝ) ≤ (N : ℝ) ^ (-(3 * P.κ)) * (D.k * (sc xD N / D'))
+  mass : ∑ τ ∈ Lst, τ.len * τ.U ≤ P.Lv N * (D.k * (sc xD N / D') * (sc xT N * (charge N / D.ε) / sc xD N))
+
+/-- The score work inside a fixed set on the long interval. -/
+noncomputable def setWork {N : ℕ} (E : Env) (D : Block N) (S : Finset (Fin N)) : ℝ := ∫ u in (0 : ℝ)..D.tf, charge N * pairSum S (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u)
+
+/-- `d_- = min(d, b)`. -/
+noncomputable def dm (N : ℕ) : ℝ := min (scd N) (S3.sc S3.eb N)
+/-- `F_{ii'} ω_{ii'}`, `ω = min(1, r + |w|)`, for a configuration. -/
+noncomputable def Fω {N : ℕ} (E : Env) (Z : Config N) (i i' : Fin N) : ℝ :=
+  charge N * ‖E.K N ((Z i).1 - (Z i').1)‖ * min 1 (‖(Z i).1 - (Z i').1‖ + ‖(Z i).2 - (Z i').2‖)
 
 end S9
 

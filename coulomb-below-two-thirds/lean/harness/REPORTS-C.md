@@ -1,1 +1,69 @@
 # Reports of Team C (written only by Team C, on the branch `team-c/main`; newest entry at the end)
+
+## 2026-12-24 20:41 UTC — first audit on 02f9360e
+
+No nodes closed in this batch. No proof files submitted, axiom checks or heartbeat overrides. The initial library build is running. These are paper checks. Exponents below are in units of 1/1000000 unless indicated otherwise.
+
+### Statement issues for the chief
+
+* **S9.launch_tests, SourceTests.witness** (LongDefs L218–224, TeX L10748–55). The Lean quantifier allows polynomial speed, but the RHS caps the entire speed factor at 1. For any fixed admissible datum, set m=1, z=(0,T'⁻¹ e₁), U=2/T', k=p. Use the second witness alternative. A bounded-speed mark visits the fast path within T'D with probability of order (T'D)². Take order 1/(T'D) disjoint observations spaced by a sufficiently large multiple of T'²D on a compact part of the path. Each position ball has mass of order (T'D)³ by volume preservation and positivity on compact sets. Conditional on this mark, a second mark meets it within T'D† at relative speed between V†/3 and V†/2 with probability of order r=T'³D†²V†⁴. Use a fixed cone and order V†/D† times separated by a sufficiently large multiple of T'D†/V†. Projection makes these events disjoint. The reverse conditional upper bound is also O(r).
+
+  Split the sample in halves. Expected edge count μ has exponent 352066−144996=207070. Disjoint edges are independent, and the expected number of overlapping pairs is O(μNr)=o(μ), so variance is O(μ+μNr). The endpoints cannot be linked to one another at W_r speed. Other group links cost O(N T'³ W_r⁶)=O(N^(-62/1000000)) conditionally. Thus with probability tending to one there are order μ disjoint ordinary singleton witnesses. O(p) deletions have exponent 100315. The stated RHS has exponent 50538 plus the κ loss (at most 10 units). This fails for both β endpoints. Replace min 1 (U^4) by U * min 1 (U^3), as in TubeCounts, or restrict U to at most 1 and use the existing enlargement for logarithmic speeds. The current launch lemma cannot supply ready_tested.
+* **S9.long_inherited** (L150). The second conjunct counts all marked labels. LaunchTests.marks counts only live D.O. The inference fails already for an initially crowded omitted cell. At k=p, V=W_r, the crowd threshold has exponent 75863/2. Put floor(p/2) omitted marks at distinct nearby positions with the same velocity in that cell. They all satisfy Marked at prefix (0,0) without contributing to LaunchTests.marks. The manuscript counts new entries (L10021–25, L10208–11). Filter by live D.O before counting. This illustrates the missing restriction without constructing all Over and Ready hypotheses.
+* **S9.long_score, long_inherited, long_tubes**. Work.Data.box covers every label and Sparse.Data.poly covers the selected set, which includes omissions. Ready.launch.speed excludes D.O. The older run can omit the same labels. Add a polynomial box at launch for all labels to Ready, for instance norm at most N², derived by exponential tails in ready_tested. Also check uniformity in ζ when applying Work.signed_score_bumps, whose constants are chosen after ζ.
+* **S7.omitted_third**, TeX L7981–8031. The sparse-shell deletion uses a count of distinct fine pairs ij with a witness k in a prescribed ball of radius L³h. Visits.ball places i in the ball. Tubes.weighted counts per k and loses the factor f_z when summed over k. Add a sparse triple test in ArrTests and its array proof giving at most Λ₁(1+Nh³ f_z L₀) pairs for each such ball and shell Λ_y<L₀, L₀=N^(20000/1000000). This weaker uniform version leaves gaps 422332 and 339738 using Tubes.row. This is a missing input to the manuscript proof.
+* **Definitions needed by proof files**. Please move S9.dm and Fω out of OmittedNodes, and S9.FinalList and setWork out of LongNodes, into a definitions module. Until then the bounded_set helpers use the unfolded integrand.
+
+### Endpoint checks
+
+* At β=7/10 and 739/1000 respectively the exponents of M are 400000 and 478000, and those of q/ε are −300000 and −261000. The omitted_step unit-column gaps (inner, outer) are (159498,200795) and (81498,122795). The other column uses (q/z²) f_z=τ and has gaps (442332,359738). The omitted_third dense gaps are (160528,79811) and (82528,1811). Both orientations cost a factor of two.
+* MarkSums count exponents (69337,125929), edge (−428744,−372152), fourth (−561103,−967725/2), third (−589430,−476246), partner −565751, slow outer −63830 and −127204. The count times h′h a_mark/R leaves (48821,3650). MultSums count exponents (−6869746/25,−3885021/25) leave (2857121/25,904821/25) after division by Dℓ. These are the same for both endpoints.
+* VisitTest.meanSharp uses D′/2, hence at most 8 times mean₂. Integration of the truncated kernel on the line gives 4/D′². With slab multiplicity R on [0,3T′] the double integral is at most 12T′R²/D′². Using S=261000 at both endpoints gives n=518326, m=97591, m_J=50602, m†=77709, ρ=−175716, χ†=35738. Margins in L10346–53 are 2724,60,22606,63,61. The forest gain at both interpolation endpoints is 60 before losses. Retain a smaller enlargement in the weighted tube construction for later sampling. FinalList.mass and long_tubes use the same enlargement.
+
+C1 is preparing history invariance, C2 the bounded-set virial estimate, C3 tube scales and C4 disjoint tuple counting. C5 next takes the far-row scale identities and C6 the positive multiplier row estimate. No conditional theorem is claimed as closed.
+
+## 2026-12-24 20:47 UTC — tuple counts and the radius of the centred row
+
+No frozen node closed. Added Section7/Proofs/ArrProbeCount.lean and Section7/Proofs/OutFarScales.lean. An independent auditor built both whole files and checked the nine declarations. arr_family_disjoint uses only propext. The other eight use propext, Classical.choice and Quot.sound. No heartbeat overrides.
+
+* C4 proved the factorial bound from a prescribed-family bound, using measurable supersets. In arr_probe_count_of_mean, hfixed still requires the probability of the intersection for each injective family to be at most (ENNReal.ofReal a * q)^k. Here q denotes the enlarged coarse-event measure and a is the probe factor. C4 next proves independence for the disjoint coarse tuples.
+* C5 proved r₀³ = qp and both exact Bernstein identities. The next file applies xt_row_final to the whole source list.
+* C1 is checking the history construction. C2 has a virial draft and is preparing the near projections. C3 has drafted the slab comparisons. C6 has drafted the multiplier row reduction. Those files are unverified. The initial ChaosF build hit a missing Group.olean while two builds overlapped and was stopped. The dependency build is continuing. No new statement changes requested since the first audit.
+
+## 2026-12-24 20:52 UTC — disjoint tuple laws and time slabs
+
+No frozen node closed. Added Section7/Proofs/ArrProbeIndependent.lean and Section9/Proofs/LngCSlabs.lean. An independent auditor rebuilt both files and checked all six public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* C4 has the product probability for measurable events on prescribed disjoint tuples. The fine-to-coarse offset argument must still establish hfixed in arr_probe_count_of_mean. Q allows an offset in slot 1 only.
+* C3 has integral coverage by truncated slabs under nonnegativity and integrability on Ioc 0 t. The application must restrict the integrand to Ioc t₁ t₂ to obtain a hit inside the observation interval.
+* C1's history files, C2's bounded-set and near-projection proofs, C3's scale bounds, C5's fixed-time row and C6's multiplier row remain unverified. The dependency build is being prioritised for Section 9 and the fixed-time row. C5 is preparing the time grid. Next work for C1 is list_visits, for C2 projection verification, for C3 slab localisation, for C4 offset transfer and for C6 the correction impulse.
+
+## 2026-12-24 21:01 UTC — selected offsets and localised slab bounds
+
+No frozen node counted in this batch. Added Section7/Proofs/ArrProbeShift.lean and Section9/Proofs/LngCScales.lean, LngCLocalise.lean. The auditor rebuilt all three and checked 21 declarations including private helpers. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides.
+
+* C4 proved the Tonelli bound when just the selected labels are shifted, under a product density, its translation bound, unit support and measurability of the event. Next is the measurable envelope for arbitrary Q, using the measurable Q′ and almost every reverse translation, then the probe volume bound.
+* C3 proved the slab length, cutoff and width comparisons and the localised integral inequality. It still requires the full slab cap and the implication from positive integrand to simultaneous hit. The mesh comparison uses the unexpanded width. In the slow branch B = Lv aU, so to apply LOk later one must increase the counting speed to Lv U and include its cost. Next is shell integrability.
+* The three history proof files build and the auditor checked all 67 declarations. Whole LongNodes verification is pending. C1 is checking the visit grid. C2 is checking the projection proof and the current set at a prefix. C5 has drafted a mesh argument. C6 has drafted the correction impulse estimate and next needs to absorb the row bound in the denominator. No new frozen statement changes requested.
+
+## 2026-12-24 21:05 UTC — two independently verified Section 9 nodes
+
+| Node | Exact closing term |
+|---|---|
+| S9.exists_long_history | `ChaosF.Proofs.lngA_exists_history_proof hN D hD hk` |
+| S9.near_projections | `ChaosF.Proofs.omi_near_projections χ hχ T pad Cf cf` |
+
+Both full node files built under independent audit. Their frozen statements and hypotheses are unchanged. Each public theorem uses exactly propext, Classical.choice and Quot.sound. Neither depends on an open statement. No heartbeat overrides. The five allocated files have 73 remaining placeholders, 19 in LongNodes and 5 in OmittedNodes. No new statement issues.
+
+* Added Section9/Proofs/LngALocal.lean, LngAClosed.lean and LngAExists.lean. The history proof uses the earliest closed event, marking priority at ties, and strict growth of the set of entered labels. The hypothesis hk is retained but the construction works without it. All 67 declarations passed the axiom check.
+* Added Section9/Proofs/OmiProjection.lean. The spatial integral is at most 12π times the near radius, with both centering terms bounded before choosing the environment. The six declarations passed the axiom check.
+* Added Section9/Proofs/LngBMembers.lean and LngCShell.lean. All their declarations passed the axiom check. Prefix membership agrees with the full current set strictly before the prefix time. Shell integrability uses positive padding and the upper padded-window bound. The shell support lemma extracts an actual contact from positive impulse density.
+* C1 next applies the visit grid. C2 has a bounded-set proof awaiting virial dependencies. C3 needs the slab capacity estimate. C4 is working on the measurable reverse-shift event. C5's OutFarRow and OutFarMesh have built and passed local axiom checks. OuterNodes still needs its full build and audit. C6's two drafts await the predictor dependencies. The broader ChaosF dependency build is running.
+
+## 2026-12-24 21:08 UTC — fixed-time row, mesh and visit grid
+
+Two nodes closed cumulatively. No additional node counted here. Added Section7/Proofs/OutFarRow.lean and OutFarMesh.lean, and Section9/Proofs/LngAVisitGrid.lean. The independent auditor built all three and checked all eleven public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* The auditor applied `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` to a separate exact copy of the frozen statement. There are no open hypotheses. Whole OuterNodes verification is pending the Part D dependencies. C5's time interpolation requires a row modulus, the reference law and the speed event.
+* C1's long visit grid has cardinality plus one at most (2N)^(40m+62), and the mean loss is at most 128. The next step is to retain the additive endpoint errors needed at the cutoff in meanSharp. The sample count is still required.
+* C2 awaits virial imports. C3 needs the slab capacity argument. C4 is verifying the reverse-shift estimate. C6 is checking absorption of the multiplier rows. The full dependency build is still running.
