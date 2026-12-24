@@ -534,3 +534,15 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - done — Preserved `harness/blueprint/ShellSchurRouteAudit.lean` (34 public/private declarations): uniform Schur `L¹` control need not imply HS, the instantaneous local `L²` threshold is exactly `α<3/2`, while the two-time shell exponent `4-2α` is positive throughout `α<2`. This is a negative-route audit, not an alternative closure.
 - Checks — `lake build RieszChaos` succeeded with 18829 jobs; the blueprint compiles with `autoImplicit=false`. Coordinator `#print axioms` audits cover all 61 declarations in these two files: no `sorryAx`, only standard axioms or none, and no forbidden constructs.
 - OPEN — the two-time visits, ShellTime, dyadic ShellNorm and ShellSum remain; neither `ShellKernelBound` nor a covariance headline is closed here. No frozen statement was changed.
+
+
+## 2026-12-24 — Section 8: beta continuity, exact frame and Gaussian model
+
+- Branch/code commit: `team-b/main` `7c0830681b4fe879f6a62d45608c039aa1a3bb63`.
+- CLOSED `continuousOn_softBeta` by `ProofsB.continuousOn_softBeta_closed hf`. The proof uses the score Lipschitz bound on the cone, an integrable rapid-decay majorant, dominated convergence and Fubini; degenerate `T0` is handled. All 26 helpers and the root have standard axioms.
+- CLOSED `exists_softVlasovFrame` from `ProofsB.softVlasovFrame_fields hb.limiting hb.hT0`, packaging the seven fields directly into `IsSoftVlasovFrameOn`. The clamped global flow gives both `C¹` directions, the characteristic ODE and forward/backward measure preservation for every `T0>0`; all 35 helpers and the root have standard axioms.
+- CLOSED `softGaussianLimit_measure_unique` by `ProofsB.softGaussianLimit_measure_unique L₁ L₂`, using tagged-time finite-dimensional laws and projective uniqueness on continuous path space, for arbitrary `β,κ,T,M`.
+- CLOSED `exists_softGaussianLimit` by applying `ProofsB.nonempty_softGaussianLimit_of_continuousOn` and restricting the proved beta continuity from `T0` to `T`; the product Wiener space supplies the independent Brownian pair and no positivity of `β,κ` is assumed.
+- Definitions split — moved `softIndependentBrownian`, `SoftGaussianLimit`, `softGaussianPair`, `softGaussianLaw` verbatim to `Soft/GaussianApproxDefs.lean` (checked against the prior source). `BrownianIndependence` now imports these definitions, eliminating the previous statement-file import exception. No frozen statement changed.
+- Checks — full `lake build RieszChaos` succeeded with 18839 jobs. Coordinator axiom audits of all four actual roots and every helper named above found no `sorryAx`, only `propext`, `Classical.choice`, `Quot.sound` or none; forbidden-construct scans are clean and no heartbeat option was added.
+- OPEN — `landauCoefficient_pos`, the other exact-Coulomb analytic nodes and `theorem_soft` are not claimed closed by these four nodes.
