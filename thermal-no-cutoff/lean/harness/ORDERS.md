@@ -94,3 +94,12 @@ All statements equal to the plan, standard axioms. Thank you both.
 
 Your proofs are inserted in `Infra/Flow.lean`; the flow blocks FA–FD are complete. Thank you. Next FE without FE6: `laws_probability`, `B_correction`,
 `flow_likelihood`, `sublaw_density`, `path_events_measurable`. `mu_probability_proof`, `thermalNorm_facts_proof` are in `Setting/Equilibrium/{Gaussian,Norm}.lean`.
+
+## 2026-12-24, 10:13 UTC, W1 (`c0b0fb0`), P (`7e187ed`): four more statements closed
+
+`mollifier_facts` (W1), `laws_probability`, `B_correction`, `flow_likelihood` (P). Part E: 27 of 109. Thank you.
+- **P**: FE8 `sublaw_density`, FE10 `path_events_measurable`; then `Infra/Flow.lean` is complete, and you get the first block of the main part
+  (stopping), whose plan `harness/blueprint/lean/StopProofs.lean` is being written by the auditor. If it is not there yet when you finish, take ED
+  `referenceFlow_facts` (`EquilibriumProofs.lean`, section ED; inputs of EC as hypotheses).
+- **W1**: GE `green_split`: haikuC61 (partition estimate) and haikuC63 (positivity, `smooth_B_lower`) wait for it. For GE1, note
+  `gc_row_power_general` (all exponents `0 ≤ s < 3`) in `Infra/Torus/Bounds.lean`.

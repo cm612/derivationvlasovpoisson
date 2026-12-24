@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Torus.MollifierAssembly
 public import ThermalChaos.Infra.Torus.BoundsAssembly
 public import ThermalChaos.Setting.GeometryProofs
 public import ThermalChaos.Infra.Torus.Green
@@ -74,8 +75,8 @@ theorem mollifier_facts (a : ℝ) (ha : 0 < a) :
     Integrable (eta a) volume ∧ Integrable (nu a) volume ∧
     (∫ x, eta a x)=1 ∧ (∫ x, nu a x)=1 ∧
     (∀ x, 0 ≤ euclidH a x ∧ euclidH a x ≤ invRadius x ∧
-      (2*a ≤ ‖x‖ → euclidH a x=0)) := by
-  sorry
+      (2*a ≤ ‖x‖ → euclidH a x=0)) :=
+  GreenProofs.mollifier_facts_proof a ha
 
 /-- K2: actual split, up to a constant, on nonsingular arguments; all product-law
 rows below are finite despite the physical point singularity. -/
