@@ -181,6 +181,7 @@ public import VPFPChaos.Remark3.Ibp
 public import VPFPChaos.Remark3.Moment
 public import VPFPChaos.Remark3.Range
 public import VPFPChaos.Remark3.Trace
+public import VPFPChaos.Remark3.Weak
 public import VPFPChaos.Setting.Basic
 public import VPFPChaos.Setting.Forward
 public import VPFPChaos.Setting.Kernel

@@ -10,6 +10,7 @@ public import RepulsiveChaos.Stress.Pressure.CubeBound
 public import RepulsiveChaos.Stress.Pressure.Plane
 public import RepulsiveChaos.Stress.Pressure.Line
 public import RepulsiveChaos.Stress.Pressure.PhysicalLine
+public import RepulsiveChaos.Stress.Pressure.FastCount
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -92,7 +93,48 @@ theorem stress_line_fast :
           ‖relV a t i j‖ else 0) ≤ C*u*(stressJReal p a s)^2) ∧
     (∫ t in Icc 0 s, ∑ i, ∑ j ∈ Finset.Ioi i,
       if 1 < ‖relV a t i j‖ then stressMu (relR a t i j)^2 else 0) ≤ C*(stressJReal p a s)^2 := by
-  sorry
+  obtain ⟨C,hC,hcube⟩ := cube_pressure_bound
+  refine ⟨768*C,by positivity,?_⟩
+  intro n p a ha s hs hJ
+  have hc (H u : ℝ) (hH : speedScale p H) (hu : 0 < u) :
+      ∀ k : Fin 3, ∀ offset : Pos,
+        (∫⁻ τ in Icc 0 (H*s), ∑' b : Frame, ∑' Q : Frame,
+        ENNReal.ofReal ((cubeMatrix p a (pressureAxis k) H τ b
+          (cubeLabels a H τ (4*u) offset b Q)).det)) ≤
+        ENNReal.ofReal (C*(4*u)*(stressJReal p a s)^2) := by
+    intro k offset
+    have hh := hcube p a ha (pressureAxis k) H s (4*u) offset (Or.inl rfl)
+      hH hs (by positivity) hJ
+    norm_num at hh
+    exact hh
+  have hfast (H : ℝ) (hH : speedScale p H) (u : ℝ) (hu : 0 < u) :
+      (∫ t in Icc 0 s, pressurePairSum a (pressureFastShell H u) t) ≤
+        96*C*u*(stressJReal p a s)^2 :=
+    pressure_line_fast_shell p a ha H s u hu hH hs C hC.le (hc H u hH hu)
+  refine ⟨?_,?_,?_⟩
+  · intro u hu
+    have hh := pressure_line_physical_close p a ha 1 s u hu
+      (pressure_speed_one p ha.valid) hs C hC.le (hc 1 u (pressure_speed_one p ha.valid) hu)
+    simp [pressurePhysicalDensity] at hh
+    refine hh.trans ?_
+    nlinarith [mul_nonneg (mul_nonneg hC.le hu.le) (sq_nonneg (stressJReal p a s))]
+  · intro H hH u hu
+    have hh := hfast H hH u hu
+    unfold pressurePairSum pressureFastShell at hh
+    refine hh.trans ?_
+    nlinarith [mul_nonneg (mul_nonneg hC.le hu.le) (sq_nonneg (stressJReal p a s))]
+  · have hcount (u : ℝ) (hu : 0 < u) :
+      (∫ t in Icc 0 s, pressurePairSum a (pressureFastCount u) t) ≤
+        (192*C*(stressJReal p a s)^2)*u := by
+      have hh := pressure_fastCount_bound p a ha s hs u hu
+        (96*C*(stressJReal p a s)^2) (by positivity) (fun H hH => by
+          convert hfast H hH u hu using 1 <;> ring)
+      convert hh using 1 <;> ring
+    have hh := pressure_fastMu_bound p a ha s hs
+      (192*C*(stressJReal p a s)^2) (by positivity) hcount
+    unfold pressurePairSum pressureFastMu at hh
+    convert hh using 1 <;> ring
+
 
 /-- D11 (III:eq:mix): count triples allowing repetition of the two neighbors. -/
 theorem stress_line_mix (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1) :
