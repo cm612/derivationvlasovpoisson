@@ -365,3 +365,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 7
 `Section6/Proofs/PairCapWork.lean`: `cap_work_abs` proves arbitrary-array |work|≤32 max(1,Cf)(2+max(0,B₀)) q/ε (slow gate zero; fast projection derivative cancels the score factor w). `cap_work_support` proves nonzero work forces a visit to A R for A≥20. Standard axioms only. This also supplies the absolute-cap conjunct of not_candidate; no extra hypotheses on arrays.
+
+### W1 — F S6.pair_cap COMPLETE (2026-12-24 16:25 UTC)
+`Section6/Proofs/PairCap.lean`; close frozen statement by `exact Proofs.pair_cap_proof P hP Bs T pad Cf cf A hA m₁`. All eight helper files now pushed. Exact C=(m₁+1)*32*max(1,Cf)*(2+max(0,B₀)), no logarithmic loss; arbitrary array work cap and nonzero-work implies coarse visit; canonical component size bounds row support. Symmetry charges removed unordered outputs to deleted endpoints without recomputing predictors. Lean 4.37.0 kernel checked and #print axioms only propext, Classical.choice, Quot.sound; same local import-only reduction, unchanged source bodies; ordinary integrated check by chief. Next S4.packing_row.
