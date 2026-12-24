@@ -201,7 +201,7 @@
 | LONG-PROOFS WP2, WP3, WP5, WP6 | `group_time_row_width`, `centre_incident_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS WP1, WP7 | **`group_width_price`** (library statement) | `Long/Affine/Price.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged. 28 open statements in Part D |
 | LONG-PROOFS AB1, AB2, AB4–AB6 | **`long_angle_bound`** (library statement) | `Long/Affine/{CostSum,Angle}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged; `maxHeartbeats 1000000` only on `scale_plane_bound`. 25 open statements in Part D |
-| LONG-PROOFS PB1, PB3 | `vec_slope_change`, `endpoint_gradient_replacement` | `Long/Affine/Passage.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS PB1, PB3, PB5 | `vec_slope_change`, `endpoint_gradient_replacement`, `chain_induction_w` (chain of link directions, one integration at a time), `passage_direction_bound` | `Long/Affine/{Passage,Chain,PassageCost}.lean` | PROVED (haikuC36), standard axioms; PB2, PB4 open |
 | LONG-PROOFS EG1–EG14 | tent budget with occupation, splitting of the level budget, `excursionBudget_le_of_levelBudget`, `log_power_absorb`, scaled block bounds with the work bounds as input | `Long/End/{Occupation,Tent,Level,Prefix,Log,Scaling}.lean` | PROVED (dot W2), standard axioms |
 | LONG-PROOFS (EG15) | `block_work_rescaled_of` (prefix input and the two work bounds as hypotheses) | `Long/End/Block.lean` | PROVED (dot W2), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |

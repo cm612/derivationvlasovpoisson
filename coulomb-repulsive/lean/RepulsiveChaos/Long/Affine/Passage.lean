@@ -183,4 +183,71 @@ theorem endpoint_gradient_replacement {n d : ℕ} (a : StressPaths n) (P : Coord
         (φ (frameZ a P H τ b j) - φ zG - inner ℝ ξ (frameZ a P H τ b j - zG))) := by
         rw [add_comm]
 
+/-- (PB5 helper) For unit vectors, `crossNorm` is the sine of the angle: `sqrt(1 - ⟨x,y⟩²)`. -/
+theorem crossNorm_unit_sq_w (x y : Pos) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
+    crossNorm x y = Real.sqrt (1 - (inner ℝ x y) ^ 2) := by
+  unfold crossNorm
+  rw [hx, hy]
+  norm_num
+
+/-- (PB5 helper) Gram inequality for unit vectors: `(⟨u,w⟩ - ⟨u,v⟩⟨v,w⟩)² ≤ (1-⟨u,v⟩²)(1-⟨v,w⟩²)`
+(Cauchy–Schwarz on the components orthogonal to `v`). -/
+theorem gram_key_w (u v w : Pos) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+    (inner ℝ u w - inner ℝ u v * inner ℝ v w) ^ 2 ≤
+      (1 - (inner ℝ u v) ^ 2) * (1 - (inner ℝ v w) ^ 2) := by
+  set a := inner ℝ u v with ha
+  set b := inner ℝ v w with hb
+  have hvv : inner ℝ v v = (1:ℝ) := by rw [real_inner_self_eq_norm_sq, hv]; norm_num
+  have huu : inner ℝ u u = (1:ℝ) := by rw [real_inner_self_eq_norm_sq, hu]; norm_num
+  have hww : inner ℝ w w = (1:ℝ) := by rw [real_inner_self_eq_norm_sq, hw]; norm_num
+  have hvu : inner ℝ v u = a := real_inner_comm u v
+  have hwv : inner ℝ w v = b := real_inner_comm v w
+  have h1 : inner ℝ (u - a • v) (w - b • v) = inner ℝ u w - a * b := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hvv, hvu, hwv]
+    ring
+  have h2 : inner ℝ (u - a • v) (u - a • v) = 1 - a ^ 2 := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hvv, huu, hvu]
+    ring
+  have h3 : inner ℝ (w - b • v) (w - b • v) = 1 - b ^ 2 := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hvv, hww, hwv]
+    ring
+  have := real_inner_mul_inner_self_le (u - a • v) (w - b • v)
+  rw [h1, h2, h3] at this
+  nlinarith [this]
+
+/-- (PB5 core) Triangle inequality for the sine distance on unit vectors:
+`crossNorm u w ≤ crossNorm u v + crossNorm v w`. -/
+theorem crossNorm_triangle_unit_w (u v w : Pos) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+    crossNorm u w ≤ crossNorm u v + crossNorm v w := by
+  rw [crossNorm_unit_sq_w u w hu hw, crossNorm_unit_sq_w u v hu hv, crossNorm_unit_sq_w v w hv hw]
+  set a := inner ℝ u v
+  set b := inner ℝ v w
+  set c := inner ℝ u w
+  have ha1 : a ^ 2 ≤ 1 := by
+    have := abs_real_inner_le_norm u v
+    rw [hu, hv] at this
+    nlinarith [abs_nonneg a, sq_abs a]
+  have hb1 : b ^ 2 ≤ 1 := by
+    have := abs_real_inner_le_norm v w
+    rw [hv, hw] at this
+    nlinarith [abs_nonneg b, sq_abs b]
+  have hc1 : c ^ 2 ≤ 1 := by
+    have := abs_real_inner_le_norm u w
+    rw [hu, hw] at this
+    nlinarith [abs_nonneg c, sq_abs c]
+  have hk := gram_key_w u v w hu hv hw
+  set p := Real.sqrt (1 - a ^ 2) with hp
+  set q := Real.sqrt (1 - b ^ 2) with hq
+  have hp2 : p ^ 2 = 1 - a ^ 2 := Real.sq_sqrt (by linarith)
+  have hq2 : q ^ 2 = 1 - b ^ 2 := Real.sq_sqrt (by linarith)
+  have hp0 : 0 ≤ p := Real.sqrt_nonneg _
+  have hq0 : 0 ≤ q := Real.sqrt_nonneg _
+  have hpq : (c - a * b) ^ 2 ≤ (p * q) ^ 2 := by
+    rw [mul_pow, hp2, hq2]; exact hk
+  have hpq' : |c - a * b| ≤ p * q := by
+    nlinarith [sq_abs (c - a * b), abs_nonneg (c - a * b), mul_nonneg hp0 hq0]
+  apply Real.sqrt_le_iff.mpr
+  refine ⟨by positivity, ?_⟩
+  nlinarith [hpq', abs_nonneg (c - a * b), le_abs_self (c - a * b), neg_abs_le (c - a * b), hp2, hq2, hc1]
+
 end RepulsiveChaos
