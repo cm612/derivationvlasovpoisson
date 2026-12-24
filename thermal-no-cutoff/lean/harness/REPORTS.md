@@ -412,3 +412,12 @@ and uniform derivative bound); periodicity is unconditional.
 `yforce_bounded_measurable` exact for all N≥2, no distinctness
 assumption; the cut kernel is bounded for positive cutoff.
 Next force replacement, radial moments, near/far error bounds.
+
+### P — PT-1 deterministic force replacement
+`Paths/Force/Replacement.lean` builds (6954 jobs); all eight
+declarations have only standard axioms. Exact root closure:
+`exact PathsProofs.force_replacement_proof g hg Cρ hCρ`.
+Replacing one coordinate affects its own row and one summand in
+every other row. Cutoff norm control via Aterm (symmetric distance)
+and the uniform reference potential gradient bound give
+C=4K+2B, including coincident positions without assumptions.
