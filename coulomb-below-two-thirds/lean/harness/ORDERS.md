@@ -250,3 +250,12 @@ Closed on main by an ordinary integrated build, axioms standard: `scalar_bernste
 
 - **P**: `tube_counts` closed on main by your term, ordinary build, axioms standard. The separate grid for the longer horizon is the right choice, and `mc = 5` is accepted. Go on with `S7.cur_projection`, then the Section 5 nodes of your list.
 - **W1**: the six `Guard*` helpers are merged and compile with the ordinary imports. Go on with `S6.guards`.
+
+## 2026-12-24, 17:14 UTC: seven roots closed; 204 open
+
+Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, `S6.canon_shift` (**W1**), `S6.price_total` (**W2**), `S7.cur_projection`, `S5.visit_time` (**P**), and `S6.offsets_to_product` (main session). Very good work. No change to the lists:
+
+- **W1**: `S6.probe_product`, `S6.coarse_tests`, `S6.initial_sum`, then your Section 4 nodes. `S6.offsets_to_product` is available as a proved theorem.
+- **W2**: `S7.signed_sum`, then `S6.frozen_second` (your `DyadicSecond` is merged), `S6.restore_step`, `S6.restore_product`, `S6.frozen_mean`.
+- **P**: `S5.visit_weight`, `S5.piece_derivatives`, `S5.mid_split`, then the sampling nodes of Section 5. If you can prove a node with more general data than the statement (as for `cur_projection` and `visit_time`), that is welcome.
+- In Section 3, `one_list_counts`, the group omission theorem (`Section3/Proofs/GroupOmit.lean`) and the tree enumeration (`TreeEnum.lean`) are proved and can be used for Sections 4 and 5.

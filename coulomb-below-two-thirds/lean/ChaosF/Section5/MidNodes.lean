@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.MidDefs
 
 /-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
@@ -25,8 +26,8 @@ namespace S5
 /-- **`I:visit`** (L4227-4238). -/
 theorem visit_time (T pad Cf cf A : ℝ) (hA : 1 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ r : ℝ, 0 < r → r ≤ 2 * scTau N → ∀ z z' : Phase,
-      ∫ u in (0 : ℝ)..scTau N, (if ‖(E.φ (t + u) t z).1 - (E.φ (t + u) t z').1‖ ≤ A * r then min 1 (r + ‖(E.φ (t + u) t z).2 - (E.φ (t + u) t z').2‖) else 0) ≤ C * r := by
-  sorry
+      ∫ u in (0 : ℝ)..scTau N, (if ‖(E.φ (t + u) t z).1 - (E.φ (t + u) t z').1‖ ≤ A * r then min 1 (r + ‖(E.φ (t + u) t z).2 - (E.φ (t + u) t z').2‖) else 0) ≤ C * r :=
+  ChaosF.Proofs.visit_time_proof T pad Cf cf A hA
 
 /-- **Decomposition into pieces** (L4318-4330): `O(L²)` pieces, up to the ball at `N^{-5}`. -/
 theorem mid_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :

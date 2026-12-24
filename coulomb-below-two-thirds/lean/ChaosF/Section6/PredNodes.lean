@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Section6.Proofs.PriceTotal
+public import ChaosF.Section6.Proofs.CanonShift
+public import ChaosF.Section6.Proofs.CandWeight
+public import ChaosF.Section6.Proofs.Guards
 public import ChaosF.Section6.Proofs.OffsetsToProduct
 public import ChaosF.Section6.Proofs.XvalMeas
 public import ChaosF.Section6.Proofs.XvalCap
@@ -91,8 +95,8 @@ theorem coarse_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
 theorem guards (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ i ∈ S, ∀ j ∈ S, i ≠ j → F.Selected s Zh i j → ∀ ξ : Fin N → Pos, (∀ l, ‖ξ l‖ ≤ 1) → let Z := shift Zh ξ
-        F.den s Z i j = 1 ∧ F.mult s Z i j = 1 ∧ ∀ t ∈ Icc s F.θ, ‖(F.corr s Z i j t).1‖ ≤ scRf N * gz (-1) N ∧ ‖(F.corr s Z i j t).2‖ ≤ scRf N * gz (-1) N / scTau N := by
-  sorry
+        F.den s Z i j = 1 ∧ F.mult s Z i j = 1 ∧ ∀ t ∈ Icc s F.θ, ‖(F.corr s Z i j t).1‖ ≤ scRf N * gz (-1) N ∧ ‖(F.corr s Z i j t).2‖ ≤ scRf N * gz (-1) N / scTau N :=
+  ChaosF.Proofs.guards_proof P hP Bs T pad Cf cf A hA C m
 
 /-- A pair of the list which is not a candidate for the coarse marks has integral zero for all offsets (the predictors are within `R N^{-ζ}` of the Vlasov paths by the clipping), and the cap `|work| ≲ q/ε` holds for every array and every pair
 which is at distance `≤ A R` only at speed `≥ b` (L5744-5752); here for all pairs. -/
@@ -116,14 +120,14 @@ theorem probe_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A �
 /-- A candidate has a weight comparable to the maximal one: the visit is within `A R` and the weight is computed at the radius `(A+1) R` on the full horizon. -/
 theorem cand_weight (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (i j : Fin N), F.Cand s Zh A (Icc F.α F.θ) i j →
-      ‖(Zh i).2‖ ≤ logScale N ^ 2 → ‖(Zh j).2‖ ≤ logScale N ^ 2 → jStar N ≤ C * logScale N ^ 2 * F.Jw s Zh (A + 1) (F.hor N) i j := by
-  sorry
+      ‖(Zh i).2‖ ≤ logScale N ^ 2 → ‖(Zh j).2‖ ≤ logScale N ^ 2 → jStar N ≤ C * logScale N ^ 2 * F.Jw s Zh (A + 1) (F.hor N) i j :=
+  ChaosF.Proofs.cand_weight_proof P hP Bs T pad Cf cf A hA
 
 /-- The canonical lists decrease with the radius, also between an array and a shift of it by at most `R` (the graph at the radius `A + 4` contains the graph of the shifted array at the radius `A`). -/
 theorem canon_shift (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (m₁ : ℕ) :
     ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) →
-      F.canon s Zh (A + 4) m₁ ⊆ F.canon s Zh A m₁ ∧ F.canon s Zh (A + 4) m₁ ⊆ F.canon s (shift Zh ξ) A m₁ ∧ F.canon s (shift Zh ξ) (A + 4) m₁ ⊆ F.canon s Zh A m₁ := by
-  sorry
+      F.canon s Zh (A + 4) m₁ ⊆ F.canon s Zh A m₁ ∧ F.canon s Zh (A + 4) m₁ ⊆ F.canon s (shift Zh ξ) A m₁ ∧ F.canon s (shift Zh ξ) (A + 4) m₁ ⊆ F.canon s Zh A m₁ :=
+  ChaosF.Proofs.canon_shift_proof P hP Bs T pad Cf cf A hA m₁
 
 /-! ## The variables `Z_e^C` of a matching -/
 
@@ -138,8 +142,8 @@ theorem xval_cap_ind (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
 theorem price_total (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M →
-        ∑ e, ∑ d ∈ Finset.univ.erase e, F.price s A Zh M e d ≤ C' * logScale N ^ m * (scRf N / scRho N) * (N * scTau N * scRho N * (scTau N ^ 2 * ff N) + likelihoodScale N * jStar N) := by
-  sorry
+        ∑ e, ∑ d ∈ Finset.univ.erase e, F.price s A Zh M e d ≤ C' * logScale N ^ m * (scRf N / scRho N) * (N * scTau N * scRho N * (scTau N ^ 2 * ff N) + likelihoodScale N * jStar N) :=
+  ChaosF.S6.price_total_proof P hP Bs T pad Cf cf A hA C m
 
 theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (F : Pred) (N : ℕ) (s : ℝ) (h : F.Setup s P Bs T pad Cf cf N) (t₁ t₂ : ℝ) (h₁ : s ≤ t₁) (h₂ : t₁ ≤ t₂) (h₃ : t₂ ≤ F.θ) :
     (∀ i j : Fin N, Measurable fun Z : Config N => F.mult s Z i j * F.work s Z (Icc t₁ t₂) i j) ∧
