@@ -690,3 +690,8 @@ W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(
 W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
 
 W1: `CoarseTimeShells.lean` proves the dyadic time-integrated inverse spatial kernel p-moment bound from arbitrary occupation p-moment scales; one extra entry handles distances >1. Standard axioms only. For Team B: P3 `local_position_secant` is force-independent; adapt to HasDerivWithinAt and use IsVlasovFrame.pushes_measure at earlier time; velocity fiber diameter ≤4a/Δ gives O((a/Δ)^3) without measurable center. `coarse_occupation_second` gives O(cell_length a^4); patch finitely many short cells via (Σ L_j)^2 ≤ m Σ L_j². Source-level adapter, not a verified Part B port.
+### W2 - Frozen conditional second moment
+
+`ChaosF.Section6.Proofs.FrozenSecond` proves the exact frozen `S6.frozen_second` statement, unchanged. Import that module and close the body with
+`exact ChaosF.S6.frozen_second_proof P hP Bs T pad Cf cf A hA C m`.
+The exact frozen declaration with this closing term was replayed with pinned Lean; its only axioms are `propext`, `Classical.choice`, and `Quot.sound` (no `sorryAx`). No unproved nodes are used. In particular the conditional first-moment bound applies the already-proved product probe to a singleton with the other offsets fixed. The dyadic occupation caps and the saturated velocity factor then give the second moment with one logarithm. Beginning `restore_step` next.
