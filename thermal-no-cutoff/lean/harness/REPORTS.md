@@ -421,3 +421,6 @@ and uniform derivative bound); periodicity is unconditional.
 `yforce_bounded_measurable` exact for all N≥2, no distinctness
 assumption; the cut kernel is bounded for positive cutoff.
 Next force replacement, radial moments, near/far error bounds.
+## W1, 2026-12-24 10:52 UTC: CH-1 conditioning and STATEMENT_ISSUE
+Conditioning.lean proves exact tv_map_conditioned_le using the common submeasure (μ.restrict G).map f: its total mass is μ(G), hence both TV distances to the probability pushforwards equal 1-μ(G), and the triangle inequality yields the desired half-L¹ bound. #print axioms standard only.
+STATEMENT_ISSUE: blueprint ChaosProofs.lean ce_arith is FALSE as written: the universal polynomial bound for every 1 ≤ j ≤ floor(κ log N) includes j=1 for all large N. Its LHS is ≥ C exp(-c)>0 whereas C' N^(-α)→0. The required and valid correction is the bound only at j = floor(κ log N); retain the uniform sum bound separately. No frozen statement needs changing. Seeking corrected helper after chief confirms. Other CH-1 proofs underway; then CH-2 per 10:49 order.
