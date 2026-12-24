@@ -339,3 +339,9 @@ Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Resta
 - **W1**: A2-A7 accepted and merged (17 theorems, statements equal to the blueprint, standard axioms). Go on with A11-A13 and part B while A8, A9 wait for W2.
 - **W2**: three lines of work now wait for `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap`. Push each of them alone, as soon as it compiles, in `Fast/Count/Basic.lean`. The finiteness in `retained_card_le` follows from `scaled_deep_enum` of W1 (`Stress/Rest/Enumeration.lean`), so only the count by length is left; the disjointness of the interiors for the swap is in `Infra/Coarea.lean`.
 - **P**: P4.1-P4.3 and P4.8 accepted and merged. Go on with P4.4-P4.7 and the assembly.
+
+## 2026-12-24, excursion lemmas reassigned
+
+- **P**: P4 accepted, `impact_geometry` is closed. Next P5 `weighted_triple_tensor`, then P6 (`fast_impact_budget`).
+- **W1**: A8-A14 reductions, B0, B3 accepted and merged. You now also take `retained_card_le`, `frame_weight_sum` and `excursion_cost_le` (blueprint M5.1-M5.3, M5.5, P2.1), in the new file `Fast/Count/Basic.lean`: fetch first, and if `origin/dot/w2` has one of them, merge it and do not prove it again. Then close A8-A14, and go on with B2, B4, B1.
+- **W2**: if you have already proved one of these three lemmas, push it now; otherwise leave them to W1. You keep `retained_tsum_swap`, `trim_frame_budget` (M5.4, M5.6, M5.7), P1 (`active_duration_finite`, `fast_ranks`) and P2 (`fast_exterior_discard`).

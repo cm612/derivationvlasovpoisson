@@ -98,3 +98,5 @@
 | STRESS-REST A2-A7 | C1 extension of the radius, horizon, measurability and enumeration of the level budget | `Stress/Rest/{Radius,Weight,Enumeration}.lean` | PROVED (dot W1), standard axioms |
 | P4.1-3, P4.8 | cross norm, regularity of the normalised direction | `Fast/Impact/{CrossNorm,Direction}.lean` | PROVED (dot P), standard axioms |
 | RESTART-PROOFS C (TB) | `primitive_tiny_ball`, and 8 pure lemmas of part A; definitions moved verbatim to `Restart/Shell/Base.lean` | `Restart/Shell/*.lean`, `Restart/Shells.lean` | PROVED (haikuC32), standard axioms |
+| P4 | `impact_geometry` | `Fast/Impact/{ImpactAC,Variation,Endpoints,ImpactBound}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
+| STRESS-REST A8-A14, B0, B3 | A11-A13, `theta_facts`, `crossing_sum_telescope` proved; A8, A9, A10, A14 reduced to `retained_card_le` and `excursion_cost_le` | `Stress/Rest/*.lean` | dot W1, standard axioms |
