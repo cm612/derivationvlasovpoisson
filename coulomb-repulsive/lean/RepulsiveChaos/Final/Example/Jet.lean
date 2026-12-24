@@ -211,4 +211,152 @@ theorem jet_drop {w : V → ℝ} (hw : SlowW w) {β : ℝ} (hβ0 : 0 ≤ β) (h�
     obtain ⟨hc,hd,hK,hj⟩ := hg
     exact ⟨hc,hd,hK,ih hK hj⟩
 
+
+theorem jet_bilin_norm (B : U →L[ℝ] W →L[ℝ] Z) (x : U) (y : W) :
+    ‖B x y‖ ≤ ‖B‖ * ‖x‖ * ‖y‖ :=
+  ((B x).le_opNorm y).trans (mul_le_mul_of_nonneg_right (B.le_opNorm x) (norm_nonneg _))
+
+theorem jet_bilin_bound {w₁ w₂ : V → ℝ} (hw₁ : ∀ y, 0 ≤ w₁ y) (hw₂ : ∀ y, 0 ≤ w₂ y)
+    (B : U →L[ℝ] W →L[ℝ] Z) {u : ι → V → U} {v : ι → V → W}
+    (hu : ∃ K : ℝ, ∀ i y, ‖u i y‖ ≤ K*w₁ y)
+    (hv : ∃ K : ℝ, ∀ i y, ‖v i y‖ ≤ K*w₂ y) :
+    ∃ K : ℝ, ∀ i y, ‖B (u i y) (v i y)‖ ≤ K*(w₁ y*w₂ y) := by
+  obtain ⟨Ku,hKu⟩ := hu
+  obtain ⟨Kv,hKv⟩ := hv
+  refine ⟨‖B‖*max Ku 0*max Kv 0,?_⟩
+  intro i y
+  have h1 := (hKu i y).trans (mul_le_mul_of_nonneg_right (le_max_left Ku 0) (hw₁ y))
+  have h2 := (hKv i y).trans (mul_le_mul_of_nonneg_right (le_max_left Kv 0) (hw₂ y))
+  calc
+    _ ≤ ‖B‖*‖u i y‖*‖v i y‖ := jet_bilin_norm B _ _
+    _ ≤ ‖B‖*(max Ku 0*w₁ y)*(max Kv 0*w₂ y) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left h1 (norm_nonneg B)) h2 (norm_nonneg _)
+        (mul_nonneg (norm_nonneg B) (mul_nonneg (le_max_right _ _) (hw₁ y)))
+    _ = _ := by ring
+
+theorem jet_prod {w₁ : V → ℝ} {w₂ : V → ℝ} (hw₁ : SlowW w₁) (hw₂ : SlowW w₂) {β : ℝ}
+    (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) (m : ℕ) (B : U →L[ℝ] W →L[ℝ] Z) {u : ι → V → U} {v : ι → V → W}
+    (hu0 : ∃ K : ℝ, ∀ i y, ‖u i y‖ ≤ K * w₁ y) (hv0 : ∃ K : ℝ, ∀ i y, ‖v i y‖ ≤ K * w₂ y)
+    (hu : JetH w₁ β m U u) (hv : JetH w₂ β m W v) :
+    JetH (fun y => w₁ y * w₂ y) β m Z (fun i y => B (u i y) (v i y)) := by
+  induction m generalizing U W Z with
+  | zero =>
+    rw [JetH] at hu hv ⊢
+    obtain ⟨huc,_,Hu,hHu⟩ := hu
+    obtain ⟨hvc,_,Hv,hHv⟩ := hv
+    obtain ⟨Ku,hKu⟩ := hu0
+    obtain ⟨Kv,hKv⟩ := hv0
+    obtain ⟨A,hA⟩ := hw₁.2
+    refine ⟨(B.continuous.comp huc).clm_apply hvc,
+      jet_bilin_bound hw₁.1 hw₂.1 B ⟨Ku,hKu⟩ ⟨Kv,hKv⟩,
+      ‖B‖*(max Hu 0*max Kv 0+max Ku 0*max A 0*max Hv 0),?_⟩
+    intro i y y' hy
+    have h1 := (hHu i y y' hy).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left Hu 0) (by positivity)) (hw₁.1 y))
+    have h2 := (hKv i y).trans (mul_le_mul_of_nonneg_right (le_max_left Kv 0) (hw₂.1 y))
+    have h3 : ‖u i y'‖ ≤ max Ku 0*max A 0*w₁ y := by
+      calc
+        _ ≤ Ku*w₁ y' := hKu i y'
+        _ ≤ max Ku 0*w₁ y' := mul_le_mul_of_nonneg_right (le_max_left _ _) (hw₁.1 _)
+        _ ≤ max Ku 0*(A*w₁ y) := mul_le_mul_of_nonneg_left (hA y y' hy) (le_max_right _ _)
+        _ ≤ max Ku 0*(max A 0*w₁ y) := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) (hw₁.1 _)) (le_max_right _ _)
+        _ = _ := by ring
+    have h4 := (hHv i y y' hy).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left Hv 0) (by positivity)) (hw₂.1 y))
+    rw [show B (u i y) (v i y)-B (u i y') (v i y') =
+      B (u i y-u i y') (v i y)+B (u i y') (v i y-v i y') by simp only [map_sub]; rw [show (B (u i y) - B (u i y')) (v i y) = B (u i y) (v i y) - B (u i y') (v i y) from rfl]; abel]
+    have h5 : ‖B (u i y-u i y') (v i y)‖ ≤
+        ‖B‖*(max Hu 0*‖y-y'‖^β*w₁ y)*(max Kv 0*w₂ y) :=
+      (jet_bilin_norm B _ _).trans (mul_le_mul (mul_le_mul_of_nonneg_left h1 (norm_nonneg B)) h2
+        (norm_nonneg _) (mul_nonneg (norm_nonneg B) (mul_nonneg (mul_nonneg (le_max_right _ _) (by positivity)) (hw₁.1 y))))
+    have h6 : ‖B (u i y') (v i y-v i y')‖ ≤
+        ‖B‖*(max Ku 0*max A 0*w₁ y)*(max Hv 0*‖y-y'‖^β*w₂ y) :=
+      (jet_bilin_norm B _ _).trans (mul_le_mul (mul_le_mul_of_nonneg_left h3 (norm_nonneg B)) h4
+        (norm_nonneg _) (mul_nonneg (norm_nonneg B) (mul_nonneg (mul_nonneg (le_max_right _ _) (le_max_right _ _)) (hw₁.1 y))))
+    exact (norm_add_le _ _).trans ((add_le_add h5 h6).trans_eq (by ring))
+  | succ m ih =>
+    have hu' := jet_drop hw₁ hβ0 hβ1 m hu0 hu
+    have hv' := jet_drop hw₂ hβ0 hβ1 m hv0 hv
+    rw [JetH] at hu hv ⊢
+    obtain ⟨huc,hud,hDu,huJ⟩ := hu
+    obtain ⟨hvc,hvd,hDv,hvJ⟩ := hv
+    have hder (i : ι) (y : V) :
+        fderiv ℝ (fun y => B (u i y) (v i y)) y =
+          B.precompR V (u i y) (fderiv ℝ (v i) y) + B.precompL V (fderiv ℝ (u i) y) (v i y) :=
+      B.fderiv_of_bilinear (hud i y) (hvd i y)
+    obtain ⟨K₁,hK₁⟩ := jet_bilin_bound hw₁.1 hw₂.1 (B.precompR V) hu0 hDv
+    obtain ⟨K₂,hK₂⟩ := jet_bilin_bound hw₁.1 hw₂.1 (B.precompL V) hDu hv0
+    refine ⟨(B.continuous.comp huc).clm_apply hvc,
+      fun i y => (B.hasFDerivAt_of_bilinear (hud i y).hasFDerivAt (hvd i y).hasFDerivAt).differentiableAt,
+      ⟨K₁+K₂,?_⟩,?_⟩
+    · intro i y
+      rw [hder]
+      exact (norm_add_le _ _).trans ((add_le_add (hK₁ i y) (hK₂ i y)).trans_eq (add_mul _ _ _).symm)
+    · simpa only [hder] using jet_add m (ih (B.precompR V) hu0 hDv hu' hvJ)
+        (ih (B.precompL V) hDu hv0 huJ hv')
+
+
+
+theorem jet_smooth_compact {β : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) (m : ℕ) {ψ : V → W}
+    (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
+    JetH unitW β m W (fun (_ : ι) y => ψ y) := by
+  induction m generalizing W with
+  | zero =>
+    obtain ⟨hd,hD⟩ := contDiff_infty_iff_fderiv.mp hψ
+    obtain ⟨K,hK⟩ := (hc.fderiv (𝕜 := ℝ)).exists_bound_of_continuous hD.continuous
+    rw [JetH]
+    obtain ⟨C,hC⟩ := hc.exists_bound_of_continuous hψ.continuous
+    refine ⟨hψ.continuous.comp continuous_snd,⟨C,fun _ y => by simpa [unitW] using hC y⟩,max K 0,?_⟩
+    intro i y y' hy
+    have hh := (convex_univ : Convex ℝ (univ : Set V)).norm_image_sub_le_of_norm_fderiv_le
+      (fun x _ => hd x) (fun x _ => (hK x).trans (le_max_left K 0))
+      (mem_univ y') (mem_univ y)
+    simpa only [unitW,mul_one] using hh.trans
+       (mul_le_mul_of_nonneg_left (Real.self_le_rpow_of_le_one (norm_nonneg _) hy hβ1) (le_max_right _ _))
+  | succ m ih =>
+    obtain ⟨hd,hD⟩ := contDiff_infty_iff_fderiv.mp hψ
+    obtain ⟨K,hK⟩ := (hc.fderiv (𝕜 := ℝ)).exists_bound_of_continuous hD.continuous
+    rw [JetH]
+    exact ⟨hψ.continuous.comp continuous_snd,fun _ => hd,⟨K,fun _ y => by simpa [unitW] using hK y⟩,
+      ih hD (hc.fderiv (𝕜 := ℝ))⟩
+
+theorem jet_mono_exponent {w : V → ℝ} {β β' : ℝ} (hβ' : 0 ≤ β') (hle : β' ≤ β) (m : ℕ)
+    {g : ι → V → W} (hg : JetH w β m W g) : JetH w β' m W g := by
+  induction m generalizing W with
+  | zero =>
+    rw [JetH] at hg ⊢
+    obtain ⟨hc,hK,H,hH⟩ := hg
+    by_cases hV : Subsingleton V
+    · refine ⟨hc,hK,0,?_⟩
+      intro i y y' hy
+      rw [hV.elim y y']
+      simp
+    · haveI : Nontrivial V := not_subsingleton_iff_nontrivial.mp hV
+      obtain ⟨v,hv⟩ := exists_ne (0 : V)
+      let q : V := (‖v‖+1)⁻¹ • v
+      have hqn : q ≠ 0 := smul_ne_zero (inv_ne_zero (by positivity : ‖v‖+1 ≠ 0)) hv
+      have hq : ‖q‖ ≤ 1 := by
+        unfold q
+        rw [norm_smul, Real.norm_of_nonneg (by positivity : 0 ≤ (‖v‖+1)⁻¹)]
+        rw [inv_mul_eq_div]
+        exact (div_le_one (by positivity)).2 (by linarith)
+      refine ⟨hc,hK,H,?_⟩
+      intro i y y' hy
+      have hcoef : 0 ≤ H*w y := by
+        have hd : ‖y-(y+q)‖ = ‖q‖ := by rw [sub_add_cancel_left,norm_neg]
+        have hh := hH i y (y+q) (by rw [hd]; exact hq)
+        rw [hd,show H*‖q‖^β*w y = (H*w y)*‖q‖^β by ring] at hh
+        exact nonneg_of_mul_nonneg_left ((norm_nonneg _).trans hh) (Real.rpow_pos_of_pos (norm_pos_iff.mpr hqn) _)
+      calc
+        _ ≤ H*‖y-y'‖^β*w y := hH i y y' hy
+        _ = (H*w y)*‖y-y'‖^β := by ring
+        _ ≤ (H*w y)*‖y-y'‖^β' := mul_le_mul_of_nonneg_left
+          (Real.rpow_le_rpow_of_exponent_ge' (norm_nonneg _) hy hβ' hle) hcoef
+        _ = _ := by ring
+  | succ m ih =>
+    rw [JetH] at hg ⊢
+    exact ⟨hg.1,hg.2.1,hg.2.2.1,ih hg.2.2.2⟩
+
+
 end RepulsiveChaos.ExampleSplit
