@@ -124,3 +124,55 @@ Four frozen nodes closed cumulatively. No new node in this batch. Added Section9
 * C1 obtained the launch box by summing along a simple path of length bounded by the group size. Next is the secondary witness estimate.
 * C2 separated the mixed contributions at each time. Pre-entry displaced partners are counted in the opposite order in displacedImpulse. The uniform power saving before logs in the crossing bound is 9/1000, attained for the time term at β = 739/1000. The budget takes c = min (r.c/2) (1/250). Integration and block assembly remain.
 * C3 next needs slab capacities. C4 is combining the probe meshes with fixed-time volume bounds. C5 and C6 await predictor dependencies. The full build continues.
+
+## 2026-12-24 21:48 UTC — mixed_pairs closed
+
+Five of 75 closed. S9.mixed_pairs in Section9/OmittedNodes.lean closes with `ChaosF.Proofs.omi_mixed_pairs T pad Cf cf r hr`. Added Section9/Proofs/OmiMixedInt.lean, OmiMixedSplit.lean, OmiCrossCost.lean, OmiMixed.lean and LngCFlatten.lean, and Section7/Proofs/ArrProbeUnion.lean. Independent auditors verified the frozen statement, the whole OmittedNodes build, declarations and axiom sets. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Three open slots remain in OmittedNodes.
+
+The integral split stops each crossing at the minimum of the block duration and the individual entry time. The displaced contribution uses RegularBounds.displaced, and Run.Valid supplies group closure via the physical block. The result takes c = min (r.c/2) (1/250).
+
+* C1 next needs secondary witness probabilities. C2 is proving the velocity integral representation for long_regular. C3 obtained a single indexed family preserving weight and hit bounds, and still needs the per-slab capacities. C4 obtained the grid union factor (202 C (z/R)²)^k including k = 0, and needs the fixed-time volume estimate. C5 and C6 await predictor imports. The full build continues.
+
+## 2026-12-24 21:52 UTC — chief's revisions and PathNodes audit, first part
+
+Merged b1c201db. The latest statement files and ours were compared byte for byte after removing the three new proof terms and imports. No statement drift. Two closures are already on main. The additional three passed the independent audits reported above before this merge. The rebuild after changes to MixedDefs, FrameDefs and LongDefs is in progress. No new closure here.
+
+Two gaps in applying the outer restart argument, for the chief and the signed-test writer. These are not counterexamples to the deterministic PathNodes statements.
+
+1. RestartDefs.yv and SignedNodes.hat_tests translate even on a zero multiplier row. At L9561–9575 the translated tests are restricted to positive multipliers. Neither shift_small nor q_derivatives bounds Q on an identically zero row. A near-stationary source can cost q τ²/R³ = N^(305369η) before capping, so the nominal derivative bound (Δ₀/R) B can grow as N^((412243/2)η). The substitution estimate on this branch is missing. Proposed correction: use the original predictor when the initial multiplier vanishes in yv and hat_tests and combine the original and positive translated tests. This preserves the weighted works and Active comparisons. Leave dzQ, Qhat and the signed increment unchanged.
+2. SignedNodes.path_data_outer provides separate path and signed lists. During S6.outer_restart restoration, S6.pair_cap bounds F.work and shift_small applies to the path list. For labels on the signed list outside the path list the translated increment still needs a cap. Carry the hatted Coarse witness of sign_matchings through a strengthened signed-sum helper and path_data_outer, or return a uniform per-label absolute increment cap on the signed list from matching coverage, incr_mean and signed_support. A common-list bound needs the additional O_L(P_I s_*²) allowance, which may exceed tiny at the upper endpoint.
+
+The profile constants allow plateau 3.1 and support 3.9 from 3.2 and 3.8 with offset 0.1. For merely measurable profiles take approximate suprema at L8210. Shift sign, backward term and direct factor two agree. Gains in units of η (inner, outer) are (19972,81241/2) for coefficients, (59,41356) at the direct boundary, and at least 20766 for omitted suffixes. Omitted-step unit-column gains are (159498,200795) at β = 7/10 and (81498,122795) at 739/1000. Dense omitted-third gains are (160528,79811) and (82528,1811). Sparse column gains retaining L₀ are (422332,339738). Deletion gains are (148769,24878).
+
+C1 next needs secondary probabilities. C2 and the coordinator are deriving the pre-attainment estimate in long_regular. C3 needs the slab capacity with the speed enlargement in the slow branch. C4 needs the fixed-time volume application. C5 and C6 await predictor imports.
+
+## 2026-12-24 21:55 UTC — PathNodes audit, second part
+
+Paper audit only. No new closure. Both auditors identified the zero-multiplier issue in the preceding report independently. Two additional application issues for the chief and the signed-test writer:
+
+* SignedNodes.q_derivatives L112–115. TeX L8983 and L9038 allow logarithmic losses on B₀ in d′ ≤ O(B₀ Δ₀). The first conjunct asks for C′ N^(-2ζ) Δ₀, but Coarse.rows permits C log^m(2N) capped entries. The issue is summing their individual bounds without that factor. A candidate obstruction is a cluster of floor(log N) identical marks k crossing i at b₁ with speed 100 N^(2ζ) g, j and other marks distant, α = a = 0, b₁ = h₁, θ = T′ = τ, and S universal. The crossing estimates give N^(2ζ) Lᵢₖ ≤ (2+π)/100 + o(1), Hᵢₖ of order N^(-2ζ)/200, and an incoming impulse of order q/(r u) at r = d₊/λ, large enough to saturate the T₀ cap. This suggests d′ at least of order log N N^(-2ζ) Δ₀. This is a scaling obstruction and has not been checked as a full Lean counterexample. Add a logarithmic power to the first RHS, or replace gz (-2) by gz (-1).
+* SignedNodes.cur_shift L205–209. The hypothesis requires avoidance by every target in S₀ against S₀ᶜ. PathData.annulus supplies it only on S. Taking S instead would add sources in S₀ ∖ S. A chain i–k–l with S = {i}, S₀ = {i,k}, both adjacent distances below d₊ and il above d₊ shows the failed implication. Introduce separate targets S ⊆ S₀, retain prices and near-edge sources on S₀, require avoidance only on S against S₀ᶜ and conclude on S ∖ O (L7633–7638 and L9750–9764).
+
+For propagation, PropSums.ext covers extA i + extA k without the extra L.sq. Use a stronger internal refined_pointwise omitting L.sq since farImp already subtracts the exact field and the annulus can be paid by bn. A direct bound of that extra term loses 379399/2 outer and 90959 inner in η units. For mark_dev_outer use StepList.capped, splitting Bker at one. Keep a partial exterior impulse estimate for marker_excess. The enlarged marker ball can be covered by O((h′/h)³) balls. The signed-list allowance P_I s_*² must be retained up to aggregation since p₊s_*² exceeds ph by 18816η at β = 739/1000.
+
+Exact positive exponent gaps in units of η, outer then inner, at both endpoints: exterior and near propagation (21377/2,109429), matrix (108301,408834), repeated edge (137756,298442), marker exterior (3650,48821), marker fourth edge (133927/2,159499), multiplier count (904821/25,2857121/25), direct pair (100315,100315). Section 8 at β = 7/10 then 739/1000: signed variance (78058,58), s_*² 𝒮 (3787423/50,111/2), current shift variance (78895,895), current cap (39120,120). No changes to other teams' files.
+
+## 2026-12-24 21:56 UTC — velocity estimates on long blocks
+
+No new closure. Five verified so far, with the post-merge rebuild of LongNodes and OmittedNodes still running. Added Section9/Proofs/LngBStops.lean, LngBForce.lean, LngBMotion.lean, LngBVelocity.lean, LngBError.lean and LngBForceScale.lean. Independent slot build and axiom checks on 20 declarations passed. Only propext, Classical.choice and Quot.sound, no open-node hypotheses, heartbeat changes or additional statement issues.
+
+The bounds hold through equality at entry and attainment. The signed error gains 60945η against xe after integration. The evaluation error has coefficient at most 1/8. The velocity bound uses D.tf < pad, eventually implied by Physical.range. C2 is estimating internal crossings. C1 is adapting the meeting probability to the longer horizon. C3 needs per-slab capacities, C4 needs the fixed-time probe volume application, C5 and C6 await the predictor imports.
+
+## 2026-12-24 22:06 UTC — group charges and meeting costs
+
+Five nodes closed so far, no new node in this batch. The post-merge slot build of both Section 9 statement files passed (18866 jobs), the frozen comparison passed and the five closed nodes again printed only propext, Classical.choice and Quot.sound.
+
+Added Section9/Proofs/LngABoxCost.lean, LngAMeet.lean, LngBAttain.lean, LngBGroupImpulse.lean, LngBProjection.lean, LngBSeparated.lean and LngBGuardScale.lean. Independent joint build and axiom checks passed on all 12 public declarations. Same three axioms only. No open-node hypotheses, heartbeat changes or new statement issues.
+
+The box cost uses −1000062η ≤ −1. The meeting exponent is −1175716η = xrho − 1. The attainment estimate gives C = 4 on [xe,xD], including the endpoint time. The internal crossing estimate is 16πq/(εU). For both guards the exponent margins are 44785η and 5785η at β = 7/10 and 739/1000, before absorbing 1/1000. C1 is proving the secondary chain estimates, C2 the strong-group scale. C3 needs slab capacities, C4 the fixed-time probe volume, C5 and C6 the predictor dependencies. Full library build continues.
+
+## 2026-12-24 22:12 UTC — conditional long regularity
+
+Five closed, no new node closure. Added Section9/Proofs/LngAChain.lean, LngBBarrier.lean, LngBOrdinary.lean, LngBSubsystem.lean, LngBExterior.lean, LngBPair.lean, LngBStrongScale.lean, LngBStrong.lean, LngBRegular.lean and LngCBudget.lean. All ten slot builds passed independent review, as did axiom checks for 16 public lemmas and the conditional assembly. Only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+An independent scratch check of the frozen long_regular conclusion passed with the explicit hypothesis hvir of Section3/Proofs/RegSystemVirial.lean L336–342 and the term `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong hvir) ζ hζ T pad Cf cf`. The intended input is the proved sv_projected_virial, whose dependencies are still building. No other extra hypothesis. The constants are m₁ = 0, κ₀ = 1, C = 4. Zero common acceleration suffices because the absolute exterior estimate costs O(D + L^m T) per label. The square-root margins are 21338η and 1838η at the two β endpoints. C1 is extracting disjoint secondary tuples, C2 proving the ball count for long_occupation, C3 combining local capacities. C4 needs the probe volume application. C5 and C6 await predictor dependencies.
