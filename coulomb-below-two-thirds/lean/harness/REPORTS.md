@@ -1000,3 +1000,5 @@ S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidenc
 S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.InitialSum; exact closing term `ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)`. The only explicit input is the frozen matching_sum at A+4; #print axioms initial_sum_proof, initial_coarse_tail and initial_work_moments returned [propext, Classical.choice, Quot.sound] (no sorryAx). No frozen statements changed. All omitted-pair, component-color, conditional Fubini, signed/absolute product moments, tail and canonical exchange estimates are proved. Moving on to Section 4 per orders, pending W2 roots.
 
 S4.far_row (W1): FarRowMean.lean: uniform truncated inverse-square first moment. Kernel checked.
+
+S4.far_row (W1): FarRowTail.lean: independent fibre concentration and all rows. Kernel checked.
