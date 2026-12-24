@@ -384,7 +384,7 @@ theorem exterior_split (δ σ : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) 
 /-- (CP5) Internal part of the remainder, `L²` form.  From `relative_pair_comparison` (`RelPairOutput`, hypothesis) and the geometry: `∑_{i ∈ S} (∫_I ‖∑_{j ∈ comp(i)} q (K^{d/4}(X_ij) - K^{d/4}(X̄_ij))‖)² ≤ C L^K D`.
 Each `i`'s inner integral is `≤ ∑_{e ∋ i} ∫ q‖ΔF‖ ≤ C` (relative error `< 1/2`, prices) and `∑_i (…) ≤ 2 ∑_e ∫ q ‖ΔF‖ ≤ C L^K D` (each edge has two endpoints), hence the square sum is `≤ max · sum`.  Pure algebra on finite sums. -/
 theorem internal_L2 {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (s : PhysicalStep N) (S : Finset (Fin N)) (back : Bool) (C : ℝ) (K : ℕ)
-    (hRP : RelPairOutput δ σ χ s S back C K) (hC : 0 ≤ C) (Cm : ℝ) (hmax : ∀ i ∈ S,
+    (hRP : RelPairOutput δ σ χ s S back C K) (hC : 0 ≤ C) (Cm : ℝ) (hCm : 0 ≤ Cm) (hmax : ∀ i ∈ S,
       (∑ e ∈ (internalEdges s S).filter (fun e => e.1 = i ∨ e.2 = i), ∫ t in Icc s.a s.b,
         charge N*‖radialForce χ (coreForce (coreRadius δ N) σ) (stepSide s.tuning N/4) ((physical s t e.1).1-(physical s t e.2).1)-
           radialForce χ (coreForce (coreRadius δ N) σ) (stepSide s.tuning N/4) ((refStep s back t e.1).1-(refStep s back t e.2).1)‖) ≤ Cm) :
@@ -411,8 +411,9 @@ each component has `≤ C L` labels (clause 3) and diameter `≤ 4 side · size`
 dyadic shells `r_k = 2^k side ≤ 1`: `∑_k q r_k^{-3} · C L (2^k + L)³ ≤ C L (q/side³) (#scales + L³)`, `q/side³ = c₀^{-3}`, `#scales ≤ L`. -/
 theorem column_packing (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.tuning = tuning →
-    ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool, ∀ j : Fin N, ∀ t ∈ Icc s.a s.b,
-      (∑ i ∈ S.filter (fun i => i ≠ j), charge N/(max (stepSide s.tuning N) (pairDist (refStep s back t) i j))^3) ≤ C*logScale N^K := by
+    ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool,
+    ∀ Y ∈ ({physical s, refStep s back} : Set (ℝ → Config N)), ∀ j : Fin N, ∀ t ∈ Icc s.a s.b,
+      (∑ i ∈ S.filter (fun i => i ≠ j), charge N/(max (stepSide s.tuning N) (pairDist (Y t) i j))^3) ≤ C*logScale N^K := by
   sorry
 
 /-- (CP7) Exterior secant (paper "In comparing the exterior forces"): `∑_{i ∈ S} ∫_I ‖ext(phys)_i - ext(ref)_i‖ ≤ C L^K D² ∑_j maxStepError s back j` given the inverse-cube row integrals of `SmallStepGeometry` (receivers) and the COLUMN bound
@@ -422,8 +423,8 @@ theorem exterior_secant (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ 
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ → s.tuning = tuning →
     ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool,
-      (∀ j, (∫ t in Icc s.a s.b, ∑ i ∈ S.filter (fun i => i ≠ j),
-        charge N/(max (stepSide s.tuning N) (pairDist (refStep s back t) i j))^3) ≤ Cgeom*spacingD N*logScale N^Kgeom) →
+      (∀ Y ∈ ({physical s, refStep s back} : Set (ℝ → Config N)), ∀ j, (∫ t in Icc s.a s.b, ∑ i ∈ S.filter (fun i => i ≠ j),
+        charge N/(max (stepSide s.tuning N) (pairDist (Y t) i j))^3) ≤ Cgeom*spacingD N*logScale N^Kgeom) →
       (∑ i ∈ S, ∫ t in Icc s.a s.b, ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (physical s t) Finset.univ i -
           exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (refStep s back t) Finset.univ i‖) ≤
         C*logScale N^K*(spacingD N)^2*(∑ j, maxStepError s back j) := by

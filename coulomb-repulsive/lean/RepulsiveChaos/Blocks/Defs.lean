@@ -98,4 +98,17 @@ def EntryTraceValid {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) :
   ∀ u ∈ Ico 0 b.len, ∀ cause, ¬ entryTriggered b (blockActive b es u) u cause
 
 
+noncomputable def mixedImpulse {N : ℕ} (b : PhysicalBlock N)
+    (es : List (GroupEntry N)) (t : ℝ) : ℝ :=
+  ∫ u in Icc 0 t, ∑ i ∈ blockActive b es u,
+    ∑ j ∈ Finset.univ.filter (fun j => j ∉ blockActive b es u ∧
+      pairDist (blockPath b u) i j ≤ groupRadius N),
+        physicalPairForce b.δ b.σ (blockPath b u) i j
+
+def RegularOccupation {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N))
+    (t C : ℝ) : Prop :=
+  ∀ u ∈ Icc 0 t, ∀ x,
+    (∑ j ∈ Finset.univ.filter (fun j => j ∉ blockActive b es u),
+      (1+‖x-(blockPath b u j).1‖/coreRadius b.δ N)⁻¹^3) ≤ C*(logScale N)^4
+
 end RepulsiveChaos

@@ -777,7 +777,7 @@ theorem removable_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : si
 `1`-Lipschitz), so the sum is `≤ C λ k · ∑_α removedValue` (at most `k` partners per label). -/
 theorem removal_jump_count :
     ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), StressData p a → (p.k : ℝ) ≤ p.T →
-      ∀ (m : ℝ → Finset (Fin n)) (b : RemovableBumps), b.m ≤ p.k →
+      ∀ (m : ℝ → Finset (Fin n)) (b : RemovableBumps), b.m ≤ p.k → (∀ α, b.removal α ∈ Icc 0 p.T) →
       ∑ α, removalJump p a m b α ≤ C * (p.lam * (p.k : ℝ) ^ 2 + p.lam * p.k * ∑ α, removedValue p a m b α) := by
   sorry
 

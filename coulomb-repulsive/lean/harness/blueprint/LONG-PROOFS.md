@@ -54,3 +54,7 @@ Total about 9000 lines.  Biggest conceptual risks: (i) `group_pair_comparison` (
 ## Correction 2026-12-24 (found by haikuC36, checked by the chief)
 
 `markedWeight_ge` (GO1): hypothesis `0 ≤ p.lam` added (for `λ < 0`, `r = 1` it would read `ell/8 ≤ ell` with `ell < 0`). It follows from `StressParams.Valid`; no frozen statement changes.
+
+## Correction 2026-12-24 (GB3, found by haikuC36, checked by the chief)
+
+`gap_square_bound` (GB3): hypotheses `StressData p a` and `0 < H` added. Without them the positions need not be the integral of the velocities (`StressPaths` is a pair of arbitrary functions), and the statement fails for a path that jumps. In GB6–GB8 both follow from `LongData`; no frozen statement changes.
