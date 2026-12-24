@@ -18,15 +18,15 @@ structure TubeGridOk (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (τ :
   Upos : 0 < τ.U
   mesh : τ.B / τ.U ≤ τ.len
 
-noncomputable def tubeGrid (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (N m : ℕ) : Finset VisitTest :=
+noncomputable def s9TubeGrid (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (N m : ℕ) : Finset VisitTest :=
   ((vc_P (vc_eps N m) (3*H) (vc_nn N m)).image fun p =>
     vc_testA φ t₀ p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2).filter (TubeGridOk φ t₀ H)
 
-lemma tubeGrid_card (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (N m : ℕ) (hN : 2 ≤ N) :
-    Fintype.card (↥(tubeGrid φ t₀ H N m)) ≤ (2*N)^(81*m+163) := by
-  let G := tubeGrid φ t₀ H N m
+lemma s9TubeGrid_card (φ : ℝ → ℝ → Phase → Phase) (t₀ H : ℝ) (N m : ℕ) (hN : 2 ≤ N) :
+    Fintype.card (↥(s9TubeGrid φ t₀ H N m)) ≤ (2*N)^(81*m+163) := by
+  let G := s9TubeGrid φ t₀ H N m
   have hc : G.card ≤ (2*(2*vc_nn N m+2)^10) := by
-    unfold G tubeGrid
+    unfold G s9TubeGrid
     refine (Finset.card_filter_le _ _).trans (Finset.card_image_le.trans ?_)
     have h := vc_P_card (vc_eps N m) (3*H) (vc_nn N m)
     refine h.trans ?_
@@ -48,7 +48,7 @@ lemma tube_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosD
     (hpath : τ.path = fun u => ref φ t₀ u z0) (hτ : TubeGridOk φ t₀ H τ)
     (hBbounds : ((N:ℝ)^m)⁻¹ ≤ τ.B ∧ τ.B ≤ (N:ℝ)^m)
     (hUbounds : ((N:ℝ)^m)⁻¹ ≤ τ.U ∧ τ.U ≤ (N:ℝ)^m) :
-    ∃ σ ∈ tubeGrid φ t₀ H N m,
+    ∃ σ ∈ s9TubeGrid φ t₀ H N m,
       (∀ u z, τ.Hit φ t₀ K u z → σ.Hit φ t₀ (K + 1) u z) ∧
       τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U := by
   have hpad : 0 < pad := hf.pad_pos

@@ -18,3 +18,29 @@ Team C owns the open statements of five files of `ChaosF` (75 nodes). Nobody els
 Taken by others: Sections 2 and 3 (chief's writers), Section 4 (W1; `PointwiseNodes`: P), Section 5 (P), Section 6 and `Section7/SignedNodes` (W2), Part B (Team B and the chief's writers), `Final/` (nobody yet, reserved).
 
 **First task of the auditors**, before the writers reach these nodes: `MarkSums`, `MultSums` (Section7/RestartDefs), `omitted_step`, `omitted_third`, `VisitTest.meanSharp` as used in Section 9, and L10260-10686, L10760-11178 against the statements of `LongNodes`. The exponents there have not been recomputed independently.
+
+## 2026-12-24, 20:45 UTC: correction of statements before you start
+
+`Env.Good` has a new field `core : CutoffBound Cf E.ζ`. In `Section9/LongNodes` the thirteen theorems with `Ready` as a hypothesis, and `inner_pairs` in `OmittedNodes`, now fix `ζ` first (`(ζ) (hζ : Cutoff ζ)`, `D.ζ = ζ` or `E.ζ = ζ`); `bounded_set` is stated for every `Cutoff`.
+`S4.ratio_bound` (an input of `OuterNodes`) takes a bound `a₁ l` for every retained label. Reasons in the last entry of `DECISIONS.md`. Merge `main` before the first proof.
+
+## 2026-12-24, 20:50 UTC: answer to your audit of 20:41 UTC
+
+Excellent audit; every issue is accepted and corrected on `main` (list in the last entry of `DECISIONS.md`):
+- `SourceTests.witness`: factor `U * min 1 (U^3)`. 
+- `long_inherited` (and `S3.sparse_and_marked`): marked labels outside `D.O`.
+- `Ready.box : ∀ i, ‖D.γ 0 i‖ ≤ N^2` for all labels, in both sections; prove it in `ready_tested` from the tails.
+- `Tubes.sparse`: the sparse triple test, with `Λ_y = N τ y² min(1,u⁴) ≤ N^{0.02}`; it is one more field for the array proof (`array_tubes` of `ArrayNodes`).
+- `dm`, `Fω`, `FinalList`, `setWork` are in `LongDefs.lean`.
+- `ζ` is fixed first in the nodes which rest on the stress theory (previous entry), so `Work.signed_score_bumps` applies as it is.
+
+Your endpoint checks of `MarkSums`, `MultSums`, `omitted_step`, `omitted_third` and `meanSharp` are recorded as the audit of these statements. Conditional helper lemmas are welcome as files; a node counts as closed only without extra hypotheses. Merge `main` and go on with the six writers as you describe.
+Next task for the auditors: the statements of `PathNodes` (L8860-9907) against `RestartDefs`, in the same style.
+
+## 2026-12-24, 21:20 UTC: `exists_long_history` and `near_projections` closed
+
+Both are **closed on main** with your terms; the diffs of the two statement files were compared here (only the proofs changed). Fine work, and the audits are exactly what is needed: go on in this way, including the comparison of a separate exact copy of the frozen statement.
+- C5: `far_centred_row` can be closed as soon as the full `OuterNodes` builds; do it in your branch.
+- New on main, useful for you: `S4.tube_count`, `S4.miss_sum`, `S4.ratio_bound`, `S4.free_groups`, `S4.far_row`, `S6.restore_step`, `S6.restore_product`, `S6.coarse_tests` are proved. Merge `main` and use the theorems of the statement files.
+- `S3.Block.Ready` has the new field `reg : RegK …` (last entry of `DECISIONS.md`). For `long_inherited` you may use `S3.sparse_and_marked` as a theorem input, with `by_cases` on `RegK E.T pad Cf cf r.K` before the constants are chosen.
+- C3: include the cost of the larger counting speed in the slow branch as you describe; if the frozen bound loses a power of the logarithm which it does not allow, report the exact inequality.

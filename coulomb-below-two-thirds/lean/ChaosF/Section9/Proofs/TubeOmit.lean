@@ -24,7 +24,7 @@ theorem tube_omit {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
         ((N:ℝ)^m)⁻¹ ≤ τ.B → τ.B ≤ (N:ℝ)^m → ((N:ℝ)^m)⁻¹ ≤ τ.U → τ.U ≤ (N:ℝ)^m →
         ((live O fun j => ∃ u, τ.Hit φ t₀ 16 u (Z j)).card:ℝ) ≤ logScale N^5*(1+N*τ.mean) := by
   classical
-  let Gam := tubeGrid φ t₀ H N m
+  let Gam := s9TubeGrid φ t₀ H N m
   let S := fun σ : ↥Gam => {z | ∃ u, σ.1.Hit φ t₀ 17 u z}
   let q := fun σ : ↥Gam => Cv*σ.1.mean
   let b := fun σ : ↥Gam => ⌈8*logScale N^4*(1+(N:ℝ)*q σ)⌉₊
@@ -48,7 +48,7 @@ theorem tube_omit {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : ChaosDat
         have := mul_le_mul_of_nonneg_right hL4 (show 0 ≤ 1+(N:ℝ)*q σ by linarith [hqN σ])
         nlinarith [hqN σ]
       _ ≤ _ := Nat.le_ceil _
-  have hsum := vc_sum_bound N (81*m+163) hN b hbge (tubeGrid_card φ t₀ H N m hN) (by omega) hdN
+  have hsum := vc_sum_bound N (81*m+163) hN b hbge (s9TubeGrid_card φ t₀ H N m hN) (by omega) hdN
   obtain ⟨G,hGm,hGbd,hGvis⟩ := vc_abstract_counts N μ S q b ((2*a+2)*likelihoodScale N)
     hq (fun σ => hmass σ.1 (hOk σ)) (fun σ => Nat.ceil_pos.2 (hx σ)) hbq hsum
   have hp : 1 ≤ likelihoodScale N := by
