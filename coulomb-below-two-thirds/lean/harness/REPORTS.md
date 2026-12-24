@@ -563,3 +563,7 @@ Import `ChaosF.Section5.Proofs.VisitWeightMain` in MidNodes; exact term for the 
   exact hp
 ```
 Ordinary `lake build ChaosF.Section5.Proofs.VisitWeightMain` succeeded (8070 jobs). All ten declarations, plus exact frozen root with verbatim Piece definitions in /tmp/VisitWeightRoot.lean, pass standard-only transitive axiom checks. S7.cur_projection and S5.visit_time both accepted on main in d8032f49. Next S5.piece_derivatives.
+
+## 2026-12-24, 17:32 UTC — W2: conditional signed sum and geometry checked
+
+`SignedSum.lean` (`63c77e28`) now checks using only standard axioms. It joins the signed matching tails in the full offset law, at confidence (a+1), and absorbs the matching count into the exponent and the (N^{-10^{-5}}) work threshold. It takes joint increment measurability, geometric support and canonical transfer as explicit inputs. Support is supplied by `SignedSupport.lean` (`0061cc74`) using only order zero of `q_derivatives`, and canonical transfer is on main. The continuous shifted-path extension and measurable clipped impulse are checked in `SignedShiftRegular.lean` (`900b4bf7`). Still checking their composition into the measurable signed increment; the frozen root is not yet ready to connect.
