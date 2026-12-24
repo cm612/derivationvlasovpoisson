@@ -189,6 +189,7 @@
 | LONG-PROOFS GB3, WP1 | `gap_square_bound`, `slope_difference_gap` | `Long/Affine/{GapPath,Gap}.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB6 | `gap_observed_anchor_slope` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB7 (tools) | `gap_square_diff`, `gap_square_bound_rev`, `gap_error_integral` | `Long/Affine/{Gap,GapGroup}.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS GB7, GB8 | `gap_group_slopes`, `gap_sup_integral` | `Long/Affine/GapGroup.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
