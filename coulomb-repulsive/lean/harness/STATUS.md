@@ -229,4 +229,5 @@
 | STRESS-REST R4 | `removal_jump_count` | `Stress/Rest/Removable/{JumpGeom,JumpCount}.lean` | PROVED (haikuC39), standard axioms; removal times in `[0,T]` added as hypothesis |
 | STRESS-REST R2 | `removable_slice_score` | `Stress/Rest/Removable/{SliceScore,AffineBump,Slice,BumpDecay,VelNorm,SliceFlow,SliceBound}.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G11 | `growing_work_budget_form_of` (G9 as hypothesis) | `Stress/Rest/Growing/{PairPieces,KDerivInt,MemberSplit,BudgetForm}.lean` | PROVED (haikuC40), standard axioms |
+| STRESS-REST G12 | `growing_work_bound_of`: `growing_work_bound` with G9 as only hypothesis | `Stress/Rest/Growing/Assembly.lean` | PROVED (haikuC40), standard axioms. The library statement closes as soon as G9 `growing_transition_budget` (dot W1) is in |
 | Fast section, axiom audit | `transition_correction_bound`, `stress_action_bound`, `stress_three_budgets`, `stress_continuation`, `fast_impact_budget`, `fast_passage_bound` | | standard axioms only after the rebuild (checked by dot P and by the chief) |

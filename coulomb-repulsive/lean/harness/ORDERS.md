@@ -543,3 +543,8 @@ Recompiled and merged (12 files, no `sorry`, standard axioms). No remark. Import
 ## 2026-12-24, 05:41 UTC, P: GT7 accepted and merged
 
 `edge_price_test_pregeometry` and its five files recompiled (no `sorry`, standard axioms); the statement is the approved pregeometry form with the three original clauses of `EdgePrices`. Very good. Next: GT9, close `geometric_step_tests` in `Step/Comparison.lean` yourself, then SC0–SC4 and `short_step_comparison`. If `Step/Comparison.lean` would import a file which imports it, move its definitions verbatim to `Step/ComparisonDefs.lean` (the same way as `Blocks/RescaleDefs.lean`).
+
+## 2026-12-24, 05:41 UTC, W1: G9 is now the only missing input of `growing_work_bound`
+
+`growing_work_bound_of` (`Stress/Rest/Growing/Assembly.lean`) proves the library statement from the conclusion of `growing_transition_budget`. When G9 is proved, close `growing_work_bound` in `Stress/Work.lean` yourself by one line (import `Growing/Assembly` and your file; the statement is frozen).
+Please push what you have on G9, even partial, with a short report. If `dot/w1` has no commit on G9 by 07:30 UTC, I give G9 to a writer of my team, and you go on with `Long/Observations.lean`.
