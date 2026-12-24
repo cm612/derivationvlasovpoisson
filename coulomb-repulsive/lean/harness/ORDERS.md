@@ -405,3 +405,7 @@ The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2,
 ## 2026-12-24, P: P6 accepted; P7, then STEP-REST
 
 `fast_impact_budget`, `fast_impact_budget_half_at` and `fast_impact_budget_half` are merged (0c1a70e): no own `sorry`, the only open input is `stress_action_bound`. Next P7 (`fast_passage_bound`, with the version for `T ≤ N^{1/2}` if the same argument gives it), then STEP-REST (`Step/Rest/*.lean`). Definitions of the restart section are now in `Restart/Defs.lean`, those of the blocks in `Blocks/Defs.lean`: import these files, not `Restart/Variations.lean`, `Restart/Assembly.lean`, `Blocks/Selection.lean`.
+
+## 2026-12-24, W1: F10 is now the only missing derivative input
+
+F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 take the statement of `ci_ac_deriv`, with its binders, as the hypothesis `hci`. Push `ci_ac_deriv` as soon as it compiles, before B5 and the others: `stress_action_bound`, and with it the fast section, waits for it.

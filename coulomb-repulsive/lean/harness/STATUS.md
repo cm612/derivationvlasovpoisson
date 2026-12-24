@@ -137,3 +137,5 @@
 | RESTART-PROOFS task 3 (VT7, VT8, CP6, CP7 and lists, good sets, short intervals) | `signed_colour_average(_sources)`, `positive_colour_average`, `colour_lists_union`, `shortIntervals_facts`, `sampleGood_inter`, `canonical_arith`, `pairSum_remove_bound` | `Restart/Pure/{Colour,Positive,Lists,Intervals,Good,Canon,Pairs}.lean` | PROVED (haikuC35), standard axioms |
 | P6 `fast_impact_budget` | impact bound for fast passages, also with `T ≤ N^{1/2}` (`fast_impact_budget_half`) | `Fast/Impact/{RotationBudget,RotationSum,ImpactCharge,ForceSum,ImpactScalars,ImpactAssemble,ImpactHalf}.lean`, `Fast/Passages.lean` | PROOF WRITTEN (dot P); the only open input is `stress_action_bound` |
 | Restart and blocks definitions | moved verbatim upstream of the frozen theorems | `Restart/Defs.lean`, `Blocks/Defs.lean` | DONE; no statement changed |
+| STRESS-CHORD F8, F9 | `phi1_velocity_split`, `phi1_ac_deriv` | `Stress/Chord/CorrectionSplit.lean` | PROVED (haikuC30), standard axioms |
+| STRESS-CHORD F11, F12 | `phi2_ac_deriv`, `corrPhi_ac_deriv` | same file | PROVED FROM F10 (binder `hci` = statement of `ci_ac_deriv`, W1) |
