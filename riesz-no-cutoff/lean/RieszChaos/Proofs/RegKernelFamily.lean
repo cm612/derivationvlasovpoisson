@@ -30,8 +30,8 @@ theorem rk_field_fderiv_unif {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsR
   obtain ⟨D, hD0, hD⟩ := rk_regKernel_fderiv_bound hα.one_lt hχ hR
   refine ⟨D, hD0, fun t ht x => ?_⟩
   have hρI : Integrable (spatialDensity f t) (volume : Measure Pos) :=
-    pr_spatialDensity_integrable hbase ht
-  have hρ0 : ∀ y, 0 ≤ spatialDensity f t y := fun y => pr_spatialDensity_nonneg hbase ht y
+    pr_spatialDensity_integrable hbase.toC2 ht
+  have hρ0 : ∀ y, 0 ≤ spatialDensity f t y := fun y => pr_spatialDensity_nonneg hbase.toC2 ht y
   unfold rkFieldDeriv
   have hint := norm_integral_le_of_norm_le (μ := volume)
     (f := fun y : Pos => spatialDensity f t y • fderiv ℝ (regularisedKernel α χ R) (x - y))
@@ -39,7 +39,7 @@ theorem rk_field_fderiv_unif {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsR
     (hρI.const_mul _) (Filter.Eventually.of_forall fun y => by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hρ0 y), mul_comm D]
       exact mul_le_mul_of_nonneg_left (hD (x - y)) (hρ0 y))
-  rw [integral_const_mul, pr_spatialDensity_integral hbase ht, mul_one] at hint
+  rw [integral_const_mul, pr_spatialDensity_integral hbase.toC2 ht, mul_one] at hint
   exact hint
 
 /-- Uniform bound on the regularised field: `‖E^R_t(x)‖ ≤ R^{-α}`. -/
@@ -47,7 +47,7 @@ theorem rk_field_bound_unif {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRi
     (hbase : BaseProfile α T f) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     ‖regularisedRieszField α χ R f t x‖ ≤ R ^ (-α) :=
-  pr_kernel_field_bound hbase ht (G := regularisedKernel α χ R) (M := R ^ (-α))
+  pr_kernel_field_bound hbase.toC2 ht (G := regularisedKernel α χ R) (M := R ^ (-α))
     (fun y => pr_regKernel_bound hα hχ hR y) x
 
 /-- Separate centring transported along a Vlasov frame. -/
@@ -153,7 +153,7 @@ theorem rk_rkPhys_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : I
   have hψ : ContinuousOn (fun P : ℝ × (Phase × Phase) => velocityScore f P.1 P.2.1)
       (profileTimeInterval T ×ˢ (univ : Set (Phase × Phase))) :=
     ContinuousOn.comp (g := fun p : ℝ × Phase => velocityScore f p.1 p.2)
-      (pr_score_continuousOn hbase) hcont1 hmap1
+      (pr_score_continuousOn hbase.toC2) hcont1 hmap1
   exact hψ.inner (rk_rkG_continuousOn hα hbase hχ hR)
 
 /-- Operator-norm bound applied to a vector. -/
@@ -323,7 +323,7 @@ theorem rk_rkDg_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszE
     (hbase : BaseProfile α T f) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ p : Phase × Phase,
       ‖rkDg α χ R f t p‖ ≤ C := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
   obtain ⟨Lψ, hLψ0, hLψ⟩ := hbase.score_boundedLipschitz.lipschitz
   obtain ⟨D, hD0, hD⟩ := rk_regKernel_fderiv_bound hα.one_lt hχ hR
   obtain ⟨D1, hD10, hD1⟩ := rk_field_fderiv_unif hα hbase hχ hR

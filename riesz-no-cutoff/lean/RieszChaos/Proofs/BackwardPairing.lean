@@ -57,12 +57,12 @@ theorem bp_regLin_measurable {f : ℝ → Phase → ℝ} (h : BaseProfile α T f
   have h1 : Measurable (fun p : Phase × Phase => regularisedKernel α χ R (p.1.1 - p.2.1)) :=
     hKm.comp (hp1.sub hp2)
   have h2 : Measurable (fun p : Phase × Phase => regularisedRieszField α χ R f t p.1.1) :=
-    (pr_kernel_field_measurable h ht hKm).comp hp1
+    (pr_kernel_field_measurable h.toC2 ht hKm).comp hp1
   have hF : Measurable (fun p : Phase × Phase => regularisedForceKernel α χ R f t p.1 p.2) := by
     unfold regularisedForceKernel
     exact h1.sub h2
   unfold regularisedLinearisedKernel
-  exact Measurable.inner ((pr_score_continuous h ht).measurable.comp measurable_fst) hF
+  exact Measurable.inner ((pr_score_continuous h.toC2 ht).measurable.comp measurable_fst) hF
 
 /-- Measurability of the linearised kernel in its first variable, with the second fixed. -/
 theorem bp_lin_slice_measurable (h : BaseProfile α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
@@ -73,7 +73,7 @@ theorem bp_lin_slice_measurable (h : BaseProfile α T f) {t : ℝ} (ht : t ∈ p
     exact ((pr_rieszKernel_measurable α).comp (hp.sub measurable_const)).sub
       ((pr_field_measurable h ht).comp hp)
   unfold linearisedKernel
-  exact Measurable.inner (pr_score_continuous h ht).measurable hF
+  exact Measurable.inner (pr_score_continuous h.toC2 ht).measurable hF
 
 /-- Measurability of the regularised linearised kernel in its first variable. -/
 theorem bp_regLin_slice_measurable (h : BaseProfile α T f) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
@@ -84,9 +84,9 @@ theorem bp_regLin_slice_measurable (h : BaseProfile α T f) {χ : ℝ → ℝ} (
   have hF : Measurable (fun w : Phase => regularisedForceKernel α χ R f t w c) := by
     unfold regularisedForceKernel
     exact (hKm.comp (hp.sub measurable_const)).sub
-      ((pr_kernel_field_measurable h ht hKm).comp hp)
+      ((pr_kernel_field_measurable h.toC2 ht hKm).comp hp)
   unfold regularisedLinearisedKernel
-  exact Measurable.inner (pr_score_continuous h ht).measurable hF
+  exact Measurable.inner (pr_score_continuous h.toC2 ht).measurable hF
 
 /-- Integrability in one variable of the difference `Q(·, c)` of regularised and unregularised
 linearised kernels at time `s`, in the measure `vlasovMeasure f s`. -/
@@ -99,9 +99,9 @@ theorem bp_Q_integrable (hα : IsRieszExponent α) (hbase : BaseProfile α T f)
     isProbabilityMeasure_vlasovMeasure_zero hbase
   haveI : IsProbabilityMeasure (vlasovMeasure f s) :=
     D.base.frame.isProbabilityMeasure_vlasovMeasure hprob0 hs
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase
-  obtain ⟨CK, hCK, hK⟩ := pr_phase_row_bound hbase hα hs
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase.toC2
+  obtain ⟨CK, hCK, hK⟩ := pr_phase_row_bound hbase.toC2 hα hs
   have hKc : ∫⁻ w : Phase, ENNReal.ofReal ‖rieszKernel α (position w - position c)‖
       ∂(vlasovMeasure f s) ≤ CK :=
     le_trans (le_of_eq (lintegral_congr fun w =>

@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Estimates.SchattenDefs
 public import RieszChaos.ProofsB.LimitHS
 public import RieszChaos.ProofsB.HSVolterra
@@ -1289,7 +1290,7 @@ lemma sd_U_norm_continuousOn (D : LinearisedPropagatorData α T f) {t : ℝ}
 
 /-- Uniform operator-norm bound for `U_{s,0}` on the profile time interval,
 from scalar Grönwall on the integral equation. -/
-lemma sd_U_norm_bound (hbase : BaseProfile α T f)
+lemma sd_U_norm_bound (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ s ∈ profileTimeInterval T, ‖D.Ufam s 0‖ ≤ M := by
   have hTpos : 0 < T := hbase.hT
@@ -1563,7 +1564,7 @@ noncomputable def sd_duhamelRiemann (D : LinearisedPropagatorData α T f) (t : �
           D.Ufam ((i : ℝ) * t / ((N : ℝ) + 1)) 0)
 
 lemma sd_duhamelRiemann_isSchatten4_bound
-    (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f)
     {C4 M : ℝ} (hC4 : 0 ≤ C4) (hM0 : 0 ≤ M)
     (hT4 : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))
     (hT4b : ∀ s (hs : s ∈ profileTimeInterval T),
@@ -1707,7 +1708,7 @@ lemma sd_duhamelRiemann_isSchatten4_bound
 /-- **Duhamel/Schatten-4 derivation of `hU4` and `hU4adj`** from a uniform
 `S₄` bound `C4` for the generator `T_s` on the profile interval. -/
 theorem sd_duhamel_isSchatten4
-    (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f)
     (C4 : ℝ) (hC4 : 0 ≤ C4)
     (hT4 : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))
     (hT4b : ∀ s (hs : s ∈ profileTimeInterval T),

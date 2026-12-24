@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.PhysCompGlue
 public import RieszChaos.ProofsB.Schatten4Majorant
 public import RieszChaos.ProofsB.SchattenDuhamel
@@ -34,10 +35,11 @@ namespace RieszChaos
 
 open RieszChaos.ProofsB
 
-/-- **Exact frozen statement of `RieszChaos.lemma_schatten`**, proved from the
-frozen hypotheses with no extra inputs. -/
-theorem lemma_schatten_audit {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
+/-- **`lemma_schatten` under two phase derivatives.** The Schatten chain uses only
+phase derivatives of order at most two (TeX 2274–2276 and 2325), so the frozen
+statement is proved from the weaker `C2Profile` hypotheses; `BaseProfile` coerces to it. -/
+theorem lemma_schatten_c2 {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     ∃ (hT : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))
@@ -69,5 +71,22 @@ theorem lemma_schatten_audit {α T : ℝ} {f : ℝ → Phase → ℝ}
   let SI : SchattenInputs D :=
     schattenInputs_of_hT4_hU4 hC4 hCU0 hT4 hT4bound hU4 hU4b
   exact lemma_schatten_reduction hα1 hα2 hbase D SI
+
+/-- **Exact frozen statement of `RieszChaos.lemma_schatten`**, proved from the
+frozen hypotheses with no extra inputs; a corollary of `lemma_schatten_c2`. -/
+theorem lemma_schatten_audit {α T : ℝ} {f : ℝ → Phase → ℝ}
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
+    (D : LinearisedPropagatorData α T f) :
+    letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
+    ∃ (hT : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))
+      (hR : ∀ t ∈ Set.Icc (0 : ℝ) T,
+        IsHilbertSchmidt (schattenAdjointRemainder D t) ∧
+        IsHilbertSchmidt (schattenCovarianceRemainder D t))
+      (hJ : ∀ t ∈ Set.Icc (0 : ℝ) T,
+        IntervalIntegrable (fun s : ℝ => b_s D.Tfam s) volume 0 t)
+      (C : ℝ), 0 ≤ C ∧
+        (∀ s hs, schatten4Norm (D.Tfam s) (hT s hs) ≤ C) ∧
+        (∀ t ht, hsNorm (schattenAdjointRemainder D t) (hR t ht).1 +
+          hsNorm (schattenCovarianceRemainder D t) (hR t ht).2 ≤ C * t ^ 2) := lemma_schatten_c2 hα1 hα2 hbase D
 
 end RieszChaos

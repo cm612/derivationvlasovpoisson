@@ -88,12 +88,12 @@ theorem bf_lin_row {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExpone
     (hbase : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     [IsProbabilityMeasure (vlasovMeasure f s)] (y : Phase) :
     Integrable (fun w : Phase => linearisedKernel α f s w y) (vlasovMeasure f s) := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase.toC2
   obtain ⟨Kr, hKr0, hKr⟩ := be_K_norm_bound hbase hα
   have hK : Integrable (fun w : Phase => ‖rieszKernel α (w.1 - y.1)‖) (vlasovMeasure f s) :=
     (hKr s hs y.1).1
-  have hLmeas := pr_linK_measurable hbase hs
+  have hLmeas := pr_linK_measurable hbase.toC2 hs
   have hc : Measurable (fun w : Phase => ((w, y) : Phase × Phase)) :=
     Measurable.prodMk measurable_id measurable_const
   have hmeas : Measurable (fun w : Phase => linearisedKernel α f s w y) :=

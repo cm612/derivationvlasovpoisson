@@ -262,7 +262,7 @@ lemma continuousOn_centringPulledBackKernel
     fun q hq => ⟨hq.1, mem_univ _⟩
   have hvelC : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1)) S3 :=
-    (pr_score_continuousOn hbase).comp hmapVel hmapVel_map
+    (pr_score_continuousOn hbase.toC2).comp hmapVel hmapVel_map
   have hmapField : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => (q.1, position (Φ q.1 0 q.2.1))) S3 :=
     continuousOn_fst.prodMk (continuous_fst.comp_continuousOn hΦz)
@@ -449,8 +449,8 @@ theorem centringPulledBackKernel_timeIntegrated_bound
       IsHilbertSchmidtKernel (vlasovMeasure f 0)
         (timeIntegratedCentring α f Φ s) ∧
       kernelHSNorm (vlasovMeasure f 0) (timeIntegratedCentring α f Φ s) ≤ C * s := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase.toC2
   refine ⟨B * E, mul_nonneg hB0 hE0, fun s hs => ?_⟩
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
     isProbabilityMeasure_vlasovMeasure_zero hbase
@@ -482,7 +482,7 @@ theorem farCutKernel_timeIntegrated_bound
       IsHilbertSchmidtKernel (vlasovMeasure f 0)
         (timeIntegratedFar α f Φ s) ∧
       kernelHSNorm (vlasovMeasure f 0) (timeIntegratedFar α f Φ s) ≤ C * s := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
   refine ⟨B, hB0, fun s hs => ?_⟩
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
     isProbabilityMeasure_vlasovMeasure_zero hbase
@@ -517,8 +517,8 @@ theorem farCentring_timeIntegrated_bound
       kernelHSNorm (vlasovMeasure f 0)
         (fun z z' => timeIntegratedFar α f Φ s z z' +
           timeIntegratedCentring α f Φ s z z') ≤ C * s := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase.toC2
   refine ⟨B + B * E, add_nonneg hB0 (mul_nonneg hB0 hE0), fun s hs => ?_⟩
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
     isProbabilityMeasure_vlasovMeasure_zero hbase
@@ -595,8 +595,8 @@ theorem farCentring_timeIntegratedKernel_bound
         (timeIntegratedKernel
           (fun r z z' => farCutKernel α f Φ r z z' +
             centringPulledBackKernel α f Φ r z z') 0 s) ≤ C * s := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨E, hE0, hE⟩ := pr_field_bounded hbase.toC2
   refine ⟨B + B * E, add_nonneg hB0 (mul_nonneg hB0 hE0), fun s hs => ?_⟩
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
     isProbabilityMeasure_vlasovMeasure_zero hbase

@@ -102,7 +102,7 @@ theorem bf_beErr_contOn {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszE
     (hqb : ∀ r ∈ Icc (0:ℝ) T, ∀ z z' : Phase, |q r z z'| ≤ C) (N : ℕ) (Z : Config N) :
     ContinuousOn (fun r => beErr α f s (q r) N Z) (Icc (0:ℝ) T) := by
   have hL2 := bi_lin_prod_integrable hbase hα hs
-  have hLm := pr_linK_measurable hbase hs
+  have hLm := pr_linK_measurable hbase.toC2 hs
   have hbc' : ∀ z z' : Phase, Continuous fun r => beG (q r) z z' := fun z z' =>
     hbc.comp (f := fun r : ℝ => (r, (z, z'))) (continuous_id.prodMk continuous_const)
   have hcp := bf_cont_pair (T := T) (S := Icc (0:ℝ) T) hL2 hLm hjc hqb
@@ -135,7 +135,7 @@ theorem bf_Z_meas {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponen
     (hQc : Continuous fun p : Phase × Phase => Q p.1 p.2)
     (hbQ : Continuous fun p : Phase × Phase => beG Q p.1 p.2) (N : ℕ) :
     Measurable (fun Z : Config N => beErr α f s Q N Z) := by
-  have hLm := pr_linK_measurable hbase hs
+  have hLm := pr_linK_measurable hbase.toC2 hs
   have hPi : ∀ i : Fin N, Measurable (fun Z : Config N => (Z i).1) := fun i =>
     measurable_fst.comp (measurable_pi_apply i)
   have hG : ∀ i j : Fin N, Measurable (fun Z : Config N => beG Q (Z i) (Z j)) := fun i j =>

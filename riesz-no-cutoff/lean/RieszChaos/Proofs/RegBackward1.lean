@@ -123,14 +123,14 @@ theorem rb_regField_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (hα :
     (hbase : BaseProfile α T f) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
     ContinuousOn (fun p : ℝ × Pos => regularisedRieszField α χ R f p.1 p.2)
       (profileTimeInterval T ×ˢ (univ : Set Pos)) := by
-  obtain ⟨W, C, hC0, hWint, hWb, -⟩ := exists_spatialMajorant hbase
+  obtain ⟨W, C, hC0, hWint, hWb, -⟩ := exists_spatialMajorant hbase.toC2
   have hKc := pr_regKernel_continuous hα hχ hR
   have hKb : ∀ y : Pos, ‖regularisedKernel α χ R y‖ ≤ R ^ (-α) := pr_regKernel_bound hα hχ hR
-  have hρc := spatialDensity_continuousOn hbase
+  have hρc := spatialDensity_continuousOn hbase.toC2
   unfold regularisedRieszField
   refine continuousOn_of_dominated (bound := fun y => W y * R ^ (-α)) ?_ ?_ ?_ ?_
   · intro p hp
-    exact ((spatialDensity_continuous hbase hp.1).smul
+    exact ((spatialDensity_continuous hbase.toC2 hp.1).smul
       (hKc.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
   · intro p hp
     refine Filter.Eventually.of_forall fun y => ?_
@@ -154,7 +154,7 @@ theorem rb_regPulled_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRie
     (Φ : ℝ → ℝ → Phase → Phase) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
       |regularisedPulledBackKernel α χ R f Φ t z z'| ≤ M := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
   have hR0 : 0 ≤ R ^ (-α) := Real.rpow_nonneg hR.le _
   refine ⟨B * (R ^ (-α) + R ^ (-α)), mul_nonneg hB0 (by linarith), ?_⟩
   intro t ht z z'
@@ -162,7 +162,7 @@ theorem rb_regPulled_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRie
   refine (abs_real_inner_le_norm _ _).trans ?_
   refine mul_le_mul (hB t ht _) ((norm_sub_le _ _).trans (add_le_add ?_ ?_)) (norm_nonneg _) hB0
   · exact pr_regKernel_bound hα hχ hR _
-  · exact pr_kernel_field_bound hbase ht (fun y => pr_regKernel_bound hα hχ hR y) _
+  · exact pr_kernel_field_bound hbase.toC2 ht (fun y => pr_regKernel_bound hα hχ hR y) _
 
 /-- Pointwise continuity in time of the regularised pulled-back kernel. -/
 theorem rb_regPulled_continuousOn_time {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
@@ -177,7 +177,7 @@ theorem rb_regPulled_continuousOn_time {α T : ℝ} {f : ℝ → Phase → ℝ} 
   have hpz' : ContinuousOn (fun t => (Φ t 0 z').1) (profileTimeInterval T) :=
     continuous_fst.comp_continuousOn hΦz'
   have hS : ContinuousOn (fun t => velocityScore f t (Φ t 0 z)) (profileTimeInterval T) :=
-    (pr_score_continuousOn hbase).comp (continuousOn_id.prodMk hΦz)
+    (pr_score_continuousOn hbase.toC2).comp (continuousOn_id.prodMk hΦz)
       (fun t ht => ⟨ht, mem_univ _⟩)
   have hK : ContinuousOn (fun t => regularisedKernel α χ R ((Φ t 0 z).1 - (Φ t 0 z').1))
       (profileTimeInterval T) :=

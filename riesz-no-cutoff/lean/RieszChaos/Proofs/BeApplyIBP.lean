@@ -69,7 +69,7 @@ theorem be_ibp {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
     (haI : Integrable (fun w : Phase => ‖a w.1‖) (vlasovMeasure f s)) :
     ∫ w, inner ℝ (gradient (fun v : Pos => q (w.1, v)) w.2) (a w.1) ∂(vlasovMeasure f s)
       = -∫ w, q w * inner ℝ (velocityScore f s w) (a w.1) ∂(vlasovMeasure f s) := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound h
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound h.toC2
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hqb 0)
   have hcd : ContDiff ℝ (⊤ : ℕ∞) (f s) := h.schwartz.contDiff s hs
   have hfc : Continuous (f s) := hcd.continuous
@@ -83,7 +83,7 @@ theorem be_ibp {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
     intro w
     rw [be_inner_gradient, be_fderiv_slice hqdiff]
   have hψ : ∀ w : Phase, f s w * inner ℝ (velocityScore f s w) (a w.1)
-      = fderiv ℝ (f s) w (0, a w.1) := fun w => pr_score_inner h hs w (a w.1)
+      = fderiv ℝ (f s) w (0, a w.1) := fun w => pr_score_inner h.toC2 hs w (a w.1)
   have hqa : ∀ w : Phase, ‖fderiv ℝ q w (0, a w.1)‖ ≤ C * ‖a w.1‖ := by
     intro w
     rw [← hDq w]
@@ -99,7 +99,7 @@ theorem be_ibp {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
   have hm2 : Measurable (fun w : Phase => fderiv ℝ (f s) w (0, a w.1)) :=
     be_measurable_fderiv_apply ha
   have hfa : Integrable (fun w : Phase => f s w * ‖a w.1‖) (volume : Measure Phase) := by
-    have := (pr_vlasov_integrable h hs (fun w : Phase => ‖a w.1‖)).1 haI
+    have := (pr_vlasov_integrable h.toC2 hs (fun w : Phase => ‖a w.1‖)).1 haI
     simpa [smul_eq_mul] using this
   have hG1 : Integrable (fun w : Phase => f s w * fderiv ℝ q w (0, a w.1))
       (volume : Measure Phase) := by
@@ -198,11 +198,11 @@ theorem be_ibp {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
   have hL : ∫ w, inner ℝ (gradient (fun v : Pos => q (w.1, v)) w.2) (a w.1)
       ∂(vlasovMeasure f s) = ∫ w : Phase, f s w * fderiv ℝ q w (0, a w.1) := by
     simp only [hDq]
-    rw [pr_vlasov_integral h hs (fun w : Phase => fderiv ℝ q w (0, a w.1))]
+    rw [pr_vlasov_integral h.toC2 hs (fun w : Phase => fderiv ℝ q w (0, a w.1))]
     simp only [smul_eq_mul]
   have hR : ∫ w, q w * inner ℝ (velocityScore f s w) (a w.1) ∂(vlasovMeasure f s)
       = ∫ w : Phase, q w * fderiv ℝ (f s) w (0, a w.1) := by
-    rw [pr_vlasov_integral h hs (fun w : Phase => q w * inner ℝ (velocityScore f s w) (a w.1))]
+    rw [pr_vlasov_integral h.toC2 hs (fun w : Phase => q w * inner ℝ (velocityScore f s w) (a w.1))]
     congr 1
     funext w
     simp only [smul_eq_mul]

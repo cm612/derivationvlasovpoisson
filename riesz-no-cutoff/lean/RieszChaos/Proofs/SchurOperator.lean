@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.Setting.C2Linearised
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.Proofs.Centring
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
@@ -242,7 +244,7 @@ theorem pr_schur_exists_operator {μ : Measure X} [SFinite μ] {K : X → X → 
   exact hx
 
 /-- The velocity score `ψ_t` is continuous in the phase variable (Lipschitz bound). -/
-theorem pr_score_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_score_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous (fun z : Phase => velocityScore f t z) := by
   obtain ⟨L, _, hL⟩ := h.score_boundedLipschitz.lipschitz
@@ -259,12 +261,12 @@ theorem pr_score_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePr
   exact hL t ht z z0
 
 /-- Uniform bound on the velocity score (TeX 111–112). -/
-theorem pr_score_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_score_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase, ‖velocityScore f t z‖ ≤ B :=
   h.score_boundedLipschitz.bounded
 
 /-- Pointwise bound of the regularised linearised kernel: `|T_t^R(w,w')| ≤ B (2 R^{-α})`. -/
-theorem pr_reg_linearised_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_reg_linearised_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     (hα : IsRieszExponent α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {B : ℝ} (hB0 : 0 ≤ B)
     (hB : ∀ z : Phase, ‖velocityScore f t z‖ ≤ B) (w w' : Phase) :
@@ -276,7 +278,7 @@ theorem pr_reg_linearised_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : Ba
   exact mul_le_mul (hB w) ((norm_sub_le _ _).trans (add_le_add hK hE)) (norm_nonneg _) hB0
 
 /-- Measurability of the regularised pulled-back kernel in the pair `(z, z')`. -/
-theorem pr_reg_pulled_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_reg_pulled_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
@@ -322,12 +324,12 @@ theorem pr_bounded_col {μ : Measure X} [IsProbabilityMeasure μ] {K : X → X �
 cutoff, `R > 0` and `t ∈ [0,T+1]`, the regularised pulled-back kernel defines a bounded integral
 operator on `L²(f_0 dz)` (TeX 389–393). -/
 theorem exists_regularisedPulledBackOperator_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ}
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ}
     (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ) :
     ∃ Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)),
       RepresentsRegularisedPulledBackKernelsOn α χ R f Φ (profileTimeInterval T) Tfam := by
-  have : IsProbabilityMeasure (vlasovMeasure f 0) := isProbabilityMeasure_vlasovMeasure_zero hbase
+  have : IsProbabilityMeasure (vlasovMeasure f 0) := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hex : ∀ t : ℝ, ∃ T' : Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0),
       t ∈ profileTimeInterval T →
         RepresentsIntegralOperator (regularisedPulledBackKernel α χ R f Φ t) T' := by
@@ -452,7 +454,7 @@ theorem pr_ipow4_integrable :
     (by rw [finrank_euclideanSpace_fin]; norm_num)
 
 /-- Uniform phase-space row bound: `∫ |K(x - y)| dμ_t(y,v)` is bounded uniformly in `x`. -/
-theorem pr_phase_row_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_phase_row_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     (hα : IsRieszExponent α) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∃ CK : ENNReal, CK < ⊤ ∧ ∀ x : Pos,
       ∫⁻ w, ENNReal.ofReal ‖rieszKernel α (x - w.1)‖ ∂(vlasovMeasure f t) ≤ CK := by
@@ -532,7 +534,7 @@ theorem pr_phase_row_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
     _ ≤ _ := mul_le_mul_of_nonneg_right (pr_row_yintegral hα hc0 x) zero_le
 
 /-- Joint measurability of the linearised kernel. -/
-theorem pr_linK_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_linK_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Measurable (fun p : Phase × Phase => linearisedKernel α f t p.1 p.2) := by
   have hψ : Measurable (fun z : Phase => velocityScore f t z) :=
@@ -585,7 +587,7 @@ theorem pr_norm_riesz_sub_comm (α : ℝ) (a b : Pos) :
   exact this.symm
 
 /-- Uniform row and column bounds of the pulled-back kernel at a fixed time `t`. -/
-theorem pr_pulled_bounds {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase : BaseProfile α T f)
+theorem pr_pulled_bounds {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase : C2Profile α T f)
     (hα : IsRieszExponent α) {Φ : ℝ → ℝ → Phase → Phase}
     (hframe : IsVlasovFrame α T f Φ) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∃ CR : ENNReal, CR < ⊤ ∧
@@ -595,7 +597,7 @@ theorem pr_pulled_bounds {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase : BaseP
   obtain ⟨M, hM0, hM⟩ := pr_field_bounded hbase
   obtain ⟨CK, hCK, hK⟩ := pr_phase_row_bound hbase hα ht
   have hprob0 : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    isProbabilityMeasure_vlasovMeasure_zero hbase
+    C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hprob : IsProbabilityMeasure (vlasovMeasure f t) :=
     hframe.isProbabilityMeasure_vlasovMeasure hprob0 ht
   have hmp := hframe.pushes_measure t ht
@@ -642,7 +644,7 @@ theorem pr_uncurry_comp_measurable {K : Phase → Phase → ℝ} (hK : Measurabl
 /-- **Pulled-back operator (frozen statement proved).** For `t ∈ [0,T+1]` the pulled-back kernel
 defines a bounded integral operator on `L²(f_0 dz)` (TeX 370–388). -/
 theorem exists_pulledBackOperator_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ) :
     ∃ Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)),
       RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam := by

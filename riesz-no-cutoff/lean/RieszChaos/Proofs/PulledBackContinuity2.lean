@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.Setting.C2Profile
+public import RieszChaos.Setting.C2Linearised
 public import RieszChaos.Proofs.PulledBackContinuity
 public import RieszChaos.Proofs.Propagator
 
@@ -29,7 +31,7 @@ theorem pr_flow_time_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ :
 
 /-- F1: the far-part kernel `A_t(a,b)` is continuous in `t` on `[0,T+1]`. -/
 theorem pr_farA_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) (a b : Phase) :
     ContinuousOn (fun t : ℝ => ⟪velocityScore f t (Φ t 0 a),
       regularisedKernel α χ R ((Φ t 0 a).1 - (Φ t 0 b).1) - rieszField α f t (Φ t 0 a).1⟫_ℝ)
@@ -105,7 +107,7 @@ theorem pr_kernel_diff_le {α : ℝ} {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) 
     simp [hc]
 
 theorem pr_farK_bound {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ} (hχ : SmoothCutoff χ)
     {R : ℝ} (hR : 0 < R) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
       ‖pr_farK α f Φ χ R t z z'‖ ≤ M := by
@@ -120,7 +122,7 @@ theorem pr_farK_bound {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ
     (norm_nonneg _) hB0
 
 theorem pr_farK_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
     Continuous (fun p : Phase × Phase => pr_farK α f Φ χ R t p.1 p.2) := by
@@ -170,11 +172,11 @@ theorem pr_norm_of_rep {μ : Measure Phase} [SFinite μ] {K : Phase → Phase �
         rfl
 
 theorem pr_farT_exists {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
     ∃ TA : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)),
       ∀ t ∈ profileTimeInterval T, RepresentsIntegralOperator (pr_farK α f Φ χ R t) (TA t) := by
-  haveI := isProbabilityMeasure_vlasovMeasure_zero hbase
+  haveI := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   obtain ⟨M, hM0, hM⟩ := pr_farK_bound hbase hα hχ hR
   have hex : ∀ t : ℝ, ∃ S : Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0),
       t ∈ profileTimeInterval T → RepresentsIntegralOperator (pr_farK α f Φ χ R t) S := by
@@ -202,13 +204,13 @@ theorem pr_pulled_sub_far {α : ℝ} (f : ℝ → Phase → ℝ) (Φ : ℝ → �
   abel
 
 theorem pr_farK_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) {M : ℝ}
     (hM : ∀ z z' : Phase, ‖pr_farK α f Φ χ R t z z'‖ ≤ M) (g : Lp ℝ 2 (vlasovMeasure f 0)) :
     ∀ᵐ x ∂(vlasovMeasure f 0),
       Integrable (fun y => pr_farK α f Φ χ R t x y * (g : Phase → ℝ) y) (vlasovMeasure f 0) := by
-  haveI := isProbabilityMeasure_vlasovMeasure_zero hbase
+  haveI := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hKm : Measurable (Function.uncurry (pr_farK α f Φ χ R t)) :=
     (pr_farK_continuous hbase hα hframe hχ hR ht).measurable
   exact pr_schur_integrable_ae (μ := vlasovMeasure f 0) hKm
@@ -245,12 +247,12 @@ noncomputable def pr_farL {α : ℝ} (f : ℝ → Phase → ℝ) (Φ : ℝ → �
     ∂(vlasovMeasure f 0)
 
 theorem pr_farL_le {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) {χ : ℝ → ℝ} {R : ℝ} {M : ℝ} (hM0 : 0 ≤ M)
+    (hbase : C2Profile α T f) {χ : ℝ → ℝ} {R : ℝ} {M : ℝ} (hM0 : 0 ≤ M)
     {s t : ℝ} (hs : s ∈ profileTimeInterval T) (ht : t ∈ profileTimeInterval T)
     (hMb : ∀ z z' : Phase, ‖pr_farK α f Φ χ R s z z'‖ ≤ M)
     (hMt : ∀ z z' : Phase, ‖pr_farK α f Φ χ R t z z'‖ ≤ M) :
     pr_farL (α := α) f Φ χ R s t ≤ ENNReal.ofReal ((2 * M) ^ 2) := by
-  haveI := isProbabilityMeasure_vlasovMeasure_zero hbase
+  haveI := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hb : ∀ x y : Phase, ‖pr_farK α f Φ χ R s x y - pr_farK α f Φ χ R t x y‖ₑ ^ 2 ≤
       ENNReal.ofReal ((2 * M) ^ 2) := by
     intro x y
@@ -268,12 +270,12 @@ theorem pr_farL_le {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ �
     _ = ENNReal.ofReal ((2 * M) ^ 2) := by rw [lintegral_const, measure_univ, mul_one]
 
 theorem pr_farL_tendsto {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {t0 : ℝ}
     (ht0 : t0 ∈ profileTimeInterval T) {M : ℝ} (hM0 : 0 ≤ M)
     (hM : ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase, ‖pr_farK α f Φ χ R t z z'‖ ≤ M) :
     Tendsto (fun s => pr_farL (α := α) f Φ χ R s t0) (𝓝[profileTimeInterval T] t0) (𝓝 0) := by
-  haveI := isProbabilityMeasure_vlasovMeasure_zero hbase
+  haveI := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hpt : ∀ x y : Phase, Tendsto (fun s => ‖pr_farK α f Φ χ R s x y -
       pr_farK α f Φ χ R t0 x y‖ₑ ^ 2) (𝓝[profileTimeInterval T] t0) (𝓝 0) := by
     intro x y
@@ -341,14 +343,14 @@ theorem pr_farL_tendsto {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → �
   simpa using hout
 
 theorem pr_farT_tendsto {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {TA : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0))}
     (hTA : ∀ t ∈ profileTimeInterval T, RepresentsIntegralOperator (pr_farK α f Φ χ R t) (TA t))
     {t0 : ℝ} (ht0 : t0 ∈ profileTimeInterval T) {M : ℝ} (hM0 : 0 ≤ M)
     (hM : ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase, ‖pr_farK α f Φ χ R t z z'‖ ≤ M) :
     Tendsto TA (𝓝[profileTimeInterval T] t0) (𝓝 (TA t0)) := by
-  have := isProbabilityMeasure_vlasovMeasure_zero hbase
+  have := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   rw [Metric.tendsto_nhds]
   intro ε hε
   have hL := pr_farL_tendsto hbase hα hframe hχ hR ht0 hM0 hM
@@ -512,7 +514,7 @@ theorem pr_near_row_col {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → �
 
 /-- F4: the near remainder `Tfam t - TA t` is bounded by `B K_c N(R)`, uniformly in `t`. -/
 theorem pr_near_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α) (hframe : IsVlasovFrame α T f Φ)
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {B : ℝ} (hB0 : 0 ≤ B)
     (hB : ∀ t ∈ profileTimeInterval T, ∀ z : Phase, ‖velocityScore f t z‖ ≤ B)
     {Kc : ENNReal} (hKc : Kc ≠ ⊤) (hcst : ∀ t ∈ profileTimeInterval T, ∀ G : Pos → ENNReal,
@@ -523,7 +525,7 @@ theorem pr_near_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → �
     (hTA : ∀ t ∈ profileTimeInterval T, RepresentsIntegralOperator (pr_farK α f Φ χ R t) (TA t))
     (hN : pr_tailN α R ≠ ⊤) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ‖Tfam t - TA t‖ ≤ (ENNReal.ofReal B * Kc * pr_tailN α R).toReal := by
-  have := isProbabilityMeasure_vlasovMeasure_zero hbase
+  have := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have hfin : ENNReal.ofReal B * Kc * pr_tailN α R ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hKc) hN
   have he : ∀ x : ℝ, ‖x‖ₑ = ENNReal.ofReal ‖x‖ := fun x => by
@@ -569,7 +571,7 @@ theorem pr_near_norm_le {α T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → �
 
 /-- **Norm continuity of the pulled-back operator (frozen statement proved).** -/
 theorem continuousOn_pulledBackOperator_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
+    (hbase : C2Profile α T f) (hα : IsRieszExponent α)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ)
     (Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)))
     (hrep : RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam) :
@@ -618,9 +620,9 @@ theorem continuousOn_pulledBackOperator_proof {α T : ℝ} {f : ℝ → Phase �
 
 /-- **Propagator-only linearised data (frozen statement proved).** -/
 theorem exists_linearisedPropagatorData_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
+    (hα : IsRieszExponent α) (hbase : C2Profile α T f) :
     Nonempty (LinearisedPropagatorData α T f) := by
-  have := isProbabilityMeasure_vlasovMeasure_zero hbase
+  have := C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   obtain ⟨Φ, hframe⟩ := exists_vlasovFrame_proof hbase hα
   obtain ⟨Tfam, hrep⟩ := exists_pulledBackOperator_proof hbase hα hframe
   have hcont := continuousOn_pulledBackOperator_proof hbase hα hframe Tfam hrep
