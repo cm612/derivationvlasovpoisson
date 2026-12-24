@@ -756,7 +756,7 @@ theorem signed_good_colour (δ σ : ℝ) {N : ℕ} (f : ℝ → Phase → ℝ) (
       spacingD N*(N:ℝ)^((1/6-δ/8)-η₅) := by
   sorry
 
-/-- (VG2) The signed conjunct of VT11 at one array (`back` arbitrary).  Let `Cv i k = clipImpulse ell (B D²) (impulseAtEnd (Z i) (Z k))`, `G i j = g (Z i) (Z j)`, `X i j k = [i,j ∈ S] G i j (Cv i k).1`.
+/-- (VG2) (CORRECTED 2026-12-24: hypotheses `0 ≤ Bm`, `0 ≤ C₁` added, needed for `NumProfile` line 5.) The signed conjunct of VT11 at one array (`back` arbitrary).  Let `Cv i k = clipImpulse ell (B D²) (impulseAtEnd (Z i) (Z k))`, `G i j = g (Z i) (Z j)`, `X i j k = [i,j ∈ S] G i j (Cv i k).1`.
 (a) `(coefficient … univ i).1 = ∑_{k ≠ i} (Cv i k).1` (`Prod.fst_sum`), hence by `signed_full_split` (VD2) the target is `T₃ + T₂`, `T₃` the triple sum over `i≠j, k∉{i,j}`, `T₂ = ∑_{i≠j∈S} G i j (Cv i j).1`.
 (b) `|T₃| ≤ 8 (b + ε N⁵)` by `signed_colour_average_sources` (VT8a') with `good κ := Z ∈ GJ(I_κ) ∧ Z ∉ sigEvent κ S ∧ Z ∉ posEvent κ S`: for good `κ`, VD1 + `classCoef_eq` turn the hypothesis colour sum into the VT5 sum, which is `< D N^{θ-η₅}` by VG1 (and `D N^{θ-η₅} = p D N^{-η₅}`, `Real.rpow_sub`);
 all `κ`: `signed_sum_crude` (VD5) with `Cg = Cgg U/ell` (`hF.g_sup`), `Cc = ell + 2B D²` (VB10), `≤ N⁵` by `NumProfile` line 6; the bad colourings: `#{¬ good} ≤ #{Z ∉ GJ} + #{sig ∨ pos} < 2 N^{-100} 2^N` (`hP.gj`, `hP.cols S`, `Finset.card_union_le`; `S` is a list of the family because of `hlist`); `ε = 2N^{-100}`.
@@ -769,7 +769,7 @@ theorem vt11_signed (δ σ : ℝ) {N : ℕ} (f : ℝ → Phase → ℝ) (φ : �
     (hP : VTProfile δ σ f φ a b back late sh ball B C₁ Cb Kb γ₀ η₅ η₆ Bud GJ Z S₀)
     (hnum : NumProfile δ N (shellU δ N sh.r) (shellEll δ N late sh.r) (shellMass δ N late sh.r) (lagEnd δ N late)
       Bg Bm Cgg BI B C₁ Cb Kb γ₀ γf η₅ η₆)
-    (hN : 2 ≤ N) (hell : 0 < shellEll δ N late sh.r) (hU : 0 ≤ shellU δ N sh.r) (hBg : 0 ≤ Bg) (hCb : 0 ≤ Cb)
+    (hN : 2 ≤ N) (hell : 0 < shellEll δ N late sh.r) (hU : 0 ≤ shellU δ N sh.r) (hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm) (hC₁ : 0 ≤ C₁) (hCb : 0 ≤ Cb)
     (hB : 0 ≤ B) (hLb : 0 ≤ Cb*logScale N^Kb) (S : Finset (Fin N)) (hS : S ⊆ S₀) (hlist : ((N-S.card:ℕ):ℝ) ≤ Bud) :
     |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i ≠ j), shellGradient δ N late sh f φ b (Z i) (Z j)
         (coefficient δ σ back (shellEll δ N late sh.r) (B*(spacingD N)^2) f φ a b Z Finset.univ i).1| ≤
@@ -794,7 +794,7 @@ theorem pos_good_colour (δ σ : ℝ) {N : ℕ} (f : ℝ → Phase → ℝ) (φ 
       spacingD N*(N:ℝ)^((1/6-δ/8)-η₆) := by
   sorry
 
-/-- (VG4) The positive conjunct at one array, in terms of `costClamp … ball'` (for `w ≥ 0` it is `shellTaylorCost … ball' … w`).  With `Cv`, `M₀ i j = costClamp (Z i) (Z j)`, `K₁ = C₁/ell`:
+/-- (VG4) (CORRECTED 2026-12-24: hypothesis `0 ≤ Bg` added, needed for `NumProfile` line 5.) The positive conjunct at one array, in terms of `costClamp … ball'` (for `w ≥ 0` it is `shellTaylorCost … ball' … w`).  With `Cv`, `M₀ i j = costClamp (Z i) (Z j)`, `K₁ = C₁/ell`:
 (a) `positive_full_split` (VD4): the target is `≤ P₃ + P₂` with `P₂ = ∑_{i≠j∈S} M₀ i j (2 C₁ ‖Cv i j‖/ell)` and `P₃` of the shape of `positive_colour_average` (VT8b) for `Mc i j x = [i,j ∈ S] M₀ i j ((2 C₁/ell) x)`
 (monotone, nonnegative by `hF.M_mono`, `hF.M_nn`, `K ≥ 0`);
 (b) `P₃ ≤ 8 (b + ε N^{10})`, `b = D N^{θ-η₆}`: `good κ` as in VG2, VD3 + `classCoef`-style unfolding `classWeight`, VG3; all `κ`: `positive_sum_crude` (VD6) with `Y = Bm U (4C₁ N (ell+2B D²)/ell) BI` (`hF.M_lin`, `hF.M_mono`, VB10, `NumProfile` line 7);
@@ -806,7 +806,7 @@ theorem vt11_positive (δ σ : ℝ) {N : ℕ} (f : ℝ → Phase → ℝ) (φ : 
     (hP : VTProfile δ σ f φ a b back late sh ball B C₁ Cb Kb γ₀ η₅ η₆ Bud GJ Z S₀)
     (hnum : NumProfile δ N (shellU δ N sh.r) (shellEll δ N late sh.r) (shellMass δ N late sh.r) (lagEnd δ N late)
       Bg Bm Cgg BI B C₁ Cb Kb γ₀ γf η₅ η₆)
-    (hN : 2 ≤ N) (hell : 0 < shellEll δ N late sh.r) (hU : 0 ≤ shellU δ N sh.r) (hBm : 0 ≤ Bm) (hCb : 0 ≤ Cb)
+    (hN : 2 ≤ N) (hell : 0 < shellEll δ N late sh.r) (hU : 0 ≤ shellU δ N sh.r) (hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm) (hCb : 0 ≤ Cb)
     (hB : 0 ≤ B) (hC₁ : 0 < C₁) (hLb : 0 ≤ Cb*logScale N^Kb) (S : Finset (Fin N)) (hS : S ⊆ S₀)
     (hlist : ((N-S.card:ℕ):ℝ) ≤ Bud) :
     (∑ i ∈ S, ∑ j ∈ S.filter (fun j => i ≠ j), costClamp δ N late sh ball φ b (Z i) (Z j)

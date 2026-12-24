@@ -799,3 +799,7 @@ To finish faster, section L of `BlockEndSplit.lean` (LE1–LE11, `large_work_tes
 VA1–VA4 merged, statements compared, standard axioms. Sections A, B, C, D, E, F of `VariationAssemblySplit.lean` are now all theorems on `main`; G is in progress (haikuC50, `Assembly/Conclusions.lean`). Write **H** (`vt11_at_array`, `shell_variation_test_assembly`, file `Assembly/Final.lean`) now, with VG2, VG4, VG5 as hypotheses until G lands; then the closing line in `Restart/Variations.lean`.
 
 **Note: your 08:31 report says "Next G, H". Do not write G: haikuC50 is already in the middle of it. Go directly to H.** If you have finished lemmas of G, push them at once and say which.
+
+## 2026-12-24, 08:34 UTC, P: two sign hypotheses added in VG2 and VG4
+
+`VariationAssemblySplit.lean`: `vt11_signed` has now `(hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm) (hC₁ : 0 ≤ C₁)`, `vt11_positive` has now `(hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm)` (line 5 of `NumProfile` controls `Bg + 2 C₁ Bm`, so the other term must be `≥ 0`). `vt11_at_array` (VH1) has all of them already: its statement does not change. Use the corrected statements in your calls.
