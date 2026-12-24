@@ -317,3 +317,10 @@ No counterpart in D. Independent of sections 1-12 except through the setting (po
 | BR8 | L13314-13352 | Corollary (Gaussian): `log f_t<=C-c|v|^2`, new `b,d`, gain `c m S^2`, same bootstrap with `o(1)` speed bounds, second case `r=c_2 q/p` | BR1-BR7 | 300 |
 | BR9 | L13353-13359 | final remarks `eps=q`, `m=2ceil(B sqrt p)` | BR8 | 80 |
 Total estimate 3100 lines; the exterior-event probability (BR3) and the bootstrap (BR4) are the only parts with real content. Sharing with Part A: none identified (A has no lower bound for the tail).
+
+### Section 5 (L4190-5331): `Section5/{MidDefs,MidNodes}.lean`, 23 nodes for `mid_step`
+Pieces: `K^mid` is cut into shells `r in [N^-5, 2R]` and lag intervals (`mid_split`), `O(L^2)` of them.  Chain: `visit_time` -> `visit_weight`, `piece_derivatives` (`I:der`); `avg_sums`, `canon_rows` -> `canon_lists`; `mid_transport`;
+`visit_rows` (`I:gram`), `future_visit_error` (`w:lemma`) -> `weighted_error` (`w:all`); `coef_lists`, `coef_class`, `light_rows`, `ball_visits` -> `linear_positive_test` -> `linear_exchange`; `noncentral_shell` (deterministic);
+`central_edges`, `central_cubes`, `central_defect`, `backward_transfer` -> `central_shell` (deterministic); `piece_endpoint` -> `mid_endpoint` (`I:end`) -> `mid_step`.
+One test for all truncations (`IsClip`) and all receiver matrices (`IsRecv`); the two arrays are the two values of `back`, both with the product law at `b`.
+Correction of Section 4 after the audit: the last two maxima in `Step.Prices` have the threshold `N^(-9/1000)` instead of `L^-10`, and `ratio_bound` assumes `h^2 a_1 <= N^(-30 eta) r_e`: our logarithmic powers are chosen after the statement.

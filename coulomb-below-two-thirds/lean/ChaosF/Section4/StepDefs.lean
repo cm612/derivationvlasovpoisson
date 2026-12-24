@@ -45,7 +45,8 @@ noncomputable def pb (back : Bool) (z z' : Phase) : ℝ := charge N / (I.pr E ba
 /-- Near pairs. -/
 def near (back : Bool) (z z' : Phase) : Prop := I.pr E back z z' ≤ dPlus I.h N
 
-/-- `S:prices` on the list `S`; `Z` are the marks at the start of the step. -/
+/-- `S:prices` on the list `S`; `Z` are the marks at the start of the step.  The paper has `L^{-10}` in the last two maxima, `10` being replaceable by any larger power; since our
+constants are chosen later we use `N^{-9/1000}`, which the same counts give on all three pairs of scales. -/
 structure Prices (back : Bool) (Λ : ℝ) (S : Finset (Fin N)) (Z : Config N) : Prop where
   speed : ∀ i ∈ S, ‖(Z i).2‖ ≤ logScale N ^ 2
   degree : ∀ i ∈ S, (((S.erase i).filter fun j => I.near E back (Z i) (Z j)).card : ℝ) ≤ Λ
@@ -53,9 +54,9 @@ structure Prices (back : Bool) (Λ : ℝ) (S : Finset (Fin N)) (Z : Config N) : 
   sum₂ : ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => I.near E back (Z i) (Z j)), ∑ k ∈ ((S.erase i).erase j).filter (fun k => I.pr E back (Z i) (Z k) ≤ I.d),
     I.h * I.pb E back (Z i) (Z j) * I.pb E back (Z i) (Z k) / I.pr E back (Z i) (Z j) ≤ Λ * (I.h * Real.sqrt (N * I.h ^ 3))
   max₁ : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z i) (Z j) → I.pb E back (Z i) (Z j) ^ 2 / I.pu E back (Z i) (Z j) ≤ I.h / likelihoodScale N
-  max₂ : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z i) (Z j) → I.pb E back (Z i) (Z j) / I.pu E back (Z i) (Z j) ≤ (logScale N ^ 10)⁻¹
+  max₂ : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z i) (Z j) → I.pb E back (Z i) (Z j) / I.pu E back (Z i) (Z j) ≤ powScale (-9000) N
   max₃ : ∀ i ∈ S, ∀ j ∈ S, ∀ k ∈ S, i ≠ j → i ≠ k → j ≠ k → I.near E back (Z i) (Z j) → I.pr E back (Z i) (Z k) ≤ I.d →
-    I.h * I.pb E back (Z i) (Z k) / I.pr E back (Z i) (Z j) ≤ (logScale N ^ 10)⁻¹
+    I.h * I.pb E back (Z i) (Z k) / I.pr E back (Z i) (Z j) ≤ powScale (-9000) N
 
 /-- `d^♭ = d N^{-8/1000}`. -/
 noncomputable def dFlat (N : ℕ) : ℝ := scd N * powScale (-8000) N
