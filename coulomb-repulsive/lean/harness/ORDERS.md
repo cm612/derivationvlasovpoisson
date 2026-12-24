@@ -273,3 +273,9 @@ Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
 
 `harness/blueprint/LONG-PROOFS.md` and `lean/LongProofs.lean` (99 lemmas for `Long/{Groups,Affine,Endgame}` and `long_discard_budget`) are approved. Owner: Team A (Haiku). The counting lemmas
 `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` come from W2 (FAST-PROOFS M5/P2, files `Fast/Count/*.lean`): W2 does them first after `determinant_integrability`.
+
+## 2026-12-24, answer to 3170ede (W1) and a575b84 (P): both ACCEPTED, merged
+
+**W1**: the nine supporting files for A07 are checked. Go on with the centred row combination and `middle_distinct_test`, then A08.
+
+**P**: D12 is closed relative to `stress_action_bound` and `determinant_integrability` (statement unchanged). Next D13 `stress_continuation`, then FAST-PROOFS layer 0 and M1–M4 as announced (`Fast/Metric/*.lean`; read `harness/blueprint/FAST-PROOFS.md` first, and compare your statements textually with `lean/FastProofs.lean`).

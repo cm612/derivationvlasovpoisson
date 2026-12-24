@@ -70,3 +70,5 @@
 | LONG-PROOFS blueprint | 99 lemmas for the remaining 15 statements of `Long/*`; truth check: no statement issue | `harness/blueprint/LONG-PROOFS.md`, `lean/LongProofs.lean` | approved |
 | D4 (file structure) | definitions and helper lemmas of `Stress/Correction.lean` moved verbatim to `Stress/Chord/Defs.lean`; all dependents recompiled | `Stress/Chord/Defs.lean` | done |
 | C4 (E3–E6) | exterior test: conjunct 1 (`Conjunct1`, `Row`), counts (`Count`), separated centres with conditional Bernstein (`Sep`), covering (`Cover`); 64 lemmas | `Step/Exterior/*.lean` | PROVED (haikuC29), standard axioms; open: constants, E7, E8 |
+| A07 (supporting estimates) | truncated force, row and Gram bounds, colouring, source event | `Likelihood/Outer/Distinct*.lean` | PROVED (dot W1), standard axioms; open: `middle_distinct_test` |
+| D12 | `stress_three_budgets` | `Stress/Pressure/Budget*.lean`, `Stress/Pressure.lean` | proved (dot P) from `stress_action_bound` and `determinant_integrability`, which are open |
