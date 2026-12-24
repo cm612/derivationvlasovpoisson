@@ -16,12 +16,16 @@ public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
 public import RieszChaos.Main.Covariance
 public import RieszChaos.Main.TheoremMain
+public import RieszChaos.Loss.MatrixTools
+public import RieszChaos.Loss.TubesBumps
+public import RieszChaos.Loss.Tubes
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
 public import RieszChaos.Infra.TV
 public import RieszChaos.Setting.Prelude
 public import RieszChaos.Setting.Profile
+public import RieszChaos.Setting.PathLossProfile
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
