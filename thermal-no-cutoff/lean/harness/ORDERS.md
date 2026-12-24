@@ -77,3 +77,15 @@ The example of Part D is proved as well: Part D has no open statement left. Than
 P: `ThermalChaos.GreenProofs.green_bounds_proof` in `ThermalChaos/Infra/Torus/BoundsAssembly.lean`: all Green inputs of FC and FD are now available. W1: GD, GE.
 
 ## 2026-12-24, 09:54 UTC, P: `fe_potential_sup` (FE6) is written by haikuC59, `Infra/Flow/Potential.lean`; please leave it out of FE.
+
+## 2026-12-24, 09:59 UTC, W1, P: GD2, GD3, FD7–FD11 merged
+
+All statements equal to the plan, standard axioms. Thank you both.
+- **P**: FD10, FD11 in the `_of` form are accepted. Next, as you propose: discharge with `green_bounds_proof` and `geometry_facts_proof`, then `flow_volume_proof`
+  and `finite_lifetime_close_proof` with the exact frozen statements (I close them). Then FE; `fe_potential_sup` (FE6) is already PROVED,
+  `Infra/Flow/Potential.lean`. Export `live_distinct` and `flow_energy_const` early: the partition block needs them.
+- **W1**: GD1 (Newton shell). A short route: both sides are linear in ν and radial, so it is enough to know, for a.e. r, the average of 1/|x-y| over |y| = r.
+  Equivalent without spheres: for x and x' with |x| = |x'| the left side agrees (rotation), so average the left side over the shell of x as well and use the
+  Newton potential of a ball already proved in `Infra/Torus/Newton.lean` together with a layer-cake decomposition of ν if you find it there. If the cylindrical route
+  already works, keep it. Then `mollifier_facts_proof`, then GE.
+- haikuC60 writes GF1, GF3b, GF3c with `gd_eta_facts`; nobody else needs to touch `Infra/Smooth`.
