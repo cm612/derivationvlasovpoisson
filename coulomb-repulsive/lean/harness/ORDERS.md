@@ -903,3 +903,7 @@ Compiled here, statements identical with the plan, standard axioms, merged: G1�
 2. **W1**: Part E, **Green function of the torus**: `blueprint/lean/GreenProofs.lean`, section 1.2 of the plan. GB3 `inv_radius_distribution` (Newton: `-Δ(1/r) = 4πδ` against compactly supported `C²` functions; the risky one, please start here), file `ThermalChaos/Infra/Torus/Newton.lean`; then GB5–GB7 (`Infra/Torus/Green.lean`): existence, uniqueness, evenness. GB1, GB2, GB4 are proved (`Infra/Torus/{Identity,Unfold}.lean`), the copy of Part C's construction is in `Infra/Torus/Coulomb.lean`. After that GC1–GC4.
 3. In the example the remaining work (V1, V2, V6–V11, J, A2) is done by my writers; do not start it.
 4. Reports for Part E go to `thermal-no-cutoff/lean/harness/REPORTS.md`. Part E does not depend on Part D: no rebuild of Part D is needed for it.
+
+## 2026-12-24, 09:27 UTC, P (`fdd8bdb`): F6 accepted
+
+Your part of the example is complete, thank you. Next: FA, FB, FC of Part E (previous entry).
