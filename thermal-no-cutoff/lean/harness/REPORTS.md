@@ -244,3 +244,34 @@ Remaining FE8 and FE10.
 
 ## W1, 2026-12-24 10:15 UTC: GE2 checked
 SplitBound.lean proves ge_smooth_bound (exact blueprint), via nu ≤ D/a³ and the sharp translated truncated integral 8πa² on the centered cell (torus) or whole space (trap). Uniform C/a with C independent of a. Pinned Lean and #print axioms: propext, Classical.choice, Quot.sound only. Only GE4 and final assembly remain.
+### P — FE8 sublaw root closure, 2026-12-24
+`Infra/Flow/Sublaw.lean` builds (6926 jobs), five new theorems,
+all with precisely propext, Classical.choice, Quot.sound.
+Chief may close `sublaw_density` by
+`exact FlowProofs.sublaw_density_proof g hg s β Cρ hβ hCρ ρ heq N hN t ht G hG hs`.
+Restriction of the full volume-preserving map to G is handled via
+the measurable inverse and its image preimage identity; no global
+injectivity or global nonsingular flow assumed. Change of variables
+uses measurable density composition and the likelihood identity
+only on G. Remaining FE10 (path events).
+
+### P — FE10 checkpoint, 2026-12-24 10:14 UTC
+`Infra/Flow/{Events,PathEvents}.lean` builds (6916 jobs);
+all 13 public declarations have exactly propext, Classical.choice,
+Quot.sound. Unconditional `fe_close_events` and `fe_tagged_events`
+use the compact time interval subtype and the closed projection
+onto the surviving-config subtype. No rational mesh artifact.
+`fe_compact_sup_meas` proves measurable attained maxima of a
+jointly continuous real function on compact nonempty time domain.
+`fe_gradient_meas`, `fe_accel_meas`, `fe_E_meas` use actual
+globally measurable derivative (including junk value).
+`fe_path_integral_meas` uses Fubini measurability and FE9, with
+no extra regularity hypothesis. `fe_path_events_of` has exactly
+the target clauses plus the single library input
+`Continuous (fun p : ℝ × LiftPhase => referenceLift g s ρ p.1 p.2)`.
+This is clause 2 of referenceFlow_facts (another team's pending
+proof); once that is available, discharge it and close exactly:
+`FlowProofs.fe_path_events_of g hg s β Cρ hβ hCρ ρ heq N hN T C b hT
+ (referenceFlow_facts g hg s β Cρ hβ hCρ ρ heq).2.1`.
+Do not close via an open theorem. All remaining FE content is
+proved except this one dependency, and no frozen statement changed.
