@@ -90,7 +90,10 @@ New: `eta`, `sigmaStar`, `BetaRange`, `coreRadius`, `likelihoodScale`, `Cutoff`,
 6. Obstruction `thm:tailbarrier`: L13164-13430 (Section 13; independent of Sections 1-12 except through the setting; and its thermal corollary).
 
 Items 1-3 are written as Lean statements in `ChaosF/Final/Extras.lean` (`main_flux`, `main_core_work`, `main_weak`, each `sorry`);
-items 4-6 remain.  Notes on those three:
+the other items (4a, 4, 5, 6), the example L154-161, the tagged-particle bound L186-189 and the full content of `I:thermal` are stated since
+2026-12-24 in `ChaosF/Final/Further.lean` and `ChaosF/Final/Barrier.lean`, over the generic objects of `ChaosF/Setting/General.lean` (any radial
+repulsive force `K`; `rfl` lemmas show that nothing changes for `K_ε`).  Every statement of the paper which is not an intermediate one is now in Lean.
+Notes on items 1-3:
 
 * `main_flux`: `J_N` is an existential `L^1` field characterised by the weak representation through the two-particle marginal
   (`pairMarginal`, no `rnDeriv`), `E_N` is built from the first marginal with the uncut kernel and its integrability is part of the

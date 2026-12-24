@@ -687,3 +687,8 @@ Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_j
 
 ### W1 — 12:30 UTC — fixed-time entropy assembly
 `Chaos/Entropy/Assembly.lean`: `common_set_entropy_of` compiles, with the exact frozen common mass, jump mean, likelihood bound as explicit hypotheses. These are instantiated by the corresponding frozen roots once the chief's jump writer finishes. Uniform in ρ and N, no additional hypotheses. Chooses a common κ, absorbs the bounded D exponential and jump means at all t∈[0,T].
+
+### W1 — 12:31 UTC — long-time TV
+`Chaos/Long/TV.lean`: `long_time_tv_of` compiled. Uses independent long_time_mass proof, common κ and N₁, marginal_tv_general with KL constant C√log N, choose η=ε²/(4C). Frozen root term `ChaosProofs.long_time_tv_of g hg β Cρ a hβ hCρ hrow A hA hloss (long_time_entropy g hg β Cρ a hβ hCρ hrow A hA hloss)`. No new assumptions in root.
+
+
