@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Kernel.Decomposition
 public import ThermalChaos.Partition.Kernel.Bounds
 public import ThermalChaos.Partition.Kernel.Potential
 public import ThermalChaos.Partition.Marked
@@ -48,8 +49,8 @@ theorem hKernel_data (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
         KernelData (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val))
-          (C * a^2) (C * a) := by
-  sorry
+          (C * a^2) (C * a) :=
+  PartitionProofs.hKernel_data_proof g hg Cρ hCρ
 
 /-- A1d, `eq:split` (TeX L474-481): `B = L + D + J + O(1)`, with an `O(1)` constant independent of
 `a`, `N` and `ρ`; also `J ≥ 0`.  Pairwise distinct positions are assumed (Lean's `green g 0`
@@ -63,7 +64,7 @@ theorem split_decomposition (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (h
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 →
       ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 2 ≤ N →
         ∀ X : Fin N → Position g, PosDistinct g X →
-          |B g ρ X - (Lval g a ρ X + Dval g a ρ X + Jval g X)| ≤ C ∧ 0 ≤ Jval g X := by
-  sorry
+          |B g ρ X - (Lval g a ρ X + Dval g a ρ X + Jval g X)| ≤ C ∧ 0 ≤ Jval g X :=
+  PartitionProofs.split_decomposition_proof g hg Cρ hCρ
 
 end ThermalChaos
