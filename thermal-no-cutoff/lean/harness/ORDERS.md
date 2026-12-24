@@ -56,3 +56,7 @@ FC1, FC2, FC5, FC7 as planned; the conditional forms of FC3, FC4, FC6 and `fc_fi
 ## 2026-12-24, 09:40 UTC, W1 (`a2b8002`): GB6, GB7 accepted, three frozen statements closed
 
 `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off` have standard axioms. Next: GC1–GC4 and `green_bounds`, then GD (mollifier) and GE (`green_split`).
+
+## 2026-12-24, 09:42 UTC, P: `geometry_facts` is proved
+
+`GreenProofs.geometry_facts_proof` and GA1–GA5 in `ThermalChaos/Setting/GeometryProofs.lean`: FC6 and FD can use them unconditionally. For FC3, FC4 only `green_bounds` (W1) is missing.

@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Setting.GeometryProofs
 public import ThermalChaos.Infra.Torus.Green
 public import ThermalChaos.Infra.GreenDefs
 public import ThermalChaos.Setting.Law
@@ -27,8 +28,8 @@ theorem geometry_facts :
     (∀ g x y z, distance g x z ≤ distance g x y + distance g y z) ∧
     (∀ g x y, distance g x y = distance g y x) ∧
     (∀ g x y, distance g (wrap g x).val (wrap g y).val = distance g x y) ∧
-    (∀ g, MeasurableEmbedding (Subtype.val : Position g → Pos)) := by
-  sorry
+    (∀ g, MeasurableEmbedding (Subtype.val : Position g → Pos)) :=
+  GreenProofs.geometry_facts_proof
 
 /-- K1: existence and uniqueness including the distributional Poisson equation.
 Proven by generic periodic Green construction from Part C W2, copied with
