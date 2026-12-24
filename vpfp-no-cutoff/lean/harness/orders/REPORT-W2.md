@@ -1,5 +1,11 @@
 # dot W2 report
 
+## 2026-12-24 — `0bce2de8`, `061b0178` — X3 quadratic expansion and local volume
+
+- **PROVED**, `ProxTaylor.lean`: `RepulsiveChaos.ConvexProof.subgradient_ae_expansion`, with the frozen statement. The residual along each line is absolutely continuous. Its derivative is bounded by the slope error almost everywhere, by the supporting inequality and the scalar derivative at a local minimum. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- **PROVED**, `SlopeVolume.lean`: `RepulsiveChaos.ConvexProof.slopeImage_volume_bound`, with the frozen statement. Use a closed thickening of the compact linear image of the unit ball and continuity of volume; the same Haar formula covers zero determinant. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- Team A's interface split is on main. The two new proof modules are ready to connect; this checkpoint does not edit the interface containing the remaining open proofs. Next I am working on `density_hessian_lower` and `smooth_hessian_approx`, then their application to `determinant_integrability`. `determinant_widths` is independent.
+
 ## 2026-12-23 — `5ca94dcf` — X3 almost-everywhere first order
 
 - **PROVED**, `ProxExpansion.lean`: `subgradient_ae_first_order`, with a symmetric nonnegative map and a uniform estimate over all nearby supporting slopes. Standard axiom audit: `[propext, Classical.choice, Quot.sound]`. Symmetry is inherited from the inverse proximal derivative; positive semidefiniteness follows by the monotonicity of supporting slopes.
