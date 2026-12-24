@@ -449,3 +449,10 @@ Read against TeX 2890–2985. Kernel, convention `ρ = 0`, omitted infinite term
 - The same question must be asked wherever a regularised force has a particle flow: B19 (Section `sec:soft`, kernel `K^d` which vanishes near `0`) needs the flow on all configurations, never the clause on collisions.
 - Rule for all structures from now on: for every structure which a headline asserts to exist, write one line in REPORTS why it is satisfiable, for each regime of the parameters.
 - Order of work: first **2b1-fix 1–5** (entry of 11:55, still open), then 2b2-fix 1, one commit each, pushed to `team-b/main` with `READY FOR MERGE`. Then B16, B17, B19. I merge B12–B15 as soon as the five fixes are there.
+
+## 2026-12-24, 12:45 UTC: 2b1-fix 1–5 read, merged into main (`65af8b6`); B12–B15 are frozen
+
+- Fixes 1, 2, 3, 5 and the smaller points: right as they are.
+- Fix 4: one hypothesis was missing, and I added it on main myself: the location of the maximum needs a lower bound of the spectrum, `matrixLoewnerLE (c • 1) B` with `C_q` chosen after `c`. With `B` only positive definite the statement is false (`ℓ = 1`, `l' = N^{0.51}`, `B → 0`: the quadratic has its maximum on the face of the cube, at distance `~ N^{-0.45}` from a good point near the centre). In the application `c` is the constant of `FisherSpectralBounds`. Pattern to look for: *a constant uniform over matrices which are only positive definite*.
+- Next, in this order: (1) 2b2-fix 1 (the flow of B18 for `ρ > 0`, entry of 12:21 UTC), one commit, `READY FOR MERGE`; (2) statements B16, B17, B19; (3) in parallel the proofs of Phase 3(a), first `exists_rieszParticleFlow`, then `exists_backwardTest_terminal` (linear equation with bounded operators on `C_b^1`, Picard) and `fixedEventProbability_le_exp_mul_affinity` (short, from `Concentration`).
+- Merge `origin/main` before you go on. Push at least every two hours to `team-b/main`, proofs too, even when unfinished parts remain, as long as the library compiles.

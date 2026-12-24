@@ -30,3 +30,7 @@
 - **Cube approximation:** the third-derivative hypothesis has the required factor `N`, the good-point matrix `B'` is linked to the centre matrix `B`, and the conclusion includes the maximizer position within the paper's error scale; positive-definiteness of `B` makes that maximizer meaningful.
 - **Heartbeat scope:** the global `maxHeartbeats 800000` was removed from `Information/Posterior.lean`; the option is local to `measureAffinity_withDensity` and `posteriorPointwiseAffinity_aemeasurable` only.
 - **Authority:** changes implement the chief's 2026-12-24 11:55 UTC review, not independent statement redesign. Frozen headline statements B12–B15 were not changed.
+
+### D4 (orchestrator): `local_quadratic_cube_approximation` needs a spectral lower bound
+
+Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the clause on the position of the maximum is false for `B → 0`.

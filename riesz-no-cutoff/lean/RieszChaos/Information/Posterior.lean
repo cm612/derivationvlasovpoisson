@@ -790,15 +790,16 @@ def IsQuadraticWithPrecision {ell : ℕ}
 /-- **OPEN PROOF NODE** (TeX 2599–2617): local quadratic approximation on a
 cube from a good point and the `N`-scaled third-derivative bound.  The
 good-point matrix `B'` is compared to the centre matrix `B`; the conclusion
-also locates the quadratic maximizer within the error scale used by TeX. -/
-
+also locates the quadratic maximizer within the error scale used by TeX.  This
+needs the spectral lower bound `c ≤ B` (TeX 2496–2500), and `C_q` depends on `c`. -/
 theorem local_quadratic_cube_approximation :
-    ∀ (Cstar : ℝ), 0 < Cstar →
+    ∀ (c Cstar : ℝ), 0 < c → 0 < Cstar →
       ∃ C_q : ℝ, 0 < C_q ∧
         ∀ (N m ell : ℕ) (l : ParameterSpace ell → ℝ)
           (B B' : Matrix (Fin ell) (Fin ell) ℝ)
           (center x_good : ParameterSpace ell),
           B.PosDef →
+          matrixLoewnerLE (c • 1) B →
           2 ≤ m →
           (m : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 10000) →
           ContDiffOn ℝ 3 l (coordinateCube center (posteriorCubeRadius N)) →
