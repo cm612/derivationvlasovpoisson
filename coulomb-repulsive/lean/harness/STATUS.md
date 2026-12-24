@@ -112,3 +112,4 @@
 | STRESS-REST B4 | `pair_level_formula` | `Stress/Rest/PairSpecialize.lean` | PROVED (dot W1), standard axioms |
 | RESTART-PROOFS RD6 (part), RD7 | pieces of the near force, `lower_piece_valid` | `Restart/Shell/{Pieces,Lower}.lean` | PROVED (haikuC32), standard axioms |
 | STRESS-CHORD F13, F18, F19 | `theta_frame_sum`, `transition_eq`, `action_eq_and_pressure_le` | `Stress/Chord/CorrectionBudgets.lean` | PROVED (dot W1), standard axioms |
+| BLOCKS GB2a-c | `activePrefix_card_succ`, `cap_induction`, `cap_all_times` | `Blocks/Entries/Induction.lean` | PROVED (chief), standard axioms |
