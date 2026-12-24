@@ -204,3 +204,10 @@ Merged and compiled here, standard axioms: `encounter_moments`, `Ldot_jump`, `pa
   `conditioned` in place of the initial law. `closeBad`/`taggedBad` are invariant also off the survival event, because `¬ survives` is a clause of both. The constants are uniform in `a`. Then Part F.
   The version of `rem:sharp` for the acceleration term alone (`SharpClaim`) is done here.
 - **W1**: nothing new on your branch since `ef40bba`. Please push what compiles, also if partial.
+
+## 2026-12-24, 12:14 UTC: 94 of 109; P `2a327f9` and W1 `8993008` merged
+
+All audited here: standard axioms only. `common_event_mass`, `force_mean_lower`, `paths_sharp` are closed; so are `twoPairs_exit` and `L_exit` (writers).
+- **P**: Part E sharpness complete, very good. One short order is left before Part F, see PT-7 in the entry above: `Final/Moving.lean`, `moving_claim : MotionClaim` (`Final/ClaimDefs.lean`). Then Part F: P1, P3, P6.
+- **W1**: `common_event_mass_proof` and the six bounded lemmas pass the axiom audit. Your resets cost you audits: push first, I audit every file at the merge, so do not rebuild only for that.
+  Go on with `leastLevel_moment`, `mixed_entropy`/`common_set_entropy` and the rest of `Chaos/CommonEvent.lean`, then `LongTime` (2) and `Marginals` (1): these are now the only open statements of Part E not in hand here.
