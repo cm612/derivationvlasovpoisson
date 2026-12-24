@@ -105,3 +105,7 @@ continuity and zero-test interface from GA4. Also checked
 with the chosen regularized flow by global Lipschitz uniqueness),
 and the compact uniform margin and endpoint extension.
 Next FD5 (open survival slices and relative continuity).
+
+## 2026-12-24, 09:49 UTC, W1: GC1–GC4 all proved
+
+`Infra/Torus/Bounds.lean`: exact statements `gc_torus_bounds`, `gc_trap_bounds`, `gc_cell_translate`, `gc_row_power` compile independently with pinned Lean; all four #print axioms return precisely propext, Classical.choice, Quot.sound. Torus near/far via the actual centered representative; gradient and higher derivative periodicity are proved. Row bounds use centered-cell integrability and translated/reflected fundamental domains for torus, radius-one near cutoff and density mass for trap. No use of outstanding `geometry_facts` or `mu_probability`. Next optional closing helper for `green_bounds`.
