@@ -1168,3 +1168,15 @@ The entire RatioBound dependency chain has now rebuilt locally after the correct
 Five new self-contained proof modules (CoefDyadicCap, CoefAbsImpulse, CoefScales, CoefLocation, CoefPairBudget). The dyadic second moment is checked for arbitrary fixed marked path and the full soft core (including the transition). The absolute envelope on the full nominal past interval is symmetric, measurable and dominates the actual signed impulse on every shortened step; bounded endpoint speeds give spatial localization for large impulses. The strict threshold margins and cap tStar² ≤ h/p are checked. The generic threshold mean bound and adaptive pair disjoint-tuple test are proved for any measurable bounded nonnegative kernel. Direct pinned Lean compilation and the two axiom audit files `/tmp/CoefCheckpointAxioms.lean` and `/tmp/CoefPairAxioms.lean` exited 0; all 15 declarations depend only on the standard axioms (propext, Classical.choice, Quot.sound, or a subset).
 
 Next: specialize the conditional second moment to the absolute envelope, then combine the all-centre omit_rows test, speed tails, and the pair budgets. The frozen coef_lists statement is still open; no frozen files changed and no new axioms or placeholders.
+
+### P — S5.coef_lists: exact frozen statement proved unconditionally
+
+The remaining ten modules (CoefAbsBound, CoefAbsMoment, CoefDegree, CoefRowEvent, CoefBudgetEvents, CoefSelect, CoefTransfer, CoefConstants, CoefEnvelopeEvent, CoefLists) assemble the absolute-envelope estimate, all-centre indicator rows, speed-tail deletions, symmetric expansion and adaptive pair weighted/indicator budgets. Both endpoints of every large retained pair have bounded speed, giving the localization; the individual square cap and all-source sum retain the prescribed original source labels. No strengthening of the statement, and no use of other open nodes. All 14 new declarations pass the pinned Lean direct compile and `/tmp/CoefAssemblyAxioms.lean`, `/tmp/CoefRootAxioms.lean`; every declaration prints exactly [propext, Classical.choice, Quot.sound]. The 15 declarations of the preceding checkpoint also passed. All proof heartbeat limits below 800000.
+
+Chief: import `ChaosF.Section5.Proofs.CoefLists` and close the frozen theorem with
+
+```lean
+exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
+```
+
+Next: coef_class.
