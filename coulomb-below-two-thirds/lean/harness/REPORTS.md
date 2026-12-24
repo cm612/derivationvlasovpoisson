@@ -614,3 +614,5 @@ No root file edited. The next W2 node is `frozen_second`.
 W1: `S6.probe_product` completed in `ProbeProduct.lean`. Import `ChaosF.Section6.Proofs.ProbeProduct`, close root by `ChaosF.Proofs.probe_product_proof P hP Bs T pad Cf cf A κ₀ hA hκ`. Exact frozen statement copied and compiled with this term, #print axioms only propext, Classical.choice, Quot.sound. Uniform density bound, conditional cube volume, longitudinal time support, Tonelli and exact cancellation give C=3584 K κ₀³. No C¹ hypothesis on the clipped predictor.
 
 W1: `CoarseClean.lean` proves component closure of canonical lists, closure of an arbitrary omission set inside bounded components at cost ≤ m₁ times its cardinal, and symmetric full-row omission from retained-source row bounds with at most twice the original deletion cardinal. All standard axioms only.
+
+W1: `CoarseVisit.lean` proves for arbitrary differentiable relative trajectories with ‖a‖≤C‖x‖ and Cτ²≤1/8, initial speed × occupation length at radius r ≤ 8r. Slow pairs use trivial time bound; fast visiting pairs use relative acceleration and longitudinal monotonicity. No global absolute velocity restriction. Both standard axioms only.
