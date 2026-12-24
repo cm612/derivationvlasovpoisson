@@ -396,3 +396,8 @@ attainment and measurable sublevels from the previous checkpoint
 apply. Symmetry handles both orientations of unordered pairs.
 No assumptions added to the frozen conclusion. Next PT-1
 as ordered (E_periodic_lipschitz first).
+
+### P — remaining ST-0 arithmetic exports
+`Stop/Shared/Arithmetic.lean` imports only Stop definitions,
+copies the auditor's seven checked TW/Chernoff proofs.
+Build (6508 jobs), all print only standard axioms.
