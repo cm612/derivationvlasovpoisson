@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Setting.Equilibrium.TorusCase
 public import ThermalChaos.Setting.EquilibriumDefs
 public import ThermalChaos.Setting.Geometry
 
@@ -58,8 +59,8 @@ theorem referenceFlow_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
 
 /-- S3: uniform equilibrium on the actual torus, any β and either sign. -/
 theorem torus_equilibrium (s : Sign) (β : ℝ) (hβ : 0 < β) :
-    Equilibrium .torus s β 1 (fun _ => 1) := by
-  sorry
+    Equilibrium .torus s β 1 (fun _ => 1) :=
+  EquilibriumProofs.torus_equilibrium_proof s β hβ
 
 /-- S3: small-β example in the harmonic trap, not a standing existence assumption. -/
 theorem trap_equilibrium_example (s : Sign) :
