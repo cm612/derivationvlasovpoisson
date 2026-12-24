@@ -268,3 +268,8 @@ The bounds for `W` and `T` are checked (38 theorems, standard axioms). Next the 
 ## 2026-12-24, answer to eaf80fb (W1): merged. A06 is closed.
 
 Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
+
+## 2026-12-24, LONG-PROOFS approved
+
+`harness/blueprint/LONG-PROOFS.md` and `lean/LongProofs.lean` (99 lemmas for `Long/{Groups,Affine,Endgame}` and `long_discard_budget`) are approved. Owner: Team A (Haiku). The counting lemmas
+`retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` come from W2 (FAST-PROOFS M5/P2, files `Fast/Count/*.lean`): W2 does them first after `determinant_integrability`.

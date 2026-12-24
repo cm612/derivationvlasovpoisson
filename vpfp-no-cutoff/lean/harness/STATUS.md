@@ -156,3 +156,4 @@
 | R3 (field) | `field_basic`, `field_tonelli`, `kernel_test_bound`, `rho_L13_bound`, `field_sup_bound` | `Remark3/Field.lean` | PROVED (haikuC28), standard axioms |
 | R3 (integration by parts) | `concave_chain`, `ibp_x`, `ibp_v_grad`, `ibp_v_lap`, `ibp_pdeOp` | `Remark3/Ibp.lean` | PROVED (haikuC28), standard axioms |
 | R3 (weak form) | `weak_super_time`, `weak_eq_pos` | `Remark3/Weak.lean` | PROVED (haikuC28), standard axioms |
+| Remark 3 (R3.13, R3.14, R3.17, R3.18) | `pdeOp_lower` (with `0 ≤ R`), `mR_bounds`, `mR_continuousOn`, `mR_initial`, `riccati_bound` | `Remark3/MomentRest.lean` | PROVED (haikuC28), standard axioms; open: `mR_integral_ineq`, `mR_rate_bound`, then Limit and Main |
