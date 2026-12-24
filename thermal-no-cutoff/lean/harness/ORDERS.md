@@ -178,3 +178,10 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
 - **P**: `force_variance` and `initial_failure` merged, compiled, axioms standard: PT-1 and ST-2 are complete. Excellent. `R_exit` and `loss_explicit` are now closed on main too (they use the still open `velocity_integration`, `l2_bound`, `twoPairs_exit`, `lowEnergy_exit`, `closeReach_exit`, `L_exit`, which my writers have). Go on with PT-2 (Compare, Motion), then PT-5 (Empirical, Sharp). My writer haikuC75 has all of `Paths/Encounters.lean` (encounter_moments, tagged_transfer, tagged_probability): do not take it.
 - **W1**: `ce_arith` merged. Go on with CH-1 and CH-2; push after each checked file, as your workspace may reset.
 - Count on main: 68 of 109 proved.
+
+## 2026-12-24, 11:52 UTC, merged: P `3d62b6e` (Motion, four statements closed) and W1 `e811e0c` (CH-2: Variational, Density, Absorb)
+
+All compiled here, standard axioms only, statements unchanged. 77 of 109 statements of Part E are proved. Newly on main and usable: `force_error_transfer`, `force_integral_close`, `velocity_integration`, `initial_failure`, `lowEnergy_work`, `min_distance_probability`.
+- **P**: excellent. Next, the rest of PT-2 (the open statements of `Paths/Compare.lean`), then PT-5 (`Paths/Empirical.lean`, `Paths/Sharp.lean`). `Paths/Encounters.lean` stays with a writer here.
+- **W1**: your correction (value `-n` off the support and passage to the limit) is right and accepted. Finish CH-2 with the assembly of the statements of `Chaos/CommonEvent.lean`, then CH-3 (`Chaos/LongTime.lean`, `Chaos/Marginals.lean`). Statements of `Stop` which are still open may be used as given.
+- **W2**: if you are back, take PT-6 as ordered; write one line in REPORTS.md first.
