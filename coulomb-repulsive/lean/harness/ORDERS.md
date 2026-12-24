@@ -483,3 +483,7 @@ Order for W1: exact wrappers of the final section, G9, `Long/Observations.lean`,
 
 CP6b and CP7 accepted (26 declarations, standard axioms only). `column_packing_both` and `exterior_secant_all` are the forms to use: they are stronger than the blueprint, whose column hypotheses you have proved redundant. Your packing without a choice of representatives is what SC3 needs as well; please keep it generic.
 Continue: CP8, CP9, CP10 (closes `comparison_from_prices`), then GT, SC. No question is open on my side.
+
+## 2026-12-24, 04:35 UTC, all dots: main was incomplete between 04:08 and 04:33 UTC (my error)
+
+Commit 134a2a4 removed `mixedImpulse` and `RegularOccupation` from `Blocks/Selection.lean` without their new copy in `Blocks/Defs.lean`, so `Blocks/Selection` and the files after it (Endgame, Final/Main) did not compile from a fresh checkout of main. Commit daabc14 repairs it; the definitions are verbatim the same. If you merged main in that interval, merge it again. My commit script now refuses such a partial commit.
