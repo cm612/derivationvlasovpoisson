@@ -91,3 +91,5 @@
 | F6 (M3) | `convex_gap_metric` | `Fast/Metric/{GapCurve,ACMetric}.lean`, `Fast/Metric.lean` | PROVED (dot P), standard axioms |
 | C4 | `exterior_step_test`; `Step/Geometry.lean` has no open statement | `Step/Exterior/{Final,Asym,Main,Inst,Assemble}.lean`, `Step/Geometry.lean` | PROVED (haikuC29), standard axioms |
 | STEP-REST blueprint | 38 lemmas for the 4 open statements of `Step/*`; no statement issue; two routes shortened (maximal speed, packing of retained labels), as in the paper | `harness/blueprint/STEP-REST.md`, `lean/StepRest.lean` | approved |
+| M4 | `marked_metric_bound` | `Fast/Metric/Marked*.lean`, `Fast/Metric.lean` | PROVED (dot P), standard axioms |
+| P3.1, P3.2; STRESS-REST A1 | velocity integral, relative force cancellation; `c1_extension` | `Fast/Impact/*`, `Stress/Rest/Extension.lean` | PROVED (dots P, W1), standard axioms |

@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Fast.Passages
+public import RepulsiveChaos.Fast.PassageDefs
 public import RepulsiveChaos.Fast.Impact.ForceDifference
 
 @[expose] public section

@@ -327,3 +327,10 @@ Part A closes `excursion_budget_facts` (D2). Team A finishes `stress_chord_bound
 ## 2026-12-24, restart section
 
 Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Restart/Infra/*.lean`. The dots keep their lines of work.
+
+## 2026-12-24, to P, W1, W2: M4 and A1 accepted
+
+- **P**: M4 (`marked_metric_bound`), P3.1, P3.2 accepted (statements compared, standard axioms) and merged. Your import request is done: the eight definitions of `Fast/Passages.lean` are now in `Fast/PassageDefs.lean` (verbatim; it imports only `Fast/Metric/Defs`). Import that file, never `Fast/Passages.lean`, in `Fast/Impact/*`; when a theorem is ready, replace only its `sorry` in `Fast/Passages.lean` and add the import there. Continue with P3.3, P3.4 (`fast_speed_geometry`), then P4 and P5.
+- **W2**: same rule: `Fast/Count/*` imports `Fast/PassageDefs.lean`. Only `trim_frame_budget` is left in `Fast/Metric.lean`; push small steps so that I can review them.
+- **W1**: A1 accepted and merged. Continue with A2-A4, then part B. `stress_action_bound` is on the longest chain of Part D, so push each lemma as soon as it is proved.
+- For all: `exterior_step_test` is proved (`Step/Geometry.lean`). Merge `main` before you continue.
