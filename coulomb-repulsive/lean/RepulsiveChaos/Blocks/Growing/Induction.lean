@@ -326,4 +326,66 @@ theorem final_part_ii (δ σ T pad Cdata cdata Cfar C₀ Cstar Cext Cwork CM CE 
         + likelihoodScale b.δ N*blockH N*(N:ℝ)^(-min γ γ₂) := by ring
   linarith [hid, hmixfin0, hmixfin, hscore, hpowfin]
 
+/-- (GB3) `capped_bounds`.  Extra hypotheses (flagged to main): `hEB` is the EB2 encounter bound of `capped_constants`, quantified over the bump `ψ`
+(`ψ` is produced inside by `entryBump_exists`); `hPB` is the polynomial bound GB4 (`block_polynomial_bound`) for the fixed `δ, σ`, which has no library version yet. -/
+theorem capped_bounds (δ σ T pad Cdata cdata B : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) (m₀ : ℕ) (hm₀ : 1 ≤ m₀) (Cfar : ℝ) (hCfar : 0 < Cfar)
+    (hEB : ∀ ψ : Pos → ℝ, EntryBump ψ → ∀ Cs Cext Cocc : ℝ, 0 < Cs → 0 ≤ Cext → 0 ≤ Cocc → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.Cstar = Cs → RepulsiveData T pad Cdata cdata b.f →
+      b.initial ∈ goodInitial δ σ → b.t₀ ∈ Icc 0 T → b.t₀+b.len ≤ T → 0 ≤ b.len → b.len ≤ blockH N →
+      (∀ u ∈ Icc 0 b.len, ∀ i, ‖(blockPath b u i).1‖+‖(blockPath b u i).2‖ ≤ (N:ℝ)^3) →
+      ∀ es, EntryTraceValid b es → (∀ e ∈ es, e.time ≤ b.len) → (blockActive b es b.len).card ≤ blockBudget b →
+      blockExterior b es b.len ≤ Cext*blockBudget b*blockH N → RegularOccupation b es b.len Cocc →
+      |blockSigned b es b.len (fun u z => gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2)| ≤
+        C*(N:ℝ)^(δ/4)*(((blockBudget b:ℝ))^(3/2:ℝ)*bumpW δ N*scatterS δ N+((blockBudget b:ℝ))^2*(scatterS δ N)^2))
+    (hPB : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N →
+      (∀ i, ‖(blockInitial b i).1‖+‖(blockInitial b i).2‖ ≤ N) →
+      ∀ u ∈ Icc 0 b.len, ∀ i, ‖(blockPath b u i).1‖+‖(blockPath b u i).2‖ ≤ (N:ℝ)^3) :
+    ∃ C γ C₀ Cstar : ℝ, 0 < C ∧ 0 < γ ∧ 0 < C₀ ∧ (m₀:ℝ)+2 ≤ Cstar ∧ ∃ N₀ : ℕ,
+    ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.f = f → b.tuning = tuning → b.C₀ = C₀ → b.Cstar = Cstar → b.m₀ = m₀ →
+      b.initial ∈ goodInitial δ σ → b.t₀ ∈ Icc 0 T → b.t₀+b.len ≤ T → 0 ≤ b.len → b.len ≤ blockH N →
+      ((initialBlockSet b).card:ℝ) ≤ (1+m₀:ℕ)*likelihoodScale δ N →
+      (∀ i ∉ initialBlockSet b, (launchGroup δ (blockInitial b) i).card ≤ m₀) →
+      (∀ i, ‖(blockInitial b i).1‖+‖(blockInitial b i).2‖ ≤ N) →
+      (∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ b.omitted ∧
+         ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3) →
+      ∀ es, EntryTraceValid b es →
+        (∀ l, l < es.length → (activePrefix b (es.take l)).card ≤ blockBudget b →
+          (activePrefix b (es.take l)).card+m₀ ≤ blockBudget b) ∧
+        ((∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b) →
+          ∀ t ∈ Icc 0 b.len, mixedImpulse b es t+|blockSigned b es t (fun u => score f (b.t₀+u))| ≤
+            C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ)) := by
+  obtain ⟨ψ, hψ⟩ := entryBump_exists
+  obtain ⟨C₀, Cstar, Cext, Cwork, CM, CE, K, hC₀, hCs, hext, hCw, hCM, hCE, N_c, hout_c⟩ :=
+    capped_constants δ σ T pad Cdata cdata χ hχ tuning ht ψ hψ hδ hδ' hσ hσ' m₀ hm₀ Cfar hCfar (hEB ψ hψ)
+  have hCs0 : 0 < Cstar := by
+    have : (0:ℝ) ≤ m₀ := Nat.cast_nonneg m₀
+    linarith
+  obtain ⟨γ, hγ, N_m, hmix_all⟩ := exponent_mixed δ hδ hδ' Cstar CM hCs0 hCM K
+  obtain ⟨N_pb, hpb⟩ := hPB
+  have hout' : ∀ N : ℕ, N_c + N_m ≤ N → 2 ≤ N → ∀ (b : PhysicalBlock N) (es : List (GroupEntry N)),
+      PrefixCtx δ σ T pad Cdata cdata Cfar C₀ Cstar m₀ tuning b es → ∀ t ∈ Icc 0 b.len,
+      (∀ u ∈ Icc 0 t, (blockActive b es u).card ≤ blockBudget b) → PrefixOut Cext Cwork CM CE K ψ b es t :=
+    fun N hN hN2 => hout_c N (by omega) hN2
+  have hmix' : ∀ N : ℕ, N_c + N_m ≤ N → ∀ k : ℝ, Cstar*likelihoodScale δ N ≤ k → k ≤ Cstar*likelihoodScale δ N + 1 →
+      CM*logScale N^K*mixBracket δ N k ≤ (N:ℝ)^(-γ) :=
+    fun N hN k h1 h2 => hmix_all N (by omega) k h1 h2
+  obtain ⟨N₁, hstep⟩ := step_part_i δ σ T pad Cdata cdata Cfar C₀ Cstar Cext Cwork CM CE γ K m₀ tuning ψ hψ
+    hδ hδ' hσ hσ' hC₀ hCs hext hCE hγ (N_c + N_m) hout' hmix'
+  obtain ⟨C, γ', hC, hγ', N₂, hfin⟩ := final_part_ii δ σ T pad Cdata cdata Cfar C₀ Cstar Cext Cwork CM CE γ K m₀ tuning ψ
+    hδ hδ' hσ hσ' hCs0 hCw hγ (N_c + N_m) hout' hmix'
+  refine ⟨C, γ', C₀, Cstar, hC, hγ', hC₀, hCs, N₁ + N₂ + N_pb + N_c + N_m + 2, ?_⟩
+  intro f hdata N hN hN2 b hδb hσb hfb htunb hC₀b hCsb hm₀b hgood ht0 htT hlen0 hlenH hinitcard hgroups hinitpos hballs es htrace
+  have hPC : PrefixCtx δ σ T pad Cdata cdata Cfar C₀ Cstar m₀ tuning b es :=
+    ⟨⟨hδb, hσb, htunb, hC₀b, hCsb, hm₀b⟩, by rw [hfb]; exact hdata, hgood, ⟨ht0, htT, hlen0, hlenH⟩,
+      hpb N (by omega) b hδb hσb hgood hlen0 hlenH hinitpos, htrace, hinitcard, hgroups, hballs⟩
+  constructor
+  · intro l hl hc
+    exact hstep N (by omega) hN2 b es hPC l hl hc
+  · intro hcap t ht'
+    have h := hfin N (by omega) hN2 b es hPC hcap t ht'
+    rw [hfb] at h
+    exact h
+
 end RepulsiveChaos.BlockTestSplit
