@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.SignedAssembly
 public import ChaosF.Section7.Proofs.CurProjectionEnv
 public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section7.Proofs.MarkerMatching
@@ -142,7 +143,15 @@ theorem signed_sum (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A)
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
       F.OffGood N L.I.a a fun Zh ξ => ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ S ⊆ F.canon L.I.a (shift Zh ξ) A m₁ ∧
         |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (shift Zh ξ) i j| ≤ tiny L c := by
-  sorry
+  exact signed_sum_conditional P hP Bs T pad Cf cf χ hχ A hA Cl ml
+    (offset_density P hP Bs T pad Cf cf)
+    (sign_matchings P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) Cl ml)
+    (fun C m => incr_mean P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun C m => incr_restore P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun C m => q_derivatives P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun m => by
+      obtain ⟨N₀,h⟩ := canon_shift P hP Bs T pad Cf cf A hA m
+      exact ⟨N₀,fun F N s hN hF Zh ξ hξ => (h F N s hN hF Zh ξ hξ).2.1⟩)
 
 /-! ## The tests for the outer step error -/
 
