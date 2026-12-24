@@ -798,3 +798,5 @@ Pinned direct Lean builds and all 12 named declarations audited in /tmp/MidFinal
 ```
 
 Next: avg_sums.
+
+W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
