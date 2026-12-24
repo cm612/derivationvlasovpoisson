@@ -535,3 +535,5 @@ until their open root proofs are merged. The pointwise near bound
 uses the fact that on ¬TwoClosePairs, S=q/r on a distinct close pair,
 so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
 this to O(q). Next empirical sum and actual stopped near transfer.
+### W1 — 2026-12-24 11:35 UTC — CH-1 least-level layer cake
+- `Chaos/Prelude/LeastLevel.lean`: `measurable_least_positive_level`, `least_positive_level_layer_cake`, kernel-checked in pinned Lean with standard axioms only. This pure Mathlib layer-cake argument covers the zero value when no positive level exists; no monotonicity is needed for the inequality over the top event. The exact `ce_structure` / `ce_layer_cake` wrapper is being compiled separately to avoid waiting on the rest of the stopping-time library.
