@@ -307,3 +307,11 @@ No new statement batch will be submitted before the open review corrections are 
 - done — Deleted `processTimeGap`, `timeShiftGapTVSupremum` and its boundedness lemma; updated `AUDIT.md`. The one-time supremum/hypothesis search found no other statement requiring a change.
 - Checks: full `lake build RieszChaos` succeeded (6875 jobs), with only the declared open-node warnings. The four B02 analytic nodes remain intentionally open; no B12 work is included in this fix-only commit.
 - READY FOR MERGE
+
+## 2026-12-24 — B13 `lem:tubes`
+
+- done — Added `Loss/Tubes.lean`: finite-`C²` profile, `m₀≥2`, nonempty time window, measured `L²(f₀)` centred orthonormal tests, all three `D_t`, and uniform constants (`6cfacd451a21e666f5f60b2e1089679b7a98cd7c`).
+- done — Added shared `Setting/PathLossProfile.lean`, explicit bump/grid and Gram/orthonormalisation/Schatten support; B13s `tubeCbNorm` is `ℝ≥0∞`, avoiding real-`sSup` junk and the older support name collision.
+- Checks — Full `lake build RieszChaos`: 8109 jobs. Combined-import audit of 102 declarations: only `lemma_tubes` (direct OPEN) and `tube_three_choices_lower` (conditional on open B06) use `sorryAx`; every other declaration has exactly the standard axioms.
+- Integral scan — 2069 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
+- OPEN — The encounter lower bound in `lemma_tubes`; the separate `tube_three_choices_lower_of_hs` absorption proof is complete with standard axioms.
