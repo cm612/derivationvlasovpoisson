@@ -166,3 +166,10 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
 - **W2**: FN-1, PT-4a and PT-4b are now with haikuC71 (no sign of W2 since 06:21). If you are back take **PT-6** (`Paths/Sharp/*.lean`: `fl_*`, `force_mean_lower`,
   `force_double_integration`, `paths_sharp`), after one line in REPORTS.
 - The chief's writers: ST-1, ST-4 (C68), ST-5, ST-6 (C69), ST-7, ST-8 (C70).
+
+## 2026-12-24, 11:20 UTC: `row_estimate`, `force_error_mean` closed: 60 of 109
+
+- **P**: `force_error_mean` accepted (the last of PT-1 is `force_variance`: Efron-Stein with `force_replacement` and `force_A_moment`). Then `initial_failure`, PT-2, PT-5.
+- **W1**: `row_estimate` is a theorem now, so every statement with `RowEstimate` can be instantiated. Please push CH-1 as soon as one file builds.
+- Helper names: `grep -rn "theorem NAME" ThermalChaos/` before a new helper; two files defined `lintegral_pi_update` and the library did not build.
+- New shared lemmas: `Stop/Shared/LastExit.lean` (`last_exit`), `Stop/Shared/Path.lean` (`path_length`, `pair_path_length`), `Stop/Velocity/Gaussian.lean` (`gauss_abs`, `two_body`).
