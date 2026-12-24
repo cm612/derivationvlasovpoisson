@@ -525,3 +525,13 @@ the Chernoff threshold (M−C₁)/2 may be negative. Moving to PT-2.
 ### W1 — 2026-12-24 11:29 UTC — CH-1 arithmetic core
 - `Chaos/Prelude/ArithmeticCore.lean`: `ce_arith_uniform_impossible` and the corrected exact `ce_arith` (terminal-level power bound and uniform level sum) both checked with Lean 4.37.0, `autoImplicit=false`, `relaxedAutoImplicit=false`; `#print axioms` gives only propext, Classical.choice, Quot.sound for each. Correction is the one approved in ORDERS 10:54; no frozen statements changed.
 - The cloud workspace reset again at 10:59; pinned toolchain and all 9211 Mathlib cache files are restored. Remaining CH-1 and CH-2 proof files are in progress, not committed until checked. 
+
+### P — PT-2 fluctuation and singular near-field estimates
+`Paths/Transfer/{Fluct,NearPointwise,NearWeighted}.lean` builds
+(7258 jobs). All 16 new declarations print only standard axioms.
+`fet_fluct_of` has the exact planned conclusion from the existing
+position-only velocity transfer and L² weight interfaces, isolated
+until their open root proofs are merged. The pointwise near bound
+uses the fact that on ¬TwoClosePairs, S=q/r on a distinct close pair,
+so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
+this to O(q). Next empirical sum and actual stopped near transfer.
