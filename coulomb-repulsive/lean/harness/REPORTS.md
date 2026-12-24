@@ -1418,3 +1418,15 @@ near/far parts using split_outside, cross-impulse integrability, and the
 uniform far row. No new hypotheses on the frozen declaration.
 `lake build RepulsiveChaos.Blocks.Comparison.GroupBound`: success (10352 jobs).
 Both declarations' transitive axiom checks: [propext, Classical.choice, Quot.sound].
+
+### P — LW2-9, 2026-12-24
+`small_components` proved verbatim in `Blocks/Comparison/SmallComponents.lean`.
+The family is the image of the final active set minus the large labels;
+the sum is partitioned by component fibres. The stronger
+`small_components_with_origin` retains a representative of each component.
+Independent endpoint lemmas `lw_step_self`, `lw_step_end`, `lw_chain_head`,
+`lw_step_window` derive the needed window facts from the unclipped chain
+and nonempty clipped grid, without waiting for LW2-4 or assuming validity.
+Build: `lake build RepulsiveChaos.Blocks.Comparison.SmallComponents`,
+10354 jobs successful. All six declarations depend transitively only on
+[propext, Classical.choice, Quot.sound]. Next LW2-10.
