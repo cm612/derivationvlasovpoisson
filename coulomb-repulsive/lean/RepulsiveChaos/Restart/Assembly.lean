@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Restart.Rest.Step.Assembly
 public import RepulsiveChaos.Restart.Variations
 public import RepulsiveChaos.Restart.Defs
 public import RepulsiveChaos.Restart.Rest.Canonical.Assembly
@@ -53,7 +54,7 @@ theorem restart_step_test (δ σ T pad Cdata cdata : ℝ)
             stepAbsoluteError χ s S back ≤ C*logScale N^K*radiusR δ N) ∧
           |restartEndpointError χ s S| ≤
             likelihoodScale δ N*spacingD N*(N:ℝ)^(-γ) := by
-  sorry
+  exact RestartRest.restart_step_test_assembly δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- C2/L1/I:main. Same canonical primitive at adjacent endpoints telescopes.
 All omitted work and centring terms use C5, V1 and absolute exterior rows.
