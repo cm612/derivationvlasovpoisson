@@ -8,6 +8,7 @@ public import RepulsiveChaos.Stress.Pressure.Translate
 public import RepulsiveChaos.Stress.Pressure.Assemble
 public import RepulsiveChaos.Stress.Pressure.CubeBound
 public import RepulsiveChaos.Stress.Pressure.Plane
+public import RepulsiveChaos.Stress.Pressure.Line
 
 @[expose] public section
 namespace RepulsiveChaos
