@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.CoarseTests
 public import ChaosF.Section6.Proofs.FrozenSecond
 public import ChaosF.Section6.Proofs.ProbeProduct
 public import ChaosF.Section6.Proofs.PriceTotal
@@ -88,8 +89,8 @@ coarse graph and missing `≤ Λ p` labels, with bounded rows, small displacemen
 theorem coarse_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N →
       ∀ μ : Measure Phase, μ = F.hatLaw N s ∨ μ = RepulsiveChaos.markLaw F.E.f s → ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => μ) G ∧ ∀ Zh ∈ G,
-        ((F.canon s Zh A m₁)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∃ S ⊆ F.canon s Zh A m₁, F.Coarse s Zh A (C * logScale N ^ m) S := by
-  sorry
+        ((F.canon s Zh A m₁)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∃ S ⊆ F.canon s Zh A m₁, F.Coarse s Zh A (C * logScale N ^ m) S :=
+  ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA
 
 /-! ## Deterministic consequences for all offsets -/
 
