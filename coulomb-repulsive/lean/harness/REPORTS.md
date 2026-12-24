@@ -1591,3 +1591,17 @@ theorem lw_assembly (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (Cs Cfar Csm
 end RepulsiveChaos.BlockTestSplit
 
 ```
+
+### P — LW2-10, 2026-12-24
+`small_bound` proved verbatim in `Blocks/Comparison/SmallComponents.lean`.
+`lw_small_exterior` uses checked component separation and row bounds at
+absolute times along the same block path; the exterior cost is
+max(1,Cfarrow) times the component cardinality times spacingD.
+`lw_small_pair_integral` controls the absolute pair sum by the fixed-set
+weighted work and the elementary squared-scatter term, then
+StepRest.small_component_work provides the required uniform constant.
+Finite fibre sum over the final active component family and measurable
+active indicators complete the integral comparison.
+Build: `lake build RepulsiveChaos.Blocks.Comparison.SmallComponents RepulsiveChaos.Blocks.Bumps.SumActive`,
+10362 jobs successful. All three new declarations' transitive axiom
+checks: [propext, Classical.choice, Quot.sound]. Next LW2-14.
