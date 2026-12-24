@@ -311,3 +311,17 @@ propext, Classical.choice, Quot.sound. No statement files imported.
 Next attainment, initial positivity, measurability and symmetry
 of stopTime; closedness of L and R along live paths requires the
 ongoing split-kernel/smooth Green inputs.
+
+### P — Stop attainment and measurability helper interface, 2026-12-24
+`Stop/Time/{Attain,Measurable}.lean` builds (6942 jobs),
+all six declarations print only standard axioms. Attainment is
+via any alive stopping candidate as a compact time horizon:
+minimize the closed stop set on it, then all later candidates
+have larger times. Positivity follows by excluding a stop at
+time zero. Measurability uses a countable rational family of
+compact alive tubes and strict ENNReal sublevel sets, avoiding
+false rational sampling of closed equality events.
+Only initial L/R measurability and tube closedness are inputs.
+Per A's latest orders switching immediately to ED4, then ST-0,
+then remaining ST-2. Main merged, global heartbeat override
+already removed by A.
