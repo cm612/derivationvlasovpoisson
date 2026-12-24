@@ -231,6 +231,7 @@
 | RESTART-PROOFS TS1, TS2, TS3, TS8 | `pair_taylor_algebra`, `flow_displacement`, `taylor_along`, `shellPrimitive_symm` | `Restart/Shell/Taylor/{LagDefs,LagAlgebra,FlowDisplacement,TaylorAlong,LagSymm}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS TS6, TS7 | `shellGradient_eq_integral`, `lag_cost_integral` | `Restart/Shell/Taylor/{LagFderiv,LagGrad,LagCost}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART TS4, TS5 | `lag_pair_remainder`, `lag_remainder` | `Restart/Shell/Taylor/{LagPair,LagRemainder}.lean` | PROVED (haikuC38), standard axioms; `maxHeartbeats 1600000` on `lag_pair_remainder` |
+| RESTART ST11 | `shell_taylor_remainder_ae` | `Restart/Shell/Taylor/{LagGradGood,ShellAe}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART CP1 (parts), CP3, CP5 (from the moments), CP7 | kernel partition, `tiny_ball_B_sup`, `canonical_rows_of_moments` (CP2/CP4 as explicit hypothesis), canonical arithmetic, removal of rows, two confidences | `Restart/Rest/Canonical/*.lean` | PROVED (dot P), standard axioms; `maxHeartbeats 500000` on `canonical_rows_of_moments` |
 | RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
