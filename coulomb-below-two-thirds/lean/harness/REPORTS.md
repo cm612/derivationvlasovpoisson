@@ -451,3 +451,6 @@ In `Section9/LongNodes.lean`, add imports of `ChaosF.Section9.Proofs.WitnessCoun
 ```
 
 Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; all six declarations' `#print axioms` show only `propext, Classical.choice, Quot.sound`. Independently compiled the exact P1 proof body with a narrow import set (temporary copy, no repo edits; Part A Disjoint library built with Lake, 6162 jobs). Checked the exact frozen root text with verbatim scale/SampleGood definitions and this P1 proof in a temporary audit module; both `ChaosF.S9.witness_count` and `ChaosF.Proofs.disjoint_witness_tail_proof` report only the standard three axioms. Full ordinary Part F Lake assembly remains the chief's check; no frozen root altered. Next: `S9.tube_counts`.
+
+### W1 — F guards helper GuardRows
+`Section6/Proofs/GuardRows.lean`: selected fourth-power entries imply individual B,C/R≤1/gz4 and row sums ≤Λ/gz4, RΛ/gz3. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
