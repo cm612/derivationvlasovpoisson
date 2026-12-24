@@ -844,3 +844,5 @@ W1: CoarseForestScales.lean proves the uniform large-N edge estimate for U=N^.10
 W1: CoarseGraphList.lean proves coarseGraph_list (delete oversized components and bounded components touched by an auxiliary omission set) and coarseGraph_list_canon (a slow component-closed subset in an enlarged graph is in the frozen canonical list). Both standard axioms. This retains control of the full-horizon J weights while giving the required closure for the stopped graph.
 
 W1: CoarseSpeed.lean proves coarse_speed_moment and coarse_speed_product for either law using domination on exp(weight)-1 (preserves probability baseline one). coarse_speed_scale and coarse_speed_det turn the tail bound into global velocity cap U=N^.102 and O(p) fast labels at log² N. All checked, standard axioms.
+
+W1: CoarseDegree.lean applies Part D omit_rows_proof to the indicator of a symmetric encounter relation with conditional probability ≤N^-1.001. Result: degree into retained labels uniformly logarithmic for every centre, including omitted centres, outside e^-ap. Standard axioms.
