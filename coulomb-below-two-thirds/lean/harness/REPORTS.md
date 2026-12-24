@@ -937,3 +937,23 @@ Checked modules `FutureMatrixTime`, `FutureMatrixDyadic`, `FutureMatrixBall`, `F
 ### P — S5.future_visit_error: mixed conditional row moments (19:49 UTC)
 
 Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² statements, final wrapper now below heartbeat ceiling), `FutureMatrixSpeed`, `FutureMatrixProjection`, `FutureMatrixHitCap`, `FutureMixedVelocity`, `FutureOneWitness`, `FutureVelocityBins`, `FutureMixedBin`, `FutureMixedMean`, `FutureMixedRows`. For a future hit, the co-moving velocity varies by at most a quarter of its issuing speed cap; the scalar projection integration gives the past B cap `16 q/(h d² max(d/h,|v_i-v_j|))`. The speed-bin argument proves the actual mixed conditional J B^n bounds uniformly for n=0,1,2, with only bin count and fourth power of the velocity cap. All twelve new declarations compiled and passed transitive axiom audits (standard only). Remaining: assemble weighted tree/repeated/triangle tuple tests, internal price tuples, and pointwise step comparison/omission transfer. No frozen root edited.
+
+W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
+
+W1: coarseDisp_primitive_delta and coarseField_primitive_delta, with uniform time Lipschitz of the charge-scaled pair primitive. Kernel checked; only standard axioms.
+
+W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Kernel checked; only standard axioms.
+
+W1: coarseGrid_cover: uniform grid on closed interval, approximation error ≤length/n. Kernel checked; only standard axioms.
+
+W1: coarse_centered_event: N³ time grid, conditional Bernstein with exact second moment, absorbed grid union, uniform centered bound R N^-3ζ/6. Kernel checked; only standard axioms.
+
+W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 after further partner deletion, exact interval integral identity. Kernel checked; only standard axioms.
+
+W1: coarse_disp_event: exact frozen signed displacement expression uniformly for all labels, both laws, and all ordered endpoints, outside e^-ap. Kernel checked; only standard axioms.
+
+W1: coarse_positive_assembly: all exact Coarse fields except disp, canonical inclusion at m0=2000, uniform constants and e^-ap probability. Kernel checked; only standard axioms.
+
+W1: COMPLETED S6.coarse_tests. Import ChaosF.Section6.Proofs.CoarseTests in Section6/PredNodes.lean and replace sorry with exact `ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA`. Statement copied verbatim, checked pinned Lean, #print axioms yields [propext, Classical.choice, Quot.sound] ONLY. No dependency on a preceding sorry or changed hypothesis. Pair/triple/quad, absolute rows, forest and speed tests, signed displacement all assembled, m₀=2000. Next initial_sum requires matching_sum (W2 restore_step/product still open), will prove with an explicit theorem input pending their closure. Kernel checked; only standard axioms.
