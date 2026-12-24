@@ -350,3 +350,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 2 (2026-12-24 16:12 UTC)
 `Section6/Proofs/PairCapOccupation.lean`: `pi_projection_occupation`, integral of `(1+|g(t)|/ε)^{-2}` ≤ 2ε/w for C¹ projection with derivative ≥w>0. Substitution and the previously checked line occupation integral. Standard axioms only. This proof imports only the original Level1 LineOccupation proof and Mathlib, so no import pruning was needed for its dependencies.
+
+### W1 — F pair_cap helper 3 (2026-12-24 16:15 UTC)
+`Section6/Proofs/PairCapGeometry.lean`: `cap_corr_deriv`, `cap_pred_deriv` justify the position derivative from the displayed correction integral via two primitives. `cap_corr_guard` works for arbitrary arrays, no selected/coarse hypothesis: displacement ≤R and velocity correction ≤R/τ from the nonnegative sup and max denominator. All compile, standard axioms only, same local import-only reduction. Next speed/score/kernel cap and support, then assembly.
