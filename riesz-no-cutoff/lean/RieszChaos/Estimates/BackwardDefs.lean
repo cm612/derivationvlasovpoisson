@@ -74,4 +74,62 @@ noncomputable def backwardOperatorDerivative {α T : ℝ} {f : ℝ → Phase →
     (s t : ℝ) : Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0) :=
   fderivWithin ℝ (fun r : ℝ => P_R D.UR r t) (profileTimeInterval T) s 1
 
+/-- Composition of two real integral kernels with respect to `μ`. -/
+noncomputable def kernelComposition (μ : Measure Phase)
+    (P Q : Phase → Phase → ℝ) (z z' : Phase) : ℝ :=
+  ∫ w : Phase, P z w * Q w z' ∂μ
+
+/-- The Hilbert–Schmidt pairing of two real kernels, as an iterated integral
+of their pointwise product (TeX 514–518). -/
+noncomputable def kernelPairing (μ : Measure Phase)
+    (P Q : Phase → Phase → ℝ) : ℝ :=
+  ∫ z : Phase, (∫ z' : Phase, P z z' * Q z z' ∂μ) ∂μ
+
+/-- The physical representative of the fixed-frame backward kernel, using
+the backward Vlasov characteristic `Φ_{0,s}`. -/
+noncomputable def backwardPhysicalKernel {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {χ : ℝ → ℝ} {R : ℝ} (D : RegularisedBackwardData α T f χ R)
+    (s t : ℝ) (z z' : Phase) : ℝ :=
+  D.Pkernel s t (D.base.Φ 0 s z) (D.base.Φ 0 s z')
+
+/-- The physical quadratic kernel
+`P(T^R-T)+(T^R-T)^*P` in `eq:backward`. -/
+noncomputable def backwardQuadraticKernel {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {χ : ℝ → ℝ} {R : ℝ} (D : RegularisedBackwardData α T f χ R)
+    (s t : ℝ) : Phase → Phase → ℝ :=
+  let μ := vlasovMeasure f s
+  let P := backwardPhysicalKernel D s t
+  let Q := fun z z' => regularisedLinearisedKernel α χ R f s z z' -
+    linearisedKernel α f s z z'
+  fun z z' => kernelComposition μ P Q z z' +
+    kernelComposition μ (transposedKernel Q) P z z'
+
+/-- Integrability of the kernel pairing, needed for the trace-log identity. -/
+def BackwardPairingIntegrable {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {χ : ℝ → ℝ} {R : ℝ} (D : RegularisedBackwardData α T f χ R)
+    (s t : ℝ) : Prop :=
+  Integrable (fun p : Phase × Phase => D.Pkernel s t p.1 p.2 *
+    regularisedPulledBackKernel α χ R f D.base.Φ s p.1 p.2)
+    ((vlasovMeasure f 0).prod (vlasovMeasure f 0))
+
+/-- Integrability of the fixed-frame pairing with the true generator. -/
+def BackwardTruePairingIntegrable {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {χ : ℝ → ℝ} {R : ℝ} (D : RegularisedBackwardData α T f χ R)
+    (s t : ℝ) : Prop :=
+  Integrable (fun p : Phase × Phase => D.Pkernel s t p.1 p.2 *
+    pulledBackKernel α f D.base.Φ s p.1 p.2)
+    ((vlasovMeasure f 0).prod (vlasovMeasure f 0))
+
+/-- Integrability of both compositions in the physical quadratic kernel. -/
+def BackwardQuadraticIntegrable {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {χ : ℝ → ℝ} {R : ℝ} (D : RegularisedBackwardData α T f χ R)
+    (s t : ℝ) : Prop :=
+  let μ := vlasovMeasure f s
+  let P := backwardPhysicalKernel D s t
+  let Q := fun z z' => regularisedLinearisedKernel α χ R f s z z' -
+    linearisedKernel α f s z z'
+  (∀ z z' : Phase, Integrable (fun w : Phase => P z w * Q w z') μ) ∧
+    (∀ z z' : Phase, Integrable (fun w : Phase =>
+      transposedKernel Q z w * P w z') μ)
+
 end RieszChaos

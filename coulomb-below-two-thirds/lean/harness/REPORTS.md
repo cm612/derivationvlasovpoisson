@@ -240,3 +240,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior local fits
 `localGaussianFit_of_good`, `LocalGaussianFit.moment` checked standard axioms only. Local fit records both multiplicative bounds, exact translated Gaussian density up to a scalar and cube Gaussian mass. It follows from the good-point Taylor bound and the half-trimmed Gaussian-tail estimate, and transfers any measurable nonnegative test.
+
+### W1 — B posterior local affinity
+`local_fit_affinity` kernel checked with standard axioms. For a family of selected local fits (including zero components), a single opposite test controls the marginal affinity, with E²/δ times the scaled precision exponent. The full HS case permits a common prescribed translate of the first Gaussian (in particular a single unobserved configuration).
