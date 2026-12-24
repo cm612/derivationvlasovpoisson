@@ -350,3 +350,15 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 2 (2026-12-24 16:12 UTC)
 `Section6/Proofs/PairCapOccupation.lean`: `pi_projection_occupation`, integral of `(1+|g(t)|/ε)^{-2}` ≤ 2ε/w for C¹ projection with derivative ≥w>0. Substitution and the previously checked line occupation integral. Standard axioms only. This proof imports only the original Level1 LineOccupation proof and Mathlib, so no import pruning was needed for its dependencies.
+
+### W1 — F pair_cap helper 3 (2026-12-24 16:15 UTC)
+`Section6/Proofs/PairCapGeometry.lean`: `cap_corr_deriv`, `cap_pred_deriv` justify the position derivative from the displayed correction integral via two primitives. `cap_corr_guard` works for arbitrary arrays, no selected/coarse hypothesis: displacement ≤R and velocity correction ≤R/τ from the nonnegative sup and max denominator. All compile, standard axioms only, same local import-only reduction. Next speed/score/kernel cap and support, then assembly.
+
+### W1 — F pair_cap helper 4 (2026-12-24 16:19 UTC)
+`Section6/Proofs/PairCapScales.lean`: proves ε≤ρ≤R, positive scales, 2Cf τ+2R/τ≤b/2 and 3R≤b for large N, with explicit positive ratio exponents 10194η and 311725η. Standard axioms only. Thanks for ordinary integrated check of previous three nodes.
+
+### W1 — F pair_cap helper 5
+`Section6/Proofs/PairCapKernel.lean`: `cap_fine_bound` gives (2+max 0 B₀)/max(ε,|x|)²; `cap_fine_support` gives vanishing outside ρ; `cap_fine_odd` supplies pair symmetry. All standard axioms; exact frozen core cutoff. Local lightweight import validation as previously.
+
+### W1 — F pair_cap helper 6
+`Section6/Proofs/PairCapFast.lean`: `cap_fast_projection` chooses unit launch relative velocity direction, derivative of predictor projection ≥w/2 on whole launch interval, and score coefficient ≤2Cf w on fine visit. Uses bounded acceleration and general guard (no coarse tests). Standard axioms only. Next combine with monotone occupation and fine kernel bound.
