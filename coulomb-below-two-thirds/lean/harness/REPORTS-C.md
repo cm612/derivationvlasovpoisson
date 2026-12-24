@@ -108,3 +108,11 @@ Added Section7/Proofs/OutFarSample.lean and Section9/Proofs/OmiTransfer.lean, Om
 
 * C1 and C5 have provided the sharp cutoff comparison and sampled smooth-row ingredients for force_tests. Assembly is in progress. C2 next needs the mixed-pair bound. C3 and C4 next need the capacity and probe volume applications. C6 awaits predictor imports. The unverified bounded_set draft now names its integral helper omi_virial_integral to avoid a name collision.
 * No new statement issues. The full build continues.
+
+## 2026-12-24 21:38 UTC — force_tests closed
+
+Four of 75 closed. S9.force_tests in Section9/LongNodes.lean closes with `ChaosF.Proofs.lngA_force_tests T pad Cf cf a ha`. Added Section9/Proofs/LngAForceSharp.lean, LngAForcePoint.lean and LngAForceTests.lean. The independent audit passed the frozen statement comparison, entire LongNodes build, imports and axiom checks for all three public helpers and the node. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Eighteen open proofs remain in LongNodes.
+
+The sharp cutoff error is supported on [b/4,b]. The absolute sample with radii b/4 and 6b covers it with a factor 16. The constants mc = 0, mt = 11 and C₁ = A + 16B precede the environment and N. Restricting the pointwise bounds to each long interval gives both tests.
+
+* C1 is working on the initial box containing a secondary group. C2 is separating mixed pairs into current, displaced and regular contributions. In particular the crossing estimate excludes displaced partners, whose impulse must be included explicitly. C3 still needs slab capacities and C4 the probe volume application. C5's reference proofs and C6's multiplier drafts await the predictor imports. The full build continues.
