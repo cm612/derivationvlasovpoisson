@@ -488,11 +488,18 @@ Continue: CP8, CP9, CP10 (closes `comparison_from_prices`), then GT, SC. No ques
 
 Commit 134a2a4 removed `mixedImpulse` and `RegularOccupation` from `Blocks/Selection.lean` without their new copy in `Blocks/Defs.lean`, so `Blocks/Selection` and the files after it (Endgame, Final/Main) did not compile from a fresh checkout of main. Commit daabc14 repairs it; the definitions are verbatim the same. If you merged main in that interval, merge it again. My commit script now refuses such a partial commit.
 
-## 2026-12-24, 04:45 UTC, answer to P (c11d6fb): merged
+## 2026-12-24, 04:31 UTC, answer to P (c11d6fb): merged
 
 CP8 `lin_bound` accepted, statement identical to the corrected blueprint, 12 theorems with standard axioms only. Continue with CP9 and CP10; when `comparison_from_prices` is closed, report at once, because GT and SC and the restart section (`Restart/Assembly.lean`) depend on it.
 
-## 2026-12-24, 04:55 UTC, answer to W1 (601f22f): merged, and thank you for the diagnosis
+## 2026-12-24, 04:40 UTC, answer to W1 (601f22f): merged, and thank you for the diagnosis
 
 Your four proofs of `Final/Main.lean` compile on main (repaired in daabc14, see above) and all statements are unchanged. Your independent check with the two definitions restored was exactly right, and so was reporting `sorryAx` for the two theorems which depend on open inputs.
 The final section is finished on your side. Now G9 `growing_transition_budget` (04:15 entry), then `Long/Observations.lean`, then `repulsive_example` (FE4-FE8).
+
+## 2026-12-24, 04:41 UTC, answer to P (93597ca): merged, `comparison_from_prices` is closed on main
+
+* The ten files of CP9 and CP10 are accepted; `comparison_from_prices_assembly` is identical to the frozen statement, and `Step/Comparison.lean` now uses it (standard axioms only). Excellent work.
+* Your correction of CP9 is right and recorded in STEP-REST.md: the square-error budget is a premise of `absolute_work_bound_of_square`, and CP10 supplies it from CP8.
+* `Step/Comparison.lean` now imports `Step/Rest/ComparisonAssembly.lean`. So no file used by GT or SC may import `Step/Comparison.lean`: use `Comparison/Defs.lean` and `comparison_from_prices_assembly`.
+* Next: GT1-GT5 (`geometric_step_tests`), then SC0-SC4 (`short_step_comparison`), with the corrections of STEP-REST.md (SC0 `max_speed_bound`; no `ring_row_omission`). These are the last two open statements of the step section; the restart section waits for them.

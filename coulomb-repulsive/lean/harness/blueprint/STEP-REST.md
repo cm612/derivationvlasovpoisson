@@ -64,3 +64,5 @@ Usability downstream: the output of `short_step_comparison` is exactly what `res
 * **CP6** `exterior_rows_L2`: square integrability of each row added (a non-integrable square has Bochner integral `0`); the rows are bounded and continuous on the step, on both arrays.
 * **CP5** `internal_L2`: hypothesis `0 ≤ Cm` added (`S = ∅`). **CP7** `exterior_secant` and **CP6b** `column_packing`: the column bound is stated on both arrays `Y ∈ {physical s, refStep s back}`: the secant has the inverse cubes at both positions (paper L763), and an omitted
   source may have a large displacement. For the physical array the retained components are `side` apart by `component_geometry`, so the packing is the same.
+* **CP9** `absolute_work_bound` (found by dot P): the displayed hypotheses omit the square-error budget which piece (c) of its own proof uses. The proved form is `absolute_work_bound_of_square`, with the additional premise
+  `∑ i ∈ S, (maxStepError s back i)² ≤ Cerr L^Kerr D`; CP10 supplies it from `lin_bound` (CP8), because the remainder is nonnegative. `comparison_from_prices` is not affected.
