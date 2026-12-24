@@ -159,3 +159,4 @@
 | Remark 3 (R3.13, R3.14, R3.17, R3.18) | `pdeOp_lower` (with `0 ≤ R`), `mR_bounds`, `mR_continuousOn`, `mR_initial`, `riccati_bound` | `Remark3/MomentRest.lean` | PROVED (haikuC28), standard axioms; open: `mR_integral_ineq`, `mR_rate_bound`, then Limit and Main |
 | Correction 2026-12-24 | brackets in `mRate` (`Remark3/Defs.lean`): the diffusion term was inside the integral over the cell | `Remark3/Defs.lean` | corrected, all Remark 3 files recompiled; see REMARK3.md |
 | Remark 3 (R3.15) | `mR_integral_ineq` (79 lemmas) | `Remark3/MomentIneq.lean` | PROVED (haikuC28), standard axioms; open: `mR_rate_bound`, then Limit and Main |
+| Remark 3 (R3.16, R3.21) | `mR_rate_bound`, `field_bounded_of` | `Remark3/{RateBound,Limit}.lean` | PROVED (haikuC28), standard axioms; open: `limit_R`, weak form, `smooth_isProbSolution`, `remark3`, `remark3_forward` |
