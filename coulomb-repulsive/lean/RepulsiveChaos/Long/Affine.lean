@@ -3,6 +3,7 @@ public import RepulsiveChaos.Long.Affine.Defs
 public import RepulsiveChaos.Long.Affine.Lower
 public import RepulsiveChaos.Long.Affine.Cost
 public import RepulsiveChaos.Long.Affine.GapGroup
+public import RepulsiveChaos.Long.Affine.Price
 public import RepulsiveChaos.Stress.Correction
 
 @[expose] public section
@@ -167,7 +168,7 @@ theorem group_width_price (D Delta sigma B c : ℝ)
           C*(logScale p.N)^A*U*m*A_G ∧
       (ell p H*(volume slopes).toReal*(groupPlaneSum p a P H s c fam K)^2)^(1/3:ℝ) ≤
         C*(logScale p.N)^A*A_G := by
-  sorry
+  exact group_width_price_w D Delta sigma B c hD hDelta hσ hσ' hB hc
 
 /-- G11: atomic allocation over group barycentres in each assigned frame (X1,
 including coincident sites), then sum scales and three planes. -/
