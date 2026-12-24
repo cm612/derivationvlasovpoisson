@@ -101,3 +101,7 @@ FINAL (4) and SETTING (4)
 (iv) `Blocks` uses `Restart` only through the definitions (`shortIntervals`, `largeStepWork`); `large_work_test` is downstream of `growing_block_test` and `inner_primitive_comparison` of Restart does NOT use it (it leaves `largeWork` signed): the use `inner_primitive_comparison` + `large_work_test` happens in `Final`;
 (v) the tie circularity inside `growing_block_test` is resolved by the truncation induction (BLOCKS-PROOFS).
 The only OPEN INFRASTRUCTURE needed by several routes and not yet a statement: `field_contDiff_two`, `reference_flow_C11` (shell_taylor, shell_gradient_gram, restart lemmas that use `D²E`, `Dφ`), plus the small lemma `productLaw f t N = volume.withDensity (∏ f t)` (FB2).
+
+## Correction 2026-12-24 (found by dot W1, checked by the chief)
+
+`stopped_integral_inequality` (FA6): hypothesis `0 ≤ Cext` added (with `τ = 0`, `Cext = -4/T` the conclusion at `t = 0` reads `0 ≤ -p`). `exterior_integral` supplies a positive constant; no frozen statement changes.

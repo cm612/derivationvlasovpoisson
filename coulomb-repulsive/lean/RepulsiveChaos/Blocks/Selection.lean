@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Blocks.Defs
 public import RepulsiveChaos.Blocks.Entries.Construct
+public import RepulsiveChaos.Blocks.Launch.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -22,8 +23,8 @@ theorem launch_group_test (δ T pad Cdata cdata : ℝ)
         (∀ i, ‖(Z i).1‖+‖(Z i).2‖ ≤ N) ∧
         ∀ u ∈ Icc 0 (blockH N), ∀ x : Pos,
           ((Finset.univ.filter (fun i => i ∉ omitted ∧
-            ‖freePosition Z u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ C*(logScale N)^3 := by
-  sorry
+            ‖freePosition Z u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ C*(logScale N)^3 :=
+  launch_group_test_assembly δ T pad Cdata cdata hδ hδ'
 
 /-- B4: first-entry process on compact physical paths, including cascades;
 terminal boundary ties resolved one group at a time. -/
@@ -35,19 +36,6 @@ theorem construct_entries {N : ℕ} (b : PhysicalBlock N)
       (∀ i, MeasurableSet {u | i ∈ blockActive b es u}) ∧
       (∀ u v, u ≤ v → blockActive b es u ⊆ blockActive b es v) :=
   construct_entries_proof b hN hg hσ hσ' hC₀ hlen hlen'
-
-noncomputable def mixedImpulse {N : ℕ} (b : PhysicalBlock N)
-    (es : List (GroupEntry N)) (t : ℝ) : ℝ :=
-  ∫ u in Icc 0 t, ∑ i ∈ blockActive b es u,
-    ∑ j ∈ Finset.univ.filter (fun j => j ∉ blockActive b es u ∧
-      pairDist (blockPath b u) i j ≤ groupRadius N),
-        physicalPairForce b.δ b.σ (blockPath b u) i j
-
-def RegularOccupation {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N))
-    (t C : ℝ) : Prop :=
-  ∀ u ∈ Icc 0 t, ∀ x,
-    (∑ j ∈ Finset.univ.filter (fun j => j ∉ blockActive b es u),
-      (1+‖x-(blockPath b u j).1‖/coreRadius b.δ N)⁻¹^3) ≤ C*(logScale N)^4
 
 /-- B4/B5: occupation and exterior force from regular paths, strict guards.
 The launch test B3 supplies free ball bound, not the headline. -/

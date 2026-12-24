@@ -4,6 +4,7 @@ public import RepulsiveChaos.Long.Chains.Family
 public import RepulsiveChaos.Long.Chains.Laws
 public import RepulsiveChaos.Long.Group.Centres
 public import RepulsiveChaos.Long.Group.Velocity
+public import RepulsiveChaos.Long.Group.Observer
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -165,6 +166,58 @@ theorem group_observer_bound (D Delta sigma B c : ℝ)
         ((observationBase n).restrict (groupInterior p a H s fam K ×ˢ univ)).withDensity
           (fun y => ENNReal.ofReal (C*heightUnit K.scale/tentEta p*
             markedWeight p a H y.1 i y.2)) := by
-  sorry
+  obtain ⟨C3, hC3, N3, h3⟩ := observer_density_pointwise D Delta sigma B c hD hDelta hσ hσ' hB
+  obtain ⟨N2, h2⟩ := observer_support_interior D Delta sigma B c hD hDelta hσ hσ' hB
+  obtain ⟨Nt, ht⟩ := tent_point_mass D Delta sigma B c hD hDelta hσ hσ' hB hc
+  have hκ : 0 < obsKappa := by unfold obsKappa longTheta; norm_num
+  refine ⟨C3 / (5 * obsKappa), div_pos hC3 (by linarith), max (max N3 N2) Nt, ?_⟩
+  intro n p a hfix hN hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam hball K hK z hz i hi
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨hN3, hN2⟩, hNt⟩ := hN
+  have hL : StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧
+      rho ∈ Icc (1/2:ℝ) 1 ∧ negativeTentBudget p a full H s rho :=
+    ⟨hsd, hfv, hspeed, hs0, hrho, hNTB⟩
+  have hsupp := h2 p a hfix hN2 full H s rho hL fam hfam K hK z hz
+  have hFm : MeasurableSet (observationFilter p a H s z.2 c z.1) :=
+    norm_meas_filter hsd H s z.2 c (speed_pos hspeed) hs0 z.1
+  have hSm : MeasurableSet (groupInterior p a H s fam K ×ˢ (univ : Set (Fin n))) := by
+    unfold groupInterior
+    exact measurableSet_Icc.prod MeasurableSet.univ
+  have hmass := ht p a hfix hNt hsd H s rho hspeed hs0 hrho fam hfam hball K hK z hz
+  have hm : normalizedObservation p a H s z.2 c z.1 =
+      (((observations p a H s z.2 z.1).restrict (observationFilter p a H s z.2 c z.1)) univ)⁻¹ •
+        (((observationBase n).restrict (observationFilter p a H s z.2 c z.1)).withDensity
+          (fun y => ENNReal.ofReal (observationDensity p a H s z.2 z.1 y))) := by
+    dsimp only [normalizedObservation]
+    rw [observations, MeasureTheory.restrict_withDensity hFm]
+  have hc0 : ENNReal.ofReal (5*obsKappa) ≠ 0 := (ENNReal.ofReal_pos.2 (by linarith)).ne'
+  have hc0' : ENNReal.ofReal (5*obsKappa) ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hcle : ENNReal.ofReal (5*obsKappa) ≤
+      ((observations p a H s z.2 z.1).restrict (observationFilter p a H s z.2 c z.1)) univ := by
+    rw [Measure.restrict_apply_univ]
+    exact hmass
+  have h5 : (5*obsKappa) ≠ 0 := ne_of_gt (by linarith)
+  have hgf : ∀ y ∈ observationFilter p a H s z.2 c z.1,
+      ENNReal.ofReal (observationDensity p a H s z.2 z.1 y) ≤
+        ENNReal.ofReal (5*obsKappa) * ENNReal.ofReal (C3 / (5*obsKappa) * heightUnit K.scale /
+          tentEta p * markedWeight p a H y.1 i y.2) := by
+    intro y hy
+    have hyS := hsupp hy
+    have hy1 : y.1 ∈ groupInterior p a H s fam K := hyS.1
+    have hd : observationDensity p a H s z.2 z.1 y = ell p H / tentEta p *
+        tent z.2 (tentHeight p a H s z.2 z.1) y.1 * (1 + scaledR a H y.1 z.1 y.2) ^ (-3:ℝ) := by
+      unfold observationDensity
+      rw [if_pos ⟨hy.1, hy.2.1⟩]
+    have hb := h3 p a hfix hN3 full H s rho hL fam hfam K hK z hz i hi y hy hy1
+    rw [hd, ← ENNReal.ofReal_mul (by linarith : (0:ℝ) ≤ 5*obsKappa)]
+    apply ENNReal.ofReal_le_ofReal
+    calc _ ≤ C3 * heightUnit K.scale / tentEta p * markedWeight p a H y.1 i y.2 := hb
+      _ = 5*obsKappa * (C3 / (5*obsKappa) * heightUnit K.scale / tentEta p *
+            markedWeight p a H y.1 i y.2) := by field_simp
+  exact withDensity_dominated (observationBase n) hFm hSm hsupp
+    (fun y => ENNReal.ofReal (observationDensity p a H s z.2 z.1 y))
+    (fun y => ENNReal.ofReal (C3 / (5*obsKappa) * heightUnit K.scale / tentEta p *
+      markedWeight p a H y.1 i y.2))
+    hc0 hc0' hgf _ _ hcle hm
 
 end RepulsiveChaos

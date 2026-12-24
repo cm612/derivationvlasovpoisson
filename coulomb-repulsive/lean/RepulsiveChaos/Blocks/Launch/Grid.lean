@@ -236,4 +236,140 @@ theorem ball_grid_reduction {N : ℕ} (hN : 2 ≤ N) (Z : Config N) (hZ : ∀ i,
       · intro S hS i hi
         exact absurd ⟨i, hS i hi⟩ hnear
 
+
+/-- Grid independent of the configuration (the grid is built from `N` only): the same covering
+as `ball_grid_reduction`, with the grid fixed before `Z`. -/
+theorem ball_grid_fixed {N : ℕ} (hN : 2 ≤ N) (δ : ℝ) :
+    ∃ G : Finset (ℝ × Pos), (G.card:ℝ) ≤ (N:ℝ)^20 ∧ ∀ Z : Config N, (∀ i, ‖(Z i).1‖+‖(Z i).2‖ ≤ N) →
+      ∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ∃ g ∈ G, g.1 ∈ Icc 0 (blockH N) ∧
+      ∀ S : Finset (Fin N), (∀ i ∈ S, ‖freePosition Z u i-x‖ ≤ 10*groupRadius N) →
+        ∀ i ∈ S, ‖freePosition Z g.1 i-g.2‖ ≤ 11*groupRadius N := by
+  have hN' : (2:ℝ) ≤ N := by exact_mod_cast hN
+  have hNr := two_le_N_mul_groupRadius hN
+  have hr : 0 < groupRadius N := by
+    have hpos : (0:ℝ) < N := by linarith
+    have hlog : 0 < logScale N := Real.log_pos (by linarith)
+    have hsp : 0 < spacingD N := Real.rpow_pos_of_pos hpos _
+    unfold groupRadius
+    exact mul_pos hlog hsp
+  have hsp1 : spacingD N ≤ 1 := by
+    unfold spacingD
+    exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
+  have hH0 : 0 ≤ blockH N := Real.sqrt_nonneg _
+  have hH1 : blockH N ≤ 1 := by
+    unfold blockH
+    calc Real.sqrt (spacingD N) ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hsp1
+      _ = 1 := Real.sqrt_one
+  set r := groupRadius N with hr_def
+  set H := blockH N with hH_def
+  set m : ℝ := r / (8*N) with hm_def
+  have hm : 0 < m := div_pos hr (by linarith)
+  set B : ℕ := N^2 + 11 with hB
+  have hB' : (B:ℝ) = (N:ℝ)^2 + 11 := by rw [hB]; push_cast; ring
+  set J : ℕ := ⌈H/m⌉₊ with hJ
+  set G : Finset (ℝ × Pos) :=
+    ((Finset.range (J+1)) ×ˢ Fintype.piFinset (fun _ : Fin 3 => Finset.Icc (-(B:ℤ)) (B:ℤ))).image
+      (fun p => (min ((p.1:ℝ)*m) H, gridPos r p.2)) with hG
+  refine ⟨G, ?_, fun Z hZ => ?_⟩
+  · -- counting
+    have hI : (Finset.Icc (-(B:ℤ)) (B:ℤ)).card = 2*B+1 := by
+      simp only [Int.card_Icc]; omega
+    have hcard : G.card ≤ (J+1) * (2*B+1)^3 := by
+      calc G.card ≤ ((Finset.range (J+1)) ×ˢ Fintype.piFinset (fun _ : Fin 3 => Finset.Icc (-(B:ℤ)) (B:ℤ))).card :=
+            Finset.card_image_le
+        _ = (J+1) * (2*B+1)^3 := by
+            rw [Finset.card_product, Finset.card_range, Fintype.card_piFinset]
+            simp [hI]
+    have hJr : (J:ℝ) + 1 ≤ 4*(N:ℝ)^2 + 2 := by
+      have hHm : H/m ≤ 4*(N:ℝ)^2 := by
+        rw [div_le_iff₀ hm]
+        have e : 4*(N:ℝ)^2 * m = N*r/2 := by
+          rw [hm_def]; field_simp; ring
+        rw [e]; linarith
+      have hlt : (J:ℝ) < H/m + 1 := Nat.ceil_lt_add_one (div_nonneg hH0 hm.le)
+      linarith
+    have hBr : ((2*B+1 : ℕ):ℝ) = 2*(N:ℝ)^2 + 23 := by
+      push_cast; rw [hB']; ring
+    calc (G.card:ℝ) ≤ (((J+1) * (2*B+1)^3 : ℕ):ℝ) := by exact_mod_cast hcard
+      _ = ((J:ℝ)+1) * (((2*B+1:ℕ):ℝ))^3 := by push_cast; ring
+      _ ≤ (4*(N:ℝ)^2+2) * (2*(N:ℝ)^2+23)^3 := by
+          rw [hBr]; exact mul_le_mul_of_nonneg_right hJr (by positivity)
+      _ ≤ (N:ℝ)^20 := poly_grid_bound hN'
+  · intro u hu x
+    by_cases hnear : ∃ i, ‖freePosition Z u i - x‖ ≤ 10*r
+    · obtain ⟨i0, hi0⟩ := hnear
+      have hu1 : u ≤ 1 := le_trans hu.2 hH1
+      have hfree0 : ‖freePosition Z u i0‖ ≤ N := by
+        unfold freePosition
+        calc ‖(Z i0).1 + u • (Z i0).2‖ ≤ ‖(Z i0).1‖ + ‖u • (Z i0).2‖ := norm_add_le _ _
+          _ = ‖(Z i0).1‖ + u * ‖(Z i0).2‖ := by rw [norm_smul, Real.norm_of_nonneg hu.1]
+          _ ≤ ‖(Z i0).1‖ + ‖(Z i0).2‖ := by nlinarith [norm_nonneg (Z i0).2]
+          _ ≤ N := hZ i0
+      have hxN : ‖x‖ ≤ N + 10*r := by
+        have h := norm_sub_le (freePosition Z u i0) (freePosition Z u i0 - x)
+        have e : freePosition Z u i0 - (freePosition Z u i0 - x) = x := by abel
+        rw [e] at h
+        linarith
+      have hNr' : (N:ℝ)/r ≤ (N:ℝ)^2/2 := by
+        rw [div_le_iff₀ hr]; nlinarith
+      have hcoord : ∀ j : Fin 3, |x j / r| ≤ (N:ℝ)^2/2 + 10 := by
+        intro j
+        have h1 : ‖x j‖ ≤ ‖x‖ := PiLp.norm_apply_le x j
+        rw [Real.norm_eq_abs] at h1
+        rw [abs_div, abs_of_pos hr]
+        calc |x j| / r ≤ (N + 10*r) / r := div_le_div_of_nonneg_right (h1.trans hxN) hr.le
+          _ = (N:ℝ)/r + 10 := by field_simp
+          _ ≤ (N:ℝ)^2/2 + 10 := by linarith
+      have hk : ∀ j : Fin 3, (⌊x j / r + 1/2⌋) ∈ Finset.Icc (-(B:ℤ)) (B:ℤ) := by
+        intro j
+        have h1 := Int.floor_le (x j / r + 1/2)
+        have h2 := Int.lt_floor_add_one (x j / r + 1/2)
+        have hb := abs_le.1 (hcoord j)
+        rw [Finset.mem_Icc]
+        constructor
+        · have : ((-(B:ℤ) : ℤ) : ℝ) ≤ ((⌊x j / r + 1/2⌋ : ℤ) : ℝ) := by
+            push_cast; rw [hB'] ; linarith [hb.1, sq_nonneg (N:ℝ)]
+          exact_mod_cast this
+        · have : ((⌊x j / r + 1/2⌋ : ℤ) : ℝ) ≤ ((B:ℤ) : ℝ) := by
+            push_cast; rw [hB'] ; linarith [hb.2, sq_nonneg (N:ℝ)]
+          exact_mod_cast this
+      obtain ⟨hJle, ht0, ht1, htu⟩ := time_round hm hu.1 hu.2
+      have hmem : (min ((⌈u/m⌉₊:ℝ)*m) H, gridPos r (fun j => ⌊x j / r + 1/2⌋)) ∈ G := by
+        rw [hG]
+        refine Finset.mem_image.2 ⟨(⌈u/m⌉₊, fun j => ⌊x j / r + 1/2⌋), ?_, rfl⟩
+        exact Finset.mem_product.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le hJle),
+          Fintype.mem_piFinset.2 (fun j => hk j)⟩
+      refine ⟨_, hmem, ⟨ht0, ht1⟩, ?_⟩
+      intro S hS i hi
+      have hi0 := hS i hi
+      dsimp only
+      have hv : ‖(Z i).2‖ ≤ N := le_trans (le_add_of_nonneg_left (norm_nonneg _)) (hZ i)
+      have hdiff : ‖freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - freePosition Z u i‖ ≤ r/8 := by
+        have e : freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - freePosition Z u i
+            = (min ((⌈u/m⌉₊:ℝ)*m) H - u) • (Z i).2 := by
+          unfold freePosition; rw [sub_smul]; abel
+        rw [e, norm_smul, Real.norm_eq_abs]
+        calc |min ((⌈u/m⌉₊:ℝ)*m) H - u| * ‖(Z i).2‖ ≤ m * N :=
+              mul_le_mul htu hv (norm_nonneg _) hm.le
+          _ = r/8 := by rw [hm_def]; field_simp
+      have hgrid := grid_round hr x
+      have htri : freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - gridPos r (fun j => ⌊x j / r + 1/2⌋)
+          = (freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - freePosition Z u i)
+            + (freePosition Z u i - x) + (x - gridPos r (fun j => ⌊x j / r + 1/2⌋)) := by abel
+      have a1 := norm_add_le ((freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - freePosition Z u i)
+            + (freePosition Z u i - x)) (x - gridPos r (fun j => ⌊x j / r + 1/2⌋))
+      have a2 := norm_add_le (freePosition Z (min ((⌈u/m⌉₊:ℝ)*m) H) i - freePosition Z u i)
+            (freePosition Z u i - x)
+      rw [htri]
+      linarith
+    · refine ⟨(min (((0:ℕ):ℝ)*m) H, gridPos r 0), ?_, ⟨?_, min_le_right _ _⟩, ?_⟩
+      · rw [hG]
+        refine Finset.mem_image.2 ⟨(0, 0), ?_, rfl⟩
+        exact Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega),
+          Fintype.mem_piFinset.2 (fun j => Finset.mem_Icc.2 ⟨by first | omega | (simp; omega) | simp, by first | omega | (simp; omega) | simp⟩)⟩
+      · exact le_min (by simp) hH0
+      · intro S hS i hi
+        exact absurd ⟨i, hS i hi⟩ hnear
+
+
 end RepulsiveChaos

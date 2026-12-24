@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Step.Comparison
+public import RepulsiveChaos.Step.Comparison.Defs
 public import RepulsiveChaos.Likelihood.Outer.GradBounds
 
 @[expose] public section

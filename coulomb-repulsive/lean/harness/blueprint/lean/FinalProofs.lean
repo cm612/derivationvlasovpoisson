@@ -71,7 +71,7 @@ theorem abstract_stop_bound (g : ℝ → ℝ) (T τ p a C B : ℝ) (hT : 0 ≤ T
 `|likelihood t Z| ≤ a p + C ∫_0^t max 0 (likelihood u Z)` with `a := 3 + C T` (`B0 T ≤ p`, `C_B p N^{-γ} ≤ p`, interpolation `≤ 1 ≤ p` for `N ≥ N₀`; `∫_0^{s} ≤ ∫_0^t` for `s ≤ t` as the integrand is nonnegative; `C ∫ envelope = C T p + C ∫ L⁺`).
 The statement is the inequality of `abstract_stop_bound` with all the test hypotheses as premises.  [~100 lines, [R]] -/
 theorem stopped_integral_inequality (δ σ T pad Cd cd Cext B0 L0 : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (CB γ : ℝ) (hCB : 0 < CB) (hγ : 0 < γ) :
+    (CB γ : ℝ) (hCB : 0 < CB) (hγ : 0 < γ) (hCext : 0 ≤ Cext) :
     ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cd cd f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ χ : ℝ → ℝ, RadialCutoff χ → ∀ Z : Config N, Z ∈ goodInitial δ σ → ∀ τ ∈ Icc 0 T,
       ∀ mesh : Finset ℝ, (∀ t ∈ mesh, t ∈ Icc 0 T) → (∀ t ∈ Icc 0 T, ∃ s ∈ mesh, s ≤ t ∧ t-s ≤ 1/(N:ℝ)^4) →

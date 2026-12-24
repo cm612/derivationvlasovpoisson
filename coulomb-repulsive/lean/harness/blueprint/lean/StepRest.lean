@@ -397,6 +397,7 @@ theorem internal_L2 {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (s : PhysicalStep
 /-- (CP6) Exterior rows, Cauchy-Schwarz in time: `∑_i (∫_I ‖row_i‖)² ≤ (b-a) ∫ ∑_i ‖row_i‖² ≤ D · Cgeom L^K N D³` (premise 1 of `comparison_from_prices`), on both arrays. -/
 theorem exterior_rows_L2 {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (s : PhysicalStep N) (Y : ℝ → Config N) (Cgeom : ℝ) (Kgeom : ℕ) (hC : 0 ≤ Cgeom)
     (hab : s.b-s.a ≤ spacingD N) (hint : ∀ i, IntegrableOn (fun t => ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (Y t) Finset.univ i‖) (Icc s.a s.b) volume)
+    (hint2 : ∀ i, IntegrableOn (fun t => ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (Y t) Finset.univ i‖^2) (Icc s.a s.b) volume)
     (h1 : (∫ t in Icc s.a s.b, ∑ i, ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (Y t) Finset.univ i‖^2) ≤
       Cgeom*logScale N^Kgeom*N*(spacingD N)^3) :
     (∑ i, (∫ t in Icc s.a s.b, ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (Y t) Finset.univ i‖)^2) ≤
@@ -408,8 +409,8 @@ theorem exterior_rows_L2 {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (s : Physica
 The retained labels lie in components that are pairwise `≥ side` apart on the physical paths (`component_geometry`, 4th clause), hence `≥ side/2` apart on the reference array (displacement `≤ C L^K D s = o(D)`, clause 5 of `SmallStepGeometry`);
 each component has `≤ C L` labels (clause 3) and diameter `≤ 4 side · size` (`component_geometry`, 5th clause).  A ball of radius `r` meets `≤ C (r/side + L)³` components, so `≤ C L (r/side + L)³` retained labels;
 dyadic shells `r_k = 2^k side ≤ 1`: `∑_k q r_k^{-3} · C L (2^k + L)³ ≤ C L (q/side³) (#scales + L³)`, `q/side³ = c₀^{-3}`, `#scales ≤ L`. -/
-theorem column_packing (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hgeom : 0 < Cgeom) :
-    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ →
+theorem column_packing (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.tuning = tuning →
     ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool, ∀ j : Fin N, ∀ t ∈ Icc s.a s.b,
       (∑ i ∈ S.filter (fun i => i ≠ j), charge N/(max (stepSide s.tuning N) (pairDist (refStep s back t) i j))^3) ≤ C*logScale N^K := by
   sorry
@@ -418,8 +419,8 @@ theorem column_packing (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (hδ : 0
 `∫ ∑_{i ∈ S} q max(d, |x_ij|)^{-3} ≤ C D L^K` for every source `j`, even omitted (packing of retained receivers; hypothesis, supplied by `inverse_cube_row_omission` for the transposed sum).
 Pointwise secant `|K(x)-K(y)| ≲ |x-y|(|x|^{-3}+|y|^{-3})` for the exterior part of the kernel (`coreForce` outside `core`, plateau of `χ`), `|X - X̄| = D |e_x| ≤ D d`.  The `E(X_i) - E(X̄_i)` term is `≤ Λ D d_i`, sum `≤ Λ D² ∑ d_i·`(time `D`). -/
 theorem exterior_secant (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) :
-    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ →
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ → s.tuning = tuning →
     ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool,
       (∀ j, (∫ t in Icc s.a s.b, ∑ i ∈ S.filter (fun i => i ≠ j),
         charge N/(max (stepSide s.tuning N) (pairDist (refStep s back t) i j))^3) ≤ Cgeom*spacingD N*logScale N^Kgeom) →
@@ -432,8 +433,8 @@ theorem exterior_secant (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ 
 so `d_i ≤ C(∫‖ext(phys)_i‖ + ∫ ‖internal difference‖ ...)`; squares: CP5, CP6, plus `∑ b_e²` (prices) for the self-force of internal pairs.  `R_i = stepRemainder` by CP2: `R_i ≤ ∫‖ext(phys) - ext(ref)‖_i + ∫‖internal difference‖_i + Λ ∫ |X - X̄|`, sum by CP5, CP7, relative_pair_comparison, premise 2.
 All as deterministic inequalities between the listed hypotheses and the conclusion.  [R: ~150 lines, algebra of seven terms; split `d`-part and `R`-part] -/
 theorem lin_bound (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) :
-    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ →
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ → s.tuning = tuning →
     ∀ S : Finset (Fin N), GeometricStepOutput s S Cgeom Kgeom →
     (∀ back : Bool, ∀ Y ∈ ({physical s, refStep s back} : Set (ℝ → Config N)),
       (∫ t in Icc s.a s.b, ∑ i, ‖exteriorStepRow χ δ σ (stepSide s.tuning N) s.f t (Y t) Finset.univ i‖^2) ≤
@@ -448,8 +449,8 @@ theorem lin_bound (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ : ℝ 
 (premise 3, `≤ C L^K R`) times the time length `D` and `∑ d_i ≤ L^K/D`: `R L^K`; (c) internal `b_e (d_i + d_j)`, `∑ ≤ sqrt(∑ b_e²) sqrt(∑ d²) ≤ L^K D`; (d) the projections (centring) have first derivatives `O(R)` by moving the derivative to the density (`outer_global_joint_C1`, `kernelConv_C1_holder`),
 cost `R D ∑ d_i ≤ L^K R`.  Integrability of each term: continuity on `Icc`. [R: ~150 lines per piece (a),(b),(c),(d) — four lemmas] -/
 theorem absolute_work_bound (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) :
-    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ →
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ = δ → s.σ = σ → s.tuning = tuning →
     ∀ S : Finset (Fin N), GeometricStepOutput s S Cgeom Kgeom →
     (∀ back : Bool, (∑ i, maxStepError s back i) ≤ Cgeom*logScale N^Kgeom/(spacingD N)) →
     (∀ back : Bool, ∀ t ∈ Icc s.a s.b, ∀ i ∈ S,
@@ -467,10 +468,10 @@ it is derived inside the proof by `column_packing` (deterministic, from `SmallSt
 theorem comparison_from_prices_assembly (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (hgeom : 0 < Cgeom) :
+    (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ,
     ∀ N : ℕ, N₀ ≤ N →
-    ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ=δ → s.σ=σ →
+    ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ=δ → s.σ=σ → s.tuning=tuning →
     ∀ S : Finset (Fin N), GeometricStepOutput s S Cgeom Kgeom →
     (∀ back : Bool, ∀ Y ∈ ({physical s,refStep s back} : Set (ℝ → Config N)),
       (∫ t in Icc s.a s.b, ∑ i,
