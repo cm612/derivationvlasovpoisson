@@ -1119,3 +1119,7 @@ RP4 analytic layer and RP8 finite algebra independently checked in `Step/Rest/{D
 ### 2026-12-24 — W1: B9c exact
 
 `Stress/Rest/AffineVariation.lean`: `retained_i2_variation` uses the frozen affine vector, the explicit AC coefficient derivative, and the endpoint comparison at the smaller frame weight. Pinned Lean build succeeded (6796 jobs); all nine new theorems use only propext, Classical.choice, Quot.sound. No statement changes.
+
+### 2026-12-24 — W1: B11 endpoint and shell infrastructure checked
+
+`Stress/Rest/TransitionBounds.lean`: finite shallow families have a uniform absolute endpoint-increment bound by the shell derivative integral; retained endpoint increments are bounded in ENNReal by direction and affine variations plus the integrable frozen majorant. Verified all eight theorems with standard axioms only. This supplies the pointwise terms of the final transition-level assembly.
