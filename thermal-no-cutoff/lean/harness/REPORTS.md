@@ -665,3 +665,6 @@ Empirical roots likewise await headline paths. Moving to Part F P1.
 
 ### W1 — 2026-12-24 12:18 UTC — jump-weight pointwise domination
 - `Chaos/Event/JumpDet.lean`: `jump_pair_dom_of` checked in pinned Lean; standard axioms only. On the no-two-close-pairs event, either every pair ratio is ≤1 and J=0, or the unique ratio >1 is the maximum S. Thus S^(1/2) J ≤ the sum of 3/2-power pair weights. Uses J=S−1 as supplied by the existing `StopProofs.jval_eq_sfun_sub_one`; no frozen statement change.
+
+### W1 — 2026-12-24 12:19 UTC — checked long-time level-sum arithmetic
+- `Chaos/Long/Sum.lean`: `lt_level_sum` kernel-checked, standard axioms only. The total level sum is uniformly bounded and the terminal loss is at most 1/2 for large N. The finite sum of the exp(−cj) terms is geometric; the remaining time-weight sum is bounded by Cκ(1+(2A)⁻¹)(log N)^2 N^(−1/2), which tends to zero. This independent arithmetic input is saved now while CommonEvent remains the priority.
