@@ -19,7 +19,7 @@ theorem L_derivative (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a : �
     (N : ℕ) (hN : 2 ≤ N) (Z : Config g N) (t : ℝ) (ht : 0 ≤ t) (hs : survives g s t Z) :
     HasDerivWithinAt (fun u => LvalLift g a ρ (liveLift g s u Z))
       (Ldot g a ρ (liveFlow g s t Z)) (Ici t) t :=
-  StopProofs.L_derivative_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN Z t ht hs
+  StopSmoothProofs.L_derivative_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN Z t ht hs
 
 /-- A10b (TeX L666-675): moments of the gradient of `L` under `Q`.
 (1) Hoeffding for each row (summands centred, independent given `X_i`, bounded by `C q`):
@@ -58,7 +58,7 @@ theorem L_exit_variation (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a
         ENNReal.ofReal M ≤ ∫⁻ u in Icc 0 t,
           Set.indicator {u | A * Kfun M A u < |Ldot g a ρ (liveFlow g s u Z)|}
             (fun u => ENNReal.ofReal |Ldot g a ρ (liveFlow g s u Z)|) u :=
-  StopProofs.L_exit_variation_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN M A T hM hA
+  StopSmoothProofs.L_exit_variation_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN M A T hM hA
 
 /-- A10d (TeX L684-690): `A` is fixed large, independent of `M` and `T`.  On `{J = 0}` the stopped
 expectation of `|L̇| 1_{|L̇| > A K(t)}` is `≤ C e^{-K(t)}` for every `A ≥ A₀`, `M ≥ 1`, `t ≥ 0`.
