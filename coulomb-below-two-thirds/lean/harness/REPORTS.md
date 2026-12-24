@@ -267,3 +267,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior product likelihood local Gaussian fit
 `product_local_fit` kernel checked, standard axioms: good-point Hessian, third derivative and precision variation directly give a local Gaussian fit for the product likelihood.
+
+### W1 — B posterior probability mass and configuration split identities
+`posteriorFullDensity_mass`, `posteriorQDensity_mass`, `split_lintegral_restrict` checked with standard axioms. The original particle and product probability laws supply the exact full and discarded masses; configSplitEquiv transports the unobserved/observed product volume.
