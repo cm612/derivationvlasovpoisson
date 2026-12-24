@@ -712,7 +712,7 @@ theorem positive_colour_tail (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (a 
 
 /-- (VT7) Union over polynomially-in-`exp` many lists, Markov over colourings (`bad_colour_fraction` with `ε = N^{-100}`): if every `B κ S` has probability `≤ ε₁` then
 outside a set of measure `≤ #lists · N^{100} ε₁` every list has fewer than `N^{-100} 2^N` bad colourings. -/
-theorem colour_lists_union {N : ℕ} (μ : Measure (Config N)) [IsProbabilityMeasure μ]
+theorem colour_lists_union {N : ℕ} (hN : 1 ≤ N) (μ : Measure (Config N)) [IsProbabilityMeasure μ]
     (B : (Fin N → Bool) → Finset (Fin N) → Set (Config N)) (hB : ∀ κ S, MeasurableSet (B κ S))
     (lists : Finset (Finset (Fin N))) (ε₁ : ℝ) (hε₁ : 0 ≤ ε₁)
     (hprob : ∀ κ, ∀ S ∈ lists, μ (B κ S) ≤ ENNReal.ofReal ε₁) :
@@ -732,6 +732,19 @@ theorem signed_colour_average {N : ℕ} (hN : 2 ≤ N) (X : Fin N → Fin N → 
     |∑ i, ∑ j, (if i ≠ j then X i j else 0)| ≤ 4*(b + ε*crude) := by
   sorry
 
+/-- (VT8a') Signed average with sources: in the signed test the coefficient of `i` is a sum over the sources `k` in the class of `i`, so the colour sum is
+trilinear in the indicator of the colours.  For distinct `i, j, k` exactly `2^{N-3}` colourings have `κ i = κ k = true`, `κ j = false`; hence the factor `8`.
+This is the version used by the assembly (`X i j k = g (Z i) (Z j) (C i k)`); the sources `k = j` are treated by `repeated_source_sum`. -/
+theorem signed_colour_average_sources {N : ℕ} (hN : 2 ≤ N) (X : Fin N → Fin N → Fin N → ℝ)
+    (good : (Fin N → Bool) → Prop) (b crude ε : ℝ) (hb : 0 ≤ b) (hcrude : 0 ≤ crude) (hε : 0 ≤ ε)
+    (hgood : ∀ κ : (Fin N → Bool), good κ →
+      |∑ i, ∑ j, ∑ k, (if κ i = true ∧ κ j = false ∧ κ k = true ∧ i ≠ j ∧ k ≠ i then X i j k else 0)| ≤ b)
+    (hall : ∀ κ : (Fin N → Bool),
+      |∑ i, ∑ j, ∑ k, (if κ i = true ∧ κ j = false ∧ κ k = true ∧ i ≠ j ∧ k ≠ i then X i j k else 0)| ≤ crude)
+    (hbad : ((Finset.univ.filter (fun κ : Fin N → Bool => ¬ good κ)).card : ℝ) ≤ ε*2^N) :
+    |∑ i, ∑ j, ∑ k, (if i ≠ j ∧ k ≠ i ∧ k ≠ j then X i j k else 0)| ≤ 8*(b + ε*crude) := by
+  sorry
+
 /-- (VT8b) Positive average with the factor eight: for monotone nonnegative costs `Mc i j`, vectors `C i k` and `cI κ i = Σ_{k, κ k = true} C i k`, if all but `ε 2^N` colourings have
 `Σ_{κ i = true, κ j = false} Mc i j (2 ‖cI κ i‖) ≤ b` and every colouring `≤ crude`, then `Σ_{i≠j} Mc i j ‖Σ_{k ≠ j} C i k‖ ≤ 8 (b + ε crude)` (VT4 with the complement of the other colours,
 monotonicity of `Mc`, counting `2^{N-2}`). -/
@@ -743,7 +756,7 @@ theorem positive_colour_average {N : ℕ} (hN : 2 ≤ N) (C : Fin N → Fin N �
     (hall : ∀ κ : (Fin N → Bool), ∑ i, ∑ j, (if κ i = true ∧ κ j = false ∧ i ≠ j then
         Mc i j (2*‖∑ k, (if κ k = true ∧ k ≠ i then C i k else 0)‖) else 0) ≤ crude)
     (hbad : ((Finset.univ.filter (fun κ : Fin N → Bool => ¬ good κ)).card : ℝ) ≤ ε*2^N) :
-    ∑ i, ∑ j, (if i ≠ j then Mc i j ‖∑ k, (if k ≠ j then C i k else 0)‖ else 0) ≤ 8*(b + ε*crude) := by
+    ∑ i, ∑ j, (if i ≠ j then Mc i j ‖∑ k, (if k ≠ i ∧ k ≠ j then C i k else 0)‖ else 0) ≤ 8*(b + ε*crude) := by
   sorry
 
 /-- (VT9) Deleting labels from the retained list changes any pair sum by at most the rows and columns of the deleted labels (pure algebra). -/

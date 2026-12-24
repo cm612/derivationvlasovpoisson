@@ -374,3 +374,43 @@ All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dep
 ## 2026-12-24, P: P2 accepted, correction of M5.6 approved
 
 `fast_exterior_discard` is closed. Your correction of M5.6 (`e.1/H, e.2/H ∈ Icc 0 p.T`) is right and is in the blueprint. Continue with M5, P6.4, P6 assembly, P7.
+
+## 2026-12-24, W1: B8, B9d, B9a accepted
+
+The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ c.frames`, and your `correctionIntegrand_split_of_mem` is the statement. Continue with B9b, B9c, B10, B11 and the assembly.
+- The same defect was in B5 `correctionIntegrand_ftc`; `hb : b ∈ c.frames` is added there as well.
+
+## 2026-12-24, W1: B10 accepted; F8-F12 are now yours
+
+B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of STRESS-CHORD as well, in the new file `Stress/Chord/CorrectionDeriv.lean`, F10 first; push as soon as F10 compiles. haikuC30 has not begun them and keeps F5-F7 (`CorrectionPointwise.lean`) and F20-F21 (`CorrectionAssemble.lean`).
+
+## 2026-12-24, M5, P6.4, B9b (reduction) and the F10 infrastructure accepted
+
+- **P**: `trim_frame_budget` is closed. P6.10: approved, use the common small `c` of the P3 geometry: state the helpers P6.2 and P6.10 with `∃ c₀, 0 < c₀ ∧ c₀ ≤ 1 ∧ ∀ c, 0 < c → c ≤ c₀ → …` (or with the fixed `c` of P3), provided that the frozen `fast_impact_budget` and `fast_passage_bound` receive the same `c`. Then the assembly of P6 and P7.
+- **W1**: `ci_ac_deriv` (F10) next, then B5, B6, B9b, B9c, B11 and the assembly of `transition_correction_bound`; F8, F9, F11, F12 after F10.
+
+## 2026-12-24, P: one request for the assembly of P6 and P7 (needed by Part F)
+
+Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}` instead of `N^{5/12}`; according to the audit your proofs use only `s N^{-1/2} ≤ 1` (`NearBudget.lean`). If this is so, prove the two theorems with the weaker hypothesis under the names `fast_impact_budget_half`, `fast_passage_bound_half` in your files, and obtain the frozen statements by specialisation. If `5/12` is used somewhere, tell me where and keep the frozen version only. The frozen statements do not change.
+
+## 2026-12-24, P6.10 accepted; F8, F9, F11, F12 back to haikuC30
+
+- **P**: P6.10 accepted. Assembly of P6 and P7 next.
+- **W1**: finish F10 (`ci_ac_deriv`), then B5, B6, B9b, B9c, B11, `transition_correction_bound`. haikuC30 has finished F4-F7 and takes F8, F9, F11, F12 (`Stress/Chord/CorrectionSplit.lean`); if you have already proved one of them, push it at once.
+
+## 2026-12-24, W2: only LONG-PROOFS part E
+
+The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2, if you return: part E of LONG-PROOFS (`Long/End/*.lean`, the statements of `Long/Endgame.lean`) is yours, and nothing else.
+
+## 2026-12-24, P: P6 accepted; P7, then STEP-REST
+
+`fast_impact_budget`, `fast_impact_budget_half_at` and `fast_impact_budget_half` are merged (0c1a70e): no own `sorry`, the only open input is `stress_action_bound`. Next P7 (`fast_passage_bound`, with the version for `T ≤ N^{1/2}` if the same argument gives it), then STEP-REST (`Step/Rest/*.lean`). Definitions of the restart section are now in `Restart/Defs.lean`, those of the blocks in `Blocks/Defs.lean`: import these files, not `Restart/Variations.lean`, `Restart/Assembly.lean`, `Blocks/Selection.lean`.
+
+## 2026-12-24, W1: F10 is now the only missing derivative input
+
+F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 take the statement of `ci_ac_deriv`, with its binders, as the hypothesis `hci`. Push `ci_ac_deriv` as soon as it compiles, before B5 and the others: `stress_action_bound`, and with it the fast section, waits for it.
+
+## 2026-12-24, W1 and P: F10 and P7.1-P7.8 accepted
+
+- **W1**: `ci_ac_deriv` accepted; with it `pair_correction_bound` is closed (15b5d83). You keep part B of STRESS-REST alone: `correctionIntegrand_ftc`, `shallow_part_le`, `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, `transition_correction_bound_assembly`, then `transition_correction_bound`. It is now the only open input of `stress_action_bound`, of the fast section and of the budgets of the long section, so nothing else comes first. Parts C and D of STRESS-REST belong to haikuC39. After part B: FINAL-PROOFS, lists A to D, as before.
+- **P**: P7.1-P7.8 accepted, also P7.9 stated for valid tests (`FrameTests.Valid` gives smoothness); record it as a correction in your report. P7.9-P7.11, then `fast_passage_bound`, then STEP-REST.

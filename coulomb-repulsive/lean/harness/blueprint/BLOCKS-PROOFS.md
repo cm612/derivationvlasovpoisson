@@ -84,3 +84,6 @@ The paper processes ties one group at a time and allows an interval to end betwe
 - **D-tie.** Induct on `l`, not on the time: suppose `card (activePrefix b (es.take l)) ≤ budget`, and let `t` be the time of `es[l]`. All consumers apply, as stated, to `b.cut t`, `es.take l` and the time `t` (the cap holds on all of `[0,t]` by monotonicity). First the continuity argument for `mixedImpulse ≤ k H` on `[0,t]`, then `block_entry_count` gives `card ≤ (1+m₀) p + o(p)`; the next entry adds at most `m₀` labels, and `Cstar > m₀ + 2` closes the step. No `tie_jump_bound`, no factor `L^4`.
 - **D-bump.** For the truncated trace all entry times are `≤ t = (b.cut t).len`, so `encounterBump` contains no future entry, and the number of its bumps is at most `card (blockActive t) ≤ k`. The library form of `block_entry_count` is used as it is.
 - The shortcut D15 ⇐ `nominal_removable_bound` is approved.
+
+**Correction 2026-12-24 (EN8).** `entryTraceValid_of_terminal` needs `0 < b.C₀`: for `b.len = 0` and `b.C₀ < 0` there is no trigger on the empty interval, but the
+guard at time `0` reads `0 ≤ C₀ H < 0`. The frozen `construct_entries` has this hypothesis. Found by haikuC37.

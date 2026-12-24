@@ -107,4 +107,43 @@ theorem three_intervals_impossible {ℓ : ℝ} (hℓ : 0 < ℓ) {c d : ℝ} (hcd
   rcases o01 with h01 | h01 <;> rcases o02 with h02 | h02 <;> rcases o12 with h12 | h12 <;>
     linarith [hpos 0, hpos 1, hpos 2]
 
+/-- Finite box of cube indices within `C` of a point (the box argument of `cube_count`, with the box as a finset). -/
+theorem cube_ball_finset (x : Pos) (C : ℝ) (hC : 0 ≤ C) :
+    ∃ F : Finset Frame, F.card ≤ (2 * ⌈C⌉₊ + 3) ^ 3 ∧
+      ∀ k : Frame, (∃ y : Pos, cubeIndex 1 0 y = k ∧ ‖y - x‖ ≤ C) → k ∈ F := by
+  set N : ℕ := ⌈C⌉₊ with hN
+  have hCN : C ≤ (N : ℝ) := Nat.le_ceil C
+  let box : Finset Frame := Fintype.piFinset (fun i : Fin 3 =>
+    Finset.Icc (⌊x i⌋ - (N : ℤ)) (⌊x i⌋ + (N : ℤ)))
+  refine ⟨box, ?_, ?_⟩
+  · have hcard : box.card = (2 * N + 1) ^ 3 := by
+      simp only [box, Fintype.card_piFinset, Int.card_Icc, Fin.prod_univ_three]
+      have : ∀ i : Fin 3, (⌊x i⌋ + (N : ℤ) + 1 - (⌊x i⌋ - (N : ℤ))).toNat = 2 * N + 1 := by
+        intro i
+        have : ⌊x i⌋ + (N : ℤ) + 1 - (⌊x i⌋ - (N : ℤ)) = ((2 * N + 1 : ℕ) : ℤ) := by push_cast; ring
+        rw [this, Int.toNat_natCast]
+      simp only [this]
+      ring
+    rw [hcard]
+    exact Nat.pow_le_pow_left (by omega) 3
+  · rintro k ⟨y, rfl, hy⟩
+    rw [Fintype.mem_piFinset]
+    intro i
+    rw [Finset.mem_Icc]
+    have hyi : |(y - x) i| ≤ C := by
+      have := PiLp.norm_apply_le (y - x) i
+      rw [Real.norm_eq_abs] at this
+      exact this.trans hy
+    rw [PiLp.sub_apply, abs_le] at hyi
+    simp only [cubeIndex, PiLp.zero_apply, sub_zero, div_one]
+    constructor
+    · have h1 : ⌊x i - (N : ℝ)⌋ ≤ ⌊y i⌋ := Int.floor_mono (by linarith [hyi.1])
+      have h2 : ⌊x i - (N : ℝ)⌋ = ⌊x i⌋ - (N : ℤ) := by
+        rw [Int.floor_sub_natCast]
+      linarith
+    · have h1 : ⌊y i⌋ ≤ ⌊x i + (N : ℝ)⌋ := Int.floor_mono (by linarith [hyi.2])
+      have h2 : ⌊x i + (N : ℝ)⌋ = ⌊x i⌋ + (N : ℤ) := by
+        rw [Int.floor_add_natCast]
+      linarith
+
 end RepulsiveChaos

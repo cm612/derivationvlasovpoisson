@@ -82,7 +82,7 @@ theorem prefixTrace_length_le {N : ℕ} (b : PhysicalBlock N) (es : List (GroupE
 
 /-- (EN8) A valid prefix with no trigger on `[lastEntryTime es, len)` is a complete `EntryTraceValid` (the guard `‖Δv‖ ≤ C₀H` on `Icc` follows from
 `‖Δv‖ < C₀H` on `Ico` and continuity at `len`; between entries use the interval clauses of `PrefixTrace`). -/
-theorem entryTraceValid_of_terminal {N : ℕ} (b : PhysicalBlock N) (hg : b.initial ∈ goodInitial b.δ b.σ) (es : List (GroupEntry N))
+theorem entryTraceValid_of_terminal {N : ℕ} (b : PhysicalBlock N) (hg : b.initial ∈ goodInitial b.δ b.σ) (hC₀ : 0 < b.C₀) (es : List (GroupEntry N))
     (h : PrefixTrace b es)
     (hterm : ∀ u ∈ Ico (lastEntryTime es) b.len, ∀ cause, ¬ entryTriggered b (activePrefix b es) u cause) :
     EntryTraceValid b es := by

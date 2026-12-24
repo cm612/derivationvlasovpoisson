@@ -123,3 +123,24 @@
 | LONG-PROOFS GM1a, b, d | `residence_side`, `derivative_mean_bound`, `relative_bounds_at_centre` (`LongData` written out) | `Long/Group/Relative.lean` | PROVED (haikuC33), standard axioms |
 | P2 | `fast_exterior_discard`, `bad_excursion_count_le` | `Fast/Count/Exterior.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | RESTART-PROOFS RD9 | `interface_shell_valid` | `Restart/Shell/Interface.lean` | PROVED (haikuC35), standard axioms |
+| LONG-PROOFS GM5, GM6 | `at_most_two_centres_per_key`, `at_most_four_centres_per_pair` | `Long/Group/Centres.lean` | PROVED (haikuC33), standard axioms |
+| B-shell | `restart_shell_decompose` (RD10 `residual_piece_props`, RD11 assembly) | `Restart/Shell/{Residual,Assembly}.lean`, `Restart/Shells.lean` | PROVED (haikuC35), standard axioms |
+| STRESS-REST B8, B9a, B9d | `fast_endpoint_excursions`, `correctionIntegrand_split_of_mem`, `i1CoreDeriv_le` | `Stress/Rest/{FastEnds,RetainedSplit}.lean` | PROVED (dot W1), standard axioms |
+| STRESS-REST B6, B10 | `frozen_level_budget` (exact), `generic_shallow_part_le` (analytic part of B6) | `Stress/Rest/{FrozenBudget,Shallow}.lean` | PROVED (dot W1), standard axioms |
+| G7 | `group_midpoint_facts` (GM7 diameter, GM8 overlap, GM9 incidence) | `Long/Group/Centres.lean`, `Long/Pure/Cubes.lean`, `Long/Groups.lean` | PROVED (haikuC33), standard axioms |
+| RESTART-PROOFS RS, VT3, VT8a | `clip_norm_le`, `double_time_integral`, `colour_average_identity`, `signed_colour_average` | `Restart/Pure/{Clip,Calculus,Colour}.lean` | PROVED (haikuC35), standard axioms |
+| M5, P6.4 | `trim_frame_budget`, `omega_exterior_budget`, cube averaging for P6.10 | `Fast/Metric/{FrameTail,TrimAffine,TrimBudget}.lean`, `Fast/Impact/{ExteriorBudget,ShellGrid,ShellGridTime,ShellWeights}.lean` | PROVED (dot P), standard axioms |
+| STRESS-REST B9b, STRESS-CHORD F10 (parts) | direction variation; parametric chord integral along an AC path | `Stress/Rest/DirectionVariation.lean`, `Stress/Chord/CorrectionDeriv.lean` | partial (dot W1), standard axioms |
+| STRESS-CHORD F4-F7 | `pair_decomp`, `E1_E3_bound`, `E2_E4_bound`, `pair_pressure_le` | `Stress/Chord/CorrectionPointwise.lean` | PROVED (haikuC30), standard axioms |
+| P6.10 | shell sums, all dyadic shells | `Fast/Impact/Shell{Specialize,Force,Meas,Integral,Dyadic,Series,Budget,Uniform}.lean` | PROVED (dot P), standard axioms |
+| LONG-PROOFS GT2, GT4 (1-4), GT5, GT7, GT10, GT11 | `centre_step_bound`, `group_base_geometry_core`, `group_inner_contains`, `localCount_comparison`, `weighted_cs`, `inverse_depth_integral` | `Long/Group/Tent.lean` | PROVED (haikuC36), standard axioms |
+| RESTART-PROOFS task 3 (VT7, VT8, CP6, CP7 and lists, good sets, short intervals) | `signed_colour_average(_sources)`, `positive_colour_average`, `colour_lists_union`, `shortIntervals_facts`, `sampleGood_inter`, `canonical_arith`, `pairSum_remove_bound` | `Restart/Pure/{Colour,Positive,Lists,Intervals,Good,Canon,Pairs}.lean` | PROVED (haikuC35), standard axioms |
+| P6 `fast_impact_budget` | impact bound for fast passages, also with `T ≤ N^{1/2}` (`fast_impact_budget_half`) | `Fast/Impact/{RotationBudget,RotationSum,ImpactCharge,ForceSum,ImpactScalars,ImpactAssemble,ImpactHalf}.lean`, `Fast/Passages.lean` | PROOF WRITTEN (dot P); the only open input is `stress_action_bound` |
+| Restart and blocks definitions | moved verbatim upstream of the frozen theorems | `Restart/Defs.lean`, `Blocks/Defs.lean` | DONE; no statement changed |
+| STRESS-CHORD F8, F9 | `phi1_velocity_split`, `phi1_ac_deriv` | `Stress/Chord/CorrectionSplit.lean` | PROVED (haikuC30), standard axioms |
+| STRESS-CHORD F11, F12 | `phi2_ac_deriv`, `corrPhi_ac_deriv` | same file | PROVED FROM F10 (binder `hci` = statement of `ci_ac_deriv`, W1) |
+| `construct_entries` (group EN) | construction of the entry list of a growing block | `Blocks/Entries/{Basic,Prefix,Extend,Construct}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms |
+| RESTART ST0 | `field_contDiff_two`: the reference field is C² in space | `Restart/Infra/Field.lean` | PROVED (haikuC35), standard axioms |
+| **`pair_correction_bound`** (D5) | F4-F21, with F10 `ci_ac_deriv` (W1) | `Stress/Chord/{CorrectionDeriv,CorrectionAssemble}.lean`, `Stress/Correction.lean` | PROVED (haikuC30, dot W1), standard axioms |
+| P7.1-P7.8 | frame paths, velocity oscillation, affine chord slack | `Fast/Passage/{Basic,Gap,Velocity,AffineFrame}.lean` | PROVED (dot P), standard axioms |
+| LONG-PROOFS GT8 | `group_pair_comparison` | `Long/Group/Pair.lean` | PROVED (haikuC36), standard axioms |

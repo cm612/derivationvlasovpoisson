@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Restart.Shell.Base
 public import RepulsiveChaos.Restart.Shell.TinyBall
+public import RepulsiveChaos.Restart.Shell.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -19,7 +20,7 @@ theorem restart_shell_decompose (δ σ : ℝ) (χ : ℝ → ℝ) (hχ : RadialCu
           (∀ x, 4*(N:ℝ)^(-5:ℝ) < ‖x‖ → K₀ x=0) ∧
           (∀ x, ‖K₀ x‖ ≤ C*(coreRadius δ N)^(-2:ℝ)) ∧
           (∀ x, nearForce χ δ σ N x = K₀ x+∑ k, (sh k).kernel x) := by
-  sorry
+  exact restart_shell_decompose_assembly δ σ χ hχ hδ hδ' hσ hσ'
 
 /-- L2: the discarded smallest ball of the exact partition has negligible
 primitive sum, uniformly in all arrays by the co-moving visit bound A02. -/

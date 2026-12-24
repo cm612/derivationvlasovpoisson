@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Long.GroupDefs
 public import RepulsiveChaos.Long.Chains.Family
 public import RepulsiveChaos.Long.Chains.Laws
+public import RepulsiveChaos.Long.Group.Centres
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -63,7 +64,24 @@ theorem group_midpoint_facts (D Delta sigma B : ℝ)
     ∀ jScale cCell (i : Fin n),
       (((groupKeys p a H s fam).filter (fun K =>
         K.scale=jScale ∧ K.cell=cCell ∧ i ∈ groupLabels p a H s fam K)).card:ℝ) ≤ C := by
-  sorry
+  obtain ⟨Cd, hCd, N0d, hdiam⟩ := group_diameter_assembly D Delta sigma B hD hDelta hσ hσ' hB
+  obtain ⟨Co, hCo, N0o, hover⟩ := group_overlap_assembly D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨max Cd Co, lt_of_lt_of_le hCd (le_max_left _ _), max N0d N0o, ?_⟩
+  intro n p a hfix hN hsd full hfv H s rho hspeed hs hrho hNTB fam hfam
+  have hL : StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧
+      rho ∈ Icc (1/2:ℝ) 1 ∧ negativeTentBudget p a full H s rho :=
+    ⟨hsd, hfv, hspeed, hs, hrho, hNTB⟩
+  have hN1 : N0d ≤ p.N := le_trans (le_max_left _ _) hN
+  have hN2 : N0o ≤ p.N := le_trans (le_max_right _ _) hN
+  refine ⟨?_, ?_⟩
+  · intro K hK
+    obtain ⟨hne, hb⟩ := hdiam p a hfix hN1 full H s rho hL fam hfam K hK
+    intro U t labels
+    refine ⟨hne, fun i hi j hj => le_trans (hb i hi j hj) (le_max_left _ _), ?_⟩
+    intro i hi
+    exact group_incidence_assembly p a full H s rho hL fam hfam K i hi
+  · intro jScale cCell i
+    exact (hover p a hfix hN2 full H s rho hL fam hfam jScale cCell i).trans (le_max_right _ _)
 
 /-- G8: predecessor tents, common base, relative position/speed and mass bound
 III:V:nG, and small velocity variation on the interior. -/
