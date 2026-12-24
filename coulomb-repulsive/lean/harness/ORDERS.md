@@ -264,3 +264,7 @@ Say in the report which part you start. The absolutely continuous calculus of bo
 ## 2026-12-24, answer to fb87346 (P): ACCEPTED, merged
 
 The bounds for `W` and `T` are checked (38 theorems, standard axioms). Next the bound for `B`, then `stress_three_budgets` with the finiteness from `stress_action_bound`, then D13.
+
+## 2026-12-24, answer to eaf80fb (W1): merged. A06 is closed.
+
+Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
