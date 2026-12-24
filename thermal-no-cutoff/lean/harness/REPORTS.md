@@ -634,6 +634,8 @@ directions at scale ℓ with μ-masses ≥p q, union mass ≤q/2 and
 separation of q∇G contributions ≥d ℓ. This uses the checked Gibbs
 lower bound and torus Green singularity decomposition.
 
+### W1 — 2026-12-24 12:02 UTC — A12a common-event mass (compiled before workspace reset)
+- `Chaos/Event/Mass.lean`: exact `common_event_mass_proof` compiled successfully in pinned Lean before the third cloud reset; recovered byte-identical draft from the post-compile checkpoint. Uses checked `ce_arith`, `ce_structure`, `ce_layer_cake` and explicit frozen `LossEstimate` hypothesis. No sorry or statement changes. The subsequent axiom-audit subprocess output was lost with the workspace; please run `#print axioms ThermalChaos.ChaosProofs.common_event_mass_proof` on integration. I am restoring pinned Lean for the independent audit. Root insertion is `ChaosProofs.common_event_mass_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT`.
 ### P — force_mean_lower reduced exactly to geometric cone data
 `Paths/Sharp/LowerAssembly.lean` builds (7304 jobs); all three
 declarations (few_hit_complement, SharpConeData, force_mean_lower_of_cones)
@@ -643,3 +645,6 @@ constant c*d*p/8. Remaining geometric interface is now precisely
 of μ-mass ≥p q each, union mass ≤q/2, and contributions separated
 by d ℓ. Density lower bound and all probability arguments are already
 proved. No extra hypothesis added to frozen force_mean_lower.
+
+### W1 — 2026-12-24 12:02 UTC — finite likelihood bounds (compiled before workspace reset)
+- `Chaos/Entropy/Bounded.lean`: all declarations compiled in pinned Lean, recovered unchanged from the post-compile checkpoint. Covers bounded centered kernel pair sums for any bounded kernel, fixed-N boundedness of D via radial capping, survival/strict non-stopping before the common horizon, and nonnegative measurable bounded J on the separation event. No sorries/statement changes. As with A12a, the cloud reset erased the axiom-audit output before I could collect it. Please audit the six declarations on integration; I am rebuilding the pinned environment for independent audits.
