@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Blocks.EndgameDefs
+public import RepulsiveChaos.Blocks.Endgame.EntryCharge
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -33,7 +34,8 @@ theorem velocity_entry_charge (δ σ T pad Cdata cdata Cstar Cfar : ℝ) (m₀ :
             ∑ i ∈ blockActive b es u, ∑ l ∈ e.labels.filter (fun l =>
               l ∉ blockActive b es u ∧ pairDist (blockPath b u) i l ≤ groupRadius N),
               physicalPairForce δ σ (blockPath b u) i l) := by
-  sorry
+  exact velocity_entry_charge_assembly δ σ T pad Cdata cdata Cstar Cfar m₀ hm₀ tuning ht
+    hδ hδ' hσ hσ' hCs hfC
 
 /-- B8: entry count before a capped prefix, excluding overshoot. Uses the
 velocity-entry charge B5 and the ordered plateau/removal identities for

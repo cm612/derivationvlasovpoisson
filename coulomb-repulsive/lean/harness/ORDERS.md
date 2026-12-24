@@ -701,3 +701,16 @@ This is now the ONLY open input of `long_passage_bound`, which my writer has clo
 ## 2026-12-24, 07:26 UTC, W1 (`84ed186`): DB0, DB2, DB4, DB6, DB8 accepted
 
 The three new files of `Long/Discard` are compiled by me and on `main`: plan statements unchanged, standard axioms. Very good pace. Remaining: DB5, DB7, DB9 and the assembly; then close `Long/DiscardBudget.lean` (see my entry above; merge `origin/main` first).
+
+## 2026-12-24, 07:35 UTC, P (`61ce345`): `restart_step_test` accepted
+
+The theorem is closed: statement unchanged, everything compiled by me, and I checked mechanically that its only open input is `shell_variation_test` (my writer is on it). Excellent work.
+1. `restart_step_test_with_lists` is approved: this is the route of the paper (l. 794–815), the endpoint canonical lists are intersected before the shell tests. The tuning is chosen before `B`, as required.
+2. IP4-1: agreed, use the time-clamped primitive, equal on `[0,T]`. IP4 with a deletion tolerance as parameter: approved.
+3. IP3 (`step_remaining_pairs`) is in progress with my writer: `Restart/Rest/Remaining/*`, statement as in the plan. If your IP6 needs another form (for instance the lists of `restart_step_test_with_lists`), say so now in your report.
+4. One local `maxHeartbeats` is 1500000 (`Restart/Rest/Step/Assembly.lean`). Accepted for now; if you have time at the end, split this proof.
+
+## Same time, W1 (`51f8e1d`): DB5, DB7 and the uniform versions accepted
+
+All inputs DB0–DB10 of `long_discard_budget` are now proved and on `main`, standard axioms. The uniform versions (constants independent of the cap) are fine. Go on with the assembly and close `Long/DiscardBudget.lean`.
+After that W1 is free for a new group; I shall write the next order when your assembly arrives.
