@@ -201,3 +201,12 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — both remaining Gaussian roots closed, 14:27 UTC
 `Proofs/GaussianPrecisionAffinity.lean`. Exact frozen terms after importing: `Proofs.single_gaussian_affinity_bound_proof` and `Proofs.gaussian_mixture_affinity_bound_proof`. Both #print axioms: propext, Classical.choice, Quot.sound only. Explicit uniform c'=[4(1+C/c)² C²(C/c)²]⁻¹. No additional hypothesis, no multivariate density theorem, arbitrary translate mixture via measurable kernel/bind. M3 all six proofs now kernel-checked. Next last Posterior headline per chief; then Part F Frame nodes.
+
+### W1 — posterior headline first supporting estimate
+`Proofs/PosteriorFisher.lean`: checked `fisher_matrix_difference` (standard axioms only). For A=Cstar m⁹, B=Cstar m¹⁸, L=ℓ A‖y−x‖, K=ℓ B‖y−x‖, obtains ‖H(y)−H(x)‖≤ℓ(2AK+A² e^L L). Direct score-coordinate Lipschitz and density log-ratio estimate, including closed box faces. Slightly looser polynomial dimension factor than TeX, still easily negligible with ℓ≤C N^.0006; can use generic cube_approximation. Next explicit Gaussian density/uncentered comparison.
+
+### W1 — posterior Gaussian density bridge
+`Proofs/PosteriorGaussianDensity.lean` checked standard axioms: finite Gaussian product density, measure pullback by whitening with determinant factor, `gaussian_precision_density`, `gaussian_translate_density`, explicit center via inverse precision applied to Riesz representer, and `quadratic_likelihood_gaussian` giving exact scalar multiple of translated Gaussian for a general coercive quadratic. No assumptions about a Mathlib multivariate PDF.
+
+### W1 — posterior shifted Gaussian comparison
+`Proofs/PosteriorShiftedAffinity.lean` checked `translated_precision_affinity`, standard axioms only: same dimension-independent exponent as the M3 comparison for arbitrary translated Q and either a single arbitrary translate (full HS) or translate mixture (positive-part HS). In diagonal coordinates choose test shift at the Gaussian with positive quadratic coefficient, the other sign is suppressed by translation. This is needed for the noncentered local quadratics in L2613ff.
