@@ -136,3 +136,6 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 
 ### B4 — cluster_event_probability (ChaosF/Barrier/ProbCluster.lean, 2026-12-24)
 `ChaosF.BarrierProofs.cluster_event_probability` proved verbatim from the plan (P, M chosen as disjoint k-subsets; event measurable; bound ofReal((c(δℓ)³)^{2k} · ½exp(−2Nη))). Route: pb_indep_step (fibre formula with an invariant event), pb_prod_bound (induction over the 2k designated labels, ball_probability for ν(B_i) ≥ c(δℓ)³), pbES_update (exterior event ignores labels outside X), and pb_exterior_subset for the rest; the constant c is min(c_ball, c_exterior). Axioms: [propext, Classical.choice, Quot.sound]. No sorry.
+
+### W1 — P9 — two-visit mean
+`ChaosF/Level1/Proofs/TwoVisit.lean`: exact `ChaosF.Proofs.two_visit_mean_bound_proof` compiles in pinned Lean. Every qualifying separation has a dyadic shell (least power crossing); finite image of chosen indices covers the finite row with disjoint shells. Sum the uniform per-shell measure bound by the count times Ky⁶/l³, reducing to (1/4)^k with sum ≤4/3. Root term `ChaosF.Proofs.two_visit_mean_bound_proof ν t V hy hD2 hK hν₁ hpair hcount`. Random subset and the two calculus files are being checked; independently finished file pushed first.
