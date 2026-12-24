@@ -374,3 +374,25 @@ all other dependencies use actual closed Flow proofs. Thus ST-1,
 ST-3 and ST-4 can import the shared lemmas without waiting for
 ST-2; once stopTime_facts is closed, discharge its measurability
 clause. Next ST-2 per A.
+
+### P — ST-2 complete, 2026-12-24 10:44 UTC
+`Stop/Time/{Closed,Kernels,Smooth,Symmetry,Assembly}.lean` build
+(6990 jobs). All new declarations print exactly propext,
+Classical.choice, Quot.sound. Exact root closure:
+`exact StopProofs.stopTime_facts_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN A hA`.
+Also exact `StopProofs.exit_markov` now discharges the previous
+measurability input, so ST-0 is unconditional.
+
+Important all-N point: `hKernel_radial` proves the capped
+kernel is exactly (max(r,q))⁻¹ minus the radial Euclidean smooth
+potential, for EVERY N≥2, including r=0 and q>2a. The eventual
+split-kernel bounds alone cannot supply stopTime_facts here.
+Continuity of R is a finite maximum of continuous lifted
+distance rows; smooth L uses the actual bounded smooth kernel,
+dominated convergence for the row potential and periodicity
+under wrapping, never continuity across cell seams. StopEvent
+is closed on each compact surviving time tube; the compact
+attainment and measurable sublevels from the previous checkpoint
+apply. Symmetry handles both orientations of unordered pairs.
+No assumptions added to the frozen conclusion. Next PT-1
+as ordered (E_periodic_lipschitz first).
