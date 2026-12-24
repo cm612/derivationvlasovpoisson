@@ -25,3 +25,25 @@ GATE E1 READY
 
 Source base d8972f1f8bb535e895d8e534bde940ef01008cee; Part D D1 checkpoint 434fe464616c5bbb06785d76f361bd74099cbc37. Current report is in enclosing E1 commit.
 PLAN.md inventories all claims and dependency groups; AUDIT-TEX.md checks each argument, including proof of needed entropy tensorisation/resampling, actual Green construction/PSD, stopped law and Gaussian cancellation. DECISIONS.md proposes exact geometry, density, lifetime and entropy conventions. STATEMENT_ISSUE: rem:fixed must handle coincident prescribed positions (recommend explicit distinct hypothesis for this intermediate remark, or +infty potential giving zero negative exponential). No headline counterexample found. All proof nodes OPEN; no Lean files or axiom checks at this phase. Recommend approval of conventions and priority K1,F1/F2,P4,K3,A5. Await D1 decision in main ORDERS.md; do not begin D2 or E2 without approval.
+
+### P — Flow FA, FB, 2026-12-24
+All FA1–FA5 and FB1–FB3 proved in
+`ThermalChaos/Infra/Flow/{Local,Lifetime}.lean`, namespace
+`ThermalChaos.FlowProofs`. Neither imports the open Flow.lean.
+FA2 follows directly from the TorusGreenSpec (or the fallback zero
+function in the absence of a spec), and the smooth Euclidean norm
+off zero; it does not depend on an open Green theorem.
+FA3 proves full smoothness including the trap force.
+FA4 uses a uniform positive local step on each compact collision-free
+set (adapted from checked Part C's autonomous-noise-free Picard
+argument), which will also give FC5. FA5 uses the compact union of
+the two actual trajectory images and Gronwall.
+FB proves canonical value/trajectory and the sSup equivalence even
+for nondistinct initial states (needed by the frozen library statement).
+`fa_assembled` and `fb_assembled` are the exact conclusions of
+`local_particle_flow` and `lifetime_facts` respectively; the chief
+can close them with the corresponding one-line calls.
+Build: `lake build ThermalChaos.Infra.Flow.Lifetime` succeeded
+(6504 jobs). All 22 declarations, including the shared lifted
+definitions and helper/assembly lemmas, pass #print axioms,
+only [propext, Classical.choice, Quot.sound]. Next FC.
