@@ -213,3 +213,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — posterior tail
 `Proofs/PosteriorGaussianTail.lean` checked. From lower precision c, Gaussian center in cube trimmed r>0: full cube mass ≥1−ℓ/(c r²), via coordinate Chebyshev and union bound. With c=N c₀ and r=b/2 this is O(ℓ N^(-.04)).
+
+### W1 — posterior joint derivative measurability
+`Proofs/PosteriorJointDerivatives.lean` compiled: coordinate difference quotients along in-box lines with measurable endpoint chosen away from current coordinate. Joint score and Hessian measurable on cube × observation, including all faces. This enables measurable good-point selection via countable dense witnesses or continuous norm maxima.
