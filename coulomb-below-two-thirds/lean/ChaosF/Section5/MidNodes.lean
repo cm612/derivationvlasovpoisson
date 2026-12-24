@@ -1,0 +1,301 @@
+module
+
+public import ChaosF.Section5.MidDefs
+
+/-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
+
+Order: `visit_time`, `mid_split`, `piece_derivatives` (deterministic); `avg_sums`, `canon_lists`, `mid_transport` (the averaged sums); `visit_rows`, `future_visit_error` (`w:lemma`), `weighted_error`
+(`w:all`); `coef_lists`, `light_rows`, `ball_visits`, `linear_positive_test`, `linear_exchange` (first variation); `noncentral_shell`; `central_tests`, `backward_transfer`, `central_shell`; `piece_endpoint`,
+`mid_endpoint` (`I:end`) and then `mid_step` in `Section4/Frame.lean`.
+A test at the end `b` of a step is an event for the product law at `b`: for the array `y` it is transported from `a`.
+Lists: `C, m` are chosen before `C', m'` (the allowance of the sublists), then `c, N₀`.
+-/
+
+@[expose] public section
+
+namespace ChaosF
+
+open MeasureTheory Set Classical
+open scoped ENNReal
+
+namespace S5
+
+/-! ## Deterministic preliminaries -/
+
+/-- **`I:visit`** (L4227-4238). -/
+theorem visit_time (T pad Cf cf A : ℝ) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ r : ℝ, 0 < r → r ≤ 2 * scTau N → ∀ z z' : Phase,
+      ∫ u in (0 : ℝ)..scTau N, (if ‖(E.φ (t + u) t z).1 - (E.φ (t + u) t z').1‖ ≤ A * r then min 1 (r + ‖(E.φ (t + u) t z).2 - (E.φ (t + u) t z').2‖) else 0) ≤ C * r := by
+  sorry
+
+/-- **Decomposition into pieces** (L4318-4330): `O(L²)` pieces, up to the ball at `N^{-5}`. -/
+theorem mid_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+    ∃ (Bs' : ℕ → ℝ) (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
+      ∃ (n : ℕ) (Qs : Fin n → Piece), (n : ℝ) ≤ C * logScale N ^ 2 ∧ (∀ l, (Qs l).Ok N Bs') ∧ ∀ t ∈ Icc 0 T, ∀ z z' : Phase,
+        |primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t z z' - ∑ l, (Qs l).P E N t z z'| ≤ (N : ℝ) ^ (-3 : ℝ) := by
+  sorry
+
+/-- **`I:der`** (L4333-4361): derivatives of a piece up to order three, on scaled increments at most `2ℓ`; size, mean and centring. -/
+theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+    ∃ A C : ℝ, 1 ≤ A ∧ 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,
+      Measurable (Function.uncurry (Q.P E N t)) ∧ (∀ z z', Q.P E N t z z' = Q.P E N t z' z) ∧ (∀ z, ∫ z', Q.P E N t z z' ∂(markLaw E.f t) = 0) ∧
+      ∀ z z' : Phase, ContDiff ℝ 3 (Q.F E N t z z') ∧
+        (∀ n ≤ 3, ∀ s : Phase × Phase, ‖s‖ ≤ 2 * Q.ell → ‖iteratedFDeriv ℝ n (Q.F E N t z z') s‖ ≤ C * (Q.U N * (Q.ell ^ n)⁻¹ * Q.I E N A t z z')) := by
+  sorry
+
+/-- Size and mean of the visit weight (L4346-4348), for each `A`. -/
+theorem visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,
+      Measurable (Function.uncurry (Q.I E N A t)) ∧ ∀ z, (∀ z', 0 ≤ Q.I E N A t z z' ∧ Q.I E N A t z z' ≤ C) ∧ ∫ z', Q.I E N A t z z' ∂(markLaw E.f t) ≤ C * (Q.m N / N) := by
+  sorry
+
+/-! ## The averaged sums at a fixed time -/
+
+/-- **`I:avgsum`** (L4240-4257), with the stronger bound `≪ p τ` for the sum of `P_t` (L4289-4291). -/
+theorem avg_sums (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
+        |pairSum Finset.univ (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
+        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+  sorry
+
+/-- **The rows of the averaged kernels** (L4259-4284): absolute rows of the part below `R₁` towards a list `Dᶜ`, signed rows of the part above `R₁` on any list missing `O_L(p_+)` labels. -/
+theorem canon_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
+        ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+          ∀ prim ∈ ({fun K => primitiveP E.f E.φ K N (scTau N) t, fun K z z' => scTau N * primitiveB E.f E.φ K N (scTau N) t z z'} : Set ((Pos → Pos) → Phase → Phase → ℝ)),
+            (∀ i, ∑ j ∈ Dᶜ.erase i, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N)) ∧
+            (∀ i j, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ C * (charge N / scRho N)) ∧
+            ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → ∀ i,
+              |∑ j ∈ S'.erase i, prim (fun x => midK χ Kt N x - radialForce χ (midK χ Kt N) (R1 N) x) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N) := by
+  sorry
+
+/-- **The canonical lists** (L4284-4306): the choice of `S_t` depends on the configuration at `t` only. -/
+theorem canon_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N), ∀ t ∈ Icc 0 T,
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
+          let P := primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t
+          let B := primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t
+          (((canon t Z)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N) ∧ |pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
+          (∀ S' ⊆ canon t Z, (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' P Z - pairSum (canon t Z) P Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
+          ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → |pairSum S' B Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+  sorry
+
+/-- **The transport identity on a step** (L4218-4224): along the reference array from the start of the step. -/
+theorem mid_transport (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ I : Step N, I.InTime T →
+      ∀ (Z : ℝ → Config N) (S : Finset (Fin N)),
+        I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
+          pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false) +
+          ∫ u in I.a..I.b, pairSum S (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) := by
+  sorry
+
+/-! ## The step error on pairs with a future visit -/
+
+/-- **`I:gram`** (L4362-4377 of the shells): the visit rows and the Gram rows of `|G|` and of the weight on a list. -/
+theorem visit_rows (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ w ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+        (∀ i, ∑ j ∈ Dᶜ.erase i, Q.I E N A t (w i) (w j) ≤ C * logScale N ^ m * (1 + Q.m N)) ∧
+        (∀ i ∈ Dᶜ, ∑ j ∈ Dᶜ, N * ∫ z, ‖Q.G E N t (w i) z‖ * ‖Q.G E N t (w j) z‖ ∂(markLaw E.f t) ≤ C * logScale N ^ m * (charge N / scRho N ^ 2 * scTau N ^ 3 + scTau N ^ 4)) ∧
+        ∀ i ∈ Dᶜ, ∑ j ∈ Dᶜ, N * ∫ z, Q.I E N A t (w i) z * Q.I E N A t (w j) z ∂(markLaw E.f t) ≤ C * logScale N ^ m * (Q.m N + Q.m N ^ 2) := by
+  sorry
+
+/-- `B_* = q/d³`, `a₁ = h + a₀ + h B_*(h + d_s)`, `A_* = 1 + N h² a₁` on inner steps. -/
+noncomputable def bStar (N : ℕ) : ℝ := charge N / scd N ^ 3
+noncomputable def aStar (N : ℕ) : ℝ := 1 + N * scH N ^ 2 * (scH N + a0 (scd N) N + scH N * bStar N * (scH N + scds N))
+
+/-- **Lemma `w:lemma`** (L4366-4515): `w:gain`. -/
+theorem future_visit_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → Q.m N ≤ 1 → Q.r ≤ scH N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
+          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤
+            C * logScale N ^ m * (scH N * (CPlus (E.ε N) (scH N) (scd N) N + aStar N) * Q.m N + aStar N * Q.r +
+              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) := by
+  sorry
+
+/-- **`w:all`** (L4517-4531). -/
+theorem weighted_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
+          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.U N / Q.ell * Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-! ## The first variation with truncated impulses: tests for the product law at `b` -/
+
+/-- **Large impulses and clipped coefficients** (L4619-4650, `central:large`; L4785-4832, `I:coeff`) on a list `Dᶜ`: speeds, degrees with all sources, individual cap, square sums; rows and squares of
+`c_i^I` for a prescribed class `I = J` of sources and a truncation `g`. -/
+theorem coef_lists (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G,
+        let A := coefA I E back M w
+        ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+          (∀ i ∈ Dᶜ, ‖(w i).2‖ ≤ logScale N ^ 2) ∧
+          (∀ i ∈ Dᶜ, ((Finset.univ.filter fun k => tStar N < ‖A i k‖ ∨ tStar N < ‖A k i‖).card : ℝ) ≤ C * logScale N ^ m) ∧
+          (∀ i ∈ Dᶜ, ∀ k, ‖A i k‖ ≤ Real.sqrt (scH N / likelihoodScale N)) ∧
+          (∀ i ∈ Dᶜ, ∀ k, tStar N < ‖A i k‖ → ‖(w i).1 - (w k).1‖ ≤ C * logScale N ^ m * scH N) ∧
+          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
+  sorry
+
+/-- **`I:coeff`** for a prescribed class `J` of sources (L4766-4832). -/
+theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ J : Finset (Fin N), ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G,
+        ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+          ∀ ell ∈ Ioc (0 : ℝ) 1, ∀ g : Phase → Phase × ℝ, IsClip ell (tStar N) g → let ci := fun i => ∑ k ∈ J.erase i, g (coefA I E back M w i k)
+            (∀ i ∈ Dᶜ, ‖ci i‖ ≤ C * logScale N ^ m * min (ell + tStar N + eStar N) (Real.sqrt (scH N / likelihoodScale N) + tStar N + eStar N)) ∧
+            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
+  sorry
+
+/-- **`central:light`** (L4652-4766): the full rows of the small impulses, outside `O_L(p)` balls of radius `O_L(h)`, are controlled by `O_L(1)` families of balls with few members. -/
+theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let Λ := C * logScale N ^ m
+        ∃ D : Finset (Fin N), (D.card : ℝ) ≤ Λ * likelihoodScale N ∧
+        ∃ Cs₀ : Finset Pos, (Cs₀ : Set Pos) ⊆ posGrid N ∧ (Cs₀.card : ℝ) ≤ Λ * likelihoodScale N ∧
+        ∃ (n : ℕ) (y Bv : Fin n → ℝ) (Cs : Fin n → Finset Pos), (n : ℝ) ≤ Λ ∧
+          (∀ l, y l ∈ Icc (scH N) 1 ∧ (∃ k : ℕ, y l = 2⁻¹ ^ k) ∧ aTh N ≤ Bv l ∧ Bv l ≤ Λ * bStar' N ∧ (Cs l : Set Pos) ⊆ posGrid N ∧
+            ((Cs l).card : ℝ) ≤ Λ * (likelihoodScale N / (N * y l * Bv l ^ 2) + likelihoodScale N / (N * y l ^ 2 * Bv l))) ∧
+          ∀ i ∈ Dᶜ, ¬ InBalls (Λ * scH N) Cs₀ (w i).1 →
+            ‖∑ k ∈ (Finset.univ.erase i).filter (fun k => ‖coefA I E back M w i k‖ ≤ tStar N), coefA I E back M w i k‖ ≤
+              Λ * (tStar N + ∑ l, if InBalls (Λ * y l) (Cs l) (w i).1 then scH N * Bv l else 0) := by
+  sorry
+
+/-- **Visits from prescribed balls** (L4744-4766, and the unions in `central:cubes`): for all families of at most `C' L^{m'} p` grid balls of radius `y` simultaneously, the visit weight from (or to) the
+marks in the balls, without and with the edges of the other mark. -/
+theorem ball_visits (Bs : ℕ → ℝ) (T pad Cf cf a A CM C' : ℝ) (m' : ℕ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → Q.r ≤ rc N → ∀ y ∈ Icc (scH N) (logScale N ^ m'),
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let Λ := C * logScale N ^ m
+          ∃ D : Finset (Fin N), (D.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ Cs : Finset Pos, (Cs : Set Pos) ⊆ posGrid N → (Cs.card : ℝ) ≤ C' * logScale N ^ m' * likelihoodScale N →
+            ((Finset.univ.filter fun i => InBalls y Cs (w i).1).card : ℝ) ≤ Λ * (likelihoodScale N + N * (Cs.card * y ^ 3)) ∧
+            (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, if InBalls y Cs (w i).1 then Q.I E N A I.b (w i) (w j) else 0) ≤ Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N) ∧
+            (Q.Central N → ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if InBalls y Cs (w i).1 ∨ InBalls y Cs (w j).1 then
+                Q.I E N A I.b (w i) (w j) * ∑ k ∈ (edges (coefA I E back M w) (Q.tc N) i).erase j, edgeD (coefA I E back M w) Q.ell i k else 0) ≤
+              Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N * (charge N * scH N / Q.ell ^ 2))) := by
+  sorry
+
+/-- **`central:linear` and `central:positive`** (L4834-4926), on lists missing `O_L(p)` labels; and the repeated-source sum `central:diag` on the list. -/
+theorem linear_positive_test (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → ∀ g : Phase → Phase × ℝ, IsClip Q.ell (tStar N) g →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let ci := coefC g (coefA I E back M w)
+          ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+            (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N * Q.I E N A I.b (w i) (w j) * F0 (‖ci i‖ / Q.ell) ≤
+              C * logScale N ^ m * (scH N * scTau N ^ 3 * Q.r / Q.ar N ^ 2) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
+            (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N / Q.ell * Q.I E N A I.b (w i) (w j) * min Q.ell ‖coefA I E back M w i j‖ ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
+            ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * likelihoodScale N →
+              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **Extension to `O_L(p_+)` omissions** (L4928-4972). -/
+theorem linear_exchange (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → ∀ g : Phase → Phase × ℝ, IsClip Q.ell (tStar N) g →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let ci := coefC g (coefA I E back M w)
+          ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+            ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
+              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-! ## The non-central shells -/
+
+/-- **The non-central shells** (L4974-5005), a deterministic lemma: Taylor's formula at `y` on pairs with small increments, the positive bounds at both ends on the others.  `ey, ez` are the errors of the first
+variation at the two ends. -/
+theorem noncentral_shell (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 1 ≤ A) (CD : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,
+      (∀ z z' : Phase, ContDiff ℝ 3 (Q.F E N t z z') ∧ ∀ n ≤ 3, ∀ s : Phase × Phase, ‖s‖ ≤ 2 * Q.ell →
+        ‖iteratedFDeriv ℝ n (Q.F E N t z z') s‖ ≤ CD * (Q.U N * (Q.ell ^ n)⁻¹ * Q.I E N A t z z')) →
+      ∀ (y z : Config N) (e : Fin N → Phase) (ay az : Fin N → Fin N → Phase) (ey ez : Fin N → ℝ) (S : Finset (Fin N)) (δ : ℝ),
+        (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) →
+        (∀ i ∈ S, ‖e i‖ ≤ CD * (‖∑ k ∈ Finset.univ.erase i, az i k‖ + ez i)) →
+        (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
+        NoncentralTests Q E A t y ay S δ →
+        (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N * Q.I E N A t (z i) (z j) * F0 (‖coefC (clipN Q.ell (tStar N)) az i‖ / Q.ell) ≤ δ) →
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * δ := by
+  sorry
+
+/-! ## The central shells -/
+
+/-- **`central:row`, `central:rare`** (L5021-5110): the coincidences of edges on a list. -/
+theorem central_edges (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → Q.Central N →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let a' := coefA I E back M w
+          ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+            (∀ i ∈ Dᶜ, ((edges a' (Q.tc N) i).card : ℝ) ≤ C * logScale N ^ m) ∧
+            (∑ i ∈ Dᶜ, rowD a' Q.ell (Q.tc N) i ≤ C * logScale N ^ m * (scH N / Q.ell ^ 2 + likelihoodScale N)) ∧
+            ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N * Q.I E N A I.b (w i) (w j) * (rowD a' Q.ell (Q.tc N) i * (Q.kap N + rowZ a' Q.ell (Q.tc N) j) + rowB a' Q.ell (Q.tc N) i) ≤
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **`central:cubes`** (L5112-5178) and the pairs meeting the exceptional set (L5238-5250), on a list. -/
+theorem central_cubes (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → Q.Central N →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let a' := coefA I E back M w
+          ∃ D 𝒜 : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+            (∑ i ∈ Dᶜ \ 𝒜, ∑ j ∈ (Dᶜ \ 𝒜).erase i, Q.U N * Q.I E N A I.b (w i) (w j) * (F1 (rowU a' Q.ell (Q.tc N) i) +
+              rowD a' Q.ell (Q.tc N) i * (min 1 (rowU a' Q.ell (Q.tc N) i) + min 1 (rowU a' Q.ell (Q.tc N) j))) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
+            ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if i ∈ 𝒜 ∨ j ∈ 𝒜 then Q.U N * Q.I E N A I.b (w i) (w j) * (1 + rowZ a' Q.ell (Q.tc N) i + rowZ a' Q.ell (Q.tc N) j +
+              (‖coefC (clipPhi χ Q.ell) a' i‖ + ‖coefC (clipPhi χ Q.ell) a' j‖) / Q.ell) else 0) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **`central:theta`, `central:defect`** (L5180-5236), on lists missing `O_L(p_+)` labels. -/
+theorem central_defect (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∀ M : Phase → Phase → Phase, IsRecv CM M → ∀ Q : Piece, Q.Ok N Bs → Q.Central N →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let a' := coefA I E back M w
+          ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
+            |∑ i ∈ S, ∑ j ∈ S.erase i, Q.P E N I.b (w i) (w j) * coefC (theta χ Q.ell) a' i| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) ∧
+            |∑ i ∈ S, ∑ j ∈ S.erase i, ∑ k ∈ edges a' (Q.tc N) i, trap χ Q.ell (Q.F E N I.b (w i) (w j)) (a' i k) 0| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **Backward impulses as forward ones** (L4583-4590, L5010-5019): `S_h^{-1} DΦ S_h` is bounded and the forward displacement is, up to `C h³|e|²` and the backward error, the sum of the transformed backward impulses. -/
+theorem backward_transfer (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → IsRecv C (recvBack I E) ∧
+      ∀ Z : ℝ → Config N, (∀ i, fin I E Z true i = fin I E Z false i + bracket I.h (I.dev E Z false I.b i)) ∧
+        ∀ i, ‖I.dev E Z false I.b i - ∑ k ∈ Finset.univ.erase i, coefA I E true (recvBack I E) (fin I E Z true) i k‖ ≤ C * (I.err E Z true i + I.h ^ 3 * ‖I.dev E Z false I.b i‖ ^ 2) ∧
+          ‖I.dev E Z false I.b i‖ ≤ C * ‖I.dev E Z true I.a i‖ := by
+  sorry
+
+/-- **The central shells** (L5252-5331), a deterministic lemma: the combination of the two ends of the displacement. -/
+theorem central_shell (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 1 ≤ A) (CD : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → Q.Central N → ∀ t ∈ Icc 0 T,
+      (∀ z z' : Phase, ContDiff ℝ 3 (Q.F E N t z z') ∧ ∀ n ≤ 3, ∀ s : Phase × Phase, ‖s‖ ≤ 2 * Q.ell →
+        ‖iteratedFDeriv ℝ n (Q.F E N t z z') s‖ ≤ CD * (Q.U N * (Q.ell ^ n)⁻¹ * Q.I E N A t z z')) →
+      ∀ (y z : Config N) (e : Fin N → Phase) (ay az : Fin N → Fin N → Phase) (ey ez : Fin N → ℝ) (S 𝒜y 𝒜z : Finset (Fin N)) (Λ δ : ℝ), 1 ≤ Λ →
+        (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i) →
+        (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
+        CentralTests χ Q E A t y ay 𝒜y S Λ δ → CentralTests χ Q E A t z az 𝒜z S Λ δ →
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * Λ ^ m * δ := by
+  sorry
+
+/-! ## The endpoint estimate -/
+
+/-- The endpoint estimate for one piece: assembly of `noncentral_shell`, `central_shell` and the tests at both ends. -/
+theorem piece_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
+          ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
+            |pairSum S' (Q.P E N I.b) (Z I.b) - pairSum S' (Q.P E N I.b) (fin I E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **`I:end`** (L4308-4316): the sum over the pieces, and the ball at `N^{-5}`. -/
+theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
+        Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+          ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
+            |pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+end S5
+
+end ChaosF

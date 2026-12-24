@@ -129,7 +129,7 @@ theorem ratio_bound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
         I.Prices E back (Cl * logScale N ^ ml) S (Z (I.from' back)) → ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) →
-        ∀ a₁ : ℝ, I.h ^ 2 * a₁ ≤ (logScale N ^ 10)⁻¹ * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) →
+        ∀ a₁ : ℝ, I.h ^ 2 * a₁ ≤ powScale (-30) N * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) →
           (∀ l ∈ ({i, j} : Finset (Fin N)), ∀ t ∈ Icc I.a I.b, ‖∫ u in (I.from' back)..t, (t - u) • (∑ k ∈ Finset.univ.erase l, charge N • outForce χ E.ζ (E.ε N) I.d ((Z u l).1 - (Z u k).1) -
             ChaosF.E E.f u (I.ref E Z back u l).1)‖ ≤ I.h ^ 2 * a₁) →
           let z := Z (I.from' back) i

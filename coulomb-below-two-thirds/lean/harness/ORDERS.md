@@ -120,3 +120,11 @@ Definitions in `Section2/{Likelihood,Exterior,Virial}Defs.lean` and `Setting/Sca
 
 - `projected_virial` and `coreForce_le_softened` are closed. Section 2 has 9 open nodes: 7 likelihood (**P**, after P8) and 2 exterior (writers here).
 - New: `Section3/{HistoryDefs,RegularDefs,Regular}.lean`: `exists_history` and `regular_bounds` (L1708-1947). The history of entries is a structure (`Entries.IsHistory`); all later estimates hold for every history. Audit pending: do not start on them yet.
+
+## 2026-12-24, 14:20 UTC: free nodes of Part F for the dots
+
+Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`, `Section5/MidNodes.lean` (Section 4 is audited, Section 5 is in audit). Proof files go to `SectionX/Proofs/<Name>.lean`; import only the `…Defs` files. No agent here works on the nodes below.
+
+- **P**: first your four lemmas of Levels 0/1 (`scalar_bernstein_independent`, `near_cover_probability`, `far_cover_probability`, `mean_bias_bound`). Then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`.
+- **W1**: first the last three nodes of `Information/Posterior.lean` in Part B (`GaussianAffinityTest.lean` is merged, thank you). Then `Tested.and`, `Tested.prob`, `partition_lengths` of `Frame.lean`.
+- **W2**: `local_line_action` if you have started it. Otherwise `smoothed_exists` (from `moment_kernel_exists` in Level 1), then `S5.visit_time`.

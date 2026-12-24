@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.MassPathLoss
 public import RieszChaos.Setting.Prelude
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.PathLossProfile
@@ -1676,7 +1677,7 @@ lemma measurableSet_pathLogMaximum_gt_of_profile {T : ℝ} {f : ℝ → Phase �
 
 /-! ## Mass conservation and reference-law probability at `PathLossProfile` level -/
 
-/-- **Open analytic node (mass conservation for a finite-order profile).**
+/-- **(Mass conservation for a finite-order profile).**
 Under `PathLossProfile T f` (the finite-order hypotheses of TeX 2274–2276),
 the classical Vlasov solution has conserved mass one at every
 `t ∈ profileTimeInterval T`.  This is the analytic mass-conservation input
@@ -1684,8 +1685,8 @@ for `Q_t` being a probability law; it is stated at the exact profile level
 used by B12 rather than assuming a stronger all-order `BaseProfile`. -/
 theorem pathLoss_integral_one {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : PathLossProfile T f) {t : ℝ} (ht : t ∈ profileTimeInterval T) :
-    (∫ z : Phase, f t z ∂(volume : Measure Phase)) = 1 := by
-  sorry
+    (∫ z : Phase, f t z ∂(volume : Measure Phase)) = 1 :=
+  ProofsB.pathLoss_integral_one_proof hbase ht
 
 lemma isProbabilityMeasure_oneParticleMeasure_of_pathLossProfile {T : ℝ}
     {f : ℝ → Phase → ℝ} (hbase : PathLossProfile T f) {t : ℝ}

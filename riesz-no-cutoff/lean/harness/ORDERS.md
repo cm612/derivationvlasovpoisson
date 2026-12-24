@@ -528,3 +528,8 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - `exists_countableCentredBasis_zero` is closed with your term. Your file imported the file which it proves; I moved `FlatProfile` and its two proved lemmas to `Variants/ZeroDensityDefs.lean` and changed your import. **Rule**: a proof file imports the definitions, never the statement file. If the definitions are not separate, say so in REPORTS and import only what precedes them.
 - Full build: 18643 jobs, 65 open nodes.
 - Next, in this order: corrections 1 to 4 of B19 (13:50), `eq:U` (Hilbert-Schmidt property of `U - 1`), `exists_backwardTest_terminal`, VariantPower. The remaining nodes of `ZeroDensity.lean` come after these.
+
+## 2026-12-24, 14:21 UTC: B19 correction 3 accepted; path-loss mass closed (Team B)
+
+- Correction 3 (`SoftBounds`, `T` chosen before the profiles) is reviewed and accepted: `exists_softBounds_of_profiles` shows that nothing is lost. `pathLoss_integral_one` is closed. Full build: 18653 jobs, 64 open nodes.
+- Go on with corrections 1, 2 and 4 of B19, and `exists_backwardTest_terminal` in the C¹ route of your report. A shorter path for the C¹ step: differentiate the Dyson series term by term (each term is a composition of the transport by the smooth flow and the zero-order kernel action, whose derivative falls on the kernel after integration by parts in y). Then `eq:U`.
