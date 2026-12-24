@@ -620,3 +620,16 @@ Both empirical root theorems have sorryAx only through existing headline
 the still-open transfer_estimate; l2_bound is standard axioms after merge).
 No new sorries or modified frozen statements. The remaining P proof is
 force_mean_lower, cone lower-bound and iid single-hit estimate.
+
+### P — sharp lower bound: local density and iid single-hit checked
+`Paths/Sharp/{LocalDensity,SingleHit}.lean` builds (6980 jobs);
+all six new declarations print standard axioms. Uniform Gibbs
+density lower bound on every fixed ball, with explicit normalisation
+comparison; transfer to lower measure of measurable subsets.
+`separated_mass_lower` and `iid_single_hit_lower` prove the
+residual-independent two-set lower bound and sum of the disjoint
+exactly-one-hit events, including the exact complement power.
+Remaining geometric step: choose two tiny balls about opposite
+directions at scale ℓ with μ-masses ≥p q, union mass ≤q/2 and
+separation of q∇G contributions ≥d ℓ. This uses the checked Gibbs
+lower bound and torus Green singularity decomposition.
