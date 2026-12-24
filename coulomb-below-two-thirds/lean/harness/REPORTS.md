@@ -156,3 +156,6 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 
 ### W1 — P9 — line occupation; P9 complete
 `ChaosF/Level1/Proofs/LineOccupation.lean`: exact `ChaosF.Proofs.line_occupation_integral_proof` checked for every real inner product space. Orthogonal projection gives ‖w‖|s−p|≤‖a+sw‖; integrate the majorant with explicit signed reciprocal antiderivatives on either side of p, each ≤ε/‖w‖. Handles reversed endpoints by empty Icc. Frozen root `ChaosF.Proofs.line_occupation_integral_proof ε hε a w hw lo hi`. #print axioms on all four P9 proofs (RandomSubset, TwoVisit, ConvexityDefect, LineOccupation) returns exactly [propext, Classical.choice, Quot.sound]. All assigned P9 files checked/pushed; next M3 as ordered.
+
+### W1 — Part B M3 — Gaussian quadratic MGF
+`riesz-no-cutoff/lean/RieszChaos/Proofs/GaussianMGF.lean`: `RieszChaos.Proofs.gaussian_quadratic_mgf_bound_proof` compiled. Uses Mathlib's actual normal density and Gaussian integral, giving exp(−b)/sqrt(1−2b). Scalar logarithmic estimate from the derivative 2b(1−4b)/(1−2b) of 2b²+b+½log(1−2b), monotone on [0,1/4] and antitone on [−1/4,0]. Frozen `RieszChaos/Loss/PathLoss.lean` root term `RieszChaos.Proofs.gaussian_quadratic_mgf_bound_proof b hb`. No new assumptions.

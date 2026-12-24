@@ -75,6 +75,8 @@ This is NOT D's block theorem. New adaptive occupation/sparse action, three grou
 | F-G27 | 2874–3082 gg:partners | displaced recipients, median separation, large/small f+g-v, extra deterministic-start likelihood test, localized impulse, sampled slab lists and refined two-time count | G26,G10,G12,G15,L3 | NEW 1900 |
 | F-G28 | 3083–3146 groups:conclusion | encounter-entry bumps, all ordinary roots counted o(k)+O_a(p); forest excludes exceptional slower additions; bootstrap stop in k/Y | G13,G14,G17,G23,G26,G27 | NEW 750 |
 
+**Lean (2026-12-24):** F-G1 = `Section3/Scales.lean` (proved) + `params_admissible`; F-G2–G5 = `Sparse.lean` (`local_line_action`, `sparse_part`); F-G6–G9 = `Groups.lean` (`meet_probability`, `groups_tests`); F-G10 = `visit_probability`, `visit_counts`; F-G11 = `group_visit_mean`; F-G12 = `list_counts`; F-G13 = `forest_rate`, `forest_counts` (`Sampling.lean`).  F-G14–G28 not yet stated.
+
 Critical paths within §3: G2→G3→G4→G5, independent of G6→G7→G8→G9→G14. G10→G11→G12/13 independent once group edge tests. Full stress §10–12→G16→G17→G18–22, and independently G23→G24→G25; combine G26→G27→G28. No circularity allowed: G15's exterior estimate uses guards and capped prefixes, not G28. For stress input use occupation of complement of the FIXED final set. G27 uses fixed-start tests under likelihood, not launch independence after selection.
 
 ## Section 4 — contacts and step comparison (L3147–4170)
