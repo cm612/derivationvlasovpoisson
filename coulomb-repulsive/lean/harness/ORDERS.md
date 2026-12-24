@@ -378,3 +378,4 @@ All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dep
 ## 2026-12-24, W1: B8, B9d, B9a accepted
 
 The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ c.frames`, and your `correctionIntegrand_split_of_mem` is the statement. Continue with B9b, B9c, B10, B11 and the assembly.
+- The same defect was in B5 `correctionIntegrand_ftc`; `hb : b ∈ c.frames` is added there as well.

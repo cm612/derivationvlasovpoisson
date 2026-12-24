@@ -390,7 +390,7 @@ and `ciDeriv` is integrable on `[0, H s]`.  Hence for `0 ≤ x ≤ y ≤ H s`: `
 RISK (AC of the composite, 130). -/
 theorem correctionIntegrand_ftc (p : StressParams) (a : StressPaths n) (ha : StressData p a) {H s : ℝ}
     (hH : speedScale p H) (hs : s ∈ Icc 0 p.T) (P : CoordinateProj d) (c : FrameTests d) (hc : c.Valid) (b : Frame)
-    (i j : Fin n) (hij : i ≠ j) :
+    (hb : b ∈ c.frames) (i j : Fin n) (hij : i ≠ j) :
     IntegrableOn (fun τ => ciDeriv p a P H τ (c.test b) b i j) (Icc 0 (H * s)) ∧
       ∀ x y, 0 ≤ x → x ≤ y → y ≤ H * s →
         correctionIntegrand a P H y c b i j - correctionIntegrand a P H x c b i j =

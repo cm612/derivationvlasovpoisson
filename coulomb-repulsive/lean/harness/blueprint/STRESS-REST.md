@@ -93,3 +93,4 @@ Estimated total about 5000 Lean lines, of which Part B 1500, Part D 2000 (the `G
 ## Correction 2026-12-24 (dot W1): B9a `correctionIntegrand_split`
 
 The hypothesis `b ∈ c.frames` is added: `c.Valid` says nothing about `c.test b` for other `b`, and then an integral along the chord may diverge (counterexample of W1: `d = 1`, `φ(t,x) = x + t/x`). All uses are sums over `c.frames`. Library name: `correctionIntegrand_split_of_mem`.
+The same hypothesis is added to B5 `correctionIntegrand_ftc` (chief).
