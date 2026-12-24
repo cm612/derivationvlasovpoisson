@@ -79,3 +79,6 @@ from Part C, ODE/Continuation.lean.
 Once green_bounds and geometry_facts are checked, the three
 conditional interfaces and finite_lifetime_close close directly.
 No use of Infra/Flow.lean or sorryAx. Next FD as ordered.
+## 2026-12-24, 09:39 UTC, W1: GB6–GB7 and K1 Green wrappers proved
+
+`gb_spec_unique`, `gb_spec_neg`, `gb_torusGreen_exists_unique`, `gb_torusGreen_facts`, `gb_torusGreen_poisson_off` all compile and #print axioms each gives precisely propext, Classical.choice, Quot.sound (also rechecked GB5 after factoring explicit witness). Uniqueness extends difference smoothly across lattice, uses ΔH as test and centered-cell positivity, then periodic harmonic constancy. Reflection uses the reflected Ioc fundamental cell. Chief can close the three identically stated root declarations in Infra/Green.lean by the corresponding qualified `ThermalChaos.GreenProofs.gb_...` lemmas, importing Infra/Torus/Green.lean. No root statement file edited. Next GC1–GC4.
