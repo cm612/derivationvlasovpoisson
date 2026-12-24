@@ -563,3 +563,14 @@ Import `ChaosF.Section5.Proofs.VisitWeightMain` in MidNodes; exact term for the 
   exact hp
 ```
 Ordinary `lake build ChaosF.Section5.Proofs.VisitWeightMain` succeeded (8070 jobs). All ten declarations, plus exact frozen root with verbatim Piece definitions in /tmp/VisitWeightRoot.lean, pass standard-only transitive axiom checks. S7.cur_projection and S5.visit_time both accepted on main in d8032f49. Next S5.piece_derivatives.
+
+### P — S5.piece_derivatives: structural facts and sharp n=0 bound checked (2026-12-24)
+
+New narrow proof modules `PieceCentring.lean`, `PieceShift.lean`, `PieceKernelMass.lean`, `PiecePointwise.lean`, `PieceValue.lean`:
+* `piece_lag_integrand_cont`, `piece_centred_bounded`, `piece_lag_centring`, `piece_centring_proof`: exact measurable symmetric centred primitive on an arbitrary lag, by actual transport and Fubini.
+* `piece_shift_bound`: shifted position variation ≤5r, velocity variation ≤3ell, via checked co-moving `vp_compare_char` (no absolute velocity bounds).
+* `piece_forceMean_bound`: shell projection O(B r³) using actual mark-law marginal density.
+* `piece_pair_shift`, `piece_raw_pointwise`, `piece_centred_pointwise`: sharp displaced score bound with original ball of radius 12r and ell+min(1,r+relative velocity); exact projection cost.
+* `piece_value_bound`, `piece_value_parameters`: integrates the bound at actual scales, hence full n=0 inequality, including both marks shifted and baseline τr².
+
+All eleven declarations checked with pinned Lean and standard-only transitive axiom checks. Independently checked the exact frozen Piece definitions and the statement with the three structural facts and n=0 conclusion (not the higher-order conclusions), `ChaosF.S5.piece_derivatives_base` in /tmp/PieceBaseAudit.lean, standard axioms only. The chief can use these proofs when assembling the frozen theorem. This is a partial checkpoint: the remaining interfaces are C³ dependence and scaled first, second and third spatial/velocity derivatives of the reference flow plus differentiated centring/lag integration and chain/product η-weights. Existing Part A `flow_contDiff_two` and Part D `reference_flow_C11` stop at C² / C^{1,1}; no new assumptions or placeholders added. Next working on the higher-order flow/chain interface. S5.visit_weight accepted on main 9940f729.
