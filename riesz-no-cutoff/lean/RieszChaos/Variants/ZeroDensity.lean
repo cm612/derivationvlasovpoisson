@@ -3,6 +3,8 @@ module
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
+public import RieszChaos.Variants.ZeroDensityDefs
+public import RieszChaos.ProofsB.ZeroBasis
 
 /-!
 # Product estimates for densities with zeros (`cor:zero`)
@@ -28,55 +30,13 @@ open scoped Topology InnerProductSpace
 
 namespace RieszChaos
 
-/-! ## Nonnegative profiles satisfying `eq:flat` -/
-
-/-- A nonnegative classical Vlasov solution, uniformly Schwartz on
-`[0,T+1]`, with initial mass one and the flatness estimate `eq:flat`:
-every positive-order initial phase derivative is bounded by a constant times
-`f_in^{1-λ}`, for every `0 < λ < 1`. -/
-structure FlatProfile (α T : ℝ) (f : ℝ → Phase → ℝ) : Prop where
-  hT : 0 < T
-  nonnegative : ∀ t ∈ profileTimeInterval T, ∀ z : Phase, 0 ≤ f t z
-  classical : IsClassicalVlasovOnInterval α T f
-  schwartz : UniformSchwartz T f
-  initial_mass_one : (∫ z : Phase, f 0 z ∂(volume : Measure Phase)) = 1
-  flat : ∀ n : ℕ, 0 < n → ∀ ell : ℝ, ell ∈ Set.Ioo 0 1 →
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ z : Phase,
-      ‖iteratedFDeriv ℝ n (f 0) z‖ ≤ C * f 0 z ^ (1 - ell)
+/-! ## Flat profiles: existence of the data (the definition is in `ZeroDensityDefs.lean`) -/
 
 /-- **Non-vacuity node (flat profiles).**  Gaussian data and the smooth
 compactly supported example of TeX 2058–2061 satisfy `FlatProfile`. -/
 theorem exists_flatProfile (α : ℝ) (hα1 : 1 < α) (hα2 : α ≤ 2) :
     ∃ (T : ℝ) (f : ℝ → Phase → ℝ), 0 < T ∧ FlatProfile α T f := by
   sorry
-
-/-- A flat profile gives a probability measure at time zero. -/
-theorem FlatProfile.isProbabilityMeasure_vlasovMeasure_zero {α T : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : FlatProfile α T f) :
-    IsProbabilityMeasure (vlasovMeasure f 0) := by
-  constructor
-  rw [vlasovMeasure, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
-  have h0 : (0 : ℝ) ∈ profileTimeInterval T := by
-    exact ⟨le_rfl, by linarith [hf.hT]⟩
-  have hint : Integrable (f 0) (volume : Measure Phase) := hf.classical.integrable 0 h0
-  have hnn : 0 ≤ᵐ[volume] f 0 := by
-    filter_upwards with z
-    exact hf.nonnegative 0 h0 z
-  rw [← ofReal_integral_eq_lintegral_ofReal hint hnn, hf.initial_mass_one]
-  simp
-
-/-- The initial product law of a flat profile is a probability measure. -/
-theorem isProbabilityMeasure_initialProductLaw_of_flat {α T : ℝ}
-    {f : ℝ → Phase → ℝ} (hf : FlatProfile α T f) (N : ℕ) :
-    IsProbabilityMeasure (initialProductLaw (f 0) N) := by
-  apply isProbabilityMeasure_initialProductLaw
-  apply isProbabilityMeasure_oneParticleMeasure
-  · have h0 : (0 : ℝ) ∈ profileTimeInterval T := by
-      exact ⟨le_rfl, by linarith [hf.hT]⟩
-    exact hf.classical.integrable 0 h0
-  · intro z
-    exact hf.nonnegative 0 (by exact ⟨le_rfl, by linarith [hf.hT]⟩) z
-  · exact hf.initial_mass_one
 
 /-- **Open existence node (flat linearised data).** For
 `1 < α ≤ maxSubcriticalAlpha`, the zero-density approximation argument gives
@@ -88,7 +48,7 @@ theorem exists_linearisedData_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hf : FlatProfile α T f) : Nonempty (LinearisedData α T f) := by
   sorry
 
-/-- **Open existence node (flat centred basis).**  A flat initial density is
+/-- **(Flat centred basis).**  A flat initial density is
 continuous and has mass one, hence is positive on an open set; its centred
 `L²` space has a countable orthonormal basis. -/
 theorem exists_countableCentredBasis_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
@@ -96,8 +56,8 @@ theorem exists_countableCentredBasis_zero {α T : ℝ} {f : ℝ → Phase → �
     letI : IsFiniteMeasure (vlasovMeasure f 0) := by
       let _ := hf.isProbabilityMeasure_vlasovMeasure_zero
       infer_instance
-    Nonempty (CountableCentredBasis (vlasovMeasure f 0)) := by
-  sorry
+    Nonempty (CountableCentredBasis (vlasovMeasure f 0)) :=
+  ProofsB.exists_countableCentredBasis_zero_closed hf
 
 /-! ## `eq:TV` and mutual contiguity -/
 

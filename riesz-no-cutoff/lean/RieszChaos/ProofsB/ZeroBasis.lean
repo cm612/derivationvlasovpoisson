@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Variants.ZeroDensity
+public import RieszChaos.Variants.ZeroDensityDefs
 public import RieszChaos.Main.Covariance
 
 /-!
