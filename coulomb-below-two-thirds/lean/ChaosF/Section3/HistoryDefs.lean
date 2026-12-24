@@ -118,9 +118,10 @@ structure IsHistory : Prop where
 noncomputable def Y (t : ℝ) : ℝ :=
   ∫ u in (0 : ℝ)..t, ∑ i ∈ H.cur D u, ∑ j ∈ Finset.univ.filter (fun j => j ∉ H.cur D u ∧ D.r u i j ≤ D.bj j), D.F u i j
 
-/-- `E_𝓑(t)` with the membership at the time of integration, and `E_𝓤(t)`, `𝓤 = 𝓑(t)`. -/
+/-- `E_𝓑(t)` with the membership at the time of integration, and `E_𝓤(t)`; the final set `𝓤` is `before n` with `H.Current D n t` (several groups may enter at the
+time `t`). -/
 noncomputable def extB (t : ℝ) : ℝ := ∫ u in (0 : ℝ)..t, ∑ i ∈ H.cur D u, ∑ j ∈ Finset.univ.filter (fun j => j ∉ H.cur D u), D.F u i j
-noncomputable def extU (t : ℝ) : ℝ := ∫ u in (0 : ℝ)..t, ∑ i ∈ H.cur D t, ∑ j ∈ Finset.univ.filter (fun j => j ∉ H.cur D t), D.F u i j
+noncomputable def extU (n : ℕ) (t : ℝ) : ℝ := ∫ u in (0 : ℝ)..t, ∑ i ∈ H.before D n, ∑ j ∈ Finset.univ.filter (fun j => j ∉ H.before D n), D.F u i j
 
 end Entries
 

@@ -129,6 +129,11 @@ structure RefTests {N : ℕ} (φ : ℝ → ℝ → Phase → Phase) (t₀ β k :
     U ≤ (N : ℝ) ^ 5 → ∀ u₁ ∈ Icc 0 (3 * sc eH N), ∀ u₂ ∈ Icc u₁ (3 * sc eH N), u₂ - u₁ ≤ sc eh0 N / U → ∀ z : Phase, ‖z.1‖ + ‖z.2‖ ≤ (N : ℝ) ^ 7 →
       ((tubeCount φ t₀ Z (live O fun j => cls φ t₀ Z m₀ O j = κ ∧ ¬ AddMedium φ t₀ Z m₀ O j) (Icc u₁ u₂)
         (10000 * tubeWidth N (sc (ebHat κ) N) U) U z).card : ℝ) ≤ C * logScale N
+  /-- The same test for the primary labels with `(h₀,b)` replaced by `(h₀ P^{-α}, b P^{α/2})` (L1494-1501), for the levels `α` and `α = 2 c_*`. -/
+  tracks_alpha : ∀ α : ℝ, (IsLevel N α ∨ α = 2 * cStar) → ∀ e ∈ ({eWr, eW, eUm, eU} : Set ℝ), ∀ l : ℕ, let U := 2 ^ l * sc e N
+    U ≤ (N : ℝ) ^ 5 → ∀ u₁ ∈ Icc 0 (3 * sc eH N), ∀ u₂ ∈ Icc u₁ (3 * sc eH N), u₂ - u₁ ≤ sc (eh0 - α * eP) N / U → ∀ z : Phase, ‖z.1‖ + ‖z.2‖ ≤ (N : ℝ) ^ 7 →
+      ((tubeCount φ t₀ Z (live O fun j => cls φ t₀ Z m₀ O j = .primary) (Icc u₁ u₂)
+        (10000 * min (sc (eh0 - α * eP) N) (sc (eb + α / 2 * eP) N / min (U ^ (3 / 2 : ℝ)) 1)) U z).card : ℝ) ≤ C * logScale N
   /-- The shorter test of duration `h_s/U`, all classes. -/
   tracks_short : ∀ l : ℕ, let U := 2 ^ l * sc eUm N
     U ≤ (N : ℝ) ^ 5 → ∀ u₁ ∈ Icc 0 (3 * sc eH N), ∀ u₂ ∈ Icc u₁ (3 * sc eH N), u₂ - u₁ ≤ sc ehs N / U → ∀ z : Phase, ‖z.1‖ + ‖z.2‖ ≤ (N : ℝ) ^ 7 →

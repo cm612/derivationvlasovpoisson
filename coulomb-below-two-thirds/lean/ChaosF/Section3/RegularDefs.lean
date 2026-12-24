@@ -80,7 +80,7 @@ structure RegularBounds (f : ℝ → Phase → ℝ) (C c : ℝ) (m : ℕ) : Prop
   /-- A secondary group enters by the velocity rule only if `Y' ≳ d_s`. -/
   secondary : ∀ u ∈ Icc 0 D.tf, ∀ j, u ≤ H.entry D j → D.kind j = .secondary → sc eds N / 2 ≤ ‖(D.γ u j).2 - (D.bar u j).2‖ → sc eds N ≤ C * H.Ysec D u j
   /-- `groups:ext`. -/
-  exterior : ∀ t ∈ Icc 0 D.tf, ((H.cur D t).card : ℝ) ≤ D.k → H.extB D t + H.extU D t ≤ C * (D.k * sc eH N + H.Y D t)
+  exterior : ∀ n t, H.Current D n t → ((H.before D n).card : ℝ) ≤ D.k → H.extB D t + H.extU D n t ≤ C * (D.k * sc eH N + H.Y D t)
 
 end Entries
 
