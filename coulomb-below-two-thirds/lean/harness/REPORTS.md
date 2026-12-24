@@ -827,3 +827,14 @@ W1: CoarseRowMean.lean proves coarse_row_mean_bounds: N times the normalized B/C
 W1: CoarseTreeOmit.lean proves coarseTree_omit via group_omit_proof with singleton batches. Deleting fewer than r(m+1) labels hits every injective connected witness of size m+1, with complementary probability ≤ (e N^(m+1)(m+1)^m rho^m)^r. Kernel checked, standard axioms.
 
 W1: CoarseTreeCut.lean proves coarseTree_cut: an omission hitting every connected ordered (m+1)-tuple leaves all residual components of size ≤m. Uses existing tree enumeration and works for any symmetric encounter relation. Kernel checked, standard axioms.
+### P — S5.canon_rows COMPLETE (2026-12-24)
+
+Six more checked modules: `CanonLargeFamily.lean` proves exact nested-cutoff simplification and the large-distance family with effective radii at least R₁/8; `CanonSignedRows.lean` obtains conditional signed full-row Bernstein via a unit-vector scalar embedding and the sharp shell moments; `CanonRowUnion.lean` proves confidence union and the exact arbitrary-subset row bound; `CanonLargeRows.lean` combines the logarithmic shell count, full-row tests and arbitrary deletion budget; `CanonWeightedPrimitive.lean` proves both primitive identities and simultaneous small-distance omission; `CanonRows.lean` proves `canon_rows_proof` with the original quantifier ordering (C,m before C',m'), c=1000η, original pair cap, all receiving centres, and arbitrary retained lists on the large part. Uses only actual checked Part D concentration and transport.
+
+Pinned direct Lean builds passed and all thirteen new declarations (including the exact root analogue) checked in /tmp/CanonRowsAudit.lean, only propext, Classical.choice, Quot.sound. No sorryAx. Import `ChaosF.Section5.Proofs.CanonRows` and close the frozen root with the following one-line term; canonR is definitionally R1.
+```lean
+  ChaosF.Proofs.canon_rows_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: canon_lists.
+
+W1: CoarseEncounter.lean proves coarseEncounter_of_visit, coarseEncounter_meas, coarseEncounter_prob, with the occupation Markov estimate 16 K M (r^3+τ r²(U+Cfτ)). This avoids measurability issues of the existential hitting event and contains every visit between launch velocities capped at U. All three kernel checked, standard axioms.
