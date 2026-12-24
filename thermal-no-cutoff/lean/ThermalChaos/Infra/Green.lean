@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Torus.BoundsAssembly
 public import ThermalChaos.Setting.GeometryProofs
 public import ThermalChaos.Infra.Torus.Green
 public import ThermalChaos.Infra.GreenDefs
@@ -60,8 +61,8 @@ theorem green_bounds (g : Geometry) (hg : ValidGeometry g) :
         ∀ x : Position g, Integrable (fun y => green g (x.val-y.val)) (mu g ρ) ∧
           Integrable (fun y => (green g (x.val-y.val))^2) (mu g ρ) ∧
           (∫ y, |green g (x.val-y.val)| ∂mu g ρ) ≤ B ∧
-          (∫ y, (green g (x.val-y.val))^2 ∂mu g ρ) ≤ B) := by
-  sorry
+          (∫ y, (green g (x.val-y.val))^2 ∂mu g ρ) ≤ B) :=
+  GreenProofs.green_bounds_proof g hg
 
 /-- K2: radial probability bump and Newton's spherical-mean calculation. -/
 theorem mollifier_facts (a : ℝ) (ha : 0 < a) :

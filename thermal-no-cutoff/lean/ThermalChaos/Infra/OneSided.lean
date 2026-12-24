@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.OneSided.EntropyProxy
 public import ThermalChaos.Infra.OneSided.Entropy
 public import ThermalChaos.Infra.OneSided.Proxy
 public import ThermalChaos.Infra.OneSided.Expectation
@@ -83,8 +84,8 @@ theorem entropy_proxy {α : Type u} [MeasurableSpace α]
     (hF : ∀ X, 0 ≤ F X ∧ F X ≤ M) (s : ℝ) (hs : 0 < s) :
     entropyFunctional (Measure.pi fun _ : Fin n => ν) (fun X => Real.exp (s*F X)) ≤
       s^2 * (∫ X, Real.exp (s*F X)*replacementProxy ν F X
-        ∂(Measure.pi fun _ : Fin n => ν)) := by
-  sorry
+        ∂(Measure.pi fun _ : Fin n => ν)) :=
+  OneSidedProofs.entropy_proxy_proof ν n F hFm M hF s hs
 
 /-- P4: Herbst-type bound from a bounded self-bounding replacement proxy.
 The constants are explicit; no entropy inequality assumed. -/

@@ -1,4 +1,7 @@
 module
+public import ThermalChaos.Setting.Equilibrium.Norm
+public import ThermalChaos.Setting.Equilibrium.Gaussian
+public import ThermalChaos.Setting.Equilibrium.TorusCase
 public import ThermalChaos.Setting.EquilibriumDefs
 public import ThermalChaos.Setting.Geometry
 
@@ -9,8 +12,8 @@ open scoped ENNReal
 
 /-- S2/S4: probability from the density normalization, without equilibrium. -/
 theorem mu_probability (g : Geometry) (C : ℝ) (ρ : Position g → ℝ)
-    (hρ : probabilityDensity g C ρ) : IsProbabilityMeasure (mu g ρ) := by
-  sorry
+    (hρ : probabilityDensity g C ρ) : IsProbabilityMeasure (mu g ρ) :=
+  EquilibriumProofs.mu_probability_proof g C ρ hρ
 
 /-- S2: finite positive normalizer follows from mass/boundedness and confinement
 or the compact cell; it is not an added Gibbs hypothesis. -/
@@ -18,8 +21,8 @@ theorem thermalNorm_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (β C : ℝ) (hβ : 0 < β) (hC : 0 < C) (ρ : Position g → ℝ)
     (hρ : probabilityDensity g C ρ) :
     Integrable (fun x : Position g => thermalShape g s β ρ x.val) (positionMeasure g) ∧
-      0 < thermalNorm g s β ρ := by
-  sorry
+      0 < thermalNorm g s β ρ :=
+  EquilibriumProofs.thermalNorm_facts_proof g hg s β C hβ hC ρ hρ
 
 /-- S2: finite uniform potential and gradient for bounded density, independent of sign. -/
 theorem potential_bounds (g : Geometry) (hg : ValidGeometry g) (C : ℝ) (hC : 0 < C) :
@@ -58,8 +61,8 @@ theorem referenceFlow_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
 
 /-- S3: uniform equilibrium on the actual torus, any β and either sign. -/
 theorem torus_equilibrium (s : Sign) (β : ℝ) (hβ : 0 < β) :
-    Equilibrium .torus s β 1 (fun _ => 1) := by
-  sorry
+    Equilibrium .torus s β 1 (fun _ => 1) :=
+  EquilibriumProofs.torus_equilibrium_proof s β hβ
 
 /-- S3: small-β example in the harmonic trap, not a standing existence assumption. -/
 theorem trap_equilibrium_example (s : Sign) :
