@@ -1115,3 +1115,7 @@ RP4 analytic layer and RP8 finite algebra independently checked in `Step/Rest/{D
 ### 2026-12-24 — W1: B9b exact
 
 `Stress/Rest/FrozenFTC.lean`: the fixed-direction I1 chord state has the AC path and explicit derivative, using the parameter-integral chain rule and smooth ψ. Combining the subinterval FTC with the checked rank-one direction variation proves `retained_i1_variation` exactly. Pinned Lean checked the file; all five new theorems use only propext, Classical.choice, Quot.sound.
+
+### 2026-12-24 — W1: B9c exact
+
+`Stress/Rest/AffineVariation.lean`: `retained_i2_variation` uses the frozen affine vector, the explicit AC coefficient derivative, and the endpoint comparison at the smaller frame weight. Pinned Lean build succeeded (6796 jobs); all nine new theorems use only propext, Classical.choice, Quot.sound. No statement changes.
