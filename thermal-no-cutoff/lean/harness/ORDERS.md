@@ -26,3 +26,13 @@ All statements were compared with the paper and all modules compile. No false or
 
 To observe in the later gates: the constants of `attraction`, `paths`, `repulsive_entropy` are uniform in `ρ`, so no later lemma may use a property of `ρ` beyond the bound `C_ρ` (for example a modulus of continuity of `∇²ρ`). In `paths` the `N0` of the proof must not depend on the final `C`.
 The torus Green function: W2's construction is complete and merged in Part C (`VPFPChaos/Infra/Torus/*`, `exists_torus_interaction`); `torusGreen_exists_unique` (existence part), `torusGreen_facts` and `torusGreen_poisson_off` should be obtained by copying these files, with their provenance. Gate E2b (the remaining statements) comes after D2c and F1.
+
+## 2026-12-24, Gate E2b: APPROVED
+
+All 23 modules (P6, R1-R2, A1-A14, T1-T10) compile and were compared line by line with L405-886, L118-126 and L180-284 of `Coulomb-attractive.tex`. Three changes were made during the review: hypotheses `0 < a < 1/16` and `probabilityDensity g Cρ ρ` in `stopTime_facts`; one threshold `κ₀` in
+`long_time_entropy` and `long_time_mass`; the unconditional `long_time_attraction` for `rem:time`. The implications from these lemmas to `attraction`, `repulsive_entropy`, `paths` and `long_time_attraction` are proved in `Final/Assembly.lean`. Differences from the paper: `harness/blueprint/E2B.md`.
+
+1. All statements of Part E are now frozen: 109 open (3 headlines, proved from the lemmas by `Final/Assembly.lean`; 37 of Gate E2a infrastructure; 69 of Gate E2b).
+2. `empirical_paths` uses the lifted paths while `paths` uses the periodic distance. In the proof: a particle with periodic error below `1/2` on `[0,T]` has lifted error equal to it (continuity, same initial lift); the others are at most `2 C N^{2/3}` in number, and `|Φ| ≤ 1`.
+3. `N₀` does not depend on `T`, `M`: all estimates are at fixed `t` with the factor `e^{β(M+K(t))}`.
+4. Proof phase: first the plan `harness/blueprint/E-PROOFS.md` with its Lean statements (auditor), infrastructure first; writers after Part D or as slots become free.
