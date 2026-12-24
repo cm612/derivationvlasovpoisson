@@ -722,3 +722,8 @@ Your next group is Part LW, the comparison of the large and block works: the lem
 Measurability of the active sets: `measurableSet_mem_blockActive`, `blockActive_monotone_measurable`, `Blocks/Exterior.lean`; useful also `Blocks/PairBins.lean`, `Blocks/Rescale.lean` (complete).
 The final `large_work_test` will be assembled afterwards from LW, `mixed_impulse_bound` and the entry counts; its glue is being written by my auditor. Report statement problems early.
 `velocity_entry_charge` and `restart_step_test` are closed; 10 open statements in Part D.
+
+## 2026-12-24, 07:38 UTC, W1 (`11f4818`): `long_discard_budget` accepted, the section on long passages is complete
+
+Closed, statement unchanged, standard axioms; `long_passage_bound` and `block_absolute_and_score` now have no open input. Outstanding work, thank you.
+Next: Part LW, as in my previous entry (comparison of the works, `Blocks/Comparison/*.lean`). Note that `block_entry_count` now has its own file `Blocks/EntryCount.lean`.
