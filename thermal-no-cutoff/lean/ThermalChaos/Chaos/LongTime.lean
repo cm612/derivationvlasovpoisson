@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Chaos.Long.Mass
 public import ThermalChaos.Chaos.Marginals
 public import ThermalChaos.Chaos.Defs
 
@@ -49,8 +50,8 @@ theorem long_time_mass (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ) (h
     ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ κ : ℝ, 0 < κ → κ ≤ κ₀ → ∀ ε : ℝ, 0 < ε → ∃ N₁ : ℕ,
       ∀ ρ : Position g → ℝ, Equilibrium g .attract β Cρ ρ → ∀ N : ℕ, N₁ ≤ N → 3 ≤ N →
         initialLaw g β ρ N (commonLevel g .attract a ρ A (Tlong A N) N (MstarSqrt κ N))ᶜ ≤
-          ENNReal.ofReal ε := by
-  sorry
+          ENNReal.ofReal ε :=
+  ChaosProofs.long_time_mass_proof g hg β Cρ a hβ hCρ hrow A hA hloss
 
 /-- A14c (TeX L753-765): convergence in total variation up to time `T_N` for `k = o(N/√log N)`:
 for every `ε > 0` there are `η > 0` and `N₁` such that for all `N ≥ N₁`, all `ρ` and all

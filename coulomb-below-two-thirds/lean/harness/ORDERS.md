@@ -39,3 +39,13 @@ F1 is complete as far as the inventory goes. The generalisations G1-G6 of Part D
 ## 2026-12-24: F1 complete
 
 Inventory, scale table and the review of all class (iii) items are finished (`ISOLATED.md`): no step fails; items labelled [read] there are read but not recomputed and must be written out before they are stated in Lean. `Coulomb-739-check.py` and the TeX files stay frozen. The statements of Part F start after the generalisations G1, G4-G6 of Part D.
+
+## 2026-12-24, 11:57 UTC, proofs of Levels 0 and 1 are OPEN; assignment for the dots
+
+The library `ChaosF` contains the setting, the headline statements and Levels 0 and 1 (32 open lemmas, frozen, independent of Parts B–E). The packages, with Mathlib names and sizes, are at the end of `F-LEVEL01-AUDIT.md`; the informal proofs are in `ISOLATED-PROOFS.md`, `F-LEVEL1.md` and in the docstrings.
+**Condition: Part E first.** Begin here only when all the Part E statements assigned to you are closed, or while you wait for one which is not yours.
+- **P**: P1 (`disjoint_witness_tail`, `row_sum_tail`, `colour_decoupling`, `catalogue_family_tail`), then P3 (`generalized_vandermonde_pos`, `moment_matrix_det_pos`), then P6.
+- **W1**: P2 (`induced_matching_colouring`, `median_separation`, `ref_position_difference`, `shell_sum_geometric`, `tree_mean_bound`), then P4, then P5.
+- **W2** (if active): P8, then P9.
+- P7 and P10: writers here.
+Rules: as in Part E. Same branches (`dot/p`, `dot/w1`, `dot/w2`). Proof files in `ChaosF/Level0/Proofs/<Name>.lean` or `ChaosF/Level1/Proofs/<Name>.lean`, namespace `ChaosF.Proofs`; close the frozen statement yourself by the exact term plus the import; report in `harness/REPORTS.md` of this part. If a frozen statement is false: counterexample and proposal in REPORTS.md, do not change it.
