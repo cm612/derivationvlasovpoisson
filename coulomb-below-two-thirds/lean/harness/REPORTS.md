@@ -451,3 +451,14 @@ In `Section9/LongNodes.lean`, add imports of `ChaosF.Section9.Proofs.WitnessCoun
 ```
 
 Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; all six declarations' `#print axioms` show only `propext, Classical.choice, Quot.sound`. Independently compiled the exact P1 proof body with a narrow import set (temporary copy, no repo edits; Part A Disjoint library built with Lake, 6162 jobs). Checked the exact frozen root text with verbatim scale/SampleGood definitions and this P1 proof in a temporary audit module; both `ChaosF.S9.witness_count` and `ChaosF.Proofs.disjoint_witness_tail_proof` report only the standard three axioms. Full ordinary Part F Lake assembly remains the chief's check; no frozen root altered. Next: `S9.tube_counts`.
+
+### P — S9.tube_counts ready (2026-12-24)
+
+Three new proof-only modules:
+- `Section9/Proofs/TubeGrid.lean` (`TubeGridOk`, `tubeGrid`, `tubeGrid_card`, `tube_disc_ref`): longer-horizon reference-only grid, reusing the checked Section 3 co-moving flow stability and arbitrary-top grid parameters. The Section 3 `VisitTest.Ok` is deliberately not used since its horizon is shorter.
+- `Section9/Proofs/TubeOmit.lean` (`tube_omit`): checked batch omission `vc_abstract_counts`, cardinality bound, explicit scale comparison. Deletion cost `(2*a+2)*p`; the coefficient of the log-four count absorbed by a fifth log power for large N.
+- `Section9/Proofs/TubeCounts.lean` (`tube_xT_small`, `tube_counts_proof`): uniform one-visit estimate `vp_one_visit_test` at the longer horizon, exact product law and conversion to frozen TubeCounts. Chooses mc=5, valid for every P.C≥1 and no changes to statements.
+
+Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
+
+Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
