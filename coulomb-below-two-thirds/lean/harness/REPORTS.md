@@ -1180,3 +1180,7 @@ exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 ```
 
 Next: coef_class.
+
+### P — S5.coef_class: near/exterior and weighted triple checkpoint
+
+Seven new proof modules: CoefClassExterior, CoefNearMass, CoefNearImpulse, CoefWeightedRows, CoefTripleBudget, CoefRowSquare, CoefClassScales. Checked exterior tests sampled at the actual terminal time, uniform in the soft-core profile, and the factor-two reversal of the impulse on the same paths. The near absolute envelope is measurable, symmetric, dominated by the full envelope and has conditional mean (O(qhd)) on the nominal interval. The weighted row expansion removes at most twice the original bad count without deleting sources. The disjoint triple test handles repeated sources by the conditional second moment, distinct sources by the first-moment product. The deterministic triple incidence is bounded by three times the row-cap square. The strict scale margins and (p b_0^2le h) are checked. All 18 declarations build and pass /tmp/CoefClassHelpersAxioms.lean with standard axioms only. Next: capped near event and deterministic clipped row assembly. Frozen root remains unchanged/open.
