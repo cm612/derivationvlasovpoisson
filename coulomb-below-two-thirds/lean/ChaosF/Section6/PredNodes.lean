@@ -3,6 +3,7 @@ module
 public import ChaosF.Section6.Proofs.Fixed2
 public import ChaosF.Section6.Proofs.Fixed
 public import ChaosF.Section6.PredDefs
+public import ChaosF.Section6.Proofs.StagedSum
 
 /-! # Part F, Section 6: the nodes of the predictor lemma `new:predlemma` (L5333-5925)
 
@@ -40,7 +41,7 @@ theorem staged_sum {n : ℕ} {Ω : Fin n → Type*} [∀ e, MeasurableSpace (Ω 
     (W : ℝ) (hW : ∑ e, ∑ d ∈ Finset.univ.erase e, w e d ≤ W) (M : ℕ) (t : ℝ) (ht : 1 ≤ t) :
     Measure.pi μ {ω | (2 * M + 1) * ∑ e, m e + 10 * (Real.sqrt (t * ∑ e, sq e) + M * Real.sqrt (t * v * W) + 2 ^ M * v * t + W / 2 ^ M) < |∑ e, X {e} ω e|} ≤
       ENNReal.ofReal (2 ^ (M + 3) * Real.exp (-t)) := by
-  sorry
+  exact staged_sum_proof μ X hX hind v hv hcap m hmean sq hsq w hw hstep hprod W hW M t ht
 
 /-! ## The fixed data -/
 
