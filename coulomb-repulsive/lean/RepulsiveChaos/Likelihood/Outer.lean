@@ -1,10 +1,5 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.PairTest
-public import RepulsiveChaos.Likelihood.Outer.NearAlgebra
-public import RepulsiveChaos.Likelihood.Outer.NearForce
-public import RepulsiveChaos.Likelihood.Outer.NearScales
-public import RepulsiveChaos.Likelihood.Outer.NearConfidence
-public import RepulsiveChaos.Likelihood.Outer.NearNumerical
+public import RepulsiveChaos.Likelihood.Outer.NearProof
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -83,7 +78,7 @@ theorem middle_near_repeated_test (δ σ T pad Cdata cdata a : ℝ)
           (∑ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ ‖(Z i).1-(Z k).1‖ ≤ s2), D i k)| +
         (∑ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ s2 < ‖(Z i).1-(Z j).1‖),
           |inner ℝ (g (Z i) (Z j)) (D i j)|) ≤ likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact middle_near_repeated_test_proof δ σ T pad Cdata cdata a χ hχ hδ hδ' hσ hσ' ha
 
 /-- A07: distinct triple sum on r>s² with signed conditional centring,
 fixed colour fibres and conditional_signed_test. -/

@@ -842,3 +842,14 @@ algebra, then A06 will be closed.
 
 `Pressure/{MixCore,MixGrid,MixActual}.lean` and the unchanged statement of `stress_line_mix` in `Pressure.lean`. A shell edge has stress ≥ u F(u)/4 (including radii straddling the cutoff). Trace of the force matrix is exactly the unordered edge stress sum, and the ordered sum is twice this; multiplying by cube cardinality allows the second neighbor to repeat the first. The translated-grid mass for all three labels is ≥ R³/4 with R=8u; the anchor's velocity bin contains both slow neighbors. Full countable sums are interchanged by Tonelli, with measurable joint cube determinants, then the actual triple indicator is converted to the frozen product of counts. Constant 768 times the cube-pressure constant. No stronger hypothesis or changed statement.
 `lake build RepulsiveChaos.Stress.Pressure`: successful (6832 jobs). `lake env lean /tmp/D11Axioms.lean`: all 21 new helpers/definitions have [propext, Classical.choice, Quot.sound]; public theorem `stress_line_mix` inherits [propext, sorryAx, Classical.choice, Quot.sound] only from `determinant_integrability`. Exact names: pressure_force_shell_lower, pressure_relR_symm, pressure_scaledStress_symm, pressure_scaledN_unit, pressure_trace_force, pressure_ordered_pair_sum, pressure_triple_cube_bound, pressureRound_triple_labels, pressure_triple_pointwise, pressure_sameTriple_mass, pressure_grid_triple_integral, pressure_triple_grid_slice, pressure_triple_grid_time, pressureMixWeight, pressure_mixWeight_nonneg/cube/geom/sum/aemeasurable/integrable, pressure_mix_actual. Next D12 budgets and D13 continuation.
+
+## 2026-12-24 — dot W1: A06 closed
+
+`Outer/NearProof.lean` now assembles all five good sets, the exact
+signed-row and repeated-source deterministic bound, and the confidence
+and logarithmic absorption estimates, with gain exponent δ/8. The
+public `middle_near_repeated_test` is connected, frozen statement
+unchanged. Pinned Outer build 6882 jobs successful. Both
+`middle_near_repeated_test` and `middle_near_repeated_test_proof`
+depend exactly on [propext, Classical.choice, Quot.sound].
+Next A07, distinct triple sum on r>s².
