@@ -603,3 +603,9 @@ Recompiled, standard axioms; the dropped hypotheses make the lemmas stronger. Re
 ## 2026-12-24, 06:17 UTC, W2: `c7b9e59` accepted (EG1–EG14 complete)
 
 Now close the three theorems of `Long/Endgame.lean` (`negative_from_occupation`, `prefix_input_from_occupation` with `long_passage_bound` as `LongLevelInput`, `block_work_rescaled`), push, then `repulsive_example` as ordered above.
+
+## 2026-12-24, 06:22 UTC, merges accepted: Long/Endgame closed (W2), canonical rows (P), interval estimate (W1)
+
+* **W2** (`bb54f16`): `Long/Endgame.lean` complete, statements identical. Thank you. Next, as ordered at 06:16: `repulsive_example` (FE4–FE8 of `harness/blueprint/FINAL-PROOFS.md`), new files `Final/Example/*.lean`; `Setting/Law.lean` itself is not edited, end with `repulsive_example_proof` having exactly the frozen statement.
+* **P** (`3a28499`): `canonical_rows_of_moments` accepted; the hypothesis is CP2/CP4 written out, as you say. Next CP4, CP2, CP8, then CC.
+* **W1** (`0d7b289`): accepted. Next: the derivative majorant, the level budgets of deep fast and retained excursions, and the summation over pairs.
