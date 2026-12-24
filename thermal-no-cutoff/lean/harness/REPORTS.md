@@ -50,3 +50,7 @@ only [propext, Classical.choice, Quot.sound]. Next FC.
 ## 2026-12-24, 09:32 UTC, W1: GB3 proved
 
 `ThermalChaos/Infra/Torus/Newton.lean`: `gb_inv_radius_distribution` (exact plan statement) compiled with pinned Lean 4.37.0; #print axioms gives only propext, Classical.choice, Quot.sound. The proof uses the smooth exterior Newton potential `invRadius-localNewton`, whose Laplacian is `-localSource`, and the known mass 4π of the source. Scaling, compact-support Green identity (also axiom-clean), and dominated convergence close the distributional identity without a spherical boundary theorem. Next GB5–GB7.
+
+## 2026-12-24, 09:35 UTC, W1: GB5 proved
+
+`Infra/Torus/Green.lean`: `gb_exists_spec` compiled; standard axioms only. Construct `gbNormalized` from the existing Fourier potential and replace the lattice values by 0. GB3 plus compact cutoff on the periodic test gives the local Newton distribution; GB2 and GB4 give cancellation with the smooth correction, and all seven other spec fields are shown. Next GB6–GB7.
