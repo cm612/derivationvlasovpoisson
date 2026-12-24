@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.Target1Closed
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
@@ -45,8 +46,8 @@ subcritical statements. Spectral resolutions, where required, are separate
 nodes and are not fields of `LinearisedData`. -/
 theorem exists_linearisedData_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
-    (hf : FlatProfile α T f) : Nonempty (LinearisedData α T f) := by
-  sorry
+    (hf : FlatProfile α T f) : Nonempty (LinearisedData α T f) :=
+  ProofsB.m3_target1_closed hα1 hαmax hf
 
 /-- **(Flat centred basis).**  A flat initial density is
 continuous and has mass one, hence is positive on an open set; its centred
