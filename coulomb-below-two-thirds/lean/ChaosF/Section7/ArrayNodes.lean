@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.TwoVisit
+public import ChaosF.Section7.Proofs.OverlapVisit
 public import ChaosF.Section7.Proofs.TupleTrim
 public import ChaosF.Section7.RestartDefs
 
@@ -46,7 +48,7 @@ theorem two_sided_visit (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ (s α a b θ : ℝ), 0 ≤ α → α ≤ a → a ≤ b → b ≤ θ → θ ≤ T → θ - α ≤ 1 / C → (s = a ∨ s = b) → ∀ (w₁ w₂ : Phase) (v w y u : ℝ), 0 < v → 0 < y → v ≤ (b - a) * w → y ≤ (θ - α) * u → w ≤ 1 → u ≤ 1 →
       RepulsiveChaos.markLaw E.f s {ζ | (∃ t ∈ Icc a b, ‖(E.φ t s ζ - E.φ t s w₁).1‖ ≤ v ∧ ‖(E.φ t s ζ - E.φ t s w₁).2‖ ≤ w) ∧ ∃ t ∈ Icc α a ∪ Icc b θ, ‖(E.φ t s ζ - E.φ t s w₂).1‖ ≤ y ∧ ‖(E.φ t s ζ - E.φ t s w₂).2‖ ≤ u} ≤
         ENNReal.ofReal (C * (min y v ^ 2 * max y v * w ^ 2 * u)) := by
-  sorry
+  exact two_sided_visit_proof T pad Cf cf
 
 /-- **The overlapping past entry** (L7779-7792): both visits during the step.  The past edge spends a time `v/w` in an enlarged ball; the entry of `Θ` has no duration denominator and is integrated over its time `t'`.
 With `∫∫ min(w³, max(y,v)³/|t-t'|³) = O(h w² max(y,v))` over the two times. -/
@@ -54,7 +56,7 @@ theorem overlap_visit (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ (s a b : ℝ), 0 ≤ a → a < b → b ≤ T → b - a ≤ 1 / C → (s = a ∨ s = b) → ∀ (w₁ w₂ : Phase) (v w y : ℝ), 0 < v → 0 < y → v ≤ (b - a) * w → w ≤ 1 →
       ∫⁻ t' in Icc a b, RepulsiveChaos.markLaw E.f s {ζ | (∃ t ∈ Icc a b, ‖(E.φ t s ζ - E.φ t s w₁).1‖ ≤ v ∧ ‖(E.φ t s ζ - E.φ t s w₁).2‖ ≤ w) ∧ ‖(E.φ t' s ζ - E.φ t' s w₂).1‖ ≤ y} ≤
         ENNReal.ofReal (C * (w / v * min y v ^ 3 * ((b - a) * w ^ 2 * max y v))) := by
-  sorry
+  exact overlap_visit_proof T pad Cf cf
 
 /-- **The weighted impulse estimate** (`new:weightedA`, L6700-6800), conditional on the receivers: receivers with paths `x_r` and weights `w_r` of total mass `W₀` and mass `≤ W₀ y³ + B` in balls of radius `y ≥ r₀`; independent sources `Z_l`, `l ∈ J`.
 Proof: `E sup ≤ C L √(q h)` for each receiver (two-time estimate, dyadic partial intervals); replacement of one source changes the sum by `≤ D(z) + D(z')`, `sup D ≤ C L q h (W₀ + B/r₀²)`, `N E D² ≤ C L q h² W₀ (W₀ + B/r₀)`; Bernstein for martingales. -/
