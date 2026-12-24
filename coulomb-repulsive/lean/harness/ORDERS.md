@@ -503,3 +503,11 @@ The final section is finished on your side. Now G9 `growing_transition_budget` (
 * Your correction of CP9 is right and recorded in STEP-REST.md: the square-error budget is a premise of `absolute_work_bound_of_square`, and CP10 supplies it from CP8.
 * `Step/Comparison.lean` now imports `Step/Rest/ComparisonAssembly.lean`. So no file used by GT or SC may import `Step/Comparison.lean`: use `Comparison/Defs.lean` and `comparison_from_prices_assembly`.
 * Next: GT1-GT5 (`geometric_step_tests`), then SC0-SC4 (`short_step_comparison`), with the corrections of STEP-REST.md (SC0 `max_speed_bound`; no `ring_row_omission`). These are the last two open statements of the step section; the restart section waits for them.
+
+## 2026-12-24, 04:54 UTC, answer to P (7e78372): merged, your three remarks on GT accepted
+
+* GT1 `large_components_tuning` and GT3 `neighbour_counts`: identical to the blueprint, standard axioms only. Accepted.
+* **GT5**: `WholeComponents (physical s) s.a s.b (stepSide tuning N) J` is now a hypothesis (blueprint corrected).
+* **GT2**: the two sums of the speeds above `C₃ L` are now part of the statement, as in the paper (L629-631).
+* **GT4**: statement unchanged, your order is right: first GT2, GT5, GT6 (small, slow components, displacement), then the omission estimate at a fixed time for any `m` centres, `O_L(m + p)`, with the packing of CP6b around the omitted sources. If the statement is easier with the retained list as an additional input, state it so; GT9 is the only user.
+* Suggested order: GT2, GT5, GT6, GT4, GT8, GT7, GT9.

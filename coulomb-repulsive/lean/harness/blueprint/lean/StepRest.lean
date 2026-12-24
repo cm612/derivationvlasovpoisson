@@ -212,7 +212,11 @@ theorem endpoint_speed_tail (δ σ T pad Cdata cdata : ℝ) (tuning : StepTuning
       ∃ G : Set (Config N), SampleGood δ c C (productLaw f 0 N) G ∧ G ⊆ goodInitial δ σ ∧
         ∀ Z ∈ G, ∀ ab ∈ steps, ab.2 ≤ stopTime δ σ T B f Z →
           ((Finset.univ.filter (fun i : Fin N => C₃*logScale N < ‖(particleFlow δ σ ab.1 Z i).2‖ ∨
-              C₃*logScale N < ‖(particleFlow δ σ ab.2 Z i).2‖)).card:ℝ) ≤ C*likelihoodScale δ N := by
+              C₃*logScale N < ‖(particleFlow δ σ ab.2 Z i).2‖)).card:ℝ) ≤ C*likelihoodScale δ N ∧
+          (∑ i ∈ Finset.univ.filter (fun i : Fin N => C₃*logScale N < ‖(particleFlow δ σ ab.1 Z i).2‖),
+            ‖(particleFlow δ σ ab.1 Z i).2‖) ≤ C*likelihoodScale δ N ∧
+          (∑ i ∈ Finset.univ.filter (fun i : Fin N => C₃*logScale N < ‖(particleFlow δ σ ab.2 Z i).2‖),
+            ‖(particleFlow δ σ ab.2 Z i).2‖) ≤ C*likelihoodScale δ N := by
   sorry
 
 /-- (GT3) Row tests on the three arrays (`Y ∈ {physical s, refStep s false, refStep s true}`), pointwise in time: for all labels `i` and every dyadic radius `r = 2^k d ≤ 1`, the number of labels within `r` is `≤ C (N r³ + p)`
@@ -258,6 +262,7 @@ theorem exterior_abs_row_integral (δ σ T pad Cdata cdata : ℝ) (tuning : Step
         ∀ Z ∈ G, ∀ ab ∈ steps, ab.2 ≤ stopTime δ σ T B f Z →
           let s : PhysicalStep N := ⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩
           ∀ J : Finset (Fin N), (J.card:ℝ) ≤ logScale N*C →
+            WholeComponents (physical s) s.a s.b (stepSide tuning N) J →
             physicalExterior δ σ (physical s) (fun _ => J) s.a s.b ≤ C*(J.card:ℝ)*spacingD N := by
   sorry
 
