@@ -521,3 +521,28 @@ Pinned Lean compiled both modules with the actual ordinary imports, autoImplicit
 `Section5/Proofs/VisitTime.lean` proves `visit_tau_small` and `visit_time_proof`. Applies checked Part D `visit_curve_bound` (rather than the narrower `visit_bound_exists`) to the actual co-moving relative position/velocity and Lipschitz field acceleration. This covers the frozen range r≤2τ, not just r≤τ. The uniform constant is 1+9A. No velocity cap or restriction of r beyond the statement.
 
 Import `ChaosF.Section5.Proofs.VisitTime` in `MidNodes.lean`; replace the sorry by `ChaosF.Proofs.visit_time_proof T pad Cf cf A hA`. Pinned Lean compiled the module with actual imports and autoImplicit/relaxedAutoImplicit false. Both declarations and the exact frozen `ChaosF.S5.visit_time` in /tmp/VisitTimeAudit.lean report only propext, Classical.choice, Quot.sound. No root file modified. Next visit_weight.
+
+### P — S5.visit_weight ready (2026-12-24)
+
+Four narrow proof-only modules in `Section5/Proofs/`: `VisitWeight.lean` (measurable clamped visit integrand, its [0,2] bound and single-time position-ball mass); `VisitWeightFubini.lean` (bounded integrability and exact Fubini over a restricted interval); `VisitWeightAbstract.lean` (abstract deterministic/mean visit weight estimate); `VisitWeightMain.lean` (actual Env/mark-law and lag parameters). Used checked `visit_time_proof`, `vp_box_marg`, and exact transport. The lag's ell contribution has integral ≤ ell(v-v₀) ≤ r, while the expectation is bounded by O(τ r³) before the r⁻¹ factor. No velocity restriction and no shell regularity needed for the weight.
+
+Import `ChaosF.Section5.Proofs.VisitWeightMain` in MidNodes; exact term for the chief:
+```lean
+  obtain ⟨C,hC,N₀,h⟩ := ChaosF.Proofs.visit_weight_parameters T pad Cf cf A hA
+  refine ⟨C,hC,N₀,?_⟩
+  intro E hE hT N hN h2 Q hQ t ht
+  have hn : 0 < (N:ℝ) := by exact_mod_cast (show 0<N by omega)
+  have hr := (Real.rpow_pos_of_pos hn (-5:ℝ)).trans_le hQ.low
+  obtain ⟨hv₀,hv₀v,hv,hvτ⟩ := ChaosF.Proofs.visit_lag_params N h2 Q.v₀ Q.v hQ.lag
+  have hp := h E hE hT N hN h2 t ht Q.r Q.v₀ Q.v hr hQ.high hv₀ hv₀v hv hvτ
+  have hm : Q.m N / N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
+  have he : Q.I E N A t = fun z z' =>
+      scTau N*Q.r^2+Q.r⁻¹*∫ u in Q.v₀..Q.v,
+        if ‖(E.φ (t+u) t z).1-(E.φ (t+u) t z').1‖ ≤ A*Q.r then
+          min 1 (Q.r/Q.v)+min 1 (Q.r+‖(E.φ (t+u) t z).2-(E.φ (t+u) t z').2‖) else 0 := by
+    funext z z'
+    simp only [Piece.I,Piece.ell,hm]
+  rw [he,hm]
+  exact hp
+```
+Ordinary `lake build ChaosF.Section5.Proofs.VisitWeightMain` succeeded (8070 jobs). All ten declarations, plus exact frozen root with verbatim Piece definitions in /tmp/VisitWeightRoot.lean, pass standard-only transitive axiom checks. S7.cur_projection and S5.visit_time both accepted on main in d8032f49. Next S5.piece_derivatives.
