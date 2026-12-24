@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Metric.Defs
 public import RepulsiveChaos.Fast.Metric.Admissible
 public import RepulsiveChaos.Fast.Metric.Energy
 public import RepulsiveChaos.Fast.Metric.ACMetric
+public import RepulsiveChaos.Fast.Metric.MarkedBall
+public import RepulsiveChaos.Fast.Metric.MarkedDensity
+public import RepulsiveChaos.Fast.Metric.MarkedIntegral
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -71,7 +74,41 @@ theorem marked_metric_bound (D : ℝ) (hD : 0 < D) :
         (metricKinetic p a P H τ b (c.test b) i +
           ∑ j, markedWeight p a H τ i j*metricChord p a P H τ b (c.test b) i j)) ≤
         C*logScale p.N*stressJReal p a s := by
-  sorry
+  obtain ⟨N₁,hball⟩ := marked_ball_membership D hD
+  obtain ⟨C,hC,N₂,hcount⟩ := metricScaleCount_le D hD
+  refine ⟨2*Real.exp 3*C,by positivity,max N₁ N₂,?_⟩
+  intro n d p a hp hN ha P H s hd hH hs hJ c hc hb
+  refine ⟨fun b hmem τ hτ i => hball p a hp ((le_max_left _ _).trans hN) ha P H s hH hs b (hb b hmem) τ hτ i,?_⟩
+  have hNp : 0 < p.N := lt_of_lt_of_le (by decide : 0 < 2) ha.valid.1
+  have hN' : 0 < (p.N:ℝ) := by exact_mod_cast hNp
+  have hR : 0 < metricRadius p := by unfold metricRadius; positivity
+  have hκ : 0 < metricKappa p := by unfold metricKappa; positivity
+  have hHp : 0 < H := lt_of_lt_of_le zero_lt_one hH.choose_spec.2.1
+  have hlam : 0 ≤ p.lam := by
+    obtain ⟨_,_,_,_,_,_,_,hl,_,_,_⟩ := ha.valid
+    exact hl.le
+  let F (k : ℕ) : FrameTests d := ⟨c.frames, fun b => softmaxTest (c.test b) (frameCenter a P H b)
+    (metricRadius p) ((2:ℝ)^k*metricKappa p)⟩
+  have hF (k : ℕ) : (F k).Valid := softmax_frameTests_valid p a P H _ _ hR (by positivity) c hc
+  have hI : IntegrableOn (fun τ => 2*Real.exp 3 *
+      ∑ k ∈ Finset.range (metricScaleCount (metricRadius p) (metricKappa p)),
+        ∑ b ∈ (F k).frames, actionDensity p a P H τ b ((F k).test b)) (Icc 0 (H*s)) := by
+    apply Integrable.const_mul
+    apply integrable_finsetSum
+    intro k _
+    apply integrable_finsetSum
+    intro b hmem
+    exact ((action_facts p a ha P H s hH hs (F k) (hF k)).1 b hmem).1
+  refine le_trans (integral_mono_of_nonneg ?_ hI ?_) ?_
+  · exact Filter.Eventually.of_forall (fun τ => marked_density_nonneg p a P H τ c hc hlam)
+  · exact Filter.Eventually.of_forall (fun τ => marked_density_le p a P H τ c hc hlam hHp)
+  · refine (marked_integral_le p a ha P H s hd hH hs hJ c hc).trans ?_
+    have hh := hcount p hp ((le_max_right _ _).trans hN)
+    calc
+      _ ≤ 2*Real.exp 3 * (C*logScale p.N) * stressJReal p a s :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hh (by positivity)) ENNReal.toReal_nonneg
+      _ = _ := by ring
+
 
 /-- F6: trimming far frames costs a polynomially negligible tail, using total
 deep excursion count bound D2/V2. -/
