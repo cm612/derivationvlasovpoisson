@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section4.Proofs.PartitionLengths
+public import ChaosF.Section4.Proofs.TestedProb
 public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.StepDefs
 
@@ -28,15 +30,15 @@ theorem Tested.and {N : ℕ} (hN : 2 ≤ N) {E : Env} {a a' : ℝ} (ha : a + 1 �
 theorem Tested.prob (pad Cf cf B a : ℝ) (hB : 0 < B) (ha : B + 1 ≤ a) (mt : ℕ) :
     ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : (ℝ → Config N) → ℝ → Prop, Tested E a mt Q →
       productLaw E.f 0 N {Z₀ | ∃ te ∈ obsMesh E.T N, te ≤ General.stopTime (E.K N) E.f E.T (B * likelihoodScale N) Z₀ ∧ ¬ Q (fun t => particleFlow E.ζ E.β t Z₀) te} ≤
-        ENNReal.ofReal (Real.exp (-(a - B - 1 / 2) * likelihoodScale N)) := by
-  sorry
+        ENNReal.ofReal (Real.exp (-(a - B - 1 / 2) * likelihoodScale N)) :=
+  ChaosF.Proofs.tested_prob_proof pad Cf cf B a hB ha mt
 
 /-- The lengths of the partition. -/
 theorem partition_lengths (T : ℝ) (hT : 0 < T) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ nOuter T N ∧ 1 ≤ nInner T N ∧ 1 ≤ nAvg T N ∧
       blockLen T N ∈ Icc (scBigH N / 2) (scBigH N) ∧ outerLen T N ∈ Icc (sch1 N / 2) (sch1 N) ∧ innerLen T N ∈ Icc (scH N / 2) (scH N) ∧ avgLen T N ∈ Icc (scTau N / 2) (scTau N) ∧
-      blockLen T N = nOuter T N * outerLen T N ∧ outerLen T N = nInner T N * innerLen T N := by
-  sorry
+      blockLen T N = nOuter T N * outerLen T N ∧ outerLen T N = nInner T N * innerLen T N :=
+  ChaosF.Proofs.partition_lengths_proof T hT
 
 /-- The smooth force `\widetilde K_ρ` exists for large `N` (when `ε ≤ ρ/2`), with uniform constants. -/
 theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :

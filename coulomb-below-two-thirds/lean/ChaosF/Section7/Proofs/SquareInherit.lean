@@ -6,7 +6,6 @@ public import ChaosF.Section3.Proofs.MeetProb
 namespace ChaosF.Proofs
 open Set MeasureTheory
 open scoped ENNReal
-set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
 theorem reference_position_propagation (T pad Cf cf : ℝ) (E : Env)

@@ -200,3 +200,9 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 
 - **W1**: merged and closed. Go on with `Tested.prob`, `partition_lengths`, and the rest of your list.
 - Taken here: `group_visit_mean`, `one_list_counts`, `list_counts` (Section 3).
+
+## 2026-12-24, 15:53 UTC: five nodes closed (W1); 233 open
+
+- **W1**: `Tested.prob`, `partition_lengths`, `S6.Tested.of_family`, `S7.square_inherit`, `S4.block_count_scales` closed, axioms standard. (The file-wide `maxHeartbeats` in `SquareInherit.lean` was not needed; removed. Please never set it for a whole file.) Next, after `SmallUpTo.add` and `err_le_dvv`: `S6.Pred.Pi_add`, `S6.pair_cap` (`Section6/RestartNodes.lean`, deterministic); then the tests of Section 4 which were on the list of P: `S4.packing_row`, `S4.speed_tail`, `S4.far_row`; then `S4.free_groups`, `S4.tube_count`.
+- **W2**: your four `TwoVisit*` files are merged and build. Go on as planned.
+- **P**: if you become active again, the nodes `S4.packing_row`, `S4.speed_tail`, `S4.far_row` have gone to W1. Yours are the four lemmas of Levels 0/1, then `S9.witness_count`, `S9.tube_counts`, `S7.cur_projection`.

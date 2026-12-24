@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.BlockCountScales
 public import ChaosF.Section4.StepDefs
 
 /-! # Part F, Section 4: the nodes of the comparison on one step (L3176-4169)
@@ -81,8 +82,8 @@ noncomputable def rc' (N : ℕ) : ℝ := max (scd N) (hc' N * scw N)
 
 /-- The inequalities between the scales of the block count (L3355-3358), with a power to spare. -/
 theorem block_count_scales : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → hc' N ≤ (N : ℝ) ^ (-c) * scH N ∧ hc' N ≤ (N : ℝ) ^ (-c) * scw N ∧ N * hc' N * rc' N ^ 2 ≤ 1 ∧
-    (scW N / scw N) ^ 3 ≤ (N : ℝ) ^ (-c) * (scBigH N / hc' N) ∧ likelihoodScale N * Real.sqrt (charge N * scW N / scBigH N) ≤ (N : ℝ) ^ (-c) * scw N ^ 2 := by
-  sorry
+    (scW N / scw N) ^ 3 ≤ (N : ℝ) ^ (-c) * (scBigH N / hc' N) ∧ likelihoodScale N * Real.sqrt (charge N * scW N / scBigH N) ≤ (N : ℝ) ^ (-c) * scw N ^ 2 :=
+  ChaosF.Proofs.block_count_scales_proof
 
 /-- The affine paths with velocities in the shell `[V₀, V₁]` meet at most `M` of the contacts `(u_j, y_j)` in a time `a`. -/
 def ContactTubes {n : ℕ} (u : Fin n → ℝ) (y : Fin n → Pos) (a r M V₀ V₁ : ℝ) : Prop :=

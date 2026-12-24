@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.TestedFamily
 public import ChaosF.Section6.PredNodes
 
 /-! # Part F, Section 7: restarting the predictor (L5927-9907), the top level
@@ -28,8 +29,8 @@ noncomputable def Pred.PiC (F : Pred) {N : ℕ} (A : ℝ) (m₁ : ℕ) (s : ℝ)
 /-- Finitely many sample events, at most `N^k` of them, give one tested statement; the confidence `a + 1` absorbs their number. -/
 theorem Tested.of_family (a : ℝ) (k : ℕ) : ∃ N₀ : ℕ, ∀ (E : Env) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ (ι : Type) [Fintype ι], (Fintype.card ι : ℝ) ≤ (N : ℝ) ^ k → ∀ (s : ι → ℝ) (G : ι → Set (Config N)),
     (∀ j, s j ∈ Icc 0 E.T ∧ SampleGood (a + 1) 1 (productLaw E.f (s j) N) (G j)) → ∀ Q : (ℝ → Config N) → ℝ → Prop,
-      (∀ te ∈ obsMesh E.T N, ∀ Z : ℝ → Config N, E.Solution Z → (∀ j, s j ≤ te → Z (s j) ∈ G j) → Q Z te) → Tested E a k Q := by
-  sorry
+      (∀ te ∈ obsMesh E.T N, ∀ Z : ℝ → Config N, E.Solution Z → (∀ j, s j ≤ te → Z (s j) ∈ G j) → Q Z te) → Tested E a k Q :=
+  ChaosF.Proofs.tested_of_family_proof a k
 
 /-- Additivity in the interval of integration, and the values of the marker. -/
 theorem Pred.Pi_add (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :

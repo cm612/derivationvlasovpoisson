@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.SquareInherit
 public import ChaosF.Section7.OuterDefs
 public import ChaosF.Section4.Frame
 
@@ -26,8 +27,8 @@ theorem square_inherit (T pad Cf cf : ℝ) :
       (∀ k < n, t (k + 1) - t k ≤ l') → ∀ S : Finset (Fin N),
       (∀ k < n, ∀ back : Bool, ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc (t k) (t (k + 1)), let z := E.bar Z (if back then t (k + 1) else t k) u i
         ‖(Z u i).1 - z.1‖ ≤ l' * s i ∧ ‖(Z u i).2 - z.2‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ A * l') →
-      ∀ back : Bool, ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc (t 0) (t n), ‖(Z u i).1 - (E.bar Z (if back then t n else t 0) u i).1‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * A * (l ^ 4 / l') := by
-  sorry
+      ∀ back : Bool, ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc (t 0) (t n), ‖(Z u i).1 - (E.bar Z (if back then t n else t 0) u i).1‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * A * (l ^ 4 / l') :=
+  ChaosF.Proofs.square_inherit_proof T pad Cf cf
 
 /-- **The set `J`** (L6103-6144): from lists on the shorter steps inside `I` with the square estimates (`l' = h_in` or `h_m`), all but `Λ P_I` labels are as in `Inherited`.  Here `(sub i)` are the shorter steps, consecutive, and `S i` their lists. -/
 theorem inherited_set (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
