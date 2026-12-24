@@ -275,3 +275,19 @@ proof); once that is available, discharge it and close exactly:
  (referenceFlow_facts g hg s β Cρ hβ hCρ ρ heq).2.1`.
 Do not close via an open theorem. All remaining FE content is
 proved except this one dependency, and no frozen statement changed.
+
+### P — ED1–ED3 checkpoint, 2026-12-24 10:17 UTC
+Stopping blueprint was not yet on main when FE10 was pushed,
+so per A's 10:13 order proceeding with ED. 
+`Setting/Equilibrium/Reference.lean` builds (6918 jobs); all
+four new declarations have only propext, Classical.choice,
+Quot.sound. ED1 `ed_E_lipschitz_of` uses precisely EC potential C²
+and uniform fderiv E bound. ED2 `ed_reference_flow_of` and
+`ed_reference_exists_unique_of` give unique actual chosen flow,
+joint continuity, global Liouville and two-sided inverse from
+that Lipschitz bound. ED3 `ed_lift_invariance_of` uses the EC7
+stationarity clause and canonical density C¹ to integrate the
+derivative exactly and apply Part A density transport. This
+also supplies the only missing dependency of FE10 as soon as EC6
+is proved. ED4 canonical cell descent next, unless stopping
+blueprint becomes available in accordance with orders.
