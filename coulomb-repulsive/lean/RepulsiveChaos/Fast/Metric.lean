@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Fast.Metric.Defs
 public import RepulsiveChaos.Fast.Metric.Admissible
 public import RepulsiveChaos.Fast.Metric.Energy
+public import RepulsiveChaos.Fast.Metric.ACMetric
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -40,7 +41,22 @@ theorem convex_gap_metric (d : ℕ) (hd : 1 ≤ d) :
       ∀ ξ ∈ Metric.closedBall (0:Space d) 1, ∀ a b, 0 ≤ a → a ≤ b → b ≤ T →
         ENNReal.ofReal |gapMetric φ center ξ (Z b) R κ-gapMetric φ center ξ (Z a) R κ|^2 ≤
           ENNReal.ofReal (C*(b-a))*(∫⁻ t in Icc a b, ENNReal.ofReal (metricEnergy φ center R κ (Z t) (Z' t))) := by
-  sorry
+  obtain ⟨C,hC,hder⟩ := gapMetric_deriv_bound hd
+  refine ⟨C,hC,?_⟩
+  intro φ hφ center R κ T hκ hκR hT Z Z' hZ' hball hrepr
+  obtain ⟨hAC,_,hAE⟩ := curve_ae_differentiable hφ hT hZ' hrepr
+  have hpoint : ∀ᵐ t ∂(volume.restrict (Icc 0 T : Set ℝ)),
+      ∀ ξ ∈ Metric.closedBall (0:Space d) 1,
+        DifferentiableAt ℝ (fun u => gapMetric φ center ξ (Z u) R κ) t ∧
+        |deriv (fun u => gapMetric φ center ξ (Z u) R κ) t|^2 ≤
+          C*metricEnergy φ center R κ (Z t) (Z' t) := by
+    filter_upwards [hAE,ae_restrict_mem (μ:=volume) (measurableSet_Icc (a:=(0:ℝ)) (b:=T))] with t ht hmem
+    exact hder hφ center hκ hκR Z (Z' t) t ht.1 ht.2 (hball t hmem)
+  refine ⟨hpoint,?_⟩
+  intro ξ hξ
+  exact ac_sq_increment hC.le (gapMetric_ac hφ center hκ hT hAC hball hξ)
+    (fun t => metricEnergy φ center R κ (Z t) (Z' t)) (hpoint.mono fun t ht => (ht ξ hξ).2)
+
 
 /-- F7: marked kinetic/chord bound; D3a ensures J finite. -/
 theorem marked_metric_bound (D : ℝ) (hD : 0 < D) :

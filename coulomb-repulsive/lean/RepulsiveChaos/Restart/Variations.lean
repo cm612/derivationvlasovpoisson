@@ -105,12 +105,13 @@ theorem repeated_source_mass (δ σ T pad Cdata cdata Csh ball B : ℝ)
 /-- L6/L7: simultaneous signed first variation and positive Taylor remainder
 on each product endpoint array. Coefficients use ALL sources. Source colours
 are handled inside proof via fixed list tests (P5), not included in hypotheses.
-The size `Cdel, Kdel` of the further deletions is an input: L8 deletes whole components with the constants of C3. -/
-theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ Cdel : ℝ) (Kdel : ℕ)
+The constants `B, C, K` of the retained list do not depend on the size `Cdel, Kdel` of the further deletions: L8 intersects the lists
+of `O(log N)` shells and deletes whole components, so `Cdel, Kdel` are chosen after `C, K`; only the gain `γ` and `N₀` depend on them. -/
+theorem shell_variation_test (δ σ T pad Cdata cdata a₀ Csh ball C₁ : ℝ)
     (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (ha : 0 < a₀) (hCsh : 0 < Csh) (hball : 0 < ball) (hC₁ : 0 < C₁) (hCdel : 0 < Cdel) :
-    ∃ B C γ : ℝ, 0 < B ∧ 0 < C ∧ 0 < γ ∧ ∃ K N₀ : ℕ,
+    (ha : 0 < a₀) (hCsh : 0 < Csh) (hball : 0 < ball) (hC₁ : 0 < C₁) :
+    ∃ B C : ℝ, 0 < B ∧ 0 < C ∧ ∃ K : ℕ, ∀ (Cdel : ℝ) (Kdel : ℕ), 0 < Cdel → ∃ γ : ℝ, 0 < γ ∧ ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
     ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
     ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →

@@ -3,6 +3,7 @@ public import RepulsiveChaos.Likelihood.Outer
 public import RepulsiveChaos.Infra.Coarea
 public import RepulsiveChaos.Step.Shapes.Defs
 public import RepulsiveChaos.Step.Shapes.Final
+public import RepulsiveChaos.Step.Exterior.Assemble
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -859,7 +860,7 @@ theorem exterior_step_test (δ σ T pad Cdata cdata a c₀ : ℝ)
           charge N*‖coreForce (coreRadius δ N) σ ((Z i).1-(Z j).1) -
             radialForce χ (coreForce (coreRadius δ N) σ) (c₀*spacingD N/4)
               ((Z i).1-(Z j).1)‖) ≤ C := by
-  sorry
+  exact exterior_step_final δ σ T pad Cdata cdata a c₀ χ hχ hδ hδ' hσ hσ' ha hc₀
 
 /-- C5: choose c₀ after η, before the confidence, f and N. Cube families
 are finite and disjoint and each set contains an anchor mark. -/

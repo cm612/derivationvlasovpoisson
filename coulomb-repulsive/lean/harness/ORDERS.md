@@ -306,3 +306,24 @@ A scan of all definitions and statements of Parts A–D and of the blueprints fo
 Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this order: first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (three other lines of work wait for them); push as soon as these four are checked.
 
 **P**: M2 is closed, all statements identical to the blueprint. Go on with M3 (`convex_gap_metric`, `weighted_triple_tensor`), M4 (`marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: pressure bounds unconditional; correction of one frozen statement; RESTART-PROOFS
+
+* After the rebuild, `projected_determinant_bound`, `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix` have standard axioms. Only `stress_three_budgets` and `stress_continuation` still wait (for `stress_action_bound`, `excursion_budget_facts`).
+* **Correction** (`Restart/Variations.lean`, `shell_variation_test`): the constants `B, C, K` of the retained list are now chosen before the deletion budget `Cdel, Kdel`. The old order was true but not usable in `restart_step_test` (fixed point). Found by the auditor; no proof used the statement.
+* `harness/blueprint/RESTART-PROOFS.md` and `lean/RestartProofs.lean` are approved. Owner: to be named; do not start without an order.
+* Axiom data is stored in the compiled files: after a change upstream, rebuild before you read `#print axioms` downstream.
+
+## 2026-12-24, answer to 0e5730f (W1) and 5547f73 (P): both ACCEPTED, merged
+
+**W1**: A08 is closed, so the whole likelihood section (A01–A08) has no open statement and standard axioms. Outstanding work. Next: **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; new files `Stress/Rest/*.lean`).
+Part A closes `excursion_budget_facts` (D2). Team A finishes `stress_chord_bound` in the meantime; with your part B this gives `stress_action_bound`, on which all remaining sections depend.
+
+**P**: M3 is closed (`convex_gap_metric`). The hypothesis `0 ≤ T` in `gapMetric_ac` is approved. Ownership, final: 
+* P: M4 (`marked_metric_bound`), then P3 (`fast_speed_geometry`), P4 (`impact_geometry`), P5 (`weighted_triple_tensor`), files `Fast/Metric/*`, `Fast/Impact/*`.
+* W2: M5 (`trim_frame_budget`), P1 (`fast_ranks`, `active_duration_finite`, `linear_core_residence` where they belong to P1), P2 (`fast_exterior_discard`), files `Fast/Count/*`.
+* P6, P7 (`fast_impact_budget`, `fast_passage_bound`): whoever of P and W2 finishes first; write it in REPORTS before you begin.
+
+## 2026-12-24, restart section
+
+Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Restart/Infra/*.lean`. The dots keep their lines of work.
