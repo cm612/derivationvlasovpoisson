@@ -589,3 +589,8 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 **Direction 3: flat profiles and path loss.** `exists_linearisedData_zero` (`Variants/ZeroDensity.lean`; models: `Proofs/SchurOperator.lean`, `Proofs/PulledBackContinuity{,2}.lean`), then `exists_backwardTest_terminal` (`Loss/PathLoss.lean`; the kernel files `Proofs/KernelP*.lean` and `Proofs/RegKernel*.lean` on `main` contain the Dyson series in C¹ for smooth kernels).
 
 Rules as before: proof files import only definition files, never the statement file; give the exact closing term in REPORTS.md and I close the root; push each finished file to `team-b/main` at once. **When a direction ends, take the next node of its list without waiting for an answer**; if a statement seems false, write the counterexample in REPORTS.md and go on. Reserved here, do not take: `lemma_backward_traceLog`, `lemma_backward_error`.
+
+## 2026-12-24, 17:37 UTC: Team B 5d91cf0 merged
+
+- `ProofsB/BrownianExistence.lean` accepted (full build with 18823 jobs, standard axioms by your report). For `exists_softGaussianLimit`: `pathFirst(t) = B(2β(t))`, `pathSecond(u) = B'(2κu)`, with `β` clamped to be continuous on `[0,T]` by `continuousOn_softBeta`; the measurability into `C(I,ℝ)` is that of the composition map `g ↦ g ∘ (2β)`, which is continuous for the compact-open topology (`ContinuousMap.continuous_precomp`).
+- Go on with the three directions of the last entry; direction 1 (`ShellKernelBound`) has priority.

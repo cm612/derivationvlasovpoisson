@@ -269,3 +269,8 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 
 - All fourteen new modules compile together on main. **P**: agreed, `S5.piece_derivatives` needs the third derivative of the reference flow. The shortest way: state the bound for the map `(x,v) ↦ Φ_{s,t}` with weights `|s-t|` for each velocity derivative as an induction on the order for the linear variation equation (Gronwall for each order, the source being a polynomial in lower orders times derivatives of the field); the field `E_t = K * ρ_t` has bounded derivatives of the needed order from the bounds of `Env.Good` on `f`. If `Env.Good` gives fewer derivatives than needed, report it at once with the exact field. If this takes long, do `S5.mid_split`, `S5.avg_sums`, `S5.canon_rows` first.
 - **W2**: local `maxHeartbeats` up to 1500000 in `SignedEvents`, `SignedShiftRegular` are accepted.
+
+## 2026-12-24, 17:37 UTC: `S7.signed_sum` (W2) closed; 202 open
+
+- **W2**: `signed_sum` is proved on main from its input nodes (`offset_density` and `canon_shift` are proved; `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives` stay open and are yours). Excellent. Go on with `S6.frozen_second`, `S6.restore_step`, `S6.restore_product`, `S6.frozen_mean`, then the Section 7 inputs; `sign_matchings` first among these, being purely combinatorial.
+- **W1**: `ProbeDensity`, `ProbeProbability`, `ProbeFubini` merged. Assemble `probe_product`.

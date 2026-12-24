@@ -564,6 +564,31 @@ Import `ChaosF.Section5.Proofs.VisitWeightMain` in MidNodes; exact term for the 
 ```
 Ordinary `lake build ChaosF.Section5.Proofs.VisitWeightMain` succeeded (8070 jobs). All ten declarations, plus exact frozen root with verbatim Piece definitions in /tmp/VisitWeightRoot.lean, pass standard-only transitive axiom checks. S7.cur_projection and S5.visit_time both accepted on main in d8032f49. Next S5.piece_derivatives.
 
+W1: `ProbeTime.lean` proves measurable coarse-time support, fine support contained in that set, and coarse-time volume ≤ 56R/w by monotone longitudinal projection. Pinned Lean check and #print axioms all three standard only.
+
+W1: `ProbeCondition.lean` proves conditioning on selected first endpoint offsets while fixing all other offsets, with finite products of arbitrary probability measures. Also `probe_flat_volume` identifies Euclidean product Lebesgue measure with the finite real sup-coordinate product, with inverse coordinate representation. Four lemmas kernel checked, standard axioms only.
+
+W1: `ProbeGeometry.lean` proves matching glue first/second identities and uniform configuration perturbation ≤ min(2R,2R‖X−Y‖∞) for selected first coordinates in unit balls. Four lemmas kernel checked and standard-axiom only.
+
+W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-time selected-pair map has inverse Lipschitz constant 2 in flat sup norm on the unit-offset domain, uniformly in cardinality. Kernel checked, standard axioms only. No differentiability assumption on clipping.
+
+W1: `ProbeEvent.lean` proves the joint fixed-time selected-coordinate event Lebesgue bound ∏(4 r_e/R)^3, using the anti-Lipschitz map, flat coordinate volume and measurable predictor; also measurable glued arrays and unit-offset clipping. Standard axioms only.
+### P — S5.piece_derivatives: structural facts and sharp n=0 bound checked (2026-12-24)
+
+New narrow proof modules `PieceCentring.lean`, `PieceShift.lean`, `PieceKernelMass.lean`, `PiecePointwise.lean`, `PieceValue.lean`:
+* `piece_lag_integrand_cont`, `piece_centred_bounded`, `piece_lag_centring`, `piece_centring_proof`: exact measurable symmetric centred primitive on an arbitrary lag, by actual transport and Fubini.
+* `piece_shift_bound`: shifted position variation ≤5r, velocity variation ≤3ell, via checked co-moving `vp_compare_char` (no absolute velocity bounds).
+* `piece_forceMean_bound`: shell projection O(B r³) using actual mark-law marginal density.
+* `piece_pair_shift`, `piece_raw_pointwise`, `piece_centred_pointwise`: sharp displaced score bound with original ball of radius 12r and ell+min(1,r+relative velocity); exact projection cost.
+* `piece_value_bound`, `piece_value_parameters`: integrates the bound at actual scales, hence full n=0 inequality, including both marks shifted and baseline τr².
+
+All eleven declarations checked with pinned Lean and standard-only transitive axiom checks. Independently checked the exact frozen Piece definitions and the statement with the three structural facts and n=0 conclusion (not the higher-order conclusions), `ChaosF.S5.piece_derivatives_base` in /tmp/PieceBaseAudit.lean, standard axioms only. The chief can use these proofs when assembling the frozen theorem. This is a partial checkpoint: the remaining interfaces are C³ dependence and scaled first, second and third spatial/velocity derivatives of the reference flow plus differentiated centring/lag integration and chain/product η-weights. Existing Part A `flow_contDiff_two` and Part D `reference_flow_C11` stop at C² / C^{1,1}; no new assumptions or placeholders added. Next working on the higher-order flow/chain interface. S5.visit_weight accepted on main 9940f729.
+
+W1: `ProbeDensity.lean` extends the chief's finite-product Tonelli lemma to any finite index type, proves the finite product density formula and a joint event bound by K^card times volume restricted to unit offsets. Standard axioms only.
+
+W1: `ProbeProbability.lean` proves measurable joint visit event and the simultaneous fixed-time probability estimate ∏ K (4r_e/R)^3 for arbitrary matched product laws with bounded unit-supported first-offset densities. Both standard axioms only.
+
+W1: `ProbeFubini.lean` proves the abstract Tonelli product-of-visit-lengths estimate by simultaneous fixed-time event probabilities and deterministic time supports, with arbitrary finite index set (including empty). Standard axioms only.
 ## 2026-12-24, 17:32 UTC — W2: conditional signed sum and geometry checked
 
 `SignedSum.lean` (`63c77e28`) now checks using only standard axioms. It joins the signed matching tails in the full offset law, at confidence (a+1), and absorbs the matching count into the exponent and the (N^{-10^{-5}}) work threshold. It takes joint increment measurability, geometric support and canonical transfer as explicit inputs. Support is supplied by `SignedSupport.lean` (`0061cc74`) using only order zero of `q_derivatives`, and canonical transfer is on main. The continuous shifted-path extension and measurable clipped impulse are checked in `SignedShiftRegular.lean` (`900b4bf7`). Still checking their composition into the measurable signed increment; the frozen root is not yet ready to connect.
@@ -585,22 +610,3 @@ Import `ChaosF.Section7.Proofs.SignedAssembly` in `SignedNodes.lean`. For `signe
       exact ⟨N₀,fun F N s hN hF Zh ξ hξ => (h F N s hN hF Zh ξ hξ).2.1⟩)
 ```
 No root file edited. The next W2 node is `frozen_second`.
-W1: `ProbeTime.lean` proves measurable coarse-time support, fine support contained in that set, and coarse-time volume ≤ 56R/w by monotone longitudinal projection. Pinned Lean check and #print axioms all three standard only.
-
-W1: `ProbeCondition.lean` proves conditioning on selected first endpoint offsets while fixing all other offsets, with finite products of arbitrary probability measures. Also `probe_flat_volume` identifies Euclidean product Lebesgue measure with the finite real sup-coordinate product, with inverse coordinate representation. Four lemmas kernel checked, standard axioms only.
-
-W1: `ProbeGeometry.lean` proves matching glue first/second identities and uniform configuration perturbation ≤ min(2R,2R‖X−Y‖∞) for selected first coordinates in unit balls. Four lemmas kernel checked and standard-axiom only.
-
-W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-time selected-pair map has inverse Lipschitz constant 2 in flat sup norm on the unit-offset domain, uniformly in cardinality. Kernel checked, standard axioms only. No differentiability assumption on clipping.
-
-W1: `ProbeEvent.lean` proves the joint fixed-time selected-coordinate event Lebesgue bound ∏(4 r_e/R)^3, using the anti-Lipschitz map, flat coordinate volume and measurable predictor; also measurable glued arrays and unit-offset clipping. Standard axioms only.
-### P — S5.piece_derivatives: structural facts and sharp n=0 bound checked (2026-12-24)
-
-New narrow proof modules `PieceCentring.lean`, `PieceShift.lean`, `PieceKernelMass.lean`, `PiecePointwise.lean`, `PieceValue.lean`:
-* `piece_lag_integrand_cont`, `piece_centred_bounded`, `piece_lag_centring`, `piece_centring_proof`: exact measurable symmetric centred primitive on an arbitrary lag, by actual transport and Fubini.
-* `piece_shift_bound`: shifted position variation ≤5r, velocity variation ≤3ell, via checked co-moving `vp_compare_char` (no absolute velocity bounds).
-* `piece_forceMean_bound`: shell projection O(B r³) using actual mark-law marginal density.
-* `piece_pair_shift`, `piece_raw_pointwise`, `piece_centred_pointwise`: sharp displaced score bound with original ball of radius 12r and ell+min(1,r+relative velocity); exact projection cost.
-* `piece_value_bound`, `piece_value_parameters`: integrates the bound at actual scales, hence full n=0 inequality, including both marks shifted and baseline τr².
-
-All eleven declarations checked with pinned Lean and standard-only transitive axiom checks. Independently checked the exact frozen Piece definitions and the statement with the three structural facts and n=0 conclusion (not the higher-order conclusions), `ChaosF.S5.piece_derivatives_base` in /tmp/PieceBaseAudit.lean, standard axioms only. The chief can use these proofs when assembling the frozen theorem. This is a partial checkpoint: the remaining interfaces are C³ dependence and scaled first, second and third spatial/velocity derivatives of the reference flow plus differentiated centring/lag integration and chain/product η-weights. Existing Part A `flow_contDiff_two` and Part D `reference_flow_C11` stop at C² / C^{1,1}; no new assumptions or placeholders added. Next working on the higher-order flow/chain interface. S5.visit_weight accepted on main 9940f729.
