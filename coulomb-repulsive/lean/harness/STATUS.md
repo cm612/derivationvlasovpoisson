@@ -195,6 +195,7 @@
 | BLOCKS RC1 | `regular_groups_fast` | `Blocks/Regular/Fast.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC2 | `projection_dwell_integral` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
+| BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |

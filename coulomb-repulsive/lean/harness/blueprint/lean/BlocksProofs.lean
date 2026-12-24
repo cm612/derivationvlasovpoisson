@@ -328,6 +328,7 @@ theorem crossing_sums (δ σ T pad Cdata cdata Cocc : ℝ) (tuning : StepTuning)
 Hypothesis: the crossing bound of RC6 at `(a,v) = (0,t)`.  NOTE (tie interface, see md section 0): the statement is in terms of `N(t) = card (blockActive b es t)`, NOT of the budget `k`, and needs no budget hypothesis; the library statement (with `blockBudget b`) follows from `N(t) ≤ blockBudget b`. -/
 theorem exterior_from_crossing {N : ℕ} (δ σ C Cocc : ℝ) (K : ℕ) (b : PhysicalBlock N) (es : List (GroupEntry N)) (t : ℝ) (htl : t ∈ Icc 0 b.len)
     (hσ0 : 0 < σ) (hσ1 : σ < 1) (hb : b.δ = δ ∧ b.σ = σ) (hlen : b.len ≤ blockH N)
+    (hes : EntryTraceValid b es)
     (hcross : ∀ i, regularCrossImpulse b es 0 t i ≤ C*logScale N^K*(scatterS δ N)^2*((bumpW δ N)⁻¹+t/groupRadius N))
     (hfar : ∀ u ∈ Icc 0 t, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide b.tuning N ≤
         pairDist (blockPath b u) i j), physicalPairForce δ σ (blockPath b u) i j ≤ Cocc)
