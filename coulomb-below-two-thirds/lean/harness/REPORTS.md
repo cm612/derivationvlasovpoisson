@@ -427,3 +427,22 @@ Exact terms for the chief:
 * `near_cover_probability`: import `ChaosF.Level1.Proofs.NearCover`; `ChaosF.Proofs.near_cover_probability_proof hn μ a ha hts hclip hfast hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr`.
 * `far_cover_probability`: import `ChaosF.Level1.Proofs.FarCover`; `ChaosF.Proofs.far_cover_probability_proof hn pos μ a ha hb₀ hbd hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr`.
 Pinned Lean direct .olean/.ilean builds passed for all three modules, and `/tmp/FCoverAxioms.lean` prints [propext, Classical.choice, Quot.sound] only for all nine declarations: cover_scalar_measurable_joint, cover_tuple_tail, cover_count_union, cover_threshold_scale, cover_choose_directions, cover_scalar_row_sum, far_cover_probability_proof, near_remove_tuple, near_cover_probability_proof. Exact frozen declarations for all four P8 statements extracted verbatim with only these exact proof bodies and checked in `/tmp/FNewRoots.lean`: all four print the three standard axioms only. Main 7adf59d9 merged, no other statement changes. Next S9.witness_count, S9.tube_counts, S7.cur_projection as ordered.
+
+### P — S9.witness_count ready (2026-12-24)
+
+Three new proof-only modules in `ChaosF/Section9/Proofs/`:
+- `WitnessArithmetic.lean`: `witness_factorial_exp`, `witness_scale_eventually`, `witness_tail_numeric`.
+- `WitnessCatalogue.lean`: `witness_catalogue_union`.
+- `WitnessCount.lean`: `witness_event_measurable`, `witness_count_generic`.
+
+The strict threshold is `b = floor(C(A+p/L+N^κ μ))+1`; group the finite catalogue by `floor(A)` and absorb its cardinality and the number of bins in the confidence exponential. No growth of w is assumed, and even w=0 is covered. P1 is supplied as the existing independent-witness library theorem, not as an added hypothesis on the root. No root file edited.
+
+In `Section9/LongNodes.lean`, add imports of `ChaosF.Section9.Proofs.WitnessCount` and `ChaosF.Level0.Proofs.DisjointWitness`, then replace the sorry of `witness_count` by:
+```lean
+  simpa only [SampleGood, likelihoodScale, logScale, RepulsiveChaos.logScale, one_mul] using
+    (ChaosF.Proofs.witness_count_generic (α := Phase) w m C₀ κ a (100315 * eta) hC₀ hκ ha
+      (by norm_num [eta]) (fun N ν _ support V hV hdep b =>
+        ChaosF.Proofs.disjoint_witness_tail_proof ν support V hV hdep b))
+```
+
+Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; all six declarations' `#print axioms` show only `propext, Classical.choice, Quot.sound`. Independently compiled the exact P1 proof body with a narrow import set (temporary copy, no repo edits; Part A Disjoint library built with Lake, 6162 jobs). Checked the exact frozen root text with verbatim scale/SampleGood definitions and this P1 proof in a temporary audit module; both `ChaosF.S9.witness_count` and `ChaosF.Proofs.disjoint_witness_tail_proof` report only the standard three axioms. Full ordinary Part F Lake assembly remains the chief's check; no frozen root altered. Next: `S9.tube_counts`.
