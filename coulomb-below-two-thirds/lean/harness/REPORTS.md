@@ -877,3 +877,5 @@ W1: CoarseChain.lean proves coarseChain_incidence for arbitrary length d: nonneg
 W1: CoarseChainTest.lean combines conditional tree means, disjoint tuple concentration, and chain incidence. The adaptive masked edge kernels may depend on the entire array, and the exact chain sum over injective tuples is bounded by 2e N^(d+1)∏M_j+2n(d+1)^2∏L_j except probability e^-n. Standard axioms.
 
 W1: CoarseChainExpand.lean proves the exact finite sum expansions coarseChain_pair, triple, quad for lengths 1–3. Standard axioms.
+
+W1: CoarseTupleKernels.lean lifts J cap to arbitrary marks and proves mean bounds for min(1,B) and the slow encounter indicator. Slow encounter conditioned on the centre has probability ≤ constant τ R² log²N, retaining the needed ff saving. Standard axioms.
