@@ -491,3 +491,6 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 
 ### W1 — F S6.canon_shift COMPLETE
 `Section6/Proofs/CanonShift.lean`; close `exact Proofs.canon_shift_proof P hP Bs T pad Cf cf A hA m₁`. Shifted relative paths differ by ≤4R on averaging interval, giving coarse graph inclusion both ways at A+4; reachable components and velocity restriction monotone. Standard axioms only. No statement changes.
+## 2026-12-24, 17:08 UTC — W2: restoration price ready to assemble
+
+Per the amended 16:54 order, W2's `S6.price_total` proof is on `dot/w2` (`edf60aea`, `dcf96465`), with only the three standard axioms reported for `price_total_proof` and `price_total_bound` in the isolated pinned Lean check. Import `ChaosF.Section6.Proofs.PriceTotal` in `PredNodes.lean` and close with `exact ChaosF.S6.price_total_proof P hP Bs T pad Cf cf A hA C m`. The argument is the direct oriented injection into the coarse sum described above; no new theorem inputs. The independent dyadic cross-shell second-moment lemma (`ce16e20c`) is also checked with the standard axioms and is preparation for `frozen_second`, not its closure.
