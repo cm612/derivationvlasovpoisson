@@ -657,3 +657,22 @@ W1: `CoarseSecondOccupation.lean` proves the abstract Tonelli for second occupat
 W1: `CoarseFirstRows.lean` proves the uniform conditional B mean ≤ qτ²(8 K C log₂(1/R)+O(1)) with exact constants, via cubic dyadic shell integral and Tonelli. Includes reusable bounded integrand time-mean lemma. All standard axioms only.
 
 W1: `CoarseRelativeVelocity.lean` proves a uniform relative velocity variation bound on visiting short reference paths with arbitrary initial marks; slow incoming speed ≤u stays ≤2u at visit when 2Cτρ≤u/4. Both standard axioms only.
+### P — S5.piece_derivatives: Coulomb field and rescaled flow (2026-12-24)
+
+Three more checked proof modules: `FieldIntegralJets.lean` proves `clampedField_jets` by three exact differentiations under the actual Coulomb convolution, with locally integrable Coulomb/exponential envelopes and uniform spatial derivative bounds from ChaosData; `Jet3Operations.lean` packages jointly continuous spatial C³ jets and their closure under time reparametrisation, sums, products and linear pre/postcomposition; `LagKinetic.lean` proves `lagKinetic_flow_uniform`, the unit-forward-time C³ flow theorem for the field (w, v E(t+v u,v x)), uniformly for 0≤v≤1. The bound has no dependence on absolute velocities or positions.
+
+All three modules individually elaborated with pinned Lean and the actual project imports, and all 24 named declarations audited using `#print axioms` in /tmp/LagKineticAudit.lean, only the three standard axioms. Ordinary Lake reconstruction also started. Next: identify the rescaled flow with the actual reference flow, control the projected derivatives after scaled launch shifts, and complete the differentiated primitive estimates. Root remains open.
+
+### P — S5.piece_derivatives: actual characteristic equivalence and sharp lag-scaled derivatives (2026-12-24)
+
+`LagReference.lean`: `lagReference_match` identifies the unit-time scaled solution with the actual reference characteristic on the padded window by ODE uniqueness. `LagReferenceBounds.lean`: `lagReference_bounds` gives spatial C³ of the actual map e ↦ Φ(t+u,t,z+(h e_x,e_v)), and for each n=1,2,3 the position derivative ≤ B v, velocity derivative ≤ B, for 0≤u≤v, 0≤h≤v≤1, with B uniform in every starting mark. Exact affine scaling eliminates any absolute-velocity assumption.
+
+Both modules elaborated using pinned Lean on the actual narrow imports, and both theorems audited in /tmp/LagReferenceAudit.lean: standard axioms only. The preceding three modules also passed ordinary Lake (6650 jobs). Remaining for the root: time regularity/measurability of spatial jets for integration, and the differentiated kernel and projection estimates. No root statements altered.
+
+### P — S5.piece_derivatives: exact C³ integration and projection derivatives (2026-12-24)
+
+`SpatialJetMeasurable.lean` proves `measurable_spatial_fderiv`: measurability of parameter slices is propagated to spatial derivatives by finite-basis difference quotients. `SpatialJetIntegral.lean` proves `integral_spatial_step` under merely parameter measurability. `SpatialIntegralC3.lean` proves `integral_spatial_C3`, with C³ of the finite integral and the exact sharp bound by the integral of each derivative norm. Thus no joint time continuity of the third derivative is needed. `ShellProjectionJets.lean` proves `shellProjection_jets`: for a measurable bounded shell kernel supported in |x|≤R, all spatial derivatives through order three of the actual forceMean are bounded by D B sp_C0 R³, transferring derivatives to the density. This is the full needed gain of the projection.
+
+Pinned direct Lean elaboration on actual imports passed for each of the four modules. All four theorem declarations checked in /tmp/SpatialIntegralAudit.lean, standard axioms only. Remaining: chain/product estimates for the raw score and force projection, and final primitive assembly.
+
+W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expectation, then exact Cw conditional first moment ≤ qτ² × const (Y+Yv Uv³); assumptions on scales explicit. Both standard axioms only.
