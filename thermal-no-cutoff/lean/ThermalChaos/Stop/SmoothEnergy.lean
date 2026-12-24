@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Smooth.Moments
 public import ThermalChaos.Stop.Smooth.Variation
 public import ThermalChaos.Stop.Smooth.Derivative
 public import ThermalChaos.Stop.Flux
@@ -42,8 +43,8 @@ theorem L_gradient_moments (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ
       (∫⁻ Z, ENNReal.ofReal (Real.exp (c * |Ldot g a ρ Z|)) ∂initialLaw g β ρ N ≤
           ENNReal.ofReal C) ∧
       (∀ x : Fin N → Position g,
-        ∫⁻ X, ENNReal.ofReal (∑ i, ‖dLvec g a ρ X i‖^2) ∂markedLaw g ρ 2 x ≤ ENNReal.ofReal C) := by
-  sorry
+        ∫⁻ X, ENNReal.ofReal (∑ i, ‖dLvec g a ρ X i‖^2) ∂markedLaw g ρ 2 x ≤ ENNReal.ofReal C) :=
+  StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'
 
 /-- A10c (TeX L677-683): if `|L|` reaches `K` at `τ_M ∈ (0,T]`, then
 `M ≤ ∫_0^{τ_M} |L̇| 1_{|L̇| > A K(t)} dt`, by subtracting `∫_0^{τ_M} A K(t) dt = K(τ_M) - 2M` from the
