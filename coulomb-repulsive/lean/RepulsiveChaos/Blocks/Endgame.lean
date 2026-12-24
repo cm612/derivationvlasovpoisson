@@ -4,6 +4,8 @@ public import RepulsiveChaos.Blocks.EndgameDefs
 public import RepulsiveChaos.Blocks.Endgame.EntryCharge
 public import RepulsiveChaos.Blocks.EntryCount
 public import RepulsiveChaos.Blocks.Growing.Launch
+public import RepulsiveChaos.Blocks.Comparison.LargeWork
+public import RepulsiveChaos.Blocks.Comparison.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -84,6 +86,7 @@ theorem large_work_test (δ σ T pad Cdata cdata B Csize : ℝ) (meshPower : ℕ
           ((largeLabels tuning (fun u => particleFlow δ σ u Z) ab.1 ab.2).card:ℝ) ≤
             Csize*likelihoodScale δ N) →
         |largeWork χ δ σ t tuning f φ Z| ≤ C*likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact BlockTestSplit.large_work_test_from_blocks δ σ T pad Cdata cdata B Csize meshPower χ hχ tuning ht hδ hδ' hσ hσ' hB hsize
+    (fun m₀ hm₀ C₀ Cstar hC₀ hCs Cfar hCfar => BlockTestSplit.block_work_comparison δ σ T pad Cdata cdata B Csize χ hχ tuning ht hδ hδ' hσ hσ' hB hsize m₀ hm₀ C₀ Cstar hC₀ hCs Cfar hCfar)
 
 end RepulsiveChaos

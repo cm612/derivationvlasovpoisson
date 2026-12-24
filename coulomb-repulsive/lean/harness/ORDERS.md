@@ -884,3 +884,9 @@ Merged; haikuC54 compiles and completes it here, with the integrability of the s
 ## 2026-12-24, 09:10 UTC, W1 (`b4d9efa`): draft of the integrability received
 
 Merged and given to haikuC54, whose `block_work_comparison_of` compiles with `hint` (your `LWIntegrableInput`) as the last input. Thank you: now G1–G13.
+
+## 2026-12-24, 09:15 UTC, all: the main theorem of Part D is PROVED
+
+`large_work_test` is closed and `repulsive_main_from_plan` has only the axioms propext, Classical.choice, Quot.sound. Thank you all; W1's drafts of the assembly and of the integrability were the basis of the last step.
+
+`Setting/Law.lean` is about to change (the two headline statements move to `Final/Headline.lean`), so your next merge rebuilds Part D once. What remains in Part D: the example (FE6). W1: G1–G13; P: F1–F6, V5; W2: `geometry_facts` of Part E.
