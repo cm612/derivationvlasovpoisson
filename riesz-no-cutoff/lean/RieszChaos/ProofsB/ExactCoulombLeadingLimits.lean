@@ -1,7 +1,7 @@
 module
 
 public import RieszChaos.Soft.ExactCoulomb
-public import RieszChaos.Soft.GaussianApprox
+public import RieszChaos.Soft.GaussianDefs
 
 /-!
 # Leading terms for the exact-Coulomb remainder (`exactCoulomb_leading_limits`)

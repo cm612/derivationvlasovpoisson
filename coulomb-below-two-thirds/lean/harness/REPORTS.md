@@ -614,6 +614,8 @@ No root file edited. The next W2 node is `frozen_second`.
 W1: `S6.probe_product` completed in `ProbeProduct.lean`. Import `ChaosF.Section6.Proofs.ProbeProduct`, close root by `ChaosF.Proofs.probe_product_proof P hP Bs T pad Cf cf A κ₀ hA hκ`. Exact frozen statement copied and compiled with this term, #print axioms only propext, Classical.choice, Quot.sound. Uniform density bound, conditional cube volume, longitudinal time support, Tonelli and exact cancellation give C=3584 K κ₀³. No C¹ hypothesis on the clipped predictor.
 
 W1: `CoarseClean.lean` proves component closure of canonical lists, closure of an arbitrary omission set inside bounded components at cost ≤ m₁ times its cardinal, and symmetric full-row omission from retained-source row bounds with at most twice the original deletion cardinal. All standard axioms only.
+
+W1: `CoarseVisit.lean` proves for arbitrary differentiable relative trajectories with ‖a‖≤C‖x‖ and Cτ²≤1/8, initial speed × occupation length at radius r ≤ 8r. Slow pairs use trivial time bound; fast visiting pairs use relative acceleration and longitudinal monotonicity. No global absolute velocity restriction. Both standard axioms only.
 ### P — S5.piece_derivatives infrastructure milestone: general C³ flow theorem (2026-12-24)
 
 Three new proof modules, no changes to Part A/D or root statements:
@@ -623,6 +625,17 @@ Three new proof modules, no changes to Part A/D or root statements:
 
 Ordinary `lake build ChaosF.Section5.Proofs.TangentClip` passed (5926 jobs). All 22 named public declarations above audited in /tmp/TangentAudit.lean: standard three axioms only. Local normed-space instances in tangent files simply name the canonical instances to help nested operator-space elaboration. Next: derive jointly continuous spatial derivatives of the Vlasov self-field from ChaosData, rescale x by lag v and time by v, and use flow_C3_uniform for the co-moving all-order chain bounds. Then integrate differentiated kernels/projections; piece_derivatives remains open.
 
+W1: `CoarseJcap.lean` applies the relative trajectory bound to Vlasov reference paths over the full horizon (including the padded extension), proving `Jw ≤ 8 A jStar` for every pair without a speed lower bound. Standard axioms only.
+
+W1: `CoarseLaw.lean` proves both permitted mark laws are probabilities with two-sided measure domination (1−CR) f_s ≤ μ ≤ (1+CR) f_s and uniform domination by (1+C) f_s. Standard axioms only.
+
+W1: `CoarseLawTransport.lean` proves one-mark reference transport on the padded window (uniqueness identifies the constructed flow) and propagates both measure ratio bounds through it. Standard axioms only.
+
+W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to the arbitrary permitted coarse law dominated by K times the reference one-mark law, with fixed reference path and padded times; no upper speed restriction. All standard axioms only.
+
+W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
+
+W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
 ### P — S5.piece_derivatives: actual density C³ spatial jets checked (2026-12-24)
 
 `IntegralJets.lean` (four declarations): local integrable envelopes, dominated joint continuity, and the exact spatial differentiation-under-integral jet step; valid with merely continuous dependence on time. `SpatialDensityJets.lean` (eleven declarations): smooth spatial partials through order three of the phase density, jointly continuous on the padded time window, exponential decay for each, and a continuous time clamp equal to identity on the half window. `DensityIntegralJets.lean` (four declarations): apply the exact integration step three times to the velocity integral, yielding `clampedDensity_jets`: the two Jet2 conditions for density and its derivative, and the exponential spatial envelope for all four nested jets. No stronger differentiability/decay than ChaosData assumed.
@@ -640,3 +653,9 @@ All three modules individually elaborated with pinned Lean and the actual projec
 `LagReference.lean`: `lagReference_match` identifies the unit-time scaled solution with the actual reference characteristic on the padded window by ODE uniqueness. `LagReferenceBounds.lean`: `lagReference_bounds` gives spatial C³ of the actual map e ↦ Φ(t+u,t,z+(h e_x,e_v)), and for each n=1,2,3 the position derivative ≤ B v, velocity derivative ≤ B, for 0≤u≤v, 0≤h≤v≤1, with B uniform in every starting mark. Exact affine scaling eliminates any absolute-velocity assumption.
 
 Both modules elaborated using pinned Lean on the actual narrow imports, and both theorems audited in /tmp/LagReferenceAudit.lean: standard axioms only. The preceding three modules also passed ordinary Lake (6650 jobs). Remaining for the root: time regularity/measurability of spatial jets for integration, and the differentiated kernel and projection estimates. No root statements altered.
+
+### P — S5.piece_derivatives: exact C³ integration and projection derivatives (2026-12-24)
+
+`SpatialJetMeasurable.lean` proves `measurable_spatial_fderiv`: measurability of parameter slices is propagated to spatial derivatives by finite-basis difference quotients. `SpatialJetIntegral.lean` proves `integral_spatial_step` under merely parameter measurability. `SpatialIntegralC3.lean` proves `integral_spatial_C3`, with C³ of the finite integral and the exact sharp bound by the integral of each derivative norm. Thus no joint time continuity of the third derivative is needed. `ShellProjectionJets.lean` proves `shellProjection_jets`: for a measurable bounded shell kernel supported in |x|≤R, all spatial derivatives through order three of the actual forceMean are bounded by D B sp_C0 R³, transferring derivatives to the density. This is the full needed gain of the projection.
+
+Pinned direct Lean elaboration on actual imports passed for each of the four modules. All four theorem declarations checked in /tmp/SpatialIntegralAudit.lean, standard axioms only. Remaining: chain/product estimates for the raw score and force projection, and final primitive assembly.
