@@ -242,6 +242,8 @@ theorem gg_pair_seq {N : ℕ} (G : SimpleGraph (Fin N)) (D : Fin N → Fin N →
     (i j k p p' : Fin N) (hij : G.Reachable i j) (hk : ¬ G.Reachable i k)
     (hpr : G.Reachable k p) (hD : D p p') (hpp : p ≠ p') :
     ∃ l n : ℕ, ∃ z : Fin (l + n + 2 + 1) → Fin N, Function.Injective z ∧ z ⟨0, by omega⟩ = i ∧
+      (∀ a : Fin (l + n + 2 + 1), (a : ℕ) ≤ l → G.Reachable i (z a)) ∧
+      (∀ a : Fin (l + n + 2 + 1), l < (a : ℕ) → G.Reachable k (z a)) ∧
       ∀ u : Fin (l + n + 2),
         ((u : ℕ) < l → G.Adj (z u.castSucc) (z u.succ)) ∧
         ((u : ℕ) = l → z u.castSucc = j ∧ z u.succ = k) ∧
@@ -258,7 +260,7 @@ theorem gg_pair_seq {N : ℕ} (G : SimpleGraph (Fin N)) (D : Fin N → Fin N →
       exact hyreach b
     exact hk ((hxreach a).trans h2.symm)
   refine ⟨l, n, fun t => if h : (t : ℕ) < l + 1 then x ⟨t, h⟩
-    else y ⟨(t : ℕ) - (l + 1), by have := t.isLt; omega⟩, ?_, ?_, ?_⟩
+    else y ⟨(t : ℕ) - (l + 1), by have := t.isLt; omega⟩, ?_, ?_, ?_, ?_, ?_⟩
   · intro s t hst
     by_cases hs : (s : ℕ) < l + 1 <;> by_cases ht : (t : ℕ) < l + 1
     · simp only [dif_pos hs, dif_pos ht] at hst
@@ -276,6 +278,12 @@ theorem gg_pair_seq {N : ℕ} (G : SimpleGraph (Fin N)) (D : Fin N → Fin N →
       exact Fin.ext (by simp at *; omega)
   · simp only [Fin.mk_zero, dif_pos (show (0 : ℕ) < l + 1 by omega)]
     exact hx0
+  · intro a ha
+    simp only [dif_pos (show (a : ℕ) < l + 1 by omega)]
+    exact hxreach _
+  · intro a ha
+    simp only [dif_neg (show ¬ ((a : ℕ) < l + 1) by omega)]
+    exact hyreach _
   · intro u
     have hu := u.isLt
     have h1 : ((u.castSucc : Fin (l + n + 2 + 1)) : ℕ) = u := by simp

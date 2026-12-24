@@ -29,10 +29,6 @@ theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
         ∑ i ∈ Finset.univ.filter (fun i => logScale N ^ 2 < ‖(Z i).2‖), (1 + ‖(Z i).2‖) ≤ C * likelihoodScale N :=
   ChaosF.Proofs.speed_tail_proof T pad Cf cf a ha
 
-/-- The graph of free flights of speed at most `L²` which come within `r` for some `u ∈ [lo, hi]`. -/
-def flightGraph {N : ℕ} (r lo hi : ℝ) (Z : Config N) : SimpleGraph (Fin N) :=
-  SimpleGraph.fromRel fun i j => ‖(Z i).2‖ ≤ logScale N ^ 2 ∧ ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc lo hi, ‖((Z i).1 + u • (Z i).2) - ((Z j).1 + u • (Z j).2)‖ ≤ r
-
 /-- **Free groups** (L3193-3205): all but `p` labels lie in components of bounded size of the graph of flights within `50 d`; the forest count.  `N h d² ≤ N^{-c₀}`. -/
 theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
     ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
@@ -78,22 +74,10 @@ theorem contacts_with_fixed_set (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst
 
 /-! ## The contacts over one block (L3352-3464) -/
 
-/-- `w = W N^{-28314 η}` and `r_c' = max(d, h_c' w)`. -/
-noncomputable def scw (N : ℕ) : ℝ := powScale (-108590) N
-noncomputable def rc' (N : ℕ) : ℝ := max (scd N) (hc' N * scw N)
-
 /-- The inequalities between the scales of the block count (L3355-3358), with a power to spare. -/
 theorem block_count_scales : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → hc' N ≤ (N : ℝ) ^ (-c) * scH N ∧ hc' N ≤ (N : ℝ) ^ (-c) * scw N ∧ N * hc' N * rc' N ^ 2 ≤ 1 ∧
     (scW N / scw N) ^ 3 ≤ (N : ℝ) ^ (-c) * (scBigH N / hc' N) ∧ likelihoodScale N * Real.sqrt (charge N * scW N / scBigH N) ≤ (N : ℝ) ^ (-c) * scw N ^ 2 :=
   ChaosF.Proofs.block_count_scales_proof
-
-/-- The affine paths with velocities in the shell `[V₀, V₁]` meet at most `M` of the contacts `(u_j, y_j)` in a time `a`. -/
-def ContactTubes {n : ℕ} (u : Fin n → ℝ) (y : Fin n → Pos) (a r M V₀ V₁ : ℝ) : Prop :=
-  ∀ (u₀ : ℝ) (x v : Pos), V₀ ≤ ‖v‖ → ‖v‖ ≤ V₁ → ((Finset.univ.filter fun j => u j ∈ Icc u₀ (u₀ + a) ∧ ‖x + (u j - u₀) • v - y j‖ ≤ r).card : ℝ) ≤ M
-
-/-- The speed classes: `|v| ≤ 2L²` with `B = 1`, and `V ≤ |v| < 2V` with `B = V/L²`; the tube counts are needed on the larger shell `[V₀, V₁]`. -/
-def SpeedClass (N : ℕ) (B V₀ V₁ : ℝ) (v : Pos) : Prop :=
-  (B = 1 ∧ V₀ = 0 ∧ V₁ = 4 * logScale N ^ 2 ∧ ‖v‖ ≤ 2 * logScale N ^ 2) ∨ ∃ V, logScale N ^ 2 ≤ V ∧ B = V / logScale N ^ 2 ∧ V₀ = V / 2 ∧ V₁ = 4 * V ∧ V ≤ ‖v‖ ∧ ‖v‖ ≤ 2 * V
 
 /-- **The test of the block count for one speed class** (L3386-3454): `g(u,x,v) = γ(v) ∑_{u ≤ u_j} ξ((u_j-u)/a) β₀((x+(u_j-u)v-y_j)/r_c')`, `a = h_c'/B`, in `sel:signed` (`Work.signed_scalar`) over the block with the fixed set `𝓤`.
 Bounds: `|g| ≤ Λ M`, `|D_v^m g| ≤ Λ M (B w)^{-m}`, `|D_x D_v g| + |𝒟 D_v² g| ≤ Λ M (h_c' w²)^{-1}`, jumps `≤ C B^{-2}|[g]|`; initial value `Λ M k`, `∫ 𝒟g ≤ Λ M k H/h_c'`; the jump terms are absorbed by `k s² ≪ 1`. -/
@@ -190,21 +174,6 @@ theorem square_estimate (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
           ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ / 2) →
           ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * I.h := by
   sorry
-
-/-- The data available on an inner step after all the reference tests: contact list, prices in both directions, square estimate.  `S₀` is the frozen source list and
-`S ⊆ S₀` the list of targets (L3689-3735). -/
-structure InnerLists {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (Λ : ℝ) (m₁ : ℕ) (S₀ S : Finset (Fin N)) : Prop where
-  source : I.IsContactList E Z (Step.regErr Λ N) Λ m₁ S₀
-  target : I.IsList Z Λ m₁ S
-  sub : S ⊆ S₀
-  prices : ∀ back, I.Prices E back Λ S₀ (Z (I.from' back)) ∧ I.InnerPrices E back Λ S₀ (Z (I.from' back))
-  square : ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S₀, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S₀, s i ^ 2 ≤ Λ * scH N
-  /-- `S:missplus`: the sources outside `S₀` cost `O_L(h p (q/d² + h))` on `S` and on the near neighbours of `S`. -/
-  missplus : ∀ back, ∑ i ∈ S₀.filter (fun i => i ∈ S ∨ ∃ j ∈ S, i ≠ j ∧ I.near E back (Z (I.from' back) i) (Z (I.from' back) j)),
-    I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i ≤ Λ * (I.h * likelihoodScale N * (charge N / I.d ^ 2 + I.h))
-  /-- The relative displacement of all pairs is at most `N^{-ν₁}`. -/
-  relative : ∀ back, ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → ∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤
-    Λ * powScale (-20700) N * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖
 
 /-- **Existence of the lists on inner steps** (assembly of `contact_lists` and all tests above). -/
 theorem inner_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
