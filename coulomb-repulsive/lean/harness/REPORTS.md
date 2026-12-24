@@ -540,6 +540,62 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: successful (6708 jobs). Exac
 'RepulsiveChaos.projected_determinant_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RepulsiveChaos.action_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+## 2026-12-24 — dot W1: A05 differentiation, visit estimate, and finite chain algebra
+
+The following proof files are finished and pinned-build verified after merging
+main at `3580e28`:
+
+- `Outer/VisitRows.lean`: weighted inverse-cube visit integral bounded by
+  `4*V/R^2`; dyadic shell summation with the support interval.
+- `Outer/RawGradient.lean`: genuine initial-velocity derivative of the
+  co-moving raw score, including the extra elapsed-time factor on the spatial
+  derivative of the force.
+- `Outer/CentreGradient.lean`: differentiate the two-mark centering under
+  the integral, zero mean in the fresh mark, both absolute rows.
+- `Outer/RawPrimitive.lean`: joint continuity and measurable compact time
+  integral, differentiation under that integral.
+- `Outer/CentreAverage.lean`: exact map/centering/Fubini identity reducing
+  the moving-measure primitive to the raw primitive centered at the base time.
+- `Outer/RawRows.lean`: both instantaneous absolute mark rows and time/mark
+  Fubini bound.
+- `Outer/Defs.lean`: unchanged definitions moved from the interface.
+- `Outer/ChainAlgebra.lean`: exact force row sum, upper-to-ordered pair
+  rearrangement, and assembly of the full chain correction from the individual
+  pair differential identity.
+
+Pinned `lake build RepulsiveChaos.Likelihood.Outer`: 6846 jobs, success.
+All 23 new helpers below have precisely the standard axioms
+`[propext, Classical.choice, Quot.sound]`:
+- `outer_inverseCube_visit`
+- `outer_score_spatial_bounds`
+- `outer_fderiv_inner_le`
+- `outer_raw_velocity_bound`
+- `outer_raw_integrand_C1_on`
+- `outer_centerKernel_velocity`
+- `outer_centerKernel_derivative_rows`
+- `outer_weight_continuous`
+- `outer_interval_parameter_measurable`
+- `outer_rawPrimitive_deriv`
+- `outer_centerKernel_const_mul`
+- `outer_centerKernel_map`
+- `outer_centerKernel_integral`
+- `outer_primitive_center_eq`
+- `outer_fderiv_odd`
+- `outer_integral_row`
+- `outer_weightVel_bound`
+- `outer_transport_integral`
+- `outer_weightVel_rows`
+- `outer_forceRow_sum`
+- `outer_ordered_sum`
+- `outer_chain_correction`
+- `outer_actual_chain_assemble`
+
+A05 public `middleGrad_bounds` and `middle_primitive_chain` remain OPEN.
+The first is reduced to combining the verified visit integral with the
+pointwise raw derivative and two centered row bounds; the second now only
+needs the differential identity for an individual pair along actual
+particle paths. Their original statements and the remaining A06–A08
+statements are unchanged; no new sorry added.
 
 ## 2026-12-23 — dot P: D9 cube pressure reduction completely checked
 
@@ -591,6 +647,18 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure`: 6790 jobs, successful. Axiom
 'RepulsiveChaos.cube_pressure_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RepulsiveChaos.projected_determinant_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 ```
+### Follow-up: A05 raw time bound checked
+
+`Outer/A05Bounds.lean` closes the genuine raw velocity derivative bound
+`outer_weightVel_time_bound`, with uniform scale $O(\tau/R^2)$.
+Seven standard-axiom-only helpers: `outer_middle_caps`,
+`outer_weight_visit`, `outer_middle_weight_major`, `outer_time_major_arith`,
+`outer_time_integral_major`, `outer_weightVel_time_generic`,
+`outer_weightVel_time_bound`. The scalar visit estimate is integrated
+before taking the supremum; the upper-radius visit bound is extended by
+the trivial interval length. Pinned Outer build successful (6848 jobs).
+The centered public estimate is still being assembled; no frozen
+statement was edited.
 
 ## 2026-12-24 — dot P: D12 plane reduction and cube determinant measurability
 

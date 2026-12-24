@@ -35,3 +35,13 @@
 | A03 (first part) | `primitive_shell_bounds` | `Likelihood/{ShellProof,Average}.lean` | PROVED (haikuC23), standard axioms |
 | LONG | `radial_repulsion_lower` (elementary strong monotonicity of the core force) | `Long/{RadialProof,ChordLength}.lean` | PROVED (haikuC27), standard axioms; `ChordLength.lean` is closed |
 | G5 | `full_relative_force` | `Long/{ForceBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |
+| D8 | `projected_stress_facts`, `cube_matrix_identity` | `Stress/Pressure/{Convolution,Assemble}.lean` | PROVED (dot P), standard axioms |
+| C5 (S3–S5) | one-particle moments, grid null set, factorisation for a fixed family of cubes | `Step/Shapes/{Moments,Grid,Factor}.lean` | PROVED (haikuC26), standard axioms |
+| A05 (part) | derivative of the raw and centred middle primitive, rows, finite chain algebra | `Likelihood/Outer/{VisitRows,RawGradient,CentreGradient,RawPrimitive,CentreAverage,RawRows,ChainAlgebra}.lean` | PROVED (dot W1), standard axioms |
+| D9 | `cube_pressure_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{CubeMeasure,CubeBound}.lean` | reduction PROVED (dot P) |
+| G5 | `tent_height_facts` | `Long/{TentBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |
+| A05 (part) | time-averaged velocity derivative of the raw middle primitive, `O(τ/R²)` | `Likelihood/Outer/A05Bounds.lean` | PROVED (dot W1), standard axioms |
+| D12 | `cube_plane_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{GridMeas,Plane}.lean` | reduction PROVED (dot P) |
+| G2 | `observation_mass` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
+| FAST blueprint | 85 lemmas for the 12 statements of `Fast/{Metric,Passages}`, about 6800 lines | `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` | approved; writers start with layer 0 and the metric chain |
+| D10 (part) | scaled kinetic close-pair estimate on translated grids | `Stress/Pressure/{GridJoint,Line}.lean` | PROVED (dot P), standard axioms |

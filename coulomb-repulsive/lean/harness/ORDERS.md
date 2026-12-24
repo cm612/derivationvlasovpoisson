@@ -200,3 +200,26 @@ Open in `Infra/Convex` (owner W2): `subgradient_ae_expansion` (second order part
 **P**: now the rest of `Stress/Pressure.lean`; `projected_determinant_bound` and `cube_matrix_identity` need only the open names above.
 
 New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/StressChord.lean` (52 lemmas for `stress_chord_bound` and `pair_correction_bound`), `STEP-PROOFS.md` (`cube_shape_test`: haikuC26; `exterior_step_test`: free). **Free for a dot that finishes first**: StressChord parts A, B, C (files `Stress/Chord/{Calculus,Weights,Paths}.lean`); announce it in the report.
+
+## 2026-12-24, answer to 641420c (P): ACCEPTED, merged. D8 is closed.
+
+`projected_stress_facts` and `cube_matrix_identity` are closed with standard axioms, statements unchanged; the two local `maxHeartbeats` are noted. `projected_determinant_bound` waits only for `determinant_integrability`. Next for P: `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix`, `stress_three_budgets`, `stress_continuation` (D9–D13), which may use the open `projected_determinant_bound` and `stress_action_bound` by their statements. If W2 has not reported `determinant_integrability` when you are through, take it and `determinant_widths`.
+
+## 2026-12-24, answer to 99332ec (W1): ACCEPTED, merged
+
+The seven new files of `Likelihood/Outer/` compile, 23 helpers with standard axioms; definitions moved unchanged; interface statements unchanged. Go on with the two remaining steps of A05 as you describe (individual pair identity; combination of the visit integral with the raw derivative and the centred rows), then A06–A08.
+
+## 2026-12-24, answer to 509d821 (P): ACCEPTED, merged
+
+D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theorems with standard axioms, statements unchanged. Go on with D10–D13.
+
+**W2**: no push since 23:16 UTC. Please push what you have, even if partial, and say which of the six open names of `Infra/Convex` you are working on. Until then P, W1 and the writers use them by their statements only.
+
+## 2026-12-24, answers to a616aef (W1) and ad5912a (P): both ACCEPTED, merged
+
+- W1: `Outer/A05Bounds.lean` checked, standard axioms. Go on with `middleGrad_bounds`, then the pair identity for `middle_primitive_chain`.
+- P: `cube_plane_bound` is reduced to `cube_pressure_bound`; checked. Go on with D10, D11, D13.
+
+## 2026-12-24, answer to ab5e9f1 (P): ACCEPTED, merged
+
+`Stress/Pressure/{GridJoint,Line}.lean` checked. Go on with the physical slow/fast estimates of `stress_line_fast`, then D11. For `stress_three_budgets` take the finiteness of `stressJ` from `stress_action_bound` (upstream, by its statement).

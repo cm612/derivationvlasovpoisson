@@ -58,6 +58,80 @@ def negativeTentBudget {n : ℕ} (p : StressParams) (a : StressPaths n)
       ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixFullM p a full H s u i) ≤
         negativeLimit p
 
+theorem scaledR_nonneg {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) :
+    0 ≤ scaledR a H τ i j := by
+  unfold scaledR relR
+  exact norm_nonneg _
+
+theorem scaledR_continuousOn {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i j : Fin n) :
+    ContinuousOn (fun u => scaledR a H u i j) (Icc 0 (H*s)) := by
+  have hmaps : MapsTo (fun u : ℝ => u / H) (Icc 0 (H*s)) (Icc 0 p.T) := by
+    intro u hu
+    refine ⟨div_nonneg hu.1 hH.le, ?_⟩
+    have h1 : u / H ≤ s := by
+      rw [div_le_iff₀ hH]
+      linarith [hu.2, mul_comm H s]
+    exact h1.trans hs.2
+  have hx : ContinuousOn (fun u : ℝ => a.x (u/H) i) (Icc 0 (H*s)) :=
+    (ha.continuous_x i).comp (continuous_id.div_const H).continuousOn hmaps
+  have hy : ContinuousOn (fun u : ℝ => a.x (u/H) j) (Icc 0 (H*s)) :=
+    (ha.continuous_x j).comp (continuous_id.div_const H).continuousOn hmaps
+  unfold scaledR relR relX
+  exact (hx.sub hy).norm
+
+theorem localCountM_continuousOn {n : ℕ} (p : StressParams) (a : StressPaths n)
+    (ha : StressData p a) (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    ContinuousOn (fun u => localCountM a H u i) (Icc 0 (H*s)) := by
+  unfold localCountM
+  refine contOn_finset_sum_gen _ (fun j u => (1 + scaledR a H u i j) ^ (-3:ℝ)) _ ?_
+  intro j
+  have hc : ContinuousOn (fun u => 1 + scaledR a H u i j) (Icc 0 (H*s)) :=
+    continuousOn_const.add (scaledR_continuousOn p a ha H s hH hs i j)
+  exact hc.rpow_const (fun u _ => Or.inl (ne_of_gt (by linarith [scaledR_nonneg a H u i j])))
+
+theorem localCountM_bounds {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i : Fin n) :
+    0 ≤ localCountM a H τ i ∧ localCountM a H τ i ≤ n := by
+  unfold localCountM
+  constructor
+  · apply Finset.sum_nonneg
+    intro j _
+    exact Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i j]) _
+  · calc ∑ j ∈ Finset.univ.filter (fun j => i ≠ j), (1 + scaledR a H τ i j) ^ (-3:ℝ)
+        ≤ ∑ j ∈ Finset.univ.filter (fun j => i ≠ j), (1:ℝ) :=
+          Finset.sum_le_sum fun j _ => Real.rpow_le_one_of_one_le_of_nonpos
+            (by linarith [scaledR_nonneg a H τ i j]) (by norm_num)
+      _ = ((Finset.univ.filter (fun j => i ≠ j)).card : ℝ) := by simp
+      _ ≤ n := by exact_mod_cast (Finset.card_filter_le _ _).trans (by simp)
+
+theorem prefixLocalM_eq_indicator {n : ℕ} (a : StressPaths n) (H s : ℝ) (i : Fin n) :
+    (fun u => prefixLocalM a H s u i) = (Icc 0 (H*s)).indicator (fun u => localCountM a H u i) := by
+  funext u
+  by_cases hu : u ∈ Icc 0 (H*s)
+  · simp [prefixLocalM, indicator_of_mem hu, hu]
+  · simp [prefixLocalM, indicator_of_notMem hu, hu]
+
+theorem prefixLocalM_aesm {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    AEStronglyMeasurable (fun u => prefixLocalM a H s u i) volume := by
+  rw [prefixLocalM_eq_indicator]
+  exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).2
+    ((localCountM_continuousOn p a ha H s hH hs i).aestronglyMeasurable measurableSet_Icc)
+
+theorem prefixLocalM_nonneg {n : ℕ} (a : StressPaths n) (H s u : ℝ) (i : Fin n) :
+    0 ≤ prefixLocalM a H s u i := by
+  unfold prefixLocalM
+  split_ifs
+  · exact (localCountM_bounds a H u i).1
+  · exact le_rfl
+
+theorem prefixLocalM_le {n : ℕ} (a : StressPaths n) (H s u : ℝ) (i : Fin n) :
+    prefixLocalM a H s u i ≤ n := by
+  unfold prefixLocalM
+  split_ifs
+  · exact (localCountM_bounds a H u i).2
+  · exact Nat.cast_nonneg _
+
 /-- G1: maximum exists, is 1-Lipschitz, and either a fast or a long excursion.
 H is a finite dyadic speed scale, and all budgets use the same prefix. -/
 theorem tent_height_facts {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
@@ -68,7 +142,43 @@ theorem tent_height_facts {n : ℕ} (p : StressParams) (a : StressPaths n) (ha :
       ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixLocalM a H s u i) ≤ tentEta p ∧
       (ell p H*(tentHeight p a H s t i)^2=tentEta p ∨
        ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixLocalM a H s u i)=tentEta p) := by
-  sorry
+  intro i
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, hk1, -, -, -, -, -, hlam, -⟩ := hv
+  obtain ⟨j, -, hH1, -⟩ := hH
+  have hHpos : 0 < H := by linarith
+  have hN2R : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
+  have hk1R : (1:ℝ) ≤ p.k := by exact_mod_cast hk1
+  have hMK : ((n:ℕ):ℝ) ≤ p.k := by exact_mod_cast ha.count
+  have hL : 0 < ell p H := by
+    unfold ell
+    exact div_pos hlam (pow_pos hHpos 2)
+  have hlog : 0 < logScale p.N := by
+    unfold logScale
+    apply Real.log_pos
+    linarith
+  have hE : 0 < tentEta p := by
+    unfold tentEta
+    exact Real.rpow_pos_of_pos hlog _
+  obtain ⟨hlip, hrest⟩ := tentSup_facts (fun u => prefixLocalM a H s u i) (n:ℝ)
+    (prefixLocalM_aesm p a ha H s hHpos hs i)
+    (fun u => prefixLocalM_nonneg a H s u i)
+    (fun u => by
+      rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+      exact prefixLocalM_le a H s u i)
+    (ell p H) (tentEta p) (p.k:ℝ) hL hE (by linarith) hk1R hMK
+  have hk : ∀ t, tentHeight p a H s t i =
+      sSup (tentSet (fun u => prefixLocalM a H s u i) (ell p H) (tentEta p) t) :=
+    fun t => rfl
+  have hfun : (fun t => tentHeight p a H s t i) =
+      fun t => sSup (tentSet (fun u => prefixLocalM a H s u i) (ell p H) (tentEta p) t) :=
+    funext hk
+  refine ⟨?_, fun t => ?_⟩
+  · rw [hfun]
+    exact LipschitzWith.of_dist_le_mul fun x y => by simpa [Real.dist_eq] using hlip x y
+  · rw [hk t]
+    exact hrest t
 
 /-- G1: long complement obeys the fast duration test for any fixed c>0, eventually. -/
 theorem long_or_fast (c : ℝ) (hc : 0 < c) :
@@ -115,6 +225,223 @@ def cleanLong {n : ℕ} (p : StressParams) (a : StressPaths n) (H s : ℝ)
     (∫ u in E, ‖a.f (u/H) i‖/H^2) ≤ negativeLimit p ∧
     2*ell p H*U/tentEta p*(∫ u in E, fastObsM a H u i) ≤ obsKappa
 
+theorem speed_pos {p : StressParams} {H : ℝ} (hH : speedScale p H) : 0 < H := by
+  obtain ⟨j, -, hH1, -⟩ := hH
+  linarith
+
+theorem ell_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H : ℝ) (hH : 0 < H) : 0 < ell p H := by
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, hk1, -, -, -, -, -, hlam, -⟩ := hv
+  unfold ell
+  exact div_pos hlam (pow_pos hH 2)
+
+theorem tentEta_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a) :
+    0 < tentEta p := by
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, -⟩ := hv
+  have hN2R : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
+  have hlog : 0 < logScale p.N := by
+    unfold logScale
+    apply Real.log_pos
+    linarith
+  unfold tentEta
+  exact Real.rpow_pos_of_pos hlog _
+
+theorem observationDensity_nonneg {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s t : ℝ) (i : Fin n) (hH : 0 < H) (z : ℝ × Fin n) :
+    0 ≤ observationDensity p a H s t i z := by
+  unfold observationDensity
+  split_ifs
+  · exact mul_nonneg (mul_nonneg (div_nonneg (ell_pos ha H hH).le (tentEta_pos ha).le)
+      (le_max_left _ _)) (Real.rpow_nonneg (by linarith [scaledR_nonneg a H z.1 i z.2]) _)
+  · exact le_rfl
+
+theorem observationDensity_section_measurable {n : ℕ} (p : StressParams) (a : StressPaths n)
+    (ha : StressData p a) (H s t : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i k : Fin n) :
+    Measurable (fun u => observationDensity p a H s t i (u, k)) := by
+  by_cases hki : k = i
+  · have hfun : (fun u => observationDensity p a H s t i (u, k)) = fun _ => 0 := by
+      funext u
+      simp [observationDensity, hki]
+    rw [hfun]
+    exact measurable_const
+  · have htc : Continuous (fun u => tent t (tentHeight p a H s t i) u) := by
+      unfold tent
+      fun_prop
+    have hcont : ContinuousOn (fun u => ell p H / tentEta p * tent t (tentHeight p a H s t i) u *
+        (1 + scaledR a H u i k) ^ (-3:ℝ)) (Icc 0 (H*s)) :=
+      ((continuous_const.mul htc).continuousOn.mul
+        (have hc1 : ContinuousOn (fun u => 1 + scaledR a H u i k) (Icc 0 (H*s)) :=
+          continuousOn_const.add (scaledR_continuousOn p a ha H s hH hs i k)
+         hc1.rpow_const (fun u _ => Or.inl (ne_of_gt (by
+          linarith [scaledR_nonneg a H u i k])))))
+    have hfun : (fun u => observationDensity p a H s t i (u, k)) =
+        (Icc 0 (H*s)).piecewise (fun u => ell p H / tentEta p * tent t (tentHeight p a H s t i) u *
+          (1 + scaledR a H u i k) ^ (-3:ℝ)) (fun _ => 0) := by
+      funext u
+      by_cases hu : u ∈ Icc 0 (H*s)
+      · simp [observationDensity, Set.piecewise, hu, hki]
+      · simp [observationDensity, Set.piecewise, hu]
+    rw [hfun]
+    exact hcont.measurable_piecewise continuousOn_const measurableSet_Icc
+
+theorem dens_sum_eq {n : ℕ} (p : StressParams) (a : StressPaths n)
+    (H s t : ℝ) (i : Fin n) (x : ℝ) :
+    ∑ k, observationDensity p a H s t i (x, k) =
+      ell p H / tentEta p * (tent t (tentHeight p a H s t i) x * prefixLocalM a H s x i) := by
+  by_cases hx : x ∈ Icc 0 (H*s)
+  · have hfil : Finset.univ.filter (fun k => k ≠ i) = Finset.univ.filter (fun k => i ≠ k) :=
+      Finset.filter_congr (fun k _ => ne_comm)
+    simp only [observationDensity, hx, true_and, prefixLocalM, if_true]
+    unfold localCountM
+    rw [← Finset.sum_filter, hfil, Finset.mul_sum, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
+  · simp [observationDensity, prefixLocalM, hx]
+
+theorem observations_univ_eq {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (t : ℝ) (i : Fin n)
+    (h0 : 0 ≤ tentHeight p a H s t i) :
+    observations p a H s t i univ = ENNReal.ofReal (ell p H / tentEta p *
+      ∫ u, tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i) := by
+  have hmeas : Measurable (fun z => ENNReal.ofReal (observationDensity p a H s t i z)) := by
+    apply Measurable.ennreal_ofReal
+    apply measurable_from_prod_countable_left
+    intro k
+    exact observationDensity_section_measurable p a ha H s t hH hs i k
+  have hint : Integrable (fun u => ell p H / tentEta p *
+      (tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i)) :=
+    (tentK_int (fun u => prefixLocalM a H s u i) n (prefixLocalM_aesm p a ha H s hH hs i)
+      (fun u => by
+        rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+        exact prefixLocalM_le a H s u i) t _ _ h0 le_rfl).const_mul _
+  have hmass : observations p a H s t i univ =
+      ∫⁻ z, ENNReal.ofReal (observationDensity p a H s t i z) ∂(volume.prod Measure.count) := by
+    unfold observations observationBase
+    rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+  rw [hmass, lintegral_prod _ hmeas.aemeasurable]
+  simp only [lintegral_count, tsum_fintype]
+  have hpt : ∀ x : ℝ, ∑ k, ENNReal.ofReal (observationDensity p a H s t i (x, k)) =
+      ENNReal.ofReal (ell p H / tentEta p *
+        (tent t (tentHeight p a H s t i) x * prefixLocalM a H s x i)) := by
+    intro x
+    rw [← dens_sum_eq p a H s t i x]
+    exact (ENNReal.ofReal_sum_of_nonneg
+      (fun k _ => observationDensity_nonneg p a ha H s t i hH (x, k))).symm
+  simp only [hpt]
+  rw [← ofReal_integral_eq_lintegral_ofReal hint]
+  · rw [integral_const_mul]
+  · exact ae_of_all _ fun x => mul_nonneg (div_nonneg (ell_pos ha H hH).le
+      (tentEta_pos ha).le) (mul_nonneg (le_max_left _ _) (prefixLocalM_nonneg a H s x i))
+
+theorem tent_integral_lower {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s rho : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1)
+    (i j : Fin n) (hij : i < j) (e : ℝ × ℝ) (he : retainedExcursion a H s rho i j e)
+    (hl : longPassage p a H s i e) (t : ℝ) (ht : t ∈ Icc e.1 e.2)
+    (hlip : LipschitzWith 1 (fun t => tentHeight p a H s t i))
+    (h0 : 0 ≤ tentHeight p a H s t i) :
+    (tentHeight p a H s t i)^2/3200 ≤
+      ∫ u, tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i := by
+  obtain ⟨hdeep, -, -⟩ := he
+  obtain ⟨he1, -, he2, hr1, hr2, hint, -⟩ := hdeep
+  have hrle : ∀ u ∈ Icc e.1 e.2, scaledR a H u i j ≤ 1 := by
+    intro u hu
+    have hr1' : scaledR a H e.1 i j = rho := hr1
+    have hr2' : scaledR a H e.2 i j = rho := hr2
+    have hrho1 : rho ≤ 1 := hrho.2
+    rcases eq_or_lt_of_le hu.1 with h1 | h1
+    · rw [← h1, hr1']
+      exact hrho1
+    rcases eq_or_lt_of_le hu.2 with h2 | h2
+    · rw [h2, hr2']
+      exact hrho1
+    have hlt : scaledR a H u i j < rho := hint u ⟨h1, h2⟩
+    linarith
+  have hsub : Icc e.1 e.2 ⊆ Icc 0 (H*s) := Icc_subset_Icc he1 he2
+  have hF1 : ∀ u ∈ Icc e.1 e.2, 1/8 ≤ prefixLocalM a H s u i := by
+    intro u hu
+    have hu' := hsub hu
+    unfold prefixLocalM
+    rw [if_pos hu']
+    unfold localCountM
+    have hj : j ∈ Finset.univ.filter (fun k => i ≠ k) := Finset.mem_filter.2 ⟨Finset.mem_univ _, hij.ne⟩
+    have hsingle := Finset.single_le_sum (f := fun k => (1 + scaledR a H u i k) ^ (-3:ℝ))
+        (fun k _ => Real.rpow_nonneg (by linarith [scaledR_nonneg a H u i k]) _) hj
+    have h2 : (2:ℝ) ^ (-3:ℝ) ≤ (1 + scaledR a H u i j) ^ (-3:ℝ) :=
+      Real.rpow_le_rpow_of_nonpos (by linarith [scaledR_nonneg a H u i j])
+        (by linarith [hrle u hu]) (by norm_num)
+    have h3 : (2:ℝ) ^ (-3:ℝ) = 1/8 := by
+      rw [Real.rpow_neg (by norm_num)]
+      norm_num
+    calc (1/8:ℝ) = (2:ℝ) ^ (-3:ℝ) := h3.symm
+      _ ≤ (1 + scaledR a H u i j) ^ (-3:ℝ) := h2
+      _ ≤ _ := hsingle
+  have hlen : tentHeight p a H s t i / 200 ≤ e.2 - e.1 := by
+    have hbdd : BddAbove ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+      isCompact_Icc.bddAbove_image hlip.continuous.continuousOn
+    have hsup : tentHeight p a H s t i ≤ sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+      le_csSup hbdd (Set.mem_image_of_mem _ ht)
+    have hlt : longTheta = 1/200 := rfl
+    have hmul : longTheta * tentHeight p a H s t i ≤
+        longTheta * sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+      mul_le_mul_of_nonneg_left hsup (by rw [hlt]; norm_num)
+    have hl' : e.2 - e.1 ≥ longTheta * sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) := hl
+    rw [hlt] at hmul hl'
+    linarith
+  have hJlen : tentHeight p a H s t i / 200 ≤
+      min e.2 (t + tentHeight p a H s t i / 2) - max e.1 (t - tentHeight p a H s t i / 2) := by
+    rw [min_def, max_def]
+    split_ifs <;> linarith [ht.1, ht.2]
+  have hJsub : Icc (max e.1 (t - tentHeight p a H s t i / 2))
+      (min e.2 (t + tentHeight p a H s t i / 2)) ⊆ Icc e.1 e.2 :=
+    Icc_subset_Icc (le_max_left _ _) (min_le_left _ _)
+  have hpt : ∀ u ∈ Icc (max e.1 (t - tentHeight p a H s t i / 2))
+      (min e.2 (t + tentHeight p a H s t i / 2)),
+      tentHeight p a H s t i / 16 ≤ tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i := by
+    intro u hu
+    have hu1 : e.1 ≤ u := le_trans (le_max_left _ _) hu.1
+    have hu2 : u ≤ e.2 := le_trans hu.2 (min_le_left _ _)
+    have hu3 : t - tentHeight p a H s t i / 2 ≤ u := le_trans (le_max_right _ _) hu.1
+    have hu4 : u ≤ t + tentHeight p a H s t i / 2 := le_trans hu.2 (min_le_right _ _)
+    have habs : |u - t| ≤ tentHeight p a H s t i / 2 := abs_le.2 ⟨by linarith, by linarith⟩
+    have htent : tentHeight p a H s t i / 2 ≤ tent t (tentHeight p a H s t i) u := by
+      unfold tent
+      exact le_max_of_le_right (by linarith)
+    have hF := hF1 u ⟨hu1, hu2⟩
+    have hhalf : 0 ≤ tentHeight p a H s t i / 2 := by linarith
+    calc tentHeight p a H s t i / 16 = (tentHeight p a H s t i / 2) * (1/8) := by ring
+      _ ≤ tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i :=
+        mul_le_mul htent hF (by norm_num) (le_trans hhalf htent)
+  have hint_g : Integrable (fun u => tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i) :=
+    tentK_int (fun u => prefixLocalM a H s u i) n (prefixLocalM_aesm p a ha H s hH hs i)
+      (fun u => by
+        rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+        exact prefixLocalM_le a H s u i) t _ _ h0 le_rfl
+  have hvol : volume.real (Icc (max e.1 (t - tentHeight p a H s t i / 2))
+      (min e.2 (t + tentHeight p a H s t i / 2))) =
+      min e.2 (t + tentHeight p a H s t i / 2) - max e.1 (t - tentHeight p a H s t i / 2) := by
+    rw [Measure.real, Real.volume_Icc, ENNReal.toReal_ofReal (by linarith)]
+  calc (tentHeight p a H s t i)^2/3200
+      = (tentHeight p a H s t i / 16) * (tentHeight p a H s t i / 200) := by ring
+    _ ≤ (tentHeight p a H s t i / 16) * (min e.2 (t + tentHeight p a H s t i / 2) -
+          max e.1 (t - tentHeight p a H s t i / 2)) :=
+        mul_le_mul_of_nonneg_left hJlen (by linarith)
+    _ = ∫ u in Icc (max e.1 (t - tentHeight p a H s t i / 2))
+          (min e.2 (t + tentHeight p a H s t i / 2)), tentHeight p a H s t i / 16 := by
+        rw [setIntegral_const, hvol, smul_eq_mul, mul_comm]
+    _ ≤ ∫ u in Icc (max e.1 (t - tentHeight p a H s t i / 2))
+          (min e.2 (t + tentHeight p a H s t i / 2)),
+          tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i :=
+        setIntegral_mono_on (integrableOn_const measure_Icc_lt_top.ne)
+          hint_g.integrableOn measurableSet_Icc hpt
+    _ ≤ ∫ u, tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i :=
+        setIntegral_le_integral hint_g (ae_of_all _ fun u =>
+          mul_nonneg (le_max_left _ _) (prefixLocalM_nonneg a H s u i))
+
 /-- G3: observation mass and incidence count at a fixed scale/cell. -/
 theorem observation_mass {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (H s rho : ℝ) (hH : speedScale p H) (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1)
@@ -122,7 +449,33 @@ theorem observation_mass {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
     (hl : longPassage p a H s i e) (t : ℝ) (ht : t ∈ Icc e.1 e.2) :
     ENNReal.ofReal (8*obsKappa) ≤ observations p a H s t i univ ∧
       observations p a H s t i univ ≤ 1 := by
-  sorry
+  have hH0 : 0 < H := speed_pos hH
+  have hE0 := tentEta_pos ha
+  have hL0 := ell_pos ha H hH0
+  obtain ⟨hlip, hfac⟩ := tent_height_facts p a ha H s hH hs i
+  obtain ⟨hsq, -, hI1, hdich⟩ := hfac t
+  have h0 : 0 ≤ tentHeight p a H s t i := le_trans (Real.sqrt_nonneg _) hsq
+  rw [observations_univ_eq p a ha H s hH0 hs t i h0]
+  constructor
+  · apply ENNReal.ofReal_le_ofReal
+    rcases hdich with hc1 | hc2
+    · have hcI := tent_integral_lower p a ha H s rho hH0 hs hrho i j hij e he hl t ht hlip h0
+      have key : ell p H / tentEta p * ((tentHeight p a H s t i)^2/3200) = 1/3200 := by
+        rw [show ell p H / tentEta p * ((tentHeight p a H s t i)^2/3200) =
+          (ell p H * (tentHeight p a H s t i)^2) / tentEta p / 3200 by ring, hc1,
+          div_self hE0.ne']
+      have hmono := mul_le_mul_of_nonneg_left hcI (div_nonneg hL0.le hE0.le)
+      calc 8 * obsKappa ≤ 1/3200 := by norm_num [obsKappa, longTheta]
+        _ = ell p H / tentEta p * ((tentHeight p a H s t i)^2/3200) := key.symm
+        _ ≤ _ := hmono
+    · have hone : ell p H / tentEta p *
+          ∫ u, tent t (tentHeight p a H s t i) u * prefixLocalM a H s u i = 1 := by
+        rw [div_mul_eq_mul_div, hc2, div_self hE0.ne']
+      rw [hone]
+      norm_num [obsKappa, longTheta]
+  · apply ENNReal.ofReal_le_one.2
+    rw [div_mul_eq_mul_div, div_le_one hE0]
+    exact hI1
 
 /-- G3: the number of excursions with a possible centre in the same cell.
 Every edge counted at most twice per companion in the proof. -/
