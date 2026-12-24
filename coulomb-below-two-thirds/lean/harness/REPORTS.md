@@ -276,3 +276,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior uniform scales for local Gaussian fit
 `posterior_rate_bounds` checked standard axioms. Choices d=n^(-.45), b=n^(-.48), G=2 n^.51, K=n^1.05, epsilon=n^(-.25), delta=1−n^(-.03) satisfy all local good-point and Gaussian-tail inequalities uniformly eventually.
+
+### W1 — B posterior uniform Fisher precision variation on cubes
+`fisher_var_eventually` kernel checked with standard axioms. The Fisher variation times N is bounded by K ell² d along the local closed cube, with K=N^1.05, uniformly eventually.
