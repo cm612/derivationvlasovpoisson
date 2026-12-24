@@ -139,6 +139,17 @@ theorem mult_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad C
 
 /-! ## Assembly -/
 
+/-- Two families of errors with small sums: the union of the two exceptional families of pairs serves for the sum. -/
+theorem SmallUpTo.add {F : Pred} {N : ℕ} {L : Restart N} {Z : ℝ → Config N} {U : Fin N → ℝ → Pos} {κ K c' Λ Λ' c c₁ c₂ : ℝ} {S : Finset (Fin N)} {X X' : Bool → ℝ → Fin N → Fin N → ℝ}
+    (hN : 1 ≤ N) (hh : 0 ≤ L.I.h) (hP : 0 ≤ L.I.P) (hs : 0 ≤ sStar2 F.E N) (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hc₁ : 2 * c ≤ c₁) (hc₂ : 2 * c ≤ c₂) (h2 : 2 ≤ (N : ℝ) ^ c)
+    (hmu : ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ mu F L Z back i j * mk F L Z back i j) (hX : ∀ back z, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ X back z i j) (hX' : ∀ back z, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ X' back z i j)
+    (h₁ : SmallUpTo F L Z U κ K c' Λ c₁ S X) (h₂ : SmallUpTo F L Z U κ K c' Λ' c₂ S X') : SmallUpTo F L Z U κ K c' (Λ + Λ') c S fun back z i j => X back z i j + X' back z i j := by
+  sorry
+
+/-- **Stability of the Vlasov flow** (L8312-8325): without variation the deviation on the suffix is bounded by the deviation at `b`.  Then `ℓ²/τ = L_time` on the inner level reduces the suffix to `propagation`. -/
+theorem err_le_dvv (hP : P.Ok) (hχ : RadialCutoff χ) : AlongList P Bs T pad Cf cf χ fun {N} F L Z U Λ₂ _ S => L.InnerL → (∀ i t, U i t = 0) → ∀ i ∈ S, err F L Z U i ≤ Λ₂ * dvv F L Z i := by
+  sorry
+
 /-- **The comparison of the two arrays on the suffix**, if the propagated errors `err` are small in the weighted norm. -/
 theorem suffix_compare (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c _ S => ∀ Λ₃ c₃ : ℝ, c₃ ≤ c → Λ₂ ≤ Λ₃ →
     SmallUpTo F L Z U κ K c' Λ₃ c₃ S (fun back _ i j => L.ℓ ^ 2 / scTau N * ∑ k ∈ (S.erase i).erase j,
@@ -147,7 +158,7 @@ theorem suffix_compare (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pa
       Λ₂ * Λ₃ * (L.I.P * sStar2 F.E N + tiny L c₃) := by
   sorry
 
-/-- **Inner level**: `U = 0`, `err ≤ C δ` by the stability of the Vlasov flow, and `ℓ²/τ = L_time`, so `propagation` applies. -/
+/-- **Inner level**: `U = 0`, `err_le_dvv`, and `ℓ²/τ = L_time`, so `propagation` applies. -/
 theorem suffix_inner (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ _ _ Λ₂ c _ S => L.InnerL → (∀ i t, U i t = 0) →
     ∑ i ∈ S, ∑ j ∈ S.erase i, |mu F L Z false i j * mk F L Z false i j * pairWork F L Z U false i j - mu F L Z true i j * mk F L Z true i j * pairWork F L Z U true i j| ≤
       Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c := by

@@ -40,13 +40,20 @@ theorem probe_disjoint (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ
           ∀ e, Fine F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') (M e 0) (M e 1) ∧ Q fun r => Z (M e r)} ≤ ENNReal.ofReal ((C * (z / scRf N) ^ 2 * m) ^ k / k.factorial) := by
   sorry
 
-/-- **Visits to two given paths on the two sides of an end of the step** (L7690-7735): for `v ≤ h w` and `y ≤ τ u`, the mark `k` passes a given path `w₁` within `v` at relative speed `≤ w` during the step and a given path `w₂` within `y`
-at relative speed `≤ u` during the rest of `[α, θ]` with probability `≤ C min(y,v)² max(y,v) w² u`; visits during the step only cost `≤ C h min(y,v)³ max(y,v) w³ u / (v y) · min(h, y/u)`-type bounds, stated here in the form used: the expected product of the
-durations' majorants. -/
+/-- **Visits to two given paths on the two sides of an end of the step** (L7690-7760): for `v ≤ h w` and `y ≤ τ u`, the mark `k` passes a given path `w₁` within `v` at relative speed `≤ w` during the step and a given path `w₂` within `y`
+at relative speed `≤ u` during the rest of `[α, θ]` with probability `≤ C min(y,v)² max(y,v) w² u`. -/
 theorem two_sided_visit (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ (s α a b θ : ℝ), 0 ≤ α → α ≤ a → a ≤ b → b ≤ θ → θ ≤ T → θ - α ≤ 1 / C → (s = a ∨ s = b) → ∀ (w₁ w₂ : Phase) (v w y u : ℝ), 0 < v → 0 < y → v ≤ (b - a) * w → y ≤ (θ - α) * u → w ≤ 1 → u ≤ 1 →
       RepulsiveChaos.markLaw E.f s {ζ | (∃ t ∈ Icc a b, ‖(E.φ t s ζ - E.φ t s w₁).1‖ ≤ v ∧ ‖(E.φ t s ζ - E.φ t s w₁).2‖ ≤ w) ∧ ∃ t ∈ Icc α a ∪ Icc b θ, ‖(E.φ t s ζ - E.φ t s w₂).1‖ ≤ y ∧ ‖(E.φ t s ζ - E.φ t s w₂).2‖ ≤ u} ≤
         ENNReal.ofReal (C * (min y v ^ 2 * max y v * w ^ 2 * u)) := by
+  sorry
+
+/-- **The overlapping past entry** (L7779-7792): both visits during the step.  The past edge spends a time `v/w` in an enlarged ball; the entry of `Θ` has no duration denominator and is integrated over its time `t'`.
+With `∫∫ min(w³, max(y,v)³/|t-t'|³) = O(h w² max(y,v))` over the two times. -/
+theorem overlap_visit (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ (s a b : ℝ), 0 ≤ a → a < b → b ≤ T → b - a ≤ 1 / C → (s = a ∨ s = b) → ∀ (w₁ w₂ : Phase) (v w y : ℝ), 0 < v → 0 < y → v ≤ (b - a) * w → w ≤ 1 →
+      ∫⁻ t' in Icc a b, RepulsiveChaos.markLaw E.f s {ζ | (∃ t ∈ Icc a b, ‖(E.φ t s ζ - E.φ t s w₁).1‖ ≤ v ∧ ‖(E.φ t s ζ - E.φ t s w₁).2‖ ≤ w) ∧ ‖(E.φ t' s ζ - E.φ t' s w₂).1‖ ≤ y} ≤
+        ENNReal.ofReal (C * (w / v * min y v ^ 3 * ((b - a) * w ^ 2 * max y v))) := by
   sorry
 
 /-- **The weighted impulse estimate** (`new:weightedA`, L6700-6800), conditional on the receivers: receivers with paths `x_r` and weights `w_r` of total mass `W₀` and mass `≤ W₀ y³ + B` in balls of radius `y ≥ r₀`; independent sources `Z_l`, `l ∈ J`.
@@ -88,7 +95,7 @@ theorem repeated_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a
     OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => ∀ z ∈ Icc (F.E.ε L.nn) (scRho L.nn),
       ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir L.nn ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k ≤ Λ₁ * scTau L.nn ^ 2 ∧
       ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
-        Λ₁ * (scTau L.nn * (scTau L.nn + scTau L.nn * L.I.h / scRf L.nn)) := by
+        Λ₁ * (scTau L.nn * (scTau L.nn + L.I.h ^ 2 / scRf L.nn)) := by
   sorry
 
 /-- The matrix terms (L7762-7955), light and heavy entries of the step matrix.  It uses the previous sums, applied to the same `S₀`. -/

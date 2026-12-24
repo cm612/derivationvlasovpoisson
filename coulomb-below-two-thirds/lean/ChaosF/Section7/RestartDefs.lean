@@ -157,7 +157,7 @@ structure PropSums (Jt : Set ℝ) : Prop where
   partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j *
     ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k ≤ Λ₁ * scTau N ^ 2
   repeated : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
-    Λ₁ * (N * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N))
+    Λ₁ * (N * scTau N * (charge N * scTau N + charge N * L.I.h ^ 2 / scRf N))
   mat : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ sl : Fin N → ℝ, DevBound F L back Z Λ S₀ sl →
     ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (matT F L back Z L.I.d S₀ sl i + matT F L back Z L.I.d S₀ sl k) ≤
       Λ₁ * (N * scTau N ^ 3 * (L.I.h ^ 3 * (charge N / L.I.d ^ 3) * (L.I.h + a0 L.I.d N))) + tiny L c / scTau N
