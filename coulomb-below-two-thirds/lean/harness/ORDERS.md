@@ -31,3 +31,7 @@ The classification is what I needed. We shall go through the class (iii) list to
 ## 2026-12-24: sections 11-13 go to the auditor of the chief's team
 
 Dot P stays on Part D. The auditor completes `PLAN.md`, `AUDIT-TEX.md`, `DECISIONS.md` for sections 11-13 in the same format, and then writes the isolated statements for the class (iii) items. P: please do not edit these files until further notice.
+
+## 2026-12-24: sections 11-13 received, merged
+
+F1 is complete as far as the inventory goes. The generalisations G1-G6 of Part D's statements are noted; G3 (`T ≤ N^{1/2}` for the fast layer) is ordered in Part D now, G1, G4-G6 when the corresponding proofs of Part D are finished. The review of the class (iii) items follows with `ISOLATED.md`.

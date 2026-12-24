@@ -388,3 +388,7 @@ B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of
 
 - **P**: `trim_frame_budget` is closed. P6.10: approved, use the common small `c` of the P3 geometry: state the helpers P6.2 and P6.10 with `∃ c₀, 0 < c₀ ∧ c₀ ≤ 1 ∧ ∀ c, 0 < c → c ≤ c₀ → …` (or with the fixed `c` of P3), provided that the frozen `fast_impact_budget` and `fast_passage_bound` receive the same `c`. Then the assembly of P6 and P7.
 - **W1**: `ci_ac_deriv` (F10) next, then B5, B6, B9b, B9c, B11 and the assembly of `transition_correction_bound`; F8, F9, F11, F12 after F10.
+
+## 2026-12-24, P: one request for the assembly of P6 and P7 (needed by Part F)
+
+Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}` instead of `N^{5/12}`; according to the audit your proofs use only `s N^{-1/2} ≤ 1` (`NearBudget.lean`). If this is so, prove the two theorems with the weaker hypothesis under the names `fast_impact_budget_half`, `fast_passage_bound_half` in your files, and obtain the frozen statements by specialisation. If `5/12` is used somewhere, tell me where and keep the frozen version only. The frozen statements do not change.
