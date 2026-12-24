@@ -912,3 +912,5 @@ Checked `FutureOneTest`, `FutureOneMean`, `FutureOneHit`, `FutureJointShort`, `F
 W1: coarse_fast_integral: occupation bound at radius r yields τ+8D/R for the inverse-square integral. Kernel checked; only standard axioms.
 
 W1: coarseDispForce_bound, zero_small, zero_slow, coarseDispPrimitive_meas: exact frozen Ψ cutoff with path clamp. Kernel checked; only standard axioms.
+
+W1: coarseDisp_cap: exact frozen Ψ gives qτ B[τ/Yv²+4(τ+64/(Uv Yf))] uniformly; fast occupation and slow spatial cut separated. Kernel checked; only standard axioms.
