@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section6.Proofs.Fixed2
+public import ChaosF.Section6.Proofs.Fixed
 public import ChaosF.Section6.PredDefs
 
 /-! # Part F, Section 6: the nodes of the predictor lemma `new:predlemma` (L5333-5925)
@@ -43,12 +45,12 @@ theorem staged_sum {n : ℕ} {Ω : Fin n → Type*} [∀ e, MeasurableSpace (Ω 
 /-! ## The fixed data -/
 
 /-- The fixed cutoffs exist. -/
-theorem exists_prof : ∃ P : Prof, P.Ok := by
-  sorry
+theorem exists_prof : ∃ P : Prof, P.Ok :=
+  ChaosF.Proofs.exists_prof_proof
 
 /-- The truncation `K_R` exists, with constants independent of `R`. -/
-theorem exists_trunc : ∃ B : ℕ → ℝ, ∀ R : ℝ, 0 < R → ∃ KR : Pos → Pos, IsTrunc B R KR := by
-  sorry
+theorem exists_trunc : ∃ B : ℕ → ℝ, ∀ R : ℝ, 0 < R → ∃ KR : Pos → Pos, IsTrunc B R KR :=
+  ChaosF.Proofs.exists_trunc_proof
 
 /-! ## Offsets -/
 

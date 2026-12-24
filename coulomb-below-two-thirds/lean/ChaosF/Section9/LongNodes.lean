@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section9.Proofs.WeightedSampling
+public import ChaosF.Section9.Proofs.LongParams
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section4.Frame
 
@@ -29,15 +31,15 @@ open S3 (sc eH eW Block Entries VisitTest ref live)
 theorem level_exponents : ∀ x ∈ Icc xe xD, let S : ℝ := 261 / 1000; let n := 1 + 3 * xT; let π := S3.ep; let m := S + xD; let mj := S + x
     xVd + 1 / 1000 < xVp x ∧ xVp x + 1 / 200 < xVs x ∧ -mj + 1 / 20000 < xVp x ∧ xVs x < 0 ∧ eW + 1 / 200 < xVs x ∧
     n + 2 * x - m + π + 3 * xVs x < -(5 / 100000) ∧ 2 * n + 2 * x + 2 * xD - m + 4 * xVp x < -(1 / 200) ∧
-    n + 2 * eW + 2 * x + π - mj - m + 3 * (xD - x) - 8 * (mj + xVs x) / 3 < -(1 / 100) := by
-  sorry
+    n + 2 * eW + 2 * x + π - mj - m + 3 * (xD - x) - 8 * (mj + xVs x) / 3 < -(1 / 100) :=
+  level_exponents_proof
 
 /-- The hypotheses `ad:parameters` and the inequality of `ad:count` at the longer scales. -/
 theorem long_params (C₁ : ℝ) (hC₁ : 1 ≤ C₁) :
     ∃ c : ℝ, 0 < c ∧ ∃ m N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, BetaRange D.β → likelihoodScale N ≤ D.k → D.k ≤ C₁ * likelihoodScale N →
       (par D).Admissible N c C₁ m ∧
-      ∀ V, sc xr N ≤ V → V ≤ 2 * (par D).Rmax N → sc xT N * S3.markMean (par D) N V / ((par D).HV N V * (par D).crowd N V) ≤ (N : ℝ) ^ (-c) := by
-  sorry
+      ∀ V, sc xr N ≤ V → V ≤ 2 * (par D).Rmax N → sc xT N * S3.markMean (par D) N V / ((par D).HV N V * (par D).crowd N V) ≤ (N : ℝ) ^ (-c) :=
+  long_params_proof C₁ hC₁
 
 /-! ## Probability -/
 
@@ -88,6 +90,19 @@ theorem list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ)
     ∃ γ : ℝ, 0 < γ ∧ ∀ CR : ℝ, 1 ≤ CR → ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → P.γ = γ → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ CR * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D := by
+  sorry
+
+/-- **The force tests above `b`** (L10056, L11196-11208): Bernstein at a polynomial mesh of times, signed and absolute, for all labels. -/
+theorem force_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ mc : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ P : Pm, mc ≤ P.mc → C₁ ≤ P.C → ∀ g < nSteps (longLen T N) te, ∀ (k : ℝ) (O : Finset (Fin N)), ForceTests P (longBlock E Z te g k O) E.f := by
+  sorry
+
+/-- **All the tests** (assembly of this section).  Order of the constants: `m ≥ m₁`, then `m₀, C_a` (`launch_tests`), `κ ≤ κ₀`, `γ` (`list_forest`; these do not depend on `CR`), then `k = ⌈CR p⌉` with `CR ≥ 4 C_a/γ`, so that
+`|O| ≤ γ k/4`, then `mc`, `C`.  The tests are made at the starts of the long intervals, of the slabs, and on the mesh of `force_tests`. -/
+theorem ready_tested (T pad Cf cf a : ℝ) (ha : 0 < a) (m₁ : ℕ) (κ₀ : ℝ) (hκ₀ : 0 < κ₀) (𝒵₀ : Finset ℝ) (h𝒵 : ∀ x ∈ 𝒵₀, 0 < x) :
+    ∃ P : Pm, P.Big m₁ κ₀ 𝒵₀ ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ g < nSteps (longLen T N) te, ∃ (k : ℝ) (O : Finset (Fin N)), (O.card : ℝ) ≤ P.γ / 4 * k ∧ Ready P (longBlock E Z te g k O) T pad Cf cf E.f := by
   sorry
 
 /-! ## The history on the long interval -/
@@ -154,8 +169,8 @@ theorem long_partners (T pad Cf cf : ℝ) :
 /-- **Sampling a list from weighted tests** (L10660-10668): if each of at most `N^m` target sets has weight at least `A`, a list of length `C (L Ω/A + 1)` meets all of them. -/
 theorem weighted_sampling (m : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∀ (ι : Type) [Fintype ι] (ω : ι → ℝ) (Ω A : ℝ), (∀ i, 0 ≤ ω i) → ∑ i, ω i ≤ Ω → 0 < A →
     ∀ 𝒯 : Finset (Finset ι), (𝒯.card : ℝ) ≤ (N : ℝ) ^ m → (∀ S ∈ 𝒯, A ≤ ∑ i ∈ S, ω i) →
-      ∃ Lst : Finset ι, (Lst.card : ℝ) ≤ C * (logScale N * Ω / A + 1) ∧ ∀ S ∈ 𝒯, ∃ i ∈ S, i ∈ Lst := by
-  sorry
+      ∃ Lst : Finset ι, (Lst.card : ℝ) ≤ C * (logScale N * Ω / A + 1) ∧ ∀ S ∈ 𝒯, ∃ i ∈ S, i ∈ Lst :=
+  weighted_sampling_proof m
 
 /-- **Weighted tubes on the long interval** (L10562-10660: `pc:capacity`, `refine:cap` and their versions at the speeds between `W_r/4` and `L⁴W`).  For a slab exponent `z` and a dyadic speed `U` there is a finite family of straight tubes on slabs
 of length `T' N^{-z}/max(1,U)`, of width `Λv` times `T' N^{-4z/3} W` (`U ≥ L⁴ W`) or `T' N^{-z} U/max(1,U)`, with total weight `≤ Λv k s² N^z/min(1,U)`, dominating the impulse received from `𝓑` on every interval by every regular label at this
@@ -195,7 +210,8 @@ theorem late_sources (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
   sorry
 
 /-- **The targets of the impulse `D'`** (L10692-10742, L10962-11006, L11042-11064), `D' = D` for the entries.  Outside `θ k D/D'` labels, a label `i` whose impulse from other groups reaches `D'` is ordinary, and for some level `x` it visits a test of the
-final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`. -/
+final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`.
+Here `δ < 0.036` is needed, so that `D'` is above the smallest level. -/
 theorem long_targets (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →

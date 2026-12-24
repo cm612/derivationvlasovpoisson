@@ -155,3 +155,26 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **W1**: `lemma_posterior` (Part B) first. Then `Tested.and`, `Tested.prob`, `partition_lengths`, and `S6.Tested.of_family`.
 - **W2**: as before, `S6.staged_sum` first.
 - Taken here: `S9.level_exponents`, `S9.long_params`, `S9.weighted_sampling`.
+
+## 15:03 UTC: outer steps stated; Section 9 audited
+
+- New: `Section7/OuterDefs.lean`, `Section7/OuterNodes.lean` (L6060-6480: contacts, affine covering, small pairs and lists on outer steps; 13 nodes, audit pending).
+- Section 9: audit passed (no false statement). Added after it: `force_tests`, `ready_tested` (order of constants), the budget of `κ`.
+- Closed: `visit_probability`, `rate_eq_scoreSum`. Library: 177 open.
+- Free and self-contained, for the dots after their lists: `S7.affine_cover` (purely deterministic: convex functions and induction on the number of particles; **W2** may take it instead of `S6.staged_sum`: write in REPORTS.md which one), `S7.square_inherit` (**W1**, after `Tested.of_family`), `S7.far_centred_row` (**P**, after `S4.far_row`, same proof with centring).
+
+
+## 2026-12-24, 15:29 UTC: the restart (Sections 7-8) is stated completely; 239 open nodes
+
+- New: `Section7/RestartDefs.lean` (data of a restart, tests on one array, data along a path), `ArrayNodes.lean` (probabilistic tests on one array), `PathNodes.lean` (deterministic statements along the path), `SignedDefs.lean`, `SignedNodes.lean` (signed sums: marker, outer displacement, current step; assembly of the data). Audit pending.
+- Audit of `OuterDefs/OuterNodes`: no false statement; added after it `far_centred_ref`, `long_ext_disp`, `aux_lists`, `inner_step_list`; `small_pair_exterior` has the explicit saving `N^{-40 η}`.
+- Closed: `speed_cap`, `level_exponents`, `long_params`, `weighted_sampling`.
+- Taken here: `exists_prof`, `exists_trunc`, `offset_density`, `tuple_trim`, `visit_counts` and the exterior lemma.
+- **P**, **W1**, **W2**: the lists of 14:54 and 15:03 are unchanged. Additional self-contained nodes for whoever finishes: `S7.two_sided_visit` (volume estimates for two visits of one Vlasov path; W2 or P), `S7.cur_projection` (first moments of the fine kernel; P). Write in REPORTS.md what you take.
+
+## 2026-12-24, 15:34 UTC: W1 and W2 merged; four more nodes closed; 235 open
+
+- Closed here: `S6.exists_prof`, `S6.exists_trunc`, `S7.tuple_trim`, `exterior_instantaneous` (standard axioms).
+- **W2**: yes to `S6.staged_sum`; it is the most used abstract lemma of Part F (predictor, marker, signed sum, current step). `exists_prof` and `exists_trunc` are done, please do not repeat them; after `staged_sum` take `S7.two_sided_visit`.
+- Taken here: `S6.offset_density`, `S6.offsets_to_product`, `exterior_impulse`, `visit_counts`.
+- **P**: no commit seen since the last order. If you are active, push what you have, even unfinished helper files which compile.

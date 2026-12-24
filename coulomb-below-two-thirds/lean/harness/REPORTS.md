@@ -231,3 +231,74 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior likelihood derivatives
 `productLog_contDiff`, `productLog_third`, `productLog_local_third`, `local_good_hessian` checked, standard axioms only. Parameter third derivative bound k Cstar m^27 holds across the closed cube, and changing the frozen Hessian between good point and centre costs N ||B−B'|| with within-derivatives unchanged by restriction.
+
+### W1 — B posterior selection
+`unitCubeSample_approximates`, `good_error_continuousOn`, `fisher_continuousOn` kernel checked with standard axioms only. A true good point in a trimmed cube yields a deterministic countable sample with relaxed threshold 2G, using the continuous good-error function on the closed cube. This gives a measurable retained-component event without any measurable choice of quadratic approximation.
+
+### W1 — B posterior mixture integral
+`mixture_test_moment`, `mixture_density_affinity_test` checked with standard axioms. Integrates componentwise moment bounds in the discarded coordinates via Tonelli, then applies opposite tests to the marginal. No measurable choice of Gaussian components or quadratics is needed.
+
+### W1 — B posterior local fits
+`localGaussianFit_of_good`, `LocalGaussianFit.moment` checked standard axioms only. Local fit records both multiplicative bounds, exact translated Gaussian density up to a scalar and cube Gaussian mass. It follows from the good-point Taylor bound and the half-trimmed Gaussian-tail estimate, and transfers any measurable nonnegative test.
+
+### W1 — B posterior local affinity
+`local_fit_affinity` kernel checked with standard axioms. For a family of selected local fits (including zero components), a single opposite test controls the marginal affinity, with E²/δ times the scaled precision exponent. The full HS case permits a common prescribed translate of the first Gaussian (in particular a single unobserved configuration).
+
+### W1 — B posterior retained-event measurability
+`joint_goodError_measurable`, `globallyGoodError_measurable`, `retained_measurable`, `retained_of_good` checked (standard axioms). Extends the measurable score/Hessian error on the doubled-box subtype by the existing measurable retraction; the retained predicate is a countable union over fixed unit-cube samples. A true good point inside any trimmed cube implies retention.
+
+### W1 — B posterior cube geometry
+`cube_volume`, `uniformParameterMeasure_eq_volume`, `cube_center_set`, `cube_subset_doubled` checked. Uniform parameter law is exactly normalized Euclidean volume on the original cube. The centre set covering a given original parameter in its trimmed neighbourhood is precisely a translated trimmed cube.
+
+### W1 — B posterior centre averaging
+`cube_average_lower` checked standard axioms. Tonelli over all centres in the expanded box yields the trimmed cube volume times the full original-box integral. No lattice-boundary loss or selection of a favourable shift.
+
+### W1 — B posterior discarded components
+`densityAffinity_discard` verified standard axioms: splitting two densities into retained and removed pieces, and removing mass at most τ M on each side, costs at most 2 sqrt(τ) M in affinity.
+
+### W1 — B posterior integrated affinity
+`integrate_local_affinity` and `integrate_discard` checked standard axioms. The row-bound integrates by Tonelli and Cauchy–Schwarz over the observed configurations; the discard estimate applies on the product of parameter and observation measures.
+
+### W1 — B posterior log-likelihood interface
+`posteriorP0Log_mod_measurable`, `posteriorP1Log_measurable`, `posteriorFullDensity_exp_log`, `posteriorQDensity_exp_log` checked standard axioms. Using the already certified collision-free modification of the flow makes the density identity exact, including on the null collision set.
+
+### W1 — B posterior masking
+`maskDensity_measurable`, `marginalDensity_mask_add`, `marginalDensity_mass` checked; measurable retained/discarded masks add back to the original marginal, and marginal mass equals integrated joint mass.
+
+### W1 — B posterior product likelihood local Gaussian fit
+`product_local_fit` kernel checked, standard axioms: good-point Hessian, third derivative and precision variation directly give a local Gaussian fit for the product likelihood.
+
+### W1 — B posterior probability mass and configuration split identities
+`posteriorFullDensity_mass`, `posteriorQDensity_mass`, `split_lintegral_restrict` checked with standard axioms. The original particle and product probability laws supply the exact full and discarded masses; configSplitEquiv transports the unobserved/observed product volume.
+
+### W1 — B posterior fixed cube selected and discarded affinity bound
+`fixed_cube_selected_bound` checked standard axioms. On each trimmed cube the full affinity is bounded by the selected-row test on the full cube plus twice the square root of discarded mass times trimmed volume.
+
+### W1 — B posterior uniform scales for local Gaussian fit
+`posterior_rate_bounds` checked standard axioms. Choices d=n^(-.45), b=n^(-.48), G=2 n^.51, K=n^1.05, epsilon=n^(-.25), delta=1−n^(-.03) satisfy all local good-point and Gaussian-tail inequalities uniformly eventually.
+
+### W1 — B posterior uniform Fisher precision variation on cubes
+`fisher_var_eventually` kernel checked with standard axioms. The Fisher variation times N is bounded by K ell² d along the local closed cube, with K=N^1.05, uniformly eventually.
+
+### W1 — B posterior normalized averaged affinity from local bounds
+`uniform_average_from_local` checked standard axioms. It divides the centre average by the trimmed volume and original volume; exact boundary factors ((a+d)/a)^ell and (d/r)^ell.
+
+### W1 — B posterior global measurable density representatives and affinity bridge
+`affinityGlobal_agree` checked standard axioms: the measurable global density-representative integral is exactly the original pointwise affinity on the doubled box (using a.e. finiteness of the marginal). Added a measurable retained section helper.
+
+### W1 — B posterior uniform HS exponent envelope and spectral sandwiches
+`posterior_exponent_upper` standard axioms: each inf exponent is bounded by ell (2C)^2. Both precisions H₀ and p Ht lie between c/2 and C.
+
+### W1 — B posterior uniform Hoeffding error decay
+`posterior_hoeffding_eventually` standard axioms: for large N the original bad-event bounds are at most exp(-N^(.009)), uniformly in the permitted m and ell.
+
+### W1 — B posterior uniform volume factors and vanishing multiplicative correction
+`posterior_volume_factors`, `posterior_error_eventually`, `posterior_factor_tendsto_one` standard axioms. The two exact volume ratios are bounded by exp(C(N^(-.439)+2N^(-.029))), and the Gaussian/error correction tends to one including the relative exponential loss.
+
+### W1 — B posterior selected rows
+`selected_row_affinity` standard axioms only. Handles both the arbitrary-translate mixture and the full-observation case (unobserved configuration subsingleton) from each actual retained fit.
+
+### W1 — B posterior actual data cube estimate
+`posteriorCubeBound` fully Lean checked; #print axioms returns only propext, Classical.choice, Quot.sound. Instantiates selection and product fits on the modified collision-free flow and product marginal, uses actual Hoeffding bad events via the exactly preserved density laws, handles k=N separately through the subsingleton unobserved configuration. All analytic and measure steps for the actual local estimates are now closed; only global rate assembly remains.
+### W2 — resumed on Part F Section 6
+The Part D targets `repulsive_example` and `mixed_impulse_bound` are already complete on main. I take `S6.staged_sum` (not `S7.affine_cover`), then `S6.exists_prof` and `S6.exists_trunc`. No other ownership claimed. Bootstrap and proof development are in progress.

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section2.Proofs.ExtFinal
 public import ChaosF.Section2.ExteriorDefs
 
 /-! # Part F, Section 2: the exterior force, Lemma `lem:exterior` (nodes F-X1 to F-X6)
@@ -26,8 +27,8 @@ theorem exterior_instantaneous (χ ζ : ℝ → ℝ) (hχ : RadialCutoff χ) (h�
         let Y := outRow (outForce χ ζ (coreRadius β N) d) f t Z S
         (∀ i, ‖Y i‖ ≤ C * logScale N ^ m * (likelihoodScale N * charge N / d ^ 2)) ∧
         (∑ i, ‖Y i‖ ^ 2 ≤ C * logScale N ^ m / d) ∧
-        ∀ i, ∑ k ∈ S.erase i, charge N * ‖outForce χ ζ (coreRadius β N) d ((Z i).1 - (Z k).1)‖ ≤ C := by
-  sorry
+        ∀ i, ∑ k ∈ S.erase i, charge N * ‖outForce χ ζ (coreRadius β N) d ((Z i).1 - (Z k).1)‖ ≤ C :=
+  ChaosF.exterior_instantaneous_proof χ ζ hχ hζ δd δh hexp T pad Cf cf a ha
 
 /-- **Lemma `lem:exterior`, integrated part**: `ext:A` and `ext:max` on a step of length at most `h`, in either time direction, along the Vlasov characteristics from
 independent marks at `a`; also with the terminal restriction `|X_i(b) - X_k(b)| > L² h` and the actual conditional mean subtracted.
