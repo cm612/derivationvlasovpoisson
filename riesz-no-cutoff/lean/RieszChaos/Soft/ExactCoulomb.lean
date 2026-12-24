@@ -20,7 +20,7 @@ use the regularised profile `f^{d_N}` and the regularised particle flow.
 The displayed identity of TeX 3361–3366 is formalised by
 `ExactCoulombStoppedRemainderSmall` together with `exactCoulombRHS`, with
 first passage of the exact likelihood `Λ_{N,s}` at `γ log N` defined inside
-the horizon `[0,T]` by `softFirstPassage`.  The estimates of TeX 3369–3382
+the horizon `[0,T]` by `softFirstPassage`.  The estimates of TeX 3369–3392
 are stated separately as explicit OPEN analytic nodes:
 
 * `exactCoulomb_first_integral_bound`: the first integral is bounded by
@@ -28,15 +28,31 @@ are stated separately as explicit OPEN analytic nodes:
 * `exactCoulomb_projection_bound`: the two-particle projection kernel of
   `P^d` with `T^a - T^d` and its transpose has second norm
   `O(d √ℓ)` (`a = N^{-2/3}`, TeX 3374–3378);
-* `exactCoulomb_softerror_bound_displayed`: the `eq:softerror` error of the
-  exact-Coulomb comparison is bounded by the displayed quantity
-  `C(N^{-1/2} d^{-1} a^{-1/2} + N^{-1} d^{-3} a^{-1/2})`
-  (TeX 3379–3382), with `exactCoulomb_softerror_bound_log` recording the
-  "up to logarithms" variant with an explicit `(1 + log N)^k` factor.
+* `exactCoulomb_softerror_bound_truncated`: the `L²(G_s)` norm of the
+  terminal supremum of the **truncated** error `E^trunc` is bounded,
+  up to logarithms, by `C(N^{-1/2} d^{-1} a^{-1/2} +
+  N^{-1} d^{-3} a^{-1/2})` (TeX 3379–3382);
+* `exactCoulomb_softerror_bound_discarded`: the `L¹(G_s)` norm of the
+  terminal supremum of the **discarded** error `E^disc = E - E^trunc`
+  is bounded, up to logarithms, by `C(a d^{-3} + sqrt N a d^{-1})`
+  (TeX 3385–3392).
+
+The main correction relative to the earlier draft is that the exact-flow
+transport derivative in `exactCoulombBackwardError` uses the untruncated
+Coulomb force and cannot have finite `L²(G_s)` norm (the repeated pair
+contains `K(x_i-x_j)` times a velocity gradient of `P^d`).  We therefore
+introduce the explicit first-order operator
+`exactCoulombTruncatedTransportOperator` (free transport plus the
+truncated acceleration built from `K^a = regularisedKernel 2 χ a`,
+`a = N^{-2/3}`), define `exactCoulombBackwardErrorTruncated` from it, and
+set `E^disc := E - E^trunc`.  In `E^trunc` the quadratic kernel uses
+`T^a - T^d` (as in `exactCoulombProjectionKernel`); the remaining
+difference `T - T^a` appears only in `E^disc`
+(`exactCoulombBackwardDiscardedQuadraticKernel`).
 
 All definitions are total.  Degenerate parameters: `N = 0, 1` have
-`ℓ_N = 0`, and `d_0 = 0`; the estimates are asserted for sufficiently large
-`N` (`1 ≤ N` or `2 ≤ N`), and `a_N = N^{-2/3}` is only used for `N ≥ 2`.
+`ℓ_N = 0`, and `d_0 = 0`; the estimates are asserted eventually
+(`∀ᶠ N in atTop`), where `d_N > 0` and `a_N = N^{-2/3} > 0` for `N ≥ 2`.
 Existence of the exact Vlasov frame and of the regularised operator/Pkernel
 data is separated into explicit OPEN nodes; no cited theorem is used as an
 axiom and no hypothesis of `ExactCoulombSetup` is an assertion of the paper
@@ -143,6 +159,20 @@ structure ExactCoulombOperators (T0 : ℝ) (f : ℝ → Phase → ℝ) (χ : ℝ
   Pkernel_bounded : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N →
     ∀ s ∈ softTimeInterval T0, ∀ t ∈ softTimeInterval T0,
       ∀ z z' : Phase, |Pkernel N s t z z'| ≤ C / softCutoffScale σ N
+  /-- Differentiability in the initial time variable, not merely an `fderiv`
+  junk value at nondifferentiable points (needed by the explicit truncated
+  first-order operator). -/
+  Pkernel_differentiable_s : ∀ N : ℕ, ∀ s ∈ softTimeInterval T0,
+    ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+      DifferentiableWithinAt ℝ (fun r : ℝ => Pkernel N r t z z')
+        (softTimeInterval T0) s
+  /-- Uniform-in-`N` `O(d^{-3})` bound on the first phase derivative of
+  `Pkernel` (TeX 3383). -/
+  Pkernel_phase_deriv_bounded : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N →
+    ∀ s ∈ softTimeInterval T0, ∀ t ∈ softTimeInterval T0,
+      ∀ z z' : Phase,
+        ‖fderiv ℝ (fun p : Phase × Phase => Pkernel N s t p.1 p.2) (z, z')‖ ≤
+          C / (softCutoffScale σ N) ^ 3
   Pkernel_symmetric : ∀ N : ℕ, ∀ s ∈ softTimeInterval T0,
     ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
       Pkernel N s t z z' = Pkernel N s t z' z
@@ -158,10 +188,12 @@ structure ExactCoulombOperators (T0 : ℝ) (f : ℝ → Phase → ℝ) (χ : ℝ
 /-- **OPEN existence node (exact-Coulomb operator data).**  Given the exact
 profile and exact Vlasov frame, the regularised operators `T^d`, the
 regularised propagator `U^d`, a continuous bounded kernel representative of
-`P^d = I-(U^d)^*U^d` with `‖P^d‖_∞ ≲ d^{-1}`, separate centring/symmetry,
-and spectral resolutions of `A_t^d = -P^d_{0,t}` exist on `[0,T0]`.  This
-is the regularised backward-data package of TeX 496–505/3357–3371 adapted
-to the exact profile and the interval `[0,T0]`; it is not proved here. -/
+`P^d = I-(U^d)^*U^d` with `‖P^d‖_∞ ≲ d^{-1}`, initial-time
+differentiability of `P^d` and a uniform `O(d^{-3})` bound on its first
+phase derivative (TeX 3383), separate centring/symmetry, and spectral
+resolutions of `A_t^d = -P^d_{0,t}` exist on `[0,T0]`.  This is the
+regularised backward-data package of TeX 496–505/3357–3371 adapted to the
+exact profile and the interval `[0,T0]`; it is not proved here. -/
 theorem exists_exactCoulombOperators {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (hb : ExactCoulombBase σ T0 χ f)
     {Φ : ℝ → ℝ → Phase → Phase} (hΦ : IsSoftVlasovFrameOn T0 f Φ) :
@@ -366,6 +398,313 @@ noncomputable def exactCoulombBackwardError {σ T0 : ℝ} {χ : ℝ → ℝ}
       (pulledBackKernel 2 f D.Φ s) -
     pairKernelAverage (exactCoulombBackwardQuadraticKernel D N s t) Z
 
+/-! ## Explicit truncated first-order transport operator -/
+
+/-- The position tangent vector `(w, 0)` in phase space. -/
+def phasePositionTangent (w : Pos) : Phase :=
+  (w, (0 : Pos))
+
+/-- The velocity tangent vector `(0, w)` in phase space. -/
+def phaseVelocityTangent (w : Pos) : Phase :=
+  ((0 : Pos), w)
+
+/-- Directional derivative of a pair kernel `P` in the position component of
+its first phase variable. -/
+noncomputable def pairKernelPositionDerivFirst (P : Phase → Phase → ℝ)
+    (z z' : Phase) (w : Pos) : ℝ :=
+  fderiv ℝ (fun p : Phase × Phase => P p.1 p.2) (z, z')
+    (phasePositionTangent w, (0 : Phase))
+
+/-- Directional derivative of a pair kernel `P` in the velocity component of
+its first phase variable. -/
+noncomputable def pairKernelVelocityDerivFirst (P : Phase → Phase → ℝ)
+    (z z' : Phase) (w : Pos) : ℝ :=
+  fderiv ℝ (fun p : Phase × Phase => P p.1 p.2) (z, z')
+    (phaseVelocityTangent w, (0 : Phase))
+
+/-- Directional derivative of a pair kernel `P` in the position component of
+its second phase variable. -/
+noncomputable def pairKernelPositionDerivSecond (P : Phase → Phase → ℝ)
+    (z z' : Phase) (w : Pos) : ℝ :=
+  fderiv ℝ (fun p : Phase × Phase => P p.1 p.2) (z, z')
+    ((0 : Phase), phasePositionTangent w)
+
+/-- Directional derivative of a pair kernel `P` in the velocity component of
+its second phase variable. -/
+noncomputable def pairKernelVelocityDerivSecond (P : Phase → Phase → ℝ)
+    (z z' : Phase) (w : Pos) : ℝ :=
+  fderiv ℝ (fun p : Phase × Phase => P p.1 p.2) (z, z')
+    ((0 : Phase), phaseVelocityTangent w)
+
+/-- The physical exact-backward pair kernel at time `r`:
+`Pkernel N r t` evaluated at the backward Vlasov characteristics
+`Φ 0 r` of the two phase points. -/
+noncomputable def exactCoulombPhysicalKernel {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (t r : ℝ) (z z' : Phase) : ℝ :=
+  D.ops.Pkernel N r t (D.Φ 0 r z) (D.Φ 0 r z')
+
+/-- The free-transport part of the explicit first-order operator: the
+`r`-derivative of the physical kernel at fixed positions plus the velocity
+terms `v_i · ∇_{x_i}` and `v_j · ∇_{x_j}` of the pair statistic
+`N^{-1} ∑_{i<j} P(Z_i, Z_j)`. -/
+noncomputable def exactCoulombFreeTransportTerm {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) : ℝ :=
+  let P : Phase → Phase → ℝ := fun z z' => exactCoulombPhysicalKernel D N t s z z'
+  (N : ℝ)⁻¹ * ∑ i : Fin N, ∑ j : Fin N,
+    if i < j then
+      derivWithin (fun r : ℝ => exactCoulombPhysicalKernel D N t r (Z i) (Z j))
+          (softTimeInterval T) s +
+        pairKernelPositionDerivFirst P (Z i) (Z j) (configVelocity Z i) +
+        pairKernelPositionDerivSecond P (Z i) (Z j) (configVelocity Z j)
+    else 0
+
+/-- The truncated-force part of the explicit first-order operator: the
+velocity-gradient terms of `N^{-1} ∑_{i<j} P(Z_i, Z_j)` multiplied by the
+truncated acceleration `regularisedAcceleration χ a Z` with
+`a = N^{-2/3}` (`K^a = regularisedKernel 2 χ a`). -/
+noncomputable def exactCoulombTruncatedForceTerm {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Z : Config N) : ℝ :=
+  let P : Phase → Phase → ℝ := fun z z' => exactCoulombPhysicalKernel D N t s z z'
+  let a : ℝ := exactTruncationScale N
+  let acc : Fin N → Pos := fun i => regularisedAcceleration χ a Z i
+  (N : ℝ)⁻¹ * ∑ i : Fin N, ∑ j : Fin N,
+    if i < j then
+      pairKernelVelocityDerivFirst P (Z i) (Z j) (acc i) +
+        pairKernelVelocityDerivSecond P (Z i) (Z j) (acc j)
+    else 0
+
+/-- The explicit first-order transport operator with the force
+`K^a = regularisedKernel 2 χ a`, `a = N^{-2/3}`: free transport of the
+physical pair kernel plus `K^a` in the velocity derivatives.  This replaces
+the exact-flow derivative `softTransportDerivative` in the truncated
+backward error. -/
+noncomputable def exactCoulombTruncatedTransportOperator {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) : ℝ :=
+  exactCoulombFreeTransportTerm D T N s t Z +
+    exactCoulombTruncatedForceTerm D N s t Z
+
+/-- The backward physical quadratic kernel `P Q + Q^* P` for an arbitrary
+difference kernel `Q`, with `P = P_{s,t}^d` in physical variables and
+integration against `μ = f_s dz`. -/
+noncomputable def exactCoulombBackwardQuadraticKernelOf {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Q : Phase → Phase → ℝ) : Phase → Phase → ℝ :=
+  fun z z' =>
+    kernelComposition (vlasovMeasure f s)
+        (fun w w' => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w')) Q z z' +
+      kernelComposition (vlasovMeasure f s) (transposedKernel Q)
+        (fun w w' => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w')) z z'
+
+/-- The exact backward difference kernel `T^d - T` (physical variables),
+used in `exactCoulombBackwardQuadraticKernel`. -/
+noncomputable def exactCoulombBackwardQExact {σ : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (N : ℕ) (s : ℝ) (z z' : Phase) : ℝ :=
+  regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s z z' -
+    linearisedKernel 2 f s z z'
+
+/-- The truncated backward difference kernel `T^a - T^d` (physical
+variables), with `a = N^{-2/3}` and `d = N^{-σ}`. -/
+noncomputable def exactCoulombBackwardQTruncated {σ : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (N : ℕ) (s : ℝ) (z z' : Phase) : ℝ :=
+  regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s z z' -
+    regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s z z'
+
+/-- The discarded backward difference kernel `T - T^a` (physical
+variables). -/
+noncomputable def exactCoulombBackwardQDiscarded {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (N : ℕ) (s : ℝ) (z z' : Phase) : ℝ :=
+  linearisedKernel 2 f s z z' -
+    regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s z z'
+
+/-- The truncated backward quadratic kernel: the difference kernel is
+`T^a - T^d` with `a = N^{-2/3}` and `d = N^{-σ}` (the same convention as
+`exactCoulombProjectionKernel`). -/
+noncomputable def exactCoulombBackwardTruncatedQuadraticKernel {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) : Phase → Phase → ℝ :=
+  exactCoulombBackwardQuadraticKernelOf D N s t (exactCoulombBackwardQTruncated (σ := σ) (χ := χ) (f := f) N s)
+
+/-- The discarded backward quadratic kernel: the difference kernel is
+`T - T^a` (physical variables), so that `T - T^a` is confined to the
+discarded error `E^disc` and does not appear in `E^trunc`. -/
+noncomputable def exactCoulombBackwardDiscardedQuadraticKernel {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) : Phase → Phase → ℝ :=
+  exactCoulombBackwardQuadraticKernelOf D N s t (exactCoulombBackwardQDiscarded (χ := χ) (f := f) N s)
+
+/-- `exactCoulombBackwardQuadraticKernelOf` with `T^d - T` is the exact
+backward quadratic kernel of `exactCoulombBackwardError`. -/
+lemma exactCoulombBackwardQuadraticKernel_eq_of {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f) (N : ℕ) (s t : ℝ) :
+    exactCoulombBackwardQuadraticKernel D N s t =
+      exactCoulombBackwardQuadraticKernelOf D N s t
+        (exactCoulombBackwardQExact (σ := σ) (χ := χ) (f := f) N s) := by
+  rfl
+
+/-- The truncated exact-Coulomb backward error `E^trunc`: the same
+expression as `exactCoulombBackwardError`, with the exact-flow transport
+derivative replaced by the explicit first-order operator
+`exactCoulombTruncatedTransportOperator` (force `K^a`) and with `T_s`
+replaced by `T_s^a` in the pairing and quadratic terms.  The quadratic
+kernel here is `T^a - T^d` and enters with the positive sign; equivalently
+`E^trunc` is `F^trunc + B_N(b_s^d) + <P,T_s^a> - B_N(P(T_s^d-T_s^a)
++ (T_s^d-T_s^a)^*P)`. -/
+noncomputable def exactCoulombBackwardErrorTruncated {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) : ℝ :=
+  exactCoulombTruncatedTransportOperator D T N s t Z +
+    pairKernelAverage
+      (bKernel (fun (r : ℝ) (z z' : Phase) =>
+        regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f r z z') s) Z +
+    kernelPairing (vlasovMeasure f 0) (D.ops.Pkernel N s t)
+      (regularisedPulledBackKernel 2 χ (exactTruncationScale N) f D.Φ s) +
+    pairKernelAverage (exactCoulombBackwardTruncatedQuadraticKernel D N s t) Z
+
+/-- The discarded exact-Coulomb backward error `E^disc := E - E^trunc`. -/
+noncomputable def exactCoulombBackwardErrorDisc {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) : ℝ :=
+  exactCoulombBackwardError D T N s t Z -
+    exactCoulombBackwardErrorTruncated D T N s t Z
+
+/-- A double sum over ordered pairs `i < j` with `N ≤ 1` vanishes. -/
+lemma sum_fin_fin_if_lt_eq_zero_of_le_one {N : ℕ} (hN : N ≤ 1)
+    (g : Fin N → Fin N → ℝ) :
+    (∑ i : Fin N, ∑ j : Fin N, if i < j then g i j else 0) = 0 := by
+  apply Finset.sum_eq_zero
+  intro i _
+  apply Finset.sum_eq_zero
+  intro j _
+  have hnot : ¬ i < j := by
+    intro hij
+    have hi : (i : ℕ) < N := i.isLt
+    have hj : (j : ℕ) < N := j.isLt
+    omega
+  simp [hnot]
+
+/-- The explicit truncated free-transport term vanishes for `N ≤ 1`
+(there are no pairs). -/
+theorem exactCoulombFreeTransportTerm_eq_zero_of_le_one {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (hN : N ≤ 1) (s t : ℝ) (Z : Config N) :
+    exactCoulombFreeTransportTerm D T N s t Z = 0 := by
+  unfold exactCoulombFreeTransportTerm
+  dsimp only
+  have hsum := sum_fin_fin_if_lt_eq_zero_of_le_one hN
+    (fun i j : Fin N =>
+      derivWithin (fun r : ℝ => exactCoulombPhysicalKernel D N t r (Z i) (Z j))
+          (softTimeInterval T) s +
+        pairKernelPositionDerivFirst
+            (fun z z' => exactCoulombPhysicalKernel D N t s z z') (Z i) (Z j)
+            (configVelocity Z i) +
+        pairKernelPositionDerivSecond
+            (fun z z' => exactCoulombPhysicalKernel D N t s z z') (Z i) (Z j)
+            (configVelocity Z j))
+  rw [hsum, mul_zero]
+
+/-- The explicit truncated-force term vanishes for `N ≤ 1` (there are no
+pairs). -/
+theorem exactCoulombTruncatedForceTerm_eq_zero_of_le_one {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (hN : N ≤ 1) (s t : ℝ) (Z : Config N) :
+    exactCoulombTruncatedForceTerm D N s t Z = 0 := by
+  unfold exactCoulombTruncatedForceTerm
+  dsimp only
+  have hsum := sum_fin_fin_if_lt_eq_zero_of_le_one hN
+    (fun i j : Fin N =>
+      pairKernelVelocityDerivFirst
+          (fun z z' => exactCoulombPhysicalKernel D N t s z z') (Z i) (Z j)
+          (regularisedAcceleration χ (exactTruncationScale N) Z i) +
+        pairKernelVelocityDerivSecond
+          (fun z z' => exactCoulombPhysicalKernel D N t s z z') (Z i) (Z j)
+          (regularisedAcceleration χ (exactTruncationScale N) Z j))
+  rw [hsum, mul_zero]
+
+/-- The explicit first-order truncated operator splits into its free
+transport and truncated-force parts. -/
+theorem exactCoulombTruncatedTransportOperator_eq {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) :
+    exactCoulombTruncatedTransportOperator D T N s t Z =
+      exactCoulombFreeTransportTerm D T N s t Z +
+        exactCoulombTruncatedForceTerm D N s t Z := rfl
+
+/-- The explicit truncated transport operator vanishes for `N ≤ 1`. -/
+theorem exactCoulombTruncatedTransportOperator_eq_zero_of_le_one {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (hN : N ≤ 1) (s t : ℝ) (Z : Config N) :
+    exactCoulombTruncatedTransportOperator D T N s t Z = 0 := by
+  rw [exactCoulombTruncatedTransportOperator_eq,
+    exactCoulombFreeTransportTerm_eq_zero_of_le_one D T N hN,
+    exactCoulombTruncatedForceTerm_eq_zero_of_le_one D N hN]
+  ring
+
+/-- `E = E^trunc + E^disc`, by definition of `E^disc`. -/
+theorem exactCoulombBackwardError_eq_truncated_add_disc {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) :
+    exactCoulombBackwardError D T N s t Z =
+      exactCoulombBackwardErrorTruncated D T N s t Z +
+        exactCoulombBackwardErrorDisc D T N s t Z := by
+  unfold exactCoulombBackwardErrorDisc
+  ring
+
+/-- The discarded error is the difference `E - E^trunc`. -/
+theorem exactCoulombBackwardErrorDisc_eq_sub {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N) :
+    exactCoulombBackwardErrorDisc D T N s t Z =
+      exactCoulombBackwardError D T N s t Z -
+        exactCoulombBackwardErrorTruncated D T N s t Z := rfl
+
+/-- Pointwise kernel identity behind the split of `T - T^a` into the
+discarded part: `(T^d - T) + (T^a - T^d) = -(T - T^a)`. -/
+lemma exactCoulombQuadraticKernelDifference_split {σ : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ}
+    (N : ℕ) (s : ℝ) (z z' : Phase) :
+    (regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s z z' -
+        linearisedKernel 2 f s z z') +
+      (regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s z z' -
+        regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s z z') =
+    - (linearisedKernel 2 f s z z' -
+        regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s z z') := by
+  ring
+
+/-- Pointwise integrand identity for the composition `P Q`: the exact and
+truncated quadratic integrands sum to minus the discarded integrand. -/
+lemma exactCoulombQuadraticIntegrandFirst_split {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} {D : ExactCoulombSetup σ T0 χ f}
+    (N : ℕ) (s t : ℝ) (z z' w : Phase) :
+    (D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) *
+        (regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s w z' -
+          linearisedKernel 2 f s w z')) +
+      (D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) *
+        (regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s w z' -
+          regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s w z')) =
+    - (D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) *
+        (linearisedKernel 2 f s w z' -
+          regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s w z')) := by
+  ring
+
+/-- Pointwise integrand identity for the transposed composition `Q^* P`. -/
+lemma exactCoulombQuadraticIntegrandTransposed_split {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} {D : ExactCoulombSetup σ T0 χ f}
+    (N : ℕ) (s t : ℝ) (z z' w : Phase) :
+    ((regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s w z -
+          linearisedKernel 2 f s w z) *
+        D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z')) +
+      ((regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s w z -
+          regularisedLinearisedKernel 2 χ (softCutoffScale σ N) f s w z) *
+        D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z')) =
+    - ((linearisedKernel 2 f s w z -
+          regularisedLinearisedKernel 2 χ (exactTruncationScale N) f s w z) *
+        D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z')) := by
+  ring
+
 /-- The inner terminal supremum `sup_{s ≤ t ≤ T} |E_{s,t}|` of the
 exact-Coulomb backward error, valued in `ℝ≥0∞` (cf. `backwardErrorInnerSup`
 of `RieszChaos.Estimates.Backward`). -/
@@ -394,7 +733,48 @@ noncomputable def exactCoulombBackwardErrorL2 {σ T0 : ℝ} {χ : ℝ → ℝ}
     (T : ℝ) (N : ℕ) (s : ℝ) : ℝ≥0∞ :=
   (exactCoulombBackwardErrorSquaredL2 D T N s) ^ ((1 : ℝ) / 2)
 
-/-- The displayed error factor of TeX 3380–3382:
+/-- The inner terminal supremum `sup_{s ≤ t ≤ T} |E^trunc_{s,t}|` of the
+truncated exact-Coulomb backward error, valued in `ℝ≥0∞`. -/
+noncomputable def exactCoulombBackwardErrorTruncatedInnerSup {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s : ℝ) (Z : Config N) : ℝ≥0∞ :=
+  sSup (Set.range fun r : Set.Icc s T =>
+    ENNReal.ofReal |exactCoulombBackwardErrorTruncated D T N s r.1 Z|)
+
+/-- The squared `L²(G_s)` norm (`G_s = productLaw f s N`) of the terminal
+supremum of the truncated exact-Coulomb backward error. -/
+noncomputable def exactCoulombBackwardErrorTruncatedSquaredL2 {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s : ℝ) : ℝ≥0∞ :=
+  ∫⁻ Z : Config N,
+    (exactCoulombBackwardErrorTruncatedInnerSup D T N s Z) ^ 2
+      ∂(productLaw f s N)
+
+/-- The `L²(G_s)` norm (`G_s = productLaw f s N`) of the terminal supremum
+of the truncated exact-Coulomb backward error, as an `ℝ≥0∞` quantity. -/
+noncomputable def exactCoulombBackwardErrorTruncatedL2 {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s : ℝ) : ℝ≥0∞ :=
+  (exactCoulombBackwardErrorTruncatedSquaredL2 D T N s) ^ ((1 : ℝ) / 2)
+
+/-- The inner terminal supremum `sup_{s ≤ t ≤ T} |E^disc_{s,t}|` of the
+discarded exact-Coulomb backward error, valued in `ℝ≥0∞`. -/
+noncomputable def exactCoulombBackwardErrorDiscInnerSup {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s : ℝ) (Z : Config N) : ℝ≥0∞ :=
+  sSup (Set.range fun r : Set.Icc s T =>
+    ENNReal.ofReal |exactCoulombBackwardErrorDisc D T N s r.1 Z|)
+
+/-- The `L¹(G_s)` norm (`G_s = productLaw f s N`) of the terminal supremum
+of the discarded exact-Coulomb backward error, as a nonnegative Lebesgue
+integral in `ℝ≥0∞`. -/
+noncomputable def exactCoulombBackwardErrorDiscL1 {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s : ℝ) : ℝ≥0∞ :=
+  ∫⁻ Z : Config N, exactCoulombBackwardErrorDiscInnerSup D T N s Z
+    ∂(productLaw f s N)
+
+/-- The displayed truncated error factor of TeX 3380–3382:
 `N^{-1/2} d^{-1} a^{-1/2} + N^{-1} d^{-3} a^{-1/2}`, with
 `d = N^{-σ}` and `a = N^{-2/3}`. -/
 noncomputable def exactCoulombErrorFactor (σ : ℝ) (N : ℕ) : ℝ :=
@@ -408,19 +788,47 @@ noncomputable def exactCoulombErrorFactor (σ : ℝ) (N : ℕ) : ℝ :=
 noncomputable def exactCoulombErrorFactorLog (σ : ℝ) (N k : ℕ) : ℝ :=
   (1 + Real.log (N : ℝ)) ^ k * exactCoulombErrorFactor σ N
 
-/-- **OPEN analytic node (`eq:softerror` error bound, TeX 3379–3382).**
-For fixed `T ∈ (0,T0]`, the exact-Coulomb errors are eventually bounded,
-uniformly in `s ∈ [0,T]`, by the displayed scale with `d=N^{-σ}` and
-`a=N^{-2/3}`, up to logarithms. The explicit `(1+log N)^k` factor formalises
-"up to logarithms"; no stronger constant-only bound is asserted. -/
-theorem exactCoulomb_softerror_bound {σ T0 : ℝ} {χ : ℝ → ℝ}
+/-- The displayed discarded-force factor of TeX 3385–3392:
+`a d^{-3} + sqrt N · a d^{-1}`, with `d = N^{-σ}` and `a = N^{-2/3}`. -/
+noncomputable def exactCoulombDiscardFactor (σ : ℝ) (N : ℕ) : ℝ :=
+  exactTruncationScale N * (softCutoffScale σ N) ^ (-3 : ℝ) +
+    Real.sqrt (N : ℝ) * exactTruncationScale N *
+      (softCutoffScale σ N) ^ (-1 : ℝ)
+
+/-- The discarded-force factor with an explicit power of `1 + log N`. -/
+noncomputable def exactCoulombDiscardFactorLog (σ : ℝ) (N k : ℕ) : ℝ :=
+  (1 + Real.log (N : ℝ)) ^ k * exactCoulombDiscardFactor σ N
+
+/-- **OPEN analytic node (truncated `eq:softerror` bound, TeX 3379–3382).**
+For fixed `T ∈ (0,T0]`, the `L²(G_s)` norms (`G_s = productLaw f s N`) of
+the terminal suprema of the truncated exact-Coulomb backward error
+`E^trunc` are eventually bounded, uniformly in `s ∈ [0,T]`, by
+`C (1 + log N)^k (N^{-1/2} d^{-1} a^{-1/2} + N^{-1} d^{-3} a^{-1/2})`
+with `d = N^{-σ}` and `a = N^{-2/3}`.  This replaces the false bound for
+the untruncated exact-flow error. -/
+theorem exactCoulomb_softerror_bound_truncated {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
     {T : ℝ} (hTpos : 0 < T) (hT : T ≤ T0) :
-    ∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop, ∀ s ∈ Set.Icc (0 : ℝ) T,
-      exactCoulombBackwardErrorL2 D T N s ≤
-        ENNReal.ofReal (C * exactCoulombErrorFactorLog σ N k) := by
+    ∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ s ∈ Set.Icc (0 : ℝ) T,
+        exactCoulombBackwardErrorTruncatedL2 D T N s ≤
+          ENNReal.ofReal (C * exactCoulombErrorFactorLog σ N k) := by
   sorry
 
+/-- **OPEN analytic node (discarded-force bound, TeX 3385–3392).** For
+fixed `T ∈ (0,T0]`, the `L¹(G_s)` norms (`G_s = productLaw f s N`) of the
+terminal suprema of the discarded exact-Coulomb backward error
+`E^disc = E - E^trunc` are eventually bounded, uniformly in `s ∈ [0,T]`,
+by `C (1 + log N)^k (a d^{-3} + sqrt N · a d^{-1})` with `d = N^{-σ}` and
+`a = N^{-2/3}`. -/
+theorem exactCoulomb_softerror_bound_discarded {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    {T : ℝ} (hTpos : 0 < T) (hT : T ≤ T0) :
+    ∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ s ∈ Set.Icc (0 : ℝ) T,
+        exactCoulombBackwardErrorDiscL1 D T N s ≤
+          ENNReal.ofReal (C * exactCoulombDiscardFactorLog σ N k) := by
+  sorry
 
 /-! ## Degenerate parameters of the exact-Coulomb scales -/
 
@@ -465,5 +873,368 @@ lemma exactCoulombErrorFactor_nonneg (σ : ℝ) (N : ℕ) :
   exact add_nonneg (mul_nonneg (mul_nonneg hNpow0 hd1) ha)
     (mul_nonneg (mul_nonneg hNpow1 hd3) ha)
 
+lemma one_add_log_nat_nonneg (N : ℕ) : 0 ≤ 1 + Real.log (N : ℝ) := by
+  rcases Nat.eq_zero_or_pos N with rfl | hpos
+  · simp
+  · have hNge : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hpos
+    linarith [Real.log_nonneg hNge]
+
+lemma exactCoulombErrorFactorLog_nonneg {σ : ℝ} (N k : ℕ) :
+    0 ≤ exactCoulombErrorFactorLog σ N k := by
+  unfold exactCoulombErrorFactorLog
+  exact mul_nonneg (pow_nonneg (one_add_log_nat_nonneg N) k)
+    (exactCoulombErrorFactor_nonneg σ N)
+
+lemma exactTruncationScale_nonneg (N : ℕ) : 0 ≤ exactTruncationScale N := by
+  unfold exactTruncationScale
+  exact Real.rpow_nonneg (Nat.cast_nonneg N) _
+
+@[simp] lemma exactCoulombDiscardFactor_zero {σ : ℝ} (hσ : 0 < σ) :
+    exactCoulombDiscardFactor σ 0 = 0 := by
+  unfold exactCoulombDiscardFactor
+  simp only [Nat.cast_zero, exactTruncationScale_zero, softCutoffScale_zero hσ,
+    Real.sqrt_zero]
+  have h3 : (0 : ℝ) ^ (-3 : ℝ) = 0 := Real.zero_rpow (by norm_num)
+  have h1 : (0 : ℝ) ^ (-1 : ℝ) = 0 := Real.zero_rpow (by norm_num)
+  rw [h3, h1]
+  norm_num
+
+@[simp] lemma exactCoulombDiscardFactor_one (σ : ℝ) :
+    exactCoulombDiscardFactor σ 1 = 2 := by
+  unfold exactCoulombDiscardFactor
+  simp [exactTruncationScale, softCutoffScale_one, Real.one_rpow]
+  norm_num
+
+lemma exactCoulombDiscardFactor_nonneg (σ : ℝ) (N : ℕ) :
+    0 ≤ exactCoulombDiscardFactor σ N := by
+  unfold exactCoulombDiscardFactor
+  have ha : 0 ≤ exactTruncationScale N := exactTruncationScale_nonneg N
+  have hd3 : 0 ≤ (softCutoffScale σ N) ^ (-3 : ℝ) :=
+    Real.rpow_nonneg (softCutoffScale_nonneg σ N) _
+  have hd1 : 0 ≤ (softCutoffScale σ N) ^ (-1 : ℝ) :=
+    Real.rpow_nonneg (softCutoffScale_nonneg σ N) _
+  have hsqrt : 0 ≤ Real.sqrt (N : ℝ) := Real.sqrt_nonneg _
+  exact add_nonneg (mul_nonneg ha hd3)
+    (mul_nonneg (mul_nonneg hsqrt ha) hd1)
+
+lemma exactCoulombDiscardFactorLog_nonneg {σ : ℝ} (N k : ℕ) :
+    0 ≤ exactCoulombDiscardFactorLog σ N k := by
+  unfold exactCoulombDiscardFactorLog
+  exact mul_nonneg (pow_nonneg (one_add_log_nat_nonneg N) k)
+    (exactCoulombDiscardFactor_nonneg σ N)
+
+
+/-! ## Support lemmas: linearity and the split of `E^disc` -/
+
+/-- Linearity of the kernel composition in its right-hand kernel under
+integrability. -/
+lemma kernelComposition_sub_right {μ : Measure Phase}
+    {P Q₁ Q₂ : Phase → Phase → ℝ} {z z' : Phase}
+    (h₁ : Integrable (fun w : Phase => P z w * Q₁ w z') μ)
+    (h₂ : Integrable (fun w : Phase => P z w * Q₂ w z') μ) :
+    kernelComposition μ P (fun w w' => Q₁ w w' - Q₂ w w') z z' =
+      kernelComposition μ P Q₁ z z' - kernelComposition μ P Q₂ z z' := by
+  unfold kernelComposition
+  have hfun : (fun w : Phase => P z w * (Q₁ w z' - Q₂ w z')) =
+      fun w : Phase => P z w * Q₁ w z' - P z w * Q₂ w z' := by
+    funext w
+    ring
+  rw [hfun, integral_sub h₁ h₂]
+
+/-- Linearity of the kernel composition in its right-hand kernel under
+integrability (sum form). -/
+lemma kernelComposition_add_right {μ : Measure Phase}
+    {P Q₁ Q₂ : Phase → Phase → ℝ} {z z' : Phase}
+    (h₁ : Integrable (fun w : Phase => P z w * Q₁ w z') μ)
+    (h₂ : Integrable (fun w : Phase => P z w * Q₂ w z') μ) :
+    kernelComposition μ P (fun w w' => Q₁ w w' + Q₂ w w') z z' =
+      kernelComposition μ P Q₁ z z' + kernelComposition μ P Q₂ z z' := by
+  unfold kernelComposition
+  have hfun : (fun w : Phase => P z w * (Q₁ w z' + Q₂ w z')) =
+      fun w : Phase => P z w * Q₁ w z' + P z w * Q₂ w z' := by
+    funext w
+    ring
+  rw [hfun, integral_add h₁ h₂]
+
+/-- Linearity of the transposed kernel composition in its right-hand kernel
+under integrability. -/
+lemma kernelComposition_transposed_sub_right {μ : Measure Phase}
+    {P Q₁ Q₂ : Phase → Phase → ℝ} {z z' : Phase}
+    (h₁ : Integrable (fun w : Phase => Q₁ w z * P w z') μ)
+    (h₂ : Integrable (fun w : Phase => Q₂ w z * P w z') μ) :
+    kernelComposition μ (transposedKernel (fun w w' => Q₁ w w' - Q₂ w w')) P z z' =
+      kernelComposition μ (transposedKernel Q₁) P z z' -
+        kernelComposition μ (transposedKernel Q₂) P z z' := by
+  unfold kernelComposition transposedKernel
+  have hfun : (fun w : Phase => (Q₁ w z - Q₂ w z) * P w z') =
+      fun w : Phase => Q₁ w z * P w z' - Q₂ w z * P w z' := by
+    funext w
+    ring
+  rw [hfun, integral_sub h₁ h₂]
+
+/-- Linearity of the transposed kernel composition in its right-hand kernel
+under integrability (sum form). -/
+lemma kernelComposition_transposed_add_right {μ : Measure Phase}
+    {P Q₁ Q₂ : Phase → Phase → ℝ} {z z' : Phase}
+    (h₁ : Integrable (fun w : Phase => Q₁ w z * P w z') μ)
+    (h₂ : Integrable (fun w : Phase => Q₂ w z * P w z') μ) :
+    kernelComposition μ (transposedKernel (fun w w' => Q₁ w w' + Q₂ w w')) P z z' =
+      kernelComposition μ (transposedKernel Q₁) P z z' +
+        kernelComposition μ (transposedKernel Q₂) P z z' := by
+  unfold kernelComposition transposedKernel
+  have hfun : (fun w : Phase => (Q₁ w z + Q₂ w z) * P w z') =
+      fun w : Phase => Q₁ w z * P w z' + Q₂ w z * P w z' := by
+    funext w
+    ring
+  rw [hfun, integral_add h₁ h₂]
+
+/-- Negation of the kernel composition in its right-hand kernel. -/
+lemma kernelComposition_neg_right {μ : Measure Phase}
+    {P Q : Phase → Phase → ℝ} {z z' : Phase} :
+    kernelComposition μ P (fun w w' => -Q w w') z z' =
+      -kernelComposition μ P Q z z' := by
+  unfold kernelComposition
+  have hfun : (fun w : Phase => P z w * -Q w z') =
+      fun w : Phase => -(P z w * Q w z') := by
+    funext w
+    ring
+  rw [hfun, integral_neg]
+
+/-- Negation of the transposed kernel composition in its right-hand kernel. -/
+lemma kernelComposition_transposed_neg_right {μ : Measure Phase}
+    {P Q : Phase → Phase → ℝ} {z z' : Phase} :
+    kernelComposition μ (transposedKernel (fun w w' => -Q w w')) P z z' =
+      -kernelComposition μ (transposedKernel Q) P z z' := by
+  unfold kernelComposition transposedKernel
+  have hfun : (fun w : Phase => (-Q w z) * P w z') =
+      fun w : Phase => -(Q w z * P w z') := by
+    funext w
+    ring
+  rw [hfun, integral_neg]
+
+/-- Integrability of the two compositions of a difference kernel `Q` with
+the backward physical kernel `P^d` at fixed `(z,z')`. -/
+def ExactCoulombQuadraticIntegrableOn {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (z z' : Phase) (Q : Phase → Phase → ℝ) : Prop :=
+  Integrable (fun w : Phase =>
+      D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) * Q w z')
+      (vlasovMeasure f s) ∧
+    Integrable (fun w : Phase =>
+      Q w z * D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z'))
+      (vlasovMeasure f s)
+
+/-- Linearity of the backward quadratic kernel `P Q + Q^* P` in the
+difference kernel `Q` under integrability. -/
+lemma exactCoulombBackwardQuadraticKernelOf_sub_apply {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Q₁ Q₂ : Phase → Phase → ℝ) (z z' : Phase)
+    (h₁ : Integrable (fun w : Phase =>
+      D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) * Q₁ w z')
+      (vlasovMeasure f s))
+    (h₂ : Integrable (fun w : Phase =>
+      D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) * Q₂ w z')
+      (vlasovMeasure f s))
+    (h₃ : Integrable (fun w : Phase =>
+      Q₁ w z * D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z'))
+      (vlasovMeasure f s))
+    (h₄ : Integrable (fun w : Phase =>
+      Q₂ w z * D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z'))
+      (vlasovMeasure f s)) :
+    exactCoulombBackwardQuadraticKernelOf D N s t
+        (fun w w' => Q₁ w w' - Q₂ w w') z z' =
+      exactCoulombBackwardQuadraticKernelOf D N s t Q₁ z z' -
+        exactCoulombBackwardQuadraticKernelOf D N s t Q₂ z z' := by
+  unfold exactCoulombBackwardQuadraticKernelOf
+  have hfirst := kernelComposition_sub_right
+    (μ := vlasovMeasure f s)
+    (P := fun w w' : Phase => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w'))
+    (Q₁ := Q₁) (Q₂ := Q₂) (z := z) (z' := z') h₁ h₂
+  have hsecond := kernelComposition_transposed_sub_right
+    (μ := vlasovMeasure f s)
+    (P := fun w w' : Phase => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w'))
+    (Q₁ := Q₁) (Q₂ := Q₂) (z := z) (z' := z') h₃ h₄
+  rw [hfirst, hsecond]
+  ring
+
+/-- Linearity of the backward quadratic kernel in the difference kernel
+under integrability (sum form). -/
+lemma exactCoulombBackwardQuadraticKernelOf_add_apply {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Q₁ Q₂ : Phase → Phase → ℝ) (z z' : Phase)
+    (h₁ : Integrable (fun w : Phase =>
+      D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) * Q₁ w z')
+      (vlasovMeasure f s))
+    (h₂ : Integrable (fun w : Phase =>
+      D.ops.Pkernel N s t (D.Φ 0 s z) (D.Φ 0 s w) * Q₂ w z')
+      (vlasovMeasure f s))
+    (h₃ : Integrable (fun w : Phase =>
+      Q₁ w z * D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z'))
+      (vlasovMeasure f s))
+    (h₄ : Integrable (fun w : Phase =>
+      Q₂ w z * D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s z'))
+      (vlasovMeasure f s)) :
+    exactCoulombBackwardQuadraticKernelOf D N s t
+        (fun w w' => Q₁ w w' + Q₂ w w') z z' =
+      exactCoulombBackwardQuadraticKernelOf D N s t Q₁ z z' +
+        exactCoulombBackwardQuadraticKernelOf D N s t Q₂ z z' := by
+  unfold exactCoulombBackwardQuadraticKernelOf
+  have hfirst := kernelComposition_add_right
+    (μ := vlasovMeasure f s)
+    (P := fun w w' : Phase => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w'))
+    (Q₁ := Q₁) (Q₂ := Q₂) (z := z) (z' := z') h₁ h₂
+  have hsecond := kernelComposition_transposed_add_right
+    (μ := vlasovMeasure f s)
+    (P := fun w w' : Phase => D.ops.Pkernel N s t (D.Φ 0 s w) (D.Φ 0 s w'))
+    (Q₁ := Q₁) (Q₂ := Q₂) (z := z) (z' := z') h₃ h₄
+  rw [hfirst, hsecond]
+  ring
+
+/-- Negation of the backward quadratic kernel in the difference kernel
+under integrability. -/
+lemma exactCoulombBackwardQuadraticKernelOf_neg_apply {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Q : Phase → Phase → ℝ) (z z' : Phase) :
+    exactCoulombBackwardQuadraticKernelOf D N s t
+        (fun w w' => -Q w w') z z' =
+      -exactCoulombBackwardQuadraticKernelOf D N s t Q z z' := by
+  unfold exactCoulombBackwardQuadraticKernelOf
+  rw [kernelComposition_neg_right,
+    kernelComposition_transposed_neg_right]
+  ring
+
+/-- Pointwise split of the exact backward quadratic kernel into the
+discarded (`T - T^a`) and truncated (`T^a - T^d`) quadratic kernels:
+`Q_{exact} + Q_{disc} + Q_{trunc} = 0`, hence
+`quad_exact = -(quad_disc + quad_trunc)`. -/
+lemma exactCoulombBackwardQuadraticKernel_split_apply {σ T0 : ℝ}
+    {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (z z' : Phase)
+    (hDisc : ExactCoulombQuadraticIntegrableOn D N s t z z'
+      (exactCoulombBackwardQDiscarded (χ := χ) (f := f) N s))
+    (hTrunc : ExactCoulombQuadraticIntegrableOn D N s t z z'
+      (exactCoulombBackwardQTruncated (σ := σ) (χ := χ) (f := f) N s)) :
+    exactCoulombBackwardQuadraticKernel D N s t z z' =
+      -(exactCoulombBackwardDiscardedQuadraticKernel D N s t z z' +
+        exactCoulombBackwardTruncatedQuadraticKernel D N s t z z') := by
+  have hQ : exactCoulombBackwardQExact (σ := σ) (χ := χ) (f := f) N s =
+      fun w w' : Phase =>
+        -(exactCoulombBackwardQDiscarded (χ := χ) (f := f) N s w w' +
+          exactCoulombBackwardQTruncated (σ := σ) (χ := χ) (f := f) N s w w') := by
+    funext w w'
+    unfold exactCoulombBackwardQExact exactCoulombBackwardQDiscarded
+      exactCoulombBackwardQTruncated
+    ring
+  rw [exactCoulombBackwardQuadraticKernel_eq_of D N s t, hQ]
+  rw [exactCoulombBackwardQuadraticKernelOf_neg_apply D N s t _ z z']
+  rw [exactCoulombBackwardQuadraticKernelOf_add_apply D N s t _ _ z z'
+    hDisc.1 hTrunc.1 hDisc.2 hTrunc.2]
+  unfold exactCoulombBackwardDiscardedQuadraticKernel
+    exactCoulombBackwardTruncatedQuadraticKernel
+  ring
+
+/-- Linearity of `pairKernelAverage` under pointwise addition. -/
+lemma pairKernelAverage_add_kernels {N : ℕ} (P Q : Phase → Phase → ℝ)
+    (Z : Config N) :
+    pairKernelAverage (fun z z' => P z z' + Q z z') Z =
+      pairKernelAverage P Z + pairKernelAverage Q Z := by
+  unfold pairKernelAverage
+  have hsum : (∑ i : Fin N, ∑ j : Fin N,
+      if i < j then (P (Z i) (Z j) + Q (Z i) (Z j)) else 0) =
+      (∑ i : Fin N, ∑ j : Fin N, if i < j then P (Z i) (Z j) else 0) +
+        (∑ i : Fin N, ∑ j : Fin N, if i < j then Q (Z i) (Z j) else 0) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    split_ifs <;> simp
+  rw [hsum, mul_add]
+
+/-- Negation of `pairKernelAverage`. -/
+lemma pairKernelAverage_neg_kernel {N : ℕ} (P : Phase → Phase → ℝ)
+    (Z : Config N) :
+    pairKernelAverage (fun z z' => -P z z') Z =
+      -pairKernelAverage P Z := by
+  unfold pairKernelAverage
+  have hsum : (∑ i : Fin N, ∑ j : Fin N,
+      if i < j then -(P (Z i) (Z j)) else 0) =
+      -(∑ i : Fin N, ∑ j : Fin N, if i < j then P (Z i) (Z j) else 0) := by
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    split_ifs <;> simp
+  rw [hsum]
+  ring
+
+
+/-- Splitting the exact backward quadratic pair average into the discarded
+and truncated parts under integrability. -/
+lemma pairKernelAverage_quadratic_split {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (N : ℕ) (s t : ℝ) (Z : Config N)
+    (hQuad : ∀ i j : Fin N, i < j →
+      ExactCoulombQuadraticIntegrableOn D N s t (Z i) (Z j)
+          (exactCoulombBackwardQDiscarded (χ := χ) (f := f) N s) ∧
+        ExactCoulombQuadraticIntegrableOn D N s t (Z i) (Z j)
+          (exactCoulombBackwardQTruncated (σ := σ) (χ := χ) (f := f) N s)) :
+    pairKernelAverage (exactCoulombBackwardQuadraticKernel D N s t) Z =
+      -(pairKernelAverage (exactCoulombBackwardDiscardedQuadraticKernel D N s t) Z +
+        pairKernelAverage (exactCoulombBackwardTruncatedQuadraticKernel D N s t) Z) := by
+  have hmain :
+      (∑ i : Fin N, ∑ j : Fin N,
+          if i < j then exactCoulombBackwardQuadraticKernel D N s t (Z i) (Z j) else 0) =
+        -((∑ i : Fin N, ∑ j : Fin N,
+            if i < j then exactCoulombBackwardDiscardedQuadraticKernel D N s t (Z i) (Z j) else 0) +
+          (∑ i : Fin N, ∑ j : Fin N,
+            if i < j then exactCoulombBackwardTruncatedQuadraticKernel D N s t (Z i) (Z j) else 0)) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hij : i < j
+    · simp only [hij, ↓reduceIte]
+      rw [exactCoulombBackwardQuadraticKernel_split_apply D N s t (Z i) (Z j)
+        (hQuad i j hij).1 (hQuad i j hij).2]
+    · simp [hij]
+  unfold pairKernelAverage
+  rw [hmain]
+  ring
+
+/-- Decomposition of the discarded error `E^disc = E - E^trunc`: it consists
+of the difference between the exact-flow transport derivative and the
+explicit truncated first-order operator, the difference of the pairings
+`T - T^a`, and the discarded quadratic kernel with `T - T^a`.  In
+particular `T - T^a` appears only here and not in `E^trunc`. -/
+lemma exactCoulombBackwardErrorDisc_eq_decomposition {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} (D : ExactCoulombSetup σ T0 χ f)
+    (T : ℝ) (N : ℕ) (s t : ℝ) (Z : Config N)
+    (hQuad : ∀ i j : Fin N, i < j →
+      ExactCoulombQuadraticIntegrableOn D N s t (Z i) (Z j)
+          (exactCoulombBackwardQDiscarded (χ := χ) (f := f) N s) ∧
+        ExactCoulombQuadraticIntegrableOn D N s t (Z i) (Z j)
+          (exactCoulombBackwardQTruncated (σ := σ) (χ := χ) (f := f) N s)) :
+    exactCoulombBackwardErrorDisc D T N s t Z =
+      (softTransportDerivative T (D.S N)
+          (fun r Z => pairKernelAverage
+            (fun z z' : Phase =>
+              D.ops.Pkernel N r t (D.Φ 0 r z) (D.Φ 0 r z')) Z) s Z -
+        exactCoulombTruncatedTransportOperator D T N s t Z) +
+      (kernelPairing (vlasovMeasure f 0) (D.ops.Pkernel N s t)
+          (pulledBackKernel 2 f D.Φ s) -
+        kernelPairing (vlasovMeasure f 0) (D.ops.Pkernel N s t)
+          (regularisedPulledBackKernel 2 χ (exactTruncationScale N) f D.Φ s)) +
+      pairKernelAverage (exactCoulombBackwardDiscardedQuadraticKernel D N s t) Z := by
+  have hsplit := pairKernelAverage_quadratic_split D N s t Z hQuad
+  unfold exactCoulombBackwardErrorDisc exactCoulombBackwardError
+    exactCoulombBackwardErrorTruncated
+  rw [hsplit]
+  ring
 
 end RieszChaos

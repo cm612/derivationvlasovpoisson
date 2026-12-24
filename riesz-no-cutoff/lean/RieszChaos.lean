@@ -13,6 +13,7 @@ public import RieszChaos.ProofsB.KernelBridge
 public import RieszChaos.ProofsB.InterfaceAudit
 public import RieszChaos.ProofsB.RowIntegrability
 public import RieszChaos.ProofsB.RowBound
+public import RieszChaos.ProofsB.ExactCoulombLeadingLimits
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
