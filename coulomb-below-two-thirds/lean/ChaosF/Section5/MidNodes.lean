@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.CanonRows
 public import ChaosF.Section5.Proofs.AvgSums
 public import ChaosF.Section5.Proofs.VisitWeightMain
 public import ChaosF.Section5.Proofs.VisitTime
@@ -153,8 +154,8 @@ theorem canon_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ)
             (∀ i, ∑ j ∈ Dᶜ.erase i, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N)) ∧
             (∀ i j, |prim (radialForce χ (midK χ Kt N) (R1 N)) (Z i) (Z j)| ≤ C * (charge N / scRho N)) ∧
             ∀ S' : Finset (Fin N), (S'ᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N → ∀ i,
-              |∑ j ∈ S'.erase i, prim (fun x => midK χ Kt N x - radialForce χ (midK χ Kt N) (R1 N) x) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N) := by
-  sorry
+              |∑ j ∈ S'.erase i, prim (fun x => midK χ Kt N x - radialForce χ (midK χ Kt N) (R1 N) x) (Z i) (Z j)| ≤ (N : ℝ) ^ (-c) * (scH N / muPlus (scH N) N) :=
+  ChaosF.Proofs.canon_rows_proof χ hχ Bs T pad Cf cf a ha
 
 /-- **The canonical lists** (L4284-4306): the choice of `S_t` depends on the configuration at `t` only. -/
 theorem canon_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
