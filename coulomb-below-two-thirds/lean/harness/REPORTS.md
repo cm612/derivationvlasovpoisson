@@ -216,3 +216,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — posterior joint derivative measurability
 `Proofs/PosteriorJointDerivatives.lean` compiled: coordinate difference quotients along in-box lines with measurable endpoint chosen away from current coordinate. Joint score and Hessian measurable on cube × observation, including all faces. This enables measurable good-point selection via countable dense witnesses or continuous norm maxima.
+
+### W1 — B posterior local quadratic
+`quadratic_at_good_error` and `local_quadratic_gaussian` compile under Lean 4.37.0; #print axioms returns only propext, Classical.choice, Quot.sound. The local error is 6(G+K ell² d) ell d², and the completed-square Gaussian mean is inside the half-trimmed cube by G/(Nc)≤b/2. No frozen statement changed.
