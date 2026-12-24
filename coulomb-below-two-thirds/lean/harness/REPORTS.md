@@ -747,3 +747,5 @@ W1: `CoarseShellWeights.lean` proves exact geometric sums of dyadic weights for 
 W1: `CoarseRowMoments.lean` proves the complete uniform fourth moment for B and C/R, ≤ exact constant × (qτ/R)^4*(τ·log₂(1/R)+τ⁴)/R², which is the needed q⁴ τ⁵/R⁶ logarithmic scale. Uses inverse-speed occupation then finite Minkowski, no speed mesh. Both standard axioms.
 
 W1: `CoarseSecondRows.lean` proves second moments of the full inverse-square and inverse-cube temporal kernels via the short-time two-visit estimate and Minkowski; exact bounds L(1+4(log₂(1/R)+2))² and L(17/R)² with L=O(τ). Standard axioms only.
+
+W1: `CoarseScales.lean` proves all coarse guard expectation scale inequalities gz4 τ²≤1, gz3 τ² Y/R≤1, gz3 τ² Yv Uv³/R≤1, gz16 τ² gg³≤1, and log₂(1/R)≤2L. Standard axioms.
