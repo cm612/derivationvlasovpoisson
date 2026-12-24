@@ -90,16 +90,17 @@ theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
 /-! ## Section 5 -/
 
 /-- **Section 5**: the averaged force.  The sums `𝒫_t` over a canonical list, defined by the configuration at `t` alone, are small, and on each inner step the reference work of `K^mid` is
-`𝒫_a - 𝒫_b` up to `≪ p h` and the cost `O_L(P_I s_*²)`, `s_*² = q/ε`, of the exchange of lists, which is `≪ p` after summation over the steps by `contact_count` (`ag:suffix`). -/
+`𝒫_a - 𝒫_b` up to `≪ p h`.  (The exchange of
+`O_L(p_+)` labels costs `ŝ² + τ R₁ ≪ h/μ_+` per label, `ŝ² = q/ρ`, L4259-4284.) -/
 theorem mid_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c C'' : ℝ, 0 < c ∧ ∃ m'' N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
           let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) + C'' * logScale N ^ m'' * (I.P * (charge N / E.ε N)) := by
+              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
   sorry
 
 /-! ## Sections 6 to 8 -/

@@ -313,3 +313,34 @@ lemma measurable_productDensity_smoothFixedDatum {T : ℝ} {x : FixedDatumRaw}
     (measurable_fixedQ choice (hx.contDiff_time t ht).continuous.measurable)
 
 end RieszChaos.ProofsB
+
+namespace RieszChaos
+open MeasureTheory
+open scoped ENNReal
+
+/-- **Event–affinity comparison (TeX 2734).**
+Under the density representation of `F_t` and `Q_t` with positive
+reference density, `F_t {Λ_t ≤ x} ≤ e^{x/2} 𝒜(F_t, Q_t)`, obtained by
+writing `dF = e^{Λ} dQ` and using `e^{Λ} ≤ e^{x/2} e^{Λ/2}` on
+`{Λ ≤ x}`.  The density hypotheses are explicit because without them
+the `Rₙ`-derivative convention is not tied to the Lebesgue density.
+Correction (2026-12-24): the measurability of the reference density is an hypothesis; `withDensity` of a non-measurable
+positive function can vanish, and then the comparison with the affinity fails. -/
+theorem fixedEventProbability_le_exp_mul_affinity (N : ℕ) (choice : FixedQChoice)
+    (S : ℝ → Config N → Config N) (f : ℝ → Phase → ℝ) (t x : ℝ)
+    [IsProbabilityMeasure (particleLaw S (f 0) t)]
+    [IsProbabilityMeasure (fixedReferenceLaw choice f N t)]
+    (hF : particleLaw S (f 0) t =
+      (volume : Measure (Config N)).withDensity
+        (fun Z => ENNReal.ofReal (jointDensity S (f 0) t Z)))
+    (hQ : fixedReferenceLaw choice f N t =
+      (volume : Measure (Config N)).withDensity
+        (fun Z => ENNReal.ofReal (productDensity (fixedQ choice f N t) Z)))
+    (hq_pos : ∀ᵐ Z ∂(volume : Measure (Config N)),
+      0 < productDensity (fixedQ choice f N t) Z)
+    (hq_meas : Measurable fun Z : Config N => productDensity (fixedQ choice f N t) Z) :
+    fixedEventProbability N choice S f t x ≤
+      Real.exp (x / 2) * fixedAffinity N choice S f t :=
+  ProofsB.fixedEventProbability_le_exp_mul_affinity_of_measurable N choice S f t x hF hQ hq_pos hq_meas
+
+end RieszChaos

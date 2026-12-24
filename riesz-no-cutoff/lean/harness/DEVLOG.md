@@ -41,3 +41,6 @@ Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the c
 - **Now:** at `ρ = 0` it is definitionally `IsRieszParticleFlow`; otherwise it is `IsRegularVariantFlow`, with the initial condition, measurability, differential equation and group law on every configuration and global Lebesgue preservation, with no collision clause.
 - **Non-vacuity:** `exists_regularVariantFlow` constructs the positive-cutoff flow from a global Lipschitz estimate for the kernel and Part A's Lipschitz/Liouville theory. `exists_variantRieszParticleFlow` handles both nonnegative regimes, using `ProofsB.exists_rieszData` at zero cutoff.
 - **Authority:** implements the chief's 2026-12-24 12:21 UTC review. The three B18 headline statements are unchanged.
+
+## 2026-12-24: correction of `fixedEventProbability_le_exp_mul_affinity`
+Added the hypothesis `hq_meas` (measurability of the reference product density). Without it the statement is false in general: `withDensity` of a non-measurable positive function is the measure of a measurable minorant and can vanish. All intended uses (finite regularity and smooth data) satisfy it by `contDiff_time`. The theorem moved from `Information/Fixed.lean` to `ProofsB/FixedAffinity.lean`, same name and namespace.

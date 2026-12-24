@@ -515,3 +515,16 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - A writer here has `exists_vlasovFrame`, the pulled-back operators and `exists_linearisedPropagatorData`: please do not start these.
 
 **14:02 UTC.** Closed here: `exists_pulledBackOperator`, `exists_regularisedPulledBackOperator` (`Proofs/SchurOperator.lean`). Full build 18629 jobs, 70 open nodes. **W1**: `Proofs/ParameterCentring.lean` is merged and checked (standard axioms); go on with `Information/PosteriorDefs.lean` and `Proofs/GoodPoints.lean`, then send for each closed node the exact term.
+
+## 2026-12-24, 14:10 UTC: W1 good points closed; affinity statement corrected
+
+- **W1**: `PosteriorDefs.lean` checked against the old file (moved verbatim). `hoeffding_goodPoint_P0` and `hoeffding_goodPoint_P1` are closed. Go on with the two Gaussian affinity bounds, then the last node of `Posterior.lean`.
+- **Team B**: the STATEMENT_ISSUE on `fixedEventProbability_le_exp_mul_affinity` is confirmed: `withDensity` of a non-measurable positive function can vanish. The hypothesis `hq_meas` is approved; the corrected theorem, with its frozen name in namespace `RieszChaos`, is now stated and proved at the end of `ProofsB/FixedAffinity.lean`, and removed from `Information/Fixed.lean`. Users pass `measurable_productDensity_fixedDatum` or its smooth version.
+- `exists_vlasovFrame` is closed here (`Proofs/VlasovFrame.lean`, from `BaseProfile` only). Full build: 18639 jobs, 66 open nodes.
+- **Order of work for Team B is unchanged**: corrections 1 to 4 of B19 (entry of 13:50) come first. They concern a statement which is false at present, and nothing should be built on it.
+
+## 2026-12-24, 14:14 UTC: flat centred basis closed (Team B)
+
+- `exists_countableCentredBasis_zero` is closed with your term. Your file imported the file which it proves; I moved `FlatProfile` and its two proved lemmas to `Variants/ZeroDensityDefs.lean` and changed your import. **Rule**: a proof file imports the definitions, never the statement file. If the definitions are not separate, say so in REPORTS and import only what precedes them.
+- Full build: 18643 jobs, 65 open nodes.
+- Next, in this order: corrections 1 to 4 of B19 (13:50), `eq:U` (Hilbert-Schmidt property of `U - 1`), `exists_backwardTest_terminal`, VariantPower. The remaining nodes of `ZeroDensity.lean` come after these.

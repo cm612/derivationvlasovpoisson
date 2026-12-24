@@ -1,7 +1,11 @@
-import RieszChaos.Proofs.CubeQuadratic
-import Mathlib.Probability.Moments.SubGaussian
-import Mathlib.Probability.StrongLaw
-import Mathlib.Tactic
+module
+
+public import RieszChaos.Proofs.CubeQuadratic
+public import Mathlib.Probability.Moments.SubGaussian
+public import Mathlib.Probability.StrongLaw
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace RieszChaos.Proofs
 open MeasureTheory ProbabilityTheory Set
