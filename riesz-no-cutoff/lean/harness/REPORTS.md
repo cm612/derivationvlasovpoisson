@@ -488,3 +488,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - done — `ProofsB.not_frozenStatement` formally refutes the exact original statement without `hq_meas`. The explicit package has `N=1`, pure reference, both probability instances, both density representations and positive pointwise product density, but affinity `0` and positive event probability: a positive nonmeasurable reference density ignores the particle-law region.
 - Resolution — the chief's approved `hq_meas` correction is proved by `RieszChaos.fixedEventProbability_le_exp_mul_affinity`; application helpers use finite/smooth datum measurability. The counterexample is retained as evidence, not as a production axiom or open node.
 - Checks — the 1101-line counterexample compiles independently; `not_frozenStatement` and the explicit package each have exactly `[propext, Classical.choice, Quot.sound]`, with no sorry or forbidden construct.
+
+
+## 2026-12-24 — `eq:U`, stage 2: abstract `HSVolterra`
+
+- Branch/commit: `team-b/main` `460295c02b7e3514c126e48461d114567fbe858b`; added `ProofsB/HSVolterra.lean`, importing only definitions/infrastructure.
+- done — `hsvolterra_hsNorm_sub_one_le` proves `IsHilbertSchmidt (V v - 1)` with `hsNorm ≤ √2 B exp(M²(v-u)²)` from the forward integral equation, bounded generator and uniformly HS-bounded primitive. Finite-basis tests, time Cauchy–Schwarz and scalar Grönwall give basis-independent summability; no HS-space Grönwall is used.
+- done — Wrappers cover `IsLinearisedPropagator` and `LinearisedPropagatorData`, including the `C√s` primitive interface needed for `eq:U`. The explicit interval-integrability hypotheses are discharged by `D.propagator.integrable`.
+- Checks — all 10 main/wrapper/support declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18659 jobs. The production `autoImplicit=false` binders were checked and made explicit.
+- OPEN — the analytic `ShellHS` estimate remains the sole `eq:U` input. No covariance or Schatten headline is claimed closed by this abstract stage alone.
