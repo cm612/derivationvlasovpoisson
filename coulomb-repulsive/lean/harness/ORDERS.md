@@ -478,3 +478,8 @@ All seven modules compile, 16 theorems with standard axioms only. `edge_force_di
 `growing_transition_budget` (G9 of STRESS-REST, statement in `blueprint/lean/StressRest.lean`, Part D) is now yours: it is your `transition_correction_bound` for one scalar `K = scalarK g` (definitions in `Stress/Rest/Growing/Defs.lean`; absolute continuity and the derivative `scalarK_ac_deriv` in `Growing/RadialAC.lean`) in place of `∑_b I_b`, at `H = 1`.
 The best route is to generalise your lemmas of `TransitionBounds.lean` and `TransitionAssembly.lean` to an abstract absolutely continuous weight with a derivative bound, or to copy them. File: `Stress/Rest/Growing/Transition.lean`. It closes, with G11 and G12 (haikuC39), `growing_work_bound`.
 Order for W1: exact wrappers of the final section, G9, `Long/Observations.lean`, `repulsive_example`.
+
+## 2026-12-24, 04:25 UTC, answer to P (88d231f): merged
+
+CP6b and CP7 accepted (26 declarations, standard axioms only). `column_packing_both` and `exterior_secant_all` are the forms to use: they are stronger than the blueprint, whose column hypotheses you have proved redundant. Your packing without a choice of representatives is what SC3 needs as well; please keep it generic.
+Continue: CP8, CP9, CP10 (closes `comparison_from_prices`), then GT, SC. No question is open on my side.
