@@ -524,3 +524,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Import exception — `BrownianIndependence` imports `Soft.GaussianApprox` only because `softIndependentBrownian`, `SoftGaussianLimit`, `softGaussianPair` and `softGaussianLaw` are not separated into a definitions module; none of that file's open root theorems is used.
 - Checks — both submissions compiled unchanged before integration; production `lake build RieszChaos` succeeded with 18827 jobs. Coordinator `#print axioms` audit covered all 60 declarations: no `sorryAx`, exactly the standard axioms or none, and no forbidden constructs.
 - OPEN — this is support only: neither `ShellKernelBound`/`eq:visits` nor `softGaussianLimit_measure_unique`/`exists_softGaussianLimit` is closed. No frozen statement was changed.
+
+
+## 2026-12-24 — `eq:U`: bounded far field and direct-Schur obstruction
+
+- Branch/code commit: `team-b/main` `cd297d893a091ab06015032b3ec6f141d6b7c85a`.
+- done — Added `ProofsB/ShellNormFar.lean` (27 declarations): raw/centring and ball/far decompositions, measurability, and time-integrated HS bounds `C*s` for the centring term, the `|x|>1` field, and their sum. The direct `farCentring_timeIntegratedKernel_bound` supplies the bounded `hFar` interface for ShellSum.
+- Integration fix — added explicit `{r : ℝ}` binders to the two pointwise bound lemmas; scratch `lake env lean` had not applied the package's `autoImplicit=false`. The production module compiles after this binder-only change.
+- done — Preserved `harness/blueprint/ShellSchurRouteAudit.lean` (34 public/private declarations): uniform Schur `L¹` control need not imply HS, the instantaneous local `L²` threshold is exactly `α<3/2`, while the two-time shell exponent `4-2α` is positive throughout `α<2`. This is a negative-route audit, not an alternative closure.
+- Checks — `lake build RieszChaos` succeeded with 18829 jobs; the blueprint compiles with `autoImplicit=false`. Coordinator `#print axioms` audits cover all 61 declarations in these two files: no `sorryAx`, only standard axioms or none, and no forbidden constructs.
+- OPEN — the two-time visits, ShellTime, dyadic ShellNorm and ShellSum remain; neither `ShellKernelBound` nor a covariance headline is closed here. No frozen statement was changed.
