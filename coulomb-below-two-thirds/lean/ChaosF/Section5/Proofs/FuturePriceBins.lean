@@ -86,4 +86,32 @@ theorem future_price_weight_bin (q A h y u z v Y U Z V : ℝ)
   · have he : h*(q/(y*u))*(q/(z*v))/y=h*q^2/(y^2*u*z*v) := by field_simp
     rw [he,div_le_div_iff₀ (by positivity) (by positivity)]
     exact (mul_le_mul_of_nonneg_left h₂ (show 0≤h*q^2 by positivity)).trans_eq (by ring)
+
+/-- The actual test speed cap is twice the upper dyadic speed. -/
+theorem future_price_weight_bin_wide (q A h y u z v Y U Z V : ℝ)
+    (hq : 0≤q) (hA : 0≤A) (hh : 0≤h)
+    (hy : 0<y) (hu : 0<u) (hz : 0<z) (hv : 0<v)
+    (hY : y≤Y ∧ Y≤2*y) (hU : u≤U ∧ U≤4*u)
+    (hZ : z≤Z ∧ Z≤2*z) (hV : v≤V ∧ V≤4*v) :
+    A*(q/(y*u))^2/u≤256*A*q^2/(Y^2*U^3) ∧
+    h*(q/(y*u))*(q/(z*v))/y≤256*h*q^2/(Y^2*U*Z*V) := by
+  have hY0 : 0<Y := hy.trans_le hY.1
+  have hU0 : 0<U := hu.trans_le hU.1
+  have hZ0 : 0<Z := hz.trans_le hZ.1
+  have hV0 : 0<V := hv.trans_le hV.1
+  have h₁ : Y^2*U^3≤256*(y^2*u^3) := by
+    calc
+      _ ≤ (2*y)^2*(4*u)^3 := by gcongr <;> linarith [hY.2,hU.2,hZ.2,hV.2]
+      _ = _ := by ring
+  have h₂ : Y^2*U*Z*V≤256*(y^2*u*z*v) := by
+    calc
+      _ ≤ (2*y)^2*(4*u)*(2*z)*(4*v) := by gcongr <;> linarith [hY.2,hU.2,hZ.2,hV.2]
+      _ ≤ _ := by nlinarith only [show 0≤y^2*u*z*v by positivity]
+  constructor
+  · have he : A*(q/(y*u))^2/u=A*q^2/(y^2*u^3) := by field_simp
+    rw [he,div_le_div_iff₀ (by positivity) (by positivity)]
+    exact (mul_le_mul_of_nonneg_left h₁ (show 0≤A*q^2 by positivity)).trans_eq (by ring)
+  · have he : h*(q/(y*u))*(q/(z*v))/y=h*q^2/(y^2*u*z*v) := by field_simp
+    rw [he,div_le_div_iff₀ (by positivity) (by positivity)]
+    exact (mul_le_mul_of_nonneg_left h₂ (show 0≤h*q^2 by positivity)).trans_eq (by ring)
 end ChaosF.Proofs
