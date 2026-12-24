@@ -527,3 +527,6 @@ Import `ChaosF.Section5.Proofs.VisitTime` in `MidNodes.lean`; replace the sorry 
 
 ### W1 — F probe_product helper ProbeStabilityBase
 `Section6/Proofs/ProbeStabilityBase.lean`: finite-difference phase/position drift, cube weight and truncated kernel estimates. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
+
+### W1 — F probe_product helper ProbeStabilityIntegrals
+`Section6/Proofs/ProbeStabilityIntegrals.lean`: arbitrary array beta and weighted correction finite differences. Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
