@@ -4,7 +4,7 @@ public import ChaosF.Level1.Proofs.ConvexityDefect
 public import ChaosF.Level1.Proofs.ShellSum
 public import ChaosF.Level1.Proofs.TreeMean
 public import ChaosF.Level1.Proofs.BoundaryVolume
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product
 public import RepulsiveChaos.Step.Exterior.Cover

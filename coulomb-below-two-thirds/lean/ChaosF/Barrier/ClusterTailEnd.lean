@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.ClusterTailHelp
 public import ChaosF.Barrier.ClusterTailLimits
 public import ChaosF.Barrier.ClusterTailBounds

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 
 /-! # Section 13, B5 (pair tail): the time scale `c₀ (c₂/(NP))^{3/2} √N` in closed form. Helpers prefixed `pt_`. -/
 

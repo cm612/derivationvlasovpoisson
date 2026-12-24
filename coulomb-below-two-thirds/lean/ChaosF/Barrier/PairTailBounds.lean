@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.PairTailSpeed
 
 /-! # Section 13, B5 (pair tail): real estimates for the pair scales.

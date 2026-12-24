@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.PairTailMain
 public import ChaosF.Barrier.LaunchData
 public import ChaosF.Barrier.Label

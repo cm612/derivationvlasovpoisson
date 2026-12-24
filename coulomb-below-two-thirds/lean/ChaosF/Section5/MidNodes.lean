@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section5.Proofs.FutureVisitError
+public import ChaosF.Section4.PointwiseNodes
+public import ChaosF.Section4.StepNodes
 public import ChaosF.Section5.Proofs.MidTransport
 public import ChaosF.Section5.Proofs.VisitRows
 public import ChaosF.Section5.Proofs.CanonLists
@@ -203,8 +206,10 @@ theorem future_visit_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ 
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
           ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤
             C * logScale N ^ m * (scH N * (CPlus (E.ε N) (scH N) (scd N) N + aStar N) * Q.m N + aStar N * Q.r +
-              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) := by
-  sorry
+              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) :=
+  ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+    (S4.pointwise_difference χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
+    (S4.force_difference_sum χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
 
 /-- **`w:all`** (L4517-4531). -/
 theorem weighted_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :

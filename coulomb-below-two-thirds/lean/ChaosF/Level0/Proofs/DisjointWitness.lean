@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import CoulombCutoff.Short.S3Product.Disjoint
 
 @[expose] public section

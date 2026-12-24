@@ -101,3 +101,9 @@ The manuscript is not affected by any of these points.
 
 `regular_bounds` reads `∃ K, ∀ m₀ m₁ CR, …`, while the theorems of `Section3/Mixed.lean` were stated for every `K` in `Block.Ready`. For a small `K` they had no access to the regular bounds.
 New in `Section3/MixedDefs.lean`: `RegK T pad Cf cf K` (the statement of `regular_bounds` for this `K`), `exists_regK`, and the field `reg : RegK T pad Cf cf K` in `Block.Ready`; the ten theorems of `Mixed.lean` also take it as a hypothesis before their constants. The manuscript fixes one large `K`, so nothing changes there. `Run.Valid` contains `Ready`, hence the constant of a valid run has the property as well; in a proof with constants before the run, use `by_cases` on `RegK`.
+
+## 2026-12-24 22:03 UTC — `S3.capacity`, `S3.weighted_tubes`: the power of the logarithm is chosen before `K`, `CR`
+
+`reach_bound` and `push_entries` fix their exponent `m` (box and power of the logarithm in the size of the lists) before `K` and `CR`, because the constant `γ(m)` of the second forest estimate must be
+known before `C_*` in `k = ⌈C_* p⌉`. The lists come from `weighted_tubes`, whose `m` was chosen after `K, CR`: the two statements did not fit together. Now `∃ m, ∀ K CR, … ∃ C …` in both. This is stronger
+and is what the text proves: the powers of the logarithm come from `II:eq:occupation` (`L⁴`) and from the abstract estimates, not from `CR`. No proof used the two statements yet.

@@ -5,7 +5,7 @@ public import ChaosF.Level0.Proofs.FaaScaling
 public import ChaosF.Level0.Proofs.NearIdentity
 public import ChaosF.Level0.Proofs.Vandermonde
 public import ChaosF.Level0.Proofs.DisjointWitness
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product
 

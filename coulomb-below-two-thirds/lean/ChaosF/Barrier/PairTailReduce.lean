@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.Defs
 
 /-! # Section 13, B5 (pair tail): the geometric reduction of `PairStart` to `ClusterStart` with `k = 1`.

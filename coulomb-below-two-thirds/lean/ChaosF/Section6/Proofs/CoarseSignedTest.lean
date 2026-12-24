@@ -1,5 +1,5 @@
 module
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Section6.Proofs.CoarseScales
 public import RepulsiveChaos.Likelihood.Outer.RowTests
 

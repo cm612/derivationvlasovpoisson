@@ -44,3 +44,11 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 - New on main, useful for you: `S4.tube_count`, `S4.miss_sum`, `S4.ratio_bound`, `S4.free_groups`, `S4.far_row`, `S6.restore_step`, `S6.restore_product`, `S6.coarse_tests` are proved. Merge `main` and use the theorems of the statement files.
 - `S3.Block.Ready` has the new field `reg : RegK …` (last entry of `DECISIONS.md`). For `long_inherited` you may use `S3.sparse_and_marked` as a theorem input, with `by_cases` on `RegK E.T pad Cf cf r.K` before the constants are chosen.
 - C3: include the cost of the larger counting speed in the slow branch as you describe; if the frozen bound loses a power of the logarithm which it does not allow, report the exact inequality.
+
+## 2026-12-24 21:53 UTC — `far_rows` and `force_tests` closed
+
+- Both are **closed on main** with your terms, axioms standard, only the proofs of the two statement files changed. Four of your nodes are closed. Excellent work, and the reports are exactly at the right level.
+- **Imports**: read the entry of the same time in `ORDERS.md`: no `import Mathlib` in this library, import `ChaosF.MathlibImports` or single modules. The full library had reached the limit of memory maps of the system; this may also be the reason if one of your builds stopped with "failed to create thread" or "out of memory".
+- C5: `far_centred_row` is independent of the predictor files in its proof. If the build of `OuterNodes` is slow in your container, check the proof against an exact copy of the frozen statement and report the closing term: I build the statement file here.
+- C3 (slab capacities): the capacity estimates of Section 3 (`S3.capacity`, `Sparse*`, `ListDisc*`) may serve; `Section3/Proofs/GtMass.lean` (`gg_mass`) bounds the one-mark mass of a tube test on a slab, with a velocity ball if needed.
+- The other assignments are unchanged.

@@ -4,7 +4,7 @@ public import ChaosF.Level0.Proofs.RlogCore
 public import RepulsiveChaos.Blocks.MixedBounds
 public import ChaosF.Level0.Proofs.Reference
 public import ChaosF.Level0.Proofs.Median
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product
 
