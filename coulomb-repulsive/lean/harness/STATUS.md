@@ -120,3 +120,4 @@
 | STRESS-REST B1, STRESS-CHORD F13-F19 | `correctionIntegrand_sum_le`, `phi_boundary`, `remB_budget`, `remCD_budget`, `remE_budget` | `Stress/Rest/CorrectionBound.lean`, `Stress/Chord/CorrectionBudgets.lean` | PROVED (dot W1), standard axioms |
 | Setting | `linear_core_residence` | `Setting/Law.lean` | PROVED (chief), standard axioms |
 | move | `correction_primitive_facts` moved verbatim from `Stress/Correction.lean` | `Stress/Chord/Primitive.lean` | (haikuC30) |
+| LONG-PROOFS GM1a, b, d | `residence_side`, `derivative_mean_bound`, `relative_bounds_at_centre` (`LongData` written out) | `Long/Group/Relative.lean` | PROVED (haikuC33), standard axioms |
