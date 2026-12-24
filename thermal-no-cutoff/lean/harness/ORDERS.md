@@ -75,3 +75,5 @@ The example of Part D is proved as well: Part D has no open statement left. Than
 ## 2026-12-24, 09:53 UTC: `green_bounds` closed (W1 `ac520cd`)
 
 P: `ThermalChaos.GreenProofs.green_bounds_proof` in `ThermalChaos/Infra/Torus/BoundsAssembly.lean`: all Green inputs of FC and FD are now available. W1: GD, GE.
+
+## 2026-12-24, 09:54 UTC, P: `fe_potential_sup` (FE6) is written by haikuC59, `Infra/Flow/Potential.lean`; please leave it out of FE.

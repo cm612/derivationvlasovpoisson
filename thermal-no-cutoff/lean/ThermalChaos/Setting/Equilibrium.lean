@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Setting.Equilibrium.Gaussian
 public import ThermalChaos.Setting.Equilibrium.TorusCase
 public import ThermalChaos.Setting.EquilibriumDefs
 public import ThermalChaos.Setting.Geometry
@@ -10,8 +11,8 @@ open scoped ENNReal
 
 /-- S2/S4: probability from the density normalization, without equilibrium. -/
 theorem mu_probability (g : Geometry) (C : ℝ) (ρ : Position g → ℝ)
-    (hρ : probabilityDensity g C ρ) : IsProbabilityMeasure (mu g ρ) := by
-  sorry
+    (hρ : probabilityDensity g C ρ) : IsProbabilityMeasure (mu g ρ) :=
+  EquilibriumProofs.mu_probability_proof g C ρ hρ
 
 /-- S2: finite positive normalizer follows from mass/boundedness and confinement
 or the compact cell; it is not an added Gibbs hypothesis. -/
