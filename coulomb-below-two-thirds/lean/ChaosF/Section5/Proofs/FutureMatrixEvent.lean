@@ -10,7 +10,7 @@ set_option maxHeartbeats 650000 in
 /-- Common product-law event: the visit-row omission and both tuple
 budgets hold simultaneously. Matrix rows are those of the actual
 matrix, not of the longer kernel used for testing. -/
-theorem future_matrix_event (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 0<cf) (hA : 1≤A) (ha : 0<a) :
+theorem future_matrix_event_rows (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 0<cf) (hA : 1≤A) (ha : 0<a) :
     ∃ D C : ℝ,1≤D ∧ 0<C ∧ ∃ k N₀ : ℕ,∀ E : Env,E.Good pad Cf cf → E.T=T → ∀ N≥N₀,2≤N →
       ∀ t₀∈Icc 0 T,∀ r : ℝ,0<r → (N:ℝ)*scTau N*r^2≤1 →
       let h := scH N
@@ -25,6 +25,7 @@ theorem future_matrix_event (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf
       let L := D*logScale N^10
       ∃ G : Set (Config N),SampleGood a 1 (productLaw E.f t₀ N) G ∧ ∀ Z∈G,
         ∃ O : Finset (Fin N),(O.card:ℝ)≤C*likelihoodScale N*logScale N^k ∧
+        (∀ i,∑ j∈Oᶜ.erase i,J (Z i) (Z j)≤C*logScale N^k) ∧
         ∀ J' B' : Fin N→Fin N→ℝ,
           (∀ i j,0≤J' i j ∧ J' i j≤J (Z i) (Z j)) → (∀ i j,0≤B' i j ∧ B' i j≤B (Z i) (Z j)) →
           (∀ i,J' i i=0) → (∀ i,B' i i=0) → (∀ i j,J' i j=J' j i) → (∀ i j,B' i j=B' j i) →
@@ -72,7 +73,10 @@ theorem future_matrix_event (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf
       (measure_union_le Hᶜ Gᶜ).trans ((add_le_add hHp hGp).trans hconf)
   · intro Z hZ
     obtain ⟨hcard,hrow⟩ := hGO Z hZ.2
-    refine ⟨O Z,hcard,?_⟩
+    have hr (i : Fin N) : ∑ j∈(O Z)ᶜ.erase i,J (Z i) (Z j)≤C*logScale N^k := by
+      have he : (O Z)ᶜ.erase i=univ.filter (fun j=>j≠i ∧ j∉O Z) := by ext j; simp
+      rw [he]; exact hrow i
+    refine ⟨O Z,hcard,hr,?_⟩
     intro J' B' hJ hB hJd hBd hJs hBs hO M hM hBr
     have hR (i : Fin N) : ∑ j,J' i j≤C*logScale N^k := by
       have he : (∑ j,J' i j)=∑ j∈univ.filter (fun j=>j≠i ∧ j∉O Z),J' i j := by
@@ -94,4 +98,36 @@ theorem future_matrix_event (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf
     have hsum := mul_le_mul_of_nonneg_left (add_le_add hmean.1 hmean.2) (show 0≤2*Real.exp 1 by positivity)
     have hrest := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnp (by norm_num : (0:ℝ)≤64)) hrow0) (sq_nonneg M)
     exact (add_le_add hsum hrest).trans_eq (by ring)
+/-- Original energy-only interface, obtained by forgetting the
+simultaneous visit row of the stronger event. -/
+theorem future_matrix_event (T pad Cf cf A a : ℝ) (hp : 0<pad) (hT : 0<T) (hcf : 0<cf) (hA : 1≤A) (ha : 0<a) :
+    ∃ D C : ℝ,1≤D ∧ 0<C ∧ ∃ k N₀ : ℕ,∀ E : Env,E.Good pad Cf cf → E.T=T → ∀ N≥N₀,2≤N →
+      ∀ t₀∈Icc 0 T,∀ r : ℝ,0<r → (N:ℝ)*scTau N*r^2≤1 →
+      let h := scH N
+      let τ := scTau N
+      let d := scd N
+      let q := charge N
+      let U := 20*logScale N^2
+      let m := (N:ℝ)*τ*r^2
+      let B₀ := q/(h*d^2)
+      let J := futureVisitMask E t₀ (2*τ) (A*r) U (d/h) U
+      let B := futureMatrixKernel E t₀ h d q
+      let L := D*logScale N^10
+      ∃ G : Set (Config N),SampleGood a 1 (productLaw E.f t₀ N) G ∧ ∀ Z∈G,
+        ∃ O : Finset (Fin N),(O.card:ℝ)≤C*likelihoodScale N*logScale N^k ∧
+        ∀ J' B' : Fin N→Fin N→ℝ,
+          (∀ i j,0≤J' i j ∧ J' i j≤J (Z i) (Z j)) → (∀ i j,0≤B' i j ∧ B' i j≤B (Z i) (Z j)) →
+          (∀ i,J' i i=0) → (∀ i,B' i i=0) → (∀ i j,J' i j=J' j i) → (∀ i j,B' i j=B' j i) →
+          (∀ i j,j∈O → J' i j=0) →
+          ∀ M : ℝ,0≤M → (∀ i,∑ j,B' i j≤M) →
+          (∑ i : Fin N,(∑ j,J' i j)*((∑ k,B' i k)^2+∑ k,B' i k*(∑ l,B' k l)))≤
+            20*Real.exp 1*L^3*((N:ℝ)*m)*B₀^2+64*(a+3)*likelihoodScale N*(C*logScale N^k)*M^2 := by
+  obtain ⟨D,C,hD,hC,k,N₀,hG⟩ := future_matrix_event_rows T pad Cf cf A a hp hT hcf hA ha
+  refine ⟨D,C,hD,hC,k,N₀,?_⟩
+  intro E hE hET N hN h2 t₀ ht₀ r hr hm
+  obtain ⟨G,hG',hGO⟩ := hG E hE hET N hN h2 t₀ ht₀ r hr hm
+  refine ⟨G,hG',?_⟩
+  intro Z hZ
+  obtain ⟨O,hcard,_,henergy⟩ := hGO Z hZ
+  exact ⟨O,hcard,henergy⟩
 end ChaosF.Proofs
