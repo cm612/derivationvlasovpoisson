@@ -573,3 +573,5 @@ W1: `ProbeGeometry.lean` proves matching glue first/second identities and unifor
 W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-time selected-pair map has inverse Lipschitz constant 2 in flat sup norm on the unit-offset domain, uniformly in cardinality. Kernel checked, standard axioms only. No differentiability assumption on clipping.
 
 W1: `ProbeEvent.lean` proves the joint fixed-time selected-coordinate event Lebesgue bound ∏(4 r_e/R)^3, using the anti-Lipschitz map, flat coordinate volume and measurable predictor; also measurable glued arrays and unit-offset clipping. Standard axioms only.
+
+W1: `ProbeDensity.lean` extends the chief's finite-product Tonelli lemma to any finite index type, proves the finite product density formula and a joint event bound by K^card times volume restricted to unit offsets. Standard axioms only.
