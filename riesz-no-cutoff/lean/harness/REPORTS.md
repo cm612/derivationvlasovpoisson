@@ -354,3 +354,15 @@ GATE 2b PART 1 READY 58b2d399eee89402e8c349738c5000efd7369478
 - Checks — Full `lake build RieszChaos`: 18525 jobs. Combined-import audit of 61 declarations: only the three intended OPEN headlines use `sorryAx`; all completed support has standard axioms. Counterexamples cover the zero-cutoff, junk-minimum and quantifier-order traps.
 - Integral scan — 2888 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
 - OPEN — `theorem_variant_tv`, `theorem_variant_finite`, and `theorem_variant_supercritical`; B12–B15 statements were not changed.
+
+## 2026-12-24 — Gate 2b1 fixes 1–5
+
+- Branch/commit: `team-b/main` `a4068e195094178cabffa67240db08bd512a9ef5`.
+- done — Both field estimates now require the actual adjoint backward equation; added `IsBackwardTest`, its zero witness, and open `exists_backwardTest_terminal`. The compiled `N=1`, `a t=λt` counterexample is in `harness/blueprint/SignCounterexamples.lean`.
+- done — Truncated-field constants now follow `M` before `ref/W`; bump constants precede `m`; affinity has both probability instances; cube third derivatives carry `N`, `B′` is tied to `B`, and the maximizer position is included. Affinity modulus uses `IsFiniteFixedDatum 1`; Posterior heartbeat increases are local to two proofs.
+- Checks — Full `lake build RieszChaos`: 18525 jobs. New zero witness, uniform bump bounds and all completed support declarations have exactly `[propext, Classical.choice, Quot.sound]`; only the reported analytic nodes use `sorryAx`.
+- Integral scan — 2899 declarations, the same 3 known-safe hits and no new hit; forbidden-construct scan clean. Targeted one-time-derivative, parameter-order and infinite-`toReal` review found no further required correction.
+- OPEN — `exists_backwardTest_terminal`, both field estimates, event–affinity, affinity modulus and local cube approximation remain explicitly open. Direct open total: 70 = 49 inherited + 17 Gate 2b + 3 B18 + 1 new backward-test node.
+- DEVLOG — D3 records all five review corrections; frozen B12–B15 headline statements were not changed.
+
+READY FOR MERGE
