@@ -5,6 +5,7 @@ public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Linearised
+public import RieszChaos.ProofsB.RegularisedFlowAux
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
 /-!
@@ -304,11 +305,14 @@ smooth volume-preserving flow in the sense of `IsRegularisedParticleFlow`.
 At `d = 0` the kernel vanishes and the flow is free transport; for `d > 0`
 the kernel `K^d` is smooth and bounded with bounded derivatives, so the
 assertion is the standard global flow theorem for smooth bounded vector
-fields.  It is not proved here. -/
+fields, proved in `ProofsB/RegularisedFlowAux.lean`. -/
 theorem exists_regularisedParticleFlow (χ : ℝ → ℝ) (hχ : SmoothCutoff χ)
     {d : ℝ} (hd : 0 ≤ d) (N : ℕ) :
     ∃ S : ℝ → Config N → Config N, IsRegularisedParticleFlow χ d S := by
-  sorry
+  obtain ⟨S, hflow, hmeas, hadd, hmp⟩ := ProofsB.exists_regularisedKernel_flow (χ := χ) hχ hd N
+  exact ⟨S, hflow.zero, hmeas, (fun t Z => by
+    change HasDerivAt (fun s => S s Z) (ProofsB.regField (regularisedKernel 2 χ d) (S t Z)) t
+    exact hflow.deriv Z t), hadd, hmp⟩
 
 /-! ## Immediate non-vacuity and probability facts -/
 
