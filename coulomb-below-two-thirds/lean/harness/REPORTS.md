@@ -938,7 +938,6 @@ Checked modules `FutureMatrixTime`, `FutureMatrixDyadic`, `FutureMatrixBall`, `F
 
 Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² statements, final wrapper now below heartbeat ceiling), `FutureMatrixSpeed`, `FutureMatrixProjection`, `FutureMatrixHitCap`, `FutureMixedVelocity`, `FutureOneWitness`, `FutureVelocityBins`, `FutureMixedBin`, `FutureMixedMean`, `FutureMixedRows`. For a future hit, the co-moving velocity varies by at most a quarter of its issuing speed cap; the scalar projection integration gives the past B cap `16 q/(h d² max(d/h,|v_i-v_j|))`. The speed-bin argument proves the actual mixed conditional J B^n bounds uniformly for n=0,1,2, with only bin count and fourth power of the velocity cap. All twelve new declarations compiled and passed transitive axiom audits (standard only). Remaining: assemble weighted tree/repeated/triangle tuple tests, internal price tuples, and pointwise step comparison/omission transfer. No frozen root edited.
 
-<<<<<<< HEAD
 ### P — precise shared interface request for the final future_visit_error assembly
 
 The frozen `S4.InnerLists` (in `ChaosF/Section4/StepNodes.lean`) supplies square estimates, contact list, prices, missplus and a uniform small relative displacement, but not the refined **second** inequality of (S:pointwise), which is specifically needed in (w:gain). Please coordinate with W1 (Section 4 owner) to expose a checked auxiliary interface when proving the Section 4 force comparisons; do not change InnerLists or any frozen statement just for my proof. The useful interface is: under the same `Tested` quantifiers as `force_difference_sum`, for any given `InnerLists I E χ Z Λ m₁ S₀ S`, after allowed component omissions from S obtain a retained S'⊆S and, for each back, the square witness s_i on S₀ from InnerLists, such that for i∈S' the pointwise `I.err E Z back i` is at most a uniform polylog times
@@ -950,7 +949,6 @@ with A_* exactly the scale of S5.aStar (can be written expanded without circular
 ### P — S5.future_visit_error: full exterior weighted tuple test (20:00 UTC)
 
 Checked `FutureTuplePair`, `FutureTupleThree`, `FutureMatrixTupleData`, `FutureMatrixStar`, `FutureMatrixChain`, `FutureMatrixExpect`, `FutureMatrixIncidence`, `FutureChainIncidence`, `FutureMatrixTupleTest`, `FutureMatrixMask`, `FutureMatrixEnergy`. Complete weighted star/chain tuple test for (w:square): trees, shared/repeated edges and the unique triangle (conditional second moments suffice); explicit equality-flag count giving N⁴ j₀ b₁² + N³(2 m₁ b₁+j₀ b₂) + N²m₂ (star), and analogous chain with N³(m₁b₁+2j₀b₂). Incidences are bounded by 4 L M² for vertex degree L and matrix row/column M. The disjoint tuple test holds for all adaptive masks simultaneously. The checked energy assembly keeps both matrix sources on S₀ while requiring only the visit pair endpoints in S; no fictitious independence after omission. 37 declarations checked in an independent Lean audit; standard axioms only. Together with `FutureMatrixCS`, the only remaining exterior steps are scale specialization and transfer to actual step lists and the refined deterministic pointwise interface described immediately above. Internal price tuple weights still need their own dyadic tests.
-=======
 W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.
 
 W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
@@ -991,7 +989,6 @@ S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Ker
 S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
 
 S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel checked.
->>>>>>> origin/main
 
 ### P — S5.future_visit_error: internal joint-kernel, tuple omission and scale checkpoints (20:08 UTC)
 

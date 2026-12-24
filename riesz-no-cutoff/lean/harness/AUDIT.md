@@ -128,3 +128,7 @@ No direct `CoulombCutoff.Short` or `CoulombCutoff.Long` import occurs. No scan h
 The full root build and focused axiom audits are reported with the R5 commit. The 49 direct open nodes are intentional Phase-2 analytic/existence nodes and are not claimed as proved. In particular, B02 adds four analytic nodes; B03/B11 process existence, B05–B09 estimates, B09 measurable flow, and flat-profile existence remain open.
 
 **Gate 2a is not yet a completed independent audit.** The source/statement, N=0/N=1, existence, pattern, and integral checks are assembled above, but a fresh final auditor must review this document and the exact declarations. No B12 work may start before that review and Gate 2a approval.
+
+## Correction 2026-12-24: `exactCoulombSecondIntegral`
+
+The kernels of the second integral are the physical ones at the time `s` (`bKernel (linearisedKernel 2 f) s - bKernel (regularisedLinearisedKernel …) s`), evaluated at the physical configuration `D.S N s Z`. Before, the kernels pulled back by the Vlasov flow were evaluated there, so that the change of frame was applied twice. Found by Team B, corrected by the orchestrator in `Soft/ExactCoulombDefs.lean`. The text is unchanged and correct.
