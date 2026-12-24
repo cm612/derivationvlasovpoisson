@@ -659,3 +659,23 @@ before taking the supremum; the upper-radius visit bound is extended by
 the trivial interval length. Pinned Outer build successful (6848 jobs).
 The centered public estimate is still being assembled; no frozen
 statement was edited.
+
+## 2026-12-24 — dot P: D12 plane reduction and cube determinant measurability
+
+`Stress/Pressure/GridMeas.lean` gives measurable cube membership using time clamping and floor intervals, measurable entries after finite sums, and a.e. determinant pressure on the actual time slab. `Plane.lean`: exact Schur identity, PSD pure minors, three plane mixed-term identity and square-root estimate; full two countable sums and time integrals then reduce the frozen `cube_plane_bound` to three applications of `cube_pressure_bound`. The reduction itself is closed. The public plane bound is still transitively OPEN only through determinant_integrability (W2). Next D10/D11 grid translation averaging and shell estimates. 
+Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6794 jobs); all 12 new declarations standard axioms, public plane bound transitive OPEN:
+```
+'RepulsiveChaos.pressureClamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureClamp_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureClamp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressureClamp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeLabel_clamp_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cubeMatrix_clamp_entry_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_cube_det_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressurePlane' depends on axioms: [propext]
+'RepulsiveChaos.pressure_projectMatrix_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_plane_minor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_three_planes_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_plane_bound_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.cube_plane_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+```
