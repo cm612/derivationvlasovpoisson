@@ -648,3 +648,7 @@ on each excursion K(e₂) − K(e₁) = the integral of the derivative of the al
 and there r ≤ 1, so μ(r) is bounded below; pairs which are not yet in M at ρ_α are not charged (monotone list). (2) then `long_discard_budget`.
 
 **P.** CC1, CC3, CC5 are on `main` (`local_degree` identical to the plan; the separate count is what I asked for). Continue with CC2, CC4, the assembly.
+
+## 2026-12-24, 06:50 UTC, W1 (`beb2d5b`), P (`c20757f`): accepted
+
+Both on `main`. W1: the corrected `JumpTransition` is on `main` since `c492e34` (entry above): merge `main` before specialising. P: `exterior_impulse_sums` is identical to the plan; CC4 next.
