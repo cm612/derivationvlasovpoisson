@@ -434,3 +434,11 @@ GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
 - done — `ProofsB.fixedEventProbability_le_exp_mul_affinity_of_measurable` proves the estimate with explicit `hq_meas`; `..._of_profile_measurable` derives it from `Measurable (f t)`, and two helpers discharge this for finite/smooth fixed data from `contDiff_time`.
 - Conditional closing term if `hq_meas` is approved: `exact ProofsB.fixedEventProbability_le_exp_mul_affinity_of_measurable N choice S f t x hF hQ hq_pos hq_meas`. Alternatively, with `hf_meas`, use `..._of_profile_measurable N choice S f t x hF hQ hq_pos hf_meas`.
 - Checks — all four repaired/support declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18627 jobs. No frozen statement was edited and no closure is claimed without the extra hypothesis.
+
+
+## 2026-12-24 — B11 support: flat centred basis
+
+- Branch/commit: `team-b/main` `c329f25800db338da12adda8c7808d6511e0816a`; added `ProofsB/ZeroBasis.lean`; frozen `Variants/ZeroDensity.lean` is unchanged for the chief.
+- done — From positivity and continuity of `f 0`, constructed disjoint positive-mass ball pairs, hence an infinite orthonormal sequence in `centredL2`, and extended it to a countable Hilbert basis using separability.
+- Exact term for `exists_countableCentredBasis_zero`: `exact ProofsB.exists_countableCentredBasis_zero_closed hf`.
+- Checks — the exact closing term and all nine audited construction declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18631 jobs. No `sorryAx` or forbidden constructs in the new module.
