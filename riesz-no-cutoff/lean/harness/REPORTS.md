@@ -409,3 +409,19 @@ READY FOR MERGE
 - NEXT — `exists_backwardTest_terminal` using `Proofs/Dyson.lean`, then `VariantPower` nodes as ordered.
 
 GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
+
+
+## 2026-12-24 — Phase 3(a): covariance-defect reduction
+
+- Branch/commit: `team-b/main` `a802d096994daf7fc4988dea772351f1d5bedc37`; added `ProofsB/SigmaReduction.lean`, with both frozen covariance statements unchanged.
+- done — Proved `IsHilbertSchmidt (centredSigmaOperator D t ht - 1) ↔ IsHilbertSchmidt (A_t D.Ufam t)` and unconditional self-adjointness/strict positivity of the `A_t` package. The centred/full-space restriction uses a Hilbert basis extended by the constant function.
+- Checks — full `lake build RieszChaos`: 18621 jobs; all 43 declarations have exactly `[propext, Classical.choice, Quot.sound]`, no `sorryAx` or forbidden constructs.
+- OPEN — both covariance nodes still require `IsHilbertSchmidt (D.Ufam t 0 - 1)` (`eq:U`, TeX 465–468). Conditional wrappers `ProofsB.A_t_full_of_sub_one` and `ProofsB.sigma_sub_one_hilbertSchmidt_of_sub_one` make this the sole remaining input; no headline was closed by this reduction.
+
+
+## 2026-12-24 — B19 support: regularised particle flow
+
+- Branch/commit: `team-b/main` `3f00a3cbe1e7aa7bff41b4ea772db8f6a8ce9695`; added cycle-free `ProofsB/RegularisedFlowAux.lean`. `Soft/Setup.lean` and its statement are unchanged for the chief.
+- done — `ProofsB.exists_regularisedKernel_lipschitz` covers `d=0` (zero kernel) and `d>0` (local zero, compact annulus, exact Riesz tail); `ProofsB.exists_regularisedKernel_flow` gives the measurable global group flow and Liouville preservation.
+- Exact term for `exists_regularisedParticleFlow`: `by obtain ⟨S, hflow, hmeas, hadd, hmp⟩ := ProofsB.exists_regularisedKernel_flow (χ := χ) hχ hd N; exact ⟨S, hflow.zero, hmeas, (fun t Z => by change HasDerivAt (fun s => S s Z) (ProofsB.regField (regularisedKernel 2 χ d) (S t Z)) t; exact hflow.deriv Z t), hadd, hmp⟩`.
+- Checks — the exact term and both auxiliary theorems have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18623 jobs. No forbidden construct or direct `Short`/`Long` import.

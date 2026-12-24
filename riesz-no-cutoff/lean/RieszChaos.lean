@@ -4,6 +4,8 @@ public import RieszChaos.Basic
 public import RieszChaos.ProofsB.RieszFlowAux
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.ProofsB.IndependentFlowSupport
+public import RieszChaos.ProofsB.SigmaReduction
+public import RieszChaos.ProofsB.RegularisedFlowAux
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
