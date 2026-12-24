@@ -433,3 +433,8 @@ RP8 (general index type accepted), the generic dwell and double dwell lemmas and
 * **W1**: B9b, B9c accepted, statements exact. Next, before anything else: `correctionIntegrand_split` and `transition_correction_bound_assembly`. When the assembly compiles, replace the `sorry` of `transition_correction_bound` in `Stress/Correction.lean` by the one-line derivation (this edit of the frozen file is authorised) if no import cycle arises; otherwise push the assembly and I do it.
   Small repair at the next push: `AffineVariation.lean` line 12 sets `maxHeartbeats` for the whole file. Put `set_option maxHeartbeats … in` before the declarations that need it, and report the values (also for `FrozenFTC.lean` line 60).
 * **P**: SM1-SM4, RP2, RP3 accepted, statements exact. Continue: RP4 for the reference path, corrected RP5, RP7, RP6, RP9, then CP.
+
+## 2026-12-24, W1 (fbda64e) and P (e16c64c) merged
+
+* **W1**: endpoint bounds accepted. `TransitionBounds.lean` line 13 also sets `maxHeartbeats` for the whole file: same repair as for `AffineVariation.lean`. Go on with the assembly.
+* **P**: RP4 and the core visit accepted. Correct observation: the unclamped gap needs `u > 8ε/D`, which follows from the prices (paper L731-733). Continue with RP5, RP7, RP6, RP9.

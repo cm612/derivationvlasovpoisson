@@ -57,3 +57,4 @@ Usability downstream: the output of `short_step_comparison` is exactly what `res
   `|F x - F y| ≤ C core^{σ-3}|x-y| m^{-σ}` (derivative on the segment if `|x-y| ≤ m/2`, triangle inequality otherwise).
 * **RP7** `edge_force_difference`: statement unchanged. In the zone `|R̄_e| ≤ 2 core` use `max(|x-y|,|R̄|) ≥ |R̄|` where `R̄ ≠ 0`, and `∫ (core/|R̄_e(t)|)^σ 1_{|R̄_e| ≤ 2 core} dt ≤ C L core/u_e` from the projection
   duration `O(y/u_e)` on dyadic radii `y ≤ 2 core` (`σ < 1`; compare `linear_core_residence` in `Setting/Law.lean`); the times with `R̄ = 0` have measure zero by the same duration bound.
+  This duration without the clamp at `core` needs `u_e > 8 core/D` on a visit inside the core, which follows from the prices (paper L731-733; `core_visit_fast`, `reference_core_time_gap` in `Step/Rest/CoreVisit.lean`).
