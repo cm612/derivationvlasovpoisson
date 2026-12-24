@@ -344,3 +344,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F S6.Pred.Pi_add COMPLETE (2026-12-24 16:10 UTC)
 `Section6/Proofs/PiAdd.lean`; close with `exact Proofs.pi_add_proof P hP Bs T pad Cf cf`. Continuous core kernel including at 0, continuous predictor and coefficient on launch interval via clamped field and integral primitives, interval additivity; marker [0,1] even for nonmeasurable time profile by bounded pointwise supremum and integral_mono_of_nonneg; zero marker gives unit product. Lean 4.37.0 kernel checked and #print axioms only propext, Classical.choice, Quot.sound for headline and integrand continuity, using same import-pruned local Level1.Defs copy (unchanged bodies; normal integrated build remains chief's check). Next pair_cap; generic deletion assembly and monotone occupation are compiled locally.
+
+### W1 — F pair_cap helper 1 (2026-12-24 16:11 UTC)
+`Section6/Proofs/PairCapAssembly.lean`: `pi_remove_pair_bound` maps every removed unordered pair to an ordered pair whose first label was deleted; injectivity uses strict ordering and symmetry. `pi_deleted_rows` multiplies the pointwise cap by number of nonzero partners and deleted labels. Both kernel checked, standard axioms only (same temporary imported definition bodies). Headline pair_cap pending analytic pair bound.
