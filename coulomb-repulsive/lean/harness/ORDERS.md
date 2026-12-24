@@ -374,3 +374,7 @@ All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dep
 ## 2026-12-24, P: P2 accepted, correction of M5.6 approved
 
 `fast_exterior_discard` is closed. Your correction of M5.6 (`e.1/H, e.2/H ∈ Icc 0 p.T`) is right and is in the blueprint. Continue with M5, P6.4, P6 assembly, P7.
+
+## 2026-12-24, W1: B8, B9d, B9a accepted
+
+The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ c.frames`, and your `correctionIntegrand_split_of_mem` is the statement. Continue with B9b, B9c, B10, B11 and the assembly.

@@ -89,3 +89,7 @@ Estimated total about 5000 Lean lines, of which Part B 1500, Part D 2000 (the `G
 * `stress_action_bound_assembly`: `C` and `N₀` depend on `D, Δ, σ, B` only (through `action_le_budgetZ`, `α = 1/4`).
 * `StressScore` bounds hold only for `t ∈ Icc 0 T`; lemmas that evaluate `velHess` at a time (`growing_endpoint_cost`) carry `t₀ ∈ Icc 0 T`.
 * `Pressure.lean` statements needed by D: `stress_line_fast`, `stress_line_mix`, `stress_three_budgets`, `stress_continuation` (all require `stressJ < ⊤`, supplied by `stress_action_bound`).
+
+## Correction 2026-12-24 (dot W1): B9a `correctionIntegrand_split`
+
+The hypothesis `b ∈ c.frames` is added: `c.Valid` says nothing about `c.test b` for other `b`, and then an integral along the chord may diverge (counterexample of W1: `d = 1`, `φ(t,x) = x + t/x`). All uses are sums over `c.frames`. Library name: `correctionIntegrand_split_of_mem`.

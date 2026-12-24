@@ -442,7 +442,7 @@ theorem fast_endpoint_excursions :
 /-- (B9a) Algebraic split `correctionIntegrand = I1 + I2` (`locA_facts` formula for `locSecond2`, linearity of `inner` and of
 `∫_u`, `Hu = (1, P(V_u-b))`). -/
 theorem correctionIntegrand_split (a : StressPaths n) (P : CoordinateProj d) (H τ : ℝ) (c : FrameTests d) (b : Frame)
-    (i j : Fin n) (hc : c.Valid) :
+    (i j : Fin n) (hc : c.Valid) (hb : b ∈ c.frames) :
     correctionIntegrand a P H τ c b i j =
       i1Core a P H τ (c.test b) b i j (scaledN a H τ i j) + i2Core a P H τ (c.test b) b i j := by
   sorry
