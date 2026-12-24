@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Long.DiscardBudget
 public import RepulsiveChaos.Stress.Setting
 public import RepulsiveChaos.Long.Affine.FinalClean
 public import RepulsiveChaos.Long.Observations

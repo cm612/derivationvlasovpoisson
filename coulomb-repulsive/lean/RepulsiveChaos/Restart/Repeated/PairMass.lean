@@ -275,6 +275,46 @@ lemma past_future_core {T pad Cdata cdata : ℝ} {f : ℝ → Phase → ℝ} {φ
   exact le_trans hfin (ENNReal.ofReal_le_ofReal (split_constant_le hB.le hρ hg))
 
 
+/-- Inner (fixed first mark) form of the past-future bound, used in `past_future_pair_mass`. -/
+lemma past_future_inner {T pad Cdata cdata B u₀ : ℝ} {f : ℝ → Phase → ℝ}
+    {φ : ℝ → ℝ → Phase → Phase} (hB : 0 < B) (hf : RepulsiveData T pad Cdata cdata f)
+    (hφ : TransportsReference T pad f φ)
+    (hTM : ∀ t ∈ paddedWindow T pad, ∀ s ∈ paddedWindow T pad,
+      0 < s-t → s-t ≤ u₀ → ∀ (z : Phase) (y r : ℝ), 0 < y → 0 < r →
+      CoulombCutoff.initialMeasure (f t)
+        {z' | ‖z.1-z'.1‖ ≤ y ∧ ‖(φ s t z).1-(φ s t z').1‖ ≤ r} ≤
+        ENNReal.ofReal (B * min (min (y^3) (r^3)) (y^3*r^3/(s-t)^3)))
+    {b u u' ε ρ : ℝ} (hb : b ∈ paddedWindow T pad) (hu : u ∈ paddedWindow T pad)
+    (hbu' : b+u' ∈ paddedWindow T pad) (hg : 0 < b+u'-u) (hgu : b+u'-u ≤ u₀)
+    (hε : 0 < ε) (hρ : 0 < ρ) (z : Phase) :
+    ∫ z', (if ‖(φ (b+u') b z).1-(φ (b+u') b z').1‖ ≤ ρ then
+      (ε+‖(φ u b z).1-(φ u b z').1‖)^(-2:ℝ) else 0) ∂markLaw f b ≤
+      12*B*ρ^3/(ρ+(b+u'-u))^2 := by
+  have hbu'W := hbu'
+  have huW := hu
+  have hbW := hb
+  have hrew : ∀ z' : Phase, φ (b+u') b z' = φ (b+u') u (φ u b z') := fun z' =>
+    (hφ.1.comp (b+u') hbu' u hu b hb z').symm
+  simp only [hrew]
+  have hψ : Measurable (φ u b) := (flow_phase_continuous hφ.1 hu hb).measurable
+  have hGm : Measurable (fun y : Phase => if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
+      (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) := by
+    have hcont : Continuous (fun y : Phase => ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖) :=
+      (continuous_const.sub (continuous_fst.comp (flow_phase_continuous hφ.1 hbu' hu))).norm
+    apply Measurable.ite (measurableSet_le hcont.measurable measurable_const)
+    · exact ((measurable_const.add (measurable_const.sub measurable_fst).norm).pow_const _)
+    · exact measurable_const
+  calc ∫ z', (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u (φ u b z')).1‖ ≤ ρ then
+          (ε+‖(φ u b z).1-(φ u b z').1‖)^(-2:ℝ) else 0) ∂markLaw f b
+      = ∫ y, (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
+          (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) ∂((markLaw f b).map (φ u b)) := by
+        rw [integral_map hψ.aemeasurable hGm.aestronglyMeasurable]
+    _ = ∫ y, (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
+          (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) ∂(markLaw f u) := by
+        rw [hφ.2 b hb u hu]
+    _ ≤ 12*B*ρ^3/(ρ+(b+u'-u))^2 :=
+        past_future_core hf hφ hB hTM hu hbu' hg hgu hε hρ (φ u b z)
+
 /-- (RS3) Two-time mass of the singular weight: for the past time `u ∈ [a,b]` and the future lag `u'`,
 `∫∫ 1[|rel_{b+u'}| ≤ ρ] (ε + |rel_u|)^{-2} dμ_b dμ_b ≤ C ρ³/(ρ + u' + (b-u))²`. -/
 theorem past_future_pair_mass (T pad Cdata cdata : ℝ) :
@@ -303,29 +343,8 @@ theorem past_future_pair_mass (T pad Cdata cdata : ℝ) :
   have hμb : IsProbabilityMeasure (markLaw f b) := (markLaw_facts hf b hbW).1
   have hinner : ∀ z : Phase, ∫ z', (if ‖(φ (b+u') b z).1-(φ (b+u') b z').1‖ ≤ ρ then
       (ε+‖(φ u b z).1-(φ u b z').1‖)^(-2:ℝ) else 0) ∂markLaw f b ≤
-      12*B*ρ^3/(ρ+(b+u'-u))^2 := by
-    intro z
-    have hrew : ∀ z' : Phase, φ (b+u') b z' = φ (b+u') u (φ u b z') := fun z' =>
-      (hφ.1.comp (b+u') hbu'W u huW b hbW z').symm
-    simp only [hrew]
-    have hψ : Measurable (φ u b) := (flow_phase_continuous hφ.1 huW hbW).measurable
-    have hGm : Measurable (fun y : Phase => if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
-        (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) := by
-      have hcont : Continuous (fun y : Phase => ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖) :=
-        (continuous_const.sub (continuous_fst.comp (flow_phase_continuous hφ.1 hbu'W huW))).norm
-      apply Measurable.ite (measurableSet_le hcont.measurable measurable_const)
-      · exact ((measurable_const.add (measurable_const.sub measurable_fst).norm).pow_const _)
-      · exact measurable_const
-    calc ∫ z', (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u (φ u b z')).1‖ ≤ ρ then
-            (ε+‖(φ u b z).1-(φ u b z').1‖)^(-2:ℝ) else 0) ∂markLaw f b
-        = ∫ y, (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
-            (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) ∂((markLaw f b).map (φ u b)) := by
-          rw [integral_map hψ.aemeasurable hGm.aestronglyMeasurable]
-      _ = ∫ y, (if ‖(φ (b+u') u (φ u b z)).1-(φ (b+u') u y).1‖ ≤ ρ then
-            (ε+‖(φ u b z).1-y.1‖)^(-2:ℝ) else 0) ∂(markLaw f u) := by
-          rw [hφ.2 b hbW u huW]
-      _ ≤ 12*B*ρ^3/(ρ+(b+u'-u))^2 :=
-          past_future_core hf hφ hB hTM huW hbu'W hg hgu hε hρ (φ u b z)
+      12*B*ρ^3/(ρ+(b+u'-u))^2 :=
+    fun z => past_future_inner hB hf hφ hTM hbW huW hbu'W hg hgu hε hρ z
   calc ∫ z, ∫ z', (if ‖(φ (b+u') b z).1-(φ (b+u') b z').1‖ ≤ ρ then
           (ε+‖(φ u b z).1-(φ u b z').1‖)^(-2:ℝ) else 0) ∂markLaw f b ∂markLaw f b
       ≤ ∫ z, (12*B*ρ^3/(ρ+(b+u'-u))^2) ∂markLaw f b :=

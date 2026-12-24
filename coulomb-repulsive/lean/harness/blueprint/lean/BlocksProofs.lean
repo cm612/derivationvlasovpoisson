@@ -735,7 +735,7 @@ theorem group_velocity_change (δ σ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100)
 `∫_0^{e.time} ∑_{i ∈ G} ∑_{l ∉ G} F_il ≤ m₀ Cfar H + ∫_0^{e.time} ∑_{i ∈ active} ∑_{l ∈ G, l ∉ active, ‖X_i - X_l‖ ≤ gR} F_il + m₀ C L^K s²(W⁻¹ + H/gR)`
 (pairs at distance `≥ d`: far row; pairs `l ∈ G`, `i` active, distance `< d ≤ gR`: the mixed integrand of the conclusion; `i` non-active, `i ∉ G`: a different regular launch group (groups enter whole and are disjoint), `regularCrossImpulse`). -/
 theorem entering_group_external_impulse {N : ℕ} (δ σ Cfar C Cocc : ℝ) (K : ℕ) (b : PhysicalBlock N) (es : List (GroupEntry N)) (hes : EntryTraceValid b es) (e : GroupEntry N) (he : e ∈ es)
-    (hδ : b.δ = δ ∧ b.σ = σ)
+    (hδ : b.δ = δ ∧ b.σ = σ) (hσ : 0 < σ) (hσ' : σ < 1)
     (hfar : ∀ u ∈ Icc 0 e.time, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide b.tuning N ≤ pairDist (blockPath b u) i j),
       physicalPairForce δ σ (blockPath b u) i j ≤ Cfar)
     (hcross : ∀ i, regularCrossImpulse b es 0 e.time i ≤ C*logScale N^K*(scatterS δ N)^2*((bumpW δ N)⁻¹+e.time/groupRadius N))

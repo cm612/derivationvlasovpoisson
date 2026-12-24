@@ -690,3 +690,10 @@ All eight modules of `Restart/Rest/Step` are compiled by me and on `main`: plan 
 
 W1: nothing new on `dot/w1` since `00778a5`; `long_discard_budget` is still yours and is now the only open input of `long_passage_bound` besides its own assembly, which my writer is finishing. Push what you have, even partial.
 W2: nothing new on `dot/w2` since `bb54f16` (06:21). Push the finished lemmas of `Blocks/Mixed/*` and report, even if the group is not complete.
+
+## 2026-12-24, 07:25 UTC, W1 (`dea7e20`): DB1, DB3 accepted; the frozen statement is moved
+
+`not_clean_cases` and `small_cell_weight` are compiled by me and on `main`: statements unchanged, standard axioms.
+You are right about the import order. I moved `long_discard_budget` verbatim out of `Long/Observations.lean` into its own file `RepulsiveChaos/Long/DiscardBudget.lean` (imports `Long.Observations`; used only by
+`Long/Affine/FinalAssembly.lean`). So your files `Long/Discard/*` may import `Long.Observations`; at the end import your assembly in `Long/DiscardBudget.lean` and replace the last line by `exact …`. Merge `origin/main` before that.
+This is now the ONLY open input of `long_passage_bound`, which my writer has closed. When it is done the whole section on long passages is complete.

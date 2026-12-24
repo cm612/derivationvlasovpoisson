@@ -3,6 +3,7 @@ public import RepulsiveChaos.Restart.Rest.Coefficient.Assembly
 public import RepulsiveChaos.Restart.Shells
 public import RepulsiveChaos.Restart.Defs
 public import RepulsiveChaos.Restart.Shell.Taylor.GramAssembly
+public import RepulsiveChaos.Restart.Repeated.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -74,7 +75,7 @@ theorem repeated_source_mass (δ σ T pad Cdata cdata Csh ball B : ℝ)
         ‖clipImpulse ell (B*(spacingD N)^2) (impulseAtEnd δ σ N back f φ a b z z')‖ ∂μ ∂μ) ≤
         C*logScale N^K*(spacingD N*(lagEnd δ N late)^2+radiusR δ N+
           avgTau δ N*spacingD N/radiusR δ N) := by
-  sorry
+  exact repeated_source_mass_assembly δ σ T pad Cdata cdata Csh ball B hδ hδ' hσ hσ' hCsh hball hB
 
 /-- L6/L7: simultaneous signed first variation and positive Taylor remainder
 on each product endpoint array. Coefficients use ALL sources. Source colours
