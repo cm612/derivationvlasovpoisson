@@ -497,3 +497,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - done — Wrappers cover `IsLinearisedPropagator` and `LinearisedPropagatorData`, including the `C√s` primitive interface needed for `eq:U`. The explicit interval-integrability hypotheses are discharged by `D.propagator.integrable`.
 - Checks — all 10 main/wrapper/support declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18659 jobs. The production `autoImplicit=false` binders were checked and made explicit.
 - OPEN — the analytic `ShellHS` estimate remains the sole `eq:U` input. No covariance or Schatten headline is claimed closed by this abstract stage alone.
+
+
+## 2026-12-24 — `eq:U`: recovered assembly infrastructure
+
+- Branch/commit: `team-b/main` `b77e5c15c61fd3c96a1ad044786b4f3bca2f6fac`; recovered and verified nine modules from the ended assembly direction: `LimitHS`, `ClosingTerms`, `KernelNorm`, `TimeIntegralKernel`, `UniformSchurIntegrable`, `UniformPulledBack`, `JointMeasurable`, `PulledBackJointIntegrable`, `EqUAssembly`.
+- done — Quantitative kernel-to-operator HS bound, interval-integral representation, uniform Schur/joint integrability, op-norm-limit HS closure, and shell-to-covariance assembly are proved. `shellJointIntegrability_of_frame` discharges the joint condition automatically.
+- Conditional closing terms — after `hK : ProofsB.ShellKernelBound D t`, use `ProofsB.A_t_hilbertSchmidt_selfAdjoint_positive_of_kernel_autoJoint hα1 hαmax hbase hstrong D ht hK` and `ProofsB.sigma_sub_one_hilbertSchmidt_of_kernel_autoJoint hα1 hαmax hbase hstrong D t ht hK`; short wrappers from an already proved `hU` are also provided.
+- Checks — full `lake build RieszChaos`: 18701 jobs. All 46 declarations have exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or forbidden constructs.
+- OPEN — only the analytic `ShellKernelBound D t` estimate (TeX 383–455) remains for `eq:U`; the shell direction ended without that proof, so no unconditional covariance or Schatten closure is claimed.
