@@ -488,3 +488,6 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 
 ### W1 — F S6.cand_weight COMPLETE
 `Section6/Proofs/CandWeight.lean`; close `exact Proofs.cand_weight_proof P hP Bs T pad Cf cf A hA`. Use interval of length R/(2w) within the full averaging horizon on one side of visit, relative speed ≤2w, so Jw≥jStar/[(4+4max(0,Cf))L²]; standard axioms only. No statement changes.
+
+### W1 — F S6.canon_shift COMPLETE
+`Section6/Proofs/CanonShift.lean`; close `exact Proofs.canon_shift_proof P hP Bs T pad Cf cf A hA m₁`. Shifted relative paths differ by ≤4R on averaging interval, giving coarse graph inclusion both ways at A+4; reachable components and velocity restriction monotone. Standard axioms only. No statement changes.
