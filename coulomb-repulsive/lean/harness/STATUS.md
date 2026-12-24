@@ -66,3 +66,4 @@
 | G5 (L4) | time spent in a radial shell, form without change of variable; `long_chord_lower` moved unchanged to `Long/ChordLower.lean` | `Long/Chord/Traversal.lean` | PROVED (haikuC31), standard axioms |
 | D12 (budgets W and T) | conditional on `cube_pressure_bound` and `stress_line_fast` | `Stress/Pressure/{BudgetScalars,BudgetW,Transverse*,BudgetTScalars,BudgetT}.lean` | reduction PROVED (dot P), standard axioms |
 | A06 | `middle_near_repeated_test` | `Likelihood/Outer/Near*.lean` | PROVED (dot W1), standard axioms |
+| STRESS-CHORD part B | weights and test functions: `stressMu_facts`, `stressPsi_facts`, `velocityWeight_facts`, `frame_sum`, `force_vs_mu`, `projection_norms`, `spaceTimeVector_linear`, `hessian_symm`, `hessian_cauchy`, `norm_gradient_le` | `Stress/Chord/Weights.lean` | PROVED (haikuC30), standard axioms |
