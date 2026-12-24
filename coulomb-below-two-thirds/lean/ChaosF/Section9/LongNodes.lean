@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.LngAVisits
 public import ChaosF.Section9.Proofs.LngAForceTests
 public import ChaosF.Section9.Proofs.LngAExists
 public import ChaosF.Section9.Proofs.TubeCounts
@@ -83,8 +84,8 @@ theorem launch_tests (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :
 theorem list_visits (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ N₀ : ℕ, ∀ P : Pm, P.m₀ = m₀ → P.m = m → P.κ = κ → C₁ ≤ P.C → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.γ 0 = Z →
-        (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → OneVisit P D ∧ TwoVisit P D ∧ VelVisit P D := by
-  sorry
+        (∀ i, i ∉ D.O → (grp D i).card ≤ m₀) → OneVisit P D ∧ TwoVisit P D ∧ VelVisit P D :=
+  ChaosF.Proofs.lngA_list_visits T pad Cf cf a ha m₀ m κ hκ
 
 /-- The tests for pairs: a slow partner, a source from a list, a source near a centre (L10812-10960). -/
 theorem list_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ) (hκ : 0 < κ) :

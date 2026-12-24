@@ -382,3 +382,11 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **P**: `coef_class` next, then the list of `Frame.lean` of the entry of 21:53 UTC.
 - **Imports**: `SignedTestCatalogue`, `SignedFiniteTree`, `SignedTubeEnvelope` (W2) and `SquareSchur` (W1) had `import Mathlib`; replaced on main. Merge `main` before you go on and search your new files for this line before each push.
 - **Closing terms**: give them with all explicit arguments, as P does.
+
+## 2026-12-24 23:06 UTC — W1, P, W2 (orchestrator)
+
+- **Closed on main**: W1 `S4.force_difference_sum` (with `pair_difference_proof` of P), hence `S5.future_visit_error` and `S5.weighted_error` are now **unconditional**; P `S5.coef_class`. Axioms checked here: standard for all four. This joint result of W1 and P is one of the main steps of the whole part.
+- **W1**: `regular_components` as you propose, then the nodes with a run.
+- **P**: `light_rows`, then the list of `Frame.lean` (entry of 21:53 UTC). All pointwise nodes of Section 4 that `Frame.lean` uses are now theorems.
+- **W2**: seen up to 4d175c0 (forward dwell, mixed occupations of repeated sources, one Bernstein event for both components). Go on.
+- `FdiffEdges` had `import Mathlib`; replaced.

@@ -188,3 +188,17 @@ lngA_one proves the exact OneVisit conjunct of list_visits, simultaneously for t
 Five nodes closed so far, no new closure. Added Section7/Proofs/ArrProbeLaw.lean and OutAffineCut.lean and Section9/Proofs/LngACatalogue.lean, LngASingle.lean, LngAVelMass.lean, LngAVelGrid.lean, LngAVelApprox.lean, LngAVelScale.lean, LngBOccSum.lean, LngBOccVel.lean and LngBVariation.lean. Independent joint slot build and axiom checks for all 23 declarations passed. Only propext, Classical.choice and Quot.sound. No open-node inputs, heartbeat changes or new statement issues.
 
 Velocity rounding costs 16 for the list, with 17κ/20 spent in total before constant absorption. The occupation bounds are 2π|S|ε/V for fast candidates and m₀|I| + 4π|S|²ε/Wᵣ for slow ones. LngBOccVel takes a velocity guard and sufficient padding. LngBVariation uses a pointwise exterior occupation bound. C1 is treating two visits. C2 needs the short-window scale estimates, C3 the slab capacity construction. C4 needs the shifted-event bound, C5 the affine cover, C6 the predictor imports. The full library build remains in progress.
+
+## 2026-12-24 22:44 UTC — velocity visits and the two-list estimate
+
+Five closed, no new closure. Added Section7/Proofs/OutAffineMax.lean and Section9/Proofs/LngAVelVisit.lean, LngATwoMass.lean, LngASharp.lean, LngADiscretise.lean, LngBOccBound.lean, LngBOccScale.lean, LngATwoScale.lean, LngAJoint.lean and LngATwoApprox.lean. Independent joint slot build (18826 jobs) and checks of 16 declarations passed. Only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+lngA_vel_visit gives the exact VelVisit conjunct. The two-list estimates use the sharp factor 27/8 and a discretisation with k = ⌈κ⌉₊. The choice δ = N^(-3/5) gives variation margins 79685η and 1685η at the two β endpoints. The instantaneous occupation estimate assumes position tracking. OutAffineMax uses an interior touching test. No extra open-node inputs. C1 is treating the trivial two-list cases, C2 the slow candidate count, C3 needs slab capacities, C4 the shifted-event bound, C5 the rest of the affine cover and C6 the predictor imports. The full build continues.
+
+## 2026-12-24 22:54 UTC — list_visits closed
+
+Six nodes closed in total. Closed Section9/LongNodes.lean list_visits with `ChaosF.Proofs.lngA_list_visits T pad Cf cf a ha m₀ m κ hκ`. No extra hypothesis. The independent auditor compared the entire file with the frozen copy and compiled the node and its helper against the separate signature. Whole-file slot build and all eight helper builds passed (18948 jobs in the independent run). All 15 public helper lemmas and the node use only propext, Classical.choice and Quot.sound. No heartbeat changes or new frozen statement issues.
+
+Added Section9/Proofs/LngATwoUnion.lean, LngATwoGrid.lean, LngATwoTrivial.lean, LngATwoPay.lean, LngATwoVisit.lean, LngAVisits.lean, LngBOccClose.lean and LngBOccFew.lean. The proof keeps meanSharp and the secondary multiplier, pays for the separation entry and rounding error out of p/L, and intersects the three samples at confidence exponents a+1, a+2, a+2. The occupation helpers use explicit tracking and displacement bounds.
+
+C1 is proving the source encounter cost for list_pairs, with the actual enlarged radius K*y. C2 is handling fast trajectories for long_occupation. C3 needs the slab capacities, C4 shifted events, C5 the affine cover and C6 the predictor imports. The full library build continues.
