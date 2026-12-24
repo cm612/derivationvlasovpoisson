@@ -3,6 +3,7 @@ public import RepulsiveChaos.Step.Virial
 public import RepulsiveChaos.Step.Comparison.Defs
 public import RepulsiveChaos.Step.Prices
 public import RepulsiveChaos.Step.Rest.ComparisonAssembly
+public import RepulsiveChaos.Step.Rest.GeometricStepAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -29,7 +30,7 @@ theorem geometric_step_tests (δ σ T pad Cdata cdata : ℝ)
         ∀ Z ∈ G, ∀ ab ∈ steps, ab.2 ≤ stopTime δ σ T B f Z →
           let s : PhysicalStep N := ⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩
           ∃ S : Finset (Fin N), GeometricStepOutput s S C K := by
-  sorry
+  exact StepRest.geometric_step_tests_assembly δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- C11/C12: deterministic conclusion after geometry, price and integrated
 exterior rows. The exterior L² row premise is furnished by C4/F5 and fixed-time
