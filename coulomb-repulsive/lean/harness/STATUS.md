@@ -83,3 +83,7 @@
 | Correction 2026-12-24 | brackets in the blueprint statement `pair_chord_ibp`; scan of all definitions and statements of Parts A–D: no other case | `harness/blueprint/lean/StressChord.lean` | corrected before use |
 | X1–X5 | convex interface `Infra/Convex.lean`: `determinant_integrability` proved, no open statement left | `Infra/Convex/{DeterminantPowers,HessianAction,DeterminantIntegrability}.lean` | PROVED (dot W2), standard axioms |
 | F (metric, M2) | level sets, softmax mass, variance lower bound, `energy_ge_slope_gap` | `Fast/Metric/{LevelSet,Mass,Clusters,Probability,VarianceLower,Energy}.lean` | PROVED (dot P), standard axioms |
+| D8–D11 | `projected_determinant_bound`, `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix` | `Stress/Pressure.lean` | PROVED unconditionally (dots P, W2), standard axioms (after rebuild) |
+| CORRECTION 2026-12-24 | `shell_variation_test`: order of constants, `∃ B C K, ∀ Cdel Kdel, ∃ γ N₀` | `Restart/Variations.lean` | statement corrected by the chief, unused before; see RESTART-PROOFS.md |
+| RESTART-PROOFS blueprint | 85 lemmas for the 10 open statements of `Restart/*` | `harness/blueprint/RESTART-PROOFS.md`, `lean/RestartProofs.lean` | approved |
+| Audit 2026-12-24 (2) | 1949 theorems closed, 70 open, no forbidden axiom | | done |

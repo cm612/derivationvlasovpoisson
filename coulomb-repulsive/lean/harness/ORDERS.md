@@ -306,3 +306,10 @@ A scan of all definitions and statements of Parts A–D and of the blueprints fo
 Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this order: first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (three other lines of work wait for them); push as soon as these four are checked.
 
 **P**: M2 is closed, all statements identical to the blueprint. Go on with M3 (`convex_gap_metric`, `weighted_triple_tensor`), M4 (`marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: pressure bounds unconditional; correction of one frozen statement; RESTART-PROOFS
+
+* After the rebuild, `projected_determinant_bound`, `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix` have standard axioms. Only `stress_three_budgets` and `stress_continuation` still wait (for `stress_action_bound`, `excursion_budget_facts`).
+* **Correction** (`Restart/Variations.lean`, `shell_variation_test`): the constants `B, C, K` of the retained list are now chosen before the deletion budget `Cdel, Kdel`. The old order was true but not usable in `restart_step_test` (fixed point). Found by the auditor; no proof used the statement.
+* `harness/blueprint/RESTART-PROOFS.md` and `lean/RestartProofs.lean` are approved. Owner: to be named; do not start without an order.
+* Axiom data is stored in the compiled files: after a change upstream, rebuild before you read `#print axioms` downstream.
