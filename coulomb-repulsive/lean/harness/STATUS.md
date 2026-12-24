@@ -201,7 +201,7 @@
 | BLOCKS RC3 | `crossing_partner_count` | `Blocks/Partner.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
-| BLOCKS RC6 (part) | `pair_window_impulse` | `Blocks/Pair.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC6 (part) | `pair_window_impulse`, `pair_window_work` | `Blocks/Pair.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |

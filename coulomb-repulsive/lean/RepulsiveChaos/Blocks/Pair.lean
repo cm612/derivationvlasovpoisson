@@ -170,4 +170,125 @@ theorem pair_window_impulse {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEnt
     rw [h0, integral_zero]
     exact div_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hU.le
 
+/-- (single pair work, RC6 piece) With the score difference bound `hsc` (constant `C4 ≥ 0`, from
+`score_difference_bound`) and the initial relative speed at most `X`, the work of a label pair on
+its window before activation is at most `C4 · min(1, gR + X + U/4) · 8 s²/U`. -/
+theorem pair_window_work {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N))
+    (hg : b.initial ∈ goodInitial b.δ b.σ) (hes : EntryTraceValid b es) (hlen : b.len ≤ blockH N)
+    (hσ0 : 0 < b.σ) (hσ1 : b.σ < 1) (hN : 2 ≤ N) (i j : Fin N) (a v U X C4 T pad : ℝ)
+    (ha : a ∈ Icc 0 b.len) (hav : a ≤ v) (hv : v ≤ b.len) (hU : 0 < U)
+    (hspeed : U ≤ pairSpeed (blockInitial b) i j) (hX : pairSpeed (blockInitial b) i j ≤ X)
+    (hsmall : 8 * (b.C₀ * blockH N) ≤ U) (hC4 : 0 ≤ C4)
+    (hsc : ∀ t ∈ paddedWindow T pad, ∀ z z' : Phase,
+      ‖score b.f t z - score b.f t z'‖ ≤ C4 * min 1 (‖z.1-z'.1‖+‖z.2-z'.2‖))
+    (ht : ∀ u ∈ Icc 0 b.len, b.t₀ + u ∈ paddedWindow T pad) :
+    (∫ u in Icc a v, if i ∉ blockActive b es u ∧ j ∉ blockActive b es u ∧
+        pairDist (blockPath b u) i j ≤ groupRadius N then
+        |inner ℝ (charge N • coreForce (coreRadius b.δ N) b.σ ((blockPath b u i).1-(blockPath b u j).1))
+          (score b.f (b.t₀+u) (blockPath b u i) - score b.f (b.t₀+u) (blockPath b u j))| else 0) ≤
+      C4 * min 1 (groupRadius N + X + U/4) * (8*(scatterS b.δ N)^2/U) := by
+  have hN1 : 1 ≤ N := by omega
+  have hε : 0 < coreRadius b.δ N := by unfold coreRadius; positivity
+  have hcharge : 0 ≤ charge N := by unfold charge; positivity
+  have hG0 : 0 ≤ groupRadius N := by
+    unfold groupRadius logScale spacingD
+    have hNR : (2:ℝ) ≤ N := by exact_mod_cast hN
+    exact mul_nonneg (Real.log_nonneg (by linarith)) (Real.rpow_nonneg (by linarith) _)
+  have hm0 : 0 ≤ min 1 (groupRadius N + X + U/4) := le_min zero_le_one (by linarith)
+  have hFm : Measurable (fun u : ℝ => physicalPairForce b.δ b.σ (blockPath b u) i j) :=
+    physicalPairForce_measurable b hN1 hσ0 hσ1 i j
+  have hFb : ∀ u, 0 ≤ physicalPairForce b.δ b.σ (blockPath b u) i j ∧
+      physicalPairForce b.δ b.σ (blockPath b u) i j ≤ charge N * (coreRadius b.δ N)^(-2:ℝ) :=
+    fun u => physicalPairForce_le b.δ b.σ hε hσ0 hσ1 (blockPath b u) i j
+  have hK0 : 0 ≤ charge N * (coreRadius b.δ N)^(-2:ℝ) :=
+    mul_nonneg hcharge (Real.rpow_nonneg hε.le _)
+  have hSm : MeasurableSet {u : ℝ | i ∉ blockActive b es u ∧ j ∉ blockActive b es u} :=
+    (measurableSet_mem_blockActive b es i).compl.inter (measurableSet_mem_blockActive b es j).compl
+  have hPm : Measurable (fun u : ℝ => if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+      physicalPairForce b.δ b.σ (blockPath b u) i j else 0) :=
+    Measurable.ite hSm hFm measurable_const
+  have hPb : ∀ u, 0 ≤ (if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+      physicalPairForce b.δ b.σ (blockPath b u) i j else 0) ∧
+      (if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+      physicalPairForce b.δ b.σ (blockPath b u) i j else 0) ≤ charge N * (coreRadius b.δ N)^(-2:ℝ) := by
+    intro u
+    by_cases hc : i ∉ blockActive b es u ∧ j ∉ blockActive b es u
+    · rw [if_pos hc]; exact hFb u
+    · rw [if_neg hc]; exact ⟨le_refl _, hK0⟩
+  have hPI : IntegrableOn (fun u : ℝ => if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+      physicalPairForce b.δ b.σ (blockPath b u) i j else 0) (Icc a v) :=
+    (integrableOn_of_meas_bdd hPm (fun u => (hPb u).1) (fun u => (hPb u).2) v).mono_set
+      (Icc_subset_Icc ha.1 le_rfl)
+  -- velocity bound on the both-inactive set
+  have hvel : ∀ u, 0 ≤ u → u ≤ v → (i ∉ blockActive b es u ∧ j ∉ blockActive b es u) →
+      ‖(blockPath b u i).2 - (blockPath b u j).2‖ ≤ X + U/4 := by
+    intro u hu0 huv hS
+    have hu : u ∈ Icc 0 b.len := ⟨hu0, le_trans huv hv⟩
+    have h1 := hes.2.1 u hu i hS.1
+    have h2 := hes.2.1 u hu j hS.2
+    have e : (blockPath b u i).2 - (blockPath b u j).2
+        = (((blockPath b u i).2 - (blockPath b u j).2) - ((blockInitial b i).2 - (blockInitial b j).2))
+          + ((blockInitial b i).2 - (blockInitial b j).2) := by abel
+    rw [e]
+    have n := norm_add_le (((blockPath b u i).2 - (blockPath b u j).2) - ((blockInitial b i).2 - (blockInitial b j).2))
+      ((blockInitial b i).2 - (blockInitial b j).2)
+    have hw : ‖((blockPath b u i).2 - (blockPath b u j).2) - ((blockInitial b i).2 - (blockInitial b j).2)‖ ≤ U/4 := by
+      have e2 : ((blockPath b u i).2 - (blockPath b u j).2) - ((blockInitial b i).2 - (blockInitial b j).2)
+          = ((blockPath b u i).2 - (blockInitial b i).2) - ((blockPath b u j).2 - (blockInitial b j).2) := by
+        abel
+      rw [e2]
+      have n2 := norm_sub_le ((blockPath b u i).2 - (blockInitial b i).2) ((blockPath b u j).2 - (blockInitial b j).2)
+      linarith
+    have hX' : ‖(blockInitial b i).2 - (blockInitial b j).2‖ ≤ X := by
+      unfold pairSpeed at hX; exact hX
+    linarith
+  have hRHSint : IntegrableOn (fun u : ℝ => C4 * min 1 (groupRadius N + X + U/4) * (if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+      physicalPairForce b.δ b.σ (blockPath b u) i j else 0)) (Icc a v) :=
+    Integrable.const_mul hPI _
+  calc (∫ u in Icc a v, if i ∉ blockActive b es u ∧ j ∉ blockActive b es u ∧
+        pairDist (blockPath b u) i j ≤ groupRadius N then
+        |inner ℝ (charge N • coreForce (coreRadius b.δ N) b.σ ((blockPath b u i).1-(blockPath b u j).1))
+          (score b.f (b.t₀+u) (blockPath b u i) - score b.f (b.t₀+u) (blockPath b u j))| else 0)
+      ≤ ∫ u in Icc a v, C4 * min 1 (groupRadius N + X + U/4) * (if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+          physicalPairForce b.δ b.σ (blockPath b u) i j else 0) := by
+        refine integral_mono_of_nonneg (Filter.Eventually.of_forall (fun u => ?_)) hRHSint
+          ((ae_restrict_iff' measurableSet_Icc).2 (Filter.Eventually.of_forall (fun u hu => ?_)))
+        · dsimp only
+          by_cases hc : i ∉ blockActive b es u ∧ j ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N
+          · rw [if_pos hc]; exact abs_nonneg _
+          · rw [if_neg hc]; exact le_refl _
+        · dsimp only
+          have hu0 : 0 ≤ u := le_trans ha.1 hu.1
+          have hub : u ≤ b.len := le_trans hu.2 hv
+          by_cases hc : i ∉ blockActive b es u ∧ j ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N
+          · have hS : i ∉ blockActive b es u ∧ j ∉ blockActive b es u := ⟨hc.1, hc.2.1⟩
+            rw [if_pos hc, if_pos hS]
+            have hx : ‖charge N • coreForce (coreRadius b.δ N) b.σ ((blockPath b u i).1-(blockPath b u j).1)‖
+                = physicalPairForce b.δ b.σ (blockPath b u) i j := by
+              rw [norm_smul, Real.norm_of_nonneg hcharge]; rfl
+            have hd : ‖(blockPath b u i).1-(blockPath b u j).1‖ ≤ groupRadius N := hc.2.2
+            have hvl := hvel u hu0 hu.2 hS
+            have hmin : min 1 (‖(blockPath b u i).1-(blockPath b u j).1‖ + ‖(blockPath b u i).2-(blockPath b u j).2‖)
+                ≤ min 1 (groupRadius N + X + U/4) :=
+              min_le_min le_rfl (by linarith)
+            have hy : ‖score b.f (b.t₀+u) (blockPath b u i) - score b.f (b.t₀+u) (blockPath b u j)‖
+                ≤ C4 * min 1 (groupRadius N + X + U/4) :=
+              le_trans (hsc (b.t₀+u) (ht u ⟨hu0, hub⟩) (blockPath b u i) (blockPath b u j))
+                (mul_le_mul_of_nonneg_left hmin hC4)
+            calc |inner ℝ (charge N • coreForce (coreRadius b.δ N) b.σ ((blockPath b u i).1-(blockPath b u j).1))
+                  (score b.f (b.t₀+u) (blockPath b u i) - score b.f (b.t₀+u) (blockPath b u j))|
+                ≤ ‖charge N • coreForce (coreRadius b.δ N) b.σ ((blockPath b u i).1-(blockPath b u j).1)‖ *
+                    ‖score b.f (b.t₀+u) (blockPath b u i) - score b.f (b.t₀+u) (blockPath b u j)‖ :=
+                  abs_real_inner_le_norm _ _
+              _ ≤ physicalPairForce b.δ b.σ (blockPath b u) i j * (C4 * min 1 (groupRadius N + X + U/4)) :=
+                  mul_le_mul (le_of_eq hx) hy (norm_nonneg _) (hFb u).1
+              _ = C4 * min 1 (groupRadius N + X + U/4) * physicalPairForce b.δ b.σ (blockPath b u) i j := by ring
+          · rw [if_neg hc]
+            exact mul_nonneg (mul_nonneg hC4 hm0) (hPb u).1
+    _ = C4 * min 1 (groupRadius N + X + U/4) * ∫ u in Icc a v, (if i ∉ blockActive b es u ∧ j ∉ blockActive b es u then
+          physicalPairForce b.δ b.σ (blockPath b u) i j else 0) := integral_const_mul _ _
+    _ ≤ C4 * min 1 (groupRadius N + X + U/4) * (8*(scatterS b.δ N)^2/U) :=
+        mul_le_mul_of_nonneg_left (pair_window_impulse b es hg hes hlen hσ0 hσ1 hN i j a v U ha hav hv hU hspeed hsmall)
+          (mul_nonneg hC4 hm0)
+
 end RepulsiveChaos

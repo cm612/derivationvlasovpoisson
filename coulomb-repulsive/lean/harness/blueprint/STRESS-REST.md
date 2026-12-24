@@ -100,3 +100,4 @@ The same hypothesis is added to B5 `correctionIntegrand_ftc` (chief).
 `removal_jump_count` (R4): hypothesis `∀ α, b.removal α ∈ Icc 0 p.T` added; it is part of `RemovableBumps.Valid`, which every use has. Without it the free-coordinate distance `|(t/T) w|` is not bounded. No frozen statement changes.
 
 * **R2** `removable_slice_score` (haikuC39): hypothesis `0 ≤ Cb` added. For `b.m = 0` the validity is empty and the bound `C (1 + Cb)` would be negative for `Cb < -1`.
+* **R3** `removable_budget_form` (chief): hypothesis `0 ≤ Cb` added, same reason as R2. Route corrected: the budgets are used once on the whole interval, not on each removal-free interval, because the excursion budget is not additive in time. The scalar `K` is treated as piecewise absolutely continuous with finitely many jumps.

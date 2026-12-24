@@ -763,7 +763,7 @@ terms `c(r)K` cancel except for the jump of `K` at a removal, `|c(r)| ≤ 24 λ 
 bump's Hessian, `≤ C β`); in the transition part, for `μ = 1`, the removal meets at most one excursion per pair and level
 (`DeepExcursion` interiors disjoint), levels at which `r(t_α) = ρ` are null.  Valid for `g = removableTest` and `g = removableMajorant`.
 RISK: this is the longest lemma; split by the writer into (a) generalise `G7`-`G10` to a `JumpScore`, (b) the jump term. -/
-theorem removable_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) (Cb : ℝ) :
+theorem removable_budget_form (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) (Cb : ℝ) (hCb : 0 ≤ Cb) :
     ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
       StressData p a → (p.k : ℝ) ≤ p.T → ∀ (m : ℝ → Finset (Fin n)), GrowingList p m → ∀ b : RemovableBumps, b.Valid p Cb →
       |signedGrowingWork p a m (removableTest p b)| + |signedGrowingWork p a m (removableMajorant p b)| ≤

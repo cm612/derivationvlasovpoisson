@@ -518,3 +518,10 @@ The final section is finished on your side. Now G9 `growing_transition_budget` (
 * **Your order for GT4 and GT7 is accepted.** First prove the first five clauses of `SmallStepGeometry` for the retained list from GT1, GT2, GT5, GT6; then state GT4 and GT7 for every list of whole components with these clauses. GT4 with the normalised inverse-cube kernel and `omit_rows` for any `m` packed centres is the argument of the paper.
   GT9 is the only user of these forms, so no approval is needed as long as `geometric_step_tests` does not change. Report the final forms, so that the blueprint can be updated.
 * In GT7 split as in the blueprint: pair probability, one-pair expectation, two-pair expectation, selection; push after each piece.
+
+## 2026-12-24, 05:09 UTC, W1: G9 `growing_transition_budget`, please allow jumps if it costs little
+
+haikuC40 (chief's team) now writes G11, G12, R3, R5, R7 with G9 as explicit hypothesis. R3 needs G9 also for a scalar with finitely many jumps in time (removal of a bump). So, if you have not finished G9: prove the core for an abstract scalar `K : ℝ → ℝ` per pair which satisfies
+`K t₂ - K t₁ = ∫ t in t₁..t₂, K' t + ∑ α with t₁ < τ α ∧ τ α ≤ t₂, ΔK α` (finite family `τ`, coinciding times allowed), with `|K| ≤ C_g` and the bound of `K'` used now, and with the additional term `C λ ∑_α ∑_pairs μ(r(τ α)) |ΔK α|` on the right. A jump lies in at most one deep excursion per pair and level.
+The empty family gives G9. If G9 is nearly finished without jumps, push it as it is: it closes `growing_work_bound` at once; the version with jumps comes after it.
+Please push the intermediate files of G9 also when incomplete (without `sorry`), so that the state is visible.
