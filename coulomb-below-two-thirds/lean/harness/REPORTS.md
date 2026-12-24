@@ -875,3 +875,5 @@ Checked modules `VisitGram`, `VisitGramOmit`, `VisitGramScale`: `visitGram`, `vi
 W1: CoarseChain.lean proves coarseChain_incidence for arbitrary length d: nonnegative chain weights with row and column bounds L_j have incidence at most (d+1)∏L_j. Standard axioms. The J, J×crow and J×B×edge weights are all chains of length 1,2,3.
 
 W1: CoarseChainTest.lean combines conditional tree means, disjoint tuple concentration, and chain incidence. The adaptive masked edge kernels may depend on the entire array, and the exact chain sum over injective tuples is bounded by 2e N^(d+1)∏M_j+2n(d+1)^2∏L_j except probability e^-n. Standard axioms.
+
+W1: CoarseChainExpand.lean proves the exact finite sum expansions coarseChain_pair, triple, quad for lengths 1–3. Standard axioms.
