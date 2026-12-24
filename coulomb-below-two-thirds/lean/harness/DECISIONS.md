@@ -66,3 +66,9 @@ D's concrete force is hardwired; propose a separately proved profile record for 
 ## 2026-12-24, 17:16 UTC: Correction of `S3.exists_history`
 
 Hypothesis `D.tf < pad` added. `ReferenceFlow T pad f φ` says nothing on `φ` at times outside `(-pad, T+pad)`, and `Block.Physical` did not bound `tf` by `pad`; outside the window the set of times of the velocity rule need not be closed, so that a first time of entry need not exist. In the manuscript the reference flow is given on a fixed larger interval and `tf ≤ 2H → 0`, so the hypothesis holds for large `N`. No other statement uses `exists_history` yet.
+
+## 2026-12-24, 17:45 UTC: `S3.Block.ForceTests`, constant in the absolute test
+
+The field `absolute` had the bound `Λ = CR L^m₁`; with it the clause `exterior` of `RegularBounds` (`groups:ext`: `E_𝓑 + E_𝓤 ≤ C (k H + Y)`, no logarithm) could not be proved.  The text
+(L1862: "At distances above `b` the absolute force rows are bounded") has a constant.  `ForceTests` has now a second parameter `Λ₀`, equal to `CR` in `regular_bounds` and in `Block.Ready`.
+The test holds with a constant: mean `O(1)`, fluctuation `√(pq/b) + pq/b² = o(1)`.  Found while preparing the proof of `regular_bounds`; no proof used the field.
