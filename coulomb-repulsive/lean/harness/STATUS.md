@@ -107,3 +107,4 @@
 | D4 | `stress_chord_bound` (STRESS-CHORD parts B-E) | `Stress/Chord/{Weights,Paths,Gap,Budget}.lean`, `Stress/Correction.lean` | PROVED (haikuC30), standard axioms |
 | B2, P6 (part) | `signed_level_coarea`; force rotation, shells, triple cubes, active durations | `Stress/Rest/{SignedCoarea,CompleteEnum,PairLevel}.lean`, `Fast/Impact/{ForceRotation,TripleShell,TripleCube,ActiveGood}.lean` | PROVED (dots W1, P), standard axioms |
 | LONG-PROOFS A (part) | 10 pure lemmas for the groups (cubes, scales, bootstrap, dominated densities) | `Long/Pure/{Cubes,Scales,Convex}.lean` | PROVED (haikuC33), standard axioms |
+| BLOCKS | `EntryTraceValid.cut`: the trace cut between two simultaneous entries is a valid trace of the shortened block; no statement of `Blocks/*` has to change | `Blocks/Truncate.lean` | PROVED (chief), standard axioms |
