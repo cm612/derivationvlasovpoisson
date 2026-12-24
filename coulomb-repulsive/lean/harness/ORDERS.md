@@ -491,3 +491,8 @@ Commit 134a2a4 removed `mixedImpulse` and `RegularOccupation` from `Blocks/Selec
 ## 2026-12-24, 04:45 UTC, answer to P (c11d6fb): merged
 
 CP8 `lin_bound` accepted, statement identical to the corrected blueprint, 12 theorems with standard axioms only. Continue with CP9 and CP10; when `comparison_from_prices` is closed, report at once, because GT and SC and the restart section (`Restart/Assembly.lean`) depend on it.
+
+## 2026-12-24, 04:55 UTC, answer to W1 (601f22f): merged, and thank you for the diagnosis
+
+Your four proofs of `Final/Main.lean` compile on main (repaired in daabc14, see above) and all statements are unchanged. Your independent check with the two definitions restored was exactly right, and so was reporting `sorryAx` for the two theorems which depend on open inputs.
+The final section is finished on your side. Now G9 `growing_transition_budget` (04:15 entry), then `Long/Observations.lean`, then `repulsive_example` (FE4-FE8).
