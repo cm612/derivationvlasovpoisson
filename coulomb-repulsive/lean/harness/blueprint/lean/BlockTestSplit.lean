@@ -653,13 +653,13 @@ theorem pair_abs_facts (T pad Cdata cdata : ℝ) :
         physicalPairForce b.δ b.σ (blockPath b u) i j * pairDist (blockPath b u) i j ≤ (scatterS b.δ N)^2 := by
   sorry
 
-/-- (LW2-6) Pointwise decomposition (pure bookkeeping of finite sums, no estimates): for `N ≥ N₀` (so that `d = c₀ D ≤ gR` and `d < R = radiusR`, hence `nearForce x = coreForce x` for `‖x‖ ≤ d`), `u ∈ [ab.1-t₀, ab.2-t₀] ∩ [0,len]`:
+/-- (LW2-6) (CORRECTED 2026-12-24, found by W1: `stepSide ≤ radiusR` is a hypothesis, since `b.δ` is arbitrary and `N₀` cannot depend on it.) Pointwise decomposition (pure bookkeeping of finite sums, no estimates): for `N ≥ N₀` (so that `d = c₀ D ≤ gR` and `d < R = radiusR`, hence `nearForce x = coreForce x` for `‖x‖ ≤ d`), `u ∈ [ab.1-t₀, ab.2-t₀] ∩ [0,len]`:
 `|largeSlice χ b ab (t₀+u) - signedSlice b es u| ≤ 2 farSlice + Cs mixedSlice + smallSlice + crossSlice + groupSlice`, `Cs` of LW2-5 (a).
 Route: write both slices as sums over the ordered pairs `i<j` of `Pl = {i ∈ 𝓛, j ∈ comp i}` and `Pb = {i,j ∈ B}`; `Pl ∩ Pb` far pairs: `|P(near) - P(core)| ≤ 2 F‖Δscore‖` and near pairs cancel; `Pl \ Pb`: far -> farSlice, one label in `B` -> mixed (`dist < d ≤ gR`, `|P| ≤ F‖Δ‖ ≤ Cs F`),
 both outside `B` and near: `i ∈ 𝓛 \ B`, then `j` in another launch group (crossSlice) or the same (groupSlice, `j ≠ i`); `Pb \ Pl`: far -> farSlice, near -> `j ∈ comp i` (LW2-2) and `i ∉ 𝓛` (else `(i,j) ∈ Pl`) -> smallSlice.  `|near x| ≤ |core x|` as `χ ∈ [0,1]`.  [R: ~110 lines] -/
 theorem slice_decomposition (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cdata cdata : ℝ) (tuning : StepTuning) (ht : tuning.Valid) :
     ∃ Cs : ℝ, 0 < Cs ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (b : PhysicalBlock N) (es : List (GroupEntry N)), b.tuning = tuning → RepulsiveData T pad Cdata cdata b.f →
-      0 < b.σ → b.σ < 1 → b.initial ∈ goodInitial b.δ b.σ → ∀ ab : ℝ × ℝ, ∀ u ∈ Icc (ab.1 - b.t₀) (ab.2 - b.t₀), b.t₀ + u ∈ paddedWindow T pad → ab.1 ≤ ab.2 →
+      stepSide b.tuning N ≤ radiusR b.δ N → 0 < b.σ → b.σ < 1 → b.initial ∈ goodInitial b.δ b.σ → ∀ ab : ℝ × ℝ, ∀ u ∈ Icc (ab.1 - b.t₀) (ab.2 - b.t₀), b.t₀ + u ∈ paddedWindow T pad → ab.1 ≤ ab.2 →
         |largeSlice χ b ab (b.t₀+u) - signedSlice b es u| ≤
           2 * farSlice b es ab u + Cs * mixedSlice b es u + smallSlice b es ab u + crossSlice b es ab u + groupSlice b es ab u := by
   sorry
@@ -724,11 +724,12 @@ theorem group_window (δ σ T pad Cdata cdata : ℝ) (hδ : 0 < δ) (hδ' : δ �
             physicalExterior δ σ (blockPath b) (fun _ => J) a c)) := by
   sorry
 
-/-- (LW2-13) Exterior of a group outside `B`: let `J = launchGroup i` with `J ∩ B u = ∅` on `[a,c]` (`c - a ≤ D`). Then
+/-- (LW2-13) (CORRECTED 2026-12-24, found by W1: hypothesis `stepSide ≤ groupRadius`.) Exterior of a group outside `B`: let `J = launchGroup i` with `J ∩ B u = ∅` on `[a,c]` (`c - a ≤ D`). Then
 `E_J(a,c) ≤ ∑_{i'∈J} regularCrossImpulse b es a c i' + ∫_{[a,c]} ∑_{i'∈J} ∑_{l ∈ B u, pairDist ≤ gR} F_{i'l} + |J| Cfarrow (c-a)`.
 Route: split `l ∉ J` into `l ∈ B u` (distance `≤ gR`: mixed pair, `≥ gR`: far), `l ∉ B u` (different launch group since `J` is a whole group; distance `≤ gR`: `regularCrossImpulse` integrand for `i' ∈ J ∉ B`; `> gR ≥ d`: far row), far row hypothesis, linearity of the integral.  [~60 lines] -/
 theorem group_exterior (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow : ℝ) (m₀ : ℕ) (tuning : StepTuning) (f : ℝ → Phase → ℝ)
     (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)) (h : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es) (hσ : 0 < σ) (hσ' : σ < 1)
+    (hd : stepSide tuning N ≤ groupRadius N)
     (hfar : ∀ u ∈ Icc 0 b.len, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide tuning N ≤ pairDist (blockPath b u) i j),
       physicalPairForce δ σ (blockPath b u) i j ≤ Cfarrow)
     (i : Fin N) (a c : ℝ) (ha : 0 ≤ a) (hac : a ≤ c) (hc : c ≤ b.len) (hJ : ∀ u ∈ Icc a c, Disjoint (launchGroup δ (blockInitial b) i) (blockActive b es u)) :
@@ -739,10 +740,10 @@ theorem group_exterior (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow : 
       (launchGroup δ (blockInitial b) i).card*Cfarrow*(c-a) := by
   sorry
 
-/-- (LW2-14) Same-group pairs on a step: `∫_{step} groupSlice ≤ Cg L^{K+3} (Csize p)(s² + s D + s³/W) + Cg ∫_{step} mixedSlice`, from the inputs `hcr : regularCrossImpulse b es a v i ≤ Cimp L^K s² (W⁻¹ + (v-a)/gR)` (first clause of `regular_crossing`) and the far row `hfar`.
+/-- (LW2-14) (CORRECTED 2026-12-24, found by W1: hypothesis `tuning.Valid`.) Same-group pairs on a step: `∫_{step} groupSlice ≤ Cg L^{K+3} (Csize p)(s² + s D + s³/W) + Cg ∫_{step} mixedSlice`, from the inputs `hcr : regularCrossImpulse b es a v i ≤ Cimp L^K s² (W⁻¹ + (v-a)/gR)` (first clause of `regular_crossing`) and the far row `hfar`.
 Route: `groupSlice` sums over `i ∈ 𝓛 \ B u`; group the labels by launch group `J` (`≤ Csize p` groups meet `𝓛`, each counted `≤ m₀` times, `m₀ ≤` group size bound `groups`); on the window `[ab.1-t₀, min(ab.2-t₀, e_J)]` with `e_J` the entry time of `J` (`J ∩ B u = ∅` for `u < e_J`; after `e_J` the term is `0`),
 LW2-12 with LW2-13: `s (m₀ E_J) ≤ m₀ s [ ∑ regularCrossImpulse + mixed_J + m₀ Cfarrow ℓ ]`, `regularCrossImpulse ≤ Cimp L^K s² (W⁻¹ + ℓ/gR)`, `s · s²/W = s³/W`, `s ℓ ≤ s D`, `s · mixed_J ≤ mixed_J` (`s ≤ 1`) and `∑_J mixed_J ≤ ∫ mixedSlice` (each mixed pair involves one group outside `B`).  [R: ~110 lines] -/
-theorem group_bound (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow Cimp : ℝ) (K : ℕ) (m₀ : ℕ) (tuning : StepTuning) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) :
+theorem group_bound (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow Cimp : ℝ) (K : ℕ) (m₀ : ℕ) (tuning : StepTuning) (ht : tuning.Valid) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) :
     ∃ Cg : ℝ, 0 < Cg ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (f : ℝ → Phase → ℝ) (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)),
       LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es →
       (∀ u ∈ Icc 0 b.len, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide tuning N ≤ pairDist (blockPath b u) i j),
