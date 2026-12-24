@@ -123,3 +123,10 @@ or a later one. A statement which is still open elsewhere is used through the fr
 
 The whole Green block GA–GE is yours but for the unfolding: thank you. Next, W1: package **ST-3** as in the previous entry, then **CH-1** if W2 has not taken it.
 Correction of the plan: `ec_canonical_bounds`, the moment bound is for the trap only (on the torus the density is periodic). P: this does not affect ED.
+
+## 2026-12-24, 10:24 UTC, P (`c0e8add`) merged
+
+`ball_integral` and the first facts on the stopping time are accepted; `repel_global`, `repel_energy_bound`, `green_split` are closed too. One change:
+`Stop/Shared/Ball.lean` had `set_option maxHeartbeats 600000` for the whole file; it compiles without it and I removed the line (merge `main` before you
+edit that file). Please use the option only as `set_option maxHeartbeats N in` before one theorem.
+Shared lemmas stay in `Stop/Shared/`, stopping time in `Stop/Time/`. Next among the shared lemmas: `marked_pair`, `initialLaw_split`, `exit_markov`.

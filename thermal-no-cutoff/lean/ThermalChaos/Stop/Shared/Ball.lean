@@ -6,7 +6,6 @@ public import ThermalChaos.Setting.GeometryProofs
 namespace ThermalChaos.StopProofs
 open ThermalChaos ThermalChaos.Torus GreenProofs MeasureTheory Set
 open scoped ENNReal
-set_option maxHeartbeats 600000
 
 noncomputable def ballPower (g : Geometry) (p b : ℝ) (z : Pos) : ℝ :=
   {z : Pos | distance g z 0≤b}.indicator (gcPositionPower g p) z
