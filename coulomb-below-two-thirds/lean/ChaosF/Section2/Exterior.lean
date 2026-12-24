@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section2.Proofs.ImpFinal
 public import ChaosF.Section2.Proofs.ExtFinal
 public import ChaosF.Section2.ExteriorDefs
 
@@ -43,7 +44,7 @@ theorem exterior_impulse (χ ζ : ℝ → ℝ) (hχ : RadialCutoff χ) (hζ : Cu
         let h := (N : ℝ) ^ (-δh)
         let Kout := outForce χ ζ (coreRadius β N) d
         ExteriorImpulseBounds (C * logScale N ^ m) h d a b (fun u i => outRow Kout f u (fun j => φ u a (Z j)) S i) ∧
-        ExteriorImpulseBounds (C * logScale N ^ m) h d a b (outRowTerminal Kout f φ a b (logScale N ^ 2 * h) · Z S) := by
-  sorry
+        ExteriorImpulseBounds (C * logScale N ^ m) h d a b (outRowTerminal Kout f φ a b (logScale N ^ 2 * h) · Z S) :=
+  ChaosF.Proofs.exterior_impulse_proof χ ζ hχ hζ δd δh hexp T pad Cf cf a₀ ha₀
 
 end ChaosF
