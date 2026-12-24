@@ -285,3 +285,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior global measurable density representatives and affinity bridge
 `affinityGlobal_agree` checked standard axioms: the measurable global density-representative integral is exactly the original pointwise affinity on the doubled box (using a.e. finiteness of the marginal). Added a measurable retained section helper.
+
+### W1 — B posterior uniform HS exponent envelope and spectral sandwiches
+`posterior_exponent_upper` standard axioms: each inf exponent is bounded by ell (2C)^2. Both precisions H₀ and p Ht lie between c/2 and C.
