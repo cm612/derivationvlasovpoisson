@@ -936,3 +936,9 @@ Import `ChaosF.Section6.Proofs.RestoreProduct`; exact term `exact ChaosF.S6.rest
 ### W2 — Ordinary restoration replay (21:14 UTC)
 
 Pinned `lake build +ChaosF.Section6.Proofs.RestoreStep +ChaosF.Section6.Proofs.RestoreProduct` completed successfully with the ordinary dependency graph. A separate Lean import of `RestoreProduct` printed only propext, Classical.choice and Quot.sound for both proof declarations. This supersedes the isolated-replay qualification above. Both exact closing terms and frozen signatures remain as reported. No main edits.
+
+### W2 — One-sided cancellation for `S6.frozen_mean` (21:36 UTC)
+
+The proof can condition on the right offset throughout. The left frozen position has an exact formula with only its own reference path varying (`FrozenMeanRaw`, `FrozenMeanActualModel`); the affine replacement linearizes that path and the mean field along it, not the truncated force. The checked spatial theorem `frozen_normalized_spatial_cancel` takes a normalized smooth density plus a bounded error, performs the physical change of variables, and uses all eight prescribed moments. `FrozenMeanFubini` preserves the signed inner integral when exchanging time and conditional expectation. These and the normalized position, local inverse, density collar, and Taylor-jet estimates have passed ordinary Lean builds and standard-axiom checks (checkpoint `355fd786`).
+
+The root is not closed. The remaining concrete input is the uniform bound on the normalized actual/affine predictor pair on the radius-three ball: derivative distortion at most 1/8 for both maps, (O(R)) errors in value and first derivative, and uniform affine-model jets through 9, with the time integration charged to the existing coarse (B_w) row. The final application also needs the uniform score replacement and the coarse-time support bound. No frozen statement changes.
