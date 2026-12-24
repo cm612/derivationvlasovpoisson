@@ -252,3 +252,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior centre averaging
 `cube_average_lower` checked standard axioms. Tonelli over all centres in the expanded box yields the trimmed cube volume times the full original-box integral. No lattice-boundary loss or selection of a favourable shift.
+
+### W1 — B posterior discarded components
+`densityAffinity_discard` verified standard axioms: splitting two densities into retained and removed pieces, and removing mass at most τ M on each side, costs at most 2 sqrt(τ) M in affinity.
