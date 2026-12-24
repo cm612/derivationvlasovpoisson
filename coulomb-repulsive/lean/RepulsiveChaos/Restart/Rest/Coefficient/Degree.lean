@@ -13,15 +13,17 @@ set_option maxHeartbeats 500000 in
 omission and the truncated speed-tail sum remove all retained centres
 touching an omitted source. This uses a genuine co-moving tube rather than
 a grid at a fixed speed cap. -/
-theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) (ht : tuning.Valid)
+theorem local_degree_base (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (ha₀ : 0 < a₀) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
     ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
     ∀ a b : ℝ, a ∈ Icc 0 T → b ∈ Icc a T → b-a ≤ stepLength tuning N →
-      ∃ G : Set (Config N), SampleGood δ a₀ 1 (productLaw f b N) G ∧ ∀ Z ∈ G, ∃ S : Finset (Fin N),
+      ∃ G : Set (Config N), SampleGood δ a₀ 1 (productLaw f b N) G ∧ ∀ Z ∈ G, ∃ R S : Finset (Fin N),
         ((N-S.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N ∧
-        ∀ i ∈ S, ((localSet (stepSide tuning N) φ a b Z i).card:ℝ) ≤ C*logScale N^K := by
+        (∀ i∈S, i∉R ∧ ∀ j∈localSet (stepSide tuning N) φ a b Z i,j∉R) ∧
+        (∀ i∉R, ‖(Z i).2‖≤C*logScale N) ∧
+        ∀ i∉R, (((localSet (stepSide tuning N) φ a b Z i)\R).card:ℝ)≤C*logScale N^K := by
   by_cases hCd : 0<Cdata
   swap
   · exact ⟨1,one_pos,0,0,fun N hn hn2 f hf => (hCd hf.C_pos).elim⟩
@@ -32,7 +34,7 @@ theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) 
   have hH : 0≤H := by unfold H;exact mul_nonneg (mul_nonneg (mul_nonneg hCd.le (pow_nonneg (by linarith [ht.1]) _)) ballVol_nonneg) (integral_nonneg fun _ => (Real.exp_pos _).le)
   obtain ⟨Co,hCo,K,N₀,hOmit⟩ := omit_rows (α:=Phase) (1/6-δ/8) (a₀+1) (H+1) 0 (by linarith) (by linarith) (by linarith)
   obtain ⟨C₃,Ct,hC₃,hCt,hTail⟩ := StepRest.speed_tail_product δ T pad Cdata cdata (a₀+1) hδ hδ' hCd hcd (by linarith)
-  let C := Co+Ct+(1+C₃)*Co*((1+C₃)*(Co+Ct)+Ct)+(1+C₃)^2*Co+1
+  let C := Co+Ct+(1+C₃)*Co*((1+C₃)*(Co+Ct)+Ct)+(1+C₃)^2*Co+1+C₃
   have hC : 0<C := by unfold C;positivity
   refine ⟨C,hC,2*K+2,N₀,?_⟩
   intro N hN hN2 f hf φ hφ a b ha hb hlen
@@ -107,8 +109,8 @@ theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) 
     have h₂ := mul_le_mul_of_nonneg_right hLK (mul_nonneg hCt.le hp)
     change W*(R.card:ℝ)+StepRest.speedTail V Z≤_
     nlinarith only [h₁,h₂,hTail']
-  obtain ⟨S,hSc,hDeg⟩ := contact_selection φ a b d Z (removed Z) R Finset.subset_union_left W M hW hM hspeed hrow
-  refine ⟨S,?_ ,?_⟩
+  obtain ⟨S,hSc,hClean,hDeg⟩ := contact_selection_base φ a b d Z (removed Z) R Finset.subset_union_left W M hW hM hspeed hrow
+  refine ⟨R,S,?_ ,hClean,?_,?_⟩
   · refine hSc.trans ?_
     have h₁ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hWL hM) (show 0≤∑ i∈R,(1+‖(Z i).2‖) by positivity)
     have h₂ := mul_le_mul_of_nonneg_left hRsum (show 0≤(1+C₃)*L*M by positivity)
@@ -122,7 +124,13 @@ theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) 
     rw [he] at h₂
     unfold C
     nlinarith only [h₁,h₂,h₃,hRcard,
-      show 0≤(1+C₃)^2*Co*L^(2*K+2)*p by positivity,show 0≤L^(2*K+2)*p by positivity]
+      show 0≤(1+C₃)^2*Co*L^(2*K+2)*p by positivity,show 0≤(1+C₃)*L^(2*K+2)*p by positivity]
+  · intro i hi
+    have hh := hspeed i hi
+    have hCL : C₃≤C := by unfold C; nlinarith only [hCo,hCt,sq_nonneg (1+C₃),show 0≤(1+C₃)*Co*((1+C₃)*(Co+Ct)+Ct) by positivity,show 0≤(1+C₃)^2*Co by positivity]
+    have hh' := mul_le_mul_of_nonneg_right hCL (by positivity : 0≤L)
+    unfold W V at hh
+    linarith
   · intro i hi
     refine (hDeg i hi).trans ?_
     have hsq := pow_le_pow_left₀ hW hWL 2
@@ -132,5 +140,27 @@ theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) 
     have h₂ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hL (show K+2≤2*K+2 by omega)) (show 0≤(1+C₃)^2*Co by positivity)
     unfold C
     exact h₁.trans (h₂.trans (mul_le_mul_of_nonneg_right (by nlinarith [show 0≤(1+C₃)*Co*((1+C₃)*(Co+Ct)+Ct) by positivity]) (by positivity)))
+
+theorem local_degree (δ σ T pad Cdata cdata a₀ : ℝ) (tuning : StepTuning) (ht : tuning.Valid)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (ha₀ : 0 < a₀) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
+    ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
+    ∀ a b : ℝ, a ∈ Icc 0 T → b ∈ Icc a T → b-a ≤ stepLength tuning N →
+      ∃ G : Set (Config N), SampleGood δ a₀ 1 (productLaw f b N) G ∧ ∀ Z ∈ G, ∃ S : Finset (Fin N),
+        ((N-S.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale δ N ∧
+        ∀ i ∈ S, ((localSet (stepSide tuning N) φ a b Z i).card:ℝ) ≤ C*logScale N^K := by
+  obtain ⟨C,hC,K,N₀,h⟩ := local_degree_base δ σ T pad Cdata cdata a₀ tuning ht hδ hδ' hσ hσ' ha₀
+  refine ⟨C,hC,K,N₀,?_⟩
+  intro N hN hN2 f hf φ hφ a b ha hb hlen
+  obtain ⟨G,hG,hG'⟩ := h N hN hN2 f hf φ hφ a b ha hb hlen
+  refine ⟨G,hG,?_⟩
+  intro Z hZ
+  obtain ⟨R,S,hS,hclean,_,hdeg⟩ := hG' Z hZ
+  refine ⟨S,hS,?_⟩
+  intro i hi
+  have he : localSet (stepSide tuning N) φ a b Z i\R=localSet (stepSide tuning N) φ a b Z i := by
+    ext j; simp only [Finset.mem_sdiff]; exact ⟨fun h=>h.1,fun h=>⟨h,(hclean i hi).2 j h⟩⟩
+  simpa only [he] using hdeg i (hclean i hi).1
 
 end RepulsiveChaos.RestartRest
