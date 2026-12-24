@@ -270,3 +270,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior probability mass and configuration split identities
 `posteriorFullDensity_mass`, `posteriorQDensity_mass`, `split_lintegral_restrict` checked with standard axioms. The original particle and product probability laws supply the exact full and discarded masses; configSplitEquiv transports the unobserved/observed product volume.
+
+### W1 — B posterior fixed cube selected and discarded affinity bound
+`fixed_cube_selected_bound` checked standard axioms. On each trimmed cube the full affinity is bounded by the selected-row test on the full cube plus twice the square root of discarded mass times trimmed volume.
