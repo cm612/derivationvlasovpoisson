@@ -823,6 +823,10 @@ W1: `CoarseHitOccupation.lean` proves a reference pair with launch speeds≤U vi
 W1: CoarseTreeMean.lean, coarseTree_mean: for a measurable directed encounter relation with uniform conditional probability rho, the probability of an ordered connected (m+1)-tuple is ≤ (m+1)^m rho^m by the existing tree mean theorem and the union over parent maps. Kernel checked, standard axioms.
 
 W1: CoarseRowMean.lean proves coarse_row_mean_bounds: N times the normalized B/C/higher-order row mean is bounded by (B0+2C0+D0) logScale N, uniformly in the central mark, for either dominated product law. Kernel checked, standard axioms. Ready for the symmetric row-omission theorem.
+
+W1: CoarseTreeOmit.lean proves coarseTree_omit via group_omit_proof with singleton batches. Deleting fewer than r(m+1) labels hits every injective connected witness of size m+1, with complementary probability ≤ (e N^(m+1)(m+1)^m rho^m)^r. Kernel checked, standard axioms.
+
+W1: CoarseTreeCut.lean proves coarseTree_cut: an omission hitting every connected ordered (m+1)-tuple leaves all residual components of size ≤m. Uses existing tree enumeration and works for any symmetric encounter relation. Kernel checked, standard axioms.
 ### P — S5.canon_rows COMPLETE (2026-12-24)
 
 Six more checked modules: `CanonLargeFamily.lean` proves exact nested-cutoff simplification and the large-distance family with effective radii at least R₁/8; `CanonSignedRows.lean` obtains conditional signed full-row Bernstein via a unit-vector scalar embedding and the sharp shell moments; `CanonRowUnion.lean` proves confidence union and the exact arbitrary-subset row bound; `CanonLargeRows.lean` combines the logarithmic shell count, full-row tests and arbitrary deletion budget; `CanonWeightedPrimitive.lean` proves both primitive identities and simultaneous small-distance omission; `CanonRows.lean` proves `canon_rows_proof` with the original quantifier ordering (C,m before C',m'), c=1000η, original pair cap, all receiving centres, and arbitrary retained lists on the large part. Uses only actual checked Part D concentration and transport.
@@ -832,3 +836,19 @@ Pinned direct Lean builds passed and all thirteen new declarations (including th
   ChaosF.Proofs.canon_rows_proof χ hχ Bs T pad Cf cf a ha
 ```
 Next: canon_lists.
+
+W1: CoarseEncounter.lean proves coarseEncounter_of_visit, coarseEncounter_meas, coarseEncounter_prob, with the occupation Markov estimate 16 K M (r^3+τ r²(U+Cfτ)). This avoids measurability issues of the existential hitting event and contains every visit between launch velocities capped at U. All three kernel checked, standard axioms.
+
+W1: CoarseForestScales.lean proves the uniform large-N edge estimate for U=N^.102, rho=N^-1.001 and m=2000 (e N^(m+1)(m+1)^m rho^m ≤ e^-1). Standard axioms. The remaining coarse_tests work comprises speed/row/forest assembly, weighted tuple tests (triple and quadruple) and the signed displacement Bernstein estimate; it is not yet a closing term.
+
+W1: CoarseGraphList.lean proves coarseGraph_list (delete oversized components and bounded components touched by an auxiliary omission set) and coarseGraph_list_canon (a slow component-closed subset in an enlarged graph is in the frozen canonical list). Both standard axioms. This retains control of the full-horizon J weights while giving the required closure for the stopped graph.
+
+W1: CoarseSpeed.lean proves coarse_speed_moment and coarse_speed_product for either law using domination on exp(weight)-1 (preserves probability baseline one). coarse_speed_scale and coarse_speed_det turn the tail bound into global velocity cap U=N^.102 and O(p) fast labels at log² N. All checked, standard axioms.
+
+W1: CoarseDegree.lean applies Part D omit_rows_proof to the indicator of a symmetric encounter relation with conditional probability ≤N^-1.001. Result: degree into retained labels uniformly logarithmic for every centre, including omitted centres, outside e^-ap. Standard axioms.
+
+W1: CoarseTreeEvent.lean proves coarse_tree_event with precisely e^-ap failure probability: r=ceil(a p), no residual component >2000 after any superset of O(p) omitted vertices. Standard axioms.
+
+W1: CoarseForestEvent.lean proves coarse_forest_event: outside 2e^-ap, original (not residual) vertices in components of cardinality greater than 2000 number ≤ C log^k(N) p. This assembles degree omission, fixed-size witness omission and the graph-cut counting lemma. Kernel checked standard axioms.
+
+W1: CoarseRowEvent.lean assembles coarse_row_event via P2 and symmetric full-row omission, with complementary probability exp(-ap), at most C p log^k omitted labels and the exact sum bplus+crow+drow for retained full rows and all-centre retained columns. Standard axioms.
