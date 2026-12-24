@@ -861,3 +861,8 @@ unchanged. Pinned Outer build 6882 jobs successful. Both
 `middle_near_repeated_test` and `middle_near_repeated_test_proof`
 depend exactly on [propext, Classical.choice, Quot.sound].
 Next A07, distinct triple sum on r>s².
+
+### 2026-12-24 — P: D12 complete (conditional only on D3a and determinant integrability)
+
+From main d9c85a5. `Pressure/{BudgetRows,BudgetBScalars,BudgetBRows,BudgetBMajorants,BudgetBRestricted,BudgetBNear,BudgetBDecompose,BudgetB}.lean` prove the B budget without strengthening any frozen premise. Bounded, measurable rows on the actual prefix; positive-parameter integrated Cauchy and finite-sum row energy estimate; shell energy from D11; ordered fast μ row via twice the unordered sum and finite Cauchy; slow force majorant via the geometric small/far shell sum; slow far μ majorant via logarithmically many dyadic radii; near μ/covered-force product grouped by maximum of the two radii using the D11 shell times close row including repeated neighbors. Tiny force row cost bounded by one with exponent E=4D/(1−σ)+D, finite cutoff 2^−m with m≤(3+2E)logScale(N); all fast forces cost ≤8 kλ K. Uniform B constant explicitly recorded. The frozen `stress_three_budgets` now proved using D3a to supply J finite and J≥k, D10–D11, and the W and T helper bounds from the accepted checkpoints.
+`lake build RepulsiveChaos.Stress.Pressure` successful (6874 jobs); `lake env lean /tmp/BudgetBAxioms.lean` exit 0, 89 new helpers/definitions all [propext, Classical.choice, Quot.sound]. The public `stress_three_budgets` has [propext, sorryAx, Classical.choice, Quot.sound] inherited from `stress_action_bound` and `determinant_integrability`; no new sorry. Local maxHeartbeats 800000 only in `pressure_budgetB_of_inputs`. Next D13.
