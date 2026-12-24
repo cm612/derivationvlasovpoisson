@@ -438,3 +438,7 @@ RP8 (general index type accepted), the generic dwell and double dwell lemmas and
 
 * **W1**: endpoint bounds accepted. `TransitionBounds.lean` line 13 also sets `maxHeartbeats` for the whole file: same repair as for `AffineVariation.lean`. Go on with the assembly.
 * **P**: RP4 and the core visit accepted. Correct observation: the unclamped gap needs `u > 8ε/D`, which follows from the prices (paper L731-733). Continue with RP5, RP7, RP6, RP9.
+
+## 2026-12-24, P: 451fadd merged
+
+The sub-core power dwell is accepted. Continue with RP5, RP7, RP6, RP9 as ordered.
