@@ -851,3 +851,13 @@ Checked `lake build RepulsiveChaos.Stress.Pressure.BudgetW` (6834 jobs) and `lak
 ### 2026-12-24 — P: D12 partial, T budget closed given cube pressure
 
 `Pressure/{TransverseGrid,TransverseActual,BudgetTScalars,BudgetT}.lean`: the transverse cube inequality gives a weighted pair bound by the three coordinate-plane pressures, then offset/time integration with jointly measurable cube determinants bounds each slow transverse shell by 144 C u J^(3/2). The actual shell is integrable (clamped measurability and finite nonnegative integral). Force-shell ratio F(r) ≤ 3 sqrt(F(u)/u) sqrt(rF(r)); geometric radius scales u=2^(j+1) and u=2^-j cover every r>0, and sqrt(u F(u))≤sqrt(λ)(3/4)^j in both families. Tonelli gives `pressure_budgetT_of_cube`: T≤3456 C sqrt(λ) J^(3/2), with no minimum-separation restriction. `lake build RepulsiveChaos.Stress.Pressure.BudgetT` passed; `lake env lean /tmp/BudgetTAxioms.lean` printed only [propext, Classical.choice, Quot.sound] for all 22 added declarations, including the final helper. W and T are thus checked independently from their upstream inputs. Remaining D12 B, then combine the three inequalities with D3a and close D13.
+## 2026-12-24 — dot W1: A06 closed
+
+`Outer/NearProof.lean` now assembles all five good sets, the exact
+signed-row and repeated-source deterministic bound, and the confidence
+and logarithmic absorption estimates, with gain exponent δ/8. The
+public `middle_near_repeated_test` is connected, frozen statement
+unchanged. Pinned Outer build 6882 jobs successful. Both
+`middle_near_repeated_test` and `middle_near_repeated_test_proof`
+depend exactly on [propext, Classical.choice, Quot.sound].
+Next A07, distinct triple sum on r>s².
