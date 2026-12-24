@@ -842,3 +842,7 @@ Pinned Lean direct builds and all fourteen named declarations audited in /tmp/Ca
   ChaosF.Proofs.canon_lists_proof χ hχ Bs T pad Cf cf a ha
 ```
 Next: visit_rows.
+
+### P — S5.visit_rows: Gram/omission/scale checkpoint (19:06 UTC)
+
+Checked modules `VisitGram`, `VisitGramOmit`, `VisitGramScale`: `visitGram`, `visit_gram_moments`, `visit_gram_omit`, `visit_gram_scale`. With the symmetric nonnegative visit weight of conditional mean at most C m/N, its Gram kernel N∫WW has cap C²m and conditional row mean at most C²m²/N. Normalize both weights and run a single omission test; add the Gram diagonal explicitly. The shifted-gradient prefactor squared times m+m² is bounded by 4(qτ³/ρ²+τ⁴), including both lag regimes. Direct Lean with pinned imports and `#print axioms` of all four declarations succeeded: only propext, Classical.choice, Quot.sound. Exact root assembly in progress; enlarge the visit radius to max(A,12) for the derivative estimate.
