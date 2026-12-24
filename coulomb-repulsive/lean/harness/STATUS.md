@@ -96,3 +96,5 @@
 | F8a | `fast_speed_geometry` | `Fast/Impact/{Oscillation,SpeedGeometry}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | G5 | `long_chord_lower` (L1-L9) | `Long/Chord/*.lean`, `Long/ChordLower.lean` | PROVED (haikuC31), standard axioms; one local `maxHeartbeats 4000000` |
 | STRESS-REST A2-A7 | C1 extension of the radius, horizon, measurability and enumeration of the level budget | `Stress/Rest/{Radius,Weight,Enumeration}.lean` | PROVED (dot W1), standard axioms |
+| P4.1-3, P4.8 | cross norm, regularity of the normalised direction | `Fast/Impact/{CrossNorm,Direction}.lean` | PROVED (dot P), standard axioms |
+| RESTART-PROOFS C (TB) | `primitive_tiny_ball`, and 8 pure lemmas of part A; definitions moved verbatim to `Restart/Shell/Base.lean` | `Restart/Shell/*.lean`, `Restart/Shells.lean` | PROVED (haikuC32), standard axioms |
