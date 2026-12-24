@@ -291,3 +291,8 @@ derivative exactly and apply Part A density transport. This
 also supplies the only missing dependency of FE10 as soon as EC6
 is proved. ED4 canonical cell descent next, unless stopping
 blueprint becomes available in accordance with orders.
+
+## W1, 2026-12-24 10:19 UTC: GE4 and complete green_split proved
+SplitPoisson.lean: Euclidean convolution Laplacian = -4πν; periodic convolution Laplacian = 4π(1-ν_per), via compact-support differentiation, unfolding against periodic factors, and the checked distributional Green equation.
+SplitIdentity.lean: Δ short = 4πν_per off lattice. The difference G - smooth - short extends smoothly at each lattice point using the singular decomposition, is periodic and harmonic everywhere (continuous Laplacian and a.e. off-lattice identity); periodic harmonic constancy gives exact split. Trap c=0. The final green_split_proof is VERBATIM the frozen conclusion of Infra/Green.lean, including row integrability, measurability, all pointwise bounds, support, and evenness. Chief can import ThermalChaos.Infra.Torus.SplitIdentity and close green_split by GreenProofs.green_split_proof g hg Cρ hC.
+Pinned Lean passed both files; #print axioms ge_trap_smooth_lap, ge_torus_smooth_lap, ge_short_lap, ge_torus_split, green_split_proof yields only propext, Classical.choice, Quot.sound. GE completely closed. No root files modified. Available for next orders.
