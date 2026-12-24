@@ -8,6 +8,7 @@ public import RepulsiveChaos.Stress.Chord.Primitive
 public import RepulsiveChaos.Stress.Chord.CorrectionAssemble
 public import RepulsiveChaos.Stress.Chord.CorrectionDeriv
 public import RepulsiveChaos.Stress.Rest.ActionBound
+public import RepulsiveChaos.Stress.Rest.TransitionAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -54,7 +55,7 @@ theorem transition_correction_bound (sigma B alpha : ℝ)
         C*(p.lam*(p.k:ℝ)^2 + budgetW p a s + budgetT p a s +
           p.lam*budgetB p a s + chordBudgetU p a P H s c + (excursionBudget p a s).toReal) +
         alpha*(actionFamily p a P H s c).toReal := by
-  sorry
+  exact StressRest.transition_correction_bound_assembly sigma B alpha hsigma hsigma' hB halpha
 
 /-- D3a/D6: each finite family bound implies finite extended J. -/
 theorem stress_action_bound (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
