@@ -634,3 +634,5 @@ W1: `CoarseLawTransport.lean` proves one-mark reference transport on the padded 
 W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to the arbitrary permitted coarse law dominated by K times the reference one-mark law, with fixed reference path and padded times; no upper speed restriction. All standard axioms only.
 
 W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
+
+W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
