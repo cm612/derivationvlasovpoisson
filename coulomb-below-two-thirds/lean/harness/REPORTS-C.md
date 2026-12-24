@@ -99,3 +99,12 @@ Two frozen nodes closed cumulatively, none newly closed. Added Section9/Proofs/L
 * C1 proved the ordinary first conjunct of OneVisit at the quantifiers of list_visits. The exponent costs are κ/2 for the simultaneous count, κ/5 for enlargement and 3κ/10 for the fixed coefficient. Secondary visits, TwoVisit and VelVisit remain. Next is sharp truncation for force_tests.
 * C2's annular mean and simultaneous absolute rows allow 2d ≤ D ≤ 1. The left-endpoint mesh in omi_tested allows mt = 11. Next is the assembly of far_rows. C5 extended the comparison to arbitrary nearby samples, with the reference flow transporting the law. The fixed-time application is under review.
 * C3 and C4 next need the capacity and volume applications. C6 awaits the predictor imports. The full build continues.
+
+## 2026-12-24 21:34 UTC — far_rows closed
+
+Three of 75 closed. In Section9/OmittedNodes.lean the closing term for S9.far_rows is `ChaosF.Proofs.omi_far_rows T pad Cf cf a ha`. Independent audit passed on the frozen statement, hypotheses, whole-file slot build and axiom checks of the node and helper. Only propext, Classical.choice and Quot.sound. No open-node assumptions or heartbeat changes. The four other open slots in this file still issue warnings.
+
+Added Section7/Proofs/OutFarSample.lean and Section9/Proofs/OmiTransfer.lean, OmiSample.lean, OmiScales.lean and OmiFar.lean. The proof unfolds dm inside the helper. It takes D = 12 scTau, with D/6 exactly the upper annulus radius. Displacement ≤ q⁵ costs at most a factor four on the force. The sample event is uniform in the selected subsets. The constants are 12 times the sample constant, m = 0 and mt = 11, with the threshold fixed before the environment. The integral lemma proves the upper bound and does not separately assert integrability.
+
+* C1 and C5 have provided the sharp cutoff comparison and sampled smooth-row ingredients for force_tests. Assembly is in progress. C2 next needs the mixed-pair bound. C3 and C4 next need the capacity and probe volume applications. C6 awaits predictor imports. The unverified bounded_set draft now names its integral helper omi_virial_integral to avoid a name collision.
+* No new statement issues. The full build continues.

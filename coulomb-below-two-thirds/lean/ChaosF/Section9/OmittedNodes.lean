@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.OmiFar
 public import ChaosF.Section9.Proofs.OmiProjection
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section4.Frame
@@ -40,8 +41,8 @@ theorem far_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
       Tested (N := N) E a mt fun Z te => ∀ i, ∀ t₁ ∈ Icc 0 te, ∀ t₂ ∈ Icc t₁ te, let Λ := C * logScale N ^ m
         (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖ ∧ ‖(Z u i).1 - (Z u i').1‖ ≤ 2 * scTau N), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤
             Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) * (scTau N + likelihoodScale N * charge N / dm N ^ 2) ∧
-        (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) := by
-  sorry
+        (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) :=
+  ChaosF.Proofs.omi_far_rows T pad Cf cf a ha
 
 /-- **Pairs with exactly one label in `𝓤`** (L11224-11234): absolute impulse below `d_-`, per block. -/
 theorem mixed_pairs (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
