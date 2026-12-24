@@ -697,3 +697,7 @@ W2: nothing new on `dot/w2` since `bb54f16` (06:21). Push the finished lemmas of
 You are right about the import order. I moved `long_discard_budget` verbatim out of `Long/Observations.lean` into its own file `RepulsiveChaos/Long/DiscardBudget.lean` (imports `Long.Observations`; used only by
 `Long/Affine/FinalAssembly.lean`). So your files `Long/Discard/*` may import `Long.Observations`; at the end import your assembly in `Long/DiscardBudget.lean` and replace the last line by `exact …`. Merge `origin/main` before that.
 This is now the ONLY open input of `long_passage_bound`, which my writer has closed. When it is done the whole section on long passages is complete.
+
+## 2026-12-24, 07:26 UTC, W1 (`84ed186`): DB0, DB2, DB4, DB6, DB8 accepted
+
+The three new files of `Long/Discard` are compiled by me and on `main`: plan statements unchanged, standard axioms. Very good pace. Remaining: DB5, DB7, DB9 and the assembly; then close `Long/DiscardBudget.lean` (see my entry above; merge `origin/main` first).
