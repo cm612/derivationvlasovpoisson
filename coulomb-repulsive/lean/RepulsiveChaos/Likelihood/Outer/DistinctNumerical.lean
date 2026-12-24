@@ -188,4 +188,71 @@ theorem outer_distinct_confidence (δ a ζ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 
       _ = Real.exp (2*p-s) := by rw [← Real.exp_add,sub_eq_add_neg]
       _ ≤ Real.exp (-a*p) := Real.exp_le_exp.mpr (by dsimp [s]; nlinarith)
 
+/-- A crude deterministic colour cap, sufficient on the polynomially
+small bad fraction. -/
+theorem outer_a07_cap (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100)
+    {N : ℕ} (hN : 2 ≤ N) {L A : ℝ} (hL : 0 ≤ L) (hA : 0 ≤ A)
+    (hLA : L*A ≤ N) :
+    let q := charge N
+    let τ := avgTau δ N
+    let R := radiusR δ N
+    let y := (scatterS δ N)^2
+    (N:ℝ)^3*(L*q*τ/R^2)*(A*q/y^2) ≤ (N:ℝ)^5 := by
+  dsimp only
+  let p := likelihoodScale δ N
+  let q := charge N
+  let τ := avgTau δ N
+  let R := radiusR δ N
+  let M := coreM δ N
+  let y := (scatterS δ N)^2
+  have hn : (0:ℝ)<N := by positivity
+  have hn1 : (1:ℝ)≤N := by exact_mod_cast (show 1 ≤ N by omega)
+  have hp : 0 < p := Real.rpow_pos_of_pos hn _
+  have hτ : 0 < τ := Real.rpow_pos_of_pos hn _
+  have hR : 0 < R := Real.rpow_pos_of_pos hn _
+  have hq : 0 < q := inv_pos.mpr hn
+  have hM : 0 < M := div_pos hq (sq_pos_of_pos (coreRadius_pos (by omega : 1 ≤ N) δ))
+  obtain ⟨hp1,hpM,hyτ,hy1,hp2M,hpg,hye,hs1,hs2,hτR,hgain⟩ := outer_a06_scales δ hδ hδ' hN
+  have hτ1 : τ ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hn1 (by linarith)
+  have h1 : p*q*τ/R^2 ≤ τ^2 := (div_le_iff₀ (by positivity)).2 hpg
+  have hB : L*q*τ/R^2 ≤ L := by
+    have h' : q*τ/R^2 ≤ 1 := by
+      calc
+        _ ≤ p*(q*τ/R^2) := le_mul_of_one_le_left (by positivity) hp1
+        _ = p*q*τ/R^2 := by ring
+        _ ≤ τ^2 := h1
+        _ ≤ _ := by nlinarith
+    calc
+      _ = L*(q*τ/R^2) := by ring
+      _ ≤ _ := mul_le_of_le_one_right hL h'
+  have hU : A*q/y^2 ≤ A*p := by
+    have he := (outer_a07_scales δ hδ hδ' hN).2.2.1
+    calc
+      _ = A*(q/y^2) := by ring
+      _ = A*(1/M) := by rw [he]
+      _ ≤ _ := mul_le_mul_of_nonneg_left ((div_le_iff₀ hM).2 hpM) hA
+  have hpN : p ≤ N := by
+    calc p ≤ (N:ℝ)^(1:ℝ) := Real.rpow_le_rpow_of_exponent_le hn1 (by linarith)
+      _ = _ := Real.rpow_one _
+  have hU0 : 0 ≤ A*q/y^2 := by positivity
+  change (N:ℝ)^3*(L*q*τ/R^2)*(A*q/y^2) ≤ _
+  calc
+    _ ≤ (N:ℝ)^3*L*(A*p) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hB (by positivity)) hU hU0 (by positivity)
+    _ = (N:ℝ)^3*(L*A)*p := by ring
+    _ ≤ (N:ℝ)^3*(N:ℝ)*(N:ℝ) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hLA (by positivity)) hpN hp.le (by positivity)
+    _ = _ := by ring
+
+theorem outer_log_absorb_cap {A : ℝ} {N : ℕ} (hN : 0 < N) (k : ℕ)
+    (h : A*logScale N^k*(N:ℝ)^(-2:ℝ) ≤ (N:ℝ)^(-2/2:ℝ)) :
+    A*logScale N^k ≤ N := by
+  have hn : (0:ℝ)<N := by positivity
+  calc
+    _ = (A*logScale N^k*(N:ℝ)^(-2:ℝ))*(N:ℝ)^2 := by
+      rw [Real.rpow_neg hn.le,show (2:ℝ)=(2:ℕ) by norm_num,Real.rpow_natCast]; field_simp
+    _ ≤ (N:ℝ)^(-2/2:ℝ)*(N:ℝ)^2 := mul_le_mul_of_nonneg_right h (sq_nonneg _)
+    _ = _ := by rw [show (-2/2:ℝ)=(-1:ℝ) by norm_num,Real.rpow_neg_one]; field_simp
+
+
 end RepulsiveChaos
