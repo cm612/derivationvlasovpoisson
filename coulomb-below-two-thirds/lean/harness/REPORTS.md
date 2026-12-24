@@ -655,3 +655,5 @@ W1: `CoarseShellBounds.lean` specializes dyadic shell integration to inverse-squ
 W1: `CoarseSecondOccupation.lean` proves the abstract Tonelli for second occupation and the complete short Vlasov path bound E[length²] ≤ 3 K (C₁+64C c_ball²) τ r⁴ under either coarse law. All exact hypotheses checked, standard axioms only. This can be reused for Part B shell-time exponent if needed.
 
 W1: `CoarseFirstRows.lean` proves the uniform conditional B mean ≤ qτ²(8 K C log₂(1/R)+O(1)) with exact constants, via cubic dyadic shell integral and Tonelli. Includes reusable bounded integrand time-mean lemma. All standard axioms only.
+
+W1: `CoarseRelativeVelocity.lean` proves a uniform relative velocity variation bound on visiting short reference paths with arbitrary initial marks; slow incoming speed ≤u stays ≤2u at visit when 2Cτρ≤u/4. Both standard axioms only.
