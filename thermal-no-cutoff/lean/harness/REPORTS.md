@@ -600,3 +600,8 @@ Gronwall, and conditional force-integral estimate. The actual
 velocity_integration/l2_bound proofs. No new sorries. Gronwall gives
 the stronger lift bound, useful for empirical paths (periodic distance
 alone does not control lifts). Proceeding with Empirical and Sharp.
+### W1 — 2026-12-24 11:52 UTC — CH-1 exact common-level wrappers
+- `Chaos/Prelude/CommonLevels.lean`: exact `ce_structure`, `leastLevel_meas`, `ce_layer_cake` compiled with standard axioms only. Uses the proved `StopProofs.stopTime_facts_proof` and the checked least-level layer cake. The common event is measurable, symmetric, inside survival, with a positive least level at most the terminal level. Remaining CH-1: the marginal wrapper.
+
+### W1 — 2026-12-24 11:54 UTC — checked independent long-time mass
+- `Chaos/Long/Mass.lean`: exact `long_time_mass_proof` (wrapper for A14b) compiled and standard-axiom checked. Uses `LongLossEstimate` as its explicit frozen hypothesis, eventual positivity of the floor level, `Tlong_pos`, and `lt_loss_tendsto`. This independent arithmetic consequence is saved now; priority remains finishing CommonEvent as ordered.
