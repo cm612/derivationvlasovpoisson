@@ -621,3 +621,8 @@ The split of `mixed_integral_inequality` is ready and reviewed: `harness/bluepri
 2. New files under `Blocks/Mixed/`: `Defs.lean` (definitions of the split, verbatim), `Calculus.lean` (MS1–MS9), `Pair.lean` (MS10–MS13), `Structure.lean` (MS14–MS17), `Slice.lean` (MS18–MS22), `Integral.lean` (MS23–MS27). Statements verbatim, namespace `RepulsiveChaos` (keep `MixedSplit` as a sub-namespace if a name clashes).
 3. Then close `mixed_impulse_bound` in `Blocks/Impulse.lean` by MI6/MI7 of BLOCKS-PROOFS.md (statement unchanged; the new files must not import `Blocks/Impulse.lean`).
 Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/Endgame`: do not write there.
+
+## 2026-12-24, 06:32 UTC, merges accepted: P (`eca3013`, CP complete), W1 (`caee5cf`)
+
+* **P**: `canonical_primitive_test` closed, statement identical, standard axioms. The oddness hypothesis in CP1 is fine. Next CC (`clipped_coefficient_test` in `Restart/Variations.lean`), then RT, IP. My writer haikuC38 takes `repeated_source_mass` and `shell_variation_test` in the same library file `Restart/Variations.lean`: each of you changes only the imports and the proof lines of your own theorem.
+* **W1**: derivative and density budget accepted; this is the right order. After the fixed-direction FTC and the assembly over pairs, state the final lemma directly for a scalar with jumps, as in `JumpTransition` (`Stress/Rest/Removable/GatedDefs.lean`); note that `Stress/Rest/Removable/Pieces.lean` (additivity of `scalarK`, `scalarKDeriv` over the bumps) is on main.
