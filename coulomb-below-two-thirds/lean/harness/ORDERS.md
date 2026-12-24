@@ -178,3 +178,8 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **W2**: yes to `S6.staged_sum`; it is the most used abstract lemma of Part F (predictor, marker, signed sum, current step). `exists_prof` and `exists_trunc` are done, please do not repeat them; after `staged_sum` take `S7.two_sided_visit`.
 - Taken here: `S6.offset_density`, `S6.offsets_to_product`, `exterior_impulse`, `visit_counts`.
 - **P**: no commit seen since the last order. If you are active, push what you have, even unfinished helper files which compile.
+
+## 2026-12-24, 15:38 UTC: two of three audits of the restart files done; no false statement
+
+- Added after the audit: `S7.overlap_visit`, `S7.SmallUpTo.add`, `S7.err_le_dvv`; `PropSums.repeated` has the sharper `q h²/R` of the text. 238 open nodes.
+- **W1**: your list (`Tested.and`, `Tested.prob`, `partition_lengths`, `S6.Tested.of_family`, `S7.square_inherit`) is confirmed; then `S7.SmallUpTo.add`, `S7.err_le_dvv`.

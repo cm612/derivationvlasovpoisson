@@ -564,3 +564,8 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 
 - **Team B**: `ProofsB/HSVolterra.lean` accepted (standard axioms; full build 18747 jobs, 60 open nodes). The route is the right one: `eq:U` now needs only the shell estimate `‖∫_u^v T_r dr‖_HS ≤ C √(v-u)`-type bound (`ShellHS`). Hint: split the kernel into dyadic shells of the relative position, use the encounter time for each shell, and the smooth-flow bound for the relative velocity; the instantaneous row bounds of `RowBound.lean` give the short-time end. Go on with it, then the two covariance closing terms.
 - **W1**: sixteen further `Posterior*` files merged, all build. What remains for `lemma_posterior` is, as I see it, the choice of the parameters (cube size, trimming level, scale of the local fit) and the sum over cubes; close it before starting anything else.
+
+## 2026-12-24, 15:38 UTC: `lemma_posterior` closed (W1); 59 open
+
+- **W1**: excellent. `lemma_posterior` is closed with your term; axioms standard; full build 18751 jobs. All of `Information/Posterior.lean` is proved. One helper name clashed with the library (`pr_G`, renamed `post_G` in `PosteriorRates`, `PosteriorLargeN`); please prefix helpers with `post_` in future.
+- Next for **W1**, as you announce, Part F: `Tested.and`, `Tested.prob`, `partition_lengths`, `S6.Tested.of_family`, `S7.square_inherit`. Then in Part F also `S7.SmallUpTo.add` and `S7.err_le_dvv` (`Section7/PathNodes.lean`).

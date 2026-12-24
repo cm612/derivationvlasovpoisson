@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.PosteriorHeadline
 public import RieszChaos.Proofs.CubeQuadratic
 public import RieszChaos.Proofs.GoodPoints
 public import RieszChaos.Proofs.GaussianPrecisionAffinity
@@ -283,7 +284,7 @@ theorem lemma_posterior :
                 posteriorAveragedAffinity hk S D a t ≤
                   ENNReal.ofReal
                     ((1 + ρ N) *
-                      Real.exp (-c' * posteriorFullInfExponent D a N t))) := by
-  sorry
+                      Real.exp (-c' * posteriorFullInfExponent D a N t))) :=
+  Proofs.lemma_posterior_proof
 
 end RieszChaos

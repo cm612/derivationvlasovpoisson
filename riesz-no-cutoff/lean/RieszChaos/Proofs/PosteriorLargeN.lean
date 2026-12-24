@@ -54,7 +54,7 @@ theorem posterior_largeN (c C Cstar : ℝ) (hc : 0<c) (hC : 0<C) (hCs : 0<Cstar)
   let ε := pr_eps n
   let δ := pr_delta n
   let K := pr_K n
-  let G := pr_G n
+  let G := post_G n
   let τ := pr_tau n
   let e := if oneSided then posteriorInfExponent D a N k t else posteriorFullInfExponent D a N t
   let cp := posterior_cprime c C
@@ -66,7 +66,7 @@ theorem posterior_largeN (c C Cstar : ℝ) (hc : 0<c) (hC : 0<C) (hCs : 0<Cstar)
   let H' := fun x => densityAffinity volume (marginalDensity volume f x) (g x)
   have hd : 0<d := by dsimp [d,pr_d]; positivity
   have hb : 0<b := by dsimp [b,pr_b]; positivity
-  have hG : 0<G := by dsimp [G,pr_G]; positivity
+  have hG : 0<G := by dsimp [G,post_G]; positivity
   have hK : 0≤K := by dsimp [K,pr_K]; positivity
   have hτ : 0<τ := Real.exp_pos _
   have hB₀c : ContinuousOn B₀ (doubledParameterBox a ell) :=
