@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Long.Observations
+public import RepulsiveChaos.Long.Discard.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -17,6 +17,6 @@ theorem long_discard_budget (D Delta sigma B : ℝ)
     levelBudget p a P H s rho tests (fun i j e =>
       longPassage p a H s i e ∧ ¬cleanLong p a H s i j e) ≤
       ENNReal.ofReal (C*(logScale p.N)^A*ell p H*(stressJReal p a s)^2) := by
-  sorry
+  exact long_discard_budget_proof D Delta sigma B hD hDelta hσ hσ' hB
 
 end RepulsiveChaos
