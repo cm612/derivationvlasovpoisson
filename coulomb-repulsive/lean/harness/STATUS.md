@@ -126,3 +126,4 @@
 | LONG-PROOFS GM5, GM6 | `at_most_two_centres_per_key`, `at_most_four_centres_per_pair` | `Long/Group/Centres.lean` | PROVED (haikuC33), standard axioms |
 | B-shell | `restart_shell_decompose` (RD10 `residual_piece_props`, RD11 assembly) | `Restart/Shell/{Residual,Assembly}.lean`, `Restart/Shells.lean` | PROVED (haikuC35), standard axioms |
 | STRESS-REST B8, B9a, B9d | `fast_endpoint_excursions`, `correctionIntegrand_split_of_mem`, `i1CoreDeriv_le` | `Stress/Rest/{FastEnds,RetainedSplit}.lean` | PROVED (dot W1), standard axioms |
+| STRESS-REST B6, B10 | `frozen_level_budget` (exact), `generic_shallow_part_le` (analytic part of B6) | `Stress/Rest/{FrozenBudget,Shallow}.lean` | PROVED (dot W1), standard axioms |

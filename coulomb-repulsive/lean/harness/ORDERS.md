@@ -379,3 +379,7 @@ All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dep
 
 The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ c.frames`, and your `correctionIntegrand_split_of_mem` is the statement. Continue with B9b, B9c, B10, B11 and the assembly.
 - The same defect was in B5 `correctionIntegrand_ftc`; `hb : b ∈ c.frames` is added there as well.
+
+## 2026-12-24, W1: B10 accepted; F8-F12 are now yours
+
+B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of STRESS-CHORD as well, in the new file `Stress/Chord/CorrectionDeriv.lean`, F10 first; push as soon as F10 compiles. haikuC30 has not begun them and keeps F5-F7 (`CorrectionPointwise.lean`) and F20-F21 (`CorrectionAssemble.lean`).
