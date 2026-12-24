@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Blocks.Defs
 public import RepulsiveChaos.Blocks.Entries.Construct
 public import RepulsiveChaos.Blocks.Launch.Assembly
+public import RepulsiveChaos.Blocks.Regular.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -59,6 +60,110 @@ theorem regular_block_geometry (δ σ Ca : ℝ)
       (∀ u ∈ Icc 0 t, ∀ i,
         ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide b.tuning N ≤
           pairDist (blockPath b u) i j), physicalPairForce δ σ (blockPath b u) i j ≤ C) := by
-  sorry
+  obtain ⟨C₃, hC₃, N₃, hN₃⟩ := occupation_from_ball_counts δ Ca hδ hδ'
+  obtain ⟨Cf, hCf, N₄, hN₄⟩ := far_row_from_ball_counts δ σ Ca tuning.c₀ hδ hδ' ht.1
+  obtain ⟨N₁, hN₁⟩ := core_le_step_eventually δ tuning.c₀ hδ hδ' ht.1
+  obtain ⟨N₂, hN₂⟩ := charge_small_eventually tuning.c₀ ht.1
+  refine ⟨C₃ + Cf + 2, by linarith, fun C₀ Cstar hC₀ hCs => ?_⟩
+  obtain ⟨N₅, hN₅⟩ := block_scale_facts δ hδ hδ' C₀ Cstar tuning.c₀ ht.1
+  refine ⟨N₃ + N₄ + N₁ + N₂ + N₅ + 2, fun N hN hN2 b hbδ hbσ hbC₀ hbCs hbt hg hlen0 hlenH hca
+    es hes t ht_mem hbud => ?_⟩
+  subst hbδ hbσ hbC₀ hbCs hbt
+  have hN3 := hN₃ N (by omega)
+  have hN4' := hN₄ N (by omega)
+  have hN5 := hN₅ N (by omega)
+  have hεN := hN₁ N (by omega)
+  have hqN := hN₂ N (by omega)
+  obtain ⟨hsc, -, hK3⟩ := hN5
+  obtain ⟨hL1, hgR, hεpos, -, -, -⟩ := occ_scales b.δ hδ hδ' (show 2 ≤ N by omega)
+  have hN0 : (0:ℝ) < N := by exact_mod_cast (show 0 < N by omega)
+  have hH0 : 0 ≤ blockH N := Real.sqrt_nonneg _
+  have hu_len : ∀ u ∈ Icc 0 t, u ∈ Icc 0 b.len := fun u hu => ⟨hu.1, le_trans hu.2 ht_mem.2⟩
+  have hdisp : ∀ u ∈ Icc 0 t, ∀ i ∉ blockActive b es u,
+      ‖(blockPath b u i).1 - freePosition (blockInitial b) u i‖ ≤ b.C₀ * (blockH N)^2 := by
+    intro u hu i hi
+    have h1 := regular_displacement b hg es hes u (hu_len u hu) i hi
+    have hut : u ≤ blockH N := le_trans hu.2 (le_trans ht_mem.2 hlenH)
+    calc _ ≤ b.C₀ * blockH N * u := h1
+      _ ≤ b.C₀ * blockH N * blockH N := mul_le_mul_of_nonneg_left hut (mul_nonneg hC₀.le hH0)
+      _ = b.C₀ * (blockH N)^2 := by ring
+  have hJ : ∀ u ∈ Icc 0 t, ∀ x : Pos,
+      (((Finset.univ.filter (fun j => j ∉ blockActive b es u)).filter
+        (fun j => ‖(blockPath b u j).1 - x‖ ≤ 2*groupRadius N)).card : ℝ) ≤ Ca*(logScale N)^3 := by
+    intro u hu x
+    have hsub : (Finset.univ.filter (fun j => j ∉ blockActive b es u)).filter
+        (fun j => ‖(blockPath b u j).1 - x‖ ≤ 2*groupRadius N) ⊆
+        Finset.univ.filter (fun i => i ∉ b.omitted ∧
+          ‖freePosition (blockInitial b) u i - x‖ ≤ 10*groupRadius N) := by
+      intro j hj
+      rw [Finset.mem_filter, Finset.mem_filter] at hj
+      obtain ⟨⟨-, hjA⟩, hjr⟩ := hj
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, fun hom => hjA (omitted_subset_active b es u j hom), ?_⟩
+      have h1 := hdisp u hu j hjA
+      have h2 : ‖freePosition (blockInitial b) u j - (blockPath b u j).1‖ ≤
+          b.C₀ * (blockH N)^2 := by rw [norm_sub_rev]; exact h1
+      have htri : ‖freePosition (blockInitial b) u j - x‖ ≤
+          ‖freePosition (blockInitial b) u j - (blockPath b u j).1‖ +
+            ‖(blockPath b u j).1 - x‖ := by
+        have e : freePosition (blockInitial b) u j - x =
+            (freePosition (blockInitial b) u j - (blockPath b u j).1) +
+              ((blockPath b u j).1 - x) := by abel
+        rw [e]
+        exact norm_add_le _ _
+      linarith [hsc]
+    exact le_trans (Nat.cast_le.2 (Finset.card_le_card hsub)) (hca u (hu_len u hu) x)
+  have hocc : RegularOccupation b es t (C₃ + Cf + 2) := by
+    unfold RegularOccupation
+    intro u hu x
+    have h := hN3 (Finset.univ.filter (fun j => j ∉ blockActive b es u))
+      (fun j => (blockPath b u j).1) (hJ u hu) x
+    have hL4 : 0 ≤ (logScale N)^4 := by positivity
+    exact le_trans h (mul_le_mul_of_nonneg_right (by linarith) hL4)
+  have hactU : ∀ u ∈ Icc 0 t,
+      ((blockActive b es u).card : ℝ) * (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) ≤ 2 := by
+    intro u hu
+    have hsubA : blockActive b es u ⊆ blockActive b es t := blockActive_mono b es hu.2
+    have hcardA : ((blockActive b es u).card : ℝ) ≤ ((blockBudget b : ℕ) : ℝ) :=
+      Nat.cast_le.2 (le_trans (Finset.card_le_card hsubA) hbud)
+    have hK0 : 0 ≤ b.Cstar * likelihoodScale b.δ N :=
+      mul_nonneg hCs.le (by unfold likelihoodScale; exact Real.rpow_nonneg (Nat.cast_nonneg _) _)
+    have hbudget : ((blockBudget b : ℕ) : ℝ) ≤ b.Cstar * likelihoodScale b.δ N + 1 := by
+      unfold blockBudget
+      exact le_of_lt (Nat.ceil_lt_add_one hK0)
+    have hq0 : 0 ≤ charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹ :=
+      mul_nonneg (by unfold charge; positivity) (inv_nonneg.2 (sq_nonneg _))
+    have hK3' : b.Cstar * likelihoodScale b.δ N *
+        (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) ≤ 1 := by
+      have e : b.Cstar * likelihoodScale b.δ N * charge N / (b.tuning.c₀ * spacingD N)^2 =
+          b.Cstar * likelihoodScale b.δ N *
+            (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) := by ring
+      rw [← e]
+      exact hK3
+    calc ((blockActive b es u).card : ℝ) * (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹)
+        ≤ (b.Cstar * likelihoodScale b.δ N + 1) *
+            (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) :=
+          mul_le_mul_of_nonneg_right (le_trans hcardA hbudget) hq0
+      _ = b.Cstar * likelihoodScale b.δ N *
+            (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) +
+            (charge N * ((b.tuning.c₀ * spacingD N)^2)⁻¹) := by ring
+      _ ≤ 2 := by linarith [hqN]
+  have hfarT : ∀ u ∈ Icc 0 t, ∀ i : Fin N,
+      ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧
+        b.tuning.c₀*spacingD N ≤ pairDist (blockPath b u) i j),
+        physicalPairForce b.δ b.σ (blockPath b u) i j ≤ Cf + 2 := by
+    intro u hu i
+    have hfarU : ∀ x : Pos,
+        (∑ j ∈ (Finset.univ.filter (fun j => j ∉ blockActive b es u)).filter
+          (fun j => b.tuning.c₀*spacingD N ≤ ‖x-(blockPath b u j).1‖),
+          charge N*‖coreForce (coreRadius b.δ N) b.σ (x-(blockPath b u j).1)‖) ≤ Cf := by
+      intro x
+      exact hN4' (Finset.univ.filter (fun j => j ∉ blockActive b es u))
+        (fun j => (blockPath b u j).1) (hJ u hu) x
+    exact far_row_block_bound b.δ b.σ b.tuning.c₀ Cf ht.1 hN0 hεpos hεN (blockPath b u)
+      (blockActive b es u) i hfarU (hactU u hu)
+  refine ⟨hocc, fun u hu i hi => ⟨hdisp u hu i hi, hsc⟩, fun u hu i => ?_⟩
+  unfold stepSide
+  exact le_trans (hfarT u hu i) (by linarith)
 
 end RepulsiveChaos
