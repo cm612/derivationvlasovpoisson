@@ -195,3 +195,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — Gaussian precision whitening
 `Proofs/GaussianPrecisionMatrix.lean`: standard axioms only. `precision_coordinates` constructs invertible R and relative variances c/C≤v_i≤C/c, with RᴴR=B₀, R B₀⁻¹Rᴴ=I, R B₁⁻¹Rᴴ=diag(v), B₁=Rᴴdiag(v⁻¹)R, and ‖R‖²≤C. Both affinity roots now compiled locally; pushing each finished supporting file in order.
+
+### W1 — Gaussian HS lift
+`Proofs/GaussianHS.lean` standard axioms only: `hsSq_precision_gap` transfers selectedGap (centred or one-sided) to the exact frozen HS square, with factor C²(C/c)². Positive-part bound uses the trace shortcut: for PSD Y and Y-X, tr(X₊²)=tr(X₊X)≤tr(X₊Y) and finite coordinate Cauchy–Schwarz; matrix congruence controlled by dimension-free column norms. This avoids nearest-point/projection machinery.
