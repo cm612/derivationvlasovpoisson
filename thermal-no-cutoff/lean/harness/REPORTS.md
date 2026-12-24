@@ -198,3 +198,49 @@ Continuing GE, without changing frozen statements or root files.
 - SplitLaplacian.lean: general ge_conv_lap, differentiation twice under compactly supported smooth convolution (no distributional assumptions), ge_smooth_eq_conv.
 Pinned Lean and #print axioms on all four named exports: propext, Classical.choice, Quot.sound only.
 Remaining GE2 uniform C/a and GE4 torus split identity (analytic plan: use ge_conv_lap, unfold periodisation and distributional equation, smooth correction across lattice, periodic harmonic constancy). Work continuing.
+### P — FE1 and FE9 checkpoint, 2026-12-24
+`Infra/Flow/Laws.lean`: exact generic finite product density
+`fe_pi_withDensity` and periodic acceleration identity
+`fe_accel_wrap` build (6912 jobs); both have only the three
+standard axioms. Next FE2–FE5, FE7–FE8 and FE10.
+
+### P — FE7 likelihood checkpoint, 2026-12-24
+`Infra/Flow/Likelihood.lean` proves `fe_canonical_formula`
+and exact `fe_likelihood`. The algebraic identity is valid even
+without positivity of the normalization (no division of densities);
+the likelihood exponent is derived by conserved Hamiltonian.
+Build: 6914 jobs; both #print axioms lists are exactly
+[propext, Classical.choice, Quot.sound]. Chief may close
+flow_likelihood using FlowProofs.fe_likelihood (check binders).
+
+### P — FE5 checkpoint, 2026-12-24
+`Infra/Flow/Correction.lean`: `fe_pair_add`, `fe_pair_const`,
+and exact `fe_B_identity` compile (6912 jobs), each with
+only propext, Classical.choice, Quot.sound. The correction
+identity is purely algebraic, based on FC ordered-pair counting.
+
+### P — FE2 checkpoint, 2026-12-24
+`Infra/Flow/Diagonal.lean`: exact `fe_diagonal_null` and three
+helpers, all four checked (6914 jobs; three standard axioms).
+Collision in the canonical cell implies equality of the two
+position coordinates. Split off one label via the measurable
+finite-product equivalence; Fubini reduces to a position
+singleton times all velocities, of zero measure.
+
+### P — FE3, FE4 and B_correction root closure, 2026-12-24
+`Infra/Flow/{Probability,CorrectionBounds}.lean` build (6926 jobs).
+All eight public declarations have only propext, Classical.choice,
+Quot.sound. Exact root closures are
+`FlowProofs.laws_probability_proof g hg s β Cρ hβ hCρ ρ heq N hN`
+and `FlowProofs.B_correction_proof g hg Cρ hC`.
+The actual phase law is a probability by Fubini and Maxwellian
+normalization. The Gibbs a.e. identity lifts through the product
+law by evaluation, not pointwise replacement of the input density.
+The B bound is 3 U₀/2, using the actual checked FE6 and mu probability.
+FE7 also supplies both clauses of flow_likelihood:
+`fun t Z hs => ⟨FlowProofs.flow_energy_const g hg s t Z hs,
+FlowProofs.fe_likelihood g hg s β Cρ hβ hCρ ρ heq N hN t Z hs⟩`.
+Remaining FE8 and FE10.
+
+## W1, 2026-12-24 10:15 UTC: GE2 checked
+SplitBound.lean proves ge_smooth_bound (exact blueprint), via nu ≤ D/a³ and the sharp translated truncated integral 8πa² on the centered cell (torus) or whole space (trap). Uniform C/a with C independent of a. Pinned Lean and #print axioms: propext, Classical.choice, Quot.sound only. Only GE4 and final assembly remain.

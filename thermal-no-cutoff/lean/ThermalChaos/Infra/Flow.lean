@@ -1,4 +1,7 @@
 module
+public import ThermalChaos.Infra.Flow.Likelihood
+public import ThermalChaos.Infra.Flow.CorrectionBounds
+public import ThermalChaos.Infra.Flow.Probability
 public import ThermalChaos.Infra.Flow.Assembly
 public import ThermalChaos.Infra.FlowDefs
 public import ThermalChaos.Infra.Flow.Lifetime
@@ -83,8 +86,8 @@ theorem laws_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     initialLaw g β ρ N {Z | ¬distinct g (fun i => lift g (Z i))}=0 ∧
     Q g β ρ N = (initialLaw g β ρ N).map (fun Z i => Sum.inl (Z i)) ∧
     initialLaw g β ρ N = (configMeasure g N).withDensity
-      (fun Z => ENNReal.ofReal (canonicalProductDensity g s β ρ Z)) := by
-  sorry
+      (fun Z => ENNReal.ofReal (canonicalProductDensity g s β ρ Z)) :=
+  FlowProofs.laws_probability_proof g hg s β Cρ hβ hCρ ρ heq N hN
 
 /-- F3: exact correction B = BG + bounded one-body term. -/
 theorem B_correction (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < Cρ) :
@@ -92,8 +95,8 @@ theorem B_correction (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 <
       ∀ N : ℕ, 1 ≤ N → ∀ X : Fin N → Position g,
       B g ρ X = BG g ρ X - q N*(∑ i, potential g ρ (X i).val) +
         (1/2:ℝ)*(∫ x, potential g ρ x.val ∂mu g ρ) ∧
-      |B g ρ X - BG g ρ X| ≤ C := by
-  sorry
+      |B g ρ X - BG g ρ X| ≤ C :=
+  FlowProofs.B_correction_proof g hg Cρ hC
 
 /-- F3: energy conservation and exact ratio on the open survival domain. -/
 theorem flow_likelihood (g : Geometry) (hg : ValidGeometry g) (s : Sign)
@@ -103,8 +106,8 @@ theorem flow_likelihood (g : Geometry) (hg : ValidGeometry g) (s : Sign)
       hamiltonian g s (liveFlow g s t Z)=hamiltonian g s Z ∧
       canonicalProductDensity g s β ρ Z =
         likelihoodFactor g s β ρ Z t *
-          canonicalProductDensity g s β ρ (liveFlow g s t Z) := by
-  sorry
+          canonicalProductDensity g s β ρ (liveFlow g s t Z) :=
+  fun t Z hs => ⟨FlowProofs.flow_energy_const g hg s t Z hs, FlowProofs.fe_likelihood g hg s β Cρ hβ hCρ ρ heq N hN t Z hs⟩
 
 /-- F3: stopped sublaw density on image of a measurable surviving initial set.
 This is the precise formula used for A4 and conditional likelihoods;

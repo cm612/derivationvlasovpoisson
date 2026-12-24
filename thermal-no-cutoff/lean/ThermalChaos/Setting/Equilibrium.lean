@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Setting.Equilibrium.TrapExample
+public import ThermalChaos.Setting.Equilibrium.PotentialBounds
 public import ThermalChaos.Setting.Equilibrium.Norm
 public import ThermalChaos.Setting.Equilibrium.Gaussian
 public import ThermalChaos.Setting.Equilibrium.TorusCase
@@ -30,8 +32,8 @@ theorem potential_bounds (g : Geometry) (hg : ValidGeometry g) (C : ℝ) (hC : 0
       ContDiff ℝ 1 (potential g ρ) ∧ (∀ x,
         Integrable (fun y => gradient (green g) (x-y.val)) (mu g ρ) ∧
         gradient (potential g ρ) x = ∫ y, gradient (green g) (x-y.val) ∂mu g ρ) ∧ ∀ x,
-        |potential g ρ x| + ‖gradient (potential g ρ) x‖ ≤ B := by
-  sorry
+        |potential g ρ x| + ‖gradient (potential g ρ) x‖ ≤ B :=
+  EquilibriumProofs.potential_bounds_proof g hg C hC
 
 /-- S2: no smoothness hypothesis. The canonical Gibbs representative is positive,
 C² and its potential's Hessian is uniformly bounded; Maxwell normalization exact. -/
@@ -69,7 +71,7 @@ theorem trap_equilibrium_example (s : Sign) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β, 0 < β → β ≤ β₀ →
       ∃ ω : ℝ, 0 < ω ∧ β*ω^2=1 ∧
         ∃ ρ : Position (.trap ω) → ℝ, Equilibrium (.trap ω) s β 2 ρ ∧
-          ∀ x, ρ x ≤ 2 * maxwell 1 x.val := by
-  sorry
+          ∀ x, ρ x ≤ 2 * maxwell 1 x.val :=
+  EquilibriumProofs.trap_equilibrium_example_proof s
 
 end ThermalChaos
