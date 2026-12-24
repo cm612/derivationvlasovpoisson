@@ -639,18 +639,21 @@ theorem velocityJ_bounds : ∃ C : ℝ, 0 < C ∧ ∀ (W : ℝ) (v : Pos), 0 < W
     ‖velocityJ W v‖ ≤ 1/(2*W) ∧ ‖fderiv ℝ (velocityJ W) v‖ ≤ C/W^2 ∧ ‖fderiv ℝ (fderiv ℝ (velocityJ W)) v‖ ≤ C/W^3 := by
   sorry
 
-/-- (MI3) Endpoint and jump bounds for the test `mixedTest` (deterministic given the continued-source packing `≤ Cocc L³` in `2 gR`-balls and `‖radialLog‖ ≤ C L`, `‖J‖ ≤ 1/(2W)`):
-`|mixedTest χ b es u| ≤ C L⁴ s² k/W` for every `u ≤ t` (at most `C L³` supported sources `j` per active `i`; `|χ| ≤ 1`), and the sum of the absolute jumps at the entry times `e.time ≤ t` (each label enters once; the jump at entry `l` is the value of the test after minus before the entry, at the entry time, i.e. the contribution of the new active labels) is `≤ C L⁴ s² k/W`. -/
-theorem mixed_endpoint_and_jumps (δ σ Cstar C₀ Cocc : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hocc : 0 < Cocc) :
+/-- (MI3) Row bounds for the test `mixedTest` (deterministic given the continued-source packing `≤ Cocc L³` in `2 gR`-balls and `‖radialLog‖ ≤ C L`, `‖J‖ ≤ 1/(2W)`):
+`|mixedTest χ b es u| ≤ C L⁴ s² k/W` for every `u ≤ t` (at most `C L³` supported sources `j` per active `i`; `|χ| ≤ 1`), and the same bound for the sum over the active labels `i` of the row of `i` taken at its own entry time `a i ∈ [0,t]`.
+Correction 2026-12-24 (chief): the second clause was a sum of jumps over all entries, also those after `t`, which the hypotheses do not control (found by haikuC37). The jumps are not needed: see MI4. -/
+theorem mixed_endpoint_and_rows (δ σ Cstar C₀ Cocc : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hocc : 0 < Cocc) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.Cstar = Cstar → b.C₀ = C₀ →
       b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N → ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
       (blockActive b es t).card ≤ blockBudget b →
       (∀ u ∈ Icc 0 t, ∀ x : Pos, ((Finset.univ.filter (fun j => j ∉ initialBlockSet b ∧
             ‖x-continuedPosition b es u j‖ ≤ 2*groupRadius N)).card:ℝ) ≤ Cocc*(logScale N)^3) →
       (∀ u ∈ Icc 0 t, |mixedTest χ b es u| ≤ C*logScale N^4*(scatterS δ N)^2*(blockBudget b:ℝ)/bumpW δ N) ∧
-      (∑ l : Fin es.length,
-        |mixedTest χ b (es.take (l+1)) es[l].time -
-          mixedTest χ b (es.take l) es[l].time|) ≤
+      ∀ a : Fin N → ℝ, (∀ i, a i ∈ Icc 0 t) →
+        (scatterS δ N)^2 * ∑ i ∈ blockActive b es t, ∑ j ∈ Finset.univ.filter (fun j => j ∉ initialBlockSet b),
+          (let x := (blockPath b (a i) i).1-continuedPosition b es (a i) j
+           let v := (blockPath b (a i) i).2-(blockInitial b j).2
+           |χ (‖x‖/groupRadius N)*inner ℝ (radialLog (coreRadius b.δ N) x) (velocityJ (bumpW b.δ N) v)|) ≤
           C*logScale N^4*(scatterS δ N)^2*(blockBudget b:ℝ)/bumpW δ N := by
   sorry
 
@@ -659,7 +662,9 @@ theorem mixed_endpoint_and_jumps (δ σ Cstar C₀ Cocc : ℝ) (χ : ℝ → ℝ
 `main ≥ s² F · ‖v‖²/((ε+r)(W²+‖v‖²)) ≥ s² F/(5 (ε+r))`, `F ≤ C s²/(ε+r)`; the correction `‖x‖ d0/…` is `≤ CL d0/W = o(1)` before entry and `0` after), and `∫_0^t |err|` is bounded by the sum of FOUR integrated errors:
 (a) annulus `b < r ≤ 2b`: `C L⁴ s² k H/b`; (b) exterior acceleration: `C L⁴ s² E_B/W²` (`‖DJ‖ ≤ C/W²`, exterior part of the acceleration of active labels = `blockExterior`); (c) internal pair terms: `D J` difference `C L⁴ s² P_B/W³` with `P_B := blockImpulse`, cutoff differences `C L⁴ s⁴ k² H/(b W²)`, and the rank-one loss absorbed by `main` (`F_il r_il ≤ C s²`).
 Stated as an inequality between integrals (the main term is not named): for the integrand `Yint u := ∑_{i ∈ active} ∑_{j ∉ active, ‖X_i-X_j‖ ≤ gR} F_ij`,
-`mixedImpulse b es t ≤ C (|mixedTest t| + |mixedTest 0| + Σ jumps + errors(a)+(b)+(c))`.  [R: ~600 lines in total; split (MI4a) pointwise main-term lower bound, (MI4b) annulus, (MI4c) exterior, (MI4d) internal identity with monotone `DJ` and rank-one, (MI4e) integration over intervals + telescoping at entries] -/
+`mixedImpulse b es t ≤ C (|mixedTest t| + rows at entry + errors(a)+(b)+(c))`.  No jump sum (chief, 2026-12-24): exchange the sums. `i` is active exactly on `[a i, ∞)`, `a i` its first active time. For a fixed pair `(i, j)` the summand `Φ_ij` (`mixedTerm`) is absolutely continuous in `u`
+(`continuedPosition` is continuous and piecewise `C¹`), so `Φ_ij(t) = Φ_ij(a i) + ∫_{a i}^t Φ_ij'`; multiply by `s²`, sum over `i ∈ blockActive t` and `j`: `mixedTest t = (rows at entry, MI3) + s² ∫_0^t ∑_{i ∈ active u} ∑_j Φ_ij'(u) du`.
+All estimates of the derivative are made at fixed `u`, after summation. [R: ~600 lines in total; split (MI4a) pointwise main-term lower bound, (MI4b) annulus, (MI4c) exterior, (MI4d) internal identity with monotone `DJ` and rank-one, (MI4e) the exchange identity above] -/
 theorem mixed_integral_inequality (δ σ Cstar C₀ Cocc Cext : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hocc : 0 < Cocc) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.Cstar = Cstar → b.C₀ = C₀ →
       b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N → ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
