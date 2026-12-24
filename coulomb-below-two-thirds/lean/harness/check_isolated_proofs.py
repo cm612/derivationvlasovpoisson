@@ -1,0 +1,219 @@
+# Exact rational ledger for ISOLATED-PROOFS.md (task 12, auditor). Units: exponents of N, from the frozen table (j/10^6).
+# Every comparison is "lhs << rhs"  iff  e(rhs) - e(lhs) > 0.  Exit 0 iff all rows pass.  Run: python3 check_isolated_proofs.py
+from fractions import Fraction as F
+import sys
+def e(j): return F(j, 10**6)
+ok = True
+def lt(sec, tag, l, r):
+    global ok
+    g = r - l; ok &= g > 0
+    print(f"  {'ok  ' if g > 0 else 'FAIL'} [{sec}] {tag:70s} gap={float(g):.7f}")
+# frozen scales (table of Coulomb-739.tex L452-470)
+p=e(100315); tau=e(-100194); h=e(-260880); d=e(-370559); H=e(-173979); W=e(-80276)
+Wr=e(-86549); d0=e(-217305); b_s=e(-304358); h0=e(-217614); ds=e(-130440)
+Ustar=e(-43635); rho=e(-565751); Rf=e(-501919); Yf=e(-315000); P=e(20069); h1=e(-219583)
+d1=e(-390269); sigma=e(-658567); u0=e(-90253); Dp=e(-350052)
+q=F(-1); N=F(1)
+b_f=e(-90000)           # b = N^{-90/1000} of section "A centred predictor" (L5347), NOT the b of the scale table
+betas=(F(7,10),F(739,1000))
+
+def sec_F88():
+    S="F88"
+    m=8
+    # E Z^0 : sum_ij J_ij ((rho/R)^m + R/b) << p tau, with sum J <= N tau rho + p J_*, J_* = q rho/R^2
+    Jstar = q + rho - 2*Rf
+    lt(S,"N rho (rho/R)^8 << p            [main part of sum J times (rho/R)^m]", N+rho+m*(rho-Rf), p)
+    lt(S,"N rho R/b << p                   [main part of sum J times R/b]",       N+rho+(Rf-b_f), p)
+    lt(S,"J_* (rho/R)^8 << tau             [pJ_* part, m=8]",                      Jstar+m*(rho-Rf), tau)
+    lt(S,"J_* R/b << tau                   [pJ_* part]",                           Jstar+Rf-b_f, tau)
+    # variance sum E|Z^0|^2 <~_L (q/rho) sum J = tau + p q^2/R^2
+    lt(S,"p q^2/R^2 << tau                 [variance, J_* part]",                  p+2*q-2*Rf, tau)
+    # Bernstein: sqrt(p*Var) << p tau  iff  p tau >> 1 ; cap term p q/eps << p tau
+    lt(S,"1 << p tau                       [sqrt(p tau) << p tau]",                F(0), p+tau)
+    for beta in betas:
+        eps=-beta
+        lt(S,f"q/eps << tau (beta={beta})                  [cap p q/eps << p tau]", q-eps, tau)
+        lt(S,f"eps << rho (beta={beta})",                                            eps, rho)
+    # product bound constants: row-sum delta = C (N^{-3 zeta}+tau^2) < 1/2 for N large: needs only tau<0
+    lt(S,"tau^2 << 1 (Jacobian row-sum)",                                          2*tau, F(0))
+    lt(S,"rho << R (shells z<=rho inside the 20R coarse ball)",                    rho, Rf)
+    # number of dyadic shells between eps and rho is O(L): log2(rho/eps) = c log N, c>0 constant
+    for beta in betas:
+        print(f"  info [F88] number of shells between eps and rho: (beta-0.565751) log2 N = {float(beta+rho):.6f} log2 N  (O(L))")
+
+
+def sec_F107():
+    S="F107"
+    Rr=Rf; hh=h1                      # outer step h=h_1
+    lam=e(108759); Gam=e(108819)
+    A0=(q+hh)/2; T0=Gam+A0; D0=tau+T0   # Delta_0 = tau T_0
+    bulk=1+3*tau; Pp=1+4*tau+A0         # W_0 = N tau^3, P = N tau^4 A_0
+    B=q-2*Rr; f=1+tau+2*Rr; g=q+tau-2*Rr; n=1+f
+    print(f"  info [F107] A_0={float(A0):.7f} T_0={float(T0):.7f} Delta_0={float(D0):.7f} (ISOLATED.md printed -0.621815: a misprint, frozen row 'outer signed suff shift' gap 70831/2000000)")
+    lt(S,"Delta_0 << rho  (frozen row 'suff shift' 70831/2e6)", D0, rho)
+    lt(S,"Delta_0 << R", D0, Rr)
+    lt(S,"R^3 << rho^2   (R-cost absorbed by (rho/R)^2)", 3*Rr, 2*rho)
+    lt(S,"P (rho/R)^2 << p h        [sum of conditional means, 1st term]", Pp+2*(rho-Rr), p+hh)
+    lt(S,"P g tau A_0/R << p h      [sum of conditional means, 2nd term]", Pp+g+tau+A0-Rr, p+hh)
+    lt(S,"p << n tau^2 f            [incidence remainders, degree B]", p, n+2*tau+f)
+    lt(S,"p << n tau^2 g            [incidence remainders, degree C]", p, n+2*tau+g)
+    lt(S,"tau^2 << g                [two distinct indices in the square]", 2*tau, g)
+    Jt=e(15295); hp=Jt+hh
+    lt(S,"(h')^2 << (rho/R)^2       [marker error]", 2*hp, 2*(rho-Rr))
+    fh=1+hh+2*Rr
+    lt(S,"N tau Delta_0 f_h tau^2 << p h   [suff marker]", 1+tau+D0+fh+2*tau, p+hh)
+    lt(S,"N tau Delta_0 R tau << p h       [suff time]",   1+tau+D0+Rr+tau, p+hh)
+    lt(S,"B Delta_0 << h                   [marker gain]", B+D0, hh)
+    lt(S,"T_0 << 1", T0, F(0))
+    # row sum of D(Z+theta Q): Delta_0 B_0/R <= N^{-2 zeta} Delta_0/R << 1
+    lt(S,"Delta_0/R << 1 (near-identity row sum of Z+theta Q)", D0-Rr, F(0))
+    # order of derivatives actually used in the signed estimate: second derivatives of the tensor, flow derivatives to order 3
+
+def sec_F71():
+    S="F71"
+    xi=F(1,10**8)
+    ts=-xi+p+2*rho-4*tau; ath=ts-h
+    print(f"  info [F71] t_*={float(ts):.7f}  a_th={float(ath):.7f}")
+    lt(S,"1 << N h a_th^2   (Bernstein: N y B^2 at y=h, B=a_th)", F(0), 1+h+2*ath)
+    lt(S,"1 << N h^2 a_th   (Bernstein: N y^2 B at y=h, B=a_th)", F(0), 1+2*h+ath)
+    lt(S,"q/h << t_*        (far impulse + mean-field subtraction)", q-h, ts)
+    lt(S,"q h/t_*^2 << 1    (clipping: O(qh/t_*) << t_*, near-row variance)", q+h-2*ts, F(0))
+    lt(S,"p q h^2 << t_*    (centring error of n=p prescribed receivers)", p+q+2*h, ts)
+    for beta in betas:
+        eps=-beta
+        lt(S,f"h eps^2 << t_* (beta={beta})  [mean bias]", h+2*eps, ts)
+    lt(S,"h q << t_*        [mean bias, self term]", h+q, ts)
+    lt(S,"eps^2 << q  (N eps^2 <= 1)", -2*betas[0], q)
+    # Bernstein exponent for y>=h, B>=a_th is monotone increasing in y and B: min over y in [h,1], B in [a_th,inf) is at the corner
+    lt(S,"corner: min(N y B^2, N y^2 B) at (h,a_th) >> 1 (both rows above)", F(0), min(1+h+2*ath, 1+2*h+ath))
+    # cover count -> volume : n y^3 with n=p/(N y B^2)+p/(N y^2 B)  =>  p q (y^2/B^2 + y/B)  (identity, checked symbolically below)
+    for yv in (F(0), h):
+        for Bv in (ath, F(0)):
+            n1=p+q-yv-2*Bv; n2=p+q-2*yv-Bv
+            print(f"  info [F71] y={float(yv):.4f} B={float(Bv):.4f}: count exps {float(n1):.4f}, {float(n2):.4f}; volume exps {float(n1+3*yv):.4f} = p q y^2/B^2, {float(n2+3*yv):.4f} = p q y/B")
+
+def _solve3(A,bv):
+    # exact Cramer for 3x3 over Fractions; returns None if singular
+    def det(M): return (M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]))
+    D=det(A)
+    if D==0: return None
+    out=[]
+    for k in range(3):
+        M=[row[:] for row in A]
+        for i in range(3): M[i][k]=bv[i]
+        out.append(det(M)/D)
+    return out
+def sec_F44():
+    S="F44"
+    from itertools import combinations
+    global ok
+    Pe=e(20069); c=F(10722,10000); E=F(21473,10000); a=F(21413,10000); xi=F(30,10000)
+    bb=e(-391223)                       # b of the scale table
+    lt(S,"b P^{3E} << H", bb+3*E*Pe, H)
+    lt(S,"2c < E_*", 2*c, E); lt(S,"a_* < 2c", a, 2*c); lt(S,"xi < E_*/3", xi, E/3)
+    for beta in betas:
+        s2=-(1-beta)-(F(0))             # s^2 = q/eps = N^{-1+beta}
+        r=(d0-s2)/Pe
+        print(f"  info [F44] beta={beta}: s^2=N^{float(s2):.4f}, P^r=d_0/s^2 with r={float(r):.7f}")
+        lt(S,f"N H b^2 s^2 << d0      (beta={beta})", 1+H+2*bb+s2, d0)
+        lt(S,f"s^2/U_* << d0           (beta={beta})", s2-Ustar, d0)
+        lt(S,f"E_* < r                  (beta={beta})", E, r)
+        lt(S,f"final mean N k^2 b^4/H (s^2/d0)^2 P^(4E+4xi) << p (beta={beta})", 1+2*p+4*bb-H+2*(s2-d0)+(4*E+4*xi)*Pe, p)
+        lt(S,f"case f+g-v<xi: 2F<=6xi < 2r (beta={beta})", 6*xi, 2*r)
+        lt(S,f"CRUDE pc:list count (all pairs at separation D''): final mean * P^(2E_*) << p (beta={beta})", 1+2*p+4*bb-H+2*(s2-d0)+(4*E+4*xi)*Pe+2*E*Pe, p)
+    # EXACT case f+g-v>=xi: Phi=(2c-f)_+ - g + max(v,f-g-xi) is convex piecewise linear; maximise over the polytope
+    #   0<=f<=E, 0<=g<=E, 0<=v, 2f-g-3v>=0, f+g-v>=xi   (rows: row.x >= rhs); max at a vertex.
+    cons=[([1,0,0],F(0)),([-1,0,0],-E),([0,1,0],F(0)),([0,-1,0],-E),([0,0,1],F(0)),([2,-1,-3],F(0)),([1,1,-1],xi)]
+    verts=[]
+    for T in combinations(range(len(cons)),3):
+        A=[[F(x) for x in cons[i][0]] for i in T]; bv=[cons[i][1] for i in T]
+        x=_solve3(A,bv)
+        if x is None: continue
+        if all(sum(F(cons[j][0][k])*x[k] for k in range(3))>=cons[j][1] for j in range(len(cons))) and x not in verts:
+            verts.append(x)
+    best=max(((max(2*c-f,F(0))-g+max(v,f-g-xi)),(f,g,v)) for (f,g,v) in verts)
+    print(f"  info [F44] polytope has {len(verts)} vertices; exact max of Phi = {float(best[0]):.7f} at (f,g,v)={tuple(float(t) for t in best[1])}; E_*-xi={float(E-xi):.7f}")
+    good = best[0]<=E-xi
+    ok &= good
+    print(f"  {'ok  ' if good else 'FAIL'} [F44] exact vertex max of Phi <= E_*-xi (equality at the vertex (E_*,0,0))")
+
+def sec_F119():
+    S="F119"
+    nu=6*F(1,10**6)                       # nu = 6 eta, eta=1e-6
+    # s^2 n(V)/V^2 <= s_up^2 n(V)/V^2 <= N^{nu}/sqrt(p) * (k=p) for W_r<=V<=R_1 ; want <= N^{-nu}:  need  sqrt(p) >> N^{2 nu}
+    lt(S,"s^2 n(V)/V^2 <= N^{nu}p^{-1/2} <= N^{-nu}   i.e.  N^{2 nu} << sqrt(p)  (k=p)", 2*nu, p/2)
+    print(f"  info [F119] exponent of s^2 n(W_r)/W_r^2 is at most nu - p/2 = {float(nu-p/2):.7f} (frozen rows s^2 n(V)/V^2<=N^-nu, gap ~ .05)")
+    # spot-check (not part of the exit status): DG eigenvalues in [1/(1+t), 2(1+log(1+t))/(1+t)] (units 1/eps), t=r/eps
+    import math
+    worst_lo=1e9; worst_hi=1e9
+    for k in range(-60,200):
+        t=10**(k/10.0)
+        tang=math.log1p(t)/t; rad=1/(1+t); hi=2*(1+math.log1p(t))/(1+t); lo=1/(1+t)
+        worst_lo=min(worst_lo, min(tang,rad)/lo-1); worst_hi=min(worst_hi, hi/max(tang,rad)-1)
+    print(f"  info [F119] float spot check of DG eigenvalue sandwich: min relative lower slack={worst_lo:.3e} (>=0; equality at the radial eigenvalue), min relative upper slack={worst_hi:.3e} (>0)")
+    global ok
+    ok &= worst_lo>=-1e-12 and worst_hi>0
+
+def sec_F116():
+    S_="F116"
+    e6=F(1,10**6)
+    t,d,e,f,r,vs=(e6*x for x in (160558,163409,210398,128662,86398,91806))
+    Sx=e6*261000; pi=e6*100315; w=e6*80276; hh=e6*173979   # s^2<=N^-Sx ; W=N^-w ; H=N^-hh
+    n=1-3*t; M=n-3*d; Rr=-(t+d); m=Sx-d
+    V0=F(-2,100)
+    lt(S_,"n-3d>0 (M>=1, so (n-3d)_+=n-3d)",0,M)
+    lt(S_,"R=TD>=D_sp: -(t+d) > -1/3",F(-1,3),Rr)
+    lt(S_,"(M+k)s << V0  [max(M,pi) - S/2 < -.02]",max(M,pi)-Sx/2,V0)
+    lt(S_,"M V0^3 << 1  (frozen 'small phase count' 31901e-6)",M+3*V0,0)
+    lt(S_,"W_r << V0",-r,V0)
+    lt(S_,"R << T W_r  (d>r)",Rr,-t-r)
+    lt(S_,"s << W_r",-Sx/2,-r)
+    lt(S_,"M s << V0",M-Sx/2,V0)
+    lt(S_,"T D_s << T W_r  (f>r)",-t-f,-t-r)
+    lt(S_,"T << W_r",-t,-r)
+    lt(S_,"D << T  (d>t)",-d,-t)
+    lt(S_,"k lambda << 1: pi+2w-S<0  (s^2<=N^-S, lambda=s^2/W^2)",pi+2*w-Sx,0)
+    lt(S_,"s^2/W_r << H",-Sx+r,-hh)
+    lt(S_,"s T << H",-Sx/2-t,-hh)
+    lt(S_,"D_min << H and T D_min/H << T (D_min=N^-(dhat+delta))",-max(d,hh)-F(1,10**7),-hh)
+    dh=max(d,hh)
+    Lam=n-2*d+pi-2*e-m+3*(e-d)
+    lt(S_,"Lambda<0",Lam,0)
+    lt(S_,"Lambda+dhat-d+2(d-f)<0",Lam+dh-d+2*(d-f),0)
+    for ej,vj in ((d,e6*64764),(e,e6*33438)):
+        lt(S_,f"n-2e_j-m+pi<3v_j at e_j={float(ej):.6f}",n-2*ej-m+pi,3*vj)
+    for beta in (F(7,10),F(739,1000)):
+        eps=-beta; sx=(-1+beta)/2          # s^2=q/eps  => s=N^((beta-1)/2)
+        lt(S_,f"M eps/R << 1 (beta={float(beta)})",M+eps-Rr,0)
+        lt(S_,f"N eps^2 << 1 (beta={float(beta)})",1+2*eps,0)
+        lt(S_,f"eps/s << R (displacements) (beta={float(beta)})",eps-sx,Rr)
+        lt(S_,f"eps/s << T N^-m (beta={float(beta)})",eps-sx,-t-m)
+        assert sx<=-Sx/2, "s^2=q/eps must be <= N^-S"
+    # tent conversion: theta=eps/W, ell=lambda: physical half-width h = ht*theta <= L^-4 eps/s  iff  ell ht^2 <= L^-8
+    lt(S_,"refine:cap error: lambda*W*(1/W_r+M/V0)*J' << 1 with J' << W/s  (s/W_r + M s/V0 << 1): s/W_r",-Sx/2+r,0)
+    lt(S_,"refine:cap error: M s/V0",M-Sx/2-V0,0)
+
+def sec_F23():
+    S_="F23"
+    global ok
+    e6=F(1,10**6)
+    nu=6*e6; pi=e6*100315; w=e6*80276; rb=e6*86549; h=e6*173979   # block level: W=N^-w, W_r=N^-rb, H=N^-h (L452-470)
+    sig=-nu-w-pi/2                                       # s_up = N^{-nu} W / sqrt(p)
+    eR0=nu+pi+2*sig+rb                                    # R_0 = N^nu k s_up^2 / W_r  (k=p)
+    eR1=nu-w; eRf=eR1-nu/4                                # R_1=N^nu W, R_flat=N^{-nu/4}R_1
+    t1=sig+2*eR0+rb+w-eR1                                 # s_up R_0^2/(W_r W R_1)
+    ok1=(t1==-4*nu+3*(rb-w)-pi/2)
+    print(f"  info [F23] ad:iter term1 exponent = {float(t1):.7f} = -4nu+3(r-w)-pi/2 : identity {'ok' if ok1 else 'FAILED'}"); ok&=ok1
+    lt(S_,"ad:iter term1 <= N^{-4nu}(W/W_r)^3/sqrt p << 1",t1,0)
+    lt(S_,"(W/W_r)^3 << sqrt(p)  [ad:parameters]",3*(rb-w),pi/2)
+    t2=pi+2*sig+rb-eR0+2*(eR1-eRf)                         # (k s_up^2/(W_r R_0)) R_1^2/R_flat^2
+    ok2=(t2==-nu/2); print(f"  info [F23] ad:iter term2 exponent = {float(t2):.7f} = -nu/2 : {'ok' if ok2 else 'FAILED'}"); ok&=ok2
+    lt(S_,"ad:iter term2 <= N^{-nu/2}",t2,0)
+    lt(S_,"s n(V)/V <= N^{-nu} at V=W_r (s<=s_up): 2nu-(r-w) < -nu",2*nu-(rb-w),-nu)
+    lt(S_,"s^2 n(V)/V^2 <= N^{-nu} at V=W_r: nu-pi/2 < -nu",nu-pi/2,-nu)
+    lt(S_,"V>=R_1, V<=2R_max: s^2 n(V)/V^2 <= 2 N^{-nu}/sqrt p  <=  N^{-nu}",-nu-pi/2,-nu)
+    lt(S_,"k q/(H W_r^3) <= N^{-nu}  [ad:parameters; used for force term in D(R)]",pi-1+h+3*rb,-nu)
+
+if __name__=="__main__":
+    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23()
+    print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
