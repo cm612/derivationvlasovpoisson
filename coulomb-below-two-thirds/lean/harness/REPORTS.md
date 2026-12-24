@@ -823,3 +823,12 @@ W1: `CoarseHitOccupation.lean` proves a reference pair with launch speeds≤U vi
 W1: CoarseTreeMean.lean, coarseTree_mean: for a measurable directed encounter relation with uniform conditional probability rho, the probability of an ordered connected (m+1)-tuple is ≤ (m+1)^m rho^m by the existing tree mean theorem and the union over parent maps. Kernel checked, standard axioms.
 
 W1: CoarseRowMean.lean proves coarse_row_mean_bounds: N times the normalized B/C/higher-order row mean is bounded by (B0+2C0+D0) logScale N, uniformly in the central mark, for either dominated product law. Kernel checked, standard axioms. Ready for the symmetric row-omission theorem.
+### P — S5.canon_rows COMPLETE (2026-12-24)
+
+Six more checked modules: `CanonLargeFamily.lean` proves exact nested-cutoff simplification and the large-distance family with effective radii at least R₁/8; `CanonSignedRows.lean` obtains conditional signed full-row Bernstein via a unit-vector scalar embedding and the sharp shell moments; `CanonRowUnion.lean` proves confidence union and the exact arbitrary-subset row bound; `CanonLargeRows.lean` combines the logarithmic shell count, full-row tests and arbitrary deletion budget; `CanonWeightedPrimitive.lean` proves both primitive identities and simultaneous small-distance omission; `CanonRows.lean` proves `canon_rows_proof` with the original quantifier ordering (C,m before C',m'), c=1000η, original pair cap, all receiving centres, and arbitrary retained lists on the large part. Uses only actual checked Part D concentration and transport.
+
+Pinned direct Lean builds passed and all thirteen new declarations (including the exact root analogue) checked in /tmp/CanonRowsAudit.lean, only propext, Classical.choice, Quot.sound. No sorryAx. Import `ChaosF.Section5.Proofs.CanonRows` and close the frozen root with the following one-line term; canonR is definitionally R1.
+```lean
+  ChaosF.Proofs.canon_rows_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: canon_lists.
