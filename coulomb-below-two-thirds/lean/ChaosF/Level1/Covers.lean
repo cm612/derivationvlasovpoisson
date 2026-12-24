@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Level1.Proofs.FarCover
+public import ChaosF.Level1.Proofs.NearCover
+public import ChaosF.Level1.Proofs.MeanBias
 public import ChaosF.Level1.Proofs.RandomSubset
 public import ChaosF.Level1.Proofs.TwoVisit
 public import Mathlib
@@ -60,8 +63,8 @@ theorem mean_bias_bound {ε q CΔ CK ℓ : ℝ} (hε : 0 < ε) (hℓ : 0 ≤ ℓ
     (hΔm : ∫ u, ‖Δ u‖ * ‖u‖ ≤ CΔ * ε ^ 2) (hρ : LipschitzWith (Real.toNNReal ℓ) ρ)
     (hKint : ∀ x, Integrable (fun u => ρ (x - u) • Kε u)) (hΔint' : ∀ x, Integrable (fun u => ρ (x - u) • Δ u))
     (hK : ∀ x, ‖∫ u, ρ (x - u) • Kε u‖ ≤ CK) (x : Pos) :
-    ‖(∫ u, ρ (x - u) • (Kε u + Δ u)) - (1 - q) • ∫ u, ρ (x - u) • Kε u‖ ≤ |q| * CK + CΔ * ε ^ 2 * ℓ := by
-  sorry
+    ‖(∫ u, ρ (x - u) • (Kε u + Δ u)) - (1 - q) • ∫ u, ρ (x - u) • Kε u‖ ≤ |q| * CK + CΔ * ε ^ 2 * ℓ :=
+  ChaosF.Proofs.mean_bias_bound_proof hε hℓ Kε Δ ρ hΔint hΔs hΔodd hΔm hρ hKint hΔint' hK x
 
 /-- **1.3c `clipping_bias`** (R4): clipping a random vector `a` at radius `s > 0` (`cl s a = a` if `‖a‖ ≤ s`, else `(s/‖a‖) a`) changes the mean by at most
 `E‖a‖²/s` (Chebyshev: `‖a - cl a‖ = (‖a‖ - s)₊ ≤ ‖a‖²/s`).  Needs `‖a‖² ∈ L¹` (else the right side is the junk value `0`).  **proved** (auditor 2, 12 lines).
@@ -112,8 +115,8 @@ theorem near_cover_probability {N n : ℕ} (hn : 1 ≤ n) (μ : Measure Phase) [
       ‖(Z i).2‖ ≤ L ^ 2 ∧ thr < ‖∑ k ∈ Finset.univ.erase i, (a (Z i) (Z k) - ∫ z', a (Z i) z' ∂μ)‖)
     (Measure.pi fun _ : Fin N => μ)
       {Z | ¬ ∃ M ⊆ Bad Z, M.card < n ∧ ∀ k ∈ Bad Z, ∃ b ∈ M, ‖(Z k).1 - (Z b).1‖ ≤ ρs} ≤
-        ENNReal.ofReal (6 * (6 * (N : ℝ)) ^ n * Real.exp (-(n * lam))) := by
-  sorry
+        ENNReal.ofReal (6 * (6 * (N : ℝ)) ^ n * Real.exp (-(n * lam))) :=
+  ChaosF.Proofs.near_cover_probability_proof hn μ a ha hts hclip hfast hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr
 
 /-- **1.3e `far_cover_probability`** (F71 (ii): far cover, dyadic `y ∈ [h,1]`, `B ≥ a_th`, L4720-4764).  Same mechanism with fixed test points: `Γ` a finite (polynomial) grid of
 space-time points with positions `pos γ`; `a γ z'` the shell-field response of a source of mark `z'` at `γ` (slow sources only), centred `m γ = ∫ a γ dμ`; `Bad Z = {γ : thr < ‖Σ_{k} (a γ (Z k) - m γ)‖}`.
@@ -134,8 +137,8 @@ theorem far_cover_probability {N n : ℕ} (hn : 1 ≤ n) {Γ : Type*} [Fintype �
       thr < ‖∑ k : Fin N, (a γ (Z k) - ∫ z', a γ z' ∂μ)‖)
     (Measure.pi fun _ : Fin N => μ)
       {Z | ¬ ∃ M ⊆ Bad Z, M.card < n ∧ ∀ γ ∈ Bad Z, ∃ γ' ∈ M, ‖pos γ - pos γ'‖ ≤ ρs} ≤
-        ENNReal.ofReal (6 * (6 * (Fintype.card Γ : ℝ)) ^ n * Real.exp (-(n * lam))) := by
-  sorry
+        ENNReal.ofReal (6 * (6 * (Fintype.card Γ : ℝ)) ^ n * Real.exp (-(n * lam))) :=
+  ChaosF.Proofs.far_cover_probability_proof hn pos μ a ha hb₀ hbd hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr
 
 /-! ## 1.4  F44: recipients of impulse from displaced labels (L2874-3082) -/
 

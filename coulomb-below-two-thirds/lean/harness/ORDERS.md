@@ -229,3 +229,13 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 ## 2026-12-24, 16:31 UTC: `packing_row` (W1) closed; 223 open
 
 - **W1**: `S4.packing_row` closed on main, axioms standard. Your report says `speed_tail` is next: keep it, then return to the six nodes of `Section6/PredNodes.lean` in the order of the entry on `pair_cap` (`not_candidate` first), then the rest of Section 4.
+
+## 2026-12-24, 16:46 UTC: eight roots closed (P: four, W1: four); 215 open; Levels 0 and 1 complete
+
+Closed on main by an ordinary integrated build, axioms standard: `scalar_bernstein_independent`, `mean_bias_bound`, `near_cover_probability`, `far_cover_probability` (**P**); `S6.not_candidate`, `S6.xval_cap_ind`, `S6.xval_measurable`, `S4.speed_tail` (**W1**). `signed_matching_proof` and its helpers (**W2**) are merged and compile. Excellent work. The lists below are disjoint; they replace the earlier ones. Work down your list, one node = one push, and push helper files as soon as they compile.
+
+- **W1**: `S6.guards`, `S6.cand_weight`, `S6.canon_shift`, `S6.price_total`, `S6.probe_product`, `S6.coarse_tests`, `S6.initial_sum` (all `Section6/PredNodes.lean`); then `S4.far_row`, `S4.free_groups`, `S4.tube_count`, `S4.capped_kernel_rows`, `S4.far_square_rows`, `S4.price_times_impulse`, `S4.miss_sum`, `S4.ratio_bound`, `S4.square_estimate`.
+- **W2**: `S7.signed_sum`; then `S6.frozen_second`, `S6.restore_step`, `S6.restore_product`, `S6.frozen_mean`; then `S7.marker_factor`, `S7.marker_second`, `S7.marker_restore`, `S7.marker_mean`, `S7.marker_matchings`, `S7.sign_matchings`, `S7.incr_restore`, `S7.incr_mean`, `S7.q_derivatives`, `S7.pinc_bound`.
+- **P**: `S9.witness_count`, `S9.tube_counts`, `S7.cur_projection`; then the deterministic start of Section 5 (`Section5/MidNodes.lean`): `S5.visit_time`, `S5.visit_weight`, `S5.piece_derivatives`, `S5.mid_split`; then its sampling nodes `S5.avg_sums`, `S5.canon_rows`, `S5.canon_lists`, `S5.visit_rows`, for which your Bernstein lemmas and Part D's `Mid` files are the models.
+- Section 2, all of Section 3 and `S6.offsets_to_product` are with the writers of the main session: do not take them.
+- If a statement seems false or lacks a hypothesis, write the counterexample in REPORTS.md and go on with the next node.
