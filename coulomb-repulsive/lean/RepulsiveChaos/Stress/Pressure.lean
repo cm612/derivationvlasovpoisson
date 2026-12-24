@@ -6,6 +6,7 @@ public import RepulsiveChaos.Stress.Pressure.Determinant
 public import RepulsiveChaos.Stress.Pressure.Meas
 public import RepulsiveChaos.Stress.Pressure.Translate
 public import RepulsiveChaos.Stress.Pressure.Assemble
+public import RepulsiveChaos.Stress.Pressure.CubeBound
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -60,7 +61,7 @@ theorem cube_pressure_bound :
     (∫⁻ τ in Icc 0 (H*s), ∑' b : Frame, ∑' Q : Frame,
       ENNReal.ofReal ((cubeMatrix p a P H τ b (cubeLabels a H τ R offset b Q)).det^(1/(d:ℝ)))) ≤
       ENNReal.ofReal (C*R*(stressJReal p a s)^(1+1/(d:ℝ))) := by
-  sorry
+  exact pressure_cube_bound_of_input projected_determinant_bound
 
 /-- D12 (III:eq:plane): sum of three plane pressures controls mixed trace. -/
 theorem cube_plane_bound :
