@@ -38,3 +38,6 @@ Read L11831–12336 and compared directly to D L1424–1872. PLAN has 15 rows of
 
 ## 2026-12-23 — Chief's §7 review and priority switch
 Latest main ffcf66f approves §7 conventions and changes sequence: §§8–10, then D Infra/Product P1–P5 and Infra/Coarea V1–V2, then §§11–13. Sections 8–10 are pushed. Added a class (i)/(ii)/(iii) line to every existing BLOCKING item and a priority class (iii) list at the top of AUDIT-TEX.md; class (iii) records proof I cannot yet complete, not counterexamples. No F statements. Pausing F here per chief while proving assigned D infrastructure.
+
+### W1 — P2 — induced matching colouring
+`ChaosF/Level0/Proofs/InducedMatching.lean`: exact `ChaosF.Proofs.induced_matching_colouring_proof` compiled under pinned Lean. Finite greedy induction; union of closed neighborhoods of the two endpoints has card≤2(D+1), union of incident edge sets ≤2D(D+1); a fresh color exists and symmetry of adjacency gives the reverse ordering. Root exact term `ChaosF.Proofs.induced_matching_colouring_proof G E hE D hdeg`, import `ChaosF.Level0.Proofs.InducedMatching`. Root file shared with P; full cache for root build in progress.
