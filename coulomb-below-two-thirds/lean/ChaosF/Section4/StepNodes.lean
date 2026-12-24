@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.SpeedTail
 public import ChaosF.Section4.Proofs.PackingRow
 public import ChaosF.Section4.Proofs.BlockCountScales
 public import ChaosF.Section4.StepDefs
@@ -25,8 +26,8 @@ namespace S4
 theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
-        ∑ i ∈ Finset.univ.filter (fun i => logScale N ^ 2 < ‖(Z i).2‖), (1 + ‖(Z i).2‖) ≤ C * likelihoodScale N := by
-  sorry
+        ∑ i ∈ Finset.univ.filter (fun i => logScale N ^ 2 < ‖(Z i).2‖), (1 + ‖(Z i).2‖) ≤ C * likelihoodScale N :=
+  ChaosF.Proofs.speed_tail_proof T pad Cf cf a ha
 
 /-- The graph of free flights of speed at most `L²` which come within `r` for some `u ∈ [lo, hi]`. -/
 def flightGraph {N : ℕ} (r lo hi : ℝ) (Z : Config N) : SimpleGraph (Fin N) :=

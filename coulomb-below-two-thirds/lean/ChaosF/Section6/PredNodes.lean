@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section6.Proofs.XvalMeas
+public import ChaosF.Section6.Proofs.XvalCap
+public import ChaosF.Section6.Proofs.NotCandidate
 public import ChaosF.Section6.Proofs.Matching
 public import ChaosF.Section6.Proofs.OffsetDensity
 public import ChaosF.Section6.Proofs.Fixed2
@@ -95,8 +98,8 @@ which is at distance `≤ A R` only at speed `≥ b` (L5744-5752); here for all 
 theorem not_candidate (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Z : Config N) (i j : Fin N), i ≠ j →
       ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → |F.work s Z (Icc t₁ t₂) i j| ≤ C * sStar2 F.E N ∧
-        ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) → Z = shift Zh ξ → ¬ F.Cand s Zh A (Icc F.α F.θ) i j → F.work s Z (Icc t₁ t₂) i j = 0 := by
-  sorry
+        ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) → Z = shift Zh ξ → ¬ F.Cand s Zh A (Icc F.α F.θ) i j → F.work s Z (Icc t₁ t₂) i j = 0 :=
+  ChaosF.Proofs.not_candidate_proof P hP Bs T pad Cf cf A hA
 
 /-- **The positive tuple test `new:probe`** (L6564-6620), conditional on the coarse marks, for clipped predictors and arbitrary coarse arrays: for disjoint pairs of relative speed `≥ b/2`, one dyadic radius `z_e ∈ [ε, ρ]` for each, the normalised
 durations of the predictor visits to `κ₀ z_e` have a joint expectation bounded by the product of `C (z_e/R)² 1(coarse visit to A R)`.  The clipped predictor has aggregate derivative `O(N^{-ζ})` for every array
@@ -127,8 +130,8 @@ theorem canon_shift (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : �
 theorem xval_cap_ind (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (n : ℕ) (M : Fin n → Fin N × Fin N), IsMatching M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ →
       ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)) (e : Fin n), e ∈ C₁ → (∀ ω, |F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω e| ≤ C * sStar2 F.E N) ∧
-        ∀ ω ω' : Fin n → Pos × Pos, ω e = ω' e → (∀ d, d ∉ C₁ → ω d = ω' d) → F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω e = F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω' e := by
-  sorry
+        ∀ ω ω' : Fin n → Pos × Pos, ω e = ω' e → (∀ d, d ∉ C₁ → ω d = ω' d) → F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω e = F.Xval s Zh (Icc t₁ t₂) M ξ C₁ ω' e :=
+  ChaosF.Proofs.xval_cap_ind_proof P hP Bs T pad Cf cf A hA
 
 /-- The total price of a matching, from `Coarse.sumC`. -/
 theorem price_total (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
@@ -139,8 +142,8 @@ theorem price_total (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : �
 
 theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (F : Pred) (N : ℕ) (s : ℝ) (h : F.Setup s P Bs T pad Cf cf N) (t₁ t₂ : ℝ) (h₁ : s ≤ t₁) (h₂ : t₁ ≤ t₂) (h₃ : t₂ ≤ F.θ) :
     (∀ i j : Fin N, Measurable fun Z : Config N => F.mult s Z i j * F.work s Z (Icc t₁ t₂) i j) ∧
-    ∀ (Zh : Config N) (ξ : Fin N → Pos) (n : ℕ) (M : Fin n → Fin N × Fin N) (C : Finset (Fin n)) (e : Fin n), Measurable fun ω => F.Xval s Zh (Icc t₁ t₂) M ξ C ω e := by
-  sorry
+    ∀ (Zh : Config N) (ξ : Fin N → Pos) (n : ℕ) (M : Fin n → Fin N × Fin N) (C : Finset (Fin n)) (e : Fin n), Measurable fun ω => F.Xval s Zh (Icc t₁ t₂) M ξ C ω e :=
+  ChaosF.Proofs.xval_measurable_proof P hP Bs T pad Cf cf F N s h t₁ t₂ h₁ h₂ h₃
 
 /-- **The conditional mean** (L5753-5815): Taylor approximation of the frozen position map by a map with eight bounded derivatives on the scale `R`, and the eight vanishing moments of the fine force. -/
 theorem frozen_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :

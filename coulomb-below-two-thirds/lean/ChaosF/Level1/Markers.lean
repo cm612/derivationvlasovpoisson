@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Level1.Proofs.ScalarBernstein
 public import ChaosF.Level1.Proofs.CatalogueFamilyFinal
 public import ChaosF.Level1.Proofs.MarkerProperties
 public import Mathlib
@@ -136,8 +137,8 @@ theorem scalar_bernstein_independent {α : Type u} [MeasurableSpace α] (μ : Me
     (hV : ∑ e, ∫ z, (Y e z - ∫ z', Y e z' ∂μ) ^ 2 ∂μ ≤ V) :
     (Measure.pi fun _ : Fin n => μ)
         {ω | Real.sqrt (2 * V * t) + c * t / 3 < |∑ e, Y e (ω e) - ∑ e, ∫ z', Y e z' ∂μ|} ≤
-      ENNReal.ofReal (2 * Real.exp (-t)) := by
-  sorry
+      ENNReal.ofReal (2 * Real.exp (-t)) :=
+  ChaosF.Proofs.scalar_bernstein_independent_proof μ Y hY hc ht hcap hV
 
 /-! ## 1.13  F118: erased-list pair counting (L10446-10519) -/
 
