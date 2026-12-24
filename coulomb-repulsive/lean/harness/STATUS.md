@@ -151,3 +151,4 @@
 | RESTART ST1 `reference_flow_C11` | reference flow C^{1,1} in the initial phase, with a uniform bound of D²E | `Restart/Infra/{FieldBounds,FlowC11}.lean` | PROVED (haikuC38), standard axioms |
 | LONG-PROOFS GT9 | `group_mass_facts` (conjuncts 7, 8 of `group_tent_facts`) | `Long/Group/Mass.lean` | PROVED (haikuC36), standard axioms; only GT12 (velocity variation) left |
 | STEP-REST RP1 | `relative_scale_facts` | `Step/Rest/Scales.lean` | PROVED (dot P), standard axioms |
+| BLOCKS LG1, LG4, LG5, LG7 | `launch_edge_probability`, `phase_cap_tail`, `ball_grid_reduction`, `heavy_batches_omit` | `Blocks/Launch/{Edge,Prob,Cap,Grid,Omit}.lean` | PROVED (haikuC37), standard axioms |
