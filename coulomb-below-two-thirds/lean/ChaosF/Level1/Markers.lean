@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.CatalogueFamilyFinal
 import ChaosF.Level1.Proofs.MarkerProperties
 import Mathlib
 import ChaosF.Level1.Defs
@@ -151,8 +152,8 @@ theorem catalogue_family_tail {α : Type u} [MeasurableSpace α] (μ : Measure �
     (hmb : Real.exp 2 * m ≤ b) :
     (Measure.pi fun _ : Fin N => μ)
         {Z | ∃ c : Fam, ∃ s : Finset ι, s.card = b ∧ (s : Set ι).PairwiseDisjoint (support c) ∧ ∀ a ∈ s, Z ∈ W c a} ≤
-      ENNReal.ofReal ((Fintype.card Fam : ℝ) * Real.exp (-(b : ℝ))) := by
-  sorry
+      ENNReal.ofReal ((Fintype.card Fam : ℝ) * Real.exp (-(b : ℝ))) :=
+  ChaosF.Proofs.catalogue_family_tail_final μ support W hW hdep hb hmean hmb
 
 /-- **1.13c `family_union_exponent`** (end of W2): `|F| ≤ exp(A)` and `b ≥ A + a log N` give `|F| e^{-b} ≤ N^{-a}`.  With `A = C ℓ₀ log N` (`ℓ₀ ≤ p N^{-c₂}`), `b = ⌈p/L^{1/2}⌉`: `b ≥ A + a log N` for large `N`
 (certificate row `F118`).  Edges: `N > 0` (for `N = 0`, `log 0 = 0` and `0^{-a} = 0 ^ (-a)` is junk: excluded).  **proved** -/

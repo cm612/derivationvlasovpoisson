@@ -1,3 +1,6 @@
+import ChaosF.Level0.Proofs.InducedMatching
+import ChaosF.Level0.Proofs.Colour
+import ChaosF.Level0.Proofs.RowSum
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -29,8 +32,8 @@ a.s., probability `0 = 0^t`.  `n = 0`: the sum is `0 < t` unless `t = 0` (then `
 theorem row_sum_tail {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] {n : ℕ}
     (X : Fin n → Ω → ℝ) (hm : ∀ l, Measurable (X l)) (h01 : ∀ l ω, 0 ≤ X l ω ∧ X l ω ≤ 1)
     (hind : iIndepFun X P) {m t : ℝ} (hmean : ∑ l, ∫ ω, X l ω ∂P ≤ m) (ht : Real.exp 1 * m ≤ t) :
-    P {ω | t ≤ ∑ l, X l ω} ≤ ENNReal.ofReal ((Real.exp 1 * m / t) ^ t) := by
-  sorry
+    P {ω | t ≤ ∑ l, X l ω} ≤ ENNReal.ofReal ((Real.exp 1 * m / t) ^ t) :=
+  ChaosF.Proofs.row_sum_tail_proof P X hm h01 hind hmean ht
 
 /-- **`colour_decoupling`** (F109 M3, two colours + Jensen): `Φ` convex with `Φ 0 = 0`, `τ` a tuple of `t` labels,
 `ξ` supported off `τ`.  With a uniformly random colouring `c : ι → Bool`,
@@ -46,8 +49,8 @@ theorem colour_decoupling {ι : Type u} [Fintype ι] [DecidableEq ι] (Φ : ℝ 
     Φ (∑ v, ξ v) ≤
       ((Fintype.card (ι → Bool) : ℝ))⁻¹ *
         ∑ c : ι → Bool, if (∀ i ∈ τ, c i = true) then
-          Φ (2 ^ (τ.card + 1) * ∑ v ∈ Finset.univ.filter (fun v => c v = false), ξ v) else 0 := by
-  sorry
+          Φ (2 ^ (τ.card + 1) * ∑ v ∈ Finset.univ.filter (fun v => c v = false), ξ v) else 0 :=
+  ChaosF.Proofs.colour_decoupling_proof Φ hΦ h0 τ ξ hξ
 
 /-- **`bisection_levels`** (F110, window of the bisection): if `v S ≤ p h²/4` and `4 v ≤ h` there is a power of two
 in `[1 + S/(p h), h/v]`.
@@ -95,8 +98,8 @@ theorem induced_matching_colouring {V : Type u} [Fintype V] [DecidableEq V] (G :
     [DecidableRel G.Adj] (E : Finset (Sym2 V)) (hE : ∀ e ∈ E, e ∈ G.edgeSet) (D : ℕ)
     (hdeg : ∀ v, (G.neighborFinset v).card ≤ D) :
     ∃ col : Sym2 V → Fin (2 * D * (D + 1) + 1), ∀ e ∈ E, ∀ f ∈ E, e ≠ f → col e = col f →
-      ∀ x ∈ e, ∀ y ∈ f, x ≠ y ∧ ¬ G.Adj x y := by
-  sorry
+      ∀ x ∈ e, ∀ y ∈ f, x ≠ y ∧ ¬ G.Adj x y :=
+  ChaosF.Proofs.induced_matching_colouring_proof G E hE D hdeg
 
 /-- **`moderate_charge_sum`** (M10 charge): counts `cnt j ≤ C p D/D'_j` at the dyadic levels `D'_j = D/2^j` give
 `∑_{j ≤ J} 2 D'_j cnt j ≤ 2 C p D (J+1)` (the factor `2` is absorbed in `C` in the paper).

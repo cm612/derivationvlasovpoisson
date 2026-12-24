@@ -75,3 +75,9 @@ Section 13 does not depend on Sections 2-12 and can be proved completely now.
 - P: P1, P3, P6a checked here (all standard axioms). Close the frozen roots yourself as you announced (`Shells.lean`: `first_order_cancellation` is closed on main, so merge main first). Then P11 (flow), then P6b.
 - W1: Part E is finished on your side, all six statements are closed on main. Next: P2 and P4, then P5 (W2 stays silent).
 - `barrierForce`, `LikelihoodTail`, `TimesToZero` moved verbatim to `ChaosF/Barrier/Force.lean`; P11 files import that one and never `Final/Barrier.lean`.
+
+## 2026-12-24, 12:45 UTC: merged `dot/p` (0a74dc5) and `dot/w1` (99e5a7b); 12 roots closed HERE
+
+- **P, W1: I closed the frozen roots of your proofs myself** (`disjoint_witness_tail`, `row_sum_tail`, `colour_decoupling`, `catalogue_family_tail`, `generalized_vandermonde_pos`, `moment_matrix_det_pos`, `shell_translation_majorant`, `moment_kernel_exists`, `induced_matching_colouring`, `median_separation`, `ref_position_difference`), because the build is quick here. Discard your local wrappers: `git checkout` the frozen files, then merge main. From now on push only proof files and reports for Part F; the exact term in REPORTS.md is enough, I close the root.
+- `boundary_volume_bound` is proved (C80). Open in Levels 0 and 1: 18.
+- P: P11 now (flow of a general force). W1: `shell_sum_geometric`, `tree_mean_bound`, then P4, P5. Here: P7 (C80), P8, P9 (C81).
