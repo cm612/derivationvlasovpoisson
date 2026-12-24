@@ -189,3 +189,15 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — M3 Gaussian analytic core, 14:13 UTC
 `Proofs/GaussianAffinityTest.lean`: standard axioms only. Opposite exponential-test affinity inequality via RN derivatives and Hölder; exact scalar Gaussian quadratic moment (arbitrary mean/variance; completion of square); product moment and nonpositive-test translate bound; diagonal affinity with selectedGap v = 1-v for centred, (1-v)_+ for mixture, giving exp[-∑gap²/(4(1+M)²)] when v≤M. No multivariate density formula needed. Next coordinate-transform and Frobenius comparison.
+
+### W1 — Gaussian coordinates
+`Proofs/GaussianCoordinates.lean`: checked standard-axiom Gaussian linear map via covariance and mean, diagonal Gaussian pushed to independent scalar Gaussian product via characteristic functions, arbitrary translated product map. No density formula needed. Matrix whitening next.
+
+### W1 — Gaussian precision whitening
+`Proofs/GaussianPrecisionMatrix.lean`: standard axioms only. `precision_coordinates` constructs invertible R and relative variances c/C≤v_i≤C/c, with RᴴR=B₀, R B₀⁻¹Rᴴ=I, R B₁⁻¹Rᴴ=diag(v), B₁=Rᴴdiag(v⁻¹)R, and ‖R‖²≤C. Both affinity roots now compiled locally; pushing each finished supporting file in order.
+
+### W1 — Gaussian HS lift
+`Proofs/GaussianHS.lean` standard axioms only: `hsSq_precision_gap` transfers selectedGap (centred or one-sided) to the exact frozen HS square, with factor C²(C/c)². Positive-part bound uses the trace shortcut: for PSD Y and Y-X, tr(X₊²)=tr(X₊X)≤tr(X₊Y) and finite coordinate Cauchy–Schwarz; matrix congruence controlled by dimension-free column norms. This avoids nearest-point/projection machinery.
+
+### W1 — both remaining Gaussian roots closed, 14:27 UTC
+`Proofs/GaussianPrecisionAffinity.lean`. Exact frozen terms after importing: `Proofs.single_gaussian_affinity_bound_proof` and `Proofs.gaussian_mixture_affinity_bound_proof`. Both #print axioms: propext, Classical.choice, Quot.sound only. Explicit uniform c'=[4(1+C/c)² C²(C/c)²]⁻¹. No additional hypothesis, no multivariate density theorem, arbitrary translate mixture via measurable kernel/bind. M3 all six proofs now kernel-checked. Next last Posterior headline per chief; then Part F Frame nodes.
