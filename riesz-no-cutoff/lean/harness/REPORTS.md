@@ -562,3 +562,15 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proof — parallel projected score differences would make the score affine; boundedness forces a constant score, while rapid decay of `log f` excludes it. A strictly positive product box, an integrable rapid-decay majorant and Fubini give positive integral support. The module reuses `SoftBetaContinuity`'s mirrored definitions and imports no statement file.
 - Checks — `lake build RieszChaos.Soft.Coefficient` now has no `sorry`; full `lake build RieszChaos` succeeded with 18841 jobs. Coordinator audit of all 20 public helpers plus both coefficient roots: no `sorryAx`, exactly the standard axioms, no forbidden constructs or heartbeat increase.
 - Scope — this completes all five Section 8 assignments (`landauCoefficient_pos`, `continuousOn_softBeta`, `exists_softVlasovFrame`, Gaussian existence and uniqueness). The separate exact-Coulomb error bounds and `theorem_soft` remain open. No frozen statement changed.
+
+
+## 2026-12-24 — `eq:U` and the covariance defect CLOSED
+
+- Branch/code commit: `team-b/main` `812b4a1d3e043481f952c814d1ba1bdb8ad883a2`.
+- CLOSED `ShellKernelBound D t` by `ProofsB.shellKernelBound_closed hbase hα hα2 D ht`; `eq:U` by `ProofsB.eqU_closed hbase hα hα2 D ht`.
+- Exact frozen closing term for `A_t_hilbertSchmidt_selfAdjoint_positive`: `exact ProofsB.A_t_closed hα1 hαmax hbase hstrong D ht`.
+- Exact frozen closing term for `sigma_sub_one_hilbertSchmidt`: `exact ProofsB.sigma_closed hα1 hαmax hbase hstrong D t ht`. The combined package is `ProofsB.covariance_nodes_closed`.
+- Chain — `ShellVisits` gives the short-time secant/fibre estimate and pair visits; `VisitTimeBridge` gives scalar `ShellVisitTimeBound` by the short-interval estimate and equal-cell `L²` partition (no invalid distant-time integration); `ShellNorm` gives `C√s·2^{-j(2-α)}`; `IndicatorShellBridge` telescopes disjoint indicator shells and geometric summation gives `ShellKernelBound`, then `EqUAssembly`. `ShellSum` also retains the independent smooth-cutoff conditional reduction.
+- Integration — canonical `GaussianDefs` is preserved; duplicated bounded-kernel helpers were removed from `ShellSum`, and `ShellTime` uses its generic triangle inequality. Import-only deduplication follows the staged route; no frozen statement or `Main` file was edited.
+- Checks — full `lake build RieszChaos` succeeded with 18879 jobs. Coordinator axiom audits covered 96 declarations in the closing chain and 23 d19 support declarations, plus the previously audited visits/norm/sum modules: no `sorryAx`, only standard axioms or none, no forbidden constructs. Local `maxHeartbeats 800000 in` occurs only at `ShellNorm:354` and `VisitTimeBridge:364`.
+- OPEN — `lemma_schatten` remains separate and untouched; no Schatten headline is claimed by this covariance closure.
