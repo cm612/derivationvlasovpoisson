@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Final.Gibbs.Region
 public import ThermalChaos.Paths.Motion
 
 /-! Gate E2b, block T.  T10: no finite Gibbs measure for attraction (TeX L122-124, L264-284). -/
@@ -19,7 +20,7 @@ near the origin, `TorusGreenSpec.singular`).  This is why only a stopped sublaw 
 Gibbs measure is used, and no almost-sure global existence for fixed `N` is claimed anywhere. -/
 theorem attractive_gibbs_diverges (g : Geometry) (hg : ValidGeometry g) (β : ℝ) (hβ : 0 < β)
     (N : ℕ) (hN : 2 ≤ N) :
-    ∫⁻ Z, ENNReal.ofReal (Real.exp (-β * hamiltonian g .attract Z)) ∂configMeasure g N = ⊤ := by
-  sorry
+    ∫⁻ Z, ENNReal.ofReal (Real.exp (-β * hamiltonian g .attract Z)) ∂configMeasure g N = ⊤ :=
+  FinalProofs.attractive_gibbs_diverges_proof g hg β hβ N hN
 
 end ThermalChaos
