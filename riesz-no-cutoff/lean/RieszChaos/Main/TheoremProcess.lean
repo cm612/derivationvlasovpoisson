@@ -1,5 +1,6 @@
 module
 public import RieszChaos.Main.ProcessData
+public import RieszChaos.Main.CovarianceDefect
 public import RieszChaos.Main.FieldPath
 
 public import RieszChaos.Setting.Profile

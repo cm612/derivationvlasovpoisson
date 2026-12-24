@@ -751,3 +751,54 @@ W1: `CoarseSecondRows.lean` proves second moments of the full inverse-square and
 W1: `CoarseScales.lean` proves all coarse guard expectation scale inequalities gz4 τ²≤1, gz3 τ² Y/R≤1, gz3 τ² Yv Uv³/R≤1, gz16 τ² gg³≤1, and log₂(1/R)≤2L. Standard axioms.
 
 W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
+### P — S5.mid_split COMPLETE (2026-12-24)
+
+`MidTelescoping.lean`: exact dyadic lag endpoints, admissibility, time-integral partition, and finite shell telescoping. `MidTinyTail.lean`: the actual smooth radial kernel is odd and vanishes at zero, so its central-ball sup norm is O(B r ρ⁻³); with r≤N⁻⁵, ρ⁻³≤N² and charge=N⁻¹ the remainder is ≤N⁻³ uniformly for large N. `MidPrimitiveSplit.lean`: exact primitive linearity and lag partition, reusing the proved Part D finite kernel linearity. `MidSplitParameters.lean`: combines these with J≤13L, K≤5L into at most 78L² pieces, no change in frozen hypotheses.
+
+Pinned direct Lean builds and all 12 named declarations audited in /tmp/MidFinalAudit.lean: only standard axioms. The exact frozen root with unchanged copied Piece definitions was proved and axiom-checked in /tmp/MidFullAudit.lean (propext, choice, Quot.sound). To close the root, import `ChaosF.Section5.Proofs.MidSplitParameters` and insert the following proof (local `set_option backward.isDefEq.respectTransparency false in` before the theorem if needed):
+
+```lean
+:= by
+  obtain ⟨Bs',N₀,h⟩ := ChaosF.Proofs.mid_split_parameters χ hχ Bs T pad Cf cf
+  refine ⟨Bs',78,N₀,by norm_num,?_⟩
+  intro E hE hT N hN h2 Kt hKt
+  obtain ⟨J,L,hcount,hShell,hLag,hError⟩ := h E hE hT N hN h2 Kt hKt.smooth hKt.radial hKt.bounds
+  let n := J*(L+1)
+  let e : Fin J × Fin (L+1) ≃ Fin n := finProdFinEquiv
+  let Qs : Fin n → Piece := fun l=>
+    { K := shellK χ Kt (scTau N/(2:ℝ)^(e.symm l).1.val)
+      r := scTau N/(2:ℝ)^(e.symm l).1.val
+      v₀ := ChaosF.Proofs.midLagEnd (scH N) (scTau N) (e.symm l).2.val
+      v := ChaosF.Proofs.midLagEnd (scH N) (scTau N) ((e.symm l).2.val+1) }
+  refine ⟨n,Qs,?_,?_,?_⟩
+  · simpa [n,Nat.cast_mul,Nat.cast_add,Nat.cast_one] using hcount
+  · intro l
+    obtain ⟨ha,hb,hc,hd,he,hf⟩ := hShell (e.symm l).1.val (e.symm l).1.isLt
+    exact ⟨⟨hc,hd,he,hf⟩,ha,hb,hLag (e.symm l).2.val (e.symm l).2.isLt⟩
+  · intro t ht z z'
+    have heq : (∑ l, (Qs l).P E N t z z') =
+      ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z') := by
+      rw [← Equiv.sum_comp e (fun l=> (Qs l).P E N t z z')]
+      simp only [Qs,Equiv.symm_apply_apply,Piece.P]
+      rw [Fintype.sum_prod_type]
+      let f := fun (j i : ℕ)=>charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z')
+      change (∑ j : Fin J,∑ i : Fin (L+1),f j.val i.val) = ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),f j i
+      calc
+        _ = ∑ j : Fin J,∑ i ∈ Finset.range (L+1),f j.val i :=
+          Finset.sum_congr rfl fun j _=>Fin.sum_univ_eq_sum_range (f j.val) (L+1)
+        _ = _ := Fin.sum_univ_eq_sum_range (fun j=>∑ i ∈ Finset.range (L+1),f j i) J
+    rw [heq]
+    exact hError t ht z z' 
+
+
+```
+
+Next: avg_sums.
+
+W1: `CoarseGraphCut.lean` proves deletion-boundary path lemma and original oversized-component count ≤ |D|(1+mΔ) if retained components size≤m and every vertex has retained degree≤Δ. Thus forest test may use sparse graph row omission plus maximal disjoint fixed-size trees, avoiding variable-size enumeration and weighted moments; global speed cap N^.102 still gives negative encounter exponent since NτR²=N^(-.104032). Standard axioms.
