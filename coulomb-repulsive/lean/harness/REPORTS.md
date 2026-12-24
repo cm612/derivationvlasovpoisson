@@ -1087,3 +1087,7 @@ New `Fast/Passage/{Basic,Gap,Velocity,AffineFrame}.lean`: exact P7.1 (H>0 only, 
 ### 2026-12-24 — W1: B5 and B6 exact
 
 `CorrectionFTC.lean`: restricted-interval FTC from F10, `correctionIntegrand_ftc` with the chief-approved frame hypothesis, and `shallow_part_le` specialised via the C¹ radius extension and absolute-derivative integrability on the shallow shell. Pinned build succeeded (6792 jobs); all four new declarations use only propext, Classical.choice, Quot.sound. No statement changes.
+
+### 2026-12-24 — W1: B7 exact
+
+`Stress/Rest/ShellDerivative.lean`: `shell_ciDeriv_pointwise` and `shell_derivative_budget` prove the shell estimate using the small Young coefficient and separate frame, scale and chord budgets. Pinned build succeeded (6792 jobs); both declarations use only propext, Classical.choice, Quot.sound. Next B9b/c and B11.

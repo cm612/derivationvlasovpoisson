@@ -87,3 +87,7 @@ The paper processes ties one group at a time and allows an interval to end betwe
 
 **Correction 2026-12-24 (EN8).** `entryTraceValid_of_terminal` needs `0 < b.C₀`: for `b.len = 0` and `b.C₀ < 0` there is no trigger on the empty interval, but the
 guard at time `0` reads `0 ≤ C₀ H < 0`. The frozen `construct_entries` has this hypothesis. Found by haikuC37.
+
+**Corrections 2026-12-24 (LG4, LG7; found by haikuC37).** `phase_cap_tail` needs `0 ≤ δ`: for `1/6 - δ/8 > 1` the right side decays faster than the exponential tail of one
+particle. `heavy_batches_omit` needs `1 ≤ K`: for `K = 0` there are no two distinct sets of cardinality 0, so `hfew` holds for `m = 2`, but no cardinality is `< 0`. The frozen
+`launch_group_test` has `0 < δ`, and `K = K₀⌈L³⌉ ≥ 1` in the application.
