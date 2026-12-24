@@ -102,10 +102,12 @@ theorem ec_canonical_c1 (g : Geometry) (s : Sign) (β C : ℝ) (hβ : 0 < β) (h
 
 /-- EC3. Uniform bounds of the canonical density and of `‖x‖ ρ̃` (for the Lipschitz constant and `∫‖∇ρ̃‖`): with `U₀` from EA4, trap:
 `ρ̃(x) ≤ e^{2βU₀} (βω²/2π)^{3/2} e^{−βω²‖x‖²/2}` (numerator `≤ e^{βU₀ − βW}`, denominator `thermalNorm ≥ e^{−βU₀}(2π/(βω²))^{3/2}`); torus `ρ̃ ≤ e^{2βU₀}` (cell has volume `1`).
-Statement: `ρ̃ ≤ K₀`, `‖x‖ρ̃(x) ≤ K₁`, constants depend on `(g, s, β, C)` only, before `ρ`.  40 lines. -/
+Statement: `ρ̃ ≤ K₀`, `‖x‖ρ̃(x) ≤ K₁`, constants depend on `(g, s, β, C)` only, before `ρ`.  40 lines.
+Correction (chief, 2026-12-24): the second bound is for the trap only; on the torus `ρ̃` is periodic and `‖x‖ρ̃` is unbounded (found by haikuC62).  EC6
+needs it only for the trap force `-ω² x`. -/
 theorem ec_canonical_bounds (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C : ℝ) (hβ : 0 < β) (hC : 0 < C) :
     ∃ K₀ K₁ : ℝ, 0 < K₀ ∧ 0 < K₁ ∧ ∀ ρ : Position g → ℝ, probabilityDensity g C ρ → ∀ x : Pos,
-      canonicalRho g s β ρ x ≤ K₀ ∧ ‖x‖ * canonicalRho g s β ρ x ≤ K₁ := by
+      canonicalRho g s β ρ x ≤ K₀ ∧ (∀ ω : ℝ, g = .trap ω → ‖x‖ * canonicalRho g s β ρ x ≤ K₁) := by
   sorry
 
 /-- EC4 [R]. Local Coulomb decomposition: `green g = Gs + P(N_χ)` with `N_χ(x) = χ(‖x‖)/‖x‖` (smooth cutoff, `χ = 1` on `[0,r₀]`, `0` from `2r₀`, `2r₀ < 1/8`),

@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Repulsion.Laws
 public import ThermalChaos.Infra.Flow
 public import ThermalChaos.Partition.Marked
 
@@ -44,8 +45,8 @@ theorem gibbs_variational {α : Type*} [MeasurableSpace α] (P Q : Measure α)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] (hkl : klDiv P Q ≠ ⊤)
     (f : α → ℝ) (hf : Measurable f) (hfP : Integrable f P)
     (hfQ : Integrable (fun x => Real.exp (f x)) Q) :
-    ∫ x, f x ∂P ≤ (klDiv P Q).toReal + Real.log (∫ x, Real.exp (f x) ∂Q) := by
-  sorry
+    ∫ x, f x ∂P ≤ (klDiv P Q).toReal + Real.log (∫ x, Real.exp (f x) ∂Q) :=
+  PartitionProofs.gibbs_variational_proof P Q hkl f hf hfP hfQ
 
 /-- R1c (TeX L446-449): the entropy identity `H(F_N(t)|Q) = β E_Q B - β ∫ B dF_N(t)` for repulsion,
 with finiteness of every integral (the integrals are finite by the energy bound) and finite entropy.
@@ -76,8 +77,8 @@ theorem laws_symmetric (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ 
     (∀ π : Equiv.Perm (Fin N), (F g s β ρ N t).map (fun Z i => Z (π i)) = F g s β ρ N t) ∧
     ∀ G : Set (Config g N), MeasurableSet G → SymmetricEvent g G →
       ∀ π : Equiv.Perm (Fin N), (conditionalF g s β ρ G t).map (fun Z i => Z (π i)) =
-        conditionalF g s β ρ G t := by
-  sorry
+        conditionalF g s β ρ G t :=
+  PartitionProofs.laws_symmetric_proof g hg s β Cρ hβ hCρ ρ heq N hN t ht
 
 /-- R1d (clause 2 of `repulsive_entropy`, TeX L447-456 with `eq:partition`, `eq:correction`):
 uniform finite entropy, `sup_{t ≥ 0} H(F_N(t)|Q) ≤ C`, `C = C(g, β, Cρ)`.
@@ -107,8 +108,8 @@ theorem block_marginal_tv (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C
     (hsym : ∀ π : Equiv.Perm (Fin N), P.map (fun Z i => Z (π i)) = P)
     (C₁ : ℝ) (hC₁ : 0 ≤ C₁) (hkl : klDiv P (Q g β ρ N) ≤ ENNReal.ofReal C₁)
     (k : ℕ) (hk1 : 1 ≤ k) (hk : k ≤ N) :
-    tvDist (marginal g hk P) (Q g β ρ k) / 2 ≤ Real.sqrt (C₁ * k / N) := by
-  sorry
+    tvDist (marginal g hk P) (Q g β ρ k) / 2 ≤ Real.sqrt (C₁ * k / N) :=
+  PartitionProofs.block_marginal_tv_proof g hg s β Cρ hβ hCρ ρ heq N hN P hsym C₁ hC₁ hkl k hk1 hk
 
 /-- R2 (clause 3 of `repulsive_entropy`): uniform-in-time marginal total variation for repulsion,
 `TV(F_N^{(k)}(t), Q_k) ≤ C √(k/N)`.  Proof route: `repel_kl_bound`, `laws_symmetric`,

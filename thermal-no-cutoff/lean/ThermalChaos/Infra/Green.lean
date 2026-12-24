@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Torus.SplitIdentity
 public import ThermalChaos.Infra.Torus.MollifierAssembly
 public import ThermalChaos.Infra.Torus.BoundsAssembly
 public import ThermalChaos.Setting.GeometryProofs
@@ -96,8 +97,8 @@ theorem green_split (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < 
         Integrable (fun y => shortGreen g a (x.val-y.val)) (mu g ρ) ∧
         Integrable (fun y => (shortGreen g a (x.val-y.val))^2) (mu g ρ) ∧
         (∫ y, shortGreen g a (x.val-y.val) ∂mu g ρ) ≤ C*a^2 ∧
-        (∫ y, (shortGreen g a (x.val-y.val))^2 ∂mu g ρ) ≤ C*a := by
-  sorry
+        (∫ y, (shortGreen g a (x.val-y.val))^2 ∂mu g ρ) ≤ C*a :=
+  GreenProofs.green_split_proof g hg Cρ hC
 
 /-- K3: positivity for the signed empirical-minus-law measure, written as the
 actual finite expansion. No positive-definiteness assumption. -/

@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Repulsion.Laws
 public import ThermalChaos.Infra.OneSided
 public import ThermalChaos.Partition.Defs
 
@@ -17,8 +18,8 @@ theorem markedLaw_facts (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ 
     (N : ℕ) (k : ℕ) (x : Fin N → Position g) :
     IsProbabilityMeasure (markedLaw g ρ k x) ∧
     markedLaw g ρ 0 x = Measure.pi (fun _ : Fin N => mu g ρ) ∧
-    (initialLaw g β ρ N).map (fun Z i => (Z i).1) = Measure.pi (fun _ : Fin N => mu g ρ) := by
-  sorry
+    (initialLaw g β ρ N).map (fun Z i => (Z i).1) = Measure.pi (fun _ : Fin N => mu g ρ) :=
+  PartitionProofs.markedLaw_facts_proof g hg Cρ hCρ β hβ ρ hρ N k x
 
 /-- P6, `rem:fixed` (TeX L414-421).  Fixed `s ≥ 0`, fixed number `k` of prescribed *distinct*
 positions (AUDIT E01): the upper bound on `E exp(-s B_G)` stays uniform in `N`, in the marks and

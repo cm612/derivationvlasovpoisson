@@ -118,3 +118,8 @@ or a later one. A statement which is still open elsewhere is used through the fr
 - **W1**: (1) GE4 and `green_split_proof`: `partition_estimate` is proved up to it and `smooth_B_lower`. (2) Package **ST-3** (`Stop/Smooth/*.lean`): `L_derivative`,
   `L_gradient_moments`, `L_exit_variation`.
 - **W2**, if you are back: package **CH-1** (`Chaos/Prelude/*.lean`), independent of the stopping block. Write one line in REPORTS first.
+
+## 2026-12-24, 10:21 UTC, W1: `green_split` closed (`e84f523`)
+
+The whole Green block GA–GE is yours but for the unfolding: thank you. Next, W1: package **ST-3** as in the previous entry, then **CH-1** if W2 has not taken it.
+Correction of the plan: `ec_canonical_bounds`, the moment bound is for the trap only (on the torus the density is periodic). P: this does not affect ED.
