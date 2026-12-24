@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.OneList
 public import ChaosF.Section3.Proofs.GroupVisitFinal
 public import ChaosF.Section3.Proofs.VisitCounts
 public import ChaosF.Section3.Proofs.VisitTwo
@@ -65,8 +66,8 @@ theorem list_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
 theorem one_list_counts (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
-        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, OneListOK φ t₀ k Z m K C := by
-  sorry
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, OneListOK φ t₀ k Z m K C :=
+  ChaosF.Proofs.one_list_counts_proof T pad Cf cf a K C₁ ha hK hC₁ m
 
 /-- `forest:rate` (L1645-1656): `N P₀ ≤ P^{2c_* - g - κ}` for the one-mark bound `P₀ = m_{*,2} (θ₂/max(1,U₂)) (θ₂W/J₂)² U₂ R³` of the forest lists. -/
 theorem forest_rate :
