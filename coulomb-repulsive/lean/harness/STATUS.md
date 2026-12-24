@@ -163,3 +163,4 @@
 | STEP-REST RP4, core visit | `reference_pair_double_dwell`, `core_visit_fast`, `reference_core_time_gap` | `Step/Rest/{DoubleDwellActual,CoreVisit}.lean` | PROVED (dot P), standard axioms |
 | STRESS-REST B11, first part | `shallow_finset_abs_le`, `retained_endpoint_variation` and integrability | `Stress/Rest/TransitionBounds.lean` | PROVED (dot W1), standard axioms |
 | RESTART-PROOFS ST2 | `shell_visit_and_primitive_bound` | `Restart/Shell/Taylor/Primitive.lean` | PROVED (haikuC38), standard axioms |
+| Long/Groups `group_tent_facts` | tents, pair comparison, mass and velocity variation of a group | `Long/Group/{Tent,Pair,Mass,Velocity}.lean`, `Long/Groups.lean` | PROVED (haikuC36), standard axioms; Part D: 43 open library statements |
