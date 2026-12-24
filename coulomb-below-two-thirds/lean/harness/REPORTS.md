@@ -922,3 +922,5 @@ W1: coarse_centered_second, coarse_signed_rows: exact centering squared-norm var
 W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε integral of the vector norm. Kernel checked; only standard axioms.
 
 W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mean error for any frozen KR. Kernel checked; only standard axioms.
+
+W1: coarsePsi_le_Xi, coarse_static_Xi: conditional small spatial mean carrying Yf+Yv Uv³. Kernel checked; only standard axioms.
