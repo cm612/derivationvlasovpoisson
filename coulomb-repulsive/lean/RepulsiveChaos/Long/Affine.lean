@@ -7,6 +7,7 @@ public import RepulsiveChaos.Long.Affine.Price
 public import RepulsiveChaos.Long.Affine.CostSum
 public import RepulsiveChaos.Long.Affine.Angle
 public import RepulsiveChaos.Stress.Correction
+public import RepulsiveChaos.Long.Affine.FinalAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -134,6 +135,6 @@ theorem long_passage_bound (D Delta sigma B : ℝ)
     levelBudget p a P H s rho tests (fun i _ e => longPassage p a H s i e) ≤
       ENNReal.ofReal (C*(logScale p.N)^A*
         (Real.sqrt (ell p H)*(stressJReal p a s)^(3/2:ℝ)+ell p H*(stressJReal p a s)^2)) := by
-  sorry
+  exact RepulsiveChaos.LongFinal.long_passage_bound_proof D Delta sigma B hD hDelta hσ hσ' hB
 
 end RepulsiveChaos
