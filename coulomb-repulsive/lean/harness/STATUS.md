@@ -134,3 +134,4 @@
 | STRESS-CHORD F4-F7 | `pair_decomp`, `E1_E3_bound`, `E2_E4_bound`, `pair_pressure_le` | `Stress/Chord/CorrectionPointwise.lean` | PROVED (haikuC30), standard axioms |
 | P6.10 | shell sums, all dyadic shells | `Fast/Impact/Shell{Specialize,Force,Meas,Integral,Dyadic,Series,Budget,Uniform}.lean` | PROVED (dot P), standard axioms |
 | LONG-PROOFS GT2, GT4 (1-4), GT5, GT7, GT10, GT11 | `centre_step_bound`, `group_base_geometry_core`, `group_inner_contains`, `localCount_comparison`, `weighted_cs`, `inverse_depth_integral` | `Long/Group/Tent.lean` | PROVED (haikuC36), standard axioms |
+| RESTART-PROOFS task 3 (VT7, VT8, CP6, CP7 and lists, good sets, short intervals) | `signed_colour_average(_sources)`, `positive_colour_average`, `colour_lists_union`, `shortIntervals_facts`, `sampleGood_inter`, `canonical_arith`, `pairSum_remove_bound` | `Restart/Pure/{Colour,Positive,Lists,Intervals,Good,Canon,Pairs}.lean` | PROVED (haikuC35), standard axioms |
