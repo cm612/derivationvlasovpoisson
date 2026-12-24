@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Smooth.Tail
 public import ThermalChaos.Stop.Smooth.Moments
 public import ThermalChaos.Stop.Smooth.Variation
 public import ThermalChaos.Stop.Smooth.Derivative
@@ -73,8 +74,8 @@ theorem Ldot_tail_noJump (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C�
         stoppedExpect g s β a ρ M A N t
           (fun Y => Set.indicator {Y | Jlive g Y = 0 ∧ A * Kfun M A t < |Ldot g a ρ Y|}
             (fun Y => ENNReal.ofReal |Ldot g a ρ Y|) Y) ≤
-          ENNReal.ofReal (C * Real.exp (-Kfun M A t)) := by
-  sorry
+          ENNReal.ofReal (C * Real.exp (-Kfun M A t)) :=
+  StopProofs.Ldot_tail_noJump_proof g hg s β Cρ a hβ hCρ hrow
 
 /-- A10e (TeX L691-697): on `{J > 0}` drop the derivative restriction:
 `E_{M,t}(|L̇| 1_{J>0}) ≤ C e^{β(M+K(t))}/N`.

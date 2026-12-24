@@ -526,8 +526,20 @@ the Chernoff threshold (M−C₁)/2 may be negative. Moving to PT-2.
 - `Chaos/Prelude/ArithmeticCore.lean`: `ce_arith_uniform_impossible` and the corrected exact `ce_arith` (terminal-level power bound and uniform level sum) both checked with Lean 4.37.0, `autoImplicit=false`, `relaxedAutoImplicit=false`; `#print axioms` gives only propext, Classical.choice, Quot.sound for each. Correction is the one approved in ORDERS 10:54; no frozen statements changed.
 - The cloud workspace reset again at 10:59; pinned toolchain and all 9211 Mathlib cache files are restored. Remaining CH-1 and CH-2 proof files are in progress, not committed until checked. 
 
+### P — PT-2 fluctuation and singular near-field estimates
+`Paths/Transfer/{Fluct,NearPointwise,NearWeighted}.lean` builds
+(7258 jobs). All 16 new declarations print only standard axioms.
+`fet_fluct_of` has the exact planned conclusion from the existing
+position-only velocity transfer and L² weight interfaces, isolated
+until their open root proofs are merged. The pointwise near bound
+uses the fact that on ¬TwoClosePairs, S=q/r on a distinct close pair,
+so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
+this to O(q). Next empirical sum and actual stopped near transfer.
 ### W1 — 2026-12-24 11:35 UTC — CH-1 least-level layer cake
 - `Chaos/Prelude/LeastLevel.lean`: `measurable_least_positive_level`, `least_positive_level_layer_cake`, kernel-checked in pinned Lean with standard axioms only. This pure Mathlib layer-cake argument covers the zero value when no positive level exists; no monotonicity is needed for the inequality over the top event. The exact `ce_structure` / `ce_layer_cake` wrapper is being compiled separately to avoid waiting on the rest of the stopping-time library.
 
 ### W1 — 2026-12-24 11:38 UTC — CH-1 long-time arithmetic
 - `Chaos/Prelude/Arithmetic.lean`: exact `exp_Tlong`, `Tlong_pos`, `lt_loss_tendsto` compiled with pinned Lean and strict options, each `#print axioms` standard only. The time-loss estimate uses (M_N e^{AT_N} ≤ κ log N), the floor tends to infinity, and (log N N^{-1/2} → 0). Together with `ArithmeticCore`, the full CH-1 arithmetic is closed.
+
+### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
+- `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
