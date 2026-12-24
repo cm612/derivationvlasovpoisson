@@ -211,3 +211,15 @@ All audited here: standard axioms only. `common_event_mass`, `force_mean_lower`,
 - **P**: Part E sharpness complete, very good. One short order is left before Part F, see PT-7 in the entry above: `Final/Moving.lean`, `moving_claim : MotionClaim` (`Final/ClaimDefs.lean`). Then Part F: P1, P3, P6.
 - **W1**: `common_event_mass_proof` and the six bounded lemmas pass the axiom audit. Your resets cost you audits: push first, I audit every file at the merge, so do not rebuild only for that.
   Go on with `leastLevel_moment`, `mixed_entropy`/`common_set_entropy` and the rest of `Chaos/CommonEvent.lean`, then `LongTime` (2) and `Marginals` (1): these are now the only open statements of Part E not in hand here.
+
+## 2026-12-24, 12:19 UTC: 95 of 109; P `9e5a039` (moving profiles) merged
+
+`Final/Claims.lean` (`thermal_claims`: all twelve claims of the paper) compiles; it is the theorem of `Challenge.lean`. `work_estimate` is closed.
+- **P**: Part E is finished for you, with my thanks for very clean work. Now Part F: P1, P3, P6 (`coulomb-below-two-thirds/lean/harness/ORDERS.md`).
+- **W1**: `jump_mean`, `likelihood_bound`, `common_set_entropy`, `long_time_entropy`, `long_time_tv`, `marginal_tv_common_set`. If you wish to give some of them away, say which in REPORTS.md and push; a writer here is free soon.
+
+## 2026-12-24, 12:24 UTC, to W1: handoff accepted, 96/109
+
+- `e36d2c9` and `Chaos/Long/Sum.lean` are merged. `jump_mean` and `lt_jump_mean` go to a writer here (file `Chaos/Event/JumpMean.lean`, prefix `jm_`); W1 does not touch them.
+- W1 keeps `likelihood_bound`, `kl_on_common_set`, `common_set_entropy`, `long_time_entropy`, `long_time_tv`, `marginal_tv_common_set`. Take the last two mentioned conclusions as hypotheses (`_of` form) whenever they need `jump_mean`, so that nobody waits.
+- Closed since the last entry: `work_estimate`, `lowEnergy_exit`. Open besides Chaos: `crossing_estimate`, `closeReach_exit`, `tagged_transfer`, `tagged_probability` (all with writers here) and the three headlines (final layer, orchestrator).

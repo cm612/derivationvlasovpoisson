@@ -1,4 +1,6 @@
+import ChaosF.Level1.Proofs.MarkerProperties
 import Mathlib
+import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
 import RepulsiveChaos.Step.Exterior.Cover
@@ -24,11 +26,6 @@ universe u v
 
 /-! ## 1.10  F97: time markers, six-label estimate, derivative bounds (L6869-7190) -/
 
-/-- The time marker `w_ik^s(E)` of the paper (L6869-6890): `w = ∫ ψ(ξ) sup_{t ∈ [a,T]} E(t) ω(R⁻¹ |x_ik(t) + R ξ|) dξ`, `ψ` a probability density on `|ξ| ≤ 1/10`, `ω` a smooth cut-off, `= 1` on `[0,3.2]`, `= 0` on `[3.8,∞)`;
-the supremum is inside the `ξ`-integral (no maximising time is differentiated). -/
-noncomputable def markerW (E : ℝ → ℝ) (x : ℝ → Pos) (R : ℝ) (ω : ℝ → ℝ) (ψ : Pos → ℝ) (a T : ℝ) : ℝ :=
-  ∫ ξ, ψ ξ * ⨆ t : Icc a T, E t * ω (R⁻¹ * ‖x t + R • ξ‖)
-
 /-- **1.10a `marker_properties`** (M0): `0 ≤ E ≤ 1`, `ω` `Cω`-Lipschitz with `0 ≤ ω ≤ 1`, `ω = 1` on `[0,3.2]`, `ω = 0` on `[3.8,∞)`, `ψ ≥ 0`, `∫ ψ = 1`, `ψ = 0` off `B(0,1/10)`, `R > 0`.
 (i) if the path meets `B(0,3R)` at a time `t ∈ [a,T]` where `E t = 1` ("the plateau") then `w = 1`;
 (ii) if `‖x t‖ ≥ 3.9 R` whenever `E t ≠ 0` ("avoids `4R`" on the support of `E`, with the `0.1R` jitter) then `w = 0`;
@@ -45,8 +42,8 @@ theorem marker_properties {R Cω : ℝ} (hR : 0 < R) (E : ℝ → ℝ) (hE : ∀
     (((∃ t ∈ Icc a T, E t = 1 ∧ ‖x t‖ ≤ 3 * R) → markerW E x R ω ψ a T = 1) ∧
       ((∀ t ∈ Icc a T, E t ≠ 0 → 3.9 * R ≤ ‖x t‖) → markerW E x R ω ψ a T = 0) ∧
       ∀ δ : ℝ, 0 ≤ δ → (∀ t ∈ Icc a T, E t ≠ 0 → ‖x t - x' t‖ ≤ δ) →
-        |markerW E x R ω ψ a T - markerW E x' R ω ψ a T| ≤ Cω * δ / R) := by
-  sorry
+        |markerW E x R ω ψ a T - markerW E x' R ω ψ a T| ≤ Cω * δ / R) :=
+  ChaosF.Proofs.marker_properties_proof hR E hE ω hω hω1 hω0 hωL ψ hψ0 hψs hψ1 a T x x'
 
 /-- **1.10b `prod_one_sub_diff_le`** (M0, "`|d^a(E_a) - d^a(I)| ≲_L 1/J_t` by the degree bound"): for `w, w' ∈ [0,1]` on a finite set `s`:
 `|∏_{k∈s}(1 - w k) - ∏_{k∈s}(1 - w' k)| ≤ Σ_{k∈s} |w k - w' k|` (so the change of `d_ij = ∏_{k≠i,j}(1-w_ik)(1-w_jk)` is at most the sum of the changes of the `w`, and

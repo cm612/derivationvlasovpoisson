@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Stop.WorkEst.LowEnergyExit
+public import ThermalChaos.Stop.WorkEst.WorkEstimate
 public import ThermalChaos.Stop.WorkEst.LowEnergy
 public import ThermalChaos.Stop.Velocity.RelEnergy
 public import ThermalChaos.Stop.Moments
@@ -48,8 +50,8 @@ theorem work_estimate (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         ∫⁻ t in Icc 0 T, stoppedExpect g s β a ρ M A N t (workDensity g s) ≤
-          ENNReal.ofReal (timeWeight C M A T * (N:ℝ)^2 * (q N)^3) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T * (N:ℝ)^2 * (q N)^3) :=
+  StopProofs.work_estimate_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 /-- A7d (TeX L624-630): deterministic work lower bound on an exit through (iii).  Only attraction can
 cause (iii), then `r_ij ≤ q`; at the last entry of the pair into `r ≤ 2q` the relative energy was
@@ -71,7 +73,7 @@ theorem lowEnergy_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ 
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N (exitEvent g s a ρ M A T N (fun _ Y => LowEnergy g s Y)) ≤
-          ENNReal.ofReal (timeWeight C M A T / N) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T / N) :=
+  StopProofs.lowEnergy_exit_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 end ThermalChaos

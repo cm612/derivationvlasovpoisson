@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Paths.Tagged.Probability
 public import ThermalChaos.Paths.Encounters.Moments
 public import ThermalChaos.Paths.Encounters.MinDistance
 public import ThermalChaos.Paths.Sharp
@@ -81,7 +82,7 @@ theorem tagged_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β 
     ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∀ ρ : Position g → ℝ, Equilibrium g s β Cρ ρ →
       ∀ N : ℕ, 2 ≤ N → ∀ (i : Fin N) (b : ℝ), 0 < b →
         initialLaw g β ρ N {Z | taggedBad g s i T b Z} ≤
-          ENNReal.ofReal (C * ((N:ℝ) * b^2 + (N:ℝ)^(-α))) := by
-  sorry
+          ENNReal.ofReal (C * ((N:ℝ) * b^2 + (N:ℝ)^(-α))) :=
+  PathsProofs.tagged_probability_of g hg s β Cρ a hβ hCρ hrow A hA hloss T hT (tagged_transfer g hg s β Cρ a hβ hCρ hrow A hA hloss T hT)
 
 end ThermalChaos

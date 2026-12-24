@@ -1,4 +1,5 @@
 import Mathlib
+import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
 import RepulsiveChaos.Step.Exterior.Cover
@@ -55,9 +56,6 @@ theorem mean_bias_bound {ε q CΔ CK ℓ : ℝ} (hε : 0 < ε) (hℓ : 0 ≤ ℓ
     (hK : ∀ x, ‖∫ u, ρ (x - u) • Kε u‖ ≤ CK) (x : Pos) :
     ‖(∫ u, ρ (x - u) • (Kε u + Δ u)) - (1 - q) • ∫ u, ρ (x - u) • Kε u‖ ≤ |q| * CK + CΔ * ε ^ 2 * ℓ := by
   sorry
-
-/-- clipping of a vector at radius `s` (`F71`, "projected on `B(0, 2t_*)`"). -/
-noncomputable def clipVec (s : ℝ) (a : Pos) : Pos := if ‖a‖ ≤ s then a else (s / ‖a‖) • a
 
 /-- **1.3c `clipping_bias`** (R4): clipping a random vector `a` at radius `s > 0` (`cl s a = a` if `‖a‖ ≤ s`, else `(s/‖a‖) a`) changes the mean by at most
 `E‖a‖²/s` (Chebyshev: `‖a - cl a‖ = (‖a‖ - s)₊ ≤ ‖a‖²/s`).  Needs `‖a‖² ∈ L¹` (else the right side is the junk value `0`).  **proved** (auditor 2, 12 lines).

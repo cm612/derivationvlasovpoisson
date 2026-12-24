@@ -12,3 +12,7 @@ import ChaosF.Level1.LocalAction
 import ChaosF.Level1.Weights
 import ChaosF.Level1.Markers
 import ChaosF.Level1.Occupation
+import ChaosF.Level1.Defs
+import ChaosF.Setting.General
+import ChaosF.Final.Barrier
+import ChaosF.Final.Further

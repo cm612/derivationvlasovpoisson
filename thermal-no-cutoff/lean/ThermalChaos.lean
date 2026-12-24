@@ -30,3 +30,5 @@ public import ThermalChaos.Final.Divergence
 public import ThermalChaos.Final.Assembly
 public import ThermalChaos.Final.ClaimDefs
 public import ThermalChaos.Final.Sharp
+public import ThermalChaos.Final.Moving
+public import ThermalChaos.Final.Claims
