@@ -150,4 +150,63 @@ theorem reference_pair_dist_upper (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : �
         nlinarith [hpos e.1 hei,hpos e.2 hej,mul_nonneg (sub_nonneg.mpr hL) hD.le]
   exact href
 
+theorem reference_pair_dwell_sharp (δ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hgeom : 0 < Cgeom) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ=δ →
+    ∀ S : Finset (Fin N), SmallStepGeometry s S Cgeom Kgeom → ∀ back : Bool, ∀ e ∈ internalEdges s S,
+      IntegrableOn (fun t => charge N/(edgeRho s back e t)^2) (Icc s.a s.b) volume ∧
+      (∫ t in Icc s.a s.b,charge N/(edgeRho s back e t)^2) ≤ C*edgeImpulse s back e := by
+  obtain ⟨N₀,hgap⟩ := reference_pair_time_gap δ T pad Cdata cdata hδ
+  refine ⟨16,by norm_num,max N₀ 2,?_⟩
+  intro N hN s hs hδs S hS back e he
+  have hN2 : 2 ≤ N := (le_max_right _ _).trans hN
+  have hL := step_logScale_one_le hN2
+  have hNp : (0:ℝ)<N := by exact_mod_cast (lt_of_lt_of_le (by decide : 0<2) hN2)
+  have hq : 0 ≤ charge N := by unfold charge; positivity
+  have hExt := step_extrema_facts T pad Cdata cdata s hs back e (internalEdges_mem s S he).2.2.1.ne
+  have hr : 0 < edgeRadius s back e := (show 0 < coreRadius s.δ N by unfold coreRadius; positivity).trans_le hExt.2.1
+  have hu := hExt.2.2.1
+  have hsCopy := hs
+  obtain ⟨_,_,_,_,_,_,hd,htr,_,ha,hb,_⟩ := hsCopy
+  have hc : ContinuousOn (edgeRho s back e) (Icc s.a s.b) := by
+    unfold edgeRho pairDist
+    have hci (i : Fin N) : ContinuousOn (fun t => (refStep s back t i).1) (Icc s.a s.b) :=
+      continuous_fst.comp_continuousOn (refStep_continuousOn s hd.pad_pos htr.1 ha hb back i)
+    exact (continuousOn_const : ContinuousOn (fun _ : ℝ => coreRadius s.δ N) (Icc s.a s.b)).sup' ((hci e.1).sub (hci e.2)).norm
+  let ρ (t : ℝ) := edgeRho s back e (max s.a (min t s.b))
+  have hmem (t : ℝ) : max s.a (min t s.b) ∈ Icc s.a s.b := ⟨le_max_left _ _,max_le hb.1 (min_le_right _ _)⟩
+  have hρ : Continuous ρ := hc.comp_continuous (continuous_const.max (continuous_id.min continuous_const)) hmem
+  have heq (t : ℝ) (ht : t ∈ Icc s.a s.b) : ρ t=edgeRho s back e t := by simp [ρ,min_eq_left ht.2,max_eq_right ht.1]
+  have hmin (t : ℝ) (ht : t ∈ Icc s.a s.b) : edgeRadius s back e ≤ ρ t := by rw [heq t ht]; exact hExt.1.2 ⟨t,ht,rfl⟩
+  have hg (t : ℝ) (ht : t ∈ Icc s.a s.b) (v : ℝ) (hv : v ∈ Icc s.a s.b) :
+      |t-v| ≤ 2*(ρ t+ρ v)/edgeSpeed s back e := by
+    rw [heq t ht,heq v hv]
+    exact hgap N ((le_max_left _ _).trans hN) s hs hδs back e (internalEdges_mem s S he).2.2.1.ne t ht v hv
+  have hh := dwell_inverse_square s.a s.b (edgeSpeed s back e) 2 (edgeRadius s back e) hu (by norm_num) hr ρ hρ.measurable hmin hg
+  have hBound : (∫⁻ t in Icc s.a s.b,ENNReal.ofReal ((edgeRho s back e t)^(-2:ℝ))) ≤ ENNReal.ofReal (16/(edgeRadius s back e*edgeSpeed s back e)) := by
+    refine le_trans (le_of_eq ?_) (hh.trans_eq (by norm_num))
+    apply lintegral_congr_ae
+    filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Icc (a:=s.a) (b:=s.b))] with t ht
+    rw [heq t ht]
+  have hI : IntegrableOn (fun t => charge N/(edgeRho s back e t)^2) (Icc s.a s.b) :=
+    (continuousOn_const.div (hc.pow 2) (fun t ht => pow_ne_zero _ ((hr.trans_le (hExt.1.2 ⟨t,ht,rfl⟩))).ne')).integrableOn_Icc
+  refine ⟨hI,?_⟩
+  have hnon (t : ℝ) : 0 ≤ charge N/(edgeRho s back e t)^2 := div_nonneg hq (sq_nonneg _)
+  have hB : 0 ≤ 16*edgeImpulse s back e := mul_nonneg (by norm_num) (edgeImpulse_nn s back e)
+  apply (ENNReal.ofReal_le_ofReal_iff hB).1
+  rw [ofReal_integral_eq_lintegral_ofReal hI (Filter.Eventually.of_forall hnon)]
+  have hpoint (t : ℝ) : ENNReal.ofReal (charge N/(edgeRho s back e t)^2) =
+      ENNReal.ofReal (charge N)*ENNReal.ofReal ((edgeRho s back e t)^(-2:ℝ)) := by
+    rw [div_eq_mul_inv,ENNReal.ofReal_mul hq,Real.rpow_neg (show 0 ≤ edgeRho s back e t from (norm_nonneg _).trans (le_max_right _ _)),Real.rpow_ofNat]
+  simp_rw [hpoint]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine (mul_le_mul_right hBound _).trans ?_
+  rw [← ENNReal.ofReal_mul hq]
+  apply ENNReal.ofReal_le_ofReal
+  unfold edgeImpulse
+  have hP : 0 ≤ charge N/(edgeRadius s back e*edgeSpeed s back e) := by positivity
+  calc
+    _ = 16*(charge N/(edgeRadius s back e*edgeSpeed s back e)) := by ring
+    _ ≤ _ := le_rfl
+
+
 end RepulsiveChaos.StepRest
