@@ -289,23 +289,24 @@ theorem pair_trans_integrableOn {n : ℕ} {p : StressParams} (a : StressPaths n)
     StressChord.stressPsi_facts.1.continuous.comp_continuousOn hV
   exact ((hF.mul hψ).mul hP.norm).integrableOn_compact isCompact_Icc
 
-/-- (G8) Radial remainder budget: the sum over pairs of `|c(r) K'|` is bounded by the
-acceleration budget (`stress_chord_bound`, `H = 1`), the transverse budget (`transverse_budget`)
-and the `1/(1+T)` part, which contributes at most `λ k²`. -/
-theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
-      StressData p a → ∀ {Cs : ℝ} (g : ℝ × Phase → ℝ), StressScore p Cs g →
-      (∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
-        |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|) ≤
-      C * Cs * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
+/-- Abstract form of `radial_remainder_budget` (the integration part): the pointwise bound `hpt` of the sum of the
+pair pieces, for ANY family `F t i j` (it may depend on `t` through the alive bumps), and the acceleration bound `hS1bd`,
+give the same conclusion.  Used by `radial_remainder_budget` and by the gated remainder (`gated_remainder`, RS26). -/
+theorem radial_remainder_of_pointwise {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    {Cψ Cc Cs : ℝ} (hCψ1 : 0 ≤ Cψ + 1) (hCc : 0 ≤ Cc) (hCsn : 0 ≤ Cs)
+    (hS1bd : ∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
+      stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖) ≤
+        Cc * (budgetB p a p.T + p.k * budgetE a p.T))
+    (F : ℝ → Fin n → Fin n → ℝ)
+    (hpt : ∀ t ∈ Icc 0 p.T, (∑ i, ∑ j ∈ Finset.Ioi i, |F t i j|) ≤
+        12 * (Cψ + 1) * Cs * p.lam * (∑ i, ∑ j ∈ Finset.Ioi i,
+            stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) +
+          (∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 12 * Cs * p.lam / (1 + p.T)) +
+        24 * Cs * (∑ i, ∑ j ∈ Finset.Ioi i,
+            dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) :
+    (∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i, |F t i j|) ≤
+      (24 + 12 * (Cψ + 1) * Cc) * Cs * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
         p.lam * (budgetB p a p.T + p.k * budgetE a p.T)) := by
-  obtain ⟨-, -, -, -, -, Cψ, hCψ0, hCψ⟩ := StressChord.stressPsi_facts
-  obtain ⟨Cc, hCc, hchord⟩ := stress_chord_bound
-  have hCψ1 : 0 ≤ Cψ + 1 := by linarith
-  refine ⟨24 + 12 * (Cψ + 1) * Cc, ?_, ?_⟩
-  · have := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 12) hCψ1) hCc.le
-    linarith
-  intro n p a _hσ _hB' ha Cs g hg
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hT1 : 0 < 1 + p.T := by linarith
@@ -313,28 +314,10 @@ theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : 
   have hn : (n:ℝ) ≤ p.k := by exact_mod_cast ha.count
   have hn0 : (0:ℝ) ≤ n := Nat.cast_nonneg _
   have hTmem : p.T ∈ Icc 0 p.T := ⟨hT, le_rfl⟩
-  have hCsn : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ⟨le_rfl, hT⟩ 0)
   obtain ⟨hWn, hTn, hBn, hEn⟩ := (StressRest.budgets_continuous_nonneg p a ha).2.2.2.1 p.T hTmem
   have hK1 : 0 ≤ 12 * (Cψ + 1) * Cs * p.lam := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCψ1) hCsn) hlam
   have hK2 : 0 ≤ 12 * Cs * p.lam := mul_nonneg (mul_nonneg (by norm_num) hCsn) hlam
   have hK3 : 0 ≤ 24 * Cs := by linarith
-  -- pointwise bound
-  have hpt : ∀ t ∈ Icc 0 p.T,
-      (∑ i, ∑ j ∈ Finset.Ioi i, |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|) ≤
-        12 * (Cψ + 1) * Cs * p.lam * (∑ i, ∑ j ∈ Finset.Ioi i,
-            stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) +
-          (∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 12 * Cs * p.lam / (1 + p.T)) +
-        24 * Cs * (∑ i, ∑ j ∈ Finset.Ioi i,
-            dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖) := by
-    intro t ht
-    calc (∑ i, ∑ j ∈ Finset.Ioi i, |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|)
-        ≤ ∑ i, ∑ j ∈ Finset.Ioi i, (12 * (Cψ + 1) * Cs * p.lam * (stressMu (relR a t i j) *
-              (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + 12 * Cs * p.lam / (1 + p.T) +
-              24 * Cs * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) :=
-          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j hj => by
-            rw [← Real.norm_eq_abs]
-            exact radial_pair_pointwise ha.valid a ha hg hCψ ht (Finset.mem_Ioi.1 hj).ne
-      _ = _ := by simp only [Finset.sum_add_distrib, Finset.mul_sum]
   -- integrability of the three pieces
   have hS1 : IntegrableOn (fun t => ∑ i, ∑ j ∈ Finset.Ioi i,
       stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) (Icc 0 p.T) :=
@@ -358,7 +341,7 @@ theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : 
         dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) (Icc 0 p.T) :=
     hI12.add (Integrable.const_mul hS3 (24 * Cs))
   have hmono : (∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
-        |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|) ≤
+        |F t i j|) ≤
       ∫ t in Icc 0 p.T, (12 * (Cψ + 1) * Cs * p.lam * (∑ i, ∑ j ∈ Finset.Ioi i,
             stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) +
           (∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 12 * Cs * p.lam / (1 + p.T)) +
@@ -374,14 +357,6 @@ theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : 
   have hvolT : volume.real (Icc (0:ℝ) p.T) = p.T := by simp [Real.volume_real_Icc_of_le hT]
   rw [smul_eq_mul, hvolT] at hmono
   -- the acceleration term, from `stress_chord_bound` with `H = 1`
-  have hS1bd : ∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
-      stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖) ≤
-        Cc * (budgetB p a p.T + p.k * budgetE a p.T) := by
-    have hcv : FrameTests.Valid (⟨∅, fun _ _ => (0:ℝ)⟩ : FrameTests 0) := fun b hb => by simp at hb
-    have h := (hchord (d := 0) p a ha ⟨fun x => x.elim0, by intro x; exact x.elim0⟩ 1 p.T
-      (pressure_speed_one p ha.valid) hTmem _ hcv).1
-    simp only [one_mul, div_one, scaledR, scaledAccel, one_pow, inv_one, one_smul] at h
-    exact h
   have hS3bd := transverse_budget p a ha
   -- the `1/(1+T)` part
   have hQ : p.T * (12 * Cs * p.lam / (1 + p.T)) ≤ 12 * Cs * p.lam := by
@@ -414,9 +389,49 @@ theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : 
   have p1 : 0 ≤ Cs * p.lam * (budgetB p a p.T + p.k * budgetE a p.T) :=
     mul_nonneg (mul_nonneg hCsn hlam) (add_nonneg hBn (mul_nonneg hkn hEn))
   have p2 : 0 ≤ (12 + 12 * (Cψ + 1) * Cc) * (Cs * p.lam * (p.k:ℝ) ^ 2) :=
-    mul_nonneg (by nlinarith [mul_nonneg hCψ1 hCc.le]) (mul_nonneg (mul_nonneg hCsn hlam) (sq_nonneg _))
+    mul_nonneg (by nlinarith [mul_nonneg hCψ1 hCc]) (mul_nonneg (mul_nonneg hCsn hlam) (sq_nonneg _))
   have p3 : 0 ≤ (12 * (Cψ + 1) * Cc) * (Cs * (budgetT p a p.T + budgetW p a p.T)) :=
-    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCψ1) hCc.le) (mul_nonneg hCsn (add_nonneg hTn hWn))
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCψ1) hCc) (mul_nonneg hCsn (add_nonneg hTn hWn))
   nlinarith [hmono, h1, h3, hTc2, p1, p2, p3]
+
+
+/-- (G8) Radial remainder budget: the sum over pairs of `|c(r) K'|` is bounded by the
+acceleration budget (`stress_chord_bound`, `H = 1`), the transverse budget (`transverse_budget`)
+and the `1/(1+T)` part, which contributes at most `λ k²`. -/
+theorem radial_remainder_budget (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
+      StressData p a → ∀ {Cs : ℝ} (g : ℝ × Phase → ℝ), StressScore p Cs g →
+      (∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
+        |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|) ≤
+      C * Cs * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
+        p.lam * (budgetB p a p.T + p.k * budgetE a p.T)) := by
+  obtain ⟨-, -, -, -, -, Cψ, hCψ0, hCψ⟩ := StressChord.stressPsi_facts
+  obtain ⟨Cc, hCc, hchord⟩ := stress_chord_bound
+  have hCψ1 : 0 ≤ Cψ + 1 := by linarith
+  refine ⟨24 + 12 * (Cψ + 1) * Cc, ?_, ?_⟩
+  · have := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 12) hCψ1) hCc.le
+    linarith
+  intro n p a _hσ _hB' ha Cs g hg
+  have hT : 0 ≤ p.T := ha.valid.2.2.1
+  have hCsn : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ⟨le_rfl, hT⟩ 0)
+  have hTmem : p.T ∈ Icc 0 p.T := ⟨hT, le_rfl⟩
+  have hS1bd : ∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
+      stressMu (relR a t i j) * (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖) ≤
+        Cc * (budgetB p a p.T + p.k * budgetE a p.T) := by
+    have hcv : FrameTests.Valid (⟨∅, fun _ _ => (0:ℝ)⟩ : FrameTests 0) := fun b hb => by simp at hb
+    have h := (hchord (d := 0) p a ha ⟨fun x => x.elim0, by intro x; exact x.elim0⟩ 1 p.T
+      (pressure_speed_one p ha.valid) hTmem _ hcv).1
+    simp only [one_mul, div_one, scaledR, scaledAccel, one_pow, inv_one, one_smul] at h
+    exact h
+  refine radial_remainder_of_pointwise p a ha hCψ1 hCc.le hCsn hS1bd (fun t i j => correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j) ?_
+  intro t ht
+  calc (∑ i, ∑ j ∈ Finset.Ioi i, |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|)
+      ≤ ∑ i, ∑ j ∈ Finset.Ioi i, (12 * (Cψ + 1) * Cs * p.lam * (stressMu (relR a t i j) *
+            (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + 12 * Cs * p.lam / (1 + p.T) +
+            24 * Cs * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j hj => by
+          rw [← Real.norm_eq_abs]
+          exact radial_pair_pointwise ha.valid a ha hg hCψ ht (Finset.mem_Ioi.1 hj).ne
+    _ = _ := by simp only [Finset.sum_add_distrib, Finset.mul_sum]
 
 end RepulsiveChaos
