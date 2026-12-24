@@ -460,3 +460,6 @@ Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; a
 
 ### W1 — F guards helper GuardIntegrals
 `Section6/Proofs/GuardIntegrals.lean`: integrability and integrated beta/Lrow domination by coarse B and C. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
+
+### W1 — F guards helper GuardKernel
+`Section6/Proofs/GuardKernel.lean`: truncation Lipschitz estimate along the segment and single-particle offset drift. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
