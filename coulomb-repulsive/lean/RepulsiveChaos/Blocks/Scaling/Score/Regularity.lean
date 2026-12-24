@@ -90,6 +90,47 @@ theorem velDerivs_contDiff {g : ℝ × Phase → ℝ} (hg : ContDiff ℝ 3 g) :
   obtain ⟨h1, h2⟩ := StressRest.velDerivs_contDiff hg
   exact ⟨h1.of_le (by norm_num), h2⟩
 
+/-- (SC5) Where `χ = 1`, the cut-off disappears from all the derivatives used by `StressScore`. -/
+theorem gcut_eq_g0_on_slab (c W t₀ : ℝ) (f : ℝ → Phase → ℝ) {χ : ℝ → ℝ} {lo hi : ℝ}
+    (hχ1 : ∀ u ∈ Ioo lo hi, χ u = 1) (t : ℝ) (ht : t ∈ Ioo lo hi) (z : Phase) :
+    velGrad (gcut c W t₀ f χ) t z = velGrad (g0 c W t₀ f) t z ∧
+    velHess (gcut c W t₀ f χ) t z = velHess (g0 c W t₀ f) t z ∧
+    fderiv ℝ (fun v => velHess (gcut c W t₀ f χ) t (z.1, v)) z.2 =
+      fderiv ℝ (fun v => velHess (g0 c W t₀ f) t (z.1, v)) z.2 ∧
+    fderiv ℝ (fun x => velGrad (gcut c W t₀ f χ) t (x, z.2)) z.1 =
+      fderiv ℝ (fun x => velGrad (g0 c W t₀ f) t (x, z.2)) z.1 ∧
+    fderiv ℝ (fun y : ℝ × Phase => velHess (gcut c W t₀ f χ) y.1 y.2) (t, z) =
+      fderiv ℝ (fun y : ℝ × Phase => velHess (g0 c W t₀ f) y.1 y.2) (t, z) := by
+  have hslice : ∀ u, χ u = 1 → ∀ w : Phase, gcut c W t₀ f χ (u, w) = g0 c W t₀ f (u, w) := by
+    intro u hu w
+    simp [gcut, hu]
+  have hvG : ∀ u, χ u = 1 → ∀ z : Phase,
+      velGrad (gcut c W t₀ f χ) u z = velGrad (g0 c W t₀ f) u z := by
+    intro u hu z
+    unfold velGrad
+    congr 1
+    funext v
+    exact hslice u hu _
+  have hvH : ∀ u, χ u = 1 → ∀ z : Phase,
+      velHess (gcut c W t₀ f χ) u z = velHess (g0 c W t₀ f) u z := by
+    intro u hu z
+    unfold velHess
+    congr 1
+    funext v
+    exact hvG u hu _
+  have ht1 : χ t = 1 := hχ1 t ht
+  refine ⟨hvG t ht1 z, hvH t ht1 z, ?_, ?_, ?_⟩
+  · congr 1
+    funext v
+    exact hvH t ht1 _
+  · congr 1
+    funext x
+    exact hvG t ht1 _
+  · apply Filter.EventuallyEq.fderiv_eq
+    have hopen : IsOpen {y : ℝ × Phase | y.1 ∈ Ioo lo hi} := isOpen_Ioo.preimage continuous_fst
+    filter_upwards [hopen.mem_nhds (show (t, z) ∈ {y : ℝ × Phase | y.1 ∈ Ioo lo hi} from ht)] with y hy
+    exact hvH y.1 (hχ1 y.1 hy) y.2
+
 /-- (SC1) Smooth cut-off: `χ = 1` on `[a-ε/2, b+ε/2]`, `χ = 0` outside `[a-ε, b+ε]`. -/
 theorem timeCutoff_exists (a b ε : ℝ) (hε : 0 < ε) (hab : a ≤ b) :
     ∃ χ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ ∧ (∀ u ∈ Icc (a - ε/2) (b + ε/2), χ u = 1) ∧
