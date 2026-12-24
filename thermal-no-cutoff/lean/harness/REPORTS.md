@@ -516,3 +516,6 @@ Next initial_failure, PT-2, PT-5 per orders.
 ### W1 — 2026-12-24 11:29 UTC — CH-1 arithmetic core
 - `Chaos/Prelude/ArithmeticCore.lean`: `ce_arith_uniform_impossible` and the corrected exact `ce_arith` (terminal-level power bound and uniform level sum) both checked with Lean 4.37.0, `autoImplicit=false`, `relaxedAutoImplicit=false`; `#print axioms` gives only propext, Classical.choice, Quot.sound for each. Correction is the one approved in ORDERS 10:54; no frozen statements changed.
 - The cloud workspace reset again at 10:59; pinned toolchain and all 9211 Mathlib cache files are restored. Remaining CH-1 and CH-2 proof files are in progress, not committed until checked. 
+
+### W1 — 2026-12-24 11:35 UTC — CH-1 least-level layer cake
+- `Chaos/Prelude/LeastLevel.lean`: `measurable_least_positive_level`, `least_positive_level_layer_cake`, kernel-checked in pinned Lean with standard axioms only. This pure Mathlib layer-cake argument covers the zero value when no positive level exists; no monotonicity is needed for the inequality over the top event. The exact `ce_structure` / `ce_layer_cake` wrapper is being compiled separately to avoid waiting on the rest of the stopping-time library.

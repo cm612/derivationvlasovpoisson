@@ -4,15 +4,15 @@ public import ChaosF.Setting.Law
 
 /-! # Part F: the headline statements (all `sorry`: the proofs are the Part F programme)
 
-* `main_result`: Theorem `I:result` (L124-140), all three claims, `N >= 2`, constants `c, C` chosen after
+* `main_result`: Theorem `I:result` (L124-139), all three claims, `N >= 2`, constants `c, C` chosen after
   `beta, zeta, T, pad, C_0, c_0` and before `f, N, m` (the quantifier order of the paper: "depend only on");
-* `main_chaos`: the chaos corollary (L142-143): `m = o(N^0.899685)` implies `TV(F_N^{(m)}(t), f_t^{⊗m}) -> 0` uniformly on `[0,T]`
+* `main_chaos`: the chaos corollary (L141-152): `m = o(N^0.899685)` implies `TV(F_N^{(m)}(t), f_t^{⊗m}) -> 0` uniformly on `[0,T]`
   (`0.899685 = 1 - 100315 eta`);
-* `main_trajectories`: the first display of L162-175, proved in L11335-11352 (`paths:results`);
-* `main_thermal`: Corollary `I:thermal` (L11717-), which contains Remark `rem:tail`: the conclusions of `main_result` and
+* `main_trajectories`: the display of L174-191, proved in L11335-11352 (`paths:results`);
+* `main_thermal`: Corollary `I:thermal` (L11717), which contains Remark `rem:tail`: the conclusions of `main_result` and
   `main_trajectories` under the bounded `A^b = -grad_v log f - gamma v`.
 
-Not stated (objects outside the setting): the flux `J_N` and `int ||J_N|| <= C N^{-1/3}` (L176-190), `corework:bound`, the weak
+Not stated (objects outside the setting): the flux `J_N` and `int ||J_N|| <= C N^{-1/3}` (L183-191), `corework:bound`, the weak
 and CLT corollaries (`weak:result`, `weak:clt`), the smooth-core remark (L208-231), the obstruction theorem (Section 13).
 -/
 
@@ -47,7 +47,7 @@ theorem main_chaos (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRa
       tvDist (marginal (particleLaw (N := N) ζ β f t) (m N) (hm N hN)) (productLaw f t (m N)) / 2 ≤ ε := by
   sorry
 
-/-- Trajectories and close encounters (`paths:results`, L162-175): same quantifiers as `main_result`. -/
+/-- Trajectories and close encounters (`paths:results`, L174-191): same quantifiers as `main_result`. -/
 theorem main_trajectories (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧

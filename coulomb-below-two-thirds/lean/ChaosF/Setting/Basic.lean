@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 /-! # Part F: the setting `eq:core`, `eq:newton`, `eq:vp`, `eq:data` (gates F-S1, F-S2)
 
-Source: `Coulomb-739.tex` L68-124.  The types, the Coulomb kernel, the particle field, the self-field `E = K * rho`, the
+Source: `Coulomb-739.tex` L68-124 (core, Newton, VP, data) and L391-408 (the flow).  The types, the Coulomb kernel, the particle field, the self-field `E = K * rho`, the
 logarithmic score, the padded window, the product laws and the marginals are those of Part A / Part D (imported, not
 copied).  New here: the exponents `beta`, `eta`, the transition `zeta`, the profile `g`, the core force `K_eps`
 (not Lipschitz at `0`: `g(r) ~ r^(1-sigma_*)`), and the class of data (smoothness `C^infty` as in the paper;
@@ -111,7 +111,7 @@ structure ChaosData (T pad C c : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   field_score_derivatives : ∀ t ∈ paddedWindow T pad, ∀ (z : Phase) (j : ℕ), j ≤ 3 →
     ‖iteratedFDeriv ℝ j (E f t) z.1‖ + ‖iteratedFDeriv ℝ j (score f t) z‖ ≤ C
 
-/-- Corollary `I:thermal` (L694-): the bounded score `-grad_v log f` is replaced by the bounded `A^b = -grad_v log f - gamma v`
+/-- Corollary `I:thermal` (L11717): the bounded score `-grad_v log f` is replaced by the bounded `A^b = -grad_v log f - gamma v`
 (all the other conditions of `eq:data`, including the bound on `E`, are kept). -/
 structure ThermalData (γ T pad C c : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   T_pos : 0 < T

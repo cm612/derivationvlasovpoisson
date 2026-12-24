@@ -13,17 +13,6 @@ namespace ThermalChaos.StopProofs
 open ThermalChaos MeasureTheory Set
 open scoped ENNReal
 
-theorem liveFlow_zero {N : ℕ} (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Z : Config g N)
-    (hs : survives g s 0 Z) : liveFlow g s 0 Z = Z := by
-  obtain ⟨_, S, hS, γ, hγ⟩ := hs
-  have h0 : liveLift g s 0 Z = FlowProofs.liftConfig g Z := by
-    rw [FlowProofs.liveLift_eq_liftFlow, FlowProofs.fb_liftFlow_eq g hg s (FlowProofs.liftConfig g Z) S γ hγ 0
-      ⟨le_rfl, hγ.1.le⟩ ⟨le_rfl, S, hS, γ, hγ⟩, hγ.2.1]
-    rfl
-  change FlowProofs.projectConfig g (liveLift g s 0 Z) = Z
-  rw [h0]
-  exact FlowProofs.fd_project_lift g Z
-
 /-- Two distinct pairs `(x,y)`, `(k,l)` of the speed sum: each summand bounds the speed of its own pair. -/
 theorem twoPairSpeed_ge_pair {N : ℕ} (g : Geometry) (Y : Config g N) (i j k l : Fin N)
     (hij : i < j) (hkl : k < l) (hne : i ≠ k ∨ j ≠ l)

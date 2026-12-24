@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Stop.LossEst.Assembly
+public import ThermalChaos.Stop.LossEst.RExit
 public import ThermalChaos.Stop.Shared.RFlow
 public import ThermalChaos.Stop.SmoothEnergy
 public import ThermalChaos.Stop.Defs
@@ -33,8 +35,8 @@ theorem R_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : ℝ)
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N (exitEvent g s a ρ M A T N
             (fun _ Y => 100 ≤ Rval g a (configPos Y))) ≤
-          ENNReal.ofReal (timeWeight C M A T / N) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T / N) :=
+  StopProofs.R_exit_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 /-- A3a, initial failure (TeX L524-526): `P(¬InitGood) ≤ C e^{-cM} + C/N`, `c` independent of `T`.
 Proof route: `split_decomposition` (`|B - L - D - J| ≤ C`, `J(0) = 0` once all distances exceed `q`),
@@ -59,8 +61,8 @@ after `InitGood`; failure of the flow before `T` forces (iv));  finite union (su
 `N⁴q⁵ = N²q³ = 1/N`; constants enlarged so that one `C` and one `N₀` serve all terms. -/
 theorem loss_explicit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : ℝ)
     (hβ : 0 < β) (hCρ : 0 < Cρ) (hrow : RowEstimate g β Cρ a) :
-    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ A : ℝ, A₀ ≤ A → LongLossEstimate g s β Cρ a A := by
-  sorry
+    ∃ A₀ : ℝ, 0 ≤ A₀ ∧ ∀ A : ℝ, A₀ ≤ A → LongLossEstimate g s β Cρ a A :=
+  StopProofs.loss_explicit_proof g hg s β Cρ a hβ hCρ hrow (R_exit g hg s β Cρ a hβ hCρ hrow) (initial_failure g hg β Cρ a hβ hCρ hrow)
 
 /-- A3c, `eq:loss` in the paper's form is the explicit-time form with `C_T := C(1+T) + C e^{AT}`:
 `(1+T) e^{C M e^{AT}} ≤ e^{C_T M}`.  Purely arithmetic. -/
