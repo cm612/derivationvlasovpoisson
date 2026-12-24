@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.GroupVisitFinal
 public import ChaosF.Section3.Proofs.VisitCounts
 public import ChaosF.Section3.Proofs.VisitTwo
 public import ChaosF.Section3.Proofs.ForestRate
@@ -50,8 +51,8 @@ theorem group_visit_mean (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c�
           (N : ℝ≥0∞) ^ (n + 1) * μ (tree ∩ {y | τ.Hit₂ φ t₀ K D' τ' (y i₁) (y i₂)}) ≤ ENNReal.ofReal (C * N * τ.mean₂ D' τ' * (N : ℝ) ^ (-c * n))) ∧
         ∀ (v : Pos) (R : ℝ), 0 < R →
           (N : ℝ≥0∞) ^ (n + 1) * μ (tree ∩ {y | ‖(y i₁).2 - v‖ ≤ R ∧ ∃ u, τ.Hit φ t₀ K u (y i₂)}) ≤
-            ENNReal.ofReal (C * N * (τ.len * τ.B ^ 2 * τ.U * R ^ 3) * (N : ℝ) ^ (-c * n)) := by
-  sorry
+            ENNReal.ofReal (C * N * (τ.len * τ.B ^ 2 * τ.U * R ^ 3) * (N : ℝ) ^ (-c * n)) :=
+  ChaosF.Proofs.group_visit_mean_proof T pad Cf cf K c₁ hK hc₁ m m₀
 
 /-- **Lists of test paths** (`pc:list`, L1580-1613), simultaneously for all lists (which may depend on the marks). -/
 theorem list_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
