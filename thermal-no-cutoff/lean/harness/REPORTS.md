@@ -362,3 +362,23 @@ Next assemble marked_pair using uniform ball bound and RowEstimate.
 Cloud workspace was reset after GE4, but all prior proof files are on main. Reinstalled pinned Lean and Mathlib cache, rebuilding needed Part A/E dependencies.
 Stop/Smooth/VariationReal.lean proves exact lev_real (right-derivative FTC, measurable threshold restriction and ENNReal lintegral). #print axioms: propext, Classical.choice, Quot.sound only.
 Remaining ST-3 files drafted locally and being compiled: smooth bounded gradient and derivative, flow exit, Gaussian linearization of squared row sum via Hoeffding and independent products, including marked bounded bias. No unchecked source pushed. Then CH-1 per orders.
+### P — ST-0 complete, 2026-12-24 10:42 UTC
+`Stop/Shared/{MarkPair,MarkPairBound,MarkedPairAssembly,ExitMarkov}.lean`
+build (6954 jobs), all 15 new declarations checked with only
+propext, Classical.choice, Quot.sound. Exact `marked_pair` retains
+the full exponent interval [0,3/2] (indeed the ball estimate covers
+every p<3). No Hölder loss: condition on one free endpoint, or both
+if both are free, using `markLawOn_update`. The enlarged marked set
+has cardinal k+1 or k+2; permute to prefix and apply RowEstimate (1)
+at λ=σβ. The final one-coordinate integral is exactly bounded by
+C q³ using the local-ball estimate, not a weaker power.
+`exit_markov_of` is the audited blueprint proof with only
+`Measurable (stopTime ...)` as an explicit library input;
+all other dependencies use actual closed Flow proofs. Thus ST-1,
+ST-3 and ST-4 can import the shared lemmas without waiting for
+ST-2; once stopTime_facts is closed, discharge its measurability
+clause. Next ST-2 per A.
+
+## W1, 2026-12-24 10:44 UTC: ST-3 two frozen statements and Gaussianized row estimate proved
+Stop/Smooth/Derivative.lean proves L_derivative_proof (exact frozen statement), smoothRowPotential_gradient, periodic lifting and continuous gradient. Stop/Smooth/Variation.lean proves L_exit_variation_proof (exact frozen statement) using lev_real, without assuming stopTime_facts: live trajectory up to attained exit is enough. Chief may import these files and insert exact wrappers.
+Gaussian.lean proves gauss_mgf_vel and single-velocity mgf by completing the square and finite product. RowMGF.lean proves generic row_vector_square_mgf using Mathlib scalar Hoeffding and Gaussian linearization/Tonelli, avoiding tail-layer-cake and coordinate decomposition. All six named theorems verified with pinned Lean; #print axioms only propext, Classical.choice, Quot.sound. Remaining L_gradient_moments assembly under marked/independent position laws being checked.
