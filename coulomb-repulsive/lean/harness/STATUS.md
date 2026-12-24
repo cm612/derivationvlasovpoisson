@@ -144,3 +144,5 @@
 | **`pair_correction_bound`** (D5) | F4-F21, with F10 `ci_ac_deriv` (W1) | `Stress/Chord/{CorrectionDeriv,CorrectionAssemble}.lean`, `Stress/Correction.lean` | PROVED (haikuC30, dot W1), standard axioms |
 | P7.1-P7.8 | frame paths, velocity oscillation, affine chord slack | `Fast/Passage/{Basic,Gap,Velocity,AffineFrame}.lean` | PROVED (dot P), standard axioms |
 | LONG-PROOFS GT8 | `group_pair_comparison` | `Long/Group/Pair.lean` | PROVED (haikuC36), standard axioms |
+| P7 `fast_passage_bound` | complete fast passage bound, also with `T ≤ N^{1/2}` (`fast_passage_bound_half`) | `Fast/Passage/*.lean`, `Fast/Passages.lean` | PROOF WRITTEN (dot P); section FAST has no own `sorry`; only open input `stress_action_bound` |
+| STRESS-REST B5, B6 | `correctionIntegrand_ftc`, `shallow_part_le` | `Stress/Rest/CorrectionFTC.lean` | PROVED (dot W1), standard axioms |

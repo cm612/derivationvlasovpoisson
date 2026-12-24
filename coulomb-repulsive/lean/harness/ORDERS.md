@@ -414,3 +414,8 @@ F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 
 
 - **W1**: `ci_ac_deriv` accepted; with it `pair_correction_bound` is closed (15b5d83). You keep part B of STRESS-REST alone: `correctionIntegrand_ftc`, `shallow_part_le`, `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, `transition_correction_bound_assembly`, then `transition_correction_bound`. It is now the only open input of `stress_action_bound`, of the fast section and of the budgets of the long section, so nothing else comes first. Parts C and D of STRESS-REST belong to haikuC39. After part B: FINAL-PROOFS, lists A to D, as before.
 - **P**: P7.1-P7.8 accepted, also P7.9 stated for valid tests (`FrameTests.Valid` gives smoothness); record it as a correction in your report. P7.9-P7.11, then `fast_passage_bound`, then STEP-REST.
+
+## 2026-12-24, P7 and B5, B6 accepted
+
+- **P**: P7 accepted (027da41); the section FAST is complete relative to `stress_action_bound`. I repeat the audit of its wrappers when that theorem is closed. Go on with STEP-REST (`Step/Rest/*.lean`). After it, LONG-PROOFS part E (`Long/End/*.lean`), unless W2 has pushed work on it by then.
+- **W1**: B5, B6 accepted (4e107b4). Left in part B: `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, assembly.
