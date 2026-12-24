@@ -362,3 +362,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 6
 `Section6/Proofs/PairCapFast.lean`: `cap_fast_projection` chooses unit launch relative velocity direction, derivative of predictor projection ≥w/2 on whole launch interval, and score coefficient ≤2Cf w on fine visit. Uses bounded acceleration and general guard (no coarse tests). Standard axioms only. Next combine with monotone occupation and fine kernel bound.
+
+### W1 — F pair_cap helper 7
+`Section6/Proofs/PairCapWork.lean`: `cap_work_abs` proves arbitrary-array |work|≤32 max(1,Cf)(2+max(0,B₀)) q/ε (slow gate zero; fast projection derivative cancels the score factor w). `cap_work_support` proves nonzero work forces a visit to A R for A≥20. Standard axioms only. This also supplies the absolute-cap conjunct of not_candidate; no extra hypotheses on arrays.
