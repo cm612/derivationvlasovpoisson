@@ -948,3 +948,5 @@ W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 a
 W1: coarse_disp_event: exact frozen signed displacement expression uniformly for all labels, both laws, and all ordered endpoints, outside e^-ap. Kernel checked; only standard axioms.
 
 W1: coarse_positive_assembly: all exact Coarse fields except disp, canonical inclusion at m0=2000, uniform constants and e^-ap probability. Kernel checked; only standard axioms.
+
+W1: COMPLETED S6.coarse_tests. Import ChaosF.Section6.Proofs.CoarseTests in Section6/PredNodes.lean and replace sorry with exact `ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA`. Statement copied verbatim, checked pinned Lean, #print axioms yields [propext, Classical.choice, Quot.sound] ONLY. No dependency on a preceding sorry or changed hypothesis. Pair/triple/quad, absolute rows, forest and speed tests, signed displacement all assembled, m₀=2000. Next initial_sum requires matching_sum (W2 restore_step/product still open), will prove with an explicit theorem input pending their closure. Kernel checked; only standard axioms.
