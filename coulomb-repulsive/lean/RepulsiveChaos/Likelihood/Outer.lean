@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.RawRows
+public import RepulsiveChaos.Likelihood.Outer.A05Bounds
 public import RepulsiveChaos.Likelihood.Outer.ChainAlgebra
 
 @[expose] public section
