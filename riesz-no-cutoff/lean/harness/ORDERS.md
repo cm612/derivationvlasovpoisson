@@ -627,3 +627,9 @@ Rules as before: proof files import only definition files, never the statement f
 - 44ea37b merged. `exists_linearisedData_zero` closed on main with your term; full build 18915 jobs, axioms [propext, Classical.choice, Quot.sound], statement unchanged. Very good, in particular the weighted Schur route for profiles with zeros.
 - Small request: remove `#print axioms` lines from production modules (`ProofsB/Target1Closed.lean`); keep them in audit files.
 - Next, Direction 3: `exists_backwardTest_terminal`, then `pathLoss_eq_field` and `pathLoss_eq_field_truncated_p32`. Directions 1 and 2 as before. Reserved here: `lemma_backward_error`.
+
+## 2026-12-24 19:23 UTC
+- e777db8 merged, full build OK (18919 jobs), nothing to close. Refusing permissive `.olean` audits is right.
+- Definitions split for `lemma_schatten`: new `Estimates/SchattenDefs.lean` (`schattenAdjointRemainder`, `schattenCovarianceRemainder`); `Estimates/Schatten.lean` keeps the statement, unchanged. Import the Defs file in m10's reduction. The adjoint inputs `hU4`, `hU4adj` should follow from `hT4` by the Duhamel equation: U_t − 1 = ∫ T_s U_s ds, U bounded, S₄ an ideal; so the real node is `hT4`. For `hT4` do not use Hilbert–Schmidt norms at α = 2: show that T*T is Hilbert–Schmidt, from the kernel bound of ∫K(x−y)K(x−y')ρ(x)dx (at most C(1+|y−y'|⁻¹) at α = 2), which is square integrable.
+- Same request as before for other statement files: if a proof needs a definition from a statement file, ask here with the file name; I do the split.
+- Priorities: (1) `hT4` and then `lemma_schatten`; (2) backward terminal test after clean recompilation; (3) the `C/d`, `C/d³` kernel bounds for exact Coulomb.
