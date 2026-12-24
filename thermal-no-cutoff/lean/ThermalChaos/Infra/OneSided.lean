@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.OneSided.Expectation
 public import ThermalChaos.Infra.OneSidedDefs
 public import ThermalChaos.Infra.OneSided.Martingale
 public import ThermalChaos.Infra.Green
@@ -49,8 +50,8 @@ theorem remainder_expectation {α : Type u} [MeasurableSpace α] (ν : Measure �
     (∀ X : Fin n → α, 0 ≤ remainder ν h N lam X ∧
       remainder ν h N lam X ≤ 8*(n:ℝ)*|lam| *b) ∧
     Integrable (remainder ν h N lam (n := n)) (Measure.pi fun _ : Fin n => ν) ∧
-    (∫ X, remainder ν h N lam X ∂(Measure.pi fun _ : Fin n => ν)) ≤ 32*lam^2*v := by
-  sorry
+    (∫ X, remainder ν h N lam X ∂(Measure.pi fun _ : Fin n => ν)) ≤ 32*lam^2*v :=
+  OneSidedProofs.remainder_expectation_proof ν h b v hh N n hN hn lam
 
 /-- P3: one-sided self-bounding proxy from convexity and the row mean b. -/
 theorem remainder_proxy :
