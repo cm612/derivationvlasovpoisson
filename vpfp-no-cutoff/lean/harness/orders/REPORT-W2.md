@@ -1,5 +1,12 @@
 # dot W2 report
 
+## 2026-12-24 — `0f0c9227`, `e8f7c939`, `dbff4c85` — X4 smooth Hessian approximation
+
+- **PROVED**, `MollifierHessian.lean`: fixed-kernel Hessian formula, localized error comparison, and affine change of scale. `fixed_convolution_hessian_bound` uses a local 600,000-heartbeat allowance.
+- **PROVED**, `MollifierQuadratic.lean`: a centered kernel preserves the Hessian of an affine quadratic, with only an additive constant in the mollified function.
+- **PROVED**, `SmoothApprox.lean`: `smooth_hessian_approx`, exactly the frozen statement. Each test is convex, smooth, 1-Lipschitz, and has a globally bounded Hessian. The quadratic remainder on the fixed unit ball gives convergence after cancelling the two powers of the smoothing scale. All three audited results use only `[propext, Classical.choice, Quot.sound]`.
+- Next: `determinant_integrability` by the density comparison, trace–determinant inequality, and Fatou.
+
 ## 2026-12-24 — `b052fcb4` — X4 mollification infrastructure
 
 - **PROVED**, `Mollifier.lean`: the normalized compactly supported smooth unit kernel and its rescaled averages, including `mollify_convexLip` and `mollify_smooth`. The two theorems audit to `[propext, Classical.choice, Quot.sound]`.
