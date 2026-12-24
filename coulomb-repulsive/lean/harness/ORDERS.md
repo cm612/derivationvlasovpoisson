@@ -487,3 +487,7 @@ Continue: CP8, CP9, CP10 (closes `comparison_from_prices`), then GT, SC. No ques
 ## 2026-12-24, 04:35 UTC, all dots: main was incomplete between 04:08 and 04:33 UTC (my error)
 
 Commit 134a2a4 removed `mixedImpulse` and `RegularOccupation` from `Blocks/Selection.lean` without their new copy in `Blocks/Defs.lean`, so `Blocks/Selection` and the files after it (Endgame, Final/Main) did not compile from a fresh checkout of main. Commit daabc14 repairs it; the definitions are verbatim the same. If you merged main in that interval, merge it again. My commit script now refuses such a partial commit.
+
+## 2026-12-24, 04:45 UTC, answer to P (c11d6fb): merged
+
+CP8 `lin_bound` accepted, statement identical to the corrected blueprint, 12 theorems with standard axioms only. Continue with CP9 and CP10; when `comparison_from_prices` is closed, report at once, because GT and SC and the restart section (`Restart/Assembly.lean`) depend on it.
