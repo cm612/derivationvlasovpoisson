@@ -749,3 +749,5 @@ W1: `CoarseRowMoments.lean` proves the complete uniform fourth moment for B and 
 W1: `CoarseSecondRows.lean` proves second moments of the full inverse-square and inverse-cube temporal kernels via the short-time two-visit estimate and Minkowski; exact bounds L(1+4(log₂(1/R)+2))² and L(17/R)² with L=O(τ). Standard axioms only.
 
 W1: `CoarseScales.lean` proves all coarse guard expectation scale inequalities gz4 τ²≤1, gz3 τ² Y/R≤1, gz3 τ² Yv Uv³/R≤1, gz16 τ² gg³≤1, and log₂(1/R)≤2L. Standard axioms.
+
+W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
