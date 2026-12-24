@@ -408,3 +408,6 @@ as ordered (E_periodic_lipschitz first).
 `Stop/Shared/Arithmetic.lean` imports only Stop definitions,
 copies the auditor's seven checked TW/Chernoff proofs.
 Build (6508 jobs), all print only standard axioms.
+
+## W1, 2026-12-24 10:47 UTC: ST-3 all three frozen statements completed
+Rows.lean proves row_marked_exponential even with up to two arbitrary marked positions, conditioning via piFinSuccAbove and treating marked summands as bounded bias. Moments.lean proves lg_row, lg_marked, and the exact frozen L_gradient_moments_proof. Uniform vector square-exponential estimate uses Gaussian linearization, scalar Hoeffding and finite product Fubini; Jensen and exact Maxwell mgf then give all four clauses. No assumptions beyond the frozen conclusion. #print axioms row_marked_exponential, lg_row, lg_marked, L_gradient_moments_proof: only propext, Classical.choice, Quot.sound. Chief can import ThermalChaos.Stop.Smooth.Moments and close using StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'. Previous Derivative/Variation exact wrappers likewise checked. ST-3 complete; proceeding CH-1 (Chaos/Prelude) per 10:33 order.
