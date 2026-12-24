@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.ProofsB.BackwardTerminal
 public import RieszChaos.Proofs.GaussianMGF
 public import RieszChaos.ProofsB.MassPathLoss
 public import RieszChaos.Loss.PathLossBackwardDefs
@@ -1732,8 +1733,8 @@ theorem exists_backwardTest_terminal {T : ℝ} {f : ℝ → Phase → ℝ}
         ∀ t₀ ∈ profileTimeInterval T,
           ∃ a : ℝ → Phase → ℝ,
             IsBackwardTest 2 T f Φ a ∧ a t₀ = φ ∧
-            ∀ t ∈ profileTimeInterval T, IsCbOneBound (a t) (C * A) := by
-  sorry
+            ∀ t ∈ profileTimeInterval T, IsCbOneBound (a t) (C * A) :=
+  ProofsB.exists_backwardTest_terminal_closed hbase hframe
 
 /-- The `L^p(μ)` norm `(∫ |g|^p dμ)^{1/p}` of a configuration observable. -/
 noncomputable def configLpNorm {N : ℕ} (μ : Measure (Config N)) (p : ℝ)

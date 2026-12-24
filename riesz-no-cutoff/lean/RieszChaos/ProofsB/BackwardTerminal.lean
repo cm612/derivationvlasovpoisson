@@ -71,7 +71,7 @@ lemma bp_G_deriv_eq (hbase : PathLossProfile T f)
   funext w
   exact bp_G_value_eq hbase hframe ht g w
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 790000 in
 set_option synthInstance.maxHeartbeats 400000 in
 /-- Uniform operator-norm bound on the assembled backward generator. -/
 lemma bp_G_norm_bound (hbase : PathLossProfile T f)
@@ -114,7 +114,7 @@ lemma bp_G_norm_bound (hbase : PathLossProfile T f)
       _ ≤ max Crow (2 * Cd) * ‖g‖ :=
           mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg g)
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 790000 in
 set_option synthInstance.maxHeartbeats 400000 in
 /-- `bp_G` satisfies the weak parametric generator interface. -/
 theorem bp_G_isWeakParametricGeneratorFamily (hbase : PathLossProfile T f)
