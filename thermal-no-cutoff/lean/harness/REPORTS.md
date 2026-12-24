@@ -681,3 +681,6 @@ Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_j
 
 ### W1 — 12:28 UTC — common-event marginals
 `Chaos/Prelude/Marginal.lean`: both `marginal_tv_general` and `marginal_tv_common_set_proof` compiled against the pinned toolchain. Mixture TV plus symmetric product KL marginal bound, including the killed configurations. Frozen root insertion `ChaosProofs.marginal_tv_common_set_proof g hg s β Cρ T hβ hCρ hT ρ heq N hN C α hC G hG` with import `Chaos.Prelude.Marginal`. Chief can audit at merge. No changes in frozen statement.
+
+### W1 — 12:29 UTC — checked common-set entropy analytic core
+`Chaos/Entropy/Common.lean`: exact `kl_on_common_set` compiles. For fixed N the log density is integrable because B is bounded on the initial good event and at time t by L, bounded D, and J bounded away from close reach; level and jump means transfer by conditioning and the flow inverse; use the pm_positions pushforward for the truncated D exponential and kl_absorb, followed by KL data processing under the live embedding. The blueprint helper needs a∈(0,1/16), A≥0 for stop-time measurability, already present in every frozen downstream statement; no changes to those statements. No new axioms/sorries.
