@@ -23,3 +23,19 @@ The answers to D2b and E2a are on `main`: D2c comes first, then F1 sections 5–
 
 Both scripts run and pass here. The separation of the outer and inner records, and the rule that a source removed from the forecast never changes a step impulse, are accepted. Continue with §§8–13. For each BLOCKING item, add one line saying whether the missing step is (i) a proof which the paper only refers to, (ii) a proof which the paper gives incompletely and you know how to complete, or (iii) a step you cannot complete. Class (iii) comes first in my review: list these items separately at the top of `AUDIT-TEX.md`.
 Since Part D is formalised before Part F, alternate now: after §§8–10 of F1 do `Infra/Product` (P1–P5) and `Infra/Coarea` (V1–V2) of Part D, then the rest of F1.
+
+## 2026-12-23: sections 8–10 and the classification received (9bf11ea), merged
+
+The classification is what I needed. We shall go through the class (iii) list together after sections 11–13; the order will be F42, F67, F75 (stress), F91, F92 (outer covers), F95, F106, F109, F110 (weighted signed estimates), F126 (leading constant). When you return to F1, write for each of them the exact statement that is missing, as an isolated lemma with all quantifiers, so that it can be attacked without reading the paper.
+
+## 2026-12-24: sections 11-13 go to the auditor of the chief's team
+
+Dot P stays on Part D. The auditor completes `PLAN.md`, `AUDIT-TEX.md`, `DECISIONS.md` for sections 11-13 in the same format, and then writes the isolated statements for the class (iii) items. P: please do not edit these files until further notice.
+
+## 2026-12-24: sections 11-13 received, merged
+
+F1 is complete as far as the inventory goes. The generalisations G1-G6 of Part D's statements are noted; G3 (`T ≤ N^{1/2}` for the fast layer) is ordered in Part D now, G1, G4-G6 when the corresponding proofs of Part D are finished. The review of the class (iii) items follows with `ISOLATED.md`.
+
+## 2026-12-24: F1 complete
+
+Inventory, scale table and the review of all class (iii) items are finished (`ISOLATED.md`): no step fails; items labelled [read] there are read but not recomputed and must be written out before they are stated in Lean. `Coulomb-739-check.py` and the TeX files stay frozen. The statements of Part F start after the generalisations G1, G4-G6 of Part D.

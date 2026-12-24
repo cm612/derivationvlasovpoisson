@@ -2,7 +2,7 @@ module
 
 public import VPFPChaos.Endgame.Setting
 import VPFPChaos.Stops.Initial
-import VPFPChaos.Endgame.KernelIntegrals
+public import VPFPChaos.Endgame.KernelIntegrals
 
 /-! Initial close pairs for the original comparison sampling law. -/
 
@@ -112,7 +112,7 @@ private theorem Z_start (p : Sp S.N) : S.Z 0 p = p.1.1 := by
 private theorem Z_before (p : Sp S.N) {t : ℝ≥0} (ht : (t : ℝ≥0∞) ≤ S.ζ p) :
     S.Z t p = solAt I p.2 p.1.1 t := by simp [CompSetting.Z, min_eq_left ht]
 
-private theorem Z_continuous (p : Sp S.N) : Continuous fun t => S.Z t p := by
+theorem Z_continuous (p : Sp S.N) : Continuous fun t => S.Z t p := by
   have contSol (H : ℝ≥0) (h : (H : ℝ≥0∞) < lifetime I p.2 p.1.1) :
       ContinuousOn (fun t : ℝ≥0 => solOf I h t) (Iic H) :=
     (solOf_spec I h).continuousOn.comp NNReal.continuous_coe.continuousOn
@@ -147,7 +147,7 @@ private theorem Z_continuous (p : Sp S.N) : Continuous fun t => S.Z t p := by
 def Reach (i j : Fin S.N) (p : Sp S.N) : Prop :=
   ∃ t : ℝ≥0, t ≤ T ∧ (t : ℝ≥0∞) ≤ S.ζ p ∧ rd I.geom (S.Z t p i).1 (S.Z t p j).1 ≤ bR S.N
 
-private def pairIndex {N : ℕ} (i j : Fin N) : Fin 2 → Fin N := ![i,j]
+def pairIndex {N : ℕ} (i j : Fin N) : Fin 2 → Fin N := ![i,j]
 
 private theorem pairIndex_injective {N : ℕ} {i j : Fin N} (hij : i ≠ j) :
     Function.Injective (pairIndex i j) := by
@@ -155,7 +155,7 @@ private theorem pairIndex_injective {N : ℕ} {i j : Fin N} (hij : i ≠ j) :
   fin_cases a <;> fin_cases b <;> simp_all [pairIndex]
 
 open Classical in
-private noncomputable def liveShell (i j : Fin S.N) (u : ℝ) (p : Sp S.N) : ℝ≥0∞ :=
+noncomputable def liveShell (i j : Fin S.N) (u : ℝ) (p : Sp S.N) : ℝ≥0∞ :=
   if (u.toNNReal : ℝ≥0∞) < S.ζ p then
     shellH I (bR S.N) (fun k => S.Z u.toNNReal p (pairIndex i j k))
   else 0
@@ -532,6 +532,56 @@ private theorem Reach_measurable (i j : Fin S.N) : MeasurableSet {p | Reach S i 
       exact (not_lt_of_ge (hmin (mem_univ a))) ((show r p a < (q : ℝ) from ha).trans hqs)
   rw [heq]
   exact MeasurableSet.iInter hU
+
+/-- Markov bound for a shell crossing with any time-integrated shell estimate. -/
+theorem reach_le_of_shell (i j : Fin S.N) (B : ℝ≥0∞)
+    (hB : (∫⁻ p, (∫⁻ u in Icc (0 : ℝ) T, liveShell S i j u p) ∂S.P) ≤ B) :
+    S.P {p | Reach S i j p} ≤
+      S.P {p | rd I.geom (p.1.1 i).1 (p.1.1 j).1 ≤ 2*bR S.N} +
+      B / ENNReal.ofReal (bR S.N) := by
+  let b := bR S.N
+  have hb : 0 < b := Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < S.N by have := S.hN; omega)) _
+  let F (p : Sp S.N) := ∫⁻ u in Icc (0 : ℝ) T, liveShell S i j u p
+  let E : Set (Sp S.N) := {p | rd I.geom (p.1.1 i).1 (p.1.1 j).1 ≤ 2*b}
+  have hf : Measurable F := (liveShell_measurable S i j).lintegral_prod_right'
+  have hcover : {p | Reach S i j p} ⊆ E ∪ {p | ENNReal.ofReal b ≤ F p} := by
+    intro p hp
+    by_cases h : p ∈ E
+    · exact Or.inl h
+    · exact Or.inr (reach_shell_action S i j p (lt_of_not_ge h) hp)
+  have hmark := meas_ge_le_lintegral_div (μ := S.P) hf.aemeasurable
+    (ne_of_gt (ENNReal.ofReal_pos.mpr hb)) ENNReal.ofReal_ne_top
+  exact ((measure_mono hcover).trans (measure_union_le _ _)).trans
+    (add_le_add_right (hmark.trans (show (∫⁻ p, F p ∂S.P) / ENNReal.ofReal b ≤ B / ENNReal.ofReal b by gcongr)) _)
+
+open Classical in
+/-- Convert a uniform pair probability to an expected removed-label cost. -/
+theorem mAct_lintegral_le (t : ℝ≥0) (ht : t ≤ T) (K : ℝ≥0∞)
+    (hK : ∀ i j : Fin S.N, i ≠ j → S.P {p | Reach S i j p} ≤ K) :
+    ∫⁻ p, (S.mAct t p : ℝ≥0∞) ∂S.P ≤ (S.N : ℝ≥0∞)^2 * K := by
+  let f (i j : Fin S.N) (p : Sp S.N) := if Reach S i j p then (1 : ℝ≥0∞) else 0
+  have hm (i j : Fin S.N) : Measurable (f i j) :=
+    Measurable.ite (Reach_measurable S i j) measurable_const measurable_const
+  have hi (i j : Fin S.N) (hij : i ≠ j) : ∫⁻ p, f i j p ∂S.P ≤ K := by
+    have he : f i j = {p | Reach S i j p}.indicator 1 := by
+      funext p; simp [f, Set.indicator]
+    rw [he, lintegral_indicator_one (Reach_measurable S i j)]
+    exact hK i j hij
+  calc
+    _ ≤ ∫⁻ p, ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i, f i j p ∂S.P :=
+      lintegral_mono (mAct_le_reach S t ht)
+    _ = ∑ i : Fin S.N, ∑ j ∈ Finset.univ.erase i, ∫⁻ p, f i j p ∂S.P := by
+      rw [lintegral_finsetSum _ (fun i _ => Finset.measurable_sum _ fun j _ => hm i j)]
+      apply Finset.sum_congr rfl
+      intro i _
+      exact lintegral_finsetSum _ fun j _ => hm i j
+    _ ≤ ∑ _i : Fin S.N, ∑ _j : Fin S.N, K := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact (Finset.sum_le_sum fun j hj => hi i j (Finset.mem_erase.mp hj).1.symm).trans
+        (Finset.sum_le_sum_of_subset (Finset.subset_univ _))
+    _ = _ := by simp [nsmul_eq_mul, pow_two, mul_assoc]
+
 
 open Classical in
 /-- The expected number of removed labels is at most the sum of the

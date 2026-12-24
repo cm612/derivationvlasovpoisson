@@ -1,6 +1,44 @@
 # W1 report — Part C, forward equation
 
 
+## 2026-12-23 — Part D F2 safe windows and entire paths
+
+**PROVED**: `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow/Good.lean`. Exact statements of `safeWindow_agreement`, `safeWindow_aeeventually`, `goodInitial_characterize`, `particleFlow_eventually`. Target build passed (6574 jobs); independent imported-file audit for these four declarations: `[propext, Classical.choice, Quot.sound]` each. 
+
+The closed interval uniqueness argument uses Part A's interior uniqueness then continuity at both endpoints (m=0 handled separately). Strict separation makes the continued and singular particle fields exactly equal. Measurability of the safe windows is the complement of a countable union of bounded collision tubes; their summable geometric bounds imply the almost-everywhere safe tail on each window, after countable spatial exhaustion. Every entire collision-free path has a positive pairwise minimum over each compact window, hence eventually solves the regular ODE there. Conversely, patch compatible windows via an integer horizon ceil |t|+1, using the finer of two good cutoffs on their common window; locally the patched path is an ordinary regularized trajectory with the singular field. This proves exact characterization, conullness, unique entire path and eventual **equality**, not just convergence, uniformly over each fixed time window a.e. No new sorry, nonstandard axioms or changed statements. Next: F3 joint Borel, volume and density in Density.lean.
+
+
+
+## 2026-12-23 — Part D F2 collision tube, resumed after reassignment
+
+**PROVED**: `coulomb-repulsive/lean/RepulsiveChaos/Infra/Flow/Tube.lean` with exact `collisionTube` and `collisionTube_bound`. This is the previously saved checked proof, now rechecked after the chief explicitly unfroze F1–F3. Target build succeeded (6570 jobs); both declarations have only `propext, Classical.choice, Quot.sound`. The pair tube is closed and its volume is O(η³), using the position coordinate volume and finite bounds on all other coordinates; the regularized flow preserves volume and relative distances move at bounded speed. A mesh of O(η⁻¹) points gives O(η²) on the finite window, constants independent of η. Empty and one-particle systems covered. No sorry or nonstandard axioms. Next: Good (safeWindow agreement, Borel-Cantelli and exact good-set characterization).
+
+
+
+## 2026-12-23 — W1 E7 handoff (main 56c6bae)
+
+**PROVED** before receipt of the new E7 ownership order: `Forward/PartW1.lean`, `survLaw_probability_repulsion` and `forward_equality_repulsion`, exact blueprint equality. Target build passed (7138 jobs), imported-file audit standard axioms only for both. Use repulsion_no_explosion on each collision-free initial condition, lift to a full product-a.e. survival event using the measurable superset of the null-measurable survival set, and apply equal finite masses to the forward domination. The file is under the chief-requested name PartW1; Team A can choose its version. No work on contraction or forward_part was started other than read-only planning. E7 relinquished; resuming Part D Infra/Flow, starting with the previously verified Tube node.
+
+
+
+## 2026-12-23 — dot W1: signed flux, pair Dynkin, and E1 (merged main b2d54d2)
+
+**PROVED**: `Stops/OriginalPair.lean`. `OriginalParams.stop_flux : FluxBound ...` and `original_dynkin`, `OriginalParams.stop_dynkin : DynkinPair ...` use precisely the given statements and the very same original stop of T4. `OriginalParams.isGoodStop` and `stop_exists_of (htot : ExitTotalStatement I) (_hang : AngularStatement) (α Mα Λ : ℝ) (hα : 0 < α) : StopExistsStatement I α Mα Λ` close E1 conditional only on the stated exit input (the angular input is redundant with that input). Target build passed (7242 jobs); independent imported-file audit:
+
+```
+'VPFPChaos.Stops.OriginalParams.stop_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.original_dynkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.stop_dynkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.OriginalParams.isGoodStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPFPChaos.Stops.stop_exists_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Flux: differentiate the phase-shift invariant test to get invariant velocity gradients. For every external particle append its distinct label to the tagged pair, transport the signed test (separate positive/negative parts) to the three-particle marked law via T4 and exchangeability, and sum exactly N−2 equal integrals. The bounded compact good density gives the Jreg pairing by Fubini; its RN flux equals Jflux a.e. and vanishes off Aset. Weighted Hölder and hJ bound the **absolute value of the signed integrated flux**, not an unsigned average. Since LpW is the 256th power, raise CF to max(old CF, 2 (CA C0³)^(1/256)), preserving all other constants. Pass to the full original law using dominated convergence of signed integrals on the increasing originalBox sets; separation and bounded C³ test give an integrable bound at fixed N.
+
+Dynkin: apply the surviving Dynkin inequality with zero killing directly to the original stopped regular process, split its generator into the internal generator plus exactly fluxTerm, and drop the nonnegative terminal observable. Truncate arbitrary nonnegative measurable φ by min(φ,n), integrate the real inequality, and take monotone convergence on the left, dominating truncated positive parts by the untruncated ones. Permutation covariance of canonical paths and sample law transports the prefix result to every injective pair. Holds for every horizon T' (even beyond T), as required. E1 shrinks to min(T,1). No sorry, nonstandard axioms or heartbeat overrides. Section 3 assignment complete; moving to the already assigned E7 forward group. Part D still frozen.
+
+
+
 ## 2026-12-23 — dot W1: original stop, T4 (merged main bd3d104)
 
 **PROVED**: `Stops/Original.lean`, `StopExtras` and exact blueprint

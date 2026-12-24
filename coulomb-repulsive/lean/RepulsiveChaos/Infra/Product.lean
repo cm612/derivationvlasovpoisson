@@ -1,6 +1,10 @@
 module
 
 public import RepulsiveChaos.Setting.Basic
+public import RepulsiveChaos.Infra.Product.P1
+public import RepulsiveChaos.Infra.Product.P2
+public import RepulsiveChaos.Infra.Product.P3
+public import RepulsiveChaos.Infra.Product.P5
 public import CoulombCutoff.Infra.Probability.Undecouple
 
 @[expose] public section
@@ -30,7 +34,7 @@ theorem disjoint_tuple_test {α : Type u} [MeasurableSpace α] (μ : Measure α)
       ∀ J : ℝ, 0 ≤ J →
         (∀ i, (∑ a ∈ Finset.univ.filter (fun a => i ∈ support a), w a * T a Z) ≤ J) →
         (∑ a, w a * T a Z) ≤ 2 * Real.exp 1 * m + 2 * (n : ℝ) * d * J := by
-  sorry
+  exact disjoint_tuple_test_proof μ hd hn support hcard T hTm hT0 hint hdep
 
 /-- P2: measurable retained list with bounds for rows from *all* centres.
     The threshold may depend on confidence and fixed logarithmic powers, not on N or kernel. -/
@@ -50,7 +54,7 @@ theorem omit_rows {α : Type u} [MeasurableSpace α] (θ A B : ℝ) (k : ℕ)
           ((removed Z).card : ℝ) ≤ C * (N : ℝ)^θ * logScale N ^ K ∧
           ∀ i, (∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ j ∉ removed Z), U (Z i) (Z j))
             ≤ C * logScale N ^ K := by
-  sorry
+  exact omit_rows_proof θ A B k hθ hA hB
 
 /-- P3: two-time conditional joint spatial mass (transport from S2/referenceFlow_exists).
     The fixed marked path is arbitrary, not bounded in absolute speed. -/
@@ -67,7 +71,7 @@ theorem two_time_mass (T pad C c : ℝ) :
       CoulombCutoff.initialMeasure (f t)
         {z' | ‖z.1-z'.1‖ ≤ y ∧ ‖(φ s t z).1-(φ s t z').1‖ ≤ r} ≤
         ENNReal.ofReal (B * min (min (y^3) (r^3)) (y^3*r^3/(s-t)^3)) := by
-  sorry
+  exact two_time_mass_proof T pad C c
 
 /-- P4: direct use of the checked generic Part A inequality. Sup bound is finite. -/
 theorem pair_glz :
@@ -102,7 +106,7 @@ theorem conditional_signed_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < θ) (h
         {Z | (∀ j, |X j (Z j)| ≤ b*(N : ℝ)^(-γ)) ∧
           b*(N : ℝ)^(θ-η) ≤ |∑ j, X j (Z j)|} ≤
         ENNReal.ofReal (Real.exp (-a*(N : ℝ)^(θ+η))) := by
-  sorry
+  exact conditional_signed_test_proof a γ θ hγ hθ ha
 
 /-- P5 nonnegative case, same event logic. -/
 theorem conditional_nonnegative_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < θ) (ha : 0 < a) :
@@ -115,7 +119,7 @@ theorem conditional_nonnegative_test (a γ θ : ℝ) (hγ : 0 < γ) (hθ : 0 < �
         {Z | (∀ j, X j (Z j) ≤ b*(N : ℝ)^(-γ)) ∧
           b*(N : ℝ)^(θ-η) ≤ ∑ j, X j (Z j)} ≤
         ENNReal.ofReal (Real.exp (-a*(N : ℝ)^(θ+η))) := by
-  sorry
+  exact conditional_nonnegative_test_proof a γ θ hγ hθ ha
 
 /-- P5: almost all fixed colourings succeed on a single configuration, from
     the product-measure test bound; this is ordinary Markov over finite uniform colours. -/
@@ -128,6 +132,6 @@ theorem bad_colour_fraction {α : Type u} [MeasurableSpace α] (μ : Measure α)
       ((Finset.univ.filter (fun i : ι => z ∈ B i)).card : ℝ)} ≤
       ENNReal.ofReal (p/ε) := by
   classical
-  sorry
+  exact bad_colour_fraction_proof μ B hB p ε hp hε hprob
 
 end RepulsiveChaos

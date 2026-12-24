@@ -110,3 +110,25 @@ The blueprint statements of the parts now have the constant `C` after `T` (DECIS
 
 `pair_reach_bound`, `mAct_le_reach`, `labels_bound`: compiled, standard axioms, statements equal to the blueprint; in the root module. Go on with `inner_bound`, `bias_bound`, E4 to E6 as planned.
 **After E6, also yours (they repeat your own proofs with better inputs):** `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note` and `path_bound_part` (blueprint section E8), in `VPFPChaos/Endgame/{Note,PathBound}.lean`. Take `occ_shell` and `occ_pair` as hypotheses (propositions with exactly the blueprint statements); Team A proves them (`harness/blueprint/lean/OccShellPlan.lean`). For `path_bound_part` use the lemmas of `Endgame/IidBound.lean` and `PathBoundStatement` in `Endgame/Statements.lean`. So please write E3 to E6 in such a way that the bound for the labels and the bound for the inner force enter as hypotheses of the Gronwall step; then E8 reuses it.
+
+## 2026-12-23, answer to 8ed4f50: ACCEPTED, merged
+
+E3 is complete, E4 (`likelihood_transfer`, `Y_second_moment`) is accepted: compiled, standard axioms; the E2 facts as named hypotheses (`DeltaGood`, `CompEqOriginal`, `CompEntropyTime`) are the right form. In the root module. Go on with E5 (reusable for E8), then E6 and E8 as in the previous answer.
+News: `Endgame/Assembly.lean` proves the frozen statements from the named parts; what is needed from you in the end is `IidBoundStatement` (through `CompBlockStatement`, `SwitchCostStatement`) and `PathBoundStatement`.
+
+## 2026-12-23, information
+`occ_shell`, `occ_pair` (as `occ_pair_of`, `Endgame/OccPair.lean`) and the whole occupation claim (`occupation_part_of`, `Endgame/OccupationPart.lean`) are proved here and are on `main`. `dual_duhamel` has no stub any more. E2 (`delta_good`, `comp_eq_original`, `comp_exchangeable`) is proved in `Endgame/{DeltaGood,CompPaths,CompExch}.lean`; `comp_entropy_time` follows soon in `Endgame/Comparison.lean`. Merge `main` before E8 and use these theorems directly instead of named hypotheses. The order of your work is unchanged: E5, E6, E8.
+* 2026-12-23: `Endgame/Comparison.lean` is complete and on `main` (all five facts of E2, statements of the blueprint, no hypothesis): replace `DeltaGood`, `CompEqOriginal`, `CompEntropyTime` by the theorems when it is convenient.
+
+## 2026-12-23: division of E6 and E8
+
+Team A writes the general lemmas of E6 now, in `Endgame/Block.lean`: `comp_block_of_calA` (the total-variation bound of a block from a bound `𝒜(T) ≤ B`, any `B`) and `switch_cost` (blueprint statement). Do not write `Block.lean`; if you have already begun it, push it now and say so.
+Yours: E5 (`integrand_bound`, `calA_bound`, reusable Gronwall step), then `comp_block_tv` as a corollary of the two, then E8: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`, `path_bound_part`.
+
+## 2026-12-23, answer to 6cce6f6: ACCEPTED, merged
+
+`integrand_bound` and the reusable `integrand_cost_bound`: compiled, standard axioms, statements equal to the blueprint up to the three named facts, which are now theorems. In the root module. Go on with the Gronwall step, `calA_bound`, `comp_block_tv` (with `comp_block_of_calA` of `Endgame/Block.lean`, which the auditor writes now), then E8. Please add an entry to REPORT-W2 with each push.
+
+## 2026-12-23, answer to 86a73a2: ACCEPTED, merged
+
+`calA_bound` and `calA_source_gronwall`: compiled, standard axioms, the blueprint conclusion without extra hypotheses. `Endgame/Block.lean` is on `main` and has `comp_block_of_calA`, `comp_block_rpow_of` (any exponent `e`, for the path bound `e = 2/3`), `comp_block_tv_of`, `switch_cost_all`, `switch_cost`; so `comp_block_tv` is one line and the auditor writes it in `Endgame/Final.lean`. **Go directly to E8**: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`, `path_bound_part`; this is the last item of Part C for you. Then Part D, `Infra/Convex`.

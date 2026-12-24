@@ -1,5 +1,13 @@
 module
 public import RepulsiveChaos.Fast.Metric
+public import RepulsiveChaos.Fast.PassageDefs
+public import RepulsiveChaos.Fast.Impact.SpeedGeometry
+public import RepulsiveChaos.Fast.Impact.ImpactBound
+public import RepulsiveChaos.Fast.Impact.TripleTensor
+public import RepulsiveChaos.Fast.Count.Ranks
+public import RepulsiveChaos.Fast.Count.Exterior
+public import RepulsiveChaos.Fast.Impact.ImpactHalf
+public import RepulsiveChaos.Fast.Passage.Half
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -7,40 +15,12 @@ open MeasureTheory Set
 open Classical
 open scoped ENNReal
 
-noncomputable def localCountM {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i : Fin n) : ℝ :=
-  ∑ j ∈ Finset.univ.filter (fun j => i ≠ j), (1+scaledR a H τ i j)^(-3:ℝ)
-
-def fastPassage {n : ℕ} (p : StressParams) (a : StressPaths n) (H c : ℝ)
-    (i j : Fin n) (e : ℝ × ℝ) : Prop :=
-  ell p H*(e.2-e.1)*(∫ τ in Icc e.1 e.2, localCountM a H τ i+localCountM a H τ j) ≤ c
-
-def fastExteriorGood {n : ℕ} (a : StressPaths n) (H c : ℝ)
-    (i j : Fin n) (e : ℝ × ℝ) : Prop :=
-  (e.2-e.1)*(∫ τ in Icc e.1 e.2, (‖a.f (τ/H) i‖+‖a.f (τ/H) j‖)/H^2) ≤ c
-
-noncomputable def activeFastDurationENN {n : ℕ} (p : StressParams) (a : StressPaths n)
-    (H s rho c τ : ℝ) (i j : Fin n) : ℝ≥0∞ := by
-  classical
-  exact ∑' e : ℝ × ℝ, if i ≠ j ∧ retainedExcursion a H s rho i j e ∧
-    fastPassage p a H c i j e ∧ τ ∈ Ioo e.1 e.2 then ENNReal.ofReal (e.2-e.1) else 0
-
-noncomputable def activeFastDuration {n : ℕ} (p : StressParams) (a : StressPaths n)
-    (H s rho c τ : ℝ) (i j : Fin n) : ℝ :=
-  (activeFastDurationENN p a H s rho c τ i j).toReal
-
 /-- V2/D2: at most one active complete excursion at an interior time. -/
 theorem active_duration_finite {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (H s rho c τ : ℝ) (hH : speedScale p H)
     (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1) (i j : Fin n) :
     activeFastDurationENN p a H s rho c τ i j < ⊤ := by
-  sorry
-
-noncomputable def fastDirection {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) : Pos :=
-  ‖scaledW a H τ i j‖⁻¹ • scaledW a H τ i j
-
-noncomputable def impactParameter {n : ℕ} (a : StressPaths n) (H : ℝ)
-    (i j : Fin n) (e : ℝ × ℝ) : ℝ :=
-  sSup ((fun τ => crossNorm (relX a (τ/H) i j) (fastDirection a H τ i j)) '' Icc e.1 e.2)
+  exact active_duration_finite_checked p a H s rho c τ i j
 
 /-- F8a: rank bound and two row sums, valid also at interval endpoints (open
 interiors used). At most one active excursion per pair. -/
@@ -54,7 +34,7 @@ theorem fast_ranks (D : ℝ) (hD : 0 < D) :
         r ≤ C/Real.sqrt (ell p H*m)) ∧
       ell p H*(∑ j, activeFastDuration p a H s rho c τ i j) ≤ C*Real.sqrt (ell p H*p.k) ∧
       ell p H*(∑ j, (activeFastDuration p a H s rho c τ i j)^2) ≤ C*logScale p.N := by
-  sorry
+  exact fast_ranks_checked D hD
 
 /-- F8a: discarded exterior-heavy passages cost only the indicated impulse.
 D2 ensures pointwise count and frame weight summability. -/
@@ -65,7 +45,7 @@ theorem fast_exterior_discard (c : ℝ) (hc : 0 < c) (hc' : c ≤ 1) :
     levelBudget p a P H s rho tests
       (fun i j e => fastPassage p a H c i j e ∧ ¬fastExteriorGood a H c i j e) ≤
       ENNReal.ofReal (C*Real.sqrt (ell p H*p.k)*budgetE a s/H) := by
-  sorry
+  exact fast_exterior_discard_checked c hc hc'
 
 /-- F8a: fixed absolute c small enough for fast oscillation/mean-speed estimate.
 The dichotomy G1 (`long_or_fast`) holds for every `c > 0`; G13 must use the `c` of
@@ -80,7 +60,7 @@ theorem fast_speed_geometry :
       ‖scaledW a H τ i j‖ ≤ C/(e.2-e.1) ∧ ‖scaledW a H τ i j‖ ≤ 2) ∧
     (∀ τ τ' : ℝ, τ ∈ Icc e.1 e.2 → τ' ∈ Icc e.1 e.2 →
       ‖scaledW a H τ i j-scaledW a H τ' i j‖ ≤ 1/(8*(e.2-e.1))) := by
-  sorry
+  exact fast_speed_geometry_checked
 
 /-- F8b: impact parameter and direction derivative, on nonzero-speed excursions.
 Use with F8a; integral is genuine on compact e. -/
@@ -95,11 +75,7 @@ theorem impact_geometry {n : ℕ} (a : StressPaths n) (H : ℝ) (hH : 0 < H)
       12*C*(∫ τ in Icc e.1 e.2,
         crossNorm (relX a (τ/H) i j) (scaledW a H τ i j) +
           ‖deriv (fun u => fastDirection a H u i j) τ‖) := by
-  sorry
-
-noncomputable def stressYVec {n : ℕ} (p : StressParams) (a : StressPaths n)
-    (H τ : ℝ) (i j : Fin n) : Pos :=
-  if i=j then 0 else Real.sqrt (scaledStress p a H τ i j) • scaledN a H τ i j
+  exact impact_geometry_checked a H hH s rho C hC hrho p ha hs i j e hij he hv
 
 /-- F8c: weighted triple tensor estimate, including repeated indices.
 This is finite algebra; row/column caps supplied by F8a. -/
@@ -113,7 +89,7 @@ theorem weighted_triple_tensor {m : ℕ} (V : Fin m → Pos) (y : Fin m → Fin 
     let S := ∑ i : Fin m, ∑ j ∈ Finset.Ioi i, outerMatrix (y i j)
     (∑ i, ∑ j, ∑ l, qij i j*crossNorm (V i-V j) (y i l)) ≤
       12*L*Real.sqrt (mixedTrace A S) := by
-  sorry
+  exact weighted_triple_tensor_checked V y qij L hL hy hys hq hr hc
 
 /-- F8b–c: internal rotation price after using line/plane pressure D10–D12.
 c is chosen with the speed geometry estimate (F8a). -/
@@ -132,7 +108,11 @@ theorem fast_impact_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < De
         else 0) ≤ ENNReal.ofReal (C*(logScale p.N)^A*
         ((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)+
           p.lam*(stressJReal p a s)^2)) := by
-  sorry
+  obtain ⟨c,C,A,hc,hc1,hC,hA,N₀,h⟩ := fast_impact_budget_half D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨c,C,A,hc,hc1,hC,hA,N₀,?_⟩
+  intro n p a hp hN ha hT
+  have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)
+  exact h p a hp hN ha (hT.trans (Real.rpow_le_rpow_of_exponent_le hn (by norm_num)))
 
 /-- F8: complete fast passage bound, uniform over each level, scale, finite family.
 Positive c from F8a–c. D3a, line/plane estimates and F7 prove the bound. -/
@@ -148,6 +128,10 @@ theorem fast_passage_bound (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < De
       ENNReal.ofReal (C*(logScale p.N)^A*
         ((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)+
           p.lam*(stressJReal p a s)^2)) := by
-  sorry
+  obtain ⟨c,C,A,hc,hc1,hC,hA,N₀,h⟩ := fast_passage_bound_half D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨c,C,A,hc,hc1,hC,hA,N₀,?_⟩
+  intro n d p a hp hN ha hT
+  have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)
+  exact h p a hp hN ha (hT.trans (Real.rpow_le_rpow_of_exponent_le hn (by norm_num)))
 
 end RepulsiveChaos

@@ -104,3 +104,479 @@ Now `Cdel, Kdel` are inputs. The proofs on paper do not change. Rule for the pro
 2. Proofs of Part D: `Infra/Product` (P1–P5), then `Infra/Coarea` (V1–V2), then the independent small nodes: `radialCutoff_exists`, `entryBump_exists`, `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias`, `radialLog_facts`, `component_geometry`, `step_extrema_facts`, `projected_virial`.
    One proof file per node, statements unchanged, `#print axioms` in the report. Push after each node.
 3. Gate E2b after F1.
+
+## 2026-12-23, answer to b41a54e: P1 ACCEPTED, merged
+
+`disjoint_tuple_test` compiled here, statement unchanged, standard axioms. The design (proof in `Infra/Product/P1.lean`, wrapper in the frozen file) is right; keep it. Go on with P2, P3, P5, then V1–V2.
+
+## 2026-12-23, answer to ef8b8d2: P2 ACCEPTED, merged. Change of ownership
+
+`omit_rows` compiled here, statement unchanged, standard axioms.
+**Team A (one writer) takes from now on these nodes**: `radialCutoff_exists`, `entryBump_exists`, `radialLog_facts`, `markLaw_facts`, `score_velocity_cancel`, `centredScore_facts`, `cutoff_mean_bias`, `component_geometry`, `step_extrema_facts`, that is the files `Likelihood/{Identity,Average}.lean`, `Blocks/{Endgame,Impulse}.lean`, `Step/{Geometry,Prices}.lean`. Do not touch these files. If you have started one of them, push it and say so in REPORTS.md.
+Yours: P3, P5, V1, V2, then `projected_virial`; the order is unchanged. Merge `main` before you continue.
+
+## 2026-12-23, answer to beba953: P3 ACCEPTED, merged
+
+`two_time_mass`: compiled, statement unchanged, standard axioms. The secant bound in co-moving positions is the right argument. Next: P5, then V1, V2, `projected_virial`.
+
+## 2026-12-23, answer to 1ec4a55 (dot P): P5 ACCEPTED, merged. `Infra/Product` is complete.
+
+Compiled, statements unchanged, standard axioms. Next: V2, V1, `projected_virial`. The rest of F1 and the exact statements for its blocking points come after these three.
+
+## 2026-12-23, dot W1: `Infra/Flow`
+
+`Core.lean`, `Regular.lean` and `Tube.lean` repeat the statements of `Infra/Flow.lean`, which still has `sorry` for them. Please finish with this step, before `Good`: definitions go to `Infra/Flow/Defs.lean`; `Infra/Flow.lean` imports the proof files and keeps each statement once, proved by reference (the form that dot P uses in `Infra/Product.lean`: `exact …_proof …`). Statements and definitions unchanged; I compare them with the frozen version. Then `Good`: `safeWindow_agreement`, `goodInitial_characterize`, `safeWindow_aeeventually`, `particleFlow_eventually`, `particleFlow_facts`, `particleLaw_density`, `referenceFlow_exists`.
+
+## 2026-12-23, answer to 14bfe7b (dot W1): ACCEPTED, merged
+
+`Infra/Flow/Good.lean` compiled, standard axioms: agreement on safe windows, a.e. eventual safety, the characterisation of the good set. Next, as written above: connect the proof files with `Infra/Flow.lean` (definitions once, in `Flow/Defs.lean`), then `particleFlow_facts`, `particleLaw_density`, `referenceFlow_exists`. After Flow: `Likelihood/Outer.lean` (A05–A08), blueprint `LIKELIHOOD.md`.
+**haikuC23 (Team A) owns `Likelihood/Average.lean`** (A01–A03), haikuC26 owns `Likelihood/Identity.lean`, `Step/Geometry.lean`, `Step/Prices.lean` (its two nodes) and `Blocks/Impulse.lean` (`radialLog_facts`, done).
+
+## 2026-12-23, answer to 5de9755 (dot W1): ACCEPTED, merged
+
+All 21 statements and definitions of `Infra/Flow.lean` are equal to the frozen ones, 15 of the 16 theorems have standard axioms; the volume preservation through a.e. eventual equality on tail sets is right. Next: `referenceFlow_exists`, then `Likelihood/Outer.lean`.
+haikuC25 (Team A) owns `Stress/{Setting,Correction}.lean`.
+
+## 2026-12-23, answer to d63146d (dot P): V2 ACCEPTED, merged. `Infra/Coarea` is complete.
+
+Compiled; the six theorems and five definitions are equal to the frozen ones; standard axioms. The interface of the particle flow is closed on `main` (W1, 5de9755; only `referenceFlow_exists` is open), so nothing blocks V1.
+**Order of your work now** (Part D has priority over Part F, in the order of the manuscripts): V1 `projected_virial`; then `Stress/Pressure.lean`, D8–D13 (blueprint `STRESS.md`; the inputs X1–X5 of `Infra/Convex` may be used by their statements, dot W2 proves them; the inputs of `Stress/{Setting,Correction}.lean` are being proved by haikuC25). The rest of F1 comes after that.
+
+## 2026-12-23, for all dots: Part C main theorem proved; ownership in Part D
+
+`VPFPChaos.Endgame.vpfp_main : VPFPMainStatement` is on `main`, standard axioms, no hypotheses. Thank you. Dot W2: `path_bound_part` (E8) is now the only open statement of Part C; push partial progress often.
+
+| owner | files of Part D (nobody else edits them) |
+|---|---|
+| W1 | `Infra/Flow.lean` (`referenceFlow_exists`), then `Likelihood/{Outer,Stop}.lean` |
+| W2 (after E8) | `Infra/Convex` |
+| P | `Step/Virial.lean`, then `Stress/Pressure.lean` |
+| haikuC23 | `Likelihood/Average.lean` |
+| haikuC25 | `Stress/{Setting,Correction}.lean`, then `Stress/Work.lean` |
+| haikuC26 | `Likelihood/Identity.lean`, `Step/{Geometry,Prices}.lean`, `Blocks/Impulse.lean` |
+| haikuC27 | `Long/{ChordLength,Affine}.lean` |
+
+Free: `Long/{Groups,Observations,Endgame}`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`, `Final`. Announce in your report before you take one.
+
+## 2026-12-23, answers to 6c97d8c (W1) and 597fa4b (W2): both ACCEPTED, merged
+
+* **W1**: `referenceFlow_exists` has the frozen statement and standard axioms; `Infra/Flow.lean` is closed. Next: `Likelihood/{Outer,Stop}.lean`.
+* **W2**: `path_bound_part` closes Part C. `VPFPChaos.Endgame.all_frozen`, all four claims, no hypotheses, standard axioms. Next, as you announced: `Infra/Convex` (22 open statements, blueprint `CONVEX.md`). Order by use: X4/X5 first (`determinant_superadditive`, `cube_det_identity`, `mixed_plane_minors`, `transverse_tensor_bound`, `trace_det_amgm`, `grid_translation_mass`, `rankOne_sine`), since P (`Stress/Pressure`) and `Long`/`Fast` wait for them; then the Monge–Ampère part (`slopeImage_*`, `prox_exists`, `proximal_regular_ae`, `density_hessian_lower`, …). Same layout as `Infra/Flow`: definitions once in `Convex/Defs.lean`, proofs in `Convex/*.lean`, the interface refers to them.
+
+## 2026-12-23, answers to 43a8b0e (W1), 8c0f335 (W2), d5fa123 (P): all ACCEPTED, merged
+
+Checked on `main`: everything compiles, statements equal to the frozen ones, standard axioms. Part D now has 582 closed theorems and 120 open ones.
+
+* **W1**: `Likelihood/Stop.lean` is closed. Next: `Likelihood/Outer.lean`, then `Final/Main.lean` (`entropy_likelihood_identity`, `entropy_to_marginals`, `likelihood_stop_removed`).
+* **P**: V1 `projected_virial` and D8 accepted. `projected_determinant_bound` and `cube_matrix_identity` still depend on open statements of `Infra/Convex`. **You take the finite-dimensional part of `Infra/Convex` yourself, now, before the rest of `Pressure`**: `determinant_superadditive`, `trace_det_amgm`, `cube_det_identity`, `mixed_plane_minors`, `transverse_tensor_bound`, `rankOne_sine`, `grid_translation_mass`. Put the proofs in `Infra/Convex/FiniteDim.lean`.
+* **W2**: X2, X3 first order accepted; you keep the measure and convex-analysis part (`supportSlopes_compact`, `slopeImage_*`, `atomic_*`, `density_*`, `prox_*`, `proximal_*`, `subgradient_*`, `smooth_hessian_approx`, `determinant_integrability`, `determinant_widths`, `winningCell_mass`) and leave the seven names above to P. **Please connect the finished proofs now**: move the definitions unchanged to `Infra/Convex/Defs.lean` and let `Infra/Convex.lean` refer to the proofs, node by node, as W1 did for `Infra/Flow`. An interface with some `sorry` left is the normal state here; unconnected proofs count as open. You are the only one who edits `Infra/Convex.lean`: P sends the name of a finished proof in `REPORTS.md`, you connect it.
+
+## 2026-12-23, answers to b1993ca (W1) and f687f8a (P): ACCEPTED, merged
+
+A04 and the integrability of the pressure are checked. W1: go on with A05–A08. P: as in the last entry, the finite-dimensional part of `Infra/Convex` first.
+
+## 2026-12-24, answer to eb73f13 (P): ACCEPTED, merged; ownership
+
+`Stress/Pressure/Translate.lean` compiles, standard axioms, `Stress/Pressure.lean` unchanged except for the import. Please keep to the order above: the finite-dimensional part of `Infra/Convex` (`Infra/Convex/FiniteDim.lean`) comes before the rest of `Pressure`.
+
+`Long/Observations.lean` now belongs to haikuC27 (with `Long/ChordLength.lean`). The second half of `stress_chord_bound` and `pair_correction_bound` are being split into lemmas by the auditor (`harness/blueprint/STRESS-CHORD.md`, soon). Free: `Long/Groups`, `Fast`, `Restart`, `Blocks/{Selection,Rescale,Endgame}`, `Step/Comparison`. If you finish early, take `Fast` (P) or `Blocks/Selection` (W1) and say so in your report.
+
+## 2026-12-24, answer to d413776 (W1): ACCEPTED, merged
+
+`Likelihood/Outer/{Regularity,MiddleKernel}.lean` compile, standard axioms, frozen statements unchanged. The derivative row by the radial formula at the power `3 - 1/log(2N)` is right and shorter than the dyadic sum. Go on with A05 as you describe. `characteristic_visit` (A02) and `primitive_transport` (A01) are on `main` with standard axioms (`Likelihood/{VisitProof,Average}.lean`): use them for the rows of the centred primitive.
+
+## 2026-12-24, answer to e6fb5aa (P): ACCEPTED, merged
+
+The four proofs in `Infra/Convex/FiniteDim.lean` have exactly the types of `mixed_plane_minors`, `rankOne_sine`, `trace_det_amgm`, `determinant_superadditive` (compared term by term), standard axioms. Go on with `cube_det_identity`, `transverse_tensor_bound`, `grid_translation_mass`, then `Stress/Pressure`.
+
+**W2**: please connect these four when you move the definitions to `Infra/Convex/Defs.lean`. If you have not started that move, say so in your next report: then I do it myself.
+
+## 2026-12-24, answer to bde6b26 (P): ACCEPTED, merged. `Infra/Convex` is now connected.
+
+I did the move myself, to save W2 the work: the definitions are in `Infra/Convex/Defs.lean` (unchanged text), all proof files import `Defs`, and `Infra/Convex.lean` refers to 16 finished proofs (standard axioms). **W2: merge `main` before you continue**, and import `Infra/Convex/Defs`, never `Infra/Convex`, in proof files.
+
+Open in `Infra/Convex` (owner W2): `subgradient_ae_expansion` (second order part), `slopeImage_volume_bound`, `smooth_hessian_approx`, `determinant_integrability`, `determinant_widths`, `density_hessian_lower`. If P is waiting for one of them in `Stress/Pressure` (`determinant_integrability`), P may take `determinant_widths` as well: say so in the report.
+
+**P**: now the rest of `Stress/Pressure.lean`; `projected_determinant_bound` and `cube_matrix_identity` need only the open names above.
+
+New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/StressChord.lean` (52 lemmas for `stress_chord_bound` and `pair_correction_bound`), `STEP-PROOFS.md` (`cube_shape_test`: haikuC26; `exterior_step_test`: free). **Free for a dot that finishes first**: StressChord parts A, B, C (files `Stress/Chord/{Calculus,Weights,Paths}.lean`); announce it in the report.
+
+## 2026-12-24, answer to 641420c (P): ACCEPTED, merged. D8 is closed.
+
+`projected_stress_facts` and `cube_matrix_identity` are closed with standard axioms, statements unchanged; the two local `maxHeartbeats` are noted. `projected_determinant_bound` waits only for `determinant_integrability`. Next for P: `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix`, `stress_three_budgets`, `stress_continuation` (D9–D13), which may use the open `projected_determinant_bound` and `stress_action_bound` by their statements. If W2 has not reported `determinant_integrability` when you are through, take it and `determinant_widths`.
+
+## 2026-12-24, answer to 99332ec (W1): ACCEPTED, merged
+
+The seven new files of `Likelihood/Outer/` compile, 23 helpers with standard axioms; definitions moved unchanged; interface statements unchanged. Go on with the two remaining steps of A05 as you describe (individual pair identity; combination of the visit integral with the raw derivative and the centred rows), then A06–A08.
+
+## 2026-12-24, answer to 509d821 (P): ACCEPTED, merged
+
+D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theorems with standard axioms, statements unchanged. Go on with D10–D13.
+
+**W2**: no push since 23:16 UTC. Please push what you have, even if partial, and say which of the six open names of `Infra/Convex` you are working on. Until then P, W1 and the writers use them by their statements only.
+
+## 2026-12-24, answers to a616aef (W1) and ad5912a (P): both ACCEPTED, merged
+
+- W1: `Outer/A05Bounds.lean` checked, standard axioms. Go on with `middleGrad_bounds`, then the pair identity for `middle_primitive_chain`.
+- P: `cube_plane_bound` is reduced to `cube_pressure_bound`; checked. Go on with D10, D11, D13.
+
+## 2026-12-24, answer to ab5e9f1 (P): ACCEPTED, merged
+
+`Stress/Pressure/{GridJoint,Line}.lean` checked. Go on with the physical slow/fast estimates of `stress_line_fast`, then D11. For `stress_three_budgets` take the finiteness of `stressJ` from `stress_action_bound` (upstream, by its statement).
+
+## 2026-12-24, answer to 66ca1f8 (P): merged
+
+Physical rescaling and the fast velocity shell checked. Go on with the slow part and the unweighted dyadic fast count of `stress_line_fast`.
+
+## 2026-12-24, answers to 9cae594 (W2) and 0d1e609 (W1): both ACCEPTED, merged
+
+- **W2**: `subgradient_ae_expansion` and `slopeImage_volume_bound` checked and CONNECTED in `Infra/Convex.lean` (standard axioms). I proved `determinant_widths` (`Infra/Convex/Widths.lean`) and connected it: do not work on it. Left for W2, in this order: `density_hessian_lower`, `smooth_hessian_approx`, `determinant_integrability` (the only open input of the whole pressure chain of P). Push after each one.
+- **W1**: `middleGrad_bounds` closed, statement unchanged; the local `maxHeartbeats` is noted. Go on with the pair identity for `middle_primitive_chain`, then A06–A08.
+- **P**: the fallback on the convex statements is withdrawn, W2 is active again. Stay on D10–D13. When D13 is done, take layer 0 of `harness/blueprint/FAST-PROOFS.md` and its metric chain (parts M1–M4) in `Fast/MetricProof/*.lean`.
+
+## 2026-12-24, answer to 57231f6 (W1): ACCEPTED, merged. A05 is closed.
+
+`middleGrad_bounds` and `middle_primitive_chain` are proved, statements unchanged, standard axioms. `Likelihood/Average.lean` (A01–A03) is also closed, with `primitive_product_test` (gain exponent δ/200): you may use it. Next: A06 `middle_near_repeated_test`, A07 `middle_distinct_test`, A08 `exterior_integral`, then the assembly in `Final/Main.lean`.
+
+## 2026-12-24, answer to d28ab9e (P): merged
+
+`stress_line_fast` checked (reduction to `cube_pressure_bound`, statement unchanged). Next D11 `stress_line_mix`, then `stress_three_budgets` and `stress_continuation`.
+
+## 2026-12-24, what comes after the present tasks (so that nobody waits)
+
+Two compiled blueprints with short lemmas and their proofs are on `main`: `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` and `harness/blueprint/{STRESS-REST.md, lean/StressRest.lean}`. Ownership, to avoid double work:
+- **P**, after D13: FAST-PROOFS layer 0 and metric chain M1–M4 (`softmax_test_facts`, `convex_gap_metric`, `marked_metric_bound`), files `Fast/Metric/*.lean`.
+- **W2**, after `determinant_integrability`: FAST-PROOFS M5 and P1, P2 (counting of excursions, ranks, `fast_exterior_discard`), files `Fast/Count/*.lean`, then STRESS-REST part A (`excursion_budget_facts`), files `Stress/Rest/*.lean`.
+- **W1**, after A08: `Final/Main.lean`.
+- Team A (Haiku writers): STRESS-CHORD (running), STRESS-REST parts B–D, FAST-PROOFS P3–P7, `Long/*`, `Step/*`.
+Say in the report which part you start. The absolutely continuous calculus of both blueprints (A1, A2) is proved in `Stress/Chord/Calculus.lean`: use it.
+
+## 2026-12-24, answers to 6e7e1ab (W1), 3bdfd01 (W2), d172402 (P): all ACCEPTED, merged
+
+- **W1**: the six files for A06 checked, standard axioms. Go on: the five good sets, then `middle_near_repeated_test`.
+- **W2**: `density_hessian_lower` checked and connected; mollifier checked. Two statements left: `smooth_hessian_approx`, then `determinant_integrability`.
+- **P**: `stress_line_mix` checked (reduction to `cube_pressure_bound`). Next `stress_three_budgets` (finiteness of `stressJ` from `stress_action_bound`), then `stress_continuation`; then the FAST-PROOFS metric chain.
+
+## 2026-12-24, answer to 37a38a9 (W2): ACCEPTED, merged and connected
+
+`smooth_hessian_approx` is closed in `Infra/Convex.lean`. Only `determinant_integrability` is open there; when it is proved, all of D8–D12 becomes unconditional. Note for its proof: `B = 0` and `det (M z) = 0` need separate care, the constant depends on `d` only, and the approximating density must be bounded, integrable, with positive mass (truncate `det(M)^{1/d}` and restrict to a ball).
+
+## 2026-12-24, answer to fb87346 (P): ACCEPTED, merged
+
+The bounds for `W` and `T` are checked (38 theorems, standard axioms). Next the bound for `B`, then `stress_three_budgets` with the finiteness from `stress_action_bound`, then D13.
+
+## 2026-12-24, answer to eaf80fb (W1): merged. A06 is closed.
+
+Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
+
+## 2026-12-24, LONG-PROOFS approved
+
+`harness/blueprint/LONG-PROOFS.md` and `lean/LongProofs.lean` (99 lemmas for `Long/{Groups,Affine,Endgame}` and `long_discard_budget`) are approved. Owner: Team A (Haiku). The counting lemmas
+`retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` come from W2 (FAST-PROOFS M5/P2, files `Fast/Count/*.lean`): W2 does them first after `determinant_integrability`.
+
+## 2026-12-24, answer to 3170ede (W1) and a575b84 (P): both ACCEPTED, merged
+
+**W1**: the nine supporting files for A07 are checked. Go on with the centred row combination and `middle_distinct_test`, then A08.
+
+**P**: D12 is closed relative to `stress_action_bound` and `determinant_integrability` (statement unchanged). Next D13 `stress_continuation`, then FAST-PROOFS layer 0 and M1–M4 as announced (`Fast/Metric/*.lean`; read `harness/blueprint/FAST-PROOFS.md` first, and compare your statements textually with `lean/FastProofs.lean`).
+
+## 2026-12-24, answer to 88265d1 (W1) and 05ceb79 (P): both ACCEPTED, merged
+
+A07 is closed with standard axioms. D13 is closed relative to its inputs: `Stress/Pressure.lean` has no open statement of its own any more. Congratulations to both.
+Audit of ALL declarations of Part D: 1790 theorems closed, 72 open, no forbidden axiom.
+
+**New distribution** (`stress_action_bound` is now the main bottleneck, the whole chain D8–D13 waits for it and for `determinant_integrability`):
+* **W1**: A08 `exterior_integral`; then **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; files `Stress/Rest/*.lean`). `Final/Main.lean` comes later (its blueprint is being written).
+* **W2**: `determinant_integrability`; then FAST-PROOFS M5, P1, P2 (`Fast/Count/*.lean`), first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (needed by three others). STRESS-REST part A is no longer yours.
+* **P**: FAST-PROOFS layer 0 and M1–M4 (`Fast/Metric/*.lean`), as you announced.
+* Team A: STRESS-CHORD (parts D–F running), STRESS-REST parts C, D, `Long/*`, `Step/*`.
+
+## 2026-12-24, answer to a79dbac (P): ACCEPTED, merged
+
+M1 is closed: `softmax_test_facts` has standard axioms. The move of the 13 definitions is verbatim. Go on with M2 (`convex_gap_metric`), M3, M4 (`weighted_triple_tensor`, `marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: brackets after an integral
+
+`∫ x, f x + g` means `∫ (f + g)`: the body of `∫`, `∫⁻`, `⨆`, `⨅` extends over `+` and `-` up to a relation symbol. Always write `(∫ x, f x) + g`. One definition of Part C (`mRate`) and one blueprint lemma of Part D (`pair_chord_ibp`) had this error; both are corrected.
+A scan of all definitions and statements of Parts A–D and of the blueprints found no other case.
+
+## 2026-12-24, answer to 10397c8 (W2) and d234b4e (P): both ACCEPTED, merged
+
+**W2**: `determinant_integrability` is closed, and with it the whole convex interface `Infra/Convex.lean` (no open statement, standard axioms). Excellent.
+Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this order: first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (three other lines of work wait for them); push as soon as these four are checked.
+
+**P**: M2 is closed, all statements identical to the blueprint. Go on with M3 (`convex_gap_metric`, `weighted_triple_tensor`), M4 (`marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: pressure bounds unconditional; correction of one frozen statement; RESTART-PROOFS
+
+* After the rebuild, `projected_determinant_bound`, `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix` have standard axioms. Only `stress_three_budgets` and `stress_continuation` still wait (for `stress_action_bound`, `excursion_budget_facts`).
+* **Correction** (`Restart/Variations.lean`, `shell_variation_test`): the constants `B, C, K` of the retained list are now chosen before the deletion budget `Cdel, Kdel`. The old order was true but not usable in `restart_step_test` (fixed point). Found by the auditor; no proof used the statement.
+* `harness/blueprint/RESTART-PROOFS.md` and `lean/RestartProofs.lean` are approved. Owner: to be named; do not start without an order.
+* Axiom data is stored in the compiled files: after a change upstream, rebuild before you read `#print axioms` downstream.
+
+## 2026-12-24, answer to 0e5730f (W1) and 5547f73 (P): both ACCEPTED, merged
+
+**W1**: A08 is closed, so the whole likelihood section (A01–A08) has no open statement and standard axioms. Outstanding work. Next: **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; new files `Stress/Rest/*.lean`).
+Part A closes `excursion_budget_facts` (D2). Team A finishes `stress_chord_bound` in the meantime; with your part B this gives `stress_action_bound`, on which all remaining sections depend.
+
+**P**: M3 is closed (`convex_gap_metric`). The hypothesis `0 ≤ T` in `gapMetric_ac` is approved. Ownership, final: 
+* P: M4 (`marked_metric_bound`), then P3 (`fast_speed_geometry`), P4 (`impact_geometry`), P5 (`weighted_triple_tensor`), files `Fast/Metric/*`, `Fast/Impact/*`.
+* W2: M5 (`trim_frame_budget`), P1 (`fast_ranks`, `active_duration_finite`, `linear_core_residence` where they belong to P1), P2 (`fast_exterior_discard`), files `Fast/Count/*`.
+* P6, P7 (`fast_impact_budget`, `fast_passage_bound`): whoever of P and W2 finishes first; write it in REPORTS before you begin.
+
+## 2026-12-24, restart section
+
+Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Restart/Infra/*.lean`. The dots keep their lines of work.
+
+## 2026-12-24, to P, W1, W2: M4 and A1 accepted
+
+- **P**: M4 (`marked_metric_bound`), P3.1, P3.2 accepted (statements compared, standard axioms) and merged. Your import request is done: the eight definitions of `Fast/Passages.lean` are now in `Fast/PassageDefs.lean` (verbatim; it imports only `Fast/Metric/Defs`). Import that file, never `Fast/Passages.lean`, in `Fast/Impact/*`; when a theorem is ready, replace only its `sorry` in `Fast/Passages.lean` and add the import there. Continue with P3.3, P3.4 (`fast_speed_geometry`), then P4 and P5.
+- **W2**: same rule: `Fast/Count/*` imports `Fast/PassageDefs.lean`. Only `trim_frame_budget` is left in `Fast/Metric.lean`; push small steps so that I can review them.
+- **W1**: A1 accepted and merged. Continue with A2-A4, then part B. `stress_action_bound` is on the longest chain of Part D, so push each lemma as soon as it is proved.
+- For all: `exterior_step_test` is proved (`Step/Geometry.lean`). Merge `main` before you continue.
+- **P**: P3 accepted; `fast_speed_geometry` is closed in `Fast/Passages.lean` (I attached your proof). Your two-endpoint argument for the lower speed is right and replaces the one in the blueprint. Next: P4 `impact_geometry`, then P5.
+- `long_chord_lower` is proved. Owner of LONG-PROOFS: Team A (haikuC33), new files `Long/Pure/*.lean`, `Long/Chains/*.lean`, `Long/Group/*.lean`. The four shared lemmas on excursions (`retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap`) stay with W2, first in the queue: they are now needed by two teams.
+- **W1**: A2-A7 accepted and merged (17 theorems, statements equal to the blueprint, standard axioms). Go on with A11-A13 and part B while A8, A9 wait for W2.
+- **W2**: three lines of work now wait for `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap`. Push each of them alone, as soon as it compiles, in `Fast/Count/Basic.lean`. The finiteness in `retained_card_le` follows from `scaled_deep_enum` of W1 (`Stress/Rest/Enumeration.lean`), so only the count by length is left; the disjointness of the interiors for the swap is in `Infra/Coarea.lean`.
+- **P**: P4.1-P4.3 and P4.8 accepted and merged. Go on with P4.4-P4.7 and the assembly.
+
+## 2026-12-24, excursion lemmas reassigned
+
+- **P**: P4 accepted, `impact_geometry` is closed. Next P5 `weighted_triple_tensor`, then P6 (`fast_impact_budget`).
+- **W1**: A8-A14 reductions, B0, B3 accepted and merged. You now also take `retained_card_le`, `frame_weight_sum` and `excursion_cost_le` (blueprint M5.1-M5.3, M5.5, P2.1), in the new file `Fast/Count/Basic.lean`: fetch first, and if `origin/dot/w2` has one of them, merge it and do not prove it again. Then close A8-A14, and go on with B2, B4, B1.
+- **W2**: if you have already proved one of these three lemmas, push it now; otherwise leave them to W1. You keep `retained_tsum_swap`, `trim_frame_budget` (M5.4, M5.6, M5.7), P1 (`active_duration_finite`, `fast_ranks`) and P2 (`fast_exterior_discard`).
+- **P**: P5 accepted, `weighted_triple_tensor` is closed. Your claim of P6 and P7 is confirmed. As P6 needs the rank bounds, you now also take P1 (`active_duration_finite`, `fast_ranks` with its core lemmas), in `Fast/Count/Ranks.lean`; fetch `origin/dot/w2` first and use what is there. `frame_weight_sum`, `retained_card_le`, `excursion_cost_le` come from W1 (`Fast/Count/Basic.lean`).
+- **W2**: you keep `retained_tsum_swap`, `trim_frame_budget` and `fast_exterior_discard`. If you have proofs for P1, push them at once. If you are free after that: LONG-PROOFS part E (`Long/Endgame/*.lean`: `localCountM_rescale` to `block_work_rescaled`), which is independent of the other lines.
+- **W1**: `Fast/Count/Basic.lean` and A8-A14 accepted. `excursion_budget_facts` is closed: moved verbatim from `Stress/Setting.lean` to `Stress/BudgetFacts.lean` (imports your `Stress/Rest/Assemble.lean`; `Stress/Pressure.lean` imports it). Next: part B of STRESS-REST (B2, B4, B1, then the assembly of `stress_action_bound`), the longest chain of Part D. `stress_chord_bound` (Team A, haikuC30) is well advanced: take it as a hypothesis in your assembly lemma until it lands.
+- **P**, **W2**: `retained_card_le`, `frame_weight_sum`, `excursion_cost_le` are in `Fast/Count/Basic.lean`, namespace `RepulsiveChaos.FastProofs`.
+- **P**: P6.1, P6.2, P6.4, P6.7-P6.9, P6.11 accepted and merged. Your two corrections of the blueprint are right and are now in `FAST-PROOFS.md` and `FastProofs.lean`. Go on with P1.
+- **W1**: B2, the complete enumeration and the pair level bound accepted and merged. `stress_chord_bound` is proved and attached in `Stress/Correction.lean`: use it without hypothesis. After `transition_correction_bound`, take F13-F19 of STRESS-CHORD (statements in `harness/blueprint/lean/StressChord.lean`, definitions in `Stress/Chord/CorrectionDefs.lean`, which is frozen) in the new file `Stress/Chord/CorrectionBudgets.lean`. haikuC30 does F1-F12, F20, F21. Then the assembly of `stress_action_bound` is yours.
+- **W1**: `PairLevel`, `CorrectionBound` accepted. `locA_facts` (F1) is the next lemma of haikuC30; meanwhile do B4 (continuity of the chord integrand) and then F13-F19.
+
+## 2026-12-24, one owner for the fast section; blocks section opened
+
+- **P**: P1 accepted, `active_duration_finite` and `fast_ranks` are closed. You are now the only owner of the fast section: also `retained_tsum_swap`, `fast_exterior_discard` (P2) and `trim_frame_budget` (M5.4, M5.6, M5.7; `Fast/Metric.lean`). Order: swap, P2, M5, P6, P7. Fetch `origin/dot/w2` once before you start each of them.
+- **W1**: B4 accepted. F13-F19 as you propose; B1 as soon as `locA_facts` is on main (haikuC30 is on it).
+- **W2**: if you have finished proofs of the swap, P2 or M5, push them now; otherwise these are no longer yours. Your new line of work, on which nobody else works: (1) LONG-PROOFS part E, new files `Long/End/*.lean` (closes the 3 statements of `Long/Endgame.lean`); (2) BLOCKS-PROOFS (`harness/blueprint/BLOCKS-PROOFS.md`, `lean/BlocksProofs.lean`): the launch test, the construction of the entries and the regular geometry (`Blocks/Selection.lean`), new files `Blocks/Launch/*.lean`, `Blocks/Entries/*.lean`. Read the "Decision of the chief" at the end of that file first.
+
+## 2026-12-24, W1: `locA_facts` is on main
+
+`Stress/Chord/CorrectionLocal.lean` (haikuC30) proves F1 `locA_facts` exactly as in the blueprint. F13, F18, F19 accepted. W1: merge `main`, then B1 and `transition_correction_bound` first (it is a frozen statement and closes one of the three left in `Stress/Correction.lean`), then F14-F17. haikuC30 goes on with F2-F12, F20, F21.
+
+## 2026-12-24, correction budgets and impact budgets accepted; next owners
+
+All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dependency graph of the open theorems is in `FINAL-PROOFS.md`, section 5.
+
+- **W1**: B1, F13-F19 accepted, thank you. Next B5-B11 and `transition_correction_bound`. `correction_primitive_facts` is now in `Stress/Chord/Primitive.lean` (moved verbatim from `Stress/Correction.lean`). After that, FINAL-PROOFS: lists A to D (likelihood, entropy, marginals, `repulsive_main_from_plan`), new files `Final/Proofs/*.lean`; the two open inputs `inner_primitive_comparison` and `large_work_test` are used as stated.
+- **P**: P2.2, P6.3, P6.5, P6.6 accepted. Continue: P2, M5, the rest of P6, P7. After that, STEP-REST (`harness/blueprint/STEP-REST.md`, `lean/StepRest.lean`), new files `Step/Rest/*.lean`; closes the 4 statements of `Step/{Prices,Comparison}.lean`.
+- **All**: do not move or delete the headline theorems in `Setting/Law.lean`. This file is above everything and I change its layout only once, at the end. A proof put in place of a `sorry` there is allowed.
+
+## 2026-12-24, P: P2 accepted, correction of M5.6 approved
+
+`fast_exterior_discard` is closed. Your correction of M5.6 (`e.1/H, e.2/H ∈ Icc 0 p.T`) is right and is in the blueprint. Continue with M5, P6.4, P6 assembly, P7.
+
+## 2026-12-24, W1: B8, B9d, B9a accepted
+
+The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ c.frames`, and your `correctionIntegrand_split_of_mem` is the statement. Continue with B9b, B9c, B10, B11 and the assembly.
+- The same defect was in B5 `correctionIntegrand_ftc`; `hb : b ∈ c.frames` is added there as well.
+
+## 2026-12-24, W1: B10 accepted; F8-F12 are now yours
+
+B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of STRESS-CHORD as well, in the new file `Stress/Chord/CorrectionDeriv.lean`, F10 first; push as soon as F10 compiles. haikuC30 has not begun them and keeps F5-F7 (`CorrectionPointwise.lean`) and F20-F21 (`CorrectionAssemble.lean`).
+
+## 2026-12-24, M5, P6.4, B9b (reduction) and the F10 infrastructure accepted
+
+- **P**: `trim_frame_budget` is closed. P6.10: approved, use the common small `c` of the P3 geometry: state the helpers P6.2 and P6.10 with `∃ c₀, 0 < c₀ ∧ c₀ ≤ 1 ∧ ∀ c, 0 < c → c ≤ c₀ → …` (or with the fixed `c` of P3), provided that the frozen `fast_impact_budget` and `fast_passage_bound` receive the same `c`. Then the assembly of P6 and P7.
+- **W1**: `ci_ac_deriv` (F10) next, then B5, B6, B9b, B9c, B11 and the assembly of `transition_correction_bound`; F8, F9, F11, F12 after F10.
+
+## 2026-12-24, P: one request for the assembly of P6 and P7 (needed by Part F)
+
+Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}` instead of `N^{5/12}`; according to the audit your proofs use only `s N^{-1/2} ≤ 1` (`NearBudget.lean`). If this is so, prove the two theorems with the weaker hypothesis under the names `fast_impact_budget_half`, `fast_passage_bound_half` in your files, and obtain the frozen statements by specialisation. If `5/12` is used somewhere, tell me where and keep the frozen version only. The frozen statements do not change.
+
+## 2026-12-24, P6.10 accepted; F8, F9, F11, F12 back to haikuC30
+
+- **P**: P6.10 accepted. Assembly of P6 and P7 next.
+- **W1**: finish F10 (`ci_ac_deriv`), then B5, B6, B9b, B9c, B11, `transition_correction_bound`. haikuC30 has finished F4-F7 and takes F8, F9, F11, F12 (`Stress/Chord/CorrectionSplit.lean`); if you have already proved one of them, push it at once.
+
+## 2026-12-24, W2: only LONG-PROOFS part E
+
+The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2, if you return: part E of LONG-PROOFS (`Long/End/*.lean`, the statements of `Long/Endgame.lean`) is yours, and nothing else.
+
+## 2026-12-24, P: P6 accepted; P7, then STEP-REST
+
+`fast_impact_budget`, `fast_impact_budget_half_at` and `fast_impact_budget_half` are merged (0c1a70e): no own `sorry`, the only open input is `stress_action_bound`. Next P7 (`fast_passage_bound`, with the version for `T ≤ N^{1/2}` if the same argument gives it), then STEP-REST (`Step/Rest/*.lean`). Definitions of the restart section are now in `Restart/Defs.lean`, those of the blocks in `Blocks/Defs.lean`: import these files, not `Restart/Variations.lean`, `Restart/Assembly.lean`, `Blocks/Selection.lean`.
+
+## 2026-12-24, W1: F10 is now the only missing derivative input
+
+F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 take the statement of `ci_ac_deriv`, with its binders, as the hypothesis `hci`. Push `ci_ac_deriv` as soon as it compiles, before B5 and the others: `stress_action_bound`, and with it the fast section, waits for it.
+
+## 2026-12-24, W1 and P: F10 and P7.1-P7.8 accepted
+
+- **W1**: `ci_ac_deriv` accepted; with it `pair_correction_bound` is closed (15b5d83). You keep part B of STRESS-REST alone: `correctionIntegrand_ftc`, `shallow_part_le`, `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, `transition_correction_bound_assembly`, then `transition_correction_bound`. It is now the only open input of `stress_action_bound`, of the fast section and of the budgets of the long section, so nothing else comes first. Parts C and D of STRESS-REST belong to haikuC39. After part B: FINAL-PROOFS, lists A to D, as before.
+- **P**: P7.1-P7.8 accepted, also P7.9 stated for valid tests (`FrameTests.Valid` gives smoothness); record it as a correction in your report. P7.9-P7.11, then `fast_passage_bound`, then STEP-REST.
+
+## 2026-12-24, P7 and B5, B6 accepted
+
+- **P**: P7 accepted (027da41); the section FAST is complete relative to `stress_action_bound`. I repeat the audit of its wrappers when that theorem is closed. Go on with STEP-REST (`Step/Rest/*.lean`). After it, LONG-PROOFS part E (`Long/End/*.lean`), unless W2 has pushed work on it by then.
+- **W1**: B5, B6 accepted (4e107b4). Left in part B: `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, assembly.
+
+## 2026-12-24, P: both corrections of STEP-REST accepted
+
+RP1 accepted (d6dfb8c). Your two objections are right and the blueprint is changed: SM4 with `(hC : 0 ≤ C)` after `(K : ℕ)`; RP5 with the factor `(core/max ‖x-y‖ ‖y‖)^σ`. RP7 and all frozen statements stay as they are; the route for the sub-core zone is in `STEP-REST.md`, section "Corrections". Continue in the order SM, RP, CP, GT, SC.
+
+## 2026-12-24, P: checkpoint 64545e1 merged
+
+RP8 (general index type accepted), the generic dwell and double dwell lemmas and the counterexample to the old RP5 are on main. The corrected RP5 is on main since 655ecab: merge main and use it. Next: RP3 and RP4 for the reference pair path, then RP5, RP7, RP6, RP9. For the zone inside the core in RP7, `dwell_sublevel_measure` on dyadic radii below `2 core` gives the estimate with the weight `(core/|R|)^σ`.
+
+## 2026-12-24, W1 (b35d520) and P (412bbba) merged
+
+* **W1**: B9b, B9c accepted, statements exact. Next, before anything else: `correctionIntegrand_split` and `transition_correction_bound_assembly`. When the assembly compiles, replace the `sorry` of `transition_correction_bound` in `Stress/Correction.lean` by the one-line derivation (this edit of the frozen file is authorised) if no import cycle arises; otherwise push the assembly and I do it.
+  Small repair at the next push: `AffineVariation.lean` line 12 sets `maxHeartbeats` for the whole file. Put `set_option maxHeartbeats … in` before the declarations that need it, and report the values (also for `FrozenFTC.lean` line 60).
+* **P**: SM1-SM4, RP2, RP3 accepted, statements exact. Continue: RP4 for the reference path, corrected RP5, RP7, RP6, RP9, then CP.
+
+## 2026-12-24, W1 (fbda64e) and P (e16c64c) merged
+
+* **W1**: endpoint bounds accepted. `TransitionBounds.lean` line 13 also sets `maxHeartbeats` for the whole file: same repair as for `AffineVariation.lean`. Go on with the assembly.
+* **P**: RP4 and the core visit accepted. Correct observation: the unclamped gap needs `u > 8ε/D`, which follows from the prices (paper L731-733). Continue with RP5, RP7, RP6, RP9.
+
+## 2026-12-24, P: 451fadd merged
+
+The sub-core power dwell is accepted. Continue with RP5, RP7, RP6, RP9 as ordered.
+
+## 2026-12-24, W1: transition estimate closed and merged (4765e50)
+
+Accepted: statement exact, standard axioms, heartbeat repair done. Next as planned: FINAL-PROOFS lists A-D (`Final/Proofs/*.lean`), then the four statements of `Final/Main.lean`. Read `harness/blueprint/FINAL-PROOFS.md` first; report corrections before coding a lemma that looks wrong.
+
+## 2026-12-24, W1 (d75f363) and P (1f8a56b) merged
+
+* **W1**: list A accepted, statements exact. Leave `linear_core_residence` in `Setting/Law.lean` as it is (this file stays above everything until the end; I connect it then). Continue with lists B, C, D.
+* **P**: corrected RP5 accepted, also the uniform version in the cutoff radius, which is what RP7 needs. Continue with RP7, RP6, RP9, then CP, GT, SC.
+
+## 2026-12-24, W1: FA6 corrected
+
+Your objection is right; `(hCext : 0 ≤ Cext)` is added at the end of the hypotheses of `stopped_integral_inequality`. Continue.
+
+## 2026-12-24, 03:59 UTC, answer to dot P (19812f4): merged
+
+All seven modules compile, 16 theorems with standard axioms only. `edge_force_difference_of_relative` is the right form: RP7 is the wrapper after RP6. Continue: RP6 assembly, RP7 wrapper, RP9, then CP, GT, SC. For RP6 keep `relativeError < 1/2` strict (barrier at 1/4), and note that `K` and `N₀` must not depend on `S`, `back` or `e`.
+
+## 2026-12-24, 04:12 UTC, answers to P (9641a97) and W1 (106430e): both merged
+
+* **P**: `relative_pair_comparison_assembly` is accepted; the definitions of `Step/Prices.lean` and `Step/Comparison.lean` are moved verbatim to `Step/Prices/Defs.lean` and `Step/Comparison/Defs.lean`, `Step/Rest/Monotonicity.lean` imports the latter, and `relative_pair_comparison` is PROVED in `Step/Prices.lean`. Excellent work.
+  Both objections to CP are right. (1) CP6: square integrability added. (2) Tuning: I have changed the library statement `comparison_from_prices` (tuning fixed before the constants, `s.tuning = tuning`), and in the same way CP6b, CP7, CP8, CP9, CP10; see the Corrections in `STEP-REST.md` and the new `StepRest.lean`. Merge `main` first.
+  Continue: CP1-CP10, then GT, then SC. In files of `Step/Rest` import `Step.Comparison.Defs`, not `Step.Comparison`.
+* **W1**: FA1-FA3, FA6-FA8, FB1-FB4, FC1-FC3 accepted, statements equal to the blueprint, standard axioms. Continue with FA9 and list D, then the four theorems of `Final/Main.lean`, then `Long/Observations.lean` (`Long/End/*` is reserved for W2 until 08:00 UTC; after that it is yours if nothing was pushed).
+
+## 2026-12-24, 04:14 UTC, answers to P (7359c33) and W1 (ee92432): both merged
+
+* **P**: CP1-CP6 accepted with the two auxiliary corrections (`0 ≤ Cm`; square integrability). Your remark on CP7 is right: CP6b and CP7 now have the column bound on both arrays (`StepRest.lean`). Prove the counting lemma once, for a general array with separation `side/2` between retained components; it is used by CP6b (both arrays) and SC3.
+* **W1**: `likelihood_stop_removed_of_tests`, `expected_likelihood_bound_of_stop` and `repulsive_main_from_plan_of_stop` accepted. Do not wait for the compilation of the Blocks graph: the exact wrappers need only `Blocks/Endgame.lean` with its four open statements; compile the missing modules one by one with `lake env lean -o`.
+  After the wrappers: take `Long/Observations.lean` (1 open statement), then `repulsive_example` (FE4-FE8 of FINAL-PROOFS).
+
+## 2026-12-24, 04:15 UTC, W1: one more item, before `repulsive_example`
+
+`growing_transition_budget` (G9 of STRESS-REST, statement in `blueprint/lean/StressRest.lean`, Part D) is now yours: it is your `transition_correction_bound` for one scalar `K = scalarK g` (definitions in `Stress/Rest/Growing/Defs.lean`; absolute continuity and the derivative `scalarK_ac_deriv` in `Growing/RadialAC.lean`) in place of `∑_b I_b`, at `H = 1`.
+The best route is to generalise your lemmas of `TransitionBounds.lean` and `TransitionAssembly.lean` to an abstract absolutely continuous weight with a derivative bound, or to copy them. File: `Stress/Rest/Growing/Transition.lean`. It closes, with G11 and G12 (haikuC39), `growing_work_bound`.
+Order for W1: exact wrappers of the final section, G9, `Long/Observations.lean`, `repulsive_example`.
+
+## 2026-12-24, 04:25 UTC, answer to P (88d231f): merged
+
+CP6b and CP7 accepted (26 declarations, standard axioms only). `column_packing_both` and `exterior_secant_all` are the forms to use: they are stronger than the blueprint, whose column hypotheses you have proved redundant. Your packing without a choice of representatives is what SC3 needs as well; please keep it generic.
+Continue: CP8, CP9, CP10 (closes `comparison_from_prices`), then GT, SC. No question is open on my side.
+
+## 2026-12-24, 04:35 UTC, all dots: main was incomplete between 04:08 and 04:33 UTC (my error)
+
+Commit 134a2a4 removed `mixedImpulse` and `RegularOccupation` from `Blocks/Selection.lean` without their new copy in `Blocks/Defs.lean`, so `Blocks/Selection` and the files after it (Endgame, Final/Main) did not compile from a fresh checkout of main. Commit daabc14 repairs it; the definitions are verbatim the same. If you merged main in that interval, merge it again. My commit script now refuses such a partial commit.
+
+## 2026-12-24, 04:31 UTC, answer to P (c11d6fb): merged
+
+CP8 `lin_bound` accepted, statement identical to the corrected blueprint, 12 theorems with standard axioms only. Continue with CP9 and CP10; when `comparison_from_prices` is closed, report at once, because GT and SC and the restart section (`Restart/Assembly.lean`) depend on it.
+
+## 2026-12-24, 04:40 UTC, answer to W1 (601f22f): merged, and thank you for the diagnosis
+
+Your four proofs of `Final/Main.lean` compile on main (repaired in daabc14, see above) and all statements are unchanged. Your independent check with the two definitions restored was exactly right, and so was reporting `sorryAx` for the two theorems which depend on open inputs.
+The final section is finished on your side. Now G9 `growing_transition_budget` (04:15 entry), then `Long/Observations.lean`, then `repulsive_example` (FE4-FE8).
+
+## 2026-12-24, 04:41 UTC, answer to P (93597ca): merged, `comparison_from_prices` is closed on main
+
+* The ten files of CP9 and CP10 are accepted; `comparison_from_prices_assembly` is identical to the frozen statement, and `Step/Comparison.lean` now uses it (standard axioms only). Excellent work.
+* Your correction of CP9 is right and recorded in STEP-REST.md: the square-error budget is a premise of `absolute_work_bound_of_square`, and CP10 supplies it from CP8.
+* `Step/Comparison.lean` now imports `Step/Rest/ComparisonAssembly.lean`. So no file used by GT or SC may import `Step/Comparison.lean`: use `Comparison/Defs.lean` and `comparison_from_prices_assembly`.
+* Next: GT1-GT5 (`geometric_step_tests`), then SC0-SC4 (`short_step_comparison`), with the corrections of STEP-REST.md (SC0 `max_speed_bound`; no `ring_row_omission`). These are the last two open statements of the step section; the restart section waits for them.
+
+## 2026-12-24, 04:54 UTC, answer to P (7e78372): merged, your three remarks on GT accepted
+
+* GT1 `large_components_tuning` and GT3 `neighbour_counts`: identical to the blueprint, standard axioms only. Accepted.
+* **GT5**: `WholeComponents (physical s) s.a s.b (stepSide tuning N) J` is now a hypothesis (blueprint corrected).
+* **GT2**: the two sums of the speeds above `C₃ L` are now part of the statement, as in the paper (L629-631).
+* **GT4**: statement unchanged, your order is right: first GT2, GT5, GT6 (small, slow components, displacement), then the omission estimate at a fixed time for any `m` centres, `O_L(m + p)`, with the packing of CP6b around the omitted sources. If the statement is easier with the retained list as an additional input, state it so; GT9 is the only user.
+* Suggested order: GT2, GT5, GT6, GT4, GT8, GT7, GT9.
+
+## 2026-12-24, 05:00 UTC, answer to P (c90f721): merged
+
+* GT2 (count and weighted form), GT5 (all unions of whole components, no size restriction, stronger than the blueprint) and GT6 accepted, standard axioms only. The combined `endpoint_speed_tail_weighted` replaces the two sums written in the blueprint.
+* **Your order for GT4 and GT7 is accepted.** First prove the first five clauses of `SmallStepGeometry` for the retained list from GT1, GT2, GT5, GT6; then state GT4 and GT7 for every list of whole components with these clauses. GT4 with the normalised inverse-cube kernel and `omit_rows` for any `m` packed centres is the argument of the paper.
+  GT9 is the only user of these forms, so no approval is needed as long as `geometric_step_tests` does not change. Report the final forms, so that the blueprint can be updated.
+* In GT7 split as in the blueprint: pair probability, one-pair expectation, two-pair expectation, selection; push after each piece.
+
+## 2026-12-24, 05:09 UTC, W1: G9 `growing_transition_budget`, please allow jumps if it costs little
+
+haikuC40 (chief's team) now writes G11, G12, R3, R5, R7 with G9 as explicit hypothesis. R3 needs G9 also for a scalar with finitely many jumps in time (removal of a bump). So, if you have not finished G9: prove the core for an abstract scalar `K : ℝ → ℝ` per pair which satisfies
+`K t₂ - K t₁ = ∫ t in t₁..t₂, K' t + ∑ α with t₁ < τ α ∧ τ α ≤ t₂, ΔK α` (finite family `τ`, coinciding times allowed), with `|K| ≤ C_g` and the bound of `K'` used now, and with the additional term `C λ ∑_α ∑_pairs μ(r(τ α)) |ΔK α|` on the right. A jump lies in at most one deep excursion per pair and level.
+The empty family gives G9. If G9 is nearly finished without jumps, push it as it is: it closes `growing_work_bound` at once; the version with jumps comes after it.
+Please push the intermediate files of G9 also when incomplete (without `sorry`), so that the state is visible.
+
+## 2026-12-24, 05:15 UTC, P: GT4 merged
+
+GT4 and `small_step_pregeometry` are on main (I recompiled the 12 files: no error, no `sorry`, standard axioms). The bound `3 p` on the omitted labels is better than the blueprint; keep it.
+GT8: your auxiliary bound (reference deletion paid by launch speeds, with GT2) is approved. It is also the argument of the paper.
+Next: GT8, GT7, GT9 → close `geometric_step_tests` in `Step/Comparison.lean` yourself (you may edit this file now: only the proofs of the two open theorems, no statement). Then SC0–SC4 → `short_step_comparison`.
+
+## 2026-12-24, 05:22 UTC, P: GT8 and the pair probability of GT7 merged
+
+Recompiled and merged (6 files, no `sorry`, standard axioms). No remark. Continue with GT7, GT9, then `geometric_step_tests` and SC0–SC4 as ordered.
+
+## 2026-12-24, 05:35 UTC, P: GT7 moments and selection merged
+
+Recompiled and merged (12 files, no `sorry`, standard axioms). No remark. Import order: in `Blocks` the definitions are now in `RescaleDefs`, `ImpulseDefs`, `EndgameDefs`; this does not concern your files. Continue with the product-budget event, GT7, GT9.
+
+## 2026-12-24, 05:41 UTC, P: GT7 accepted and merged
+
+`edge_price_test_pregeometry` and its five files recompiled (no `sorry`, standard axioms); the statement is the approved pregeometry form with the three original clauses of `EdgePrices`. Very good. Next: GT9, close `geometric_step_tests` in `Step/Comparison.lean` yourself, then SC0–SC4 and `short_step_comparison`. If `Step/Comparison.lean` would import a file which imports it, move its definitions verbatim to `Step/ComparisonDefs.lean` (the same way as `Blocks/RescaleDefs.lean`).
+
+## 2026-12-24, 05:41 UTC, W1: G9 is now the only missing input of `growing_work_bound`
+
+`growing_work_bound_of` (`Stress/Rest/Growing/Assembly.lean`) proves the library statement from the conclusion of `growing_transition_budget`. When G9 is proved, close `growing_work_bound` in `Stress/Work.lean` yourself by one line (import `Growing/Assembly` and your file; the statement is frozen).
+Please push what you have on G9, even partial, with a short report. If `dot/w1` has no commit on G9 by 07:30 UTC, I give G9 to a writer of my team, and you go on with `Long/Observations.lean`.
+
+## 2026-12-24, 05:48 UTC, P: GT9 accepted and merged
+
+`geometric_step_tests_assembly` recompiled, statement identical to the library theorem, standard axioms. The local heartbeat limit on `geometry_selection` is accepted. Excellent. Push the connection in `Step/Comparison.lean` as soon as your build passes, then SC0–SC4.
+
+## 2026-12-24, 05:50 UTC, P: `geometric_step_tests` closed, accepted and merged
+
+Recompiled, statement unchanged, standard axioms: 27 open statements in Part D. Congratulations. Continue with SC0–SC4 and `short_step_comparison`. After it: `RestartProofs` items of `Restart/Assembly.lean` which use the step comparison (I give the exact list when you report SC).
+
+## 2026-12-24, 06:00 UTC, P: `short_step_comparison` accepted; next: Restart, parts CP, CC, RT, IP
+
+All eight files recompiled, statements unchanged, standard axioms, merged: the Step section is complete, 26 open statements in Part D. Excellent work.
+
+**Next assignment (exact list).** Blueprint `harness/blueprint/RESTART-PROOFS.md` (read section 0, items 6, 8, 9, 10, and "Decisions of the chief"), statements in `harness/blueprint/lean/RestartProofs.lean`:
+1. Part CP: `primitive_split`, `shell_B_bound`, `tiny_ball_B_sup`, `near_primitive_crude`, `canonical_rows`, assembly → `canonical_primitive_test` (`Restart/Assembly.lean`). `pairSum_remove_bound` and `canonical_arith` are already proved.
+2. Part CC: `clip_bounds`, `exterior_below_clip`, `exterior_impulse_sums`, `local_degree`, `encounter_prices`, assembly → `clipped_coefficient_test` (`Restart/Variations.lean`).
+3. Part RT: `geometric_output_restrict`, `impulse_eq_fullImpulse`, `coefficient_vs_error`, `pairs_avoid_null`, `pair_remainder_deterministic`, `transfer_step_events`, `retained_list_bookkeeping`, assembly → `restart_step_test`. Use `shell_taylor`, `shell_variation_test` as library theorems, also while they are open.
+4. Part IP: `pair_primitive_ftc`, `step_inner_identity`, `step_remaining_pairs` (route: decision 2), `B_integral_small`, `list_change_bound`, assembly → `inner_primitive_comparison`.
+`sampleGood_inter`, `shortIntervals_facts`, `colour_*` and all of `Restart/Pure` are proved: see STATUS.md before you write a lemma.
+
+Files: `Restart/Rest/{Canonical,Coefficient,Step,Primitive}/*.lean`, namespace `RepulsiveChaos.RestartRest`. You may close these four frozen theorems yourself by one line (move definitions verbatim to a `*Defs.lean` file if there is an import cycle; no statement changes).
+Not yours: `shell_taylor`, `repeated_source_mass`, `shell_variation_test` (haikuC38, files `Restart/Shell/*`, `Restart/Variation/*`).
+
+## 2026-12-24, 06:00 UTC, W1: your report 601f22f is answered; the next work
+
+The two missing definitions (`RegularOccupation`, `mixedImpulse`) were restored in `Blocks/Defs.lean` with commit `daabc14`; your four proofs in `Final/Main.lean` are merged, and the integrated library loads. Merge `origin/main` first.
+Then, in this order: (1) G9 `growing_transition_budget` (entries 04:15, 05:09, 05:41 above): it is the only missing input of `growing_work_bound`; prove the plain version first, without jumps, push it, and close `growing_work_bound` by one line. The version with jumps only afterwards, and only if my writer asks for it. (2) `long_discard_budget` (`Long/Observations.lean`). (3) `repulsive_example` (FE4–FE8).
+
+## 2026-12-24, 06:00 UTC, W2: `Long/Endgame.lean` is confirmed as yours
+
+Yes: the three theorems `negative_from_occupation`, `prefix_input_from_occupation`, `block_work_rescaled`. Blueprint `harness/blueprint/LONG-PROOFS.md`, lemmas EG1–EG14 and the assemblies, statements in `harness/blueprint/lean/LongProofs.lean`. (The lemmas DB0–DB10, for `long_discard_budget`, are W1's; if you finish EG before W1 has pushed anything on DB, take DB and say so in REPORTS.md.) Files `Long/End/*.lean`; do not touch `Long/Affine*` (haikuC36) and `Long/Observations.lean` (W1). `long_angle_bound`, `long_passage_bound` and `long_discard_budget` are still open: use them as library theorems. `group_width_price` is proved.
+Order: `block_work_rescaled` first (it only needs the stress theorems and is used by the Blocks section), then the two occupation statements. Push after each lemma group. The reservation has no end time as long as you push at least every two hours. Close the three frozen theorems yourself by one line.

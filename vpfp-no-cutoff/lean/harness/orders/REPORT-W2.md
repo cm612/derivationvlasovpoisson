@@ -1,5 +1,95 @@
 # dot W2 report
 
+## 2026-12-24 — `29fa7ab2`, `489fd76a`, `d1199f76`, `5e6706a2` — Part D convex-analysis interface closed
+
+- **PROVED**: `DeterminantPowers.lean` (scalar power and mass estimates), `HessianAction.lean` (uniqueness of slope expansion and almost-everywhere positive semidefiniteness of smooth Hessians), and `DeterminantIntegrability.lean` (exact `determinant_integrability`). The bounded ball truncations of the determinant power have a common mass bound by the Hessian lower bound, the trace–determinant inequality, and Fatou. Monotone convergence removes both truncations. Zero truncation mass is handled separately; no assumed determinant integrability.
+- **CONNECTED**, `Infra/Convex.lean`: replaced the final placeholder with the checked proof, without changing the statement. The pinned package build passed, and all 22 public theorems audit to exactly `[propext, Classical.choice, Quot.sound]`.
+
+## 2026-12-24 — `0f0c9227`, `e8f7c939`, `dbff4c85` — X4 smooth Hessian approximation
+
+- **PROVED**, `MollifierHessian.lean`: fixed-kernel Hessian formula, localized error comparison, and affine change of scale. `fixed_convolution_hessian_bound` uses a local 600,000-heartbeat allowance.
+- **PROVED**, `MollifierQuadratic.lean`: a centered kernel preserves the Hessian of an affine quadratic, with only an additive constant in the mollified function.
+- **PROVED**, `SmoothApprox.lean`: `smooth_hessian_approx`, exactly the frozen statement. Each test is convex, smooth, 1-Lipschitz, and has a globally bounded Hessian. The quadratic remainder on the fixed unit ball gives convergence after cancelling the two powers of the smoothing scale. All three audited results use only `[propext, Classical.choice, Quot.sound]`.
+- Next: `determinant_integrability` by the density comparison, trace–determinant inequality, and Fatou.
+
+## 2026-12-24 — `b052fcb4` — X4 mollification infrastructure
+
+- **PROVED**, `Mollifier.lean`: the normalized compactly supported smooth unit kernel and its rescaled averages, including `mollify_convexLip` and `mollify_smooth`. The two theorems audit to `[propext, Classical.choice, Quot.sound]`.
+- **OPEN**, `smooth_hessian_approx`: next establish the uniform Hessian bound and convergence by the second-order expansion and the fixed-kernel convolution derivative formula.
+
+## 2026-12-24 — `a41667ab` — X3 Hessian density lower bound
+
+- **PROVED**, `DensityHessian.lean`: `density_hessian_lower` has the frozen statement. Divide the slope-volume comparisons by the positive finite ball volume, apply Lebesgue differentiation, and send the determinant slack to zero. `mapMatrix_posSemidef` and `det_mapMatrix` identify the determinant and its sign. All three use only `[propext, Classical.choice, Quot.sound]`.
+- Team A connected the two earlier X3 proofs and proved `determinant_widths`. Next: `smooth_hessian_approx`, then `determinant_integrability`.
+
+## 2026-12-24 — `0bce2de8`, `061b0178` — X3 quadratic expansion and local volume
+
+- **PROVED**, `ProxTaylor.lean`: `RepulsiveChaos.ConvexProof.subgradient_ae_expansion`, with the frozen statement. The residual along each line is absolutely continuous. Its derivative is bounded by the slope error almost everywhere, by the supporting inequality and the scalar derivative at a local minimum. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- **PROVED**, `SlopeVolume.lean`: `RepulsiveChaos.ConvexProof.slopeImage_volume_bound`, with the frozen statement. Use a closed thickening of the compact linear image of the unit ball and continuity of volume; the same Haar formula covers zero determinant. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- Team A's interface split is on main. The two new proof modules are ready to connect; this checkpoint does not edit the interface containing the remaining open proofs. Next I am working on `density_hessian_lower` and `smooth_hessian_approx`, then their application to `determinant_integrability`. `determinant_widths` is independent.
+
+## 2026-12-23 — `5ca94dcf` — X3 almost-everywhere first order
+
+- **PROVED**, `ProxExpansion.lean`: `subgradient_ae_first_order`, with a symmetric nonnegative map and a uniform estimate over all nearby supporting slopes. Standard axiom audit: `[propext, Classical.choice, Quot.sound]`. Symmetry is inherited from the inverse proximal derivative; positive semidefiniteness follows by the monotonicity of supporting slopes.
+- The exact `subgradient_ae_expansion` still needs the radial quadratic estimate; work proceeds on that and the local volume bound.
+
+## 2026-12-23 — `e38f7d75` — X3 uniform first-order estimates
+
+- **PROVED**, `ProxExpansion.lean`: `proximal_lift_local` and `proximal_inverse_expansion`, both using only `[propext, Classical.choice, Quot.sound]`. First, compactness of the image of the bounded marks outside a neighborhood controls all nearby supporting marks simultaneously. Then inversion of the local derivative transfers its remainder bound to the supporting slopes, uniformly over the whole subdifferential.
+- Next: combine these with almost-everywhere regularity and proximal symmetry, derive the quadratic expansion, and then prove the local volume bound.
+
+## 2026-12-23 — `cecb5f0d` — X3 proximal symmetry
+
+- **PROVED**, `ProxSymmetry.lean`: `prox_fderiv_symmetric`, audit `[propext, Classical.choice, Quot.sound]`. The proximal map is the gradient of the scalar function obtained by maximizing the affine score minus the convex energy and its quadratic penalty. Testing the optimizers at both data points gives a derivative remainder bounded by `‖u‖²`. Symmetry is then the general second-derivative symmetry theorem, so no line-integration around a parallelogram is needed.
+- This is an auxiliary step toward the exact X3 subgradient expansion; that statement is still open.
+
+## 2026-12-23 — Part D resumed: X2 and the first X3 lemmas
+
+- **PROVED** `e2ed62ca` (`SlopeLimit.lean`), `30f2ee2d` (`NormalizedCompact.lean`), `c009ca94` (`AtomicLaw.lean`), and `077bd69e` (`DensitySupport.lean`): the closed-ball density-support estimate and the slope-image upper limit. Finite measurable approximations of the identity give the atomic laws; local uniform compactness and the closed support graph pass the mass bound to the limit.
+- **PROVED** `ab79e93c` (`Proximal.lean`) and `2088c281` (`ProxRegular.lean`): `prox_exists` and `proximal_regular_ae`. At differentiability points the support slope is unique. The nondifferentiability set has null Lipschitz image by Euclidean Hausdorff measure, and the differentiable singular set has null image by the zero-Jacobian lemma.
+- All four main declarations in `RepulsiveChaos.ConvexProof` match the given statements and audit `[propext, Classical.choice, Quot.sound]`. The already checked helper imports were retained.
+- The proposed move into `Infra/Convex/Defs.lean` and rewiring of the frozen interface are held back: `Infra/Convex.lean` still contains the original unfinished X3–X5 placeholders and is not a finished file. Only the separate checked proof files were pushed; the shared interface remains unchanged.
+- Next: X3 uniform subgradient expansion and quadratic expansion, then local volume and the remaining determinant estimates.
+
+## 2026-12-23 — `c0b8f7ba` — E8 path bound; Part C assignment complete
+
+- **PROVED**, `Endgame/PathBound.lean`: `path_bound_part_of` (from the good-stop statement) and `path_bound_part` (discharging that input using the checked exit estimates for both signs). Exact blueprint statement; no extra hypotheses and no heartbeat override. Both axiom audits: `[propext, Classical.choice, Quot.sound]`.
+- The path error combines the comparison block entropy and the switching cost: when `k/N^(1/3) ≤ 1`, the switching cost at scale `k/N^(1/3)` is at most its square root. Otherwise use the trivial total variation bound. Small particle numbers are covered by increasing the constant.
+- Part C assignment is complete. Next, Part D `Infra/Convex` as directed.
+
+## 2026-12-23 — E8 occupation costs
+
+- `fbcf4946`, `Endgame/Close.lean`: exposed the existing shell-crossing integrand and added a reusable Markov bound and the summation of pair-reaching probabilities. This reuses the pathwise crossing, including a first hit at the global stop.
+- `c5291d9d`, `Endgame/Inner.lean`: factored the diagonal/off-diagonal count and proved its integrated version by joint measurability and Tonelli. No change to the uniform E3 conclusion.
+- `74fca104`, `Endgame/Integrand.lean`: exposed the already checked integrability of the instantaneous inner-cost observable.
+- **PROVED** `3b3278b6`, `Endgame/Note.lean`: `labels_bound_note`, `inner_bound_timeint`, `calA_bound_note`. Exact blueprint conclusions, with no extra hypotheses. Audit for all three (including their helpers): `[propext, Classical.choice, Quot.sound]`; no heartbeat override. The improved shell occupation bounds the hitting cost; the integrated diagonal terms use pair occupation, while off-diagonal terms use the E3 triple estimate. The generic Gronwall step now yields exponent `2/3`.
+- Next: final E8 assembly `path_bound_part` with the checked good stop for both signs, then Part D.
+
+## 2026-12-23 — `b2ca9a5d` — E5 complete
+
+- **PROVED**, `Endgame/CalA.lean`: `calA_bound`, with the exact blueprint conclusion and no extra hypotheses; the comparison facts are taken directly from `Endgame/Comparison.lean`.
+- **PROVED** reusable `CompSetting.calA_source_gronwall`, from Fubini and the time integrability of the drift. The source need only satisfy its bound after time integration, as required for E8. Both this theorem and the coarse bound audited `[propext, Classical.choice, Quot.sound]`. No heartbeat override.
+- Next: the `comp_block_tv` specialization of Team A’s `comp_block_of_calA`, then E8.
+
+## 2026-12-23 — `6cce6f6` — E5 drift estimate
+
+- **PROVED**, `Endgame/Integrand.lean`: `integrand_cost_bound` and `integrand_bound`, audited `[propext, Classical.choice, Quot.sound]`. The latter has the blueprint conclusion with the same three E2 hypotheses as E4. No heartbeat override.
+- The generic estimate keeps the expected removed-label count and expected inner-field square as separate nonnegative costs. The E3 estimates specialize them for the coarse bound, while the occupation estimates can be substituted after time integration.
+- Under the new division of work, W2 has not edited `Endgame/Block.lean`. The common-submeasure proof of `switch_cost` is available if useful: restrict the sample law to the event `T < ζ` and all first `k` labels active, push that restriction forward by either path map, and use `tvDist_of_ge/le` through the common submeasure.
+
+## 2026-12-23 — `f255e893` — E4 centered force
+
+- **PROVED**, `Endgame/Integrand.lean`: `CompSetting.likelihood_transfer` and `Y_second_moment`, with the exact E2 hypotheses `delta_good`, `comp_eq_original` (for the second estimate), and `comp_entropy_time` supplied as conditional inputs until Comparison is merged. Both audited `[propext, Classical.choice, Quot.sound]`; no heartbeat override.
+- The comparison map uses an a.e.-equal measurable version for entropy and integration. On the active labels, the original good row bound survives torus wrapping; thinning and likelihood transfer then give the stated moment. The auxiliary exceptional probability `C N^{-10}` is absorbed into `N^{-9}` by increasing the threshold for `N`.
+- Next: E5 force decomposition and Gronwall, factoring out the label and inner-force costs as reusable inputs for the E8 improvement.
+
+## 2026-12-23 — `059c02c6`, `b4945222` — E3 complete
+
+- **PROVED**, `Endgame/Inner.lean`: `inner_bound`. Expand the square after the triangle inequality; the pair-dual estimate covers the diagonal and the triple-dual estimate covers distinct partners. The number of off-diagonal terms leaves one factor of `N` after normalization. The global stop remains inside each expectation.
+- **PROVED**, `Endgame/Bias.lean`: `bias_bound`. The density is restricted to the cell using its support, and its `L¹` norm is one. Absolute integrability justifies subtracting the convolutions. The near-field bound gives the exact exponent.
+- Both match the blueprint, with no additional assumptions or heartbeat overrides. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
+- Next: likelihood wrapper and `Y_second_moment`, then E5–E6 and the newly assigned E8. Keep the Gronwall inputs reusable for the improved E8 sources.
+
 ## 2026-12-23 — `da613db` — E3 reach and label count
 
 - **PROVED**, `Endgame/Close.lean`: `pair_reach_bound`, `mAct_le_reach`, and `labels_bound`. Exact blueprint conclusions; no additional assumptions. Axiom audit for all three: `[propext, Classical.choice, Quot.sound]`. No heartbeat override.
@@ -7,7 +97,7 @@
 - Next: `inner_bound`, `bias_bound`, then E4–E6 in order.
 
 ## 2026-12-23 — `da85a728`, `e3a40ae7` — E3 initial close pairs
- 
+
 - **PROVED** at `2293c98c`: `Endgame.shell_crossing_interval`, the continuous-radius crossing from 2b to b. Axiom audit: `[propext, Classical.choice, Quot.sound]`. The subsequent pathwise cost can use the Lipschitz bound on the distance to the period lattice rather than differentiating that distance.
 
 

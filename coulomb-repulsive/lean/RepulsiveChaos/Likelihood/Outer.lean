@@ -1,30 +1,16 @@
 module
-public import RepulsiveChaos.Likelihood.Average
+public import RepulsiveChaos.Likelihood.Outer.DistinctProof
+public import RepulsiveChaos.Likelihood.Outer.ExteriorAlgebra
+public import RepulsiveChaos.Likelihood.Outer.ExteriorIntegralTools
+public import RepulsiveChaos.Likelihood.Outer.ExteriorTransfer
+public import RepulsiveChaos.Likelihood.Outer.ExteriorCaps
+public import RepulsiveChaos.Likelihood.Outer.ExteriorProof
 
 @[expose] public section
 namespace RepulsiveChaos
-open MeasureTheory Set
+open MeasureTheory Set Filter Topology
 open Classical
 open scoped ENNReal
-
-noncomputable def forceRow {N : ℕ} (δ σ : ℝ) (f : ℝ → Phase → ℝ)
-    (t : ℝ) (Z : Config N) (i j : Fin N) : Pos :=
-  if i = j then 0 else
-    charge N • coreForce (coreRadius δ N) σ ((Z i).1-(Z j).1) -
-      ((N:ℝ)-1)⁻¹ • E f t (Z i).1
-
-noncomputable def middleGrad (χ : ℝ → ℝ) (δ σ : ℝ) (N : ℕ)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
-    (t : ℝ) (z z' : Phase) : Pos :=
-  gradient (fun v : Pos =>
-    primitiveP f φ (middleForce χ δ σ N) N (avgTau δ N) t (z.1,v) z') z.2
-
-noncomputable def tripleForceError {N : ℕ} (χ : ℝ → ℝ) (δ σ : ℝ)
-    (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
-    (t : ℝ) (Z : Config N) : ℝ :=
-  ∑ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i),
-    ∑ k ∈ Finset.univ.filter (fun k => k ≠ i),
-      inner ℝ (middleGrad χ δ σ N f φ t (Z i) (Z j)) (forceRow δ σ f t Z i k)
 
 /-- A04: outer forcing test with constant independent of confidence a
 (N₀ may depend on a). This quantifier order is required in the stop argument. -/
@@ -38,7 +24,7 @@ theorem outermost_test (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)
         productLaw f t N {Z | C*a*likelihoodScale δ N <
           |scoreSum f (outerForce χ δ σ N) t Z|} ≤
           ENNReal.ofReal (Real.exp (-a*likelihoodScale δ N)) := by
-  sorry
+  exact outermost_test_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A05: velocity derivative of the smooth middle kernel, separately centred
 in the fresh mark. Both absolute rows are bounded; derivatives are genuine
@@ -58,7 +44,7 @@ theorem middleGrad_bounds (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)
         Integrable (fun z' => ‖g z' z‖) (markLaw f t) ∧
         (∫ z', ‖g z z'‖ ∂markLaw f t) + (∫ z', ‖g z' z‖ ∂markLaw f t) ≤
           C*logScale N^K*charge N*(avgTau δ N)^2) := by
-  sorry
+  exact middleGrad_bounds_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A05: exact actual-path chain rule for the middle primitive sum. -/
 theorem middle_primitive_chain (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)
@@ -75,7 +61,7 @@ theorem middle_primitive_chain (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ
         (-scoreSum f K t Zt +
           pairSum Finset.univ (primitiveB f φ K N (avgTau δ N) t) Zt +
           tripleForceError χ δ σ f φ t Zt) t := by
-  sorry
+  exact middle_primitive_chain_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A06: near pair and repeated source price, with strict gain in p.
 The small core part is factored through the signed g-row before taking
@@ -97,7 +83,7 @@ theorem middle_near_repeated_test (δ σ T pad Cdata cdata a : ℝ)
           (∑ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ ‖(Z i).1-(Z k).1‖ ≤ s2), D i k)| +
         (∑ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ s2 < ‖(Z i).1-(Z j).1‖),
           |inner ℝ (g (Z i) (Z j)) (D i j)|) ≤ likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact middle_near_repeated_test_proof δ σ T pad Cdata cdata a χ hχ hδ hδ' hσ hσ' ha
 
 /-- A07: distinct triple sum on r>s² with signed conditional centring,
 fixed colour fibres and conditional_signed_test. -/
@@ -115,7 +101,7 @@ theorem middle_distinct_test (δ σ T pad Cdata cdata a : ℝ)
               (scatterS δ N)^2 < ‖(Z i).1-(Z k).1‖),
               inner ℝ (middleGrad χ δ σ N f φ t (Z i) (Z j)) (forceRow δ σ f t Z i k)|
             ≤ likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact middle_distinct_test_proof δ σ T pad Cdata cdata a χ hχ hδ hδ' hσ hσ' ha
 
 noncomputable def likelihoodEnvelope {N : ℕ} (δ σ : ℝ) (f : ℝ → Phase → ℝ)
     (Z : Config N) (u : ℝ) : ℝ :=
@@ -142,6 +128,6 @@ theorem exterior_integral (δ σ T pad Cdata cdata : ℝ)
               u (particleFlow δ σ u Z)| ≤
             C_B*likelihoodScale δ N*(N:ℝ)^(-γ) +
               C*(∫ u in Icc 0 t, likelihoodEnvelope δ σ f Z u) := by
-  sorry
+  exact exterior_integral_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 end RepulsiveChaos

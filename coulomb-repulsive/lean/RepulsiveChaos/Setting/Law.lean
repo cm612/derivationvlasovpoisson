@@ -114,6 +114,27 @@ theorem linear_core_residence (T : ℝ) (hT : 0 ≤ T) :
     ∃ x v : ℝ → ℝ, 0 < x 0 ∧ v 0 = 0 ∧
       (∀ t, HasDerivAt x (v t) t ∧ HasDerivAt v (2*x t) t) ∧
       ∀ t ∈ Icc 0 T, 0 < x t ∧ x t < 1 := by
-  sorry
+  have hs : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs0 : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
+  set s := Real.sqrt 2 with hsdef
+  have hp : ∀ t : ℝ, HasDerivAt (fun t : ℝ => Real.exp (s * t)) (Real.exp (s * t) * s) t := fun t => by
+    simpa using ((hasDerivAt_id t).const_mul s).exp
+  have hm : ∀ t : ℝ, HasDerivAt (fun t : ℝ => Real.exp (-s * t)) (Real.exp (-s * t) * -s) t := fun t => by
+    simpa using ((hasDerivAt_id t).const_mul (-s)).exp
+  set ε : ℝ := 1 / (4 * Real.exp (s * T)) with hε
+  have hε0 : 0 < ε := by positivity
+  refine ⟨fun t => ε * (Real.exp (s * t) + Real.exp (-s * t)),
+    fun t => ε * (Real.exp (s * t) * s + Real.exp (-s * t) * -s), by simpa using hε0, by simp,
+    fun t => ⟨((hp t).add (hm t)).const_mul ε, ?_⟩, fun t ht => ⟨by positivity, ?_⟩⟩
+  · refine ((((hp t).mul_const s).add ((hm t).mul_const (-s))).const_mul ε).congr_deriv ?_
+    linear_combination ε * (Real.exp (s * t) + Real.exp (-s * t)) * hs
+  · have h1 : Real.exp (s * t) ≤ Real.exp (s * T) :=
+      Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ht.2 hs0.le)
+    have h2 : Real.exp (-s * t) ≤ Real.exp (s * T) :=
+      Real.exp_le_exp.2 (by nlinarith [mul_nonneg hs0.le ht.1, mul_nonneg hs0.le hT])
+    calc ε * (Real.exp (s * t) + Real.exp (-s * t)) ≤ ε * (2 * Real.exp (s * T)) :=
+          mul_le_mul_of_nonneg_left (by linarith) hε0.le
+      _ = 1 / 2 := by rw [hε]; field_simp; norm_num
+      _ < 1 := by norm_num
 
 end RepulsiveChaos
