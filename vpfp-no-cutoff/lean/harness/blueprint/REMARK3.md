@@ -179,3 +179,8 @@ note's L189-190 claim for the forward solutions. Proof: literally `forward_part_
 ## Correction 2026-12-24
 
 `trace_L1` and `mR_initial` need the hypothesis `0 < T`: for `T = 0` the class only prescribes the local trace, and mass escaping to infinity in `x` is a counterexample (haikuC28). The two theorems of the Remark do not change; for `T = 0` they are vacuous.
+
+## Correction (2026-12-24): `pdeOp_lower` needs `0 ≤ R`
+
+For `R < 0` the indicator `‖v‖ < R` is empty while `R^10 > 0`, and the inequality fails (counterexample of haikuC28: `R = -1`, `E = 0`,
+`χ'(x) = (1 + sin x₁)/2`, `v = (-1/2,0,0)`). Hypothesis `0 ≤ R` added; the unused argument `χ : ℝ → ℝ` removed. The only use is with `R ≥ 2`. No claim of the paper is concerned.

@@ -204,7 +204,7 @@ theorem phi_approx (n : ℕ) : ∃ Φ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞)
 
 /-- Pointwise lower bound for `pdeOp` of the test `χ(x) Φ(R^{10} - |v|^{10})`: the Laplacian of the test has the favourable
 sign on the boundary (`Φ'' ≥ 0`) and `Δ|v|^{10} = 110 |v|^8`. -/
-theorem pdeOp_lower (I : Interaction) (R : ℝ) (Φ χ : ℝ → ℝ) (E : Pos → Pos) (χ' : Pos → ℝ)
+theorem pdeOp_lower (I : Interaction) (R : ℝ) (hR : 0 ≤ R) (Φ : ℝ → ℝ) (E : Pos → Pos) (χ' : Pos → ℝ)
     (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦ0 : ∀ s, s ≤ 0 → Φ s = 0) (hΦ1 : ∀ s, 0 ≤ deriv Φ s ∧ deriv Φ s ≤ 1)
     (hΦ2 : ∀ s, 0 ≤ iteratedDeriv 2 Φ s) (hχ : ContDiff ℝ (⊤ : ℕ∞) χ') (hχ0 : ∀ x, 0 ≤ χ' x) (hχ1 : ∀ x, χ' x ≤ 1)
     (z : Phase) :
