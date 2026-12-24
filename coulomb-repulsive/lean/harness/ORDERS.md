@@ -556,3 +556,27 @@ Please push what you have on G9, even partial, with a short report. If `dot/w1` 
 ## 2026-12-24, 05:50 UTC, P: `geometric_step_tests` closed, accepted and merged
 
 Recompiled, statement unchanged, standard axioms: 27 open statements in Part D. Congratulations. Continue with SC0–SC4 and `short_step_comparison`. After it: `RestartProofs` items of `Restart/Assembly.lean` which use the step comparison (I give the exact list when you report SC).
+
+## 2026-12-24, 06:00 UTC, P: `short_step_comparison` accepted; next: Restart, parts CP, CC, RT, IP
+
+All eight files recompiled, statements unchanged, standard axioms, merged: the Step section is complete, 26 open statements in Part D. Excellent work.
+
+**Next assignment (exact list).** Blueprint `harness/blueprint/RESTART-PROOFS.md` (read section 0, items 6, 8, 9, 10, and "Decisions of the chief"), statements in `harness/blueprint/lean/RestartProofs.lean`:
+1. Part CP: `primitive_split`, `shell_B_bound`, `tiny_ball_B_sup`, `near_primitive_crude`, `canonical_rows`, assembly → `canonical_primitive_test` (`Restart/Assembly.lean`). `pairSum_remove_bound` and `canonical_arith` are already proved.
+2. Part CC: `clip_bounds`, `exterior_below_clip`, `exterior_impulse_sums`, `local_degree`, `encounter_prices`, assembly → `clipped_coefficient_test` (`Restart/Variations.lean`).
+3. Part RT: `geometric_output_restrict`, `impulse_eq_fullImpulse`, `coefficient_vs_error`, `pairs_avoid_null`, `pair_remainder_deterministic`, `transfer_step_events`, `retained_list_bookkeeping`, assembly → `restart_step_test`. Use `shell_taylor`, `shell_variation_test` as library theorems, also while they are open.
+4. Part IP: `pair_primitive_ftc`, `step_inner_identity`, `step_remaining_pairs` (route: decision 2), `B_integral_small`, `list_change_bound`, assembly → `inner_primitive_comparison`.
+`sampleGood_inter`, `shortIntervals_facts`, `colour_*` and all of `Restart/Pure` are proved: see STATUS.md before you write a lemma.
+
+Files: `Restart/Rest/{Canonical,Coefficient,Step,Primitive}/*.lean`, namespace `RepulsiveChaos.RestartRest`. You may close these four frozen theorems yourself by one line (move definitions verbatim to a `*Defs.lean` file if there is an import cycle; no statement changes).
+Not yours: `shell_taylor`, `repeated_source_mass`, `shell_variation_test` (haikuC38, files `Restart/Shell/*`, `Restart/Variation/*`).
+
+## 2026-12-24, 06:00 UTC, W1: your report 601f22f is answered; the next work
+
+The two missing definitions (`RegularOccupation`, `mixedImpulse`) were restored in `Blocks/Defs.lean` with commit `daabc14`; your four proofs in `Final/Main.lean` are merged, and the integrated library loads. Merge `origin/main` first.
+Then, in this order: (1) G9 `growing_transition_budget` (entries 04:15, 05:09, 05:41 above): it is the only missing input of `growing_work_bound`; prove the plain version first, without jumps, push it, and close `growing_work_bound` by one line. The version with jumps only afterwards, and only if my writer asks for it. (2) `long_discard_budget` (`Long/Observations.lean`). (3) `repulsive_example` (FE4–FE8).
+
+## 2026-12-24, 06:00 UTC, W2: `Long/Endgame.lean` is confirmed as yours
+
+Yes: the three theorems `negative_from_occupation`, `prefix_input_from_occupation`, `block_work_rescaled`. Blueprint `harness/blueprint/LONG-PROOFS.md`, parts EG and DB, statements in `harness/blueprint/lean/LongProofs.lean`. Files `Long/End/*.lean`; do not touch `Long/Affine*` (haikuC36) and `Long/Observations.lean` (W1). `long_angle_bound` and `long_passage_bound` are still open: use them as library theorems. `group_width_price` is proved.
+Order: `block_work_rescaled` first (it only needs the stress theorems and is used by the Blocks section), then the two occupation statements. Push after each lemma group. The reservation has no end time as long as you push at least every two hours. Close the three frozen theorems yourself by one line.

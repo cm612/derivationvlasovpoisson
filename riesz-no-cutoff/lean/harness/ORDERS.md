@@ -384,3 +384,9 @@ Stop for review after B12–B15 (GATE 2b, part 1). Proofs need no stop: report e
 ## 2026-12-24, note on notation
 
 `∫ x, f x + g` means `∫ (f + g)`. Write `(∫ x, f x) + g`; the same for `∫⁻`, `⨆`, `⨅`. A scan of your statements at 3b9240f found no error of this kind; please check the new ones (B12 onwards).
+
+## 2026-12-24, 06:00 UTC, you are not blocked: R5-fix 1, then two lines of work
+
+`3b9240f` was reviewed on 2026-12-23 (entry above, "review of `3b9240f`"). That review **is** the independent final audit of Gate 2a: do not start another one. Merge `origin/main` first.
+1. **R5-fix 1**, the only open point: replace the supremum in `remark_timeShift_necessity_uniform` (and in the last clause of `remark_timeShift`) by the statement with sequences `s N, t N`. The supremum over all pairs with gap `≥ δ` stands in the *hypothesis*: it makes the theorem weaker, and for `δ > T` the domain is empty, `sSup ∅ = 0`, and the theorem is false. The statement for every sequence of pairs is the uniform statement. Push this alone, with `READY FOR MERGE` in REPORTS.md; I merge B01–B11 into main, and they are frozen.
+2. Then, without waiting: the proofs of Phase 3(a) and the statements B12–B15 as described above. You can do this sequentially and without parallel runs; if you can work on one line only, take the statements B12–B15 first (they need my review), then the proofs. Push at least every two hours, also unfinished work without `sorry` hidden in it.
