@@ -146,3 +146,4 @@
 | LONG-PROOFS GT8 | `group_pair_comparison` | `Long/Group/Pair.lean` | PROVED (haikuC36), standard axioms |
 | P7 `fast_passage_bound` | complete fast passage bound, also with `T ≤ N^{1/2}` (`fast_passage_bound_half`) | `Fast/Passage/*.lean`, `Fast/Passages.lean` | PROOF WRITTEN (dot P); section FAST has no own `sorry`; only open input `stress_action_bound` |
 | STRESS-REST B5, B6 | `correctionIntegrand_ftc`, `shallow_part_le` | `Stress/Rest/CorrectionFTC.lean` | PROVED (dot W1), standard axioms |
+| D3a `stress_action_bound` | stress action bounded by the budget | `Stress/Rest/ActionBound.lean`, `Stress/Correction.lean` | PROOF WRITTEN (haikuC39); only open input `transition_correction_bound` (W1); `fixedStressParams` moved verbatim to `ActionBound.lean` |
