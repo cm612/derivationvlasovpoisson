@@ -28,4 +28,4 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 hence `partition_estimate`, `fixed_marks_partition`, `repel_kl_bound`, `repel_marginal_tv`. **The repulsive theorem is proved**: `repulsive_entropy_of_lemmas` (`Final/Assembly.lean`), standard
 axioms, has the statement of the headline `repulsive_entropy`; the headline itself (in `Setting/Law.lean`, before its proof in the import order) is replaced at the end, as in Part D.
 `equilibrium_regular` (haikuC66), `referenceFlow_facts`, `path_events_measurable` (dot P) are PROVED: the block Setting/Equilibrium and the block Infra are complete.
-In progress: ST-1, ST-4 haikuC68; ST-5, ST-6 haikuC69 (`relForce_bound`, `relEnergy_deriv` closed); ST-7, ST-8 haikuC70; FN-1, PT-4 haikuC71; PT-1 dot P; CH-1, CH-2 dot W1.
+In progress: ST-1 (parts 1 and the moment of part 2 proved: `RowEst/{Marks,Moment}.lean`), ST-4 haikuC72; ST-5, ST-6 haikuC69 (`relForce_bound`, `relEnergy_deriv` closed); ST-7, ST-8 haikuC70; FN-1, PT-4 haikuC71; PT-1 dot P; CH-1, CH-2 dot W1.
