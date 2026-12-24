@@ -128,3 +128,21 @@ killed space proves joint measurability. Lifetime is measurable
 from the exact survival equivalence for all initial configurations.
 The only explicit inputs are FD5 and measurable projection (GA5).
 No open theorem imported. Next FD7–FD11.
+
+### P — FD7–FD10 checkpoint, 2026-12-24
+`ThermalChaos/Infra/Flow/{Symmetry,Volume}.lean` build successfully
+(6542 jobs). All fourteen declarations pass #print axioms
+[propext, Classical.choice, Quot.sound].
+FD7 permutation symmetry, FD8 time reversal, FD9a lift injectivity,
+FD9 cell injectivity are unconditional and exactly the frozen
+statements. FD9 torus argument shifts the genuine path by a
+per-label lattice vector, then uses lift injectivity; two canonical
+cell points cannot differ by a nonzero lattice vector.
+FD10 `fd_lift_volume_of` uses only FD1 and the geometry distance
+clauses as explicit proof inputs. A measurable subset of the
+survival domain is a countable union of regularized patches,
+disjointified before taking images. On each patch canonical flow
+equals the globally invertible, volume-preserving flow, so image
+measurability and volume follow from its inverse; injectivity
+keeps disjoint patch images disjoint. No monotonicity assumption
+on arbitrarily chosen extensions. FD11 descent is next.
