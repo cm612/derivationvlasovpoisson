@@ -1287,3 +1287,7 @@ P checkpoint (06:20 UTC): `Canonical/NearBasic.lean` defines `nearPrimitiveAbs` 
 ### 2026-12-24, 06:27 UTC — W1: G9 shallow derivative and common density budget
 
 `TransitionDerivative.lean` proves the unfactored `scalarKDeriv_plain_le`, the nonnegative integrable common density, and `scalarKDeriv_shallow_le` using (r\ge 1/4\), (F\ge\lambda/4\), μ=1 on the band. `TransitionDensityBudget.lean` proves `pair_constants_sum_le` and `growingTransitionDensity_budget`, using H=1 weighted acceleration and the transverse work bound. All six theorem declarations checked with standard axioms only. Fixed-direction FTC and pair/level assembly are next; all files drafted.
+
+### 2026-12-24, 06:31 UTC — W1: G9 fixed-direction estimate closed
+
+`TransitionFrozen.lean`: exact AC and derivative of the fixed-direction chord integrand, its pointwise frozen derivative bound, endpoint direction and time-integral estimates, and `scalarK_deep_variation`. All seven declarations kernel-checked in Lean 4.37.0 with standard axioms only. Local heartbeat limit 1500000 only on `frozenScore_ac_deriv` (typed state differential avoids the timeout). No new assumptions. Pair-level and final summation drafts now being checked.
