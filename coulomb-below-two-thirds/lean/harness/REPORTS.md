@@ -363,9 +363,53 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 ### W1 — F pair_cap helper 6
 `Section6/Proofs/PairCapFast.lean`: `cap_fast_projection` chooses unit launch relative velocity direction, derivative of predictor projection ≥w/2 on whole launch interval, and score coefficient ≤2Cf w on fine visit. Uses bounded acceleration and general guard (no coarse tests). Standard axioms only. Next combine with monotone occupation and fine kernel bound.
 
+### W1 — F pair_cap helper 7
+`Section6/Proofs/PairCapWork.lean`: `cap_work_abs` proves arbitrary-array |work|≤32 max(1,Cf)(2+max(0,B₀)) q/ε (slow gate zero; fast projection derivative cancels the score factor w). `cap_work_support` proves nonzero work forces a visit to A R for A≥20. Standard axioms only. This also supplies the absolute-cap conjunct of not_candidate; no extra hypotheses on arrays.
+
+### W1 — F S6.pair_cap COMPLETE (2026-12-24 16:25 UTC)
+`Section6/Proofs/PairCap.lean`; close frozen statement by `exact Proofs.pair_cap_proof P hP Bs T pad Cf cf A hA m₁`. All eight helper files now pushed. Exact C=(m₁+1)*32*max(1,Cf)*(2+max(0,B₀)), no logarithmic loss; arbitrary array work cap and nonzero-work implies coarse visit; canonical component size bounds row support. Symmetry charges removed unordered outputs to deleted endpoints without recomputing predictors. Lean 4.37.0 kernel checked and #print axioms only propext, Classical.choice, Quot.sound; same local import-only reduction, unchanged source bodies; ordinary integrated check by chief. Next S4.packing_row.
+## 2026-12-24, 16:28 UTC — W2: two staged-sum applications ready
+
+The conditional proof of `S6.matching_sum` is at `caa2cd1d`; the conditional proof of `S7.marker_matching` is at `0eb069b4`. Both proof bodies pass Lean 4.37 and report only `propext`, `Classical.choice`, and `Quot.sound` in an isolated replay using the same definitions with unused transitive imports omitted. A fresh replay with the ordinary repository imports is still running. No statement or root node has been edited.
+
+At the root of `matching_sum`, after importing `ChaosF.Section6.Proofs.Matching`:
+```lean
+  exact matching_sum_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_cap_ind P hP Bs T pad Cf cf A hA)
+    (price_total P hP Bs T pad Cf cf A hA C m)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (frozen_mean P hP Bs T pad Cf cf A hA C m)
+    (frozen_second P hP Bs T pad Cf cf A hA C m)
+    (restore_step P hP Bs T pad Cf cf A hA C m)
+    (restore_product P hP Bs T pad Cf cf A hA C m)
+```
+
+At the root of `marker_matching`, after importing `ChaosF.Section7.Proofs.MarkerMatching`:
+```lean
+  exact marker_matching_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (marker_mean P Bs T pad Cf cf hP A hA C m)
+    (marker_second P Bs T pad Cf cf hP A hA C m)
+    (marker_restore P Bs T pad Cf cf hP A hA C m)
+```
+
+Both pick the saving `c = 0.00001`. For the marker the outer suffix determines the variance margin; a smaller dyadic depth is needed to meet the inner cap. Measurability follows from the jointly lower semicontinuous supremum and does not require a continuous time profile. The signed application is in progress; its staged rate arithmetic already passes the standard-axiom check at `9f41a7bf`.
+
+### W1 — F S4.packing_row COMPLETE
+`Section4/Proofs/PackingRow.lean`; close `exact Proofs.packing_row_proof`. Reuses Part D's `ball_packing_multiplicity` and `dyadic_inverse_cube_sum`, rescaling by Nd, so tail ≤d⁻³ and shells sum ≤900 M log(2N)/d³ including N=1. Standard axioms only. For local verification I compiled the original Part D packing/column files using a temporary CubeMeasure module retaining exactly the existing pressure_ball_mass/volume declarations and proofs, no changes in repo. Ordinary integrated build for chief. Next speed_tail.
+
 ### P — resumed 2026-12-24, following 15:53 orders (P8)
 The cloud workspace was reset, but the verified 6e569ec checkpoint survived on dot/p and is merged in main. Re-cloned and fast-forwarded to main 4237f137, restored pinned Lean 4.37.0 and Mathlib cache. No changes to other writers' files or frozen statements. The exact terms to close two roots:
 * `scalar_bernstein_independent`: import `ChaosF.Level1.Proofs.ScalarBernstein`, term `ChaosF.Proofs.scalar_bernstein_independent_proof μ Y hY hc ht hcap hV`. The Chernoff optimization uses r=√(2Vt), k=c/3, λ=r/(V+kr); exponent exactly -t. Covers zero variance and t=0 and derives integrability from the pointwise centered cap.
 * `mean_bias_bound`: import `ChaosF.Level1.Proofs.MeanBias`, term `ChaosF.Proofs.mean_bias_bound_proof hε hℓ Kε Δ ρ hΔint hΔs hΔodd hΔm hρ hKint hΔint' hK x`. Reflection and oddness yield the symmetric density difference without assuming unweighted Δ integrable.
 * Cover infrastructure checked: `CoverBernstein.lean` exact finite iid one-sided tail and conditional Fubini on a finite selected coordinate set; `CoverCore.lean` finite maximal separated subfamily, signed coordinate selection, disjoint-support centered scalar variance/cap. Next complete the near/far wrappers using these.
 Pinned Lean actual direct .olean/.ilean builds for all four modules succeeded after `lake build CoulombCutoff.Infra.Probability.Bernstein` (6260 jobs); `#print axioms` for all 12 declarations (scalar_bernstein_one_side/signed_precise/independent_proof, mean_bias_bound_proof, cover_iid_tail, cover_conditional_tail, cover_dir/abs/exists, cover_or_tuple, cover_scalar, cover_scalar_bounds) standard [propext, Classical.choice, Quot.sound] only. No new sorry.
+
+### P — all four P8 roots proved (2026-12-24)
+New `CoverTuple.lean`, `NearCover.lean`, `FarCover.lean` complete the near/far covering bounds. Conditional Fubini freezes the receiver marks, the locality separation gives at most one nonzero probe at each source, and the centered scalar variance is bounded by the sum of the probe second moments. Mutual near terms vanish before centring, so deleting the selected receivers costs at most ts by the mean budget. Choose signed coordinates, sum over the selected n rows, apply the one-sided Bernstein at t=n lam; finite union over at most (6N)^n or (6|Γ|)^n assignments. Covers N=0, n>N, Γ=∅ without stronger hypotheses.
+Exact terms for the chief:
+* `near_cover_probability`: import `ChaosF.Level1.Proofs.NearCover`; `ChaosF.Proofs.near_cover_probability_proof hn μ a ha hts hclip hfast hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr`.
+* `far_cover_probability`: import `ChaosF.Level1.Proofs.FarCover`; `ChaosF.Proofs.far_cover_probability_proof hn pos μ a ha hb₀ hbd hloc hρs hℓ hvar hσ2 hmean hmn hlam hthr`.
+Pinned Lean direct .olean/.ilean builds passed for all three modules, and `/tmp/FCoverAxioms.lean` prints [propext, Classical.choice, Quot.sound] only for all nine declarations: cover_scalar_measurable_joint, cover_tuple_tail, cover_count_union, cover_threshold_scale, cover_choose_directions, cover_scalar_row_sum, far_cover_probability_proof, near_remove_tuple, near_cover_probability_proof. Exact frozen declarations for all four P8 statements extracted verbatim with only these exact proof bodies and checked in `/tmp/FNewRoots.lean`: all four print the three standard axioms only. Main 7adf59d9 merged, no other statement changes. Next S9.witness_count, S9.tube_counts, S7.cur_projection as ordered.

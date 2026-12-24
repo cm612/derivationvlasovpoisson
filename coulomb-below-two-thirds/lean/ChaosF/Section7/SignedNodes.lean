@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.MarkerMatching
 public import ChaosF.Section7.SignedDefs
 public import ChaosF.Section6.RestartNodes
 
@@ -65,8 +66,8 @@ theorem marker_restore (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ)
 theorem marker_matching (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (E₁ E₂ : ℝ → ℝ) (t₁ t₂ a' h' α h₀ : ℝ), MarkCase P N F.α F.θ s E₁ E₂ t₁ t₂ a' h' α h₀ →
       ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S → ∀ (n : ℕ) (M : Fin n → Fin N × Fin N) (w : Fin n → Fin N), MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' M w →
-        ∀ ξ : Fin N → Pos, Measure.pi (F.pairLaw s Zh M) {ω | (N : ℝ) ^ (-c) * (likelihoodScale N * h₀) < |∑ e, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ {e} ω e|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
-  sorry
+        ∀ ξ : Fin N → Pos, Measure.pi (F.pairLaw s Zh M) {ω | (N : ℝ) ^ (-c) * (likelihoodScale N * h₀) < |∑ e, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ {e} ω e|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+  marker_matching_proof P hP Bs T pad Cf cf A hA C m a ha (offset_density P hP Bs T pad Cf cf) (xval_measurable P hP Bs T pad Cf cf) (marker_mean P Bs T pad Cf cf hP A hA C m) (marker_second P Bs T pad Cf cf hP A hA C m) (marker_restore P Bs T pad Cf cf hP A hA C m)
 
 /-- **The matchings** (L6975-7055): off a small probability for the coarse marks, there is a coarse list such that the pairs of any sublist with a possible contribution are covered by `≤ Λ` matchings of triples with `new:other`. -/
 theorem marker_matchings (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) :

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.PairCap
 public import ChaosF.Section6.Proofs.PiAdd
 public import ChaosF.Section6.Proofs.TestedFamily
 public import ChaosF.Section6.PredNodes
@@ -47,8 +48,8 @@ theorem pair_cap (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ)
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Z : Config N) (Em : ℝ → ℝ), (∀ t, Em t ∈ Icc (0 : ℝ) 1) →
       ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ Q : Finset (Fin N), let S := F.canon s Z A m₁
         ∑ i ∈ S ∩ Q, ∑ j ∈ S.erase i, |F.mult s Z i j * F.mark s Z Em i j * F.work s Z (Icc t₁ t₂) i j| ≤ C * Q.card * sStar2 F.E N ∧
-        |F.Pi s Z Em (Icc t₁ t₂) S - F.Pi s Z Em (Icc t₁ t₂) (S \ Q)| ≤ C * Q.card * sStar2 F.E N := by
-  sorry
+        |F.Pi s Z Em (Icc t₁ t₂) S - F.Pi s Z Em (Icc t₁ t₂) (S \ Q)| ≤ C * Q.card * sStar2 F.E N :=
+  ChaosF.Proofs.pair_cap_proof P hP Bs T pad Cf cf A hA m₁
 
 /-! ## Change of the marker on one array (L6912-7225) -/
 
