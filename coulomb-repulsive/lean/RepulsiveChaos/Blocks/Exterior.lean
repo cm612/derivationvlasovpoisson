@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Blocks.ImpulseDefs
 public import RepulsiveChaos.Blocks.Regular.Displacement
 public import RepulsiveChaos.Infra.Flow
 public import RepulsiveChaos.Infra.Flow.Density

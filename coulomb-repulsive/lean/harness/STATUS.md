@@ -194,7 +194,7 @@
 | LONG-PROOFS GB7, GB8 | `gap_group_slopes`, `gap_sup_integral` | `Long/Affine/GapGroup.lean` | PROVED (haikuC36), standard axioms |
 | LONG G10 `group_gap_bound` | `group_gap_bound` | `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged |
 | LONG-PROOFS WP4, WP7, AB3 | `incidence_sum_le`, `cube_root_combination`, `sum_rpow_two_thirds_le` | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
-| LONG-PROOFS WP2, WP5, WP6 | `group_time_row_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS WP2, WP3, WP5, WP6 | `group_time_row_width`, `centre_incident_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
@@ -204,7 +204,8 @@
 | BLOCKS RC3 | `crossing_partner_count` | `Blocks/Partner.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
-| BLOCKS RC6 (part) | `pair_window_impulse`, `pair_window_work`, `impulse_bins_bound`, `work_bins_bound`, `impulse_arith`, `work_arith` | `Blocks/{Pair,PairBins}.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC6, RC8 | `pair_window_impulse`, `pair_window_work`, `impulse_bins_bound`, `work_bins_bound`, `crossing_partner_count_inactive`, **`regular_crossing`** (library statement) | `Blocks/{Pair,PairBins,PartnerInactive,CrossingScale,CrossingAssembly,Impulse}.lean` | PROVED (haikuC37), standard axioms; statement unchanged. 29 open statements in Part D |
+| Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
@@ -215,7 +216,8 @@
 | RESTART-PROOFS ST10 | `shell_gradient_ae_slice` | `Restart/Shell/Taylor/SliceDiff.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG3 | `shellGradient_mean_zero` | `Restart/Shell/Taylor/MeanZero.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST11 split | TS1–TS8 (statements) | `harness/blueprint/lean/ShellTaylorSplit.lean` | written by the chief, compiles; in progress (haikuC38) |
-| RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged. 30 open statements in Part D |
+| RESTART-PROOFS TS1, TS2, TS3, TS8 | `pair_taylor_algebra`, `flow_displacement`, `taylor_along`, `shellPrimitive_symm` | `Restart/Shell/Taylor/{LagDefs,LagAlgebra,FlowDisplacement,TaylorAlong,LagSymm}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |

@@ -3,6 +3,7 @@ public import RepulsiveChaos.Long.Affine.Defs
 public import RepulsiveChaos.Infra.Convex.Widths
 public import RepulsiveChaos.Long.Affine.GapGroup
 public import RepulsiveChaos.Fast.Metric.TrimAffine
+public import RepulsiveChaos.Long.Affine.Lower
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -420,4 +421,706 @@ theorem group_time_row_width (D Delta sigma B c : ℝ)
   · exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hC7.le)
       (Real.rpow_nonneg (by linarith) _)) hU.le) hG0) (Nat.cast_nonneg _)
 
+/-! ## WP3: incident width of a centre (chord identity, Dirac and observed laws) -/
+
+theorem projection_smul_w {d : ℕ} (P : CoordinateProj d) (c : ℝ) (z : Pos) :
+    projection P (c • z) = c • projection P z := by
+  unfold projection
+  ext i
+  simp
+
+theorem stv_smul_zero_w {d : ℕ} (c : ℝ) (x : Space d) :
+    spaceTimeVector 0 (c • x) = c • spaceTimeVector 0 x := by
+  ext i
+  induction i using Fin.cases with
+  | zero => simp [finiteDim_spaceTime_apply]
+  | succ j => simp [finiteDim_spaceTime_apply]
+
+theorem vec_norm_smul_inv_w (X : Pos) : X = ‖X‖ • (‖X‖⁻¹ • X) := by
+  by_cases h : ‖X‖ = 0
+  · rw [h, zero_smul]
+    exact norm_eq_zero.1 h
+  · rw [smul_inv_smul₀ h]
+
+theorem frameZ_chord_w {n d : ℕ} (a : StressPaths n) (P : CoordinateProj d) (H τ : ℝ) (b : Frame) (i j : Fin n) :
+    frameZ a P H τ b i - frameZ a P H τ b j =
+      scaledR a H τ i j • spaceTimeVector 0 (projection P (scaledN a H τ i j)) := by
+  rw [StressChord.frameZ_sub_eq]
+  have hX : a.x (τ / H) i - a.x (τ / H) j = scaledR a H τ i j • scaledN a H τ i j :=
+    vec_norm_smul_inv_w (relX a (τ / H) i j)
+  rw [hX, projection_smul_w, stv_smul_zero_w]
+
+theorem width_le_of_chord_w {d : ℕ} (K : Set (Space d)) (y D : Space d) (r B : ℝ)
+    (hK : K.Nonempty) (hr : 0 < r) (hD : D = r • y)
+    (hB : ∀ ξ ∈ K, ∀ ζ ∈ K, |inner ℝ (ξ - ζ) D| ≤ B) : width K y ≤ B / r := by
+  obtain ⟨x0, hx0⟩ := hK
+  have hB0 : 0 ≤ B := by
+    have := hB x0 hx0 x0 hx0
+    simpa using this
+  unfold width
+  apply Real.sSup_le
+  · rintro _ ⟨ξ, hξ, ζ, hζ, rfl⟩
+    rw [le_div_iff₀ hr]
+    have h1 := hB ξ hξ ζ hζ
+    rw [hD, real_inner_smul_right] at h1
+    have h2 : r * inner ℝ (ξ - ζ) y ≤ B := le_trans (le_abs_self _) h1
+    rw [mul_comm]
+    exact h2
+  · exact div_nonneg hB0 hr.le
+
+theorem integral_map_le_lintegral_w {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] (ν : Measure α)
+    (f : α → β) (hf : AEMeasurable f ν) (h : β → ℝ) (hh0 : ∀ x, 0 ≤ h x) (X : ℝ) (hX : 0 ≤ X)
+    (hlint : ∫⁻ y, ENNReal.ofReal (h (f y)) ∂ν ≤ ENNReal.ofReal X) :
+    ∫ v, h v ∂(ν.map f) ≤ X := by
+  by_cases hm : AEStronglyMeasurable h (ν.map f)
+  · have hm' : AEStronglyMeasurable (fun y => h (f y)) ν := hm.comp_aemeasurable hf
+    rw [integral_map hf hm, integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (fun y => hh0 _)) hm']
+    exact ENNReal.toReal_le_of_le_ofReal hX hlint
+  · rw [integral_non_aestronglyMeasurable hm]
+    exact hX
+
+theorem observed_incident_width_w (D Delta sigma B c : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) (hc : 0 < c) :
+    ∃ C A : ℝ, 0 < C ∧ 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ (P : CoordinateProj 2) H s rho, LongData p a full H s rho →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ObservationLower p a H s c fam →
+    ∀ K ∈ groupKeys p a H s fam, ∀ b : Frame, ‖frameVec b‖ ≤ (p.N:ℝ)^(p.D+2) →
+    ∀ φ : Space (2+1) → ℝ, ConvexLip φ → ∀ i ∈ groupLabels p a H s fam K, ∀ t : ℝ,
+    (i, t) ∈ groupTentPoints p a H s fam K →
+    ∫ v, width (groupSlopes p a P H s c fam K b φ) (spaceTimeVector 0 (projection P v))
+        ∂(directionLaw p a H s t c i) ≤
+      C * (logScale p.N) ^ A * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i := by
+  obtain ⟨C7, A7, hC7, hA7, N7, hG7⟩ := gap_group_slopes D Delta sigma B c hD hDelta hσ hσ' hB hc
+  obtain ⟨C2, hC2, hd2⟩ := gap_square_diff 2 (by norm_num)
+  obtain ⟨Ce, hCe, Ne, hE⟩ := gap_error_integral D Delta sigma B c C2 hD hDelta hσ hσ' hB hc hC2.le
+  obtain ⟨Nm, hmark⟩ := marked_ball_membership D hD
+  obtain ⟨Ns, hsupp⟩ := observer_support_interior D Delta sigma B c hD hDelta hσ hσ' hB
+  obtain ⟨Ni, hInner⟩ := group_inner_contains D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨c⁻¹ * (12 * C7 + 8 * Ce), 8 / sigma + max A7 8,
+    mul_pos (inv_pos.2 hc) (by linarith),
+    add_nonneg (div_nonneg (by norm_num) hσ.le) (le_trans (by norm_num) (le_max_right _ _)),
+    max (max (max N7 Ne) (max Ns Nm)) (max Ni 2), ?_⟩
+  intro n p a hfix hN full P H s rho hL fam hfam hobs K hK b hb φ hφ i hi t hz
+  have hA1 := le_trans (le_max_left (max (max N7 Ne) (max Ns Nm)) (max Ni 2)) hN
+  have hA2 := le_trans (le_max_right (max (max N7 Ne) (max Ns Nm)) (max Ni 2)) hN
+  have hN7p : N7 ≤ p.N := le_trans (le_trans (le_max_left N7 Ne) (le_max_left _ (max Ns Nm))) hA1
+  have hNe : Ne ≤ p.N := le_trans (le_trans (le_max_right N7 Ne) (le_max_left _ (max Ns Nm))) hA1
+  have hNs : Ns ≤ p.N := le_trans (le_trans (le_max_left Ns Nm) (le_max_right (max N7 Ne) (max Ns Nm))) hA1
+  have hNm : Nm ≤ p.N := le_trans (le_trans (le_max_right Ns Nm) (le_max_right (max N7 Ne) (max Ns Nm))) hA1
+  have hNi : Ni ≤ p.N := le_trans (le_max_left Ni 2) hA2
+  have hN2' : 2 ≤ p.N := le_trans (le_max_right Ni 2) hA2
+  have hσp : p.sigma = sigma := hfix.2.2.1
+  unfold LongData at hL
+  have ha : StressData p a := hL.1
+  have hH : speedScale p H := hL.2.2.1
+  have hs : s ∈ Icc 0 p.T := hL.2.2.2.1
+  have hH0 : 0 < H := speedScale_pos hH
+  have hLpos : 1 ≤ logScale p.N := one_le_logScale_of hN2'
+  have hL0 : 0 ≤ logScale p.N := le_trans zero_le_one hLpos
+  have hLp : 0 < logScale p.N := lt_of_lt_of_le one_pos hLpos
+  obtain ⟨hκpos, hκR⟩ := frameKappa_le_radius p ha.valid
+  have hκ0 : 0 ≤ metricKappa p := hκpos.le
+  have hball := hmark p a hfix.1 hNm ha P H s hH hs b hb
+  obtain ⟨-, -, -, hlo, hhi, hsubB⟩ := group_base_bounds p a ha H s rho hH hs fam hfam K hK
+  have hU : 0 < heightUnit K.scale := by unfold heightUnit; positivity
+  have hL2 : 0 ≤ (logScale p.N) ^ 2 := sq_nonneg _
+  have hIsub : groupInterior p a H s fam K ⊆ Icc 0 (H * s) := by
+    intro x hx
+    unfold groupInterior at hx
+    exact hsubB ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hIconv : ∀ x ∈ groupInterior p a H s fam K, ∀ y ∈ groupInterior p a H s fam K,
+      uIcc x y ⊆ groupInterior p a H s fam K := by
+    intro x hx y hy
+    unfold groupInterior at hx hy ⊢
+    exact Set.uIcc_subset_Icc hx hy
+  have hIlen : ∀ x ∈ groupInterior p a H s fam K, ∀ y ∈ groupInterior p a H s fam K,
+      |x - y| ≤ 6 * heightUnit K.scale := by
+    intro x hx y hy
+    unfold groupInterior at hx hy
+    rw [abs_le]
+    constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
+  have hIm : MeasurableSet (groupInterior p a H s fam K) := by
+    unfold groupInterior; exact measurableSet_Icc
+  have hIcomp : IsCompact (groupInterior p a H s fam K) := by
+    unfold groupInterior; exact isCompact_Icc
+  have hIK : IntegrableOn (fun τ => metricKinetic p a P H τ b φ i) (groupInterior p a H s fam K) :=
+    ((metricKinetic_cont p a ha P H s hH hs b φ hφ i).mono hIsub).integrableOn_compact hIcomp
+  have hKint0 : 0 ≤ ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i :=
+    setIntegral_nonneg hIm (fun τ _ => metricKinetic_nn p a P H τ b φ hφ i)
+  have hG0 : 0 ≤ groupLabelCost p a P H s fam K b φ i :=
+    groupLabelCost_nonneg p a P H s fam K b φ hφ i ha hH0 hIm hκ0 hU
+  have ht0 : longCellMid (heightUnit K.scale) K.cell ∈ groupInterior p a H s fam K := by
+    have hsub := hInner p a hfix hNi full H s rho hL fam hfam K hK
+    apply hsub
+    rw [Set.mem_Icc]
+    constructor <;> linarith
+  have hC2' : 0 ≤ C2 := hC2.le
+  have hsuppPt := hsupp p a hfix hNs full H s rho hL fam hfam K hK (i, t) hz
+  have hFm : MeasurableSet (observationFilter p a H s t c i) :=
+    norm_meas_filter ha H s t c hH0 hs i
+  have hnorm : normalizedObservation p a H s t c i =
+      ((((observations p a H s t i).restrict (observationFilter p a H s t c i)) univ)⁻¹) •
+      ((observations p a H s t i).restrict (observationFilter p a H s t c i)) := rfl
+  have hae : ∀ᵐ y ∂(normalizedObservation p a H s t c i), y ∈ observationFilter p a H s t c i := by
+    rw [hnorm]
+    exact Measure.ae_smul_measure (ae_restrict_mem (μ := observations p a H s t i) hFm) _
+  have hmass1 : normalizedObservation p a H s t c i univ ≤ 1 := by
+    rw [hnorm, Measure.smul_apply, smul_eq_mul]
+    exact ennreal_inv_mul_self_le_one _
+  have hHT : H * s ≤ H * p.T := mul_le_mul_of_nonneg_left hs.2 hH0.le
+  have hEnn : ∀ y : ℝ × Fin n, 0 ≤ metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+      ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+      2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2 := fun y =>
+    add_nonneg (add_nonneg hκ0 (mul_nonneg (mul_nonneg (by norm_num) hC2')
+      (mul_nonneg (mul_nonneg (by norm_num) hU.le) hKint0)))
+      (mul_nonneg (mul_nonneg (by norm_num) hC2') (metricChord_nn p a P H _ b φ hφ i y.2))
+  -- observed label, against the fixed tent reference (GB8 chain)
+  have hG8 : ∀ ξ ∈ groupSlopes p a P H s c fam K b φ, ∀ y ∈ observationFilter p a H s t c i,
+      supportGap φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) ≤
+        2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+        (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+          ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+          2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by
+    intro ξ hξ y hy
+    have hξS : ξ ∈ supportSlopes φ (groupBary p a P H s c fam K b) := hξ
+    have hξball : ξ ∈ Metric.closedBall (0 : Space (2+1)) 1 :=
+      ConvexProof.supportSlopes_subset_ball hφ _ hξS
+    have hy1 : y.1 ∈ Icc 0 (H * s) := hy.1
+    have hyI : y.1 ∈ groupInterior p a H s fam K := (hsuppPt hy).1
+    have hsl : frameZ a P H y.1 b y.2 ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball y.1 hy1 y.2
+    have hwt : frameZ a P H (longCellMid (heightUnit K.scale) K.cell) b i ∈
+        Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball _ (hIsub ht0) i
+    have hti : ∀ τ ∈ uIcc (longCellMid (heightUnit K.scale) K.cell) y.1,
+        frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      fun τ hτ => hball τ (Set.uIcc_subset_Icc (hIsub ht0) hy1 hτ) i
+    have hsT : y.1 ≤ H * p.T := hy1.2.trans hHT
+    have htT : longCellMid (heightUnit K.scale) K.cell ≤ H * p.T := (hIsub ht0).2.trans hHT
+    have ht0' : 0 ≤ longCellMid (heightUnit K.scale) K.cell := (hIsub ht0).1
+    have hT : 0 ≤ |y.1 - longCellMid (heightUnit K.scale) K.cell| *
+        (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i) +
+        metricChord p a P H y.1 b φ i y.2 :=
+      add_nonneg (mul_nonneg (abs_nonneg _) (setIntegral_nonneg measurableSet_uIcc
+        (fun τ _ => metricKinetic_nn p a P H τ b φ hφ i))) (metricChord_nn p a P H _ b φ hφ i _)
+    have hdiff : (gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) (metricKappa p) -
+        gapMetric φ (frameCenter a P H b) ξ (frameZ a P H (longCellMid (heightUnit K.scale) K.cell) b i)
+          (metricRadius p) (metricKappa p)) ^ 2 ≤
+        C2 * (|y.1 - longCellMid (heightUnit K.scale) K.cell| *
+          (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i) +
+          metricChord p a P H y.1 b φ i y.2) :=
+      hd2 p a P H b φ ha hH0 hφ ξ hξball i y.2 _ y.1 ht0' hy1.1 htT hsT hti hsl hκpos hκR
+    have hpair := gap_pair_of_diff_fwd φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ
+      (frameZ a P H y.1 b y.2) (frameZ a P H (longCellMid (heightUnit K.scale) K.cell) b i) hsl hwt
+      (|y.1 - longCellMid (heightUnit K.scale) K.cell| *
+          (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i) +
+        metricChord p a P H y.1 b φ i y.2)
+      C2 hdiff
+    have hGb7 := hG7 p a hfix hN7p full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ i hi _ ht0 ξ hξ
+    have hTb : |y.1 - longCellMid (heightUnit K.scale) K.cell| *
+        (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i) ≤
+        6 * heightUnit K.scale * (∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) :=
+      kin_path_le (fun τ => metricKinetic p a P H τ b φ i)
+        (fun τ => metricKinetic_nn p a P H τ b φ hφ i) (groupInterior p a H s fam K) hIK hIconv
+        y.1 _ (6 * heightUnit K.scale) hyI ht0 (hIlen y.1 hyI _ ht0)
+    have hMT := mul_le_mul_of_nonneg_left hTb (by linarith [hC2'] : (0:ℝ) ≤ 2 * C2)
+    have hexp : 2 * C2 * (|y.1 - longCellMid (heightUnit K.scale) K.cell| *
+        (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i) +
+        metricChord p a P H y.1 b φ i y.2) =
+        2 * C2 * (|y.1 - longCellMid (heightUnit K.scale) K.cell| *
+          (∫ τ in uIcc (longCellMid (heightUnit K.scale) K.cell) y.1, metricKinetic p a P H τ b φ i)) +
+          2 * C2 * metricChord p a P H y.1 b φ i y.2 := by ring
+    rw [pressureClamp_eq hy1]
+    linarith [hpair, hGb7, hMT, hexp]
+  -- anchor at the observed time, against the observed label at that time
+  have hO1 : ∀ ξ ∈ groupSlopes p a P H s c fam K b φ, ∀ y ∈ observationFilter p a H s t c i,
+      supportGap φ (frameCenter a P H b) ξ (frameZ a P H y.1 b i) (metricRadius p) ≤
+        2 * supportGap φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) +
+        (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+          ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+          2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by
+    intro ξ hξ y hy
+    have hξS : ξ ∈ supportSlopes φ (groupBary p a P H s c fam K b) := hξ
+    have hξball : ξ ∈ Metric.closedBall (0 : Space (2+1)) 1 :=
+      ConvexProof.supportSlopes_subset_ball hφ _ hξS
+    have hy1 : y.1 ∈ Icc 0 (H * s) := hy.1
+    have hsT : y.1 ≤ H * p.T := hy1.2.trans hHT
+    have hwi : frameZ a P H y.1 b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball y.1 hy1 i
+    have hsl : frameZ a P H y.1 b y.2 ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball y.1 hy1 y.2
+    have hti : ∀ τ ∈ uIcc y.1 y.1,
+        frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      fun τ hτ => hball τ (Set.uIcc_subset_Icc hy1 hy1 hτ) i
+    have hd : (gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b i) (metricRadius p) (metricKappa p) -
+        gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) (metricKappa p)) ^ 2 ≤
+        C2 * metricChord p a P H y.1 b φ i y.2 := by
+      have h0 := hd2 p a P H b φ ha hH0 hφ ξ hξball i y.2 y.1 y.1 hy1.1 hy1.1 hsT hsT hti hsl hκpos hκR
+      simp only [sub_self, abs_zero, zero_mul, zero_add] at h0
+      have hsym : (gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b i) (metricRadius p) (metricKappa p) -
+          gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) (metricKappa p)) ^ 2 =
+          (gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b y.2) (metricRadius p) (metricKappa p) -
+          gapMetric φ (frameCenter a P H b) ξ (frameZ a P H y.1 b i) (metricRadius p) (metricKappa p)) ^ 2 := by
+        ring
+      rw [hsym]; exact h0
+    have hpair := gap_pair_of_diff_fwd φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ
+      (frameZ a P H y.1 b i) (frameZ a P H y.1 b y.2) hwi hsl (metricChord p a P H y.1 b φ i y.2) C2 hd
+    have hk : 0 ≤ 2 * C2 * (6 * heightUnit K.scale *
+        ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) :=
+      mul_nonneg (mul_nonneg (by norm_num) hC2') (mul_nonneg (mul_nonneg (by norm_num) hU.le) hKint0)
+    rw [pressureClamp_eq hy1]
+    linarith [hpair, hk]
+  have hE' : ∫⁻ y, ENNReal.ofReal (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+          ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+          2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2)
+        ∂normalizedObservation p a H s t c i ≤
+      ENNReal.ofReal (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) :=
+    hE p a hfix hNe full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ i hi (i, t) hz
+  have hrad_pos : 0 < observationRadius p c := by
+    unfold observationRadius tentEta
+    rw [hσp]
+    exact mul_pos hc (Real.rpow_pos_of_pos (Real.rpow_pos_of_pos hLp _) _)
+  have hrad_inv : (observationRadius p c)⁻¹ = c⁻¹ * (logScale p.N) ^ (8 / sigma) := by
+    unfold observationRadius tentEta
+    rw [hσp, ← Real.rpow_mul hL0, show (-8:ℝ) * sigma⁻¹ = -(8 / sigma) by ring,
+      Real.rpow_neg hL0, mul_inv, inv_inv]
+  have hKne : (groupSlopes p a P H s c fam K b φ).Nonempty :=
+    (ConvexProof.supportSlopes_compact hφ (groupBary p a P H s c fam K b)).1
+  have hKcpt : IsCompact (groupSlopes p a P H s c fam K b φ) :=
+    (ConvexProof.supportSlopes_compact hφ (groupBary p a P H s c fam K b)).2.1
+  have hK0 : 0 ≤ C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i :=
+    mul_nonneg (mul_nonneg (mul_nonneg hC7.le (Real.rpow_nonneg hL0 _)) hU.le) hG0
+  -- pointwise width bound on the observation
+  have hpt : ∀ y ∈ observationFilter p a H s t c i,
+      ENNReal.ofReal (width (groupSlopes p a P H s c fam K b φ)
+          (spaceTimeVector 0 (projection P (scaledN a H y.1 i y.2)))) ≤
+        ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c) +
+          ENNReal.ofReal (8 / observationRadius p c) *
+            ENNReal.ofReal (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+              ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+              2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by
+    intro y hy
+    have hy1 : y.1 ∈ Icc 0 (H * s) := hy.1
+    have hr : observationRadius p c < scaledR a H y.1 i y.2 := hy.2.2.2.2
+    have hwi : frameZ a P H y.1 b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball y.1 hy1 i
+    have hsl : frameZ a P H y.1 b y.2 ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+      hball y.1 hy1 y.2
+    have hBpair : ∀ ξ ∈ groupSlopes p a P H s c fam K b φ, ∀ ζ ∈ groupSlopes p a P H s c fam K b φ,
+        |inner ℝ (ξ - ζ) (frameZ a P H y.1 b i - frameZ a P H y.1 b y.2)| ≤
+          12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+          8 * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by
+      intro ξ hξ ζ hζ
+      have hsd := slope_difference_gap φ hφ (frameCenter a P H b) (metricRadius p)
+        (frameZ a P H y.1 b i) (frameZ a P H y.1 b y.2) ξ ζ hwi hsl
+      have g1 := hG8 ξ hξ y hy
+      have g2 := hG8 ζ hζ y hy
+      have a1 := hO1 ξ hξ y hy
+      have a2 := hO1 ζ hζ y hy
+      linarith [hsd, g1, g2, a1, a2]
+    have hw := width_le_of_chord_w (groupSlopes p a P H s c fam K b φ)
+      (spaceTimeVector 0 (projection P (scaledN a H y.1 i y.2)))
+      (frameZ a P H y.1 b i - frameZ a P H y.1 b y.2) (scaledR a H y.1 i y.2)
+      (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+          8 * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2))
+      hKne (lt_trans hrad_pos hr) (frameZ_chord_w a P H y.1 b i y.2) hBpair
+    have hB0 : 0 ≤ 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+          8 * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by
+      linarith [hK0, hEnn y]
+    have hdiv := div_le_div_of_nonneg_left hB0 hrad_pos hr.le
+    have hsplit : (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+          8 * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2)) / observationRadius p c =
+        12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c +
+          8 / observationRadius p c * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) := by ring
+    have h1 : 0 ≤ 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+        observationRadius p c := div_nonneg (by linarith [hK0]) hrad_pos.le
+    have h2 : 0 ≤ 8 / observationRadius p c * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2) :=
+      mul_nonneg (div_nonneg (by norm_num) hrad_pos.le) (hEnn y)
+    have h8 : 0 ≤ 8 / observationRadius p c := div_nonneg (by norm_num) hrad_pos.le
+    calc ENNReal.ofReal (width (groupSlopes p a P H s c fam K b φ)
+          (spaceTimeVector 0 (projection P (scaledN a H y.1 i y.2))))
+        ≤ ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c + 8 / observationRadius p c * (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2)) := by
+          apply ENNReal.ofReal_le_ofReal
+          rw [← hsplit]
+          exact le_trans hw hdiv
+      _ = _ := by rw [ENNReal.ofReal_add h1 h2, ENNReal.ofReal_mul h8]
+  -- integrate over the observation law
+  have hlint : ∫⁻ y, ENNReal.ofReal (width (groupSlopes p a P H s c fam K b φ)
+        (spaceTimeVector 0 (projection P (scaledN a H y.1 i y.2)))) ∂normalizedObservation p a H s t c i ≤
+      ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c + 8 / observationRadius p c *
+          (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i)) := by
+    have h1 : 0 ≤ 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+        observationRadius p c := div_nonneg (by linarith [hK0]) hrad_pos.le
+    have h8 : 0 ≤ 8 / observationRadius p c := div_nonneg (by norm_num) hrad_pos.le
+    have h2' : 0 ≤ 8 / observationRadius p c * (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale *
+        groupLabelCost p a P H s fam K b φ i) :=
+      mul_nonneg h8 (mul_nonneg (mul_nonneg (mul_nonneg hCe.le (Real.rpow_nonneg hL0 _)) hU.le) hG0)
+    calc _ ≤ ∫⁻ y, (ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c) + ENNReal.ofReal (8 / observationRadius p c) *
+          ENNReal.ofReal (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2))
+          ∂normalizedObservation p a H s t c i :=
+        lintegral_mono_ae (hae.mono fun y hy => hpt y hy)
+      _ = ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c) * normalizedObservation p a H s t c i univ +
+          ENNReal.ofReal (8 / observationRadius p c) * ∫⁻ y, ENNReal.ofReal (metricKappa p + 2 * C2 * (6 * heightUnit K.scale *
+            ∫ τ in groupInterior p a H s fam K, metricKinetic p a P H τ b φ i) +
+            2 * C2 * metricChord p a P H (pressureClamp H s y.1) b φ i y.2)
+          ∂normalizedObservation p a H s t c i := by
+        rw [lintegral_add_left measurable_const, lintegral_const, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      _ ≤ ENNReal.ofReal (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c) + ENNReal.ofReal (8 / observationRadius p c) *
+          ENNReal.ofReal (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) :=
+        add_le_add (mul_le_of_le_one_right zero_le hmass1) (mul_le_mul_of_nonneg_left hE' zero_le)
+      _ = _ := by rw [ENNReal.ofReal_add h1 h2', ENNReal.ofReal_mul h8]
+  -- measurability of the observed direction
+  have hS : normalizedObservation p a H s t c i (Icc 0 (H * s) ×ˢ (univ : Set (Fin n)))ᶜ = 0 :=
+    by
+      refine measure_mono_null ?_ (ae_iff.1 hae)
+      intro y hy hF
+      exact hy ⟨hF.1, mem_univ _⟩
+  have hmeas := scaledN_aemeasurable p a ha hH hs i _ hS
+  have hX0 : 0 ≤ 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+        observationRadius p c + 8 / observationRadius p c *
+          (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := by
+    have h1 : 0 ≤ 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+        observationRadius p c := div_nonneg (by linarith [hK0]) hrad_pos.le
+    have h2' : 0 ≤ 8 / observationRadius p c * (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale *
+        groupLabelCost p a P H s fam K b φ i) :=
+      mul_nonneg (div_nonneg (by norm_num) hrad_pos.le)
+        (mul_nonneg (mul_nonneg (mul_nonneg hCe.le (Real.rpow_nonneg hL0 _)) hU.le) hG0)
+    linarith
+  unfold directionLaw
+  refine le_trans (integral_map_le_lintegral_w (normalizedObservation p a H s t c i)
+    (fun z => scaledN a H z.1 i z.2) hmeas
+    (fun v => width (groupSlopes p a P H s c fam K b φ) (spaceTimeVector 0 (projection P v)))
+    (fun v => width_nonneg_of_compact _ hKcpt hKne _) _ hX0 hlint) ?_
+  -- constant comparison
+  have hLM7 : logScale p.N ^ A7 ≤ logScale p.N ^ (max A7 8) :=
+    Real.rpow_le_rpow_of_exponent_le hLpos (le_max_left _ _)
+  have hL8M : logScale p.N ^ (8:ℝ) ≤ logScale p.N ^ (max A7 8) :=
+    Real.rpow_le_rpow_of_exponent_le hLpos (le_max_right _ _)
+  have hUc : 0 ≤ heightUnit K.scale * groupLabelCost p a P H s fam K b φ i := mul_nonneg hU.le hG0
+  have hx1 : C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i ≤
+      C7 * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i := by
+    have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hLM7 hC7.le) hUc
+    calc _ = C7 * logScale p.N ^ A7 * (heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := by ring
+      _ ≤ C7 * logScale p.N ^ (max A7 8) * (heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := h
+      _ = _ := by ring
+  have hx2 : Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i ≤
+      Ce * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i := by
+    have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hL8M hCe.le) hUc
+    calc _ = Ce * logScale p.N ^ (8:ℝ) * (heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := by ring
+      _ ≤ Ce * logScale p.N ^ (max A7 8) * (heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := h
+      _ = _ := by ring
+  have hcomb : 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+      8 * (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) ≤
+      (12 * C7 + 8 * Ce) * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i := by
+    have e : (12 * C7 + 8 * Ce) * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i =
+        12 * (C7 * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+        8 * (Ce * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) := by ring
+    rw [e]
+    linarith [hx1, hx2]
+  calc 12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) /
+            observationRadius p c + 8 / observationRadius p c *
+          (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i)
+      = c⁻¹ * (logScale p.N) ^ (8 / sigma) *
+          (12 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+            8 * (Ce * logScale p.N ^ (8:ℝ) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i)) := by
+        rw [div_eq_mul_inv, div_eq_mul_inv, ← hrad_inv]
+        ring
+    _ ≤ c⁻¹ * (logScale p.N) ^ (8 / sigma) *
+          ((12 * C7 + 8 * Ce) * logScale p.N ^ (max A7 8) * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) :=
+        mul_le_mul_of_nonneg_left hcomb (mul_nonneg (inv_nonneg.2 hc.le) (Real.rpow_nonneg hL0 _))
+    _ = c⁻¹ * (12 * C7 + 8 * Ce) * logScale p.N ^ (8 / sigma + max A7 8) * heightUnit K.scale *
+          groupLabelCost p a P H s fam K b φ i := by
+        rw [Real.rpow_add hLp]
+        ring
+
+
+theorem dirac_incident_width_w (D Delta sigma B c : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) (hc : 0 < c) :
+    ∃ C A : ℝ, 0 < C ∧ 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ (P : CoordinateProj 2) H s rho, LongData p a full H s rho →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ObservationLower p a H s c fam →
+    ∀ K ∈ groupKeys p a H s fam, ∀ b : Frame, ‖frameVec b‖ ≤ (p.N:ℝ)^(p.D+2) →
+    ∀ φ : Space (2+1) → ℝ, ConvexLip φ → ∀ i ∈ groupLabels p a H s fam K,
+    ∀ l ∈ groupLabels p a H s fam K, ∀ t ∈ groupInterior p a H s fam K,
+    scaledR a H t i l = rho →
+    width (groupSlopes p a P H s c fam K b φ) (spaceTimeVector 0 (projection P (scaledN a H t i l))) ≤
+      C * (logScale p.N) ^ A * heightUnit K.scale *
+        (groupLabelCost p a P H s fam K b φ i + groupLabelCost p a P H s fam K b φ l) := by
+  obtain ⟨C7, A7, hC7, hA7, N7, hG7⟩ := gap_group_slopes D Delta sigma B c hD hDelta hσ hσ' hB hc
+  obtain ⟨Nm, hmark⟩ := marked_ball_membership D hD
+  refine ⟨4 * C7, A7, by linarith, hA7, max (max N7 Nm) 2, ?_⟩
+  intro n p a hfix hN full P H s rho hL fam hfam hobs K hK b hb φ hφ i hi l hl t ht hscal
+  have hN7p : N7 ≤ p.N := le_trans (le_trans (le_max_left N7 Nm) (le_max_left _ 2)) hN
+  have hNm : Nm ≤ p.N := le_trans (le_trans (le_max_right N7 Nm) (le_max_left _ 2)) hN
+  have hN2' : 2 ≤ p.N := le_trans (le_max_right _ 2) hN
+  unfold LongData at hL
+  have ha : StressData p a := hL.1
+  have hH : speedScale p H := hL.2.2.1
+  have hs : s ∈ Icc 0 p.T := hL.2.2.2.1
+  have hrho : rho ∈ Icc (1/2:ℝ) 1 := hL.2.2.2.2.1
+  have hH0 : 0 < H := speedScale_pos hH
+  have hLpos : 1 ≤ logScale p.N := one_le_logScale_of hN2'
+  have hL0 : 0 ≤ logScale p.N := le_trans zero_le_one hLpos
+  obtain ⟨hκpos, hκR⟩ := frameKappa_le_radius p ha.valid
+  have hκ0 : 0 ≤ metricKappa p := hκpos.le
+  have hball := hmark p a hfix.1 hNm ha P H s hH hs b hb
+  obtain ⟨-, -, -, hlo, hhi, hsubB⟩ := group_base_bounds p a ha H s rho hH hs fam hfam K hK
+  have hU : 0 < heightUnit K.scale := by unfold heightUnit; positivity
+  have hL2 : 0 ≤ (logScale p.N) ^ 2 := sq_nonneg _
+  have hIsub : groupInterior p a H s fam K ⊆ Icc 0 (H * s) := by
+    intro x hx
+    unfold groupInterior at hx
+    exact hsubB ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hIm : MeasurableSet (groupInterior p a H s fam K) := by
+    unfold groupInterior; exact measurableSet_Icc
+  have hG0i : 0 ≤ groupLabelCost p a P H s fam K b φ i :=
+    groupLabelCost_nonneg p a P H s fam K b φ hφ i ha hH0 hIm hκ0 hU
+  have hG0l : 0 ≤ groupLabelCost p a P H s fam K b φ l :=
+    groupLabelCost_nonneg p a P H s fam K b φ hφ l ha hH0 hIm hκ0 hU
+  have hKi : 0 ≤ C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i :=
+    mul_nonneg (mul_nonneg (mul_nonneg hC7.le (Real.rpow_nonneg hL0 _)) hU.le) hG0i
+  have hKl : 0 ≤ C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ l :=
+    mul_nonneg (mul_nonneg (mul_nonneg hC7.le (Real.rpow_nonneg hL0 _)) hU.le) hG0l
+  have hti : frameZ a P H t b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+    hball t (hIsub ht) i
+  have htl : frameZ a P H t b l ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) :=
+    hball t (hIsub ht) l
+  have hKne : (groupSlopes p a P H s c fam K b φ).Nonempty :=
+    (ConvexProof.supportSlopes_compact hφ (groupBary p a P H s c fam K b)).1
+  have hrpos : 0 < rho := lt_of_lt_of_le (by norm_num) hrho.1
+  have hchord := frameZ_chord_w a P H t b i l
+  rw [hscal] at hchord
+  have hB' : ∀ ξ ∈ groupSlopes p a P H s c fam K b φ, ∀ ζ ∈ groupSlopes p a P H s c fam K b φ,
+      |inner ℝ (ξ - ζ) (frameZ a P H t b i - frameZ a P H t b l)| ≤
+        2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+        2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ l) := by
+    intro ξ hξ ζ hζ
+    have hsd := slope_difference_gap φ hφ (frameCenter a P H b) (metricRadius p)
+      (frameZ a P H t b i) (frameZ a P H t b l) ξ ζ hti htl
+    have g1 := hG7 p a hfix hN7p full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ i hi t ht ξ hξ
+    have g2 := hG7 p a hfix hN7p full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ l hl t ht ξ hξ
+    have g3 := hG7 p a hfix hN7p full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ i hi t ht ζ hζ
+    have g4 := hG7 p a hfix hN7p full P H s rho (Or.inr rfl) hL fam hfam hobs K hK b hb φ hφ l hl t ht ζ hζ
+    linarith [hsd, g1, g2, g3, g4]
+  have hw := width_le_of_chord_w (groupSlopes p a P H s c fam K b φ)
+    (spaceTimeVector 0 (projection P (scaledN a H t i l)))
+    (frameZ a P H t b i - frameZ a P H t b l) rho
+    (2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+      2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ l))
+    hKne hrpos hchord hB'
+  have hdiv : (2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i) +
+      2 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ l)) / rho ≤
+      4 * (C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ i +
+        C7 * logScale p.N ^ A7 * heightUnit K.scale * groupLabelCost p a P H s fam K b φ l) := by
+    rw [div_le_iff₀ hrpos]
+    nlinarith [mul_nonneg (add_nonneg hKi hKl) (sub_nonneg.2 hrho.1)]
+  calc _ ≤ _ := le_trans hw hdiv
+    _ = _ := by ring
+
+
+theorem centre_time_mem_centreTimes_w {n : ℕ} (z : LongCentre n) : z.time ∈ centreTimes z := by
+  unfold centreTimes
+  rcases hz : z.previous with _ | t <;> simp [hz]
+
+theorem centre_tent_mem_w {n : ℕ} (p : StressParams) (a : StressPaths n) (H s : ℝ) (fam : CentreFamily n)
+    (K : GroupKey) (q : Fin fam.count) (hq : q ∈ groupCentres p a H s fam K) (t : ℝ)
+    (ht : t ∈ centreTimes (fam.centre q)) :
+    ((fam.centre q).anchor, t) ∈ groupTentPoints p a H s fam K := by
+  unfold groupTentPoints
+  rw [Finset.mem_biUnion]
+  exact ⟨q, hq, Finset.mem_image.2 ⟨t, ht, rfl⟩⟩
+
+theorem centre_anchor_label_w {n : ℕ} (p : StressParams) (a : StressPaths n) (H s : ℝ) (fam : CentreFamily n)
+    (K : GroupKey) (q : Fin fam.count) (hq : q ∈ groupCentres p a H s fam K) :
+    (fam.centre q).anchor ∈ groupLabels p a H s fam K := by
+  unfold groupLabels
+  rw [Finset.mem_biUnion]
+  exact ⟨q, hq, by simp⟩
+
+theorem centre_companion_label_w {n : ℕ} (p : StressParams) (a : StressPaths n) (H s : ℝ) (fam : CentreFamily n)
+    (K : GroupKey) (q : Fin fam.count) (hq : q ∈ groupCentres p a H s fam K) :
+    (fam.centre q).companion ∈ groupLabels p a H s fam K := by
+  unfold groupLabels
+  rw [Finset.mem_biUnion]
+  exact ⟨q, hq, by simp⟩
+
+theorem centre_time_of_none_w {n : ℕ} (p : StressParams) (a : StressPaths n) (H s rho : ℝ)
+    (fam : CentreFamily n) (hV : fam.Valid p a H s rho) (q : Fin fam.count)
+    (hq : (fam.centre q).previous = none) :
+    (fam.centre q).time = (fam.centre q).passage.1 := by
+  obtain ⟨-, hc, hseq⟩ := hV
+  obtain ⟨hlt, hret, hlong, hclean, -⟩ := hc q
+  obtain ⟨m, hm2, seq, hinj, hiff, h0, hlast, hcons⟩ :=
+    hseq (fam.centre q).anchor (fam.centre q).companion (fam.centre q).passage hlt hret hlong hclean
+  obtain ⟨r, hr⟩ := (hiff q).1 ⟨rfl, rfl, rfl⟩
+  by_cases hr0 : r.val = 0
+  · have h := (h0 r hr0).1
+    rw [hr] at h
+    exact h
+  · exfalso
+    have hr1 : r.val - 1 < m := lt_of_le_of_lt (Nat.sub_le _ _) r.isLt
+    obtain ⟨-, -, hprev⟩ := hcons ⟨r.val - 1, hr1⟩ r (by show r.val = r.val - 1 + 1; omega)
+    rw [hr, hq] at hprev
+    simp at hprev
+
+theorem centre_incident_width (D Delta sigma B c : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) (hc : 0 < c) :
+    ∃ C A : ℝ, 0 < C ∧ 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ (P : CoordinateProj 2) H s rho, LongData p a full H s rho →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ObservationLower p a H s c fam →
+    ∀ K ∈ groupKeys p a H s fam, ∀ φ : Space 3 → ℝ, ConvexLip φ →
+    ∀ q ∈ groupCentres p a H s fam K,
+      let b := assignedFrame p a H s fam K
+      let slopes := groupSlopes p a P H s c fam K b φ
+      incidentWidth P slopes (incomingLaw p a H s c (fam.centre q)) +
+        incidentWidth P slopes (outgoingLaw p a H s c (fam.centre q)) ≤
+      C * (logScale p.N) ^ A * heightUnit K.scale *
+        (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+          groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := by
+  obtain ⟨Co, Ao, hCo, hAo, No, hObs⟩ := observed_incident_width_w D Delta sigma B c hD hDelta hσ hσ' hB hc
+  obtain ⟨Cd, Ad, hCd, hAd, Nd, hDir⟩ := dirac_incident_width_w D Delta sigma B c hD hDelta hσ hσ' hB hc
+  obtain ⟨Nf, hNorm⟩ := assigned_frame_norm D Delta sigma B hD hDelta hσ hσ' hB
+  obtain ⟨Nt, htent⟩ := tentpoint_time_interior D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨2 * (Co + Cd), max Ao Ad, by linarith, le_trans hAo (le_max_left _ _),
+    max (max (max No Nd) (max Nf Nt)) 2, ?_⟩
+  intro n p a hfix hN full P H s rho hL fam hfam hobs K hK φ hφ q hq
+  intro b slopes
+  have hNo : No ≤ p.N := le_trans (le_trans (le_max_left No Nd) (le_max_left _ (max Nf Nt)))
+    (le_trans (le_max_left _ 2) hN)
+  have hNd : Nd ≤ p.N := le_trans (le_trans (le_max_right No Nd) (le_max_left _ (max Nf Nt)))
+    (le_trans (le_max_left _ 2) hN)
+  have hNf : Nf ≤ p.N := le_trans (le_trans (le_max_left Nf Nt) (le_max_right (max No Nd) (max Nf Nt)))
+    (le_trans (le_max_left _ 2) hN)
+  have hNt : Nt ≤ p.N := le_trans (le_trans (le_max_right Nf Nt) (le_max_right (max No Nd) (max Nf Nt)))
+    (le_trans (le_max_left _ 2) hN)
+  have hN2 : 2 ≤ p.N := le_trans (le_max_right _ 2) hN
+  have hb : ‖frameVec b‖ ≤ (p.N:ℝ)^(p.D+2) := hNorm p a hfix hNf full P H s rho hL fam hfam K hK
+  have hL1 : 1 ≤ logScale p.N := one_le_logScale_of hN2
+  have hL0 : 0 ≤ logScale p.N := le_trans zero_le_one hL1
+  have hL' := hL
+  unfold LongData at hL'
+  have hsd : StressData p a := hL'.1
+  have hH0 : 0 < H := speedScale_pos hL'.2.2.1
+  obtain ⟨hκpos, -⟩ := frameKappa_le_radius p hsd.valid
+  have hU : 0 < heightUnit K.scale := by unfold heightUnit; positivity
+  have hIm : MeasurableSet (groupInterior p a H s fam K) := by
+    unfold groupInterior; exact measurableSet_Icc
+  have hG0 : ∀ x : Fin n, 0 ≤ groupLabelCost p a P H s fam K b φ x := fun x =>
+    groupLabelCost_nonneg p a P H s fam K b φ hφ x hsd hH0 hIm hκpos.le hU
+  have hanc := centre_anchor_label_w p a H s fam K q hq
+  have hcomp := centre_companion_label_w p a H s fam K q hq
+  have htimeTent := centre_tent_mem_w p a H s fam K q hq _ (centre_time_mem_centreTimes_w (fam.centre q))
+  have htimeInt : (fam.centre q).time ∈ groupInterior p a H s fam K :=
+    htent p a hfix hNt full H s rho hL fam hfam K hK _ htimeTent
+  have hret := (hfam.2.1 q).2.1
+  have hcc : ∀ x y : ℝ, x ≤ y → 0 ≤ x → True := fun _ _ _ _ => trivial
+  -- the common bound for each of the two laws
+  have hM : 0 ≤ Co + Cd := by linarith
+  have hobsBound : ∀ t : ℝ, (fam.centre q).anchor ∈ groupLabels p a H s fam K →
+      (((fam.centre q).anchor, t) ∈ groupTentPoints p a H s fam K) →
+      ∫ v, width (groupSlopes p a P H s c fam K b φ) (spaceTimeVector 0 (projection P v))
+          ∂(directionLaw p a H s t c (fam.centre q).anchor) ≤
+        (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+          (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+            groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := by
+    intro t hi ht
+    have h0 := hObs p a hfix hNo full P H s rho hL fam hfam hobs K hK b hb φ hφ _ hi t ht
+    have hpos : 0 ≤ Co * logScale p.N ^ Ao * heightUnit K.scale :=
+      mul_nonneg (mul_nonneg hCo.le (Real.rpow_nonneg hL0 _)) hU.le
+    have hm1 : Co * logScale p.N ^ Ao * heightUnit K.scale *
+        groupLabelCost p a P H s fam K b φ (fam.centre q).anchor ≤
+        Co * logScale p.N ^ Ao * heightUnit K.scale *
+          (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+            groupLabelCost p a P H s fam K b φ (fam.centre q).companion) :=
+      mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (hG0 _)) hpos
+    have hm2 := cost_mono_aux Co (Co + Cd) Ao (max Ao Ad) (logScale p.N) (heightUnit K.scale)
+      (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+        groupLabelCost p a P H s fam K b φ (fam.centre q).companion)
+      (by linarith) hCo.le (le_max_left _ _) hL1 hU.le
+      (add_nonneg (hG0 _) (hG0 _))
+    exact le_trans h0 (le_trans hm1 hm2)
+  have hdiracBound : ∀ t : ℝ, t ∈ groupInterior p a H s fam K →
+      scaledR a H t (fam.centre q).anchor (fam.centre q).companion = rho →
+      width (groupSlopes p a P H s c fam K b φ)
+          (spaceTimeVector 0 (projection P (scaledN a H t (fam.centre q).anchor (fam.centre q).companion))) ≤
+        (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+          (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+            groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := by
+    intro t ht hsc
+    have h0 := hDir p a hfix hNd full P H s rho hL fam hfam hobs K hK b hb φ hφ _ hanc _ hcomp t ht hsc
+    exact le_trans h0 (cost_mono_aux Cd (Co + Cd) Ad (max Ao Ad) (logScale p.N) (heightUnit K.scale)
+      (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+        groupLabelCost p a P H s fam K b φ (fam.centre q).companion)
+      (by linarith) hCd.le (le_max_right _ _) hL1 hU.le (add_nonneg (hG0 _) (hG0 _)))
+  -- incoming law
+  have hin : incidentWidth P slopes (incomingLaw p a H s c (fam.centre q)) ≤
+      (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+        (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+          groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := by
+    rcases hprev : (fam.centre q).previous with _ | t
+    · have htime := centre_time_of_none_w p a H s rho fam hfam q hprev
+      have hin_eq : incomingLaw p a H s c (fam.centre q) =
+          Measure.dirac (scaledN a H (fam.centre q).passage.1 (fam.centre q).anchor (fam.centre q).companion) := by
+        unfold incomingLaw
+        rw [hprev]
+      have hsc : scaledR a H (fam.centre q).passage.1 (fam.centre q).anchor (fam.centre q).companion = rho := by
+        obtain ⟨⟨-, -, -, hr1, -, -, -⟩, -⟩ := (hfam.2.1 q).2.1
+        exact hr1
+      unfold incidentWidth
+      rw [hin_eq, integral_dirac, ← htime]
+      exact hdiracBound _ htimeInt (by rw [htime]; exact hsc)
+    · have hin_eq : incomingLaw p a H s c (fam.centre q) = directionLaw p a H s t c (fam.centre q).anchor := by
+        unfold incomingLaw
+        rw [hprev]
+      unfold incidentWidth
+      rw [hin_eq]
+      exact hobsBound t hanc (centre_tent_mem_w p a H s fam K q hq t (by simp [centreTimes, hprev]))
+  -- outgoing law
+  have hout : incidentWidth P slopes (outgoingLaw p a H s c (fam.centre q)) ≤
+      (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+        (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+          groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := by
+    unfold outgoingLaw
+    unfold incidentWidth
+    split_ifs with hte
+    · have hsc : scaledR a H (fam.centre q).time (fam.centre q).anchor (fam.centre q).companion = rho := by
+        obtain ⟨⟨-, -, -, -, hr2, -, -⟩, -⟩ := (hfam.2.1 q).2.1
+        rw [hte]
+        exact hr2
+      rw [integral_dirac, ← hte]
+      exact hdiracBound _ htimeInt hsc
+    · exact hobsBound _ hanc htimeTent
+  calc _ ≤ (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+          (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+            groupLabelCost p a P H s fam K b φ (fam.centre q).companion) +
+        (Co + Cd) * logScale p.N ^ (max Ao Ad) * heightUnit K.scale *
+          (groupLabelCost p a P H s fam K b φ (fam.centre q).anchor +
+            groupLabelCost p a P H s fam K b φ (fam.centre q).companion) := add_le_add hin hout
+    _ = _ := by ring
 end RepulsiveChaos
