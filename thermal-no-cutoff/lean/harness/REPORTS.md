@@ -411,3 +411,13 @@ Build (6508 jobs), all print only standard axioms.
 
 ## W1, 2026-12-24 10:47 UTC: ST-3 all three frozen statements completed
 Rows.lean proves row_marked_exponential even with up to two arbitrary marked positions, conditioning via piFinSuccAbove and treating marked summands as bounded bias. Moments.lean proves lg_row, lg_marked, and the exact frozen L_gradient_moments_proof. Uniform vector square-exponential estimate uses Gaussian linearization, scalar Hoeffding and finite product Fubini; Jensen and exact Maxwell mgf then give all four clauses. No assumptions beyond the frozen conclusion. #print axioms row_marked_exponential, lg_row, lg_marked, L_gradient_moments_proof: only propext, Classical.choice, Quot.sound. Chief can import ThermalChaos.Stop.Smooth.Moments and close using StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'. Previous Derivative/Variation exact wrappers likewise checked. ST-3 complete; proceeding CH-1 (Chaos/Prelude) per 10:33 order.
+### P — PT-1 first checkpoint, 2026-12-24
+`Paths/Force/Basic.lean` builds (6952 jobs): eight declarations
+have only propext, Classical.choice, Quot.sound.
+`E_periodic_lipschitz_of` retains the constant uniform in
+equilibrium and takes only the actual EC6 input (potential C²
+and uniform derivative bound); periodicity is unconditional.
+`gradPotential_eq` exact via checked EB gradient derivative.
+`yforce_bounded_measurable` exact for all N≥2, no distinctness
+assumption; the cut kernel is bounded for positive cutoff.
+Next force replacement, radial moments, near/far error bounds.
