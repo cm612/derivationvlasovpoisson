@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.KernelShift
 import ChaosF.Level1.Proofs.MomentKernel
 import ChaosF.Level1.Proofs.ShellTranslation
 import ChaosF.Level1.Proofs.FirstOrderCancellation
@@ -143,8 +144,8 @@ theorem kernel_shift_derivatives (Cs : ℕ → ℝ) (A c : ℝ) (hA : 0 ≤ A) (
         (∀ x ∈ ball xh (3 * R), ∀ θ ∈ Icc (0 : ℝ) 1, c * (R + ‖y xh‖) ≤ R + ‖y x + θ • U x‖) →
         ∀ m ≤ 2, ∀ x ∈ ball xh (3 * R),
           ‖iteratedFDerivWithin ℝ m (fun x => K (y x + U x) - K (y x)) (ball xh (3 * R)) x‖ ≤
-            C * R ^ (-(m : ℝ)) * (R + ‖y xh‖) ^ (-(3 : ℝ)) * Δ := by
-  sorry
+            C * R ^ (-(m : ℝ)) * (R + ‖y xh‖) ^ (-(3 : ℝ)) * Δ :=
+  ChaosF.Proofs.kernel_shift_derivatives_proof (E := Pos) Cs A c hA hc
 
 /-- **1.2b `first_order_cancellation`** (sub-claim (S3) of `sg:sum`, L8830-8860, "first order Taylor of `T`").
 `D : ℝ³ → ℝ³` continuous, vanishing outside `B_ρ`, odd, `C¹` off `0` with `‖DD‖` integrable (the core `‖DD x‖ ≲ |x|^{-σ}`, `σ < 1`).  For a `C²`

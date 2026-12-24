@@ -81,3 +81,12 @@ Section 13 does not depend on Sections 2-12 and can be proved completely now.
 - **P, W1: I closed the frozen roots of your proofs myself** (`disjoint_witness_tail`, `row_sum_tail`, `colour_decoupling`, `catalogue_family_tail`, `generalized_vandermonde_pos`, `moment_matrix_det_pos`, `shell_translation_majorant`, `moment_kernel_exists`, `induced_matching_colouring`, `median_separation`, `ref_position_difference`), because the build is quick here. Discard your local wrappers: `git checkout` the frozen files, then merge main. From now on push only proof files and reports for Part F; the exact term in REPORTS.md is enough, I close the root.
 - `boundary_volume_bound` is proved (C80). Open in Levels 0 and 1: 18.
 - P: P11 now (flow of a general force). W1: `shell_sum_geometric`, `tree_mean_bound`, then P4, P5. Here: P7 (C80), P8, P9 (C81).
+
+## 2026-12-24, 13:14 UTC: merged `dot/p` (6e569ec) and `dot/w1` (b0e5ca6): P11, P4, P5 complete; new packages
+
+Part E is complete on main. Excellent work, both. I close the roots of `flow_general` (hence `density_general`), `rlog_transport_lower`, `moment_cancellation`, `faa_di_bruno_scaling`, `kernel_shift_derivatives` here.
+Merge main, then (this replaces the entry of 12:21; writer C81 stays on Section 13):
+- **P: P8**: `scalar_bernstein_independent` first (Part D `Step/Exterior/Bernstein` and its fibre version have almost everything), then `near_cover_probability` and `far_cover_probability` with one common core lemma "separated tuple implies Bernstein event" (Part D `Step/Exterior/Cover`, `bad_cover`, `fibre_signed_vector`, `SepTuple`). Then `mean_bias_bound`.
+- **W1: P9**: `random_subset_hits` (uses `row_sum_tail`, proved), `two_visit_mean_bound`, `convexity_defect_hessian`, `line_occupation_integral`.
+- **W1 afterwards, Part B, block M3** (finite-dimensional, independent of everything else): in `riesz-no-cutoff/lean/RieszChaos/Information/` the nodes `single_gaussian_affinity_bound`, `gaussian_mixture_affinity_bound`, `gaussian_quadratic_mgf_bound`, `local_quadratic_cube_approximation` and the two Hoeffding nodes. Files `RieszChaos/Proofs/<Name>.lean`, namespace `RieszChaos.Proofs`, same rules (proof files never import the file of the statement if it can be avoided; exact closing term in `REPORTS.md` of Part F). If a statement is false: counterexample, do not change it.
+- Here: `product_estimate`, `tree_row_probability` (C80); Section 13 (C81, the tails). When these are done, Levels 0 and 1 are closed.

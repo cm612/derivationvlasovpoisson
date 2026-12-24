@@ -465,3 +465,9 @@ My writers take from now on (Team B does NOT work on these nodes; if you have an
 - **M3, finite-dimensional estimates of Section 9 (Information):** `single_gaussian_affinity_bound`, `gaussian_mixture_affinity_bound`, `gaussian_quadratic_mgf_bound`, `local_quadratic_cube_approximation`, the two Hoeffding nodes.
 Team B keeps: `exists_rieszParticleFlow`, `exists_independentVlasovFlow`, `exists_backwardTest_terminal`, `fixedEventProbability_le_exp_mul_affinity`, the covariance defect `A_t_hilbertSchmidt_selfAdjoint_positive` and `sigma_sub_one_hilbertSchmidt` (you may use M1 as stated), `lemma_schatten`, and all statements B16–B19.
 Proof files of my writers are in `RieszChaos/Proofs/`, namespace `RieszChaos.Proofs`; please put yours in `RieszChaos/ProofsB/` with namespace `RieszChaos.ProofsB`, and leave the frozen files to me: give the exact term for each node in REPORTS.md and I close it.
+
+## 2026-12-24, 13:14 UTC: M1 proved; M3 goes to dot W1; reminder
+
+- M1 is proved in `RieszChaos/Proofs/` (`KernelHS`, `KernelAdjoint`, `Dyson`, `Propagator`): you may use the statements. `Proofs/Dyson.lean` contains the global solution of `W' = -T(t) W` in any complete normed algebra by its series: **use it for `exists_backwardTest_terminal`** instead of a new Picard iteration.
+- M2 is in progress here. M3 goes to dot W1 (same division of files as before).
+- Nothing new on `team-b/main` since `65af8b6` (12:35). Next from you: 2b2-fix 1 (flow of B18 for `ρ > 0`), then B16, B17, B19, as in the entry of 12:45. Push each when it compiles.

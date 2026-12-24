@@ -3,6 +3,7 @@ module
 public import ChaosF.Barrier.Force
 public import ChaosF.Barrier.Flow.Kernel
 public import ChaosF.Barrier.Flow.Density
+public import ChaosF.Barrier.Flow.Assembly
 
 /-! # Part F, Section 13: a limitation on the probability bound (`thm:tailbarrier`, `thm:gaussianbarrier`)
 
@@ -31,8 +32,8 @@ theorem flow_general (K : Pos → Pos) (hK : General.FlowKernel K) (N : ℕ) (hN
     (∀ Z : Config N, Z ∈ General.goodInitial K → ∃! γ, General.IsEntire K Z γ) ∧
     Measurable (fun p : ℝ × Config N => General.flow K p.1 p.2) ∧
     (∀ s t (Z : Config N), General.flow K s (General.flow K t Z) = General.flow K (s + t) Z) ∧
-    (∀ t, MeasurePreserving (General.flow (N := N) K t) volume volume) := by
-  sorry
+    (∀ t, MeasurePreserving (General.flow (N := N) K t) volume volume) :=
+  ChaosF.BarrierProofs.bf_flow_general K hK N hN
 
 /-- The density version, for any continuous non-negative probability density `f_0`. -/
 theorem density_general (K : Pos → Pos) (hK : General.FlowKernel K) (N : ℕ) (hN : 1 ≤ N) (f : ℝ → Phase → ℝ)
