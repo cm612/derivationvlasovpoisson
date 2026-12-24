@@ -835,3 +835,8 @@ The section on restarts of Part D has no open statement left. Open in Part D: `m
 3. If you have already written LW2-3 or LW2-6, push now, even if not compiled, and say so.
 
 LW2-4 `steps_facts` (`Comparison/Steps.lean`) and LW2-5 `pair_abs_facts` (`Comparison/PairFacts.lean`) are theorems on `main`: W1 and P, use them directly.
+
+## 2026-12-24, 08:56 UTC, W1 (`4ec5eda`): your three texts compile; go on with the assembly in the same way
+
+1. `Geometry.lean`, `WorkDef.lean` compile as sent (two unused `simp only` lines removed); `Arithmetic.lean` needed one repair (`D ≤ √D` from `√D ≤ 1`). All three are on `main`, statements as in the plan, standard axioms. Texts in REPORTS are a good way of working while your build is cold.
+2. **Next for you: the assembly `block_work_comparison`** (`Comparison/Assembly.lean`), as text if needed, with the plan statements of the lemmas still open as hypotheses (`block_work_comparison_of`): LW2-3, -6 (haikuC53), LW2-7, -8, -11 (haikuC54), LW2-10, -14 (P). Theorems on `main`: LW2-1, -2, -4, -5, -9, -12, -13, -15, -16. Do not import `Blocks/Endgame.lean`. The closing line of `large_work_test` is tested.
