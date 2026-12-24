@@ -7,6 +7,7 @@ public import RepulsiveChaos.Stress.Pressure.Meas
 public import RepulsiveChaos.Stress.Pressure.Translate
 public import RepulsiveChaos.Stress.Pressure.Assemble
 public import RepulsiveChaos.Stress.Pressure.CubeBound
+public import RepulsiveChaos.Stress.Pressure.Plane
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -73,7 +74,7 @@ theorem cube_plane_bound :
         (cubeVel a H τ (cubeLabels a H τ R offset b Q))
         (cubeForce p a H τ (cubeLabels a H τ R offset b Q))))) ≤
       ENNReal.ofReal (C*R*(stressJReal p a s)^(3/2:ℝ)) := by
-  sorry
+  exact pressure_plane_bound_of_input cube_pressure_bound
 
 /-- D10 (III:eq:fast): line determinant and averaging translated grids. -/
 theorem stress_line_fast :
