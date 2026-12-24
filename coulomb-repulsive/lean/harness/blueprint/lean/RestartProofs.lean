@@ -695,12 +695,14 @@ theorem signed_colour_tail (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (a γ
         ENNReal.ofReal (Real.exp (-a*(N:ℝ)^((1/6-δ/8)+η))) := by
   sorry
 
-/-- (VT6) Abstract conditional positive test for the Taylor costs (`conditional_nonnegative_test`): `Y_j w = Σ_{i ∈ I∩S} M' (Z i) w (w_i Z)` with weights depending on `Z|_I`,
+/-- (VT6) Correction 2026-12-24 (auditor, accepted): hypotheses of integrability and of joint measurability in `(z,z',w)` added.
+Abstract conditional positive test for the Taylor costs (`conditional_nonnegative_test`): `Y_j w = Σ_{i ∈ I∩S} M' (Z i) w (w_i Z)` with weights depending on `Z|_I`,
 mean premise `Σ_j ∫ Y_j ≤ N^{θ-γ} b`. -/
 theorem positive_colour_tail (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (a γ : ℝ) (ha : 0 < a) (hγ : 0 < γ) :
     ∃ η : ℝ, 0 < η ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
     ∀ (μ : Measure Phase) [IsProbabilityMeasure μ] (M' : Phase → Phase → ℝ → ℝ),
-    (∀ w, Measurable (fun p : Phase × Phase => M' p.1 p.2 w)) → (∀ z z' w, 0 ≤ M' z z' w) →
+    Measurable (fun q : Phase × Phase × ℝ => M' q.1 q.2.1 q.2.2) → (∀ z z' s, 0 ≤ M' z z' s) →
+    (∀ z s, Integrable (fun w => M' z w s) μ) →
     ∀ (I J S : Finset (Fin N)), Disjoint I J → ∀ (wt : Config N → Fin N → ℝ),
     (∀ Z Z' i, (∀ k ∈ I, Z k = Z' k) → wt Z i = wt Z' i) → Measurable (fun p : Config N × Fin N => wt p.1 p.2) →
       (Measure.pi (fun _ : Fin N => μ))
@@ -787,7 +789,8 @@ theorem repeated_source_sum (δ σ T pad Cdata cdata Csh a₀ ball B : ℝ)
               shellU δ N sh.r/shellEll δ N late sh.r*(1+shellMass δ N late sh.r)*(shellEll δ N late sh.r+B*(spacingD N)^2)) := by
   sorry
 
-/-- (VT11) Assembly of `shell_variation_test`.  Order of the proof: (i) `S₀` = intersection of the retained lists of `clipped_coefficient_test` (`J = univ`, `ell` of the shell,
+/-- (VT11) Correction 2026-12-24 (chief): use `clipped_coefficient_uniform` (retained list common to all classes of sources), see points (A), (B) in `RestartTailSplit.lean`.
+Assembly of `shell_variation_test`.  Order of the proof: (i) `S₀` = intersection of the retained lists of `clipped_coefficient_test` (`J = univ`, `ell` of the shell,
 SC2), VT1, VT2; (ii) for every list `S` with `|S₀ \ S|` within budget and every colouring `κ`, the bad events of VT5/VT6 (hypotheses are the row/Gram/coefficient bounds of (i),
 restricted to `I ∩ S`; coefficients of the class `I` are `coefficient … Z I i`) have probability `≤ exp(-a N^{θ+η})`, `#lists ≤ N^{k₀}` with `k₀ = (Cdel L^{Kdel} p)`, absorbed by `a > k₀ log N / N^θ`
 (`stop_grid_absorb`-type); (iii) VT7 selects `G`; (iv) VT8a/8b + VT10 (source `k = j`, with `C₁` doubled and then monotone, linear growth `M ≤ B U w I`) turn colour-class sums into the full sums;
