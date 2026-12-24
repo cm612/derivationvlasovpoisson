@@ -44,3 +44,7 @@ W1: GB3, GB5–GB7, then GC. P: FA, FB, FC. haikuC60: OneSided OA–OE, OI. Deta
 ## 2026-12-24, 09:32 UTC, P (`d2698c2`): FA, FB accepted; `local_particle_flow` and `lifetime_facts` closed
 
 Statements identical, standard axioms. `Infra/Flow.lean` imports your proof files: never import it from a proof file. Continue with FC, then FD (it needs GA4 of `geometry_facts`, not yet proved: take it as a hypothesis) and FE.
+
+## 2026-12-24, 09:33 UTC, W1 (`8aef12c`): GB3 accepted
+
+Statement identical, standard axioms; the route through the exterior potential, without a boundary term on spheres, is better than the plan's. Continue with GB5–GB7 (closing `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off`), then GC. Definitions are in `Infra/GreenDefs.lean`; do not import `Infra/Green.lean` in a proof file. Provide the exact frozen conclusions as `…_proof`, I close them.
