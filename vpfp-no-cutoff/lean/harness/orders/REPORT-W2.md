@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-24 — `29fa7ab2`, `489fd76a`, `d1199f76`, `5e6706a2` — Part D convex-analysis interface closed
+
+- **PROVED**: `DeterminantPowers.lean` (scalar power and mass estimates), `HessianAction.lean` (uniqueness of slope expansion and almost-everywhere positive semidefiniteness of smooth Hessians), and `DeterminantIntegrability.lean` (exact `determinant_integrability`). The bounded ball truncations of the determinant power have a common mass bound by the Hessian lower bound, the trace–determinant inequality, and Fatou. Monotone convergence removes both truncations. Zero truncation mass is handled separately; no assumed determinant integrability.
+- **CONNECTED**, `Infra/Convex.lean`: replaced the final placeholder with the checked proof, without changing the statement. The pinned package build passed, and all 22 public theorems audit to exactly `[propext, Classical.choice, Quot.sound]`.
+
 ## 2026-12-24 — `0f0c9227`, `e8f7c939`, `dbff4c85` — X4 smooth Hessian approximation
 
 - **PROVED**, `MollifierHessian.lean`: fixed-kernel Hessian formula, localized error comparison, and affine change of scale. `fixed_convolution_hessian_bound` uses a local 600,000-heartbeat allowance.
