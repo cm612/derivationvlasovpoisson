@@ -179,6 +179,7 @@ public import VPFPChaos.Remark3.Defs
 public import VPFPChaos.Remark3.Field
 public import VPFPChaos.Remark3.Ibp
 public import VPFPChaos.Remark3.Limit
+public import VPFPChaos.Remark3.Main
 public import VPFPChaos.Remark3.Moment
 public import VPFPChaos.Remark3.MomentIneq
 public import VPFPChaos.Remark3.MomentRest

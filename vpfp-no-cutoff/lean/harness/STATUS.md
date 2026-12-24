@@ -162,3 +162,4 @@
 | Remark 3 (R3.16, R3.21) | `mR_rate_bound`, `field_bounded_of` | `Remark3/{RateBound,Limit}.lean` | PROVED (haikuC28), standard axioms; open: `limit_R`, weak form, `smooth_isProbSolution`, `remark3`, `remark3_forward` |
 | Remark 3 (R3.20) | `limit_R` | `Remark3/Limit.lean` | PROVED (haikuC34), standard axioms |
 | Remark 3 (R3.21-R3.23) | `weak_form_zero`, `hFam_basic`, `Efield_identified`, `smooth_isProbSolution` | `Remark3/ShortTime.lean` | PROVED (haikuC34), standard axioms |
+| **Remark 3** (R3.24, R3.25) | `remark3`, `remark3_forward` | `Remark3/Main.lean` | PROVED (haikuC34), standard axioms; Remark 3 complete |
