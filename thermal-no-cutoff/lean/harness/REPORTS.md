@@ -577,3 +577,6 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:50 UTC — CH-2 entropy absorption
 - `Chaos/Entropy/Absorb.lean`: `kl_absorb` compiled + standard-axiom checked. Given the exact conditional density and integrability of its logarithm, computes the KL by the log-likelihood ratio, applies the support-restricted Gibbs inequality, and absorbs half of KL; the exact bound is `2*(Λ*Cm+2*β*δ+log 2)+log Cr`. The Gibbs inequality input is the existing standard-axiom theorem; no frozen hypotheses changed.
+
+### W1 — 2026-12-24 11:52 UTC — CH-1 exact common-level wrappers
+- `Chaos/Prelude/CommonLevels.lean`: exact `ce_structure`, `leastLevel_meas`, `ce_layer_cake` compiled with standard axioms only. Uses the proved `StopProofs.stopTime_facts_proof` and the checked least-level layer cake. The common event is measurable, symmetric, inside survival, with a positive least level at most the terminal level. Remaining CH-1: the marginal wrapper.
