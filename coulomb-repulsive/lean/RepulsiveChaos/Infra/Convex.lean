@@ -3,6 +3,9 @@ public import RepulsiveChaos.Infra.Convex.Defs
 public import RepulsiveChaos.Infra.Convex.FiniteDim
 public import RepulsiveChaos.Infra.Convex.DensitySupport
 public import RepulsiveChaos.Infra.Convex.ProxExpansion
+public import RepulsiveChaos.Infra.Convex.ProxTaylor
+public import RepulsiveChaos.Infra.Convex.SlopeVolume
+public import RepulsiveChaos.Infra.Convex.Widths
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -71,8 +74,8 @@ theorem subgradient_ae_expansion {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexL
           ∀ ζ ∈ supportSlopes φ y, ‖ζ-ξ-L (y-x)‖ ≤ ε * ‖y-x‖) ∧
         ∀ ε > 0, ∃ r₀ > 0, ∀ y, ‖y-x‖ ≤ r₀ →
           |φ y-φ x-inner ℝ ξ (y-x)-(1/2:ℝ)*inner ℝ (L (y-x)) (y-x)| ≤
-            ε * ‖y-x‖^2 := by
-  sorry
+            ε * ‖y-x‖^2 :=
+  ConvexProof.subgradient_ae_expansion φ hφ
 
 /-- X3: local volume upper bound, including singular Hessian; expansion supplied by X3. -/
 theorem slopeImage_volume_bound {d : ℕ} (φ : Space d → ℝ) (x ξ : Space d)
@@ -82,8 +85,8 @@ theorem slopeImage_volume_bound {d : ℕ} (φ : Space d → ℝ) (x ξ : Space d
     ∀ ε > 0, ∃ r₀ > 0, ∀ r, 0 < r → r ≤ r₀ →
       volume (slopeImage φ (Metric.closedBall x r)) ≤
         ENNReal.ofReal (|LinearMap.det L.toLinearMap| + ε) *
-          volume (Metric.closedBall (0 : Space d) r) := by
-  sorry
+          volume (Metric.closedBall (0 : Space d) r) :=
+  ConvexProof.slopeImage_volume_bound φ x ξ L hL hexp
 
 /-- X4: smooth convex approximants; a.e. Hessian limit from X3's expansion. -/
 theorem smooth_hessian_approx {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip φ) :
@@ -149,8 +152,8 @@ theorem transverse_tensor_bound {m : ℕ} (v n : Fin m → Space 3)
 theorem determinant_widths {d : ℕ} (K : Set (Space d)) (hK : IsCompact K)
     (_hK' : K.Nonempty) (y : Fin d → Space d) :
     ENNReal.ofReal |Matrix.det (fun i j => y i j : Matrix (Fin d) (Fin d) ℝ)| *
-      volume K ≤ ENNReal.ofReal (∏ i, width K (y i)) := by
-  sorry
+      volume K ≤ ENNReal.ofReal (∏ i, width K (y i)) :=
+  ConvexProof.determinant_widths K hK _hK' y
 
 /-- X5: rank-one projection difference has the sine operator norm. -/
 theorem rankOne_sine (v w : Space 3) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :

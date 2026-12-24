@@ -47,3 +47,6 @@
 | D10 (part) | scaled kinetic close-pair estimate on translated grids | `Stress/Pressure/{GridJoint,Line}.lean` | PROVED (dot P), standard axioms |
 | G1 | `long_or_fast` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
 | C5 | `cube_shape_test`: number and speeds of particles in disjoint connected families of cubes, exponentially small exception | `Step/Shapes/{Union,Final}.lean`, `Step/Geometry.lean` | PROVED (haikuC26), standard axioms |
+| X3 | `subgradient_ae_expansion`, `slopeImage_volume_bound` | `Infra/Convex/{ProxTaylor,SlopeVolume}.lean` | PROVED (dot W2), connected, standard axioms |
+| X5 | `determinant_widths` | `Infra/Convex/Widths.lean` | PROVED (chief), standard axioms; open in `Infra/Convex`: `smooth_hessian_approx`, `determinant_integrability`, `density_hessian_lower` |
+| A05 (first part) | `middleGrad_bounds` | `Likelihood/Outer/GradBounds.lean` | PROVED (dot W1), standard axioms |

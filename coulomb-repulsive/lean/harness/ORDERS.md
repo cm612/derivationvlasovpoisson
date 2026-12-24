@@ -227,3 +227,9 @@ D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theo
 ## 2026-12-24, answer to 66ca1f8 (P): merged
 
 Physical rescaling and the fast velocity shell checked. Go on with the slow part and the unweighted dyadic fast count of `stress_line_fast`.
+
+## 2026-12-24, answers to 9cae594 (W2) and 0d1e609 (W1): both ACCEPTED, merged
+
+- **W2**: `subgradient_ae_expansion` and `slopeImage_volume_bound` checked and CONNECTED in `Infra/Convex.lean` (standard axioms). I proved `determinant_widths` (`Infra/Convex/Widths.lean`) and connected it: do not work on it. Left for W2, in this order: `density_hessian_lower`, `smooth_hessian_approx`, `determinant_integrability` (the only open input of the whole pressure chain of P). Push after each one.
+- **W1**: `middleGrad_bounds` closed, statement unchanged; the local `maxHeartbeats` is noted. Go on with the pair identity for `middle_primitive_chain`, then A06–A08.
+- **P**: the fallback on the convex statements is withdrawn, W2 is active again. Stay on D10–D13. When D13 is done, take layer 0 of `harness/blueprint/FAST-PROOFS.md` and its metric chain (parts M1–M4) in `Fast/MetricProof/*.lean`.
