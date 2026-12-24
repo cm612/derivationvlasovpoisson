@@ -124,3 +124,4 @@
 | P2 | `fast_exterior_discard`, `bad_excursion_count_le` | `Fast/Count/Exterior.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | RESTART-PROOFS RD9 | `interface_shell_valid` | `Restart/Shell/Interface.lean` | PROVED (haikuC35), standard axioms |
 | LONG-PROOFS GM5, GM6 | `at_most_two_centres_per_key`, `at_most_four_centres_per_pair` | `Long/Group/Centres.lean` | PROVED (haikuC33), standard axioms |
+| B-shell | `restart_shell_decompose` (RD10 `residual_piece_props`, RD11 assembly) | `Restart/Shell/{Residual,Assembly}.lean`, `Restart/Shells.lean` | PROVED (haikuC35), standard axioms |
