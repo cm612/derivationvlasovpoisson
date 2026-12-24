@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.TwoVisit
 import Mathlib
 import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
@@ -176,7 +177,7 @@ theorem two_visit_mean_bound {Ω A : Type*} [MeasurableSpace Ω] (ν : Measure �
     (hcount : ∀ a, ∀ k : ℕ, ((Finset.univ.filter (fun b => D2 / 2 * 2 ^ k ≤ |t a - t b| ∧
         |t a - t b| < D2 / 2 * 2 ^ (k + 1))).card : ℝ) ≤ ν₁ * (D2 / 2 * 2 ^ k)) :
     ∑ a, ∑ b ∈ Finset.univ.filter (fun b => D2 / 2 ≤ |t a - t b|), ν (V a ∩ V b) ≤
-      ENNReal.ofReal ((Fintype.card A : ℝ) * ν₁ * K * y ^ 6 * (16 / (3 * D2 ^ 2))) := by
-  sorry
+      ENNReal.ofReal ((Fintype.card A : ℝ) * ν₁ * K * y ^ 6 * (16 / (3 * D2 ^ 2))) :=
+  ChaosF.Proofs.two_visit_mean_bound_proof ν t V hy hD2 hK hν₁ hpair hcount
 
 end PartF.Level1
