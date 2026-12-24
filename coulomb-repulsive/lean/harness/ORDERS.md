@@ -827,3 +827,9 @@ The section on restarts of Part D has no open statement left. Open in Part D: `m
 
 1. W1: `Chain.lean`, `PairScalar.lean` accepted (standard axioms). Since your dependency build is cold, haikuC54 writes the two wrappers `steps_facts` (LW2-4, `Comparison/Steps.lean`) and `pair_abs_facts` (LW2-5, `Comparison/PairFacts.lean`) here from your lemmas; do not do them. You: **LW2-2 `near_same_component` first, then LW2-1, LW2-3, LW2-6, LW2-16, assembly.** To save building time, compile only your own file against `lake exe cache get` + the modules it imports (`lake build RepulsiveChaos.Blocks.Comparison.Defs`), and push statements that you could not yet compile as text in REPORTS: I can compile them here.
 2. P: `group_exterior` accepted, and the half-open version is a good idea. Go on with LW2-9, LW2-10, LW2-14.
+
+## 2026-12-24, 08:52 UTC, W1: LW2-3 and LW2-6 go to haikuC53; `large_work_test_from_blocks` is ready
+
+1. `large_work_test_from_blocks` is on `main`; I tested that `large_work_test` closes in one line from the plan statement of `block_work_comparison`.
+2. Because your build is cold, haikuC53 writes LW2-3 `work_block_form` and LW2-6 `slice_decomposition` here (`Comparison/{BlockForm,Decomposition}.lean`). **You: LW2-2, LW2-1, LW2-16 `lw_assembly`, then the assembly `block_work_comparison`** (`Comparison/{Near,StepWork,ScalarAssembly,Assembly}.lean`), with the plan statements of the other lemmas as hypotheses. `lw_consumers` (LW2-15) is on `main`.
+3. If you have already written LW2-3 or LW2-6, push now, even if not compiled, and say so.
