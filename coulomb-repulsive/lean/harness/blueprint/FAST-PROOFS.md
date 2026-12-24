@@ -122,3 +122,8 @@ The frozen statements `fast_impact_budget`, `fast_passage_bound`, `stress_three_
 `fixedStressParams`, `N₀ ≤ p.N`, `StressData`, `s ∈ Icc 0 p.T` of `stress_action_bound`, which lies upstream (`Stress/Correction.lean`,
 imported by `Stress/Pressure.lean`, proof independent of the pressure bounds) and gives `stressJ p a s < ⊤`. So: prove the versions
 `_finite` of this blueprint, then the frozen ones by one application of `stress_action_bound` and the maximum of the two `N₀`.
+
+## Corrections (2026-12-24, found by dot P)
+
+1. P6.8 `shell_force_bound`: hypothesis `0 ≤ p.sigma` added (false for `σ = -1`, `λ = H = 1`, `N = 4`, `r = 1/2`). It is part of `StressParams.Valid`.
+2. P1.2 `active_duration_cases`: the first clause was `∀ e, ¬ ActiveAt e → duration = 0`; now `(¬ ∃ e, ActiveAt e) → duration = 0`.

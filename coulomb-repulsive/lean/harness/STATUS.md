@@ -105,3 +105,4 @@
 | LONG-PROOFS B | `finite_centre_chains`, `direction_law_facts`, `direction_chain_bound`; definitions moved verbatim to `Long/GroupDefs.lean` | `Long/Pure/{Cross,Scales}.lean`, `Long/Chains/*.lean`, `Long/Groups.lean` | PROVED (haikuC33, finiteness by the chief), standard axioms |
 | D2 | `excursion_budget_facts` (moved verbatim to `Stress/BudgetFacts.lean`); `retained_card_le`, `frame_weight_sum`, `excursion_cost_le` | `Stress/Rest/*.lean`, `Fast/Count/Basic.lean` | PROVED (dot W1), standard axioms |
 | D4 | `stress_chord_bound` (STRESS-CHORD parts B-E) | `Stress/Chord/{Weights,Paths,Gap,Budget}.lean`, `Stress/Correction.lean` | PROVED (haikuC30), standard axioms |
+| B2, P6 (part) | `signed_level_coarea`; force rotation, shells, triple cubes, active durations | `Stress/Rest/{SignedCoarea,CompleteEnum,PairLevel}.lean`, `Fast/Impact/{ForceRotation,TripleShell,TripleCube,ActiveGood}.lean` | PROVED (dots W1, P), standard axioms |
