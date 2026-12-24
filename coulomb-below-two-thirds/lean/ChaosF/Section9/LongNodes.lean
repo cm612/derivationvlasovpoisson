@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section9.Proofs.WeightedSampling
+public import ChaosF.Section9.Proofs.LongParams
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section4.Frame
 
@@ -29,15 +31,15 @@ open S3 (sc eH eW Block Entries VisitTest ref live)
 theorem level_exponents : ∀ x ∈ Icc xe xD, let S : ℝ := 261 / 1000; let n := 1 + 3 * xT; let π := S3.ep; let m := S + xD; let mj := S + x
     xVd + 1 / 1000 < xVp x ∧ xVp x + 1 / 200 < xVs x ∧ -mj + 1 / 20000 < xVp x ∧ xVs x < 0 ∧ eW + 1 / 200 < xVs x ∧
     n + 2 * x - m + π + 3 * xVs x < -(5 / 100000) ∧ 2 * n + 2 * x + 2 * xD - m + 4 * xVp x < -(1 / 200) ∧
-    n + 2 * eW + 2 * x + π - mj - m + 3 * (xD - x) - 8 * (mj + xVs x) / 3 < -(1 / 100) := by
-  sorry
+    n + 2 * eW + 2 * x + π - mj - m + 3 * (xD - x) - 8 * (mj + xVs x) / 3 < -(1 / 100) :=
+  level_exponents_proof
 
 /-- The hypotheses `ad:parameters` and the inequality of `ad:count` at the longer scales. -/
 theorem long_params (C₁ : ℝ) (hC₁ : 1 ≤ C₁) :
     ∃ c : ℝ, 0 < c ∧ ∃ m N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, BetaRange D.β → likelihoodScale N ≤ D.k → D.k ≤ C₁ * likelihoodScale N →
       (par D).Admissible N c C₁ m ∧
-      ∀ V, sc xr N ≤ V → V ≤ 2 * (par D).Rmax N → sc xT N * S3.markMean (par D) N V / ((par D).HV N V * (par D).crowd N V) ≤ (N : ℝ) ^ (-c) := by
-  sorry
+      ∀ V, sc xr N ≤ V → V ≤ 2 * (par D).Rmax N → sc xT N * S3.markMean (par D) N V / ((par D).HV N V * (par D).crowd N V) ≤ (N : ℝ) ^ (-c) :=
+  long_params_proof C₁ hC₁
 
 /-! ## Probability -/
 
@@ -167,8 +169,8 @@ theorem long_partners (T pad Cf cf : ℝ) :
 /-- **Sampling a list from weighted tests** (L10660-10668): if each of at most `N^m` target sets has weight at least `A`, a list of length `C (L Ω/A + 1)` meets all of them. -/
 theorem weighted_sampling (m : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∀ (ι : Type) [Fintype ι] (ω : ι → ℝ) (Ω A : ℝ), (∀ i, 0 ≤ ω i) → ∑ i, ω i ≤ Ω → 0 < A →
     ∀ 𝒯 : Finset (Finset ι), (𝒯.card : ℝ) ≤ (N : ℝ) ^ m → (∀ S ∈ 𝒯, A ≤ ∑ i ∈ S, ω i) →
-      ∃ Lst : Finset ι, (Lst.card : ℝ) ≤ C * (logScale N * Ω / A + 1) ∧ ∀ S ∈ 𝒯, ∃ i ∈ S, i ∈ Lst := by
-  sorry
+      ∃ Lst : Finset ι, (Lst.card : ℝ) ≤ C * (logScale N * Ω / A + 1) ∧ ∀ S ∈ 𝒯, ∃ i ∈ S, i ∈ Lst :=
+  weighted_sampling_proof m
 
 /-- **Weighted tubes on the long interval** (L10562-10660: `pc:capacity`, `refine:cap` and their versions at the speeds between `W_r/4` and `L⁴W`).  For a slab exponent `z` and a dyadic speed `U` there is a finite family of straight tubes on slabs
 of length `T' N^{-z}/max(1,U)`, of width `Λv` times `T' N^{-4z/3} W` (`U ≥ L⁴ W`) or `T' N^{-z} U/max(1,U)`, with total weight `≤ Λv k s² N^z/min(1,U)`, dominating the impulse received from `𝓑` on every interval by every regular label at this

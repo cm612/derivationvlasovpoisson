@@ -110,26 +110,42 @@ noncomputable def farImp (χ : ℝ → ℝ) (r : ℝ) (back : Bool) (Z : Config 
 
 end Small
 
-/-! ## The lists of a longer step -/
+/-! ## The lists of a step -/
 
-/-- The data on a longer step: `S₀` is the frozen source list, `S ⊆ S₀` the list of targets.  These are the outer lists used in comparing successive forecasts. -/
-structure LongLists (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (c Λ : ℝ) (m₁ : ℕ) (S₀ S : Finset (Fin N)) : Prop where
-  source : I.IsContactList E Z ((N : ℝ) ^ (-c) * I.d) Λ m₁ S₀
-  target : I.IsList Z Λ m₁ S
-  sub : S ⊆ S₀
+/-- What the comparison of two forecasts uses of the step comparison: the frozen list `S₀` with contacts, prices, square estimate, `new:di` and small relative displacements.  All sources outside `S₀` are treated as omitted.
+It holds on inner steps (from `InnerLists`) and on the longer steps (`LongLists`). -/
+structure StepList (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (c Λ : ℝ) (m₁ : ℕ) (S₀ : Finset (Fin N)) : Prop where
+  contact : I.IsContactList E Z ((N : ℝ) ^ (-c) * I.d) Λ m₁ S₀
   prices : ∀ back, I.Prices E back Λ S₀ (Z (I.from' back))
-  small : ∀ back, SmallTests E I back Λ S₀ (Z (I.from' back))
-  isolated : ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Small E I back (Z (I.from' back) i) (Z (I.from' back) j) → Isolated E I Z S₀ i
-  square : ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ Λ * I.h
-  missplus : ∀ back, ∑ i ∈ S, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i ≤ Λ * (I.h * I.P * (charge N / I.d ^ 2 + I.h))
+  square : ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S₀, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S₀, s i ^ 2 ≤ Λ * I.h
+  missplus : ∀ back, ∑ i ∈ S₀, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i ≤ Λ * (I.h * I.P * (charge N / I.d ^ 2 + I.h))
   capped : ∀ back, ∀ i, ∑ l ∈ S₀.erase i, min 1 (I.Bker E back I.d (Z (I.from' back) i) (Z (I.from' back) l)) ≤ Λ
-  relative : ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤
+  relative : ∀ back, ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → ∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤
     (N : ℝ) ^ (-c) * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖
   /-- `S:pointwise` (L3617-3640) in the form `new:di`: the scaled deviations are bounded by `h a₁`, `a₁ = h + a₀` (`d B_* = q/d²` is a part of `a₀`), and the edges of the label. -/
-  pointwise : ∀ back, ∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤
+  pointwise : ∀ back, ∀ i ∈ S₀, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤
     Λ * (I.h * (I.h + a0 I.d N) + ∑ j ∈ (S₀.erase i).filter (fun j => I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) ≤ I.d), I.pb E back (Z (I.from' back) i) (Z (I.from' back) j))
+
+/-- `λ`, `Γ`, `r = d_+/λ`, `γ₀`, `Z₀ = q h/(r γ₀)` of the signed estimate on outer steps (L8424-8434, 8650-8655). -/
+noncomputable def scLam : ℕ → ℝ := powScale 108759
+noncomputable def scGam : ℕ → ℝ := powScale 108819
+noncomputable def scrr (N : ℕ) : ℝ := dPlus (sch1 N) N / scLam N
+noncomputable def scZ0 (N : ℕ) : ℝ := charge N * sch1 N / (scrr N * powScale (-10000) N)
+
+/-- The data on a longer step: `S₁` is the contact list with the tests for the small pairs, `S₀ ⊆ S₁` the frozen list. -/
+structure LongLists (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (c Λ : ℝ) (m₁ : ℕ) (S₁ S₀ : Finset (Fin N)) : Prop where
+  source : I.IsContactList E Z ((N : ℝ) ^ (-c) * I.d) Λ m₁ S₁
+  sub : S₀ ⊆ S₁
+  small : ∀ back, SmallTests E I back Λ S₁ (Z (I.from' back))
+  isolated : ∀ back, ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → Small E I back (Z (I.from' back) i) (Z (I.from' back) j) → Isolated E I Z S₁ i
+  list : StepList I E χ Z c Λ m₁ S₀
   /-- The far reference force above `D` on isolated vertices (outer steps). -/
-  far : I.h = sch1 N → ∀ back, ∀ i ∈ S, Isolated E I Z S₀ i → ∀ t ∈ Icc I.a I.b, ‖farImp E I χ (scD N) back (Z (I.from' back)) t i‖ ≤ Λ * (I.h * scD N)
+  far : I.h = sch1 N → ∀ back, ∀ i ∈ S₀, Isolated E I Z S₁ i → ∀ t ∈ Icc I.a I.b, ‖farImp E I χ (scD N) back (Z (I.from' back)) t i‖ ≤ Λ * (I.h * scD N)
+  /-- No weak visit at radii above `r = d_+/λ`, and the rows of the kernel cut at `r` (outer steps, L8640-8670). -/
+  gap : I.h = sch1 N → ∀ back, ∀ i ∈ S₀, ∀ l ∈ S₀, i ≠ l → ∀ y, scrr N ≤ y → I.pr E back (Z (I.from' back) i) (Z (I.from' back) l) ≤ y →
+    scZ0 N ≤ y * max (y / I.h) ‖(Z (I.from' back) i).2 - (Z (I.from' back) l).2‖
+  capped_r : I.h = sch1 N → ∀ back, ∀ i ∈ S₀, ∑ l ∈ S₀.erase i, (min 1 (I.Bker E back (scrr N) (Z (I.from' back) i) (Z (I.from' back) l)) +
+    min 1 (I.Bker E back (scrr N) (Z (I.from' back) l) (Z (I.from' back) i))) ≤ Λ
 
 end S7
 
