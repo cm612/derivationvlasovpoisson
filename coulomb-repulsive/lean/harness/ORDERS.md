@@ -613,3 +613,11 @@ Now close the three theorems of `Long/Endgame.lean` (`negative_from_occupation`,
 ## 2026-12-24, 06:26 UTC, W1: `58e2d16` accepted
 
 Merged. Continue; push the frozen-score estimate as soon as it compiles.
+
+## 2026-12-24, 06:31 UTC, W2: next task after the example: MI4 (`mixed_impulse_bound`)
+
+The split of `mixed_integral_inequality` is ready and reviewed: `harness/blueprint/lean/MixedSplit.lean`, MS0–MS27 with routes, sizes and library names. The inputs MI1, MI2, MI3, MI5 are proved (`Blocks/Mixed*.lean`).
+1. If `repulsive_example` is not yet well advanced, do MI4 FIRST: it is on the critical path, the example is not. Otherwise finish the example.
+2. New files under `Blocks/Mixed/`: `Defs.lean` (definitions of the split, verbatim), `Calculus.lean` (MS1–MS9), `Pair.lean` (MS10–MS13), `Structure.lean` (MS14–MS17), `Slice.lean` (MS18–MS22), `Integral.lean` (MS23–MS27). Statements verbatim, namespace `RepulsiveChaos` (keep `MixedSplit` as a sub-namespace if a name clashes).
+3. Then close `mixed_impulse_bound` in `Blocks/Impulse.lean` by MI6/MI7 of BLOCKS-PROOFS.md (statement unchanged; the new files must not import `Blocks/Impulse.lean`).
+Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/Endgame`: do not write there.
