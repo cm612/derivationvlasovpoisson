@@ -996,3 +996,5 @@ S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union b
 S6.initial_sum (W1): InitialCoarseTail.lean: conditional coarse-list tail from signed matching and absolute work. Kernel checked.
 
 S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidence absorption. Kernel checked.
+
+S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.InitialSum; exact closing term `ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)`. The only explicit input is the frozen matching_sum at A+4; #print axioms initial_sum_proof, initial_coarse_tail and initial_work_moments returned [propext, Classical.choice, Quot.sound] (no sorryAx). No frozen statements changed. All omitted-pair, component-color, conditional Fubini, signed/absolute product moments, tail and canonical exchange estimates are proved. Moving on to Section 4 per orders, pending W2 roots.
