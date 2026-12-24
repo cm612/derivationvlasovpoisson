@@ -610,3 +610,15 @@ Import `ChaosF.Section7.Proofs.SignedAssembly` in `SignedNodes.lean`. For `signe
       exact ⟨N₀,fun F N s hN hF Zh ξ hξ => (h F N s hN hF Zh ξ hξ).2.1⟩)
 ```
 No root file edited. The next W2 node is `frozen_second`.
+
+W1: `S6.probe_product` completed in `ProbeProduct.lean`. Import `ChaosF.Section6.Proofs.ProbeProduct`, close root by `ChaosF.Proofs.probe_product_proof P hP Bs T pad Cf cf A κ₀ hA hκ`. Exact frozen statement copied and compiled with this term, #print axioms only propext, Classical.choice, Quot.sound. Uniform density bound, conditional cube volume, longitudinal time support, Tonelli and exact cancellation give C=3584 K κ₀³. No C¹ hypothesis on the clipped predictor.
+
+W1: `CoarseClean.lean` proves component closure of canonical lists, closure of an arbitrary omission set inside bounded components at cost ≤ m₁ times its cardinal, and symmetric full-row omission from retained-source row bounds with at most twice the original deletion cardinal. All standard axioms only.
+### P — S5.piece_derivatives infrastructure milestone: general C³ flow theorem (2026-12-24)
+
+Three new proof modules, no changes to Part A/D or root statements:
+- `ParametricJets.lean`: `Jet1`, `Jet2` and 12 closure lemmas for jointly continuous spatial jets (the time parameter is not differentiated), including precise linear pre/postcomposition and bilinear composition.
+- `TangentFlowC3.lean`: `norm_iteratedFDeriv_affine_le`, `TangentSpace`, `tangent_flow_matches`, `flow_C3_via_tangent`. Use the checked C² theorem on a regularised tangent lift, identify its tangent coordinate with the true variation on the unit-time Gronwall ball, then derive both C³ and the D³ bound via exact affine composition.
+- `TangentClip.lean`: `exists_smooth_tangent_clip`, `tangent_jet2`, `tangent_uniform_bounds`, `flow_C3_uniform`. Constructs the regularised field by a smooth compactly supported identity clip on the tangent variable, proves its C² spatial jets and uniform derivatives, and obtains uniform bounds for D¹,D²,D³ of a time-continuous finite-dimensional flow from bounded jointly continuous spatial derivatives through order 3. The bound is independent of the starting point. The general C³ theorem is now genuinely proved (no longer a missing library interface).
+
+Ordinary `lake build ChaosF.Section5.Proofs.TangentClip` passed (5926 jobs). All 22 named public declarations above audited in /tmp/TangentAudit.lean: standard three axioms only. Local normed-space instances in tangent files simply name the canonical instances to help nested operator-space elaboration. Next: derive jointly continuous spatial derivatives of the Vlasov self-field from ChaosData, rescale x by lag v and time by v, and use flow_C3_uniform for the co-moving all-order chain bounds. Then integrate differentiated kernels/projections; piece_derivatives remains open.
