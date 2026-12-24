@@ -362,3 +362,32 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 6
 `Section6/Proofs/PairCapFast.lean`: `cap_fast_projection` chooses unit launch relative velocity direction, derivative of predictor projection ≥w/2 on whole launch interval, and score coefficient ≤2Cf w on fine visit. Uses bounded acceleration and general guard (no coarse tests). Standard axioms only. Next combine with monotone occupation and fine kernel bound.
+
+## 2026-12-24, 16:28 UTC — W2: two staged-sum applications ready
+
+The conditional proof of `S6.matching_sum` is at `caa2cd1d`; the conditional proof of `S7.marker_matching` is at `0eb069b4`. Both proof bodies pass Lean 4.37 and report only `propext`, `Classical.choice`, and `Quot.sound` in an isolated replay using the same definitions with unused transitive imports omitted. A fresh replay with the ordinary repository imports is still running. No statement or root node has been edited.
+
+At the root of `matching_sum`, after importing `ChaosF.Section6.Proofs.Matching`:
+```lean
+  exact matching_sum_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_cap_ind P hP Bs T pad Cf cf A hA)
+    (price_total P hP Bs T pad Cf cf A hA C m)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (frozen_mean P hP Bs T pad Cf cf A hA C m)
+    (frozen_second P hP Bs T pad Cf cf A hA C m)
+    (restore_step P hP Bs T pad Cf cf A hA C m)
+    (restore_product P hP Bs T pad Cf cf A hA C m)
+```
+
+At the root of `marker_matching`, after importing `ChaosF.Section7.Proofs.MarkerMatching`:
+```lean
+  exact marker_matching_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (marker_mean P Bs T pad Cf cf hP A hA C m)
+    (marker_second P Bs T pad Cf cf hP A hA C m)
+    (marker_restore P Bs T pad Cf cf hP A hA C m)
+```
+
+Both pick the saving `c = 0.00001`. For the marker the outer suffix determines the variance margin; a smaller dyadic depth is needed to meet the inner cap. Measurability follows from the jointly lower semicontinuous supremum and does not require a continuous time profile. The signed application is in progress; its staged rate arithmetic already passes the standard-axiom check at `9f41a7bf`.
