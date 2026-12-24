@@ -202,3 +202,9 @@ Six nodes closed in total. Closed Section9/LongNodes.lean list_visits with `Chao
 Added Section9/Proofs/LngATwoUnion.lean, LngATwoGrid.lean, LngATwoTrivial.lean, LngATwoPay.lean, LngATwoVisit.lean, LngAVisits.lean, LngBOccClose.lean and LngBOccFew.lean. The proof keeps meanSharp and the secondary multiplier, pays for the separation entry and rounding error out of p/L, and intersects the three samples at confidence exponents a+1, a+2, a+2. The occupation helpers use explicit tracking and displacement bounds.
 
 C1 is proving the source encounter cost for list_pairs, with the actual enlarged radius K*y. C2 is handling fast trajectories for long_occupation. C3 needs the slab capacities, C4 shifted events, C5 the affine cover and C6 the predictor imports. The full library build continues.
+
+## 2026-12-24 23:00 UTC — disjoint partners and the source radius
+
+Six nodes closed so far, no new closure. Added Section9/Proofs/LngAApart.lean, LngAPartnerSelect.lean, LngAPartnerChain.lean, LngAPartnerScale.lean, LngAPartnerGrid.lean, LngAPartnerPay.lean, LngASourceMass.lean, LngBOccNear.lean, LngBOccLocal.lean, LngBOccQuick.lean and LngBOccPartition.lean. Independent joint slot build and checks on 21 declarations passed, only propext, Classical.choice and Quot.sound. No open-node inputs, heartbeat changes or new frozen statement issues.
+
+The two secondary witness classes give disjoint triples and disjoint quadruples separately. The two tolerances cost K^10 = N^(κ/2), leaving κ/4 for constants after counting. The source estimate uses width K*y, hence K^4, under K*y ≤ D'/4. Occupation on each short interval still takes tracking, displacement, velocity variation and the far bound. C1 is proving source measurability. C2 is partitioning at high speed. C3 needs slab capacities, C4 shifted events, C5 the affine cover, C6 the predictor imports. Full build in progress.
