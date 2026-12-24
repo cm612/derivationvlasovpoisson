@@ -3,6 +3,7 @@ module
 public import RieszChaos.Soft.Setup
 public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftBetaContinuity
+public import RieszChaos.ProofsB.CoefficientPos
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -174,19 +175,17 @@ lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBound
 
 /-! ## Open analytic nodes of TeX 3008–3018 -/
 
-/-- **OPEN analytic node (positivity of the Landau coefficient, TeX
-3013–3018).**  Under the smooth positive limiting profile hypotheses of
-TeX 2986–2991, `I_s > 0`: otherwise all score differences at a fixed
-position would be parallel to velocity differences, forcing the velocity
-derivative of the score to be scalar and constant in velocity, which
-contradicts boundedness of the score or integrability of `f_s`.  The
-proof uses mass conservation (from the classical Vlasov equation and the
-initial unit mass) and dominated convergence for the integral; it is not
-proved here. -/
+/-- **Positivity of the Landau coefficient (TeX 3013–3018).**  If every
+projected score difference vanished, the velocity score would be affine;
+boundedness forces it to be constant, and rapid decay of `log f_s` rules
+that out.  A positive product box and the integrable majorant then give
+strict positivity of `I_s`. -/
 theorem landauCoefficient_pos {T0 : ℝ} {f : ℝ → Phase → ℝ}
     (hf : SoftProfileCoulomb T0 f) {s : ℝ} (hs : s ∈ softTimeInterval T0) :
     0 < landauCoefficient f s := by
-  sorry
+  simpa [landauCoefficient, ProofsB.landauCoefficientAux, landauIntegrand,
+    ProofsB.landauIntegrandAux, softPerpProjection, ProofsB.softPerpProjectionAux] using
+    ProofsB.landauCoefficientAux_pos_proof hf hs
 
 /-- **Continuity of `β` (TeX 3008 and 3354–3400 interfaces).**
 Under the smoothness and uniform rapid decay of TeX 2986–2991, `s ↦ I_s`
