@@ -580,7 +580,7 @@ here an hypothesis), `κ = metricKappa`, `R = metricRadius`:
 (`convex_gap_metric` twice, `(x+y)² ≤ 2x²+2y²`, `gapMetric² = κ + gap`, `Z' = frameH` for the path and `Z' = Z_i - Z_l` for the chord). -/
 theorem gap_square_bound (d : ℕ) (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d) (H : ℝ) (b : Frame)
-      (φ : Space (d + 1) → ℝ), ConvexLip φ → ∀ ξ ∈ Metric.closedBall (0 : Space (d + 1)) 1,
+      (φ : Space (d + 1) → ℝ), StressData p a → 0 < H → ConvexLip φ → ∀ ξ ∈ Metric.closedBall (0 : Space (d + 1)) 1,
       ∀ (i l : Fin n) (t s : ℝ), 0 ≤ t → 0 ≤ s → t ≤ H * p.T → s ≤ H * p.T →
       (∀ τ ∈ uIcc t s, frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p)) →
       frameZ a P H s b l ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) →
