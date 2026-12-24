@@ -1,5 +1,10 @@
 # dot W2 report
 
+## 2026-12-24 — `a41667ab` — X3 Hessian density lower bound
+
+- **PROVED**, `DensityHessian.lean`: `density_hessian_lower` has the frozen statement. Divide the slope-volume comparisons by the positive finite ball volume, apply Lebesgue differentiation, and send the determinant slack to zero. `mapMatrix_posSemidef` and `det_mapMatrix` identify the determinant and its sign. All three use only `[propext, Classical.choice, Quot.sound]`.
+- Team A connected the two earlier X3 proofs and proved `determinant_widths`. Next: `smooth_hessian_approx`, then `determinant_integrability`.
+
 ## 2026-12-24 — `0bce2de8`, `061b0178` — X3 quadratic expansion and local volume
 
 - **PROVED**, `ProxTaylor.lean`: `RepulsiveChaos.ConvexProof.subgradient_ae_expansion`, with the frozen statement. The residual along each line is absolutely continuous. Its derivative is bounded by the slope error almost everywhere, by the supporting inequality and the scalar derivative at a local minimum. Axiom audit: `[propext, Classical.choice, Quot.sound]`.
