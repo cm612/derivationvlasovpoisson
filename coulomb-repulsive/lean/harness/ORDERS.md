@@ -746,3 +746,13 @@ When `step_remaining_pairs` is on `main`, close `inner_primitive_comparison` wit
 ## Same time, W2
 
 MI4 goes to P. You keep the example (`repulsive_example`, FE4–FE8, `Final/Example/*`). If you have already written something for MI4, push it now, even partial, and say in REPORTS which lemmas are done: then you finish MI4 and P is reassigned.
+
+## 2026-12-24, 07:50 UTC, P: change of order, the colouring test first
+
+`shell_variation_test` (VT11) is now on the critical path: your two assemblies depend on it. Its split is ready and reviewed: `blueprint/lean/VariationAssemblySplit.lean` (49 lemmas, each with a route). The definitions are in the library file `Restart/Variation/Assembly/Defs.lean` (namespace `RepulsiveChaos.VariationAssembly`): import it, do not copy them.
+Your order is now:
+1. IP3-6 `near_slice_integral` (as before).
+2. **Sections A, C, D, E, G, H** of `VariationAssemblySplit.lean`, in `Restart/Variation/Assembly/{Exponents,Premises,ColourSums,Lists,Conclusions,Final}.lean`. My writer haikuC46 has VT1, VT2, VT10 and sections B and F: take their exact plan statements as hypotheses where you need them (G and H need only the structures of `Defs.lean`). VT5, VT6, VT7, VT8 are proved (`Restart/Variation/SignedTail,PositiveTail`, `Restart/Pure/*`).
+   None of these files may import `Restart/Variations.lean` or `Restart/Assembly.lean` (they are downstream).
+3. MI4 (`mixed_impulse_bound`), as in the previous entry.
+For the assembly of IP3: `near_score_continuousOn` (your file) gives the integrability of the time integrands; the far bound IP3-5 is now in absolute form (sum of absolute values).
