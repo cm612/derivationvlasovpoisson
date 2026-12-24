@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.LngAForceTests
 public import ChaosF.Section9.Proofs.LngAExists
 public import ChaosF.Section9.Proofs.TubeCounts
 public import ChaosF.Section9.Proofs.WitnessCount
@@ -102,8 +103,8 @@ theorem list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ)
 /-- **The force tests above `b`** (L10056, L11196-11208): Bernstein at a polynomial mesh of times, signed and absolute, for all labels. -/
 theorem force_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ mc : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => ∀ P : Pm, mc ≤ P.mc → C₁ ≤ P.C → ∀ g < nSteps (longLen T N) te, ∀ (k : ℝ) (O : Finset (Fin N)), ForceTests P (longBlock E Z te g k O) E.f := by
-  sorry
+      Tested (N := N) E a mt fun Z te => ∀ P : Pm, mc ≤ P.mc → C₁ ≤ P.C → ∀ g < nSteps (longLen T N) te, ∀ (k : ℝ) (O : Finset (Fin N)), ForceTests P (longBlock E Z te g k O) E.f :=
+  ChaosF.Proofs.lngA_force_tests T pad Cf cf a ha
 
 /-- **All the tests** (assembly of this section).  Order of the constants: `m ≥ m₁`, then `m₀, C_a` (`launch_tests`), `κ ≤ κ₀`, `γ` (`list_forest`; these do not depend on `CR`), then `k = ⌈CR p⌉` with `CR ≥ 4 C_a/γ`, so that
 `|O| ≤ γ k/4`, then `mc`, `C`.  The tests are made at the starts of the long intervals, of the slabs, and on the mesh of `force_tests`. -/

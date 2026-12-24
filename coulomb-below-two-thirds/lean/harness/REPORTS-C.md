@@ -67,3 +67,60 @@ Two nodes closed cumulatively. No additional node counted here. Added Section7/P
 * The auditor applied `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` to a separate exact copy of the frozen statement. There are no open hypotheses. Whole OuterNodes verification is pending the Part D dependencies. C5's time interpolation requires a row modulus, the reference law and the speed event.
 * C1's long visit grid has cardinality plus one at most (2N)^(40m+62), and the mean loss is at most 128. The next step is to retain the additive endpoint errors needed at the cutoff in meanSharp. The sample count is still required.
 * C2 awaits virial imports. C3 needs the slab capacity argument. C4 is verifying the reverse-shift estimate. C6 is checking absorption of the multiplier rows. The full dependency build is still running.
+
+## 2026-12-24 21:19 UTC — reference interpolation, reverse shifts and multiplier scales
+
+No new frozen node counted. Two closed cumulatively. Added Section7/Proofs/ArrProbeEnvelope.lean, ArrProbeMesh.lean, OutFarSpeed.lean, OutFarLip.lean, OutFarModulus.lean and PthScales.lean. Exposed the threshold and sum identity in OutFarRow.lean and strengthened the rounding bounds in Section9/Proofs/LngAVisitGrid.lean. Independent slot builds and axiom checks passed. Only propext, Classical.choice and Quot.sound occur. No heartbeat changes or new statement issues.
+
+* C1 now retains endpoint containment and the additive errors 2ε and 3ε for the length and width. The resulting relation was checked against ld_Rel. C1 is deriving the concentration bound for single labels.
+* C4 proved the reverse-shift estimate under the translated density bound and a uniform shifted-event probability on the enlarged event. The new time grid has at most 202 R/z points for a set of diameter at most 100 R/w. Empty and singleton sets are allowed. Application still requires the density, support, measurability and fixed-time volume estimates.
+* C5 has a speed event with launch velocities at most N² and position change at most N^(-5) across a mesh interval. For a bad set of probability at most d³ the mean of the truncated force changes by at most (2C+32)d under the paired displacement bound, with C the spatial modulus coefficient. The grid and row assembly are being checked.
+* C6 has the numerical absorption for the denominator. The multiplier and impulse drafts await predictor dependencies. C2 awaits the virial build. C3 next needs capacity estimates on the slabs. The full library build continues.
+
+## 2026-12-24 21:25 UTC — reference grid and visit probabilities
+
+No new closure. Two nodes closed so far. Added Section7/Proofs/OutFarChange.lean, OutFarGrid.lean, OutFarRef.lean and Section9/Proofs/LngAVisitMass.lean. Independent joint slot build and 17 axiom checks passed, using only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C5's out_far_centred_ref checked against the frozen signature. It spends a+2 on individual times, a+1 on the grid and on the speed event, then intersects at a. Both far rows await a build of OuterNodes.lean with its predictor dependencies.
+* C1's rounded visit catalogue has mass bounded by 128 times the sum of the means times a uniform constant and Lv⁴. Next is the simultaneous ordinary one-list visit estimate. C2 is bounding the difference of two absolute exterior means. The physical displacement estimate and the single-label and cutoff concentration files are under review.
+* C3 still needs the slab capacities, C4 the probe volume application, C6 the predictor imports for unclipped. The full build continues.
+
+## 2026-12-24 21:27 UTC — physical motion, absolute rows and single-label counts
+
+Two nodes closed cumulatively, no additional node in this batch. Added Section9/Proofs/LngAVisitCount.lean, OmiAbsEvent.lean and OmiPhysical.lean. Independent slot build, import and axiom checks passed. The six public results use only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C1's count handles arbitrary events in a polynomial catalogue, with the constants fixed before the sample size, law and events. Next is its application to all ordinary visits. C2 has the D-cutoff fluctuation estimate with d-scale error for d ≤ D ≤ 1. Next are the annular and absolute row bounds on the same event. With speed at most N² at a test, displacement is at most the fifth power of the charge over the following mesh interval.
+* C5 is extending the far-row comparison to two configurations with prescribed position increments. C3 and C4 next need the capacity and volume applications respectively. C6 awaits predictor imports. The full build is still running.
+
+## 2026-12-24 21:32 UTC — one-list visits and sampled exterior estimates
+
+Two frozen nodes closed cumulatively, none newly closed. Added Section9/Proofs/LngAVisitOne.lean, OmiAbsMean.lean, OmiAbsRows.lean and OmiMesh.lean. Generalized Section7/Proofs/OutFarChange.lean and exported out_grid_inter from OutFarRef.lean. Independent slot build and 16 axiom checks passed, with only propext, Classical.choice and Quot.sound. No new open hypotheses, options or statement issues.
+
+* C1 proved the ordinary first conjunct of OneVisit at the quantifiers of list_visits. The exponent costs are κ/2 for the simultaneous count, κ/5 for enlargement and 3κ/10 for the fixed coefficient. Secondary visits, TwoVisit and VelVisit remain. Next is sharp truncation for force_tests.
+* C2's annular mean and simultaneous absolute rows allow 2d ≤ D ≤ 1. The left-endpoint mesh in omi_tested allows mt = 11. Next is the assembly of far_rows. C5 extended the comparison to arbitrary nearby samples, with the reference flow transporting the law. The fixed-time application is under review.
+* C3 and C4 next need the capacity and volume applications. C6 awaits the predictor imports. The full build continues.
+
+## 2026-12-24 21:34 UTC — far_rows closed
+
+Three of 75 closed. In Section9/OmittedNodes.lean the closing term for S9.far_rows is `ChaosF.Proofs.omi_far_rows T pad Cf cf a ha`. Independent audit passed on the frozen statement, hypotheses, whole-file slot build and axiom checks of the node and helper. Only propext, Classical.choice and Quot.sound. No open-node assumptions or heartbeat changes. The four other open slots in this file still issue warnings.
+
+Added Section7/Proofs/OutFarSample.lean and Section9/Proofs/OmiTransfer.lean, OmiSample.lean, OmiScales.lean and OmiFar.lean. The proof unfolds dm inside the helper. It takes D = 12 scTau, with D/6 exactly the upper annulus radius. Displacement ≤ q⁵ costs at most a factor four on the force. The sample event is uniform in the selected subsets. The constants are 12 times the sample constant, m = 0 and mt = 11, with the threshold fixed before the environment. The integral lemma proves the upper bound and does not separately assert integrability.
+
+* C1 and C5 have provided the sharp cutoff comparison and sampled smooth-row ingredients for force_tests. Assembly is in progress. C2 next needs the mixed-pair bound. C3 and C4 next need the capacity and probe volume applications. C6 awaits predictor imports. The unverified bounded_set draft now names its integral helper omi_virial_integral to avoid a name collision.
+* No new statement issues. The full build continues.
+
+## 2026-12-24 21:38 UTC — force_tests closed
+
+Four of 75 closed. S9.force_tests in Section9/LongNodes.lean closes with `ChaosF.Proofs.lngA_force_tests T pad Cf cf a ha`. Added Section9/Proofs/LngAForceSharp.lean, LngAForcePoint.lean and LngAForceTests.lean. The independent audit passed the frozen statement comparison, entire LongNodes build, imports and axiom checks for all three public helpers and the node. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Eighteen open proofs remain in LongNodes.
+
+The sharp cutoff error is supported on [b/4,b]. The absolute sample with radii b/4 and 6b covers it with a factor 16. The constants mc = 0, mt = 11 and C₁ = A + 16B precede the environment and N. Restricting the pointwise bounds to each long interval gives both tests.
+
+* C1 is working on the initial box containing a secondary group. C2 is separating mixed pairs into current, displaced and regular contributions. In particular the crossing estimate excludes displaced partners, whose impulse must be included explicitly. C3 still needs slab capacities and C4 the probe volume application. C5's reference proofs and C6's multiplier drafts await the predictor imports. The full build continues.
+
+## 2026-12-24 21:41 UTC — secondary group geometry and mixed impulse budget
+
+Four frozen nodes closed cumulatively. No new node in this batch. Added Section9/Proofs/LngAGroupBox.lean, OmiMixedPoint.lean and OmiMixedScales.lean. Exported pth_log_small in Section7/Proofs/PthScales.lean. Independent slot build and axiom checks passed, with only propext, Classical.choice and Quot.sound. No open theorem assumptions, heartbeat changes or new statement issues.
+
+* C1 obtained the launch box by summing along a simple path of length bounded by the group size. Next is the secondary witness estimate.
+* C2 separated the mixed contributions at each time. Pre-entry displaced partners are counted in the opposite order in displacedImpulse. The uniform power saving before logs in the crossing bound is 9/1000, attained for the time term at β = 739/1000. The budget takes c = min (r.c/2) (1/250). Integration and block assembly remain.
+* C3 next needs slab capacities. C4 is combining the probe meshes with fixed-time volume bounds. C5 and C6 await predictor dependencies. The full build continues.
