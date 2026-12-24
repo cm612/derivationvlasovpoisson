@@ -261,3 +261,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior log-likelihood interface
 `posteriorP0Log_mod_measurable`, `posteriorP1Log_measurable`, `posteriorFullDensity_exp_log`, `posteriorQDensity_exp_log` checked standard axioms. Using the already certified collision-free modification of the flow makes the density identity exact, including on the null collision set.
+
+### W1 — B posterior masking
+`maskDensity_measurable`, `marginalDensity_mask_add`, `marginalDensity_mass` checked; measurable retained/discarded masks add back to the original marginal, and marginal mass equals integrated joint mass.
