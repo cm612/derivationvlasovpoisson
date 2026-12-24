@@ -76,7 +76,7 @@ lemma witness {m : ℕ} (δ : ℝ) (m₀ : ℕ) (L : ℝ) (Z : Config (m+1))
   have hpar_mem : ∀ v ∈ U, parent δ Z v ∈ U := by
     intro v hv
     rw [hmemU] at hv ⊢
-    rw [launchGroup_eq_of_same δ Z (parent_same δ Z v)]
+    rw [forest_launchGroup_eq_of_same δ Z (parent_same δ Z v)]
     exact hv
   have hU_mem : U ∈ ufam L (m+1) := by
     unfold ufam

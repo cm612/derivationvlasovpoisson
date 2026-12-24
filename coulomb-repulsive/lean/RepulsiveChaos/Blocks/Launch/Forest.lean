@@ -40,7 +40,7 @@ lemma root_mem (i : Fin N) : root δ Z i ∈ launchGroup δ Z i :=
 lemma root_spec (i : Fin N) : sameLaunchGroup δ Z i (root δ Z i) :=
   (mem_launchGroup_iff δ Z i _).1 (root_mem δ Z i)
 
-lemma launchGroup_eq_of_same {i j : Fin N} (h : sameLaunchGroup δ Z i j) :
+lemma forest_launchGroup_eq_of_same {i j : Fin N} (h : sameLaunchGroup δ Z i j) :
     launchGroup δ Z i = launchGroup δ Z j := by
   ext x
   rw [mem_launchGroup_iff, mem_launchGroup_iff]
@@ -49,7 +49,7 @@ lemma launchGroup_eq_of_same {i j : Fin N} (h : sameLaunchGroup δ Z i j) :
 
 lemma root_eq_of_same {i j : Fin N} (h : sameLaunchGroup δ Z i j) :
     root δ Z i = root δ Z j := by
-  have hEq := launchGroup_eq_of_same δ Z h
+  have hEq := forest_launchGroup_eq_of_same δ Z h
   have hm : root δ Z i ∈ launchGroup δ Z j := by rw [← hEq]; exact root_mem δ Z i
   have hm' : root δ Z j ∈ launchGroup δ Z i := by rw [hEq]; exact root_mem δ Z j
   exact le_antisymm (Finset.min'_le _ _ hm') (Finset.min'_le _ _ hm)
@@ -150,7 +150,7 @@ lemma card_roots_le (m₀ : ℕ) :
     rw [hF, Finset.mem_filter, hBmem] at hr
     rw [hBmem]
     have hsame : sameLaunchGroup δ Z r x := (mem_launchGroup_iff δ Z r x).1 hxr
-    rw [← launchGroup_eq_of_same δ Z hsame]
+    rw [← forest_launchGroup_eq_of_same δ Z hsame]
     exact hr.1
   have hdisj : (↑F : Set (Fin N)).PairwiseDisjoint (launchGroup δ Z) := by
     intro r hr r' hr' hne
