@@ -258,7 +258,7 @@ lemma ro_row_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff �
     _ ≤ (N : ℝ) ^ 5 := (ro_pow5 (by omega) hf.C_pos.le hbig).1
 
 /-- The terminal row is bounded by `N^5` on the clamped time. -/
-lemma ro_term_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
+lemma imp_term_bound {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) {T pad Cf cf : ℝ}
     {f : ℝ → Phase → ℝ} (hf : ChaosData T pad Cf cf f) {φ : ℝ → ℝ → Phase → Phase} {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) T)
     {ε d ℓ : ℝ} (hε : 0 < ε) (hd : 0 < d) {N : ℕ} (hN : 2 ≤ N)
     (hdN : (N : ℝ)⁻¹ ≤ d) (hbig : 32 + 2 * Cf ≤ (N : ℝ)) (u : ℝ) (Z : Fin N → Phase) (S : Finset (Fin N))
@@ -424,7 +424,7 @@ theorem ro_rows {χ ζ : ℝ → ℝ} (hχ : RadialCutoff χ) (hζ : Cutoff ζ) 
       (fun j => φ (ro_cl a b u) a (Z j)) S i‖ ≤ (N : ℝ) ^ 5 := fun u =>
     ro_row_bound hχ hζ hf (d := d) hε hd hN hdN hbig (ro_cl a b u) (fun j => φ (ro_cl a b u) a (Z j)) S i (hu u)
   have A4 : ∀ u, ‖outRowTerminal (outForce χ ζ (coreRadius β N) d) f φ a b ℓ (ro_cl a b u) Z S i‖ ≤ (N : ℝ) ^ 5 :=
-    fun u => ro_term_bound hχ hζ hf (d := d) (ℓ := ℓ) ha hε hd hN hdN hbig (ro_cl a b u) Z S i
+    fun u => imp_term_bound hχ hζ hf (d := d) (ℓ := ℓ) ha hε hd hN hdN hbig (ro_cl a b u) Z S i
   exact ⟨⟨A1, A3⟩, A2, A4⟩
 
 end ChaosF.Proofs

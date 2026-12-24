@@ -96,3 +96,8 @@ Found by dot W1. On the three pairs of scales `d ≤ d_+` (`N h d² = N^{-1998η
 6. `dm`, `Fω`, `FinalList`, `setWork` moved to `Section9/LongDefs.lean`.
 
 The manuscript is not affected by any of these points.
+
+## 2026-12-24, 21:20 UTC: the width constant `K` of the reference tests (chief)
+
+`regular_bounds` reads `∃ K, ∀ m₀ m₁ CR, …`, while the theorems of `Section3/Mixed.lean` were stated for every `K` in `Block.Ready`. For a small `K` they had no access to the regular bounds.
+New in `Section3/MixedDefs.lean`: `RegK T pad Cf cf K` (the statement of `regular_bounds` for this `K`), `exists_regK`, and the field `reg : RegK T pad Cf cf K` in `Block.Ready`; the ten theorems of `Mixed.lean` also take it as a hypothesis before their constants. The manuscript fixes one large `K`, so nothing changes there. `Run.Valid` contains `Ready`, hence the constant of a valid run has the property as well; in a proof with constants before the run, use `by_cases` on `RegK`.

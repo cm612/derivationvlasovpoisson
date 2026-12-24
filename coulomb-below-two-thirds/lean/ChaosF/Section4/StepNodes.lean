@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section4.Proofs.RatioBoundFinal
+public import ChaosF.Section4.Proofs.TubeCount
+public import ChaosF.Section4.Proofs.MissSum
 public import ChaosF.Section4.Proofs.FreeGroups
 public import ChaosF.Section4.Proofs.FarRow
 public import ChaosF.Section4.Proofs.SpeedTail
@@ -35,16 +38,29 @@ theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
 theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
     ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
-        ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N :=
-  ChaosF.Proofs.free_groups_proof T pad Cf cf a c₀ ha hc₀
+        ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N := by
+  obtain ⟨m₁, N₀, h0⟩ := ChaosF.Proofs.free_groups_proof T pad Cf cf a c₀ ha hc₀
+  refine ⟨m₁, N₀, fun f hf N hN hN2 t ht h r hr hrh h1 h2 => ?_⟩
+  obtain ⟨G, hG, h3⟩ := h0 f hf N hN hN2 t ht h r hr hrh h1 h2
+  refine ⟨G, hG, fun Z hZ => ?_⟩
+  have h4 := h3 Z hZ
+  have hg : flightGraph r (-h) h Z = SimpleGraph.fromRel fun i j => ChaosF.Proofs.freeEncounter (logScale N ^ 2) r (-h) h (Z i) (Z j) := rfl
+  rw [hg]
+  refine le_of_eq_of_le ?_ h4
+  congr 2
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  refine Eq.to_iff (congrArg (fun n : ℕ => m₁ < n) (congrArg Finset.card ?_))
+  ext j
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- **Tube counts** (L3207-3226): after `O_L(p)` deletions every short affine path meets `O_L(1 + N h r²)` slow flights. -/
 theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, (N : ℝ) ^ (-1 : ℝ) ≤ r → r ≤ h → h ≤ 1 →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∀ x v : Pos, ‖x‖ ≤ 2 * N ^ 3 → ‖v‖ ≤ 2 * N ^ 3 → ∀ u₀ ∈ Icc (-1 : ℝ) 1, ∀ l ∈ Icc 0 (10 * h * logScale N ^ 2 / (logScale N ^ 2 + ‖v‖)),
-          ((Dᶜ.filter fun j => ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc u₀ (u₀ + l), ‖(x + (u - u₀) • v) - ((Z j).1 + u • (Z j).2)‖ ≤ 20 * r).card : ℝ) ≤ C * logScale N ^ m * (1 + N * h * r ^ 2) := by
-  sorry
+          ((Dᶜ.filter fun j => ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc u₀ (u₀ + l), ‖(x + (u - u₀) • v) - ((Z j).1 + u • (Z j).2)‖ ≤ 20 * r).card : ℝ) ≤ C * logScale N ^ m * (1 + N * h * r ^ 2) :=
+  ChaosF.Proofs.tube_count_proof T pad Cf cf a ha
 
 /-- **`C:far`** (L3184-3192): the truncated force rows are bounded, at a fixed time. -/
 theorem far_row (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -148,8 +164,8 @@ theorem price_times_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
 theorem miss_sum (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
-        ∑ i ∈ S, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S i ≤ C * logScale N ^ m * (I.h * I.P * (charge N / I.d ^ 2 + I.h)) := by
-  sorry
+        ∑ i ∈ S, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S i ≤ C * logScale N ^ m * (I.h * I.P * (charge N / I.d ^ 2 + I.h)) :=
+  ChaosF.Proofs.miss_sum_proof χ hχ T pad Cf cf Cl ml m₁
 
 /-- **`S:ratio`** (L3617-3640): the relative displacement of near pairs, given bounds `h² a₁ l` for the exterior displacement errors of all the
 retained labels `l`, small relative to the reference distance on every near pair: the bootstrap (first ratio `1/2`) runs on all near pairs at once, since the impulses of the neighbouring pairs are needed. -/
@@ -166,8 +182,8 @@ theorem ratio_bound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl :
           let z' := Z (I.from' back) j
           (∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ C * logScale N ^ m * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ *
             (I.h ^ 2 * (a₁ i + a₁ j) / I.pr E back z z' + I.pb E back z z' / I.pu E back z z' +
-              ∑ l ∈ ({i, j} : Finset (Fin N)), ∑ k ∈ ((S.erase i).erase j).filter (fun k => I.pr E back (Z (I.from' back) l) (Z (I.from' back) k) ≤ I.d), I.h * I.pb E back (Z (I.from' back) l) (Z (I.from' back) k) / I.pr E back z z')) := by
-  sorry
+              ∑ l ∈ ({i, j} : Finset (Fin N)), ∑ k ∈ ((S.erase i).erase j).filter (fun k => I.pr E back (Z (I.from' back) l) (Z (I.from' back) k) ≤ I.d), I.h * I.pb E back (Z (I.from' back) l) (Z (I.from' back) k) / I.pr E back z z')) :=
+  ChaosF.Proofs.ratio_bound_proof χ hχ T pad Cf cf Cl ml m₁
 
 /-- **The square estimate in `S:lin`** (L3641-3667), on all scales: from the contact list, the prices, the exterior bounds and the ratio bound on near pairs. -/
 theorem square_estimate (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
