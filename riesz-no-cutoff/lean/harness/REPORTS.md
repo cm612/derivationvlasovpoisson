@@ -333,3 +333,15 @@ No new statement batch will be submitted before the open review corrections are 
 - Checks — Full `lake build RieszChaos`: 18521 jobs. Combined audit of 149 B12/extended declarations: exactly six open analytic nodes and six documented consequences use `sorryAx`; every other declaration has standard axioms.
 - Integral scan — 2545 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
 - OPEN — Two pathloss headlines, Gaussian quadratic MGF, mass conservation, and the two field estimates; support measurability and Jensen claims are proved.
+
+## 2026-12-24 — B15 `lem:posterior` and Gate 2b, part 1
+
+- done — Added `Information/Posterior.lean`: original-box averaging, doubled-box spectral/derivative bounds and infimum, spectral positive part, `c'` depending only on `c,C`, fixed `C_*` before uniform `ρ→0`, and the full-HS `k=N` branch (`58b2d399eee89402e8c349738c5000efd7369478`).
+- done — Derived marginal densities and affinity-map measurability from restricted joint density measurability plus the flow; `posteriorAveragedAffinity_toReal_eq_integral` certifies the genuine Bochner expectation. No global regularity outside the doubled box is assumed.
+- Checks — Full `lake build RieszChaos`: 18523 jobs. B15 audit: 159 declarations, exactly six intended OPEN analytic nodes with `sorryAx`; all 98 completed lemmas/theorems and all other completed declarations use standard axioms.
+- Final Gate 2b audit — 721 declarations checked: 24 `sorryAx` results (17 direct OPEN plus 7 documented consequences), all others standard or axiom-free. Direct open total: 66 = 49 inherited + 17 new; no forbidden declarations or direct `Short`/`Long` import.
+- Final integral scan — 2751 declarations, the same 3 previously cleared hits and no new hit.
+- OPEN — B15 Gaussian/mixture comparison, two Hoeffding estimates, local quadratic/cube approximation and `lemma_posterior`; B12–B14 retain only their reported analytic holes. `theorem_fixed_dyadic` is proved.
+- STOP — Gate 2b, part 1 statement review; Phase 3(a) has not been started in this batch.
+
+GATE 2b PART 1 READY 58b2d399eee89402e8c349738c5000efd7369478
