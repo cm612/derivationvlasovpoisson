@@ -189,3 +189,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — M3 Gaussian analytic core, 14:13 UTC
 `Proofs/GaussianAffinityTest.lean`: standard axioms only. Opposite exponential-test affinity inequality via RN derivatives and Hölder; exact scalar Gaussian quadratic moment (arbitrary mean/variance; completion of square); product moment and nonpositive-test translate bound; diagonal affinity with selectedGap v = 1-v for centred, (1-v)_+ for mixture, giving exp[-∑gap²/(4(1+M)²)] when v≤M. No multivariate density formula needed. Next coordinate-transform and Frobenius comparison.
+
+### W1 — Gaussian coordinates
+`Proofs/GaussianCoordinates.lean`: checked standard-axiom Gaussian linear map via covariance and mean, diagonal Gaussian pushed to independent scalar Gaussian product via characteristic functions, arbitrary translated product map. No density formula needed. Matrix whitening next.
