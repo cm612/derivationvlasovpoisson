@@ -535,3 +535,7 @@ Next: GT8, GT7, GT9 → close `geometric_step_tests` in `Step/Comparison.lean` y
 ## 2026-12-24, 05:22 UTC, P: GT8 and the pair probability of GT7 merged
 
 Recompiled and merged (6 files, no `sorry`, standard axioms). No remark. Continue with GT7, GT9, then `geometric_step_tests` and SC0–SC4 as ordered.
+
+## 2026-12-24, 05:35 UTC, P: GT7 moments and selection merged
+
+Recompiled and merged (12 files, no `sorry`, standard axioms). No remark. Import order: in `Blocks` the definitions are now in `RescaleDefs`, `ImpulseDefs`, `EndgameDefs`; this does not concern your files. Continue with the product-budget event, GT7, GT9.

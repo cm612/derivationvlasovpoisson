@@ -314,8 +314,99 @@ def sec_F106b():
     assert 2*h+q-3*r>0
     # a_1 of the outer F102 level are those of check_f102.py
 
+def sec_F97_F104():
+    S_="F97/F104"
+    D_=F(-1,3); zeta=F(2,10**8); b_=F(-9,100)            # b = N^{-90/1000} fine-predictor speed cutoff (L5347)
+    Jt_out=e(15295); u0=e(-90253); um=u0+e(27000)       # u_m = u_0 N^{27000/10^6}
+    mu_w=F(1,3)+h1+F(2,3)*W
+    for level in ("inner","outer"):
+        hh = h if level=="inner" else h1
+        dd = d if level=="inner" else d1
+        Jt = F(0) if level=="inner" else Jt_out
+        hp = hh+Jt; ell = h1 if level=="inner" else tau
+        dpl = -(1+hh)/2
+        A = 1+tau+rho; f=1+tau+2*Rf; fp=1+hp+2*Rf; g=q+tau-2*Rf; fh=1+hh+2*Rf; frho=1+tau+2*rho
+        Bs=q-3*dd
+        for beta in betas:
+            eps=-beta
+            # ---- F97: marker (new:movingpowers) and the variance / Bernstein rows
+            lt(S_,f"[{level}] A f' h'^2 << ph (mean: J_* N f f' h'^2 = A f' h'^2, J_*=q rho/R^2)",A+fp+2*hp,p+hh)
+            lt(S_,f"[{level}] A f' N^(16 zeta)(rho/R)^8 << ph (Taylor remainder order 8)",A+fp+16*zeta+8*(rho-Rf),p+hh)
+            lt(S_,f"[{level}] A f' R/b << ph (score/cut-off variation)",A+fp+Rf-b_,p+hh)
+            lt(S_,f"[{level}] A f' tau^2 f f' R/rho << ph (six-label sum new:other times J_* R/rho)",A+fp+2*tau+f+fp+Rf-rho,p+hh)
+            lt(S_,f"[{level}] A f' g^4 << ph (marked visit near a third source, L7215-7222; uses f_h<=f')",A+fp+4*g,p+hh)
+            lt(S_,f"[{level}] q/R << h (incidence term p J_*, J_*(R/rho)=q/R)",q-Rf,hh)
+            lt(S_,f"[{level}] R << h b (extension of the interval costs R/b)",Rf,hh+b_)
+            lt(S_,f"[{level}] h' << tau and h' << rho/R",hp,min(tau,rho-Rf))
+            # variance: V = alpha^2 a' f' + p q^2/R^2  (alpha=1/J_t on the suffix)
+            lt(S_,f"[{level}] variance suffix: l f'/J_t^2 << p h^2",ell+fp-2*Jt,p+2*hh)
+            lt(S_,f"[{level}] variance current interval: h f' << p h^2",hh+fp,p+2*hh)
+            lt(S_,f"[{level}] variance initial endpoint: tau f' << p tau^2",tau+fp,p+2*tau)
+            lt(S_,f"[{level}] variance incidence: p q^2/R^2 << p h^2",p+2*q-2*Rf,p+2*hh)
+            lt(S_,f"[{level}] Bernstein cap: s_*^2 << h (beta={beta})",q-eps,hh)
+            # ---- F104
+            for nm,mu in (("narrow",F(0)),("wide",mu_w)):
+                lt(S_,f"[{level}] 104a mu_+ N h'^3 f_rho (q/rho) h'/tau << h [{nm}]",mu+1+3*hp+frho+q-rho+hp-tau,hh)
+            lt(S_,f"[{level}] 104e A f' h'^3/tau << ph (last term of the identity)",A+fp+3*hp-tau,p+hh)
+            lt(S_,f"[{level}] 104f A f' q/R << ph (edge e=ik)",A+fp+q-Rf,p+hh)
+            lt(S_,f"[{level}] 104g N rho h' q/R << ph (edge e=ij, boundary estimate)",1+rho+hp+q-Rf,p+hh)
+            lt(S_,f"[{level}] 104h A f'(g h'/tau)(R/d_+ + h'/tau) << ph (edge e=jk)",A+fp+g+hp-tau+max(Rf-dpl,hp-tau),p+hh)
+            lt(S_,f"[{level}] 104i A f' (h'/R)(q/d_+) << ph (edge to a fourth mark; q/d_+=h d_+)",A+fp+hp-Rf+(q-dpl),p+hh)
+            lt(S_,f"[{level}] 104j direct ij term: sum is h u^2 <~_L h << ph (algebra N^2q^2=1)",hh,p+hh)
+            lt(S_,f"[{level}] rho << h b (t-b_1 <~ h + y/u since z<=rho)",rho,hh+b_)
+            if level=="inner":
+                for nm,a1 in (("h",hh),("q/d^2",q-2*dd),("r0",D_+p/3),("matrix",hh+Bs+ds),("h^2B*",2*hh+Bs)):
+                    lt(S_,f"[inner] 104c A f' h' h a_mark/R << ph [a_mark=a_1={nm}]",A+fp+hp+hh+a1-Rf,p+hh)
+            else:
+                # a_mark = D + p_+ q/h^2 + q/(h d u_m)
+                for nm,mu in (("narrow",F(0)),("wide",mu_w)):
+                    for tm,am in (("D",D_),("p_+ q/h^2",p+mu+q-2*hh),("q/(h d u_m)",q-hh-dd-um)):
+                        lt(S_,f"[outer] 104c A f' h' h a_mark/R << ph [{tm}, {nm}]",A+fp+hp+hh+am-Rf,p+hh)
+                lt(S_,"[outer] 104b A f'(h'/tau) u_m^3 << ph",A+fp+hp-tau+3*um,p+hh)
+                lt(S_,"[outer] 104b A f'(h'/tau) N h d^2 u_m^4 << ph",A+fp+hp-tau+1+hh+2*dd+4*um,p+hh)
+                lt(S_,"[outer] degree N h d^2 u_m^4 << 1 (row test on the shells u<=2 u_m d/y)",1+hh+2*dd+4*um,F(0))
+                lt(S_,"[outer] u_m << 1",um,F(0))
+                lt(S_,"[outer] exclusion non-empty at y=d: y/h <= 2u_m d/y, i.e. d/h <= u_m",dd-hh,um)
+                # window for the exponent of u_m: lower from 104c (q/(h d u_m) term), upper from 104b
+                ulo=A+fp+hp+hh+(q-hh-dd)-Rf-(p+hh)
+                uhi=min((p+hh-(A+fp+hp-tau))/3,(p+hh-(A+fp+hp-tau)-(1+hh+2*dd))/4)
+                lt(S_,"[outer] u_m inside its window (lower end, from q/(h d u_m))",ulo,um)
+                lt(S_,"[outer] u_m inside its window (upper end, from the two tube counts)",um,uhi)
+                print(f"  info [F104] window for the exponent of u_m: ({float(ulo):.6f}, {float(uhi):.6f}), u_m={float(um):.6f}")
+
+def sec_F112():
+    S_="F112"
+    hh=h                      # inner level h_in = -260880
+    dpl=-(1+hh)/2; r=dpl-e(11500); Dc=2*hh+q-2*r; Bq=q-2*Rf; b_=F(-9,100); Dsc=F(-1,3)
+    mu_w=F(1,3)+hh+F(2,3)*W
+    lt(S_,"R<<r",Rf,r); lt(S_,"r<<d",r,d); lt(S_,"(p/N)^{1/3}=D p^{1/3} << q/r^2 (ext:max at radius r)",Dsc+p/3,q-2*r)
+    lt(S_,"Delta_c<<rho",Dc,rho); lt(S_,"Delta_c/h<<b",Dc-hh,b_)
+    lt(S_,"ext:max at r: N r^3<=1",1+3*r,F(0)); lt(S_,"ext:max at r: N h r^2<=1",1+hh+2*r,F(0))
+    lt(S_,"ext:max at r: p q/r^2<<1",p+q-2*r,F(0))
+    lt(S_,"ext:max at r: p^3 q^2 h^2/r^4<<h (l=V=h)",3*p+2*q+2*hh-4*r,hh)
+    lt(S_,"bias of the smoothed density: h^2 R<<Delta_c = h^2 q/r^2",Rf,q-2*r)
+    lt(S_,"N h^3 (R+r) << p h",1+3*hh+max(Rf,r),p+hh)
+    lt(S_,"N h^3 R << p h",1+3*hh+Rf,p+hh); lt(S_,"N h^3 r << p h",1+3*hh+r,p+hh)
+    lt(S_,"h-ball: (h q/r^3) h^2 R << h  (row sums times displacement)",3*hh+Rf+q-3*r,hh)
+    lt(S_,"slow omitted part: N rho b^4 << p",1+rho+4*b_,p)
+    lt(S_,"signed mean: N h rho R/b << p h",1+hh+rho+Rf-b_,p+hh)
+    lt(S_,"signed mean: N h rho (rho/R)^8 << p h",1+hh+rho+8*(rho-Rf),p+hh)
+    lt(S_,"signed mean: p J_* = p q rho/R^2 << p h",p+q+rho-2*Rf,p+hh)
+    lt(S_,"mean row at cutoff r not smaller than at d_+: q/d_+ << q/r (r<<d_+)",q-dpl,q-r)
+    lt(S_,"centring qh << q/r",q+hh,q-r)
+    lt(S_,"position integral: h N h^2 q/r << p h",hh+1+2*hh+q-r,p+hh)
+    for beta in betas:
+        eps=-beta; M=q-2*eps
+        lt(S_,f"p h^2 R M q/r^3 << p h (beta={beta})",p+2*hh+Rf+M+q-3*r,p+hh)
+        for nm,mu in (("narrow",F(0)),("wide",mu_w)):
+            pp=p+mu
+            lt(S_,f"conc1 p_+ q h (N h + p B/r^2) << N h q/r [{nm}, beta={beta}]",pp+q+hh+max(1+hh,p+Bq-2*r),1+hh+q-r)
+            lt(S_,f"conc2 p_+ q h^2 N h (N h + p B/r) << (N h q/r)^2 [{nm}, beta={beta}]",pp+q+2*hh+1+hh+max(1+hh,p+Bq-r),2*(1+hh+q-r))
+            lt(S_,f"variance M Delta_c N h^2 q/r << p h^2 [{nm}, beta={beta}]",M+Dc+1+2*hh+q-r,p+2*hh)
+        lt(S_,f"Bernstein cap s_*^2 << h (beta={beta})",q-eps,hh)
+
 if __name__=="__main__":
-    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23(); sec_F102(); sec_M10(); sec_F106b()
+    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23(); sec_F102(); sec_M10(); sec_F106b(); sec_F97_F104(); sec_F112()
     import enum_f109_f110 as EN            # exhaustive shape/pattern enumeration for F109, F110
     r_en = EN.run()
     for l in EN.LOG:
