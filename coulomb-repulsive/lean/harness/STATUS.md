@@ -90,3 +90,4 @@
 | A08 | `exterior_integral`; the likelihood section A01–A08 has no open statement | `Likelihood/Outer/Exterior*.lean`, `Likelihood/Outer.lean` | PROVED (dot W1), standard axioms |
 | F6 (M3) | `convex_gap_metric` | `Fast/Metric/{GapCurve,ACMetric}.lean`, `Fast/Metric.lean` | PROVED (dot P), standard axioms |
 | C4 | `exterior_step_test`; `Step/Geometry.lean` has no open statement | `Step/Exterior/{Final,Asym,Main,Inst,Assemble}.lean`, `Step/Geometry.lean` | PROVED (haikuC29), standard axioms |
+| STEP-REST blueprint | 38 lemmas for the 4 open statements of `Step/*`; no statement issue; two routes shortened (maximal speed, packing of retained labels), as in the paper | `harness/blueprint/STEP-REST.md`, `lean/StepRest.lean` | approved |
