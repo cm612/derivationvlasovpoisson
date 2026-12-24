@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Soft.Setup
+public import RieszChaos.ProofsB.SoftPositivity
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -158,7 +159,8 @@ lemma SoftSetup.softBeta_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
     (h : SoftSetup σ T0 χ B f fd) {t : ℝ} (ht : 0 ≤ t) (ht0 : t ≤ T0) :
     0 ≤ softBeta f t :=
-  softBeta_nonneg_of_positive h.limiting.positive ht ht0
+  softBeta_nonneg_of_positive
+    (fun s hs => RieszChaos.ProofsB.SoftProfileCoulombBounded.positive_at (t := s) h.limiting hs) ht ht0
 
 /-- Under `SoftSetup`, `κ = π I_0 ≥ 0`. -/
 lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
@@ -167,7 +169,7 @@ lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBound
   unfold softKappa
   refine mul_nonneg Real.pi_pos.le ?_
   exact landauCoefficient_nonneg
-    (fun x v => le_of_lt (h.limiting.positive 0 ⟨le_rfl, h.hT0.le⟩ (x, v)))
+    (fun x v => le_of_lt (h.limiting.toSoftProfileCoulomb.positive (x, v)))
 
 /-! ## Open analytic nodes of TeX 3008–3018 -/
 

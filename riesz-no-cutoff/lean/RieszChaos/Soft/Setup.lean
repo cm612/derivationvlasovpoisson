@@ -250,20 +250,18 @@ def SoftBounds.zero : SoftBounds where
   score_lipschitz := 0
   score_lipschitz_nonneg := le_rfl
 
-/-- The limiting Coulomb profile `f_s` of TeX 2986–2991: positive, initial
-probability density, classical Vlasov solution for `K = K^2` on `[0,T0]`,
-smooth with uniform rapid decay through phase order two, and with uniformly
-bounded Lipschitz Coulomb field and velocity score.
+/-- The limiting Coulomb profile `f_s` of TeX 2986–2991: positive initial
+datum, initial probability density, classical Vlasov solution for
+`K = K^2` on `[0,T0]`, smooth with uniform rapid decay through phase
+order two, and with uniformly bounded Lipschitz Coulomb field and velocity
+score.
 
-SOURCE-FIDELITY NOTE FOR CHIEF REVIEW: TeX 2995–2996 states only that the
-two Vlasov solutions share a *positive initial datum*; the field `positive`
-below assumes `f t z > 0` for all `t ∈ [0,T0]` and all `z`.  Positivity at
-later times is preserved by the Vlasov transport under the smooth flow
-assumptions, but that preservation argument is not yet formalized in Lean,
-so this is deliberately flagged as a stronger all-time hypothesis and not
-silently treated as literal initial-data positivity. -/
+The field `positive` is the initial-time positivity of the common datum
+of TeX 2995–2996 (`f_0(z) > 0` for all `z`); positivity at later times
+`t ∈ [0,T0]` is derived as `SoftProfileCoulomb.positive_at` in
+`RieszChaos.ProofsB.SoftPositivity` by transport along the characteristics. -/
 structure SoftProfileCoulomb (T0 : ℝ) (f : ℝ → Phase → ℝ) : Prop where
-  positive : ∀ t ∈ softTimeInterval T0, ∀ z : Phase, 0 < f t z
+  positive : ∀ z : Phase, 0 < f 0 z
   initial_mass_one : (∫ z : Phase, f 0 z ∂(volume : Measure Phase)) = 1
   classical : IsClassicalVlasovWithKernelOnInterval (rieszKernel 2) T0 f
   regularity : SoftRegularity T0 f
@@ -299,14 +297,13 @@ noncomputable def softRegularisedFieldFamily (σ : ℝ) (χ : ℝ → ℝ)
 
 /-- The regularised family `f_s^{d_N}` of TeX 2986–2991, uniformly in `N`.
 
-SOURCE-FIDELITY NOTE FOR CHIEF REVIEW: as for `SoftProfileCoulomb`, the
-field `positive` assumes positivity for all `t ∈ [0,T0]`, whereas TeX
-2995–2996 states positivity only at the initial datum.  This is recorded as
-a stronger all-time positivity hypothesis pending a transport-positivity
-formalization. -/
+The field `positive` is the initial-time positivity of the common datum
+of TeX 2995–2996 (`fd N 0 z > 0` for all `z` and `N`); positivity at later
+times `t ∈ [0,T0]` is derived as `SoftRegularisedFamily.positive_at` in
+`RieszChaos.ProofsB.SoftPositivity` by transport along the characteristics. -/
 structure SoftRegularisedFamily (σ : ℝ) (T0 : ℝ) (χ : ℝ → ℝ)
     (fd : ℕ → ℝ → Phase → ℝ) : Prop where
-  positive : ∀ N, ∀ t ∈ softTimeInterval T0, ∀ z : Phase, 0 < fd N t z
+  positive : ∀ N, ∀ z : Phase, 0 < fd N 0 z
   classical : ∀ N, IsClassicalVlasovWithKernelOnInterval
     (regularisedKernel 2 χ (softCutoffScale σ N)) T0 (fd N)
   regularity : SoftUniformRegularity T0 fd
@@ -587,7 +584,7 @@ lemma softInitialProductLaw_isProbability {σ T0 : ℝ} {χ : ℝ → ℝ} {B : 
   apply isProbabilityMeasure_oneParticleMeasure
   · exact h.limiting.classical.integrable 0 h0
   · intro z
-    exact le_of_lt (h.limiting.positive 0 h0 z)
+    exact le_of_lt (h.limiting.positive z)
   · exact h.limiting.initial_mass_one
 
 end RieszChaos
