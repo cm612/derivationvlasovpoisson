@@ -153,3 +153,4 @@
 | STEP-REST RP1 | `relative_scale_facts` | `Step/Rest/Scales.lean` | PROVED (dot P), standard axioms |
 | BLOCKS LG1, LG4, LG5, LG7 | `launch_edge_probability`, `phase_cap_tail`, `ball_grid_reduction`, `heavy_batches_omit` | `Blocks/Launch/{Edge,Prob,Cap,Grid,Omit}.lean` | PROVED (haikuC37), standard axioms |
 | STRESS-REST G1, G4, G5, G6, G10 | `growingImpulse_le_full`, `growing_spatial_term`, `growing_fast_part`, `transverse_budget`, `growing_endpoint_cost` | `Stress/Rest/Growing/{Defs,Bounds}.lean` (definitions of `Stress/Work.lean` moved verbatim, also `Stress/Rest/Removable/Defs.lean`) | PROVED (haikuC39), standard axioms |
+| STRESS-REST G3 | `chord_interpolation` | `Stress/Rest/Growing/Chord.lean` | PROVED (haikuC39), standard axioms |
