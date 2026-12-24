@@ -662,3 +662,6 @@ bounded smooth periodic correction and q=ℓ³ give separation ℓ/16.
 All Sharp roots closed; paths_sharp transitive sorryAx remains solely
 from the other-team transfer_estimate via velocity_integration.
 Empirical roots likewise await headline paths. Moving to Part F P1.
+
+### W1 — 2026-12-24 12:18 UTC — jump-weight pointwise domination
+- `Chaos/Event/JumpDet.lean`: `jump_pair_dom_of` checked in pinned Lean; standard axioms only. On the no-two-close-pairs event, either every pair ratio is ≤1 and J=0, or the unique ratio >1 is the maximum S. Thus S^(1/2) J ≤ the sum of 3/2-power pair weights. Uses J=S−1 as supplied by the existing `StopProofs.jval_eq_sfun_sub_one`; no frozen statement change.
