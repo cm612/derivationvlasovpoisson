@@ -12,6 +12,8 @@ public import RepulsiveChaos.Stress.Pressure.Line
 public import RepulsiveChaos.Stress.Pressure.PhysicalLine
 public import RepulsiveChaos.Stress.Pressure.FastCount
 public import RepulsiveChaos.Stress.Pressure.MixActual
+public import RepulsiveChaos.Stress.Pressure.BudgetB
+public import RepulsiveChaos.Stress.Pressure.BudgetW
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -163,7 +165,76 @@ theorem stress_three_budgets (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
       budgetB p a s ≤ C*logScale p.N*(stressJReal p a s)^2 ∧
       budgetW p a s ≤ C*logScale p.N*p.lam*(stressJReal p a s)^2 ∧
       budgetT p a s ≤ C*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ) := by
-  sorry
+  obtain ⟨Cline,hCline,hline⟩ := stress_line_fast
+  obtain ⟨Cmix,hCmix,hmix⟩ := stress_line_mix sigma hsigma hsigma'
+  obtain ⟨Ccube,hCcube,hcube⟩ := cube_pressure_bound
+  obtain ⟨Ca,hCa,N₀,haction⟩ := stress_action_bound D Delta sigma B hDelta hD hsigma hsigma' hB
+  let K₀ := 1+Cline+Cmix
+  let CB := pressureBConstant D sigma*K₀
+  let CW := 4*(4+2*D)*K₀
+  let CT := 3456*Ccube
+  have hK₀ : 0 < K₀ := by unfold K₀; positivity
+  have hCB : 0 < CB := mul_pos (pressure_BConstant_pos D sigma hD hsigma') hK₀
+  have hCW : 0 < CW := by unfold CW; positivity
+  have hCT : 0 < CT := by unfold CT; positivity
+  refine ⟨CB+CW+CT,by positivity,N₀,?_⟩
+  intro n p a hp hN ha s hs
+  obtain ⟨_,hJ,hkJ⟩ := haction p a hp hN ha s hs
+  have hJ0 : 0 ≤ stressJReal p a s := ENNReal.toReal_nonneg
+  have hk1 : (1:ℝ) ≤ p.k := by exact_mod_cast ha.valid.2.1
+  have hJ1 := hk1.trans hkJ
+  let K := K₀*(stressJReal p a s)^2
+  have hK : 1 ≤ K := by
+    unfold K K₀
+    nlinarith [mul_nonneg (add_nonneg hCline.le hCmix.le) (sq_nonneg (stressJReal p a s))]
+  have hlK : Cline*(stressJReal p a s)^2 ≤ K := by
+    unfold K K₀
+    nlinarith [mul_nonneg (add_nonneg zero_le_one hCmix.le) (sq_nonneg (stressJReal p a s))]
+  have hmK : Cmix*(stressJReal p a s)^2 ≤ K := by
+    unfold K K₀
+    nlinarith [mul_nonneg (add_nonneg zero_le_one hCline.le) (sq_nonneg (stressJReal p a s))]
+  obtain ⟨hslow,hfast,hmu⟩ := hline p a ha s hs hJ
+  have hbb := pressure_budgetB_of_inputs p a ha s hs K hK (hmu.trans hlK) (fun u hu =>
+    (hmix p a hp.2.2.1 ha s hs hJ u hu).trans hmK)
+  have hww := pressure_budgetW_of_line p a ha s hs K (by linarith) (fun u hu => by
+      refine (hslow u hu).trans ?_
+      calc
+        _ = (Cline*(stressJReal p a s)^2)*u := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right hlK hu.le)
+    (fun H hH u hu => by
+      refine (hfast H hH u hu).trans ?_
+      calc
+        _ = (Cline*(stressJReal p a s)^2)*u := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right hlK hu.le)
+  have htt := pressure_budgetT_of_cube p a ha s hs Ccube hCcube.le (fun u hu k offset => by
+    have h := hcube p a ha (pressurePlane k) 1 s (4*u) offset (Or.inr rfl)
+      (pressure_speed_one p ha.valid) hs (by positivity) hJ
+    rw [one_mul] at h
+    convert h using 2 <;> norm_num)
+  have hlog : 0 ≤ logScale p.N := zero_le_one.trans (pressure_logScale_one_le p ha.valid)
+  have hL := ha.valid.2.2.2.2.2.2.2.1
+  rw [hp.1,hp.2.2.1] at hbb
+  rw [hp.1] at hww
+  refine ⟨hbb.trans ?_,hww.trans ?_,htt.trans ?_⟩
+  · change pressureBConstant D sigma*logScale p.N*(K₀*(stressJReal p a s)^2) ≤ _
+    calc
+      _ = CB*(logScale p.N*(stressJReal p a s)^2) := by unfold CB; ring
+      _ ≤ (CB+CW+CT)*(logScale p.N*(stressJReal p a s)^2) :=
+        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      _ = _ := by ring
+  · change 4*(4+2*D)*logScale p.N*p.lam*(K₀*(stressJReal p a s)^2) ≤ _
+    calc
+      _ = CW*(logScale p.N*p.lam*(stressJReal p a s)^2) := by unfold CW; ring
+      _ ≤ (CB+CW+CT)*(logScale p.N*p.lam*(stressJReal p a s)^2) :=
+        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      _ = _ := by ring
+  · change CT*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ) ≤ _
+    calc
+      _ = CT*(Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)) := by ring
+      _ ≤ (CB+CW+CT)*(Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)) :=
+        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      _ = _ := by ring
+
 
 /-- D3b/D13: first contact, after D3a and D10–D12; prefix input is proved
 in G13 for the actual full repulsive dynamics. -/
