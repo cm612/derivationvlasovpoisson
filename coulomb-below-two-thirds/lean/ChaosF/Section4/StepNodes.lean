@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.RegularComponents
 public import ChaosF.Section4.Proofs.PairDifference
 public import ChaosF.Section4.Proofs.ForceDifferenceSum
 public import ChaosF.Section4.Proofs.SquareEstimate
@@ -87,8 +88,8 @@ theorem regular_components (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr
         (∀ i, i ∉ I.J → ∀ u ∈ Icc I.a I.b, ∀ back, ‖(Z u i).1 - (I.ref E Z back u i).1‖ ≤ Step.regErr C N ∧
           ‖(Z u i).1 - ((Z (I.from' back) i).1 + (u - I.from' back) • (Z (I.from' back) i).2)‖ ≤ Step.regErr C N) ∧
         ∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
-          (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2 := by
-  sorry
+          (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2 :=
+  ChaosF.Proofs.regular_components_proof T pad Cf cf a ha r hr
 
 /-- **Contacts with the fixed set** (L3242-3315): the work inequality `sel:signed` with the test built on one contact of each regular label. -/
 theorem contacts_with_fixed_set (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :

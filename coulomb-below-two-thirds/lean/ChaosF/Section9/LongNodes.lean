@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section9.Proofs.LngBRegular
+public import ChaosF.Section9.Proofs.LngBStrong
+public import ChaosF.Section3.Proofs.RegSystemVirial
 public import ChaosF.Section9.Proofs.LngAVisits
 public import ChaosF.Section9.Proofs.LngAForceTests
 public import ChaosF.Section9.Proofs.LngAExists
@@ -125,8 +128,8 @@ theorem long_regular (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f →
       ∀ H : Entries N, IsHistory D H → ∀ u ∈ Icc 0 D.tf, ∀ j, u ≤ entry D H j → let e := (D.γ u j).2 - (D.bar u j).2; let ξ := (D.γ u j).1 - (D.bar u j).1
         ‖e‖ ≤ guard D j ∧ ‖ξ‖ ≤ 3 * sc xT N * guard D j ∧ (Sec D j → ¬ Strong D j → ‖e‖ ≤ sc xDm N ∧ ‖ξ‖ ≤ 3 * sc (xT + xDm) N) ∧
-        (¬ Sec D j → ∀ x ∈ Icc xe xD, u ≤ att D H (sc x N) j → ‖e‖ ≤ C * sc x N ∧ ‖ξ‖ ≤ C * sc (xT + x) N) := by
-  sorry
+        (¬ Sec D j → ∀ x ∈ Icc xe xD, u ≤ att D H (sc x N) j → ‖e‖ ≤ C * sc x N ∧ ‖ξ‖ ≤ C * sc (xT + x) N) :=
+  ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf
 
 /-- **`macro:occupation`** (L10112-10176): `(1+r/ε)^{-2}` integrated against the labels outside the fixed set `𝓤`, on every interval, along every member of `𝓤`. -/
 theorem long_occupation (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :

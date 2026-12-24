@@ -71,6 +71,7 @@ public import RieszChaos.Main.Covariance
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Loss.MatrixTools
 public import RieszChaos.Loss.TubesBumps
+public import RieszChaos.Loss.TubesDefs
 public import RieszChaos.Loss.Tubes
 public import RieszChaos.Loss.PathLoss
 public import RieszChaos.Loss.PathLossExtended

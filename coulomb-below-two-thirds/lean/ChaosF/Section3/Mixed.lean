@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.Proofs.VelC6
+public import ChaosF.Section3.WorkBounds
 public import ChaosF.Section3.Proofs.EncCount
 public import ChaosF.Section3.MixedDefs
 
@@ -43,8 +45,8 @@ theorem velocity_centres (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ
       ∀ H : Entries N, H.IsHistory D → ∀ n t, H.Prefix D n t → ∀ R : ℝ, (N : ℝ) ^ c₁ * sc eW N ≤ R → R ≤ (N : ℝ) ^ (-c₁) →
         ∃ Q : Finset Pos, (Q.card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧ (∀ q ∈ Q, ‖q‖ ≤ (N : ℝ) ^ m) ∧
           ∀ u ∈ Icc 0 t, ∀ i ∈ H.before D n, H.entry D i ≤ u →
-            (∃ q ∈ Q, ‖(D.γ u i).2 - q‖ ≤ 100 * R) ∨ ∃ l ∈ H.before D n, H.entry D l ≤ u ∧ ‖(D.γ u i).2 - (D.γ 0 l).2‖ ≤ 100 * R := by
-  sorry
+            (∃ q ∈ Q, ‖(D.γ u i).2 - q‖ ≤ 100 * R) ∨ ∃ l ∈ H.before D n, H.entry D l ≤ u ∧ ‖(D.γ u i).2 - (D.γ 0 l).2‖ ≤ 100 * R :=
+  ChaosF.Proofs.velocity_centres_of Work.signed_score_bumps ζ hζ T pad Cf cf m₀ m₁ K CR c₁ hK hCR hc₁
 
 /-- **One selected source in a moving box**, `pc:capacity`, on one slab `[u₀, u₀ + a]` (possibly truncated at `t₂`), for unit boxes in the coordinates `((x - (u-u₀) v)/(a w), v/w)`, `w = W`;
 the box is given by its centre in these coordinates, and boxes of distinct indices are disjoint. -/

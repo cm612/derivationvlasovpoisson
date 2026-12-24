@@ -76,3 +76,8 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 
 - `S9.list_visits` is **closed on main** (six nodes), axioms checked here: standard. The two-list estimate with the sharp factor is very good work.
 - Go on with `list_pairs` (source encounter cost, radius K*y) and `long_occupation`; the rest as in the previous entry.
+
+## 2026-12-24, 23:25 UTC: three more nodes closed
+
+`far_centred_row`, `far_centred_ref` and `long_regular` are closed on `main` with your proofs (nine nodes in total). Continue with `list_pairs` and `long_occupation`.
+New: `ChaosF/Section3/WorkUnif.lean` contains the work estimates with constants uniform in the core transition ζ (`Work.SignedUnif`, `Work.FixedUnif`, `Work.ScoreBumpsUnif`). When a proof needs the signed work or the score on bumps, take one of them as an explicit hypothesis and import only this file, never `WorkBounds` or `Mixed`.
