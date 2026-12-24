@@ -271,6 +271,54 @@ def sec_M10():
     lt(S_,"c0>0 for the T2 tail (min gap of the mean-bound rows)",0,c0)
     print(f"  info [M10] c_dagger={float(cd):.6f}, chi_dagger={float(chi):.6f}, rho={float(rho):.6f}, c0={float(c0):.7f}")
 
+def sec_F106b():
+    S_="F106b"
+    # outer level: h=h1, d=d1;  lambda=N^{108759 eta}, Gamma=N^{108819 eta} (eta=1e-6), A0=sqrt(qh), d_+=(Nh)^(-1/2), r=d_+/lambda
+    lam=e(108759); Gam=e(108819)
+    h=h1; A0=(q+h)/2; dpl=-(1+h)/2; r=dpl-lam; T0=Gam+A0
+    assert A0==h+dpl            # A_0 = h d_+ exactly, so A_0/lambda = h r
+    gam0=F(-1,100); Z0=q+h-r-gam0
+    assert q+h-r-Z0==gam0       # Z_0 = q h/(r gamma_0)
+    Bs=q-3*d1; r0=F(-1,3)+p/3   # B_*=q/d^3; r0 = D + p/3 as in the F102 ledger
+    a1s=(("h",h),("q/d^2",q-2*d1),("r0",r0),("matrix",q-2*d1),("h^2B*",2*h+Bs))
+    crit=1+4*tau+h+r            # N tau^4 h r = P/lambda
+    lt(S_,"critical: P/lambda = N tau^4 h r << p h  (tail rows (a) and distinct near edges to radius r)",crit,p+h)
+    lt(S_,"P/lambda: N tau^4 A0/lambda << p h (same number)",1+4*tau+A0-lam,p+h)
+    lt(S_,"hat/offset term: N tau^4 h R << p h",1+4*tau+h+Rf,p+h)
+    lt(S_,"R<<r (cut-off exceeds the offsets)",Rf,r)
+    lt(S_,"r<<d_+ (lambda>>1: cut-off inside the annulus d_+/4)",r,dpl)
+    lt(S_,"near cap: p sqrt(h/p) << N h r",(p+h)/2,1+h+r)
+    lt(S_,"near edge at i or k with extra h^2 B<=gamma_0: N tau^4 gamma_0 h r << p h",1+4*tau+gam0+h+r,p+h)
+    lt(S_,"edge at j only: N tau^4 gamma_0 h r << p h (heavy entry <= gamma_0/h^2)",1+4*tau+gam0+h+r,p+h)
+    for beta in betas:
+        eps=-beta; M=q-2*eps
+        lt(S_,f"eps<<r (beta={beta}) (secant comparison at comparable denominators)",eps,r)
+        lt(S_,f"light dense: tau h^(5/2) tau^(5/2)/eps << p h (beta={beta})",tau+F(5,2)*h+F(5,2)*tau-eps,p+h)
+        lt(S_,f"five-label incidence: tau h^2 p M sqrt(h/p) << p h (beta={beta})",tau+2*h+p+M+(h-p)/2,p+h)
+    lt(S_,"five-label mean: tau h^2 N tau^3 h r << p h",tau+2*h+1+3*tau+h+r,p+h)
+    for nm,a1 in a1s:
+        lt(S_,f"sparse light / heavy fixed part: N tau^4 h^3 a_1 << p h  [a_1={nm}]",1+4*tau+3*h+a1,p+h)
+        lt(S_,f"sufficient form h^3 a_1 << A0/lambda = h r  [a_1={nm}]",3*h+a1,h+r)
+        lt(S_,f"repeated l above h: tau^4 a_1 << p h  [a_1={nm}]",4*tau+a1,p+h)
+        lt(S_,f"repeated l below h: tau^3 h^2 a_1 / r << p h  [a_1={nm}]",3*tau+2*h+a1-r,p+h)
+    lt(S_,"gamma-part, fixed: N tau^4 h^3 (gamma_0 r/h^2) = N tau^4 gamma_0 h r << p h",1+4*tau+3*h+(gam0+r-2*h),p+h)
+    lt(S_,"gamma-part, repeated l above h: tau^4 gamma_0 r/h^2 << p h",4*tau+gam0+r-2*h,p+h)
+    lt(S_,"gamma-part, repeated l below h: tau^3 gamma_0 << p h",3*tau+gam0,p+h)
+    lt(S_,"gamma_0<<1",gam0,F(0))
+    lt(S_,"h^3 (gamma_0 r/h^2) << A0/lambda = h r",3*h+(gam0+r-2*h),h+r)
+    lt(S_,"heavy entries: sum_{ml} B 1_{B>1} <~ N + p q/r^3 : p q/r^3 << N",p+q-3*r,F(1))
+    lt(S_,"exclusion tube: N^2 h Z0^2 (Z0/r)^2 << p",2+h+2*Z0+2*(Z0-r),p)
+    lt(S_,"Z0/r<<1",Z0-r,F(0))
+    # excluded visits have y u<~Z0 and u>=y>=r... ; on S_0: h^2 B <= q h/(y^2 u) <= q h/(Z0 r)=gamma_0 (identity above)
+    print(f"  info [F106b] h^2 q/r^3 exponent = {float(2*h+q-3*r):.6f} (> 0: the bound h^2 B_*<<1 of new:prop is NOT available with cut-off r; h^2 B<=gamma_0 only through the exclusion)")
+    assert 2*h+q-3*r>0
+    # a_1 of the outer F102 level are those of check_f102.py
+
 if __name__=="__main__":
-    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23(); sec_F102(); sec_M10()
+    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23(); sec_F102(); sec_M10(); sec_F106b()
+    import enum_f109_f110 as EN            # exhaustive shape/pattern enumeration for F109, F110
+    r_en = EN.run()
+    for l in EN.LOG:
+        if "incidence at" not in l: print(l.replace("  ok   ","  ok   [F109/F110] ").replace("  FAIL ","  FAIL [F109/F110] "))
+    ok &= r_en
     print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
