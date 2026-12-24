@@ -4,6 +4,9 @@ public import RepulsiveChaos.Restart.Shell.Taylor.ShellAssembly
 public import RepulsiveChaos.Restart.Variation.VisitMeas
 public import RepulsiveChaos.Restart.Variation.AnnulusMeas
 public import RepulsiveChaos.Restart.Variation.Assembly.Defs
+public import RepulsiveChaos.Restart.Rest.Step.ShellCost
+public import RepulsiveChaos.Restart.Shell.Arith
+public import RepulsiveChaos.Likelihood.Stop
 public import RepulsiveChaos.Likelihood.Outer.GradBounds
 
 @[expose] public section
@@ -153,5 +156,88 @@ theorem costClamp_measurable (δ σ T pad Cdata cdata Csh : ℝ)
     simp only [costClamp, shellTaylorCost]
   rw [hfun]
   exact hc4
+
+/-- (VB6) Facts on `costClamp` for `ball ≥ 4`: nonnegative for all `s`, monotone on `ℝ`, `≤ Bm U s I` for `s ≥ 0`,
+integrable slices with `∫ ≤ Bm U s² m/N` (from `shell_cost_bounds` (ST5) and `shell_cost_mono_lower`,
+`shell_annulus_mono`). -/
+theorem costClamp_facts (δ σ T pad Cdata cdata Csh : ℝ)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hCsh : 0 < Csh)
+    (ball : ℝ) (hball : 4 ≤ ball) :
+    ∃ Bm : ℝ, 0 < Bm ∧ ∃ N₀ : ℕ, ∀ (N : ℕ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (t : ℝ)
+      (late : Bool) (sh : RestartShell), N₀ ≤ N →
+      ShellSetting δ σ T pad Cdata cdata Csh N f φ t sh →
+      (∀ z z' : Phase, Monotone (costClamp δ N late sh ball φ t z z') ∧ ∀ s, 0 ≤ costClamp δ N late sh ball φ t z z' s) ∧
+      (∀ z z' (s : ℝ), 0 ≤ s → costClamp δ N late sh ball φ t z z' s ≤
+        Bm*shellU δ N sh.r*s*shellVisit δ N late sh.r ball φ t z z') ∧
+      (∀ (z : Phase) (s : ℝ), Integrable (fun z' => costClamp δ N late sh ball φ t z z' s) (markLaw f t)) ∧
+      (∀ (z : Phase) (s : ℝ), 0 ≤ s → (∫ z', costClamp δ N late sh ball φ t z z' s ∂markLaw f t) ≤
+        Bm*shellU δ N sh.r*s^2*shellMass δ N late sh.r/N) := by
+  rcases le_or_gt pad 0 with hp | hp
+  · exact ⟨1, one_pos, 0, fun N f φ t late sh _ hS => absurd hS.data.pad_pos (not_lt.2 hp)⟩
+  obtain ⟨B, hB, N₁, hBd⟩ := shell_cost_bounds δ σ T pad Cdata cdata Csh hδ hδ' hσ hσ' hCsh ball hball
+  obtain ⟨Ne, hNe⟩ := shell_ell_range δ σ Csh hδ hδ'
+  obtain ⟨Np, hNp⟩ := outer_avgTau_eventually δ hδ' (pad / 2) (by linarith)
+  refine ⟨B, hB, max N₁ (max Ne Np), ?_⟩
+  intro N f φ t late sh hN hS
+  have hN1 : N₁ ≤ N := (le_max_left _ _).trans hN
+  have hNe' : Ne ≤ N := ((le_max_left _ _).trans (le_max_right _ _)).trans hN
+  have hNp' : Np ≤ N := ((le_max_right _ _).trans (le_max_right _ _)).trans hN
+  obtain ⟨hcb1, hcb2⟩ := hBd N f φ t late sh hN1 hS
+  have hf := hS.data
+  have hT0 : 0 < T := hf.T_pos
+  have hr0 : 0 < sh.r := hS.valid.1
+  have hNpos : (1:ℝ) ≤ N := by exact_mod_cast (by have := hS.two_le; omega : 1 ≤ N)
+  obtain ⟨hellLo, hell1, -⟩ := hNe N hNe' late sh hS.valid
+  have hell0 : 0 ≤ shellEll δ N late sh.r := (by positivity : (0:ℝ) ≤ (N:ℝ)^(-6:ℝ)).trans hellLo
+  have hτ : avgTau δ N ≤ pad / 2 := hNp N hNp'
+  have hRτ : radiusR δ N ≤ avgTau δ N := by
+    unfold radiusR avgTau
+    exact Real.rpow_le_rpow_of_exponent_le hNpos (by linarith)
+  have hR0 : 0 ≤ radiusR δ N := by unfold radiusR; positivity
+  have hS0 : 0 ≤ lagStart δ N late := by unfold lagStart; split_ifs <;> linarith
+  have hLp : lagEnd δ N late ≤ pad / 2 := by
+    unfold lagEnd; split_ifs
+    · exact hτ
+    · exact hRτ.trans hτ
+  have hLag : ∀ u ∈ Icc (lagStart δ N late) (lagEnd δ N late),
+      0 ≤ t + u ∧ t + u ≤ T + pad / 2 := fun u hu =>
+    ⟨by linarith [hS.time.1, hu.1, hS0], by linarith [hS.time.2, hu.2, hLp]⟩
+  have ht : t ∈ paddedWindow T pad := ⟨by linarith [hS.time.1], by linarith [hS.time.2]⟩
+  have ha : (0:ℝ) ∈ paddedWindow T pad := ⟨by linarith, by linarith⟩
+  have hb : T + pad / 2 ∈ paddedWindow T pad := ⟨by linarith, by linarith⟩
+  have hab : (0:ℝ) ≤ T + pad / 2 := by linarith
+  have hAnn : ∀ z z' : Phase, (∀ w, 0 ≤ shellAnnulus δ N late sh ball φ t z z' w) ∧
+      Monotone (shellAnnulus δ N late sh ball φ t z z') := fun z z' =>
+    RestartRest.shell_annulus_mono hS.flow.1 δ N late sh ball t z z' (by linarith) hr0 hell0 hell1 ha hb hab ht hLag
+  have hU : 0 ≤ shellU δ N sh.r := by
+    unfold shellU charge
+    exact div_nonneg (mul_nonneg (inv_nonneg.2 (Nat.cast_nonneg N)) hr0.le) (sq_nonneg _)
+  have hvis : ∀ z z' : Phase, 0 ≤ shellVisit δ N late sh.r ball φ t z z' := by
+    intro z z'
+    unfold shellVisit
+    refine add_nonneg (div_nonneg (shell_mass_nonneg δ N late sh.r) (Nat.cast_nonneg N))
+      (mul_nonneg (inv_nonneg.2 hr0.le) (setIntegral_nonneg measurableSet_Icc fun u _ => ?_))
+    split_ifs
+    · exact add_nonneg hell0 (le_min zero_le_one (by linarith [hr0, norm_nonneg (relRefVel φ t u z z')]))
+    · exact le_rfl
+  have hcost_mono : ∀ z z' : Phase, MonotoneOn (shellTaylorCost δ N late sh ball φ t z z') (Ici 0) :=
+    fun z z' => (RestartRest.shell_cost_mono_lower δ N late sh ball φ t z z' hU (hvis z z') (fun w => (hAnn z z').1 w)
+      (hAnn z z').2).1
+  refine ⟨fun z z' => ⟨?_, fun s => (hcb1 z z' (max s 0) (le_max_right _ _)).1⟩, ?_, ?_, ?_⟩
+  · intro s s' hss
+    unfold costClamp
+    exact hcost_mono z z' (Set.mem_Ici.2 (le_max_right _ _)) (Set.mem_Ici.2 (le_max_right _ _))
+      (max_le_max hss le_rfl)
+  · intro z z' s hs
+    unfold costClamp
+    rw [max_eq_left hs]
+    exact (hcb1 z z' s hs).2
+  · intro z s
+    unfold costClamp
+    exact (hcb2 z (max s 0) (le_max_right _ _)).1
+  · intro z s hs
+    unfold costClamp
+    rw [max_eq_left hs]
+    exact (hcb2 z s hs).2
 
 end RepulsiveChaos.VariationAssembly
