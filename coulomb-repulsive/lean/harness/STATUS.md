@@ -76,3 +76,4 @@
 | D13 | `stress_continuation` | `Stress/Pressure/Continuation.lean` | proved (dot P) from `excursion_budget_facts`, `stress_action_bound`, `determinant_integrability`, which are open |
 | STRESS-CHORD part C | regularity along the paths: `scaledAccel_intervalIntegrable`, `scaledV_repr`, `path_regularity`, `pair_radius_regularity`, `mu_path`, `weight_path` | `Stress/Chord/Paths.lean` | PROVED (haikuC30), standard axioms |
 | Audit 2026-12-24 | all declarations of all tracked files: 1790 theorems closed, 72 open, 7 depend on open ones, no forbidden axiom | | done |
+| G5 (L1–L3, L5–L7) | affine form of the observation measure, C² extension of the relative path, acceleration bound; time at small distance of a close label, dyadic sum, small ranks (20 lemmas) | `Long/Chord/{Base,Close}.lean` | PROVED (haikuC31), standard axioms; open: L8, L9 |
