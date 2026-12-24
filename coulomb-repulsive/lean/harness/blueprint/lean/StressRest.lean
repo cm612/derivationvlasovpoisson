@@ -747,7 +747,7 @@ the five quantities of `StressScore` for `removableTest` and `removableMajorant`
 are `≤ C C_bump` resp. `≤ C` (`bump` supported in the ball of radius `20`, `positiveBump ≥ e^{-√401}` there, the chain rule for
 `z = ((x - t v)/T, v)` costs factors `t/T ≤ 1` and `1/T ≤ 1`; `(∂_t + v·∇_x)` annihilates functions of `z`; `T ≥ k ≥ 1`; `bump_packing`). -/
 theorem removable_slice_score :
-    ∃ C : ℝ, 0 < C ∧ ∀ (p : StressParams) (Cb : ℝ) (b : RemovableBumps), 1 ≤ p.T → b.Valid p Cb →
+    ∃ C : ℝ, 0 < C ∧ ∀ (p : StressParams) (Cb : ℝ) (b : RemovableBumps), 1 ≤ p.T → 0 ≤ Cb → b.Valid p Cb →
       ∀ t ∈ Icc 0 p.T, (∀ α, t ≠ b.removal α) → ∀ z : Phase,
         (‖velHess (removableTest p b) t z‖ + ‖fderiv ℝ (fun v => velHess (removableTest p b) t (z.1, v)) z.2‖ +
           (1 + p.T) * (‖fderiv ℝ (fun x => velGrad (removableTest p b) t (x, z.2)) z.1‖ +
