@@ -651,3 +651,5 @@ W1: `CoarseShells.lean` generic dyadic inverse-power bound on a truncated ball u
 W1: `CoarseTimeKernel.lean` proves exact whole-line integral 3r⁴ of a measurable lag majorant controlling the min(r³,r⁶/|t−u|³) joint mass, and translation-invariant bounded interval integral. All six lemmas standard axioms only.
 
 W1: `CoarseShellBounds.lean` specializes dyadic shell integration to inverse-square ≤16 M ρ and inverse-cube ≤8 M(log₂(ρ/R)+2). Both standard axioms only.
+
+W1: `CoarseSecondOccupation.lean` proves the abstract Tonelli for second occupation and the complete short Vlasov path bound E[length²] ≤ 3 K (C₁+64C c_ball²) τ r⁴ under either coarse law. All exact hypotheses checked, standard axioms only. This can be reused for Part B shell-time exponent if needed.
