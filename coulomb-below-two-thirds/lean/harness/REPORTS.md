@@ -924,3 +924,5 @@ W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε inte
 W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mean error for any frozen KR. Kernel checked; only standard axioms.
 
 W1: coarsePsi_le_Xi, coarse_static_Xi: conditional small spatial mean carrying Yf+Yv Uv³. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias_point: relative-density and cutoff errors O(R), plus removed Ψ mean O(Yf+Yv Uv³). Kernel checked; only standard axioms.
