@@ -1605,3 +1605,27 @@ active indicators complete the integral comparison.
 Build: `lake build RepulsiveChaos.Blocks.Comparison.SmallComponents RepulsiveChaos.Blocks.Bumps.SumActive`,
 10362 jobs successful. All three new declarations' transitive axiom
 checks: [propext, Classical.choice, Quot.sound]. Next LW2-14.
+
+### P — LW2-14 COMPLETE, 2026-12-24
+`group_bound` proved verbatim in `Blocks/Comparison/GroupBound.lean`.
+Each initially inactive label has its own window truncated at the
+group entry time (or the end of the step if it never enters); the
+active-set equivalence and half-open null-endpoint identity handle
+the exact endpoint. The incident absolute pair row is bounded by twice
+the fixed-group unordered pair sum. Combine LW2-12, LW2-13, the crossing
+impulse estimate and the far row. The new combinatorial lemma
+`lw_group_mixed_mult` explicitly bounds the repeated mixed charge:
+an inactive outside label k contributes to group rows indexed by i in
+its launch group, at most m₀ of them; symmetry of the pair force and
+distance gives the exact mixedSlice orientation. No multiplication by
+the number of large labels is incurred in the mixed term.
+Build: `lake build RepulsiveChaos.Blocks.Comparison.GroupBound`,
+10364 jobs successful. All ten new declarations
+(lw_pairAbs_symm, lw_group_incident, lwGroupNear, lwGroupNear_nonneg,
+lw_group_mixed_mult, lw_group_truncate, lw_near_kernel_integrable,
+lw_near_integrable, lw_mixed_integrable, group_bound)
+checked by #print axioms: [propext, Classical.choice, Quot.sound].
+Text comparison ignoring whitespace confirms all five LW2-9,10,12,13,14
+statements exactly match the current frozen BlockTestSplit plan.
+All five assigned Part D block comparison lemmas are now complete,
+without any open proof input, leaving W1's assembly to Team A.
