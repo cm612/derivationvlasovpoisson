@@ -79,3 +79,4 @@
 | G5 (L1–L3, L5–L7) | affine form of the observation measure, C² extension of the relative path, acceleration bound; time at small distance of a close label, dyadic sum, small ranks (20 lemmas) | `Long/Chord/{Base,Close}.lean` | PROVED (haikuC31), standard axioms; open: L8, L9 |
 | G5 (L8) | labels that leave: `leave_weight` (constant 128) | `Long/Chord/Leave.lean` | PROVED (haikuC31), standard axioms; open: L9 |
 | F (metric, M1) | `softmax_test_facts`: gradient and Hessian of the softmax test, convexity, Lipschitz bound; definitions moved verbatim to `Fast/Metric/Defs.lean` | `Fast/Metric/{Support,Softmax,Derivatives,VarianceBounds,Admissible}.lean` | PROVED (dot P), standard axioms |
+| STRESS-CHORD part D | `chordGap_bounds`, `chordGap_derivatives`, `chord_jensen` | `Stress/Chord/Gap.lean` | PROVED (haikuC30), standard axioms |
