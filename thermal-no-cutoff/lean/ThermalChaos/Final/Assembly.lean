@@ -4,7 +4,7 @@ public import ThermalChaos.Paths.Encounters
 
 /-! Gate E2b, assembly of the frozen headline statements of E2a from the E2b lemmas.  Each theorem
 here has *exactly* the statement of the E2a headline of the same name with suffix `_of_lemmas` and is
-proved without `sorry` from the E2b statements (whose own proofs are the remaining work).  This makes
+proved from the E2b statements.  This makes
 the implication "lemmas ⟹ headline" a compiled fact: no missing input, no cycle (the E2b lemmas
 below never mention the headlines). -/
 

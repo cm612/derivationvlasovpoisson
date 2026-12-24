@@ -107,27 +107,6 @@ def AttractionConclusion (g : Geometry) (β T C α : ℝ) (ρ : Position g → �
       tvDist (marginal g hk (F g .attract β ρ N t)) (Q g β ρ k) / 2 ≤
         C*(Real.sqrt ((k:ℝ)/N)+(N:ℝ)^(-α))
 
-/-- Theorem theo:main, uniform over all qualifying densities. -/
-theorem attraction (g : Geometry) (hg : ValidGeometry g) (β Cρ T : ℝ)
-    (hβ : 0 < β) (hCρ : 0 < Cρ) (hT : 0 < T) :
-    ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∃ N₀ : ℕ,
-      ∀ ρ, Equilibrium g .attract β Cρ ρ →
-        ∀ N ≥ N₀, 2 ≤ N → AttractionConclusion g β T C α ρ N := by
-  sorry
-
-/-- Repulsive entropy and marginal conclusion, with global existence only
-    for distinct initial positions. -/
-theorem repulsive_entropy (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ)
-    (hβ : 0 < β) (hCρ : 0 < Cρ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ ρ, Equilibrium g .repel β Cρ ρ →
-      ∀ N : ℕ, 2 ≤ N →
-      (∀ Z : Config g N, distinct g (fun i => lift g (Z i)) → lifetime g .repel Z = ⊤) ∧
-      (∀ t ≥ 0, klDiv (F g .repel β ρ N t) (Q g β ρ N) ≤ ENNReal.ofReal C) ∧
-      ∀ k : ℕ, 1 ≤ k → ∀ hk : k ≤ N, ∀ t ≥ 0,
-        tvDist (marginal g hk (F g .repel β ρ N t)) (Q g β ρ k) / 2 ≤
-          C * Real.sqrt ((k:ℝ)/N) := by
-  sorry
-
 noncomputable def pathError (g : Geometry) (s : Sign) (ρ : Position g → ℝ)
     {N : ℕ} (T : ℝ) (Z : Config g N) : ℝ :=
   q N * ∑ i,
@@ -149,23 +128,5 @@ def taggedBad (g : Geometry) (s : Sign) {N : ℕ} (i : Fin N) (T b : ℝ)
     (Z : Config g N) : Prop :=
   ¬ survives g s T Z ∨ ∃ t ∈ Icc 0 T, ∃ j : Fin N, i ≠ j ∧
     distance g (liveFlow g s t Z i).1.val (liveFlow g s t Z j).1.val ≤ b
-
-/-- Theorem theo:paths; finite-N exceptions retained exactly as in orders.
-All failure events include death before or at T. Periodic metric, not lift distance. -/
-theorem paths (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ T : ℝ)
-    (hβ : 0 < β) (hCρ : 0 < Cρ) (hT : 0 < T) :
-    ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∃ N₀ : ℕ, ∀ ρ,
-      Equilibrium g s β Cρ ρ →
-      (∀ N ≥ N₀, 2 ≤ N →
-        initialLaw g β ρ N {Z | pathBad g s ρ T C Z} ≤
-          ENNReal.ofReal (C*(N:ℝ)^(-α))) ∧
-      ∀ N : ℕ, 2 ≤ N →
-        (∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-          initialLaw g β ρ N {Z | closeBad g s T (δ/N) Z} ≤
-            ENNReal.ofReal (C*(δ+(N:ℝ)⁻¹)^α)) ∧
-        (∀ (i : Fin N) (b : ℝ), 0 < b →
-          initialLaw g β ρ N {Z | taggedBad g s i T b Z} ≤
-            ENNReal.ofReal (C*((N:ℝ)*b^2+(N:ℝ)^(-α)))) := by
-  sorry
 
 end ThermalChaos

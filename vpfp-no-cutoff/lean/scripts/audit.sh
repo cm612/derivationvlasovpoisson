@@ -3,6 +3,8 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 LAKE=${LAKE:-lake}
+# The compiled files must belong to the present sources.
+"$LAKE" build --no-build VPFPChaos > /dev/null || { echo "run \`lake build VPFPChaos\` first" >&2; exit 1; }
 if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*(axiom|opaque|unsafe|extern|partial def)\b|implemented_by' VPFPChaos VPFPChaos.lean | grep -vE '^[^:]*:[0-9]+:\s*(--|/-)'; then
   echo "forbidden word in the library" >&2; exit 1
 fi

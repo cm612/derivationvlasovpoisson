@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Final.Headlines
 public import ThermalChaos.Paths.Encounters
 public import ThermalChaos.Paths.Defs
 public import ThermalChaos.Paths.Empirical.Assembly

@@ -3,6 +3,8 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 LAKE=${LAKE:-lake}
+# The compiled files must belong to the present sources.
+"$LAKE" build --no-build RepulsiveChaos > /dev/null || { echo "run \`lake build RepulsiveChaos\` first" >&2; exit 1; }
 # Comments may name a forbidden word in backquotes; the axioms are checked below in any case.
 if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*(axiom|opaque|unsafe|extern|partial def)\b|implemented_by' RepulsiveChaos RepulsiveChaos.lean | grep -vE '^[^:]*:[0-9]+:\s*(--|/-)|`sorry`'; then
   echo "forbidden word in the library" >&2; exit 1

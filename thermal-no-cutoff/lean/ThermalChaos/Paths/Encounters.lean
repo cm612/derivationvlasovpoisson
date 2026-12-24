@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Paths.Tagged.TransferAssembly
 public import ThermalChaos.Paths.Tagged.Probability
 public import ThermalChaos.Paths.Encounters.Moments
 public import ThermalChaos.Paths.Encounters.MinDistance
@@ -66,8 +67,8 @@ theorem tagged_transfer (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ
         ∀ t ∈ Icc 0 T, ∀ b : ℝ, 0 < b → b ≤ (N:ℝ)^(-(1/2 : ℝ)) →
           ∫⁻ Z in commonLevel g s a ρ A T N (Mstar κ N),
               ENNReal.ofReal (encounterSpeed g b (liveFlow g s t Z)) ∂initialLaw g β ρ N ≤
-            ENNReal.ofReal (C * ((N:ℝ) * b^2 + (N:ℝ)^(-(1/6 : ℝ)))) := by
-  sorry
+            ENNReal.ofReal (C * ((N:ℝ) * b^2 + (N:ℝ)^(-(1/6 : ℝ)))) :=
+  PathsProofs.tagged_transfer_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT
 
 /-- T7c, `eq:tag` (TeX L856-886, third clause of `theo:paths`): for the tagged particle `i`
 and every `b > 0`, `P(min_{j≠i, t ≤ T} r_ij(t) ≤ b, or failure before `T`) ≤ C_T (N b² + N^{-α})`, all
