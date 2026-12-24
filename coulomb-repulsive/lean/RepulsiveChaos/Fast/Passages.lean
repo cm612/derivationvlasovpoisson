@@ -7,6 +7,7 @@ public import RepulsiveChaos.Fast.Impact.TripleTensor
 public import RepulsiveChaos.Fast.Count.Ranks
 public import RepulsiveChaos.Fast.Count.Exterior
 public import RepulsiveChaos.Fast.Impact.ImpactHalf
+public import RepulsiveChaos.Fast.Passage.Half
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -127,6 +128,10 @@ theorem fast_passage_bound (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < De
       ENNReal.ofReal (C*(logScale p.N)^A*
         ((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)+
           p.lam*(stressJReal p a s)^2)) := by
-  sorry
+  obtain ⟨c,C,A,hc,hc1,hC,hA,N₀,h⟩ := fast_passage_bound_half D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨c,C,A,hc,hc1,hC,hA,N₀,?_⟩
+  intro n d p a hp hN ha hT
+  have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)
+  exact h p a hp hN ha (hT.trans (Real.rpow_le_rpow_of_exponent_le hn (by norm_num)))
 
 end RepulsiveChaos
