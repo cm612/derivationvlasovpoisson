@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Soft.Setup
 public import RieszChaos.ProofsB.SoftPositivity
+public import RieszChaos.ProofsB.SoftBetaContinuity
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -187,15 +188,14 @@ theorem landauCoefficient_pos {T0 : ℝ} {f : ℝ → Phase → ℝ}
     0 < landauCoefficient f s := by
   sorry
 
-/-- **OPEN analytic node (continuity of `β`, TeX 3008 and 3354–3400
-interfaces).**  Under the smoothness and uniform rapid decay of TeX
-2986–2991, `s ↦ I_s` is continuous and dominated convergence gives the
-continuity of `t ↦ β(t) = π ∫_0^t I_s ds` on `[0,T0]`.  Needed to identify
-the sample-continuous Gaussian paths of `SoftGaussianLimit`; not proved
-here. -/
+/-- **Continuity of `β` (TeX 3008 and 3354–3400 interfaces).**
+Under the smoothness and uniform rapid decay of TeX 2986–2991, `s ↦ I_s`
+is continuous and dominated convergence gives continuity of
+`t ↦ β(t) = π ∫_0^t I_s ds` on `[0,T0]`.  This identifies the
+sample-continuous Gaussian paths of `SoftGaussianLimit`. -/
 theorem continuousOn_softBeta {T0 : ℝ} {f : ℝ → Phase → ℝ}
     (hf : SoftProfileCoulomb T0 f) :
-    ContinuousOn (softBeta f) (softTimeInterval T0) := by
-  sorry
+    ContinuousOn (softBeta f) (softTimeInterval T0) :=
+  ProofsB.continuousOn_softBeta_closed hf
 
 end RieszChaos
