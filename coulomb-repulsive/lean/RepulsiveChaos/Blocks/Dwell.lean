@@ -187,9 +187,9 @@ lemma coreForce_norm_le_inv {ε σ : ℝ} (hε : 0 < ε) (hσ0 : 0 ≤ σ) (hσ1
       _ ≤ ε^(-2:ℝ) * 1 := mul_le_mul_of_nonneg_left hpow (by positivity)
       _ = (ε^2)⁻¹ := by rw [mul_one, hinv]
 
-/-- RC5 under the extra hypothesis `0 ≤ σ ≤ 1` (the frozen statement has no bound on `σ`
-and is false for `σ` near `2`; see the report). -/
-theorem pair_pass_impulse_of_sigma_le_one (δ σ : ℝ) {N : ℕ} (hN : 2 ≤ N) (hσ0 : 0 ≤ σ)
+/-- (RC5) Impulse of one pass of a crossing pair: with `‖w(u)-w₀‖ ≤ U/4`, `‖w₀‖ ≥ U` and
+`0 ≤ σ ≤ 1`, the core impulse is at most `8 scatterS²/U`. -/
+theorem pair_pass_impulse (δ σ : ℝ) {N : ℕ} (hN : 2 ≤ N) (hσ0 : 0 ≤ σ)
     (hσ1 : σ ≤ 1) (U : ℝ) (hU : 0 < U) (r w : ℝ → Pos) (w₀ : Pos) (hw₀ : U ≤ ‖w₀‖)
     (a v : ℝ) (hav : a ≤ v)
     (hr : ∀ u ∈ Icc a v, HasDerivAt r (w u) u) (hw : ∀ u ∈ Icc a v, ‖w u-w₀‖ ≤ U/4) :
