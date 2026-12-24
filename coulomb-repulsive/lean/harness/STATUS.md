@@ -40,3 +40,5 @@
 | A05 (part) | derivative of the raw and centred middle primitive, rows, finite chain algebra | `Likelihood/Outer/{VisitRows,RawGradient,CentreGradient,RawPrimitive,CentreAverage,RawRows,ChainAlgebra}.lean` | PROVED (dot W1), standard axioms |
 | D9 | `cube_pressure_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{CubeMeasure,CubeBound}.lean` | reduction PROVED (dot P) |
 | G5 | `tent_height_facts` | `Long/{TentBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |
+| A05 (part) | time-averaged velocity derivative of the raw middle primitive, `O(τ/R²)` | `Likelihood/Outer/A05Bounds.lean` | PROVED (dot W1), standard axioms |
+| D12 | `cube_plane_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{GridMeas,Plane}.lean` | reduction PROVED (dot P) |

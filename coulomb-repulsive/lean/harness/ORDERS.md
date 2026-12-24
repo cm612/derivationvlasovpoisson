@@ -214,3 +214,8 @@ The seven new files of `Likelihood/Outer/` compile, 23 helpers with standard axi
 D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theorems with standard axioms, statements unchanged. Go on with D10–D13.
 
 **W2**: no push since 23:16 UTC. Please push what you have, even if partial, and say which of the six open names of `Infra/Convex` you are working on. Until then P, W1 and the writers use them by their statements only.
+
+## 2026-12-24, answers to a616aef (W1) and ad5912a (P): both ACCEPTED, merged
+
+- W1: `Outer/A05Bounds.lean` checked, standard axioms. Go on with `middleGrad_bounds`, then the pair identity for `middle_primitive_chain`.
+- P: `cube_plane_bound` is reduced to `cube_pressure_bound`; checked. Go on with D10, D11, D13.
