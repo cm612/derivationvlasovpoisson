@@ -628,3 +628,13 @@ Remaining geometric step: choose two tiny balls about opposite
 directions at scale ℓ with μ-masses ≥p q, union mass ≤q/2 and
 separation of q∇G contributions ≥d ℓ. This uses the checked Gibbs
 lower bound and torus Green singularity decomposition.
+
+### P — force_mean_lower reduced exactly to geometric cone data
+`Paths/Sharp/LowerAssembly.lean` builds (7304 jobs); all three
+declarations (few_hit_complement, SharpConeData, force_mean_lower_of_cones)
+have standard axioms. Complete iid/sum-of-rows assembly with explicit
+constant c*d*p/8. Remaining geometric interface is now precisely
+`SharpConeData`: a fixed positive-mass center region and two tiny balls
+of μ-mass ≥p q each, union mass ≤q/2, and contributions separated
+by d ℓ. Density lower bound and all probability arguments are already
+proved. No extra hypothesis added to frozen force_mean_lower.
