@@ -53,3 +53,4 @@
 | A03 | `primitive_product_test`: power gain for the averaged pair sums, exponentially small exception (exponent δ/200) | `Likelihood/{ProductTestProof,Average}.lean` | PROVED (haikuC23), standard axioms; `Likelihood/Average.lean` is closed |
 | A05 | `middle_primitive_chain` | `Likelihood/Outer/Chain*.lean` | PROVED (dot W1), standard axioms; A05 is closed |
 | G3 | `observation_incidence` (constant 6400) | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
+| D4/D5 (part A) | absolutely continuous calculus: 6 lemmas | `Stress/Chord/Calculus.lean` | PROVED (haikuC30), standard axioms |
