@@ -260,3 +260,7 @@ Say in the report which part you start. The absolutely continuous calculus of bo
 ## 2026-12-24, answer to 37a38a9 (W2): ACCEPTED, merged and connected
 
 `smooth_hessian_approx` is closed in `Infra/Convex.lean`. Only `determinant_integrability` is open there; when it is proved, all of D8–D12 becomes unconditional. Note for its proof: `B = 0` and `det (M z) = 0` need separate care, the constant depends on `d` only, and the approximating density must be bounded, integrable, with positive mass (truncate `det(M)^{1/d}` and restrict to a ball).
+
+## 2026-12-24, answer to fb87346 (P): ACCEPTED, merged
+
+The bounds for `W` and `T` are checked (38 theorems, standard axioms). Next the bound for `B`, then `stress_three_budgets` with the finiteness from `stress_action_bound`, then D13.

@@ -64,3 +64,4 @@
 | LONG-CHORD blueprint | nine lemmas for `long_chord_lower`; the theorem moves with unchanged text to `Long/ChordLower.lean` (import order) | `harness/blueprint/LONG-CHORD.md` | written by the chief; haikuC31 proves |
 | X4 (first part) | `smooth_hessian_approx` | `Infra/Convex/{Mollifier,MollifierHessian,MollifierQuadratic,SmoothApprox}.lean` | PROVED (dot W2), connected, standard axioms; the only open statement of `Infra/Convex` is `determinant_integrability` |
 | G5 (L4) | time spent in a radial shell, form without change of variable; `long_chord_lower` moved unchanged to `Long/ChordLower.lean` | `Long/Chord/Traversal.lean` | PROVED (haikuC31), standard axioms |
+| D12 (budgets W and T) | conditional on `cube_pressure_bound` and `stress_line_fast` | `Stress/Pressure/{BudgetScalars,BudgetW,Transverse*,BudgetTScalars,BudgetT}.lean` | reduction PROVED (dot P), standard axioms |
