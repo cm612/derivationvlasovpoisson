@@ -131,3 +131,5 @@
 | RESTART-PROOFS RS, VT3, VT8a | `clip_norm_le`, `double_time_integral`, `colour_average_identity`, `signed_colour_average` | `Restart/Pure/{Clip,Calculus,Colour}.lean` | PROVED (haikuC35), standard axioms |
 | M5, P6.4 | `trim_frame_budget`, `omega_exterior_budget`, cube averaging for P6.10 | `Fast/Metric/{FrameTail,TrimAffine,TrimBudget}.lean`, `Fast/Impact/{ExteriorBudget,ShellGrid,ShellGridTime,ShellWeights}.lean` | PROVED (dot P), standard axioms |
 | STRESS-REST B9b, STRESS-CHORD F10 (parts) | direction variation; parametric chord integral along an AC path | `Stress/Rest/DirectionVariation.lean`, `Stress/Chord/CorrectionDeriv.lean` | partial (dot W1), standard axioms |
+| STRESS-CHORD F4-F7 | `pair_decomp`, `E1_E3_bound`, `E2_E4_bound`, `pair_pressure_le` | `Stress/Chord/CorrectionPointwise.lean` | PROVED (haikuC30), standard axioms |
+| P6.10 | shell sums, all dyadic shells | `Fast/Impact/Shell{Specialize,Force,Meas,Integral,Dyadic,Series,Budget,Uniform}.lean` | PROVED (dot P), standard axioms |

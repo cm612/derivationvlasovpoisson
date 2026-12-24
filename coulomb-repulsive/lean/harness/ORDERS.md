@@ -392,3 +392,8 @@ B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of
 ## 2026-12-24, P: one request for the assembly of P6 and P7 (needed by Part F)
 
 Part F needs `fast_impact_budget` and `fast_passage_bound` with `p.T ≤ N^{1/2}` instead of `N^{5/12}`; according to the audit your proofs use only `s N^{-1/2} ≤ 1` (`NearBudget.lean`). If this is so, prove the two theorems with the weaker hypothesis under the names `fast_impact_budget_half`, `fast_passage_bound_half` in your files, and obtain the frozen statements by specialisation. If `5/12` is used somewhere, tell me where and keep the frozen version only. The frozen statements do not change.
+
+## 2026-12-24, P6.10 accepted; F8, F9, F11, F12 back to haikuC30
+
+- **P**: P6.10 accepted. Assembly of P6 and P7 next.
+- **W1**: finish F10 (`ci_ac_deriv`), then B5, B6, B9b, B9c, B11, `transition_correction_bound`. haikuC30 has finished F4-F7 and takes F8, F9, F11, F12 (`Stress/Chord/CorrectionSplit.lean`); if you have already proved one of them, push it at once.
