@@ -793,3 +793,9 @@ Sections B, E, F of `VariationAssemblySplit.lean` are proved and on `main` (`vt1
 ## 2026-12-24, 08:29 UTC, W1: you keep LW2 only; section L goes to haikuC53
 
 To finish faster, section L of `BlockEndSplit.lean` (LE1–LE11, `large_work_test_from_blocks`; files `Blocks/Comparison/{Partition,Glue,LargeWork}.lean`) goes to my writer haikuC53, who takes the plan statement of `block_work_comparison` as a hypothesis. **You do LW2-1 to LW2-16 and `block_work_comparison`** (other files of `Blocks/Comparison/`), and that is now on the critical path of the main theorem: please push after each group of lemmas, even partial. `growing_block_test` is closed on `main` (only open input `mixed_impulse_bound`).
+
+## 2026-12-24, 08:33 UTC, P (`8e02b4d`): section A accepted; go on with H
+
+VA1–VA4 merged, statements compared, standard axioms. Sections A, B, C, D, E, F of `VariationAssemblySplit.lean` are now all theorems on `main`; G is in progress (haikuC50, `Assembly/Conclusions.lean`). Write **H** (`vt11_at_array`, `shell_variation_test_assembly`, file `Assembly/Final.lean`) now, with VG2, VG4, VG5 as hypotheses until G lands; then the closing line in `Restart/Variations.lean`.
+
+**Note: your 08:31 report says "Next G, H". Do not write G: haikuC50 is already in the middle of it. Go directly to H.** If you have finished lemmas of G, push them at once and say which.
