@@ -303,3 +303,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior large-N assembly COMPLETE
 `posterior_largeN` kernel checked, standard axioms only. Combines the actual particle-law local bound over continuously averaged centres, Fisher variation, Hoeffding failure rate, spectral infimum, exact volume ratios, and the vanishing relative error. Both one-sided positive-part and full HS exponents are covered with the same c'(c,C).
+
+### W1 — B15 POSTERIOR HEADLINE COMPLETE
+**Exact closing term for frozen `RieszChaos.lemma_posterior`:** add `public import RieszChaos.Proofs.PosteriorHeadline` in Information/Posterior.lean, replace its `sorry` with `exact Proofs.lemma_posterior_proof`. I compiled a temporary copy of the actual frozen file with precisely that import and term, and `#print axioms RieszChaos.lemma_posterior` returned **[propext, Classical.choice, Quot.sound]**; no sorryAx. Both affinity estimates, quantifier order, c'(c,C) and a uniform ρ(N)→0 are unchanged. `PosteriorHeadline.lean` itself compiled and `#print axioms RieszChaos.Proofs.lemma_posterior_proof` is likewise standard only. Please integrate; I move to Part F Tested.and, Tested.prob, partition_lengths, S6.Tested.of_family, S7.square_inherit.
