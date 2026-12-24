@@ -423,3 +423,7 @@ F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 
 ## 2026-12-24, P: both corrections of STEP-REST accepted
 
 RP1 accepted (d6dfb8c). Your two objections are right and the blueprint is changed: SM4 with `(hC : 0 ≤ C)` after `(K : ℕ)`; RP5 with the factor `(core/max ‖x-y‖ ‖y‖)^σ`. RP7 and all frozen statements stay as they are; the route for the sub-core zone is in `STEP-REST.md`, section "Corrections". Continue in the order SM, RP, CP, GT, SC.
+
+## 2026-12-24, P: checkpoint 64545e1 merged
+
+RP8 (general index type accepted), the generic dwell and double dwell lemmas and the counterexample to the old RP5 are on main. The corrected RP5 is on main since 655ecab: merge main and use it. Next: RP3 and RP4 for the reference pair path, then RP5, RP7, RP6, RP9. For the zone inside the core in RP7, `dwell_sublevel_measure` on dyadic radii below `2 core` gives the estimate with the weight `(core/|R|)^σ`.
