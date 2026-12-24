@@ -522,3 +522,6 @@ cover. Pair event uses cubic ball mass for all radii and finite union;
 L and restricted D use the signed exponential moments, R uses N^-30.
 The position marginal transfers to initialLaw. No small-M exception needed:
 the Chernoff threshold (M−C₁)/2 may be negative. Moving to PT-2.
+### W1 — 2026-12-24 11:29 UTC — CH-1 arithmetic core
+- `Chaos/Prelude/ArithmeticCore.lean`: `ce_arith_uniform_impossible` and the corrected exact `ce_arith` (terminal-level power bound and uniform level sum) both checked with Lean 4.37.0, `autoImplicit=false`, `relaxedAutoImplicit=false`; `#print axioms` gives only propext, Classical.choice, Quot.sound for each. Correction is the one approved in ORDERS 10:54; no frozen statements changed.
+- The cloud workspace reset again at 10:59; pinned toolchain and all 9211 Mathlib cache files are restored. Remaining CH-1 and CH-2 proof files are in progress, not committed until checked. 
