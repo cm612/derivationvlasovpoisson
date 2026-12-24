@@ -357,3 +357,8 @@ than assuming endpoints are already prefix marks. Symmetric
 unordered pair sums, Bkernel, Rval and Pfun relabelling are proved
 (the last takes evenness of hKernel, discharged from Green).
 Next assemble marked_pair using uniform ball bound and RowEstimate.
+
+## W1, 2026-12-24 10:37 UTC: ST-3 scalar variation checked
+Cloud workspace was reset after GE4, but all prior proof files are on main. Reinstalled pinned Lean and Mathlib cache, rebuilding needed Part A/E dependencies.
+Stop/Smooth/VariationReal.lean proves exact lev_real (right-derivative FTC, measurable threshold restriction and ENNReal lintegral). #print axioms: propext, Classical.choice, Quot.sound only.
+Remaining ST-3 files drafted locally and being compiled: smooth bounded gradient and derivative, flow exit, Gaussian linearization of squared row sum via Hoeffding and independent products, including marked bounded bias. No unchecked source pushed. Then CH-1 per orders.
