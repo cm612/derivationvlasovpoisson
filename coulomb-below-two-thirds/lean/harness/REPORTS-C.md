@@ -124,3 +124,11 @@ Four frozen nodes closed cumulatively. No new node in this batch. Added Section9
 * C1 obtained the launch box by summing along a simple path of length bounded by the group size. Next is the secondary witness estimate.
 * C2 separated the mixed contributions at each time. Pre-entry displaced partners are counted in the opposite order in displacedImpulse. The uniform power saving before logs in the crossing bound is 9/1000, attained for the time term at β = 739/1000. The budget takes c = min (r.c/2) (1/250). Integration and block assembly remain.
 * C3 next needs slab capacities. C4 is combining the probe meshes with fixed-time volume bounds. C5 and C6 await predictor dependencies. The full build continues.
+
+## 2026-12-24 21:48 UTC — mixed_pairs closed
+
+Five of 75 closed. S9.mixed_pairs in Section9/OmittedNodes.lean closes with `ChaosF.Proofs.omi_mixed_pairs T pad Cf cf r hr`. Added Section9/Proofs/OmiMixedInt.lean, OmiMixedSplit.lean, OmiCrossCost.lean, OmiMixed.lean and LngCFlatten.lean, and Section7/Proofs/ArrProbeUnion.lean. Independent auditors verified the frozen statement, the whole OmittedNodes build, declarations and axiom sets. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Three open slots remain in OmittedNodes.
+
+The integral split stops each crossing at the minimum of the block duration and the individual entry time. The displaced contribution uses RegularBounds.displaced, and Run.Valid supplies group closure via the physical block. The result takes c = min (r.c/2) (1/250).
+
+* C1 next needs secondary witness probabilities. C2 is proving the velocity integral representation for long_regular. C3 obtained a single indexed family preserving weight and hit bounds, and still needs the per-slab capacities. C4 obtained the grid union factor (202 C (z/R)²)^k including k = 0, and needs the fixed-time volume estimate. C5 and C6 await predictor imports. The full build continues.
