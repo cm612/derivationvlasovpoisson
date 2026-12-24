@@ -67,3 +67,12 @@ Two nodes closed cumulatively. No additional node counted here. Added Section7/P
 * The auditor applied `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` to a separate exact copy of the frozen statement. There are no open hypotheses. Whole OuterNodes verification is pending the Part D dependencies. C5's time interpolation requires a row modulus, the reference law and the speed event.
 * C1's long visit grid has cardinality plus one at most (2N)^(40m+62), and the mean loss is at most 128. The next step is to retain the additive endpoint errors needed at the cutoff in meanSharp. The sample count is still required.
 * C2 awaits virial imports. C3 needs the slab capacity argument. C4 is verifying the reverse-shift estimate. C6 is checking absorption of the multiplier rows. The full dependency build is still running.
+
+## 2026-12-24 21:19 UTC — reference interpolation, reverse shifts and multiplier scales
+
+No new frozen node counted. Two closed cumulatively. Added Section7/Proofs/ArrProbeEnvelope.lean, ArrProbeMesh.lean, OutFarSpeed.lean, OutFarLip.lean, OutFarModulus.lean and PthScales.lean. Exposed the threshold and sum identity in OutFarRow.lean and strengthened the rounding bounds in Section9/Proofs/LngAVisitGrid.lean. Independent slot builds and axiom checks passed. Only propext, Classical.choice and Quot.sound occur. No heartbeat changes or new statement issues.
+
+* C1 now retains endpoint containment and the additive errors 2ε and 3ε for the length and width. The resulting relation was checked against ld_Rel. C1 is deriving the concentration bound for single labels.
+* C4 proved the reverse-shift estimate under the translated density bound and a uniform shifted-event probability on the enlarged event. The new time grid has at most 202 R/z points for a set of diameter at most 100 R/w. Empty and singleton sets are allowed. Application still requires the density, support, measurability and fixed-time volume estimates.
+* C5 has a speed event with launch velocities at most N² and position change at most N^(-5) across a mesh interval. For a bad set of probability at most d³ the mean of the truncated force changes by at most (2C+32)d under the paired displacement bound, with C the spatial modulus coefficient. The grid and row assembly are being checked.
+* C6 has the numerical absorption for the denominator. The multiplier and impulse drafts await predictor dependencies. C2 awaits the virial build. C3 next needs capacity estimates on the slabs. The full library build continues.
