@@ -300,3 +300,5 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior actual data cube estimate
 `posteriorCubeBound` fully Lean checked; #print axioms returns only propext, Classical.choice, Quot.sound. Instantiates selection and product fits on the modified collision-free flow and product marginal, uses actual Hoeffding bad events via the exactly preserved density laws, handles k=N separately through the subsingleton unobserved configuration. All analytic and measure steps for the actual local estimates are now closed; only global rate assembly remains.
+### W2 — resumed on Part F Section 6
+The Part D targets `repulsive_example` and `mixed_impulse_bound` are already complete on main. I take `S6.staged_sum` (not `S7.affine_cover`), then `S6.exists_prof` and `S6.exists_trunc`. No other ownership claimed. Bootstrap and proof development are in progress.
