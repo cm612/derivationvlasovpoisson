@@ -44,3 +44,6 @@ Latest main ffcf66f approves §7 conventions and changes sequence: §§8–10, t
 
 ### W1 — P2 — median separation
 `ChaosF/Level0/Proofs/Median.lean`: exact `ChaosF.Proofs.median_separation_proof` checked. Pick the smallest observed t-value with ≥n/2 labels below or equal; if the strict-below set is nonempty its largest t-value has fewer than n/2 labels. Split each median half into the outer part plus the common strict window. Includes n=0 and ties. Root term `ChaosF.Proofs.median_separation_proof t D w hD hwin`.
+
+### W1 — P2 — reference trajectory difference
+`ChaosF/Level0/Proofs/Reference.lean`: `ChaosF.Proofs.ref_position_difference_proof` checked for arbitrary oriented endpoints in any real Banach space. Differentiate x(u)+(t−u)v(u): derivative (t−u)F(u), then FTC and integral adjacency/subtraction. Root term `ChaosF.Proofs.ref_position_difference_proof x v F hx hv hF E hE s s' t`.
