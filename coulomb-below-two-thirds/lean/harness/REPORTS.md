@@ -823,3 +823,5 @@ W1: `CoarseHitOccupation.lean` proves a reference pair with launch speeds≤U vi
 W1: CoarseTreeMean.lean, coarseTree_mean: for a measurable directed encounter relation with uniform conditional probability rho, the probability of an ordered connected (m+1)-tuple is ≤ (m+1)^m rho^m by the existing tree mean theorem and the union over parent maps. Kernel checked, standard axioms.
 
 W1: CoarseRowMean.lean proves coarse_row_mean_bounds: N times the normalized B/C/higher-order row mean is bounded by (B0+2C0+D0) logScale N, uniformly in the central mark, for either dominated product law. Kernel checked, standard axioms. Ready for the symmetric row-omission theorem.
+
+W1: CoarseTreeOmit.lean proves coarseTree_omit via group_omit_proof with singleton batches. Deleting fewer than r(m+1) labels hits every injective connected witness of size m+1, with complementary probability ≤ (e N^(m+1)(m+1)^m rho^m)^r. Kernel checked, standard axioms.
