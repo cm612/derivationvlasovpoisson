@@ -2,6 +2,7 @@ module
 public import ThermalChaos.Paths.Compare
 public import ThermalChaos.Paths.Sharp.DoubleIntegral
 public import ThermalChaos.Paths.Sharp.Probability
+public import ThermalChaos.Paths.Sharp.ConeAssembly
 
 /-! Gate E2b, block T.  T5: sharpness of the order `N^{-1/3}` (TeX L827-847, `rem:sharp`). -/
 
@@ -25,7 +26,7 @@ theorem force_mean_lower (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C�
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
         ENNReal.ofReal (c * (N:ℝ)^(-(1/3 : ℝ))) ≤
           ∫⁻ X, ENNReal.ofReal (Yforce g ρ (q N) X) ∂(Measure.pi fun _ : Fin N => mu g ρ) := by
-  sorry
+  exact PathsProofs.force_mean_lower_proof g hg s β Cρ hβ hCρ
 
 /-- T5b (TeX L843-846): deterministic double integration:
 `∫_0^T Y_0(X(t)) dt ≤ (1 + T² Lip/2) q Σ_i ∫_0^T |V̇_i - E(X̄_i)| dt`, for a trajectory alive on `[0,T]`,
