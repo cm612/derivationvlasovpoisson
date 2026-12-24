@@ -332,3 +332,6 @@ Exact closing term `ChaosF.Proofs.square_inherit_proof`, import `ChaosF.Section7
 
 ### W1 — F S4.block_count_scales COMPLETE
 `ChaosF.Proofs.block_count_scales_proof` standard axioms only. Import `ChaosF.Section4.Proofs.BlockCountScales`, close via `exact Proofs.block_count_scales_proof` (the definitionally equal scw/rc' expressions are inlined so the proof file does not import the statement). Choice c=10η, N₀=1; h_c' exponent -260940η, scw -108590η, rc' -369530η, hence N h_c' rc'^2 = 1 exactly. The other exponents have positive margins. S7.SmallUpTo.add and err_le_dvv still underway.
+
+### W2 — Section 7 visit estimates closed (b199f49)
+Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen statements unchanged; the proof modules build, and Lean checks the exact closing declarations with only propext, Classical.choice, Quot.sound. In the short exterior component, the second visit is moved to the common boundary and only one occupation denominator is used. No continuation of the characteristic beyond the physical window is needed. The long component uses a double occupation and a positive-quadrant inverse-cube majorant; the overlap uses the full-line time-difference integral. Continuing with the conditional `S6.matching_sum` assembly, then `S7.marker_matching` and `S7.signed_sum` as directed.
