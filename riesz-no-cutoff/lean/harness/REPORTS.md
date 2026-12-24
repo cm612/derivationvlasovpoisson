@@ -450,3 +450,12 @@ GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
 - done — `SoftBounds` carries decay, field and score bounds/Lipschitz constants. Bounded profile structures extend the legacy ones, and `exists_softBounds_of_profiles` constructs shared constants from every legacy profile pair, so no generality was added or lost. `SoftBounds.zero` and legacy-forgetting lemmas are proved.
 - Checks — full `lake build RieszChaos`: 18633 jobs. Audit: 150 declarations, exactly the 11 pre-existing intended `sorryAx` nodes and no new one; the chief's regularised-flow proof remains standard. Direct open total: 69.
 - OPEN — B19 corrections 1 (truncated/discarded error), 2 (initial positivity and transport), and 4 (`exactCoulomb_leading_limits`) are still being integrated before the freeze review.
+
+
+## 2026-12-24 — Phase 3(a): pathloss mass and backward interface
+
+- Branch/commit: `team-b/main` `e8b2618ca1787c3b7efea6c37f161b34a6902c64`; added five `ProofsB` modules for finite-order mass conservation, kernel bridges, Dyson packaging and zero-order row bounds. `Loss/PathLoss.lean` is unchanged for the chief.
+- Exact term for `pathLoss_integral_one`: `exact ProofsB.pathLoss_integral_one_proof hbase ht`. The proof uses only `rapid_decay_two` at orders 0,1, the classical equation and the bounded-Lipschitz field.
+- done — Packaged `pr_terminalSolution` and its norm/terminal lemmas, the physical-coordinate transposed-kernel identity, the `A=0` backward case, and a uniform zero-order bound for the transposed-kernel action.
+- Checks — exact closing term and all 39 audited interface declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18653 jobs. No `sorryAx` in these new declarations.
+- OPEN — `exists_backwardTest_terminal` still needs the C¹ Banach space, derivative operator bound, norm continuity, terminal lift and joint C¹ regularity; the zero-order bound alone is not a closure.
