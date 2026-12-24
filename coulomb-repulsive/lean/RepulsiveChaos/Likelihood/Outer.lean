@@ -3,6 +3,8 @@ public import RepulsiveChaos.Likelihood.Outer.PairTest
 public import RepulsiveChaos.Likelihood.Outer.NearAlgebra
 public import RepulsiveChaos.Likelihood.Outer.NearForce
 public import RepulsiveChaos.Likelihood.Outer.NearScales
+public import RepulsiveChaos.Likelihood.Outer.NearConfidence
+public import RepulsiveChaos.Likelihood.Outer.NearNumerical
 
 @[expose] public section
 namespace RepulsiveChaos

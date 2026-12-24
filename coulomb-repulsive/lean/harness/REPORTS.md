@@ -824,3 +824,16 @@ A06 public statement is still OPEN: combine these good sets, their
 confidence allocation and the fixed logarithmic factors with A05's
 concrete g bounds; no strengthened hypotheses or changed statements.
 A07 and A08 follow.
+
+### A06 confidence and final scalar arithmetic
+
+`Outer/NearConfidence.lean`: `outer_log_absorb_constant` absorbs fixed
+constants/logarithms with half of any prescribed power, and
+`outer_near_confidence` gives the exact budget for eight N-weighted
+Bernstein events and two disjoint tuple tests, at s=(a+3)p and n=ceil s.
+`Outer/NearNumerical.lean`: `outer_a06_numerical` combines the
+signed and absolute g-row Bernstein thresholds, force and near-pair
+thresholds, obtaining the strict N^(-δ/4) power before absorbing the log.
+All three have the three standard axioms only. It remains to instantiate
+the five good sets at each reference time and apply the deterministic
+algebra, then A06 will be closed.
