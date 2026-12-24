@@ -23,6 +23,7 @@ public import RieszChaos.Loss.Tubes
 public import RieszChaos.Loss.PathLoss
 public import RieszChaos.Loss.PathLossExtended
 public import RieszChaos.Information.Fixed
+public import RieszChaos.Information.Posterior
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
