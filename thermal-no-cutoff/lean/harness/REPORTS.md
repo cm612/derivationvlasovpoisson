@@ -658,3 +658,8 @@ bounded smooth periodic correction and q=ℓ³ give separation ℓ/16.
 All Sharp roots closed; paths_sharp transitive sorryAx remains solely
 from the other-team transfer_estimate via velocity_integration.
 Empirical roots likewise await headline paths. Moving to Part F P1.
+
+### P — PT-7 moving profile (2026-12-24)
+Implemented `ThermalChaos/Final/MovingHelpers.lean` and `Final/Moving.lean` without changing ClaimDefs. Inverse-translation preimage of the static good event preserves mass, symmetry and lifetime; conditioning commutes with this measurable equivalence, so the killed-flow pushforward and conditional entropy transform exactly. Close/tagged events are invariant even off survival; the path event uses equality on survival and death on its complement. One common C, α, N₀ works for both signs and every motion profile; the bounded factor (3/2)^α₀ handles enlargement in the close-event bound.
+
+Verification: `LEAN_NUM_THREADS=4 lake build ThermalChaos.Final.Moving` succeeded (7516 jobs). `lake env lean /tmp/MovingAxioms.lean`: motionConfigEquiv, conditioned_map_equiv, moving_conditional_law, moving_attraction_of, motion_closeBad_iff, motion_taggedBad_iff, moving_npow, moving_attraction_mono, moving_paths_of and moving_claim_of all have precisely [propext, Classical.choice, Quot.sound]. The final `moving_claim : MotionClaim` uses the three static assemblies (attraction_of_lemmas, repulsive_entropy_of_lemmas, paths_of_lemmas), with their existing open dependencies: [propext, sorryAx, Classical.choice, Quot.sound]. No new sorry, axiom or hypothesis; `moving_claim_of` is the unconditional implication from the three already frozen paper claims. Part F next.
