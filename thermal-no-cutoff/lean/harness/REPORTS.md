@@ -421,3 +421,16 @@ Replacing one coordinate affects its own row and one summand in
 every other row. Cutoff norm control via Aterm (symmetric distance)
 and the uniform reference potential gradient bound give
 C=4K+2B, including coincident positions without assumptions.
+
+### P — PT-1 radial and conditional moment checkpoint
+`Paths/Force/{Radial,Row}.lean` build (6972 jobs); all seven
+theorems print only standard axioms. `force_ball_mass`
+gives cubic bound for all radii (small-radius ball integral,
+probability bound for larger radius). `radial_tail_four_aux`
+proves the sharp ∫1_{r≥d}r⁻⁴≤16B/d using dyadic shells,
+no exponent/ε loss; `radial_tail_four` specializes it to μ.
+`row_condition` is exact one-label Fubini by the finite-product
+measurable equivalence and algebra of omitted index.
+`iid_scalar_second` uses Mathlib's variance of iid sums to
+give n E f²+n²(E f)². Next the Aforce moment and mean-force
+assemblies.
