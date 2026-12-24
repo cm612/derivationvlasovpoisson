@@ -480,3 +480,11 @@ GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
 - NEXT — `eq:U` in the chief's three-file order (`ProofsB/ShellHS.lean`, `ProofsB/HSVolterra.lean`, then the two covariance closing terms).
 
 GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
+
+
+## 2026-12-24 — Formal counterexample to the old affinity statement
+
+- Branch/commit: `team-b/main` `d19201c8ee45966835bc1dfbd8092d1b2f5978e9`; added `harness/blueprint/FixedAffinityCounterexample.lean` (outside the library).
+- done — `ProofsB.not_frozenStatement` formally refutes the exact original statement without `hq_meas`. The explicit package has `N=1`, pure reference, both probability instances, both density representations and positive pointwise product density, but affinity `0` and positive event probability: a positive nonmeasurable reference density ignores the particle-law region.
+- Resolution — the chief's approved `hq_meas` correction is proved by `RieszChaos.fixedEventProbability_le_exp_mul_affinity`; application helpers use finite/smooth datum measurability. The counterexample is retained as evidence, not as a production axiom or open node.
+- Checks — the 1101-line counterexample compiles independently; `not_frozenStatement` and the explicit package each have exactly `[propext, Classical.choice, Quot.sound]`, with no sorry or forbidden construct.
