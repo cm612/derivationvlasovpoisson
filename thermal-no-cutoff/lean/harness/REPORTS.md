@@ -442,3 +442,12 @@ declarations print only propext, Classical.choice, Quot.sound.
 sharp r⁻⁴ tail B/q, global r⁻² first moment B, and q(N−1)≤1,
 give uniform B+B². No distinctness requirement on arrays.
 This supplies the shared PT-2 ingredient immediately.
+
+### P — PT-1 near-force contribution
+`Paths/Force/{Near,NearAssembly}.lean` build (7010 jobs); all six
+new declarations standard axioms. Exact `fe_near` proved at
+ℓ=N^(-1/3), uniformly over all N≥2. The local inverse-square
+integral gives O(ℓ) (including ℓ>1/2, using global row bound);
+condition distinct labelled pairs and sum nonnegative terms
+with q²N²=1. This also provides the near-error ingredient for
+the far-field mean bias. Next far fluctuation and total mean.
