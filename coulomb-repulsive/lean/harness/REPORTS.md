@@ -779,3 +779,44 @@ Pinned `lake build RepulsiveChaos.Likelihood.Outer`: success, 6862 jobs.
 
 A05 has no remaining open input. A06–A08 remain open; next is A06:
 small-separation signed row and repeated-source bound.
+
+## 2026-12-24 — dot W1: A06 supporting estimates
+
+Checked (standard axioms only) reusable A06/A07 infrastructure:
+- `Outer/RowTests.lean`: uniform nonnegative and vector signed row
+  Bernstein good sets, conditional on the centre, union bound over
+  all rows. The signed variance uses the product of sup cap and
+  absolute row integral.
+- `Outer/PairTest.lean`: exact disjoint-tuple application to ordered
+  distinct pairs; each label's incident sum is the sum of its row and
+  column. Expected sum is bounded by N² times the row mean.
+- `Outer/NearForce.lean`: physical core bounded by the uncut Coulomb
+  norm; uniform absolute row, near row O(y), symmetric force-row
+  envelope with cap O(M), and far cap O(q/τ²). The close integral
+  uses an enclosing ball of radius 2y.
+- `Outer/NearAlgebra.lean`: take the signed g row before absolute
+  values, and split the repeated-source term at τ; exact deterministic
+  bound Gsigned*Dnear + Gabs*Dmid + Dfar*N*grow.
+- `Outer/NearScales.lean`: explicit power gaps for all terms of that
+  deterministic bound, including p²M≤Ny, p q τ≤τ²R², Ny=1/ε, and
+  the square-root term and remaining terms gaining N^(-δ/4).
+
+All 13 new theorem declarations have standard axioms only:
+- `outer_row_good_nonneg`
+- `outer_row_good_signed`
+- `outer_pair_total_test`
+- `outer_core_le_coulomb`
+- `outer_core_abs_row`
+- `outer_core_near_row`
+- `outer_forceEnvelope_symm`
+- `outer_forceRow_le_envelope`
+- `outer_forceEnvelope_caps`
+- `outer_forceEnvelope_row`
+- `outer_forceEnvelope_near_row`
+- `outer_near_repeated_algebra`
+- `outer_a06_scales`
+
+A06 public statement is still OPEN: combine these good sets, their
+confidence allocation and the fixed logarithmic factors with A05's
+concrete g bounds; no strengthened hypotheses or changed statements.
+A07 and A08 follow.
