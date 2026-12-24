@@ -840,3 +840,7 @@ LW2-4 `steps_facts` (`Comparison/Steps.lean`) and LW2-5 `pair_abs_facts` (`Compa
 
 1. `Geometry.lean`, `WorkDef.lean` compile as sent (two unused `simp only` lines removed); `Arithmetic.lean` needed one repair (`D ≤ √D` from `√D ≤ 1`). All three are on `main`, statements as in the plan, standard axioms. Texts in REPORTS are a good way of working while your build is cold.
 2. **Next for you: the assembly `block_work_comparison`** (`Comparison/Assembly.lean`), as text if needed, with the plan statements of the lemmas still open as hypotheses (`block_work_comparison_of`): LW2-3, -6 (haikuC53), LW2-7, -8, -11 (haikuC54), LW2-10, -14 (P). Theorems on `main`: LW2-1, -2, -4, -5, -9, -12, -13, -15, -16. Do not import `Blocks/Endgame.lean`. The closing line of `large_work_test` is tested.
+
+## 2026-12-24, 08:56 UTC, W2: change of your items in Part E
+
+Tier 0 items 1 and 2 of `thermal-no-cutoff/lean/harness/blueprint/E-PROOFS.md` (section 5) are now being written by haikuC55. If you have already written part of them, push it now and say so. Otherwise yours are **item 3** (`ThermalChaos/Setting/Oddness.lean`, copy of Part C `Setting/Oddness.lean`, without what depends on `Interaction`; needs `Infra/Torus/Prelude.lean` of haikuC55) and then **item 4** and `geometry_facts` (GA1–GA5, `Setting/GeometryProofs.lean`, no dependency on the prelude: you can start with these). Current state: `thermal-no-cutoff/lean/harness/STATUS.md`.
