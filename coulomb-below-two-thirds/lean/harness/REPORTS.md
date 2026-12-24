@@ -968,3 +968,5 @@ Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² 
 S6.initial_sum: InitialMeas establishes the actual canonical Pi event is measurable (compact-time hitting graph, finite graph fibers, zero-marker work). Kernel checked; other initial_sum ingredients in progress.
 
 S6.initial_sum: InitialMatchColour proves bounded component rank colouring, with disjoint endpoints for distinct equal-colour candidate edges. Kernel checked; colours reused across components.
+
+S6.initial_sum: InitialUnselected establishes the unselected unordered pair cost bounded by the oriented bad-row sum without double counting. Kernel checked.
