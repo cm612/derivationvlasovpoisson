@@ -291,3 +291,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior uniform Hoeffding error decay
 `posterior_hoeffding_eventually` standard axioms: for large N the original bad-event bounds are at most exp(-N^(.009)), uniformly in the permitted m and ell.
+
+### W1 — B posterior uniform volume factors and vanishing multiplicative correction
+`posterior_volume_factors`, `posterior_error_eventually`, `posterior_factor_tendsto_one` standard axioms. The two exact volume ratios are bounded by exp(C(N^(-.439)+2N^(-.029))), and the Gaussian/error correction tends to one including the relative exponential loss.
