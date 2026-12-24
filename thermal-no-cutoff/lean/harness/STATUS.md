@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 40 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 43 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -22,7 +22,7 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Equilibrium ED | `Setting/Equilibrium/Reference.lean` | ED1–ED3 PROVED up to EC (dot P); ED4 in progress |
 | Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; `Bound.lean` PROVED up to `partition_estimate`: `repel_kl_bound`, `repel_marginal_tv` closed CONDITIONALLY |
 | Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | `Marks/{Tail,Fixed}.lean` PROVED; `fixed_marks_partition` closed CONDITIONALLY (it uses the open `smooth_B_lower`; not counted as proved); `Kernel/{Potential,Bounds}.lean` PROVED, `jKernel_potential`, `split_kernel` closed; rest in progress (haikuC65) |
-| Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0 PROVED (dot P, `Stop/Shared/*.lean`: `ball_integral`, `initialLaw_split`, `marked_pair`, `exit_markov_of`); ST-2: dot P; ST-3: dot W1 (`lev_real` PROVED); ST-1, then ST-4: haikuC68 |
+| Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0 PROVED (dot P, `Stop/Shared/*.lean`: `ball_integral`, `initialLaw_split`, `marked_pair`, `exit_markov_of`); ST-2 PROVED but for `initial_failure` (dot P, `Stop/Time/*.lean`), `stopTime_facts` closed; ST-3: `L_derivative`, `L_exit_variation` closed, `L_gradient_moments` in progress (dot W1, `Stop/Smooth/*.lean`); ST-1, then ST-4: haikuC68 |
 
 **Closed conditionally (not counted as proved):** `partition_estimate`, `fixed_marks_partition`, `repel_kl_bound`, `repel_marginal_tv`, and with them the headline `repulsive_entropy`.
 Their only open input is `smooth_B_lower` (haikuC67). Checked by computing the open statements on which each closed theorem depends.

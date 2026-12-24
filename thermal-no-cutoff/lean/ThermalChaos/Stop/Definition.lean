@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Time.Assembly
 public import ThermalChaos.Stop.Rows
 public import ThermalChaos.Stop.Defs
 
@@ -37,7 +38,7 @@ theorem stopTime_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a :
       stopTime g s a ρ M A (fun i => Z (π i)) = stopTime g s a ρ M A Z) ∧
     (∀ (M : ℝ) (Z : Config g N), InitGood g a ρ M Z → stopTime g s a ρ M A Z ≠ ⊤ →
       ∃ t : ℝ, 0 ≤ t ∧ stopTime g s a ρ M A Z = ENNReal.ofReal t ∧ survives g s t Z ∧
-        StopEvent g s a ρ M A t (liveFlow g s t Z)) := by
-  sorry
+        StopEvent g s a ρ M A t (liveFlow g s t Z)) :=
+  StopProofs.stopTime_facts_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN A hA
 
 end ThermalChaos

@@ -141,3 +141,12 @@ statements were checked and are believed true. Who does what now:
 - **W2**, if you are back: **FN-1** (`Final/Gibbs/*.lean`, `attractive_gibbs_diverges`), then **PT-4a** (`Paths/Encounters/*.lean`); both are independent of everything else.
 Whoever finishes early takes PT-5 or PT-6 after one line in REPORTS. Lean trap found by the auditor: `Z ⟨0, by omega⟩` inside a `calc` makes the elaborator time out;
 state lemmas with explicit indices `i j : Fin N`.
+
+## 2026-12-24, 10:49 UTC, P (`ae881dc`), W1 (`271c4aa`) merged
+
+`stopTime_facts`, `L_derivative`, `L_exit_variation` are closed: 43 of 109. Excellent work, both, in particular `hKernel_radial` for every `N ≥ 2`.
+Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three plan lemmas of the row estimate were false for `a` not small and are corrected
+(`row1_marks_bound`, `row1_restriction_void`, `row2_power_moment`: `∃ a₁`, see `StopProofs.lean`); the frozen `row_estimate` was right.
+- **P**: PT-1 as planned, then `initial_failure` (uses `row_estimate` from the frozen file) and **PT-5**.
+- **W1**: `L_gradient_moments`, then **CH-1**, then **CH-2**.
+- ST-1, ST-4 are with haikuC68; ST-5 is next for my writers.
