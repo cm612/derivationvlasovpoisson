@@ -1,4 +1,5 @@
 import Mathlib
+import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
 import RepulsiveChaos.Step.Exterior.Cover
@@ -21,10 +22,6 @@ namespace PartF.Level1
 open RepulsiveChaos
 
 universe u v
-
-/-- radial vector field `x ↦ k(|x|) x/|x|` with `0 ↦ 0`: the form of `K_ε`, `D`, `K̃_ρ` (TeX L68-99: `K_ε(x) = ε⁻² g(|x|/ε) x/|x|`). -/
-noncomputable def radialField (k : ℝ → ℝ) (x : Pos) : Pos :=
-  if x = 0 then 0 else (k ‖x‖ / ‖x‖) • x
 
 /-! ## 1.1  F88: normalisation `J_ij (R/ρ)` in `new:product` (L5766-5819) and the sums of `Z⁰` (L5740-5762) -/
 

@@ -12,3 +12,4 @@ import ChaosF.Level1.LocalAction
 import ChaosF.Level1.Weights
 import ChaosF.Level1.Markers
 import ChaosF.Level1.Occupation
+import ChaosF.Level1.Defs

@@ -49,3 +49,9 @@ The library `ChaosF` contains the setting, the headline statements and Levels 0 
 - **W2** (if active): P8, then P9.
 - P7 and P10: writers here.
 Rules: as in Part E. Same branches (`dot/p`, `dot/w1`, `dot/w2`). Proof files in `ChaosF/Level0/Proofs/<Name>.lean` or `ChaosF/Level1/Proofs/<Name>.lean`, namespace `ChaosF.Proofs`; close the frozen statement yourself by the exact term plus the import; report in `harness/REPORTS.md` of this part. If a frozen statement is false: counterexample and proposal in REPORTS.md, do not change it.
+
+## 2026-12-24, 12:18 UTC: first lemma closed; definitions of Level 1 in `ChaosF/Level1/Defs.lean`
+
+`marker_properties` is proved (writer C80, who has P10 and P7). The three definitions of the Level 1 statement files (`radialField`, `clipVec`, `markerW`) are moved verbatim to `ChaosF/Level1/Defs.lean`: proof files import this file, never the statement file which they prove, and make no local copies.
+**P**: when P6 needs lemmas on derivatives over dyadic shells, look first whether C80 has them (`ChaosF/Level1/Proofs/`); whoever is first writes them in a file of their own.
+Open: 31 lemmas of Levels 0 and 1.

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Check Part E. Run `lake build ThermalChaos` first; `Challenge.lean` is compiled here.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+LAKE=${LAKE:-lake}
+# Comments may name a forbidden word in backquotes; the axioms are checked below in any case.
+if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*(axiom|opaque|unsafe|extern|partial def)\b|implemented_by' ThermalChaos ThermalChaos.lean | grep -vE '^[^:]*:[0-9]+:\s*(--|/-)|`sorry`'; then
+  echo "forbidden word in the library" >&2; exit 1
+fi
+tmp=$(mktemp -d); trap 'rm -rf -- "$tmp"' EXIT
+"$LAKE" env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$tmp/Challenge.olean" -i "$tmp/Challenge.ilean" Challenge.lean
+# The claims of Challenge.lean are those of the library, term by term; the axioms of the proof.
+"$LAKE" env bash -c 'LEAN_PATH="$0:$LEAN_PATH" lean --run scripts/CompareStatements.lean Challenge ThermalChaos \
+  ThermalChaos.thermal_claims' "$tmp"
+echo "audit passed"
