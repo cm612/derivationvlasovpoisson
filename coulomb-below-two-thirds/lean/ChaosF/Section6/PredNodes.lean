@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.InitialSum
 public import ChaosF.Section6.Proofs.CoarseTests
 public import ChaosF.Section6.Proofs.FrozenSecond
 public import ChaosF.Section6.Proofs.ProbeProduct
@@ -198,8 +199,8 @@ theorem matching_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
 `Λ J_e` (`cand_weight`), whose sum is `≪ p τ` by `Coarse.sumB`, and the exponential moment at the cap `q/ε` costs `Λ p q/ε`.  Exchanging the canonical list of the array and the coarse list costs `Λ p` labels at `≤ Λ q/ε` each, and `q/ε ≪ τ`. -/
 theorem initial_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ →
-      SampleGood a 1 (productLaw F.E.f s N) {Z | |F.Pi s Z (fun _ => 0) (Icc t₁ t₂) (F.canon s Z A m₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N)} := by
-  sorry
+      SampleGood a 1 (productLaw F.E.f s N) {Z | |F.Pi s Z (fun _ => 0) (Icc t₁ t₂) (F.canon s Z A m₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N)} :=
+  ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)
 
 end S6
 
