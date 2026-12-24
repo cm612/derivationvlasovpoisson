@@ -568,3 +568,6 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
 - `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
+
+### W1 — 2026-12-24 11:44 UTC — CH-2 support-restricted variational bound
+- `Chaos/Entropy/Variational.lean`: `gibbs_on_support` checked in pinned Lean, standard axioms only. The given Gibbs inequality is exactly the existing `PartitionProofs.gibbs_variational_proof` instantiated downstream. Correction to the route: use `f` on the support and `-n` elsewhere, then pass to the limit; using zero elsewhere would add the reference complement mass and would not yield the exact logarithmic constant. No frozen statement change.
