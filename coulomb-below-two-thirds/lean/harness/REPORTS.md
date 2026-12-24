@@ -938,3 +938,5 @@ W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov f
 W1: coarseDisp_primitive_delta and coarseField_primitive_delta, with uniform time Lipschitz of the charge-scaled pair primitive. Kernel checked; only standard axioms.
 
 W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Kernel checked; only standard axioms.
+
+W1: coarseGrid_cover: uniform grid on closed interval, approximation error ≤length/n. Kernel checked; only standard axioms.
