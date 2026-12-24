@@ -8,6 +8,7 @@ public import RepulsiveChaos.Infra.Convex.SlopeVolume
 public import RepulsiveChaos.Infra.Convex.Widths
 public import RepulsiveChaos.Infra.Convex.DensityHessian
 public import RepulsiveChaos.Infra.Convex.SmoothApprox
+public import RepulsiveChaos.Infra.Convex.DeterminantIntegrability
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -114,8 +115,8 @@ theorem determinant_integrability (d : ℕ) (hd : 1 ≤ d) :
       (∀ φ, AdmissibleTest φ →
         (∫ z, pairTrace (M z) (hessianMatrix φ z)) ≤ B) →
       (∫⁻ z, ENNReal.ofReal ((Matrix.det (M z)) ^ (1 / (d : ℝ)))) ≤
-        ENNReal.ofReal (C * B^(1+1/(d:ℝ))) := by
-  sorry
+        ENNReal.ofReal (C * B^(1+1/(d:ℝ))) :=
+  ConvexProof.determinant_integrability d hd
 
 /-- X5: superadditivity in dimension d+1. -/
 theorem determinant_superadditive {d : ℕ} (hd : 1 ≤ d)
