@@ -840,3 +840,5 @@ Next: canon_lists.
 W1: CoarseEncounter.lean proves coarseEncounter_of_visit, coarseEncounter_meas, coarseEncounter_prob, with the occupation Markov estimate 16 K M (r^3+τ r²(U+Cfτ)). This avoids measurability issues of the existential hitting event and contains every visit between launch velocities capped at U. All three kernel checked, standard axioms.
 
 W1: CoarseForestScales.lean proves the uniform large-N edge estimate for U=N^.102, rho=N^-1.001 and m=2000 (e N^(m+1)(m+1)^m rho^m ≤ e^-1). Standard axioms. The remaining coarse_tests work comprises speed/row/forest assembly, weighted tuple tests (triple and quadruple) and the signed displacement Bernstein estimate; it is not yet a closing term.
+
+W1: CoarseGraphList.lean proves coarseGraph_list (delete oversized components and bounded components touched by an auxiliary omission set) and coarseGraph_list_canon (a slow component-closed subset in an enlarged graph is in the frozen canonical list). Both standard axioms. This retains control of the full-horizon J weights while giving the required closure for the stopped graph.
