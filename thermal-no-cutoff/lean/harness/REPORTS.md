@@ -600,3 +600,18 @@ Gronwall, and conditional force-integral estimate. The actual
 velocity_integration/l2_bound proofs. No new sorries. Gronwall gives
 the stronger lift bound, useful for empirical paths (periodic distance
 alone does not control lifts). Proceeding with Empirical and Sharp.
+
+### P — Empirical and Sharp assembly, checked
+`Paths/Empirical/{IID,Assembly}.lean`, `Paths/Sharp/{DoubleIntegral,Probability}.lean`,
+and the two frozen files build (7478/7470 jobs). All 12 new declarations
+standard axioms (plus previously verified Compare and Motion). Empirical
+Chebyshev handles an AE-strongly-measurable bounded path test directly.
+The lift sup estimate uses double integration of the acceleration difference,
+so it avoids the erroneous implication from a small periodic distance alone.
+Both empirical root theorems have sorryAx only through existing headline
+`paths` (still open). Exact `force_double_integration` standard axioms.
+`paths_sharp_of` standard axioms; actual paths_sharp depends on existing
+`force_mean_lower` and velocity_integration (latter now depends only on
+the still-open transfer_estimate; l2_bound is standard axioms after merge).
+No new sorries or modified frozen statements. The remaining P proof is
+force_mean_lower, cone lower-bound and iid single-hit estimate.

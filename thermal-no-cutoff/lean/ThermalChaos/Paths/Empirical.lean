@@ -1,6 +1,7 @@
 module
 public import ThermalChaos.Paths.Encounters
 public import ThermalChaos.Paths.Defs
+public import ThermalChaos.Paths.Empirical.Assembly
 
 /-! Gate E2b, block T.  T8: empirical measure of paths and encounter corollaries (TeX L195-201). -/
 
@@ -30,7 +31,9 @@ theorem empirical_paths (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ
         initialLaw g β ρ N
           {Z | ε < |(q N * ∑ i, Φ (livePath g s Z i)) -
             ∫ z, Φ (refPath g s ρ z) ∂phaseLaw g β ρ|} ≤ ENNReal.ofReal ε := by
-  sorry
+  apply PathsProofs.empirical_paths_of g hg s β Cρ T L hβ hCρ hT hL ε hε
+  obtain ⟨C,α,hC,hα,N₀,h⟩ := paths g hg s β Cρ T hβ hCρ hT
+  exact ⟨C,α,hC,hα,N₀,fun ρ hρ=> (h ρ hρ).1⟩
 
 /-- T8b (TeX L196-201 and L192-193): close encounters are improbable below the natural scales:
 for every `ε > 0` there are `δ₀ > 0`, `η > 0`, `N₁` such that for all `N ≥ N₁`, `δ ≤ δ₀`, `b ≤ η N^{-1/2}`
@@ -45,6 +48,8 @@ theorem no_close_encounters (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β
           ENNReal.ofReal ε) ∧
         (∀ (i : Fin N) (b : ℝ), 0 < b → b ≤ η * (N:ℝ)^(-(1/2 : ℝ)) →
           initialLaw g β ρ N {Z | taggedBad g s i T b Z} ≤ ENNReal.ofReal ε) := by
-  sorry
+  apply PathsProofs.no_close_encounters_of g s β Cρ T ε hε
+  obtain ⟨C,α,hC,hα,N₀,h⟩ := paths g hg s β Cρ T hβ hCρ hT
+  exact ⟨C,α,hC,hα,fun ρ hρ=>(h ρ hρ).2⟩
 
 end ThermalChaos
