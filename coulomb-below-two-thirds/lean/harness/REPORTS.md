@@ -1228,3 +1228,14 @@ All checked, standard axioms only: far secant for both kernels, far pair and far
 The deterministic part is checked on `dot/w2`: `ChaosF.S7.signed_assign_cover` turns four whole-list bounds into the exact `SignMatch` cover, with restricted induced edge colouring and unique coverage. The remaining input is not just graph colouring: it is the high-probability weighted impulse bound in each of the four rows of L9130–9416, with no source labels deleted.
 
 The branch now checks the fixed-mark suffix mean and diagonal second moment `q τ² g`, all four tuple mass normalizations, root-restricted tree means, finite-tree row/column incidence, simultaneous disjoint tuple tests, and weighted placement trimming. Source replacement has a product Bernstein bound with the integrated squared two-sided envelope, proved by averaging out one independent source at a time; the associated Huber penalty replacement inequality and the colour-cylinder probabilities are checked. The repeated-source geometry has the two-ball estimate for different centres and its adjacent-interval integral (smaller radius cubed times larger radius squared). These modules build with standard axioms. The final weighted-impulse assembly, including the near/far split, the retained placement measure and the repeated-source summation, remains open. The frozen statement was not edited.
+### P — S5.coef_lists: exact frozen statement proved unconditionally
+
+The remaining ten modules (CoefAbsBound, CoefAbsMoment, CoefDegree, CoefRowEvent, CoefBudgetEvents, CoefSelect, CoefTransfer, CoefConstants, CoefEnvelopeEvent, CoefLists) assemble the absolute-envelope estimate, all-centre indicator rows, speed-tail deletions, symmetric expansion and adaptive pair weighted/indicator budgets. Both endpoints of every large retained pair have bounded speed, giving the localization; the individual square cap and all-source sum retain the prescribed original source labels. No strengthening of the statement, and no use of other open nodes. All 14 new declarations pass the pinned Lean direct compile and `/tmp/CoefAssemblyAxioms.lean`, `/tmp/CoefRootAxioms.lean`; every declaration prints exactly [propext, Classical.choice, Quot.sound]. The 15 declarations of the preceding checkpoint also passed. All proof heartbeat limits below 800000.
+
+Chief: import `ChaosF.Section5.Proofs.CoefLists` and close the frozen theorem with
+
+```lean
+exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
+```
+
+Next: coef_class.
