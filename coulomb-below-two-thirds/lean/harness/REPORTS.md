@@ -801,3 +801,7 @@ Pinned direct Lean elaboration on the actual narrow imports passed, and `#print 
   ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
 ```
 Next: canon_rows.
+
+### P — S5.canon_rows: small-distance moments and omission, row scale arithmetic (2026-12-24)
+
+`CanonSmallFamily.lean` stops the dyadic family at ρ and proves geometric sums ∑r⁻¹≤3/ρ, ∑r≤3R (no logarithmic loss in the sup cap). `CanonSmallMoments.lean` proves actual weighted small-radius primitive moments by aggregating the sharp shell bounds. `CanonRowScales.lean` verifies the exact h_c exponent, μ₊ bounds and the small-/large-distance exponent gaps, absorbing fixed logarithmic factors with c=1000η. `CanonOmit.lean` proves the single measurable row-omission test for the nonnegative aggregate of the two primitives, with fixed count and confidence, using checked Part D omit_rows. All eight declarations pass pinned direct Lean and the standard-only transitive axiom audit in /tmp/CanonSmallAudit.lean. Next: large-distance conditional signed rows and exact small/large split/assembly.
