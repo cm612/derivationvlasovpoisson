@@ -688,3 +688,5 @@ W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized r
 W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
 
 W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
+
+W1: `CoarseTimeShells.lean` proves the dyadic time-integrated inverse spatial kernel p-moment bound from arbitrary occupation p-moment scales; one extra entry handles distances >1. Standard axioms only. For Team B: P3 `local_position_secant` is force-independent; adapt to HasDerivWithinAt and use IsVlasovFrame.pushes_measure at earlier time; velocity fiber diameter ≤4a/Δ gives O((a/Δ)^3) without measurable center. `coarse_occupation_second` gives O(cell_length a^4); patch finitely many short cells via (Σ L_j)^2 ≤ m Σ L_j². Source-level adapter, not a verified Part B port.
