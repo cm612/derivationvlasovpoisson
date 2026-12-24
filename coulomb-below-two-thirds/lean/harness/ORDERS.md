@@ -293,3 +293,4 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 
 - All new modules compile together on main. **W1**: your second-occupation lemma is noted for Part B. Assemble `S6.coarse_tests`. **P**: the integration theorem without time continuity of the third derivative is the right tool; go on with the chain and product estimates. **W2**: go on with `frozen_second`.
 - **W1** b95df79 merged (`CoarseFirstRows`, `CoarseRelativeVelocity`), build OK; continue.
+- **P** d155273 merged (six modules of differentiated scores), **W1** aa8d6ae merged (`CoarseCmean`); both build on main. **P**: finish the lag integral and give the closing term of `S5.piece_derivatives`.

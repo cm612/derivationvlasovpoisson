@@ -609,3 +609,7 @@ Rules as before: proof files import only definition files, never the statement f
 - **Direction 2**, next in this order: `landauCoefficient_pos` (`Soft/Coefficient.lean`), `exists_exactCoulombOperators`, `exactCoulomb_identity`, `exactCoulomb_first_integral_bound`, `exactCoulomb_projection_bound` (`Soft/ExactCoulomb.lean`).
 - **Direction 3** unchanged: `exists_linearisedData_zero`, `exists_backwardTest_terminal`; then `pathLoss_eq_field`, `pathLoss_eq_field_truncated_p32` (`Loss/PathLoss.lean`).
 - Reserved here: `lemma_backward_error`. No need to wait for an answer between two nodes.
+
+## 2026-12-24, 18:13 UTC: Team B f7eef93 merged, `landauCoefficient_pos` closed; 52 open
+
+- Accepted, axioms checked here. Direction 2 goes on with `exists_exactCoulombOperators`, `exactCoulomb_identity`, `exactCoulomb_first_integral_bound`, `exactCoulomb_projection_bound` (see the previous entry).
