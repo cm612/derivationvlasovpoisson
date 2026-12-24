@@ -4,6 +4,7 @@ public import RepulsiveChaos.Infra.Scales
 public import RepulsiveChaos.Likelihood.PrimitiveProof
 public import RepulsiveChaos.Likelihood.VisitProof
 public import RepulsiveChaos.Likelihood.ShellProof
+public import RepulsiveChaos.Likelihood.ProductTestProof
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
@@ -231,6 +232,65 @@ theorem primitive_product_test (δ σ T pad Cdata cdata confidence : ℝ)
               likelihoodScale δ N * avgTau δ N * (N:ℝ)^(-γ) ∧
             |pairSum Finset.univ (primitiveB f φ K N (avgTau δ N) t) Z| ≤
               likelihoodScale δ N * (N:ℝ)^(-γ) := by
-  sorry
+  rcases le_or_gt pad 0 with hp | hp
+  · exact ⟨1, one_pos, 0, fun f hf => absurd hf.pad_pos (not_lt.2 hp)⟩
+  have hχ' : PCRadial χ := ⟨hχ.smooth, hχ.range, hχ.inner, hχ.outer⟩
+  have hσ1 : σ < 1 := by linarith
+  have mid_eq : ∀ N : ℕ, ∀ x : Pos, middleForce χ δ σ N x =
+      (χ (‖x‖ / avgTau δ N) - χ (‖x‖ / radiusR δ N)) • coreForce (coreRadius δ N) σ x :=
+    fun N x => by simp only [middleForce, nearForce, radialForce, sub_smul]
+  have hpc : ∀ N : ℕ, 2 ≤ N → ∃ M : ℕ, ∃ P1 P2 : ℕ → Pos → Pos,
+      (∀ x, nearForce χ δ σ N x = ∑ j ∈ Finset.range (M + 1), P1 j x) ∧
+      (∀ x, middleForce χ δ σ N x = ∑ j ∈ Finset.range (M + 1), P2 j x) ∧
+      pcPieceProps δ N M P1 ∧ pcPieceProps δ N M P2 ∧
+      2 * avgTau δ N ≤ 2 ^ M * coreRadius δ N ∧
+      2 ^ M * coreRadius δ N < 4 * avgTau δ N := by
+    intro N hN
+    have hN1 : 1 ≤ N := by omega
+    have hε := (pc_pos_radius (δ := δ) hN1).1
+    have hτ := (pc_pos_radius (δ := δ) hN1).2.1
+    obtain ⟨M, hM, hM'⟩ := pc_M_exists hε hτ (by linarith [pc_eps_le_tau hδ' hN1])
+    obtain ⟨g1c, g1r, g1b, g1s⟩ := pc_g_near hχ' hδ.le hN1
+    obtain ⟨g2c, g2r, g2b, g2s⟩ := pc_g_middle hχ' hδ.le hN1
+    obtain ⟨P1, hP1, hp1⟩ := pc_family hχ' hδ' hσ hσ' hN1 g1c g1r g1b g1s M hM hM'
+    obtain ⟨P2, hP2, hp2⟩ := pc_family hχ' hδ' hσ hσ' hN1 g2c g2r g2b g2s M hM hM'
+    exact ⟨M, P1, P2, fun x => hP1 x, fun x => by rw [mid_eq]; exact hP2 x, hp1, hp2, hM, hM'⟩
+  have hK1 : ∀ N : ℕ, 2 ≤ N → Continuous (nearForce χ δ σ N) ∧
+      (∀ x, nearForce χ δ σ N (-x) = -nearForce χ δ σ N x) ∧
+      ∃ Mk : ℝ, 0 ≤ Mk ∧ ∀ x, ‖nearForce χ δ σ N x‖ ≤ Mk := by
+    intro N hN
+    have hN1 : 1 ≤ N := by omega
+    have hε := (pc_pos_radius (δ := δ) hN1).1
+    obtain ⟨gc, gr, gb, -⟩ := pc_g_near hχ' hδ.le hN1
+    obtain ⟨h1, h2, h3⟩ := pc_kernel_props hε hσ hσ1 gc gr gb
+    exact ⟨h1, h2, 1 / coreRadius δ N ^ 2, by positivity, h3⟩
+  have hK2 : ∀ N : ℕ, 2 ≤ N → Continuous (middleForce χ δ σ N) ∧
+      (∀ x, middleForce χ δ σ N (-x) = -middleForce χ δ σ N x) ∧
+      ∃ Mk : ℝ, 0 ≤ Mk ∧ ∀ x, ‖middleForce χ δ σ N x‖ ≤ Mk := by
+    intro N hN
+    have hN1 : 1 ≤ N := by omega
+    have hε := (pc_pos_radius (δ := δ) hN1).1
+    obtain ⟨gc, gr, gb, -⟩ := pc_g_middle hχ' hδ.le hN1
+    obtain ⟨h1, h2, h3⟩ := pc_kernel_props hε hσ hσ1 gc gr gb
+    have e : middleForce χ δ σ N = fun x => (χ (‖x‖ / avgTau δ N) - χ (‖x‖ / radiusR δ N)) •
+        coreForce (coreRadius δ N) σ x := funext (mid_eq N)
+    rw [e]
+    exact ⟨h1, h2, 1 / coreRadius δ N ^ 2, by positivity, h3⟩
+  obtain ⟨-, -, N₀, H⟩ := pc_core (T := T) (C := Cdata) (c := cdata) hδ hδ' ha hp
+    (nearForce χ δ σ) (middleForce χ δ σ) hK1 hK2 hpc
+  refine ⟨δ / 200, div_pos hδ (by norm_num), N₀, fun f hf φ hφ N hN hN2 t ht => ?_⟩
+  have ht' : t ∈ paddedWindow T pad :=
+    ⟨by linarith [ht.1, hf.pad_pos], by linarith [ht.2, hf.pad_pos]⟩
+  obtain ⟨hw, G, hGm, hGμ, hG⟩ := H f hf φ hφ.1 hφ.2 N hN hN2 t ht
+  refine ⟨hw, G, ?_, fun Z hZ K hK => ?_⟩
+  · unfold SampleGood
+    refine ⟨hGm, ?_⟩
+    rw [(markLaw_facts hf t ht').2 N]
+    exact hGμ
+  · obtain ⟨a, b, c, d⟩ := hG Z hZ
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hK
+    rcases hK with rfl | rfl
+    · exact ⟨a, b⟩
+    · exact ⟨c, d⟩
 
 end RepulsiveChaos
