@@ -108,3 +108,5 @@
 | B2, P6 (part) | `signed_level_coarea`; force rotation, shells, triple cubes, active durations | `Stress/Rest/{SignedCoarea,CompleteEnum,PairLevel}.lean`, `Fast/Impact/{ForceRotation,TripleShell,TripleCube,ActiveGood}.lean` | PROVED (dots W1, P), standard axioms |
 | LONG-PROOFS A (part) | 10 pure lemmas for the groups (cubes, scales, bootstrap, dominated densities) | `Long/Pure/{Cubes,Scales,Convex}.lean` | PROVED (haikuC33), standard axioms |
 | BLOCKS | `EntryTraceValid.cut`: the trace cut between two simultaneous entries is a valid trace of the shortened block; no statement of `Blocks/*` has to change | `Blocks/Truncate.lean` | PROVED (chief), standard axioms |
+| P1 | `active_duration_finite`, `fast_ranks` | `Fast/Count/{RankDuration,RankSums,RankThreshold,Ranks}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
+| STRESS-REST B4 | `pair_level_formula` | `Stress/Rest/PairSpecialize.lean` | PROVED (dot W1), standard axioms |
