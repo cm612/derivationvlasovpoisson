@@ -686,3 +686,5 @@ W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖)
 W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
 
 W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
+
+W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
