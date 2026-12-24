@@ -512,3 +512,7 @@ Aforce second moments gives the exact `force_variance` O(1/N)
 bound; fresh-coordinate expectation uses the checked resampling
 identity. All PT-1 statements complete without statement changes.
 Next initial_failure, PT-2, PT-5 per orders.
+
+### W1 — 2026-12-24 11:29 UTC — CH-1 arithmetic core
+- `Chaos/Prelude/ArithmeticCore.lean`: `ce_arith_uniform_impossible` and the corrected exact `ce_arith` (terminal-level power bound and uniform level sum) both checked with Lean 4.37.0, `autoImplicit=false`, `relaxedAutoImplicit=false`; `#print axioms` gives only propext, Classical.choice, Quot.sound for each. Correction is the one approved in ORDERS 10:54; no frozen statements changed.
+- The cloud workspace reset again at 10:59; pinned toolchain and all 9211 Mathlib cache files are restored. Remaining CH-1 and CH-2 proof files are in progress, not committed until checked. 
