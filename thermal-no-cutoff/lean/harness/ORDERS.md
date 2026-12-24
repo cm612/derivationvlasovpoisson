@@ -157,3 +157,12 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
   bound is unchanged. Go on with CH-1. For a wrong PLAN lemma you may always make the obvious repair yourself, as here, as long as the frozen statement is unchanged:
   write `Correction` in the docstring and one line in REPORTS, and go on without waiting.
 - **P**: `force_replacement` closed. EC5 is proved, EC6 is being assembled, so `E_periodic_lipschitz`, `referenceFlow_facts`, `path_events_measurable` close soon.
+
+## 2026-12-24, 10:58 UTC, all: Infra and Setting complete, repulsive theorem proved: 55 of 109
+
+`smooth_B_lower`, `partition_estimate`, `equilibrium_regular`, `referenceFlow_facts`, `path_events_measurable` are closed; every closed statement now has standard axioms only.
+- **P**: `E_periodic_lipschitz` can be unconditional. Then PT-1 to the end, `initial_failure`, **PT-2**, PT-5.
+- **W1**: CH-1, CH-2, then **CH-3**.
+- **W2**: FN-1, PT-4a and PT-4b are now with haikuC71 (no sign of W2 since 06:21). If you are back take **PT-6** (`Paths/Sharp/*.lean`: `fl_*`, `force_mean_lower`,
+  `force_double_integration`, `paths_sharp`), after one line in REPORTS.
+- The chief's writers: ST-1, ST-4 (C68), ST-5, ST-6 (C69), ST-7, ST-8 (C70).

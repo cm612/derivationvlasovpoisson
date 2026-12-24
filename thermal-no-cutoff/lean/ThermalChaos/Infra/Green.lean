@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Smooth.LowerAssembly
 public import ThermalChaos.Infra.Torus.SplitIdentity
 public import ThermalChaos.Infra.Torus.MollifierAssembly
 public import ThermalChaos.Infra.Torus.BoundsAssembly
@@ -106,8 +107,8 @@ theorem smooth_positive_form (g : Geometry) (hg : ValidGeometry g)
     (Cρ : ℝ) (hC : 0 < Cρ) (ρ : Position g → ℝ) (hρ : probabilityDensity g Cρ ρ)
     (a : ℝ) (ha : 0 < a) (ha' : a < 1/16) (N : ℕ) (X : Fin N → Position g) :
     0 ≤ ∑ i, ∑ j, centered (mu g ρ) (fun x y => smoothGreen g a (x.val-y.val))
-      (X i) (X j) := by
-  sorry
+      (X i) (X j) :=
+  GreenProofs.smooth_positive_form_full g hg Cρ hC ρ hρ a ha ha' N X
 
 /-- K3: diagonal subtraction after positive form, uniform in all arrays. -/
 theorem smooth_B_lower (g : Geometry) (hg : ValidGeometry g)
@@ -115,7 +116,7 @@ theorem smooth_B_lower (g : Geometry) (hg : ValidGeometry g)
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 →
       ∀ ρ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 1 ≤ N →
         ∀ X : Fin N → Position g,
-          -C/a ≤ Bkernel (mu g ρ) (fun x y => smoothGreen g a (x.val-y.val)) N X := by
-  sorry
+          -C/a ≤ Bkernel (mu g ρ) (fun x y => smoothGreen g a (x.val-y.val)) N X :=
+  GreenProofs.smooth_B_lower_proof g hg Cρ hC
 
 end ThermalChaos

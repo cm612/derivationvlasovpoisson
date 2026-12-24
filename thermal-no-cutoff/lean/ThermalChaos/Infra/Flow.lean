@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Flow.PathEvents
 public import ThermalChaos.Infra.Flow.Sublaw
 public import ThermalChaos.Infra.Flow.Likelihood
 public import ThermalChaos.Infra.Flow.CorrectionBounds
@@ -134,6 +135,7 @@ theorem path_events_measurable (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     MeasurableSet {Z : Config g N | pathBad g s ρ T C Z} ∧
     MeasurableSet {Z : Config g N | closeBad g s T b Z} ∧
     ∀ i : Fin N, MeasurableSet {Z : Config g N | taggedBad g s i T b Z} := by
-  sorry
+  exact FlowProofs.fe_path_events_of g hg s β Cρ hβ hCρ ρ heq N hN T C b hT
+    (referenceFlow_facts g hg s β Cρ hβ hCρ ρ heq).2.1
 
 end ThermalChaos

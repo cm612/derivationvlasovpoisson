@@ -2,6 +2,9 @@ module
 public import ThermalChaos.Partition.Split
 public import ThermalChaos.Stop.Defs
 public import ThermalChaos.Setting.Equilibrium
+public import ThermalChaos.Partition.Marks.Fixed
+public import ThermalChaos.Partition.Marks.Tail
+public import ThermalChaos.Infra.OneSided
 
 /-! Gate E2b, block A, row estimate part (1), marks (RW1, RW2).  Proof file for the plan lemmas
 `row1_marks_bound` and `row1_restriction_void` of `harness/blueprint/lean/StopProofs.lean`.
@@ -291,5 +294,147 @@ theorem row1_restriction_void (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) 
           (X ⟨k + m'.1, by have := m'.2; omega⟩) (X j) :=
         mul_le_mul_of_nonneg_left hsub hqN
     _ ≤ 100 := hrowX (⟨k + m'.1, by have := m'.2; omega⟩ : Fin N)
+
+/-- Part (1) of `RowEstimate` (plan `Row1`, verbatim from `harness/blueprint/lean/StopProofs.lean`). -/
+def Row1 (g : Geometry) (β Cρ a : ℝ) : Prop :=
+  ∀ k : ℕ, ∃ Ck : ℝ, 0 < Ck ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ,
+      probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → k ≤ N →
+      ∀ x : Fin N → Position g, ∀ lam : ℝ, |lam| ≤ 8 * β →
+        ∫⁻ X, (if Rval g a X ≤ 100 then ENNReal.ofReal (Real.exp (lam * Dval g a ρ X)) else 0)
+          ∂markedLaw g ρ k x ≤ ENNReal.ofReal Ck
+
+/-- RW3 (Correction: `a₁` also enforces `b ≤ 1` through `row1_marks_bound`, `row1_restriction_void`,
+and `8β C a² ≤ c` through `one_sided_exponential`). Marks factor `exp(880βk)`, tail factor from
+`one_sided_exponential` with `Λ = 1 + 1616β`. -/
+theorem row1_small_a (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (hβ : 0 < β) (hCρ : 0 < Cρ) :
+    ∃ a₁ : ℝ, 0 < a₁ ∧ a₁ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₁ → Row1 g β Cρ a := by
+  obtain ⟨c, C1, hc, hC1, hc4, hOSE⟩ := one_sided_exponential.{0} (1 + 1616 * β) (by linarith)
+  obtain ⟨C, hC, hdat⟩ := hKernel_data g hg Cρ hCρ
+  obtain ⟨a1, ha1, ha1', hM⟩ := row1_marks_bound g hg Cρ hCρ
+  obtain ⟨a2, ha2, ha2', hR⟩ := row1_restriction_void g hg Cρ hCρ β hβ
+  have hden : 0 < 8 * β * C + 1 := by
+    have := mul_pos (mul_pos (by norm_num : (0:ℝ) < 8) hβ) hC
+    linarith
+  have ha3 : 0 < c / (8 * β * C + 1) := div_pos hc hden
+  refine ⟨min (min a1 a2) (min (1/32) (c / (8 * β * C + 1))),
+    lt_min (lt_min ha1 ha2) (lt_min (by norm_num) ha3),
+    lt_of_le_of_lt ((min_le_right _ _).trans (min_le_left _ _)) (by norm_num), fun a ha haA => ?_⟩
+  unfold Row1
+  have ha1A : a ≤ a1 := haA.trans ((min_le_left _ _).trans (min_le_left _ _))
+  have ha2A : a ≤ a2 := haA.trans ((min_le_left _ _).trans (min_le_right _ _))
+  have ha'A : a ≤ 1/32 := haA.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ha3A : a ≤ c / (8 * β * C + 1) := haA.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have ha_lt : a < 1/16 := by linarith
+  obtain ⟨N1, hN1⟩ := hM a ha ha1A
+  obtain ⟨N2, hN2⟩ := hR a ha ha2A
+  obtain ⟨N3, hN3⟩ := hdat a ha ha_lt
+  have hsmall0 : a * (8 * β * C + 1) ≤ c := (le_div_iff₀ hden).1 ha3A
+  have hbC : C * a ^ 2 * (8 * β) ≤ c := by
+    have h2 : a ^ 2 ≤ a := by nlinarith
+    have h3 : 0 ≤ 8 * β * C := by positivity
+    nlinarith [mul_le_mul_of_nonneg_left h2 hC.le, mul_le_mul_of_nonneg_left h2 h3]
+  intro k
+  refine ⟨Real.exp (880 * β * k + C1 * (64 * β ^ 2) * (C * a)), Real.exp_pos _,
+    N1 + N2 + N3 + 2, fun ρ hρ N hNN hkN x lam hlam => ?_⟩
+  have hN2N : 2 ≤ N := by omega
+  have hN1' : N1 ≤ N := by omega
+  have hN2' : N2 ≤ N := by omega
+  have hN3' : N3 ≤ N := by omega
+  have := mu_probability g Cρ ρ hρ
+  have hKD := hN3 N hN3' hN2N ρ hρ
+  have hRX : ∀ X : Fin N → Position g, Rval g a X ≤ 100 → 
+      PartitionProofs.tail k hkN X ∈ restrictedEvent (mu g ρ)
+        (fun x y : Position g => hKernel g a N (x.val - y.val)) N lam (1 + 1616 * β) (N - k) := by
+    intro X hX
+    exact hN2 ρ hρ N hN2' hN2N k hkN X hX lam hlam
+  have hres : MeasurableSet (restrictedEvent (mu g ρ)
+        (fun x y : Position g => hKernel g a N (x.val - y.val)) N lam (1 + 1616 * β) (N - k)) :=
+    (restricted_martingale (mu g ρ) _ (C * a ^ 2) (C * a) hKD N (N - k) (by omega) (by omega) lam
+      (1 + 1616 * β) (by linarith)).1
+  have hBm : Measurable (fun Y : Fin (N - k) → Position g => Bkernel (mu g ρ)
+        (fun x y : Position g => hKernel g a N (x.val - y.val)) N Y) :=
+    PartitionProofs.bk_measurable (mu g ρ) _ (C * a ^ 2) (C * a) hKD N (N - k)
+  set res := restrictedEvent (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N lam
+    (1 + 1616 * β) (N - k) with hres_def
+  have hIm : Measurable (res.indicator (fun Y : Fin (N - k) → Position g =>
+      ENNReal.ofReal (Real.exp (lam * Bkernel (mu g ρ)
+        (fun x y : Position g => hKernel g a N (x.val - y.val)) N Y)))) :=
+    Measurable.indicator
+      (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp (measurable_const.mul hBm))) hres
+  set G : (Fin (N - k) → Position g) → ℝ≥0∞ := fun Y =>
+    ENNReal.ofReal (Real.exp (880 * β * k)) * res.indicator (fun Y => ENNReal.ofReal
+      (Real.exp (lam * Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N Y))) Y
+    with hG_def
+  have hGm : Measurable G := hIm.const_mul _
+  have hl2 : lam ^ 2 ≤ 64 * β ^ 2 := by
+    nlinarith [mul_nonneg (by linarith [(abs_le.1 hlam).2] : (0:ℝ) ≤ 8 * β - lam)
+      (by linarith [(abs_le.1 hlam).1] : (0:ℝ) ≤ lam + 8 * β)]
+  have hsmall : |lam| * (C * a ^ 2) ≤ c := by
+    nlinarith [mul_le_mul_of_nonneg_right hlam (mul_nonneg hC.le (sq_nonneg a))]
+  have hpt : ∀ X : Fin N → Position g,
+      (if Rval g a X ≤ 100 then ENNReal.ofReal (Real.exp (lam * Dval g a ρ X)) else 0)
+        ≤ G (PartitionProofs.tail k hkN X) := by
+    intro X
+    split_ifs with hX
+    · have hmem : PartitionProofs.tail k hkN X ∈ res := hRX X hX
+      have hMk := abs_le.1 (hN1 ρ hρ N hN1' hN2N k X hX)
+      have habs : |lam * (q N * ∑ i : Fin N, if (i : ℕ) < k then ∑ j ∈ Finset.Ioi i,
+            centered (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) (X i) (X j)
+          else 0)| ≤ 8 * β * (110 * k) := by
+        rw [abs_mul]
+        exact mul_le_mul hlam (abs_le.2 hMk) (abs_nonneg _) (mul_nonneg (by linarith) (by positivity))
+      have hlamMk := le_abs_self (lam * (q N * ∑ i : Fin N, if (i : ℕ) < k then ∑ j ∈ Finset.Ioi i,
+            centered (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) (X i) (X j)
+          else 0))
+      have hD : Dval g a ρ X = Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N
+            (PartitionProofs.tail k hkN X) + (q N * ∑ i : Fin N, if (i : ℕ) < k then ∑ j ∈ Finset.Ioi i,
+            centered (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) (X i) (X j)
+          else 0) := by
+        unfold Dval
+        exact PartitionProofs.fm_bkernel_tail (mu g ρ) _ k hkN X
+      rw [hD, hG_def]
+      simp only
+      rw [Set.indicator_of_mem hmem]
+      calc ENNReal.ofReal (Real.exp (lam * (Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N
+            (PartitionProofs.tail k hkN X) + (q N * ∑ i : Fin N, if (i : ℕ) < k then ∑ j ∈ Finset.Ioi i,
+            centered (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) (X i) (X j)
+          else 0))))
+          ≤ ENNReal.ofReal (Real.exp (880 * β * k) * Real.exp (lam * Bkernel (mu g ρ)
+              (fun x y : Position g => hKernel g a N (x.val - y.val)) N (PartitionProofs.tail k hkN X))) := by
+            apply ENNReal.ofReal_le_ofReal
+            rw [← Real.exp_add]
+            apply Real.exp_le_exp.2
+            nlinarith [hlamMk, habs]
+        _ = ENNReal.ofReal (Real.exp (880 * β * k)) * ENNReal.ofReal (Real.exp (lam * Bkernel (mu g ρ)
+              (fun x y : Position g => hKernel g a N (x.val - y.val)) N (PartitionProofs.tail k hkN X))) := by
+            rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
+    · exact zero_le
+  have hOS := hOSE (Position g) (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val))
+    (C * a ^ 2) (C * a) hKD N (N - k) (by omega) (by omega) lam hsmall
+  calc ∫⁻ X, (if Rval g a X ≤ 100 then ENNReal.ofReal (Real.exp (lam * Dval g a ρ X)) else 0)
+        ∂(markedLaw g ρ k x)
+      ≤ ∫⁻ X, G (PartitionProofs.tail k hkN X) ∂(markedLaw g ρ k x) := lintegral_mono hpt
+    _ = ∫⁻ Y, G Y ∂(Measure.map (PartitionProofs.tail k hkN) (markedLaw g ρ k x)) :=
+        (lintegral_map hGm (PartitionProofs.measurable_tail k hkN)).symm
+    _ = ∫⁻ Y, G Y ∂(Measure.pi fun _ : Fin (N - k) => mu g ρ) := by
+        rw [PartitionProofs.fm_tail_law g Cρ ρ hρ k hkN x]
+    _ = ENNReal.ofReal (Real.exp (880 * β * k)) * ∫⁻ Y, res.indicator (fun Y => ENNReal.ofReal
+          (Real.exp (lam * Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N Y)))
+          Y ∂(Measure.pi fun _ : Fin (N - k) => mu g ρ) := by
+        rw [hG_def]
+        exact lintegral_const_mul _ hIm
+    _ = ENNReal.ofReal (Real.exp (880 * β * k)) * ∫⁻ Y in res, ENNReal.ofReal
+          (Real.exp (lam * Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N Y))
+          ∂(Measure.pi fun _ : Fin (N - k) => mu g ρ) := by
+        rw [lintegral_indicator hres]
+    _ ≤ ENNReal.ofReal (Real.exp (880 * β * k)) * ENNReal.ofReal (Real.exp (C1 * lam ^ 2 * (C * a))) :=
+        mul_le_mul_of_nonneg_left hOS zero_le
+    _ ≤ ENNReal.ofReal (Real.exp (880 * β * k + C1 * (64 * β ^ 2) * (C * a))) := by
+        rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
+        apply ENNReal.ofReal_le_ofReal
+        rw [← Real.exp_add]
+        apply Real.exp_le_exp.2
+        nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hl2 hC1.le)
+          (mul_nonneg hC.le (sq_nonneg a)), mul_nonneg hC.le ha.le]
 
 end ThermalChaos.StopProofs

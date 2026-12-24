@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 47 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 55 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -20,9 +20,12 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md`, `blueprint/lean/{Partition,Stop,Chaos,Paths,Final}Proofs.lean` | proof plan complete (auditor); all statements judged true |
 | Equilibrium ED | `Setting/Equilibrium/Reference.lean` | ED1–ED3 PROVED up to EC (dot P); ED4 in progress |
-| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; `Bound.lean` PROVED up to `partition_estimate`: `repel_kl_bound`, `repel_marginal_tv` closed CONDITIONALLY |
-| Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | `Marks/{Tail,Fixed}.lean` PROVED; `fixed_marks_partition` closed CONDITIONALLY (it uses the open `smooth_B_lower`; not counted as proved); `Kernel/{Potential,Bounds}.lean` PROVED, `jKernel_potential`, `split_kernel`, `hKernel_data`, `split_decomposition` closed: block Split PROVED (haikuC65) |
+| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; `Bound.lean` PROVED: `repel_kl_bound`, `repel_marginal_tv` closed |
+| Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | `Marks/{Tail,Fixed}.lean` PROVED; `fixed_marks_partition` closed; `Kernel/{Potential,Bounds}.lean` PROVED, `jKernel_potential`, `split_kernel`, `hKernel_data`, `split_decomposition` closed: block Split PROVED (haikuC65) |
 | Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0 PROVED (dot P, `Stop/Shared/*.lean`: `ball_integral`, `initialLaw_split`, `marked_pair`, `exit_markov_of`); ST-2 PROVED but for `initial_failure` (dot P, `Stop/Time/*.lean`), `stopTime_facts` closed; ST-3: `L_derivative`, `L_exit_variation`, `L_gradient_moments` closed: ST-3 PROVED (dot W1, `Stop/Smooth/*.lean`); ST-1 (`RowEst/Marks.lean` PROVED), then ST-4: haikuC68; ST-5, ST-6: haikuC69; PT-1: dot P (`Paths/Force/{Basic,Replacement}.lean` PROVED, `force_replacement` closed); CH-1: dot W1 (`Chaos/Prelude/Conditioning.lean` PROVED) |
 
-**Closed conditionally (not counted as proved):** `partition_estimate`, `fixed_marks_partition`, `repel_kl_bound`, `repel_marginal_tv`, and with them the headline `repulsive_entropy`.
-Their only open input is `smooth_B_lower` (haikuC67). Checked by computing the open statements on which each closed theorem depends.
+**No conditional closure is left** (2026-12-24, 10:58 UTC): `smooth_positive_form`, `smooth_B_lower` are PROVED (haikuC67, `Infra/Smooth/{PairIdentity,FormExpansion,LowerAssembly}.lean`),
+hence `partition_estimate`, `fixed_marks_partition`, `repel_kl_bound`, `repel_marginal_tv`. **The repulsive theorem is proved**: `repulsive_entropy_of_lemmas` (`Final/Assembly.lean`), standard
+axioms, has the statement of the headline `repulsive_entropy`; the headline itself (in `Setting/Law.lean`, before its proof in the import order) is replaced at the end, as in Part D.
+`equilibrium_regular` (haikuC66), `referenceFlow_facts`, `path_events_measurable` (dot P) are PROVED: the block Setting/Equilibrium and the block Infra are complete.
+In progress: ST-1, ST-4 haikuC68; ST-5, ST-6 haikuC69; ST-7, ST-8 haikuC70; FN-1, PT-4 haikuC71; PT-1 dot P; CH-1, CH-2 dot W1.
