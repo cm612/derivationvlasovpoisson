@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.VisitTwo
 public import ChaosF.Section3.Proofs.ForestRate
 import ChaosF.Section3.SamplingDefs
 
@@ -26,8 +27,8 @@ theorem visit_probability (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
       ∀ N : ℕ, N₀ ≤ N → ∀ t₀ ∈ Icc 0 T,
         (∀ τ : VisitTest, τ.Ok φ t₀ N m → markLaw f t₀ {z | ∃ u, τ.Hit φ t₀ K u z} ≤ ENNReal.ofReal (C * τ.mean)) ∧
         ∀ τ τ' : VisitTest, τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m → ∀ D' : ℝ, 0 < D' →
-          markLaw f t₀ {z | τ.Hit₂ φ t₀ K D' τ' z z} ≤ ENNReal.ofReal (C * τ.mean₂ D' τ') := by
-  sorry
+          markLaw f t₀ {z | τ.Hit₂ φ t₀ K D' τ' z z} ≤ ENNReal.ofReal (C * τ.mean₂ D' τ') :=
+  ChaosF.Proofs.visit_probability_proof T pad Cf cf K hK m
 
 /-- The simultaneous counts for one test and for a pair of tests, after the omission of `O_a(p)` labels (L1542-1552). -/
 theorem visit_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
