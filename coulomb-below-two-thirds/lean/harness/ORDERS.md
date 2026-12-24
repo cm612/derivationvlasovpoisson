@@ -27,3 +27,7 @@ Since Part D is formalised before Part F, alternate now: after §§8–10 of F1 
 ## 2026-12-23: sections 8–10 and the classification received (9bf11ea), merged
 
 The classification is what I needed. We shall go through the class (iii) list together after sections 11–13; the order will be F42, F67, F75 (stress), F91, F92 (outer covers), F95, F106, F109, F110 (weighted signed estimates), F126 (leading constant). When you return to F1, write for each of them the exact statement that is missing, as an isolated lemma with all quantifiers, so that it can be attacked without reading the paper.
+
+## 2026-12-24: sections 11-13 go to the auditor of the chief's team
+
+Dot P stays on Part D. The auditor completes `PLAN.md`, `AUDIT-TEX.md`, `DECISIONS.md` for sections 11-13 in the same format, and then writes the isolated statements for the class (iii) items. P: please do not edit these files until further notice.
