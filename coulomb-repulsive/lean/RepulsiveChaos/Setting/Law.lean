@@ -77,23 +77,8 @@ def MainConclusion (δ σ T C c : ℝ) (f : ℝ → Phase → ℝ) (N : ℕ) : P
     tvDist (marginal (particleLaw (N := N) δ σ f t) m hm) (productLaw f t m) / 2 ≤
       C * Real.sqrt ((m : ℝ) * likelihoodScale δ N / N)
 
-/-- T1: constants before the particular f and N; N=1 included. OPEN. -/
-theorem repulsive_main (δ σ T pad Cdata cdata : ℝ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ ≤ δ/1000)
-    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < Cdata) (hc : 0 < cdata) :
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
-      ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
-      ∀ N : ℕ, 1 ≤ N → MainConclusion δ σ T C c f N := by
-  sorry
-
-/-- T2: extended core exponent (remark after I:result). OPEN. -/
-theorem repulsive_main_extended (δ σ T pad Cdata cdata : ℝ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < Cdata) (hc : 0 < cdata) :
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
-      ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
-      ∀ N : ℕ, 1 ≤ N → MainConclusion δ σ T C c f N := by
-  sorry
+/-! The headline theorems `repulsive_main`, `repulsive_main_extended` are in `Final/Headline.lean`, the example
+`repulsive_example` is in `Final/ExampleHeadline.lean`: this file is below the whole proof. -/
 
 /-- Explicit exact datum from lines 122–127, not Part A's other sample. -/
 noncomputable def exampleShape (z : Phase) : ℝ :=
@@ -101,13 +86,6 @@ noncomputable def exampleShape (z : Phase) : ℝ :=
 
 noncomputable def exampleDensity (z : Phase) : ℝ :=
   exampleShape z / (∫ y, exampleShape y)
-
-/-- S4: non-vacuity and nonstationarity; high regularity not assumed. OPEN. -/
-theorem repulsive_example :
-    ∃ T pad C c : ℝ, ∃ f : ℝ → Phase → ℝ,
-      RepulsiveData T pad C c f ∧ f 0 = exampleDensity ∧
-      (∃ t ∈ Ioc 0 T, ∃ z, f t z ≠ f 0 z) := by
-  sorry
 
 /-- T2: linear core can have arbitrarily long residence, as x'' = 2x. -/
 theorem linear_core_residence (T : ℝ) (hT : 0 ≤ T) :

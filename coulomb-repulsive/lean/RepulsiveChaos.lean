@@ -9,3 +9,6 @@ public import RepulsiveChaos.Infra.Coarea
 public import RepulsiveChaos.Long.Endgame
 
 public import RepulsiveChaos.Final.Main
+public import RepulsiveChaos.Final.Headline
+public import RepulsiveChaos.Final.ExampleHeadline
+public import RepulsiveChaos.Final.Claims

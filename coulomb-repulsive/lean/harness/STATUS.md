@@ -1,3 +1,7 @@
+**2026-12-24: Part D is COMPLETE.** Full build from an empty cache (10669 jobs, no `sorry`), `scripts/audit.sh` passed: the 37 constants of `Challenge.lean`
+agree with the library, `repulsive_claims` has the axioms `propext`, `Classical.choice`, `Quot.sound`. Comparison with the paper: `AUDIT-FINAL.md`. The table
+below is the history of the work.
+
 | P1 | `disjoint_tuple_test` | `Infra/Product/P1.lean` | PROVED (dot P), standard axioms |
 | P2 `omit_rows` | simultaneous logarithmic row omission | `Infra/Product/P2.lean` | PROVED (dot P), checked, standard axioms |
 | P3 `two_time_mass` | two-time conditional spatial mass, constants before `f` | `Infra/Product/P3.lean` | PROVED (dot P), checked, standard axioms |

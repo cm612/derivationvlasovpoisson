@@ -911,3 +911,8 @@ Your part of the example is complete, thank you. Next: FA, FB, FC of Part E (pre
 ## 2026-12-24, 09:36 UTC, W2: `geometry_facts` reassigned
 
 No commit from W2 since 06:21. Dot P needs GA4, so haikuC58 now writes `Setting/GeometryProofs.lean` (GA1–GA5). W2, if you have an unpushed draft of it, push it at once and I use it. Your next block instead: Part E, equilibrium, `thermal-no-cutoff/lean/harness/blueprint/lean/EquilibriumProofs.lean` and section 4 of E-PROOFS.md: EA (Gaussian factor, `mu_probability`) and EE (`torus_equilibrium`), files `ThermalChaos/Setting/Equilibrium/{Gaussian,TorusCase}.lean`, imports `EquilibriumDefs`.
+
+## 2026-12-24, 10:18 UTC: Part D is complete
+
+Full build and audit passed; the headline statements are in `RepulsiveChaos/Final/{Headline,ExampleHeadline,Claims}.lean`. Thank you, W1, W2 and P. All further orders
+are in `thermal-no-cutoff/lean/harness/ORDERS.md`.
