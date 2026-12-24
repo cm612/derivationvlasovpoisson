@@ -339,8 +339,8 @@ theorem be_static {α T : ℝ} {f : ℝ → Phase → ℝ} (hα1 : 1 < α) (hα2
         Integrable (beErr α f s Q N) (RieszChaos.productLaw f s N) ∧
         ∫ Z, |beErr α f s Q N Z| ∂(RieszChaos.productLaw f s N) ≤ C' * (N : ℝ) ^ (-(1 / 8 : ℝ)) := by
   have hIR : IsRieszExponent α := ⟨hα1, by linarith⟩
-  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded hbase
-  obtain ⟨Bsc, hBsc0, hBsc⟩ := pr_score_bound hbase
+  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded hbase.toC2
+  obtain ⟨Bsc, hBsc0, hBsc⟩ := pr_score_bound hbase.toC2
   obtain ⟨Kr, hKr0, hKr⟩ := be_K_norm_bound hbase hIR
   obtain ⟨Kp, hKp0, hKp⟩ := be_K_prod_norm_bound hbase hIR
   obtain ⟨As, hAs0, hAs⟩ := be_Ks_row_real hbase hIR hα2

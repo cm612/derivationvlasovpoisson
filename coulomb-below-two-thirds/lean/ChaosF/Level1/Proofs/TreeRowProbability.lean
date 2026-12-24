@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Level1.Proofs.TreeMean
 public import RepulsiveChaos.Infra.Product
 

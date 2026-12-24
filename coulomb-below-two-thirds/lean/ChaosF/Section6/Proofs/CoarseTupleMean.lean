@@ -1,6 +1,6 @@
 module
 public import ChaosF.Level1.Proofs.TreeMean
-public import Mathlib
+public import ChaosF.MathlibImports
 
 @[expose] public section
 namespace ChaosF.Proofs

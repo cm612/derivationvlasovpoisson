@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
@@ -41,7 +42,7 @@ theorem pr_integral_lineDeriv_eq_zero {E : Type*} [NormedAddCommGroup E] [Normed
 
 /-- The time derivative of the base profile at interior times, from the Vlasov equation:
 `∂_t f_t(z) = -Df_t(z) (v, E_t(x))` (TeX 88–90, 106–110). -/
-theorem pr_hasDerivAt_time {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_hasDerivAt_time {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ Set.Ioo 0 (T + 1)) (z : Phase) :
     HasDerivAt (fun s => f s z)
       (-(fderiv ℝ (f t) z (velocity z, rieszField α f t (position z)))) t := by
@@ -179,10 +180,10 @@ theorem pr_rpow_neg_nat {b : ℝ} (hb : 0 < b) (k : ℕ) : b ^ (-(k : ℝ)) = (b
   rw [Real.rpow_neg hb.le, Real.rpow_natCast]
 
 /-- Decay of the velocity derivative `‖Df_t(z)‖ ≤ C ⟨z⟩^{-8}` on `[0, T+1]`. -/
-theorem pr_decay_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_decay_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖fderiv ℝ (f t) z‖ ≤ C * japaneseBracket z ^ (-(8 : ℝ)) := by
-  obtain ⟨C, hC0, hC⟩ := h.schwartz.bound 1 9
+  obtain ⟨C, hC0, hC⟩ := h.rapid_decay_two 1 (by norm_num) 9
   refine ⟨C, hC0, fun t ht z => ?_⟩
   have hb1 : 1 ≤ japaneseBracket z := by
     unfold japaneseBracket phaseNormSq
@@ -201,10 +202,10 @@ theorem pr_decay_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfil
   nlinarith [hmono, hk]
 
 /-- Decay of the value `‖f_t(z)‖ ≤ C ⟨z⟩^{-8}` on `[0, T+1]`. -/
-theorem pr_decay_value {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_decay_value {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
       ‖f t z‖ ≤ C * japaneseBracket z ^ (-(8 : ℝ)) := by
-  obtain ⟨C, hC0, hC⟩ := h.schwartz.bound 0 9
+  obtain ⟨C, hC0, hC⟩ := h.rapid_decay_two 0 (by norm_num) 9
   refine ⟨C, hC0, fun t ht z => ?_⟩
   have hb1 : 1 ≤ japaneseBracket z := by
     unfold japaneseBracket phaseNormSq
@@ -229,7 +230,7 @@ theorem pr_integrable_of_decay {g : Phase → ℝ} (hg : Continuous g) {K : ℝ}
   exact hI.mono' hg.aestronglyMeasurable (Filter.Eventually.of_forall hK)
 
 /-- The Riesz field, as a function of the phase variable, is continuous (Lipschitz bound). -/
-theorem pr_field_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_field_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Continuous fun z : Phase => rieszField α f t (position z) := by
   obtain ⟨L, _, hL⟩ := h.field_boundedLipschitz.lipschitz
@@ -259,12 +260,12 @@ theorem pr_norm_velocity_le (z : Phase) (i : Fin 3) :
   linarith
 
 /-- `c · f_t` is integrable for a continuous coefficient with linear growth bound. -/
-theorem pr_int_coeff_value {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_int_coeff_value {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {c : Phase → ℝ} (hc : Continuous c)
     {K : ℝ} (hK0 : 0 ≤ K) (hcb : ∀ z : Phase, ‖c z‖ ≤ K * japaneseBracket z) :
     Integrable fun z => c z * f t z := by
   obtain ⟨CF, hCF0, hCF⟩ := pr_decay_value h
-  refine pr_integrable_of_decay (K := K * CF) (hc.mul (h.schwartz.contDiff t ht).continuous)
+  refine pr_integrable_of_decay (K := K * CF) (hc.mul (h.contDiff_two t ht).continuous)
     (fun z => ?_)
   have hb : 0 < japaneseBracket z := lt_of_lt_of_le (by positivity) (pr_jb_ge z)
   rw [norm_mul]
@@ -274,14 +275,14 @@ theorem pr_int_coeff_value {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
     _ = K * CF * japaneseBracket z ^ (-(7 : ℝ)) := by rw [pr_rpow_neg_succ hb]
 
 /-- `c · ∂_dir f_t` is integrable for `‖dir‖ ≤ 1`. -/
-theorem pr_int_coeff_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_int_coeff_fderiv {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {c : Phase → ℝ} (hc : Continuous c)
     {K : ℝ} (hK0 : 0 ≤ K) (hcb : ∀ z : Phase, ‖c z‖ ≤ K * japaneseBracket z)
     {dir : Phase} (hdir : ‖dir‖ ≤ 1) :
     Integrable fun z => c z * fderiv ℝ (f t) z dir := by
   obtain ⟨CD, hCD0, hCD⟩ := pr_decay_fderiv h
   have hfd : Continuous fun z => fderiv ℝ (f t) z :=
-    (h.schwartz.contDiff t ht).continuous_fderiv (by simp)
+    (h.contDiff_two t ht).continuous_fderiv (by simp)
   refine pr_integrable_of_decay (K := K * CD) (hc.mul (hfd.clm_apply continuous_const))
     (fun z => ?_)
   have hb : 0 < japaneseBracket z := lt_of_lt_of_le (by positivity) (pr_jb_ge z)
@@ -314,10 +315,10 @@ theorem pr_jb_one_le (z : Phase) : 1 ≤ japaneseBracket z := by
 
 /-- The core centring identity: `∫ Df_t(z)(v, E_t(x)) dz = 0` for `t ∈ [0, T+1]`
 (TeX 380–382, velocity integration of a gradient). -/
-theorem pr_core_identity {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_core_identity {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ z : Phase, fderiv ℝ (f t) z (velocity z, rieszField α f t (position z)) = 0 := by
-  have hF : Differentiable ℝ (f t) := (h.schwartz.contDiff t ht).differentiable (by simp)
+  have hF : Differentiable ℝ (f t) := (h.contDiff_two t ht).differentiable (by simp)
   obtain ⟨CE, hCE0, hCE⟩ := h.field_boundedLipschitz.bounded
   have hEc : Continuous fun z : Phase => rieszField α f t (position z) :=
     pr_field_continuous h ht
@@ -368,7 +369,7 @@ theorem pr_core_identity {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfi
   simp only [hzA, hzB, Finset.sum_const_zero, add_zero]
 
 /-- The Vlasov drift is bounded by `K ⟨z⟩^{-7}` uniformly for `s ∈ [0, T+1]`. -/
-theorem pr_drift_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_drift_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ s ∈ profileTimeInterval T, ∀ z : Phase,
       ‖-(fderiv ℝ (f s) z (velocity z, rieszField α f s (position z)))‖ ≤
         K * japaneseBracket z ^ (-(7 : ℝ)) := by
@@ -401,7 +402,7 @@ theorem pr_drift_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile
     _ = CD * (2 + CE) * japaneseBracket z ^ (-(7 : ℝ)) := by rw [pr_rpow_neg_succ hb]
 
 /-- Time derivative of the mass at interior times vanishes. -/
-theorem pr_mass_hasDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_mass_hasDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ Set.Ioo 0 (T + 1)) :
     HasDerivAt (fun s => ∫ z : Phase, f s z) 0 t := by
   obtain ⟨K, hK0, hK⟩ := pr_drift_bound h
@@ -414,9 +415,9 @@ theorem pr_mass_hasDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
     (x₀ := t) (s := Set.Ioo 0 (T + 1)) (bound := fun z => K * japaneseBracket z ^ (-(7 : ℝ)))
     (Ioo_mem_nhds ht.1 ht.2)
     (Filter.eventually_of_mem (Ioo_mem_nhds ht.1 ht.2) fun s hs =>
-      (h.schwartz.contDiff s (Set.Ioo_subset_Icc_self hs)).continuous.aestronglyMeasurable)
+      (h.contDiff_two s (Set.Ioo_subset_Icc_self hs)).continuous.aestronglyMeasurable)
     (h.classical.integrable t hIcc)
-    ((((h.schwartz.contDiff t hIcc).continuous_fderiv (by simp)).clm_apply
+    ((((h.contDiff_two t hIcc).continuous_fderiv (by simp)).clm_apply
       ((continuous_snd).prodMk (pr_field_continuous h hIcc))).neg).aestronglyMeasurable
     (Filter.Eventually.of_forall fun z s hs => hK s (Set.Ioo_subset_Icc_self hs) z)
     hbI
@@ -428,20 +429,20 @@ theorem pr_mass_hasDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
   exact this
 
 /-- Continuity of the mass `s ↦ ∫ f_s` on `[0, T+1]` (dominated convergence). -/
-theorem pr_mass_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_mass_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ContinuousOn (fun s => ∫ z : Phase, f s z) (profileTimeInterval T) := by
   obtain ⟨C, hC0, hC⟩ := pr_decay_value h
   have hbI : Integrable (fun z : Phase => C * japaneseBracket z ^ (-(8 : ℝ))) :=
     (pr_jb_rpow_integrable (r := 8) (by norm_num)).const_mul C
   refine continuousOn_of_dominated (bound := fun z => C * japaneseBracket z ^ (-(8 : ℝ)))
-    (fun s hs => (h.schwartz.contDiff s hs).continuous.aestronglyMeasurable)
+    (fun s hs => (h.contDiff_two s hs).continuous.aestronglyMeasurable)
     (fun s hs => Filter.Eventually.of_forall fun z => hC s hs z) hbI
     (Filter.Eventually.of_forall fun z => ?_)
   exact h.classical.contDiffOn.continuousOn.comp (continuousOn_id.prodMk continuousOn_const)
     (fun s hs => ⟨hs, Set.mem_univ z⟩)
 
 /-- Mass conservation (TeX 85, 106–114): `∫ f_t dz = 1` for all `t ∈ [0, T+1]`. -/
-theorem pr_mass_one {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_mass_one {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∀ t ∈ profileTimeInterval T, ∫ z : Phase, f t z = 1 := by
   have hT := h.hT
   have hpos : (0 : ℝ) < T + 1 := by linarith

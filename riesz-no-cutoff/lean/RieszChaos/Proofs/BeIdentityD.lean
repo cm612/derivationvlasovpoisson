@@ -33,7 +33,7 @@ theorem bi_RP_integrable (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
   have : IsProbabilityMeasure (vlasovMeasure f s) :=
     D.base.frame.isProbabilityMeasure_vlasovMeasure (isProbabilityMeasure_vlasovMeasure_zero hbase) hs
   obtain ⟨C, hC0, hC⟩ := D.bounded
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
   have hmB : Measurable (D.base.Φ 0 s) := (D.base.frame.pushes_measure_backward s hs).measurable
   have hPm : Measurable (fun p : Phase × Phase => D.Pkernel s t p.1 p.2) :=
     (D.phase_contDiff s hs t ht).continuous.measurable

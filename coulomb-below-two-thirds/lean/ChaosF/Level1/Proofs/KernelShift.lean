@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Level0.Proofs.FaaScaling
 
 @[expose] public section

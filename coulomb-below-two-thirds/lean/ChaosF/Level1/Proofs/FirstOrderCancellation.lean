@@ -3,6 +3,7 @@ module
 public import ChaosF.Setting.Basic
 public import ChaosF.Level1.Proofs.FirstOrderHelpers
 public import ChaosF.Level1.Proofs.TaylorBall
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import ChaosF.Level0.Proofs.InducedMatching
 public import ChaosF.Level0.Proofs.Colour
 public import ChaosF.Level0.Proofs.RowSum
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product
 

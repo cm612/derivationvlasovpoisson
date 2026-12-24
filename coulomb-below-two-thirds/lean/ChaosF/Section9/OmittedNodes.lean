@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section9.Proofs.OmiMixed
+public import ChaosF.Section9.Proofs.OmiFar
 public import ChaosF.Section9.Proofs.OmiProjection
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section4.Frame
@@ -34,15 +36,15 @@ theorem far_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
       Tested (N := N) E a mt fun Z te => ∀ i, ∀ t₁ ∈ Icc 0 te, ∀ t₂ ∈ Icc t₁ te, let Λ := C * logScale N ^ m
         (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖ ∧ ‖(Z u i).1 - (Z u i').1‖ ≤ 2 * scTau N), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤
             Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) * (scTau N + likelihoodScale N * charge N / dm N ^ 2) ∧
-        (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) := by
-  sorry
+        (∫ u in t₁..t₂, ∑ i' ∈ Finset.univ.filter (fun i' => i' ≠ i ∧ dm N ≤ ‖(Z u i).1 - (Z u i').1‖), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) :=
+  ChaosF.Proofs.omi_far_rows T pad Cf cf a ha
 
 /-- **Pairs with exactly one label in `𝓤`** (L11224-11234): absolute impulse below `d_-`, per block. -/
 theorem mixed_pairs (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (Z : ℝ → Config N), E.Solution Z → ∀ te ∈ Icc 0 T, ∀ R : Run N, R.Valid E Z te pad Cf cf r →
       ∀ l < nSteps (blockLen T N) te, (∫ u in (startOf (blockLen T N) l)..(endOf (blockLen T N) te l), ∑ i ∈ R.U E Z te l,
-        ∑ i' ∈ Finset.univ.filter (fun i' => i' ∉ R.U E Z te l ∧ ‖(Z u i).1 - (Z u i').1‖ ≤ dm N), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scBigH N) := by
-  sorry
+        ∑ i' ∈ Finset.univ.filter (fun i' => i' ∉ R.U E Z te l ∧ ‖(Z u i).1 - (Z u i').1‖ ≤ dm N), charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scBigH N) :=
+  ChaosF.Proofs.omi_mixed_pairs T pad Cf cf r hr
 
 /-- **Bounded sets** (`I:wbglobal` with `r F ≤ C s²`, L11236-11238): the internal `F ω` of a set of at most `m₁` labels with exterior impulse `E'` on an interval of length at most one. -/
 theorem bounded_set (m₁ : ℕ) :

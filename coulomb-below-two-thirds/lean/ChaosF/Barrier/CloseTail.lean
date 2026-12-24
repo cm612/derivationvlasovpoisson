@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.ClusterTailMain
 public import ChaosF.Barrier.PairTailMain
 public import ChaosF.Barrier.ProbCluster

@@ -125,7 +125,7 @@ theorem exists_regularisedBackwardData_proof {α T : ℝ} {f : ℝ → Phase →
     {χ : ℝ → ℝ} (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) :
     Nonempty (RegularisedBackwardData α T f χ R) := by
   have := isProbabilityMeasure_vlasovMeasure_zero hbase
-  obtain ⟨base⟩ := exists_linearisedPropagatorData_proof hα hbase
+  obtain ⟨base⟩ := exists_linearisedPropagatorData_proof hα hbase.toC2
   obtain ⟨TR, hrep⟩ := bd_TR_exists hα hbase base.frame hχ hR
   have hTc : ContinuousOn TR (profileTimeInterval T) :=
     rb_regTR_continuousOn hα hbase hχ hR base.frame hrep

@@ -70,7 +70,7 @@ theorem aeStronglyMeasurable_pulledBackKernel_joint (hbase : BaseProfile α T f)
     exact ⟨hq.1, mem_univ _⟩
   have hvelC : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1)) S3 :=
-    (pr_score_continuousOn hbase).comp hmapVel hmapVel_map
+    (pr_score_continuousOn hbase.toC2).comp hmapVel hmapVel_map
   have hvelAE : AEMeasurable
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1))
       (μ3.restrict S3) :=

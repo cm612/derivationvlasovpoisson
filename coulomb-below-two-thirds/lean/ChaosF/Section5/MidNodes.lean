@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section5.Proofs.CoefClass
+public import ChaosF.Section5.Proofs.WeightedError
+public import ChaosF.Section5.Proofs.FutureVisitError
+public import ChaosF.Section4.PointwiseNodes
+public import ChaosF.Section4.StepNodes
 public import ChaosF.Section5.Proofs.MidTransport
 public import ChaosF.Section5.Proofs.VisitRows
 public import ChaosF.Section5.Proofs.CanonLists
@@ -10,6 +15,7 @@ public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
 public import ChaosF.Section5.Proofs.MidSplitParameters
 public import ChaosF.Section5.MidDefs
+public import ChaosF.Section5.Proofs.CoefLists
 
 /-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
 
@@ -203,16 +209,20 @@ theorem future_visit_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ 
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
           ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤
             C * logScale N ^ m * (scH N * (CPlus (E.ε N) (scH N) (scd N) N + aStar N) * Q.m N + aStar N * Q.r +
-              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) := by
-  sorry
+              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) :=
+  ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+    (S4.pointwise_difference χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
+    (S4.force_difference_sum χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
 
 /-- **`w:all`** (L4517-4531). -/
 theorem weighted_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
-          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.U N / Q.ell * Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.U N / Q.ell * Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+    (future_visit_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+    (S4.force_difference_sum χ hχ T pad Cf cf (a+1) (by linarith) r hr Cl ml m₁)
 
 /-! ## The first variation with truncated impulses: tests for the product law at `b` -/
 
@@ -227,8 +237,8 @@ theorem coef_lists (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
           (∀ i ∈ Dᶜ, ((Finset.univ.filter fun k => tStar N < ‖A i k‖ ∨ tStar N < ‖A k i‖).card : ℝ) ≤ C * logScale N ^ m) ∧
           (∀ i ∈ Dᶜ, ∀ k, ‖A i k‖ ≤ Real.sqrt (scH N / likelihoodScale N)) ∧
           (∀ i ∈ Dᶜ, ∀ k, tStar N < ‖A i k‖ → ‖(w i).1 - (w k).1‖ ≤ C * logScale N ^ m * scH N) ∧
-          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 
 /-- **`I:coeff`** for a prescribed class `J` of sources (L4766-4832). -/
 theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
@@ -237,8 +247,8 @@ theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
         ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
           ∀ ell ∈ Ioc (0 : ℝ) 1, ∀ g : Phase → Phase × ℝ, IsClip ell (tStar N) g → let ci := fun i => ∑ k ∈ J.erase i, g (coefA I E back M w i k)
             (∀ i ∈ Dᶜ, ‖ci i‖ ≤ C * logScale N ^ m * min (ell + tStar N + eStar N) (Real.sqrt (scH N / likelihoodScale N) + tStar N + eStar N)) ∧
-            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
 
 /-- **`central:light`** (L4652-4766): the full rows of the small impulses, outside `O_L(p)` balls of radius `O_L(h)`, are controlled by `O_L(1)` families of balls with few members. -/
 theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :

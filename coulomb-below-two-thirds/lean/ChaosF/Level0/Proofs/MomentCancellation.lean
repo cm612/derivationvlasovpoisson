@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
+public import Mathlib.Analysis.Calculus.Taylor
 
 @[expose] public section
 namespace ChaosF.Proofs

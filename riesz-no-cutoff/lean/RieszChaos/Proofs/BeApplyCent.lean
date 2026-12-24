@@ -173,7 +173,7 @@ theorem be_K_row_int (h : BaseProfile α T f) (hα : IsRieszExponent α) {s : �
 /-- The mean of the Riesz kernel against `f_s dz` is the Riesz field. -/
 theorem be_E_eq (h : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T) (x : Pos) :
     ∫ y : Phase, rieszKernel α (x - y.1) ∂(vlasovMeasure f s) = rieszField α f s x :=
-  (pr_vlasov_integral h hs (fun y : Phase => rieszKernel α (x - y.1))).trans
+  (pr_vlasov_integral h.toC2 hs (fun y : Phase => rieszKernel α (x - y.1))).trans
     (pr_riesz_fubini h hs x)
 
 /-- Pointwise bound of the linearised kernel by the Riesz kernel and the field. -/
@@ -193,8 +193,8 @@ theorem be_pair_ibp (h : BaseProfile α T f) (hα : IsRieszExponent α) {s : ℝ
         ∂(vlasovMeasure f s)
       = -∫ w, Q w c * linearisedKernel α f s w d ∂(vlasovMeasure f s) := by
   haveI := be_prob_vlasov h hs
-  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound h
+  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h.toC2
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound h.toC2
   have hq : ContDiff ℝ 1 (fun w : Phase => Q w c) :=
     hQ.comp (contDiff_id.prodMk contDiff_const)
   have ha : Measurable (fun x : Pos => rieszKernel α (x - d.1) - rieszField α f s x) :=
