@@ -399,3 +399,6 @@ Both pick the saving `c = 0.00001`. For the marker the outer suffix determines t
 
 ### W1 — F S4.packing_row COMPLETE
 `Section4/Proofs/PackingRow.lean`; close `exact Proofs.packing_row_proof`. Reuses Part D's `ball_packing_multiplicity` and `dyadic_inverse_cube_sum`, rescaling by Nd, so tail ≤d⁻³ and shells sum ≤900 M log(2N)/d³ including N=1. Standard axioms only. For local verification I compiled the original Part D packing/column files using a temporary CubeMeasure module retaining exactly the existing pressure_ball_mass/volume declarations and proofs, no changes in repo. Ordinary integrated build for chief. Next speed_tail.
+
+### W1 — F S6.not_candidate COMPLETE
+`Section6/Proofs/NotCandidate.lean`; close `exact Proofs.not_candidate_proof P hP Bs T pad Cf cf A hA`. Reuses absolute cap and proves nonzero work forces fine visit and fast speed; the unit offset changes each characteristic by ≤2R on whole short interval via forward/backward Gronwall. Thus coarse relative distance ≤7R and relative velocity ≥b/2 (8R≤b). Standard axioms only. Next xval_cap_ind and xval_measurable.
