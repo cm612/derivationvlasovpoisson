@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Smooth.ExitL
 public import ThermalChaos.Stop.Smooth.Jump
 public import ThermalChaos.Stop.Smooth.Tail
 public import ThermalChaos.Stop.Smooth.Moments
@@ -106,7 +107,7 @@ theorem L_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : ℝ)
         Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
           initialLaw g β ρ N (exitEvent g s a ρ M A T N
               (fun t Y => Kfun M A t ≤ |Lval g a ρ (configPos Y)|)) ≤
-            ENNReal.ofReal (C * Real.exp (-c * M) + timeWeight C M A T / N) := by
-  sorry
+            ENNReal.ofReal (C * Real.exp (-c * M) + timeWeight C M A T / N) :=
+  StopProofs.L_exit_proof g hg s β Cρ a hβ hCρ hrow
 
 end ThermalChaos

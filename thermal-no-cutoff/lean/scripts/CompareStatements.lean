@@ -34,12 +34,15 @@ def attached : ConstantInfo → List Name
   | _ => []
 
 /-- Lean stores proofs inside definitions as lemmas `X._proof_k`, once per file, so `X` depends on the file. Replace each
-such lemma by the proposition which it proves: two proofs of one proposition are equal. -/
+such lemma by the proposition which it proves: two proofs of one proposition are equal. Likewise the auxiliary function
+`X.match_k` of a `match` is named after the first definition of the file which uses it, so it is replaced by its value. -/
 def eraseProofs (env : Environment) (e : Expr) : Expr :=
   e.replace fun
     | .const n ls =>
       if n.isInternal && (n.componentsRev.headD .anonymous).toString.startsWith "_proof_" then
         (env.find? n).map fun c => .app (.const `proofOf []) (c.type.instantiateLevelParams c.levelParams ls)
+      else if (n.componentsRev.headD .anonymous).toString.startsWith "match_" then
+        (env.find? n).bind fun c => c.value?.map (·.instantiateLevelParams c.levelParams ls)
       else none
     | _ => none
 
