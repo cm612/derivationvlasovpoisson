@@ -140,7 +140,7 @@ theorem large_group_tail (δ T pad Cdata cdata : ℝ) (hδ : 0 < δ) (hδ' : δ 
   sorry
 
 /-- (LG4) Tails of the cap `‖Z_i‖ ≤ N`: exponential moments of `f t` (`density_derivatives`, `j = 0`). -/
-theorem phase_cap_tail (δ T pad Cdata cdata : ℝ) :
+theorem phase_cap_tail (δ T pad Cdata cdata : ℝ) (hδ : 0 ≤ δ) :
     ∀ a : ℝ, ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
       ∀ N : ℕ, N₀ ≤ N → ∀ t ∈ Icc 0 T,
         productLaw f t N {Z : Config N | ∃ i, (N:ℝ) < ‖(Z i).1‖+‖(Z i).2‖} ≤
@@ -170,7 +170,7 @@ theorem ball_batch_tail (δ T pad Cdata cdata : ℝ) (A : ℝ) :
 /-- (LG7) Selection of the omitted set (deterministic, greedy): take a MAXIMAL family `𝓕` of pairwise disjoint heavy batches (a batch is a set of `K` labels inside one grid ball); `omitted := ⋃ 𝓕`.
 If fewer than `m` disjoint batches exist then `|𝓕| < m`, so `omitted.card ≤ m K`; by maximality every grid ball contains fewer than `K` labels outside `omitted`.
 With `K = K₀ ⌈L³⌉`, `m = ⌈p/(2K)⌉`: `omitted.card ≤ p` for `N ≥ N₀`.  LG6 summed over the `≤ N^{20}` grid points (`N^{20} N^{-A m} ≤ e^{-(a+1)p}` for `A` large) gives the probability. -/
-theorem heavy_batches_omit {N : ℕ} (hN : 2 ≤ N) (Z : Config N) (G : Finset (ℝ × Pos)) (K m : ℕ)
+theorem heavy_batches_omit {N : ℕ} (hN : 2 ≤ N) (Z : Config N) (G : Finset (ℝ × Pos)) (K m : ℕ) (hK : 1 ≤ K)
     (hfew : ¬ ∃ batches : Finset (Finset (Fin N)), batches.card = m ∧
       (∀ S ∈ batches, S.card = K ∧ ∃ g ∈ G, ∀ i ∈ S, ‖freePosition Z g.1 i-g.2‖ ≤ 11*groupRadius N) ∧
       (batches : Set (Finset (Fin N))).PairwiseDisjoint id) :
