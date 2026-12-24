@@ -978,3 +978,5 @@ S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Ker
 S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
 
 S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel checked.
+
+S6.initial_sum (W1): InitialScales.lean: strict cap and bad-row scale savings. Kernel checked.
