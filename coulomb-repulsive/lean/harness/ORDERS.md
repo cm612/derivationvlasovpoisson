@@ -846,3 +846,5 @@ LW2-4 `steps_facts` (`Comparison/Steps.lean`) and LW2-5 `pair_abs_facts` (`Compa
 Tier 0 items 1 and 2 of `thermal-no-cutoff/lean/harness/blueprint/E-PROOFS.md` (section 5) are now being written by haikuC55. If you have already written part of them, push it now and say so. Otherwise yours are **item 3** (`ThermalChaos/Setting/Oddness.lean`, copy of Part C `Setting/Oddness.lean`, without what depends on `Interaction`; needs `Infra/Torus/Prelude.lean` of haikuC55) and then **item 4** and `geometry_facts` (GA1–GA5, `Setting/GeometryProofs.lean`, no dependency on the prelude: you can start with these). Current state: `thermal-no-cutoff/lean/harness/STATUS.md`.
 
 LW2-11 `cross_bound` (`Comparison/Cross.lean`) is a theorem on `main` as well.
+
+LW2-10 `small_bound` (P, `be02720`) merged. Still open for `block_work_comparison`: LW2-3, -6 (haikuC53), LW2-7, -8 (haikuC54), LW2-14 (P), assembly (W1).
