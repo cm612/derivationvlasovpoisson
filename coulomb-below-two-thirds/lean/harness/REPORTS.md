@@ -832,3 +832,13 @@ Pinned direct Lean builds passed and all thirteen new declarations (including th
   ChaosF.Proofs.canon_rows_proof χ hχ Bs T pad Cf cf a ha
 ```
 Next: canon_lists.
+
+### P — S5.canon_lists COMPLETE (2026-12-24)
+
+Eight new proof modules. `CanonPairRemoval.lean` establishes exact signed one-label deletion and induction over arbitrary intermediate lists. `CanonListAlgebra.lean` bounds changes via the common retained set and the large signed rows; `CanonListSplit.lean` proves the exact weighted primitive split and symmetry; `CanonListDet.lean` proves both arbitrary-list and retained-sublist deterministic consequences (the clipping used internally to apply the global-cap removal lemma preserves every observed pair value). `CanonListScales.lean` checks that even the larger p₊² q/ρ internal-pair term is absorbed by pτ, and `CanonListAbsorb.lean` permits any positive exponents from the preceding primitive estimates. `CanonListSetup.lean` fixes confidence and union budgets. `CanonLists.lean` proves the exact frozen statement `canon_lists_proof`, with the canonical choice defined solely from t and the current configuration, not any later sublist.
+
+Pinned Lean direct builds and all fourteen named declarations audited in /tmp/CanonListsAudit.lean: standard axioms only, no sorryAx. Import `ChaosF.Section5.Proofs.CanonLists` and close the frozen root with:
+```lean
+  ChaosF.Proofs.canon_lists_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: visit_rows.
