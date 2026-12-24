@@ -292,20 +292,27 @@ theorem energy_path_contOn {X : Type*} [TopologicalSpace X] {S : Set X}
     (hA : ContinuousOn A S) (hB : ContinuousOn B S) : ContinuousOn (fun x => g (A x, B x)) S :=
   hg.comp_continuousOn (hA.prodMk hB)
 
-/-- (GB3) Gap along the time path of label `i` then along the chord `i → l`: for `ξ` in the unit ball, `Z_i(t), Z_i(s), Z_l(s)` in the metric ball (F7 first conjunct;
-here an hypothesis), `κ = metricKappa`, `R = metricRadius`:
-`gap_ξ(Z_l(s)) + κ ≤ 2 (gap_ξ(Z_i(t)) + κ) + 2C (|s-t| ∫_{[t,s]} metricKinetic_i + metricChord_{il}(s))`
-(`convex_gap_metric` twice, `(x+y)² ≤ 2x²+2y²`, `gapMetric² = κ + gap`, `Z' = frameH` for the path and `Z' = Z_i - Z_l` for the chord). -/
-theorem gap_square_bound (d : ℕ) (hd : 1 ≤ d) :
+/-- Squares of the gap metric on the ball: `gapMetric² = κ + supportGap`. -/
+theorem gapMetric_sq_eq {D : ℕ} (φ : Space D → ℝ) (hφ : ConvexLip φ) (c : Space D) (R κ : ℝ) (hκ : 0 ≤ κ)
+    (ξ w : Space D) (hw : w ∈ Metric.closedBall c R) :
+    gapMetric φ c ξ w R κ ^ 2 = κ + supportGap φ c ξ w R := by
+  unfold gapMetric
+  rw [Real.sq_sqrt]
+  have := supportGap_nonneg_any hφ c R ξ hw
+  linarith
+
+/-- (GB3 core) Squared gap difference along the time path of label `i` from `t` to `s`, then the chord `i → l` at `s`:
+`(gap_ξ(Z_l(s)) - gap_ξ(Z_i(t)))²` in the gap metric is at most `C (|s-t| ∫ metricKinetic_i + metricChord_{il}(s))`. -/
+theorem gap_square_diff (d : ℕ) (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d) (H : ℝ) (b : Frame)
       (φ : Space (d + 1) → ℝ), StressData p a → 0 < H → ConvexLip φ → ∀ ξ ∈ Metric.closedBall (0 : Space (d + 1)) 1,
       ∀ (i l : Fin n) (t s : ℝ), 0 ≤ t → 0 ≤ s → t ≤ H * p.T → s ≤ H * p.T →
       (∀ τ ∈ uIcc t s, frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p)) →
       frameZ a P H s b l ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) →
       0 < metricKappa p → metricKappa p ≤ metricRadius p →
-      supportGap φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) + metricKappa p ≤
-        2 * (supportGap φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) + metricKappa p) +
-        2 * C * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) + metricChord p a P H s b φ i l) := by
+      (gapMetric φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) (metricKappa p) -
+        gapMetric φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) (metricKappa p)) ^ 2 ≤
+        C * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) + metricChord p a P H s b φ i l) := by
   obtain ⟨C0, hC0, hpath⟩ := gapMetric_path_sq (d + 1) (by omega)
   refine ⟨2 * C0, by positivity, ?_⟩
   intro n p a P H b φ ha hH hφ ξ hξ i l t s ht hs htT hsT hball hsl hκ hκR
@@ -418,15 +425,65 @@ theorem gap_square_bound (d : ℕ) (hd : 1 ≤ d) :
     rw [e]
     have hC' : (y - x) ^ 2 ≤ C0 * (1 - 0) * metricChord p a P H s b φ i l := hCh
     linarith [hC']
-  have h1 : x ^ 2 ≤ 2 * w ^ 2 + 2 * (x - w) ^ 2 := by nlinarith [sq_nonneg (x - 2 * w)]
   have h2 : (x - w) ^ 2 ≤ 2 * (x - y) ^ 2 + 2 * (y - w) ^ 2 := by
     nlinarith [sq_nonneg ((x - y) - (y - w))]
-  have e2 : 2 * (2 * C0) * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) +
-      metricChord p a P H s b φ i l) =
-      4 * (C0 * |s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i)) +
-        4 * (C0 * metricChord p a P H s b φ i l) := by ring
-  rw [e2]
-  nlinarith [h1, h2, hA, hB, hx2, hw2, hy2]
+  have e3 : 2 * C0 * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) + metricChord p a P H s b φ i l) =
+      2 * (C0 * |s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i)) +
+        2 * (C0 * metricChord p a P H s b φ i l) := by
+    ring
+  rw [e3]
+  linarith [h2, hA, hB]
+
+/-- (GB3) Gap along the time path of label `i` then along the chord `i → l`: for `ξ` in the unit ball, `Z_i(t), Z_i(s), Z_l(s)` in the metric ball (F7 first conjunct;
+here an hypothesis), `κ = metricKappa`, `R = metricRadius`:
+`gap_ξ(Z_l(s)) + κ ≤ 2 (gap_ξ(Z_i(t)) + κ) + 2C (|s-t| ∫_{[t,s]} metricKinetic_i + metricChord_{il}(s))`
+(`convex_gap_metric` twice, `(x+y)² ≤ 2x²+2y²`, `gapMetric² = κ + gap`, `Z' = frameH` for the path and `Z' = Z_i - Z_l` for the chord). -/
+theorem gap_square_bound (d : ℕ) (hd : 1 ≤ d) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d) (H : ℝ) (b : Frame)
+      (φ : Space (d + 1) → ℝ), StressData p a → 0 < H → ConvexLip φ → ∀ ξ ∈ Metric.closedBall (0 : Space (d + 1)) 1,
+      ∀ (i l : Fin n) (t s : ℝ), 0 ≤ t → 0 ≤ s → t ≤ H * p.T → s ≤ H * p.T →
+      (∀ τ ∈ uIcc t s, frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p)) →
+      frameZ a P H s b l ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) →
+      0 < metricKappa p → metricKappa p ≤ metricRadius p →
+      supportGap φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) + metricKappa p ≤
+        2 * (supportGap φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) + metricKappa p) +
+        2 * C * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) + metricChord p a P H s b φ i l) := by
+  obtain ⟨C, hC, hdiff⟩ := gap_square_diff d hd
+  refine ⟨C, hC, ?_⟩
+  intro n p a P H b φ ha hH hφ ξ hξ i l t s ht hs htT hsT hball hsl hκ hκR
+  have hκ0 : (0:ℝ) ≤ metricKappa p := hκ.le
+  have hd' := hdiff p a P H b φ ha hH hφ ξ hξ i l t s ht hs htT hsT hball hsl hκ hκR
+  have hx2 := gapMetric_sq_eq φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ _ hsl
+  have hw2 := gapMetric_sq_eq φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ _
+    (hball t Set.left_mem_uIcc)
+  set x := gapMetric φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) (metricKappa p) with hxdef
+  set w := gapMetric φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) (metricKappa p) with hwdef
+  nlinarith [sq_nonneg (x - 2 * w), hd', hx2, hw2]
+
+/-- (GB3, reversed) The same estimate with the roles of the two gap points exchanged: the gap at `Z_i(t)` is bounded
+by the gap at `Z_l(s)`, with the same path and chord costs. -/
+theorem gap_square_bound_rev (d : ℕ) (hd : 1 ≤ d) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d) (H : ℝ) (b : Frame)
+      (φ : Space (d + 1) → ℝ), StressData p a → 0 < H → ConvexLip φ → ∀ ξ ∈ Metric.closedBall (0 : Space (d + 1)) 1,
+      ∀ (i l : Fin n) (t s : ℝ), 0 ≤ t → 0 ≤ s → t ≤ H * p.T → s ≤ H * p.T →
+      (∀ τ ∈ uIcc t s, frameZ a P H τ b i ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p)) →
+      frameZ a P H s b l ∈ Metric.closedBall (frameCenter a P H b) (metricRadius p) →
+      0 < metricKappa p → metricKappa p ≤ metricRadius p →
+      supportGap φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) + metricKappa p ≤
+        2 * (supportGap φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) + metricKappa p) +
+        2 * C * (|s - t| * (∫ τ in uIcc t s, metricKinetic p a P H τ b φ i) + metricChord p a P H s b φ i l) := by
+  obtain ⟨C, hC, hdiff⟩ := gap_square_diff d hd
+  refine ⟨C, hC, ?_⟩
+  intro n p a P H b φ ha hH hφ ξ hξ i l t s ht hs htT hsT hball hsl hκ hκR
+  have hκ0 : (0:ℝ) ≤ metricKappa p := hκ.le
+  have hd' := hdiff p a P H b φ ha hH hφ ξ hξ i l t s ht hs htT hsT hball hsl hκ hκR
+  have hx2 := gapMetric_sq_eq φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ _ hsl
+  have hw2 := gapMetric_sq_eq φ hφ (frameCenter a P H b) (metricRadius p) (metricKappa p) hκ0 ξ _
+    (hball t Set.left_mem_uIcc)
+  set x := gapMetric φ (frameCenter a P H b) ξ (frameZ a P H s b l) (metricRadius p) (metricKappa p) with hxdef
+  set w := gapMetric φ (frameCenter a P H b) ξ (frameZ a P H t b i) (metricRadius p) (metricKappa p) with hwdef
+  nlinarith [sq_nonneg (2 * x - w), hd', hx2, hw2]
+
 
 
 /-- Slice decomposition of the observation base restricted to `I × univ`. -/
