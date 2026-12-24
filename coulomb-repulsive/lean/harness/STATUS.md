@@ -69,3 +69,17 @@
 | STRESS-CHORD part B | weights and test functions: `stressMu_facts`, `stressPsi_facts`, `velocityWeight_facts`, `frame_sum`, `force_vs_mu`, `projection_norms`, `spaceTimeVector_linear`, `hessian_symm`, `hessian_cauchy`, `norm_gradient_le` | `Stress/Chord/Weights.lean` | PROVED (haikuC30), standard axioms |
 | LONG-PROOFS blueprint | 99 lemmas for the remaining 15 statements of `Long/*`; truth check: no statement issue | `harness/blueprint/LONG-PROOFS.md`, `lean/LongProofs.lean` | approved |
 | D4 (file structure) | definitions and helper lemmas of `Stress/Correction.lean` moved verbatim to `Stress/Chord/Defs.lean`; all dependents recompiled | `Stress/Chord/Defs.lean` | done |
+| C4 (E3–E6) | exterior test: conjunct 1 (`Conjunct1`, `Row`), counts (`Count`), separated centres with conditional Bernstein (`Sep`), covering (`Cover`); 64 lemmas | `Step/Exterior/*.lean` | PROVED (haikuC29), standard axioms; open: constants, E7, E8 |
+| A07 (supporting estimates) | truncated force, row and Gram bounds, colouring, source event | `Likelihood/Outer/Distinct*.lean` | PROVED (dot W1), standard axioms; open: `middle_distinct_test` |
+| D12 | `stress_three_budgets` | `Stress/Pressure/Budget*.lean`, `Stress/Pressure.lean` | proved (dot P) from `stress_action_bound` and `determinant_integrability`, which are open |
+| A07 | `middle_distinct_test` | `Likelihood/Outer/Distinct*.lean` | PROVED (dot W1), standard axioms |
+| D13 | `stress_continuation` | `Stress/Pressure/Continuation.lean` | proved (dot P) from `excursion_budget_facts`, `stress_action_bound`, `determinant_integrability`, which are open |
+| STRESS-CHORD part C | regularity along the paths: `scaledAccel_intervalIntegrable`, `scaledV_repr`, `path_regularity`, `pair_radius_regularity`, `mu_path`, `weight_path` | `Stress/Chord/Paths.lean` | PROVED (haikuC30), standard axioms |
+| Audit 2026-12-24 | all declarations of all tracked files: 1790 theorems closed, 72 open, 7 depend on open ones, no forbidden axiom | | done |
+| G5 (L1–L3, L5–L7) | affine form of the observation measure, C² extension of the relative path, acceleration bound; time at small distance of a close label, dyadic sum, small ranks (20 lemmas) | `Long/Chord/{Base,Close}.lean` | PROVED (haikuC31), standard axioms; open: L8, L9 |
+| G5 (L8) | labels that leave: `leave_weight` (constant 128) | `Long/Chord/Leave.lean` | PROVED (haikuC31), standard axioms; open: L9 |
+| F (metric, M1) | `softmax_test_facts`: gradient and Hessian of the softmax test, convexity, Lipschitz bound; definitions moved verbatim to `Fast/Metric/Defs.lean` | `Fast/Metric/{Support,Softmax,Derivatives,VarianceBounds,Admissible}.lean` | PROVED (dot P), standard axioms |
+| STRESS-CHORD part D | `chordGap_bounds`, `chordGap_derivatives`, `chord_jensen` | `Stress/Chord/Gap.lean` | PROVED (haikuC30), standard axioms |
+| Correction 2026-12-24 | brackets in the blueprint statement `pair_chord_ibp`; scan of all definitions and statements of Parts A–D: no other case | `harness/blueprint/lean/StressChord.lean` | corrected before use |
+| X1–X5 | convex interface `Infra/Convex.lean`: `determinant_integrability` proved, no open statement left | `Infra/Convex/{DeterminantPowers,HessianAction,DeterminantIntegrability}.lean` | PROVED (dot W2), standard axioms |
+| F (metric, M2) | level sets, softmax mass, variance lower bound, `energy_ge_slope_gap` | `Fast/Metric/{LevelSet,Mass,Clusters,Probability,VarianceLower,Energy}.lean` | PROVED (dot P), standard axioms |

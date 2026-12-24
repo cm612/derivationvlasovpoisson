@@ -383,17 +383,17 @@ theorem pair_chord_ibp :
       ∀ (φ : Space (d + 1) → ℝ), AdmissibleTest φ → ∀ (b : Frame) (i j : Fin n), i ≠ j →
       ∀ u ∈ Icc (0 : ℝ) 1,
       ∫ τ in Icc 0 (H * s), pairWt a H b i j u τ * chordK a P H τ b φ i j u ≤
-        Real.exp 11 * ∫ τ in Icc 0 (H * s), stressMu (scaledR a H τ i j) *
+        Real.exp 11 * (∫ τ in Icc 0 (H * s), stressMu (scaledR a H τ i j) *
             stressPsi (scaledW a H τ i j) *
-            (kineticTerm a P H τ b φ i + kineticTerm a P H τ b φ j) +
+            (kineticTerm a P H τ b φ i + kineticTerm a P H τ b φ j)) +
           C * (pairInd a H b i j u 0 * (1 + ‖Vu a H 0 i j u - frameVec b‖) +
             pairInd a H b i j u (H * s) * (1 + ‖Vu a H (H * s) i j u - frameVec b‖)) +
-          C * ∫ τ in Icc 0 (H * s), pairInd a H b i j u τ * (1 + ‖Vu a H τ i j u - frameVec b‖) *
-              accelSum p a H τ i j +
-          C * ∫ τ in Icc 0 (H * s),
+          C * (∫ τ in Icc 0 (H * s), pairInd a H b i j u τ * (1 + ‖Vu a H τ i j u - frameVec b‖) *
+              accelSum p a H τ i j) +
+          C * (∫ τ in Icc 0 (H * s),
             (if 1 ≤ scaledR a H τ i j then stressMu (scaledR a H τ i j) ^ 2 *
               ‖scaledW a H τ i j‖ ^ 2 else 0) * ind11 a H τ i j * chiU a H b i j u τ *
-              (1 + ‖Vu a H τ i j u - frameVec b‖) := by
+              (1 + ‖Vu a H τ i j u - frameVec b‖)) := by
   sorry
 
 /-- (E2) The large-radius term (item (7)): `ℓ ∫_{r≥1, ‖W‖≤11} μ² ‖W‖² ≤ C 𝓦` in the scaled time, summed

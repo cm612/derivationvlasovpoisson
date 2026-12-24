@@ -160,3 +160,7 @@ integrate (F20), bound boundary and remainders (F14-F17), conclude (F21). Exact 
 ## Correction 2026-12-24 (orchestrator)
 
 `mu_path` (C5) and `weight_path` (C6) had the constant after the data (`∀ p a ..., ∃ C`), which is useless for `pair_chord_ibp`, whose constant is absolute. Now `∃ C, ∀ ...`; in `weight_path` `u ∈ [0,1]` is assumed (the bound of `|D'|` by an absolute constant needs it). All other constants were checked: they precede the data, or depend on `α`, `σ`, `B` only.
+
+## Correction (2026-12-24): brackets in `pair_chord_ibp`
+
+`∫ x, f x + g` is parsed as `∫ (f + g)`. In (E1) the end terms and the last two integrals were therefore inside the first integral. Every integral is now in brackets. (Found by haikuC28 in the same form in Part C; all statements of Parts A-D and of the blueprints were scanned: no other case.)

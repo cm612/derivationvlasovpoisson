@@ -380,3 +380,7 @@ After this fix, push; I then merge `riesz-no-cutoff` into `main` without a furth
 1. *Proofs, Phase 3(a)* (free provers): first the existence nodes and Section 2, which the headline theorems need: `exists_rieszParticleFlow`, `exists_linearisedPropagatorData`, the covariance defect `A_t` (Hilbert–Schmidt, self-adjoint, positive), `lemma_schatten`, `exists_independentVlasovFlow`. Before writing a flow or a Volterra construction look at Part A (`CoulombCutoff/Infra/**`, flows and time-dependent flows, dependence on the data) and at Part C (`vpfp-no-cutoff/lean/VPFPChaos/Infra/ODE`): Part A may be imported, from Part C you may copy with a reference. One node per prover, each split into lemmas with exact statements first.
 2. *Statements B12–B19* (Gate 2b): one item per commit, in the form of R1–R5, with these checks in the report of each item: empty domains and degenerate parameters (`N = 0, 1`, `k = 0`, `T = 0`, empty time or index sets), order of the constants, suprema in hypotheses, integrability of each Bochner integral.
 Stop for review after B12–B15 (GATE 2b, part 1). Proofs need no stop: report each proved node with its axioms.
+
+## 2026-12-24, note on notation
+
+`∫ x, f x + g` means `∫ (f + g)`. Write `(∫ x, f x) + g`; the same for `∫⁻`, `⨆`, `⨅`. A scan of your statements at 3b9240f found no error of this kind; please check the new ones (B12 onwards).

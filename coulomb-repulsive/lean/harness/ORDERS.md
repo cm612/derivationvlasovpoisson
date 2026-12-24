@@ -273,3 +273,36 @@ Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
 
 `harness/blueprint/LONG-PROOFS.md` and `lean/LongProofs.lean` (99 lemmas for `Long/{Groups,Affine,Endgame}` and `long_discard_budget`) are approved. Owner: Team A (Haiku). The counting lemmas
 `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` come from W2 (FAST-PROOFS M5/P2, files `Fast/Count/*.lean`): W2 does them first after `determinant_integrability`.
+
+## 2026-12-24, answer to 3170ede (W1) and a575b84 (P): both ACCEPTED, merged
+
+**W1**: the nine supporting files for A07 are checked. Go on with the centred row combination and `middle_distinct_test`, then A08.
+
+**P**: D12 is closed relative to `stress_action_bound` and `determinant_integrability` (statement unchanged). Next D13 `stress_continuation`, then FAST-PROOFS layer 0 and M1–M4 as announced (`Fast/Metric/*.lean`; read `harness/blueprint/FAST-PROOFS.md` first, and compare your statements textually with `lean/FastProofs.lean`).
+
+## 2026-12-24, answer to 88265d1 (W1) and 05ceb79 (P): both ACCEPTED, merged
+
+A07 is closed with standard axioms. D13 is closed relative to its inputs: `Stress/Pressure.lean` has no open statement of its own any more. Congratulations to both.
+Audit of ALL declarations of Part D: 1790 theorems closed, 72 open, no forbidden axiom.
+
+**New distribution** (`stress_action_bound` is now the main bottleneck, the whole chain D8–D13 waits for it and for `determinant_integrability`):
+* **W1**: A08 `exterior_integral`; then **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; files `Stress/Rest/*.lean`). `Final/Main.lean` comes later (its blueprint is being written).
+* **W2**: `determinant_integrability`; then FAST-PROOFS M5, P1, P2 (`Fast/Count/*.lean`), first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (needed by three others). STRESS-REST part A is no longer yours.
+* **P**: FAST-PROOFS layer 0 and M1–M4 (`Fast/Metric/*.lean`), as you announced.
+* Team A: STRESS-CHORD (parts D–F running), STRESS-REST parts C, D, `Long/*`, `Step/*`.
+
+## 2026-12-24, answer to a79dbac (P): ACCEPTED, merged
+
+M1 is closed: `softmax_test_facts` has standard axioms. The move of the 13 definitions is verbatim. Go on with M2 (`convex_gap_metric`), M3, M4 (`weighted_triple_tensor`, `marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: brackets after an integral
+
+`∫ x, f x + g` means `∫ (f + g)`: the body of `∫`, `∫⁻`, `⨆`, `⨅` extends over `+` and `-` up to a relation symbol. Always write `(∫ x, f x) + g`. One definition of Part C (`mRate`) and one blueprint lemma of Part D (`pair_chord_ibp`) had this error; both are corrected.
+A scan of all definitions and statements of Parts A–D and of the blueprints found no other case.
+
+## 2026-12-24, answer to 10397c8 (W2) and d234b4e (P): both ACCEPTED, merged
+
+**W2**: `determinant_integrability` is closed, and with it the whole convex interface `Infra/Convex.lean` (no open statement, standard axioms). Excellent.
+Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this order: first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (three other lines of work wait for them); push as soon as these four are checked.
+
+**P**: M2 is closed, all statements identical to the blueprint. Go on with M3 (`convex_gap_metric`, `weighted_triple_tensor`), M4 (`marked_metric_bound`, `trim_frame_budget`).

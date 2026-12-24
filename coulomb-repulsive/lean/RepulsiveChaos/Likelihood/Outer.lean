@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Likelihood.Outer.DistinctProof
 public import RepulsiveChaos.Likelihood.Outer.ExteriorAlgebra
 public import RepulsiveChaos.Likelihood.Outer.ExteriorIntegralTools
+public import RepulsiveChaos.Likelihood.Outer.ExteriorTransfer
+public import RepulsiveChaos.Likelihood.Outer.ExteriorCaps
+public import RepulsiveChaos.Likelihood.Outer.ExteriorProof
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -125,6 +128,6 @@ theorem exterior_integral (δ σ T pad Cdata cdata : ℝ)
               u (particleFlow δ σ u Z)| ≤
             C_B*likelihoodScale δ N*(N:ℝ)^(-γ) +
               C*(∫ u in Icc 0 t, likelihoodEnvelope δ σ f Z u) := by
-  sorry
+  exact exterior_integral_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 end RepulsiveChaos

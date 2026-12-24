@@ -74,8 +74,8 @@ noncomputable def mR (G : Geometry) (Λ R : ℝ) (h : ℝ → Phase → ℝ) (t 
 /-- The right-hand side of the differential inequality for `m_R` at time `τ` (L307-308):
 `10 ∫|E[h]| j + 110 σ ∫ |v|^8 q`. -/
 noncomputable def mRate (I : Interaction) (Λ R : ℝ) (h : ℝ → Phase → ℝ) (τ : ℝ) : ℝ≥0∞ :=
-  ENNReal.ofReal 10 * ∫⁻ x in I.geom.cell, ‖fieldOf I h τ x‖ₑ * ENNReal.ofReal (jTr Λ R h τ x)
-    + ENNReal.ofReal (110 * I.σ) * ∫⁻ z in I.geom.domain, ENNReal.ofReal (‖z.2‖ ^ 8 * qTr Λ R h τ z)
+  ENNReal.ofReal 10 * (∫⁻ x in I.geom.cell, ‖fieldOf I h τ x‖ₑ * ENNReal.ofReal (jTr Λ R h τ x))
+    + ENNReal.ofReal (110 * I.σ) * (∫⁻ z in I.geom.domain, ENNReal.ofReal (‖z.2‖ ^ 8 * qTr Λ R h τ z))
 
 variable {I : Interaction} {T : ℝ≥0} {fIn : Phase → ℝ} {h : ℝ → Phase → ℝ}
 
