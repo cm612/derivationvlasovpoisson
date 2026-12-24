@@ -514,3 +514,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - done — `Wiener.exists_brownian` constructs standard Brownian motion with continuous paths on `C(ℝ≥0,ℝ)`; `exists_independent_brownian_pair` gives two independent Brownian motions on one probability space; `exists_independent_brownian_pair_pathSpace` gives the explicit product model and exact `softIndependentBrownian` predicate.
 - Checks — all seven main/interface declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18823 jobs. No `sorryAx` or forbidden constructs.
 - OPEN — time-change continuity/measurability and `SoftGaussianLimit` record assembly remain; `exists_softGaussianLimit` is not claimed closed by this input alone.
+
+
+## 2026-12-24 — Shell arithmetic and Brownian finite-dimensional laws
+
+- Branch/code commit: `team-b/main` `549feba145c822e7f73840cbd080c537f7ca9e49`, after fast-forwarding through upstream `383c275fe3a213baba8193fdb118264b84cb174b`.
+- done — Added `ProofsB/ShellVisitsAux.lean`: 32 declarations for the piecewise two-time visit bound, its two-radius form, short-interval covers and partition arithmetic. The `u=0` branch is `a^3`, avoiding Lean's `x/0=0` collapse; `crude_bound_insufficient` records why the naive distant-time estimate cannot be used.
+- done — Added `ProofsB/BrownianIndependence.lean`: finite-set independence, explicit time-changed Brownian finite-dimensional laws, and model-independent fdd equalities for `SoftGaussianLimit`. The 16 main theorems and 12 supporting definitions/measurability lemmas were audited.
+- Import exception — `BrownianIndependence` imports `Soft.GaussianApprox` only because `softIndependentBrownian`, `SoftGaussianLimit`, `softGaussianPair` and `softGaussianLaw` are not separated into a definitions module; none of that file's open root theorems is used.
+- Checks — both submissions compiled unchanged before integration; production `lake build RieszChaos` succeeded with 18827 jobs. Coordinator `#print axioms` audit covered all 60 declarations: no `sorryAx`, exactly the standard axioms or none, and no forbidden constructs.
+- OPEN — this is support only: neither `ShellKernelBound`/`eq:visits` nor `softGaussianLimit_measure_unique`/`exists_softGaussianLimit` is closed. No frozen statement was changed.
