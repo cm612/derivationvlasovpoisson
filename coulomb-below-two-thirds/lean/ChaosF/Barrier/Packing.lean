@@ -143,11 +143,10 @@ theorem bd_head {ι : Type*} {X : Finset ι} {x : ι → Pos} {R : ℝ} (hR : 0 
     _ ≤ 512 / R ^ 2 * 2 ^ (k + 1) := mul_le_mul_of_nonneg_left (bd_geom (k + 1)) (by positivity)
     _ = 512 * 2 ^ (k + 1) / R ^ 2 := by ring
 
-/-- Packing sum (B2, plan statement). -/
-theorem packing_sum : ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type) (X : Finset ι) (x : ι → Pos) (R : ℝ), 0 < R →
+/-- Packing sum with the explicit constant `1025` (B2, plan statement). -/
+theorem packing_sum_c : ∀ (ι : Type) (X : Finset ι) (x : ι → Pos) (R : ℝ), 0 < R →
     (∀ i ∈ X, ∀ j ∈ X, i ≠ j → R ≤ ‖x i - x j‖) → ∀ i ∈ X, ∀ n : ℝ, 1 ≤ n → (X.card : ℝ) ≤ n →
-      ∑ j ∈ X.filter (· ≠ i) , (‖x i - x j‖ ^ 2)⁻¹ ≤ C * n ^ (1 / 3 : ℝ) / R ^ 2 := by
-  refine ⟨1025, by norm_num, ?_⟩
+      ∑ j ∈ X.filter (· ≠ i) , (‖x i - x j‖ ^ 2)⁻¹ ≤ 1025 * n ^ (1 / 3 : ℝ) / R ^ 2 := by
   intro ι X x R hR hsep i hi n hn hcard
   have hn0 : 0 < n := by linarith
   have hR0 : R ≠ 0 := hR.ne'
@@ -189,3 +188,9 @@ theorem packing_sum : ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type) (X : Finset ι) (x 
     linarith
   have e : 1025 * s / R ^ 2 = 1024 * s / R ^ 2 + s / R ^ 2 := by ring
   linarith
+
+/-- Packing sum (B2, plan statement). -/
+theorem packing_sum : ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type) (X : Finset ι) (x : ι → Pos) (R : ℝ), 0 < R →
+    (∀ i ∈ X, ∀ j ∈ X, i ≠ j → R ≤ ‖x i - x j‖) → ∀ i ∈ X, ∀ n : ℝ, 1 ≤ n → (X.card : ℝ) ≤ n →
+      ∑ j ∈ X.filter (· ≠ i) , (‖x i - x j‖ ^ 2)⁻¹ ≤ C * n ^ (1 / 3 : ℝ) / R ^ 2 :=
+  ⟨1025, by norm_num, packing_sum_c⟩

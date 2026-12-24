@@ -85,14 +85,13 @@ theorem bd_des_dist {N : ℕ} {P M : Finset (Fin N)} {x₀ e : Pos} {ℓ δ R Rh
   linarith
 
 /-- (b1) The force on an exterior label: `≤ C (N^{-2/3}/R² + (2k/N)/Rh²)`. -/
-theorem bd_ext_acc : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh : ℝ)
+theorem bd_ext_acc : ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh : ℝ)
     (K : Pos → Pos) (Y : Config N),
     1 ≤ N → (∀ x, ‖K x‖ ≤ 2 * (‖x‖ ^ 2)⁻¹) → ClusterPos P M x₀ e ℓ δ R Rh Y →
     P.card = k → M.card = k → Disjoint P M → 0 < ℓ → ℓ ≤ Rh → 0 < R → R ≤ Rh → δ ≤ 1 / 16 → ‖e‖ = 1 →
     ∀ i ∈ (P ∪ M)ᶜ, ‖CoulombCutoff.particleForce K Y i‖ ≤
-      C * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2 + 2 * k / N / Rh ^ 2) := by
-  obtain ⟨Cp, hCp, hpk⟩ := packing_sum
-  refine ⟨Cp + 2, by linarith, ?_⟩
+      1027 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2 + 2 * k / N / Rh ^ 2) := by
+  have hpk := packing_sum_c
   intro N k P M x₀ e ℓ δ R Rh K Y hN hK hC hPk hMk hdisj hℓ hℓR hR hRh hδ he i hi
   have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
@@ -103,7 +102,7 @@ theorem bd_ext_acc : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N
   have hcardX : (((P ∪ M)ᶜ).card : ℝ) ≤ N := by
     exact_mod_cast (Finset.card_le_univ _).trans (by simp)
   have hX := hpk (Fin N) ((P ∪ M)ᶜ) (fun j => (Y j).1) (2 * R) (by linarith) hsep i hi (N : ℝ) hN1 hcardX
-  have hXe : ∑ j ∈ ((P ∪ M)ᶜ).erase i, ((‖(Y i).1 - (Y j).1‖) ^ 2)⁻¹ ≤ Cp * (N : ℝ) ^ (1 / 3 : ℝ) / (2 * R) ^ 2 := by
+  have hXe : ∑ j ∈ ((P ∪ M)ᶜ).erase i, ((‖(Y i).1 - (Y j).1‖) ^ 2)⁻¹ ≤ 1025 * (N : ℝ) ^ (1 / 3 : ℝ) / (2 * R) ^ 2 := by
     convert hX using 2
     ext j
     simp only [Finset.mem_erase, Finset.mem_filter]
@@ -130,18 +129,18 @@ theorem bd_ext_acc : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N
   have hpow : 0 ≤ (N : ℝ) ^ (-(2 / 3 : ℝ)) := Real.rpow_nonneg hN0.le _
   have hBnn : 0 ≤ 2 * (k : ℝ) / N / Rh ^ 2 := by positivity
   have hAnn : 0 ≤ (N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2 := by positivity
-  have hfin : (N : ℝ)⁻¹ * (2 * (Cp * (N : ℝ) ^ (1 / 3 : ℝ) / (2 * R) ^ 2) + 2 * (2 * k / Rh ^ 2)) =
-      Cp / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) := by
+  have hfin : (N : ℝ)⁻¹ * (2 * (1025 * (N : ℝ) ^ (1 / 3 : ℝ) / (2 * R) ^ 2) + 2 * (2 * k / Rh ^ 2)) =
+      1025 / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) := by
     rw [← hid]
     field_simp
   have hfin2 : (N : ℝ)⁻¹ * (2 * ∑ j ∈ ((P ∪ M)ᶜ).erase i, ((‖(Y i).1 - (Y j).1‖) ^ 2)⁻¹ +
       2 * ∑ j ∈ P ∪ M, ((‖(Y i).1 - (Y j).1‖) ^ 2)⁻¹) ≤
-      Cp / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) := by
+      1025 / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) := by
     rw [← hfin]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     linarith
-  have hfinal : Cp / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) ≤
-      (Cp + 2) * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2 + 2 * k / N / Rh ^ 2) := by
+  have hfinal : 1025 / 2 * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2) + 2 * (2 * k / N / Rh ^ 2) ≤
+      (1025 + 2) * ((N : ℝ) ^ (-(2 / 3 : ℝ)) / R ^ 2 + 2 * k / N / Rh ^ 2) := by
     nlinarith
   linarith
 
@@ -187,14 +186,13 @@ theorem bd_pair_half {N : ℕ} {R : ℝ} {Y Z : Config N} {i j : Fin N} (hR : 0 
         ring
 
 /-- (b2) The total exterior force is `≤ C C₁ (N + 2k)`. -/
-theorem bd_ext_sum : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh w C₁ : ℝ)
+theorem bd_ext_sum : ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh w C₁ : ℝ)
     (K : Pos → Pos) (Y Z : Config N),
     1 ≤ N → (∀ x, ‖K x‖ ≤ 2 * (‖x‖ ^ 2)⁻¹) → ClusterPos P M x₀ e ℓ δ R Rh Y →
     P.card = k → M.card = k → Disjoint P M → 0 < ℓ → ℓ ≤ Rh → 0 < R → R ≤ Rh → δ ≤ 1 / 16 → ‖e‖ = 1 → 0 ≤ C₁ →
     ExteriorStart ((P ∪ M)ᶜ) (N : ℝ) x₀ R Rh w C₁ Z →
     (∀ i ∈ (P ∪ M)ᶜ, ‖(Y i).1 - (Z i).1‖ ≤ R) →
-    ∑ i ∈ (P ∪ M)ᶜ, ‖CoulombCutoff.particleForce K Y i‖ ≤ C * C₁ * (N + 2 * k) := by
-  refine ⟨64, by norm_num, ?_⟩
+    ∑ i ∈ (P ∪ M)ᶜ, ‖CoulombCutoff.particleForce K Y i‖ ≤ 64 * C₁ * (N + 2 * k) := by
   intro N k P M x₀ e ℓ δ R Rh w C₁ K Y Z hN hK hC hPk hMk hdisj hℓ hℓR hR hRh hδ he hC1 hZ hdisp
   have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
@@ -290,14 +288,13 @@ theorem bd_ext_sum : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N
   linarith
 
 /-- (b3) The exterior part of the force on a designated label is `≤ 32 C₁`. -/
-theorem bd_des_ext : ∃ C : ℝ, 0 < C ∧ ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh w C₁ : ℝ)
+theorem bd_des_ext : ∀ (N k : ℕ) (P M : Finset (Fin N)) (x₀ e : Pos) (ℓ δ R Rh w C₁ : ℝ)
     (K : Pos → Pos) (Y Z : Config N),
     1 ≤ N → (∀ x, ‖K x‖ ≤ 2 * (‖x‖ ^ 2)⁻¹) → ClusterPos P M x₀ e ℓ δ R Rh Y →
     0 < ℓ → ℓ ≤ Rh → 0 < R → R ≤ Rh → δ ≤ 1 / 16 → ‖e‖ = 1 → 0 ≤ C₁ →
     ExteriorStart ((P ∪ M)ᶜ) (N : ℝ) x₀ R Rh w C₁ Z →
     (∀ j ∈ (P ∪ M)ᶜ, ‖(Y j).1 - (Z j).1‖ ≤ R) →
-    ∀ i ∈ P ∪ M, ‖(N : ℝ)⁻¹ • ∑ j ∈ (P ∪ M)ᶜ, K ((Y i).1 - (Y j).1)‖ ≤ C * C₁ := by
-  refine ⟨32, by norm_num, ?_⟩
+    ∀ i ∈ P ∪ M, ‖(N : ℝ)⁻¹ • ∑ j ∈ (P ∪ M)ᶜ, K ((Y i).1 - (Y j).1)‖ ≤ 32 * C₁ := by
   intro N k P M x₀ e ℓ δ R Rh w C₁ K Y Z hN hK hC hℓ hℓR hR hRh hδ he hC1 hZ hdisp i hi
   have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
