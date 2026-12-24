@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Restart.Pure.Calculus
 public import RepulsiveChaos.Restart.Repeated.PairLayer
 public import RepulsiveChaos.Restart.Shells
 
@@ -6,70 +7,6 @@ public import RepulsiveChaos.Restart.Shells
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
-
-/-- Calculus: `∫_0^D ∫_{s0}^{s1} (ρ+u'+v)^{-2} du' dv ≤ log (1 + D/(ρ+s0))`. -/
-theorem double_time_integral {ρ s0 s1 D : ℝ} (hρ : 0 < ρ) (hs : 0 ≤ s0) (hs1 : s0 ≤ s1) (hD : 0 ≤ D) :
-    ∫ v in (0:ℝ)..D, ∫ u' in s0..s1, (ρ+u'+v)^(-2:ℝ) ≤ Real.log (1 + D/(ρ+s0)) := by
-  have inner_pow_two : ∀ v : ℝ, 0 ≤ v → ∫ u' in s0..s1, (ρ+u'+v)^(-2:ℝ) =
-      (ρ+s0+v)⁻¹ - (ρ+s1+v)⁻¹ := by
-    intro v hv
-    have hpos : ∀ x ∈ uIcc s0 s1, 0 < ρ + x + v := by
-      intro x hx
-      rw [uIcc_of_le hs1] at hx
-      linarith [hx.1]
-    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => -(ρ+x+v)⁻¹)]
-    · ring
-    · intro x hx
-      have h := hpos x hx
-      have h1 : HasDerivAt (fun x : ℝ => ρ+x+v) 1 x := by
-        simpa using ((hasDerivAt_id x).const_add ρ).add_const v
-      have h2 := (h1.inv h.ne').neg
-      refine h2.congr_deriv ?_
-      rw [Real.rpow_neg h.le, Real.rpow_two]
-      field_simp
-    · apply ContinuousOn.intervalIntegrable
-      apply ContinuousOn.rpow_const (by fun_prop)
-      intro x hx
-      left
-      rw [uIcc_of_le hs1] at hx
-      exact ne_of_gt (by linarith [hx.1])
-  have cont_inv_shift : ∀ c : ℝ, 0 < c → ContinuousOn (fun v : ℝ => (c+v)⁻¹) (uIcc 0 D) := by
-    intro c hc
-    have hf : ContinuousOn (fun v : ℝ => c+v) (uIcc 0 D) :=
-      (continuous_const.add continuous_id : Continuous fun v : ℝ => c+v).continuousOn
-    refine hf.inv₀ (fun x hx => ?_)
-    rw [uIcc_of_le hD] at hx
-    show c + x ≠ 0
-    exact ne_of_gt (by linarith [hx.1])
-  have hc : ∫ v in (0:ℝ)..D, ∫ u' in s0..s1, (ρ+u'+v)^(-2:ℝ) =
-      ∫ v in (0:ℝ)..D, ((ρ+s0+v)⁻¹ - (ρ+s1+v)⁻¹) := by
-    apply intervalIntegral.integral_congr
-    intro v hv
-    rw [uIcc_of_le hD] at hv
-    exact inner_pow_two v hv.1
-  rw [hc]
-  have hF : ∀ x ∈ uIcc (0:ℝ) D, HasDerivAt (fun v => Real.log (ρ+s0+v) - Real.log (ρ+s1+v))
-      ((ρ+s0+x)⁻¹ - (ρ+s1+x)⁻¹) x := by
-    intro x hx
-    rw [uIcc_of_le hD] at hx
-    have ha : ρ+s0+x ≠ 0 := ne_of_gt (by linarith [hx.1])
-    have hb : ρ+s1+x ≠ 0 := ne_of_gt (by linarith [hx.1])
-    have h1 : HasDerivAt (fun v : ℝ => ρ+s0+v) 1 x := by
-      simpa using ((hasDerivAt_id x).const_add (ρ+s0))
-    have h2 : HasDerivAt (fun v : ℝ => ρ+s1+v) 1 x := by
-      simpa using ((hasDerivAt_id x).const_add (ρ+s1))
-    exact ((h1.log ha).sub (h2.log hb)).congr_deriv (by ring)
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF]
-  · have hlog : Real.log (ρ+s1) ≤ Real.log (ρ+s1+D) :=
-      Real.log_le_log (by linarith) (by linarith)
-    have hdiv : Real.log (ρ+s0+D) - Real.log (ρ+s0) = Real.log (1 + D/(ρ+s0)) := by
-      rw [← Real.log_div (ne_of_gt (by linarith)) (ne_of_gt (by linarith))]
-      congr 1
-      field_simp
-    simp only [add_zero]
-    linarith
-  · apply ContinuousOn.intervalIntegrable
-    exact (cont_inv_shift (ρ+s0) (by linarith)).sub (cont_inv_shift (ρ+s1) (by linarith))
 
 /-- Algebra of the splitting constant: `2 m G + R/G²` with `G = max ρ g`, `m = min 1 (ρ³/g³)`. -/
 lemma split_constant_le {B ρ g : ℝ} (hB : 0 ≤ B) (hρ : 0 < ρ) (hg : 0 < g) :

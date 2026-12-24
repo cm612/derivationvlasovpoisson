@@ -13,15 +13,6 @@ so the bump packing bounds the velocity gradient of the majorant. -/
 namespace RepulsiveChaos
 open MeasureTheory Set
 
-/-- `positiveBump` is smooth. -/
-theorem positiveBump_contDiff : ContDiff ℝ 3 positiveBump := by
-  have h : positiveBump = fun u => Real.exp (-Real.sqrt (1 + sqQ u)) := funext positiveBump_eq
-  rw [h]
-  have h1 : ContDiff ℝ 3 (fun u => 1 + sqQ u) := contDiff_const.add sqQ_contDiff
-  have h2 : ContDiff ℝ 3 (fun u => Real.sqrt (1 + sqQ u)) :=
-    h1.sqrt (fun u => (by linarith [sqQ_nonneg u] : (0:ℝ) < 1 + sqQ u).ne')
-  exact Real.contDiff_exp.comp h2.neg
-
 /-- `|∇ positiveBump (w) h| ≤ 2 · positiveBump (w) · ‖h‖`. -/
 theorem positiveBump_fderiv_le (w h : Phase) :
     |fderiv ℝ positiveBump w h| ≤ 2 * positiveBump w * ‖h‖ := by

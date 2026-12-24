@@ -116,7 +116,7 @@ theorem restart_shell_decompose_assembly (δ σ : ℝ) (χ : ℝ → ℝ) (hχ :
     split_ifs <;> rfl
   refine ⟨M-1, ?_, fun k => restartFamily χ δ σ N ε m k.val, fun k => hfam k.val k.isLt,
     nearPiece χ δ σ N ε 0, hcont0, hodd0, hsupp0, ?_, ?_⟩
-  · have hlog := logScale_ge_one h2
+  · have hlog := logScale_ge_one' h2
     have hMR : ((M-1 : ℕ) : ℝ) ≤ (M:ℝ) := by exact_mod_cast Nat.sub_le M 1
     nlinarith [mul_nonneg (sub_nonneg.2 hC9) (by linarith : (0:ℝ) ≤ logScale N)]
   · intro x

@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Fast.Impact.CrossNorm
 public import RepulsiveChaos.Stress.Setting
 public import RepulsiveChaos.Infra.Convex
 
@@ -31,8 +32,6 @@ theorem crossNorm_triangle (u v w : Pos) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (
 theorem continuous_crossNorm : Continuous (fun p : Pos × Pos => crossNorm p.1 p.2) := by
   unfold crossNorm
   fun_prop
-
-theorem crossNorm_nonneg (x y : Pos) : 0 ≤ crossNorm x y := Real.sqrt_nonneg _
 
 theorem crossNorm_le_one_of_unit (x y : Pos) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
     crossNorm x y ≤ 1 := by

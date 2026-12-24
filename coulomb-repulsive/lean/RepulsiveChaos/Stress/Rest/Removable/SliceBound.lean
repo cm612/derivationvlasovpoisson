@@ -591,13 +591,6 @@ theorem gate_flow_fderiv_le {m : ℕ} (T t : ℝ) (c : Fin m → Phase) (R : Fin
     _ ≤ (2 * T⁻¹ * ‖a‖) * A := mul_le_mul_of_nonneg_left hsumA (by positivity)
     _ = (2 * A * T⁻¹) * ‖a‖ := by ring
 
-theorem positiveBump_contDiff : ContDiff ℝ 3 positiveBump := by
-  have e : positiveBump = fun u => Real.exp (-Real.sqrt (1 + sqQ u)) := funext positiveBump_eq
-  rw [e]
-  have hs : ContDiff ℝ 3 (fun u : Phase => Real.sqrt (1 + sqQ u)) :=
-    (contDiff_const.add sqQ_contDiff).sqrt (fun u => ne_of_gt (by linarith [sqQ_nonneg u]))
-  exact Real.contDiff_exp.comp hs.neg
-
 /-- The five quantities of one half of `removable_slice_score`, for a gated family with a common
 active-label bound `A`. -/
 theorem slice_half {m : ℕ} (T t : ℝ) (c : Fin m → Phase) (R : Fin m → ℝ)
