@@ -345,3 +345,12 @@ No new statement batch will be submitted before the open review corrections are 
 - STOP — Gate 2b, part 1 statement review; Phase 3(a) has not been started in this batch.
 
 GATE 2b PART 1 READY 58b2d399eee89402e8c349738c5000efd7369478
+
+## 2026-12-24 — B18 `prop:variant`
+
+- Branch/commit: `team-b/main` `ba0d0bee21e73f11856dd2003c8450eb497feee8`.
+- done — Added `Information/VariantPower.lean` with all three assertions: one fixed smooth datum and common subsequence for TV→1, the quantitative finite-regularity bound, and the fixed-supercritical double-exponential estimate.
+- done — `variantKernel` handles `ρ_N=0` explicitly; `variantMinExponent` omits infinite terms; the initial density is independent of `N`, with `N`-indexed `K_N` profiles/flows and both `Q_t` choices.
+- Checks — Full `lake build RieszChaos`: 18525 jobs. Combined-import audit of 61 declarations: only the three intended OPEN headlines use `sorryAx`; all completed support has standard axioms. Counterexamples cover the zero-cutoff, junk-minimum and quantifier-order traps.
+- Integral scan — 2888 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
+- OPEN — `theorem_variant_tv`, `theorem_variant_finite`, and `theorem_variant_supercritical`; B12–B15 statements were not changed.
