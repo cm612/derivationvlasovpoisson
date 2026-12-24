@@ -645,3 +645,18 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6798 jobs).
 'RepulsiveChaos.pressureAxisWeight_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_scaled_close_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-24 — dot P: physical-time slow/fast kinetic close-pair reductions
+
+`Stress/Pressure/PhysicalLine.lean` proves H=1 admissible, exact Lebesgue interval rescaling, scaled relative norm, physical close-pair density integrability, H·integral close bound and the shell H/2<|w|≤H bound with constant 96C. This supplies the first two clauses of D10 via the frozen cube pressure interface; still need the dyadic fast μ² count and final wrapper. All eight declarations checked standard axioms; no transitive OPEN assumptions except explicit input on the cube bound, which is supplied by D9 in the wrapper.
+Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6800 jobs).
+```
+'RepulsiveChaos.pressure_speed_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_integral_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_scaledW_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressurePhysicalDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_physicalDensity_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_physicalDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_physical_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepulsiveChaos.pressure_line_fast_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
