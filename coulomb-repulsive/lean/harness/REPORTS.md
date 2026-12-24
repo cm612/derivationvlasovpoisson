@@ -1407,3 +1407,14 @@ I saw the 08:28 reassignment and 08:34 sign correction. No G files were pushed o
 
 ### 2026-12-24 08:46 UTC — P: LW2-12 READY
 Exact `group_window` in Blocks/Comparison/GroupWindow.lean. Launch the autonomous particle path from blockInitial (lw_block_path via particleFlow_grp and goodInitial invariance), fixed-set projected virial with entries a on J and c+1 elsewhere, and exact reindexing by larger/smaller endpoint. Price `lw_window_pair_price` bounds raw pairAbs using the co-moving score Lipschitz estimate and virial_core_cap (position price ≤ 4 scatterS², harmless factor); no LW2-5 dependency. Reuses work_K_contOn for integrability. `lake build RepulsiveChaos.BlockTestSplit.GroupWindow` (actual module RepulsiveChaos.Blocks.Comparison.GroupWindow) passed 10350 jobs; `lake env lean /tmp/LW12Axioms.lean`: lw_block_path, lw_window_pair_price, lw_pair_order, group_window have only [propext, Classical.choice, Quot.sound]. No Endgame import. Next LW2-13.
+
+### P — LW2-13, 2026-12-24
+Proved `RepulsiveChaos.BlockTestSplit.group_exterior` exactly as in the
+frozen BlockTestSplit blueprint, in `Blocks/Comparison/GroupBound.lean`.
+The stronger `group_exterior_open` needs disjointness only on the half-open
+window Ico (the endpoint has zero measure); this is useful for LW2-14 at
+the first entry time. Split the outside row into active/inactive and
+near/far parts using split_outside, cross-impulse integrability, and the
+uniform far row. No new hypotheses on the frozen declaration.
+`lake build RepulsiveChaos.Blocks.Comparison.GroupBound`: success (10352 jobs).
+Both declarations' transitive axiom checks: [propext, Classical.choice, Quot.sound].
