@@ -157,3 +157,5 @@
 | RESTART-PROOFS ST3 | `shell_visit_mean` | `Restart/Shell/Taylor/Visit.lean` | PROVED (haikuC38), standard axioms |
 | STEP-REST RP8 and generic parts of RP3, RP4 | `price_sum_algebra` (for any finite index type), `time_gap_from_velocity`, `dwell_sublevel_measure`, `dwell_inverse_square`, `dwell_inverse_linear`, `nested_time_integral`, `double_dwell_of_single` | `Step/Rest/{PriceAlgebra,DwellGap,DwellMeasure,DoubleDwell}.lean` | PROVED (dot P), standard axioms; RP3, RP4 for the reference path open |
 | BLOCKS LG2 | `connected_set_probability` | `Blocks/Launch/{Chain,Connect}.lean` | PROVED (haikuC37), standard axioms |
+| STRESS-REST B9b, B9c | `retained_i1_variation`, `retained_i2_variation` | `Stress/Rest/{FrozenFTC,AffineVariation}.lean` | PROVED (dot W1), standard axioms; for `transition_correction_bound` the splitting and the assembly are left |
+| STEP-REST SM1-SM4, RP2, RP3 | `geometric_output_mono`, `geometric_output_restrict`, `stepAbsoluteError_mono`, `remove_components`, `edge_price_consequences`, `reference_pair_dwell` | `Step/Rest/{Monotonicity,RemoveComponents,EdgePrices,ReferenceDwell}.lean` | PROVED (dot P), standard axioms |

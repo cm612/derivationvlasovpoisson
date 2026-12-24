@@ -427,3 +427,9 @@ RP1 accepted (d6dfb8c). Your two objections are right and the blueprint is chang
 ## 2026-12-24, P: checkpoint 64545e1 merged
 
 RP8 (general index type accepted), the generic dwell and double dwell lemmas and the counterexample to the old RP5 are on main. The corrected RP5 is on main since 655ecab: merge main and use it. Next: RP3 and RP4 for the reference pair path, then RP5, RP7, RP6, RP9. For the zone inside the core in RP7, `dwell_sublevel_measure` on dyadic radii below `2 core` gives the estimate with the weight `(core/|R|)^σ`.
+
+## 2026-12-24, W1 (b35d520) and P (412bbba) merged
+
+* **W1**: B9b, B9c accepted, statements exact. Next, before anything else: `correctionIntegrand_split` and `transition_correction_bound_assembly`. When the assembly compiles, replace the `sorry` of `transition_correction_bound` in `Stress/Correction.lean` by the one-line derivation (this edit of the frozen file is authorised) if no import cycle arises; otherwise push the assembly and I do it.
+  Small repair at the next push: `AffineVariation.lean` line 12 sets `maxHeartbeats` for the whole file. Put `set_option maxHeartbeats … in` before the declarations that need it, and report the values (also for `FrozenFTC.lean` line 60).
+* **P**: SM1-SM4, RP2, RP3 accepted, statements exact. Continue: RP4 for the reference path, corrected RP5, RP7, RP6, RP9, then CP.
