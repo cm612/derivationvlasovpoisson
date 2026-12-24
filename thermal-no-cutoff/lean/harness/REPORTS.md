@@ -485,3 +485,11 @@ the omitted-self iid row bound proves the full empirical average.
 The mean truncation bias controls the singular core a.e. via
 the checked gradient integrability and countable singular set;
 no differentiation of the truncated kernel is needed.
+
+### P — PT-1 force_error_mean closed
+`Paths/Force/MeanAssembly.lean` and frozen `Paths/Force.lean`
+build via `lake build ThermalChaos.Paths.Force` (7364 jobs).
+The six new helpers and the actual `ThermalChaos.force_error_mean`
+all print [propext, Classical.choice, Quot.sound]. Near + far +
+mean core error yields C N^(-1/3) for all N≥2, with no change
+to the theorem. Remaining PT-1: Efron-Stein and force_variance.
