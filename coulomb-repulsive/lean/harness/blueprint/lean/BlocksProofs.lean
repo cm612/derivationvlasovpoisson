@@ -595,7 +595,7 @@ section PartEB
 
 /-- (EB1) For a trace whose entry times are all `≤ b.len` (the truncated block `b.cut t` with `es.take l`; there are no future entries), the encounter bumps form a valid removable family in the stress variables, with `Tnom = localTime δ N = H W/core`:
 centres `(x_j(0)/(H W), v_j(0)/W)` of the encountered groups (distinct launch groups are not joined by a launch edge, so their free-coordinate distance is `> 100`: separation `≥ 1`), `bump = ψ ⊗ ψ` (support in the phase ball of radius `10 √2 < 20`, derivatives `≤ Cbump(ψ)`),
-removal times `core · e.time/W ∈ [0, p.T]`, `m = ♯ encounter entries ≤ ♯ entries ≤ card (blockActive b es b.len) ≤ k`.
+removal times `W · e.time/core ∈ [0, p.T]` (Correction 2026-12-24: the earlier text had `core · e.time/W`), `m = ♯ encounter entries ≤ ♯ entries ≤ card (blockActive b es b.len) ≤ k`.
 Statement: there is `bu : RemovableBumps` with `bu.Valid p Cbump` and, for all `s ∈ [0,p.T]`, `z`:
 `(bumpW)² * (nominalRemovableTest Tnom bu (s,z)) = encounterBump ψ b es (core s/W) (core•z.1, W•z.2)` (up to the null set of removal times) and the same for `velGrad`.  [~120 lines] -/
 theorem encounter_bump_family (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
@@ -940,7 +940,7 @@ theorem capped_bounds (δ σ T pad Cdata cdata B : ℝ) (χ : ℝ → ℝ) (hχ 
 
 /-- (GB6) Assembly of `growing_block_test` (statement copied): constants `m₀, Cfar` from GB1; `C, γ, C₀, Cstar` from GB5; `(c, C')` from GB1; `G` from GB1 for `(t₀)`; `omitted` from GB1 and `es` from `construct_entries` (needs `b.initial ∈ goodInitial`, `0 ≤ len ≤ H`);
 the cap for all `t` by `cap_induction` (step = `capped_bounds` part (i)) and `cap_all_times`, then part (ii) of `capped_bounds`; no time bootstrap, ties are handled by the list order through `EntryTraceValid.cut`.
-Note `t₁ ≤ stopTime` implies `t₀ ≤ stopTime`. [~60 lines] -/
+Note `t₁ ≤ stopTime` implies `t₀ ≤ stopTime`.  Since 2026-12-24 this statement is the PROJECTION of `growing_block_test_full` (GB7): the construction is done once there. [~10 lines from GB7] -/
 theorem growing_block_test_assembly (δ σ T pad Cdata cdata B : ℝ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
@@ -963,6 +963,35 @@ theorem growing_block_test_assembly (δ σ T pad Cdata cdata B : ℝ)
                 C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ) := by
   sorry
 
+/-- (GB7) `growing_block_test_full` (NEW, chief's decision 2026-12-24): the library theorem `growing_block_test` with `Cfar > 0` among the constants and two extra conclusions about the SAME `omitted` and `es`,
+exactly the fields `groups` and `balls` of `BlockTestSplit.LWCtx`.  `growing_block_test` is a projection of it; `large_work_test_assembly` uses it (with `block_work_comparison`) directly, no second construction.
+Proof: GB6 (`launch_event_transfer`, `construct_entries`, `capped_bounds`, `cap_induction`, `cap_all_times`): the two extra conclusions are the properties of `launch_event_transfer` used as hypotheses of `capped_bounds`
+(`groups` from the launch set `initialBlockSet`: `∀ i ∉ initialBlockSet b, (launchGroup …).card ≤ m₀`, part of `initialExceptional` in `launch_group_test`; `balls` is the last clause of `launch_event_transfer`, with `blockInitial b = particleFlow δ σ t₀ Z`).  [~20 lines on top of GB6] -/
+theorem growing_block_test_full (δ σ T pad Cdata cdata B : ℝ)
+    (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
+    (hB : 0 < B) :
+    ∃ C c γ C₀ Cstar Cfar : ℝ, 0 < C ∧ 0 < c ∧ 0 < γ ∧ 0 < C₀ ∧ 0 < Cstar ∧ 0 < Cfar ∧
+      ∃ m₀ N₀ : ℕ, 1 ≤ m₀ ∧
+      ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
+      ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ t₀ t₁ : ℝ, t₀ ∈ Icc 0 T → t₁ ∈ Icc t₀ T → t₁-t₀ ≤ blockH N →
+        ∃ G : Set (Config N), SampleGood δ c C (productLaw f 0 N) G ∧
+        G ⊆ goodInitial δ σ ∧
+        ∀ Z ∈ G, t₁ ≤ stopTime δ σ T B f Z →
+          ∃ omitted : Finset (Fin N), ∃ es : List (GroupEntry N),
+            let b : PhysicalBlock N :=
+              ⟨δ,σ,f,Z,t₀,t₁-t₀,tuning,C₀,Cstar,m₀,omitted⟩
+            EntryTraceValid b es ∧
+            (∀ i ∉ initialBlockSet b, (launchGroup δ (blockInitial b) i).card ≤ m₀) ∧
+            (∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ omitted ∧
+              ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3) ∧
+            ∀ t ∈ Icc 0 b.len,
+              (blockActive b es t).card ≤ blockBudget b ∧
+              mixedImpulse b es t+|blockSigned b es t (fun u => score f (t₀+u))| ≤
+                C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ) := by
+  sorry
+
 end PartGB
 
 /-! ## Part LW. `large_work_test` (B9) -/
@@ -976,33 +1005,42 @@ theorem block_partition (tuning : StepTuning) (ht : tuning.Valid) (T : ℝ) (hT 
       ∀ β ∈ blocks, β ≠ [] ∧ (β.getLast?.getD (0,0)).2-(β.head?.getD (0,0)).1 ≤ blockH N := by
   sorry
 
-/-- (LW2) Per-block comparison (paper l.1408-1423, deterministic given the good block of `growing_block_test`): for a block `b = (t₀, len)` made of the steps `β` (first step starts at `t₀`, last step ends at `t₀ + len`), with the capped trace `es` of `growing_block_test` and `k = blockBudget b`:
-`|∑_{ab ∈ β} largeStepWork χ ⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩ - blockSigned b es len (score)| ≤ C (Y + k² D H + (H/D) k (s² + sD + s³/W) + |signed score|?)`
-where the right side is the paper's: pairs at distance `≥ d` both sums cost `C k² D H` (force `≤ q d⁻²`, `k²` pairs); at distance `< d` both particles in `B` lie in the same spatial component (cutoff `= 1`), so the difference is the work of small components meeting `B` (`≤ k` per step, each with exterior impulse `≤ C L D`, absolute work `≤ C (s² + sD)` by V1, `Lip(score)`, `r F ≤ C s²`);
-labels in large components NOT in `B` are in marked regular groups (`≤ C p` labels by the size hypothesis and groups `≤ m₀`), whose work is `≤ C s²` per particle by `regularCrossWork`/B6 and exterior impulse `≤ C p (D + s²/W) + Y_I`, hence `(H/D) C k (s² + sD + s³/W)` after applying V1 inside each group;
-mixed pairs cost `≤ C Y`. `Y := mixedImpulse b es len`. The sizes hypothesis is the one of `large_work_test`. [R: ~250 lines in three sub-lemmas LW2a far pairs, LW2b small components meeting B, LW2c marked regular groups] -/
+/-- (LW2) Per-block comparison (paper l.1408-1423, deterministic given the good block of `growing_block_test_full`): for a block `b = (t₀, len)` made of the steps `β` (a chain of `shortIntervals`: first step starts at `t₀`, last step ends at `t₀ + len`), with the capped trace `es` and `k = blockBudget b`:
+`|∑_{ab ∈ β} largeStepWork χ ⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩ - blockSigned b es len (score)| ≤ C L^K (Y + k² D H + (H/D) k (s² + sD + s³/W))`, `Y := mixedImpulse b es len`.
+Route: far pairs cost `C k² D H`; near pairs of `B` lie in one component, so the difference is the work of small components meeting `B` (`small_component_work`); labels of large components outside `B` are in marked regular groups (`regularCrossWork`, `projected_virial` inside the group); mixed pairs cost `≤ C Y`.
+Correction 2026-12-24 (auditor, accepted by the chief; the corrected statement is `BlockTestSplit.block_work_comparison`, with the split of the proof in `BlockTestSplit.lean`, Part LW): (1) hypothesis `t₀ + len ≤ T` added (the score is controlled only on the padded window);
+(2) `β.IsChain (fun p q => p.2 = q.1)` added (without consecutive steps some steps would be missing from `largeWork`; it follows from `block_partition`, whose blocks are infixes of the flatten of `shortIntervals`);
+(3) the launch properties of the block are hypotheses (`groups`, `balls` with a given `Cfar > 0`): `goodInitial` carries no geometry, and without the far-row bound a small component meeting `B` can have an arbitrarily large exterior impulse; they are supplied by `growing_block_test_full`;
+(4) the right side has the factor `(logScale N)^K` (`regular_crossing` has `C L^K s²`; `large_work_test_assembly` absorbs it). -/
 theorem block_work_comparison (δ σ T pad Cdata cdata B Csize : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) (hsize : 0 < Csize)
-    (m₀ : ℕ) (hm₀ : 1 ≤ m₀) (C₀ Cstar : ℝ) (hC₀ : 0 < C₀) (hCs : 0 < Cstar) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
+    (m₀ : ℕ) (hm₀ : 1 ≤ m₀) (C₀ Cstar : ℝ) (hC₀ : 0 < C₀) (hCs : 0 < Cstar) (Cfar : ℝ) (hCfar : 0 < Cfar) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
       ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Z : Config N, Z ∈ goodInitial δ σ →
-      ∀ (β : List (ℝ × ℝ)) (t₀ len : ℝ), β ≠ [] → (β.head?.getD (0,0)).1 = t₀ → (β.getLast?.getD (0,0)).2 = t₀+len →
-      t₀ ∈ Icc 0 T → 0 ≤ len → len ≤ blockH N → (∀ ab ∈ β, ab ∈ shortIntervals tuning N (t₀+len)) →
+      ∀ (β : List (ℝ × ℝ)) (t₀ len : ℝ), β ≠ [] → β.IsChain (fun p q => p.2 = q.1) →
+      (β.head?.getD (0,0)).1 = t₀ → (β.getLast?.getD (0,0)).2 = t₀+len →
+      t₀ ∈ Icc 0 T → t₀+len ≤ T → 0 ≤ len → len ≤ blockH N → (∀ ab ∈ β, ab ∈ shortIntervals tuning N (t₀+len)) →
       ∀ omitted : Finset (Fin N), ∀ es : List (GroupEntry N),
         let b : PhysicalBlock N := ⟨δ,σ,f,Z,t₀,len,tuning,C₀,Cstar,m₀,omitted⟩
+        (∀ i ∉ initialBlockSet b, (launchGroup δ (blockInitial b) i).card ≤ m₀) →
+        (∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ omitted ∧
+          ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3) →
         EntryTraceValid b es → (∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b) →
         (∀ ab ∈ β, ((largeLabels tuning (fun u => particleFlow δ σ u Z) ab.1 ab.2).card:ℝ) ≤ Csize*likelihoodScale δ N) →
         |(β.map (fun ab => largeStepWork χ (⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩ : PhysicalStep N))).sum -
             blockSigned b es len (fun u => score f (t₀+u))| ≤
-          C*(mixedImpulse b es len+(blockBudget b:ℝ)^2*spacingD N*blockH N+
+          C*(logScale N)^K*(mixedImpulse b es len+(blockBudget b:ℝ)^2*spacingD N*blockH N+
             (blockH N/spacingD N)*(blockBudget b:ℝ)*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N)) := by
   sorry
 
-/-- (LW3) Assembly of `large_work_test` (statement copied): per `t ∈ mesh` (`≤ N^meshPower` times) apply `growing_block_test` (given by GB6) to each block of `block_partition` (`≤ T/H+2` blocks, `t₀, t₁` on the step grid), union bound over `≤ N^{meshPower}(T/H+2) ≤ N^{meshPower+1}` blocks via `transferred_tests`-style absorption
-(the exceptional sets of GB6 have probability `C exp(-c p)`; `stop_grid_absorb`), then LW2 per block and the sum
-`|largeWork| ≤ (T/H+2) · C p H N^{-γ} + C(T/H+2)(k²DH + (H/D) k (s²+sD+s³/W)) ≤ C p N^{-γ'}`
-(exponents: `p²D = N^{-δ/4}`, `p s²/D = p N^{-δ}`, `p s`, `p s³/(W D)` all `≤ p N^{-γ'}` for `γ' < δ/8`). `Csize` enters only through `block_work_comparison`; the final `C c γ` are chosen after `Csize, B, meshPower`. [~80 lines] -/
+/-- (LW3) Assembly of `large_work_test` (statement copied): per `t ∈ mesh` (`≤ N^meshPower` times) apply `growing_block_test_full` (GB7; constants `C c γ C₀ Cstar Cfar m₀` fixed first) to each block of `block_partition` (`≤ T/H+2` blocks, `t₀, t₁` on the step grid), union bound over `≤ N^{meshPower}(T/H+2) ≤ N^{meshPower+1}` blocks via `transferred_tests`-style absorption
+(the exceptional sets of GB7 have probability `C exp(-c p)`; `stop_grid_absorb`), then `block_work_comparison` (LW2, with `m₀, C₀, Cstar, Cfar, Csize` and the fields `groups`, `balls`, `EntryTraceValid`, `cap` given by GB7 for the SAME `omitted`, `es`; `t₀+len ≤ t ≤ T`, `β` an infix of `shortIntervals`, hence a chain) per block; `largeWork = ∑_{blocks} ∑_{ab ∈ block} largeStepWork` (`block_partition`, `flatten`). Then
+`|largeWork| ≤ ∑_{blocks} (|blockSigned b es len| + C L^K (Y + k²DH + (H/D)k(s²+sD+s³/W)))`, `|blockSigned| + Y ≤ C p H N^{-γ}` (GB7 at `t = len`).
+Powers (checked, `L = logScale N`, `p = N^{1/6-δ/8}`, `k = ⌈Cstar p⌉ ≤ 2 Cstar p`, `D = N^{-1/3}`, `H = N^{-1/6}`, `s² = N^{-1/3-δ}`, `W = N^{-1/12-δ/100}`, number of blocks `≤ T/H+2 ≤ (T+2)/H`):
+`(T+2)/H · C L^K p H N^{-γ} = C L^K p N^{-γ}`; `(T+2)/H · k² D H = (T+2) k² D ≤ C p² D = C N^{-δ/4}`, which is `≤ p N^{-1/6}` (`p D = N^{-1/6-δ/8}`);
+`(T+2)/H · (H/D) k (s²+sD+s³/W) = (T+2) k (s²/D + s + s³/(WD)) ≤ C p (N^{-δ} + N^{-1/6-δ/2} + N^{-1/12-1.49δ}) ≤ C p N^{-δ}`.
+So `|largeWork| ≤ C L^K p N^{-γ}` and `L^K ≤ N^{γ/2}` for `N ≥ N₀`: `γ' = γ/2`. `Csize` enters only through `block_work_comparison`; the final `C c γ` are chosen after `Csize, B, meshPower`. [~80 lines] -/
 theorem large_work_test_assembly (δ σ T pad Cdata cdata B Csize : ℝ) (meshPower : ℕ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)

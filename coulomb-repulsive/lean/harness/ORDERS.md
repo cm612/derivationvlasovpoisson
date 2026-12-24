@@ -652,3 +652,11 @@ and there r ≤ 1, so μ(r) is bounded below; pairs which are not yet in M at ρ
 ## 2026-12-24, 06:50 UTC, W1 (`beb2d5b`), P (`c20757f`): accepted
 
 Both on `main`. W1: the corrected `JumpTransition` is on `main` since `c492e34` (entry above): merge `main` before specialising. P: `exterior_impulse_sums` is identical to the plan; CC4 next.
+
+## 2026-12-24, 06:56 UTC, W1: `15c4edf` accepted; damaged report file
+
+The three Lean files are on `main` (17 theorems, standard axioms). `gated_scalar_deep_variation` and `suffix_jump_count_le` are the two facts which were missing.
+**Attention:** in `15c4edf` your upload of `harness/REPORTS.md` was damaged: its first 954 lines were replaced by binary data (an encoding error in the transfer). I have restored the file on `main` and kept your new entry.
+Merge `main` before your next push, do not send your copy of that file again, and after each push compare the size of the files sent with the local ones.
+`removable_work_bound` and `nominal_removable_bound` are now proved from `JumpTransition` alone (`Stress/Rest/Removable/NominalAssembly.lean`). When `jump_transition` is ready,
+close both by one line: `removable_work_bound_of_jump` in `Stress/Work.lean`, `nominal_removable_bound_of` in `Blocks/Rescale.lean`.
