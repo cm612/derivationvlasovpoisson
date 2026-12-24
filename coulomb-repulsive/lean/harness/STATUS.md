@@ -133,3 +133,4 @@
 | STRESS-REST B9b, STRESS-CHORD F10 (parts) | direction variation; parametric chord integral along an AC path | `Stress/Rest/DirectionVariation.lean`, `Stress/Chord/CorrectionDeriv.lean` | partial (dot W1), standard axioms |
 | STRESS-CHORD F4-F7 | `pair_decomp`, `E1_E3_bound`, `E2_E4_bound`, `pair_pressure_le` | `Stress/Chord/CorrectionPointwise.lean` | PROVED (haikuC30), standard axioms |
 | P6.10 | shell sums, all dyadic shells | `Fast/Impact/Shell{Specialize,Force,Meas,Integral,Dyadic,Series,Budget,Uniform}.lean` | PROVED (dot P), standard axioms |
+| LONG-PROOFS GT2, GT4 (1-4), GT5, GT7, GT10, GT11 | `centre_step_bound`, `group_base_geometry_core`, `group_inner_contains`, `localCount_comparison`, `weighted_cs`, `inverse_depth_integral` | `Long/Group/Tent.lean` | PROVED (haikuC36), standard axioms |
