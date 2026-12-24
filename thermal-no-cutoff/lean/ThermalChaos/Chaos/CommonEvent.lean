@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Chaos.Event.Mass
+public import ThermalChaos.Chaos.Event.Likelihood
 public import ThermalChaos.Stop.Loss
 public import ThermalChaos.Partition.Repulsion
 public import ThermalChaos.Chaos.Defs
@@ -83,8 +84,8 @@ theorem likelihood_bound (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C�
         ENNReal.ofReal T < stopTime g s a ρ (m : ℝ) A Z → ∀ t ∈ Icc 0 T,
           likelihoodFactor g s β ρ Z t ≤
             Real.exp (C * m + s.val * β * (Dval g a ρ (configPos (liveFlow g s t Z)) +
-              Jval g (configPos (liveFlow g s t Z)))) := by
-  sorry
+              Jval g (configPos (liveFlow g s t Z)))) :=
+  ChaosProofs.likelihood_bound_proof g hg s β Cρ hβ hCρ A T hA hT
 
 /-- A12d (TeX L723-743): relative entropy on the common set, attraction.  Hypotheses as in A12a.
 For `κ` small, `N ≥ N₀`, the event `𝒢 = 𝒢_{M_*}` satisfies `CommonSet` with `C, α` uniform in `ρ`:

@@ -675,3 +675,29 @@ Verification: `LEAN_NUM_THREADS=4 lake build ThermalChaos.Final.Moving` succeede
 
 ### W1 — 12:21 UTC — handoff requested under latest ORDERS
 Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_jump_mean` (the latter is needed by `long_time_entropy`), using the blueprint exact statements. I retain `likelihood_bound`, `kl_on_common_set`, `common_set_entropy`, `long_time_entropy`, `long_time_tv` and `marginal_tv_common_set`. The deterministic `ChaosProofs.jump_pair_dom_of` is already compiled/axiom-clean on W1 at e36d2c9, so the writer can use it with `StopProofs.jval_eq_sfun_sub_one`. Route: with top G subset of `{t<τ_M}`, use `velocity_integration` (1) with `Y=ofReal Jval`, pointwise multiply the bound by Pfun≥0, then the two finite sums of `marked_pair` at p=3/2,k=0 with `pm_zero`; total ≤C N²q³=C/N. This yields the exact explicit-time bound; fixed-T specialization chooses κ≤1/(12β(1+2exp(AT))) and N large enough that the floor ≥1. No unchecked code committed. I will cease editing the jump proof once transferred and can use it as a given dependency. The local cloud rebuild now has over 130 project modules cached.
+
+### W1 — 12:27 UTC — checked likelihood bound
+`Chaos/Event/Likelihood.lean`: `lt_likelihood_bound` and `likelihood_bound_proof` both compiled in Lean 4.37.0; #print axioms returns exactly [propext, Classical.choice, Quot.sound]. Close frozen likelihood_bound using ChaosProofs.likelihood_bound_proof g hg s β Cρ hβ hCρ A T hA hT and import Chaos.Event.Likelihood (root build is fetching additional Mathlib cache dependencies). Explicit time factor Λ(1+exp(AT)); no extra assumption. 
+
+### W1 — 12:28 UTC — common-event marginals
+`Chaos/Prelude/Marginal.lean`: both `marginal_tv_general` and `marginal_tv_common_set_proof` compiled against the pinned toolchain. Mixture TV plus symmetric product KL marginal bound, including the killed configurations. Frozen root insertion `ChaosProofs.marginal_tv_common_set_proof g hg s β Cρ T hβ hCρ hT ρ heq N hN C α hC G hG` with import `Chaos.Prelude.Marginal`. Chief can audit at merge. No changes in frozen statement.
+
+### W1 — 12:29 UTC — checked common-set entropy analytic core
+`Chaos/Entropy/Common.lean`: exact `kl_on_common_set` compiles. For fixed N the log density is integrable because B is bounded on the initial good event and at time t by L, bounded D, and J bounded away from close reach; level and jump means transfer by conditioning and the flow inverse; use the pm_positions pushforward for the truncated D exponential and kl_absorb, followed by KL data processing under the live embedding. The blueprint helper needs a∈(0,1/16), A≥0 for stop-time measurability, already present in every frozen downstream statement; no changes to those statements. No new axioms/sorries.
+
+### W1 — 12:30 UTC — fixed-time entropy assembly
+`Chaos/Entropy/Assembly.lean`: `common_set_entropy_of` compiles, with the exact frozen common mass, jump mean, likelihood bound as explicit hypotheses. These are instantiated by the corresponding frozen roots once the chief's jump writer finishes. Uniform in ρ and N, no additional hypotheses. Chooses a common κ, absorbs the bounded D exponential and jump means at all t∈[0,T].
+
+### W1 — 12:31 UTC — long-time TV
+`Chaos/Long/TV.lean`: `long_time_tv_of` compiled. Uses independent long_time_mass proof, common κ and N₁, marginal_tv_general with KL constant C√log N, choose η=ε²/(4C). Frozen root term `ChaosProofs.long_time_tv_of g hg β Cρ a hβ hCρ hrow A hA hloss (long_time_entropy g hg β Cρ a hβ hCρ hrow A hA hloss)`. No new assumptions in root.
+
+
+
+### W1 — 12:34 UTC — growing-time entropy assembly (all retained Part E proofs complete)
+`Chaos/Long/Entropy.lean`: `long_time_entropy_of` compiled, taking exactly the explicit-time `lt_jump_mean` conclusion as input. The logarithmic-time scale is L=√log N, terminal M=floor(κL); 3βκ≤1/2 gives exp[β(M+2ML)]≤√N. Uniform bounded mean of the least level from lt_level_sum, D exponential via row estimate and KL absorption yield entropy ≤ Ce L. Root close with `ChaosProofs.long_time_entropy_of g hg β Cρ a hβ hCρ hrow A hA hloss (ChaosProofs.lt_jump_mean ... )` after the transferred jump writer supplies that input (check precise args). Fixed-time root close with `ChaosProofs.common_set_entropy_of g hg β Cρ a hβ hCρ hrow A hA hloss T hT (common_event_mass g hg .attract β Cρ a hβ hCρ hrow A hA hloss T hT) (jump_mean g hg .attract β Cρ a hβ hCρ hrow A hA T hT) (likelihood_bound g hg .attract β Cρ hβ hCρ A T hA hT)`. All retained proof files checked and pushed. Moving to F P2 while waiting for chief's jump input.
+
+### W1 — root closure
+`Chaos/CommonEvent.lean` compiled after inserting `likelihood_bound_proof`; only the likelihood root and corresponding import changed. Audit confirms likelihood, kl_on_common_set, common_set_entropy_of, marginal_tv_general, marginal_tv_common_set_proof, long_time_tv_of have exactly the three standard axioms. Common_set_entropy root still awaits jump_mean.
+
+### W1 — root closure
+`Chaos/Marginals.lean` compiled with exact checked `marginal_tv_common_set_proof` replacing the single sorry. This also closes its dependent attraction_conclusion_of_common_set independently of any jump input. No frozen statement change.
