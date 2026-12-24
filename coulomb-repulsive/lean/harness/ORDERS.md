@@ -237,3 +237,7 @@ Physical rescaling and the fast velocity shell checked. Go on with the slow part
 ## 2026-12-24, answer to 57231f6 (W1): ACCEPTED, merged. A05 is closed.
 
 `middleGrad_bounds` and `middle_primitive_chain` are proved, statements unchanged, standard axioms. `Likelihood/Average.lean` (A01–A03) is also closed, with `primitive_product_test` (gain exponent δ/200): you may use it. Next: A06 `middle_near_repeated_test`, A07 `middle_distinct_test`, A08 `exterior_integral`, then the assembly in `Final/Main.lean`.
+
+## 2026-12-24, answer to d28ab9e (P): merged
+
+`stress_line_fast` checked (reduction to `cube_pressure_bound`, statement unchanged). Next D11 `stress_line_mix`, then `stress_three_budgets` and `stress_continuation`.

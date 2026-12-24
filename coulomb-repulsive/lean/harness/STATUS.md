@@ -54,3 +54,4 @@
 | A05 | `middle_primitive_chain` | `Likelihood/Outer/Chain*.lean` | PROVED (dot W1), standard axioms; A05 is closed |
 | G3 | `observation_incidence` (constant 6400) | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
 | D4/D5 (part A) | absolutely continuous calculus: 6 lemmas | `Stress/Chord/Calculus.lean` | PROVED (haikuC30), standard axioms |
+| D10 | `stress_line_fast`, conditional on `determinant_integrability` | `Stress/Pressure/*.lean` | reduction PROVED (dot P) |
