@@ -34,3 +34,10 @@
 ### D4 (orchestrator): `local_quadratic_cube_approximation` needs a spectral lower bound
 
 Added `matrixLoewnerLE (c • 1) B` and `C_q` chosen after `c`. Without it the clause on the position of the maximum is false for `B → 0`.
+
+## D5 — Gate 2b part 2 variant-flow correction (2b2-fix 1)
+
+- **Before:** `IsVariantRieszParticleFlow` required collision-freeness even for a positive cutoff, although the force vanishes near collisions and no such global flow exists in general.
+- **Now:** at `ρ = 0` it is definitionally `IsRieszParticleFlow`; otherwise it is `IsRegularVariantFlow`, with the initial condition, measurability, differential equation and group law on every configuration and global Lebesgue preservation, with no collision clause.
+- **Non-vacuity:** `exists_regularVariantFlow` constructs the positive-cutoff flow from a global Lipschitz estimate for the kernel and Part A's Lipschitz/Liouville theory. `exists_variantRieszParticleFlow` handles both nonnegative regimes, using `ProofsB.exists_rieszData` at zero cutoff.
+- **Authority:** implements the chief's 2026-12-24 12:21 UTC review. The three B18 headline statements are unchanged.

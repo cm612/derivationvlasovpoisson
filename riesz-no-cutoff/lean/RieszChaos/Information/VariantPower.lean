@@ -1,7 +1,14 @@
 module
 
 public import RieszChaos.Information.Fixed
+public import RieszChaos.ProofsB.RieszFlowAux
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+public import Mathlib.Analysis.Calculus.MeanValue
+public import CoulombCutoff.Infra.Flow.Existence
+public import CoulombCutoff.Infra.Flow.Group
+public import CoulombCutoff.Infra.Flow.Liouville
 
 /-!
 # Other powers of the force (`prop:variant`, B18)
@@ -80,7 +87,7 @@ set_option linter.style.haveILetI false
 
 @[expose] public section
 
-open Filter MeasureTheory ProbabilityTheory
+open Filter MeasureTheory ProbabilityTheory CoulombCutoff
 open scoped Topology BigOperators ENNReal
 
 namespace RieszChaos
@@ -256,21 +263,23 @@ lemma variantRieszAcceleration_eq_zero_of_le_one {N : ℕ} (hN : N ≤ 1)
     Finset.card_eq_zero.mp hcard
   simp [hempty]
 
-/-- The `K_N`-Newton flow predicate, identical to `IsRieszParticleFlow`
-with `rieszKernel α` replaced by `variantKernel α ρ χ`. -/
-structure IsVariantRieszParticleFlow {N : ℕ} (α ρ : ℝ) (χ : ℝ → ℝ)
+/-- A global regular variant flow.  Positive cutoff radii are in this regime:
+collisions are allowed, and every configuration has a global trajectory. -/
+structure IsRegularVariantFlow {N : ℕ} (α ρ : ℝ) (χ : ℝ → ℝ)
     (S : ℝ → Config N → Config N) : Prop where
   zero : ∀ Z : Config N, S 0 Z = Z
   measurable : ∀ t : ℝ, Measurable (S t)
-  deriv : ∀ (t : ℝ) (Z : Config N), IsCollisionFree Z →
+  deriv : ∀ (t : ℝ) (Z : Config N),
     HasDerivAt (fun s : ℝ => S s Z) (variantRieszParticleField α ρ χ (S t Z)) t
-  preserves_collisionFree : ∀ (t : ℝ) (Z : Config N), IsCollisionFree Z →
-    IsCollisionFree (S t Z)
-  flow_add : ∀ (s t : ℝ) (Z : Config N), IsCollisionFree Z →
-    S (s + t) Z = S s (S t Z)
+  flow_add : ∀ (s t : ℝ) (Z : Config N), S (s + t) Z = S s (S t Z)
   volume_preserving : ∀ t : ℝ,
-    MeasurePreserving (S t) ((volume : Measure (Config N)).restrict (collisionSet N)ᶜ)
-      ((volume : Measure (Config N)).restrict (collisionSet N)ᶜ)
+    MeasurePreserving (S t) (volume : Measure (Config N)) (volume : Measure (Config N))
+
+/-- The two flow regimes: the singular Riesz flow at `ρ = 0`, and a global
+regular flow at positive cutoff radius. -/
+def IsVariantRieszParticleFlow {N : ℕ} (α ρ : ℝ) (χ : ℝ → ℝ)
+    (S : ℝ → Config N → Config N) : Prop :=
+  if ρ = 0 then IsRieszParticleFlow α S else IsRegularVariantFlow α ρ χ S
 
 /-- At `ρ = 0` the `K_N`-flow predicate is the original
 `IsRieszParticleFlow α` predicate (for every cutoff `χ`). -/
@@ -279,6 +288,7 @@ lemma isVariantRieszParticleFlow_zero_iff {N : ℕ} {α : ℝ} {χ : ℝ → ℝ
     IsVariantRieszParticleFlow α 0 χ S ↔ IsRieszParticleFlow α S := by
   constructor
   · intro hS
+    simp only [IsVariantRieszParticleFlow] at hS
     exact
       { zero := hS.zero
         measurable := hS.measurable
@@ -289,6 +299,7 @@ lemma isVariantRieszParticleFlow_zero_iff {N : ℕ} {α : ℝ} {χ : ℝ → ℝ
         flow_add := hS.flow_add
         volume_preserving := hS.volume_preserving }
   · intro hS
+    simp only [IsVariantRieszParticleFlow]
     exact
       { zero := hS.zero
         measurable := hS.measurable
@@ -298,6 +309,143 @@ lemma isVariantRieszParticleFlow_zero_iff {N : ℕ} {α : ℝ} {χ : ℝ → ℝ
         preserves_collisionFree := hS.preserves_collisionFree
         flow_add := hS.flow_add
         volume_preserving := hS.volume_preserving }
+
+/-! ## Regularity and global flow of the positive-cutoff kernel -/
+
+private lemma variant_contDiffAt {α ρ : ℝ} {χ : ℝ → ℝ}
+    (hχ : VariantTailCutoff χ) (hρ : 0 < ρ) {x : Pos} (hx : x ≠ 0) :
+    ContDiffAt ℝ 1 (variantKernel α ρ χ) x := by
+  have hr : 0 < ‖x‖ / ρ := div_pos (norm_pos_iff.mpr hx) hρ
+  have hχat : ContDiffAt ℝ 1 χ (‖x‖ / ρ) :=
+    (hχ.contDiffOn.of_le (by simp)).contDiffAt (Ici_mem_nhds hr)
+  have hnorm : ContDiffAt ℝ 1 (fun y : Pos => ‖y‖) x := contDiffAt_norm ℝ hx
+  have hdiv : ContDiffAt ℝ 1 (fun y : Pos => ‖y‖ / ρ) x := hnorm.div_const ρ
+  have he : rieszKernel α =ᶠ[𝓝 x] fun y : Pos => (‖y‖ ^ (-(1 + α))) • y := by
+    filter_upwards [continuous_norm.continuousAt.eventually
+      (lt_mem_nhds (norm_pos_iff.mpr hx))] with y hy
+    rw [rieszKernel_of_ne_zero α (norm_pos_iff.mp hy)]
+  have hpow : ContDiffAt ℝ 1 (fun y : Pos => ‖y‖ ^ (-(1 + α))) x :=
+    hnorm.rpow_const_of_ne (norm_ne_zero_iff.mpr hx)
+  have hK : ContDiffAt ℝ 1 (rieszKernel α) x :=
+    (hpow.smul contDiffAt_id).congr_of_eventuallyEq he
+  convert (hχat.comp x hdiv).smul hK using 1
+  funext y
+  rw [variantKernel_of_pos hρ]
+  rfl
+
+private lemma variant_differentiable {α ρ : ℝ} {χ : ℝ → ℝ}
+    (hχ : VariantTailCutoff χ) (hρ : 0 < ρ) :
+    Differentiable ℝ (variantKernel α ρ χ) := by
+  intro x
+  by_cases hx : ‖x‖ < ρ
+  · have he : variantKernel α ρ χ =ᶠ[𝓝 x] fun _ => (0 : Pos) := by
+      filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds hx)] with y hy
+      exact variantKernel_eq_zero_of_norm_le hχ hρ hy.le
+    exact ((contDiffAt_const (c := (0 : Pos)) (x := x) (n := 1)).congr_of_eventuallyEq he
+      |>.differentiableAt one_ne_zero)
+  · have hx0 : x ≠ 0 := by
+      intro h
+      subst x
+      simp at hx
+      linarith
+    exact (variant_contDiffAt hχ hρ hx0).differentiableAt one_ne_zero
+
+private lemma exists_variantKernel_lipschitz {α ρ : ℝ} (hα : 1 < α)
+    {χ : ℝ → ℝ} (hχ : VariantTailCutoff χ) (hρ : 0 < ρ) :
+    ∃ L : NNReal, LipschitzWith L (variantKernel α ρ χ) := by
+  let A : Set Pos := Metric.closedBall 0 (2 * ρ) ∩ {x : Pos | ρ ≤ ‖x‖}
+  have hAcompact : IsCompact A :=
+    (isCompact_closedBall (0 : Pos) (2 * ρ)).inter_right
+      (isClosed_le continuous_const continuous_norm)
+  have hcont : ContinuousOn (fderiv ℝ (variantKernel α ρ χ)) A := by
+    intro x hx
+    have hx0 : x ≠ 0 := by
+      have hxle : ρ ≤ ‖x‖ := hx.2
+      exact norm_pos_iff.mp (hρ.trans_le hxle)
+    exact ((variant_contDiffAt hχ hρ hx0).continuousAt_fderiv
+      (by norm_num)).continuousWithinAt
+  obtain ⟨C, hC⟩ := hAcompact.exists_bound_of_continuousOn hcont
+  let D : ℝ := (2 + α) * ρ ^ (-(1 + α))
+  let L : ℝ := max 0 (max C D)
+  have hD : 0 ≤ D := by dsimp [D]; positivity
+  have hL : 0 ≤ L := le_max_left _ _
+  have hCL : C ≤ L := (le_max_left C D).trans (le_max_right 0 (max C D))
+  have hDL : D ≤ L := (le_max_right C D).trans (le_max_right 0 (max C D))
+  have hdiff : Differentiable ℝ (variantKernel α ρ χ) :=
+    variant_differentiable hχ hρ
+  have hbound : ∀ x : Pos, ‖fderiv ℝ (variantKernel α ρ χ) x‖ ≤ L := by
+    intro x
+    by_cases hx : ‖x‖ < ρ
+    · have he : variantKernel α ρ χ =ᶠ[𝓝 x] fun _ => (0 : Pos) := by
+        filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds hx)] with y hy
+        exact variantKernel_eq_zero_of_norm_le hχ hρ hy.le
+      rw [he.fderiv_eq]
+      simpa using hL
+    · by_cases hxout : 2 * ρ < ‖x‖
+      · have hx0 : x ≠ 0 := by
+          intro h
+          subst x
+          simp at hxout
+          linarith
+        have he : variantKernel α ρ χ =ᶠ[𝓝 x] rieszKernel α := by
+          filter_upwards [continuous_norm.continuousAt.eventually
+            (lt_mem_nhds hxout)] with y hy
+          exact variantKernel_eq_rieszKernel_of_two_mul_le hχ hρ hy.le
+        rw [he.fderiv_eq]
+        have hxρ : ρ ≤ ‖x‖ := by linarith
+        calc
+          ‖fderiv ℝ (rieszKernel α) x‖ ≤ (2 + α) * ‖x‖ ^ (-(1 + α)) :=
+            ProofsB.norm_fderiv_rieszKernel_le hα hx0
+          _ ≤ D := by
+            apply mul_le_mul_of_nonneg_left _ (by positivity : 0 ≤ 2 + α)
+            exact Real.rpow_le_rpow_of_nonpos hρ hxρ (by linarith)
+          _ ≤ L := hDL
+      · have hxA : x ∈ A := by
+          refine ⟨?_, le_of_not_gt hx⟩
+          simpa [Metric.mem_closedBall, dist_eq_norm] using le_of_not_gt hxout
+        exact (hC x hxA).trans hCL
+  refine ⟨⟨L, hL⟩, LipschitzWith.of_dist_le_mul fun x y => ?_⟩
+  rw [dist_eq_norm, dist_eq_norm]
+  exact convex_univ.norm_image_sub_le_of_norm_fderiv_le
+    (fun z _ => hdiff z) (fun z _ => hbound z) (Set.mem_univ x) (Set.mem_univ y)
+
+/-- Positive-cutoff flows exist on all configurations and preserve volume. -/
+theorem exists_regularVariantFlow {α ρ : ℝ} (hα : 1 < α)
+    {χ : ℝ → ℝ} (hχ : VariantTailCutoff χ) (hρ : 0 < ρ) (N : ℕ) :
+    ∃ S : ℝ → Config N → Config N, IsRegularVariantFlow α ρ χ S := by
+  obtain ⟨L, hL⟩ := exists_variantKernel_lipschitz hα hχ hρ
+  have hFL : LipschitzWith (max 1 (2 * L))
+      (ProofsB.regField (N := N) (variantKernel α ρ χ)) :=
+    ProofsB.regField_lipschitz hL
+  obtain ⟨S, hS⟩ := CoulombCutoff.exists_flow_of_lipschitz hFL
+  have hfield : ProofsB.regField (N := N) (variantKernel α ρ χ) =
+      variantRieszParticleField α ρ χ (N := N) := by
+    rfl
+  refine ⟨S, {
+    zero := hS.zero
+    measurable := fun t =>
+      ((CoulombCutoff.continuous_flow hFL hS).comp
+        (continuous_const.prodMk continuous_id)).measurable
+    deriv := fun t Z => by
+      rw [← hfield]
+      exact hS.deriv Z t
+    flow_add := fun s t Z => CoulombCutoff.flow_add hFL hS s t Z
+    volume_preserving := fun t =>
+      ProofsB.flow_measurePreserving_of_regField hL hS t }⟩
+
+/-- Nonnegative cutoffs have the appropriate flow in both regimes. -/
+theorem exists_variantRieszParticleFlow {α ρ : ℝ} (hα : IsRieszExponent α)
+    {χ : ℝ → ℝ} (hχ : VariantTailCutoff χ) (hρ : 0 ≤ ρ) (N : ℕ) :
+    ∃ S : ℝ → Config N → Config N, IsVariantRieszParticleFlow α ρ χ S := by
+  rcases eq_or_lt_of_le hρ with hzero | hpos
+  · subst ρ
+    obtain ⟨S, h0, h1, h2, h3, h4, h5⟩ := ProofsB.exists_rieszData α hα N
+    have hS : IsRieszParticleFlow α S := ⟨h0, h1, h2, h3, h4, h5⟩
+    exact ⟨S, isVariantRieszParticleFlow_zero_iff.mpr hS⟩
+  · obtain ⟨S, hS⟩ := exists_regularVariantFlow hα.1 hχ hpos N
+    refine ⟨S, ?_⟩
+    simpa only [IsVariantRieszParticleFlow, if_neg (ne_of_gt hpos)] using hS
+
 
 /-- Classical Vlasov solution on `[0,T]` with the field `K_N * ρ_t`. -/
 structure IsVariantClassicalVlasovOn (α ρ : ℝ) (χ : ℝ → ℝ) (T : ℝ)
