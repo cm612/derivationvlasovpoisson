@@ -19,6 +19,7 @@ public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftFlowTransport
 public import RieszChaos.ProofsB.SoftMeasureBochner
 public import RieszChaos.ProofsB.HSVolterra
+public import RieszChaos.ProofsB.SchattenReduction
 public import RieszChaos.ProofsB.LimitHS
 public import RieszChaos.ProofsB.ClosingTerms
 public import RieszChaos.ProofsB.KernelNorm
