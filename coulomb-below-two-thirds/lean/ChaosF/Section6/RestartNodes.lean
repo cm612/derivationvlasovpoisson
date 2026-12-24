@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.PiAdd
 public import ChaosF.Section6.Proofs.TestedFamily
 public import ChaosF.Section6.PredNodes
 
@@ -36,8 +37,8 @@ theorem Tested.of_family (a : ℝ) (k : ℕ) : ∃ N₀ : ℕ, ∀ (E : Env) (N 
 theorem Pred.Pi_add (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Z : Config N) (Em : ℝ → ℝ) (S : Finset (Fin N)),
       (∀ t₁ t₂ t₃, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ t₃ → t₃ ≤ F.θ → F.Pi s Z Em (Icc t₁ t₃) S = F.Pi s Z Em (Icc t₁ t₂) S + F.Pi s Z Em (Icc t₂ t₃) S) ∧
-      (∀ t, F.Pi s Z Em (Icc t t) S = 0) ∧ (∀ i j, F.mark s Z (fun _ => 0) i j = 1) ∧ ((∀ t, Em t ∈ Icc (0 : ℝ) 1) → ∀ i j, F.mark s Z Em i j ∈ Icc (0 : ℝ) 1) := by
-  sorry
+      (∀ t, F.Pi s Z Em (Icc t t) S = 0) ∧ (∀ i j, F.mark s Z (fun _ => 0) i j = 1) ∧ ((∀ t, Em t ∈ Icc (0 : ℝ) 1) → ∀ i j, F.mark s Z Em i j ∈ Icc (0 : ℝ) 1) :=
+  ChaosF.Proofs.pi_add_proof P hP Bs T pad Cf cf
 
 /-! ## Absolute charges -/
 

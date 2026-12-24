@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.ErrLeDvv
+public import ChaosF.Section7.Proofs.SmallUpToAdd
 public import ChaosF.Section7.RestartDefs
 
 /-! # Part F, Sections 7-8: the comparison of the forecasts along a path (L7207-8412)
@@ -143,12 +145,12 @@ theorem mult_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad C
 theorem SmallUpTo.add {F : Pred} {N : ℕ} {L : Restart N} {Z : ℝ → Config N} {U : Fin N → ℝ → Pos} {κ K c' Λ Λ' c c₁ c₂ : ℝ} {S : Finset (Fin N)} {X X' : Bool → ℝ → Fin N → Fin N → ℝ}
     (hN : 1 ≤ N) (hh : 0 ≤ L.I.h) (hP : 0 ≤ L.I.P) (hs : 0 ≤ sStar2 F.E N) (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hc₁ : 2 * c ≤ c₁) (hc₂ : 2 * c ≤ c₂) (h2 : 2 ≤ (N : ℝ) ^ c)
     (hmu : ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ mu F L Z back i j * mk F L Z back i j) (hX : ∀ back z, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ X back z i j) (hX' : ∀ back z, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 ≤ X' back z i j)
-    (h₁ : SmallUpTo F L Z U κ K c' Λ c₁ S X) (h₂ : SmallUpTo F L Z U κ K c' Λ' c₂ S X') : SmallUpTo F L Z U κ K c' (Λ + Λ') c S fun back z i j => X back z i j + X' back z i j := by
-  sorry
+    (h₁ : SmallUpTo F L Z U κ K c' Λ c₁ S X) (h₂ : SmallUpTo F L Z U κ K c' Λ' c₂ S X') : SmallUpTo F L Z U κ K c' (Λ + Λ') c S fun back z i j => X back z i j + X' back z i j :=
+  ChaosF.Proofs.smallUpTo_add_proof hN hh hP hs hΛ hΛ' hc₁ hc₂ h2 hmu hX hX' h₁ h₂
 
 /-- **Stability of the Vlasov flow** (L8312-8325): without variation the deviation on the suffix is bounded by the deviation at `b`.  Then `ℓ²/τ = L_time` on the inner level reduces the suffix to `propagation`. -/
-theorem err_le_dvv (hP : P.Ok) (hχ : RadialCutoff χ) : AlongList P Bs T pad Cf cf χ fun {N} F L Z U Λ₂ _ S => L.InnerL → (∀ i t, U i t = 0) → ∀ i ∈ S, err F L Z U i ≤ Λ₂ * dvv F L Z i := by
-  sorry
+theorem err_le_dvv (hP : P.Ok) (hχ : RadialCutoff χ) : AlongList P Bs T pad Cf cf χ fun {N} F L Z U Λ₂ _ S => L.InnerL → (∀ i t, U i t = 0) → ∀ i ∈ S, err F L Z U i ≤ Λ₂ * dvv F L Z i :=
+  ChaosF.Proofs.err_le_dvv_proof P Bs T pad Cf cf χ hP hχ
 
 /-- **The comparison of the two arrays on the suffix**, if the propagated errors `err` are small in the weighted norm. -/
 theorem suffix_compare (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c _ S => ∀ Λ₃ c₃ : ℝ, c₃ ≤ c → Λ₂ ≤ Λ₃ →
