@@ -1003,7 +1003,10 @@ theorem pairs_avoid_null {N : ℕ} (μ : Measure Phase) [IsProbabilityMeasure μ
       ∀ Z, Z ∉ Bad → ∀ i j : Fin N, i ≠ j → (Z i, Z j) ∉ Ex := by
   sorry
 
-/-- (RT4) Deterministic pair estimate (all increments).  Let `(Y, Y')` be a pair for which the conclusions of `shell_taylor` hold (genuine derivative and Taylor bound for small increments),
+/-- (RT4) Correction 2026-12-24 (remark of dot P, accepted by the chief): NOT SUFFICIENT AS STATED.  In the branch of large increments the pair can enter the ball of the shell from outside,
+so `shellVisit` at `(Y,Y')` does not control `P(Y+Ue,Y'+Ue')`.  The paper uses the tests at BOTH arrays (forward test at `y`, backward test at `Z(b)`) and the comparability of
+`‖e_i(b)‖` and `‖e_i^back(a)‖` (bi-Lipschitz reference flow in scaled variables).  To be replaced by a two-array version (dot P); the text below is kept for the small increments.
+Deterministic pair estimate (all increments).  Let `(Y, Y')` be a pair for which the conclusions of `shell_taylor` hold (genuine derivative and Taylor bound for small increments),
 `e, e'` arbitrary scaled errors, `c, c'` flagged coefficients and `Rr, Rr' ≥ 0` with `(c.2 = 0 → ‖e - c.1‖ ≤ Rr)`, `(c.2 ≠ 0 → ell ≤ ‖c‖)` (same for `c'`).  Then
 `|P(Y + Ue, Y' + Ue') - P(Y, Y') - g(Y,Y') c.1 - g(Y',Y) c'.1| ≤ B'(M(Y,Y',C₁‖c‖/ell) + M(Y',Y,C₁‖c'‖/ell) + (U/ell) I (Rr + Rr'))`.
 Cases: (i) both unflagged and `‖e‖+‖e'‖ ≤ small·ell`: Taylor (shell_taylor last conjunct) with `M` monotone in `w` and `M(a+b) ≤ M(2a)+M(2b)` (`M` is monotone in `w` and `I`, annulus are symmetric by GG0),

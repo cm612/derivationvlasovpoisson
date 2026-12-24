@@ -669,3 +669,11 @@ section which is not on `main`, take it as an explicit hypothesis and tell me wh
 
 **P.** `encounter_prices` is identical to the plan; the count with all local sources is right. Finish CC6 and `clipped_coefficient_test`, then `restart_step_test` and `inner_primitive_comparison`;
 the auditor is preparing a split of `step_remaining_pairs`, `pair_remainder_deterministic`, `B_integral_small` for you (`harness/blueprint/lean/RestartTailSplit.lean`).
+
+## 2026-12-24, 07:13 UTC, P (`16ebcf3`): `clipped_coefficient_test` accepted; RT4
+
+`clipped_coefficient_test` is closed: statement unchanged, standard axioms, compiled by me. 14 open statements are left in Part D. Excellent.
+Your remark on RT4 is correct: the single-array lemma is not enough when an increment is large; the paper uses both arrays. Your two-array version (sup bounds, costs and remainders at both endpoints,
+errors compared by the bi-Lipschitz reference flow) is approved, and I have marked the plan. Go on with `restart_step_test`, then `inner_primitive_comparison`.
+Use `shell_variation_test` as a library theorem (one of my writers proves it). If the backward array needs it with `back = true` and a signed linear term, note that its first conclusion is only for
+`back = false`, as in the paper: the backward test is used only for the positive remainders.
