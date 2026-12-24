@@ -918,3 +918,5 @@ W1: coarseDisp_cap: exact frozen Ψ gives qτ B[τ/Yv²+4(τ+64/(Uv Yf))] unifor
 W1: coarseDisp_second: q² τ³ log² N, using second occupation moment; avoids the weaker product of cap and first moment. Kernel checked; only standard axioms.
 
 W1: coarse_centered_second, coarse_signed_rows: exact centering squared-norm variance bound and all-centre Bernstein. Kernel checked; only standard axioms.
+
+W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε integral of the vector norm. Kernel checked; only standard axioms.
