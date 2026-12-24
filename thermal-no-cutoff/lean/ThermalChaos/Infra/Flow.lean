@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Infra.FlowDefs
+public import ThermalChaos.Infra.Flow.Lifetime
 public import ThermalChaos.Infra.Green
 public import CoulombCutoff.Infra.Flow.Liouville
 public import CoulombCutoff.Infra.Flow.Density
@@ -19,8 +20,8 @@ theorem local_particle_flow (g : Geometry) (hg : ValidGeometry g) (s : Sign)
         ∃ S : ℝ, ∃ γ, TrajectoryOn g s Z S γ) ∧
       ∀ (Z : LiftConfig N) (S S' : ℝ) (γ γ' : ℝ → LiftConfig N),
         TrajectoryOn g s Z S γ → TrajectoryOn g s Z S' γ' →
-          ∀ t ∈ Icc 0 (min S S'), γ t = γ' t := by
-  sorry
+          ∀ t ∈ Icc 0 (min S S'), γ t = γ' t :=
+  FlowProofs.fa_assembled g hg s N hN
 
 /-- F1: the chosen live lift is on the actual maximal trajectory, and lifetime
 is positive for every distinct initial state. -/
@@ -30,8 +31,8 @@ theorem lifetime_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (∀ (Z : Config g N) (t : ℝ), 0 ≤ t →
       (survives g s t Z ↔ ENNReal.ofReal t < lifetime g s Z)) ∧
     ∀ (Z : Config g N) (T : ℝ), 0 < T → survives g s T Z →
-      TrajectoryOn g s (fun i => lift g (Z i)) T (fun t => liveLift g s t Z) := by
-  sorry
+      TrajectoryOn g s (fun i => lift g (Z i)) T (fun t => liveLift g s t Z) :=
+  FlowProofs.fb_assembled g hg s N hN
 
 /-- F1: bounded-away-from-collision continuation. For finite lifetime every
 positive radius is entered before failure, with no fixed-N global attraction claim. -/

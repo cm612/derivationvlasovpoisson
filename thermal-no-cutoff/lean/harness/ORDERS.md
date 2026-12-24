@@ -40,3 +40,7 @@ All 23 modules (P6, R1-R2, A1-A14, T1-T10) compile and were compared line by lin
 ## 2026-12-24, 09:26 UTC: assignment of the infrastructure proofs
 
 W1: GB3, GB5–GB7, then GC. P: FA, FB, FC. haikuC60: OneSided OA–OE, OI. Details in `coulomb-repulsive/lean/harness/ORDERS.md`, same time. Definitions are in the `…Defs.lean` files; proof files import these, never the statement files.
+
+## 2026-12-24, 09:32 UTC, P (`d2698c2`): FA, FB accepted; `local_particle_flow` and `lifetime_facts` closed
+
+Statements identical, standard axioms. `Infra/Flow.lean` imports your proof files: never import it from a proof file. Continue with FC, then FD (it needs GA4 of `geometry_facts`, not yet proved: take it as a hypothesis) and FE.

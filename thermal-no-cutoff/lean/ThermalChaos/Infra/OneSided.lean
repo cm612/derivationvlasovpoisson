@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Infra.OneSidedDefs
+public import ThermalChaos.Infra.OneSided.Martingale
 public import ThermalChaos.Infra.Green
 
 @[expose] public section
@@ -15,8 +16,8 @@ theorem psi_facts (Λ : ℝ) (hΛ : 1 ≤ Λ) :
     (∀ x, 0 ≤ psi x ∧ psi x ≤ |x| ∧ psi x ≤ x^2/2) ∧
     (∀ x, (1+|x|)*|deriv psi x|^2 ≤ 6*psi x) ∧
     ∀ x, (if x ≤ Λ then Real.exp x else 0) ≤
-      1+x+(4*Real.exp Λ)*psi x := by
-  sorry
+      1+x+(4*Real.exp Λ)*psi x :=
+  OneSidedProofs.psi_facts_proof Λ hΛ
 
 /-- P1: degeneracy and bounds after double centring. -/
 theorem centered_facts {α : Type u} [MeasurableSpace α] (ν : Measure α)
@@ -26,8 +27,8 @@ theorem centered_facts {α : Type u} [MeasurableSpace α] (ν : Measure α)
     (∀ x y, centered ν h x y = centered ν h y x ∧ -2*b ≤ centered ν h x y) ∧
     (∀ x, Integrable (centered ν h x) ν ∧ (∫ y, centered ν h x y ∂ν)=0 ∧
       (∫ y, |centered ν h x y| ∂ν) ≤ 4*b) ∧
-    (∫ x, ∫ y, (centered ν h x y)^2 ∂ν ∂ν) ≤ 16*v := by
-  sorry
+    (∫ x, ∫ y, (centered ν h x y)^2 ∂ν ∂ν) ≤ 16*v :=
+  OneSidedProofs.centered_facts_proof ν h b v hh
 
 /-- P1: sequential conditioning for the restricted exponential. Nonnegative
 integral avoids a default value if integrability has not yet been proved. -/
@@ -37,8 +38,8 @@ theorem restricted_martingale {α : Type u} [MeasurableSpace α] (ν : Measure �
     MeasurableSet (restrictedEvent ν h N lam Λ n) ∧
     (∫⁻ X in restrictedEvent ν h N lam Λ n,
       ENNReal.ofReal (Real.exp (2*lam*Bkernel ν h N X -
-        (4*Real.exp Λ)*remainder ν h N lam X)) ∂(Measure.pi fun _ : Fin n => ν)) ≤ 1 := by
-  sorry
+        (4*Real.exp Λ)*remainder ν h N lam X)) ∂(Measure.pi fun _ : Fin n => ν)) ≤ 1 :=
+  OneSidedProofs.restricted_martingale_proof ν h b v hh N n hN hn lam Λ hΛ
 
 /-- P2: bounded remainder and quadratic mean, from degeneracy of independent rows. -/
 theorem remainder_expectation {α : Type u} [MeasurableSpace α] (ν : Measure α)
@@ -111,8 +112,8 @@ theorem negative_restriction {α : Type u} [MeasurableSpace α] (ν : Measure α
     [IsProbabilityMeasure ν] (h : α → α → ℝ) (b v : ℝ) (hh : KernelData ν h b v)
     (N n : ℕ) (hN : 1 ≤ N) (hn : n ≤ N) (lam Λ : ℝ)
     (hlam : lam ≤ 0) (hΛ : 1 ≤ Λ) (hsmall : 4*|lam| *b ≤ 1) :
-    restrictedEvent ν h N lam Λ n = univ := by
-  sorry
+    restrictedEvent ν h N lam Λ n = univ :=
+  OneSidedProofs.negative_restriction_proof ν h b v hh N n hN hn lam Λ hlam hΛ hsmall
 
 /-- P5: partition proposition for arbitrary bounded density. Real Bochner
 integrability explicit before log so no default integral can satisfy conclusion. -/
