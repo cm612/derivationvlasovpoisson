@@ -4,6 +4,7 @@ public import RepulsiveChaos.Step.Comparison.Defs
 public import RepulsiveChaos.Step.Prices
 public import RepulsiveChaos.Step.Rest.ComparisonAssembly
 public import RepulsiveChaos.Step.Rest.GeometricStepAssembly
+public import RepulsiveChaos.Step.Rest.ShortStepAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -87,6 +88,6 @@ theorem short_step_comparison (δ σ T pad Cdata cdata : ℝ)
               (∑ i ∈ S, ((maxStepError s back i)^2+stepRemainder s back i)) ≤
                 C*logScale N^K*spacingD N ∧
               stepAbsoluteError χ s S back ≤ C*logScale N^K*radiusR δ N := by
-  sorry
+  exact StepRest.short_step_comparison_assembly δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 end RepulsiveChaos

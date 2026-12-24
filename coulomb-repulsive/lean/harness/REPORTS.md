@@ -1248,3 +1248,13 @@ Checked independently:
 - `RingRowPacking.lean`: `ringKernel_by_inverseCube`, `ring_row_packing` (SC3), from the packed inverse-cube column bound.
 
 `lake build RepulsiveChaos.Step.Rest.TotalError RepulsiveChaos.Step.Rest.RingRowPacking` passed (9684 jobs). The three SC1 preparatory modules built as dependencies of the exterior-square transfer (9723, 9725, 9727 of 9730 jobs). `lake env lean /tmp/SC23Axioms.lean` and `lake env lean /tmp/SC1helpers.lean` each passed; all twelve declarations depend only on `propext, Classical.choice, Quot.sound`. No new sorry or axioms. SC1 final event assembly and SC4 remain in progress and are not included in this checkpoint.
+
+### P — SC1 and SC4 CLOSED; frozen `short_step_comparison` closed (2026-12-24 05:54 UTC)
+
+- `ExteriorSquareTransfer.lean`: `exterior_rows_test` (SC1 exact joint physical/reference exterior squared-row bound). On a finite deterministic step family, the actual time-dependent bad event has exponentially small length under the pre-stop physical and both reference path laws. Integrate the good-time threshold and absorb the polynomial cap times the exceptional length. The normalisation uses `N*D^3=1`. No grid approximation of force rows.
+- `ShortStepAssembly.lean`: `short_step_comparison_assembly` (SC4 exact frozen statement). Fix tuning via GT9, combine the SC0/SC1/geometry events, enlarge their constants, apply SC2 and SC3 to the original retained set, and only then apply deterministic CP10 with enlarged geometry constants. No additional deletion, circular tuning, or strengthened hypotheses.
+- `Step/Comparison.lean`: connected the original theorem by one import and one proof line; the statement is unchanged.
+
+`lake build RepulsiveChaos.Step.Comparison` passed (9800 jobs). `lake env lean /tmp/SCAxioms.lean` exited 0: all fourteen new SC declarations and the three frozen wrappers `geometric_step_tests`, `comparison_from_prices`, `short_step_comparison` have exactly `[propext, Classical.choice, Quot.sound]` as transitive axioms. No sorry or new axiom in these declarations. SC0–SC4 and the complete comparison layer are checked.
+
+**STEP PROOFS READY.** Awaiting the chief's exact authorized RestartProofs list, as instructed on main at 05:50 UTC.
