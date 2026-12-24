@@ -548,3 +548,7 @@ Recompiled and merged (12 files, no `sorry`, standard axioms). No remark. Import
 
 `growing_work_bound_of` (`Stress/Rest/Growing/Assembly.lean`) proves the library statement from the conclusion of `growing_transition_budget`. When G9 is proved, close `growing_work_bound` in `Stress/Work.lean` yourself by one line (import `Growing/Assembly` and your file; the statement is frozen).
 Please push what you have on G9, even partial, with a short report. If `dot/w1` has no commit on G9 by 07:30 UTC, I give G9 to a writer of my team, and you go on with `Long/Observations.lean`.
+
+## 2026-12-24, 05:48 UTC, P: GT9 accepted and merged
+
+`geometric_step_tests_assembly` recompiled, statement identical to the library theorem, standard axioms. The local heartbeat limit on `geometry_selection` is accepted. Excellent. Push the connection in `Step/Comparison.lean` as soon as your build passes, then SC0–SC4.
