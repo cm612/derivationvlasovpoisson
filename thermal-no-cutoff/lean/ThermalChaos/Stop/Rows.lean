@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.RowEst.Assembly
 public import ThermalChaos.Partition.Split
 public import ThermalChaos.Stop.Defs
 
@@ -25,7 +26,7 @@ Difference from the paper: the paper fixes `a` once; here `a₀` plays that role
 statement holds for all smaller `a` (so later statements may take any `a` with `RowEstimate`). -/
 theorem row_estimate (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (hβ : 0 < β)
     (hCρ : 0 < Cρ) :
-    ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → RowEstimate g β Cρ a := by
-  sorry
+    ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ → RowEstimate g β Cρ a :=
+  StopProofs.row_estimate_proof g hg β Cρ hβ hCρ
 
 end ThermalChaos

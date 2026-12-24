@@ -61,7 +61,7 @@ theorem update_measurePreserving {α : Type*} [MeasurableSpace α] (μ : Measure
   rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
 
 /-- Fubini for a coordinate replacement: `∫ ψ dμ^N = ∫ dμ(y) ∫ ψ(update X i y) dμ^N(X)`. -/
-theorem lintegral_pi_update {α : Type*} [MeasurableSpace α] (μ : Measure α)
+theorem row2_lintegral_pi_update {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsProbabilityMeasure μ] {N : ℕ} (i : Fin N) (ψ : (Fin N → α) → ℝ≥0∞) (hψ : Measurable ψ) :
     ∫⁻ X, ψ X ∂(Measure.pi fun _ : Fin N => μ)
       = ∫⁻ y, ∫⁻ X, ψ (Function.update X i y) ∂(Measure.pi fun _ : Fin N => μ) ∂μ := by
@@ -118,7 +118,7 @@ theorem row2_small_a (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0
         (Real.log (N:ℝ))
     have hint : ∫⁻ X, ENNReal.ofReal (Real.exp (Real.log (N:ℝ) * rowSum g a X i))
         ∂(Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal (C * N) := by
-      rw [lintegral_pi_update (mu g ρ) i _ hF]
+      rw [row2_lintegral_pi_update (mu g ρ) i _ hF]
       calc ∫⁻ y, ∫⁻ X, ENNReal.ofReal (Real.exp (Real.log (N:ℝ) *
               rowSum g a (Function.update X i y) i)) ∂(Measure.pi fun _ : Fin N => mu g ρ)
               ∂(mu g ρ)
