@@ -104,4 +104,31 @@ theorem light_far_reciprocal (N y B : ℝ) (hN : 0 < N) (hy : 0 < y)
   · rw [min_eq_right (le_of_not_ge h)]
     exact le_add_of_nonneg_left (by positivity)
 
+/-- At the top shell threshold the separated tuple size is one:
+both the quadratic and the linear Bernstein exponents are at
+least D times the likelihood parameter. -/
+theorem light_far_top_exponent (N y p D : ℝ) (hN : 0<N) (hy : 0<y)
+    (hp : 0≤p) (hD : 1≤D) :
+    let B := D*(Real.sqrt (p/(N*y))+p/(N*y^2))
+    D*p ≤ min (N*y*B^2) (N*y^2*B) := by
+  intro B
+  have hD0 : 0≤D := by linarith
+  have hsq0 : 0≤p/(N*y) := by positivity
+  have hsq := Real.sq_sqrt hsq0
+  have hB1 : D*Real.sqrt (p/(N*y))≤B := by
+    unfold B
+    nlinarith [show 0≤D*(p/(N*y^2)) by positivity]
+  have hB2 : D*(p/(N*y^2))≤B := by
+    unfold B
+    nlinarith [show 0≤D*Real.sqrt (p/(N*y)) by positivity]
+  refine le_min ?_ ?_
+  · have hBsq := pow_le_pow_left₀ (show 0≤D*Real.sqrt (p/(N*y)) by positivity) hB1 2
+    calc
+      D*p ≤ D^2*p := by nlinarith only [mul_nonneg (show 0≤D-1 by linarith) (show 0≤D*p by positivity)]
+      _ = N*y*(D*Real.sqrt (p/(N*y)))^2 := by rw [mul_pow,hsq]; field_simp [hN.ne',hy.ne']
+      _ ≤ _ := mul_le_mul_of_nonneg_left hBsq (by positivity)
+  · calc
+      D*p = N*y^2*(D*(p/(N*y^2))) := by field_simp [hN.ne',hy.ne']
+      _ ≤ _ := mul_le_mul_of_nonneg_left hB2 (by positivity)
+
 end ChaosF.Proofs
