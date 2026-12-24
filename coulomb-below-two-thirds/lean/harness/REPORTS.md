@@ -58,3 +58,6 @@ Direct Lean source checks succeeded. `#print axioms` for every declaration in bo
 
 ### W1 — P2 — tree mean
 `ChaosF/Level1/Proofs/TreeMean.lean`: `ChaosF.Proofs.tree_mean_bound_proof` compiles (nonnegative ENNReal, including infinite bounds). Induct on m, use the measure-preserving last-coordinate split and Tonelli; smaller parent indices are all retained after deletion, hence integrate the last edge with its uniform conditional mean and invoke induction. Exact root `ChaosF.Proofs.tree_mean_bound_proof μ parent hparent θ hθ ϑ hmean`.
+
+### W1 — P2 — dyadic shell sum
+`ChaosF/Level1/Proofs/ShellSum.lean`: `ChaosF.Proofs.shell_sum_geometric_proof` compiles. Take p=floor(log₂(a⁻¹)), split k≤p and k≥p+1. The two halves are injectively dominated by (5/7)^j, since 1/√2≤5/7. Each geometric sum ≤7/2, total ≤7. Exact root `ChaosF.Proofs.shell_sum_geometric_proof a ha K`. All five P2 proof files are now checked; root builds in progress.
