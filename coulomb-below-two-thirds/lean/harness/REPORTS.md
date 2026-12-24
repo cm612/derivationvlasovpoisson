@@ -482,3 +482,6 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 
 ### W1 — F guards helper GuardScales
 `Section6/Proofs/GuardScales.lean`: large-N scale margins for shifted Psi support, positive factors, individual multiplier and global denominator. Logarithmic losses absorbed by positive ζ using Part D's exact `logPow_rpow_small`. Standard axioms only.
+
+### W1 — F S6.guards COMPLETE
+`Section6/Proofs/Guards.lean`; close `exact Proofs.guards_proof P hP Bs T pad Cf cf A hA C m`. Selected entries yield individual and row bounds; shifted Psi is covered by coarse Xi, derivative of KR compares forces, far-part test plus near/shift estimates control gamma. Large-N powers absorb the logarithmic rows, giving denominator exactly 1 and each multiplier factor exactly 1, then raw correction ≤R/gz and R/(τ gz). All standard axioms only; exact frozen statement. Seven helper files already pushed, six chief has integrated with normal imports; next cand_weight and canon_shift.
