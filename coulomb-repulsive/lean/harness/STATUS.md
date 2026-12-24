@@ -200,6 +200,8 @@
 | LONG-PROOFS WP4, WP7, AB3 | `incidence_sum_le`, `cube_root_combination`, `sum_rpow_two_thirds_le` | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS WP2, WP3, WP5, WP6 | `group_time_row_width`, `centre_incident_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS WP1, WP7 | **`group_width_price`** (library statement) | `Long/Affine/Price.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged. 28 open statements in Part D |
+| LONG-PROOFS AB1, AB2, AB4–AB6 | **`long_angle_bound`** (library statement) | `Long/Affine/{CostSum,Angle}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged; `maxHeartbeats 1000000` only on `scale_plane_bound`. 25 open statements in Part D |
+| LONG-PROOFS EG10 | absorption of a logarithmic power | `Long/End/Log.lean` | PROVED (dot W2), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
