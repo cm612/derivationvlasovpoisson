@@ -389,8 +389,8 @@ lemma centredBump_isCentredTest {μ : Measure Phase} [IsProbabilityMeasure μ]
 preserves positive-order derivatives and adds a bounded value term
 (TeX 2325–2328 and 2348–2352). -/
 lemma centredBump_tubeCbNorm_le_uniform {μ : Measure Phase} [IsFiniteMeasure μ]
-    (m : ℕ) (hm : 1 ≤ m) (j : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ c : Phase,
+    (j : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ), 1 ≤ m → ∀ c : Phase,
       tubeCbNorm j (centredBump μ m c) ≤ ENNReal.ofReal (C * (m : ℝ) ^ (3 + j)) := by
   rcases baseBump_iteratedFDeriv_bound j with ⟨Cbase, hCb0, hCb⟩
   let R : ℝ := 1 + μ.real Set.univ
@@ -400,7 +400,7 @@ lemma centredBump_tubeCbNorm_le_uniform {μ : Measure Phase} [IsFiniteMeasure μ
   let C : ℝ := Cbase + R
   have hC0 : 0 ≤ C := add_nonneg hCb0 hR0
   refine ⟨C, hC0, ?_⟩
-  intro c
+  intro m hm c
   refine tubeCbNorm_le_of_bound (C := C * (m : ℝ) ^ (3 + j)) ?_
   intro k hk z
   have hm1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
@@ -448,8 +448,8 @@ lemma centredBump_tubeCbNorm_le_uniform {μ : Measure Phase} [IsFiniteMeasure μ
 lemma centredBump_tubeCbNorm_le {μ : Measure Phase} [IsFiniteMeasure μ]
     (m : ℕ) (hm : 1 ≤ m) (c : Phase) (j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ tubeCbNorm j (centredBump μ m c) ≤ ENNReal.ofReal (C * (m : ℝ) ^ (3 + j)) := by
-  rcases centredBump_tubeCbNorm_le_uniform (μ := μ) m hm j with ⟨C, hC0, hC⟩
-  exact ⟨C, hC0, hC c⟩
+  rcases centredBump_tubeCbNorm_le_uniform (μ := μ) j with ⟨C, hC0, hC⟩
+  exact ⟨C, hC0, hC m hm c⟩
 
 lemma IsSmoothBounded.mul {φ ψ : Phase → ℝ} (hφ : IsSmoothBounded φ)
     (hψ : IsSmoothBounded ψ) : IsSmoothBounded (fun z => φ z * ψ z) := by
@@ -1573,11 +1573,11 @@ lemma gridCentredBumps_disjoint (m : ℕ) (hm : 0 < m) {a b : Fin (m ^ 6)} (hab 
   exact support_bumpAt_grid_disjoint m hm hne
 
 lemma gridCentredBumps_tubeCbNorm_le {μ : Measure Phase} [IsFiniteMeasure μ]
-    (m : ℕ) (hm : 1 ≤ m) (j : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ a : Fin (m ^ 6),
+    (j : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℕ), 1 ≤ m → ∀ a : Fin (m ^ 6),
       tubeCbNorm j (gridCentredBumps μ m a) ≤ ENNReal.ofReal (C * (m : ℝ) ^ (3 + j)) := by
-  rcases centredBump_tubeCbNorm_le_uniform (μ := μ) m hm j with ⟨C, hC0, hC⟩
-  exact ⟨C, hC0, fun a => hC (gridCenterFin m a)⟩
+  rcases centredBump_tubeCbNorm_le_uniform (μ := μ) j with ⟨C, hC0, hC⟩
+  exact ⟨C, hC0, fun m hm a => hC m hm (gridCenterFin m a)⟩
 
 /-- The Gram matrix of the explicit grid family is positive definite whenever
 the mass-ratio condition (the "box mass < 1" condition) holds. -/
@@ -1604,27 +1604,30 @@ theorem gridCentredBumps_gram_posDef {α T : ℝ} {f : ℝ → Phase → ℝ}
 indexed by `Fin (m^6)` of smooth centred tests with uniform `C_b^j` bounds
 `O_j(m^{3+j})`, pairwise disjoint bump supports, and the measured inner
 product/centring identities against `μ` (TeX 2337–2352). -/
-theorem exists_gridCentredBumps {μ : Measure Phase} [IsProbabilityMeasure μ]
-    (m : ℕ) (hm : 1 ≤ m) :
-    ∃ (φ : Fin (m ^ 6) → Phase → ℝ) (hφ : ∀ a : Fin (m ^ 6), IsCentredTest μ (φ a)),
-      (∀ j : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ a : Fin (m ^ 6),
-        tubeCbNorm j (φ a) ≤ ENNReal.ofReal (C * (m : ℝ) ^ (3 + j))) ∧
-      (∀ a : Fin (m ^ 6), ∫ z : Phase, φ a z ∂μ = 0) ∧
-      (∀ a b : Fin (m ^ 6), a ≠ b →
-        Disjoint (Function.support (bumpAt m (gridCenterFin m a)))
-          (Function.support (bumpAt m (gridCenterFin m b)))) ∧
-      (∀ a : Fin (m ^ 6),
-        measuredIntegralInner μ (φ a) (φ a) =
-          (∫ z : Phase, (bumpAt m (gridCenterFin m a) z) ^ 2 ∂μ) -
-            (bumpMass μ m (gridCenterFin m a)) ^ 2) ∧
-      (∀ a b : Fin (m ^ 6), a ≠ b →
-        measuredIntegralInner μ (φ a) (φ b) =
-          - bumpMass μ m (gridCenterFin m a) * bumpMass μ m (gridCenterFin m b)) := by
+theorem exists_gridCentredBumps {μ : Measure Phase} [IsProbabilityMeasure μ] :
+    ∃ Cj : ℕ → ℝ, (∀ j : ℕ, 0 ≤ Cj j) ∧
+      ∀ (m : ℕ), 1 ≤ m →
+      ∃ (φ : Fin (m ^ 6) → Phase → ℝ) (hφ : ∀ a : Fin (m ^ 6), IsCentredTest μ (φ a)),
+        (∀ j : ℕ, ∀ a : Fin (m ^ 6),
+          tubeCbNorm j (φ a) ≤ ENNReal.ofReal (Cj j * (m : ℝ) ^ (3 + j))) ∧
+        (∀ a : Fin (m ^ 6), ∫ z : Phase, φ a z ∂μ = 0) ∧
+        (∀ a b : Fin (m ^ 6), a ≠ b →
+          Disjoint (Function.support (bumpAt m (gridCenterFin m a)))
+            (Function.support (bumpAt m (gridCenterFin m b)))) ∧
+        (∀ a : Fin (m ^ 6),
+          measuredIntegralInner μ (φ a) (φ a) =
+            (∫ z : Phase, (bumpAt m (gridCenterFin m a) z) ^ 2 ∂μ) -
+              (bumpMass μ m (gridCenterFin m a)) ^ 2) ∧
+        (∀ a b : Fin (m ^ 6), a ≠ b →
+          measuredIntegralInner μ (φ a) (φ b) =
+            - bumpMass μ m (gridCenterFin m a) * bumpMass μ m (gridCenterFin m b)) := by
   classical
+  choose C hC0 hC using fun j : ℕ => centredBump_tubeCbNorm_le_uniform (μ := μ) j
+  refine ⟨C, hC0, fun m hm => ?_⟩
   have hm0 : 0 < m := by omega
   refine ⟨gridCentredBumps μ m, fun a => gridCentredBumps_isCentredTest m a, ?_, ?_, ?_, ?_, ?_⟩
-  · intro j
-    exact gridCentredBumps_tubeCbNorm_le (μ := μ) m hm j
+  · intro j a
+    exact hC j m hm (gridCenterFin m a)
   · intro a
     exact (gridCentredBumps_isCentredTest (μ := μ) m a).mean_zero
   · intro a b hab

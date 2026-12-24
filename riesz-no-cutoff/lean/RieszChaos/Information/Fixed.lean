@@ -1567,6 +1567,8 @@ writing `dF = e^{Λ} dQ` and using `e^{Λ} ≤ e^{x/2} e^{Λ/2}` on
 the `Rₙ`-derivative convention is not tied to the Lebesgue density. -/
 theorem fixedEventProbability_le_exp_mul_affinity (N : ℕ) (choice : FixedQChoice)
     (S : ℝ → Config N → Config N) (f : ℝ → Phase → ℝ) (t x : ℝ)
+    [IsProbabilityMeasure (particleLaw S (f 0) t)]
+    [IsProbabilityMeasure (fixedReferenceLaw choice f N t)]
     (hF : particleLaw S (f 0) t =
       (volume : Measure (Config N)).withDensity
         (fun Z => ENNReal.ofReal (jointDensity S (f 0) t Z)))
@@ -1583,7 +1585,7 @@ theorem fixedEventProbability_le_exp_mul_affinity (N : ℕ) (choice : FixedQChoi
 `|𝒜(F_t,Q_t) - 𝒜(F_u,Q_u)| ≤ C_L sqrt{N |t-u|}` on `[0,T]`, with `C_L`
 independent of `N, t, u`. -/
 theorem theorem_fixed_affinity_modulus
-    {T : ℝ} (x : FixedDatumRaw) (hx : FixedDatumCore T x)
+    {T : ℝ} (x : FixedDatumRaw) (hx : IsFiniteFixedDatum 1 T x)
     (choice : FixedQChoice) :
     ∃ C_aff : ℝ, 0 ≤ C_aff ∧
       ∀ N : ℕ, 1 ≤ N → ∀ t u : ℝ,

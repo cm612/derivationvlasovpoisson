@@ -1,4 +1,5 @@
 import RieszChaos.Estimates.Sign
+import RieszChaos.Loss.PathLoss
 
 /-!
 # Counterexamples and regression checks for the explicit prediction
@@ -117,5 +118,24 @@ example {α T : ℝ} {f : ℝ → Phase → ℝ}
     {s : ℝ} (hs : s ∈ profileTimeInterval T) (Z : Config 1) :
     predictedPath α χ row flow.Φ 0 s 1 0 0 0 0 Z = Z 0 :=
   predictedPath_initial flow.characteristic hs χ row 0 1 0 0 0 Z
+
+/-- The 2b1-fix 1 counterexample: a time-dependent test can vanish at `s = 0`
+while its transport derivative is nonzero.  Bounding only `a 0` therefore does
+not bound `D_N X_{N,0}(a_0)`. -/
+example (lam : ℝ) :
+    let a : ℝ → Phase → ℝ := fun t _ => lam * t
+    let S : ℝ → Config 1 → Config 1 := fun _ => id
+    let Φ : ℝ → ℝ → Phase → Phase := fun _ _ => id
+    let Z : Config 1 := fun _ => (0, 0)
+    pathLossTransportDerivative 1 S (pathLossFieldObservable Φ a) 0 Z = lam := by
+  simp [pathLossTransportDerivative, pathLossFieldObservable,
+    pulledBackEmpiricalField, vlasovPullback, backwardCharacteristic,
+    empiricalField_one]
+  have hu : UniqueDiffWithinAt ℝ (profileTimeInterval 1) 0 := by
+    rw [show profileTimeInterval 1 = Set.Icc (0 : ℝ) 2 by
+      norm_num [profileTimeInterval]]
+    exact uniqueDiffOn_Icc (by norm_num) 0 (by simp)
+  simpa using
+    (hasDerivWithinAt_id 0 (profileTimeInterval 1)).const_mul lam |>.derivWithin hu
 
 end RieszChaos.Blueprint

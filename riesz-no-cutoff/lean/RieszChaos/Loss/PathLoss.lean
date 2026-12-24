@@ -1725,6 +1725,49 @@ lemma isProbabilityMeasure_referenceLaw_mixture_of_pathLossProfile {T : ℝ}
 def IsCbOneBound (a : Phase → ℝ) (A : ℝ) : Prop :=
   0 ≤ A ∧ ContDiff ℝ 1 a ∧ ∀ z : Phase, |a z| + ‖fderiv ℝ a z‖ ≤ A
 
+/-- A terminal-value backward test solving `∂_t a_t = T_t^* a_t` on the
+profile interval.  The uniform `C_b^1` bound is separate from the bound at the
+single time used by the field estimates. -/
+structure IsBackwardTest (α T : ℝ) (f : ℝ → Phase → ℝ)
+    (Φ : ℝ → ℝ → Phase → Phase) (a : ℝ → Phase → ℝ) : Prop where
+  contDiffOn : ContDiffOn ℝ 1 (fun p : ℝ × Phase => a p.1 p.2)
+    ((profileTimeInterval T) ×ˢ (Set.univ : Set Phase))
+  bounded : ∃ A : ℝ, ∀ t ∈ profileTimeInterval T, IsCbOneBound (a t) A
+  equation : ∀ t ∈ profileTimeInterval T, ∀ z : Phase,
+    HasDerivWithinAt (fun r => a r z)
+      (∫ z', transposedKernel (pulledBackKernel α f Φ t) z z' * a t z'
+        ∂(vlasovMeasure f 0))
+      (profileTimeInterval T) t
+
+lemma isCbOneBound_zero : IsCbOneBound (fun _ : Phase => (0 : ℝ)) 0 := by
+  refine ⟨le_rfl, contDiff_const, ?_⟩
+  intro z
+  simp
+
+/-- The zero backward test, proving non-vacuity of `IsBackwardTest`. -/
+lemma isBackwardTest_zero {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase} : IsBackwardTest α T f Φ (fun _ _ => 0) where
+  contDiffOn := contDiffOn_const
+  bounded := ⟨0, fun _ _ => isCbOneBound_zero⟩
+  equation := by
+    intro t ht z
+    simpa using (hasDerivWithinAt_const (s := profileTimeInterval T) (x := t)
+      (c := (0 : ℝ)))
+
+/-- **Open existence node for backward terminal values.**  A terminal `C_b^1`
+test can be propagated by `∂_t a_t = T_t^* a_t`, with a uniform constant
+multiple of its terminal bound. -/
+theorem exists_backwardTest_terminal {T : ℝ} {f : ℝ → Phase → ℝ}
+    (hbase : PathLossProfile T f)
+    {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame 2 T f Φ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (φ : Phase → ℝ) (A : ℝ), IsCbOneBound φ A →
+        ∀ t₀ ∈ profileTimeInterval T,
+          ∃ a : ℝ → Phase → ℝ,
+            IsBackwardTest 2 T f Φ a ∧ a t₀ = φ ∧
+            ∀ t ∈ profileTimeInterval T, IsCbOneBound (a t) (C * A) := by
+  sorry
+
 /-- The `L^p(μ)` norm `(∫ |g|^p dμ)^{1/p}` of a configuration observable. -/
 noncomputable def configLpNorm {N : ℕ} (μ : Measure (Config N)) (p : ℝ)
     (g : Config N → ℝ) : ℝ :=
@@ -1766,8 +1809,9 @@ This is the displayed estimate of TeX 655–659:
 for all `4/3 < p < 3/2`, the normalized empirical field transport
 derivative has `L^p(G_s)` norm bounded by
 `C_p N^{2/p - 3/2} ‖a_s‖_{C_b^1}` (with a pointwise `C_b^1` bound `A` on
-`a_s`; integrability of `|D_N X|^p` is part of the conclusion, not an
-extra hypothesis).  The constant depends only on `p`, the profile and the
+`a_s` and the backward equation `∂_t a_t = T_t^* a_t` of TeX 647;
+integrability of `|D_N X|^p` is part of the conclusion, not an extra
+hypothesis).  The constant depends only on `p`, the profile and the
 Vlasov frame, and is chosen before `N`, the Newton flow, `s` and the test. -/
 theorem pathLoss_eq_field {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : PathLossProfile T f)
@@ -1777,7 +1821,8 @@ theorem pathLoss_eq_field {T : ℝ} {f : ℝ → Phase → ℝ}
         ∀ (N : ℕ), 1 ≤ N →
         ∀ (S : ℝ → Config N → Config N), IsRieszParticleFlow 2 S →
         ∀ s ∈ Set.Icc (0 : ℝ) T,
-        ∀ (a : ℝ → Phase → ℝ) (A : ℝ), IsCbOneBound (a s) A →
+        ∀ (a : ℝ → Phase → ℝ), IsBackwardTest 2 T f Φ a →
+          ∀ (A : ℝ), IsCbOneBound (a s) A →
           (Integrable (fun Z : Config N =>
               |pathLossTransportDerivative T S (pathLossFieldObservable Φ a) s Z| ^ p)
             (productLaw f s N)) ∧
@@ -1790,20 +1835,21 @@ theorem pathLoss_eq_field {T : ℝ} {f : ℝ → Phase → ℝ}
 /-- **Open analytic interface: truncated `eq:field` at `p = 3/2`.**
 This is the displayed estimate of TeX 2414–2418:
 `‖1_{min_{i≠j}|x_i-x_j| ≥ N^{-3}} D_N X_{N,s}(a_s)‖_{L^{3/2}(Q_s)}
- ≲ m^4 N^{-1/6} (log N)^{2/3}` under `‖a_s‖_{C_b^1} ≲ m^4`, for either
-reference law `Q_s` (`ref = .gaussian` or `.mixture` with
-`IsReferenceMixtureDensity W M`).  Integrability of the `3/2`-power is part
-of the conclusion. -/
+ ≲ m^4 N^{-1/6} (log N)^{2/3}` under `‖a_s‖_{C_b^1} ≲ m^4` and the same
+backward-test equation, for either reference law `Q_s` (`ref = .gaussian`
+or `.mixture` with `IsReferenceMixtureDensity W M`).  Integrability of the
+`3/2`-power is part of the conclusion. -/
 theorem pathLoss_eq_field_truncated_p32 {T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : PathLossProfile T f)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame 2 T f Φ)
-    (ref : PathLossReference) (W : Phase → ℝ)
-    (_hW : ref = .mixture → ∃ M : ℝ, 0 < M ∧ IsReferenceMixtureDensity W M) :
-    (∃ C : ℝ, 0 ≤ C ∧
-      ∀ (N : ℕ), 2 ≤ N →
+    : ∀ M : ℝ, 0 < M → ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (ref : PathLossReference) (W : Phase → ℝ),
+        (ref = .mixture → IsReferenceMixtureDensity W M) →
+        ∀ (N : ℕ), 2 ≤ N →
       ∀ (S : ℝ → Config N → Config N), IsRieszParticleFlow 2 S →
       ∀ s ∈ Set.Icc (0 : ℝ) T,
-      ∀ a : ℝ → Phase → ℝ, ∀ m : ℕ, 1 ≤ m →
+      ∀ a : ℝ → Phase → ℝ, IsBackwardTest 2 T f Φ a →
+        ∀ m : ℕ, 1 ≤ m →
         IsCbOneBound (a s) ((m : ℝ) ^ 4) →
           (Integrable (fun Z : Config N =>
               |pathLossTruncatedTransportField T S Φ a m s Z| ^ (3 / 2 : ℝ))
@@ -1812,7 +1858,7 @@ theorem pathLoss_eq_field_truncated_p32 {T : ℝ} {f : ℝ → Phase → ℝ}
               (fun Z : Config N =>
                 pathLossTruncatedTransportField T S Φ a m s Z)
             ≤ C * (m : ℝ) ^ 4 * (N : ℝ) ^ (-(1 / 6 : ℝ)) *
-                (Real.log (N : ℝ)) ^ (2 / 3 : ℝ)) := by
+                (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) := by
   sorry
 
 

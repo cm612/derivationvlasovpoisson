@@ -24,7 +24,6 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-set_option maxHeartbeats 800000
 
 /-!
 # Comparison of the information matrices (`lem:posterior`)
@@ -789,21 +788,24 @@ def IsQuadraticWithPrecision {ell : ℕ}
       a₀ + lin (η - center) - ((N : ℝ) / 2) * matrixQuad B (η - center)
 
 /-- **OPEN PROOF NODE** (TeX 2599–2617): local quadratic approximation on a
-cube from a good point and the third-derivative bound.  The Hessian error
-`E = O(N^{0.51} + N m^{27} ℓ² d)` yields a quadratic approximation error
-`O(E ℓ d²) = o(1)`. -/
+cube from a good point and the `N`-scaled third-derivative bound.  The
+good-point matrix `B'` is compared to the centre matrix `B`; the conclusion
+also locates the quadratic maximizer within the error scale used by TeX. -/
+
 theorem local_quadratic_cube_approximation :
     ∀ (Cstar : ℝ), 0 < Cstar →
       ∃ C_q : ℝ, 0 < C_q ∧
         ∀ (N m ell : ℕ) (l : ParameterSpace ell → ℝ)
-          (B : Matrix (Fin ell) (Fin ell) ℝ) (center x_good : ParameterSpace ell),
-          B.transpose = B →
+          (B B' : Matrix (Fin ell) (Fin ell) ℝ)
+          (center x_good : ParameterSpace ell),
+          B.PosDef →
           2 ≤ m →
           (m : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 10000) →
           ContDiffOn ℝ 3 l (coordinateCube center (posteriorCubeRadius N)) →
           x_good ∈ coordinateCube center
             (posteriorCubeRadius N - posteriorTrimWidth N) →
-          IsGoodPointOn (coordinateCube center (posteriorCubeRadius N)) l B N x_good →
+          IsGoodPointOn (coordinateCube center (posteriorCubeRadius N)) l B' N x_good →
+          ‖B' - B‖ ≤ Cstar * (m : ℝ) ^ 27 * (ell : ℝ) ^ 2 * posteriorCubeRadius N →
           (∀ η ∈ coordinateCube center (posteriorCubeRadius N),
               ∀ i j k : Fin ell,
                 |iteratedFDerivWithin ℝ 3 l
@@ -811,16 +813,25 @@ theorem local_quadratic_cube_approximation :
                     (fun r : Fin 3 =>
                       EuclideanSpace.single
                         (if r = 0 then i else if r = 1 then j else k) (1 : ℝ))| ≤
-                  Cstar * (m : ℝ) ^ 27) →
-          ∃ Q : ParameterSpace ell → ℝ,
+                  Cstar * (N : ℝ) * (m : ℝ) ^ 27) →
+          ∃ (Q : ParameterSpace ell → ℝ) (x_max : ParameterSpace ell),
             IsQuadraticWithPrecision Q center B N ∧
-            ∀ η ∈ coordinateCube center (posteriorCubeRadius N),
+            x_max ∈ coordinateCube center (posteriorCubeRadius N) ∧
+            (∀ η ∈ coordinateCube center (posteriorCubeRadius N), Q η ≤ Q x_max) ∧
+            (∀ η ∈ coordinateCube center (posteriorCubeRadius N),
               |l η - Q η| ≤
                 C_q *
                   ((N : ℝ) ^ ((51 : ℝ) / 100) +
                     (N : ℝ) * (m : ℝ) ^ 27 * (ell : ℝ) ^ 2 *
                       posteriorCubeRadius N) *
-                  (ell : ℝ) * (posteriorCubeRadius N) ^ 2 := by
+                  (ell : ℝ) * (posteriorCubeRadius N) ^ 2) ∧
+            ‖x_max - x_good‖ ≤
+              C_q *
+                ((N : ℝ) ^ (-(49 : ℝ) / 100) +
+                  (((N : ℝ) ^ ((51 : ℝ) / 100) +
+                    (N : ℝ) * (m : ℝ) ^ 27 * (ell : ℝ) ^ 2 *
+                      posteriorCubeRadius N) *
+                    Real.sqrt (ell : ℝ) * posteriorCubeRadius N / (N : ℝ))) := by
   sorry
 
 /-! ## The averaged-affinity estimate `eq:post` (TeX 2528–2545) -/
@@ -1450,6 +1461,7 @@ lemma sum_mul_affinity_div {f g : ℝ≥0∞} (hf : f ≠ ⊤) (hg : g ≠ ⊤) 
   rw [hsqrt_sq]
   field_simp [hsum_pos.ne']
 
+set_option maxHeartbeats 800000 in
 lemma measureAffinity_withDensity {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [SigmaFinite μ] {f g : α → ℝ≥0∞} (hf : Measurable f) (hg : Measurable g)
     (hf_top : ∀ᵐ x ∂μ, f x ≠ ⊤) (hg_top : ∀ᵐ x ∂μ, g x ≠ ⊤) :
@@ -1797,6 +1809,7 @@ lemma posteriorAffinityDensityIntegrand_measurable_global {ell N k : ℕ} {a : �
     Real.continuous_sqrt.measurable.comp hprod
   exact Measurable.ennreal_ofReal hsqrt
 
+set_option maxHeartbeats 800000 in
 lemma posteriorPointwiseAffinity_aemeasurable {ell N k : ℕ} {hk : k ≤ N}
     {S : ℝ → Config N → Config N} (hS : IsRieszParticleFlow 2 S)
     {D : ParameterizedLaw ell} {a t : ℝ} (ha : 0 < a)
