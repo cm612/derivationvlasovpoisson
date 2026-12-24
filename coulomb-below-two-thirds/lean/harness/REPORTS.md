@@ -359,3 +359,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 5
 `Section6/Proofs/PairCapKernel.lean`: `cap_fine_bound` gives (2+max 0 B₀)/max(ε,|x|)²; `cap_fine_support` gives vanishing outside ρ; `cap_fine_odd` supplies pair symmetry. All standard axioms; exact frozen core cutoff. Local lightweight import validation as previously.
+
+### W1 — F pair_cap helper 6
+`Section6/Proofs/PairCapFast.lean`: `cap_fast_projection` chooses unit launch relative velocity direction, derivative of predictor projection ≥w/2 on whole launch interval, and score coefficient ≤2Cf w on fine visit. Uses bounded acceleration and general guard (no coarse tests). Standard axioms only. Next combine with monotone occupation and fine kernel bound.
