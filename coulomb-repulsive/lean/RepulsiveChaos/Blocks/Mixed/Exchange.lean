@@ -485,4 +485,18 @@ theorem mixedTest_exchange_of_ftc (χ : ℝ → ℝ) (hχ : RadialCutoff χ) {N 
   simp only [Finset.sum_sub_distrib]
   ring
 
+/-- (MS23) EXCHANGE OF SUMS AND INTEGRAL: for `t ∈ [0,len]`: `mixedDerivSum` is integrable on `[0,t]` and
+`mixedTest χ b es t = mixedRows χ b es t + s² ∫_{[0,t]} mixedDerivSum χ b es u du`.  [100 lines]
+Route: for `i ∈ B t`, `j ∈ J`: MS9 on `[e_i, t]` (`e_i ∈ [0,t]`, MS15: `e_i ≤ t` as `i ∈ B t`): `Φ_ij(t) = Φ_ij(e_i) + ∫_{e_i}^t mixedDeriv`.  Sum over `i ∈ B t`, `j ∈ J`; `∫_{e_i}^t f_i = ∫_{[0,t]} 1[e_i ≤ u] f_i` (`intervalIntegral.integral_of_le`, `setIntegral_indicator`, `Icc` vs `Ioc` null set) and `1[e_i ≤ u] = 1[i ∈ B u]` for `u ∈ [0,t]` (MS15; `i ∈ B t` fixed;
+for `i ∉ B t` also `i ∉ B u`, so the full sum over `i ∈ B u` equals the sum over `i ∈ B t` with the indicator); `integral_finset_sum` with the interval integrability from MS9; `mixedTest = s² ∑_{i ∈ B t} ∑_{j ∈ J} Φ_ij` is the definition (`mixedTerm`).
+Edges: `B t = ∅` (both sides `0`), `e_i = t`, `t = 0`. -/
+theorem mixedTest_exchange (χ : ℝ → ℝ) (hχ : RadialCutoff χ) {N : ℕ} {b : PhysicalBlock N} {es : List (GroupEntry N)} {t Cocc : ℝ}
+    (hS : MixedSetting b es t Cocc) :
+    IntegrableOn (fun u => mixedDerivSum χ b es u) (Icc 0 t) ∧
+      mixedTest χ b es t = mixedRows χ b es t + scatterS b.δ N ^ 2 * ∫ u in Icc 0 t, mixedDerivSum χ b es u := by
+  have hSc := scalesOK b.δ hS.delta_pos hS.delta_le N hS.two_le
+  exact mixedTest_exchange_of_ftc χ hχ hS
+    (fun i j {a t'} ha hat ht' => mixedTerm_ftc χ hχ b es hS.good hSc.1 (lt_of_lt_of_le hSc.1 hSc.2.1)
+      hSc.2.2.2.2.2.1 i j ha hat ht')
+
 end RepulsiveChaos.MixedSplit

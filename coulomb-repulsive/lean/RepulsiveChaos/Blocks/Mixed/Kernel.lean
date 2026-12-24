@@ -955,4 +955,206 @@ theorem internal_symmetrize {ι : Type*} [LinearOrder ι] (B : Finset ι) (c : �
   ring
 
 
+
+/-! ### MS12: one internal pair of labels against one source -/
+
+lemma cutG_eq_zero_of_far (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (ε g : ℝ) (hg : 0 < g) (x : Pos)
+    (hx : 2 * g ≤ ‖x‖) : cutG χ ε g x = 0 := by
+  unfold cutG
+  rw [hχ.outer _ ((le_div_iff₀ hg).2 (by linarith)), zero_smul]
+
+/-- The derivative of the velocity map is `4/W³`-Lipschitz. -/
+lemma velJ_fderiv_lip (W : ℝ) (hW : 0 < W) (v v' : Pos) :
+    ‖fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v'‖ ≤ 4 / W ^ 3 * ‖v - v'‖ := by
+  have hd : Differentiable ℝ (fderiv ℝ (velocityJ W)) :=
+    ((velocityJ_contDiff W hW).fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
+  exact (convex_univ).norm_image_sub_le_of_norm_fderiv_le (f := fderiv ℝ (velocityJ W)) (C := 4 / W ^ 3)
+    (s := Set.univ) (fun x _ => hd x) (fun x _ => velocityJ_second_opNorm_le W hW x)
+    (Set.mem_univ v') (Set.mem_univ v)
+
+theorem internal_pair_lower (χ : ℝ → ℝ) (hχ : RadialCutoff χ) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ (δ : ℝ) (N : ℕ), 0 < δ → δ ≤ 1/100 → 2 ≤ N → ∀ (x y v v' : Pos) (F : ℝ), 0 ≤ F → x ≠ y →
+      F * ‖x - y‖ ≤ scatterS δ N ^ 2 →
+      -(K * logScale N * (F * ‖v - v'‖ / bumpW δ N ^ 3 * (if ‖y‖ < 2 * groupRadius N then 1 else 0) +
+          scatterS δ N ^ 2 / bumpW δ N ^ 2 * (pairGain (coreRadius δ N) (groupRadius N) (bumpW δ N) x v +
+            (if ‖x‖ < 2 * groupRadius N ∨ ‖y‖ < 2 * groupRadius N then 1 else 0) / groupRadius N))) ≤
+        F * inner ℝ (‖x - y‖⁻¹ • (x - y))
+          (fderiv ℝ (velocityJ (bumpW δ N)) v (cutG χ (coreRadius δ N) (groupRadius N) x) -
+            fderiv ℝ (velocityJ (bumpW δ N)) v' (cutG χ (coreRadius δ N) (groupRadius N) y)) := by
+  obtain ⟨K, hK1, hK⟩ := cutG_bounds χ hχ
+  refine ⟨4 * K, by linarith, fun δ N hδ hδ' hN x y v v' F hF hxy hFr => ?_⟩
+  obtain ⟨hε, hεg, -, -, -, hW0, -, hL1⟩ := scalesOK δ hδ hδ' N hN
+  have hcb := hK δ N hδ hδ' hN
+  have hgR : 0 < groupRadius N := lt_of_lt_of_le hε hεg
+  have hr : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 hxy)
+  have hL0 : 0 ≤ logScale N := by linarith
+  have hK0 : 0 ≤ K := by linarith
+  have hn1 : ‖‖x - y‖⁻¹ • (x - y)‖ = 1 := by
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hr.le), inv_mul_cancel₀ hr.ne']
+  set ε := coreRadius δ N with hεdef
+  set g := groupRadius N with hgdef
+  set W := bumpW δ N with hWdef
+  set L := logScale N with hLdef
+  set s2 := scatterS δ N ^ 2 with hs2def
+  set G := cutG χ ε g with hGdef
+  have hs2nn : 0 ≤ s2 := by rw [hs2def]; exact sq_nonneg _
+  have hFr' : F * ‖x - y‖ ≤ s2 := hFr
+  have hsubapp : ∀ (A B : Pos →L[ℝ] Pos) (z : Pos), (A - B) z = A z - B z := fun A B z => rfl
+  have hPpos : 0 < W ^ 2 + ‖v‖ ^ 2 := by nlinarith [pow_pos hW0 2, sq_nonneg ‖v‖]
+  have hPW : W ^ 2 ≤ W ^ 2 + ‖v‖ ^ 2 := by nlinarith [sq_nonneg ‖v‖]
+  have hinvP : (W ^ 2 + ‖v‖ ^ 2)⁻¹ ≤ (W ^ 2)⁻¹ := inv_anti₀ (pow_pos hW0 2) hPW
+  by_cases hI : ‖x‖ < 2 * g ∨ ‖y‖ < 2 * g
+  swap
+  · -- both points are outside the support: everything vanishes
+    have hx' : 2 * g ≤ ‖x‖ := not_lt.1 (fun h => hI (Or.inl h))
+    have hy' : 2 * g ≤ ‖y‖ := not_lt.1 (fun h => hI (Or.inr h))
+    have h0x : G x = 0 := cutG_eq_zero_of_far χ hχ ε g hgR x hx'
+    have h0y : G y = 0 := cutG_eq_zero_of_far χ hχ ε g hgR y hy'
+    have hpg : pairGain ε g W x v = 0 := by
+      unfold pairGain; rw [if_neg (by linarith)]
+    rw [if_neg hI, if_neg (not_lt.2 hy'), hpg, h0x, h0y]
+    simp
+  -- main case
+  rw [if_pos hI]
+  have hdec : fderiv ℝ (velocityJ W) v (G x) - fderiv ℝ (velocityJ W) v' (G y) =
+      fderiv ℝ (velocityJ W) v (G x - G y) + (fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v') (G y) := by
+    rw [map_sub, hsubapp]; abel
+  rw [hdec, inner_add_right, mul_add]
+  -- the term with the velocity difference
+  have hT2 : -(F * (4 / W ^ 3 * ‖v - v'‖ * (K * L) * (if ‖y‖ < 2 * g then 1 else 0))) ≤
+      F * inner ℝ (‖x - y‖⁻¹ • (x - y)) ((fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v') (G y)) := by
+    by_cases hy : ‖y‖ < 2 * g
+    · rw [if_pos hy, mul_one]
+      have hw : ‖(fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v') (G y)‖ ≤
+          4 / W ^ 3 * ‖v - v'‖ * (K * L) :=
+        (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul (velJ_fderiv_lip W hW0 v v') (hcb y 0).1
+          (norm_nonneg _) (mul_nonneg (div_nonneg (by norm_num) (pow_pos hW0 3).le) (norm_nonneg _)))
+      have hi := abs_real_inner_le_norm (‖x - y‖⁻¹ • (x - y))
+        ((fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v') (G y))
+      rw [hn1, one_mul] at hi
+      have h3 := (abs_le.1 (hi.trans hw)).1
+      have h4 : -(4 / W ^ 3 * ‖v - v'‖ * (K * L)) ≤ inner ℝ (‖x - y‖⁻¹ • (x - y))
+          ((fderiv ℝ (velocityJ W) v - fderiv ℝ (velocityJ W) v') (G y)) := h3
+      have := mul_le_mul_of_nonneg_left h4 hF
+      linarith
+    · rw [if_neg hy]
+      have h0 : G y = 0 := cutG_eq_zero_of_far χ hχ ε g hgR y (not_lt.1 hy)
+      simp [h0]
+  have hT1 : inner ℝ (‖x - y‖⁻¹ • (x - y)) (fderiv ℝ (velocityJ W) v (G x - G y)) =
+      (W ^ 2 + ‖v‖ ^ 2)⁻¹ * inner ℝ (‖x - y‖⁻¹ • (x - y)) (G x - G y) -
+        (2 * inner ℝ v (G x - G y) / (W ^ 2 + ‖v‖ ^ 2) ^ 2) * inner ℝ (‖x - y‖⁻¹ • (x - y)) v := by
+    rw [velocityJ_fderiv W hW0 v (G x - G y)]
+    simp only [inner_sub_right, real_inner_smul_right]
+  have hXd : -(K * L * ‖x - y‖ / g) ≤ inner ℝ (‖x - y‖⁻¹ • (x - y)) (G x - G y) := by
+    have h4 := (hcb x y).2.2.2
+    rw [real_inner_smul_left]
+    have h5 : ‖x - y‖⁻¹ * (-(K * L * ‖x - y‖ ^ 2 / g)) = -(K * L * ‖x - y‖ / g) := by
+      field_simp
+    calc -(K * L * ‖x - y‖ / g) = ‖x - y‖⁻¹ * (-(K * L * ‖x - y‖ ^ 2 / g)) := h5.symm
+      _ ≤ ‖x - y‖⁻¹ * inner ℝ (x - y) (G x - G y) :=
+          mul_le_mul_of_nonneg_left h4 (inv_nonneg.2 hr.le)
+  have hvd : |inner ℝ v (G x - G y)| ≤ ‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖)) :=
+    (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left (hcb x y).2.2.1 (norm_nonneg _))
+  have hvn : |inner ℝ (‖x - y‖⁻¹ • (x - y)) v| ≤ ‖v‖ :=
+    (abs_real_inner_le_norm _ _).trans (le_of_eq (by rw [hn1, one_mul]))
+  have hQ : |2 * inner ℝ v (G x - G y) / (W ^ 2 + ‖v‖ ^ 2) ^ 2| ≤
+      2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 := by
+    rw [abs_div, abs_mul, abs_two, abs_of_pos (pow_pos hPpos 2)]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hvd (by norm_num)) (pow_pos hPpos 2).le
+  have hBnn : 0 ≤ 2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 := by
+    apply div_nonneg _ (pow_pos hPpos 2).le
+    apply mul_nonneg (by norm_num) (mul_nonneg (norm_nonneg _) (div_nonneg _ (by linarith [norm_nonneg x])))
+    exact mul_nonneg (mul_nonneg hK0 hL0) (norm_nonneg _)
+  have hQY : F * (2 * inner ℝ v (G x - G y) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 * inner ℝ (‖x - y‖⁻¹ • (x - y)) v) ≤
+      F * (2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 * ‖v‖) := by
+    apply mul_le_mul_of_nonneg_left _ hF
+    refine (le_abs_self _).trans ?_
+    rw [abs_mul]
+    exact mul_le_mul hQ hvn (abs_nonneg _) hBnn
+  have hPi : 0 ≤ (W ^ 2 + ‖v‖ ^ 2)⁻¹ := inv_nonneg.2 hPpos.le
+  have hF1 : -(s2 * ((W ^ 2)⁻¹ * (K * L / g))) ≤
+      F * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * inner ℝ (‖x - y‖⁻¹ • (x - y)) (G x - G y)) := by
+    have hKLg : 0 ≤ K * L / g := div_nonneg (mul_nonneg hK0 hL0) hgR.le
+    have hY : (W ^ 2 + ‖v‖ ^ 2)⁻¹ * (K * L / g) ≤ (W ^ 2)⁻¹ * (K * L / g) :=
+      mul_le_mul_of_nonneg_right hinvP hKLg
+    have hfr : F * ‖x - y‖ * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * (K * L / g)) ≤ s2 * ((W ^ 2)⁻¹ * (K * L / g)) :=
+      mul_le_mul hFr' hY (mul_nonneg hPi hKLg) hs2nn
+    have h1 : F * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * (-(K * L * ‖x - y‖ / g))) ≤
+        F * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * inner ℝ (‖x - y‖⁻¹ • (x - y)) (G x - G y)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hXd hPi) hF
+    have e : F * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * (-(K * L * ‖x - y‖ / g))) =
+        -(F * ‖x - y‖ * ((W ^ 2 + ‖v‖ ^ 2)⁻¹ * (K * L / g))) := by
+      ring
+    linarith
+  -- the rank-one part, split according to `‖x‖ ≤ g`
+  have hB : F * (2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 * ‖v‖) ≤
+      2 * K * L * (s2 / W ^ 2) * (pairGain ε g W x v + 1 / g) := by
+    have hc1 : 0 ≤ 2 * K * L := mul_nonneg (mul_nonneg (by norm_num) hK0) hL0
+    have hc2 : 2 * K * L * (F * ‖x - y‖) ≤ 2 * K * L * s2 := mul_le_mul_of_nonneg_left hFr' hc1
+    have hεx : 0 < ε + ‖x‖ := by linarith [norm_nonneg x]
+    by_cases hxg : ‖x‖ ≤ g
+    · have hpg : pairGain ε g W x v = ‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2)) := by
+        unfold pairGain; rw [if_pos hxg]
+      rw [hpg]
+      have hA0 : 0 ≤ ‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2)) :=
+        div_nonneg (sq_nonneg _) (mul_nonneg hεx.le hPpos.le)
+      have eqB : F * (2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 * ‖v‖) =
+          2 * K * L * (F * ‖x - y‖) * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) * (W ^ 2 + ‖v‖ ^ 2)⁻¹ := by
+        field_simp
+      rw [eqB]
+      have hstep : 2 * K * L * (F * ‖x - y‖) * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) ≤
+          2 * K * L * s2 * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) :=
+        mul_le_mul_of_nonneg_right hc2 hA0
+      have hchain := mul_le_mul hstep hinvP hPi (mul_nonneg (mul_nonneg hc1 hs2nn) hA0)
+      have hfin : 2 * K * L * s2 * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) * (W ^ 2)⁻¹ =
+          2 * K * L * (s2 / W ^ 2) * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) := by ring
+      have hm : 0 ≤ 2 * K * L * (s2 / W ^ 2) :=
+        mul_nonneg hc1 (div_nonneg hs2nn (sq_nonneg _))
+      have hA1 : 2 * K * L * (s2 / W ^ 2) * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2))) ≤
+          2 * K * L * (s2 / W ^ 2) * (‖v‖ ^ 2 / ((ε + ‖x‖) * (W ^ 2 + ‖v‖ ^ 2)) + 1 / g) :=
+        mul_le_mul_of_nonneg_left (by linarith [one_div_nonneg.2 hgR.le]) hm
+      linarith
+    · have hpg : pairGain ε g W x v = 0 := by
+        unfold pairGain; rw [if_neg hxg]
+      rw [hpg, zero_add]
+      have hgx : g < ‖x‖ := not_le.1 hxg
+      have hq : ‖v‖ ^ 2 * (W ^ 2 + ‖v‖ ^ 2)⁻¹ ≤ 1 := by
+        rw [← div_eq_mul_inv, div_le_one hPpos]
+        linarith [pow_pos hW0 2]
+      have hq0 : 0 ≤ ‖v‖ ^ 2 * (W ^ 2 + ‖v‖ ^ 2)⁻¹ := mul_nonneg (sq_nonneg _) hPi
+      have hinvg : (ε + ‖x‖)⁻¹ ≤ g⁻¹ := inv_anti₀ hgR (by linarith [norm_nonneg x])
+      have ht2 : 0 ≤ (ε + ‖x‖)⁻¹ := inv_nonneg.2 hεx.le
+      have eqB : F * (2 * (‖v‖ * (K * L * ‖x - y‖ / (ε + ‖x‖))) / (W ^ 2 + ‖v‖ ^ 2) ^ 2 * ‖v‖) =
+          2 * K * L * (F * ‖x - y‖) * (‖v‖ ^ 2 * (W ^ 2 + ‖v‖ ^ 2)⁻¹) * (W ^ 2 + ‖v‖ ^ 2)⁻¹ * (ε + ‖x‖)⁻¹ := by
+        field_simp
+      rw [eqB]
+      have s1 : 2 * K * L * (F * ‖x - y‖) * (‖v‖ ^ 2 * (W ^ 2 + ‖v‖ ^ 2)⁻¹) ≤ 2 * K * L * s2 * 1 :=
+        mul_le_mul hc2 hq hq0 (mul_nonneg hc1 hs2nn)
+      have s2' := mul_le_mul s1 hinvP hPi (mul_nonneg (mul_nonneg hc1 hs2nn) zero_le_one)
+      have s3 := mul_le_mul s2' hinvg ht2 (mul_nonneg (mul_nonneg (mul_nonneg hc1 hs2nn) zero_le_one)
+        (inv_nonneg.2 (pow_pos hW0 2).le))
+      have hfin : 2 * K * L * s2 * 1 * (W ^ 2)⁻¹ * g⁻¹ = 2 * K * L * (s2 / W ^ 2) * (1 / g) := by
+        field_simp
+      linarith
+  have hpg0 : 0 ≤ pairGain ε g W x v := by
+    unfold pairGain
+    split_ifs
+    · exact div_nonneg (sq_nonneg _) (mul_nonneg (by linarith [norm_nonneg x]) hPpos.le)
+    · exact le_rfl
+  have hextra : s2 * (W ^ 2)⁻¹ * (K * L / g) ≤ 2 * K * L * (s2 / W ^ 2) * (pairGain ε g W x v + 1 / g) := by
+    have hA1 : 0 ≤ K * L * (s2 / W ^ 2) * (1 / g) :=
+      mul_nonneg (mul_nonneg (mul_nonneg hK0 hL0) (div_nonneg hs2nn (sq_nonneg _))) (one_div_nonneg.2 hgR.le)
+    have hA2 : 0 ≤ 2 * K * L * (s2 / W ^ 2) * pairGain ε g W x v :=
+      mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hK0) hL0) (div_nonneg hs2nn (sq_nonneg _))) hpg0
+    have e1 : s2 * (W ^ 2)⁻¹ * (K * L / g) = K * L * (s2 / W ^ 2) * (1 / g) := by
+      field_simp
+    have e2 : 2 * K * L * (s2 / W ^ 2) * (pairGain ε g W x v + 1 / g) =
+        2 * K * L * (s2 / W ^ 2) * pairGain ε g W x v + 2 * K * L * (s2 / W ^ 2) * (1 / g) := by ring
+    linarith
+  rw [hT1]
+  simp only [mul_add, mul_sub]
+  ring_nf at hF1 hQY hB hT2 hextra ⊢
+  linarith [hF1, hQY, hB, hT2, hextra]
+
+
 end RepulsiveChaos.MixedSplit
