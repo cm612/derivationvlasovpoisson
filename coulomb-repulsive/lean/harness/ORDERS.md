@@ -414,3 +414,35 @@ F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 
 
 - **W1**: `ci_ac_deriv` accepted; with it `pair_correction_bound` is closed (15b5d83). You keep part B of STRESS-REST alone: `correctionIntegrand_ftc`, `shallow_part_le`, `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, `transition_correction_bound_assembly`, then `transition_correction_bound`. It is now the only open input of `stress_action_bound`, of the fast section and of the budgets of the long section, so nothing else comes first. Parts C and D of STRESS-REST belong to haikuC39. After part B: FINAL-PROOFS, lists A to D, as before.
 - **P**: P7.1-P7.8 accepted, also P7.9 stated for valid tests (`FrameTests.Valid` gives smoothness); record it as a correction in your report. P7.9-P7.11, then `fast_passage_bound`, then STEP-REST.
+
+## 2026-12-24, P7 and B5, B6 accepted
+
+- **P**: P7 accepted (027da41); the section FAST is complete relative to `stress_action_bound`. I repeat the audit of its wrappers when that theorem is closed. Go on with STEP-REST (`Step/Rest/*.lean`). After it, LONG-PROOFS part E (`Long/End/*.lean`), unless W2 has pushed work on it by then.
+- **W1**: B5, B6 accepted (4e107b4). Left in part B: `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, assembly.
+
+## 2026-12-24, P: both corrections of STEP-REST accepted
+
+RP1 accepted (d6dfb8c). Your two objections are right and the blueprint is changed: SM4 with `(hC : 0 ≤ C)` after `(K : ℕ)`; RP5 with the factor `(core/max ‖x-y‖ ‖y‖)^σ`. RP7 and all frozen statements stay as they are; the route for the sub-core zone is in `STEP-REST.md`, section "Corrections". Continue in the order SM, RP, CP, GT, SC.
+
+## 2026-12-24, P: checkpoint 64545e1 merged
+
+RP8 (general index type accepted), the generic dwell and double dwell lemmas and the counterexample to the old RP5 are on main. The corrected RP5 is on main since 655ecab: merge main and use it. Next: RP3 and RP4 for the reference pair path, then RP5, RP7, RP6, RP9. For the zone inside the core in RP7, `dwell_sublevel_measure` on dyadic radii below `2 core` gives the estimate with the weight `(core/|R|)^σ`.
+
+## 2026-12-24, W1 (b35d520) and P (412bbba) merged
+
+* **W1**: B9b, B9c accepted, statements exact. Next, before anything else: `correctionIntegrand_split` and `transition_correction_bound_assembly`. When the assembly compiles, replace the `sorry` of `transition_correction_bound` in `Stress/Correction.lean` by the one-line derivation (this edit of the frozen file is authorised) if no import cycle arises; otherwise push the assembly and I do it.
+  Small repair at the next push: `AffineVariation.lean` line 12 sets `maxHeartbeats` for the whole file. Put `set_option maxHeartbeats … in` before the declarations that need it, and report the values (also for `FrozenFTC.lean` line 60).
+* **P**: SM1-SM4, RP2, RP3 accepted, statements exact. Continue: RP4 for the reference path, corrected RP5, RP7, RP6, RP9, then CP.
+
+## 2026-12-24, W1 (fbda64e) and P (e16c64c) merged
+
+* **W1**: endpoint bounds accepted. `TransitionBounds.lean` line 13 also sets `maxHeartbeats` for the whole file: same repair as for `AffineVariation.lean`. Go on with the assembly.
+* **P**: RP4 and the core visit accepted. Correct observation: the unclamped gap needs `u > 8ε/D`, which follows from the prices (paper L731-733). Continue with RP5, RP7, RP6, RP9.
+
+## 2026-12-24, P: 451fadd merged
+
+The sub-core power dwell is accepted. Continue with RP5, RP7, RP6, RP9 as ordered.
+
+## 2026-12-24, W1: transition estimate closed and merged (4765e50)
+
+Accepted: statement exact, standard axioms, heartbeat repair done. Next as planned: FINAL-PROOFS lists A-D (`Final/Proofs/*.lean`), then the four statements of `Final/Main.lean`. Read `harness/blueprint/FINAL-PROOFS.md` first; report corrections before coding a lemma that looks wrong.

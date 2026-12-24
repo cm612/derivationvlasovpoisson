@@ -642,6 +642,8 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 5	inner	7/10	cube first pq	<	69071899/100000000	not identified
 5	inner	7/10	cube first (pq)²/h³	<	80776399/100000000	not identified
 5	inner	7/10	cube second pq/a_th²	<	8031149/50000000	not identified
+5	inner	7/10	cover Bernstein N h a_th^2 >> 1 (L4720)	<	2899/50000000	no: check_f1_extra.py
+5	inner	7/10	cover Bernstein N h^2 a_th >> 1 (L4720)	<	10870899/100000000	no: check_f1_extra.py
 5	inner	7/10	cube second pq/a_th	<	53015399/100000000	yes: threshold vs mean
 5	inner	7/10	minimum shell maximum work	<=	4434249/1000000	yes: minimum shell, maximum work
 5	inner	7/10	minimum shell mean work	<=	860519/62500	yes: minimum shell, mean work
@@ -762,6 +764,8 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 5	inner	739/1000	cube first pq	<	69071899/100000000	not identified
 5	inner	739/1000	cube first (pq)²/h³	<	80776399/100000000	not identified
 5	inner	739/1000	cube second pq/a_th²	<	8031149/50000000	not identified
+5	inner	739/1000	cover Bernstein N h a_th^2 >> 1 (L4720)	<	2899/50000000	no: check_f1_extra.py
+5	inner	739/1000	cover Bernstein N h^2 a_th >> 1 (L4720)	<	10870899/100000000	no: check_f1_extra.py
 5	inner	739/1000	cube second pq/a_th	<	53015399/100000000	yes: threshold vs mean
 5	inner	739/1000	minimum shell maximum work	<=	4434249/1000000	yes: minimum shell, maximum work
 5	inner	739/1000	minimum shell mean work	<=	860519/62500	yes: minimum shell, mean work
@@ -1115,6 +1119,7 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 7	outer	7/10	P/lambda	<	117/2000000	yes: signed main
 7	outer	7/10	R<r	<	5903/2000000	yes: signed cut
 7	outer	7/10	q/eps<h	<	80417/1000000	yes: signed signed cap
+7	outer	7/10	s_*^2 S<<p h^2 (F110 restoration price)	<	3787423/50000000	no: check_f1_extra.py
 7	outer	7/10	near cap	<	682167/2000000	yes: signed near cap
 7	outer	7/10	hR<A0/λ	<	5903/2000000	yes: signed hats mean
 7	outer	7/10	hq<A0/λ	<	200413/400000	yes: signed hats mean bias
@@ -1392,6 +1397,7 @@ section	level	beta	comparison	relation	gap e(rhs)-e(lhs)	agrees script
 7	outer	739/1000	P/lambda	<	117/2000000	yes: signed main
 7	outer	739/1000	R<r	<	5903/2000000	yes: signed cut
 7	outer	739/1000	q/eps<h	<	41417/1000000	yes: signed signed cap
+7	outer	739/1000	s_*^2 S<<p h^2 (F110 restoration price)	<	111/2000000	no: check_f1_extra.py
 7	outer	739/1000	near cap	<	682167/2000000	yes: signed near cap
 7	outer	739/1000	hR<A0/λ	<	5903/2000000	yes: signed hats mean
 7	outer	739/1000	hq<A0/λ	<	200413/400000	yes: signed hats mean bias

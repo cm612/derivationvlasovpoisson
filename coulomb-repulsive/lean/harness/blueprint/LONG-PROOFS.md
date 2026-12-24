@@ -50,3 +50,7 @@ Total about 9000 lines.  Biggest conceptual risks: (i) `group_pair_comparison` (
 
 ## 4. Names to `#check` before use (not confirmed in this blueprint)
 `inc_height_ge_unit`, `inc_cell_close`, `inc_longPassage_len` (Observations, proved); `tent_height_facts`, `full_relative_force`, `observation_mass`, `observation_incidence` (proved); `rankOne_sine`, `atomic_support_volume`, `determinant_widths`, `supportSlopes_compact`, `chord_slack`, `quad_nonneg_of_convex` (Infra); `stress_action_bound`, `stress_chord_bound`, `stress_line_fast`, `marked_metric_bound`, `convex_gap_metric`, `softmax_test_facts`, `fast_passage_bound`, `long_or_fast`, `trim_frame_budget`, `growing_work_bound`, `removable_work_bound`; `StressData.count`, `StressParams.Valid`; the exact name of the `B`-budget bound for `budgets_le_J_sq` (`stress_three_budgets`).  `Fintype (Fin 2 ↪ Fin 3)` compiled in `crossNorm_le_planeCross_sum`.
+
+## Correction 2026-12-24 (found by haikuC36, checked by the chief)
+
+`markedWeight_ge` (GO1): hypothesis `0 ≤ p.lam` added (for `λ < 0`, `r = 1` it would read `ell/8 ≤ ell` with `ell < 0`). It follows from `StressParams.Valid`; no frozen statement changes.

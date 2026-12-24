@@ -48,3 +48,13 @@ Usability downstream: the output of `short_step_comparison` is exactly what `res
 1. **Premise 2, omitted labels.** `d_i ≲_B p` IS proved in the paper: l.250 gives `max_i |V_i| ≲_B p` up to the stop, and `|I| ≤ D`. New lemma SC0 `max_speed_bound`; the pair-dwell route of section 0, item 3 is not needed.
 2. **Premise 3** concerns only pairs of RETAINED labels, and those pack: `ring_row_packing` (SC3) is deterministic from `GeometricStepOutput` and gives `O_L(R)` directly. `ring_row_omission` is deleted; no label is removed in SC4 (SM2 is still needed for the Restart section).
 3. `exterior_step_test` is proved (`Step/Geometry.lean`), so SC1 and GT5 have no open input.
+
+## Corrections 2026-12-24 (found by dot P, checked by the chief)
+
+* **SM4** `remove_components`: hypothesis `0 ≤ C` added (for `S = ∅`, `R ≠ ∅`, `C < 0` the count estimate fails; `logScale N ≥ 0` for every `N`).
+* **RP5** `force_secant_three`: the factor `(core/ρ)^σ`, `ρ = max(core,|y|)`, is replaced by `(core/max(|x-y|,|y|))^σ`. Inside the core `F = core^{σ-3} x |x|^{-σ}`; with `y = 0` the old right side is of order
+  `core^{-3}|x|`, the left side `core^{σ-3}|x|^{1-σ}`. The paper has the correct factor `(ε/|R̄_e|)^σ` (L734). Proof: with `m = max(|x|,|y|)`, comparable to `max(|x-y|,|y|)`, the homogeneous map of degree `1-σ` satisfies
+  `|F x - F y| ≤ C core^{σ-3}|x-y| m^{-σ}` (derivative on the segment if `|x-y| ≤ m/2`, triangle inequality otherwise).
+* **RP7** `edge_force_difference`: statement unchanged. In the zone `|R̄_e| ≤ 2 core` use `max(|x-y|,|R̄|) ≥ |R̄|` where `R̄ ≠ 0`, and `∫ (core/|R̄_e(t)|)^σ 1_{|R̄_e| ≤ 2 core} dt ≤ C L core/u_e` from the projection
+  duration `O(y/u_e)` on dyadic radii `y ≤ 2 core` (`σ < 1`; compare `linear_core_residence` in `Setting/Law.lean`); the times with `R̄ = 0` have measure zero by the same duration bound.
+  This duration without the clamp at `core` needs `u_e > 8 core/D` on a visit inside the core, which follows from the prices (paper L731-733; `core_visit_fast`, `reference_core_time_gap` in `Step/Rest/CoreVisit.lean`).

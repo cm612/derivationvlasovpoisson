@@ -144,3 +144,26 @@
 | **`pair_correction_bound`** (D5) | F4-F21, with F10 `ci_ac_deriv` (W1) | `Stress/Chord/{CorrectionDeriv,CorrectionAssemble}.lean`, `Stress/Correction.lean` | PROVED (haikuC30, dot W1), standard axioms |
 | P7.1-P7.8 | frame paths, velocity oscillation, affine chord slack | `Fast/Passage/{Basic,Gap,Velocity,AffineFrame}.lean` | PROVED (dot P), standard axioms |
 | LONG-PROOFS GT8 | `group_pair_comparison` | `Long/Group/Pair.lean` | PROVED (haikuC36), standard axioms |
+| P7 `fast_passage_bound` | complete fast passage bound, also with `T ≤ N^{1/2}` (`fast_passage_bound_half`) | `Fast/Passage/*.lean`, `Fast/Passages.lean` | PROOF WRITTEN (dot P); section FAST has no own `sorry`; only open input `stress_action_bound` |
+| STRESS-REST B5, B6 | `correctionIntegrand_ftc`, `shallow_part_le` | `Stress/Rest/CorrectionFTC.lean` | PROVED (dot W1), standard axioms |
+| D3a `stress_action_bound` | stress action bounded by the budget | `Stress/Rest/ActionBound.lean`, `Stress/Correction.lean` | PROOF WRITTEN (haikuC39); only open input `transition_correction_bound` (W1); `fixedStressParams` moved verbatim to `ActionBound.lean` |
+| STRESS-REST B7 | `shell_derivative_budget` | `Stress/Rest` | PROVED (dot W1), standard axioms |
+| RESTART ST1 `reference_flow_C11` | reference flow C^{1,1} in the initial phase, with a uniform bound of D²E | `Restart/Infra/{FieldBounds,FlowC11}.lean` | PROVED (haikuC38), standard axioms |
+| LONG-PROOFS GT9 | `group_mass_facts` (conjuncts 7, 8 of `group_tent_facts`) | `Long/Group/Mass.lean` | PROVED (haikuC36), standard axioms; only GT12 (velocity variation) left |
+| STEP-REST RP1 | `relative_scale_facts` | `Step/Rest/Scales.lean` | PROVED (dot P), standard axioms |
+| BLOCKS LG1, LG4, LG5, LG7 | `launch_edge_probability`, `phase_cap_tail`, `ball_grid_reduction`, `heavy_batches_omit` | `Blocks/Launch/{Edge,Prob,Cap,Grid,Omit}.lean` | PROVED (haikuC37), standard axioms |
+| STRESS-REST G1, G4, G5, G6, G10 | `growingImpulse_le_full`, `growing_spatial_term`, `growing_fast_part`, `transverse_budget`, `growing_endpoint_cost` | `Stress/Rest/Growing/{Defs,Bounds}.lean` (definitions of `Stress/Work.lean` moved verbatim, also `Stress/Rest/Removable/Defs.lean`) | PROVED (haikuC39), standard axioms |
+| STRESS-REST G3 | `chord_interpolation` | `Stress/Rest/Growing/Chord.lean` | PROVED (haikuC39), standard axioms |
+| RESTART-PROOFS ST3 | `shell_visit_mean` | `Restart/Shell/Taylor/Visit.lean` | PROVED (haikuC38), standard axioms |
+| STEP-REST RP8 and generic parts of RP3, RP4 | `price_sum_algebra` (for any finite index type), `time_gap_from_velocity`, `dwell_sublevel_measure`, `dwell_inverse_square`, `dwell_inverse_linear`, `nested_time_integral`, `double_dwell_of_single` | `Step/Rest/{PriceAlgebra,DwellGap,DwellMeasure,DoubleDwell}.lean` | PROVED (dot P), standard axioms; RP3, RP4 for the reference path open |
+| BLOCKS LG2 | `connected_set_probability` | `Blocks/Launch/{Chain,Connect}.lean` | PROVED (haikuC37), standard axioms |
+| STRESS-REST B9b, B9c | `retained_i1_variation`, `retained_i2_variation` | `Stress/Rest/{FrozenFTC,AffineVariation}.lean` | PROVED (dot W1), standard axioms; for `transition_correction_bound` the splitting and the assembly are left |
+| STEP-REST SM1-SM4, RP2, RP3 | `geometric_output_mono`, `geometric_output_restrict`, `stepAbsoluteError_mono`, `remove_components`, `edge_price_consequences`, `reference_pair_dwell` | `Step/Rest/{Monotonicity,RemoveComponents,EdgePrices,ReferenceDwell}.lean` | PROVED (dot P), standard axioms |
+| BLOCKS LG6 | `ball_batch_tail` | `Blocks/Launch/Ball.lean` | PROVED (haikuC37), standard axioms; LG3 and LG8 left for `launch_group_test` |
+| STEP-REST RP4, core visit | `reference_pair_double_dwell`, `core_visit_fast`, `reference_core_time_gap` | `Step/Rest/{DoubleDwellActual,CoreVisit}.lean` | PROVED (dot P), standard axioms |
+| STRESS-REST B11, first part | `shallow_finset_abs_le`, `retained_endpoint_variation` and integrability | `Stress/Rest/TransitionBounds.lean` | PROVED (dot W1), standard axioms |
+| RESTART-PROOFS ST2 | `shell_visit_and_primitive_bound` | `Restart/Shell/Taylor/Primitive.lean` | PROVED (haikuC38), standard axioms |
+| Long/Groups `group_tent_facts` | tents, pair comparison, mass and velocity variation of a group | `Long/Group/{Tent,Pair,Mass,Velocity}.lean`, `Long/Groups.lean` | PROVED (haikuC36), standard axioms; Part D: 43 open library statements |
+| STRESS-REST G7 | `radial_ibp` | `Stress/Rest/Growing/{RadialAC,Radial}.lean` | PROVED (haikuC39), standard axioms |
+| STEP-REST RP7, core part | `core_power_dwell`, `reference_core_power_dwell` | `Step/Rest/CoreDwell.lean` | PROVED (dot P), standard axioms; pointwise RP5 and the assembly of RP7 open |
+| Stress/Correction `transition_correction_bound` | B9a `correctionIntegrand_split`, B11 `transition_correction_bound_assembly` | `Stress/Rest/TransitionAssembly.lean`, `Stress/Correction.lean` | PROVED (dot W1), standard axioms, statement unchanged; `Stress/Correction.lean` has no open statement. Local `maxHeartbeats`: 3000000 (three theorems of TransitionAssembly), 1000000 (`retained_endpoint_variation`), 2000000 (`i1StateInner_directional`). Part D: 42 open library statements |

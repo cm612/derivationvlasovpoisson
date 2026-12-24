@@ -397,7 +397,7 @@ theorem group_velocity_variation (D Delta sigma B : ℝ)
 
 /-- (GO1) The marked weight dominates the observed density factor: if `i = l` it is `ell ≥ ell (1+0)^{-3}`; if `i ≠ l`, `‖W_il‖ ≤ 3`, `r > 0`:
 `ell (1 + r)^{-3} ≤ scaledForce / r` (inner core `r^{-σ} ≥ 1` for `r ≤ 1`, outer `r^{-3}`; `dimForce`, `scaledForce`). -/
-theorem markedWeight_ge {n : ℕ} (p : StressParams) (a : StressPaths n) (hσ : 0 < p.sigma) (hσ' : p.sigma < 1/2)
+theorem markedWeight_ge {n : ℕ} (p : StressParams) (a : StressPaths n) (hσ : 0 < p.sigma) (hσ' : p.sigma < 1/2) (hlam : 0 ≤ p.lam)
     (H τ : ℝ) (i l : Fin n) (hW : ‖scaledW a H τ i l‖ ≤ 3) (hr : i ≠ l → 0 < scaledR a H τ i l) :
     ell p H * (1 + scaledR a H τ i l) ^ (-3 : ℝ) ≤ markedWeight p a H τ i l := by
   sorry

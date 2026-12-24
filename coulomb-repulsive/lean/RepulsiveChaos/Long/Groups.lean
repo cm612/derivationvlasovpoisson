@@ -3,6 +3,7 @@ public import RepulsiveChaos.Long.GroupDefs
 public import RepulsiveChaos.Long.Chains.Family
 public import RepulsiveChaos.Long.Chains.Laws
 public import RepulsiveChaos.Long.Group.Centres
+public import RepulsiveChaos.Long.Group.Velocity
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -106,7 +107,44 @@ theorem group_tent_facts (D Delta sigma B : ℝ)
         ell p H*(∫ u in base, groupDepth p a H s fam K u*(1+localCountM a H u i)) ≤ C*tentEta p) ∧
       ell p H*U^2*labels.card ≤ C*tentEta p ∧
       ∀ i ∈ labels, ∀ u ∈ inner, ‖scaledV a H u i-scaledV a H t i‖ ≤ C := by
-  sorry
+  obtain ⟨C6, hC6, N6, h6⟩ := group_pair_comparison D Delta sigma B hD hDelta hσ hσ' hB
+  obtain ⟨C7, hC7, N7, h7⟩ := group_mass_facts D Delta sigma B hD hDelta hσ hσ' hB
+  obtain ⟨C9, hC9, N9, h9⟩ := group_velocity_facts D Delta sigma B hD hDelta hσ hσ' hB
+  obtain ⟨N5, h5⟩ := group_inner_contains D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨C6 + C7 + C9, by linarith, max (max (max N6 N7) (max N9 N5)) 2, ?_⟩
+  intro n p a hfix hN hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK
+  simp only [max_le_iff] at hN
+  obtain ⟨⟨⟨hN6, hN7⟩, hN9, hN5⟩, hN2⟩ := hN
+  have hN2r : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
+  have hL0 : 0 ≤ logScale p.N := by
+    unfold logScale
+    exact Real.log_nonneg (by linarith)
+  have hT : 0 ≤ tentEta p := by
+    unfold tentEta
+    exact Real.rpow_nonneg hL0 _
+  obtain ⟨hbase, hlo1, hhi1, hlo3, hhi3, hsub0⟩ :=
+    group_base_bounds p a hsd H s rho hspeed hs0 fam hfam K hK
+  dsimp only
+  refine ⟨hbase, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro x hx
+    rw [hbase]
+    exact Set.Icc_subset_Icc (by linarith) (by linarith) hx
+  · rw [hbase]
+    exact Set.Icc_subset_Icc hlo3 hhi3
+  · rw [hbase]
+    exact hsub0
+  · exact h5 p a hfix hN5 full H s rho ⟨hsd, hfv, hspeed, hs0, hrho, hNTB⟩ fam hfam K hK
+  · intro i hi j hj u hu
+    exact (h6 p a hfix hN6 hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK i hi j hj u hu).trans
+      (by linarith)
+  · intro i hi
+    exact ((h7 p a hfix hN7 hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK).1 i hi).trans
+      (mul_le_mul_of_nonneg_right (by linarith) hT)
+  · exact ((h7 p a hfix hN7 hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK).2).trans
+      (mul_le_mul_of_nonneg_right (by linarith) hT)
+  · intro i hi u hu
+    exact (h9 p a hfix hN9 hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK i hi u hu).trans
+      (by linarith)
 
 /-- G9: observation law domination for every group member and every tent
 including predecessors. G5–G6 supply positive normalized observation mass. -/

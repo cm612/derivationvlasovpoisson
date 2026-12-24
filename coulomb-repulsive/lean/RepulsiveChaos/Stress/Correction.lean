@@ -7,14 +7,13 @@ public import RepulsiveChaos.Stress.Chord.Budget
 public import RepulsiveChaos.Stress.Chord.Primitive
 public import RepulsiveChaos.Stress.Chord.CorrectionAssemble
 public import RepulsiveChaos.Stress.Chord.CorrectionDeriv
+public import RepulsiveChaos.Stress.Rest.ActionBound
+public import RepulsiveChaos.Stress.Rest.TransitionAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-def fixedStressParams (p : StressParams) (D Delta sigma B : ℝ) : Prop :=
-  p.D=D ∧ p.delta=Delta ∧ p.sigma=sigma ∧ p.extBound=B
 
 /-- D4: scaled acceleration and kinetic chord budget (III:eq:acc,U).
     D1 supplies finite family action and integrability. -/
@@ -56,7 +55,7 @@ theorem transition_correction_bound (sigma B alpha : ℝ)
         C*(p.lam*(p.k:ℝ)^2 + budgetW p a s + budgetT p a s +
           p.lam*budgetB p a s + chordBudgetU p a P H s c + (excursionBudget p a s).toReal) +
         alpha*(actionFamily p a P H s c).toReal := by
-  sorry
+  exact StressRest.transition_correction_bound_assembly sigma B alpha hsigma hsigma' hB halpha
 
 /-- D3a/D6: each finite family bound implies finite extended J. -/
 theorem stress_action_bound (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
@@ -64,8 +63,8 @@ theorem stress_action_bound (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
       fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a →
       ∀ s ∈ Icc 0 p.T, stressJ p a s ≤ ENNReal.ofReal (C*budgetZ p a s) ∧
-        stressJ p a s < ⊤ ∧ (p.k:ℝ) ≤ stressJReal p a s := by
-  sorry
+        stressJ p a s < ⊤ ∧ (p.k:ℝ) ≤ stressJReal p a s :=
+  stress_action_bound_of transition_correction_bound D Delta sigma B hDelta hD hsigma hsigma' hB
 
 /-- D7: variation of a convex nonnegative gap along a chord. -/
 theorem chord_slack {d : ℕ} (φ : Space d → ℝ) (hφ : AdmissibleTest φ)
