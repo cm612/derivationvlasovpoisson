@@ -1205,3 +1205,12 @@ The local rebuild of the long RatioBound dependency chain (after main's Env.Good
 ### P — S4.pointwise_difference unconditional replay
 
 The entire RatioBound dependency chain has now rebuilt locally after the correction on main. `PointwiseDifferenceFinal.lean` imports the actual checked `RatioBound` theorem and the previous assembly, and the exact frozen statement is closed by `ChaosF.Proofs.pointwise_difference_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁`. Pinned Lean direct build and `/tmp/pointwise-final-axioms.lean` exited 0; both `ratio_bound_of_half` and `pointwise_difference_proof` print exactly [propext, Classical.choice, Quot.sound]. **No remaining proof input for this node.** The chief should import PointwiseDifferenceFinal and use the one-line term above. In future_visit_error and weighted_error the only still-open Section 4 dependency is W1's force_difference_sum. Go on with S5.coef_lists.
+
+### W1 — square_estimate inputs
+Checked `square_exterior_secant` by equality with Part E exterior kernel for ε≤d/16, `square_impulse_prefix_norm`, `square_schur` (4K² retained matrix bound), `square_basic_scales`, `square_scalar_scales` (feedback ≤N^-0.2; h p_+²(q/d²+h)² ≤36N^-0.18). Each standard axioms only. Working on the pointwise split and assembly.
+
+### W1 — square_estimate analytic inputs
+All checked and axiom-clean: `square_pointwise`, `square_near_price_sum`, `square_near_force`, symmetric `squareKernel` with uniform row/column control, `square_exterior_pair`, `square_exterior_row`, and `square_absorb`. The exact frozen node is in final verification.
+
+### W1 — square_estimate CLOSED
+`ChaosF.Proofs.square_estimate_proof` in `Section4/Proofs/SquareEstimate.lean` is the exact frozen statement; pinned Lean kernel check and #print axioms give only `[propext, Classical.choice, Quot.sound]`. For both directions, choose compact supremum s_i of physical deviation, split into reference exterior impulse, near forces, retained exterior matrix and missed sources. Weighted Cauchy–Schwarz gives matrix square bound, using row/column symmetry. All scalar absorption is uniform on the three step scales; omitted-source square controlled by `miss_sum_proof`. Next force_difference_sum; begin far/near refined estimates while P closes pair_difference.
