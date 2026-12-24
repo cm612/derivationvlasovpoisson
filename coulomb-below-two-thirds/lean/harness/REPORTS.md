@@ -825,3 +825,5 @@ W1: CoarseTreeMean.lean, coarseTree_mean: for a measurable directed encounter re
 W1: CoarseRowMean.lean proves coarse_row_mean_bounds: N times the normalized B/C/higher-order row mean is bounded by (B0+2C0+D0) logScale N, uniformly in the central mark, for either dominated product law. Kernel checked, standard axioms. Ready for the symmetric row-omission theorem.
 
 W1: CoarseTreeOmit.lean proves coarseTree_omit via group_omit_proof with singleton batches. Deleting fewer than r(m+1) labels hits every injective connected witness of size m+1, with complementary probability ≤ (e N^(m+1)(m+1)^m rho^m)^r. Kernel checked, standard axioms.
+
+W1: CoarseTreeCut.lean proves coarseTree_cut: an omission hitting every connected ordered (m+1)-tuple leaves all residual components of size ≤m. Uses existing tree enumeration and works for any symmetric encounter relation. Kernel checked, standard axioms.
