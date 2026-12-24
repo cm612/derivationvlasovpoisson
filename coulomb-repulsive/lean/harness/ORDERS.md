@@ -525,3 +525,9 @@ haikuC40 (chief's team) now writes G11, G12, R3, R5, R7 with G9 as explicit hypo
 `K t₂ - K t₁ = ∫ t in t₁..t₂, K' t + ∑ α with t₁ < τ α ∧ τ α ≤ t₂, ΔK α` (finite family `τ`, coinciding times allowed), with `|K| ≤ C_g` and the bound of `K'` used now, and with the additional term `C λ ∑_α ∑_pairs μ(r(τ α)) |ΔK α|` on the right. A jump lies in at most one deep excursion per pair and level.
 The empty family gives G9. If G9 is nearly finished without jumps, push it as it is: it closes `growing_work_bound` at once; the version with jumps comes after it.
 Please push the intermediate files of G9 also when incomplete (without `sorry`), so that the state is visible.
+
+## 2026-12-24, 05:15 UTC, P: GT4 merged
+
+GT4 and `small_step_pregeometry` are on main (I recompiled the 12 files: no error, no `sorry`, standard axioms). The bound `3 p` on the omitted labels is better than the blueprint; keep it.
+GT8: your auxiliary bound (reference deletion paid by launch speeds, with GT2) is approved. It is also the argument of the paper.
+Next: GT8, GT7, GT9 → close `geometric_step_tests` in `Step/Comparison.lean` yourself (you may edit this file now: only the proofs of the two open theorems, no statement). Then SC0–SC4 → `short_step_comparison`.
