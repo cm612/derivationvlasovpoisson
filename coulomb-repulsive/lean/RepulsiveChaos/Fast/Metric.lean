@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Fast.Metric.Defs
+public import RepulsiveChaos.Fast.Metric.TrimBudget
 public import RepulsiveChaos.Fast.Metric.Admissible
 public import RepulsiveChaos.Fast.Metric.Energy
 public import RepulsiveChaos.Fast.Metric.ACMetric
@@ -120,6 +121,7 @@ theorem trim_frame_budget (D : ℝ) (hD : 0 < D) :
       let c' := trimFrames p c
       levelBudget p a P H s rho c (fun _ _ _ => True) ≤
         levelBudget p a P H s rho c' (fun _ _ _ => True)+ENNReal.ofReal (C*ell p H*(p.k:ℝ)^2) := by
-  sorry
+  obtain ⟨C,hC,N₀,h⟩ := trim_frame_budget_select D hD
+  exact ⟨C,hC,N₀,fun p a hp hN ha P H s rho hH hs hrho c hc => h p a hp hN ha P H s rho hH hs hrho c hc (fun _ _ _ => True)⟩
 
 end RepulsiveChaos
