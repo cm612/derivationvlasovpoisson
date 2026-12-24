@@ -649,3 +649,5 @@ W1: `CoarsePhaseMass.lean` proves a uniform spatial-velocity box mass ≤ K C c_
 W1: `CoarseShells.lean` generic dyadic inverse-power bound on a truncated ball under arbitrary spatial cubic mass with a restriction S (for relative-speed restriction). Handles powers 2 and 3. Standard axioms only.
 
 W1: `CoarseTimeKernel.lean` proves exact whole-line integral 3r⁴ of a measurable lag majorant controlling the min(r³,r⁶/|t−u|³) joint mass, and translation-invariant bounded interval integral. All six lemmas standard axioms only.
+
+W1: `CoarseShellBounds.lean` specializes dyadic shell integration to inverse-square ≤16 M ρ and inverse-cube ≤8 M(log₂(ρ/R)+2). Both standard axioms only.
