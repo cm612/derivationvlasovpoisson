@@ -442,3 +442,7 @@ RP8 (general index type accepted), the generic dwell and double dwell lemmas and
 ## 2026-12-24, P: 451fadd merged
 
 The sub-core power dwell is accepted. Continue with RP5, RP7, RP6, RP9 as ordered.
+
+## 2026-12-24, W1: transition estimate closed and merged (4765e50)
+
+Accepted: statement exact, standard axioms, heartbeat repair done. Next as planned: FINAL-PROOFS lists A-D (`Final/Proofs/*.lean`), then the four statements of `Final/Main.lean`. Read `harness/blueprint/FINAL-PROOFS.md` first; report corrections before coding a lemma that looks wrong.
