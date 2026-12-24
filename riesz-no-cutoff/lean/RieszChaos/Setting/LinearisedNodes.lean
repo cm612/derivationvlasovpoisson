@@ -5,6 +5,7 @@ public import RieszChaos.Setting.Linearised
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.Proofs.Propagator
 public import RieszChaos.Proofs.SchurOperator
+public import RieszChaos.Proofs.VlasovFrame
 
 /-!
 # The linearised equation: kernels, operators, propagator (statements)
@@ -102,14 +103,14 @@ theorem pulledBackKernel_separatelyCentred {α T : ℝ} {f : ℝ → Phase → �
     IsSeparatelyCentredKernel (vlasovMeasure f 0) (pulledBackKernel α f Φ t) :=
   Proofs.pulledBackKernel_separatelyCentred_proof hframe hcentred ht
 
-/-- **Open proof node (Vlasov characteristic frame, Phase 3).** Under
+/-- **(Vlasov characteristic frame).** Under
 `eq:base`, the characteristic ODE of `eq:vlasov` has a two-time flow
 `Φ_{t,s}` on `[0,T+1]`, and the forward map `Φ_{t,0}` pushes `f_0 dz` to
 `f_t dz` (TeX 88–92, 168–178). -/
 theorem exists_vlasovFrame {α T : ℝ} {f : ℝ → Phase → ℝ}
     (h : BaseProfile α T f) (hα : IsRieszExponent α) :
-    ∃ Φ : ℝ → ℝ → Phase → Phase, IsVlasovFrame α T f Φ := by
-  sorry
+    ∃ Φ : ℝ → ℝ → Phase → Phase, IsVlasovFrame α T f Φ :=
+  Proofs.exists_vlasovFrame_proof h hα
 
 /-- **(Schur boundedness of the pulled-back operator,
 Phase 3).** Under `eq:base` with `1 < α < 3`, on `t ∈ [0,T+1]` the

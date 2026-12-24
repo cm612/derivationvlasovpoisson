@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Section4.FrameDefs
+public import ChaosF.Section4.StepDefs
 
 /-! # Part F, Sections 4 to 9: the assembly (nodes F-H1 to F-H12)
 
@@ -37,9 +37,9 @@ theorem partition_lengths (T : ℝ) (hT : 0 < T) :
       blockLen T N = nOuter T N * outerLen T N ∧ outerLen T N = nInner T N * innerLen T N := by
   sorry
 
-/-- The smooth force `\widetilde K_ρ` exists, with uniform constants. -/
+/-- The smooth force `\widetilde K_ρ` exists for large `N` (when `ε ≤ ρ/2`), with uniform constants. -/
 theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :
-    ∃ Bs : ℕ → ℝ, ∀ β, BetaRange β → ∀ N : ℕ, 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt := by
+    ∃ (Bs : ℕ → ℝ) (N₀ : ℕ), ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt := by
   sorry
 
 /-! ## Section 3 on all blocks -/
@@ -52,25 +52,19 @@ theorem run_exists (T pad Cf cf a : ℝ) (ha : 0 < a) :
 
 /-! ## Section 4 -/
 
-/-- **Lemma `C:contact`** (L3166-3350), with the sharpened number of omissions (L3466-3474). -/
+/-- **Lemma `C:contact`** (L3166-3350), with the sharpened number of omissions (L3466-3474): 1. the position errors of all regular labels and the regular components;
+2. the physical components meeting `𝓤`; 3. the retained list. -/
 theorem contact_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
         let I := R.inner E Z te j
         let Λ := C * logScale N ^ m
-        -- 1. regular components, and the position errors of all regular labels
+        (∀ i, i ∉ I.J → ∀ u ∈ Icc I.a I.b, ∀ back, ‖(Z u i).1 - (I.ref E Z back u i).1‖ ≤ Step.regErr C N ∧
+          ‖(Z u i).1 - ((Z (I.from' back) i).1 + (u - I.from' back) • (Z (I.from' back) i).2)‖ ≤ Step.regErr C N) ∧
         (∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
           (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2) ∧
-        (∀ i, i ∉ I.J → ∀ u ∈ Icc I.a I.b, ∀ back, ‖(Z u i).1 - (I.ref E Z back u i).1‖ ≤ (N : ℝ) ^ (-c) * I.d ∧
-          ‖(Z u i).1 - ((Z (I.from' back) i).1 + (u - I.from' back) • (Z (I.from' back) i).2)‖ ≤ (N : ℝ) ^ (-c) * I.d) ∧
-        -- 2. the physical components meeting `𝓤`
         ((I.touched Z).card : ℝ) ≤ Λ * pPlus (scH N) N ∧
-        -- 3. the retained list
-        ∃ S : Finset (Fin N), I.IsList Z Λ m₁ S ∧
-          (∀ back, ∀ i ∈ S, ∀ i', i' ≠ i → (∃ u ∈ Icc I.a I.b, ‖(I.ref E Z back u i).1 - (I.ref E Z back u i').1‖ ≤ I.d / 2) → i' ∈ I.comp Z i) ∧
-          (∀ u ∈ Icc I.a I.b, ∀ x : Pos, ((S.filter fun i => ‖(Z u i).1 - x‖ ≤ I.d).card : ℝ) ≤ C ∧ ∀ back, ((S.filter fun i => ‖(I.ref E Z back u i).1 - x‖ ≤ I.d).card : ℝ) ≤ C) ∧
-          ∀ i ∈ S, (∫ u in I.a..I.b, ∑ k ∈ Finset.univ.erase i, charge N / max I.d ‖(Z u i).1 - (Z u k).1‖ ^ 3) ≤ Λ * (I.h * charge N / I.d ^ 3) ∧
-            ∀ back, (∫ u in I.a..I.b, ∑ k ∈ Finset.univ.erase i, charge N / max I.d ‖(I.ref E Z back u i).1 - (I.ref E Z back u k).1‖ ^ 3) ≤ Λ * (I.h * charge N / I.d ^ 3) := by
+        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S := by
   sorry
 
 /-- **`ag:count`** (L3352-3464): the number of labels of the physical components meeting `𝓤`, summed over the inner steps of a block. -/
@@ -96,16 +90,16 @@ theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
 /-! ## Section 5 -/
 
 /-- **Section 5**: the averaged force.  The sums `𝒫_t` over a canonical list, defined by the configuration at `t` alone, are small, and on each inner step the reference work of `K^mid` is
-`𝒫_a - 𝒫_b` up to `≪ p h`. -/
+`𝒫_a - 𝒫_b` up to `≪ p h` and the cost `O_L(P_I s_*²)`, `s_*² = q/ε`, of the exchange of lists, which is `≪ p` after summation over the steps by `contact_count` (`ag:suffix`). -/
 theorem mid_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c C'' : ℝ, 0 < c ∧ ∃ m'' N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
           let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
           |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
           ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
             ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) + C'' * logScale N ^ m'' * (I.P * (charge N / E.ε N)) := by
   sorry
 
 /-! ## Sections 6 to 8 -/
