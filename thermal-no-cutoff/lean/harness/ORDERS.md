@@ -158,7 +158,7 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
   write `Correction` in the docstring and one line in REPORTS, and go on without waiting.
 - **P**: `force_replacement` closed. EC5 is proved, EC6 is being assembled, so `E_periodic_lipschitz`, `referenceFlow_facts`, `path_events_measurable` close soon.
 
-## 2026-12-24, 10:58 UTC, all: Infra and Setting complete, repulsive theorem proved: 55 of 109
+## 2026-12-24, 10:58 UTC, all: Infra and Setting complete, repulsive theorem proved: 56 of 109
 
 `smooth_B_lower`, `partition_estimate`, `equilibrium_regular`, `referenceFlow_facts`, `path_events_measurable` are closed; every closed statement now has standard axioms only.
 - **P**: `E_periodic_lipschitz` can be unconditional. Then PT-1 to the end, `initial_failure`, **PT-2**, PT-5.
