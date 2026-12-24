@@ -636,3 +636,5 @@ W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to
 W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
 
 W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
+
+W1: `CoarseKernelBounds.lean` establishes J, B, C nonnegativity and symmetry and exact uniform conditional J mean ≤ K C A³ q τ ρ via occupation Tonelli. All seven lemmas standard axioms only.
