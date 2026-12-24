@@ -21,3 +21,5 @@ import ChaosF.Section2.Exterior
 import ChaosF.Section2.Virial
 import ChaosF.Section3.Scales
 import ChaosF.Section3.Sparse
+import ChaosF.Section3.Groups
+import ChaosF.Section3.Sampling
