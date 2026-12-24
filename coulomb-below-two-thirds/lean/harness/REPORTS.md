@@ -630,3 +630,5 @@ W1: `CoarseJcap.lean` applies the relative trajectory bound to Vlasov reference 
 W1: `CoarseLaw.lean` proves both permitted mark laws are probabilities with two-sided measure domination (1−CR) f_s ≤ μ ≤ (1+CR) f_s and uniform domination by (1+C) f_s. Standard axioms only.
 
 W1: `CoarseLawTransport.lean` proves one-mark reference transport on the padded window (uniqueness identifies the constructed flow) and propagates both measure ratio bounds through it. Standard axioms only.
+
+W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to the arbitrary permitted coarse law dominated by K times the reference one-mark law, with fixed reference path and padded times; no upper speed restriction. All standard axioms only.
