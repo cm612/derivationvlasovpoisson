@@ -21,3 +21,12 @@
 - **Review:** for `α > 2` the field loses `α - 2` derivatives and no suitable local smooth-space theory is available here.
 - **Now:** all three existence statements require `1 < α ≤ 2`. `exists_baseProfile` is derived from `exists_strongProfile` via `StrongProfile.toBaseProfile`; only the strong and flat examples remain open proof nodes.
 - **Effect:** no headline theorem loses any case, since every use lies in the restricted range.
+
+## D3 — Gate 2b part 1 support corrections (2b1-fix 1–5)
+
+- **Backward tests:** `pathLoss_eq_field` and `pathLoss_eq_field_truncated_p32` now require `IsBackwardTest`, with the actual adjoint equation rather than only a one-time `C_b^1` bound. Added the zero witness and the separate open terminal-value existence node. The `N=1`, `a t = λt` counterexample is preserved in `harness/blueprint/SignCounterexamples.lean`.
+- **Constants order:** the truncated field estimate now chooses `M` then `C` before `ref` and `W`. `centredBump_tubeCbNorm_le_uniform` and `gridCentredBumps_tubeCbNorm_le` choose the constant before `m`; `exists_gridCentredBumps` chooses one family `Cj` before `m`.
+- **Affinity:** `fixedEventProbability_le_exp_mul_affinity` now has both probability-measure instances, preventing an infinite affinity from totalizing to zero on the larger side. `theorem_fixed_affinity_modulus` uses `IsFiniteFixedDatum 1` as permitted by the review.
+- **Cube approximation:** the third-derivative hypothesis has the required factor `N`, the good-point matrix `B'` is linked to the centre matrix `B`, and the conclusion includes the maximizer position within the paper's error scale; positive-definiteness of `B` makes that maximizer meaningful.
+- **Heartbeat scope:** the global `maxHeartbeats 800000` was removed from `Information/Posterior.lean`; the option is local to `measureAffinity_withDensity` and `posteriorPointwiseAffinity_aemeasurable` only.
+- **Authority:** changes implement the chief's 2026-12-24 11:55 UTC review, not independent statement redesign. Frozen headline statements B12–B15 were not changed.
