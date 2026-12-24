@@ -187,3 +187,12 @@ Next FE (excluding FE6 owned by haikuC59).
 `fe_pi_withDensity` and periodic acceleration identity
 `fe_accel_wrap` build (6912 jobs); both have only the three
 standard axioms. Next FE2–FE5, FE7–FE8 and FE10.
+
+### P — FE7 likelihood checkpoint, 2026-12-24
+`Infra/Flow/Likelihood.lean` proves `fe_canonical_formula`
+and exact `fe_likelihood`. The algebraic identity is valid even
+without positivity of the normalization (no division of densities);
+the likelihood exponent is derived by conserved Hamiltonian.
+Build: 6914 jobs; both #print axioms lists are exactly
+[propext, Classical.choice, Quot.sound]. Chief may close
+flow_likelihood using FlowProofs.fe_likelihood (check binders).
