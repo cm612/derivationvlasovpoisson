@@ -118,36 +118,36 @@ theorem exists_long_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → 
   sorry
 
 /-- **Tracking of the references** (L10058-10110): the guards, `D_mid` for a mild secondary group, and `O(D_j)` for an ordinary label up to the attainment of `D_j` in total impulse within `b`. -/
-theorem long_regular (T pad Cf cf : ℝ) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, Ready P D T pad Cf cf f →
+theorem long_regular (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f →
       ∀ H : Entries N, IsHistory D H → ∀ u ∈ Icc 0 D.tf, ∀ j, u ≤ entry D H j → let e := (D.γ u j).2 - (D.bar u j).2; let ξ := (D.γ u j).1 - (D.bar u j).1
         ‖e‖ ≤ guard D j ∧ ‖ξ‖ ≤ 3 * sc xT N * guard D j ∧ (Sec D j → ¬ Strong D j → ‖e‖ ≤ sc xDm N ∧ ‖ξ‖ ≤ 3 * sc (xT + xDm) N) ∧
         (¬ Sec D j → ∀ x ∈ Icc xe xD, u ≤ att D H (sc x N) j → ‖e‖ ≤ C * sc x N ∧ ‖ξ‖ ≤ C * sc (xT + x) N) := by
   sorry
 
 /-- **`macro:occupation`** (L10112-10176): `(1+r/ε)^{-2}` integrated against the labels outside the fixed set `𝓤`, on every interval, along every member of `𝓤`. -/
-theorem long_occupation (T pad Cf cf : ℝ) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, Ready P D T pad Cf cf f →
+theorem long_occupation (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f →
       ∀ H : Entries N, IsHistory D H → ∀ n t, Current D H n t → ((before D H n).card : ℝ) ≤ D.k → ∀ i ∈ before D H n, ∀ t₁ ∈ Icc 0 t, ∀ t₂ ∈ Icc t₁ t,
         ∫ u in t₁..t₂, ∑ j ∈ Finset.univ.filter (fun j => j ∉ before D H n), ((1 + D.r u i j / D.ε) ^ 2)⁻¹ ≤
           C * ((t₂ - t₁) + logScale N ^ m * (D.ε / sc xr N + N * sc (3 * (xT + xD)) N * D.ε / sc xo N)) := by
   sorry
 
 /-- **Exterior impulses** (L10206-10256): all terms but the deferred ones cost `≤ C₁ k T'`, with `C₁` independent of the constant `C_*'` of the stop.  The pairs regular on their old block are paid by the bounds of Section 3 on it. -/
-theorem long_exterior (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_exterior (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
           extB D H t + extU D H n t ≤ C₁ * (D.k * sc xT N) + 4 * deferred R E Z te D H t ∧ extU D H n t ≤ 2 * extB D H t + C₁ * (D.k * sc xT N) := by
   sorry
 
 /-- **The inherited estimates** (L10258-10272): the sparse part of the force integral, the marked labels, the entries by encounters, and the velocity and phase centres, on prefixes before the stop. -/
-theorem long_inherited (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (mf : ℕ) (c₁ : ℝ) (hc₁ : 0 < c₁) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs → ∃ c : ℝ, 0 < c ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_inherited (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (mf : ℕ) (c₁ : ℝ) (hc₁ : 0 < c₁) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs → ∃ c : ℝ, 0 < c ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
           Sparse.sparseSum D.ζ (par D) (before D H n) (entry D H) D.γ t (logScale N ^ mf * (par D).Rflat N) ≤ (N : ℝ) ^ (-c) * D.k ∧
-          ((Finset.univ.filter fun j => Marked D H n t j).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧
+          ((Finset.univ.filter fun j => Marked D H n t j ∧ j ∉ D.O).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧
           ((enteredBy D H (ByEncounter D H) n).card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧
           (∀ V : ℝ, (N : ℝ) ^ c₁ * sc eW N ≤ V → V ≤ (N : ℝ) ^ (-c₁) → ∃ Q : Finset Pos, (Q.card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧ (∀ q ∈ Q, ‖q‖ ≤ (N : ℝ) ^ m) ∧
             ∀ u ∈ Icc 0 t, ∀ i ∈ before D H n, entry D H i ≤ u →
@@ -162,9 +162,9 @@ theorem long_inherited (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (mf : ℕ
 /-- **Regular partners on the long interval** (L10274-10560), the four rows of the table: outside `θ k` labels, the impulse within `b` from regular partners is smaller by a power than
 (1) `D_j`, for an ordinary target up to its attainment of `D_j`, at speeds `≥ V'_j`, from ordinary sources up to their attainment of `D_†` and secondary ones; (2) `D_†`, for an ordinary target up to its attainment of `D_†`, at
 speeds `≥ V_†`; (3), (4) `H`, for every target up to its entry, from the other groups. -/
-theorem long_partners (T pad Cf cf : ℝ) :
+theorem long_partners (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c : ℝ, 0 < c ∧ ∀ θ : ℝ, 0 < θ → ∃ N₀ : ℕ, ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N →
-      ∀ D : Block N, Ready P D T pad Cf cf f → ∀ H : Entries N, IsHistory D H →
+      ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f → ∀ H : Entries N, IsHistory D H →
         ((live D.O fun i => (¬ Sec D i ∧ ∃ x, IsLvl N x ∧ (N : ℝ) ^ (-c) * sc x N < partI D H (stopD D H) (sc (xVp x) N / logScale N) (min D.tf (att D H (sc x N) i)) i) ∨
           (¬ Sec D i ∧ (N : ℝ) ^ (-c) * sc xDd N < partI D H (fun _ => D.tf + 1) (sc xVd N / logScale N) (min D.tf (att D H (sc xDd N) i)) i) ∨
           (N : ℝ) ^ (-c) * sc eH N < crossP D H D.tf i).card : ℝ) ≤ θ * D.k := by
@@ -181,8 +181,8 @@ theorem weighted_sampling (m : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ 
 /-- **Weighted tubes on the long interval** (L10562-10660: `pc:capacity`, `refine:cap` and their versions at the speeds between `W_r/4` and `L⁴W`).  For a slab exponent `z` and a dyadic speed `U` there is a finite family of straight tubes on slabs
 of length `T' N^{-z}/max(1,U)`, of width `Λv` times `T' N^{-4z/3} W` (`U ≥ L⁴ W`) or `T' N^{-z} U/max(1,U)`, with total weight `≤ Λv k s² N^z/min(1,U)`, dominating the impulse received from `𝓑` on every interval by every regular label at this
 speed; only the tubes visited by the true path of the label in the interval are used. -/
-theorem long_tubes (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (z₀ : ℝ) (hz₀ : 0 < z₀) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_tubes (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (z₀ : ℝ) (hz₀ : 0 < z₀) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t → ∀ z ∈ Icc z₀ (261 / 1000 + xD), ∀ l : ℕ, let U := 2 ^ l * (sc xr N / 4)
           U ≤ (N : ℝ) ^ (5 : ℝ) → ∃ (n' : ℕ) (τ : Fin n' → VisitTest) (ω : Fin n' → ℝ),
@@ -197,16 +197,10 @@ theorem long_tubes (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (z₀ : ℝ) 
 
 /-! ## The targets of a given impulse -/
 
-/-- The final lists of the level `x` for the impulse `D'`: straight tubes of width about `T' D_j`, fewer than `N^{-2κ} k D/D'`, with `∑ a U ≤ Λv k (D/D') T' s²/D`. -/
-structure FinalList (P : Pm) {N : ℕ} (D : Block N) (D' x : ℝ) (Lst : Finset VisitTest) : Prop where
-  ok : ∀ τ ∈ Lst, LOk P D τ ∧ τ.B ≤ P.Lv N * sc (xT + x) N ∧ τ.B / τ.U ≤ (N : ℝ) ^ (-P.κ) * sc (xT + x - xD) N
-  card : (Lst.card : ℝ) ≤ (N : ℝ) ^ (-(3 * P.κ)) * (D.k * (sc xD N / D'))
-  mass : ∑ τ ∈ Lst, τ.len * τ.U ≤ P.Lv N * (D.k * (sc xD N / D') * (sc xT N * (charge N / D.ε) / sc xD N))
-
 /-- **Sources which have attained `D_†`** (L10744-10990): for final lists as above, outside `θ k D/D'` labels, an ordinary target with a final visit at least `T' D_j/D` after its attainment `u_j` of `D_j` receives before `u_j`, from ordinary regular sources after
 their attainment of `D_†` and at speeds `≥ V'_j`, less than `N^{-c} D_j`. -/
-theorem late_sources (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c δ : ℝ, 0 < c ∧ 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem late_sources (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c δ : ℝ, 0 < c ∧ 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t → ∀ D' ∈ Icc (sc (eH - δ) N) (sc xD N), ∀ Lst : ℝ → Finset VisitTest, (∀ x, IsLvl N x → FinalList P D D' x (Lst x)) →
           ((live D.O fun i => ¬ Sec D i ∧ ∃ x, IsLvl N x ∧ x < xD ∧ att D H (sc x N) i ≤ min t (entry D H i) ∧
@@ -218,8 +212,8 @@ theorem late_sources (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
 /-- **The targets of the impulse `D'`** (L10692-10742, L10962-11006, L11042-11064), `D' = D` for the entries.  Outside `θ k D/D'` labels, a label `i` whose impulse from other groups reaches `D'` is ordinary, and for some level `x` it visits a test of the
 final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`.
 Here `δ < 0.036` is needed, so that `D'` is above the smallest level. -/
-theorem long_targets (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_targets (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t → ∀ D' ∈ Icc (sc (eH - δ) N) (sc xD N),
           ∃ (Ex : Finset (Fin N)) (Aux : Finset Pos) (Lst : ℝ → Finset VisitTest), (Ex.card : ℝ) ≤ θ * (D.k * (sc xD N / D')) ∧ (Aux.card : ℝ) ≤ θ * D.k ∧ (∀ v ∈ Aux, ‖v‖ ≤ (N : ℝ) ^ m₁) ∧
@@ -231,8 +225,8 @@ theorem long_targets (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
   sorry
 
 /-- **The entries by the impulse rule** (L10966-11012): `long_targets` with `D' = D`, and a maximal matching of the slow contacts with regular partners, counted by `PartnerVisit`. -/
-theorem long_push (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_push (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
           ∃ (Ex : Finset (Fin N)) (Aux : Finset Pos) (lists : Finset (VisitTest × ℝ)), (Ex.card : ℝ) ≤ θ * D.k ∧ (Aux.card : ℝ) ≤ θ * D.k ∧ (∀ v ∈ Aux, ‖v‖ ≤ (N : ℝ) ^ P.m) ∧ ForestLists P D lists ∧
@@ -240,16 +234,16 @@ theorem long_push (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
   sorry
 
 /-- **`macro:moderate`** (L11034-11120): the number of labels whose impulse from other groups reaches `D'`, for `N^{-δ} H ≤ D' ≤ D`. -/
-theorem long_moderate (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_moderate (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t → ∀ D' ∈ Icc (sc (eH - δ) N) (sc xD N),
           ((live D.O fun i => D' ≤ imp D H t i).card : ℝ) ≤ C * (D.k * (sc xD N / D')) := by
   sorry
 
 /-- **Conclusion on a long interval** (L11012-11032, L11122-11150): the stop is not reached, the final set has at most `k` labels, its exterior impulse is `O(k T')`, and the deferred terms are smaller by a power. -/
-theorem long_conclusion (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k ∧ extB D H D.tf + extU D H H.len D.tf ≤ C * (D.k * sc xT N) ∧
           deferred R E Z te D H D.tf ≤ (N : ℝ) ^ (-c) * (D.k * sc xT N) := by
@@ -257,19 +251,16 @@ theorem long_conclusion (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
 
 /-! ## The score -/
 
-/-- The score work inside a fixed set on the long interval. -/
-noncomputable def setWork {N : ℕ} (E : Env) (D : Block N) (S : Finset (Fin N)) : ℝ := ∫ u in (0 : ℝ)..D.tf, charge N * pairSum S (pairScore E.f (E.K N) (D.t₀ + u)) (D.γ u)
-
 /-- **The signed work on the fixed set** (L11152-11156): `Work.signed_score_bumps` with `U = W`, `Th = 2 T' W/ε`, and the occupation constant of `long_occupation`; `k^{3/2} W s + k² s² ≪ p T'`. -/
-theorem long_score (T pad Cf cf : ℝ) (Ce : ℝ) (hCe : 0 < Ce) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (Ce : ℝ) (hCe : 0 < Ce) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ D : Block N, D.ζ = E.ζ → D.β = E.β → D.φ = E.φ → Ready P D T pad Cf cf E.f → ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k →
         extB D H D.tf + extU D H H.len D.tf ≤ Ce * (D.k * sc xT N) → |setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) := by
   sorry
 
 /-- **Comparison with the blocks** (L11156-11178): the pairs of the `𝓤_I` missing from `𝓤`, and the pairs of `𝓤` missing from the `𝓤_I`. -/
-theorem long_compare (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem long_compare (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
+    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H →
           |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / longN T N = g), R.scoreWork E Z te l - setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) := by

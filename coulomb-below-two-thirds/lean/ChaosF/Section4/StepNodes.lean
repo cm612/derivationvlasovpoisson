@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.FreeGroups
 public import ChaosF.Section4.Proofs.FarRow
 public import ChaosF.Section4.Proofs.SpeedTail
 public import ChaosF.Section4.Proofs.PackingRow
@@ -34,8 +35,8 @@ theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
 theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
     ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
-        ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N := by
-  sorry
+        ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N :=
+  ChaosF.Proofs.free_groups_proof T pad Cf cf a c₀ ha hc₀
 
 /-- **Tube counts** (L3207-3226): after `O_L(p)` deletions every short affine path meets `O_L(1 + N h r²)` slow flights. -/
 theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -150,18 +151,21 @@ theorem miss_sum (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : �
         ∑ i ∈ S, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S i ≤ C * logScale N ^ m * (I.h * I.P * (charge N / I.d ^ 2 + I.h)) := by
   sorry
 
-/-- **`S:ratio`** (L3617-3640): the relative displacement of near pairs, given a bound `h² a₁` for the exterior displacement error, `a₁` possibly depending on the pair. -/
+/-- **`S:ratio`** (L3617-3640): the relative displacement of near pairs, given bounds `h² a₁ l` for the exterior displacement errors of all the
+retained labels `l`, small relative to the reference distance on every near pair: the bootstrap (first ratio `1/2`) runs on all near pairs at once, since the impulses of the neighbouring pairs are needed. -/
 theorem ratio_bound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
-        I.Prices E back (Cl * logScale N ^ ml) S (Z (I.from' back)) → ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) →
-        ∀ a₁ : ℝ, I.h ^ 2 * a₁ ≤ powScale (-30) N * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) →
-          (∀ l ∈ ({i, j} : Finset (Fin N)), ∀ t ∈ Icc I.a I.b, ‖∫ u in (I.from' back)..t, (t - u) • (∑ k ∈ Finset.univ.erase l, charge N • outForce χ E.ζ (E.ε N) I.d ((Z u l).1 - (Z u k).1) -
-            ChaosF.E E.f u (I.ref E Z back u l).1)‖ ≤ I.h ^ 2 * a₁) →
+        I.Prices E back (Cl * logScale N ^ ml) S (Z (I.from' back)) → ∀ a₁ : Fin N → ℝ,
+          (∀ l ∈ S, ∀ t ∈ Icc I.a I.b, ‖∫ u in (I.from' back)..t, (t - u) • (∑ k ∈ Finset.univ.erase l, charge N • outForce χ E.ζ (E.ε N) I.d ((Z u l).1 - (Z u k).1) -
+            ChaosF.E E.f u (I.ref E Z back u l).1)‖ ≤ I.h ^ 2 * a₁ l) →
+          (∀ l ∈ S, ∀ k ∈ S, l ≠ k → I.near E back (Z (I.from' back) l) (Z (I.from' back) k) →
+            I.h ^ 2 * (a₁ l + a₁ k) ≤ powScale (-30) N * I.pr E back (Z (I.from' back) l) (Z (I.from' back) k)) →
+          ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) →
           let z := Z (I.from' back) i
           let z' := Z (I.from' back) j
           (∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ C * logScale N ^ m * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ *
-            (I.h ^ 2 * a₁ / I.pr E back z z' + I.pb E back z z' / I.pu E back z z' +
+            (I.h ^ 2 * (a₁ i + a₁ j) / I.pr E back z z' + I.pb E back z z' / I.pu E back z z' +
               ∑ l ∈ ({i, j} : Finset (Fin N)), ∑ k ∈ ((S.erase i).erase j).filter (fun k => I.pr E back (Z (I.from' back) l) (Z (I.from' back) k) ≤ I.d), I.h * I.pb E back (Z (I.from' back) l) (Z (I.from' back) k) / I.pr E back z z')) := by
   sorry
 

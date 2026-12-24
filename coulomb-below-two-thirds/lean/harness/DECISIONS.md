@@ -72,3 +72,27 @@ Hypothesis `D.tf < pad` added. `ReferenceFlow T pad f φ` says nothing on `φ` a
 The field `absolute` had the bound `Λ = CR L^m₁`; with it the clause `exterior` of `RegularBounds` (`groups:ext`: `E_𝓑 + E_𝓤 ≤ C (k H + Y)`, no logarithm) could not be proved.  The text
 (L1862: "At distances above `b` the absolute force rows are bounded") has a constant.  `ForceTests` has now a second parameter `Λ₀`, equal to `CR` in `regular_bounds` and in `Block.Ready`.
 The test holds with a constant: mean `O(1)`, fluctuation `√(pq/b) + pq/b² = o(1)`.  Found while preparing the proof of `regular_bounds`; no proof used the field.
+
+## 2026-12-24, 20:45 UTC: Correction: the constants and the core transition `ζ`; `S4.ratio_bound`
+
+**`ζ`.** The manuscript fixes `ζ` before all constants. In the statements of Sections 3-9 `ζ` is a component of the data (`E.ζ`, `D.ζ`) quantified after the constants, and `Cutoff` has no bound on the derivatives:
+the constants were claimed uniform over arbitrarily steep transitions, which is false for `S4.pair_difference` (counterexample of dot P, REPORTS). Correction, in two parts.
+1. `Setting/CutoffBound.lean`: `CutoffBound C ζ` (`|ζ^{(j)}| ≤ C`, `j ≤ 3`); every `Cutoff` has such a bound (`Cutoff.exists_bound`, proved). `Env.Good pad Cf cf` has the new field `core : CutoffBound Cf E.ζ`.
+   In the assembly `Cf` is the maximum of the constant of the data and of this bound, so nothing is added to the main theorems.
+2. The statements which rest on `sparse_part`, `local_line_action` or `Work.*` (constants depending on `ζ`) fix `ζ` first: `(ζ) (hζ : Cutoff ζ)` and `D.ζ = ζ` or `E.ζ = ζ`. These are the ten theorems of `Section3/Mixed`, the thirteen
+   theorems of `Section9/LongNodes` with `Ready` as a hypothesis, `S9.inner_pairs`, and `run_exists`, `macro_score`, `omitted_work`, `near_work`. `S9.bounded_set` (size bounds only) is stated for every `Cutoff`.
+
+**`S4.ratio_bound`.** The exterior bound was assumed for the two labels of the pair only. The proof of `S:ratio` stops at the first ratio `1/2` on all near pairs simultaneously (the impulses of the neighbouring pairs enter), and the
+text derives `a₁` for all retained targets before. The hypothesis is now a function `a₁ : Fin N → ℝ`, with the exterior bound for every label of `S` and `h²(a₁ l + a₁ k) ≤ N^{-30η} r_{lk}` on every near pair; the conclusion has `a₁ i + a₁ j`.
+Found by dot W1. On the three pairs of scales `d ≤ d_+` (`N h d² = N^{-1998η}, N^{-121η}, N^{-14321η}`), so every neighbour at distance `≤ d` is a near pair.
+
+## 2026-12-24, 20:50 UTC: Corrections after the first audit of Team C, and of `S3.block_conclusion`
+
+1. `S9.SourceTests.witness`: the speed factor is now `U * min 1 (U^3)` (it was `min 1 (U^4)`), as in `TubeCounts`: for a prescribed path of polynomial speed the number of visits grows like `U`. The two agree for `U ≤ 1`, the only range used.
+2. Marked labels: `S3.sparse_and_marked` and `S9.long_inherited` count the marked labels **outside** `D.O` (new entries, as in the text). The labels omitted at launch are not covered by the test `marks`, and a crowded omitted cell would contradict the old form.
+3. `S3.Block.Ready` and `S9.Ready` have the new field `box : ∀ i, ‖D.γ 0 i‖ ≤ N^2` for all labels, also the omitted ones; needed for `Work.Data.box` and `Sparse.Data.poly`. It follows from the exponential tails (union bound), to be included in `run_exists` and `ready_tested`.
+4. `S7.Tubes` has the new field `sparse`: the number of fine pairs with a third label on a sparse shell in a prescribed ball of radius `L³h`. The manuscript proves it (L7970-7992) for use in `omitted_third`; it had been forgotten in the list of tests.
+5. `S3.block_conclusion`: `γ ≤ 4`; `S9.Pm.Big`: `P.γ ≤ 4`. With `|O| ≤ γk/4` this gives `|O| ≤ k`, the start of the induction.
+6. `dm`, `Fω`, `FinalList`, `setWork` moved to `Section9/LongDefs.lean`.
+
+The manuscript is not affected by any of these points.

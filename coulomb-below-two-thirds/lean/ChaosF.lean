@@ -1,4 +1,5 @@
 import ChaosF.Setting.Basic
+import ChaosF.Setting.CutoffBound
 import ChaosF.Setting.Law
 import ChaosF.Setting.Sanity
 import ChaosF.Final.Statement

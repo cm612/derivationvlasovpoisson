@@ -21,12 +21,6 @@ namespace S9
 
 open S3 (sc eb)
 
-/-- `d_- = min(d, b)`. -/
-noncomputable def dm (N : ℕ) : ℝ := min (scd N) (sc eb N)
-/-- `F_{ii'} ω_{ii'}`, `ω = min(1, r + |w|)`, for a configuration. -/
-noncomputable def Fω {N : ℕ} (E : Env) (Z : Config N) (i i' : Fin N) : ℝ :=
-  charge N * ‖E.K N ((Z i).1 - (Z i').1)‖ * min 1 (‖(Z i).1 - (Z i').1‖ + ‖(Z i).2 - (Z i').2‖)
-
 /-- **The projections** (L11196): the centred score of `K^R` differs from the raw one by `O(τ)`, by spatial integration. -/
 theorem near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ u ∈ Icc 0 T, ∀ z z' : Phase,
@@ -50,8 +44,8 @@ theorem mixed_pairs (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
   sorry
 
 /-- **Bounded sets** (`I:wbglobal` with `r F ≤ C s²`, L11236-11238): the internal `F ω` of a set of at most `m₁` labels with exterior impulse `E'` on an interval of length at most one. -/
-theorem bounded_set (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (m₁ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → BetaRange E.β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (Z : ℝ → Config N), E.Solution Z → ∀ a b : ℝ, a ≤ b → b ≤ a + 1 → ∀ B : Finset (Fin N), B.card ≤ m₁ → ∀ E' : ℝ,
+theorem bounded_set (m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, Cutoff E.ζ → BetaRange E.β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (Z : ℝ → Config N), E.Solution Z → ∀ a b : ℝ, a ≤ b → b ≤ a + 1 → ∀ B : Finset (Fin N), B.card ≤ m₁ → ∀ E' : ℝ,
       (∫ u in a..b, ∑ i ∈ B, ‖charge N • ∑ i' ∈ Finset.univ.filter (fun i' => i' ∉ B), E.K N ((Z u i).1 - (Z u i').1)‖) ≤ E' →
         (∫ u in a..b, ∑ i ∈ B, ∑ i' ∈ B.filter (fun i' => i < i'), Fω E (Z u) i i') ≤ C * logScale N * ((charge N / E.ε N) + Real.sqrt ((charge N / E.ε N)) * E' + (charge N / E.ε N) * (b - a)) := by
   sorry
@@ -67,8 +61,8 @@ theorem regular_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
   sorry
 
 /-- **Pairs inside `𝓤`** (L11212-11218): `macro_score` summed over the longer intervals, with the distances above `d_-` restored. -/
-theorem inner_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem inner_pairs (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         |∑ l ∈ Finset.range (nSteps (blockLen T N) te), ∫ u in (startOf (blockLen T N) l)..(endOf (blockLen T N) te l),
           charge N * ∑ i ∈ R.U E Z te l, ∑ i' ∈ (R.U E Z te l).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), pairScore E.f (E.K N) u (Z u i) (Z u i')| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.PointwiseErr
 public import ChaosF.Section4.StepDefs
 
 /-! # Part F, Section 4: the pointwise comparison `S:internal`, `S:pointwise` (L3665-3718)
@@ -18,8 +19,8 @@ namespace S4
 
 /-- **The error is bounded by the force differences.** -/
 theorem err_le_fdiff (T pad Cf cf : ℝ) : ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ Z : ℝ → Config N, E.Solution Z → ∀ back i,
-    I.err E Z back i ≤ 2 * ∑ k ∈ Finset.univ.erase i, I.fdiff E Z (E.K N) back i k := by
-  sorry
+    I.err E Z back i ≤ 2 * ∑ k ∈ Finset.univ.erase i, I.fdiff E Z (E.K N) back i k :=
+  ChaosF.Proofs.err_le_fdiff_proof T pad Cf cf
 
 /-- **`S:internal`** (L3665-3682) for one near pair on an inner step, given a bound `Δ` for its relative displacement: `∫ q|K(x_e) - K(\bar x_e)| ≪ b_e Δ`.  The kernel is `K_ε` or `K^R`. -/
 theorem pair_difference (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml : ℕ) :
