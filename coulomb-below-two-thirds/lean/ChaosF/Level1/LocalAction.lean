@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.BoundaryVolume
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -112,8 +113,8 @@ Edges: `v = 0` (volume `0`); `z = 0` (null set: the ray hits `0` only on a line:
 **ABSTRACTED**: the relative path is the straight line (the paper's encounter is at scale `v` with force negligible between the two times).  **Algebraic form already in Level 0**: `boundary_probability_le`. [R] -/
 theorem boundary_volume_bound : ∃ C : ℝ, 0 < C ∧ ∀ v W z : ℝ, 0 ≤ v → 0 ≤ W → 0 ≤ z →
     volume {p : Pos × Pos | ‖p.1‖ ≤ v ∧ W ≤ ‖p.2‖ ∧ ‖p.2‖ ≤ 2 * W ∧ ∃ s : ℝ, 0 ≤ s ∧ ‖p.1 + s • p.2‖ ≤ z} ≤
-      ENNReal.ofReal (C * v * W ^ 3 * min (v ^ 2) (z ^ 2)) := by
-  sorry
+      ENNReal.ofReal (C * v * W ^ 3 * min (v ^ 2) (z ^ 2)) :=
+  ChaosF.Proofs.boundary_volume_bound_proof
 
 /-- **1.6d `column_calculation`** ((C) column calculation, L7690-7740, algebra).  If `Θ_ik ≤ C₁ q τ/(y² u)`, the number of encountering `i` is `≤ C₂(1+Λ)` and `Λ ≥ L₀ ≥ 1` then, with the fine-partner weight sum `(q/z²)(1 + Λ f_z)` and the identities
 `(q/z²) f_z = τ`, `q/z² ≤ M`: `(τ²u³/Λ)·(q/z²)(1+Λ f_z) ≤ M τ²/L₀ + τ³` (here `τ² u³ ≤ τ²`).  In the form used: for reals `θsum ≤ τ² Λ⁻¹`, `W ≤ (q/z²)(1 + Λ f)`:

@@ -1,3 +1,5 @@
+import ChaosF.Level0.Proofs.Reference
+import ChaosF.Level0.Proofs.Median
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -27,8 +29,8 @@ paper's use needs `D > 0`).  Ties in `t` are allowed. -/
 theorem median_separation {n : ℕ} (t : Fin n → ℝ) (D w : ℝ) (hD : 0 < D)
     (hwin : ∀ x : ℝ, ((Finset.univ.filter (fun p => |t p - x| < D)).card : ℝ) ≤ w) :
     ∃ x : ℝ, (n : ℝ) / 2 - w ≤ ((Finset.univ.filter (fun p => t p ≤ x - D)).card : ℝ) ∧
-      (n : ℝ) / 2 - w ≤ ((Finset.univ.filter (fun p => x + D ≤ t p)).card : ℝ) := by
-  sorry
+      (n : ℝ) / 2 - w ≤ ((Finset.univ.filter (fun p => x + D ≤ t p)).card : ℝ) :=
+  ChaosF.Proofs.median_separation_proof t D w hD hwin
 
 /-- **`sampling_miss_prob`** (F44 existence sampling): each label is selected independently with probability
 `π = min 1 (L2/m)`; the probability that a set `S` of at least `c m` labels contains no selected label is
@@ -78,8 +80,8 @@ theorem ref_position_difference {V : Type u} [NormedAddCommGroup V] [NormedSpace
     (E : ℝ → ℝ → V) (hE : ∀ s, Continuous (E s)) (s s' t : ℝ) :
     (x s' + (t - s') • v s' + ∫ u in s'..t, (t - u) • E s' u) -
         (x s + (t - s) • v s + ∫ u in s..t, (t - u) • E s u) =
-      (∫ u in s..s', (t - u) • (F u - E s u)) + ∫ u in s'..t, (t - u) • (E s' u - E s u) := by
-  sorry
+      (∫ u in s..s', (t - u) • (F u - E s u)) + ∫ u in s'..t, (t - u) • (E s' u - E s u) :=
+  ChaosF.Proofs.ref_position_difference_proof x v F hx hv hF E hE s s' t
 
 /-! ### Impulse inequalities of F119 (Part D definitions `radialLog`, `velocityJ`) -/
 

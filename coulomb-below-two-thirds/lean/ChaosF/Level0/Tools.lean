@@ -1,3 +1,5 @@
+import ChaosF.Level0.Proofs.Vandermonde
+import ChaosF.Level0.Proofs.DisjointWitness
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -37,8 +39,8 @@ theorem disjoint_witness_tail {α : Type u} [MeasurableSpace α] (μ : Measure �
     Measure.pi (fun _ : Fin N => μ)
         {Z | ∃ s : Finset ι, s.card = b ∧ (s : Set ι).PairwiseDisjoint support ∧ ∀ a ∈ s, Z ∈ W a}
       ≤ ENNReal.ofReal
-          ((∑ a, (Measure.pi (fun _ : Fin N => μ) (W a)).toReal) ^ b / (b.factorial : ℝ)) := by
-  sorry
+          ((∑ a, (Measure.pi (fun _ : Fin N => μ) (W a)).toReal) ^ b / (b.factorial : ℝ)) :=
+  ChaosF.Proofs.disjoint_witness_tail_proof μ support W hW hdep b
 
 /-! ## 0.4  T3, T4, T5 -/
 
@@ -122,8 +124,8 @@ Edges: `n = 0`: `det = 1 > 0`; `n = 1`: `u^s > 0`.  Strictness of both orders an
 are all needed (equal `u`'s give a zero determinant; `rpow` of a nonpositive base is not an exponential). -/
 theorem generalized_vandermonde_pos {n : ℕ} (u s : Fin n → ℝ) (hu0 : ∀ l, 0 < u l) (hu : StrictMono u)
     (hs0 : ∀ j, 0 < s j) (hs : StrictMono s) :
-    0 < (Matrix.of fun (j l : Fin n) => (u l) ^ (s j)).det := by
-  sorry
+    0 < (Matrix.of fun (j l : Fin n) => (u l) ^ (s j)).det :=
+  ChaosF.Proofs.generalized_vandermonde_pos_proof u s hu0 hu hs0 hs
 
 /-- **T5c `moment_matrix_det_pos`** (existence of `D` in F88, L5352-5372): four (or `n`) non-zero continuous bumps
 `ψ_l ≥ 0` supported in pairwise disjoint ordered intervals `(a_l, b_l)`, `0 < a_0`, `b_l ≤ a_{l+1}`, and exponents
@@ -138,7 +140,7 @@ theorem moment_matrix_det_pos {n : ℕ} (ψ : Fin n → ℝ → ℝ) (a b s : Fi
     (hψne : ∀ l, ∃ u, ψ l u ≠ 0) (hsupp : ∀ l u, ψ l u ≠ 0 → a l < u ∧ u < b l)
     (ha0 : ∀ l, 0 < a l) (hab : ∀ l, a l < b l) (hb : ∀ l l' : Fin n, l < l' → b l ≤ a l')
     (hs0 : ∀ j, 0 < s j) (hs : StrictMono s) :
-    0 < (Matrix.of fun (j l : Fin n) => ∫ u, u ^ (s j) * ψ l u).det := by
-  sorry
+    0 < (Matrix.of fun (j l : Fin n) => ∫ u, u ^ (s j) * ψ l u).det :=
+  ChaosF.Proofs.moment_matrix_det_pos_proof ψ a b s hψc hψ0 hψne hsupp ha0 hab hb hs0 hs
 
 end PartF.Level0
