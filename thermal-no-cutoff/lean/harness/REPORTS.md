@@ -568,3 +568,15 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
 - `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
+
+### P — Motion complete (T9a–d)
+`Paths/Motion/{Trajectory,Flow,Laws,Path}.lean` and actual frozen
+`Paths/Motion.lean` build (7440 jobs). All 35 new declarations and
+four frozen roots print [propext, Classical.choice, Quot.sound].
+The proof uses the exact common-translation acceleration, reversible
+motion profiles, per-label lattice corrections for lift starts,
+maximal lifetime/survival equivalence and uniqueness, measurable
+bijections including cemetery, KL data processing both directions,
+TV via Hahn decomposition under the same bijection, and phase-distance/
+acceleration invariance. No equilibrium assumption added to
+moving_path_invariance. All four statements completed unconditionally.
