@@ -986,3 +986,5 @@ S6.initial_sum (W1): InitialShellProduct.lean: mixed shell product by the probe 
 S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselected pair work. Kernel checked.
 
 S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset law. Kernel checked.
+
+S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
