@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Flow.Sublaw
 public import ThermalChaos.Infra.Flow.Likelihood
 public import ThermalChaos.Infra.Flow.CorrectionBounds
 public import ThermalChaos.Infra.Flow.Probability
@@ -120,8 +121,8 @@ theorem sublaw_density (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     MeasurableSet (liveFlow g s t '' G) ∧
     ((initialLaw g β ρ N).restrict G).map (liveFlow g s t) =
       ((initialLaw g β ρ N).restrict (liveFlow g s t '' G)).withDensity
-        (fun Y => ENNReal.ofReal (likelihoodFactor g s β ρ (inverseLive g s N t Y) t)) := by
-  sorry
+        (fun Y => ENNReal.ofReal (likelihoodFactor g s β ρ (inverseLive g s N t Y) t)) :=
+  FlowProofs.sublaw_density_proof g hg s β Cρ hβ hCρ ρ heq N hN t ht G hG hs
 
 /-- S4/T5: all threshold events measurable. The supremum and minimum on a
 surviving path reduce to a countable dense time mesh using the periodic

@@ -1,4 +1,4 @@
-**2026-12-24: Part D is COMPLETE.** Full build from an empty cache (10669 jobs, no `sorry`), `scripts/audit.sh` passed: the 37 constants of `Challenge.lean`
+**2026-12-24: Part D is COMPLETE.** The library was built from scratch in a separate clone (Mathlib and Part A from their caches; no `sorry`), `scripts/audit.sh` passed: the 37 constants of `Challenge.lean`
 agree with the library, `repulsive_claims` has the axioms `propext`, `Classical.choice`, `Quot.sound`. Comparison with the paper: `AUDIT-FINAL.md`. The table
 below is the history of the work.
 

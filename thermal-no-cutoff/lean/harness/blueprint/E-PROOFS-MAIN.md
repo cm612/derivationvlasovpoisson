@@ -112,3 +112,55 @@ Notes for the writers.
 * `workDensity_measurable` (needed by `exit_markov`) is an extra plan lemma, 40 lines, `[R]` (Borel measurability of `gradient (green g)` off the singular set).
 * `ball_integral` (shared by `marked_bound`, `l2_bound`, `work_estimate`, `crossing_estimate`, `twoPairs_exit`, `Ldot_jump`, `initial_failure`) must be written FIRST.  Trap: Part A `CoulombCutoff.integral_rpow_norm_ball` (Infra/Potential/LocalIntegrability.lean) is stated on `CoulombCutoff.Pos`; copy it.
 * Imports used by the plan file: `ThermalChaos.Stop.Loss`, `ThermalChaos.Infra.Flow`, `ThermalChaos.Partition.Split`.
+
+## 1.2b Stop block: writer packages (order)
+
+(`lowEnergy_work` is now frozen in the uniform form `∃ N₀, ∀ ρ`, so `lowEnergy_work_unif` below IS the statement.)  Sizes are new lines.  Rule: a proof file for statement file X imports `Defs`, all `Infra`/`Setting` and the statement files BEFORE X in the import chain; the plan file imports `Stop.Loss` only to compile assemblies, a proof file must not.
+
+| package | content | lines | needs |
+| --- | --- | --- | --- |
+| **ST-0 (prelude, first)** | `ball_integral`, `sfun_pow_le`, `jval_eq_sfun_sub_one`, `marked_pair` (p up to 3/2, see Chaos), `initialLaw_split`, `workDensity_measurable`, `rf_gradient_green`, `R_lipschitz_positions`, `path_length`; copy `exit_markov`, `chernoff_abs`, `tw_*`, `N2q3`, `N4q5` (already proved in `StopProofs.lean`) | ~350 | Setting, Infra (`green_bounds`, `geometry_facts`), Part A `integral_rpow_norm_ball` |
+| **ST-1 (rows)** | `row_estimate`: `row1_marks_bound`, `row1_restriction_void`, `row1_small_a`, `row2_power_moment`, `row2_small_a`, `row3_all_a` | ~340 | Partition (`hKernel_data`, `fm_tail_law`), `one_sided_exponential` |
+| **ST-2 (stopping time)** | `stopTime_facts` (6 items) + `initial_failure` (`if_cover`, `if_close_pair`) | ~340 | Partition `split_decomposition`, Infra Flow; `initial_failure` needs ST-1 and `ball_integral` |
+| **ST-3 (smooth energy I)** | `L_derivative` (`smoothRowPotential_gradient`, `lvalLift_liveFlow`, `Ldot_formula`), `L_gradient_moments` (`lg_row`, `lg_jensen`, `gauss_mgf_vel`, `lg_marked`), `L_exit_variation` (`lev_real`) | ~375 | `green_split`, Part A `bernstein_signed_vector`; independent of ST-1 |
+| **ST-4 (transfer, velocity)** | `transfer_estimate` (`tf_pointwise`, assembly), `maxwell_integral`, `l2_bound`, `marked_bound` | ~325 | ST-0, ST-1, ST-2 (`stopTime_facts`) |
+| **ST-5 (velocity integration, forces)** | `velocity_integration` (`vi_velocity_integral`, assembly), `relForce_bound`, `relEnergy_deriv` | ~340 | ST-0, ST-4 (`transfer_estimate`, `maxwell_integral`) |
+| **ST-6 (work, flux)** | `work_estimate` (`work_pointwise`, assembly), `lowEnergy_work`, `lowEnergy_exit`, `crossing_estimate` (`crossing_det`, `annulus_pointwise`), `closeReach_exit` | ~370 | ST-5, `marked_bound` |
+| **ST-7 (two pairs, R)** | `twoPairs_exit` (`twoPairs_det`, `twoPairs_pointwise`), `R_lipschitz_flow`, `R_exit` (`R_exit_det`, `R_exit_pointwise`) | ~375 | ST-5, ST-4 (`l2_bound`), ST-1 |
+| **ST-8 (smooth energy II, loss)** | `Ldot_tail_noJump` (`ltn_cauchy_schwarz`), `Ldot_jump` (`ldot_jump_core`), `L_exit`, `loss_explicit` (proved assembly) | ~340 | ST-3, ST-4, ST-5, ST-6, ST-7, ST-2 |
+
+Tiers for max 4 writers: tier 1 = ST-0, ST-1, ST-2 (without `initial_failure`), ST-3; tier 2 = ST-4, then ST-5; tier 3 = ST-6, ST-7, `initial_failure`; tier 4 = ST-8.  (ST-4 and ST-5 are sequential, ST-6 and ST-7 are parallel.)
+
+Quantifier-order audit of the Stop block (thresholds and constants uniform in `ρ` where a later statement needs it): all statements put `N₀` before `∀ ρ` except the one defect already fixed (`lowEnergy_work`).  `velocity_integration` has `N₀` after `a` and before `ρ` (OK, `a` is fixed in all later uses); `R_lipschitz_flow` has `N₀` after `a` (needed, constant `C` before `a`); `L_exit` has `C, N₀` after `A` (OK: `A` fixed once in `loss_explicit`); `transfer_estimate` has no `N₀`.
+
+## 0.3 Truth check of the Chaos block (9 statements: 9 TRUE, 2 route gaps, no defect)
+
+* `attractionConclusion_iff`, `attraction_conclusion_of_common_set`: proved in the library.
+* `common_event_mass`: TRUE.  `κ₀` is chosen after the loss constants `(c, C)` (`κ₀ ≤ 1/(12(C+1))`), `N₀` after `κ` (needed: `1 ≤ M_* = ⌊κ log N⌋` only for `log N ≥ 1/κ`), uniform in `ρ`.  `E[m 1_𝒢] ≤ 1 + Σ_{j ≤ M_*} P(𝒢_jᶜ)` is bounded because each term is `≤ C e^{-cj} + C e^{Cj}/N` and `M_* e^{C M_*}/N ≤ N^{-11/12} log N`.
+* `jump_mean`: TRUE.  `S^{1/2} J ≤ Σ 1_{r<q}(q/r)^{3/2}` needs `p = 3/2`, which the frozen `marked_bound` does not offer (`p ∈ {1/2, 1}`): the plan widens `marked_pair` to `p ≤ 3/2`.
+* `likelihood_bound`: TRUE for both signs (`-βJ ≤ 0` kept as `σβJ`).  Distinctness at `t = 0` is `InitGood` (`τ > 0`), at time `t` it is aliveness.
+* `common_set_entropy`: TRUE for attraction only (the Gibbs variational step uses `+β D`, and `R ≤ 100` on the support).  The entropy is finite for fixed `N` because on `𝒢` all distances are `≥ q²`, so `D, J, dP_t/dQ` are bounded; this finiteness is what allows absorbing half of `H`.
+* `marginal_tv_common_set`: TRUE (mixture bound `≤ P(𝒢ᶜ)`, then `block_marginal_tv` with `C₁ = C`).
+* `long_time_entropy`, `long_time_mass`: TRUE; `A > 0` is essential (`Tlong` has `A⁻¹`), `N ≥ 3` makes `log log N > 0` (`Tlong_pos`).
+* **Route gap 1 (`long_time_tv`)**: the frozen route says "`marginal_tv_common_set` with `C₁ = C√log N`", but that statement requires `P(𝒢ᶜ) ≤ C N^{-α}`.  In the long-time case the discarded mass is only `o(1)` (`~ e^{-cκ√log N}`, not polynomial).  Fix: the generalised `marginal_tv_general` (error `P(𝒢ᶜ)` arbitrary), from which `marginal_tv_common_set` is a 6-line corollary (proved in the plan).
+* **Route gap 2 (`long_time_entropy`)**: the frozen `likelihood_bound` and `jump_mean` fix `T` before the constant, so they cannot be used with `T = T_N → ∞`.  Needed: `lt_likelihood_bound` (explicit `C(1+e^{AT})`) and `lt_jump_mean` (explicit `e^{β(M + 2Me^{AT})}/N`); the frozen statements are their corollaries.
+
+Quantifier order audit: `κ₀` before `κ`, constants `C, α, N₀` after `κ` and before `ρ`; `long_time_*`: `η, N₁` after `ε`, before `ρ`; all uniform in `ρ` where used.
+
+## 1.3 Chaos block: routes, splits, sizes
+
+File `lean/ChaosProofs.lean` (compiles, 0 errors).  PROVED there: `marginal_tv_common_set_of_plan`, `long_time_tv_of_plan`, `exp_Tlong`, `Tlong_pos`.
+
+| frozen | plan lemmas | new lines | risk |
+| --- | --- | --- | --- |
+| `marginal_tv_common_set` | `tv_map_conditioned_le` 40, `marginal_tv_general` 35, corollary proved | 75 | `tvDist` as sup over sets [R] |
+| `attraction_conclusion_of_common_set` | proved in library | 0 | no |
+| `common_event_mass` | `ce_structure` 25, `ce_layer_cake` 30, `ce_arith` 60, assembly (`stopTime_facts`, `LossEstimate`) 60 | 175 | no |
+| `jump_mean` | corollary of `lt_jump_mean` 50 (+ `marked_pair` `p = 3/2` from Stop) | 65 | no |
+| `likelihood_bound` | corollary of `lt_likelihood_bound` 40 | 50 | no |
+| `common_set_entropy` | `kl_on_common_set` 150 (`kl_density`, `kl_variational`, `kl_absorb`), assembly 80 | 230 | `kl_density` [R] (killed-space density), absorption needs finiteness |
+| `long_time_entropy` | assembly from `kl_on_common_set`, `lt_likelihood_bound`, `lt_jump_mean`, `ce_*`, `lt_loss_tendsto` | 80 | no |
+| `long_time_mass` | `lt_loss_tendsto` 30, assembly 20 | 50 | no |
+| `long_time_tv` | proved | 0 | no |
+
+Writer packages: **CH-1** (`tv_map_conditioned_le`, `marginal_tv_general`, `ce_structure`, `ce_layer_cake`, `ce_arith`, `lt_loss_tendsto`; ~280, independent of Stop, needs only Partition `laws_symmetric`/`block_marginal_tv`); **CH-2** (`kl_on_common_set` + `common_set_entropy` assembly; ~380; needs Partition `gibbs_variational`, `sublaw_density`, `flow_likelihood`, CH-1); **CH-3** (`lt_likelihood_bound`, `lt_jump_mean`, `likelihood_bound`, `jump_mean`, `common_event_mass`, `long_time_entropy`, `long_time_mass`; ~360; needs ST-2, ST-5 (`velocity_integration`), ST-0 `marked_pair`, CH-1, CH-2).

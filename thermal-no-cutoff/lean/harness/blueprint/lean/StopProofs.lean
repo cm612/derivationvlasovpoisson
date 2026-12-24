@@ -423,10 +423,10 @@ theorem sfun_pow_le (g : Geometry) {N : ℕ} (X : Fin N → Position g) (hX : Po
 
 /-- A pair with a free endpoint (`k ≤ i` or `k ≤ j`): with both endpoints prescribed in addition to the `k`
 marks, `RowEstimate (1)` with `k+2` marks bounds `∫ P` by `C_k`, then the free endpoint integrates the pair
-singularity by `ball_integral` (`p ∈ {0, 1/2, 1}` after `(q/r)^p = q^p r^{-p}`).  Result `≤ C_k q³` for
+singularity by `ball_integral` (`p ∈ [0, 3/2]` after `(q/r)^p = q^p r^{-p}`).  Result `≤ C_k q³` for
 `p ≤ 1`.  Marks need not be distinct here (junk `q/0 = 0` is harmless since `h` is bounded).  60 lines. -/
 theorem marked_pair (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : ℝ) (hβ : 0 < β)
-    (hCρ : 0 < Cρ) (hrow : RowEstimate g β Cρ a) (p : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (k : ℕ) :
+    (hCρ : 0 < Cρ) (hrow : RowEstimate g β Cρ a) (p : ℝ) (hp : 0 ≤ p ∧ p ≤ 3/2) (k : ℕ) :
     ∃ Ck : ℝ, 0 < Ck ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → k ≤ N → ∀ x : Fin N → Position g, ∀ i j : Fin N, i < j →
         (k ≤ (i : ℕ) ∨ k ≤ (j : ℕ)) →

@@ -103,3 +103,18 @@ Your proofs are inserted in `Infra/Flow.lean`; the flow blocks FA–FD are compl
   `referenceFlow_facts` (`EquilibriumProofs.lean`, section ED; inputs of EC as hypotheses).
 - **W1**: GE `green_split`: haikuC61 (partition estimate) and haikuC63 (positivity, `smooth_B_lower`) wait for it. For GE1, note
   `gc_row_power_general` (all exponents `0 ≤ s < 3`) in `Infra/Torus/Bounds.lean`.
+
+## 2026-12-24, 10:20 UTC, P (`2e325bf`), W1 (`184b081`) merged; the main part starts
+
+`sublaw_density` is closed: 30 of 109. The definitions of `Partition`, `Stop`, `Chaos`, `Paths` are now in `Defs.lean` of each directory (verbatim), and
+the frozen `lowEnergy_work` is corrected (`∃ N₀, ∀ ρ`), see `DECISIONS.md`. Plans: `harness/blueprint/lean/{Partition,Stop,Chaos}Proofs.lean`, routes and
+packages in `harness/blueprint/E-PROOFS-MAIN.md`.
+Rule: a proof file may import `Defs`, everything in `Infra` and `Setting`, and the statement files BEFORE its own one in the import chain, never its own one
+or a later one. A statement which is still open elsewhere is used through the frozen file; say in the report which ones you use.
+
+- **P**: (1) ED4 with the EC inputs as hypotheses (`equilibrium_regular` is with haikuC62), so that `referenceFlow_facts` and `path_events_measurable` close
+  as soon as EC6 does. (2) Package **ST-0** (`Stop/Prelude/*.lean`), first of all `marked_pair` with exponents `p ≤ 3/2`, `ball_integral`, `initialLaw_split`,
+  `exit_markov`; push early, everybody needs it. (3) Package **ST-2** without `initial_failure` (`Stop/Time/*.lean`): `stopTime_facts`.
+- **W1**: (1) GE4 and `green_split_proof`: `partition_estimate` is proved up to it and `smooth_B_lower`. (2) Package **ST-3** (`Stop/Smooth/*.lean`): `L_derivative`,
+  `L_gradient_moments`, `L_exit_variation`.
+- **W2**, if you are back: package **CH-1** (`Chaos/Prelude/*.lean`), independent of the stopping block. Write one line in REPORTS first.
