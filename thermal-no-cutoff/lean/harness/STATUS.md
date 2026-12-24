@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 38 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 39 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -20,6 +20,6 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md`, `blueprint/lean/{Partition,Stop,Chaos,Paths,Final}Proofs.lean` | proof plan complete (auditor); all statements judged true |
 | Equilibrium ED | `Setting/Equilibrium/Reference.lean` | ED1–ED3 PROVED up to EC (dot P); ED4 in progress |
-| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean` PROVED; RK in progress (haikuC64) |
+| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; RK in progress (haikuC64) |
 | Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | `Marks/{Tail,Fixed}.lean` PROVED; `fixed_marks_partition` closed CONDITIONALLY (it uses the open `smooth_B_lower`; not counted as proved); `Kernel/Potential.lean` PROVED, `jKernel_potential` closed; rest in progress (haikuC65) |
 | Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0, ST-2: dot P (`ball_integral`, five facts on `stopTime` PROVED); ST-3: dot W1 after GE; ST-1, CH-1: next free writer of the chief, or W2 |

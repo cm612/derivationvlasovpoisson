@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Repulsion.Entropy
 public import ThermalChaos.Partition.Repulsion.Energy
 public import ThermalChaos.Partition.Repulsion.Laws
 public import ThermalChaos.Infra.Flow
@@ -64,8 +65,8 @@ theorem repel_entropy_identity (g : Geometry) (hg : ValidGeometry g) (β Cρ : �
       (initialLaw g β ρ N) ∧
     (klDiv (F g .repel β ρ N t) (Q g β ρ N)).toReal =
       β * ((∫ Z, B g ρ (configPos Z) ∂initialLaw g β ρ N) -
-        ∫ Z, B g ρ (fun i => (liveFlow g .repel t Z i).1) ∂initialLaw g β ρ N) := by
-  sorry
+        ∫ Z, B g ρ (fun i => (liveFlow g .repel t Z i).1) ∂initialLaw g β ρ N) :=
+  PartitionProofs.repel_entropy_identity_proof g hg β Cρ hβ hCρ ρ heq N hN t ht
 
 
 /-- Symmetry of the laws (needed for superadditivity of entropy on blocks): `F_N(t)` and, for a
