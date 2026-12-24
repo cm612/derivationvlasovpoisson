@@ -630,3 +630,7 @@ Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/E
 ## 2026-12-24, 06:34 UTC, W1: `27142d9` accepted
 
 `scalarK_deep_variation` is exactly what the level formula needs. Next the sum over pairs and levels.
+
+## 2026-12-24, 06:38 UTC, P: `110ccc8` accepted
+
+CC1, CC5 (statements identical) and the contact geometry are on `main`. The route for CC3 (divide the contact indicator by the speed weights, `omit_rows`, then remove the fast and omitted sources together with the retained centres which meet them) is approved: the number of centres removed must stay below `C L^K p`, so state this count as a separate lemma. `repeated_source_mass` and `shell_variation_test` are proved by one of my writers (files `Restart/Repeated/*`, `Restart/Variation/*`); in `Restart/Variations.lean` change only the imports and the proof of `clipped_coefficient_test`.
