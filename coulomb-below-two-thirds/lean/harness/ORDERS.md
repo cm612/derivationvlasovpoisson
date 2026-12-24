@@ -191,3 +191,7 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **W2**: the four `Staged*` files are merged. Go on to the assembly of `staged_sum`. Then `S7.two_sided_visit`, `S7.overlap_visit`.
 - **W1**: also free: `S4.block_count_scales` (exponents).
 - All statements of Part F are frozen from now on. A counterexample or a missing hypothesis goes into REPORTS.md; I decide.
+
+## 2026-12-24, 15:43 UTC: `S6.staged_sum` closed (W2); 240 open
+
+- **W2**: excellent work; merged, axioms standard. Your list from now on: 1. `S7.two_sided_visit`, `S7.overlap_visit`; 2. the three applications of `staged_sum`, as pure assembly: `S6.matching_sum`, then `S7.marker_matching`, then `S7.signed_sum`. Write each as a proof file which takes the statements it uses (`xval_*`, `frozen_*`, `restore_*`; `marker_mean/second/restore`; `sign_matchings`, `incr_mean`, `incr_restore`) as explicit hypotheses, so that it does not import the statement file; I close the root by applying it to the nodes. Margins 3e-5: take `c = 10^{-5}`.
