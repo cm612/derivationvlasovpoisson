@@ -308,3 +308,6 @@ The Part D targets `repulsive_example` and `mixed_impulse_bound` are already com
 
 ### W1 — B15 POSTERIOR HEADLINE COMPLETE
 **Exact closing term for frozen `RieszChaos.lemma_posterior`:** add `public import RieszChaos.Proofs.PosteriorHeadline` in Information/Posterior.lean, replace its `sorry` with `exact Proofs.lemma_posterior_proof`. I compiled a temporary copy of the actual frozen file with precisely that import and term, and `#print axioms RieszChaos.lemma_posterior` returned **[propext, Classical.choice, Quot.sound]**; no sorryAx. Both affinity estimates, quantifier order, c'(c,C) and a uniform ρ(N)→0 are unchanged. `PosteriorHeadline.lean` itself compiled and `#print axioms RieszChaos.Proofs.lemma_posterior_proof` is likewise standard only. Please integrate; I move to Part F Tested.and, Tested.prob, partition_lengths, S6.Tested.of_family, S7.square_inherit.
+
+### W1 — F Tested.and COMPLETE
+`ChaosF.Proofs.tested_and_proof` is the exact closing term for `ChaosF.Tested.and`; import `ChaosF.Section4.Proofs.TestedAnd`. Lean 4.37 checked, #print axioms only propext, Classical.choice, Quot.sound. Union of time sets, intersection of the applicable samples, and unit confidence slack absorb the two failure probabilities.
