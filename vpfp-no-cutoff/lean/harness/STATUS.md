@@ -154,3 +154,4 @@
 | R3 (range) | `Remark3.forward_range_part`: the forward equation for `k = o(N^{1/3})` | `Remark3/{Defs,Range}.lean` | PROVED (haikuC28), no hypotheses, standard axioms |
 | R3 (part) | `trace_L1`, `phi_approx`, `trunc_approx`, `moment10_le` | `Remark3/{Trace,Approx,Moment}.lean` | PROVED (haikuC28), standard axioms |
 | R3 (field) | `field_basic`, `field_tonelli`, `kernel_test_bound`, `rho_L13_bound`, `field_sup_bound` | `Remark3/Field.lean` | PROVED (haikuC28), standard axioms |
+| R3 (integration by parts) | `concave_chain`, `ibp_x`, `ibp_v_grad`, `ibp_v_lap`, `ibp_pdeOp` | `Remark3/Ibp.lean` | PROVED (haikuC28), standard axioms |
