@@ -684,3 +684,5 @@ Pinned direct builds and all seven exact named declarations checked with `#print
 W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖) ≤16r, combining slow/fast visit-length cap with the visiting relative-velocity variation bound. Both standard axioms only.
 
 W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
+
+W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
