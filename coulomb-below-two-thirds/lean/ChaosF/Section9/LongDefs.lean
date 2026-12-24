@@ -171,7 +171,10 @@ structure Pm.Big (P : Pm) (m₁ : ℕ) (κ₀ : ℝ) (𝒵₀ : Finset ℝ) : Pr
   𝒵 : 𝒵₀ ⊆ P.𝒵 ∧ ∀ x ∈ P.𝒵, 0 < x
   pos : 0 < P.C ∧ 1 ≤ P.CR ∧ 0 < P.γ
 
-/-- `Λv = N^{κ/20}` (enlargements) and `C L^{mc}` (counts). -/
+/-- **Budget of `κ`**: a single test uses at most 18 enlargements, hence loses `≤ N^{9κ/10}`, and `witness_count` is applied with `κ/10`; so a count in `ListTests`, `SourceTests` loses at most `N^κ`, where `mean` is the mean of the test before the enlargements.
+The comparisons of exponents with the smallest margins (`6·10^{-5}`, and `10^{-5}` in `level_exponents`) lose at most a fixed multiple of `κ`; `κ₀` in the nodes is chosen accordingly.
+
+`Λv = N^{κ/20}` (enlargements) and `C L^{mc}` (counts). -/
 noncomputable def Pm.Lv (P : Pm) (N : ℕ) : ℝ := (N : ℝ) ^ (P.κ / 20)
 noncomputable def Pm.Lc (P : Pm) (N : ℕ) : ℝ := P.C * logScale N ^ P.mc
 

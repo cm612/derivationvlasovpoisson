@@ -155,3 +155,11 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **W1**: `lemma_posterior` (Part B) first. Then `Tested.and`, `Tested.prob`, `partition_lengths`, and `S6.Tested.of_family`.
 - **W2**: as before, `S6.staged_sum` first.
 - Taken here: `S9.level_exponents`, `S9.long_params`, `S9.weighted_sampling`.
+
+## 15:03 UTC: outer steps stated; Section 9 audited
+
+- New: `Section7/OuterDefs.lean`, `Section7/OuterNodes.lean` (L6060-6480: contacts, affine covering, small pairs and lists on outer steps; 13 nodes, audit pending).
+- Section 9: audit passed (no false statement). Added after it: `force_tests`, `ready_tested` (order of constants), the budget of `κ`.
+- Closed: `visit_probability`, `rate_eq_scoreSum`. Library: 177 open.
+- Free and self-contained, for the dots after their lists: `S7.affine_cover` (purely deterministic: convex functions and induction on the number of particles; **W2** may take it instead of `S6.staged_sum`: write in REPORTS.md which one), `S7.square_inherit` (**W1**, after `Tested.of_family`), `S7.far_centred_row` (**P**, after `S4.far_row`, same proof with centring).
+
