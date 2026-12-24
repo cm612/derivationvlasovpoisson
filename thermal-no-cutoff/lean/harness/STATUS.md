@@ -4,8 +4,8 @@ Source: `Coulomb-attractive.tex` (frozen). Statements: 109 open library statemen
 
 | Block | Files | State |
 |---|---|---|
-| Tier 0, 1: prelude of the torus | `Infra/Torus/Prelude.lean` | haikuC55 |
-| Tier 0, 2: torus Green function, copy of Part C | `Infra/Torus/{Cutoff,FourierModes,Periodize,FourierCoefficients,FourierInverse,Coulomb}.lean` | haikuC55 |
+| Tier 0, 1: prelude of the torus | `Infra/Torus/Prelude.lean` | PROVED (haikuC55), standard axioms |
+| Tier 0, 2: torus Green function, copy of Part C | `Infra/Torus/{Cutoff,FourierModes,Periodize,FourierCoefficients,FourierInverse,Coulomb}.lean` | haikuC55: `Cutoff`, `FourierModes` done, standard axioms; the rest in progress |
 | Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean` | offered to dot W2 |
 | Tier 0, 4 and GA: `geometry_facts` | `Setting/GeometryProofs.lean` | offered to dot W2 |
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |

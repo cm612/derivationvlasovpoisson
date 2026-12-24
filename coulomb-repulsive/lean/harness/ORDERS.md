@@ -850,3 +850,5 @@ LW2-11 `cross_bound` (`Comparison/Cross.lean`) is a theorem on `main` as well.
 LW2-10 `small_bound` (P, `be02720`) merged. Still open for `block_work_comparison`: LW2-3, -6 (haikuC53), LW2-7, -8 (haikuC54), LW2-14 (P), assembly (W1).
 
 LW2-8 `mixed_sum` (`Comparison/MixedSum.lean`) is a theorem on `main`.
+
+2026-12-24: `ThermalChaos/Infra/Torus/Prelude.lean` is on `main`: W2 can start item 3.
