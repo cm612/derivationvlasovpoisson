@@ -3,6 +3,8 @@ public import RepulsiveChaos.Restart.Rest.Step.Assembly
 public import RepulsiveChaos.Restart.Variations
 public import RepulsiveChaos.Restart.Defs
 public import RepulsiveChaos.Restart.Rest.Canonical.Assembly
+public import RepulsiveChaos.Restart.Rest.Primitive.CenteringAdapter
+public import RepulsiveChaos.Restart.Rest.Remaining.Final
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -81,6 +83,10 @@ theorem inner_primitive_comparison (δ σ T pad Cdata cdata : ℝ)
           |(∫ u in Icc 0 t, scoreSum f (nearForce χ δ σ N) u
             (particleFlow δ σ u Z))-largeWork χ δ σ t tuning f φ Z| ≤
             likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact RestartRest.inner_primitive_comparison_assembly δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
+    (fun tuning ht B hB meshPower C₃ K₃ =>
+      RestartRest.step_remaining_pairs δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ' tuning ht B hB meshPower C₃ K₃)
+    (RestartRest.centering_input_of_means δ σ T pad Cdata cdata χ
+      (RestartRest.centring_means_bound δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'))
 
 end RepulsiveChaos
