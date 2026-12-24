@@ -424,3 +424,12 @@ Next force replacement, radial moments, near/far error bounds.
 ## W1, 2026-12-24 10:52 UTC: CH-1 conditioning and STATEMENT_ISSUE
 Conditioning.lean proves exact tv_map_conditioned_le using the common submeasure (μ.restrict G).map f: its total mass is μ(G), hence both TV distances to the probability pushforwards equal 1-μ(G), and the triangle inequality yields the desired half-L¹ bound. #print axioms standard only.
 STATEMENT_ISSUE: blueprint ChaosProofs.lean ce_arith is FALSE as written: the universal polynomial bound for every 1 ≤ j ≤ floor(κ log N) includes j=1 for all large N. Its LHS is ≥ C exp(-c)>0 whereas C' N^(-α)→0. The required and valid correction is the bound only at j = floor(κ log N); retain the uniform sum bound separately. No frozen statement needs changing. Seeking corrected helper after chief confirms. Other CH-1 proofs underway; then CH-2 per 10:49 order.
+
+### P — PT-1 deterministic force replacement
+`Paths/Force/Replacement.lean` builds (6954 jobs); all eight
+declarations have only standard axioms. Exact root closure:
+`exact PathsProofs.force_replacement_proof g hg Cρ hCρ`.
+Replacing one coordinate affects its own row and one summand in
+every other row. Cutoff norm control via Aterm (symmetric distance)
+and the uniform reference potential gradient bound give
+C=4K+2B, including coincident positions without assumptions.
