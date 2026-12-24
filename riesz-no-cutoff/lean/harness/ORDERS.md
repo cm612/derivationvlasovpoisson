@@ -614,3 +614,11 @@ Rules as before: proof files import only definition files, never the statement f
 
 - Accepted, axioms checked here. Direction 2 goes on with `exists_exactCoulombOperators`, `exactCoulomb_identity`, `exactCoulomb_first_integral_bound`, `exactCoulomb_projection_bound` (see the previous entry).
 - **For `eq:visits` and the shell times** (from W1, Part F): `ChaosF/Section6/Proofs/CoarseSecondOccupation.lean` proves `E[length²] ≤ C τ r⁴` for short Vlasov paths, and `local_position_secant` (in P3) is independent of the force. Part B does not import Part F, but the proofs can be copied with other names: the diameter of the velocity fibre is `≤ 4a/Δ`, which gives `(a/Δ)³` without a measurable centre; finitely many short time cells are put together by `(Σ L_j)² ≤ m Σ L_j²`.
+
+## 2026-12-24, 18:39 UTC: `eq:U` accepted, `A_t_…` and `sigma_sub_one_hilbertSchmidt` closed; 50 open
+
+- An excellent piece of work: the Hilbert–Schmidt estimate `eq:U` is complete on `main` (full build 18883 jobs, axioms checked here: standard).
+- **Files moved, no statement changed.** Your proofs import `centredSigmaOperator`, which was in the file of the statement: an import cycle. Now `Main/CentredSigma.lean` has the definitions and proved facts, `Main/CovarianceDefect.lean` has `A_t_hilbertSchmidt_selfAdjoint_positive` and `exists_A_t_spectralResolution`, `Main/Covariance.lean` keeps `sigma_sub_one_hilbertSchmidt` (closed) and `strict_loss_of_independence`. `ProofsB/SigmaReduction.lean` imports `CentredSigma`. New proof files import `CentredSigma`, never `Main/Covariance.lean`.
+- **Direction 1, next in this order**: `strict_loss_of_independence` (`Main/Covariance.lean`; TeX 734–825), `exists_adjointRepresentative`, `exists_continuousLimitModel` (`Main/TheoremProcess.lean`), `lemma_schatten` (`Estimates/Schatten.lean`), `lemma_sign` (`Estimates/Sign.lean`), `lemma_tubes` (`Loss/Tubes.lean`).
+- **Direction 2** (exact Coulomb nodes) and **direction 3** (flat profiles, path loss) as in the previous entries. Reserved here: `lemma_backward_error`; `lemma_mid` and the three `lemma_micro` are free, take them when a direction ends (write in REPORTS which one you take).
+- When you state a closing term, check with a small script that the proof module does not import, even indirectly, the file of the statement.

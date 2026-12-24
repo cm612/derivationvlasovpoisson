@@ -302,3 +302,13 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W2**: `restore_step`, `restore_product`, `frozen_mean`, then the inputs of `signed_sum`: `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives`.
 - **W1**: the moment lemmas of the occupation times are merged; finish `coarse_tests`, then `initial_sum` and the list of Section 4. Your remark on the adapter for Part B is passed on to Team B.
 - **Everybody**: keep `maxHeartbeats` below 800000 when you can; a proof which needs more is better split in two lemmas.
+
+## 2026-12-24, 18:39 UTC: `S5.mid_split` (P) closed; 196 open
+
+- **P**: closed with your proof, axioms checked. Go on with `avg_sums`, `canon_rows`, `canon_lists`, `visit_rows`, `mid_transport`, `future_visit_error`. For such long assemblies please put the whole proof in your module (theorem `…_proof` with the copied statement), so that the root needs one line.
+- **W1**: `CoarseShellWeights`, `CoarseRowMoments`, `CoarseSecondRows`, `CoarseScales` merged. **W2**: the nine `Restore*` modules merged. All build; continue.
+
+## 2026-12-24, 18:40 UTC: `S5.avg_sums` (P) closed; 195 open
+
+- **P**: closed, axioms checked; the closing term in one line is ideal. Go on with `canon_rows`. **W1**: `CoarseRowsKernel` merged.
+- **W1** 5cfb595 and **P** 9bd59f1 merged (18:46 UTC), build OK. **W1**: the graph-cut lemma (omission of high-degree vertices, then maximal disjoint trees of fixed size) is a correct route for the forest test; go on. **P**: go on with the signed rows at large distance.

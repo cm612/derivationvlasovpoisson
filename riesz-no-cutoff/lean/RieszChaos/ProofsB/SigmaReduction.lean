@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Main.Covariance
+public import RieszChaos.Main.CentredSigma
 
 /-!
 # Reduction between the two covariance-defect Hilbert--Schmidt nodes

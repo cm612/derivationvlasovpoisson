@@ -1,8 +1,10 @@
 module
 
+public import ChaosF.Section5.Proofs.AvgSums
 public import ChaosF.Section5.Proofs.VisitWeightMain
 public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
+public import ChaosF.Section5.Proofs.MidSplitParameters
 public import ChaosF.Section5.MidDefs
 
 /-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
@@ -31,12 +33,48 @@ theorem visit_time (T pad Cf cf A : ℝ) (hA : 1 ≤ A) :
       ∫ u in (0 : ℝ)..scTau N, (if ‖(E.φ (t + u) t z).1 - (E.φ (t + u) t z').1‖ ≤ A * r then min 1 (r + ‖(E.φ (t + u) t z).2 - (E.φ (t + u) t z').2‖) else 0) ≤ C * r :=
   ChaosF.Proofs.visit_time_proof T pad Cf cf A hA
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Decomposition into pieces** (L4318-4330): `O(L²)` pieces, up to the ball at `N^{-5}`. -/
 theorem mid_split (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ (Bs' : ℕ → ℝ) (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
       ∃ (n : ℕ) (Qs : Fin n → Piece), (n : ℝ) ≤ C * logScale N ^ 2 ∧ (∀ l, (Qs l).Ok N Bs') ∧ ∀ t ∈ Icc 0 T, ∀ z z' : Phase,
         |primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t z z' - ∑ l, (Qs l).P E N t z z'| ≤ (N : ℝ) ^ (-3 : ℝ) := by
-  sorry
+  obtain ⟨Bs',N₀,h⟩ := ChaosF.Proofs.mid_split_parameters χ hχ Bs T pad Cf cf
+  refine ⟨Bs',78,N₀,by norm_num,?_⟩
+  intro E hE hT N hN h2 Kt hKt
+  obtain ⟨J,L,hcount,hShell,hLag,hError⟩ := h E hE hT N hN h2 Kt hKt.smooth hKt.radial hKt.bounds
+  let n := J*(L+1)
+  let e : Fin J × Fin (L+1) ≃ Fin n := finProdFinEquiv
+  let Qs : Fin n → Piece := fun l=>
+    { K := shellK χ Kt (scTau N/(2:ℝ)^(e.symm l).1.val)
+      r := scTau N/(2:ℝ)^(e.symm l).1.val
+      v₀ := ChaosF.Proofs.midLagEnd (scH N) (scTau N) (e.symm l).2.val
+      v := ChaosF.Proofs.midLagEnd (scH N) (scTau N) ((e.symm l).2.val+1) }
+  refine ⟨n,Qs,?_,?_,?_⟩
+  · simpa [n,Nat.cast_mul,Nat.cast_add,Nat.cast_one] using hcount
+  · intro l
+    obtain ⟨ha,hb,hc,hd,he,hf⟩ := hShell (e.symm l).1.val (e.symm l).1.isLt
+    exact ⟨⟨hc,hd,he,hf⟩,ha,hb,hLag (e.symm l).2.val (e.symm l).2.isLt⟩
+  · intro t ht z z'
+    have heq : (∑ l, (Qs l).P E N t z z') =
+      ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z') := by
+      rw [← Equiv.sum_comp e (fun l=> (Qs l).P E N t z z')]
+      simp only [Qs,Equiv.symm_apply_apply,Piece.P]
+      rw [Fintype.sum_prod_type]
+      let f := fun (j i : ℕ)=>charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z')
+      change (∑ j : Fin J,∑ i : Fin (L+1),f j.val i.val) = ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),f j i
+      calc
+        _ = ∑ j : Fin J,∑ i ∈ Finset.range (L+1),f j.val i :=
+          Finset.sum_congr rfl fun j _=>Fin.sum_univ_eq_sum_range (f j.val) (L+1)
+        _ = _ := Fin.sum_univ_eq_sum_range (fun j=>∑ i ∈ Finset.range (L+1),f j i) J
+    rw [heq]
+    exact hError t ht z z'
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **`I:der`** (L4333-4361): derivatives of a piece up to order three, on scaled increments at most `2ℓ`; size, mean and centring. -/
@@ -103,8 +141,8 @@ theorem avg_sums (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∀ t ∈ Icc 0 T,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ Z ∈ G,
         |pairSum Finset.univ (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) ∧
-        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+        |pairSum Finset.univ (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) t) Z| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
 
 /-- **The rows of the averaged kernels** (L4259-4284): absolute rows of the part below `R₁` towards a list `Dᶜ`, signed rows of the part above `R₁` on any list missing `O_L(p_+)` labels. -/
 theorem canon_rows (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
