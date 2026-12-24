@@ -413,7 +413,7 @@ theorem frame_weight_sum :
 theorem excursionAffine_trim :
     ∃ C₃ : ℝ, 0 < C₃ ∧ ∀ {n d : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
     ∀ (P : CoordinateProj d) (H : ℝ), speedScale p H → ∀ (c : FrameTests d), c.Valid →
-    ∀ (i j : Fin n) (e : ℝ × ℝ),
+    ∀ (i j : Fin n) (e : ℝ × ℝ), e.1 / H ∈ Icc 0 p.T → e.2 / H ∈ Icc 0 p.T →
     excursionAffine a P H c i j e ≤ excursionAffine a P H (trimFrames p c) i j e +
       2 * C₃ * (1 + (p.N : ℝ) ^ (p.D + 2)) ^ 2 * Real.exp ((p.N : ℝ) ^ p.D - (p.N : ℝ) ^ (p.D + 2)) := by
   sorry

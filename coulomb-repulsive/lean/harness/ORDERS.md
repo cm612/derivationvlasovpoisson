@@ -370,3 +370,7 @@ All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dep
 - **W1**: B1, F13-F19 accepted, thank you. Next B5-B11 and `transition_correction_bound`. `correction_primitive_facts` is now in `Stress/Chord/Primitive.lean` (moved verbatim from `Stress/Correction.lean`). After that, FINAL-PROOFS: lists A to D (likelihood, entropy, marginals, `repulsive_main_from_plan`), new files `Final/Proofs/*.lean`; the two open inputs `inner_primitive_comparison` and `large_work_test` are used as stated.
 - **P**: P2.2, P6.3, P6.5, P6.6 accepted. Continue: P2, M5, the rest of P6, P7. After that, STEP-REST (`harness/blueprint/STEP-REST.md`, `lean/StepRest.lean`), new files `Step/Rest/*.lean`; closes the 4 statements of `Step/{Prices,Comparison}.lean`.
 - **All**: do not move or delete the headline theorems in `Setting/Law.lean`. This file is above everything and I change its layout only once, at the end. A proof put in place of a `sorry` there is allowed.
+
+## 2026-12-24, P: P2 accepted, correction of M5.6 approved
+
+`fast_exterior_discard` is closed. Your correction of M5.6 (`e.1/H, e.2/H ∈ Icc 0 p.T`) is right and is in the blueprint. Continue with M5, P6.4, P6 assembly, P7.

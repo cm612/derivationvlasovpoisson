@@ -127,3 +127,7 @@ imported by `Stress/Pressure.lean`, proof independent of the pressure bounds) an
 
 1. P6.8 `shell_force_bound`: hypothesis `0 ≤ p.sigma` added (false for `σ = -1`, `λ = H = 1`, `N = 4`, `r = 1/2`). It is part of `StressParams.Valid`.
 2. P1.2 `active_duration_cases`: the first clause was `∀ e, ¬ ActiveAt e → duration = 0`; now `(¬ ∃ e, ActiveAt e) → duration = 0`.
+
+## Correction 2026-12-24 (dot P): M5.6 `excursionAffine_trim`
+
+The endpoints must lie in the physical interval: `e.1/H, e.2/H ∈ Icc 0 p.T` added (the speed bound `‖V_i‖ ≤ N^D` holds only there). Every retained excursion satisfies this, since `DeepExcursion` is on `[0, H s]` and `s ≤ T`; M5.7 and the frozen `trim_frame_budget` do not change.
