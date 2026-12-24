@@ -210,3 +210,18 @@ Collision in the canonical cell implies equality of the two
 position coordinates. Split off one label via the measurable
 finite-product equivalence; Fubini reduces to a position
 singleton times all velocities, of zero measure.
+
+### P — FE3, FE4 and B_correction root closure, 2026-12-24
+`Infra/Flow/{Probability,CorrectionBounds}.lean` build (6926 jobs).
+All eight public declarations have only propext, Classical.choice,
+Quot.sound. Exact root closures are
+`FlowProofs.laws_probability_proof g hg s β Cρ hβ hCρ ρ heq N hN`
+and `FlowProofs.B_correction_proof g hg Cρ hC`.
+The actual phase law is a probability by Fubini and Maxwellian
+normalization. The Gibbs a.e. identity lifts through the product
+law by evaluation, not pointwise replacement of the input density.
+The B bound is 3 U₀/2, using the actual checked FE6 and mu probability.
+FE7 also supplies both clauses of flow_likelihood:
+`fun t Z hs => ⟨FlowProofs.flow_energy_const g hg s t Z hs,
+FlowProofs.fe_likelihood g hg s β Cρ hβ hCρ ρ heq N hN t Z hs⟩`.
+Remaining FE8 and FE10.
