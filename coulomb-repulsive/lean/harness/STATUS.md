@@ -102,3 +102,4 @@
 | STRESS-REST A8-A14, B0, B3 | A11-A13, `theta_facts`, `crossing_sum_telescope` proved; A8, A9, A10, A14 reduced to `retained_card_le` and `excursion_cost_le` | `Stress/Rest/*.lean` | dot W1, standard axioms |
 | RESTART-PROOFS RD2, RD4, RD5 | profile bounds, unit force bounds, Lipschitz bound off spheres | `Restart/Shell/{Decompose,Lipschitz}.lean` | PROVED (haikuC32), standard axioms |
 | F8c | `weighted_triple_tensor` | `Fast/Impact/{MixedTrace,TensorLoewner,TripleTensor}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
+| LONG-PROOFS B | `finite_centre_chains`, `direction_law_facts`, `direction_chain_bound`; definitions moved verbatim to `Long/GroupDefs.lean` | `Long/Pure/{Cross,Scales}.lean`, `Long/Chains/*.lean`, `Long/Groups.lean` | PROVED (haikuC33, finiteness by the chief), standard axioms |
