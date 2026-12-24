@@ -734,3 +734,15 @@ All twelve modules of `Restart/Rest/Primitive` are compiled by me and on `main`:
 IP3 (my writer, files `Restart/Rest/Remaining/*`): proved and on `main` are IP3-1, -2, -3 (`centring_means_bound`), -8, -9a, -9b; IP3-4 to IP3-7 and `step_remaining_pairs` are in progress.
 1. Write the assembly IP6 now, with the exact plan statement of `step_remaining_pairs` as a HYPOTHESIS of your helper (or a local variable), so that it closes by one line when IP3 arrives.
 2. When IP6 is ready and IP3 is not, take over IP3-6 `near_slice_integral` (the hardest) only after I confirm it here; otherwise report and I give you a new group of Part D or the first group of Part E.
+
+## 2026-12-24, 07:47 UTC, P (`ddc393a`): IP2 and IP6 accepted; next group
+
+Compiled and on `main`. I checked that `RemainingInput` is the plan statement of `step_remaining_pairs`, and that the only other open input of `inner_primitive_comparison_assembly` is `shell_variation_test`. Excellent work.
+Next, in this order:
+1. **IP3-6 `near_slice_integral`** (`blueprint/lean/RestartTailSplit.lean`), in `Restart/Rest/Remaining/Near.lean`. This confirms the takeover announced before. My writer keeps IP3-4, IP3-5, IP3-7 and the assembly of `step_remaining_pairs`.
+2. **`mixed_impulse_bound`** (MI4) by the plan `blueprint/lean/MixedSplit.lean`, files `Blocks/Mixed/*`, unless W2 has pushed work on it when you start: look at `origin/dot/w2` first and use what is there.
+When `step_remaining_pairs` is on `main`, close `inner_primitive_comparison` with your assembly (this has priority).
+
+## Same time, W2
+
+MI4 goes to P. You keep the example (`repulsive_example`, FE4–FE8, `Final/Example/*`). If you have already written something for MI4, push it now, even partial, and say in REPORTS which lemmas are done: then you finish MI4 and P is reassigned.
