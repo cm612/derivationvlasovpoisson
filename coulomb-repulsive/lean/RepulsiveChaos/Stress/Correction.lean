@@ -5,6 +5,8 @@ public import RepulsiveChaos.Stress.CorrectionPrimitiveProof
 public import RepulsiveChaos.Stress.Chord.Defs
 public import RepulsiveChaos.Stress.Chord.Budget
 public import RepulsiveChaos.Stress.Chord.Primitive
+public import RepulsiveChaos.Stress.Chord.CorrectionAssemble
+public import RepulsiveChaos.Stress.Chord.CorrectionDeriv
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -40,7 +42,7 @@ theorem pair_correction_bound (sigma B alpha : ℝ)
       C*(p.k + p.lam*(p.k:ℝ)^2 + budgetW p a s + budgetT p a s +
         p.lam*budgetB p a s + chordBudgetU p a P H s c) +
         alpha*(actionFamily p a P H s c).toReal + |transitionIntegral p a P H s c| := by
-  sorry
+  exact StressChord.pair_correction_bound_of StressChord.ci_ac_deriv sigma B alpha hsigma hsigma' hB halpha
 
 /-- D6: signed transition coarea cancellation (shallow and deep excursions).
     D2 supplies measurable finite excursions, V2 pairs crossings. -/

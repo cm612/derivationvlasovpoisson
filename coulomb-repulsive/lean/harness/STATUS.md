@@ -141,3 +141,6 @@
 | STRESS-CHORD F11, F12 | `phi2_ac_deriv`, `corrPhi_ac_deriv` | same file | PROVED FROM F10 (binder `hci` = statement of `ci_ac_deriv`, W1) |
 | `construct_entries` (group EN) | construction of the entry list of a growing block | `Blocks/Entries/{Basic,Prefix,Extend,Construct}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms |
 | RESTART ST0 | `field_contDiff_two`: the reference field is C² in space | `Restart/Infra/Field.lean` | PROVED (haikuC35), standard axioms |
+| **`pair_correction_bound`** (D5) | F4-F21, with F10 `ci_ac_deriv` (W1) | `Stress/Chord/{CorrectionDeriv,CorrectionAssemble}.lean`, `Stress/Correction.lean` | PROVED (haikuC30, dot W1), standard axioms |
+| P7.1-P7.8 | frame paths, velocity oscillation, affine chord slack | `Fast/Passage/{Basic,Gap,Velocity,AffineFrame}.lean` | PROVED (dot P), standard axioms |
+| LONG-PROOFS GT8 | `group_pair_comparison` | `Long/Group/Pair.lean` | PROVED (haikuC36), standard axioms |
