@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace ChaosF.Proofs
 open Finset

@@ -1,6 +1,10 @@
-import ChaosF.Setting.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import ChaosF.Setting.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+
+@[expose] public section
 
 /-! Helpers for `shell_derivative_majorant` (Part F, Level 1, 1.9a). Frozen statement: `ChaosF/Level1/Shells.lean`. -/
 

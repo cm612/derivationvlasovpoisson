@@ -1,5 +1,9 @@
-import ChaosF.Setting.Basic
-import ChaosF.Level1.Defs
+module
+
+public import ChaosF.Setting.Basic
+public import ChaosF.Level1.Defs
+
+@[expose] public section
 
 /-!
 # Proof of `marker_properties` (Part F, Level 1, 1.10a)

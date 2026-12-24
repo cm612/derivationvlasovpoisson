@@ -4,6 +4,7 @@ public import RieszChaos.Proofs.Centring
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.Proofs.Propagator
+public import RieszChaos.Proofs.PulledBackContinuity2
 public import RieszChaos.Proofs.SchurOperator
 public import RieszChaos.Proofs.VlasovFrame
 
@@ -132,8 +133,8 @@ theorem continuousOn_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ)
     (Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)))
     (hrep : RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam) :
-    ContinuousOn Tfam (profileTimeInterval T) := by
-  sorry
+    ContinuousOn Tfam (profileTimeInterval T) :=
+  Proofs.continuousOn_pulledBackOperator_proof hbase hα hframe Tfam hrep
 
 /-- **(Bounded regularised operator, Phase 3).** For
 `χ` a smooth cutoff, `R > 0` and `t ∈ [0,T+1]`, the regularised
@@ -167,7 +168,7 @@ Schur bounds. No spectral resolution or Hilbert–Schmidt assertion is included
 (TeX 88–92, 106–114, 168–180, 380–382, 475–482). -/
 theorem exists_linearisedPropagatorData {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα : IsRieszExponent α) (hbase : BaseProfile α T f) :
-    Nonempty (LinearisedPropagatorData α T f) := by
-  sorry
+    Nonempty (LinearisedPropagatorData α T f) :=
+  Proofs.exists_linearisedPropagatorData_proof hα hbase
 
 end RieszChaos

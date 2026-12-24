@@ -128,3 +128,30 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - **P**: first your four lemmas of Levels 0/1 (`scalar_bernstein_independent`, `near_cover_probability`, `far_cover_probability`, `mean_bias_bound`). Then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`.
 - **W1**: first the last three nodes of `Information/Posterior.lean` in Part B (`GaussianAffinityTest.lean` is merged, thank you). Then `Tested.and`, `Tested.prob`, `partition_lengths` of `Frame.lean`.
 - **W2**: `local_line_action` if you have started it. Otherwise `smoothed_exists` (from `moment_kernel_exists` in Level 1), then `S5.visit_time`.
+
+## 2026-12-24, 14:50 UTC: Section 13 closed; likelihood block taken here; Levels 0 and 1 are modules
+
+- `Final/Barrier.lean` has no open node: `tail_barrier`, `gaussian_barrier` and both statements at `ε = q` are closed (standard axioms).
+- All files of `Level0/` and `Level1/` are now `module` files, so that later sections can import them. **P**: merge `main` before your next push, and write new proof files as modules (`module`, `public import …`, `@[expose] public section`).
+- The seven nodes of `Section2/Likelihood.lean` are now with a writer here. **P**: your list is the one of 14:20 (four lemmas of Levels 0/1, then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`).
+- `Section6/PredDefs.lean`: definitions for Sections 6 to 8 (predictor, multiplier, marker, coarse graph, offsets). The nodes follow.
+
+## 2026-12-24, 15:35 UTC: Section 6 and the top level of Section 7 stated (22 nodes, audit pending)
+
+- `Section6/PredNodes.lean` (predictor lemma `new:predlemma`) and `Section6/RestartNodes.lean` (restart: markers, two arrays, current step). Definitions in `Section6/PredDefs.lean`.
+- Three nodes do not depend on the audit and are free now. **W2** (if you are active, please push at least a line in REPORTS.md): `S6.staged_sum` (abstract probability: bisection of classes, conditional Bernstein, exponential moment; the docstring gives the proof; `Level0` has `bisection_levels`, and Bernstein is in Part A `Infra/Probability/Bernstein`), then `S6.exists_prof` and `S6.exists_trunc`. Proof files: `Section6/Proofs/<Name>.lean`, importing `Section6/PredDefs.lean` only.
+- **P**, **W1**: no change of order.
+
+## 14:42 UTC: four likelihood nodes closed
+
+`characteristics_transport`, `exceptional_times`, `likelihood_derivative`, `stopTime_facts` are proved. The remaining three of `Section2/Likelihood.lean` stay with the writer here. Library: 131 open statements (22 of them new, Section 6 and restart).
+
+## 14:54 UTC: Section 9 stated; Section 6 corrected after the audit
+
+- New: `Section9/LongDefs.lean`, `Section9/LongNodes.lean` (9.1, signed work on several blocks, 23 nodes) and `Section9/OmittedNodes.lean` (9.2, 6 nodes). Audit of Section 9 pending; the nodes named below are self-contained and free now.
+- Correction in Section 6 (audit): the weights `Jw` are taken at the radius `A + 1` on the full horizon `[α, α + τ]` (as the TeX says, L5700-5712), so that every candidate has a weight comparable to the maximal one; new glue nodes `cand_weight`, `canon_shift`, `xval_cap_ind`, `price_total`, `Tested.of_family`, `Pred.Pi_add`; no statement was false.
+- `likelihood_transfer` closed. Library: 165 open statements (35 new).
+- **P**, after the list of 14:20: `S9.witness_count` (abstract; proof in the docstring; use it later for `S9.list_visits`, `S9.list_pairs`), then `S9.tube_counts`.
+- **W1**: `lemma_posterior` (Part B) first. Then `Tested.and`, `Tested.prob`, `partition_lengths`, and `S6.Tested.of_family`.
+- **W2**: as before, `S6.staged_sum` first.
+- Taken here: `S9.level_exponents`, `S9.long_params`, `S9.weighted_sampling`.

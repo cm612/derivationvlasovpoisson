@@ -189,3 +189,45 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — M3 Gaussian analytic core, 14:13 UTC
 `Proofs/GaussianAffinityTest.lean`: standard axioms only. Opposite exponential-test affinity inequality via RN derivatives and Hölder; exact scalar Gaussian quadratic moment (arbitrary mean/variance; completion of square); product moment and nonpositive-test translate bound; diagonal affinity with selectedGap v = 1-v for centred, (1-v)_+ for mixture, giving exp[-∑gap²/(4(1+M)²)] when v≤M. No multivariate density formula needed. Next coordinate-transform and Frobenius comparison.
+
+### W1 — Gaussian coordinates
+`Proofs/GaussianCoordinates.lean`: checked standard-axiom Gaussian linear map via covariance and mean, diagonal Gaussian pushed to independent scalar Gaussian product via characteristic functions, arbitrary translated product map. No density formula needed. Matrix whitening next.
+
+### W1 — Gaussian precision whitening
+`Proofs/GaussianPrecisionMatrix.lean`: standard axioms only. `precision_coordinates` constructs invertible R and relative variances c/C≤v_i≤C/c, with RᴴR=B₀, R B₀⁻¹Rᴴ=I, R B₁⁻¹Rᴴ=diag(v), B₁=Rᴴdiag(v⁻¹)R, and ‖R‖²≤C. Both affinity roots now compiled locally; pushing each finished supporting file in order.
+
+### W1 — Gaussian HS lift
+`Proofs/GaussianHS.lean` standard axioms only: `hsSq_precision_gap` transfers selectedGap (centred or one-sided) to the exact frozen HS square, with factor C²(C/c)². Positive-part bound uses the trace shortcut: for PSD Y and Y-X, tr(X₊²)=tr(X₊X)≤tr(X₊Y) and finite coordinate Cauchy–Schwarz; matrix congruence controlled by dimension-free column norms. This avoids nearest-point/projection machinery.
+
+### W1 — both remaining Gaussian roots closed, 14:27 UTC
+`Proofs/GaussianPrecisionAffinity.lean`. Exact frozen terms after importing: `Proofs.single_gaussian_affinity_bound_proof` and `Proofs.gaussian_mixture_affinity_bound_proof`. Both #print axioms: propext, Classical.choice, Quot.sound only. Explicit uniform c'=[4(1+C/c)² C²(C/c)²]⁻¹. No additional hypothesis, no multivariate density theorem, arbitrary translate mixture via measurable kernel/bind. M3 all six proofs now kernel-checked. Next last Posterior headline per chief; then Part F Frame nodes.
+
+### W1 — posterior headline first supporting estimate
+`Proofs/PosteriorFisher.lean`: checked `fisher_matrix_difference` (standard axioms only). For A=Cstar m⁹, B=Cstar m¹⁸, L=ℓ A‖y−x‖, K=ℓ B‖y−x‖, obtains ‖H(y)−H(x)‖≤ℓ(2AK+A² e^L L). Direct score-coordinate Lipschitz and density log-ratio estimate, including closed box faces. Slightly looser polynomial dimension factor than TeX, still easily negligible with ℓ≤C N^.0006; can use generic cube_approximation. Next explicit Gaussian density/uncentered comparison.
+
+### W1 — posterior Gaussian density bridge
+`Proofs/PosteriorGaussianDensity.lean` checked standard axioms: finite Gaussian product density, measure pullback by whitening with determinant factor, `gaussian_precision_density`, `gaussian_translate_density`, explicit center via inverse precision applied to Riesz representer, and `quadratic_likelihood_gaussian` giving exact scalar multiple of translated Gaussian for a general coercive quadratic. No assumptions about a Mathlib multivariate PDF.
+
+### W1 — posterior shifted Gaussian comparison
+`Proofs/PosteriorShiftedAffinity.lean` checked `translated_precision_affinity`, standard axioms only: same dimension-independent exponent as the M3 comparison for arbitrary translated Q and either a single arbitrary translate (full HS) or translate mixture (positive-part HS). In diagonal coordinates choose test shift at the Gaussian with positive quadratic coefficient, the other sign is suppressed by translation. This is needed for the noncentered local quadratics in L2613ff.
+
+### W1 — posterior tail
+`Proofs/PosteriorGaussianTail.lean` checked. From lower precision c, Gaussian center in cube trimmed r>0: full cube mass ≥1−ℓ/(c r²), via coordinate Chebyshev and union bound. With c=N c₀ and r=b/2 this is O(ℓ N^(-.04)).
+
+### W1 — posterior joint derivative measurability
+`Proofs/PosteriorJointDerivatives.lean` compiled: coordinate difference quotients along in-box lines with measurable endpoint chosen away from current coordinate. Joint score and Hessian measurable on cube × observation, including all faces. This enables measurable good-point selection via countable dense witnesses or continuous norm maxima.
+
+### W1 — B posterior local quadratic
+`quadratic_at_good_error` and `local_quadratic_gaussian` compile under Lean 4.37.0; #print axioms returns only propext, Classical.choice, Quot.sound. The local error is 6(G+K ell² d) ell d², and the completed-square Gaussian mean is inside the half-trimmed cube by G/(Nc)≤b/2. No frozen statement changed.
+
+### W1 — B posterior opposite test moments
+`translated_precision_tests` and `scaled_precision_tests` compile; only propext, Classical.choice, Quot.sound. The latter gives opposite exponential-moment bounds for N B₀,N B₁ with N-independent exponent in HS(B₁−B₀), uniform over every translate of the first law in the one-sided case, or a single prescribed translate in the full case. This permits estimates before integration in the unobserved variables, without selecting measurable Gaussian witnesses.
+
+### W1 — B posterior imports
+Moved verbatim the elementary probability, flow density, marginal and averaged-affinity bridge lemmas after the frozen headline into `Information/PosteriorMeasure.lean`; Posterior now publicly imports it. This lets the headline proof import bridges without importing its own statement. No frozen statement edited. Lean checks PosteriorMeasure; #print axioms of posteriorF_eq_withDensity, posteriorQ_eq_withDensity, posteriorPointwiseAffinity_eq_densityIntegral and posteriorAveragedAffinity_toReal_eq_integral all standard only.
+
+### W1 — B posterior local moment transfer
+`local_test_transfer`, `exp_log_local_comparison`, `density_test_bound` checked with only standard axioms. Uniform log error ε and mass δ turn a Gaussian moment A into a bound e^(2ε) A/δ times local likelihood mass. Opposite-test Cauchy–Schwarz works directly for nonnormalized ENNReal densities.
+
+### W1 — B posterior likelihood derivatives
+`productLog_contDiff`, `productLog_third`, `productLog_local_third`, `local_good_hessian` checked, standard axioms only. Parameter third derivative bound k Cstar m^27 holds across the closed cube, and changing the frozen Hessian between good point and centre costs N ||B−B'|| with within-derivatives unchanged by restriction.

@@ -1,4 +1,8 @@
-import ChaosF.Level1.Proofs.IbpPos
+module
+
+public import ChaosF.Level1.Proofs.IbpPos
+
+@[expose] public section
 
 /-! Helpers for `first_order_cancellation`: vector integration by parts and the trace bound. -/
 

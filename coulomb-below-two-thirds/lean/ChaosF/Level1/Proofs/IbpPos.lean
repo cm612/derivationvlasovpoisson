@@ -1,4 +1,8 @@
-import ChaosF.Level1.Proofs.IbpFin3
+module
+
+public import ChaosF.Level1.Proofs.IbpFin3
+
+@[expose] public section
 
 /-! Integration by parts on `EuclideanSpace ℝ (Fin 3)` (the type of `Pos`), for a function vanishing
 outside the Euclidean ball of radius `ρ` and differentiable off `0`. Transfer of `ibp_fin3`. -/

@@ -1,4 +1,8 @@
-import ChaosF.Setting.Basic
+module
+
+public import ChaosF.Setting.Basic
+
+@[expose] public section
 
 /-! Helpers for `boundary_volume_bound` (Part F, Level 1, 1.6c). Frozen statement: `ChaosF/Level1/LocalAction.lean`. -/
 

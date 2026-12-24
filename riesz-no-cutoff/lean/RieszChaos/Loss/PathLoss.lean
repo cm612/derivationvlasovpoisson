@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.GaussianMGF
 public import RieszChaos.ProofsB.MassPathLoss
 public import RieszChaos.Setting.Prelude
 public import RieszChaos.Setting.Profile
@@ -1399,8 +1400,8 @@ constant `2` is valid (the exact moment is `exp(-b) (1 - 2b)^{-1/2}` for
 `b < 1/2`, and `-b - (1/2) log (1 - 2b) ≤ 2 b²` for `|b| ≤ 1/4`). -/
 theorem gaussian_quadratic_mgf_bound (b : ℝ) (hb : |b| ≤ 1 / 4) :
     (∫ x : ℝ, Real.exp (b * (x ^ 2 - 1)) ∂(gaussianReal 0 1)) ≤
-      Real.exp (2 * b ^ 2) := by
-  sorry
+      Real.exp (2 * b ^ 2) :=
+  Proofs.gaussian_quadratic_mgf_bound_proof b hb
 
 
 /-! ## Almost-everywhere integrability and zero-particle / zero-time checks -/

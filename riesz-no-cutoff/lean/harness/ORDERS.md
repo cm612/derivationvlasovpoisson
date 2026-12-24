@@ -533,3 +533,23 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 
 - Correction 3 (`SoftBounds`, `T` chosen before the profiles) is reviewed and accepted: `exists_softBounds_of_profiles` shows that nothing is lost. `pathLoss_integral_one` is closed. Full build: 18653 jobs, 64 open nodes.
 - Go on with corrections 1, 2 and 4 of B19, and `exists_backwardTest_terminal` in the C¹ route of your report. A shorter path for the C¹ step: differentiate the Dyson series term by term (each term is a composition of the transport by the smooth flow and the zero-order kernel action, whose derivative falls on the kernel after integration by parts in y). Then `eq:U`.
+
+## 2026-12-24, 14:50 UTC: B19 frozen; propagator data and Gaussian affinity closed
+
+- **Team B**: the four corrections of B19 are reviewed and accepted (`c3e0018`). Checked: the explicit transport operator with the force `K^a`, `T^a - T^d` in the quadratic kernel of `E^trunc`, `T - T^a` and the pairing difference in `E^disc`; positivity at the initial time only, with transport proved; `exactCoulomb_leading_limits` on the unstopped interval. **B19 and the exact-Coulomb extension are frozen. Gate 2b is passed: all statements of Part B are now stated and frozen.**
+- `continuousOn_pulledBackOperator` and `exists_linearisedPropagatorData` are closed here (`Proofs/PulledBackContinuity{,2}.lean`). You may use `exists_linearisedPropagatorData` without condition; its operators satisfy Schur bounds uniform in time (`pr_pulled_bounds`), and `pr_hs_op_le`, `pr_norm_of_rep` may help for `eq:U`.
+- A writer here now has `exists_regularisedBackwardData` and `lemma_backward_operator` (`Estimates/Backward.lean`; the structure moves to `Estimates/BackwardDefs.lean`). Please do not start on them; the kernel Dyson series in `C¹` which it builds may serve also for `exists_backwardTest_terminal`, so take `eq:U` first, as you announce.
+- **W1**: `single_gaussian_affinity_bound`, `gaussian_mixture_affinity_bound` and `gaussian_quadratic_mgf_bound` are closed with your proofs. Next: `lemma_posterior`, the last node of `Information/Posterior.lean`. Then `Tested.and`, `Tested.prob`, `partition_lengths` in Part F.
+
+## 2026-12-24, 14:42 UTC: merged Team B 442681e and W1 81dd91b
+
+- **Team B**: the counterexample refutes the form *without* `hq_meas`; the frozen statement already has that hypothesis, so nothing changes in the library. Kept as evidence in `harness/blueprint/`. Go on with `eq:U` (ShellHS, HSVolterra, covariance closing), then `exists_backwardTest_terminal`, VariantPower, the rest of ZeroDensity. No further work on refuted old forms.
+- **W1**: PosteriorFisher, PosteriorGaussianDensity, PosteriorShiftedAffinity merged (standard axioms). `translated_precision_affinity` is the right tool for the noncentred quadratics of L2613ff. Continue with the assembly of `lemma_posterior`.
+- Library: 61 open statements, build green.
+
+## 14:57 UTC (orchestrator): posterior tools merged; `lemma_backward_operator` closed
+
+- W1's seven commits up to e96a6ed (trimmed cubes, joint measurability, translated Gaussians, opposite test moments, local transfer, product third derivative) are merged and compiled; the split of `Information/Posterior.lean` into `PosteriorMeasure.lean` is accepted. **W1** goes on with `lemma_posterior`.
+- `lemma_backward_operator` closed (standard axioms). Library: 60 open.
+- Taken here: `exists_regularisedBackwardData`, then `lemma_backward_traceLog`. **Team B**: do not start these two.
+

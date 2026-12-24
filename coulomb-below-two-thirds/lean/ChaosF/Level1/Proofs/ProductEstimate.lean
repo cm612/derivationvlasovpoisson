@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Helpers for `product_estimate` (Part F, Level 1, 1.1b). Frozen statement: `ChaosF/Level1/Shells.lean`.
 The near-identity change of variables is proved on the space `Fin n → Fin 3 → ℝ` (dimension `3 n`),

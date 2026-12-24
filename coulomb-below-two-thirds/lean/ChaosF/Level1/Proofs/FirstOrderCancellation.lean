@@ -1,6 +1,10 @@
-import ChaosF.Setting.Basic
-import ChaosF.Level1.Proofs.FirstOrderHelpers
-import ChaosF.Level1.Proofs.TaylorBall
+module
+
+public import ChaosF.Setting.Basic
+public import ChaosF.Level1.Proofs.FirstOrderHelpers
+public import ChaosF.Level1.Proofs.TaylorBall
+
+@[expose] public section
 
 /-! Proof of `first_order_cancellation` (Part F, Level 1, 1.2b). Frozen statement: `ChaosF/Level1/Shells.lean`. -/
 

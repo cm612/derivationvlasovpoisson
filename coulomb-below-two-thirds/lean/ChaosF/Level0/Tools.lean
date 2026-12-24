@@ -1,11 +1,15 @@
-import ChaosF.Level0.Proofs.MomentCancellation
-import ChaosF.Level0.Proofs.FaaScaling
-import ChaosF.Level0.Proofs.NearIdentity
-import ChaosF.Level0.Proofs.Vandermonde
-import ChaosF.Level0.Proofs.DisjointWitness
-import Mathlib
-import RepulsiveChaos.Blocks.Impulse
-import RepulsiveChaos.Infra.Product
+module
+
+public import ChaosF.Level0.Proofs.MomentCancellation
+public import ChaosF.Level0.Proofs.FaaScaling
+public import ChaosF.Level0.Proofs.NearIdentity
+public import ChaosF.Level0.Proofs.Vandermonde
+public import ChaosF.Level0.Proofs.DisjointWitness
+public import Mathlib
+public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Infra.Product
+
+@[expose] public section
 
 /-!
 # Part F, Level0: T2-T5: disjoint witnesses, near-identity push-forward, Faa di Bruno scaling, moment cancellation, generalised Vandermonde, moment matrix

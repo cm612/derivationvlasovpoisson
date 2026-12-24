@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace ChaosF.Proofs
 open Finset
@@ -50,7 +54,8 @@ theorem median_separation_proof {n : ℕ} (t : Fin n → ℝ) (D w : ℝ) (hD : 
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.le_max' _ _ (Finset.mem_image_of_mem t hi)⟩)
       exact (Nat.cast_le.mpr hcard).trans hlow.le
     · rw [Finset.not_nonempty_iff_eq_empty.mp hb0,Finset.card_empty]
-      positivity
+      have : (0:ℝ) ≤ n := Nat.cast_nonneg n
+      simp only [Nat.cast_zero]; linarith
   have hc : below.card+(high x).card=n := by
     have heq : below∪high x=Finset.univ := by
       ext i; simp [below,high,lt_or_ge]

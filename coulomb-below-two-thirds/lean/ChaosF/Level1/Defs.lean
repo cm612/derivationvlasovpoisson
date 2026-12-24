@@ -1,5 +1,9 @@
-import Mathlib
-import RepulsiveChaos.Blocks.Impulse
+module
+
+public import Mathlib
+public import RepulsiveChaos.Blocks.Impulse
+
+@[expose] public section
 
 /-! Part F, Level 1: the definitions of the statement files, moved verbatim, so that proof files can use them without importing
 open statements. -/
