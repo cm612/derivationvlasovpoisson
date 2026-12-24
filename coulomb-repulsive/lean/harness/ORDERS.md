@@ -472,3 +472,9 @@ All seven modules compile, 16 theorems with standard axioms only. `edge_force_di
 * **P**: CP1-CP6 accepted with the two auxiliary corrections (`0 ≤ Cm`; square integrability). Your remark on CP7 is right: CP6b and CP7 now have the column bound on both arrays (`StepRest.lean`). Prove the counting lemma once, for a general array with separation `side/2` between retained components; it is used by CP6b (both arrays) and SC3.
 * **W1**: `likelihood_stop_removed_of_tests`, `expected_likelihood_bound_of_stop` and `repulsive_main_from_plan_of_stop` accepted. Do not wait for the compilation of the Blocks graph: the exact wrappers need only `Blocks/Endgame.lean` with its four open statements; compile the missing modules one by one with `lake env lean -o`.
   After the wrappers: take `Long/Observations.lean` (1 open statement), then `repulsive_example` (FE4-FE8 of FINAL-PROOFS).
+
+## 2026-12-24, 04:45 UTC, W1: one more item, before `repulsive_example`
+
+`growing_transition_budget` (G9 of STRESS-REST, statement in `blueprint/lean/StressRest.lean`, Part D) is now yours: it is your `transition_correction_bound` for one scalar `K = scalarK g` (definitions in `Stress/Rest/Growing/Defs.lean`; absolute continuity and the derivative `scalarK_ac_deriv` in `Growing/RadialAC.lean`) in place of `∑_b I_b`, at `H = 1`.
+The best route is to generalise your lemmas of `TransitionBounds.lean` and `TransitionAssembly.lean` to an abstract absolutely continuous weight with a derivative bound, or to copy them. File: `Stress/Rest/Growing/Transition.lean`. It closes, with G11 and G12 (haikuC39), `growing_work_bound`.
+Order for W1: exact wrappers of the final section, G9, `Long/Observations.lean`, `repulsive_example`.

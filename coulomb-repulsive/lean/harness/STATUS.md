@@ -179,6 +179,7 @@
 | LONG-PROOFS AF1, AF2, AC1, AC2 | `centre_normalization`, `tentpoint_time_interior`, `velocityWeight_ratio`, `group_chi_le` (`LongData`, `ObservationLower`, `groupChi` written out) | `Long/Affine/Lower.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS AC3-AC6 | `group_time_overlap`, `metricEnergy_nonneg`, `group_chi_frame_sum`, `group_kappa_sum` | `Long/Affine/{Overlap,Energy,Sums,Kappa}.lean` | PROVED (haikuC36), standard axioms |
 | Long/Affine `group_cost_sum` | AC7 `group_cost_integral`, measurability and integrability of all summands | `Long/Affine/{Integrable,Cost}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms, statement unchanged |
+| LONG-PROOFS GB1, GB2, GB4, GB5 | `groupObservation_facts`, `integral_mem_closedBall`, `lintegral_dominated_sum`, `mean_gap_minimal` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
@@ -187,4 +188,5 @@
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |
 | STRESS-REST G2 | `full_impulse_bound` | `Stress/Rest/Growing/ImpulseAssembly.lean` | PROVED (haikuC39), standard axioms |
+| STRESS-REST R6 | `absorb_removal` | `Stress/Rest/Removable/Absorb.lean` | PROVED (haikuC39), standard axioms |
 | Fast section, axiom audit | `transition_correction_bound`, `stress_action_bound`, `stress_three_budgets`, `stress_continuation`, `fast_impact_budget`, `fast_passage_bound` | | standard axioms only after the rebuild (checked by dot P and by the chief) |
