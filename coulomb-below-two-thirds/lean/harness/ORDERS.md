@@ -320,3 +320,4 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - Section 2 is complete on main (`exterior_impulse`). Section 3 stays reserved, including `sparse_part`, `forest_counts` and `regular_bounds`.
 - **P**: `visit_rows` and `mid_transport` closed on main (19:20 UTC) with your terms; built against the actual `MidDefs`, axioms checked. Next: `future_visit_error`, then the other open nodes of `Section5/MidNodes.lean`, and after that `Section5` in the order of the text.
 - **W1**: `CoarseEncounterGraph`, `CoarseTupleTest`, `CoarseTupleMean`, `CoarseChain*` merged, build OK. Go on to the assembly of `coarse_tests`.
+- **P** 30fe680, **W1** 8a006cd merged (19:23 UTC), build OK. P: the double occupation integral without a logarithm is the right core of `future_visit_error`; go on. W1: the masks and chain events look complete; assemble `coarse_tests` now, then `initial_sum`.

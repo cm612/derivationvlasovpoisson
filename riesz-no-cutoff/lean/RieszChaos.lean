@@ -51,6 +51,7 @@ public import RieszChaos.Infra.Gaussian
 public import RieszChaos.Infra.Isonormal
 public import RieszChaos.Infra.SecondChaos
 public import RieszChaos.Estimates.Micro
+public import RieszChaos.Estimates.SchattenDefs
 public import RieszChaos.Estimates.Schatten
 public import RieszChaos.Estimates.Backward
 public import RieszChaos.Estimates.Mid
