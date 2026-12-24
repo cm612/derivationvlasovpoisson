@@ -31,8 +31,9 @@ Total sizes of the `sorry` proofs: about 1500 lines.
 ## 2. Doubts about the paper and statements (also sent to main)
 **Verdict of the chief (2026-12-24): none of these is an error of the paper.** (2) L4745-4760 treats the centring ("individual bound after centring", "subtracted means are negligible");
 the added hypothesis is the explicit form. (4) L9211 assumes distinct vertices and the displayed products are trees. (6) avoiding `4R` is more than enough: `3.9R` suffices, our statement is the
-sharper one. (7) constants only. Status of `Level1.lean`: DRAFT, not frozen; a refutation pass by a second auditor is required first (one statement, `marker_properties` (iii), was false for
-`δ < 0` and is corrected).
+sharper one. (7) constants only. Status (2026-12-24): refutation pass done by a second auditor (F-LEVEL01-AUDIT.md): 12 statements of Level 0 true; in Level 1 four false statements found and repaired
+(`marker_properties` (iii), `mean_bias_bound`, `moment_kernel_exists`, `kernel_shift_derivatives`; Lean refutations of two of them in blueprint/lean/refuted/). Levels 0 and 1 are FROZEN
+for the writers, packages P1-P10 of the audit file.
 
 1. All interface statements: faithful instance needs F-S1/F-S2 (Level 2).
 2. 1.3 `far_cover_probability`: the paper's `|X_k| <= 4 t_*` does not control the centring terms; hypotheses `mInf`, `n*mInf <= b0` added.

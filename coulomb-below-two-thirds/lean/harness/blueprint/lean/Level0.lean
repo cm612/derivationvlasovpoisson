@@ -389,7 +389,8 @@ Route: linearity of `fderiv`; main term `⟨D r v, v⟩/(U²+‖v‖²) ≥ ‖v
 `rlogCoef_mul_add_le` in `Blocks/MixedBounds.lean`, source present, `.olean` not built at the time of writing).
 About 60 lines.
 Edges: `ε, U > 0`; `x = 0` is covered by `radialLog_facts`; `d` may be `0`; the bound is meaningful only for
-`d ≤ U/20`-type regimes, but it is a valid inequality for all `d ≥ 0`. -/
+`d ≤ U/20`-type regimes, but it is a valid inequality for all `d ≥ 0`.
+Audit note (auditor 2, 2026-12-24): TRUE, but NOT via D's `fderiv_rlog_opNorm_le` (`‖Dr‖ ≤ 2 rlogCoef`) which gives `4(1+log)/(ε+‖x‖)`, twice the constant claimed.  The exact norm is `‖Dr(x)‖ = rlogCoef ε ‖x‖` (eigenvalues `c` tangential, `1/(ε+a) ≤ c` radial; from `fderiv_rlog_apply_ne`, `|κ|‖x‖² = c - 1/(ε+a) ≤ c`), so a ~30-line lemma `‖Dr‖ ≤ rlogCoef` is needed, then `rlogCoef_mul_add_le`. -/
 theorem rlog_transport_lower (ε U d : ℝ) (hε : 0 < ε) (hU : 0 < U) (hd : 0 ≤ d) (x v e : Pos)
     (hv : U / 2 ≤ ‖v‖ ∧ ‖v‖ ≤ 2 * U) (he : ‖e‖ ≤ d) :
     (1 / 5) / (ε + ‖x‖) -

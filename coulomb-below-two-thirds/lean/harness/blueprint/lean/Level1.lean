@@ -112,14 +112,15 @@ Route: even `j` by oddness; odd `j` reduce by radial symmetry to the four scalar
 `det M > 0` by Level 0 `moment_matrix_det_pos` with `s = (1,3,5,7)` (the paper's "Vandermonde in the ordered squared radii" is the same determinant); `|β_j| ≤ C C₁`.  About 250 lines.
 Edges: `ρ` and `ε` positive; `ε ≤ ρ/2` is needed so that `K_ε = K` on `supp ψ_l(·/ρ)` (r ≥ ρ/2 ≥ ε); the profile need only be continuous (the
 vector field is integrable because `|k| ≤ C₁ r⁻²` and `r⁻²` is integrable at `0` in `ℝ³`); the value of `D` at `0` is `0` by `radialField`.  Non-vacuous: `k = r ↦ r⁻²` for `r ≥ ε` extended linearly.
-Compare the paper: it takes `l = 1..4` bumps (`m = 8`); the statement is for `m = 8` and four bumps (the two numbers are tied: `j ∈ {1,3,5,7}`). [R] (tensor moments of a radial field). -/
+Compare the paper: it takes `l = 1..4` bumps (`m = 8`); the statement is for `m = 8` and four bumps (the two numbers are tied: `j ∈ {1,3,5,7}`). [R] (tensor moments of a radial field).
+Correction (auditor 2, 2026-12-24): the profile bound was `|k r| ≤ C₁ r⁻²`, which is FALSE (then `D = k` near 0 is unbounded, contradicting `‖D x‖ ≤ C (ε+‖x‖)⁻²`; refuted in Lean, `aud3/c2.lean`).  Now `|k r| ≤ C₁ (ε+r)⁻²`, which the instance `K_ε = ε⁻² g(r/ε)` satisfies. -/
 theorem moment_kernel_exists (χ₀ : ℝ → ℝ) (hχ₀ : ContDiff ℝ (⊤ : ℕ∞) χ₀) (hχ0 : ∀ r ≤ 3 / 4, χ₀ r = 0)
     (hχ1 : ∀ r, 1 ≤ r → χ₀ r = 1) (ψ : Fin 4 → ℝ → ℝ) (a b : Fin 4 → ℝ)
     (hψ : ∀ l, ContDiff ℝ (⊤ : ℕ∞) (ψ l)) (hψ0 : ∀ l u, 0 ≤ ψ l u) (hψne : ∀ l, ∃ u, ψ l u ≠ 0)
     (hψs : ∀ l u, ψ l u ≠ 0 → a l < u ∧ u < b l) (ha : ∀ l, 1 / 2 ≤ a l) (hab : ∀ l, a l < b l)
     (hb34 : ∀ l, b l ≤ 3 / 4) (hord : ∀ l l' : Fin 4, l < l' → b l ≤ a l') (C₁ : ℝ) (hC₁ : 0 ≤ C₁) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ε ρ : ℝ, 0 < ε → 2 * ε ≤ ρ → ∀ k : ℝ → ℝ, ContinuousOn k (Ioi 0) →
-      (∀ r, ε ≤ r → k r = (r ^ 2)⁻¹) → (∀ r, 0 < r → |k r| ≤ C₁ * (r ^ 2)⁻¹) →
+      (∀ r, ε ≤ r → k r = (r ^ 2)⁻¹) → (∀ r, 0 < r → |k r| ≤ C₁ * ((ε + r) ^ 2)⁻¹) →
       ∃ c : Fin 4 → ℝ, (∀ l, |c l| ≤ C) ∧
         have D : Pos → Pos := fun x => radialField k x -
           radialField (fun r => (r ^ 2)⁻¹ * (χ₀ (r / ρ) + ∑ l, c l * ψ l (r / ρ))) x
@@ -140,9 +141,10 @@ Route: `K(y+U) - K(y) = ∫₀¹ DK(y + θU)[U] dθ`, Faà di Bruno (Level 0 `fa
 `(R+r)^{-3}‖D_xU‖ ≤ R^{-1}(R+r)^{-3}Δ`.  About 200 lines.  INSTANCE: summing over `k` against `q τ` gives `Q_i`, `|Q| + τ|Q̇| + R‖D_xQ‖ + R²‖D²_xQ‖ ≤ C d'` (the time derivative is the same
 bound without the factor `τ`).
 Edges: `Δ = 0` (conclusion `0`); `R ≤ 1` is necessary (for `R > 1` the dimensionless `D_xU` term is not `≤ R⁻¹ Δ`); `m = 0` needs only the mean value; `c > 0`,
-`A ≥ 0`.  `iteratedFDerivWithin` on an open ball is the unique-differential case.  Non-vacuous: `U = 0`. [R] (iterated derivatives of a composite). -/
+`A ≥ 0`.  `iteratedFDerivWithin` on an open ball is the unique-differential case.  Non-vacuous: `U = 0`. [R] (iterated derivatives of a composite).
+Correction (auditor 2, 2026-12-24): hypothesis `Δ ≤ 1` added.  Without it the statement is FALSE for `m = 2`: the term `D²K(y+U)[DU,DU]` is quadratic in `Δ` (`R = 1`, `xh = 0`, `y = id`, `U = Δ (sin x_i)_i`, `K = (1+|z|²)⁻¹ e₀`: `D²F(0)[e,e] = (2Δ+Δ²) D²K(0)[e,e]` against the claimed `C Δ`).  With `Δ ≤ 1`, `Δ² ≤ Δ`.  Paper check (L8905, `sg:sum`): "Use `Δ₀ ≪ ρ`" with `|Q|+τ|Q̇| ≲ Δ₀`; so the instance has `Δ = Δ₀/(unit) ≪ ρ`, strictly stronger than `Δ ≤ 1` as soon as the length scale `ρ ≤ 1` (to be confirmed at Level 2: units of `U` against `R`). -/
 theorem kernel_shift_derivatives (Cs : ℕ → ℝ) (A c : ℝ) (hA : 0 ≤ A) (hc : 0 < c) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (R Δ : ℝ), 0 < R → R ≤ 1 → 0 ≤ Δ → ∀ (K : Pos → Pos), ContDiff ℝ 3 K →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (R Δ : ℝ), 0 < R → R ≤ 1 → 0 ≤ Δ → Δ ≤ 1 → ∀ (K : Pos → Pos), ContDiff ℝ 3 K →
       (∀ r ≤ 3, ∀ z, ‖iteratedFDeriv ℝ r K z‖ ≤ Cs r * (R + ‖z‖) ^ (-(2 : ℝ) - r)) →
       ∀ (xh : Pos) (y U : Pos → Pos), ContDiffOn ℝ 3 y (ball xh (3 * R)) →
         ContDiffOn ℝ 3 U (ball xh (3 * R)) →
@@ -198,8 +200,9 @@ theorem grid_interpolation {α E : Type*} [PseudoMetricSpace α] [NormedAddCommG
 `E x = ∫ (Kε + Δ)(u) ρ(x-u) du`, `|Kε * ρ| ≤ C_K`.  Then `‖E x - (1-q) (Kε * ρ) x‖ ≤ q C_K + C_Δ ε² ℓ`.
 Route: `∫ Δ(u) ρ(x) du = 0` by oddness, then `|ρ(x-u) - ρ(x)| ≤ ℓ|u|`.  About 40 lines.
 Edges: `ε > 0` (support of `Δ`); `ℓ ≥ 0`; `Δ` integrable is part of `hΔint` (else the Bochner integral is `0`, still consistent); `q` of any sign.  **ABSTRACTED**: the
-paper writes `E_t = K * ρ_t` and the particle projection `(1-q) K_ε * ρ_t`. [no risk] -/
-theorem mean_bias_bound {ε q CΔ CK ℓ : ℝ} (hε : 0 < ε) (Kε Δ : Pos → Pos) (ρ : Pos → ℝ)
+paper writes `E_t = K * ρ_t` and the particle projection `(1-q) K_ε * ρ_t`. [no risk]
+Correction (auditor 2, 2026-12-24): hypothesis `0 ≤ ℓ` added; for `ℓ < 0` (`toNNReal ℓ = 0`) the statement is false (`Kε = Δ = ρ = 0`, `CΔ = 1`, `ℓ = -1`: `0 ≤ -1`), refuted in Lean (`aud3/c1.lean`). -/
+theorem mean_bias_bound {ε q CΔ CK ℓ : ℝ} (hε : 0 < ε) (hℓ : 0 ≤ ℓ) (Kε Δ : Pos → Pos) (ρ : Pos → ℝ)
     (hΔint : Integrable (fun u => ‖Δ u‖ * ‖u‖)) (hΔs : ∀ u, ε < ‖u‖ → Δ u = 0) (hΔodd : ∀ u, Δ (-u) = -Δ u)
     (hΔm : ∫ u, ‖Δ u‖ * ‖u‖ ≤ CΔ * ε ^ 2) (hρ : LipschitzWith (Real.toNNReal ℓ) ρ)
     (hKint : ∀ x, Integrable (fun u => ρ (x - u) • Kε u)) (hΔint' : ∀ x, Integrable (fun u => ρ (x - u) • Δ u))
@@ -211,13 +214,28 @@ theorem mean_bias_bound {ε q CΔ CK ℓ : ℝ} (hε : 0 < ε) (Kε Δ : Pos →
 noncomputable def clipVec (s : ℝ) (a : Pos) : Pos := if ‖a‖ ≤ s then a else (s / ‖a‖) • a
 
 /-- **1.3c `clipping_bias`** (R4): clipping a random vector `a` at radius `s > 0` (`cl s a = a` if `‖a‖ ≤ s`, else `(s/‖a‖) a`) changes the mean by at most
-`E‖a‖²/s` (Chebyshev: `‖a - cl a‖ = (‖a‖ - s)₊ ≤ ‖a‖²/s`).  Needs `‖a‖² ∈ L¹` (else the right side is the junk value `0`).
+`E‖a‖²/s` (Chebyshev: `‖a - cl a‖ = (‖a‖ - s)₊ ≤ ‖a‖²/s`).  Needs `‖a‖² ∈ L¹` (else the right side is the junk value `0`).  **proved** (auditor 2, 12 lines).
 Edges: `s > 0` (for `s = 0`, `cl = 0`); `μ` any measure.  **ABSTRACTED**: `a = a_ik` with `N E‖a_ik‖² ≤ C_L q h`, so the bias is `C_L q h/t_*`. -/
 
 theorem clipping_bias {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {s : ℝ} (hs : 0 < s) (a : Ω → Pos)
     (ha : Measurable a) (h2 : Integrable (fun ω => ‖a ω‖ ^ 2) μ) :
     ∫ ω, ‖a ω - clipVec s (a ω)‖ ∂μ ≤ (∫ ω, ‖a ω‖ ^ 2 ∂μ) / s := by
-  sorry
+  rw [← integral_div]
+  refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun ω => norm_nonneg _)
+    (h2.div_const s) (Filter.Eventually.of_forall fun ω => ?_)
+  show ‖a ω - clipVec s (a ω)‖ ≤ ‖a ω‖ ^ 2 / s
+  rw [le_div_iff₀ hs]
+  unfold clipVec
+  by_cases h : ‖a ω‖ ≤ s
+  · rw [if_pos h]; simp
+  · rw [if_neg h]
+    push_neg at h
+    have hn : 0 < ‖a ω‖ := lt_trans hs h
+    have : a ω - (s / ‖a ω‖) • a ω = (1 - s / ‖a ω‖) • a ω := by rw [sub_smul, one_smul]
+    rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by rw [sub_nonneg, div_le_one hn]; exact h.le)]
+    have : (1 - s / ‖a ω‖) * ‖a ω‖ = ‖a ω‖ - s := by field_simp
+    rw [this]
+    nlinarith [sq_nonneg (‖a ω‖ - s)]
 
 /-- **1.3d `near_cover_probability`** (F71 (i): near cover, L4645-4700; R1 + Bernstein step + union bound).
 ABSTRACTED: the clipped near impulse `a_ik` of the paper is a measurable function `a z z'` of the mark `z` of the receiver and `z'` of the source at
@@ -463,11 +481,63 @@ theorem heavy_entry_bound {q h r y u Z₀ γ₀ : ℝ} (hq : 0 ≤ q) (hh : 0 �
 /-- **1.7b `schur_test`** (Step 2 (i): "Schur test with `min(1,B)` row/column bounds"): a nonnegative matrix `A` with row sums `≤ r` and column sums `≤ c`
 satisfies `|Σ_{ij} A_ij x_i y_j| ≤ √(r c) ‖x‖₂ ‖y‖₂`.
 Route: `A_ij |x_i y_j| ≤ A_ij (λ x_i² + y_j²/λ)/2` with `λ = √(c/r)`; if `r = 0` or `c = 0` then `A = 0`.  About 30 lines.
-Edges: `r = 0` forces `A = 0` (nonneg entries, row sums `≤ 0`); `ι = ∅`; `x` or `y` zero.  INSTANCE: the matrix `h² min(1,B_ml)` against the testing vectors `Θ W^z`, `‖T‖₂ ≤ C_L h² √h`. -/
+Edges: `r = 0` forces `A = 0` (nonneg entries, row sums `≤ 0`); `ι = ∅`; `x` or `y` zero.  INSTANCE: the matrix `h² min(1,B_ml)` against the testing vectors `Θ W^z`, `‖T‖₂ ≤ C_L h² √h`.  **proved** (auditor 2; Cauchy-Schwarz on `ι × κ` with weights `√A`). -/
 theorem schur_test {ι κ : Type*} [Fintype ι] [Fintype κ] (A : ι → κ → ℝ) (hA : ∀ i j, 0 ≤ A i j) {r c : ℝ}
     (hr : ∀ i, ∑ j, A i j ≤ r) (hc : ∀ j, ∑ i, A i j ≤ c) (x : ι → ℝ) (y : κ → ℝ) :
     |∑ i, ∑ j, A i j * x i * y j| ≤ Real.sqrt (r * c) * Real.sqrt (∑ i, x i ^ 2) * Real.sqrt (∑ j, y j ^ 2) := by
-  sorry
+  have h1 : |∑ i, ∑ j, A i j * x i * y j| ≤ ∑ i, ∑ j, A i j * |x i| * |y j| := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+    rw [abs_mul, abs_mul, abs_of_nonneg (hA i j)]
+  have hcs : (∑ i, ∑ j, A i j * |x i| * |y j|) ^ 2 ≤
+      (∑ i, ∑ j, A i j * x i ^ 2) * (∑ i, ∑ j, A i j * y j ^ 2) := by
+    have := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (ι × κ))
+      (fun p => Real.sqrt (A p.1 p.2) * |x p.1|) (fun p => Real.sqrt (A p.1 p.2) * |y p.2|)
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type, Fintype.sum_prod_type] at this
+    have e1 : ∀ i j, Real.sqrt (A i j) * |x i| * (Real.sqrt (A i j) * |y j|) = A i j * |x i| * |y j| := by
+      intro i j
+      have := Real.mul_self_sqrt (hA i j)
+      calc _ = (Real.sqrt (A i j) * Real.sqrt (A i j)) * |x i| * |y j| := by ring
+        _ = _ := by rw [this]
+    have e2 : ∀ i j, (Real.sqrt (A i j) * |x i|) ^ 2 = A i j * x i ^ 2 := by
+      intro i j; rw [mul_pow, Real.sq_sqrt (hA i j), sq_abs]
+    have e3 : ∀ i j, (Real.sqrt (A i j) * |y j|) ^ 2 = A i j * y j ^ 2 := by
+      intro i j; rw [mul_pow, Real.sq_sqrt (hA i j), sq_abs]
+    simpa only [e1, e2, e3] using this
+  have hX : ∑ i, ∑ j, A i j * x i ^ 2 ≤ r * ∑ i, x i ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [← Finset.sum_mul]
+    exact mul_le_mul_of_nonneg_right (hr i) (sq_nonneg _)
+  have hY : ∑ i, ∑ j, A i j * y j ^ 2 ≤ c * ∑ j, y j ^ 2 := by
+    rw [Finset.sum_comm, Finset.mul_sum]
+    refine Finset.sum_le_sum fun j _ => ?_
+    rw [← Finset.sum_mul]
+    exact mul_le_mul_of_nonneg_right (hc j) (sq_nonneg _)
+  have hY0 : 0 ≤ ∑ i, ∑ j, A i j * y j ^ 2 :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => mul_nonneg (hA i j) (sq_nonneg _)
+  have hSx : 0 ≤ ∑ i, x i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (x i)
+  have hSy : 0 ≤ ∑ j, y j ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg (y j)
+  have hr0 : Nonempty ι → 0 ≤ r := fun ⟨i⟩ => (Finset.sum_nonneg fun j _ => hA i j).trans (hr i)
+  have hc0 : Nonempty κ → 0 ≤ c := fun ⟨j⟩ => (Finset.sum_nonneg fun i _ => hA i j).trans (hc j)
+  have hprod : (∑ i, ∑ j, A i j * |x i| * |y j|) ^ 2 ≤ (r * c) * (∑ i, x i ^ 2) * (∑ j, y j ^ 2) := by
+    calc _ ≤ _ := hcs
+      _ ≤ (r * ∑ i, x i ^ 2) * (c * ∑ j, y j ^ 2) := mul_le_mul hX hY hY0 ?_
+      _ = _ := by ring
+    rcases isEmpty_or_nonempty ι with h | h
+    · simp
+    · exact mul_nonneg (hr0 h) hSx
+  have hrc : 0 ≤ r * c ∨ ∑ i, ∑ j, A i j * |x i| * |y j| = 0 := by
+    rcases isEmpty_or_nonempty ι with h | h
+    · right; simp
+    rcases isEmpty_or_nonempty κ with h' | h'
+    · right; simp
+    left; exact mul_nonneg (hr0 h) (hc0 h')
+  refine h1.trans ?_
+  rcases hrc with hrc | hz
+  · rw [← Real.sqrt_mul hrc, ← Real.sqrt_mul (mul_nonneg hrc hSx)]
+    exact Real.le_sqrt_of_sq_le hprod
+  · rw [hz]; positivity
 
 /-- **1.7c `price_engine_bound`** (the "engine" sentence of the proof of record: every price is `τ Σ W Θ (…) ≤_L m + p J`): from the output `Σ ≤ 2 e m + 2 n d J` of `grid_tuple_count` with `n = ⌈a p⌉ ≤ (a+1) p`
 (`p ≥ 1`, `a ≥ 0`): `Σ ≤ (2e + 2(a+1)d)(m + p J)`.  Route: `2 e m ≤ C m`, `2 n d J ≤ 2 (a+1) p d J`.  5 lines.
