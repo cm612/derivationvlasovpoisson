@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.RegBackward2
 public import RieszChaos.Estimates.BackwardDefs
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Setting.ParticleFlow
@@ -131,8 +132,8 @@ theorem lemma_backward_operator {α T : ℝ} {f : ℝ → Phase → ℝ}
     (D : RegularisedBackwardData α T f χ R) :
     ∀ s ∈ profileTimeInterval T, ∀ t ∈ profileTimeInterval T,
       backwardOperatorDerivative D s t =
-        -b_s D.TR s + (D.TR s)† ∘L P_R D.UR s t + P_R D.UR s t ∘L D.TR s := by
-  sorry
+        -b_s D.TR s + (D.TR s)† ∘L P_R D.UR s t + P_R D.UR s t ∘L D.TR s :=
+  Proofs.lemma_backward_operator_proof hα hbase hχ hR D
 
 /-! ## Trace-log identity -/
 

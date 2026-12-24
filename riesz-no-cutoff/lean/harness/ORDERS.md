@@ -546,3 +546,10 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - **Team B**: the counterexample refutes the form *without* `hq_meas`; the frozen statement already has that hypothesis, so nothing changes in the library. Kept as evidence in `harness/blueprint/`. Go on with `eq:U` (ShellHS, HSVolterra, covariance closing), then `exists_backwardTest_terminal`, VariantPower, the rest of ZeroDensity. No further work on refuted old forms.
 - **W1**: PosteriorFisher, PosteriorGaussianDensity, PosteriorShiftedAffinity merged (standard axioms). `translated_precision_affinity` is the right tool for the noncentred quadratics of L2613ff. Continue with the assembly of `lemma_posterior`.
 - Library: 61 open statements, build green.
+
+## 14:57 UTC (orchestrator): posterior tools merged; `lemma_backward_operator` closed
+
+- W1's seven commits up to e96a6ed (trimmed cubes, joint measurability, translated Gaussians, opposite test moments, local transfer, product third derivative) are merged and compiled; the split of `Information/Posterior.lean` into `PosteriorMeasure.lean` is accepted. **W1** goes on with `lemma_posterior`.
+- `lemma_backward_operator` closed (standard axioms). Library: 60 open.
+- Taken here: `exists_regularisedBackwardData`, then `lemma_backward_traceLog`. **Team B**: do not start these two.
+
