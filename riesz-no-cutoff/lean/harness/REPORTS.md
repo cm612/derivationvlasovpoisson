@@ -324,3 +324,12 @@ No new statement batch will be submitted before the open review corrections are 
 - Checks — Full `lake build RieszChaos`: 18517 jobs. Combined audit of 151 B14/concentration declarations: only four intended OPEN nodes use `sorryAx`; all completed proofs have standard axioms.
 - Integral scan — 2333 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
 - OPEN — `theorem_fixed_finite`, `theorem_fixed_distribution`, `fixedEventProbability_le_exp_mul_affinity`, and `theorem_fixed_affinity_modulus`.
+
+## 2026-12-24 — B12 `theo:pathloss`
+
+- done — Added `Loss/PathLoss.lean` and `Loss/PathLossExtended.lean`: both reference laws, `N≥2`, `t>0`, finite/infinite `λ` with literal value 1 at `⊤`, explicit RN ratios, path law and paper TV (`3fcd553709f434f34b0a7ff85f3a19b239ee2eed`).
+- done — Proved `V_N`/path-maximum measurability and measurable event sets from the finite-`C²` profile and particle flow, plus `pathVN_le_pathLogMaximum`; collision-set defaults are confined to the proved null set.
+- done — Added exact open `eq:field` and separated `p=3/2` interfaces with `m⁴N^{-1/6}(log N)^{2/3}` and mixture-density hypotheses; mass conservation is the separate open `pathLoss_integral_one` node.
+- Checks — Full `lake build RieszChaos`: 18521 jobs. Combined audit of 149 B12/extended declarations: exactly six open analytic nodes and six documented consequences use `sorryAx`; every other declaration has standard axioms.
+- Integral scan — 2545 declarations, the same 3 previously cleared hits and no new hit; no forbidden declarations or direct `Short`/`Long` import.
+- OPEN — Two pathloss headlines, Gaussian quadratic MGF, mass conservation, and the two field estimates; support measurability and Jensen claims are proved.
