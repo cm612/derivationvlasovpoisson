@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.OffsetsToProduct
 public import ChaosF.Section6.Proofs.XvalMeas
 public import ChaosF.Section6.Proofs.XvalCap
 public import ChaosF.Section6.Proofs.NotCandidate
@@ -71,8 +72,8 @@ theorem offset_density (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : 
 /-- **From coarse marks and offsets to the array** (L5375-5384): the array `\hat x_i - R ξ_i` has the product law at `s`. -/
 theorem offsets_to_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
     ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ a : ℝ, ∀ Q : Config N → (Fin N → Pos) → Prop, F.OffGood N s a Q →
-      ∀ Q' : Config N → Prop, (∀ Zh ξ, (∀ l, ‖ξ l‖ ≤ 1) → Q Zh ξ → Q' (shift Zh ξ)) → (MeasurableSet {Z | Q' Z}) → SampleGood a 2 (productLaw F.E.f s N) {Z | Q' Z} := by
-  sorry
+      ∀ Q' : Config N → Prop, (∀ Zh ξ, (∀ l, ‖ξ l‖ ≤ 1) → Q Zh ξ → Q' (shift Zh ξ)) → (MeasurableSet {Z | Q' Z}) → SampleGood a 2 (productLaw F.E.f s N) {Z | Q' Z} :=
+  ChaosF.Proofs.offsets_to_product_proof P hP Bs T pad Cf cf
 
 /-! ## The tests on the coarse marks -/
 

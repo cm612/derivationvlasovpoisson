@@ -501,3 +501,9 @@ Add `public import ChaosF.Section7.Proofs.CurProjectionEnv` and `public import C
   simpa only [Pred.rel,Prod.fst_sub,Pred.path,tiny] using hp
 ```
 Pinned Lean compiled both modules with the actual ordinary imports, autoImplicit/relaxedAutoImplicit false. All four declarations standard axioms. Rechecked the two existing library proof bodies in a temporary narrow-import module; their conjunction is standard axioms. Independently replayed verbatim `Pred`, `Prof.Ok`, `Setup`, `Restart`, `Restart.Ok`, `tiny` definitions and the exact frozen root in /tmp/CurProjectionRoot.lean on top of actual imported Env/StepDefs/Part D identities; `#print axioms ChaosF.S7.cur_projection` reports [propext, Classical.choice, Quot.sound] only. No frozen root edit. Ordinary full Pred graph build still running locally; the chief can use the exact term above without rebuilding unrelated modules. Velocity cap and inner level are not needed for this stronger deterministic estimate. Next S5.visit_time.
+
+### P — S5.visit_time ready (2026-12-24)
+
+`Section5/Proofs/VisitTime.lean` proves `visit_tau_small` and `visit_time_proof`. Applies checked Part D `visit_curve_bound` (rather than the narrower `visit_bound_exists`) to the actual co-moving relative position/velocity and Lipschitz field acceleration. This covers the frozen range r≤2τ, not just r≤τ. The uniform constant is 1+9A. No velocity cap or restriction of r beyond the statement.
+
+Import `ChaosF.Section5.Proofs.VisitTime` in `MidNodes.lean`; replace the sorry by `ChaosF.Proofs.visit_time_proof T pad Cf cf A hA`. Pinned Lean compiled the module with actual imports and autoImplicit/relaxedAutoImplicit false. Both declarations and the exact frozen `ChaosF.S5.visit_time` in /tmp/VisitTimeAudit.lean report only propext, Classical.choice, Quot.sound. No root file modified. Next visit_weight.
