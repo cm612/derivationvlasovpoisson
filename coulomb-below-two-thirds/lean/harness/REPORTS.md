@@ -411,3 +411,6 @@ Both pick the saving `c = 0.00001`. For the marker the outer suffix determines t
 
 ### W1 — F xval_measurable helper
 `Section6/Proofs/XvalMeasBase.lean`: measurable parameter integrals (varying upper limit via measurable indicator), measurable compact interval sup via countable dense sequence and continuity, clamped path/acceleration/correction jointly measurable and equal to original quantities on relevant interval. Standard axioms only. Headline also compiled; next commit.
+
+### W1 — F S6.xval_measurable COMPLETE
+`Section6/Proofs/XvalMeas.lean`; close `exact Proofs.xval_measurable_proof P hP Bs T pad Cf cf F N s h t₁ t₂ h₁ h₂ h₃`. Clamped extensions agree with original paths, coefficients and predictor on the frozen windows; beta, gamma, denominator, Lrow, multiplier and work measurable via parameter-integral and compact-time supremum rules; glue, freeze and shift measurable. Lean 4.37.0 kernel checked `#print axioms` only propext, Classical.choice, Quot.sound. Normal integrated build by chief. Now guards, cand_weight, canon_shift.
