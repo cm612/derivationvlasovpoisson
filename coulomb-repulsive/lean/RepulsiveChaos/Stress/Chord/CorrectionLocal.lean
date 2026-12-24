@@ -421,4 +421,146 @@ theorem locA_facts :
     fun P b v x y z => ⟨locA_norm_bound P b v, locA_fderiv_bound K hK0 P b v x,
       locSecond2_bound K hK0 hK P b v x y, locSecond2_fderiv_bound K hK0 hK P b v x y z⟩⟩
 
+section F3
+variable {n d : ℕ}
+
+theorem chord_eq_affine {m : ℕ} (z z' : Space m) (u : ℝ) :
+    chord u z z' = z' + u • (z - z') := by
+  unfold chord
+  simp only [smul_sub, sub_smul, one_smul]
+  abel
+
+theorem hasDerivAt_chord {m : ℕ} (z z' : Space m) (u : ℝ) :
+    HasDerivAt (fun t : ℝ => chord t z z') (z - z') u := by
+  have e : (fun t : ℝ => chord t z z') = fun t : ℝ => z' + t • (z - z') :=
+    funext fun t => chord_eq_affine z z' t
+  rw [e]
+  have h := ((hasDerivAt_id u).smul_const (z - z')).const_add z'
+  simpa using h
+
+theorem continuous_chord {m : ℕ} (z z' : Space m) :
+    Continuous (fun t : ℝ => chord t z z') := by
+  have e : (fun t : ℝ => chord t z z') = fun t : ℝ => z' + t • (z - z') :=
+    funext fun t => chord_eq_affine z z' t
+  rw [e]
+  fun_prop
+
+theorem gradient_differentiable {m : ℕ} {φ : Space m → ℝ} (hφ : AdmissibleTest φ) :
+    Differentiable ℝ (gradient φ) := by
+  have hC : ContDiff ℝ (⊤ : ℕ∞) φ := hφ.2.1
+  have hfd : Differentiable ℝ (fderiv ℝ φ) :=
+    (hC.fderiv_right (m := 1) (by simp)).differentiable (by simp)
+  intro z
+  exact ((InnerProductSpace.toDual ℝ (Space m)).symm.toContinuousLinearMap.hasFDerivAt.comp z
+    (hfd z).hasFDerivAt).differentiableAt
+
+theorem gradient_contDiff {m : ℕ} {φ : Space m → ℝ} (hφ : AdmissibleTest φ) :
+    ContDiff ℝ (⊤ : ℕ∞) (gradient φ) := by
+  have hC : ContDiff ℝ (⊤ : ℕ∞) φ := hφ.2.1
+  have hfd : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ φ) := hC.fderiv_right (by simp)
+  exact (InnerProductSpace.toDual ℝ (Space m)).symm.toContinuousLinearMap.contDiff.comp hfd
+
+theorem locA_fn_contDiff {d : ℕ} (P : CoordinateProj d) (b : Frame) (x : Pos) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun w : Pos => fderiv ℝ (locA P b) w x) :=
+  ((locA_contDiff P b).fderiv_right (by simp)).clm_apply contDiff_const
+
+theorem locSecond2_cont {d : ℕ} (P : CoordinateProj d) (b : Frame) (x y : Pos) :
+    Continuous (fun v : Pos => locSecond2 P b v x y) := by
+  have hF := locA_fn_contDiff P b x
+  have h1 : Continuous (fun v : Pos => fderiv ℝ (fun w : Pos => fderiv ℝ (locA P b) w x) v) :=
+    hF.continuous_fderiv (by simp)
+  exact h1.clm_apply continuous_const
+
+theorem scaled_sub_eq {m : ℕ} (a : StressPaths m) (H τ : ℝ) (i j : Fin m)
+    (hr : 0 < scaledR a H τ i j) :
+    a.x (τ / H) i - a.x (τ / H) j = scaledR a H τ i j • scaledN a H τ i j := by
+  have hne : relR a (τ / H) i j ≠ 0 := hr.ne'
+  show relX a (τ / H) i j = relR a (τ / H) i j • ((relR a (τ / H) i j)⁻¹ • relX a (τ / H) i j)
+  rw [smul_smul, mul_inv_cancel₀ hne, one_smul]
+
+theorem frameZ_sub_frameP {m d : ℕ} (a : StressPaths m) (P : CoordinateProj d) (H τ : ℝ)
+    (b : Frame) (i j : Fin m) (hr : 0 < scaledR a H τ i j) :
+    frameZ a P H τ b i - frameZ a P H τ b j = scaledR a H τ i j • frameP a P H τ i j := by
+  rw [frameZ_sub_eq, scaled_sub_eq a H τ i j hr]
+  exact map_smul (stvL.comp (projL P)) _ _
+
+theorem Vu_one' {m : ℕ} (a : StressPaths m) (H τ : ℝ) (i j : Fin m) :
+    Vu a H τ i j 1 = scaledV a H τ i := by
+  simp [Vu, chord]
+
+theorem Vu_zero' {m : ℕ} (a : StressPaths m) (H τ : ℝ) (i j : Fin m) :
+    Vu a H τ i j 0 = scaledV a H τ j := by
+  simp [Vu, chord]
+
+theorem Zu_one' {m d : ℕ} (a : StressPaths m) (P : CoordinateProj d) (H τ : ℝ) (b : Frame)
+    (i j : Fin m) : Zu a P H τ b i j 1 = frameZ a P H τ b i := by
+  simp [Zu, chord]
+
+theorem Zu_zero' {m d : ℕ} (a : StressPaths m) (P : CoordinateProj d) (H τ : ℝ) (b : Frame)
+    (i j : Fin m) : Zu a P H τ b i j 0 = frameZ a P H τ b j := by
+  simp [Zu, chord]
+
+/-- (F3) The interpolation identity (the `u`-derivative of `⟨DA(V_u)[n], ∇φ(Z_u)⟩`, `V_i - V_j = W`,
+`Z_i - Z_j = r (0, P n)`, `frameP = (0, P n)`): for `i ≠ j` with `r > 0`,
+`⟨DA(V_i)[n],G_i⟩ - ⟨DA(V_j)[n],G_j⟩ = ∫_0^1 (D²A(V_u)[n,W]·G_u + r DA(V_u)[n]·Q_u p) du`. -/
+theorem force_interpolation (a : StressPaths n) (P : CoordinateProj d) (H τ : ℝ) (b : Frame)
+    {φ : Space (d + 1) → ℝ} (hφ : AdmissibleTest φ) {i j : Fin n} (hr : 0 < scaledR a H τ i j) :
+    inner ℝ (fderiv ℝ (locA P b) (scaledV a H τ i) (scaledN a H τ i j))
+          (gradient φ (frameZ a P H τ b i)) -
+        inner ℝ (fderiv ℝ (locA P b) (scaledV a H τ j) (scaledN a H τ i j))
+          (gradient φ (frameZ a P H τ b j)) =
+      ∫ u in Icc (0 : ℝ) 1,
+        (inner ℝ (locSecond2 P b (Vu a H τ i j u) (scaledN a H τ i j) (scaledW a H τ i j))
+            (gradient φ (Zu a P H τ b i j u)) +
+          scaledR a H τ i j * inner ℝ (fderiv ℝ (locA P b) (Vu a H τ i j u) (scaledN a H τ i j))
+            (fderiv ℝ (gradient φ) (Zu a P H τ b i j u) (frameP a P H τ i j))) := by
+  have hderiv : ∀ u ∈ uIcc (0 : ℝ) 1, HasDerivAt
+      (fun t : ℝ => inner ℝ (fderiv ℝ (locA P b) (Vu a H τ i j t) (scaledN a H τ i j))
+        (gradient φ (Zu a P H τ b i j t)))
+      (inner ℝ (locSecond2 P b (Vu a H τ i j u) (scaledN a H τ i j) (scaledW a H τ i j))
+            (gradient φ (Zu a P H τ b i j u)) +
+          scaledR a H τ i j * inner ℝ (fderiv ℝ (locA P b) (Vu a H τ i j u) (scaledN a H τ i j))
+            (fderiv ℝ (gradient φ) (Zu a P H τ b i j u) (frameP a P H τ i j))) u := by
+    intro u _
+    have hVu : HasDerivAt (fun t : ℝ => Vu a H τ i j t) (scaledW a H τ i j) u :=
+      hasDerivAt_chord (scaledV a H τ i) (scaledV a H τ j) u
+    have hZu : HasDerivAt (fun t : ℝ => Zu a P H τ b i j t) (frameZ a P H τ b i - frameZ a P H τ b j) u :=
+      hasDerivAt_chord (frameZ a P H τ b i) (frameZ a P H τ b j) u
+    have hF : HasFDerivAt (fun w : Pos => fderiv ℝ (locA P b) w (scaledN a H τ i j))
+        (fderiv ℝ (fun w : Pos => fderiv ℝ (locA P b) w (scaledN a H τ i j)) (Vu a H τ i j u))
+        (Vu a H τ i j u) :=
+      ((locA_fn_contDiff P b (scaledN a H τ i j)).differentiable (by simp) _).hasFDerivAt
+    have hA := hF.comp_hasDerivAt u hVu
+    have hG := (gradient_differentiable hφ (Zu a P H τ b i j u)).hasFDerivAt.comp_hasDerivAt u hZu
+    have h := HasDerivAt.inner ℝ hA hG
+    refine HasDerivAt.congr_deriv h ?_
+    rw [frameZ_sub_frameP a P H τ b i j hr, map_smul, real_inner_smul_right, add_comm]
+    rfl
+  have hcont : Continuous (fun u : ℝ => inner ℝ
+      (locSecond2 P b (Vu a H τ i j u) (scaledN a H τ i j) (scaledW a H τ i j))
+      (gradient φ (Zu a P H τ b i j u)) +
+        scaledR a H τ i j * inner ℝ (fderiv ℝ (locA P b) (Vu a H τ i j u) (scaledN a H τ i j))
+          (fderiv ℝ (gradient φ) (Zu a P H τ b i j u) (frameP a P H τ i j))) := by
+    have hV : Continuous (fun u : ℝ => Vu a H τ i j u) :=
+      continuous_chord (scaledV a H τ i) (scaledV a H τ j)
+    have hZ : Continuous (fun u : ℝ => Zu a P H τ b i j u) :=
+      continuous_chord (frameZ a P H τ b i) (frameZ a P H τ b j)
+    have c1 : Continuous (fun u : ℝ => locSecond2 P b (Vu a H τ i j u) (scaledN a H τ i j)
+        (scaledW a H τ i j)) := (locSecond2_cont P b _ _).comp hV
+    have c2 : Continuous (fun u : ℝ => gradient φ (Zu a P H τ b i j u)) :=
+      (gradient_differentiable hφ).continuous.comp hZ
+    have c3 : Continuous (fun u : ℝ => fderiv ℝ (locA P b) (Vu a H τ i j u) (scaledN a H τ i j)) :=
+      ((locA_fn_contDiff P b (scaledN a H τ i j)).continuous).comp hV
+    have c4 : Continuous (fun u : ℝ => fderiv ℝ (gradient φ) (Zu a P H τ b i j u)
+        (frameP a P H τ i j)) :=
+      ((gradient_contDiff hφ).continuous_fderiv (by simp)).comp hZ |>.clm_apply continuous_const
+    exact (c1.inner c2).add (continuous_const.mul (c3.inner c4))
+  have hint := hcont.intervalIntegrable (μ := MeasureTheory.volume) (0 : ℝ) 1
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
+  rw [MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
+    hFTC]
+  simp only [Vu_one', Vu_zero', Zu_one', Zu_zero']
+
+end F3
+
 end RepulsiveChaos.StressChord

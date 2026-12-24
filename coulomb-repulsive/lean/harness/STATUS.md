@@ -115,3 +115,4 @@
 | BLOCKS GB2a-c | `activePrefix_card_succ`, `cap_induction`, `cap_all_times` | `Blocks/Entries/Induction.lean` | PROVED (chief), standard axioms |
 | RESTART-PROOFS RD8 | `upper_piece_valid` | `Restart/Shell/Upper.lean` | PROVED (haikuC32, haikuC35), standard axioms |
 | STRESS-CHORD F1 | `locA_facts` | `Stress/Chord/CorrectionLocal.lean` | PROVED (haikuC30), standard axioms |
+| STRESS-CHORD F2, F3 | `hessian_symm` (already in `Chord/Weights.lean`), `force_interpolation` | `Stress/Chord/CorrectionLocal.lean` | PROVED (haikuC30), standard axioms |
