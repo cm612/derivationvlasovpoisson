@@ -946,3 +946,5 @@ W1: coarse_centered_event: N³ time grid, conditional Bernstein with exact secon
 W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 after further partner deletion, exact interval integral identity. Kernel checked; only standard axioms.
 
 W1: coarse_disp_event: exact frozen signed displacement expression uniformly for all labels, both laws, and all ordered endpoints, outside e^-ap. Kernel checked; only standard axioms.
+
+W1: coarse_positive_assembly: all exact Coarse fields except disp, canonical inclusion at m0=2000, uniform constants and e^-ap probability. Kernel checked; only standard axioms.
