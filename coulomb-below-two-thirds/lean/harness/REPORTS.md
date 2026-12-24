@@ -1222,3 +1222,9 @@ Next: specialize the conditional second moment to the absolute envelope, then co
 
 ### W1 — force_difference_sum inputs
 All checked, standard axioms only: far secant for both kernels, far pair and far sum, contact Bker row and far aggregate; own full-force weighted dwell, other inner source terms, and exact refined near position identity with pair-excluded reference exterior and remaining mean share. This is the setup of manuscript S:refined, not yet the final probability/list assembly.
+
+### W2 — `S7.sign_matchings` probability checkpoint (22:34 UTC)
+
+The deterministic part is checked on `dot/w2`: `ChaosF.S7.signed_assign_cover` turns four whole-list bounds into the exact `SignMatch` cover, with restricted induced edge colouring and unique coverage. The remaining input is not just graph colouring: it is the high-probability weighted impulse bound in each of the four rows of L9130–9416, with no source labels deleted.
+
+The branch now checks the fixed-mark suffix mean and diagonal second moment `q τ² g`, all four tuple mass normalizations, root-restricted tree means, finite-tree row/column incidence, simultaneous disjoint tuple tests, and weighted placement trimming. Source replacement has a product Bernstein bound with the integrated squared two-sided envelope, proved by averaging out one independent source at a time; the associated Huber penalty replacement inequality and the colour-cylinder probabilities are checked. The repeated-source geometry has the two-ball estimate for different centres and its adjacent-interval integral (smaller radius cubed times larger radius squared). These modules build with standard axioms. The final weighted-impulse assembly, including the near/far split, the retained placement measure and the repeated-source summation, remains open. The frozen statement was not edited.
