@@ -1,5 +1,8 @@
 module
 public import RepulsiveChaos.Long.Affine
+public import RepulsiveChaos.Long.End.Prefix
+public import RepulsiveChaos.Long.End.Block
+public import RepulsiveChaos.Stress.Work
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -21,7 +24,7 @@ theorem negative_from_occupation (C : ℝ) (hC : 0 ≤ C) :
     ExteriorOccupation p a full C →
     ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
       negativeTentBudget p a full H s rho := by
-  sorry
+  exact LongEnd.negative_from_pointwise_occupation C hC
 
 /-- G13: complete prefix input. Fast and long estimates (F8,G12) apply on
 every prefix of the *same* A. The strict gap sigma/2 < delta/4 absorbs
@@ -34,7 +37,7 @@ theorem prefix_input_from_occupation (D delta sigma B Cocc : ℝ)
     p.T ≤ (p.N:ℝ)^(5/12:ℝ) →
     ∀ full : FullStress p a, full.Valid p a → ExteriorOccupation p a full Cocc →
       prefixInput p a (delta/4) Cinput := by
-  sorry
+  exact LongEnd.prefix_input_of_long D delta sigma B Cocc hD hdelta hdelta' hsigma hsigma' hB hC (long_passage_bound D delta sigma B hD hdelta hsigma (by linarith) hB)
 
 /-- D16: dimensionless estimates rescaled to physical velocity W and force
 scale s. The actual full dynamics and occupation furnish the input (G13);
@@ -60,6 +63,11 @@ theorem block_work_rescaled (delta sigma B Cocc Cscore Cbump Cext : ℝ)
         ∀ b : RemovableBumps, b.Valid p Cbump →
         W^2*|signedGrowingWork p a m (removableTest p b)| ≤
           C*(p.N:ℝ)^(delta/4)*((p.k:ℝ)^(3/2:ℝ)*W*s+(p.k:ℝ)^2*s^2)) := by
-  sorry
+  exact LongEnd.block_work_rescaled_of delta sigma B Cocc Cscore Cbump Cext hdelta
+    (prefix_input_from_occupation 5 delta sigma B Cocc (by norm_num) hdelta hdelta' hsigma hsigma' hB hCocc)
+    (fun Ci hCi => growing_work_bound 5 delta sigma B (delta/4) Ci Cscore
+      hdelta (by norm_num) hsigma (by linarith) hB (by positivity) (by linarith) hCi hCscore)
+    (fun Ci hCi => removable_work_bound 5 delta sigma B (delta/4) Ci Cbump Cext
+      hdelta (by norm_num) hsigma (by linarith) hB (by positivity) (by linarith) hCi hCbump hCext)
 
 end RepulsiveChaos
