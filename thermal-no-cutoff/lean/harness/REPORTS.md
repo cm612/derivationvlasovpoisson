@@ -563,3 +563,8 @@ existing `velocity_integration` and `l2_bound` root proofs assigned
 to other writers; `*_of` versions have standard axioms only. No new
 sorries or changed frozen statements. On those two upstream closures
 the root proofs will become unconditional. Proceeding with Motion.
+### W1 — 2026-12-24 11:38 UTC — CH-1 long-time arithmetic
+- `Chaos/Prelude/Arithmetic.lean`: exact `exp_Tlong`, `Tlong_pos`, `lt_loss_tendsto` compiled with pinned Lean and strict options, each `#print axioms` standard only. The time-loss estimate uses (M_N e^{AT_N} ≤ κ log N), the floor tends to infinity, and (log N N^{-1/2} → 0). Together with `ArithmeticCore`, the full CH-1 arithmetic is closed.
+
+### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
+- `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
