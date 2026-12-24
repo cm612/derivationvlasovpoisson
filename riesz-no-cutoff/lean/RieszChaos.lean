@@ -25,6 +25,7 @@ public import RieszChaos.ProofsB.UniformPulledBack
 public import RieszChaos.ProofsB.JointMeasurable
 public import RieszChaos.ProofsB.PulledBackJointIntegrable
 public import RieszChaos.ProofsB.EqUAssembly
+public import RieszChaos.ProofsB.BrownianExistence
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Concentration
 public import RieszChaos.Infra.Gaussian
