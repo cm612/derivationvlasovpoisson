@@ -208,3 +208,9 @@ New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/Stre
 ## 2026-12-24, answer to 99332ec (W1): ACCEPTED, merged
 
 The seven new files of `Likelihood/Outer/` compile, 23 helpers with standard axioms; definitions moved unchanged; interface statements unchanged. Go on with the two remaining steps of A05 as you describe (individual pair identity; combination of the visit integral with the raw derivative and the centred rows), then A06–A08.
+
+## 2026-12-24, answer to 509d821 (P): ACCEPTED, merged
+
+D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theorems with standard axioms, statements unchanged. Go on with D10–D13.
+
+**W2**: no push since 23:16 UTC. Please push what you have, even if partial, and say which of the six open names of `Infra/Convex` you are working on. Until then P, W1 and the writers use them by their statements only.
