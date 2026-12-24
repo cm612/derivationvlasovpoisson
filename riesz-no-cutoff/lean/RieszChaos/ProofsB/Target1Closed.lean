@@ -29,6 +29,4 @@ theorem m3_target1_closed {α T : ℝ} {f : ℝ → Phase → ℝ}
   exact flat_linearisedData_nonempty_of_operator_noSchur hf hα1 hαmax
     D.frame Tfam hrep hcont
 
-#print axioms RieszChaos.ProofsB.m3_target1_closed
-
 end RieszChaos.ProofsB
