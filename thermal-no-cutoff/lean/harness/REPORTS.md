@@ -477,3 +477,11 @@ Uniform far-field first and second moments C and C/ℓ, iid centered
 vector row bound via the three scalar variances, exact ℓ³=q arithmetic
 and omitted-self bias q give the conditional O(ℓ) estimate. Next global
 row assembly and near-field bias.
+
+### P — PT-1 full far estimate and bias
+`Paths/Force/{FarAssembly,Bias}.lean` built; `row_meas`, exact
+`fe_far`, and `far_bias` have only standard axioms. Integrating
+the omitted-self iid row bound proves the full empirical average.
+The mean truncation bias controls the singular core a.e. via
+the checked gradient integrability and countable singular set;
+no differentiation of the truncated kernel is needed.
