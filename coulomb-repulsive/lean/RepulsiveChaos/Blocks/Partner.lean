@@ -8,16 +8,16 @@ namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
 
-/-- (RC3) Count of crossing partners by speed bin (deterministic from the free-ball hypothesis): fix `i` and `a ≤ v ≤ len`, `U > 0`.  The number of labels `j ∉ blockActive b es v`, with initial relative speed in `[U, 2U)` to `i`
+/-- (RC3 strong form, used by RC6) Count of labels `j` that are inactive, with `i`, at some time of `[a,v]` (no condition at `v`): fix `i` and `a ≤ v ≤ len`, `U > 0`.  The number of labels `j ∉ blockActive b es v`, with initial relative speed in `[U, 2U)` to `i`
 whose physical path comes within `gR` of `i`'s on `[a,v]` is `≤ C L³ (1 + (v-a) U/gR)` (slices of free time `gR/(8U)`, regular displacement `C₀H² < gR/10`, `≤ Cb L³` labels per free `10 gR`-ball). -/
-theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
+theorem crossing_partner_count_strong (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.C₀ = C₀ → b.initial ∈ goodInitial b.δ b.σ → b.len ≤ blockH N →
     (∀ u ∈ Icc 0 b.len, ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ b.omitted ∧
         ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cb*(logScale N)^3) →
     ∀ es, EntryTraceValid b es → ∀ i : Fin N, ∀ a v : ℝ, a ∈ Icc 0 b.len → v ∈ Icc a b.len → ∀ U : ℝ, 0 < U →
-      ((Finset.univ.filter (fun j => j ∉ blockActive b es v ∧ ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+      ((Finset.univ.filter (fun j => ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
         U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
-        ∃ u ∈ Icc a v, i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)).card:ℝ) ≤
+        ∃ u ∈ Icc a v, j ∉ blockActive b es u ∧ i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)).card:ℝ) ≤
         C*(logScale N)^3*(1+(v-a)*U/groupRadius N) := by
   refine ⟨8 * |Cb|+1, by positivity, 2 + ⌈Real.exp (10* |C₀|)⌉₊, ?_⟩
   intro N hN b hbδ hbC hgood hlen hball es hes i a v ha hv U hU
@@ -93,13 +93,13 @@ theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 
     have h2 : Cb * (logScale N)^3 ≤ |Cb| * (logScale N)^3 :=
       mul_le_mul_of_nonneg_right (le_abs_self _) hL3
     linarith
-  have hsub : (Finset.univ.filter (fun j => j ∉ blockActive b es v ∧ ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+  have hsub : (Finset.univ.filter (fun j => ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
         U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
-        ∃ u ∈ Icc a v, i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)) ⊆
+        ∃ u ∈ Icc a v, j ∉ blockActive b es u ∧ i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)) ⊆
         (Finset.range (K+1)).biUnion T := by
     intro j hj
     rw [Finset.mem_filter] at hj
-    obtain ⟨_, hjv, _, _, hs2, u, hu, hiu, hduv⟩ := hj
+    obtain ⟨_, _, _, hs2, u, hu, hjU, hiu, hduv⟩ := hj
     have hu_a : a ≤ u := hu.1
     have hu_v : u ≤ v := hu.2
     obtain ⟨k, hk⟩ : ∃ k : ℕ, k = ⌊(u-a)/ΔT⌋₊ := ⟨_, rfl⟩
@@ -118,9 +118,9 @@ theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 
     have hgk_mem : g k ∈ Icc 0 b.len := hgmem k hkK
     have hiA : i ∉ blockActive b es (g k) := fun h => hiu (blockActive_mono b es hgk_le h)
     have hjA : j ∉ blockActive b es (g k) :=
-      fun h => hjv (blockActive_mono b es (le_trans hgk_le hu_v) h)
+      fun h => hjU (blockActive_mono b es hgk_le h)
     have hu_mem : u ∈ Icc 0 b.len := ⟨le_trans ha0 hu_a, le_trans hu_v hv_len⟩
-    have hjAu : j ∉ blockActive b es u := fun h => hjv (blockActive_mono b es hu_v h)
+    have hjAu : j ∉ blockActive b es u := hjU
     have hiDev := dev (g k) hgk_mem i hiA
     have hjDev := dev (g k) hgk_mem j hjA
     have huiDev := dev u hu_mem i hiu
@@ -179,9 +179,9 @@ theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 
       linarith [n3, hStep, hiDev', hs0C]
     exact Finset.mem_biUnion.2 ⟨k, Finset.mem_range.2 (by omega), hmem⟩
   -- counting over the slices
-  have hc1 : ((Finset.univ.filter (fun j => j ∉ blockActive b es v ∧ ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+  have hc1 : ((Finset.univ.filter (fun j => ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
         U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
-        ∃ u ∈ Icc a v, i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)).card : ℝ) ≤
+        ∃ u ∈ Icc a v, j ∉ blockActive b es u ∧ i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)).card : ℝ) ≤
         (((Finset.range (K+1)).biUnion T).card : ℝ) := by
     exact_mod_cast Finset.card_le_card hsub
   have hc2 : (((Finset.range (K+1)).biUnion T).card : ℝ) ≤
@@ -209,5 +209,32 @@ theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 
   have hcast : ((K + 1 : ℕ) : ℝ) = (K:ℝ)+1 := by push_cast; ring
   rw [hcast] at hc4
   linarith [hc1, hc2, hc4, hfin1, eq, hM]
+
+/-- (RC3) Count of crossing partners by speed bin (deterministic from the free-ball hypothesis): fix `i` and `a ≤ v ≤ len`, `U > 0`.  The number of labels `j ∉ blockActive b es v`, with initial relative speed in `[U, 2U)` to `i`
+whose physical path comes within `gR` of `i`'s on `[a,v]` is `≤ C L³ (1 + (v-a) U/gR)` (slices of free time `gR/(8U)`, regular displacement `C₀H² < gR/10`, `≤ Cb L³` labels per free `10 gR`-ball). -/
+theorem crossing_partner_count (δ Cb C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.C₀ = C₀ → b.initial ∈ goodInitial b.δ b.σ → b.len ≤ blockH N →
+    (∀ u ∈ Icc 0 b.len, ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ b.omitted ∧
+        ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cb*(logScale N)^3) →
+    ∀ es, EntryTraceValid b es → ∀ i : Fin N, ∀ a v : ℝ, a ∈ Icc 0 b.len → v ∈ Icc a b.len → ∀ U : ℝ, 0 < U →
+      ((Finset.univ.filter (fun j => j ∉ blockActive b es v ∧ ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+        U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
+        ∃ u ∈ Icc a v, i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)).card:ℝ) ≤
+        C*(logScale N)^3*(1+(v-a)*U/groupRadius N) := by
+  obtain ⟨C, hC, N₀, hstrong⟩ := crossing_partner_count_strong δ Cb C₀ hδ hδ'
+  refine ⟨C, hC, N₀, fun N hN b hbδ hbC hgood hlen hball es hes i a v ha hv U hU => ?_⟩
+  refine le_trans ?_ (hstrong N hN b hbδ hbC hgood hlen hball es hes i a v ha hv U hU)
+  have hsubset : (Finset.univ.filter (fun j => j ∉ blockActive b es v ∧ ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+        U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
+        ∃ u ∈ Icc a v, i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)) ⊆
+      (Finset.univ.filter (fun j => ¬ sameLaunchGroup b.δ (blockInitial b) i j ∧
+        U ≤ pairSpeed (blockInitial b) i j ∧ pairSpeed (blockInitial b) i j < 2*U ∧
+        ∃ u ∈ Icc a v, j ∉ blockActive b es u ∧ i ∉ blockActive b es u ∧ pairDist (blockPath b u) i j ≤ groupRadius N)) := by
+    intro j hj
+    rw [Finset.mem_filter] at hj ⊢
+    obtain ⟨_, hjv, hsl, h1, h2, u, hu, hiu, hd⟩ := hj
+    exact ⟨Finset.mem_univ _, hsl, h1, h2, u, hu,
+      fun h => hjv (blockActive_mono b es hu.2 h), hiu, hd⟩
+  exact_mod_cast Nat.cast_le.2 (Finset.card_le_card hsubset)
 
 end RepulsiveChaos
