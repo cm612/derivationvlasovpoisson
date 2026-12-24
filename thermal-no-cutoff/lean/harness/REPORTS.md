@@ -25,3 +25,7 @@ GATE E1 READY
 
 Source base d8972f1f8bb535e895d8e534bde940ef01008cee; Part D D1 checkpoint 434fe464616c5bbb06785d76f361bd74099cbc37. Current report is in enclosing E1 commit.
 PLAN.md inventories all claims and dependency groups; AUDIT-TEX.md checks each argument, including proof of needed entropy tensorisation/resampling, actual Green construction/PSD, stopped law and Gaussian cancellation. DECISIONS.md proposes exact geometry, density, lifetime and entropy conventions. STATEMENT_ISSUE: rem:fixed must handle coincident prescribed positions (recommend explicit distinct hypothesis for this intermediate remark, or +infty potential giving zero negative exponential). No headline counterexample found. All proof nodes OPEN; no Lean files or axiom checks at this phase. Recommend approval of conventions and priority K1,F1/F2,P4,K3,A5. Await D1 decision in main ORDERS.md; do not begin D2 or E2 without approval.
+
+## 2026-12-24, 09:32 UTC, W1: GB3 proved
+
+`ThermalChaos/Infra/Torus/Newton.lean`: `gb_inv_radius_distribution` (exact plan statement) compiled with pinned Lean 4.37.0; #print axioms gives only propext, Classical.choice, Quot.sound. The proof uses the smooth exterior Newton potential `invRadius-localNewton`, whose Laplacian is `-localSource`, and the known mass 4π of the source. Scaling, compact-support Green identity (also axiom-clean), and dominated convergence close the distributional identity without a spherical boundary theorem. Next GB5–GB7.
