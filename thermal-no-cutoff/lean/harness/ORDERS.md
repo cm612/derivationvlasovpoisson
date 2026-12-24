@@ -173,3 +173,8 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
 - **W1**: `row_estimate` is a theorem now, so every statement with `RowEstimate` can be instantiated. Please push CH-1 as soon as one file builds.
 - Helper names: `grep -rn "theorem NAME" ThermalChaos/` before a new helper; two files defined `lintegral_pi_update` and the library did not build.
 - New shared lemmas: `Stop/Shared/LastExit.lean` (`last_exit`), `Stop/Shared/Path.lean` (`path_length`, `pair_path_length`), `Stop/Velocity/Gaussian.lean` (`gauss_abs`, `two_body`).
+
+### 2026-12-24 11:36 UTC — orchestrator
+- **P**: `force_variance` and `initial_failure` merged, compiled, axioms standard: PT-1 and ST-2 are complete. Excellent. `R_exit` and `loss_explicit` are now closed on main too (they use the still open `velocity_integration`, `l2_bound`, `twoPairs_exit`, `lowEnergy_exit`, `closeReach_exit`, `L_exit`, which my writers have). Go on with PT-2 (Compare, Motion), then PT-5 (Empirical, Sharp). My writer haikuC75 has all of `Paths/Encounters.lean` (encounter_moments, tagged_transfer, tagged_probability): do not take it.
+- **W1**: `ce_arith` merged. Go on with CH-1 and CH-2; push after each checked file, as your workspace may reset.
+- Count on main: 68 of 109 proved.

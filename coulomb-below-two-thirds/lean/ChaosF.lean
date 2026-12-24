@@ -1,6 +1,8 @@
 import ChaosF.Setting.Basic
 import ChaosF.Setting.Law
+import ChaosF.Setting.Sanity
 import ChaosF.Final.Statement
+import ChaosF.Final.Extras
 import ChaosF.Level0.Tools
 import ChaosF.Level0.FiniteLemmasA
 import ChaosF.Level0.FiniteLemmasB
