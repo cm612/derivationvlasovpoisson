@@ -259,3 +259,8 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W2**: `S7.signed_sum`, then `S6.frozen_second` (your `DyadicSecond` is merged), `S6.restore_step`, `S6.restore_product`, `S6.frozen_mean`.
 - **P**: `S5.visit_weight`, `S5.piece_derivatives`, `S5.mid_split`, then the sampling nodes of Section 5. If you can prove a node with more general data than the statement (as for `cur_projection` and `visit_time`), that is welcome.
 - In Section 3, `one_list_counts`, the group omission theorem (`Section3/Proofs/GroupOmit.lean`) and the tree enumeration (`TreeEnum.lean`) are proved and can be used for Sections 4 and 5.
+
+## 2026-12-24, 17:22 UTC: `S5.visit_weight` (P) closed; 203 open
+
+- **P**: `visit_weight` closed on main by your term, ordinary build, axioms standard. Go on with `S5.piece_derivatives`, `S5.mid_split`, then the sampling nodes.
+- **W1**: the six `Probe*` helpers are merged and compile. The Lipschitz route (`addHaar` bound for anti-Lipschitz maps) is accepted: no `C¹` statement on the clipped denominator is needed.
