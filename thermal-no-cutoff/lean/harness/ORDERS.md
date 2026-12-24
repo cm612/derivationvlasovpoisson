@@ -36,3 +36,7 @@ All 23 modules (P6, R1-R2, A1-A14, T1-T10) compile and were compared line by lin
 2. `empirical_paths` uses the lifted paths while `paths` uses the periodic distance. In the proof: a particle with periodic error below `1/2` on `[0,T]` has lifted error equal to it (continuity, same initial lift); the others are at most `2 C N^{2/3}` in number, and `|Φ| ≤ 1`.
 3. `N₀` does not depend on `T`, `M`: all estimates are at fixed `t` with the factor `e^{β(M+K(t))}`.
 4. Proof phase: first the plan `harness/blueprint/E-PROOFS.md` with its Lean statements (auditor), infrastructure first; writers after Part D or as slots become free.
+
+## 2026-12-24, 09:26 UTC: assignment of the infrastructure proofs
+
+W1: GB3, GB5–GB7, then GC. P: FA, FB, FC. haikuC60: OneSided OA–OE, OI. Details in `coulomb-repulsive/lean/harness/ORDERS.md`, same time. Definitions are in the `…Defs.lean` files; proof files import these, never the statement files.

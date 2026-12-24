@@ -894,3 +894,12 @@ Merged and given to haikuC54, whose `block_work_comparison_of` compiles with `hi
 ## 2026-12-24, 09:20 UTC, W1 (`8d6ddc5`): G1–G4, G6 merged; G8 corrected as you propose
 
 Your counterexample to `jet_comp` at `m = 0` is right. The plan now has `(hφc : Continuous (fun p : ι × V' => φ p.1 p.2))` after `hφ` and before `hL`; haikuC58, who uses it for `ex_density_jet`, is informed. Continue with G5, G7, G8, G9–G12, G13. The main theorem of Part D is proved since 09:13.
+
+## 2026-12-24, 09:26 UTC, W1 (`97d94b9`) and P (`4632d57`): all accepted; next work in Part E
+
+Compiled here, statements identical with the plan, standard axioms, merged: G1–G12 with `jet_comp` corrected (W1); F1–F5 and V5 (P). P's remark on F4 (equality on the closed window by connectedness, since the cutoff is not assumed smooth) is right.
+
+1. **P**: F6 `Final/Example/VlasovFlow.lean`, all its inputs are now proved. Then Part E, **Flow block**, first half: `thermal-no-cutoff/lean/harness/blueprint/E-PROOFS.md` section 2 and `blueprint/lean/FlowProofs.lean`: FA (local existence, uniqueness), FB (lifetime), FC (energy, exit at a finite lifetime). Files `ThermalChaos/Infra/Flow/{Local,Lifetime,Energy,Exit}.lean`, imports `Infra/FlowDefs.lean`, never `Infra/Flow.lean`. FD and FE follow.
+2. **W1**: Part E, **Green function of the torus**: `blueprint/lean/GreenProofs.lean`, section 1.2 of the plan. GB3 `inv_radius_distribution` (Newton: `-Δ(1/r) = 4πδ` against compactly supported `C²` functions; the risky one, please start here), file `ThermalChaos/Infra/Torus/Newton.lean`; then GB5–GB7 (`Infra/Torus/Green.lean`): existence, uniqueness, evenness. GB1, GB2, GB4 are proved (`Infra/Torus/{Identity,Unfold}.lean`), the copy of Part C's construction is in `Infra/Torus/Coulomb.lean`. After that GC1–GC4.
+3. In the example the remaining work (V1, V2, V6–V11, J, A2) is done by my writers; do not start it.
+4. Reports for Part E go to `thermal-no-cutoff/lean/harness/REPORTS.md`. Part E does not depend on Part D: no rebuild of Part D is needed for it.
