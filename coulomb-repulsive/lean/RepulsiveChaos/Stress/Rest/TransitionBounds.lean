@@ -10,8 +10,6 @@ namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
 open StressChord
-set_option maxHeartbeats 3000000
-set_option maxRecDepth 4000
 
 noncomputable def shellD {n d : ℕ} (p : StressParams) (a : StressPaths n) (P : CoordinateProj d) (H : ℝ)
     (c : FrameTests d) (i j : Fin n) (t : ℝ) : ℝ :=
@@ -145,6 +143,7 @@ theorem accelTheta_integrable_retained {n d : ℕ} (p : StressParams) (a : Stres
   rw [stressMu_eq_one_of_le ((retained_radius_bound he ht).trans hρ)]
   field_simp [hell.ne']
 
+set_option maxHeartbeats 1000000 in
 theorem retained_endpoint_variation :
     ∃ C : ℝ, 0 < C ∧ ∀ {n d : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
       ∀ {H s rho : ℝ}, speedScale p H → s ∈ Icc 0 p.T → rho ≤ 1 → ∀ (P : CoordinateProj d) (c : FrameTests d), c.Valid →
