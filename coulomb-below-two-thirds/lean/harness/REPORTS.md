@@ -237,3 +237,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior mixture integral
 `mixture_test_moment`, `mixture_density_affinity_test` checked with standard axioms. Integrates componentwise moment bounds in the discarded coordinates via Tonelli, then applies opposite tests to the marginal. No measurable choice of Gaussian components or quadratics is needed.
+
+### W1 — B posterior local fits
+`localGaussianFit_of_good`, `LocalGaussianFit.moment` checked standard axioms only. Local fit records both multiplicative bounds, exact translated Gaussian density up to a scalar and cube Gaussian mass. It follows from the good-point Taylor bound and the half-trimmed Gaussian-tail estimate, and transfers any measurable nonnegative test.

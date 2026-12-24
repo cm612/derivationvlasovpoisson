@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section2.Proofs.LikRateEqScoreSum
 public import ChaosF.Section2.Proofs.LikLikelihoodTransfer
 public import ChaosF.Section2.Proofs.LikStopTimeFacts
 public import ChaosF.Section2.Proofs.LikExceptionalTimes
@@ -36,8 +37,8 @@ Route: the projections of `H_t(K_ε)` are `A_t·(K_ε * ρ_t)` (the other term v
 theorem rate_eq_scoreSum (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad C c : ℝ) :
     ∃ B : ℝ, 0 < B ∧ ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad C c f → ∀ N : ℕ, 2 ≤ N →
       ∀ t ∈ Icc 0 T, ∀ Z : Config N,
-        |General.likelihoodRate (coreForce ζ (coreRadius β N)) f t Z - scoreSum f (coreForce ζ (coreRadius β N)) t Z| ≤ B := by
-  sorry
+        |General.likelihoodRate (coreForce ζ (coreRadius β N)) f t Z - scoreSum f (coreForce ζ (coreRadius β N)) t Z| ≤ B :=
+  Proofs.rate_eq_scoreSum_proof ζ hζ T pad C c
 
 /-- **F-L3**: the stopping time is measurable, before it `Λ ≤ H`, and `Λ = H` there if it is `< T`. -/
 theorem stopTime_facts {K : Pos → Pos} (hK : General.FlowKernel K) {T pad C c H : ℝ} (hH : 0 < H) {f : ℝ → Phase → ℝ}
