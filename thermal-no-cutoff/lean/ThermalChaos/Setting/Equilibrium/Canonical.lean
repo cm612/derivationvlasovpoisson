@@ -158,4 +158,120 @@ theorem ec_stationary (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C : �
     rw [real_inner_comm z.2 (E g s ρ z.1)]
     ring
 
+/-- The weight is nonnegative. -/
+theorem ec_W_nonneg (g : Geometry) (x : Pos) : 0 ≤ W g x := by
+  cases g with
+  | torus => simp [W]
+  | trap ω => unfold W; positivity
+
+/-- Integrability of `exp(−β W)` on the position space. -/
+theorem ec_expW_integrable (g : Geometry) (hg : ValidGeometry g) (β : ℝ) (hβ : 0 < β) :
+    Integrable (fun x : Position g => Real.exp (-β * W g x.val)) (positionMeasure g) := by
+  refine (integrable_position_iff g (fun x => Real.exp (-β * W g x))).2 ?_
+  cases g with
+  | torus =>
+    have hfun : (fun x : Pos => Real.exp (-β * W .torus x)) = fun _ => (1 : ℝ) := by
+      funext x
+      simp [W]
+    rw [hfun, positionDomain]
+    exact integrableOn_const cell_volume_lt_top.ne
+  | trap ω =>
+    have hω : 0 < ω := hg
+    have hc : 0 < β * ω ^ 2 / 2 := by positivity
+    have hG := (ea_gaussian (β * ω ^ 2 / 2) hc).1
+    have hfun : (fun x : Pos => Real.exp (-β * W (.trap ω) x)) =
+        fun x : Pos => Real.exp (-(β * ω ^ 2 / 2) * ‖x‖ ^ 2) := by
+      funext x
+      unfold W
+      congr 1
+      ring
+    rw [hfun]
+    exact (integrableOn_univ).2 hG
+
+/-- Elementary Gaussian estimate `r e^{−c r²} ≤ 1/(2√c)`. -/
+theorem ec_gauss_mul_le (c : ℝ) (hc : 0 < c) (r : ℝ) (hr : 0 ≤ r) :
+    r * Real.exp (-(c * r ^ 2)) ≤ 1 / (2 * √c) := by
+  have h1 : Real.exp (-(c * r ^ 2)) ≤ 1 / (1 + c * r ^ 2) := by
+    rw [Real.exp_neg, one_div]
+    exact inv_anti₀ (by positivity) (by linarith [Real.add_one_le_exp (c * r ^ 2)])
+  have hs : 0 < √c := Real.sqrt_pos.2 hc
+  have hsq : √c ^ 2 = c := Real.sq_sqrt hc.le
+  have hcr : c * r ^ 2 = (√c * r) ^ 2 := by rw [mul_pow, hsq]
+  have h2 : r / (1 + c * r ^ 2) ≤ 1 / (2 * √c) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [sq_nonneg (√c * r - 1)]
+  calc r * Real.exp (-(c * r ^ 2)) ≤ r * (1 / (1 + c * r ^ 2)) := mul_le_mul_of_nonneg_left h1 hr
+    _ = r / (1 + c * r ^ 2) := by ring
+    _ ≤ 1 / (2 * √c) := h2
+
+/-- EC3 (corrected). Uniform bounds of the canonical density, and of `‖x‖ ρ̃` in the trap case. -/
+theorem ec_canonical_bounds (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C : ℝ) (hβ : 0 < β) (hC : 0 < C) :
+    ∃ K₀ K₁ : ℝ, 0 < K₀ ∧ 0 < K₁ ∧ ∀ ρ : Position g → ℝ, probabilityDensity g C ρ → ∀ x : Pos,
+      canonicalRho g s β ρ x ≤ K₀ ∧ (∀ ω : ℝ, g = .trap ω → ‖x‖ * canonicalRho g s β ρ x ≤ K₁) := by
+  obtain ⟨U₀, hU₀, hsh⟩ := ea_shape_bounds g hg s β C hβ hC
+  have hI := ec_expW_integrable g hg β hβ
+  have hZ : 0 < ∫ x : Position g, Real.exp (-β * W g x.val) ∂positionMeasure g :=
+    integral_pos_of_pos_fun g (fun x : Position g => Real.exp (-β * W g x.val))
+      (fun x => Real.exp_pos _) hI
+  set Z := ∫ x : Position g, Real.exp (-β * W g x.val) ∂positionMeasure g with hZdef
+  set K₀ := Real.exp (β * U₀) / (Real.exp (-(β * U₀)) * Z) with hK₀
+  have hK₀pos : 0 < K₀ := by positivity
+  have hKe : K₀ * (Real.exp (-(β * U₀)) * Z) = Real.exp (β * U₀) := by
+    rw [hK₀]
+    field_simp
+  have hdom : ∀ ρ : Position g → ℝ, probabilityDensity g C ρ → ∀ x : Pos,
+      canonicalRho g s β ρ x ≤ K₀ * Real.exp (-β * W g x) := by
+    intro ρ hρ x
+    obtain ⟨hint, hpos⟩ := thermalNorm_facts_proof g hg s β C hβ hC ρ hρ
+    have hlow : Real.exp (-(β * U₀)) * Z ≤ thermalNorm g s β ρ := by
+      unfold thermalNorm
+      calc Real.exp (-(β * U₀)) * Z
+          = ∫ y : Position g, Real.exp (-(β * U₀)) * Real.exp (-β * W g y.val) ∂positionMeasure g := by
+            rw [integral_const_mul]
+        _ ≤ ∫ y : Position g, thermalShape g s β ρ y.val ∂positionMeasure g := by
+            apply integral_mono ((ec_expW_integrable g hg β hβ).const_mul _) hint
+            intro y
+            have h := (hsh ρ hρ y.val).1
+            rw [show -β * U₀ - β * W g y.val = -(β * U₀) + -β * W g y.val by ring, Real.exp_add] at h
+            exact h
+    have hup : thermalShape g s β ρ x ≤ Real.exp (β * U₀) * Real.exp (-β * W g x) := by
+      have h := (hsh ρ hρ x).2
+      rw [show β * U₀ - β * W g x = β * U₀ + -β * W g x by ring, Real.exp_add] at h
+      exact h
+    unfold canonicalRho
+    rw [div_le_iff₀ hpos]
+    have h2 : K₀ * Real.exp (-β * W g x) * (Real.exp (-(β * U₀)) * Z) =
+        Real.exp (β * U₀) * Real.exp (-β * W g x) := by
+      rw [← hKe]; ring
+    calc thermalShape g s β ρ x ≤ Real.exp (β * U₀) * Real.exp (-β * W g x) := hup
+      _ = K₀ * Real.exp (-β * W g x) * (Real.exp (-(β * U₀)) * Z) := h2.symm
+      _ ≤ K₀ * Real.exp (-β * W g x) * thermalNorm g s β ρ :=
+          mul_le_mul_of_nonneg_left hlow (by positivity)
+  have hK1 : ∃ K₁ : ℝ, 0 < K₁ ∧ ∀ ω : ℝ, g = .trap ω → ∀ ρ : Position g → ℝ,
+      probabilityDensity g C ρ → ∀ x : Pos, ‖x‖ * canonicalRho g s β ρ x ≤ K₁ := by
+    cases g with
+    | torus => exact ⟨1, one_pos, fun ω h => nomatch h⟩
+    | trap ω' =>
+      have hω' : 0 < ω' := hg
+      have hc : 0 < β * ω' ^ 2 / 2 := by positivity
+      refine ⟨K₀ / (2 * √(β * ω' ^ 2 / 2)), by positivity, fun ω h ρ hρ x => ?_⟩
+      have hω : ω = ω' := (Geometry.trap.inj h).symm
+      subst hω
+      have hdx := hdom ρ hρ x
+      have hWx : -β * W (.trap ω) x = -(β * ω ^ 2 / 2 * ‖x‖ ^ 2) := by unfold W; ring
+      rw [hWx] at hdx
+      have hg1 := ec_gauss_mul_le (β * ω ^ 2 / 2) hc ‖x‖ (norm_nonneg _)
+      calc ‖x‖ * canonicalRho (.trap ω) s β ρ x
+          ≤ ‖x‖ * (K₀ * Real.exp (-(β * ω ^ 2 / 2 * ‖x‖ ^ 2))) :=
+            mul_le_mul_of_nonneg_left hdx (norm_nonneg _)
+        _ = K₀ * (‖x‖ * Real.exp (-(β * ω ^ 2 / 2 * ‖x‖ ^ 2))) := by ring
+        _ ≤ K₀ * (1 / (2 * √(β * ω ^ 2 / 2))) := mul_le_mul_of_nonneg_left hg1 hK₀pos.le
+        _ = K₀ / (2 * √(β * ω ^ 2 / 2)) := by ring
+  obtain ⟨K₁, hK₁, hK₁b⟩ := hK1
+  refine ⟨K₀, K₁, hK₀pos, hK₁, fun ρ hρ x => ⟨?_, fun ω hω => hK₁b ω hω ρ hρ x⟩⟩
+  refine (hdom ρ hρ x).trans ?_
+  have hexp : Real.exp (-β * W g x) ≤ 1 :=
+    Real.exp_le_one_iff.2 (by rw [neg_mul]; exact neg_nonpos.2 (mul_nonneg hβ.le (ec_W_nonneg g x)))
+  exact mul_le_of_le_one_right hK₀pos.le hexp
+
 end ThermalChaos.EquilibriumProofs
