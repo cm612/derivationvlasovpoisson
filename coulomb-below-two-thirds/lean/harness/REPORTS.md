@@ -264,3 +264,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior masking
 `maskDensity_measurable`, `marginalDensity_mask_add`, `marginalDensity_mass` checked; measurable retained/discarded masks add back to the original marginal, and marginal mass equals integrated joint mass.
+
+### W1 — B posterior product likelihood local Gaussian fit
+`product_local_fit` kernel checked, standard axioms: good-point Hessian, third derivative and precision variation directly give a local Gaussian fit for the product likelihood.
