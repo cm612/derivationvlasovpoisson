@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Stress.Chord.CorrectionDefs
 public import RepulsiveChaos.Stress.Rest.PairSpecialize
 public import RepulsiveChaos.Stress.Rest.Budgets
+public import RepulsiveChaos.Stress.Rest.CorrectionBound
 
 @[expose] public section
 namespace RepulsiveChaos.StressChord
@@ -481,5 +482,96 @@ theorem remCD_budget :
       · exact hI.2.1.mono_set (Icc_subset_Icc_right hs.2)
       · exact hI.1.mono_set (Icc_subset_Icc_right hs.2)
     _ ≤ _ := mul_le_mul_of_nonneg_right (div_le_self (by positivity) (by nlinarith)) hnn
+
+theorem correctionC_uniform {p : StressParams} {H r : ℝ} (hp : p.Valid) (hH : 1 ≤ H) (hr : 0 ≤ r) :
+    |correctionC p H r| ≤ 3*p.lam := by
+  obtain ⟨_,_,_,_,_,hs0,hs1,hl,_⟩ := hp
+  have he0 : 0 ≤ ell p H := by unfold ell; positivity
+  have he : ell p H ≤ p.lam := by unfold ell; exact div_le_self hl.le (by nlinarith)
+  have hd : 0 < 2-p.sigma := by linarith
+  have hi0 : 0 ≤ 1/(2-p.sigma) := by positivity
+  have hi1 : 1/(2-p.sigma) ≤ 1 := div_le_one_of_le₀ (by linarith) hd.le
+  have hθ := smoothSwitch_mem_Icc (2*r-1)
+  change 0 ≤ stressTheta r ∧ stressTheta r ≤ 1 at hθ
+  unfold correctionC
+  rw [abs_mul,abs_of_nonneg he0]
+  split_ifs with h
+  · have hpow0 := Real.rpow_nonneg hr (2-p.sigma)
+    have hpow1 : r^(2-p.sigma) ≤ 1 := Real.rpow_le_one hr h hd.le
+    have ha : 0 ≤ (1+1/(2-p.sigma))*stressTheta r := mul_nonneg (by positivity) hθ.1
+    have hb : 0 ≤ r^(2-p.sigma)/(2-p.sigma) := by positivity
+    have hab : (1+1/(2-p.sigma))*stressTheta r ≤ 2 :=
+      (mul_le_of_le_one_right (by positivity) hθ.2).trans (by linarith)
+    have hbb : r^(2-p.sigma)/(2-p.sigma) ≤ 1 :=
+      (div_le_div_of_nonneg_right hpow1 hd.le).trans hi1
+    have hmain : |(1+1/(2-p.sigma))*stressTheta r-r^(2-p.sigma)/(2-p.sigma)| ≤ 3 := by
+      rw [abs_le]; constructor <;> linarith
+    exact (mul_le_mul_of_nonneg_left hmain he0).trans (by linarith)
+  · have hr1 : 1 < r := lt_of_not_ge h
+    have hi : r⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hr1.le
+    rw [abs_of_nonneg (inv_nonneg.mpr hr)]
+    exact (mul_le_of_le_one_right he0 hi).trans (by linarith)
+
+/-- F14: frame-summed endpoint values (uniform in the number of frames). -/
+theorem phi_boundary :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {n d : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
+      ∀ (P : CoordinateProj d) {H s : ℝ}, speedScale p H → s ∈ Icc 0 p.T →
+      ∀ c : FrameTests d, c.Valid → ∀ τ ∈ Icc 0 (H * s),
+      ∑ b ∈ c.frames, |corrPhi p a P H τ c b| ≤ C * (p.k + p.lam * (p.k : ℝ) ^ 2) := by
+  obtain ⟨C,hC,hframe⟩ := theta_frame_sum
+  obtain ⟨CI,hCI,hbound⟩ := StressRest.correctionIntegrand_sum_le
+  obtain ⟨_,_,_,D,hD,hLoc⟩ := locA_facts
+  refine ⟨C+3*CI,by positivity,?_⟩
+  intro n d p a ha P H s hH hs c hc τ hτ
+  have hH1 : 1 ≤ H := by obtain ⟨_,_,hh,_⟩ := hH; exact hh
+  have hlam : 0 ≤ p.lam := by obtain ⟨_,_,_,_,_,_,_,hl,_⟩ := ha.valid; exact hl.le
+  have hnk : (n:ℝ) ≤ p.k := by exact_mod_cast ha.count
+  have hk : 0 ≤ (p.k:ℝ) := Nat.cast_nonneg _
+  have hDir (i j : Fin n) (hij : i ≠ j) : ‖scaledN a H τ i j‖ = 1 :=
+    norm_relN_eq_one a (τ/H) i j (ha.distinct _ (map_time_mem hH1 hs hτ) i j hij).ne'
+  have h₁ (b : Frame) (hb : b ∈ c.frames) : |corrPhi1 a P H τ b (c.test b)| ≤ ∑ i, wtI a H b i τ := by
+    unfold corrPhi1
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun i _ => ?_))
+    have hgrad := norm_gradient_le (hc b hb) (frameZ a P H τ b i)
+    have hn := (hLoc P b (scaledV a H τ i) (0:Pos) 0 0).1
+    exact (abs_real_inner_le_norm _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) hgrad).trans hn)
+  have h₂ (b : Frame) : |corrPhi2 p a P H τ c b| ≤
+      ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*|correctionIntegrand a P H τ c b i j| := by
+    unfold corrPhi2
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun i _ => ?_))
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun j _ => ?_))
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right (correctionC_uniform ha.valid hH1 (norm_nonneg _)) (abs_nonneg _)
+  have hsum1 : ∑ b ∈ c.frames, |corrPhi1 a P H τ b (c.test b)| ≤ C*p.k := by
+    calc
+      _ ≤ ∑ b ∈ c.frames,∑ i, wtI a H b i τ := Finset.sum_le_sum h₁
+      _ = ∑ i, ∑ b ∈ c.frames, wtI a H b i τ := Finset.sum_comm
+      _ ≤ ∑ _i : Fin n, C := Finset.sum_le_sum (fun i _ => (hframe a H c.frames i i τ).2)
+      _ ≤ _ := by simp; nlinarith
+  have hsum2 : ∑ b ∈ c.frames, |corrPhi2 p a P H τ c b| ≤ 3*CI*p.lam*(p.k:ℝ)^2 := by
+    calc
+      _ ≤ ∑ b ∈ c.frames, ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*|correctionIntegrand a P H τ c b i j| :=
+        Finset.sum_le_sum (fun b _ => h₂ b)
+      _ = ∑ i, ∑ j ∈ Finset.Ioi i, 3*p.lam*∑ b ∈ c.frames, |correctionIntegrand a P H τ c b i j| := by
+        rw [sum_frame_pair_swap]
+        simp_rw [Finset.mul_sum]
+      _ ≤ ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, 3*p.lam*CI := by
+        apply Finset.sum_le_sum
+        intro i hi
+        exact Finset.sum_le_sum (fun j hj => mul_le_mul_of_nonneg_left
+          (hbound a P H τ c hc i j (hDir i j (ne_of_lt (Finset.mem_Ioi.mp hj)))) (by positivity))
+      _ ≤ ∑ i : Fin n, ∑ j : Fin n, 3*p.lam*CI := by
+        apply Finset.sum_le_sum
+        intro i hi
+        exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => by positivity)
+      _ ≤ _ := by
+        simp
+        have hh : (n:ℝ)^2 ≤ (p.k:ℝ)^2 := by nlinarith
+        nlinarith [mul_le_mul_of_nonneg_left hh (show 0 ≤ 3*CI*p.lam by positivity)]
+  calc
+    _ ≤ ∑ b ∈ c.frames, (|corrPhi1 a P H τ b (c.test b)| + |corrPhi2 p a P H τ c b|) :=
+      Finset.sum_le_sum (fun b _ => abs_add_le _ _)
+    _ ≤ C*p.k+3*CI*p.lam*(p.k:ℝ)^2 := by rw [Finset.sum_add_distrib]; exact add_le_add hsum1 hsum2
+    _ ≤ _ := by nlinarith [mul_nonneg hC (mul_nonneg hlam (sq_nonneg (p.k:ℝ))),mul_nonneg hCI.le hk]
 
 end RepulsiveChaos.StressChord
