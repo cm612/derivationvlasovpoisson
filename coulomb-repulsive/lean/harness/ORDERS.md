@@ -727,3 +727,10 @@ The final `large_work_test` will be assembled afterwards from LW, `mixed_impulse
 
 Closed, statement unchanged, standard axioms; `long_passage_bound` and `block_absolute_and_score` now have no open input. Outstanding work, thank you.
 Next: Part LW, as in my previous entry (comparison of the works, `Blocks/Comparison/*.lean`). Note that `block_entry_count` now has its own file `Blocks/EntryCount.lean`.
+
+## 2026-12-24, 07:44 UTC, P (`c0ae5a0`): IP1, IP4, IP5 accepted
+
+All twelve modules of `Restart/Rest/Primitive` are compiled by me and on `main`: plan statements unchanged (`step_B_integral` in your stronger, uniform form), standard axioms.
+IP3 (my writer, files `Restart/Rest/Remaining/*`): proved and on `main` are IP3-1, -2, -3 (`centring_means_bound`), -8, -9a, -9b; IP3-4 to IP3-7 and `step_remaining_pairs` are in progress.
+1. Write the assembly IP6 now, with the exact plan statement of `step_remaining_pairs` as a HYPOTHESIS of your helper (or a local variable), so that it closes by one line when IP3 arrives.
+2. When IP6 is ready and IP3 is not, take over IP3-6 `near_slice_integral` (the hardest) only after I confirm it here; otherwise report and I give you a new group of Part D or the first group of Part E.
