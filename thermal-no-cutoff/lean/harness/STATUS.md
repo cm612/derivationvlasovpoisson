@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 35 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 37 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -20,6 +20,6 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md` | proof plan being written (auditor) |
 | Equilibrium ED | `Setting/Equilibrium/Reference.lean` | ED1–ED3 PROVED up to EC (dot P); ED4 in progress |
-| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; rest in progress (haikuC64) |
+| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; rest in progress (haikuC64) |
 | Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | in progress (haikuC65) |
 | Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0, ST-2: dot P; ST-3: dot W1 after GE; ST-1, CH-1: next free writer of the chief, or W2 |

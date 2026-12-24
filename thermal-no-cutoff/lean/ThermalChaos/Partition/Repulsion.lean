@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Repulsion.Energy
 public import ThermalChaos.Partition.Repulsion.Laws
 public import ThermalChaos.Infra.Flow
 public import ThermalChaos.Partition.Marked
@@ -24,16 +25,16 @@ theorem repel_energy_bound (g : Geometry) (hg : ValidGeometry g) :
         (∑ i, ‖(liveFlow g .repel t Z i).2‖^2 / 2 ≤ hamiltonian g .repel Z + C * N) ∧
         ∀ i j : Fin N, i ≠ j →
           (distance g (liveFlow g .repel t Z i).1.val (liveFlow g .repel t Z j).1.val)⁻¹ ≤
-            C * (1 + N * (hamiltonian g .repel Z + C * N)) := by
-  sorry
+            C * (1 + N * (hamiltonian g .repel Z + C * N)) :=
+  PartitionProofs.repel_energy_bound_proof g hg
 
 /-- R1b (clause 1 of `repulsive_entropy`, TeX L444-445): the repulsive flow is global for every
 distinct initial datum.  Proof route: `repel_energy_bound` (all velocities and `1/r_ij` bounded on
 `[0,ζ)`), hence forces bounded and the continuation criterion (`finite_lifetime_close`) excludes
 `ζ < ∞`. -/
 theorem repel_global (g : Geometry) (hg : ValidGeometry g) (N : ℕ) (hN : 2 ≤ N) :
-    ∀ Z : Config g N, distinct g (fun i => lift g (Z i)) → lifetime g .repel Z = ⊤ := by
-  sorry
+    ∀ Z : Config g N, distinct g (fun i => lift g (Z i)) → lifetime g .repel Z = ⊤ :=
+  PartitionProofs.repel_global_proof g hg N hN
 
 /-- Generic Gibbs variational inequality (TeX L447-452, the Jensen step): for probability measures
 `P, Q` with `KL(P‖Q) < ∞`, measurable `f` with `e^f ∈ L¹(Q)` and `f ∈ L¹(P)`:
