@@ -3,6 +3,7 @@ public import RepulsiveChaos.Stress.Setting
 public import RepulsiveChaos.Stress.ChordSlackProof
 public import RepulsiveChaos.Stress.CorrectionPrimitiveProof
 public import RepulsiveChaos.Stress.Chord.Defs
+public import RepulsiveChaos.Stress.Chord.Budget
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -24,7 +25,7 @@ theorem stress_chord_bound :
       chordBudgetU p a P H s c ≤
         C*(p.lam*p.k*(actionFamily p a P H s c).toReal +
           p.lam*((p.k:ℝ)^2+budgetB p a s+p.k*budgetE a s)+budgetW p a s) := by
-  sorry
+  exact StressChord.stress_chord_bound_of
 
 /-- Regularity and the derivative identities of the primitive, proved in one place. -/
 theorem correction_primitive_facts_proof (p : StressParams) (H : ℝ) (hp : p.Valid) (hH : 0 < H) :
