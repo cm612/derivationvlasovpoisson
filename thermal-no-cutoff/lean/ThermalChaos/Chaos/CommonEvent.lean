@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Chaos.Entropy.Assembly
+public import ThermalChaos.Chaos.Event.JumpMean
 public import ThermalChaos.Chaos.Event.Mass
 public import ThermalChaos.Chaos.Event.Likelihood
 public import ThermalChaos.Stop.Loss
@@ -69,8 +71,8 @@ theorem jump_mean (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : �
         Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
           ∫⁻ Z in commonLevel g s a ρ A T N (Mstar κ N),
               ENNReal.ofReal (Jval g (configPos (liveFlow g s t Z))) ∂initialLaw g β ρ N ≤
-            ENNReal.ofReal (C * (N:ℝ)^(-(11/12 : ℝ))) := by
-  sorry
+            ENNReal.ofReal (C * (N:ℝ)^(-(11/12 : ℝ))) :=
+  ChaosProofs.jump_mean_proof g hg s β Cρ a hβ hCρ hrow A hA T hT
 
 /-- A12c (TeX L723-727): pointwise bound of the likelihood ratio on `𝒢_m`:
 `dP_t/dQ (Z(t)) · P(𝒢) = likelihoodFactor ≤ exp(C_T m + σβ(D(X(t)) + J(X(t))))`.  Deterministic.
@@ -103,7 +105,7 @@ theorem common_set_entropy (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ
     (hloss : LossEstimate g .attract β Cρ a A) (T : ℝ) (hT : 0 < T) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ,
       Equilibrium g .attract β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-        CommonSet g .attract β T C α ρ N (commonLevel g .attract a ρ A T N (Mstar κ N)) := by
-  sorry
+        CommonSet g .attract β T C α ρ N (commonLevel g .attract a ρ A T N (Mstar κ N)) :=
+  ChaosProofs.common_set_entropy_of g hg β Cρ a hβ hCρ hrow A hA hloss T hT (common_event_mass g hg .attract β Cρ a hβ hCρ hrow A hA hloss T hT) (jump_mean g hg .attract β Cρ a hβ hCρ hrow A hA T hT) (likelihood_bound g hg .attract β Cρ hβ hCρ A T hA hT)
 
 end ThermalChaos

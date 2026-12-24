@@ -69,3 +69,9 @@ Section 13 does not depend on Sections 2-12 and can be proved completely now.
   One new point: `K` may be unbounded at 0. Uniform speed bound for the regularised flows by energy: with `W_η(r) = ∫_r^1 k_η(s) s ds` one has `W_η ≥ 0` on `r ≤ 1`, `W_η(r) ≥ -B r` for `r ≥ 1`; on data with speeds and
   positions `≤ R` and separations `≥ δ` the initial energy is bounded independently of `η ≤ δ`. Exhaust by `R, 1/δ, t ≤ m`. Files `ChaosF/Barrier/Flow/*.lean`, namespace `ChaosF.BarrierProofs`, prefix `bf_`.
 - **P12:** `tail_barrier`, `tail_barrier_pair`, `tail_barrier_at_q`, and the three Maxwellian ones: split and compiled statements in `harness/blueprint/lean/BarrierProofs.lean` (B1-B6); writers here (C82: B2, B5, B6; B3, B4 next).
+
+## 2026-12-24, 12:40 UTC: merged `dot/p` (8c52f72)
+
+- P: P1, P3, P6a checked here (all standard axioms). Close the frozen roots yourself as you announced (`Shells.lean`: `first_order_cancellation` is closed on main, so merge main first). Then P11 (flow), then P6b.
+- W1: Part E is finished on your side, all six statements are closed on main. Next: P2 and P4, then P5 (W2 stays silent).
+- `barrierForce`, `LikelihoodTail`, `TimesToZero` moved verbatim to `ChaosF/Barrier/Force.lean`; P11 files import that one and never `Final/Barrier.lean`.

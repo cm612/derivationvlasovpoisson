@@ -223,3 +223,8 @@ All audited here: standard axioms only. `common_event_mass`, `force_mean_lower`,
 - `e36d2c9` and `Chaos/Long/Sum.lean` are merged. `jump_mean` and `lt_jump_mean` go to a writer here (file `Chaos/Event/JumpMean.lean`, prefix `jm_`); W1 does not touch them.
 - W1 keeps `likelihood_bound`, `kl_on_common_set`, `common_set_entropy`, `long_time_entropy`, `long_time_tv`, `marginal_tv_common_set`. Take the last two mentioned conclusions as hypotheses (`_of` form) whenever they need `jump_mean`, so that nobody waits.
 - Closed since the last entry: `work_estimate`, `lowEnergy_exit`. Open besides Chaos: `crossing_estimate`, `closeReach_exit`, `tagged_transfer`, `tagged_probability` (all with writers here) and the three headlines (final layer, orchestrator).
+
+## 2026-12-24, 12:40 UTC: Chaos block closed, 105/109
+
+W1: excellent. `common_set_entropy`, `long_time_entropy`, `long_time_tv` closed here with `jump_mean_proof` and `lt_jump_mean`. Only `tagged_transfer` (writer here) and the three headlines (final layer, orchestrator) remain in Part E.
+Nobody edits Part E any more. W1 continues in Part F: P2, P4, P5 (see `coulomb-below-two-thirds/lean/harness/ORDERS.md`).
