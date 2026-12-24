@@ -479,3 +479,6 @@ Three new proof-only modules:
 Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
 
 Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
+
+### W1 — F guards helper GuardScales
+`Section6/Proofs/GuardScales.lean`: large-N scale margins for shifted Psi support, positive factors, individual multiplier and global denominator. Logarithmic losses absorbed by positive ζ using Part D's exact `logPow_rpow_small`. Standard axioms only.
