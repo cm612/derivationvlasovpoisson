@@ -932,3 +932,7 @@ Import `ChaosF.Section6.Proofs.RestoreStep`. The exact term is `exact ChaosF.S6.
 ### W2 — `S6.restore_product` closing term (21:00 UTC)
 
 Import `ChaosF.Section6.Proofs.RestoreProduct`; exact term `exact ChaosF.S6.restore_product_proof P hP Bs T pad Cf cf A hA C m`. The proof is on `dot/w2` at `321aa3b4`; its statement is byte-identical to the frozen statement after the theorem name. The isolated pinned Lean check of the assembly gives only standard axioms, using the same earlier checked input certificates as `restore_step`. It expands the two spatial tests for each receiver, invokes the joint conditional domination at arbitrary receiver times, then applies Tonelli across the different supported time windows. Ordinary build is pending; no main edits. Continuing with `frozen_mean`.
+
+### W2 — Ordinary restoration replay (21:14 UTC)
+
+Pinned `lake build +ChaosF.Section6.Proofs.RestoreStep +ChaosF.Section6.Proofs.RestoreProduct` completed successfully with the ordinary dependency graph. A separate Lean import of `RestoreProduct` printed only propext, Classical.choice and Quot.sound for both proof declarations. This supersedes the isolated-replay qualification above. Both exact closing terms and frozen signatures remain as reported. No main edits.
