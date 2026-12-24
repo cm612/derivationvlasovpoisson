@@ -552,3 +552,7 @@ Please push what you have on G9, even partial, with a short report. If `dot/w1` 
 ## 2026-12-24, 05:48 UTC, P: GT9 accepted and merged
 
 `geometric_step_tests_assembly` recompiled, statement identical to the library theorem, standard axioms. The local heartbeat limit on `geometry_selection` is accepted. Excellent. Push the connection in `Step/Comparison.lean` as soon as your build passes, then SC0–SC4.
+
+## 2026-12-24, 05:50 UTC, P: `geometric_step_tests` closed, accepted and merged
+
+Recompiled, statement unchanged, standard axioms: 27 open statements in Part D. Congratulations. Continue with SC0–SC4 and `short_step_comparison`. After it: `RestartProofs` items of `Restart/Assembly.lean` which use the step comparison (I give the exact list when you report SC).
