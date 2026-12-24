@@ -926,3 +926,5 @@ W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mea
 W1: coarsePsi_le_Xi, coarse_static_Xi: conditional small spatial mean carrying Yf+Yv Uv³. Kernel checked; only standard axioms.
 
 W1: coarseDisp_bias_point: relative-density and cutoff errors O(R), plus removed Ψ mean O(Yf+Yv Uv³). Kernel checked; only standard axioms.
+
+W1: coarse_disp_scale: large-N cap, true variance, bias, omitted mean and time-grid bounds fit frozen R N^-3ζ with explicit slack. Kernel checked; only standard axioms.
