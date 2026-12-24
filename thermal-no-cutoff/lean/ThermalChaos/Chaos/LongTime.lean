@@ -1,4 +1,7 @@
 module
+public import ThermalChaos.Chaos.Long.TV
+public import ThermalChaos.Chaos.Event.JumpMean
+public import ThermalChaos.Chaos.Long.Entropy
 public import ThermalChaos.Chaos.Long.Mass
 public import ThermalChaos.Chaos.Marginals
 public import ThermalChaos.Chaos.Defs
@@ -39,8 +42,8 @@ theorem long_time_entropy (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ)
             ENNReal.ofReal C * initialLaw g β ρ N G ∧
           ∀ t ∈ Icc 0 (Tlong A N),
             klDiv (conditionalF g .attract β ρ G t) (Q g β ρ N) ≤
-              ENNReal.ofReal (C * Real.sqrt (Real.log N)) := by
-  sorry
+              ENNReal.ofReal (C * Real.sqrt (Real.log N)) :=
+  ChaosProofs.long_time_entropy_of g hg β Cρ a hβ hCρ hrow A hA hloss (ChaosProofs.lt_jump_mean g hg .attract β Cρ a hβ hCρ hrow)
 
 /-- A14b (TeX L753-765): the discarded mass tends to zero, uniformly in `ρ`; threshold form in `κ`,
 so that it combines with `long_time_entropy` at the same event (take `κ = min` of the two thresholds). -/
@@ -66,7 +69,7 @@ theorem long_time_tv (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ) (hβ
       Equilibrium g .attract β Cρ ρ → ∀ N : ℕ, N₁ ≤ N → 3 ≤ N →
         ∀ k : ℕ, 1 ≤ k → ∀ hk : k ≤ N, (k:ℝ) * Real.sqrt (Real.log N) ≤ η * N →
           ∀ t ∈ Icc 0 (Tlong A N),
-            tvDist (marginal g hk (F g .attract β ρ N t)) (Q g β ρ k) / 2 ≤ ε := by
-  sorry
+            tvDist (marginal g hk (F g .attract β ρ N t)) (Q g β ρ k) / 2 ≤ ε :=
+  ChaosProofs.long_time_tv_of g hg β Cρ a hβ hCρ hrow A hA hloss (long_time_entropy g hg β Cρ a hβ hCρ hrow A hA hloss)
 
 end ThermalChaos

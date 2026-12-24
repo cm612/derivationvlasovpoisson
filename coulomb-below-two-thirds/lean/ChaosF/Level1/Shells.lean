@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.FirstOrderCancellation
 import Mathlib
 import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
@@ -158,7 +159,7 @@ theorem first_order_cancellation {ρ K₂ : ℝ} (hρ : 0 < ρ) (D : Pos → Pos
     (T : Pos → (Pos →L[ℝ] Pos)) (hT : ContDiffOn ℝ 2 T (closedBall 0 ρ))
     (hT2 : ∀ x ∈ closedBall (0 : Pos) ρ, ‖iteratedFDerivWithin ℝ 2 T (closedBall 0 ρ) x‖ ≤ K₂) :
     ‖∫ Y, ∑ m : Fin 3, inner ℝ (fderiv ℝ D Y (EuclideanSpace.single m 1)) (T Y (EuclideanSpace.single m 1))‖ ≤
-      2 * K₂ * ρ ^ 2 * ∫ Y, ‖fderiv ℝ D Y‖ := by
-  sorry
+      2 * K₂ * ρ ^ 2 * ∫ Y, ‖fderiv ℝ D Y‖ :=
+  ChaosF.Proofs.first_order_cancellation_proof hρ D hDc hsupp hodd hdiff hint T hT hT2
 
 end PartF.Level1
