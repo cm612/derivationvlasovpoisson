@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Velocity.RelEnergy
 public import ThermalChaos.Stop.Moments
 public import ThermalChaos.Stop.Defs
 
@@ -19,8 +20,8 @@ theorem relForce_bound (g : Geometry) (hg : ValidGeometry g) (s : Sign) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Y : LiftConfig N, distinct g Y →
       ∀ i j : Fin N, i ≠ j → distance g (Y i).1 (Y j).1 ≤ 2 * q N →
         ‖relForce g s Y i j‖ ≤ C * (1 + q N * ∑ l ∈ Finset.univ.filter (fun l => l ≠ i ∧ l ≠ j),
-          (distance g (Y i).1 (Y l).1 ^ (-2 : ℝ) + distance g (Y j).1 (Y l).1 ^ (-2 : ℝ))) := by
-  sorry
+          (distance g (Y i).1 (Y l).1 ^ (-2 : ℝ) + distance g (Y j).1 (Y l).1 ^ (-2 : ℝ))) :=
+  StopProofs.relForce_bound_proof g hg s
 
 /-- A7b (TeX L604-606): `ė_ij = ½ w_ij · F_ij` along the live lift, for a close pair (so the
 periodic distance is smooth).  One-sided derivative at every alive time `t ≥ 0`. -/
@@ -30,8 +31,8 @@ theorem relEnergy_deriv (g : Geometry) (hg : ValidGeometry g) (s : Sign) :
         distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 ≤ 2 * q N →
         HasDerivWithinAt (fun u => liftEnergy g s (liveLift g s u Z) i j)
           ((1/2 : ℝ) * inner ℝ ((liveLift g s t Z i).2 - (liveLift g s t Z j).2)
-            (relForce g s (liveLift g s t Z) i j)) (Ici t) t := by
-  sorry
+            (relForce g s (liveLift g s t Z) i j)) (Ici t) t :=
+  StopProofs.relEnergy_deriv_proof g hg s
 
 /-- A7c, `eq:work` (TeX L608-622): `∫_0^T E_{M,t} Σ_{i<j} 1_{r_ij ≤ 2q} |w_ij||F_ij| dt ≤
 C(1+T) e^{C M e^{AT}} N² q³` (the paper's `C_T e^{C_T M} N² q³`, time dependence made explicit as in
