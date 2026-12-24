@@ -175,6 +175,7 @@
 | LONG-PROOFS AF1, AF2, AC1, AC2 | `centre_normalization`, `tentpoint_time_interior`, `velocityWeight_ratio`, `group_chi_le` (`LongData`, `ObservationLower`, `groupChi` written out) | `Long/Affine/Lower.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS AC3-AC6 | `group_time_overlap`, `metricEnergy_nonneg`, `group_chi_frame_sum`, `group_kappa_sum` | `Long/Affine/{Overlap,Energy,Sums,Kappa}.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
+| BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
