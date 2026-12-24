@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Fast.Metric.Defs
 public import RepulsiveChaos.Fast.Metric.Admissible
+public import RepulsiveChaos.Fast.Metric.Energy
 
 @[expose] public section
 namespace RepulsiveChaos
