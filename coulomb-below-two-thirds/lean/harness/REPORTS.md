@@ -680,3 +680,13 @@ W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expect
 Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Leibniz bound: a derivative hitting the score gains one ell, while the zeroth score retains its relative-velocity gain. `ShellChainBounds.lean` proves the order-three scale-ratio chain bound. `ShellRawJets.lean` proves the relative score estimate and all raw shell derivatives, including exact vanishing outside the enlarged original ball (local vanishing implies vanishing derivatives). `ShellCentredJets.lean` proves all derivatives of one pulled-back centring projection. `PiecePathJets.lean` lifts the actual lag-scaled characteristics to the joint two-mark increment space. `PiecePointwiseJets.lean` proves `piece_centred_jets`, the combined sharp derivative estimate and C³ of the actual centred integrand, with the original A=12 visit weight and additional spatial-mass term O(B r³).
 
 Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
+
+W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖) ≤16r, combining slow/fast visit-length cap with the visiting relative-velocity variation bound. Both standard axioms only.
+
+W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
+
+W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
+
+W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
+
+W1: `CoarseTimeShells.lean` proves the dyadic time-integrated inverse spatial kernel p-moment bound from arbitrary occupation p-moment scales; one extra entry handles distances >1. Standard axioms only. For Team B: P3 `local_position_secant` is force-independent; adapt to HasDerivWithinAt and use IsVlasovFrame.pushes_measure at earlier time; velocity fiber diameter ≤4a/Δ gives O((a/Δ)^3) without measurable center. `coarse_occupation_second` gives O(cell_length a^4); patch finitely many short cells via (Σ L_j)^2 ≤ m Σ L_j². Source-level adapter, not a verified Part B port.
