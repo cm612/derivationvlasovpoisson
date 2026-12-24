@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.SigmaReduction
 public import RieszChaos.ProofsB.HSVolterra
 public import RieszChaos.Estimates.SchattenDefs
@@ -729,7 +730,7 @@ lemma U_norm_continuousOn (D : LinearisedPropagatorData α T f) {t : ℝ}
 
 /-- Uniform operator-norm bound for the propagator `U_{s,0}` on the profile
 time interval, by scalar Grönwall on the integral equation. -/
-lemma U_norm_bound (hbase : BaseProfile α T f) (D : LinearisedPropagatorData α T f) :
+lemma U_norm_bound (hbase : C2Profile α T f) (D : LinearisedPropagatorData α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ s ∈ profileTimeInterval T, ‖D.Ufam s 0‖ ≤ M := by
   have hTpos : 0 < T := hbase.hT
   have hmem : (T + 1 : ℝ) ∈ profileTimeInterval T := ⟨by linarith, le_rfl⟩
@@ -962,7 +963,7 @@ structure SchattenInputs (D : LinearisedPropagatorData α T f) where
 
 /-- `H_t := U_{t,0} - 1 + ∫_0^t T_s ds` is Hilbert--Schmidt with
 `‖H_t‖_HS ≤ C_4 C_U t²`, assuming the Schatten-4 inputs. -/
-theorem H_isHilbertSchmidt (hbase : BaseProfile α T f)
+theorem H_isHilbertSchmidt (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) (SI : SchattenInputs D)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     IsHilbertSchmidt (D.Ufam t 0 - 1 + Kop D t) ∧
@@ -1229,7 +1230,7 @@ section SchattenRemainders
 
 variable {α T : ℝ} {f : ℝ → Phase → ℝ}
 
-lemma adjointRemainder_bound (hbase : BaseProfile α T f)
+lemma adjointRemainder_bound (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) (SI : SchattenInputs D)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     IsHilbertSchmidt (schattenAdjointRemainder D t) ∧
@@ -1310,7 +1311,7 @@ lemma adjointRemainder_bound (hbase : BaseProfile α T f)
   exact H1.trans (H2.trans (H3.trans (H4.trans H5)))
 
 
-lemma covarianceRemainder_bound (hbase : BaseProfile α T f)
+lemma covarianceRemainder_bound (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) (SI : SchattenInputs D)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     IsHilbertSchmidt (schattenCovarianceRemainder D t) ∧
@@ -1402,7 +1403,7 @@ variable {α T : ℝ} {f : ℝ → Phase → ℝ}
 the packaged `S_4` bounds `SI` (uniform `S_4` bounds for `T_s`, for
 `U_{t,0}-1`, and for its adjoint). -/
 theorem lemma_schatten_reduction
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : C2Profile α T f)
     (D : LinearisedPropagatorData α T f) (SI : SchattenInputs D) :
     letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
     ∃ (hT : ∀ s ∈ profileTimeInterval T, IsSchatten4 (D.Tfam s))

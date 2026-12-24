@@ -5,7 +5,7 @@ public import ChaosF.Level1.Proofs.KernelShift
 public import ChaosF.Level1.Proofs.MomentKernel
 public import ChaosF.Level1.Proofs.ShellTranslation
 public import ChaosF.Level1.Proofs.FirstOrderCancellation
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Level1.Defs
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product

@@ -741,7 +741,7 @@ theorem volume_visit_set_le
 lemma density_value_bound_of_baseProfile
     {α T : ℝ} {f : ℝ → Phase → ℝ} (hbase : BaseProfile α T f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ profileTimeInterval T, ∀ z : Phase, f t z ≤ M := by
-  obtain ⟨C, hC0, hC⟩ := schwartz_value_bound hbase
+  obtain ⟨C, hC0, hC⟩ := schwartz_value_bound hbase.toC2
   refine ⟨C, hC0, fun t ht z => ?_⟩
   have h := hC t ht z
   have hpos : 0 < f t z := hbase.positive t ht z
@@ -802,7 +802,7 @@ theorem visit_bound_one_time
         vlasovMeasure f 0 {z : Phase |
             ‖position (Φ r 0 z) - position (Φ r 0 z')‖ ≤ a} ≤
           ENNReal.ofReal (C * a ^ 3) := by
-  obtain ⟨R, hR0, hR⟩ := exists_spatialDensity_bound hbase
+  obtain ⟨R, hR0, hR⟩ := exists_spatialDensity_bound hbase.toC2
   have hUfin : (volume : Measure Pos) (Metric.ball (0 : Pos) 1) ≠ ⊤ :=
     measure_ball_lt_top.ne
   set V : ℝ := ((volume : Measure Pos) (Metric.ball (0 : Pos) 1)).toReal with hV

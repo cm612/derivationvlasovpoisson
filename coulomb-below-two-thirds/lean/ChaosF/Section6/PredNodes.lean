@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.FrozenMean
 public import ChaosF.Section6.Proofs.RestoreProduct
 public import ChaosF.Section6.Proofs.InitialSum
 public import ChaosF.Section6.Proofs.CoarseTests
@@ -159,8 +160,8 @@ theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
 theorem frozen_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)), ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
-        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) := by
-  sorry
+        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) :=
+  ChaosF.S6.frozen_mean_proof P hP Bs T pad Cf cf A hA C m
 
 /-- **The conditional second moment** (L5816-5823). -/
 theorem frozen_second (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :

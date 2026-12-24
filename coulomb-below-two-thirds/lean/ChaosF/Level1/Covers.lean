@@ -5,7 +5,7 @@ public import ChaosF.Level1.Proofs.NearCover
 public import ChaosF.Level1.Proofs.MeanBias
 public import ChaosF.Level1.Proofs.RandomSubset
 public import ChaosF.Level1.Proofs.TwoVisit
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Level1.Defs
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product

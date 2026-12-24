@@ -131,7 +131,7 @@ theorem rk_rkDg_continuousOn {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsR
     hbase.classical.contDiffOn.continuousOn
   have hψ : ContinuousOn (fun P : ℝ × (Phase × Phase) => velocityScore f P.1 P.2.1)
       (profileTimeInterval T ×ˢ (univ : Set (Phase × Phase))) :=
-    (pr_score_continuousOn hbase).comp hcont1 hmap1
+    (pr_score_continuousOn hbase.toC2).comp hcont1 hmap1
   have hDψ : ContinuousOn (fun P : ℝ × (Phase × Phase) => rkScoreDeriv f P.1 P.2.1)
       (profileTimeInterval T ×ˢ (univ : Set (Phase × Phase))) := by
     have h : ContinuousOn (fun p : ℝ × Phase => rkScoreDeriv f p.1 p.2)

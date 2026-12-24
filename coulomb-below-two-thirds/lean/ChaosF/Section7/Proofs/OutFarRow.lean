@@ -14,7 +14,7 @@ open Set Filter Classical
 
 /-- One population threshold suffices for the logarithm in the row test and for the
 uniform separation between the core and exterior cutoffs. -/
-private lemma out_far_threshold :
+lemma out_far_threshold :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Real.log (6 * (N : ℝ)) ≤ likelihoodScale N ∧
       ∀ β : ℝ, BetaRange β → coreRadius β N ≤ scD N / 16 := by
@@ -57,7 +57,7 @@ private lemma out_far_threshold :
         linarith
 
 /-- With all sources present, the (N-1) subtractions add up to one mean field. -/
-private lemma out_univ_row {N : ℕ} (hN : 2 ≤ N) (K : Pos → Pos)
+lemma out_univ_row {N : ℕ} (hN : 2 ≤ N) (K : Pos → Pos)
     (f : ℝ → Phase → ℝ) (t : ℝ) (Z : Config N) (i : Fin N) :
     outRow K f t Z Finset.univ i =
       (∑ k ∈ Finset.univ.erase i, charge N • K ((Z i).1 - (Z k).1)) -

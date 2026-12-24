@@ -277,9 +277,10 @@ noncomputable def shiftQ (Za : Config N) (i j : Fin N) (t : ℝ) : Pos :=
 /-- `Q = Q_i - Q_j`. -/
 noncomputable def dzQ (Za : Config N) (i j : Fin N) (t : ℝ) : Pos := shiftQ F L U Za i j t - shiftQ F L U Za j i t
 
-/-- The visits which are tested: those of the predictor differences from `b₁`, and those of the translated predictor differences `z^a + Q` from `a`.  On the inner level `U = 0` and `Q = 0`. -/
+/-- The visits which are tested: those of the predictor differences from `b₁`, and those of the translated predictor differences `z^a + Q` from `a`, the latter only for pairs with a positive
+multiplier (L9561); for the other pairs the untranslated differences are used.  On the inner level `U = 0` and `Q = 0`. -/
 noncomputable def yv (back : Bool) (i j : Fin N) (t : ℝ) : Pos :=
-  ypos F L back (Z (L.I.from' back)) i j t + if back then 0 else dzQ F L U (Z L.I.a) i j t
+  ypos F L back (Z (L.I.from' back)) i j t + if back = true ∨ F.mult L.I.a (Z L.I.a) i j = 0 then 0 else dzQ F L U (Z L.I.a) i j t
 
 /-- The integral over the suffix of the fine force along `yv`, against the coefficient of the same array. -/
 noncomputable def pairWork (back : Bool) (i j : Fin N) : ℝ := F.workAt (L.I.from' back) (Z (L.I.from' back)) (yv F L Z U back i j) (Icc L.I.b L.T') i j

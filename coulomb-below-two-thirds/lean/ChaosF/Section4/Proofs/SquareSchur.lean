@@ -1,6 +1,6 @@
 module
 public import ChaosF.Section4.FrameDefs
-public import Mathlib
+public import ChaosF.MathlibImports
 
 @[expose] public section
 namespace ChaosF.Proofs

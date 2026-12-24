@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.Schatten4Majorant
 public import RieszChaos.ProofsB.ScalarKernelBound
 public import RieszChaos.ProofsB.DensityBounds
@@ -62,7 +63,7 @@ lemma norm_rieszKernel_le_inv_sq_add_one {α : ℝ} (hα1 : 1 < α) (hα2 : α �
 /-- The `BaseProfile` spatial density admits the weight-4 majorant
 `ρ_s(x) ≤ C (1 + ‖x‖)^{-4}` uniformly on `profileTimeInterval T`. -/
 lemma spatialDensity_weight4 {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) :
+    (hbase : C2Profile α T f) :
     ∃ Cw : ℝ, 0 ≤ Cw ∧ ∀ s ∈ profileTimeInterval T, ∀ x : Pos,
       spatialDensity f s x ≤ Cw * (1 + ‖x‖) ^ (-(4 : ℝ)) := by
   obtain ⟨C, hC0, hC⟩ := densityPackage_spatialDensity_decay hbase
@@ -103,7 +104,7 @@ lemma spatialDensity_weight4 {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- Pointwise bound for the physical linearised kernel in terms of the
 Coulomb-type factor `‖x_w - x_z‖^{-2} + 1`. -/
 lemma abs_linearisedKernel_le {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f)
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : C2Profile α T f)
     {s : ℝ} (hs : s ∈ profileTimeInterval T)
     {Cψ CE : ℝ} (hCψ0 : 0 ≤ Cψ) (hCE0 : 0 ≤ CE)
     (hψ : ∀ w : Phase, ‖velocityScore f s w‖ ≤ Cψ)
@@ -179,7 +180,7 @@ lemma swarm_ballRpowIntegral_two : RieszChaos.SwarmM10.ballRpowIntegral 2 = 4 * 
 /-- Uniform weighted Riesz-potential bound for the `BaseProfile` spatial
 density, with an explicit constant depending only on the uniform `L∞` bound. -/
 lemma uniform_spatialDensity_potential {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f) :
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : C2Profile α T f) :
     ∃ J : ℝ, 0 ≤ J ∧ ∀ s (hs : s ∈ profileTimeInterval T), ∀ Y : Pos,
       Integrable (fun x : Pos => ‖x - Y‖ ^ (-α) * spatialDensity f s x) volume ∧
       ∫ x : Pos, ‖x - Y‖ ^ (-α) * spatialDensity f s x ≤ J := by
@@ -315,7 +316,7 @@ lemma uniform_spatialDensity_potential {α T : ℝ} {f : ℝ → Phase → ℝ}
 /-- Uniform weighted Coulomb potential bound for the `BaseProfile` spatial
 density: `∫ |x - Y|^{-2} ρ_s(x) dx ≤ J` uniformly in `s` and `Y`. -/
 lemma uniform_spatialDensity_potential_two {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) :
+    (hbase : C2Profile α T f) :
     ∃ J : ℝ, 0 ≤ J ∧ ∀ s (hs : s ∈ profileTimeInterval T), ∀ Y : Pos,
       Integrable (fun x : Pos => ‖x - Y‖ ^ (-(2 : ℝ)) * spatialDensity f s x) volume ∧
       ∫ x : Pos, ‖x - Y‖ ^ (-(2 : ℝ)) * spatialDensity f s x ≤ J := by
@@ -415,7 +416,7 @@ the spatial density: there is one constant `C` such that for every
 `∫ (|x - X|^{-2} + 1) (|x - X'|^{-2} + 1) ρ_s(x) dx ≤ C (1 + |X - X'|^{-1})`,
 with the integrand integrable. -/
 lemma endpoint_majorant_rho_bound_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) :
+    (hbase : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ s (hs : s ∈ profileTimeInterval T), ∀ X X' : Pos, X ≠ X' →
       Integrable (fun x : Pos => (‖x - X‖ ^ (-(2 : ℝ)) + 1) *
           (‖x - X'‖ ^ (-(2 : ℝ)) + 1) * spatialDensity f s x) volume ∧
@@ -572,7 +573,7 @@ lemma endpoint_majorant_rho_bound_uniform {α T : ℝ} {f : ℝ → Phase → �
 /-- Measurability in the first phase variable of the physical linearised
 kernel at a fixed second argument. -/
 lemma measurable_linearisedKernel_right {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T) (z : Phase) :
+    (hbase : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T) (z : Phase) :
     Measurable (fun w : Phase => linearisedKernel α f s w z) := by
   have hψ : Measurable (fun w : Phase => velocityScore f s w) :=
     (pr_score_continuous hbase hs).measurable
@@ -590,7 +591,7 @@ lemma measurable_linearisedKernel_right {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Measurability of the `eNorm` of a product of two linearised kernels. -/
 lemma measurable_linearisedKernel_eNorm {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T) (z z' : Phase) :
+    (hbase : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T) (z z' : Phase) :
     Measurable (fun w : Phase =>
       ‖linearisedKernel α f s w z * linearisedKernel α f s w z'‖ₑ) := by
   have hprod : Measurable (fun w : Phase =>
@@ -609,7 +610,7 @@ lemma measurable_linearisedKernel_eNorm {α T : ℝ} {f : ℝ → Phase → ℝ}
 spatial density `ρ_s`, then `G ∘ position` is integrable against the
 phase-space measure `vlasovMeasure f s`, with the expected Fubini identity. -/
 lemma integrable_phase_of_spatial_majorant {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
+    (hbase : C2Profile α T f) {s : ℝ} (hs : s ∈ profileTimeInterval T)
     {G : Pos → ℝ} (hGm : Measurable G) (hG0 : ∀ x : Pos, 0 ≤ G x)
     (hρG : Integrable (fun x : Pos => G x * spatialDensity f s x) volume) :
     Integrable (fun w : Phase => G (position w) * f s w) volume ∧
@@ -617,7 +618,7 @@ lemma integrable_phase_of_spatial_majorant {α T : ℝ} {f : ℝ → Phase → �
         ∫ x : Pos, G x * spatialDensity f s x ∂volume := by
   classical
   have hfs_meas : Measurable (f s) :=
-    (hbase.schwartz.contDiff s hs).continuous.measurable
+    (hbase.contDiff_two s hs).continuous.measurable
   have hmeas_prod : AEStronglyMeasurable
       (fun p : Pos × Pos => G p.1 * f s p) (volume.prod volume) :=
     (((hGm.comp measurable_fst).mul hfs_meas).aestronglyMeasurable)
@@ -669,7 +670,7 @@ there is a profile-level constant `C ≥ 0` such that for every
 
 This is the analytic input consumed by `hT4_of_physCompOnly`. -/
 theorem exists_physCompMajorant {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : BaseProfile α T f) :
+    (hα1 : 1 < α) (hα2 : α ≤ 2) (hbase : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ s (hs : s ∈ profileTimeInterval T),
       ∀ᵐ p ∂((vlasovMeasure f s).prod (vlasovMeasure f s)),
         ∫⁻ w, ‖linearisedKernel α f s w p.1 * linearisedKernel α f s w p.2‖ₑ

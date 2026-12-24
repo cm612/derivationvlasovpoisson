@@ -113,8 +113,8 @@ theorem be_hI1 (h : BaseProfile α T f) (hα : IsRieszExponent α) {s : ℝ}
       = -∫ p : Phase × Phase, Q p.1 p.2 * linearisedKernel α f s p.1 p.2
         ∂((vlasovMeasure f s).prod (vlasovMeasure f s)) := by
   haveI := be_prob_vlasov h hs
-  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound h
+  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h.toC2
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound h.toC2
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hQb 0 0)
   have hgm : Measurable (fun p : Phase × Phase => beG Q p.1 p.2) := be_beG_measurable hQ
   have hEm : Measurable (fun p : Phase × Phase => rieszField α f s p.1.1) :=
@@ -186,8 +186,8 @@ theorem be_QT_c1 (h : BaseProfile α T f) (hα : IsRieszExponent α) {s : ℝ}
     ∫ y : Phase, ∫ w : Phase, Q x w * linearisedKernel α f s w y ∂(vlasovMeasure f s)
       ∂(vlasovMeasure f s) = 0 := by
   haveI := be_prob_vlasov h hs
-  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound h
+  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h.toC2
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound h.toC2
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hQb 0 0)
   have hQc : Continuous (fun p : Phase × Phase => Q p.1 p.2) := hQ.continuous
   have hQx : Continuous (fun w : Phase => Q x w) := hQc.comp (continuous_const.prodMk continuous_id)
@@ -229,8 +229,8 @@ theorem be_QT_c2 (h : BaseProfile α T f) (hα : IsRieszExponent α) {s : ℝ}
     ∫ x : Phase, ∫ w : Phase, Q x w * linearisedKernel α f s w y ∂(vlasovMeasure f s)
       ∂(vlasovMeasure f s) = 0 := by
   haveI := be_prob_vlasov h hs
-  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound h
+  obtain ⟨Ce, hCe0, hCe⟩ := pr_field_bounded h.toC2
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound h.toC2
   obtain ⟨Kr, -, hKr⟩ := be_K_norm_bound h hα
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hQb 0 0)
   have hQc : Continuous (fun p : Phase × Phase => Q p.1 p.2) := hQ.continuous

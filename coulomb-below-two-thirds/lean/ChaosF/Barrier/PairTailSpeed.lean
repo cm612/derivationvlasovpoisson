@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 
 /-! # Section 13, B5 (pair tail): the speed of a pair at time `τ = cs · r · √(c₂/P)`, `r = c₂/(NP)`, `c₂ = t²`.
 

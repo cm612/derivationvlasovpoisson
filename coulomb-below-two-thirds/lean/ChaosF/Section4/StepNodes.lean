@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Section4.Proofs.SquareEstimate
+public import ChaosF.Section4.Proofs.PriceTimesImpulse
+public import ChaosF.Section4.Proofs.FarSquareRows
+public import ChaosF.Section4.Proofs.CappedKernelRows
 public import ChaosF.Section4.Proofs.RatioBoundFinal
 public import ChaosF.Section4.Proofs.TubeCount
 public import ChaosF.Section4.Proofs.MissSum
@@ -48,11 +52,12 @@ theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
   rw [hg]
   refine le_of_eq_of_le ?_ h4
   congr 2
-  ext i
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  refine Eq.to_iff (congrArg (fun n : ℕ => m₁ < n) (congrArg Finset.card ?_))
-  ext j
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  all_goals
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    refine Eq.to_iff (congrArg (fun n : ℕ => m₁ < n) (congrArg Finset.card ?_))
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- **Tube counts** (L3207-3226): after `O_L(p)` deletions every short affine path meets `O_L(1 + N h r²)` slow flights. -/
 theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -136,16 +141,16 @@ theorem inner_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
 theorem capped_kernel_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
-        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back I.d (Z i) (Z l)) ≤ C * logScale N ^ m := by
-  sorry
+        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back I.d (Z i) (Z l)) ≤ C * logScale N ^ m :=
+  ChaosF.Proofs.capped_kernel_rows_proof T pad Cf cf a ha
 
 /-- The square sum of the rows of `B^+` over a list on which the rows of `\bar B` are `O_L(q/d³)` (L3755-3775), on inner steps. -/
 theorem far_square_rows (T pad Cf cf a : ℝ) (ha : 0 < a) (C' : ℝ) (m' : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ S : Finset (Fin N),
         (∀ i ∈ S, ∑ j ∈ S.erase i, I.Bker E back I.d (Z i) (Z j) ≤ C' * logScale N ^ m' * (charge N / I.d ^ 3)) →
-          ∑ i ∈ S, (∑ j ∈ S.erase i, I.Bker E back (dPlus I.h N) (Z i) (Z j)) ^ 2 ≤ C * logScale N ^ m * N := by
-  sorry
+          ∑ i ∈ S, (∑ j ∈ S.erase i, I.Bker E back (dPlus I.h N) (Z i) (Z j)) ^ 2 ≤ C * logScale N ^ m * N :=
+  ChaosF.Proofs.far_square_rows_proof T pad Cf cf a ha C' m'
 
 /-- **The product test for `U_{ij} A_{i,-j}`** (L3796-3828), `U_{ij} = h b_e/r_e`, on inner steps. -/
 theorem price_times_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
@@ -155,8 +160,8 @@ theorem price_times_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
         (∀ i j, ∀ t ∈ Icc I.a I.b, ‖I.extImp E χ I.d back Z ((Finset.univ.erase i).erase j) t i‖ ≤ s i j) ∧
         ∑ i ∈ Dᶜ, ∑ j ∈ (Dᶜ.erase i).filter (fun j => I.near E back (Z i) (Z j) ∧ I.pb E back (Z i) (Z j) ^ 2 / I.pu E back (Z i) (Z j) ≤ I.h / likelihoodScale N ∧
             I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) ≤ Omega (E.ε N) I.h N),
-          I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) * (s i j + charge N * I.h) ≤ C * logScale N ^ m * (I.h * CPlus (E.ε N) I.h I.d N) := by
-  sorry
+          I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) * (s i j + charge N * I.h) ≤ C * logScale N ^ m * (I.h * CPlus (E.ε N) I.h I.d N) :=
+  ChaosF.Proofs.price_times_impulse_proof χ hχ T pad Cf cf a ha
 
 /-! ## Deterministic comparison -/
 
@@ -193,8 +198,8 @@ theorem square_estimate (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
         ExteriorImpulseBounds (Cl * logScale N ^ ml) I.h I.d (I.from' back) (I.to' back) (fun u i => outRow (outForce χ E.ζ (E.ε N) I.d) E.f u (I.ref E Z back u) Finset.univ i) →
         (∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) → ∀ u ∈ Icc I.a I.b,
           ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ / 2) →
-          ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * I.h := by
-  sorry
+          ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * I.h :=
+  ChaosF.Proofs.square_estimate_proof χ hχ T pad Cf cf Cl ml m₁
 
 /-- **Existence of the lists on inner steps** (assembly of `contact_lists` and all tests above). -/
 theorem inner_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :

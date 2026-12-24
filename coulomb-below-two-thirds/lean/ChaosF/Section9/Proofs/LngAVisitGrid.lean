@@ -3,11 +3,7 @@ module
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section3.Proofs.OneList
 
-/-! # Part F, Section 9: polynomial grids for long-interval visit lists
-
-The rounding estimates use the Section 3 grids with the slab horizon as a parameter.
-Both path types use the same parameter grid. Erasing duplicates only decreases the sum of means.
--/
+/-! # Polynomial visit grids with a variable slab horizon for Section 9 -/
 
 @[expose] public section
 
@@ -82,7 +78,9 @@ private lemma lngA_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf 
     (hpath : τ.path = fun u => ref φ t₀ u z0) (hτ : lngA_GridOk φ t₀ H N m τ) :
     ∃ σ ∈ lngA_long_grid φ t₀ H N m,
       (∀ u z, τ.Hit φ t₀ K u z → σ.Hit φ t₀ (K + 1) u z) ∧
-      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U := by
+      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U ∧
+      σ.start ≤ τ.start ∧ τ.start + τ.len ≤ σ.start + σ.len ∧
+      σ.len ≤ τ.len + 2 * vc_eps N m ∧ σ.B ≤ τ.B + 3 * vc_eps N m := by
   obtain ⟨hs0, hst⟩ := hτ.slab
   have hmesh := hτ.mesh
   have hBp := hτ.poly τ.B (by simp)
@@ -199,9 +197,8 @@ private lemma lngA_disc_ref {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf 
       have h2 : ((N : ℝ) ^ m)⁻¹ * ((N : ℝ) ^ m)⁻¹ * (N : ℝ) ^ m = ((N : ℝ) ^ m)⁻¹ := by
         field_simp
       linarith
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · show τ.len ≤ e' - s'
-      exact hlen3
+    have hend : τ.start + τ.len ≤ s' + (e' - s') := by rwa [hEE]
+    refine ⟨hlen3, ?_, ?_, ?_, ?_, ?_, hs'le, hend, hlen2, hB2⟩
     · show e' - s' ≤ 2 * τ.len
       linarith
     · show τ.B ≤ B'
@@ -220,7 +217,9 @@ private lemma lngA_disc_line {φ : ℝ → ℝ → Phase → Phase} {t₀ H : �
     (hpath : τ.path = fun u => (z0.1 + u • z0.2, z0.2)) (hBU : τ.B ≤ τ.U ^ 2) (hτ : lngA_GridOk φ t₀ H N m τ) :
     ∃ σ ∈ lngA_long_grid φ t₀ H N m,
       (∀ u z, τ.Hit φ t₀ K u z → σ.Hit φ t₀ (K + 1) u z) ∧
-      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U := by
+      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U ∧
+      σ.start ≤ τ.start ∧ τ.start + τ.len ≤ σ.start + σ.len ∧
+      σ.len ≤ τ.len + 2 * vc_eps N m ∧ σ.B ≤ τ.B + 3 * vc_eps N m := by
   obtain ⟨hs0, hst⟩ := hτ.slab
   have hmesh := hτ.mesh
   have hBp := hτ.poly τ.B (by simp)
@@ -353,9 +352,8 @@ private lemma lngA_disc_line {φ : ℝ → ℝ → Phase → Phase} {t₀ H : �
       have h2' : ((N : ℝ) ^ m)⁻¹ * ((N : ℝ) ^ m)⁻¹ * (N : ℝ) ^ m = ((N : ℝ) ^ m)⁻¹ := by
         field_simp
       linarith
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · show τ.len ≤ e' - s'
-      exact hlen3
+    have hend : τ.start + τ.len ≤ s' + (e' - s') := by rwa [hEE]
+    refine ⟨hlen3, ?_, ?_, ?_, ?_, ?_, hs'le, hend, hlen2, hB2⟩
     · show e' - s' ≤ 2 * τ.len
       linarith
     · show τ.B ≤ B'
@@ -375,7 +373,9 @@ lemma lngA_long_grid_approx {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf 
     (hH0 : 0 ≤ H) (τ : VisitTest) (hτ : lngA_GridOk φ t₀ H N m τ) :
     ∃ σ ∈ lngA_long_grid φ t₀ H N m,
       (∀ u z, τ.Hit φ t₀ K u z → σ.Hit φ t₀ (K + 1) u z) ∧
-      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U := by
+      τ.len ≤ σ.len ∧ σ.len ≤ 2 * τ.len ∧ τ.B ≤ σ.B ∧ σ.B ≤ 2 * τ.B ∧ τ.U ≤ σ.U ∧ σ.U ≤ 2 * τ.U ∧
+      σ.start ≤ τ.start ∧ τ.start + τ.len ≤ σ.start + σ.len ∧
+      σ.len ≤ τ.len + 2 * vc_eps N m ∧ σ.B ≤ τ.B + 3 * vc_eps N m := by
   obtain ⟨z0, hz0, hcase⟩ := hτ.path
   rcases hcase with hp | ⟨hp, hBU⟩
   · exact lngA_disc_ref hf hφ ht hN hK hH1 hHpad hHg hH0 τ z0 hz0 hp hτ
@@ -435,7 +435,7 @@ lemma lngA_long_grid_mean {T pad Cf cf : ℝ} {f : ℝ → Phase → ℝ} (hf : 
   refine lngA_approx_list (H := sc S9.xT N) (N := N) (m := P.m) (K := P.Lv N)
     (lngA_long_grid D.φ D.t₀ (sc S9.xT N) N P.m) ?_ Lst ?_
   · intro τ hτ
-    obtain ⟨γ, hγ, hhit, _, hl, _, hB, _, hU⟩ :=
+    obtain ⟨γ, hγ, hhit, _, hl, _, hB, _, hU, _, _, _, _⟩ :=
       lngA_long_grid_approx hf hφ ht hN hK hH1 hHpad hHg hH0 τ hτ
     obtain ⟨htl, htu, _⟩ := lngA_grid_ok_facts hN hτ
     obtain ⟨hgl, hgu, hgb⟩ := lngA_grid_ok_facts hN (lngA_long_grid_mem_ok hγ)
