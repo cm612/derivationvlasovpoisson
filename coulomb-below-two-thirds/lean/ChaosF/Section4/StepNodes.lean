@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.PriceTimesImpulse
 public import ChaosF.Section4.Proofs.FarSquareRows
 public import ChaosF.Section4.Proofs.CappedKernelRows
 public import ChaosF.Section4.Proofs.RatioBoundFinal
@@ -158,8 +159,8 @@ theorem price_times_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
         (∀ i j, ∀ t ∈ Icc I.a I.b, ‖I.extImp E χ I.d back Z ((Finset.univ.erase i).erase j) t i‖ ≤ s i j) ∧
         ∑ i ∈ Dᶜ, ∑ j ∈ (Dᶜ.erase i).filter (fun j => I.near E back (Z i) (Z j) ∧ I.pb E back (Z i) (Z j) ^ 2 / I.pu E back (Z i) (Z j) ≤ I.h / likelihoodScale N ∧
             I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) ≤ Omega (E.ε N) I.h N),
-          I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) * (s i j + charge N * I.h) ≤ C * logScale N ^ m * (I.h * CPlus (E.ε N) I.h I.d N) := by
-  sorry
+          I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) * (s i j + charge N * I.h) ≤ C * logScale N ^ m * (I.h * CPlus (E.ε N) I.h I.d N) :=
+  ChaosF.Proofs.price_times_impulse_proof χ hχ T pad Cf cf a ha
 
 /-! ## Deterministic comparison -/
 

@@ -107,3 +107,14 @@ New in `Section3/MixedDefs.lean`: `RegK T pad Cf cf K` (the statement of `regula
 `reach_bound` and `push_entries` fix their exponent `m` (box and power of the logarithm in the size of the lists) before `K` and `CR`, because the constant `γ(m)` of the second forest estimate must be
 known before `C_*` in `k = ⌈C_* p⌉`. The lists come from `weighted_tubes`, whose `m` was chosen after `K, CR`: the two statements did not fit together. Now `∃ m, ∀ K CR, … ∃ C …` in both. This is stronger
 and is what the text proves: the powers of the logarithm come from `II:eq:occupation` (`L⁴`) and from the abstract estimates, not from `CR`. No proof used the two statements yet.
+
+## 2026-12-24 22:24 UTC — four corrections in Section 7/8 (remarks of Team C)
+
+1. **`RestartDefs.yv`, `SignedNodes.hat_tests`**: the translation by `Q` is used only for pairs with a positive multiplier at `a`; for the other pairs the untranslated differences are tested. The text (L9561-9575) forms the translated weights on
+   `c_{ij}^a > 0` only, since the caps are inactive and `Q` is small there. Every use of `pairWork` on the array at `a` carries the factor `mu`, so nothing changes in the comparison.
+2. **`SignedNodes.q_derivatives`**: `d' ≤ C' N^{-ζ} τ T₀` instead of `C' N^{-2ζ} τ T₀`. The text has `B₀ ≲_L N^{-2ζ}` (L8983), with a power of the logarithm (coarse degree). `SignedDerivInput` and `SignedSupport` are adapted (margin 0.0992).
+3. **`SignedNodes.cur_shift`**: the avoidance of the sources outside `S₀` is assumed, and the conclusion stated, for a sublist `S ⊆ S₀` of receivers (L7628-7642); the prices and the sources stay on `S₀`.
+4. **`SignedNodes.signed_sum`, `path_data_outer`**: the list of the signed sum also has the cap `∑_j |incr_{ij}| ≤ C L^m s_*²` for each label (uniform absolute cap by projection, L9020 and after). `outer_restart` needs it to exchange this list with the
+   list of the path. `signed_sum` is open again until the cap is included in `signedGoodEvent`; it follows from the last clause of `incr_mean` and the `≤ Λ` matchings.
+
+The manuscript is not affected.

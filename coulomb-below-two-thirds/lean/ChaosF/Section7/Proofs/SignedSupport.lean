@@ -18,7 +18,7 @@ abbrev SignedDerivInput (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
       ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ ξ₀ : Fin N → Pos, (∀ l, ‖ξ₀ l‖ ≤ 1) →
       0 < F.mult L.I.a (shift Zh ξ₀) i j → ∀ ξ : Fin N → Pos, (∀ l, ‖ξ l‖ ≤ 1) →
       ∀ t ∈ Icc L.I.b L.T',
-        dprime F L χ Zh i j ≤ C' * (gz (-2) N * (scTau N * T0 L)) ∧
+        dprime F L χ Zh i j ≤ C' * (gz (-1) N * (scTau N * T0 L)) ∧
         (∀ k ≤ 2, ‖iteratedFDeriv ℝ k
           (fun x : Pos => Qhat F L χ Zh (shift Zh (Function.update ξ j x)) i j t) (ξ j)‖ ≤
             C' * (dprime F L χ Zh i j + dprime F L χ Zh j i)) ∧
@@ -29,10 +29,10 @@ private theorem signed_support_scales (Cf K : ℝ) (hK : 0 ≤ K) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (L : Restart N) (β : ℝ), L.Outer → BetaRange β →
       Cf*scTau N^2 ≤ 1/4 ∧ 4*(scRf N/scTau N) ≤ scBf N/2 ∧
       coreRadius β N ≤ scRho N ∧ scRho N ≤ scRf N ∧
-      K*(gz (-2) N*(scTau N*T0 L)) ≤ scRf N := by
+      K*(gz (-1) N*(scTau N*T0 L)) ≤ scRf N := by
   obtain ⟨N₁,h₁⟩ := RepulsiveChaos.rpow_threshold_nat 0.200388 (4*Cf) (by norm_num)
   obtain ⟨N₂,h₂⟩ := RepulsiveChaos.rpow_threshold_nat 0.311725 8 (by norm_num)
-  obtain ⟨N₃,h₃⟩ := RepulsiveChaos.rpow_threshold_nat 0.09924754 K (by norm_num)
+  obtain ⟨N₃,h₃⟩ := RepulsiveChaos.rpow_threshold_nat 0.09924752 K (by norm_num)
   refine ⟨max 2 (max (max N₁ N₂) N₃),?_⟩
   intro N hN L β hL hβ
   let x : ℝ := N
@@ -49,7 +49,7 @@ private theorem signed_support_scales (Cf K : ℝ) (hK : 0 ≤ K) :
     rw [T0,hG,Restart.sq,hq,hh,←Real.rpow_add hx0,Real.sqrt_eq_rpow,←Real.rpow_mul hx0.le,
       ←Real.rpow_add hx0]
     norm_num
-  have hf : gz (-2) N = x^(-0.00000004:ℝ) := by norm_num [gz,eta,x]
+  have hf : gz (-1) N = x^(-0.00000002:ℝ) := by norm_num [gz,eta,x]
   refine ⟨?_,?_,?_,?_,?_⟩
   · rw [hτ,←Real.rpow_mul_natCast hx0.le]
     have hh := mul_le_mul_of_nonneg_right (h₁ N (by omega))
@@ -71,8 +71,8 @@ private theorem signed_support_scales (Cf K : ℝ) (hK : 0 ≤ K) :
     exact Real.rpow_le_rpow_of_exponent_le hx (by norm_num)
   · rw [hf,hτ,hT,hR,←Real.rpow_add hx0,←Real.rpow_add hx0]
     calc
-      _ ≤ x^(0.09924754:ℝ)*x^(-0.60116654:ℝ) := by
-        have hl : K ≤ x^(0.09924754:ℝ) := h₃ N (by omega)
+      _ ≤ x^(0.09924752:ℝ)*x^(-0.60116652:ℝ) := by
+        have hl : K ≤ x^(0.09924752:ℝ) := h₃ N (by omega)
         norm_num at hl ⊢
         exact mul_le_mul_of_nonneg_right hl (by positivity)
       _ = _ := by rw [←Real.rpow_add hx0]; norm_num
@@ -105,9 +105,9 @@ theorem signed_support_proof (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf
   rw [norm_iteratedFDeriv_zero,Function.update_eq_self] at h0
   refine h0.trans ?_
   calc
-    _ ≤ K*((K*(gz (-2) N * (scTau N * T0 L)))+(K*(gz (-2) N * (scTau N * T0 L)))) :=
+    _ ≤ K*((K*(gz (-1) N * (scTau N * T0 L)))+(K*(gz (-1) N * (scTau N * T0 L)))) :=
       mul_le_mul_of_nonneg_left (add_le_add hab.1 hba.1) hK.le
-    _ = (2*K^2)*(gz (-2) N * (scTau N * T0 L)) := by ring
+    _ = (2*K^2)*(gz (-1) N * (scTau N * T0 L)) := by ring
     _ ≤ _ := hK'
 
 end ChaosF.S7

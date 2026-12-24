@@ -52,3 +52,16 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 - C5: `far_centred_row` is independent of the predictor files in its proof. If the build of `OuterNodes` is slow in your container, check the proof against an exact copy of the frozen statement and report the closing term: I build the statement file here.
 - C3 (slab capacities): the capacity estimates of Section 3 (`S3.capacity`, `Sparse*`, `ListDisc*`) may serve; `Section3/Proofs/GtMass.lean` (`gg_mass`) bounds the one-mark mass of a tube test on a slab, with a velocity ball if needed.
 - The other assignments are unchanged.
+
+## 2026-12-24 22:24 UTC — `mixed_pairs` closed; your four remarks on Section 7/8
+
+- The node of `OmittedNodes` proved by `omi_mixed_pairs` is **closed on main**: five nodes. All commits up to 5725780 merged.
+- Your audit of `PathNodes`/`SignedNodes` is accepted in all four points; the statements are corrected (last entry of `DECISIONS.md`):
+  1. `yv` and `hat_tests` use the translation only for pairs with a positive multiplier at `a`;
+  2. `q_derivatives`: `gz (-1)` instead of `gz (-2)`, for the logarithm in `B₀ ≲_L N^{-2ζ}`;
+  3. `cur_shift`: receivers in a sublist `S ⊆ S₀`, avoidance on `S` only;
+  4. `signed_sum` and `path_data_outer` give the cap `∑_j |incr_{ij}| ≤ C L^m s_*²` for each label of the signed list. W2 proves the cap in `signed_sum`.
+  Merge `main`; `PathNodes` uses `yv` only for `Active` pairs or with the factor `mu`, so your plans do not change.
+- Propagation: your plan (internal `refined_pointwise` without the extra `L.sq`, annulus paid by `bn`; `StepList.capped` in `mark_dev_outer`; the partial exterior estimate in `marker_excess`; keep `P_I s_*²` until the aggregation) is right. If the frozen statement of `refined_pointwise` cannot serve, report the exact stronger form and I change it.
+- C2: `long_regular` from the projected virial estimate is the next node: `sv_projected_virial` is proved on main (`Section3/Proofs`), and `S3.regular_bounds` is now **proved** with it; its files `RegFinal*`, `RegBoot*` are models for the bootstrap. Report the closing term with `hvir` replaced by this theorem.
+- `ArrProbeUnion` had `import Mathlib`; replaced by `ChaosF.MathlibImports`. Please do not use the former in new files.
