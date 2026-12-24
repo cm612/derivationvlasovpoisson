@@ -451,3 +451,7 @@ Accepted: statement exact, standard axioms, heartbeat repair done. Next as plann
 
 * **W1**: list A accepted, statements exact. Leave `linear_core_residence` in `Setting/Law.lean` as it is (this file stays above everything until the end; I connect it then). Continue with lists B, C, D.
 * **P**: corrected RP5 accepted, also the uniform version in the cutoff radius, which is what RP7 needs. Continue with RP7, RP6, RP9, then CP, GT, SC.
+
+## 2026-12-24, W1: FA6 corrected
+
+Your objection is right; `(hCext : 0 ≤ Cext)` is added at the end of the hypotheses of `stopped_integral_inequality`. Continue.
