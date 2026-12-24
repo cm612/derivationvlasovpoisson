@@ -570,3 +570,15 @@ bijections including cemetery, KL data processing both directions,
 TV via Hahn decomposition under the same bijection, and phase-distance/
 acceleration invariance. No equilibrium assumption added to
 moving_path_invariance. All four statements completed unconditionally.
+
+### P — Compare complete modulo upstream
+`Paths/Compare/{Forcing,GronwallAux,Gronwall,Probability}.lean` and
+actual frozen Compare roots build (7442 jobs). Sixteen helpers and
+`gronwall_comparison`, `forcing_eq_Y0` print standard axioms.
+`paths_probability_of` also standard axioms: uses the input LossEstimate
+directly (explicit floor/log arithmetic), the proved mean force, lift
+Gronwall, and conditional force-integral estimate. The actual
+`paths_probability` prints sorryAx only through the two existing
+velocity_integration/l2_bound proofs. No new sorries. Gronwall gives
+the stronger lift bound, useful for empirical paths (periodic distance
+alone does not control lifts). Proceeding with Empirical and Sharp.
