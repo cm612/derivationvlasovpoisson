@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Marks.Fixed
 public import ThermalChaos.Partition.Repulsion.Laws
 public import ThermalChaos.Infra.OneSided
 public import ThermalChaos.Partition.Defs
@@ -39,7 +40,7 @@ theorem fixed_marks_partition (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) 
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
       ∀ N : ℕ, 2 ≤ N → k ≤ N → ∀ x : Fin N → Position g, MarksDistinct g k x →
         ∫⁻ X, ENNReal.ofReal (Real.exp (-s * BG g ρ X)) ∂markedLaw g ρ k x ≤
-          ENNReal.ofReal C := by
-  sorry
+          ENNReal.ofReal C :=
+  PartitionProofs.fixed_marks_partition_proof g hg Cρ hCρ s hs k
 
 end ThermalChaos
