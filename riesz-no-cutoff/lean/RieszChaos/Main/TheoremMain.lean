@@ -841,59 +841,22 @@ theorem remark_timeShift_necessity {α T : ℝ} {f : ℝ → Phase → ℝ}
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
   sorry
 
-/-- The domain of time pairs whose gap is at least `δ`. -/
-abbrev processTimeGap (T δ : ℝ) : Type :=
-  {p : processTimeInterval T × processTimeInterval T // δ ≤ p.2.1 - p.1.1}
-
-/-- The marginal TV distance uniformly over every time pair with gap at
-least `δ`. -/
-noncomputable def timeShiftGapTVSupremum (T : ℝ) (f : ℝ → Phase → ℝ)
-    (S : (N : ℕ) → ℝ → Config N → Config N) (δ : ℝ)
-    (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) (N : ℕ) : ℝ :=
-  sSup (Set.range (fun q : processTimeGap T δ =>
-    tvDistPaper (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N))
-      (productLaw f q.1.2.1 (k N))))
-
-/-- The gap-uniform marginal TV range is bounded above by one. -/
-theorem timeShiftGapTVSupremum_bddAbove {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hprob : IsProbabilityMeasure (vlasovMeasure f 0))
-    (D : LinearisedData α T f)
-    (S : (N : ℕ) → ℝ → Config N → Config N) (δ : ℝ)
-    (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) (N : ℕ) :
-    BddAbove (Set.range (fun q : processTimeGap T δ =>
-      tvDistPaper (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N))
-        (productLaw f q.1.2.1 (k N)))) := by
-  letI := D.finiteMeasure
-  refine ⟨1, ?_⟩
-  rintro y ⟨q, rfl⟩
-  letI : IsProbabilityMeasure (vlasovMeasure f q.1.1.1) :=
-    D.frame.isProbabilityMeasure_vlasovMeasure hprob
-      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.1.2)
-  letI : IsProbabilityMeasure (vlasovMeasure f q.1.2.1) :=
-    D.frame.isProbabilityMeasure_vlasovMeasure hprob
-      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2.2)
-  letI : IsProbabilityMeasure
-      (timeShiftMarginalLaw (S N) f q.1.1.1 q.1.2.1 (k N) (hk N)) :=
-    isProbabilityMeasure_timeShiftMarginalLaw hprob D (S N)
-      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.1.2) (k N) (hk N)
-  letI : IsProbabilityMeasure (productLaw f q.1.2.1 (k N)) :=
-    isProbabilityMeasure_productLaw (D.frame.isProbabilityMeasure_vlasovMeasure hprob
-      (mem_profileTimeInterval_of_mem_processTimeInterval q.1.2.2))
-  exact tvDistPaper_le_one _ _
-
 /-- **OPEN (analytic).** Uniform necessity of `k = o(N)` when the time gap
-`t - s` is bounded away from zero: convergence of the supremum over the
-whole gap domain implies `k = o(N)` (TeX 161–162). -/
+`t - s` is bounded away from zero: for every `δ > 0` and every sequence
+`0 ≤ s_N ≤ t_N ≤ T` with `δ ≤ t_N - s_N` (TeX 161–162). -/
 theorem remark_timeShift_necessity_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (S : (N : ℕ) → ℝ → Config N → Config N)
     (_hS : ∀ N, IsRieszParticleFlow α (S N))
-    (D : LinearisedData α T f)
     {δ : ℝ} (hδ : 0 < δ)
+    (s t : ℕ → ℝ) (hs : ∀ N, s N ∈ processTimeInterval T)
+    (ht : ∀ N, t N ∈ processTimeInterval T) (hgap : ∀ N, δ ≤ t N - s N)
     (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N) :
-    Tendsto (timeShiftGapTVSupremum T f S δ k hk) atTop (𝓝 0) →
+    Tendsto (fun N : ℕ => tvDistPaper
+      (timeShiftMarginalLaw (S N) f (s N) (t N) (k N) (hk N))
+      (productLaw f (t N) (k N))) atTop (𝓝 0) →
     (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ)) := by
   sorry
 
@@ -933,16 +896,22 @@ theorem remark_timeShift {α T : ℝ} {f : ℝ → Phase → ℝ}
           (timeShiftMarginalLaw (S N) f s t (k N) (hk N))
           (productLaw f t (k N))) atTop (𝓝 0) →
         (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ))) ∧
-    (∀ {δ : ℝ}, 0 < δ → ∀ (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N),
-      Tendsto (timeShiftGapTVSupremum T f S δ k hk) atTop (𝓝 0) →
-      (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ))) := by
+    (∀ {δ : ℝ}, 0 < δ →
+      ∀ (s t : ℕ → ℝ), (∀ N, s N ∈ processTimeInterval T) →
+      (∀ N, t N ∈ processTimeInterval T) →
+      (∀ N, δ ≤ t N - s N) →
+      ∀ (k : ℕ → ℕ) (hk : ∀ N, k N ≤ N),
+        Tendsto (fun N : ℕ => tvDistPaper
+          (timeShiftMarginalLaw (S N) f (s N) (t N) (k N) (hk N))
+          (productLaw f (t N) (k N))) atTop (𝓝 0) →
+        (fun N : ℕ => (k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ))) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact remark_timeShift_tv hα1 hαmax hbase hstrong S hS D B
   · intro s t hs ht hst A hA
     exact remark_timeShift_contiguity hα1 hαmax hbase hstrong S hS s t hs ht hst A hA
   · intro s t hs ht hst k hk
     exact remark_timeShift_necessity hα1 hαmax hbase hstrong S hS hs ht hst k hk
-  · intro δ hδ k hk
-    exact remark_timeShift_necessity_uniform hα1 hαmax hbase hstrong S hS D hδ k hk
+  · intro δ hδ s t hs ht hgap k hk
+    exact remark_timeShift_necessity_uniform hα1 hαmax hbase hstrong S hS hδ s t hs ht hgap k hk
 
 end RieszChaos
