@@ -136,3 +136,32 @@ No open theorem imported. Next FD7–FD11.
 ## 2026-12-24, 09:57 UTC, W1: GD2 and GD3 proved
 
 `Infra/Torus/Mollifier.lean`: `gd_eta_facts`, `gd_nu_facts` exact plan statements compiled; both #print axioms standard only. Bump smoothness via expNegInvGlue; mass by Haar scaling; convolution smoothness, compact support, mass and radial invariance via reflection. These are available immediately for GF and GE. GD1 remains; pursuing cylindrical shell proof (or a shorter radial argument).
+### P — FD7–FD10 checkpoint, 2026-12-24
+`ThermalChaos/Infra/Flow/{Symmetry,Volume}.lean` build successfully
+(6542 jobs). All fourteen declarations pass #print axioms
+[propext, Classical.choice, Quot.sound].
+FD7 permutation symmetry, FD8 time reversal, FD9a lift injectivity,
+FD9 cell injectivity are unconditional and exactly the frozen
+statements. FD9 torus argument shifts the genuine path by a
+per-label lattice vector, then uses lift injectivity; two canonical
+cell points cannot differ by a nonzero lattice vector.
+FD10 `fd_lift_volume_of` uses only FD1 and the geometry distance
+clauses as explicit proof inputs. A measurable subset of the
+survival domain is a countable union of regularized patches,
+disjointified before taking images. On each patch canonical flow
+equals the globally invertible, volume-preserving flow, so image
+measurability and volume follow from its inverse; injectivity
+keeps disjoint patch images disjoint. No monotonicity assumption
+on arbitrarily chosen extensions. FD11 descent is next.
+
+### P — FD11 descent checkpoint, 2026-12-24
+`Infra/Flow/Descent.lean` builds (6544 jobs); all seven new
+declarations print only propext, Classical.choice, Quot.sound.
+`fd_descent_of` establishes measurability and measure equality
+for injective projection of an arbitrary measurable lifted set.
+Partition the lifted torus into disjoint integer-shifted cells,
+translate each piece using product Haar invariance, and use
+injectivity to ensure disjoint projected images. Trap projection
+is the evident inverse of lift. Only GA cell/project clauses
+are explicit inputs. Next discharge the conditional interfaces
+with actual Green and geometry proofs and assemble flow volume.
