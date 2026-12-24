@@ -1,6 +1,8 @@
 module
 public import RepulsiveChaos.Stress.Pressure
 public import RepulsiveChaos.Stress.Rest.Growing.Defs
+public import RepulsiveChaos.Stress.Rest.Growing.Transition
+public import RepulsiveChaos.Stress.Rest.Growing.Assembly
 public import RepulsiveChaos.Stress.Rest.Removable.Defs
 
 @[expose] public section
@@ -21,7 +23,7 @@ theorem growing_work_bound (D Delta sigma B delta' Cinput Cscore : ℝ)
       growingImpulse p a m ≤ C*Real.sqrt p.lam*(p.k:ℝ)^2 ∧
       ∀ g : ℝ × Phase → ℝ, StressScore p Cscore g →
         |signedGrowingWork p a m g| ≤ C*workScale p delta' := by
-  sorry
+  exact growing_work_bound_of D Delta sigma B delta' Cinput Cscore hDelta hD hsigma hsigma' hB hd' hd'' hC hscore (growing_transition_budget sigma B hsigma hsigma' hB)
 
 /-- D15: arbitrary removals, including coincident times and entries (integrated
 work independent of values at finitely many event times). Exterior impulse

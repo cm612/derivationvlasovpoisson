@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Restart.Rest.Coefficient.Assembly
 public import RepulsiveChaos.Restart.Shells
 public import RepulsiveChaos.Restart.Defs
 public import RepulsiveChaos.Restart.Shell.Taylor.GramAssembly
@@ -29,7 +30,7 @@ theorem clipped_coefficient_test (δ σ T pad Cdata cdata a₀ Cstep : ℝ)
           C*logScale N^K*(ell+likelihoodScale δ N*(spacingD N)^2)) ∧
         (∑ i ∈ S, ‖coefficient δ σ back ell (B*(spacingD N)^2) f φ a b Z J i‖^2) ≤
           C*logScale N^K*spacingD N := by
-  sorry
+  exact RestartRest.clipped_coefficient_test_assembly δ σ T pad Cdata cdata a₀ Cstep tuning ht hδ hδ' hσ hσ' ha hCstep
 
 /-- L5: measurable genuine scaled gradient representative, centred in the
 fresh second mark, plus both conditional absolute row bounds and Gram.

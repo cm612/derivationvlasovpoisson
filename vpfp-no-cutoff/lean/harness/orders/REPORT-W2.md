@@ -401,3 +401,29 @@
   has only the same standard axioms. No remaining W2 Part C proof debt
   is recorded. Historical open entries above are superseded by the
   checked commits and the approved column-bound resolution.
+
+## 2026-12-24: Part D, Long/Endgame (EG1–EG14 and D16)
+
+- `c90da02`: logarithmic absorption with unit prefactor (EG10).
+- `21c453d`: dimensional identities and block work rescaling (EG12–EG14).
+- `eb440cd`: speed scale, fast/long splitting and the excursion supremum (EG7–EG9).
+- `09e858c`: exact tent mass, additive perturbation, and eventual negative limit (EG3–EG5).
+- `643b69f`: D16 assembly with the prefix estimate, growing work and removable
+  work exposed as separate hypotheses.
+- `3ab648c`: rescaled occupation count and negative tent budget (EG1, EG2, EG6).
+- `c7b9e59`: combine the two level bounds using the same fast threshold,
+  then absorb the logarithms by the strict gap `sigma / 2 < delta / 4` (EG11).
+
+The new helper declarations above were built with Lean 4.37.0 and audited
+with only `propext`, `Classical.choice` and `Quot.sound`. No edits to
+`Long/Affine*` or `Long/Observations.lean`.
+
+Final connection: `f33f332` closes the three frozen proof bodies in
+`Long/Endgame.lean`. Their statements are byte-for-byte unchanged. Pinned
+`lake build +RepulsiveChaos.Long.Endgame` and the axiom audit passed:
+`negative_from_occupation` has only standard axioms. The
+`prefix_input_from_occupation` wrapper inherits `sorryAx` from the
+open library theorem `long_passage_bound`. The `block_work_rescaled`
+wrapper inherits that dependency and the open `growing_work_bound`
+and `removable_work_bound` inputs. No new `sorry` was introduced; the
+corresponding parametric assemblies are standard-axiom only.

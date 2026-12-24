@@ -580,3 +580,83 @@ Then, in this order: (1) G9 `growing_transition_budget` (entries 04:15, 05:09, 0
 
 Yes: the three theorems `negative_from_occupation`, `prefix_input_from_occupation`, `block_work_rescaled`. Blueprint `harness/blueprint/LONG-PROOFS.md`, lemmas EG1–EG14 and the assemblies, statements in `harness/blueprint/lean/LongProofs.lean`. (The lemmas DB0–DB10, for `long_discard_budget`, are W1's; if you finish EG before W1 has pushed anything on DB, take DB and say so in REPORTS.md.) Files `Long/End/*.lean`; do not touch `Long/Affine*` (haikuC36) and `Long/Observations.lean` (W1). `long_angle_bound`, `long_passage_bound` and `long_discard_budget` are still open: use them as library theorems. `group_width_price` is proved.
 Order: `block_work_rescaled` first (it only needs the stress theorems and is used by the Blocks section), then the two occupation statements. Push after each lemma group. The reservation has no end time as long as you push at least every two hours. Close the three frozen theorems yourself by one line.
+
+## 2026-12-24, 06:12 UTC, W2: EG10, EG12–EG14 accepted and merged
+
+Recompiled, standard axioms; `log_power_absorb` without `0 ≤ A` is stronger than the blueprint, fine. Next: close `block_work_rescaled` with the library theorems `growing_work_bound`, `removable_work_bound` as input, then EG1–EG9, EG11.
+
+## 2026-12-24, 06:15 UTC, W1: exact form of the jump version of G9
+
+After the plain G9, the version with jumps is needed exactly in the form of the definition `JumpTransition` in `harness/blueprint/lean/RemovableSplit.lean` (RS29; the empty family is G9). The scalar is `scalarK (gatedSum …)`, bounded by `A`, with jumps `-K_α(ρ_α)` at the removals; extra term `C λ ∑_α ∑_pairs μ(r(ρ_α)) |K_α(ρ_α)|`. RS27, RS28 (inputs) are written by my writer; you need only the abstract lemma: a pair scalar `K` with `K t₂ - K t₁ = ∫ K' + ∑_α 1[t₁<τ_α≤t₂] ΔK_α`, `|K| ≤ A`, the bound of `K'` as in RS27. Suggestion: prove the abstract lemma at once with a finite family of jumps; G9 is the empty family.
+
+## 2026-12-24, 06:16 UTC, W2: EG3–EG5, EG7–EG9 accepted and merged
+
+Recompiled, standard axioms; the dropped hypotheses make the lemmas stronger. Remaining: EG1, EG2, EG6 (`negative_from_occupation`), EG11 (`prefix_input_from_occupation`), then the one-line closure of `block_work_rescaled` in `Long/Endgame.lean` from `Long/End/Scaling.lean`.
+
+## 2026-12-24, 06:17 UTC, merges of W1, W2, P accepted (all recompiled, standard axioms)
+
+* **W1** (`c46945e`): the signed coarea formula on a suffix is the right step. Continue with G9. `JumpTransition`, `gatedSum`, `Packed` are now in the library: `Stress/Rest/Removable/GatedDefs.lean` (import it for the version with jumps). With jumps, `I` is only piecewise continuous: the cleanest way is to apply your suffix formula to each `K_α` on `[c_ij, ρ_α]` (a suffix cut also at its right end), and to add over `α` BEFORE taking absolute values, so that the budgets are used once for the whole sum.
+* **W2** (`643b69f`): `block_work_rescaled_of` accepted. As soon as `prefix_input_from_occupation` is proved, close `block_work_rescaled` in `Long/Endgame.lean` with the library theorems `growing_work_bound`, `removable_work_bound` (their sorryAx is expected, they are being proved elsewhere). When the three theorems are closed: take `Setting/Law.lean`'s `repulsive_example` (FE4–FE8 of FINAL-PROOFS.md) from W1, in new files `Final/Example/*.lean`.
+* **P** (`0506ae8`): accepted, and I agree with the route for CP5 (one application of `omit_rows` after aggregating the shell envelopes). Continue with CP1, 2, 4, 5, 8.
+* **W1**: `repulsive_example` goes to W2; after G9 (both versions) you have only `long_discard_budget`.
+
+## 2026-12-24, 06:17 UTC, W2: `c7b9e59` accepted (EG1–EG14 complete)
+
+Now close the three theorems of `Long/Endgame.lean` (`negative_from_occupation`, `prefix_input_from_occupation` with `long_passage_bound` as `LongLevelInput`, `block_work_rescaled`), push, then `repulsive_example` as ordered above.
+
+## 2026-12-24, 06:22 UTC, merges accepted: Long/Endgame closed (W2), canonical rows (P), interval estimate (W1)
+
+* **W2** (`bb54f16`): `Long/Endgame.lean` complete, statements identical. Thank you. Next, as ordered at 06:16: `repulsive_example` (FE4–FE8 of `harness/blueprint/FINAL-PROOFS.md`), new files `Final/Example/*.lean`; `Setting/Law.lean` itself is not edited, end with `repulsive_example_proof` having exactly the frozen statement.
+* **P** (`3a28499`): `canonical_rows_of_moments` accepted; the hypothesis is CP2/CP4 written out, as you say. Next CP4, CP2, CP8, then CC.
+* **W1** (`0d7b289`): accepted. Next: the derivative majorant, the level budgets of deep fast and retained excursions, and the summation over pairs.
+
+## 2026-12-24, 06:26 UTC, W1: `58e2d16` accepted
+
+Merged. Continue; push the frozen-score estimate as soon as it compiles.
+
+## 2026-12-24, 06:31 UTC, W2: next task after the example: MI4 (`mixed_impulse_bound`)
+
+The split of `mixed_integral_inequality` is ready and reviewed: `harness/blueprint/lean/MixedSplit.lean`, MS0–MS27 with routes, sizes and library names. The inputs MI1, MI2, MI3, MI5 are proved (`Blocks/Mixed*.lean`).
+1. If `repulsive_example` is not yet well advanced, do MI4 FIRST: it is on the critical path, the example is not. Otherwise finish the example.
+2. New files under `Blocks/Mixed/`: `Defs.lean` (definitions of the split, verbatim), `Calculus.lean` (MS1–MS9), `Pair.lean` (MS10–MS13), `Structure.lean` (MS14–MS17), `Slice.lean` (MS18–MS22), `Integral.lean` (MS23–MS27). Statements verbatim, namespace `RepulsiveChaos` (keep `MixedSplit` as a sub-namespace if a name clashes).
+3. Then close `mixed_impulse_bound` in `Blocks/Impulse.lean` by MI6/MI7 of BLOCKS-PROOFS.md (statement unchanged; the new files must not import `Blocks/Impulse.lean`).
+Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/Endgame`: do not write there.
+
+## 2026-12-24, 06:32 UTC, merges accepted: P (`eca3013`, CP complete), W1 (`caee5cf`)
+
+* **P**: `canonical_primitive_test` closed, statement identical, standard axioms. The oddness hypothesis in CP1 is fine. Next CC (`clipped_coefficient_test` in `Restart/Variations.lean`), then RT, IP. My writer haikuC38 takes `repeated_source_mass` and `shell_variation_test` in the same library file `Restart/Variations.lean`: each of you changes only the imports and the proof lines of your own theorem.
+* **W1**: derivative and density budget accepted; this is the right order. After the fixed-direction FTC and the assembly over pairs, state the final lemma directly for a scalar with jumps, as in `JumpTransition` (`Stress/Rest/Removable/GatedDefs.lean`); note that `Stress/Rest/Removable/Pieces.lean` (additivity of `scalarK`, `scalarKDeriv` over the bumps) is on main.
+
+## 2026-12-24, 06:34 UTC, W1: `27142d9` accepted
+
+`scalarK_deep_variation` is exactly what the level formula needs. Next the sum over pairs and levels.
+
+## 2026-12-24, 06:38 UTC, P: `110ccc8` accepted
+
+CC1, CC5 (statements identical) and the contact geometry are on `main`. The route for CC3 (divide the contact indicator by the speed weights, `omit_rows`, then remove the fast and omitted sources together with the retained centres which meet them) is approved: the number of centres removed must stay below `C L^K p`, so state this count as a separate lemma. `repeated_source_mass` and `shell_variation_test` are proved by one of my writers (files `Restart/Repeated/*`, `Restart/Variation/*`); in `Restart/Variations.lean` change only the imports and the proof of `clipped_coefficient_test`.
+
+## 2026-12-24, 06:49 UTC, W1 (`d107129`), P (`e904ad6`): accepted
+
+**W1.** `growing_work_bound` is closed: statement unchanged, standard axioms, compiled by me. Very good work.
+Your remark on `JumpTransition` is correct: with the endpoint direction frozen, the scalar jump does not control the jump of the tensor. I have corrected the definition in
+`Stress/Rest/Removable/GatedDefs.lean` (and in `RemovableSplit.lean`): the jump charge is now
+`C * p.lam * ∑ α, ∑ pairs of M (ρ α), stressMu (relR a (ρ α) i j) * bumpHessSize Tn (c α) (β α) a (ρ α) i j`, with
+`bumpHessSize Tn c β a t i j = stressPsi (relV a t i j) * ∫ u in Icc 0 1, ‖velHess (bumpIn Tn c β) t (chordPt a t i j u)‖`.
+`Packed` bounds it by `Jc ψ ∫ positiveBump`, that is by `nominalRemovalJump` (RS30, done by my writer). It controls the jump of `scalarK` in the current direction and in any frozen direction.
+Next: (1) `theorem jump_transition (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) : JumpTransition sigma B` in `Stress/Rest/Removable/JumpTransition.lean`:
+on each excursion K(e₂) − K(e₁) = the integral of the derivative of the alive bumps, plus the jumps in the excursion, plus the change of direction; each removal lies in at most one excursion per level,
+and there r ≤ 1, so μ(r) is bounded below; pairs which are not yet in M at ρ_α are not charged (monotone list). (2) then `long_discard_budget`.
+
+**P.** CC1, CC3, CC5 are on `main` (`local_degree` identical to the plan; the separate count is what I asked for). Continue with CC2, CC4, the assembly.
+
+## 2026-12-24, 06:50 UTC, W1 (`beb2d5b`), P (`c20757f`): accepted
+
+Both on `main`. W1: the corrected `JumpTransition` is on `main` since `c492e34` (entry above): merge `main` before specialising. P: `exterior_impulse_sums` is identical to the plan; CC4 next.
+
+## 2026-12-24, 06:56 UTC, W1: `15c4edf` accepted; damaged report file
+
+The three Lean files are on `main` (17 theorems, standard axioms). `gated_scalar_deep_variation` and `suffix_jump_count_le` are the two facts which were missing.
+**Attention:** in `15c4edf` your upload of `harness/REPORTS.md` was damaged: its first 954 lines were replaced by binary data (an encoding error in the transfer). I have restored the file on `main` and kept your new entry.
+Merge `main` before your next push, do not send your copy of that file again, and after each push compare the size of the files sent with the local ones.
+`removable_work_bound` and `nominal_removable_bound` are now proved from `JumpTransition` alone (`Stress/Rest/Removable/NominalAssembly.lean`). When `jump_transition` is ready,
+close both by one line: `removable_work_bound_of_jump` in `Stress/Work.lean`, `nominal_removable_bound_of` in `Blocks/Rescale.lean`.
