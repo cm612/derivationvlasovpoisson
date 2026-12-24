@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.CubeQuadratic
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.ParticleFlow
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
@@ -787,7 +788,7 @@ def IsQuadraticWithPrecision {ell : ℕ}
     Q = fun η : ParameterSpace ell =>
       a₀ + lin (η - center) - ((N : ℝ) / 2) * matrixQuad B (η - center)
 
-/-- **OPEN PROOF NODE** (TeX 2599–2617): local quadratic approximation on a
+/-- (TeX 2599–2617) Local quadratic approximation on a
 cube from a good point and the `N`-scaled third-derivative bound.  The
 good-point matrix `B'` is compared to the centre matrix `B`; the conclusion
 also locates the quadratic maximizer within the error scale used by TeX.  This
@@ -833,7 +834,28 @@ theorem local_quadratic_cube_approximation :
                     (N : ℝ) * (m : ℝ) ^ 27 * (ell : ℝ) ^ 2 *
                       posteriorCubeRadius N) *
                     Real.sqrt (ell : ℝ) * posteriorCubeRadius N / (N : ℝ))) := by
-  sorry
+  intro c Cstar hc hC
+  obtain ⟨Cq, hCq, H⟩ := Proofs.local_quadratic_cube_approximation_proof c Cstar hc hC
+  have hquad : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)),
+      inner ℝ v (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin n) A v) = matrixQuad A v := by
+    intro n A v
+    simp only [matrixQuad, PiLp.inner_apply, Matrix.ofLp_toEuclideanCLM, Matrix.mulVec,
+      dotProduct, RCLike.inner_apply, conj_trivial]
+    exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  refine ⟨Cq, hCq, fun N m ell l B B' center g _ hB hm hmN hl hg hgood hBB h3 => ?_⟩
+  have hB' : ∀ u : EuclideanSpace ℝ (Fin ell), c * ‖u‖ ^ 2 ≤
+      inner ℝ u (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin ell) B u) := by
+    intro u
+    rw [hquad]
+    refine le_trans (le_of_eq ?_) (hB u)
+    rw [← hquad, map_smul, map_one]
+    simp [real_inner_smul_right]
+  obtain ⟨Q, x, ⟨a₀, L₀, hQ⟩, hx, hmax, happ, hdist⟩ :=
+    H N m ell l B B' center g hB' hm hmN hl hg hgood hBB h3
+  refine ⟨Q, x, ⟨a₀, L₀, ?_⟩, hx, hmax, happ, hdist⟩
+  rw [hQ]
+  funext y
+  rw [hquad]
 
 /-! ## The averaged-affinity estimate `eq:post` (TeX 2528–2545) -/
 

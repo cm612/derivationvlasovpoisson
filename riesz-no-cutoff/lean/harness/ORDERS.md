@@ -486,3 +486,20 @@ Proof files of my writers are in `RieszChaos/Proofs/`, namespace `RieszChaos.Pro
 - The three centring nodes of `Setting/LinearisedNodes.lean` are closed. Full build: 18605 jobs, 62 open nodes.
 - **Next for Team B**: B19 with the Coulomb extension; then `exists_backwardTest_terminal`; then `VariantPower` nodes, as ordered before.
 - **W1**: `Proofs/GaussianMGF.lean` is merged; continue M3.
+
+## 2026-12-24, 13:50 UTC: review of B19 and of the exact-Coulomb extension
+
+Merged. The definitions, the scales, the Landau coefficient, the joint limit and the uniform formula `eq:softTV` are right. Three corrections and one addition before I freeze:
+
+1. **`exactCoulomb_softerror_bound` is false as stated.** `exactCoulombBackwardError` uses the derivative along the exact flow, hence the untruncated force. The repeated pair contains `K(x_i-x_j)` times a velocity gradient of `P^d`, which is not zero at `x_i = x_j`, and `|x|^{-4}` is not integrable in dimension three: the `L²(G_s)` norm is infinite for every `N >= 2`. The text truncates the force at `a = N^{-2/3}` first, and estimates the discarded part in first norm. State instead:
+   - `exactCoulombBackwardErrorTruncated`: the same expression with the transport derivative replaced by the explicit first-order operator with the force `K^a = regularisedKernel 2 chi a` (free transport, plus `K^a` in the velocity derivatives), and `E^{disc} := E - E^{trunc}`;
+   - `L²(G_s)` norm of `sup_t |E^{trunc}|` at most `C (1+log N)^k (N^{-1/2} d^{-1} a^{-1/2} + N^{-1} d^{-3} a^{-1/2})` (L3379-3382);
+   - `L¹(G_s)` norm of `sup_t |E^{disc}|` at most `C (1+log N)^k (a d^{-3} + sqrt N a d^{-1})` (L3385-3392).
+   Check that in `E^{trunc}` the quadratic kernel has `T^a - T^d` (as in `exactCoulombProjectionKernel`), and that the remaining difference `T - T^a` goes to the discarded part.
+2. **Positivity**: weaken `SoftProfileCoulomb.positive` and `SoftRegularisedFamily.positive` to the initial time, as in the text, and prove the lemmas `….positive_at` for all `t` in `[0,T0]` (transport along the characteristics of a bounded Lipschitz field, continuous in time; the tools are those of `exists_independentVlasovFlow`). Derived lemmas then keep their present form.
+3. **The time `T`**: the text says that `T` depends only on `sigma, T0, chi` and the profile bounds. Introduce a record `SoftBounds` (decay constants `j k -> R`, bounds and Lipschitz constants of the fields and of the scores), `SoftSetup … B` with these explicit constants, and state `forall sigma T0 chi B, exists T, forall f fd, SoftSetup … B -> …`. The error rates `o(1)` may depend on everything.
+4. **Addition**: L3367-3369, "the sum of the first two terms satisfies both process limits of Theorem 19 on the unstopped interval" is a claim of the text: state it as a node (`exactCoulomb_leading_limits`), with the same `SoftGaussianLimit`.
+
+`theorem_soft`, `exactCoulomb_identity`, `exactCoulomb_first_integral_bound`, `exactCoulomb_projection_bound` keep their present form (up to 3). After these corrections continue with `exists_backwardTest_terminal` and the `VariantPower` nodes. **W1**: the cube approximation and the Hoeffding estimate are merged; continue M3.
+
+**W1, addition**: `local_quadratic_cube_approximation` is closed with your `CubeQuadratic` (I turned the file into a `module`; please write new proof files as modules, with `public import` and `@[expose] public section`). Next: `hoeffding_goodPoint_P0` and `hoeffding_goodPoint_P1` from your `hoeffding_array` (same conversion for that file), in `RieszChaos/Proofs/GoodPoints.lean`. The definitions used by the statements are in `Information/Posterior.lean`; as your file must not import it, move these definitions unchanged to `Information/PosteriorDefs.lean` in the same commit.

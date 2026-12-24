@@ -159,3 +159,24 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 
 ### W1 — Part B M3 — Gaussian quadratic MGF
 `riesz-no-cutoff/lean/RieszChaos/Proofs/GaussianMGF.lean`: `RieszChaos.Proofs.gaussian_quadratic_mgf_bound_proof` compiled. Uses Mathlib's actual normal density and Gaussian integral, giving exp(−b)/sqrt(1−2b). Scalar logarithmic estimate from the derivative 2b(1−4b)/(1−2b) of 2b²+b+½log(1−2b), monotone on [0,1/4] and antitone on [−1/4,0]. Frozen `RieszChaos/Loss/PathLoss.lean` root term `RieszChaos.Proofs.gaussian_quadratic_mgf_bound_proof b hb`. No new assumptions.
+
+### W1 — M3 local quadratic cube approximation, 13:42 UTC
+`RieszChaos/Proofs/CubeQuadratic.lean`: kernel-checked `RieszChaos.Proofs.local_quadratic_cube_approximation_proof`, standard axioms only (also audited previous GaussianMGF). Takes the same hypotheses as frozen root after unfolding, except PosDef unnecessary given coercivity. Taylor expansion within convex cube along line via HasFTaylorSeriesUpToOn, explicit coordinate multilinear expansion, Hessian operator-norm estimate, constrained maximizer with stronger distance bound. Closing term for Posterior.lean after importing CubeQuadratic:
+```lean
+  intro c Cstar hc hC
+  obtain ⟨Cq,hCq,h⟩ := Proofs.local_quadratic_cube_approximation_proof c Cstar hc hC
+  refine ⟨Cq,hCq,?_⟩
+  intro N m ell l B B' center x_good _ hlow hm hmN hl hg hgood hclose hthird
+  have hcoer (u : ParameterSpace ell) :
+      c * ‖u‖^2 ≤ inner ℝ u (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin ell) B u) := by
+    have hh := hlow u
+    rw [matrixQuad_smul_one, ← EuclideanSpace.real_norm_sq_eq, matrixQuad_eq_dotProduct] at hh
+    rwa [Matrix.inner_toEuclideanCLM]
+  have hr := h N m ell l B B' center x_good hcoer hm hmN hl hg hgood hclose hthird
+  simpa only [IsQuadraticWithPrecision, coordinateCube, Proofs.cube, posteriorCubeRadius,
+    Matrix.inner_toEuclideanCLM, matrixQuad_eq_dotProduct] using hr
+```
+The raw theorem is checked standalone with pinned Lean; root wrapper above for chief's integration as ordered. Next: remaining Gaussian comparisons and Hoeffding.
+
+### W1 — M3 Hoeffding common core, 13:50 UTC
+`Proofs/HoeffdingArray.lean`, `RieszChaos.Proofs.hoeffding_array` checked with standard axioms only. Covers both score and Hessian simultaneously, for arbitrary independent product length k≤N, exactly exponent N^(.02)/m^48 and prefactor 4ℓ² (including ℓ=0); constants C_h=4, c_h=(8 C² Cstar²)⁻¹. Uses scalar Mathlib Hoeffding and explicit operator norm bounds, no asymptotics. Remaining integration for the two root nodes: derive score mean zero, Hessian mean -Fisher (differentiate normalized density on the box, including faces), express derivatives of log-product and pushforward. This is a finished supporting file, not yet closure of either frozen root.
