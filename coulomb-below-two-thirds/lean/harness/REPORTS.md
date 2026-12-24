@@ -1198,3 +1198,9 @@ exact ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
 ```
 
 Next: light_rows.
+
+### P — S5.light_rows: actual clipped slow near cover and geometry
+
+Eleven new modules: LightGrid, LightNearConfidence, LightPath, LightScales, LightNearKernel, LightNearBounds, LightNearCover, LightNearMoments, LightNearEvent, LightPositionTail, LightPathCover. The frozen grid has a polynomial finite subgrid with rounding for the polynomial box; path arclength covers use at most H+2 centres for endpoint-speed Lipschitz constant H. Position-tail count is controlled by the product test. All actual near-kernel measurability, localization, conditional first/second moments and clipping facts are checked. The checked Level1 near-cover probability theorem is now instantiated for both components of the actual clipped slow-source impulse, conditional on the terminal law: one good event under productLaw, at most 4p marked cover centres, and the centred clipped slow-source near row is O(L t*) away from the cover. No frozen files changed.
+
+Direct pinned Lean compilation and `/tmp/LightFirstAxioms.lean`, `/tmp/LightMomentsAxioms.lean`, `/tmp/LightNearEventAxioms.lean`, `/tmp/LightTailAxioms.lean` exit 0 (28 declarations, only standard axioms). Next: fast-source arclength union and mean bias; the far dyadic shell cover using the checked Level1 far-cover theorem, polynomial space/time interpolation and fast-source counting. Frozen light_rows itself remains open.
