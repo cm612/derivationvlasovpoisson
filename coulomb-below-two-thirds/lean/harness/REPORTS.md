@@ -1223,14 +1223,6 @@ Next: specialize the conditional second moment to the absolute envelope, then co
 ### W1 — force_difference_sum inputs
 All checked, standard axioms only: far secant for both kernels, far pair and far sum, contact Bker row and far aggregate; own full-force weighted dwell, other inner source terms, and exact refined near position identity with pair-excluded reference exterior and remaining mean share. This is the setup of manuscript S:refined, not yet the final probability/list assembly.
 
-### W1 — force_difference_sum further checked inputs
-Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
-
-### W1 — all scalar and test inputs for force_difference_sum
-Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
-
-### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
-`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
 ### W2 — `S7.sign_matchings` probability checkpoint (22:34 UTC)
 
 The deterministic part is checked on `dot/w2`: `ChaosF.S7.signed_assign_cover` turns four whole-list bounds into the exact `SignMatch` cover, with restricted induced edge colouring and unique coverage. The remaining input is not just graph colouring: it is the high-probability weighted impulse bound in each of the four rows of L9130–9416, with no source labels deleted.
@@ -1247,12 +1239,6 @@ exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 ```
 
 Next: coef_class.
-
-### W1 — regular_components inputs
-Kernel checked with only standard axioms: exact nested partition alignment, velocity variation ≤8 d_s+Cf h from the block regular estimate, free/Vlasov position control, generic graph exceptions, fast flight tube subdivision (≤2(1+|v|) chunks), narrow free-group scales, seed count and physical-to-free contact graph transfer, speed variation ≤1. Fixed test lift and frozen node assembly in verification.
-
-### W1 — regular_components CLOSED
-Exact frozen `ChaosF.Proofs.regular_components_proof T pad Cf cf a ha r hr` in `Section4/Proofs/RegularComponents.lean`, pinned Lean kernel checked, standard axioms only. Four product tests at deterministic left endpoints (speed tail, free groups, narrow tube counts, polynomial box); regular velocity and position from the block estimates; fast flight covers and bounded ordinary components give the exception count. Main now includes P's closed `pair_difference`, so W1 is preparing direct unconditional `force_difference_sum_proof` wrapper; the exact conditional assembly was already pushed 4697481. Replaced `import Mathlib` in W1 FdiffEdges, rechecked. No new imports of all Mathlib.
 ### W1 — force_difference_sum further checked inputs
 Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
 
@@ -1279,18 +1265,3 @@ exact ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
 ```
 
 Next: light_rows.
-
-### W1 — S4 force_difference_sum now unconditional
-`ChaosF.Proofs.force_difference_sum_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁` is the exact frozen node. `ForceDifferenceFinal.lean` imports P's PairDifference and W1's ForceDifferenceSum; pinned Lean checked and `#print axioms` reports only propext, Classical.choice, Quot.sound. The earlier explicit pair input is now discharged. The regular_components closing term is `ChaosF.Proofs.regular_components_proof T pad Cf cf a ha r hr` (also axiom-clean). Next: contacts_with_fixed_set.
-
-### W1 — contact counts and list closure
-`contact_remove_components` is kernel-checked, standard axioms only. It removes J, the exceptional set, and all bounded regular components meeting a contact seed or arbitrary deletion; it proves physical closure and bounded cardinality of survivors. The contact work estimate will need the **uniform cutoff interface** in `ChaosF/Section3/WorkBounds.lean`: `Work.signed_scalar` currently chooses its C and N₀ after ζ, whereas S4 contacts choose their constants before Env; `Env.Good.core : CutoffBound Cf E.ζ` supplies the intended quantitative bound. Please arrange a uniform version (or provide the proof from Part D with constants depending only on Cf). The current signed_scalar theorem remains open and using it would inherit sorryAx. I will continue with deterministic work-data and scalar contact-test lemmas; no change to the frozen nodes.
-
-### W1 — contact test regularity
-`contact_test_regular` proves the exact `Work.Test` interface for a finite sum of smooth jointly time/phase functions gated by intervals, including simultaneous switches. On a jump-free open interval the active set is constant; `contact_joint_deriv` provides the C¹ joint extension of all phase derivatives from the closed interval. Both verified with standard axioms. Continuing quantitative derivative and jump bounds.
-
-### W1 — positive exponential test factors
-`ContactBeta1.lean` verifies for b(x)=exp(-sqrt(1+x²)) positivity, exponential decay, smoothness and |b'|≤b, |b''|≤2b, |b'''|≤7b, with explicit derivatives. All standard axioms only. These relative bounds support the multinomial derivative and Hessian jump estimates of the contact test.
-
-### W1 — fixed-set data and quantitative contact test
-`contact_run_data` supplies Work.Data on a whole block with the terminal set and entry identically zero, from the actual Run.Valid regular bounds (no use of open Section 3 theorems). `cb_relative_mul`, `cb_relative_sum`, `cbBetaVec_affine`, `cbBetaVec_lower`, `contact_gamma_vel`, and `contact_test_vel` establish derivative bounds through order three relative to the values of each summand and their sum, using positive products of scalar exponential factors; these satisfy the same radial exponential upper bound and uniform lower bound on bounded balls as the manuscript bump. All verified, standard axioms only. Next: exact one-sided jump formula and transport derivative bound, then tube and speed tests.
