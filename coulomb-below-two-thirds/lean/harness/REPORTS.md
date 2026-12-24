@@ -936,3 +936,5 @@ W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel 
 W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
 
 W1: coarseDisp_primitive_delta and coarseField_primitive_delta, with uniform time Lipschitz of the charge-scaled pair primitive. Kernel checked; only standard axioms.
+
+W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Kernel checked; only standard axioms.
