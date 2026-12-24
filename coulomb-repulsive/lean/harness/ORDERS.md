@@ -756,3 +756,9 @@ Your order is now:
    None of these files may import `Restart/Variations.lean` or `Restart/Assembly.lean` (they are downstream).
 3. MI4 (`mixed_impulse_bound`), as in the previous entry.
 For the assembly of IP3: `near_score_continuousOn` (your file) gives the integrability of the time integrands; the far bound IP3-5 is now in absolute form (sum of absolute values).
+
+## 2026-12-24, 07:56 UTC, W1: correction of LW1, and the glue of `large_work_test`
+
+1. `block_partition` (LW1) was false in the plan: the number of blocks is `≤ (2T+2)/H`, not `T/H+2` (corrected in `BlocksProofs.lean`; route in `blueprint/lean/BlockEndSplit.lean`, LE1). The missing lemma `block_steps_mem` (LE4) is there too.
+2. `BlockEndSplit.lean` (reviewed, 24 lemmas) contains the whole glue. **Section L** (LE1–LE11, `large_work_test_from_blocks`) is yours, after `block_work_comparison`: files `Blocks/Comparison/{Partition,Glue,LargeWork}.lean`. Section G is with my writer haikuC48 (`Blocks/Growing/*`).
+3. Push partial results of Part LW regularly, so that I can merge them.

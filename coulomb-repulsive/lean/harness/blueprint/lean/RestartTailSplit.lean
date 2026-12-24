@@ -266,19 +266,19 @@ theorem near_slice_integral (δ σ T pad Cdata cdata Cc C₃ : ℝ) (χ : ℝ �
         ((N-S.card:ℕ):ℝ)*C*logScale N^K*((scatterS δ N)^2+scatterS δ N*spacingD N+spacingD N*radiusR δ N) := by
   sorry
 
-/-- (IP3-7) Good times and exceptional times (library `transferred_tests` with `times = ∅`, the conclusion on the VOLUME of bad times): the test `A = {(t,Z) | ¬(row property of IP3-4 at (t,Z) with constant Rrow)}` is measurable (the row sum is a finite sum of
+/-- (IP3-7) Correction 2026-12-24 (haikuC45): the threshold `Rrow : ℕ → ℝ` depends on `N` (it tends to `0` in the application). Good times and exceptional times (library `transferred_tests` with `times = ∅`, the conclusion on the VOLUME of bad times): the test `A = {(t,Z) | ¬(row property of IP3-4 at (t,Z) with constant Rrow)}` is measurable (the row sum is a finite sum of
 measurable functions of `Z`) and has probability `≤ exp(-a p)` at each deterministic `t ∈ [0,T]` (`exterior_row_short`, `a = B + 4`).  Conclusion: there is `G` with `SampleGood δ c C (productLaw f 0 N) G`, `G ⊆ goodInitial` and for `Z ∈ G`,
 `volume {t ∈ Icc 0 (stopTime δ σ T B f Z) | ¬ rowGood t (physicalFlow t Z)} ≤ exp(-p)`.  [~40 lines; mainly the measurability of the row event] -/
-theorem bad_row_times (δ σ T pad Cdata cdata B c₀ Rrow : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) :
+theorem bad_row_times (δ σ T pad Cdata cdata B c₀ : ℝ) (Rrow : ℕ → ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       (∀ t ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood δ (B+4) 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i : Fin N,
         charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(Z i).1-(Z j).1‖ ∧ ‖(Z i).1-(Z j).1‖ ≤ 2*radiusR δ N),
-          (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ Rrow) →
+          (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ Rrow N) →
       ∃ G : Set (Config N), SampleGood δ c C (productLaw f 0 N) G ∧ G ⊆ goodInitial δ σ ∧ ∀ Z ∈ G,
         MeasureTheory.volume {t ∈ Icc 0 (stopTime δ σ T B f Z) | ¬ ∀ i : Fin N,
           charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖ ∧
             ‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖ ≤ 2*radiusR δ N),
-            (‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖^2)⁻¹ ≤ Rrow} ≤ ENNReal.ofReal (Real.exp (-likelihoodScale δ N)) := by
+            (‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖^2)⁻¹ ≤ Rrow N} ≤ ENNReal.ofReal (Real.exp (-likelihoodScale δ N)) := by
   sorry
 
 /-- (IP3-8) Crude bound (all arrays): `|charge N * remSlice| ≤ C N^2 q core⁻² ... `: precisely `|centredScore f K u z z'| ≤ 4 · 2 Cs core⁻²` (`‖K‖ ≤ core⁻²`, `|score| ≤ Cs`, centring terms are averages of `|pairScore|`),

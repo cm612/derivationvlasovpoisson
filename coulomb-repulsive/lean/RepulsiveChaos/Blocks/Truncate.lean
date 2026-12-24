@@ -1,5 +1,6 @@
 module
-public import RepulsiveChaos.Blocks.Endgame
+public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Blocks.EndgameDefs
 
 /-! Truncation of an entry trace. The paper processes ties one group at a time and lets an
 interval end between two additions (tex, `Selection of the particles`): the first `l` entries, seen up to

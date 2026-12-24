@@ -355,7 +355,8 @@ structure PrefixCtx (δ σ T pad Cdata cdata Cfar C₀ Cstar : ℝ) (m₀ : ℕ)
   balls : ∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ b.omitted ∧
     ‖freePosition (blockInitial b) u i - x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3
 
-/-- All the consumer estimates on a capped prefix `(b, es, t)` (constants fixed before `N`). -/
+/-- All the consumer estimates on a capped prefix `(b, es, t)` (constants fixed before `N`).
+Correction 2026-12-24 (haikuC48): the bump clause only when all entries are `≤ t` (bumps of later entries are present in `encounterBump … es`); it is used only on the truncated prefix. -/
 def PrefixOut (Cext Cwork CM CE : ℝ) (K : ℕ) (ψ : Pos → ℝ) {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (t : ℝ) : Prop :=
   blockExterior b es t ≤ Cext*(blockBudget b*blockH N+mixedImpulse b es t) ∧
   (∀ e ∈ es, e.time ≤ t → ∀ j, e.cause = EntryCause.velocity j →
@@ -365,7 +366,8 @@ def PrefixOut (Cext Cwork CM CE : ℝ) (K : ℕ) (ψ : Pos → ℝ) {N : ℕ} (b
     blockExterior b es t ≤ 2*Cext*blockBudget b*blockH N ∧
     |blockSigned b es t (fun u => score b.f (b.t₀+u))| ≤ Cwork*sigBound b.δ N (blockBudget b) ∧
     mixedImpulse b es t ≤ CM*logScale N^K*(blockBudget b:ℝ)*blockH N*mixBracket b.δ N (blockBudget b) ∧
-    |blockSigned b es t (fun u z => gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2)| ≤ CE*sigBound b.δ N (blockBudget b))
+    ((∀ e ∈ es, e.time ≤ t) →
+      |blockSigned b es t (fun u z => gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2)| ≤ CE*sigBound b.δ N (blockBudget b)))
 
 /-- Copy of `BlocksProofs.block_polynomial_bound` (GB4, proved elsewhere): positions and speeds stay `≤ N³` on a block of length `≤ H` if they are `≤ N` at the start. -/
 theorem block_polynomial_bound (δ σ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1) :

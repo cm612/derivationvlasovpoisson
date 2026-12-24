@@ -998,10 +998,10 @@ end PartGB
 
 section PartLW
 
-/-- (LW1) Deterministic block partition of the step list (paper l.1073): for `t ≤ T`, `shortIntervals tuning N t` is the concatenation of at most `T/H + 2` nonempty blocks (lists of consecutive steps), each of total length `≤ H` (take `⌊H/stepLength⌋ ≥ 1` steps per block; `stepLength ≤ D ≤ H`), consecutive. [~50 lines] -/
+/-- (LW1) Correction 2026-12-24 (auditor, accepted): the count is `≤ (2T+2)/H` (a block holds `⌊H/ℓ⌋` steps and may be shorter than `H` by almost `ℓ`, so `T/H+2` is false in general); route in `BlockEndSplit.lean` (LE1). Deterministic block partition of the step list (paper l.1073): for `t ≤ T`, `shortIntervals tuning N t` is the concatenation of at most `T/H + 2` nonempty blocks (lists of consecutive steps), each of total length `≤ H` (take `⌊H/stepLength⌋ ≥ 1` steps per block; `stepLength ≤ D ≤ H`), consecutive. [~50 lines] -/
 theorem block_partition (tuning : StepTuning) (ht : tuning.Valid) (T : ℝ) (hT : 0 ≤ T) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ t ∈ Icc 0 T, ∃ blocks : List (List (ℝ × ℝ)),
-      blocks.flatten = shortIntervals tuning N t ∧ (blocks.length:ℝ) ≤ T/blockH N+2 ∧
+      blocks.flatten = shortIntervals tuning N t ∧ (blocks.length:ℝ) ≤ (2*T+2)/blockH N ∧
       ∀ β ∈ blocks, β ≠ [] ∧ (β.getLast?.getD (0,0)).2-(β.head?.getD (0,0)).1 ≤ blockH N := by
   sorry
 
