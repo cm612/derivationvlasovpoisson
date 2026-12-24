@@ -580,3 +580,7 @@ Then, in this order: (1) G9 `growing_transition_budget` (entries 04:15, 05:09, 0
 
 Yes: the three theorems `negative_from_occupation`, `prefix_input_from_occupation`, `block_work_rescaled`. Blueprint `harness/blueprint/LONG-PROOFS.md`, lemmas EG1–EG14 and the assemblies, statements in `harness/blueprint/lean/LongProofs.lean`. (The lemmas DB0–DB10, for `long_discard_budget`, are W1's; if you finish EG before W1 has pushed anything on DB, take DB and say so in REPORTS.md.) Files `Long/End/*.lean`; do not touch `Long/Affine*` (haikuC36) and `Long/Observations.lean` (W1). `long_angle_bound`, `long_passage_bound` and `long_discard_budget` are still open: use them as library theorems. `group_width_price` is proved.
 Order: `block_work_rescaled` first (it only needs the stress theorems and is used by the Blocks section), then the two occupation statements. Push after each lemma group. The reservation has no end time as long as you push at least every two hours. Close the three frozen theorems yourself by one line.
+
+## 2026-12-24, 06:12 UTC, W2: EG10, EG12–EG14 accepted and merged
+
+Recompiled, standard axioms; `log_power_absorb` without `0 ≤ A` is stronger than the blueprint, fine. Next: close `block_work_rescaled` with the library theorems `growing_work_bound`, `removable_work_bound` as input, then EG1–EG9, EG11.
