@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Velocity.Assembly
 public import ThermalChaos.Stop.Transfer.Maxwell
 public import ThermalChaos.Stop.Transfer
 
@@ -56,7 +57,7 @@ theorem velocity_integration (g : Geometry) (hg : ValidGeometry g) (s : Sign) (�
             ∫⁻ X, Set.indicator {X | ¬ TwoClosePairs g X}
               (fun X => ENNReal.ofReal (Pfun g s β a ρ X * Sfun g X *
                 Real.sqrt (∑ i, ‖d X i‖^2)) * Y X) X
-              ∂(Measure.pi fun _ : Fin N => mu g ρ)) := by
-  sorry
+              ∂(Measure.pi fun _ : Fin N => mu g ρ)) :=
+  StopProofs.velocity_integration_proof g hg s β Cρ hβ hCρ
 
 end ThermalChaos
