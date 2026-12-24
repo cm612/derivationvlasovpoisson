@@ -1258,3 +1258,14 @@ Checked independently:
 `lake build RepulsiveChaos.Step.Comparison` passed (9800 jobs). `lake env lean /tmp/SCAxioms.lean` exited 0: all fourteen new SC declarations and the three frozen wrappers `geometric_step_tests`, `comparison_from_prices`, `short_step_comparison` have exactly `[propext, Classical.choice, Quot.sound]` as transitive axioms. No sorry or new axiom in these declarations. SC0–SC4 and the complete comparison layer are checked.
 
 **STEP PROOFS READY.** Awaiting the chief's exact authorized RestartProofs list, as instructed on main at 05:50 UTC.
+
+### P — Restart CP checkpoint (2026-12-24 06:15 UTC)
+
+Main 08396cf (06:00 orders) fast-forwarded into dot/p. The resumed cloud workspace was empty; restored the exact pinned Lean 4.37.0 toolchain and Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a cache, sharing the Part A dependency directory. No tracked setup or version change.
+
+Checked three files in `Restart/Rest/Canonical/`:
+* `TinyBallB.lean`: `tiny_ball_B_sup` (CP3 exact), directly uses the unweighted co-moving visit integral and retains the small factor r.
+* `Arithmetic.lean`: `tiny_mean_core`, `canonical_scale`, `canonical_removal_arith` (CP7 variant without requiring a row exponent gain; pays the factor 2 for comparing two arbitrary lists).
+* `Removal.lean`: `pairSum_restrict_from_rows` (arbitrary list deletion from the full sum using CP6 twice, with the same union of removed labels).
+
+`lake build RepulsiveChaos.Restart.Pure.Pairs RepulsiveChaos.Restart.Rest.Canonical.Arithmetic RepulsiveChaos.Restart.Rest.Canonical.TinyBallB` passed (6788 jobs), `lake build RepulsiveChaos.Restart.Rest.Canonical.Removal` passed (6766 jobs). `#print axioms` in the three corresponding source audits returned exactly `[propext, Classical.choice, Quot.sound]` for all five declarations; no new sorry or axiom. CP1/2/4/5/8 drafted locally while rebuilding the Step/Restart dependencies. The CP5 route aggregates the absolute P and τB shell envelopes first and applies a single omit_rows to a normalisation of scale L D N^(-δ/12), rather than intersecting shell lists; this preserves the exact law and output.
