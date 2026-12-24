@@ -95,9 +95,9 @@ theorem long_scale_range_strong (D Delta sigma B : ℝ)
 `ofReal ell * ∑_i ∑_j ∑'_e [i<j ∧ retained ∧ long ∧ ∃ t ∈ e, Pred i (heightIndex h(t)) (longCellIndex U t)] ≤
  ∑_i ∑'_{x : ℤ×ℤ} [prefixCell H s J0 x ∧ Pred i x.1 x.2] · ofReal (C η / U_x²)`, provided `J0` bounds the scale range (`long_scale_range`).
 Union bound over `x`, the cell of any `t ∈ e ⊆ [0,Hs]` meets the prefix, `ell · (C η/(ell U²)) = C η/U²`. -/
-theorem incidence_count (D Delta sigma B J0 : ℝ)
+theorem incidence_count_uniform (D Delta sigma B : ℝ)
     (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
+    ∃ C : ℝ, 0 < C ∧ ∀ (J0 : ℝ), ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
     ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
     (∀ (i j : Fin n) (e : ℝ × ℝ), i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
       ∀ t ∈ Icc e.1 e.2, 1 ≤ heightIndex (tentHeight p a H s t i) ∧
@@ -111,7 +111,7 @@ theorem incidence_count (D Delta sigma B J0 : ℝ)
         ENNReal.ofReal (C * tentEta p / (heightUnit x.1) ^ 2) else 0 := by
   obtain ⟨C,hC,hinc⟩ := observation_incidence
   refine ⟨C,hC,?_⟩
-  intro n p a ha H s rho hH hs hrho hsc Pred
+  intro J0 n p a ha H s rho hH hs hrho hsc Pred
   have hell := ell_pos ha H (speed_pos hH)
   let F (i j : Fin n) (e : ℝ × ℝ) (x : ℤ × ℤ) : ℝ≥0∞ :=
     if (prefixCell H s J0 x ∧ Pred i x.1 x.2) ∧ i < j ∧
@@ -174,6 +174,23 @@ theorem incidence_count (D Delta sigma B J0 : ℝ)
             have hU : 0 < heightUnit x.1 := by unfold heightUnit; positivity
             field_simp
       · simp [F,h]
+
+theorem incidence_count (D Delta sigma B J0 : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
+    ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
+    (∀ (i j : Fin n) (e : ℝ × ℝ), i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
+      ∀ t ∈ Icc e.1 e.2, 1 ≤ heightIndex (tentHeight p a H s t i) ∧
+        ((heightIndex (tentHeight p a H s t i) : ℤ) : ℝ) ≤ J0) →
+    ∀ Pred : Fin n → ℤ → ℤ → Prop,
+      ENNReal.ofReal (ell p H) * ∑ i, ∑ j, ∑' e : ℝ × ℝ,
+        (if i < j ∧ retainedExcursion a H s rho i j e ∧ longPassage p a H s i e ∧
+          (∃ t ∈ Icc e.1 e.2, Pred i (heightIndex (tentHeight p a H s t i))
+            (longCellIndex (heightUnit (heightIndex (tentHeight p a H s t i))) t)) then (1 : ℝ≥0∞) else 0) ≤
+      ∑ i, ∑' x : ℤ × ℤ, if prefixCell H s J0 x ∧ Pred i x.1 x.2 then
+        ENNReal.ofReal (C * tentEta p / (heightUnit x.1) ^ 2) else 0 := by
+  obtain ⟨C,hC,h⟩ := incidence_count_uniform D Delta sigma B hD hDelta hσ hσ' hB
+  exact ⟨C,hC,h J0⟩
 
 /-- A geometric count of the extended intervals containing a fixed time. -/
 theorem cell_window (j : ℤ) (u : ℝ) (c : ℤ)
@@ -248,10 +265,9 @@ theorem boundary_cell_window (H s J0 : ℝ) (j c : ℤ)
     exact Finset.mem_union.mpr (Or.inl (Finset.mem_Icc.mpr ⟨hl',hu'⟩))
 
 /-- DB4: the number of boundary cells is linear in the number of scales. -/
-theorem boundary_cell_count (H s J0 : ℝ) (hJ0 : 0 ≤ J0) :
-    ∃ C0 : ℝ, 0 < C0 ∧ (∑' x : ℤ × ℤ, if prefixCell H s J0 x ∧ cellBoundary H s x.1 x.2 then (1 : ℝ≥0∞) else 0) ≤
-      ENNReal.ofReal (C0 * (J0 + 1)) := by
-  refine ⟨115204,by norm_num,?_⟩
+theorem boundary_cell_count_uniform (H s J0 : ℝ) (hJ0 : 0 ≤ J0) :
+    (∑' x : ℤ × ℤ, if prefixCell H s J0 x ∧ cellBoundary H s x.1 x.2 then (1 : ℝ≥0∞) else 0) ≤
+      ENNReal.ofReal (115204 * (J0 + 1)) := by
   rw [ENNReal.tsum_prod']
   let js : Finset ℤ := Finset.Icc 1 ⌊J0⌋
   rw [tsum_eq_sum (s := js)]
@@ -292,5 +308,10 @@ theorem boundary_cell_count (H s J0 : ℝ) (hJ0 : 0 ≤ J0) :
         linarith
       rw [← ENNReal.ofReal_natCast,← ENNReal.ofReal_ofNat,← ENNReal.ofReal_mul (by positivity)]
       exact ENNReal.ofReal_le_ofReal (by linarith)
+
+theorem boundary_cell_count (H s J0 : ℝ) (hJ0 : 0 ≤ J0) :
+    ∃ C0 : ℝ, 0 < C0 ∧ (∑' x : ℤ × ℤ, if prefixCell H s J0 x ∧ cellBoundary H s x.1 x.2 then (1 : ℝ≥0∞) else 0) ≤
+      ENNReal.ofReal (C0 * (J0 + 1)) :=
+  ⟨115204,by norm_num,boundary_cell_count_uniform H s J0 hJ0⟩
 
 end RepulsiveChaos
