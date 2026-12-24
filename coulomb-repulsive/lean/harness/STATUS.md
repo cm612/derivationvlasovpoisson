@@ -95,3 +95,4 @@
 | P3.1, P3.2; STRESS-REST A1 | velocity integral, relative force cancellation; `c1_extension` | `Fast/Impact/*`, `Stress/Rest/Extension.lean` | PROVED (dots P, W1), standard axioms |
 | F8a | `fast_speed_geometry` | `Fast/Impact/{Oscillation,SpeedGeometry}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | G5 | `long_chord_lower` (L1-L9) | `Long/Chord/*.lean`, `Long/ChordLower.lean` | PROVED (haikuC31), standard axioms; one local `maxHeartbeats 4000000` |
+| STRESS-REST A2-A7 | C1 extension of the radius, horizon, measurability and enumeration of the level budget | `Stress/Rest/{Radius,Weight,Enumeration}.lean` | PROVED (dot W1), standard axioms |
