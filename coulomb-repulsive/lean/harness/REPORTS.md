@@ -1237,3 +1237,14 @@ Chief's 04:54 approval of the three GT corrections received. `Step/Rest/{SmallCo
 ### 2026-12-24 — P: frozen geometric_step_tests closed on integrated main
 
 On the merge of main cde6bdc (remote merge e65c3b7), `Step/Comparison.lean` imports `Step/Rest/GeometricStepAssembly.lean` and replaces the single `sorry` of the exact frozen `geometric_step_tests` with the checked assembly. No declaration statement changed, and the already proved `comparison_from_prices` is unmodified. Fresh integrated `lake build RepulsiveChaos.Step.Comparison` PASSED 9786 jobs (including the upstream rebuild from relocated Blocks/Endgame definitions). /tmp/GT9WrapperAxioms.lean prints exactly [propext, Classical.choice, Quot.sound] for BOTH `RepulsiveChaos.geometric_step_tests` and `RepulsiveChaos.comparison_from_prices`; exit 0. Only `short_step_comparison` remains open in the file. Continuing SC0–SC4.
+
+### P — SC0, SC1 preparatory lemmas, SC2 and SC3 (2026-12-24 05:51 UTC)
+
+Checked independently:
+- `ReferenceJointBadLength.lean`: `referenceJointBadLength`, `referenceJointBadLength_test`; Fubini for a jointly measurable time-dependent event at each reference launch.
+- `ReferenceJointStepTransfer.lean`: `reference_step_joint_bad_time_transfer`; simultaneous forward/backward reference bad-length control up to the stop, using the fixed reference law.
+- `ExteriorSquareTest.lean`: `exteriorSquare`, `exteriorSquare_continuous`, `exteriorStepRow_norm_cap`, `exteriorSquare_cap`; clamped continuous squared exterior-force row and uniform polynomial cap.
+- `TotalError.lean`: `max_speed_bound` (SC0), `maxStepError_from_speed`, `total_error_bound_of_geometry` (SC2). Retained labels use CP8 without a total-error assumption; omitted labels use the global pre-stop speed and their count, with (p^2\le D^{-1}).
+- `RingRowPacking.lean`: `ringKernel_by_inverseCube`, `ring_row_packing` (SC3), from the packed inverse-cube column bound.
+
+`lake build RepulsiveChaos.Step.Rest.TotalError RepulsiveChaos.Step.Rest.RingRowPacking` passed (9684 jobs). The three SC1 preparatory modules built as dependencies of the exterior-square transfer (9723, 9725, 9727 of 9730 jobs). `lake env lean /tmp/SC23Axioms.lean` and `lake env lean /tmp/SC1helpers.lean` each passed; all twelve declarations depend only on `propext, Classical.choice, Quot.sound`. No new sorry or axioms. SC1 final event assembly and SC4 remain in progress and are not included in this checkpoint.
