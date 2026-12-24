@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Chaos.CommonEvent
+public import ThermalChaos.Chaos.Prelude.Marginal
 
 /-! Gate E2b, block A.  A13: from the common-set entropy bound to the marginals (TeX L126-142,
 L745-751, `eq:chaos`). -/
@@ -24,8 +25,8 @@ theorem marginal_tv_common_set (g : Geometry) (hg : ValidGeometry g) (s : Sign) 
     (G : Set (Config g N)) (hG : CommonSet g s β T C α ρ N G) :
     ∀ k : ℕ, 1 ≤ k → ∀ hk : k ≤ N, ∀ t ∈ Icc 0 T,
       tvDist (marginal g hk (F g s β ρ N t)) (Q g β ρ k) / 2 ≤
-        C * (N:ℝ)^(-α) + Real.sqrt (C * k / N) := by
-  sorry
+        C * (N:ℝ)^(-α) + Real.sqrt (C * k / N) :=
+  ChaosProofs.marginal_tv_common_set_proof g hg s β Cρ T hβ hCρ hT ρ heq N hN C α hC G hG
 
 /-- A13b (TeX L126-142, `theo:main` and `eq:chaos`): the attractive theorem's conclusion is the
 conjunction of the common set (A12d) and the marginal bound (A13a); the headline constant is

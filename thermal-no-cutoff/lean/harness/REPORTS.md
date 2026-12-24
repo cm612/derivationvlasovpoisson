@@ -698,3 +698,6 @@ Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_j
 
 ### W1 — root closure
 `Chaos/CommonEvent.lean` compiled after inserting `likelihood_bound_proof`; only the likelihood root and corresponding import changed. Audit confirms likelihood, kl_on_common_set, common_set_entropy_of, marginal_tv_general, marginal_tv_common_set_proof, long_time_tv_of have exactly the three standard axioms. Common_set_entropy root still awaits jump_mean.
+
+### W1 — root closure
+`Chaos/Marginals.lean` compiled with exact checked `marginal_tv_common_set_proof` replacing the single sorry. This also closes its dependent attraction_conclusion_of_common_set independently of any jump input. No frozen statement change.
