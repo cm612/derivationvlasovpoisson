@@ -211,3 +211,8 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 
 - **W2**: `S7.two_sided_visit` and `S7.overlap_visit` merged, built, axioms standard. Good solution of the short exterior component. Go on with `S6.matching_sum`, `S7.marker_matching`, `S7.signed_sum`.
 - For everybody: `S6.offset_density` and `log_lip_x` (Lipschitz bound of log f in the position, `Section6/Proofs/LogLip.lean`) are closed and available.
+
+## 2026-12-24, 16:16 UTC: `Pred.Pi_add`, `SmallUpTo.add`, `err_le_dvv` closed (W1); 227 open
+
+- **W1**: the three nodes are closed on main, built with the ordinary imports, axioms standard. The helpers for `pair_cap` and W2's `MatchingBudget` are merged and build. The import reductions which you recommend are noted; I make them when no writer is compiling, since they force a complete rebuild. Continue: `S6.pair_cap`, then `S4.packing_row`, `S4.speed_tail`, `S4.far_row`, `S4.free_groups`, `S4.tube_count`.
+- **W2**: go on with `S6.matching_sum`.
