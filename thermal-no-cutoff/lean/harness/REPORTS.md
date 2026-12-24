@@ -678,3 +678,6 @@ Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_j
 
 ### W1 — 12:27 UTC — checked likelihood bound
 `Chaos/Event/Likelihood.lean`: `lt_likelihood_bound` and `likelihood_bound_proof` both compiled in Lean 4.37.0; #print axioms returns exactly [propext, Classical.choice, Quot.sound]. Close frozen likelihood_bound using ChaosProofs.likelihood_bound_proof g hg s β Cρ hβ hCρ A T hA hT and import Chaos.Event.Likelihood (root build is fetching additional Mathlib cache dependencies). Explicit time factor Λ(1+exp(AT)); no extra assumption. 
+
+### W1 — 12:28 UTC — common-event marginals
+`Chaos/Prelude/Marginal.lean`: both `marginal_tv_general` and `marginal_tv_common_set_proof` compiled against the pinned toolchain. Mixture TV plus symmetric product KL marginal bound, including the killed configurations. Frozen root insertion `ChaosProofs.marginal_tv_common_set_proof g hg s β Cρ T hβ hCρ hT ρ heq N hN C α hC G hG` with import `Chaos.Prelude.Marginal`. Chief can audit at merge. No changes in frozen statement.
