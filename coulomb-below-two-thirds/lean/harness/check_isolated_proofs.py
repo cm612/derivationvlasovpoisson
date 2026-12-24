@@ -214,6 +214,63 @@ def sec_F23():
     lt(S_,"V>=R_1, V<=2R_max: s^2 n(V)/V^2 <= 2 N^{-nu}/sqrt p  <=  N^{-nu}",-nu-pi/2,-nu)
     lt(S_,"k q/(H W_r^3) <= N^{-nu}  [ad:parameters; used for force term in D(R)]",pi-1+h+3*rb,-nu)
 
+def sec_F102():
+    S_="F102"
+    e6=F(1,10**6)
+    p=e6*100315; tau=e6*(-100194); W=e6*(-80276); rho=e6*(-565751); R=e6*(-501919); q=F(-1)
+    for level,h,d in (("inner",e6*(-260880),e6*(-370559)),("outer",e6*(-219583),e6*(-390269))):
+        for beta in (F(739,1000),F(7,10)):
+            eps=-beta; M=q-2*eps
+            fe=1+tau+2*eps                                 # f_eps = N tau eps^2
+            for mname,mu in (("narrow",F(0)),("wide",F(1,3)+h+F(2,3)*W)):
+                tag=f"[{level},b={float(beta)},{mname}]"
+                lt(S_,tag+" mu(Mq tau sqrt(N tau f_eps))<<h",mu+M+q+tau+(1+tau+fe)/2,h)
+                lt(S_,tag+" mu(Mq)<<h",mu+M+q,h)
+                lt(S_,tag+" mu tau^3<<h",mu+3*tau,h)
+                lt(S_,tag+" mu F_z(q/z^2) tau q/h <<h  (F_z=1,z=eps)",mu+M+tau+q-h,h)
+                lt(S_,tag+" mu F_z(q/z^2) tau q/h <<h  (F_z=N h^3 f_z: N h^3 tau)",mu+1+3*h+tau+tau+q-h,h)
+                lt(S_,tag+" (q/z^2) tau h^2 p_+ F_z q/h^3 << p h  (F_z=1)",M+tau+2*h+p+mu+0+q-3*h,p+h)
+    # boundary estimate: v^3 w^3 * min(1,z^2/v^2) <= z^2 v w^3 : exact algebra, checked on a grid of exponents
+    import itertools
+    okb=True
+    for a,b in itertools.product(range(-12,1),range(-12,1)):   # v=N^{a/4}, z=N^{b/4}
+        v=F(a,4); z=F(b,4); lhs=3*v+(min(F(0),2*z-2*v))
+        okb&= lhs<=2*z+v
+    print(f"  {'ok  ' if okb else 'FAIL'} [F102] boundary estimate algebra: v^3 min(1,z^2/v^2) <= z^2 v (grid)")
+    global ok
+    ok&=okb
+
+def sec_M10():
+    S_="M10"
+    e6=F(1,10**6)
+    t,d,e,f,r,vs=(e6*x for x in (160558,163409,210398,128662,86398,91806))
+    Sx=e6*261000; pi=e6*100315; w=e6*80276; hh=e6*173979
+    n=1-3*t; m=Sx-d; mJ=Sx-e
+    dh=max(d,hh)
+    dd=d+e6*19882; md=Sx-dd; vd=e6*74185
+    rho=n-2*d-4*vs
+    Lam=n-2*d+pi-2*e-m+3*(e-d)
+    cd=max(n-2*dd-md, n-2*w-F(11,3)*md, n-3*w-3*md)
+    chi=min(2*(dd-d), 2*f+4*vs-n, 2*f+4*vd-n) if False else min(2*(dd-d), 2*f+4*vs-n, 2*f+4*vd-n)
+    lt(S_,"Lambda<0",Lam,0)
+    lt(S_,"R' N^Lambda<<1 for R'<=N^{dhat+delta-d}: Lambda+dhat-d  (delta<gap)",Lam+dh-d,0)
+    lt(S_,"R' N^{Lambda+2(d-f)}<<1: Lambda+dhat-d+2(d-f)  (delta<gap)",Lam+dh-d+2*(d-f),0)
+    lt(S_,"Lambda+c_dagger<0",Lam+cd,0)
+    lt(S_,"n-2d-4v_dagger+c_dagger<0",n-2*d-4*vd+cd,0)
+    lt(S_,"Lambda+n-6v_dagger<0 (deferred contacts, P' N^{Lambda+n-6v_dagger}<<P')",Lam+n-6*vd,0)
+    lt(S_,"n-2f-4v_dagger<0",n-2*f-4*vd,0)
+    lt(S_,"n-2f-4v_s<0",n-2*f-4*vs,0)
+    lt(S_,"n-3f+rho<0",n-3*f+rho,0)
+    lt(S_,"2(n-2d)-4v_dagger-chi_dagger<m_J",2*(n-2*d)-4*vd-chi,mJ)
+    lt(S_,"n<2e+m  (one-list bound before t_J)",n,2*e+m)
+    lt(S_,"n+pi-2S-2d<0  (branch A_1=e_j, fast case)",n+pi-2*Sx-2*d,0)
+    for ej,vj in ((d,e6*64764),(e,e6*33438)):
+        lt(S_,f"n-2e_j-m+pi-3v_j<0 at e_j={float(ej):.6f} (second test, any R')",n-2*ej-m+pi,3*vj)
+    # tail vs catalogue (T2): b=ceil(C P'), mean<=P' N^{-c0}: exponent c0 = min of the gaps above; need C c0 log N >= C'' log N : fixed C large
+    c0=min(-(Lam+cd),-(Lam+n-6*vd),n-2*ej-m+pi if False else (3*e6*33438-(n-2*e-m+pi)))
+    lt(S_,"c0>0 for the T2 tail (min gap of the mean-bound rows)",0,c0)
+    print(f"  info [M10] c_dagger={float(cd):.6f}, chi_dagger={float(chi):.6f}, rho={float(rho):.6f}, c0={float(c0):.7f}")
+
 if __name__=="__main__":
-    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23()
+    sec_F88(); sec_F107(); sec_F71(); sec_F44(); sec_F119(); sec_F116(); sec_F23(); sec_F102(); sec_M10()
     print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
