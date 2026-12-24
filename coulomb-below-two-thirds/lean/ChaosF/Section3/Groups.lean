@@ -30,12 +30,13 @@ theorem meet_probability (T pad Cf cf : ℝ) :
   sorry
 
 /-- **The three classes of groups**: outside an exceptional event of the prescribed confidence there is a union `O` of groups with `O_a(p)` labels such that every test holds for the
-labels outside `O`, and also outside any larger union of groups `O'` (with the classes recomputed).  Later omissions of whole groups therefore keep all tests. -/
-theorem groups_tests (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) :
-    ∃ m₀ : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+labels outside `O`, and also outside any larger union of groups `O'` (with the classes recomputed).  Later omissions of whole groups therefore keep all tests.  The bound `m₀`
+of the sizes and the constant `C_a` do not depend on the constant `C₁` in `k ≤ C₁ p` (it is `C_*`, chosen after them). -/
+theorem groups_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ m₀ : ℕ, ∃ Ca : ℝ, 0 < Ca ∧ ∀ K C₁ : ℝ, 0 < K → 1 ≤ C₁ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
-        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * likelihoodScale N ∧
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
           GroupClosed φ t₀ Z O ∧ ∀ O' : Finset (Fin N), O ⊆ O' → GroupClosed φ t₀ Z O' → RefTests φ t₀ β k Z m₀ K C O' := by
   sorry
 

@@ -29,13 +29,10 @@ theorem visit_probability (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
   sorry
 
 /-- The simultaneous counts for one test and for a pair of tests, after the omission of `O_a(p)` labels (L1542-1552). -/
-theorem visit_counts (T pad Cf cf a K : ℝ) (ha : 0 < a) (hK : 0 < K) (m : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+theorem visit_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ Ca : ℝ, 0 < Ca ∧ ∀ K : ℝ, 0 < K → ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * likelihoodScale N ∧
-          (∀ τ : VisitTest, τ.Ok φ t₀ N m → ((live O fun j => ∃ u, τ.Hit φ t₀ K u (Z j)).card : ℝ) ≤ C * logScale N ^ 4 * (1 + N * τ.mean)) ∧
-          ∀ τ τ' : VisitTest, τ.Ok φ t₀ N m → τ'.Ok φ t₀ N m → ∀ D' : ℝ, (N : ℝ) ^ (-(m : ℝ)) ≤ D' →
-            ((live O fun j => τ.Hit₂ φ t₀ K D' τ' (Z j) (Z j)).card : ℝ) ≤ C * logScale N ^ 4 * (1 + N * τ.mean₂ D' τ') := by
+        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ VisitOK φ t₀ Z O m K C := by
   sorry
 
 /-- The two-visit bound for a bounded connected set with designated members, `H² ≪ D'` (L1554-1579): the expected number of tuples of `n` distinct labels, joined along a prescribed tree
@@ -53,19 +50,18 @@ theorem group_visit_mean (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c�
             ENNReal.ofReal (C * N * (τ.len * τ.B ^ 2 * τ.U * R ^ 3) * (N : ℝ) ^ (-c * n)) := by
   sorry
 
-/-- **Lists of test paths** (`pc:list`, L1580-1613): under `pc:list` with a gap `P^{-2κ}` in both conditions, fewer than `C p P^{-κ}` labels outside `O` visit both lists at times separated by
-`D'`, simultaneously for all lists (which may depend on the marks); for `H² ≪ D'` also the number of disjoint connected sets of at most `m₀` labels with two designated members making the visits. -/
-theorem list_counts (T pad Cf cf a K κ c₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hκ : 0 < κ) (hκ' : κ ≤ 1) (hc₁ : 0 < c₁) (m m₀ : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+/-- **Lists of test paths** (`pc:list`, L1580-1613), simultaneously for all lists (which may depend on the marks). -/
+theorem list_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ Ca : ℝ, 0 < Ca ∧ ∀ K κ c₁ : ℝ, 0 < K → 0 < κ → κ ≤ 1 → 0 < c₁ → ∀ m m₀ : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * likelihoodScale N ∧ ∀ (L₁ L₂ : Finset VisitTest) (D' : ℝ),
-          (∀ τ ∈ L₁ ∪ L₂, τ.Ok φ t₀ N m) → (N : ℝ) ^ (-(m : ℝ)) ≤ D' →
-          (L₁.card : ℝ) ≤ likelihoodScale N * sc (-(2 * κ) * eP) N → (L₂.card : ℝ) ≤ likelihoodScale N * sc (-(2 * κ) * eP) N →
-          (∀ τ ∈ L₁, ∀ τ' ∈ L₂, (N : ℝ) * L₁.card * L₂.card * τ.mean₂ D' τ' ≤ likelihoodScale N * sc (-(2 * κ) * eP) N) →
-            ((live O fun j => ∃ τ ∈ L₁, ∃ τ' ∈ L₂, τ.Hit₂ φ t₀ K D' τ' (Z j) (Z j)).card : ℝ) ≤ C * likelihoodScale N * sc (-κ * eP) N ∧
-            (sc (2 * eH) N * (N : ℝ) ^ c₁ ≤ D' → ∀ 𝒯 : Finset (Finset (Fin N)), (∀ T ∈ 𝒯, ∀ T' ∈ 𝒯, T ≠ T' → Disjoint T T') →
-              (∀ T ∈ 𝒯, Disjoint T O ∧ IsTreeSet φ t₀ Z m₀ T ∧ ∃ j ∈ T, ∃ j' ∈ T, ∃ τ ∈ L₁, ∃ τ' ∈ L₂, τ.Hit₂ φ t₀ K D' τ' (Z j) (Z j')) →
-              (𝒯.card : ℝ) ≤ C * likelihoodScale N * sc (-κ * eP) N) := by
+        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ ListOK φ t₀ Z O m m₀ K κ c₁ C := by
+  sorry
+
+/-- The one-visit test for lists of at most `k` tests, without omission: a binomial tail with a factor `L⁴` beats the `exp(O(k L))` lists on polynomial grids (L2738-2750). -/
+theorem one_list_counts (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) (m : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
+      ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
+        ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, OneListOK φ t₀ k Z m K C := by
   sorry
 
 /-- `forest:rate` (L1645-1656): `N P₀ ≤ P^{2c_* - g - κ}` for the one-mark bound `P₀ = m_{*,2} (θ₂/max(1,U₂)) (θ₂W/J₂)² U₂ R³` of the forest lists. -/
@@ -76,24 +72,14 @@ theorem forest_rate :
   sorry
 
 /-- **The two forest estimates** (L1657-1706).  First, at most `C k P^{(2c_*-g)_+}` disjoint connected bounded sets qualify, relative to any `2k` velocities.  Second, at `g = E_*`, a set of
-`n ∈ [k/2, k]` labels cannot be built from at most `γ k` ordinary and auxiliary roots; here one list for each dyadic second speed is allowed. -/
-theorem forest_counts (T pad Cf cf a K C₁ Λ₀ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) (hΛ₀ : 0 < Λ₀) (m m₀ : ℕ) :
-    ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+`n ∈ [k/2, k]` labels cannot be built from at most `γ k` ordinary and auxiliary roots.  The constant `γ` depends only on the exponents, not on the
+constants of the lists or on the constant `C₁` in `k ≤ C₁ p`; this is used in the choice of `C_*`. -/
+theorem forest_counts (T pad Cf cf : ℝ) (m m₀ : ℕ) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ a K C₁ Λ₀ : ℝ, 0 < a → 0 < K → 1 ≤ C₁ → 0 < Λ₀ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ β : ℝ, BetaRange β → ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-          (∀ g, IsLevel N g → cStar ≤ g → ∀ l : ℕ, let U₂ := 2 ^ l * (sc (-(v2 g) * eP) N / 2)
-            U₂ ≤ (N : ℝ) ^ m → ∀ Lst : Finset VisitTest, (∀ τ ∈ Lst, ForestTube N g K U₂ m τ) →
-              (Lst.card : ℝ) ≤ forestListSize β N k g U₂ (Λ₀ * logScale N ^ m) →
-              ∀ Vs : Finset Pos, (Vs.card : ℝ) ≤ 2 * k → (∀ v ∈ Vs, ‖v‖ ≤ (N : ℝ) ^ m) →
-              ∀ 𝒯 : Finset (Finset (Fin N)), (∀ T ∈ 𝒯, ∀ T' ∈ 𝒯, T ≠ T' → Disjoint T T') →
-                (∀ T ∈ 𝒯, IsTreeSet φ t₀ Z m₀ T ∧ ∃ v ∈ Vs, Qualifies φ t₀ Z g K Lst T v) →
-                (𝒯.card : ℝ) ≤ C * k * sc (max (2 * cStar - g) 0 * eP) N) ∧
-          ∀ lists : ℕ → Finset VisitTest, (∀ l, let U₂ := 2 ^ l * (sc (-(v2 EStar) * eP) N / 2)
-              (∀ τ ∈ lists l, ForestTube N EStar K U₂ m τ) ∧ ((N : ℝ) ^ m < U₂ → lists l = ∅) ∧
-              ((lists l).card : ℝ) ≤ forestListSize β N k EStar U₂ (Λ₀ * logScale N ^ m)) →
-            ∀ (S R : Finset (Fin N)) (Aux : Finset Pos) (n : ℕ) (T' : Fin n → Finset (Fin N)), IsBuilt φ t₀ Z m₀ m K lists S R Aux T' →
-              k / 2 ≤ S.card → (S.card : ℝ) ≤ k → γ * k < R.card + Aux.card := by
+          ForestOK₁ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) C ∧ ForestOK₂ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) γ := by
   sorry
 
 end S3
