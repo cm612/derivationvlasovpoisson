@@ -378,3 +378,7 @@ all other dependencies use actual closed Flow proofs. Thus ST-1,
 ST-3 and ST-4 can import the shared lemmas without waiting for
 ST-2; once stopTime_facts is closed, discharge its measurability
 clause. Next ST-2 per A.
+
+## W1, 2026-12-24 10:44 UTC: ST-3 two frozen statements and Gaussianized row estimate proved
+Stop/Smooth/Derivative.lean proves L_derivative_proof (exact frozen statement), smoothRowPotential_gradient, periodic lifting and continuous gradient. Stop/Smooth/Variation.lean proves L_exit_variation_proof (exact frozen statement) using lev_real, without assuming stopTime_facts: live trajectory up to attained exit is enough. Chief may import these files and insert exact wrappers.
+Gaussian.lean proves gauss_mgf_vel and single-velocity mgf by completing the square and finite product. RowMGF.lean proves generic row_vector_square_mgf using Mathlib scalar Hoeffding and Gaussian linearization/Tonelli, avoiding tail-layer-cake and coordinate decomposition. All six named theorems verified with pinned Lean; #print axioms only propext, Classical.choice, Quot.sound. Remaining L_gradient_moments assembly under marked/independent position laws being checked.
