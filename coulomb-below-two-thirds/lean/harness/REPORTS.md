@@ -675,3 +675,8 @@ W1: `CoarseFirstRows.lean` proves the uniform conditional B mean ≤ qτ²(8 K C
 
 W1: `CoarseRelativeVelocity.lean` proves a uniform relative velocity variation bound on visiting short reference paths with arbitrary initial marks; slow incoming speed ≤u stays ≤2u at visit when 2Cτρ≤u/4. Both standard axioms only.
 W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expectation, then exact Cw conditional first moment ≤ qτ² × const (Y+Yv Uv³); assumptions on scales explicit. Both standard axioms only.
+### P — S5.piece_derivatives: full pointwise differentiated centred-score bound (2026-12-24)
+
+Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Leibniz bound: a derivative hitting the score gains one ell, while the zeroth score retains its relative-velocity gain. `ShellChainBounds.lean` proves the order-three scale-ratio chain bound. `ShellRawJets.lean` proves the relative score estimate and all raw shell derivatives, including exact vanishing outside the enlarged original ball (local vanishing implies vanishing derivatives). `ShellCentredJets.lean` proves all derivatives of one pulled-back centring projection. `PiecePathJets.lean` lifts the actual lag-scaled characteristics to the joint two-mark increment space. `PiecePointwiseJets.lean` proves `piece_centred_jets`, the combined sharp derivative estimate and C³ of the actual centred integrand, with the original A=12 visit weight and additional spatial-mass term O(B r³).
+
+Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
