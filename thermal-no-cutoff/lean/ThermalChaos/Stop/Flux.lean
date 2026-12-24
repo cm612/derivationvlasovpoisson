@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Flux.TwoPairsPoint
 public import ThermalChaos.Stop.Work
 public import ThermalChaos.Stop.Defs
 
@@ -53,7 +54,7 @@ theorem twoPairs_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N (exitEvent g s a ρ M A T N (fun _ Y => TwoClosePairs g (configPos Y))) ≤
-          ENNReal.ofReal (timeWeight C M A T * (N:ℝ)^4 * (q N)^5) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T * (N:ℝ)^4 * (q N)^5) :=
+  StopProofs.twoPairs_exit_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 end ThermalChaos
