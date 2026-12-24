@@ -368,3 +368,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F S6.pair_cap COMPLETE (2026-12-24 16:25 UTC)
 `Section6/Proofs/PairCap.lean`; close frozen statement by `exact Proofs.pair_cap_proof P hP Bs T pad Cf cf A hA m₁`. All eight helper files now pushed. Exact C=(m₁+1)*32*max(1,Cf)*(2+max(0,B₀)), no logarithmic loss; arbitrary array work cap and nonzero-work implies coarse visit; canonical component size bounds row support. Symmetry charges removed unordered outputs to deleted endpoints without recomputing predictors. Lean 4.37.0 kernel checked and #print axioms only propext, Classical.choice, Quot.sound; same local import-only reduction, unchanged source bodies; ordinary integrated check by chief. Next S4.packing_row.
+
+### W1 — F S4.packing_row COMPLETE
+`Section4/Proofs/PackingRow.lean`; close `exact Proofs.packing_row_proof`. Reuses Part D's `ball_packing_multiplicity` and `dyadic_inverse_cube_sum`, rescaling by Nd, so tail ≤d⁻³ and shells sum ≤900 M log(2N)/d³ including N=1. Standard axioms only. For local verification I compiled the original Part D packing/column files using a temporary CubeMeasure module retaining exactly the existing pressure_ball_mass/volume declarations and proofs, no changes in repo. Ordinary integrated build for chief. Next speed_tail.
