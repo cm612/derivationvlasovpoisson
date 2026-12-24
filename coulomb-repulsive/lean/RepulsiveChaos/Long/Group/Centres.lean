@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Long.GroupDefs
 public import RepulsiveChaos.Long.Pure.Cubes
+public import RepulsiveChaos.Long.Group.Relative
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -323,5 +324,314 @@ theorem at_most_four_centres_per_pair {n : ℕ} (p : StressParams) (a : StressPa
         Finset.card_le_mul_card_image S 2 (fun e _ => hfib e)
     _ ≤ 2 * 2 := Nat.mul_le_mul_left _ hpas
     _ = 4 := by norm_num
+
+/-- (GM9) Assembly, incidence clause: split the centres incident to `i` by the other label (`GM6`), `≤ 4` each, `≤ labels.card - 1` other labels
+(a centre with anchor `i` has companion in `labels`; orientation `anchor < companion` makes the two kinds disjoint). -/
+theorem group_incidence_assembly {n : ℕ} (p : StressParams) (a : StressPaths n) (full : FullStress p a)
+    (H s rho : ℝ) (hL : StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧
+      rho ∈ Icc (1/2:ℝ) 1 ∧ negativeTentBudget p a full H s rho) (fam : CentreFamily n)
+    (hfam : fam.Valid p a H s rho) (K : GroupKey) (i : Fin n) (hi : i ∈ groupLabels p a H s fam K) :
+    ((groupCentres p a H s fam K).filter (fun q =>
+      (fam.centre q).anchor = i ∨ (fam.centre q).companion = i)).card ≤ 4 * (groupLabels p a H s fam K).card := by
+  set T := (groupCentres p a H s fam K).filter (fun q =>
+    (fam.centre q).anchor = i ∨ (fam.centre q).companion = i) with hT
+  set o : Fin fam.count → Fin n := fun q =>
+    if (fam.centre q).anchor = i then (fam.centre q).companion else (fam.centre q).anchor with ho
+  have hlt : ∀ q, (fam.centre q).anchor < (fam.centre q).companion := fun q => (hfam.2.1 q).1
+  have hfib : ∀ i' : Fin n, (T.filter (fun q => o q = i')).card ≤ 4 := by
+    intro i'
+    rcases lt_trichotomy i i' with h | h | h
+    · have hsub : T.filter (fun q => o q = i') ⊆ (groupCentres p a H s fam K).filter
+          (fun q => (fam.centre q).anchor = i ∧ (fam.centre q).companion = i') := by
+        intro q hq
+        obtain ⟨hqT, hoq⟩ := Finset.mem_filter.1 hq
+        obtain ⟨hqG, hq'⟩ := Finset.mem_filter.1 hqT
+        refine Finset.mem_filter.2 ⟨hqG, ?_⟩
+        by_cases hai : (fam.centre q).anchor = i
+        · have hoc : o q = (fam.centre q).companion := by simp only [ho, if_pos hai]
+          exact ⟨hai, by rw [← hoc]; exact hoq⟩
+        · exfalso
+          have hci : (fam.centre q).companion = i := hq'.resolve_left hai
+          have hao : o q = (fam.centre q).anchor := by simp only [ho, if_neg hai]
+          have hai' : (fam.centre q).anchor = i' := by rw [← hao]; exact hoq
+          have := hlt q
+          rw [hci, hai'] at this
+          exact (lt_asymm h this).elim
+      exact (Finset.card_le_card hsub).trans (at_most_four_centres_per_pair p a full H s rho hL fam hfam K i i' h)
+    · have hempty : T.filter (fun q => o q = i') = ∅ := by
+        apply Finset.filter_eq_empty_iff.2
+        intro q hq hoq
+        obtain ⟨-, hq'⟩ := Finset.mem_filter.1 hq
+        by_cases hai : (fam.centre q).anchor = i
+        · have hoc : o q = (fam.centre q).companion := by simp only [ho, if_pos hai]
+          have h1 : (fam.centre q).companion = i' := by rw [← hoc]; exact hoq
+          have := hlt q
+          rw [hai, h1, ← h] at this
+          exact lt_irrefl _ this
+        · have hci : (fam.centre q).companion = i := hq'.resolve_left hai
+          have hao : o q = (fam.centre q).anchor := by simp only [ho, if_neg hai]
+          have hai' : (fam.centre q).anchor = i' := by rw [← hao]; exact hoq
+          have := hlt q
+          rw [hai', hci, ← h] at this
+          exact lt_irrefl _ this
+      rw [hempty, Finset.card_empty]
+      norm_num
+    · have hsub : T.filter (fun q => o q = i') ⊆ (groupCentres p a H s fam K).filter
+          (fun q => (fam.centre q).anchor = i' ∧ (fam.centre q).companion = i) := by
+        intro q hq
+        obtain ⟨hqT, hoq⟩ := Finset.mem_filter.1 hq
+        obtain ⟨hqG, hq'⟩ := Finset.mem_filter.1 hqT
+        refine Finset.mem_filter.2 ⟨hqG, ?_⟩
+        by_cases hai : (fam.centre q).anchor = i
+        · exfalso
+          have hoc : o q = (fam.centre q).companion := by simp only [ho, if_pos hai]
+          have h1 : (fam.centre q).companion = i' := by rw [← hoc]; exact hoq
+          have := hlt q
+          rw [hai, h1] at this
+          exact (lt_asymm h this).elim
+        · have hci : (fam.centre q).companion = i := hq'.resolve_left hai
+          have hao : o q = (fam.centre q).anchor := by simp only [ho, if_neg hai]
+          exact ⟨by rw [← hao]; exact hoq, hci⟩
+      exact (Finset.card_le_card hsub).trans (at_most_four_centres_per_pair p a full H s rho hL fam hfam K i' i h)
+  have himg : T.image o ⊆ groupLabels p a H s fam K := by
+    intro x hx
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hx
+    obtain ⟨hqG, -⟩ := Finset.mem_filter.1 hq
+    unfold groupLabels
+    rw [Finset.mem_biUnion]
+    exact ⟨q, hqG, by simp only [ho]; split_ifs <;> simp⟩
+  calc T.card ≤ 4 * (T.image o).card := Finset.card_le_mul_card_image T 4 (fun i' _ => hfib i')
+    _ ≤ 4 * (groupLabels p a H s fam K).card := Nat.mul_le_mul_left _ (Finset.card_le_card himg)
+
+/-- (GM7) Assembly, diameter clause of `group_midpoint_facts`: `relative_bounds_at_centre` (anchor-companion, `t` within `θU/128` of the cell midpoint `t_*`:
+`inc_cell_close`), same-key anchors in one unit cube (`cube_diam`, applied to `x` and `U·V`) and the triangle inequality. -/
+theorem group_diameter_assembly (D Delta sigma B : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ H s rho : ℝ,
+    (StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧ rho ∈ Icc (1/2:ℝ) 1 ∧
+      negativeTentBudget p a full H s rho) →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ∀ K ∈ groupKeys p a H s fam,
+      let U := heightUnit K.scale
+      let t := longCellMid U K.cell
+      let labels := groupLabels p a H s fam K
+      labels.Nonempty ∧ ∀ i ∈ labels, ∀ j ∈ labels, scaledR a H t i j + U * ‖scaledW a H t i j‖ ≤ C := by
+  obtain ⟨C0, hC0, N0, hrelS⟩ := relative_bounds_at_centre D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨2 * C0 + 4, by positivity, N0, ?_⟩
+  intro n p a hfix hN full H s rho hL fam hfam K hK U t labels
+  have hU : 0 < U := by
+    show 0 < heightUnit K.scale
+    unfold heightUnit
+    exact zpow_pos (by norm_num) _
+  -- the pair distance as a sum of two point distances
+  obtain ⟨G, hG⟩ : ∃ G : Fin n → Fin n → ℝ, ∀ x y, G x y =
+      scaledR a H t x y + U * ‖scaledW a H t x y‖ := ⟨_, fun _ _ => rfl⟩
+  have hgf : ∀ x y, G x y = ‖a.x (t/H) x - a.x (t/H) y‖ +
+      ‖U • scaledV a H t x - U • scaledV a H t y‖ := by
+    intro x y
+    rw [hG]
+    simp only [scaledR, relR, relX, scaledW]
+    rw [← smul_sub, norm_smul, Real.norm_of_nonneg hU.le]
+  have hself : ∀ x, G x x = 0 := by
+    intro x
+    rw [hgf]
+    simp
+  have hsymm : ∀ x y, G x y = G y x := by
+    intro x y
+    rw [hgf, hgf, norm_sub_rev (a.x (t/H) x), norm_sub_rev (U • scaledV a H t x)]
+  have htri : ∀ x y z, G x y ≤ G x z + G z y := by
+    intro x y z
+    rw [hgf, hgf, hgf]
+    have h1 := norm_sub_le_norm_sub_add_norm_sub (a.x (t/H) x) (a.x (t/H) z) (a.x (t/H) y)
+    have h2 := norm_sub_le_norm_sub_add_norm_sub (U • scaledV a H t x) (U • scaledV a H t z)
+      (U • scaledV a H t y)
+    linarith
+  -- the centres of the key: anchor cubes and the key's cell
+  have hcube : ∀ q, centreKey p a H s (fam.centre q) = K →
+      K.xCube = cubeIndex 1 0 (a.x (t/H) (fam.centre q).anchor) ∧
+      K.vCube = cubeIndex 1 0 (U • scaledV a H t (fam.centre q).anchor) := by
+    intro q hq
+    subst hq
+    exact ⟨rfl, rfl⟩
+  have hpairb : ∀ q ∈ groupCentres p a H s fam K,
+      G (fam.centre q).anchor (fam.centre q).companion ≤ C0 := by
+    intro q hq
+    have hqk : centreKey p a H s (fam.centre q) = K := (Finset.mem_filter.1 hq).2
+    obtain ⟨hlt, hret, hlp, hcl, ht⟩ := hfam.2.1 q
+    have hj : K.scale = heightIndex (tentHeight p a H s (fam.centre q).time (fam.centre q).anchor) := by
+      have := congrArg GroupKey.scale hqk
+      simp only [centreKey] at this
+      exact this.symm
+    have hc : K.cell = longCellIndex (heightUnit K.scale) (fam.centre q).time := by
+      have := congrArg GroupKey.cell hqk
+      simp only [centreKey] at this
+      rw [← hj] at this
+      exact this.symm
+    have hb := hrelS p a hfix hN full H s rho hL _ _ _ hlt hret hlp hcl (fam.centre q).time ht
+    dsimp only at hb
+    rw [← hj] at hb
+    have hL0 : 0 < cellLength U := by
+      unfold cellLength longTheta
+      exact div_pos (mul_pos (by norm_num) hU) (by norm_num)
+    have hfl1 : (K.cell : ℝ) * cellLength U ≤ (fam.centre q).time := by
+      have h1 : (K.cell : ℝ) ≤ (fam.centre q).time / cellLength U := by
+        rw [hc]; unfold longCellIndex; exact Int.floor_le _
+      rwa [le_div_iff₀ hL0] at h1
+    have hfl2 : (fam.centre q).time < ((K.cell : ℝ) + 1) * cellLength U := by
+      have h1 : (fam.centre q).time / cellLength U < (K.cell : ℝ) + 1 := by
+        rw [hc]; unfold longCellIndex; exact Int.lt_floor_add_one _
+      rwa [div_lt_iff₀ hL0] at h1
+    have hcl2 : cellLength U / 2 = longTheta * U / 128 := by
+      unfold cellLength; ring
+    have hwin : t ∈ Icc ((fam.centre q).time - longTheta * U / 128)
+        ((fam.centre q).time + longTheta * U / 128) := by
+      have hteq : t = ((K.cell : ℝ) + 1/2) * cellLength U := by
+        show longCellMid U K.cell = _
+        unfold longCellMid; rfl
+      rw [← hcl2, hteq]
+      constructor <;> nlinarith [hfl1, hfl2]
+    rw [hG]
+    exact hb t hwin
+  -- every anchor of the key lies in one unit cube of the key
+  have hanch : ∀ q ∈ groupCentres p a H s fam K, ∀ q' ∈ groupCentres p a H s fam K,
+      G (fam.centre q).anchor (fam.centre q').anchor ≤ 4 := by
+    intro q hq q' hq'
+    have hk := (Finset.mem_filter.1 hq).2
+    have hk' := (Finset.mem_filter.1 hq').2
+    have hc := hcube q hk
+    have hc' := hcube q' hk'
+    have hX := cube_diam (x := a.x (t/H) (fam.centre q).anchor) (y := a.x (t/H) (fam.centre q').anchor)
+      (hc.1.symm.trans hc'.1)
+    have hV := cube_diam (x := U • scaledV a H t (fam.centre q).anchor)
+      (y := U • scaledV a H t (fam.centre q').anchor) (hc.2.symm.trans hc'.2)
+    rw [hgf]
+    have h3 : Real.sqrt 3 ≤ 2 := by
+      nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+    linarith
+  -- labels: each label is a centre's anchor or companion
+  have hlabel : ∀ x ∈ labels, ∃ q ∈ groupCentres p a H s fam K,
+      (fam.centre q).anchor = x ∨ (fam.centre q).companion = x := by
+    intro x hx
+    unfold groupLabels at hx
+    obtain ⟨q, hq, hx'⟩ := Finset.mem_biUnion.1 hx
+    refine ⟨q, hq, ?_⟩
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx'
+    rcases hx' with h | h
+    · exact Or.inl h.symm
+    · exact Or.inr h.symm
+  -- each label is within `C0` of the anchor of some centre of the key
+  have hrep : ∀ x ∈ labels, ∃ q ∈ groupCentres p a H s fam K, G x (fam.centre q).anchor ≤ C0 := by
+    intro x hx
+    obtain ⟨q, hq, hxq⟩ := hlabel x hx
+    refine ⟨q, hq, ?_⟩
+    rcases hxq with h | h
+    · rw [← h, hself]; linarith
+    · rw [hsymm, ← h]
+      exact hpairb q hq
+  refine ⟨?_, ?_⟩
+  · obtain ⟨q, -, hq⟩ := Finset.mem_image.1 hK
+    refine ⟨(fam.centre q).anchor, ?_⟩
+    show (fam.centre q).anchor ∈ groupLabels p a H s fam K
+    exact Finset.mem_biUnion.2 ⟨q, Finset.mem_filter.2 ⟨Finset.mem_univ _, hq⟩, by simp⟩
+  · intro i hi j hj
+    obtain ⟨qi, hqi, hbi⟩ := hrep i hi
+    obtain ⟨qj, hqj, hbj⟩ := hrep j hj
+    rw [← hG]
+    have e1 := htri i j (fam.centre qi).anchor
+    have e2 := htri (fam.centre qi).anchor j (fam.centre qj).anchor
+    have e3 := hanch qi hqi qj hqj
+    have e4 : G (fam.centre qj).anchor j ≤ C0 := by
+      rw [hsymm]
+      exact hbj
+    linarith
+
+/-- (GM8) Assembly, overlap clause: a label `i` in a group of `(jScale,cCell)` has its marks `(x_i(t_*), U V_i(t_*))` within `C` of the
+group's cubes (`GM7`, `cube_diam`); the marks of `i` depend only on `(jScale,cCell)`, so the cubes are among `≤ (cube_count)²` pairs; a key is
+determined by its cubes at fixed scale and cell. -/
+theorem group_overlap_assembly (D Delta sigma B : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ H s rho : ℝ,
+    (StressData p a ∧ full.Valid p a ∧ speedScale p H ∧ s ∈ Icc 0 p.T ∧ rho ∈ Icc (1/2:ℝ) 1 ∧
+      negativeTentBudget p a full H s rho) →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ∀ jScale cCell (i : Fin n),
+      (((groupKeys p a H s fam).filter (fun K =>
+        K.scale = jScale ∧ K.cell = cCell ∧ i ∈ groupLabels p a H s fam K)).card : ℝ) ≤ C := by
+  obtain ⟨Cd, hCd, N0, hdiam⟩ := group_diameter_assembly D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨(((2 * ⌈Cd⌉₊ + 3) ^ 3 * (2 * ⌈Cd⌉₊ + 3) ^ 3 : ℕ) : ℝ), by positivity, N0, ?_⟩
+  intro n p a hfix hN full H s rho hL fam hfam jScale cCell i
+  have hdK := hdiam p a hfix hN full H s rho hL fam hfam
+  -- marks of the label `i` at the cell midpoint of `(jScale, cCell)`
+  set t0 := longCellMid (heightUnit jScale) cCell with ht0
+  set S := (groupKeys p a H s fam).filter (fun K =>
+    K.scale = jScale ∧ K.cell = cCell ∧ i ∈ groupLabels p a H s fam K) with hS
+  obtain ⟨F1, hF1c, hF1⟩ := cube_ball_finset (a.x (t0/H) i) Cd hCd.le
+  obtain ⟨F2, hF2c, hF2⟩ := cube_ball_finset ((heightUnit jScale) • scaledV a H t0 i) Cd hCd.le
+  -- the cube of a key is the cube of the mark of any of its centres' anchors
+  have hcubeK : ∀ (K : GroupKey) (q : Fin fam.count), centreKey p a H s (fam.centre q) = K →
+      K.xCube = cubeIndex 1 0 (a.x (longCellMid (heightUnit K.scale) K.cell / H) (fam.centre q).anchor) ∧
+      K.vCube = cubeIndex 1 0 ((heightUnit K.scale) •
+        scaledV a H (longCellMid (heightUnit K.scale) K.cell) (fam.centre q).anchor) := by
+    intro K q hq
+    subst hq
+    exact ⟨rfl, rfl⟩
+  have hkey : ∀ K ∈ S, K.xCube ∈ F1 ∧ K.vCube ∈ F2 := by
+    intro K hK
+    obtain ⟨hKg, hKs, hKc, hi⟩ := Finset.mem_filter.1 hK
+    obtain ⟨q, hqU, hq⟩ := Finset.mem_image.1 hKg
+    have hqG : q ∈ groupCentres p a H s fam K := Finset.mem_filter.2 ⟨hqU, hq⟩
+    have hcub := hcubeK K q hq
+    have ht' : longCellMid (heightUnit K.scale) K.cell = t0 := by rw [hKs, hKc]
+    rw [ht'] at hcub
+    rw [hKs] at hcub
+    have hUp : 0 < heightUnit jScale := by
+      unfold heightUnit; exact zpow_pos (by norm_num) _
+    have hanc : (fam.centre q).anchor ∈ groupLabels p a H s fam K := by
+      unfold groupLabels
+      exact Finset.mem_biUnion.2 ⟨q, hqG, by simp⟩
+    obtain ⟨-, hpairK⟩ := hdK K hKg
+    have hbd := hpairK _ hanc i hi
+    rw [ht', hKs] at hbd
+    have hR : scaledR a H t0 (fam.centre q).anchor i ≤ Cd := by
+      have := mul_nonneg hUp.le (norm_nonneg (scaledW a H t0 (fam.centre q).anchor i))
+      linarith
+    have hX : ‖a.x (t0/H) (fam.centre q).anchor - a.x (t0/H) i‖ ≤ Cd := by
+      have hR' := hR
+      unfold scaledR relR relX at hR'
+      exact hR'
+    have hW : ‖(heightUnit jScale) • scaledV a H t0 (fam.centre q).anchor -
+        (heightUnit jScale) • scaledV a H t0 i‖ ≤ Cd := by
+      rw [← smul_sub, norm_smul, Real.norm_of_nonneg hUp.le]
+      have hWle : (heightUnit jScale) * ‖scaledW a H t0 (fam.centre q).anchor i‖ ≤ Cd := by
+        have := norm_nonneg (scaledW a H t0 (fam.centre q).anchor i)
+        have hsR := mul_nonneg hUp.le this
+        have hR0 : 0 ≤ scaledR a H t0 (fam.centre q).anchor i := by
+          unfold scaledR relR; exact norm_nonneg _
+        linarith
+      unfold scaledW at hWle
+      exact hWle
+    constructor
+    · rw [hcub.1]
+      exact hF1 _ ⟨a.x (t0/H) (fam.centre q).anchor, rfl, hX⟩
+    · rw [hcub.2]
+      exact hF2 _ ⟨_, rfl, hW⟩
+  have hinj : Set.InjOn (fun K : GroupKey => (K.xCube, K.vCube)) S := by
+    intro K1 hK1 K2 hK2 heq
+    obtain ⟨-, hs1, hc1, -⟩ := Finset.mem_filter.1 hK1
+    obtain ⟨-, hs2, hc2, -⟩ := Finset.mem_filter.1 hK2
+    simp only [Prod.mk.injEq] at heq
+    obtain ⟨hx, hv⟩ := heq
+    cases K1
+    cases K2
+    simp only [GroupKey.mk.injEq] at hx hv hs1 hs2 hc1 hc2 ⊢
+    subst hx hv
+    exact ⟨by rw [hs1, hs2], by rw [hc1, hc2], rfl, rfl⟩
+  have hcard : S.card ≤ (F1 ×ˢ F2).card :=
+    Finset.card_le_card_of_injOn (fun K : GroupKey => (K.xCube, K.vCube))
+      (fun K hK => Finset.mem_product.2 (hkey K hK)) hinj
+  rw [Finset.card_product] at hcard
+  exact_mod_cast hcard.trans (Nat.mul_le_mul hF1c hF2c)
 
 end RepulsiveChaos

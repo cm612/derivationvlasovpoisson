@@ -60,3 +60,9 @@ K. Part IP: `pair_primitive_ftc`, `step_inner_identity`, `step_remaining_pairs` 
    `Step/Exterior/Count.lean`; add there a lemma `exterior_row_short` (sum up to `2R`), no new Bernstein test is needed. The transfer to the actual array and the exceptional times are as for the other tests (`transferred_tests`).
    With `O_L(p)` omitted labels and time `D` the cost is `O_L(p D (R + p D)) ≪ p D`. The centring terms cost `p · D · N · N⁻¹ · O(R)`.
 3. The infrastructure items (D: `field_contDiff_two`, `reference_flow_C11`) come first; `ρ_t ∈ C^{1,α}` is part of the data class (check in `Setting/*`), otherwise report.
+
+## Correction 2026-12-24 (haikuC35, chief): VT7, VT8
+
+- VT8b `positive_colour_average`: the inner sum in the conclusion is over `k ≠ i, k ≠ j` (the hypotheses do not see `C i i`). The coefficient of `i` in the library has no source `k = i`.
+- VT7 `colour_lists_union`: hypothesis `1 ≤ N` added (for `N = 0` the claim is empty of sense, `0^{-100} = 0`).
+- VT8a' `signed_colour_average_sources` (new): the signed test of VT5 has coefficients which depend on the marks of the class `I` only, that is `c_i = Σ_{k ∈ I, k ≠ i} A_{ik}`. They change with the colouring, so VT8a (with `X i j` fixed) does not apply; the trilinear version with factor `8` does. In the assembly VT11, step (iv), read VT8a' for VT8a.

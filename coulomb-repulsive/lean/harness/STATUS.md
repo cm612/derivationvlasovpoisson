@@ -127,3 +127,5 @@
 | B-shell | `restart_shell_decompose` (RD10 `residual_piece_props`, RD11 assembly) | `Restart/Shell/{Residual,Assembly}.lean`, `Restart/Shells.lean` | PROVED (haikuC35), standard axioms |
 | STRESS-REST B8, B9a, B9d | `fast_endpoint_excursions`, `correctionIntegrand_split_of_mem`, `i1CoreDeriv_le` | `Stress/Rest/{FastEnds,RetainedSplit}.lean` | PROVED (dot W1), standard axioms |
 | STRESS-REST B6, B10 | `frozen_level_budget` (exact), `generic_shallow_part_le` (analytic part of B6) | `Stress/Rest/{FrozenBudget,Shallow}.lean` | PROVED (dot W1), standard axioms |
+| G7 | `group_midpoint_facts` (GM7 diameter, GM8 overlap, GM9 incidence) | `Long/Group/Centres.lean`, `Long/Pure/Cubes.lean`, `Long/Groups.lean` | PROVED (haikuC33), standard axioms |
+| RESTART-PROOFS RS, VT3, VT8a | `clip_norm_le`, `double_time_integral`, `colour_average_identity`, `signed_colour_average` | `Restart/Pure/{Clip,Calculus,Colour}.lean` | PROVED (haikuC35), standard axioms |
