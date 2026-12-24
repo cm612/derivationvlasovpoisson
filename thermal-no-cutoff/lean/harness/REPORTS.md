@@ -522,3 +522,13 @@ cover. Pair event uses cubic ball mass for all radii and finite union;
 L and restricted D use the signed exponential moments, R uses N^-30.
 The position marginal transfers to initialLaw. No small-M exception needed:
 the Chernoff threshold (M−C₁)/2 may be negative. Moving to PT-2.
+
+### P — PT-2 fluctuation and singular near-field estimates
+`Paths/Transfer/{Fluct,NearPointwise,NearWeighted}.lean` builds
+(7258 jobs). All 16 new declarations print only standard axioms.
+`fet_fluct_of` has the exact planned conclusion from the existing
+position-only velocity transfer and L² weight interfaces, isolated
+until their open root proofs are merged. The pointwise near bound
+uses the fact that on ¬TwoClosePairs, S=q/r on a distinct close pair,
+so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
+this to O(q). Next empirical sum and actual stopped near transfer.
