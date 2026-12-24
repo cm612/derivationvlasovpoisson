@@ -95,3 +95,23 @@ continuity and zero-test interface from GA4. Also checked
 with the chosen regularized flow by global Lipschitz uniqueness),
 and the compact uniform margin and endpoint extension.
 Next FD5 (open survival slices and relative continuity).
+
+### P — FD5 and FD6 checkpoint, 2026-12-24
+`ThermalChaos/Infra/Flow/{Open,Measurable}.lean` build successfully
+(6538 jobs). All seven declarations pass #print axioms
+[propext, Classical.choice, Quot.sound].
+FD5 `fd_lift_open_continuous_of`: construct the open set as the
+union of patches with rational radii 1/(n+1) and real positive
+horizons, using compact tube lemma for strict pair separation.
+The actual survival domain is its intersection with nonnegative
+time; relative continuity is equality with the regularized flow
+on a patch around each surviving point. The only inputs are FD1
+and distance continuity/zero-test.
+FD6 `fd_cell_measurable_of`: canonical lift is continuous;
+the live lift is the piecewise continuous regularized-patch flow
+on the measurable survival set, and initial state outside it.
+Composition with measurable projection and inclusion into the
+killed space proves joint measurability. Lifetime is measurable
+from the exact survival equivalence for all initial configurations.
+The only explicit inputs are FD5 and measurable projection (GA5).
+No open theorem imported. Next FD7–FD11.
