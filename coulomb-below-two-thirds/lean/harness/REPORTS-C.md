@@ -45,3 +45,17 @@ No frozen node counted in this batch. Added Section7/Proofs/ArrProbeShift.lean a
 * C4 proved the Tonelli bound when just the selected labels are shifted, under a product density, its translation bound, unit support and measurability of the event. Next is the measurable envelope for arbitrary Q, using the measurable Q′ and almost every reverse translation, then the probe volume bound.
 * C3 proved the slab length, cutoff and width comparisons and the localised integral inequality. It still requires the full slab cap and the implication from positive integrand to simultaneous hit. The mesh comparison uses the unexpanded width. In the slow branch B = Lv aU, so to apply LOk later one must increase the counting speed to Lv U and include its cost. Next is shell integrability.
 * The three history proof files build and the auditor checked all 67 declarations. Whole LongNodes verification is pending. C1 is checking the visit grid. C2 is checking the projection proof and the current set at a prefix. C5 has drafted a mesh argument. C6 has drafted the correction impulse estimate and next needs to absorb the row bound in the denominator. No new frozen statement changes requested.
+
+## 2026-12-24 21:05 UTC — two independently verified Section 9 nodes
+
+| Node | Exact closing term |
+|---|---|
+| S9.exists_long_history | `ChaosF.Proofs.lngA_exists_history_proof hN D hD hk` |
+| S9.near_projections | `ChaosF.Proofs.omi_near_projections χ hχ T pad Cf cf` |
+
+Both full node files built under independent audit. Their frozen statements and hypotheses are unchanged. Each public theorem uses exactly propext, Classical.choice and Quot.sound. Neither depends on an open statement. No heartbeat overrides. The five allocated files have 73 remaining placeholders, 19 in LongNodes and 5 in OmittedNodes. No new statement issues.
+
+* Added Section9/Proofs/LngALocal.lean, LngAClosed.lean and LngAExists.lean. The history proof uses the earliest closed event, marking priority at ties, and strict growth of the set of entered labels. The hypothesis hk is retained but the construction works without it. All 67 declarations passed the axiom check.
+* Added Section9/Proofs/OmiProjection.lean. The spatial integral is at most 12π times the near radius, with both centering terms bounded before choosing the environment. The six declarations passed the axiom check.
+* Added Section9/Proofs/LngBMembers.lean and LngCShell.lean. All their declarations passed the axiom check. Prefix membership agrees with the full current set strictly before the prefix time. Shell integrability uses positive padding and the upper padded-window bound. The shell support lemma extracts an actual contact from positive impulse density.
+* C1 next applies the visit grid. C2 has a bounded-set proof awaiting virial dependencies. C3 needs the slab capacity estimate. C4 is working on the measurable reverse-shift event. C5's OutFarRow and OutFarMesh have built and passed local axiom checks. OuterNodes still needs its full build and audit. C6's two drafts await the predictor dependencies. The broader ChaosF dependency build is running.

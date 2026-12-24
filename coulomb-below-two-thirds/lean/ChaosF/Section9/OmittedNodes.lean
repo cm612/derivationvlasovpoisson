@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section9.Proofs.OmiProjection
 public import ChaosF.Section9.LongDefs
 public import ChaosF.Section4.Frame
 
@@ -30,8 +31,8 @@ noncomputable def Fω {N : ℕ} (E : Env) (Z : Config N) (i i' : Fin N) : ℝ :=
 /-- **The projections** (L11196): the centred score of `K^R` differs from the raw one by `O(τ)`, by spatial integration. -/
 theorem near_projections (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ u ∈ Icc 0 T, ∀ z z' : Phase,
-      |centredScore E.f (nearK E χ N) u z z' - pairScore E.f (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖) := by
-  sorry
+      |centredScore E.f (nearK E χ N) u z z' - pairScore E.f (nearK E χ N) u z z'| ≤ C * scTau N * (1 + ‖z.2‖ + ‖z'.2‖) :=
+  ChaosF.Proofs.omi_near_projections χ hχ T pad Cf cf
 
 /-- **The absolute row at distances from `d_-` to `2τ`** (L11198-11208), and up to one with `|K_ε|` for the exterior bounds, integrated in time along the physical path. -/
 theorem far_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
