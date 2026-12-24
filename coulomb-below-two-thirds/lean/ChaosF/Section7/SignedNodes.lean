@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.CurProjectionEnv
+public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section7.Proofs.MarkerMatching
 public import ChaosF.Section7.SignedDefs
 public import ChaosF.Section6.RestartNodes
@@ -225,7 +227,13 @@ theorem cur_slow (hP : P.Ok) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
 theorem cur_projection (hP : P.Ok) : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.InnerL → ∀ (Z : Config N) (S : Finset (Fin N)), (∀ i ∈ S, ‖(Z i).2‖ ≤ logScale N ^ 2) →
     |(∫ u in L.I.a..L.I.b, charge N * pairSum S (centredScore F.E.f (fineK F.E F.Kt N) u) (fun i => F.path L.I.a Z i u)) -
       ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), charge N * ∫ t in L.I.a..L.I.b, inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c := by
-  sorry
+  obtain ⟨c, hc, N₀, h⟩ := ChaosF.Proofs.cur_projection_env_proof Bs pad Cf cf
+    (fun _ _ hζ hε => ⟨ChaosF.Proofs.pi_core_continuous hζ hε, ChaosF.Proofs.cap_core_bound hζ hε⟩)
+  refine ⟨c, hc, N₀, ?_⟩
+  intro F N L Λ hN hF hL _ Z S _
+  have hp := h F.E hF.env N hN hF.two F.Kt hF.ok.smoothed L.I.a L.I.b L.I.h
+    (hF.ok.start.trans hL.start) hL.order (hL.suffix.trans (hL.stop.trans hF.ok.stop)) hL.len Z S
+  simpa only [Pred.rel, Prod.fst_sub, Pred.path, tiny] using hp
 
 /-! ## The data along the path (assembly of the lists and the tests) -/
 
