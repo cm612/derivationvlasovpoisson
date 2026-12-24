@@ -75,9 +75,9 @@ lemma contDiffOn_log_of_contDiffOn {T : ℝ} {g : ℝ → Phase → ℝ}
   exact ne_of_gt (hpos p.1 hp.1 p.2)
 
 /-- Joint `C¹` regularity of `log (fd N)` on `[0,T]` for `T ≤ T0`. -/
-lemma contDiffOn_log_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma contDiffOn_log_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T : ℝ} (hT : T ≤ T0) (N : ℕ) :
+    (h : SoftSetup σ T0 χ B f fd) {T : ℝ} (hT : T ≤ T0) (N : ℕ) :
     ContDiffOn ℝ 1 (fun p : ℝ × Phase => Real.log (fd N p.1 p.2))
       ((softTimeInterval T) ×ˢ (Set.univ : Set Phase)) := by
   have hmono : (softTimeInterval T ×ˢ (Set.univ : Set Phase)) ⊆
@@ -89,9 +89,9 @@ lemma contDiffOn_log_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
     (fun t ht z => h.regularised.positive N t ⟨ht.1, ht.2.trans hT⟩ z)
 
 /-- Joint `C¹` regularity of `log f` on `[0,T]` for `T ≤ T0`. -/
-lemma contDiffOn_log_limiting {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma contDiffOn_log_limiting {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T : ℝ} (hT : T ≤ T0) :
+    (h : SoftSetup σ T0 χ B f fd) {T : ℝ} (hT : T ≤ T0) :
     ContDiffOn ℝ 1 (fun p : ℝ × Phase => Real.log (f p.1 p.2))
       ((softTimeInterval T) ×ˢ (Set.univ : Set Phase)) := by
   have hmono : (softTimeInterval T ×ˢ (Set.univ : Set Phase)) ⊆
@@ -138,9 +138,9 @@ theorem continuousOn_pathLogRatio {T : ℝ} {g : ℝ → Phase → ℝ}
 
 /-- The path likelihood of a regularised flow is continuous on `[0,T]`
 for every initial configuration `Z` and every `T ≤ T0`. -/
-theorem continuousOn_pathLogRatio_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+theorem continuousOn_pathLogRatio_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T : ℝ} (hT : T ≤ T0)
+    (h : SoftSetup σ T0 χ B f fd) {T : ℝ} (hT : T ≤ T0)
     {N : ℕ} {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) :
@@ -154,9 +154,9 @@ theorem continuousOn_pathLogRatio_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
 /-- Continuity of the scaled likelihood process on `[0,T]` under the
 `SoftSetup` hypotheses, assuming continuity of `β` (the open analytic node
 `continuousOn_softBeta`). -/
-theorem continuousOn_softScaledLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+theorem continuousOn_softScaledLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T : ℝ} (hT : T ≤ T0)
+    (h : SoftSetup σ T0 χ B f fd) {T : ℝ} (hT : T ≤ T0)
     {β : ℝ → ℝ} (hβ : ContinuousOn β (softTimeInterval T0))
     {N : ℕ} {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
@@ -173,9 +173,9 @@ theorem continuousOn_softScaledLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ 
 
 /-- Continuity of `u ↦ Λ_{N,u/ℓ_N}` on `[0,M]` once `ℓ_N > 0` and
 `M/ℓ_N ≤ T0`. -/
-theorem continuousOn_softInitialLayerLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+theorem continuousOn_softInitialLayerLikelihoodAt_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {M : ℝ} {N : ℕ}
+    (h : SoftSetup σ T0 χ B f fd) {M : ℝ} {N : ℕ}
     {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) (hℓpos : 0 < softLogScale σ N)
@@ -266,9 +266,9 @@ condition `0 < ℓ_N` and `M/ℓ_N ≤ T0` (not on `Z`): when the condition hold
 it is the explicit continuous map by the proved continuity lemma, and
 otherwise it is the zero continuous map.  Eventually in `N` the condition
 holds for every fixed `M`, so only finitely many `N` use the fallback. -/
-noncomputable def softSecondPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ}
+noncomputable def softSecondPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {M : ℝ} {N : ℕ}
+    (h : SoftSetup σ T0 χ B f fd) {M : ℝ} {N : ℕ}
     (S : ℝ → Config N → Config N)
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) : C(softTimeInterval M, ℝ) := by
@@ -282,9 +282,9 @@ noncomputable def softSecondPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ}
 
 /-- The joint pair of paths of Theorem 19 using the `N`-split second path:
 an element of `C([0,T],ℝ) × C([0,M],ℝ)`. -/
-noncomputable def softJointPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ}
+noncomputable def softJointPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T M : ℝ} {N : ℕ}
+    (h : SoftSetup σ T0 χ B f fd) {T M : ℝ} {N : ℕ}
     (S : ℝ → Config N → Config N)
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) :
@@ -294,9 +294,9 @@ noncomputable def softJointPathWithin {σ T0 : ℝ} {χ : ℝ → ℝ}
 
 /-- On `N` satisfying `0 < ℓ_N` and `M/ℓ_N ≤ T0`, `softSecondPathWithin`
 is the explicit continuous initial-layer map. -/
-lemma softSecondPathWithin_eq {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma softSecondPathWithin_eq {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {M : ℝ} {N : ℕ}
+    (h : SoftSetup σ T0 χ B f fd) {M : ℝ} {N : ℕ}
     {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) (hgood : 0 < softLogScale σ N ∧ M / softLogScale σ N ≤ T0) :
@@ -337,9 +337,9 @@ lemma softSecondPath_eq_of_continuous {σ : ℝ} {M : ℝ} {N : ℕ}
 
 /-- Under `SoftSetup` with continuous `β` and `T ≤ T0`, the first path is
 the explicit continuous scaled-likelihood process for every `Z`. -/
-lemma softFirstPath_eq_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma softFirstPath_eq_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T : ℝ} (hT : T ≤ T0)
+    (h : SoftSetup σ T0 χ B f fd) {T : ℝ} (hT : T ≤ T0)
     {β : ℝ → ℝ} (hβ : ContinuousOn β (softTimeInterval T0))
     {N : ℕ} {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
@@ -354,9 +354,9 @@ lemma softFirstPath_eq_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
 /-- Under `SoftSetup`, for `N` large enough that `ℓ_N > 0` and
 `M/ℓ_N ≤ T0`, the second path is the explicit continuous initial-layer
 process for every `Z`. -/
-lemma softSecondPath_eq_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma softSecondPath_eq_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {M : ℝ} {N : ℕ}
+    (h : SoftSetup σ T0 χ B f fd) {M : ℝ} {N : ℕ}
     {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S)
     (Z : Config N) (hℓpos : 0 < softLogScale σ N)
@@ -390,9 +390,9 @@ lemma softScaledLikelihoodAt_zero (σ : ℝ) {β : ℝ → ℝ} {N : ℕ}
 
 /-- Under `SoftSetup` and any regularised flow, the scaled likelihood at
 time `0` vanishes for every initial configuration `Z`. -/
-lemma softScaledLikelihoodAt_zero_of_regularised {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma softScaledLikelihoodAt_zero_of_regularised {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {N : ℕ} {S : ℝ → Config N → Config N}
+    (h : SoftSetup σ T0 χ B f fd) {N : ℕ} {S : ℝ → Config N → Config N}
     (hS : IsRegularisedParticleFlow χ (softCutoffScale σ N) S) (Z : Config N) :
     softScaledLikelihoodAt σ (softBeta f) S (fd N) (f 0) 0 Z = 0 := by
   refine softScaledLikelihoodAt_zero σ (hS.zero Z) (fun z => ?_) (softBeta_zero f)

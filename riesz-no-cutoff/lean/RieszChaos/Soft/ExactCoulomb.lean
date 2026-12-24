@@ -65,15 +65,15 @@ structure ExactCoulombBase (σ T0 : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase �
 
 /-- Every `SoftSetup` with the additional condition `σ < 1/6` restricts to
 the exact-Coulomb base setup. -/
-theorem ExactCoulombBase.ofSoftSetup {σ T0 : ℝ} {χ : ℝ → ℝ}
+theorem ExactCoulombBase.ofSoftSetup {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) (hσ6 : σ < 1 / 6) :
+    (h : SoftSetup σ T0 χ B f fd) (hσ6 : σ < 1 / 6) :
     ExactCoulombBase σ T0 χ f where
   hσ0 := h.hσ0
   hσ := hσ6
   hT0 := h.hT0
   cutoff := h.cutoff
-  limiting := h.limiting
+  limiting := h.limiting.toSoftProfileCoulomb
 
 /-- The one-particle `L²` space `L²(f_0 dz)` of the exact profile. -/
 abbrev ExactCoulombSpace (f : ℝ → Phase → ℝ) : Type :=

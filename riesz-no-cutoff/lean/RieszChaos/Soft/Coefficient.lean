@@ -154,16 +154,16 @@ lemma softBeta_nonneg_of_positive {T0 : ℝ} {f : ℝ → Phase → ℝ}
     landauCoefficient_nonneg (fun x v => le_of_lt (hpos s ⟨hs.1, hs.2.trans ht0⟩ (x, v))))
 
 /-- Under `SoftSetup`, `β` is nonnegative on `[0,T0]`. -/
-lemma SoftSetup.softBeta_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma SoftSetup.softBeta_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {t : ℝ} (ht : 0 ≤ t) (ht0 : t ≤ T0) :
+    (h : SoftSetup σ T0 χ B f fd) {t : ℝ} (ht : 0 ≤ t) (ht0 : t ≤ T0) :
     0 ≤ softBeta f t :=
   softBeta_nonneg_of_positive h.limiting.positive ht ht0
 
 /-- Under `SoftSetup`, `κ = π I_0 ≥ 0`. -/
-lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma SoftSetup.softKappa_nonneg {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) : 0 ≤ softKappa f := by
+    (h : SoftSetup σ T0 χ B f fd) : 0 ≤ softKappa f := by
   unfold softKappa
   refine mul_nonneg Real.pi_pos.le ?_
   exact landauCoefficient_nonneg
