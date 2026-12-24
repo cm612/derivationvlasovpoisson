@@ -225,3 +225,14 @@ FE7 also supplies both clauses of flow_likelihood:
 `fun t Z hs => ⟨FlowProofs.flow_energy_const g hg s t Z hs,
 FlowProofs.fe_likelihood g hg s β Cρ hβ hCρ ρ heq N hN t Z hs⟩`.
 Remaining FE8 and FE10.
+
+### P — FE8 sublaw root closure, 2026-12-24
+`Infra/Flow/Sublaw.lean` builds (6926 jobs), five new theorems,
+all with precisely propext, Classical.choice, Quot.sound.
+Chief may close `sublaw_density` by
+`exact FlowProofs.sublaw_density_proof g hg s β Cρ hβ hCρ ρ heq N hN t ht G hG hs`.
+Restriction of the full volume-preserving map to G is handled via
+the measurable inverse and its image preimage identity; no global
+injectivity or global nonsingular flow assumed. Change of variables
+uses measurable density composition and the likelihood identity
+only on G. Remaining FE10 (path events).
