@@ -565,3 +565,5 @@ Import `ChaosF.Section5.Proofs.VisitWeightMain` in MidNodes; exact term for the 
 Ordinary `lake build ChaosF.Section5.Proofs.VisitWeightMain` succeeded (8070 jobs). All ten declarations, plus exact frozen root with verbatim Piece definitions in /tmp/VisitWeightRoot.lean, pass standard-only transitive axiom checks. S7.cur_projection and S5.visit_time both accepted on main in d8032f49. Next S5.piece_derivatives.
 
 W1: `ProbeTime.lean` proves measurable coarse-time support, fine support contained in that set, and coarse-time volume ≤ 56R/w by monotone longitudinal projection. Pinned Lean check and #print axioms all three standard only.
+
+W1: `ProbeCondition.lean` proves conditioning on selected first endpoint offsets while fixing all other offsets, with finite products of arbitrary probability measures. Also `probe_flat_volume` identifies Euclidean product Lebesgue measure with the finite real sup-coordinate product, with inverse coordinate representation. Four lemmas kernel checked, standard axioms only.
