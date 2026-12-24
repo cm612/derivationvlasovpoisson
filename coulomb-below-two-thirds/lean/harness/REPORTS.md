@@ -645,3 +645,5 @@ W1: `CoarseKernelBounds.lean` establishes J, B, C nonnegativity and symmetry and
 Ordinary pinned `lake build ChaosF.Section5.Proofs.DensityIntegralJets` succeeded (6604 jobs), nineteen named declarations audited with only the standard three axioms. The Coulomb convolution step is under checking, followed by lag-rescaled kinetic field/flow and chain estimates. No changes to root files.
 
 W1: `CoarsePhaseMass.lean` proves a uniform spatial-velocity box mass ≤ K C c_ball² r³u³ under transported coarse mark laws. Both standard axioms only.
+
+W1: `CoarseShells.lean` generic dyadic inverse-power bound on a truncated ball under arbitrary spatial cubic mass with a restriction S (for relative-speed restriction). Handles powers 2 and 3. Standard axioms only.
