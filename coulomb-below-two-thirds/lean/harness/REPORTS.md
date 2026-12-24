@@ -681,8 +681,63 @@ Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Lei
 
 Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
 
+W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖) ≤16r, combining slow/fast visit-length cap with the visiting relative-velocity variation bound. Both standard axioms only.
+
+W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
+
+W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
+
+W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
+
+W1: `CoarseTimeShells.lean` proves the dyadic time-integrated inverse spatial kernel p-moment bound from arbitrary occupation p-moment scales; one extra entry handles distances >1. Standard axioms only. For Team B: P3 `local_position_secant` is force-independent; adapt to HasDerivWithinAt and use IsVlasovFrame.pushes_measure at earlier time; velocity fiber diameter ≤4a/Δ gives O((a/Δ)^3) without measurable center. `coarse_occupation_second` gives O(cell_length a^4); patch finitely many short cells via (Σ L_j)^2 ≤ m Σ L_j². Source-level adapter, not a verified Part B port.
 ### W2 - Frozen conditional second moment
 
 `ChaosF.Section6.Proofs.FrozenSecond` proves the exact frozen `S6.frozen_second` statement, unchanged. Import that module and close the body with
 `exact ChaosF.S6.frozen_second_proof P hP Bs T pad Cf cf A hA C m`.
 The exact frozen declaration with this closing term was replayed with pinned Lean; its only axioms are `propext`, `Classical.choice`, and `Quot.sound` (no `sorryAx`). No unproved nodes are used. In particular the conditional first-moment bound applies the already-proved product probe to a singleton with the other offsets fixed. The dyadic occupation caps and the saturated velocity factor then give the second moment with one logarithm. Beginning `restore_step` next.
+### P — S5.piece_derivatives COMPLETE (2026-12-24)
+
+`PieceIntegralJets.lean`, `PieceDerivativeParameters.lean`: `piece_integral_jets` performs the exact weighted lag integration with the original visit weight, using bounded spatial jets globally for differentiation under the integral, and the sharp co-moving pointwise estimates on the required increment ball. `piece_derivative_parameters` specializes the constants and scales uniformly over Env.Good. No hypothesis has been strengthened; the large absolute velocities never enter the estimates.
+
+Pinned Lean direct elaboration on the actual narrow imports passed. `#print axioms` of both helpers and of the exact frozen root statement, with the unchanged Piece definitions copied into the independent scratch audit /tmp/PieceFullAudit.lean, reports only propext, Classical.choice (printed as choice in the namespace open Classical), Quot.sound. No sorryAx. I did not rebuild the unrelated StepNodes dependency graph on this disk. The integration checker can close the frozen root by importing `ChaosF.Section5.Proofs.PieceDerivativeParameters`, adding `set_option backward.isDefEq.respectTransparency false in` immediately before the declaration if needed, and replacing its proof with the following exact checked term:
+
+```lean
+:= by
+  obtain ⟨N₁,hc⟩ := ChaosF.Proofs.piece_centring_proof T pad Cf cf
+  obtain ⟨C,hC,N₂,hv⟩ := ChaosF.Proofs.piece_derivative_parameters Bs T pad Cf cf
+  refine ⟨12,C,by norm_num,hC,max N₁ N₂,?_⟩
+  intro E hE hT N hN h2 Q hQ t ht
+  have hn : 0 < (N:ℝ) := by exact_mod_cast (show 0<N by omega)
+  have hr := (Real.rpow_pos_of_pos hn (-5:ℝ)).trans_le hQ.low
+  obtain ⟨hv₀,hv₀v,hvp,hvτ⟩ := ChaosF.Proofs.visit_lag_params N h2 Q.v₀ Q.v hQ.lag
+  have hKc := hQ.shell.smooth.continuous
+  have hKodd (x : Pos) : Q.K (-x) = -Q.K x := by
+    obtain ⟨g,hg⟩ := hQ.shell.radial
+    rw [hg (-x),hg x,norm_neg,smul_neg]
+  have hKb (x : Pos) : ‖Q.K x‖ ≤ Bs 0*((max Q.r (scRho N))^2)⁻¹ := by
+    simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul] using hQ.shell.bounds 0 x
+  have hM : ∃ M : ℝ, 0≤M ∧ ∀ x, ‖Q.K x‖≤M := by
+    refine ⟨max 0 (Bs 0)*((max Q.r (scRho N))^2)⁻¹,by positivity,fun x=>(hKb x).trans ?_⟩
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
+  have hp := hc E hE hT N (by omega) h2 Q.K hKc hKodd hM t ht Q.v₀ Q.v hv₀ hv₀v hvτ
+  have hP : (fun z z' : Phase => charge N*∫ u in Q.v₀..Q.v,
+    (1-u/scTau N)*centredScore E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
+    funext z z'; rfl
+  rw [hP] at hp
+  refine ⟨hp.1,hp.2.1,hp.2.2,?_⟩
+  intro z z'
+  have hval := hv E hE hT N (by omega) h2 t ht Q.r Q.v₀ Q.v hr hQ.lag
+    Q.K (hQ.shell.smooth.of_le (by simp)) hKodd (fun j _ x=>hQ.shell.bounds j x) hQ.shell.support z z'
+  have hm : Q.m N/N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
+  unfold Piece.F Piece.U Piece.ar Piece.I Piece.ell
+  rw [hm]
+  simpa only [Piece.P,ChaosF.S3.ref,bracket,mul_assoc] using hval
+
+
+```
+
+Next: S5.mid_split.
+
+### P — S5.mid_split: logarithmic dyadic indices and all-order shell bounds (2026-12-24)
+
+Four new independently checked modules: `MidDyadicCount.lean` proves a logarithmic dyadic count plus minimal stopping indices in both directions; `MidDyadicScales.lean` specializes to J≤13L and K≤5L for the frozen shell and lag scales; `MidShellBump.lean` proves smoothness at the origin, support, exact derivative vanishing and bounded derivatives of the annular cutoff at every order; `MidShellBounds.lean` proves the full uniform derivative sequence of the dyadic shell force with the required max(r,ρ) denominator, radiality and support, without assuming monotonicity of χ. All twelve named declarations audited by pinned Lean in /tmp/MidShellAudit.lean, standard axioms only. Remaining: finite telescoping in kernel and lag, tiny-ball remainder and root assembly.

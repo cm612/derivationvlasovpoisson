@@ -613,3 +613,4 @@ Rules as before: proof files import only definition files, never the statement f
 ## 2026-12-24, 18:13 UTC: Team B f7eef93 merged, `landauCoefficient_pos` closed; 52 open
 
 - Accepted, axioms checked here. Direction 2 goes on with `exists_exactCoulombOperators`, `exactCoulomb_identity`, `exactCoulomb_first_integral_bound`, `exactCoulomb_projection_bound` (see the previous entry).
+- **For `eq:visits` and the shell times** (from W1, Part F): `ChaosF/Section6/Proofs/CoarseSecondOccupation.lean` proves `E[length²] ≤ C τ r⁴` for short Vlasov paths, and `local_position_secant` (in P3) is independent of the force. Part B does not import Part F, but the proofs can be copied with other names: the diameter of the velocity fibre is `≤ 4a/Δ`, which gives `(a/Δ)³` without a measurable centre; finitely many short time cells are put together by `(Σ L_j)² ≤ m Σ L_j²`.
