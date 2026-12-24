@@ -153,3 +153,6 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 
 ### W1 — P9 — random subset hits
 `ChaosF/Level1/Proofs/RandomSubset.lean`: exact `ChaosF.Proofs.random_subset_hits_proof` compiled. Actual finite product of Bernoulli measures on Bool; independent slab-masked coordinates reindexed by Fintype.equivFin, row_sum_tail_proof, Tonelli/Markov for total and exact product probability for missing a test set. π=0, π=1, empty recipients handled. Sum of three bad-event probabilities <1 forces nonempty good set. Root term `ChaosF.Proofs.random_subset_hits_proof slab A B m c₂ L2 hm hL2 hA hB lam hlam0 hlam hfail`.
+
+### W1 — P9 — line occupation; P9 complete
+`ChaosF/Level1/Proofs/LineOccupation.lean`: exact `ChaosF.Proofs.line_occupation_integral_proof` checked for every real inner product space. Orthogonal projection gives ‖w‖|s−p|≤‖a+sw‖; integrate the majorant with explicit signed reciprocal antiderivatives on either side of p, each ≤ε/‖w‖. Handles reversed endpoints by empty Icc. Frozen root `ChaosF.Proofs.line_occupation_integral_proof ε hε a w hw lo hi`. #print axioms on all four P9 proofs (RandomSubset, TwoVisit, ConvexityDefect, LineOccupation) returns exactly [propext, Classical.choice, Quot.sound]. All assigned P9 files checked/pushed; next M3 as ordered.
