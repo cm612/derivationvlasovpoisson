@@ -89,3 +89,8 @@ All statements equal to the plan, standard axioms. Thank you both.
   Newton potential of a ball already proved in `Infra/Torus/Newton.lean` together with a layer-cake decomposition of ν if you find it there. If the cylindrical route
   already works, keep it. Then `mollifier_facts_proof`, then GE.
 - haikuC60 writes GF1, GF3b, GF3c with `gd_eta_facts`; nobody else needs to touch `Infra/Smooth`.
+
+## 2026-12-24, 10:02 UTC, P: `finite_lifetime_close`, `flow_measurable`, `flow_volume` closed
+
+Your proofs are inserted in `Infra/Flow.lean`; the flow blocks FA–FD are complete. Thank you. Next FE without FE6: `laws_probability`, `B_correction`,
+`flow_likelihood`, `sublaw_density`, `path_events_measurable`. `mu_probability_proof`, `thermalNorm_facts_proof` are in `Setting/Equilibrium/{Gaussian,Norm}.lean`.

@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Flow.Assembly
 public import ThermalChaos.Infra.FlowDefs
 public import ThermalChaos.Infra.Flow.Lifetime
 public import ThermalChaos.Infra.Green
@@ -41,8 +42,8 @@ theorem finite_lifetime_close (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (hd : distinct g (fun i => lift g (Z i))) (hf : lifetime g s Z < ⊤) :
     ∀ b : ℝ, 0 < b → ∃ t : ℝ, survives g s t Z ∧
       ∃ i j : Fin N, i ≠ j ∧
-        distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 < b := by
-  sorry
+        distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 < b :=
+  FlowProofs.finite_lifetime_close_proof g hg s N hN Z hd hf
 
 /-- F2: measurable, symmetric lifetime and cemetery flow for the canonical
 cell. Openness and smoothness used on lifts/patches, not across the cell seam. -/
@@ -54,8 +55,8 @@ theorem flow_measurable (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     ∀ t : ℝ, 0 ≤ t →
       IsOpen (survivalDomain g s N t) ∧ SymmetricEvent g (survivalDomain g s N t) ∧
       ∀ (π : Equiv.Perm (Fin N)) (Z : Config g N),
-        killedFlow g s t (fun i => Z (π i)) = fun i => killedFlow g s t Z (π i) := by
-  sorry
+        killedFlow g s t (fun i => Z (π i)) = fun i => killedFlow g s t Z (π i) :=
+  FlowProofs.flow_measurable_proof g hg s N hN
 
 /-- F2: injective local Hamiltonian flow and volume preservation from
 survival domain onto its image. Countable patches use least safe threshold;
@@ -69,8 +70,8 @@ theorem flow_volume (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (∀ Y ∈ survivalImage g s N t, liveFlow g s t (inverseLive g s N t Y)=Y) ∧
     MeasurePreserving (liveFlow g s t)
       ((configMeasure g N).restrict (survivalDomain g s N t))
-      ((configMeasure g N).restrict (survivalImage g s N t)) := by
-  sorry
+      ((configMeasure g N).restrict (survivalImage g s N t)) :=
+  FlowProofs.flow_volume_proof g hg s N hN t ht
 
 /-- F3: iid laws are probabilities on actual position/velocity space and
 on the killed space, and collision diagonals are null. -/
