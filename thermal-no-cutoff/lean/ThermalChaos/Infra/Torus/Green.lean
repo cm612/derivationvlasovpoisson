@@ -125,9 +125,8 @@ theorem gbNormalized_ae : gbNormalized =ᵐ[volume.restrict cell] Torus.potentia
   filter_upwards [ae_restrict_of_ae gb_ae_off_lattice] with x hx
   exact gbNormalized_off hx
 
-theorem gb_exists_spec : ∃ G, TorusGreenSpec G := by
+theorem gbNormalized_spec : TorusGreenSpec gbNormalized := by
   classical
-  refine ⟨gbNormalized,?_⟩
   have hp : Periodic Torus.potential := potential_periodic
   have hmeas := gb_lattice_closed.measurableSet
   have hA := gbNormalized_ae
@@ -220,5 +219,282 @@ theorem gb_exists_spec : ∃ G, TorusGreenSpec G := by
       localNewton_near hx'.le]
     unfold invRadius
     ring
+
+
+theorem gb_exists_spec : ∃ G, TorusGreenSpec G := ⟨gbNormalized,gbNormalized_spec⟩
+
+theorem gb_lattice_add_iff (x k : Pos) (hk : k ∈ lattice) :
+    x+k ∈ lattice ↔ x ∈ lattice := by
+  constructor
+  · intro h
+    have hh := latticeSub.sub_mem (show x+k ∈ latticeSub from h) (show k ∈ latticeSub from hk)
+    change x+k-k ∈ lattice at hh
+    simpa only [add_sub_cancel_right] using hh
+  · intro h
+    exact latticeSub.add_mem (show x ∈ latticeSub from h) (show k ∈ latticeSub from hk)
+
+/-- A continuous periodic nonnegative function of zero cell integral vanishes
+everywhere. Transfer to the centered coordinate cube and use positivity on open
+balls, then continuity at the faces. -/
+theorem gb_periodic_nonneg_zero {F : Pos → ℝ} (hF : Continuous F) (hpF : Periodic F)
+    (hn : ∀ x, 0 ≤ F x) (hint : ∫ x in cell,F x = 0) : ∀ x, F x = 0 := by
+  have hcent : ∫ x in centeredCell, F x = 0 := by
+    rw [← unitCell_fundamental.setIntegral_eq centeredCell_fundamental (f := F)
+      (fun k x => by change F ((k:Pos)+x) = F x; rw [add_comm]; exact hpF x k k.2)]
+    exact hint
+  let G := fun y : Fin 3 → ℝ => F (Oddness.T y)
+  have hGc : Continuous G := hF.comp Oddness.T.continuous
+  have hmp : MeasurePreserving (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)) :=
+    (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (ι := Fin 3)).symm _
+  have htr := hmp.setIntegral_preimage_emb (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).measurableEmbedding F centeredCell
+  have hset : (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)) ⁻¹' centeredCell =
+      univ.pi (fun _ : Fin 3 => Ico (-(1/2:ℝ)) (1/2)) := by ext x; simp [centeredCell]
+  rw [hset] at htr
+  have hae : univ.pi (fun _ : Fin 3 => Ico (-(1/2:ℝ)) (1/2)) =ᵐ[volume] Icc Oddness.cubeA Oddness.cubeB :=
+    Measure.univ_pi_Ico_ae_eq_Icc
+  rw [setIntegral_congr_set hae,hcent] at htr
+  have hzero : ∫ y in Icc Oddness.cubeA Oddness.cubeB, G y = 0 := htr
+  have hop : EqOn G (fun _ => 0) (univ.pi (fun i : Fin 3 => Ioo (Oddness.cubeA i) (Oddness.cubeB i))) :=
+    fun y hy => Oddness.Gsq_zero_of_int hGc (fun z => hn _) hzero hy
+  have hcl := hop.closure hGc continuous_const
+  rw [closure_pi_set] at hcl
+  have hb : ∀ y ∈ Icc Oddness.cubeA Oddness.cubeB, G y = 0 := by
+    intro y hy
+    apply hcl
+    intro i _
+    change y i ∈ closure (Ioo (Oddness.cubeA i) (Oddness.cubeB i))
+    rw [closure_Ioo (by norm_num [Oddness.cubeA,Oddness.cubeB])]
+    exact ⟨hy.1 i,hy.2 i⟩
+  intro x
+  let y : Fin 3 → ℝ := fun i => x i
+  let k : Fin 3 → ℝ := fun i => ⌊y i+1/2⌋
+  have hk : Oddness.T k ∈ lattice := by intro i; exact ⟨⌊y i+1/2⌋,rfl⟩
+  have hy : y-k ∈ Icc Oddness.cubeA Oddness.cubeB := by
+    constructor
+    · intro i
+      change -(1/2:ℝ) ≤ y i - (⌊y i+1/2⌋:ℝ)
+      linarith [Int.floor_le (y i+1/2)]
+    · intro i
+      change y i-(⌊y i+1/2⌋:ℝ) ≤ 1/2
+      linarith [Int.lt_floor_add_one (y i+1/2)]
+  have hTk : Oddness.T (y-k)+Oddness.T k = x := by
+    rw [← map_add,sub_add_cancel]
+    ext i
+    rfl
+  rw [← hTk,hpF _ _ hk]
+  exact hb _ hy
+
+theorem gb_lap_smooth {F : Pos → ℝ} (hF : ContDiff ℝ (⊤ : ℕ∞) F) :
+    ContDiff ℝ (⊤ : ℕ∞) (laplacian F) := by
+  unfold laplacian
+  apply ContDiff.sum
+  intro i _
+  have hD : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ F) := (contDiff_infty_iff_fderiv.mp hF).2
+  have hDi : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ F x (EuclideanSpace.single i 1)) :=
+    hD.clm_apply contDiff_const
+  exact (contDiff_infty_iff_fderiv.mp hDi).2.clm_apply contDiff_const
+
+theorem gb_periodic_harmonic_const {F : Pos → ℝ} (hF : ContDiff ℝ 2 F) (hpF : Periodic F)
+    (hL : ∀ x, laplacian F x = 0) (x y : Pos) : F x = F y := by
+  let U := F ∘ Oddness.T
+  have hu : ContDiff ℝ 2 U := hF.comp Oddness.T.contDiff
+  have hp : ∀ z (m : Fin 3 → ℝ), (∀ i, ∃ n : ℤ, m i = n) → U (z+m) = U z := by
+    intro z m hm
+    change F (Oddness.T (z+m)) = F (Oddness.T z)
+    rw [map_add]
+    exact hpF _ _ (show Oddness.T m ∈ lattice from hm)
+  have hl : ∀ z ∉ (∅ : Set (Fin 3 → ℝ)),
+      ∑ i : Fin 3, fderiv ℝ (fderiv ℝ U) z (Pi.single i 1) (Pi.single i 1) = 0 := by
+    intro z _
+    rw [Oddness.lapV_eq F hF,← gb_laplacian_bridge hF.contDiffAt]
+    exact hL _
+  exact Oddness.const_of_periodic_lap hu hp ∅ countable_empty hl (fun i => x i) (fun i => y i)
+
+theorem gb_spec_unique {G₁ G₂ : Pos → ℝ} (h₁ : TorusGreenSpec G₁) (h₂ : TorusGreenSpec G₂) :
+    G₁ = G₂ := by
+  classical
+  obtain ⟨r₁,hr₁,hr₁',a,ha,hea⟩ := h₁.singular
+  obtain ⟨r₂,hr₂,hr₂',b,hb,heb⟩ := h₂.singular
+  let H : Pos → ℝ := fun x => if x ∈ lattice then a 0-b 0 else G₁ x-G₂ x
+  have hnear (k : Pos) (hk : k ∈ lattice) : H =ᶠ[𝓝 k] fun x => a (x-k)-b (x-k) := by
+    filter_upwards [(isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const).mem_nhds
+      (show ‖k-k‖ < min r₁ r₂ by simpa using lt_min hr₁ hr₂)] with x hx
+    change ‖x-k‖ < min r₁ r₂ at hx
+    by_cases he : x = k
+    · subst x
+      simp [H,hk]
+    · have hv : 0 < ‖x-k‖ := norm_pos_iff.mpr (sub_ne_zero.mpr he)
+      have hx₁ := hx.trans_le (min_le_left _ _)
+      have hx₂ := hx.trans_le (min_le_right _ _)
+      have hn : x ∉ lattice := by
+        intro hh
+        have hsub : x-k ∈ latticeSub := latticeSub.sub_mem hh hk
+        have hbig := lattice_norm_ge (x-k) hsub (sub_ne_zero.mpr he)
+        linarith
+      have hG₁ := h₁.periodic (x-k) k hk
+      have hG₂ := h₂.periodic (x-k) k hk
+      rw [sub_add_cancel] at hG₁ hG₂
+      simp only [H,hn,if_false,hG₁,hG₂,hea _ hv hx₁,heb _ hv hx₂]
+      ring
+  have hH : ContDiff ℝ (⊤ : ℕ∞) H := by
+    rw [contDiff_iff_contDiffAt]
+    intro x
+    by_cases hx : x ∈ lattice
+    · exact (((ha.comp (contDiff_id.sub contDiff_const)).sub
+          (hb.comp (contDiff_id.sub contDiff_const))).contDiffAt).congr_of_eventuallyEq (hnear x hx)
+    · have hcd := (h₁.smooth.contDiffAt (gb_lattice_closed.isOpen_compl.mem_nhds hx)).sub
+          (h₂.smooth.contDiffAt (gb_lattice_closed.isOpen_compl.mem_nhds hx))
+      apply hcd.congr_of_eventuallyEq
+      filter_upwards [gb_lattice_closed.isOpen_compl.mem_nhds hx] with y hy
+      simp [H,show y ∉ lattice from hy]
+  have hpH : Periodic H := by
+    intro x k hk
+    simp only [H,gb_lattice_add_iff x k hk,h₁.periodic x k hk,h₂.periodic x k hk]
+  have hHae : H =ᵐ[volume.restrict cell] fun x => G₁ x-G₂ x := by
+    filter_upwards [ae_restrict_of_ae gb_ae_off_lattice] with x hx
+    simp [H,hx]
+  have hmean : ∫ x in cell,H x = 0 := by
+    rw [integral_congr_ae hHae,integral_sub h₁.integrable_cell h₂.integrable_cell,h₁.zero_mean,h₂.zero_mean,sub_zero]
+  have hdist (φ : Pos → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hpφ : Periodic φ) :
+      ∫ x in cell,H x*(-laplacian φ x) = 0 := by
+    have hEq : (fun x => H x*(-laplacian φ x)) =ᵐ[volume.restrict cell]
+        fun x => G₁ x*(-laplacian φ x)-G₂ x*(-laplacian φ x) := by
+      filter_upwards [hHae] with x hx
+      rw [hx]
+      ring
+    have hpc := (newton_lap_continuous (hφ.of_le (by norm_num))).neg
+    have hi1 : IntegrableOn (fun x => G₁ x*(-laplacian φ x)) cell :=
+      gb_cell_mul_integrable h₁.integrable_cell hpc
+    have hi2 : IntegrableOn (fun x => G₂ x*(-laplacian φ x)) cell :=
+      gb_cell_mul_integrable h₂.integrable_cell hpc
+    rw [integral_congr_ae hEq,integral_sub hi1 hi2,h₁.distribution φ hφ hpφ,
+      h₂.distribution φ hφ hpφ,sub_self]
+  have hH2 : ContDiff ℝ 2 H := hH.of_le (by norm_num)
+  have hL := gb_lap_smooth hH
+  have hLp := gb_lap_periodic hH2 hpH
+  have hd := hdist (laplacian H) hL hLp
+  have hh := gb_periodic_green_second hH2 (hL.of_le (by norm_num)) hpH hLp
+  have hi1 : IntegrableOn (fun x => H x*laplacian (laplacian H) x) cell := gb_cell_cont_integrable (hH.continuous.mul (newton_lap_continuous (hL.of_le (by norm_num))))
+  have hi2 : IntegrableOn (fun x => laplacian H x*laplacian H x) cell := gb_cell_cont_integrable (hL.continuous.mul hL.continuous)
+  rw [show (fun x => H x*(-laplacian (laplacian H) x)) =
+      fun x => -(H x*laplacian (laplacian H) x) by funext x; ring,integral_neg,neg_eq_zero] at hd
+  rw [integral_sub hi1 hi2,hd,zero_sub,neg_eq_zero] at hh
+  have hz := gb_periodic_nonneg_zero (hL.continuous.mul hL.continuous)
+    (fun x k hk => by change laplacian H (x+k)*laplacian H (x+k) = laplacian H x*laplacian H x; rw [hLp x k hk]) (fun x => mul_self_nonneg _) hh
+  have hzero (x : Pos) : laplacian H x = 0 := mul_self_eq_zero.mp (hz x)
+  have hconst (x : Pos) : H x = H 0 := gb_periodic_harmonic_const hH2 hpH hzero x 0
+  have hHzero : H 0 = 0 := by
+    rw [show H = fun _ => H 0 from funext hconst,setIntegral_const,Measure.real,unitCell_volume] at hmean
+    simpa using hmean
+  funext x
+  by_cases hx : x ∈ lattice
+  · rw [h₁.diagonal x hx,h₂.diagonal x hx]
+  · have h := (hconst x).trans hHzero
+    exact sub_eq_zero.mp (by simpa [H,hx] using h)
+
+
+
+private def gbNegCell : Set Pos := {x | ∀ i, x i ∈ Ioc (-1:ℝ) 0}
+
+private theorem gbNegCell_fundamental : IsAddFundamentalDomain latticeSub gbNegCell volume :=
+  box_isAddFundamentalDomain _ (fun _ => measurableSet_Ioc)
+    (fun _ t => exists_unique_shift_Ioc (-1) 0 t (by norm_num))
+
+private theorem gb_neg_preimage : (fun x : Pos => -x) ⁻¹' gbNegCell = cell := by
+  ext x
+  simp only [mem_preimage,gbNegCell,cell,mem_setOf_eq,PiLp.neg_apply,mem_Ioc,mem_Ico]
+  exact forall_congr' fun i => by constructor <;> intro h <;> constructor <;> linarith [h.1,h.2]
+
+theorem gb_neg_periodic {F : Pos → ℝ} (hF : Periodic F) : Periodic (fun x => F (-x)) := by
+  intro x k hk
+  change F (-(x+k)) = F (-x)
+  rw [neg_add]
+  exact hF _ _ (latticeSub.neg_mem hk)
+
+theorem gb_cell_reflect {F : Pos → ℝ} (hp : Periodic F) :
+    ∫ x in cell,F (-x) = ∫ x in cell,F x := by
+  have hh := (Measure.measurePreserving_neg (volume : Measure Pos)).setIntegral_preimage_emb
+    (Homeomorph.neg Pos).measurableEmbedding F gbNegCell
+  change (∫ x in (fun x : Pos => -x) ⁻¹' gbNegCell, F (-x)) = ∫ x in gbNegCell,F x at hh
+  rw [gb_neg_preimage] at hh
+  exact hh.trans (gbNegCell_fundamental.setIntegral_eq unitCell_fundamental
+    (fun k x => by change F ((k:Pos)+x) = F x; rw [add_comm]; exact hp x k k.2))
+
+theorem gb_cell_reflect_integrable {F : Pos → ℝ} (hp : Periodic F) (hi : IntegrableOn F cell) :
+    IntegrableOn (fun x => F (-x)) cell := by
+  have h := (unitCell_fundamental.integrableOn_iff gbNegCell_fundamental
+    (fun k x => by change F ((k:Pos)+x) = F x; rw [add_comm]; exact hp x k k.2)).mp hi
+  have hh := ((Measure.measurePreserving_neg (volume : Measure Pos)).integrableOn_comp_preimage
+    (Homeomorph.neg Pos).measurableEmbedding).mpr h
+  change IntegrableOn (fun x => F (-x)) ((fun x : Pos => -x) ⁻¹' gbNegCell) at hh
+  rw [gb_neg_preimage] at hh
+  exact hh
+
+theorem gb_lap_neg {φ : Pos → ℝ} (hφ : ContDiff ℝ 2 φ) (x : Pos) :
+    laplacian (fun x => φ (-x)) x = laplacian φ (-x) := by
+  have hψ : ContDiff ℝ 2 (fun x => φ (-x)) := hφ.comp contDiff_id.neg
+  rw [gb_laplacian_bridge hψ.contDiffAt,gb_laplacian_bridge hφ.contDiffAt]
+  simp only [InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
+  have h := iteratedFDeriv_comp_const_smul (-1:ℝ) hφ
+  simp only [neg_one_smul,even_two.neg_pow,one_pow,one_smul] at h
+  rw [h]
+
+theorem gb_spec_neg {G : Pos → ℝ} (h : TorusGreenSpec G) : TorusGreenSpec (fun x => G (-x)) := by
+  refine ⟨h.measurable.comp measurable_neg,gb_neg_periodic h.periodic,?_,?_,
+    gb_cell_reflect_integrable h.periodic h.integrable_cell,?_,?_,?_⟩
+  · intro x hx
+    exact h.diagonal _ (latticeSub.neg_mem hx)
+  · exact h.smooth.comp contDiff_id.neg.contDiffOn (fun x hx hn => by
+      have hh : -(-x) ∈ lattice := latticeSub.neg_mem (show -x ∈ latticeSub from hn)
+      exact hx (by simpa using hh))
+  · rw [gb_cell_reflect h.periodic,h.zero_mean]
+  · intro φ hφ hp
+    let ψ := fun x => φ (-x)
+    have hψ : ContDiff ℝ (⊤ : ℕ∞) ψ := hφ.comp contDiff_id.neg
+    have hpψ : Periodic ψ := gb_neg_periodic hp
+    have hL (x : Pos) : laplacian ψ (-x) = laplacian φ x := by
+      rw [gb_lap_neg (hφ.of_le (by norm_num)),neg_neg]
+    have hper : Periodic (fun x => G x*(-laplacian ψ x)) := by
+      intro x k hk
+      change G (x+k)*(-laplacian ψ (x+k)) = G x*(-laplacian ψ x)
+      rw [h.periodic x k hk,gb_lap_periodic (hψ.of_le (by norm_num)) hpψ x k hk]
+    have he : (∫ x in cell,G (-x)*(-laplacian φ x)) =
+        ∫ x in cell,G (-x)*(-laplacian ψ (-x)) := by
+      congr 1
+      funext x
+      rw [hL]
+    rw [he,gb_cell_reflect hper,h.distribution ψ hψ hpψ]
+    change 4*Real.pi*(φ (-0)-(∫ x in cell,φ (-x))) = _
+    rw [neg_zero,gb_cell_reflect hp]
+  · obtain ⟨r,hr,hr',a,ha,he⟩ := h.singular
+    refine ⟨r,hr,hr',fun x => a (-x),ha.comp contDiff_id.neg,?_⟩
+    intro x hx hx'
+    simpa only [norm_neg,invRadius] using he (-x) (by simpa using hx) (by simpa using hx')
+
+
+
+theorem gb_torusGreen_exists_unique : ∃! G, TorusGreenSpec G := by
+  obtain ⟨G,hG⟩ := gb_exists_spec
+  exact ⟨G,hG,fun G' hG' => gb_spec_unique hG' hG⟩
+
+theorem gb_torusGreen_spec : TorusGreenSpec torusGreen := by
+  unfold torusGreen
+  rw [dif_pos gb_exists_spec]
+  exact Classical.choose_spec gb_exists_spec
+
+theorem gb_torusGreen_facts : TorusGreenSpec torusGreen ∧ (∀ x, torusGreen (-x) = torusGreen x) :=
+  ⟨gb_torusGreen_spec,congrFun (gb_spec_unique (gb_spec_neg gb_torusGreen_spec) gb_torusGreen_spec)⟩
+
+theorem gb_torusGreen_eq : torusGreen = gbNormalized := by
+  exact gb_spec_unique gb_torusGreen_spec gbNormalized_spec
+
+theorem gb_torusGreen_poisson_off (x : Pos) (hx : x ∉ lattice) :
+    laplacian torusGreen x = 4*Real.pi := by
+  rw [gb_laplacian_bridge ((gb_torusGreen_spec.smooth.contDiffAt
+    (gb_lattice_closed.isOpen_compl.mem_nhds hx)).of_le (by norm_num))]
+  have he : torusGreen =ᶠ[𝓝 x] Torus.potential := by
+    filter_upwards [gb_lattice_closed.isOpen_compl.mem_nhds hx] with y hy
+    rw [gb_torusGreen_eq,gbNormalized_off hy]
+  rw [(InnerProductSpace.laplacian_congr_nhds he).eq_of_nhds,potential_laplacian hx]
 
 end ThermalChaos.GreenProofs

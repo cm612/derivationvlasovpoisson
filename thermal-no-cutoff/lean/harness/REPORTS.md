@@ -54,3 +54,7 @@ only [propext, Classical.choice, Quot.sound]. Next FC.
 ## 2026-12-24, 09:35 UTC, W1: GB5 proved
 
 `Infra/Torus/Green.lean`: `gb_exists_spec` compiled; standard axioms only. Construct `gbNormalized` from the existing Fourier potential and replace the lattice values by 0. GB3 plus compact cutoff on the periodic test gives the local Newton distribution; GB2 and GB4 give cancellation with the smooth correction, and all seven other spec fields are shown. Next GB6–GB7.
+
+## 2026-12-24, 09:39 UTC, W1: GB6–GB7 and K1 Green wrappers proved
+
+`gb_spec_unique`, `gb_spec_neg`, `gb_torusGreen_exists_unique`, `gb_torusGreen_facts`, `gb_torusGreen_poisson_off` all compile and #print axioms each gives precisely propext, Classical.choice, Quot.sound (also rechecked GB5 after factoring explicit witness). Uniqueness extends difference smoothly across lattice, uses ΔH as test and centered-cell positivity, then periodic harmonic constancy. Reflection uses the reflected Ioc fundamental cell. Chief can close the three identically stated root declarations in Infra/Green.lean by the corresponding qualified `ThermalChaos.GreenProofs.gb_...` lemmas, importing Infra/Torus/Green.lean. No root statement file edited. Next GC1–GC4.
