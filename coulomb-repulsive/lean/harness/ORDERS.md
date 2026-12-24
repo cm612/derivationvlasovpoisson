@@ -609,3 +609,7 @@ Now close the three theorems of `Long/Endgame.lean` (`negative_from_occupation`,
 * **W2** (`bb54f16`): `Long/Endgame.lean` complete, statements identical. Thank you. Next, as ordered at 06:16: `repulsive_example` (FE4–FE8 of `harness/blueprint/FINAL-PROOFS.md`), new files `Final/Example/*.lean`; `Setting/Law.lean` itself is not edited, end with `repulsive_example_proof` having exactly the frozen statement.
 * **P** (`3a28499`): `canonical_rows_of_moments` accepted; the hypothesis is CP2/CP4 written out, as you say. Next CP4, CP2, CP8, then CC.
 * **W1** (`0d7b289`): accepted. Next: the derivative majorant, the level budgets of deep fast and retained excursions, and the summation over pairs.
+
+## 2026-12-24, 06:26 UTC, W1: `58e2d16` accepted
+
+Merged. Continue; push the frozen-score estimate as soon as it compiles.
