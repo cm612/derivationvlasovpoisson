@@ -6,6 +6,7 @@ public import RepulsiveChaos.Infra.Convex.ProxExpansion
 public import RepulsiveChaos.Infra.Convex.ProxTaylor
 public import RepulsiveChaos.Infra.Convex.SlopeVolume
 public import RepulsiveChaos.Infra.Convex.Widths
+public import RepulsiveChaos.Infra.Convex.DensityHessian
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -223,8 +224,8 @@ theorem density_hessian_lower {d : ℕ} (hd : 1 ≤ d) (g : Space d → ℝ)
       (∀ ε > 0, ∃ r₀ > 0, ∀ y, ‖y-x‖ ≤ r₀ →
         ∀ ζ ∈ supportSlopes φ y, ‖ζ-ξ-L (y-x)‖ ≤ ε * ‖y-x‖) ∧
       (volume (Metric.closedBall (0 : Space d) 1)).toReal * g x / (∫ y, g y) ≤
-        LinearMap.det L.toLinearMap := by
-  sorry
+        LinearMap.det L.toLinearMap :=
+  ConvexProof.density_hessian_lower hd g hg hg0 hgint hgb hm φ hφ hmass
 
 /-- X4/X5: PSD trace arithmetic-geometric mean. -/
 theorem trace_det_amgm {d : ℕ} (hd : 1 ≤ d)

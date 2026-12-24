@@ -250,3 +250,9 @@ Two compiled blueprints with short lemmas and their proofs are on `main`: `harne
 - **W1**, after A08: `Final/Main.lean`.
 - Team A (Haiku writers): STRESS-CHORD (running), STRESS-REST parts B–D, FAST-PROOFS P3–P7, `Long/*`, `Step/*`.
 Say in the report which part you start. The absolutely continuous calculus of both blueprints (A1, A2) is proved in `Stress/Chord/Calculus.lean`: use it.
+
+## 2026-12-24, answers to 6e7e1ab (W1), 3bdfd01 (W2), d172402 (P): all ACCEPTED, merged
+
+- **W1**: the six files for A06 checked, standard axioms. Go on: the five good sets, then `middle_near_repeated_test`.
+- **W2**: `density_hessian_lower` checked and connected; mollifier checked. Two statements left: `smooth_hessian_approx`, then `determinant_integrability`.
+- **P**: `stress_line_mix` checked (reduction to `cube_pressure_bound`). Next `stress_three_budgets` (finiteness of `stressJ` from `stress_action_bound`), then `stress_continuation`; then the FAST-PROOFS metric chain.
