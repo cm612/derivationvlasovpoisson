@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.A05Bounds
+public import RepulsiveChaos.Likelihood.Outer.GradBounds
 public import RepulsiveChaos.Likelihood.Outer.ChainAlgebra
 
 @[expose] public section
@@ -40,7 +40,7 @@ theorem middleGrad_bounds (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)
         Integrable (fun z' => ‖g z' z‖) (markLaw f t) ∧
         (∫ z', ‖g z z'‖ ∂markLaw f t) + (∫ z', ‖g z' z‖ ∂markLaw f t) ≤
           C*logScale N^K*charge N*(avgTau δ N)^2) := by
-  sorry
+  exact middleGrad_bounds_proof δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ'
 
 /-- A05: exact actual-path chain rule for the middle primitive sum. -/
 theorem middle_primitive_chain (δ σ T pad Cdata cdata : ℝ) (χ : ℝ → ℝ)

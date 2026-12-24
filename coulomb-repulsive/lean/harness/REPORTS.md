@@ -728,3 +728,20 @@ Pinned `lake build RepulsiveChaos.Stress.Pressure` successful (6800 jobs).
 'RepulsiveChaos.pressure_line_physical_close' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepulsiveChaos.pressure_line_fast_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 2026-12-24 — dot W1: A05 centered middle-gradient bounds closed
+
+`Likelihood/Outer/GradBounds.lean` proves the exact frozen
+`middleGrad_bounds_proof`, connected to `middleGrad_bounds` in the public
+interface. The visit-weighted time derivative estimate is combined with
+the two instantaneous mark-row bounds, reference transport and centering.
+The uniform bound and both absolute rows have the stated powers (log
+exponent one), and the derivative is exactly the middle primitive's
+velocity gradient with the fresh-mark mean zero. No statement changed.
+
+Pinned `lake build RepulsiveChaos.Likelihood.Outer`: 6850 jobs, success.
+`#print axioms` confirms standard axioms only
+`[propext, Classical.choice, Quot.sound]` for `middleGrad_bounds`,
+`middleGrad_bounds_proof`, `outer_avgTau_eventually` and
+`outer_logScale_one_le`. The remaining A05 actual-pair identity (and
+therefore `middle_primitive_chain`) is next; then A06–A08.
