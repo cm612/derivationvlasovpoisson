@@ -15,6 +15,8 @@ public import RieszChaos.ProofsB.RowIntegrability
 public import RieszChaos.ProofsB.RowBound
 public import RieszChaos.ProofsB.ExactCoulombLeadingLimits
 public import RieszChaos.ProofsB.SoftPositivity
+public import RieszChaos.ProofsB.SoftFlowTransport
+public import RieszChaos.ProofsB.SoftMeasureBochner
 public import RieszChaos.ProofsB.HSVolterra
 public import RieszChaos.ProofsB.LimitHS
 public import RieszChaos.ProofsB.ClosingTerms
