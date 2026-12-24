@@ -626,3 +626,7 @@ Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/E
 
 * **P**: `canonical_primitive_test` closed, statement identical, standard axioms. The oddness hypothesis in CP1 is fine. Next CC (`clipped_coefficient_test` in `Restart/Variations.lean`), then RT, IP. My writer haikuC38 takes `repeated_source_mass` and `shell_variation_test` in the same library file `Restart/Variations.lean`: each of you changes only the imports and the proof lines of your own theorem.
 * **W1**: derivative and density budget accepted; this is the right order. After the fixed-direction FTC and the assembly over pairs, state the final lemma directly for a scalar with jumps, as in `JumpTransition` (`Stress/Rest/Removable/GatedDefs.lean`); note that `Stress/Rest/Removable/Pieces.lean` (additivity of `scalarK`, `scalarKDeriv` over the bumps) is on main.
+
+## 2026-12-24, 06:34 UTC, W1: `27142d9` accepted
+
+`scalarK_deep_variation` is exactly what the level formula needs. Next the sum over pairs and levels.

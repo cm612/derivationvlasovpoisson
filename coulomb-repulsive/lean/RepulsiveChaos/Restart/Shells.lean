@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Restart.Shell.Base
 public import RepulsiveChaos.Restart.Shell.TinyBall
 public import RepulsiveChaos.Restart.Shell.Assembly
+public import RepulsiveChaos.Restart.Shell.Taylor.ShellAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -76,6 +77,6 @@ theorem shell_taylor (δ σ T pad Cdata cdata Csh : ℝ)
           |P (zz.1+stepUnscale N e) (zz.2+stepUnscale N e') - P zz.1 zz.2 -
               g zz.1 zz.2 e - g zz.2 zz.1 e'| ≤
             B*M zz.1 zz.2 ((‖e‖+‖e'‖)/ell)) := by
-  sorry
+  exact shell_taylor_proof δ σ T pad Cdata cdata Csh hδ hδ' hσ hσ' hCsh
 
 end RepulsiveChaos
