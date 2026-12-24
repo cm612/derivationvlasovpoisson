@@ -1059,3 +1059,17 @@ Checked `FutureWeightBound.lean`, `FutureWeightAssembly.lean`, `FuturePointwiseA
 ### P — Section 5, future visit error: common tested endpoint family and full orientation costs
 
 Seven new modules checked with pinned Lean 4.37: `FutureWeightedStep`, `FutureEndpointTests`, `FutureOrientationCosts`, `FutureFinalScale`, `FutureRetained`, `FutureRootInputs`, `FutureRootTime`. The common endpoint event now contains both the exterior and internal tests at all shortened steps and both issuing orientations, including the physical-solution and observation-mesh facts. `future_orientation_costs` proves all three hit-cost bounds on any further retained sublist after an omission of size O_L(p); `future_final_scale` produces exactly the frozen combination of powers, with the additional missed-source term absorbed once. `future_retained` intersects input lists and removes components touching either orientation's new omission. `FuturePointwiseInput` and `FutureForceSumInput` are the exact open Section 4 statements used as explicit theorem inputs (no new axioms). `future_run_inner` checks actual shortened step geometry and P≥p. Direct Lean checks and transitive #print axioms of all 16 new definitions/theorems gave standard axioms only. The final root proof is being checked; no frozen file changed.
+
+### P — S5.future_visit_error: complete proof assembly (conditional on the two exact S4 nodes)
+
+`ChaosF/Section5/Proofs/FutureVisitError.lean` now proves `ChaosF.Proofs.future_visit_error_proof` with the **exact frozen conclusion**, including the vacuous parameter cases. The only explicit theorem inputs are the frozen `S4.pointwise_difference` and `S4.force_difference_sum` at confidence `a+2`. The pointwise error-to-force-difference theorem is proved and imported, not assumed. The actual endpoint tests combine these inputs with both orientations at confidence a, the two target lists are intersected, and the components meeting omitted exterior/internal tuples are deleted. All source sums remain on S₀. No statement edits or new sorry/axiom.
+
+Chief: after importing `ChaosF.Section5.Proofs.FutureVisitError` and `ChaosF.Section4.PointwiseNodes` (plus the existing `StepNodes` providing `force_difference_sum`), the closing term is:
+
+```lean
+exact ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+  (S4.pointwise_difference χ hχ T pad Cf cf (a+2) (by linarith) r hr Cl ml m₁)
+  (S4.force_difference_sum χ hχ T pad Cf cf (a+2) (by linarith) r hr Cl ml m₁)
+```
+
+The alias `aStar` is definitionally `S4.aStep`; `bStar` is definitionally `charge N/scd N^3`. Direct pinned Lean compilation of `FutureVisitError.lean` succeeded with warnings only (deprecated simp names). Separately compiled a fresh theorem with the copied frozen declaration, both exact explicit theorem inputs and the above proof method, under pinned `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/future-root-exact.lean`: exit 0. Transitive `#print axioms` for `future_visit_error_positive`, `future_visit_error_proof`, `FutureVisitConclusion`, and the copied frozen theorem gave only `[propext, Classical.choice, Quot.sound]` (Lean prints choice with Classical open). The root on main will inherit the existing open S4 nodes until they are proved. In particular the earlier uniform-profile grazing-pair counterexample to the frozen `pair_difference` remains unresolved; this checkpoint neither assumes an extra cutoff hypothesis nor pretends the two Section 4 inputs are closed.
