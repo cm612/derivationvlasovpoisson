@@ -209,7 +209,7 @@ theorem mem_blockActive_iff_enterMoment' (b : PhysicalBlock N) (es : List (Group
 `bumpAt ψ b j a_l (z_l a_l) = 0`.  Route: `l ∉ e.labels = launchGroup j`, hence `¬ sameLaunchGroup l j` (`launchGroup_eq_of_same`, symmetric); the velocity guard on `[0,a_l]`: for `s < a_l`, `l ∉ B s` (BS4) so the second clause of
 `EntryTraceValid` gives `‖v_l(s) - v_l(0)‖ ≤ C₀ H`, at `s = a_l` by continuity of the path; BE3(a) for the one-entry list `[e]` at `u = a_l < e.time` where the gate is open: `encounterBump ψ b [e] a_l z = W² bumpAt …`, `W > 0`.  [~45 lines]
 Edge: `a_l = 0` (initial label): the guard is trivial; `l ∈ initialBlockSet` is disjoint from `e.labels`. -/
-theorem bump_zero_at_entry (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
+theorem bump_zero_at_entry (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hC₀ : 0 < C₀) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.C₀ = C₀ → b.initial ∈ goodInitial b.δ b.σ → 0 ≤ b.len → b.len ≤ blockH N →
       ∀ es, EntryTraceValid b es → ∀ e ∈ es, ∀ i j, e.cause = EntryCause.encounter i j →
         ∀ l ∈ blockActive b es b.len, l ∉ e.labels → enterMoment b es l < e.time →
@@ -230,7 +230,7 @@ theorem trigger_strict (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (ψ 
 `(if t < e.time then bumpAt j t (z_i t) else 0) + (if e.time ≤ t ∧ a_i < e.time then bumpAt j e.time (z_i e.time) else 0) = ∫_{[0,t]} (if a_i ≤ u ∧ u < e.time then bumpDeriv ψ b j i u else 0)`.
 Cases: `t < e.time`: FTC (BS3) on `[a_i, t]` with `bumpAt j a_i (z_i a_i) = 0` (BS5, `i ∉ e.labels` since `a_i ≤ t < e.time`; for `i ∉ e.labels` is automatic: labels of `e` enter exactly at `e.time`);
 `e.time ≤ t`, `a_i < e.time`: FTC on `[a_i, e.time]`; `e.time ≤ a_i`: both sides `0`.  [~60 lines] -/
-theorem pair_balance (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
+theorem pair_balance (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (hC₀ : 0 < C₀) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.C₀ = C₀ → b.initial ∈ goodInitial b.δ b.σ → 0 ≤ b.len → b.len ≤ blockH N →
       ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len, ∀ i ∈ blockActive b es t, ∀ p ∈ encList es,
         (if t < p.1.time then bumpAt ψ b p.2 t (blockPath b t i) else 0) +
@@ -241,7 +241,7 @@ theorem pair_balance (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (σ : 
 /-- (BS8) Mass balance: for `t ∈ [0,len]`: `bumpPhi t + bumpRem t = ∫_{[0,t]} ∑_{i ∈ B u} ⟨acc_i(u), A u (z_i u)⟩`, `A u z = ∇_v encounterBump ψ b es u (z.1,·)`.
 Route: sum BS7 over `i ∈ B t` and `p ∈ encList es` (weights `W²`), exchange `∑_i ∫ = ∫ ∑_i` and `1[a_i ≤ u] = 1[i ∈ B u]` for `i ∈ B t`, `u ∈ [0,t]` (BS4), expand `A` by BS0; the integrands are bounded and measurable
 (`integrableOn_of_meas_bdd`, `measurable_filter_sum`, `measurableSet_mem_blockActive`, bounded by `N W² K ‖acc‖`, `‖acc‖ ≤ N q ε⁻²`).  [~70 lines] -/
-theorem mass_balance (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
+theorem mass_balance (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (hC₀ : 0 < C₀) (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.C₀ = C₀ → b.initial ∈ goodInitial b.δ b.σ → 0 ≤ b.len → b.len ≤ blockH N →
       ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
         bumpPhi ψ b es t + bumpRem ψ b es t =
@@ -316,7 +316,7 @@ theorem integral_split (b : PhysicalBlock N) (es : List (GroupEntry N)) (t : ℝ
 `W² count ≤ bumpPhi t + bumpRem t = ∫ ∑⟨acc, A⟩ = blockSigned + ∫ ∑⟨ext, A⟩ ≤ |blockSigned| + Cψ W · physicalExterior(blockActive) ≤ |blockSigned| + Cψ W · blockExterior`
 (BS13, and `blockExterior = physicalExterior (blockActive) + physicalExterior (final set) ≥ physicalExterior (blockActive)` since the second integral is `≥ 0`: `physicalPairForce_nonneg`, `setIntegral_nonneg`; integrability hypotheses of BS14 as in BS13).  [~50 lines]
 Edges: `t = 0` (both sides `≥ 0`, count `0`); `es = []` (count `0`). -/
-theorem bump_sum_identity (δ σ C₀ : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump ψ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1) :
+theorem bump_sum_identity (δ σ C₀ : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump ψ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1) (hC₀ : 0 < C₀) :
     ∃ Cψ : ℝ, 0 < Cψ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.C₀ = C₀ →
       b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N → ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
       (bumpW δ N)^2*(encounterCount es t:ℝ) ≤

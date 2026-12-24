@@ -828,7 +828,7 @@ theorem bump_separation_plateau (δ C₀ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/
 `Φ(u) = ∑_{i ∈ blockActive b es u} encounterBump ψ b es u (blockPath b u i)` (all bumps of `es`) and `A u z = gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2`:
 `Φ(t) + W² · encounterCount es t ≤ |blockSigned b es t A| + C_ψ W · blockExterior b es t`, with `C_ψ = sup ‖∇ψ‖ + ...` (BE3: `Φ(0) = 0`, additions `= 0`, each encounter removal at its own plateau point loses `≥ W²`, other removals lose `≥ 0`, `Φ ≥ 0`).
 Integral term: `∑_{i<j active} F_ij n_ij · (A_i - A_j)` is `blockSigned` (the definition uses `q • coreForce x_ij = F n_ij`); the acceleration of `i` is the force of active mates + the force of non-active labels, the latter paired with `∇_v B` (`‖∇_v B‖ ≤ C_ψ W`) is `≤ C_ψ W · (first term of blockExterior)`. [R: ~140; ties: removal before addition] -/
-theorem bump_sum_identity (δ σ C₀ : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump ψ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1) :
+theorem bump_sum_identity (δ σ C₀ : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump ψ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < 1) (hC₀ : 0 < C₀) :
     ∃ Cψ : ℝ, 0 < Cψ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.C₀ = C₀ →
       b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N → ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
       (bumpW δ N)^2*(encounterCount es t:ℝ) ≤
