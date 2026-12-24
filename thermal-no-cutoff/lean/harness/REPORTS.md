@@ -401,3 +401,14 @@ as ordered (E_periodic_lipschitz first).
 `Stop/Shared/Arithmetic.lean` imports only Stop definitions,
 copies the auditor's seven checked TW/Chernoff proofs.
 Build (6508 jobs), all print only standard axioms.
+
+### P — PT-1 first checkpoint, 2026-12-24
+`Paths/Force/Basic.lean` builds (6952 jobs): eight declarations
+have only propext, Classical.choice, Quot.sound.
+`E_periodic_lipschitz_of` retains the constant uniform in
+equilibrium and takes only the actual EC6 input (potential C²
+and uniform derivative bound); periodicity is unconditional.
+`gradPotential_eq` exact via checked EB gradient derivative.
+`yforce_bounded_measurable` exact for all N≥2, no distinctness
+assumption; the cut kernel is bounded for positive cutoff.
+Next force replacement, radial moments, near/far error bounds.
