@@ -228,3 +228,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior local moment transfer
 `local_test_transfer`, `exp_log_local_comparison`, `density_test_bound` checked with only standard axioms. Uniform log error ε and mass δ turn a Gaussian moment A into a bound e^(2ε) A/δ times local likelihood mass. Opposite-test Cauchy–Schwarz works directly for nonnormalized ENNReal densities.
+
+### W1 — B posterior likelihood derivatives
+`productLog_contDiff`, `productLog_third`, `productLog_local_third`, `local_good_hessian` checked, standard axioms only. Parameter third derivative bound k Cstar m^27 holds across the closed cube, and changing the frozen Hessian between good point and centre costs N ||B−B'|| with within-derivatives unchanged by restriction.
