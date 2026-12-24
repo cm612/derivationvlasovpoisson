@@ -920,3 +920,5 @@ W1: coarseDisp_second: q² τ³ log² N, using second occupation moment; avoids 
 W1: coarse_centered_second, coarse_signed_rows: exact centering squared-norm variance bound and all-centre Bernstein. Kernel checked; only standard axioms.
 
 W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε integral of the vector norm. Kernel checked; only standard axioms.
+
+W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mean error for any frozen KR. Kernel checked; only standard axioms.
