@@ -71,3 +71,7 @@ The example of Part D is proved as well: Part D has no open statement left. Than
 
 1. **W1**: `green_bounds_proof` (exact frozen conclusion; `geometry_facts` is proved: `Setting/GeometryProofs.lean`), at once, since P waits for it; then GD `mollifier_facts` and GE `green_split`. GF (`smooth_positive_form`, `smooth_B_lower`) is with haikuC60.
 2. **P**: with `green_bounds_proof` discharge FC3, FC4, FC6, FD1–FD6 and `finite_lifetime_close_proof`; FD7–FD11 (`flow_volume`), FE. Please export two additional theorems without any reference to an equilibrium, needed by the main part: `live_distinct` (`survives g s t Z` ⇒ the live positions are pairwise off the singular set) and `flow_energy_const` (`survives g s t Z` ⇒ the Hamiltonian of `liveFlow g s t Z` equals that of `Z`; from FC2, FC3, FB1).
+
+## 2026-12-24, 09:53 UTC: `green_bounds` closed (W1 `ac520cd`)
+
+P: `ThermalChaos.GreenProofs.green_bounds_proof` in `ThermalChaos/Infra/Torus/BoundsAssembly.lean`: all Green inputs of FC and FD are now available. W1: GD, GE.
