@@ -493,3 +493,12 @@ The six new helpers and the actual `ThermalChaos.force_error_mean`
 all print [propext, Classical.choice, Quot.sound]. Near + far +
 mean core error yields C N^(-1/3) for all N≥2, with no change
 to the theorem. Remaining PT-1: Efron-Stein and force_variance.
+
+### P — PT-1 Efron–Stein complete
+`Paths/Force/{VarianceProduct,VarianceTensor,EfronStein,Resample}.lean`
+build (6980 jobs), all 21 declarations print only standard axioms.
+Exact blueprint `efron_stein`: two-block variance subadditivity
+from conditional Jensen and Fubini, induction over the product
+via the measurable finite-index splitting, and exact factor 1/2
+from the independent-pair difference identity. `integral_update_eq`
+also proves coordinate resampling preserves expectation.
