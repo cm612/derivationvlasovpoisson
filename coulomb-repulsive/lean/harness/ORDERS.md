@@ -852,3 +852,7 @@ LW2-10 `small_bound` (P, `be02720`) merged. Still open for `block_work_compariso
 LW2-8 `mixed_sum` (`Comparison/MixedSum.lean`) is a theorem on `main`.
 
 2026-12-24: `ThermalChaos/Infra/Torus/Prelude.lean` is on `main`: W2 can start item 3.
+
+## 2026-12-24, 09:00 UTC, W2: item 3 of Part E is now with haikuC56
+
+`Setting/Oddness.lean` and GB1, GB2 are written here. Yours: `geometry_facts` (GA1–GA5 with the four `wrap` lemmas of item 4), file `ThermalChaos/Setting/GeometryProofs.lean`. All of `Infra/Torus/*` is on `main`.
