@@ -432,7 +432,8 @@ theorem impulse_change_of_variables {N : ℕ} (b : PhysicalBlock N) (es : List (
     (hT : p.T = t*bumpW b.δ N/coreRadius b.δ N) (ht : 0 ≤ t) (hsig : p.sigma = b.σ) (hlam : p.lam = localLambda b.δ N) (hσ : 0 < b.σ) (hσ' : b.σ < 1)
     (hg : b.initial ∈ goodInitial b.δ b.σ) (n : ℕ) (a : StressPaths n) (emb : Fin n ↪ Fin p.N)
     (hpath : ∀ u ∈ Icc 0 p.T, ∀ i, a.x u i = (coreRadius b.δ N)⁻¹ • (blockPath b (coreRadius b.δ N*u/bumpW b.δ N) (Fin.cast hp (emb i))).1 ∧
-        a.v u i = (bumpW b.δ N)⁻¹ • (blockPath b (coreRadius b.δ N*u/bumpW b.δ N) (Fin.cast hp (emb i))).2) :
+        a.v u i = (bumpW b.δ N)⁻¹ • (blockPath b (coreRadius b.δ N*u/bumpW b.δ N) (Fin.cast hp (emb i))).2)
+    (hcov : ∀ ℓ : Fin N, ℓ ∈ blockActive b es t ↔ ∃ i : Fin n, Fin.cast hp (emb i) = ℓ) :
     (bumpW b.δ N)^2*growingImpulse p a (fun u => Finset.univ.filter (fun i : Fin n => Fin.cast hp (emb i) ∈ blockActive b es (coreRadius b.δ N*u/bumpW b.δ N))) =
       blockImpulse b es t := by
   sorry
@@ -455,6 +456,7 @@ theorem signed_change_of_variables {N : ℕ} (b : PhysicalBlock N) (es : List (G
     (n : ℕ) (a : StressPaths n) (emb : Fin n ↪ Fin p.N) (g : ℝ × Phase → ℝ)
     (hpath : ∀ u ∈ Icc 0 p.T, ∀ i, a.x u i = (coreRadius b.δ N)⁻¹ • (blockPath b (coreRadius b.δ N*u/bumpW b.δ N) (Fin.cast hp (emb i))).1 ∧
         a.v u i = (bumpW b.δ N)⁻¹ • (blockPath b (coreRadius b.δ N*u/bumpW b.δ N) (Fin.cast hp (emb i))).2)
+    (hcov : ∀ ℓ : Fin N, ℓ ∈ blockActive b es t ↔ ∃ i : Fin n, Fin.cast hp (emb i) = ℓ)
     (hg : ∀ u ∈ Icc 0 p.T, ∀ z, g (u,z) = -((bumpW b.δ N)^2)⁻¹*Real.log (b.f (b.t₀+coreRadius b.δ N*u/bumpW b.δ N) (coreRadius b.δ N • z.1,bumpW b.δ N • z.2))) :
     (bumpW b.δ N)^2*signedGrowingWork p a (fun u => Finset.univ.filter (fun i : Fin n => Fin.cast hp (emb i) ∈ blockActive b es (coreRadius b.δ N*u/bumpW b.δ N))) g =
       blockSigned b es t (fun u => score b.f (b.t₀+u)) := by
