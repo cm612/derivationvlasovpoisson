@@ -201,3 +201,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — both remaining Gaussian roots closed, 14:27 UTC
 `Proofs/GaussianPrecisionAffinity.lean`. Exact frozen terms after importing: `Proofs.single_gaussian_affinity_bound_proof` and `Proofs.gaussian_mixture_affinity_bound_proof`. Both #print axioms: propext, Classical.choice, Quot.sound only. Explicit uniform c'=[4(1+C/c)² C²(C/c)²]⁻¹. No additional hypothesis, no multivariate density theorem, arbitrary translate mixture via measurable kernel/bind. M3 all six proofs now kernel-checked. Next last Posterior headline per chief; then Part F Frame nodes.
+
+### W1 — posterior headline first supporting estimate
+`Proofs/PosteriorFisher.lean`: checked `fisher_matrix_difference` (standard axioms only). For A=Cstar m⁹, B=Cstar m¹⁸, L=ℓ A‖y−x‖, K=ℓ B‖y−x‖, obtains ‖H(y)−H(x)‖≤ℓ(2AK+A² e^L L). Direct score-coordinate Lipschitz and density log-ratio estimate, including closed box faces. Slightly looser polynomial dimension factor than TeX, still easily negligible with ℓ≤C N^.0006; can use generic cube_approximation. Next explicit Gaussian density/uncentered comparison.
