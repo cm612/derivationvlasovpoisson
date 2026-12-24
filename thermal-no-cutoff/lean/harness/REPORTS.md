@@ -463,3 +463,9 @@ integral gives O(ℓ) (including ℓ>1/2, using global row bound);
 condition distinct labelled pairs and sum nonnegative terms
 with q²N²=1. This also provides the near-error ingredient for
 the far-field mean bias. Next far fluctuation and total mean.
+
+### P — uniform reference force interface unconditional
+Merged the now-closed EC proof. `Paths/Force/ReferenceLipschitz.lean`
+builds (6970 jobs); exact `PathsProofs.E_periodic_lipschitz`
+prints [propext, Classical.choice, Quot.sound], no sorryAx.
+PT-3/PT-5 may import this actual proof.
