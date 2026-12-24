@@ -219,6 +219,7 @@
 | BLOCKS RS1–RS8, RS10 | scaling of force, paths, velocity equation, parameters, occupation, impulse and signed work (`hcov` added in RS8, RS10) | `Blocks/Scaling/*.lean` | PROVED (haikuC37), standard axioms; RS9 open |
 | BLOCKS RS11, BA1 | `block_rescaling_of`, `block_absolute_and_score_of` (conclusions = the library statements; hypothesis: RS9, the rescaled score) | `Blocks/Scaling/Assembly.lean` | PROVED (haikuC37); first one on standard axioms, second one also uses the open `block_work_rescaled` chain. Remaining: RS9 (`ScoreSplit.lean`) |
 | BLOCKS RS9 (parts) | SC1–SC9, SC15: time cut-off, smoothness, scaling formulas and derivative bounds of the rescaled score | `Blocks/Scaling/Score/{Regularity,Bounds}.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS blueprint | `BlockTestSplit.lean`: 53 lemmas for the encounter bumps (EB), their sum identity (BE), the capped bounds (GB) and the comparison of the works (LW); LW2 corrected (four hypotheses / factors, see its header) | `harness/blueprint/lean/BlockTestSplit.lean` | written by the auditor, read and approved by the chief 2026-12-24 |
 | Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
