@@ -2,6 +2,8 @@ module
 public import RepulsiveChaos.Blocks.RescaleDefs
 public import RepulsiveChaos.Stress.Rest.Removable.NominalAssembly
 public import RepulsiveChaos.Stress.Rest.Removable.JumpTransition
+public import RepulsiveChaos.Blocks.Scaling.Assembly
+public import RepulsiveChaos.Blocks.Scaling.Score.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -60,8 +62,10 @@ theorem block_rescaling (δ σ T pad Cdata cdata Cstar Cext Cocc : ℝ)
           g (u,z) = -((bumpW δ N)^2)⁻¹*
             Real.log (b.f (b.t₀+coreRadius δ N*u/bumpW δ N)
               (coreRadius δ N • z.1,bumpW δ N • z.2))) ∧
-        (bumpW δ N)^2*signedGrowingWork p a m g=blockSigned b es t (fun u => score b.f (b.t₀+u)) := by
-  sorry
+        (bumpW δ N)^2*signedGrowingWork p a m g=blockSigned b es t (fun u => score b.f (b.t₀+u)) :=
+  block_rescaling_of δ σ T pad Cdata cdata Cstar Cext Cocc
+    (fun δ σ T pad Cdata cdata hδ hδ' => ScoreSplit.rescaled_score_exists δ σ T pad Cdata cdata hδ hδ')
+    hδ hδ' hσ hσ' hCs hext hocc
 
 /-- B1/D16 physical absolute and signed score work. Crucial: Cext is arbitrary
 and fixed BEFORE C, not the final exterior constant. Valid on first-contact
@@ -85,7 +89,9 @@ theorem block_absolute_and_score (δ σ T pad Cdata cdata Cstar Cext Cocc : ℝ)
       let s := scatterS δ N
       blockImpulse b es t ≤ C*k^2*W*s ∧
       |blockSigned b es t (fun u => score b.f (b.t₀+u))| ≤
-        C*(N:ℝ)^(δ/4)*(k^(3/2:ℝ)*W*s+k^2*s^2) := by
-  sorry
+        C*(N:ℝ)^(δ/4)*(k^(3/2:ℝ)*W*s+k^2*s^2) :=
+  block_absolute_and_score_of δ σ T pad Cdata cdata Cstar Cext Cocc
+    (fun δ σ T pad Cdata cdata hδ hδ' => ScoreSplit.rescaled_score_exists δ σ T pad Cdata cdata hδ hδ')
+    hδ hδ' hσ hσ' hCs hext hocc
 
 end RepulsiveChaos
