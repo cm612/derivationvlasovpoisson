@@ -279,3 +279,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior uniform Fisher precision variation on cubes
 `fisher_var_eventually` kernel checked with standard axioms. The Fisher variation times N is bounded by K ell² d along the local closed cube, with K=N^1.05, uniformly eventually.
+
+### W1 — B posterior normalized averaged affinity from local bounds
+`uniform_average_from_local` checked standard axioms. It divides the centre average by the trimmed volume and original volume; exact boundary factors ((a+d)/a)^ell and (d/r)^ell.
