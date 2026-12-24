@@ -25,14 +25,15 @@ structure Block.Physical (T pad : ℝ) (f : ℝ → Phase → ℝ) (D : Block N)
   system : Sparse.IsSystem D.ζ D.ε Finset.univ 0 D.tf D.γ (fun _ _ => 0)
   omitted : GroupClosed D.φ D.t₀ (D.γ 0) D.O
 
-/-- The fixed-time force tests above the distance `b`, integrated up to the stop (L1862-1868), for the actual path: `Λ` is a power of the logarithm. -/
-structure Block.ForceTests (f : ℝ → Phase → ℝ) (D : Block N) (Λ : ℝ) : Prop where
+/-- The fixed-time force tests above the distance `b`, integrated up to the stop (L1862-1868), for the actual path: `Λ` is a power of the logarithm, and
+`Λ₀` a constant ("the absolute force rows are bounded", used without logarithms in `groups:ext`). -/
+structure Block.ForceTests (f : ℝ → Phase → ℝ) (D : Block N) (Λ Λ₀ : ℝ) : Prop where
   signed : ∀ j, ∀ t₁ ∈ Icc 0 D.tf, ∀ t₂ ∈ Icc t₁ D.tf,
     ∫ u in t₁..t₂, ‖charge N • ∑ i ∈ Finset.univ.filter (fun i => i ≠ j ∧ sc eb N < D.r u i j), coreForce D.ζ D.ε ((D.γ u j).1 - (D.γ u i).1) -
         E f (D.t₀ + u) (D.γ u j).1‖ ≤
       Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ)) * (sc eb N + Real.sqrt (likelihoodScale N * charge N / sc eb N) + likelihoodScale N * charge N / sc eb N ^ 2)
   absolute : ∀ j, ∀ t₁ ∈ Icc 0 D.tf, ∀ t₂ ∈ Icc t₁ D.tf,
-    ∫ u in t₁..t₂, ∑ i ∈ Finset.univ.filter (fun i => i ≠ j ∧ sc eb N < D.r u i j), D.F u i j ≤ Λ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ))
+    ∫ u in t₁..t₂, ∑ i ∈ Finset.univ.filter (fun i => i ≠ j ∧ sc eb N < D.r u i j), D.F u i j ≤ Λ₀ * (t₂ - t₁ + (N : ℝ) ^ (-10 : ℝ))
 
 namespace Entries
 variable (D : Block N) (H : Entries N)

@@ -280,3 +280,7 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W1**: `probe_product` closed on main by your term, ordinary build, axioms standard; the Lipschitz route avoids all differentiability of the clipped predictor, excellent. `CoarseClean` merged. Go on with `S6.coarse_tests`, `S6.initial_sum`, then Section 4.
 - **W2**: the shell caps for `frozen_second` are merged. Go on.
 - **P**: the general `C³` flow theorem is merged. Go on with `piece_derivatives`.
+
+## 2026-12-24, 17:55 UTC: `S3.exists_history` closed; small correction in `S3.Block.ForceTests`
+
+- `exists_history` is proved (200 open). `S3.Block.ForceTests` has a second constant for the absolute rows (see DECISIONS). It is imported by Sections 4 to 9: the next merge from main rebuilds these files once. No statement in your lists changes.
