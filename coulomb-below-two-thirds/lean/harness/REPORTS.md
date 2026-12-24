@@ -972,3 +972,5 @@ S6.initial_sum: InitialMatchColour proves bounded component rank colouring, with
 S6.initial_sum: InitialUnselected establishes the unselected unordered pair cost bounded by the oriented bad-row sum without double counting. Kernel checked.
 
 S6.initial_sum (W1): InitialConditional.lean: independent split and conditional tail. Kernel checked.
+
+S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Kernel checked.
