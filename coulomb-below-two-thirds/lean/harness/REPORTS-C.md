@@ -84,3 +84,10 @@ No new closure. Two nodes closed so far. Added Section7/Proofs/OutFarChange.lean
 * C5's out_far_centred_ref checked against the frozen signature. It spends a+2 on individual times, a+1 on the grid and on the speed event, then intersects at a. Both far rows await a build of OuterNodes.lean with its predictor dependencies.
 * C1's rounded visit catalogue has mass bounded by 128 times the sum of the means times a uniform constant and Lv⁴. Next is the simultaneous ordinary one-list visit estimate. C2 is bounding the difference of two absolute exterior means. The physical displacement estimate and the single-label and cutoff concentration files are under review.
 * C3 still needs the slab capacities, C4 the probe volume application, C6 the predictor imports for unclipped. The full build continues.
+
+## 2026-12-24 21:27 UTC — physical motion, absolute rows and single-label counts
+
+Two nodes closed cumulatively, no additional node in this batch. Added Section9/Proofs/LngAVisitCount.lean, OmiAbsEvent.lean and OmiPhysical.lean. Independent slot build, import and axiom checks passed. The six public results use only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C1's count handles arbitrary events in a polynomial catalogue, with the constants fixed before the sample size, law and events. Next is its application to all ordinary visits. C2 has the D-cutoff fluctuation estimate with d-scale error for d ≤ D ≤ 1. Next are the annular and absolute row bounds on the same event. With speed at most N² at a test, displacement is at most the fifth power of the charge over the following mesh interval.
+* C5 is extending the far-row comparison to two configurations with prescribed position increments. C3 and C4 next need the capacity and volume applications respectively. C6 awaits predictor imports. The full build is still running.
