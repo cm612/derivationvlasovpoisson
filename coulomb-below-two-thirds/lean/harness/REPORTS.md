@@ -234,3 +234,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior selection
 `unitCubeSample_approximates`, `good_error_continuousOn`, `fisher_continuousOn` kernel checked with standard axioms only. A true good point in a trimmed cube yields a deterministic countable sample with relaxed threshold 2G, using the continuous good-error function on the closed cube. This gives a measurable retained-component event without any measurable choice of quadratic approximation.
+
+### W1 — B posterior mixture integral
+`mixture_test_moment`, `mixture_density_affinity_test` checked with standard axioms. Integrates componentwise moment bounds in the discarded coordinates via Tonelli, then applies opposite tests to the marginal. No measurable choice of Gaussian components or quadratics is needed.
