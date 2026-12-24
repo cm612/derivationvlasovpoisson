@@ -311,3 +311,36 @@ propext, Classical.choice, Quot.sound. No statement files imported.
 Next attainment, initial positivity, measurability and symmetry
 of stopTime; closedness of L and R along live paths requires the
 ongoing split-kernel/smooth Green inputs.
+
+### P — Stop attainment and measurability helper interface, 2026-12-24
+`Stop/Time/{Attain,Measurable}.lean` builds (6942 jobs),
+all six declarations print only standard axioms. Attainment is
+via any alive stopping candidate as a compact time horizon:
+minimize the closed stop set on it, then all later candidates
+have larger times. Positivity follows by excluding a stop at
+time zero. Measurability uses a countable rational family of
+compact alive tubes and strict ENNReal sublevel sets, avoiding
+false rational sampling of closed equality events.
+Only initial L/R measurability and tube closedness are inputs.
+Per A's latest orders switching immediately to ED4, then ST-0,
+then remaining ST-2. Main merged, global heartbeat override
+already removed by A.
+
+### P — ED4 and referenceFlow_facts interface, 2026-12-24 10:29 UTC
+`Setting/Equilibrium/{ReferenceDescent,ReferenceAssembly}.lean`
+build (6932 jobs). All 14 new declarations have only
+propext, Classical.choice, Quot.sound.
+ED4 uses the checked N=1 lift/projection measure descent,
+rather than a second weighted lattice tiling argument. The
+genuine reference flow commutes with lattice shifts (global
+uniqueness and periodic force), so canonical referenceFlow
+is a measurable bijection preserving phaseMeasure. The canonical
+Gibbs density is constant along it by EC7 and periodicity;
+the a.e. input Gibbs equality identifies phaseLaw with this
+density. The resulting `EquilibriumProofs.referenceFlow_facts_of`
+has exactly the frozen conclusion, taking only EC6 (potential C²,
+positive B and derivative bound, canonical C¹) and EC7
+(stationarity derivative) as explicit library inputs.
+Once EC6/7 are proved, referenceFlow_facts and consequently
+path_events_measurable can both close unconditionally. No
+open theorem file imported. Next ST-0 per the latest order.
