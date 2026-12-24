@@ -62,8 +62,8 @@ theorem block_rescaling (δ σ T pad Cdata cdata Cstar Cext Cocc : ℝ)
           g (u,z) = -((bumpW δ N)^2)⁻¹*
             Real.log (b.f (b.t₀+coreRadius δ N*u/bumpW δ N)
               (coreRadius δ N • z.1,bumpW δ N • z.2))) ∧
-        (bumpW δ N)^2*signedGrowingWork p a m g=blockSigned b es t (fun u => score b.f (b.t₀+u)) :=
-  block_rescaling_of δ σ T pad Cdata cdata Cstar Cext Cocc
+        (bumpW δ N)^2*signedGrowingWork p a m g=blockSigned b es t (fun u => score b.f (b.t₀+u)) := by
+  exact block_rescaling_of δ σ T pad Cdata cdata Cstar Cext Cocc
     (fun δ σ T pad Cdata cdata hδ hδ' => ScoreSplit.rescaled_score_exists δ σ T pad Cdata cdata hδ hδ')
     hδ hδ' hσ hσ' hCs hext hocc
 
@@ -89,8 +89,8 @@ theorem block_absolute_and_score (δ σ T pad Cdata cdata Cstar Cext Cocc : ℝ)
       let s := scatterS δ N
       blockImpulse b es t ≤ C*k^2*W*s ∧
       |blockSigned b es t (fun u => score b.f (b.t₀+u))| ≤
-        C*(N:ℝ)^(δ/4)*(k^(3/2:ℝ)*W*s+k^2*s^2) :=
-  block_absolute_and_score_of δ σ T pad Cdata cdata Cstar Cext Cocc
+        C*(N:ℝ)^(δ/4)*(k^(3/2:ℝ)*W*s+k^2*s^2) := by
+  exact block_absolute_and_score_of δ σ T pad Cdata cdata Cstar Cext Cocc
     (fun δ σ T pad Cdata cdata hδ hδ' => ScoreSplit.rescaled_score_exists δ σ T pad Cdata cdata hδ hδ')
     hδ hδ' hσ hσ' hCs hext hocc
 
