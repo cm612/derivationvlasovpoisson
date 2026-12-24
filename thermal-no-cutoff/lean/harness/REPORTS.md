@@ -648,3 +648,17 @@ proved. No extra hypothesis added to frozen force_mean_lower.
 
 ### W1 — 2026-12-24 12:02 UTC — finite likelihood bounds (compiled before workspace reset)
 - `Chaos/Entropy/Bounded.lean`: all declarations compiled in pinned Lean, recovered unchanged from the post-compile checkpoint. Covers bounded centered kernel pair sums for any bounded kernel, fixed-N boundedness of D via radial capping, survival/strict non-stopping before the common horizon, and nonnegative measurable bounded J on the separation event. No sorries/statement changes. As with A12a, the cloud reset erased the axiom-audit output before I could collect it. Please audit the six declarations on integration; I am rebuilding the pinned environment for independent audits.
+### P — ALL PART E ASSIGNED PROOFS COMPLETE
+`Paths/Sharp/{ConeGeometry,ConeMeasure,ConeAssembly}.lean` and frozen
+`Paths/Sharp.lean` build 7486 jobs. All 18 new declarations and
+actual `ThermalChaos.force_mean_lower` standard axioms. The geometric
+construction uses a fixed center ball inside the torus cell (or trap)
+and two balls of radius θℓ about opposite ℓ-displacements. θ fixed
+small makes union μ-mass ≤q/2; exact ball volume and Gibbs lower
+bound produce ≥p q each. The Coulomb gradient coordinate signs,
+bounded smooth periodic correction and q=ℓ³ give separation ℓ/16.
+`force_mean_lower_of_cones` now instantiated with the fully checked
+`sharp_cone_data`; no open obligation in the mean lower theorem.
+All Sharp roots closed; paths_sharp transitive sorryAx remains solely
+from the other-team transfer_estimate via velocity_integration.
+Empirical roots likewise await headline paths. Moving to Part F P1.
