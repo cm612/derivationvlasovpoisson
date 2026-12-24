@@ -195,6 +195,7 @@
 | BLOCKS RG5, `regular_block_geometry` | `regular_block_geometry` | `Blocks/Regular/Assembly.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; `Blocks/Selection.lean` has no open statement left. 33 open statements in Part D |
 | BLOCKS RC1 | `regular_groups_fast` | `Blocks/Regular/Fast.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC2 | `projection_dwell_integral` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC3 | `crossing_partner_count` | `Blocks/Partner.lean` | PROVED (haikuC37), standard axioms |
 | BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
