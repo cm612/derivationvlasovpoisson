@@ -479,3 +479,9 @@ Three new proof-only modules:
 Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
 
 Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
+
+### P — S7.cur_projection helpers checked (2026-12-24)
+
+`Section7/Proofs/CurProjectionKernel.lean`: `cur_forceMean_shifted`, `cur_forceMean_bound`. Shift the convolution onto the spatial density (the Part D checked shift argument with only its Identity dependencies), subtract the constant density using oddness, and integrate the Coulomb first moment exactly: `2π B Lip(ρ) R²`. No cutoff-scale blowup in this estimate.
+`Section7/Proofs/CurProjectionSum.lean`: `cur_projection_integral` (exact finite triangular-pair summation under time integration, uniform bound `q N² A H`), `cur_rho_small` (`N*rho² ≤ 1`).
+Pinned Lean direct ordinary module checks with autoImplicit and relaxedAutoImplicit false passed; all four declarations audited standard axioms only. Tube counts accepted on main in 653de0e7. Final concrete projection assembly is being checked separately; its ordinary Pred/Restart imports traverse a much larger dependency graph.
