@@ -1591,3 +1591,255 @@ theorem lw_assembly (δ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (Cs Cfar Csm
 end RepulsiveChaos.BlockTestSplit
 
 ```
+
+## 2026-12-24, W1: LW2 final assembly draft (uncompiled, per 08:56 order)
+
+Ready for warm checker: extract the Lean code below as `Blocks/Comparison/Assembly.lean`. It uses direct main theorems LW2-4,11,15,16 and the exact plan statements of still-open LW2-3,6,7,8,10,14 as explicit proof inputs. The additional helper `LWIntegrableInput` is a proof obligation for the seven slice integrands (not a change to the frozen theorem); I will attempt its closure separately. No claim of a successful compile: local dependencies are still building.
+
+```lean
+module
+public import RepulsiveChaos.Blocks.Comparison.Defs
+public import RepulsiveChaos.Blocks.Comparison.Steps
+public import RepulsiveChaos.Blocks.Comparison.Arithmetic
+public import RepulsiveChaos.Blocks.Comparison.Consumers
+public import RepulsiveChaos.Blocks.Comparison.Cross
+public import RepulsiveChaos.Blocks.Comparison.Chain
+public import RepulsiveChaos.Blocks.Exterior
+
+@[expose] public section
+namespace RepulsiveChaos.BlockTestSplit
+open MeasureTheory Set Filter Classical
+open scoped ENNReal
+variable {N : ℕ}
+
+def LWFormInput (χ : ℝ → ℝ) (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar : ℝ) (m₀ : ℕ) (tuning : StepTuning) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase)
+    (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)) (h : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es) (hσ : 0 < σ) (hσ' : σ < 1) : Prop :=
+  (β.map (fun ab => largeStepWork χ (⟨δ,σ,tuning,f,φ,b.initial,ab.1,ab.2⟩ : PhysicalStep N))).sum =
+        (β.map (fun ab => ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), largeSlice χ b ab (b.t₀+u))).sum ∧
+      blockSigned b es b.len (fun u => score f (b.t₀+u)) =
+        (β.map (fun ab => ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), signedSlice b es u)).sum
+
+def LWSliceInput (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cdata cdata : ℝ) (tuning : StepTuning) (ht : tuning.Valid) : Prop :=
+  ∃ Cs : ℝ, 0 < Cs ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (b : PhysicalBlock N) (es : List (GroupEntry N)), b.tuning = tuning → RepulsiveData T pad Cdata cdata b.f →
+      stepSide b.tuning N ≤ radiusR b.δ N → 0 < b.σ → b.σ < 1 → b.initial ∈ goodInitial b.δ b.σ → ∀ ab : ℝ × ℝ, ∀ u ∈ Icc (ab.1 - b.t₀) (ab.2 - b.t₀), b.t₀ + u ∈ paddedWindow T pad → ab.1 ≤ ab.2 →
+        |largeSlice χ b ab (b.t₀+u) - signedSlice b es u| ≤
+          2 * farSlice b es ab u + Cs * mixedSlice b es u + smallSlice b es ab u + crossSlice b es ab u + groupSlice b es ab u
+
+def LWFarInput (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar : ℝ) (m₀ : ℕ) (tuning : StepTuning) (ht : tuning.Valid) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
+    (hsize : 0 < Csize) (hCs : 0 < Cstar) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (f : ℝ → Phase → ℝ) (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)),
+      LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es → ∀ ab ∈ β,
+        ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), farSlice b es ab u ≤ C*(blockBudget b:ℝ)^2*spacingD N*(ab.2-ab.1)
+
+def LWMixedInput (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar : ℝ) (m₀ : ℕ) (tuning : StepTuning) (f : ℝ → Phase → ℝ)
+    (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)) (h : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es) (hσ : 0 < σ) (hσ' : σ < 1) : Prop :=
+  (β.map (fun ab => ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), mixedSlice b es u)).sum ≤ mixedImpulse b es b.len
+
+def LWSmallInput (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow : ℝ) (m₀ : ℕ) (tuning : StepTuning) (ht : tuning.Valid) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (f : ℝ → Phase → ℝ) (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)),
+      LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es →
+      (∀ u ∈ Icc 0 b.len, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide tuning N ≤ pairDist (blockPath b u) i j),
+        physicalPairForce δ σ (blockPath b u) i j ≤ Cfarrow) →
+      ∀ ab ∈ β, ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), smallSlice b es ab u ≤
+        C*(logScale N)^3*(blockBudget b:ℝ)*((scatterS δ N)^2+scatterS δ N*spacingD N)
+
+def LWGroupInput (δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow Cimp : ℝ) (K : ℕ) (m₀ : ℕ) (tuning : StepTuning) (ht : tuning.Valid) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) : Prop :=
+  ∃ Cg : ℝ, 0 < Cg ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ (f : ℝ → Phase → ℝ) (β : List (ℝ × ℝ)) (b : PhysicalBlock N) (es : List (GroupEntry N)),
+      LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es →
+      (∀ u ∈ Icc 0 b.len, ∀ i, ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ stepSide tuning N ≤ pairDist (blockPath b u) i j),
+        physicalPairForce δ σ (blockPath b u) i j ≤ Cfarrow) →
+      (∀ a v, a ∈ Icc 0 b.len → v ∈ Icc a b.len → ∀ i,
+        regularCrossImpulse b es a v i ≤ Cimp*logScale N^K*(scatterS δ N)^2*((bumpW δ N)⁻¹+(v-a)/groupRadius N)) →
+      ∀ ab ∈ β, ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), groupSlice b es ab u ≤
+        Cg*logScale N^(K+3)*(Csize*likelihoodScale δ N)*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N) +
+        Cg*∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀), mixedSlice b es u
+
+/-- The seven slice integrands are integrable on a step. This routine analytic
+input is separated from the discrete assembly (measurable active sets and
+continuous force/score on the compact block). -/
+def LWIntegrableInput (χ : ℝ → ℝ) (T pad Cdata cdata : ℝ) : Prop :=
+  RadialCutoff χ →
+  ∀ {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (ab : ℝ × ℝ),
+    1 ≤ N → RepulsiveData T pad Cdata cdata b.f → 0 < b.σ → b.σ < 1 →
+    b.initial ∈ goodInitial b.δ b.σ → b.t₀ ∈ Icc 0 T → b.t₀+b.len ≤ T →
+    Icc (ab.1-b.t₀) (ab.2-b.t₀) ⊆ Icc 0 b.len →
+      let I := Icc (ab.1-b.t₀) (ab.2-b.t₀)
+      IntegrableOn (fun u => largeSlice χ b ab (b.t₀+u)) I ∧
+      IntegrableOn (signedSlice b es) I ∧ IntegrableOn (farSlice b es ab) I ∧
+      IntegrableOn (mixedSlice b es) I ∧ IntegrableOn (smallSlice b es ab) I ∧
+      IntegrableOn (crossSlice b es ab) I ∧ IntegrableOn (groupSlice b es ab) I
+
+/-- List triangle inequality, with uniform scalar multiplication of the mixed term. -/
+theorem lw_list_discrepancy {α : Type*} (β : List α) (F G A Y : α → ℝ) (M : ℝ)
+    (h : ∀ ab ∈ β, |F ab-G ab| ≤ A ab+M*Y ab) :
+    |(β.map F).sum-(β.map G).sum| ≤ (β.map A).sum+M*(β.map Y).sum := by
+  induction β with
+  | nil => simp
+  | cons x xs ih =>
+    have hh := h x (by simp)
+    have hi := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+    simp only [List.map_cons,List.sum_cons]
+    rw [show F x+(xs.map F).sum-(G x+(xs.map G).sum) =
+      (F x-G x)+((xs.map F).sum-(xs.map G).sum) by ring]
+    exact (abs_add_le _ _).trans (by linarith)
+
+theorem lw_step_integral (χ : ℝ → ℝ) (b : PhysicalBlock N) (es : List (GroupEntry N))
+    (ab : ℝ × ℝ) (Cs : ℝ)
+    (h : ∀ u ∈ Icc (ab.1-b.t₀) (ab.2-b.t₀),
+      |largeSlice χ b ab (b.t₀+u)-signedSlice b es u| ≤
+        2*farSlice b es ab u+Cs*mixedSlice b es u+smallSlice b es ab u+crossSlice b es ab u+groupSlice b es ab u)
+    (h1 : IntegrableOn (fun u => largeSlice χ b ab (b.t₀+u)) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h2 : IntegrableOn (signedSlice b es) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h3 : IntegrableOn (farSlice b es ab) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h4 : IntegrableOn (mixedSlice b es) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h5 : IntegrableOn (smallSlice b es ab) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h6 : IntegrableOn (crossSlice b es ab) (Icc (ab.1-b.t₀) (ab.2-b.t₀)))
+    (h7 : IntegrableOn (groupSlice b es ab) (Icc (ab.1-b.t₀) (ab.2-b.t₀))) :
+    |(∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),largeSlice χ b ab (b.t₀+u)) -
+      (∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),signedSlice b es u)| ≤
+      2*(∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),farSlice b es ab u) +
+      Cs*(∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),mixedSlice b es u) +
+      (∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),smallSlice b es ab u) +
+      (∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),crossSlice b es ab u) +
+      (∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),groupSlice b es ab u) := by
+  let I := Icc (ab.1-b.t₀) (ab.2-b.t₀)
+  rw [← integral_sub h1 h2]
+  have hi := ((((h3.const_mul 2).add (h4.const_mul Cs)).add h5).add h6).add h7
+  calc
+    _ ≤ ∫ u in I, |largeSlice χ b ab (b.t₀+u)-signedSlice b es u| := by
+      simpa only [Real.norm_eq_abs] using (norm_integral_le_integral_norm
+        (μ := volume.restrict I) (fun u => largeSlice χ b ab (b.t₀+u)-signedSlice b es u))
+    _ ≤ ∫ u in I, 2*farSlice b es ab u+Cs*mixedSlice b es u+smallSlice b es ab u+
+        crossSlice b es ab u+groupSlice b es ab u := by
+      exact setIntegral_mono_on (by simpa only [Real.norm_eq_abs] using (h1.sub h2).norm) hi measurableSet_Icc h
+    _ = _ := by
+      rw [integral_add ((((h3.const_mul 2).add (h4.const_mul Cs)).add h5).add h6) h7,
+        integral_add (((h3.const_mul 2).add (h4.const_mul Cs)).add h5) h6,
+        integral_add ((h3.const_mul 2).add (h4.const_mul Cs)) h5,
+        integral_add (h3.const_mul 2) (h4.const_mul Cs),integral_const_mul,integral_const_mul]
+
+/-- Pure assembly of the corrected comparison from the exact planned proof
+inputs. Once the remaining input theorems are supplied, the frozen theorem
+is recovered without any new hypothesis on the physical system. -/
+theorem block_work_comparison_of (δ σ T pad Cdata cdata B Csize : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) (hsize : 0 < Csize)
+    (m₀ : ℕ) (hm₀ : 1 ≤ m₀) (C₀ Cstar : ℝ) (hC₀ : 0 < C₀) (hCs : 0 < Cstar) (Cfar : ℝ) (hCfar : 0 < Cfar)
+    (form : ∀ {n : ℕ} f φ β (b : PhysicalBlock n) es (h : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es) (hs : 0 < σ) (hs' : σ < 1),
+      LWFormInput χ δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f φ β b es h hs hs')
+    (slice : LWSliceInput χ hχ T pad Cdata cdata tuning ht)
+    (far : LWFarInput δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning ht hδ hδ' hσ hσ' hsize hCs)
+    (mix : ∀ {n : ℕ} f β (b : PhysicalBlock n) es (h : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es) (hs : 0 < σ) (hs' : σ < 1),
+      LWMixedInput δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es h hs hs')
+    (small : ∀ Cfarrow, LWSmallInput δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow m₀ tuning ht hδ hδ' hσ hσ')
+    (group : ∀ Cfarrow Cimp K, LWGroupInput δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Cfarrow Cimp K m₀ tuning ht hδ hδ' hσ hσ')
+    (hint : LWIntegrableInput χ T pad Cdata cdata) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f →
+      ∀ φ : ℝ → ℝ → Phase → Phase, TransportsReference T pad f φ →
+      ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Z : Config N, Z ∈ goodInitial δ σ →
+      ∀ (β : List (ℝ × ℝ)) (t₀ len : ℝ), β ≠ [] → β.IsChain (fun p q => p.2 = q.1) →
+      (β.head?.getD (0,0)).1 = t₀ → (β.getLast?.getD (0,0)).2 = t₀+len →
+      t₀ ∈ Icc 0 T → t₀+len ≤ T → 0 ≤ len → len ≤ blockH N → (∀ ab ∈ β, ab ∈ shortIntervals tuning N (t₀+len)) →
+      ∀ omitted : Finset (Fin N), ∀ es : List (GroupEntry N),
+        let b : PhysicalBlock N := ⟨δ,σ,f,Z,t₀,len,tuning,C₀,Cstar,m₀,omitted⟩
+        (∀ i ∉ initialBlockSet b, (launchGroup δ (blockInitial b) i).card ≤ m₀) →
+        (∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ omitted ∧
+          ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3) →
+        EntryTraceValid b es → (∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b) →
+        (∀ ab ∈ β, ((largeLabels tuning (fun u => particleFlow δ σ u Z) ab.1 ab.2).card:ℝ) ≤ Csize*likelihoodScale δ N) →
+        |(β.map (fun ab => largeStepWork χ (⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩ : PhysicalStep N))).sum -
+            blockSigned b es len (fun u => score f (t₀+u))| ≤
+          C*(logScale N)^K*(mixedImpulse b es len+(blockBudget b:ℝ)^2*spacingD N*blockH N+
+            (blockH N/spacingD N)*(blockBudget b:ℝ)*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N)) := by
+  have hσ1 : σ < 1 := by linarith
+  obtain ⟨Cfr,Ccr,Cimp,K,Ngeo,hCfr,hCcr,hCimp,hgeo⟩ :=
+    lw_consumers δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning ht hδ hδ' hσ hσ' hCfar hC₀ hCs
+  obtain ⟨Csl,hCsl,Nsl,hsl⟩ := slice
+  obtain ⟨Cf,hCf,Nf,hf⟩ := far
+  obtain ⟨Csm,hCsm,Nsm,hsm⟩ := small Cfr
+  obtain ⟨Cg,hCg,Ng,hg⟩ := group Cfr Cimp K
+  obtain ⟨C,hC,harith⟩ := lw_assembly δ hδ hδ' Csl Cf Csm Ccr Cg Csize Cstar tuning.c₀ tuning.c₁ K
+    ⟨hCsl,hCf,hCsm,hCcr,hCg,hsize,hCs,ht.1,ht.2.1,ht.2.2.1,ht.2.2.2.1⟩
+  refine ⟨C,hC,K+3,max Ngeo (max Nsl (max Nf (max Nsm Ng))),?_⟩
+  intro f hdata φ hφ N hN hN2 Z hgood β t₀ len hne hch hhead hlast ht0 ht1 hl0 hlH hmem omitted es
+  dsimp only
+  intro hgroups hballs htrace hcap hsize'
+  let b : PhysicalBlock N := ⟨δ,σ,f,Z,t₀,len,tuning,C₀,Cstar,m₀,omitted⟩
+  have hctx : LWCtx δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es :=
+    ⟨hN2,hdata,⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩,hgood,⟨ht0,ht1,hl0,hlH⟩,
+      ⟨hne,hch,hhead,hlast,hmem⟩,htrace,hcap,hsize',hgroups,hballs⟩
+  have hg0 : Ngeo ≤ N := by omega
+  have hs0 : Nsl ≤ N := by omega
+  have hf0 : Nf ≤ N := by omega
+  have hsm0 : Nsm ≤ N := by omega
+  have hgg0 : Ng ≤ N := by omega
+  obtain ⟨hfarrow,hcross⟩ := hgeo N hg0 hN2 f β b es hctx
+  obtain ⟨hhstep,hlenEq,hcount⟩ := steps_facts δ σ T pad Cdata cdata Csize Cfar C₀ Cstar m₀ tuning f β b es hctx
+  obtain ⟨hform1,hform2⟩ := form f φ β b es hctx hσ hσ1
+  have hnR : (1:ℝ) ≤ N := by exact_mod_cast (by omega : 1≤N)
+  have hdR : stepSide b.tuning N ≤ radiusR b.δ N := by
+    change tuning.c₀*spacingD N ≤ radiusR δ N
+    calc
+      _ ≤ spacingD N := mul_le_of_le_one_left (by unfold spacingD; positivity) ht.2.1
+      _ ≤ _ := by
+        unfold spacingD radiusR
+        exact Real.rpow_le_rpow_of_exponent_le hnR (by linarith)
+  have hwindow (u : ℝ) (hu : u ∈ Icc 0 b.len) : b.t₀+u ∈ paddedWindow T pad := by
+    change t₀+u ∈ Ioo (-pad) (T+pad)
+    exact ⟨by linarith [ht0.1,hu.1,hdata.pad_pos],by linarith [ht1,hu.2,hdata.pad_pos]⟩
+  let k : ℝ := blockBudget b
+  let Y := mixedImpulse b es b.len
+  let Ystep (ab : ℝ × ℝ) := ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),mixedSlice b es u
+  let YA := (β.map Ystep).sum
+  let F (ab : ℝ × ℝ) := ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),largeSlice χ b ab (b.t₀+u)
+  let G (ab : ℝ × ℝ) := ∫ u in Icc (ab.1-b.t₀) (ab.2-b.t₀),signedSlice b es u
+  let A (l : ℝ) := 2*(Cf*k^2*spacingD N*l) +
+    Csm*(logScale N)^3*k*((scatterS δ N)^2+scatterS δ N*spacingD N) +
+    Csize*likelihoodScale δ N*(Ccr*logScale N^K*(scatterS δ N)^2*(1+l/groupRadius N)) +
+    Cg*logScale N^(K+3)*(Csize*likelihoodScale δ N)*((scatterS δ N)^2+scatterS δ N*spacingD N+(scatterS δ N)^3/bumpW δ N)
+  have hY0 : ∀ ab, 0 ≤ Ystep ab := fun ab => integral_nonneg (fun u =>
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => physicalPairForce_nonneg _ _ _ _ _)
+  have hYA : 0 ≤ YA := by
+    unfold YA
+    apply List.sum_nonneg
+    intro x hx
+    obtain ⟨ab,_,rfl⟩ := List.mem_map.mp hx
+    exact hY0 ab
+  have hYm : YA ≤ Y := mix f β b es hctx hσ hσ1
+  have hk : Cstar*likelihoodScale δ N ≤ k := Nat.le_ceil _
+  have hpoint (ab : ℝ × ℝ) (hab : ab ∈ β) : |F ab-G ab| ≤ A (ab.2-ab.1)+(Csl+Cg)*Ystep ab := by
+    obtain ⟨ho,hd,hl,hr⟩ := hhstep ab hab
+    have hsub : Icc (ab.1-b.t₀) (ab.2-b.t₀) ⊆ Icc 0 b.len := Icc_subset_Icc hl hr
+    obtain ⟨I1,I2,I3,I4,I5,I6,I7⟩ := hint hχ b es ab (by omega) hdata hσ hσ1 hgood ht0 ht1 hsub
+    have hpt := lw_step_integral χ b es ab Csl (fun u hu => hsl N hs0 b es rfl hdata hdR hσ hσ1 hgood ab u hu (hwindow u (hsub hu)) ho) I1 I2 I3 I4 I5 I6 I7
+    have hF := hf N hf0 f β b es hctx ab hab
+    have hS := hsm N hsm0 f β b es hctx hfarrow ab hab
+    have hG := hg N hgg0 f β b es hctx hfarrow (fun a v ha hv i => (hcross a v ha hv i).1) ab hab
+    have hC := cross_bound δ σ T pad Cdata cdata Csize Cfar C₀ Cstar Ccr K m₀ tuning f β b es hctx hσ hσ1
+      (fun a v ha hv i => (hcross a v ha hv i).2) ab hab
+    change |F ab-G ab| ≤ _
+    refine hpt.trans ?_
+    dsimp [A,Ystep,k]
+    have hF' := mul_le_mul_of_nonneg_left hF (by norm_num : 0 ≤ (2:ℝ))
+    linarith
+  have hsum := lw_list_discrepancy β F G (fun ab => A (ab.2-ab.1)) Ystep (Csl+Cg) hpoint
+  let ls := β.map (fun ab => ab.2-ab.1)
+  have hls (x : ℝ) (hx : x ∈ ls) : 0 ≤ x ∧ x ≤ tuning.c₁*tuning.c₀*spacingD N := by
+    obtain ⟨ab,hab,rfl⟩ := List.mem_map.mp hx
+    have hh := hhstep ab hab
+    refine ⟨by linarith [hh.1],?_⟩
+    simpa [stepLength,stepSide,mul_assoc] using hh.2.1
+  have hlsSum : ls.sum ≤ blockH N := hlenEq.le.trans hlH
+  have hlsCount : (ls.length:ℝ) ≤ ls.sum/(tuning.c₁*tuning.c₀*spacingD N)+1 := by
+    dsimp [ls]
+    rw [List.length_map,hlenEq]
+    simpa [stepLength,stepSide,mul_assoc] using hcount
+  have harr := harith N hN2 k Y YA ls hk hYA hYm hls hlsSum hlsCount
+  change |(β.map (fun ab => largeStepWork χ (⟨δ,σ,tuning,f,φ,Z,ab.1,ab.2⟩ : PhysicalStep N))).sum -
+     blockSigned b es len (fun u => score f (t₀+u))| ≤ _
+  rw [hform1,hform2]
+  change |(β.map F).sum-(β.map G).sum| ≤ _
+  refine hsum.trans ?_
+  simpa only [ls,List.map_map,Function.comp_def,A,YA,Y,k] using harr
+
+end RepulsiveChaos.BlockTestSplit
+```
