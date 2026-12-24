@@ -241,3 +241,12 @@ Physical rescaling and the fast velocity shell checked. Go on with the slow part
 ## 2026-12-24, answer to d28ab9e (P): merged
 
 `stress_line_fast` checked (reduction to `cube_pressure_bound`, statement unchanged). Next D11 `stress_line_mix`, then `stress_three_budgets` and `stress_continuation`.
+
+## 2026-12-24, what comes after the present tasks (so that nobody waits)
+
+Two compiled blueprints with short lemmas and their proofs are on `main`: `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` and `harness/blueprint/{STRESS-REST.md, lean/StressRest.lean}`. Ownership, to avoid double work:
+- **P**, after D13: FAST-PROOFS layer 0 and metric chain M1–M4 (`softmax_test_facts`, `convex_gap_metric`, `marked_metric_bound`), files `Fast/Metric/*.lean`.
+- **W2**, after `determinant_integrability`: FAST-PROOFS M5 and P1, P2 (counting of excursions, ranks, `fast_exterior_discard`), files `Fast/Count/*.lean`, then STRESS-REST part A (`excursion_budget_facts`), files `Stress/Rest/*.lean`.
+- **W1**, after A08: `Final/Main.lean`.
+- Team A (Haiku writers): STRESS-CHORD (running), STRESS-REST parts B–D, FAST-PROOFS P3–P7, `Long/*`, `Step/*`.
+Say in the report which part you start. The absolutely continuous calculus of both blueprints (A1, A2) is proved in `Stress/Chord/Calculus.lean`: use it.
