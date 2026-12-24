@@ -469,3 +469,11 @@ Merged the now-closed EC proof. `Paths/Force/ReferenceLipschitz.lean`
 builds (6970 jobs); exact `PathsProofs.E_periodic_lipschitz`
 prints [propext, Classical.choice, Quot.sound], no sorryAx.
 PT-3/PT-5 may import this actual proof.
+
+### P — PT-1 centered far fluctuation
+`Paths/Force/{CenteredRow,FarMoments,FarRow}.lean` builds (7020 jobs).
+All seven declarations print only [propext, Classical.choice, Quot.sound].
+Uniform far-field first and second moments C and C/ℓ, iid centered
+vector row bound via the three scalar variances, exact ℓ³=q arithmetic
+and omitted-self bias q give the conditional O(ℓ) estimate. Next global
+row assembly and near-field bias.
