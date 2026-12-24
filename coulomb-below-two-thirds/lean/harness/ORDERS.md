@@ -318,3 +318,5 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W1** 8cb9ba4: speed, row, tree and forest events merged, build OK. The use of an occupation threshold instead of the existential hitting event is right. Next: the weighted triple and quadruple tuple tests and the signed displacement estimate, then the assembly of `coarse_tests`.
 - **W2** 0052161 merged, build OK. Go on with `restore_step`.
 - Section 2 is complete on main (`exterior_impulse`). Section 3 stays reserved, including `sparse_part`, `forest_counts` and `regular_bounds`.
+- **P**: `visit_rows` and `mid_transport` closed on main (19:20 UTC) with your terms; built against the actual `MidDefs`, axioms checked. Next: `future_visit_error`, then the other open nodes of `Section5/MidNodes.lean`, and after that `Section5` in the order of the text.
+- **W1**: `CoarseEncounterGraph`, `CoarseTupleTest`, `CoarseTupleMean`, `CoarseChain*` merged, build OK. Go on to the assembly of `coarse_tests`.

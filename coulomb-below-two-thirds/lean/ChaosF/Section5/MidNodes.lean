@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section5.Proofs.MidTransport
+public import ChaosF.Section5.Proofs.VisitRows
 public import ChaosF.Section5.Proofs.CanonLists
 public import ChaosF.Section5.Proofs.CanonRows
 public import ChaosF.Section5.Proofs.AvgSums
@@ -176,8 +178,8 @@ theorem mid_transport (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
       ∀ (Z : ℝ → Config N) (S : Finset (Fin N)),
         I.work E (midK χ Kt N) S (I.ref E Z false) = pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.a) (Z I.a) -
           pairSum S (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false) +
-          ∫ u in I.a..I.b, pairSum S (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) := by
-  sorry
+          ∫ u in I.a..I.b, pairSum S (primitiveB E.f E.φ (midK χ Kt N) N (scTau N) u) (I.ref E Z false u) :=
+  mid_transport_proof χ hχ Bs T pad Cf cf
 
 /-! ## The step error on pairs with a future visit -/
 
@@ -187,8 +189,8 @@ theorem visit_rows (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA :
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f t N) G ∧ ∀ w ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         (∀ i, ∑ j ∈ Dᶜ.erase i, Q.I E N A t (w i) (w j) ≤ C * logScale N ^ m * (1 + Q.m N)) ∧
         (∀ i ∈ Dᶜ, ∑ j ∈ Dᶜ, N * ∫ z, ‖Q.G E N t (w i) z‖ * ‖Q.G E N t (w j) z‖ ∂(markLaw E.f t) ≤ C * logScale N ^ m * (charge N / scRho N ^ 2 * scTau N ^ 3 + scTau N ^ 4)) ∧
-        ∀ i ∈ Dᶜ, ∑ j ∈ Dᶜ, N * ∫ z, Q.I E N A t (w i) z * Q.I E N A t (w j) z ∂(markLaw E.f t) ≤ C * logScale N ^ m * (Q.m N + Q.m N ^ 2) := by
-  sorry
+        ∀ i ∈ Dᶜ, ∑ j ∈ Dᶜ, N * ∫ z, Q.I E N A t (w i) z * Q.I E N A t (w j) z ∂(markLaw E.f t) ≤ C * logScale N ^ m * (Q.m N + Q.m N ^ 2) :=
+  visit_rows_proof Bs T pad Cf cf a A ha hA
 
 /-- `B_* = q/d³`, `a₁ = h + a₀ + h B_*(h + d_s)`, `A_* = 1 + N h² a₁` on inner steps. -/
 noncomputable def bStar (N : ℕ) : ℝ := charge N / scd N ^ 3
