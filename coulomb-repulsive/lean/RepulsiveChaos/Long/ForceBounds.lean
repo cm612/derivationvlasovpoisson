@@ -8,6 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Algebra.Monoid
+public import RepulsiveChaos.Long.TentBounds
 
 @[expose] public section
 namespace RepulsiveChaos

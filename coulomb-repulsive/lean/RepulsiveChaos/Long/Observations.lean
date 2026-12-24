@@ -58,6 +58,80 @@ def negativeTentBudget {n : ℕ} (p : StressParams) (a : StressPaths n)
       ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixFullM p a full H s u i) ≤
         negativeLimit p
 
+theorem scaledR_nonneg {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) :
+    0 ≤ scaledR a H τ i j := by
+  unfold scaledR relR
+  exact norm_nonneg _
+
+theorem scaledR_continuousOn {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i j : Fin n) :
+    ContinuousOn (fun u => scaledR a H u i j) (Icc 0 (H*s)) := by
+  have hmaps : MapsTo (fun u : ℝ => u / H) (Icc 0 (H*s)) (Icc 0 p.T) := by
+    intro u hu
+    refine ⟨div_nonneg hu.1 hH.le, ?_⟩
+    have h1 : u / H ≤ s := by
+      rw [div_le_iff₀ hH]
+      linarith [hu.2, mul_comm H s]
+    exact h1.trans hs.2
+  have hx : ContinuousOn (fun u : ℝ => a.x (u/H) i) (Icc 0 (H*s)) :=
+    (ha.continuous_x i).comp (continuous_id.div_const H).continuousOn hmaps
+  have hy : ContinuousOn (fun u : ℝ => a.x (u/H) j) (Icc 0 (H*s)) :=
+    (ha.continuous_x j).comp (continuous_id.div_const H).continuousOn hmaps
+  unfold scaledR relR relX
+  exact (hx.sub hy).norm
+
+theorem localCountM_continuousOn {n : ℕ} (p : StressParams) (a : StressPaths n)
+    (ha : StressData p a) (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    ContinuousOn (fun u => localCountM a H u i) (Icc 0 (H*s)) := by
+  unfold localCountM
+  refine contOn_finset_sum_gen _ (fun j u => (1 + scaledR a H u i j) ^ (-3:ℝ)) _ ?_
+  intro j
+  have hc : ContinuousOn (fun u => 1 + scaledR a H u i j) (Icc 0 (H*s)) :=
+    continuousOn_const.add (scaledR_continuousOn p a ha H s hH hs i j)
+  exact hc.rpow_const (fun u _ => Or.inl (by linarith [scaledR_nonneg a H u i j]))
+
+theorem localCountM_bounds {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i : Fin n) :
+    0 ≤ localCountM a H τ i ∧ localCountM a H τ i ≤ n := by
+  unfold localCountM
+  constructor
+  · apply Finset.sum_nonneg
+    intro j _
+    exact Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i j]) _
+  · calc ∑ j ∈ Finset.univ.filter (fun j => i ≠ j), (1 + scaledR a H τ i j) ^ (-3:ℝ)
+        ≤ ∑ j ∈ Finset.univ.filter (fun j => i ≠ j), (1:ℝ) :=
+          Finset.sum_le_sum fun j _ => Real.rpow_le_one_of_one_le_of_nonpos
+            (by linarith [scaledR_nonneg a H τ i j]) (by norm_num)
+      _ = ((Finset.univ.filter (fun j => i ≠ j)).card : ℝ) := by simp
+      _ ≤ n := by exact_mod_cast (Finset.card_filter_le _ _).trans (by simp)
+
+theorem prefixLocalM_eq_indicator {n : ℕ} (a : StressPaths n) (H s : ℝ) (i : Fin n) :
+    (fun u => prefixLocalM a H s u i) = (Icc 0 (H*s)).indicator (fun u => localCountM a H u i) := by
+  funext u
+  by_cases hu : u ∈ Icc 0 (H*s)
+  · simp [prefixLocalM, indicator_of_mem hu, hu]
+  · simp [prefixLocalM, indicator_of_notMem hu, hu]
+
+theorem prefixLocalM_aesm {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
+    (H s : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i : Fin n) :
+    AEStronglyMeasurable (fun u => prefixLocalM a H s u i) volume := by
+  rw [prefixLocalM_eq_indicator]
+  exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).2
+    ((localCountM_continuousOn p a ha H s hH hs i).aestronglyMeasurable measurableSet_Icc)
+
+theorem prefixLocalM_nonneg {n : ℕ} (a : StressPaths n) (H s u : ℝ) (i : Fin n) :
+    0 ≤ prefixLocalM a H s u i := by
+  unfold prefixLocalM
+  split_ifs
+  · exact (localCountM_bounds a H u i).1
+  · exact le_rfl
+
+theorem prefixLocalM_le {n : ℕ} (a : StressPaths n) (H s u : ℝ) (i : Fin n) :
+    prefixLocalM a H s u i ≤ n := by
+  unfold prefixLocalM
+  split_ifs
+  · exact (localCountM_bounds a H u i).2
+  · exact Nat.cast_nonneg _
+
 /-- G1: maximum exists, is 1-Lipschitz, and either a fast or a long excursion.
 H is a finite dyadic speed scale, and all budgets use the same prefix. -/
 theorem tent_height_facts {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
@@ -68,7 +142,43 @@ theorem tent_height_facts {n : ℕ} (p : StressParams) (a : StressPaths n) (ha :
       ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixLocalM a H s u i) ≤ tentEta p ∧
       (ell p H*(tentHeight p a H s t i)^2=tentEta p ∨
        ell p H*(∫ u, tent t (tentHeight p a H s t i) u*prefixLocalM a H s u i)=tentEta p) := by
-  sorry
+  intro i
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, hk1, -, -, -, -, -, hlam, -⟩ := hv
+  obtain ⟨j, -, hH1, -⟩ := hH
+  have hHpos : 0 < H := by linarith
+  have hN2R : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
+  have hk1R : (1:ℝ) ≤ p.k := by exact_mod_cast hk1
+  have hMK : ((n:ℕ):ℝ) ≤ p.k := by exact_mod_cast ha.count
+  have hL : 0 < ell p H := by
+    unfold ell
+    exact div_pos hlam (pow_pos hHpos 2)
+  have hlog : 0 < logScale p.N := by
+    unfold logScale
+    apply Real.log_pos
+    linarith
+  have hE : 0 < tentEta p := by
+    unfold tentEta
+    exact Real.rpow_pos_of_pos hlog _
+  obtain ⟨hlip, hrest⟩ := tentSup_facts (fun u => prefixLocalM a H s u i) (n:ℝ)
+    (prefixLocalM_aesm p a ha H s hHpos hs i)
+    (fun u => prefixLocalM_nonneg a H s u i)
+    (fun u => by
+      rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+      exact prefixLocalM_le a H s u i)
+    (ell p H) (tentEta p) (p.k:ℝ) hL hE (by linarith) hk1R hMK
+  have hk : ∀ t, tentHeight p a H s t i =
+      sSup (tentSet (fun u => prefixLocalM a H s u i) (ell p H) (tentEta p) t) :=
+    fun t => rfl
+  have hfun : (fun t => tentHeight p a H s t i) =
+      fun t => sSup (tentSet (fun u => prefixLocalM a H s u i) (ell p H) (tentEta p) t) :=
+    funext hk
+  refine ⟨?_, fun t => ?_⟩
+  · rw [hfun]
+    exact LipschitzWith.of_dist_le_mul fun x y => by simpa [Real.dist_eq] using hlip x y
+  · rw [hk t]
+    exact hrest t
 
 /-- G1: long complement obeys the fast duration test for any fixed c>0, eventually. -/
 theorem long_or_fast (c : ℝ) (hc : 0 < c) :

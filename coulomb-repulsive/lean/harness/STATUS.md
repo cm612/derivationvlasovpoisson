@@ -39,3 +39,4 @@
 | C5 (S3–S5) | one-particle moments, grid null set, factorisation for a fixed family of cubes | `Step/Shapes/{Moments,Grid,Factor}.lean` | PROVED (haikuC26), standard axioms |
 | A05 (part) | derivative of the raw and centred middle primitive, rows, finite chain algebra | `Likelihood/Outer/{VisitRows,RawGradient,CentreGradient,RawPrimitive,CentreAverage,RawRows,ChainAlgebra}.lean` | PROVED (dot W1), standard axioms |
 | D9 | `cube_pressure_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{CubeMeasure,CubeBound}.lean` | reduction PROVED (dot P) |
+| G5 | `tent_height_facts` | `Long/{TentBounds,Observations}.lean` | PROVED (haikuC27), standard axioms |

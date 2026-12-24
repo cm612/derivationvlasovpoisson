@@ -19,13 +19,6 @@ open Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem contOn_finset_sum_gen {ι : Type*} (s : Finset ι) (f : ι → ℝ → E) (S : Set ℝ)
-    (h : ∀ j, ContinuousOn (f j) S) : ContinuousOn (fun t => ∑ j ∈ s, f j t) S := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact continuousOn_const
-  | @insert a s ha ih => simp only [Finset.sum_insert ha]; exact (h a).add ih
-
 section Link
 
 variable {n : ℕ}
