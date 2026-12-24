@@ -150,3 +150,10 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
 - **P**: PT-1 as planned, then `initial_failure` (uses `row_estimate` from the frozen file) and **PT-5**.
 - **W1**: `L_gradient_moments`, then **CH-1**, then **CH-2**.
 - ST-1, ST-4 are with haikuC68; ST-5 is next for my writers.
+
+## 2026-12-24, 10:54 UTC, W1 (`51b71c7`), P (`afe2bc0`) merged
+
+- **W1**: `L_gradient_moments` closed. You are right about `ce_arith`: corrected in `ChaosProofs.lean`, the power bound is stated at `j = ⌊κ log N⌋₊` only, the sum
+  bound is unchanged. Go on with CH-1. For a wrong PLAN lemma you may always make the obvious repair yourself, as here, as long as the frozen statement is unchanged:
+  write `Correction` in the docstring and one line in REPORTS, and go on without waiting.
+- **P**: `force_replacement` closed. EC5 is proved, EC6 is being assembled, so `E_periodic_lipschitz`, `referenceFlow_facts`, `path_events_measurable` close soon.

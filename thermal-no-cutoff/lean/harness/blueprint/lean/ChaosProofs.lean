@@ -128,11 +128,11 @@ theorem ce_layer_cake (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a : 
 
 /-- Arithmetic of `A12a` (real analysis only): from `LossEstimate` constants `(c, C)` and `κ ≤ 1/(12 (C+1))`
 with `M_* = ⌊κ log N⌋`: for `N ≥ N₁(κ)`, `1 ≤ M_*`, every `j ≤ M_*`: `C e^{-c j} + C e^{C j}/N ≤ C' N^{-α}`
-(`α = min(cκ, 11/12)/2`), `C' N^{-α} ≤ 1/2`, and `Σ_{j ≤ M_*} (C e^{-cj} + C e^{Cj}/N) ≤ C'`.  60 lines. -/
+(`α = min(cκ, 11/12)/2`), `C' N^{-α} ≤ 1/2`, and `Σ_{j ≤ M_*} (C e^{-cj} + C e^{Cj}/N) ≤ C'`.  60 lines.
+Correction (chief, 2026-12-24, found by dot W1): the power bound holds at `j = M_*` only (at `j = 1` the left side is `≥ C e^{-c}`); the assembly uses it only there, and the sum bound for the mean level. -/
 theorem ce_arith (c C κ : ℝ) (hc : 0 < c) (hC : 0 < C) (hκ : 0 < κ) (hκ' : κ ≤ 1 / (12 * (C + 1))) :
     ∃ C' α : ℝ, 0 < C' ∧ 0 < α ∧ ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N → 1 ≤ ⌊κ * Real.log N⌋₊ ∧
-      (∀ j : ℕ, 1 ≤ j → j ≤ ⌊κ * Real.log N⌋₊ →
-        C * Real.exp (-c * j) + C * Real.exp (C * j) / N ≤ C' * (N:ℝ)^(-α)) ∧
+      (C * Real.exp (-c * ⌊κ * Real.log N⌋₊) + C * Real.exp (C * ⌊κ * Real.log N⌋₊) / N ≤ C' * (N:ℝ)^(-α)) ∧
       C' * (N:ℝ)^(-α) ≤ 1/2 ∧
       ∑ j ∈ Finset.Icc 1 ⌊κ * Real.log N⌋₊, (C * Real.exp (-c * j) + C * Real.exp (C * j) / N) ≤ C' := by
   sorry

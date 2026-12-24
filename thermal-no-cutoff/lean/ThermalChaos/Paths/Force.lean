@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Paths.Force.Replacement
 public import ThermalChaos.Chaos.LongTime
 public import Mathlib.Probability.Moments.Variance
 public import ThermalChaos.Paths.Defs
@@ -29,8 +30,8 @@ theorem force_replacement (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC�
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 2 ≤ N →
       ∀ (X : Fin N → Position g) (i : Fin N) (y : Position g),
         |Yforce g ρ (q N) X - Yforce g ρ (q N) (Function.update X i y)| ≤
-          C * q N * (1 + Aforce g X i + Aforce g (Function.update X i y) i) := by
-  sorry
+          C * q N * (1 + Aforce g X i + Aforce g (Function.update X i y) i) :=
+  PathsProofs.force_replacement_proof g hg Cρ hCρ
 
 /-- T2b (TeX L795-802): `Var_Q Y_q ≤ C/N` (extended variance, so non-integrability would show as `∞`).
 Proof route: `force_replacement`; `E_Q A_i² ≤ C(1 + q ∫_q^1 r^{-2} dr) ≤ C` by conditional independence
