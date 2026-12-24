@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Proofs.CubeQuadratic
 public import RieszChaos.Proofs.GoodPoints
+public import RieszChaos.Proofs.GaussianPrecisionAffinity
 public import RieszChaos.Information.PosteriorDefs
 public import RieszChaos.Setting.Measures
 public import RieszChaos.Setting.ParticleFlow
@@ -78,14 +79,14 @@ namespace RieszChaos
 /-- **OPEN PROOF NODE** (TeX 2560–2567): single-Gaussian affinity estimate. -/
 theorem single_gaussian_affinity_bound :
     ∀ (c C : ℝ), 0 < c → 0 < C →
-      ∃ c' : ℝ, 0 < c' ∧ SingleGaussianAffinityBound c C c' := by
-  sorry
+      ∃ c' : ℝ, 0 < c' ∧ SingleGaussianAffinityBound c C c' :=
+  Proofs.single_gaussian_affinity_bound_proof
 
 /-- **OPEN PROOF NODE** (TeX 2568–2581): translate-mixture affinity estimate. -/
 theorem gaussian_mixture_affinity_bound :
     ∀ (c C : ℝ), 0 < c → 0 < C →
-      ∃ c' : ℝ, 0 < c' ∧ GaussianMixtureAffinityBound c C c' := by
-  sorry
+      ∃ c' : ℝ, 0 < c' ∧ GaussianMixtureAffinityBound c C c' :=
+  Proofs.gaussian_mixture_affinity_bound_proof
 
 /-- (TeX 2588–2595): Hoeffding estimate for the good
 points of `P₀` under its own law `F_t`.  The constants `C_h,c_h > 0` are

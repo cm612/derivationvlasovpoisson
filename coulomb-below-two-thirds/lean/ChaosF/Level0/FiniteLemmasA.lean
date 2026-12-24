@@ -1,9 +1,13 @@
-import ChaosF.Level0.Proofs.InducedMatching
-import ChaosF.Level0.Proofs.Colour
-import ChaosF.Level0.Proofs.RowSum
-import Mathlib
-import RepulsiveChaos.Blocks.Impulse
-import RepulsiveChaos.Infra.Product
+module
+
+public import ChaosF.Level0.Proofs.InducedMatching
+public import ChaosF.Level0.Proofs.Colour
+public import ChaosF.Level0.Proofs.RowSum
+public import Mathlib
+public import RepulsiveChaos.Blocks.Impulse
+public import RepulsiveChaos.Infra.Product
+
+@[expose] public section
 
 /-!
 # Part F, Level0: finite lemmas (row sums, colour decoupling, bisection levels, induced matchings, charges, case inequality)

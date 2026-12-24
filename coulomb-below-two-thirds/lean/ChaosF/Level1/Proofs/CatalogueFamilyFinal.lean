@@ -1,5 +1,9 @@
-import ChaosF.Level0.Proofs.DisjointWitness
-import ChaosF.Level1.Proofs.CatalogueFamily
+module
+
+public import ChaosF.Level0.Proofs.DisjointWitness
+public import ChaosF.Level1.Proofs.CatalogueFamily
+
+@[expose] public section
 
 /-! `catalogue_family_tail`: the disjoint witness estimate and `m^b / b! ≤ e^{-b}` for `e² m ≤ b`. -/
 

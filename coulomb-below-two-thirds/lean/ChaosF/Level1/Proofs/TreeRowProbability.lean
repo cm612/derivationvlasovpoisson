@@ -1,6 +1,10 @@
-import Mathlib
-import ChaosF.Level1.Proofs.TreeMean
-import RepulsiveChaos.Infra.Product
+module
+
+public import Mathlib
+public import ChaosF.Level1.Proofs.TreeMean
+public import RepulsiveChaos.Infra.Product
+
+@[expose] public section
 
 /-! Helpers for `tree_row_probability` (Part F, Level 1, 1.8). Frozen statement: `ChaosF/Level1/Weights.lean`. -/
 

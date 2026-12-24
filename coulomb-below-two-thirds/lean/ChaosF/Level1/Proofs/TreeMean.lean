@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace ChaosF.Proofs
 open MeasureTheory

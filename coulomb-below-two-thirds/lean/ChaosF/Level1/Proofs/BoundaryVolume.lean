@@ -1,5 +1,9 @@
-import ChaosF.Level1.Proofs.BoundaryVolumeHelpers
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+module
+
+public import ChaosF.Level1.Proofs.BoundaryVolumeHelpers
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+
+@[expose] public section
 
 /-! Proof of `boundary_volume_bound` (Part F, Level 1, 1.6c). Frozen statement: `ChaosF/Level1/LocalAction.lean`. -/
 

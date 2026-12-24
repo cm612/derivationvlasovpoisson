@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Integration by parts on `Fin 3 → ℝ` for a function vanishing outside a sup-norm ball, differentiable off `0`. -/
 

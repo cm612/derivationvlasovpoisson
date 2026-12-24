@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Second-order Taylor remainder with constant `K₂ / 2` on the open ball, for a `C²` map `ℝ³ → (ℝ³ →L ℝ³)`. -/
 

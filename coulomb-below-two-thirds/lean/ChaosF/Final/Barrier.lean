@@ -6,6 +6,7 @@ public import ChaosF.Barrier.Flow.Density
 public import ChaosF.Barrier.Flow.Assembly
 public import ChaosF.Barrier.ClosePair
 public import ChaosF.Barrier.ClosePairUncut
+public import ChaosF.Barrier.CloseAtQ
 
 /-! # Part F, Section 13: a limitation on the probability bound (`thm:tailbarrier`, `thm:gaussianbarrier`)
 
@@ -63,8 +64,8 @@ theorem tail_barrier (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ : 0 < 
         (1 + 2 * a < β → LikelihoodTail N (barrierForce σ ζ (coreRadius β N)) f (t N) (A * (N : ℝ) ^ a)
           (c * (N : ℝ)⁻¹ * ((N : ℝ) ^ a) ^ (-6 : ℤ)))) ∧
       ∀ κ : ℝ, 0 < κ → ∃ N₁ : ℕ, ∀ N : ℕ, N₁ ≤ N →
-        LikelihoodTail N (barrierForce σ ζ (coreRadius β N)) f (t N) (A * (N : ℝ) ^ a) (Real.exp (-(κ * (N : ℝ) ^ a))) := by
-  sorry
+        LikelihoodTail N (barrierForce σ ζ (coreRadius β N)) f (t N) (A * (N : ℝ) ^ a) (Real.exp (-(κ * (N : ℝ) ^ a))) :=
+  BarrierProofs.tail_barrier_of ζ hζ σ hσ hσ' a β ha ha' hβ hab T pad C₀ c₀ f hf A hA
 
 /-- The single-pair bound (second case of the theorem, and the remark L13375-13380) for general sequences: `p_N → ∞` and radii `ε_N ≥ 0` with
 `ε_N = o(q/p²)`, zero included (the unregularised repulsive Coulomb equations). -/
@@ -84,8 +85,8 @@ theorem tail_barrier_at_q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ :
     (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (A : ℝ) (hA : 0 < A) :
     ∃ t : ℕ → ℝ, (∀ N, 1 ≤ N → 0 < t N) ∧ Tendsto t atTop (𝓝 0) ∧
       ∀ κ : ℝ, 0 < κ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-        LikelihoodTail N (barrierForce σ ζ (N : ℝ)⁻¹) f (t N) (A * p N) (Real.exp (-(κ * p N))) := by
-  sorry
+        LikelihoodTail N (barrierForce σ ζ (N : ℝ)⁻¹) f (t N) (A * p N) (Real.exp (-(κ * p N))) :=
+  BarrierProofs.tail_barrier_at_q_of ζ hζ σ hσ hσ' p hp hlog hpN T pad C₀ c₀ f hf A hA
 
 /-! ## Maxwellian tails -/
 
@@ -98,8 +99,8 @@ theorem gaussian_barrier (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ : 
         (β ≤ 1 + a → LikelihoodTail N (barrierForce σ ζ (coreRadius β N)) f (t N) (A * (N : ℝ) ^ a)
           (Real.exp (-(C * (N : ℝ) ^ ((a + 1 - β) / 2) * Real.log N)))) ∧
         (1 + a < β → LikelihoodTail N (barrierForce σ ζ (coreRadius β N)) f (t N) (A * (N : ℝ) ^ a)
-          (c * (N : ℝ)⁻¹ * ((N : ℝ) ^ a) ^ (-3 : ℤ))) := by
-  sorry
+          (c * (N : ℝ)⁻¹ * ((N : ℝ) ^ a) ^ (-3 : ℤ))) :=
+  BarrierProofs.gaussian_barrier_of ζ hζ σ hσ hσ' a β ha ha' hβ hab γ hγ T pad C₀ c₀ f hf A hA
 
 /-- The second bound of `thm:gaussianbarrier` without cutoff (`p = N^a`). -/
 theorem gaussian_barrier_uncut (a : ℝ) (ha : 0 < a) (ha' : a < 1) (γ : ℝ) (hγ : 0 < γ) (T pad C₀ c₀ : ℝ)
@@ -116,7 +117,7 @@ theorem gaussian_barrier_at_q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (h
     (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ) (hf : ThermalData γ T pad C₀ c₀ f) (A : ℝ) (hA : 0 < A) :
     ∃ t : ℕ → ℝ, (∀ N, 1 ≤ N → 0 < t N) ∧ Tendsto t atTop (𝓝 0) ∧
       ∀ κ : ℝ, 0 < κ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-        LikelihoodTail N (barrierForce σ ζ (N : ℝ)⁻¹) f (t N) (A * p N) (Real.exp (-(κ * p N))) := by
-  sorry
+        LikelihoodTail N (barrierForce σ ζ (N : ℝ)⁻¹) f (t N) (A * p N) (Real.exp (-(κ * p N))) :=
+  BarrierProofs.gaussian_barrier_at_q_of ζ hζ σ hσ hσ' p hp hlog hpN γ hγ T pad C₀ c₀ f hf A hA
 
 end ChaosF

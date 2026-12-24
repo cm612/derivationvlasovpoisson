@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 namespace ChaosF.Proofs
 open Set Metric MeasureTheory
 open scoped ENNReal
