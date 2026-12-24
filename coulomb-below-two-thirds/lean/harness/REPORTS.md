@@ -198,3 +198,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — Gaussian HS lift
 `Proofs/GaussianHS.lean` standard axioms only: `hsSq_precision_gap` transfers selectedGap (centred or one-sided) to the exact frozen HS square, with factor C²(C/c)². Positive-part bound uses the trace shortcut: for PSD Y and Y-X, tr(X₊²)=tr(X₊X)≤tr(X₊Y) and finite coordinate Cauchy–Schwarz; matrix congruence controlled by dimension-free column norms. This avoids nearest-point/projection machinery.
+
+### W1 — both remaining Gaussian roots closed, 14:27 UTC
+`Proofs/GaussianPrecisionAffinity.lean`. Exact frozen terms after importing: `Proofs.single_gaussian_affinity_bound_proof` and `Proofs.gaussian_mixture_affinity_bound_proof`. Both #print axioms: propext, Classical.choice, Quot.sound only. Explicit uniform c'=[4(1+C/c)² C²(C/c)²]⁻¹. No additional hypothesis, no multivariate density theorem, arbitrary translate mixture via measurable kernel/bind. M3 all six proofs now kernel-checked. Next last Posterior headline per chief; then Part F Frame nodes.
