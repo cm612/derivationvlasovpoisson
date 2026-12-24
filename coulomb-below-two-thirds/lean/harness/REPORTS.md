@@ -326,3 +326,6 @@ Exact closing term `ChaosF.Proofs.partition_lengths_proof`, import `ChaosF.Secti
 
 ### W1 — F S6.Tested.of_family COMPLETE
 Exact closing term `ChaosF.Proofs.tested_of_family_proof`, import `ChaosF.Section6.Proofs.TestedFamily`. Kernel-checked standard axioms. Intersects the tests at each fibre of one deterministic time; count stays ≤N^k, confidence a+1 absorbs all fibre failures.
+
+### W1 — F S7.square_inherit COMPLETE
+Exact closing term `ChaosF.Proofs.square_inherit_proof`, import `ChaosF.Section7.Proofs.SquareInherit`. `#print axioms` both this theorem and `reference_position_propagation`: only propext, Classical.choice, Quot.sound. Position-sensitive forward/backward propagation uses the actual scaled endpoint position error plus lag times full-phase error, then telescopes evolved endpoint marks and Cauchy–Schwarz. Constants preserve A*l^4/l'. Moving on to S7.SmallUpTo.add, S7.err_le_dvv, S4.block_count_scales.
