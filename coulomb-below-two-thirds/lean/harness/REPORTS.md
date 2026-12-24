@@ -571,3 +571,5 @@ W1: `ProbeCondition.lean` proves conditioning on selected first endpoint offsets
 W1: `ProbeGeometry.lean` proves matching glue first/second identities and uniform configuration perturbation ≤ min(2R,2R‖X−Y‖∞) for selected first coordinates in unit balls. Four lemmas kernel checked and standard-axiom only.
 
 W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-time selected-pair map has inverse Lipschitz constant 2 in flat sup norm on the unit-offset domain, uniformly in cardinality. Kernel checked, standard axioms only. No differentiability assumption on clipping.
+
+W1: `ProbeEvent.lean` proves the joint fixed-time selected-coordinate event Lebesgue bound ∏(4 r_e/R)^3, using the anti-Lipschitz map, flat coordinate volume and measurable predictor; also measurable glued arrays and unit-offset clipping. Standard axioms only.
