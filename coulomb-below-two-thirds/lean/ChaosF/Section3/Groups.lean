@@ -1,6 +1,7 @@
 module
 
-public import ChaosF.Section3.GroupsDefs
+public import ChaosF.Section3.Proofs.ParamsAdmissible
+import ChaosF.Section3.GroupsDefs
 
 /-! # Part F, Section 3: the three classes of groups and their tests (L1218-1492; nodes F-G1, F-G6 to F-G9) -/
 
@@ -18,8 +19,8 @@ theorem params_admissible (C₁ : ℝ) (hC₁ : 1 ≤ C₁) :
     ∃ c : ℝ, 0 < c ∧ ∃ m N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ β : ℝ, BetaRange β → ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
       (params β N k).Admissible N c C₁ m ∧
       ∀ V, sc eWr N ≤ V → V ≤ 2 * (params β N k).Rmax N →
-        sc eH N * markMean (params β N k) N V / ((params β N k).HV N V * (params β N k).crowd N V) ≤ (N : ℝ) ^ (-c) := by
-  sorry
+        sc eH N * markMean (params β N k) N V / ((params β N k).HV N V * (params β N k).crowd N V) ≤ (N : ℝ) ^ (-c) :=
+  ChaosF.Proofs.params_admissible_proof C₁ hC₁
 
 /-- One mark tests (L1246-1257): for a fixed mark `z'`, the probability that the reference of an independent mark meets the reference of `z'` within `10 r` at relative speed at most
 `20 V` during `[0,2H]` is `O(H r² V⁴)`, if `r ≤ V H`, `V ≤ 1`, `H ≤ 1`. -/

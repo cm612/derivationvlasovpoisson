@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace RieszChaos.Proofs
 open Set
