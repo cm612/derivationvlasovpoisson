@@ -82,3 +82,26 @@ No use of Infra/Flow.lean or sorryAx. Next FD as ordered.
 ## 2026-12-24, 09:39 UTC, W1: GB6–GB7 and K1 Green wrappers proved
 
 `gb_spec_unique`, `gb_spec_neg`, `gb_torusGreen_exists_unique`, `gb_torusGreen_facts`, `gb_torusGreen_poisson_off` all compile and #print axioms each gives precisely propext, Classical.choice, Quot.sound (also rechecked GB5 after factoring explicit witness). Uniqueness extends difference smoothly across lattice, uses ΔH as test and centered-cell positivity, then periodic harmonic constancy. Reflection uses the reflected Ioc fundamental cell. Chief can close the three identically stated root declarations in Infra/Green.lean by the corresponding qualified `ThermalChaos.GreenProofs.gb_...` lemmas, importing Infra/Torus/Green.lean. No root statement file edited. Next GC1–GC4.
+
+### P — FD1–FD4 checkpoint, 2026-12-24
+`ThermalChaos/Infra/Flow/{Regularized,RegularizedPath}.lean` build
+(6534 jobs, `lake build ThermalChaos.Infra.Flow.RegularizedPath`).
+All 14 declarations' transitive axioms are exactly
+[propext, Classical.choice, Quot.sound].
+FD1 `fd_reg_acc_of` is obtained by Lipschitz extension of the actual
+gradient on the separated region, where the Green first/second
+derivative bounds give a global Lipschitz-on-set bound (close pair:
+use convex ball avoiding collisions; distant pair: use bounded
+gradient). Mathlib's `LipschitzOnWith.extend_finite_dimension` avoids
+any need to differentiate the periodic distance at cell/antipodal
+seams. The frozen FD1 interface and FD2 only require Lipschitz
+acceleration, not a smooth regularisation. Inputs: exactly the
+Green derivative bounds and GA4 distance Lipschitz/zero-test clauses.
+FD2 `fd_reg_flow` proved unconditionally: Part A Hamiltonian-flow
+Liouville theorem via the split CLM, autonomous flow and inverse.
+FD3 `fd_agree_of`, FD4 `fd_exhaust_of` use only the distance
+continuity and zero-test interface from GA4. Also checked
+`fd_regular_agreement` (strictly separated actual trajectory agrees
+with the chosen regularized flow by global Lipschitz uniqueness),
+and the compact uniform margin and endpoint extension.
+Next FD5 (open survival slices and relative continuity).
