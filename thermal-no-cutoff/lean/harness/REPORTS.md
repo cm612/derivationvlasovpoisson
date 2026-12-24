@@ -633,3 +633,6 @@ Remaining geometric step: choose two tiny balls about opposite
 directions at scale ℓ with μ-masses ≥p q, union mass ≤q/2 and
 separation of q∇G contributions ≥d ℓ. This uses the checked Gibbs
 lower bound and torus Green singularity decomposition.
+
+### W1 — 2026-12-24 12:02 UTC — A12a common-event mass (compiled before workspace reset)
+- `Chaos/Event/Mass.lean`: exact `common_event_mass_proof` compiled successfully in pinned Lean before the third cloud reset; recovered byte-identical draft from the post-compile checkpoint. Uses checked `ce_arith`, `ce_structure`, `ce_layer_cake` and explicit frozen `LossEstimate` hypothesis. No sorry or statement changes. The subsequent axiom-audit subprocess output was lost with the workspace; please run `#print axioms ThermalChaos.ChaosProofs.common_event_mass_proof` on integration. I am restoring pinned Lean for the independent audit. Root insertion is `ChaosProofs.common_event_mass_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT`.
