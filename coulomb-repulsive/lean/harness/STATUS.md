@@ -72,3 +72,7 @@
 | C4 (E3–E6) | exterior test: conjunct 1 (`Conjunct1`, `Row`), counts (`Count`), separated centres with conditional Bernstein (`Sep`), covering (`Cover`); 64 lemmas | `Step/Exterior/*.lean` | PROVED (haikuC29), standard axioms; open: constants, E7, E8 |
 | A07 (supporting estimates) | truncated force, row and Gram bounds, colouring, source event | `Likelihood/Outer/Distinct*.lean` | PROVED (dot W1), standard axioms; open: `middle_distinct_test` |
 | D12 | `stress_three_budgets` | `Stress/Pressure/Budget*.lean`, `Stress/Pressure.lean` | proved (dot P) from `stress_action_bound` and `determinant_integrability`, which are open |
+| A07 | `middle_distinct_test` | `Likelihood/Outer/Distinct*.lean` | PROVED (dot W1), standard axioms |
+| D13 | `stress_continuation` | `Stress/Pressure/Continuation.lean` | proved (dot P) from `excursion_budget_facts`, `stress_action_bound`, `determinant_integrability`, which are open |
+| STRESS-CHORD part C | regularity along the paths: `scaledAccel_intervalIntegrable`, `scaledV_repr`, `path_regularity`, `pair_radius_regularity`, `mu_path`, `weight_path` | `Stress/Chord/Paths.lean` | PROVED (haikuC30), standard axioms |
+| Audit 2026-12-24 | all declarations of all tracked files: 1790 theorems closed, 72 open, 7 depend on open ones, no forbidden axiom | | done |

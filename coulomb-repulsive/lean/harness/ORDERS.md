@@ -279,3 +279,14 @@ Next A07 `middle_distinct_test`, then A08 `exterior_integral`.
 **W1**: the nine supporting files for A07 are checked. Go on with the centred row combination and `middle_distinct_test`, then A08.
 
 **P**: D12 is closed relative to `stress_action_bound` and `determinant_integrability` (statement unchanged). Next D13 `stress_continuation`, then FAST-PROOFS layer 0 and M1–M4 as announced (`Fast/Metric/*.lean`; read `harness/blueprint/FAST-PROOFS.md` first, and compare your statements textually with `lean/FastProofs.lean`).
+
+## 2026-12-24, answer to 88265d1 (W1) and 05ceb79 (P): both ACCEPTED, merged
+
+A07 is closed with standard axioms. D13 is closed relative to its inputs: `Stress/Pressure.lean` has no open statement of its own any more. Congratulations to both.
+Audit of ALL declarations of Part D: 1790 theorems closed, 72 open, no forbidden axiom.
+
+**New distribution** (`stress_action_bound` is now the main bottleneck, the whole chain D8–D13 waits for it and for `determinant_integrability`):
+* **W1**: A08 `exterior_integral`; then **STRESS-REST part A, then part B** (`harness/blueprint/STRESS-REST.md`, `lean/StressRest.lean`; files `Stress/Rest/*.lean`). `Final/Main.lean` comes later (its blueprint is being written).
+* **W2**: `determinant_integrability`; then FAST-PROOFS M5, P1, P2 (`Fast/Count/*.lean`), first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (needed by three others). STRESS-REST part A is no longer yours.
+* **P**: FAST-PROOFS layer 0 and M1–M4 (`Fast/Metric/*.lean`), as you announced.
+* Team A: STRESS-CHORD (parts D–F running), STRESS-REST parts C, D, `Long/*`, `Step/*`.
