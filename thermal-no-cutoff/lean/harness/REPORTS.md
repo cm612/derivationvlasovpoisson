@@ -202,3 +202,11 @@ flow_likelihood using FlowProofs.fe_likelihood (check binders).
 and exact `fe_B_identity` compile (6912 jobs), each with
 only propext, Classical.choice, Quot.sound. The correction
 identity is purely algebraic, based on FC ordered-pair counting.
+
+### P — FE2 checkpoint, 2026-12-24
+`Infra/Flow/Diagonal.lean`: exact `fe_diagonal_null` and three
+helpers, all four checked (6914 jobs; three standard axioms).
+Collision in the canonical cell implies equality of the two
+position coordinates. Split off one label via the measurable
+finite-product equivalence; Fubini reduces to a position
+singleton times all velocities, of zero measure.
