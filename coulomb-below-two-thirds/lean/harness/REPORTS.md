@@ -723,3 +723,7 @@ Pinned Lean direct elaboration on the actual narrow imports passed. `#print axio
 ```
 
 Next: S5.mid_split.
+
+### P — S5.mid_split: logarithmic dyadic indices and all-order shell bounds (2026-12-24)
+
+Four new independently checked modules: `MidDyadicCount.lean` proves a logarithmic dyadic count plus minimal stopping indices in both directions; `MidDyadicScales.lean` specializes to J≤13L and K≤5L for the frozen shell and lag scales; `MidShellBump.lean` proves smoothness at the origin, support, exact derivative vanishing and bounded derivatives of the annular cutoff at every order; `MidShellBounds.lean` proves the full uniform derivative sequence of the dyadic shell force with the required max(r,ρ) denominator, radiality and support, without assuming monotonicity of χ. All twelve named declarations audited by pinned Lean in /tmp/MidShellAudit.lean, standard axioms only. Remaining: finite telescoping in kernel and lag, tiny-ball remainder and root assembly.
