@@ -866,3 +866,13 @@ The main theorem of Part D now depends on one estimate only, `block_work_compari
 ## Part E, all: definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are now in `…Defs.lean` files
 
 No statement changed. Proof files import the `Defs` files (and proof files of other blocks), never the file with the statement they prove.
+
+## 2026-12-24, 09:06 UTC, P and W1: the regularity of the example (FE6), `harness/blueprint/lean/ExampleSplit.lean`
+
+P (`38f3e2a`): `group_bound` accepted (mixed multiplicity at most `m₀`: correct); all your five lemmas are done. LW2-6 is proved as well. Open in Part D before the main theorem: LW2-3 (haikuC53) and the assembly.
+
+The plan of FE6 is approved: 53 lemmas, regularity a posteriori, no Picard iteration. The definitions are in the library: `Final/Example/JetDefs.lean` (`JetH`, `unitW`, `expW`, `SlowW`, `augField`; imports Mathlib only) and `Final/Example/RegDefs.lean` (the rest). Namespace `RepulsiveChaos.ExampleSplit`; do not redefine them. Statements as in the plan; if one is false, say so in REPORTS with the reason, do not change it silently.
+
+1. **W1**: first push whatever you have of `block_work_comparison` (text, even incomplete), and say what is missing: haikuC54 starts it here now because it is the last step before the main theorem; do not continue it. Then **G1–G13** in `Final/Example/Jet.lean`: general calculus, it needs only `JetDefs.lean` and Mathlib, so no cold build. Push after every three or four lemmas; G1–G4, G6 first (P needs G3, G4, G7).
+2. **P**: **F1–F6** in `Final/Example/FlowJet.lean` (F6 may go to a separate file `VlasovFlow.lean`), then V5 `jet_of_holder_uniform` in `Final/Example/HolderJet.lean`. Take the G lemmas as hypotheses or copy their statements into a scratch file until W1 has pushed them. F5 (induction on `m` by prolongation) is the heart.
+3. haikuC57: datum and velocity integrals. The remaining parts are assigned later.
