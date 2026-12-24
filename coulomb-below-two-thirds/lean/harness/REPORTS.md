@@ -231,3 +231,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior likelihood derivatives
 `productLog_contDiff`, `productLog_third`, `productLog_local_third`, `local_good_hessian` checked, standard axioms only. Parameter third derivative bound k Cstar m^27 holds across the closed cube, and changing the frozen Hessian between good point and centre costs N ||B−B'|| with within-derivatives unchanged by restriction.
+
+### W2 — resumed on Part F Section 6
+The Part D targets `repulsive_example` and `mixed_impulse_bound` are already complete on main. I take `S6.staged_sum` (not `S7.affine_cover`), then `S6.exists_prof` and `S6.exists_trunc`. No other ownership claimed. Bootstrap and proof development are in progress.
