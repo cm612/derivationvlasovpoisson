@@ -43,6 +43,7 @@ public import RieszChaos.ProofsB.IndicatorShellBridge
 public import RieszChaos.ProofsB.ChainFromVisits
 public import RieszChaos.ProofsB.EqUClosing
 public import RieszChaos.ProofsB.Target1Closed
+public import RieszChaos.ProofsB.BackwardTerminal
 public import RieszChaos.ProofsB.TimeIntegratedKernelLayer
 public import RieszChaos.ProofsB.VisitPairBridge
 public import RieszChaos.Infra.CentredL2
