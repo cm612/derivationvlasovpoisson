@@ -759,7 +759,7 @@ lemma summable_dtBound {G : ℝ → CbOneCLM} (hG : IsParametricGeneratorFamily 
   exact ((summable_nat_add_iff 1).mp hshift)
 
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 790000 in
 theorem exists_backwardTest_terminal_of_weakParametricGenerator
     {T : ℝ} {f : ℝ → Phase → ℝ} {Φ : ℝ → ℝ → Phase → Phase}
     (hbase : PathLossProfile T f) (hframe : IsVlasovFrame 2 T f Φ)
