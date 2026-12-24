@@ -2,6 +2,8 @@ module
 
 public import RepulsiveChaos.Restart.Shell.Taylor.ShellAssembly
 public import RepulsiveChaos.Restart.Variation.VisitMeas
+public import RepulsiveChaos.Restart.Variation.AnnulusMeas
+public import RepulsiveChaos.Restart.Variation.Assembly.Defs
 public import RepulsiveChaos.Likelihood.Outer.GradBounds
 
 @[expose] public section
@@ -35,5 +37,121 @@ theorem shell_visit_measurable (δ σ T pad Cdata cdata Csh : ℝ)
     · exact hRτ.trans hτN
   exact shellVisit_uncurry_measurable hS.flow.1 δ N late sh.r ball hf.T_pos hp
     hS.time.1 hS.time.2 hS0 hLp
+
+/-- (VB4) Joint measurability of the annulus term in `(z, z', w)`: the `w`-dependence is through the
+indicator `|‖rel‖ - r| ≤ ball r w`; `crossesCore = false` gives the constant `0`.
+Proof in `RepulsiveChaos.Restart.Variation.AnnulusMeas`. -/
+theorem shell_annulus_measurable (δ σ T pad Cdata cdata Csh : ℝ)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hCsh : 0 < Csh) (ball : ℝ) :
+    ∃ N₀ : ℕ, ∀ (N : ℕ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (t : ℝ)
+      (late : Bool) (sh : RestartShell), N₀ ≤ N →
+      ShellSetting δ σ T pad Cdata cdata Csh N f φ t sh →
+      Measurable (fun q : Phase × Phase × ℝ => shellAnnulus δ N late sh ball φ t q.1 q.2.1 q.2.2) := by
+  rcases le_or_gt pad 0 with hp | hp
+  · exact ⟨0, fun N f φ t late sh _ hS => absurd hS.data.pad_pos (not_lt.2 hp)⟩
+  obtain ⟨N₀, hN₀⟩ := outer_avgTau_eventually δ hδ' (pad / 2) (by linarith)
+  refine ⟨N₀, fun N f φ t late sh hN hS => ?_⟩
+  have hf := hS.data
+  have hT0 : 0 < T := hf.T_pos
+  have hNpos : (1:ℝ) ≤ N := by exact_mod_cast (by have := hS.two_le; omega : 1 ≤ N)
+  have hτN : avgTau δ N ≤ pad / 2 := hN₀ N hN
+  have hRτ : radiusR δ N ≤ avgTau δ N := by
+    unfold radiusR avgTau
+    exact Real.rpow_le_rpow_of_exponent_le hNpos (by linarith)
+  have hR0 : 0 ≤ radiusR δ N := by unfold radiusR; positivity
+  have hS0 : 0 ≤ lagStart δ N late := by unfold lagStart; split_ifs <;> linarith
+  have hLp : lagEnd δ N late ≤ pad / 2 := by
+    unfold lagEnd; split_ifs
+    · exact hτN
+    · exact hRτ.trans hτN
+  have ht : t ∈ paddedWindow T pad := ⟨by linarith [hS.time.1], by linarith [hS.time.2]⟩
+  have ha : (0:ℝ) ∈ paddedWindow T pad := ⟨by linarith, by linarith⟩
+  have hb : T + pad / 2 ∈ paddedWindow T pad := ⟨by linarith, by linarith⟩
+  have hab : (0:ℝ) ≤ T + pad / 2 := by linarith
+  by_cases hc : sh.crossesCore
+  · have hI := annulus_lag_integral_measurable hS.flow.1 ha hb hab ht ball sh.r
+      (shellEll δ N late sh.r) (lagStart δ N late) (lagEnd δ N late)
+    have hfun : (fun q : Phase × Phase × ℝ => shellAnnulus δ N late sh ball φ t q.1 q.2.1 q.2.2) =
+        fun q : Phase × Phase × ℝ => sh.r⁻¹ * ∫ u in Icc (lagStart δ N late) (lagEnd δ N late),
+          (if |‖(φ (max 0 (min (T + pad / 2) (t + u))) t q.1).1
+                - (φ (max 0 (min (T + pad / 2) (t + u))) t q.2.1).1‖ - sh.r| ≤ ball * sh.r * q.2.2 ∧
+              ‖(φ (max 0 (min (T + pad / 2) (t + u))) t q.1).1
+                - (φ (max 0 (min (T + pad / 2) (t + u))) t q.2.1).1‖ ≤ ball * sh.r then
+            shellEll δ N late sh.r + min 1 (sh.r + ‖(φ (max 0 (min (T + pad / 2) (t + u))) t q.1).2
+                - (φ (max 0 (min (T + pad / 2) (t + u))) t q.2.1).2‖)
+          else 0) := by
+      funext q
+      unfold shellAnnulus
+      rw [if_pos hc]
+      congr 1
+      refine setIntegral_congr_fun measurableSet_Icc (fun u hu => ?_)
+      have h1 : t + u ≤ T + pad / 2 := by linarith [hu.2, hS.time.2, hLp]
+      have h0 : 0 ≤ t + u := by linarith [hu.1, hS0, hS.time.1]
+      have hcl : max 0 (min (T + pad / 2) (t + u)) = t + u := by
+        rw [min_eq_right h1, max_eq_right h0]
+      rw [hcl]
+      simp only [relRefPos, relRefVel]
+      congr 1
+    rw [hfun]
+    exact measurable_const.mul hI
+  · have hfun : (fun q : Phase × Phase × ℝ => shellAnnulus δ N late sh ball φ t q.1 q.2.1 q.2.2) =
+        fun _ => (0:ℝ) := by
+      funext q
+      unfold shellAnnulus
+      rw [if_neg hc]
+    rw [hfun]
+    exact measurable_const
+
+/-- (VB5) Joint measurability of the clamped cost `costClamp` in `(z, z', s)`: composition of VB3 and VB4
+with the measurable maps `s ↦ max s 0`, `w ↦ min w 1`. -/
+theorem costClamp_measurable (δ σ T pad Cdata cdata Csh : ℝ)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hCsh : 0 < Csh) (ball : ℝ) :
+    ∃ N₀ : ℕ, ∀ (N : ℕ) (f : ℝ → Phase → ℝ) (φ : ℝ → ℝ → Phase → Phase) (t : ℝ)
+      (late : Bool) (sh : RestartShell), N₀ ≤ N →
+      ShellSetting δ σ T pad Cdata cdata Csh N f φ t sh →
+      Measurable (fun q : Phase × Phase × ℝ => costClamp δ N late sh ball φ t q.1 q.2.1 q.2.2) := by
+  obtain ⟨N₁, h1⟩ := shell_visit_measurable δ σ T pad Cdata cdata Csh hδ hδ' hσ hσ' hCsh ball
+  obtain ⟨N₂, h2⟩ := shell_annulus_measurable δ σ T pad Cdata cdata Csh hδ hδ' hσ hσ' hCsh ball
+  refine ⟨max N₁ N₂, fun N f φ t late sh hN hS => ?_⟩
+  have hVm := h1 N f φ t late sh ((le_max_left _ _).trans hN) hS
+  have hAm := h2 N f φ t late sh ((le_max_right _ _).trans hN) hS
+  have hw : Measurable (fun q : Phase × Phase × ℝ => max q.2.2 0) :=
+    measurable_snd.snd.max measurable_const
+  have hm1 : Measurable (fun q : Phase × Phase × ℝ => min (max q.2.2 0) 1) :=
+    hw.min measurable_const
+  have hpair : Measurable (fun q : Phase × Phase × ℝ => ((q.1, q.2.1) : Phase × Phase)) :=
+    measurable_fst.prodMk (measurable_fst.comp measurable_snd)
+  have hV : Measurable (fun q : Phase × Phase × ℝ => shellVisit δ N late sh.r ball φ t q.1 q.2.1) :=
+    by
+      have h := hVm.comp hpair
+      exact h
+  have htrip : Measurable (fun q : Phase × Phase × ℝ =>
+      ((q.1, q.2.1, min (max q.2.2 0) 1) : Phase × Phase × ℝ)) :=
+    by
+      have h := measurable_fst.prodMk ((measurable_fst.comp measurable_snd).prodMk hm1)
+      exact h
+  have hA : Measurable (fun q : Phase × Phase × ℝ =>
+      shellAnnulus δ N late sh ball φ t q.1 q.2.1 (min (max q.2.2 0) 1)) :=
+    by
+      have h := hAm.comp htrip
+      exact h
+  have hc2 : Measurable (fun q : Phase × Phase × ℝ =>
+      min (max q.2.2 0) 1 * shellVisit δ N late sh.r ball φ t q.1 q.2.1) := hm1.mul hV
+  have hc3 : Measurable (fun q : Phase × Phase × ℝ =>
+      min (max q.2.2 0) 1 * shellVisit δ N late sh.r ball φ t q.1 q.2.1 +
+        shellAnnulus δ N late sh ball φ t q.1 q.2.1 (min (max q.2.2 0) 1)) := hc2.add hA
+  have hc4 : Measurable (fun q : Phase × Phase × ℝ =>
+      shellU δ N sh.r * max q.2.2 0 *
+        (min (max q.2.2 0) 1 * shellVisit δ N late sh.r ball φ t q.1 q.2.1 +
+          shellAnnulus δ N late sh ball φ t q.1 q.2.1 (min (max q.2.2 0) 1))) :=
+    (measurable_const.mul hw).mul hc3
+  have hfun : (fun q : Phase × Phase × ℝ => costClamp δ N late sh ball φ t q.1 q.2.1 q.2.2) =
+      fun q : Phase × Phase × ℝ => shellU δ N sh.r * max q.2.2 0 *
+        (min (max q.2.2 0) 1 * shellVisit δ N late sh.r ball φ t q.1 q.2.1 +
+          shellAnnulus δ N late sh ball φ t q.1 q.2.1 (min (max q.2.2 0) 1)) := by
+    funext q
+    simp only [costClamp, shellTaylorCost]
+  rw [hfun]
+  exact hc4
 
 end RepulsiveChaos.VariationAssembly
