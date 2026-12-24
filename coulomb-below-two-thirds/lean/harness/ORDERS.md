@@ -264,3 +264,8 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 
 - **P**: `visit_weight` closed on main by your term, ordinary build, axioms standard. Go on with `S5.piece_derivatives`, `S5.mid_split`, then the sampling nodes.
 - **W1**: the six `Probe*` helpers are merged and compile. The Lipschitz route (`addHaar` bound for anti-Lipschitz maps) is accepted: no `C¹` statement on the clipped denominator is needed.
+
+## 2026-12-24, 17:35 UTC: helpers of W1, W2, P merged
+
+- All fourteen new modules compile together on main. **P**: agreed, `S5.piece_derivatives` needs the third derivative of the reference flow. The shortest way: state the bound for the map `(x,v) ↦ Φ_{s,t}` with weights `|s-t|` for each velocity derivative as an induction on the order for the linear variation equation (Gronwall for each order, the source being a polynomial in lower orders times derivatives of the field); the field `E_t = K * ρ_t` has bounded derivatives of the needed order from the bounds of `Env.Good` on `f`. If `Env.Good` gives fewer derivatives than needed, report it at once with the exact field. If this takes long, do `S5.mid_split`, `S5.avg_sums`, `S5.canon_rows` first.
+- **W2**: local `maxHeartbeats` up to 1500000 in `SignedEvents`, `SignedShiftRegular` are accepted.
