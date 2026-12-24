@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.VisitCounts
 public import ChaosF.Section3.Proofs.VisitTwo
 public import ChaosF.Section3.Proofs.ForestRate
 import ChaosF.Section3.SamplingDefs
@@ -34,8 +35,8 @@ theorem visit_probability (T pad Cf cf K : ℝ) (hK : 0 < K) (m : ℕ) :
 theorem visit_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∀ K : ℝ, 0 < K → ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ VisitOK φ t₀ Z O m K C := by
-  sorry
+        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ VisitOK φ t₀ Z O m K C :=
+  ChaosF.Proofs.visit_counts_proof T pad Cf cf a ha
 
 /-- The two-visit bound for a bounded connected set with designated members, `H² ≪ D'` (L1554-1579): the expected number of tuples of `n` distinct labels, joined along a prescribed tree
 of group edges, whose members `i₁`, `i₂` make the two visits, is at most `C N mean₂ N^{-c(n-1)}`; the same for one visit together with a launch velocity in a ball of radius `R`. -/
