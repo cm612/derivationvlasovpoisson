@@ -1320,3 +1320,7 @@ Lean build generated both actual module oleans (`lake build RepulsiveChaos.Resta
 `Degree.lean`: exact `local_degree` (CC3), combines the weighted omission event and fixed-time reference speed-tail event with confidence a₀+1 and returns confidence a₀, prefactor one. Full degree includes all sources, including those omitted, and the cardinality bound is O_L(p).
 
 `lake build RepulsiveChaos.Restart.Rest.Coefficient.Degree` passed (9824 jobs), direct `lake env lean /tmp/CCDegreeAxioms.lean` printed exactly standard axioms for all nine declarations, no sorryAx. ContactGeometry/ExteriorCap already accepted on main. Next CC2 using fixed-class instantaneous exterior row integrals, then CC4 and assembly.
+
+### 2026-12-24, 06:49 UTC — W1: gated coarea and finite-gate FTC
+
+`Stress/Rest/Removable/TransitionMeasurable.lean`: five generalizations to bounded measurable time weights, signed coarea through the existing positive/signed coarea, complete differences, crossing telescope, suffix and integrated suffix estimate. `TransitionGateFTC.lean`: `gated_single_ftc`, `gated_sum_ftc`, `gated_sum_variation_le` (coincident jumps allowed; subtraction of exact endpoint values at each removal). All eight declarations checked with standard axioms only; independent of the choice of jump charge. Next: specialize both to Packed and the velocity Hessian.
