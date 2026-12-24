@@ -385,3 +385,13 @@ READY FOR MERGE
 - OPEN — B16, B17 and B19 statement integration follows; no B18 headline statement was changed.
 
 READY FOR MERGE
+
+
+## 2026-12-24 — B16 `cor:short` and B17 `cor:dense`
+
+- Branch/commit: `team-b/main` `d0bd1f266818b21b5389b3f4002ed4b74d5ef194`; added `Information/ShortDense.lean` with both exact headline statements and proved supporting definitions/lemmas.
+- done — B16 keeps fixed `M≥6`, all finite-regularity data and both references in clause 1, unboundedness (not `→∞`) in clause 2, and one smooth datum/subsequence for both references.
+- done — B17 has the Fréchet smooth (not analytic) topology, normalized exponential density, explicit `k_N≤N`, `T_A` before the sequences/data, one simultaneous subsequence for dense and a.e. times, and the existential random-perturbation clause.
+- Non-vacuity — null-sequence and unbounded-scale examples, positive mass-one `normalizedExpDensity`, `0∈O_A` for `A>0`, countable dense time sets and admissible `k,r` sequences are proved. The subtype seminorm is named `cbSmoothSeminorm`, avoiding the frozen `Loss/TubesBumps.cbSeminorm`.
+- Checks — full `lake build RieszChaos`: 18601 jobs at default heartbeats. Audit of 157 declarations: exactly the two intended headlines use `sorryAx`; all others are standard or axiom-free. Integral scan: 3268 declarations, the same 3 previously cleared hits and no new hit.
+- OPEN — `corollary_short`, `corollary_dense`; B19 and its required exact-Coulomb extension remain before Gate 2b part 2 is ready.
