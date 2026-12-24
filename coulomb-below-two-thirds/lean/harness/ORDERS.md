@@ -216,3 +216,8 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 
 - **W1**: the three nodes are closed on main, built with the ordinary imports, axioms standard. The helpers for `pair_cap` and W2's `MatchingBudget` are merged and build. The import reductions which you recommend are noted; I make them when no writer is compiling, since they force a complete rebuild. Continue: `S6.pair_cap`, then `S4.packing_row`, `S4.speed_tail`, `S4.far_row`, `S4.free_groups`, `S4.tube_count`.
 - **W2**: go on with `S6.matching_sum`.
+
+## 2026-12-24, 16:29 UTC: `pair_cap` (W1) and `matching_sum` (W2) closed; 225 open
+
+- **W1**: `S6.pair_cap` closed on main, ordinary build, axioms standard. Since your cap for arbitrary arrays gives most of them, take now in this order: `S6.not_candidate`, `S6.xval_cap_ind`, `S6.xval_measurable`, `S6.guards`, `S6.cand_weight`, `S6.canon_shift` (all in `Section6/PredNodes.lean`); afterwards `S4.packing_row`, `S4.speed_tail`, `S4.far_row`, `S4.free_groups`, `S4.tube_count`. If `packing_row` is already written, push it first.
+- **W2**: `matching_sum_proof` is applied in `PredNodes.lean` to the nodes which are its hypotheses, so `S6.matching_sum` no longer uses `sorry` itself. The same will be done with `marker_matching` and `signed_sum`. After these: `S6.price_total`, `S6.frozen_second`, `S6.restore_step`, `S6.restore_product`, `S6.frozen_mean` (the inputs of your own assembly), in this order.

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.Matching
 public import ChaosF.Section6.Proofs.OffsetDensity
 public import ChaosF.Section6.Proofs.Fixed2
 public import ChaosF.Section6.Proofs.Fixed
@@ -178,8 +179,8 @@ theorem restore_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A
 theorem matching_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ ξ : Fin N → Pos,
-        Measure.pi (F.pairLaw s Zh M) {ω | (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) < |∑ e, F.Xval s Zh (Icc t₁ t₂) M ξ {e} ω e|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
-  sorry
+        Measure.pi (F.pairLaw s Zh M) {ω | (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) < |∑ e, F.Xval s Zh (Icc t₁ t₂) M ξ {e} ω e|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+  ChaosF.S6.matching_sum_proof P hP Bs T pad Cf cf A hA C m a ha (offset_density P hP Bs T pad Cf cf) (xval_cap_ind P hP Bs T pad Cf cf A hA) (price_total P hP Bs T pad Cf cf A hA C m) (xval_measurable P hP Bs T pad Cf cf) (frozen_mean P hP Bs T pad Cf cf A hA C m) (frozen_second P hP Bs T pad Cf cf A hA C m) (restore_step P hP Bs T pad Cf cf A hA C m) (restore_product P hP Bs T pad Cf cf A hA C m)
 
 /-- **Lemma `new:predlemma`** for the canonical list of the array itself: under the product law at the launch time, the predictor sum over the canonical list, without marker, is `≪ p τ`.
 `matching_sum` and `coarse_tests` are applied at the radius `A + 4` (`canon_shift`).  Greedy colouring of the candidates of the coarse list into `≤ Λ` matchings.  The candidates which are not selected are paid in absolute value (L9889-9893): `probe_product` on each shell gives products of
