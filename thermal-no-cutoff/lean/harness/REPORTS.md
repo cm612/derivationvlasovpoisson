@@ -54,3 +54,28 @@ only [propext, Classical.choice, Quot.sound]. Next FC.
 ## 2026-12-24, 09:35 UTC, W1: GB5 proved
 
 `Infra/Torus/Green.lean`: `gb_exists_spec` compiled; standard axioms only. Construct `gbNormalized` from the existing Fourier potential and replace the lattice values by 0. GB3 plus compact cutoff on the periodic test gives the local Newton distribution; GB2 and GB4 give cancellation with the smooth correction, and all seven other spec fields are shown. Next GB6–GB7.
+
+### P — FC checkpoint, 2026-12-24
+`ThermalChaos/Infra/Flow/{Energy,Exit}.lean` builds (6530 jobs,
+`lake build ThermalChaos.Infra.Flow.Exit`); all 19 declarations
+pass #print axioms [propext, Classical.choice, Quot.sound].
+FC1 `fc_shift_invariant`, FC2 `fc_hamiltonian_project`,
+FC5 `fc_exit`, FC7 `fc_position_bound` proved exactly.
+FC3 `fc_energy_const_of` needs only the evenness clause of green_bounds.
+The actual derivative is computed termwise, with an explicit
+ordered/unordered pair cancellation lemma and oddness of the gradient.
+FC4 `fc_velocity_bound_of` needs the absolute Green bound and
+distance-zero equivalence; FC6 `fc_compact_set_of` needs distance
+continuity and the same zero equivalence. These are exact library
+proof inputs of the separate Green/geometry blocks, not new hypotheses
+in any frozen theorem. The wrapper `fc_finite_lifetime_close_of`
+assembles the entire frozen finite_lifetime_close conclusion from
+these four checked-library interfaces, with no other proof input.
+In FC5 the uniform compact restart at max(L/2,L-h/2), strictly before
+the finite lifetime L, extends the trajectory past L by gluing the
+two one-sided derivatives. This avoids having to construct a limiting
+configuration. The generic gluing lemma is copied with provenance
+from Part C, ODE/Continuation.lean.
+Once green_bounds and geometry_facts are checked, the three
+conditional interfaces and finite_lifetime_close close directly.
+No use of Infra/Flow.lean or sorryAx. Next FD as ordered.
