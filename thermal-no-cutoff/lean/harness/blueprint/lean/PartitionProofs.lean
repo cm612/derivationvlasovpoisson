@@ -251,21 +251,21 @@ theorem fixed_marks_partition_of_plan (g : Geometry) (hg : ValidGeometry g) (Cρ
 
 /-! ## RE. Repulsion block (`Partition/Repulsion.lean`) -/
 
-/-- RE0 (cross-block dependency, NOT an equilibrium statement).  Energy conservation along a surviving
+/-- RE0 = `flow_energy_const` (cross-block hypothesis, decided: the Flow block exports it with exactly this statement and no equilibrium).  Energy conservation along a surviving
 trajectory, for every `Z`, both signs, without any hypothesis on a density: the corollary
 `fc_hamiltonian_project` + `fc_energy_const` + `fb_liftFlow_eq` of `FlowProofs.lean`.  The frozen
 `flow_likelihood` cannot be used instead (it needs `Equilibrium g s β Cρ ρ`, which need not exist for the
 trap with a given `ω`; `repel_energy_bound` and `repel_global` carry no `ρ`).  The Flow writer must export
 it as a theorem of its own.  10 lines on top of FC3. -/
-theorem re_energy_const (g : Geometry) (hg : ValidGeometry g) (s : Sign) {N : ℕ} (hN : 2 ≤ N)
+theorem flow_energy_const (g : Geometry) (hg : ValidGeometry g) (s : Sign) {N : ℕ} (hN : 2 ≤ N)
     (Z : Config g N) (t : ℝ) (h : survives g s t Z) :
     hamiltonian g s (liveFlow g s t Z) = hamiltonian g s Z := by
   sorry
 
-/-- RE1.  Along a surviving trajectory the wrapped positions of distinct particles never coincide
+/-- RE1 = `live_distinct` (exported by the Flow block with exactly this statement).  Along a surviving trajectory the wrapped positions of distinct particles never coincide
 mod the lattice (`TrajectoryOn` gives `distinct g (γ t)`; `project` shifts by lattice vectors).  Used by
 every statement that evaluates `green`/`distance` on `liveFlow` (also by Paths).  15 lines. -/
-theorem re_live_distinct (g : Geometry) (s : Sign) {N : ℕ} (Z : Config g N) (t : ℝ)
+theorem live_distinct (g : Geometry) (s : Sign) {N : ℕ} (Z : Config g N) (t : ℝ)
     (h : survives g s t Z) : ∀ i j : Fin N, i ≠ j →
       (liveFlow g s t Z i).1.val - (liveFlow g s t Z j).1.val ∉ singularSet g := by
   sorry
@@ -300,8 +300,8 @@ theorem repel_energy_bound_of_plan (g : Geometry) (hg : ValidGeometry g) :
             C * (1 + N * (hamiltonian g .repel Z + C * N)) := by
   obtain ⟨C, hC, hb⟩ := re_hamiltonian_bounds g hg
   refine ⟨C, hC, fun N hN Z t _ hs => ?_⟩
-  have := hb N hN (liveFlow g .repel t Z) (re_live_distinct g .repel Z t hs)
-  rwa [re_energy_const g hg .repel hN Z t hs] at this
+  have := hb N hN (liveFlow g .repel t Z) (live_distinct g .repel Z t hs)
+  rwa [flow_energy_const g hg .repel hN Z t hs] at this
 
 theorem repel_global_of_plan (g : Geometry) (hg : ValidGeometry g) (N : ℕ) (hN : 2 ≤ N) :
     ∀ Z : Config g N, distinct g (fun i => lift g (Z i)) → lifetime g .repel Z = ⊤ := by
@@ -317,7 +317,7 @@ theorem repel_global_of_plan (g : Geometry) (hg : ValidGeometry g) (N : ℕ) (hN
     have hgeo := geometry_facts.2.2.2.2.2.2.2.1 g (liveFlow g .repel t Z i).1.val
       (liveFlow g .repel t Z j).1.val
     rcases hgeo.1.eq_or_lt with h0 | h0
-    · exact absurd (hgeo.2.2.1 h0.symm) (re_live_distinct g .repel Z t hs i j hij)
+    · exact absurd (hgeo.2.2.1 h0.symm) (live_distinct g .repel Z t hs i j hij)
     · exact h0
   have h1 : |K| + 1 < (distance g (liveFlow g .repel t Z i).1.val (liveFlow g .repel t Z j).1.val)⁻¹ := by
     rw [lt_inv_comm₀ (by positivity) hpos]; simpa [one_div] using hd
@@ -491,7 +491,7 @@ theorem rei_B_integrable (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (h
     Integrable (fun Z : Config g N => B g ρ (configPos Z)) (initialLaw g β ρ N) := by
   sorry
 
-/-- REI3.  `B(X(t)) ∈ L¹(initialLaw)` for repulsion: with `repel_global`, `re_live_distinct` and `repel_energy_bound`,
+/-- REI3.  `B(X(t)) ∈ L¹(initialLaw)` for repulsion: with `repel_global`, `live_distinct` and `repel_energy_bound`,
 `|q Σ_{i<j} G(X_i(t) - X_j(t))| ≤ |ℋ(Z(0))| + C N` (kinetic energy and `W` are `≥ 0`, `G ≥ -C`), and `|U| ≤ B₁`;
 `ℋ ∈ L¹` is REI4.  Measurability of `Z ↦ B(liveFlow t Z)` on the full-measure alive set: `flow_measurable`.  50 lines. -/
 theorem rei_B_flow_integrable (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (hβ : 0 < β)

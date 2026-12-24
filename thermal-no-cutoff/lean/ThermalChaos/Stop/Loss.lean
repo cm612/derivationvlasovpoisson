@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Stop.SmoothEnergy
+public import ThermalChaos.Stop.Defs
 
 /-! Gate E2b, block A.  A11 (row sums) and A3 (the loss estimate `eq:loss`, TeX L524-535, L703-709). -/
 
@@ -47,22 +48,6 @@ theorem initial_failure (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ) (
         initialLaw g β ρ N {Z | ¬ InitGood g a ρ M Z} ≤
           ENNReal.ofReal (C * Real.exp (-c * M) + C / N) := by
   sorry
-
-/-- The loss estimate with explicit time dependence (TeX L752-753): `P(τ_M ≤ T) ≤ C e^{-cM} +
-C(1+T) e^{C M e^{AT}}/N` for all `T ≥ 0`, with `c, C, N₀` independent of `T`, `M`, `ρ`. -/
-def LongLossEstimate (g : Geometry) (s : Sign) (β Cρ a A : ℝ) : Prop :=
-  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
-    Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
-      initialLaw g β ρ N {Z | stopTime g s a ρ M A Z ≤ ENNReal.ofReal T} ≤
-        ENNReal.ofReal (C * Real.exp (-c * M) + timeWeight C M A T / N)
-
-/-- The loss estimate `eq:loss` (TeX L524-535) in the paper's form: `c` independent of `T`,
-`C_T, N₀` depend on `T`, not on `ρ`, `M`, `N`. -/
-def LossEstimate (g : Geometry) (s : Sign) (β Cρ a A : ℝ) : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∀ T : ℝ, 0 < T → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ,
-    Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
-      initialLaw g β ρ N {Z | stopTime g s a ρ M A Z ≤ ENNReal.ofReal T} ≤
-        ENNReal.ofReal (C * Real.exp (-c * M) + C * Real.exp (C * M) / N)
 
 /-- A3b with explicit time (TeX L524-535 together with TeX L752-753): for `a` as in `RowEstimate`
 there is `A₀` such that for every `A ≥ A₀` and either sign the explicit-time loss estimate holds.

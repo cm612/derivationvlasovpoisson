@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Stop.Work
+public import ThermalChaos.Stop.Defs
 
 /-! Gate E2b, block A.  A8, A9: crossing an annulus, exits through (iv) and (ii) (TeX L638-662). -/
 
@@ -7,15 +8,6 @@ public import ThermalChaos.Stop.Work
 namespace ThermalChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-/-- "Some pair reaches `≤ b` by `T ∧ τ_M` on `{τ_M > 0}`" (TeX L640-642): the stopping time is
-positive (so the initial requirements held, all distances `> 4q`), and at some alive time
-`t ≤ T`, `t ≤ τ_M`, some pair has distance `≤ b`. -/
-def closeEncounter (g : Geometry) (s : Sign) (a : ℝ) (ρ : Position g → ℝ) (M A T : ℝ) (N : ℕ)
-    (b : ℝ) : Set (Config g N) :=
-  {Z | 0 < stopTime g s a ρ M A Z ∧ ∃ t : ℝ, 0 ≤ t ∧ t ≤ T ∧
-    ENNReal.ofReal t ≤ stopTime g s a ρ M A Z ∧ survives g s t Z ∧
-    ∃ i j : Fin N, i < j ∧ pairDist g (configPos (liveFlow g s t Z)) i j ≤ b}
 
 /-- A8a, `eq:flux` (TeX L638-651): for `0 < b ≤ q`,
 `P(close encounter at scale b before T ∧ τ_M) ≤ C(1+T) e^{C M e^{AT}} (N² b² + N b)`

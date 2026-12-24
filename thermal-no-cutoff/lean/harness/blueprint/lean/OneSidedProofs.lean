@@ -357,9 +357,10 @@ theorem oj_split_ae (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < 
 
 /-- OJ4. Jensen from below and integrability: `BG` is bounded below by `−2 N b'` (`centered ≥ −2b'`, OB2 for the shifted kernel) and measurable, so
 `e^{−s BG}` is bounded and integrable; `E BG = 0` (each `E c(X_i,X_j) = 0`, `i ≠ j`, Fubini and OB3, `q` constant); then
-`1 = e^{−s E BG} ≤ E e^{−s BG}` (`ConvexOn.map_integral_le` for `exp`).  `s ≥ 0` not needed for this clause.  50 lines. -/
+`1 = e^{−s E BG} ≤ E e^{−s BG}` (`ConvexOn.map_integral_le` for `exp`).  50 lines.
+Correction (chief, 2026-12-24): `0 ≤ s` added; for `s < 0` the integrand contains `exp(|s|/r)`, which is not integrable. -/
 theorem oj_integrable_lower (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < Cρ) (ρ : Position g → ℝ)
-    (hρ : probabilityDensity g Cρ ρ) (N : ℕ) (hN : 2 ≤ N) (s : ℝ) :
+    (hρ : probabilityDensity g Cρ ρ) (N : ℕ) (hN : 2 ≤ N) (s : ℝ) (hs : 0 ≤ s) :
     Integrable (fun X : Fin N → Position g => Real.exp (-s * BG g ρ X)) (Measure.pi fun _ => mu g ρ) ∧
       1 ≤ ∫ X : Fin N → Position g, Real.exp (-s * BG g ρ X) ∂(Measure.pi fun _ => mu g ρ) := by
   sorry

@@ -1,4 +1,8 @@
 module
+public import ThermalChaos.Infra.Flow.Likelihood
+public import ThermalChaos.Infra.Flow.CorrectionBounds
+public import ThermalChaos.Infra.Flow.Probability
+public import ThermalChaos.Infra.Flow.Assembly
 public import ThermalChaos.Infra.FlowDefs
 public import ThermalChaos.Infra.Flow.Lifetime
 public import ThermalChaos.Infra.Green
@@ -41,8 +45,8 @@ theorem finite_lifetime_close (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (hd : distinct g (fun i => lift g (Z i))) (hf : lifetime g s Z < ⊤) :
     ∀ b : ℝ, 0 < b → ∃ t : ℝ, survives g s t Z ∧
       ∃ i j : Fin N, i ≠ j ∧
-        distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 < b := by
-  sorry
+        distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 < b :=
+  FlowProofs.finite_lifetime_close_proof g hg s N hN Z hd hf
 
 /-- F2: measurable, symmetric lifetime and cemetery flow for the canonical
 cell. Openness and smoothness used on lifts/patches, not across the cell seam. -/
@@ -54,8 +58,8 @@ theorem flow_measurable (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     ∀ t : ℝ, 0 ≤ t →
       IsOpen (survivalDomain g s N t) ∧ SymmetricEvent g (survivalDomain g s N t) ∧
       ∀ (π : Equiv.Perm (Fin N)) (Z : Config g N),
-        killedFlow g s t (fun i => Z (π i)) = fun i => killedFlow g s t Z (π i) := by
-  sorry
+        killedFlow g s t (fun i => Z (π i)) = fun i => killedFlow g s t Z (π i) :=
+  FlowProofs.flow_measurable_proof g hg s N hN
 
 /-- F2: injective local Hamiltonian flow and volume preservation from
 survival domain onto its image. Countable patches use least safe threshold;
@@ -69,8 +73,8 @@ theorem flow_volume (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (∀ Y ∈ survivalImage g s N t, liveFlow g s t (inverseLive g s N t Y)=Y) ∧
     MeasurePreserving (liveFlow g s t)
       ((configMeasure g N).restrict (survivalDomain g s N t))
-      ((configMeasure g N).restrict (survivalImage g s N t)) := by
-  sorry
+      ((configMeasure g N).restrict (survivalImage g s N t)) :=
+  FlowProofs.flow_volume_proof g hg s N hN t ht
 
 /-- F3: iid laws are probabilities on actual position/velocity space and
 on the killed space, and collision diagonals are null. -/
@@ -82,8 +86,8 @@ theorem laws_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     initialLaw g β ρ N {Z | ¬distinct g (fun i => lift g (Z i))}=0 ∧
     Q g β ρ N = (initialLaw g β ρ N).map (fun Z i => Sum.inl (Z i)) ∧
     initialLaw g β ρ N = (configMeasure g N).withDensity
-      (fun Z => ENNReal.ofReal (canonicalProductDensity g s β ρ Z)) := by
-  sorry
+      (fun Z => ENNReal.ofReal (canonicalProductDensity g s β ρ Z)) :=
+  FlowProofs.laws_probability_proof g hg s β Cρ hβ hCρ ρ heq N hN
 
 /-- F3: exact correction B = BG + bounded one-body term. -/
 theorem B_correction (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < Cρ) :
@@ -91,8 +95,8 @@ theorem B_correction (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 <
       ∀ N : ℕ, 1 ≤ N → ∀ X : Fin N → Position g,
       B g ρ X = BG g ρ X - q N*(∑ i, potential g ρ (X i).val) +
         (1/2:ℝ)*(∫ x, potential g ρ x.val ∂mu g ρ) ∧
-      |B g ρ X - BG g ρ X| ≤ C := by
-  sorry
+      |B g ρ X - BG g ρ X| ≤ C :=
+  FlowProofs.B_correction_proof g hg Cρ hC
 
 /-- F3: energy conservation and exact ratio on the open survival domain. -/
 theorem flow_likelihood (g : Geometry) (hg : ValidGeometry g) (s : Sign)
@@ -102,8 +106,8 @@ theorem flow_likelihood (g : Geometry) (hg : ValidGeometry g) (s : Sign)
       hamiltonian g s (liveFlow g s t Z)=hamiltonian g s Z ∧
       canonicalProductDensity g s β ρ Z =
         likelihoodFactor g s β ρ Z t *
-          canonicalProductDensity g s β ρ (liveFlow g s t Z) := by
-  sorry
+          canonicalProductDensity g s β ρ (liveFlow g s t Z) :=
+  fun t Z hs => ⟨FlowProofs.flow_energy_const g hg s t Z hs, FlowProofs.fe_likelihood g hg s β Cρ hβ hCρ ρ heq N hN t Z hs⟩
 
 /-- F3: stopped sublaw density on image of a measurable surviving initial set.
 This is the precise formula used for A4 and conditional likelihoods;

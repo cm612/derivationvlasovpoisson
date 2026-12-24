@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Empirical
+public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T9: moving profiles (TeX L203-210, `rem:motion`).  The common translation
 `(x, v) ↦ (x + a(t), v + ȧ(t))` conjugates the particle flow, the reference flow, the laws, the
@@ -9,33 +10,6 @@ relative entropies and total variations, and all differences between particles/t
 namespace ThermalChaos
 open MeasureTheory InformationTheory Set
 open scoped ENNReal
-
-/-- `ä` as a function of `a`: `-ω² a` in the trap, `0` on the torus (TeX L204-205). -/
-noncomputable def profileAcc (g : Geometry) (a : Pos) : Pos :=
-  match g with
-  | .trap ω => (-(ω^2)) • a
-  | .torus => 0
-
-/-- `a : ℝ → Pos` with velocity `a'`, solving `ä = -ω² a` (trap) or `ä = 0` (torus). -/
-structure MotionProfile (g : Geometry) (a a' : ℝ → Pos) : Prop where
-  deriv_a : ∀ t, HasDerivAt a (a' t) t
-  deriv_a' : ∀ t, HasDerivAt a' (profileAcc g (a t)) t
-
-/-- Common translation of a lifted configuration. -/
-def shiftLift {N : ℕ} (b u : Pos) (Y : LiftConfig N) : LiftConfig N :=
-  fun i => ((Y i).1 + b, (Y i).2 + u)
-
-/-- Common translation of a phase point (positions wrapped to the cell on the torus). -/
-noncomputable def shiftPhase (g : Geometry) (b u : Pos) (z : Phase g) : Phase g :=
-  (wrap g (z.1.val + b), z.2 + u)
-
-noncomputable def shiftConfig (g : Geometry) {N : ℕ} (b u : Pos) (Z : Config g N) : Config g N :=
-  fun i => shiftPhase g b u (Z i)
-
-/-- Translation on killed configurations; the cemetery is fixed. -/
-noncomputable def shiftKilled (g : Geometry) {N : ℕ} (b u : Pos) (Z : KilledConfig g N) :
-    KilledConfig g N :=
-  fun i => Sum.map (shiftPhase g b u) id (Z i)
 
 /-- T9a (TeX L207-210): the translation by `(a(t), ȧ(t))` maps trajectories of `eq:motion` to
 trajectories of `eq:motion` (all differences unchanged; `∇W(x + a) = ∇W(x) - ä` in the trap, `∇W = 0`
@@ -67,16 +41,6 @@ theorem translation_conjugates_flow (g : Geometry) (hg : ValidGeometry g) (s : S
       killedFlow g s t (shiftConfig g (a 0) (a' 0) Z) = shiftKilled g (a t) (a' t) (killedFlow g s t Z) := by
   sorry
 
-/-- The moving profile data (TeX L206-208): the reference law at time `t` is `f_t^{⊗N}`, the image of
-the static one under the translation. -/
-noncomputable def movingInitial (g : Geometry) (β : ℝ) (ρ : Position g → ℝ) (N : ℕ)
-    (a a' : ℝ → Pos) : Measure (Config g N) :=
-  (initialLaw g β ρ N).map (shiftConfig g (a 0) (a' 0))
-
-noncomputable def movingReference (g : Geometry) (β : ℝ) (ρ : Position g → ℝ) (N : ℕ)
-    (a a' : ℝ → Pos) (t : ℝ) : Measure (KilledConfig g N) :=
-  (Q g β ρ N).map (shiftKilled g (a t) (a' t))
-
 /-- T9c (TeX L203-210): all entropy and total-variation conclusions are invariant: the law at time `t`
 of the moving system is the translate of `F_N(t)`, and relative entropy to `f_t^{⊗N}` and the total
 variation of every marginal to `f_t^{⊗k}` coincide with the static ones.
@@ -97,20 +61,6 @@ theorem moving_laws (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ : �
             (movingReference g β ρ k a a' t) =
           tvDist (marginal g hk (F g s β ρ N t)) (Q g β ρ k) := by
   sorry
-
-/-- The path error of the moving system (TeX L203-210): particles of the shifted initial law, reference
-trajectory the translate `S_t φ_t(Z_i(0))`, reference field `E_t(x) = E(x - a(t)) + ä(t)`.  Same form as
-`pathError` (periodic distance, same initial point: coupling at time `0`). -/
-noncomputable def movingPathError (g : Geometry) (s : Sign) (ρ : Position g → ℝ) {N : ℕ}
-    (a a' : ℝ → Pos) (T : ℝ) (Z : Config g N) : ℝ :=
-  q N * ∑ i,
-    ((sSup {r | ∃ t ∈ Icc 0 T, r = phaseDistance g
-        (liveFlow g s t (shiftConfig g (a 0) (a' 0) Z) i)
-        (shiftPhase g (a t) (a' t) (referenceFlow g s ρ t (Z i)))}) +
-      (∫ t in Icc 0 T, ‖particleAcceleration g s
-          (liveLift g s t (shiftConfig g (a 0) (a' 0) Z)) i -
-        (E g s ρ ((shiftPhase g (a t) (a' t) (referenceFlow g s ρ t (Z i))).1.val - a t) +
-          profileAcc g (a t))‖))
 
 /-- T9d: the path error, the close-encounter events and the tagged events of the moving system equal
 those of the static system (for paths alive on `[0,T]`), so `eq:paths`, `eq:min`, `eq:tag` hold

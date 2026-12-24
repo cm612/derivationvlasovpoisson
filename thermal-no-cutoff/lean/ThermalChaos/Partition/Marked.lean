@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Infra.OneSided
+public import ThermalChaos.Partition.Defs
 
 /-! Gate E2b, block P.  Product laws with prescribed marks and rem:fixed (P6). -/
 
@@ -7,22 +8,6 @@ public import ThermalChaos.Infra.OneSided
 namespace ThermalChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-/-- Positions of a phase configuration. -/
-def configPos {g : Geometry} {N : ℕ} (Z : Config g N) : Fin N → Position g := fun i => (Z i).1
-
-/-- Law of `N` positions of which the first `k` coordinates are prescribed to the values
-`x 0, ..., x (k-1)` and the remaining ones are i.i.d. `mu`.  Explicit product integrals replace
-conditional expectations given `X_1,...,X_k` (AUDIT E16).  Entries `x i` with `k ≤ i` are unused. -/
-noncomputable def markedLaw (g : Geometry) (ρ : Position g → ℝ) (k : ℕ) {N : ℕ}
-    (x : Fin N → Position g) : Measure (Fin N → Position g) :=
-  Measure.pi fun i => if (i : ℕ) < k then Measure.dirac (x i) else mu g ρ
-
-/-- The prescribed positions (first `k` indices) are pairwise distinct in the periodic metric.
-Needed wherever the Coulomb kernel itself is evaluated on two prescribed marks. -/
-def MarksDistinct (g : Geometry) (k : ℕ) {N : ℕ} (x : Fin N → Position g) : Prop :=
-  ∀ i j : Fin N, i ≠ j → (i : ℕ) < k → (j : ℕ) < k →
-    0 < distance g (x i).val (x j).val
 
 /-- Basic facts on `markedLaw`: probability measure; no mark gives the product law; positions
 marginal of the initial law is the product law of `mu` (used to read position-only statements

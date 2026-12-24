@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Stop.Moments
+public import ThermalChaos.Stop.Defs
 
 /-! Gate E2b, block A.  A7: work of the other particles, exit through (iii) (TeX L602-636). -/
 
@@ -7,32 +8,6 @@ public import ThermalChaos.Stop.Moments
 namespace ThermalChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-/-- The vector `x` of the paper (`|x| = r`): `X_i - X_j` itself in the trap, its nearest lattice
-representative on the torus.  Satisfies `‖relVec g x‖ = distance g x 0`. -/
-noncomputable def relVec (g : Geometry) (x : Pos) : Pos :=
-  match g with
-  | .torus => nearRepresentative x
-  | .trap _ => x
-
-/-- Relative energy of a lifted state `e = |w|²/4 - σ q / r`, `r` the periodic distance. -/
-noncomputable def liftEnergy (g : Geometry) (s : Sign) {N : ℕ} (Y : LiftConfig N)
-    (i j : Fin N) : ℝ :=
-  ‖(Y i).2 - (Y j).2‖^2 / 4 - s.val * q N / distance g (Y i).1 (Y j).1
-
-/-- `F_ij := (a_i - a_j) + 2σ q r^{-3} x` so that `ẇ_ij = -2σ q x/r³ + F_ij` (TeX L604-607),
-`w_ij = V_i - V_j`, `a_i` the acceleration of particle `i`. -/
-noncomputable def relForce (g : Geometry) (s : Sign) {N : ℕ} (Y : LiftConfig N)
-    (i j : Fin N) : Pos :=
-  particleAcceleration g s Y i - particleAcceleration g s Y j +
-    ((2 * s.val * q N) / (distance g (Y i).1 (Y j).1)^3) • relVec g ((Y i).1 - (Y j).1)
-
-/-- The work density `Σ_{i<j} 1_{r_ij ≤ 2q} |w_ij| |F_ij|` of a live state (TeX L611-612). -/
-noncomputable def workDensity (g : Geometry) (s : Sign) {N : ℕ} (Y : Config g N) : ℝ≥0∞ :=
-  ∑ i, ∑ j ∈ Finset.Ioi i,
-    if pairDist g (configPos Y) i j ≤ 2 * q N then
-      ENNReal.ofReal (‖(Y i).2 - (Y j).2‖ * ‖relForce g s (fun l => lift g (Y l)) i j‖)
-    else 0
 
 /-- A7a (TeX L608-609): bound on the non-singular part of the relative force for a close pair:
 `|F_ij| ≤ C (1 + q Σ_{ℓ≠i,j} (r_iℓ^{-2} + r_jℓ^{-2}))` when `r_ij ≤ 2q`.
@@ -79,9 +54,8 @@ cause (iii), then `r_ij ≤ q`; at the last entry of the pair into `r ≤ 2q` th
 `≥ -1/2` (indeed `e ≥ -1/2` on `r = 2q`), and `ė = ½ w·F`, so
 `∫ 1_{r ≤ 2q}|w||F| ≥ 1` up to the exit time.  Holds for every initial datum with `InitGood`
 (`r_ij(0) > 4q`, so the pair enters `r ≤ 2q` from outside). -/
-theorem lowEnergy_work (g : Geometry) (hg : ValidGeometry g) (s : Sign) (a : ℝ)
-    (ρ : Position g → ℝ) :
-    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (M A T : ℝ) (Z : Config g N),
+theorem lowEnergy_work (g : Geometry) (hg : ValidGeometry g) (s : Sign) (a : ℝ) :
+    ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (M A T : ℝ) (Z : Config g N),
       Z ∈ exitEvent g s a ρ M A T N (fun _ Y => LowEnergy g s Y) →
         ∃ t : ℝ, 0 ≤ t ∧ t ≤ T ∧ stopTime g s a ρ M A Z = ENNReal.ofReal t ∧
           1 ≤ ∫⁻ u in Icc 0 t, workDensity g s (liveFlow g s u Z) := by

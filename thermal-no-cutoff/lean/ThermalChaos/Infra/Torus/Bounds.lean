@@ -307,7 +307,7 @@ theorem gc_nearRep_measurable : Measurable nearRepresentative := by
 
 noncomputable def gcPositionPower (g : Geometry) (s : ℝ) (z : Pos) : ℝ := (distance g z 0)^(-s)
 
-theorem gc_positionPower_meas (g : Geometry) (s : ℝ) (hs : s = 1 ∨ s = 2) : Measurable (gcPositionPower g s) := by
+theorem gc_positionPower_meas (g : Geometry) (s : ℝ) : Measurable (gcPositionPower g s) := by
   have h : Measurable (fun z => distance g z 0) := by
     cases g with
     | torus =>
@@ -318,18 +318,7 @@ theorem gc_positionPower_meas (g : Geometry) (s : ℝ) (hs : s = 1 ∨ s = 2) : 
       change Measurable (fun z : Pos => ‖z-0‖)
       simp only [sub_zero]
       exact continuous_norm.measurable
-  have h0 (x : Pos) : 0 ≤ distance g x 0 := by cases g <;> unfold distance <;> positivity
-  rcases hs with rfl|rfl
-  · have he : gcPositionPower g 1 = fun z => (distance g z 0)⁻¹ := by
-      funext z
-      unfold gcPositionPower
-      rw [Real.rpow_neg_one]
-    rw [he]
-    exact h.inv
-  · have he : (fun z => (distance g z 0)⁻¹^2) = gcPositionPower g 2 := funext fun z =>
-      gc_rpow_inv_two _ (h0 z)
-    rw [← he]
-    exact h.inv.pow_const 2
+  exact h.pow_const (-s)
 
 theorem gc_positionPower_periodic (s : ℝ) : Periodic (gcPositionPower .torus s) := by
   intro z k hk
@@ -425,20 +414,19 @@ private theorem gc_weighted_row (g : Geometry) (M : ℝ) (hM : 0 < M) {ρ : Posi
   exact (integral_mono_ae hI hdom hle).trans_eq
     (by rw [integral_add (hP.const_mul M) hρ.2.2.1,integral_const_mul,hρ.2.2.2])
 
-theorem gc_row_power (g : Geometry) (hg : ValidGeometry g) (s : ℝ) (hs : s = 1 ∨ s = 2)
+/-- The row bound for every exponent `0 ≤ s < 3`. -/
+theorem gc_row_power_general (g : Geometry) (_hg : ValidGeometry g) (s : ℝ) (hs0 : 0 ≤ s) (hs3 : s < 3)
     (M : ℝ) (hM : 0 < M) :
     ∃ B : ℝ, 0 < B ∧ ∀ ρ : Position g → ℝ, probabilityDensity g M ρ → ∀ x : Position g,
       Integrable (fun y : Position g => (distance g (x.val - y.val) 0) ^ (-s)) (mu g ρ) ∧
       (∫ y, (distance g (x.val - y.val) 0) ^ (-s) ∂mu g ρ) ≤ B := by
-  have hs3 : s < 3 := by rcases hs with rfl|rfl <;> norm_num
-  have hs0 : 0 ≤ s := by rcases hs with rfl|rfl <;> norm_num
   have hn (g : Geometry) (z : Pos) : 0 ≤ gcPositionPower g s z := by cases g <;> unfold gcPositionPower distance <;> positivity
   cases g with
   | torus =>
     let J := ∫ y in cell, gcPositionPower .torus s y
     refine ⟨M*|J|+1,by positivity,fun ρ hρ x => ?_⟩
     let F := fun y : Position .torus => gcPositionPower .torus s (x.val-y.val)
-    have hF : Measurable F := (gc_positionPower_meas .torus s hs).comp (measurable_const.sub measurable_subtype_coe)
+    have hF : Measurable F := (gc_positionPower_meas .torus s).comp (measurable_const.sub measurable_subtype_coe)
     obtain ⟨hi,hb⟩ := gc_weighted_row .torus M hM hρ hF (fun y => hn _ _) (gc_torus_row_integrable s hs3 x.val) (fun y => hn _ _) (show ∀ y, F y ≤ F y+1 from fun y => by linarith)
     have hj : (∫ y,F y ∂positionMeasure .torus) = J :=
       gc_cell_translate (gc_positionPower_periodic s) (gc_power_torus_cell s hs3) x.val
@@ -448,7 +436,7 @@ theorem gc_row_power (g : Geometry) (hg : ValidGeometry g) (s : ℝ) (hs : s = 1
     refine ⟨M*|J|+1,by positivity,fun ρ hρ x => ?_⟩
     let F := fun y : Position (.trap ω) => gcPositionPower (.trap ω) s (x.val-y.val)
     let P := fun y : Position (.trap ω) => gcTrapNear s (x.val-y.val)
-    have hF : Measurable F := (gc_positionPower_meas (.trap ω) s hs).comp (measurable_const.sub measurable_subtype_coe)
+    have hF : Measurable F := (gc_positionPower_meas (.trap ω) s).comp (measurable_const.sub measurable_subtype_coe)
     have hP0 (y : Position (.trap ω)) : 0 ≤ P y :=
       indicator_nonneg (fun z _ => Real.rpow_nonneg (norm_nonneg _) _) _
     have hFP (y : Position (.trap ω)) : F y ≤ P y+1 := by
@@ -464,5 +452,11 @@ theorem gc_row_power (g : Geometry) (hg : ValidGeometry g) (s : ℝ) (hs : s = 1
     obtain ⟨hi,hb⟩ := gc_weighted_row (.trap ω) M hM hρ hF (fun y => hn _ _) hI hP0 hFP
     exact ⟨hi,hb.trans (by rw [hJ]; exact add_le_add (mul_le_mul_of_nonneg_left (le_abs_self _) hM.le) le_rfl)⟩
 
+theorem gc_row_power (g : Geometry) (hg : ValidGeometry g) (s : ℝ) (hs : s = 1 ∨ s = 2)
+    (M : ℝ) (hM : 0 < M) :
+    ∃ B : ℝ, 0 < B ∧ ∀ ρ : Position g → ℝ, probabilityDensity g M ρ → ∀ x : Position g,
+      Integrable (fun y : Position g => (distance g (x.val - y.val) 0) ^ (-s)) (mu g ρ) ∧
+      (∫ y, (distance g (x.val - y.val) 0) ^ (-s) ∂mu g ρ) ≤ B :=
+  gc_row_power_general g hg s (by rcases hs with rfl|rfl <;> norm_num) (by rcases hs with rfl|rfl <;> norm_num) M hM
 
 end ThermalChaos.GreenProofs
