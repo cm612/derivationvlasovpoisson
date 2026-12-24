@@ -469,3 +469,13 @@ Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; a
 
 ### W1 — F guards helper GuardGamma
 `Section6/Proofs/GuardGamma.lean`: far/near/difference assembly and gamma derived from partial impulse. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
+### P — S9.tube_counts ready (2026-12-24)
+
+Three new proof-only modules:
+- `Section9/Proofs/TubeGrid.lean` (`TubeGridOk`, `tubeGrid`, `tubeGrid_card`, `tube_disc_ref`): longer-horizon reference-only grid, reusing the checked Section 3 co-moving flow stability and arbitrary-top grid parameters. The Section 3 `VisitTest.Ok` is deliberately not used since its horizon is shorter.
+- `Section9/Proofs/TubeOmit.lean` (`tube_omit`): checked batch omission `vc_abstract_counts`, cardinality bound, explicit scale comparison. Deletion cost `(2*a+2)*p`; the coefficient of the log-four count absorbed by a fifth log power for large N.
+- `Section9/Proofs/TubeCounts.lean` (`tube_xT_small`, `tube_counts_proof`): uniform one-visit estimate `vp_one_visit_test` at the longer horizon, exact product law and conversion to frozen TubeCounts. Chooses mc=5, valid for every P.C≥1 and no changes to statements.
+
+Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
+
+Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
