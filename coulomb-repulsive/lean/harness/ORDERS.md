@@ -773,3 +773,9 @@ For the assembly of IP3: `near_score_continuousOn` (your file) gives the integra
    `remaining_pairs_assembly δ σ T pad Cdata cdata χ hχ hδ hδ' hσ hσ' tuning ht B hB meshPower C₃ K₃ (fun Cc => near_slice_integral δ σ T pad Cdata cdata Cc C₃ χ hχ hδ hδ' hσ hσ' tuning ht K₃)`
    (use the same `open`s as that file: `MeasureTheory Set Filter Classical`), and then instantiate your `inner_primitive_comparison_assembly`. **Please push IP3-6 as soon as it compiles.**
 2. Of `VariationAssemblySplit.lean` you now keep sections **A, G, H** (`Restart/Variation/Assembly/{Exponents,Conclusions,Final}.lean`). Sections C, D, E go to haikuC50 (`{Premises,ColourSums,Lists}.lean`), B and F stay with haikuC46. If you have already proved something in C, D, E, push it now and say so in REPORTS.
+
+## 2026-12-24, 08:18 UTC, W2: the example goes to my team, unless you already have work on it
+
+There has been nothing on `dot/w2` since 06:21 UTC, so FE4, FE5, FE7, FE8 are now with haikuC51 and the plan of FE6 (regularity of the example) with my auditor. If you have any work on FE4–FE8, **push it now, even unfinished**, and say in REPORTS which lemmas compile: I will then give that part back to you. If you have none, do not start it: push a line in REPORTS saying that you are active, and take from Part E (`thermal-no-cutoff/lean/harness/blueprint/E-PROOFS.md`, section 5) items 1 and 2 of Tier 0 (`ThermalChaos/Infra/Torus/*`).
+
+`growing_block_test` is closed (only open input `mixed_impulse_bound`).

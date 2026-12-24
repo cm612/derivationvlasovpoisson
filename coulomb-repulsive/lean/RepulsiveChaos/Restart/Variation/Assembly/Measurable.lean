@@ -240,4 +240,57 @@ theorem costClamp_facts (δ σ T pad Cdata cdata Csh : ℝ)
     rw [max_eq_left hs]
     exact (hcb2 z s hs).2
 
+/-- (VB8) Measurability of the coefficient and of the VT5/VT6 vectors in `(Z, i)`, from the measurability of the
+two-mark impulse (VB7): `Fin N` is countable, `coefficient` is a finite sum of clipped impulses. -/
+theorem coefficient_measurable {N : ℕ} (δ σ : ℝ) (back : Bool) (ell bound : ℝ) (f : ℝ → Phase → ℝ)
+    (φ : ℝ → ℝ → Phase → Phase) (a b : ℝ)
+    (himp : Measurable (fun p : Phase × Phase => impulseAtEnd δ σ N back f φ a b p.1 p.2)) :
+    (∀ J : Finset (Fin N), Measurable (fun p : Config N × Fin N => coefficient δ σ back ell bound f φ a b p.1 J p.2)) ∧
+    (∀ κ : Fin N → Bool, Measurable (fun p : Config N × Fin N => classCoef δ σ back ell bound f φ a b κ p.1 p.2)) ∧
+    (∀ (K₀ : ℝ) (κ : Fin N → Bool), Measurable (fun p : Config N × Fin N => classWeight δ σ back ell bound f φ a b K₀ κ p.1 p.2)) := by
+  have hclip : Measurable (fun A : Phase => clipImpulse ell bound A) := by
+    unfold clipImpulse
+    refine Measurable.ite ?_ ?_ ?_
+    · exact measurableSet_le continuous_norm.measurable measurable_const
+    · exact measurable_id.prodMk measurable_const
+    · exact measurable_const.prodMk measurable_const
+  have hcoef : ∀ J : Finset (Fin N),
+      Measurable (fun p : Config N × Fin N => coefficient δ σ back ell bound f φ a b p.1 J p.2) := by
+    intro J
+    refine measurable_from_prod_countable_left (fun i => ?_)
+    simp only [coefficient]
+    refine Finset.measurable_sum _ (fun j _ => ?_)
+    have hp : Measurable (fun x : Config N => ((x i, x j) : Phase × Phase)) :=
+      (measurable_pi_apply i).prodMk (measurable_pi_apply j)
+    have h := hclip.comp (himp.comp hp)
+    exact h
+  refine ⟨hcoef, ?_, ?_⟩
+  · intro κ
+    refine measurable_from_prod_countable_left (fun i => ?_)
+    simp only [classCoef]
+    by_cases hi : κ i = true
+    · simp only [if_pos hi]
+      have hc : Measurable (fun x : Config N => coefficient δ σ back ell bound f φ a b x (colourT κ) i) := by
+        have hpair : Measurable (fun x : Config N => (x, i)) := measurable_id.prodMk measurable_const
+        have h := (hcoef (colourT κ)).comp hpair
+        exact h
+      have h2 := measurable_fst.comp hc
+      exact h2
+    · simp only [if_neg hi]
+      exact measurable_const
+  · intro K₀ κ
+    refine measurable_from_prod_countable_left (fun i => ?_)
+    simp only [classWeight]
+    by_cases hi : κ i = true
+    · simp only [if_pos hi]
+      have hc : Measurable (fun x : Config N => coefficient δ σ back ell bound f φ a b x (colourT κ) i) := by
+        have hpair : Measurable (fun x : Config N => (x, i)) := measurable_id.prodMk measurable_const
+        have h := (hcoef (colourT κ)).comp hpair
+        exact h
+      have hn : Measurable (fun x : Config N => ‖coefficient δ σ back ell bound f φ a b x (colourT κ) i‖) :=
+        continuous_norm.measurable.comp hc
+      exact (measurable_const.mul hn).div_const ell
+    · simp only [if_neg hi]
+      exact measurable_const
+
 end RepulsiveChaos.VariationAssembly

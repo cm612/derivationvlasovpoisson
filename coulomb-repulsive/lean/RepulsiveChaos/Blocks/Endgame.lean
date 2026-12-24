@@ -3,6 +3,7 @@ public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Blocks.EndgameDefs
 public import RepulsiveChaos.Blocks.Endgame.EntryCharge
 public import RepulsiveChaos.Blocks.EntryCount
+public import RepulsiveChaos.Blocks.Growing.Launch
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -61,7 +62,7 @@ theorem growing_block_test (δ σ T pad Cdata cdata B : ℝ)
               (blockActive b es t).card ≤ blockBudget b ∧
               mixedImpulse b es t+|blockSigned b es t (fun u => score f (t₀+u))| ≤
                 C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ) := by
-  sorry
+  exact RepulsiveChaos.BlockTestSplit.growing_block_test_from_full δ σ T pad Cdata cdata B χ hχ tuning ht hδ hδ' hσ hσ' hB
 
 /-- B9: large work bound with I:main size hypothesis supplied by the
 inner_primitive_comparison event. Uniform over a prescribed mesh; the input
