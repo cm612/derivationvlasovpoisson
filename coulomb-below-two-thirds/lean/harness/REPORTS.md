@@ -976,3 +976,5 @@ S6.initial_sum (W1): InitialConditional.lean: independent split and conditional 
 S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Kernel checked.
 
 S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
+
+S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel checked.
