@@ -9,8 +9,6 @@ open MeasureTheory Set Filter Topology
 open Classical
 open scoped ENNReal
 open StressChord
-set_option maxHeartbeats 3000000
-set_option maxRecDepth 4000
 
 /-- The evaluation of the velocity coefficient against a fixed chord vector. -/
 noncomputable def frozenAffine {n : ℕ} (a : StressPaths n) (H τ : ℝ) (b : Frame) (i j : Fin n)
