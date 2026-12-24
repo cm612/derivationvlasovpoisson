@@ -163,3 +163,4 @@
 | Remark 3 (R3.20) | `limit_R` | `Remark3/Limit.lean` | PROVED (haikuC34), standard axioms |
 | Remark 3 (R3.21-R3.23) | `weak_form_zero`, `hFam_basic`, `Efield_identified`, `smooth_isProbSolution` | `Remark3/ShortTime.lean` | PROVED (haikuC34), standard axioms |
 | **Remark 3** (R3.24, R3.25) | `remark3`, `remark3_forward` | `Remark3/Main.lean` | PROVED (haikuC34), standard axioms; Remark 3 complete |
+| **Part C complete** | seven claims `Remark3.all_claims` = theorem of `Challenge.lean` (69 definitions, 86 constants compared, 0 differences); 4430 theorems, 0 open, standard axioms only (audit of 2026-12-24) | `Remark3/Claims.lean`, `Challenge.lean`, `scripts/audit.sh` | DONE |

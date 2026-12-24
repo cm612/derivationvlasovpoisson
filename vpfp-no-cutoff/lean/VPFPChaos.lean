@@ -175,6 +175,7 @@ public import VPFPChaos.Occupation.GradientBound
 public import VPFPChaos.Occupation.Profile
 public import VPFPChaos.Occupation.ValueBound
 public import VPFPChaos.Remark3.Approx
+public import VPFPChaos.Remark3.Claims
 public import VPFPChaos.Remark3.Defs
 public import VPFPChaos.Remark3.Field
 public import VPFPChaos.Remark3.Ibp

@@ -5,6 +5,10 @@ State audited: commit `eb06704` plus working tree, 2026-12-23, no `sorry`/`axiom
 `vpfp_main`, `repulsive_iid_bound`, `repulsion_no_explosion`, `iid_bound_all` all depend on `[propext, Classical.choice, Quot.sound]` only.
 Status codes: **P** proved, standard axioms; **P*** proved, with a recorded deviation (section 3); **OPEN**; **NF** not formalised (reason given).
 
+**Addendum 2026-12-24.** Items 1 and 5 below are settled: `OccupationClaim` is proved, and so are Remark 3 (`remark3`, `remark3_forward`) and the forward
+equation in the range `k = o(N^{1/3})` (`forward_range_part`). The theorem of `Challenge.lean` is `VPFPChaos.Remark3.all_claims`, with seven claims. The entries
+"NF" for Remark 3 and for L172-176 in the tables are superseded. Still not formalised: smoothness for `t > 0`, computability of the constants.
+
 ## 0. Findings, serious first
 
 No frozen statement was found false, vacuous or trivially satisfiable. No mathematical error was found in the TeX (about 30 identities and exponents re-derived, section 3C). What remains:
