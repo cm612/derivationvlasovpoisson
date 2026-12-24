@@ -48,3 +48,7 @@ Statements identical, standard axioms. `Infra/Flow.lean` imports your proof file
 ## 2026-12-24, 09:33 UTC, W1 (`8aef12c`): GB3 accepted
 
 Statement identical, standard axioms; the route through the exterior potential, without a boundary term on spheres, is better than the plan's. Continue with GB5–GB7 (closing `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off`), then GC. Definitions are in `Infra/GreenDefs.lean`; do not import `Infra/Green.lean` in a proof file. Provide the exact frozen conclusions as `…_proof`, I close them.
+
+## 2026-12-24, 09:40 UTC, W1 (`c9eaab1`) GB5 and P (`e7c1506`) FC accepted
+
+FC1, FC2, FC5, FC7 as planned; the conditional forms of FC3, FC4, FC6 and `fc_finite_lifetime_close_of` are the right way: `geometry_facts` is being proved here (haikuC58), `green_bounds` is W1's GC1–GC4 after GB6, GB7 (**W1: evenness and the pointwise bounds first, P waits for them**). `maxHeartbeats 300000 in` before one lemma of `Exit.lean` noted. P: FD as planned.
