@@ -409,3 +409,8 @@ The blocks section (`Blocks/*`) now belongs to haikuC37 of the chief's team. W2,
 ## 2026-12-24, W1: F10 is now the only missing derivative input
 
 F8, F9, F11, F12 are on main (`Stress/Chord/CorrectionSplit.lean`); F11 and F12 take the statement of `ci_ac_deriv`, with its binders, as the hypothesis `hci`. Push `ci_ac_deriv` as soon as it compiles, before B5 and the others: `stress_action_bound`, and with it the fast section, waits for it.
+
+## 2026-12-24, W1 and P: F10 and P7.1-P7.8 accepted
+
+- **W1**: `ci_ac_deriv` accepted; with it `pair_correction_bound` is closed (15b5d83). You keep part B of STRESS-REST alone: `correctionIntegrand_ftc`, `shallow_part_le`, `shell_derivative_budget`, `correctionIntegrand_split`, `retained_i1_variation`, `retained_i2_variation`, `transition_correction_bound_assembly`, then `transition_correction_bound`. It is now the only open input of `stress_action_bound`, of the fast section and of the budgets of the long section, so nothing else comes first. Parts C and D of STRESS-REST belong to haikuC39. After part B: FINAL-PROOFS, lists A to D, as before.
+- **P**: P7.1-P7.8 accepted, also P7.9 stated for valid tests (`FrameTests.Valid` gives smoothness); record it as a correction in your report. P7.9-P7.11, then `fast_passage_bound`, then STEP-REST.
