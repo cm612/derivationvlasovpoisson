@@ -854,3 +854,5 @@ W1: CoarseForestEvent.lean proves coarse_forest_event: outside 2e^-ap, original 
 W1: CoarseRowEvent.lean assembles coarse_row_event via P2 and symmetric full-row omission, with complementary probability exp(-ap), at most C p log^k omitted labels and the exact sum bplus+crow+drow for retained full rows and all-centre retained columns. Standard axioms.
 
 W1: CoarseEncounterGraph.lean proves coarseFullGraph_contains and coarseFullGraph_Jzero. With all launch velocities capped, the occupation graph at radius (A+1)R contains the actual A graph and every nonzero full-horizon Jw edge. Standard axioms.
+
+W1: CoarseTupleTest.lean adapts disjoint_tuple_test_proof to injective d-tuples of iid coordinates, using the exact marginal and uniform fixed-tuple kernel expectation. Axioms standard.
