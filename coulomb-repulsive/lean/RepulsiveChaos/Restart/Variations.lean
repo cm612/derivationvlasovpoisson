@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Restart.Shells
 public import RepulsiveChaos.Restart.Defs
+public import RepulsiveChaos.Restart.Shell.Taylor.GramAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -50,8 +51,8 @@ theorem shell_gradient_gram (δ σ T pad Cdata cdata Csh : ℝ)
           C*(lagEnd δ N late)^2) ∧
       (∀ z z', gradGram N μ g z z' ≤ C*coreM δ N*(lagEnd δ N late)^3) ∧
       ∀ z, Integrable (gradGram N μ g z) μ ∧
-        (N:ℝ)*(∫ z', gradGram N μ g z z' ∂μ) ≤ C*(lagEnd δ N late)^4 := by
-  sorry
+        (N:ℝ)*(∫ z', gradGram N μ g z z' ∂μ) ≤ C*(lagEnd δ N late)^4 :=
+  shell_gradient_gram_assembly δ σ T pad Cdata cdata Csh hδ hδ' hσ hσ' hCsh
 
 /-- L6: repeated source, with past and future visits on same reference array.
 This is an unrestricted two-mark expectation, with the clipping flag included. -/

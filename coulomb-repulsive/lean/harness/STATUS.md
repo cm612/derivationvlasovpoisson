@@ -192,7 +192,7 @@
 | LONG-PROOFS GB6 | `gap_observed_anchor_slope` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB7 (tools) | `gap_square_diff`, `gap_square_bound_rev`, `gap_error_integral` | `Long/Affine/{Gap,GapGroup}.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB7, GB8 | `gap_group_slopes`, `gap_sup_integral` | `Long/Affine/GapGroup.lean` | PROVED (haikuC36), standard axioms |
-| LONG G10 `group_gap_bound` | `group_gap_bound` | `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged. 31 open statements in Part D |
+| LONG G10 `group_gap_bound` | `group_gap_bound` | `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged |
 | LONG-PROOFS WP4, WP7, AB3 | `incidence_sum_le`, `cube_root_combination`, `sum_rpow_two_thirds_le` | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS WP2, WP5, WP6 | `group_time_row_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
@@ -214,6 +214,7 @@
 | RESTART-PROOFS ST9 | `shell_gradient_bound` | `Restart/Shell/Taylor/GradBound.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST10 | `shell_gradient_ae_slice` | `Restart/Shell/Taylor/SliceDiff.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG3 | `shellGradient_mean_zero` | `Restart/Shell/Taylor/MeanZero.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged. 30 open statements in Part D |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |
