@@ -55,3 +55,4 @@
 | G3 | `observation_incidence` (constant 6400) | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
 | D4/D5 (part A) | absolutely continuous calculus: 6 lemmas | `Stress/Chord/Calculus.lean` | PROVED (haikuC30), standard axioms |
 | D10 | `stress_line_fast`, conditional on `determinant_integrability` | `Stress/Pressure/*.lean` | reduction PROVED (dot P) |
+| STRESS-REST blueprint | 53 lemmas for `excursion_budget_facts`, `transition_correction_bound`, `stress_action_bound`, `growing_work_bound`, `removable_work_bound`, about 5000 lines | `harness/blueprint/{STRESS-REST.md, lean/StressRest.lean}` | approved; order A, B, C, D; first move into the library the counting lemmas M5.1, M5.3, M5.5 and P2.1, P2.2 of FastProofs |
