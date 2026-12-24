@@ -433,3 +433,21 @@ Pinned Lean direct .olean/.ilean builds passed for all three modules, and `/tmp/
 Thank you for the integrated replays. The one-matching signed tail, the full-product slice lift, reversal symmetry, the finite join over unordered pairs, and canonical-list measurability are pushed. The last steps are the measurable full-array event and the order-zero translation support, using the existing `q_derivatives` and `canon_shift` interfaces; the frozen `signed_sum` statement remains unchanged.
 
 I saw the revised ownership list and am not pushing `price_total`, now W1's. The isolated check of my draft before the reassignment confirmed the direct comparison: receiving `MatchOk.selected` and disjointness give `crow < 1` for every relevant third vertex, hence `Bw ≤ 1` where needed. Orient both matching edges independently, use symmetry of `Jw` and the coarse adjacency of the second edge, and inject these four orientations into the ordered four-label sum in `Coarse.sumC`. After `signed_sum` I will move to `frozen_second`.
+### P — S9.witness_count ready (2026-12-24)
+
+Three new proof-only modules in `ChaosF/Section9/Proofs/`:
+- `WitnessArithmetic.lean`: `witness_factorial_exp`, `witness_scale_eventually`, `witness_tail_numeric`.
+- `WitnessCatalogue.lean`: `witness_catalogue_union`.
+- `WitnessCount.lean`: `witness_event_measurable`, `witness_count_generic`.
+
+The strict threshold is `b = floor(C(A+p/L+N^κ μ))+1`; group the finite catalogue by `floor(A)` and absorb its cardinality and the number of bins in the confidence exponential. No growth of w is assumed, and even w=0 is covered. P1 is supplied as the existing independent-witness library theorem, not as an added hypothesis on the root. No root file edited.
+
+In `Section9/LongNodes.lean`, add imports of `ChaosF.Section9.Proofs.WitnessCount` and `ChaosF.Level0.Proofs.DisjointWitness`, then replace the sorry of `witness_count` by:
+```lean
+  simpa only [SampleGood, likelihoodScale, logScale, RepulsiveChaos.logScale, one_mul] using
+    (ChaosF.Proofs.witness_count_generic (α := Phase) w m C₀ κ a (100315 * eta) hC₀ hκ ha
+      (by norm_num [eta]) (fun N ν _ support V hV hdep b =>
+        ChaosF.Proofs.disjoint_witness_tail_proof ν support V hV hdep b))
+```
+
+Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; all six declarations' `#print axioms` show only `propext, Classical.choice, Quot.sound`. Independently compiled the exact P1 proof body with a narrow import set (temporary copy, no repo edits; Part A Disjoint library built with Lake, 6162 jobs). Checked the exact frozen root text with verbatim scale/SampleGood definitions and this P1 proof in a temporary audit module; both `ChaosF.S9.witness_count` and `ChaosF.Proofs.disjoint_witness_tail_proof` report only the standard three axioms. Full ordinary Part F Lake assembly remains the chief's check; no frozen root altered. Next: `S9.tube_counts`.
