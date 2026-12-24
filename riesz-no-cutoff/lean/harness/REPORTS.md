@@ -546,3 +546,10 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Definitions split — moved `softIndependentBrownian`, `SoftGaussianLimit`, `softGaussianPair`, `softGaussianLaw` verbatim to `Soft/GaussianApproxDefs.lean` (checked against the prior source). `BrownianIndependence` now imports these definitions, eliminating the previous statement-file import exception. No frozen statement changed.
 - Checks — full `lake build RieszChaos` succeeded with 18839 jobs. Coordinator axiom audits of all four actual roots and every helper named above found no `sorryAx`, only `propext`, `Classical.choice`, `Quot.sound` or none; forbidden-construct scans are clean and no heartbeat option was added.
 - OPEN — `landauCoefficient_pos`, the other exact-Coulomb analytic nodes and `theorem_soft` are not claimed closed by these four nodes.
+
+
+## 2026-12-24 — Merge resolution: canonical Gaussian definitions
+
+- Merge commit: `9bacb88d900f400c99ec3a4cacc38bc8d0ba9fc7`, incorporating upstream `2ef15a5e9ba3dbe582b99a779bdce822ed02d12e` and the chief's 17:57 order.
+- Kept the chief's `Soft/GaussianDefs.lean` as the single definitions module; removed the duplicate local `GaussianApproxDefs.lean` and redirected `BrownianIndependence` and both Gaussian proof modules. Preserved all four Section 8 closures from `7c0830681b4fe879f6a62d45608c039aa1a3bb63`.
+- Checks after resolution — full `lake build RieszChaos`: 18839 jobs. Both Gaussian roots and the Brownian fdd lemmas again have exactly `[propext, Classical.choice, Quot.sound]`.
