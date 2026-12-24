@@ -62,3 +62,7 @@ D's concrete force is hardwired; propose a separately proved profile record for 
 * Probability: `P` is the product law `f_0^{otimes N}`; use the exterior event as a measurable subset of `(R^6)^N` defined by finitely many conditions; lower bound by `P(E cap A)>=prod_k m_k^{min} * P_seq(A)` with the sequential law constructed as an explicit density (not as a Markov kernel), so that Markov's inequality is applied to a probability measure on `(R^6)^N`.
 * Dynamics: the first-exit-time bootstrap is a deterministic lemma on a continuous ODE solution with polynomially bounded data on the box; apply it to the Newton flow on the conull collision-free set (DECISIONS Phase 1). The unregularised case is the exact Coulomb flow; positivity of the pair energy excludes collisions.
 * Exponents: all exponent identities in `check_f1_section13.py` are `ring`/`norm_num` identities on `Q` with `a,beta` as variables; formalise as `Q`-valued lemmas, then cast.
+
+## 2026-12-24, 17:16 UTC: Correction of `S3.exists_history`
+
+Hypothesis `D.tf < pad` added. `ReferenceFlow T pad f φ` says nothing on `φ` at times outside `(-pad, T+pad)`, and `Block.Physical` did not bound `tf` by `pad`; outside the window the set of times of the velocity rule need not be closed, so that a first time of entry need not exist. In the manuscript the reference flow is given on a fixed larger interval and `tf ≤ 2H → 0`, so the hypothesis holds for large `N`. No other statement uses `exists_history` yet.

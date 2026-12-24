@@ -13,8 +13,9 @@ open scoped ENNReal
 
 namespace S3
 
-/-- Every continuous path without coincidences has a history of entries (finitely many labels; each cause is a closed condition for a fixed current set). -/
-theorem exists_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N) (hD : D.Physical T pad f) (hk : 0 < D.k) :
+/-- Every continuous path without coincidences has a history of entries (finitely many labels; each cause is a closed condition for a fixed current set).
+The block must lie in the window on which the reference flow is given (`D.tf < pad`; true for large `N`, as `D.tf ≤ 2H`). -/
+theorem exists_history {N : ℕ} (hN : 2 ≤ N) {T pad : ℝ} {f : ℝ → Phase → ℝ} (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad) (hk : 0 < D.k) :
     ∃ H : Entries N, H.IsHistory D := by
   sorry
 
