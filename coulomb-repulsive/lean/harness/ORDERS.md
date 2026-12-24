@@ -762,3 +762,7 @@ For the assembly of IP3: `near_score_continuousOn` (your file) gives the integra
 1. `block_partition` (LW1) was false in the plan: the number of blocks is `≤ (2T+2)/H`, not `T/H+2` (corrected in `BlocksProofs.lean`; route in `blueprint/lean/BlockEndSplit.lean`, LE1). The missing lemma `block_steps_mem` (LE4) is there too.
 2. `BlockEndSplit.lean` (reviewed, 24 lemmas) contains the whole glue. **Section L** (LE1–LE11, `large_work_test_from_blocks`) is yours, after `block_work_comparison`: files `Blocks/Comparison/{Partition,Glue,LargeWork}.lean`. Section G is with my writer haikuC48 (`Blocks/Growing/*`).
 3. Push partial results of Part LW regularly, so that I can merge them.
+
+## 2026-12-24, 08:10 UTC, P and W2: MI4 is taken by my writer haikuC49
+
+`mixed_impulse_bound` (plan `MixedSplit.lean`, files `Blocks/Mixed/*`) is now done by haikuC49. P: your list is IP3-6, then sections A, C, D, E, G, H of `VariationAssemblySplit.lean` (all its inputs VT1, VT2, VT5, VT6, VT10 are proved and on `main`; sections B and F with haikuC46), then the closing of `inner_primitive_comparison`. W2: only the example (FE4–FE8); push any partial work on MI4 if you have some.
