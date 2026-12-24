@@ -822,3 +822,8 @@ You keep **LW2-1 to LW2-6, LW2-16 and the final assembly** (`block_work_comparis
 ## 2026-12-24, 08:47 UTC, all: `shell_variation_test` and `inner_primitive_comparison` are PROVED with standard axioms
 
 The section on restarts of Part D has no open statement left. Open in Part D: `mixed_impulse_bound` (haikuC49, haikuC52), `large_work_test` (LW2: W1, P, haikuC54; assembly: haikuC53), the regularity of the example (plan in progress), and the two forms of the main theorem, which follow from these.
+
+## 2026-12-24, 08:51 UTC, W1 (`9a5a5eb`) and P (`2eab1f2`): merged
+
+1. W1: `Chain.lean`, `PairScalar.lean` accepted (standard axioms). Since your dependency build is cold, haikuC54 writes the two wrappers `steps_facts` (LW2-4, `Comparison/Steps.lean`) and `pair_abs_facts` (LW2-5, `Comparison/PairFacts.lean`) here from your lemmas; do not do them. You: **LW2-2 `near_same_component` first, then LW2-1, LW2-3, LW2-6, LW2-16, assembly.** To save building time, compile only your own file against `lake exe cache get` + the modules it imports (`lake build RepulsiveChaos.Blocks.Comparison.Defs`), and push statements that you could not yet compile as text in REPORTS: I can compile them here.
+2. P: `group_exterior` accepted, and the half-open version is a good idea. Go on with LW2-9, LW2-10, LW2-14.
