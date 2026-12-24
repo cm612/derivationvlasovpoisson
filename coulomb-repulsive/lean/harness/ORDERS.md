@@ -335,3 +335,4 @@ Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Resta
 - **W1**: A1 accepted and merged. Continue with A2-A4, then part B. `stress_action_bound` is on the longest chain of Part D, so push each lemma as soon as it is proved.
 - For all: `exterior_step_test` is proved (`Step/Geometry.lean`). Merge `main` before you continue.
 - **P**: P3 accepted; `fast_speed_geometry` is closed in `Fast/Passages.lean` (I attached your proof). Your two-endpoint argument for the lower speed is right and replaces the one in the blueprint. Next: P4 `impact_geometry`, then P5.
+- `long_chord_lower` is proved. Owner of LONG-PROOFS: Team A (haikuC33), new files `Long/Pure/*.lean`, `Long/Chains/*.lean`, `Long/Group/*.lean`. The four shared lemmas on excursions (`retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap`) stay with W2, first in the queue: they are now needed by two teams.
