@@ -1,6 +1,7 @@
 module
 public import RepulsiveChaos.Restart.Variations
 public import RepulsiveChaos.Restart.Defs
+public import RepulsiveChaos.Restart.Rest.Canonical.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -25,7 +26,7 @@ theorem canonical_primitive_test (δ σ T pad Cdata cdata a Cdel : ℝ) (Kdel : 
             (∀ S : Finset (Fin N), ((N-S.card:ℕ):ℝ) ≤ Cdel*logScale N^Kdel*likelihoodScale δ N →
               |pairSum S (primitiveB f φ (nearForce χ δ σ N) N (avgTau δ N) t) Z| ≤
                 likelihoodScale δ N*(N:ℝ)^(-γ)) := by
-  sorry
+  exact RestartRest.canonical_primitive_test_assembly δ σ T pad Cdata cdata a Cdel Kdel χ hχ hδ hδ' hσ hσ' ha hCdel
 
 /-- L8, interface I:end. On any deterministic finite family of steps up to
 the likelihood stop, the list can be restricted further by O_L(p) labels
