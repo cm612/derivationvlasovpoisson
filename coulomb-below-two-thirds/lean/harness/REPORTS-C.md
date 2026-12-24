@@ -21,3 +21,11 @@ No nodes closed in this batch. No proof files submitted, axiom checks or heartbe
 * VisitTest.meanSharp uses D′/2, hence at most 8 times mean₂. Integration of the truncated kernel on the line gives 4/D′². With slab multiplicity R on [0,3T′] the double integral is at most 12T′R²/D′². Using S=261000 at both endpoints gives n=518326, m=97591, m_J=50602, m†=77709, ρ=−175716, χ†=35738. Margins in L10346–53 are 2724,60,22606,63,61. The forest gain at both interpolation endpoints is 60 before losses. Retain a smaller enlargement in the weighted tube construction for later sampling. FinalList.mass and long_tubes use the same enlargement.
 
 C1 is preparing history invariance, C2 the bounded-set virial estimate, C3 tube scales and C4 disjoint tuple counting. C5 next takes the far-row scale identities and C6 the positive multiplier row estimate. No conditional theorem is claimed as closed.
+
+## 2026-12-24 20:47 UTC — tuple counts and the radius of the centred row
+
+No frozen node closed. Added Section7/Proofs/ArrProbeCount.lean and Section7/Proofs/OutFarScales.lean. An independent auditor built both whole files and checked the nine declarations. arr_family_disjoint uses only propext. The other eight use propext, Classical.choice and Quot.sound. No heartbeat overrides.
+
+* C4 proved the factorial bound from a prescribed-family bound, using measurable supersets. In arr_probe_count_of_mean, hfixed still requires the probability of the intersection for each injective family to be at most (ENNReal.ofReal a * q)^k. Here q denotes the enlarged coarse-event measure and a is the probe factor. C4 next proves independence for the disjoint coarse tuples.
+* C5 proved r₀³ = qp and both exact Bernstein identities. The next file applies xt_row_final to the whole source list.
+* C1 is checking the history construction. C2 has a virial draft and is preparing the near projections. C3 has drafted the slab comparisons. C6 has drafted the multiplier row reduction. Those files are unverified. The initial ChaosF build hit a missing Group.olean while two builds overlapped and was stopped. The dependency build is continuing. No new statement changes requested since the first audit.
