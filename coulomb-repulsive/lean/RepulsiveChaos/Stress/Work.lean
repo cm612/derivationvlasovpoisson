@@ -4,6 +4,8 @@ public import RepulsiveChaos.Stress.Rest.Growing.Defs
 public import RepulsiveChaos.Stress.Rest.Growing.Transition
 public import RepulsiveChaos.Stress.Rest.Growing.Assembly
 public import RepulsiveChaos.Stress.Rest.Removable.Defs
+public import RepulsiveChaos.Stress.Rest.Removable.NominalAssembly
+public import RepulsiveChaos.Stress.Rest.Removable.JumpTransition
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -38,6 +40,6 @@ theorem removable_work_bound (D Delta sigma B delta' Cinput Cbump Cext : ℝ)
       ∀ m : ℝ → Finset (Fin n), GrowingList p m → growingExterior p a m ≤ Cext*p.k →
       ∀ b : RemovableBumps, b.Valid p Cbump →
       |signedGrowingWork p a m (removableTest p b)| ≤ C*workScale p delta' := by
-  sorry
+  exact removable_work_bound_of_jump D Delta sigma B delta' Cinput Cbump Cext hDelta hD hsigma hsigma' hB hd' hd'' hC hbump hext (StressRest.jump_transition sigma B hsigma hsigma' hB)
 
 end RepulsiveChaos
