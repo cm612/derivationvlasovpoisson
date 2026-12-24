@@ -294,3 +294,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior uniform volume factors and vanishing multiplicative correction
 `posterior_volume_factors`, `posterior_error_eventually`, `posterior_factor_tendsto_one` standard axioms. The two exact volume ratios are bounded by exp(C(N^(-.439)+2N^(-.029))), and the Gaussian/error correction tends to one including the relative exponential loss.
+
+### W1 — B posterior selected rows
+`selected_row_affinity` standard axioms only. Handles both the arbitrary-translate mixture and the full-observation case (unobserved configuration subsingleton) from each actual retained fit.
