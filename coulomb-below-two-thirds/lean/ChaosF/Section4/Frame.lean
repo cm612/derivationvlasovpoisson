@@ -1,0 +1,177 @@
+module
+
+public import ChaosF.Section4.FrameDefs
+
+/-! # Part F, Sections 4 to 9: the assembly (nodes F-H1 to F-H12)
+
+The chain is: `run_exists` (Section 3), `contact_lists` and `contact_count` (Section 4), `step_comparison` (Section 4), `mid_step` (Section 5), `fine_work` (Sections 6 to 8),
+`macro_score`, `omitted_work` (Section 9), `near_work` = `main`, `outer_work` = `outer`, `stop_removed`.
+Constants: `Λ` is always `C L^m`; the constants of the lists are chosen before those (`C'`, `m'`) of the sublists for which the estimates are used, so that lists can be intersected.
+-/
+
+@[expose] public section
+
+namespace ChaosF
+
+open MeasureTheory Set Classical
+open scoped ENNReal
+
+/-! ## Tested events -/
+
+/-- Two tested statements hold together (with one more power of `N` tests). -/
+theorem Tested.and {N : ℕ} (hN : 2 ≤ N) {E : Env} {a a' : ℝ} (ha : a + 1 ≤ a') {mt mt' : ℕ} {Q Q' : (ℝ → Config N) → ℝ → Prop} (h : Tested E a' mt Q) (h' : Tested E a' mt' Q')
+    (hp : 1 ≤ likelihoodScale N) : Tested E a (max mt mt' + 1) (fun Z te => Q Z te ∧ Q' Z te) := by
+  sorry
+
+/-- A tested statement holds for the Newton flow at all observation times up to the stop, outside a small probability. -/
+theorem Tested.prob (pad Cf cf B a : ℝ) (hB : 0 < B) (ha : B + 1 ≤ a) (mt : ℕ) :
+    ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : (ℝ → Config N) → ℝ → Prop, Tested E a mt Q →
+      productLaw E.f 0 N {Z₀ | ∃ te ∈ obsMesh E.T N, te ≤ General.stopTime (E.K N) E.f E.T (B * likelihoodScale N) Z₀ ∧ ¬ Q (fun t => particleFlow E.ζ E.β t Z₀) te} ≤
+        ENNReal.ofReal (Real.exp (-(a - B - 1 / 2) * likelihoodScale N)) := by
+  sorry
+
+/-- The lengths of the partition. -/
+theorem partition_lengths (T : ℝ) (hT : 0 < T) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ nOuter T N ∧ 1 ≤ nInner T N ∧ 1 ≤ nAvg T N ∧
+      blockLen T N ∈ Icc (scBigH N / 2) (scBigH N) ∧ outerLen T N ∈ Icc (sch1 N / 2) (sch1 N) ∧ innerLen T N ∈ Icc (scH N / 2) (scH N) ∧ avgLen T N ∈ Icc (scTau N / 2) (scTau N) ∧
+      blockLen T N = nOuter T N * outerLen T N ∧ outerLen T N = nInner T N * innerLen T N := by
+  sorry
+
+/-- The smooth force `\widetilde K_ρ` exists, with uniform constants. -/
+theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :
+    ∃ Bs : ℕ → ℝ, ∀ β, BetaRange β → ∀ N : ℕ, 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt := by
+  sorry
+
+/-! ## Section 3 on all blocks -/
+
+/-- **Section 3**: on all blocks there are omitted sets and histories with the conclusions of Section 3. -/
+theorem run_exists (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ r : RunConst, r.Pos ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∃ R : Run N, R.Valid E Z te pad Cf cf r := by
+  sorry
+
+/-! ## Section 4 -/
+
+/-- **Lemma `C:contact`** (L3166-3350), with the sharpened number of omissions (L3466-3474). -/
+theorem contact_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
+        let I := R.inner E Z te j
+        let Λ := C * logScale N ^ m
+        -- 1. regular components, and the position errors of all regular labels
+        (∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
+          (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2) ∧
+        (∀ i, i ∉ I.J → ∀ u ∈ Icc I.a I.b, ∀ back, ‖(Z u i).1 - (I.ref E Z back u i).1‖ ≤ (N : ℝ) ^ (-c) * I.d ∧
+          ‖(Z u i).1 - ((Z (I.from' back) i).1 + (u - I.from' back) • (Z (I.from' back) i).2)‖ ≤ (N : ℝ) ^ (-c) * I.d) ∧
+        -- 2. the physical components meeting `𝓤`
+        ((I.touched Z).card : ℝ) ≤ Λ * pPlus (scH N) N ∧
+        -- 3. the retained list
+        ∃ S : Finset (Fin N), I.IsList Z Λ m₁ S ∧
+          (∀ back, ∀ i ∈ S, ∀ i', i' ≠ i → (∃ u ∈ Icc I.a I.b, ‖(I.ref E Z back u i).1 - (I.ref E Z back u i').1‖ ≤ I.d / 2) → i' ∈ I.comp Z i) ∧
+          (∀ u ∈ Icc I.a I.b, ∀ x : Pos, ((S.filter fun i => ‖(Z u i).1 - x‖ ≤ I.d).card : ℝ) ≤ C ∧ ∀ back, ((S.filter fun i => ‖(I.ref E Z back u i).1 - x‖ ≤ I.d).card : ℝ) ≤ C) ∧
+          ∀ i ∈ S, (∫ u in I.a..I.b, ∑ k ∈ Finset.univ.erase i, charge N / max I.d ‖(Z u i).1 - (Z u k).1‖ ^ 3) ≤ Λ * (I.h * charge N / I.d ^ 3) ∧
+            ∀ back, (∫ u in I.a..I.b, ∑ k ∈ Finset.univ.erase i, charge N / max I.d ‖(I.ref E Z back u i).1 - (I.ref E Z back u k).1‖ ^ 3) ≤ Λ * (I.h * charge N / I.d ^ 3) := by
+  sorry
+
+/-- **`ag:count`** (L3352-3464): the number of labels of the physical components meeting `𝓤`, summed over the inner steps of a block. -/
+theorem contact_count (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
+        ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l), (((R.inner E Z te j).touched Z).card : ℝ) ≤
+          C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
+  sorry
+
+/-- **Lemma `S:step`** (L3498-4169), in both directions. -/
+theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
+        let I := R.inner E Z te j
+        ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ back,
+          (∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * scH N) ∧
+          ∑ i ∈ S, I.err E Z back i ≤ C * logScale N ^ m * (scH N * CPlus (E.ε N) (scH N) (scd N) N) ∧
+          ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
+            |I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-! ## Section 5 -/
+
+/-- **Section 5**: the averaged force.  The sums `𝒫_t` over a canonical list, defined by the configuration at `t` alone, are small, and on each inner step the reference work of `K^mid` is
+`𝒫_a - 𝒫_b` up to `≪ p h`. -/
+theorem mid_step (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → ∃ canon : ℝ → Config N → Finset (Fin N),
+        Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
+          let Pr := fun t => pairSum (canon t (Z t)) (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) t) (Z t)
+          |Pr 0| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧ |Pr te| ≤ (N : ℝ) ^ (-c) * likelihoodScale N ∧
+          ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+            ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
+              |I.work E (midK χ Kt N) S' (I.ref E Z false) - (Pr I.a - Pr I.b)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-! ## Sections 6 to 8 -/
+
+/-- **Lemma `new:sum`** (Sections 6 to 8, L5333-9907): on each averaging interval the reference works of the fine force on the inner steps sum to `≪ p τ`. -/
+theorem fine_work (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ Kt : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt →
+        Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
+          ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
+            ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
+              ∀ g : ℕ, |∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nAvg T N * nInner T N) = g),
+                (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) := by
+  sorry
+
+/-! ## Section 9 -/
+
+/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
+noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
+  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
+
+/-- **`macro:score`** (L9911-11178): on intervals of length about `N^{-0.160558}` the score work inside the fixed sets of the blocks is `≪ p` times the length. -/
+theorem macro_score (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
+        ∀ g : ℕ, |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / ⌈powScale (-160558) N / blockLen T N⌉₊ = g), R.scoreWork E Z te l| ≤
+          (N : ℝ) ^ (-c) * (likelihoodScale N * powScale (-160558) N) := by
+  sorry
+
+/-- **Work on the omitted labels** (L11180-11272): the pairs with an endpoint outside the lists contribute `≪ p`; and `eq:omittedabs`. -/
+theorem omitted_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
+        ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
+          ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
+            |(∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)) - ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (R.inner E Z te j).work E (nearK E χ N) (S' j) Z| ≤
+              (N : ℝ) ^ (-c) * likelihoodScale N ∧
+            ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
+              ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),
+                charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖ * min 1 (‖(Z u i).1 - (Z u i').1‖ + ‖(Z u i).2 - (Z u i').2‖)) ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+  sorry
+
+/-- **`main`** (L11274-11310): `|∫_0^t Q_u(K^R) du| ≪ p`. -/
+theorem near_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
+  sorry
+
+/-- **The force above `R`, at a fixed time** (L4173-4180): `|Q_t(K_ε - K^R)| ≤ C a p` with confidence `a ≥ 1`, `C` independent of `a`. -/
+theorem outer_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 1 ≤ a → ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
+  sorry
+
+/-- **`outer`** (L4180-4187): the time integral, with a constant independent of `B` in front of the last integral. -/
+theorem outer_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
+          (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
+            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
+  sorry
+
+/-- **Removal of the stop** (L11312-11326): the second claim of the main theorem for large `N`. -/
+theorem stop_removed (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad Cf cf : ℝ) (hT : 0 < T) (hpad : 0 < pad) :
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
+  sorry
+
+end ChaosF

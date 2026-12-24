@@ -1,6 +1,7 @@
 module
 
-public import ChaosF.Section3.SamplingDefs
+public import ChaosF.Section3.Proofs.ForestRate
+import ChaosF.Section3.SamplingDefs
 
 /-! # Part F, Section 3: additional sampling on a block (L1494-1706; nodes F-G10 to F-G13)
 
@@ -68,8 +69,8 @@ theorem one_list_counts (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (
 theorem forest_rate :
     ∃ κ : ℝ, 0 < κ ∧ ∀ β : ℝ, BetaRange β → ∀ N : ℕ, 1 ≤ N → ∀ g ∈ Icc cStar EStar, ∀ U₂ k : ℝ, 0 < U₂ → 0 ≤ k →
       N * (forestListSize β N k g U₂ 1 * (theta2 N g / max 1 U₂ * (theta2 N g * sc eW N / J2 N g) ^ 2 * U₂ * sc (-(v1 g) * eP) N ^ 3)) ≤
-        k / likelihoodScale N * sc ((2 * cStar - g - κ) * eP) N := by
-  sorry
+        k / likelihoodScale N * sc ((2 * cStar - g - κ) * eP) N :=
+  ChaosF.Proofs.forest_rate_proof
 
 /-- **The two forest estimates** (L1657-1706).  First, at most `C k P^{(2c_*-g)_+}` disjoint connected bounded sets qualify, relative to any `2k` velocities.  Second, at `g = E_*`, a set of
 `n ∈ [k/2, k]` labels cannot be built from at most `γ k` ordinary and auxiliary roots.  The constant `γ` depends only on the exponents, not on the

@@ -26,3 +26,4 @@ import ChaosF.Section3.Sampling
 import ChaosF.Section3.Regular
 import ChaosF.Section3.WorkBounds
 import ChaosF.Section3.Mixed
+import ChaosF.Section4.Frame
