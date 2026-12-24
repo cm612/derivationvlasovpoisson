@@ -258,3 +258,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior integrated affinity
 `integrate_local_affinity` and `integrate_discard` checked standard axioms. The row-bound integrates by Tonelli and Cauchy–Schwarz over the observed configurations; the discard estimate applies on the product of parameter and observation measures.
+
+### W1 — B posterior log-likelihood interface
+`posteriorP0Log_mod_measurable`, `posteriorP1Log_measurable`, `posteriorFullDensity_exp_log`, `posteriorQDensity_exp_log` checked standard axioms. Using the already certified collision-free modification of the flow makes the density identity exact, including on the null collision set.
