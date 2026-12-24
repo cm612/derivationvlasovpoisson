@@ -988,3 +988,5 @@ S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselect
 S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset law. Kernel checked.
 
 S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
+
+S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Kernel checked.
