@@ -4,6 +4,8 @@ public import ChaosF.Barrier.Force
 public import ChaosF.Barrier.Flow.Kernel
 public import ChaosF.Barrier.Flow.Density
 public import ChaosF.Barrier.Flow.Assembly
+public import ChaosF.Barrier.ClosePair
+public import ChaosF.Barrier.ClosePairUncut
 
 /-! # Part F, Section 13: a limitation on the probability bound (`thm:tailbarrier`, `thm:gaussianbarrier`)
 
@@ -72,8 +74,8 @@ theorem tail_barrier_pair (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ :
     (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (A : ℝ) (hA : 0 < A) :
     ∃ (t : ℕ → ℝ) (c : ℝ) (N₀ : ℕ), (∀ N, 1 ≤ N → 0 < t N) ∧ Tendsto t atTop (𝓝 0) ∧ 0 < c ∧
       ∀ N : ℕ, N₀ ≤ N →
-        LikelihoodTail N (barrierForce σ ζ (ε N)) f (t N) (A * p N) (c * (N : ℝ)⁻¹ * p N ^ (-6 : ℤ)) := by
-  sorry
+        LikelihoodTail N (barrierForce σ ζ (ε N)) f (t N) (A * p N) (c * (N : ℝ)⁻¹ * p N ^ (-6 : ℤ)) :=
+  BarrierProofs.tail_barrier_pair_of ζ hζ σ hσ hσ' p ε hp hplim hε hεlim T pad C₀ c₀ f hf A hA
 
 /-- The remark L13371-13375: at `ε = q` the confidence `exp(-cp)` is impossible for every `c > 0` as soon as `(log N)³ = o(p)`, `p = o(N)`. -/
 theorem tail_barrier_at_q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (p : ℕ → ℝ)
@@ -104,8 +106,8 @@ theorem gaussian_barrier_uncut (a : ℝ) (ha : 0 < a) (ha' : a < 1) (γ : ℝ) (
     (f : ℝ → Phase → ℝ) (hf : ThermalData γ T pad C₀ c₀ f) (A : ℝ) (hA : 0 < A) :
     ∃ (t : ℕ → ℝ) (c : ℝ) (N₀ : ℕ), TimesToZero t ∧ 0 < c ∧ ∀ N : ℕ, N₀ ≤ N →
       LikelihoodTail N (CoulombCutoff.coulombKernel 1) f (t N) (A * (N : ℝ) ^ a)
-        (c * (N : ℝ)⁻¹ * ((N : ℝ) ^ a) ^ (-3 : ℤ)) := by
-  sorry
+        (c * (N : ℝ)⁻¹ * ((N : ℝ) ^ a) ^ (-3 : ℤ)) :=
+  BarrierProofs.gaussian_barrier_uncut_of a ha ha' γ hγ T pad C₀ c₀ f hf A hA
 
 /-- The last remark of Section 13: at `ε = q`, Maxwellian case, `(log N)² = o(p)`, `p = o(N)`. -/
 theorem gaussian_barrier_at_q (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (σ : ℝ) (hσ : 0 < σ) (hσ' : σ < 1) (p : ℕ → ℝ)
