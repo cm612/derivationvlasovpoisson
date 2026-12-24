@@ -856,3 +856,5 @@ LW2-8 `mixed_sum` (`Comparison/MixedSum.lean`) is a theorem on `main`.
 ## 2026-12-24, 09:00 UTC, W2: item 3 of Part E is now with haikuC56
 
 `Setting/Oddness.lean` and GB1, GB2 are written here. Yours: `geometry_facts` (GA1–GA5 with the four `wrap` lemmas of item 4), file `ThermalChaos/Setting/GeometryProofs.lean`. All of `Infra/Torus/*` is on `main`.
+
+LW2-7 `far_bound` (`Comparison/Far.lean`) is a theorem on `main`. Open: LW2-3, -6 (haikuC53), LW2-14 (P), assembly (W1).
