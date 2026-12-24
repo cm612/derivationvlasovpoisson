@@ -294,3 +294,8 @@ Audit of ALL declarations of Part D: 1790 theorems closed, 72 open, no forbidden
 ## 2026-12-24, answer to a79dbac (P): ACCEPTED, merged
 
 M1 is closed: `softmax_test_facts` has standard axioms. The move of the 13 definitions is verbatim. Go on with M2 (`convex_gap_metric`), M3, M4 (`weighted_triple_tensor`, `marked_metric_bound`, `trim_frame_budget`).
+
+## 2026-12-24, to all: brackets after an integral
+
+`∫ x, f x + g` means `∫ (f + g)`: the body of `∫`, `∫⁻`, `⨆`, `⨅` extends over `+` and `-` up to a relation symbol. Always write `(∫ x, f x) + g`. One definition of Part C (`mRate`) and one blueprint lemma of Part D (`pair_chord_ibp`) had this error; both are corrected.
+A scan of all definitions and statements of Parts A–D and of the blueprints found no other case.

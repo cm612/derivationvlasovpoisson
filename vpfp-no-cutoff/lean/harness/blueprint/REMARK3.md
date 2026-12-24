@@ -184,3 +184,8 @@ note's L189-190 claim for the forward solutions. Proof: literally `forward_part_
 
 For `R < 0` the indicator `‖v‖ < R` is empty while `R^10 > 0`, and the inequality fails (counterexample of haikuC28: `R = -1`, `E = 0`,
 `χ'(x) = (1 + sin x₁)/2`, `v = (-1/2,0,0)`). Hypothesis `0 ≤ R` added; the unused argument `χ : ℝ → ℝ` removed. The only use is with `R ≥ 2`. No claim of the paper is concerned.
+
+## Correction (2026-12-24): brackets in `mRate`
+
+`∫⁻ x, f x + K` is parsed as `∫⁻ (f + K)`: the diffusion term of `mRate` was inside the integral over the cell, so `mRate = ⊤` on the whole space and `mR_rate_bound` was false there. Now
+`10 * (∫⁻ |E| j) + 110 σ (∫⁻ |v|^8 q)`, as in the paper (L307-308). Found by haikuC28. No theorem proved before used `mRate`.
