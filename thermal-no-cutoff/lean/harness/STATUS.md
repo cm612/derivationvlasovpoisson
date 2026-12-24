@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 16 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 17 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -13,7 +13,7 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |
 | OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE PROVED: `remainder_proxy` closed; OH `Exponential.lean` PROVED with OG as input (haikuC60) |
 | Flow FA, FB, FC | `Infra/Flow/{Local,Lifetime,Energy,Exit}.lean` | FA, FB PROVED: `local_particle_flow`, `lifetime_facts` closed; FC PROVED up to `geometry_facts` and `green_bounds` (`fc_finite_lifetime_close_of`); FD1–FD4 PROVED (`Regularized.lean`, `RegularizedPath.lean`; Green bounds as inputs), FD5, FD6 PROVED (`Open.lean`, `Measurable.lean`), FD7–FD11 in progress (dot P) |
-| Equilibrium EA, EF | `Setting/Equilibrium/{Gaussian,Norm,TrapExample}.lean`, FE6 `Infra/Flow/Potential.lean` | EA PROVED up to FE6, `mu_probability` closed; rest in progress (haikuC59) |
+| Equilibrium EA, EF | `Setting/Equilibrium/{Gaussian,Norm,TrapExample}.lean`, FE6 `Infra/Flow/Potential.lean` | EA, FE6 PROVED, `mu_probability`, `thermalNorm_facts` closed; EF in progress (haikuC59) |
 | Equilibrium EB, EC, EE | `Setting/Equilibrium/{Potential,Regular,TorusCase}.lean` | EE PROVED, `torus_equilibrium` closed; EB, EC in progress (haikuC57) |
 | Green GF | `Infra/Smooth/{Lower,TrapPositive,TorusPositive}.lean` | haikuC60 after OH |
 | OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | OF1–OF3 PROVED: `entropy_tensorisation` closed; OF4, OF5, OG in progress (haikuC58) |

@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Setting.Equilibrium.Norm
 public import ThermalChaos.Setting.Equilibrium.Gaussian
 public import ThermalChaos.Setting.Equilibrium.TorusCase
 public import ThermalChaos.Setting.EquilibriumDefs
@@ -20,8 +21,8 @@ theorem thermalNorm_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     (β C : ℝ) (hβ : 0 < β) (hC : 0 < C) (ρ : Position g → ℝ)
     (hρ : probabilityDensity g C ρ) :
     Integrable (fun x : Position g => thermalShape g s β ρ x.val) (positionMeasure g) ∧
-      0 < thermalNorm g s β ρ := by
-  sorry
+      0 < thermalNorm g s β ρ :=
+  EquilibriumProofs.thermalNorm_facts_proof g hg s β C hβ hC ρ hρ
 
 /-- S2: finite uniform potential and gradient for bounded density, independent of sign. -/
 theorem potential_bounds (g : Geometry) (hg : ValidGeometry g) (C : ℝ) (hC : 0 < C) :
