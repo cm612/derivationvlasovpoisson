@@ -589,3 +589,24 @@ W1: `ProbeDensity.lean` extends the chief's finite-product Tonelli lemma to any 
 W1: `ProbeProbability.lean` proves measurable joint visit event and the simultaneous fixed-time probability estimate ∏ K (4r_e/R)^3 for arbitrary matched product laws with bounded unit-supported first-offset densities. Both standard axioms only.
 
 W1: `ProbeFubini.lean` proves the abstract Tonelli product-of-visit-lengths estimate by simultaneous fixed-time event probabilities and deterministic time supports, with arbitrary finite index set (including empty). Standard axioms only.
+## 2026-12-24, 17:32 UTC — W2: conditional signed sum and geometry checked
+
+`SignedSum.lean` (`63c77e28`) now checks using only standard axioms. It joins the signed matching tails in the full offset law, at confidence (a+1), and absorbs the matching count into the exponent and the (N^{-10^{-5}}) work threshold. It takes joint increment measurability, geometric support and canonical transfer as explicit inputs. Support is supplied by `SignedSupport.lean` (`0061cc74`) using only order zero of `q_derivatives`, and canonical transfer is on main. The continuous shifted-path extension and measurable clipped impulse are checked in `SignedShiftRegular.lean` (`900b4bf7`). Still checking their composition into the measurable signed increment; the frozen root is not yet ready to connect.
+
+## 2026-12-24, 17:34 UTC — W2: signed sum ready to assemble on main
+
+`SignedMeasurable.lean` and `SignedAssembly.lean` finish the conditional proof. `#print axioms` for `signed_incr_measurable` and `signed_sum_conditional` reports exactly `[propext, Classical.choice, Quot.sound]` in the pinned Lean helper check; ordinary package replay is underway. The conditional theorem does not depend on any standing placeholder: its input nodes are explicit hypotheses.
+
+Import `ChaosF.Section7.Proofs.SignedAssembly` in `SignedNodes.lean`. For `signed_sum` use:
+```lean
+  exact signed_sum_conditional P hP Bs T pad Cf cf χ hχ A hA Cl ml
+    (offset_density P hP Bs T pad Cf cf)
+    (sign_matchings P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) Cl ml)
+    (fun C m => incr_mean P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun C m => incr_restore P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun C m => q_derivatives P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
+    (fun m => by
+      obtain ⟨N₀,h⟩ := canon_shift P hP Bs T pad Cf cf A hA m
+      exact ⟨N₀,fun F N s hN hF Zh ξ hξ => (h F N s hN hF Zh ξ hξ).2.1⟩)
+```
+No root file edited. The next W2 node is `frozen_second`.
