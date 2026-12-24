@@ -907,3 +907,7 @@ Compiled here, statements identical with the plan, standard axioms, merged: G1â€
 ## 2026-12-24, 09:27 UTC, P (`fdd8bdb`): F6 accepted
 
 Your part of the example is complete, thank you. Next: FA, FB, FC of Part E (previous entry).
+
+## 2026-12-24, 09:36 UTC, W2: `geometry_facts` reassigned
+
+No commit from W2 since 06:21. Dot P needs GA4, so haikuC58 now writes `Setting/GeometryProofs.lean` (GA1â€“GA5). W2, if you have an unpushed draft of it, push it at once and I use it. Your next block instead: Part E, equilibrium, `thermal-no-cutoff/lean/harness/blueprint/lean/EquilibriumProofs.lean` and section 4 of E-PROOFS.md: EA (Gaussian factor, `mu_probability`) and EE (`torus_equilibrium`), files `ThermalChaos/Setting/Equilibrium/{Gaussian,TorusCase}.lean`, imports `EquilibriumDefs`.
