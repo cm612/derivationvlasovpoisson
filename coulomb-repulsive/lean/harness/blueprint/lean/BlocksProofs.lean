@@ -1,4 +1,4 @@
-import RepulsiveChaos.Blocks.Endgame
+import RepulsiveChaos.Blocks.Truncate
 
 /-!
 # BLOCKS-PROOFS (blueprint): statements only
@@ -590,36 +590,33 @@ end PartNR
 
 section PartEB
 
-/-- Entries up to time `t` (the trace that matters for a prefix `t`). -/
-noncomputable def entriesUpTo {N : ℕ} (es : List (GroupEntry N)) (t : ℝ) : List (GroupEntry N) :=
-  es.filter (fun e => decide (e.time ≤ t))
-
-/-- (EB1) The encounter bumps of the entries up to `t` form a valid removable family in the stress variables, with `Tnom = localTime δ N = H W/core`:
-centres `(x_j(0)/(H W), v_j(0)/W)` of the groups (distinct groups are not joined by a launch edge, so their free-coordinate distance is `> 100`: separation `≥ 1`), `bump i = ψ ⊗ ψ` (support in the phase ball of radius `10 √2 < 20`, derivatives `≤ Cbump(ψ)`),
-removal times `core · min(e.time, t)/W ∈ [0, p.T]` (the value for `e.time > t`, no removal inside, is excluded by `entriesUpTo`), `m = ♯ encounter entries ≤ ♯entries ≤ N(t) ≤ k`.
+/-- (EB1) For a trace whose entry times are all `≤ b.len` (the truncated block `b.cut t` with `es.take l`; there are no future entries), the encounter bumps form a valid removable family in the stress variables, with `Tnom = localTime δ N = H W/core`:
+centres `(x_j(0)/(H W), v_j(0)/W)` of the encountered groups (distinct launch groups are not joined by a launch edge, so their free-coordinate distance is `> 100`: separation `≥ 1`), `bump = ψ ⊗ ψ` (support in the phase ball of radius `10 √2 < 20`, derivatives `≤ Cbump(ψ)`),
+removal times `core · e.time/W ∈ [0, p.T]`, `m = ♯ encounter entries ≤ ♯ entries ≤ card (blockActive b es b.len) ≤ k`.
 Statement: there is `bu : RemovableBumps` with `bu.Valid p Cbump` and, for all `s ∈ [0,p.T]`, `z`:
-`(bumpW)² * (nominalRemovableTest Tnom bu (s,z)) = encounterBump ψ b (entriesUpTo es t) (core s/W) (core•z.1, W•z.2)` (up to the null set of removal times) and the same for `velGrad`.  [~120 lines] -/
+`(bumpW)² * (nominalRemovableTest Tnom bu (s,z)) = encounterBump ψ b es (core s/W) (core•z.1, W•z.2)` (up to the null set of removal times) and the same for `velGrad`.  [~120 lines] -/
 theorem encounter_bump_family (ψ : Pos → ℝ) (hψ : EntryBump ψ) :
-    ∃ Cbump : ℝ, 0 ≤ Cbump ∧ ∀ {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)), EntryTraceValid b es → ∀ t : ℝ,
-    ∀ p : StressParams, p.N = N → p.k = blockBudget b → p.T = t*bumpW b.δ N/coreRadius b.δ N →
-    (blockActive b es t).card ≤ blockBudget b →
+    ∃ Cbump : ℝ, 0 ≤ Cbump ∧ ∀ {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)), EntryTraceValid b es →
+    (∀ e ∈ es, e.time ≤ b.len) →
+    ∀ p : StressParams, p.N = N → p.k = blockBudget b → p.T = b.len*bumpW b.δ N/coreRadius b.δ N →
+    (blockActive b es b.len).card ≤ blockBudget b →
     ∃ bu : RemovableBumps, bu.Valid p Cbump ∧
       ∀ s ∈ Icc 0 p.T, ∀ z : Phase,
         (bumpW b.δ N)^2*nominalRemovableTest (localTime b.δ N) bu (s,z) =
-          encounterBump ψ b (entriesUpTo es t) (coreRadius b.δ N*s/bumpW b.δ N) (coreRadius b.δ N • z.1, bumpW b.δ N • z.2) := by
+          encounterBump ψ b es (coreRadius b.δ N*s/bumpW b.δ N) (coreRadius b.δ N • z.1, bumpW b.δ N • z.2) := by
   sorry
 
-/-- (EB2) Signed work of the encounter bumps (assembly, ~80 lines): `block_rescaling` (data `p, a, full, m` with `Cext`, `Cocc`) + `prefix_input_from_occupation` (`Cinput`) + `nominal_removable_bound` at `Tnom = localTime` (`p.T ≤ Tnom` since `t ≤ H`, `k ≤ Tnom` since `N^{1/6-δ/8} ≤ N^{5/12-1.01δ}`; `growingExterior ≤ Cext k H/W ≤ Cext k`) + EB1 + change of variables RS10
-for the bump instead of the score.  Conclusion in physical variables: `|blockSigned b es' t (fun u z => gradient (fun v => encounterBump ψ b es' u (z.1,v)) z.2)| ≤ C N^{δ/4} (k^{3/2} W s + k² s²)` with `es' = entriesUpTo es t`.
-(This is the bound that `growing_block_test` needs on the right side of `block_entry_count`.) -/
+/-- (EB2) Signed work of the encounter bumps (assembly, ~80 lines), at the END `t = b.len` of a block whose trace has all entry times `≤ b.len` (apply to `b.cut t`, `es.take l`): `block_rescaling` (data `p, a, full, m` with `Cext`, `Cocc`) + `prefix_input_from_occupation` (`Cinput`) + `nominal_removable_bound` at `Tnom = localTime`
+(`p.T ≤ Tnom` since `len ≤ H`, `k ≤ Tnom` since `N^{1/6-δ/8} ≤ N^{5/12-1.01δ}`; `growingExterior ≤ Cext k H/W ≤ Cext k`) + EB1 + change of variables RS10 for the bump instead of the score.  Conclusion in physical variables:
+`|blockSigned b es b.len (∇_v encounterBump ψ b es)| ≤ C N^{δ/4} (k^{3/2} W s + k² s²)`.  This is the bound that `block_entry_count` needs on its right side. -/
 theorem encounter_bump_work_bound (δ σ T pad Cdata cdata Cstar Cext Cocc : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump ψ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hCs : 0 < Cstar) (hext : 0 ≤ Cext) (hocc : 0 ≤ Cocc) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ=δ → b.σ=σ → b.Cstar=Cstar →
       RepulsiveData T pad Cdata cdata b.f → b.initial ∈ goodInitial δ σ → b.t₀ ∈ Icc 0 T → b.t₀+b.len ≤ T → 0 ≤ b.len → b.len ≤ blockH N →
       (∀ u ∈ Icc 0 b.len, ∀ i, ‖(blockPath b u i).1‖+‖(blockPath b u i).2‖ ≤ (N:ℝ)^3) →
-      ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b →
-        blockExterior b es t ≤ Cext*blockBudget b*blockH N → RegularOccupation b es t Cocc →
-        |blockSigned b (entriesUpTo es t) t (fun u z => gradient (fun v => encounterBump ψ b (entriesUpTo es t) u (z.1,v)) z.2)| ≤
+      ∀ es, EntryTraceValid b es → (∀ e ∈ es, e.time ≤ b.len) → (blockActive b es b.len).card ≤ blockBudget b →
+        blockExterior b es b.len ≤ Cext*blockBudget b*blockH N → RegularOccupation b es b.len Cocc →
+        |blockSigned b es b.len (fun u z => gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2)| ≤
           C*(N:ℝ)^(δ/4)*(((blockBudget b:ℝ))^(3/2:ℝ)*bumpW δ N*scatterS δ N+((blockBudget b:ℝ))^2*(scatterS δ N)^2) := by
   sorry
 
@@ -829,7 +826,7 @@ theorem bump_sum_identity (δ σ C₀ : ℝ) (ψ : Pos → ℝ) (hψ : EntryBump
         |blockSigned b es t (fun u z => gradient (fun v => encounterBump ψ b es u (z.1,v)) z.2)| + Cψ*bumpW δ N*blockExterior b es t := by
   sorry
 
-/-- (BE5) Assembly of `block_entry_count` (statement copied; the hypothesis `(blockActive b es t).card ≤ blockBudget b` is not used; the proof gives the bound with `blockExterior b es t ≤ Cext (N(t) H + mixed)` for `N(t) = card (blockActive b es t)` as hypothesis, which is the form the bootstrap needs):
+/-- (BE5) Assembly of `block_entry_count` (statement copied; the hypothesis `(blockActive b es t).card ≤ blockBudget b` is not used by the proof; it is applied to the truncated block `b.cut t` with `es.take l` (`Blocks/Truncate.lean`), so that the bumps of `es.take l` have no future entry and at most `k` bumps; the proof gives the bound with `blockExterior b es t ≤ Cext (N(t) H + mixed)` for `N(t) = card (blockActive b es t)` as hypothesis, which is the form the bootstrap needs):
 BE1 + BE2 + BE4: `N(t) ≤ |initial| + m₀ (encounterCount + velocityCount) ≤ (1+m₀) p + m₀ (Cext mixed/H + (|signed|/W² + Cψ ext/W))`. -/
 theorem block_entry_count_assembly (δ σ Cstar C₀ Cext : ℝ)
     (ψ : Pos → ℝ) (hψ : EntryBump ψ)
@@ -852,32 +849,6 @@ theorem block_entry_count_assembly (δ σ Cstar C₀ Cext : ℝ)
         C*(b.m₀:ℝ)*(mixedImpulse b es t/blockH N+
           |blockSigned b es t (fun u z => gradient
             (fun v => encounterBump ψ b es u (z.1,v)) z.2)|/(bumpW δ N)^2+
-          blockExterior b es t/bumpW δ N) := by
-  sorry
-
-/-- (BE6) RECOMMENDED FORM of `block_entry_count` (defect D-bump, md section 0): identical to the library statement except that the bumps are those of the entries up to `t` (`entriesUpTo es t`), so that at most `k` bumps occur and `encounter_bump_family`/`nominal_removable_bound` apply; (original BE5 docstring: the hypothesis `(blockActive b es t).card ≤ blockBudget b` is not used; the proof gives the bound with `blockExterior b es t ≤ Cext (N(t) H + mixed)` for `N(t) = card (blockActive b es t)` as hypothesis, which is the form the bootstrap needs):
-BE1 + BE2 + BE4: `N(t) ≤ |initial| + m₀ (encounterCount + velocityCount) ≤ (1+m₀) p + m₀ (Cext mixed/H + (|signed|/W² + Cψ ext/W))`. -/
-theorem block_entry_count_prefix (δ σ Cstar C₀ Cext : ℝ)
-    (ψ : Pos → ℝ) (hψ : EntryBump ψ)
-    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (hCs : 0 < Cstar) (hC₀ : 0 < C₀) (hext : 0 < Cext) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-    ∀ b : PhysicalBlock N, b.δ=δ → b.σ=σ → b.Cstar=Cstar → b.C₀=C₀ →
-      b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N →
-    ∀ es, EntryTraceValid b es →
-      (initialBlockSet b).card ≤ (1+b.m₀:ℕ)*likelihoodScale δ N →
-      (∀ i ∉ initialBlockSet b, (launchGroup δ (blockInitial b) i).card ≤ b.m₀) →
-    ∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b →
-      blockExterior b es t ≤ Cext*(blockBudget b*blockH N+mixedImpulse b es t) →
-      (∀ e ∈ es, e.time ≤ t → ∀ j, e.cause = EntryCause.velocity j →
-        blockH N ≤ Cext*(∫ u in Icc 0 e.time,
-          ∑ i ∈ blockActive b es u, ∑ l ∈ e.labels.filter (fun l =>
-            l ∉ blockActive b es u ∧ pairDist (blockPath b u) i l ≤ groupRadius N),
-            physicalPairForce δ σ (blockPath b u) i l)) →
-      ((blockActive b es t).card:ℝ) ≤ (1+b.m₀:ℕ)*likelihoodScale δ N +
-        C*(b.m₀:ℝ)*(mixedImpulse b es t/blockH N+
-          |blockSigned b es t (fun u z => gradient
-            (fun v => encounterBump ψ b (entriesUpTo es t) u (z.1,v)) z.2)|/(bumpW δ N)^2+
           blockExterior b es t/bumpW δ N) := by
   sorry
 
@@ -907,21 +878,22 @@ theorem launch_event_transfer (δ σ T pad Cdata cdata B : ℝ) (hδ : 0 < δ) (
                 ‖freePosition (particleFlow δ σ t₀ Z) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3 := by
   sorry
 
-/-- (GB2) Abstract first-hit bootstrap for a right-continuous nondecreasing step function with finitely many jumps: if the cap propagates from the left limit,
-`(∀ u ∈ Ico 0 t, n u ≤ K) → n t ≤ K`, then `n t ≤ K` on `[0,len]`.  (First time `τ` with `n τ > K`: `inf` exists, `n u ≤ K` for `u < τ`, hypothesis gives `n τ ≤ K`; right-continuity gives `n ≤ K` on `[τ, τ+ε)`: contradiction.) [~30 lines] -/
-theorem cap_bootstrap (n : ℝ → ℕ) (K : ℕ) (len : ℝ) (hmono : Monotone n)
-    (hrc : ∀ t, ∃ ε : ℝ, 0 < ε ∧ ∀ u ∈ Icc t (t+ε), n u = n t)
-    (hstep : ∀ t ∈ Icc 0 len, (∀ u ∈ Ico 0 t, n u ≤ K) → n t ≤ K) (h0 : n 0 ≤ K) :
-    ∀ t ∈ Icc 0 len, n t ≤ K := by
+/-- (GB2a) Entries add whole groups: `card (activePrefix b (es.take (l+1))) ≤ card (activePrefix b (es.take l)) + card es[l].labels` (`List.take_succ`, `foldl` of unions, `Finset.card_union_le`).  [~15 lines] -/
+theorem activePrefix_card_succ {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (l : ℕ) (hl : l < es.length) :
+    (activePrefix b (es.take (l+1))).card ≤ (activePrefix b (es.take l)).card + es[l].labels.card := by
   sorry
 
-/-- (GB3) TIE INTERFACE (see md section 0, defect D-tie): at a time `τ` the active set can jump by simultaneous entries.  Under `RegularOccupation` for the non-active labels and groups of size `≤ m₀` (every entering group is a whole launch group), `card (blockActive b es τ) ≤ (1+m₀*(Cocc L³ + 1)) * card (blockActive b es u)` for `u < τ` close to `τ`:
-first-generation entries at time `τ` are labels within `gR` of an active label (at most `Cocc L³` non-active per active label, by continuity of the occupation sum at `τ`) and entering whole groups; second-generation entries at the same time do not exist (members of an entering group already satisfy the guard; a regular label within `gR` of such a member with speed `≤ W` is in the same launch group).
-This is what the consumer lemmas would need to take as their cap, in place of `blockBudget b`. [~100 lines, [R]] -/
-theorem tie_jump_bound {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (hes : EntryTraceValid b es) (Cocc : ℝ) (τ : ℝ) (hτ : τ ∈ Icc 0 b.len)
-    (hgrp : ∀ i ∉ initialBlockSet b, (launchGroup b.δ (blockInitial b) i).card ≤ b.m₀)
-    (hocc : ∀ u ∈ Ico 0 τ, ∀ x : Pos, ((Finset.univ.filter (fun j => j ∉ blockActive b es u ∧ ‖x-(blockPath b u j).1‖ ≤ 2*groupRadius N)).card:ℝ) ≤ Cocc*(logScale N)^3) :
-    ∃ u₀ < τ, ∀ u ∈ Ico u₀ τ, ((blockActive b es τ).card:ℝ) ≤ (1+b.m₀*(Cocc*(logScale N)^3+1))*(blockActive b es u).card := by
+/-- (GB2b) INDUCTION ON THE NUMBER OF ENTRIES (replaces the bootstrap in time; ties are handled by the order in the list, see `Blocks/Truncate.lean`): if `card (initialBlockSet) ≤ K`, every entry has `≤ m₀` labels,
+and the step `card (activePrefix b (es.take l)) ≤ K → card (activePrefix b (es.take l)) + m₀ ≤ K` holds for every `l < es.length`, then `card (activePrefix b (es.take l)) ≤ K` for all `l ≤ es.length`.  [~20 lines] -/
+theorem cap_induction {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (m₀ K : ℕ)
+    (hent : ∀ e ∈ es, e.labels.card ≤ m₀) (h0 : (initialBlockSet b).card ≤ K)
+    (hstep : ∀ l, l < es.length → (activePrefix b (es.take l)).card ≤ K → (activePrefix b (es.take l)).card+m₀ ≤ K) :
+    ∀ l, l ≤ es.length → (activePrefix b (es.take l)).card ≤ K := by
+  sorry
+
+/-- (GB2c) Cap for all times from the cap for all prefixes: `blockActive b es t = activePrefix b (es.take l)` for `l = ♯{e ∈ es | e.time ≤ t}` (`es` sorted by time, clause of `EntryTraceValid`; `blockActive_take`).  [~25 lines] -/
+theorem cap_all_times {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (hes : EntryTraceValid b es) (K : ℕ)
+    (h : ∀ l, l ≤ es.length → (activePrefix b (es.take l)).card ≤ K) : ∀ t, (blockActive b es t).card ≤ K := by
   sorry
 
 /-- (GB4) Polynomial a priori bound (deterministic): on a block of length `≤ H`, positions and speeds stay `≤ N³` if they are `≤ N` at the start:
@@ -932,14 +904,15 @@ theorem block_polynomial_bound (δ σ : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100
       ∀ u ∈ Icc 0 b.len, ∀ i, ‖(blockPath b u i).1‖+‖(blockPath b u i).2‖ ≤ (N:ℝ)^3 := by
   sorry
 
-/-- (GB5) ONE-TIME BOUNDS at a capped time (deterministic assembly of the consumers; the constant chain of md section 1): fix `m₀` (from GB1), `Cfar` (from GB1), `δ' = δ/4`.
-Chain: `regular_block_geometry` gives `Cocc, Cfar'` independent of `C₀, Cstar`; `regular_crossing` gives `C_rc` (independent of `C₀, Cstar`); `velocity_entry_charge (Cstar := 1)` gives `C₀, C_v`; `Cstar := m₀+2`; `Cext := max (2 C_rc) C_v`;
-`block_absolute_and_score (Cext, Cocc, Cstar)` gives `Cwork`; `mixed_impulse_bound` gives `K`, `C_mi`; `block_entry_count (C₀, Cext)` gives `C_be`.
-Conclusion at a time `t` with the cap `card ≤ blockBudget b` (and `t ≤ stopTime`), for `N ≥ N₀`: `card (blockActive b es t) ≤ (1+m₀) p + C_be m₀ (mixed/H + signed/W² + ext/W) < blockBudget b`  and
-`mixedImpulse b es t + |blockSigned b es t score| ≤ C p H N^{-γ}`. The inputs of the consumers are exactly the launch properties of GB1, `block_polynomial_bound` and `EntryTraceValid`.  [~120 lines] -/
-theorem capped_time_bounds (δ σ T pad Cdata cdata B : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
+/-- (GB3) TRUNCATION INTERFACE (chief's decision; no tie lemma, no `L⁴`): the induction step of `cap_induction` and the final bounds, with the constants chain of md section 5.
+For `l < es.length` put `t := es[l].time` (entries `es.take l` have times `≤ t`, entries `es.drop l` times `≥ t`: sorted trace).  `EntryTraceValid.cut` gives the valid trace `es.take l` of `b.cut t`; `blockActive_take_end` gives `blockActive (b.cut t) (es.take l) t = activePrefix b (es.take l)`.
+Part (i) [step]: if `card (activePrefix b (es.take l)) ≤ blockBudget b` then, for `N ≥ N₀`, `card (activePrefix b (es.take l)) + m₀ ≤ blockBudget b`.  Proof: the cap holds on all of `[0,t]` (monotone); `mixedImpulse ≤ kH` on `[0,t]` by continuity of `u ↦ mixedImpulse` (starts at `0`, `mixed_impulse_bound` gives `≤ C k H N^{-cδ} < kH` while it is `≤ kH`; apply the consumers to `(b.cut t, es.take l)` at `u ≤ t`);
+then `regular_block_geometry`, `regular_crossing` (`Cext`), `velocity_entry_charge`, `encounter_bump_work_bound` (all entries `≤ t`, no future bumps, `≤ k` bumps) and `block_entry_count`: `card ≤ (1+m₀) p + C(...) ≤ (1+m₀) p + o(p) ≤ blockBudget b - m₀` because `Cstar ≥ m₀+2`.
+Part (ii) [final]: if the cap holds for all `t ∈ [0, len]` then for every `t ∈ [0,len]`, `mixedImpulse b es t + |blockSigned b es t score| ≤ C p H N^{-γ}`: the consumers apply directly to `(b, es, t)` (`t < b.len` is allowed by their statements), `mixed_impulse_bound` + `block_absolute_and_score`; `mixed ≤ kH` by continuity as above.
+Constants: `m₀, Cfar` given (from GB1); `C γ C₀ Cstar` here (order: `Cocc, C_rc` independent of `C₀, Cstar`; `C₀` from `velocity_entry_charge`; `Cstar := m₀+2`; `Cext`; `Cwork`; `N₀` last).  [R: ~150 lines per part; step (i) split in GB3a mixed continuation, GB3b entry count assembly] -/
+theorem capped_bounds (δ σ T pad Cdata cdata B : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) (m₀ : ℕ) (hm₀ : 1 ≤ m₀) (Cfar : ℝ) (hCfar : 0 < Cfar) :
-    ∃ C γ C₀ Cstar : ℝ, 0 < C ∧ 0 < γ ∧ 0 < C₀ ∧ 0 < Cstar ∧ ∃ N₀ : ℕ,
+    ∃ C γ C₀ Cstar : ℝ, 0 < C ∧ 0 < γ ∧ 0 < C₀ ∧ (m₀:ℝ)+2 ≤ Cstar ∧ ∃ N₀ : ℕ,
     ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
     ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.f = f → b.tuning = tuning → b.C₀ = C₀ → b.Cstar = Cstar → b.m₀ = m₀ →
       b.initial ∈ goodInitial δ σ → b.t₀ ∈ Icc 0 T → b.t₀+b.len ≤ T → 0 ≤ b.len → b.len ≤ blockH N →
@@ -948,13 +921,16 @@ theorem capped_time_bounds (δ σ T pad Cdata cdata B : ℝ) (χ : ℝ → ℝ) 
       (∀ i, ‖(blockInitial b i).1‖+‖(blockInitial b i).2‖ ≤ N) →
       (∀ u ∈ Icc 0 (blockH N), ∀ x : Pos, ((Finset.univ.filter (fun i => i ∉ b.omitted ∧
          ‖freePosition (blockInitial b) u i-x‖ ≤ 10*groupRadius N)).card:ℝ) ≤ Cfar*(logScale N)^3) →
-      ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b →
-        ((blockActive b es t).card:ℝ) < blockBudget b ∧
-        mixedImpulse b es t+|blockSigned b es t (fun u => score f (b.t₀+u))| ≤ C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ) := by
+      ∀ es, EntryTraceValid b es →
+        (∀ l, l < es.length → (activePrefix b (es.take l)).card ≤ blockBudget b →
+          (activePrefix b (es.take l)).card+m₀ ≤ blockBudget b) ∧
+        ((∀ t ∈ Icc 0 b.len, (blockActive b es t).card ≤ blockBudget b) →
+          ∀ t ∈ Icc 0 b.len, mixedImpulse b es t+|blockSigned b es t (fun u => score f (b.t₀+u))| ≤
+            C*likelihoodScale δ N*blockH N*(N:ℝ)^(-γ)) := by
   sorry
 
 /-- (GB6) Assembly of `growing_block_test` (statement copied): constants `m₀, Cfar` from GB1; `C, γ, C₀, Cstar` from GB5; `(c, C')` from GB1; `G` from GB1 for `(t₀)`; `omitted` from GB1 and `es` from `construct_entries` (needs `b.initial ∈ goodInitial`, `0 ≤ len ≤ H`);
-the cap for all `t` from `cap_bootstrap` with `hstep` = GB5 at the tie-corrected cap (GB3, defect D-tie), `n t = card (blockActive b es t)`, `n` right continuous because `es` is finite (`blockActive_monotone_measurable`).
+the cap for all `t` by `cap_induction` (step = `capped_bounds` part (i)) and `cap_all_times`, then part (ii) of `capped_bounds`; no time bootstrap, ties are handled by the list order through `EntryTraceValid.cut`.
 Note `t₁ ≤ stopTime` implies `t₀ ≤ stopTime`. [~60 lines] -/
 theorem growing_block_test_assembly (δ σ T pad Cdata cdata B : ℝ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (tuning : StepTuning) (ht : tuning.Valid)
