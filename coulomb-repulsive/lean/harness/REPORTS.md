@@ -1111,3 +1111,11 @@ RP5 obstruction is now machine-checked in `Step/Rest/SecantObstruction.lean`, de
 RP3 generic analytic dwell layer verified independently in `Step/Rest/{DwellGap,DwellMeasure}.lean`: `time_gap_from_velocity` from relative velocity deviation, `dwell_sublevel_measure` by interval diameter, `dwell_inverse_square` via countably many dyadic shells (8A/(ru)), and `dwell_inverse_linear` via J finite shells (4AJ/u). This avoids a monotonicity assumption on radius, and is independent of D3a. Both pinned direct Lean file checks and /tmp/{DwellGap,DwellMeasure}Axioms.lean exit 0; all four declarations have exactly [propext, Classical.choice, Quot.sound]. Specialization to the actual reference path and RP4 weighted double dwell are next.
 
 RP4 analytic layer and RP8 finite algebra independently checked in `Step/Rest/{DoubleDwell,PriceAlgebra}.lean`: `nested_time_integral` via FTC and integration by parts, `double_dwell_of_single` via the two reciprocal integrals and the time-gap estimate, `price_sum_algebra` for arbitrary finite decidable adjacency with positive radii/speeds, using b D³/r=b²u and u≤C₀L. Both are generic lemmas, not assumptions to replace the paper estimates. /tmp/DoubleDwellAxioms.lean and /tmp/RPpriceAxioms.lean passed pinned Lean with all three declarations exactly [propext, Classical.choice, Quot.sound]. Full dependency rebuild reached 9505/9514 jobs; actual path specialization remains.
+
+### 2026-12-24 — W1: B9b exact
+
+`Stress/Rest/FrozenFTC.lean`: the fixed-direction I1 chord state has the AC path and explicit derivative, using the parameter-integral chain rule and smooth ψ. Combining the subinterval FTC with the checked rank-one direction variation proves `retained_i1_variation` exactly. Pinned Lean checked the file; all five new theorems use only propext, Classical.choice, Quot.sound.
+
+### 2026-12-24 — W1: B9c exact
+
+`Stress/Rest/AffineVariation.lean`: `retained_i2_variation` uses the frozen affine vector, the explicit AC coefficient derivative, and the endpoint comparison at the smaller frame weight. Pinned Lean build succeeded (6796 jobs); all nine new theorems use only propext, Classical.choice, Quot.sound. No statement changes.
