@@ -28,7 +28,7 @@ structure Block.Ready (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR : ℝ) (f : �
   k_low : likelihoodScale N ≤ D.k
   k_up : D.k ≤ CR * likelihoodScale N
   ref : RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O
-  force : D.ForceTests f (CR * logScale N ^ m₁)
+  force : D.ForceTests f (CR * logScale N ^ m₁) CR
 
 namespace Entries
 variable (D : Block N) (H : Entries N)

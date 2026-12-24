@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Soft.GaussianApproxDefs
+public import RieszChaos.Soft.GaussianDefs
 
 /-!
 # Uniqueness of the Gaussian limit law (`softGaussianLimit_measure_unique`)

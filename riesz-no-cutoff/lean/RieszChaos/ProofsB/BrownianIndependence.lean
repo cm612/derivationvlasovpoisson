@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Soft.GaussianApproxDefs
+public import RieszChaos.Soft.GaussianDefs
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 

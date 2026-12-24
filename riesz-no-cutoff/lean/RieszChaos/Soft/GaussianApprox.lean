@@ -1,37 +1,12 @@
 module
 
-public import RieszChaos.Soft.Trajectory
-public import RieszChaos.Soft.GaussianApproxDefs
+public import RieszChaos.Soft.GaussianDefs
 public import RieszChaos.ProofsB.SoftGaussianLimitProof
 public import RieszChaos.ProofsB.SoftGaussianLimitUnique
-public import Mathlib.Probability.BrownianMotion.Basic
-public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
-/-!
-# Gaussian limit models for `theo:soft` (B19, TeX 3020–3039)
+/-! # Existence and uniqueness of the Gaussian limit model for `theo:soft` (B19, TeX 3020–3039)
 
-This module defines the limiting Gaussian pair of Theorem 19: two independent
-standard Brownian motions `B`, `B̃` on a probability space together with
-continuous paths in `C([0,T],ℝ) × C([0,M],ℝ)` which are almost surely
-
-* `t ↦ B(2β(t))` on `0 ≤ t ≤ T`,
-* `u ↦ κ u + B̃(2κ u)` on `0 ≤ u ≤ M`.
-
-The structure `SoftGaussianLimit` carries the probability space, both
-Brownian motions, their independence, the continuous-path random variables,
-measurability of the pair, and the a.e. path identities.  The theorem
-`theorem_soft` quantifies over all such models, so no Brownian space or
-continuous modification is chosen silently.  Existence of a model
-(`exists_softGaussianLimit`) uses `continuousOn_softBeta` and the product
-Wiener space; uniqueness (`softGaussianLimit_measure_unique`) is proved from
-the tagged-time finite-dimensional distributions.
-
-Degenerate parameters are respected: `t ↦ B(Real.toNNReal (2 β t))` and
-`u ↦ B̃(Real.toNNReal (2 κ u))` are total continuous paths; on `[0,T]` and
-`[0,M]` with `β,κ ≥ 0` the `Real.toNNReal` is the identity.
--/
+The definitions are in `Soft/GaussianDefs.lean`; proof files import that file only. -/
 
 @[expose] public section
 

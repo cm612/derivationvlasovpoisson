@@ -614,6 +614,8 @@ No root file edited. The next W2 node is `frozen_second`.
 W1: `S6.probe_product` completed in `ProbeProduct.lean`. Import `ChaosF.Section6.Proofs.ProbeProduct`, close root by `ChaosF.Proofs.probe_product_proof P hP Bs T pad Cf cf A κ₀ hA hκ`. Exact frozen statement copied and compiled with this term, #print axioms only propext, Classical.choice, Quot.sound. Uniform density bound, conditional cube volume, longitudinal time support, Tonelli and exact cancellation give C=3584 K κ₀³. No C¹ hypothesis on the clipped predictor.
 
 W1: `CoarseClean.lean` proves component closure of canonical lists, closure of an arbitrary omission set inside bounded components at cost ≤ m₁ times its cardinal, and symmetric full-row omission from retained-source row bounds with at most twice the original deletion cardinal. All standard axioms only.
+
+W1: `CoarseVisit.lean` proves for arbitrary differentiable relative trajectories with ‖a‖≤C‖x‖ and Cτ²≤1/8, initial speed × occupation length at radius r ≤ 8r. Slow pairs use trivial time bound; fast visiting pairs use relative acceleration and longitudinal monotonicity. No global absolute velocity restriction. Both standard axioms only.
 ### P — S5.piece_derivatives infrastructure milestone: general C³ flow theorem (2026-12-24)
 
 Three new proof modules, no changes to Part A/D or root statements:
@@ -622,3 +624,20 @@ Three new proof modules, no changes to Part A/D or root statements:
 - `TangentClip.lean`: `exists_smooth_tangent_clip`, `tangent_jet2`, `tangent_uniform_bounds`, `flow_C3_uniform`. Constructs the regularised field by a smooth compactly supported identity clip on the tangent variable, proves its C² spatial jets and uniform derivatives, and obtains uniform bounds for D¹,D²,D³ of a time-continuous finite-dimensional flow from bounded jointly continuous spatial derivatives through order 3. The bound is independent of the starting point. The general C³ theorem is now genuinely proved (no longer a missing library interface).
 
 Ordinary `lake build ChaosF.Section5.Proofs.TangentClip` passed (5926 jobs). All 22 named public declarations above audited in /tmp/TangentAudit.lean: standard three axioms only. Local normed-space instances in tangent files simply name the canonical instances to help nested operator-space elaboration. Next: derive jointly continuous spatial derivatives of the Vlasov self-field from ChaosData, rescale x by lag v and time by v, and use flow_C3_uniform for the co-moving all-order chain bounds. Then integrate differentiated kernels/projections; piece_derivatives remains open.
+
+W1: `CoarseJcap.lean` applies the relative trajectory bound to Vlasov reference paths over the full horizon (including the padded extension), proving `Jw ≤ 8 A jStar` for every pair without a speed lower bound. Standard axioms only.
+
+W1: `CoarseLaw.lean` proves both permitted mark laws are probabilities with two-sided measure domination (1−CR) f_s ≤ μ ≤ (1+CR) f_s and uniform domination by (1+C) f_s. Standard axioms only.
+
+W1: `CoarseLawTransport.lean` proves one-mark reference transport on the padded window (uniqueness identifies the constructed flow) and propagates both measure ratio bounds through it. Standard axioms only.
+
+W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to the arbitrary permitted coarse law dominated by K times the reference one-mark law, with fixed reference path and padded times; no upper speed restriction. All standard axioms only.
+
+W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
+
+W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
+### P — S5.piece_derivatives: actual density C³ spatial jets checked (2026-12-24)
+
+`IntegralJets.lean` (four declarations): local integrable envelopes, dominated joint continuity, and the exact spatial differentiation-under-integral jet step; valid with merely continuous dependence on time. `SpatialDensityJets.lean` (eleven declarations): smooth spatial partials through order three of the phase density, jointly continuous on the padded time window, exponential decay for each, and a continuous time clamp equal to identity on the half window. `DensityIntegralJets.lean` (four declarations): apply the exact integration step three times to the velocity integral, yielding `clampedDensity_jets`: the two Jet2 conditions for density and its derivative, and the exponential spatial envelope for all four nested jets. No stronger differentiability/decay than ChaosData assumed.
+
+Ordinary pinned `lake build ChaosF.Section5.Proofs.DensityIntegralJets` succeeded (6604 jobs), nineteen named declarations audited with only the standard three axioms. The Coulomb convolution step is under checking, followed by lag-rescaled kinetic field/flow and chain estimates. No changes to root files.

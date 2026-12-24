@@ -1,20 +1,34 @@
 module
 
-public import RieszChaos.Soft.Setup
+public import RieszChaos.Soft.Trajectory
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-public import Mathlib.MeasureTheory.Constructions.Projective
-public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 
 /-!
-# Definition-only module for the Gaussian limit models (`theo:soft`, B19)
+# Gaussian limit models for `theo:soft` (B19, TeX 3020–3039)
 
-This module contains the definitions of `RieszChaos/Soft/GaussianApprox.lean`
-that precede its two open theorem statements (`exists_softGaussianLimit` and
-`softGaussianLimit_measure_unique`), extracted unchanged so that proof files
-can import the definitions without importing the statement file.
+This module defines the limiting Gaussian pair of Theorem 19: two independent
+standard Brownian motions `B`, `B̃` on a probability space together with
+continuous paths in `C([0,T],ℝ) × C([0,M],ℝ)` which are almost surely
+
+* `t ↦ B(2β(t))` on `0 ≤ t ≤ T`,
+* `u ↦ κ u + B̃(2κ u)` on `0 ≤ u ≤ M`.
+
+The structure `SoftGaussianLimit` carries the probability space, both
+Brownian motions, their independence, the continuous-path random variables,
+measurability of the pair, and the a.e. path identities.  The theorem
+`theorem_soft` quantifies over all such models, so no Brownian space or
+continuous modification is chosen silently.  The definitions are in this file; the open nodes, existence of a model
+(`exists_softGaussianLimit`) and uniqueness of its law
+(`softGaussianLimit_measure_unique`) are in `Soft/GaussianApprox.lean`; they use
+continuity of `β` (`continuousOn_softBeta`) and the standard Kolmogorov
+extension/continuity construction of independent Brownian motions.
+
+Degenerate parameters are respected: `t ↦ B(Real.toNNReal (2 β t))` and
+`u ↦ B̃(Real.toNNReal (2 κ u))` are total continuous paths; on `[0,T]` and
+`[0,M]` with `β,κ ≥ 0` the `Real.toNNReal` is the identity.
 -/
 
 @[expose] public section
