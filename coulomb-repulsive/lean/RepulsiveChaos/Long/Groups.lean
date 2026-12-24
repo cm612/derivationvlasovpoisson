@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Long.ChordLength
+public import RepulsiveChaos.Long.ChordLower
 
 @[expose] public section
 namespace RepulsiveChaos

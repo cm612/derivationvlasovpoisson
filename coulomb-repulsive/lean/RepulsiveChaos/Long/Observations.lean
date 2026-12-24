@@ -1236,21 +1236,6 @@ theorem full_relative_force (R : ℝ) (hR : 0 < R) :
         mul_le_mul_of_nonneg_left hfin hell
     _ = ((1 + R)^3 + (2 * (1 + (2*R+2))^3 + 384 * R)) * ell p H * ∑ k ∈ Finset.univ.erase (full.embed i), (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 k‖) ^ (-3:ℝ) := by ring
 
-/-- G5: length of chords, using the actual all-label repulsive force and
-the tent negative budget. -/
-theorem long_chord_lower (D Delta sigma B : ℝ)
-    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
-    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
-    fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a →
-    ∀ full : FullStress p a, full.Valid p a →
-    ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
-    negativeTentBudget p a full H s rho →
-    ∀ i j e, i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
-      cleanLong p a H s i j e → ∀ t ∈ Icc e.1 e.2,
-      observations p a H s t i {z | scaledR a H z.1 i z.2 ≤ observationRadius p c} ≤
-        ENNReal.ofReal obsKappa := by
-  sorry
-
 def observationFilter {n : ℕ} (p : StressParams) (a : StressPaths n)
     (H s t c : ℝ) (i : Fin n) : Set (ℝ × Fin n) :=
   {z | z.1 ∈ Icc 0 (H*s) ∧ z.2 ≠ i ∧
