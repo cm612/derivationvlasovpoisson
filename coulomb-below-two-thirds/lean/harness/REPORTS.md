@@ -993,3 +993,28 @@ S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel chec
 ### P — S5.future_visit_error: internal joint-kernel, tuple omission and scale checkpoints (20:08 UTC)
 
 Checked `FutureInternalScales`, `FutureStepScales`, `FutureJointKernel`, `FutureJointTuple`, `FutureTupleOmit`, `FutureMatrixScaleAssembly`, `FutureJointSame`, `FutureJointSameHit`. The joint visit test is now a measurable three-mark kernel, with conditional mass bound in (w:joint), not just an event with fixed parameters. Same-label visits are covered by its long regime and the past-only regime when the future dwell is too long; actual hit inclusion proved in both cases. Conditional triple integrals for repeated versus other-edge joint encounters, and adaptive target-anchor omission of large weighted tuples (without changing S₀), proved. All three internal radius/scale cancellations, actual inequalities r≤d on m≤1, B₀≥1 and h³≤p d², and the exterior square-root absorption are checked. 23 named declarations, only standard axioms. Remaining independent work: dyadic price test instantiation, confidence union/step transport, then refined pointwise comparison (shared interface requested in previous report). No frozen root changes.
+S6.initial_sum (W1): InitialScales.lean: strict cap and bad-row scale savings. Kernel checked.
+
+S6.initial_sum (W1): InitialShellProduct.lean: mixed shell product by the probe theorem. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselected pair work. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset law. Kernel checked.
+
+S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
+
+S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Kernel checked.
+
+S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union bound. Kernel checked.
+
+S6.initial_sum (W1): InitialCoarseTail.lean: conditional coarse-list tail from signed matching and absolute work. Kernel checked.
+
+S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidence absorption. Kernel checked.
+
+S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.InitialSum; exact closing term `ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)`. The only explicit input is the frozen matching_sum at A+4; #print axioms initial_sum_proof, initial_coarse_tail and initial_work_moments returned [propext, Classical.choice, Quot.sound] (no sorryAx). No frozen statements changed. All omitted-pair, component-color, conditional Fubini, signed/absolute product moments, tail and canonical exchange estimates are proved. Moving on to Section 4 per orders, pending W2 roots.
+
+S4.far_row (W1): FarRowMean.lean: uniform truncated inverse-square first moment. Kernel checked.
+
+S4.far_row (W1): FarRowTail.lean: independent fibre concentration and all rows. Kernel checked.
+
+S4.far_row (W1): FarRow.lean: far_row frozen statement; integrate by importing ChaosF.Section4.Proofs.FarRow and exact ChaosF.Proofs.far_row_proof T pad Cf cf a ha; axiom check propext Classical.choice Quot.sound. Kernel checked.
