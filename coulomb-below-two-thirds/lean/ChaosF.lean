@@ -16,3 +16,6 @@ import ChaosF.Level1.Defs
 import ChaosF.Setting.General
 import ChaosF.Final.Barrier
 import ChaosF.Final.Further
+import ChaosF.Section2.Likelihood
+import ChaosF.Section2.Exterior
+import ChaosF.Section2.Virial

@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.ProductEstimate
 import ChaosF.Level1.Proofs.KernelShift
 import ChaosF.Level1.Proofs.MomentKernel
 import ChaosF.Level1.Proofs.ShellTranslation
@@ -88,8 +89,8 @@ theorem product_estimate {n : ℕ} {κ : Type v} [Fintype κ]
       ∀ x ∈ Ω, ‖fderiv ℝ (fun x => fun e => if σ e then yF e x (t e) else yZ e x (t e)) x -
         ContinuousLinearMap.id ℝ (Fin n → Fin 3 → ℝ)‖ ≤ δ) :
     ∫⁻ x in Ω, (∏ e, ∫⁻ t in I e, w e t * ∑ z, (G z (d e) (yF e x t) + G z (d e) (yZ e x t))) * π x ≤
-      ∏ e, (16 * M₀ * (∫⁻ t in I e, w e t) * ∑ z, ∫⁻ y, G z (d e) y) := by
-  sorry
+      ∏ e, (16 * M₀ * (∫⁻ t in I e, w e t) * ∑ z, ∫⁻ y, G z (d e) y) :=
+  ChaosF.Proofs.product_estimate_proof Ω hc ho h0 h1 π hπ I hI w hw d G hG yF yZ hmeas hΦ
 
 /-- **1.1c `moment_kernel_exists`** (existence of `D = K_ε - K̃_ρ`, L5352-5372, T5 "existence of `D`").  Fixed absolute data (before everything):
 `χ₀` smooth, `= 0` on `(-∞,3/4]`, `= 1` on `[1,∞)`; four smooth nonnegative nonzero bumps `ψ_l` supported in the disjoint ordered open intervals
