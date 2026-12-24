@@ -1021,3 +1021,7 @@ P6a accepted and both blueprint corrections approved on main 5f9c513. P1 reassig
 ### 2026-12-24 — W1: B4 exact
 
 `Stress/Rest/PairSpecialize.lean`: proved smoothness of locA, joint continuity of locSecond by its iterated fderiv representation, time-clamped continuity of the chord integral and ciSum, and exact blueprint `pair_level_formula` via C1 radius extension. All 6 theorem declarations standard axioms only; build completed 6774 jobs. No statement changes. B1 waits for F1 locA_facts; proceeding with F13–F19 under the latest orders.
+
+### 2026-12-24 — W1: F13, F18, F19
+
+`Stress/Chord/CorrectionBudgets.lean` now has exact `theta_frame_sum`, `transition_eq`, `action_eq_and_pressure_le` and three nonnegativity/integrability helpers. Frame sums integrate the lattice bound on a unit interval, transition continuity uses the B4 chord lemma, and the action equality uses finiteness before converting from ENNReal; nonnegative kinetic density controls the pressure sum. Pinned build 6776 jobs; six declarations standard axioms only. Next F15–F17 and F14 (latter needs F1).
