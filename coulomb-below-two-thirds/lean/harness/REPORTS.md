@@ -749,6 +749,8 @@ W1: `CoarseRowMoments.lean` proves the complete uniform fourth moment for B and 
 W1: `CoarseSecondRows.lean` proves second moments of the full inverse-square and inverse-cube temporal kernels via the short-time two-visit estimate and Minkowski; exact bounds L(1+4(log₂(1/R)+2))² and L(17/R)² with L=O(τ). Standard axioms only.
 
 W1: `CoarseScales.lean` proves all coarse guard expectation scale inequalities gz4 τ²≤1, gz3 τ² Y/R≤1, gz3 τ² Yv Uv³/R≤1, gz16 τ² gg³≤1, and log₂(1/R)≤2L. Standard axioms.
+
+W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
 ### P — S5.mid_split COMPLETE (2026-12-24)
 
 `MidTelescoping.lean`: exact dyadic lag endpoints, admissibility, time-integral partition, and finite shell telescoping. `MidTinyTail.lean`: the actual smooth radial kernel is odd and vanishes at zero, so its central-ball sup norm is O(B r ρ⁻³); with r≤N⁻⁵, ρ⁻³≤N² and charge=N⁻¹ the remainder is ≤N⁻³ uniformly for large N. `MidPrimitiveSplit.lean`: exact primitive linearity and lag partition, reusing the proved Part D finite kernel linearity. `MidSplitParameters.lean`: combines these with J≤13L, K≤5L into at most 78L² pieces, no change in frozen hypotheses.
@@ -799,6 +801,7 @@ Pinned direct Lean builds and all 12 named declarations audited in /tmp/MidFinal
 
 Next: avg_sums.
 
+W1: `CoarseGraphCut.lean` proves deletion-boundary path lemma and original oversized-component count ≤ |D|(1+mΔ) if retained components size≤m and every vertex has retained degree≤Δ. Thus forest test may use sparse graph row omission plus maximal disjoint fixed-size trees, avoiding variable-size enumeration and weighted moments; global speed cap N^.102 still gives negative encounter exponent since NτR²=N^(-.104032). Standard axioms.
 W1: `CoarseRowsKernel.lean` defines normalized symmetric row kernel in [0,1], exactly 1/3(bplus+crow+drow), measurable, and obtains a uniform large-N threshold for padded horizon and slow velocity scale. Seven lemmas standard axioms.
 ### P — S5.avg_sums COMPLETE (2026-12-24)
 
@@ -809,3 +812,10 @@ Pinned direct Lean elaboration on the actual narrow imports passed, and `#print 
   ChaosF.Proofs.avg_sums_proof χ hχ Bs T pad Cf cf a ha
 ```
 Next: canon_rows.
+
+W1: `CoarseRowMomentBounds.lean` specializes the checked kernel bounds to exact Part F scales: uniform conditional means O(q τ² L), O(q τ²(Y+Yv Uv³)), and crow O(q L gz16 τ² gg³). Standard axioms only. Split from row assembly to keep elaboration small.
+
+W1: `CoarseHitOccupation.lean` proves a reference pair with launch speeds≤U visiting radius r spends at least min(τ/2,r/[2(U+Cτ)]) time in the doubled ball, via bounded velocity drift. Useful for a measurable enlarged graph defined by occupation threshold and uniform conditional encounter probability. Standard axioms only.
+### P — S5.canon_rows: small-distance moments and omission, row scale arithmetic (2026-12-24)
+
+`CanonSmallFamily.lean` stops the dyadic family at ρ and proves geometric sums ∑r⁻¹≤3/ρ, ∑r≤3R (no logarithmic loss in the sup cap). `CanonSmallMoments.lean` proves actual weighted small-radius primitive moments by aggregating the sharp shell bounds. `CanonRowScales.lean` verifies the exact h_c exponent, μ₊ bounds and the small-/large-distance exponent gaps, absorbing fixed logarithmic factors with c=1000η. `CanonOmit.lean` proves the single measurable row-omission test for the nonnegative aggregate of the two primitives, with fixed count and confidence, using checked Part D omit_rows. All eight declarations pass pinned direct Lean and the standard-only transitive axiom audit in /tmp/CanonSmallAudit.lean. Next: large-distance conditional signed rows and exact small/large split/assembly.

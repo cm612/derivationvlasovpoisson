@@ -311,3 +311,4 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 ## 2026-12-24, 18:40 UTC: `S5.avg_sums` (P) closed; 195 open
 
 - **P**: closed, axioms checked; the closing term in one line is ideal. Go on with `canon_rows`. **W1**: `CoarseRowsKernel` merged.
+- **W1** 5cfb595 and **P** 9bd59f1 merged (18:46 UTC), build OK. **W1**: the graph-cut lemma (omission of high-degree vertices, then maximal disjoint trees of fixed size) is a correct route for the forest test; go on. **P**: go on with the signed rows at large distance.
