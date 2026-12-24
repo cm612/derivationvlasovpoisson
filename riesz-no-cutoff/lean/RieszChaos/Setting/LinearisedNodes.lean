@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.Centring
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.Proofs.Propagator
@@ -73,8 +74,8 @@ by integration in velocity using `ψ_t = ∇_v log f_t`. -/
 theorem linearisedKernel_separatelyCentred {α T : ℝ} {f : ℝ → Phase → ℝ}
     (h : BaseProfile α T f) (hα : IsRieszExponent α) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
-    IsSeparatelyCentredKernel (vlasovMeasure f t) (linearisedKernel α f t) := by
-  sorry
+    IsSeparatelyCentredKernel (vlasovMeasure f t) (linearisedKernel α f t) :=
+  Proofs.linearisedKernel_separatelyCentred_proof h hα ht
 
 /-- **Open proof node (regularised physical centring, Phase 3).** Under
 `eq:base`, the regularised kernel `T_t^R` is separately centred with
@@ -85,8 +86,8 @@ theorem regularisedLinearisedKernel_separatelyCentred {α T : ℝ} {f : ℝ → 
     (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
     IsSeparatelyCentredKernel (vlasovMeasure f t)
-      (regularisedLinearisedKernel α χ R f t) := by
-  sorry
+      (regularisedLinearisedKernel α χ R f t) :=
+  Proofs.regularisedLinearisedKernel_separatelyCentred_proof h hα hχ hR ht
 
 /-- **Open proof node (fixed-frame centring, Phase 3).** In the fixed
 initial Vlasov frame, the pulled-back kernel is separately centred with
@@ -97,8 +98,8 @@ theorem pulledBackKernel_separatelyCentred {α T : ℝ} {f : ℝ → Phase → �
     (hcentred : ∀ t ∈ profileTimeInterval T,
       IsSeparatelyCentredKernel (vlasovMeasure f t) (linearisedKernel α f t))
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
-    IsSeparatelyCentredKernel (vlasovMeasure f 0) (pulledBackKernel α f Φ t) := by
-  sorry
+    IsSeparatelyCentredKernel (vlasovMeasure f 0) (pulledBackKernel α f Φ t) :=
+  Proofs.pulledBackKernel_separatelyCentred_proof hframe hcentred ht
 
 /-- **Open proof node (Vlasov characteristic frame, Phase 3).** Under
 `eq:base`, the characteristic ODE of `eq:vlasov` has a two-time flow

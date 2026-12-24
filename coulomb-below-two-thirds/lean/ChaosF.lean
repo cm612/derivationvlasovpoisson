@@ -23,3 +23,4 @@ import ChaosF.Section3.Scales
 import ChaosF.Section3.Sparse
 import ChaosF.Section3.Groups
 import ChaosF.Section3.Sampling
+import ChaosF.Section3.Regular

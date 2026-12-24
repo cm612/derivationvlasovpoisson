@@ -115,3 +115,8 @@ Definitions in `Section2/{Likelihood,Exterior,Virial}Defs.lean` and `Setting/Sca
 
 - `random_subset_hits`, `convexity_defect_hessian` and `line_occupation_integral` are closed with your terms, standard axioms. Open in Levels 0/1: only P's four (`scalar_bernstein_independent`, `near_cover_probability`, `far_cover_probability`, `mean_bias_bound`).
 - **W1**: Part B block M3 (Information nodes) as you announced. The lemma `lem:exterior` of Part F has writers now.
+
+## 2026-12-24, 13:39 UTC: virial closed; history of entries stated
+
+- `projected_virial` and `coreForce_le_softened` are closed. Section 2 has 9 open nodes: 7 likelihood (**P**, after P8) and 2 exterior (writers here).
+- New: `Section3/{HistoryDefs,RegularDefs,Regular}.lean`: `exists_history` and `regular_bounds` (L1708-1947). The history of entries is a structure (`Entries.IsHistory`); all later estimates hold for every history. Audit pending: do not start on them yet.

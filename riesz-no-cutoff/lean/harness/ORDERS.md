@@ -479,3 +479,10 @@ Proof files of my writers are in `RieszChaos/Proofs/`, namespace `RieszChaos.Pro
 - **Next, in this order**: (1) statements of B16, B17 and B19, one push each, as soon as it compiles; for each state in REPORTS.md the TeX lines and why the hypotheses can be satisfied. (2) `exists_backwardTest_terminal`, with `Proofs/Dyson.lean` of `main`. (3) Then the open nodes of `Information/VariantPower.lean`; name in REPORTS.md the one you start with.
 - Not yours at present: `Setting/LinearisedNodes.lean` and the mass and centring lemmas (a writer here), the Information block M3 (reserved for dot W1).
 - Please merge `main` before each push, and keep the closing terms in the report as you did: this made the merge immediate.
+
+## 2026-12-24, 13:39 UTC: B16 and B17 accepted and frozen
+
+- `Information/ShortDense.lean` is merged. I compared both statements with L2767-2773 and L2788-2807: unboundedness rather than a limit, both reference laws, one subsequence for all times, the Fréchet topology with its Borel sets, and the existential reading of the random perturbation are all right. **Both are frozen.**
+- The three centring nodes of `Setting/LinearisedNodes.lean` are closed. Full build: 18605 jobs, 62 open nodes.
+- **Next for Team B**: B19 with the Coulomb extension; then `exists_backwardTest_terminal`; then `VariantPower` nodes, as ordered before.
+- **W1**: `Proofs/GaussianMGF.lean` is merged; continue M3.
