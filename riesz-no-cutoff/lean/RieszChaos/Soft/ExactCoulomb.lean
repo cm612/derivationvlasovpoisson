@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Soft.Setup
+public import RieszChaos.ProofsB.SoftVlasovFrameCore
 public import RieszChaos.Estimates.Backward
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -53,10 +54,11 @@ difference `T - T^a` appears only in `E^disc`
 All definitions are total.  Degenerate parameters: `N = 0, 1` have
 `ℓ_N = 0`, and `d_0 = 0`; the estimates are asserted eventually
 (`∀ᶠ N in atTop`), where `d_N > 0` and `a_N = N^{-2/3} > 0` for `N ≥ 2`.
-Existence of the exact Vlasov frame and of the regularised operator/Pkernel
-data is separated into explicit OPEN nodes; no cited theorem is used as an
-axiom and no hypothesis of `ExactCoulombSetup` is an assertion of the paper
-that is hidden inside the theorem's conclusion.
+Existence of the exact Vlasov frame is proved in
+`ProofsB/SoftVlasovFrameCore.lean`; the regularised operator/Pkernel data
+remain explicit OPEN nodes.  No cited theorem is used as an axiom and no
+hypothesis of `ExactCoulombSetup` is an assertion of the paper that is
+hidden inside the theorem's conclusion.
 -/
 
 @[expose] public section
@@ -116,16 +118,22 @@ structure IsSoftVlasovFrameOn (T0 : ℝ) (f : ℝ → Phase → ℝ)
   pushes_measure_backward : ∀ t ∈ softTimeInterval T0,
     MeasurePreserving (Φ 0 t) (vlasovMeasure f t) (vlasovMeasure f 0)
 
-/-- **OPEN existence node (exact Vlasov characteristics on `[0,T0]`).**
+/-- **Existence of exact Vlasov characteristics on `[0,T0]`.**
 Under the smooth positive exact profile assumptions, the characteristic flow
 of the exact Coulomb Vlasov equation exists on the common interval
-`[0,T0]` with the properties of `IsSoftVlasovFrameOn`.  The corresponding
-node for `[0,T+1]` is `exists_vlasovFrame` in `Setting/Linearised`; this one
-is on the exact interval `[0,T0]` of Section 8 and is not proved here. -/
+`[0,T0]` with the properties of `IsSoftVlasovFrameOn`. -/
 theorem exists_softVlasovFrame {σ T0 : ℝ} {χ : ℝ → ℝ} {f : ℝ → Phase → ℝ}
     (hb : ExactCoulombBase σ T0 χ f) :
     ∃ Φ : ℝ → ℝ → Phase → Phase, IsSoftVlasovFrameOn T0 f Φ := by
-  sorry
+  obtain ⟨Φ, h⟩ := ProofsB.softVlasovFrame_fields hb.limiting hb.hT0
+  exact ⟨Φ,
+    { identity := h.identity
+      composition := h.composition
+      contDiffOn := h.contDiffOn
+      contDiffOn_backward := h.contDiffOn_backward
+      deriv := h.deriv
+      pushes_measure := h.pushes_measure
+      pushes_measure_backward := h.pushes_measure_backward }⟩
 
 /-- The exact-Coulomb operator data.  `T` is represented by the exact
 pulled-back kernel `pulledBackKernel 2 f Φ`, while `Td` is represented by
