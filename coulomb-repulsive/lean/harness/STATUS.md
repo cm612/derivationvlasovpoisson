@@ -110,3 +110,4 @@
 | BLOCKS | `EntryTraceValid.cut`: the trace cut between two simultaneous entries is a valid trace of the shortened block; no statement of `Blocks/*` has to change | `Blocks/Truncate.lean` | PROVED (chief), standard axioms |
 | P1 | `active_duration_finite`, `fast_ranks` | `Fast/Count/{RankDuration,RankSums,RankThreshold,Ranks}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | STRESS-REST B4 | `pair_level_formula` | `Stress/Rest/PairSpecialize.lean` | PROVED (dot W1), standard axioms |
+| RESTART-PROOFS RD6 (part), RD7 | pieces of the near force, `lower_piece_valid` | `Restart/Shell/{Pieces,Lower}.lean` | PROVED (haikuC32), standard axioms |
