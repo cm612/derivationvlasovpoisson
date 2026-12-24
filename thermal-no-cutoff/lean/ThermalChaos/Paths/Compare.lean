@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Force
+public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T3 (transfer of the force error, TeX L804-815) and T4 (comparison of
 trajectories, `eq:paths`, TeX L817-825).  The reference trajectory starts at the same initial
@@ -49,13 +50,6 @@ theorem force_integral_close (g : Geometry) (hg : ValidGeometry g) (s : Sign) (�
               T * ∫ X, Yforce g ρ (q N) X ∂(Measure.pi fun _ : Fin N => mu g ρ)| ≤
                 θ * T * (N:ℝ)^(-(1/3 : ℝ)))} ≤ ENNReal.ofReal (C * (N:ℝ)^(-α)) := by
   sorry
-
-/-- `∫_0^T |V̇_i - E(X_i)| dt` along the live lift (TeX L818-819), the forcing error of particle `i`;
-meaningful on paths alive on `[0,T]`. -/
-noncomputable def forcingError (g : Geometry) (s : Sign) (ρ : Position g → ℝ) {N : ℕ} (T : ℝ)
-    (Z : Config g N) (i : Fin N) : ℝ :=
-  ∫ t in Icc 0 T, ‖particleAcceleration g s (liveLift g s t Z) i -
-    E g s ρ (liveLift g s t Z i).1‖
 
 /-- T4a (TeX L817-825, Gronwall): deterministic comparison of the trajectories with identical initial
 data, both for the live lift and the reference flow: `pathError ≤ C_T · q Σ_i ∫_0^T |V̇_i - E(X_i)| dt`,

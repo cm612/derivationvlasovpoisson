@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Partition.Marked
+public import ThermalChaos.Partition.Defs
 
 /-! Gate E2b, block P/A.  A1: separation of the Coulomb singularity (TeX L467-483, `eq:split`). -/
 
@@ -7,47 +8,6 @@ public import ThermalChaos.Partition.Marked
 namespace ThermalChaos
 open MeasureTheory Set
 open scoped ENNReal
-
-/-- `j(x) = (1/r - 1/q)_+`, `r` the periodic distance, `1/q = N` (TeX L470).  Lean's `1/0 = 0`
-makes `j(0) = 0`; the paper's value `+∞` at coinciding points is never used: every statement
-below that evaluates `j` assumes pairwise positive distances or integrates against a law with no
-atoms. -/
-noncomputable def jKernel (g : Geometry) (N : ℕ) (x : Pos) : ℝ :=
-  max (1 / distance g x 0 - (q N)⁻¹) 0
-
-/-- `h = H_a - j` extended continuously at the singular set (TeX L470-471).  On `r < q` one has
-`H_a - j = 1/q - (|·|⁻¹ * ν_a)(x)`, whence the value at `r = 0`; elsewhere `h = shortGreen - j`
-(`shortGreen` is `H_a`, periodised in the torus: `Infra/Green.lean`). -/
-noncomputable def hKernel (g : Geometry) (a : ℝ) (N : ℕ) (x : Pos) : ℝ :=
-  if distance g x 0 = 0 then (q N)⁻¹ - smoothGreen (.trap 1) a 0
-  else shortGreen g a x - jKernel g N x
-
-/-- Pairwise positive periodic distance of an array of positions (no coincidences). -/
-def PosDistinct (g : Geometry) {N : ℕ} (X : Fin N → Position g) : Prop :=
-  ∀ i j : Fin N, i ≠ j → 0 < distance g (X i).val (X j).val
-
-/-- `L := B_g`, the centred sum of the smooth part (TeX L476). -/
-noncomputable def Lval (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) {N : ℕ}
-    (X : Fin N → Position g) : ℝ :=
-  Bkernel (mu g ρ) (fun x y : Position g => smoothGreen g a (x.val - y.val)) N X
-
-/-- `D := B_h`, centred sum of the capped short-range part (TeX L476). -/
-noncomputable def Dval (g : Geometry) (a : ℝ) (ρ : Position g → ℝ) {N : ℕ}
-    (X : Fin N → Position g) : ℝ :=
-  Bkernel (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N X
-
-/-- `J := q Σ_{i<j} j(X_i - X_j)` (TeX L476), not centred. -/
-noncomputable def Jval (g : Geometry) {N : ℕ} (X : Fin N → Position g) : ℝ :=
-  q N * ∑ i, ∑ j ∈ Finset.Ioi i, jKernel g N ((X i).val - (X j).val)
-
-/-- Row sum `q Σ_{j≠i} h(X_i - X_j)` and `R := max_i` of it (TeX L471).  For `N = 0` the
-supremum is the junk value `0`; every statement uses `N ≥ 2`. -/
-noncomputable def rowSum (g : Geometry) (a : ℝ) {N : ℕ} (X : Fin N → Position g)
-    (i : Fin N) : ℝ :=
-  q N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i), hKernel g a N ((X i).val - (X j).val)
-
-noncomputable def Rval (g : Geometry) (a : ℝ) {N : ℕ} (X : Fin N → Position g) : ℝ :=
-  ⨆ i, rowSum g a X i
 
 /-- A1a, kernel properties (TeX L472-475): for `N` large compared with `1/a`,
 `0 ≤ h ≤ H_a` off the singular set, `qh ≤ 1`, `h` even, measurable, vanishing for `r ≥ 2a`,
