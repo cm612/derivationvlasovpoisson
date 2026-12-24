@@ -14,6 +14,7 @@ public import RepulsiveChaos.Stress.Pressure.FastCount
 public import RepulsiveChaos.Stress.Pressure.MixActual
 public import RepulsiveChaos.Stress.Pressure.BudgetB
 public import RepulsiveChaos.Stress.Pressure.BudgetW
+public import RepulsiveChaos.Stress.Pressure.Continuation
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -245,6 +246,40 @@ theorem stress_continuation (D Delta sigma B delta' Cinput : ℝ) (hDelta : 0 < 
       fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a →
       prefixInput p a delta' Cinput →
       ∀ s ∈ Icc 0 p.T, budgetZ p a s < 2*p.k ∧ stressJReal p a s ≤ 2*C₀*p.k := by
-  sorry
+  obtain ⟨Ca,hCa,Na,haction⟩ := stress_action_bound D Delta sigma B hDelta hD hsigma hsigma' hB
+  obtain ⟨Cb,hCb,Nb,hbudgets⟩ := stress_three_budgets D Delta sigma B hDelta hD hsigma hsigma' hB
+  let R := max 1 Ca
+  have hR : 1 ≤ R := le_max_left _ _
+  have hCaR : Ca ≤ R := le_max_right _ _
+  obtain ⟨Ns,hsmall⟩ := pressure_contact_smallness Delta delta' R Cb Cinput hDelta hd''
+  obtain ⟨_,_,hExc⟩ := excursion_budget_facts
+  refine ⟨R,by linarith,max Na (max Nb Ns),?_⟩
+  intro n p a hp hN ha hprefix
+  have hNa : Na ≤ p.N := (le_max_left _ _).trans hN
+  have hNb : Nb ≤ p.N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
+  have hNs : Ns ≤ p.N := (le_max_right _ _).trans ((le_max_right _ _).trans hN)
+  have hk : 0 < (p.k:ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt ha.valid.2.1)
+  obtain ⟨_,_,_,hcont,hzero⟩ := hExc p a ha
+  have hJ (s : ℝ) (hs : s ∈ Icc 0 p.T) : stressJReal p a s ≤ Ca*budgetZ p a s := by
+    obtain ⟨hJZ,hJfin,hkJ⟩ := haction p a hp hNa ha s hs
+    exact pressure_action_real_le p a s Ca ha.valid hCa hJfin hkJ hJZ
+  have hno : ∀ s ∈ Icc 0 p.T, budgetZ p a s < 2*(p.k:ℝ) :=
+    pressure_no_contact p.T p.k ha.valid.2.2.1 hk (budgetZ p a) hcont hzero (by
+      intro t ht hcontact
+      have hJt := hJ t ht
+      rw [hcontact] at hJt
+      have hJt' : stressJReal p a t ≤ 2*R*(p.k:ℝ) := hJt.trans (by
+        nlinarith [mul_le_mul_of_nonneg_right hCaR hk.le])
+      have hh := pressure_contact_excluded p a ha.valid t R Cb Cinput delta' hR hCb.le hC.le hJt'
+        (hbudgets p a hp hNb ha t ht) (hprefix t ht hcontact.le) (by
+          rw [hp.2.1]
+          exact hsmall p.N hNs)
+      linarith)
+  intro s hs
+  refine ⟨hno s hs,(hJ s hs).trans ?_⟩
+  calc
+    _ ≤ Ca*(2*(p.k:ℝ)) := mul_le_mul_of_nonneg_left (hno s hs).le hCa.le
+    _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_right hCaR hk.le]
+
 
 end RepulsiveChaos
