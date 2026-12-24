@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.WorkEst.LowEnergyExit
 public import ThermalChaos.Stop.WorkEst.WorkEstimate
 public import ThermalChaos.Stop.WorkEst.LowEnergy
 public import ThermalChaos.Stop.Velocity.RelEnergy
@@ -72,7 +73,7 @@ theorem lowEnergy_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ 
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N (exitEvent g s a ρ M A T N (fun _ Y => LowEnergy g s Y)) ≤
-          ENNReal.ofReal (timeWeight C M A T / N) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T / N) :=
+  StopProofs.lowEnergy_exit_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 end ThermalChaos

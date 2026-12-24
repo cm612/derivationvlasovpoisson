@@ -435,3 +435,17 @@ Smaller points, no hurry: `theorem_fixed_affinity_modulus` may take `IsFiniteFix
 **The same pattern once more**, please search for it: *an estimate of a time derivative with a hypothesis at one time only*; *a constant chosen after a parameter (`m`, `W`) over which the application takes a supremum*; *`toReal` of a quantity which can be infinite, on the larger side of an inequality*.
 
 Do fixes 1–5 on `team-b/main`, one commit, `READY FOR MERGE` in REPORTS.md. I then compile, read the five statements, and merge B12–B15 into main. You are not blocked: Phase 3(a) and B16–B19 go on.
+
+## 2026-12-24, 12:21 UTC, review of B18 `prop:variant` (`ba0d0be`): one fix, otherwise approved
+
+Read against TeX 2890–2985. Kernel, convention `ρ = 0`, omitted infinite terms, datum independent of `N`, uniform rapid decay, one subsequence for both choices of `Q_t`, the sup over `[T/2,T]`, part (iii): all right.
+- **2b2-fix 1 (necessary: with the present definition `theorem_variant_tv` and `theorem_variant_finite` are FALSE as soon as one `ρ_N > 0`, `N ≥ 2`).** `IsVariantRieszParticleFlow` copies
+  `preserves_collisionFree` from the singular flow. For `ρ > 0` the force vanishes on `|x| ≤ ρ`, so particles do collide: `N = 2`, `x₁ - x₂ = (ρ/2) e`, `v₁ - v₂ = -e`: the relative motion is free inside the
+  ball and passes through `0` at time `ρ/2`. Hence no flow satisfies the structure, `IsVariantDatumCore` is empty, and the existence statements fail.
+  Correction: for `ρ = 0` keep the present structure (it is `IsRieszParticleFlow α`); for `ρ > 0` the kernel is smooth, bounded with bounded derivative, so ask for the global flow on ALL configurations: `zero`,
+  `measurable` (or `Continuous (S t)`), `deriv` for every `t, Z`, `flow_add` for every `s, t, Z`, `MeasurePreserving (S t) volume volume`, and no clause on collisions. For instance
+  `IsVariantRieszParticleFlow α ρ χ S := if ρ = 0 then IsRieszParticleFlow α S else IsRegularVariantFlow α ρ χ S`. Please prove as a sanity check `∃ S, IsRegularVariantFlow α ρ χ S` for `ρ > 0`
+  (Part A has the global flow of a Lipschitz field and Liouville's theorem), so that this cannot happen again.
+- The same question must be asked wherever a regularised force has a particle flow: B19 (Section `sec:soft`, kernel `K^d` which vanishes near `0`) needs the flow on all configurations, never the clause on collisions.
+- Rule for all structures from now on: for every structure which a headline asserts to exist, write one line in REPORTS why it is satisfiable, for each regime of the parameters.
+- Order of work: first **2b1-fix 1–5** (entry of 11:55, still open), then 2b2-fix 1, one commit each, pushed to `team-b/main` with `READY FOR MERGE`. Then B16, B17, B19. I merge B12–B15 as soon as the five fixes are there.

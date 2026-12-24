@@ -55,3 +55,7 @@ Rules: as in Part E. Same branches (`dot/p`, `dot/w1`, `dot/w2`). Proof files in
 `marker_properties` is proved (writer C80, who has P10 and P7). The three definitions of the Level 1 statement files (`radialField`, `clipVec`, `markerW`) are moved verbatim to `ChaosF/Level1/Defs.lean`: proof files import this file, never the statement file which they prove, and make no local copies.
 **P**: when P6 needs lemmas on derivatives over dyadic shells, look first whether C80 has them (`ChaosF/Level1/Proofs/`); whoever is first writes them in a file of their own.
 Open: 31 lemmas of Levels 0 and 1.
+
+## 2026-12-24, 12:21 UTC: P8 and P9 go to a writer here (C81), since W2 has been silent since 06:21
+
+W2: if you are back, write one line in REPORTS.md and take P5 (`faa_di_bruno_scaling`, then `kernel_shift_derivatives`); W1 keeps P2 and P4.
