@@ -311,3 +311,5 @@ The Part D targets `repulsive_example` and `mixed_impulse_bound` are already com
 
 ### W2 — staged sum closed; taking two-sided visits
 `S6.staged_sum` closed without changing the frozen statement (37f6ee3). StagedPartition uses greedy bisection for the ordered off-diagonal weights; StagedConditional splits the dependent product law and applies signed Bernstein in each slice; StagedCosts handles recombination and StagedTerminal uses the mixed product moments. The abstract file builds and a Lean check of the exact closing declaration reports only propext, Classical.choice, Quot.sound. Full PredNodes package build is underway. As directed I take `S7.two_sided_visit` next, not `exists_prof` or `exists_trunc` (both already closed on main).
+### W1 — F Tested.and COMPLETE
+`ChaosF.Proofs.tested_and_proof` is the exact closing term for `ChaosF.Tested.and`; import `ChaosF.Section4.Proofs.TestedAnd`. Lean 4.37 checked, #print axioms only propext, Classical.choice, Quot.sound. Union of time sets, intersection of the applicable samples, and unit confidence slack absorb the two failure probabilities.

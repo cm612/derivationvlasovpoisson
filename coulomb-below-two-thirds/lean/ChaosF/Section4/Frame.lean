@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.StepDefs
 
 /-! # Part F, Sections 4 to 9: the assembly (nodes F-H1 to F-H12)
@@ -20,8 +21,8 @@ open scoped ENNReal
 
 /-- Two tested statements hold together (with one more power of `N` tests). -/
 theorem Tested.and {N : ℕ} (hN : 2 ≤ N) {E : Env} {a a' : ℝ} (ha : a + 1 ≤ a') {mt mt' : ℕ} {Q Q' : (ℝ → Config N) → ℝ → Prop} (h : Tested E a' mt Q) (h' : Tested E a' mt' Q')
-    (hp : 1 ≤ likelihoodScale N) : Tested E a (max mt mt' + 1) (fun Z te => Q Z te ∧ Q' Z te) := by
-  sorry
+    (hp : 1 ≤ likelihoodScale N) : Tested E a (max mt mt' + 1) (fun Z te => Q Z te ∧ Q' Z te) :=
+  ChaosF.Proofs.tested_and_proof hN ha h h' hp
 
 /-- A tested statement holds for the Newton flow at all observation times up to the stop, outside a small probability. -/
 theorem Tested.prob (pad Cf cf B a : ℝ) (hB : 0 < B) (ha : B + 1 ≤ a) (mt : ℕ) :

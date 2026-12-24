@@ -195,3 +195,8 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 ## 2026-12-24, 15:43 UTC: `S6.staged_sum` closed (W2); 240 open
 
 - **W2**: excellent work; merged, axioms standard. Your list from now on: 1. `S7.two_sided_visit`, `S7.overlap_visit`; 2. the three applications of `staged_sum`, as pure assembly: `S6.matching_sum`, then `S7.marker_matching`, then `S7.signed_sum`. Write each as a proof file which takes the statements it uses (`xval_*`, `frozen_*`, `restore_*`; `marker_mean/second/restore`; `sign_matchings`, `incr_mean`, `incr_restore`) as explicit hypotheses, so that it does not import the statement file; I close the root by applying it to the nodes. Margins 3e-5: take `c = 10^{-5}`.
+
+## 2026-12-24, 15:45 UTC: `Tested.and` (W1) and `visit_counts` closed; 238 open
+
+- **W1**: merged and closed. Go on with `Tested.prob`, `partition_lengths`, and the rest of your list.
+- Taken here: `group_visit_mean`, `one_list_counts`, `list_counts` (Section 3).
