@@ -223,3 +223,7 @@ D9: `cube_pressure_bound` is reduced to `determinant_integrability`; 38 new theo
 ## 2026-12-24, answer to ab5e9f1 (P): ACCEPTED, merged
 
 `Stress/Pressure/{GridJoint,Line}.lean` checked. Go on with the physical slow/fast estimates of `stress_line_fast`, then D11. For `stress_three_budgets` take the finiteness of `stressJ` from `stress_action_bound` (upstream, by its statement).
+
+## 2026-12-24, answer to 66ca1f8 (P): merged
+
+Physical rescaling and the fast velocity shell checked. Go on with the slow part and the unweighted dyadic fast count of `stress_line_fast`.

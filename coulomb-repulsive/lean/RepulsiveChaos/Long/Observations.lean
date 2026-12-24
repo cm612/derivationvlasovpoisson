@@ -180,13 +180,262 @@ theorem tent_height_facts {n : ℕ} (p : StressParams) (a : StressPaths n) (ha :
   · rw [hk t]
     exact hrest t
 
+theorem speed_pos {p : StressParams} {H : ℝ} (hH : speedScale p H) : 0 < H := by
+  obtain ⟨j, -, hH1, -⟩ := hH
+  linarith
+
+theorem ell_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H : ℝ) (hH : 0 < H) : 0 < ell p H := by
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, hk1, -, -, -, -, -, hlam, -⟩ := hv
+  unfold ell
+  exact div_pos hlam (pow_pos hH 2)
+
+theorem tentEta_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a) :
+    0 < tentEta p := by
+  have hv := ha.valid
+  unfold StressParams.Valid at hv
+  obtain ⟨hN2, -⟩ := hv
+  have hN2R : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
+  have hlog : 0 < logScale p.N := by
+    unfold logScale
+    apply Real.log_pos
+    linarith
+  unfold tentEta
+  exact Real.rpow_pos_of_pos hlog _
+
+theorem lof_pow_nonneg {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) :
+    0 ≤ (1 + scaledR a H τ i j) ^ (-3:ℝ) :=
+  Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i j]) _
+
+theorem lof_ite_nonneg (P : Prop) [Decidable P] (x : ℝ) (hx : 0 ≤ x) :
+    0 ≤ (if P then x else 0) := by
+  split_ifs
+  · exact hx
+  · exact le_rfl
+
+theorem lof_scaledR_comm {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) :
+    scaledR a H τ j i = scaledR a H τ i j := by
+  unfold scaledR relR relX
+  rw [norm_sub_rev]
+
+theorem lof_scaledR_tri {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j l : Fin n) :
+    scaledR a H τ i l ≤ scaledR a H τ i j + scaledR a H τ j l := by
+  unfold scaledR relR relX
+  have h := norm_add_le (a.x (τ/H) i - a.x (τ/H) j) (a.x (τ/H) j - a.x (τ/H) l)
+  rw [sub_add_sub_cancel] at h
+  exact h
+
+theorem lof_retained {n : ℕ} {a : StressPaths n} {H s rho : ℝ} {i j : Fin n} {e : ℝ × ℝ}
+    (hrho : rho ∈ Icc (1/2:ℝ) 1) (he : retainedExcursion a H s rho i j e) :
+    0 ≤ e.1 ∧ e.1 < e.2 ∧ e.2 ≤ H*s ∧ ∀ u ∈ Icc e.1 e.2, scaledR a H u i j ≤ 1 := by
+  obtain ⟨hdeep, -, -⟩ := he
+  obtain ⟨he1, hlt, he2, hr1, hr2, hint, -⟩ := hdeep
+  refine ⟨he1, hlt, he2, ?_⟩
+  intro u hu
+  have hr1' : scaledR a H e.1 i j = rho := hr1
+  have hr2' : scaledR a H e.2 i j = rho := hr2
+  have hrho1 : rho ≤ 1 := hrho.2
+  rcases eq_or_lt_of_le hu.1 with h1 | h1
+  · rw [← h1, hr1']
+    exact hrho1
+  rcases eq_or_lt_of_le hu.2 with h2 | h2
+  · rw [h2, hr2']
+    exact hrho1
+  have hlt' : scaledR a H u i j < rho := hint u ⟨h1, h2⟩
+  linarith
+
+theorem lof_pow_le {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j l : Fin n)
+    (hr : scaledR a H τ i j ≤ 1) :
+    (1 + scaledR a H τ j l) ^ (-3:ℝ) ≤ 8 * (1 + scaledR a H τ i l) ^ (-3:ℝ) := by
+  have hA : 0 < 1 + scaledR a H τ j l := by linarith [scaledR_nonneg a H τ j l]
+  have hB0 : 0 < 1 + scaledR a H τ i l := by linarith [scaledR_nonneg a H τ i l]
+  have hB : 1 + scaledR a H τ i l ≤ 2 * (1 + scaledR a H τ j l) := by
+    have := lof_scaledR_tri a H τ i j l
+    linarith [scaledR_nonneg a H τ j l]
+  have hB3 : (1 + scaledR a H τ i l)^3 ≤ 8 * (1 + scaledR a H τ j l)^3 := by
+    calc (1 + scaledR a H τ i l)^3 ≤ (2 * (1 + scaledR a H τ j l))^3 :=
+          pow_le_pow_left₀ hB0.le hB 3
+      _ = 8 * (1 + scaledR a H τ j l)^3 := by ring
+  rw [rpow_neg3_eq _ hA, rpow_neg3_eq _ hB0]
+  simp only [inv_eq_one_div]
+  rw [mul_one_div, div_le_div_iff₀ (pow_pos hA 3) (pow_pos hB0 3)]
+  linarith
+
+theorem lof_lc_le_nine {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n) (hij : i ≠ j)
+    (hr : scaledR a H τ i j ≤ 1) :
+    localCountM a H τ j ≤ 9 * localCountM a H τ i := by
+  unfold localCountM
+  simp only [Finset.sum_filter]
+  have hpt : ∀ l : Fin n, (if j ≠ l then (1 + scaledR a H τ j l) ^ (-3:ℝ) else 0) ≤
+      8 * (if i ≠ l then (1 + scaledR a H τ i l) ^ (-3:ℝ) else 0) +
+        (if l = i then (1 + scaledR a H τ i j) ^ (-3:ℝ) else 0) := by
+    intro l
+    by_cases hlj : j = l
+    · rw [if_neg (fun h => h hlj)]
+      apply add_nonneg
+      · apply mul_nonneg (by norm_num)
+        exact lof_ite_nonneg _ _ (lof_pow_nonneg a H τ i l)
+      · exact lof_ite_nonneg _ _ (lof_pow_nonneg a H τ i j)
+    by_cases hli : l = i
+    · rw [hli, if_pos (Ne.symm hij), if_neg (fun h => h rfl), if_pos rfl,
+        lof_scaledR_comm, mul_zero, zero_add]
+    · rw [if_pos hlj, if_pos (Ne.symm hli), if_neg hli, add_zero]
+      exact lof_pow_le a H τ i j l hr
+  have key := Finset.sum_le_sum (fun l (_ : l ∈ Finset.univ) => hpt l)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq'] at key
+  simp only [Finset.mem_univ, if_true] at key
+  have hsing : (1 + scaledR a H τ i j) ^ (-3:ℝ) ≤
+      ∑ l, (if i ≠ l then (1 + scaledR a H τ i l) ^ (-3:ℝ) else 0) := by
+    have := Finset.single_le_sum (f := fun l => if i ≠ l then (1 + scaledR a H τ i l) ^ (-3:ℝ) else 0)
+      (fun l _ => lof_ite_nonneg _ _ (lof_pow_nonneg a H τ i l)) (Finset.mem_univ j)
+    simpa [hij] using this
+  linarith
+
+theorem lof_tentEta_small (c : ℝ) (hc : 0 < c) (p : StressParams)
+    (hN : ⌈Real.exp (1 + 1/c)⌉₊ ≤ p.N) : tentEta p ≤ c := by
+  have hpos : 0 < 1 + 1/c := by
+    have : 0 < 1/c := by positivity
+    linarith
+  have hM1 : 1 ≤ 1 + 1/c := by
+    have : 0 < 1/c := by positivity
+    linarith
+  have hexp : Real.exp (1 + 1/c) ≤ (p.N:ℝ) :=
+    le_trans (Nat.le_ceil _) (by exact_mod_cast hN)
+  have hlog : 1 + 1/c ≤ logScale p.N := by
+    unfold logScale
+    have h2N : Real.exp (1 + 1/c) ≤ 2 * (p.N:ℝ) := by
+      have : (0:ℝ) ≤ (p.N:ℝ) := Nat.cast_nonneg _
+      linarith
+    calc 1 + 1/c = Real.log (Real.exp (1 + 1/c)) := (Real.log_exp _).symm
+      _ ≤ Real.log (2 * (p.N:ℝ)) := Real.log_le_log (Real.exp_pos _) h2N
+  unfold tentEta
+  calc (logScale p.N) ^ (-8:ℝ) ≤ (1 + 1/c) ^ (-8:ℝ) :=
+        Real.rpow_le_rpow_of_nonpos hpos hlog (by norm_num)
+    _ ≤ (1 + 1/c) ^ (-1:ℝ) := Real.rpow_le_rpow_of_exponent_le hM1 (by norm_num)
+    _ = (1 + 1/c)⁻¹ := Real.rpow_neg_one _
+    _ ≤ c := by
+      rw [← one_div, div_le_iff₀ hpos]
+      have : c * (1 + 1/c) = c + 1 := by field_simp
+      linarith
+
+theorem lof_fast {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s rho : ℝ) (hH : speedScale p H) (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1)
+    (i j : Fin n) (hij : i < j) (e : ℝ × ℝ) (he : retainedExcursion a H s rho i j e)
+    (hl : ¬ longPassage p a H s i e) :
+    ell p H * (e.2 - e.1) * (∫ τ in Icc e.1 e.2, localCountM a H τ i + localCountM a H τ j)
+      ≤ 10/99 * tentEta p := by
+  have hH0 := speed_pos hH
+  have hL0 := ell_pos ha H hH0
+  have hE0 := tentEta_pos ha
+  obtain ⟨hlip, hfac⟩ := tent_height_facts p a ha H s hH hs i
+  obtain ⟨he1, hlt, he2, hrle⟩ := lof_retained hrho he
+  have hsub : Icc e.1 e.2 ⊆ Icc 0 (H*s) := Icc_subset_Icc he1 he2
+  have hlen0 : 0 < e.2 - e.1 := by linarith
+  have hne : ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2).Nonempty :=
+    ⟨_, Set.mem_image_of_mem _ (left_mem_Icc.2 hlt.le)⟩
+  have hlong : e.2 - e.1 < longTheta * sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) := by
+    unfold longPassage at hl
+    push_neg at hl
+    exact hl
+  have hlt' : longTheta = 1/200 := rfl
+  rw [hlt'] at hlong
+  have hS200 : 200 * (e.2 - e.1) < sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) := by
+    linarith
+  have hSpos : sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) / 2 <
+      sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) := by
+    linarith
+  obtain ⟨y, ⟨t, ht, hyt⟩, hy⟩ := exists_lt_of_lt_csSup hne hSpos
+  have hh : sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) / 2 <
+      tentHeight p a H s t i := by
+    rw [← hyt] at hy
+    exact hy
+  have htent : ∀ τ ∈ Icc e.1 e.2, 99 * (e.2 - e.1) ≤ tent t (tentHeight p a H s t i) τ := by
+    intro τ hτ
+    unfold tent
+    have habs : |τ - t| ≤ e.2 - e.1 :=
+      abs_le.2 ⟨by linarith [hτ.1, ht.2], by linarith [hτ.2, ht.1]⟩
+    have : tentHeight p a H s t i - (e.2 - e.1) ≤
+        max 0 (tentHeight p a H s t i - |τ - t|) :=
+      le_max_of_le_right (by linarith)
+    linarith
+  have hcont_lc : ContinuousOn (fun τ => localCountM a H τ i) (Icc 0 (H*s)) :=
+    localCountM_continuousOn p a ha H s hH0 hs i
+  have hcont_lc' : ContinuousOn (fun τ => localCountM a H τ j) (Icc 0 (H*s)) :=
+    localCountM_continuousOn p a ha H s hH0 hs j
+  have hIi : IntegrableOn (fun τ => localCountM a H τ i) (Icc e.1 e.2) :=
+    ((hcont_lc.mono hsub)).integrableOn_compact isCompact_Icc
+  have hIj : IntegrableOn (fun τ => localCountM a H τ j) (Icc e.1 e.2) :=
+    ((hcont_lc'.mono hsub)).integrableOn_compact isCompact_Icc
+  have hsum : ∫ τ in Icc e.1 e.2, (localCountM a H τ i + localCountM a H τ j) ≤
+      10 * ∫ τ in Icc e.1 e.2, localCountM a H τ i := by
+    rw [← integral_const_mul]
+    apply setIntegral_mono_on (hIi.add hIj) (hIi.const_mul 10) measurableSet_Icc
+    intro τ hτ
+    have h9 := lof_lc_le_nine a H τ i j hij.ne (hrle τ hτ)
+    have h0 : 0 ≤ localCountM a H τ i := (localCountM_bounds a H τ i).1
+    show localCountM a H τ i + localCountM a H τ j ≤ 10 * localCountM a H τ i
+    linarith
+  have h0t : 0 ≤ tentHeight p a H s t i := le_trans (Real.sqrt_nonneg _) (hfac t).1
+  have hJ_le : ∫ τ in Icc e.1 e.2, tent t (tentHeight p a H s t i) τ * prefixLocalM a H s τ i ≤
+      ∫ τ, tent t (tentHeight p a H s t i) τ * prefixLocalM a H s τ i :=
+    setIntegral_le_integral
+      (tentK_int (fun u => prefixLocalM a H s u i) n (prefixLocalM_aesm p a ha H s hH0 hs i)
+        (fun u => by
+          rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+          exact prefixLocalM_le a H s u i) t _ _ h0t le_rfl)
+      (ae_of_all _ fun u => mul_nonneg (le_max_left _ _) (prefixLocalM_nonneg a H s u i))
+  have hcongr : ∫ τ in Icc e.1 e.2, tent t (tentHeight p a H s t i) τ * localCountM a H τ i =
+      ∫ τ in Icc e.1 e.2, tent t (tentHeight p a H s t i) τ * prefixLocalM a H s τ i := by
+    apply setIntegral_congr_fun measurableSet_Icc
+    intro τ hτ
+    simp only [prefixLocalM, if_pos (hsub hτ)]
+  have htc : Continuous (fun τ => tent t (tentHeight p a H s t i) τ) := by
+    unfold tent
+    fun_prop
+  have hIT : IntegrableOn (fun τ => tent t (tentHeight p a H s t i) τ * localCountM a H τ i)
+      (Icc e.1 e.2) :=
+    ((htc.continuousOn.mul (hcont_lc.mono hsub))).integrableOn_compact isCompact_Icc
+  have hBJ : 99 * (e.2 - e.1) * ∫ τ in Icc e.1 e.2, localCountM a H τ i ≤
+      ∫ τ in Icc e.1 e.2, tent t (tentHeight p a H s t i) τ * localCountM a H τ i := by
+    rw [← integral_const_mul]
+    apply setIntegral_mono_on (hIi.const_mul _) hIT measurableSet_Icc
+    intro τ hτ
+    exact mul_le_mul_of_nonneg_right (htent τ hτ) (localCountM_bounds a H τ i).1
+  have hJE : ell p H * ∫ τ, tent t (tentHeight p a H s t i) τ * prefixLocalM a H s τ i ≤
+      tentEta p := (hfac t).2.2.1
+  have key : ell p H * (99 * (e.2 - e.1) * ∫ τ in Icc e.1 e.2, localCountM a H τ i) ≤
+      tentEta p := by
+    have hX : 99 * (e.2 - e.1) * ∫ τ in Icc e.1 e.2, localCountM a H τ i ≤
+        ∫ τ, tent t (tentHeight p a H s t i) τ * prefixLocalM a H s τ i := by
+      rw [← hcongr] at hJ_le
+      linarith
+    exact le_trans (mul_le_mul_of_nonneg_left hX hL0.le) hJE
+  calc ell p H * (e.2 - e.1) * (∫ τ in Icc e.1 e.2, localCountM a H τ i + localCountM a H τ j)
+      ≤ ell p H * (e.2 - e.1) * (10 * ∫ τ in Icc e.1 e.2, localCountM a H τ i) :=
+        mul_le_mul_of_nonneg_left hsum (mul_nonneg hL0.le hlen0.le)
+    _ = 10/99 * (ell p H * (99 * (e.2 - e.1) * ∫ τ in Icc e.1 e.2, localCountM a H τ i)) := by
+        ring
+    _ ≤ 10/99 * tentEta p := mul_le_mul_of_nonneg_left key (by norm_num)
+
+
 /-- G1: long complement obeys the fast duration test for any fixed c>0, eventually. -/
 theorem long_or_fast (c : ℝ) (hc : 0 < c) :
     ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), StressData p a →
       N₀ ≤ p.N → ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
       ∀ (i j : Fin n) (e : ℝ × ℝ), i < j → retainedExcursion a H s rho i j e →
         fastPassage p a H c i j e ∨ longPassage p a H s i e := by
-  sorry
+  refine ⟨⌈Real.exp (1 + 1/c)⌉₊, ?_⟩
+  intro n p a ha hN H s rho hH hs hrho i j e hij he
+  by_cases hl : longPassage p a H s i e
+  · exact Or.inr hl
+  · left
+    have h1 := lof_fast ha H s rho hH hs hrho i j hij e he hl
+    have h2 := lof_tentEta_small c hc p hN
+    unfold fastPassage
+    linarith
+
 
 noncomputable def observationBase (n : ℕ) : Measure (ℝ × Fin n) :=
   volume.prod Measure.count
@@ -224,31 +473,6 @@ def cleanLong {n : ℕ} (p : StressParams) (a : StressPaths n) (H s : ℝ)
     E ⊆ Icc 0 (H*s) ∧
     (∫ u in E, ‖a.f (u/H) i‖/H^2) ≤ negativeLimit p ∧
     2*ell p H*U/tentEta p*(∫ u in E, fastObsM a H u i) ≤ obsKappa
-
-theorem speed_pos {p : StressParams} {H : ℝ} (hH : speedScale p H) : 0 < H := by
-  obtain ⟨j, -, hH1, -⟩ := hH
-  linarith
-
-theorem ell_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
-    (H : ℝ) (hH : 0 < H) : 0 < ell p H := by
-  have hv := ha.valid
-  unfold StressParams.Valid at hv
-  obtain ⟨hN2, hk1, -, -, -, -, -, hlam, -⟩ := hv
-  unfold ell
-  exact div_pos hlam (pow_pos hH 2)
-
-theorem tentEta_pos {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a) :
-    0 < tentEta p := by
-  have hv := ha.valid
-  unfold StressParams.Valid at hv
-  obtain ⟨hN2, -⟩ := hv
-  have hN2R : (2:ℝ) ≤ p.N := by exact_mod_cast hN2
-  have hlog : 0 < logScale p.N := by
-    unfold logScale
-    apply Real.log_pos
-    linarith
-  unfold tentEta
-  exact Real.rpow_pos_of_pos hlog _
 
 theorem observationDensity_nonneg {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (H s t : ℝ) (i : Fin n) (hH : 0 < H) (z : ℝ × Fin n) :
