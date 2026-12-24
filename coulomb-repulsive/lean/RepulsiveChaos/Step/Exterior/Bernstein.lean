@@ -129,10 +129,11 @@ lemma pi_fibre_le (μ : Measure α) [IsProbabilityMeasure μ] {n : ℕ} (i₀ : 
 
 /-- Reindexing a row sum over `J` with the centre removed as a sum over `Fin n`
 through `succAbove`. -/
-lemma sum_filter_ne_eq {n : ℕ} (i₀ : Fin (n + 1)) (J : Finset (Fin (n + 1)))
-    (f : Fin (n + 1) → ℝ) :
+lemma sum_filter_ne_eq {M : Type*} [AddCommMonoid M] {n : ℕ} (i₀ : Fin (n + 1))
+    (J : Finset (Fin (n + 1))) (f : Fin (n + 1) → M) :
     ∑ j ∈ J.filter (fun j => j ≠ i₀), f j =
       ∑ k : Fin n, if i₀.succAbove k ∈ J then f (i₀.succAbove k) else 0 := by
+  classical
   have h1 : ∑ j ∈ J.filter (fun j => j ≠ i₀), f j =
       ∑ j : Fin (n + 1), if j ∈ J ∧ j ≠ i₀ then f j else 0 := by
     rw [← Finset.sum_filter]
