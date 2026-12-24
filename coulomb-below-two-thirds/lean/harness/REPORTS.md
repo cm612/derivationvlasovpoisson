@@ -454,3 +454,6 @@ Verification with pinned Lean 4.37: all three modules compiled to olean/ilean; a
 
 ### W1 — F guards helper GuardRows
 `Section6/Proofs/GuardRows.lean`: selected fourth-power entries imply individual B,C/R≤1/gz4 and row sums ≤Λ/gz4, RΛ/gz3. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
+
+### W1 — F guards helper GuardWeights
+`Section6/Proofs/GuardWeights.lean`: shifted Psi bounded by coarse Xi; reciprocal-square/cube and Lrow comparisons. Lean 4.37.0 checked; #print axioms only standard three, same local import-only reductions noted above.
