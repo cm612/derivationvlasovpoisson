@@ -4,6 +4,7 @@ public import ThermalChaos.Stop.LossEst.RExit
 public import ThermalChaos.Stop.Shared.RFlow
 public import ThermalChaos.Stop.SmoothEnergy
 public import ThermalChaos.Stop.Defs
+public import ThermalChaos.Stop.Time.InitialAssembly
 
 /-! Gate E2b, block A.  A11 (row sums) and A3 (the loss estimate `eq:loss`, TeX L524-535, L703-709). -/
 
@@ -50,7 +51,7 @@ theorem initial_failure (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ) (
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N {Z | ¬ InitGood g a ρ M Z} ≤
           ENNReal.ofReal (C * Real.exp (-c * M) + C / N) := by
-  sorry
+  exact StopProofs.initial_failure_proof g hg β Cρ a hβ hCρ hrow
 
 /-- A3b with explicit time (TeX L524-535 together with TeX L752-753): for `a` as in `RowEstimate`
 there is `A₀` such that for every `A ≥ A₀` and either sign the explicit-time loss estimate holds.

@@ -512,3 +512,13 @@ Aforce second moments gives the exact `force_variance` O(1/N)
 bound; fresh-coordinate expectation uses the checked resampling
 identity. All PT-1 statements complete without statement changes.
 Next initial_failure, PT-2, PT-5 per orders.
+
+### P — initial_failure closed (ST-2 complete)
+`Stop/Time/{InitialCover,InitialTail,InitialAssembly}.lean` and frozen
+`Stop/Loss.lean` build (7348 jobs). Eight helpers and
+`ThermalChaos.initial_failure` print only standard axioms.
+Initial separation makes J=0, split_decomposition gives the deterministic
+cover. Pair event uses cubic ball mass for all radii and finite union;
+L and restricted D use the signed exponential moments, R uses N^-30.
+The position marginal transfers to initialLaw. No small-M exception needed:
+the Chernoff threshold (M−C₁)/2 may be negative. Moving to PT-2.
