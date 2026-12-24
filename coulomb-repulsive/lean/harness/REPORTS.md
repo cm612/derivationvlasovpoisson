@@ -905,3 +905,35 @@ the centered truncated-force row combination and final assembly are next.
 - `outer_a07_numerical`
 - `outer_distinct_confidence`
 - `outer_source_bad_bound`
+
+### A07 centered far-row bound
+
+`DistinctCenter.lean`: `outer_truncatedRow_eq` and
+`outer_truncated_center_bounds` checked, standard axioms only.
+The centered truncated force row has mean zero, cap O(q/y²),
+variance O(q²/y), and the discarded mean is O(qy). This uses
+the existing core bias bound, truncated spatial absolute/squared
+rows, and the y³ spatial mass bound for the bias correction.
+Only the final good-colour/conditional-test assembly remains.
+
+## 2026-12-24 — dot W1: A07 fully closed
+
+`DistinctNumerical.lean`: two additional standard-axiom helpers
+`outer_a07_cap` and `outer_log_absorb_cap` bound the deterministic
+colour sum by N⁵. `DistinctProof.lean` proves exactly the frozen
+`middle_distinct_test` via the fixed-source force and Gram good sets,
+fresh-mark column bound, conditional signed test, exceptional colour
+fraction N⁻¹⁰, and the exact colour average identity. The gain is
+half of the minimum of the positive conditional-test gain and one.
+Pinned Outer build 6906 jobs, successful, standard axioms only for both
+`middle_distinct_test` and `middle_distinct_test_proof`.
+
+A08 has begun: `ExteriorAlgebra.lean` proves
+`outer_triple_split_bound`, the deterministic split of the triple
+correction into the two estimated A06 pieces and the A07 piece.
+Standard axioms only. Next transfer the jointly measurable fixed-time
+bad sets, integrate the exact chain and handle the outermost likelihood
+slices.
+`ExteriorIntegralTools.lean`: `outer_integral_exception` is checked
+(standard axioms), giving a bound on the time integral from a good
+pointwise envelope and the exceptional length times a global cap.

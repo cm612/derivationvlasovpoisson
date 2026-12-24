@@ -1,8 +1,7 @@
 module
-public import RepulsiveChaos.Likelihood.Outer.NearProof
-public import RepulsiveChaos.Likelihood.Outer.DistinctSource
-public import RepulsiveChaos.Likelihood.Outer.DistinctNumerical
-public import RepulsiveChaos.Likelihood.Outer.DistinctForce
+public import RepulsiveChaos.Likelihood.Outer.DistinctProof
+public import RepulsiveChaos.Likelihood.Outer.ExteriorAlgebra
+public import RepulsiveChaos.Likelihood.Outer.ExteriorIntegralTools
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -99,7 +98,7 @@ theorem middle_distinct_test (δ σ T pad Cdata cdata a : ℝ)
               (scatterS δ N)^2 < ‖(Z i).1-(Z k).1‖),
               inner ℝ (middleGrad χ δ σ N f φ t (Z i) (Z j)) (forceRow δ σ f t Z i k)|
             ≤ likelihoodScale δ N*(N:ℝ)^(-γ) := by
-  sorry
+  exact middle_distinct_test_proof δ σ T pad Cdata cdata a χ hχ hδ hδ' hσ hσ' ha
 
 noncomputable def likelihoodEnvelope {N : ℕ} (δ σ : ℝ) (f : ℝ → Phase → ℝ)
     (Z : Config N) (u : ℝ) : ℝ :=
