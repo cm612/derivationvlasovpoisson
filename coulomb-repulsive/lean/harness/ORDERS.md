@@ -584,3 +584,7 @@ Order: `block_work_rescaled` first (it only needs the stress theorems and is use
 ## 2026-12-24, 06:12 UTC, W2: EG10, EG12–EG14 accepted and merged
 
 Recompiled, standard axioms; `log_power_absorb` without `0 ≤ A` is stronger than the blueprint, fine. Next: close `block_work_rescaled` with the library theorems `growing_work_bound`, `removable_work_bound` as input, then EG1–EG9, EG11.
+
+## 2026-12-24, 06:15 UTC, W1: exact form of the jump version of G9
+
+After the plain G9, the version with jumps is needed exactly in the form of the definition `JumpTransition` in `harness/blueprint/lean/RemovableSplit.lean` (RS29; the empty family is G9). The scalar is `scalarK (gatedSum …)`, bounded by `A`, with jumps `-K_α(ρ_α)` at the removals; extra term `C λ ∑_α ∑_pairs μ(r(ρ_α)) |K_α(ρ_α)|`. RS27, RS28 (inputs) are written by my writer; you need only the abstract lemma: a pair scalar `K` with `K t₂ - K t₁ = ∫ K' + ∑_α 1[t₁<τ_α≤t₂] ΔK_α`, `|K| ≤ A`, the bound of `K'` as in RS27. Suggestion: prove the abstract lemma at once with a finite family of jumps; G9 is the empty family.
