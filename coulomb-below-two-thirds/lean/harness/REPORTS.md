@@ -192,3 +192,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — Gaussian coordinates
 `Proofs/GaussianCoordinates.lean`: checked standard-axiom Gaussian linear map via covariance and mean, diagonal Gaussian pushed to independent scalar Gaussian product via characteristic functions, arbitrary translated product map. No density formula needed. Matrix whitening next.
+
+### W1 — Gaussian precision whitening
+`Proofs/GaussianPrecisionMatrix.lean`: standard axioms only. `precision_coordinates` constructs invertible R and relative variances c/C≤v_i≤C/c, with RᴴR=B₀, R B₀⁻¹Rᴴ=I, R B₁⁻¹Rᴴ=diag(v), B₁=Rᴴdiag(v⁻¹)R, and ‖R‖²≤C. Both affinity roots now compiled locally; pushing each finished supporting file in order.
