@@ -273,3 +273,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior fixed cube selected and discarded affinity bound
 `fixed_cube_selected_bound` checked standard axioms. On each trimmed cube the full affinity is bounded by the selected-row test on the full cube plus twice the square root of discarded mass times trimmed volume.
+
+### W1 — B posterior uniform scales for local Gaussian fit
+`posterior_rate_bounds` checked standard axioms. Choices d=n^(-.45), b=n^(-.48), G=2 n^.51, K=n^1.05, epsilon=n^(-.25), delta=1−n^(-.03) satisfy all local good-point and Gaussian-tail inequalities uniformly eventually.
