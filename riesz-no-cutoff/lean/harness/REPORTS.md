@@ -366,3 +366,22 @@ GATE 2b PART 1 READY 58b2d399eee89402e8c349738c5000efd7369478
 - DEVLOG — D3 records all five review corrections; frozen B12–B15 headline statements were not changed.
 
 READY FOR MERGE
+
+
+## 2026-12-24 — Phase 3(a): Riesz and independent Vlasov flows
+
+- Branch/commit: `team-b/main` `864664938e3a0db715db21a8e450725531474ffb`; proof modules are in `RieszChaos/ProofsB`, with frozen files unchanged.
+- done — `ProofsB.exists_rieszData` constructs the global collision-free Riesz flow by energy truncation; `ProofsB.exists_vlasovCharacteristicFamily_of_strongProfile` constructs jointly continuous measurable characteristics.
+- Exact term for `exists_rieszParticleFlow`: `by obtain ⟨S, h0, h1, h2, h3, h4, h5⟩ := ProofsB.exists_rieszData α hα N; exact ⟨S, ⟨h0, h1, h2, h3, h4, h5⟩⟩`.
+- Exact term for `exists_independentVlasovFlow`: `by obtain ⟨Φ, hchar, hcont⟩ := ProofsB.exists_vlasovCharacteristicFamily_of_strongProfile hα hf; exact ⟨⟨Φ, hchar, hcont.measurable⟩⟩`.
+- Checks — both exact terms compile against the frozen statements and, like both constructions, have exactly `[propext, Classical.choice, Quot.sound]`; forbidden-construct and direct `Short`/`Long` scans are clean.
+
+## 2026-12-24 — Gate 2b2 fix 1: B18 positive-cutoff flow
+
+- Branch/commit: `team-b/main` `280f6829259c2342a0104666e5e016b088559590`; D5 records the ordered definition correction.
+- done — `IsVariantRieszParticleFlow` is the singular flow at `ρ=0` and `IsRegularVariantFlow` otherwise; positive cutoffs now use all configurations, global derivatives/group law and global Liouville preservation, with no collision clause.
+- Satisfiability — at `ρ=0`, `ProofsB.exists_rieszData` supplies the flow; at `ρ>0`, a compact-annulus derivative bound gives a global Lipschitz kernel and `exists_regularVariantFlow` supplies the flow. Combined nonnegative existence is `exists_variantRieszParticleFlow`.
+- Checks — full `lake build RieszChaos` after merging `main`: 18599 jobs; both B18 existence theorems and both exact Phase-3(a) closing terms have exactly `[propext, Classical.choice, Quot.sound]`; only the three B18 analytic headlines remain open in `VariantPower.lean`.
+- OPEN — B16, B17 and B19 statement integration follows; no B18 headline statement was changed.
+
+READY FOR MERGE
