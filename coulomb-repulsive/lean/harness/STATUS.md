@@ -202,7 +202,7 @@
 | LONG-PROOFS WP1, WP7 | **`group_width_price`** (library statement) | `Long/Affine/Price.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged. 28 open statements in Part D |
 | LONG-PROOFS AB1, AB2, AB4–AB6 | **`long_angle_bound`** (library statement) | `Long/Affine/{CostSum,Angle}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged; `maxHeartbeats 1000000` only on `scale_plane_bound`. 25 open statements in Part D |
 | LONG-PROOFS PB1, PB3 | `vec_slope_change`, `endpoint_gradient_replacement` | `Long/Affine/Passage.lean` | PROVED (haikuC36), standard axioms |
-| LONG-PROOFS EG10, EG12–EG14 | `log_power_absorb`, `block_scaling`, `block_params_pos`, `log_add_pow_le`, and the scaled block bounds with the work bounds as input | `Long/End/{Log,Scaling}.lean` | PROVED (dot W2), standard axioms |
+| LONG-PROOFS EG3–EG5, EG7–EG10, EG12–EG14 | tent budget with occupation, splitting of the level budget, `excursionBudget_le_of_levelBudget`, `log_power_absorb`, scaled block bounds with the work bounds as input | `Long/End/{Tent,Level,Log,Scaling}.lean` | PROVED (dot W2), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
@@ -214,7 +214,7 @@
 | BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
 | BLOCKS RC6, RC8 | `pair_window_impulse`, `pair_window_work`, `impulse_bins_bound`, `work_bins_bound`, `crossing_partner_count_inactive`, **`regular_crossing`** (library statement) | `Blocks/{Pair,PairBins,PartnerInactive,CrossingScale,CrossingAssembly,Impulse}.lean` | PROVED (haikuC37), standard axioms; statement unchanged. 29 open statements in Part D |
 | BLOCKS MI1, MI2, MI3, MI5 | `radialLog_size_bounds`, `velocityJ_bounds`, `mixed_scale_arith`, `mixed_endpoint_and_rows` | `Blocks/{MixedBounds,MixedScale,MixedEndpoint,MixedJumps}.lean` | PROVED (haikuC37), standard axioms. Blueprint MI3, MI4 corrected (no jump sum) |
-| BLOCKS RS1–RS8 | `dimForce_scaling`, `coreForce_radial`, `rescaled_paths_deriv`, `full_vel_ode`, `stress_params_valid`, `growing_list_of_trace`, `exterior_occupation_of_regular`, `impulse_change_of_variables` | `Blocks/Scaling/{Force,Occupation,Paths,Velocity,Params,ImpulseChange}.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RS1–RS8, RS10 | scaling of force, paths, velocity equation, parameters, occupation, impulse and signed work (`hcov` added in RS8, RS10) | `Blocks/Scaling/*.lean` | PROVED (haikuC37), standard axioms; RS9 open |
 | Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
 | BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
@@ -228,6 +228,7 @@
 | RESTART-PROOFS ST11 split | TS1–TS8 (statements) | `harness/blueprint/lean/ShellTaylorSplit.lean` | written by the chief, compiles; in progress (haikuC38) |
 | RESTART-PROOFS TS1, TS2, TS3, TS8 | `pair_taylor_algebra`, `flow_displacement`, `taylor_along`, `shellPrimitive_symm` | `Restart/Shell/Taylor/{LagDefs,LagAlgebra,FlowDisplacement,TaylorAlong,LagSymm}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS TS6, TS7 | `shellGradient_eq_integral`, `lag_cost_integral` | `Restart/Shell/Taylor/{LagFderiv,LagGrad,LagCost}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART TS4, TS5 | `lag_pair_remainder`, `lag_remainder` | `Restart/Shell/Taylor/{LagPair,LagRemainder}.lean` | PROVED (haikuC38), standard axioms; `maxHeartbeats 1600000` on `lag_pair_remainder` |
 | RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
@@ -240,4 +241,5 @@
 | STRESS-REST G11 | `growing_work_budget_form_of` (G9 as hypothesis) | `Stress/Rest/Growing/{PairPieces,KDerivInt,MemberSplit,BudgetForm}.lean` | PROVED (haikuC40), standard axioms |
 | STRESS-REST G12 | `growing_work_bound_of`: `growing_work_bound` with G9 as only hypothesis | `Stress/Rest/Growing/Assembly.lean` | PROVED (haikuC40), standard axioms. The library statement closes as soon as G9 `growing_transition_budget` (dot W1) is in |
 | STRESS-REST R5 | `removed_value_budget_nominal` (nominal length `Tn ≥ p.T`), `removed_value_budget` | `Stress/Rest/Removable/{BumpFlow,PairFTC,RemovedValue,RemovalGrad,RemovalSum,RemovalMeas,RemovalExchange,RemovedBudget}.lean` | PROVED (haikuC40), standard axioms; `maxHeartbeats 1000000` only on `bumpTraj_ac` |
+| STRESS-REST R7 | `removable_work_bound_of` (R3 as hypothesis) | `Stress/Rest/Removable/Assembly.lean` | PROVED (haikuC40), standard axioms |
 | Fast section, axiom audit | `transition_correction_bound`, `stress_action_bound`, `stress_three_budgets`, `stress_continuation`, `fast_impact_budget`, `fast_passage_bound` | | standard axioms only after the rebuild (checked by dot P and by the chief) |

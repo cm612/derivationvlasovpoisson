@@ -864,7 +864,7 @@ theorem passage_affine_bound (D Delta sigma B c : ℝ)
     fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
     ∀ full : FullStress p a, ∀ (P : CoordinateProj d) H s rho, (d = 1 ∨ d = 2) → LongData p a full H s rho →
     ∀ fam : CentreFamily n, fam.Valid p a H s rho → ObservationLower p a H s c fam →
-    ∀ (tests : FrameTests d), (∀ b ∈ tests.frames, ConvexLip (tests.test b)) →
+    ∀ (tests : FrameTests d), tests.Valid →
     (∀ b ∈ tests.frames, ‖frameVec b‖ ≤ (p.N:ℝ)^(p.D+2)) →
     ∀ (i j : Fin n) (e : ℝ × ℝ), i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
       cleanLong p a H s i j e →
@@ -875,6 +875,20 @@ theorem passage_affine_bound (D Delta sigma B c : ℝ)
               (groupLabelCost p a P H s fam (centreKey p a H s (fam.centre q)) b (tests.test b) (fam.centre q).anchor +
                groupLabelCost p a P H s fam (centreKey p a H s (fam.centre q)) b (tests.test b) (fam.centre q).companion)) +
         C * ∑ q ∈ Finset.univ.filter (fun q => samePassage (fam.centre q) i j e), angleCost p a H s c (fam.centre q) := by
+  sorry
+
+/-- (PB5) The direction term of `levelBudget`: same chain of links as in `PB4`, without slopes. For unit vectors `|u × w| ≤ |u × v| + |v × w|`;
+induction on the centres of the passage, integrating one link at a time (the incoming law of a centre is the outgoing law of the previous one). -/
+theorem passage_direction_bound (D Delta sigma B c : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) (hc : 0 < c) :
+    ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N →
+    ∀ full : FullStress p a, ∀ H s rho, LongData p a full H s rho →
+    ∀ fam : CentreFamily n, fam.Valid p a H s rho → ObservationLower p a H s c fam →
+    ∀ (i j : Fin n) (e : ℝ × ℝ), i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
+      cleanLong p a H s i j e →
+      excursionDirection a H i j e ≤
+        ∑ q ∈ Finset.univ.filter (fun q => samePassage (fam.centre q) i j e), angleCost p a H s c (fam.centre q) := by
   sorry
 
 end PartA
