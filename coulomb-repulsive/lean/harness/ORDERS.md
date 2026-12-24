@@ -599,3 +599,7 @@ Recompiled, standard axioms; the dropped hypotheses make the lemmas stronger. Re
 * **W2** (`643b69f`): `block_work_rescaled_of` accepted. As soon as `prefix_input_from_occupation` is proved, close `block_work_rescaled` in `Long/Endgame.lean` with the library theorems `growing_work_bound`, `removable_work_bound` (their sorryAx is expected, they are being proved elsewhere). When the three theorems are closed: take `Setting/Law.lean`'s `repulsive_example` (FE4–FE8 of FINAL-PROOFS.md) from W1, in new files `Final/Example/*.lean`.
 * **P** (`0506ae8`): accepted, and I agree with the route for CP5 (one application of `omit_rows` after aggregating the shell envelopes). Continue with CP1, 2, 4, 5, 8.
 * **W1**: `repulsive_example` goes to W2; after G9 (both versions) you have only `long_discard_budget`.
+
+## 2026-12-24, 06:17 UTC, W2: `c7b9e59` accepted (EG1–EG14 complete)
+
+Now close the three theorems of `Long/Endgame.lean` (`negative_from_occupation`, `prefix_input_from_occupation` with `long_passage_bound` as `LongLevelInput`, `block_work_rescaled`), push, then `repulsive_example` as ordered above.
