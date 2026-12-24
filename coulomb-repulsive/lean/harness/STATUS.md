@@ -68,3 +68,4 @@
 | A06 | `middle_near_repeated_test` | `Likelihood/Outer/Near*.lean` | PROVED (dot W1), standard axioms |
 | STRESS-CHORD part B | weights and test functions: `stressMu_facts`, `stressPsi_facts`, `velocityWeight_facts`, `frame_sum`, `force_vs_mu`, `projection_norms`, `spaceTimeVector_linear`, `hessian_symm`, `hessian_cauchy`, `norm_gradient_le` | `Stress/Chord/Weights.lean` | PROVED (haikuC30), standard axioms |
 | LONG-PROOFS blueprint | 99 lemmas for the remaining 15 statements of `Long/*`; truth check: no statement issue | `harness/blueprint/LONG-PROOFS.md`, `lean/LongProofs.lean` | approved |
+| D4 (file structure) | definitions and helper lemmas of `Stress/Correction.lean` moved verbatim to `Stress/Chord/Defs.lean`; all dependents recompiled | `Stress/Chord/Defs.lean` | done |
