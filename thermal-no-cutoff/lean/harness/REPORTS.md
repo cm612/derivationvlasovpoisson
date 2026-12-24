@@ -434,3 +434,11 @@ measurable equivalence and algebra of omitted index.
 `iid_scalar_second` uses Mathlib's variance of iid sums to
 give n E f²+n²(E f)². Next the Aforce moment and mean-force
 assemblies.
+
+### P — PT-1 force A second moment complete
+`Paths/Force/Moments.lean` builds (6974 jobs), all five new
+declarations print only propext, Classical.choice, Quot.sound.
+`force_A_moment` is exact: conditional iid second moment,
+sharp r⁻⁴ tail B/q, global r⁻² first moment B, and q(N−1)≤1,
+give uniform B+B². No distinctness requirement on arrays.
+This supplies the shared PT-2 ingredient immediately.
