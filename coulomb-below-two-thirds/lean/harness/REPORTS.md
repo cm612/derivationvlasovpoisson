@@ -680,3 +680,9 @@ W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expect
 Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Leibniz bound: a derivative hitting the score gains one ell, while the zeroth score retains its relative-velocity gain. `ShellChainBounds.lean` proves the order-three scale-ratio chain bound. `ShellRawJets.lean` proves the relative score estimate and all raw shell derivatives, including exact vanishing outside the enlarged original ball (local vanishing implies vanishing derivatives). `ShellCentredJets.lean` proves all derivatives of one pulled-back centring projection. `PiecePathJets.lean` lifts the actual lag-scaled characteristics to the joint two-mark increment space. `PiecePointwiseJets.lean` proves `piece_centred_jets`, the combined sharp derivative estimate and C³ of the actual centred integrand, with the original A=12 visit weight and additional spatial-mass term O(B r³).
 
 Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
+
+### W2 - Frozen conditional second moment
+
+`ChaosF.Section6.Proofs.FrozenSecond` proves the exact frozen `S6.frozen_second` statement, unchanged. Import that module and close the body with
+`exact ChaosF.S6.frozen_second_proof P hP Bs T pad Cf cf A hA C m`.
+The exact frozen declaration with this closing term was replayed with pinned Lean; its only axioms are `propext`, `Classical.choice`, and `Quot.sound` (no `sorryAx`). No unproved nodes are used. In particular the conditional first-moment bound applies the already-proved product probe to a singleton with the other offsets fixed. The dyadic occupation caps and the saturated velocity factor then give the second moment with one logarithm. Beginning `restore_step` next.
