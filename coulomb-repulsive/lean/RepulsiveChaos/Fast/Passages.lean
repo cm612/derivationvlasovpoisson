@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Fast.Metric
 public import RepulsiveChaos.Fast.PassageDefs
 public import RepulsiveChaos.Fast.Impact.SpeedGeometry
+public import RepulsiveChaos.Fast.Impact.ImpactBound
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -69,7 +70,7 @@ theorem impact_geometry {n : ℕ} (a : StressPaths n) (H : ℝ) (hH : 0 < H)
       12*C*(∫ τ in Icc e.1 e.2,
         crossNorm (relX a (τ/H) i j) (scaledW a H τ i j) +
           ‖deriv (fun u => fastDirection a H u i j) τ‖) := by
-  sorry
+  exact impact_geometry_checked a H hH s rho C hC hrho p ha hs i j e hij he hv
 
 /-- F8c: weighted triple tensor estimate, including repeated indices.
 This is finite algebra; row/column caps supplied by F8a. -/
