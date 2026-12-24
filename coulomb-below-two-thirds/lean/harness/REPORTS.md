@@ -136,3 +136,6 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 
 ### B4 — cluster_event_probability (ChaosF/Barrier/ProbCluster.lean, 2026-12-24)
 `ChaosF.BarrierProofs.cluster_event_probability` proved verbatim from the plan (P, M chosen as disjoint k-subsets; event measurable; bound ofReal((c(δℓ)³)^{2k} · ½exp(−2Nη))). Route: pb_indep_step (fibre formula with an invariant event), pb_prod_bound (induction over the 2k designated labels, ball_probability for ν(B_i) ≥ c(δℓ)³), pbES_update (exterior event ignores labels outside X), and pb_exterior_subset for the rest; the constant c is min(c_ball, c_exterior). Axioms: [propext, Classical.choice, Quot.sound]. No sorry.
+
+### B4 — pair_event_probability (ChaosF/Barrier/ProbPair.lean, 2026-12-24)
+`ChaosF.BarrierProofs.pair_event_probability` proved verbatim from the plan (C₁ = exterior constant, c = cb²e^{−6C}/512, w₀ = 1/c_ext, N₀ = ⌈6C⌉₊). Route: pp_pair_lower (label j by the fibre formula with a ball mass ≥ c_b(r/4)³, label i by the fibre formula plus Tonelli and the exterior bound uniform in the centre, box mass ≥ c_b), pp_pair_disjoint (distinct unordered pairs give disjoint events, since r < R ≤ Rh), pp_pair_count (at least N²/4 unordered pairs), measure_biUnion_finset. Axioms: [propext, Classical.choice, Quot.sound]. No sorry.

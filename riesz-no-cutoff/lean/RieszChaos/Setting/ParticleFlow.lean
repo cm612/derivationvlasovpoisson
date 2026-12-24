@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Setting.Prelude
+public import RieszChaos.ProofsB.RieszFlowAux
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -174,7 +175,8 @@ assertion whose Phase-2 proof is deferred; it makes `IsRieszParticleFlow`
 non-vacuous and is the existence node required by Gate 1 order 3. -/
 theorem exists_rieszParticleFlow (α : ℝ) (hα : IsRieszExponent α) (N : ℕ) :
     ∃ S : ℝ → Config N → Config N, IsRieszParticleFlow α S := by
-  sorry
+  obtain ⟨S, h0, h1, h2, h3, h4, h5⟩ := ProofsB.exists_rieszData α hα N
+  exact ⟨S, ⟨h0, h1, h2, h3, h4, h5⟩⟩
 
 /-- The phase-space slab with a fixed position,
 `{z : Phase | position z = p}`, has zero Lebesgue measure
