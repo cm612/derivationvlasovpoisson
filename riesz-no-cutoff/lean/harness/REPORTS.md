@@ -459,3 +459,24 @@ GATE 2b PART 2 READY 939ac8b1df1612090d33ab9256bf14a5fdd6dd74
 - done — Packaged `pr_terminalSolution` and its norm/terminal lemmas, the physical-coordinate transposed-kernel identity, the `A=0` backward case, and a uniform zero-order bound for the transposed-kernel action.
 - Checks — exact closing term and all 39 audited interface declarations have exactly `[propext, Classical.choice, Quot.sound]`; full `lake build RieszChaos`: 18653 jobs. No `sorryAx` in these new declarations.
 - OPEN — `exists_backwardTest_terminal` still needs the C¹ Banach space, derivative operator bound, norm continuity, terminal lift and joint C¹ regularity; the zero-order bound alone is not a closure.
+
+
+## 2026-12-24 — B19 corrections 1 and 4: truncation and leading limits
+
+- Branch/commit: `team-b/main` `d2095f4b7c794a60a6ff8655e3b928a1e7dbf2cc`; implemented the chief's 13:50 review items 1 and 4 while preserving the `SoftBounds` adaptation.
+- done — `exactCoulombBackwardErrorTruncated` uses explicit free transport plus `K^a` velocity derivatives and `T^a-T^d`; `E^disc=E-E^trunc` isolates the transport difference, pairing difference and discarded quadratic kernel containing only `T-T^a`.
+- done — Replaced the false untruncated bound by `exactCoulomb_softerror_bound_truncated` (L², displayed scale with logarithms) and `exactCoulomb_softerror_bound_discarded` (L¹, `a d^-3 + sqrt N * a d^-1` with logarithms). Added `exactCoulomb_leading_limits` with the same Gaussian model and exact initial law.
+- Checks — full `lake build RieszChaos`: 18655 jobs. Truncation audit: 42 declarations, exactly 7 intended open nodes. Leading-limit audit: 27 declarations, only its headline uses `sorryAx`; every other declaration is standard. Direct open total: 67.
+- OPEN — B19 correction 2 (initial positivity and derived transport positivity) is the last correction before resubmission for freezing.
+
+
+## 2026-12-24 — B19 corrections complete: resubmit for freezing
+
+- Branch/commit: `team-b/main` `d5299765f302680c0fc224b542f75f50db600ef1` (with `d446e531` for bounds and `d2095f4b` for truncation/leading limits); all four chief-ordered corrections are implemented.
+- done — `SoftProfileCoulomb.positive` and `SoftRegularisedFamily.positive` are now initial-time only. `ProofsB/SoftPositivity.lean` proves `positive_of_vlasov_field` by constancy along backward Lipschitz characteristics and derives exact/regularised `positive_at`; downstream statements are unchanged.
+- Checks — full `lake build RieszChaos`: 18657 jobs. Combined bounds/truncation audit: 151 declarations with exactly 12 intended open nodes; leading-limit audit: 27 with 1; positivity and downstream checks are all standard with no new sorry. Direct open total: 67.
+- Integral scan — 4018 declarations, 5 hits: the 3 previously cleared hits plus `pr_linearised_mean_second` and `pr_mean_second_bounded`. The latter subtract the intended mean-field constant inside a probability-measure centring integrand; all 5 are safe, no new B19 hit.
+- Non-vacuity — initial product probability, regularised flow and positivity transport are proved. A full `SoftSetup` profile-family witness remains an open analytic existence obligation, not a hidden vacuity claim.
+- NEXT — `eq:U` in the chief's three-file order (`ProofsB/ShellHS.lean`, `ProofsB/HSVolterra.lean`, then the two covariance closing terms).
+
+GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
