@@ -43,3 +43,4 @@
 | A05 (part) | time-averaged velocity derivative of the raw middle primitive, `O(τ/R²)` | `Likelihood/Outer/A05Bounds.lean` | PROVED (dot W1), standard axioms |
 | D12 | `cube_plane_bound`, conditional on `determinant_integrability` | `Stress/Pressure/{GridMeas,Plane}.lean` | reduction PROVED (dot P) |
 | G2 | `observation_mass` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
+| FAST blueprint | 85 lemmas for the 12 statements of `Fast/{Metric,Passages}`, about 6800 lines | `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` | approved; writers start with layer 0 and the metric chain |
