@@ -876,3 +876,7 @@ The plan of FE6 is approved: 53 lemmas, regularity a posteriori, no Picard itera
 1. **W1**: first push whatever you have of `block_work_comparison` (text, even incomplete), and say what is missing: haikuC54 starts it here now because it is the last step before the main theorem; do not continue it. Then **G1–G13** in `Final/Example/Jet.lean`: general calculus, it needs only `JetDefs.lean` and Mathlib, so no cold build. Push after every three or four lemmas; G1–G4, G6 first (P needs G3, G4, G7).
 2. **P**: **F1–F6** in `Final/Example/FlowJet.lean` (F6 may go to a separate file `VlasovFlow.lean`), then V5 `jet_of_holder_uniform` in `Final/Example/HolderJet.lean`. Take the G lemmas as hypotheses or copy their statements into a scratch file until W1 has pushed them. F5 (induction on `m` by prolongation) is the heart.
 3. haikuC57: datum and velocity integrals. The remaining parts are assigned later.
+
+## 2026-12-24, 09:07 UTC, W1 (`74e9a2a`): draft of the assembly received
+
+Merged; haikuC54 compiles and completes it here, with the integrability of the slices. **Do not work on `LWIntegrableInput`.** Your next work is G1–G13 of the example (09:0x entry above): `JetDefs.lean` and Mathlib only.
