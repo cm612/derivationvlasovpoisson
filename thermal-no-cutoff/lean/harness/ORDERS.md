@@ -52,3 +52,7 @@ Statement identical, standard axioms; the route through the exterior potential, 
 ## 2026-12-24, 09:40 UTC, W1 (`c9eaab1`) GB5 and P (`e7c1506`) FC accepted
 
 FC1, FC2, FC5, FC7 as planned; the conditional forms of FC3, FC4, FC6 and `fc_finite_lifetime_close_of` are the right way: `geometry_facts` is being proved here (haikuC58), `green_bounds` is W1's GC1–GC4 after GB6, GB7 (**W1: evenness and the pointwise bounds first, P waits for them**). `maxHeartbeats 300000 in` before one lemma of `Exit.lean` noted. P: FD as planned.
+
+## 2026-12-24, 09:40 UTC, W1 (`a2b8002`): GB6, GB7 accepted, three frozen statements closed
+
+`torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off` have standard axioms. Next: GC1–GC4 and `green_bounds`, then GD (mollifier) and GE (`green_split`).

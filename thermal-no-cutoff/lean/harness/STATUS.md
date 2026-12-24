@@ -1,6 +1,6 @@
 # Part E: status of the proofs
 
-Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 7 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
+Source: `Coulomb-attractive.tex` (frozen). Statements: 109 library statements, 10 proved so far (2026-12-24), all approved and frozen (Gates E2a, E2b); the 3 headline theorems follow from the lemmas by `ThermalChaos/Final/Assembly.lean`. Plan of the infrastructure proofs: `blueprint/E-PROOFS.md`, with statement files `blueprint/lean/{Green,Flow,OneSided,Equilibrium}Proofs.lean`. Proof phase opened 2026-12-24.
 
 Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are in `…Defs.lean` files, so that proof files never import the statement they prove.
 
@@ -8,7 +8,7 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 |---|---|---|
 | Tier 0, 1: prelude of the torus | `Infra/Torus/Prelude.lean` | PROVED (haikuC55), standard axioms |
 | Tier 0, 2: torus Green function, copy of Part C | `Infra/Torus/{Cutoff,FourierModes,Periodize,FourierCoefficients,FourierInverse,Coulomb}.lean` | PROVED (haikuC55), standard axioms; compared with Part C: only the namespace, `cell`, `lattice` and imports differ, and `exists_torus_interaction` is left out (it needs the structure `Interaction` of Part C) |
-| Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean`; GB1, GB2 in `Infra/Torus/Identity.lean` | PROVED (haikuC56), standard axioms; GB4 in `Infra/Torus/Unfold.lean` PROVED (haikuC56); GB3 in `Infra/Torus/Newton.lean` PROVED (dot W1); GB5 PROVED; GB6, GB7, then GC: dot W1 |
+| Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean`; GB1, GB2 in `Infra/Torus/Identity.lean` | PROVED (haikuC56), standard axioms; GB4 in `Infra/Torus/Unfold.lean` PROVED (haikuC56); GB3 in `Infra/Torus/Newton.lean` PROVED (dot W1); GB5–GB7 `Infra/Torus/Green.lean` PROVED, `torusGreen_exists_unique`, `torusGreen_facts`, `torusGreen_poisson_off` closed; GC: dot W1 |
 | Tier 0, 4 and GA: `geometry_facts` | `Setting/GeometryProofs.lean` | haikuC58 (W2 silent since 06:21 UTC) |
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |
 | OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE in progress (haikuC60) |

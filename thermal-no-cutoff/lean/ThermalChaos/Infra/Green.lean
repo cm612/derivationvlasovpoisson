@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.Torus.Green
 public import ThermalChaos.Infra.GreenDefs
 public import ThermalChaos.Setting.Law
 public import ThermalChaos.Setting.Equilibrium
@@ -32,18 +33,18 @@ theorem geometry_facts :
 /-- K1: existence and uniqueness including the distributional Poisson equation.
 Proven by generic periodic Green construction from Part C W2, copied with
 provenance after approval; not a hypothesis of the headline. -/
-theorem torusGreen_exists_unique : ∃! G, TorusGreenSpec G := by
-  sorry
+theorem torusGreen_exists_unique : ∃! G, TorusGreenSpec G :=
+  GreenProofs.gb_torusGreen_exists_unique
 
 /-- K1: the chosen actual function satisfies the spec; evenness from uniqueness. -/
 theorem torusGreen_facts :
-    TorusGreenSpec torusGreen ∧ (∀ x, torusGreen (-x) = torusGreen x) := by
-  sorry
+    TorusGreenSpec torusGreen ∧ (∀ x, torusGreen (-x) = torusGreen x) :=
+  GreenProofs.gb_torusGreen_facts
 
 /-- K1: distributional equation gives the pointwise Laplacian off the lattice. -/
 theorem torusGreen_poisson_off (x : Pos) (hx : x ∉ lattice) :
-    laplacian torusGreen x = 4*Real.pi := by
-  sorry
+    laplacian torusGreen x = 4*Real.pi :=
+  GreenProofs.gb_torusGreen_poisson_off x hx
 
 /-- K1: uniform near/far kernel bounds for both geometries, with periodic distance. -/
 theorem green_bounds (g : Geometry) (hg : ValidGeometry g) :
