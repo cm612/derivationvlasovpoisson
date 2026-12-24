@@ -491,3 +491,6 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 
 ### W1 — F S6.canon_shift COMPLETE
 `Section6/Proofs/CanonShift.lean`; close `exact Proofs.canon_shift_proof P hP Bs T pad Cf cf A hA m₁`. Shifted relative paths differ by ≤4R on averaging interval, giving coarse graph inclusion both ways at A+4; reachable components and velocity restriction monotone. Standard axioms only. No statement changes.
+
+### W1 — F probe_product helper ProbeVolume
+`Section6/Proofs/ProbeVolume.lean`: Hausdorff volume bound for anti-Lipschitz maps (no differentiability assumption). Lean 4.37.0 checked; #print axioms only standard three. In particular no C¹ claim about the clipped max/sup denominator.
