@@ -390,7 +390,7 @@ theorem rescaled_paths_deriv {N : ℕ} (b : PhysicalBlock N) (hg : b.initial ∈
         ((coreRadius b.δ N/(bumpW b.δ N)^2) • force b.δ b.σ (blockPath b (coreRadius b.δ N*u/bumpW b.δ N)) i) u := by
   sorry
 
-/-- (RS4) Integrated velocity identity of the full scaled dynamics (change of variables `u = W s/core` in `intervalIntegral.integral_eq_sub_of_hasDerivAt`; continuity of the force along a collision-free path:
+/-- (RS4; corrected 2026-12-24, haikuC37: the unit vector is `X/‖X‖ = relN`, without the factor `core⁻¹`) Integrated velocity identity of the full scaled dynamics (change of variables `u = W s/core` in `intervalIntegral.integral_eq_sub_of_hasDerivAt`; continuity of the force along a collision-free path:
 `coreForce` is continuous on `Pos`): `full.paths.v t i = full.paths.v 0 i + ∫ u in Icc 0 t, dimAccel p full.paths u i` (with `full.paths.f = 0`), using RS1-RS3. -/
 theorem full_vel_ode {N : ℕ} (b : PhysicalBlock N) (hN : 2 ≤ N) (hg : b.initial ∈ goodInitial b.δ b.σ) (hσ : 0 < b.σ) (hσ' : b.σ < 1)
     (p : StressParams) (hp : p.N = N) (hsig : p.sigma = b.σ) (hlam : p.lam = localLambda b.δ N) (hT : 0 ≤ p.T) (t : ℝ) (ht : t ∈ Icc 0 p.T) (i : Fin N) :
@@ -399,7 +399,7 @@ theorem full_vel_ode {N : ℕ} (b : PhysicalBlock N) (hN : 2 ≤ N) (hg : b.init
       ∫ u in Icc 0 t, ((∑ j ∈ Finset.univ.filter (fun j => i ≠ j),
         dimForce p (‖(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) i).1-(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) j).1‖/coreRadius b.δ N) •
           ((‖(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) i).1-(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) j).1‖)⁻¹ •
-            ((coreRadius b.δ N)⁻¹ • ((blockPath b (coreRadius b.δ N*u/bumpW b.δ N) i).1-(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) j).1)))) : Pos) := by
+            ((blockPath b (coreRadius b.δ N*u/bumpW b.δ N) i).1-(blockPath b (coreRadius b.δ N*u/bumpW b.δ N) j).1))) : Pos) := by
   sorry
 
 /-- (RS5) Parameters: with `k = blockBudget b = ⌈Cstar p⌉₊`, `lam = localLambda`, `T = t W/core`, `D = 5`: `StressParams.Valid` holds for `N ≥ N₀`:
