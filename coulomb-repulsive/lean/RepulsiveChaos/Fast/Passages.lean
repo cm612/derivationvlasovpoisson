@@ -6,6 +6,7 @@ public import RepulsiveChaos.Fast.Impact.ImpactBound
 public import RepulsiveChaos.Fast.Impact.TripleTensor
 public import RepulsiveChaos.Fast.Count.Ranks
 public import RepulsiveChaos.Fast.Count.Exterior
+public import RepulsiveChaos.Fast.Impact.ImpactHalf
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -106,7 +107,11 @@ theorem fast_impact_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < De
         else 0) ≤ ENNReal.ofReal (C*(logScale p.N)^A*
         ((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)+
           p.lam*(stressJReal p a s)^2)) := by
-  sorry
+  obtain ⟨c,C,A,hc,hc1,hC,hA,N₀,h⟩ := fast_impact_budget_half D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨c,C,A,hc,hc1,hC,hA,N₀,?_⟩
+  intro n p a hp hN ha hT
+  have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)
+  exact h p a hp hN ha (hT.trans (Real.rpow_le_rpow_of_exponent_le hn (by norm_num)))
 
 /-- F8: complete fast passage bound, uniform over each level, scale, finite family.
 Positive c from F8a–c. D3a, line/plane estimates and F7 prove the bound. -/

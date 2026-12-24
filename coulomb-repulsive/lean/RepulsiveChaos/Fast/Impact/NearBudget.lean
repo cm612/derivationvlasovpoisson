@@ -103,10 +103,10 @@ theorem near_forceDir_pointwise {n : ℕ} (p : StressParams) (a : StressPaths n)
       ring
 
 /-- P6.5: sources within 1/N have negligible weighted rotation cost. -/
-theorem omega_near_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma)
+theorem omega_near_budget_half (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma)
     (hσ' : sigma ≤ 1 / 2) (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
-      fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N : ℝ) ^ (5 / 12 : ℝ) →
+      fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N : ℝ) ^ (1 / 2 : ℝ) →
       ∀ (H s rho c : ℝ), speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1 / 2 : ℝ) 1 → 0 < c → c ≤ 1 →
         (∫⁻ τ in Icc 0 (H * s),
           forceDirPart p a H s rho c (fun τ i l => scaledR a H τ i l < (p.N : ℝ)⁻¹) τ) ≤
@@ -137,10 +137,9 @@ theorem omega_near_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < Del
       _ ≤ _ := by simpa using hmul
   have h2 : s*(p.N:ℝ)^(-1/2:ℝ) ≤ 1 := by
     calc
-      _ ≤ (p.N:ℝ)^(5/12:ℝ)*(p.N:ℝ)^(-1/2:ℝ) :=
+      _ ≤ (p.N:ℝ)^(1/2:ℝ)*(p.N:ℝ)^(-1/2:ℝ) :=
         mul_le_mul_of_nonneg_right (hs.2.trans hT) (by positivity)
-      _ = (p.N:ℝ)^(-1/12:ℝ) := by rw [← Real.rpow_add hNp]; norm_num
-      _ ≤ _ := Real.rpow_le_one_of_one_le_of_nonpos hN1 (by norm_num)
+      _ = 1 := by rw [← Real.rpow_add hNp]; norm_num
   have hKbound : K*(H*s) ≤ C*ell p H*(p.k:ℝ)^2 := by
     dsimp [K]
     calc
@@ -154,5 +153,19 @@ theorem omega_near_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < Del
       exact near_forceDir_pointwise p a ha hσp H s rho c τ C hC.le (hrow p a ha H s rho c hH hs hrho hc hc1 τ ht)
     _ = ENNReal.ofReal (K*(H*s)) := by rw [lintegral_const,Measure.restrict_apply_univ,Real.volume_Icc,sub_zero,← ENNReal.ofReal_mul hK]
     _ ≤ _ := ENNReal.ofReal_le_ofReal hKbound
+
+theorem omega_near_budget (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma)
+    (hσ' : sigma ≤ 1 / 2) (hB : 0 ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+      fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N : ℝ) ^ (5 / 12 : ℝ) →
+      ∀ (H s rho c : ℝ), speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1 / 2 : ℝ) 1 → 0 < c → c ≤ 1 →
+        (∫⁻ τ in Icc 0 (H * s),
+          forceDirPart p a H s rho c (fun τ i l => scaledR a H τ i l < (p.N : ℝ)⁻¹) τ) ≤
+          ENNReal.ofReal (C * ell p H * (p.k : ℝ) ^ 2) := by
+  obtain ⟨C,hC,N₀,h⟩ := omega_near_budget_half D Delta sigma B hD hDelta hσ hσ' hB
+  refine ⟨C,hC,N₀,?_⟩
+  intro n p a hp hN ha hT
+  have hn : (1:ℝ) ≤ p.N := by exact_mod_cast (le_trans (by decide : 1 ≤ 2) ha.valid.1)
+  exact h p a hp hN ha (hT.trans (Real.rpow_le_rpow_of_exponent_le hn (by norm_num)))
 
 end RepulsiveChaos
