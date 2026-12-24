@@ -942,3 +942,5 @@ W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Ker
 W1: coarseGrid_cover: uniform grid on closed interval, approximation error ≤length/n. Kernel checked; only standard axioms.
 
 W1: coarse_centered_event: N³ time grid, conditional Bernstein with exact second moment, absorbed grid union, uniform centered bound R N^-3ζ/6. Kernel checked; only standard axioms.
+
+W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 after further partner deletion, exact interval integral identity. Kernel checked; only standard axioms.
