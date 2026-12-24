@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Smooth.Jump
 public import ThermalChaos.Stop.Smooth.Tail
 public import ThermalChaos.Stop.Smooth.Moments
 public import ThermalChaos.Stop.Smooth.Variation
@@ -90,8 +91,8 @@ theorem Ldot_jump (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : �
         stoppedExpect g s β a ρ M A N t
           (fun Y => Set.indicator {Y | 0 < Jlive g Y}
             (fun Y => ENNReal.ofReal |Ldot g a ρ Y|) Y) ≤
-          ENNReal.ofReal (C * Real.exp (β * (M + Kfun M A t)) / N) := by
-  sorry
+          ENNReal.ofReal (C * Real.exp (β * (M + Kfun M A t)) / N) :=
+  StopProofs.Ldot_jump_proof g hg s β Cρ a hβ hCρ hrow
 
 /-- A10f (TeX L677-697, summing): exit through (i) by `|L|` reaching `K`: for `A ≥ A₀`,
 `P ≤ C e^{-cM} + C(1+T) e^{C M e^{AT}}/N` with `c, C` independent of `T`

@@ -28,3 +28,5 @@ public import ThermalChaos.Paths.Empirical
 public import ThermalChaos.Paths.Motion
 public import ThermalChaos.Final.Divergence
 public import ThermalChaos.Final.Assembly
+public import ThermalChaos.Final.ClaimDefs
+public import ThermalChaos.Final.Sharp
