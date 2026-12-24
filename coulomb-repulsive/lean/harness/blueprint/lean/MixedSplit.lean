@@ -420,11 +420,11 @@ theorem mixed_small_scales (δ Cstar C₀ K : ℝ) (hδ : 0 < δ) (hδ' : δ ≤
       4 * K * logScale N * (⌈Cstar * likelihoodScale δ N⌉₊ : ℝ) * localLambda δ N ≤ 1 := by
   sorry
 
-/-- (MS26) Generic integration step: if `0 ≤ Y`, `Y u ≤ c₁ D u + E u` for a.e. `u ∈ Icc 0 t`, `D` and `E` integrable, then `∫_{Icc 0 t} Y ≤ c₁ ∫ D + ∫ E`.  [20 lines]
+/-- (MS26) (CORRECTED 2026-12-24: parentheses added, `∫ D + ∫ E` parses as `∫ (D + ∫ E)`.) Generic integration step: if `0 ≤ Y`, `Y u ≤ c₁ D u + E u` for a.e. `u ∈ Icc 0 t`, `D` and `E` integrable, then `∫_{Icc 0 t} Y ≤ c₁ ∫ D + ∫ E`.  [20 lines]
 Route: `MeasureTheory.integral_mono_of_nonneg` (no integrability of `Y` needed), `integral_add`, `integral_const_mul`. -/
 theorem integrate_le_of_ae_le {Y D E : ℝ → ℝ} {t c₁ : ℝ} (hY : ∀ u, 0 ≤ Y u) (hD : IntegrableOn D (Icc 0 t)) (hE : IntegrableOn E (Icc 0 t))
     (h : ∀ᵐ u ∂(volume.restrict (Icc 0 t)), Y u ≤ c₁ * D u + E u) :
-    ∫ u in Icc 0 t, Y u ≤ c₁ * ∫ u in Icc 0 t, D u + ∫ u in Icc 0 t, E u := by
+    ∫ u in Icc 0 t, Y u ≤ c₁ * (∫ u in Icc 0 t, D u) + ∫ u in Icc 0 t, E u := by
   sorry
 
 /-- (MS27) PARENT `mixed_integral_inequality` (with the extra hypothesis `σ ≤ 1`), proved from MS1-MS26 and `mixed_endpoint_and_rows` (library, `Blocks/MixedEndpoint.lean`).  [100 lines]
