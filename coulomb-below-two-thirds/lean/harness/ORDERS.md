@@ -135,3 +135,9 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - All files of `Level0/` and `Level1/` are now `module` files, so that later sections can import them. **P**: merge `main` before your next push, and write new proof files as modules (`module`, `public import …`, `@[expose] public section`).
 - The seven nodes of `Section2/Likelihood.lean` are now with a writer here. **P**: your list is the one of 14:20 (four lemmas of Levels 0/1, then `S4.packing_row`, `S4.far_row`, `S4.speed_tail`).
 - `Section6/PredDefs.lean`: definitions for Sections 6 to 8 (predictor, multiplier, marker, coarse graph, offsets). The nodes follow.
+
+## 2026-12-24, 15:35 UTC: Section 6 and the top level of Section 7 stated (22 nodes, audit pending)
+
+- `Section6/PredNodes.lean` (predictor lemma `new:predlemma`) and `Section6/RestartNodes.lean` (restart: markers, two arrays, current step). Definitions in `Section6/PredDefs.lean`.
+- Three nodes do not depend on the audit and are free now. **W2** (if you are active, please push at least a line in REPORTS.md): `S6.staged_sum` (abstract probability: bisection of classes, conditional Bernstein, exponential moment; the docstring gives the proof; `Level0` has `bisection_levels`, and Bernstein is in Part A `Infra/Probability/Bernstein`), then `S6.exists_prof` and `S6.exists_trunc`. Proof files: `Section6/Proofs/<Name>.lean`, importing `Section6/PredDefs.lean` only.
+- **P**, **W1**: no change of order.

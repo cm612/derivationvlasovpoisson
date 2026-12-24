@@ -151,8 +151,8 @@ noncomputable def Cw (J : Set ℝ) (i k : Fin N) : ℝ :=
 /-- `J_{ij} = q ρ R^{-3} ∫_J min(1,|v_i-v_j|) 1(|x_{ij}| ≤ A R)`. -/
 noncomputable def Jw (A : ℝ) (J : Set ℝ) (i j : Fin N) : ℝ :=
   charge N * scRho N / scRf N ^ 3 * ∫ t in J, if ‖(F.rel s Z i j t).1‖ ≤ A * scRf N then min 1 ‖(F.rel s Z i j F.α).2‖ else 0
-/-- An enlarged visit in `J` to the coarse radius, for a fast pair. -/
-def Cand (A : ℝ) (J : Set ℝ) (i j : Fin N) : Prop := i ≠ j ∧ scBf N ≤ ‖(F.rel s Z i j F.α).2‖ ∧ ∃ t ∈ J, ‖(F.rel s Z i j t).1‖ ≤ A * scRf N
+/-- An enlarged visit in `J` to the coarse radius, for a fast pair (`b/2` since the coarse marks change the speeds by `O(τ R)`). -/
+def Cand (A : ℝ) (J : Set ℝ) (i j : Fin N) : Prop := i ≠ j ∧ scBf N / 2 ≤ ‖(F.rel s Z i j F.α).2‖ ∧ ∃ t ∈ J, ‖(F.rel s Z i j t).1‖ ≤ A * scRf N
 
 /-- `b^+_{ik}`, `c_{ik}`, `d_{ik}` (the capped entries with powers of `N^ζ`). -/
 noncomputable def bplus (i k : Fin N) : ℝ := min 1 (gz 4 N * F.Bw s Z (Icc F.α F.θ) i k)
@@ -210,6 +210,49 @@ def IsMatching {N n : ℕ} (M : Fin n → Fin N × Fin N) : Prop := Function.Inj
 /-- The offsets with all vertices of the pairs of `C` other than `e` put at their coarse centres. -/
 def freeze {N n : ℕ} (M : Fin n → Fin N × Fin N) (C : Finset (Fin n)) (e : Fin n) (ξ : Fin N → Pos) : Fin N → Pos :=
   fun l => if ∃ d ∈ C.erase e, l = (M d).1 ∨ l = (M d).2 then 0 else ξ l
+
+/-- The projection of an offset to the unit ball (the laws of the offsets are supported there). -/
+noncomputable def clip (x : Pos) : Pos := if ‖x‖ ≤ 1 then x else 0
+
+/-- The offsets of the matched vertices are given by `ω`, the others by `ξ`; all are in the unit ball. -/
+noncomputable def glue {N n : ℕ} (M : Fin n → Fin N × Fin N) (ξ : Fin N → Pos) (ω : Fin n → Pos × Pos) : Fin N → Pos := fun l =>
+  if h : ∃ e, l = (M e).1 then clip (ω h.choose).1 else if h : ∃ e, l = (M e).2 then clip (ω h.choose).2 else clip (ξ l)
+
+namespace Pred
+variable (F : Pred) {N : ℕ} (s : ℝ)
+
+/-- `Z_e^C`: the integral of the pair `e` over `J`, with the multiplier, when only the other pairs of the class `C` are frozen. -/
+noncomputable def Xval {n : ℕ} (Zh : Config N) (J : Set ℝ) (M : Fin n → Fin N × Fin N) (ξ : Fin N → Pos) (C : Finset (Fin n)) (ω : Fin n → Pos × Pos) (e : Fin n) : ℝ :=
+  let Z := shift Zh (freeze M C e (glue M ξ ω))
+  F.mult s Z (M e).1 (M e).2 * F.work s Z J (M e).1 (M e).2
+
+/-- The law of the two offsets of the pair `e`, given the coarse marks. -/
+noncomputable def pairLaw {n : ℕ} (Zh : Config N) (M : Fin n → Fin N × Fin N) (e : Fin n) : Measure (Pos × Pos) :=
+  (F.offLaw N s (Zh (M e).1)).prod (F.offLaw N s (Zh (M e).2))
+
+/-- The price `w_{ed} = J_e (R/ρ) ∑_{l ∈ d} (B_{il} + B_{jl})`, `e = ij`. -/
+noncomputable def price {n : ℕ} (A : ℝ) (Zh : Config N) (M : Fin n → Fin N × Fin N) (e d : Fin n) : ℝ :=
+  let J := Icc F.α F.θ
+  F.Jw s Zh A J (M e).1 (M e).2 * (scRf N / scRho N) *
+    (F.Bw s Zh J (M e).1 (M d).1 + F.Bw s Zh J (M e).1 (M d).2 + F.Bw s Zh J (M e).2 (M d).1 + F.Bw s Zh J (M e).2 (M d).2)
+
+/-- A matching of selected candidates in the list `S`. -/
+structure MatchOk (A : ℝ) (Zh : Config N) (S : Finset (Fin N)) {n : ℕ} (M : Fin n → Fin N × Fin N) : Prop where
+  matching : IsMatching M
+  mem : ∀ e, (M e).1 ∈ S ∧ (M e).2 ∈ S
+  cand : ∀ e, F.Cand s Zh A (Icc F.α F.θ) (M e).1 (M e).2
+  selected : ∀ e, F.Selected s Zh (M e).1 (M e).2
+
+/-- The standing hypotheses: the environment, the fixed cutoffs, the averaging interval and a launch time in it. -/
+structure Setup (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (N : ℕ) : Prop where
+  env : F.E.Good pad Cf cf
+  time : F.E.T = T
+  prof : F.P = P
+  ok : F.Ok N Bs
+  mem : s ∈ Icc F.α F.θ
+  two : 2 ≤ N
+
+end Pred
 
 /-! ## The levels -/
 

@@ -30,3 +30,5 @@ import ChaosF.Section4.Frame
 import ChaosF.Section4.StepNodes
 import ChaosF.Section5.MidNodes
 import ChaosF.Section6.PredDefs
+import ChaosF.Section6.PredNodes
+import ChaosF.Section6.RestartNodes
