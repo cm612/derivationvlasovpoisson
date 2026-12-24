@@ -591,3 +591,14 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Merged upstream through `8a44d12333cd81733b4593c3d6ed0cf433a4897f`, including `Main/CentredSigma.lean` and `Main/CovarianceDefect.lean`.
 - Updated `ProofsB/ZeroBasis.lean` to import `Main/CentredSigma` rather than the covariance statement file; no `ProofsB` module directly imports `Main/Covariance.lean` now.
 - Checks after merge and this edit — full `lake build RieszChaos`: 18915 jobs. `m3_target1_closed` and `exists_countableCentredBasis_zero_closed` each have exactly `[propext, Classical.choice, Quot.sound]`.
+
+
+## 2026-12-24 — Soft transport/Bochner support; review status
+
+- Branch/code commit: `team-b/main` `967052d574e8f4d6be7113d29e5ae5e8ff76c5b8`, after merging upstream `74afa56b322ba15e47dcb3166a668d1f558598ff`.
+- Added `ProofsB/SoftFlowTransport.lean`: exact and regularised two-time transport, measure preservation and probability laws. Added `ProofsB/SoftMeasureBochner.lean`: product/pairing integration, Markov convergence and kernel-composition helpers. Neither closes a frozen exact-Coulomb target.
+- Removed the production `#print axioms` from `Target1Closed.lean` as requested; its proof is unchanged.
+- Checks: full `lake build RieszChaos` succeeded with 18919 jobs. Coordinator production-option axiom audits covered all 34 transport and 35 Bochner declarations: no `sorryAx`, only `[propext, Classical.choice, Quot.sound]`; no forbidden constructs or heartbeat increases.
+- Exact-Coulomb OPEN: the scaled `Pkernel` bounds `C/d` and `C/d³`, plus the `SoftProfileCoulomb` port, remain necessary; `BaseProfile` modules do not instantiate directly.
+- Schatten review: m10's `lemma_schatten_reduction` is accepted only as a conditional reduction with standard axioms. `hT4`, `hU4`, `hU4adj` remain open; `lemma_schatten` is NOT closed. Its statement-file import also needs a definitions split before integration.
+- Backward review: terminal-test candidates were returned for clean strict-options recompilation (`autoImplicit=false`, `relaxedAutoImplicit=false`); existing permissive `.olean` audits are not accepted as production evidence. No backward headline is claimed here.

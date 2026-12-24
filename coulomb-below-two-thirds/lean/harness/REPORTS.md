@@ -892,3 +892,8 @@ Import `ChaosF.Section5.Proofs.MidTransport`; exact closing term `exact mid_tran
 W1: CoarseChainEvent.lean sets n=ceil(ap), giving exact e^-ap complementary probability and weighted incidence penalty 2(a+1)p(d+1)^2∏L_j. Standard axioms.
 
 W1: CoarseTupleRows.lean gives J row bound m*8(A+1)jStar on bounded enlarged components, degree m for actual graph, and dominance of true adjacency by slow encounter kernel on slow marks. Standard axioms.
+### P — S5.future_visit_error: joint-density and integral checkpoint (19:17 UTC)
+
+New modules `FutureJointIntegral`, `FutureJointDwell`, `FutureJointMass`. This is the analytical core of (w:joint): exact elementary inverse-power integral estimates; smooth majorant `min(u³,Y³/d³) ≤ 8Y³/(Y/u+d)³`; hence the double occupation integral over arbitrary opposite-side rectangles at most `4Y²u`, without a logarithmic loss. The two-box probability estimate (actual Env, independent mark, two potentially different fixed phase centres) is `C min(y,r)³ min(u³,max(y,r)³/(t+s)³)`, using checked `vp_box_mass` at the smaller ball and `vp_pair_any` for position decorrelation. `future_joint_dwell` rigorously combines the pointwise bound and a lower double-occupation threshold by Fubini, including measurable events. All six declarations compiled and passed transitive axiom checks, only standard axioms. Next: establish the deterministic persistence/velocity localization of actual encounter events (including the short future same-label regime), and their weighted product tests and pointwise error assembly. Root remains open.
+
+W1: CoarseKernelEvents.lean packages measurability, uniform caps and sharp conditional means for all four kernels of the positive pair/triple/quadruple tests. Standard axioms.
