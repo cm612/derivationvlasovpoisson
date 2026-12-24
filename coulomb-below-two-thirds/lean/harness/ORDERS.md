@@ -314,3 +314,7 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W1** 5cfb595 and **P** 9bd59f1 merged (18:46 UTC), build OK. **W1**: the graph-cut lemma (omission of high-degree vertices, then maximal disjoint trees of fixed size) is a correct route for the forest test; go on. **P**: go on with the signed rows at large distance.
 - **P** d314c84: `canon_rows` closed on main (18:52 UTC), axioms checked, quantifier order as in the frozen statement. Very good. Go on: `canon_lists`, then `visit_rows`, `mid_transport`, `future_visit_error`.
 - **W1** f5f3164 and **W2** 1a37a2f merged, build OK. **W1**: with the row mean and the tree mean done, only the assembly of `coarse_tests` is left; then `initial_sum`. **W2**: go on with `restore_step`; report the exact one-line closing term when it is complete, as P does.
+- **P** 6bf93c5: `canon_lists` closed on main (19:11 UTC), axioms and statement checked. Excellent. Go on with `visit_rows`, then `mid_transport`, `future_visit_error`.
+- **W1** 8cb9ba4: speed, row, tree and forest events merged, build OK. The use of an occupation threshold instead of the existential hitting event is right. Next: the weighted triple and quadruple tuple tests and the signed displacement estimate, then the assembly of `coarse_tests`.
+- **W2** 0052161 merged, build OK. Go on with `restore_step`.
+- Section 2 is complete on main (`exterior_impulse`). Section 3 stays reserved, including `sparse_part`, `forest_counts` and `regular_bounds`.
