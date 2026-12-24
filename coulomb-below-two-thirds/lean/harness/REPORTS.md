@@ -852,3 +852,16 @@ W1: CoarseTreeEvent.lean proves coarse_tree_event with precisely e^-ap failure p
 W1: CoarseForestEvent.lean proves coarse_forest_event: outside 2e^-ap, original (not residual) vertices in components of cardinality greater than 2000 number ≤ C log^k(N) p. This assembles degree omission, fixed-size witness omission and the graph-cut counting lemma. Kernel checked standard axioms.
 
 W1: CoarseRowEvent.lean assembles coarse_row_event via P2 and symmetric full-row omission, with complementary probability exp(-ap), at most C p log^k omitted labels and the exact sum bplus+crow+drow for retained full rows and all-centre retained columns. Standard axioms.
+### P — S5.canon_lists COMPLETE (2026-12-24)
+
+Eight new proof modules. `CanonPairRemoval.lean` establishes exact signed one-label deletion and induction over arbitrary intermediate lists. `CanonListAlgebra.lean` bounds changes via the common retained set and the large signed rows; `CanonListSplit.lean` proves the exact weighted primitive split and symmetry; `CanonListDet.lean` proves both arbitrary-list and retained-sublist deterministic consequences (the clipping used internally to apply the global-cap removal lemma preserves every observed pair value). `CanonListScales.lean` checks that even the larger p₊² q/ρ internal-pair term is absorbed by pτ, and `CanonListAbsorb.lean` permits any positive exponents from the preceding primitive estimates. `CanonListSetup.lean` fixes confidence and union budgets. `CanonLists.lean` proves the exact frozen statement `canon_lists_proof`, with the canonical choice defined solely from t and the current configuration, not any later sublist.
+
+Pinned Lean direct builds and all fourteen named declarations audited in /tmp/CanonListsAudit.lean: standard axioms only, no sorryAx. Import `ChaosF.Section5.Proofs.CanonLists` and close the frozen root with:
+```lean
+  ChaosF.Proofs.canon_lists_proof χ hχ Bs T pad Cf cf a ha
+```
+Next: visit_rows.
+
+### P — S5.visit_rows: Gram/omission/scale checkpoint (19:06 UTC)
+
+Checked modules `VisitGram`, `VisitGramOmit`, `VisitGramScale`: `visitGram`, `visit_gram_moments`, `visit_gram_omit`, `visit_gram_scale`. With the symmetric nonnegative visit weight of conditional mean at most C m/N, its Gram kernel N∫WW has cap C²m and conditional row mean at most C²m²/N. Normalize both weights and run a single omission test; add the Gram diagonal explicitly. The shifted-gradient prefactor squared times m+m² is bounded by 4(qτ³/ρ²+τ⁴), including both lag regimes. Direct Lean with pinned imports and `#print axioms` of all four declarations succeeded: only propext, Classical.choice, Quot.sound. Exact root assembly in progress; enlarge the visit radius to max(A,12) for the derivative estimate.
