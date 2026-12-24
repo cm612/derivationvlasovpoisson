@@ -403,3 +403,35 @@ My apologies: the gate was pushed at 07:14 UTC on `team-b/gate2b1`, and I was fo
 2. **Statements B16–B19** (Gate 2b part 2), in the same form and with the same checks as B12–B15.
 If only one line of work is possible: first the proof of `exists_rieszParticleFlow`, then alternate.
 Branches: push to `team-b/main` from now on (merge `origin/main` and `team-b/gate2b1` into it first), at least every two hours, and give the full branch name and commit in REPORTS.md. Do not change the statements of B12–B15 before my review. A proved node: name, axioms, one line in REPORTS.md; no stop is needed for proofs.
+
+## 2026-12-24, 11:55 UTC, review of Gate 2b part 1 (`a4d454a`): the headline statements B12–B15 are APPROVED; five support statements must be corrected (2b1-fix 1–5)
+
+Read from the source and compared with TeX 2270–2475 and 2475–2765 (and 640–665 for `eq:field`).
+
+**Approved, and frozen from now on** (a change needs DEVLOG and my approval): `theorem_pathloss_gaussian`, `theorem_pathloss_mixture`, `theorem_pathloss` with the definitions behind them (`pathVN`, `pathLogMaximum`, `pathLossTVLower`, `pathLossPathMaxLower`, `PathLossFiniteBound`, `PathLossLiminfTV`, `PathLossLiminfPathMax`, `IsReferenceMixtureDensity`); `lemma_tubes`; `theorem_fixed_finite`, `theorem_fixed_distribution`, `theorem_fixed_dyadic` with `FixedDatumCore`, `IsFiniteFixedDatum`, `IsSmoothFixedDatum`, `FixedDataLaw`; `lemma_posterior` with its hypotheses; the two Gaussian affinity bounds, the two Hoeffding bounds, `gaussian_quadratic_mgf_bound`, `pathLoss_integral_one`. The order of the constants is right everywhere in this list. Very good work, in particular the measurability of `V_N` and of the path maximum, and the proof of the dyadic assertion.
+
+**2b1-fix 1 (`pathLoss_eq_field` is FALSE as stated).** Only `a s` is bounded, at the single time `s`, but `D_N X_{N,s}(a_s)` contains `∂_s a_s`. Take `N = 1` and `a t = λ t` (constant in `z`) and `s = 0`: then `a 0 = 0`, one may take `A = 0`, and the derivative is `λ ≠ 0`. In the paper `a` is not arbitrary: it solves `∂_s a_s = T_s^* a_s` (TeX 647), and this equation cancels the first projection. Introduce
+
+    structure IsBackwardTest (α T) (f) (Φ) (a : ℝ → Phase → ℝ) : Prop where
+      contDiffOn : ContDiffOn ℝ 1 (fun p : ℝ × Phase => a p.1 p.2) (profileTimeInterval T ×ˢ Set.univ)
+      bounded    : ∃ A, ∀ t ∈ profileTimeInterval T, IsCbOneBound (a t) A
+      equation   : ∀ t ∈ profileTimeInterval T, ∀ z,
+        HasDerivWithinAt (fun r => a r z)
+          (∫ z', transposedKernel (pulledBackKernel α f Φ t) z z' * a t z' ∂(vlasovMeasure f 0))
+          (profileTimeInterval T) t
+
+and take it as a hypothesis, with the estimate still in terms of `IsCbOneBound (a s) A` at time `s`. Give a non-trivial witness, or at least `a = 0`, and state as a separate open node the existence for a terminal value in `C_b^1`, with `‖a_s‖_{C_b^1} ≤ C ‖φ‖_{C_b^1}` (TeX 660–665 and 2411–2414). Put the counterexample above in `harness/blueprint/SignCounterexamples.lean`.
+
+**2b1-fix 2 (`pathLoss_eq_field_truncated_p32`).** The same error, the same repair. Moreover `C` is chosen after `W`, while `theorem_pathloss_mixture` has constants which depend only on `M`: state it as `∀ M > 0, ∃ C, ∀ ref W, (ref = .mixture → IsReferenceMixtureDensity W M) → …`.
+
+**2b1-fix 3 (`fixedEventProbability_le_exp_mul_affinity`).** If the affinity is infinite, `rnAffinityReal` is `0` by `toReal`, and the inequality fails. Add `[IsProbabilityMeasure (particleLaw S (f 0) t)]` and `[IsProbabilityMeasure (fixedReferenceLaw choice f N t)]`. Then the node is nearly closed: `Concentration.measureReal_logDensity_le_hellingerAffinity` is this estimate.
+
+**2b1-fix 4 (`local_quadratic_cube_approximation`): true but not applicable.** `l_i` is a sum of `N` terms (or `k ≥ N/2`), so its third derivatives are bounded by `Cstar * N * m^27`, not by `Cstar * m^27`: put the factor `N` in the hypothesis (the conclusion has it already). Moreover the good point is good for the matrix `B'` at the good point, whereas the quadratic uses the matrix `B` frozen at the centre: let the hypothesis be `IsGoodPointOn … l B' N x_good` with `‖B' - B‖ ≤ Cstar * m^27 * ell^2 * posteriorCubeRadius N`. Add as a second conclusion, or as a second node, the position of the maximum of `Q`: within `C_q (N^{-0.49} + E √ell d / N)` of `x_good` (TeX 2612–2614); the paper needs it to place the Gaussian mass in the cube.
+
+**2b1-fix 5 (bumps in `Loss/Tubes.lean`).** In `centredBump_tubeCbNorm_le_uniform`, `gridCentredBumps_tubeCbNorm_le` and `exists_gridCentredBumps` the constant is chosen after `m`. For the proof of `lemma_tubes` it must be chosen before: `∀ j, ∃ C, ∀ m ≥ 1, … ≤ C * m^(3+j)`. The proofs in `TubesBumps.lean` (`exists_tubeBump_derivBound`, constant before `m`) give it.
+
+Smaller points, no hurry: `theorem_fixed_affinity_modulus` may take `IsFiniteFixedDatum 1 T x` as hypothesis (with `FixedDatumCore` alone you would have to derive the bound of the spatial density from the Lipschitz field; the application has all derivatives); remove `set_option maxHeartbeats 800000` at the head of `Information/Posterior.lean` and put `set_option maxHeartbeats … in` before the one or two proofs which need it; the normal distribution function, the affinity and `L_N` are each defined two or three times (`Concentration`, `PathLoss`, `PathLossExtended`, `Fixed`, `Posterior`): keep one of each, or prove the equalities before the proofs begin.
+
+**The same pattern once more**, please search for it: *an estimate of a time derivative with a hypothesis at one time only*; *a constant chosen after a parameter (`m`, `W`) over which the application takes a supremum*; *`toReal` of a quantity which can be infinite, on the larger side of an inequality*.
+
+Do fixes 1–5 on `team-b/main`, one commit, `READY FOR MERGE` in REPORTS.md. I then compile, read the five statements, and merge B12–B15 into main. You are not blocked: Phase 3(a) and B16–B19 go on.
