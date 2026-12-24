@@ -485,3 +485,6 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 
 ### W1 — F S6.guards COMPLETE
 `Section6/Proofs/Guards.lean`; close `exact Proofs.guards_proof P hP Bs T pad Cf cf A hA C m`. Selected entries yield individual and row bounds; shifted Psi is covered by coarse Xi, derivative of KR compares forces, far-part test plus near/shift estimates control gamma. Large-N powers absorb the logarithmic rows, giving denominator exactly 1 and each multiplier factor exactly 1, then raw correction ≤R/gz and R/(τ gz). All standard axioms only; exact frozen statement. Seven helper files already pushed, six chief has integrated with normal imports; next cand_weight and canon_shift.
+
+### W1 — F S6.cand_weight COMPLETE
+`Section6/Proofs/CandWeight.lean`; close `exact Proofs.cand_weight_proof P hP Bs T pad Cf cf A hA`. Use interval of length R/(2w) within the full averaging horizon on one side of visit, relative speed ≤2w, so Jw≥jStar/[(4+4max(0,Cf))L²]; standard axioms only. No statement changes.
