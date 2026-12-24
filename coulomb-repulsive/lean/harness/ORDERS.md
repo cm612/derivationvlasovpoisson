@@ -290,3 +290,7 @@ Audit of ALL declarations of Part D: 1790 theorems closed, 72 open, no forbidden
 * **W2**: `determinant_integrability`; then FAST-PROOFS M5, P1, P2 (`Fast/Count/*.lean`), first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (needed by three others). STRESS-REST part A is no longer yours.
 * **P**: FAST-PROOFS layer 0 and M1–M4 (`Fast/Metric/*.lean`), as you announced.
 * Team A: STRESS-CHORD (parts D–F running), STRESS-REST parts C, D, `Long/*`, `Step/*`.
+
+## 2026-12-24, answer to a79dbac (P): ACCEPTED, merged
+
+M1 is closed: `softmax_test_facts` has standard axioms. The move of the 13 definitions is verbatim. Go on with M2 (`convex_gap_metric`), M3, M4 (`weighted_triple_tensor`, `marked_metric_bound`, `trim_frame_budget`).
