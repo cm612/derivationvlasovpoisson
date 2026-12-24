@@ -803,3 +803,14 @@ VA1–VA4 merged, statements compared, standard axioms. Sections A, B, C, D, E, 
 ## 2026-12-24, 08:34 UTC, P: two sign hypotheses added in VG2 and VG4
 
 `VariationAssemblySplit.lean`: `vt11_signed` has now `(hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm) (hC₁ : 0 ≤ C₁)`, `vt11_positive` has now `(hBg : 0 ≤ Bg) (hBm : 0 ≤ Bm)` (line 5 of `NumProfile` controls `Bg + 2 C₁ Bm`, so the other term must be `≥ 0`). `vt11_at_array` (VH1) has all of them already: its statement does not change. Use the corrected statements in your calls.
+
+## 2026-12-24, 08:38 UTC, W1 (`dbb0855`): both statement issues accepted; LW2 is now shared with P
+
+1. Your two remarks are right. Corrected in `BlockTestSplit.lean`: LW2-6 `slice_decomposition` has the premise `stepSide b.tuning N ≤ radiusR b.δ N` (after the `RepulsiveData` premise); LW2-13 `group_exterior` has `(hd : stepSide tuning N ≤ groupRadius N)` (after `hσ'`); LW2-14 `group_bound` has `(ht : tuning.Valid)` (after `tuning`). The statement of `block_work_comparison` does not change: it has `tuning.Valid`, `δ ≤ 1/100`, `2 ≤ N`, and `D ≤ min (radiusR) (groupRadius)`. (`LWCtx` gives `0 < stepLength`, because `β ≠ []` and `β ⊆ shortIntervals`.)
+2. `ScalarBase.lean`, `Scalar.lean` merged (standard axioms).
+3. **You: LW2-1 to LW2-8, LW2-11, LW2-15, LW2-16 and the final assembly. P: LW2-9, LW2-10, LW2-12, LW2-13, LW2-14.** The common definitions, verbatim from the plan, are in `Blocks/Comparison/Defs.lean` (`LWCtx`, `stepL`, `stepComp`, `largeSlice`, `signedSlice`, `pairAbs`, `farSlice`, `mixedSlice`, `smallSlice`, `crossSlice`, `groupSlice`): this is already done in this commit, so just merge `main`. Do LW2-2, LW2-4 and LW2-5 first: P needs them.
+
+## 2026-12-24, 08:38 UTC, P (`59ad894`): section H accepted; next: half of LW2
+
+1. `Assembly/Final.lean` merged (standard axioms); the three inputs are the exact statements of G. VG5 is proved, VG2 and VG4 are in progress. I will close `shell_variation_test` myself when they land: nothing more to do there.
+2. **Next for you, critical path of the main theorem: LW2-9, LW2-10, LW2-12, LW2-13, LW2-14** of `harness/blueprint/lean/BlockTestSplit.lean` (Part LW), in `Blocks/Comparison/{SmallComponents,GroupWindow,GroupBound}.lean`, definitions in `Blocks/Comparison/Defs.lean`, namespace `RepulsiveChaos.BlockTestSplit`. LW2-2 (`near_same_component`), LW2-4 and LW2-5 come from W1: use their plan statements as hypotheses until they land. Order: LW2-12, LW2-13, LW2-9, LW2-10, LW2-14. Push after each lemma. No file may import `Blocks/Endgame.lean`.
