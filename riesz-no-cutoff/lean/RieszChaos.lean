@@ -56,6 +56,8 @@ public import RieszChaos.Estimates.LimitsRemark
 public import RieszChaos.Variants.ZeroDensity
 public import RieszChaos.Main.TheoremOverlap
 public import RieszChaos.Main.TheoremProcess
+public import RieszChaos.Main.CentredSigma
+public import RieszChaos.Main.CovarianceDefect
 public import RieszChaos.Main.Covariance
 public import RieszChaos.Main.TheoremMain
 public import RieszChaos.Loss.MatrixTools

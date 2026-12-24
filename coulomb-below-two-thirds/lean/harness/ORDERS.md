@@ -302,3 +302,8 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **W2**: `restore_step`, `restore_product`, `frozen_mean`, then the inputs of `signed_sum`: `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives`.
 - **W1**: the moment lemmas of the occupation times are merged; finish `coarse_tests`, then `initial_sum` and the list of Section 4. Your remark on the adapter for Part B is passed on to Team B.
 - **Everybody**: keep `maxHeartbeats` below 800000 when you can; a proof which needs more is better split in two lemmas.
+
+## 2026-12-24, 18:39 UTC: `S5.mid_split` (P) closed; 196 open
+
+- **P**: closed with your proof, axioms checked. Go on with `avg_sums`, `canon_rows`, `canon_lists`, `visit_rows`, `mid_transport`, `future_visit_error`. For such long assemblies please put the whole proof in your module (theorem `…_proof` with the copied statement), so that the root needs one line.
+- **W1**: `CoarseShellWeights`, `CoarseRowMoments`, `CoarseSecondRows`, `CoarseScales` merged. **W2**: the nine `Restore*` modules merged. All build; continue.
