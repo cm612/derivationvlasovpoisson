@@ -23,7 +23,9 @@ This module records the regularised Coulomb setup used in Section 8 of
 * the regularity package of TeX 2986–2991: positivity, smoothness, uniform
   rapid decay through phase order two, and uniformly bounded Lipschitz
   fields and velocity scores (uniform in `N` for the regularised family so
-  that the time `T` of `theo:soft` can be chosen before `N → ∞`);
+  that the time `T` of `theo:soft` can be chosen before `N → ∞`), together
+  with the explicit shared constants `SoftBounds` and bounded profile
+  predicates used by `SoftSetup`;
 * a global smooth particle-flow predicate for the regularised force and its
   existence node.
 
@@ -211,6 +213,43 @@ structure SoftUniformBoundedLipschitz (T : ℝ) (g : ℕ → ℝ → Phase → P
     ∀ N, ∀ t ∈ softTimeInterval T, ∀ z z' : Phase,
       ‖g N t z - g N t z'‖ ≤ L * phaseDist z z'
 
+/-- Explicit numerical profile bounds of Theorem 19 (TeX 2986–2991), shared
+by the limiting Coulomb profile `f` and the regularised family `f^{d_N}`.
+
+* `decay j k` is the constant in the rapid-decay estimate of phase
+  derivative order `j` against `⟨z⟩^k` (used for `j ≤ 2`);
+* `field_bound`, `field_lipschitz` bound the Coulomb / regularised field
+  and its phase Lipschitz constant on `[0,T0]`;
+* `score_bound`, `score_lipschitz` bound the velocity score
+  `ψ = ∇_v log f` and its phase Lipschitz constant on `[0,T0]`.
+
+These are the only numerical constants on which the time `T` of
+`theorem_soft` may depend, besides `σ`, `T0`, `χ` and the profile laws. -/
+structure SoftBounds where
+  decay : ℕ → ℕ → ℝ
+  decay_nonneg : ∀ j k : ℕ, 0 ≤ decay j k
+  field_bound : ℝ
+  field_bound_nonneg : 0 ≤ field_bound
+  field_lipschitz : ℝ
+  field_lipschitz_nonneg : 0 ≤ field_lipschitz
+  score_bound : ℝ
+  score_bound_nonneg : 0 ≤ score_bound
+  score_lipschitz : ℝ
+  score_lipschitz_nonneg : 0 ≤ score_lipschitz
+
+/-- The all-zero numerical bounds, showing that `SoftBounds` is inhabited. -/
+def SoftBounds.zero : SoftBounds where
+  decay := fun _ _ => 0
+  decay_nonneg := fun _ _ => le_rfl
+  field_bound := 0
+  field_bound_nonneg := le_rfl
+  field_lipschitz := 0
+  field_lipschitz_nonneg := le_rfl
+  score_bound := 0
+  score_bound_nonneg := le_rfl
+  score_lipschitz := 0
+  score_lipschitz_nonneg := le_rfl
+
 /-- The limiting Coulomb profile `f_s` of TeX 2986–2991: positive, initial
 probability density, classical Vlasov solution for `K = K^2` on `[0,T0]`,
 smooth with uniform rapid decay through phase order two, and with uniformly
@@ -231,6 +270,27 @@ structure SoftProfileCoulomb (T0 : ℝ) (f : ℝ → Phase → ℝ) : Prop where
   field_boundedLipschitz : SoftBoundedLipschitz T0
     (fun t z => kernelRieszField (rieszKernel 2) f t (position z))
   score_boundedLipschitz : SoftBoundedLipschitz T0 (velocityScore f)
+
+/-- The limiting Coulomb profile together with the explicit constants of
+`SoftBounds`.  The inherited fields are the same profile laws as in
+`SoftProfileCoulomb`; the additional fields state that the decay constants
+and the field/score bounds and Lipschitz constants are bounded by `B`. -/
+structure SoftProfileCoulombBounded (T0 : ℝ) (B : SoftBounds)
+    (f : ℝ → Phase → ℝ) : Prop extends SoftProfileCoulomb T0 f where
+  decay_bound : ∀ j : ℕ, j ≤ 2 → ∀ k : ℕ, ∀ t ∈ softTimeInterval T0,
+    ∀ z : Phase,
+      japaneseBracket z ^ k * ‖iteratedFDeriv ℝ j (f t) z‖ ≤ B.decay j k
+  field_bound : ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+    ‖kernelRieszField (rieszKernel 2) f t (position z)‖ ≤ B.field_bound
+  field_lipschitz : ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+    ‖kernelRieszField (rieszKernel 2) f t (position z) -
+      kernelRieszField (rieszKernel 2) f t (position z')‖ ≤
+        B.field_lipschitz * phaseDist z z'
+  score_bound : ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+    ‖velocityScore f t z‖ ≤ B.score_bound
+  score_lipschitz : ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+    ‖velocityScore f t z - velocityScore f t z'‖ ≤
+      B.score_lipschitz * phaseDist z z'
 
 /-- The regularised field `E_t^{d_N}(x)` for the family of profiles `fd`. -/
 noncomputable def softRegularisedFieldFamily (σ : ℝ) (χ : ℝ → ℝ)
@@ -255,19 +315,198 @@ structure SoftRegularisedFamily (σ : ℝ) (T0 : ℝ) (χ : ℝ → ℝ)
   score_boundedLipschitz : SoftUniformBoundedLipschitz T0
     (fun N => velocityScore (fd N))
 
+/-- The regularised family together with the shared constants of
+`SoftBounds`, uniform in the regularisation parameter `N`. -/
+structure SoftRegularisedFamilyBounded (σ T0 : ℝ) (χ : ℝ → ℝ)
+    (B : SoftBounds) (fd : ℕ → ℝ → Phase → ℝ) : Prop
+    extends SoftRegularisedFamily σ T0 χ fd where
+  decay_bound : ∀ j : ℕ, j ≤ 2 → ∀ k : ℕ, ∀ N : ℕ,
+    ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+      japaneseBracket z ^ k * ‖iteratedFDeriv ℝ j (fd N t) z‖ ≤ B.decay j k
+  field_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+    ‖softRegularisedFieldFamily σ χ fd N t z‖ ≤ B.field_bound
+  field_lipschitz : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+    ‖softRegularisedFieldFamily σ χ fd N t z -
+      softRegularisedFieldFamily σ χ fd N t z'‖ ≤
+        B.field_lipschitz * phaseDist z z'
+  score_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+    ‖velocityScore (fd N) t z‖ ≤ B.score_bound
+  score_lipschitz : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+    ‖velocityScore (fd N) t z - velocityScore (fd N) t z'‖ ≤
+      B.score_lipschitz * phaseDist z z'
+
 /-- Full hypothesis package of `theo:soft` from TeX 2986–3018: a smooth
-cutoff `χ`, `0 < σ < 1/3`, a common positivity interval `[0,T0]`, a
-limiting Coulomb profile and a regularised family with the same initial
-datum and uniform bounds. -/
-structure SoftSetup (σ T0 : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ)
-    (fd : ℕ → ℝ → Phase → ℝ) : Prop where
+cutoff `χ`, `0 < σ < 1/3`, a common positivity interval `[0,T0]`, explicit
+profile bounds `B`, a limiting Coulomb profile and a regularised family
+with the same initial datum and constants bounded by `B`. -/
+structure SoftSetup (σ T0 : ℝ) (χ : ℝ → ℝ) (B : SoftBounds)
+    (f : ℝ → Phase → ℝ) (fd : ℕ → ℝ → Phase → ℝ) : Prop where
   hσ0 : 0 < σ
   hσ : σ < 1 / 3
   hT0 : 0 < T0
   cutoff : SmoothCutoff χ
-  limiting : SoftProfileCoulomb T0 f
-  regularised : SoftRegularisedFamily σ T0 χ fd
+  limiting : SoftProfileCoulombBounded T0 B f
+  regularised : SoftRegularisedFamilyBounded σ T0 χ B fd
   same_initial : ∀ N, fd N 0 = f 0
+
+/-- Forget the explicit constants `B`: the limiting profile of a `SoftSetup`
+satisfies the original `SoftProfileCoulomb` predicate. -/
+lemma SoftSetup.limitingLegacy {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
+    {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
+    (h : SoftSetup σ T0 χ B f fd) : SoftProfileCoulomb T0 f :=
+  h.limiting.toSoftProfileCoulomb
+
+/-- Forget the explicit constants `B`: the regularised family of a
+`SoftSetup` satisfies the original `SoftRegularisedFamily` predicate. -/
+lemma SoftSetup.regularisedLegacy {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
+    {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
+    (h : SoftSetup σ T0 χ B f fd) :
+    SoftRegularisedFamily σ T0 χ fd :=
+  h.regularised.toSoftRegularisedFamily
+
+/-- Repackaging lemma: every pair of profiles satisfying the original
+separate existential bounds admits a single `SoftBounds` record and hence
+a `SoftSetup` in the bounded form.  Thus passing to a shared record does not
+strengthen the hypotheses of `theorem_soft`.  The constants are the pointwise
+maxima of the limiting and regularised witnesses. -/
+theorem exists_softBounds_of_profiles {σ T0 : ℝ} {χ : ℝ → ℝ}
+    {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
+    (hσ0 : 0 < σ) (hσ : σ < 1 / 3) (hT0 : 0 < T0)
+    (hχ : SmoothCutoff χ)
+    (hf : SoftProfileCoulomb T0 f)
+    (hfd : SoftRegularisedFamily σ T0 χ fd)
+    (hsame : ∀ N, fd N 0 = f 0) :
+    ∃ B : SoftBounds, SoftSetup σ T0 χ B f fd := by
+  classical
+  let decF : ℕ → ℕ → ℝ := fun j k =>
+    if hj : j ≤ 2 then Classical.choose (hf.regularity.rapid_decay j hj k) else 0
+  let decD : ℕ → ℕ → ℝ := fun j k =>
+    if hj : j ≤ 2 then
+      Classical.choose (hfd.regularity.rapid_decay j hj k) else 0
+  have hdecF_nonneg : ∀ j k, 0 ≤ decF j k := by
+    intro j k
+    dsimp [decF]
+    split_ifs with hj
+    · exact (Classical.choose_spec (hf.regularity.rapid_decay j hj k)).1
+    · exact le_rfl
+  have hdecD_nonneg : ∀ j k, 0 ≤ decD j k := by
+    intro j k
+    dsimp [decD]
+    split_ifs with hj
+    · exact (Classical.choose_spec (hfd.regularity.rapid_decay j hj k)).1
+    · exact le_rfl
+  have hdecF_bound : ∀ j : ℕ, j ≤ 2 → ∀ k : ℕ,
+      ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+        japaneseBracket z ^ k * ‖iteratedFDeriv ℝ j (f t) z‖ ≤ decF j k := by
+    intro j hj k t ht z
+    dsimp [decF]
+    rw [dite_eq_left hj]
+    exact (Classical.choose_spec (hf.regularity.rapid_decay j hj k)).2 t ht z
+  have hdecD_bound : ∀ j : ℕ, j ≤ 2 → ∀ k : ℕ, ∀ N : ℕ,
+      ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+        japaneseBracket z ^ k * ‖iteratedFDeriv ℝ j (fd N t) z‖ ≤ decD j k := by
+    intro j hj k N t ht z
+    dsimp [decD]
+    rw [dite_eq_left hj]
+    exact (Classical.choose_spec (hfd.regularity.rapid_decay j hj k)).2 N t ht z
+  let fieldBoundF : ℝ := Classical.choose hf.field_boundedLipschitz.bounded
+  let fieldBoundD : ℝ := Classical.choose hfd.field_boundedLipschitz.bounded
+  have hfieldBoundF_nonneg : 0 ≤ fieldBoundF :=
+    (Classical.choose_spec hf.field_boundedLipschitz.bounded).1
+  have hfieldBoundD_nonneg : 0 ≤ fieldBoundD :=
+    (Classical.choose_spec hfd.field_boundedLipschitz.bounded).1
+  have hfieldBoundF_bound : ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+      ‖kernelRieszField (rieszKernel 2) f t (position z)‖ ≤ fieldBoundF :=
+    (Classical.choose_spec hf.field_boundedLipschitz.bounded).2
+  have hfieldBoundD_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+      ‖softRegularisedFieldFamily σ χ fd N t z‖ ≤ fieldBoundD :=
+    (Classical.choose_spec hfd.field_boundedLipschitz.bounded).2
+  let fieldLipF : ℝ := Classical.choose hf.field_boundedLipschitz.lipschitz
+  let fieldLipD : ℝ := Classical.choose hfd.field_boundedLipschitz.lipschitz
+  have hfieldLipF_nonneg : 0 ≤ fieldLipF :=
+    (Classical.choose_spec hf.field_boundedLipschitz.lipschitz).1
+  have hfieldLipD_nonneg : 0 ≤ fieldLipD :=
+    (Classical.choose_spec hfd.field_boundedLipschitz.lipschitz).1
+  have hfieldLipF_bound : ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+      ‖kernelRieszField (rieszKernel 2) f t (position z) -
+        kernelRieszField (rieszKernel 2) f t (position z')‖ ≤
+          fieldLipF * phaseDist z z' :=
+    (Classical.choose_spec hf.field_boundedLipschitz.lipschitz).2
+  have hfieldLipD_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+      ‖softRegularisedFieldFamily σ χ fd N t z -
+        softRegularisedFieldFamily σ χ fd N t z'‖ ≤
+          fieldLipD * phaseDist z z' :=
+    (Classical.choose_spec hfd.field_boundedLipschitz.lipschitz).2
+  let scoreBoundF : ℝ := Classical.choose hf.score_boundedLipschitz.bounded
+  let scoreBoundD : ℝ := Classical.choose hfd.score_boundedLipschitz.bounded
+  have hscoreBoundF_nonneg : 0 ≤ scoreBoundF :=
+    (Classical.choose_spec hf.score_boundedLipschitz.bounded).1
+  have hscoreBoundD_nonneg : 0 ≤ scoreBoundD :=
+    (Classical.choose_spec hfd.score_boundedLipschitz.bounded).1
+  have hscoreBoundF_bound : ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+      ‖velocityScore f t z‖ ≤ scoreBoundF :=
+    (Classical.choose_spec hf.score_boundedLipschitz.bounded).2
+  have hscoreBoundD_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z : Phase,
+      ‖velocityScore (fd N) t z‖ ≤ scoreBoundD :=
+    (Classical.choose_spec hfd.score_boundedLipschitz.bounded).2
+  let scoreLipF : ℝ := Classical.choose hf.score_boundedLipschitz.lipschitz
+  let scoreLipD : ℝ := Classical.choose hfd.score_boundedLipschitz.lipschitz
+  have hscoreLipF_nonneg : 0 ≤ scoreLipF :=
+    (Classical.choose_spec hf.score_boundedLipschitz.lipschitz).1
+  have hscoreLipD_nonneg : 0 ≤ scoreLipD :=
+    (Classical.choose_spec hfd.score_boundedLipschitz.lipschitz).1
+  have hscoreLipF_bound : ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+      ‖velocityScore f t z - velocityScore f t z'‖ ≤
+        scoreLipF * phaseDist z z' :=
+    (Classical.choose_spec hf.score_boundedLipschitz.lipschitz).2
+  have hscoreLipD_bound : ∀ N : ℕ, ∀ t ∈ softTimeInterval T0, ∀ z z' : Phase,
+      ‖velocityScore (fd N) t z - velocityScore (fd N) t z'‖ ≤
+        scoreLipD * phaseDist z z' :=
+    (Classical.choose_spec hfd.score_boundedLipschitz.lipschitz).2
+  let B : SoftBounds :=
+    { decay := fun j k => max (decF j k) (decD j k)
+      decay_nonneg := by
+        intro j k
+        exact (hdecF_nonneg j k).trans (le_max_left _ _)
+      field_bound := max fieldBoundF fieldBoundD
+      field_bound_nonneg :=
+        hfieldBoundF_nonneg.trans (le_max_left _ _)
+      field_lipschitz := max fieldLipF fieldLipD
+      field_lipschitz_nonneg :=
+        hfieldLipF_nonneg.trans (le_max_left _ _)
+      score_bound := max scoreBoundF scoreBoundD
+      score_bound_nonneg :=
+        hscoreBoundF_nonneg.trans (le_max_left _ _)
+      score_lipschitz := max scoreLipF scoreLipD
+      score_lipschitz_nonneg :=
+        hscoreLipF_nonneg.trans (le_max_left _ _) }
+  refine ⟨B, hσ0, hσ, hT0, hχ, ?_, ?_, hsame⟩
+  · refine ⟨hf, ?_, ?_, ?_, ?_, ?_⟩
+    · intro j hj k t ht z
+      exact (hdecF_bound j hj k t ht z).trans (le_max_left _ _)
+    · intro t ht z
+      exact (hfieldBoundF_bound t ht z).trans (le_max_left _ _)
+    · intro t ht z z'
+      exact (hfieldLipF_bound t ht z z').trans
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) (phaseDist_nonneg z z'))
+    · intro t ht z
+      exact (hscoreBoundF_bound t ht z).trans (le_max_left _ _)
+    · intro t ht z z'
+      exact (hscoreLipF_bound t ht z z').trans
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) (phaseDist_nonneg z z'))
+  · refine ⟨hfd, ?_, ?_, ?_, ?_, ?_⟩
+    · intro j hj k N t ht z
+      exact (hdecD_bound j hj k N t ht z).trans (le_max_right _ _)
+    · intro N t ht z
+      exact (hfieldBoundD_bound N t ht z).trans (le_max_right _ _)
+    · intro N t ht z z'
+      exact (hfieldLipD_bound N t ht z z').trans
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) (phaseDist_nonneg z z'))
+    · intro N t ht z
+      exact (hscoreBoundD_bound N t ht z).trans (le_max_right _ _)
+    · intro N t ht z z'
+      exact (hscoreLipD_bound N t ht z z').trans
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) (phaseDist_nonneg z z'))
 
 /-! ## Regularised particle flow -/
 
@@ -339,9 +578,9 @@ theorem exists_softBoundedLipschitz (T : ℝ) :
 
 /-- Under `SoftSetup`, the initial product law `f_0^{⊗N}` is a probability
 measure for every `N` (including `N = 0`). -/
-lemma softInitialProductLaw_isProbability {σ T0 : ℝ} {χ : ℝ → ℝ}
+lemma softInitialProductLaw_isProbability {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) (N : ℕ) :
+    (h : SoftSetup σ T0 χ B f fd) (N : ℕ) :
     IsProbabilityMeasure (initialProductLaw (f 0) N) := by
   have h0 : (0 : ℝ) ∈ softTimeInterval T0 := ⟨le_rfl, h.hT0.le⟩
   apply isProbabilityMeasure_initialProductLaw

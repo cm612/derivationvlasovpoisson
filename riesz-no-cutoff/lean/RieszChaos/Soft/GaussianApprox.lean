@@ -82,9 +82,9 @@ Brownian motions and continuous modifications of `t ↦ B(2β(t))` and
 Brownian family and the Kolmogorov continuity theorem (Mathlib
 `Probability.Process.Kolmogorov`), and then takes a product of two copies
 for independence.  It is not proved here. -/
-theorem exists_softGaussianLimit {σ T0 : ℝ} {χ : ℝ → ℝ}
+theorem exists_softGaussianLimit {σ T0 : ℝ} {χ : ℝ → ℝ} {B : SoftBounds}
     {f : ℝ → Phase → ℝ} {fd : ℕ → ℝ → Phase → ℝ}
-    (h : SoftSetup σ T0 χ f fd) {T M : ℝ} (hTpos : 0 < T) (hT : T ≤ T0)
+    (h : SoftSetup σ T0 χ B f fd) {T M : ℝ} (hTpos : 0 < T) (hT : T ≤ T0)
     (hMpos : 0 < M) :
     Nonempty (SoftGaussianLimit (softBeta f) (softKappa f) T M) := by
   sorry
