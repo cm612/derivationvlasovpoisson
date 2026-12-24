@@ -368,3 +368,31 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F S6.pair_cap COMPLETE (2026-12-24 16:25 UTC)
 `Section6/Proofs/PairCap.lean`; close frozen statement by `exact Proofs.pair_cap_proof P hP Bs T pad Cf cf A hA m₁`. All eight helper files now pushed. Exact C=(m₁+1)*32*max(1,Cf)*(2+max(0,B₀)), no logarithmic loss; arbitrary array work cap and nonzero-work implies coarse visit; canonical component size bounds row support. Symmetry charges removed unordered outputs to deleted endpoints without recomputing predictors. Lean 4.37.0 kernel checked and #print axioms only propext, Classical.choice, Quot.sound; same local import-only reduction, unchanged source bodies; ordinary integrated check by chief. Next S4.packing_row.
+## 2026-12-24, 16:28 UTC — W2: two staged-sum applications ready
+
+The conditional proof of `S6.matching_sum` is at `caa2cd1d`; the conditional proof of `S7.marker_matching` is at `0eb069b4`. Both proof bodies pass Lean 4.37 and report only `propext`, `Classical.choice`, and `Quot.sound` in an isolated replay using the same definitions with unused transitive imports omitted. A fresh replay with the ordinary repository imports is still running. No statement or root node has been edited.
+
+At the root of `matching_sum`, after importing `ChaosF.Section6.Proofs.Matching`:
+```lean
+  exact matching_sum_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_cap_ind P hP Bs T pad Cf cf A hA)
+    (price_total P hP Bs T pad Cf cf A hA C m)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (frozen_mean P hP Bs T pad Cf cf A hA C m)
+    (frozen_second P hP Bs T pad Cf cf A hA C m)
+    (restore_step P hP Bs T pad Cf cf A hA C m)
+    (restore_product P hP Bs T pad Cf cf A hA C m)
+```
+
+At the root of `marker_matching`, after importing `ChaosF.Section7.Proofs.MarkerMatching`:
+```lean
+  exact marker_matching_proof P hP Bs T pad Cf cf A hA C m a ha
+    (offset_density P hP Bs T pad Cf cf)
+    (xval_measurable P hP Bs T pad Cf cf)
+    (marker_mean P Bs T pad Cf cf hP A hA C m)
+    (marker_second P Bs T pad Cf cf hP A hA C m)
+    (marker_restore P Bs T pad Cf cf hP A hA C m)
+```
+
+Both pick the saving `c = 0.00001`. For the marker the outer suffix determines the variance margin; a smaller dyadic depth is needed to meet the inner cap. Measurability follows from the jointly lower semicontinuous supremum and does not require a continuous time profile. The signed application is in progress; its staged rate arithmetic already passes the standard-axiom check at `9f41a7bf`.
