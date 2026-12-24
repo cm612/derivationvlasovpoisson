@@ -982,3 +982,5 @@ S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel chec
 S6.initial_sum (W1): InitialScales.lean: strict cap and bad-row scale savings. Kernel checked.
 
 S6.initial_sum (W1): InitialShellProduct.lean: mixed shell product by the probe theorem. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselected pair work. Kernel checked.
