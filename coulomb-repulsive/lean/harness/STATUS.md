@@ -103,3 +103,4 @@
 | RESTART-PROOFS RD2, RD4, RD5 | profile bounds, unit force bounds, Lipschitz bound off spheres | `Restart/Shell/{Decompose,Lipschitz}.lean` | PROVED (haikuC32), standard axioms |
 | F8c | `weighted_triple_tensor` | `Fast/Impact/{MixedTrace,TensorLoewner,TripleTensor}.lean`, `Fast/Passages.lean` | PROVED (dot P), standard axioms |
 | LONG-PROOFS B | `finite_centre_chains`, `direction_law_facts`, `direction_chain_bound`; definitions moved verbatim to `Long/GroupDefs.lean` | `Long/Pure/{Cross,Scales}.lean`, `Long/Chains/*.lean`, `Long/Groups.lean` | PROVED (haikuC33, finiteness by the chief), standard axioms |
+| D2 | `excursion_budget_facts` (moved verbatim to `Stress/BudgetFacts.lean`); `retained_card_le`, `frame_weight_sum`, `excursion_cost_le` | `Stress/Rest/*.lean`, `Fast/Count/Basic.lean` | PROVED (dot W1), standard axioms |
