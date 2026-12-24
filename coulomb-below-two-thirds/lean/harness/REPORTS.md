@@ -114,3 +114,6 @@ Actual original files compiled directly using the pinned Lean: `ChaosF/Barrier/F
     ((radialLog_facts ε U hε hU).2.2.1 x v) hAn
 ```
 Only this instantiation depends on the Part D .olean files; both analytic results are checked in isolation. The sign of κ and b≤c give the exact operator norm using norm_add_sq_real.
+
+### W1 — P4 — moment cancellation
+`ChaosF/Level0/Proofs/MomentCancellation.lean`: exact `ChaosF.Proofs.moment_cancellation_proof` compiles. Taylor along the segment t↦tx using the genuine composed FTaylor series, order m−1 polynomial with multilinear coefficients; bounded-support integrability of every polynomial factor, then annihilate by the moments. Handles m=0 and the subtle absent measurability hypothesis on π₂: if the whole integrand is nonintegrable, Lean's Bochner integral is zero and the RHS nonnegative; otherwise subtract the integrable polynomial and dominate. Frozen root `ChaosF.Proofs.moment_cancellation_proof m hρ hR D hDi hsupp hDn hmom π₁ π₂ h1 h1b h2b`. P4 analytic work complete; Rlog root instantiation pending chief audit as noted. Starting P5.
