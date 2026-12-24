@@ -255,3 +255,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior discarded components
 `densityAffinity_discard` verified standard axioms: splitting two densities into retained and removed pieces, and removing mass at most τ M on each side, costs at most 2 sqrt(τ) M in affinity.
+
+### W1 — B posterior integrated affinity
+`integrate_local_affinity` and `integrate_discard` checked standard axioms. The row-bound integrates by Tonelli and Cauchy–Schwarz over the observed configurations; the discard estimate applies on the product of parameter and observation measures.
