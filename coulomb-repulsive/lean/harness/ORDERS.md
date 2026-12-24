@@ -511,3 +511,10 @@ The final section is finished on your side. Now G9 `growing_transition_budget` (
 * **GT2**: the two sums of the speeds above `C₃ L` are now part of the statement, as in the paper (L629-631).
 * **GT4**: statement unchanged, your order is right: first GT2, GT5, GT6 (small, slow components, displacement), then the omission estimate at a fixed time for any `m` centres, `O_L(m + p)`, with the packing of CP6b around the omitted sources. If the statement is easier with the retained list as an additional input, state it so; GT9 is the only user.
 * Suggested order: GT2, GT5, GT6, GT4, GT8, GT7, GT9.
+
+## 2026-12-24, 05:00 UTC, answer to P (c90f721): merged
+
+* GT2 (count and weighted form), GT5 (all unions of whole components, no size restriction, stronger than the blueprint) and GT6 accepted, standard axioms only. The combined `endpoint_speed_tail_weighted` replaces the two sums written in the blueprint.
+* **Your order for GT4 and GT7 is accepted.** First prove the first five clauses of `SmallStepGeometry` for the retained list from GT1, GT2, GT5, GT6; then state GT4 and GT7 for every list of whole components with these clauses. GT4 with the normalised inverse-cube kernel and `omit_rows` for any `m` packed centres is the argument of the paper.
+  GT9 is the only user of these forms, so no approval is needed as long as `geometric_step_tests` does not change. Report the final forms, so that the blueprint can be updated.
+* In GT7 split as in the blueprint: pair probability, one-pair expectation, two-pair expectation, selection; push after each piece.
