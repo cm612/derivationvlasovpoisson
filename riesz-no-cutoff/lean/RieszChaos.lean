@@ -24,6 +24,7 @@ public import RieszChaos.Loss.PathLoss
 public import RieszChaos.Loss.PathLossExtended
 public import RieszChaos.Information.Fixed
 public import RieszChaos.Information.Posterior
+public import RieszChaos.Information.VariantPower
 public import RieszChaos.Infra.Asymptotics
 public import RieszChaos.Infra.Schatten
 public import RieszChaos.Infra.TraceLog
