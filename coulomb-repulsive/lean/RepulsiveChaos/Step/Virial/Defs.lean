@@ -1,5 +1,5 @@
 module
-public import RepulsiveChaos.Step.Prices
+public import RepulsiveChaos.Step.Prices.Defs
 
 @[expose] public section
 namespace RepulsiveChaos

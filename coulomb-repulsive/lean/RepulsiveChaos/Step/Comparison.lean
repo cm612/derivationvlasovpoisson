@@ -1,46 +1,12 @@
 module
 public import RepulsiveChaos.Step.Virial
+public import RepulsiveChaos.Step.Comparison.Defs
+public import RepulsiveChaos.Step.Prices
 
 @[expose] public section
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
-
-noncomputable def stepSignedWork {N : ℕ} (χ : ℝ → ℝ) (s : PhysicalStep N)
-    (S : Finset (Fin N)) : ℝ :=
-  charge N * ∫ t in Icc s.a s.b,
-    pairSum S (centredScore s.f (nearForce χ s.δ s.σ N) t) (physical s t)
-
-noncomputable def stepReferenceWork {N : ℕ} (χ : ℝ → ℝ) (s : PhysicalStep N)
-    (S : Finset (Fin N)) (back : Bool) : ℝ :=
-  charge N * ∫ t in Icc s.a s.b,
-    pairSum S (centredScore s.f (nearForce χ s.δ s.σ N) t) (refStep s back t)
-
-noncomputable def stepAbsoluteError {N : ℕ} (χ : ℝ → ℝ) (s : PhysicalStep N)
-    (S : Finset (Fin N)) (back : Bool) : ℝ :=
-  charge N * ∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j),
-    ∫ t in Icc s.a s.b,
-      |centredScore s.f (nearForce χ s.δ s.σ N) t (physical s t i) (physical s t j) -
-       centredScore s.f (nearForce χ s.δ s.σ N) t (refStep s back t i) (refStep s back t j)|
-
-/-- C5/C6/C8 actual step output; every part is produced by product-law tests
-then F5 transfer, projected_virial V1 and geometry. Parameters fixed before
-initial labels, in particular c₀,c₁ and component threshold sizeC before B. -/
-def GeometricStepOutput {N : ℕ} (s : PhysicalStep N) (S : Finset (Fin N))
-    (C : ℝ) (K : ℕ) : Prop :=
-  ((largeLabels s.tuning (physical s) s.a s.b).card:ℝ) ≤ C*likelihoodScale s.δ N ∧
-  ((N-S.card:ℕ):ℝ) ≤ C*logScale N^K*likelihoodScale s.δ N ∧
-  SmallStepGeometry s S C K ∧
-  (∀ back, EdgePrices s S back C K) ∧
-  (∀ back, ∀ i ∈ S, ∀ j, j ≠ i →
-    (∃ t ∈ Icc s.a s.b, pairDist (refStep s back t) i j < stepSide s.tuning N/2) →
-      sameComponent (physical s) s.a s.b (stepSide s.tuning N) i j) ∧
-  ∀ i, i ∉ largeLabels s.tuning (physical s) s.a s.b →
-    let J := componentLabels (physical s) s.a s.b (stepSide s.tuning N) i
-    (∫ t in Icc s.a s.b, ∑ j ∈ J, ∑ k ∈ J.filter (fun k => j < k),
-      physicalPairForce s.δ s.σ (physical s t) j k *
-        (scatterS s.δ N + pairSpeed (physical s t) j k)) ≤
-      C*logScale N^K*((scatterS s.δ N)^2+scatterS s.δ N*spacingD N)
 
 /-- C5–C8 plus reference-contact deletion of C11. All tested steps deterministic;
 the good event works on the finite family even if shortened at mesh points.
@@ -66,14 +32,15 @@ theorem geometric_step_tests (δ σ T pad Cdata cdata : ℝ)
 
 /-- C11/C12: deterministic conclusion after geometry, price and integrated
 exterior rows. The exterior L² row premise is furnished by C4/F5 and fixed-time
-transport, not an added assumption to I:step. -/
+transport, not an added assumption to I:step. The tuning is fixed before the constants, as in the paper
+(the packing of retained components costs `q/side³ = c₀⁻³`). -/
 theorem comparison_from_prices (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : ℕ)
     (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
-    (hgeom : 0 < Cgeom) :
+    (hgeom : 0 < Cgeom) (tuning : StepTuning) (ht : tuning.Valid) :
     ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ,
     ∀ N : ℕ, N₀ ≤ N →
-    ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ=δ → s.σ=σ →
+    ∀ s : PhysicalStep N, s.Valid T pad Cdata cdata → s.δ=δ → s.σ=σ → s.tuning=tuning →
     ∀ S : Finset (Fin N), GeometricStepOutput s S Cgeom Kgeom →
     (∀ back : Bool, ∀ Y ∈ ({physical s,refStep s back} : Set (ℝ → Config N)),
       (∫ t in Icc s.a s.b, ∑ i,

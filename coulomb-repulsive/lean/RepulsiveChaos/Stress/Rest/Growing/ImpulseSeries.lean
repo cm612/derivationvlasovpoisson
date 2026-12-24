@@ -91,29 +91,30 @@ theorem cover_large_shells (M : ℕ) : ∀ r : ℝ, 1 < r → r ≤ 2^M →
         linarith
 
 /-- The dyadic amplitude sums are bounded uniformly in the number of shells. -/
-theorem dyadic_amp_sum (p : StressParams) (hlam : 0 ≤ p.lam) (hσ : 0 < p.sigma) (hσ' : p.sigma < 1) :
-    ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ,
+theorem dyadic_amp_sum (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ p : StressParams, p.sigma = sigma → 0 ≤ p.lam → ∀ M : ℕ,
       (∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k))) +
       (∑ k ∈ Finset.range M, Real.sqrt ((2:ℝ)^(k+1) * dimForce p ((2:ℝ)^(k+1)))) ≤
         C * Real.sqrt p.lam := by
-  have hq0 : (0:ℝ) < (1/2:ℝ)^((2 - p.sigma) / 2) := by positivity
-  have hq1 : (1/2:ℝ)^((2 - p.sigma) / 2) < 1 :=
+  have hq0 : (0:ℝ) < (1/2:ℝ)^((2 - sigma) / 2) := by positivity
+  have hq1 : (1/2:ℝ)^((2 - sigma) / 2) < 1 :=
     Real.rpow_lt_one (by norm_num) (by norm_num) (by linarith)
   have hr0 : (0:ℝ) < (2:ℝ)^(-(1/2:ℝ)) := by positivity
   have hr1 : (2:ℝ)^(-(1/2:ℝ)) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by norm_num)
-  have hsq0 : 0 ≤ Real.sqrt p.lam := Real.sqrt_nonneg _
-  refine ⟨1 / (1 - (1/2:ℝ)^((2 - p.sigma) / 2)) + (2:ℝ)^(-(1/2:ℝ)) / (1 - (2:ℝ)^(-(1/2:ℝ))), ?_, ?_⟩
-  · have h1 : 0 < 1 / (1 - (1/2:ℝ)^((2 - p.sigma) / 2)) := by apply div_pos one_pos; linarith
+  refine ⟨1 / (1 - (1/2:ℝ)^((2 - sigma) / 2)) + (2:ℝ)^(-(1/2:ℝ)) / (1 - (2:ℝ)^(-(1/2:ℝ))), ?_, ?_⟩
+  · have h1 : 0 < 1 / (1 - (1/2:ℝ)^((2 - sigma) / 2)) := by apply div_pos one_pos; linarith
     have h2 : 0 < (2:ℝ)^(-(1/2:ℝ)) / (1 - (2:ℝ)^(-(1/2:ℝ))) := div_pos hr0 (by linarith)
     linarith
-  intro M
+  intro p hsig hlam M
+  have hsq0 : 0 ≤ Real.sqrt p.lam := Real.sqrt_nonneg _
   have hsmall : ∀ k : ℕ, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k)) ≤
-      Real.sqrt p.lam * ((1/2:ℝ)^((2 - p.sigma) / 2)) ^ k := by
+      Real.sqrt p.lam * ((1/2:ℝ)^((2 - sigma) / 2)) ^ k := by
     intro k
     have hpos : (0:ℝ) < (1/2:ℝ)^k := by positivity
     have h := (dimForce_amp_le p hlam hpos).1
-    have e : ((1/2:ℝ)^k) ^ ((2 - p.sigma) / 2) = ((1/2:ℝ)^((2 - p.sigma) / 2)) ^ k := by
+    rw [hsig] at h
+    have e : ((1/2:ℝ)^k) ^ ((2 - sigma) / 2) = ((1/2:ℝ)^((2 - sigma) / 2)) ^ k := by
       rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
         ← Real.rpow_mul (by norm_num), mul_comm]
     rw [e] at h
@@ -132,13 +133,13 @@ theorem dyadic_amp_sum (p : StressParams) (hlam : 0 ≤ p.lam) (hσ : 0 < p.sigm
     rw [e] at h
     exact h
   have hA : (∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k))) ≤
-      Real.sqrt p.lam * (1 / (1 - (1/2:ℝ)^((2 - p.sigma) / 2))) := by
+      Real.sqrt p.lam * (1 / (1 - (1/2:ℝ)^((2 - sigma) / 2))) := by
     calc (∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k)))
-        ≤ ∑ k ∈ Finset.range M, Real.sqrt p.lam * ((1/2:ℝ)^((2 - p.sigma) / 2)) ^ k :=
+        ≤ ∑ k ∈ Finset.range M, Real.sqrt p.lam * ((1/2:ℝ)^((2 - sigma) / 2)) ^ k :=
           Finset.sum_le_sum fun k _ => hsmall k
-      _ = Real.sqrt p.lam * ∑ k ∈ Finset.range M, ((1/2:ℝ)^((2 - p.sigma) / 2)) ^ k := by
+      _ = Real.sqrt p.lam * ∑ k ∈ Finset.range M, ((1/2:ℝ)^((2 - sigma) / 2)) ^ k := by
           rw [Finset.mul_sum]
-      _ ≤ Real.sqrt p.lam * (1 / (1 - (1/2:ℝ)^((2 - p.sigma) / 2))) :=
+      _ ≤ Real.sqrt p.lam * (1 / (1 - (1/2:ℝ)^((2 - sigma) / 2))) :=
           mul_le_mul_of_nonneg_left (geom_partial_le hq0.le hq1 M) hsq0
   have hB : (∑ k ∈ Finset.range M, Real.sqrt ((2:ℝ)^(k+1) * dimForce p ((2:ℝ)^(k+1)))) ≤
       Real.sqrt p.lam * ((2:ℝ)^(-(1/2:ℝ)) / (1 - (2:ℝ)^(-(1/2:ℝ)))) := by

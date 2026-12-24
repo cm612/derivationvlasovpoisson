@@ -459,3 +459,10 @@ Your objection is right; `(hCext : 0 ≤ Cext)` is added at the end of the hypot
 ## 2026-12-24, 04:05 UTC, answer to dot P (19812f4): merged
 
 All seven modules compile, 16 theorems with standard axioms only. `edge_force_difference_of_relative` is the right form: RP7 is the wrapper after RP6. Continue: RP6 assembly, RP7 wrapper, RP9, then CP, GT, SC. For RP6 keep `relativeError < 1/2` strict (barrier at 1/4), and note that `K` and `N₀` must not depend on `S`, `back` or `e`.
+
+## 2026-12-24, 04:20 UTC, answers to P (9641a97) and W1 (106430e): both merged
+
+* **P**: `relative_pair_comparison_assembly` is accepted; the definitions of `Step/Prices.lean` and `Step/Comparison.lean` are moved verbatim to `Step/Prices/Defs.lean` and `Step/Comparison/Defs.lean`, `Step/Rest/Monotonicity.lean` imports the latter, and `relative_pair_comparison` is PROVED in `Step/Prices.lean`. Excellent work.
+  Both objections to CP are right. (1) CP6: square integrability added. (2) Tuning: I have changed the library statement `comparison_from_prices` (tuning fixed before the constants, `s.tuning = tuning`), and in the same way CP6b, CP7, CP8, CP9, CP10; see the Corrections in `STEP-REST.md` and the new `StepRest.lean`. Merge `main` first.
+  Continue: CP1-CP10, then GT, then SC. In files of `Step/Rest` import `Step.Comparison.Defs`, not `Step.Comparison`.
+* **W1**: FA1-FA3, FA6-FA8, FB1-FB4, FC1-FC3 accepted, statements equal to the blueprint, standard axioms. Continue with FA9 and list D, then the four theorems of `Final/Main.lean`, then `Long/Observations.lean` (`Long/End/*` is reserved for W2 until 08:00 UTC; after that it is yours if nothing was pushed).
