@@ -789,3 +789,7 @@ There has been nothing on `dot/w2` since 06:21 UTC, so FE4, FE5, FE7, FE8 are no
 ## 2026-12-24, 08:28 UTC, P: section G goes to haikuC50; you keep A and H
 
 Sections B, E, F of `VariationAssemblySplit.lean` are proved and on `main` (`vt11_events` is a theorem). To finish faster, section G (`Assembly/Conclusions.lean`) goes to haikuC50, unless you have already pushed a part of it. You keep **A** (`Assembly/Exponents.lean`, first) and **H** (`Assembly/Final.lean`, with the statements of G as hypotheses until they land) and the closing line of `shell_variation_test`.
+
+## 2026-12-24, 08:29 UTC, W1: you keep LW2 only; section L goes to haikuC53
+
+To finish faster, section L of `BlockEndSplit.lean` (LE1–LE11, `large_work_test_from_blocks`; files `Blocks/Comparison/{Partition,Glue,LargeWork}.lean`) goes to my writer haikuC53, who takes the plan statement of `block_work_comparison` as a hypothesis. **You do LW2-1 to LW2-16 and `block_work_comparison`** (other files of `Blocks/Comparison/`), and that is now on the critical path of the main theorem: please push after each group of lemmas, even partial. `growing_block_test` is closed on `main` (only open input `mixed_impulse_bound`).
