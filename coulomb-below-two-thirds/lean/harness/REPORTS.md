@@ -1131,3 +1131,13 @@ exact ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m�
 ```
 
 The exact theorem inputs are not new axioms; main's theorem will inherit only the still-open Section 4 dependencies of these inputs. No frozen statement changed.
+
+### P — S4.pair_difference: closed proof under corrected Env.Good.core
+
+After merging the chief's corrected main b1c201db, `ChaosF/Section4/Proofs/PairDifference.lean` now proves the exact frozen `S4.pair_difference` statement, with m=0 (no logarithms needed). The new derivative bound `hE.core` is used to obtain a quantitative core secant uniformly over ζ. Near zero the deliberately weaker square-root envelope is valid even when the secant crosses the origin; there is no derivative assumption at zero. When r≤2ε, the actual individual price-square cap forces u to be the issuing relative speed (uniform β), so the projected coordinate has strictly positive derivative, its zero-time set is null, and the compact square-root singularity is integrable by the monotone change-of-variables theorem. The far term uses the price minimum and a time-gap estimate, covering even slow and shortened steps. The final bound is 56 L(1+Cf) b_e Δ for both K_ε and K^R.
+
+New modules: PairRadial, PairUnitSecant, PairKernelSecant, PairProjectionIntegral, PairFarIntegral, PairReference, PairInnerScales, PairEnvelopeIntegral, PairDifference. Direct pinned Lean checks (with actual corrected StepDefs) all succeeded. `/tmp/pair-difference-axioms.lean` printed standard axioms only for 19 declarations, including `pair_difference_proof`; no sorryAx. Chief: import `ChaosF.Section4.Proofs.PairDifference` and close the frozen theorem by
+```lean
+exact ChaosF.Proofs.pair_difference_proof χ hχ T pad Cf cf Cl ml
+```
+Next: pointwise_difference using the corrected ratio bound. No shared or frozen files edited.
