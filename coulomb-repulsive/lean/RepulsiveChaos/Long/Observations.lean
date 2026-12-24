@@ -701,6 +701,411 @@ theorem observation_mass {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
     rw [div_mul_eq_mul_div, div_le_one hE0]
     exact hI1
 
+theorem inc_deep_disjoint {r : ℝ → ℝ} {T ρ : ℝ} {e e' : ℝ × ℝ}
+    (he : DeepExcursion r T ρ e) (he' : DeepExcursion r T ρ e') (hne : e ≠ e') :
+    Disjoint (Ioo e.1 e.2) (Ioo e'.1 e'.2) := by
+  obtain ⟨-, -, -, a4, a5, a6, -⟩ := he
+  obtain ⟨-, -, -, b4, b5, b6, -⟩ := he'
+  rw [Set.disjoint_left]
+  intro x hx hx'
+  have n1 : e'.1 ∉ Ioo e.1 e.2 := fun h => by
+    have := a6 _ h
+    linarith
+  have n2 : e'.2 ∉ Ioo e.1 e.2 := fun h => by
+    have := a6 _ h
+    linarith
+  have n3 : e.1 ∉ Ioo e'.1 e'.2 := fun h => by
+    have := b6 _ h
+    linarith
+  have n4 : e.2 ∉ Ioo e'.1 e'.2 := fun h => by
+    have := b6 _ h
+    linarith
+  have h1 : e.1 ≤ e'.1 := by
+    by_contra hc
+    push_neg at hc
+    exact n3 ⟨hc, by linarith [hx.1, hx'.2]⟩
+  have h2 : e'.1 ≤ e.1 := by
+    by_contra hc
+    push_neg at hc
+    exact n1 ⟨hc, by linarith [hx.2, hx'.1]⟩
+  have h3 : e'.2 ≤ e.2 := by
+    by_contra hc
+    push_neg at hc
+    exact n4 ⟨by linarith [hx.2, hx'.1], hc⟩
+  have h4 : e.2 ≤ e'.2 := by
+    by_contra hc
+    push_neg at hc
+    exact n2 ⟨by linarith [hx.1, hx'.2], hc⟩
+  exact hne (Prod.ext (le_antisymm h1 h2) (le_antisymm h4 h3))
+
+theorem inc_sum_indicator_le_one {β : Type*} (F : Finset β) (S : β → Set ℝ)
+    (hS : ∀ b ∈ F, ∀ b' ∈ F, b ≠ b' → Disjoint (S b) (S b')) (τ : ℝ) :
+    ∑ b ∈ F, (S b).indicator (fun _ => (1:ℝ)) τ ≤ 1 := by
+  by_cases h : ∃ b ∈ F, τ ∈ S b
+  · obtain ⟨b0, hb0, hτ⟩ := h
+    rw [Finset.sum_eq_single b0]
+    · rw [indicator_of_mem hτ]
+    · intro b hb hne
+      rw [indicator_of_notMem]
+      intro hτb
+      exact Set.disjoint_left.1 (hS b hb b0 hb0 hne) hτb hτ
+    · intro h'
+      exact absurd hb0 h'
+  · push_neg at h
+    rw [Finset.sum_eq_zero]
+    · norm_num
+    · intro b hb
+      exact indicator_of_notMem (h b hb) _
+
+theorem inc_geom_len_lower {a b t r : ℝ} (hat : a ≤ t) (htb : t ≤ b) (hr : 0 ≤ r) :
+    min (b - a) r ≤ min b (t + r) - max a (t - r) := by
+  simp only [min_def, max_def]
+  split_ifs <;> linarith
+
+theorem inc_cell_close (U t : ℝ) (hU : 0 < U) (c : ℤ) (hc : longCellIndex U t = c) :
+    |t - longCellMid U c| ≤ cellLength U / 2 := by
+  have hL : 0 < cellLength U := by
+    unfold cellLength longTheta
+    positivity
+  unfold longCellIndex at hc
+  have h1 := Int.floor_le (t / cellLength U)
+  have h2 := Int.lt_floor_add_one (t / cellLength U)
+  rw [hc] at h1 h2
+  rw [le_div_iff₀ hL] at h1
+  rw [div_lt_iff₀ hL] at h2
+  unfold longCellMid
+  rw [abs_le]
+  constructor <;> linarith
+
+theorem inc_height_ge_unit {h : ℝ} (hh : 0 < h) {j : ℤ} (hj : heightIndex h = j) :
+    heightUnit j ≤ h := by
+  unfold heightIndex at hj
+  have h1 := Int.floor_le (Real.log h / Real.log 2)
+  rw [hj] at h1
+  have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  rw [le_div_iff₀ hl2] at h1
+  unfold heightUnit
+  apply (Real.log_le_log_iff (zpow_pos two_pos j) hh).1
+  rw [Real.log_zpow]
+  exact h1
+
+theorem inc_pow_ge_eighth {n : ℕ} (a : StressPaths n) (H τ : ℝ) (i j : Fin n)
+    (hr : scaledR a H τ i j ≤ 1) : (1/8:ℝ) ≤ (1 + scaledR a H τ i j) ^ (-3:ℝ) := by
+  have h2 : (2:ℝ) ^ (-3:ℝ) ≤ (1 + scaledR a H τ i j) ^ (-3:ℝ) :=
+    Real.rpow_le_rpow_of_nonpos (by linarith [scaledR_nonneg a H τ i j]) (by linarith) (by norm_num)
+  have h3 : (2:ℝ) ^ (-3:ℝ) = 1/8 := by
+    rw [Real.rpow_neg (by norm_num)]
+    norm_num
+  rw [h3] at h2
+  exact h2
+
+theorem inc_longPassage_len {n : ℕ} {p : StressParams} {a : StressPaths n} {H s : ℝ} {i : Fin n}
+    {e : ℝ × ℝ} (hlip : LipschitzWith 1 (fun t => tentHeight p a H s t i))
+    (hl : longPassage p a H s i e) (t : ℝ) (ht : t ∈ Icc e.1 e.2) :
+    tentHeight p a H s t i / 200 ≤ e.2 - e.1 := by
+  have hbdd : BddAbove ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+    isCompact_Icc.bddAbove_image hlip.continuous.continuousOn
+  have hsup : tentHeight p a H s t i ≤ sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+    le_csSup hbdd (Set.mem_image_of_mem _ ht)
+  have hlt : longTheta = 1/200 := rfl
+  have hmul : longTheta * tentHeight p a H s t i ≤
+      longTheta * sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) :=
+    mul_le_mul_of_nonneg_left hsup (by rw [hlt]; norm_num)
+  have hl' : e.2 - e.1 ≥ longTheta * sSup ((fun t => tentHeight p a H s t i) '' Icc e.1 e.2) := hl
+  rw [hlt] at hmul hl'
+  linarith
+
+/-- weight of partner j in the window; zero outside the Icc window. -/
+noncomputable def incG {n : ℕ} (a : StressPaths n) (H s t h : ℝ) (i j : Fin n) (τ : ℝ) : ℝ :=
+  (Icc 0 (H*s)).indicator (fun τ => tent t h τ * (1 + scaledR a H τ i j) ^ (-3:ℝ)) τ
+
+theorem incG_nonneg {n : ℕ} (a : StressPaths n) (H s t h : ℝ) (i j : Fin n) (τ : ℝ) :
+    0 ≤ incG a H s t h i j τ := by
+  unfold incG
+  by_cases hτ : τ ∈ Icc 0 (H*s)
+  · rw [indicator_of_mem hτ]
+    exact mul_nonneg (le_max_left _ _) (Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i j]) _)
+  · rw [indicator_of_notMem hτ]
+
+theorem incG_le {n : ℕ} (a : StressPaths n) (H s t h : ℝ) (i j : Fin n) (hij : i ≠ j) (τ : ℝ) :
+    incG a H s t h i j τ ≤ tent t h τ * prefixLocalM a H s τ i := by
+  unfold incG
+  by_cases hτ : τ ∈ Icc 0 (H*s)
+  · rw [indicator_of_mem hτ]
+    apply mul_le_mul_of_nonneg_left _ (le_max_left _ _)
+    unfold prefixLocalM
+    rw [if_pos hτ]
+    unfold localCountM
+    have hj : j ∈ Finset.univ.filter (fun k => i ≠ k) :=
+      Finset.mem_filter.2 ⟨Finset.mem_univ _, hij⟩
+    exact Finset.single_le_sum (f := fun k => (1 + scaledR a H τ i k) ^ (-3:ℝ))
+      (fun k _ => Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i k]) _) hj
+  · rw [indicator_of_notMem hτ]
+    unfold prefixLocalM
+    rw [if_neg hτ, mul_zero]
+
+theorem incG_integrable {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s t h : ℝ) (hH : 0 < H) (hs : s ∈ Icc 0 p.T) (i j : Fin n) (hij : i ≠ j) (h0 : 0 ≤ h) :
+    Integrable (incG a H s t h i j) := by
+  have htc : Continuous (fun τ => tent t h τ) := by
+    unfold tent
+    fun_prop
+  have hmeas : AEStronglyMeasurable (incG a H s t h i j) volume := by
+    have hc1 : ContinuousOn (fun τ => 1 + scaledR a H τ i j) (Icc 0 (H*s)) :=
+      continuousOn_const.add (scaledR_continuousOn p a ha H s hH hs i j)
+    have hc : ContinuousOn (fun τ => tent t h τ * (1 + scaledR a H τ i j) ^ (-3:ℝ))
+        (Icc 0 (H*s)) :=
+      (htc.continuousOn.mul (hc1.rpow_const (fun u _ => Or.inl (ne_of_gt (by
+        linarith [scaledR_nonneg a H u i j])))))
+    unfold incG
+    exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).2
+      (hc.aestronglyMeasurable measurableSet_Icc)
+  refine Integrable.mono' (tentK_int (fun u => prefixLocalM a H s u i) n
+    (prefixLocalM_aesm p a ha H s hH hs i)
+    (fun u => by
+      rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+      exact prefixLocalM_le a H s u i) t h h h0 le_rfl) hmeas (ae_of_all _ fun τ => ?_)
+  rw [Real.norm_of_nonneg (incG_nonneg a H s t h i j τ)]
+  exact incG_le a H s t h i j hij τ
+
+theorem inc_edge_integral_lower {n : ℕ} {p : StressParams} {a : StressPaths n}
+    (ha : StressData p a) (H s rho : ℝ) (hH0 : 0 < H) (hs : s ∈ Icc 0 p.T)
+    (hrho : rho ∈ Icc (1/2:ℝ) 1) (i j : Fin n) (hij : i < j) (e : ℝ × ℝ)
+    (he : retainedExcursion a H s rho i j e) (te t0 h0 U : ℝ) (hU : 0 < U)
+    (hte : te ∈ Icc e.1 e.2) (hte0 : |te - t0| ≤ h0/4) (hh0 : U/2 ≤ h0)
+    (hlen : U/200 ≤ e.2 - e.1) :
+    U^2/6400 ≤ ∫ τ in Ioo e.1 e.2, incG a H s t0 h0 i j τ := by
+  obtain ⟨he1, hlt, he2, hrle⟩ := lof_retained hrho he
+  have hsub : Icc e.1 e.2 ⊆ Icc 0 (H*s) := Icc_subset_Icc he1 he2
+  have hJsub : Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)) ⊆ Ioo e.1 e.2 :=
+    Ioo_subset_Ioo (le_max_left _ _) (min_le_left _ _)
+  have hJlen : U/200 ≤ min e.2 (te + h0/4) - max e.1 (te - h0/4) := by
+    have h1 := inc_geom_len_lower hte.1 hte.2 (by linarith : (0:ℝ) ≤ h0/4)
+    have h2 : U/200 ≤ min (e.2 - e.1) (h0/4) := le_min hlen (by linarith)
+    linarith
+  obtain ⟨hb1, hb2⟩ := abs_le.1 hte0
+  have hpt : ∀ τ ∈ Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)),
+      U/32 ≤ incG a H s t0 h0 i j τ := by
+    intro τ hτ
+    have hτe : τ ∈ Ioo e.1 e.2 := hJsub hτ
+    have hτI : τ ∈ Icc e.1 e.2 := Ioo_subset_Icc_self hτe
+    have hd1 : te - h0/4 < τ := lt_of_le_of_lt (le_max_right _ _) hτ.1
+    have hd2 : τ < te + h0/4 := lt_of_lt_of_le hτ.2 (min_le_right _ _)
+    have habs : |τ - t0| ≤ h0/2 := abs_le.2 ⟨by linarith, by linarith⟩
+    have htent : h0/2 ≤ tent t0 h0 τ := by
+      unfold tent
+      exact le_max_of_le_right (by linarith [abs_le.1 habs])
+    have hpow := inc_pow_ge_eighth a H τ i j (hrle τ hτI)
+    unfold incG
+    rw [indicator_of_mem (hsub hτI)]
+    have h0h : (0:ℝ) ≤ h0/2 := by linarith
+    calc U/32 ≤ (h0/2) * (1/8) := by linarith
+      _ ≤ tent t0 h0 τ * (1 + scaledR a H τ i j) ^ (-3:ℝ) :=
+        mul_le_mul htent hpow (by norm_num) (h0h.trans htent)
+  have hIntG : IntegrableOn (incG a H s t0 h0 i j) (Ioo e.1 e.2) :=
+    (incG_integrable ha H s t0 h0 hH0 hs i j (ne_of_lt hij) (by linarith)).integrableOn
+  have hmono1 : ∫ τ in Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)), incG a H s t0 h0 i j τ ≤
+      ∫ τ in Ioo e.1 e.2, incG a H s t0 h0 i j τ :=
+    setIntegral_mono_set hIntG (ae_of_all _ fun τ => incG_nonneg a H s t0 h0 i j τ)
+      (ae_of_all _ fun τ hτ => hJsub hτ)
+  have hmono2 : ∫ τ in Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)), (U/32) ≤
+      ∫ τ in Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)), incG a H s t0 h0 i j τ :=
+    setIntegral_mono_on (integrableOn_const measure_Ioo_lt_top.ne)
+      (hIntG.mono_set hJsub) measurableSet_Ioo hpt
+  have hconst : ∫ τ in Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)), (U/32) =
+      (U/32) * (min e.2 (te + h0/4) - max e.1 (te - h0/4)) := by
+    rw [setIntegral_const, smul_eq_mul, measureReal_def, Real.volume_Ioo,
+      ENNReal.toReal_ofReal (by linarith)]
+    ring
+  calc U^2/6400 = (U/32) * (U/200) := by ring
+    _ ≤ (U/32) * (min e.2 (te + h0/4) - max e.1 (te - h0/4)) :=
+        mul_le_mul_of_nonneg_left hJlen (by linarith)
+    _ = ∫ τ in Ioo (max e.1 (te - h0/4)) (min e.2 (te + h0/4)), (U/32) := hconst.symm
+    _ ≤ _ := hmono2
+    _ ≤ _ := hmono1
+
+
+theorem incG_sum_le {n : ℕ} (a : StressPaths n) (H s t h : ℝ) (i : Fin n)
+    (T : Finset (Fin n)) (hT : ∀ j ∈ T, i ≠ j) (τ : ℝ) :
+    ∑ j ∈ T, incG a H s t h i j τ ≤ tent t h τ * prefixLocalM a H s τ i := by
+  by_cases hτ : τ ∈ Icc 0 (H*s)
+  · have hinc : ∀ j ∈ T, incG a H s t h i j τ = tent t h τ * (1 + scaledR a H τ i j) ^ (-3:ℝ) := by
+      intro j _
+      unfold incG
+      rw [indicator_of_mem hτ]
+    rw [Finset.sum_congr rfl hinc, ← Finset.mul_sum]
+    unfold prefixLocalM
+    rw [if_pos hτ]
+    unfold localCountM
+    refine mul_le_mul_of_nonneg_left ?_ (le_max_left _ _)
+    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
+    · intro j hj
+      exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hT j hj⟩
+    · intro k _ _
+      exact Real.rpow_nonneg (by linarith [scaledR_nonneg a H τ i k]) _
+  · have hz : ∀ j ∈ T, incG a H s t h i j τ = 0 := by
+      intro j _
+      unfold incG
+      rw [indicator_of_notMem hτ]
+    rw [Finset.sum_eq_zero hz]
+    unfold prefixLocalM
+    rw [if_neg hτ, mul_zero]
+
+theorem inc_fiber_le {n : ℕ} {a : StressPaths n} (H s rho : ℝ) (i : Fin n)
+    (F : Finset (Fin n × (ℝ × ℝ)))
+    (hr : ∀ x ∈ F, retainedExcursion a H s rho i x.1 x.2) (j : Fin n) (t h τ : ℝ) :
+    ∑ x ∈ F.filter (fun x => x.1 = j), (Ioo x.2.1 x.2.2).indicator (incG a H s t h i x.1) τ ≤
+      incG a H s t h i j τ := by
+  have hD : ∀ x ∈ F.filter (fun x => x.1 = j),
+      DeepExcursion (fun τ => scaledR a H τ i j) (H*s) rho x.2 := by
+    intro x hx
+    obtain ⟨hxF, hxj⟩ := Finset.mem_filter.1 hx
+    have hrx := hr x hxF
+    rw [hxj] at hrx
+    obtain ⟨hD, -, -⟩ := hrx
+    exact hD
+  have hdisj : ∀ x ∈ F.filter (fun x => x.1 = j), ∀ y ∈ F.filter (fun x => x.1 = j),
+      x ≠ y → Disjoint (Ioo x.2.1 x.2.2) (Ioo y.2.1 y.2.2) := by
+    intro x hx y hy hxy
+    have hne : x.2 ≠ y.2 := by
+      intro hxy2
+      apply hxy
+      exact Prod.ext ((Finset.mem_filter.1 hx).2.trans (Finset.mem_filter.1 hy).2.symm) hxy2
+    exact inc_deep_disjoint (hD x hx) (hD y hy) hne
+  have e1 : ∑ x ∈ F.filter (fun x => x.1 = j), (Ioo x.2.1 x.2.2).indicator (incG a H s t h i x.1) τ
+      = ∑ x ∈ F.filter (fun x => x.1 = j),
+          incG a H s t h i j τ * (Ioo x.2.1 x.2.2).indicator (fun _ => (1:ℝ)) τ := by
+    apply Finset.sum_congr rfl
+    intro x hx
+    rw [(Finset.mem_filter.1 hx).2]
+    by_cases hm : τ ∈ Ioo x.2.1 x.2.2
+    · rw [indicator_of_mem hm, indicator_of_mem hm, mul_one]
+    · rw [indicator_of_notMem hm, indicator_of_notMem hm, mul_zero]
+  have e2 : ∑ x ∈ F.filter (fun x => x.1 = j), incG a H s t h i j τ * (Ioo x.2.1 x.2.2).indicator (fun _ => (1:ℝ)) τ
+      = incG a H s t h i j τ * ∑ x ∈ F.filter (fun x => x.1 = j), (Ioo x.2.1 x.2.2).indicator (fun _ => (1:ℝ)) τ :=
+    (Finset.mul_sum _ _ _).symm
+  have e3 := inc_sum_indicator_le_one (F.filter (fun x => x.1 = j)) (fun x => Ioo x.2.1 x.2.2) hdisj τ
+  have e4 := mul_le_mul_of_nonneg_left e3 (incG_nonneg a H s t h i j τ)
+  rw [e1, e2]
+  linarith [e4]
+
+theorem inc_core {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (H s rho : ℝ) (hH : speedScale p H) (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1)
+    (i : Fin n) (jScale cCell : ℤ) (F : Finset (Fin n × (ℝ × ℝ)))
+    (hF : ∀ x ∈ F, i < x.1 ∧ retainedExcursion a H s rho i x.1 x.2 ∧ longPassage p a H s i x.2 ∧
+      ∃ t ∈ Icc x.2.1 x.2.2, heightIndex (tentHeight p a H s t i) = jScale ∧
+        longCellIndex (heightUnit jScale) t = cCell) :
+    (F.card : ℝ) ≤ 6400 * tentEta p / (ell p H * (heightUnit jScale)^2) := by
+  have hH0 := speed_pos hH
+  have hL0 := ell_pos ha H hH0
+  have hE0 := tentEta_pos ha
+  have hk : (0:ℝ) < p.k := by
+    have hv := ha.valid
+    unfold StressParams.Valid at hv
+    obtain ⟨-, hk1, -⟩ := hv
+    have : (1:ℝ) ≤ p.k := by exact_mod_cast hk1
+    linarith
+  have hRHS0 : 0 ≤ 6400 * tentEta p / (ell p H * (heightUnit jScale)^2) :=
+    div_nonneg (mul_nonneg (by norm_num) hE0.le) (mul_nonneg hL0.le (sq_nonneg _))
+  rcases F.eq_empty_or_nonempty with hFe | ⟨x0, hx0⟩
+  · rw [hFe, Finset.card_empty, Nat.cast_zero]
+    exact hRHS0
+  obtain ⟨U, hU⟩ : ∃ U, heightUnit jScale = U := ⟨_, rfl⟩
+  rw [hU]
+  simp only [hU] at hF ⊢
+  have hUpos : 0 < U := by
+    rw [← hU]
+    unfold heightUnit
+    positivity
+  obtain ⟨hlip, hfac⟩ := tent_height_facts p a ha H s hH hs i
+  have hpos : ∀ t, 0 < tentHeight p a H s t i := fun t =>
+    lt_of_lt_of_le (Real.sqrt_pos.2 (div_pos hE0 (mul_pos hk hL0))) (hfac t).1
+  have hLval : ∀ V : ℝ, cellLength V = V/12800 := fun V => by
+    unfold cellLength longTheta
+    ring
+  obtain ⟨t0, ht0⟩ : ∃ t0, t0 = longCellMid U cCell := ⟨_, rfl⟩
+  have hcl : ∀ te : ℝ, longCellIndex U te = cCell → |te - t0| ≤ U/25600 := by
+    intro te hte
+    rw [ht0]
+    have := inc_cell_close U te hUpos cCell hte
+    rw [hLval] at this
+    linarith
+  obtain ⟨-, -, -, tx0, htx0, hi0, hc0⟩ := hF x0 hx0
+  have hU0 : U ≤ tentHeight p a H s tx0 i := by
+    rw [← hU]
+    exact inc_height_ge_unit (hpos tx0) hi0
+  have hdist := hlip.dist_le_mul t0 tx0
+  simp only [Real.dist_eq, NNReal.coe_one, one_mul] at hdist
+  have hcl' : |t0 - tx0| ≤ U/25600 := by
+    rw [abs_sub_comm]
+    exact hcl tx0 hc0
+  have hd := le_trans hdist hcl'
+  obtain ⟨hdA, hdB⟩ := abs_le.1 hd
+  obtain ⟨h0, hh0def⟩ : ∃ h0, h0 = tentHeight p a H s t0 i := ⟨_, rfl⟩
+  have hh0 : U/2 ≤ h0 := by
+    rw [hh0def]
+    linarith
+  have hedge : ∀ x ∈ F, U^2/6400 ≤ ∫ τ in Ioo x.2.1 x.2.2, incG a H s t0 h0 i x.1 τ := by
+    intro x hx
+    obtain ⟨hxi, hxr, hxl, te, hte, hte_i, hte_c⟩ := hF x hx
+    have hlen : U/200 ≤ x.2.2 - x.2.1 := by
+      have h1 := inc_longPassage_len hlip hxl te hte
+      have h2 := inc_height_ge_unit (hpos te) hte_i
+      rw [hU] at h2
+      linarith
+    have hte0 : |te - t0| ≤ h0/4 := by
+      have := hcl te hte_c
+      linarith
+    exact inc_edge_integral_lower ha H s rho hH0 hs hrho i x.1 hxi x.2 hxr te t0
+      h0 U hUpos hte hte0 hh0 hlen
+  have hr' : ∀ x ∈ F, retainedExcursion a H s rho i x.1 x.2 := fun x hx => (hF x hx).2.1
+  have hh0nn : 0 ≤ h0 := by linarith
+  have hcard : ∑ x ∈ F, U^2/6400 ≤ ∑ x ∈ F, ∫ τ in Ioo x.2.1 x.2.2, incG a H s t0 h0 i x.1 τ :=
+    Finset.sum_le_sum hedge
+  rw [Finset.sum_const, nsmul_eq_mul] at hcard
+  have hint : ∀ x ∈ F, IntegrableOn (incG a H s t0 h0 i x.1) (Ioo x.2.1 x.2.2) := fun x hx =>
+    (incG_integrable ha H s t0 h0 hH0 hs i x.1 (ne_of_lt (hF x hx).1) hh0nn).integrableOn
+  have hexch : ∑ x ∈ F, ∫ τ in Ioo x.2.1 x.2.2, incG a H s t0 h0 i x.1 τ
+      = ∫ τ, ∑ x ∈ F, (Ioo x.2.1 x.2.2).indicator (incG a H s t0 h0 i x.1) τ := by
+    rw [integral_finsetSum]
+    · apply Finset.sum_congr rfl
+      intro x _
+      rw [integral_indicator measurableSet_Ioo]
+    · intro x hx
+      exact (integrable_indicator_iff measurableSet_Ioo).2 (hint x hx)
+  have hpt : ∀ τ, ∑ x ∈ F, (Ioo x.2.1 x.2.2).indicator (incG a H s t0 h0 i x.1) τ
+      ≤ tent t0 h0 τ * prefixLocalM a H s τ i := by
+    intro τ
+    have hmaps : ∀ x ∈ F, x.1 ∈ F.image Prod.fst := fun x hx => Finset.mem_image_of_mem _ hx
+    have hfib := Finset.sum_fiberwise_of_maps_to (s := F) (t := F.image Prod.fst) (g := Prod.fst)
+      hmaps (fun x => (Ioo x.2.1 x.2.2).indicator (incG a H s t0 h0 i x.1) τ)
+    rw [← hfib]
+    refine le_trans (Finset.sum_le_sum fun j _ => inc_fiber_le H s rho i F hr' j t0 h0 τ) ?_
+    refine incG_sum_le a H s t0 h0 i (F.image Prod.fst) ?_ τ
+    intro j hj
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hj
+    exact ne_of_lt (hF x hx).1
+  have hnn : 0 ≤ᵐ[volume] (fun τ => ∑ x ∈ F, (Ioo x.2.1 x.2.2).indicator (incG a H s t0 h0 i x.1) τ) :=
+    ae_of_all _ fun τ => Finset.sum_nonneg fun x _ =>
+      indicator_nonneg (fun τ _ => incG_nonneg a H s t0 h0 i x.1 τ) τ
+  have hg : Integrable (fun τ => tent t0 h0 τ * prefixLocalM a H s τ i) volume :=
+    tentK_int (fun u => prefixLocalM a H s u i) n (prefixLocalM_aesm p a ha H s hH0 hs i)
+      (fun u => by
+        rw [abs_of_nonneg (prefixLocalM_nonneg a H s u i)]
+        exact prefixLocalM_le a H s u i) t0 h0 h0 hh0nn le_rfl
+  have hmain : (F.card:ℝ) * (U^2/6400) ≤ ∫ τ, tent t0 h0 τ * prefixLocalM a H s τ i := by
+    calc (F.card:ℝ) * (U^2/6400) ≤ ∑ x ∈ F, ∫ τ in Ioo x.2.1 x.2.2, incG a H s t0 h0 i x.1 τ := hcard
+      _ = ∫ τ, ∑ x ∈ F, (Ioo x.2.1 x.2.2).indicator (incG a H s t0 h0 i x.1) τ := hexch
+      _ ≤ ∫ τ, tent t0 h0 τ * prefixLocalM a H s τ i :=
+          integral_mono_of_nonneg hnn hg (ae_of_all _ hpt)
+  have hI := (tent_height_facts p a ha H s hH hs i).2 t0 |>.2.2.1
+  rw [← hh0def] at hI
+  rw [le_div_iff₀ (by positivity)]
+  calc (F.card:ℝ) * (ell p H * U^2) = 6400 * (ell p H * ((F.card:ℝ) * (U^2/6400))) := by ring
+    _ ≤ 6400 * (ell p H * ∫ τ, tent t0 h0 τ * prefixLocalM a H s τ i) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hmain hL0.le) (by norm_num)
+    _ ≤ 6400 * tentEta p := mul_le_mul_of_nonneg_left hI (by norm_num)
+
 /-- G3: the number of excursions with a possible centre in the same cell.
 Every edge counted at most twice per companion in the proof. -/
 theorem observation_incidence :
@@ -712,7 +1117,22 @@ theorem observation_incidence :
             (∃ t ∈ Icc e.1 e.2, heightIndex (tentHeight p a H s t i)=jScale ∧
               longCellIndex (heightUnit jScale) t=cCell) then (1:ℝ≥0∞) else 0) ≤
           ENNReal.ofReal (C*tentEta p/(ell p H*(heightUnit jScale)^2)) := by
-  sorry
+  refine ⟨6400, by norm_num, ?_⟩
+  intro n p a ha H s rho hH hs hrho i jScale cCell
+  have hswap : ∀ (g : Fin n → ℝ × ℝ → ℝ≥0∞), ∑ j, ∑' e, g j e = ∑' x : Fin n × (ℝ × ℝ), g x.1 x.2 := by
+    intro g
+    rw [ENNReal.tsum_prod]
+    simp only [tsum_fintype]
+  refine le_trans (le_of_eq (hswap _)) ?_
+  rw [ENNReal.tsum_eq_iSup_sum]
+  refine iSup_le fun G => ?_
+  rw [← Finset.sum_filter]
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_natCast]
+  refine ENNReal.ofReal_le_ofReal ?_
+  refine inc_core ha H s rho hH hs hrho i jScale cCell _ ?_
+  intro x hx
+  exact (Finset.mem_filter.1 hx).2
 
 /-- G4: all boundary/exterior/fast-observer/velocity-variation exclusions
 charged by D4, D10, D11 and G3 incidence. -/
