@@ -1,7 +1,7 @@
 module
 
 public import ChaosF.Section7.Proofs.SignedImpulseSecond
-public import ChaosF.Section7.Proofs.SignedPairImpulse
+public import ChaosF.Section7.Proofs.SignedNearFar
 
 @[expose] public section
 namespace ChaosF.S7
@@ -13,15 +13,16 @@ set_option maxHeartbeats 700000 in
 /-- The actual two-component forward impulse has the same dyadic second
 moment as its positive scalar envelope. We integrate the majorant over
 the nominal step, so no lower bound on the actual step length is needed. -/
-theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
-    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+theorem signed_kernel_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (U : Pos → Pos)
+    (hU : ∀ x, ‖U x‖ ≤ ‖outForce χ F.E.ζ (F.E.ε N) (rr L) x‖) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
     (h : F.Setup L.I.a P Bs T pad Cf cf N) :
     ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
       ∀ (Λ : ℝ), L.Ok F Λ → L.I.a ∈ paddedWindow F.E.T pad →
       L.I.a+L.I.h ∈ paddedWindow F.E.T pad →
       0 < F.E.ε N → 0 < rr L → rr L ≤ 1 → rr L ≤ L.I.h →
       L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
-      ∫ z', ‖signedPairImpulse F L χ z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
+      ∫ z', ‖signedKernelImpulse F L U z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
         C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 := by
   let a := L.I.a
   let b := L.I.b
@@ -50,7 +51,7 @@ theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → �
     exact hAm.comp (measurable_id.prodMk measurable_const)
   have hAM (u z') : A u z' ≤ ∑ k ∈ Finset.range K, (4:ℝ)^(k+1) := iq_Ac_le K F.E.φ a a c z z' u
   have hA0 (u z') : 0 ≤ A u z' := iq_Ac_nonneg K F.E.φ a a c z z' u
-  have hbnd (z' : Phase) : ‖signedPairImpulse F L χ z z'‖ ≤ G z' := by
+  have hbnd (z' : Phase) : ‖signedKernelImpulse F L U z z'‖ ≤ G z' := by
     let W := fun t => q*(1+A t z')
     have hWm : Measurable W :=
       (measurable_const.add (hAm.comp (measurable_id.prodMk measurable_const))).const_mul q
@@ -62,10 +63,12 @@ theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → �
       (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).2
         (hWi.mono_set (Ioc_subset_Ioc le_rfl hbc))
     have hf (u : ℝ) (hu : u∈Ioc a c) :
-      ‖q • outForce χ F.E.ζ (F.E.ε N) d ((F.E.φ u a z).1-(F.E.φ u a z').1)‖ ≤ W u :=
-      iq_row_dom hχ h.env.cut hε hd hK hq hu
-    have hcap : ‖signedPairImpulse F L χ z z'‖ ≤ ∫ u in a..b, W u := by
-      let K₁ := fun u => q • outForce χ F.E.ζ (F.E.ε N) d ((F.E.φ u a z).1-(F.E.φ u a z').1)
+      ‖q • U ((F.E.φ u a z).1-(F.E.φ u a z').1)‖ ≤ W u := by
+      refine le_trans ?_ (iq_row_dom hχ h.env.cut hε hd hK hq hu)
+      simp only [norm_smul,Real.norm_of_nonneg hq]
+      exact mul_le_mul_of_nonneg_left (hU _) hq
+    have hcap : ‖signedKernelImpulse F L U z z'‖ ≤ ∫ u in a..b, W u := by
+      let K₁ := fun u => q • U ((F.E.φ u a z).1-(F.E.φ u a z').1)
       let w := fun u => (b-u)/L.I.h
       have hg : 0 ≤ ∫ u in a..b, W u := intervalIntegral.integral_nonneg hab
         (fun u hu => mul_nonneg hq (by linarith [hA0 u z']))
@@ -118,5 +121,18 @@ theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → �
   change (∫ z', (q*((c-a) + ∫ u in Ioc a c, A u z'))^2 ∂μ) ≤
     C*q^2*(c-a)*(1+|Real.log d|)^3 at hS
   simpa only [G,q,d,hca'] using hS
+
+/-- The original forward pair impulse, without any additional cutoff. -/
+theorem signed_pair_second {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ (Λ : ℝ), L.Ok F Λ → L.I.a ∈ paddedWindow F.E.T pad →
+      L.I.a+L.I.h ∈ paddedWindow F.E.T pad →
+      0 < F.E.ε N → 0 < rr L → rr L ≤ 1 → rr L ≤ L.I.h →
+      L.I.h ≤ u₀ → L.I.h ≤ 1 → ∀ z : Phase,
+      ∫ z', ‖signedPairImpulse F L χ z z'‖^2 ∂(RepulsiveChaos.markLaw F.E.f L.I.a) ≤
+        C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3 :=
+  signed_kernel_second L χ hχ _ (fun _ => le_rfl) P Bs T pad Cf cf h
 
 end ChaosF.S7
