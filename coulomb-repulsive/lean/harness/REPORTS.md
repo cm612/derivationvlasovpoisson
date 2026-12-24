@@ -909,3 +909,35 @@ the centered truncated-force row combination and final assembly are next.
 
 From main d9c85a5. `Pressure/{BudgetRows,BudgetBScalars,BudgetBRows,BudgetBMajorants,BudgetBRestricted,BudgetBNear,BudgetBDecompose,BudgetB}.lean` prove the B budget without strengthening any frozen premise. Bounded, measurable rows on the actual prefix; positive-parameter integrated Cauchy and finite-sum row energy estimate; shell energy from D11; ordered fast μ row via twice the unordered sum and finite Cauchy; slow force majorant via the geometric small/far shell sum; slow far μ majorant via logarithmically many dyadic radii; near μ/covered-force product grouped by maximum of the two radii using the D11 shell times close row including repeated neighbors. Tiny force row cost bounded by one with exponent E=4D/(1−σ)+D, finite cutoff 2^−m with m≤(3+2E)logScale(N); all fast forces cost ≤8 kλ K. Uniform B constant explicitly recorded. The frozen `stress_three_budgets` now proved using D3a to supply J finite and J≥k, D10–D11, and the W and T helper bounds from the accepted checkpoints.
 `lake build RepulsiveChaos.Stress.Pressure` successful (6874 jobs); `lake env lean /tmp/BudgetBAxioms.lean` exit 0, 89 new helpers/definitions all [propext, Classical.choice, Quot.sound]. The public `stress_three_budgets` has [propext, sorryAx, Classical.choice, Quot.sound] inherited from `stress_action_bound` and `determinant_integrability`; no new sorry. Local maxHeartbeats 800000 only in `pressure_budgetB_of_inputs`. Next D13.
+
+### A07 centered far-row bound
+
+`DistinctCenter.lean`: `outer_truncatedRow_eq` and
+`outer_truncated_center_bounds` checked, standard axioms only.
+The centered truncated force row has mean zero, cap O(q/y²),
+variance O(q²/y), and the discarded mean is O(qy). This uses
+the existing core bias bound, truncated spatial absolute/squared
+rows, and the y³ spatial mass bound for the bias correction.
+Only the final good-colour/conditional-test assembly remains.
+
+## 2026-12-24 — dot W1: A07 fully closed
+
+`DistinctNumerical.lean`: two additional standard-axiom helpers
+`outer_a07_cap` and `outer_log_absorb_cap` bound the deterministic
+colour sum by N⁵. `DistinctProof.lean` proves exactly the frozen
+`middle_distinct_test` via the fixed-source force and Gram good sets,
+fresh-mark column bound, conditional signed test, exceptional colour
+fraction N⁻¹⁰, and the exact colour average identity. The gain is
+half of the minimum of the positive conditional-test gain and one.
+Pinned Outer build 6906 jobs, successful, standard axioms only for both
+`middle_distinct_test` and `middle_distinct_test_proof`.
+
+A08 has begun: `ExteriorAlgebra.lean` proves
+`outer_triple_split_bound`, the deterministic split of the triple
+correction into the two estimated A06 pieces and the A07 piece.
+Standard axioms only. Next transfer the jointly measurable fixed-time
+bad sets, integrate the exact chain and handle the outermost likelihood
+slices.
+`ExteriorIntegralTools.lean`: `outer_integral_exception` is checked
+(standard axioms), giving a bound on the time integral from a good
+pointwise envelope and the exceptional length times a global cap.
