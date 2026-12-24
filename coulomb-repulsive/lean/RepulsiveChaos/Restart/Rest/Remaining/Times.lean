@@ -1,5 +1,7 @@
 module
 public import RepulsiveChaos.Restart.Rest.Remaining.Kernel
+public import RepulsiveChaos.Likelihood.Stop
+public import RepulsiveChaos.Step.Rest.StepTransfer
 
 @[expose] public section
 namespace RepulsiveChaos.RestartRest
@@ -50,5 +52,66 @@ theorem slice_good_bad (a b : ℝ) (hab : a ≤ b) (g gfar gnear : ℝ → ℝ) 
     linarith [hbadpart, hgoodpart, h1]
   rw [hsplit]
   linarith [abs_add_le (∫ u in Icc a b, gfar u) (∫ u in Icc a b, gnear u), hfarI, hnear']
+
+
+/-- The row-violation event for one configuration: some label has `charge N * ∑ (…)⁻² > Rrow`. -/
+def rowBadSet (δ c₀ Rrow : ℝ) (N : ℕ) : Set (Config N) :=
+  {Z | ¬ ∀ i : Fin N, charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(Z i).1-(Z j).1‖ ∧
+      ‖(Z i).1-(Z j).1‖ ≤ 2*radiusR δ N), (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ Rrow}
+
+theorem rowBadSet_measurable (δ c₀ Rrow : ℝ) (N : ℕ) : MeasurableSet (rowBadSet δ c₀ Rrow N) := by
+  have hset : rowBadSet δ c₀ Rrow N = (⋂ i : Fin N, {Z : Config N | charge N * ∑ j ∈ Finset.univ.filter
+      (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(Z i).1-(Z j).1‖ ∧ ‖(Z i).1-(Z j).1‖ ≤ 2*radiusR δ N),
+      (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ Rrow})ᶜ := by
+    ext Z
+    simp [rowBadSet]
+  rw [hset]
+  refine MeasurableSet.compl (MeasurableSet.iInter fun i => ?_)
+  refine measurableSet_le ?_ measurable_const
+  refine Measurable.const_mul ?_ _
+  simp only [Finset.sum_filter]
+  refine Finset.measurable_sum _ fun j _ => ?_
+  refine Measurable.ite ?_ ?_ measurable_const
+  · rw [Set.setOf_and, Set.setOf_and]
+    exact (MeasurableSet.const _).inter ((measurableSet_le measurable_const (by fun_prop)).inter
+      (measurableSet_le (by fun_prop) measurable_const))
+  · fun_prop
+
+/-- (IP3-7) Exceptional times: for every `Z` in a good set, the volume of the times of the stopped
+interval at which the row property fails is at most `exp(-ℓ)`. Route: `transferred_tests` with
+`times = ∅` and the row-violation test set (`rowBadSet`), whose probability is bounded by the row hypothesis
+with `a = B+4`; then intersect with `goodInitial` (`sampleGood_inter_goodInitial`). -/
+theorem bad_row_times (δ σ T pad Cdata cdata B c₀ Rrow : ℝ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2) (hB : 0 < B) :
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, RepulsiveData T pad Cdata cdata f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      (∀ t ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood δ (B+4) 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i : Fin N,
+        charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(Z i).1-(Z j).1‖ ∧ ‖(Z i).1-(Z j).1‖ ≤ 2*radiusR δ N),
+          (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ Rrow) →
+      ∃ G : Set (Config N), SampleGood δ c C (productLaw f 0 N) G ∧ G ⊆ goodInitial δ σ ∧ ∀ Z ∈ G,
+        MeasureTheory.volume {t ∈ Icc 0 (stopTime δ σ T B f Z) | ¬ ∀ i : Fin N,
+          charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ c₀*spacingD N ≤ ‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖ ∧
+            ‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖ ≤ 2*radiusR δ N),
+            (‖(particleFlow δ σ t Z i).1-(particleFlow δ σ t Z j).1‖^2)⁻¹ ≤ Rrow} ≤ ENNReal.ofReal (Real.exp (-likelihoodScale δ N)) := by
+  have hσ1 : σ < 1 := by linarith
+  obtain ⟨C, c, hC, hc, N₀, htr⟩ :=
+    transferred_tests δ σ T pad Cdata cdata B (B+4) 0 hδ hδ' hσ hσ1 hB (by linarith)
+  refine ⟨C, c, hC, hc, N₀, fun f hf N hN hN2 hrowhyp => ?_⟩
+  have hA : MeasurableSet {p : ℝ × Config N | p.2 ∈ rowBadSet δ c₀ Rrow N} :=
+    measurable_snd (rowBadSet_measurable δ c₀ Rrow N)
+  have hprob : ∀ t ∈ Icc 0 T, productLaw f t N {Z | (t,Z) ∈ {p : ℝ × Config N | p.2 ∈ rowBadSet δ c₀ Rrow N}} ≤
+      ENNReal.ofReal (Real.exp (-(B+4)*likelihoodScale δ N)) := by
+    intro t ht
+    obtain ⟨G, hG, hGrow⟩ := hrowhyp t ht
+    have hsub : {Z | (t,Z) ∈ {p : ℝ × Config N | p.2 ∈ rowBadSet δ c₀ Rrow N}} ⊆ Gᶜ := by
+      intro Z hZ hZG
+      exact hZ (fun i => hGrow Z hZG i)
+    calc productLaw f t N {Z | (t,Z) ∈ {p : ℝ × Config N | p.2 ∈ rowBadSet δ c₀ Rrow N}}
+        ≤ productLaw f t N Gᶜ := measure_mono hsub
+      _ ≤ ENNReal.ofReal (1 * Real.exp (-(B+4)*likelihoodScale δ N)) := hG.2
+      _ = ENNReal.ofReal (Real.exp (-(B+4)*likelihoodScale δ N)) := by rw [one_mul]
+  obtain ⟨G, hG, hGprop⟩ := htr f hf N hN hN2 ∅ (fun t ht => by simp at ht) (by simp)
+    {p : ℝ × Config N | p.2 ∈ rowBadSet δ c₀ Rrow N} hA hprob
+  refine ⟨G ∩ goodInitial δ σ, StepRest.sampleGood_inter_goodInitial (by omega) hσ hσ1 hf hG,
+    Set.inter_subset_right, fun Z hZ => ?_⟩
+  exact (hGprop Z hZ.1).2
 
 end RepulsiveChaos.RestartRest

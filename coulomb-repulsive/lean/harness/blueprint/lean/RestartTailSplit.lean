@@ -231,20 +231,22 @@ theorem exterior_row_short (δ σ T pad Cdata cdata a c₀ : ℝ) (hδ : 0 < δ)
           (‖(Z i).1-(Z j).1‖^2)⁻¹ ≤ C*logScale N^K*(radiusR δ N+likelihoodScale δ N*spacingD N) := by
   sorry
 
-/-- (IP3-5) Far pairs at ONE time: let `W : Config N` (the actual array at time `u`), `O ⊆ Fin N`, `d = c₀ D`, with the row property of IP3-4 for `W` (constant `Rrow`), `|score z - score z'| ≤ 2 Cs`, and the centring means `≤ Cc R`.
+/-- (IP3-5) Correction 2026-12-24: ABSOLUTE form (sum of absolute values, needed by `slice_good_bad` on all times), hypothesis `1 ≤ N` added. Far pairs at ONE time: let `W : Config N` (the actual array at time `u`), `O ⊆ Fin N`, `d = c₀ D`, with the row property of IP3-4 for `W` (constant `Rrow`), `|score z - score z'| ≤ 2 Cs`, and the centring means `≤ Cc R`.
 Then `|charge N * ∑_{i<j, (i ∈ O ∨ j ∈ O), d ≤ ‖x_ij‖} centredScore … (W i) (W j)| ≤ |O| (4 Cs Rrow + 8 Cc R)`.
 Route: pairs with `i ∈ O` or `j ∈ O` (`i<j`) are at most pairs `(i', j')` with `i' ∈ O`, `j' ≠ i'` (each counted at most once from each side: factor `2` for `i ∈ O` and `j ∈ O`); `|centredScore| ≤ |pairScore| + 2 Cc R + Cc R` (IP3-1, IP3-3), `|pairScore| ≤ 2 Cs ‖K x‖ ≤ 2 Cs ‖x‖⁻² 1[‖x‖ ≤ 2R]` (IP3-2);
 `charge N * ∑_j (…)` over `j` with `d ≤ ‖x_ij‖ ≤ 2R` is the row (IP3-4); the centring terms: `charge N * (N-1) ≤ 1`.  [~50 lines] -/
 theorem far_slice_bound {N : ℕ} (δ σ : ℝ) (χ : ℝ → ℝ) (f : ℝ → Phase → ℝ) (u : ℝ) (W : Config N) (O : Finset (Fin N)) (d Cs Cc Rrow : ℝ)
+    (hN : 1 ≤ N)
     (hCs : ∀ z z', ‖score f u z - score f u z'‖ ≤ 2*Cs) (hCs0 : 0 ≤ Cs)
     (hcent : (∀ z : Phase, |∫ a, pairScore f (nearForce χ δ σ N) u z a ∂markLaw f u| ≤ Cc*radiusR δ N) ∧
       |∫ a, ∫ b, pairScore f (nearForce χ δ σ N) u a b ∂markLaw f u ∂markLaw f u| ≤ Cc*radiusR δ N)
-    (hker : (∀ x : Pos, x ≠ 0 → ‖nearForce χ δ σ N x‖ ≤ (‖x‖^2)⁻¹) ∧ (∀ x : Pos, 2*radiusR δ N < ‖x‖ → nearForce χ δ σ N x = 0))
+    (hker : (∀ x : Pos, x ≠ 0 → ‖nearForce χ δ σ N x‖ ≤ (‖x‖^2)⁻¹) ∧
+      (∀ x : Pos, 2*radiusR δ N < ‖x‖ → nearForce χ δ σ N x = 0))
     (hrow : ∀ i : Fin N, charge N * ∑ j ∈ Finset.univ.filter (fun j => j ≠ i ∧ d ≤ ‖(W i).1-(W j).1‖ ∧ ‖(W i).1-(W j).1‖ ≤ 2*radiusR δ N),
           (‖(W i).1-(W j).1‖^2)⁻¹ ≤ Rrow) (hd : 0 < d) :
-    |charge N * ∑ i : Fin N, ∑ j ∈ Finset.univ.filter (fun j => i < j),
-        (if (i ∈ O ∨ j ∈ O) ∧ d ≤ ‖(W i).1-(W j).1‖ then
-          centredScore f (nearForce χ δ σ N) u (W i) (W j) else 0)| ≤ (O.card:ℝ)*(4*Cs*Rrow+8*Cc*radiusR δ N) := by
+    charge N * ∑ i : Fin N, ∑ j ∈ Finset.univ.filter (fun j => i < j),
+        (if (i ∈ O ∨ j ∈ O) ∧ d ≤ ‖(W i).1-(W j).1‖ then |centredScore f (nearForce χ δ σ N) u (W i) (W j)| else 0) ≤
+      (O.card:ℝ)*(4*Cs*Rrow+8*Cc*radiusR δ N) := by
   sorry
 
 /-- (IP3-6) Near pairs of the remaining set, integrated over the step: for `s` with `GeometricStepOutput s S C₃ K₃` (last clause: for `i ∉ largeLabels`, with `J = componentLabels (physical s) a b d i`, `∫ ∑_{j<k ∈ J} F_jk (scatterS + pairSpeed) ≤ C₃ L^{K₃} (s² + sD)`),
