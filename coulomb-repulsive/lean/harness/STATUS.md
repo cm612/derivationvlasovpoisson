@@ -220,6 +220,7 @@
 | RESTART-PROOFS GG3 | `shellGradient_mean_zero` | `Restart/Shell/Taylor/MeanZero.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST11 split | TS1–TS8 (statements) | `harness/blueprint/lean/ShellTaylorSplit.lean` | written by the chief, compiles; in progress (haikuC38) |
 | RESTART-PROOFS TS1, TS2, TS3, TS8 | `pair_taylor_algebra`, `flow_displacement`, `taylor_along`, `shellPrimitive_symm` | `Restart/Shell/Taylor/{LagDefs,LagAlgebra,FlowDisplacement,TaylorAlong,LagSymm}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS TS6, TS7 | `shellGradient_eq_integral`, `lag_cost_integral` | `Restart/Shell/Taylor/{LagFderiv,LagGrad,LagCost}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
