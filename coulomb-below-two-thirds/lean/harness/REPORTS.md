@@ -180,3 +180,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — M3 Hoeffding common core, 13:50 UTC
 `Proofs/HoeffdingArray.lean`, `RieszChaos.Proofs.hoeffding_array` checked with standard axioms only. Covers both score and Hessian simultaneously, for arbitrary independent product length k≤N, exactly exponent N^(.02)/m^48 and prefactor 4ℓ² (including ℓ=0); constants C_h=4, c_h=(8 C² Cstar²)⁻¹. Uses scalar Mathlib Hoeffding and explicit operator norm bounds, no asymptotics. Remaining integration for the two root nodes: derive score mean zero, Hessian mean -Fisher (differentiate normalized density on the box, including faces), express derivatives of log-product and pushforward. This is a finished supporting file, not yet closure of either frozen root.
+
+### W1 — M3 centering complete, 13:59 UTC
+`Proofs/ParameterCentring.lean`: checked `score_integral_centring`, `hessian_integral_centring` with only standard axioms. Works on closed cube, including its faces, using actual one-sided limits and dominated convergence of difference quotients; score and Hessian measurability proved, no derivative under the integral assumed. Mixed score derivative uses coordinate affine line from -d to d, so no symmetry/extension assumption. Converted to module as instructed; next GoodPoints assembly and PosteriorDefs extraction.
