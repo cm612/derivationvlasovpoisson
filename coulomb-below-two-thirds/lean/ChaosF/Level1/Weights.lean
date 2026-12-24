@@ -171,7 +171,7 @@ theorem shell_derivative_majorant (σ : ℝ) (hσ : 0 < σ ∧ σ < 1) :
       ∃ G : Pos → ℝ, Measurable G ∧ (∀ x, 0 ≤ G x) ∧
         (∀ x y, ‖x - y‖ ≤ l → ‖fderiv ℝ D x - fderiv ℝ D y‖ ≤ min 1 (l / z) * (G x + G y)) ∧
         ∫⁻ x, ENNReal.ofReal (G x) ≤ ENNReal.ofReal (C * C₀) :=
-  shell_derivative_majorant_proof σ hσ
+  ChaosF.Proofs.shell_derivative_majorant_proof σ hσ
 
 /-- **1.9b `majorant_split`** (K1, last sentence): `l = C R B_C`, `0 ≤ D_C ≤ D₀`, `z ≥ ε > 0`: `D₀ min(1, l/z) ≤ D_C + (D₀ - D_C) l/ε`, i.e. the part of the force coming from the other pairs of the class costs `R B_C/ε` only.
 Route: `D₀ min(1,l/z) = D_C min(...) + (D₀-D_C) min(...)`, `min(1,l/z) ≤ 1` and `≤ l/z ≤ l/ε`.  5 lines.  Edges: `l ≥ 0`; `z ≥ ε` is needed (for `z < ε` the second bound is false); `D_C ≤ D₀`.  **proved** -/

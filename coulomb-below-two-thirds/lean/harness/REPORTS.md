@@ -89,3 +89,47 @@ Only the imports and the eight sorry bodies in Level0/Tools.lean, Level0/FiniteL
 ### P — P11 first two statements (2026-12-24)
 `ChaosF/Barrier/Flow/Kernel.lean`: exterior radial amplitude is bounded and Lipschitz via compact derivative control and the exact Coulomb tail; normalization x/|x| has the quantitative exterior secant bound. This proves `barrierForce_flowKernel` for arbitrary σ∈(0,1) and ε≥0, including uncut ε=0. `ChaosF/Barrier/Flow/Density.lean`: exact density transport from the measurable volume-preserving flow group, conull good initial set, and time-shift invariance. `density_general` instantiates this with the still-open `flow_general`.
 Actual original files compiled directly using the pinned Lean: `ChaosF/Barrier/Flow/Kernel.lean`, `Density.lean`, `ChaosF/Final/Barrier.lean` (each .olean produced). `#print axioms`: bf_exterior_scalar, bf_unit_secant, bf_radial_amplitude, bf_cutoff_amplitude, bf_barrierForce_of_formula, bf_chosen_entire, bf_flow_zero, bf_flow_good, bf_density_of_flow, and barrierForce_flowKernel all exactly [propext, Classical.choice, Quot.sound]. density_general inherits [propext, sorryAx, Classical.choice, Quot.sound] solely from flow_general. No new sorry or statement change. Next: globally Lipschitz radial continuations, uniform energy bounds, tube and gluing.
+
+### B4 — exterior_probability (ChaosF/Barrier/ProbExterior.lean, 2026-12-24)
+`ChaosF.BarrierProofs.exterior_probability` proved verbatim from the plan (n labels in Config n, scale N, X = univ); the constants C₁, C, c are chosen from g via pb_inv_moment, pb_speed_tail, pb_ball_le. Route: fibre formula pb_fibre (lmarginal, probability ν), one-label bound pb_E1, chain (1-η)^k ≤ P(A X), Markov on the sums with pb_S1_int/pb_S2_int, and P(ES) ≥ P(A)/2; the zero-label case is trivial. Axioms: [propext, Classical.choice, Quot.sound]. Helpers: pb_ball_le, pb_speed_tail (ProbBase.lean), pb_inv_moment, pb_sing2 (ProbExterior.lean).
+### P — P11 general flow COMPLETE (2026-12-24)
+Seven new proof modules in `ChaosF/Barrier/Flow/`: Regular, Energy, Uniform, Tube, Windows, Glue, Assembly. The exact term for Team A to close the frozen root (per latest orders) is:
+```lean
+  exact ChaosF.BarrierProofs.bf_flow_general K hK N hN
+```
+Import `ChaosF.Barrier.Flow.Assembly` (no changes to the root from P).
+For arbitrary radial, repulsive K bounded/Lipschitz away from zero, construct the linear continuation of its radial coefficient at η. It is globally Lipschitz and bounded; the Hamiltonian split gives volume preservation. The key new energy proof is valid with unbounded absolute acceleration as η→0: the squared-radius primitive (1/2)∫_{|x|²}^1 k(max η √s) ds is differentiable even when x=0, gives -Kη in the derivative, and the antisymmetry of the pair force cancels kinetic and potential derivatives. It is bounded below by -B|x|²/2 uniformly for η≤1 and bounded above on initial separations ≥δ when η≤δ. Conservation and a Gronwall estimate for 1+Σ|X|² yield a uniform velocity/configuration bound on bounded separated initial boxes and symmetric time windows. The deterministic time mesh then yields a Cη² collision tube bound; distinct initial data are conull by the same pair tube at radius zero. Summability on dyadic η and countable exhaustion by R and δ produce safe windows a.e. Compatibility and uniqueness on closed windows glue an entire collision-free solution. The resulting exact chosen flow is jointly measurable, a group (also off the good set, where it is the identity) and volume preserving by eventual agreement and inverse-time comparison.
+Actual source checks: pinned Lean direct .olean/.ilean builds of Regular, Energy, Uniform, Tube, Windows, Glue, Assembly succeeded. `lean -j1 /tmp/FBFFinalAxioms.lean` printed every new theorem/definition/structure (51 declarations, including bf_flow_general), no sorryAx or nonstandard axioms. All have [propext, Classical.choice, Quot.sound] or no axioms. Prior bf_density_of_flow is standard, so density_general's existing dependency on flow_general disappears upon root closure. No new placeholders/hypotheses in the frozen theorem. The proof uses the existing infrastructure (not the other open Section 13 statements). Main was merged at d3be056e; only proof files and this report are changed.
+### W1 — P4 — radial transport (checked analytic core, exact root instantiation below)
+`ChaosF/Level0/Proofs/RlogCore.lean` compiles. `radial_opNorm_le` proves exact tangential norm ≤c via the squared norm of the rank-one correction, not the factor-two triangle estimate. `rlog_transport_lower_of` proves the requested 1/5 main term and precise error from the existing derivative/Hessian/J lemmas, with no weakened constant. As requested at 12:45, please instantiate the frozen root here (my Part D cache is cold; this short instantiation has not been run against D locally). Import `ChaosF.Level0.Proofs.RlogCore` and `RepulsiveChaos.Blocks.MixedBounds`:
+```lean
+  let A := fderiv ℝ (radialLog ε) x
+  have hpos : 0 < ε+‖x‖ := by positivity
+  have hr := rlogCoef_bounds ε hε ‖x‖ (norm_nonneg x)
+  have hnorm : ‖A‖ ≤ rlogCoef ε ‖x‖ := by
+    apply ChaosF.Proofs.radial_opNorm_le A x _ (1/(ε+‖x‖)) (by positivity) hr.1
+    · intro hx w
+      subst x
+      change fderiv ℝ (radialLog ε) 0 w = _
+      rw [(rlog_hasFDerivAt_zero ε hε).fderiv, norm_zero]
+      simp [rlogCoef]
+    · intro hx w
+      exact fderiv_rlog_apply_ne ε hε x hx w
+  have hAn : ‖A‖ ≤ 2*(1+Real.log (1+‖x‖/ε))/(ε+‖x‖) := by
+    apply hnorm.trans
+    apply (le_div_iff₀ hpos).mpr
+    linarith [rlogCoef_mul_add_le ε ‖x‖ hε (norm_nonneg x)]
+  exact ChaosF.Proofs.rlog_transport_lower_of ε U d hε hU hd x v e hv he A (velocityJ U v)
+    rfl (RepulsiveChaos.velocityJ_norm_le U hU v)
+    ((radialLog_facts ε U hε hU).2.2.1 x v) hAn
+```
+Only this instantiation depends on the Part D .olean files; both analytic results are checked in isolation. The sign of κ and b≤c give the exact operator norm using norm_add_sq_real.
+
+### W1 — P4 — moment cancellation
+`ChaosF/Level0/Proofs/MomentCancellation.lean`: exact `ChaosF.Proofs.moment_cancellation_proof` compiles. Taylor along the segment t↦tx using the genuine composed FTaylor series, order m−1 polynomial with multilinear coefficients; bounded-support integrability of every polynomial factor, then annihilate by the moments. Handles m=0 and the subtle absent measurability hypothesis on π₂: if the whole integrand is nonintegrable, Lean's Bochner integral is zero and the RHS nonnegative; otherwise subtract the integrable polynomial and dominate. Frozen root `ChaosF.Proofs.moment_cancellation_proof m hρ hR D hDi hsupp hDn hmom π₁ π₂ h1 h1b h2b`. P4 analytic work complete; Rlog root instantiation pending chief audit as noted. Starting P5.
+
+### W1 — P5 — Faà di Bruno scaling
+`ChaosF/Level0/Proofs/FaaScaling.lean`: exact `ChaosF.Proofs.faa_di_bruno_scaling_proof` compiled. Use Mathlib's genuine ordered-finpartition formula for the iterated derivative. Every block size ≥1; sum of sizes=j follows from the sigma-partition equivalence. The outer r-th jet has the sharper R^(1−r)H^(−3) bound from R≤H and separation; the product of inner jets contributes R^(r−j), yielding exactly the frozen exponent, with constant independent of R. Handles zero Cs/A and arbitrary real normed E,F. Frozen root `ChaosF.Proofs.faa_di_bruno_scaling_proof j hj Cs A c hA hc`. Reusable `scaled_outer_bound` and `fp_prod_scale` for the kernel shift proof.
+
+### W1 — P5 — shifted kernel derivatives; all W1 packages complete
+`ChaosF/Level1/Proofs/KernelShift.lean`: exact `ChaosF.Proofs.kernel_shift_derivatives_proof` compiled for any real normed E, hence the frozen root is simply `ChaosF.Proofs.kernel_shift_derivatives_proof (E:=Pos) Cs A c hA hc`. For outer r=0,1,2 use mean value on the segment between y and y+U with the derivative r+1 from scaled_outer_bound, giving B R^(−r) H^(−3) Δ. For m>0 the genuine ordered-partition expression for each composite is subtracted; the multilinear norm difference lemma handles changes in both the outer and inner jets. The powers R^(r−m) in the product combine exactly with R^(−r). The term changing inner jets uses r≤m≤2 and R≤1, so is no larger than R^(−m). m=0 is the outer difference. P2 and P4 and P5 all assigned proof files are now checked and pushed, with exact root substitutions in this report. Chief to close roots under 12:45 orders; radial root instantiation remains chief's short check, analytic core standard axioms. P4 and Faa checked standard axioms via #print axioms; kernel audit next.

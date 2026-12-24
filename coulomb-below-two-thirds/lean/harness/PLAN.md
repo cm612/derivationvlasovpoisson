@@ -39,6 +39,8 @@ Architecture: law → centered likelihood → product tests → deterministic st
 | F-X5 | 675–692 ext:max | r₀=Dp^(1/3), far Bernstein, near shell omission reversed by symmetry; keep all sources remove receivers; terminal restriction | F-X2,P2 | NEW 650 |
 | F-V1 | 696–735 I:wbglobal | increasing ≤k labels projected virial, smooth sign, direct and third particle forces, endpoints/entries and exterior impulse | F-S1,L1 | D V1 SAME (only cap/symmetry), 1300 |
 
+**Lean (2026-12-24):** F-L1 = `flow_general` (proved); F-L2, F-L3 = `ChaosF/Section2/Likelihood.lean`; F-P1–F-P5 = Part D `Infra/Product.lean` (proved, every exponent); F-X1–F-X6 = `Section2/Exterior.lean` (general exponents, instances for `(h,d)` and `(h₁,d₁)`); F-V1 = `Section2/Virial.lean` (general force).
+
 ## Section 3 — growing exceptional set (L736–3146)
 This is NOT D's block theorem. New adaptive occupation/sparse action, three group classes, repeated observations and sampled conditional lists, capacity and two-level forest are all preconditions for later closure. Fixed final A=U is always followed from block launch even before entry; current B is right-continuous with finitely many ordered entries. On prefixes with |U|≤k and Y≤kH derive strict improvements before extending. All group selection is on product marks before selecting actual paths.
 

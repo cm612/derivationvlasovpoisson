@@ -1,3 +1,5 @@
+import ChaosF.Level0.Proofs.RlogCore
+import RepulsiveChaos.Blocks.MixedBounds
 import ChaosF.Level0.Proofs.Reference
 import ChaosF.Level0.Proofs.Median
 import Mathlib
@@ -128,6 +130,24 @@ theorem rlog_transport_lower (ε U d : ℝ) (hε : 0 < ε) (hU : 0 < U) (hd : 0 
     (1 / 5) / (ε + ‖x‖) -
         d * (2 * (1 + Real.log (1 + ‖x‖ / ε)) / (ε + ‖x‖)) / (2 * U) ≤
       inner ℝ (fderiv ℝ (radialLog ε) x (v + e)) (velocityJ U v) := by
-  sorry
+  let A := fderiv ℝ (radialLog ε) x
+  have hpos : 0 < ε+‖x‖ := by positivity
+  have hr := rlogCoef_bounds ε hε ‖x‖ (norm_nonneg x)
+  have hnorm : ‖A‖ ≤ rlogCoef ε ‖x‖ := by
+    apply ChaosF.Proofs.radial_opNorm_le A x _ (1/(ε+‖x‖)) (by positivity) hr.1
+    · intro hx w
+      subst x
+      change fderiv ℝ (radialLog ε) 0 w = _
+      rw [(rlog_hasFDerivAt_zero ε hε).fderiv, norm_zero]
+      simp [rlogCoef]
+    · intro hx w
+      exact fderiv_rlog_apply_ne ε hε x hx w
+  have hAn : ‖A‖ ≤ 2*(1+Real.log (1+‖x‖/ε))/(ε+‖x‖) := by
+    apply hnorm.trans
+    apply (le_div_iff₀ hpos).mpr
+    linarith [rlogCoef_mul_add_le ε ‖x‖ hε (norm_nonneg x)]
+  exact ChaosF.Proofs.rlog_transport_lower_of ε U d hε hU hd x v e hv he A (velocityJ U v)
+    rfl (RepulsiveChaos.velocityJ_norm_le U hU v)
+    ((radialLog_facts ε U hε hU).2.2.1 x v) hAn
 
 end PartF.Level0

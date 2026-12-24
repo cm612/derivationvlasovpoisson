@@ -1,3 +1,5 @@
+import ChaosF.Level0.Proofs.MomentCancellation
+import ChaosF.Level0.Proofs.FaaScaling
 import ChaosF.Level0.Proofs.NearIdentity
 import ChaosF.Level0.Proofs.Vandermonde
 import ChaosF.Level0.Proofs.DisjointWitness
@@ -89,8 +91,8 @@ theorem faa_di_bruno_scaling {E F : Type*} [NormedAddCommGroup E] [NormedSpace �
         (∀ x ∈ ball xh (3 * R), c * (R + ‖xh - X‖) ≤ R + ‖x + w x - X‖) →
         ∀ x ∈ ball xh (3 * R),
           ‖iteratedFDerivWithin ℝ j (fun y => K (y + w y - X)) (ball xh (3 * R)) x‖ ≤
-            C * R ^ ((1 : ℝ) - j) * (R + ‖xh - X‖) ^ (-(3 : ℝ)) := by
-  sorry
+            C * R ^ ((1 : ℝ) - j) * (R + ‖xh - X‖) ^ (-(3 : ℝ)) :=
+  ChaosF.Proofs.faa_di_bruno_scaling_proof j hj Cs A c hA hc
 
 /-- **T5a `moment_cancellation`**: `D : ℝ³ → ℝ³` integrable, supported in `B_ρ`, `∫‖D‖ ≤ C_D ρ`, with vanishing moments
 `∫ L(x,…,x) D(x) dx = 0` for every continuous `j`-linear form `L`, `j < m`.  If `π = π₁ + π₂` with
@@ -112,8 +114,8 @@ theorem moment_cancellation (m : ℕ) {ρ R Cπ CD η : ℝ} (hρ : 0 < ρ) (hR 
     (h1b : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) ρ,
       ‖iteratedFDerivWithin ℝ m π₁ (closedBall 0 ρ) x‖ ≤ Cπ * R ^ (-(3 : ℝ) - m))
     (h2b : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) ρ, |π₂ x| ≤ Cπ * R ^ (-(3 : ℝ)) * η) :
-    ‖∫ x, (π₁ x + π₂ x) • D x‖ ≤ CD * ρ * Cπ * R ^ (-(3 : ℝ)) * ((ρ / R) ^ m + η) := by
-  sorry
+    ‖∫ x, (π₁ x + π₂ x) • D x‖ ≤ CD * ρ * Cπ * R ^ (-(3 : ℝ)) * ((ρ / R) ^ m + η) :=
+  ChaosF.Proofs.moment_cancellation_proof m hρ hR D hDi hsupp hDn hmom π₁ π₂ h1 h1b h2b
 
 /-- **T5b `generalized_vandermonde_pos`**: for `0 < u₀ < … < u_{n-1}` and `0 < s₀ < … < s_{n-1}` the generalised
 Vandermonde determinant `det (u_l ^ s_j)` is strictly positive.

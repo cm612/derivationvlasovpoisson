@@ -19,9 +19,8 @@ class and norm for bounded operators on real Hilbert spaces, the Schatten
 `μ.prod μ`, their Hilbert–Schmidt norm, symmetric/self-adjoint kernels, and
 the kernel–operator bridge.
 
-Open proof nodes (`sorry`): the Hilbert–Schmidt kernel-to-operator bridge
-(`isHilbertSchmidt_of_representsIntegralOperator`) and the symmetry-to-self-adjoint
-kernel bridge (`isSelfAdjoint_of_representsIntegralOperator`). Basis independence
+The kernel-to-operator bridge is stated in `Setting/LinearisedNodes.lean`.
+Basis independence
 (`hsNormSqAlong_eq_of_basis`) is proved.
 
 Not defined here (design blockers): general Schatten `S_q` norms for `q > 2`
@@ -538,26 +537,6 @@ theorem exists_representsIntegralOperator {μ : Measure X} :
   change (0 : Lp ℝ 2 μ) x = ∫ y : X, (0 : ℝ) * (f : X → ℝ) y ∂μ
   rw [hx]
   simp
-
-/-- **Open node (kernel–operator Hilbert–Schmidt bridge).** If `K` is a
-Hilbert–Schmidt kernel on `μ.prod μ` and `T` is a bounded operator on `L²(μ)`
-represented by `K`, then `T` is Hilbert–Schmidt. (TeX 176–180, 485–493;
-proof deferred to Phase 3.) -/
-theorem isHilbertSchmidt_of_representsIntegralOperator {μ : Measure X} [SFinite μ]
-    {K : X → X → ℝ} (hK : IsHilbertSchmidtKernel μ K)
-    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : RepresentsIntegralOperator K T) :
-    IsHilbertSchmidt T := by
-  sorry
-
-/-- **Open node (symmetric kernel to self-adjoint operator bridge).** If `K` is
-a symmetric Hilbert–Schmidt kernel on `μ.prod μ` and `T` is a bounded operator
-on `L²(μ)` represented by `K`, then `T` is self-adjoint. (TeX 176–188;
-proof deferred to Phase 3.) -/
-theorem isSelfAdjoint_of_representsIntegralOperator {μ : Measure X} [SFinite μ]
-    {K : X → X → ℝ} (hK : IsHilbertSchmidtKernel μ K) (hKsym : IsSymmetricKernel μ K)
-    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : RepresentsIntegralOperator K T) :
-    IsSelfAdjoint T := by
-  sorry
 
 end KernelLayer
 

@@ -3,7 +3,7 @@ module
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.ParticleFlow
 public import RieszChaos.Setting.Measures
-public import RieszChaos.Setting.Linearised
+public import RieszChaos.Setting.LinearisedNodes
 public import RieszChaos.Setting.Empirical
 public import RieszChaos.Infra.CentredL2
 public import RieszChaos.Infra.Gaussian
