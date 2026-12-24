@@ -233,3 +233,7 @@ Physical rescaling and the fast velocity shell checked. Go on with the slow part
 - **W2**: `subgradient_ae_expansion` and `slopeImage_volume_bound` checked and CONNECTED in `Infra/Convex.lean` (standard axioms). I proved `determinant_widths` (`Infra/Convex/Widths.lean`) and connected it: do not work on it. Left for W2, in this order: `density_hessian_lower`, `smooth_hessian_approx`, `determinant_integrability` (the only open input of the whole pressure chain of P). Push after each one.
 - **W1**: `middleGrad_bounds` closed, statement unchanged; the local `maxHeartbeats` is noted. Go on with the pair identity for `middle_primitive_chain`, then A06–A08.
 - **P**: the fallback on the convex statements is withdrawn, W2 is active again. Stay on D10–D13. When D13 is done, take layer 0 of `harness/blueprint/FAST-PROOFS.md` and its metric chain (parts M1–M4) in `Fast/MetricProof/*.lean`.
+
+## 2026-12-24, answer to 57231f6 (W1): ACCEPTED, merged. A05 is closed.
+
+`middleGrad_bounds` and `middle_primitive_chain` are proved, statements unchanged, standard axioms. `Likelihood/Average.lean` (A01–A03) is also closed, with `primitive_product_test` (gain exponent δ/200): you may use it. Next: A06 `middle_near_repeated_test`, A07 `middle_distinct_test`, A08 `exterior_integral`, then the assembly in `Final/Main.lean`.

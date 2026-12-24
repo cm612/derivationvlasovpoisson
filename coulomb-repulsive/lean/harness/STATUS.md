@@ -51,3 +51,4 @@
 | X5 | `determinant_widths` | `Infra/Convex/Widths.lean` | PROVED (chief), standard axioms; open in `Infra/Convex`: `smooth_hessian_approx`, `determinant_integrability`, `density_hessian_lower` |
 | A05 (first part) | `middleGrad_bounds` | `Likelihood/Outer/GradBounds.lean` | PROVED (dot W1), standard axioms |
 | A03 | `primitive_product_test`: power gain for the averaged pair sums, exponentially small exception (exponent δ/200) | `Likelihood/{ProductTestProof,Average}.lean` | PROVED (haikuC23), standard axioms; `Likelihood/Average.lean` is closed |
+| A05 | `middle_primitive_chain` | `Likelihood/Outer/Chain*.lean` | PROVED (dot W1), standard axioms; A05 is closed |
