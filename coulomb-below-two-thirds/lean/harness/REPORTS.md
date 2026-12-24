@@ -246,3 +246,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior retained-event measurability
 `joint_goodError_measurable`, `globallyGoodError_measurable`, `retained_measurable`, `retained_of_good` checked (standard axioms). Extends the measurable score/Hessian error on the doubled-box subtype by the existing measurable retraction; the retained predicate is a countable union over fixed unit-cube samples. A true good point inside any trimmed cube implies retention.
+
+### W1 — B posterior cube geometry
+`cube_volume`, `uniformParameterMeasure_eq_volume`, `cube_center_set`, `cube_subset_doubled` checked. Uniform parameter law is exactly normalized Euclidean volume on the original cube. The centre set covering a given original parameter in its trimmed neighbourhood is precisely a translated trimmed cube.
