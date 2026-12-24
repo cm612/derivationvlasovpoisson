@@ -297,3 +297,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior selected rows
 `selected_row_affinity` standard axioms only. Handles both the arbitrary-translate mixture and the full-observation case (unobserved configuration subsingleton) from each actual retained fit.
+
+### W1 — B posterior actual data cube estimate
+`posteriorCubeBound` fully Lean checked; #print axioms returns only propext, Classical.choice, Quot.sound. Instantiates selection and product fits on the modified collision-free flow and product marginal, uses actual Hoeffding bad events via the exactly preserved density laws, handles k=N separately through the subsingleton unobserved configuration. All analytic and measure steps for the actual local estimates are now closed; only global rate assembly remains.
