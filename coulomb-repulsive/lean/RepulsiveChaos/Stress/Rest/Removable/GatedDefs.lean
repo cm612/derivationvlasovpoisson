@@ -125,8 +125,16 @@ noncomputable def removalCost {n m : ℕ} (p : StressParams) (a : StressPaths n)
   ∑ α, if (growingPairSet M p.T i j).Nonempty ∧ sInf (growingPairSet M p.T i j) < ρ α then
     correctionC p 1 (relR a (ρ α) i j) * scalarK (bumpIn Tn (c α) (β α)) a (ρ α) i j else 0
 
+/-- Size of the jump of the bump `α` along the chord of the pair, in EVERY direction: `ψ(relV) ∫_u ‖D_v² bump_α‖`.  It bounds the jump of `scalarK` in the
+instantaneous direction and also in a direction frozen at an endpoint of an excursion. -/
+noncomputable def bumpHessSize {n : ℕ} (Tn : ℝ) (c : Phase) (β : Phase → ℝ) (a : StressPaths n) (t : ℝ)
+    (i j : Fin n) : ℝ :=
+  stressPsi (relV a t i j) * ∫ u in Icc (0:ℝ) 1, ‖velHess (bumpIn Tn c β) t (chordPt a t i j u)‖
+
 /-- THE STATEMENT NEEDED FROM W1: `G9` (`growing_transition_budget`) for the scalar `K = scalarK (gatedSum ..)` with finitely many jumps
-(at `ρ α`, `ΔK_α = -K_α(ρ_α)`, `|K| ≤ A`), with the extra term `C λ ∑_α ∑_pairs μ(r(ρ_α)) |ΔK_α|`.  For `m = 0` it is `G9`. -/
+(at `ρ α`, `ΔK_α = -K_α(ρ_α)`, `|K| ≤ A`), with the extra term `C λ ∑_α ∑_pairs μ(r(ρ_α)) ψ ∫_u ‖D_v² bump_α‖`.
+Correction 2026-12-24 (remark of W1): the scalar jump `|ΔK_α|` is not enough for the proof by excursions, since a deep excursion compares `K` in the direction
+frozen at its endpoints; the norm of the Hessian of the bump controls both.  For `m = 0` it is `G9`. -/
 def JumpTransition (sigma B : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
     StressData p a → ∀ (M : ℝ → Finset (Fin n)), GrowingList p M → ∀ {m : ℕ} (Tn : ℝ) (c : Fin m → Phase)
@@ -137,7 +145,7 @@ def JumpTransition (sigma B : ℝ) : Prop :=
         C * A * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
           p.lam * (budgetB p a p.T + p.k * budgetE a p.T) + (excursionBudget p a p.T).toReal) +
         C * p.lam * ∑ α, ∑ i ∈ M (ρ α), ∑ j ∈ (M (ρ α)).filter (fun j => i < j),
-          stressMu (relR a (ρ α) i j) * |scalarK (bumpIn Tn (c α) (β α)) a (ρ α) i j|
+          stressMu (relR a (ρ α) i j) * bumpHessSize Tn (c α) (β α) a (ρ α) i j
 
 /-- Integrability of a membership sum of integrable pair functions (`memSum_integrableOn` without continuity).  [proved] -/
 theorem memSum_integrableOn' {n : ℕ} {p : StressParams} {M : ℝ → Finset (Fin n)} (hM : GrowingList p M)

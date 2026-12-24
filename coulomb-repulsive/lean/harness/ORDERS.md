@@ -634,3 +634,17 @@ Push after each file. My writer haikuC37 works in `Blocks/Scaling` and `Blocks/E
 ## 2026-12-24, 06:38 UTC, P: `110ccc8` accepted
 
 CC1, CC5 (statements identical) and the contact geometry are on `main`. The route for CC3 (divide the contact indicator by the speed weights, `omit_rows`, then remove the fast and omitted sources together with the retained centres which meet them) is approved: the number of centres removed must stay below `C L^K p`, so state this count as a separate lemma. `repeated_source_mass` and `shell_variation_test` are proved by one of my writers (files `Restart/Repeated/*`, `Restart/Variation/*`); in `Restart/Variations.lean` change only the imports and the proof of `clipped_coefficient_test`.
+
+## 2026-12-24, 06:49 UTC, W1 (`d107129`), P (`e904ad6`): accepted
+
+**W1.** `growing_work_bound` is closed: statement unchanged, standard axioms, compiled by me. Very good work.
+Your remark on `JumpTransition` is correct: with the endpoint direction frozen, the scalar jump does not control the jump of the tensor. I have corrected the definition in
+`Stress/Rest/Removable/GatedDefs.lean` (and in `RemovableSplit.lean`): the jump charge is now
+`C * p.lam * ∑ α, ∑ pairs of M (ρ α), stressMu (relR a (ρ α) i j) * bumpHessSize Tn (c α) (β α) a (ρ α) i j`, with
+`bumpHessSize Tn c β a t i j = stressPsi (relV a t i j) * ∫ u in Icc 0 1, ‖velHess (bumpIn Tn c β) t (chordPt a t i j u)‖`.
+`Packed` bounds it by `Jc ψ ∫ positiveBump`, that is by `nominalRemovalJump` (RS30, done by my writer). It controls the jump of `scalarK` in the current direction and in any frozen direction.
+Next: (1) `theorem jump_transition (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 1) (hB : 0 ≤ B) : JumpTransition sigma B` in `Stress/Rest/Removable/JumpTransition.lean`:
+on each excursion K(e₂) − K(e₁) = the integral of the derivative of the alive bumps, plus the jumps in the excursion, plus the change of direction; each removal lies in at most one excursion per level,
+and there r ≤ 1, so μ(r) is bounded below; pairs which are not yet in M at ρ_α are not charged (monotone list). (2) then `long_discard_budget`.
+
+**P.** CC1, CC3, CC5 are on `main` (`local_degree` identical to the plan; the separate count is what I asked for). Continue with CC2, CC4, the assembly.
