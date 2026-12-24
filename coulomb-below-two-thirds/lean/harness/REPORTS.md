@@ -479,3 +479,15 @@ Three new proof-only modules:
 Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
 
 Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
+
+### W1 — F guards helper GuardScales
+`Section6/Proofs/GuardScales.lean`: large-N scale margins for shifted Psi support, positive factors, individual multiplier and global denominator. Logarithmic losses absorbed by positive ζ using Part D's exact `logPow_rpow_small`. Standard axioms only.
+
+### W1 — F S6.guards COMPLETE
+`Section6/Proofs/Guards.lean`; close `exact Proofs.guards_proof P hP Bs T pad Cf cf A hA C m`. Selected entries yield individual and row bounds; shifted Psi is covered by coarse Xi, derivative of KR compares forces, far-part test plus near/shift estimates control gamma. Large-N powers absorb the logarithmic rows, giving denominator exactly 1 and each multiplier factor exactly 1, then raw correction ≤R/gz and R/(τ gz). All standard axioms only; exact frozen statement. Seven helper files already pushed, six chief has integrated with normal imports; next cand_weight and canon_shift.
+
+### W1 — F S6.cand_weight COMPLETE
+`Section6/Proofs/CandWeight.lean`; close `exact Proofs.cand_weight_proof P hP Bs T pad Cf cf A hA`. Use interval of length R/(2w) within the full averaging horizon on one side of visit, relative speed ≤2w, so Jw≥jStar/[(4+4max(0,Cf))L²]; standard axioms only. No statement changes.
+
+### W1 — F S6.canon_shift COMPLETE
+`Section6/Proofs/CanonShift.lean`; close `exact Proofs.canon_shift_proof P hP Bs T pad Cf cf A hA m₁`. Shifted relative paths differ by ≤4R on averaging interval, giving coarse graph inclusion both ways at A+4; reachable components and velocity restriction monotone. Standard axioms only. No statement changes.
