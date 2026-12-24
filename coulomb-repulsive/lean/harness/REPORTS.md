@@ -1096,3 +1096,12 @@ Pinned `lake build RepulsiveChaos.Fast.Passages` passed 7112 jobs, no sorry decl
 ### 2026-12-24 — W1: B7 exact
 
 `Stress/Rest/ShellDerivative.lean`: `shell_ciDeriv_pointwise` and `shell_derivative_budget` prove the shell estimate using the small Young coefficient and separate frame, scale and chord budgets. Pinned build succeeded (6792 jobs); both declarations use only propext, Classical.choice, Quot.sound. Next B9b/c and B11.
+### 2026-12-24 — P: STEP-REST statement corrections flagged before coding
+
+Synced main 2d851b6 into dot/p (cf9b2d6). P7.1–8 and valid-test correction accepted; full P7 checkpoint 027da41. Initial STEP-REST build is rebuilding shared CoulombCutoff dependencies due the new main.
+
+**SM4** as written lacks a sign premise: take S=∅, R nonempty, N≥2, C<0. Every clause of SmallStepGeometry is vacuous, but the asserted 0≤C·logScale N·|R| fails. Correct auxiliary `remove_components` by adding 0≤C·logScale N (all uses have positive geometric C and N≥2); alternatively bound max(0,C·logScale N). No frozen statement change.
+
+**RP5** `force_secant_three` as written is false inside the soft core. Fix N≥N₀ and F=coreForce ε σ, y=0, x=t e₁ with 0<t<ε/2. Then ρ=max(ε,|y|)=ε, and the claimed bound is O(q C ε^{-3} t) while the true norm is q ε^{σ-3} t^{1-σ}; the ratio (ε/t)^σ diverges as t→0. The factor (core/ρ)^σ is identically 1 when |y|≤core, so it cannot repair the singular derivative. Correct the small-core term to ε^{-2} (|x-y|/ε)·(ε/max(|x-y|,|y|))^σ with the zero-difference case defined as zero (or use |y| when |y|>0, plus a separate Hölder bound at y=0). RP7 then needs the true sub-core dwell estimate ∫ |R̄|^{-σ} (σ<1), from the paper's projection/dyadic argument; measure-zero zeros handled separately. This is a blueprint correction, not an added hypothesis to any frozen theorem. I will prove the actual secant interface rather than the false one.
+
+RP1 verified in `Step/Rest/Scales.lean`: exact `relative_scale_facts` all four exponents, plus general log-power domination and logScale≥1. Direct pinned `lake env lean RepulsiveChaos/Step/Rest/Scales.lean` exit 0; /tmp/RPscalesAxioms.lean exit 0, all 3 declarations standard only. Independent Setting/Basic import avoids heavy downstream step dependencies. Full STEP-REST initial build still recompiling updated A/Long dependencies (8929/9514 jobs at 03:20). SM and price helpers drafted, not yet checked; they are not included in this checkpoint. Latest main c290ba0 accepts P7 (027da41) and orders STEP-REST followed by LONG part E if W2 has not already completed it.
