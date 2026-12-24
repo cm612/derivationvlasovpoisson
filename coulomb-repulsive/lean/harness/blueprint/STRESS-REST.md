@@ -94,3 +94,7 @@ Estimated total about 5000 Lean lines, of which Part B 1500, Part D 2000 (the `G
 
 The hypothesis `b ∈ c.frames` is added: `c.Valid` says nothing about `c.test b` for other `b`, and then an integral along the chord may diverge (counterexample of W1: `d = 1`, `φ(t,x) = x + t/x`). All uses are sums over `c.frames`. Library name: `correctionIntegrand_split_of_mem`.
 The same hypothesis is added to B5 `correctionIntegrand_ftc` (chief).
+
+## Correction 2026-12-24 (R4, found by haikuC39, checked by the chief)
+
+`removal_jump_count` (R4): hypothesis `∀ α, b.removal α ∈ Icc 0 p.T` added; it is part of `RemovableBumps.Valid`, which every use has. Without it the free-coordinate distance `|(t/T) w|` is not bounded. No frozen statement changes.

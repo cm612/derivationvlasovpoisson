@@ -191,4 +191,5 @@
 | STRESS-REST G2 | `full_impulse_bound` | `Stress/Rest/Growing/ImpulseAssembly.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST R6 | `absorb_removal` | `Stress/Rest/Removable/Absorb.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST R1 | `bump_packing` | `Stress/Rest/Removable/Packing.lean` | PROVED (haikuC39), standard axioms |
+| STRESS-REST R4 | `removal_jump_count` | `Stress/Rest/Removable/{JumpGeom,JumpCount}.lean` | PROVED (haikuC39), standard axioms; removal times in `[0,T]` added as hypothesis |
 | Fast section, axiom audit | `transition_correction_bound`, `stress_action_bound`, `stress_three_budgets`, `stress_continuation`, `fast_impact_budget`, `fast_passage_bound` | | standard axioms only after the rebuild (checked by dot P and by the chief) |
