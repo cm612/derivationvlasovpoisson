@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.VisitWeightMain
 public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.MidDefs
 
@@ -48,7 +49,22 @@ theorem piece_derivatives (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
 theorem visit_weight (T pad Cf cf A : ℝ) (hA : 1 ≤ A) (Bs : ℕ → ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs → ∀ t ∈ Icc 0 T,
       Measurable (Function.uncurry (Q.I E N A t)) ∧ ∀ z, (∀ z', 0 ≤ Q.I E N A t z z' ∧ Q.I E N A t z z' ≤ C) ∧ ∫ z', Q.I E N A t z z' ∂(markLaw E.f t) ≤ C * (Q.m N / N) := by
-  sorry
+  obtain ⟨C,hC,N₀,h⟩ := ChaosF.Proofs.visit_weight_parameters T pad Cf cf A hA
+  refine ⟨C,hC,N₀,?_⟩
+  intro E hE hT N hN h2 Q hQ t ht
+  have hn : 0 < (N:ℝ) := by exact_mod_cast (show 0<N by omega)
+  have hr := (Real.rpow_pos_of_pos hn (-5:ℝ)).trans_le hQ.low
+  obtain ⟨hv₀,hv₀v,hv,hvτ⟩ := ChaosF.Proofs.visit_lag_params N h2 Q.v₀ Q.v hQ.lag
+  have hp := h E hE hT N hN h2 t ht Q.r Q.v₀ Q.v hr hQ.high hv₀ hv₀v hv hvτ
+  have hm : Q.m N / N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
+  have he : Q.I E N A t = fun z z' =>
+      scTau N*Q.r^2+Q.r⁻¹*∫ u in Q.v₀..Q.v,
+        if ‖(E.φ (t+u) t z).1-(E.φ (t+u) t z').1‖ ≤ A*Q.r then
+          min 1 (Q.r/Q.v)+min 1 (Q.r+‖(E.φ (t+u) t z).2-(E.φ (t+u) t z').2‖) else 0 := by
+    funext z z'
+    simp only [Piece.I,Piece.ell,hm]
+  rw [he,hm]
+  exact hp
 
 /-! ## The averaged sums at a fixed time -/
 
