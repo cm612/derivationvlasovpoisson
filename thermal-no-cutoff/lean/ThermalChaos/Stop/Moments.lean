@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Transfer.Moments
 public import ThermalChaos.Stop.Maxwell
 
 /-! Gate E2b, block A.  A6: `L²` bound and marked-position bound (TeX L582-599). -/
@@ -19,8 +20,8 @@ theorem l2_bound (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : �
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
         ∫⁻ X, ENNReal.ofReal ((Pfun g s β a ρ X * Sfun g X)^2)
-          ∂(Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal C := by
-  sorry
+          ∂(Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal C :=
+  StopProofs.l2_bound_proof g hg s β Cρ a hβ hCρ hrow
 
 /-- A6b, `eq:marked` (TeX L588-599): for `p ∈ {1/2, 1}` and `k` prescribed *distinct* positions
 (explicit product integral over `markedLaw`, not a conditional expectation):
@@ -38,7 +39,7 @@ theorem marked_bound (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a 
         ∫⁻ X, ENNReal.ofReal (Pfun g s β a ρ X * (Sfun g X)^p) ∂markedLaw g ρ k x ≤
           ENNReal.ofReal (Ck * (1 + ∑ i : Fin N, ∑ j : Fin N,
             if (i : ℕ) < k ∧ (j : ℕ) < k ∧ i < j ∧ pairDist g x i j < q N
-            then (q N / pairDist g x i j)^p else 0)) := by
-  sorry
+            then (q N / pairDist g x i j)^p else 0)) :=
+  StopProofs.marked_bound_proof g hg s β Cρ a hβ hCρ hrow p hp k
 
 end ThermalChaos

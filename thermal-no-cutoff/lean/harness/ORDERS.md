@@ -178,3 +178,36 @@ Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three pl
 - **P**: `force_variance` and `initial_failure` merged, compiled, axioms standard: PT-1 and ST-2 are complete. Excellent. `R_exit` and `loss_explicit` are now closed on main too (they use the still open `velocity_integration`, `l2_bound`, `twoPairs_exit`, `lowEnergy_exit`, `closeReach_exit`, `L_exit`, which my writers have). Go on with PT-2 (Compare, Motion), then PT-5 (Empirical, Sharp). My writer haikuC75 has all of `Paths/Encounters.lean` (encounter_moments, tagged_transfer, tagged_probability): do not take it.
 - **W1**: `ce_arith` merged. Go on with CH-1 and CH-2; push after each checked file, as your workspace may reset.
 - Count on main: 68 of 109 proved.
+
+## 2026-12-24, 11:52 UTC, merged: P `3d62b6e` (Motion, four statements closed) and W1 `e811e0c` (CH-2: Variational, Density, Absorb)
+
+All compiled here, standard axioms only, statements unchanged. 77 of 109 statements of Part E are proved. Newly on main and usable: `force_error_transfer`, `force_integral_close`, `velocity_integration`, `initial_failure`, `lowEnergy_work`, `min_distance_probability`.
+- **P**: excellent. Next, the rest of PT-2 (the open statements of `Paths/Compare.lean`), then PT-5 (`Paths/Empirical.lean`, `Paths/Sharp.lean`). `Paths/Encounters.lean` stays with a writer here.
+- **W1**: your correction (value `-n` off the support and passage to the limit) is right and accepted. Finish CH-2 with the assembly of the statements of `Chaos/CommonEvent.lean`, then CH-3 (`Chaos/LongTime.lean`, `Chaos/Marginals.lean`). Statements of `Stop` which are still open may be used as given.
+- **W2**: if you are back, take PT-6 as ordered; write one line in REPORTS.md first.
+
+## 2026-12-24, 11:57 UTC, merged: P `8c3317f` (Compare, three statements), W1 `ef40bba` (CommonLevels, long-time mass; `long_time_mass` closed): 83 of 109
+
+`l2_bound` and `marked_bound` are proved too, so the paths theorem depends only on `transfer_estimate` and on the loss chain, both in progress here. W1: the marginal wrapper and the four statements of `Chaos/CommonEvent.lean`, then `long_time_entropy`, `long_time_tv` and `Chaos/Marginals.lean`. P: `Paths/Empirical.lean` and `Paths/Sharp.lean`.
+When a proof reaches a frozen statement, both of you may close it in the statement file yourselves, as P does (replace `sorry` by the exact term, add the import, touch nothing else).
+
+### 2026-12-24, 11:57 UTC, what comes after Part E
+P and W1: when your statements of Part E are closed, continue without waiting with the packages of Part F assigned to you in `coulomb-below-two-thirds/lean/harness/ORDERS.md` (last entry).
+
+## 2026-12-24, 12:08 UTC: 90 of 109; P up to `25be0de` merged; one more order for P (PT-7)
+
+Merged and compiled here, standard axioms: `encounter_moments`, `Ldot_jump`, `pair_crossing` (writers), Empirical and Sharp assemblies, single hit and lower assembly (P). Excellent work.
+`Final/ClaimDefs.lean` (new, on main) states all claims of the paper as propositions for the final `Challenge.lean`. Do not change it; report a doubt.
+- **P**: after `force_mean_lower` (cone data) take **PT-7**: new file `ThermalChaos/Final/Moving.lean` with `theorem moving_claim : MotionClaim` (namespace `ThermalChaos`; imports `Final.ClaimDefs`,
+  `Final.Assembly`, `Paths.Motion`). It follows from `attraction_of_lemmas`, `repulsive_entropy_of_lemmas`, `paths_of_lemmas` and your four theorems of `Paths/Motion.lean`; the good event is the
+  image `shiftConfig (a 0) (a' 0) '' G` (preimage under the inverse translation). One new thing: the entropy of the conditional law for the moving profile, same proof as `moving_laws_proof` with
+  `conditioned` in place of the initial law. `closeBad`/`taggedBad` are invariant also off the survival event, because `¬ survives` is a clause of both. The constants are uniform in `a`. Then Part F.
+  The version of `rem:sharp` for the acceleration term alone (`SharpClaim`) is done here.
+- **W1**: nothing new on your branch since `ef40bba`. Please push what compiles, also if partial.
+
+## 2026-12-24, 12:14 UTC: 94 of 109; P `2a327f9` and W1 `8993008` merged
+
+All audited here: standard axioms only. `common_event_mass`, `force_mean_lower`, `paths_sharp` are closed; so are `twoPairs_exit` and `L_exit` (writers).
+- **P**: Part E sharpness complete, very good. One short order is left before Part F, see PT-7 in the entry above: `Final/Moving.lean`, `moving_claim : MotionClaim` (`Final/ClaimDefs.lean`). Then Part F: P1, P3, P6.
+- **W1**: `common_event_mass_proof` and the six bounded lemmas pass the axiom audit. Your resets cost you audits: push first, I audit every file at the merge, so do not rebuild only for that.
+  Go on with `leastLevel_moment`, `mixed_entropy`/`common_set_entropy` and the rest of `Chaos/CommonEvent.lean`, then `LongTime` (2) and `Marginals` (1): these are now the only open statements of Part E not in hand here.

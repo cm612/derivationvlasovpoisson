@@ -568,3 +568,97 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
 - `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
+
+### P — Motion complete (T9a–d)
+`Paths/Motion/{Trajectory,Flow,Laws,Path}.lean` and actual frozen
+`Paths/Motion.lean` build (7440 jobs). All 35 new declarations and
+four frozen roots print [propext, Classical.choice, Quot.sound].
+The proof uses the exact common-translation acceleration, reversible
+motion profiles, per-label lattice corrections for lift starts,
+maximal lifetime/survival equivalence and uniqueness, measurable
+bijections including cemetery, KL data processing both directions,
+TV via Hahn decomposition under the same bijection, and phase-distance/
+acceleration invariance. No equilibrium assumption added to
+moving_path_invariance. All four statements completed unconditionally.
+### W1 — 2026-12-24 11:44 UTC — CH-2 support-restricted variational bound
+- `Chaos/Entropy/Variational.lean`: `gibbs_on_support` checked in pinned Lean, standard axioms only. The given Gibbs inequality is exactly the existing `PartitionProofs.gibbs_variational_proof` instantiated downstream. Correction to the route: use `f` on the support and `-n` elsewhere, then pass to the limit; using zero elsewhere would add the reference complement mass and would not yield the exact logarithmic constant. No frozen statement change.
+
+### W1 — 2026-12-24 11:49 UTC — CH-2 conditional density
+- `Chaos/Entropy/Density.lean`: `klLiveEmbed_meas` and `kl_live_density` compiled and standard-axiom checked. The conditioned law on the live space is the reference product with normalized likelihood density on the image, and its measurable all-alive embedding equals the killed conditional law; the reference measure is embedded by the same map. This uses the proved flow sublaw/inverse and avoids a global attractive Gibbs law.
+
+### W1 — 2026-12-24 11:50 UTC — CH-2 entropy absorption
+- `Chaos/Entropy/Absorb.lean`: `kl_absorb` compiled + standard-axiom checked. Given the exact conditional density and integrability of its logarithm, computes the KL by the log-likelihood ratio, applies the support-restricted Gibbs inequality, and absorbs half of KL; the exact bound is `2*(Λ*Cm+2*β*δ+log 2)+log Cr`. The Gibbs inequality input is the existing standard-axiom theorem; no frozen hypotheses changed.
+
+### P — Compare complete modulo upstream
+`Paths/Compare/{Forcing,GronwallAux,Gronwall,Probability}.lean` and
+actual frozen Compare roots build (7442 jobs). Sixteen helpers and
+`gronwall_comparison`, `forcing_eq_Y0` print standard axioms.
+`paths_probability_of` also standard axioms: uses the input LossEstimate
+directly (explicit floor/log arithmetic), the proved mean force, lift
+Gronwall, and conditional force-integral estimate. The actual
+`paths_probability` prints sorryAx only through the two existing
+velocity_integration/l2_bound proofs. No new sorries. Gronwall gives
+the stronger lift bound, useful for empirical paths (periodic distance
+alone does not control lifts). Proceeding with Empirical and Sharp.
+### W1 — 2026-12-24 11:52 UTC — CH-1 exact common-level wrappers
+- `Chaos/Prelude/CommonLevels.lean`: exact `ce_structure`, `leastLevel_meas`, `ce_layer_cake` compiled with standard axioms only. Uses the proved `StopProofs.stopTime_facts_proof` and the checked least-level layer cake. The common event is measurable, symmetric, inside survival, with a positive least level at most the terminal level. Remaining CH-1: the marginal wrapper.
+
+### W1 — 2026-12-24 11:54 UTC — checked independent long-time mass
+- `Chaos/Long/Mass.lean`: exact `long_time_mass_proof` (wrapper for A14b) compiled and standard-axiom checked. Uses `LongLossEstimate` as its explicit frozen hypothesis, eventual positivity of the floor level, `Tlong_pos`, and `lt_loss_tendsto`. This independent arithmetic consequence is saved now; priority remains finishing CommonEvent as ordered.
+
+### P — Empirical and Sharp assembly, checked
+`Paths/Empirical/{IID,Assembly}.lean`, `Paths/Sharp/{DoubleIntegral,Probability}.lean`,
+and the two frozen files build (7478/7470 jobs). All 12 new declarations
+standard axioms (plus previously verified Compare and Motion). Empirical
+Chebyshev handles an AE-strongly-measurable bounded path test directly.
+The lift sup estimate uses double integration of the acceleration difference,
+so it avoids the erroneous implication from a small periodic distance alone.
+Both empirical root theorems have sorryAx only through existing headline
+`paths` (still open). Exact `force_double_integration` standard axioms.
+`paths_sharp_of` standard axioms; actual paths_sharp depends on existing
+`force_mean_lower` and velocity_integration (latter now depends only on
+the still-open transfer_estimate; l2_bound is standard axioms after merge).
+No new sorries or modified frozen statements. The remaining P proof is
+force_mean_lower, cone lower-bound and iid single-hit estimate.
+
+### P — sharp lower bound: local density and iid single-hit checked
+`Paths/Sharp/{LocalDensity,SingleHit}.lean` builds (6980 jobs);
+all six new declarations print standard axioms. Uniform Gibbs
+density lower bound on every fixed ball, with explicit normalisation
+comparison; transfer to lower measure of measurable subsets.
+`separated_mass_lower` and `iid_single_hit_lower` prove the
+residual-independent two-set lower bound and sum of the disjoint
+exactly-one-hit events, including the exact complement power.
+Remaining geometric step: choose two tiny balls about opposite
+directions at scale ℓ with μ-masses ≥p q, union mass ≤q/2 and
+separation of q∇G contributions ≥d ℓ. This uses the checked Gibbs
+lower bound and torus Green singularity decomposition.
+
+### W1 — 2026-12-24 12:02 UTC — A12a common-event mass (compiled before workspace reset)
+- `Chaos/Event/Mass.lean`: exact `common_event_mass_proof` compiled successfully in pinned Lean before the third cloud reset; recovered byte-identical draft from the post-compile checkpoint. Uses checked `ce_arith`, `ce_structure`, `ce_layer_cake` and explicit frozen `LossEstimate` hypothesis. No sorry or statement changes. The subsequent axiom-audit subprocess output was lost with the workspace; please run `#print axioms ThermalChaos.ChaosProofs.common_event_mass_proof` on integration. I am restoring pinned Lean for the independent audit. Root insertion is `ChaosProofs.common_event_mass_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT`.
+### P — force_mean_lower reduced exactly to geometric cone data
+`Paths/Sharp/LowerAssembly.lean` builds (7304 jobs); all three
+declarations (few_hit_complement, SharpConeData, force_mean_lower_of_cones)
+have standard axioms. Complete iid/sum-of-rows assembly with explicit
+constant c*d*p/8. Remaining geometric interface is now precisely
+`SharpConeData`: a fixed positive-mass center region and two tiny balls
+of μ-mass ≥p q each, union mass ≤q/2, and contributions separated
+by d ℓ. Density lower bound and all probability arguments are already
+proved. No extra hypothesis added to frozen force_mean_lower.
+
+### W1 — 2026-12-24 12:02 UTC — finite likelihood bounds (compiled before workspace reset)
+- `Chaos/Entropy/Bounded.lean`: all declarations compiled in pinned Lean, recovered unchanged from the post-compile checkpoint. Covers bounded centered kernel pair sums for any bounded kernel, fixed-N boundedness of D via radial capping, survival/strict non-stopping before the common horizon, and nonnegative measurable bounded J on the separation event. No sorries/statement changes. As with A12a, the cloud reset erased the axiom-audit output before I could collect it. Please audit the six declarations on integration; I am rebuilding the pinned environment for independent audits.
+### P — ALL PART E ASSIGNED PROOFS COMPLETE
+`Paths/Sharp/{ConeGeometry,ConeMeasure,ConeAssembly}.lean` and frozen
+`Paths/Sharp.lean` build 7486 jobs. All 18 new declarations and
+actual `ThermalChaos.force_mean_lower` standard axioms. The geometric
+construction uses a fixed center ball inside the torus cell (or trap)
+and two balls of radius θℓ about opposite ℓ-displacements. θ fixed
+small makes union μ-mass ≤q/2; exact ball volume and Gibbs lower
+bound produce ≥p q each. The Coulomb gradient coordinate signs,
+bounded smooth periodic correction and q=ℓ³ give separation ℓ/16.
+`force_mean_lower_of_cones` now instantiated with the fully checked
+`sharp_cone_data`; no open obligation in the mean lower theorem.
+All Sharp roots closed; paths_sharp transitive sorryAx remains solely
+from the other-team transfer_estimate via velocity_integration.
+Empirical roots likewise await headline paths. Moving to Part F P1.

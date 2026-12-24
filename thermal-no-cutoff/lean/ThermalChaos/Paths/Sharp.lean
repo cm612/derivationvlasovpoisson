@@ -1,5 +1,8 @@
 module
 public import ThermalChaos.Paths.Compare
+public import ThermalChaos.Paths.Sharp.DoubleIntegral
+public import ThermalChaos.Paths.Sharp.Probability
+public import ThermalChaos.Paths.Sharp.ConeAssembly
 
 /-! Gate E2b, block T.  T5: sharpness of the order `N^{-1/3}` (TeX L827-847, `rem:sharp`). -/
 
@@ -23,7 +26,7 @@ theorem force_mean_lower (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C�
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
         ENNReal.ofReal (c * (N:ℝ)^(-(1/3 : ℝ))) ≤
           ∫⁻ X, ENNReal.ofReal (Yforce g ρ (q N) X) ∂(Measure.pi fun _ : Fin N => mu g ρ) := by
-  sorry
+  exact PathsProofs.force_mean_lower_proof g hg s β Cρ hβ hCρ
 
 /-- T5b (TeX L843-846): deterministic double integration:
 `∫_0^T Y_0(X(t)) dt ≤ (1 + T² Lip/2) q Σ_i ∫_0^T |V̇_i - E(X̄_i)| dt`, for a trajectory alive on `[0,T]`,
@@ -39,7 +42,7 @@ theorem force_double_integration (g : Geometry) (hg : ValidGeometry g) (s : Sign
       (1 + T^2 * Lip / 2) * (q N * ∑ i,
         ∫ t in Icc 0 T, ‖particleAcceleration g s (liveLift g s t Z) i -
           E g s ρ (referenceFlow g s ρ t (Z i)).1.val‖) := by
-  sorry
+  exact PathsProofs.force_double_integration_proof g hg s β Cρ hβ hCρ ρ heq Lip hLip N hN T hT Z hs
 
 /-- T5c (TeX L842-847): the lower bound with the same probability estimate: with probability
 `≥ 1 - C N^{-α}` the path is alive and `pathError ≥ c N^{-1/3}`; stated as the bound on the
@@ -55,6 +58,9 @@ theorem paths_sharp (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a :
         initialLaw g β ρ N
           {Z | survives g s T Z ∧ pathError g s ρ T Z < c * (N:ℝ)^(-(1/3 : ℝ))} ≤
             ENNReal.ofReal (C * (N:ℝ)^(-α)) := by
-  sorry
+  exact PathsProofs.paths_sharp_of g hg s β Cρ a hβ hCρ hrow A hA hloss T hT
+    (PathsProofs.positionTransfer_of_velocity g hg s β Cρ a hβ hCρ hrow.1 hrow.2.1)
+    (PathsProofs.forceTransferL2_of_l2_bound g hg s β Cρ a hβ hCρ hrow)
+    (force_mean_lower g hg s β Cρ hβ hCρ)
 
 end ThermalChaos

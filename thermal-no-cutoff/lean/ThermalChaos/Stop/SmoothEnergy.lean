@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Stop.Smooth.ExitL
+public import ThermalChaos.Stop.Smooth.Jump
 public import ThermalChaos.Stop.Smooth.Tail
 public import ThermalChaos.Stop.Smooth.Moments
 public import ThermalChaos.Stop.Smooth.Variation
@@ -90,8 +92,8 @@ theorem Ldot_jump (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : �
         stoppedExpect g s β a ρ M A N t
           (fun Y => Set.indicator {Y | 0 < Jlive g Y}
             (fun Y => ENNReal.ofReal |Ldot g a ρ Y|) Y) ≤
-          ENNReal.ofReal (C * Real.exp (β * (M + Kfun M A t)) / N) := by
-  sorry
+          ENNReal.ofReal (C * Real.exp (β * (M + Kfun M A t)) / N) :=
+  StopProofs.Ldot_jump_proof g hg s β Cρ a hβ hCρ hrow
 
 /-- A10f (TeX L677-697, summing): exit through (i) by `|L|` reaching `K`: for `A ≥ A₀`,
 `P ≤ C e^{-cM} + C(1+T) e^{C M e^{AT}}/N` with `c, C` independent of `T`
@@ -105,7 +107,7 @@ theorem L_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ a : ℝ)
         Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
           initialLaw g β ρ N (exitEvent g s a ρ M A T N
               (fun t Y => Kfun M A t ≤ |Lval g a ρ (configPos Y)|)) ≤
-            ENNReal.ofReal (C * Real.exp (-c * M) + timeWeight C M A T / N) := by
-  sorry
+            ENNReal.ofReal (C * Real.exp (-c * M) + timeWeight C M A T / N) :=
+  StopProofs.L_exit_proof g hg s β Cρ a hβ hCρ hrow
 
 end ThermalChaos

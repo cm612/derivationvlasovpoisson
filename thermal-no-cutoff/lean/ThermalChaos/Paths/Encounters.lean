@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Paths.Encounters.Moments
 public import ThermalChaos.Paths.Encounters.MinDistance
 public import ThermalChaos.Paths.Sharp
 public import ThermalChaos.Paths.Defs
@@ -46,8 +47,8 @@ theorem encounter_moments (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (
         (evariance (fun Z : Config g N => encounterSpeed g b Z) (initialLaw g β ρ N) ≤
           ENNReal.ofReal (C * (b + N * b^4))) ∧
         (evariance (fun Z : Config g N => encounterCount g b Z) (initialLaw g β ρ N) ≤
-          ENNReal.ofReal (C * (b + N * b^4))) := by
-  sorry
+          ENNReal.ofReal (C * (b + N * b^4))) :=
+  PathsProofs.encounter_moments_proof g hg β Cρ hβ hCρ
 
 /-- T7b (TeX L881-886, second display): `E[1_𝒢 Y(Z(t))] ≤ C_T (N b² + N^{-1/6})` for `t ≤ T`,
 `0 < b ≤ N^{-1/2}`; `𝒢` the common event of A12a, either sign.

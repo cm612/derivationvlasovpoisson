@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Chaos.Event.Mass
 public import ThermalChaos.Stop.Loss
 public import ThermalChaos.Partition.Repulsion
 public import ThermalChaos.Chaos.Defs
@@ -48,8 +49,8 @@ theorem common_event_mass (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C
           (∀ Z ∈ G, 1 ≤ leastLevel g s a ρ A T Z ∧ (leastLevel g s a ρ A T Z : ℝ) ≤ Mstar κ N ∧
             ENNReal.ofReal T < stopTime g s a ρ (leastLevel g s a ρ A T Z : ℝ) A Z) ∧
           ∫⁻ Z in G, (leastLevel g s a ρ A T Z : ℝ≥0∞) ∂initialLaw g β ρ N ≤
-            ENNReal.ofReal C * initialLaw g β ρ N G := by
-  sorry
+            ENNReal.ofReal C * initialLaw g β ρ N G :=
+  ChaosProofs.common_event_mass_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT
 
 /-- A12b (TeX L729-733): `E[J(X(t)) 1_𝒢] ≤ C_T N^{-11/12}` for `t ∈ [0,T]` (so `∫ J dP_t ≤ C N^{-11/12}`
 after dividing by `P(𝒢) ≥ 1/2`).  `κ` below a threshold (it must make the factor
