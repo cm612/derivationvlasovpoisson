@@ -741,3 +741,53 @@ Next: S5.mid_split.
 ### P — S5.mid_split: logarithmic dyadic indices and all-order shell bounds (2026-12-24)
 
 Four new independently checked modules: `MidDyadicCount.lean` proves a logarithmic dyadic count plus minimal stopping indices in both directions; `MidDyadicScales.lean` specializes to J≤13L and K≤5L for the frozen shell and lag scales; `MidShellBump.lean` proves smoothness at the origin, support, exact derivative vanishing and bounded derivatives of the annular cutoff at every order; `MidShellBounds.lean` proves the full uniform derivative sequence of the dyadic shell force with the required max(r,ρ) denominator, radiality and support, without assuming monotonicity of χ. All twelve named declarations audited by pinned Lean in /tmp/MidShellAudit.lean, standard axioms only. Remaining: finite telescoping in kernel and lag, tiny-ball remainder and root assembly.
+
+### P — S5.mid_split COMPLETE (2026-12-24)
+
+`MidTelescoping.lean`: exact dyadic lag endpoints, admissibility, time-integral partition, and finite shell telescoping. `MidTinyTail.lean`: the actual smooth radial kernel is odd and vanishes at zero, so its central-ball sup norm is O(B r ρ⁻³); with r≤N⁻⁵, ρ⁻³≤N² and charge=N⁻¹ the remainder is ≤N⁻³ uniformly for large N. `MidPrimitiveSplit.lean`: exact primitive linearity and lag partition, reusing the proved Part D finite kernel linearity. `MidSplitParameters.lean`: combines these with J≤13L, K≤5L into at most 78L² pieces, no change in frozen hypotheses.
+
+Pinned direct Lean builds and all 12 named declarations audited in /tmp/MidFinalAudit.lean: only standard axioms. The exact frozen root with unchanged copied Piece definitions was proved and axiom-checked in /tmp/MidFullAudit.lean (propext, choice, Quot.sound). To close the root, import `ChaosF.Section5.Proofs.MidSplitParameters` and insert the following proof (local `set_option backward.isDefEq.respectTransparency false in` before the theorem if needed):
+
+```lean
+:= by
+  obtain ⟨Bs',N₀,h⟩ := ChaosF.Proofs.mid_split_parameters χ hχ Bs T pad Cf cf
+  refine ⟨Bs',78,N₀,by norm_num,?_⟩
+  intro E hE hT N hN h2 Kt hKt
+  obtain ⟨J,L,hcount,hShell,hLag,hError⟩ := h E hE hT N hN h2 Kt hKt.smooth hKt.radial hKt.bounds
+  let n := J*(L+1)
+  let e : Fin J × Fin (L+1) ≃ Fin n := finProdFinEquiv
+  let Qs : Fin n → Piece := fun l=>
+    { K := shellK χ Kt (scTau N/(2:ℝ)^(e.symm l).1.val)
+      r := scTau N/(2:ℝ)^(e.symm l).1.val
+      v₀ := ChaosF.Proofs.midLagEnd (scH N) (scTau N) (e.symm l).2.val
+      v := ChaosF.Proofs.midLagEnd (scH N) (scTau N) ((e.symm l).2.val+1) }
+  refine ⟨n,Qs,?_,?_,?_⟩
+  · simpa [n,Nat.cast_mul,Nat.cast_add,Nat.cast_one] using hcount
+  · intro l
+    obtain ⟨ha,hb,hc,hd,he,hf⟩ := hShell (e.symm l).1.val (e.symm l).1.isLt
+    exact ⟨⟨hc,hd,he,hf⟩,ha,hb,hLag (e.symm l).2.val (e.symm l).2.isLt⟩
+  · intro t ht z z'
+    have heq : (∑ l, (Qs l).P E N t z z') =
+      ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z') := by
+      rw [← Equiv.sum_comp e (fun l=> (Qs l).P E N t z z')]
+      simp only [Qs,Equiv.symm_apply_apply,Piece.P]
+      rw [Fintype.sum_prod_type]
+      let f := fun (j i : ℕ)=>charge N*
+        ∫ u in ChaosF.Proofs.midLagEnd (scH N) (scTau N) i..ChaosF.Proofs.midLagEnd (scH N) (scTau N) (i+1),
+          (1-u/scTau N)*centredScore E.f (shellK χ Kt (scTau N/(2:ℝ)^j)) (t+u)
+            (E.φ (t+u) t z) (E.φ (t+u) t z')
+      change (∑ j : Fin J,∑ i : Fin (L+1),f j.val i.val) = ∑ j ∈ Finset.range J,∑ i ∈ Finset.range (L+1),f j i
+      calc
+        _ = ∑ j : Fin J,∑ i ∈ Finset.range (L+1),f j.val i :=
+          Finset.sum_congr rfl fun j _=>Fin.sum_univ_eq_sum_range (f j.val) (L+1)
+        _ = _ := Fin.sum_univ_eq_sum_range (fun j=>∑ i ∈ Finset.range (L+1),f j i) J
+    rw [heq]
+    exact hError t ht z z' 
+
+
+```
+
+Next: avg_sums.
