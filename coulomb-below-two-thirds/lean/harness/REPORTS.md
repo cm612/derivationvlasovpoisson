@@ -846,3 +846,5 @@ W1: CoarseGraphList.lean proves coarseGraph_list (delete oversized components an
 W1: CoarseSpeed.lean proves coarse_speed_moment and coarse_speed_product for either law using domination on exp(weight)-1 (preserves probability baseline one). coarse_speed_scale and coarse_speed_det turn the tail bound into global velocity cap U=N^.102 and O(p) fast labels at log² N. All checked, standard axioms.
 
 W1: CoarseDegree.lean applies Part D omit_rows_proof to the indicator of a symmetric encounter relation with conditional probability ≤N^-1.001. Result: degree into retained labels uniformly logarithmic for every centre, including omitted centres, outside e^-ap. Standard axioms.
+
+W1: CoarseTreeEvent.lean proves coarse_tree_event with precisely e^-ap failure probability: r=ceil(a p), no residual component >2000 after any superset of O(p) omitted vertices. Standard axioms.
