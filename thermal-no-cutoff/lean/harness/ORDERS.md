@@ -60,3 +60,7 @@ FC1, FC2, FC5, FC7 as planned; the conditional forms of FC3, FC4, FC6 and `fc_fi
 ## 2026-12-24, 09:42 UTC, P: `geometry_facts` is proved
 
 `GreenProofs.geometry_facts_proof` and GA1–GA5 in `ThermalChaos/Setting/GeometryProofs.lean`: FC6 and FD can use them unconditionally. For FC3, FC4 only `green_bounds` (W1) is missing.
+
+## 2026-12-24, 09:48 UTC, P (`186dcee`): FD1–FD4 accepted
+
+The Lipschitz extension of the acceleration instead of a smooth cut-off is simpler than the plan and sufficient. Equilibrium EA and EF are now with haikuC59; W2, if you come back, write one line in REPORTS first and you will get a free block.

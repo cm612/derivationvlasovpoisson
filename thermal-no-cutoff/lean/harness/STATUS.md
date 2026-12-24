@@ -12,7 +12,8 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 0, 4 and GA: `geometry_facts` | `Setting/GeometryProofs.lean` | PROVED (haikuC58), `geometry_facts` closed |
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |
 | OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | OA, OB, OC, OI PROVED: `psi_facts`, `centered_facts`, `restricted_martingale`, `negative_restriction` closed; OD PROVED: `remainder_expectation` closed; OE in progress (haikuC60) |
-| Flow FA, FB, FC | `Infra/Flow/{Local,Lifetime,Energy,Exit}.lean` | FA, FB PROVED: `local_particle_flow`, `lifetime_facts` closed; FC PROVED up to `geometry_facts` and `green_bounds` (`fc_finite_lifetime_close_of`); FD in progress (dot P) |
+| Flow FA, FB, FC | `Infra/Flow/{Local,Lifetime,Energy,Exit}.lean` | FA, FB PROVED: `local_particle_flow`, `lifetime_facts` closed; FC PROVED up to `geometry_facts` and `green_bounds` (`fc_finite_lifetime_close_of`); FD1–FD4 PROVED (`Regularized.lean`, `RegularizedPath.lean`; Green bounds as inputs), FD5– in progress (dot P) |
+| Equilibrium EA, EF | `Setting/Equilibrium/{Gaussian,TrapExample}.lean` | haikuC59 |
 | OneSided OF, OG | `Infra/OneSided/{Entropy,EntropyProxy,Herbst}.lean` | haikuC58 |
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md` | proof plan being written (auditor) |
