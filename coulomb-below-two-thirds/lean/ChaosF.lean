@@ -28,6 +28,7 @@ import ChaosF.Section3.WorkBounds
 import ChaosF.Section3.Mixed
 import ChaosF.Section4.Frame
 import ChaosF.Section4.StepNodes
+import ChaosF.Section4.PointwiseNodes
 import ChaosF.Section5.MidNodes
 import ChaosF.Section6.PredDefs
 import ChaosF.Section6.PredNodes

@@ -937,3 +937,93 @@ Checked modules `FutureMatrixTime`, `FutureMatrixDyadic`, `FutureMatrixBall`, `F
 ### P — S5.future_visit_error: mixed conditional row moments (19:49 UTC)
 
 Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² statements, final wrapper now below heartbeat ceiling), `FutureMatrixSpeed`, `FutureMatrixProjection`, `FutureMatrixHitCap`, `FutureMixedVelocity`, `FutureOneWitness`, `FutureVelocityBins`, `FutureMixedBin`, `FutureMixedMean`, `FutureMixedRows`. For a future hit, the co-moving velocity varies by at most a quarter of its issuing speed cap; the scalar projection integration gives the past B cap `16 q/(h d² max(d/h,|v_i-v_j|))`. The speed-bin argument proves the actual mixed conditional J B^n bounds uniformly for n=0,1,2, with only bin count and fourth power of the velocity cap. All twelve new declarations compiled and passed transitive axiom audits (standard only). Remaining: assemble weighted tree/repeated/triangle tuple tests, internal price tuples, and pointwise step comparison/omission transfer. No frozen root edited.
+
+### P — precise shared interface request for the final future_visit_error assembly
+
+The frozen `S4.InnerLists` (in `ChaosF/Section4/StepNodes.lean`) supplies square estimates, contact list, prices, missplus and a uniform small relative displacement, but not the refined **second** inequality of (S:pointwise), which is specifically needed in (w:gain). Please coordinate with W1 (Section 4 owner) to expose a checked auxiliary interface when proving the Section 4 force comparisons; do not change InnerLists or any frozen statement just for my proof. The useful interface is: under the same `Tested` quantifiers as `force_difference_sum`, for any given `InnerLists I E χ Z Λ m₁ S₀ S`, after allowed component omissions from S obtain a retained S'⊆S and, for each back, the square witness s_i on S₀ from InnerLists, such that for i∈S' the pointwise `I.err E Z back i` is at most a uniform polylog times
+
+`I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i + I.h^2 * ∑ l ∈ S₀.erase i, I.Bker E back I.d (Z (I.from' back) i) (Z (I.from' back) l) * (s i + s l) + ∑ near edges e incident to i [A_* * b_e^2 / u_e + ∑ near f∼e, I.h*b_e*b_f/r_e]`,
+
+with A_* exactly the scale of S5.aStar (can be written expanded without circular imports). It must retain the original source S₀ and include all near internal f adjacent to e, not just edges with both endpoints still in S'. Also a sum-error bound `∑ i∈S', I.err E Z back i ≤ polylog * (scH N * CPlus ...)` would give the constant m/N part immediately (or derive it from the per-target sum of force differences; same retained source/target setup). These are manuscript results, not extra assumptions in the root. I continue the independent product tuple tests while this interface is resolved; no other files edited.
+
+### P — S5.future_visit_error: full exterior weighted tuple test (20:00 UTC)
+
+Checked `FutureTuplePair`, `FutureTupleThree`, `FutureMatrixTupleData`, `FutureMatrixStar`, `FutureMatrixChain`, `FutureMatrixExpect`, `FutureMatrixIncidence`, `FutureChainIncidence`, `FutureMatrixTupleTest`, `FutureMatrixMask`, `FutureMatrixEnergy`. Complete weighted star/chain tuple test for (w:square): trees, shared/repeated edges and the unique triangle (conditional second moments suffice); explicit equality-flag count giving N⁴ j₀ b₁² + N³(2 m₁ b₁+j₀ b₂) + N²m₂ (star), and analogous chain with N³(m₁b₁+2j₀b₂). Incidences are bounded by 4 L M² for vertex degree L and matrix row/column M. The disjoint tuple test holds for all adaptive masks simultaneously. The checked energy assembly keeps both matrix sources on S₀ while requiring only the visit pair endpoints in S; no fictitious independence after omission. 37 declarations checked in an independent Lean audit; standard axioms only. Together with `FutureMatrixCS`, the only remaining exterior steps are scale specialization and transfer to actual step lists and the refined deterministic pointwise interface described immediately above. Internal price tuple weights still need their own dyadic tests.
+W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
+
+W1: coarseDisp_primitive_delta and coarseField_primitive_delta, with uniform time Lipschitz of the charge-scaled pair primitive. Kernel checked; only standard axioms.
+
+W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Kernel checked; only standard axioms.
+
+W1: coarseGrid_cover: uniform grid on closed interval, approximation error ≤length/n. Kernel checked; only standard axioms.
+
+W1: coarse_centered_event: N³ time grid, conditional Bernstein with exact second moment, absorbed grid union, uniform centered bound R N^-3ζ/6. Kernel checked; only standard axioms.
+
+W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 after further partner deletion, exact interval integral identity. Kernel checked; only standard axioms.
+
+W1: coarse_disp_event: exact frozen signed displacement expression uniformly for all labels, both laws, and all ordered endpoints, outside e^-ap. Kernel checked; only standard axioms.
+
+W1: coarse_positive_assembly: all exact Coarse fields except disp, canonical inclusion at m0=2000, uniform constants and e^-ap probability. Kernel checked; only standard axioms.
+
+W1: COMPLETED S6.coarse_tests. Import ChaosF.Section6.Proofs.CoarseTests in Section6/PredNodes.lean and replace sorry with exact `ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA`. Statement copied verbatim, checked pinned Lean, #print axioms yields [propext, Classical.choice, Quot.sound] ONLY. No dependency on a preceding sorry or changed hypothesis. Pair/triple/quad, absolute rows, forest and speed tests, signed displacement all assembled, m₀=2000. Next initial_sum requires matching_sum (W2 restore_step/product still open), will prove with an explicit theorem input pending their closure. Kernel checked; only standard axioms.
+### P — S5.future_visit_error: conditional matrix moments checkpoint (19:41 UTC)
+
+Checked modules `FutureMatrixTime`, `FutureMatrixDyadic`, `FutureMatrixBall`, `FutureMatrixDyadicMoments`, `FutureMatrixKernel`, `FutureMatrixIntegrate`, `FutureMatrixPointwise`, `FutureTupleCondition`. Single-time mean for the inverse-cube truncation is O(log(1/d)); double-time moment is bounded by O(log²(1/d)/(d+|t-s|)³), including the diagonal, using the two-time ball estimate against the actual Env and a finite dyadic envelope. Time integration of this smooth upper bound over a same-side interval gives ≤h/d². Thus `future_matrix_integrate_moments` and `future_matrix_pointwise_moments` establish the needed conditional matrix estimates with their explicit dyadic constants. The final log-constant parameter wrapper is being split to stay below the heartbeat limit. Also verified real-valued one-coordinate tuple conditioning and leaf integration, usable for trees, repeated edges and triangles. Fifteen new declarations compiled; all standard axioms only. Remaining: mixed visit-matrix conditional moments, weighted tuple sums, and the deterministic step-error assembly.
+
+### P — S5.future_visit_error: mixed conditional row moments (19:49 UTC)
+
+Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² statements, final wrapper now below heartbeat ceiling), `FutureMatrixSpeed`, `FutureMatrixProjection`, `FutureMatrixHitCap`, `FutureMixedVelocity`, `FutureOneWitness`, `FutureVelocityBins`, `FutureMixedBin`, `FutureMixedMean`, `FutureMixedRows`. For a future hit, the co-moving velocity varies by at most a quarter of its issuing speed cap; the scalar projection integration gives the past B cap `16 q/(h d² max(d/h,|v_i-v_j|))`. The speed-bin argument proves the actual mixed conditional J B^n bounds uniformly for n=0,1,2, with only bin count and fourth power of the velocity cap. All twelve new declarations compiled and passed transitive axiom audits (standard only). Remaining: assemble weighted tree/repeated/triangle tuple tests, internal price tuples, and pointwise step comparison/omission transfer. No frozen root edited.
+
+S6.initial_sum: InitialMeas establishes the actual canonical Pi event is measurable (compact-time hitting graph, finite graph fibers, zero-marker work). Kernel checked; other initial_sum ingredients in progress.
+
+S6.initial_sum: InitialMatchColour proves bounded component rank colouring, with disjoint endpoints for distinct equal-colour candidate edges. Kernel checked; colours reused across components.
+
+S6.initial_sum: InitialUnselected establishes the unselected unordered pair cost bounded by the oriented bad-row sum without double counting. Kernel checked.
+
+S6.initial_sum (W1): InitialConditional.lean: independent split and conditional tail. Kernel checked.
+
+S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Kernel checked.
+
+S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
+
+S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel checked.
+
+### P — S5.future_visit_error: internal joint-kernel, tuple omission and scale checkpoints (20:08 UTC)
+
+Checked `FutureInternalScales`, `FutureStepScales`, `FutureJointKernel`, `FutureJointTuple`, `FutureTupleOmit`, `FutureMatrixScaleAssembly`, `FutureJointSame`, `FutureJointSameHit`. The joint visit test is now a measurable three-mark kernel, with conditional mass bound in (w:joint), not just an event with fixed parameters. Same-label visits are covered by its long regime and the past-only regime when the future dwell is too long; actual hit inclusion proved in both cases. Conditional triple integrals for repeated versus other-edge joint encounters, and adaptive target-anchor omission of large weighted tuples (without changing S₀), proved. All three internal radius/scale cancellations, actual inequalities r≤d on m≤1, B₀≥1 and h³≤p d², and the exterior square-root absorption are checked. 23 named declarations, only standard axioms. Remaining independent work: dyadic price test instantiation, confidence union/step transport, then refined pointwise comparison (shared interface requested in previous report). No frozen root changes.
+S6.initial_sum (W1): InitialScales.lean: strict cap and bad-row scale savings. Kernel checked.
+
+S6.initial_sum (W1): InitialShellProduct.lean: mixed shell product by the probe theorem. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselected pair work. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset law. Kernel checked.
+
+S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
+
+S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Kernel checked.
+
+S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union bound. Kernel checked.
+
+S6.initial_sum (W1): InitialCoarseTail.lean: conditional coarse-list tail from signed matching and absolute work. Kernel checked.
+
+S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidence absorption. Kernel checked.
+
+S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.InitialSum; exact closing term `ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)`. The only explicit input is the frozen matching_sum at A+4; #print axioms initial_sum_proof, initial_coarse_tail and initial_work_moments returned [propext, Classical.choice, Quot.sound] (no sorryAx). No frozen statements changed. All omitted-pair, component-color, conditional Fubini, signed/absolute product moments, tail and canonical exchange estimates are proved. Moving on to Section 4 per orders, pending W2 roots.
+
+S4.far_row (W1): FarRowMean.lean: uniform truncated inverse-square first moment. Kernel checked.
+
+S4.far_row (W1): FarRowTail.lean: independent fibre concentration and all rows. Kernel checked.
+
+S4.far_row (W1): FarRow.lean: far_row frozen statement; integrate by importing ChaosF.Section4.Proofs.FarRow and exact ChaosF.Proofs.far_row_proof T pad Cf cf a ha; axiom check propext Classical.choice Quot.sound. Kernel checked.
+### W2 — Restoration checkpoint (20:14 UTC)
+
+`RestoreTonelli.lean` (22c2ad00) checks with only the standard axioms and turns a conditional spatial-test bound into the time-integrated expectation. The guarded pair displacement, and the arbitrary-test inverse-volume estimate, are already checked. The receiver-dependent probe map and conditional product-density wrappers are drafted; the pinned Lean checkout is rebuilding after a workspace reset. They are not claimed closed.
+
+One extra uniformity obligation in the frozen root: `Pred.Setup` supplies `Cutoff F.E.ζ` but does not fix the profile across environments. The current `restore_fine_weight` constant depends on a fixed ζ through a supremum of its derivative, so it does not by itself instantiate the frozen quantifiers. The precise target is a measurable nonnegative translation majorant of Lebesgue mass ≤ (C(Bs)d[1+\log(2\rho/\epsilon)]), with C independent of ζ. I am treating this as a missing estimate, not a false statement. A route uses the uniform total variation of the monotone cutoff: in the transition annulus, bound its change by (\zeta((r-d)_+/\epsilon)-\zeta((r+d)/\epsilon)), whose radial integral without the Jacobian is ≤ (2d); multiplication by the local (r^2\epsilon^{-2}) costs a universal constant for (d<\epsilon/4). A ball majorant handles (d\ge\epsilon/4). Alternatively, apply the inverse-volume lemma to intermediate configurations along the connecting segment and use the uniformly integrable weak gradient. No changes to the frozen statements.
+
+### P — S5.future_visit_error: actual price and visit hit interfaces
+
+Checked FuturePriceMin, FuturePriceBinHit, FutureVisitDom, FutureEndpointSpeed: the frozen core-clamped minimum is attained and positive, the actual price bin implies a measurable past single-visit test on the endpoint array, and the full future weight is dominated by its constant part plus the single-visit mask. The square witness bounds the endpoint speeds, with the reference drift controlled on the longer horizon. All nine declarations in the direct Lean import/#print axioms audit have only propext, Classical.choice, Quot.sound. Next: actual weighted tuple scale specialization. The shorter actual step kernel must be used for incidence (rather than assuming a full-horizon row bound on the unchanged source list); use adaptive weights given by the actual tuple term divided by its full-horizon dominating tuple term.

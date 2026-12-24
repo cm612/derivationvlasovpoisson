@@ -122,4 +122,43 @@ noncomputable def tripleSum (χ : ℝ → ℝ) (K : Pos → Pos) (r d' : ℝ) (b
 
 end Step
 
+namespace S4
+
+/-- The graph of free flights of speed at most `L²` which come within `r` for some `u ∈ [lo, hi]`. -/
+def flightGraph {N : ℕ} (r lo hi : ℝ) (Z : Config N) : SimpleGraph (Fin N) :=
+  SimpleGraph.fromRel fun i j => ‖(Z i).2‖ ≤ logScale N ^ 2 ∧ ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc lo hi, ‖((Z i).1 + u • (Z i).2) - ((Z j).1 + u • (Z j).2)‖ ≤ r
+
+/-- `w = W N^{-28314 η}` and `r_c' = max(d, h_c' w)`. -/
+noncomputable def scw (N : ℕ) : ℝ := powScale (-108590) N
+noncomputable def rc' (N : ℕ) : ℝ := max (scd N) (hc' N * scw N)
+
+/-- The affine paths with velocities in the shell `[V₀, V₁]` meet at most `M` of the contacts `(u_j, y_j)` in a time `a`. -/
+def ContactTubes {n : ℕ} (u : Fin n → ℝ) (y : Fin n → Pos) (a r M V₀ V₁ : ℝ) : Prop :=
+  ∀ (u₀ : ℝ) (x v : Pos), V₀ ≤ ‖v‖ → ‖v‖ ≤ V₁ → ((Finset.univ.filter fun j => u j ∈ Icc u₀ (u₀ + a) ∧ ‖x + (u j - u₀) • v - y j‖ ≤ r).card : ℝ) ≤ M
+
+/-- The speed classes: `|v| ≤ 2L²` with `B = 1`, and `V ≤ |v| < 2V` with `B = V/L²`; the tube counts are needed on the larger shell `[V₀, V₁]`. -/
+def SpeedClass (N : ℕ) (B V₀ V₁ : ℝ) (v : Pos) : Prop :=
+  (B = 1 ∧ V₀ = 0 ∧ V₁ = 4 * logScale N ^ 2 ∧ ‖v‖ ≤ 2 * logScale N ^ 2) ∨ ∃ V, logScale N ^ 2 ≤ V ∧ B = V / logScale N ^ 2 ∧ V₀ = V / 2 ∧ V₁ = 4 * V ∧ V ≤ ‖v‖ ∧ ‖v‖ ≤ 2 * V
+
+/-- The data available on an inner step after all the reference tests: contact list, prices in both directions, square estimate.  `S₀` is the frozen source list and
+`S ⊆ S₀` the list of targets (L3689-3735). -/
+structure InnerLists {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (Λ : ℝ) (m₁ : ℕ) (S₀ S : Finset (Fin N)) : Prop where
+  source : I.IsContactList E Z (Step.regErr Λ N) Λ m₁ S₀
+  target : I.IsList Z Λ m₁ S
+  sub : S ⊆ S₀
+  prices : ∀ back, I.Prices E back Λ S₀ (Z (I.from' back)) ∧ I.InnerPrices E back Λ S₀ (Z (I.from' back))
+  square : ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S₀, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S₀, s i ^ 2 ≤ Λ * scH N
+  /-- `S:missplus`: the sources outside `S₀` cost `O_L(h p (q/d² + h))` on `S` and on the near neighbours of `S`. -/
+  missplus : ∀ back, ∑ i ∈ S₀.filter (fun i => i ∈ S ∨ ∃ j ∈ S, i ≠ j ∧ I.near E back (Z (I.from' back) i) (Z (I.from' back) j)),
+    I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i ≤ Λ * (I.h * likelihoodScale N * (charge N / I.d ^ 2 + I.h))
+  /-- The relative displacement of all pairs is at most `N^{-ν₁}`. -/
+  relative : ∀ back, ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → ∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤
+    Λ * powScale (-20700) N * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖
+
+/-- `a₁ = h + a₀ + h (q/d³)(h + d_s)` on inner steps, and `A_* = 1 + N h² a₁` (L3611-3612). -/
+noncomputable def aOne (N : ℕ) : ℝ := scH N + a0 (scd N) N + scH N * (charge N / scd N ^ 3) * (scH N + scds N)
+noncomputable def aStep (N : ℕ) : ℝ := 1 + N * scH N ^ 2 * aOne N
+
+end S4
+
 end ChaosF
