@@ -908,3 +908,5 @@ Checked `FutureRelative`, `FutureDwellRectangle`, `FutureJointTest`, `FutureJoin
 ### P — S5.future_visit_error: single visits and exterior Cauchy checkpoint (19:28 UTC)
 
 Checked `FutureOneTest`, `FutureOneMean`, `FutureOneHit`, `FutureJointShort`, `FutureMatrixCS`. Symmetric measurable 0/1 occupation-threshold kernels (both time orientations, optional velocity restriction); actual one-hit inclusion and conditional mass C H r² v (with velocity restriction C H r² v⁴). The remaining short-future same-label regime of (w:joint) reduces to the past test when y≤r and Hu≤r. The deterministic exterior Cauchy--Schwarz step is proved from exactly the weighted matrix energy in (w:square), with coefficient 2√(L X)√H. Nine new declarations compiled, all standard axioms. Root still open: conditional matrix moments and weighted tuple expectations/omission, deterministic pointwise comparison, lifting tests to both endpoint arrays and component-closed lists. No root changes.
+
+W1: coarse_fast_integral: occupation bound at radius r yields τ+8D/R for the inverse-square integral. Kernel checked; only standard axioms.
