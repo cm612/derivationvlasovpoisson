@@ -2,7 +2,7 @@ module
 
 public import RieszChaos.ProofsB.MassPathLoss
 public import RieszChaos.Proofs.Propagator
-public import RieszChaos.Loss.PathLoss
+public import RieszChaos.Loss.PathLossBackwardDefs
 
 /-!
 # Interface audit for `exists_backwardTest_terminal`

@@ -930,3 +930,5 @@ W1: coarseDisp_bias_point: relative-density and cutoff errors O(R), plus removed
 W1: coarse_disp_scale: large-N cap, true variance, bias, omitted mean and time-grid bounds fit frozen R N^-3ζ with explicit slack. Kernel checked; only standard axioms.
 
 W1: coarse_retained_det, coarse_retained_BC_rows: remove whole bounded enlarged components touched by fast and row omissions; all summands of frozen rows/cols bounded. Kernel checked; only standard axioms.
+
+W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.

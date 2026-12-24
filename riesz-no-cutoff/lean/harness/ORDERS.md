@@ -633,3 +633,8 @@ Rules as before: proof files import only definition files, never the statement f
 - Definitions split for `lemma_schatten`: new `Estimates/SchattenDefs.lean` (`schattenAdjointRemainder`, `schattenCovarianceRemainder`); `Estimates/Schatten.lean` keeps the statement, unchanged. Import the Defs file in m10's reduction. The adjoint inputs `hU4`, `hU4adj` should follow from `hT4` by the Duhamel equation: U_t − 1 = ∫ T_s U_s ds, U bounded, S₄ an ideal; so the real node is `hT4`. For `hT4` do not use Hilbert–Schmidt norms at α = 2: show that T*T is Hilbert–Schmidt, from the kernel bound of ∫K(x−y)K(x−y')ρ(x)dx (at most C(1+|y−y'|⁻¹) at α = 2), which is square integrable.
 - Same request as before for other statement files: if a proof needs a definition from a statement file, ask here with the file name; I do the split.
 - Priorities: (1) `hT4` and then `lemma_schatten`; (2) backward terminal test after clean recompilation; (3) the `C/d`, `C/d³` kernel bounds for exact Coulomb.
+
+## 2026-12-24 19:45 UTC
+- 65dae2c / 315d30b merged. **`exists_backwardTest_terminal` is CLOSED on main** with your term; definitions split compared line by line (verbatim), full build OK (18947 jobs), axioms standard. Very good work. 48 open.
+- The limits 2000000 and 1200000 broke the rule (below 800000). They were not needed: I set the three of them to 790000 and both files build. Please check this before you push.
+- Next: `pathLoss_eq_field`, then `pathLoss_eq_field_truncated_p32`; in parallel `hT4` for `lemma_schatten` (definitions now in `Estimates/SchattenDefs.lean`) and the kernel bounds for exact Coulomb. Merge main first.
