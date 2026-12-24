@@ -344,3 +344,16 @@ positive B and derivative bound, canonical C¹) and EC7
 Once EC6/7 are proved, referenceFlow_facts and consequently
 path_events_measurable can both close unconditionally. No
 open theorem file imported. Next ST-0 per the latest order.
+
+### P — ST-0 product law / conditioning checkpoint, 2026-12-24
+`Stop/Shared/{MarkLaw,Symmetry,LawSplit}.lean` build (6944,
+6956 jobs). All 12 theorem declarations print only standard axioms.
+`initialLaw_split` is exact, via a Maxwellian/position product
+density and Fubini. Generic `lintegral_pi_update` disintegrates
+one coordinate of an arbitrary finite sigma-finite product into
+a Dirac-marked product. `markLawOn_update`, `markLawOn_ae`,
+`markLawOn_prefix` support conditioning arbitrary labels rather
+than assuming endpoints are already prefix marks. Symmetric
+unordered pair sums, Bkernel, Rval and Pfun relabelling are proved
+(the last takes evenness of hKernel, discharged from Green).
+Next assemble marked_pair using uniform ball bound and RowEstimate.
