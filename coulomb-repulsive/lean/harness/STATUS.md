@@ -202,6 +202,7 @@
 | RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG1, GG2 | `shellGradient_measurable`, `shellPrimitive_centred` | `Restart/Shell/Taylor/{GradMeas,Centred}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST8 | `shell_primitive_lipschitz` | `Restart/Shell/Taylor/{FlowLip,PairLip,PrimLip,PtLip,ShellLip}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST9 | `shell_gradient_bound` | `Restart/Shell/Taylor/GradBound.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |
