@@ -296,3 +296,18 @@ blueprint becomes available in accordance with orders.
 SplitPoisson.lean: Euclidean convolution Laplacian = -4πν; periodic convolution Laplacian = 4π(1-ν_per), via compact-support differentiation, unfolding against periodic factors, and the checked distributional Green equation.
 SplitIdentity.lean: Δ short = 4πν_per off lattice. The difference G - smooth - short extends smoothly at each lattice point using the singular decomposition, is periodic and harmonic everywhere (continuous Laplacian and a.e. off-lattice identity); periodic harmonic constancy gives exact split. Trap c=0. The final green_split_proof is VERBATIM the frozen conclusion of Infra/Green.lean, including row integrability, measurability, all pointwise bounds, support, and evenness. Chief can import ThermalChaos.Infra.Torus.SplitIdentity and close green_split by GreenProofs.green_split_proof g hg Cρ hC.
 Pinned Lean passed both files; #print axioms ge_trap_smooth_lap, ge_torus_smooth_lap, ge_short_lap, ge_torus_split, green_split_proof yields only propext, Classical.choice, Quot.sound. GE completely closed. No root files modified. Available for next orders.
+### P — Stop block first checkpoint, 2026-12-24 10:21 UTC
+Stopping plan appeared while ED1–3 were being checked, so switched
+to Stop as requested. `Stop/Shared/Ball.lean` proves the exact
+`ball_integral` shared estimate (and six helpers), using the
+centered fundamental domain on the torus and the genuine radial
+integral on the ball of radius 2b. The constant is
+Cρ·4π·2^(3-p)/(3-p); no cutoff-dependent loss.
+`Stop/Time/Basic.lean` proves five lemmas: initial distinctness,
+stop bound from an alive event, strict inequality before finite
+lifetime on InitGood, universal τ≤lifetime, and monotonicity in M.
+Both modules build (6920 jobs), all 12 declarations have only
+propext, Classical.choice, Quot.sound. No statement files imported.
+Next attainment, initial positivity, measurability and symmetry
+of stopTime; closedness of L and R along live paths requires the
+ongoing split-kernel/smooth Green inputs.
