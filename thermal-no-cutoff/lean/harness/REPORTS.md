@@ -165,3 +165,22 @@ injectivity to ensure disjoint projected images. Trap projection
 is the evident inverse of lift. Only GA cell/project clauses
 are explicit inputs. Next discharge the conditional interfaces
 with actual Green and geometry proofs and assemble flow volume.
+
+### P — exact FC/FD closure checkpoint, 2026-12-24 10:01 UTC
+`Infra/Flow/{VolumeAssembly,Assembly}.lean` build successfully
+with the genuine GA and GC proofs from main (6910 jobs).
+All 17 new public theorems have transitive axiom list exactly
+[propext, Classical.choice, Quot.sound].
+Chief can import ThermalChaos.Infra.Flow.Assembly and close:
+- finite_lifetime_close: exact FlowProofs.finite_lifetime_close_proof g hg s N hN Z hd hf
+- flow_measurable: exact FlowProofs.flow_measurable_proof g hg s N hN
+- flow_volume: exact FlowProofs.flow_volume_proof g hg s N hN t ht
+Exact FC3,4,6; FD1,3,4,5,6,10,11 are now unconditional.
+Exports FlowProofs.liveLift_distinct, FlowProofs.live_distinct
+(on canonical lift of liveFlow), and FlowProofs.flow_energy_const
+(Hamiltonian on the canonical liveFlow), without equilibrium inputs.
+Flow volume assembly proves image-measurability and volume for
+every measurable subset of the survival domain, then derives
+inverse measurability by preimage identity and restricted
+MeasurePreserving by image equality. No statement file imported.
+Next FE (excluding FE6 owned by haikuC59).
