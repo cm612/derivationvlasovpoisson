@@ -19,3 +19,5 @@ import ChaosF.Final.Further
 import ChaosF.Section2.Likelihood
 import ChaosF.Section2.Exterior
 import ChaosF.Section2.Virial
+import ChaosF.Section3.Scales
+import ChaosF.Section3.Sparse
