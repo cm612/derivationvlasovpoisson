@@ -45,3 +45,4 @@
 | G2 | `observation_mass` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
 | FAST blueprint | 85 lemmas for the 12 statements of `Fast/{Metric,Passages}`, about 6800 lines | `harness/blueprint/{FAST-PROOFS.md, lean/FastProofs.lean}` | approved; writers start with layer 0 and the metric chain |
 | D10 (part) | scaled kinetic close-pair estimate on translated grids | `Stress/Pressure/{GridJoint,Line}.lean` | PROVED (dot P), standard axioms |
+| G1 | `long_or_fast` | `Long/Observations.lean` | PROVED (haikuC27), standard axioms |
