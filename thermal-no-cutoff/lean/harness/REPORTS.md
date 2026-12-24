@@ -569,6 +569,17 @@ the root proofs will become unconditional. Proceeding with Motion.
 ### W1 — 2026-12-24 11:42 UTC — CH-2 conditional means
 - `Chaos/Entropy/ConditionedMean.lean`: `conditioned_ae_mem`, `conditioned_mean`, `conditioned_mean_le` checked with standard axioms only. Exact normalization of bounded nonnegative conditional expectations from the restricted `lintegral` estimate; this prepares `kl_on_common_set` independently of the still-building stopping and marginal modules. No frozen statement changes.
 
+### P — Motion complete (T9a–d)
+`Paths/Motion/{Trajectory,Flow,Laws,Path}.lean` and actual frozen
+`Paths/Motion.lean` build (7440 jobs). All 35 new declarations and
+four frozen roots print [propext, Classical.choice, Quot.sound].
+The proof uses the exact common-translation acceleration, reversible
+motion profiles, per-label lattice corrections for lift starts,
+maximal lifetime/survival equivalence and uniqueness, measurable
+bijections including cemetery, KL data processing both directions,
+TV via Hahn decomposition under the same bijection, and phase-distance/
+acceleration invariance. No equilibrium assumption added to
+moving_path_invariance. All four statements completed unconditionally.
 ### W1 — 2026-12-24 11:44 UTC — CH-2 support-restricted variational bound
 - `Chaos/Entropy/Variational.lean`: `gibbs_on_support` checked in pinned Lean, standard axioms only. The given Gibbs inequality is exactly the existing `PartitionProofs.gibbs_variational_proof` instantiated downstream. Correction to the route: use `f` on the support and `-n` elsewhere, then pass to the limit; using zero elsewhere would add the reference complement mass and would not yield the exact logarithmic constant. No frozen statement change.
 
@@ -580,3 +591,6 @@ the root proofs will become unconditional. Proceeding with Motion.
 
 ### W1 — 2026-12-24 11:52 UTC — CH-1 exact common-level wrappers
 - `Chaos/Prelude/CommonLevels.lean`: exact `ce_structure`, `leastLevel_meas`, `ce_layer_cake` compiled with standard axioms only. Uses the proved `StopProofs.stopTime_facts_proof` and the checked least-level layer cake. The common event is measurable, symmetric, inside survival, with a positive least level at most the terminal level. Remaining CH-1: the marginal wrapper.
+
+### W1 — 2026-12-24 11:54 UTC — checked independent long-time mass
+- `Chaos/Long/Mass.lean`: exact `long_time_mass_proof` (wrapper for A14b) compiled and standard-axiom checked. Uses `LongLossEstimate` as its explicit frozen hypothesis, eventual positivity of the floor level, `Tlong_pos`, and `lt_loss_tendsto`. This independent arithmetic consequence is saved now; priority remains finishing CommonEvent as ordered.

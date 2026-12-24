@@ -1,6 +1,7 @@
 module
 public import ThermalChaos.Paths.Empirical
 public import ThermalChaos.Paths.Defs
+public import ThermalChaos.Paths.Motion.Path
 
 /-! Gate E2b, block T.  T9: moving profiles (TeX L203-210, `rem:motion`).  The common translation
 `(x, v) ↦ (x + a(t), v + ȧ(t))` conjugates the particle flow, the reference flow, the laws, the
@@ -24,7 +25,7 @@ theorem translation_conjugates_motion (g : Geometry) (hg : ValidGeometry g) (s :
     ∀ (ρ : Position g → ℝ) (z : LiftPhase) (γ : ℝ → LiftPhase), IsReferenceTrajectory g s ρ z γ →
       ∀ t, HasDerivAt (fun u => ((γ u).1 + a u, (γ u).2 + a' u))
         ((γ t).2 + a' t, E g s ρ ((γ t).1 + a t - a t) + profileAcc g (a t)) t := by
-  sorry
+  exact PathsProofs.translation_conjugates_motion_proof g hg s a a' ha
 
 /-- T9b: conjugation of the maximal flow on cell configurations: lifetime unchanged, survival
 equivalent, and `liveFlow t (S_0 Z) = S_t (liveFlow t Z)` (and likewise `killedFlow`).
@@ -39,7 +40,7 @@ theorem translation_conjugates_flow (g : Geometry) (hg : ValidGeometry g) (s : S
       liveFlow g s t (shiftConfig g (a 0) (a' 0) Z) = shiftConfig g (a t) (a' t) (liveFlow g s t Z)) ∧
     ∀ t : ℝ, 0 ≤ t →
       killedFlow g s t (shiftConfig g (a 0) (a' 0) Z) = shiftKilled g (a t) (a' t) (killedFlow g s t Z) := by
-  sorry
+  exact PathsProofs.translation_conjugates_flow_proof g hg s a a' ha N hN Z
 
 /-- T9c (TeX L203-210): all entropy and total-variation conclusions are invariant: the law at time `t`
 of the moving system is the translate of `F_N(t)`, and relative entropy to `f_t^{⊗N}` and the total
@@ -60,7 +61,7 @@ theorem moving_laws (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ : �
         tvDist (marginal g hk ((movingInitial g β ρ N a a').map (killedFlow g s t)))
             (movingReference g β ρ k a a' t) =
           tvDist (marginal g hk (F g s β ρ N t)) (Q g β ρ k) := by
-  sorry
+  exact PathsProofs.moving_laws_proof g hg s β Cρ hβ hCρ ρ heq a a' ha N hN
 
 /-- T9d: the path error, the close-encounter events and the tagged events of the moving system equal
 those of the static system (for paths alive on `[0,T]`), so `eq:paths`, `eq:min`, `eq:tag` hold
@@ -73,6 +74,6 @@ theorem moving_path_invariance (g : Geometry) (hg : ValidGeometry g) (s : Sign) 
     (∀ b : ℝ, closeBad g s T b (shiftConfig g (a 0) (a' 0) Z) ↔ closeBad g s T b Z) ∧
     ∀ (i : Fin N) (b : ℝ), taggedBad g s i T b (shiftConfig g (a 0) (a' 0) Z) ↔
       taggedBad g s i T b Z := by
-  sorry
+  exact PathsProofs.moving_path_invariance_proof g hg s ρ a a' ha N hN T hT Z hs
 
 end ThermalChaos

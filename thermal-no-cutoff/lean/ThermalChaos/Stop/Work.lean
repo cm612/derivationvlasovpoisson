@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.WorkEst.LowEnergy
 public import ThermalChaos.Stop.Velocity.RelEnergy
 public import ThermalChaos.Stop.Moments
 public import ThermalChaos.Stop.Defs
@@ -59,8 +60,8 @@ theorem lowEnergy_work (g : Geometry) (hg : ValidGeometry g) (s : Sign) (a : ℝ
     ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ (M A T : ℝ) (Z : Config g N),
       Z ∈ exitEvent g s a ρ M A T N (fun _ Y => LowEnergy g s Y) →
         ∃ t : ℝ, 0 ≤ t ∧ t ≤ T ∧ stopTime g s a ρ M A Z = ENNReal.ofReal t ∧
-          1 ≤ ∫⁻ u in Icc 0 t, workDensity g s (liveFlow g s u Z) := by
-  sorry
+          1 ≤ ∫⁻ u in Icc 0 t, workDensity g s (liveFlow g s u Z) :=
+  StopProofs.lowEnergy_work_proof g hg s a
 
 /-- A7e (TeX L631-636): the probability of exit through (iii) is `≤ C(1+T) e^{C M e^{AT}}/N`
 (`N² q³ = 1/N`).  Proof route: `lowEnergy_work` and Markov's inequality, Tonelli to exchange `∫ dt`
