@@ -803,7 +803,7 @@ theorem active_card_decomposition {N : ℕ} (b : PhysicalBlock N) (es : List (Gr
 
 /-- (BE2) Velocity entries are paid by the mixed impulse (disjoint label sets, hypothesis of `block_entry_count` for each entry): `H · velocityCount es t ≤ Cext · mixedImpulse b es t`
 (`∑_e ∫_0^{e.time} ∑_{i active} ∑_{l ∈ e.labels, l ∉ active, dist ≤ gR} F ≤ mixedImpulse b es t`, since the sets `e.labels` are pairwise disjoint and `e.time ≤ t`). -/
-theorem velocity_count_bound {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (hes : EntryTraceValid b es) (t Cext : ℝ) (hext : 0 < Cext)
+theorem velocity_count_bound {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (hes : EntryTraceValid b es) (hσ : 0 < b.σ) (hσ' : b.σ < 1) (t Cext : ℝ) (hext : 0 < Cext)
     (hcharge : ∀ e ∈ es, e.time ≤ t → ∀ j, e.cause = EntryCause.velocity j →
         blockH N ≤ Cext*(∫ u in Icc 0 e.time, ∑ i ∈ blockActive b es u, ∑ l ∈ e.labels.filter (fun l =>
             l ∉ blockActive b es u ∧ pairDist (blockPath b u) i l ≤ groupRadius N), physicalPairForce b.δ b.σ (blockPath b u) i l)) :

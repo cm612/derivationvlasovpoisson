@@ -80,7 +80,7 @@ theorem half_sum_dominates {ι : Type*} [Fintype ι] {E : Type*} [NormedAddCommG
   linarith
 
 /-- `logScale N ≥ 1` for `N ≥ 2`. -/
-theorem logScale_ge_one {N : ℕ} (hN : 2 ≤ N) : 1 ≤ logScale N := by
+theorem logScale_ge_one' {N : ℕ} (hN : 2 ≤ N) : 1 ≤ logScale N := by
   unfold logScale
   have h4 : Real.log 4 = 2 * Real.log 2 := by
     rw [show (4:ℝ) = 2^2 by norm_num, Real.log_pow]; norm_num
@@ -99,7 +99,7 @@ theorem retained_list_bookkeeping (Cm Cvt Cstep Ccomp : ℝ) (K Kstep : ℕ) (hC
           Ccomp*logScale N*(Cstep*logScale N^Kstep*likelihoodScale δ N) ≤
         Cdel*logScale N^Kdel*likelihoodScale δ N := by
   refine ⟨Cm*Cvt + Ccomp*Cstep + 1, by positivity, max K Kstep + 1, fun δ N m hN hm => ?_⟩
-  have hL1 : 1 ≤ logScale N := logScale_ge_one hN
+  have hL1 : 1 ≤ logScale N := logScale_ge_one' hN
   have hL0 : 0 ≤ logScale N := by linarith
   have hθ : 0 ≤ likelihoodScale δ N := by unfold likelihoodScale; positivity
   have hpK : logScale N^(K+1) ≤ logScale N^(max K Kstep + 1) :=
