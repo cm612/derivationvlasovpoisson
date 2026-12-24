@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.ListCounts
 public import ChaosF.Section3.Proofs.OneList
 public import ChaosF.Section3.Proofs.GroupVisitFinal
 public import ChaosF.Section3.Proofs.VisitCounts
@@ -59,8 +60,8 @@ theorem group_visit_mean (T pad Cf cf K c₁ : ℝ) (hK : 0 < K) (hc₁ : 0 < c�
 theorem list_counts (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ Ca : ℝ, 0 < Ca ∧ ∀ K κ c₁ : ℝ, 0 < K → 0 < κ → κ ≤ 1 → 0 < c₁ → ∀ m m₀ : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T, ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ ListOK φ t₀ Z O m m₀ K κ c₁ C := by
-  sorry
+        ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧ ListOK φ t₀ Z O m m₀ K κ c₁ C :=
+  ChaosF.Proofs.list_counts_proof T pad Cf cf a ha
 
 /-- The one-visit test for lists of at most `k` tests, without omission: a binomial tail with a factor `L⁴` beats the `exp(O(k L))` lists on polynomial grids (L2738-2750). -/
 theorem one_list_counts (T pad Cf cf a K C₁ : ℝ) (ha : 0 < a) (hK : 0 < K) (hC₁ : 1 ≤ C₁) (m : ℕ) :

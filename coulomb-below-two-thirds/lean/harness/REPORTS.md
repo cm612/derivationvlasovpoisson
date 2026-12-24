@@ -636,8 +636,108 @@ W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to
 W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
 
 W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
+
+W1: `CoarseKernelBounds.lean` establishes J, B, C nonnegativity and symmetry and exact uniform conditional J mean ≤ K C A³ q τ ρ via occupation Tonelli. All seven lemmas standard axioms only.
 ### P — S5.piece_derivatives: actual density C³ spatial jets checked (2026-12-24)
 
 `IntegralJets.lean` (four declarations): local integrable envelopes, dominated joint continuity, and the exact spatial differentiation-under-integral jet step; valid with merely continuous dependence on time. `SpatialDensityJets.lean` (eleven declarations): smooth spatial partials through order three of the phase density, jointly continuous on the padded time window, exponential decay for each, and a continuous time clamp equal to identity on the half window. `DensityIntegralJets.lean` (four declarations): apply the exact integration step three times to the velocity integral, yielding `clampedDensity_jets`: the two Jet2 conditions for density and its derivative, and the exponential spatial envelope for all four nested jets. No stronger differentiability/decay than ChaosData assumed.
 
 Ordinary pinned `lake build ChaosF.Section5.Proofs.DensityIntegralJets` succeeded (6604 jobs), nineteen named declarations audited with only the standard three axioms. The Coulomb convolution step is under checking, followed by lag-rescaled kinetic field/flow and chain estimates. No changes to root files.
+
+W1: `CoarsePhaseMass.lean` proves a uniform spatial-velocity box mass ≤ K C c_ball² r³u³ under transported coarse mark laws. Both standard axioms only.
+
+W1: `CoarseShells.lean` generic dyadic inverse-power bound on a truncated ball under arbitrary spatial cubic mass with a restriction S (for relative-speed restriction). Handles powers 2 and 3. Standard axioms only.
+
+W1: `CoarseTimeKernel.lean` proves exact whole-line integral 3r⁴ of a measurable lag majorant controlling the min(r³,r⁶/|t−u|³) joint mass, and translation-invariant bounded interval integral. All six lemmas standard axioms only.
+
+W1: `CoarseShellBounds.lean` specializes dyadic shell integration to inverse-square ≤16 M ρ and inverse-cube ≤8 M(log₂(ρ/R)+2). Both standard axioms only.
+
+W1: `CoarseSecondOccupation.lean` proves the abstract Tonelli for second occupation and the complete short Vlasov path bound E[length²] ≤ 3 K (C₁+64C c_ball²) τ r⁴ under either coarse law. All exact hypotheses checked, standard axioms only. This can be reused for Part B shell-time exponent if needed.
+### P — S5.piece_derivatives: Coulomb field and rescaled flow (2026-12-24)
+
+Three more checked proof modules: `FieldIntegralJets.lean` proves `clampedField_jets` by three exact differentiations under the actual Coulomb convolution, with locally integrable Coulomb/exponential envelopes and uniform spatial derivative bounds from ChaosData; `Jet3Operations.lean` packages jointly continuous spatial C³ jets and their closure under time reparametrisation, sums, products and linear pre/postcomposition; `LagKinetic.lean` proves `lagKinetic_flow_uniform`, the unit-forward-time C³ flow theorem for the field (w, v E(t+v u,v x)), uniformly for 0≤v≤1. The bound has no dependence on absolute velocities or positions.
+
+All three modules individually elaborated with pinned Lean and the actual project imports, and all 24 named declarations audited using `#print axioms` in /tmp/LagKineticAudit.lean, only the three standard axioms. Ordinary Lake reconstruction also started. Next: identify the rescaled flow with the actual reference flow, control the projected derivatives after scaled launch shifts, and complete the differentiated primitive estimates. Root remains open.
+
+### P — S5.piece_derivatives: actual characteristic equivalence and sharp lag-scaled derivatives (2026-12-24)
+
+`LagReference.lean`: `lagReference_match` identifies the unit-time scaled solution with the actual reference characteristic on the padded window by ODE uniqueness. `LagReferenceBounds.lean`: `lagReference_bounds` gives spatial C³ of the actual map e ↦ Φ(t+u,t,z+(h e_x,e_v)), and for each n=1,2,3 the position derivative ≤ B v, velocity derivative ≤ B, for 0≤u≤v, 0≤h≤v≤1, with B uniform in every starting mark. Exact affine scaling eliminates any absolute-velocity assumption.
+
+Both modules elaborated using pinned Lean on the actual narrow imports, and both theorems audited in /tmp/LagReferenceAudit.lean: standard axioms only. The preceding three modules also passed ordinary Lake (6650 jobs). Remaining for the root: time regularity/measurability of spatial jets for integration, and the differentiated kernel and projection estimates. No root statements altered.
+
+### P — S5.piece_derivatives: exact C³ integration and projection derivatives (2026-12-24)
+
+`SpatialJetMeasurable.lean` proves `measurable_spatial_fderiv`: measurability of parameter slices is propagated to spatial derivatives by finite-basis difference quotients. `SpatialJetIntegral.lean` proves `integral_spatial_step` under merely parameter measurability. `SpatialIntegralC3.lean` proves `integral_spatial_C3`, with C³ of the finite integral and the exact sharp bound by the integral of each derivative norm. Thus no joint time continuity of the third derivative is needed. `ShellProjectionJets.lean` proves `shellProjection_jets`: for a measurable bounded shell kernel supported in |x|≤R, all spatial derivatives through order three of the actual forceMean are bounded by D B sp_C0 R³, transferring derivatives to the density. This is the full needed gain of the projection.
+
+Pinned direct Lean elaboration on actual imports passed for each of the four modules. All four theorem declarations checked in /tmp/SpatialIntegralAudit.lean, standard axioms only. Remaining: chain/product estimates for the raw score and force projection, and final primitive assembly.
+
+W1: `CoarseFirstRows.lean` proves the uniform conditional B mean ≤ qτ²(8 K C log₂(1/R)+O(1)) with exact constants, via cubic dyadic shell integral and Tonelli. Includes reusable bounded integrand time-mean lemma. All standard axioms only.
+
+W1: `CoarseRelativeVelocity.lean` proves a uniform relative velocity variation bound on visiting short reference paths with arbitrary initial marks; slow incoming speed ≤u stays ≤2u at visit when 2Cτρ≤u/4. Both standard axioms only.
+W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expectation, then exact Cw conditional first moment ≤ qτ² × const (Y+Yv Uv³); assumptions on scales explicit. Both standard axioms only.
+### P — S5.piece_derivatives: full pointwise differentiated centred-score bound (2026-12-24)
+
+Six new checked modules. `ShellProductBounds.lean` proves the sharp weighted Leibniz bound: a derivative hitting the score gains one ell, while the zeroth score retains its relative-velocity gain. `ShellChainBounds.lean` proves the order-three scale-ratio chain bound. `ShellRawJets.lean` proves the relative score estimate and all raw shell derivatives, including exact vanishing outside the enlarged original ball (local vanishing implies vanishing derivatives). `ShellCentredJets.lean` proves all derivatives of one pulled-back centring projection. `PiecePathJets.lean` lifts the actual lag-scaled characteristics to the joint two-mark increment space. `PiecePointwiseJets.lean` proves `piece_centred_jets`, the combined sharp derivative estimate and C³ of the actual centred integrand, with the original A=12 visit weight and additional spatial-mass term O(B r³).
+
+Pinned direct builds and all seven exact named declarations checked with `#print axioms` in /tmp/PieceChainAudit.lean: only standard axioms. The last lag-integral assembly and specialization to frozen scales are being checked now; no changes to frozen statements.
+
+W1: `CoarseVisitCap.lean` proves L_r (r/τ+‖relative velocity at any visit‖) ≤16r, combining slow/fast visit-length cap with the visiting relative-velocity variation bound. Both standard axioms only.
+
+W1: `CoarseInverseVelocity.lean` proves instantaneous inverse-cube regularized relative speed on a spatial radius r ball has expected value ≤ K r³[8 C c_ball²(log₂(1/a)+2)+Cmass], where a is the velocity cutoff. Standard axioms only.
+
+W1: `CoarseFourthOccupation.lean` proves E[L_r⁴] ≤ const K τ r⁶(1+log₂(1/R)) uniformly for r≥R, τ≤1, by regularized instantaneous inverse-cube speed and phase density, no velocity mesh or Jacobian. Includes large radii via trivial length bound. Both standard axioms only.
+
+W1: `CoarseMomentSum.lean` proves finite Minkowski inequality for arbitrary integer p≥1 nonnegative functions, moment scale K (sum a_i)^p. Standard axioms only; will assemble the fourth and second row moments from the occupation estimates.
+
+W1: `CoarseTimeShells.lean` proves the dyadic time-integrated inverse spatial kernel p-moment bound from arbitrary occupation p-moment scales; one extra entry handles distances >1. Standard axioms only. For Team B: P3 `local_position_secant` is force-independent; adapt to HasDerivWithinAt and use IsVlasovFrame.pushes_measure at earlier time; velocity fiber diameter ≤4a/Δ gives O((a/Δ)^3) without measurable center. `coarse_occupation_second` gives O(cell_length a^4); patch finitely many short cells via (Σ L_j)^2 ≤ m Σ L_j². Source-level adapter, not a verified Part B port.
+### W2 - Frozen conditional second moment
+
+`ChaosF.Section6.Proofs.FrozenSecond` proves the exact frozen `S6.frozen_second` statement, unchanged. Import that module and close the body with
+`exact ChaosF.S6.frozen_second_proof P hP Bs T pad Cf cf A hA C m`.
+The exact frozen declaration with this closing term was replayed with pinned Lean; its only axioms are `propext`, `Classical.choice`, and `Quot.sound` (no `sorryAx`). No unproved nodes are used. In particular the conditional first-moment bound applies the already-proved product probe to a singleton with the other offsets fixed. The dyadic occupation caps and the saturated velocity factor then give the second moment with one logarithm. Beginning `restore_step` next.
+### P — S5.piece_derivatives COMPLETE (2026-12-24)
+
+`PieceIntegralJets.lean`, `PieceDerivativeParameters.lean`: `piece_integral_jets` performs the exact weighted lag integration with the original visit weight, using bounded spatial jets globally for differentiation under the integral, and the sharp co-moving pointwise estimates on the required increment ball. `piece_derivative_parameters` specializes the constants and scales uniformly over Env.Good. No hypothesis has been strengthened; the large absolute velocities never enter the estimates.
+
+Pinned Lean direct elaboration on the actual narrow imports passed. `#print axioms` of both helpers and of the exact frozen root statement, with the unchanged Piece definitions copied into the independent scratch audit /tmp/PieceFullAudit.lean, reports only propext, Classical.choice (printed as choice in the namespace open Classical), Quot.sound. No sorryAx. I did not rebuild the unrelated StepNodes dependency graph on this disk. The integration checker can close the frozen root by importing `ChaosF.Section5.Proofs.PieceDerivativeParameters`, adding `set_option backward.isDefEq.respectTransparency false in` immediately before the declaration if needed, and replacing its proof with the following exact checked term:
+
+```lean
+:= by
+  obtain ⟨N₁,hc⟩ := ChaosF.Proofs.piece_centring_proof T pad Cf cf
+  obtain ⟨C,hC,N₂,hv⟩ := ChaosF.Proofs.piece_derivative_parameters Bs T pad Cf cf
+  refine ⟨12,C,by norm_num,hC,max N₁ N₂,?_⟩
+  intro E hE hT N hN h2 Q hQ t ht
+  have hn : 0 < (N:ℝ) := by exact_mod_cast (show 0<N by omega)
+  have hr := (Real.rpow_pos_of_pos hn (-5:ℝ)).trans_le hQ.low
+  obtain ⟨hv₀,hv₀v,hvp,hvτ⟩ := ChaosF.Proofs.visit_lag_params N h2 Q.v₀ Q.v hQ.lag
+  have hKc := hQ.shell.smooth.continuous
+  have hKodd (x : Pos) : Q.K (-x) = -Q.K x := by
+    obtain ⟨g,hg⟩ := hQ.shell.radial
+    rw [hg (-x),hg x,norm_neg,smul_neg]
+  have hKb (x : Pos) : ‖Q.K x‖ ≤ Bs 0*((max Q.r (scRho N))^2)⁻¹ := by
+    simpa only [norm_iteratedFDeriv_zero,pow_zero,one_mul] using hQ.shell.bounds 0 x
+  have hM : ∃ M : ℝ, 0≤M ∧ ∀ x, ‖Q.K x‖≤M := by
+    refine ⟨max 0 (Bs 0)*((max Q.r (scRho N))^2)⁻¹,by positivity,fun x=>(hKb x).trans ?_⟩
+    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
+  have hp := hc E hE hT N (by omega) h2 Q.K hKc hKodd hM t ht Q.v₀ Q.v hv₀ hv₀v hvτ
+  have hP : (fun z z' : Phase => charge N*∫ u in Q.v₀..Q.v,
+    (1-u/scTau N)*centredScore E.f Q.K (t+u) (E.φ (t+u) t z) (E.φ (t+u) t z')) = Q.P E N t := by
+    funext z z'; rfl
+  rw [hP] at hp
+  refine ⟨hp.1,hp.2.1,hp.2.2,?_⟩
+  intro z z'
+  have hval := hv E hE hT N (by omega) h2 t ht Q.r Q.v₀ Q.v hr hQ.lag
+    Q.K (hQ.shell.smooth.of_le (by simp)) hKodd (fun j _ x=>hQ.shell.bounds j x) hQ.shell.support z z'
+  have hm : Q.m N/N = scTau N*Q.r^2 := by unfold Piece.m; field_simp
+  unfold Piece.F Piece.U Piece.ar Piece.I Piece.ell
+  rw [hm]
+  simpa only [Piece.P,ChaosF.S3.ref,bracket,mul_assoc] using hval
+
+
+```
+
+Next: S5.mid_split.
+
+### P — S5.mid_split: logarithmic dyadic indices and all-order shell bounds (2026-12-24)
+
+Four new independently checked modules: `MidDyadicCount.lean` proves a logarithmic dyadic count plus minimal stopping indices in both directions; `MidDyadicScales.lean` specializes to J≤13L and K≤5L for the frozen shell and lag scales; `MidShellBump.lean` proves smoothness at the origin, support, exact derivative vanishing and bounded derivatives of the annular cutoff at every order; `MidShellBounds.lean` proves the full uniform derivative sequence of the dyadic shell force with the required max(r,ρ) denominator, radiality and support, without assuming monotonicity of χ. All twelve named declarations audited by pinned Lean in /tmp/MidShellAudit.lean, standard axioms only. Remaining: finite telescoping in kernel and lag, tiny-ball remainder and root assembly.
