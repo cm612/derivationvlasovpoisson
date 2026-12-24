@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.FlowDefs
 public import ThermalChaos.Infra.Green
 public import CoulombCutoff.Infra.Flow.Liouville
 public import CoulombCutoff.Infra.Flow.Density
@@ -41,17 +42,6 @@ theorem finite_lifetime_close (g : Geometry) (hg : ValidGeometry g) (s : Sign)
       ∃ i j : Fin N, i ≠ j ∧
         distance g (liveLift g s t Z i).1 (liveLift g s t Z j).1 < b := by
   sorry
-
-def survivalDomain (g : Geometry) (s : Sign) (N : ℕ) (t : ℝ) : Set (Config g N) :=
-  {Z | survives g s t Z}
-
-noncomputable def survivalImage (g : Geometry) (s : Sign) (N : ℕ) (t : ℝ) : Set (Config g N) :=
-  liveFlow g s t '' survivalDomain g s N t
-
-noncomputable def inverseLive (g : Geometry) (s : Sign) (N : ℕ) (t : ℝ)
-    (Y : Config g N) : Config g N := by
-  classical
-  exact if h : Y ∈ survivalImage g s N t then Classical.choose h else Y
 
 /-- F2: measurable, symmetric lifetime and cemetery flow for the canonical
 cell. Openness and smoothness used on lifts/patches, not across the cell seam. -/

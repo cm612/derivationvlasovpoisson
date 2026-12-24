@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.OneSidedDefs
 public import ThermalChaos.Infra.Green
 
 @[expose] public section
@@ -7,35 +8,6 @@ open MeasureTheory Set
 open scoped ENNReal
 
 universe u
-
-/-- P1: all row bounds finite, with mean b and second moment v uniform in mark.
-No assumption that h itself is uniformly bounded. -/
-structure KernelData {α : Type u} [MeasurableSpace α] (ν : Measure α)
-    (h : α → α → ℝ) (b v : ℝ) : Prop where
-  b_nonneg : 0 ≤ b
-  v_nonneg : 0 ≤ v
-  measurable : Measurable (Function.uncurry h)
-  symmetric : ∀ x y, h x y=h y x
-  nonneg : ∀ x y, 0 ≤ h x y
-  rowInt : ∀ x, Integrable (h x) ν
-  rowSqInt : ∀ x, Integrable (fun y => (h x y)^2) ν
-  rowBound : ∀ x, rowMean ν h x ≤ b
-  rowSqBound : ∀ x, (∫ y, (h x y)^2 ∂ν) ≤ v
-
-noncomputable def psi (x : ℝ) : ℝ := Real.sqrt (1+x^2)-1
-
-noncomputable def zStep {α : Type u} [MeasurableSpace α] (ν : Measure α)
-    (h : α → α → ℝ) (N : ℕ) (lam : ℝ) {n : ℕ} (X : Fin n → α)
-    (m : Fin n) (y : α) : ℝ :=
-  2*lam*q N * ∑ i ∈ Finset.Iio m, centered ν h (X i) y
-
-def restrictedEvent {α : Type u} [MeasurableSpace α] (ν : Measure α)
-    (h : α → α → ℝ) (N : ℕ) (lam Λ : ℝ) (n : ℕ) : Set (Fin n → α) :=
-  {X | ∀ m, zStep ν h N lam X m (X m) ≤ Λ}
-
-noncomputable def remainder {α : Type u} [MeasurableSpace α] (ν : Measure α)
-    (h : α → α → ℝ) (N : ℕ) (lam : ℝ) {n : ℕ} (X : Fin n → α) : ℝ :=
-  ∑ m, ∫ y, psi (zStep ν h N lam X m y) ∂ν
 
 /-- P1: the exact scalar inequality and convex differentiable remainder. -/
 theorem psi_facts (Λ : ℝ) (hΛ : 1 ≤ Λ) :
@@ -79,10 +51,6 @@ theorem remainder_expectation {α : Type u} [MeasurableSpace α] (ν : Measure �
     (∫ X, remainder ν h N lam X ∂(Measure.pi fun _ : Fin n => ν)) ≤ 32*lam^2*v := by
   sorry
 
-noncomputable def replacementProxy {α : Type u} [MeasurableSpace α] (ν : Measure α)
-    {n : ℕ} (F : (Fin n → α) → ℝ) (X : Fin n → α) : ℝ :=
-  ∑ i, ∫ y, (max (F X - F (Function.update X i y)) 0)^2 ∂ν
-
 /-- P3: one-sided self-bounding proxy from convexity and the row mean b. -/
 theorem remainder_proxy :
     ∃ C : ℝ, 0 < C ∧ ∀ (α : Type u) [MeasurableSpace α] (ν : Measure α)
@@ -91,11 +59,6 @@ theorem remainder_proxy :
       ∀ X : Fin n → α,
         replacementProxy ν (remainder ν h N lam) X ≤ C*|lam| *b*remainder ν h N lam X := by
   sorry
-
-noncomputable def entropyFunctional {α : Type u} [MeasurableSpace α]
-    (P : Measure α) (Y : α → ℝ) : ℝ :=
-  (∫ x, Y x * Real.log (Y x) ∂P) -
-    (∫ x, Y x ∂P) * Real.log (∫ x, Y x ∂P)
 
 /-- P4: entropy tensorisation proved by elementary conditional Jensen.
 Bounded positive Y with uniform positive lower bound makes every integral genuine;

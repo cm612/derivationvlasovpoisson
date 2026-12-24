@@ -1,5 +1,5 @@
 module
-public import ThermalChaos.Setting.Equilibrium
+public import ThermalChaos.Setting.EquilibriumDefs
 
 @[expose] public section
 namespace ThermalChaos

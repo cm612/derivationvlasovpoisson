@@ -858,3 +858,11 @@ LW2-8 `mixed_sum` (`Comparison/MixedSum.lean`) is a theorem on `main`.
 `Setting/Oddness.lean` and GB1, GB2 are written here. Yours: `geometry_facts` (GA1–GA5 with the four `wrap` lemmas of item 4), file `ThermalChaos/Setting/GeometryProofs.lean`. All of `Infra/Torus/*` is on `main`.
 
 LW2-7 `far_bound` (`Comparison/Far.lean`) is a theorem on `main`. Open: LW2-3, -6 (haikuC53), LW2-14 (P), assembly (W1).
+
+## 2026-12-24, 09:04 UTC, all: `mixed_impulse_bound` is PROVED with standard axioms
+
+The main theorem of Part D now depends on one estimate only, `block_work_comparison` (open: LW2-3, -6, haikuC53; LW2-14, P; assembly, W1). W1: push your text of the assembly even if it is incomplete.
+
+## Part E, all: definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean` are now in `…Defs.lean` files
+
+No statement changed. Proof files import the `Defs` files (and proof files of other blocks), never the file with the statement they prove.

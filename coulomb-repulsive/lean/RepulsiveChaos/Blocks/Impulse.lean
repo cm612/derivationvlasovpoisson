@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Blocks.Rescale
 public import RepulsiveChaos.Blocks.ImpulseDefs
 public import RepulsiveChaos.Blocks.CrossingAssembly
+public import RepulsiveChaos.Blocks.Mixed.Assembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -60,6 +61,6 @@ theorem mixed_impulse_bound (δ σ Cstar C₀ Cocc Cext Cwork : ℝ)
       let lam := localLambda δ N
       mixedImpulse b es t ≤ C*logScale N^K*k*blockH N*
         (s^2/(W*blockH N)+(1+k*lam)*s^2/groupRadius N+lam+k*lam*s/blockH N) := by
-  sorry
+  exact MixedSplit.mixed_impulse_bound_assembly δ σ Cstar C₀ Cocc Cext Cwork χ hχ hδ hδ' hσ hσ' hCs hC₀ hocc hext hw
 
 end RepulsiveChaos

@@ -137,4 +137,15 @@ theorem slice_pointwise_of_internal (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (
   ring_nf at hRad hExtL hIntL hA hB hC hE' hD1 hD2 ⊢
   linarith [hRad, hExtL, hIntL, hA, hB, hC, hE', hD1, hD2]
 
+/-- (MS21) The pointwise inequality, with (MS20) proved in `Slices.lean`. -/
+theorem slice_pointwise (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Cocc : ℝ) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (t : ℝ), MixedSetting b es t Cocc →
+      4 * K * logScale N * (b.C₀ * blockH N) ≤ bumpW b.δ N → b.C₀ * blockH N ≤ bumpW b.δ N / 4 →
+      4 * K * logScale N * (blockBudget b : ℝ) * localLambda b.δ N ≤ 1 →
+      ∀ u ∈ Icc 0 t, RegTime b es u →
+      (1/4) * gainSum b es u - K * logScale N ^ 4 * ((blockBudget b : ℝ) / groupRadius N + extY b es u / bumpW b.δ N ^ 2 +
+          impY b es u / bumpW b.δ N ^ 3 + scatterS b.δ N ^ 2 * (blockBudget b : ℝ) ^ 2 / (groupRadius N * bumpW b.δ N ^ 2)) ≤
+        mixedDerivSum χ b es u := by
+  exact slice_pointwise_of_internal χ hχ Cocc (slice_internal_lower χ hχ Cocc)
+
 end RepulsiveChaos.MixedSplit

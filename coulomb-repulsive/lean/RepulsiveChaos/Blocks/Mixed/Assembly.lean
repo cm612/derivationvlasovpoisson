@@ -1,9 +1,10 @@
 module
 public import RepulsiveChaos.Blocks.Mixed.Exchange
+public import RepulsiveChaos.Blocks.Mixed.Pointwise
 public import RepulsiveChaos.Blocks.MixedScale
 
 /-! Assembly of the mixed integral inequality (MS27) from the pointwise inequality (MS21, `slice_pointwise`,
-a hypothesis until `Mixed/Slices.lean` exists), the exchange (MS23), the error integrands (MS24),
+a hypothesis of the `_of_slice` forms, proved in `Mixed/Pointwise.lean`), the exchange (MS23), the error integrands (MS24),
 the endpoint bound (`mixed_endpoint_and_rows`) and the smallness conditions (MS25). -/
 
 @[expose] public section
@@ -293,5 +294,45 @@ theorem mixed_impulse_bound_assembly_of_slice (δ σ Cstar C₀ Cocc Cext Cwork 
   have hCL : 0 ≤ C27 * logScale N ^ K := mul_nonneg hC27.le (pow_nonneg hL0 K)
   refine le_trans hmain' ((mul_le_mul_of_nonneg_left hsa hCL).trans (le_of_eq ?_))
   ring
+
+/-- (MS27) The integrated inequality. -/
+theorem mixed_integral_inequality (δ σ Cstar C₀ Cocc Cext : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hδ : 0 < δ) (hδ' : δ ≤ 1/100)
+    (hσ : σ ≤ 1) (hocc : 0 < Cocc) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ b : PhysicalBlock N, b.δ = δ → b.σ = σ → b.Cstar = Cstar → b.C₀ = C₀ →
+      b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N → ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
+      (blockActive b es t).card ≤ blockBudget b → RegularOccupation b es t Cocc →
+      (∀ u ∈ Icc 0 t, ∀ x : Pos, ((Finset.univ.filter (fun j => j ∉ initialBlockSet b ∧
+            ‖x-continuedPosition b es u j‖ ≤ 2*groupRadius N)).card:ℝ) ≤ Cocc*(logScale N)^3) →
+      mixedImpulse b es t ≤ C*logScale N^K*
+        ((scatterS δ N)^2*(blockBudget b:ℝ)/bumpW δ N + (scatterS δ N)^2*(blockBudget b:ℝ)*blockH N/groupRadius N +
+          (scatterS δ N)^2*blockExterior b es t/(bumpW δ N)^2 + (scatterS δ N)^2*blockImpulse b es t/(bumpW δ N)^3 +
+          (scatterS δ N)^4*(blockBudget b:ℝ)^2*blockH N/(groupRadius N*(bumpW δ N)^2)) := by
+  exact mixed_integral_inequality_of_slice δ σ Cstar C₀ Cocc Cext χ hχ hδ hδ' hσ hocc (slice_pointwise χ hχ Cocc)
+
+/-- (MI6) The mixed impulse bound of `Blocks/Impulse.lean`. -/
+theorem mixed_impulse_bound_assembly (δ σ Cstar C₀ Cocc Cext Cwork : ℝ)
+    (χ : ℝ → ℝ) (hχ : RadialCutoff χ)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1/100) (hσ : 0 < σ) (hσ' : σ < δ/2)
+    (hCs : 0 < Cstar) (hC₀ : 0 < C₀) (hocc : 0 < Cocc) (hext : 0 < Cext) (hw : 0 < Cwork) :
+    ∃ C : ℝ, 0 < C ∧ ∃ K N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∀ b : PhysicalBlock N, b.δ=δ → b.σ=σ → b.Cstar=Cstar → b.C₀=C₀ →
+      b.initial ∈ goodInitial δ σ → 0 ≤ b.len → b.len ≤ blockH N →
+    ∀ es, EntryTraceValid b es → ∀ t ∈ Icc 0 b.len,
+      (blockActive b es t).card ≤ blockBudget b →
+      mixedImpulse b es t ≤ blockBudget b*blockH N →
+      RegularOccupation b es t Cocc →
+      (∀ u ∈ Icc 0 t, ∀ x : Pos,
+        ((Finset.univ.filter (fun j => j ∉ initialBlockSet b ∧
+            ‖x-continuedPosition b es u j‖ ≤ 2*groupRadius N)).card:ℝ) ≤ Cocc*(logScale N)^3) →
+      blockExterior b es t ≤ Cext*blockBudget b*blockH N →
+      blockImpulse b es t ≤ Cwork*(blockBudget b:ℝ)^2*bumpW δ N*scatterS δ N →
+      let k := (blockBudget b:ℝ)
+      let W := bumpW δ N
+      let s := scatterS δ N
+      let lam := localLambda δ N
+      mixedImpulse b es t ≤ C*logScale N^K*k*blockH N*
+        (s^2/(W*blockH N)+(1+k*lam)*s^2/groupRadius N+lam+k*lam*s/blockH N) := by
+  exact mixed_impulse_bound_assembly_of_slice δ σ Cstar C₀ Cocc Cext Cwork χ hχ hδ hδ' hσ hσ' hCs hC₀ hocc hext hw
+    (slice_pointwise χ hχ Cocc)
 
 end RepulsiveChaos.MixedSplit
