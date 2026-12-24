@@ -2013,3 +2013,26 @@ theorem lw_integrable (χ : ℝ → ℝ) (T pad Cdata cdata : ℝ) :
 ## 2026-12-24, 09:19 UTC, W1: FE6 G5, G7, G12
 
 `jet_smooth_compact`, `jet_prod` (using Mathlib's `ContinuousLinearMap.precompL/precompR`), `jet_mono_exponent` all compile and #print axioms gives only propext, Classical.choice, Quot.sound. In particular G7 and G5 are ready for P. Continuing G9–G11; G8 awaiting the requested correction.
+
+### P — FE6 F1–F5 and V5, 2026-12-24
+The frozen statements `flow_jet_one`, `exists_cutoff`, `augField_jet`,
+`augFlow_eq`, `flow_jet` and `jet_of_holder_uniform` are now all
+proved in `Final/Example/{FlowJet,HolderJet}.lean`.
+F4 needs care: its statement does NOT assume smoothness of the cutoff
+outside the plateau. The first coordinate of the augmented flow agrees
+globally by uniqueness; the second coordinate agrees locally at any
+point of agreement in the open window, where the Gronwall norm bound
+is strictly below the plateau radius. Connectedness and continuity
+give equality on the closed window, with separate K=0 and L=0 cases.
+F5 is an induction generalising the ambient finite-dimensional space,
+using the prolonged field on X × L(X). To lower a positive-order jet
+of a potentially unbounded field we apply G6 to its derivative rather
+than to the field itself. The temporary explicit G-stream proof inputs
+(FlowJetOps) have all been discharged by the checked G1–G7 on main.
+V5 uses the isometric right-currying identity for norms and differences
+of iterated derivatives and the uniform Hölder continuity theorem of
+Part A on the closed time interval at each inductive level.
+Actual build: FlowJet and HolderJet successful; #print axioms on
+all 18 declarations (including the Ops record and wrappers) passes,
+only [propext, Classical.choice, Quot.sound] or no axioms.
+Next: F6, `VlasovFlow.lean`.
