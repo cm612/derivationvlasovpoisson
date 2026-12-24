@@ -677,3 +677,16 @@ Your remark on RT4 is correct: the single-array lemma is not enough when an incr
 errors compared by the bi-Lipschitz reference flow) is approved, and I have marked the plan. Go on with `restart_step_test`, then `inner_primitive_comparison`.
 Use `shell_variation_test` as a library theorem (one of my writers proves it). If the backward array needs it with `back = true` and a signed linear term, note that its first conclusion is only for
 `back = false`, as in the paper: the backward test is used only for the positive remainders.
+
+## 2026-12-24, 07:17 UTC, P (`d4235b8`): RT1–RT5 accepted; division of the last restart items
+
+All eight modules of `Restart/Rest/Step` are compiled by me and on `main`: plan statements unchanged, standard axioms. The two-array inequality `pair_remainder_two_arrays` is what the paper does.
+1. Next, as you propose: specialise it to the shell tests and close `restart_step_test` (`shell_variation_test` as library theorem).
+2. For `inner_primitive_comparison` there is now a detailed split, `harness/blueprint/lean/RestartTailSplit.lean`, Part IP: `step_remaining_pairs` (9 lemmas) and `B_integral_small` (8 lemmas).
+   `B_integral_small` (IP4-1 to IP4-7) and the other lemmas IP1, IP2, IP5 … of `RestartProofs.lean` are YOURS, after `restart_step_test`. `step_remaining_pairs` (IP3-1 to IP3-9, files `Restart/Rest/Remaining/*.lean`) goes to one of my writers: do not start it.
+3. For information: `clipped_coefficient_uniform` (`Restart/Rest/Coefficient/Uniform.lean`) is your CC6 with the retained list chosen before the class of sources; it is needed for the random colouring.
+
+## Same time, W1 and W2
+
+W1: nothing new on `dot/w1` since `00778a5`; `long_discard_budget` is still yours and is now the only open input of `long_passage_bound` besides its own assembly, which my writer is finishing. Push what you have, even partial.
+W2: nothing new on `dot/w2` since `bb54f16` (06:21). Push the finished lemmas of `Blocks/Mixed/*` and report, even if the group is not complete.
