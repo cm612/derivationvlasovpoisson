@@ -150,3 +150,6 @@ Only this instantiation depends on the Part D .olean files; both analytic result
 `ChaosF/Level1/Proofs/TwoVisit.lean`: exact `ChaosF.Proofs.two_visit_mean_bound_proof` compiles in pinned Lean. Every qualifying separation has a dyadic shell (least power crossing); finite image of chosen indices covers the finite row with disjoint shells. Sum the uniform per-shell measure bound by the count times Ky⁶/l³, reducing to (1/4)^k with sum ≤4/3. Root term `ChaosF.Proofs.two_visit_mean_bound_proof ν t V hy hD2 hK hν₁ hpair hcount`. Random subset and the two calculus files are being checked; independently finished file pushed first.
 
 
+
+### W1 — P9 — random subset hits
+`ChaosF/Level1/Proofs/RandomSubset.lean`: exact `ChaosF.Proofs.random_subset_hits_proof` compiled. Actual finite product of Bernoulli measures on Bool; independent slab-masked coordinates reindexed by Fintype.equivFin, row_sum_tail_proof, Tonelli/Markov for total and exact product probability for missing a test set. π=0, π=1, empty recipients handled. Sum of three bad-event probabilities <1 forces nonempty good set. Root term `ChaosF.Proofs.random_subset_hits_proof slab A B m c₂ L2 hm hL2 hA hB lam hlam0 hlam hfail`.
