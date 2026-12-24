@@ -1223,14 +1223,6 @@ Next: specialize the conditional second moment to the absolute envelope, then co
 ### W1 — force_difference_sum inputs
 All checked, standard axioms only: far secant for both kernels, far pair and far sum, contact Bker row and far aggregate; own full-force weighted dwell, other inner source terms, and exact refined near position identity with pair-excluded reference exterior and remaining mean share. This is the setup of manuscript S:refined, not yet the final probability/list assembly.
 
-### W1 — force_difference_sum further checked inputs
-Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
-
-### W1 — all scalar and test inputs for force_difference_sum
-Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
-
-### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
-`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
 ### W2 — `S7.sign_matchings` probability checkpoint (22:34 UTC)
 
 The deterministic part is checked on `dot/w2`: `ChaosF.S7.signed_assign_cover` turns four whole-list bounds into the exact `SignMatch` cover, with restricted induced edge colouring and unique coverage. The remaining input is not just graph colouring: it is the high-probability weighted impulse bound in each of the four rows of L9130–9416, with no source labels deleted.
@@ -1247,6 +1239,3 @@ exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 ```
 
 Next: coef_class.
-
-### W1 — regular_components inputs
-Kernel checked with only standard axioms: exact nested partition alignment, velocity variation ≤8 d_s+Cf h from the block regular estimate, free/Vlasov position control, generic graph exceptions, fast flight tube subdivision (≤2(1+|v|) chunks), narrow free-group scales, seed count and physical-to-free contact graph transfer, speed variation ≤1. Fixed test lift and frozen node assembly in verification.
