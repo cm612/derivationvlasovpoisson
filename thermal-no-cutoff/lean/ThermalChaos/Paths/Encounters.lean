@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Paths.Encounters.MinDistance
 public import ThermalChaos.Paths.Sharp
 public import ThermalChaos.Paths.Defs
 
@@ -24,8 +25,8 @@ theorem min_distance_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign
     ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∀ ρ : Position g → ℝ, Equilibrium g s β Cρ ρ →
       ∀ N : ℕ, 2 ≤ N → ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
         initialLaw g β ρ N {Z | closeBad g s T (δ / N) Z} ≤
-          ENNReal.ofReal (C * (δ + (N:ℝ)⁻¹)^α) := by
-  sorry
+          ENNReal.ofReal (C * (δ + (N:ℝ)⁻¹)^α) :=
+  PathsProofs.min_distance_probability_proof g hg s β Cρ a hβ hCρ hrow A hA hloss T hT
 
 /-- T7a (TeX L874-880): for `0 < b ≤ N^{-1/2}` both `Y` and `Y'` have mean `≤ C N b²` and variance
 `≤ C (b + N b⁴)` under `Q` (the initial product law).
