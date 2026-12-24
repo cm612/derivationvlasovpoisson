@@ -173,6 +173,7 @@
 | STEP-REST RP6 (parts), RP7 (conditional) | weighted dwell, component force, barrier, Duhamel, `edge_force_difference_of_relative` | `Step/Rest/{ForceDifference,WeightedDwell,ComponentForce,BootstrapAlgebra,BootstrapForceBound,Barrier,Duhamel}.lean` | PROVED (dot P), standard axioms |
 | FINAL-PROOFS list A, FD2-FD4, FE3 | `gronwall_integral`, `abstract_stop_bound`, `small_N_constants`, `marginal_arith`, `kl_per_particle_arith`, `linear_core_residence_proof` | `Final/Proofs/Elementary.lean` | PROVED (dot W1), standard axioms; `linear_core_residence_proof` is the proof of the frozen `linear_core_residence` of `Setting/Law.lean`, connected at the end |
 | LONG-PROOFS AF1, AF2, AC1, AC2 | `centre_normalization`, `tentpoint_time_interior`, `velocityWeight_ratio`, `group_chi_le` (`LongData`, `ObservationLower`, `groupChi` written out) | `Long/Affine/Lower.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS AC3-AC6 | `group_time_overlap`, `metricEnergy_nonneg`, `group_chi_frame_sum`, `group_kappa_sum` | `Long/Affine/{Overlap,Energy,Sums,Kappa}.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
