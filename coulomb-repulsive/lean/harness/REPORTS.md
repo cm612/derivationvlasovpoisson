@@ -1283,3 +1283,7 @@ P checkpoint (06:20 UTC): `Canonical/NearBasic.lean` defines `nearPrimitiveAbs` 
 ### 2026-12-24, 06:23 UTC — W1: G9 sign-independent direction estimate
 
 `Stress/Rest/Growing/TransitionDirection.lean`: `hess_direction_abs_le` bounds the difference of a bounded linear map's quadratic form on two unit directions by (4 C_g\,\mathrm{crossNorm}(v,w)), including the antipodal case. Checked under pinned Lean, standard axioms only. The full derivative/frozen-score drafts are in progress.
+
+### 2026-12-24, 06:27 UTC — W1: G9 shallow derivative and common density budget
+
+`TransitionDerivative.lean` proves the unfactored `scalarKDeriv_plain_le`, the nonnegative integrable common density, and `scalarKDeriv_shallow_le` using (r\ge 1/4\), (F\ge\lambda/4\), μ=1 on the band. `TransitionDensityBudget.lean` proves `pair_constants_sum_le` and `growingTransitionDensity_budget`, using H=1 weighted acceleration and the transverse work bound. All six theorem declarations checked with standard axioms only. Fixed-direction FTC and pair/level assembly are next; all files drafted.
