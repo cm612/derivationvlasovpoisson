@@ -636,3 +636,8 @@ W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to
 W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
 
 W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
+### P — S5.piece_derivatives: actual density C³ spatial jets checked (2026-12-24)
+
+`IntegralJets.lean` (four declarations): local integrable envelopes, dominated joint continuity, and the exact spatial differentiation-under-integral jet step; valid with merely continuous dependence on time. `SpatialDensityJets.lean` (eleven declarations): smooth spatial partials through order three of the phase density, jointly continuous on the padded time window, exponential decay for each, and a continuous time clamp equal to identity on the half window. `DensityIntegralJets.lean` (four declarations): apply the exact integration step three times to the velocity integral, yielding `clampedDensity_jets`: the two Jet2 conditions for density and its derivative, and the exponential spatial envelope for all four nested jets. No stronger differentiability/decay than ChaosData assumed.
+
+Ordinary pinned `lake build ChaosF.Section5.Proofs.DensityIntegralJets` succeeded (6604 jobs), nineteen named declarations audited with only the standard three axioms. The Coulomb convolution step is under checking, followed by lag-rescaled kinetic field/flow and chain estimates. No changes to root files.
