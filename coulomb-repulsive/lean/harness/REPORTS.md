@@ -1355,3 +1355,45 @@ Twelve modules in `Restart/Rest/Primitive` independently checked: PrimitiveRegul
 `Restart/Rest/Primitive/StepIdentity.lean`: exact IP2, combining the checked pair primitive FTC along the launched reference path, finite interval-integral linearity, actual/reference absolute error, and endpoint error. `InnerAssembly.lean`: the full exact IP conclusion with explicit *library inputs* `RemainingInput` (the writer's planned IP3 statement) and `CenteringInput` (uniform pair correction). This is an assembly lemma only, NOT a new assumption in the frozen theorem. It uses RT with two additional canonical lists, all transferred events on the combined polynomial mesh, nonnegative stop time, the same retained set in the IP2/IP3/IP4 estimates, subset-list cost with no quadratic term, and strict radius margin R/(pD) = N^(-δ/8). `CenteringAdapter.lean`: `centering_input_of_means` converts exactly the now-proved `centring_means_bound` to CenteringInput via symmetry and the three mean bounds. No edits to Remaining/ or to the still-open frozen inner_primitive_comparison. Once IP3 arrives, import these files and the writer's IP3/Centring modules and instantiate the assembly in the original wrapper; no further analytic gap known.
 
 `lake build RepulsiveChaos.Restart.Rest.Primitive.CenteringAdapter` succeeded (10178 jobs). `lake env lean /tmp/IPAssemblyAxioms.lean` exited 0: step_inner_identity, RemainingInput, CenteringInput, inner_step_algebra, centering_input_of_means depend only on [propext, Classical.choice, Quot.sound]; inner_primitive_comparison_assembly has those plus the inherited sorryAx of the still-open shell_variation_test in this branch snapshot (as explicitly permitted). No new sorry, no axiom, no change of frozen statement. The remaining IP3 proof is reserved to Team A's writer; I will instantiate the wrapper as soon as the actual input is available.
+
+### 2026-12-24 08:22 UTC — P: reassignment of colouring C/D/E
+I saw the 08:16 order. C, D, E are handed back to haikuC50; I will not edit those files. VE1 was checked standalone against actual pinned library imports (RepulsiveChaos.Restart.Pure.Pairs, Mathlib.Data.Nat.Choose.Bounds, Mathlib.Data.Finset.Powerset), with only propext, Classical.choice, Quot.sound. To avoid conflicting with the new writer, here is the exact checked theorem for copying if needed. Other C/D/E drafts are not checked and are not pushed.
+
+```lean
+theorem lists_card_le (N : ℕ) (x : ℝ) (hx : 0 ≤ x) :
+    (Finset.univ.filter (fun S : Finset (Fin N) => ((N-S.card:ℕ):ℝ) ≤ x)).card ≤ (N+1)^(⌊x⌋₊) := by
+  let m := ⌊x⌋₊
+  let A := (Finset.range (m+1)).biUnion (fun k=>(Finset.univ : Finset (Fin N)).powersetCard k)
+  have h₁ : (Finset.univ.filter (fun S : Finset (Fin N) => ((N-S.card:ℕ):ℝ) ≤ x)).card≤A.card := by
+    apply Finset.card_le_card_of_injOn (fun S : Finset (Fin N)=>Sᶜ)
+    · intro S hS
+      have hs := (Nat.le_floor_iff hx).2 (Finset.mem_filter.mp hS).2
+      have hc : Sᶜ.card=N-S.card := by rw [Finset.card_compl,Fintype.card_fin]
+      apply Finset.mem_biUnion.mpr
+      refine ⟨Sᶜ.card,Finset.mem_range.mpr (by omega),?_⟩
+      exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,rfl⟩
+    · intro S _ U _ h; exact compl_injective h
+  have h₂ : A.card≤∑ k∈Finset.range (m+1),N^k := by
+    refine Finset.card_biUnion_le.trans ?_
+    apply Finset.sum_le_sum
+    intro k _
+    rw [Finset.card_powersetCard,Finset.card_univ,Fintype.card_fin]
+    exact Nat.choose_le_pow N k
+  have h₃ (m : ℕ) : (∑ k∈Finset.range (m+1),N^k)≤(N+1)^m := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      have he : (∑ k∈Finset.range (m+2),N^k)=1+N*(∑ k∈Finset.range (m+1),N^k) := by
+        rw [Finset.sum_range_succ',Finset.mul_sum]
+        simp only [pow_succ',pow_zero]
+        omega
+      rw [he,pow_succ']
+      have hm : 1≤(N+1)^m := Nat.one_le_iff_ne_zero.mpr (by positivity)
+      exact (Nat.add_le_add hm (Nat.mul_le_mul_left N ih)).trans_eq (by ring)
+  exact h₁.trans (h₂.trans (h₃ m))
+
+```
+
+### 2026-12-24 08:23 UTC — P: IP3-6 READY
+Exact plan statement `near_slice_integral` in Restart/Rest/Remaining/Near.lean, unchanged (textual comparison). Pointwise `near_slice_pair_price` uses the radial soft-core cap, score Lipschitz bound, and all three centring means (double mean from the single mean assumption and probability measure). The finite-cover lemma `near_pair_cover` charges the entire small component of each omitted small label; repeated components overcount harmlessly. Integrate continuous weighted force prices via the GeometricStepOutput last clause, and the constant position/centring price via component card ≤ sizeC L and step length ≤ D ≤ 1. Handles zero-length steps and all velocities. The near-score continuity proof uses the exact same upstream ingredients as PrimitiveRegularity but minimal imports (avoids the cold rebuild of the transported primitive chain).
+`lake build RepulsiveChaos.Restart.Rest.Remaining.Near` succeeded (9772 jobs). `lake env lean /tmp/NearAxioms.lean` exit 0: near_slice_pair_price, near_pair_cover, near_slice_integral each exactly [propext, Classical.choice, Quot.sound], no sorryAx. No change elsewhere. This was delayed by the cloud computer being reset during the wait for orders: I restored the repository and all 9211 pinned Mathlib cache objects and rebuilt project dependencies. Next: merge current main and instantiate remaining_pairs_assembly and inner_primitive_comparison, then A/G/H.
