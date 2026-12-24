@@ -1,5 +1,8 @@
 module
 public import RepulsiveChaos.Likelihood.Outer.NearProof
+public import RepulsiveChaos.Likelihood.Outer.DistinctSource
+public import RepulsiveChaos.Likelihood.Outer.DistinctNumerical
+public import RepulsiveChaos.Likelihood.Outer.DistinctForce
 
 @[expose] public section
 namespace RepulsiveChaos
