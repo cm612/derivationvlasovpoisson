@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section9.Proofs.WitnessCount
+public import ChaosF.Level0.Proofs.DisjointWitness
 public import ChaosF.Section9.Proofs.WeightedSampling
 public import ChaosF.Section9.Proofs.LongParams
 public import ChaosF.Section9.LongDefs
@@ -53,7 +55,10 @@ theorem witness_count (w m : ℕ) (C₀ κ a : ℝ) (hC₀ : 0 < C₀) (hκ : 0 
         ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => ν) G ∧ ∀ Z ∈ G, ∀ c, ∀ ℰ : Finset (Fin w ↪ Fin N),
           (∀ e ∈ ℰ, (fun j => Z (e j)) ∈ W c) → (∀ e ∈ ℰ, ∀ e' ∈ ℰ, e ≠ e' → ∀ j j', e j ≠ e' j') →
             (ℰ.card : ℝ) ≤ C * (A c + likelihoodScale N / logScale N + (N : ℝ) ^ κ * μ c) := by
-  sorry
+  simpa only [SampleGood, likelihoodScale, logScale, RepulsiveChaos.logScale, one_mul] using
+    (ChaosF.Proofs.witness_count_generic (α := Phase) w m C₀ κ a (100315 * eta) hC₀ hκ ha
+      (by norm_num [eta]) (fun N ν _ support V hV hdep b =>
+        ChaosF.Proofs.disjoint_witness_tail_proof ν support V hV hdep b))
 
 /-- **The uniform counts of visits** at one time, with a small erased set (L10376-10400), for all labels. -/
 theorem tube_counts (T pad Cf cf a : ℝ) (ha : 0 < a) (m : ℕ) :

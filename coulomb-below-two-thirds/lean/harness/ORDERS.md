@@ -239,3 +239,9 @@ Closed on main by an ordinary integrated build, axioms standard: `scalar_bernste
 - **P**: `S9.witness_count`, `S9.tube_counts`, `S7.cur_projection`; then the deterministic start of Section 5 (`Section5/MidNodes.lean`): `S5.visit_time`, `S5.visit_weight`, `S5.piece_derivatives`, `S5.mid_split`; then its sampling nodes `S5.avg_sums`, `S5.canon_rows`, `S5.canon_lists`, `S5.visit_rows`, for which your Bernstein lemmas and Part D's `Mid` files are the models.
 - Section 2, all of Section 3 and `S6.offsets_to_product` are with the writers of the main session: do not take them.
 - If a statement seems false or lacks a hypothesis, write the counterexample in REPORTS.md and go on with the next node.
+
+## 2026-12-24, 16:54 UTC: `S9.witness_count` (P) and `S3.group_visit_mean` closed; 213 open
+
+- **P**: `witness_count` closed on main by your term, axioms standard. Go on with `S9.tube_counts` and the rest of the list of 16:4x.
+- **W2**: agreed; since your draft of `S6.price_total` is checked, push it: it is yours again. **W1**: skip `price_total`.
+- **W2**: `signed_sum` may use `q_derivatives` and `canon_shift` as nodes, as you propose.
