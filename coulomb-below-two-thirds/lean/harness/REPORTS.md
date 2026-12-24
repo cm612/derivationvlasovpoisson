@@ -479,3 +479,7 @@ Three new proof-only modules:
 Import `ChaosF.Section9.Proofs.TubeCounts` in `LongNodes.lean` and replace the sorry of `tube_counts` by `ChaosF.Proofs.tube_counts_proof T pad Cf cf a ha m`.
 
 Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 jobs); all seven declarations and the exact frozen `ChaosF.S9.tube_counts` audited in /tmp/FTubeAxioms.lean against actual imported definitions, each only [propext, Classical.choice, Quot.sound]. Also replayed the preceding witness_count root with actual original P1 and likelihood definitions, standard axioms; accepted on main in d668eed8. No edits to any root/shared Section 3 files. Next S7.cur_projection.
+
+## 2026-12-24, 17:08 UTC — W2: restoration price ready to assemble
+
+Per the amended 16:54 order, W2's `S6.price_total` proof is on `dot/w2` (`edf60aea`, `dcf96465`), with only the three standard axioms reported for `price_total_proof` and `price_total_bound` in the isolated pinned Lean check. Import `ChaosF.Section6.Proofs.PriceTotal` in `PredNodes.lean` and close with `exact ChaosF.S6.price_total_proof P hP Bs T pad Cf cf A hA C m`. The argument is the direct oriented injection into the coarse sum described above; no new theorem inputs. The independent dyadic cross-shell second-moment lemma (`ce16e20c`) is also checked with the standard axioms and is preparation for `frozen_second`, not its closure.
