@@ -4,7 +4,7 @@ public import ChaosF.Setting.Basic
 
 /-! # Part F: the laws `F_N(t)`, `G_t`, the logarithm `Lambda_t`, and the conclusions of Theorem `I:result` (gate F-S2)
 
-Source: `Coulomb-739.tex` L100-124 (the objects), L124-140 (`I:result`), L162-190 (trajectories and encounters).
+Source: `Coulomb-739.tex` L100-124 (the objects), L124-152 (`I:result` and the chaos corollary), L174-191 (trajectories and encounters; proved at L11335-11352).
 The architecture is that of Part D (`RepulsiveChaos/Setting/Law.lean`): the flow is the Newton flow on the good set, the
 law `F_N(t)` is the push-forward of `f_0^{⊗N}` (a measure: `Measure.map` is `0` for a non-a.e.-measurable map, so the
 conclusion contains `DensityVersion`, which says it is a probability measure with the explicit density), the density
@@ -63,7 +63,7 @@ def MainConclusion (ζ : ℝ → ℝ) (β T C c : ℝ) (f : ℝ → Phase → �
     tvDist (marginal (particleLaw (N := N) ζ β f t) m hm) (productLaw f t m) / 2 ≤
       C * Real.sqrt ((m : ℝ) * likelihoodScale N / N)
 
-/-! ## Trajectories and close encounters (L162-190, `paths:results`) -/
+/-! ## Trajectories and close encounters (L174-191, `paths:results`) -/
 
 /-- `#C(r)`: the unordered pairs `i < j` which come within distance `r` (`|X_i(t) - X_j(t)| <= r`) for some `t ∈ [0,T]`. -/
 noncomputable def encounterPairs {N : ℕ} (ζ : ℝ → ℝ) (β T r : ℝ) (Z : Config N) : Finset (Fin N × Fin N) := by
@@ -80,7 +80,10 @@ def TrajectoryGood {N : ℕ} (ζ : ℝ → ℝ) (β T C : ℝ) (φ : ℝ → ℝ
   ∀ r : ℝ, 0 ≤ r →
     ((encounterPairs ζ β T r Z).card : ℝ) ≤ C * (N : ℝ) ^ 2 * (max r (coreRadius β N)) ^ 2
 
-/-- The probability (outer measure) that `TrajectoryGood` fails is at most `C e^{-cp}`. -/
+/-- The probability (outer measure) that `TrajectoryGood` fails is at most `C e^{-cp}`.  The quantification over `φ` is not void:
+a `ReferenceFlow T pad f φ` exists for every datum of Part D's class, hence for every `ChaosData` (`ChaosData.toRepulsive`), by
+`RepulsiveChaos.referenceFlow_exists` (`Infra/Flow.lean`, with measure preservation and transport of `f`); on the padded window it is
+unique, because `E f t` is Lipschitz (time-dependent ODE uniqueness, `RepulsiveChaos.reference_local_unique`, `Infra/Flow/Reference.lean`). -/
 def TrajectoryConclusion (ζ : ℝ → ℝ) (β T pad C c : ℝ) (f : ℝ → Phase → ℝ) (N : ℕ) : Prop :=
   ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ →
     (productLaw f 0 N) {Z : Config N | ¬ TrajectoryGood ζ β T C φ Z} ≤
