@@ -1,3 +1,4 @@
+import ChaosF.Level0.Proofs.NearIdentity
 import ChaosF.Level0.Proofs.Vandermonde
 import ChaosF.Level0.Proofs.DisjointWitness
 import Mathlib
@@ -62,8 +63,8 @@ theorem near_identity_pushforward {k : ℕ} {Ω : Set (Fin k → ℝ)} (hc : Con
     (π : (Fin k → ℝ) → ℝ≥0∞) {M : ℝ≥0∞} (hM : ∀ x ∈ Ω, π x ≤ M)
     (g : (Fin k → ℝ) → ℝ≥0∞) (hg : Measurable g) :
     Set.InjOn Φ Ω ∧
-      ∫⁻ x in Ω, g (Φ x) * π x ≤ M * ENNReal.ofReal (((1 - δ) ^ k)⁻¹) * ∫⁻ y, g y := by
-  sorry
+      ∫⁻ x in Ω, g (Φ x) * π x ≤ M * ENNReal.ofReal (((1 - δ) ^ k)⁻¹) * ∫⁻ y, g y :=
+  ChaosF.Proofs.near_identity_pushforward_proof hc ho hΦ h0 h1 hD π hM g hg
 
 /-- **T4 `faa_di_bruno_scaling`**: derivatives of a kernel `K` (with `‖D^r K z‖ ≤ C_r (R+‖z‖)^{-2-r}`) composed with
 `x ↦ x + w x - X`, where `‖Dw‖ ≤ 1/2`, `‖D^a w‖ ≤ A R^{1-a}` (`2 ≤ a ≤ j`) on the ball `B(x̂,3R)`, and

@@ -1,3 +1,5 @@
+import ChaosF.Level1.Proofs.ShellSum
+import ChaosF.Level1.Proofs.TreeMean
 import ChaosF.Level1.Proofs.BoundaryVolume
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
@@ -51,8 +53,8 @@ theorem convexity_defect_hessian (φ : EuclideanSpace ℝ (Fin 2) → ℝ) (hφ 
 Route: split at the crossing index; each side is dominated by `Σ_{j≥0} 2^{-j/2} = 1/(1-2^{-1/2}) < 3.42`.  About 40 lines.
 Edges: `K = ∅` (`0`); `a` arbitrary positive; `zpow` for negative `k`.  The constant `7` is `2 · 3.42` rounded up.  [no risk] -/
 theorem shell_sum_geometric (a : ℝ) (ha : 0 < a) (K : Finset ℤ) :
-    ∑ k ∈ K, min (Real.sqrt (a * 2 ^ k)) (1 / Real.sqrt (a * 2 ^ k)) ≤ 7 := by
-  sorry
+    ∑ k ∈ K, min (Real.sqrt (a * 2 ^ k)) (1 / Real.sqrt (a * 2 ^ k)) ≤ 7 :=
+  ChaosF.Proofs.shell_sum_geometric_proof a ha K
 
 /-! ## 1.6  F102 / F101: the sub-claims of `new:prop` (L7425-8080) -/
 
@@ -102,8 +104,8 @@ theorem tree_mean_bound {α : Type u} [MeasurableSpace α] (μ : Measure α) [Is
     (θ : Fin m → α → α → ℝ≥0∞) (hθ : ∀ u, Measurable (Function.uncurry (θ u))) (ϑ : Fin m → ℝ≥0∞)
     (hmean : ∀ u z, ∫⁻ z', θ u z z' ∂μ ≤ ϑ u) :
     ∫⁻ ζ : Fin (m + 1) → α, ∏ u : Fin m, θ u (ζ (parent u)) (ζ u.succ) ∂(Measure.pi fun _ : Fin (m + 1) => μ) ≤
-      ∏ u, ϑ u := by
-  sorry
+      ∏ u, ϑ u :=
+  ChaosF.Proofs.tree_mean_bound_proof μ parent hparent θ hθ ϑ hmean
 
 /-- **1.6c `boundary_volume_bound`** ((B) boundary estimate, L7440-7470, "phase volume `v³w³` times solid angle").  In relative coordinates `(x₀, w) ∈ ℝ³ × ℝ³` at the common time `a`
 (`x₀` relative position, `w` relative velocity, straight free flight after `a`): the set of past-encounter marks (`‖x₀‖ ≤ v`, `W ≤ ‖w‖ ≤ 2W`) from which the relative path hits `B(0,z)` in the future (`∃ s ≥ 0, ‖x₀ + s w‖ ≤ z`)
