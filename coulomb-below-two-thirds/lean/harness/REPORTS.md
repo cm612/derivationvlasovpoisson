@@ -636,8 +636,20 @@ W1: `CoarseMass.lean` lifts Part D's one- and two-time spatial mass estimates to
 W1: `CoarseOccupation.lean` proves measurable one-point visit sets on any short padded interval and their mean occupation bound K C τ r³, by Tonelli and transported spatial mass. Both standard axioms only.
 
 W1: `CoarseKernels.lean` defines exact two-mark functions for Pred.Jw/Bw/Cw and proves joint measurability using the continuous clamped full-horizon reference trajectory (including extension beyond T). All six lemmas standard axioms.
+
+W1: `CoarseKernelBounds.lean` establishes J, B, C nonnegativity and symmetry and exact uniform conditional J mean ≤ K C A³ q τ ρ via occupation Tonelli. All seven lemmas standard axioms only.
 ### P — S5.piece_derivatives: actual density C³ spatial jets checked (2026-12-24)
 
 `IntegralJets.lean` (four declarations): local integrable envelopes, dominated joint continuity, and the exact spatial differentiation-under-integral jet step; valid with merely continuous dependence on time. `SpatialDensityJets.lean` (eleven declarations): smooth spatial partials through order three of the phase density, jointly continuous on the padded time window, exponential decay for each, and a continuous time clamp equal to identity on the half window. `DensityIntegralJets.lean` (four declarations): apply the exact integration step three times to the velocity integral, yielding `clampedDensity_jets`: the two Jet2 conditions for density and its derivative, and the exponential spatial envelope for all four nested jets. No stronger differentiability/decay than ChaosData assumed.
 
 Ordinary pinned `lake build ChaosF.Section5.Proofs.DensityIntegralJets` succeeded (6604 jobs), nineteen named declarations audited with only the standard three axioms. The Coulomb convolution step is under checking, followed by lag-rescaled kinetic field/flow and chain estimates. No changes to root files.
+
+W1: `CoarsePhaseMass.lean` proves a uniform spatial-velocity box mass ≤ K C c_ball² r³u³ under transported coarse mark laws. Both standard axioms only.
+
+W1: `CoarseShells.lean` generic dyadic inverse-power bound on a truncated ball under arbitrary spatial cubic mass with a restriction S (for relative-speed restriction). Handles powers 2 and 3. Standard axioms only.
+
+W1: `CoarseTimeKernel.lean` proves exact whole-line integral 3r⁴ of a measurable lag majorant controlling the min(r³,r⁶/|t−u|³) joint mass, and translation-invariant bounded interval integral. All six lemmas standard axioms only.
+
+W1: `CoarseShellBounds.lean` specializes dyadic shell integration to inverse-square ≤16 M ρ and inverse-cube ≤8 M(log₂(ρ/R)+2). Both standard axioms only.
+
+W1: `CoarseSecondOccupation.lean` proves the abstract Tonelli for second occupation and the complete short Vlasov path bound E[length²] ≤ 3 K (C₁+64C c_ball²) τ r⁴ under either coarse law. All exact hypotheses checked, standard axioms only. This can be reused for Part B shell-time exponent if needed.
