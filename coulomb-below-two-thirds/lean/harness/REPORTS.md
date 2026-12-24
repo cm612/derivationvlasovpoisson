@@ -994,3 +994,5 @@ S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Ke
 S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union bound. Kernel checked.
 
 S6.initial_sum (W1): InitialCoarseTail.lean: conditional coarse-list tail from signed matching and absolute work. Kernel checked.
+
+S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidence absorption. Kernel checked.
