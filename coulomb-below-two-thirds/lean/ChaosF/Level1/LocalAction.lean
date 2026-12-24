@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.ConvexityDefect
 import ChaosF.Level1.Proofs.ShellSum
 import ChaosF.Level1.Proofs.TreeMean
 import ChaosF.Level1.Proofs.BoundaryVolume
@@ -45,8 +46,8 @@ theorem convexity_defect_hessian (φ : EuclideanSpace ℝ (Fin 2) → ℝ) (hφ 
     0 ≤ z τ ∧ z τ ≤ 2 * θ * (1 - θ) * ‖Zi τ - Zj τ‖ ∧
       |deriv z τ| ≤ 2 * max ‖deriv Zi τ‖ ‖deriv Zj τ‖ ∧
       K Zθ τ ≤ (1 - θ) * K Zj τ + θ * K Zi τ - deriv (deriv z) τ +
-        2 * (‖deriv (deriv Zi) τ‖ + ‖deriv (deriv Zj) τ‖) := by
-  sorry
+        2 * (‖deriv (deriv Zi) τ‖ + ‖deriv (deriv Zj) τ‖) :=
+  ChaosF.Proofs.convexity_defect_hessian_proof φ hφ hconv hlip Zi Zj hZi hZj hθ τ
 
 /-- **1.5b `shell_sum_geometric`** (L5, "sum over dyadic shells", L1010-1040): the shell sums `Σ_R √(R F_R)` are geometric: with `x_k = a 2^k`, `Σ_{k ∈ K} min(√x_k, 1/√x_k) ≤ 7`, uniformly in the finite set
 `K ⊆ ℤ` and in `a > 0`.  Used with `R F(R) ≤ s² min(R/ε, ε/R)` to get `Σ_R √(R F_R) ≤ 7 s`.

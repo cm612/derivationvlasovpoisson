@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.RandomSubset
 import ChaosF.Level1.Proofs.TwoVisit
 import Mathlib
 import ChaosF.Level1.Defs
@@ -151,8 +152,8 @@ theorem random_subset_hits {T R S : Type*} [Fintype T] [DecidableEq T] [Fintype 
       ∑ s, (1 / 2 : ℝ) ^ (2 * Real.exp 1 * lam s) < 1) :
     ∃ Sel : Finset T, (∀ r, (Sel ∩ A r).Nonempty ∧ (Sel ∩ B r).Nonempty) ∧
       (Sel.card : ℝ) ≤ 4 * min 1 (L2 / m) * (Fintype.card T : ℝ) ∧
-      ∀ s, ((Sel.filter (fun t => slab t = s)).card : ℝ) < 2 * Real.exp 1 * lam s := by
-  sorry
+      ∀ s, ((Sel.filter (fun t => slab t = s)).card : ℝ) < 2 * Real.exp 1 * lam s :=
+  ChaosF.Proofs.random_subset_hits_proof slab A B m c₂ L2 hm hL2 hA hB lam hlam0 hlam hfail
 
 /-- **1.4b `case_inequality_small`** (K3 (ii), exact case `f+g-v < ξ`, L2990-3010): if `0 ≤ f, g, v`, `3v ≤ 2f - g`, `f + g - v < ξ ≤ 1/100` and `r ≥ 2`
 then `2 max(f,g) < 2r + 3g + v`.  Route: `f + 4g < 3ξ` from the two constraints, so `f < 3ξ`, `g < 3ξ`; `linarith` after `max_cases`.  10 lines.

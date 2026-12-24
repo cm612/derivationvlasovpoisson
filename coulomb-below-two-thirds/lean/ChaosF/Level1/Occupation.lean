@@ -1,3 +1,4 @@
+import ChaosF.Level1.Proofs.LineOccupation
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -69,8 +70,8 @@ theorem occupation_from_test {gA gB c intQ η Jmp A₀ A₁ a b : ℝ} (hab : a 
 Route: `‖a + s w‖ ≥ ‖w‖ |s - s*|`, `s* = -⟨a,w⟩/‖w‖²` (orthogonal projection), then `∫_ℝ (1 + ‖w‖|s-s*|/ε)^{-2} ds = 2ε/‖w‖` (`integral_comp_abs`/`integral_rpow`-type).  About 50 lines.
 Edges: `w = 0` excluded (then the integrand is constant and the bound false for long `I`); `I` unbounded: the integrand is integrable, the bound holds; Bochner integral junk avoided by integrability (`Integrable` is automatic here, stated by the proof). [no risk] -/
 theorem line_occupation_integral (ε : ℝ) (hε : 0 < ε) (a w : Pos) (hw : w ≠ 0) (lo hi : ℝ) :
-    ∫ s in Icc lo hi, (1 + ‖a + s • w‖ / ε) ^ (-(2 : ℝ)) ≤ 2 * ε / ‖w‖ := by
-  sorry
+    ∫ s in Icc lo hi, (1 + ‖a + s • w‖ / ε) ^ (-(2 : ℝ)) ≤ 2 * ε / ‖w‖ :=
+  ChaosF.Proofs.line_occupation_integral_proof ε hε a w hw lo hi
 
 /-- **1.15b `occupation_sum`** (Claim A, assembly: fast pairs by E1, slow pairs by the trivial bound): the sources `j ∈ J` are split into fast `F` (relative speed `≥ w_j`, integral `≤ 2ε/w_j`) and slow `S` (integrand `≤ 1`).  Then
 `∫_I Σ_j f_j ≤ 2ε Σ_{F} 1/w_j + |S| |I|`.  ABSTRACTED: the integrands `f_j` and the split are given; the number `|S|` and the sum `Σ 1/w_j` are bounded by the counting hypotheses (G2), (G3) of the standing good event, which is Level 2
