@@ -347,3 +347,6 @@ Both `S7.two_sided_visit` and `S7.overlap_visit` are closed with the frozen stat
 
 ### W1 — F pair_cap helper 1 (2026-12-24 16:11 UTC)
 `Section6/Proofs/PairCapAssembly.lean`: `pi_remove_pair_bound` maps every removed unordered pair to an ordered pair whose first label was deleted; injectivity uses strict ordering and symmetry. `pi_deleted_rows` multiplies the pointwise cap by number of nonzero partners and deleted labels. Both kernel checked, standard axioms only (same temporary imported definition bodies). Headline pair_cap pending analytic pair bound.
+
+### W1 — F pair_cap helper 2 (2026-12-24 16:12 UTC)
+`Section6/Proofs/PairCapOccupation.lean`: `pi_projection_occupation`, integral of `(1+|g(t)|/ε)^{-2}` ≤ 2ε/w for C¹ projection with derivative ≥w>0. Substitution and the previously checked line occupation integral. Standard axioms only. This proof imports only the original Level1 LineOccupation proof and Mathlib, so no import pruning was needed for its dependencies.
