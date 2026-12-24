@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Force.Replacement
+public import ThermalChaos.Paths.Force.MeanAssembly
 public import ThermalChaos.Chaos.LongTime
 public import Mathlib.Probability.Moments.Variance
 public import ThermalChaos.Paths.Defs
@@ -19,8 +20,8 @@ open scoped ENNReal
 theorem force_error_mean (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0 < Cρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 2 ≤ N →
       ∫⁻ X, ENNReal.ofReal (Yforce g ρ (q N) X) ∂(Measure.pi fun _ : Fin N => mu g ρ) ≤
-        ENNReal.ofReal (C * (N:ℝ)^(-(1/3 : ℝ))) := by
-  sorry
+        ENNReal.ofReal (C * (N:ℝ)^(-(1/3 : ℝ))) :=
+  PathsProofs.force_error_mean_proof g hg Cρ hCρ
 
 /-- T2a (TeX L788-795): deterministic replacement bound: replacing the position `X_i` by `y` changes
 `Y_q` by at most `C q (1 + A_i + A_i')`, `A_i' = A_i` of the replaced array (own term plus all other
