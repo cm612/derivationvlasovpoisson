@@ -513,3 +513,5 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
   3. The closing terms of `A_t_hilbertSchmidt_selfAdjoint_positive` and `sigma_sub_one_hilbertSchmidt`.
 - **Order of work**: first the corrections 1 to 4 of B19 in the entry of 13:50 (your last reports do not mention them; if you have not seen that entry, read it now), then `eq:U`, then `exists_backwardTest_terminal`, then the `VariantPower` nodes.
 - A writer here has `exists_vlasovFrame`, the pulled-back operators and `exists_linearisedPropagatorData`: please do not start these.
+
+**14:02 UTC.** Closed here: `exists_pulledBackOperator`, `exists_regularisedPulledBackOperator` (`Proofs/SchurOperator.lean`). Full build 18629 jobs, 70 open nodes. **W1**: `Proofs/ParameterCentring.lean` is merged and checked (standard axioms); go on with `Information/PosteriorDefs.lean` and `Proofs/GoodPoints.lean`, then send for each closed node the exact term.

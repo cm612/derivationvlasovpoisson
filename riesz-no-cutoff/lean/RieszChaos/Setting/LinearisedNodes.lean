@@ -4,6 +4,7 @@ public import RieszChaos.Proofs.Centring
 public import RieszChaos.Setting.Linearised
 public import RieszChaos.Proofs.KernelAdjoint
 public import RieszChaos.Proofs.Propagator
+public import RieszChaos.Proofs.SchurOperator
 
 /-!
 # The linearised equation: kernels, operators, propagator (statements)
@@ -110,7 +111,7 @@ theorem exists_vlasovFrame {α T : ℝ} {f : ℝ → Phase → ℝ}
     ∃ Φ : ℝ → ℝ → Phase → Phase, IsVlasovFrame α T f Φ := by
   sorry
 
-/-- **Open proof node (Schur boundedness of the pulled-back operator,
+/-- **(Schur boundedness of the pulled-back operator,
 Phase 3).** Under `eq:base` with `1 < α < 3`, on `t ∈ [0,T+1]` the
 pulled-back kernel defines a bounded integral operator `T_t` on
 `L²(f_0 dz)` by Schur's test (TeX 176–181). -/
@@ -118,8 +119,8 @@ theorem exists_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ) :
     ∃ Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)),
-      RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam := by
-  sorry
+      RepresentsPulledBackKernelsOn α f Φ (profileTimeInterval T) Tfam :=
+  Proofs.exists_pulledBackOperator_proof hbase hα hframe
 
 /-- **Open proof node (norm continuity of the pulled-back generator, Phase 3).**
 Under `eq:base`, the pulled-back integral operator `T_t` is norm-continuous
@@ -133,7 +134,7 @@ theorem continuousOn_pulledBackOperator {α T : ℝ} {f : ℝ → Phase → ℝ}
     ContinuousOn Tfam (profileTimeInterval T) := by
   sorry
 
-/-- **Open proof node (bounded regularised operator, Phase 3).** For
+/-- **(Bounded regularised operator, Phase 3).** For
 `χ` a smooth cutoff, `R > 0` and `t ∈ [0,T+1]`, the regularised
 pulled-back kernel defines a bounded integral operator on `L²(f_0 dz)`
 (TeX 389–393). -/
@@ -142,8 +143,8 @@ theorem exists_regularisedPulledBackOperator {α T : ℝ} {f : ℝ → Phase →
     (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R)
     {Φ : ℝ → ℝ → Phase → Phase} (hframe : IsVlasovFrame α T f Φ) :
     ∃ Tfam : ℝ → (Lp ℝ 2 (vlasovMeasure f 0) →L[ℝ] Lp ℝ 2 (vlasovMeasure f 0)),
-      RepresentsRegularisedPulledBackKernelsOn α χ R f Φ (profileTimeInterval T) Tfam := by
-  sorry
+      RepresentsRegularisedPulledBackKernelsOn α χ R f Φ (profileTimeInterval T) Tfam :=
+  Proofs.exists_regularisedPulledBackOperator_proof hbase hα hχ hR hframe
 
 /-- **Proved (propagator existence on an interval, frozen statement).** If
 `T_s` is norm-continuous on `S = [a,b]` and represented by kernels `K_s`,
