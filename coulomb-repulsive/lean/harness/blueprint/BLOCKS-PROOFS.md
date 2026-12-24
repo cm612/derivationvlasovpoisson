@@ -91,3 +91,12 @@ guard at time `0` reads `0 ≤ C₀ H < 0`. The frozen `construct_entries` has t
 **Corrections 2026-12-24 (LG4, LG7; found by haikuC37).** `phase_cap_tail` needs `0 ≤ δ`: for `1/6 - δ/8 > 1` the right side decays faster than the exponential tail of one
 particle. `heavy_batches_omit` needs `1 ≤ K`: for `K = 0` there are no two distinct sets of cardinality 0, so `hfew` holds for `m = 2`, but no cardinality is `< 0`. The frozen
 `launch_group_test` has `0 < δ`, and `K = K₀⌈L³⌉ ≥ 1` in the application.
+
+## Corrections 2026-12-24
+
+* **RC5** `pair_pass_impulse` (found by haikuC37, checked by the chief): hypotheses `0 ≤ σ`, `σ ≤ 1` added. Inside the core `|F| = ε⁻² (|x|/ε)^(1-σ)`; for `1 < σ < 2` a straight pass through the centre at speed `U` gives `2/((2-σ) ε U)` (times the charge), larger than `8/(ε U)` when `σ > 7/4`. All uses have `0 < σ < δ/2`.
+* **RC7** `exterior_from_crossing` (chief): hypothesis `b.len ≤ blockH N` added. Without it `t` may exceed `blockH N`, and the far row costs `Cocc · t · N(t)`. RC8 has this hypothesis.
+* **RC7** also has `0 < σ`, `σ < 1` (found by haikuC37): the time integrands must be integrable. For `σ < 1` the core force is continuous (`|F| = ε⁻² (|x|/ε)^(1-σ)` tends to `0` at the centre), so they are continuous along the flow; for `σ ≥ 2` a pass through the centre is not integrable and the Bochner integral would be `0`.
+* **RC7** also has `EntryTraceValid b es` (found by haikuC37): the active set must be closed under launch groups. A pair of the same launch group with one label active and the other not is counted neither in `regularCrossImpulse` nor in `mixedImpulse`. RC8 has this hypothesis.
+* **RC3** is used in RC6 in the stronger form `crossing_partner_count_strong` (haikuC37): both labels inactive at the time of proximity, not at the end `v`. Labels which are activated later in `[a,v]` also contribute to `regularCrossImpulse`.
+* **RC3, RC6** (haikuC37): the packing hypothesis counts only labels inactive at time `u` (`j ∉ blockActive b es u`), as in RC8, instead of `i ∉ b.omitted`. This is a weaker hypothesis; the old form could not be supplied by RC8.

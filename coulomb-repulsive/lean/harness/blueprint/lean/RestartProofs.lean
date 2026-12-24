@@ -224,7 +224,7 @@ theorem field_contDiff_two {T pad C c : ℝ} {f : ℝ → Phase → ℝ} (hf : R
     {t : ℝ} (ht : t ∈ paddedWindow T pad) : ContDiff ℝ 2 (E f t) := by
   sorry
 
-/-- (ST1) PREREQUISITE (missing from the library): the reference flow is `C^{1,1}` in the initial phase with the scaled bounds used by D25.
+/-- (ST1) PROVED in `Restart/Infra/FlowC11.lean`: the reference flow is `C^{1,1}` in the initial phase with the scaled bounds used by D25.
 `φ u t` solves the ODE with the `C²` field `E` (ST0, `‖D²E‖ ≤ C`) and the flow of `TransportsReference` is the unique one (`reference_local_unique`).
 First derivative: `outer_global_joint_C1`, `outer_global_velocity_derivatives` (time factor on the velocity derivative of the position);
 second order: Gronwall on the variational equation `Ẏ = DE(x) Y`, difference of two variational solutions bounded by `‖D²E‖ · ‖x - x'‖ · ‖Y‖`.

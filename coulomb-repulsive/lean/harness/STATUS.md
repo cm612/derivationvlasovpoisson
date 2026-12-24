@@ -175,6 +175,13 @@
 | STEP-REST CP1-CP6 | `force_sub_field_eq_rows`, `remainder_identity`, `scaled_error_gronwall`, `exterior_split`, `internal_L2`, `exterior_rows_L2` | `Step/Rest/{Rows,LabelDuhamel,Remainder,ScaledError,Incident,RowL2}.lean` | PROVED (dot P), standard axioms |
 | STEP-REST CP6b, CP7 | `column_packing_both`, `exterior_secant_all` | `Step/Rest/{ExteriorSecant,RowColumn,ExteriorComparison,Packing,ColumnDyadic,ColumnPacking,ExteriorAssembly}.lean` | PROVED (dot P), standard axioms; stronger than the blueprint (no column hypothesis) |
 | STEP-REST CP8 | `lin_bound` | `Step/Rest/{InternalRows,InternalBudget,InternalDifference,SquareBudget,RemainderBudget,LinearBudget}.lean` | PROVED (dot P), standard axioms |
+| STEP-REST CP9, CP10, `comparison_from_prices` | `absolute_work_bound_of_square`, `comparison_from_prices_assembly`, `comparison_from_prices` | `Step/Rest/{NearProjection,CentredDifference,RingSecant,OrderedRows,RingDifference,SmallDifference,WeightedNear,NearBudget,AbsoluteWork,ComparisonAssembly}.lean`, `Step/Comparison.lean` | PROVED (dot P), standard axioms; CP9 with the square-error budget as premise (blueprint correction). 32 open statements in Part D |
+| STEP-REST GT1, GT3 | `large_components_tuning`, `neighbour_counts` | `Step/Rest/{CubeLength,ComponentFamily,ComponentEnumeration,ShapeEvent,LargeComponentBudget,LargeComponentStep,LargeComponents,NeighbourCounts}.lean` | PROVED (dot P), standard axioms |
+| STEP-REST GT2, GT5, GT6 | `endpoint_speed_tail`, `endpoint_speed_tail_weighted`, `exterior_abs_row_integral_whole`, `small_component_work` | `Step/Rest/{StepTransfer,SpeedTailProduct,SpeedTail,ExteriorAbsRows,ExteriorAbsTest,SmallComponentWork}.lean` | PROVED (dot P), standard axioms; GT5 without a size restriction |
+| STEP-REST GT4 (retained list) | `inverse_cube_row_omission_pregeometry`, `small_step_pregeometry` | `Step/Rest/{SmallComponentImpulse,PreGeometryPath,PreGeometry,InverseCubeMoment,InverseCubeProduct,PackedRowBudget,PreGeometryPacking,ReferenceBadLength,ReferenceStepTransfer,IntegratedRowSelection,RowOmissionSelect,InverseCubeOmission}.lean` | PROVED (dot P), standard axioms |
+| STEP-REST GT8, GT7 (part) | `reference_contact_deletion_endpoint`, `price_pair_probability` | `Step/Rest/{PreGeometryRemoval,ReferenceContactCover,ReferenceContactCount,ReferenceContactDeletion,PricePairMesh,PricePairProbability}.lean` | PROVED (dot P), standard axioms |
+| STEP-REST GT7 (moments, selection) | one- and two-pair moments, tuple selection, relative exterior budget | `Step/Rest/{ExteriorRelativeBudget,PriceBinGeometry,PriceLaunchTransfer,PriceTupleMoment,PriceTupleSelection,PriceMomentAlgebra,PriceCandidates,PriceActualKeys,PriceCandidateCount,PriceCandidateMoments,PriceActiveTuples,PriceAggregateMoments}.lean` | PROVED (dot P), standard axioms |
+| STEP-REST GT7 | **`edge_price_test_pregeometry`** (hypothesis `SmallStepPreGeometry` on the retained list; both directions, three price clauses) | `Step/Rest/{EdgePriceTest,PriceCoverage,PriceDirection,PriceEdgeWitness,PriceKernelConstruction,PriceProductBudgets}.lean` | PROVED (dot P), standard axioms. Left for `geometric_step_tests`: assembly GT9 |
 | FINAL-PROOFS list A, FD2-FD4, FE3 | `gronwall_integral`, `abstract_stop_bound`, `small_N_constants`, `marginal_arith`, `kl_per_particle_arith`, `linear_core_residence_proof` | `Final/Proofs/Elementary.lean` | PROVED (dot W1), standard axioms; `linear_core_residence_proof` is the proof of the frozen `linear_core_residence` of `Setting/Law.lean`, connected at the end |
 | FINAL-PROOFS FA1-FA3, FA6-FA8, FB1-FB4, FC1-FC3 | `likelihood_integral_formula`, `stopped_integral_inequality`, `entropy_likelihood_identity_assembly`, `entropy_to_marginals_assembly` and their lemmas | `Final/Proofs/{LikelihoodPrep,LikelihoodIntegral,StoppedIntegral,Entropy,Marginals}.lean` | PROVED (dot W1), standard axioms |
 | FINAL-PROOFS FA9, FD1, FD5 (cores) | `likelihood_stop_removed_of_tests`, `expected_likelihood_bound_of_stop`, `repulsive_main_from_plan_of_stop` | `Final/Proofs/{LikelihoodStopCore,ConclusionCore}.lean` | PROVED (dot W1), standard axioms; conditional on the two open work tests |
@@ -184,14 +191,35 @@
 | Long/Affine `group_cost_sum` | AC7 `group_cost_integral`, measurability and integrability of all summands | `Long/Affine/{Integrable,Cost}.lean`, `Long/Affine.lean` | PROVED (haikuC36), standard axioms, statement unchanged |
 | LONG-PROOFS GB1, GB2, GB4, GB5 | `groupObservation_facts`, `integral_mem_closedBall`, `lintegral_dominated_sum`, `mean_gap_minimal` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
 | LONG-PROOFS GB3, WP1 | `gap_square_bound`, `slope_difference_gap` | `Long/Affine/{GapPath,Gap}.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS GB6 | `gap_observed_anchor_slope` | `Long/Affine/Gap.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS GB7 (tools) | `gap_square_diff`, `gap_square_bound_rev`, `gap_error_integral` | `Long/Affine/{Gap,GapGroup}.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS GB7, GB8 | `gap_group_slopes`, `gap_sup_integral` | `Long/Affine/GapGroup.lean` | PROVED (haikuC36), standard axioms |
+| LONG G10 `group_gap_bound` | `group_gap_bound` | `Long/Affine.lean` | PROVED (haikuC36), standard axioms; statement unchanged |
+| LONG-PROOFS WP4, WP7, AB3 | `incidence_sum_le`, `cube_root_combination`, `sum_rpow_two_thirds_le` | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
+| LONG-PROOFS WP2, WP3, WP5, WP6 | `group_time_row_width`, `centre_incident_width`, `det_time_row`, `plane_angle_volume` (and `assigned_frame_norm`) | `Long/Affine/Width.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | BLOCKS LG8, launch_group_test | `launch_group_test_assembly`, `launch_group_test` | `Blocks/Launch/{Tail,Batch,Assembly}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; union bound over grid assignments with `ball_exp_bound` in place of `ball_batch_tail`. 40 open statements in Part D |
 | BLOCKS RG1-RG4 | `regular_displacement`, `block_scale_facts`, `occupation_from_ball_counts`, `far_row_from_ball_counts` | `Blocks/Regular/{Displacement,Scale,Occupation}.lean` | PROVED (haikuC37), standard axioms; `mixedImpulse`, `RegularOccupation` moved verbatim to `Blocks/Defs.lean` |
 | BLOCKS RG5, `regular_block_geometry` | `regular_block_geometry` | `Blocks/Regular/Assembly.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms; `Blocks/Selection.lean` has no open statement left. 33 open statements in Part D |
+| BLOCKS RC1 | `regular_groups_fast` | `Blocks/Regular/Fast.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC2 | `projection_dwell_integral` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC3 | `crossing_partner_count` | `Blocks/Partner.lean` | PROVED (haikuC37), standard axioms |
+| BLOCKS RC5 | `pair_pass_impulse` | `Blocks/Dwell.lean` | PROVED (haikuC37), standard axioms; hypothesis `0 ≤ σ ≤ 1` added to the plan |
+| BLOCKS RC7 | `exterior_from_crossing` | `Blocks/Exterior.lean` | PROVED (haikuC37), standard axioms; four hypotheses of RC8 added to the plan |
+| BLOCKS RC6, RC8 | `pair_window_impulse`, `pair_window_work`, `impulse_bins_bound`, `work_bins_bound`, `crossing_partner_count_inactive`, **`regular_crossing`** (library statement) | `Blocks/{Pair,PairBins,PartnerInactive,CrossingScale,CrossingAssembly,Impulse}.lean` | PROVED (haikuC37), standard axioms; statement unchanged. 29 open statements in Part D |
+| Blocks, import order | definitions and finished lemmas of `Rescale`, `Impulse`, `Endgame` moved verbatim to `Blocks/{RescaleDefs,ImpulseDefs,EndgameDefs}.lean` | | chief; all statements compared, unchanged |
+| BLOCKS RC4 | `score_difference_bound` | `Blocks/Score.lean` | PROVED (haikuC37), standard axioms |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST6 | `shell_kernel_taylor` | `Restart/Shell/Taylor/KernelTaylor.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS ST7 | `shell_row_terms_C2` | `Restart/Shell/Taylor/{RowConv,RowMean,RowC2}.lean` | PROVED (haikuC38), standard axioms |
 | RESTART-PROOFS GG1, GG2 | `shellGradient_measurable`, `shellPrimitive_centred` | `Restart/Shell/Taylor/{GradMeas,Centred}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST8 | `shell_primitive_lipschitz` | `Restart/Shell/Taylor/{FlowLip,PairLip,PrimLip,PtLip,ShellLip}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST9 | `shell_gradient_bound` | `Restart/Shell/Taylor/GradBound.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST10 | `shell_gradient_ae_slice` | `Restart/Shell/Taylor/SliceDiff.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS GG3 | `shellGradient_mean_zero` | `Restart/Shell/Taylor/MeanZero.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS ST11 split | TS1–TS8 (statements) | `harness/blueprint/lean/ShellTaylorSplit.lean` | written by the chief, compiles; in progress (haikuC38) |
+| RESTART-PROOFS TS1, TS2, TS3, TS8 | `pair_taylor_algebra`, `flow_displacement`, `taylor_along`, `shellPrimitive_symm` | `Restart/Shell/Taylor/{LagDefs,LagAlgebra,FlowDisplacement,TaylorAlong,LagSymm}.lean` | PROVED (haikuC38), standard axioms |
+| RESTART-PROOFS GG4, GG5 (L5) | `shell_gradient_gram_bounds`, **`shell_gradient_gram`** (library statement) | `Restart/Shell/Taylor/{GramBounds,GramAssembly}.lean`, `Restart/Variations.lean` | PROVED (haikuC38), standard axioms; statement unchanged |
 | RESTART-PROOFS SC1, SC2, GG0 | `shell_scale_facts`, `shell_ell_range`, `shellVisit_symm` | `Restart/Shell/{Scales,Symm}.lean` | PROVED (haikuC38), standard axioms |
 | STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST G2(a), G2(b) | `dyadic_amp_sum`, `shell_slow_bound` | `Stress/Rest/Growing/{ImpulseSeries,ImpulseShell}.lean` | PROVED (haikuC39), standard axioms; tails and assembly of G2 open |
@@ -199,4 +227,6 @@
 | STRESS-REST R6 | `absorb_removal` | `Stress/Rest/Removable/Absorb.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST R1 | `bump_packing` | `Stress/Rest/Removable/Packing.lean` | PROVED (haikuC39), standard axioms |
 | STRESS-REST R4 | `removal_jump_count` | `Stress/Rest/Removable/{JumpGeom,JumpCount}.lean` | PROVED (haikuC39), standard axioms; removal times in `[0,T]` added as hypothesis |
+| STRESS-REST R2 | `removable_slice_score` | `Stress/Rest/Removable/{SliceScore,AffineBump,Slice,BumpDecay,VelNorm,SliceFlow,SliceBound}.lean` | PROVED (haikuC39), standard axioms |
+| STRESS-REST G11 | `growing_work_budget_form_of` (G9 as hypothesis) | `Stress/Rest/Growing/{PairPieces,KDerivInt,MemberSplit,BudgetForm}.lean` | PROVED (haikuC40), standard axioms |
 | Fast section, axiom audit | `transition_correction_bound`, `stress_action_bound`, `stress_three_budgets`, `stress_continuation`, `fast_impact_budget`, `fast_passage_bound` | | standard axioms only after the rebuild (checked by dot P and by the chief) |

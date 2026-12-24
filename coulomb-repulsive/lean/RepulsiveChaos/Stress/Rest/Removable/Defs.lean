@@ -36,5 +36,12 @@ noncomputable def removableTest (p : StressParams) (b : RemovableBumps) (tz : �
 noncomputable def removableMajorant (p : StressParams) (b : RemovableBumps) (tz : ℝ × Phase) : ℝ :=
   ∑ i, if tz.1 < b.removal i then positiveBump (freeCoordinate p.T tz.1 tz.2-b.center i) else 0
 
+/-- Nominal block length rather than shortened prefix, measured in stress
+units. D15 used T_actual≥k and normalized the bump by T_actual; B8 actually
+needs T_nominal≥k for arbitrary capped prefixes. This additional interface
+does not change the previously approved D15 statement. -/
+noncomputable def nominalRemovableTest (Tnom : ℝ) (b : RemovableBumps)
+    (tz : ℝ × Phase) : ℝ :=
+  ∑ i, if tz.1 < b.removal i then b.bump i (freeCoordinate Tnom tz.1 tz.2-b.center i) else 0
 
 end RepulsiveChaos

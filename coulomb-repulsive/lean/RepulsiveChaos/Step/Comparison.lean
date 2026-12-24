@@ -2,6 +2,7 @@ module
 public import RepulsiveChaos.Step.Virial
 public import RepulsiveChaos.Step.Comparison.Defs
 public import RepulsiveChaos.Step.Prices
+public import RepulsiveChaos.Step.Rest.ComparisonAssembly
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -58,7 +59,8 @@ theorem comparison_from_prices (δ σ T pad Cdata cdata Cgeom : ℝ) (Kgeom : �
         (∑ i ∈ S, ((maxStepError s back i)^2 + stepRemainder s back i)) ≤
           C*logScale N^K*spacingD N ∧
         stepAbsoluteError χ s S back ≤ C*logScale N^K*radiusR δ N := by
-  sorry
+  exact StepRest.comparison_from_prices_assembly δ σ T pad Cdata cdata Cgeom Kgeom χ hχ hδ hδ' hσ hσ'
+    hgeom tuning ht
 
 /-- C3 (I:step): all geometry, prices, square/linear and absolute work
 on both directions, from genuine actual law and fixed deterministic tests.
