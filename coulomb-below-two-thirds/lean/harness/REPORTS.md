@@ -225,3 +225,6 @@ The raw theorem is checked standalone with pinned Lean; root wrapper above for c
 
 ### W1 — B posterior imports
 Moved verbatim the elementary probability, flow density, marginal and averaged-affinity bridge lemmas after the frozen headline into `Information/PosteriorMeasure.lean`; Posterior now publicly imports it. This lets the headline proof import bridges without importing its own statement. No frozen statement edited. Lean checks PosteriorMeasure; #print axioms of posteriorF_eq_withDensity, posteriorQ_eq_withDensity, posteriorPointwiseAffinity_eq_densityIntegral and posteriorAveragedAffinity_toReal_eq_integral all standard only.
+
+### W1 — B posterior local moment transfer
+`local_test_transfer`, `exp_log_local_comparison`, `density_test_bound` checked with only standard axioms. Uniform log error ε and mass δ turn a Gaussian moment A into a bound e^(2ε) A/δ times local likelihood mass. Opposite-test Cauchy–Schwarz works directly for nonnormalized ENNReal densities.
