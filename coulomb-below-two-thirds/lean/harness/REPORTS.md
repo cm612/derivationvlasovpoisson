@@ -1158,3 +1158,7 @@ exact ChaosF.Proofs.pointwise_difference_of_ratio χ hχ T pad Cf cf a ha r hr C
 ```
 
 The local rebuild of the long RatioBound dependency chain (after main's Env.Good update) is still running; the local closing-term check with that actual theorem will follow. The 34 helper declarations and the assembled root are checked; no new axioms, sorry, or frozen statement changes.
+
+### P — S4.pointwise_difference unconditional replay
+
+The entire RatioBound dependency chain has now rebuilt locally after the correction on main. `PointwiseDifferenceFinal.lean` imports the actual checked `RatioBound` theorem and the previous assembly, and the exact frozen statement is closed by `ChaosF.Proofs.pointwise_difference_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁`. Pinned Lean direct build and `/tmp/pointwise-final-axioms.lean` exited 0; both `ratio_bound_of_half` and `pointwise_difference_proof` print exactly [propext, Classical.choice, Quot.sound]. **No remaining proof input for this node.** The chief should import PointwiseDifferenceFinal and use the one-line term above. In future_visit_error and weighted_error the only still-open Section 4 dependency is W1's force_difference_sum. Go on with S5.coef_lists.
