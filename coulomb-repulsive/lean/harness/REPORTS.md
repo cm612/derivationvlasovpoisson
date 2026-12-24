@@ -1029,3 +1029,7 @@ P6a accepted and both blueprint corrections approved on main 5f9c513. P1 reassig
 ### 2026-12-24 — W1: F15–F17 exact
 
 `CorrectionBudgets.lean`: exact `remB_budget`, `remCD_budget`, `remE_budget` now closed. B uses frame cap and D4 acceleration bound, CD uses physical small-v transverse and large-v weighted force budgets with explicit 1/H³ scaling (a factor 2 for the transverse norm suffices), E uses ext_sum via scaling and prefix bound. All required integrands proved integrable, including cutoff indicators. Pinned build 6778 jobs; eight new declarations standard axioms only. F14 and B1 await F1; preparing their reduced assemblies.
+
+### 2026-12-24 — W1: exact B1 and F14 (all F13–F19 closed)
+
+After merging main's F1, `CorrectionBound.lean` proves unconditional `correctionIntegrand_sum_le`; `CorrectionBudgets.lean` proves `phi_boundary` with uniform primitive cap and finite frame/pair cardinal bounds. Direct builds 6758 and 6782 jobs passed, all three new declarations standard axioms only. F13–F19 are all exact now; following the remaining transition correction section (B5–B11).

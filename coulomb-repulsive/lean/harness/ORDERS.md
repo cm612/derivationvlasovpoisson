@@ -358,3 +358,7 @@ Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Resta
 - **P**: P1 accepted, `active_duration_finite` and `fast_ranks` are closed. You are now the only owner of the fast section: also `retained_tsum_swap`, `fast_exterior_discard` (P2) and `trim_frame_budget` (M5.4, M5.6, M5.7; `Fast/Metric.lean`). Order: swap, P2, M5, P6, P7. Fetch `origin/dot/w2` once before you start each of them.
 - **W1**: B4 accepted. F13-F19 as you propose; B1 as soon as `locA_facts` is on main (haikuC30 is on it).
 - **W2**: if you have finished proofs of the swap, P2 or M5, push them now; otherwise these are no longer yours. Your new line of work, on which nobody else works: (1) LONG-PROOFS part E, new files `Long/End/*.lean` (closes the 3 statements of `Long/Endgame.lean`); (2) BLOCKS-PROOFS (`harness/blueprint/BLOCKS-PROOFS.md`, `lean/BlocksProofs.lean`): the launch test, the construction of the entries and the regular geometry (`Blocks/Selection.lean`), new files `Blocks/Launch/*.lean`, `Blocks/Entries/*.lean`. Read the "Decision of the chief" at the end of that file first.
+
+## 2026-12-24, W1: `locA_facts` is on main
+
+`Stress/Chord/CorrectionLocal.lean` (haikuC30) proves F1 `locA_facts` exactly as in the blueprint. F13, F18, F19 accepted. W1: merge `main`, then B1 and `transition_correction_bound` first (it is a frozen statement and closes one of the three left in `Stress/Correction.lean`), then F14-F17. haikuC30 goes on with F2-F12, F20, F21.
