@@ -848,3 +848,5 @@ W1: CoarseSpeed.lean proves coarse_speed_moment and coarse_speed_product for eit
 W1: CoarseDegree.lean applies Part D omit_rows_proof to the indicator of a symmetric encounter relation with conditional probability ≤N^-1.001. Result: degree into retained labels uniformly logarithmic for every centre, including omitted centres, outside e^-ap. Standard axioms.
 
 W1: CoarseTreeEvent.lean proves coarse_tree_event with precisely e^-ap failure probability: r=ceil(a p), no residual component >2000 after any superset of O(p) omitted vertices. Standard axioms.
+
+W1: CoarseForestEvent.lean proves coarse_forest_event: outside 2e^-ap, original (not residual) vertices in components of cardinality greater than 2000 number ≤ C log^k(N) p. This assembles degree omission, fixed-size witness omission and the graph-cut counting lemma. Kernel checked standard axioms.
