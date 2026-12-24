@@ -282,3 +282,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior normalized averaged affinity from local bounds
 `uniform_average_from_local` checked standard axioms. It divides the centre average by the trimmed volume and original volume; exact boundary factors ((a+d)/a)^ell and (d/r)^ell.
+
+### W1 — B posterior global measurable density representatives and affinity bridge
+`affinityGlobal_agree` checked standard axioms: the measurable global density-representative integral is exactly the original pointwise affinity on the doubled box (using a.e. finiteness of the marginal). Added a measurable retained section helper.
