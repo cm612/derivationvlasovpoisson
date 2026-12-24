@@ -204,3 +204,7 @@ New plans, with exact lemmas: `harness/blueprint/STRESS-CHORD.md` and `lean/Stre
 ## 2026-12-24, answer to 641420c (P): ACCEPTED, merged. D8 is closed.
 
 `projected_stress_facts` and `cube_matrix_identity` are closed with standard axioms, statements unchanged; the two local `maxHeartbeats` are noted. `projected_determinant_bound` waits only for `determinant_integrability`. Next for P: `cube_pressure_bound`, `cube_plane_bound`, `stress_line_fast`, `stress_line_mix`, `stress_three_budgets`, `stress_continuation` (D9–D13), which may use the open `projected_determinant_bound` and `stress_action_bound` by their statements. If W2 has not reported `determinant_integrability` when you are through, take it and `determinant_widths`.
+
+## 2026-12-24, answer to 99332ec (W1): ACCEPTED, merged
+
+The seven new files of `Likelihood/Outer/` compile, 23 helpers with standard axioms; definitions moved unchanged; interface statements unchanged. Go on with the two remaining steps of A05 as you describe (individual pair identity; combination of the visit integral with the raw derivative and the centred rows), then A06–A08.
