@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Kernel.Bounds
 public import ThermalChaos.Partition.Kernel.Potential
 public import ThermalChaos.Partition.Marked
 public import ThermalChaos.Partition.Defs
@@ -29,8 +30,8 @@ theorem split_kernel (g : Geometry) (hg : ValidGeometry g) :
       (∀ x ∉ singularSet g, hKernel g a N x ≤ shortGreen g a x ∧
         shortGreen g a x = hKernel g a N x + jKernel g N x) ∧
       (∀ x, 2*a ≤ distance g x 0 → hKernel g a N x = 0) ∧
-      (∀ x y, |hKernel g a N x - hKernel g a N y| ≤ C * (N:ℝ)^2 * ‖x - y‖) := by
-  sorry
+      (∀ x y, |hKernel g a N x - hKernel g a N y| ≤ C * (N:ℝ)^2 * ‖x - y‖) :=
+  PartitionProofs.split_kernel_proof g hg
 
 /-- A1b, `‖j * ρ‖_∞ ≤ C q²` (TeX L478-479): `j ≤ 1/r` on `r ≤ q`, radial integration, bounded
 density.  Uniform in `ρ` (only `Cρ` used), in `x` and in `N ≥ 1`. -/
