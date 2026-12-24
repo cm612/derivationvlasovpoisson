@@ -249,3 +249,6 @@ Moved verbatim the elementary probability, flow density, marginal and averaged-a
 
 ### W1 — B posterior cube geometry
 `cube_volume`, `uniformParameterMeasure_eq_volume`, `cube_center_set`, `cube_subset_doubled` checked. Uniform parameter law is exactly normalized Euclidean volume on the original cube. The centre set covering a given original parameter in its trimmed neighbourhood is precisely a translated trimmed cube.
+
+### W1 — B posterior centre averaging
+`cube_average_lower` checked standard axioms. Tonelli over all centres in the expanded box yields the trimmed cube volume times the full original-box integral. No lattice-boundary loss or selection of a favourable shift.

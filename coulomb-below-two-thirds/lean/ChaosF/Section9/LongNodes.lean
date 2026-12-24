@@ -90,6 +90,19 @@ theorem list_forest (T pad Cf cf a : ℝ) (ha : 0 < a) (m₀ m : ℕ) (κ : ℝ)
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∀ D : Block N, D.φ = φ → D.t₀ = t₀ → D.k = k → D.γ 0 = Z → ForestOK P D := by
   sorry
 
+/-- **The force tests above `b`** (L10056, L11196-11208): Bernstein at a polynomial mesh of times, signed and absolute, for all labels. -/
+theorem force_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ mc : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ P : Pm, mc ≤ P.mc → C₁ ≤ P.C → ∀ g < nSteps (longLen T N) te, ∀ (k : ℝ) (O : Finset (Fin N)), ForceTests P (longBlock E Z te g k O) E.f := by
+  sorry
+
+/-- **All the tests** (assembly of this section).  Order of the constants: `m ≥ m₁`, then `m₀, C_a` (`launch_tests`), `κ ≤ κ₀`, `γ` (`list_forest`; these do not depend on `CR`), then `k = ⌈CR p⌉` with `CR ≥ 4 C_a/γ`, so that
+`|O| ≤ γ k/4`, then `mc`, `C`.  The tests are made at the starts of the long intervals, of the slabs, and on the mesh of `force_tests`. -/
+theorem ready_tested (T pad Cf cf a : ℝ) (ha : 0 < a) (m₁ : ℕ) (κ₀ : ℝ) (hκ₀ : 0 < κ₀) (𝒵₀ : Finset ℝ) (h𝒵 : ∀ x ∈ 𝒵₀, 0 < x) :
+    ∃ P : Pm, P.Big m₁ κ₀ 𝒵₀ ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ g < nSteps (longLen T N) te, ∃ (k : ℝ) (O : Finset (Fin N)), (O.card : ℝ) ≤ P.γ / 4 * k ∧ Ready P (longBlock E Z te g k O) T pad Cf cf E.f := by
+  sorry
+
 /-! ## The history on the long interval -/
 
 /-- Existence of a history of entries. -/
@@ -195,7 +208,8 @@ theorem late_sources (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
   sorry
 
 /-- **The targets of the impulse `D'`** (L10692-10742, L10962-11006, L11042-11064), `D' = D` for the entries.  Outside `θ k D/D'` labels, a label `i` whose impulse from other groups reaches `D'` is ordinary, and for some level `x` it visits a test of the
-final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`. -/
+final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`.
+Here `δ < 0.036` is needed, so that `D'` is above the smallest level. -/
 theorem long_targets (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs θ : ℝ, 0 < Cs → 0 < θ → ∃ N₀ : ℕ, ∀ E : Env, E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
