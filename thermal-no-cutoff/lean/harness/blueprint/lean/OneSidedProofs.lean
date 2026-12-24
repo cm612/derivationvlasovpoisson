@@ -84,9 +84,12 @@ theorem ob_centered_row {α : Type u} [MeasurableSpace α] (ν : Measure α) [Is
   sorry
 
 /-- OB4. Constant shift invariance, used to make the Coulomb kernel non-negative (`G + C`): `centered ν (h + k) = centered ν h`
-for integrable rows and a probability `ν`.  (`KernelData` needs `h ≥ 0`; the true kernel is only bounded below.)  15 lines. -/
+for a kernel with `KernelData` and a probability `ν`.  (`KernelData` needs `h ≥ 0`; the true kernel is only bounded below:
+use it with `h = G + C`, `k = -C`.)  15 lines.
+Correction 2026-12-24 (haikuC60): with integrable rows only it was false, since the row means need not be measurable and then
+`∫ rowMean = 0` by convention. -/
 theorem ob_centered_shift {α : Type u} [MeasurableSpace α] (ν : Measure α) [IsProbabilityMeasure ν] (h : α → α → ℝ)
-    (hrow : ∀ x, Integrable (h x) ν) (k : ℝ) (x y : α) :
+    (b v : ℝ) (hh : KernelData ν h b v) (k : ℝ) (x y : α) :
     centered ν (fun x y => h x y + k) x y = centered ν h x y := by
   sorry
 
