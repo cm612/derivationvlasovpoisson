@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Transfer.Assembly
 public import ThermalChaos.Stop.Definition
 
 /-! Gate E2b, block A.  A4: transfer to the stationary product law (TeX L537-550, `eq:transfer`). -/
@@ -29,7 +30,7 @@ theorem transfer_estimate (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C
           ENNReal.ofReal (C * Real.exp (β * (M + Kfun M A t))) *
             ∫⁻ Y, Set.indicator {Y | InstRestr g s Y}
               (fun Y => ENNReal.ofReal (Pfun g s β a ρ (configPos Y) *
-                Real.exp (s.val * β * Jlive g Y)) * Φ Y) Y ∂initialLaw g β ρ N := by
-  sorry
+                Real.exp (s.val * β * Jlive g Y)) * Φ Y) Y ∂initialLaw g β ρ N :=
+  StopProofs.transfer_estimate_proof g hg s β Cρ hβ hCρ
 
 end ThermalChaos

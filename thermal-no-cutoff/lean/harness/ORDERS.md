@@ -190,3 +190,6 @@ All compiled here, standard axioms only, statements unchanged. 77 of 109 stateme
 
 `l2_bound` and `marked_bound` are proved too, so the paths theorem depends only on `transfer_estimate` and on the loss chain, both in progress here. W1: the marginal wrapper and the four statements of `Chaos/CommonEvent.lean`, then `long_time_entropy`, `long_time_tv` and `Chaos/Marginals.lean`. P: `Paths/Empirical.lean` and `Paths/Sharp.lean`.
 When a proof reaches a frozen statement, both of you may close it in the statement file yourselves, as P does (replace `sorry` by the exact term, add the import, touch nothing else).
+
+### 2026-12-24, 11:57 UTC, what comes after Part E
+P and W1: when your statements of Part E are closed, continue without waiting with the packages of Part F assigned to you in `coulomb-below-two-thirds/lean/harness/ORDERS.md` (last entry).
