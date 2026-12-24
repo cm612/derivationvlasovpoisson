@@ -1,4 +1,6 @@
 import Mathlib
+import ChaosF.Level0.Proofs.RowSum
+import ChaosF.Level0.Proofs.Colour
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
 
@@ -30,7 +32,7 @@ theorem row_sum_tail {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProb
     (X : Fin n → Ω → ℝ) (hm : ∀ l, Measurable (X l)) (h01 : ∀ l ω, 0 ≤ X l ω ∧ X l ω ≤ 1)
     (hind : iIndepFun X P) {m t : ℝ} (hmean : ∑ l, ∫ ω, X l ω ∂P ≤ m) (ht : Real.exp 1 * m ≤ t) :
     P {ω | t ≤ ∑ l, X l ω} ≤ ENNReal.ofReal ((Real.exp 1 * m / t) ^ t) := by
-  sorry
+  exact ChaosF.Proofs.row_sum_tail_proof P X hm h01 hind hmean ht
 
 /-- **`colour_decoupling`** (F109 M3, two colours + Jensen): `Φ` convex with `Φ 0 = 0`, `τ` a tuple of `t` labels,
 `ξ` supported off `τ`.  With a uniformly random colouring `c : ι → Bool`,
@@ -47,7 +49,7 @@ theorem colour_decoupling {ι : Type u} [Fintype ι] [DecidableEq ι] (Φ : ℝ 
       ((Fintype.card (ι → Bool) : ℝ))⁻¹ *
         ∑ c : ι → Bool, if (∀ i ∈ τ, c i = true) then
           Φ (2 ^ (τ.card + 1) * ∑ v ∈ Finset.univ.filter (fun v => c v = false), ξ v) else 0 := by
-  sorry
+  exact ChaosF.Proofs.colour_decoupling_proof Φ hΦ h0 τ ξ hξ
 
 /-- **`bisection_levels`** (F110, window of the bisection): if `v S ≤ p h²/4` and `4 v ≤ h` there is a power of two
 in `[1 + S/(p h), h/v]`.

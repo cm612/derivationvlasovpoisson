@@ -1,6 +1,8 @@
 import Mathlib
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
+import ChaosF.Level0.Proofs.DisjointWitness
+import ChaosF.Level0.Proofs.Vandermonde
 
 /-!
 # Part F, Level0: T2-T5: disjoint witnesses, near-identity push-forward, Faa di Bruno scaling, moment cancellation, generalised Vandermonde, moment matrix
@@ -38,7 +40,7 @@ theorem disjoint_witness_tail {α : Type u} [MeasurableSpace α] (μ : Measure �
         {Z | ∃ s : Finset ι, s.card = b ∧ (s : Set ι).PairwiseDisjoint support ∧ ∀ a ∈ s, Z ∈ W a}
       ≤ ENNReal.ofReal
           ((∑ a, (Measure.pi (fun _ : Fin N => μ) (W a)).toReal) ^ b / (b.factorial : ℝ)) := by
-  sorry
+  exact ChaosF.Proofs.disjoint_witness_tail_proof μ support W hW hdep b
 
 /-! ## 0.4  T3, T4, T5 -/
 
@@ -123,7 +125,7 @@ are all needed (equal `u`'s give a zero determinant; `rpow` of a nonpositive bas
 theorem generalized_vandermonde_pos {n : ℕ} (u s : Fin n → ℝ) (hu0 : ∀ l, 0 < u l) (hu : StrictMono u)
     (hs0 : ∀ j, 0 < s j) (hs : StrictMono s) :
     0 < (Matrix.of fun (j l : Fin n) => (u l) ^ (s j)).det := by
-  sorry
+  exact ChaosF.Proofs.generalized_vandermonde_pos_proof u s hu0 hu hs0 hs
 
 /-- **T5c `moment_matrix_det_pos`** (existence of `D` in F88, L5352-5372): four (or `n`) non-zero continuous bumps
 `ψ_l ≥ 0` supported in pairwise disjoint ordered intervals `(a_l, b_l)`, `0 < a_0`, `b_l ≤ a_{l+1}`, and exponents
@@ -139,6 +141,6 @@ theorem moment_matrix_det_pos {n : ℕ} (ψ : Fin n → ℝ → ℝ) (a b s : Fi
     (ha0 : ∀ l, 0 < a l) (hab : ∀ l, a l < b l) (hb : ∀ l l' : Fin n, l < l' → b l ≤ a l')
     (hs0 : ∀ j, 0 < s j) (hs : StrictMono s) :
     0 < (Matrix.of fun (j l : Fin n) => ∫ u, u ^ (s j) * ψ l u).det := by
-  sorry
+  exact ChaosF.Proofs.moment_matrix_det_pos_proof ψ a b s hψc hψ0 hψne hsupp ha0 hab hb hs0 hs
 
 end PartF.Level0

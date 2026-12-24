@@ -1,4 +1,6 @@
 import Mathlib
+import ChaosF.Level1.Proofs.ShellTranslation
+import ChaosF.Level1.Proofs.MomentKernel
 import ChaosF.Level1.Defs
 import RepulsiveChaos.Blocks.Impulse
 import RepulsiveChaos.Infra.Product
@@ -49,7 +51,7 @@ theorem shell_translation_majorant (σ : ℝ) (hσ : 0 < σ ∧ σ < 1) :
       ∃ G : Pos → ℝ, Measurable G ∧ (∀ x, 0 ≤ G x) ∧
         (∀ x y, ‖x - y‖ ≤ d → ‖D x - D y‖ ≤ G x + G y) ∧
         ∫⁻ x, ENNReal.ofReal (G x) ≤ ENNReal.ofReal (C * C₀ * min z d) := by
-  sorry
+  exact ChaosF.Proofs.shell_translation_majorant_proof σ hσ
 
 /-- **1.1b `product_estimate`** (`new:product`, L5766-5819, steps 2-4 of the proof of record).  ABSTRACTED: the full/frozen relative
 positions `y_ij^{full}(t), y_ij^{frozen}(t)` of the `n` selected pairs are abstract functions `yF yZ e x t` of the offsets
@@ -112,7 +114,8 @@ theorem moment_kernel_exists (χ₀ : ℝ → ℝ) (hχ₀ : ContDiff ℝ (⊤ :
         (∀ x, ρ < ‖x‖ → D x = 0) ∧ (∀ x, ‖D x‖ ≤ C * (ε + ‖x‖) ^ (-(2 : ℝ))) ∧
         ∀ j < 8, ∀ L : ContinuousMultilinearMap ℝ (fun _ : Fin j => Pos) ℝ,
           ∫ x, L (fun _ => x) • D x = 0 := by
-  sorry
+  exact ChaosF.Proofs.moment_kernel_exists_of_radial radialField (fun _ _=>rfl)
+    χ₀ hχ₀ hχ0 hχ1 ψ a b hψ hψ0 hψne hψs ha hab hb34 hord C₁ hC₁
 
 /-! ## 1.2  F107: signed outer shift `sg:sum` (L8778-9190) -/
 
