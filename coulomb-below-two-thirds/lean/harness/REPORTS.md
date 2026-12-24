@@ -626,3 +626,5 @@ Three new proof modules, no changes to Part A/D or root statements:
 Ordinary `lake build ChaosF.Section5.Proofs.TangentClip` passed (5926 jobs). All 22 named public declarations above audited in /tmp/TangentAudit.lean: standard three axioms only. Local normed-space instances in tangent files simply name the canonical instances to help nested operator-space elaboration. Next: derive jointly continuous spatial derivatives of the Vlasov self-field from ChaosData, rescale x by lag v and time by v, and use flow_C3_uniform for the co-moving all-order chain bounds. Then integrate differentiated kernels/projections; piece_derivatives remains open.
 
 W1: `CoarseJcap.lean` applies the relative trajectory bound to Vlasov reference paths over the full horizon (including the padded extension), proving `Jw ≤ 8 A jStar` for every pair without a speed lower bound. Standard axioms only.
+
+W1: `CoarseLaw.lean` proves both permitted mark laws are probabilities with two-sided measure domination (1−CR) f_s ≤ μ ≤ (1+CR) f_s and uniform domination by (1+C) f_s. Standard axioms only.
