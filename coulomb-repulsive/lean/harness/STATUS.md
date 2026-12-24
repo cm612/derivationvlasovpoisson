@@ -148,3 +148,4 @@
 | STRESS-REST B5, B6 | `correctionIntegrand_ftc`, `shallow_part_le` | `Stress/Rest/CorrectionFTC.lean` | PROVED (dot W1), standard axioms |
 | D3a `stress_action_bound` | stress action bounded by the budget | `Stress/Rest/ActionBound.lean`, `Stress/Correction.lean` | PROOF WRITTEN (haikuC39); only open input `transition_correction_bound` (W1); `fixedStressParams` moved verbatim to `ActionBound.lean` |
 | STRESS-REST B7 | `shell_derivative_budget` | `Stress/Rest` | PROVED (dot W1), standard axioms |
+| RESTART ST1 `reference_flow_C11` | reference flow C^{1,1} in the initial phase, with a uniform bound of D²E | `Restart/Infra/{FieldBounds,FlowC11}.lean` | PROVED (haikuC38), standard axioms |
