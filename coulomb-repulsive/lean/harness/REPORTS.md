@@ -596,3 +596,16 @@ pointwise raw derivative and two centered row bounds; the second now only
 needs the differential identity for an individual pair along actual
 particle paths. Their original statements and the remaining A06–A08
 statements are unchanged; no new sorry added.
+
+### Follow-up: A05 raw time bound checked
+
+`Outer/A05Bounds.lean` closes the genuine raw velocity derivative bound
+`outer_weightVel_time_bound`, with uniform scale $O(\tau/R^2)$.
+Seven standard-axiom-only helpers: `outer_middle_caps`,
+`outer_weight_visit`, `outer_middle_weight_major`, `outer_time_major_arith`,
+`outer_time_integral_major`, `outer_weightVel_time_generic`,
+`outer_weightVel_time_bound`. The scalar visit estimate is integrated
+before taking the supremum; the upper-radius visit bound is extended by
+the trivial interval length. Pinned Outer build successful (6848 jobs).
+The centered public estimate is still being assembled; no frozen
+statement was edited.
