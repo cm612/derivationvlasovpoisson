@@ -373,3 +373,12 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
   3. then `sign_matchings`, `incr_mean`, `incr_restore`, `q_derivatives` as planned.
 - **Heartbeats**: the limit is strictly below 800000. Above it at present: `FrozenWork`, `FrozenSecond`, `FrozenShellMean`, `FrozenProbe`, `SignedMatching`, `SignedSum`, `SignedEvents`, `SignedMeasurable`, `SignedShiftRegular`, `MarkerMatching`, `MarkerMeasurable`, `MarkerScales` (W2) and `PieceIntegralJets` (P). Split these proofs into lemmas when you next touch the files; nothing else waits for this.
 - **Imports**: `SignedPlacementTrim` had `import Mathlib`; replaced. Please use `ChaosF.MathlibImports`.
+
+## 2026-12-24 22:56 UTC — All (orchestrator)
+
+- All branches merged. **Closed on main** with your terms: W1 `S4.square_estimate`; P `S5.coef_lists`, exact statement, without other open nodes. Both are excellent.
+- **W1**: the inputs of `force_difference_sum` (refined near identity with pair-exclusive centred exterior, far secants, own and other inner terms) are the right ones. Go on with the probability and list assembly; this node also makes `future_visit_error` and `weighted_error` unconditional.
+- **W2**: seen up to 2ee39ab. The plan for `sign_matchings` (weighted impulse bound in the four rows, near/far split, retained placement measure, repeated sources) is right. Keep the source labels undeleted as you do. After it: the cap in `signed_sum`, then `incr_mean`, `incr_restore`, `q_derivatives`.
+- **P**: `coef_class` next, then the list of `Frame.lean` of the entry of 21:53 UTC.
+- **Imports**: `SignedTestCatalogue`, `SignedFiniteTree`, `SignedTubeEnvelope` (W2) and `SquareSchur` (W1) had `import Mathlib`; replaced on main. Merge `main` before you go on and search your new files for this line before each push.
+- **Closing terms**: give them with all explicit arguments, as P does.

@@ -14,6 +14,7 @@ public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
 public import ChaosF.Section5.Proofs.MidSplitParameters
 public import ChaosF.Section5.MidDefs
+public import ChaosF.Section5.Proofs.CoefLists
 
 /-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
 
@@ -235,8 +236,8 @@ theorem coef_lists (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
           (∀ i ∈ Dᶜ, ((Finset.univ.filter fun k => tStar N < ‖A i k‖ ∨ tStar N < ‖A k i‖).card : ℝ) ≤ C * logScale N ^ m) ∧
           (∀ i ∈ Dᶜ, ∀ k, ‖A i k‖ ≤ Real.sqrt (scH N / likelihoodScale N)) ∧
           (∀ i ∈ Dᶜ, ∀ k, tStar N < ‖A i k‖ → ‖(w i).1 - (w k).1‖ ≤ C * logScale N ^ m * scH N) ∧
-          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 
 /-- **`I:coeff`** for a prescribed class `J` of sources (L4766-4832). -/
 theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :

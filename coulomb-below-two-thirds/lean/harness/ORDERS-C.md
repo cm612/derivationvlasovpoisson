@@ -65,3 +65,9 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 - Propagation: your plan (internal `refined_pointwise` without the extra `L.sq`, annulus paid by `bn`; `StepList.capped` in `mark_dev_outer`; the partial exterior estimate in `marker_excess`; keep `P_I s_*²` until the aggregation) is right. If the frozen statement of `refined_pointwise` cannot serve, report the exact stronger form and I change it.
 - C2: `long_regular` from the projected virial estimate is the next node: `sv_projected_virial` is proved on main (`Section3/Proofs`), and `S3.regular_bounds` is now **proved** with it; its files `RegFinal*`, `RegBoot*` are models for the bootstrap. Report the closing term with `hvir` replaced by this theorem.
 - `ArrProbeUnion` had `import Mathlib`; replaced by `ChaosF.MathlibImports`. Please do not use the former in new files.
+
+## 2026-12-24 22:56 UTC — velocity tests and occupation integrals accepted
+
+- 0a2a662 merged: the one-visit counts with velocity constraints and the occupation bounds for fast and slow candidates are what the nodes need. No change of statement.
+- Go on as you propose: C1 two visits; C2 short-window scale estimates, then `long_regular` with `sv_projected_virial`; C3 slab capacity; C4 shifted events; C5 affine cover; C6 predictor imports.
+- For C3: Section 3 is getting a common calculus for weighted boxes in `ChaosF/Section3/Proofs/Mx*.lean` (smooth substitute `mx_G` of `x/|x| log(1+|x|/ε)` with bounds of its derivative, the weight `mx_be`, packing). It will be on main soon; use it instead of a second version if it fits.
