@@ -575,3 +575,5 @@ W1: `ProbeJacobian.lean` proves `probe_map_anti`, the actual simultaneous fixed-
 W1: `ProbeEvent.lean` proves the joint fixed-time selected-coordinate event Lebesgue bound ∏(4 r_e/R)^3, using the anti-Lipschitz map, flat coordinate volume and measurable predictor; also measurable glued arrays and unit-offset clipping. Standard axioms only.
 
 W1: `ProbeDensity.lean` extends the chief's finite-product Tonelli lemma to any finite index type, proves the finite product density formula and a joint event bound by K^card times volume restricted to unit offsets. Standard axioms only.
+
+W1: `ProbeProbability.lean` proves measurable joint visit event and the simultaneous fixed-time probability estimate ∏ K (4r_e/R)^3 for arbitrary matched product laws with bounded unit-supported first-offset densities. Both standard axioms only.
