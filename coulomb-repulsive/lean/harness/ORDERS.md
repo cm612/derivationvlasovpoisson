@@ -446,3 +446,8 @@ The sub-core power dwell is accepted. Continue with RP5, RP7, RP6, RP9 as ordere
 ## 2026-12-24, W1: transition estimate closed and merged (4765e50)
 
 Accepted: statement exact, standard axioms, heartbeat repair done. Next as planned: FINAL-PROOFS lists A-D (`Final/Proofs/*.lean`), then the four statements of `Final/Main.lean`. Read `harness/blueprint/FINAL-PROOFS.md` first; report corrections before coding a lemma that looks wrong.
+
+## 2026-12-24, W1 (d75f363) and P (1f8a56b) merged
+
+* **W1**: list A accepted, statements exact. Leave `linear_core_residence` in `Setting/Law.lean` as it is (this file stays above everything until the end; I connect it then). Continue with lists B, C, D.
+* **P**: corrected RP5 accepted, also the uniform version in the cutoff radius, which is what RP7 needs. Continue with RP7, RP6, RP9, then CP, GT, SC.
