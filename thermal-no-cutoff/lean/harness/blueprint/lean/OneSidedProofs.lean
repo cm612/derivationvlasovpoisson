@@ -210,15 +210,14 @@ theorem of_chain {α β : Type u} [MeasurableSpace α] [MeasurableSpace β] (μ 
       entropyFunctional ν (fun y => ∫ x, Y (x, y) ∂μ) := by
   sorry
 
-/-- OF2 [R]. Convexity of entropy under mixtures (the key inequality): `Ent_ν (y ↦ ∫ Y(x,y) dμ(x)) ≤ ∫ Ent_ν (Y(x,·)) dμ(x)`.
-Route: `Ent_ν f = ∫ f log f dν − (∫f) log(∫f)` is `sup`-free convex because `Φ(u,v) = u log(u/v)` is jointly convex (perspective of the convex
-`r ↦ r log r`, `Real.convexOn_mul_log`); concretely apply scalar Jensen (`ConvexOn.map_integral_le`, `Real.convexOn_mul_log` on `Ici 0`) to the
-probability measure with density `f(x,y)/M(y)`... or follow the doc: for `ε > 0`… The cleanest: `Ent f = sup_{t} ...` is not in Mathlib; use the
-variational form `Ent f = sup{∫ f g : ∫ e^g ≤ 1}` ONLY if proved; otherwise perspective convexity: for positive pairs,
-`Σ λ_k u_k log(Σ λ_k u_k / Σ λ_k v_k) ≤ Σ λ_k u_k log(u_k/v_k)` (log-sum inequality, Mathlib `Real.sum_mul_log_div_leq` / `Real.mul_log_le_...`,
-to be `#check`ed), passed to the integral by the mixture representation (`Measure` integral of a convex lsc function: Jensen for `Φ` on `Ici 0 × Ioi 0`
-with `ConvexOn.map_integral_le` for the pair `(f(x,·)(y), E f)`: needs convexity on a convex set in `ℝ²`).  Hidden hypotheses: `a ≤ Y ≤ A`, `a > 0`
-(everything finite, `log` safe).  150 lines [R]. -/
+/-- OF2. Convexity of entropy under mixtures: `Ent_ν (y ↦ ∫ Y(x,y) dμ(x)) ≤ ∫ Ent_ν (Y(x,·)) dμ(x)`.
+Route by Gibbs' inequality (coordinator's suggestion, about 60 lines, no perspective function and no Jensen in `ℝ²`): put `m(x) = ∫ Y(x,y) dν(y)`,
+`M(y) = ∫ Y(x,y) dμ(x)`, `E = ∫∫ Y = ∫ m dμ = ∫ M dν` (`E ≥ a > 0`).  With `u = Y(x,y)` and `w = m(x) M(y)/E > 0` the scalar inequality
+`u log(u/w) ≥ u − w` (`Real.add_one_le_exp`/`Real.log_le_sub_one_of_pos` applied to `w/u`) integrates to `∫∫ Y log(Y E/(m M)) ≥ ∫∫ Y − ∫∫ w = E − E = 0`,
+because `∫∫ w = (∫ m dμ)(∫ M dν)/E = E`.  Expanding the logarithm, `∫∫ Y log m(x) = ∫ m log m dμ` and `∫∫ Y log M(y) = ∫ M log M dν` (Fubini), so
+`∫∫ Y log Y − ∫ m log m dμ − ∫ M log M dν + E log E ≥ 0`, which is exactly `Ent_ν M = ∫ M log M − E log E ≤ ∫∫ Y log Y − ∫ m log m dμ = ∫ Ent_ν(Y(x,·)) dμ`.
+Hidden hypotheses: `a ≤ Y ≤ A`, `a > 0` (all logs finite, all integrals genuine), both measures probabilities (`∫∫ w` computation), joint measurability of `Y`.
+Verified on paper in this task.  60 lines. -/
 theorem of_mixture {α β : Type u} [MeasurableSpace α] [MeasurableSpace β] (μ : Measure α) (ν : Measure β)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (Y : α × β → ℝ) (hY : Measurable Y) (a A : ℝ) (ha : 0 < a)
     (hb : ∀ p, a ≤ Y p ∧ Y p ≤ A) :

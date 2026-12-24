@@ -179,5 +179,55 @@ Truth checks (the hypotheses that matter):
 | `partition_estimate` | oj_kernelData_green, oj_kernelData_short, oj_split_ae, oj_integrable_lower, oj_small, oj_large | 310 | oj_large [R] |
 
 Order for writers: OA, OB, OI (independent, easy) first; then OC, OD, OE; OF and OG (independent of OC-OE) can be done in parallel; OH needs OC-OG; OJ last (needs the Green block).
-Hint for OF2 (`of_mixture`): the cheapest route found is the convex-function Jensen for `(u,v) ↦ u log(u/v)` on `Ici 0 × Ioi 0`; if `ConvexOn.map_integral_le` is awkward in
-two variables, use the variational formula `Ent f = sup_g {∫ f g : ∫ e^g ≤ 1}` for bounded positive `f` -- NOT checked in Mathlib, so reduce first to the log-sum inequality.
+Hint for OF2 (`of_mixture`): Gibbs' inequality route (docstring in the Lean file, about 60 lines, verified): with `m(x) = ∫Y(x,·)dν`, `M(y) = ∫Y(·,y)dμ`, `E = ∫∫Y`, `u log(u/w) ≥ u − w` for `u = Y`, `w = m M/E` and `∫∫w = E`.  No perspective function.
+
+## 4. Equilibrium block (`Setting/Equilibrium.lean`, file `lean/EquilibriumProofs.lean`)
+
+No STATEMENT_ISSUE.  One quantifier-order hazard (not an issue with the frozen statement): in `trap_equilibrium_example`, `β₀` is chosen before `ω = β^{-1/2}`, while the frozen
+`potential_bounds` has `B` depending on `g = .trap ω`.  Since `green (.trap ω) = invRadius` does not depend on `ω`, the ω-uniform bound `|U| ≤ 2π C₀ + 1` (EF1) is proved directly.
+
+Truth checks: `mu_probability` needs only `probabilityDensity` (negative values on a null set are harmless); `thermalNorm_facts` needs `β > 0` in the trap (shape not integrable for `β < 0`);
+`potential_bounds` needs the density bound (without it `∫|∇G|ρ` can diverge); the identity `∇ρ̃ = βρ̃E` and the stationarity `β ρ̃ m (⟪E,w⟫ − ⟪w,E⟫) = 0` were re-derived with the signs of `E = −∇W + s∇U`;
+`torus_equilibrium` holds for both signs and all `β`; `referenceFlow_facts` is true on the torus because `E` is lattice periodic (descent ED4), the density in `phaseLaw` is the INPUT `ρ`, equal to `canonicalRho` only a.e.;
+`trap_equilibrium_example`: `ρ ≤ 2 maxwell 1` pointwise, `βω² = 1` makes `shape/maxwell 1 = e^{sβU}` exactly, contraction constant absolute.
+
+| frozen | lemmas | source / change | new lines | risk |
+| --- | --- | --- | --- | --- |
+| `mu_probability` | ea_mu_univ | `ofReal_integral_eq_lintegral_ofReal` | 10 | no |
+| `thermalNorm_facts` | ea_potential_measurable, ea_gaussian, ea_maxwell, ea_shape_bounds | Mathlib Gaussian; `fe_potential_sup` | 140 | no |
+| `potential_bounds` | eb_force_continuous, eb_segment, eb_potential_c1 | new; Part A `kernelConv_logLipschitz` (trap special case); `gc_row_power` | 260 | eb_force_continuous, eb_segment [R] |
+| `equilibrium_regular` | ec_canonical_rep, ec_canonical_c1, ec_canonical_bounds, ec_local_split, ec_potential_c2, ec_regular_assembly, ec_stationary | Part A `holder_fderiv_kernelConv`, `norm_iteratedFDeriv_two_kernelConv_le`; Part C `Torus/{Cutoff,Periodize,Coulomb}.lean` for the torus split; localisation by `Θ` | 450 | ec_local_split, ec_potential_c2 [R] |
+| `referenceFlow_facts` | ed_E_lipschitz, ed_reference_exists_unique, ed_lift_invariance, ed_descent | Part A `exists_flow_of_lipschitz`, `flow_unique`, `continuous_flow`, `vlasovFlow_measurePreserving`, `map_withDensity_of_measurePreserving`; Part C `box_isAddFundamentalDomain` | 270 | ed_descent [R] |
+| `torus_equilibrium` | ee_cell_mean, ee_canonical_one | `gc_cell_translate` | 50 | no |
+| `trap_equilibrium_example` | ef_trap_potential_sup, ef_set_facts, ef_map_maps, ef_contraction, ef_assembly | Banach (`ContractingWith.exists_fixedPoint`); Part A `integral_rpow_norm_ball` | 290 | ef_contraction [R] |
+
+Remarks.  (1) Part A's `kernelConv ω ρ = ∫ ρ(y) ω (x−y)/|x−y|³ dy` is for `ℝ³`, so the torus needs the localisation EC4 + `Θ`; the E2a doc's "cutoff kernel + smooth remainder" is that.  (2) The Hessian bound of Part A
+(`norm_iteratedFDeriv_two_kernelConv_le`) is uniform in the density through `R + H₁ + ∫‖∇ρ‖`, which is why EC3 supplies `K₀, K₁` before `ρ`.  (3) Part A has no Schauder theorem; EF uses Banach in a weighted sup norm.
+
+## 5. Order of work for the writers
+
+Tier 0 (start immediately, mechanical copies, compile only; keep `module` format, change the namespace, replace Part C imports by E modules, create one prelude file):
+1. `ThermalChaos/Infra/Torus/Prelude.lean`: copy from Part C `Limit/Kernel.lean` lines 414-520 (`latticeSub`, `latticeSub_countable`, `exists_unique_shift_Ico`, `exists_unique_shift_Ioc`, `box_isAddFundamentalDomain`, `measurableSet_box`) and from `Hierarchy/FluxKernel.lean` lines 20-60 (`cell_torus_eq`, `tile_lintegral`, `cell_norm_le`) and `Hierarchy/Weight.lean` (`lattice_norm_ge`, `exists_lattice_near`); `periods_countable`; adapt `Geometry.cell/lattice` to E's `cell`, `lattice` (definitionally equal sets).
+2. Part C `Infra/Torus/{Cutoff,FourierModes,Periodize,FourierCoefficients,FourierInverse,Coulomb}.lean` (1149 lines): the import `VPFPChaos.Occupation.GeneratorBound` of `Cutoff.lean` and `VPFPChaos.Setting.Kernel` of `FourierModes.lean` must be replaced by `Mathlib` imports (the proofs only need `CoulombCutoff.Pos` which E already has); `Periodize.lean` imports `Hierarchy.FluxKernel`, replaced by the prelude.  The closure of proofs is not machine-checked here (Part C files are `module` files, proof bodies are hidden from `#print`): the first compile will list any missing name; each is at most a 30-line lemma from the files named above.
+3. Part C `Setting/Oddness.lean` (555 lines; imports `Limit.Kernel` and `Mathlib...DivergenceTheorem`): needed for `const_of_periodic_lap`, `int_Gsq_zero`, `Gsq_zero_of_int`, `lap_eq_sum_basis` (GB1, GB2, GB6, GE4).  Copy the whole file, rename the namespace, delete what depends on Part C `Interaction`.
+4. Part C `Setting/Sanity.lean` lemmas `wrap_mem_cell_torus`, `wrap_sub_mem_lattice_torus`, `wrap_eq_self_of_mem_cell_torus`, `wrap_wrap_torus` (copy the four statements and proofs only; the rest of that file depends on the Part C main statement).
+5. Part C `Limit/Kernel.lean` `kernel_bounds_torus`, `K_near_bounds`, `fderiv_K_add_period_torus`, `integral_dper_rpow_near`, `integral_truncPow_torus`, `integral_truncPow_whole`, `dper`, `truncPow`: they carry `Interaction`; port by specialising `ε c = 1`, `g = torusGreen` (cover `green_bounds` clauses 4-5 and `gc_row_power`).
+
+Tier 1 (independent, small, can run in parallel): GA (geometry_facts), OA/OB/OI (psi, centred kernel, negative restriction), EA (Gaussian, `mu_probability`), FA/FB (local existence, lifetime facts), GF4/GF5 and `smooth_B_lower`, FE5/FE6 (`B_correction`), EE (`torus_equilibrium`).
+Tier 2: GB (GB1, GB2 first; GB3 [R] by the best writer; GB4-GB7), GC, GD, GE, then `green_bounds`, `green_split`; OC, OD, OE, OF, OG, OH in that dependency order; FC, FD (needs GA4, GC); EB, EC (needs EB, Green).
+Tier 3 (after the Green block): GF1, GF2 [R], OJ, ED, EF.
+Risky items to give to the strongest writer, with a fallback mathematician (the auditor) on call: GB3, GD1, GE4, GF1, GF2, FC3, FC5, FD1, FD5, FD9, FD10, FE10, OF2 (now the Gibbs-inequality route), OF3, OG2, OJ6, EB1, EB2, EC4, EC5, ED4, EF4.
+Every file: `#check` all quoted Mathlib/Part A/Part C names first (names in the docstrings were confirmed for the Mathlib items listed in section 0 and the Part A items printed by the survey, not for Part D/Part C items not marked verified).
+
+## 6. Summary of sizes
+
+Green about 2100 lines, Flow about 2000, OneSided about 2100, Equilibrium about 1500 new lines, plus about 1150 + 555 + 100 lines copied from Part C.  Statement files: 32 + 38 + 38 + 26 compiled `sorry` theorems (plus a few helper definitions).
+
+## 7. Review by the chief, 2026-12-24: approved, with one shorter route
+
+All four statement files are approved as auxiliary statements. `ec_potential_c2` (EC5) has a shorter route, which needs neither the cutoff `Θ` nor the Hölder estimates of Part A:
+1. By the frozen `potential_bounds`, `∇U(x) = ∫ ∇G(x-y) dμ(y)`.
+2. By EC4, `∇G = ∇Gs + P(∇N_χ)` off the singular set, and `∇N_χ ∈ L¹(ℝ³)` has compact support (`|∇N_χ| ≤ C |z|⁻²`).
+3. So `∇U = (∇Gs) * μ + (∇N_χ) * ρ̃` with `ρ̃ = extend g ρ` (torus: `gb_per_unfold`). The first term is smooth with bounded derivatives (differentiation under the integral, finite measure).
+4. The second term is `x ↦ ∫ ∇N_χ(z) ρ̃(x-z) dz` with `ρ̃ ∈ C¹`, `‖Dρ̃‖ ≤ L`: `hasFDerivAt_integral_of_dominated_of_fderiv_le` with the bound `L |∇N_χ|` gives a derivative `∫ ∇N_χ(z) ⊗ Dρ̃(x-z) dz`, continuous by dominated convergence, of norm `≤ ‖∇N_χ‖₁ L`.
+This gives `U ∈ C²` and `‖D²U‖ ≤ K (L + 1)`, about 80 lines.
