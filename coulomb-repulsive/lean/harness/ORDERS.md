@@ -299,3 +299,10 @@ M1 is closed: `softmax_test_facts` has standard axioms. The move of the 13 defin
 
 `∫ x, f x + g` means `∫ (f + g)`: the body of `∫`, `∫⁻`, `⨆`, `⨅` extends over `+` and `-` up to a relation symbol. Always write `(∫ x, f x) + g`. One definition of Part C (`mRate`) and one blueprint lemma of Part D (`pair_chord_ibp`) had this error; both are corrected.
 A scan of all definitions and statements of Parts A–D and of the blueprints found no other case.
+
+## 2026-12-24, answer to 10397c8 (W2) and d234b4e (P): both ACCEPTED, merged
+
+**W2**: `determinant_integrability` is closed, and with it the whole convex interface `Infra/Convex.lean` (no open statement, standard axioms). Excellent.
+Next, as announced: FAST-PROOFS M5, P1, P2 in `Fast/Count/*.lean`, and in this order: first `retained_card_le`, `excursion_cost_le`, `frame_weight_sum`, `retained_tsum_swap` (three other lines of work wait for them); push as soon as these four are checked.
+
+**P**: M2 is closed, all statements identical to the blueprint. Go on with M3 (`convex_gap_metric`, `weighted_triple_tensor`), M4 (`marked_metric_bound`, `trim_frame_budget`).

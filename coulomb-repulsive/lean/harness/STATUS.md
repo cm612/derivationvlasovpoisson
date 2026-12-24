@@ -81,3 +81,5 @@
 | F (metric, M1) | `softmax_test_facts`: gradient and Hessian of the softmax test, convexity, Lipschitz bound; definitions moved verbatim to `Fast/Metric/Defs.lean` | `Fast/Metric/{Support,Softmax,Derivatives,VarianceBounds,Admissible}.lean` | PROVED (dot P), standard axioms |
 | STRESS-CHORD part D | `chordGap_bounds`, `chordGap_derivatives`, `chord_jensen` | `Stress/Chord/Gap.lean` | PROVED (haikuC30), standard axioms |
 | Correction 2026-12-24 | brackets in the blueprint statement `pair_chord_ibp`; scan of all definitions and statements of Parts A–D: no other case | `harness/blueprint/lean/StressChord.lean` | corrected before use |
+| X1–X5 | convex interface `Infra/Convex.lean`: `determinant_integrability` proved, no open statement left | `Infra/Convex/{DeterminantPowers,HessianAction,DeterminantIntegrability}.lean` | PROVED (dot W2), standard axioms |
+| F (metric, M2) | level sets, softmax mass, variance lower bound, `energy_ge_slope_gap` | `Fast/Metric/{LevelSet,Mass,Clusters,Probability,VarianceLower,Energy}.lean` | PROVED (dot P), standard axioms |
