@@ -932,3 +932,5 @@ W1: coarse_disp_scale: large-N cap, true variance, bias, omitted mean and time-g
 W1: coarse_retained_det, coarse_retained_BC_rows: remove whole bounded enlarged components touched by fast and row omissions; all summands of frozen rows/cols bounded. Kernel checked; only standard axioms.
 
 W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
