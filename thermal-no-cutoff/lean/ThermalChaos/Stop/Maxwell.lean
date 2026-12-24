@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Transfer.Maxwell
 public import ThermalChaos.Stop.Transfer
 
 /-! Gate E2b, block A.  A5: integration in the relative velocity (TeX L551-580). -/
@@ -19,8 +20,8 @@ theorem maxwell_integral (β : ℝ) (hβ : 0 < β) :
       ENNReal.ofReal (Real.exp (s.val * β * (S - 1))) *
         ∫⁻ w in {w : Pos | s.val * S - 1 < ‖w‖^2 / 4},
           ENNReal.ofReal (‖w‖^p * (β / (4 * Real.pi))^(3/2 : ℝ) * Real.exp (-β * ‖w‖^2 / 4)) ≤
-      ENNReal.ofReal (C * S^(((1:ℝ) + p) / 2)) := by
-  sorry
+      ENNReal.ofReal (C * S^(((1:ℝ) + p) / 2)) :=
+  StopProofs.maxwell_integral_proof β hβ
 
 /-- A5b, `eq:position` and `eq:speed` (TeX L564-580).  For measurable `Y ≥ 0` of positions and
 every measurable field `d(X) ∈ ℝ^{3N}` (not depending on velocities):
