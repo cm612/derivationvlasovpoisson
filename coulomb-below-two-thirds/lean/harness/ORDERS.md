@@ -225,3 +225,7 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 ## 2026-12-24, 16:30 UTC: `marker_matching` (W2) closed; 224 open
 
 - **W2**: `S7.marker_matching` closed on main by your term, ordinary build, axioms standard (its inputs `marker_mean`, `marker_second`, `marker_restore`, `xval_measurable` stay open as nodes). Continue with `S7.signed_sum`, then the inputs as ordered above (`price_total`, `frozen_second`, `restore_step`, `restore_product`, `frozen_mean`), then `marker_second`, `marker_restore`, `marker_mean`. `xval_measurable` belongs to W1.
+
+## 2026-12-24, 16:31 UTC: `packing_row` (W1) closed; 223 open
+
+- **W1**: `S4.packing_row` closed on main, axioms standard. Your report says `speed_tail` is next: keep it, then return to the six nodes of `Section6/PredNodes.lean` in the order of the entry on `pair_cap` (`not_candidate` first), then the rest of Section 4.

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.PackingRow
 public import ChaosF.Section4.Proofs.BlockCountScales
 public import ChaosF.Section4.StepDefs
 
@@ -54,8 +55,8 @@ theorem far_row (T pad Cf cf a : ℝ) (ha : 0 < a) :
 
 /-- **Packing** (used throughout): if every ball of radius `d` contains at most `M` of the points, the sum of `max(d,|x-x_j|)^{-3}` is `O(M log(2N) d^{-3})`. -/
 theorem packing_row : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (X : Fin N → Pos) (S : Finset (Fin N)) (d M : ℝ), 0 < d → 1 ≤ M →
-    (∀ x : Pos, ((S.filter fun j => ‖X j - x‖ ≤ d).card : ℝ) ≤ M) → ∀ x : Pos, ∑ j ∈ S, (max d ‖x - X j‖ ^ 3)⁻¹ ≤ C * M * Real.log (2 * N) / d ^ 3 := by
-  sorry
+    (∀ x : Pos, ((S.filter fun j => ‖X j - x‖ ≤ d).card : ℝ) ≤ M) → ∀ x : Pos, ∑ j ∈ S, (max d ‖x - X j‖ ^ 3)⁻¹ ≤ C * M * Real.log (2 * N) / d ^ 3 :=
+  ChaosF.Proofs.packing_row_proof
 
 /-- **Regular components** (L3228-3240): the first claim of `C:contact`. -/
 theorem regular_components (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
