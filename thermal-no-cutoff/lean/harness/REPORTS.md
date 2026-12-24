@@ -684,3 +684,6 @@ Please assign the free writer `jump_mean` **and** its explicit-time helper `lt_j
 
 ### W1 — 12:29 UTC — checked common-set entropy analytic core
 `Chaos/Entropy/Common.lean`: exact `kl_on_common_set` compiles. For fixed N the log density is integrable because B is bounded on the initial good event and at time t by L, bounded D, and J bounded away from close reach; level and jump means transfer by conditioning and the flow inverse; use the pm_positions pushforward for the truncated D exponential and kl_absorb, followed by KL data processing under the live embedding. The blueprint helper needs a∈(0,1/16), A≥0 for stop-time measurability, already present in every frozen downstream statement; no changes to those statements. No new axioms/sorries.
+
+### W1 — 12:30 UTC — fixed-time entropy assembly
+`Chaos/Entropy/Assembly.lean`: `common_set_entropy_of` compiles, with the exact frozen common mass, jump mean, likelihood bound as explicit hypotheses. These are instantiated by the corresponding frozen roots once the chief's jump writer finishes. Uniform in ρ and N, no additional hypotheses. Chooses a common κ, absorbs the bounded D exponential and jump means at all t∈[0,T].
