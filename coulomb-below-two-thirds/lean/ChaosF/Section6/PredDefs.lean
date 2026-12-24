@@ -151,6 +151,8 @@ noncomputable def Cw (J : Set ℝ) (i k : Fin N) : ℝ :=
 /-- `J_{ij} = q ρ R^{-3} ∫_J min(1,|v_i-v_j|) 1(|x_{ij}| ≤ A R)`. -/
 noncomputable def Jw (A : ℝ) (J : Set ℝ) (i j : Fin N) : ℝ :=
   charge N * scRho N / scRf N ^ 3 * ∫ t in J, if ‖(F.rel s Z i j t).1‖ ≤ A * scRf N then min 1 ‖(F.rel s Z i j F.α).2‖ else 0
+/-- The full horizon `[α, α + τ]`: the weights `J_{ij}` are computed on it also when the integrals are stopped earlier (L5700-5712). -/
+noncomputable def hor (N : ℕ) : Set ℝ := Icc F.α (F.α + scTau N)
 /-- An enlarged visit in `J` to the coarse radius, for a fast pair (`b/2` since the coarse marks change the speeds by `O(τ R)`). -/
 def Cand (A : ℝ) (J : Set ℝ) (i j : Fin N) : Prop := i ≠ j ∧ scBf N / 2 ≤ ‖(F.rel s Z i j F.α).2‖ ∧ ∃ t ∈ J, ‖(F.rel s Z i j t).1‖ ≤ A * scRf N
 
@@ -170,10 +172,10 @@ structure Coarse (A Λ : ℝ) (S : Finset (Fin N)) : Prop where
   disp : ∀ i ∈ S, ∀ j, ∀ u₁ ∈ Icc F.α F.θ, ∀ u₂ ∈ Icc F.α F.θ, u₁ ≤ u₂ →
     scTau N * ‖∫ u in u₁..u₂, (charge N • ∑ k ∈ (Finset.univ.erase i).erase j, (1 - F.Psi N (F.rel s Z i k u).1 (F.rel s Z i k F.α).2) • F.KR (F.rel s Z i k u).1 -
       ChaosF.E F.E.f u (F.path s Z i u).1)‖ ≤ scRf N * gz (-3) N
-  sumJ : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z A (Icc F.α F.θ) i j ≤ Λ * (N * scTau N * scRho N + likelihoodScale N * jStar N)
-  sumB : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z A (Icc F.α F.θ) i j * ∑ k ∈ (Finset.univ.erase i).erase j, F.crow s Z i k ≤
+  sumJ : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z (A + 1) (F.hor N) i j ≤ Λ * (N * scTau N * scRho N + likelihoodScale N * jStar N)
+  sumB : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z (A + 1) (F.hor N) i j * ∑ k ∈ (Finset.univ.erase i).erase j, F.crow s Z i k ≤
     Λ * (N * scTau N * scRho N * (gz 16 N * scTau N ^ 2 * gg N ^ 3) + likelihoodScale N * jStar N)
-  sumC : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z A (Icc F.α F.θ) i j * ∑ k ∈ (S.erase i).erase j, ∑ l ∈ ((S.erase i).erase j).erase k,
+  sumC : ∑ i ∈ S, ∑ j ∈ S.erase i, F.Jw s Z (A + 1) (F.hor N) i j * ∑ k ∈ (S.erase i).erase j, ∑ l ∈ ((S.erase i).erase j).erase k,
       (if (F.cgraph s Z A).Adj k l then min 1 (F.Bw s Z (Icc F.α F.θ) i k) else 0) ≤
     Λ * (N * scTau N * scRho N * (scTau N ^ 2 * ff N) + likelihoodScale N * jStar N)
 
@@ -233,7 +235,7 @@ noncomputable def pairLaw {n : ℕ} (Zh : Config N) (M : Fin n → Fin N × Fin 
 /-- The price `w_{ed} = J_e (R/ρ) ∑_{l ∈ d} (B_{il} + B_{jl})`, `e = ij`. -/
 noncomputable def price {n : ℕ} (A : ℝ) (Zh : Config N) (M : Fin n → Fin N × Fin N) (e d : Fin n) : ℝ :=
   let J := Icc F.α F.θ
-  F.Jw s Zh A J (M e).1 (M e).2 * (scRf N / scRho N) *
+  F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * (scRf N / scRho N) *
     (F.Bw s Zh J (M e).1 (M d).1 + F.Bw s Zh J (M e).1 (M d).2 + F.Bw s Zh J (M e).2 (M d).1 + F.Bw s Zh J (M e).2 (M d).2)
 
 /-- A matching of selected candidates in the list `S`. -/
