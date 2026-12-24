@@ -628,3 +628,5 @@ Ordinary `lake build ChaosF.Section5.Proofs.TangentClip` passed (5926 jobs). All
 W1: `CoarseJcap.lean` applies the relative trajectory bound to Vlasov reference paths over the full horizon (including the padded extension), proving `Jw ≤ 8 A jStar` for every pair without a speed lower bound. Standard axioms only.
 
 W1: `CoarseLaw.lean` proves both permitted mark laws are probabilities with two-sided measure domination (1−CR) f_s ≤ μ ≤ (1+CR) f_s and uniform domination by (1+C) f_s. Standard axioms only.
+
+W1: `CoarseLawTransport.lean` proves one-mark reference transport on the padded window (uniqueness identifies the constructed flow) and propagates both measure ratio bounds through it. Standard axioms only.
