@@ -118,3 +118,5 @@
 | STRESS-CHORD F2, F3 | `hessian_symm` (already in `Chord/Weights.lean`), `force_interpolation` | `Stress/Chord/CorrectionLocal.lean` | PROVED (haikuC30), standard axioms |
 | P2.2, P6.3, P6.5, P6.6 | `retained_tsum_swap`, `impact_cross_budget`, `omega_near_budget`, `omega_fastsource_budget` | `Fast/Count/Swap.lean`, `Fast/Impact/{GoodRanks,NearBudget,CrossBudget,FastSourceBudget}.lean` | PROVED (dot P), standard axioms |
 | STRESS-REST B1, STRESS-CHORD F13-F19 | `correctionIntegrand_sum_le`, `phi_boundary`, `remB_budget`, `remCD_budget`, `remE_budget` | `Stress/Rest/CorrectionBound.lean`, `Stress/Chord/CorrectionBudgets.lean` | PROVED (dot W1), standard axioms |
+| Setting | `linear_core_residence` | `Setting/Law.lean` | PROVED (chief), standard axioms |
+| move | `correction_primitive_facts` moved verbatim from `Stress/Correction.lean` | `Stress/Chord/Primitive.lean` | (haikuC30) |

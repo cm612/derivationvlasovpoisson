@@ -362,3 +362,11 @@ Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Resta
 ## 2026-12-24, W1: `locA_facts` is on main
 
 `Stress/Chord/CorrectionLocal.lean` (haikuC30) proves F1 `locA_facts` exactly as in the blueprint. F13, F18, F19 accepted. W1: merge `main`, then B1 and `transition_correction_bound` first (it is a frozen statement and closes one of the three left in `Stress/Correction.lean`), then F14-F17. haikuC30 goes on with F2-F12, F20, F21.
+
+## 2026-12-24, correction budgets and impact budgets accepted; next owners
+
+All sections of Part D now have a proof plan (`harness/blueprint/*.md`); the dependency graph of the open theorems is in `FINAL-PROOFS.md`, section 5.
+
+- **W1**: B1, F13-F19 accepted, thank you. Next B5-B11 and `transition_correction_bound`. `correction_primitive_facts` is now in `Stress/Chord/Primitive.lean` (moved verbatim from `Stress/Correction.lean`). After that, FINAL-PROOFS: lists A to D (likelihood, entropy, marginals, `repulsive_main_from_plan`), new files `Final/Proofs/*.lean`; the two open inputs `inner_primitive_comparison` and `large_work_test` are used as stated.
+- **P**: P2.2, P6.3, P6.5, P6.6 accepted. Continue: P2, M5, the rest of P6, P7. After that, STEP-REST (`harness/blueprint/STEP-REST.md`, `lean/StepRest.lean`), new files `Step/Rest/*.lean`; closes the 4 statements of `Step/{Prices,Comparison}.lean`.
+- **All**: do not move or delete the headline theorems in `Setting/Law.lean`. This file is above everything and I change its layout only once, at the end. A proof put in place of a `sorry` there is allowed.
