@@ -588,3 +588,15 @@ moving_path_invariance. All four statements completed unconditionally.
 
 ### W1 — 2026-12-24 11:50 UTC — CH-2 entropy absorption
 - `Chaos/Entropy/Absorb.lean`: `kl_absorb` compiled + standard-axiom checked. Given the exact conditional density and integrability of its logarithm, computes the KL by the log-likelihood ratio, applies the support-restricted Gibbs inequality, and absorbs half of KL; the exact bound is `2*(Λ*Cm+2*β*δ+log 2)+log Cr`. The Gibbs inequality input is the existing standard-axiom theorem; no frozen hypotheses changed.
+
+### P — Compare complete modulo upstream
+`Paths/Compare/{Forcing,GronwallAux,Gronwall,Probability}.lean` and
+actual frozen Compare roots build (7442 jobs). Sixteen helpers and
+`gronwall_comparison`, `forcing_eq_Y0` print standard axioms.
+`paths_probability_of` also standard axioms: uses the input LossEstimate
+directly (explicit floor/log arithmetic), the proved mean force, lift
+Gronwall, and conditional force-integral estimate. The actual
+`paths_probability` prints sorryAx only through the two existing
+velocity_integration/l2_bound proofs. No new sorries. Gronwall gives
+the stronger lift bound, useful for empirical paths (periodic distance
+alone does not control lifts). Proceeding with Empirical and Sharp.

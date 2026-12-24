@@ -1,6 +1,7 @@
 module
 public import ThermalChaos.Paths.Force
 public import ThermalChaos.Paths.Transfer.RootInterface
+public import ThermalChaos.Paths.Compare.Probability
 public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T3 (transfer of the force error, TeX L804-815) and T4 (comparison of
@@ -68,7 +69,7 @@ theorem gronwall_comparison (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, Equilibrium g s β Cρ ρ → ∀ N : ℕ, 2 ≤ N →
       ∀ Z : Config g N, survives g s T Z →
         pathError g s ρ T Z ≤ C * (q N * ∑ i, forcingError g s ρ T Z i) := by
-  sorry
+  exact PathsProofs.gronwall_comparison_proof g hg s β Cρ T hβ hCρ hT
 
 /-- T4b (TeX L817-819): the forcing error is the force error: `q Σ_i ∫_0^T |V̇_i - E(X_i)| dt =
 ∫_0^T Y_0(X(t)) dt` for a trajectory alive on `[0,T]`: indeed `V̇_i - E(X_i) = σ(q Σ_{j≠i} ∇G(X_i-X_j)
@@ -78,7 +79,7 @@ theorem forcing_eq_Y0 (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ : �
     (hT : 0 < T) (Z : Config g N) (hs : survives g s T Z) :
     q N * ∑ i, forcingError g s ρ T Z i =
       ∫ t in Icc 0 T, Yforce g ρ 0 (configPos (liveFlow g s t Z)) := by
-  sorry
+  exact PathsProofs.forcing_eq_Y0_proof g hg s Cρ hCρ ρ hρ N hN T hT Z hs
 
 /-- T4c, `eq:paths` (TeX L196-209 and L817-825): first clause of `theo:paths`; `pathBad` includes the
 failure before `T`.  Proof route: on `𝒢` (A12a; survival), `gronwall_comparison`, `forcing_eq_Y0`,
@@ -91,6 +92,8 @@ theorem paths_probability (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C
     ∃ C α : ℝ, 0 < C ∧ 0 < α ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, Equilibrium g s β Cρ ρ →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
         initialLaw g β ρ N {Z | pathBad g s ρ T C Z} ≤ ENNReal.ofReal (C * (N:ℝ)^(-α)) := by
-  sorry
+  exact PathsProofs.paths_probability_of g hg s β Cρ a hβ hCρ hrow A hA hloss T hT
+    (PathsProofs.positionTransfer_of_velocity g hg s β Cρ a hβ hCρ hrow.1 hrow.2.1)
+    (PathsProofs.forceTransferL2_of_l2_bound g hg s β Cρ a hβ hCρ hrow)
 
 end ThermalChaos
