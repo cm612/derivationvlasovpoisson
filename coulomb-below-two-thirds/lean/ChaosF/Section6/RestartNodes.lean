@@ -70,7 +70,8 @@ theorem marker_inner (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : �
 
 /-! ## The two arrays -/
 
-/-- **Outer restart** (L6250-9650): the predictors launched at the two ends of the outer step `jo`, both with the marker of its end, on the rest of the averaging interval. -/
+/-- **Outer restart** (L6250-9650): the predictors launched at the two ends of the outer step `jo`, both with the marker of its end, on the rest of the averaging interval.
+From `S7.path_data_outer`, `S7.suffix_outer`, `S7.signed_sum` and `marker_outer`; the lists of the first two, and the canonical lists of the two arrays, are exchanged by `pair_cap`, on each array with `Q` the canonical labels outside the common sublist. -/
 theorem outer_restart (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf a₀ : ℝ) (ha₀ : 0 < a₀) (r : RunConst) (hr : r.Pos) :
     ∃ A₀ : ℝ, 20 ≤ A₀ ∧ ∀ A ≥ A₀, ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ Kt KR : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → IsTrunc Bs (scRf N) KR →

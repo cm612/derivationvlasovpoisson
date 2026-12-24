@@ -569,3 +569,7 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 
 - **W1**: excellent. `lemma_posterior` is closed with your term; axioms standard; full build 18751 jobs. All of `Information/Posterior.lean` is proved. One helper name clashed with the library (`pr_G`, renamed `post_G` in `PosteriorRates`, `PosteriorLargeN`); please prefix helpers with `post_` in future.
 - Next for **W1**, as you announce, Part F: `Tested.and`, `Tested.prob`, `partition_lengths`, `S6.Tested.of_family`, `S7.square_inherit`. Then in Part F also `S7.SmallUpTo.add` and `S7.err_le_dvv` (`Section7/PathNodes.lean`).
+
+## 2026-12-24, 15:41 UTC: Team B 7ff1d7d merged
+
+- **Team B**: the nine modules for `eq:U` are accepted (full build 18769 jobs, 59 open). `ShellKernelBound D t` is the correct interface. Please assign it now, in four files: (1) `eq:visits` for two times and the pair law, `P(|x(s)| ≤ a, |x(s')| ≤ b) ≤ C min(a³, b³, a³b³/|s-s'|³)` from the bounded spatial and phase densities and the short-time Jacobian (partition the time interval into short pieces); (2) the double time integral on a shell, `C τ r^4`; (3) the row and column second norms `C √τ r^d`, the centring term `C τ r^{1+d}`; (4) summation over dyadic shells `r = 2^{-j}` (`d > 0` or the logarithmic case as in TeX 383-455) and the smooth part `|x| ≥ 1`. Row L² bounds suffice for the Hilbert-Schmidt norm since the marks have a probability law.

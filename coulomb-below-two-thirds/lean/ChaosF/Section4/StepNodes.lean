@@ -73,6 +73,44 @@ theorem contacts_with_fixed_set (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst
         ((Finset.univ.filter fun i => i ∉ I.J ∧ ∃ i' ∈ I.J, (I.graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * pPlus (scH N) N := by
   sorry
 
+/-! ## The contacts over one block (L3352-3464) -/
+
+/-- `w = W N^{-28314 η}` and `r_c' = max(d, h_c' w)`. -/
+noncomputable def scw (N : ℕ) : ℝ := powScale (-108590) N
+noncomputable def rc' (N : ℕ) : ℝ := max (scd N) (hc' N * scw N)
+
+/-- The inequalities between the scales of the block count (L3355-3358), with a power to spare. -/
+theorem block_count_scales : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → hc' N ≤ (N : ℝ) ^ (-c) * scH N ∧ hc' N ≤ (N : ℝ) ^ (-c) * scw N ∧ N * hc' N * rc' N ^ 2 ≤ 1 ∧
+    (scW N / scw N) ^ 3 ≤ (N : ℝ) ^ (-c) * (scBigH N / hc' N) ∧ likelihoodScale N * Real.sqrt (charge N * scW N / scBigH N) ≤ (N : ℝ) ^ (-c) * scw N ^ 2 := by
+  sorry
+
+/-- The affine paths with velocities in the shell `[V₀, V₁]` meet at most `M` of the contacts `(u_j, y_j)` in a time `a`. -/
+def ContactTubes {n : ℕ} (u : Fin n → ℝ) (y : Fin n → Pos) (a r M V₀ V₁ : ℝ) : Prop :=
+  ∀ (u₀ : ℝ) (x v : Pos), V₀ ≤ ‖v‖ → ‖v‖ ≤ V₁ → ((Finset.univ.filter fun j => u j ∈ Icc u₀ (u₀ + a) ∧ ‖x + (u j - u₀) • v - y j‖ ≤ r).card : ℝ) ≤ M
+
+/-- The speed classes: `|v| ≤ 2L²` with `B = 1`, and `V ≤ |v| < 2V` with `B = V/L²`; the tube counts are needed on the larger shell `[V₀, V₁]`. -/
+def SpeedClass (N : ℕ) (B V₀ V₁ : ℝ) (v : Pos) : Prop :=
+  (B = 1 ∧ V₀ = 0 ∧ V₁ = 4 * logScale N ^ 2 ∧ ‖v‖ ≤ 2 * logScale N ^ 2) ∨ ∃ V, logScale N ^ 2 ≤ V ∧ B = V / logScale N ^ 2 ∧ V₀ = V / 2 ∧ V₁ = 4 * V ∧ V ≤ ‖v‖ ∧ ‖v‖ ≤ 2 * V
+
+/-- **The test of the block count for one speed class** (L3386-3454): `g(u,x,v) = γ(v) ∑_{u ≤ u_j} ξ((u_j-u)/a) β₀((x+(u_j-u)v-y_j)/r_c')`, `a = h_c'/B`, in `sel:signed` (`Work.signed_scalar`) over the block with the fixed set `𝓤`.
+Bounds: `|g| ≤ Λ M`, `|D_v^m g| ≤ Λ M (B w)^{-m}`, `|D_x D_v g| + |𝒟 D_v² g| ≤ Λ M (h_c' w²)^{-1}`, jumps `≤ C B^{-2}|[g]|`; initial value `Λ M k`, `∫ 𝒟g ≤ Λ M k H/h_c'`; the jump terms are absorbed by `k s² ≪ 1`. -/
+theorem class_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te, let D := R.block E Z te l
+        ∀ (n : ℕ) (u : Fin n → ℝ) (y : Fin n → Pos) (i : Fin n → Fin N) (B V₀ V₁ M : ℝ), (n : ℝ) ≤ (N : ℝ) ^ 10 → 1 ≤ M →
+          (∀ j, u j ∈ Icc 0 D.tf ∧ i j ∈ R.U E Z te l ∧ ‖(D.γ (u j) (i j)).1 - y j‖ ≤ 3 * rc' N ∧ SpeedClass N B V₀ V₁ (D.γ (u j) (i j)).2) → ContactTubes u y (hc' N / B) (20 * rc' N) M V₀ V₁ →
+            (n : ℝ) ≤ C * logScale N ^ m * (M * (likelihoodScale N * (1 + scBigH N / hc' N))) := by
+  sorry
+
+/-- **The contacts of regular labels with `𝓤`, summed over the inner steps of a block**: one contact for each regular label and step; the deletions of `tube_count` at the start of each step, the fast labels (`speed_tail`) and the exceptional components
+cost `Λ p` per step, `h_c' ≤ h`; the others are divided into `O(L)` speed classes of the member of `𝓤`; only `O(1)` steps meet an interval of length `h_c'`, so `ContactTubes` holds with `M = Λ`; `class_contacts`. -/
+theorem block_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
+        ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l),
+          ((Finset.univ.filter fun i => i ∉ (R.inner E Z te j).J ∧ ∃ i' ∈ (R.inner E Z te j).J, ((R.inner E Z te j).graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
+  sorry
+
 /-! ## Tests for the pairs, at the start of a step -/
 
 /-- **`S:prices`** (L3535-3579), on all three pairs of scales. -/

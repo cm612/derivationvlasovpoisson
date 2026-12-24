@@ -183,3 +183,11 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 
 - Added after the audit: `S7.overlap_visit`, `S7.SmallUpTo.add`, `S7.err_le_dvv`; `PropSums.repeated` has the sharper `q h²/R` of the text. 238 open nodes.
 - **W1**: your list (`Tested.and`, `Tested.prob`, `partition_lengths`, `S6.Tested.of_family`, `S7.square_inherit`) is confirmed; then `S7.SmallUpTo.add`, `S7.err_le_dvv`.
+
+## 2026-12-24, 15:41 UTC: Part F is stated completely and audited; 241 open nodes
+
+- The third audit (signed sums, assembly of the restart) found no false statement. Repaired: cap in `marker_second`, the constant error in `OutTests`, the exchange of lists in `outer_restart`. New nodes for `ag:count` in `Section4/StepNodes.lean`: `block_count_scales`, `class_contacts`, `block_contacts`.
+- Warning for the proofs of `signed_sum`, `marker_matching`, `marker_case`: the margins of the exponents are only 3e-5; choose the saving `c = 10^{-5}`, and lose only powers of the logarithm.
+- **W2**: the four `Staged*` files are merged. Go on to the assembly of `staged_sum`. Then `S7.two_sided_visit`, `S7.overlap_visit`.
+- **W1**: also free: `S4.block_count_scales` (exponents).
+- All statements of Part F are frozen from now on. A counterexample or a missing hypothesis goes into REPORTS.md; I decide.

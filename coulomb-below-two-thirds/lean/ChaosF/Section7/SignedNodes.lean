@@ -41,12 +41,13 @@ theorem marker_mean (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
           |∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * logScale N ^ m' * (jStar N * (gz 16 N * (scRho N / scRf N) ^ 8 + scRf N / scBf N + h' ^ 2)) := by
   sorry
 
-/-- **The conditional second moment** (L7166-7180). -/
+/-- **The conditional second moment** (L7166-7180), and the cap `Λ α q/ε` for one pair (the factors differ by at most `Λ α`). -/
 theorem marker_second (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ m' N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (E₁ E₂ : ℝ → ℝ) (t₁ t₂ a' h' α h₀ : ℝ), MarkCase P N F.α F.θ s E₁ E₂ t₁ t₂ a' h' α h₀ →
       ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S → ∀ (n : ℕ) (M : Fin n → Fin N × Fin N) (w : Fin n → Fin N), MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' M w →
         ∀ (ξ : Fin N → Pos) (e : Fin n) (ω : Fin n → Pos × Pos),
-          ∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ Finset.univ (Function.update ω e x) e ^ 2 ∂(F.pairLaw s Zh M e) ≤ C' * logScale N ^ m' * (α ^ 2 * (charge N ^ 2 / scRf N ^ 2)) := by
+          ∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ Finset.univ (Function.update ω e x) e ^ 2 ∂(F.pairLaw s Zh M e) ≤ C' * logScale N ^ m' * (α ^ 2 * (charge N ^ 2 / scRf N ^ 2)) ∧
+          ∀ C₁ : Finset (Fin n), |Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ ω e| ≤ C' * logScale N ^ m' * (α * sStar2 F.E N) := by
   sorry
 
 /-- **Restoration of the other offsets** (L7181-7202): conditional price of a change of class, and the product bound. -/

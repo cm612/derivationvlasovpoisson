@@ -251,6 +251,8 @@ structure RList (back : Bool) (Z : Config N) (Λ : ℝ) (S₀ : Finset (Fin N)) 
 structure OutTests (back : Bool) (Z : Config N) (y : Fin N → Fin N → ℝ → Pos) (κ Λ c : ℝ) (S₀ S : Finset (Fin N)) : Prop where
   tail : ∀ z ∈ Icc (F.E.ε N) (scRho N), scTau N * ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc L.I.b L.T') i k *
     (max 0 (‖jimp F L χ (L.I.from' back) Z i‖ - T0 L) + max 0 (‖jimp F L χ (L.I.from' back) Z k‖ - T0 L) + Drow F L back Z i + Drow F L back Z k) ≤ tiny L c
+  /-- the constant error `h R`: `N τ⁴ h R ≪ p h` -/
+  const : ∀ z ∈ Icc (F.E.ε N) (scRho N), scTau N * ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc L.I.b L.T') i k * (L.I.h * scRf N) ≤ tiny L c
   near : ∀ z ∈ Icc (F.E.ε N) (scRho N), scTau N * ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j *
     ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc L.I.b L.T') i k *
       (∑ l ∈ (S₀.erase i).filter (fun l => L.I.pr F.E back (Z i) (Z l) ≤ Λ * rr L), bn F L back Z S₀ i l + ∑ l ∈ (S₀.erase k).filter (fun l => L.I.pr F.E back (Z k) (Z l) ≤ Λ * rr L), bn F L back Z S₀ k l) ≤ tiny L c
