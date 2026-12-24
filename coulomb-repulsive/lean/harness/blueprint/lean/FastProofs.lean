@@ -456,7 +456,7 @@ theorem retained_interior_unique {n : ℕ} (a : StressPaths n) (H s rho : ℝ) (
 `active_duration_finite`. -/
 theorem active_duration_cases {n : ℕ} (p : StressParams) (a : StressPaths n) (H s rho c τ : ℝ)
     (i j : Fin n) :
-    (∀ e, ¬ ActiveAt p a H s rho c τ i j e → activeFastDurationENN p a H s rho c τ i j = 0) ∧
+    ((¬ ∃ e, ActiveAt p a H s rho c τ i j e) → activeFastDurationENN p a H s rho c τ i j = 0) ∧
     ∀ e, ActiveAt p a H s rho c τ i j e →
       activeFastDurationENN p a H s rho c τ i j = ENNReal.ofReal (e.2 - e.1) := by
   sorry
@@ -861,7 +861,7 @@ theorem triple_term_le {n : ℕ} (p : StressParams) (a : StressPaths n) (hlam : 
 
 /-- (P6.8) Shell bound on `F_H`: for `1/N ≤ r < 1`, `√(F_H(r)/r) ≤ √ℓ N^{σ/2}` (`F_H/r ≤ ℓ r^{-σ} ≤ ℓ N^σ`); for
 `R ≤ r < 2R`, `R ≥ 1`, `√(F_H(r)/r) ≤ √ℓ R^{-3/2}·2^{3/2}`. -/
-theorem shell_force_bound (p : StressParams) (H r : ℝ) (hH : 1 ≤ H) (hσ : p.sigma ≤ 1 / 2) (hlam : 0 < p.lam) :
+theorem shell_force_bound (p : StressParams) (H r : ℝ) (hH : 1 ≤ H) (hσ0 : 0 ≤ p.sigma) (hσ : p.sigma ≤ 1 / 2) (hlam : 0 < p.lam) :
     ((1 / (p.N : ℝ) ≤ r ∧ r < 1 ∧ 2 ≤ p.N) →
       Real.sqrt (dimForce p r / H ^ 2 / r) ≤ Real.sqrt (ell p H) * (p.N : ℝ) ^ (p.sigma / 2)) ∧
     (∀ R : ℝ, 1 ≤ R → R ≤ r → r < 2 * R →

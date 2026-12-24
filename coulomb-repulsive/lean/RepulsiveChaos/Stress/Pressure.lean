@@ -1,4 +1,5 @@
 module
+public import RepulsiveChaos.Stress.BudgetFacts
 public import RepulsiveChaos.Stress.Pressure.Action
 public import RepulsiveChaos.Stress.Pressure.Kernel
 public import RepulsiveChaos.Stress.Pressure.Cube
