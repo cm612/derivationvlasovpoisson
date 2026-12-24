@@ -20,6 +20,16 @@ namespace S3
 
 variable {N : ℕ}
 
+/-- `K` is a width constant for which `regular_bounds` holds: `regular_bounds` is `∃ K, 0 < K ∧ RegK T pad Cf cf K`. -/
+def RegK (T pad Cf cf K : ℝ) : Prop :=
+  ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
+    ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.Physical T pad f → D.m₀ = m₀ → likelihoodScale N ≤ D.k → D.k ≤ CR * likelihoodScale N →
+      RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → D.ForceTests f (CR * logScale N ^ m₁) CR →
+        ∀ H : Entries N, H.IsHistory D → H.RegularBounds D f C c m
+
+/-- The constant of `regular_bounds`. -/
+theorem exists_regK (T pad Cf cf : ℝ) : ∃ K : ℝ, 0 < K ∧ RegK T pad Cf cf K := regular_bounds T pad Cf cf
+
 /-- The data and the deterministic tests on a block: reference tests (`groups_tests`) and force tests. -/
 structure Block.Ready (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR : ℝ) (f : ℝ → Phase → ℝ) (D : Block N) : Prop where
   data : ChaosData T pad Cf cf f
@@ -28,7 +38,11 @@ structure Block.Ready (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR : ℝ) (f : �
   k_low : likelihoodScale N ≤ D.k
   k_up : D.k ≤ CR * likelihoodScale N
   ref : RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O
+  /-- a polynomial box for all labels, also the omitted ones -/
+  box : ∀ i, ‖D.γ 0 i‖ ≤ (N : ℝ) ^ 2
   force : D.ForceTests f (CR * logScale N ^ m₁) CR
+  /-- the width constant of the tests is one for which `regular_bounds` holds -/
+  reg : RegK T pad Cf cf K
 
 namespace Entries
 variable (D : Block N) (H : Entries N)

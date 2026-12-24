@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.RestoreProduct
 public import ChaosF.Section6.Proofs.InitialSum
 public import ChaosF.Section6.Proofs.CoarseTests
 public import ChaosF.Section6.Proofs.FrozenSecond
@@ -173,8 +174,8 @@ theorem restore_step (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (C₁ C₂ : Finset (Fin n)), C₁ ⊆ C₂ → ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
         ∫ x, |F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e - F.Xval s Zh (Icc t₁ t₂) M ξ C₂ (Function.update ω e x) e| ∂(F.pairLaw s Zh M e) ≤
-          ∑ d ∈ C₂.erase e, C' * logScale N * F.price s A Zh M e d := by
-  sorry
+          ∑ d ∈ C₂.erase e, C' * logScale N * F.price s A Zh M e d :=
+  ChaosF.S6.restore_step_proof P hP Bs T pad Cf cf A hA C m
 
 /-- **`new:product`** (L5765-5823): one offset per pair is integrated, at arbitrary times `t_e`; the joint density of the differences is `≤ (C R^{-3})^{|S₁|}` by diagonal dominance (`near_identity_pushforward`), and the
 translation majorants of the shells are those of `shell_translation_majorant`. -/
@@ -182,8 +183,8 @@ theorem restore_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (κ : Fin n → ℕ) (S₁ : Finset (Fin n)),
         ∫ ω, ∏ e ∈ S₁, |F.Xval s Zh (Icc t₁ t₂) M ξ {e} ω e - F.Xval s Zh (Icc t₁ t₂) M ξ (Finset.univ.filter fun d => κ d = κ e) ω e| ∂(Measure.pi (F.pairLaw s Zh M)) ≤
-          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, C' * logScale N * F.price s A Zh M e d := by
-  sorry
+          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, C' * logScale N * F.price s A Zh M e d :=
+  ChaosF.S6.restore_product_proof P hP Bs T pad Cf cf A hA C m
 
 /-! ## The lemma -/
 
