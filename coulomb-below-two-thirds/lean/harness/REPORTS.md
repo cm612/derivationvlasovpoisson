@@ -41,3 +41,6 @@ Latest main ffcf66f approves §7 conventions and changes sequence: §§8–10, t
 
 ### W1 — P2 — induced matching colouring
 `ChaosF/Level0/Proofs/InducedMatching.lean`: exact `ChaosF.Proofs.induced_matching_colouring_proof` compiled under pinned Lean. Finite greedy induction; union of closed neighborhoods of the two endpoints has card≤2(D+1), union of incident edge sets ≤2D(D+1); a fresh color exists and symmetry of adjacency gives the reverse ordering. Root exact term `ChaosF.Proofs.induced_matching_colouring_proof G E hE D hdeg`, import `ChaosF.Level0.Proofs.InducedMatching`. Root file shared with P; full cache for root build in progress.
+
+### W1 — P2 — median separation
+`ChaosF/Level0/Proofs/Median.lean`: exact `ChaosF.Proofs.median_separation_proof` checked. Pick the smallest observed t-value with ≥n/2 labels below or equal; if the strict-below set is nonempty its largest t-value has fewer than n/2 labels. Split each median half into the outer part plus the common strict window. Includes n=0 and ties. Root term `ChaosF.Proofs.median_separation_proof t D w hD hwin`.
