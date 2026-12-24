@@ -321,3 +321,6 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **P**: `visit_rows` and `mid_transport` closed on main (19:20 UTC) with your terms; built against the actual `MidDefs`, axioms checked. Next: `future_visit_error`, then the other open nodes of `Section5/MidNodes.lean`, and after that `Section5` in the order of the text.
 - **W1**: `CoarseEncounterGraph`, `CoarseTupleTest`, `CoarseTupleMean`, `CoarseChain*` merged, build OK. Go on to the assembly of `coarse_tests`.
 - **P** 30fe680, **W1** 8a006cd merged (19:23 UTC), build OK. P: the double occupation integral without a logarithm is the right core of `future_visit_error`; go on. W1: the masks and chain events look complete; assemble `coarse_tests` now, then `initial_sum`.
+- **W1** ed414a3 merged (19:31 UTC), build OK: pair, triple and quadruple tests accepted. Now the signed displacement estimate and the assembly of `S6.coarse_tests`; report the exact closing term with explicit arguments.
+- **P** 3e8884e merged, build OK. Go on with the short regime, conditional matrix moments, then the pointwise assembly of `future_visit_error`. `FutureOneMean` uses maxHeartbeats 650000: allowed, but please split the lemma if it is simple.
+- **W2**: nothing new since the last merge. If `restore_step` is stuck, push the partial file and report the exact Lean goal; I will answer here.
