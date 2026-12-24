@@ -7,6 +7,7 @@ public import RepulsiveChaos.Infra.Convex.ProxTaylor
 public import RepulsiveChaos.Infra.Convex.SlopeVolume
 public import RepulsiveChaos.Infra.Convex.Widths
 public import RepulsiveChaos.Infra.Convex.DensityHessian
+public import RepulsiveChaos.Infra.Convex.SmoothApprox
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.MeasureTheory.Function.Jacobian
@@ -97,8 +98,8 @@ theorem smooth_hessian_approx {d : ℕ} (φ : Space d → ℝ) (hφ : ConvexLip 
           SelfAdjointNonneg L ∧
           (∀ ε > 0, ∃ r₀ > 0, ∀ y, ‖y-x‖ ≤ r₀ →
             ∀ ζ ∈ supportSlopes φ y, ‖ζ-ξ-L (y-x)‖ ≤ ε * ‖y-x‖) ∧
-          Tendsto (fun n => hessianMatrix (φn n) x) atTop (𝓝 (mapMatrix L)) := by
-  sorry
+          Tendsto (fun n => hessianMatrix (φn n) x) atTop (𝓝 (mapMatrix L)) :=
+  ConvexProof.smooth_hessian_approx φ hφ
 
 /-- X4: determinant-integrability with no assumed determinant finiteness.
 PSD action bound is the intermediate input from projected stress (D8);
