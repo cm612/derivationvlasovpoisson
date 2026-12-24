@@ -3,6 +3,7 @@ public import RepulsiveChaos.Fast.Metric
 public import RepulsiveChaos.Fast.PassageDefs
 public import RepulsiveChaos.Fast.Impact.SpeedGeometry
 public import RepulsiveChaos.Fast.Impact.ImpactBound
+public import RepulsiveChaos.Fast.Impact.TripleTensor
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -84,7 +85,7 @@ theorem weighted_triple_tensor {m : ℕ} (V : Fin m → Pos) (y : Fin m → Fin 
     let S := ∑ i : Fin m, ∑ j ∈ Finset.Ioi i, outerMatrix (y i j)
     (∑ i, ∑ j, ∑ l, qij i j*crossNorm (V i-V j) (y i l)) ≤
       12*L*Real.sqrt (mixedTrace A S) := by
-  sorry
+  exact weighted_triple_tensor_checked V y qij L hL hy hys hq hr hc
 
 /-- F8b–c: internal rotation price after using line/plane pressure D10–D12.
 c is chosen with the speed geometry estimate (F8a). -/
