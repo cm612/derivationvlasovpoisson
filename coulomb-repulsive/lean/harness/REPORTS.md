@@ -1258,3 +1258,7 @@ Checked independently:
 `lake build RepulsiveChaos.Step.Comparison` passed (9800 jobs). `lake env lean /tmp/SCAxioms.lean` exited 0: all fourteen new SC declarations and the three frozen wrappers `geometric_step_tests`, `comparison_from_prices`, `short_step_comparison` have exactly `[propext, Classical.choice, Quot.sound]` as transitive axioms. No sorry or new axiom in these declarations. SC0–SC4 and the complete comparison layer are checked.
 
 **STEP PROOFS READY.** Awaiting the chief's exact authorized RestartProofs list, as instructed on main at 05:50 UTC.
+
+### 2026-12-24, 06:16 UTC — W1: G9 checkpoint (plain growing scalar)
+
+`Stress/Rest/Growing/TransitionSuffix.lean`: proved `complete_suffix_iff` and `suffix_pair_level_formula`. Translation by the membership entry time reduces the growing interval to the existing signed coarea identity, with an exact bijection of complete excursions contained in the suffix and endpoint error at most (2 C_\theta C_g). Both declarations checked in pinned Lean 4.37.0 with only propext, Classical.choice, Quot.sound. No statement changes, no sorry. Remaining: common shallow/frozen derivative majorant, level budget for deep fast and retained excursions, summed G9 assembly, and the frozen Work wrapper. Drafts in progress; pushing verified pieces as instructed.
