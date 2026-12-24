@@ -156,3 +156,4 @@
 | STRESS-REST G3 | `chord_interpolation` | `Stress/Rest/Growing/Chord.lean` | PROVED (haikuC39), standard axioms |
 | RESTART-PROOFS ST3 | `shell_visit_mean` | `Restart/Shell/Taylor/Visit.lean` | PROVED (haikuC38), standard axioms |
 | STEP-REST RP8 and generic parts of RP3, RP4 | `price_sum_algebra` (for any finite index type), `time_gap_from_velocity`, `dwell_sublevel_measure`, `dwell_inverse_square`, `dwell_inverse_linear`, `nested_time_integral`, `double_dwell_of_single` | `Step/Rest/{PriceAlgebra,DwellGap,DwellMeasure,DoubleDwell}.lean` | PROVED (dot P), standard axioms; RP3, RP4 for the reference path open |
+| BLOCKS LG2 | `connected_set_probability` | `Blocks/Launch/{Chain,Connect}.lean` | PROVED (haikuC37), standard axioms |
