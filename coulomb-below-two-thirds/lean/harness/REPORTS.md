@@ -674,3 +674,4 @@ Pinned direct Lean elaboration on actual imports passed for each of the four mod
 W1: `CoarseFirstRows.lean` proves the uniform conditional B mean ≤ qτ²(8 K C log₂(1/R)+O(1)) with exact constants, via cubic dyadic shell integral and Tonelli. Includes reusable bounded integrand time-mean lemma. All standard axioms only.
 
 W1: `CoarseRelativeVelocity.lean` proves a uniform relative velocity variation bound on visiting short reference paths with arbitrary initial marks; slow incoming speed ≤u stays ≤2u at visit when 2Cτρ≤u/4. Both standard axioms only.
+W1: `CoarseCmean.lean` proves the slow velocity restricted inverse-square expectation, then exact Cw conditional first moment ≤ qτ² × const (Y+Yv Uv³); assumptions on scales explicit. Both standard axioms only.
