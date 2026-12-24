@@ -4,6 +4,7 @@ public import RepulsiveChaos.Fast.PassageDefs
 public import RepulsiveChaos.Fast.Impact.SpeedGeometry
 public import RepulsiveChaos.Fast.Impact.ImpactBound
 public import RepulsiveChaos.Fast.Impact.TripleTensor
+public import RepulsiveChaos.Fast.Count.Ranks
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -16,7 +17,7 @@ theorem active_duration_finite {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (H s rho c τ : ℝ) (hH : speedScale p H)
     (hs : s ∈ Icc 0 p.T) (hrho : rho ∈ Icc (1/2:ℝ) 1) (i j : Fin n) :
     activeFastDurationENN p a H s rho c τ i j < ⊤ := by
-  sorry
+  exact active_duration_finite_checked p a H s rho c τ i j
 
 /-- F8a: rank bound and two row sums, valid also at interval endpoints (open
 interiors used). At most one active excursion per pair. -/
@@ -30,7 +31,7 @@ theorem fast_ranks (D : ℝ) (hD : 0 < D) :
         r ≤ C/Real.sqrt (ell p H*m)) ∧
       ell p H*(∑ j, activeFastDuration p a H s rho c τ i j) ≤ C*Real.sqrt (ell p H*p.k) ∧
       ell p H*(∑ j, (activeFastDuration p a H s rho c τ i j)^2) ≤ C*logScale p.N := by
-  sorry
+  exact fast_ranks_checked D hD
 
 /-- F8a: discarded exterior-heavy passages cost only the indicated impulse.
 D2 ensures pointwise count and frame weight summability. -/
