@@ -68,4 +68,4 @@ Section 13 does not depend on Sections 2-12 and can be proved completely now.
   Model: Part D `RepulsiveChaos/Infra/Flow/*.lean` (regularise inside radius η, Lipschitz flow and Liouville from Part A, collision tube of volume O(η²), safe windows, good set, gluing).
   One new point: `K` may be unbounded at 0. Uniform speed bound for the regularised flows by energy: with `W_η(r) = ∫_r^1 k_η(s) s ds` one has `W_η ≥ 0` on `r ≤ 1`, `W_η(r) ≥ -B r` for `r ≥ 1`; on data with speeds and
   positions `≤ R` and separations `≥ δ` the initial energy is bounded independently of `η ≤ δ`. Exhaust by `R, 1/δ, t ≤ m`. Files `ChaosF/Barrier/Flow/*.lean`, namespace `ChaosF.BarrierProofs`, prefix `bf_`.
-- **P12:** `tail_barrier`, `tail_barrier_pair`, `tail_barrier_at_q`, and the three Maxwellian ones: orchestrator writes the split first (`harness/F-BARRIER-PLAN.md`); writers here.
+- **P12:** `tail_barrier`, `tail_barrier_pair`, `tail_barrier_at_q`, and the three Maxwellian ones: split and compiled statements in `harness/blueprint/lean/BarrierProofs.lean` (B1-B6); writers here (C82: B2, B5, B6; B3, B4 next).

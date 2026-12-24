@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Stop.Flux.CloseReach
 public import ThermalChaos.Stop.Flux.TwoPairsPoint
 public import ThermalChaos.Stop.Work
 public import ThermalChaos.Stop.Defs
@@ -25,8 +26,8 @@ theorem crossing_estimate (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β C
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
       ∀ b : ℝ, 0 < b → b ≤ q N →
         initialLaw g β ρ N (closeEncounter g s a ρ M A T N b) ≤
-          ENNReal.ofReal (timeWeight C M A T * ((N:ℝ)^2 * b^2 + N * b)) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T * ((N:ℝ)^2 * b^2 + N * b)) :=
+  StopProofs.crossing_estimate_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 /-- A8b (TeX L647): exit through (iv) (some distance reaches `q²`) costs `≤ C(1+T) e^{C M e^{AT}}/N`:
 the case `b = q²` of A8a, `N² q⁴ + N q² = q² + q ≤ 2q`, since an exit through (iv) is a close encounter
@@ -37,8 +38,8 @@ theorem closeReach_exit (g : Geometry) (hg : ValidGeometry g) (s : Sign) (β Cρ
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ T : ℝ, 0 ≤ T → ∀ ρ : Position g → ℝ,
       Equilibrium g s β Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ M : ℝ, 1 ≤ M →
         initialLaw g β ρ N (exitEvent g s a ρ M A T N (fun _ Y => CloseReach g (configPos Y))) ≤
-          ENNReal.ofReal (timeWeight C M A T / N) := by
-  sorry
+          ENNReal.ofReal (timeWeight C M A T / N) :=
+  StopProofs.closeReach_exit_proof g hg s β Cρ a hβ hCρ hrow A hA
 
 /-- A9 (TeX L652-662): exit through (ii) (two distinct pairs within `2q` simultaneously) costs
 `≤ C(1+T) e^{C M e^{AT}} N⁴ q⁵ = C(1+T) e^{C M e^{AT}}/N`.
