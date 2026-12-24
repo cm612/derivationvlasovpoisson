@@ -174,3 +174,4 @@
 | LONG-PROOFS AF1, AF2, AC1, AC2 | `centre_normalization`, `tentpoint_time_interior`, `velocityWeight_ratio`, `group_chi_le` (`LongData`, `ObservationLower`, `groupChi` written out) | `Long/Affine/Lower.lean` | PROVED (haikuC36), standard axioms |
 | BLOCKS LG3 | `large_group_tail` | `Blocks/Launch/{Forest,Large}.lean` | PROVED (haikuC37), standard axioms; only the assembly LG8 left for `launch_group_test` |
 | RESTART-PROOFS ST5 | `shell_cost_bounds` | `Restart/Shell/Taylor/Cost.lean` | PROVED (haikuC38), standard axioms |
+| STRESS-REST G8 | `radial_remainder_budget` | `Stress/Rest/Growing/Remainder.lean` | PROVED (haikuC39), standard axioms |
