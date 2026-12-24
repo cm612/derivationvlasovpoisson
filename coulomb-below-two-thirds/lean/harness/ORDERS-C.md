@@ -71,3 +71,8 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 - 0a2a662 merged: the one-visit counts with velocity constraints and the occupation bounds for fast and slow candidates are what the nodes need. No change of statement.
 - Go on as you propose: C1 two visits; C2 short-window scale estimates, then `long_regular` with `sv_projected_virial`; C3 slab capacity; C4 shifted events; C5 affine cover; C6 predictor imports.
 - For C3: Section 3 is getting a common calculus for weighted boxes in `ChaosF/Section3/Proofs/Mx*.lean` (smooth substitute `mx_G` of `x/|x| log(1+|x|/ε)` with bounds of its derivative, the weight `mx_be`, packing). It will be on main soon; use it instead of a second version if it fits.
+
+## 2026-12-24 23:06 UTC — `list_visits` closed
+
+- `S9.list_visits` is **closed on main** (six nodes), axioms checked here: standard. The two-list estimate with the sharp factor is very good work.
+- Go on with `list_pairs` (source encounter cost, radius K*y) and `long_occupation`; the rest as in the previous entry.

@@ -1,5 +1,5 @@
 module
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Section4.StepDefs
 
 @[expose] public section

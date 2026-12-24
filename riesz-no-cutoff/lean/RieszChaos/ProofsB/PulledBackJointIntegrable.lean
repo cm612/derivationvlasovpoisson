@@ -37,7 +37,7 @@ theorem pulledBackKernel_jointIntegrable (hbase : BaseProfile α T f)
         (f' : Phase → ℝ) q.2.2 * (g' : Phase → ℝ) q.2.1)
       ((volume.restrict (Set.uIoc a b)).prod
         ((vlasovMeasure f 0).prod (vlasovMeasure f 0))) := by
-  obtain ⟨C, hCfin, hbound⟩ := pulledBackKernel_uniform_schur hbase hα hframe
+  obtain ⟨C, hCfin, hbound⟩ := pulledBackKernel_uniform_schur hbase.toC2 hα hframe
   have hsub : Set.Icc a b ⊆ profileTimeInterval T := by
     intro s hs
     exact ⟨ha.1.trans hs.1, hs.2.trans hb.2⟩
