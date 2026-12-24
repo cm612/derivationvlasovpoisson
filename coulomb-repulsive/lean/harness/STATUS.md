@@ -167,3 +167,4 @@
 | STRESS-REST G7 | `radial_ibp` | `Stress/Rest/Growing/{RadialAC,Radial}.lean` | PROVED (haikuC39), standard axioms |
 | STEP-REST RP7, core part | `core_power_dwell`, `reference_core_power_dwell` | `Step/Rest/CoreDwell.lean` | PROVED (dot P), standard axioms; pointwise RP5 and the assembly of RP7 open |
 | Stress/Correction `transition_correction_bound` | B9a `correctionIntegrand_split`, B11 `transition_correction_bound_assembly` | `Stress/Rest/TransitionAssembly.lean`, `Stress/Correction.lean` | PROVED (dot W1), standard axioms, statement unchanged; `Stress/Correction.lean` has no open statement. Local `maxHeartbeats`: 3000000 (three theorems of TransitionAssembly), 1000000 (`retained_endpoint_variation`), 2000000 (`i1StateInner_directional`). Part D: 42 open library statements |
+| RESTART-PROOFS ST4 | `shell_annulus_mean` | `Restart/Shell/Taylor/Annulus.lean` | PROVED (haikuC38), standard axioms |
