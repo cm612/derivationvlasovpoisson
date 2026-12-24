@@ -89,3 +89,28 @@ Only the imports and the eight sorry bodies in Level0/Tools.lean, Level0/FiniteL
 ### P — P11 first two statements (2026-12-24)
 `ChaosF/Barrier/Flow/Kernel.lean`: exterior radial amplitude is bounded and Lipschitz via compact derivative control and the exact Coulomb tail; normalization x/|x| has the quantitative exterior secant bound. This proves `barrierForce_flowKernel` for arbitrary σ∈(0,1) and ε≥0, including uncut ε=0. `ChaosF/Barrier/Flow/Density.lean`: exact density transport from the measurable volume-preserving flow group, conull good initial set, and time-shift invariance. `density_general` instantiates this with the still-open `flow_general`.
 Actual original files compiled directly using the pinned Lean: `ChaosF/Barrier/Flow/Kernel.lean`, `Density.lean`, `ChaosF/Final/Barrier.lean` (each .olean produced). `#print axioms`: bf_exterior_scalar, bf_unit_secant, bf_radial_amplitude, bf_cutoff_amplitude, bf_barrierForce_of_formula, bf_chosen_entire, bf_flow_zero, bf_flow_good, bf_density_of_flow, and barrierForce_flowKernel all exactly [propext, Classical.choice, Quot.sound]. density_general inherits [propext, sorryAx, Classical.choice, Quot.sound] solely from flow_general. No new sorry or statement change. Next: globally Lipschitz radial continuations, uniform energy bounds, tube and gluing.
+
+### W1 — P4 — radial transport (checked analytic core, exact root instantiation below)
+`ChaosF/Level0/Proofs/RlogCore.lean` compiles. `radial_opNorm_le` proves exact tangential norm ≤c via the squared norm of the rank-one correction, not the factor-two triangle estimate. `rlog_transport_lower_of` proves the requested 1/5 main term and precise error from the existing derivative/Hessian/J lemmas, with no weakened constant. As requested at 12:45, please instantiate the frozen root here (my Part D cache is cold; this short instantiation has not been run against D locally). Import `ChaosF.Level0.Proofs.RlogCore` and `RepulsiveChaos.Blocks.MixedBounds`:
+```lean
+  let A := fderiv ℝ (radialLog ε) x
+  have hpos : 0 < ε+‖x‖ := by positivity
+  have hr := rlogCoef_bounds ε hε ‖x‖ (norm_nonneg x)
+  have hnorm : ‖A‖ ≤ rlogCoef ε ‖x‖ := by
+    apply ChaosF.Proofs.radial_opNorm_le A x _ (1/(ε+‖x‖)) (by positivity) hr.1
+    · intro hx w
+      subst x
+      change fderiv ℝ (radialLog ε) 0 w = _
+      rw [(rlog_hasFDerivAt_zero ε hε).fderiv, norm_zero]
+      simp [rlogCoef]
+    · intro hx w
+      exact fderiv_rlog_apply_ne ε hε x hx w
+  have hAn : ‖A‖ ≤ 2*(1+Real.log (1+‖x‖/ε))/(ε+‖x‖) := by
+    apply hnorm.trans
+    apply (le_div_iff₀ hpos).mpr
+    linarith [rlogCoef_mul_add_le ε ‖x‖ hε (norm_nonneg x)]
+  exact ChaosF.Proofs.rlog_transport_lower_of ε U d hε hU hd x v e hv he A (velocityJ U v)
+    rfl (RepulsiveChaos.velocityJ_norm_le U hU v)
+    ((radialLog_facts ε U hε hU).2.2.1 x v) hAn
+```
+Only this instantiation depends on the Part D .olean files; both analytic results are checked in isolation. The sign of κ and b≤c give the exact operator norm using norm_add_sq_real.
