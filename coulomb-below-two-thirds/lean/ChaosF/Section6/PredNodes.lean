@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section6.Proofs.OffsetDensity
 public import ChaosF.Section6.Proofs.Fixed2
 public import ChaosF.Section6.Proofs.Fixed
 public import ChaosF.Section6.PredDefs
@@ -60,8 +61,8 @@ theorem offset_density (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : 
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N →
       IsProbabilityMeasure (F.hatLaw N s) ∧ (∀ z, IsProbabilityMeasure (F.offLaw N s z)) ∧ (∀ z, F.offLaw N s z {ξ | 1 < ‖ξ‖} = 0) ∧
       ∀ z, 0 < F.hatDens N s z ∧ F.hatDens N s z ≤ C * Real.exp (-cf * ‖z.2‖) ∧ |F.hatDens N s z - F.E.f s z| ≤ C * scRf N * F.E.f s z ∧
-        ∀ ξ, |F.offDens N s z ξ - P.ψ ξ| ≤ C * scRf N * P.ψ ξ := by
-  sorry
+        ∀ ξ, |F.offDens N s z ξ - P.ψ ξ| ≤ C * scRf N * P.ψ ξ :=
+  ChaosF.Proofs.offset_density_proof P hP Bs T pad Cf cf
 
 /-- **From coarse marks and offsets to the array** (L5375-5384): the array `\hat x_i - R ξ_i` has the product law at `s`. -/
 theorem offsets_to_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) :
