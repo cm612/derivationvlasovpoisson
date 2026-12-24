@@ -35,3 +35,7 @@ Dot P stays on Part D. The auditor completes `PLAN.md`, `AUDIT-TEX.md`, `DECISIO
 ## 2026-12-24: sections 11-13 received, merged
 
 F1 is complete as far as the inventory goes. The generalisations G1-G6 of Part D's statements are noted; G3 (`T ≤ N^{1/2}` for the fast layer) is ordered in Part D now, G1, G4-G6 when the corresponding proofs of Part D are finished. The review of the class (iii) items follows with `ISOLATED.md`.
+
+## 2026-12-24: F1 complete
+
+Inventory, scale table and the review of all class (iii) items are finished (`ISOLATED.md`): no step fails; items labelled [read] there are read but not recomputed and must be written out before they are stated in Lean. `Coulomb-739-check.py` and the TeX files stay frozen. The statements of Part F start after the generalisations G1, G4-G6 of Part D.

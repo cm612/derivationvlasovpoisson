@@ -34,8 +34,11 @@ for level in ("inner","outer"):
         lt(f"B2 sparse fixed N tau^4 h^3 a1 [a1={name}] < p h", 1+4*tau+3*h+a1, p+h)
         lt(f"C1 h^3 B* a1 [a1={name}] < sqrt(qh)", 3*h+Bs+a1, (q+h)/2)
     lt("C1'' heavy transfer: N tau^4 sqrt(qh) h^2 B* < p h", 1+4*tau+(q+h)/2+2*h+Bs, p+h)
-    # NOT claimed by the paper (checked, fails): N tau^4 h d_+ < p h  and  N tau^4 h^3 B* a1 < p h at the outer level (gap -0.011):
-    # the heavy matrix term must keep the outside factor L_time (new:prop), not tau.
+    # Deterministic part of a heavy matrix term (L7611-7615): transfer tau/h_1 into Theta, i.e. the cost is the L_time version:
+    for name,a1 in (("h",h),("q/d^2",q-2*d)):
+        lt(f"C1 deterministic heavy, transferred prefactor: N tau^3 L_time h^3 B* a1 [a1={name}] < p h", 1+3*tau+Lt+3*h+Bs+a1, p+h)
+    # Literal reading "outside factor tau" WITHOUT the transfer would fail (outer): N tau^4 h^3 B* a1 < p h has gap -0.011, and N tau^4 h d_+ < p h gap -0.109.
+    # These forms are not claimed (L7598-7611 says which terms use L_time, which tau, and that the deterministic heavy part uses the transfer).
     lt("B3 edge at j only: N tau^2 h^3 d_+ < p h", 1+2*tau+3*h+dp, p+h)
     lt("B4a tau h^2 N tau^3 h d_+ < p h", tau+2*h+1+3*tau+h+dp, p+h)
     lt("B4b tau h^2 p M sqrt(h/p) < p h", tau+2*h+p+M+(h-p)/2, p+h)
