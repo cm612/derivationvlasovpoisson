@@ -20,6 +20,9 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | `blueprint/E-PROOFS-MAIN.md`, `blueprint/lean/{Partition,Stop,Chaos,Paths,Final}Proofs.lean` | proof plan complete (auditor); all statements judged true |
 | Equilibrium ED | `Setting/Equilibrium/Reference.lean` | ED1–ED3 PROVED up to EC (dot P); ED4 in progress |
-| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; RK in progress (haikuC64) |
+| Partition PM, RE, REI, RK | `Partition/Repulsion/{Laws,Energy,Integrable,Entropy,Bound}.lean` | `Laws.lean` PROVED: `markedLaw_facts`, `gibbs_variational`, `laws_symmetric`, `block_marginal_tv` closed; `Energy.lean` PROVED: `repel_energy_bound`, `repel_global` closed; `Integrable.lean`, `Entropy.lean` PROVED, `repel_entropy_identity` closed; `Bound.lean` PROVED up to `partition_estimate`: `repel_kl_bound`, `repel_marginal_tv` closed CONDITIONALLY |
 | Partition FM, SK, JP, HD, SD | `Partition/{Marks,Kernel}/*.lean` | `Marks/{Tail,Fixed}.lean` PROVED; `fixed_marks_partition` closed CONDITIONALLY (it uses the open `smooth_B_lower`; not counted as proved); `Kernel/Potential.lean` PROVED, `jKernel_potential` closed; rest in progress (haikuC65) |
-| Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0, ST-2: dot P (`ball_integral`, five facts on `stopTime` PROVED); ST-3: dot W1 after GE; ST-1, CH-1: next free writer of the chief, or W2 |
+| Stop | packages ST-0 … ST-8 of `blueprint/E-PROOFS-MAIN.md` | ST-0 PROVED (dot P, `Stop/Shared/*.lean`: `ball_integral`, `initialLaw_split`, `marked_pair`, `exit_markov_of`); ST-2: dot P; ST-3: dot W1 (`lev_real` PROVED); ST-1, then ST-4: haikuC68 |
+
+**Closed conditionally (not counted as proved):** `partition_estimate`, `fixed_marks_partition`, `repel_kl_bound`, `repel_marginal_tv`, and with them the headline `repulsive_entropy`.
+Their only open input is `smooth_B_lower` (haikuC67). Checked by computing the open statements on which each closed theorem depends.

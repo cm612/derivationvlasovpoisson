@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Infra.OneSided.Partition.Large
 public import ThermalChaos.Infra.OneSided.ExponentialFinal
 public import ThermalChaos.Infra.OneSided.EntropyProxy
 public import ThermalChaos.Infra.OneSided.Entropy
@@ -129,7 +130,7 @@ theorem partition_estimate (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC
           (Measure.pi fun _ => mu g ρ) ∧
         1 ≤ (∫ X : Fin N → Position g, Real.exp (-s*BG g ρ X) ∂(Measure.pi fun _ => mu g ρ)) ∧
         Real.log (∫ X : Fin N → Position g, Real.exp (-s*BG g ρ X) ∂(Measure.pi fun _ => mu g ρ)) ≤
-          C*min (s^2) (s^(3/2 : ℝ)) := by
-  sorry
+          C*min (s^2) (s^(3/2 : ℝ)) :=
+  OneSidedProofs.partition_estimate_of g hg Cρ hCρ (green_split g hg Cρ hCρ) (smooth_B_lower g hg Cρ hCρ)
 
 end ThermalChaos

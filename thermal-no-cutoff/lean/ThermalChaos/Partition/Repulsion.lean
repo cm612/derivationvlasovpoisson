@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Repulsion.Bound
 public import ThermalChaos.Partition.Repulsion.Entropy
 public import ThermalChaos.Partition.Repulsion.Energy
 public import ThermalChaos.Partition.Repulsion.Laws
@@ -94,8 +95,8 @@ theorem repel_kl_bound (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (hβ
     (hCρ : 0 < Cρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, Equilibrium g .repel β Cρ ρ →
       ∀ N : ℕ, 2 ≤ N → ∀ t : ℝ, 0 ≤ t →
-        klDiv (F g .repel β ρ N t) (Q g β ρ N) ≤ ENNReal.ofReal C := by
-  sorry
+        klDiv (F g .repel β ρ N t) (Q g β ρ N) ≤ ENNReal.ofReal C :=
+  PartitionProofs.repel_kl_bound_proof g hg β Cρ hβ hCρ
 
 /-- R2 (TeX L168-169, L745-750): block superadditivity and Pinsker.  For a probability measure `P`
 on killed configurations, invariant under relabelling, with `KL(P‖Q_N) ≤ C₁`, all `k`-marginals satisfy
@@ -120,7 +121,7 @@ theorem repel_marginal_tv (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (
     (hCρ : 0 < Cρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, Equilibrium g .repel β Cρ ρ →
       ∀ N : ℕ, 2 ≤ N → ∀ k : ℕ, 1 ≤ k → ∀ hk : k ≤ N, ∀ t : ℝ, 0 ≤ t →
-        tvDist (marginal g hk (F g .repel β ρ N t)) (Q g β ρ k) / 2 ≤ C * Real.sqrt ((k:ℝ) / N) := by
-  sorry
+        tvDist (marginal g hk (F g .repel β ρ N t)) (Q g β ρ k) / 2 ≤ C * Real.sqrt ((k:ℝ) / N) :=
+  PartitionProofs.repel_marginal_tv_proof g hg β Cρ hβ hCρ
 
 end ThermalChaos
