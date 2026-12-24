@@ -537,3 +537,29 @@ so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
 this to O(q). Next empirical sum and actual stopped near transfer.
 ### W1 — 2026-12-24 11:35 UTC — CH-1 least-level layer cake
 - `Chaos/Prelude/LeastLevel.lean`: `measurable_least_positive_level`, `least_positive_level_layer_cake`, kernel-checked in pinned Lean with standard axioms only. This pure Mathlib layer-cake argument covers the zero value when no positive level exists; no monotonicity is needed for the inequality over the top event. The exact `ce_structure` / `ce_layer_cake` wrapper is being compiled separately to avoid waiting on the rest of the stopping-time library.
+
+### P — PT-2 stopped near and force-error transfer checked
+`Paths/Transfer/{NearMean,Assembly}.lean` builds (7262 jobs), all ten
+new declarations standard axioms. The near contribution uses the
+actual row-1 moment with two marks (via checked marked_P_row), the unique
+close pair on the stopped restriction, and the sharp q^{1/2}r^{-5/2}
+radial integral. `fet_near_of` is conditional only on velocity_position
+transfer. `force_error_transfer_of` proves the complete planned
+N^{-5/12} error conclusion using PositionTransfer and ForceTransferL2
+(existing velocity_integration and l2_bound), with explicit κ threshold.
+It does not require common_event_mass: the commonLevel event is by
+definition contained in the stopped event at t≤T. Next time integration.
+
+### P — PT-2 time-integrated force error complete modulo upstream
+`Paths/Transfer/TimeIntegral.lean` builds (7264 jobs), its three
+declarations print standard axioms. The proof uses joint measurability,
+Tonelli and Markov; finite integrated absolute error itself gives
+Bochner integrability on the good event, so no separate continuity
+hypothesis is needed. Explicit exponent 1/12.
+`Paths/Transfer/RootInterface.lean` and actual frozen Compare roots
+`force_error_transfer`, `force_integral_close` build (7424 jobs).
+Their transitive print currently includes sorryAx solely through the
+existing `velocity_integration` and `l2_bound` root proofs assigned
+to other writers; `*_of` versions have standard axioms only. No new
+sorries or changed frozen statements. On those two upstream closures
+the root proofs will become unconditional. Proceeding with Motion.

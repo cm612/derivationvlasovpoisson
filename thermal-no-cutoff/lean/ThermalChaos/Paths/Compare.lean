@@ -1,5 +1,6 @@
 module
 public import ThermalChaos.Paths.Force
+public import ThermalChaos.Paths.Transfer.RootInterface
 public import ThermalChaos.Paths.Defs
 
 /-! Gate E2b, block T.  T3 (transfer of the force error, TeX L804-815) and T4 (comparison of
@@ -31,7 +32,9 @@ theorem force_error_transfer (g : Geometry) (hg : ValidGeometry g) (s : Sign) (�
             ENNReal.ofReal |Yforce g ρ 0 (configPos (liveFlow g s t Z)) -
               ∫ X, Yforce g ρ (q N) X ∂(Measure.pi fun _ : Fin N => mu g ρ)| ∂initialLaw g β ρ N ≤
           ENNReal.ofReal (C * (N:ℝ)^(-(5/12 : ℝ))) := by
-  sorry
+  exact PathsProofs.force_error_transfer_of g hg s β Cρ a hβ hCρ hrow A hA T hT
+    (PathsProofs.positionTransfer_of_velocity g hg s β Cρ a hβ hCρ hrow.1 hrow.2.1)
+    (PathsProofs.forceTransferL2_of_l2_bound g hg s β Cρ a hβ hCρ hrow)
 
 /-- T3b (TeX L816-817): on `𝒢`, `∫_0^T Y_0(X(t)) dt` differs from `T E_Q Y_q` by at most `θ T ℓ`
 (`θ > 0` arbitrary, the constants depend on `θ`; `θ = 1` is the paper, `θ = c/2` is used in T5),
@@ -49,7 +52,9 @@ theorem force_integral_close (g : Geometry) (hg : ValidGeometry g) (s : Sign) (�
             |(∫ t in Icc 0 T, Yforce g ρ 0 (configPos (liveFlow g s t Z))) -
               T * ∫ X, Yforce g ρ (q N) X ∂(Measure.pi fun _ : Fin N => mu g ρ)| ≤
                 θ * T * (N:ℝ)^(-(1/3 : ℝ)))} ≤ ENNReal.ofReal (C * (N:ℝ)^(-α)) := by
-  sorry
+  exact PathsProofs.force_integral_close_of g hg s β Cρ a hβ hCρ hrow A hA T hT θ hθ
+    (PathsProofs.positionTransfer_of_velocity g hg s β Cρ a hβ hCρ hrow.1 hrow.2.1)
+    (PathsProofs.forceTransferL2_of_l2_bound g hg s β Cρ a hβ hCρ hrow)
 
 /-- T4a (TeX L817-825, Gronwall): deterministic comparison of the trajectories with identical initial
 data, both for the live lift and the reference flow: `pathError ≤ C_T · q Σ_i ∫_0^T |V̇_i - E(X_i)| dt`,
