@@ -1,4 +1,5 @@
 module
+public import ThermalChaos.Partition.Kernel.Potential
 public import ThermalChaos.Partition.Marked
 public import ThermalChaos.Partition.Defs
 
@@ -37,8 +38,8 @@ theorem jKernel_potential (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC�
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
       ∀ N : ℕ, 1 ≤ N → ∀ x : Position g,
         Integrable (fun y : Position g => jKernel g N (x.val - y.val)) (mu g ρ) ∧
-        (∫ y, jKernel g N (x.val - y.val) ∂mu g ρ) ≤ C * (q N)^2 := by
-  sorry
+        (∫ y, jKernel g N (x.val - y.val) ∂mu g ρ) ≤ C * (q N)^2 :=
+  PartitionProofs.jKernel_potential_proof g hg Cρ hCρ
 
 /-- A1c, `h` is admissible for the one-sided exponential bound of P4 with `b ≤ C a²`,
 `v ≤ C a` (TeX L418-419 region, used in L485-504): `KernelData` for the capped kernel. -/
