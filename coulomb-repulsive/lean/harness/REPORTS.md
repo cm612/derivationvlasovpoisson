@@ -784,3 +784,56 @@ small-separation signed row and repeated-source bound.
 
 Rebuilt the pinned Lean 4.37.0 / Mathlib cache after the cloud workspace was reprovisioned, from main 9a2d6d2. `Stress/Pressure/Dyadic.lean` proves the finite dyadic selection and geometric sum, the relative speed cap and selected speed scale, and lossless integration of bounded measurable pair kernels on the compact prefix. `Stress/Pressure/FastCount.lean` proves the unweighted fast count by finite dyadic velocity shells with weights 2^-j (discarding inadmissible scales), and the μ² bound by a second finite dyadic radius sum. The two truncation lengths disappear from the bounds; the transition region of μ is covered by μ≤1, and μ=1/r for r≥2. `stress_line_fast` in `Stress/Pressure.lean` now has its original statement proved, all three clauses, with a common constant 768 times the cube-pressure constant. No new sorry or axiom. 
 Checks: `lake build RepulsiveChaos.Stress.Pressure` completed successfully (6826 jobs); `lake env lean /tmp/D10Axioms.lean` printed [propext, Classical.choice, Quot.sound] for all 17 new helpers/definitions (`pressure_dyadic_select`, `pressure_dyadic_cap`, `pressure_geo_sum`, `pressure_rel_speed_cap`, `pressure_selected_speedScale`, `pressurePairSum`, `pressure_pairSum_integrable`, `pressureFastShell`, `pressureFastCount`, `pressure_fastShell_integrable`, `pressure_fastCount_integrable`, `pressure_fastCount_bound`, `pressure_mu_large`, `pressure_mu_dyadic`, `pressureFastMu`, `pressure_fastMu_integrable`, `pressure_fastMu_bound`). The public `stress_line_fast` has [propext, sorryAx, Classical.choice, Quot.sound], inherited only through `cube_pressure_bound` / `determinant_integrability` (W2). Next D11 mixed triple count, D12 budgets, D13 continuation; per latest orders no convex takeover.
+## 2026-12-24 — dot W1: A06 supporting estimates
+
+Checked (standard axioms only) reusable A06/A07 infrastructure:
+- `Outer/RowTests.lean`: uniform nonnegative and vector signed row
+  Bernstein good sets, conditional on the centre, union bound over
+  all rows. The signed variance uses the product of sup cap and
+  absolute row integral.
+- `Outer/PairTest.lean`: exact disjoint-tuple application to ordered
+  distinct pairs; each label's incident sum is the sum of its row and
+  column. Expected sum is bounded by N² times the row mean.
+- `Outer/NearForce.lean`: physical core bounded by the uncut Coulomb
+  norm; uniform absolute row, near row O(y), symmetric force-row
+  envelope with cap O(M), and far cap O(q/τ²). The close integral
+  uses an enclosing ball of radius 2y.
+- `Outer/NearAlgebra.lean`: take the signed g row before absolute
+  values, and split the repeated-source term at τ; exact deterministic
+  bound Gsigned*Dnear + Gabs*Dmid + Dfar*N*grow.
+- `Outer/NearScales.lean`: explicit power gaps for all terms of that
+  deterministic bound, including p²M≤Ny, p q τ≤τ²R², Ny=1/ε, and
+  the square-root term and remaining terms gaining N^(-δ/4).
+
+All 13 new theorem declarations have standard axioms only:
+- `outer_row_good_nonneg`
+- `outer_row_good_signed`
+- `outer_pair_total_test`
+- `outer_core_le_coulomb`
+- `outer_core_abs_row`
+- `outer_core_near_row`
+- `outer_forceEnvelope_symm`
+- `outer_forceRow_le_envelope`
+- `outer_forceEnvelope_caps`
+- `outer_forceEnvelope_row`
+- `outer_forceEnvelope_near_row`
+- `outer_near_repeated_algebra`
+- `outer_a06_scales`
+
+A06 public statement is still OPEN: combine these good sets, their
+confidence allocation and the fixed logarithmic factors with A05's
+concrete g bounds; no strengthened hypotheses or changed statements.
+A07 and A08 follow.
+
+### A06 confidence and final scalar arithmetic
+
+`Outer/NearConfidence.lean`: `outer_log_absorb_constant` absorbs fixed
+constants/logarithms with half of any prescribed power, and
+`outer_near_confidence` gives the exact budget for eight N-weighted
+Bernstein events and two disjoint tuple tests, at s=(a+3)p and n=ceil s.
+`Outer/NearNumerical.lean`: `outer_a06_numerical` combines the
+signed and absolute g-row Bernstein thresholds, force and near-pair
+thresholds, obtaining the strict N^(-δ/4) power before absorbing the log.
+All three have the three standard axioms only. It remains to instantiate
+the five good sets at each reference time and apply the deterministic
+algebra, then A06 will be closed.
