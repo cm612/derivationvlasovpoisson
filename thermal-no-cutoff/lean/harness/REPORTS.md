@@ -358,6 +358,10 @@ unordered pair sums, Bkernel, Rval and Pfun relabelling are proved
 (the last takes evenness of hKernel, discharged from Green).
 Next assemble marked_pair using uniform ball bound and RowEstimate.
 
+## W1, 2026-12-24 10:37 UTC: ST-3 scalar variation checked
+Cloud workspace was reset after GE4, but all prior proof files are on main. Reinstalled pinned Lean and Mathlib cache, rebuilding needed Part A/E dependencies.
+Stop/Smooth/VariationReal.lean proves exact lev_real (right-derivative FTC, measurable threshold restriction and ENNReal lintegral). #print axioms: propext, Classical.choice, Quot.sound only.
+Remaining ST-3 files drafted locally and being compiled: smooth bounded gradient and derivative, flow exit, Gaussian linearization of squared row sum via Hoeffding and independent products, including marked bounded bias. No unchecked source pushed. Then CH-1 per orders.
 ### P — ST-0 complete, 2026-12-24 10:42 UTC
 `Stop/Shared/{MarkPair,MarkPairBound,MarkedPairAssembly,ExitMarkov}.lean`
 build (6954 jobs), all 15 new declarations checked with only
@@ -375,6 +379,9 @@ ST-3 and ST-4 can import the shared lemmas without waiting for
 ST-2; once stopTime_facts is closed, discharge its measurability
 clause. Next ST-2 per A.
 
+## W1, 2026-12-24 10:44 UTC: ST-3 two frozen statements and Gaussianized row estimate proved
+Stop/Smooth/Derivative.lean proves L_derivative_proof (exact frozen statement), smoothRowPotential_gradient, periodic lifting and continuous gradient. Stop/Smooth/Variation.lean proves L_exit_variation_proof (exact frozen statement) using lev_real, without assuming stopTime_facts: live trajectory up to attained exit is enough. Chief may import these files and insert exact wrappers.
+Gaussian.lean proves gauss_mgf_vel and single-velocity mgf by completing the square and finite product. RowMGF.lean proves generic row_vector_square_mgf using Mathlib scalar Hoeffding and Gaussian linearization/Tonelli, avoiding tail-layer-cake and coordinate decomposition. All six named theorems verified with pinned Lean; #print axioms only propext, Classical.choice, Quot.sound. Remaining L_gradient_moments assembly under marked/independent position laws being checked.
 ### P — ST-2 complete, 2026-12-24 10:44 UTC
 `Stop/Time/{Closed,Kernels,Smooth,Symmetry,Assembly}.lean` build
 (6990 jobs). All new declarations print exactly propext,
@@ -402,6 +409,8 @@ as ordered (E_periodic_lipschitz first).
 copies the auditor's seven checked TW/Chernoff proofs.
 Build (6508 jobs), all print only standard axioms.
 
+## W1, 2026-12-24 10:47 UTC: ST-3 all three frozen statements completed
+Rows.lean proves row_marked_exponential even with up to two arbitrary marked positions, conditioning via piFinSuccAbove and treating marked summands as bounded bias. Moments.lean proves lg_row, lg_marked, and the exact frozen L_gradient_moments_proof. Uniform vector square-exponential estimate uses Gaussian linearization, scalar Hoeffding and finite product Fubini; Jensen and exact Maxwell mgf then give all four clauses. No assumptions beyond the frozen conclusion. #print axioms row_marked_exponential, lg_row, lg_marked, L_gradient_moments_proof: only propext, Classical.choice, Quot.sound. Chief can import ThermalChaos.Stop.Smooth.Moments and close using StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'. Previous Derivative/Variation exact wrappers likewise checked. ST-3 complete; proceeding CH-1 (Chaos/Prelude) per 10:33 order.
 ### P — PT-1 first checkpoint, 2026-12-24
 `Paths/Force/Basic.lean` builds (6952 jobs): eight declarations
 have only propext, Classical.choice, Quot.sound.
@@ -412,6 +421,9 @@ and uniform derivative bound); periodicity is unconditional.
 `yforce_bounded_measurable` exact for all N≥2, no distinctness
 assumption; the cut kernel is bounded for positive cutoff.
 Next force replacement, radial moments, near/far error bounds.
+## W1, 2026-12-24 10:52 UTC: CH-1 conditioning and STATEMENT_ISSUE
+Conditioning.lean proves exact tv_map_conditioned_le using the common submeasure (μ.restrict G).map f: its total mass is μ(G), hence both TV distances to the probability pushforwards equal 1-μ(G), and the triangle inequality yields the desired half-L¹ bound. #print axioms standard only.
+STATEMENT_ISSUE: blueprint ChaosProofs.lean ce_arith is FALSE as written: the universal polynomial bound for every 1 ≤ j ≤ floor(κ log N) includes j=1 for all large N. Its LHS is ≥ C exp(-c)>0 whereas C' N^(-α)→0. The required and valid correction is the bound only at j = floor(κ log N); retain the uniform sum bound separately. No frozen statement needs changing. Seeking corrected helper after chief confirms. Other CH-1 proofs underway; then CH-2 per 10:49 order.
 
 ### P — PT-1 deterministic force replacement
 `Paths/Force/Replacement.lean` builds (6954 jobs); all eight

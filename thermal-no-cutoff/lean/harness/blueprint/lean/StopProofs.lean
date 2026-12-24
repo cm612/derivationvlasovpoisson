@@ -855,10 +855,11 @@ theorem rowEstimate_iff (g : Geometry) (β Cρ a : ℝ) :
 /-- RW1.  Deleting the first `k` positions changes `D` by at most `C₀ k` on `{R ≤ 100}`: the marks part
 `q Σ_{i<k} Σ_{j>i} h°(X_i, X_j)` has, for each mark `i`, `q Σ_j h(X_i, X_j) ≤ R ≤ 100`, `q N h_μ ≤ b`,
 `h ≥ 0`, so `|row_i| ≤ 100 + 2b + b`; `b ≤ C a² ≤ 1`.  Uses `fm_bkernel_tail` (Partition) and `hKernel_data`.
-For `N ≥ N₀(a)`.  50 lines. -/
+For `N ≥ N₀(a)`.  50 lines. 
+Correction (chief, 2026-12-24, found by haikuC68): `b ≤ C a²` with `C` depending on `Cρ`, so `b ≤ 1` only for `a ≤ a₁(g, Cρ)`; false for every fixed `a < 1/16` and `Cρ` large. -/
 theorem row1_marks_bound (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0 < Cρ)
-    (a : ℝ) (ha : 0 < a) (ha' : a < 1/16) :
-    ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    :
+    ∃ a₁ : ℝ, 0 < a₁ ∧ a₁ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₁ → ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (k : ℕ) (X : Fin N → Position g), Rval g a X ≤ 100 →
         |q N * ∑ i : Fin N, if (i : ℕ) < k then ∑ j ∈ Finset.Ioi i,
             centered (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) (X i) (X j)
@@ -867,10 +868,11 @@ theorem row1_marks_bound (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ
 
 /-- RW2.  On `{R ≤ 100}` and for `|λ| ≤ 8β` the restriction `z_m(X_m) ≤ Λ := 1 + 1616 β` of the tail array holds:
 `z_m(X_m) = 2λ q Σ_{i<m} h°(X_i, X_m) ≤ 2|λ| (q Σ_i h(X_i, X_m) + b) ≤ 16 β (100 + b)`.  (`restrictedEvent`.)
-30 lines. -/
+30 lines. 
+Correction (chief, 2026-12-24, found by haikuC68): `b ≤ C a²` with `C` depending on `Cρ`, so `b ≤ 1` only for `a ≤ a₁(g, Cρ)`; false for every fixed `a < 1/16` and `Cρ` large. -/
 theorem row1_restriction_void (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0 < Cρ)
-    (a : ℝ) (ha : 0 < a) (ha' : a < 1/16) (β : ℝ) (hβ : 0 < β) :
-    ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    (β : ℝ) (hβ : 0 < β) :
+    ∃ a₁ : ℝ, 0 < a₁ ∧ a₁ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₁ → ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (k : ℕ) (hk : k ≤ N) (X : Fin N → Position g), Rval g a X ≤ 100 → ∀ lam : ℝ, |lam| ≤ 8 * β →
         (fun i : Fin (N - k) => X ⟨k + i.1, by have := i.2; omega⟩) ∈
           restrictedEvent (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val)) N lam
@@ -889,10 +891,11 @@ theorem row1_small_a (g : Geometry) (hg : ValidGeometry g) (β Cρ : ℝ) (hβ :
 `Σ E Y_j ≤ b ≤ C a²`, `Σ E Y_j² ≤ C a / N` (`hKernel_data`, `q N h ≤ 1`), and `N^Y ≤ 1 + Y log N + N Y²` on `[0,1]`
 (convexity of `u ↦ (e^u - 1 - u)/u²`), whence `E N^{Σ_j Y_j} ≤ exp(C a² log N + C a) ≤ C N` for `a ≤ 1/16`.
 (`Measure.pi` product of independent factors: `lintegral_prod` / `Measure.pi` over `Fin (N-1)` after fixing coordinate `i`;
-`markedLaw g ρ 1 x` is the right measure.)  80 lines [R]. -/
+`markedLaw g ρ 1 x` is the right measure.)  80 lines [R]. 
+Correction (chief, 2026-12-24, found by haikuC68): `b ≤ C a²` with `C` depending on `Cρ`, so `b ≤ 1` only for `a ≤ a₁(g, Cρ)`; false for every fixed `a < 1/16` and `Cρ` large.  Same reason here: `N^{C a²} ≤ N` needs `C a² ≤ 1`. -/
 theorem row2_power_moment (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0 < Cρ)
-    (a : ℝ) (ha : 0 < a) (ha' : a < 1/16) :
-    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    :
+    ∃ a₂ : ℝ, 0 < a₂ ∧ a₂ < 1/16 ∧ ∀ a : ℝ, 0 < a → a ≤ a₂ → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (x : Fin N → Position g) (i : Fin N),
         ∫⁻ X, ENNReal.ofReal (Real.exp (Real.log N * rowSum g a (Function.update X i (x i)) i))
           ∂(Measure.pi fun _ : Fin N => mu g ρ) ≤ ENNReal.ofReal (C * N) := by

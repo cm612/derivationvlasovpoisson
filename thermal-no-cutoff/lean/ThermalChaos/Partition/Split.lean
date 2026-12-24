@@ -1,4 +1,7 @@
 module
+public import ThermalChaos.Partition.Kernel.Decomposition
+public import ThermalChaos.Partition.Kernel.Bounds
+public import ThermalChaos.Partition.Kernel.Potential
 public import ThermalChaos.Partition.Marked
 public import ThermalChaos.Partition.Defs
 
@@ -28,8 +31,8 @@ theorem split_kernel (g : Geometry) (hg : ValidGeometry g) :
       (∀ x ∉ singularSet g, hKernel g a N x ≤ shortGreen g a x ∧
         shortGreen g a x = hKernel g a N x + jKernel g N x) ∧
       (∀ x, 2*a ≤ distance g x 0 → hKernel g a N x = 0) ∧
-      (∀ x y, |hKernel g a N x - hKernel g a N y| ≤ C * (N:ℝ)^2 * ‖x - y‖) := by
-  sorry
+      (∀ x y, |hKernel g a N x - hKernel g a N y| ≤ C * (N:ℝ)^2 * ‖x - y‖) :=
+  PartitionProofs.split_kernel_proof g hg
 
 /-- A1b, `‖j * ρ‖_∞ ≤ C q²` (TeX L478-479): `j ≤ 1/r` on `r ≤ q`, radial integration, bounded
 density.  Uniform in `ρ` (only `Cρ` used), in `x` and in `N ≥ 1`. -/
@@ -37,8 +40,8 @@ theorem jKernel_potential (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC�
     ∃ C : ℝ, 0 < C ∧ ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
       ∀ N : ℕ, 1 ≤ N → ∀ x : Position g,
         Integrable (fun y : Position g => jKernel g N (x.val - y.val)) (mu g ρ) ∧
-        (∫ y, jKernel g N (x.val - y.val) ∂mu g ρ) ≤ C * (q N)^2 := by
-  sorry
+        (∫ y, jKernel g N (x.val - y.val) ∂mu g ρ) ≤ C * (q N)^2 :=
+  PartitionProofs.jKernel_potential_proof g hg Cρ hCρ
 
 /-- A1c, `h` is admissible for the one-sided exponential bound of P4 with `b ≤ C a²`,
 `v ≤ C a` (TeX L418-419 region, used in L485-504): `KernelData` for the capped kernel. -/
@@ -46,8 +49,8 @@ theorem hKernel_data (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hCρ : 0
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ →
         KernelData (mu g ρ) (fun x y : Position g => hKernel g a N (x.val - y.val))
-          (C * a^2) (C * a) := by
-  sorry
+          (C * a^2) (C * a) :=
+  PartitionProofs.hKernel_data_proof g hg Cρ hCρ
 
 /-- A1d, `eq:split` (TeX L474-481): `B = L + D + J + O(1)`, with an `O(1)` constant independent of
 `a`, `N` and `ρ`; also `J ≥ 0`.  Pairwise distinct positions are assumed (Lean's `green g 0`
@@ -61,7 +64,7 @@ theorem split_decomposition (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (h
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → a < 1/16 →
       ∀ ρ : Position g → ℝ, probabilityDensity g Cρ ρ → ∀ N : ℕ, 2 ≤ N →
         ∀ X : Fin N → Position g, PosDistinct g X →
-          |B g ρ X - (Lval g a ρ X + Dval g a ρ X + Jval g X)| ≤ C ∧ 0 ≤ Jval g X := by
-  sorry
+          |B g ρ X - (Lval g a ρ X + Dval g a ρ X + Jval g X)| ≤ C ∧ 0 ≤ Jval g X :=
+  PartitionProofs.split_decomposition_proof g hg Cρ hCρ
 
 end ThermalChaos

@@ -1,4 +1,6 @@
 module
+public import ThermalChaos.Setting.Equilibrium.ReferenceAssembly
+public import ThermalChaos.Setting.Equilibrium.Regular
 public import ThermalChaos.Setting.Equilibrium.TrapExample
 public import ThermalChaos.Setting.Equilibrium.PotentialBounds
 public import ThermalChaos.Setting.Equilibrium.Norm
@@ -49,7 +51,7 @@ theorem equilibrium_regular (g : Geometry) (hg : ValidGeometry g) (s : Sign)
       (∀ z : LiftPhase,
         fderiv ℝ (fun w : LiftPhase =>
           canonicalRho g s β ρ w.1 * maxwell β w.2) z (z.2,E g s ρ z.1) = 0) := by
-  sorry
+  exact EquilibriumProofs.equilibrium_regular_proof g hg s β C hβ hC
 
 /-- S2: constructed global reference flow, with actual stationary law. -/
 theorem referenceFlow_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
@@ -59,7 +61,10 @@ theorem referenceFlow_facts (g : Geometry) (hg : ValidGeometry g) (s : Sign)
     Continuous (fun p : ℝ × LiftPhase => referenceLift g s ρ p.1 p.2) ∧
     (∀ t, Measurable (referenceFlow g s ρ t) ∧
       MeasurePreserving (referenceFlow g s ρ t) (phaseLaw g β ρ) (phaseLaw g β ρ)) := by
-  sorry
+  obtain ⟨B, hB, h⟩ := EquilibriumProofs.equilibrium_regular_proof g hg s β C hβ hC
+  obtain ⟨h1, _, h3, h4, _, _, _, h8⟩ := h ρ heq
+  exact EquilibriumProofs.referenceFlow_facts_of g hg s β C hβ hC ρ heq h3 B hB h4
+    (h1.of_le (by norm_num)) h8
 
 /-- S3: uniform equilibrium on the actual torus, any β and either sign. -/
 theorem torus_equilibrium (s : Sign) (β : ℝ) (hβ : 0 < β) :

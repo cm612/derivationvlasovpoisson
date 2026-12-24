@@ -333,7 +333,10 @@ Expand `Mfun`: `∫∫ G(x-y) η(x-X_i) η(y-X_j) = (G ⋆ η ⋆ η)(X_i - X_j)
 periodisations over `cell × cell` by GB4 (twice).  Requires `probabilityDensity` (so `∫ ρ = 1`; for `ρ` of mass
 `≠ 1` the form is not the centred one, and `M` would not have mass zero).  `N = 0`: both sides `0` (empty sums;
 `Mfun = 0`).  120 lines [R].  Integrability caveat (coordinator, task 11): `Mfun` is periodic on the torus, so it is NOT
-integrable on `ℝ³`; the integrability statements are therefore given per geometry in GF3b/GF3c. -/
+integrable on `ℝ³`; the integrability statements are therefore given per geometry in GF3b/GF3c.
+Shorter route (chief, 2026-12-24): apply the potential to one factor first.  `u_p = P(η_a)(·−p)`, `R = ∫ u_y dμ(y)`, `M = Σ_i (u_{X_i} − R)`, `V = green ⋆ η_a` (over `ℝ³`): continuous and
+bounded.  (1) `∫_D G(x−y) u_q(y) dy = V(x−q)` (torus: `ge_per_unfold_general`, no continuity needed).  (2) `∫_D u_p(x) V(x−q) dx = (V ⋆ η_a)(p−q) = smoothGreen(p−q)`.  (3) all the averages in
+`μ` are Fubini with bounded continuous integrands, except `∫_D G(x−y) R(y) dy = ∫ V(x−z) dμ(z)` (`G` integrable on the cell, resp. against compact support, `u` bounded). -/
 theorem gf_form_expansion (g : Geometry) (hg : ValidGeometry g) (Cρ : ℝ) (hC : 0 < Cρ)
     (ρ : Position g → ℝ) (hρ : probabilityDensity g Cρ ρ) (a : ℝ) (ha : 0 < a) (ha' : a < 1/16)
     (N : ℕ) (X : Fin N → Position g) :

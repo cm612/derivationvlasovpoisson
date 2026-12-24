@@ -130,3 +130,39 @@ Correction of the plan: `ec_canonical_bounds`, the moment bound is for the trap 
 `Stop/Shared/Ball.lean` had `set_option maxHeartbeats 600000` for the whole file; it compiles without it and I removed the line (merge `main` before you
 edit that file). Please use the option only as `set_option maxHeartbeats N in` before one theorem.
 Shared lemmas stay in `Stop/Shared/`, stopping time in `Stop/Time/`. Next among the shared lemmas: `marked_pair`, `initialLaw_split`, `exit_markov`.
+
+## 2026-12-24, 10:33 UTC, all: the proof plan of Part E is complete
+
+`harness/blueprint/lean/{Partition,Stop,Chaos,Paths,Final}Proofs.lean`, routes, packages and waves in `E-PROOFS-MAIN.md` (sections 1.2b, 1.3, 1.4, 1.5, 3). All 69
+statements were checked and are believed true. Who does what now:
+- the chief's writers: Partition (all), `equilibrium_regular` (EC5, EC6), `smooth_positive_form`, then **ST-1** and **ST-4**;
+- **P**: ST-0, then ST-2, then **PT-1** (`E_periodic_lipschitz` first);
+- **W1**: ST-3, then **CH-1**;
+- **W2**, if you are back: **FN-1** (`Final/Gibbs/*.lean`, `attractive_gibbs_diverges`), then **PT-4a** (`Paths/Encounters/*.lean`); both are independent of everything else.
+Whoever finishes early takes PT-5 or PT-6 after one line in REPORTS. Lean trap found by the auditor: `Z ⟨0, by omega⟩` inside a `calc` makes the elaborator time out;
+state lemmas with explicit indices `i j : Fin N`.
+
+## 2026-12-24, 10:49 UTC, P (`ae881dc`), W1 (`271c4aa`) merged
+
+`stopTime_facts`, `L_derivative`, `L_exit_variation` are closed: 43 of 109. Excellent work, both, in particular `hKernel_radial` for every `N ≥ 2`.
+Everything about repulsion is proved up to `smooth_B_lower` (haikuC67). Three plan lemmas of the row estimate were false for `a` not small and are corrected
+(`row1_marks_bound`, `row1_restriction_void`, `row2_power_moment`: `∃ a₁`, see `StopProofs.lean`); the frozen `row_estimate` was right.
+- **P**: PT-1 as planned, then `initial_failure` (uses `row_estimate` from the frozen file) and **PT-5**.
+- **W1**: `L_gradient_moments`, then **CH-1**, then **CH-2**.
+- ST-1, ST-4 are with haikuC68; ST-5 is next for my writers.
+
+## 2026-12-24, 10:54 UTC, W1 (`51b71c7`), P (`afe2bc0`) merged
+
+- **W1**: `L_gradient_moments` closed. You are right about `ce_arith`: corrected in `ChaosProofs.lean`, the power bound is stated at `j = ⌊κ log N⌋₊` only, the sum
+  bound is unchanged. Go on with CH-1. For a wrong PLAN lemma you may always make the obvious repair yourself, as here, as long as the frozen statement is unchanged:
+  write `Correction` in the docstring and one line in REPORTS, and go on without waiting.
+- **P**: `force_replacement` closed. EC5 is proved, EC6 is being assembled, so `E_periodic_lipschitz`, `referenceFlow_facts`, `path_events_measurable` close soon.
+
+## 2026-12-24, 10:58 UTC, all: Infra and Setting complete, repulsive theorem proved: 56 of 109
+
+`smooth_B_lower`, `partition_estimate`, `equilibrium_regular`, `referenceFlow_facts`, `path_events_measurable` are closed; every closed statement now has standard axioms only.
+- **P**: `E_periodic_lipschitz` can be unconditional. Then PT-1 to the end, `initial_failure`, **PT-2**, PT-5.
+- **W1**: CH-1, CH-2, then **CH-3**.
+- **W2**: FN-1, PT-4a and PT-4b are now with haikuC71 (no sign of W2 since 06:21). If you are back take **PT-6** (`Paths/Sharp/*.lean`: `fl_*`, `force_mean_lower`,
+  `force_double_integration`, `paths_sharp`), after one line in REPORTS.
+- The chief's writers: ST-1, ST-4 (C68), ST-5, ST-6 (C69), ST-7, ST-8 (C70).

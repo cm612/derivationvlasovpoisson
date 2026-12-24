@@ -129,7 +129,11 @@ theorem ec_local_split (g : Geometry) (hg : ValidGeometry g) :
 compactly supported `Θ = 1` on `B(0, R_x + 3)`, for `x ∈ B(0,R_x)`: `N ∗ ρ̃ = N ∗ (Θρ̃)` and `1/r = N + (1−χ)/r` give `∇(N ∗ (Θρ̃)) = −kernelConv 1 (Θρ̃) − ∇((1−χ)/r) ∗ (Θρ̃)`;
 the first is `C¹` with Hölder gradient by Part A `holder_fderiv_kernelConv` (`Θρ̃` bounded, integrable, `α`-Hölder since Lipschitz and bounded: `|Δρ| ≤ min(2R, L|Δx|) ≤ (2R+L)|Δx|^α`), Hessian bound
 Part A `norm_iteratedFDeriv_two_kernelConv_le` (needs `Θρ̃ ∈ C¹`), the second is smooth.  Hidden: Part A is for `ℝ³` only, and `kernelConv ω ρ = ∫ ρ(y) ω (x−y)/|x−y|³ dy` has the sign opposite to `∇(1/r ∗ ρ)`.
-150 lines [R] (split: smooth part; localisation and `Θ`; assembly). -/
+150 lines [R] (split: smooth part; localisation and `Θ`; assembly).
+Better route (chief, 2026-12-24; no integration by parts, no Hölder theory, nothing from Part A).  `eb_potential_c1` gives `∇U(x) = ∫ ∇green(x−y) dμ(y)`.  For a fixed vector `e` put
+`M_e(z) = fderiv N z e`, `|M_e| ≤ K‖e‖ ‖z‖⁻²` on `‖z‖ ≤ 1/16`, `0` outside, so `M_e ∈ L¹`.  Off the singular set `fderiv green · e = fderiv Gs · e + P(M_e)` (locally finite sum), hence
+`fderiv U x e = ∫ fderiv Gs (x−y) e dμ(y) + ∫_{ℝ³} M_e(z) ρ̃(x−z) dz` (torus: `gb_per_unfold` with `f = M_e`, `φ(z) = ρ̃(x−z)`).  Both terms are differentiated under the integral, the
+derivative falling on `∇Gs` and on `ρ̃ ∈ C¹`: bounds `K₂‖e‖` and `L ‖M_e‖₁`.  -/
 theorem ec_potential_c2 (g : Geometry) (hg : ValidGeometry g) :
     ∃ K : ℝ, 0 < K ∧ ∀ (C R L : ℝ) (ρ : Position g → ℝ), probabilityDensity g C ρ →
       ContDiff ℝ 1 (extend g ρ) → (∀ x, |extend g ρ x| ≤ R) → (∀ x y, |extend g ρ x - extend g ρ y| ≤ L * ‖x - y‖) →

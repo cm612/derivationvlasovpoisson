@@ -1,4 +1,7 @@
 module
+public import ThermalChaos.Stop.Smooth.Moments
+public import ThermalChaos.Stop.Smooth.Variation
+public import ThermalChaos.Stop.Smooth.Derivative
 public import ThermalChaos.Stop.Flux
 public import ThermalChaos.Stop.Defs
 
@@ -16,8 +19,8 @@ theorem L_derivative (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a : �
     (ha : 0 < a) (ha' : a < 1/16) (ρ : Position g → ℝ) (hρ : probabilityDensity g Cρ ρ)
     (N : ℕ) (hN : 2 ≤ N) (Z : Config g N) (t : ℝ) (ht : 0 ≤ t) (hs : survives g s t Z) :
     HasDerivWithinAt (fun u => LvalLift g a ρ (liveLift g s u Z))
-      (Ldot g a ρ (liveFlow g s t Z)) (Ici t) t := by
-  sorry
+      (Ldot g a ρ (liveFlow g s t Z)) (Ici t) t :=
+  StopSmoothProofs.L_derivative_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN Z t ht hs
 
 /-- A10b (TeX L666-675): moments of the gradient of `L` under `Q`.
 (1) Hoeffding for each row (summands centred, independent given `X_i`, bounded by `C q`):
@@ -40,8 +43,8 @@ theorem L_gradient_moments (g : Geometry) (hg : ValidGeometry g) (β Cρ a : ℝ
       (∫⁻ Z, ENNReal.ofReal (Real.exp (c * |Ldot g a ρ Z|)) ∂initialLaw g β ρ N ≤
           ENNReal.ofReal C) ∧
       (∀ x : Fin N → Position g,
-        ∫⁻ X, ENNReal.ofReal (∑ i, ‖dLvec g a ρ X i‖^2) ∂markedLaw g ρ 2 x ≤ ENNReal.ofReal C) := by
-  sorry
+        ∫⁻ X, ENNReal.ofReal (∑ i, ‖dLvec g a ρ X i‖^2) ∂markedLaw g ρ 2 x ≤ ENNReal.ofReal C) :=
+  StopSmoothProofs.L_gradient_moments_proof g hg β Cρ a hβ hCρ ha ha'
 
 /-- A10c (TeX L677-683): if `|L|` reaches `K` at `τ_M ∈ (0,T]`, then
 `M ≤ ∫_0^{τ_M} |L̇| 1_{|L̇| > A K(t)} dt`, by subtracting `∫_0^{τ_M} A K(t) dt = K(τ_M) - 2M` from the
@@ -55,8 +58,8 @@ theorem L_exit_variation (g : Geometry) (hg : ValidGeometry g) (s : Sign) (Cρ a
       ∃ t : ℝ, 0 ≤ t ∧ t ≤ T ∧ stopTime g s a ρ M A Z = ENNReal.ofReal t ∧
         ENNReal.ofReal M ≤ ∫⁻ u in Icc 0 t,
           Set.indicator {u | A * Kfun M A u < |Ldot g a ρ (liveFlow g s u Z)|}
-            (fun u => ENNReal.ofReal |Ldot g a ρ (liveFlow g s u Z)|) u := by
-  sorry
+            (fun u => ENNReal.ofReal |Ldot g a ρ (liveFlow g s u Z)|) u :=
+  StopSmoothProofs.L_exit_variation_proof g hg s Cρ a hCρ ha ha' ρ hρ N hN M A T hM hA
 
 /-- A10d (TeX L684-690): `A` is fixed large, independent of `M` and `T`.  On `{J = 0}` the stopped
 expectation of `|L̇| 1_{|L̇| > A K(t)}` is `≤ C e^{-K(t)}` for every `A ≥ A₀`, `M ≥ 1`, `t ≥ 0`.
