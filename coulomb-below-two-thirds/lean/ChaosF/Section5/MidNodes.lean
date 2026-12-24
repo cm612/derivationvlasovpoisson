@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.CoefClass
 public import ChaosF.Section5.Proofs.WeightedError
 public import ChaosF.Section5.Proofs.FutureVisitError
 public import ChaosF.Section4.PointwiseNodes
@@ -246,8 +247,8 @@ theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
         ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
           ∀ ell ∈ Ioc (0 : ℝ) 1, ∀ g : Phase → Phase × ℝ, IsClip ell (tStar N) g → let ci := fun i => ∑ k ∈ J.erase i, g (coefA I E back M w i k)
             (∀ i ∈ Dᶜ, ‖ci i‖ ≤ C * logScale N ^ m * min (ell + tStar N + eStar N) (Real.sqrt (scH N / likelihoodScale N) + tStar N + eStar N)) ∧
-            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
 
 /-- **`central:light`** (L4652-4766): the full rows of the small impulses, outside `O_L(p)` balls of radius `O_L(h)`, are controlled by `O_L(1)` families of balls with few members. -/
 theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :

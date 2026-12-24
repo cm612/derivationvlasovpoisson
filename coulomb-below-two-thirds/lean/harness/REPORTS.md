@@ -1239,3 +1239,29 @@ exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 ```
 
 Next: coef_class.
+### W1 — force_difference_sum further checked inputs
+Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
+
+### W1 — all scalar and test inputs for force_difference_sum
+Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
+
+### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
+`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
+
+### P — S5.coef_class: near/exterior and weighted triple checkpoint
+
+Seven new proof modules: CoefClassExterior, CoefNearMass, CoefNearImpulse, CoefWeightedRows, CoefTripleBudget, CoefRowSquare, CoefClassScales. Checked exterior tests sampled at the actual terminal time, uniform in the soft-core profile, and the factor-two reversal of the impulse on the same paths. The near absolute envelope is measurable, symmetric, dominated by the full envelope and has conditional mean (O(qhd)) on the nominal interval. The weighted row expansion removes at most twice the original bad count without deleting sources. The disjoint triple test handles repeated sources by the conditional second moment, distinct sources by the first-moment product. The deterministic triple incidence is bounded by three times the row-cap square. The strict scale margins and (p b_0^2le h) are checked. All 18 declarations build and pass /tmp/CoefClassHelpersAxioms.lean with standard axioms only. Next: capped near event and deterministic clipped row assembly. Frozen root remains unchanged/open.
+
+### P — S5.coef_class: exact frozen statement proved unconditionally
+
+Eleven additional modules (CoefCappedRows, CoefClassDefs, CoefNearArith, CoefNearMoments, CoefNearEvent, CoefClassPair, CoefClipAlgebra, CoefClassExteriorRows, CoefClassAssembly, CoefEnvelopeList, CoefClass). The near capped-row test, conditional moment absorption, exterior class row estimate, exact cancellation of the full reference mean in the near difference, and deterministic clipping inequalities are checked. Large pairs selected using the common symmetric absolute envelope control both exterior and full impulses with the same square-sum budget; no extra large-pair moment hypothesis is needed. All sources are kept after receiving-label omissions, and the event/list is simultaneous over every clipping level and clipping map. The tighter second row bound follows using the individual cap. The frozen statement was compared ignoring whitespace and is identical.
+
+All 13 new declarations compile and print only [propext, Classical.choice, Quot.sound] in /tmp/CoefClassAssemblyAxioms.lean and /tmp/CoefClassRootAxioms.lean. Together with the preceding 18 declarations, no new axioms/placeholders or frozen-file changes. All proof heartbeat limits strictly below 800000.
+
+Chief: import `ChaosF.Section5.Proofs.CoefClass` and close the frozen theorem with
+
+```lean
+exact ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
+```
+
+Next: light_rows.

@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.Proofs.PulledBackContinuity2
 public import RieszChaos.ProofsB.UniformSchurIntegrable
+public import RieszChaos.Setting.C2Linearised
 
 /-!
 # Uniform Schur bounds for the pulled-back linearised kernel
@@ -10,7 +11,7 @@ Combines the far/near splitting of `Proofs/PulledBackContinuity2.lean` with
 `pr_near_row_col` to get one row/column bound uniform over all times in
 `profileTimeInterval T`. Together with `integrable_time_schur_mul`, this
 discharges the joint-integrability hypothesis of the time-integral kernel
-bridge from `BaseProfile`, `IsRieszExponent` and the Vlasov frame alone
+bridge from `C2Profile`, `IsRieszExponent` and the Vlasov frame alone
 (global joint measurability of the kernel remains a separate hypothesis in
 `UniformSchurIntegrable`).
 -/
@@ -29,7 +30,7 @@ variable {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 /-- Uniform row and column Schur bounds for the pulled-back kernel over the
 whole profile time interval. -/
-theorem pulledBackKernel_uniform_schur (hbase : BaseProfile α T f)
+theorem pulledBackKernel_uniform_schur (hbase : C2Profile α T f)
     (hα : IsRieszExponent α) {Φ : ℝ → ℝ → Phase → Phase}
     (hframe : IsVlasovFrame α T f Φ) :
     ∃ C : ENNReal, C < ⊤ ∧
@@ -39,11 +40,11 @@ theorem pulledBackKernel_uniform_schur (hbase : BaseProfile α T f)
           ∫⁻ z, ‖pulledBackKernel α f Φ t z z'‖ₑ ∂(vlasovMeasure f 0) ≤ C := by
   obtain ⟨χ, hχ⟩ := pr_cutoff_exists
   have hR : (0 : ℝ) < 1 := zero_lt_one
-  obtain ⟨M, hM0, hM⟩ := pr_farK_bound hbase.toC2 hα hχ hR
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
-  obtain ⟨Kc, hKcT, hcst⟩ := pr_phase_spatial hbase.toC2
+  obtain ⟨M, hM0, hM⟩ := pr_farK_bound hbase hα hχ hR
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
+  obtain ⟨Kc, hKcT, hcst⟩ := pr_phase_spatial hbase
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    isProbabilityMeasure_vlasovMeasure_zero hbase
+    hbase.isProbabilityMeasure_vlasovMeasure_zero
   have hfr : Module.finrank ℝ Pos = 3 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
     rw [finrank_euclideanSpace]
