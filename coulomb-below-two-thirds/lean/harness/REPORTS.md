@@ -1073,3 +1073,17 @@ exact ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml
 ```
 
 The alias `aStar` is definitionally `S4.aStep`; `bStar` is definitionally `charge N/scd N^3`. Direct pinned Lean compilation of `FutureVisitError.lean` succeeded with warnings only (deprecated simp names). Separately compiled a fresh theorem with the copied frozen declaration, both exact explicit theorem inputs and the above proof method, under pinned `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/future-root-exact.lean`: exit 0. Transitive `#print axioms` for `future_visit_error_positive`, `future_visit_error_proof`, `FutureVisitConclusion`, and the copied frozen theorem gave only `[propext, Classical.choice, Quot.sound]` (Lean prints choice with Classical open). The root on main will inherit the existing open S4 nodes until they are proved. In particular the earlier uniform-profile grazing-pair counterexample to the frozen `pair_difference` remains unresolved; this checkpoint neither assumes an extra cutoff hypothesis nor pretends the two Section 4 inputs are closed.
+
+### P — S5.weighted_error: complete assembly with exponent c=1/60
+
+Four new modules `WeightedScales`, `WeightedPieceScales`, `WeightedFinalAssembly`, `WeightedError` prove `w:all` from the exact future-visit theorem and the exact unweighted force-sum theorem. The existing checked `visit_rows_proof` is imported and used in the large-m regime with the common endpoint tests. In the small-m regime, `future_enlarged_radius` gives r≤h and the previously checked `w:gain` is used. Uniformly for the whole β range, CPlus≤7N^(1/8), A_*≤6N^(1/4); the four weighted scales are bounded by 44ph N^(-1/30), the large-m row scale by 28ph N^(-1/30), before logarithmic coefficients. Log absorption gives c=1/60. In the large-m case both orientations' row omissions are removed componentwise from the input retained list. Direct pinned Lean builds of all four modules (and existing VisitRows) succeeded; separate exact frozen-copy check `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/weighted-root-exact.lean` exited 0. All ten new/copy declarations audited with #print axioms: standard only.
+
+Chief closing term (after importing `ChaosF.Section5.Proofs.WeightedError`):
+
+```lean
+exact ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+  (future_visit_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+  (S4.force_difference_sum χ hχ T pad Cf cf (a+1) (by linarith) r hr Cl ml m₁)
+```
+
+The exact theorem inputs are not new axioms; main's theorem will inherit only the still-open Section 4 dependencies of these inputs. No frozen statement changed.
