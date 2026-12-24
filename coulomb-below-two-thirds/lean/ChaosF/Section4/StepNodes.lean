@@ -1,0 +1,217 @@
+module
+
+public import ChaosF.Section4.StepDefs
+
+/-! # Part F, Section 4: the nodes of the comparison on one step (L3176-4169)
+
+First the tests for the product law at the start of the step (marks of independent particles), then deterministic lemmas, then the signed estimate.
+`Λ` denotes `C L^m`.  Omissions by reference tests are finite sets `D` of labels, depending on the marks; all conclusions are on sublists of `Dᶜ`.
+-/
+
+@[expose] public section
+
+namespace ChaosF
+
+open MeasureTheory Set Classical
+open scoped ENNReal
+
+namespace S4
+
+/-! ## Tests for the contact lemma -/
+
+/-- **Speed tails** at a fixed time: `∑_{|V_i| > L²} (1+|V_i|) ≤ C p` (hence at most `C p/U` labels have speed above `U ≥ L²`). -/
+theorem speed_tail (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
+        ∑ i ∈ Finset.univ.filter (fun i => logScale N ^ 2 < ‖(Z i).2‖), (1 + ‖(Z i).2‖) ≤ C * likelihoodScale N := by
+  sorry
+
+/-- The graph of free flights of speed at most `L²` which come within `r` for some `u ∈ [lo, hi]`. -/
+def flightGraph {N : ℕ} (r lo hi : ℝ) (Z : Config N) : SimpleGraph (Fin N) :=
+  SimpleGraph.fromRel fun i j => ‖(Z i).2‖ ≤ logScale N ^ 2 ∧ ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc lo hi, ‖((Z i).1 + u • (Z i).2) - ((Z j).1 + u • (Z j).2)‖ ≤ r
+
+/-- **Free groups** (L3193-3205): all but `p` labels lie in components of bounded size of the graph of flights within `50 d`; the forest count.  `N h d² ≤ N^{-c₀}`. -/
+theorem free_groups (T pad Cf cf a c₀ : ℝ) (ha : 0 < a) (hc₀ : 0 < c₀) :
+    ∃ m₁ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, 0 < r → r ≤ h → h ≤ 1 → N * h * r ^ 2 ≤ (N : ℝ) ^ (-c₀) →
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G,
+        ((Finset.univ.filter fun i => m₁ < (Finset.univ.filter fun j => (flightGraph r (-h) h Z).Reachable i j).card).card : ℝ) ≤ likelihoodScale N := by
+  sorry
+
+/-- **Tube counts** (L3207-3226): after `O_L(p)` deletions every short affine path meets `O_L(1 + N h r²)` slow flights. -/
+theorem tube_count (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ h r : ℝ, (N : ℝ) ^ (-1 : ℝ) ≤ r → r ≤ h → h ≤ 1 →
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+        ∀ x v : Pos, ‖x‖ ≤ 2 * N ^ 3 → ‖v‖ ≤ 2 * N ^ 3 → ∀ u₀ ∈ Icc (-1 : ℝ) 1, ∀ l ∈ Icc 0 (10 * h * logScale N ^ 2 / (logScale N ^ 2 + ‖v‖)),
+          ((Dᶜ.filter fun j => ‖(Z j).2‖ ≤ logScale N ^ 2 ∧ ∃ u ∈ Icc u₀ (u₀ + l), ‖(x + (u - u₀) • v) - ((Z j).1 + u • (Z j).2)‖ ≤ 20 * r).card : ℝ) ≤ C * logScale N ^ m * (1 + N * h * r ^ 2) := by
+  sorry
+
+/-- **`C:far`** (L3184-3192): the truncated force rows are bounded, at a fixed time. -/
+theorem far_row (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ f, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T, ∀ d ∈ Ioc (0 : ℝ) 1, likelihoodScale N * charge N ≤ d ^ 2 →
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw f t N) G ∧ ∀ Z ∈ G, ∀ i, ∑ j ∈ Finset.univ.erase i, charge N / max d ‖(Z i).1 - (Z j).1‖ ^ 2 ≤ C := by
+  sorry
+
+/-- **Packing** (used throughout): if every ball of radius `d` contains at most `M` of the points, the sum of `max(d,|x-x_j|)^{-3}` is `O(M log(2N) d^{-3})`. -/
+theorem packing_row : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (X : Fin N → Pos) (S : Finset (Fin N)) (d M : ℝ), 0 < d → 1 ≤ M →
+    (∀ x : Pos, ((S.filter fun j => ‖X j - x‖ ≤ d).card : ℝ) ≤ M) → ∀ x : Pos, ∑ j ∈ S, (max d ‖x - X j‖ ^ 3)⁻¹ ≤ C * M * Real.log (2 * N) / d ^ 3 := by
+  sorry
+
+/-- **Regular components** (L3228-3240): the first claim of `C:contact`. -/
+theorem regular_components (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        (∀ i, i ∉ I.J → ∀ u ∈ Icc I.a I.b, ∀ back, ‖(Z u i).1 - (I.ref E Z back u i).1‖ ≤ Step.regErr C N ∧
+          ‖(Z u i).1 - ((Z (I.from' back) i).1 + (u - I.from' back) • (Z (I.from' back) i).2)‖ ≤ Step.regErr C N) ∧
+        ∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
+          (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2 := by
+  sorry
+
+/-- **Contacts with the fixed set** (L3242-3315): the work inequality `sel:signed` with the test built on one contact of each regular label. -/
+theorem contacts_with_fixed_set (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ((Finset.univ.filter fun i => i ∉ I.J ∧ ∃ i' ∈ I.J, (I.graph Z).Adj i i').card : ℝ) ≤ C * logScale N ^ m * pPlus (scH N) N := by
+  sorry
+
+/-! ## Tests for the pairs, at the start of a step -/
+
+/-- **`S:prices`** (L3535-3579), on all three pairs of scales. -/
+theorem near_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
+        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ I.Prices E back (C * logScale N ^ m) Dᶜ Z := by
+  sorry
+
+/-- The strengthened prices on inner steps (L3569-3600). -/
+theorem inner_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
+        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ I.InnerPrices E back (C * logScale N ^ m) Dᶜ Z := by
+  sorry
+
+/-- The omission test for `min(1, \bar B)` (L3703-3710): bounded rows towards the retained sources from all centres. -/
+theorem capped_kernel_rows (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
+        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, ∑ l ∈ Dᶜ.erase i, min 1 (I.Bker E back I.d (Z i) (Z l)) ≤ C * logScale N ^ m := by
+  sorry
+
+/-- The square sum of the rows of `B^+` over a list on which the rows of `\bar B` are `O_L(q/d³)` (L3755-3775), on inner steps. -/
+theorem far_square_rows (T pad Cf cf a : ℝ) (ha : 0 < a) (C' : ℝ) (m' : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ S : Finset (Fin N),
+        (∀ i ∈ S, ∑ j ∈ S.erase i, I.Bker E back I.d (Z i) (Z j) ≤ C' * logScale N ^ m' * (charge N / I.d ^ 3)) →
+          ∑ i ∈ S, (∑ j ∈ S.erase i, I.Bker E back (dPlus I.h N) (Z i) (Z j)) ^ 2 ≤ C * logScale N ^ m * N := by
+  sorry
+
+/-- **The product test for `U_{ij} A_{i,-j}`** (L3796-3828), `U_{ij} = h b_e/r_e`, on inner steps. -/
+theorem price_times_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → ∀ back,
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ (D : Finset (Fin N)) (s : Fin N → Fin N → ℝ),
+        (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+        (∀ i j, ∀ t ∈ Icc I.a I.b, ‖I.extImp E χ I.d back Z ((Finset.univ.erase i).erase j) t i‖ ≤ s i j) ∧
+        ∑ i ∈ Dᶜ, ∑ j ∈ (Dᶜ.erase i).filter (fun j => I.near E back (Z i) (Z j) ∧ I.pb E back (Z i) (Z j) ^ 2 / I.pu E back (Z i) (Z j) ≤ I.h / likelihoodScale N ∧
+            I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) ≤ Omega (E.ε N) I.h N),
+          I.h * I.pb E back (Z i) (Z j) / I.pr E back (Z i) (Z j) * (s i j + charge N * I.h) ≤ C * logScale N ^ m * (I.h * CPlus (E.ε N) I.h I.d N) := by
+  sorry
+
+/-! ## Deterministic comparison -/
+
+/-- **`S:miss`** (L3671-3687): the integrated absolute exterior force differences from the omitted sources.  Here `d'` is the radius at which the exterior force is cut. -/
+theorem miss_sum (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T →
+      ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
+        ∑ i ∈ S, I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S i ≤ C * logScale N ^ m * (I.h * I.P * (charge N / I.d ^ 2 + I.h)) := by
+  sorry
+
+/-- **`S:ratio`** (L3617-3640): the relative displacement of near pairs, given a bound `h² a₁` for the exterior displacement error, `a₁` possibly depending on the pair. -/
+theorem ratio_bound (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T →
+      ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
+        I.Prices E back (Cl * logScale N ^ ml) S (Z (I.from' back)) → ∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) →
+        ∀ a₁ : ℝ, I.h ^ 2 * a₁ ≤ (logScale N ^ 10)⁻¹ * I.pr E back (Z (I.from' back) i) (Z (I.from' back) j) →
+          (∀ l ∈ ({i, j} : Finset (Fin N)), ∀ t ∈ Icc I.a I.b, ‖∫ u in (I.from' back)..t, (t - u) • (∑ k ∈ Finset.univ.erase l, charge N • outForce χ E.ζ (E.ε N) I.d ((Z u l).1 - (Z u k).1) -
+            ChaosF.E E.f u (I.ref E Z back u l).1)‖ ≤ I.h ^ 2 * a₁) →
+          let z := Z (I.from' back) i
+          let z' := Z (I.from' back) j
+          (∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ C * logScale N ^ m * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ *
+            (I.h ^ 2 * a₁ / I.pr E back z z' + I.pb E back z z' / I.pu E back z z' +
+              ∑ l ∈ ({i, j} : Finset (Fin N)), ∑ k ∈ ((S.erase i).erase j).filter (fun k => I.pr E back (Z (I.from' back) l) (Z (I.from' back) k) ≤ I.d), I.h * I.pb E back (Z (I.from' back) l) (Z (I.from' back) k) / I.pr E back z z')) := by
+  sorry
+
+/-- **The square estimate in `S:lin`** (L3641-3667), on all scales: from the contact list, the prices, the exterior bounds and the ratio bound on near pairs. -/
+theorem square_estimate (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → I.P ≤ Cl * logScale N ^ ml * pPlus I.h N →
+      ∀ Z : ℝ → Config N, E.Solution Z → ∀ (δ : ℝ) (S : Finset (Fin N)), δ ≤ I.d / 8 → I.IsContactList E Z δ (Cl * logScale N ^ ml) m₁ S → ∀ back,
+        I.Prices E back (Cl * logScale N ^ ml) S (Z (I.from' back)) →
+        ExteriorImpulseBounds (Cl * logScale N ^ ml) I.h I.d (I.from' back) (I.to' back) (fun u i => outRow (outForce χ E.ζ (E.ε N) I.d) E.f u (I.ref E Z back u) Finset.univ i) →
+        (∀ i ∈ S, ∀ j ∈ S, i ≠ j → I.near E back (Z (I.from' back) i) (Z (I.from' back) j) → ∀ u ∈ Icc I.a I.b,
+          ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤ max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖ / 2) →
+          ∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * I.h := by
+  sorry
+
+/-- The data available on an inner step after all the reference tests: contact list, prices in both directions, square estimate.  `S₀` is the frozen source list and
+`S ⊆ S₀` the list of targets (L3689-3735). -/
+structure InnerLists {N : ℕ} (I : Step N) (E : Env) (χ : ℝ → ℝ) (Z : ℝ → Config N) (Λ : ℝ) (m₁ : ℕ) (S₀ S : Finset (Fin N)) : Prop where
+  source : I.IsContactList E Z (Step.regErr Λ N) Λ m₁ S₀
+  target : I.IsList Z Λ m₁ S
+  sub : S ⊆ S₀
+  prices : ∀ back, I.Prices E back Λ S₀ (Z (I.from' back)) ∧ I.InnerPrices E back Λ S₀ (Z (I.from' back))
+  square : ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S₀, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S₀, s i ^ 2 ≤ Λ * scH N
+  /-- `S:missplus`: the sources outside `S₀` cost `O_L(h p (q/d² + h))` on `S` and on the near neighbours of `S`. -/
+  missplus : ∀ back, ∑ i ∈ S₀.filter (fun i => i ∈ S ∨ ∃ j ∈ S, i ≠ j ∧ I.near E back (Z (I.from' back) i) (Z (I.from' back) j)),
+    I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i ≤ Λ * (I.h * likelihoodScale N * (charge N / I.d ^ 2 + I.h))
+  /-- The relative displacement of all pairs is at most `N^{-ν₁}`. -/
+  relative : ∀ back, ∀ i ∈ S₀, ∀ j ∈ S₀, i ≠ j → ∀ u ∈ Icc I.a I.b, ‖((Z u i).1 - (Z u j).1) - ((I.ref E Z back u i).1 - (I.ref E Z back u j).1)‖ ≤
+    Λ * powScale (-20700) N * max (E.ε N) ‖(I.ref E Z back u i).1 - (I.ref E Z back u j).1‖
+
+/-- **Existence of the lists on inner steps** (assembly of `contact_lists` and all tests above). -/
+theorem inner_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
+        ∃ S₀ S : Finset (Fin N), InnerLists (R.inner E Z te j) E χ Z (C * logScale N ^ m) m₁ S₀ S := by
+  sorry
+
+/-- **The sum of the force differences** (L3669-3830): the second half of `S:lin` in absolute form.  The kernel is `K_ε` or `K^R`. -/
+theorem force_difference_sum (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
+          ∀ K ∈ ({E.K N, nearK E χ N} : Set (Pos → Pos)), ∀ back, ∑ i ∈ S₁, ∑ k ∈ Finset.univ.erase i, I.fdiff E Z K back i k ≤ C * logScale N ^ m * (scH N * CPlus (E.ε N) (scH N) (scd N) N) := by
+  sorry
+
+/-! ## The work on a step -/
+
+/-- **Score increments and projections** (L3833-3882): the difference of the works is the signed work of the force differences up to `≪ p h`. -/
+theorem work_to_signed (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
+          ∀ back, ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
+            |(I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)) - I.signedWork E Z (nearK E χ N) back S'| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **Reduction to the triple sum `signed:main`** (L3884-3998), with `r_* = ε N^{-ν₁/2}` and the exterior force cut at `d^♭/4`. -/
+theorem signed_to_triple (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
+        ∀ S₀ S : Finset (Fin N), InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
+          ∀ back, ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
+            |I.signedWork E Z (nearK E χ N) back S' - I.tripleSum E χ (nearK E χ N) (E.ε N * powScale (-10350) N) (Step.dFlat N) back (fun _ _ => 1) (Z (I.from' back)) S'| ≤
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+/-- **`signed:main` for independent marks** (L4001-4128): a pure product test; `K` is `K^R` or a coarser smooth radial truncation with the same derivative bounds. -/
+theorem triple_sum_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a CK : ℝ) (ha : 0 < a) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      ∀ I : Step N, I.Inner → I.InTime T → ∀ back, ∀ K : Pos → Pos, (∃ g : ℝ → ℝ, ∀ x, K x = g ‖x‖ • x) → ContDiffOn ℝ 2 K {x | x ≠ 0} → (∀ x, 2 < ‖x‖ → K x = 0) →
+        (∀ x, x ≠ 0 → ‖fderiv ℝ K x‖ ≤ CK * (if ‖x‖ ≤ E.ε N then E.ε N ^ (-3 : ℝ) * (E.ε N / ‖x‖) ^ (1 + sigmaStar) else ‖x‖ ^ (-3 : ℝ))) →
+      ∀ g : Phase → Phase → ℝ, Measurable (Function.uncurry g) → (∀ z z', g z z' = g z' z) → (∀ z z', |g z z'| ≤ 1) →
+      ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+        ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
+          |I.tripleSum E χ K (E.ε N * powScale (-10350) N) (Step.dFlat N) back g Z S| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
+  sorry
+
+end S4
+
+end ChaosF
