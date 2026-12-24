@@ -1288,3 +1288,6 @@ Next: light_rows.
 
 ### W1 — contact test regularity
 `contact_test_regular` proves the exact `Work.Test` interface for a finite sum of smooth jointly time/phase functions gated by intervals, including simultaneous switches. On a jump-free open interval the active set is constant; `contact_joint_deriv` provides the C¹ joint extension of all phase derivatives from the closed interval. Both verified with standard axioms. Continuing quantitative derivative and jump bounds.
+
+### W1 — positive exponential test factors
+`ContactBeta1.lean` verifies for b(x)=exp(-sqrt(1+x²)) positivity, exponential decay, smoothness and |b'|≤b, |b''|≤2b, |b'''|≤7b, with explicit derivatives. All standard axioms only. These relative bounds support the multinomial derivative and Hessian jump estimates of the contact test.
