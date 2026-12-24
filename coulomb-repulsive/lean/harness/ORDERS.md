@@ -323,3 +323,7 @@ Part A closes `excursion_budget_facts` (D2). Team A finishes `stress_chord_bound
 * P: M4 (`marked_metric_bound`), then P3 (`fast_speed_geometry`), P4 (`impact_geometry`), P5 (`weighted_triple_tensor`), files `Fast/Metric/*`, `Fast/Impact/*`.
 * W2: M5 (`trim_frame_budget`), P1 (`fast_ranks`, `active_duration_finite`, `linear_core_residence` where they belong to P1), P2 (`fast_exterior_discard`), files `Fast/Count/*`.
 * P6, P7 (`fast_impact_budget`, `fast_passage_bound`): whoever of P and W2 finishes first; write it in REPORTS before you begin.
+
+## 2026-12-24, restart section
+
+Owner of RESTART-PROOFS: Team A (haikuC32), files `Restart/Shell/*.lean`, `Restart/Infra/*.lean`. The dots keep their lines of work.

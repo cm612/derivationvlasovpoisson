@@ -89,3 +89,4 @@
 | Audit 2026-12-24 (2) | 1949 theorems closed, 70 open, no forbidden axiom | | done |
 | A08 | `exterior_integral`; the likelihood section A01–A08 has no open statement | `Likelihood/Outer/Exterior*.lean`, `Likelihood/Outer.lean` | PROVED (dot W1), standard axioms |
 | F6 (M3) | `convex_gap_metric` | `Fast/Metric/{GapCurve,ACMetric}.lean`, `Fast/Metric.lean` | PROVED (dot P), standard axioms |
+| C4 | `exterior_step_test`; `Step/Geometry.lean` has no open statement | `Step/Exterior/{Final,Asym,Main,Inst,Assemble}.lean`, `Step/Geometry.lean` | PROVED (haikuC29), standard axioms |
