@@ -1239,3 +1239,11 @@ exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 ```
 
 Next: coef_class.
+### W1 — force_difference_sum further checked inputs
+Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
+
+### W1 — all scalar and test inputs for force_difference_sum
+Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
+
+### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
+`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
