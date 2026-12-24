@@ -532,3 +532,15 @@ until their open root proofs are merged. The pointwise near bound
 uses the fact that on ¬TwoClosePairs, S=q/r on a distinct close pair,
 so the weight reduces to q^{1/2}r^{-5/2}; `closePower_row` integrates
 this to O(q). Next empirical sum and actual stopped near transfer.
+
+### P — PT-2 stopped near and force-error transfer checked
+`Paths/Transfer/{NearMean,Assembly}.lean` builds (7262 jobs), all ten
+new declarations standard axioms. The near contribution uses the
+actual row-1 moment with two marks (via checked marked_P_row), the unique
+close pair on the stopped restriction, and the sharp q^{1/2}r^{-5/2}
+radial integral. `fet_near_of` is conditional only on velocity_position
+transfer. `force_error_transfer_of` proves the complete planned
+N^{-5/12} error conclusion using PositionTransfer and ForceTransferL2
+(existing velocity_integration and l2_bound), with explicit κ threshold.
+It does not require common_event_mass: the commonLevel event is by
+definition contained in the stopped event at t≤T. Next time integration.
