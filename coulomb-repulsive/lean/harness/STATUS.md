@@ -139,3 +139,4 @@
 | Restart and blocks definitions | moved verbatim upstream of the frozen theorems | `Restart/Defs.lean`, `Blocks/Defs.lean` | DONE; no statement changed |
 | STRESS-CHORD F8, F9 | `phi1_velocity_split`, `phi1_ac_deriv` | `Stress/Chord/CorrectionSplit.lean` | PROVED (haikuC30), standard axioms |
 | STRESS-CHORD F11, F12 | `phi2_ac_deriv`, `corrPhi_ac_deriv` | same file | PROVED FROM F10 (binder `hci` = statement of `ci_ac_deriv`, W1) |
+| `construct_entries` (group EN) | construction of the entry list of a growing block | `Blocks/Entries/{Basic,Prefix,Extend,Construct}.lean`, `Blocks/Selection.lean` | PROVED (haikuC37), standard axioms |

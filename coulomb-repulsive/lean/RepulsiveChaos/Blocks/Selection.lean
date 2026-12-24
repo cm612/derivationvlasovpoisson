@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Blocks.Defs
+public import RepulsiveChaos.Blocks.Entries.Construct
 
 @[expose] public section
 namespace RepulsiveChaos
@@ -32,8 +33,8 @@ theorem construct_entries {N : ℕ} (b : PhysicalBlock N)
     (hlen' : b.len ≤ blockH N) :
     ∃ es : List (GroupEntry N), EntryTraceValid b es ∧ es.length ≤ N ∧
       (∀ i, MeasurableSet {u | i ∈ blockActive b es u}) ∧
-      (∀ u v, u ≤ v → blockActive b es u ⊆ blockActive b es v) := by
-  sorry
+      (∀ u v, u ≤ v → blockActive b es u ⊆ blockActive b es v) :=
+  construct_entries_proof b hN hg hσ hσ' hC₀ hlen hlen'
 
 noncomputable def mixedImpulse {N : ℕ} (b : PhysicalBlock N)
     (es : List (GroupEntry N)) (t : ℝ) : ℝ :=
