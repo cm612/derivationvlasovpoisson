@@ -814,3 +814,5 @@ Pinned direct Lean elaboration on the actual narrow imports passed, and `#print 
 Next: canon_rows.
 
 W1: `CoarseRowMomentBounds.lean` specializes the checked kernel bounds to exact Part F scales: uniform conditional means O(q τ² L), O(q τ²(Y+Yv Uv³)), and crow O(q L gz16 τ² gg³). Standard axioms only. Split from row assembly to keep elaboration small.
+
+W1: `CoarseHitOccupation.lean` proves a reference pair with launch speeds≤U visiting radius r spends at least min(τ/2,r/[2(U+Cτ)]) time in the doubled ball, via bounded velocity drift. Useful for a measurable enlarged graph defined by occupation threshold and uniform conditional encounter probability. Standard axioms only.
