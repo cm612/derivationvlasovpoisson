@@ -852,3 +852,5 @@ W1: CoarseTreeEvent.lean proves coarse_tree_event with precisely e^-ap failure p
 W1: CoarseForestEvent.lean proves coarse_forest_event: outside 2e^-ap, original (not residual) vertices in components of cardinality greater than 2000 number ≤ C log^k(N) p. This assembles degree omission, fixed-size witness omission and the graph-cut counting lemma. Kernel checked standard axioms.
 
 W1: CoarseRowEvent.lean assembles coarse_row_event via P2 and symmetric full-row omission, with complementary probability exp(-ap), at most C p log^k omitted labels and the exact sum bplus+crow+drow for retained full rows and all-centre retained columns. Standard axioms.
+
+W1: CoarseEncounterGraph.lean proves coarseFullGraph_contains and coarseFullGraph_Jzero. With all launch velocities capped, the occupation graph at radius (A+1)R contains the actual A graph and every nonzero full-horizon Jw edge. Standard axioms.
