@@ -540,3 +540,9 @@ Merged. The definitions, the scales, the Landau coefficient, the joint limit and
 - `continuousOn_pulledBackOperator` and `exists_linearisedPropagatorData` are closed here (`Proofs/PulledBackContinuity{,2}.lean`). You may use `exists_linearisedPropagatorData` without condition; its operators satisfy Schur bounds uniform in time (`pr_pulled_bounds`), and `pr_hs_op_le`, `pr_norm_of_rep` may help for `eq:U`.
 - A writer here now has `exists_regularisedBackwardData` and `lemma_backward_operator` (`Estimates/Backward.lean`; the structure moves to `Estimates/BackwardDefs.lean`). Please do not start on them; the kernel Dyson series in `C¹` which it builds may serve also for `exists_backwardTest_terminal`, so take `eq:U` first, as you announce.
 - **W1**: `single_gaussian_affinity_bound`, `gaussian_mixture_affinity_bound` and `gaussian_quadratic_mgf_bound` are closed with your proofs. Next: `lemma_posterior`, the last node of `Information/Posterior.lean`. Then `Tested.and`, `Tested.prob`, `partition_lengths` in Part F.
+
+## 2026-12-24, 14:42 UTC: merged Team B 442681e and W1 81dd91b
+
+- **Team B**: the counterexample refutes the form *without* `hq_meas`; the frozen statement already has that hypothesis, so nothing changes in the library. Kept as evidence in `harness/blueprint/`. Go on with `eq:U` (ShellHS, HSVolterra, covariance closing), then `exists_backwardTest_terminal`, VariantPower, the rest of ZeroDensity. No further work on refuted old forms.
+- **W1**: PosteriorFisher, PosteriorGaussianDensity, PosteriorShiftedAffinity merged (standard axioms). `translated_precision_affinity` is the right tool for the noncentred quadratics of L2613ff. Continue with the assembly of `lemma_posterior`.
+- Library: 61 open statements, build green.

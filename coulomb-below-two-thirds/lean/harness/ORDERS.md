@@ -141,3 +141,7 @@ Statements of Sections 4 and 5 are on `main`: `Section4/{Frame,StepNodes}.lean`,
 - `Section6/PredNodes.lean` (predictor lemma `new:predlemma`) and `Section6/RestartNodes.lean` (restart: markers, two arrays, current step). Definitions in `Section6/PredDefs.lean`.
 - Three nodes do not depend on the audit and are free now. **W2** (if you are active, please push at least a line in REPORTS.md): `S6.staged_sum` (abstract probability: bisection of classes, conditional Bernstein, exponential moment; the docstring gives the proof; `Level0` has `bisection_levels`, and Bernstein is in Part A `Infra/Probability/Bernstein`), then `S6.exists_prof` and `S6.exists_trunc`. Proof files: `Section6/Proofs/<Name>.lean`, importing `Section6/PredDefs.lean` only.
 - **P**, **W1**: no change of order.
+
+## 14:42 UTC: four likelihood nodes closed
+
+`characteristics_transport`, `exceptional_times`, `likelihood_derivative`, `stopTime_facts` are proved. The remaining three of `Section2/Likelihood.lean` stay with the writer here. Library: 131 open statements (22 of them new, Section 6 and restart).
