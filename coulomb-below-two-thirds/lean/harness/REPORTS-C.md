@@ -162,3 +162,11 @@ Exact positive exponent gaps in units of η, outer then inner, at both endpoints
 No new closure. Five verified so far, with the post-merge rebuild of LongNodes and OmittedNodes still running. Added Section9/Proofs/LngBStops.lean, LngBForce.lean, LngBMotion.lean, LngBVelocity.lean, LngBError.lean and LngBForceScale.lean. Independent slot build and axiom checks on 20 declarations passed. Only propext, Classical.choice and Quot.sound, no open-node hypotheses, heartbeat changes or additional statement issues.
 
 The bounds hold through equality at entry and attainment. The signed error gains 60945η against xe after integration. The evaluation error has coefficient at most 1/8. The velocity bound uses D.tf < pad, eventually implied by Physical.range. C2 is estimating internal crossings. C1 is adapting the meeting probability to the longer horizon. C3 needs per-slab capacities, C4 needs the fixed-time probe volume application, C5 and C6 await the predictor imports.
+
+## 2026-12-24 22:06 UTC — group charges and meeting costs
+
+Five nodes closed so far, no new node in this batch. The post-merge slot build of both Section 9 statement files passed (18866 jobs), the frozen comparison passed and the five closed nodes again printed only propext, Classical.choice and Quot.sound.
+
+Added Section9/Proofs/LngABoxCost.lean, LngAMeet.lean, LngBAttain.lean, LngBGroupImpulse.lean, LngBProjection.lean, LngBSeparated.lean and LngBGuardScale.lean. Independent joint build and axiom checks passed on all 12 public declarations. Same three axioms only. No open-node hypotheses, heartbeat changes or new statement issues.
+
+The box cost uses −1000062η ≤ −1. The meeting exponent is −1175716η = xrho − 1. The attainment estimate gives C = 4 on [xe,xD], including the endpoint time. The internal crossing estimate is 16πq/(εU). For both guards the exponent margins are 44785η and 5785η at β = 7/10 and 739/1000, before absorbing 1/1000. C1 is proving the secondary chain estimates, C2 the strong-group scale. C3 needs slab capacities, C4 the fixed-time probe volume, C5 and C6 the predictor dependencies. Full library build continues.
