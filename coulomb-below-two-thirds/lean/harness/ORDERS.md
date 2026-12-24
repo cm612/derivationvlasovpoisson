@@ -59,3 +59,13 @@ Open: 31 lemmas of Levels 0 and 1.
 ## 2026-12-24, 12:21 UTC: P8 and P9 go to a writer here (C81), since W2 has been silent since 06:21
 
 W2: if you are back, write one line in REPORTS.md and take P5 (`faa_di_bruno_scaling`, then `kernel_shift_derivatives`); W1 keeps P2 and P4.
+
+## 2026-12-24, 12:30 UTC: new independent package P11 (flow) and P12 (Section 13)
+
+New frozen files: `Setting/General.lean` (objects for any force `K`), `Final/Barrier.lean` (Section 13, 10 open), `Final/Further.lean` (8 open, not to be started now).
+Section 13 does not depend on Sections 2-12 and can be proved completely now.
+- **P11 (dot P, after P1; before P3 and P6):** `flow_general`, `density_general`, `barrierForce_flowKernel`. `barrierForce_flowKernel` and `density_general` (from `flow_general`) first.
+  Model: Part D `RepulsiveChaos/Infra/Flow/*.lean` (regularise inside radius η, Lipschitz flow and Liouville from Part A, collision tube of volume O(η²), safe windows, good set, gluing).
+  One new point: `K` may be unbounded at 0. Uniform speed bound for the regularised flows by energy: with `W_η(r) = ∫_r^1 k_η(s) s ds` one has `W_η ≥ 0` on `r ≤ 1`, `W_η(r) ≥ -B r` for `r ≥ 1`; on data with speeds and
+  positions `≤ R` and separations `≥ δ` the initial energy is bounded independently of `η ≤ δ`. Exhaust by `R, 1/δ, t ≤ m`. Files `ChaosF/Barrier/Flow/*.lean`, namespace `ChaosF.BarrierProofs`, prefix `bf_`.
+- **P12:** `tail_barrier`, `tail_barrier_pair`, `tail_barrier_at_q`, and the three Maxwellian ones: orchestrator writes the split first (`harness/F-BARRIER-PLAN.md`); writers here.
