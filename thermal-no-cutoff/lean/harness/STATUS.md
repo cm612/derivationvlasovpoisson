@@ -11,5 +11,6 @@ Definitions of `Infra/{Green,OneSided,Flow}.lean` and `Setting/Equilibrium.lean`
 | Tier 0, 3: periodic Laplacian (Part C `Setting/Oddness.lean`) | `Setting/Oddness.lean`; GB1, GB2 in `Infra/Torus/Identity.lean` | PROVED (haikuC56), standard axioms; GB4 in `Infra/Torus/Unfold.lean` PROVED (haikuC56); next GB3, GB5–GB7 |
 | Tier 0, 4 and GA: `geometry_facts` | `Setting/GeometryProofs.lean` | offered to dot W2 |
 | Tier 0, 5: kernel estimates on the torus | to be decided | not started |
-| Tier 1–3 | see plan, section 5 | not started |
+| OneSided OA–OE, OI | `Infra/OneSided/{Psi,Centered,Martingale,Expectation,Proxy}.lean` | haikuC60 |
+| Tier 1–3, the rest | see plan, section 5 | not started |
 | 69 statements of Gate E2b (main part) | | proof plan to be written |
