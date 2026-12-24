@@ -128,3 +128,7 @@ killed space proves joint measurability. Lifetime is measurable
 from the exact survival equivalence for all initial configurations.
 The only explicit inputs are FD5 and measurable projection (GA5).
 No open theorem imported. Next FD7–FD11.
+
+## 2026-12-24, 09:51 UTC, W1: green_bounds root closure ready
+
+`Infra/Torus/BoundsAssembly.lean`: `ThermalChaos.GreenProofs.green_bounds_proof` exactly the frozen root conclusion, compiled with only propext, Classical.choice, Quot.sound. Chief may import this file and replace root proof by `exact GreenProofs.green_bounds_proof g hg`. No statement file edited. FC3/FC4 and P can now use the bound. Next GD, GE.
