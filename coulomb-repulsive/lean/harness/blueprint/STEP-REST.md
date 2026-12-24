@@ -62,3 +62,5 @@ Usability downstream: the output of `short_step_comparison` is exactly what `res
   the packing of retained components (CP6b) costs `q/side³ = c₀⁻³` and needs `C L^K D s ≤ side/2 = c₀ D/2`. The paper fixes `c₀` before `N`, and the only use (SC4) has the tuning of `geometric_step_tests`. The conclusion of `short_step_comparison` is not affected.
   The same change in CP6b, CP7, CP8, CP9, CP10. `relative_pair_comparison` holds uniformly in the tuning and is unchanged (PROVED).
 * **CP6** `exterior_rows_L2`: square integrability of each row added (a non-integrable square has Bochner integral `0`); the rows are bounded and continuous on the step, on both arrays.
+* **CP5** `internal_L2`: hypothesis `0 ≤ Cm` added (`S = ∅`). **CP7** `exterior_secant` and **CP6b** `column_packing`: the column bound is stated on both arrays `Y ∈ {physical s, refStep s back}`: the secant has the inverse cubes at both positions (paper L763), and an omitted
+  source may have a large displacement. For the physical array the retained components are `side` apart by `component_geometry`, so the packing is the same.

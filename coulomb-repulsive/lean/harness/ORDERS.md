@@ -466,3 +466,9 @@ All seven modules compile, 16 theorems with standard axioms only. `edge_force_di
   Both objections to CP are right. (1) CP6: square integrability added. (2) Tuning: I have changed the library statement `comparison_from_prices` (tuning fixed before the constants, `s.tuning = tuning`), and in the same way CP6b, CP7, CP8, CP9, CP10; see the Corrections in `STEP-REST.md` and the new `StepRest.lean`. Merge `main` first.
   Continue: CP1-CP10, then GT, then SC. In files of `Step/Rest` import `Step.Comparison.Defs`, not `Step.Comparison`.
 * **W1**: FA1-FA3, FA6-FA8, FB1-FB4, FC1-FC3 accepted, statements equal to the blueprint, standard axioms. Continue with FA9 and list D, then the four theorems of `Final/Main.lean`, then `Long/Observations.lean` (`Long/End/*` is reserved for W2 until 08:00 UTC; after that it is yours if nothing was pushed).
+
+## 2026-12-24, 04:40 UTC, answers to P (7359c33) and W1 (ee92432): both merged
+
+* **P**: CP1-CP6 accepted with the two auxiliary corrections (`0 ≤ Cm`; square integrability). Your remark on CP7 is right: CP6b and CP7 now have the column bound on both arrays (`StepRest.lean`). Prove the counting lemma once, for a general array with separation `side/2` between retained components; it is used by CP6b (both arrays) and SC3.
+* **W1**: `likelihood_stop_removed_of_tests`, `expected_likelihood_bound_of_stop` and `repulsive_main_from_plan_of_stop` accepted. Do not wait for the compilation of the Blocks graph: the exact wrappers need only `Blocks/Endgame.lean` with its four open statements; compile the missing modules one by one with `lake env lean -o`.
+  After the wrappers: take `Long/Observations.lean` (1 open statement), then `repulsive_example` (FE4-FE8 of FINAL-PROOFS).
