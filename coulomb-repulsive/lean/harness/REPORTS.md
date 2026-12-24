@@ -1262,3 +1262,13 @@ Checked independently:
 ### 2026-12-24, 06:16 UTC — W1: G9 checkpoint (plain growing scalar)
 
 `Stress/Rest/Growing/TransitionSuffix.lean`: proved `complete_suffix_iff` and `suffix_pair_level_formula`. Translation by the membership entry time reduces the growing interval to the existing signed coarea identity, with an exact bijection of complete excursions contained in the suffix and endpoint error at most (2 C_\theta C_g). Both declarations checked in pinned Lean 4.37.0 with only propext, Classical.choice, Quot.sound. No statement changes, no sorry. Remaining: common shallow/frozen derivative majorant, level budget for deep fast and retained excursions, summed G9 assembly, and the frozen Work wrapper. Drafts in progress; pushing verified pieces as instructed.
+### P — Restart CP checkpoint (2026-12-24 06:15 UTC)
+
+Main 08396cf (06:00 orders) fast-forwarded into dot/p. The resumed cloud workspace was empty; restored the exact pinned Lean 4.37.0 toolchain and Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a cache, sharing the Part A dependency directory. No tracked setup or version change.
+
+Checked three files in `Restart/Rest/Canonical/`:
+* `TinyBallB.lean`: `tiny_ball_B_sup` (CP3 exact), directly uses the unweighted co-moving visit integral and retains the small factor r.
+* `Arithmetic.lean`: `tiny_mean_core`, `canonical_scale`, `canonical_removal_arith` (CP7 variant without requiring a row exponent gain; pays the factor 2 for comparing two arbitrary lists).
+* `Removal.lean`: `pairSum_restrict_from_rows` (arbitrary list deletion from the full sum using CP6 twice, with the same union of removed labels).
+
+`lake build RepulsiveChaos.Restart.Pure.Pairs RepulsiveChaos.Restart.Rest.Canonical.Arithmetic RepulsiveChaos.Restart.Rest.Canonical.TinyBallB` passed (6788 jobs), `lake build RepulsiveChaos.Restart.Rest.Canonical.Removal` passed (6766 jobs). `#print axioms` in the three corresponding source audits returned exactly `[propext, Classical.choice, Quot.sound]` for all five declarations; no new sorry or axiom. CP1/2/4/5/8 drafted locally while rebuilding the Step/Restart dependencies. The CP5 route aggregates the absolute P and τB shell envelopes first and applies a single omit_rows to a normalisation of scale L D N^(-δ/12), rather than intersecting shell lists; this preserves the exact law and output.
