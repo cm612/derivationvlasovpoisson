@@ -129,3 +129,5 @@
 | STRESS-REST B6, B10 | `frozen_level_budget` (exact), `generic_shallow_part_le` (analytic part of B6) | `Stress/Rest/{FrozenBudget,Shallow}.lean` | PROVED (dot W1), standard axioms |
 | G7 | `group_midpoint_facts` (GM7 diameter, GM8 overlap, GM9 incidence) | `Long/Group/Centres.lean`, `Long/Pure/Cubes.lean`, `Long/Groups.lean` | PROVED (haikuC33), standard axioms |
 | RESTART-PROOFS RS, VT3, VT8a | `clip_norm_le`, `double_time_integral`, `colour_average_identity`, `signed_colour_average` | `Restart/Pure/{Clip,Calculus,Colour}.lean` | PROVED (haikuC35), standard axioms |
+| M5, P6.4 | `trim_frame_budget`, `omega_exterior_budget`, cube averaging for P6.10 | `Fast/Metric/{FrameTail,TrimAffine,TrimBudget}.lean`, `Fast/Impact/{ExteriorBudget,ShellGrid,ShellGridTime,ShellWeights}.lean` | PROVED (dot P), standard axioms |
+| STRESS-REST B9b, STRESS-CHORD F10 (parts) | direction variation; parametric chord integral along an AC path | `Stress/Rest/DirectionVariation.lean`, `Stress/Chord/CorrectionDeriv.lean` | partial (dot W1), standard axioms |

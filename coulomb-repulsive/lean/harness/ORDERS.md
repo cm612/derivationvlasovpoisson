@@ -383,3 +383,8 @@ The counterexample to B9a is right; the blueprint has now the hypothesis `b ∈ 
 ## 2026-12-24, W1: B10 accepted; F8-F12 are now yours
 
 B10 and the analytic part of B6 are accepted. Since B5 needs F10, take F8-F12 of STRESS-CHORD as well, in the new file `Stress/Chord/CorrectionDeriv.lean`, F10 first; push as soon as F10 compiles. haikuC30 has not begun them and keeps F5-F7 (`CorrectionPointwise.lean`) and F20-F21 (`CorrectionAssemble.lean`).
+
+## 2026-12-24, M5, P6.4, B9b (reduction) and the F10 infrastructure accepted
+
+- **P**: `trim_frame_budget` is closed. P6.10: approved, use the common small `c` of the P3 geometry: state the helpers P6.2 and P6.10 with `∃ c₀, 0 < c₀ ∧ c₀ ≤ 1 ∧ ∀ c, 0 < c → c ≤ c₀ → …` (or with the fixed `c` of P3), provided that the frozen `fast_impact_budget` and `fast_passage_bound` receive the same `c`. Then the assembly of P6 and P7.
+- **W1**: `ci_ac_deriv` (F10) next, then B5, B6, B9b, B9c, B11 and the assembly of `transition_correction_bound`; F8, F9, F11, F12 after F10.
