@@ -1002,3 +1002,5 @@ S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.Init
 S4.far_row (W1): FarRowMean.lean: uniform truncated inverse-square first moment. Kernel checked.
 
 S4.far_row (W1): FarRowTail.lean: independent fibre concentration and all rows. Kernel checked.
+
+S4.far_row (W1): FarRow.lean: far_row frozen statement; integrate by importing ChaosF.Section4.Proofs.FarRow and exact ChaosF.Proofs.far_row_proof T pad Cf cf a ha; axiom check propext Classical.choice Quot.sound. Kernel checked.
