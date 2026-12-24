@@ -485,3 +485,19 @@ Ordinary pinned `lake build ChaosF.Section9.Proofs.TubeCounts` succeeded (18678 
 `Section7/Proofs/CurProjectionKernel.lean`: `cur_forceMean_shifted`, `cur_forceMean_bound`. Shift the convolution onto the spatial density (the Part D checked shift argument with only its Identity dependencies), subtract the constant density using oddness, and integrate the Coulomb first moment exactly: `2π B Lip(ρ) R²`. No cutoff-scale blowup in this estimate.
 `Section7/Proofs/CurProjectionSum.lean`: `cur_projection_integral` (exact finite triangular-pair summation under time integration, uniform bound `q N² A H`), `cur_rho_small` (`N*rho² ≤ 1`).
 Pinned Lean direct ordinary module checks with autoImplicit and relaxedAutoImplicit false passed; all four declarations audited standard axioms only. Tube counts accepted on main in 653de0e7. Final concrete projection assembly is being checked separately; its ordinary Pred/Restart imports traverse a much larger dependency graph.
+
+### P — S7.cur_projection ready (2026-12-24)
+
+`CurProjectionPaths.lean`: `cur_projection_paths` (joint score continuity, exact centring identity, first-moment convolution bound, finite triangular sum), `cur_projection_scale` (choose c=1/20 and absorb fixed constants). `CurProjectionEnv.lean`: `cur_env_fine_facts`, `cur_projection_env_proof` (actual Env/IsSmoothed definitions, fine support including transition region and Coulomb majorant away from zero). The shared checked core continuity/cap results are explicit library inputs rather than importing the large Pred graph.
+
+Add `public import ChaosF.Section7.Proofs.CurProjectionEnv` and `public import ChaosF.Section6.Proofs.PairCapKernel` to SignedNodes. Replace the sorry of `cur_projection` by the following checked exact term:
+```lean
+  obtain ⟨c,hc,N₀,h⟩ := ChaosF.Proofs.cur_projection_env_proof Bs pad Cf cf
+    (fun _ _ hζ hε => ⟨ChaosF.Proofs.pi_core_continuous hζ hε, ChaosF.Proofs.cap_core_bound hζ hε⟩)
+  refine ⟨c,hc,N₀,?_⟩
+  intro F N L Λ hN hF hL _ Z S _
+  have hp := h F.E hF.env N hN hF.two F.Kt hF.ok.smoothed L.I.a L.I.b L.I.h
+    (hF.ok.start.trans hL.start) hL.order (hL.suffix.trans (hL.stop.trans hF.ok.stop)) hL.len Z S
+  simpa only [Pred.rel,Prod.fst_sub,Pred.path,tiny] using hp
+```
+Pinned Lean compiled both modules with the actual ordinary imports, autoImplicit/relaxedAutoImplicit false. All four declarations standard axioms. Rechecked the two existing library proof bodies in a temporary narrow-import module; their conjunction is standard axioms. Independently replayed verbatim `Pred`, `Prof.Ok`, `Setup`, `Restart`, `Restart.Ok`, `tiny` definitions and the exact frozen root in /tmp/CurProjectionRoot.lean on top of actual imported Env/StepDefs/Part D identities; `#print axioms ChaosF.S7.cur_projection` reports [propext, Classical.choice, Quot.sound] only. No frozen root edit. Ordinary full Pred graph build still running locally; the chief can use the exact term above without rebuilding unrelated modules. Velocity cap and inner level are not needed for this stronger deterministic estimate. Next S5.visit_time.
