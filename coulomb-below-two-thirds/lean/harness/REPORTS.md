@@ -1790,3 +1790,19 @@ Next piece_endpoint and mid_endpoint under the chief's orders.
 ### P — 2026-12-25 07:11 UTC: piece_endpoint reference grid and quadratic transfer scale checked
 
 The two branches of the reference endpoint certificate are now proved with all existing Section 5 tests (no open inputs), including central cubes from the new linear_positive_test, and linear_exchange on every physical omission budget. The exact product-law test is pulled back to the forward/backward issuing marks and placed on the canonical grid before any physical contact list is selected. All six modules independently built with pinned Lean strict implicit flags; 15 declarations each checked with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: midRecv, mid_recv_valid, mid_clipN_isClip, mid_forward_imp, mid_forward_error, mid_noncentral_gain, MidRefCert, mid_ref_geom, mid_cube_positive_input, mid_nc_absorb, mid_ref_nc_point, mid_ref_central_point, mid_endpoint_reference, mid_endpoint_ref_grid, mid_endpoint_error_scale. Last one controls the additional backward Taylor remainder by Q.U/ell(1+m)h^4 ≤ 4 p h N^(-1/60). Remaining piece_endpoint: intersect the weighted-error list with the two endpoint exceptions by deleting whole components, translate I.P into the pPlus budget using contact_lists, and apply the exact two deterministic shell theorems with uniform constants. No statement changes or placeholders.
+
+### P — 2026-12-25 07:19 UTC: PIECE_ENDPOINT AND MID_ENDPOINT ROOTS READY
+
+Both exact frozen headers compare True after removal of explicit existing theorem inputs (whitespace-normalised). Eight new modules built with pinned Lean 4.37 strict implicit flags. Individual transitive axiom audit of 14 declarations, all exactly [propext, Classical.choice, Quot.sound]: mid_endpoint_absorb, mid_endpoint_error_price, mid_endpoint_list, mid_central_tests_mono, mid_noncentral_tests_mono, mid_tested_family, mid_list_family, mid_pairSum_approx, mid_piece_sum_bound, mid_piece_sum_absorb, MidSplitInput, MidPieceEndpointInput, mid_endpoint_proof, piece_endpoint_proof. No added sorry, axiom or frozen statement change. The full physical endpoint proof uses both actual endpoint tests, one component-closed omission list, pPlus budget from contact_lists, the weighted error on the same list and the quadratic backward error. The piece-family proof intersects all piece lists, pays their logarithmic number in the deterministic observation budget, and bounds the two tiny-ball pair sums by 2 N^-1.
+
+Closing term for piece_endpoint (import MidPieceEndpointRoot and ChaosF.Section4.Proofs.ContactListFinal if not already imported; Work.signed_scalar_unif is in StepNodes' import closure):
+```lean
+  Proofs.piece_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr Cl ml m₁
+    (fun a A ha hA => weighted_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+    (fun T pad Cf cf a ha r hr => Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif)
+```
+Closing term for mid_endpoint (import MidEndpointRoot):
+```lean
+  Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
+```
+These are the exact already-proved library interfaces, not additional hypotheses on the frozen nodes. Next Frame.mid_step, with the canonical three endpoint lists and the averaged B integral on reference characteristics.
