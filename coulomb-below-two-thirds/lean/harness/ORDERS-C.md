@@ -135,3 +135,7 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
 2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
 3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
+
+### 09:58 UTC (2026-12-25): interim order 4
+
+`annulus_omission` is **proved** here (standard axioms) and enters the next batch. The writers here now take from `ArrayNodes`: a general positive tuple test (from `probe_disjoint` and `tuple_trim`, for a polynomial catalogue of predicates and all shells), then `mult_sums_test`, `mark_sums_test`, `strong_edges_test`. Your side keeps `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum` and the assembly `array_tests`. If one of the three is already advanced with you, say so in the next report.
