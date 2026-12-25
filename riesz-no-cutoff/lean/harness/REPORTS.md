@@ -1780,3 +1780,7 @@ Strict Lean and standard axioms: `mid_shell_shifted_single` proves both actual s
 ### Dot P — 2026-12-25 20:36 UTC — N4 synchronized actual common-shift majorant
 
 Strict Lean and standard axioms: `mid_physical_common_majorant` chooses the same shell-enlargement constant K in actual A/N smallness and physical translated impulse majorant, supplies product-law change cost E, and uniform squared majorant row C₂ L J² B^(2d) for all chord parameters. This removes any mismatch between existential translation and majorant constants.
+
+### Dot P — 2026-12-25 20:39 UTC — N4 double-projection absolute-row adapter
+
+Strict Lean, standard axioms: `mid_double_projection_of_abs_integral` transfers pointwise-in-j ENNReal absolute pair bound into real double-projection second norm, preserving exact exponent.
