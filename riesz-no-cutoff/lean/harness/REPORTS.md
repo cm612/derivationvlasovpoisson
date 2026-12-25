@@ -1653,6 +1653,21 @@ Across-scale sums stay in the cross-group entries, with no diagonal terms counte
 
 `w1_field_log_stability` gives exact linear Coulomb force stability from a uniform log-density difference P: force difference ≤(8πR+2)P for mass-one profiles and spatial density bound R. `w1_initial_log_parameter_lipschitz` proves uniform initial log parameter Lipschitz constant D m³ by the exact operator jets and convex box mean value theorem. Strict Lean, three standard axioms. These inputs permit actual nonlinear parameter stability without a dimension or exponential-in-parameter factor.
 
+### W1 — 2026-12-25 17:52 UTC — nonlinear parameter stability on a short window
+
+`w1_nonlinear_log_stability` proves the actual coupled nonlinear force and inverse-flow differences are linear in the initial uniform log-density difference P. If (8πR+2) B exp(KT) T≤1/2, log-profile difference ≤2P, field difference ≤2(8πR+2)P and inverse-flow difference ≤2 exp(KT)T(8πR+2)P. Uses the full time-window bounded supremum, not a continuity assertion about suprema over unbounded spatial points. Strict Lean standard axioms only. Current next: specialize to uniform τ/L and actual parameters.
+
+### W1 — 2026-12-25 17:54 UTC — actual nonlinear parameter family is Lipschitz
+
+`w1_perturb_parameter_family_lip`: selects one common actual classical family over the doubled box, on τ/L with τ>0 independent of L and active parameters. The evolved log densities, inverse characteristics and fields have uniform parameter Lipschitz constant D m³ (stronger than m⁹ first-order scale). The time restriction and contraction smallness are proved exactly; standard axioms only. This is the nonlinear zeroth/first difference quotient estimate, not C³ parameter differentiability. Next: first variation and higher derivative induction/compactness.
+
+### W1 — 2026-12-25 17:57 UTC — Faà di Bruno linearity at the highest jet
+
+`w1_comp_linear_top` proves the precise analytic feature needed for a high-order differentiation stage: if positive-order derivatives below n of inner and outer maps are bounded by D≥1, then the n-th composition derivative is bounded by card(OrderedFinpartition n) D^{n+1}(1+||D^n inner||+||D^n outer||). No product or higher power of the top derivative is introduced. Proof uses nonempty partition blocks and exact Taylor composition; standard axioms only. This complements the checked uniform Picard Gronwall recurrence.
+
+### W1 — 2026-12-25 18:01 UTC — exact conditional closure of parameter regularity
+
+`w1_perturb_parameter_regularity_of_upgrade : W1ParameterJetUpgrade M C → W1PerturbParameterRegularity M C` now compiles with the three standard axioms. It assembles the same actual nonlinear Lipschitz family, all finite-datum and displayed-score estimates, exact initial jets, and exact both-choice fixedQ posterior bounds. The named missing input `W1ParameterJetUpgrade` quantifies a single K_L independent of active scale, dimension, frozen blocks and N, for C³ parameter log jets of this actual transported family. No frozen statement changed; the nonlinear upgrade is an explicit hypothesis, not an axiom, and the frozen parameter headline remains open. We have pursued actual parameter stability (closed Lipschitz m³) and the differentiated-iteration route (closed initial jets, exact X_r field bound, highest-order linear composition and uniform Picard Gronwall); missing is uniform mixed differentiated iterates and their C³ limit. W2 owns corollary_dense; after finishing the parameter composition reduction, W1 takes `theorem_variant_finite` as the next independent assigned node, then returns to the nonlinear upgrade.
 ### 2026-12-25 17:54 UTC — W2 Dense: SparseWindows
 Exact next dyadic scale in the marginal window, satisfying the parameter width, frequency and projection constraints and log m≥(j+1)^2 r_N. Pinned Lake build and standard-only axiom check passed.
 
@@ -1763,3 +1778,31 @@ Exact time-ordering and the positive-lag bound for a squared integral under the 
 
 ### 2026-12-25 18:21 UTC — W2 Dense: DiagonalTimeIntegral
 The actual time-integrated kernel envelope reduces its squared value to the ordered product of radial envelopes, with bounded far and centring error. Pinned Lake build and standard-only axiom check passed.
+
+### W1 — 2026-12-25 18:09 UTC — finite variant, exact event-affinity closure
+
+Taking `theorem_variant_finite` (W2 is working on dense and the subsequence variant). `w1_variant_event_affinity` proves the exact likelihood event comparison for both cutoff regimes and both reference choices, using collision-free modification only in the singular regime and genuine global inverse-flow density in the regular regime. `w1_variant_finite_of_uniform_affinity` proves the full frozen conclusion from a uniform affinity bound C N^{-3P/2}. Both strictly checked with standard axioms. W2 work exchanged by actual nonforce merge daac7a7c; no main merge. Next adapt the exact averaged-affinity/grid selection to the variant, then the analytic exponent/regularity input.
+
+### W1 — 2026-12-25 18:15 UTC — finite variant selection on all sufficiently large time grids
+
+`W1VariantFiniteLaw` is an actual probability ensemble of fixed initial densities with N-dependent K_N profiles. `w1_variant_finite_from_grid_means` derives the exact frozen finite variant likelihood bound from the measurable mean affinity, summable grid budget and actual time modulus. Reuses W2's generic grid-selection lemma through the checked exchange, with no fixed-kernel assumptions. Strict Lean and standard axioms only.
+
+### W1 — 2026-12-25 18:17 UTC — finite variant polynomial selection
+
+`w1_variant_finite_of_polynomial_mean` combines the checked parameter-grid selector with the exact frozen finite-variant conclusion. Inputs are a common admissible ensemble, its averaged polynomial affinity estimate and the uniform time modulus; no new axioms or sorry (only propext, Classical.choice, Quot.sound). The nonlinear ensemble estimate remains open.
+
+### W1 — 2026-12-25 — anchored affine parameter composition
+
+Anchored affine parameter composition: uniform positive-order chain-rule estimate without paying a second m^9 scale. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — positive bracket derivative bounds
+
+Uniform bounds on all positive-order Japanese-bracket derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — uniform affine potential derivatives
+
+Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — evolved log jets from inverse characteristic jets
+
+`w1_param_log_from_inverse_jets`: exact evolved log-jet estimate from the three inverse-characteristic parameter jets, with uniform K_L and no extra m exponent. The inverse-flow parameter jet estimate remains an explicit analytic input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
