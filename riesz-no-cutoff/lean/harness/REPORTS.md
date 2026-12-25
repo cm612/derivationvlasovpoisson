@@ -3125,3 +3125,8 @@ Relative log-density changes give a dominated pointwise change of the actual unc
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/VelocityScoreParameterContinuity
 Uniform spatial score Lipschitz bounds turn relative log-density continuity into physical-score continuity. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/LogParameterSlopeWithin
+Within-coordinate finite quotients of the true characteristic log identity converge to the parameter tangent. Pinned Lake build and standard-only axiom check passed.
+
