@@ -1345,3 +1345,7 @@ check one-minus-affinity against total variation for the exact density laws. Nor
 ### W2 — 2026-12-25 17:03 UTC — ShortAffinity
 
 reduce both short-time alternatives to affinity estimates for their fixed data laws. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortClosure
+
+check simultaneous selection for both references at the short-time thresholds. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
