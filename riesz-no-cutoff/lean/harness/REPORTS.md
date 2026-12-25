@@ -2060,3 +2060,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:32 UTC — N7 physical majorant legitimacy
 
 `mid_majorant_uniform`: crude fixed-cutoff supremum for the enlarged centered physical majorant, never enters quantitative N7 scale. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:33 UTC — N7 integrate remaining probability mark
+
+`mid_uniform_integral_l2`: integrating remaining independent mark retains uniform second norm, no power loss. Strict Lean and standard transitive axioms.
