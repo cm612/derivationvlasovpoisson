@@ -1572,3 +1572,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:16 UTC — exact two-sided row cost of derivative centering
 
 `mid_center_derivative_rows` proves the centered derivative's two first-row bounds at cost 2M given uncentered rows M and a measurable fixed-scale bounded derivative. This retains the original measure and controls the column without taking a maximum over particle labels. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:17 UTC — unconditional centered instantaneous derivative first rows
+
+`midCenteredDerivNorm` and `mid_actual_centered_derivative_rows` prove the actual N2 centered first-starting-velocity derivative has both integrable first rows bounded by C(J+1)(u B^d+ν² B^(1+d)). All physical inputs discharged, including exact derivative centering; no hypothesis or fixed exponent loss. Integration over u≤L, with B≤L and ν≤1, gives the required L² B^d scale for derivative of A once derivative-through-time-integral is checked. Strict build, standard axioms.
