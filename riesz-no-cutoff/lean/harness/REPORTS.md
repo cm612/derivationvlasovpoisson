@@ -2252,3 +2252,7 @@ mid_fixedlaw_reg proves continuity, phase differentiability and continuous phase
 ### Dot P — 2026-12-25 23:33 UTC — N9: actual clamped annulus mean regularity
 
 mid_annulus_mean_reg specializes generic fixed-law regularity to the transported initial profile. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:34 UTC — N9: centered annulus regularity for M4
+
+mid_centered_annulus_reg verifies the centered annulus continuity and joint phase derivative continuity. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
