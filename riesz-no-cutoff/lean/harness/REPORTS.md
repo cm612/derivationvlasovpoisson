@@ -1220,3 +1220,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:45 UTC — N7 exact subset decomposition
 
 `midMode_congr`, `midMode_sum` in MidModeSum.lean prove exact Hoeffding decomposition over the powerset of any distinct list of marks, including the eight N7 projections. No analytic assumptions required. Strict build and both standard-axiom audits pass.
+
+### Dot P — 2026-12-25 16:47 UTC — N7 general projected moment complete
+
+`mid_projection_general` in MidProjectionGeneral.lean proves E(Σ' V)^2 ≤ 2^|l| n! Σ_{S⊆l} N^(n+|S|) E[(E_S V)^2], assuming every unlisted mark is already centered. This gives precisely 192 Σ N^|S| ||E_S V||² for the normalized four-label sum of N7, i,j,k listed, m centered. It is a genuine law-level bound, not a row hypothesis. Strict compilation and standard axiom audit pass. Physical seven-column estimates still needed.
