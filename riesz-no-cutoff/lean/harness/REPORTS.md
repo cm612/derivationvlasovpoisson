@@ -1589,3 +1589,66 @@ Actual dominating same-ball frame integral gains t ξ⁷ log m after anchor-velo
 
 ### 2026-12-25 17:43 UTC — W2 Dense: EncounterAcrossScales
 Across-scale sums stay in the cross-group entries, with no diagonal terms counted toward the lower bound. Pinned Lake and standard-only axiom audit passed.
+### W1 — 2026-12-25 17:26 UTC — actual characteristic on physical time window
+
+`w1_window_flow_jet` applies arbitrary-order flow regularity to the time-clamped field and proves equality with the original flow on [0,T] via zero field-difference Gronwall. Thus no high regularity or classical PDE outside the physical interval is assumed. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This resolves the technical obstacle in reusing the globally stated Part A flow theory.
+
+### W1 — 2026-12-25 17:27 UTC — weighted top Hölder derivative of density
+
+`w1_weighted_density_holder` integrates the top derivative's weighted 1/2-Hölder estimate through velocity integration, with explicit constant 256(H+2A)∫(1+|v|)^−4dv. Local and far separation handled, uniform in x,y and parameters; only the three standard axioms. This supplies the gain-one Coulomb step at any order.
+
+### W1 — 2026-12-25 17:29 UTC — weighted initial Hölder jet and transport ratio
+
+`w1_phase_weight_slow`, `w1_phase_weight_flow`, `w1_initial_weighted_holder` prove slow variation of the exact reciprocal X_r weight, its inverse-flow comparison, and all weighted half-Hölder jets of the actual initial datum up to M+9 from the existing rapid bounds. Standard axioms only. The complete arbitrary-order phase ladder now compiles locally; pushing its dependencies one file at a time.
+
+### W1 — 2026-12-25 17:30 UTC — gain-one Coulomb field step
+
+`w1_field_gain` converts a C^r profile with the manuscript's weighted derivatives and top half-Hölder bound to joint-in-time C^{r+1} Hölder jets of the actual Coulomb field on the physical window. This uses `kernelConv_next`, the explicit velocity integral bounds and `jet_of_holder_uniform`. Checked with three standard axioms. It is the final dependency of the complete phase ladder already verified locally.
+
+### W1 — 2026-12-25 17:31 UTC — complete arbitrary-order phase regularity ladder
+
+`w1_perturb_phase_ladder` now proves actual transported density weighted C^r and half-Hölder jets for every r≤M, and C^M bounded positive-order jets of the physical inverse characteristic. The induction alternates composition and one-derivative field gain, starting at r=0 via the Lipschitz flow. This is an unconditional proof for the actual short-window solution given its previously established field continuity/Lipschitz and transport. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Remaining W1PhaseBootstrap assembly: arbitrary higher polynomial weights via `w1_weighted_transport`, uniform score Lipschitz from a bounded initial log Hessian; no more missing high-order flow theory.
+
+### W1 — 2026-12-25 17:34 UTC — bounded second phase jet of the Japanese bracket
+
+`w1_jb_fderiv_formula` and `w1_jb_fderiv_lipschitz`: the bracket gradient is the normalized linear phase covector, with global Lipschitz constant 6. This removes the only unbounded-potential contribution when deriving the score Lipschitz property. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:35 UTC — actual initial logarithmic gradient Lipschitz bound
+
+`w1_perturb_log_gradient_lipschitz`: the actual normalized datum has phase log-gradient Lipschitz constant 6+L²+3C(2), uniform in m, parameter dimension and frozen blocks; uses exact sine covector Hessian, bracket bound and dyadic summed amplitude. Strict Lean and axioms: only the three standard axioms. This supplies the last initial analytic input of the finite-datum interface.
+
+### W1 — 2026-12-25 17:36 UTC — transported score Lipschitz
+
+`w1_transported_score_lipschitz` proves the exact paper phase-metric estimate for the velocity score from bounded initial log gradient B, initial gradient Lipschitz A, and first/second inverse-flow jets D, with constant A D²+B D. Uses the exact Riesz-vector identification of velocity score. Strict Lean and axioms: propext, Classical.choice, Quot.sound. All inputs of the finite-datum bootstrap now available.
+
+### W1 — 2026-12-25 17:37 UTC — COMPLETE finite-datum existence interface
+
+`w1_phase_bootstrap` discharges the explicit missing phase hypothesis, and `w1_perturb_existence : ∀ M C, W1PerturbExistence M C` is now fully proved, with no additional assumptions. Actual eq:perturb data, classical [0,τ/L] solution, positivity/mass, C^M, every polynomial derivative weight through M, Lipschitz score/field, particle flows, and uniform quantitative displayed field and score estimates. Strict pinned Lean check and #print axioms of both: propext, Classical.choice, Quot.sound, no sorryAx. Next exact nonlinear parameter variation regularity (`W1PerturbParameterRegularity` still open); initial and fixedQ algebra already solved. The finite-datum interface itself is closed; the stronger quantitative uniform-in-parameter family X_r estimates and parameter differentiation need the forthcoming iteration argument.
+
+### W1 — 2026-12-25 17:41 UTC — normalizing partition jets at every parameter order
+
+`w1_partition_taylor_all` strengthens the already verified initial partition construction to C^∞ in the active parameters on the open 3a box and integrates every affine exponential Taylor jet with relative operator norm bound (C(0)m³)^j Z, without dimension loss. This includes the fourth parameter derivative needed for compactness in the manuscript iteration. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:43 UTC — dimension-free mixed phase/parameter bump covector
+
+`w1_param_covector_phase_jets`: the ℓ-dimensional parameter covector z↦∑ h_i(z)e_i^* is C^{M+10}, with every phase derivative order r bounded by C(r)m^{3+r} in operator norm, hence C(r)m^9 through r=6. Strict Lean and axioms: only standard three. This is the sharper dimension-independent version of the initial mixed derivative ingredient used in eq:param-der.
+
+### W1 — 2026-12-25 17:44 UTC — all finite-order relative log jets
+
+`w1_relative_partition_log_N` generalizes the dimension-free normalized partition logarithm estimate to arbitrary finite n, with explicit scalar constant n! times 1+the sum of scalar log derivative norms at 1. In particular, the fourth derivatives needed in the compactness passage cause no loss in parameter dimension. Strict Lean, standard axioms only.
+
+### W1 — 2026-12-25 17:45 UTC — all finite orders of the actual initial log parameter jets
+
+`w1_perturb_initial_param_opnorm` proves C^n and operator norm bounds K_n m^{3j} for every 1≤j≤n in the doubled parameter box, with constants independent of L, active scale, dimension and frozen blocks. In particular it gives the fourth derivative and is stronger than coordinate m^{9j}. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:46 UTC — initial density relative parameter jets
+
+`w1_perturb_initial_density_param` proves all finite-order parameter derivative bounds for the actual normalized f₀, relative to f₀ itself: C_n m^{3j} f₀. The normalized exponential composition proof avoids any lower bound on the density in the tails. Includes j=4, uniform in dimension and frozen blocks. Strict Lean and #print axioms: standard three only.
+
+### W1 — 2026-12-25 17:48 UTC — exact uniform Picard-stage Gronwall
+
+`w1_picard_uniform_gronwall`: nonnegative continuous iterate bounds u_{n+1}≤A+K∫(u_n+u_{n+1}) and u₀≤A imply u_n≤A exp(2Kt) uniformly in n. The finite running maximum argument is kernel-checked (standard axioms only); no shrinking time interval with differentiation order. This isolates the manuscript's high-order and parameter linear-at-the-top recurrence; the differentiated nonlinear characteristic recurrence itself remains to be proved.
+
+### W1 — 2026-12-25 17:49 UTC — nonlinear parameter stability input
+
+`w1_field_log_stability` gives exact linear Coulomb force stability from a uniform log-density difference P: force difference ≤(8πR+2)P for mass-one profiles and spatial density bound R. `w1_initial_log_parameter_lipschitz` proves uniform initial log parameter Lipschitz constant D m³ by the exact operator jets and convex box mean value theorem. Strict Lean, three standard axioms. These inputs permit actual nonlinear parameter stability without a dimension or exponential-in-parameter factor.
