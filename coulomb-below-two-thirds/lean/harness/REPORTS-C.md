@@ -922,3 +922,7 @@ Part B, VarSup/RealSquare. C4 proved varSupP_row h hT and varSup_real_square_HS 
 ### 2026-12-25 16:53 UTC — Apply Markov to the affinity on a finite grid
 
 Part B, VarSup/BadGrid. C5 proved varSup_bad_grid μ g A u b hb h for a measurable family and a common upper bound on its mean positive part. Slot build and axiom check passed with propext, Classical.choice, Quot.sound. Default heartbeats. C1 on Borel–Cantelli, C2 grid finished, C3 scale, C4 real convolution finished, C6 interpolation. No claim on the averaged affinity input.
+
+### 2026-12-25 16:54 UTC — Bound supercritical grid losses by an inverse square
+
+Part B, VarSup/Scale. C3 proved varSup_scale hc hd hA hB and the growth limits for L_N and log N. For 0<c<d the N exp(11 exp(c L_N)) loss with a constant is absorbed by exp(−B exp(d L_N)), leaving N⁻². Default heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). C1 Borel–Cantelli, C2 series, C4 Schur, C6 interpolation done, coordinator on the physical and grid assemblies.
