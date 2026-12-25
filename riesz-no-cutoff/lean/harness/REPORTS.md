@@ -2171,3 +2171,8 @@ The cross-group logarithmic sum survives restriction to a finite subgrid contain
 ### 2026-12-25 19:14 UTC — W2 Part B: Dense/GridCertificateReduction
 The supported positive-block input reduces to exact Fisher and posterior certificates on the single constructed sparse grid, with no extra support or mesh input. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/LocalActiveBlock
+Freezing all other scales yields an admissible background and the exact normalized active family throughout the doubled parameter cube. Pinned Lake build and standard-only axiom check passed.
+
