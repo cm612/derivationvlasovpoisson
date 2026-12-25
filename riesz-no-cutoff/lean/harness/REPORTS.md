@@ -3011,3 +3011,9 @@ Exact actual classical parametric Picard family now has three parameter log jets
 ### W1 — 2026-12-25 20:17 UTC
 
 CLOSED exact eq:param-der: `RieszChaos.ProofsB.w1_perturb_parameter_regularity (M : ℕ) (C : ℕ → ℝ) : W1PerturbParameterRegularity M C`. Kernel-checked unconditional theorem, #print axioms exactly propext, Classical.choice, Quot.sound: NO sorryAx. This supplies the full actual selected finite-regularity classical perturbed family, common τ/L, score/field bounds, and PosteriorDerivativeBounds for both Q choices all N and all times. No statement changes, no extra hypotheses. W2/chief may import `RieszChaos.ProofsB.InfoData.PerturbCompleteParameters` and use `w1_perturb_parameter_regularity M C` directly. eq:perturb and fixed affinity modulus were already closed; moving on to the finite variant.
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/UniformShortFrame
+Constructs a common-Lipschitz measurable exact frame, with its globally clamped auxiliary flow exposed separately. Pinned Lake build and standard-only axiom check passed.
+
