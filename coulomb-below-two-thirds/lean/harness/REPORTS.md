@@ -1829,3 +1829,11 @@ These are the exact already-proved library interfaces, not additional hypotheses
 ### W2 — Cutoff-uniform variance route (25 December)
 
 The 07:37 main entry supersedes the earlier variance concern for the frozen theorem: its existing setup provides `h.env.core : CutoffBound Cf F.E.ζ`. The thin-layer example only concerns the unrestricted auxiliary cap. On `dot/w2` at `1c46c8559`, `signed_incr_unit_core_sub_deriv` in `SignedIncrUniformCore` gives the uniform unit-scale correction against a fixed reference profile. The pinned Lean check lists exactly `propext`, `Classical.choice`, and `Quot.sound`. The projection and conditional variance assemblies are still being checked. W2 is not taking the marker block.
+
+### W2 — Conditional second moment of `incr_mean` (25 December, 08:42 UTC)
+
+On `dot/w2` at `6ac471f8d`, import `ChaosF.Section7.Proofs.SignedIncrVariance`. The helper
+`signed_incr_variance_proof P hP Bs T pad Cf cf χ A C m Cl ml`
+proves the exact third conjunct with logarithmic power one, using the existing `CutoffBound Cf F.E.ζ`, the displacement-linear cap of the exact increment, and its checked absolute first moment. Pinned Lean verifies the three completed moment/pointwise helpers with only `propext`, `Classical.choice`, and `Quot.sound`. The absolute and pointwise helpers now import definitions directly, so the final wrapper does not need to import its own frozen node.
+
+The signed first moment is the only remaining input. Its affine row and marker comparison and inverse-map amplitude estimates have passed separately; the conditional signed integral and the exact matching assembly are still being checked. No change to the frozen statement. The marker block and `hat_error` remain with Team A.
