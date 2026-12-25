@@ -1095,3 +1095,7 @@ Part B, VarSup/OpNorm. C3 varSupOpDegree_norm B hs. Slot build and axiom checks 
 ### 2026-12-25 17:26 UTC — Pass from absolute convergence to a represented operator sum
 
 Part B, VarSup/CountRep. C2 varSup_count_rep A K ha hr hm G hg hfin hle. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
+
+### 2026-12-25 17:28 UTC — Preserve uniform Schur control under time integration
+
+Part B, VarSup/TimeRep. Coordinator varSup_time_rep A K ha hm ht h hr. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
