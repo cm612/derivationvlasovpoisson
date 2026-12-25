@@ -1532,3 +1532,6 @@ Exact shell retention, cutoff avoidance and positive weight exp(−2), with omit
 
 ### 2026-12-25 17:35 UTC — W2: Dense/ClipAffinity
 Clipped rescaled true marginal affinities dominate all fixed likelihood thresholds eventually. No measurable threshold-event family is assumed. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/LocalAffinitySelection
+Single local perturbation law: fixed-time summability of expected rescaled actual affinities yields joint almost-sure scaled decay at listed and Lebesgue-a.e. times. Pinned Lake build and standard-only axiom checks passed.
