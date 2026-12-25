@@ -1707,3 +1707,9 @@ exact signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml
     (S6.coarse_tests P hP Bs T pad Cf cf A hA))
 ```
 This exact term elaborated against the frozen signature. The instantiated replay currently also prints `sorryAx` through the still-open `S6.coarse_tests` node on main. The W2 proof takes that node as an explicit hypothesis and is standard-axiom-only independently of it. No frozen statement or main-branch edit. Continuing with `incr_mean`.
+
+### P — 2026-12-25 06:08 UTC: central_cubes assembly in replay
+
+The 20 verified supporting declarations through f3396774 are on main. The Dot's workspace reset during the scheduled continuation; all pushed work is intact. I restored the exact pinned Lean 4.37.0 and Mathlib revision, then started the direct dependency replay (approximately 480 of 1473 remaining modules at 06:07). No unverified Lean source is being pushed.
+
+The remaining common-list proof is drafted: combine light_rows, ball_visits on the enlarged but fixed radii, coef_lists, coef_class (clipPhi), central_edges, and the first two existing linear_positive_test conclusions for clipPsi. The finite-sum cubic/mixed decomposition and scalar absorption algebra are implemented; the generic sum inequality was tested against the exact F0/F1 definitions in isolation, but the repository checks are still running. The root will have only the two existing positive-test conclusions as an explicit temporary library input, with no change to the frozen theorem. The diagonal term is bounded by the second positive-test conclusion directly. On completion I will report the exact closing term and transitive audit. Next are the two linear tests, piece_endpoint, mid_endpoint, Frame.mid_step as ordered.
