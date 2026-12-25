@@ -1172,3 +1172,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:24 UTC — N6 condition on frozen labels
 
 `mid_conditional_centered_lintegral` in MidConditionalEnnreal.lean: E[F(y)‖Σₖ A(y,Zₖ)‖]≤√n R E[F(y)] for independent remaining coordinates and nonnegative arbitrary measurable frozen coefficient F (unbounded is allowed). Exact square-root gain, standard axioms. The unsuccessful real-integral variant was replaced by this stronger nonnegative-integral theorem, not a hypothesis. Strict Lean build passes. Next assemble inner-force scale using actual product reindexing.
+
+### Dot P — 2026-12-25 16:26 UTC — N6 exact inner-force scale assembly
+
+`mid_N6_of_grouped_rows` in MidN6Assembly.lean proves the precise N e^(1+d) M₁(C₂/√N+X) contribution from grouped linear L¹ ≤ C e^(1+d) M₁√N C₂ on three frozen labels, and quadratic-remainder L¹ ≤ C e^(1+d)(h/r)M₁ C₂² on four labels, with normalization N^-3 and N^-4. Exact label counts and scale algebra (including X) checked, standard axioms. Actual conditional gain and quadratic chord are proved in preceding modules; remaining analytic interface is the physical weighted row for the coefficient, reindexing the fixed labels, and row of the second derivative at shifted i.
