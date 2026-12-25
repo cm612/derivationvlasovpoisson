@@ -1678,3 +1678,7 @@ Taking `theorem_variant_finite` (W2 is working on dense and the subsequence vari
 ### W1 — 2026-12-25 18:15 UTC — finite variant selection on all sufficiently large time grids
 
 `W1VariantFiniteLaw` is an actual probability ensemble of fixed initial densities with N-dependent K_N profiles. `w1_variant_finite_from_grid_means` derives the exact frozen finite variant likelihood bound from the measurable mean affinity, summable grid budget and actual time modulus. Reuses W2's generic grid-selection lemma through the checked exchange, with no fixed-kernel assumptions. Strict Lean and standard axioms only.
+
+### W1 — 2026-12-25 18:17 UTC — finite variant polynomial selection
+
+`w1_variant_finite_of_polynomial_mean` combines the checked parameter-grid selector with the exact frozen finite-variant conclusion. Inputs are a common admissible ensemble, its averaged polynomial affinity estimate and the uniform time modulus; no new axioms or sorry (only propext, Classical.choice, Quot.sound). The nonlinear ensemble estimate remains open.
