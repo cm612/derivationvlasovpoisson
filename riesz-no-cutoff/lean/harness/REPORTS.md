@@ -1212,3 +1212,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:42 UTC — N7 simultaneous constraints for arbitrary modes
 
 MidModeAlgebra.lean defines the selectable P/C modes and proves regularity, preservation of every previous projection condition, and simultaneous constraints `midMode_constraints` on any finite list. An extra mark already centered (m in N7) remains centered. Six declarations, strict compilation and standard axioms.
+
+### Dot P — 2026-12-25 16:43 UTC — N7 raw projection to mode norm
+
+MidModeContraction.lean proves the mixed mode equals the centers applied after its raw conditional projection, and hence `midMode_norm_le`: each individual mode is bounded in L² by the corresponding actual uncentered conditional expectation. No constant loss. Seven declarations audited, standard axioms, strict build.
