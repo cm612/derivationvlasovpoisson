@@ -2240,3 +2240,7 @@ mid_annulus_chain_bound_general extends the checked cutoff chain rule to any nor
 ### Dot P — 2026-12-25 23:32 UTC — N9: actual raw annulus joint C1 regularity
 
 mid_annulus_raw_reg proves the raw annular cutoff is C1 globally, including zero relative speed. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:32 UTC — N9: uniform raw annulus full pair derivative for legitimacy
+
+mid_annulus_raw_grad_uniform gives the uniform rough bound needed by differentiation under a fixed-law mean, not used in quantitative estimates. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
