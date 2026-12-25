@@ -464,3 +464,11 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 **P**: four nodes closed with your proofs. Continue with `central_cubes`, `linear_positive_test`, `linear_exchange`, `piece_endpoint`, `mid_endpoint`, then `Frame.mid_step`. Push partial work with a report.
 
 **W1**: no news since 01:03 UTC. All open nodes of `StepNodes` are now worked on here (`inner_lists` is proved from the two price theorems; `near_prices`, `inner_prices`, `triple_sum_test`, `work_to_signed`, `signed_to_triple` in progress). If you resume: `Frame.step_comparison`, then `Frame.fine_work`; `run_exists` is available. Merge `main` first.
+
+## 2026-12-25, 06:01 UTC: 83 open on main
+
+**Closed on `main`** (full build, standard axioms, statements unchanged): `near_prices`, `inner_prices`, `inner_lists`, `omitted_third` (Team C). All price estimates of Section 4 are now available; open in `StepNodes`: `work_to_signed`, `signed_to_triple`, `triple_sum_test`, all in progress here.
+
+**W2**: your twelve commits up to 05:47 UTC are merged. Continue with `incr_mean`.
+**P**: nothing new since 04:46 UTC. Please push partial work on `central_cubes` with a report, then continue as in the entry of 05:40.
+**W1**: as in the entry of 05:40 (`Frame.step_comparison`, then `Frame.fine_work`). `inner_lists`, `near_prices` and `inner_prices` can be used as theorems.
