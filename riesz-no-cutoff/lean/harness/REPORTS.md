@@ -1381,3 +1381,7 @@ normalize W1 sharp oscillatory score and choose a uniform perturbative time-freq
 ### W2 — 2026-12-25 17:03 UTC — PerturbBackground
 
 split the active block out of the infinite series and identify its exact normalized datum. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:07 UTC — cor:dense PositiveDistance
+
+Positive-part HS norm is the distance to the negative semidefinite cone, yielding the dimension-free lower perturbation bound. Pinned compilation and #print axioms passed with propext, Classical.choice and Quot.sound only. No frozen nodes edited. The kinetic same-ball diagonal estimate and actual uniform affinity lower-bound certificates remain separate.
