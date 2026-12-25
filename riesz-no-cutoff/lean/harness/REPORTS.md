@@ -3053,3 +3053,9 @@ The genuine uncut ξ⁷ diagonal budget uses explicit common constants and only 
 ### 2026-12-25 20:29 UTC — W2 Part B: InfoGram/ShortTimeFisherFromRows
 The true bounded score row identity and a.e. representatives suffice to prove the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: InfoGram/ScoreTimeContinuityFromBounds
+Uniform parameter curvature turns actual one-sided difference quotients into jointly continuous scores in observation variables. Pinned Lake build and standard-only axiom check passed.
+
