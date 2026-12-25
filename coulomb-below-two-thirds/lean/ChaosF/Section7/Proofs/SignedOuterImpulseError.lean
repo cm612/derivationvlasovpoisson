@@ -15,7 +15,7 @@ open scoped ENNReal
 set_option maxHeartbeats 1500000 in
 /-- The true near mean, clipping and boxing correction, and the centered
 far row give the required uniform placement error at the outer scale. -/
-theorem signed_outer_impulse_error (T pad Cf cf K Cδ Cfar : ℝ)
+theorem signed_outer_impulse_error_four (T pad Cf cf K Cδ Cfar : ℝ)
     (hCf : 0 ≤ Cf) (hcf : 0 < cf) (hK : 0 ≤ K) (hCδ : 0 ≤ Cδ) (hCfAr : 0 ≤ Cfar) :
     ∃ CE u₀ : ℝ, 0 < CE ∧ 0 < u₀ ∧
       ∀ {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ) (hχ : RepulsiveChaos.RadialCutoff χ)
@@ -42,7 +42,7 @@ theorem signed_outer_impulse_error (T pad Cf cf K Cδ Cfar : ℝ)
             ((Finset.univ.erase i).card:ℝ) • M i
         (N:ℝ)*scGam N*μ.real Qᶜ ≤ 1 →
         (∀ i, ‖∑ j∈Finset.univ.erase i, (Y i (Z j)-∫ z, Y i z ∂μ)‖ ≤ Cfar*L.sq) →
-        ∀ (i : Fin N) (m : ℕ), m ≤ 3 →
+        ∀ (i : Fin N) (m : ℕ), m ≤ 4 →
           (N:ℝ)*‖M' i-M i‖+(m:ℝ)*‖M i‖+‖bias i‖ ≤ CE*logScale N^3*L.sq := by
   obtain ⟨Cv,u₀,hCv,hu₀,hVar⟩ := signed_kernel_second_uniform T pad Cf cf
   let ρ := RepulsiveChaos.rhoBound Cf cf
@@ -155,14 +155,53 @@ theorem signed_outer_impulse_error (T pad Cf cf K Cδ Cfar : ℝ)
   have hE := signed_physical_error_budget hN₁ μ Q Metric.isClosed_closedBall.measurableSet s (scGam N) hs hΓ
     Z i X Y (signedFieldImpulse F L (Z i)) hXm hXi hX₂ hYi m (Vc*ℓ^3) 1 Cfar Fc
     (mul_nonneg hVc (by linarith)) hVar' hBox (hFar i) hBias'
-  have hmR : (m:ℝ) ≤ 3 := by exact_mod_cast hm₀
+  have hmR : (m:ℝ) ≤ 4 := by exact_mod_cast hm₀
   have hE' : Vc*ℓ^3+1+(m:ℝ)*((Vc*ℓ^3+1)/2)+Cfar+Fc ≤ CE*ℓ^3 := by
     have hC : 0 ≤ (Vc*ℓ^3+1)/2 := by positivity
-    have he : (m:ℝ)*((Vc*ℓ^3+1)/2) ≤ 3*((Vc*ℓ^3+1)/2) :=
+    have he : (m:ℝ)*((Vc*ℓ^3+1)/2) ≤ 4*((Vc*ℓ^3+1)/2) :=
       mul_le_mul_of_nonneg_right hmR hC
     unfold CE
     nlinarith [mul_nonneg hVc (sub_nonneg.mpr hℓ₃),mul_nonneg hCfAr (sub_nonneg.mpr hℓ₃),
       mul_nonneg hFc (sub_nonneg.mpr hℓ₃)]
   exact hE.trans (mul_le_mul_of_nonneg_right hE' hs.le)
+
+/-- The outer placement error for the lists with up to three edges. -/
+theorem signed_outer_impulse_error (T pad Cf cf K Cδ Cfar : ℝ)
+    (hCf : 0 ≤ Cf) (hcf : 0 < cf) (hK : 0 ≤ K) (hCδ : 0 ≤ Cδ) (hCfAr : 0 ≤ Cfar) :
+    ∃ CE u₀ : ℝ, 0 < CE ∧ 0 < u₀ ∧
+      ∀ {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ) (hχ : RepulsiveChaos.RadialCutoff χ)
+        (P : Prof) (Bs : ℕ → ℝ) (h : F.Setup L.I.a P Bs T pad Cf cf N)
+        (hN : 16 ≤ N) (hOuter : L.Outer) (hε : 0 < F.E.ε N) (hεr : F.E.ε N ≤ rr L/16)
+        (Λ : ℝ) (hL : L.Ok F Λ) (ha : L.I.a∈paddedWindow F.E.T pad)
+        (hb : L.I.b∈paddedWindow F.E.T pad) (hah : L.I.a+L.I.h∈paddedWindow F.E.T pad)
+        (hh₀ : L.I.h ≤ u₀) (hh₁ : L.I.h ≤ 1)
+        (hprob : IsProbabilityMeasure (F.hatLaw N L.I.a))
+        (hm : Measurable (F.hatDens N L.I.a)) (hn : ∀ w, 0 ≤ F.hatDens N L.I.a w)
+        (hr : ∀ w, |F.hatDens N L.I.a w-F.E.f L.I.a w| ≤ Cδ*scRf N*F.E.f L.I.a w)
+        (hμ : F.hatLaw N L.I.a ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw F.E.f L.I.a)
+        (Z : Config N),
+        let μ := F.hatLaw N L.I.a
+        let Q := Metric.closedBall (0:Phase) (N:ℝ)
+        let B := outForce χ F.E.ζ (F.E.ε N) (signedNearRadius N)
+        let D := fun x => outForce χ F.E.ζ (F.E.ε N) (rr L) x-B x
+        let X := fun i => signedKernelImpulse F L D (Z i)
+        let Y := fun i => signedKernelImpulse F L B (Z i)
+        let M := fun i => ∫ z, X i z ∂μ
+        let M' := fun i => ∫ z, rproj (T0 L) (Q.indicator (X i) z) ∂μ
+        let bias := fun i =>
+          ((∑ j∈Finset.univ.erase i, Y i (Z j))-signedFieldImpulse F L (Z i))+
+            ((Finset.univ.erase i).card:ℝ) • M i
+        (N:ℝ)*scGam N*μ.real Qᶜ ≤ 1 →
+        (∀ i, ‖∑ j∈Finset.univ.erase i, (Y i (Z j)-∫ z, Y i z ∂μ)‖ ≤ Cfar*L.sq) →
+        ∀ (i : Fin N) (m : ℕ), m ≤ 3 →
+          (N:ℝ)*‖M' i-M i‖+(m:ℝ)*‖M i‖+‖bias i‖ ≤ CE*logScale N^3*L.sq := by
+  obtain ⟨CE,u₀,hCE,hu₀,h⟩ :=
+    signed_outer_impulse_error_four T pad Cf cf K Cδ Cfar hCf hcf hK hCδ hCfAr
+  refine ⟨CE,u₀,hCE,hu₀,?_⟩
+  intro F N L χ hχ P Bs hs hN hOuter hε hεr Λ hL ha hb hah hh₀ hh₁ hprob hm hn hr hμ Z
+  dsimp only
+  intro hBox hFar i m hm₃
+  exact h L χ hχ P Bs hs hN hOuter hε hεr Λ hL ha hb hah hh₀ hh₁ hprob hm hn hr hμ Z
+    hBox hFar i m (hm₃.trans (by decide))
 
 end ChaosF.S7
