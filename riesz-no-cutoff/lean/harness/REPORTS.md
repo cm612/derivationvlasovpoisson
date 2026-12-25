@@ -1151,3 +1151,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterTwoTolerances
 
 `infoGram_encounter_flow_two_tolerances` keeps the relative spatial tolerance distinct from the absolute velocity tolerance, so increasing the frequency does not shrink the crossing-volume coefficient. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterKernelUniform
+
+`infoGram_encounter_kernel_uniform` proves the exact L/(64r) bound with the independent tolerances. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
