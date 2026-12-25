@@ -77,6 +77,9 @@ public import RieszChaos.ProofsB.E4Inc.E4IncPair
 public import RieszChaos.ProofsB.E4Inc.E4IncForceBridge
 public import RieszChaos.ProofsB.E4Inc.E4IncPhysicalTriple
 public import RieszChaos.ProofsB.E4Inc.E4IncClosureAll
+public import RieszChaos.ProofsB.E4Inc.E4TripleProjection
+public import RieszChaos.ProofsB.E4Inc.E4TripleResidual
+public import RieszChaos.ProofsB.E4Inc.E4ScaleLedger
 public import RieszChaos.ProofsB.M3QuadMeasurable
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
