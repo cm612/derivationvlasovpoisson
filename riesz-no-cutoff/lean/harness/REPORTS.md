@@ -1140,3 +1140,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:09 UTC — N3 final actual translation law
 
 `mid_N2_translation` in MidN3Translation.lean closes the requested common-velocity translation for exact N2.n2A, with bounded cost in original product law and c/2 shell-displacement allowance at every λ∈[0,1]. Hypotheses are only the actual midpoint smallness with fixed constants, physical scales and strong profile/reference frame; no analytic placeholders. Strict Lean and standard axioms. N3 complete at fixed scales. Eventual compact-shell specialization follows the frozen mid0First strict margin.
+
+### Dot P — 2026-12-25 16:11 UTC — N4 actual N2 product row
+
+`mid_N2_AU_rows` in MidN2Products.lean combines the two verified N2 L² row interfaces to produce both first rows of |A|·|U| bounded by C₂²/L (exactly B^(2d) up to the allowed arbitrary loss), with integrability. Uses mid_row_product_bound, standard Cauchy-Schwarz. Both strict module and standard transitive axiom checks pass. This closes the unshifted |AU| row input for the N4 single projections.
