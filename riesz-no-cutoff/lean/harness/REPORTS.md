@@ -1960,3 +1960,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:50 UTC — N6 actual grouped assembly
 
 `mid_N6_total_of_bounds`: exact full translated-difference four-label term, at coefficient N⁻², from physical grouped linear and per-quad remainder bounds. No further analytic hypothesis beyond measurable g and derivative. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:51 UTC — N7 physical empty column
+
+`mid_N7_empty_actual`: true translated vector difference times actual centered outer force (source i or j); squared bound (C κ C₂ M₂/N)² up to dyadic count. Only M3 first derivative second row and fixed-cutoff legitimacy explicit. Strict Lean and standard transitive axioms.
