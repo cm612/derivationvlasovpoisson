@@ -1962,3 +1962,7 @@ Smooth joint flow and time-continuous jets on symmetric time window; fixed termi
 ### W1 — 2026-12-25 20:01 UTC
 
 The checked uniform convergence of actual Picard iterates plus fourth derivative estimates on reserve box now implies exact inverse parameter jet conclusion on the closed doubled box. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Restrict rescaled joint fourth derivatives to original parameter and fixed phase; exactly m^(9j) at order j, no dimension-dependent factor. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
