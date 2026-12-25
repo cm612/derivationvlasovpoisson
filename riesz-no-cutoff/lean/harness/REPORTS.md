@@ -2136,3 +2136,8 @@ Derive the exact logarithmic anchor budget on any interval with the checked conv
 ### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalSevenPower
 Integrate the same-group velocity volume without requiring a long-horizon profile. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalTransport
+Move the pair to the earlier time using only measure preservation on the observation interval. Pinned Lake build and standard-only axiom check passed.
+

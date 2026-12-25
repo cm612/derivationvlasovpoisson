@@ -12,9 +12,10 @@ open scoped ENNReal
 /-- Restriction to a retained initial group can be enlarged to any common
 forward envelope at the first time. The product density costs only
 the square of the one-particle bound. -/
-theorem dense_diagonal_pair_transport {α T : ℝ} {f : ℝ → Phase → ℝ}
-    {Φ : ℝ → ℝ → Phase → Phase} (H : IsVlasovFrame α T f Φ)
-    {s F : ℝ} (hs : s∈profileTimeInterval T) (hF : 0≤F)
+theorem dense_diagonal_pair_transport_of_preserving {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase}
+    {s F : ℝ} (hF : 0≤F)
+    (H : MeasurePreserving (Φ s 0) (vlasovMeasure f 0) (vlasovMeasure f s))
     [SFinite (vlasovMeasure f 0)] [SFinite (vlasovMeasure f s)]
     {U V : Set (Phase×Phase)} (hU : MeasurableSet U) (hV : MeasurableSet V)
     (hsub : ∀ p∈U,(Φ s 0 p.1,Φ s 0 p.2)∈V)
@@ -23,7 +24,7 @@ theorem dense_diagonal_pair_transport {α T : ℝ} {f : ℝ → Phase → ℝ}
     {G : Phase × Phase → ℝ≥0∞} (hG : Measurable G) :
     (∫⁻ p in U,G (Φ s 0 p.1,Φ s 0 p.2) ∂((vlasovMeasure f 0).prod (vlasovMeasure f 0))) ≤
       ENNReal.ofReal (F^2)*(∫⁻ p in V,G p ∂(volume : Measure (Phase×Phase))) := by
-  have hp := (H.pushes_measure s hs).prod (H.pushes_measure s hs)
+  have hp := H.prod H
   calc
     _ ≤ ∫⁻ p in (Prod.map (Φ s 0) (Φ s 0)) ⁻¹' V,
       G (Φ s 0 p.1,Φ s 0 p.2) ∂((vlasovMeasure f 0).prod (vlasovMeasure f 0)) :=
@@ -51,5 +52,19 @@ theorem dense_diagonal_pair_transport {α T : ℝ} {f : ℝ → Phase → ℝ}
             exact mul_le_mul' (ENNReal.ofReal_le_ofReal hp.1) (ENNReal.ofReal_le_ofReal hp.2)
           · rw [indicator_of_notMem h,mul_zero,mul_zero]
         _ = _ := by rw [lintegral_const_mul _ (hG.indicator hV),lintegral_indicator hV]
+
+theorem dense_diagonal_pair_transport {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase} (H : IsVlasovFrame α T f Φ)
+    {s F : ℝ} (hs : s∈profileTimeInterval T) (hF : 0≤F)
+    [SFinite (vlasovMeasure f 0)] [SFinite (vlasovMeasure f s)]
+    {U V : Set (Phase×Phase)} (hU : MeasurableSet U) (hV : MeasurableSet V)
+    (hsub : ∀ p∈U,(Φ s 0 p.1,Φ s 0 p.2)∈V)
+    (hf : Measurable (f s))
+    (hfBound : ∀ p∈V, f s p.1 ≤ F ∧ f s p.2 ≤ F)
+    {G : Phase × Phase → ℝ≥0∞} (hG : Measurable G) :
+    (∫⁻ p in U,G (Φ s 0 p.1,Φ s 0 p.2) ∂((vlasovMeasure f 0).prod (vlasovMeasure f 0))) ≤
+      ENNReal.ofReal (F^2)*(∫⁻ p in V,G p ∂(volume : Measure (Phase×Phase))) := by
+  exact dense_diagonal_pair_transport_of_preserving hF (H.pushes_measure s hs)
+    hU hV hsub hf hfBound hG
 
 end RieszChaos.ProofsB
