@@ -1290,3 +1290,7 @@ turn the common Gram certificate into a uniform middle-interval posterior rate. 
 ### W2 — 2026-12-25 16:56 UTC — FixedFromBlocks
 
 verify the exact fixed finite and fixed distribution conclusions with the analytic block certificates explicit. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. No averaged-affinity hypothesis remains. The explicit analytic inputs are the single global measurable datum family with time modulus, score and mixed-Gram identifications, and a common inactive-block mesh threshold. A local [0,T] adapter is still needed for field/score control because the current PathLossProfile uses [0,T+1].
+
+### W2 — 2026-12-25 16:56 UTC — FiniteScale
+
+choose an admissible polynomial active block without losing its logarithmic exponent. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
