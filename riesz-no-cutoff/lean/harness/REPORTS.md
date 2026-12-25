@@ -1874,3 +1874,7 @@ Smooth parameter saturation into any convex open parameter domain, exactly ident
 ### W1 — 2026-12-25 19:42 UTC
 
 The recursive JetH package implies ordinary C^m regularity and joint continuity of all derivatives. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:42 UTC
+
+Smooth saturation/linear phase embedding has bounded positive jets; the position coordinate itself need not be bounded. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
