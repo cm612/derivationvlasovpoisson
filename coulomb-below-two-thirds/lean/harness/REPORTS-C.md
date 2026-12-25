@@ -328,3 +328,13 @@ The squared estimate is 16 Λ₁² Λ₀ τ h. With c = 1/100 the remaining squa
 Added Section7/Proofs/PthCoefChange, PthCoefDev, PthCoefGain, PthCoefSum, PthCoefSupport, PthPathDiff, ArrProbeVolume, OutAffineProjection, OutAffineLabel and Section9/Proofs/LngCShellLocal, OmiRegularSplit. The two affine modules and ArrProbeVolume built in Lake. ArrProbeVolume takes the fixed-family probe volume estimate explicitly. LngCShellLocal requires slab witnesses with budget, capacity and support estimates.
 
 C1 compares the two suffix weights, C2 continues long_inherited, C3 the local capacities, C4 the matching probability, C5 the labelled affine partition and C6 the single-orientation path difference.
+
+## 2026-12-25 01:35 UTC — path_diff and conditional suffix_inner, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthPathCompare`. The closing term is `ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The proof retains twice the time-weighted direct impulse and adds the past difference only for the backward comparison.
+
+Import `ChaosF.Section7.Proofs.PthSuffixInner` for the conditional term `ChaosF.Proofs.pth_suffix_inner P Bs T pad Cf cf χ hP hχ (propagation P Bs T pad Cf cf χ hP hχ) (suffix_compare P Bs T pad Cf cf χ hP hχ)`. Both dependencies remain open. Checked with their exact instantiated statements as hprop and hcomp. The excluded pairs are preserved and the final exponent is min(u,v/2)/2 for suffix and propagation exponents u and v.
+
+Added Section7/Proofs/PthPathOrientation, PthPathCompare, PthInnerTw, PthInnerGain, PthInnerTransfer and PthSuffixInner. Both whole PathNodes copies passed independent audit using the isolated RestartDefs with PredDefs in place of PredNodes. All ten public declarations and both isolated nodes use only propext, Classical.choice and Quot.sound. Official build pending. The first two files set backward.isDefEq.respectTransparency false. No heartbeat changes or new statement issues.
+
+C1 works on integrating the suffix bound, C2 on encounter entries, C3 on slab capacities, C4 on probes, C5 on the affine partition and C6 on suffix errors.
