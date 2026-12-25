@@ -1596,3 +1596,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:25 UTC — actual time differentiation of A/LU
 
 `mid_actual_impulse_velocity_derivative` proves the first starting-velocity derivative of the actual weighted centered time impulse equals the time integral of the actual centered kernel fderiv, for every measurable clock bounded by one on [0,L]. The derivative, integrability, joint measurability and fixed-cutoff domination are all discharged. Thus this applies exactly to A and LU, not just an abstract derivative identity. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:26 UTC — exact time integration of derivative rows
+
+`mid_derivative_time_row` proves the actual rate assembly ∫‖∫₀ᴸ w G‖≤2 C L² B^d when |w|≤1, first rows ≤C(u B^d+ν² B^(1+d)), B≤L and ν≤1. Fixed-cutoff uniform bound is only used for Fubini/integrability. Strict build, standard axioms.
