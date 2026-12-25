@@ -1726,3 +1726,7 @@ Exact product relative derivative and actual pure/mixture reference path rate. P
 ### W1 — 2026-12-25 — affinity modulus from L1 transport
 
 `w1_fixed_affinity_modulus_of_transport` gives the exact frozen conclusion from the named transport L¹ input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — derivative occupation majorant
+
+Integrated continuous majorant without assuming continuous derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
