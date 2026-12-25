@@ -2906,3 +2906,7 @@ Translated tube and tuple applications (`w2_near_tree_apply`, `w2_near_triple_ap
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearCost
 
 Class and far deterministic prices and the class-grid bound (`w2_near_class_cost`, `w2_near_far_cost`, `w2_near_sumclass_card`); only logarithmic loss. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearTree
+
+Translated four-label tree event `w2_hat_near_tree_class`, using Team C's `arr_hat_class`; retains the ordinary physical majorant. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
