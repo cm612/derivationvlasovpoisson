@@ -1740,3 +1740,7 @@ Strict Lean and standard axioms: `mid_shell_projection_center` establishes true 
 ### Dot P — 2026-12-25 20:19 UTC — N4 translated actual-derivative-shaped full row
 
 Strict Lean, standard axioms: `midTranslatedDerivativeKernel`, `mid_translated_derivative_full_moment` give centered full kernel and exact (G R)² bound for CLM-valued primitive derivative applied to vector impulse at arbitrary measurable j-independent shift, without converting to gradient coordinates.
+
+### Dot P — 2026-12-25 20:21 UTC — N4 actual translated full product
+
+Strict Lean; standard axioms: `mid_actual_translated_full_of_rows` instantiates the full CLM product estimate on actual shlP and weighted A/LU. Measurability, finite bounds, exact j-centering are unconditional; remaining quantitative inputs are only M3 primitive second row and N2 impulse second row.
