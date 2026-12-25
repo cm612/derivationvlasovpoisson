@@ -287,7 +287,7 @@ theorem bk_weight {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T
     ∃ c : ℝ≥0∞, c < ⊤ ∧ ∀ s ∈ profileTimeInterval T, ∀ g : Pos → ℝ≥0∞, Measurable g →
       ∀ x : Pos, ∫⁻ w, g (x - w.1) ∂(vlasovMeasure f s) ≤
         c * ∫⁻ y, g (x - y) * ENNReal.ofReal (bkA y) := by
-  obtain ⟨C, hC0, hC⟩ := pr_decay_value h
+  obtain ⟨C, hC0, hC⟩ := pr_decay_value h.toC2
   have hpt : ∀ t ∈ profileTimeInterval T, ∀ w : Phase,
       f t w ≤ C * 2 ^ 8 * (bkA w.1 * bkA w.2) := by
     intro t ht w
@@ -307,7 +307,7 @@ theorem bk_weight {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T
   have hG : Measurable (fun v : Pos => ENNReal.ofReal (bkA v)) := hA
   have hdens : ∫⁻ w, g (x - w.1) ∂(vlasovMeasure f s) =
       ∫⁻ w, ENNReal.ofReal (f s w) * g (x - w.1) ∂(volume : Measure Phase) :=
-    lintegral_withDensity_eq_lintegral_mul _ (pr_density_measurable h hs)
+    lintegral_withDensity_eq_lintegral_mul _ (pr_density_measurable h.toC2 hs)
       (hg.comp (measurable_const.sub measurable_fst))
   have hprod : ∫⁻ w : Phase, (g (x - w.1) * ENNReal.ofReal (bkA w.1)) * ENNReal.ofReal (bkA w.2)
       ∂(volume : Measure Phase) =

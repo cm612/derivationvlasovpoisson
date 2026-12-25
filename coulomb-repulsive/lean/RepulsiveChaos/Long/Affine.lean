@@ -10,6 +10,9 @@ public import RepulsiveChaos.Stress.Correction
 public import RepulsiveChaos.Long.Affine.FinalAssembly
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

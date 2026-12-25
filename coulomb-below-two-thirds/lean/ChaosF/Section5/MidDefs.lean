@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Section4.StepNodes
+public import ChaosF.Section4.StepDefs
 
 /-! # Part F, Section 5: the averaged force at the intermediate range (L4190-5331), definitions
 

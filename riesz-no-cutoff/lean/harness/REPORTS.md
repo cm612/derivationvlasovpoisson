@@ -602,3 +602,229 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Exact-Coulomb OPEN: the scaled `Pkernel` bounds `C/d` and `C/d³`, plus the `SoftProfileCoulomb` port, remain necessary; `BaseProfile` modules do not instantiate directly.
 - Schatten review: m10's `lemma_schatten_reduction` is accepted only as a conditional reduction with standard axioms. `hT4`, `hU4`, `hU4adj` remain open; `lemma_schatten` is NOT closed. Its statement-file import also needs a definitions split before integration.
 - Backward review: terminal-test candidates were returned for clean strict-options recompilation (`autoImplicit=false`, `relaxedAutoImplicit=false`); existing permissive `.olean` audits are not accepted as production evidence. No backward headline is claimed here.
+
+
+## 2026-12-24 — Backward terminal-test construction CLOSED
+
+- Branch/code commit: `team-b/main` `65dae2c95653f0f82872e2fc5a49f1b917a41c65`.
+- Exact frozen closing term for `exists_backwardTest_terminal`: `exact ProofsB.exists_backwardTest_terminal_closed hbase hframe`. The frozen root in `Loss/PathLoss.lean` is left unchanged for the chief to close.
+- Construction — the concrete `bp_G` realizes the transposed pulled-back kernel and has a uniform `CbOne` operator bound. Joint continuity of its value component feeds the weak parametric Dyson/Picard series; no false operator-norm or strong `CbOne` time continuity is assumed.
+- Definitions split — `IsCbOneBound`, `IsBackwardTest`, their zero lemmas and `PathLossProfile.measurable_of_mem` moved verbatim to `Loss/PathLossBackwardDefs.lean`; `InterfaceAudit` now imports that definitions module. No frozen statement changed. An environment assertion verifies that `ProofsB.BackwardTerminal` does not import, even indirectly, `RieszChaos.exists_backwardTest_terminal`.
+- Checks — clean coordinator recompilation of every dependency with both strict options; production `lake build RieszChaos.ProofsB.BackwardTerminal`; full `lake build RieszChaos` succeeded with 18945 jobs. All 217 declarations in the 12 new proof modules were compiled and axiom-audited: no `sorryAx`, only `[propext, Classical.choice, Quot.sound]`, no forbidden constructs. The exact closing application typechecks and the root prints exactly the standard axioms.
+- Local options only: `maxHeartbeats 2000000` at `ParametricDysonWeak.lean:762`; `maxHeartbeats 1200000` at `BackwardTerminal.lean:74,117`; local `synthInstance.maxHeartbeats` in `BackwardTestDyson` and `BackwardTerminal`.
+- Next in Direction 3: `pathLoss_eq_field`, then `pathLoss_eq_field_truncated_p32`. `lemma_backward_error` remains reserved.
+
+
+## 2026-12-24 — Exact Coulomb first-integral bound CLOSED; frame STATEMENT_ISSUE
+
+- Branch/code commit: `team-b/main` `ab82c9409ae3097a0c2d907fab261a79a618b77f`.
+- Exact frozen closing term for `exactCoulomb_first_integral_bound`: `exact ProofsB.exactCoulomb_first_integral_bound_proof D hTpos hT`. The frozen root is left for the chief to close. m15 and m2 supplied independently checked alternatives; production uses m9's `ProofsB/ExactCoulombCutoffL1.lean` for its reusable cutoff/Schur estimates.
+- Proof — the cutoff kernel difference has `L¹` norm `O(d)`; the frozen `Pkernel_bounded` field gives `C/d`; their pairing is uniformly bounded and interval integration gives `C t`, for every `D : ExactCoulombSetup` and `0 < T ≤ T0`.
+- Checks — full `lake build RieszChaos` succeeded with 18949 jobs. All 62 production declarations compiled and have only `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs or heartbeat increases. An explicit frozen-type application typechecks.
+- Import exception/request — the proof imports `Soft/ExactCoulomb.lean` only for frozen definitions because no definitions-only module exists. No open theorem is used. Please split `Soft/ExactCoulomb.lean` as for Schatten/PathLoss.
+- OPEN target (4) — both projection submissions are conditional on the missing `Pkernel` Hilbert–Schmidt/row-L² logarithmic bound (`hP_HS`/`hP_norm`). The `C/d` pointwise bound alone does not supply it.
+- **STATEMENT_ISSUE (frame mismatch, target 2)** — m12's strictly compiled `AuditFrame.lean` proves that frozen `exactCoulombSecondIntegral` (`Soft/ExactCoulomb.lean:252–261`) evaluates physical kernels at the forward image `Φ_{s,0}(S_sZ)`, whereas the backward identity requires them at `S_sZ` (equivalently pulled-back kernels at `Φ_{0,s}(S_sZ)`). This is a verified definition mismatch, not yet a formal counterexample to the entire identity.
+- Suggested fixes, either sufficient on the soft interval: (A) keep pulled-back kernels and evaluate at `fun i => D.Φ 0 s (D.S N s Z i)`; or (B) use `linearisedKernel`/`regularisedLinearisedKernel` and keep `D.S N s Z`. No frozen definition or statement was changed; chief review is required.
+- Verification — `AuditFrame.lean` and `AuditNonvac.lean` recompiled with both strict options; all 25 curated axiom reports are standard. Target 2 remains open and the frame issue is shared with the exact-Coulomb swarm.
+
+
+## 2026-12-24 — Post-merge checks
+
+- Merged upstream `94b29c4478c1e05ce374b8d01ea2f6ff95e0d796`; the chief has closed `exists_backwardTest_terminal` on main.
+- Rechecked the three reduced local limits `maxHeartbeats 790000` and full `lake build RieszChaos`: 18949 jobs, green. Both the closed backward root and the new exact-Coulomb first-integral closing root print exactly `[propext, Classical.choice, Quot.sound]`.
+
+
+## 2026-12-24 — Definitions-only Schatten reduction integrated
+
+- Branch/code commit: `team-b/main` `de3b777f8440b665fa9ab1b7cc0ae1e1ce1800ac`.
+- Added `ProofsB/SchattenReduction.lean`, the accepted m10 reduction ported by m9 with the sole change `Estimates.Schatten` → `Estimates.SchattenDefs`. A run-time environment check confirms that the frozen statement module is absent from its import closure.
+- Conditional closing term, given `SI : ProofsB.SchattenInputs D`: `exact ProofsB.lemma_schatten_reduction hα1 hα2 hbase D SI`. **`lemma_schatten` remains OPEN**: `hT4`, `hU4`, and `hU4adj` are still unproved; no headline closure is claimed.
+- Checks — full `lake build RieszChaos` succeeded with 18951 jobs. All 44 declarations (43 parsed declarations plus `SchattenInputs`, with `norm_adjoint_eq'` checked separately) have exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs or heartbeat increases. The exact statement-fidelity check from m9 also compiles with standard axioms.
+
+
+## 2026-12-24 — `lemma_schatten` CLOSED
+
+- Branch/code commit: `team-b/main` `e09bcee2aaf1c02aff637d3b1f06e00cb6d35d7b`.
+- Exact frozen closing term: `exact RieszChaos.lemma_schatten_audit hα1 hα2 hbase D`. The frozen root in `Estimates/Schatten.lean` is left unchanged for the chief to close.
+- Analytic chain — `exists_physCompMajorant` proves the uniform physical composition-kernel bound using Coulomb domination and profile density/decay estimates; `hT4_of_physCompOnly` gives the generator's uniform `S₄` bound. This uses `T_s^*T_s` HS, never the false single-time HS claim at `α = 2`.
+- Operator chain — `sd_duhamel_isSchatten4` derives `hU4` quantitatively by Duhamel/Riemann sums and strong-limit closedness; `schattenInputs_of_hT4_hU4` supplies `hU4adj` via adjoint invariance. The previously integrated `lemma_schatten_reduction` closes the exact frozen conclusion.
+- Checks — independent clean rebuild of the complete ten-module assembly and literal frozen theorem, then production `lake build RieszChaos.ProofsB.SchattenClosure`; full `lake build RieszChaos` succeeded with 18969 jobs. All 203 declarations in the eight new modules were audited: no `sorryAx`, only `[propext, Classical.choice, Quot.sound]`, no forbidden constructs and no heartbeat increases (three apostrophe names checked separately).
+- Import/statement audit — `SchattenClosure` imports `Estimates.SchattenDefs`, not the frozen statement; an environment assertion confirms the frozen root is absent from its closure. The literal shadow theorem's statement matches the frozen theorem, and its axioms are standard.
+
+
+## 2026-12-24 — Path-loss kernel geometry support
+
+- Branch/code commit: `team-b/main` `2a2a9a4a410125db916ae33d09bd6cbabcc555d6`.
+- Added `ProofsB/KernelGeometry.lean` (namespace `RieszChaos.Geometry`): exact radial ball/annulus and critical logarithmic integrals, angular cancellation, sharp first-derivative/divergence formulas, and weighted Coulomb bounds. Only packaging changed (`module` and `public import`); declarations are unchanged.
+- Useful inputs now on main include `profile_phase_kernel_pow_bound` and `profile_pair_kernel_pow_bound` for `0 < p < 3/2`, plus `profile_phase_truncated_kernel_p32_bound` with the `N^(-3)` cutoff and `O(log N)` bound. These support, but do not close, `pathLoss_eq_field` or its truncated version.
+- Checks — full `lake build RieszChaos` succeeded with 18971 jobs. All 39 declarations have exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs, header warnings or heartbeat increases. No frozen statement changed.
+
+
+## 2026-12-24 — `pathLoss_eq_field` CLOSED
+
+- Branch/code commit: `team-b/main` `0c71fa649012c7d67a91a882c4f9d90b1f68afae`.
+- CLOSED the frozen root directly by `pathLoss_eq_field_m6 hbase hframe`; the declaration is `RieszChaos.pathLoss_eq_field_m6`. Only the proof body changed; the frozen statement and all binders are unchanged. `pathLoss_eq_field_truncated_p32` remains open.
+- Definitions split — added `Loss/PathLossFieldDefs.lean`, moving the eleven field/reference definitions and required reference-law support verbatim from `Loss/PathLoss.lean`. Added the seven-module m6 proof chain `VBE2` → `PairSum` → `BlockTransfer` → `ColourSum`, `KernelLp`, `DerivExpansion`, and `Target1Proof`.
+- Checks — production `lake build RieszChaos.Loss.PathLoss`; full `lake build RieszChaos` succeeded with 19085 jobs. Both `pathLoss_eq_field` and `pathLoss_eq_field_m6` print exactly `[propext, Classical.choice, Quot.sound]`; the truncated root still reports `sorryAx` as expected.
+- Audits — all 135 declarations across the eight new modules compiled with 135 standard axiom reports, no forbidden constructs, header warnings or heartbeat increases. An environment check confirms `Target1Proof` imports neither frozen field statement, so no statement-file import cycle exists. m1's shadow fidelity audit also found all 98 `PathLoss` declaration types byte-identical.
+- Next: finish `pathLoss_eq_field_truncated_p32`, then the logarithmic propagator-kernel HS bound and `exactCoulomb_projection_bound`. `lemma_tubes` remains reserved for Team A.
+
+
+## 2026-12-24 — `pathLoss_eq_field_truncated_p32` CLOSED
+
+- Branch/code commit: `team-b/main` `af7791e51efa3b3a0ec6022ea169d4c9f9bed5f7`.
+- CLOSED the frozen root directly by `ProofsB.pathLoss_eq_field_truncated_p32_closed hbase hframe`. The exact closing chain is `pathLoss_eq_field_truncated_p32_of_formula_bound hbase hframe (m16T2_formula_bound hbase hframe)`. Only the proof body changed; both path-loss frozen statements remain byte-identical.
+- Assembly — the 16 new modules cover backward-flow expansion, centring, pair decomposition, U-statistics, radial/scalar arithmetic, truncated-kernel estimates, reference-density transfer, and the final integrability/conjunction glue. The reference-density marginal is `Cρ + M`; the critical exponent is `-(1/6)`; `Target2Closing` imports `PathLossFieldDefs`, never `Loss.PathLoss`.
+- Checks — production `lake build RieszChaos.Loss.PathLoss` has only the two unrelated pathloss headline `sorry` warnings; full `lake build RieszChaos` succeeded with 19117 jobs. Both frozen field roots and both closing theorems print exactly `[propext, Classical.choice, Quot.sound]`.
+- Audits — all 287 declarations in the 16 modules compiled; 286 automated axiom reports plus `integral_pi_eval_real'` checked separately are standard. No forbidden constructs, header warnings or heartbeat increases. An environment check confirms `Target2Closing` imports neither frozen field statement.
+- Next: the logarithmic propagator-kernel Hilbert–Schmidt bound and `exactCoulomb_projection_bound`, then `exists_exactCoulombOperators`. `lemma_tubes` remains reserved for Team A.
+
+
+## 2026-12-24 — PARTIAL: exact-Coulomb projection shell package
+
+- Branch/code commit: `team-b/main` `a8fcd487f013b55179e41f9d1abac1a419110b3f`.
+- Conditional closing term: given `hShell : ExactCoulombTruncatedShellHSBound (σ := σ) (f := f) D.ops.Td T`, use `exact ProofsB.exactCoulomb_projection_bound_of_shell_setup D hTpos hT hShell`. **`exactCoulomb_projection_bound` remains OPEN**: the short-interval HS/operator conversion and arbitrary-interval partition are still being proved.
+- Added the conditional Schatten/projection reduction, soft two-time/two-radius visit bounds, dyadic shell estimates, cross-time `C/(d+|r-r'|)` pairing bound, and Fubini/scalar logarithmic identities. `FinalProjection` discharges every record field except the shell input. Five older HS helper declarations were prefixed `m14_` to avoid collision with canonical `SchattenReduction` helpers; proofs are otherwise unchanged.
+- Checks — full `lake build RieszChaos` succeeded with 19129 jobs. All 186 declarations compiled; 185 automated axiom reports plus `kernelHSSq_nonneg'` checked separately have exactly `[propext, Classical.choice, Quot.sound]`. No forbidden constructs. Local limits are 700000 (`SoftCrossBound`) and 600000 (`SoftShellClose`), below the chief's rule.
+- The submission was returned as incomplete so work continues on the remaining `ExactCoulombTruncatedShellHSBound`; this commit is supporting infrastructure, not a headline closure.
+
+
+## 2026-12-25 — `exists_adjointRepresentative` CLOSED
+
+- Branch/code commit: `team-b/main` `0115900f498433a741f13573692e4136619a70da`.
+- CLOSED the frozen root directly by `ProofsB.exists_adjointRepresentative_proof hα1 hαmax hbase hstrong D φ`. The `AdjointRepresentative` structure moved verbatim to `ProofsB/AdjointRepDefs.lean`; the frozen statement is unchanged.
+- Construction — `GenAct` gives the general-α transposed-kernel action with uniform bounds and joint parameter continuity; `DysonRep` builds the variable-terminal backward Dyson solution. The solution is identified with the propagator adjoint through the scalar/L² backward Volterra equation, derivative formula and Grönwall uniqueness, yielding a jointly continuous bounded representative a.e.
+- Checks — production `lake build RieszChaos.Main.TheoremProcess`; full `lake build RieszChaos` succeeded with 19183 jobs. Both the frozen root and proof term print exactly `[propext, Classical.choice, Quot.sound]`. All 67 declarations in the five new modules have standard axioms, no forbidden constructs or header warnings. Only two local `maxHeartbeats 790000` options occur.
+- Import audit — `AdjointRep` imports `AdjointRepDefs`, not `Main.TheoremProcess`; an environment assertion confirms the frozen statement is absent from its closure. Only the structure move and frozen proof body changed.
+- Next active nodes: the logarithmic propagator-kernel HS bound / exact-Coulomb projection, and the two path-loss headline theorems. `lemma_tubes` is closed on main.
+
+
+## 2026-12-25 — `exactCoulomb_projection_bound` CLOSED
+
+- Branch/code commit: `team-b/main` `4c52a7af41eee212375602099b3d261775758eb3`.
+- CLOSED the frozen root directly by `ProofsB.exactCoulomb_projection_bound_of_setup_closed D hTpos hT`. The previously conditional `exactCoulomb_projection_bound_of_shell_setup` is now discharged by `exactCoulomb_truncatedShellHSBound_of_setup`; the frozen statement is unchanged.
+- Proof — short-time attraction and centring kernel HS bounds use the cross-time `C/(d+|r-r'|)` estimate and Fubini. Schur conversion gives the operator HS bound, logarithmic conversion gives `O(√ℓ_N)`, and induction over short pieces proves arbitrary intervals. `FinalShellClose` packages the frozen projection estimate.
+- Integration — the cross-time coefficient is exposed independently of `N`; five duplicate HS helpers were removed in favour of canonical `SchattenReduction`. The new proof is split into 815-line `SoftShortInterval` and 239-line `SoftIntervalAssembly`. Every heartbeat option is at most 790000 (others 700000/600000).
+- Checks — production `lake build RieszChaos.Soft.ExactCoulomb`; full `lake build RieszChaos` succeeded with 19189 jobs. The frozen projection root, closed setup theorem and shell theorem print exactly `[propext, Classical.choice, Quot.sound]`. All 197 declarations across the nine integrated modules compiled; 196 automated axiom reports plus `kernelHSSq_nonneg'` checked separately are standard. No forbidden constructs or header warnings. `FinalShellClose` does not import the frozen statement module.
+- Next: `exists_exactCoulombOperators`, then the remaining free nodes listed in ORDERS. `lemma_tubes` is closed on main.
+
+
+## 2026-12-25 — PARTIAL: path-loss analytic support and exact blockers
+
+- Branch/code commit: `team-b/main` `862c6b9c7ab0788b0d335a031e01236a7a89545d`.
+- Integrated `lemma_tubes_smallTime_proof` (threshold `smallTubeStart m = m^{-1/4}`), energy-to-frozen-separation at `E ≤ N²/2`, diagonal/Hermitian Gaussian quadratic tails for covariance `I` and explicit covariance `1+B`, product second/fourth moments, and one-coordinate Taylor replacement. `ReplacementStep` is split from `ReplacementEngine` (633 and 812 lines). No path-loss headline is closed by these support files.
+- Checks — full `lake build RieszChaos` succeeded with 19203 jobs. All 79 declarations across the seven new modules compiled with standard axioms, no forbidden constructs, header warnings or heartbeat overrides.
+- **OPEN blockers for `theorem_pathloss_gaussian` / `theorem_pathloss_mixture`:** empirical-to-Gaussian replacement/Taylor majorants (`GaussianQuadraticLossBound`), triangular CLT (`GaussianQuadraticCLTBound`), pathwise comparison (`GaussianPathwiseComparisonBound`), backward-test identification `a₀ = U_τ^*φ` in L² (`GaussianBackwardTestAdjoint`), and a sharp `N^{-3}` separation event or generalized `κN^{-3}` field estimate.
+- **STATEMENT/PROOF GAP (cutoff constants):** with the project's ordered-pair `rieszEnergy 2`, `E ≤ N²` gives only `(2N³)⁻¹` separation, not `N^{-3}`; the checked sufficient threshold is `E ≤ N²/2`. Initial-energy-tail probability is only a sufficient reformulation and is not proved from current profile constants. The report does not silently alter the frozen cutoff.
+- The exhausted two-member run supplied these inputs; it found no literal headline proof. The large `PathLossGaussianSupport` split and typed missing-inequality predicates remain in the member directory, not production. Next work must address the five blockers above rather than repeat the field estimates.
+
+
+## 2026-12-25 — Gaussian CLT and profile-conditional path-loss support
+
+- Branch/code commit: `team-b/main` `f34ce7720f49e442fe5073c9e647560606218e18`.
+- Added the nine-module triangular Gaussian CLT, Gaussian stability, and characteristic-function/CDF replacement-transfer layer. The V3 replacement chain repairs the cubic/quartic mismatch; it is not composed with the incompatible old interface. This is support, not a literal `GaussianQuadraticCLTBound` closure.
+- Proved `gaussianBackwardTestAdjoint_of_profile` / `_eq`, `gaussianInitialEnergyTail_of_profile`, and `gaussianSeparationEvent_of_profile`. The energy tail uses the checked threshold `E ≤ N²/2` and preserves the frozen `N^{-3}` separation; all three results require `PathLossProfile`, not arbitrary `f`.
+- Split Gaussian path-loss definitions and proved support verbatim out of `Loss/PathLoss.lean`; all nine retained statements/proof bodies were byte-checked unchanged. Added the typed Gaussian input predicates without strengthening them.
+- Checks — independent strict rebuilds of both submitted packages, then full `lake build RieszChaos` succeeded with 19247 jobs. All 214 parsed declarations in the 22 new modules have exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs or heartbeat overrides. m2's report was accepted as partial and its member stopped.
+- **STATEMENT_ISSUE (literal CLT predicate):** `GaussianQuadraticCLTBound` still lacks `Φ = D.Φ` (constant `Φ` gives a deterministic counterexample), probability of `vlasovMeasure f 0`, and the test-family size bound `l ≤ C₆m⁶`. These defects were not patched silently.
+- **OPEN:** empirical law/moment identification and replacement-error arithmetic; `quadRepError → 0`; pathwise transport/Hölder and bad-separation bounds; both path-loss headline theorems. m1 ended with artifacts not yet coordinator-verified.
+- m4 continues the full-range exact-Coulomb `C/d` and `C/d³` estimates. Its short-time bounds are proved, but H1/residence time and Grönwall remain open; `exists_exactCoulombOperators` is not closed.
+
+
+## 2026-12-25 — Empirical Gaussian law and replacement support
+
+- Branch/code commit: `team-b/main` `ac2c0a1d46b1a1139a972035338349688971ee87`.
+- Ported m1's ten ended-run modules from private `*Cubic` dependencies to canonical V3 (`sumNorm_v3`, `product_replacement_v3`). Added empirical X/Y law identification, zero means and coordinate covariances, covariance-`1+B` Gaussian moments, explicit majorants, abstract upper/lower quadratic replacement inequalities, and tube-operator eigenvalue bounds.
+- Checks — clean strict rebuild of all ten modules against current production, then full `lake build RieszChaos` succeeded with 19267 jobs. All 122 production declarations have exactly `[propext, Classical.choice, Quot.sound]`; no declaration clashes, `sorryAx`, forbidden constructs or heartbeat overrides. The relevant `Loss/PathLoss` statement module is absent from the import closure.
+- **OPEN:** this package does not contain a closing term for `GaussianQuadraticLossBound` or either path-loss headline. Still required are the backward-representative sixth-moment input, test-family size bound, replacement-error arithmetic and pathwise comparison. The literal CLT statement issues in the previous report remain unchanged.
+
+
+## 2026-12-25 — Corrected Gaussian quadratic loss bound and sharp energy threshold
+
+- Branch/code commit: `team-b/main` `9fb000b0d94b2abd594dab44fc075b1e7b1a76f3`.
+- Proved `gaussianQuadraticLossBoundCorrected_of_profile` and `_eq`. The corrected auxiliary predicate adds exactly probability of `f₀`, `Φ = D.Φ`, and `l ≤ C₆m⁶`; the 03:23 orders explicitly authorize these corrections. The backward representative supplies the Y sixth moment, `M6 ≤ C N^(1/8)` gives replacement error `O(N^(-5/16))`, and small `N` are absorbed by the uniform constant.
+- Updated `GaussianInitialEnergyTail` and its proof to the sharp `E > N²` event, and `gaussianSeparationEvent_of_initialEnergyTail` to upstream `minSeparationAtLeast_flow_of_energy_le`. The previous `N²/2` interface and factor-two loss are removed from the Gaussian path-loss modules.
+- Checks — independent clean rebuild of the submission, then full `lake build RieszChaos` succeeded with 19273 jobs after the sharp update. All 10 corrected-loss declarations and 4 separation declarations have exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs or heartbeat overrides. m1's corrected solution was accepted and its member stopped.
+- **OPEN:** pathwise comparison, the CLT instantiation, `theorem_pathloss_gaussian`, and `theorem_pathloss_mixture`. The corrected support theorem is not represented as a proof of either headline.
+
+
+## 2026-12-25 — Corrected Gaussian quadratic CLT
+
+- Branch/code commit: `team-b/main` `e00f3d681867a14d676fd27efbc504eced27d211`.
+- Proved `gaussianQuadraticCLTConclusion_proof`, `gaussianQuadraticCLTCorrected_proof`, and `gaussianQuadraticCLTCorrected_of_profile`, with both X and Y empirical CDF limits. The corrected predicate adds `0 < T`, probability, frame equality, `l ≤ C₆m⁶`, and the profile-discharged backward adjoint input.
+- Derived `U_{τ,0}-1 = O(τ)` and tube covariance/operator-norm control from Duhamel. Proved `quadRepError → 0` with exact `N=n+1` bookkeeping and rate `O(N^(-49/125))`; finite initial segments are patched without changing the target sequence eventually.
+- Checks — independent strict rebuild of all seven modules, then full `lake build RieszChaos` succeeded with 19287 jobs. All 61 declarations have exactly `[propext, Classical.choice, Quot.sound]`; no clashes, `sorryAx`, forbidden constructs or heartbeat overrides. The 225-module import closure excludes `Loss/PathLoss`. m2's corrected solution was accepted and its member stopped.
+- **OPEN:** pathwise comparison and assembly of `theorem_pathloss_gaussian` / `theorem_pathloss_mixture`. This is the corrected auxiliary CLT, not a headline closure.
+
+
+## 2026-12-25 — PARTIAL: exact-Coulomb H1 time-integral bound
+
+- Branch/code commit: `team-b/main` `68d77ad78fbaf07c95fdf2e91b3172b3ccd28fa6`.
+- Added `m4_H1`: the full symmetrised pulled-back kernel time integral is bounded by `B / softCutoffScale σ N`, uniformly for all times and phase points. Added the arc-length ball estimate, dyadic kinematic bound, Sturm separation/energy comparison, and the required weak-operator support. This closes the geometric H1 input, not `exists_exactCoulombOperators`.
+- Split the 2940-line weak chain into five modules (967/408/633/752/270 lines), preserving all 145 declarations in order. Reduced operator heartbeat options from 800000 to 790000; H1 itself also compiles at 790000.
+- Checks — complete 15-module clean strict rebuild, then full `lake build RieszChaos` succeeded with 19317 jobs. All 273 declarations have standard axioms (one is axiom-free); no clashes, `sorryAx`, forbidden constructs or statement-file import (`Soft/ExactCoulomb` absent from the 81-module closure).
+- Build issue — Lake initially failed with system error 122 and an empty setup file; direct Lean compilation succeeded. The explicit cause was disk quota exhaustion. Removed only regenerable scratch artifacts and reran the full build successfully; no proof change was used to bypass it.
+- **OPEN:** the `Pbound` Grönwall draft still has representation/integral-orientation errors and timeouts. Full-range `C/d`, full-range phase-derivative `C/d³`, and the frozen operator record remain unproved; the broken draft was not integrated.
+- Writer assignments — `smy2f32fl/m3`: pathwise comparison. Exact-Coulomb continuation: Grönwall/Pkernel assembly from the now-integrated `m4_H1`; other idle nodes are not currently assigned.
+
+
+## 2026-12-25 — Gaussian pathwise comparison package
+
+- Branch/code commit: `team-b/main` `3006182716b7854c790c42ceabce3dbb04a41d83`.
+- Proved `gaussianPathwiseComparisonTransportIntegralBound_of_profile` and `gaussianPathwiseComparisonGoodSetBound_of_profile`: change of measure, probability Hölder `(3/2,3)`, time Hölder `(3,3/2)`, joint measurability/Tonelli, and the exact `N^{-1/6+2γ/3} t (log N)^{2/3}` good-set bound.
+- Proved the separate bad-separation estimate `gaussianPathwiseComparisonBadSetCrudeBound_of_profile`, order `(mN)^12 N^{-1/2}` with no fictitious factor `t`. The combined corrected bound `gaussianPathwiseComparisonBound_of_profile_of_smallTime` uses exactly `m² N^{-1/2} ≤ t N^{-1/6+2γ/3} (log N)^{2/3}` to absorb it.
+- Checks — independent strict rebuild of all nine modules, then full `lake build RieszChaos` succeeded with 19335 jobs. All 69 declarations have exactly `[propext, Classical.choice, Quot.sound]`; no clashes, `sorryAx`, forbidden constructs or heartbeat overrides. The 230-module closure excludes `Loss/PathLoss`. m3's submission was accepted and `smy2f32fl` ended solved.
+- **OPEN:** the old all-set predicate and its `t`-proportional bad-set form are not claimed. `theorem_pathloss_gaussian` and `theorem_pathloss_mixture` now require headline assembly and instantiation of the small-time/tube-family arithmetic.
+- Writers — exact-Coulomb run `smy2hhxd7` continues the full-range `C/d` and `C/d³` bounds. Path-loss headline assembly is the next separate assignment.
+
+
+## 2026-12-25 — Full-range exact-Coulomb `C/d` bound and conditional assembly
+
+- Branch/code commit: `team-b/main` `0fab82b2b6a6c3f6a45005ebff466f46130efd9f`.
+- Proved `m4_canonP_bounded_all`: `|m6CanonP hb hΦ N s t z z'| ≤ C / softCutoffScale σ N` on the whole soft time interval. Uses production H1, row/column `L¹` bounds, the `mul_def` representation repair, both time orientations and weighted-sup Grönwall with final factor `exp(4 CR T0)`.
+- Added `m6_exists_exactCoulombOperators_of_phase_deriv_bound`: the frozen operator record is assembled from the new `C/d` theorem plus only the full-range phase-derivative `C/d³` hypothesis. **`exists_exactCoulombOperators` remains OPEN** pending exactly that field; the weaker `C/d⁴` result was not used.
+- Checks — independent strict and warning-as-error rebuild, default heartbeats, then full `lake build RieszChaos` succeeded with 19341 jobs. All 17 declarations have exactly `[propext, Classical.choice, Quot.sound]`; no clashes, `sorryAx` or forbidden constructs. The 89-module closure excludes `Soft/ExactCoulomb`. m1's direction was accepted and its member stopped.
+- Writers — `smy2hhxd7/m2` continues the full-range phase-derivative estimate. `smy2hnbaz` has one writer on `theorem_pathloss_gaussian` and one on `theorem_pathloss_mixture`; no other idle node is assigned.
+
+
+## 2026-12-25 — `exists_exactCoulombOperators` CLOSED
+
+- Branch/code commit: `team-b/main` `92d029a2ca74396444902e069af888debf197181`.
+- CLOSED the frozen root directly by `RieszChaos.exists_exactCoulombOperators_proof hb hΦ`; only its proof body and import changed. Added the full-range derivative theorem `m2_canonP_fderiv_all` with `‖fderiv m6CanonP‖ ≤ C / d_N^3`, plus `m2_canonP_bound_all`, the short-time derivative support and the record assembly.
+- Proof chain — the second-slot derivative has `L¹` bound `C_L/d_N` from the explicit `C/d_N |y|^{-2}` kernel estimate and `pushes_measure`. Differentiating the Volterra identity gives `Ap + 2CR H(u)`; scalar Grönwall in both time orientations closes the full-range derivative estimate. No weaker `C/d⁴` bound or short-time-only claim is used.
+- Checks — independent strict and warning-as-error rebuild of all seven modules, then full `lake build RieszChaos` succeeded with 19353 jobs. All 56 support declarations and the frozen root `exists_exactCoulombOperators` print exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, clashes or forbidden constructs. Heartbeat options are at most 790000. m2 was accepted with `finish: true`; `smy2hhxd7` ended solved.
+- **OPEN next:** `exactCoulomb_identity` and the two `exactCoulomb_softerror_bound_*` nodes. `smy2hnbaz` continues the two path-loss headlines; no other idle node is assigned.
+
+
+## 2026-12-25 — PARTIAL: discarded exact-Coulomb error reduction
+
+- Branch/code commit: `team-b/main` `f16bf496c0486a2e2b74d6e79c2256bfdbfb1832`.
+- Proved the exact transport+pairing+quadratic decomposition, unconditional `C a/d` pairing bound, separate centring, terminal-supremum measurability and coarse `L¹` finiteness. Added `exactCoulomb_softerror_bound_discarded_of_nonpairing` and `nonPairingBound_of_separate_closed`, which give the frozen conclusion from the two residual non-pairing estimates.
+- Checks — independent strict rebuild of all six modules, then full `lake build RieszChaos` succeeded with 19365 jobs. All 49 declarations have exactly `[propext, Classical.choice, Quot.sound]`; no clashes, `sorryAx`, forbidden constructs or statement-file import. m3 was accepted as a conditional reduction and stopped.
+- **OPEN:** `ExactCoulombDiscTransportBound` and `ExactCoulombDiscQuadraticBound`. Required are the TeX `eq:softgrad` row-`L²`/time-increment estimates, dyadic terminal-time summation and the repeated-pair/centred-triple bounds. The record's pointwise `C/d³` derivative and fixed-phase initial-time differentiability do not by themselves supply these. The frozen discarded theorem is not closed, and the untruncated nonintegrable `|x|^{-4}` route was not used.
+- Writers — `smy2joed8/m1` works on `exactCoulomb_identity` and `m2` on the truncated bound; `smy2kh1n6` continues the two path-loss headlines. No other idle node is assigned.
+
+
+## 2026-12-25 — PARTIAL: exact-Coulomb identity and truncated-support integration
+
+- Branch/code commit: `team-b/main` `72807a3e87c72911d632c50fd271f97eb38ca656`.
+- Integrated ten coordinator-verified modules: four `ExactCoulombIdentity*` modules and six `M2*` modules. Only the m2 local import paths and one terminal blank line changed; all ten are reachable through `RieszChaos.lean`.
+- Proved `hasDerivAt_exactCoulombLambda`, `exactCoulombLambda_eq_integral`, `ec_pairing_integral_eq_m`, `exactCoulomb_residual_formula_of_telescopes`, `ec_Pkernel_diagonal_zero`, and `soft_isOpenPosMeasure_vlasovMeasure_zero`. This is deterministic identity support, not closure of `exactCoulomb_identity`.
+- Proved `exactCoulombBackwardTruncatedQuadraticKernel_eq_pullback`, `kernelHSSq_truncatedQuadratic_eq`, and `kernelHSSq_truncatedQuadratic_le`. The unconditional `exactCoulomb_truncatedQuadraticAvgBound_proof` typechecks against m1's `ExactCoulombTruncatedQuadraticAvgBound`.
+- Added dyadic terminal-supremum assembly and the conditional `exactCoulomb_softerror_bound_truncated_of_inputs`. An exact-type audit checks the closing term `D hTpos hT hzero hcont hmeas hinc` against the frozen conclusion; the four inputs remain open.
+- Checks — every new module rebuilt from source with both strict options; full `lake build RieszChaos` succeeded with 19385 jobs. All 130 public declarations were audited through the root import and have exactly `[propext, Classical.choice, Quot.sound]`; 132 parsed declarations have no external name clashes. The six m2 modules are warning-free; the four m1 modules retain only their 26 style/deprecation warnings.
+- The combined 117-module production import closure excludes `Soft/ExactCoulomb`. No forbidden constructs, production `#print axioms`, heartbeat overrides, blanket `import Mathlib`, or frozen-statement changes were introduced.
+- OPEN: `exactCoulomb_identity` still requires telescoping, stopped change of measure, the one-particle and remaining supremum/quadratic bounds. The frozen truncated theorem still requires self-zero, continuity, measurability and the substantive increment estimate. The discarded transport/quadratic bounds also remain open.
+- Writers — `smy2kh1n6` continues the Gaussian and mixture path-loss headlines. No new exact-Coulomb run was started for this integration.
+
+
+## 2026-12-25 — `theorem_pathloss_gaussian` CLOSED
+
+- Branch/code commit: `team-b/main` `f12d5d6ca23dc9862405318e90f1ef1b59554851`.
+- CLOSED the frozen root directly by `theorem_pathloss_gaussian_closed hbase`; only its proof body and import changed, and the statement bytes were mechanically compared unchanged. Added 17 modules with the finite-horizon bound, finite-scale CLT/transfer bounds, and both finite/infinite-`λ` liminf cases.
+- Proved `pathLossFiniteBound_gaussian_exists`, `gaussian_liminf_common`, `gaussian_liminfTV_finite`, `gaussian_liminfPathMax_finite`, and the closing theorem. `pathLoss_infiniteLambda_gaussian` is consequently unconditional as well.
+- Checks — independently rebuilt the submitted chain and then every production module from source with both strict options; full `lake build RieszChaos` succeeded with 19419 jobs. The actual frozen `RieszChaos.theorem_pathloss_gaussian`, its closing helper, all four principal support results, and `pathLoss_infiniteLambda_gaussian` print exactly `[propext, Classical.choice, Quot.sound]`.
+- The proof closure contains all 17 local modules and 263 `RieszChaos` modules but excludes `Loss/PathLoss`. All 88 declarations are clash-free; no `sorryAx`, forbidden constructs, blanket `import Mathlib`, or production `#print axioms` occurs. The five large declarations have local `set_option maxHeartbeats 700000 in`; there are no file-wide heartbeat overrides.
+- Diagnostics — the 17 modules have 65 style/deprecation warnings but no errors or `sorry` warnings. The previous `PathLoss.lean:80` Gaussian `sorry` warning is gone; line 104 is the remaining mixture node.
+- Verdict — `smy2kh1n6/m1` was accepted after the independent checks and stopped; `smy2kh1n6/m2` continues `theorem_pathloss_mixture`.
+- OPEN: `theorem_pathloss_mixture`, hence the combined `theorem_pathloss`, remains open. Exact-Coulomb identity and soft-error nodes are unchanged by this commit.

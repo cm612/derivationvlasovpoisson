@@ -1,5 +1,6 @@
 module
 public import RepulsiveChaos.Blocks.Scaling.SignedChange
+public import RepulsiveChaos.Infra.ProfileMin
 
 /-! # Part BE, generic signed change of variables (RS10 with an arbitrary velocity-gradient field `Q`).
 The proof of `signed_change_of_variables` (SignedChange.lean) with the score replaced by `Q`; the only
@@ -7,6 +8,7 @@ use of the formula for `g` is the velocity identity `hvgQ`, which is assumed. -/
 
 @[expose] public section
 namespace RepulsiveChaos
+open scoped RepulsiveChaos.MinProfile
 open MeasureTheory Set
 
 theorem signed_change_gen {N : ℕ} (b : PhysicalBlock N) (es : List (GroupEntry N)) (t : ℝ) (hN : 2 ≤ N) (p : StressParams) (hp : p.N = N)

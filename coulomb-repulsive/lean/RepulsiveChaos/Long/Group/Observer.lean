@@ -4,6 +4,9 @@ public import RepulsiveChaos.Long.Observations
 public import RepulsiveChaos.Fast.Metric.Defs
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
@@ -76,22 +79,36 @@ theorem rpow_core_bound (σ r : ℝ) (hσ : 0 < σ) (hσ' : σ < 1/2) (hr : 0 < 
 theorem markedWeight_ge {n : ℕ} (p : StressParams) (a : StressPaths n)
     (hσ : 0 < p.sigma) (hσ' : p.sigma < 1/2) (hlam : 0 ≤ p.lam)
     (H τ : ℝ) (i l : Fin n) (hW : ‖scaledW a H τ i l‖ ≤ 3) (hr : i ≠ l → 0 < scaledR a H τ i l) :
-    ell p H * (1 + scaledR a H τ i l) ^ (-3 : ℝ) ≤ markedWeight p a H τ i l := by
+    ell p H * (1 + scaledR a H τ i l) ^ (-3 : ℝ) ≤ ProfileFamily.Cg * markedWeight p a H τ i l := by
   by_cases hil : i = l
   · subst hil
     have h0 : scaledR a H τ i i = 0 := by simp [scaledR, relR, relX]
     simp [markedWeight, h0]
+    have hell : 0 ≤ ell p H := by unfold ell; exact div_nonneg hlam (sq_nonneg H)
+    nlinarith [ProfileFamily.one_le (self := ‹ProfileFamily›)]
   · have hr' := hr hil
     have key := mul_le_mul_of_nonneg_left (rpow_core_bound p.sigma (scaledR a H τ i l) hσ hσ' hr')
       (div_nonneg hlam (sq_nonneg H) : (0:ℝ) ≤ p.lam / H ^ 2)
     simp only [markedWeight, hil, hW, if_false, if_true, ite_false, ite_true]
-    unfold ell scaledForce dimForce
+    have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+    have hF := env_le_dimForce hσ (by linarith) hlam (hr' : 0 < scaledR a H τ i l)
+    have hF' : p.lam * min (scaledR a H τ i l ^ (1 - p.sigma)) (scaledR a H τ i l ^ (-2:ℝ)) ≤
+        ProfileFamily.Cg * dimForce p (scaledR a H τ i l) := by
+      have := mul_le_mul_of_nonneg_left hF hCg.le
+      rwa [← mul_assoc, mul_inv_cancel₀ hCg.ne', one_mul] at this
+    have hr0 := hr'
     have e : p.lam / H ^ 2 * (min (scaledR a H τ i l ^ (1 - p.sigma)) (scaledR a H τ i l ^ (-2:ℝ))
         / scaledR a H τ i l)
         = p.lam * min (scaledR a H τ i l ^ (1 - p.sigma)) (scaledR a H τ i l ^ (-2:ℝ))
           / H ^ 2 / scaledR a H τ i l := by ring
-    rw [← e]
-    exact key
+    have h2 : p.lam / H ^ 2 * (min (scaledR a H τ i l ^ (1 - p.sigma)) (scaledR a H τ i l ^ (-2:ℝ))
+        / scaledR a H τ i l) ≤ ProfileFamily.Cg * dimForce p (scaledR a H τ i l) / H ^ 2 / scaledR a H τ i l := by
+      rw [e]
+      exact div_le_div_of_nonneg_right (div_le_div_of_nonneg_right hF' (sq_nonneg _)) hr0.le
+    unfold ell scaledForce
+    calc _ ≤ _ := key
+      _ ≤ _ := h2
+      _ = _ := by ring
 
 
 /-- (GO-mass) Every tent point of a group carries normalisation mass at least `5κ`. -/
@@ -260,7 +277,8 @@ theorem observer_density_pointwise (D Delta sigma B c : ℝ)
               (1 + scaledR a H y.1 z.1 y.2) ^ (-3 : ℝ) ≤
             C * heightUnit K.scale / tentEta p * markedWeight p a H y.1 i y.2 := by
   obtain ⟨C6, hC6, N6, h6⟩ := group_pair_comparison D Delta sigma B hD hDelta hσ hσ' hB
-  refine ⟨21/10 * (1 + C6) ^ 3, mul_pos (by norm_num) (pow_pos (by linarith) 3),
+  have hCgp : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  refine ⟨ProfileFamily.Cg * (21/10 * (1 + C6) ^ 3), mul_pos hCgp (mul_pos (by norm_num) (pow_pos (by linarith) 3)),
     max (max N6 2) ⌈Real.exp (C6 + 1)⌉₊, ?_⟩
   intro n p a hfix hN full H s rho hL fam hfam K hK z hz i hi y hy hyI
   obtain ⟨hsd, hfv, hspeed, hs0, hrho, hNTB⟩ := hL
@@ -332,17 +350,19 @@ theorem observer_density_pointwise (D Delta sigma B c : ℝ)
     · linarith [abs_nonneg (y.1 - z.2)]
   have hηpos : 0 < tentEta p := tentEta_pos hsd
   have hEY : ell p H / tentEta p * (1 + scaledR a H y.1 i y.2) ^ (-3:ℝ) ≤
-      markedWeight p a H y.1 i y.2 / tentEta p := by
+      (ProfileFamily.Cg * markedWeight p a H y.1 i y.2) / tentEta p := by
     calc ell p H / tentEta p * (1 + scaledR a H y.1 i y.2) ^ (-3:ℝ)
         = (ell p H * (1 + scaledR a H y.1 i y.2) ^ (-3:ℝ)) * (tentEta p)⁻¹ := by ring
-      _ ≤ markedWeight p a H y.1 i y.2 * (tentEta p)⁻¹ :=
+      _ ≤ (ProfileFamily.Cg * markedWeight p a H y.1 i y.2) * (tentEta p)⁻¹ :=
           mul_le_mul_of_nonneg_right hmark (inv_nonneg.2 hηpos.le)
-      _ = markedWeight p a H y.1 i y.2 / tentEta p := by ring
+      _ = (ProfileFamily.Cg * markedWeight p a H y.1 i y.2) / tentEta p := by ring
   have hEnn : 0 ≤ ell p H / tentEta p :=
     div_nonneg (by unfold ell; exact div_nonneg hlam (sq_nonneg H)) hηpos.le
   have hX0 : 0 ≤ (1 + scaledR a H y.1 z.1 y.2) ^ (-3:ℝ) :=
     Real.rpow_nonneg (by linarith) _
-  exact obs_pointwise_arith _ _ _ _ _ _ _ _ hEnn hT hTU hX0 hcomp
+  have hfin := obs_pointwise_arith _ _ _ _ _ _ _ _ hEnn hT hTU hX0 hcomp
     (pow_nonneg (by linarith) 3) hU.le hEY
+  refine hfin.trans (le_of_eq ?_)
+  ring
 
 end RepulsiveChaos

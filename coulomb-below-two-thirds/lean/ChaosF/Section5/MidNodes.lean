@@ -1,5 +1,22 @@
 module
 
+public import ChaosF.Section5.Proofs.MidEndpointRoot
+public import ChaosF.Section4.Proofs.ContactListFinal
+public import ChaosF.Section5.Proofs.MidPieceEndpointRoot
+public import ChaosF.Section5.Proofs.MidLinearRoot
+public import ChaosF.Section5.Proofs.CentralCubeRoot
+public import ChaosF.Section5.Proofs.CentralDefectRoot
+public import ChaosF.Section5.Proofs.CentralShell
+public import ChaosF.Section5.Proofs.NoncentralShell
+public import ChaosF.Section5.Proofs.CentralEdges
+public import ChaosF.Section5.Proofs.BallVisits
+public import ChaosF.Section5.Proofs.BackTransfer
+public import ChaosF.Section5.Proofs.LightRows
+public import ChaosF.Section5.Proofs.CoefClass
+public import ChaosF.Section5.Proofs.WeightedError
+public import ChaosF.Section5.Proofs.FutureVisitError
+public import ChaosF.Section4.PointwiseNodes
+public import ChaosF.Section4.StepNodes
 public import ChaosF.Section5.Proofs.MidTransport
 public import ChaosF.Section5.Proofs.VisitRows
 public import ChaosF.Section5.Proofs.CanonLists
@@ -10,6 +27,7 @@ public import ChaosF.Section5.Proofs.VisitTime
 public import ChaosF.Section5.Proofs.PieceDerivativeParameters
 public import ChaosF.Section5.Proofs.MidSplitParameters
 public import ChaosF.Section5.MidDefs
+public import ChaosF.Section5.Proofs.CoefLists
 
 /-! # Part F, Section 5: the nodes of `mid_step` (L4190-5331)
 
@@ -203,16 +221,20 @@ theorem future_visit_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ 
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
           ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤
             C * logScale N ^ m * (scH N * (CPlus (E.ε N) (scH N) (scd N) N + aStar N) * Q.m N + aStar N * Q.r +
-              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) := by
-  sorry
+              scH N ^ 2 * bStar N * (scd N / scH N) * Real.sqrt (N * Q.m N * scH N) + scH N * likelihoodScale N * (charge N / scd N ^ 2 + scH N)) :=
+  ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+    (S4.pointwise_difference χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
+    (S4.force_difference_sum χ hχ T pad Cf cf (a + 2) (by linarith) r hr Cl ml m₁)
 
 /-- **`w:all`** (L4517-4531). -/
 theorem weighted_error (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A : ℝ) (ha : 0 < a) (hA : 1 ≤ A) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m m₂ mt : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ Q : Piece, Q.Ok N Bs →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧ ∀ back,
-          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.U N / Q.ell * Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+          ∑ i ∈ S₁, ∑ j ∈ S₁.erase i, Q.U N / Q.ell * Q.I E N A I.b (fin I E Z back i) (fin I E Z back j) * I.err E Z back i ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+    (future_visit_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+    (S4.force_difference_sum χ hχ T pad Cf cf (a+1) (by linarith) r hr Cl ml m₁)
 
 /-! ## The first variation with truncated impulses: tests for the product law at `b` -/
 
@@ -227,8 +249,8 @@ theorem coef_lists (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
           (∀ i ∈ Dᶜ, ((Finset.univ.filter fun k => tStar N < ‖A i k‖ ∨ tStar N < ‖A k i‖).card : ℝ) ≤ C * logScale N ^ m) ∧
           (∀ i ∈ Dᶜ, ∀ k, ‖A i k‖ ≤ Real.sqrt (scH N / likelihoodScale N)) ∧
           (∀ i ∈ Dᶜ, ∀ k, tStar N < ‖A i k‖ → ‖(w i).1 - (w k).1‖ ≤ C * logScale N ^ m * scH N) ∧
-          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+          ∑ i ∈ Dᶜ, ∑ k ∈ (Finset.univ.erase i).filter (fun k => tStar N < ‖A i k‖), ‖A i k‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
 
 /-- **`I:coeff`** for a prescribed class `J` of sources (L4766-4832). -/
 theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
@@ -237,8 +259,8 @@ theorem coef_class (T pad Cf cf a CM : ℝ) (ha : 0 < a) (Bs : ℕ → ℝ) :
         ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
           ∀ ell ∈ Ioc (0 : ℝ) 1, ∀ g : Phase → Phase × ℝ, IsClip ell (tStar N) g → let ci := fun i => ∑ k ∈ J.erase i, g (coefA I E back M w i k)
             (∀ i ∈ Dᶜ, ‖ci i‖ ≤ C * logScale N ^ m * min (ell + tStar N + eStar N) (Real.sqrt (scH N / likelihoodScale N) + tStar N + eStar N)) ∧
-            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N := by
-  sorry
+            ∑ i ∈ Dᶜ, ‖ci i‖ ^ 2 ≤ C * logScale N ^ m * scH N :=
+  ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
 
 /-- **`central:light`** (L4652-4766): the full rows of the small impulses, outside `O_L(p)` balls of radius `O_L(h)`, are controlled by `O_L(1)` families of balls with few members. -/
 theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
@@ -251,8 +273,8 @@ theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
             ((Cs l).card : ℝ) ≤ Λ * (likelihoodScale N / (N * y l * Bv l ^ 2) + likelihoodScale N / (N * y l ^ 2 * Bv l))) ∧
           ∀ i ∈ Dᶜ, ¬ InBalls (Λ * scH N) Cs₀ (w i).1 →
             ‖∑ k ∈ (Finset.univ.erase i).filter (fun k => ‖coefA I E back M w i k‖ ≤ tStar N), coefA I E back M w i k‖ ≤
-              Λ * (tStar N + ∑ l, if InBalls (Λ * y l) (Cs l) (w i).1 then scH N * Bv l else 0) := by
-  sorry
+              Λ * (tStar N + ∑ l, if InBalls (Λ * y l) (Cs l) (w i).1 then scH N * Bv l else 0) :=
+  ChaosF.Proofs.light_rows_proof T pad Cf cf a CM ha
 
 /-- **Visits from prescribed balls** (L4744-4766, and the unions in `central:cubes`): for all families of at most `C' L^{m'} p` grid balls of radius `y` simultaneously, the visit weight from (or to) the
 marks in the balls, without and with the edges of the other mark. -/
@@ -265,8 +287,8 @@ theorem ball_visits (Bs : ℕ → ℝ) (T pad Cf cf a A CM C' : ℝ) (m' : ℕ) 
             (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, if InBalls y Cs (w i).1 then Q.I E N A I.b (w i) (w j) else 0) ≤ Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N) ∧
             (Q.Central N → ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if InBalls y Cs (w i).1 ∨ InBalls y Cs (w j).1 then
                 Q.I E N A I.b (w i) (w j) * ∑ k ∈ (edges (coefA I E back M w) (Q.tc N) i).erase j, edgeD (coefA I E back M w) Q.ell i k else 0) ≤
-              Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N * (charge N * scH N / Q.ell ^ 2))) := by
-  sorry
+              Λ * (likelihoodScale N * (1 + Q.m N) + N * (Cs.card * y ^ 3) * Q.m N * (charge N * scH N / Q.ell ^ 2))) :=
+  ChaosF.Proofs.ball_visits_proof Bs T pad Cf cf a A CM C' m' ha hA
 
 /-- **`central:linear` and `central:positive`** (L4834-4926), on lists missing `O_L(p)` labels; and the repeated-source sum `central:diag` on the list. -/
 theorem linear_positive_test (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
@@ -278,8 +300,8 @@ theorem linear_positive_test (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha :
               C * logScale N ^ m * (scH N * scTau N ^ 3 * Q.r / Q.ar N ^ 2) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N / Q.ell * Q.I E N A I.b (w i) (w j) * min Q.ell ‖coefA I E back M w i j‖ ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * likelihoodScale N →
-              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.linear_positive_test_proof Bs T pad Cf cf a A CM ha hA
 
 /-- **Extension to `O_L(p_+)` omissions** (L4928-4972). -/
 theorem linear_exchange (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
@@ -301,12 +323,12 @@ theorem noncentral_shell (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 
         ‖iteratedFDeriv ℝ n (Q.F E N t z z') s‖ ≤ CD * (Q.U N * (Q.ell ^ n)⁻¹ * Q.I E N A t z z')) →
       ∀ (y z : Config N) (e : Fin N → Phase) (ay az : Fin N → Fin N → Phase) (ey ez : Fin N → ℝ) (S : Finset (Fin N)) (δ : ℝ),
         (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) →
-        (∀ i ∈ S, ‖e i‖ ≤ CD * (‖∑ k ∈ Finset.univ.erase i, az i k‖ + ez i)) →
+        (∀ i ∈ S, 0 ≤ ez i) → (∀ i ∈ S, ‖e i‖ ≤ CD * (‖∑ k ∈ Finset.univ.erase i, az i k‖ + ez i)) →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
         NoncentralTests Q E A t y ay S δ →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N * Q.I E N A t (z i) (z j) * F0 (‖coefC (clipN Q.ell (tStar N)) az i‖ / Q.ell) ≤ δ) →
-          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * δ := by
-  sorry
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * δ :=
+  ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
 
 /-! ## The central shells -/
 
@@ -319,8 +341,8 @@ theorem central_edges (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a)
             (∀ i ∈ Dᶜ, ((edges a' (Q.tc N) i).card : ℝ) ≤ C * logScale N ^ m) ∧
             (∑ i ∈ Dᶜ, rowD a' Q.ell (Q.tc N) i ≤ C * logScale N ^ m * (scH N / Q.ell ^ 2 + likelihoodScale N)) ∧
             ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N * Q.I E N A I.b (w i) (w j) * (rowD a' Q.ell (Q.tc N) i * (Q.kap N + rowZ a' Q.ell (Q.tc N) j) + rowB a' Q.ell (Q.tc N) i) ≤
-              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.central_edges_proof Bs T pad Cf cf a A CM ha hA
 
 /-- **`central:cubes`** (L5112-5178) and the pairs meeting the exceptional set (L5238-5250), on a list. -/
 theorem central_cubes (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :
@@ -332,7 +354,16 @@ theorem central_cubes (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
               rowD a' Q.ell (Q.tc N) i * (min 1 (rowU a' Q.ell (Q.tc N) i) + min 1 (rowU a' Q.ell (Q.tc N) j))) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             ∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, (if i ∈ 𝒜 ∨ j ∈ 𝒜 then Q.U N * Q.I E N A I.b (w i) (w j) * (1 + rowZ a' Q.ell (Q.tc N) i + rowZ a' Q.ell (Q.tc N) j +
               (‖coefC (clipPhi χ Q.ell) a' i‖ + ‖coefC (clipPhi χ Q.ell) a' j‖) / Q.ell) else 0) ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+  apply Proofs.central_cubes_from_positive χ hχ Bs T pad Cf cf a A CM ha hA
+  obtain ⟨Cp,hCp,mp,hp⟩ := linear_positive_test Bs T pad Cf cf (a+4) A CM (by positivity) hA
+  obtain ⟨dp,hdp,Np,hp'⟩ := hp 1 0
+  refine ⟨Cp,hCp,mp,dp,hdp,Np,?_⟩
+  intro E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  obtain ⟨G,hG,hGw⟩ := hp' E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  refine ⟨G,hG,?_⟩
+  intro w hw
+  obtain ⟨D,hD,hpos,hdiag,_⟩ := hGw w hw
+  exact ⟨D,hD,hpos,hdiag⟩
 
 /-- **`central:theta`, `central:defect`** (L5180-5236), on lists missing `O_L(p_+)` labels. -/
 theorem central_defect (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
@@ -341,16 +372,16 @@ theorem central_defect (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
         ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let a' := coefA I E back M w
           ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
             |∑ i ∈ S, ∑ j ∈ S.erase i, Q.P E N I.b (w i) (w j) * coefC (theta χ Q.ell) a' i| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) ∧
-            |∑ i ∈ S, ∑ j ∈ S.erase i, ∑ k ∈ edges a' (Q.tc N) i, trap χ Q.ell (Q.F E N I.b (w i) (w j)) (a' i k) 0| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |∑ i ∈ S, ∑ j ∈ S.erase i, ∑ k ∈ edges a' (Q.tc N) i, trap χ Q.ell (Q.F E N I.b (w i) (w j)) (a' i k) 0| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.central_defect_proof χ hχ Bs T pad Cf cf a CM ha
 
 /-- **Backward impulses as forward ones** (L4583-4590, L5010-5019): `S_h^{-1} DΦ S_h` is bounded and the forward displacement is, up to `C h³|e|²` and the backward error, the sum of the transformed backward impulses. -/
 theorem backward_transfer (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Inner → I.InTime T → IsRecv C (recvBack I E) ∧
       ∀ Z : ℝ → Config N, (∀ i, fin I E Z true i = fin I E Z false i + bracket I.h (I.dev E Z false I.b i)) ∧
         ∀ i, ‖I.dev E Z false I.b i - ∑ k ∈ Finset.univ.erase i, coefA I E true (recvBack I E) (fin I E Z true) i k‖ ≤ C * (I.err E Z true i + I.h ^ 3 * ‖I.dev E Z false I.b i‖ ^ 2) ∧
-          ‖I.dev E Z false I.b i‖ ≤ C * ‖I.dev E Z true I.a i‖ := by
-  sorry
+          ‖I.dev E Z false I.b i‖ ≤ C * ‖I.dev E Z true I.a i‖ :=
+  ChaosF.Proofs.backward_transfer_proof T pad Cf cf
 
 /-- **The central shells** (L5252-5331), a deterministic lemma: the combination of the two ends of the displacement. -/
 theorem central_shell (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (A : ℝ) (hA : 1 ≤ A) (CD : ℝ) :
@@ -361,8 +392,8 @@ theorem central_shell (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
         (∀ i, z i = y i + bracket (scH N) (e i)) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, ay i k‖ ≤ ey i) → (∀ i ∈ S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i) →
         (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (y i) (y j) * ey i ≤ δ) → (∑ i ∈ S, ∑ j ∈ S.erase i, Q.U N / Q.ell * Q.I E N A t (z i) (z j) * ez i ≤ δ) →
         CentralTests χ Q E A t y ay 𝒜y S Λ δ → CentralTests χ Q E A t z az 𝒜z S Λ δ →
-          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * Λ ^ m * δ := by
-  sorry
+          |pairSum S (Q.P E N t) z - pairSum S (Q.P E N t) y| ≤ C * Λ ^ m * δ :=
+  ChaosF.Proofs.central_shell_proof χ hχ Bs T pad Cf cf A hA CD
 
 /-! ## The endpoint estimate -/
 
@@ -372,8 +403,8 @@ theorem piece_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → 
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
         ∀ S₀ S : Finset (Fin N), S4.InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
           ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
-            |pairSum S' (Q.P E N I.b) (Z I.b) - pairSum S' (Q.P E N I.b) (fin I E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |pairSum S' (Q.P E N I.b) (Z I.b) - pairSum S' (Q.P E N I.b) (fin I E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.piece_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr Cl ml m₁ (fun a A ha hA => weighted_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁) (fun T pad Cf cf a ha r hr => Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif)
 
 /-- **`I:end`** (L4308-4316): the sum over the pieces, and the ball at `N^{-5}`. -/
 theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -382,8 +413,8 @@ theorem mid_endpoint (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (Bs : ℕ → �
         Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
           ∃ S : Finset (Fin N), I.IsList Z (C * logScale N ^ m) m₁ S ∧ ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
             |pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (Z I.b) - pairSum S' (primitiveP E.f E.φ (midK χ Kt N) N (scTau N) I.b) (fin I E Z false)| ≤
-              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
 
 end S5
 

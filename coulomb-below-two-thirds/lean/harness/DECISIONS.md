@@ -72,3 +72,72 @@ Hypothesis `D.tf < pad` added. `ReferenceFlow T pad f φ` says nothing on `φ` a
 The field `absolute` had the bound `Λ = CR L^m₁`; with it the clause `exterior` of `RegularBounds` (`groups:ext`: `E_𝓑 + E_𝓤 ≤ C (k H + Y)`, no logarithm) could not be proved.  The text
 (L1862: "At distances above `b` the absolute force rows are bounded") has a constant.  `ForceTests` has now a second parameter `Λ₀`, equal to `CR` in `regular_bounds` and in `Block.Ready`.
 The test holds with a constant: mean `O(1)`, fluctuation `√(pq/b) + pq/b² = o(1)`.  Found while preparing the proof of `regular_bounds`; no proof used the field.
+
+## 2026-12-24, 20:45 UTC: Correction: the constants and the core transition `ζ`; `S4.ratio_bound`
+
+**`ζ`.** The manuscript fixes `ζ` before all constants. In the statements of Sections 3-9 `ζ` is a component of the data (`E.ζ`, `D.ζ`) quantified after the constants, and `Cutoff` has no bound on the derivatives:
+the constants were claimed uniform over arbitrarily steep transitions, which is false for `S4.pair_difference` (counterexample of dot P, REPORTS). Correction, in two parts.
+1. `Setting/CutoffBound.lean`: `CutoffBound C ζ` (`|ζ^{(j)}| ≤ C`, `j ≤ 3`); every `Cutoff` has such a bound (`Cutoff.exists_bound`, proved). `Env.Good pad Cf cf` has the new field `core : CutoffBound Cf E.ζ`.
+   In the assembly `Cf` is the maximum of the constant of the data and of this bound, so nothing is added to the main theorems.
+2. The statements which rest on `sparse_part`, `local_line_action` or `Work.*` (constants depending on `ζ`) fix `ζ` first: `(ζ) (hζ : Cutoff ζ)` and `D.ζ = ζ` or `E.ζ = ζ`. These are the ten theorems of `Section3/Mixed`, the thirteen
+   theorems of `Section9/LongNodes` with `Ready` as a hypothesis, `S9.inner_pairs`, and `run_exists`, `macro_score`, `omitted_work`, `near_work`. `S9.bounded_set` (size bounds only) is stated for every `Cutoff`.
+
+**`S4.ratio_bound`.** The exterior bound was assumed for the two labels of the pair only. The proof of `S:ratio` stops at the first ratio `1/2` on all near pairs simultaneously (the impulses of the neighbouring pairs enter), and the
+text derives `a₁` for all retained targets before. The hypothesis is now a function `a₁ : Fin N → ℝ`, with the exterior bound for every label of `S` and `h²(a₁ l + a₁ k) ≤ N^{-30η} r_{lk}` on every near pair; the conclusion has `a₁ i + a₁ j`.
+Found by dot W1. On the three pairs of scales `d ≤ d_+` (`N h d² = N^{-1998η}, N^{-121η}, N^{-14321η}`), so every neighbour at distance `≤ d` is a near pair.
+
+## 2026-12-24, 20:50 UTC: Corrections after the first audit of Team C, and of `S3.block_conclusion`
+
+1. `S9.SourceTests.witness`: the speed factor is now `U * min 1 (U^3)` (it was `min 1 (U^4)`), as in `TubeCounts`: for a prescribed path of polynomial speed the number of visits grows like `U`. The two agree for `U ≤ 1`, the only range used.
+2. Marked labels: `S3.sparse_and_marked` and `S9.long_inherited` count the marked labels **outside** `D.O` (new entries, as in the text). The labels omitted at launch are not covered by the test `marks`, and a crowded omitted cell would contradict the old form.
+3. `S3.Block.Ready` and `S9.Ready` have the new field `box : ∀ i, ‖D.γ 0 i‖ ≤ N^2` for all labels, also the omitted ones; needed for `Work.Data.box` and `Sparse.Data.poly`. It follows from the exponential tails (union bound), to be included in `run_exists` and `ready_tested`.
+4. `S7.Tubes` has the new field `sparse`: the number of fine pairs with a third label on a sparse shell in a prescribed ball of radius `L³h`. The manuscript proves it (L7970-7992) for use in `omitted_third`; it had been forgotten in the list of tests.
+5. `S3.block_conclusion`: `γ ≤ 4`; `S9.Pm.Big`: `P.γ ≤ 4`. With `|O| ≤ γk/4` this gives `|O| ≤ k`, the start of the induction.
+6. `dm`, `Fω`, `FinalList`, `setWork` moved to `Section9/LongDefs.lean`.
+
+The manuscript is not affected by any of these points.
+
+## 2026-12-24, 21:20 UTC: the width constant `K` of the reference tests (chief)
+
+`regular_bounds` reads `∃ K, ∀ m₀ m₁ CR, …`, while the theorems of `Section3/Mixed.lean` were stated for every `K` in `Block.Ready`. For a small `K` they had no access to the regular bounds.
+New in `Section3/MixedDefs.lean`: `RegK T pad Cf cf K` (the statement of `regular_bounds` for this `K`), `exists_regK`, and the field `reg : RegK T pad Cf cf K` in `Block.Ready`; the ten theorems of `Mixed.lean` also take it as a hypothesis before their constants. The manuscript fixes one large `K`, so nothing changes there. `Run.Valid` contains `Ready`, hence the constant of a valid run has the property as well; in a proof with constants before the run, use `by_cases` on `RegK`.
+
+## 2026-12-24 22:03 UTC — `S3.capacity`, `S3.weighted_tubes`: the power of the logarithm is chosen before `K`, `CR`
+
+`reach_bound` and `push_entries` fix their exponent `m` (box and power of the logarithm in the size of the lists) before `K` and `CR`, because the constant `γ(m)` of the second forest estimate must be
+known before `C_*` in `k = ⌈C_* p⌉`. The lists come from `weighted_tubes`, whose `m` was chosen after `K, CR`: the two statements did not fit together. Now `∃ m, ∀ K CR, … ∃ C …` in both. This is stronger
+and is what the text proves: the powers of the logarithm come from `II:eq:occupation` (`L⁴`) and from the abstract estimates, not from `CR`. No proof used the two statements yet.
+
+## 2026-12-24 22:24 UTC — four corrections in Section 7/8 (remarks of Team C)
+
+1. **`RestartDefs.yv`, `SignedNodes.hat_tests`**: the translation by `Q` is used only for pairs with a positive multiplier at `a`; for the other pairs the untranslated differences are tested. The text (L9561-9575) forms the translated weights on
+   `c_{ij}^a > 0` only, since the caps are inactive and `Q` is small there. Every use of `pairWork` on the array at `a` carries the factor `mu`, so nothing changes in the comparison.
+2. **`SignedNodes.q_derivatives`**: `d' ≤ C' N^{-ζ} τ T₀` instead of `C' N^{-2ζ} τ T₀`. The text has `B₀ ≲_L N^{-2ζ}` (L8983), with a power of the logarithm (coarse degree). `SignedDerivInput` and `SignedSupport` are adapted (margin 0.0992).
+3. **`SignedNodes.cur_shift`**: the avoidance of the sources outside `S₀` is assumed, and the conclusion stated, for a sublist `S ⊆ S₀` of receivers (L7628-7642); the prices and the sources stay on `S₀`.
+4. **`SignedNodes.signed_sum`, `path_data_outer`**: the list of the signed sum also has the cap `∑_j |incr_{ij}| ≤ C L^m s_*²` for each label (uniform absolute cap by projection, L9020 and after). `outer_restart` needs it to exchange this list with the
+   list of the path. `signed_sum` is open again until the cap is included in `signedGoodEvent`; it follows from the last clause of `incr_mean` and the `≤ Λ` matchings.
+
+The manuscript is not affected.
+
+## 2026-12-24, 23:25 UTC — uniform forms of the work estimates (chief)
+
+`Section3/WorkBounds.lean` now contains `fixed_bounds_unif`, `signed_scalar_unif`, `signed_score_bumps_unif`: the constants depend on the core transition ζ only through a number `Cz` with `CutoffBound Cz ζ`.
+Reason: in Section 4 the constants are chosen before the environment, which contains ζ. The former statements are unchanged and are deduced from the uniform ones by `Cutoff.exists_bound`; so the open statements are the three uniform ones. The paper fixes ζ once and for all, so nothing changes in the text.
+`WorkUnif.lean` states them as propositions, for use as hypotheses in proof files.
+
+## 2026-12-25 — `Sparse.local_line_action`: another proof (chief)
+
+The statement is unchanged. The Lean proof does not follow L926-1080 (convex transport, convexity defect, integrations by parts).
+It uses one functional, the sum over i ≠ j of χ_i χ_j ⟨T(x_i − x_j), v_i − v_j⟩, with T(x) = (1 + log(1+|x|/ε)) x/|x| and exponential weights χ carried by the free transport.
+Its time derivative is a kinetic term plus a pressure term, both nonnegative, up to the budgets E and D.
+Files `Section3/Proofs/Ln*.lean`; the inequality for three points is `la_tri` in `LnT.lean`. `Sparse.sparse_part` is deduced from `local_line_action`.
+
+## 2026-12-25, 03:37 UTC: Correction of `S5.noncentral_shell` (counterexample of dot P)
+
+The backward displacement hypothesis allowed a remainder `ez` of any sign, which makes the statement false (REPORTS, commit f6b22b7: a large negative remainder at a third label cancels the positive budget).
+In the paper (L4974-5005) the remainder R_i is a nonnegative quantity (`w:all`). The hypothesis `∀ i ∈ S, 0 ≤ ez i` is added. `central_shell` is not concerned: there both remainders bound norms. Lean statement only; nothing changes in the text.
+
+## 2026-12-25, 04:07 UTC: `0 ≤ B` in `S7.weighted_impulse` (remark of Team C)
+
+The mass bound for balls of radius `y ≥ r₀` allowed a negative `B`, for which the shell estimate of the difference `D` fails (REPORTS-C, 25 December).
+In the paper (L6690-6800) this constant is `p B`, a nonnegative quantity. The hypothesis `0 ≤ B` is added. Lean statement only; nothing changes in the text.

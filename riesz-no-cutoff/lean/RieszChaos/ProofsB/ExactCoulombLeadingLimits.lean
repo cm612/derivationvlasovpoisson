@@ -1,6 +1,6 @@
 module
 
-public import RieszChaos.Soft.ExactCoulomb
+public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.GaussianDefs
 
 /-!

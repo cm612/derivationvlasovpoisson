@@ -1,7 +1,7 @@
 module
 
 public import ChaosF.Section7.OuterDefs
-public import ChaosF.Section6.PredNodes
+public import ChaosF.Section6.PredDefs
 
 /-! # Part F, Sections 7-8: the comparison of two predictors at a restart (L6480-9650), definitions
 
@@ -147,6 +147,11 @@ structure Tubes : Prop where
       Λ₁ * (charge N / z ^ 2 + if y₁ ≤ scTau N then N * scTau N ^ 2 * y₁ ^ 2 * min 1 (u ^ 4) else N * scTau N * y₁ ^ 3)
   row : ∀ i ∈ S, ∑ k ∈ Finset.univ.erase i, Tw F L back Z (Icc F.α F.θ) i k ≤ Λ₁
   col : ∀ k, ∑ i ∈ S.erase k, Tw F L back Z (Icc F.α F.θ) i k ≤ Λ₁
+  /-- Fine pairs `i j` with a third label `k` in a prescribed ball of radius `L³ h`, met by `i` on a sparse shell `Λ_y = N τ y² min(1, u⁴) ≤ N^{0.02}` (L7970-7992): at most `Λ₁ F_z'`, `F_z' = 1 + N h³ f_z Λ_y`. -/
+  sparse : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ (x : Pos) (y₁ u : ℝ), scRf N ≤ y₁ → y₁ ≤ scTau N → y₁ / scTau N ≤ u → N * scTau N * y₁ ^ 2 * min 1 (u ^ 4) ≤ powScale 20000 N →
+    ((Finset.univ.filter fun e : Fin N × Fin N => e.1 ∈ S ∧ e.2 ∈ S ∧ Fine F L back Z y κ z (Icc L.I.b L.T') e.1 e.2 ∧ ∃ k ∈ S, k ≠ e.1 ∧ k ≠ e.2 ∧
+      ‖(Z k).1 - x‖ ≤ logScale N ^ 3 * L.I.h ∧ ∃ t ∈ Icc F.α F.θ, ‖(F.rel (L.I.from' back) Z e.1 k t).1‖ ≤ y₁ ∧ ‖(F.rel (L.I.from' back) Z e.1 k t).2‖ ≤ u).card : ℝ) ≤
+        Λ₁ * (1 + N * L.I.h ^ 3 * (N * scTau N * z ^ 2) * (N * scTau N * y₁ ^ 2 * min 1 (u ^ 4)))
 
 /-- **The propagation sums** (L6657-6860, 7600-7955): `∑ W_{ij} ∑_k T_{ik} (…)` for the exterior impulses, the near edges and the matrix terms.  `Jt` is the interval of the kernel `T`. -/
 structure PropSums (Jt : Set ℝ) : Prop where
@@ -272,9 +277,10 @@ noncomputable def shiftQ (Za : Config N) (i j : Fin N) (t : ℝ) : Pos :=
 /-- `Q = Q_i - Q_j`. -/
 noncomputable def dzQ (Za : Config N) (i j : Fin N) (t : ℝ) : Pos := shiftQ F L U Za i j t - shiftQ F L U Za j i t
 
-/-- The visits which are tested: those of the predictor differences from `b₁`, and those of the translated predictor differences `z^a + Q` from `a`.  On the inner level `U = 0` and `Q = 0`. -/
+/-- The visits which are tested: those of the predictor differences from `b₁`, and those of the translated predictor differences `z^a + Q` from `a`, the latter only for pairs with a positive
+multiplier (L9561); for the other pairs the untranslated differences are used.  On the inner level `U = 0` and `Q = 0`. -/
 noncomputable def yv (back : Bool) (i j : Fin N) (t : ℝ) : Pos :=
-  ypos F L back (Z (L.I.from' back)) i j t + if back then 0 else dzQ F L U (Z L.I.a) i j t
+  ypos F L back (Z (L.I.from' back)) i j t + if back = true ∨ F.mult L.I.a (Z L.I.a) i j = 0 then 0 else dzQ F L U (Z L.I.a) i j t
 
 /-- The integral over the suffix of the fine force along `yv`, against the coefficient of the same array. -/
 noncomputable def pairWork (back : Bool) (i j : Fin N) : ℝ := F.workAt (L.I.from' back) (Z (L.I.from' back)) (yv F L Z U back i j) (Icc L.I.b L.T') i j

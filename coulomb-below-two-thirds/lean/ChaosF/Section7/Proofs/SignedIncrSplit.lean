@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Section7.SignedDefs
 public import ChaosF.Section6.Proofs.PiAdd
+public import ChaosF.Section6.Proofs.PairCap
 public import ChaosF.Section6.Proofs.PairCapKernel
 
 @[expose] public section

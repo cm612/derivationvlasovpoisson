@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.ProofsB.IndependentFlowSupport
 public import RieszChaos.Proofs.Centring
 public import RieszChaos.Setting.Linearised
@@ -25,7 +26,7 @@ noncomputable def pr_G (α T : ℝ) (f : ℝ → Phase → ℝ) (t : ℝ) (x : P
   rieszField α f (flowClamp T t) x
 
 theorem pr_G_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     Continuous (fun p : ℝ × Pos => pr_G α T f p.1 p.2) := by
   have hbase := rieszField_continuousOn hα B
   have hmap : Continuous (fun p : ℝ × Pos => (flowClamp T p.1, p.2)) :=
@@ -38,12 +39,12 @@ theorem pr_G_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszE
   simpa [pr_G, Function.comp_def] using (continuousOn_univ.mp hcomp)
 
 theorem pr_G_hasFDerivAt {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) (t : ℝ) (x : Pos) :
+    (B : C2Profile α T f) (t : ℝ) (x : Pos) :
     HasFDerivAt (pr_G α T f t) (rieszFieldDeriv α f (flowClamp T t) x) x :=
   rieszField_hasFDerivAt hα B (flowClamp_mem B.hT t) x
 
 theorem pr_G_fderiv_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     Continuous fun p : ℝ × Pos => fderiv ℝ (pr_G α T f p.1) p.2 := by
   have hfun : (fun p : ℝ × Pos => fderiv ℝ (pr_G α T f p.1) p.2) =
       fun p : ℝ × Pos => rieszFieldDeriv α f (flowClamp T p.1) p.2 := by
@@ -61,7 +62,7 @@ theorem pr_G_fderiv_continuous {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : I
   simpa [Function.comp_def] using (continuousOn_univ.mp hcomp)
 
 theorem pr_G_fderiv_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     ∃ K : NNReal, ∀ (t : ℝ) (x : Pos), ‖fderiv ℝ (pr_G α T f t) x‖ ≤ K := by
   obtain ⟨K, hK0, hK⟩ := exists_rieszFieldDeriv_bound hα B
   refine ⟨⟨K, hK0⟩, fun t x => ?_⟩
@@ -69,7 +70,7 @@ theorem pr_G_fderiv_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRies
   exact hK (flowClamp T t) (flowClamp_mem B.hT t) x
 
 theorem pr_G_lipschitz {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     ∃ K : NNReal, ∀ t, LipschitzWith K (pr_G α T f t) := by
   obtain ⟨K, hK⟩ := pr_G_fderiv_bound hα B
   refine ⟨K, fun t => CoulombCutoff.lipschitzWith_of_fderiv_bound_of_differentiable
@@ -77,7 +78,7 @@ theorem pr_G_lipschitz {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszEx
 
 /-- Regularity of the characteristic vector field `F_t(z) = (v, E_{clamp t}(x))`. -/
 theorem pr_F_facts {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     Continuous (Function.uncurry (CoulombCutoff.vlasovField (pr_G α T f))) ∧
     (∀ t, Differentiable ℝ (CoulombCutoff.vlasovField (pr_G α T f) t)) ∧
     Continuous (fun p : ℝ × Phase =>
@@ -97,7 +98,7 @@ theorem pr_F_facts {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExpone
   linarith
 
 theorem pr_vlasov_characteristics {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) :
+    (B : C2Profile α T f) :
     ∃ φ : ℝ → ℝ → Phase → Phase, IsVlasovCharacteristicFamily α T f φ ∧
       CoulombCutoff.IsTimeDepFlow (CoulombCutoff.vlasovField (pr_G α T f)) φ := by
   obtain ⟨hFc, hFd, hDF, K, hKb⟩ := pr_F_facts hα B
@@ -131,7 +132,7 @@ theorem pr_vlasov_characteristics {α T : ℝ} {f : ℝ → Phase → ℝ} (hα 
 
 /-- Liouville: the characteristic flow of the Vlasov field preserves Lebesgue measure. -/
 theorem pr_flow_measurePreserving {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) {φ : ℝ → ℝ → Phase → Phase}
+    (B : C2Profile α T f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : CoulombCutoff.IsTimeDepFlow (CoulombCutoff.vlasovField (pr_G α T f)) φ) (t s : ℝ) :
     MeasurePreserving (φ t s) (volume : Measure Phase) volume := by
   obtain ⟨K, hK⟩ := pr_G_lipschitz hα B
@@ -139,7 +140,7 @@ theorem pr_flow_measurePreserving {α T : ℝ} {f : ℝ → Phase → ℝ} (hα 
 
 /-- The density identity along the characteristics: `f_0(z) = f_t(Φ_{t,0} z)` for `t ∈ [0,T+1]`. -/
 theorem pr_density_identity {α T : ℝ} {f : ℝ → Phase → ℝ} (hα : IsRieszExponent α)
-    (B : BaseProfile α T f) {φ : ℝ → ℝ → Phase → Phase}
+    (B : C2Profile α T f) {φ : ℝ → ℝ → Phase → Phase}
     (hφ : CoulombCutoff.IsTimeDepFlow (CoulombCutoff.vlasovField (pr_G α T f)) φ)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (z : Phase) :
     f 0 z = f t (φ t 0 z) := by
@@ -202,13 +203,13 @@ theorem pr_mp_withDensity {g : Phase → Phase} (hg : MeasurePreserving g volume
         hg.lintegral_comp (hp.indicator hS)
     _ = ∫⁻ w in S, ENNReal.ofReal (p w) := lintegral_indicator hS _
 
-theorem pr_zero_mem_interval {α T : ℝ} {f : ℝ → Phase → ℝ} (B : BaseProfile α T f) :
+theorem pr_zero_mem_interval {α T : ℝ} {f : ℝ → Phase → ℝ} (B : C2Profile α T f) :
     (0 : ℝ) ∈ profileTimeInterval T :=
   ⟨le_refl 0, by linarith [B.hT]⟩
 
 /-- **Vlasov frame (frozen statement proved).** -/
 theorem exists_vlasovFrame_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) (hα : IsRieszExponent α) :
+    (h : C2Profile α T f) (hα : IsRieszExponent α) :
     ∃ Φ : ℝ → ℝ → Phase → Phase, IsVlasovFrame α T f Φ := by
   obtain ⟨φ, hchar, hφ⟩ := pr_vlasov_characteristics hα h
   refine ⟨φ, { characteristics := hchar, pushes_measure := ?_, pushes_measure_backward := ?_ }⟩

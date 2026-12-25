@@ -2,6 +2,7 @@ module
 
 public import ChaosF.Section3.Proofs.MeetProb
 public import ChaosF.Section3.Proofs.ParamsAdmissible
+public import ChaosF.Section3.Proofs.GtFinal
 import ChaosF.Section3.GroupsDefs
 
 /-! # Part F, Section 3: the three classes of groups and their tests (L1218-1492; nodes F-G1, F-G6 to F-G9) -/
@@ -39,8 +40,8 @@ theorem groups_tests (T pad Cf cf a : ℝ) (ha : 0 < a) :
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ Ca * likelihoodScale N ∧
-          GroupClosed φ t₀ Z O ∧ ∀ O' : Finset (Fin N), O ⊆ O' → GroupClosed φ t₀ Z O' → RefTests φ t₀ β k Z m₀ K C O' := by
-  sorry
+          GroupClosed φ t₀ Z O ∧ ∀ O' : Finset (Fin N), O ⊆ O' → GroupClosed φ t₀ Z O' → RefTests φ t₀ β k Z m₀ K C O' :=
+  ChaosF.Proofs.groups_tests_proof T pad Cf cf a ha
 
 end S3
 

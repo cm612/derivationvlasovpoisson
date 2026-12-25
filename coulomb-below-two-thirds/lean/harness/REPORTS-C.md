@@ -1,0 +1,549 @@
+# Reports of Team C (written only by Team C, on the branch `team-c/main`; newest entry at the end)
+
+## 2026-12-24 20:41 UTC — first audit on 02f9360e
+
+No nodes closed in this batch. No proof files submitted, axiom checks or heartbeat overrides. The initial library build is running. These are paper checks. Exponents below are in units of 1/1000000 unless indicated otherwise.
+
+### Statement issues for the chief
+
+* **S9.launch_tests, SourceTests.witness** (LongDefs L218–224, TeX L10748–55). The Lean quantifier allows polynomial speed, but the RHS caps the entire speed factor at 1. For any fixed admissible datum, set m=1, z=(0,T'⁻¹ e₁), U=2/T', k=p. Use the second witness alternative. A bounded-speed mark visits the fast path within T'D with probability of order (T'D)². Take order 1/(T'D) disjoint observations spaced by a sufficiently large multiple of T'²D on a compact part of the path. Each position ball has mass of order (T'D)³ by volume preservation and positivity on compact sets. Conditional on this mark, a second mark meets it within T'D† at relative speed between V†/3 and V†/2 with probability of order r=T'³D†²V†⁴. Use a fixed cone and order V†/D† times separated by a sufficiently large multiple of T'D†/V†. Projection makes these events disjoint. The reverse conditional upper bound is also O(r).
+
+  Split the sample in halves. Expected edge count μ has exponent 352066−144996=207070. Disjoint edges are independent, and the expected number of overlapping pairs is O(μNr)=o(μ), so variance is O(μ+μNr). The endpoints cannot be linked to one another at W_r speed. Other group links cost O(N T'³ W_r⁶)=O(N^(-62/1000000)) conditionally. Thus with probability tending to one there are order μ disjoint ordinary singleton witnesses. O(p) deletions have exponent 100315. The stated RHS has exponent 50538 plus the κ loss (at most 10 units). This fails for both β endpoints. Replace min 1 (U^4) by U * min 1 (U^3), as in TubeCounts, or restrict U to at most 1 and use the existing enlargement for logarithmic speeds. The current launch lemma cannot supply ready_tested.
+* **S9.long_inherited** (L150). The second conjunct counts all marked labels. LaunchTests.marks counts only live D.O. The inference fails already for an initially crowded omitted cell. At k=p, V=W_r, the crowd threshold has exponent 75863/2. Put floor(p/2) omitted marks at distinct nearby positions with the same velocity in that cell. They all satisfy Marked at prefix (0,0) without contributing to LaunchTests.marks. The manuscript counts new entries (L10021–25, L10208–11). Filter by live D.O before counting. This illustrates the missing restriction without constructing all Over and Ready hypotheses.
+* **S9.long_score, long_inherited, long_tubes**. Work.Data.box covers every label and Sparse.Data.poly covers the selected set, which includes omissions. Ready.launch.speed excludes D.O. The older run can omit the same labels. Add a polynomial box at launch for all labels to Ready, for instance norm at most N², derived by exponential tails in ready_tested. Also check uniformity in ζ when applying Work.signed_score_bumps, whose constants are chosen after ζ.
+* **S7.omitted_third**, TeX L7981–8031. The sparse-shell deletion uses a count of distinct fine pairs ij with a witness k in a prescribed ball of radius L³h. Visits.ball places i in the ball. Tubes.weighted counts per k and loses the factor f_z when summed over k. Add a sparse triple test in ArrTests and its array proof giving at most Λ₁(1+Nh³ f_z L₀) pairs for each such ball and shell Λ_y<L₀, L₀=N^(20000/1000000). This weaker uniform version leaves gaps 422332 and 339738 using Tubes.row. This is a missing input to the manuscript proof.
+* **Definitions needed by proof files**. Please move S9.dm and Fω out of OmittedNodes, and S9.FinalList and setWork out of LongNodes, into a definitions module. Until then the bounded_set helpers use the unfolded integrand.
+
+### Endpoint checks
+
+* At β=7/10 and 739/1000 respectively the exponents of M are 400000 and 478000, and those of q/ε are −300000 and −261000. The omitted_step unit-column gaps (inner, outer) are (159498,200795) and (81498,122795). The other column uses (q/z²) f_z=τ and has gaps (442332,359738). The omitted_third dense gaps are (160528,79811) and (82528,1811). Both orientations cost a factor of two.
+* MarkSums count exponents (69337,125929), edge (−428744,−372152), fourth (−561103,−967725/2), third (−589430,−476246), partner −565751, slow outer −63830 and −127204. The count times h′h a_mark/R leaves (48821,3650). MultSums count exponents (−6869746/25,−3885021/25) leave (2857121/25,904821/25) after division by Dℓ. These are the same for both endpoints.
+* VisitTest.meanSharp uses D′/2, hence at most 8 times mean₂. Integration of the truncated kernel on the line gives 4/D′². With slab multiplicity R on [0,3T′] the double integral is at most 12T′R²/D′². Using S=261000 at both endpoints gives n=518326, m=97591, m_J=50602, m†=77709, ρ=−175716, χ†=35738. Margins in L10346–53 are 2724,60,22606,63,61. The forest gain at both interpolation endpoints is 60 before losses. Retain a smaller enlargement in the weighted tube construction for later sampling. FinalList.mass and long_tubes use the same enlargement.
+
+C1 is preparing history invariance, C2 the bounded-set virial estimate, C3 tube scales and C4 disjoint tuple counting. C5 next takes the far-row scale identities and C6 the positive multiplier row estimate. No conditional theorem is claimed as closed.
+
+## 2026-12-24 20:47 UTC — tuple counts and the radius of the centred row
+
+No frozen node closed. Added Section7/Proofs/ArrProbeCount.lean and Section7/Proofs/OutFarScales.lean. An independent auditor built both whole files and checked the nine declarations. arr_family_disjoint uses only propext. The other eight use propext, Classical.choice and Quot.sound. No heartbeat overrides.
+
+* C4 proved the factorial bound from a prescribed-family bound, using measurable supersets. In arr_probe_count_of_mean, hfixed still requires the probability of the intersection for each injective family to be at most (ENNReal.ofReal a * q)^k. Here q denotes the enlarged coarse-event measure and a is the probe factor. C4 next proves independence for the disjoint coarse tuples.
+* C5 proved r₀³ = qp and both exact Bernstein identities. The next file applies xt_row_final to the whole source list.
+* C1 is checking the history construction. C2 has a virial draft and is preparing the near projections. C3 has drafted the slab comparisons. C6 has drafted the multiplier row reduction. Those files are unverified. The initial ChaosF build hit a missing Group.olean while two builds overlapped and was stopped. The dependency build is continuing. No new statement changes requested since the first audit.
+
+## 2026-12-24 20:52 UTC — disjoint tuple laws and time slabs
+
+No frozen node closed. Added Section7/Proofs/ArrProbeIndependent.lean and Section9/Proofs/LngCSlabs.lean. An independent auditor rebuilt both files and checked all six public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* C4 has the product probability for measurable events on prescribed disjoint tuples. The fine-to-coarse offset argument must still establish hfixed in arr_probe_count_of_mean. Q allows an offset in slot 1 only.
+* C3 has integral coverage by truncated slabs under nonnegativity and integrability on Ioc 0 t. The application must restrict the integrand to Ioc t₁ t₂ to obtain a hit inside the observation interval.
+* C1's history files, C2's bounded-set and near-projection proofs, C3's scale bounds, C5's fixed-time row and C6's multiplier row remain unverified. The dependency build is being prioritised for Section 9 and the fixed-time row. C5 is preparing the time grid. Next work for C1 is list_visits, for C2 projection verification, for C3 slab localisation, for C4 offset transfer and for C6 the correction impulse.
+
+## 2026-12-24 21:01 UTC — selected offsets and localised slab bounds
+
+No frozen node counted in this batch. Added Section7/Proofs/ArrProbeShift.lean and Section9/Proofs/LngCScales.lean, LngCLocalise.lean. The auditor rebuilt all three and checked 21 declarations including private helpers. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides.
+
+* C4 proved the Tonelli bound when just the selected labels are shifted, under a product density, its translation bound, unit support and measurability of the event. Next is the measurable envelope for arbitrary Q, using the measurable Q′ and almost every reverse translation, then the probe volume bound.
+* C3 proved the slab length, cutoff and width comparisons and the localised integral inequality. It still requires the full slab cap and the implication from positive integrand to simultaneous hit. The mesh comparison uses the unexpanded width. In the slow branch B = Lv aU, so to apply LOk later one must increase the counting speed to Lv U and include its cost. Next is shell integrability.
+* The three history proof files build and the auditor checked all 67 declarations. Whole LongNodes verification is pending. C1 is checking the visit grid. C2 is checking the projection proof and the current set at a prefix. C5 has drafted a mesh argument. C6 has drafted the correction impulse estimate and next needs to absorb the row bound in the denominator. No new frozen statement changes requested.
+
+## 2026-12-24 21:05 UTC — two independently verified Section 9 nodes
+
+| Node | Exact closing term |
+|---|---|
+| S9.exists_long_history | `ChaosF.Proofs.lngA_exists_history_proof hN D hD hk` |
+| S9.near_projections | `ChaosF.Proofs.omi_near_projections χ hχ T pad Cf cf` |
+
+Both full node files built under independent audit. Their frozen statements and hypotheses are unchanged. Each public theorem uses exactly propext, Classical.choice and Quot.sound. Neither depends on an open statement. No heartbeat overrides. The five allocated files have 73 remaining placeholders, 19 in LongNodes and 5 in OmittedNodes. No new statement issues.
+
+* Added Section9/Proofs/LngALocal.lean, LngAClosed.lean and LngAExists.lean. The history proof uses the earliest closed event, marking priority at ties, and strict growth of the set of entered labels. The hypothesis hk is retained but the construction works without it. All 67 declarations passed the axiom check.
+* Added Section9/Proofs/OmiProjection.lean. The spatial integral is at most 12π times the near radius, with both centering terms bounded before choosing the environment. The six declarations passed the axiom check.
+* Added Section9/Proofs/LngBMembers.lean and LngCShell.lean. All their declarations passed the axiom check. Prefix membership agrees with the full current set strictly before the prefix time. Shell integrability uses positive padding and the upper padded-window bound. The shell support lemma extracts an actual contact from positive impulse density.
+* C1 next applies the visit grid. C2 has a bounded-set proof awaiting virial dependencies. C3 needs the slab capacity estimate. C4 is working on the measurable reverse-shift event. C5's OutFarRow and OutFarMesh have built and passed local axiom checks. OuterNodes still needs its full build and audit. C6's two drafts await the predictor dependencies. The broader ChaosF dependency build is running.
+
+## 2026-12-24 21:08 UTC — fixed-time row, mesh and visit grid
+
+Two nodes closed cumulatively. No additional node counted here. Added Section7/Proofs/OutFarRow.lean and OutFarMesh.lean, and Section9/Proofs/LngAVisitGrid.lean. The independent auditor built all three and checked all eleven public declarations. Only propext, Classical.choice and Quot.sound occur. No heartbeat overrides or new statement issues.
+
+* The auditor applied `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` to a separate exact copy of the frozen statement. There are no open hypotheses. Whole OuterNodes verification is pending the Part D dependencies. C5's time interpolation requires a row modulus, the reference law and the speed event.
+* C1's long visit grid has cardinality plus one at most (2N)^(40m+62), and the mean loss is at most 128. The next step is to retain the additive endpoint errors needed at the cutoff in meanSharp. The sample count is still required.
+* C2 awaits virial imports. C3 needs the slab capacity argument. C4 is verifying the reverse-shift estimate. C6 is checking absorption of the multiplier rows. The full dependency build is still running.
+
+## 2026-12-24 21:19 UTC — reference interpolation, reverse shifts and multiplier scales
+
+No new frozen node counted. Two closed cumulatively. Added Section7/Proofs/ArrProbeEnvelope.lean, ArrProbeMesh.lean, OutFarSpeed.lean, OutFarLip.lean, OutFarModulus.lean and PthScales.lean. Exposed the threshold and sum identity in OutFarRow.lean and strengthened the rounding bounds in Section9/Proofs/LngAVisitGrid.lean. Independent slot builds and axiom checks passed. Only propext, Classical.choice and Quot.sound occur. No heartbeat changes or new statement issues.
+
+* C1 now retains endpoint containment and the additive errors 2ε and 3ε for the length and width. The resulting relation was checked against ld_Rel. C1 is deriving the concentration bound for single labels.
+* C4 proved the reverse-shift estimate under the translated density bound and a uniform shifted-event probability on the enlarged event. The new time grid has at most 202 R/z points for a set of diameter at most 100 R/w. Empty and singleton sets are allowed. Application still requires the density, support, measurability and fixed-time volume estimates.
+* C5 has a speed event with launch velocities at most N² and position change at most N^(-5) across a mesh interval. For a bad set of probability at most d³ the mean of the truncated force changes by at most (2C+32)d under the paired displacement bound, with C the spatial modulus coefficient. The grid and row assembly are being checked.
+* C6 has the numerical absorption for the denominator. The multiplier and impulse drafts await predictor dependencies. C2 awaits the virial build. C3 next needs capacity estimates on the slabs. The full library build continues.
+
+## 2026-12-24 21:25 UTC — reference grid and visit probabilities
+
+No new closure. Two nodes closed so far. Added Section7/Proofs/OutFarChange.lean, OutFarGrid.lean, OutFarRef.lean and Section9/Proofs/LngAVisitMass.lean. Independent joint slot build and 17 axiom checks passed, using only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C5's out_far_centred_ref checked against the frozen signature. It spends a+2 on individual times, a+1 on the grid and on the speed event, then intersects at a. Both far rows await a build of OuterNodes.lean with its predictor dependencies.
+* C1's rounded visit catalogue has mass bounded by 128 times the sum of the means times a uniform constant and Lv⁴. Next is the simultaneous ordinary one-list visit estimate. C2 is bounding the difference of two absolute exterior means. The physical displacement estimate and the single-label and cutoff concentration files are under review.
+* C3 still needs the slab capacities, C4 the probe volume application, C6 the predictor imports for unclipped. The full build continues.
+
+## 2026-12-24 21:27 UTC — physical motion, absolute rows and single-label counts
+
+Two nodes closed cumulatively, no additional node in this batch. Added Section9/Proofs/LngAVisitCount.lean, OmiAbsEvent.lean and OmiPhysical.lean. Independent slot build, import and axiom checks passed. The six public results use only propext, Classical.choice and Quot.sound. No new open theorem hypotheses, heartbeat changes or statement issues.
+
+* C1's count handles arbitrary events in a polynomial catalogue, with the constants fixed before the sample size, law and events. Next is its application to all ordinary visits. C2 has the D-cutoff fluctuation estimate with d-scale error for d ≤ D ≤ 1. Next are the annular and absolute row bounds on the same event. With speed at most N² at a test, displacement is at most the fifth power of the charge over the following mesh interval.
+* C5 is extending the far-row comparison to two configurations with prescribed position increments. C3 and C4 next need the capacity and volume applications respectively. C6 awaits predictor imports. The full build is still running.
+
+## 2026-12-24 21:32 UTC — one-list visits and sampled exterior estimates
+
+Two frozen nodes closed cumulatively, none newly closed. Added Section9/Proofs/LngAVisitOne.lean, OmiAbsMean.lean, OmiAbsRows.lean and OmiMesh.lean. Generalized Section7/Proofs/OutFarChange.lean and exported out_grid_inter from OutFarRef.lean. Independent slot build and 16 axiom checks passed, with only propext, Classical.choice and Quot.sound. No new open hypotheses, options or statement issues.
+
+* C1 proved the ordinary first conjunct of OneVisit at the quantifiers of list_visits. The exponent costs are κ/2 for the simultaneous count, κ/5 for enlargement and 3κ/10 for the fixed coefficient. Secondary visits, TwoVisit and VelVisit remain. Next is sharp truncation for force_tests.
+* C2's annular mean and simultaneous absolute rows allow 2d ≤ D ≤ 1. The left-endpoint mesh in omi_tested allows mt = 11. Next is the assembly of far_rows. C5 extended the comparison to arbitrary nearby samples, with the reference flow transporting the law. The fixed-time application is under review.
+* C3 and C4 next need the capacity and volume applications. C6 awaits the predictor imports. The full build continues.
+
+## 2026-12-24 21:34 UTC — far_rows closed
+
+Three of 75 closed. In Section9/OmittedNodes.lean the closing term for S9.far_rows is `ChaosF.Proofs.omi_far_rows T pad Cf cf a ha`. Independent audit passed on the frozen statement, hypotheses, whole-file slot build and axiom checks of the node and helper. Only propext, Classical.choice and Quot.sound. No open-node assumptions or heartbeat changes. The four other open slots in this file still issue warnings.
+
+Added Section7/Proofs/OutFarSample.lean and Section9/Proofs/OmiTransfer.lean, OmiSample.lean, OmiScales.lean and OmiFar.lean. The proof unfolds dm inside the helper. It takes D = 12 scTau, with D/6 exactly the upper annulus radius. Displacement ≤ q⁵ costs at most a factor four on the force. The sample event is uniform in the selected subsets. The constants are 12 times the sample constant, m = 0 and mt = 11, with the threshold fixed before the environment. The integral lemma proves the upper bound and does not separately assert integrability.
+
+* C1 and C5 have provided the sharp cutoff comparison and sampled smooth-row ingredients for force_tests. Assembly is in progress. C2 next needs the mixed-pair bound. C3 and C4 next need the capacity and probe volume applications. C6 awaits predictor imports. The unverified bounded_set draft now names its integral helper omi_virial_integral to avoid a name collision.
+* No new statement issues. The full build continues.
+
+## 2026-12-24 21:38 UTC — force_tests closed
+
+Four of 75 closed. S9.force_tests in Section9/LongNodes.lean closes with `ChaosF.Proofs.lngA_force_tests T pad Cf cf a ha`. Added Section9/Proofs/LngAForceSharp.lean, LngAForcePoint.lean and LngAForceTests.lean. The independent audit passed the frozen statement comparison, entire LongNodes build, imports and axiom checks for all three public helpers and the node. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Eighteen open proofs remain in LongNodes.
+
+The sharp cutoff error is supported on [b/4,b]. The absolute sample with radii b/4 and 6b covers it with a factor 16. The constants mc = 0, mt = 11 and C₁ = A + 16B precede the environment and N. Restricting the pointwise bounds to each long interval gives both tests.
+
+* C1 is working on the initial box containing a secondary group. C2 is separating mixed pairs into current, displaced and regular contributions. In particular the crossing estimate excludes displaced partners, whose impulse must be included explicitly. C3 still needs slab capacities and C4 the probe volume application. C5's reference proofs and C6's multiplier drafts await the predictor imports. The full build continues.
+
+## 2026-12-24 21:41 UTC — secondary group geometry and mixed impulse budget
+
+Four frozen nodes closed cumulatively. No new node in this batch. Added Section9/Proofs/LngAGroupBox.lean, OmiMixedPoint.lean and OmiMixedScales.lean. Exported pth_log_small in Section7/Proofs/PthScales.lean. Independent slot build and axiom checks passed, with only propext, Classical.choice and Quot.sound. No open theorem assumptions, heartbeat changes or new statement issues.
+
+* C1 obtained the launch box by summing along a simple path of length bounded by the group size. Next is the secondary witness estimate.
+* C2 separated the mixed contributions at each time. Pre-entry displaced partners are counted in the opposite order in displacedImpulse. The uniform power saving before logs in the crossing bound is 9/1000, attained for the time term at β = 739/1000. The budget takes c = min (r.c/2) (1/250). Integration and block assembly remain.
+* C3 next needs slab capacities. C4 is combining the probe meshes with fixed-time volume bounds. C5 and C6 await predictor dependencies. The full build continues.
+
+## 2026-12-24 21:48 UTC — mixed_pairs closed
+
+Five of 75 closed. S9.mixed_pairs in Section9/OmittedNodes.lean closes with `ChaosF.Proofs.omi_mixed_pairs T pad Cf cf r hr`. Added Section9/Proofs/OmiMixedInt.lean, OmiMixedSplit.lean, OmiCrossCost.lean, OmiMixed.lean and LngCFlatten.lean, and Section7/Proofs/ArrProbeUnion.lean. Independent auditors verified the frozen statement, the whole OmittedNodes build, declarations and axiom sets. Only propext, Classical.choice and Quot.sound. No new open hypotheses, heartbeat changes or statement issues. Three open slots remain in OmittedNodes.
+
+The integral split stops each crossing at the minimum of the block duration and the individual entry time. The displaced contribution uses RegularBounds.displaced, and Run.Valid supplies group closure via the physical block. The result takes c = min (r.c/2) (1/250).
+
+* C1 next needs secondary witness probabilities. C2 is proving the velocity integral representation for long_regular. C3 obtained a single indexed family preserving weight and hit bounds, and still needs the per-slab capacities. C4 obtained the grid union factor (202 C (z/R)²)^k including k = 0, and needs the fixed-time volume estimate. C5 and C6 await predictor imports. The full build continues.
+
+## 2026-12-24 21:52 UTC — chief's revisions and PathNodes audit, first part
+
+Merged b1c201db. The latest statement files and ours were compared byte for byte after removing the three new proof terms and imports. No statement drift. Two closures are already on main. The additional three passed the independent audits reported above before this merge. The rebuild after changes to MixedDefs, FrameDefs and LongDefs is in progress. No new closure here.
+
+Two gaps in applying the outer restart argument, for the chief and the signed-test writer. These are not counterexamples to the deterministic PathNodes statements.
+
+1. RestartDefs.yv and SignedNodes.hat_tests translate even on a zero multiplier row. At L9561–9575 the translated tests are restricted to positive multipliers. Neither shift_small nor q_derivatives bounds Q on an identically zero row. A near-stationary source can cost q τ²/R³ = N^(305369η) before capping, so the nominal derivative bound (Δ₀/R) B can grow as N^((412243/2)η). The substitution estimate on this branch is missing. Proposed correction: use the original predictor when the initial multiplier vanishes in yv and hat_tests and combine the original and positive translated tests. This preserves the weighted works and Active comparisons. Leave dzQ, Qhat and the signed increment unchanged.
+2. SignedNodes.path_data_outer provides separate path and signed lists. During S6.outer_restart restoration, S6.pair_cap bounds F.work and shift_small applies to the path list. For labels on the signed list outside the path list the translated increment still needs a cap. Carry the hatted Coarse witness of sign_matchings through a strengthened signed-sum helper and path_data_outer, or return a uniform per-label absolute increment cap on the signed list from matching coverage, incr_mean and signed_support. A common-list bound needs the additional O_L(P_I s_*²) allowance, which may exceed tiny at the upper endpoint.
+
+The profile constants allow plateau 3.1 and support 3.9 from 3.2 and 3.8 with offset 0.1. For merely measurable profiles take approximate suprema at L8210. Shift sign, backward term and direct factor two agree. Gains in units of η (inner, outer) are (19972,81241/2) for coefficients, (59,41356) at the direct boundary, and at least 20766 for omitted suffixes. Omitted-step unit-column gains are (159498,200795) at β = 7/10 and (81498,122795) at 739/1000. Dense omitted-third gains are (160528,79811) and (82528,1811). Sparse column gains retaining L₀ are (422332,339738). Deletion gains are (148769,24878).
+
+C1 next needs secondary probabilities. C2 and the coordinator are deriving the pre-attainment estimate in long_regular. C3 needs the slab capacity with the speed enlargement in the slow branch. C4 needs the fixed-time volume application. C5 and C6 await predictor imports.
+
+## 2026-12-24 21:55 UTC — PathNodes audit, second part
+
+Paper audit only. No new closure. Both auditors identified the zero-multiplier issue in the preceding report independently. Two additional application issues for the chief and the signed-test writer:
+
+* SignedNodes.q_derivatives L112–115. TeX L8983 and L9038 allow logarithmic losses on B₀ in d′ ≤ O(B₀ Δ₀). The first conjunct asks for C′ N^(-2ζ) Δ₀, but Coarse.rows permits C log^m(2N) capped entries. The issue is summing their individual bounds without that factor. A candidate obstruction is a cluster of floor(log N) identical marks k crossing i at b₁ with speed 100 N^(2ζ) g, j and other marks distant, α = a = 0, b₁ = h₁, θ = T′ = τ, and S universal. The crossing estimates give N^(2ζ) Lᵢₖ ≤ (2+π)/100 + o(1), Hᵢₖ of order N^(-2ζ)/200, and an incoming impulse of order q/(r u) at r = d₊/λ, large enough to saturate the T₀ cap. This suggests d′ at least of order log N N^(-2ζ) Δ₀. This is a scaling obstruction and has not been checked as a full Lean counterexample. Add a logarithmic power to the first RHS, or replace gz (-2) by gz (-1).
+* SignedNodes.cur_shift L205–209. The hypothesis requires avoidance by every target in S₀ against S₀ᶜ. PathData.annulus supplies it only on S. Taking S instead would add sources in S₀ ∖ S. A chain i–k–l with S = {i}, S₀ = {i,k}, both adjacent distances below d₊ and il above d₊ shows the failed implication. Introduce separate targets S ⊆ S₀, retain prices and near-edge sources on S₀, require avoidance only on S against S₀ᶜ and conclude on S ∖ O (L7633–7638 and L9750–9764).
+
+For propagation, PropSums.ext covers extA i + extA k without the extra L.sq. Use a stronger internal refined_pointwise omitting L.sq since farImp already subtracts the exact field and the annulus can be paid by bn. A direct bound of that extra term loses 379399/2 outer and 90959 inner in η units. For mark_dev_outer use StepList.capped, splitting Bker at one. Keep a partial exterior impulse estimate for marker_excess. The enlarged marker ball can be covered by O((h′/h)³) balls. The signed-list allowance P_I s_*² must be retained up to aggregation since p₊s_*² exceeds ph by 18816η at β = 739/1000.
+
+Exact positive exponent gaps in units of η, outer then inner, at both endpoints: exterior and near propagation (21377/2,109429), matrix (108301,408834), repeated edge (137756,298442), marker exterior (3650,48821), marker fourth edge (133927/2,159499), multiplier count (904821/25,2857121/25), direct pair (100315,100315). Section 8 at β = 7/10 then 739/1000: signed variance (78058,58), s_*² 𝒮 (3787423/50,111/2), current shift variance (78895,895), current cap (39120,120). No changes to other teams' files.
+
+## 2026-12-24 21:56 UTC — velocity estimates on long blocks
+
+No new closure. Five verified so far, with the post-merge rebuild of LongNodes and OmittedNodes still running. Added Section9/Proofs/LngBStops.lean, LngBForce.lean, LngBMotion.lean, LngBVelocity.lean, LngBError.lean and LngBForceScale.lean. Independent slot build and axiom checks on 20 declarations passed. Only propext, Classical.choice and Quot.sound, no open-node hypotheses, heartbeat changes or additional statement issues.
+
+The bounds hold through equality at entry and attainment. The signed error gains 60945η against xe after integration. The evaluation error has coefficient at most 1/8. The velocity bound uses D.tf < pad, eventually implied by Physical.range. C2 is estimating internal crossings. C1 is adapting the meeting probability to the longer horizon. C3 needs per-slab capacities, C4 needs the fixed-time probe volume application, C5 and C6 await the predictor imports.
+
+## 2026-12-24 22:06 UTC — group charges and meeting costs
+
+Five nodes closed so far, no new node in this batch. The post-merge slot build of both Section 9 statement files passed (18866 jobs), the frozen comparison passed and the five closed nodes again printed only propext, Classical.choice and Quot.sound.
+
+Added Section9/Proofs/LngABoxCost.lean, LngAMeet.lean, LngBAttain.lean, LngBGroupImpulse.lean, LngBProjection.lean, LngBSeparated.lean and LngBGuardScale.lean. Independent joint build and axiom checks passed on all 12 public declarations. Same three axioms only. No open-node hypotheses, heartbeat changes or new statement issues.
+
+The box cost uses −1000062η ≤ −1. The meeting exponent is −1175716η = xrho − 1. The attainment estimate gives C = 4 on [xe,xD], including the endpoint time. The internal crossing estimate is 16πq/(εU). For both guards the exponent margins are 44785η and 5785η at β = 7/10 and 739/1000, before absorbing 1/1000. C1 is proving the secondary chain estimates, C2 the strong-group scale. C3 needs slab capacities, C4 the fixed-time probe volume, C5 and C6 the predictor dependencies. Full library build continues.
+
+## 2026-12-24 22:12 UTC — conditional long regularity
+
+Five closed, no new node closure. Added Section9/Proofs/LngAChain.lean, LngBBarrier.lean, LngBOrdinary.lean, LngBSubsystem.lean, LngBExterior.lean, LngBPair.lean, LngBStrongScale.lean, LngBStrong.lean, LngBRegular.lean and LngCBudget.lean. All ten slot builds passed independent review, as did axiom checks for 16 public lemmas and the conditional assembly. Only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+An independent scratch check of the frozen long_regular conclusion passed with the explicit hypothesis hvir of Section3/Proofs/RegSystemVirial.lean L336–342 and the term `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong hvir) ζ hζ T pad Cf cf`. The intended input is the proved sv_projected_virial, whose dependencies are still building. No other extra hypothesis. The constants are m₁ = 0, κ₀ = 1, C = 4. Zero common acceleration suffices because the absolute exterior estimate costs O(D + L^m T) per label. The square-root margins are 21338η and 1838η at the two β endpoints. C1 is extracting disjoint secondary tuples, C2 proving the ball count for long_occupation, C3 combining local capacities. C4 needs the probe volume application. C5 and C6 await predictor dependencies.
+
+## 2026-12-24 22:26 UTC — both one-visit estimates
+
+Five nodes closed, no new closure. Added Section9/Proofs/LngAExtract.lean, LngATuple.lean, LngASelection.lean, LngASecondaryMass.lean, LngASecondary.lean, LngAOne.lean, LngAVelBox.lean, LngBBall.lean, LngBFarOccupation.lean, LngBOccProjection.lean, LngBLaunchSep.lean, LngBSlow.lean and LngCMulti.lean. Independent joint build (18812 jobs) and axiom checks on 17 public lemmas passed. Only propext, Classical.choice and Quot.sound, no additional open-node inputs or heartbeat changes. No new statement issues.
+
+lngA_one proves the exact OneVisit conjunct of list_visits, simultaneously for the ordinary and secondary counts. The loss before constant absorption is 7κ/10. LngCMulti assumes the local capacity and pointwise covering estimates. C1 is treating velocity-restricted visits. C2 has the slow-pair and projection bounds and needs the short-window estimates. C3 needs the slab capacity construction, C4 is transferring the shift probability, C5 and C6 await the predictor dependencies. The full build continues.
+
+## 2026-12-24 22:36 UTC — prescribed velocity tests and occupation integrals
+
+Five nodes closed so far, no new closure. Added Section7/Proofs/ArrProbeLaw.lean and OutAffineCut.lean and Section9/Proofs/LngACatalogue.lean, LngASingle.lean, LngAVelMass.lean, LngAVelGrid.lean, LngAVelApprox.lean, LngAVelScale.lean, LngBOccSum.lean, LngBOccVel.lean and LngBVariation.lean. Independent joint slot build and axiom checks for all 23 declarations passed. Only propext, Classical.choice and Quot.sound. No open-node inputs, heartbeat changes or new statement issues.
+
+Velocity rounding costs 16 for the list, with 17κ/20 spent in total before constant absorption. The occupation bounds are 2π|S|ε/V for fast candidates and m₀|I| + 4π|S|²ε/Wᵣ for slow ones. LngBOccVel takes a velocity guard and sufficient padding. LngBVariation uses a pointwise exterior occupation bound. C1 is treating two visits. C2 needs the short-window scale estimates, C3 the slab capacity construction. C4 needs the shifted-event bound, C5 the affine cover, C6 the predictor imports. The full library build remains in progress.
+
+## 2026-12-24 22:44 UTC — velocity visits and the two-list estimate
+
+Five closed, no new closure. Added Section7/Proofs/OutAffineMax.lean and Section9/Proofs/LngAVelVisit.lean, LngATwoMass.lean, LngASharp.lean, LngADiscretise.lean, LngBOccBound.lean, LngBOccScale.lean, LngATwoScale.lean, LngAJoint.lean and LngATwoApprox.lean. Independent joint slot build (18826 jobs) and checks of 16 declarations passed. Only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+lngA_vel_visit gives the exact VelVisit conjunct. The two-list estimates use the sharp factor 27/8 and a discretisation with k = ⌈κ⌉₊. The choice δ = N^(-3/5) gives variation margins 79685η and 1685η at the two β endpoints. The instantaneous occupation estimate assumes position tracking. OutAffineMax uses an interior touching test. No extra open-node inputs. C1 is treating the trivial two-list cases, C2 the slow candidate count, C3 needs slab capacities, C4 the shifted-event bound, C5 the rest of the affine cover and C6 the predictor imports. The full build continues.
+
+## 2026-12-24 22:54 UTC — list_visits closed
+
+Six nodes closed in total. Closed Section9/LongNodes.lean list_visits with `ChaosF.Proofs.lngA_list_visits T pad Cf cf a ha m₀ m κ hκ`. No extra hypothesis. The independent auditor compared the entire file with the frozen copy and compiled the node and its helper against the separate signature. Whole-file slot build and all eight helper builds passed (18948 jobs in the independent run). All 15 public helper lemmas and the node use only propext, Classical.choice and Quot.sound. No heartbeat changes or new frozen statement issues.
+
+Added Section9/Proofs/LngATwoUnion.lean, LngATwoGrid.lean, LngATwoTrivial.lean, LngATwoPay.lean, LngATwoVisit.lean, LngAVisits.lean, LngBOccClose.lean and LngBOccFew.lean. The proof keeps meanSharp and the secondary multiplier, pays for the separation entry and rounding error out of p/L, and intersects the three samples at confidence exponents a+1, a+2, a+2. The occupation helpers use explicit tracking and displacement bounds.
+
+C1 is proving the source encounter cost for list_pairs, with the actual enlarged radius K*y. C2 is handling fast trajectories for long_occupation. C3 needs the slab capacities, C4 shifted events, C5 the affine cover and C6 the predictor imports. The full library build continues.
+
+## 2026-12-24 23:00 UTC — disjoint partners and the source radius
+
+Six nodes closed so far, no new closure. Added Section9/Proofs/LngAApart.lean, LngAPartnerSelect.lean, LngAPartnerChain.lean, LngAPartnerScale.lean, LngAPartnerGrid.lean, LngAPartnerPay.lean, LngASourceMass.lean, LngBOccNear.lean, LngBOccLocal.lean, LngBOccQuick.lean and LngBOccPartition.lean. Independent joint slot build and checks on 21 declarations passed, only propext, Classical.choice and Quot.sound. No open-node inputs, heartbeat changes or new frozen statement issues.
+
+The two secondary witness classes give disjoint triples and disjoint quadruples separately. The two tolerances cost K^10 = N^(κ/2), leaving κ/4 for constants after counting. The source estimate uses width K*y, hence K^4, under K*y ≤ D'/4. Occupation on each short interval still takes tracking, displacement, velocity variation and the far bound. C1 is proving source measurability. C2 is partitioning at high speed. C3 needs slab capacities, C4 shifted events, C5 the affine cover, C6 the predictor imports. Full build in progress.
+
+Merged 79c0144b. No umbrella Mathlib imports remain among the Team C proofs. In response to the new orders, the two independently signature-checked OuterNodes terms ready for whole-file testing by the chief are `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` (OutFarRow) and `ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha` (OutFarRef). The projected virial term for long_regular is `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf` with LngBRegular, LngBStrong and Section3/Proofs/RegSystemVirial. The latter has been checked here only with the exact virial signature as an input. Both predictor and virial dependencies are still building locally. None of these three is counted in the six.
+
+## 2026-12-24 23:45 UTC — centre estimates, occupation loss and affine chord
+
+Six nodes counted. No new node in this push. Added Section9/Proofs/LngACentreGrid, LngACentreMass, LngBOccLoss, LngCBoxHit and Section7/Proofs/OutAffineChord. These five modules built and all nine declarations checked with #print axioms have only propext, Classical.choice and Quot.sound. No open-node hypotheses or local heartbeat increases in this batch. The affine chord argument assumes a touching branch with nonnegative second derivative. The occupation error fits within N^(-3/5). No new statement issue.
+
+Five more closures passed independent comparison and a separate complete-file Lean build with the following terms. The isolated path reused some prior Section 3 and Level 0 objects, so these are pending the current Lake rebuild and are not included here.
+
+* list_pairs uses `ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ`.
+* list_forest uses `ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ`.
+* long_regular uses `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf`.
+* long_occupation uses `ChaosF.Proofs.lngB_occupation long_regular ζ hζ T pad Cf cf`.
+* bounded_set uses `ChaosF.Proofs.omi_bounded_set m₁` uniformly in the cutoff.
+
+All five had only the three standard axioms in the isolated check. The current build flagged edits during compilation of OmiBounded and LngABoxCost. A second pass is queued. C1 is bounding simultaneous disjoint tuples for the launch tests. C2 is comparing the two exterior cutoffs using pointwise ball counts in the annulus. C3 is proving the strong-group mass bound, then returning to capacities. C4 needs the shift events, C5 the convexity of the sums of top projections, C6 the predictor dependencies. The Section 7 dependency build is still running.
+
+## 2026-12-25 00:10 UTC — four further Section 9 closures
+
+The 00:04 order arrived after the isolated checks and the regular Lake rebuild. The rebuild completed all 10454 jobs, including both full Section 9 node files. The independent check compared the statements and hypotheses with the earlier main, built both files and checked the terms. All eleven Section 9 closures and 94 declarations in the helper batch printed only propext, Classical.choice and Quot.sound. No open-node hypotheses remain in these terms. No heartbeat increases. No new statement issue.
+
+* list_pairs uses `ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ`.
+* list_forest uses `ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ`.
+* long_occupation uses `ChaosF.Proofs.lngB_occupation long_regular ζ hζ T pad Cf cf`.
+* bounded_set uses `ChaosF.Proofs.omi_bounded_set m₁`.
+* long_regular, also closed upstream, uses `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf`.
+
+The chief also closed far_centred_row with `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` and far_centred_ref with `ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha` on main. This gives 13 closures including those two. Our Section 7 dependency build is still in progress. The change of FrameDefs to import MixedDefs on incoming main was not in the above build. We will recheck after merging.
+
+Added in Section9/Proofs — LngACentreUnion, LngACentreVisit, LngAForest, LngAForestChain, LngAForestGrid, LngAForestLoss, LngAForestMass, LngAForestProb, LngAForestRoot, LngAForestSum, LngAForestTypes, LngALaunchClose, LngALaunchCover, LngALaunchMean, LngALaunchPack, LngALaunchRare, LngALaunchSize, LngALaunchTubeBall, LngAPairs, LngAPartnerCount, LngAPartnerMass, LngAPartnerVisit, LngASlow, LngASlowMass, LngASlowRare, LngASlowTree, LngASourceApprox, LngASourceBound, LngASourceCode, LngASourceCount, LngASourceGrid, LngASourceMeas, LngASourceRound, LngASourceScale, LngASourceUnion, LngASourceVisit, LngBExtPre, LngBExtShell, LngBExtShellScale, LngBExtSplit, LngBOccGlobal, LngBOccHigh, LngBOccShort, LngBOccWindow, LngBOccupation, LngCForestDet, LngCForestTree, LngCLaunchCut, LngCLaunchReach, LngCLaunchSlow, LngCSlowDet, OmiBounded. Updated LngABoxCost, LngAMeet and LngBRegular.
+
+C1 continues the three slow encounter witness counts. C2 is bounding old regular crossings for long_exterior. C3 is finishing the phase-centre count and returns to slab capacity. C4 continues shift events, C5 top projection convexity, C6 predictor imports. Subsequent isolated results will be identified separately as requested.
+
+## 2026-12-25 00:26 UTC — launch_tests, isolated check only
+
+The closing term is `ChaosF.Proofs.lngA_launch_tests T pad Cf cf a ha m`. Import `ChaosF.Section9.Proofs.LngALaunchTests`. This push contains the proof modules for the chief to build and wire. It leaves LongNodes untouched. Thirteen nodes counted pending confirmation of this one.
+
+The isolated whole-file check with the term in LongNodes passed. The node and all 94 helper declarations checked with #print axioms use only propext, Classical.choice and Quot.sound. No hypotheses from open nodes, no heartbeat increases and no new statement issue. The isolated environment used prior dependency objects and the two Part D phase-tail proofs needed by GtSpeed in advance of the full Cap import. The regular Lake rebuild is in progress. An earlier build reported a missing import for Fintype.card_embedding_eq and we added Mathlib.Data.Fintype.CardEmbedding.
+
+The group bound is 40000. The omission constant precedes κ and CR. The ordinary, secondary and strong tubes, launch balls, slow components, all three source witness patterns and the centre count are simultaneous after whole-group closure. The auxiliary `lngA_launch_up` allows larger mc for ready_tested.
+
+Added in Section9/Proofs — LngABallMean, LngABallScale, LngABatch, LngABatchCount, LngABatchProb, LngABatchSum, LngABatchTuple, LngACentreLine, LngAClassify, LngAColourAll, LngAColourBoth, LngAColourGrid, LngAColourMass, LngAColourTest, LngALaunchMain, LngALaunchSpeed, LngALaunchTests, LngALineMass, LngALineRound, LngAMarkExp, LngAMarkField, LngAMarkGrid, LngAMarks, LngASources, LngAWitness, LngAWitnessChain, LngAWitnessCount, LngAWitnessEdge, LngAWitnessEmbed, LngAWitnessGrid, LngAWitnessMass, LngAWitnessPack, LngAWitnessRaw, LngAWitnessScale, LngAWitnessSec, LngAWitnessSupport, LngAWitnessTypes, LngCBallRanges, LngCBatchDet, LngCColourTube, LngCLaunchAbsorb, LngCLaunchBall, LngCLaunchBalls, LngCLaunchCentre, LngCLaunchFibre, LngCLaunchLineScale, LngCLaunchLinear, LngCLaunchNear, LngCLaunchOne, LngCStrongMass.
+
+C1 is combining the list events for ready_tested. C2 is integrating the old-block regular-pair terms for long_exterior. C3 is bounding the catalogue of slab starts before returning to capacities. C4 continues shift events, C5 top projection convexity and C6 the predictor estimates. The Section 7 dependency build is still in progress.
+
+## 2026-12-25 00:37 UTC — ready_tested, isolated check only
+
+Import `ChaosF.Section9.Proofs.LngAReadyTested`. The one-line closing term is `ChaosF.Proofs.lngA_ready_tested T pad Cf cf a ha m₁ κ₀ hκ₀ 𝒵₀ h𝒵`. Proof files only for the chief to compile and wire. Thirteen closures confirmed so far. The local Lake rebuild of LongNodes and OmittedNodes at 7c097ce7 passed with standard axioms on the eleven completed Section 9 nodes.
+
+Added in Section9/Proofs — LngAReadyBox, LngAReadyGrid, LngAReadyLen, LngAReadyLists, LngAReadyPhysical, LngAReadySample, LngAReadyTested, LngCReadySlabs. The isolated whole-file check and independent audit passed. The node and all 11 helper declarations report only propext, Classical.choice and Quot.sound. This check used the actual Part D Cap with the launch dependency rebuild still in progress. Official Lake build pending. No extra hypotheses, heartbeat increases or new statement issues.
+
+The proof uses real k = P.CR * likelihoodScale N as permitted by the statement. The finite catalogue covers each long start and every slab start up to its endpoint. Each event supplies the launch tube bound there. Force events and the all-label box are intersected with the required confidence losses.
+
+C1 handles the deferred integral and C2 the old-block envelope for long_exterior. C3 continues capacity estimates, C4 shift events, C5 top projections and C6 the predictor estimate.
+
+The chief confirmed launch_tests on main at 00:35 UTC as this report was being prepared. Fourteen Team C closures confirmed.
+
+## 2026-12-25 00:45 UTC — long_exterior, isolated check only
+
+Import `ChaosF.Section9.Proofs.LngBLongExterior`. Closing term `ChaosF.Proofs.lngB_long_exterior ζ hζ T pad Cf cf r hr`. Proof files only for the chief to build and wire. Fifteen closures confirmed on main including ready_tested.
+
+The independent audit and isolated whole-file check passed. The node and 39 public helper declarations report only propext, Classical.choice and Quot.sound. No hypotheses on open statements, no increased heartbeat limits and no new statement issues. Official Lake verification of this batch is pending. The local build of OuterNodes stopped because the file changed during the build and is being rerun.
+
+The comparison uses the fixed prefix and the moving set separately. It includes partial old blocks and handles entry ties by integrating over open intervals. One valid constant is 48 * r.C * r.CR + 30 * r.CR + 28, independent of Cs. At the upper endpoint the small internal projection margin is 623/1000000.
+
+Added in Section9/Proofs — LngAExtCompare, LngAExtDeferred, LngAExtIntegral, LngAExtLengths, LngAExtPoint, LngAExtSplit, LngAExtTail, LngAExtTailSum, LngAExtTrack, LngBExtBefore, LngBExtBlock, LngBExtCost, LngBExtCover, LngBExtCross, LngBExtEnvelope, LngBExtFar, LngBExtFarWindow, LngBExtFloor, LngBExtInternal, LngBExtOld, LngBExtProject, LngBExtRegular, LngBExtSpend, LngBExtThree, LngBExtVelocity, LngBExtWindow, LngBLongExterior.
+
+C1 and C2 are adapting the occupation and work bounds to long_inherited. C3 is assembling the slab capacities. C4 continues the shift event estimates, C5 the top projection estimates and C6 the predictor proof.
+
+## 2026-12-25 01:04 UTC — long_score, conditional, isolated check only
+
+Sixteen confirmed closures including long_exterior. Import `ChaosF.Section9.Proofs.LngBLongScore`. The closing term is `ChaosF.Proofs.lngB_long_score Work.signed_score_bumps_unif ζ hζ T pad Cf cf Ce hCe`. The explicit first hypothesis `hwork : Work.ScoreBumpsUnif` matches the complete statement in WorkUnif.lean. The upstream proof is open. This push leaves the frozen file unchanged and does not count long_score as closed.
+
+The isolated copy of the whole file with that explicit hypothesis passed the independent audit. The conditional node and all 16 public helper declarations report only propext, Classical.choice and Quot.sound. No heartbeat increases. The official Lake build of these new modules remains pending. The earlier local Lake build of ready_tested passed, with all 11 public declarations rechecked.
+
+The terminal set uses constant entry time zero. We use Th = N^(1/2) in Work.Data, with 1834/1000000 horizon margin at β = 739/1000. The work estimate gives c = 10 * eta. No other hypotheses or new mathematical statement issues.
+
+Added in Section9/Proofs — LngAInhCube, LngAInhOutside, LngBInhAcc, LngBInhBox, LngBInhData, LngBInhOcc, LngBInhScale, LngBLongScore, LngBScoreData, LngBScoreGain, LngBScoreSet and LngBScoreTime.
+
+Definition move requested for long_compare and inner_pairs. Run.scoreWork is inside Section4/Frame.lean immediately before macro_score. Please move Run.scoreWork to Section4/FrameDefs.lean so the helpers can use the definition without a node-file import.
+
+C1 and C2 continue the sparse regularity fields for long_inherited. C3 continues the capacity argument, C4 shift events, C5 top projections and C6 the path estimates after unclipped.
+
+## 2026-12-25 01:07 UTC — unclipped, isolated check only
+
+Import `ChaosF.Section7.Proofs.PthUnclipped`. The closing term is `ChaosF.Proofs.pth_unclipped P Bs T pad Cf cf χ hP hχ`. Sixteen closures confirmed. This push contains only proofs and the report.
+
+The isolated whole PathNodes file with the term passed the independent audit. No extra hypotheses. The temporary RestartDefs copy used PredDefs in place of PredNodes during the build of the predictor dependencies. PthRows and PthImpulse have also built with Lake. The official PthUnclipped and PathNodes builds remain pending. All ten public path helpers and the node use only propext, Classical.choice and Quot.sound. The three Pth files set backward.isDefEq.respectTransparency false. No heartbeat increases or new statement issues.
+
+Added in Section7/Proofs — PthRows, PthImpulse, PthUnclipped, ArrProbeGlue, OutAffineTop and OutAffineConvex. The latter three modules built in Lake and their four theorems passed the standard axiom check. They establish the shift identity for a matching and the convexity estimate for sums of top projections.
+
+C1 continues the block summation for inner_pairs and C2 assembles sparse data for long_inherited. C3 continues the slab estimates, C4 the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:13 UTC — sparse data and slab summation, isolated check only
+
+Sixteen confirmed closures. No new closing term. Added Section9/Proofs/LngAInhCrowd, LngAInhRegOne, LngAInhRegTwo, LngAInhSlab, LngBInhFree, LngBInhGiven, LngBInhSizes, LngBInhSparseData, LngBInhWork and LngCAssemble. All thirteen public results passed isolated checks with only propext, Classical.choice and Quot.sound. Full Lake verification is pending. No heartbeat increases or new statement issues.
+
+`ChaosF.Proofs.lngB_inh_sparse_data hfixed ζ hζ T pad Cf cf r hr` supplies Sparse.Given under the explicit hypothesis `hfixed : Work.FixedUnif`. The slab assembly lemma takes the individual capacity and weight bounds explicitly.
+
+C1 continues the omitted-pair bounds, C2 applies the sparse estimate, C3 specializes slab assembly to shellB, C4 continues the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:18 UTC — shift_small and conditional inner_pairs, isolated check only
+
+Sixteen closures confirmed. The independently audited import for shift_small is `ChaosF.Section7.Proofs.PthShiftSmall`. The closing term is `ChaosF.Proofs.pth_shift_small P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Whole PathNodes checked with the isolated RestartDefs copy importing PredDefs in place of PredNodes. The file sets backward.isDefEq.respectTransparency false.
+
+The independently audited import for inner_pairs is `ChaosF.Section9.Proofs.OmiInnerPairs`. The term is `ChaosF.Proofs.omi_inner_pairs ζ hζ T pad Cf cf a ha r hr (ChaosF.macro_score ζ hζ T pad Cf cf a ha r hr)`. Conditional on macro_score, still open. Whole OmittedNodes checked with its exact instantiated statement as hmacro, using hmacro as the last argument. Run.scoreWork is unfolded in the helper. The relative cutoff error is of order N^(-117239/1000000).
+
+Added Section7/Proofs/PthShiftSmall and Section9/Proofs/OmiInnerPair, OmiInnerCap, OmiInnerIntegral, OmiInnerSum, OmiInnerPartition, OmiInnerGain, OmiInnerPairs and LngCShellAssemble. The latter specializes assembly to shellB given local slab estimates and a weight budget. All sixteen public declarations and both isolated node checks use only propext, Classical.choice and Quot.sound. Full Lake checks pending. No heartbeat increase or new statement issue.
+
+C1 splits regular components, C2 continues the sparse estimate, C3 the local shell capacities, C4 the matching probe, C5 the corrected top projections and C6 path_diff.
+
+## 2026-12-25 01:27 UTC — coef_change, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthCoefChange`. The closing term is `ChaosF.Proofs.pth_coef_change P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The isolated whole PathNodes file using RestartDefs with PredDefs in place of PredNodes passed the independent audit. Only propext, Classical.choice and Quot.sound for the node and all 29 public declarations checked in this batch. Official PathNodes build pending. No heartbeat changes. PthPathDiff sets backward.isDefEq.respectTransparency false.
+
+The squared estimate is 16 Λ₁² Λ₀ τ h. With c = 1/100 the remaining squared margins after log absorption are 9944 η and 51241 η. The coefficient argument is at L8362–8380 in the current TeX. The reference to L8330–8352 is stale. No change of statement requested.
+
+Added Section7/Proofs/PthCoefChange, PthCoefDev, PthCoefGain, PthCoefSum, PthCoefSupport, PthPathDiff, ArrProbeVolume, OutAffineProjection, OutAffineLabel and Section9/Proofs/LngCShellLocal, OmiRegularSplit. The two affine modules and ArrProbeVolume built in Lake. ArrProbeVolume takes the fixed-family probe volume estimate explicitly. LngCShellLocal requires slab witnesses with budget, capacity and support estimates.
+
+C1 compares the two suffix weights, C2 continues long_inherited, C3 the local capacities, C4 the matching probability, C5 the labelled affine partition and C6 the single-orientation path difference.
+
+## 2026-12-25 01:35 UTC — path_diff and conditional suffix_inner, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthPathCompare`. The closing term is `ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The proof retains twice the time-weighted direct impulse and adds the past difference only for the backward comparison.
+
+Import `ChaosF.Section7.Proofs.PthSuffixInner` for the conditional term `ChaosF.Proofs.pth_suffix_inner P Bs T pad Cf cf χ hP hχ (propagation P Bs T pad Cf cf χ hP hχ) (suffix_compare P Bs T pad Cf cf χ hP hχ)`. Both dependencies remain open. Checked with their exact instantiated statements as hprop and hcomp. The excluded pairs are preserved and the final exponent is min(u,v/2)/2 for suffix and propagation exponents u and v.
+
+Added Section7/Proofs/PthPathOrientation, PthPathCompare, PthInnerTw, PthInnerGain, PthInnerTransfer and PthSuffixInner. Both whole PathNodes copies passed independent audit using the isolated RestartDefs with PredDefs in place of PredNodes. All ten public declarations and both isolated nodes use only propext, Classical.choice and Quot.sound. Official build pending. The first two files set backward.isDefEq.respectTransparency false. No heartbeat changes or new statement issues.
+
+C1 works on integrating the suffix bound, C2 on encounter entries, C3 on slab capacities, C4 on probes, C5 on the affine partition and C6 on suffix errors.
+
+## 2026-12-25 01:43 UTC — suffix_regular, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthSuffixRegular`. The closing term is `ChaosF.Proofs.pth_suffix_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The common ball uses c₂ = 1/(8(1+exp(max 1 Cf))) and 8ρ ≤ R. The resulting scale is ℓ²/τ on each level. The current inner argument is at L8337–8357. No new statement issue.
+
+Added Section7/Proofs/PthRegularFlow, PthRegularGeometry, PthRegularIntegral, PthRegularKernel, PthRegularWeight, PthSuffixError, PthSuffixPoint, PthSuffixRegular, OutAffineVariation and Section9/Proofs/LngBInhEncounter. OutAffineVariation also built with Lake. All nineteen public helpers and the isolated node use only propext, Classical.choice and Quot.sound. No heartbeat changes. PthSuffixError sets backward.isDefEq.respectTransparency false.
+
+C1 handles step integrals, C2 encounter separation, C3 local capacities, C4 probe probabilities, C5 variation estimates and C6 the step marker.
+
+## 2026-12-25 01:46 UTC — step_regular, isolated check only
+
+Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthStepRegular`. The closing term is `ChaosF.Proofs.pth_step_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The marker gives strict separation above 3R and c′ ≤ 1/8 keeps the physical separation above R. The combined bound has constant 32 max(1, Bs 1). Current references are L8058–8075, L8295–8303 and L8353–8357. No new statement issue.
+
+Added Section7/Proofs/PthStepIntegral, PthStepJoin, PthStepMarker, PthStepPhysical, PthStepPoint, PthStepRegular, PthStepSmall and PthStepTwo. The node and all twelve public helpers use only propext, Classical.choice and Quot.sound. PthStepMarker sets backward.isDefEq.respectTransparency false and sets maxHeartbeats 500000 locally for pth_step_marker.
+
+C1 handles projected visit durations, C2 encounter geometry, C3 slab capacities, C4 matching probes, C5 variation estimates and C6 shell coverage for work_diff.
+
+## 2026-12-25 01:56 UTC — work and encounter integrals, isolated check only
+
+Sixteen closures confirmed. No new node closing term. Added Section7/Proofs/PthWorkCore, PthWorkFine, PthWorkKernel, PthWorkMajorant, PthWorkOccupation, PthWorkProfile, PthWorkShell, PthWorkVelocity, PthWorkVisit and Section9/Proofs/LngBInhEncData, LngBInhEncIntegral, LngBInhEncSep. All 31 public declarations checked with only propext, Classical.choice and Quot.sound. No heartbeat changes. The Section 7 check uses the scratch RestartDefs import adjustment as before.
+
+For work_diff the one-sided comparison uses the closer endpoint and the profile integral on a shell is at most 28z/w. For long_inherited each encounter contributes at least one to the signed test integral. No additional open assumptions on these lemmas. The sparse argument still needs Work.FixedUnif. No new statement issue. C1 handles the coefficient comparison, C2 the encounter sum, C3 slab capacities, C4 probe probabilities, C5 variation estimates and C6 the speed scales.
+
+## 2026-12-25 02:06 UTC — work_diff, isolated check only
+
+Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthWorkDiff`. The closing term is `ChaosF.Proofs.pth_work_diff P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. An independent audit checked the frozen signature and the whole scratch PathNodes build. Scratch RestartDefs imports PredDefs in place of PredNodes, and scratch FrozenMeanSwitch imports PredDefs in place of FrozenMeanScoreError. Official build pending. The targeted Lake build stopped at a missing ContactListFinal object in Frame and the ongoing full build also reported a missing Frame object in LongNodes.
+
+Added Section7/Proofs/PthWorkCoef, PthWorkDiff, PthWorkFlow, PthWorkJoin, PthWorkPoint, PthWorkScales, PthWorkScore, PthWorkSlow, PthWorkSum and PthWorkWeight. The work bound has constant 28(8A+4B)H. The two launch margins are 10194η and 311725η. All 44 public work declarations across both batches and the isolated node use only propext, Classical.choice and Quot.sound. PthWorkFlow and PthWorkSlow set backward.isDefEq.respectTransparency false. No heartbeat changes.
+
+Also added Section7/Proofs/ArrProbeDirect applying probe_event_volume directly, and Section9/Proofs/LngBInhEncCentre, LngBInhEncExt, LngBInhEncLevel, LngBInhEncSum. The thirteen public declarations passed the isolated axiom check with the same three axioms. No new statement issue. C1 handles reference projection, C2 encounter pair sums, C3 slab capacities, C4 matching probabilities, C5 variation and C6 the direct force integral.
+
+Orders at 01:58 received before push. Updated total is eighteen nodes wired on main including unclipped and long_score, with long_score still depending on the open uniform work estimate. The path_diff proof is already on this branch, isolated check only. Import `ChaosF.Section7.Proofs.PthPathCompare` and use `ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ`. The terms for shift_small, coef_change, suffix_regular, step_regular and work_diff are ready for the same check.
+
+## 2026-12-25 02:13 UTC — direct_pair, isolated check only
+
+Eighteen nodes on main per the latest orders. Import `ChaosF.Section7.Proofs.PthDirectPair`. The closing term is `ChaosF.Proofs.pth_direct_pair P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Independent audit passed for the whole isolated PathNodes file, using PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. At L8300–8334 projection costs 64, the visit window costs 9, and StrongEdges.direct absorbs 576 with c = 1/100. No exceptional pairs are needed.
+
+Added Section7/Proofs/PthDirectForce, PthDirectImpact, PthDirectIntegral, PthDirectPair, PthDirectPoint, PthDirectProjection, PthDirectSum, PthDirectVisit and PthDirectWindow. The 15 public declarations and node use only propext, Classical.choice and Quot.sound. PthDirectIntegral and PthDirectVisit set backward.isDefEq.respectTransparency false. No heartbeat changes.
+
+Added Section9/Proofs/LngBInhSparse, LngBInhEncCount, LngBInhEncPair and LngBInhEncPoint. Nine public declarations passed isolated checks with the same three axioms. The first conjunct of long_inherited takes Work.FixedUnif explicitly. All line-action helpers required here now passed isolated compilation. The full Lake build also reported a missing LnF object in Sparse. No new statement issue. C1 handles long_compare block integration, C2 velocity centres, C3 tube construction, C4 matching probabilities, C5 variation and C6 marking estimates.
+
+## 2026-12-25 02:23 UTC — long_inherited components, isolated check only
+
+No additional node closure. Eighteen on main per orders. The third conclusion follows from `ChaosF.Proofs.lngB_inh_enc_bound hfixed ζ hζ T pad Cf cf r hr` with hfixed of type Work.FixedUnif. The fourth follows from `ChaosF.Proofs.lngB_inh_vel_bound hB ζ hζ T pad Cf cf r hr c₁ hc₁` with hB of type Work.ScoreBumpsUnif. The window estimate retains the nonzero occupation allowance, multiplying κ by the ratio of speeds when changing scale.
+
+Added Section9/Proofs/LngBCompareBlocks, LngBInhEncBound, LngBInhMarkClasses, LngBInhMarkCrowd, LngBInhMarkData, LngBInhMarkFirst, LngBInhMarkScales, LngBInhMarkSetup, LngBInhMarkSmall, LngBInhMarkWindow, LngBInhVelBound, LngBInhVelClaim and LngCShellBox. All 35 public declarations passed the isolated axiom check with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues. C1 handles maximal phase families, C2 phase separation, C3 slab capacities, C4 matching probabilities, C5 variation and C6 the marked count.
+
+## 2026-12-25 02:35 UTC — long_inherited, isolated check only
+
+Eighteen nodes confirmed on main per the latest orders. Import `ChaosF.Section9.Proofs.LngBLongInherited`. The closing term is `ChaosF.Proofs.lngB_long_inherited Work.fixed_bounds_unif Work.signed_score_bumps_unif ζ hζ T pad Cf cf r hr mf c₁ hc₁`. Both uniform work estimates are explicit hypotheses, still open in this checkout. The independent audit passed for all five conclusions and the whole isolated LongNodes file with the two hypotheses. The phase work horizon uses exponent β − 0.240834, at most 0.498166, and the phase count saves N^(-1/80000). The import path via EncCountC and MixedDefs reaches WorkBounds transitively. The proof uses no open result from it implicitly.
+
+Added Section9/Proofs/LngBInhMarkLarge1, LngBInhMarkLarge2, LngBInhMarkTotal, LngBInhPhaseBound, LngBInhPhaseClaim and LngBLongInherited. All ten public declarations and the conditional node use only propext, Classical.choice and Quot.sound. LngBInhMarkLarge2 sets maxHeartbeats locally to 480000. No other heartbeat changes.
+
+Also added Section9/Proofs/LngBCompareAlign, LngBCompareGroup, LngBComparePair, LngBCompareRows and Section7/Proofs/ArrProbeGrid, OutAffineLabelVariation, PthLargeEdge, PthLargeRadius. Seventeen public declarations checked with the same three axioms. PthLargeEdge sets backward.isDefEq.respectTransparency false. No new statement issue. C1 continues the long group bounds, C2 the short-block comparison, C3 shell targets, C4 shifted probes, C5 labelled projections and C6 impact comparison. The full Lake build encountered changed StepNodes and missing PthUnclipped after merging upstream. A fresh build is pending.
+
+A second isolated build with the exact frozen statement and the closing term above passed. Its axiom output contains sorryAx from the two open WorkBounds theorems. With those estimates passed as hypotheses the axiom output is clean.
+
+## 2026-12-25 02:48 UTC — crossing and group contributions, isolated checks only
+
+No additional node closure. Eighteen confirmed on main. Added Section9/Proofs/LngBCompareBlock, LngBCompareCross, LngBCompareExterior, LngBCompareFarCap, LngBCompareLift, LngBCompareLongInside, LngBCompareOldNear, LngBCompareScale, LngBCompareSplit, LngCShellTargets and Section7/Proofs/OutAffineGap, OutAffineRanks, PthLargeSpeed. The 31 public declarations passed isolated compilation and axiom checks with only propext, Classical.choice and Quot.sound. No heartbeat changes or new open hypotheses. No new statement issues. Full build restarted after the dependency changes.
+
+For the reverse comparison the bounded-group virial can use the whole crossing bound per old group since sqrt(q/ε) p ≤ N^(-0.030185). C1 handles that comparison, C2 the forward block bounds, C3 the local tube capacities, C4 shifted probes, C5 convex rank sums and C6 the two-launch price comparison.
+
+### 2026-12-25 02:59 UTC
+
+**Isolated check only** for `long_compare`, conditional on `long_conclusion`. Import `ChaosF.Section9.Proofs.LngBLongCompare` and use `ChaosF.Proofs.lngB_long_compare long_conclusion ζ hζ T pad Cf cf r hr`. An independent auditor checked the statement, the exact universally quantified premise, both estimates, and the whole temporary LongNodes file with that premise explicit. The proof compiled against the refreshed FrameDefs. The whole-file scratch build used the earlier Frame dependency. Full Lake verification pending. Eighteen closures confirmed on main.
+
+Added Section9/Proofs/LngBCompareForward, LngBCompareGain, LngBCompareIntegral, LngBCompareOldInside, LngBComparePoint, LngBCompareReverse, LngBCompareReverseBlock, LngBLongCompare, LngCConclusionBuild, LngCConclusionCore, LngCConclusionDyadic, LngCConclusionHigh, LngCConclusionMarks, and Section7/Proofs/OutAffineConvexRanks. All 18 public declarations and the conditional node checked with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues. C1 bounds the deferred integral by the sum of stopped impulses, C2 counts selected labels on aligned blocks, C3 proves the stopping argument, C4 continues the shifted probe cover, C5 affine variation, C6 the two-launch price comparison.
+
+### 2026-12-25 03:05 UTC
+
+**Isolated check only** for `long_conclusion`. Import `ChaosF.Section9.Proofs.LngCLongConclusion` and use `ChaosF.Proofs.lngC_long_conclusion long_inherited long_push long_moderate ζ hζ T pad Cf cf r hr`. The three indicated statements are explicit hypotheses. The independent auditor checked the exact signatures, the whole temporary LongNodes file, the forest and stopping argument including ties, and the deferred saving min(δ, 1/1000)/2. The conditional node and all 13 public declarations in this batch passed isolated axiom checks with only propext, Classical.choice and Quot.sound. Full Lake build pending. Eighteen closures confirmed on main.
+
+Added Section9/Proofs/LngCConclusionDeferred, LngCConclusionGain, LngCConclusionLow, LngCConclusionScales, LngCConclusionStop, LngCConclusionSum, LngCLongConclusion, LngCPushLevels, LngCPushTime, LngCPushMatch and LngCPushCost. No heartbeat changes or new statement issues. C1 bounds the cost for ForestLists, C2 transfers the partner velocity to launch, C3 groups speeds in a fixed number of intervals to sum the p/logScale cost of PartnerVisit. C4 continues shifted probes, C5 affine variation and C6 the two-launch price comparison.
+
+### 2026-12-25 03:15 UTC
+
+**Isolated check only** for `long_push`. Import `ChaosF.Section9.Proofs.LngCLongPush` and use `ChaosF.Proofs.lngC_long_push long_targets ζ hζ T pad Cf cf r hr`. The sole premise is the full statement of `long_targets`. Independent audit passed for the signatures, whole temporary LongNodes build, axioms, trigger precedence at ties, matching and exponent margins at both endpoints. The count uses 25 fixed speed bins to avoid paying the logarithmic term once per level. Twenty-five closures confirmed on main at 03:14 UTC. The proofs of `long_compare` (02:59) and `long_conclusion` (03:05) are also available for integration.
+
+Added Section9/Proofs/LngCLongPush, LngCModerateBins, LngCPushBinLists, LngCPushBinTest, LngCPushBins, LngCPushCap, LngCPushCount, LngCPushEdges, LngCPushForest, LngCPushForestCost, LngCPushPartnerCost, LngCPushRoots, LngCPushTrigger, LngCPushUnion and LngCPushVelocity. The conditional node and 18 public declarations passed isolated checks with only propext, Classical.choice and Quot.sound. Full Lake verification pending. No heartbeat changes or new statement issues. C1 handles moderate velocity counts, C2 the two-visit estimate, C3 moderate matching and then slab capacity. C4 continues matching probabilities, C5 affine variation and C6 propagation estimates.
+
+### 2026-12-25 03:24 UTC
+
+**Isolated check only** for `long_moderate`. Import `ChaosF.Section9.Proofs.LngCLongModerate` and use `ChaosF.Proofs.lngC_long_moderate long_targets ζ hζ T pad Cf cf r hr`. Sole remaining premise is the exact statement of `long_targets`. Independent audit passed for the statements, full temporary LongNodes file, logarithmic summation and the two-visit estimate. The latter uses the factor 8 for the half-separation and 2 for the recorded path length. The worst per-path exponent at β = 739/1000 is −18127/4000000 with δ ≤ 1/1000 and κ ≤ 1/1000000. No statement issues or heartbeat changes. Twenty-five confirmed closures on main.
+
+Added Section9/Proofs/LngCLongModerate, LngCModerateCap, LngCModerateContacts, LngCModerateCost, LngCModerateCover, LngCModerateMatch, LngCModeratePartnerCost, LngCModeratePath, LngCModerateRecord, LngCModerateSplit, LngCModerateSum, LngCModerateTwo, LngCModerateTwoCost, LngCModerateVelBin, LngCModerateVelocity and Section7/Proofs/ArrProbeUniform, OutAffinePartition, PthLargeRow. The conditional node and 23 public declarations checked with only propext, Classical.choice and Quot.sound. The full build started before the new PeFinal dependency in Section3/Mixed and failed there. A new build is queued. C1–C3 continue the slab capacities and long targets, C4 the shifted probe law, C5 accumulated variation, C6 launch speed bounds.
+
+### 2026-12-25 03:40 UTC
+
+**Isolated check only** for `probe_disjoint`. Import `ChaosF.Section7.Proofs.ArrProbeDisjoint` and use `ChaosF.Proofs.arr_probe_disjoint P hP Bs T pad Cf cf κ hκ n`. No open premises. Independent audit checked the frozen statement, whole temporary ArrayNodes file, reversal of the pair, mark update, measurable majorants for arbitrary Q, constants and k = 0. Rechecked the whole file after switching ArrProbeUniform to ChaosF.MathlibImports. Twenty-five confirmed closures on main.
+
+Added Section7/Proofs/ArrProbeCoarseMeas, ArrProbeDensity, ArrProbeDiameter, ArrProbeDisjoint, ArrProbeFineGrid, ArrProbeFineMeas, ArrProbeLift, ArrProbeMotion, ArrProbeScales, ArrProbeSets, ArrProbeTuple, ArrProbeWindow, OutAffineBand, OutAffineControl, OutAffineElapsed, PthCompareJoin, PthLargeDev, PthLargeScale and PthLargeTransfer. Only propext, Classical.choice and Quot.sound for the node and 26 public declarations. No heartbeat changes. The transfer helper requires the direct radius floor for the speed estimate. C1–C3 continue the long slab and target estimates, C4 weighted spatial shells, C5 dyadic slicing of convex projections, C6 splitting the two weights in suffix_compare.
+
+**Statement issue for weighted_impulse**. Please add `0 ≤ B` to the ball hypotheses, as in the application. Without it the uniform bound on D at L6723–6743 fails. Take r₀ = W₀ = 1, n = a³ equal weights 1/n at stationary grid points of spacing 4 in a cube of side 4a, B = 1/n − 1. Below radius 2 a ball holds at most one point and at radius ≥ 2 the claimed mass bound exceeds 1. The inverse-square sum at the origin is at least (1 + 7a)⁻² but W₀ + B/r₀² = 1/n. This contradicts the deterministic shell estimate for arbitrarily large a at fixed N. It does not by itself disprove the final probability inequality.
+
+### 2026-12-25 03:52 UTC
+
+**Isolated check only** for `suffix_compare`. Import `ChaosF.Section7.Proofs.PthSuffixCompare` and use `ChaosF.Proofs.pth_suffix_compare P Bs T pad Cf cf χ hP hχ (large_displacement P Bs T pad Cf cf χ hP hχ) (omitted_suffix P Bs T pad Cf cf χ hP hχ) (omitted_step P Bs T pad Cf cf χ hP hχ) (propagation P Bs T pad Cf cf χ hP hχ) (marker_excess P Bs T pad Cf cf χ hP hχ) (mult_excess P Bs T pad Cf cf χ hP hχ)`. These six arguments are the remaining explicit hypotheses. The independent audit passed on the frozen conclusion and premises, the whole temporary PathNodes file, threshold order and arithmetic. The conditional theorem uses only propext, Classical.choice and Quot.sound. The wired copy also has sorryAx from those six nodes. No new statement issues or heartbeat changes. Twenty-five confirmed closures on main.
+
+Added Section7/Proofs/PthSuffixCompare, PthCompareBudget, PthCompareCard, PthCompareClaims, PthCompareDirect, PthCompareFinish, PthCompareGain, PthCompareParts, PthComparePoint, PthComparePositive, PthCompareRow, PthCompareSelect, PthCompareSplit, PthCompareSum, PthCompareSymm, PthCompareTerms, PthCompareUnpack, PthCompareWork, ArrWeightedBall, ArrWeightedShell and OutAffineDyadic. The 58 public declarations checked with standard axioms. The weighted geometry lemmas assume B ≥ 0. C1 and C2 assist the annulus and row estimates, C3 the slab capacities, C4 the weighted impulse, C5 the affine cover and C6 the velocity comparison for refined_pointwise.
+
+### 2026-12-25 04:02 UTC
+
+**Isolated check only** for `refined_pointwise`. Import `ChaosF.Section7.Proofs.PthRefinedPointwise` and use `ChaosF.Proofs.pth_refined_pointwise P Bs T pad Cf cf χ hP hχ`. No open premises. Independent audit passed on the frozen statement, quantifier order, mathematics, dependencies and whole temporary PathNodes file. The node and 15 public declarations have only propext, Classical.choice and Quot.sound. No option changes or new statement issues. Twenty-five confirmed closures on main.
+
+Added Section7/Proofs/PthRefAnnulus, PthRefControl, PthRefDevBound, PthRefFar, PthRefForce, PthRefIntegral, PthRefNear, PthRefPair, PthRefRow, PthRefVelocity and PthRefinedPointwise. The stronger helper `pth_refined_strong` permits any nonnegative e in place of L.sq. We use e = 0 for propagation. The annulus costs up to 32 times the near price and the physical difference up to 160. The full-field subtraction is already in farImp. Far pairs use the matrix estimate. Omitted pairs use annulus separation and miss. C1, C2 and C6 proceed with near edges, scales and symmetry for propagation, C3 with slab capacities, C4 with weighted impulse and C5 with the affine cover. The full build encountered changed dependencies in Mixed, RestartDefs, OmittedNodes and MidNodes. Rebuild in progress.
+
+### 2026-12-25 04:12 UTC
+
+**Isolated check only** for `propagation`. Import `ChaosF.Section7.Proofs.PthPropagation` and use `ChaosF.Proofs.pth_propagation P Bs T pad Cf cf χ hP hχ (omitted_miss P Bs T pad Cf cf χ hP hχ) (omitted_third P Bs T pad Cf cf χ hP hχ)`. These two arguments are the remaining explicit hypotheses. The conditional proof and all 27 public declarations use only propext, Classical.choice and Quot.sound. The whole temporary PathNodes copy also reports sorryAx for the wired node through these two inputs. Independent audit and rerun passed. No option changes or new statement issues. Twenty-five confirmed closures on main.
+
+Added Section7/Proofs/PthPropagation, PthPropAlong, PthPropApply, PthPropEstimate, PthPropExclude, PthPropGain, PthPropGraph, PthPropMatrixScale, PthPropNear, PthPropOriented, PthPropPoint, PthPropScale, PthPropSymm, PthPropTerms and PthPropTime. The stronger pointwise estimate with zero slack avoids the extra positive triple sum. The exterior exponent 179253/2000000 is below 90315/1000000. The repeated near edge has multiplicity two. C1, C2 and C6 work on capped rows, reference cutoffs and the speed exclusion for mark_dev_outer. C3 continues the slab estimates, C4 weighted impulse and C5 affine cover.
+
+### 2026-12-25 04:21 UTC
+
+**Isolated check only** for `mark_dev_outer`. Import `ChaosF.Section7.Proofs.PthMarkDevOuter` and use `ChaosF.Proofs.pth_mark_dev_outer P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The temporary whole PathNodes copy and independent audit passed. Only propext, Classical.choice and Quot.sound for the node, all 15 new declarations and the generalized force estimate. No new statement issues or option changes. Twenty-five closures confirmed on main.
+
+Added Section7/Proofs/PthMarkAnnulus, PthMarkCap, PthMarkControl, PthMarkCount, PthMarkDevOuter, PthMarkMiss, PthMarkPair, PthMarkPrice, PthMarkRow, PthMarkScalar and PthMarkSecant. Updated PthRefForce to expose the arbitrary-radius decomposition. Reran the whole isolated file with the old refined_pointwise term successfully. For a far pair above the kernel cap, D³ = q implies the impact radius is at most 2D, so the slow exclusion bounds its price. C1, C2 and C6 continue large_displacement with the base scale, reference paths and price witness at a fixed launch. C3 continues slab estimates, C4 weighted impulse and C5 affine cover.
+
+### 2026-12-25 04:30 UTC
+
+**Isolated check only** for `large_displacement`. Import `ChaosF.Section7.Proofs.PthLargeDisplacement` and use `ChaosF.Proofs.pth_large_displacement P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Independent slot rerun of the whole temporary PathNodes file passed. The node and all public helper checks reported only propext, Classical.choice and Quot.sound. No heartbeat changes or statement issues. PthLargeVelocity uses the backward transparency setting. Twenty-five closures confirmed on main.
+
+The single-launch velocity bound supplies a price witness on the tested array. The base term gains 37320 eta. The three strong-edge tests in both orientations cost at most six times tiny per shell. The final exponent is c₁/2. Added Section7/Proofs/ArrLargeWork, PthLargeBad, PthLargeBaseSmall, PthLargeBoth, PthLargeBudget, PthLargeDirect, PthLargeDisplacement, PthLargeFixed, PthLargeFlow, PthLargeGain, PthLargeMargin, PthLargePrice, PthLargeRegular, PthLargeScore, PthLargeSum, PthLargeThird, PthLargeVelocity and PthLargeWork. Also added ArrWeightedPotential for the weighted impulse variance. C1, C2, C4 and C6 next work on the omitted paths, including the time windows, scale estimates and tube inequalities. C3 continues the slab estimates and C5 the affine segment construction.
+
+### 2026-12-25 04:46 UTC
+
+**Isolated check only** for `omitted_suffix`. Import `ChaosF.Section7.Proofs.PthOmittedSuffix` and use `ChaosF.Proofs.pth_omitted_suffix P Bs T pad Cf cf χ hP hχ`. No additional hypotheses. Whole temporary PathNodes and independent rerun passed. During the full rebuild I copied the isolated dependency files to avoid reading oleans during their replacement. The node and all 47 public declarations use only propext, Classical.choice and Quot.sound or no axioms. No option changes or statement issues. Twenty-five closures confirmed on main.
+
+For each tube take the largest fine radius with individual weight above the density term. Monotonicity gives one sparse count for all radii. After deleting those pairs on both arrays, the full-window tube estimate suffices, with no relative-speed restriction. Transport preserves the omitted paths and controls their speed budget. The retained estimate uses p₊ τ³ ≤ 2 N^(-0.02) p h and leaves exponent 1/100. Added Section7/Proofs/ArrOmitIntegral, ArrOmitKernel, ArrOmitMass, ArrOmitTube, ArrOmitWindow, PthOmitAll, PthOmitCap, PthOmitConclusion, PthOmitConstants, PthOmitCover, PthOmitGain, PthOmitGroup, PthOmitLaunchSum, PthOmitMass, PthOmitPoint, PthOmitRadii, PthOmitRetained, PthOmitScale, PthOmitSelect, PthOmitSparse, PthOmitSum, PthOmitSymm, PthOmitTransport, PthOmitTube and PthOmittedSuffix. Also added OutAffineSegment for the endpoint chord and its speed bound. C1 and C2 next take target counts and secant columns, C4 and C6 the path cover and step scales, C3 slab estimates and C5 barycentres.
+
+### 2026-12-25 05:04 UTC
+
+**Isolated check only** for two unconditional proofs. Import `ChaosF.Section7.Proofs.PthOmittedStep` for both.
+
+- `omitted_step` takes `ChaosF.Proofs.pth_omitted_step P Bs T pad Cf cf χ hP hχ`.
+- `omitted_miss` takes `ChaosF.Proofs.pth_omitted_miss P Bs T pad Cf cf χ hP hχ`.
+
+The two individual whole-file tests and the independent audit with both terms inserted in the same temporary PathNodes file passed. Both nodes and all 41 public declarations use only propext, Classical.choice and Quot.sound. No option changes, extra hypotheses or statement issues. Twenty-five closures confirmed on main.
+
+A common symmetric deletion covers the omitted physical and reference paths. Each retained force equals the Coulomb kernel at separation at least h. Summing its secant bound in launch-centred columns and using the omitted speed budget leaves a gain of 1/100. Added Section7/Proofs/ArrStepBound, ArrStepCover, ArrStepDev, ArrStepPhysical, PthOmittedStep, PthShortBall, PthShortCenters, PthShortColumnScale, PthShortConstants, PthShortCost, PthShortDeletion, PthShortDrop, PthShortDyadic, PthShortFine, PthShortGain, PthShortGeometry, PthShortIntegral, PthShortKernel, PthShortLog, PthShortPair, PthShortPoint, PthShortReference, PthShortRetained, PthShortScale, PthShortSymm and PthShortVisits. C1 next handles marker scales, C2 product differences and C6 flow stability. C3 continues slab bounds, C4 weighted impulse and C5 the affine cover.
+
+### 2026-12-25 05:17 UTC
+
+**Isolated check only** for `mult_excess`. Import `ChaosF.Section7.Proofs.PthMultExcess` and use `ChaosF.Proofs.pth_mult_excess P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Both the coordinator and independent auditor checked the full temporary PathNodes file. The node and all 28 public helper checks used only propext, Classical.choice and Quot.sound. No heartbeat changes or statement issues. PthMultVelocity uses the backward transparency setting. Thirty closures confirmed on main per the 05:09 orders. The next batch prioritizes omitted_third alongside the marker estimates. The two omitted-target terms were pushed at 94ed276d.
+
+The empty deletion suffices. A changed factor forces a large row entry on one launch. The inverse-square occupation bound gives Chg with 64 there and regularity gives Chg with 256 at the charging launch. MultSums.count alone saves at least 30000 eta on retained witnesses. Transported omitted witnesses use Tubes.coarse at exponents −340000 and −80000 in eta units. The final exponent is 1/100. Added Section7/Proofs/PthExcessFlow, PthExcessProducts, PthMultBoth, PthMultBudget, PthMultCoarse, PthMultCount, PthMultDwell, PthMultExcess, PthMultFixed, PthMultHit, PthMultHitsCost, PthMultKernel, PthMultOmitted, PthMultScale, PthMultTransfer, PthMultTubeScale, PthMultVelocity and PthMultWitness, including the product and local-flow helpers for marker_excess. C1, C2 and C6 next handle marker rates, localized Lipschitz bounds and direct edge geometry. C3 continues slab bounds, C4 weighted impulse and C5 the affine cover.
+
+### 2026-12-25 05:35 UTC
+
+**Isolated check only** for `omitted_third`. Import `ChaosF.Section7.Proofs.PthOmittedThird` and use `ChaosF.Proofs.pth_omitted_third P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independent audit verified the frozen signature, whole temporary PathNodes file check, transfer and rates. The node and 47 declaration checks used only propext, Classical.choice and Quot.sound. No heartbeat changes or statement issues. PthThirdPacking and PthThirdVelocity use the backward transparency setting. Thirty closures confirmed on main.
+
+The dense part caps Tw at τ²/N^0.019. The weighted tube estimate and StepList.missplus give a gain of 500 eta before logarithms. Above that cap the encounter yields a sparse shell on both launches, with the factor 2048 absorbed by N^0.001. The closest eligible third label for each fine pair supplies the packing bound. The symmetric deletion leaves the original miss decomposition unchanged. The final exponent is 1/10000. Added Section7/Proofs/PthExcessLocal, PthExcessRates, PthOmittedThird, PthThirdCatalogue, PthThirdClosest, PthThirdCollapse, PthThirdColumn, PthThirdConstants, PthThirdContact, PthThirdCost, PthThirdCount, PthThirdDeletion, PthThirdDense, PthThirdDenseBudget, PthThirdDenseScale, PthThirdDenseSum, PthThirdDrop, PthThirdDwell, PthThirdGain, PthThirdPacking, PthThirdRetained, PthThirdSparseScale, PthThirdSplit, PthThirdTransfer, PthThirdVelocity. C1 takes slow marker rates, C2 the weighted direct integral and C6 the contact time gap. C3 continues slab estimates, C4 weighted impulse and C5 affine cover.
+
+### 2026-12-25 06:01 UTC
+
+**Isolated check only** for `marker_excess`. Import `ChaosF.Section7.Proofs.PthMarkerExcess` and use `ChaosF.Proofs.pth_marker_excess P Bs T pad Cf cf χ hP hχ`. Pair with `ChaosF.Section7.Proofs.PthOmittedThird` from ebf80284 and `ChaosF.Proofs.pth_omitted_third P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The coordinator and independent auditor verified the whole temporary PathNodes file with both terms inserted, including all 22 theorem axiom checks. These and all 69 public marker helper checks used only propext, Classical.choice and Quot.sound. No heartbeat increases or statement issues. PthExcessGap and PthExcessIdentity use the backward transparency setting. Forty-two closures confirmed on main.
+
+Empty deletion suffices. Localized Lipschitz control needs a 4R encounter on one launch, transferred to 5R on both. Coarse, slow and covered omitted contributions use the tube and visit bounds. The regular inner term uses refined_strong. The outer estimate removes the direct interaction from the annulus sums and integrates it with the time weight using the contact gap and inverse-linear dwell estimate. MarkSums.edge pays the resulting logarithmic loss. The final gain is 1/60000. Added Section7/Proofs/PthExcessAggregate, PthExcessBase, PthExcessBoth, PthExcessBound, PthExcessBudget, PthExcessClean, PthExcessClear, PthExcessCoef, PthExcessCombine, PthExcessDirect, PthExcessDwell, PthExcessEdge, PthExcessField, PthExcessFixed, PthExcessForce, PthExcessGap, PthExcessHit, PthExcessIdentity, PthExcessInner, PthExcessNear, PthExcessOmittedBudget, PthExcessOuter, PthExcessOuterOne, PthExcessPrice, PthExcessPrimitive, PthExcessRange, PthExcessRegular, PthExcessRow, PthExcessScalar, PthExcessScales, PthExcessShells, PthExcessSlow, PthExcessSmall, PthExcessSum, PthExcessSupport, PthExcessTerms, PthExcessTransfer, PthExcessVisits, PthExcessWeight, PthMarkerExcess. C1, C2 and C6 next support C3 on long targets, partner estimates and level decompositions. C3 continues slab estimates, C4 weighted impulse and C5 affine cover.
+
+### 2026-12-25 06:18 UTC
+
+**Isolated check only** for `affine_cover`. Import `ChaosF.Section7.Proofs.OutAffineCover` and use `ChaosF.Proofs.out_affine_cover n`. No extra hypotheses. Coordinator and independent auditor checked the whole temporary OuterNodes file with this term. Other open nodes retain their original warnings. The node, 30 new declarations and 29 imported affine helpers use only propext, Classical.choice and Quot.sound. No heartbeat increases or statement issues. Forty-three closures confirmed on main per the 06:01 orders. The last PathNodes proof was sent at 64ff3b1d.
+
+The induction takes m = n and handles every smaller subsystem with the same constants. Six corrected coordinate projections about the affine barycentre flight give a convex maximum. On its high bands the variations of the ranks control labelled displacements. Splitting at a coordinate gap keeps the two sides at least d apart and costs at most d/h more exterior impulse. The low sublevel has a single chord per particle, whose speed is bounded by a true speed. Added Section7/Proofs/OutAffineBary, OutAffineConstants, OutAffineCover, OutAffineDrift, OutAffineExternal, OutAffineGeom, OutAffineHigh, OutAffineJoin, OutAffineLow, OutAffineMulti, OutAffinePeak, OutAffineProfile, OutAffineRecurse, OutAffineShift, OutAffineSplit, OutAffineStep, OutAffineSub, OutAffineSystem. C1 and C2 continue target sampling and time estimates, C3 the shell capacity, C4 the two-point impulse variance, C5 and C6 the time and counting parts of long_allowance.
+
+### 2026-12-25 06:41 UTC
+
+**Isolated check only** for `long_allowance`. Import `ChaosF.Section7.Proofs.OutAllowance` and use `ChaosF.Proofs.out_long_allowance_of ChaosF.Proofs.ws_signed_all T pad Cf cf a ha r hr`. No remaining hypotheses. Coordinator and independent auditor verified the whole temporary OuterNodes file with this term and the signed work proof from Section 3. Other open nodes retain their warnings. This theorem and all 69 public declarations checked below used only propext, Classical.choice and Quot.sound. Local 600000 heartbeats in LngCTargetCross and LngCTargetFirstShell. No new statement issues. Forty-five closures confirmed on main. The ongoing local full build missed imports of ArrProbeDisjoint and PthOmittedThird added after the build started.
+
+The inner touched count is summed with a factor two from the time partition. The auxiliary and outer indexing bounds give the same coefficient 3 + 4C. Added Section7/Proofs/OutAllowance, OutAllowanceCard, OutAllowanceSum, OutAllowanceTime, ArrWeightedConvolution, ArrWeightedInstant, ArrWeightedLaw, ArrWeightedVariance. The latter four establish both instantaneous bounds for the weighted impulse. Added Section9/Proofs/LngCShellCapList, LngCShellMax, LngCShellPiece, LngCTargetAtt, LngCTargetCarrier, LngCTargetCollect, LngCTargetCross, LngCTargetEnlarge, LngCTargetFirstShell, LngCTargetFirstSlab, LngCTargetGap, LngCTargetList, LngCTargetMass, LngCTargetMean, LngCTargetMesh, LngCTargetOne, LngCTargetPartition, LngCTargetPortion, LngCTargetRare, LngCTargetSample, LngCTargetSampleCost, LngCTargetShell, LngCTargetSlab, LngCTargetSpeeds, LngCTargetTrack, LngCTargetUnion, LngCTargetWidth, LngCTargetWindow. These include shell selection, time partition, sampling and the separation of final and exceptional lists. The sampling still assumes the weighted tube estimate with a smaller loss. No closure claimed for long_targets, long_tubes or weighted_impulse. C1 and C6 continue the first list width and cardinality, C2 the earlier contact split, C3 the shell capacity, C4 the time-integrated second moment and C5 outer estimates using the affine cover.
+
+### 2026-12-25 06:59 UTC
+
+**Helper batch only.** 46 of 75 confirmed on main. No new node claimed. `ChaosF.Proofs.lngC_target_assembly` in LngCTargetAssembly gives the full conclusion of `long_targets` from Work.ScoreBumpsUnif, the exact statements of `long_partners` and `late_sources`, and the following auxiliary estimate still to prove. For every cutoff ζ, T pad Cf cf and positive run constants r we need `lngC_TargetTubes ζ T pad Cf cf r`.
+
+```lean
+def lngC_TargetTubes (ζ : ℝ → ℝ) (T pad Cf cf : ℝ) (r : RunConst) : Prop :=
+  ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs →
+    ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N),
+      Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
+      ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
+        ∃ Q : Pm, Q.Lv N = sc (P.κ/1000) N ∧ lngC_GridTubes D H t Q m₁
+
+def lngC_GridTubes {N : ℕ} (D : Block N) (H : Entries N) (t : ℝ) (Q : Pm) (m : ℕ) : Prop :=
+  ∀ z ∈ Icc (1 / 100 : ℝ) (261 / 1000 + xD), ∀ l : ℕ, let U := 2 ^ l * (sc xr N / 4)
+    U ≤ (N : ℝ) ^ (5 : ℝ) → lngC_Tubes Q m D H t z U
+
+def lngC_Tubes {N : ℕ} (Q : Pm) (m : ℕ) (D : Block N) (H : Entries N) (t z U : ℝ) : Prop :=
+  ∃ (k : ℕ) (τ : Fin k → VisitTest) (ω : Fin k → ℝ),
+    (∀ e, 0 ≤ ω e ∧ lngC_ShellTubeOk (N := N) Q z U m (τ e)) ∧
+    ∑ e, ω e ≤ Q.Lv N * (D.k * (charge N / D.ε) * sc z N / min 1 U) ∧
+    ∀ i, i ∉ D.O → ∀ a ∈ Icc 0 t, ∀ b ∈ Icc a t, b ≤ entry D H i →
+      shellB D H U a b i ≤
+        ∑ e ∈ Finset.univ.filter (fun e => ∃ u ∈ Icc a b, lngC_ShellTubeHit Q D U i (τ e) u), ω e
+```
+
+The smaller loss is needed in all three occurrences of Lv for the weighted construction, including the weight sum. Sampling incurs a logarithmic factor, and multiplying the cardinality by the slab length and enlarged speed cancels the z factor. The original Lv already spends the full allowance in FinalList.mass. We plan to prove both estimates from one construction allowing Q.Lv between N^(κ/1000) and P.Lv, while keeping Ready P throughout. The available tube_count and ball_visits count random launch points after deletion. Here we need deterministic weighted coverage of shellB on every subinterval before entry on the actual growing history. Section 3 capacity and weighted_tubes have the related construction on the shorter horizon. No frozen change requested.
+
+Added Section9/Proofs/LngCShellFloor, LngCTargetAssembly, LngCTargetBin, LngCTargetBins, LngCTargetBlock, LngCTargetCentres, LngCTargetEarlier, LngCTargetFirstLevel, LngCTargetFirstOne, LngCTargetFirstWidth, LngCTargetHeavy, LngCTargetLarge, LngCTargetLast, LngCTargetLevel, LngCTargetPairCost, LngCTargetPairPool, LngCTargetPairs, LngCTargetParent, LngCTargetPrior, LngCTargetRegularCases, LngCTargetSlow, LngCTargetWitness and Section7/Proofs/ArrWeightedTime. Strengthened LngCTargetCollect to preserve a spare factor N^(-κ) in separation for pooling adjacent levels. The first sampling list stops at attainment, the second starts after the required gap. The proof counts both visits in a fixed finite set of bins. All 47 public declaration checks used only propext, Classical.choice and Quot.sound. No heartbeat changes. Preliminary slot checks only. C1 and C2 next handle large and small speed capacity estimates, C3 the floor boxes, C4 the weighted impulse, C5 the outer tests and C6 the target geometry for capacity.
+
+### 2026-12-25 07:21 UTC
+
+**Helpers for the weighted tubes and the two Section 7 tracks.** 46/75 confirmed on main. No new node claimed. Preliminary slot elaboration, 42 public axiom checks, all using only propext, Classical.choice and Quot.sound. Local maxHeartbeats 600000 in lngC_cap_bundle and 640000 in lngC_cap_q. The whole-library build continues.
+
+Added Section9/Proofs/LngCCapAppend, LngCCapBundle, LngCCapChoose, LngCCapCrude, LngCCapData, LngCCapDefs, LngCCapFam, LngCCapNum, LngCCapPath, LngCCapQ, LngCCapResolution, LngCCapSlab, LngCCapSmall, LngCCapSource, LngCCapSplit, LngCCapVelocity, LngCShellFlight and LngCShellFloorHit. The single-slab estimate uses cur D H u. In the pooled integral, lngB_members_prefix identifies it with Sparse.members (before D H n) (entry D H) u at every 0 ≤ u < t. The positive boxes use the target maximizing the impulse stopped at entry. For the fast regime, lngC_cap_q takes rf_rowStmt, Work.SignedUnif and Work.FixedUnif, all available, and separates the row bounds at the endpoints from those on the central slabs. It requires Cg * logScale N ^ mg ≤ sc δ N. We choose δ using a logarithmic power so the condition on Q.Lv will also be logarithmic. The slow regime still needs the localized estimate of L10522–10602. No frozen change requested.
+
+Added Section7/Proofs/ArrWeightedIntegral and OutGroupMerge. ArrayNodes has one final assembly, array_tests, which needs common events and deletion sets. For weighted_impulse the integrated replacement bound is proved, the expected supremum and concentration remain. OuterNodes has three assemblies, aux_lists, long_lists and inner_step_list. The group_tubes speed-weighted partition estimate and contact tests still need proofs. C1 continues the logarithmic margin, C2 the slow regime, C3 the fast windows, C4 the dyadic maximal estimate, C5 the group impulse partition, C6 the boundary estimates.

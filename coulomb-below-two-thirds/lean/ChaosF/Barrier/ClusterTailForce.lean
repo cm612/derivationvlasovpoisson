@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import ChaosF.Barrier.Defs
 public import ChaosF.Setting.General
 

@@ -4,6 +4,9 @@ public import RepulsiveChaos.Fast.Impact.TripleCube
 public import RepulsiveChaos.Stress.Correction
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -32,7 +35,7 @@ theorem fast_cross_direction_le_one {n : ℕ} (a : StressPaths n) (H τ : ℝ) (
 
 theorem near_scaledForce_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (hσ : p.sigma ≤ 1/2) (H τ : ℝ) (i l : Fin n) (hr : scaledR a H τ i l < (p.N:ℝ)⁻¹) :
-    scaledForce p a H τ i l ≤ ell p H*(p.N:ℝ)^(-1/2:ℝ) := by
+    scaledForce p a H τ i l ≤ ProfileFamily.Cg*(ell p H*(p.N:ℝ)^(-1/2:ℝ)) := by
   have hN : (2:ℝ) ≤ p.N := by exact_mod_cast ha.valid.1
   have hNp : 0 < (p.N:ℝ) := by linarith
   have hN1 : 1 ≤ (p.N:ℝ) := by linarith
@@ -46,20 +49,29 @@ theorem near_scaledForce_bound {n : ℕ} (p : StressParams) (a : StressPaths n) 
       _ ≤ r^(1/2:ℝ) := Real.rpow_le_rpow_of_exponent_ge' hr0 hr1 (by linarith) (by linarith)
       _ ≤ ((p.N:ℝ)⁻¹)^(1/2:ℝ) := Real.rpow_le_rpow hr0 hr.le (by norm_num)
       _ = _ := by rw [Real.inv_rpow hNp.le,show (-1/2:ℝ)= -(1/2) by ring,Real.rpow_neg hNp.le]
+  have hF0 : dimForce p r ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma)) := by
+    rcases hr0.eq_or_lt with h0 | h0
+    · have h00 : r = 0 := h0.symm
+      rw [h00]
+      have hz : dimForce p 0 = 0 := by
+        unfold dimForce; rw [ProfileFamily.zero _ _ (by linarith [ha.valid.2.2.2.2.2.2.1])]; ring
+      rw [hz, Real.zero_rpow (by linarith [ha.valid.2.2.2.2.2.2.1])]
+      simp
+    · exact dimForce_le_pow ha.valid.2.2.2.2.2.1 ha.valid.2.2.2.2.2.2.1 hlam.le h0
   calc
-    _ ≤ p.lam*r^(1-p.sigma)/H^2 := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (min_le_left _ _) hlam.le) (sq_nonneg _)
-    _ = ell p H*r^(1-p.sigma) := by unfold ell; ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left hpow hell
+    _ ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma))/H^2 := div_le_div_of_nonneg_right hF0 (sq_nonneg _)
+    _ = ProfileFamily.Cg*(ell p H*r^(1-p.sigma)) := by unfold ell; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpow hell) (zero_le_one.trans ProfileFamily.one_le)
 
 theorem near_forceDir_pointwise {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     (hσ : p.sigma ≤ 1/2) (H s rho c τ C : ℝ) (hC : 0 ≤ C)
     (hrow : ∀ i : Fin n, ENNReal.ofReal (ell p H)*∑ j,activeGoodDurationENN p a H s rho c τ i j ≤
       ENNReal.ofReal (C*Real.sqrt (ell p H*p.k))) :
     forceDirPart p a H s rho c (fun τ i l => scaledR a H τ i l < (p.N:ℝ)⁻¹) τ ≤
-      ENNReal.ofReal (C*Real.sqrt (ell p H*p.k)*ell p H*(p.N:ℝ)^(-1/2:ℝ)*(p.k:ℝ)^2) := by
+      ENNReal.ofReal (ProfileFamily.Cg*C*Real.sqrt (ell p H*p.k)*ell p H*(p.N:ℝ)^(-1/2:ℝ)*(p.k:ℝ)^2) := by
   classical
   have hell : 0 ≤ ell p H := by unfold ell; have hl := ha.valid.2.2.2.2.2.2.2.1; positivity
-  let K := ENNReal.ofReal (ell p H*(p.N:ℝ)^(-1/2:ℝ))
+  let K := ENNReal.ofReal (ProfileFamily.Cg*(ell p H*(p.N:ℝ)^(-1/2:ℝ)))
   let B := ENNReal.ofReal (C*Real.sqrt (ell p H*p.k))
   have hsource (i j : Fin n) :
       (∑ l ∈ Finset.univ.filter (fun l => l ≠ i ∧ scaledR a H τ i l < (p.N:ℝ)⁻¹),
@@ -112,7 +124,8 @@ theorem omega_near_budget_half (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 
           forceDirPart p a H s rho c (fun τ i l => scaledR a H τ i l < (p.N : ℝ)⁻¹) τ) ≤
           ENNReal.ofReal (C * ell p H * (p.k : ℝ) ^ 2) := by
   obtain ⟨C,hC,hrow⟩ := good_duration_row_bound
-  refine ⟨C,hC,2,?_⟩
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  refine ⟨ProfileFamily.Cg*C,by positivity,2,?_⟩
   intro n p a hfixed hN ha hT H s rho c hH hs hrho hc hc1
   have hHp := StressChord.speedScale_pos hH
   have hlam := ha.valid.2.2.2.2.2.2.2.1
@@ -124,7 +137,7 @@ theorem omega_near_budget_half (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 
     unfold fixedStressParams at hfixed
     rcases hfixed with ⟨_,_,h,_⟩
     linarith
-  let K := C*Real.sqrt (ell p H*p.k)*ell p H*(p.N:ℝ)^(-1/2:ℝ)*(p.k:ℝ)^2
+  let K := ProfileFamily.Cg*C*Real.sqrt (ell p H*p.k)*ell p H*(p.N:ℝ)^(-1/2:ℝ)*(p.k:ℝ)^2
   have hK : 0 ≤ K := by dsimp [K]; positivity
   have h1 : H*Real.sqrt (ell p H*p.k) ≤ 1 := by
     have hmul : (p.k:ℝ)*p.lam ≤ 1 := ha.valid.2.2.2.2.2.2.2.2.2.2.trans
@@ -140,11 +153,11 @@ theorem omega_near_budget_half (D Delta sigma B : ℝ) (hD : 0 < D) (hDelta : 0 
       _ ≤ (p.N:ℝ)^(1/2:ℝ)*(p.N:ℝ)^(-1/2:ℝ) :=
         mul_le_mul_of_nonneg_right (hs.2.trans hT) (by positivity)
       _ = 1 := by rw [← Real.rpow_add hNp]; norm_num
-  have hKbound : K*(H*s) ≤ C*ell p H*(p.k:ℝ)^2 := by
+  have hKbound : K*(H*s) ≤ ProfileFamily.Cg*C*ell p H*(p.k:ℝ)^2 := by
     dsimp [K]
     calc
-      _ = C*ell p H*(p.k:ℝ)^2*((H*Real.sqrt (ell p H*p.k))*(s*(p.N:ℝ)^(-1/2:ℝ))) := by ring
-      _ ≤ _ := mul_le_of_le_one_right (by positivity : 0 ≤ C*ell p H*(p.k:ℝ)^2)
+      _ = ProfileFamily.Cg*C*ell p H*(p.k:ℝ)^2*((H*Real.sqrt (ell p H*p.k))*(s*(p.N:ℝ)^(-1/2:ℝ))) := by ring
+      _ ≤ _ := mul_le_of_le_one_right (by positivity : 0 ≤ ProfileFamily.Cg*C*ell p H*(p.k:ℝ)^2)
         (by simpa using mul_le_mul h1 h2 (mul_nonneg hs.1 (Real.rpow_nonneg hNp.le _)) zero_le_one)
   calc
     _ ≤ ∫⁻ τ in Icc 0 (H*s), ENNReal.ofReal K := by

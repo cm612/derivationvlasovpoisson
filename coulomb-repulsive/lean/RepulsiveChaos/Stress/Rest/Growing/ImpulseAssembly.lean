@@ -12,19 +12,22 @@ For a pair with `r = relR`, `v = ‖relV‖ ≥ 0`, the force `F(r) v` is bounde
 `F(r) v min(1,v)` plus finitely many dyadic shell terms `4 F(u_k) v 1_{S_k}` and two tail terms. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter
 
 theorem impulse_dimForce_nonneg (p : StressParams) (hlam : 0 ≤ p.lam) (r : ℝ) (hr : 0 ≤ r) :
-    0 ≤ dimForce p r := by
-  unfold dimForce
-  exact mul_nonneg hlam (le_min (Real.rpow_nonneg hr _) (Real.rpow_nonneg hr _))
+    0 ≤ dimForce p r := dimForce_nonneg hlam hr
 
-/-- On a dyadic shell `(u/2, u]` the force is at most four times its value at `u`. -/
-theorem impulse_dimForce_shell_le (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma ≤ 1)
+/-- On a dyadic shell `(u/2, u]` the force is at most `4 Cg²` times its value at `u`. -/
+theorem impulse_dimForce_shell_le (p : StressParams) (hlam : 0 ≤ p.lam) (hσ0 : 0 < p.sigma) (hs1 : p.sigma < 1)
     {u r : ℝ} (hu : 0 < u) (hr : u/2 < r) (hru : r ≤ u) :
-    dimForce p r ≤ 4 * dimForce p u := by
+    dimForce p r ≤ 4 * ProfileFamily.Cg ^ 2 * dimForce p u := by
   have hr0 : 0 < r := by linarith
+  have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le hCg1
   have h1 : r^(1-p.sigma) ≤ u^(1-p.sigma) := Real.rpow_le_rpow hr0.le hru (by linarith)
   have h2 : r^(-2:ℝ) ≤ 4 * u^(-2:ℝ) := by
     rw [Real.rpow_neg hr0.le, Real.rpow_neg hu.le, Real.rpow_two, Real.rpow_two]
@@ -47,26 +50,39 @@ theorem impulse_dimForce_shell_le (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 :
     · rw [min_eq_right h]
       have := min_le_right A B
       linarith
-  unfold dimForce
-  calc p.lam * min (r^(1-p.sigma)) (r^(-2:ℝ))
-      ≤ p.lam * (4 * min (u^(1-p.sigma)) (u^(-2:ℝ))) :=
-        mul_le_mul_of_nonneg_left
-          (hmin _ _ _ _ h1 h2 (Real.rpow_nonneg hu.le _) (Real.rpow_nonneg hu.le _)) hlam
-    _ = 4 * (p.lam * min (u^(1-p.sigma)) (u^(-2:ℝ))) := by ring
+  have hm := hmin _ _ _ _ h1 h2 (Real.rpow_nonneg hu.le _) (Real.rpow_nonneg hu.le _)
+  have e1 := dimForce_le_env hσ0 hs1 hlam hr0
+  have e2 := env_le_dimForce hσ0 hs1 hlam hu
+  have e3 : p.lam * min (u^(1-p.sigma)) (u^(-2:ℝ)) ≤ ProfileFamily.Cg * dimForce p u := by
+    have := mul_le_mul_of_nonneg_left e2 hCg.le
+    rwa [← mul_assoc, mul_inv_cancel₀ hCg.ne', one_mul] at this
+  have e4 := mul_le_mul_of_nonneg_left hm hlam
+  have e5 := mul_le_mul_of_nonneg_left (e4.trans (by linarith : p.lam * (4 * min (u^(1-p.sigma)) (u^(-2:ℝ))) ≤ 4 * (ProfileFamily.Cg * dimForce p u))) hCg.le
+  calc dimForce p r ≤ ProfileFamily.Cg * (p.lam * min (r^(1-p.sigma)) (r^(-2:ℝ))) := e1
+    _ ≤ ProfileFamily.Cg * (4 * (ProfileFamily.Cg * dimForce p u)) := e5
+    _ = 4 * ProfileFamily.Cg ^ 2 * dimForce p u := by ring
 
-/-- Small radii: `F(r) ≤ λ ρ^{1-σ}` for `0 ≤ r ≤ ρ`. -/
-theorem impulse_dimForce_le_small (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma ≤ 1)
-    {r ρ : ℝ} (hr : 0 ≤ r) (hrρ : r ≤ ρ) : dimForce p r ≤ p.lam * ρ^(1-p.sigma) := by
-  unfold dimForce
-  apply mul_le_mul_of_nonneg_left _ hlam
-  exact (min_le_left _ _).trans (Real.rpow_le_rpow hr hrρ (by linarith))
+/-- Small radii: `F(r) ≤ Cg λ ρ^{1-σ}` for `0 ≤ r ≤ ρ`, `0 < ρ`. -/
+theorem impulse_dimForce_le_small (p : StressParams) (hlam : 0 ≤ p.lam) (hσ0 : 0 < p.sigma) (hs1 : p.sigma < 1)
+    {r ρ : ℝ} (hr : 0 ≤ r) (hρ : 0 < ρ) (hrρ : r ≤ ρ) :
+    dimForce p r ≤ ProfileFamily.Cg * (p.lam * ρ^(1-p.sigma)) := by
+  have hC := zero_le_one.trans (ProfileFamily.one_le (self := inferInstance))
+  rcases hr.eq_or_lt with h | h
+  · subst h
+    unfold dimForce
+    rw [ProfileFamily.zero _ _ hs1.ne]
+    simpa using mul_nonneg hC (mul_nonneg hlam (Real.rpow_nonneg hρ.le _))
+  · refine (dimForce_le_pow hσ0 hs1 hlam h).trans ?_
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow hr hrρ (by linarith)) hlam) hC
 
-/-- Large radii: `F(r) ≤ λ R^{-2}` for `R ≤ r`. -/
-theorem impulse_dimForce_le_large (p : StressParams) (hlam : 0 ≤ p.lam) {r R : ℝ} (hR : 0 < R)
-    (hRr : R ≤ r) : dimForce p r ≤ p.lam * R^(-2:ℝ) := by
-  unfold dimForce
+/-- Large radii: `F(r) ≤ Cg λ R^{-2}` for `R ≤ r`. -/
+theorem impulse_dimForce_le_large (p : StressParams) (hlam : 0 ≤ p.lam) (hσ0 : 0 < p.sigma) (hs1 : p.sigma < 1)
+    {r R : ℝ} (hR : 0 < R) (hRr : R ≤ r) : dimForce p r ≤ ProfileFamily.Cg * (p.lam * R^(-2:ℝ)) := by
+  have hC := zero_le_one.trans (ProfileFamily.one_le (self := inferInstance))
+  refine (dimForce_le_inv_sq hσ0 hs1 hlam (hR.trans_le hRr)).trans ?_
+  apply mul_le_mul_of_nonneg_left _ hC
   apply mul_le_mul_of_nonneg_left _ hlam
-  refine (min_le_right _ _).trans ?_
   rw [Real.rpow_neg (hR.le.trans hRr), Real.rpow_neg hR.le, Real.rpow_two, Real.rpow_two]
   exact inv_anti₀ (by positivity) (by nlinarith)
 
@@ -108,31 +124,32 @@ noncomputable def impTailB (R r v : ℝ) : ℝ := if R < r ∧ |v| ≤ 1 then 1 
 
 /-- The non-budget part of the pointwise decomposition, with `M` shells on each side of `1`. -/
 noncomputable def impHb (p : StressParams) (M : ℕ) (r v : ℝ) : ℝ :=
-  (∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v) +
-  (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v) +
-  p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * impTailS ((1/2:ℝ)^M) r v +
-  p.lam * ((2:ℝ)^M)^(-2:ℝ) * impTailB ((2:ℝ)^M) r v
+  (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v) +
+  (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v) +
+  ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * impTailS ((1/2:ℝ)^M) r v +
+  ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) * impTailB ((2:ℝ)^M) r v
 
-theorem impulse_pointwise (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma ≤ 1) (M : ℕ)
+theorem impulse_pointwise (p : StressParams) (hlam : 0 ≤ p.lam) (hσ0 : 0 < p.sigma) (hs1 : p.sigma < 1) (M : ℕ)
     {r v : ℝ} (hr : 0 ≤ r) (hv : 0 ≤ v) :
     dimForce p r * v ≤ impWg p r v + impHb p M r v := by
   have hF : 0 ≤ dimForce p r := impulse_dimForce_nonneg p hlam r hr
   have hW : 0 ≤ impWg p r v := by
     unfold impWg
     exact mul_nonneg (mul_nonneg hF hv) (le_min zero_le_one hv)
-  have hS1 : 0 ≤ ∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v :=
-    Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (by norm_num)
+  have hS1 : 0 ≤ ∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v :=
+    Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (by positivity)
       (impulse_dimForce_nonneg p hlam _ (by positivity)))
       (by unfold impShellFn; split_ifs <;> linarith)
-  have hS2 : 0 ≤ ∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v :=
-    Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (by norm_num)
+  have hS2 : 0 ≤ ∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v :=
+    Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (by positivity)
       (impulse_dimForce_nonneg p hlam _ (by positivity)))
       (by unfold impShellFn; split_ifs <;> linarith)
-  have hT1 : 0 ≤ p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * impTailS ((1/2:ℝ)^M) r v := by
-    apply mul_nonneg (mul_nonneg hlam (Real.rpow_nonneg (by positivity) _))
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  have hT1 : 0 ≤ ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * impTailS ((1/2:ℝ)^M) r v := by
+    apply mul_nonneg (mul_nonneg hCg0 (mul_nonneg hlam (Real.rpow_nonneg (by positivity) _)))
     unfold impTailS; split_ifs <;> norm_num
-  have hT2 : 0 ≤ p.lam * ((2:ℝ)^M)^(-2:ℝ) * impTailB ((2:ℝ)^M) r v := by
-    apply mul_nonneg (mul_nonneg hlam (Real.rpow_nonneg (by positivity) _))
+  have hT2 : 0 ≤ ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) * impTailB ((2:ℝ)^M) r v := by
+    apply mul_nonneg (mul_nonneg hCg0 (mul_nonneg hlam (Real.rpow_nonneg (by positivity) _)))
     unfold impTailB; split_ifs <;> norm_num
   unfold impHb
   by_cases hv1 : 1 < v
@@ -147,7 +164,7 @@ theorem impulse_pointwise (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma
     have habs : |v| ≤ 1 := by rw [abs_of_nonneg hv]; exact hv1'
     have hFv : dimForce p r * v ≤ dimForce p r := mul_le_of_le_one_right hF hv1'
     by_cases hrρ : r ≤ (1/2:ℝ)^M
-    · have h1 := impulse_dimForce_le_small p hlam hs1 hr hrρ
+    · have h1 := impulse_dimForce_le_small p hlam hσ0 hs1 hr (by positivity) hrρ
       have hind : impTailS ((1/2:ℝ)^M) r v = 1 := by
         unfold impTailS; exact if_pos ⟨hrρ, habs⟩
       rw [hind]
@@ -155,21 +172,21 @@ theorem impulse_pointwise (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma
     · by_cases hr1 : r ≤ 1
       · obtain ⟨k, hk, hks1, hks2⟩ := cover_small_shells M r (not_le.1 hrρ) hr1
         have hpos : (0:ℝ) < (1/2:ℝ)^k := by positivity
-        have hFr := impulse_dimForce_shell_le p hlam hs1 hpos hks1 hks2
-        have hterm : 4 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v
-            = 4 * dimForce p ((1/2:ℝ)^k) * v := by
+        have hFr := impulse_dimForce_shell_le p hlam hσ0 hs1 hpos hks1 hks2
+        have hterm : 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v
+            = 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * v := by
           unfold impShellFn; rw [if_pos ⟨hks1, hks2, habs⟩]
-        have hsingle : 4 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v ≤
-            ∑ j ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^j) * impShellFn ((1/2:ℝ)^j) r v :=
-          Finset.single_le_sum (f := fun j => 4 * dimForce p ((1/2:ℝ)^j) * impShellFn ((1/2:ℝ)^j) r v)
-            (fun j _ => mul_nonneg (mul_nonneg (by norm_num)
+        have hsingle : 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v ≤
+            ∑ j ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^j) * impShellFn ((1/2:ℝ)^j) r v :=
+          Finset.single_le_sum (f := fun j => 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^j) * impShellFn ((1/2:ℝ)^j) r v)
+            (fun j _ => mul_nonneg (mul_nonneg (by positivity)
               (impulse_dimForce_nonneg p hlam _ (by positivity)))
               (by unfold impShellFn; split_ifs <;> linarith)) (Finset.mem_range.2 hk)
-        have h3 : dimForce p r * v ≤ 4 * dimForce p ((1/2:ℝ)^k) * v :=
+        have h3 : dimForce p r * v ≤ 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * v :=
           mul_le_mul_of_nonneg_right hFr hv
         linarith
       · by_cases hrR : (2:ℝ)^M < r
-        · have h1 := impulse_dimForce_le_large p hlam (by positivity : (0:ℝ) < (2:ℝ)^M) hrR.le
+        · have h1 := impulse_dimForce_le_large p hlam hσ0 hs1 (by positivity : (0:ℝ) < (2:ℝ)^M) hrR.le
           have hind : impTailB ((2:ℝ)^M) r v = 1 := by
             unfold impTailB; exact if_pos ⟨hrR, habs⟩
           rw [hind]
@@ -178,18 +195,18 @@ theorem impulse_pointwise (p : StressParams) (hlam : 0 ≤ p.lam) (hs1 : p.sigma
           have hrR' : r ≤ (2:ℝ)^M := not_lt.1 hrR
           obtain ⟨k, hk, hks1, hks2⟩ := cover_large_shells M r hr1' hrR'
           have hpos : (0:ℝ) < (2:ℝ)^(k+1) := by positivity
-          have hFr := impulse_dimForce_shell_le p hlam hs1 hpos hks1 hks2
-          have hterm : 4 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v
-              = 4 * dimForce p ((2:ℝ)^(k+1)) * v := by
+          have hFr := impulse_dimForce_shell_le p hlam hσ0 hs1 hpos hks1 hks2
+          have hterm : 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v
+              = 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * v := by
             unfold impShellFn; rw [if_pos ⟨hks1, hks2, habs⟩]
-          have hsingle : 4 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v ≤
-              ∑ j ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(j+1)) * impShellFn ((2:ℝ)^(j+1)) r v :=
+          have hsingle : 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v ≤
+              ∑ j ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(j+1)) * impShellFn ((2:ℝ)^(j+1)) r v :=
             Finset.single_le_sum
-              (f := fun j => 4 * dimForce p ((2:ℝ)^(j+1)) * impShellFn ((2:ℝ)^(j+1)) r v)
-              (fun j _ => mul_nonneg (mul_nonneg (by norm_num)
+              (f := fun j => 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(j+1)) * impShellFn ((2:ℝ)^(j+1)) r v)
+              (fun j _ => mul_nonneg (mul_nonneg (by positivity)
                 (impulse_dimForce_nonneg p hlam _ (by positivity)))
                 (by unfold impShellFn; split_ifs <;> linarith)) (Finset.mem_range.2 hk)
-          have h3 : dimForce p r * v ≤ 4 * dimForce p ((2:ℝ)^(k+1)) * v :=
+          have h3 : dimForce p r * v ≤ 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * v :=
             mul_le_mul_of_nonneg_right hFr hv
           linarith
 
@@ -219,15 +236,15 @@ theorem impulse_pairSum_sum {n : ℕ} (a : StressPaths n) (s : Finset ℕ) (h : 
 /-- The pair sum of `impHb` is a combination of the pair sums of its shell and tail pieces. -/
 theorem impulse_pairSum_impHb {n : ℕ} (a : StressPaths n) (p : StressParams) (M : ℕ) (t : ℝ) :
     pressurePairSum a (impHb p M) t =
-      (∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
-      (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) +
-      p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t +
-      p.lam * ((2:ℝ)^M)^(-2:ℝ) * pressurePairSum a (impTailB ((2:ℝ)^M)) t := by
+      (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
+      (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) +
+      ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t +
+      ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) * pressurePairSum a (impTailB ((2:ℝ)^M)) t := by
   have e : impHb p M = fun r v =>
-      ((∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v) +
-      (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v) +
-      p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * impTailS ((1/2:ℝ)^M) r v +
-      p.lam * ((2:ℝ)^M)^(-2:ℝ) * impTailB ((2:ℝ)^M) r v) := rfl
+      ((∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * impShellFn ((1/2:ℝ)^k) r v) +
+      (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * impShellFn ((2:ℝ)^(k+1)) r v) +
+      ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * impTailS ((1/2:ℝ)^M) r v +
+      ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) * impTailB ((2:ℝ)^M) r v) := rfl
   rw [e, impulse_pairSum_add, impulse_pairSum_add, impulse_pairSum_add,
     impulse_pairSum_sum, impulse_pairSum_sum, impulse_pairSum_smul, impulse_pairSum_smul]
   simp only [impulse_pairSum_smul]
@@ -363,6 +380,7 @@ theorem impulse_pair_int_le {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     (integrableOn_const (by simp) (by simp))
     (ae_of_all _ fun t => (impulse_pairSum_le_sq a g hg0 hg1 t).2.trans hsq)
 
+set_option maxHeartbeats 400000 in
 /-- (G2) Full impulse bound: the total pair force integral over `[0,T]` is at most `C √λ k²`
 when the stress action is at most `K k`. The constant depends only on `D, Δ, σ, B, K`. -/
 theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 0 < D) (hsigma : 0 < sigma)
@@ -377,18 +395,17 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
   obtain ⟨Cd, hCd, hdyad⟩ := dyadic_amp_sum sigma hsigma hsigma'
   have hL0 : 0 ≤ (2:ℝ)^(Delta/2) / (Delta/2) :=
     div_nonneg (Real.rpow_nonneg (by norm_num) _) (half_pos hDelta).le
-  refine ⟨Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2 + 4 * Cs * Cd * K^2 + 2, ?_, N₀, ?_⟩
+  have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le hCg1
+  refine ⟨ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2) + 4 * ProfileFamily.Cg ^ 2 * (Cs * Cd * K^2) + 2 * ProfileFamily.Cg, ?_, N₀, ?_⟩
   · have h1 : 0 ≤ Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2 :=
       mul_nonneg (mul_nonneg hCw.le hL0) (sq_nonneg K)
-    have h2 : 0 ≤ 4 * Cs * Cd * K^2 :=
-      mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCs.le) hCd.le) (sq_nonneg K)
-    linarith
+    positivity
   intro n p a hfix hN ha hJfin hJK
   have hfix2 := hfix
   obtain ⟨hpD, hpDel, hpσ, hpB⟩ := hfix
   obtain ⟨hN2, hk1, hT0, hD0, hδ0, hσ0, hσ1, hlam0, hB0, hkT, hkl⟩ := ha.valid
   have hlam : 0 ≤ p.lam := hlam0.le
-  have hs1 : p.sigma ≤ 1 := hσ1.le
   have hJ0 : 0 ≤ stressJReal p a p.T := by
     unfold stressJReal; exact ENNReal.toReal_nonneg
   have hJsq : (stressJReal p a p.T)^2 ≤ (K * p.k)^2 := pow_le_pow_left₀ hJ0 hJK 2
@@ -405,7 +422,7 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
   -- Budget term
   have hbW := (hbud p a hfix2 hN ha p.T ⟨hT0, le_rfl⟩).2.1
   have hWbound : budgetW p a p.T ≤
-      Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 := by
+      ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2) := by
     have e : Cw * logScale p.N * p.lam * (stressJReal p a p.T)^2 =
         Cw * (Real.sqrt p.lam * logScale p.N) * Real.sqrt p.lam * (stressJReal p a p.T)^2 := by
       linear_combination (-(Cw * logScale p.N * (stressJReal p a p.T)^2)) * hsq
@@ -417,15 +434,18 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
     have h2 : Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (stressJReal p a p.T)^2 ≤
         Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 :=
       mul_le_mul_of_nonneg_left hJsq (mul_nonneg (mul_nonneg hCw.le hL0') hsqrt0)
-    linarith [hbW, e, h1, h2]
+    have hX : budgetW p a p.T ≤ Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 := by
+      linarith [hbW, e, h1, h2]
+    refine hX.trans ?_
+    have hX0 : 0 ≤ Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 :=
+      mul_nonneg (mul_nonneg (mul_nonneg hCw.le hL0') hsqrt0) (sq_nonneg _)
+    nlinarith [mul_nonneg (sub_nonneg.2 hCg1) hX0]
   -- Shell terms, one dyadic shell at a time
   have hterm : ∀ u : ℝ, 0 < u →
-      4 * dimForce p u * (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t) ≤
-        4 * Cs * (stressJReal p a p.T)^2 * Real.sqrt (u * dimForce p u) := by
+      4 * ProfileFamily.Cg ^ 2 * dimForce p u * (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t) ≤
+        4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 * Real.sqrt (u * dimForce p u) := by
     intro u hu
-    have hF : 0 < dimForce p u := by
-      unfold dimForce
-      exact mul_pos hlam0 (lt_min (Real.rpow_pos_of_pos hu _) (Real.rpow_pos_of_pos hu _))
+    have hF : 0 < dimForce p u := dimForce_pos hσ0 hσ1 hlam0 hu
     have h := hshell p a hpσ ha p.T ⟨hT0, le_rfl⟩ hJfin u hu
     have hI : (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t) =
         ∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i,
@@ -434,11 +454,11 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
     have h' : (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t) ≤
         Cs * (stressJReal p a p.T)^2 * Real.sqrt (u / dimForce p u) := by
       rw [hI]; exact h
-    calc 4 * dimForce p u * (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t)
-        ≤ 4 * dimForce p u * (Cs * (stressJReal p a p.T)^2 * Real.sqrt (u / dimForce p u)) :=
-          mul_le_mul_of_nonneg_left h' (by linarith)
-      _ = 4 * Cs * (stressJReal p a p.T)^2 * (dimForce p u * Real.sqrt (u / dimForce p u)) := by ring
-      _ = 4 * Cs * (stressJReal p a p.T)^2 * Real.sqrt (u * dimForce p u) := by
+    calc 4 * ProfileFamily.Cg ^ 2 * dimForce p u * (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn u) t)
+        ≤ 4 * ProfileFamily.Cg ^ 2 * dimForce p u * (Cs * (stressJReal p a p.T)^2 * Real.sqrt (u / dimForce p u)) :=
+          mul_le_mul_of_nonneg_left h' (by positivity)
+      _ = 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 * (dimForce p u * Real.sqrt (u / dimForce p u)) := by ring
+      _ = 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 * Real.sqrt (u * dimForce p u) := by
           rw [impulse_F_sqrt u _ hu hF]
   -- Tail index
   obtain ⟨M, hM1, hM2⟩ := impulse_tail_M p.sigma (p.T * Real.sqrt p.lam) hσ0 hσ1
@@ -481,6 +501,14 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
       _ ≤ Real.sqrt p.lam * (p.k:ℝ)^2 * 1 :=
           mul_le_mul_of_nonneg_left hM2' (by positivity)
       _ = Real.sqrt p.lam * (p.k:ℝ)^2 := mul_one _
+  have htS' : ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) *
+      (∫ t in Icc 0 p.T, pressurePairSum a (impTailS ((1/2:ℝ)^M)) t) ≤
+        ProfileFamily.Cg * (Real.sqrt p.lam * (p.k:ℝ)^2) := by
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left htS hCg.le
+  have htB' : ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) *
+      (∫ t in Icc 0 p.T, pressurePairSum a (impTailB ((2:ℝ)^M)) t) ≤
+        ProfileFamily.Cg * (Real.sqrt p.lam * (p.k:ℝ)^2) := by
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left htB hCg.le
   -- Pointwise decomposition of the pair force
   have hpt : ∀ t, pressurePairSum a (fun r v => dimForce p r * v) t ≤
       pressurePairSum a (impWg p) t + pressurePairSum a (impHb p M) t := by
@@ -492,7 +520,7 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro j _
-    exact impulse_pointwise p hlam hs1 M (norm_nonneg _) (norm_nonneg _)
+    exact impulse_pointwise p hlam hσ0 hσ1 M (norm_nonneg _) (norm_nonneg _)
   have hfnn : ∀ t, 0 ≤ pressurePairSum a (fun r v => dimForce p r * v) t := by
     intro t
     unfold pressurePairSum
@@ -503,103 +531,103 @@ theorem full_impulse_bound (D Delta sigma B K : ℝ) (hDelta : 0 < Delta) (hD : 
   have hWeq : budgetW p a p.T = ∫ t in Icc 0 p.T, pressurePairSum a (impWg p) t := rfl
   -- Integrability of the non-budget part
   have I1 : IntegrableOn (fun t => ∑ k ∈ Finset.range M,
-      4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) (Icc 0 p.T) :=
+      4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) (Icc 0 p.T) :=
     integrable_finsetSum _ fun k _ => Integrable.const_mul (impulse_shell_integrable p a ha _) _
   have I2 : IntegrableOn (fun t => ∑ k ∈ Finset.range M,
-      4 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) (Icc 0 p.T) :=
+      4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) (Icc 0 p.T) :=
     integrable_finsetSum _ fun k _ => Integrable.const_mul (impulse_shell_integrable p a ha _) _
-  have I3 : IntegrableOn (fun t => p.lam * ((1/2:ℝ)^M)^(1-p.sigma) *
+  have I3 : IntegrableOn (fun t => ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) *
       pressurePairSum a (impTailS ((1/2:ℝ)^M)) t) (Icc 0 p.T) :=
     Integrable.const_mul (impulse_tailS_integrable p a ha _) _
-  have I4 : IntegrableOn (fun t => p.lam * ((2:ℝ)^M)^(-2:ℝ) *
+  have I4 : IntegrableOn (fun t => ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) *
       pressurePairSum a (impTailB ((2:ℝ)^M)) t) (Icc 0 p.T) :=
     Integrable.const_mul (impulse_tailB_integrable p a ha _) _
   have hHbInt : IntegrableOn (pressurePairSum a (impHb p M)) (Icc 0 p.T) := by
     have e : (pressurePairSum a (impHb p M)) = fun t => (∑ k ∈ Finset.range M,
-        4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
-        (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) *
+        4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
+        (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) *
           pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) +
-        p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t +
-        p.lam * ((2:ℝ)^M)^(-2:ℝ) * pressurePairSum a (impTailB ((2:ℝ)^M)) t := by
+        ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t +
+        ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) * pressurePairSum a (impTailB ((2:ℝ)^M)) t := by
       funext t
       exact impulse_pairSum_impHb a p M t
     rw [e]
     exact ((I1.add I2).add I3).add I4
   -- The integral of the non-budget part
   have hHbEq : (∫ t in Icc 0 p.T, pressurePairSum a (impHb p M) t) =
-      (∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) *
+      (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t)) +
-      (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) *
+      (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t)) +
-      p.lam * ((1/2:ℝ)^M)^(1-p.sigma) *
+      ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impTailS ((1/2:ℝ)^M)) t) +
-      p.lam * ((2:ℝ)^M)^(-2:ℝ) *
+      ProfileFamily.Cg * (p.lam * ((2:ℝ)^M)^(-2:ℝ)) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impTailB ((2:ℝ)^M)) t) := by
     simp only [impulse_pairSum_impHb]
     have J12 : IntegrableOn (fun t => (∑ k ∈ Finset.range M,
-        4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
-        (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) *
+        4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
+        (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) *
           pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t)) (Icc 0 p.T) := I1.add I2
     have J123 : IntegrableOn (fun t => (∑ k ∈ Finset.range M,
-        4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
-        (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) *
+        4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t) +
+        (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) *
           pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t) +
-        p.lam * ((1/2:ℝ)^M)^(1-p.sigma) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t) (Icc 0 p.T) :=
+        ProfileFamily.Cg * (p.lam * ((1/2:ℝ)^M)^(1-p.sigma)) * pressurePairSum a (impTailS ((1/2:ℝ)^M)) t) (Icc 0 p.T) :=
       J12.add I3
     rw [integral_add J123 I4, integral_add J12 I3, integral_add I1 I2]
     rw [integral_finsetSum (Finset.range M)
-      (f := fun k t => 4 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t)
+      (f := fun k t => 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) * pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t)
       (fun k _ => Integrable.const_mul (impulse_shell_integrable p a ha _) _)]
     rw [integral_finsetSum (Finset.range M)
-      (f := fun k t => 4 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t)
+      (f := fun k t => 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) * pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t)
       (fun k _ => Integrable.const_mul (impulse_shell_integrable p a ha _) _)]
     simp only [integral_const_mul]
   -- Shell sums
-  have hS1 : (∑ k ∈ Finset.range M, 4 * dimForce p ((1/2:ℝ)^k) *
+  have hS1 : (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((1/2:ℝ)^k) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn ((1/2:ℝ)^k)) t)) ≤
-      4 * Cs * (stressJReal p a p.T)^2 *
+      4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 *
         ∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k)) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun k _ => hterm _ (by positivity)
-  have hS2 : (∑ k ∈ Finset.range M, 4 * dimForce p ((2:ℝ)^(k+1)) *
+  have hS2 : (∑ k ∈ Finset.range M, 4 * ProfileFamily.Cg ^ 2 * dimForce p ((2:ℝ)^(k+1)) *
         (∫ t in Icc 0 p.T, pressurePairSum a (impShellFn ((2:ℝ)^(k+1))) t)) ≤
-      4 * Cs * (stressJReal p a p.T)^2 *
+      4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 *
         ∑ k ∈ Finset.range M, Real.sqrt ((2:ℝ)^(k+1) * dimForce p ((2:ℝ)^(k+1))) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun k _ => hterm _ (by positivity)
   have hdy := hdyad p hpσ hlam M
-  have hJc : 0 ≤ 4 * Cs * (stressJReal p a p.T)^2 := mul_nonneg (mul_nonneg (by norm_num) hCs.le) (sq_nonneg _)
-  have hSsum : 4 * Cs * (stressJReal p a p.T)^2 *
+  have hJc : 0 ≤ 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 := by positivity
+  have hSsum : 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 *
         (∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k))) +
-      4 * Cs * (stressJReal p a p.T)^2 *
+      4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 *
         (∑ k ∈ Finset.range M, Real.sqrt ((2:ℝ)^(k+1) * dimForce p ((2:ℝ)^(k+1)))) ≤
-      4 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) := by
-    have h1 : 4 * Cs * (stressJReal p a p.T)^2 *
+      4 * ProfileFamily.Cg ^ 2 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) := by
+    have h1 : 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 *
         (∑ k ∈ Finset.range M, Real.sqrt ((1/2:ℝ)^k * dimForce p ((1/2:ℝ)^k)) +
           ∑ k ∈ Finset.range M, Real.sqrt ((2:ℝ)^(k+1) * dimForce p ((2:ℝ)^(k+1)))) ≤
-        4 * Cs * (stressJReal p a p.T)^2 * (Cd * Real.sqrt p.lam) :=
+        4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 * (Cd * Real.sqrt p.lam) :=
       mul_le_mul_of_nonneg_left hdy hJc
-    have h2 : 4 * Cs * (stressJReal p a p.T)^2 * (Cd * Real.sqrt p.lam) ≤
-        4 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hJsq (mul_nonneg (by norm_num) hCs.le))
+    have h2 : 4 * ProfileFamily.Cg ^ 2 * Cs * (stressJReal p a p.T)^2 * (Cd * Real.sqrt p.lam) ≤
+        4 * ProfileFamily.Cg ^ 2 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hJsq (by positivity))
         (mul_nonneg hCd.le hsqrt0)
     nlinarith [h1, h2]
   -- Assembly
-  have hWeq' : budgetW p a p.T ≤ Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 :=
+  have hWeq' : budgetW p a p.T ≤ ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2) :=
     hWbound
   have hA := integral_mono_of_nonneg
     (f := fun t => pressurePairSum a (fun r v => dimForce p r * v) t)
     (g := fun t => pressurePairSum a (impWg p) t + pressurePairSum a (impHb p M) t)
     (ae_of_all _ fun t => hfnn t) (hWint.add hHbInt) (ae_of_all _ hpt)
   rw [integral_add hWint hHbInt] at hA
-  have hfin : Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2 +
-      4 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) + 2 * (Real.sqrt p.lam * (p.k:ℝ)^2) =
-      (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2 + 4 * Cs * Cd * K^2 + 2) * Real.sqrt p.lam * (p.k:ℝ)^2 := by
+  have hfin : ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * Real.sqrt p.lam * (K * p.k)^2) +
+      4 * ProfileFamily.Cg ^ 2 * Cs * (K * p.k)^2 * (Cd * Real.sqrt p.lam) + 2 * (ProfileFamily.Cg * (Real.sqrt p.lam * (p.k:ℝ)^2)) =
+      (ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2) + 4 * ProfileFamily.Cg ^ 2 * (Cs * Cd * K^2) + 2 * ProfileFamily.Cg) * Real.sqrt p.lam * (p.k:ℝ)^2 := by
     ring
   have hfinal : (∫ t in Icc 0 p.T, pressurePairSum a (fun r v => dimForce p r * v) t) ≤
-      (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2 + 4 * Cs * Cd * K^2 + 2) * Real.sqrt p.lam * (p.k:ℝ)^2 := by
+      (ProfileFamily.Cg * (Cw * ((2:ℝ)^(Delta/2) / (Delta/2)) * K^2) + 4 * ProfileFamily.Cg ^ 2 * (Cs * Cd * K^2) + 2 * ProfileFamily.Cg) * Real.sqrt p.lam * (p.k:ℝ)^2 := by
     rw [← hfin]
-    linarith [hA, hWbound, hWeq, hHbEq, hS1, hS2, hSsum, htS, htB]
+    linarith [hA, hWbound, hWeq, hHbEq, hS1, hS2, hSsum, htS', htB']
   -- match the statement's integrand
   have hstmt : (∫ t in Icc 0 p.T, ∑ i, ∑ j ∈ Finset.Ioi i, dimForce p (relR a t i j) * ‖relV a t i j‖) =
       ∫ t in Icc 0 p.T, pressurePairSum a (fun r v => dimForce p r * v) t := rfl

@@ -12,6 +12,9 @@ from `growing_work_budget_form_of` (G11) together with the pressure budgets (`st
 (`prefixInput` at `s = T`, valid since `budgetZ < 2k`) and `budgetE ≤ B k` (`budgetE_le`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -24,7 +27,7 @@ theorem growing_work_bound_of (D Delta sigma B delta' Cinput Cscore : ℝ)
     (hG9 : ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
       StressData p a → ∀ (m : ℝ → Finset (Fin n)), GrowingList p m → ∀ {Cs : ℝ} (g : ℝ × Phase → ℝ),
       StressScore p Cs g →
-      |(1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j),
+      |(corrC0 p) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j),
         deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j| ≤
       C * Cs * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
         p.lam * (budgetB p a p.T + p.k * budgetE a p.T) + (excursionBudget p a p.T).toReal)) :

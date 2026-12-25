@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Impact.ShellIntegral
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -18,8 +21,8 @@ noncomputable def shellRadius : ℕ → ℝ
   | k+1 => (2:ℝ)^k
 
 noncomputable def shellWeight (p : StressParams) (H : ℝ) : ℕ → ℝ
-  | 0 => Real.sqrt (ell p H)*(p.N:ℝ)^(p.sigma/2)
-  | k+1 => 2*Real.sqrt (ell p H)*((2:ℝ)^k)^(-(3/2:ℝ))
+  | 0 => Real.sqrt (ProfileFamily.Cg * ell p H)*(p.N:ℝ)^(p.sigma/2)
+  | k+1 => 2*Real.sqrt (ProfileFamily.Cg * ell p H)*((2:ℝ)^k)^(-(3/2:ℝ))
 
 theorem shellPredicate_cover {n : ℕ} (p : StressParams) (a : StressPaths n) (H τ : ℝ) (i l : Fin n)
     (h : (1/(p.N:ℝ) ≤ scaledR a H τ i l ∧ scaledR a H τ i l < 1 ∨
@@ -56,7 +59,7 @@ theorem shellPredicate_force {n : ℕ} (p : StressParams) (a : StressPaths n) (h
     (h : shellPredicate p a H m τ i l) :
     0 < scaledR a H τ i l ∧ Real.sqrt (scaledForce p a H τ i l/scaledR a H τ i l) ≤ shellWeight p H m := by
   have hNp : 0 < (p.N:ℝ) := by exact_mod_cast (lt_of_lt_of_le (by decide : 0 < 2) hp.1)
-  have hb := shell_force_bound p H (scaledR a H τ i l) hH hp.2.2.2.2.2.1.le hσ hp.2.2.2.2.2.2.2.1
+  have hb := shell_force_bound p H (scaledR a H τ i l) hH hp.2.2.2.2.2.1 hσ hp.2.2.2.2.2.2.2.1
   cases m with
   | zero => exact ⟨(one_div_pos.mpr hNp).trans_le h.1.1,hb.1 ⟨h.1.1,h.1.2,hp.1⟩⟩
   | succ k =>

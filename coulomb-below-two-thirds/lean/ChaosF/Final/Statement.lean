@@ -1,6 +1,9 @@
 module
 
+public import ChaosF.Section4.Frame
+public import ChaosF.Final.Proofs.FinMain
 public import ChaosF.Setting.Law
+public import ChaosF.Final.Proofs.ChaosOf
 
 /-! # Part F: the headline statements (all `sorry`: the proofs are the Part F programme)
 
@@ -33,8 +36,8 @@ theorem main_result (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaR
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
-      ∀ N : ℕ, 2 ≤ N → MainConclusion ζ β T C c f N := by
-  sorry
+      ∀ N : ℕ, 2 ≤ N → MainConclusion ζ β T C c f N :=
+  ChaosF.fin_main_result_of stop_removed ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
 
 /-- The chaos corollary: for a fixed `f` and any `m(N) = o(N^{0.899685})`, `1 ≤ m(N) ≤ N`, the total variation of the
 `m(N)`-marginal to `f_t^{⊗m}` tends to `0` uniformly on `[0,T]`. -/
@@ -45,7 +48,8 @@ theorem main_chaos (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRa
     (hlim : Tendsto (fun N : ℕ => (m N : ℝ) / (N : ℝ) ^ ((899685 : ℝ) / 1000000)) atTop (𝓝 0)) :
     ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, ∀ hN : 2 ≤ N, N₀ ≤ N → ∀ t ∈ Icc 0 T,
       tvDist (marginal (particleLaw (N := N) ζ β f t) (m N) (hm N hN)) (productLaw f t (m N)) / 2 ≤ ε := by
-  sorry
+  obtain ⟨C, c, hC', _, h⟩ := main_result ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
+  exact ChaosF.Proofs.main_chaos_of ζ β T C c hC' f (h f hf) m hm₁ hm hlim
 
 /-- Trajectories and close encounters (`paths:results`, L174-191): same quantifiers as `main_result`. -/
 theorem main_trajectories (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)

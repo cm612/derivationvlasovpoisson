@@ -4,9 +4,11 @@ public import RepulsiveChaos.Stress.Rest.Removable.NominalAssembly
 public import RepulsiveChaos.Stress.Rest.Removable.JumpTransition
 public import RepulsiveChaos.Blocks.Scaling.Assembly
 public import RepulsiveChaos.Blocks.Scaling.Score.Assembly
+public import RepulsiveChaos.Infra.ProfileMin
 
 @[expose] public section
 namespace RepulsiveChaos
+open scoped RepulsiveChaos.MinProfile
 open MeasureTheory Set Classical
 open scoped ENNReal
 

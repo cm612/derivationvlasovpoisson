@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import ChaosF.Barrier.ProbBase
 
 /-! # Section 13, B4: the singular moment `∫ ‖y - c‖^{-2} dμ` is bounded uniformly in the centre `c`.

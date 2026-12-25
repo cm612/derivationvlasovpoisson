@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Rest.Growing.Remainder
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -132,7 +135,7 @@ noncomputable def growingTransitionDensity {n : ℕ} (p : StressParams) (a : Str
     (Cs Cψ : ℝ) (i j : Fin n) (t : ℝ) : ℝ :=
   Cs / (1+p.T) + (Cψ+1)*Cs*
     (stressMu (relR a t i j)*(‖dimAccel p a t i‖+‖dimAccel p a t j‖)) +
-    (32*Cs/p.lam)*(dimForce p (relR a t i j)*stressPsi (relV a t i j)*‖perpV a t i j‖)
+    (32*ProfileFamily.Cg*Cs/p.lam)*(dimForce p (relR a t i j)*stressPsi (relV a t i j)*‖perpV a t i j‖)
 
 theorem growingTransitionDensity_nonneg {n : ℕ} {p : StressParams} (a : StressPaths n)
     (hp : p.Valid) {Cs Cψ : ℝ} (hCs : 0 ≤ Cs) (hCψ : 0 ≤ Cψ)
@@ -142,11 +145,12 @@ theorem growingTransitionDensity_nonneg {n : ℕ} {p : StressParams} (a : Stress
   have hμ := (stressMu_pos_le_one (relR a t i j)).1.le
   have hF := dimForce_nonneg hlam.le (norm_nonneg (relX a t i j))
   have hψ := (stressPsi_facts.2.1 (relV a t i j)).1
+  have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := (zero_le_one.trans ProfileFamily.one_le)
   unfold growingTransitionDensity
   exact add_nonneg (add_nonneg (div_nonneg hCs (by linarith : 0 ≤ 1+p.T))
     (mul_nonneg (mul_nonneg (by linarith : 0 ≤ Cψ+1) hCs)
       (mul_nonneg hμ (add_nonneg (norm_nonneg _) (norm_nonneg _)))))
-    (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hCs) hlam.le)
+    (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hCs) hlam.le)
       (mul_nonneg (mul_nonneg hF hψ) (norm_nonneg _)))
 
 theorem growingTransitionDensity_integrable {n : ℕ} {p : StressParams} (a : StressPaths n)
@@ -156,7 +160,7 @@ theorem growingTransitionDensity_integrable {n : ℕ} {p : StressParams} (a : St
     continuous_const.continuousOn.integrableOn_compact isCompact_Icc
   unfold growingTransitionDensity
   exact (h0.add ((pair_acc_integrableOn a ha hij).const_mul ((Cψ+1)*Cs))).add
-    ((pair_trans_integrableOn a ha hij).const_mul (32*Cs/p.lam))
+    ((pair_trans_integrableOn a ha hij).const_mul (32*ProfileFamily.Cg*Cs/p.lam))
 
 /-- On the shallow band the singular directional derivative is controlled by
 the transverse force budget, since the force is at least lambda/4 there. -/
@@ -173,19 +177,33 @@ theorem scalarKDeriv_shallow_le {n : ℕ} {p : StressParams} (a : StressPaths n)
   have hCs : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ht 0)
   have hCψ0 : 0 ≤ Cψ := le_trans (norm_nonneg _) (hCψ 0)
   have hr0 : 0 < relR a t i j := by linarith [hr.1]
-  have hF : p.lam/4 ≤ dimForce p (relR a t i j) := by
-    rw [dimForce_eq_of_le hσ hr0 hr.2]
+  have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le hCg1
+  have hF : p.lam/(4*ProfileFamily.Cg) ≤ dimForce p (relR a t i j) := by
+    have h1 := env_le_dimForce hσ0 hσ hlam.le hr0
     have hpw : relR a t i j ≤ relR a t i j ^ (1-p.sigma) := by
       conv_lhs => rw [← Real.rpow_one (relR a t i j)]
       exact Real.rpow_le_rpow_of_exponent_ge hr0 hr.2 (by linarith)
-    nlinarith [mul_le_mul_of_nonneg_left (hr.1.trans hpw) hlam.le]
+    have hq : (1:ℝ) ≤ relR a t i j ^ (-2:ℝ) := by
+      rw [Real.rpow_neg hr0.le]
+      exact (one_le_inv₀ (by positivity)).2 (Real.rpow_le_one hr0.le hr.2 (by norm_num))
+    have hmin : (1/4:ℝ) ≤ min (relR a t i j ^ (1-p.sigma)) (relR a t i j ^ (-2:ℝ)) :=
+      le_min (hr.1.trans hpw) (by linarith)
+    refine le_trans ?_ h1
+    rw [div_le_iff₀ (by positivity)]
+    have := mul_le_mul_of_nonneg_left hmin hlam.le
+    have e : ProfileFamily.Cg⁻¹ * (p.lam * min (relR a t i j ^ (1-p.sigma)) (relR a t i j ^ (-2:ℝ))) * (4*ProfileFamily.Cg) = 4 * (p.lam * min (relR a t i j ^ (1-p.sigma)) (relR a t i j ^ (-2:ℝ))) := by
+      field_simp
+    rw [e]; linarith
   have hψ := stressPsi_facts.2.1 (relV a t i j)
   have hA : 0 ≤ ‖dimAccel p a t i‖ + ‖dimAccel p a t j‖ := by positivity
   have hinv : (relR a t i j)⁻¹ ≤ 4 := by
     rw [inv_eq_one_div,div_le_iff₀ hr0]
     linarith [hr.1]
-  have hF' : 8 ≤ 32 * dimForce p (relR a t i j) / p.lam := by
+  have hF' : 8 ≤ 32 * ProfileFamily.Cg * dimForce p (relR a t i j) / p.lam := by
     rw [le_div_iff₀ hlam]
+    have := mul_le_mul_of_nonneg_left hF (show 0 ≤ 32*ProfileFamily.Cg by positivity)
+    have e : 32*ProfileFamily.Cg*(p.lam/(4*ProfileFamily.Cg)) = 8*p.lam := by field_simp; ring
     linarith
   have hK := scalarKDeriv_plain_le a ha hg hCψ ht hij
   rw [Real.norm_eq_abs] at hK
@@ -193,19 +211,19 @@ theorem scalarKDeriv_shallow_le {n : ℕ} {p : StressParams} (a : StressPaths n)
   unfold growingTransitionDensity
   rw [stressMu_eq_one_of_le hr.2,one_mul]
   have hR : 2*(Cs*((relR a t i j)⁻¹*‖perpV a t i j‖)) ≤
-      (32*Cs/p.lam)*(dimForce p (relR a t i j)*‖perpV a t i j‖) := by
-    have hh : 2*(relR a t i j)⁻¹ ≤ 32*dimForce p (relR a t i j)/p.lam :=
+      (32*ProfileFamily.Cg*Cs/p.lam)*(dimForce p (relR a t i j)*‖perpV a t i j‖) := by
+    have hh : 2*(relR a t i j)⁻¹ ≤ 32*ProfileFamily.Cg*dimForce p (relR a t i j)/p.lam :=
       (by linarith : 2*(relR a t i j)⁻¹ ≤ 8).trans hF'
     calc
       _ = (2*(relR a t i j)⁻¹)*(Cs*‖perpV a t i j‖) := by ring
-      _ ≤ (32*dimForce p (relR a t i j)/p.lam)*(Cs*‖perpV a t i j‖) :=
+      _ ≤ (32*ProfileFamily.Cg*dimForce p (relR a t i j)/p.lam)*(Cs*‖perpV a t i j‖) :=
         mul_le_mul_of_nonneg_right hh (mul_nonneg hCs (norm_nonneg _))
       _ = _ := by ring
   have h1 := mul_le_of_le_one_left (div_nonneg hCs (by linarith : 0 ≤ 1+p.T)) hψ.2
   have h2 := mul_le_of_le_one_left (mul_nonneg hCs hA) hψ.2
   have h3 := mul_le_mul_of_nonneg_left hR hψ.1
   have h3' : stressPsi (relV a t i j) * (2*(Cs*((relR a t i j)⁻¹*‖perpV a t i j‖))) ≤
-      (32*Cs/p.lam)*(dimForce p (relR a t i j)*stressPsi (relV a t i j)*‖perpV a t i j‖) := by
+      (32*ProfileFamily.Cg*Cs/p.lam)*(dimForce p (relR a t i j)*stressPsi (relV a t i j)*‖perpV a t i j‖) := by
     convert h3 using 1 <;> ring
   rw [mul_add,mul_add]
   linarith [h1,h2,h3']

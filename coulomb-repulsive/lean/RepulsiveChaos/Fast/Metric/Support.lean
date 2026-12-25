@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Metric.Defs
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical

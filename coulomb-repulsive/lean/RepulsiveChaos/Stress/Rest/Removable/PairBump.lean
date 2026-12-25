@@ -12,6 +12,9 @@ RS20 `pair_bump_transfer`, RS23 `scalarK_bump_le`.
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -25,7 +28,7 @@ theorem radial_ibp_to {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : Str
     ∫ t in Icc t₀ e, dimForce p (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j =
       correctionC p 1 (relR a t₀ i j) * scalarK g a t₀ i j - correctionC p 1 (relR a e i j) * scalarK g a e i j +
         (∫ t in Icc t₀ e, correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j) +
-        (1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc t₀ e, deriv stressTheta (relR a t i j) *
+        (corrC0 p) * p.lam * ∫ t in Icc t₀ e, deriv stressTheta (relR a t i j) *
           inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j := by
   have hT : (0:ℝ) ≤ p.T := ha.valid.2.2.1
   have ht0 : 0 ≤ t₀ := ht₀.1
@@ -34,7 +37,7 @@ theorem radial_ibp_to {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : Str
   have hcC : ContDiffOn ℝ 1 (correctionC p 1) (Ioi 0) :=
     (correction_primitive_facts p 1 ha.valid one_pos).1
   have hdc : ∀ r : ℝ, 0 < r → deriv (correctionC p 1) r =
-      -dimForce p r / 1 ^ 2 + (1 + 1 / (2 - p.sigma)) * ell p 1 * deriv stressTheta r :=
+      -dimForce p r / 1 ^ 2 + (corrC0 p) * ell p 1 * deriv stressTheta r :=
     fun r hr => ((correction_primitive_facts p 1 ha.valid one_pos).2 r hr).2
   have hr_ac := relR_ac a ha i j hij
   have hf_ac : AbsolutelyContinuousOnInterval (fun τ => correctionC p 1 (relR a τ i j)) 0 p.T :=
@@ -96,7 +99,7 @@ theorem radial_ibp_to {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : Str
   have hpt : ∀ t ∈ Icc t₀ e,
       dimForce p (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j =
         -(deriv (correctionC p 1) (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) +
-          (1 + 1 / (2 - p.sigma)) * p.lam * (deriv stressTheta (relR a t i j) *
+          (corrC0 p) * p.lam * (deriv stressTheta (relR a t i j) *
             inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) := by
     intro t ht
     rw [hdc _ (hpos t (hsubI ht)), show ell p 1 = p.lam by simp [ell]]
@@ -104,7 +107,7 @@ theorem radial_ibp_to {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : Str
   have hLHS : ∫ t in Icc t₀ e, dimForce p (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
       scalarK g a t i j =
       -(∫ t in Icc t₀ e, deriv (correctionC p 1) (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
-        scalarK g a t i j) + (1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc t₀ e, deriv stressTheta (relR a t i j) *
+        scalarK g a t i j) + (corrC0 p) * p.lam * ∫ t in Icc t₀ e, deriv stressTheta (relR a t i j) *
           inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j := by
     have hneg : IntegrableOn (fun t => -(deriv (correctionC p 1) (relR a t i j) *
         inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j)) (Icc t₀ e) := hfK.neg
@@ -164,7 +167,7 @@ theorem pair_bump_transfer {n : ℕ} {p : StressParams} (a : StressPaths n) (ha 
           correctionC p 1 (relR a ρ i j) * scalarK h a ρ i j else 0) +
       (∫ t in Icc 0 p.T, ((growingPairSet M p.T i j) ∩ Iio ρ).indicator
         (fun t => correctionC p 1 (relR a t i j) * scalarKDeriv p h a t i j) t) +
-      (1 + 1 / (2 - p.sigma)) * p.lam * (∫ t in Icc 0 p.T, ((growingPairSet M p.T i j) ∩ Iio ρ).indicator
+      (corrC0 p) * p.lam * (∫ t in Icc 0 p.T, ((growingPairSet M p.T i j) ∩ Iio ρ).indicator
         (fun t => deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
           scalarK h a t i j) t) := by
   rw [pairSet_Iio_integral hM i j hρ, pairSet_Iio_integral hM i j hρ, pairSet_Iio_integral hM i j hρ]

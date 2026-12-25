@@ -3,6 +3,9 @@ public import RepulsiveChaos.Long.Discard.Overlap
 public import RepulsiveChaos.Fast.Impact.Oscillation
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal

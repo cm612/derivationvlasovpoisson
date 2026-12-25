@@ -8,6 +8,9 @@ For a pair `i < j`, the set `growingPairSet m T i j = {t ∈ [0,T] | i ∈ m t �
 an up-interval of `[0,T]`: it is `Icc t₀ T` up to the null set `{t₀}` with `t₀ = sInf` (`pair_transfer`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -112,12 +115,12 @@ term `E = c(r t₀) K(t₀) - c(r T) K(T)` (`growing_endpoint_cost`), `|E| ≤ 2
 theorem pair_transfer {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) {Cs : ℝ}
     {g : ℝ × Phase → ℝ} (hg : StressScore p Cs g) {m : ℝ → Finset (Fin n)} (hm : GrowingList p m)
     {i j : Fin n} (hij : i ≠ j) :
-    ∃ E : ℝ, |E| ≤ 24 * p.lam * Cs ∧
+    ∃ E : ℝ, |E| ≤ 24 * ProfileFamily.Cg * p.lam * Cs ∧
       ∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => dimForce p (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) t =
         E + (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j) t) +
-        (1 + 1 / (2 - p.sigma)) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
+        (corrC0 p) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet m p.T i j).indicator
           (fun t => deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) * scalarK g a t i j) t) := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
@@ -146,5 +149,6 @@ theorem pair_transfer {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : Str
   · have hSe : growingPairSet m p.T i j = ∅ := Set.not_nonempty_iff_eq_empty.1 hne
     refine ⟨0, ?_, ?_⟩
     · simp only [abs_zero]
-      exact mul_nonneg (mul_nonneg (by norm_num) hlam) hCs
+      have hCg0 : (0:ℝ) ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+      exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCg0) hlam) hCs
     · simp [hSe]

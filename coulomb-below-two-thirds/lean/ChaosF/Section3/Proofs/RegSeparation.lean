@@ -158,8 +158,8 @@ lemma rs_relvel_close (D : Block N) (hD : D.Physical T pad f) (hpad : D.tf < pad
   linarith
 
 /-- Reference distance bound for labels of distinct groups, with the non-secondary guards. -/
-lemma rs_dist_nonsec :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_dist_nonsec (T pad : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       D.kind i ≠ Cls.secondary → D.kind j ≠ Cls.secondary →
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n →
@@ -171,7 +171,7 @@ lemma rs_dist_nonsec :
     simp only [eb, eB, EStar, eP, eta]
     norm_num
   obtain ⟨N₁, h1⟩ := rg_pow_small (eH + eD EStar) (eB EStar) 16 9 hA (by norm_num) (by norm_num)
-  refine ⟨max N₁ 1, fun n hn D H hD hpad hH u hu i j hki hkj hi hj hd => ?_⟩
+  refine ⟨max N₁ 1, fun f n hn D H hD hpad hH u hu i j hki hkj hi hj hd => ?_⟩
   have hn1 : 1 ≤ n := (le_max_right _ _).trans hn
   have e1 := h1 n ((le_max_left _ _).trans hn)
   have hbd := rs_bar_dist D H hH hD hpad hu i j hi hj
@@ -183,8 +183,8 @@ lemma rs_dist_nonsec :
   nlinarith
 
 /-- Reference distance bound for labels of distinct groups, in general. -/
-lemma rs_dist_general :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_dist_general (T pad : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n →
       ‖(D.bar u i).1 - (D.bar u j).1‖ ≤ 10 * sc ebs n := by
@@ -199,7 +199,7 @@ lemma rs_dist_general :
     norm_num
   obtain ⟨N₁, h1⟩ := rg_pow_small (eH + eD EStar) ebs 16 (9 / 2) hA1 (by norm_num) (by norm_num)
   obtain ⟨N₂, h2⟩ := rg_pow_small (eH + eds) ebs 4 (9 / 2) hA2 (by norm_num) (by norm_num)
-  refine ⟨max N₁ (max N₂ 1), fun n hn D H hD hpad hH u hu i j hi hj hd => ?_⟩
+  refine ⟨max N₁ (max N₂ 1), fun f n hn D H hD hpad hH u hu i j hi hj hd => ?_⟩
   have hn1 : 1 ≤ n := (le_max_right _ _).trans ((le_max_right _ _).trans hn)
   have e1 := h1 n ((le_max_left _ _).trans hn)
   have e2 := h2 n ((le_max_left _ _).trans ((le_max_right _ _).trans hn))
@@ -213,45 +213,46 @@ lemma rs_dist_general :
   nlinarith
 
 /-- Labels of distinct groups, neither secondary: initial relative speed at least `sc eU`. -/
-lemma rs_speed_nonsec (hC : ChaosData T pad Cf cf f) :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_speed_nonsec (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       D.kind i ≠ Cls.secondary → D.kind j ≠ Cls.secondary →
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
       sc eU n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
-  obtain ⟨N₀, hN₀⟩ := rs_dist_nonsec (T := T) (pad := pad) (f := f)
+  obtain ⟨N₀, hN₀⟩ := rs_dist_nonsec T pad
   have hA : eH < eU := by
     simp only [eH, eU, eta]
     norm_num
-  obtain ⟨N₁, h1⟩ := rg_pow_small eH eU (4 * Cf) 19 hA (by linarith [hC.C_pos]) (by norm_num)
-  refine ⟨max N₀ N₁, fun n hn D H hD hpad hH u hu i j hki hkj hi hj hd hjg => ?_⟩
+  obtain ⟨N₁, h1⟩ := rg_pow_small eH eU (4 * max Cf 0) 19 hA (by positivity) (by norm_num)
+  refine ⟨max N₀ N₁, fun f hC n hn D H hD hpad hH u hu i j hki hkj hi hj hd hjg => ?_⟩
   have hn0 : N₀ ≤ n := (le_max_left _ _).trans hn
   have hn1 : N₁ ≤ n := (le_max_right _ _).trans hn
-  have hdist := hN₀ n hn0 D H hD hpad hH hu i j hki hkj hi hj hd
+  have hdist := hN₀ f n hn0 D H hD hpad hH hu i j hki hkj hi hj hd
   have hNM := (rs_not_linked_parts D.φ D.t₀ n (rs_not_linked D i j hjg)).2
   have key := rs_speed_of_not_meet D hD hpad hC hu i j hNM hdist
   have hu2 : u ≤ 2 * sc eH n := hu.2.trans hD.range.2
   have hcu : Cf * u ≤ Cf * (2 * sc eH n) := mul_le_mul_of_nonneg_left hu2 hC.C_pos.le
   have hbig := h1 n hn1
+  rw [max_eq_left hC.C_pos.le] at hbig
   linarith
 
 /-- Labels of distinct groups, one primary and one secondary: initial relative speed at least `sc eU`. -/
-lemma rs_speed_prim_sec (hC : ChaosData T pad Cf cf f) :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_speed_prim_sec (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       D.kind i = Cls.primary → D.kind j = Cls.secondary →
       u ≤ H.entry D i → u < H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
       ∀ {K CR : ℝ} (R : RefTests D.φ D.t₀ D.β D.k (D.γ 0) D.m₀ K CR D.O),
       sc eU n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
-  obtain ⟨N₀, hN₀⟩ := rs_dist_general (T := T) (pad := pad) (f := f)
+  obtain ⟨N₀, hN₀⟩ := rs_dist_general T pad
   have hA : eH < eU := by
     simp only [eH, eU, eta]
     norm_num
-  obtain ⟨N₁, h1⟩ := rg_pow_small eH eU (4 * Cf) 19 hA (by linarith [hC.C_pos]) (by norm_num)
-  refine ⟨max N₀ N₁, fun n hn D H hD hpad hH u hu i j hki hkj hi hj hd hjg K CR R => ?_⟩
+  obtain ⟨N₁, h1⟩ := rg_pow_small eH eU (4 * max Cf 0) 19 hA (by positivity) (by norm_num)
+  refine ⟨max N₀ N₁, fun f hC n hn D H hD hpad hH u hu i j hki hkj hi hj hd hjg K CR R => ?_⟩
   have hn0 : N₀ ≤ n := (le_max_left _ _).trans hn
   have hn1 : N₁ ≤ n := (le_max_right _ _).trans hn
-  have hdist := hN₀ n hn0 D H hD hpad hH hu i j hi (le_of_lt hj) hd
+  have hdist := hN₀ f n hn0 D H hD hpad hH hu i j hi (le_of_lt hj) hd
   have hjO := rs_notin_O D H hu hj
   obtain ⟨hSi, hDMi, hAMi⟩ := rs_primary_parts D i hki
   have hSj := rs_cls_secondary D j hkj
@@ -262,28 +263,30 @@ lemma rs_speed_prim_sec (hC : ChaosData T pad Cf cf f) :
   have hu2 : u ≤ 2 * sc eH n := hu.2.trans hD.range.2
   have hcu : Cf * u ≤ Cf * (2 * sc eH n) := mul_le_mul_of_nonneg_left hu2 hC.C_pos.le
   have hbig := h1 n hn1
+  rw [max_eq_left hC.C_pos.le] at hbig
   linarith
 
 /-- Labels of distinct groups, in general: initial relative speed at least `sc eUm`. -/
-lemma rs_speed_general (hC : ChaosData T pad Cf cf f) :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_speed_general (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n,
       u ≤ H.entry D i → u ≤ H.entry D j → ‖(D.γ u i).1 - (D.γ u j).1‖ ≤ sc eb n → j ∉ D.grp i →
       sc eUm n ≤ ‖(D.γ 0 i).2 - (D.γ 0 j).2‖ := by
-  obtain ⟨N₀, hN₀⟩ := rs_dist_general (T := T) (pad := pad) (f := f)
+  obtain ⟨N₀, hN₀⟩ := rs_dist_general T pad
   have hA : eH < eUm := by
     simp only [eH, eUm, eU, lStar, eP, eta]
     norm_num
-  obtain ⟨N₁, h1⟩ := rg_pow_small eH eUm (4 * Cf) 19 hA (by linarith [hC.C_pos]) (by norm_num)
-  refine ⟨max N₀ N₁, fun n hn D H hD hpad hH u hu i j hi hj hd hjg => ?_⟩
+  obtain ⟨N₁, h1⟩ := rg_pow_small eH eUm (4 * max Cf 0) 19 hA (by positivity) (by norm_num)
+  refine ⟨max N₀ N₁, fun f hC n hn D H hD hpad hH u hu i j hi hj hd hjg => ?_⟩
   have hn0 : N₀ ≤ n := (le_max_left _ _).trans hn
   have hn1 : N₁ ≤ n := (le_max_right _ _).trans hn
-  have hdist := hN₀ n hn0 D H hD hpad hH hu i j hi hj hd
+  have hdist := hN₀ f n hn0 D H hD hpad hH hu i j hi hj hd
   have hNM := (rs_not_linked_parts D.φ D.t₀ n (rs_not_linked D i j hjg)).1
   have key := rs_speed_of_not_meet D hD hpad hC hu i j hNM hdist
   have hu2 : u ≤ 2 * sc eH n := hu.2.trans hD.range.2
   have hcu : Cf * u ≤ Cf * (2 * sc eH n) := mul_le_mul_of_nonneg_left hu2 hC.C_pos.le
   have hbig := h1 n hn1
+  rw [max_eq_left hC.C_pos.le] at hbig
   linarith
 
 /-- A label of primary class, or of medium class at a level in `[lStar, aStar]`, has no level meeting at that level. -/
@@ -297,8 +300,8 @@ lemma rs_no_levelmeet (D : Block N) (i : Fin N) (g : ℝ) (hlev : IsLevel N g)
   · exact rs_medium_not_secondary D i hm ⟨g, hlev, hl1, hl2, hLM⟩
 
 /-- Labels `i ≠ j` of one group at a level `g`, with the positions within `sc (eB g)`: initial relative speed at least `sc (eU - g eP)`. -/
-lemma rs_speed_level (hC : ChaosData T pad Cf cf f) :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
+lemma rs_speed_level (T pad Cf cf : ℝ) :
+    ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ n : ℕ, N₀ ≤ n → ∀ (D : Block n) (H : Entries n), D.Physical T pad f → D.tf < pad →
       H.IsHistory D → ∀ {u : ℝ}, u ∈ Icc 0 D.tf → ∀ i j : Fin n, i ≠ j →
       u ≤ H.entry D i → u ≤ H.entry D j → j ∈ D.grp i → ∀ g : ℝ, IsLevel n g →
       (D.kind i = Cls.primary ∨ (D.kind i = Cls.medium ∧ lStar ≤ g ∧ g ≤ aStar)) →
@@ -311,8 +314,8 @@ lemma rs_speed_level (hC : ChaosData T pad Cf cf f) :
   have hP : 0 ≤ eP := by
     simp only [eP, eta]
     norm_num
-  obtain ⟨N₁, h1⟩ := rg_pow_small eH (eU - EStar * eP) (4 * Cf) 19 hA (by linarith [hC.C_pos]) (by norm_num)
-  refine ⟨max N₁ 1, fun n hn D H hD hpad hH u hu i j hij hi hj hjg g hlev hk hri hrj hrij => ?_⟩
+  obtain ⟨N₁, h1⟩ := rg_pow_small eH (eU - EStar * eP) (4 * max Cf 0) 19 hA (by positivity) (by norm_num)
+  refine ⟨max N₁ 1, fun f hC n hn D H hD hpad hH u hu i j hij hi hj hjg g hlev hk hri hrj hrij => ?_⟩
   have hn1 : 1 ≤ n := (le_max_right _ _).trans hn
   have hn2 : N₁ ≤ n := (le_max_left _ _).trans hn
   have hL := rs_no_levelmeet D i g hlev hk
@@ -322,6 +325,7 @@ lemma rs_speed_level (hC : ChaosData T pad Cf cf f) :
     linarith
   have hV := rg_sc_le hcc n hn1
   have hbig := h1 n hn2
+  rw [max_eq_left hC.C_pos.le] at hbig
   have hu2 : u ≤ 2 * sc eH n := hu.2.trans hD.range.2
   have hcu : Cf * u ≤ Cf * (2 * sc eH n) := mul_le_mul_of_nonneg_left hu2 hC.C_pos.le
   have hw := rs_relvel_close D hD hpad hC hu i j

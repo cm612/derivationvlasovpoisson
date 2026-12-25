@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.RegFinal
 public import ChaosF.Section3.Proofs.HistoryExists
 public import ChaosF.Section3.RegularDefs
 
@@ -26,8 +27,8 @@ theorem regular_bounds (T pad Cf cf : ℝ) :
     ∃ K : ℝ, 0 < K ∧ ∀ (m₀ m₁ : ℕ) (CR : ℝ), 0 < CR → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f →
       ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.Physical T pad f → D.m₀ = m₀ → likelihoodScale N ≤ D.k → D.k ≤ CR * likelihoodScale N →
         RefTests D.φ D.t₀ D.β D.k (D.γ 0) m₀ K CR D.O → D.ForceTests f (CR * logScale N ^ m₁) CR →
-          ∀ H : Entries N, H.IsHistory D → H.RegularBounds D f C c m := by
-  sorry
+          ∀ H : Entries N, H.IsHistory D → H.RegularBounds D f C c m :=
+  ChaosF.Proofs.regular_bounds_proof T pad Cf cf
 
 end S3
 

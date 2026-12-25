@@ -1,10 +1,12 @@
 module
 
+public import ChaosF.Section7.Proofs.SignedListEventsPhysical
 public import ChaosF.Section7.Proofs.SignedAssembly
 public import ChaosF.Section7.Proofs.CurProjectionEnv
 public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section7.Proofs.MarkerMatching
 public import ChaosF.Section7.SignedDefs
+public import ChaosF.Section7.OuterRestartDefs
 public import ChaosF.Section6.RestartNodes
 
 /-! # Part F, Sections 6-8: the signed sums: change of the marker (L6912-7205), outer displacement (L8414-9650), current step (L9660-9907)
@@ -91,9 +93,6 @@ theorem marker_case (hP : P.Ok) : ∃ A₀ : ℝ, 20 ≤ A₀ ∧ ∀ A ≥ A₀
 
 variable (χ : ℝ → ℝ)
 
-/-- The marker of an outer restart. -/
-def OutRestart (P : Prof) (F : Pred) {N : ℕ} (L : Restart N) (Λ : ℝ) : Prop := L.Ok F Λ ∧ L.Outer ∧ L.Em = outMark P N L.I.b ∧ L.T' = F.θ
-
 /-- **The Vlasov increment** (L8880-8900): `𝒫_i(u)(w)` and its derivatives up to order two in the launch position are `O(τ|w|)`, its derivative in `u` is `O(|w|)`. -/
 theorem pinc_bound : ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.Outer → ∀ (z : Phase) (w : Phase), ∀ u ∈ Icc L.I.b L.T',
     ContDiff ℝ 2 (fun x : Pos => pinc F L (x, z.2) u w) ∧ (∀ k ≤ 2, ‖iteratedFDeriv ℝ k (fun x : Pos => pinc F L (x, z.2) u w) z.1‖ ≤ C * scTau N * ‖w‖) ∧
@@ -105,14 +104,14 @@ theorem sign_matchings (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 �
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
       ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => F.hatLaw N L.I.a) G ∧ ∀ Zh ∈ G, ∃ S ⊆ F.canon L.I.a Zh A m₁, F.Coarse L.I.a Zh A (C * logScale N ^ m) S ∧
         ∃ K : ℕ, (K : ℝ) ≤ C * logScale N ^ m ∧ ∃ (n : Fin K → ℕ) (M : ∀ r, Fin (n r) → Fin N × Fin N), (∀ r, SignMatch F L χ A (C * logScale N ^ m) Zh S (M r)) ∧
-          ∀ i ∈ S, ∀ j ∈ S, i < j → SufVisit F L A Zh i j → ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) := by
-  sorry
+          ∀ i ∈ S, ∀ j ∈ S, i < j → SufVisit F L A Zh i j → ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) :=
+  signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml (signed_list_events_physical P hP Bs T pad Cf cf χ hχ A hA Cl ml (S6.coarse_tests P hP Bs T pad Cf cf A hA))
 
-/-- **The derivatives of `Q`** (L8985-9060): where the multiplier can be positive on the offset balls, in units `R` they are bounded by `d'`, up to order two, for all freezings. -/
+/-- **The derivatives of `Q`** (L8985-9060; `B₀ ≲_L N^{-2ζ}`, the logarithm is included in `N^{-ζ}`): where the multiplier can be positive on the offset balls, in units `R` they are bounded by `d'`, up to order two, for all freezings. -/
 theorem q_derivatives (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (Cl : ℝ) (ml : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse L.I.a Zh A (C * logScale N ^ m) S →
       ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ ξ₀ : Fin N → Pos, (∀ l, ‖ξ₀ l‖ ≤ 1) → 0 < F.mult L.I.a (shift Zh ξ₀) i j → ∀ ξ : Fin N → Pos, (∀ l, ‖ξ l‖ ≤ 1) → ∀ t ∈ Icc L.I.b L.T',
-        dprime F L χ Zh i j ≤ C' * (gz (-2) N * (scTau N * T0 L)) ∧
+        dprime F L χ Zh i j ≤ C' * (gz (-1) N * (scTau N * T0 L)) ∧
         (∀ k ≤ 2, ‖iteratedFDeriv ℝ k (fun x : Pos => Qhat F L χ Zh (shift Zh (Function.update ξ j x)) i j t) (ξ j)‖ ≤ C' * (dprime F L χ Zh i j + dprime F L χ Zh j i)) ∧
         scTau N * ‖deriv (Qhat F L χ Zh (shift Zh ξ) i j) t‖ ≤ C' * (dprime F L χ Zh i j + dprime F L χ Zh j i) := by
   sorry
@@ -138,20 +137,13 @@ theorem incr_restore (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ 
           ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, w e d := by
   sorry
 
-/-- **`sg:sum`** (L8918-8925), for the coarse marks and the offsets: from `sign_matchings`, `incr_mean`, `incr_restore` and `staged_sum`. -/
+/-- **`sg:sum`** (L8918-8925), and the cap `O_L(s_*²)` of the increments of one label of the list (projection, L9020), for the coarse marks and the offsets: from `sign_matchings`, `incr_mean`, `incr_restore` and `staged_sum`. -/
 theorem signed_sum (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (Cl : ℝ) (ml : ℕ) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
       F.OffGood N L.I.a a fun Zh ξ => ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ S ⊆ F.canon L.I.a (shift Zh ξ) A m₁ ∧
-        |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (shift Zh ξ) i j| ≤ tiny L c := by
-  exact signed_sum_conditional P hP Bs T pad Cf cf χ hχ A hA Cl ml
-    (offset_density P hP Bs T pad Cf cf)
-    (sign_matchings P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) Cl ml)
-    (fun C m => incr_mean P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
-    (fun C m => incr_restore P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
-    (fun C m => q_derivatives P Bs T pad Cf cf χ hP hχ (A+4) (by linarith) C m Cl ml)
-    (fun m => by
-      obtain ⟨N₀,h⟩ := canon_shift P hP Bs T pad Cf cf A hA m
-      exact ⟨N₀,fun F N s hN hF Zh ξ hξ => (h F N s hN hF Zh ξ hξ).2.1⟩)
+        |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (shift Zh ξ) i j| ≤ tiny L c ∧
+        ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (shift Zh ξ) i j| ≤ C * logScale N ^ m * sStar2 F.E N := by
+  sorry
 
 /-! ## The tests for the outer step error -/
 
@@ -163,7 +155,7 @@ theorem out_tests (hP : P.Ok) (hχ : RadialCutoff χ) (κ a : ℝ) (hκ : 1 ≤ 
 /-- **Translated visits** (L9548-9580): all tests for the visits of `z^a + Q`, with the same coarse marks and offsets as in `\hat J`. -/
 theorem hat_tests (hP : P.Ok) (hχ : RadialCutoff χ) (κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) (Ct : ℝ) (mt : ℕ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
-      F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; let y := fun i j t => ypos F L false Z i j t + Qhat F L χ Zh Z i j t
+      F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; let y := fun i j t => ypos F L false Z i j t + if F.mult L.I.a Z i j = 0 then 0 else Qhat F L χ Zh Z i j t
         ∀ S₀ : Finset (Fin N), L.I.Prices F.E false (Cl * logScale N ^ ml) S₀ Z → (∀ i, ∑ l ∈ S₀.erase i, min 1 (L.I.Bker F.E false L.I.d (Z i) (Z l)) ≤ Cl * logScale N ^ ml) → RList F L false Z (Cl * logScale N ^ ml) S₀ →
           ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ S ⊆ S₀ \ O,
             ArrTests F L χ false Z y κ (Ct * logScale N ^ mt) (C * logScale N ^ m) c S₀ S ∧ OutTests F L χ false Z y κ (Ct * logScale N ^ mt) c S₀ S := by
@@ -201,12 +193,12 @@ theorem cur_receivers (hP : P.Ok) (hχ : RadialCutoff χ) (a : ℝ) (ha : 0 < a)
         ∀ k, ∑ i ∈ (Finset.univ \ O).erase k, L.I.Bker F.E false (rCur L) (Zh i) (Zh k) ≤ C * logScale N ^ m * (charge N / rCur L ^ 3) := by
   sorry
 
-/-- **From the predictor to the frozen displacement, and removal of the multiplier** (L9738-9815). -/
+/-- **From the predictor to the frozen displacement, and removal of the multiplier** (L9738-9815); only the receivers `S` avoid the sources outside `S₀` (L7633). -/
 theorem cur_shift (hP : P.Ok) (hχ : RadialCutoff χ) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
-      F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; ∀ S₀ : Finset (Fin N), L.I.Prices F.E false (Cl * logScale N ^ ml) S₀ Z →
-        (∀ i ∈ S₀, ∀ k, k ∉ S₀ → ∀ u ∈ Icc L.I.a L.I.b, dPlus L.I.h N ≤ ‖(F.rel L.I.a Z i k u).1‖) → ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
-          ∑ i ∈ S₀ \ O, ∑ j ∈ (S₀ \ O).erase i, |F.mult L.I.a Z i j * F.work L.I.a Z (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j| ≤ tiny L c := by
+      F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; ∀ S₀ : Finset (Fin N), L.I.Prices F.E false (Cl * logScale N ^ ml) S₀ Z → ∀ S ⊆ S₀,
+        (∀ i ∈ S, ∀ k, k ∉ S₀ → ∀ u ∈ Icc L.I.a L.I.b, dPlus L.I.h N ≤ ‖(F.rel L.I.a Z i k u).1‖) → ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
+          ∑ i ∈ S \ O, ∑ j ∈ (S \ O).erase i, |F.mult L.I.a Z i j * F.work L.I.a Z (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j| ≤ tiny L c := by
   sorry
 
 /-- **The signed comparison on the current step** (L9817-9880): the frozen displacements against the Vlasov paths. -/
@@ -273,7 +265,8 @@ theorem path_data_outer (hP : P.Ok) (hχ : RadialCutoff χ) (a₀ : ℝ) (ha₀ 
         (∀ back, F.Setup (L.I.from' back) P Bs T pad Cf cf N) ∧ L.Outer ∧ ∃ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) ∧ Z L.I.a = shift Zh ξ ∧ let U := Uhat F L χ Zh (Z L.I.a)
           (∃ S₀ S : Finset (Fin N), PathData F L Z U χ κ c₀ c₁ (Cl * logScale N ^ ml) (Ct * logScale N ^ mt) (C₁ * logScale N ^ m₂) m₁ S₀ S) ∧
           ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C₁ * logScale N ^ m₂ * likelihoodScale N ∧ S ⊆ F.canon L.I.a (Z L.I.a) A mc ∧
-            |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (Z L.I.a) i j| ≤ tiny L c₁ := by
+            |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (Z L.I.a) i j| ≤ tiny L c₁ ∧
+            ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (Z L.I.a) i j| ≤ C₁ * logScale N ^ m₂ * sStar2 E N := by
   sorry
 
 end S7

@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Final.Statement
+public import ChaosF.Final.Proofs.AdjOp
+public import ChaosF.Final.Proofs.CltWeak
+public import ChaosF.Final.Proofs.ExaFinal
 public import ChaosF.Setting.General
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
@@ -28,8 +32,8 @@ noncomputable def exampleWeight (z : Phase) : ℝ := Real.exp (-Real.sqrt (1 + �
 
 /-- On a short interval the solution issued from the normalised `exampleWeight` is a datum of the theorem, and it is not stationary. -/
 theorem main_example : ∃ (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ), ChaosData T pad C₀ c₀ f ∧
-    (∀ z, f 0 z = (∫ w, exampleWeight w)⁻¹ * exampleWeight z) ∧ ∃ t ∈ Icc 0 T, ∃ z, f t z ≠ f 0 z := by
-  sorry
+    (∀ z, f 0 z = (∫ w, exampleWeight w)⁻¹ * exampleWeight z) ∧ ∃ t ∈ Icc 0 T, ∃ z, f t z ≠ f 0 z :=
+  ChaosF.Proofs.exa_example
 
 /-! ## A tagged particle (L186-189) -/
 
@@ -39,8 +43,8 @@ theorem main_tagged_core (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : 
     ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f → ∀ N : ℕ, 2 ≤ N → ∀ i : Fin N,
       (productLaw f 0 N) {Z : Config N | ∃ j, j ≠ i ∧ ∃ t ∈ Icc 0 T,
         ‖(particleFlow ζ β t Z i).1 - (particleFlow ζ β t Z j).1‖ ≤ coreRadius β N} ≤
-      ENNReal.ofReal (C * N * coreRadius β N ^ 2) := by
-  sorry
+      ENNReal.ofReal (C * N * coreRadius β N ^ 2) :=
+  ChaosF.Proofs.tag_core_of ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc (main_trajectories ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc)
 
 /-! ## The smooth core (L208-231) -/
 
@@ -120,7 +124,19 @@ def CltConclusion (ζ : ℝ → ℝ) (β T pad : ℝ) (f : ℝ → Phase → ℝ
 
 theorem main_clt (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
     (f : ℝ → Phase → ℝ) (hf : ChaosData T pad C₀ c₀ f) (hf' : ExtraRegularity T pad f) : CltConclusion ζ β T pad f := by
-  sorry
+  have he : ChaosF.Proofs.adj_WeakTest = WeakTest := by
+    funext T pad K φ
+    exact propext ⟨fun h => { h with }, fun h => { h with }⟩
+  have hD : ChaosF.Proofs.adj_Data T pad f :=
+    { smooth := hf.smooth, positive := hf.positive, probability := hf.probability, equation := hf.equation, extra := hf' }
+  have h := ChaosF.Proofs.clt_of_weak ζ hζ β hβ T pad f
+    (fun T pad C₀ c₀ K hT hpad hC hc hK => by
+      rw [he]
+      exact main_weak ζ hζ β hβ T pad C₀ c₀ K hT hpad hC hc hK)
+    C₀ c₀ hf hf' (ChaosF.Proofs.adj_op T pad f hf.T_pos hf.pad_pos hD)
+  unfold ChaosF.Proofs.clt_Conclusion ChaosF.Proofs.adj_AdjointSolution at h
+  rw [he] at h
+  exact h
 
 /-! ## The thermal condition (`I:thermal`) -/
 

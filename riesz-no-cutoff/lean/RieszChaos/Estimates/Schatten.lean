@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.Estimates.SchattenDefs
+public import RieszChaos.ProofsB.SchattenClosure
 
 /-!
 # Schatten bounds for the linearised generator (`lem:schatten`)
@@ -45,7 +46,7 @@ theorem lemma_schatten {α T : ℝ} {f : ℝ → Phase → ℝ}
       (C : ℝ), 0 ≤ C ∧
         (∀ s hs, schatten4Norm (D.Tfam s) (hT s hs) ≤ C) ∧
         (∀ t ht, hsNorm (schattenAdjointRemainder D t) (hR t ht).1 +
-          hsNorm (schattenCovarianceRemainder D t) (hR t ht).2 ≤ C * t ^ 2) := by
-  sorry
+          hsNorm (schattenCovarianceRemainder D t) (hR t ht).2 ≤ C * t ^ 2) :=
+  RieszChaos.lemma_schatten_audit hα1 hα2 hbase D
 
 end RieszChaos

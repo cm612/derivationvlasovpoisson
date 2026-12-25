@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.Setting.C2Profile
+public import RieszChaos.Setting.C2Linearised
 public import RieszChaos.Main.CentredSigma
 
 /-!
@@ -469,13 +471,13 @@ lemma centredSigmaOperator_sub_one_eq_restrict (D : LinearisedData α T f) {t : 
   rfl
 
 theorem centredSigma_sub_one_hilbertSchmidt_of_A_t
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f) {t : ℝ}
+    (hbase : C2Profile α T f) (D : LinearisedData α T f) {t : ℝ}
     (ht : t ∈ profileTimeInterval T)
     (hA : IsHilbertSchmidt (A_t D.Ufam t)) :
     IsHilbertSchmidt (centredSigmaOperator D t ht - 1) := by
   letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    isProbabilityMeasure_vlasovMeasure_zero hbase
+    C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have h0 : (0 : ℝ) ∈ profileTimeInterval T :=
     ⟨le_rfl, by linarith [hbase.hT]⟩
   have hinv := D.propagator.inverse h0 ht
@@ -486,13 +488,13 @@ theorem centredSigma_sub_one_hilbertSchmidt_of_A_t
     (centredSigmaOperator_preserves_centred D ht) hSigma
 
 theorem A_t_hilbertSchmidt_of_centredSigma_sub_one
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f) {t : ℝ}
+    (hbase : C2Profile α T f) (D : LinearisedData α T f) {t : ℝ}
     (ht : t ∈ profileTimeInterval T)
     (hS : IsHilbertSchmidt (centredSigmaOperator D t ht - 1)) :
     IsHilbertSchmidt (A_t D.Ufam t) := by
   letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
   haveI hprob : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    isProbabilityMeasure_vlasovMeasure_zero hbase
+    C2Profile.isProbabilityMeasure_vlasovMeasure_zero hbase
   have h0 : (0 : ℝ) ∈ profileTimeInterval T :=
     ⟨le_rfl, by linarith [hbase.hT]⟩
   have hinv := D.propagator.inverse h0 ht
@@ -507,7 +509,7 @@ theorem A_t_hilbertSchmidt_of_centredSigma_sub_one
   exact ps_isHilbertSchmidt_A_t_of_sigma_sub_one D.Ufam t hinv.2 hFull
 
 theorem centredSigma_sub_one_hilbertSchmidt_iff_A_t
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f) {t : ℝ}
+    (hbase : C2Profile α T f) (D : LinearisedData α T f) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
     IsHilbertSchmidt (centredSigmaOperator D t ht - 1) ↔
       IsHilbertSchmidt (A_t D.Ufam t) :=
@@ -516,7 +518,7 @@ theorem centredSigma_sub_one_hilbertSchmidt_iff_A_t
 
 theorem sigma_sub_one_hilbertSchmidt_of_sub_one
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
-    (hbase : BaseProfile α T f)
+    (hbase : C2Profile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (D : LinearisedData α T f) (t : ℝ) (ht : t ∈ profileTimeInterval T)
     (hHS : IsHilbertSchmidt (D.Ufam t 0 - 1)) :
@@ -564,7 +566,7 @@ theorem ps_isStrictlyPositive_one : IsStrictlyPositive (1 : E →L[ℝ] E) := by
   exact sq_pos_of_pos (norm_pos_iff.mpr hx)
 
 theorem ps_A_t_selfAdjoint_and_strictlyPositive {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f)
+    (hbase : C2Profile α T f) (D : LinearisedData α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     IsSelfAdjoint (A_t D.Ufam t) ∧ IsStrictlyPositive (1 + A_t D.Ufam t) := by
   refine ⟨ps_isSelfAdjoint_A_t D.Ufam t, ?_⟩
@@ -586,7 +588,7 @@ variable {α T : ℝ} {f : ℝ → Phase → ℝ}
 
 theorem A_t_full_of_sub_one
     (hα1 : 1 < α) (hαmax : α ≤ maxSubcriticalAlpha)
-    (hbase : BaseProfile α T f)
+    (hbase : C2Profile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (D : LinearisedData α T f) {t : ℝ} (ht : t ∈ profileTimeInterval T)
     (hHS : IsHilbertSchmidt (D.Ufam t 0 - 1)) :
@@ -596,7 +598,7 @@ theorem A_t_full_of_sub_one
   exact ⟨ps_isHilbertSchmidt_A_t_of_sub_one D.Ufam t hHS, hsp.1, hsp.2⟩
 
 theorem A_t_full_of_centredSigma_sub_one
-    (hbase : BaseProfile α T f) (D : LinearisedData α T f) {t : ℝ}
+    (hbase : C2Profile α T f) (D : LinearisedData α T f) {t : ℝ}
     (ht : t ∈ profileTimeInterval T)
     (hS : IsHilbertSchmidt (centredSigmaOperator D t ht - 1)) :
     IsHilbertSchmidt (A_t D.Ufam t) ∧ IsSelfAdjoint (A_t D.Ufam t) ∧

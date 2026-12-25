@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Section6.Proofs.FrozenMean
+public import ChaosF.Section6.Proofs.RestoreProduct
+public import ChaosF.Section6.Proofs.InitialSum
+public import ChaosF.Section6.Proofs.CoarseTests
 public import ChaosF.Section6.Proofs.FrozenSecond
 public import ChaosF.Section6.Proofs.ProbeProduct
 public import ChaosF.Section6.Proofs.PriceTotal
@@ -88,8 +92,8 @@ coarse graph and missing `≤ Λ p` labels, with bounded rows, small displacemen
 theorem coarse_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N →
       ∀ μ : Measure Phase, μ = F.hatLaw N s ∨ μ = RepulsiveChaos.markLaw F.E.f s → ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => μ) G ∧ ∀ Zh ∈ G,
-        ((F.canon s Zh A m₁)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∃ S ⊆ F.canon s Zh A m₁, F.Coarse s Zh A (C * logScale N ^ m) S := by
-  sorry
+        ((F.canon s Zh A m₁)ᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∃ S ⊆ F.canon s Zh A m₁, F.Coarse s Zh A (C * logScale N ^ m) S :=
+  ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA
 
 /-! ## Deterministic consequences for all offsets -/
 
@@ -156,8 +160,8 @@ theorem xval_measurable (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf :
 theorem frozen_mean (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)), ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
-        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) := by
-  sorry
+        |∫ x, F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * F.Jw s Zh (A + 1) (F.hor N) (M e).1 (M e).2 * ((scRho N / scRf N) ^ 8 + scRf N / scBf N) :=
+  ChaosF.S6.frozen_mean_proof P hP Bs T pad Cf cf A hA C m
 
 /-- **The conditional second moment** (L5816-5823). -/
 theorem frozen_second (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
@@ -171,8 +175,8 @@ theorem restore_step (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (C₁ C₂ : Finset (Fin n)), C₁ ⊆ C₂ → ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
         ∫ x, |F.Xval s Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e - F.Xval s Zh (Icc t₁ t₂) M ξ C₂ (Function.update ω e x) e| ∂(F.pairLaw s Zh M e) ≤
-          ∑ d ∈ C₂.erase e, C' * logScale N * F.price s A Zh M e d := by
-  sorry
+          ∑ d ∈ C₂.erase e, C' * logScale N * F.price s A Zh M e d :=
+  ChaosF.S6.restore_step_proof P hP Bs T pad Cf cf A hA C m
 
 /-- **`new:product`** (L5765-5823): one offset per pair is integrated, at arbitrary times `t_e`; the joint density of the differences is `≤ (C R^{-3})^{|S₁|}` by diagonal dominance (`near_identity_pushforward`), and the
 translation majorants of the shells are those of `shell_translation_majorant`. -/
@@ -180,8 +184,8 @@ theorem restore_product (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S →
       ∀ (n : ℕ) (M : Fin n → Fin N × Fin N), F.MatchOk s A Zh S M → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ → ∀ (ξ : Fin N → Pos) (κ : Fin n → ℕ) (S₁ : Finset (Fin n)),
         ∫ ω, ∏ e ∈ S₁, |F.Xval s Zh (Icc t₁ t₂) M ξ {e} ω e - F.Xval s Zh (Icc t₁ t₂) M ξ (Finset.univ.filter fun d => κ d = κ e) ω e| ∂(Measure.pi (F.pairLaw s Zh M)) ≤
-          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, C' * logScale N * F.price s A Zh M e d := by
-  sorry
+          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, C' * logScale N * F.price s A Zh M e d :=
+  ChaosF.S6.restore_product_proof P hP Bs T pad Cf cf A hA C m
 
 /-! ## The lemma -/
 
@@ -197,8 +201,8 @@ theorem matching_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : 
 `Λ J_e` (`cand_weight`), whose sum is `≪ p τ` by `Coarse.sumB`, and the exponential moment at the cap `q/ε` costs `Λ p q/ε`.  Exchanging the canonical list of the array and the coarse list costs `Λ p` labels at `≤ Λ q/ε` each, and `q/ε ≪ τ`. -/
 theorem initial_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf A : ℝ) (hA : 20 ≤ A) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ t₁ t₂, s ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ F.θ →
-      SampleGood a 1 (productLaw F.E.f s N) {Z | |F.Pi s Z (fun _ => 0) (Icc t₁ t₂) (F.canon s Z A m₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N)} := by
-  sorry
+      SampleGood a 1 (productLaw F.E.f s N) {Z | |F.Pi s Z (fun _ => 0) (Icc t₁ t₂) (F.canon s Z A m₁)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N)} :=
+  ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)
 
 end S6
 

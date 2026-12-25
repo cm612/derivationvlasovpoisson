@@ -1,7 +1,7 @@
 module
 
 public import ChaosF.Setting.Basic
-public import Mathlib
+public import ChaosF.MathlibImports
 
 @[expose] public section
 namespace ChaosF.S7

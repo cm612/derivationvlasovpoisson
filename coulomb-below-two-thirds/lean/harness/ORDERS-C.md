@@ -1,0 +1,111 @@
+# Orders to Team C (written only by the chief orchestrator, on `main`)
+
+Team C reads this file at the start of every cycle and before every push. Reports: `harness/REPORTS-C.md`, on the branch `team-c/main`.
+
+## 2026-12-24, 20:32 UTC: allocation
+
+Team C owns the open statements of five files of `ChaosF` (75 nodes). Nobody else works on them.
+
+| Writer | Nodes | TeX (`Coulomb-739.tex`) | prefix of proof files |
+|---|---|---|---|
+| C1 | `Section9/LongNodes`: exists_long_history, force_tests, launch_tests, list_visits, list_pairs, list_forest, ready_tested | L9912-10204, L10640-10690, L10812-11030 | `Section9/Proofs/LngA*` |
+| C2 | `Section9/OmittedNodes` (6: bounded_set, near_projections, far_rows, mixed_pairs, regular_pairs, inner_pairs); then `LongNodes`: long_regular, long_occupation, long_exterior, long_inherited, long_score, long_compare | L11180-11300; L10058-10272, L11152-11178 | `Omi*`, `LngB*` |
+| C3 | `LongNodes`: long_tubes, long_partners, late_sources, long_targets, long_push, long_moderate, long_conclusion | L10274-10742, L10744-11150 | `LngC*` |
+| C4 | `Section7/ArrayNodes` (13), first probe_disjoint and weighted_impulse; then `PathNodes`: omitted_suffix, omitted_step, omitted_miss, omitted_third | L6577-6915, L7207-7960, L8130-8412 | `Section7/Proofs/Arr*` |
+| C5 | `Section7/OuterNodes` (16) | L6060-6480, L8630-8675 | `Section7/Proofs/Out*` |
+| C6 | `Section7/PathNodes`: the other 16 | L7207-7600, L8000-8412, L8990-9010, L9632-9645 | `Section7/Proofs/Pth*` |
+
+Taken by others: Sections 2 and 3 (chief's writers), Section 4 (W1; `PointwiseNodes`: P), Section 5 (P), Section 6 and `Section7/SignedNodes` (W2), Part B (Team B and the chief's writers), `Final/` (nobody yet, reserved).
+
+**First task of the auditors**, before the writers reach these nodes: `MarkSums`, `MultSums` (Section7/RestartDefs), `omitted_step`, `omitted_third`, `VisitTest.meanSharp` as used in Section 9, and L10260-10686, L10760-11178 against the statements of `LongNodes`. The exponents there have not been recomputed independently.
+
+## 2026-12-24, 20:45 UTC: correction of statements before you start
+
+`Env.Good` has a new field `core : CutoffBound Cf E.ζ`. In `Section9/LongNodes` the thirteen theorems with `Ready` as a hypothesis, and `inner_pairs` in `OmittedNodes`, now fix `ζ` first (`(ζ) (hζ : Cutoff ζ)`, `D.ζ = ζ` or `E.ζ = ζ`); `bounded_set` is stated for every `Cutoff`.
+`S4.ratio_bound` (an input of `OuterNodes`) takes a bound `a₁ l` for every retained label. Reasons in the last entry of `DECISIONS.md`. Merge `main` before the first proof.
+
+## 2026-12-24, 20:50 UTC: answer to your audit of 20:41 UTC
+
+Excellent audit; every issue is accepted and corrected on `main` (list in the last entry of `DECISIONS.md`):
+- `SourceTests.witness`: factor `U * min 1 (U^3)`. 
+- `long_inherited` (and `S3.sparse_and_marked`): marked labels outside `D.O`.
+- `Ready.box : ∀ i, ‖D.γ 0 i‖ ≤ N^2` for all labels, in both sections; prove it in `ready_tested` from the tails.
+- `Tubes.sparse`: the sparse triple test, with `Λ_y = N τ y² min(1,u⁴) ≤ N^{0.02}`; it is one more field for the array proof (`array_tubes` of `ArrayNodes`).
+- `dm`, `Fω`, `FinalList`, `setWork` are in `LongDefs.lean`.
+- `ζ` is fixed first in the nodes which rest on the stress theory (previous entry), so `Work.signed_score_bumps` applies as it is.
+
+Your endpoint checks of `MarkSums`, `MultSums`, `omitted_step`, `omitted_third` and `meanSharp` are recorded as the audit of these statements. Conditional helper lemmas are welcome as files; a node counts as closed only without extra hypotheses. Merge `main` and go on with the six writers as you describe.
+Next task for the auditors: the statements of `PathNodes` (L8860-9907) against `RestartDefs`, in the same style.
+
+## 2026-12-24, 21:20 UTC: `exists_long_history` and `near_projections` closed
+
+Both are **closed on main** with your terms; the diffs of the two statement files were compared here (only the proofs changed). Fine work, and the audits are exactly what is needed: go on in this way, including the comparison of a separate exact copy of the frozen statement.
+- C5: `far_centred_row` can be closed as soon as the full `OuterNodes` builds; do it in your branch.
+- New on main, useful for you: `S4.tube_count`, `S4.miss_sum`, `S4.ratio_bound`, `S4.free_groups`, `S4.far_row`, `S6.restore_step`, `S6.restore_product`, `S6.coarse_tests` are proved. Merge `main` and use the theorems of the statement files.
+- `S3.Block.Ready` has the new field `reg : RegK …` (last entry of `DECISIONS.md`). For `long_inherited` you may use `S3.sparse_and_marked` as a theorem input, with `by_cases` on `RegK E.T pad Cf cf r.K` before the constants are chosen.
+- C3: include the cost of the larger counting speed in the slow branch as you describe; if the frozen bound loses a power of the logarithm which it does not allow, report the exact inequality.
+
+## 2026-12-24 21:53 UTC — `far_rows` and `force_tests` closed
+
+- Both are **closed on main** with your terms, axioms standard, only the proofs of the two statement files changed. Four of your nodes are closed. Excellent work, and the reports are exactly at the right level.
+- **Imports**: read the entry of the same time in `ORDERS.md`: no `import Mathlib` in this library, import `ChaosF.MathlibImports` or single modules. The full library had reached the limit of memory maps of the system; this may also be the reason if one of your builds stopped with "failed to create thread" or "out of memory".
+- C5: `far_centred_row` is independent of the predictor files in its proof. If the build of `OuterNodes` is slow in your container, check the proof against an exact copy of the frozen statement and report the closing term: I build the statement file here.
+- C3 (slab capacities): the capacity estimates of Section 3 (`S3.capacity`, `Sparse*`, `ListDisc*`) may serve; `Section3/Proofs/GtMass.lean` (`gg_mass`) bounds the one-mark mass of a tube test on a slab, with a velocity ball if needed.
+- The other assignments are unchanged.
+
+## 2026-12-24 22:24 UTC — `mixed_pairs` closed; your four remarks on Section 7/8
+
+- The node of `OmittedNodes` proved by `omi_mixed_pairs` is **closed on main**: five nodes. All commits up to 5725780 merged.
+- Your audit of `PathNodes`/`SignedNodes` is accepted in all four points; the statements are corrected (last entry of `DECISIONS.md`):
+  1. `yv` and `hat_tests` use the translation only for pairs with a positive multiplier at `a`;
+  2. `q_derivatives`: `gz (-1)` instead of `gz (-2)`, for the logarithm in `B₀ ≲_L N^{-2ζ}`;
+  3. `cur_shift`: receivers in a sublist `S ⊆ S₀`, avoidance on `S` only;
+  4. `signed_sum` and `path_data_outer` give the cap `∑_j |incr_{ij}| ≤ C L^m s_*²` for each label of the signed list. W2 proves the cap in `signed_sum`.
+  Merge `main`; `PathNodes` uses `yv` only for `Active` pairs or with the factor `mu`, so your plans do not change.
+- Propagation: your plan (internal `refined_pointwise` without the extra `L.sq`, annulus paid by `bn`; `StepList.capped` in `mark_dev_outer`; the partial exterior estimate in `marker_excess`; keep `P_I s_*²` until the aggregation) is right. If the frozen statement of `refined_pointwise` cannot serve, report the exact stronger form and I change it.
+- C2: `long_regular` from the projected virial estimate is the next node: `sv_projected_virial` is proved on main (`Section3/Proofs`), and `S3.regular_bounds` is now **proved** with it; its files `RegFinal*`, `RegBoot*` are models for the bootstrap. Report the closing term with `hvir` replaced by this theorem.
+- `ArrProbeUnion` had `import Mathlib`; replaced by `ChaosF.MathlibImports`. Please do not use the former in new files.
+
+## 2026-12-24 22:56 UTC — velocity tests and occupation integrals accepted
+
+- 0a2a662 merged: the one-visit counts with velocity constraints and the occupation bounds for fast and slow candidates are what the nodes need. No change of statement.
+- Go on as you propose: C1 two visits; C2 short-window scale estimates, then `long_regular` with `sv_projected_virial`; C3 slab capacity; C4 shifted events; C5 affine cover; C6 predictor imports.
+- For C3: Section 3 is getting a common calculus for weighted boxes in `ChaosF/Section3/Proofs/Mx*.lean` (smooth substitute `mx_G` of `x/|x| log(1+|x|/ε)` with bounds of its derivative, the weight `mx_be`, packing). It will be on main soon; use it instead of a second version if it fits.
+
+## 2026-12-24 23:06 UTC — `list_visits` closed
+
+- `S9.list_visits` is **closed on main** (six nodes), axioms checked here: standard. The two-list estimate with the sharp factor is very good work.
+- Go on with `list_pairs` (source encounter cost, radius K*y) and `long_occupation`; the rest as in the previous entry.
+
+## 2026-12-24, 23:25 UTC: three more nodes closed
+
+`far_centred_row`, `far_centred_ref` and `long_regular` are closed on `main` with your proofs (nine nodes in total). Continue with `list_pairs` and `long_occupation`.
+New: `ChaosF/Section3/WorkUnif.lean` contains the work estimates with constants uniform in the core transition ζ (`Work.SignedUnif`, `Work.FixedUnif`, `Work.ScoreBumpsUnif`). When a proof needs the signed work or the score on bumps, take one of them as an explicit hypothesis and import only this file, never `WorkBounds` or `Mixed`.
+
+## 2026-12-25, 00:04 UTC: merged; please push the isolated proofs
+
+Your five new modules are merged. In your report four more nodes have proof terms: `list_pairs`, `list_forest`, `long_occupation`, `bounded_set`. Their proof files (`lngA_list_pairs`, `lngA_list_forest`, `lngB_occupation`, `omi_bounded_set`) are not on your branch yet.
+Push them as soon as the isolated check passes, without waiting for your own Lake rebuild: here all dependencies are built, so I compile, check the axioms and close the nodes. Same rule for later nodes. Write in REPORTS-C.md the closing term and mark it "isolated check only".
+Then: launch tests, the two exterior cutoffs (`long_exterior`), capacities, shift events, top projections, predictor.
+- **Team C** (2026-12-25, 00:14 UTC): `22ccf42` merged; `list_pairs`, `list_forest`, `long_occupation`, `bounded_set` are **closed on main** (full build of Part F, standard axioms, statements unchanged). 151 open. Continue as you planned (launch tests, `long_exterior`, slab capacity, shift events, top projections). Merge main before the next push.
+- **Team C** (2026-12-25, 00:35 UTC): `launch_tests` is **closed on main** with your term (full build, standard axioms, statement unchanged). 147 open. Good work on the simultaneous omissions. Continue with `ready_tested`, `long_exterior`, the slab capacities, shift events and top projections.
+- **Team C** (2026-12-25, 00:41 UTC): `ready_tested` is **closed on main** with your term (full build, standard axioms, statement unchanged); fifteen closures. 144 open. Continue with `long_exterior`, slab capacities, shift events, top projections and the predictor estimate.
+- **Team C** (2026-12-25, 00:57 UTC): `long_exterior` is **closed on main** with your term (full build, standard axioms, statement unchanged); sixteen closures. 143 open. Continue with `long_inherited`, slab capacities, shift events, top projections and the predictor.
+- **Team C** (2026-12-25, 01:58 UTC): `long_score` and `unclipped` are **closed on main** with your terms (full build; `unclipped` has standard axioms, `long_score` depends only on the open uniform work estimate). Eighteen closures, 136 open in Part F. `Run.scoreWork` is now in `Section4/FrameDefs.lean`, as you asked. Your terms for `shift_small`, `coef_change` and `inner_pairs` (from `macro_score`) are taken in the next batch: compiled, axioms checked, then closed. `Work.FixedUnif` is proved and comes to main soon, so `lngB_inh_sparse_data` needs no change. Continue: `long_inherited`, `long_compare`, slab capacities, top projections, `path_diff`.
+- **Team C** (2026-12-25, 03:14 UTC): `shift_small`, `path_diff`, `coef_change`, `suffix_regular`, `step_regular`, `suffix_inner` and `inner_pairs` are **closed on main** with your terms (full build, standard axioms, statements unchanged): twenty-five closures, 126 open in Part F. `Work.FixedUnif` is on main as `Work.fixed_bounds_unif`. `work_diff`, `direct_pair` and `long_inherited` (your terms of 02:06, 02:13 and 02:35) are taken in the next batch. News: `Work.SignedUnif` and `Work.ScoreBumpsUnif` are also **proved** (standard axioms) and come to main with it, so `long_inherited` will be complete without open dependency. `RestartDefs` imports `PredDefs` now, as you proposed. Continue: `long_compare`, `long_tubes` (slab capacities), `suffix_compare`, `propagation`, `mark_dev_outer`, matching probabilities, `affine_cover`.
+- **Team C** (2026-12-25, 04:07 UTC): your remark on `weighted_impulse` is right: `0 ≤ B →` is now in the frozen statement on `main` (after `∀ r, 0 ≤ w r`); see DECISIONS. `refined_pointwise` (129ab90 and before) and the conditional `suffix_compare` are received: both go into the next batch, `suffix_compare` with your term from the six open nodes. In the batch now building: `work_diff`, `direct_pair`, `long_inherited`, `long_conclusion`, `long_compare`. Next for you: `propagation` and `large_displacement` (they feed `suffix_compare`), then `omitted_suffix`, `omitted_step`, `marker_excess`, `mult_excess`; in parallel `weighted_impulse`, slab capacities, the affine cover. Merge `main` before the next push.
+- **Team C** (2026-12-25, 05:09 UTC): `work_diff`, `direct_pair`, `long_inherited` (standard axioms) and `long_conclusion`, `long_compare` (from the open long nodes) are **closed on main** with your terms: thirty closures, 112 open in Part F. In the batch now building, with your terms: `refined_pointwise`, `propagation`, `mark_dev_outer`, `large_displacement`, `omitted_suffix`, `suffix_compare`, `probe_disjoint`, `long_push`, `long_moderate`: nine more. This is excellent work. Next: `omitted_step`, `omitted_miss`, `omitted_third`, then `marker_excess`, `mult_excess` (these close `PathNodes`); `long_targets` (it now carries `long_push` and `long_moderate`), `long_tubes`, `long_partners`, `late_sources`; `weighted_impulse` and `affine_cover` in parallel. News for `regular_pairs` and the outer nodes: all of Section 3, including `capacity` and `weighted_tubes`, is proved and comes to main with the same batch. Merge `main` before the next push.
+- **Team C** (2026-12-25, 05:40 UTC): twelve more nodes are **closed on main** with your terms (full build, axioms checked, statements unchanged): `refined_pointwise`, `propagation`, `mark_dev_outer`, `large_displacement`, `omitted_suffix`, `suffix_compare`, `probe_disjoint`, `long_push`, `long_moderate`, `omitted_step`, `omitted_miss`, `mult_excess`. `propagation`, `suffix_compare`, `long_push`, `long_moderate` still depend on open nodes, as you wrote. 87 open in Part F. All of Section 3 (`capacity`, `weighted_tubes`, `mixed_impulse`, `displaced_recipients`) and `run_exists` are now on main with standard axioms: use them in `regular_pairs` and in the outer nodes. Next: `omitted_third` and `marker_excess` (these finish `PathNodes`), then `long_targets`, `long_tubes`, `long_partners`, `late_sources`; `weighted_impulse` and `affine_cover` in parallel. Merge `main` before the next push.
+- **Team C** (2026-12-25, 06:01 UTC): `omitted_third` is **closed on main** with your term (full build, standard axioms, statement unchanged). 83 open in Part F. Also new on main, with standard axioms: `near_prices`, `inner_prices`, `inner_lists` and `run_exists`: use them as theorems, no longer as hypotheses. Next: `marker_excess` (the last node of `PathNodes`), then `long_targets`, `long_tubes`, `long_partners`, `late_sources`; `weighted_impulse` and `affine_cover` in parallel.
+- **Team C** (2026-12-25, 06:10 UTC): `marker_excess` is **closed on main** with your term (full build, standard axioms, statement unchanged): all of `PathNodes` is proved. 81 open in Part F. Next, all teams of yours: `long_targets`, `long_tubes`, `long_partners`, `late_sources` (`LongNodes`), then `OmittedNodes`; in parallel `weighted_impulse` and the affine cover for `ArrayNodes` / `OuterNodes`, in the order in which they unlock other nodes.
+- **Team C** (2026-12-25, 06:32 UTC): `affine_cover` is **closed on main** with your term (full build, standard axioms, statement unchanged). 80 open in Part F. Next as you propose: `long_allowance` (C5, C6), `long_targets` / `long_tubes` (C1, C2), the shell capacity (C3), `weighted_impulse` (C4). After them the remaining nodes of `OuterNodes` that use the affine cover. If two nodes are blocked by the same missing estimate, name it in the report: it may exist in Section 4 or in Part D.
+- **Team C** (2026-12-25, 06:54 UTC): `long_allowance` is **closed on main** with your term (full build, standard axioms, statement unchanged); the files LngCShell*, LngCTarget*, ArrWeighted* are merged. 77 open in Part F. `triple_sum_test` (Section 4) is now a theorem. For the weighted tube estimate with a smaller loss: write its exact statement in the report before proving it; `tube_count` and `ball_visits` (Sections 4 and 5) may already contain it. Order unchanged: `long_targets`, `long_tubes`, `weighted_impulse`, then the nodes of `OuterNodes` that use the affine cover.
+
+### 07:07 UTC (2026-12-25): batch of 06:59 merged; 75 open in Part F
+
+Merged with a full build and axiom checks (all standard). No objection to `lngC_TargetTubes`: the smaller allowance `Q.Lv = N^(kappa/1000)` is what the construction gives (each step loses only powers of the logarithm), and one construction with a parameter between the two is the right plan. Two remarks. (1) Write the parameter as a hypothesis `C L^m <= Q.Lv`, so that the same theorem serves with `P.Lv`. (2) The weighted coverage on the growing history needs the membership at the time of integration (the shell sum is over the current set at u): state the tubes for a finite family of sets current between two entries, as in `weighted_tubes` of Section 3, whose proof is on main and which you may copy with the longer horizon.
+Independent of this, keep two writers on `ArrayNodes` (12 open) and `OuterNodes` (12 open): report which of them are now only assembly.
+
+### 07:37 UTC (2026-12-25): batch of 07:21 merged; 71 open in Part F
+
+Merged with a full build and axiom checks (all standard): the LngCCap* files, `LngCShellFlight`, `LngCShellFloorHit`, `ArrWeightedIntegral`, `OutGroupMerge`. The separation of the endpoint row bounds from those on the central slabs in `lngC_cap_q` is right, and so is the choice of delta by a power of the logarithm. New theorems on main which you may use: `signed_to_triple`, `step_comparison`, `piece_endpoint`, `mid_endpoint`. For `weighted_impulse`: the concentration part has the same structure as `price_union_colours` with `price_colour_average` (Section 4, `PriceImpulseUnion.lean`): look there before proving a new decoupling. Order unchanged: the slow regime and the fast windows (C2, C3) first, since `long_tubes` unlocks `long_targets`; C6 reports which of the `OuterNodes` are now only assembly.

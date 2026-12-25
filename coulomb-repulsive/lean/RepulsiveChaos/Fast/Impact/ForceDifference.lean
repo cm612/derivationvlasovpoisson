@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetBScalars
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 
@@ -10,15 +13,16 @@ noncomputable def fastSourceForce (p : StressParams) (x : Pos) : Pos :=
   dimForce p ‖x‖ • ‖x‖⁻¹ • x
 
 theorem fastSourceForce_norm_le (p : StressParams) (hp : p.Valid) (x : Pos) :
-    ‖fastSourceForce p x‖ ≤ p.lam := by
+    ‖fastSourceForce p x‖ ≤ ProfileFamily.Cg * p.lam := by
   by_cases hx : x = 0
   · subst x
-    simp [fastSourceForce,hp.2.2.2.2.2.2.2.1.le]
+    simp [fastSourceForce]
+    exact mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hp.2.2.2.2.2.2.2.1.le
   · have hx' : 0 < ‖x‖ := norm_pos_iff.mpr hx
     unfold fastSourceForce
     rw [norm_smul,norm_smul,Real.norm_of_nonneg (dimForce_nonneg hp.2.2.2.2.2.2.2.1.le hx'.le),
       Real.norm_of_nonneg (inv_nonneg.mpr hx'.le),inv_mul_cancel₀ hx'.ne',mul_one]
-    exact pressure_dimForce_le_lam p hp _ hx'.le
+    exact dimForce_le_Cg_lam hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1.le hx'.le
 
 theorem fastSourceForce_far (p : StressParams) (hp : p.Valid) (x : Pos) (hx : 1 ≤ ‖x‖) :
     fastSourceForce p x = (p.lam * (‖x‖^3)⁻¹) • x := by
@@ -72,7 +76,7 @@ theorem fast_coulomb_difference (x y : Pos) (hx : 4 < ‖x‖) (hxy : ‖x-y‖ 
 
 /-- Uniform cancellation estimate of the relative internal force. -/
 theorem fastSourceForce_difference (p : StressParams) (hp : p.Valid) (x y : Pos) (hxy : ‖x-y‖ ≤ 1) :
-    ‖fastSourceForce p x - fastSourceForce p y‖ ≤ 250*p.lam*(1+‖x‖)^(-3:ℝ) := by
+    ‖fastSourceForce p x - fastSourceForce p y‖ ≤ 250*ProfileFamily.Cg*p.lam*(1+‖x‖)^(-3:ℝ) := by
   have hl := hp.2.2.2.2.2.2.2.1
   rw [Real.rpow_neg (by positivity),Real.rpow_ofNat]
   by_cases hx : ‖x‖ ≤ 4
@@ -80,11 +84,12 @@ theorem fastSourceForce_difference (p : StressParams) (hp : p.Valid) (x y : Pos)
       exact (pow_le_pow_left₀ (by positivity) (show 1+‖x‖ ≤ 5 by linarith) 3).trans (by norm_num)
     calc
       _ ≤ ‖fastSourceForce p x‖ + ‖fastSourceForce p y‖ := norm_sub_le _ _
-      _ ≤ 2*p.lam := by linarith [fastSourceForce_norm_le p hp x,fastSourceForce_norm_le p hp y]
+      _ ≤ 2*(ProfileFamily.Cg*p.lam) := by linarith [fastSourceForce_norm_le p hp x,fastSourceForce_norm_le p hp y]
       _ ≤ _ := by
         rw [← div_eq_mul_inv]
         apply (le_div_iff₀ (by positivity)).2
-        nlinarith [mul_le_mul_of_nonneg_left hpow hl.le]
+        have hc : 0 ≤ ProfileFamily.Cg * p.lam := mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hl.le
+        nlinarith [mul_le_mul_of_nonneg_left hpow hc]
   · have hx' : 4 < ‖x‖ := lt_of_not_ge hx
     have hy : 1 ≤ ‖y‖ := by linarith [(abs_le.mp ((abs_norm_sub_norm_le x y).trans hxy)).2]
     rw [fastSourceForce_far p hp x (by linarith),fastSourceForce_far p hp y hy,
@@ -94,6 +99,7 @@ theorem fastSourceForce_difference (p : StressParams) (hp : p.Valid) (x y : Pos)
       _ ≤ p.lam*(32*((1+‖x‖)^3)⁻¹) := mul_le_mul_of_nonneg_left h hl.le
       _ ≤ _ := by
         have h0 : 0 ≤ p.lam * ((1+‖x‖)^3)⁻¹ := by positivity
-        nlinarith
+        have hCg := (ProfileFamily.one_le : (1:ℝ) ≤ ProfileFamily.Cg)
+        nlinarith [mul_le_mul_of_nonneg_left hCg h0]
 
 end RepulsiveChaos

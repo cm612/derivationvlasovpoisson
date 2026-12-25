@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Proofs.BackwardErrorFinal
 public import RieszChaos.Proofs.BackwardPairing
 public import RieszChaos.Proofs.RegBackwardData
 public import RieszChaos.Proofs.RegBackward2
@@ -155,8 +156,8 @@ theorem lemma_backward_error {α T : ℝ} {f : ℝ → Phase → ℝ}
     (S : (N : ℕ) → ℝ → Config N → Config N)
     (hS : ∀ N, IsRieszParticleFlow α (S N))
     (D : RegularisedBackwardData α T f χ R) :
-    Tendsto (fun N : ℕ => backwardErrorSupremum D (S N)) atTop (𝓝 0) := by
-  sorry
+    Tendsto (fun N : ℕ => backwardErrorSupremum D (S N)) atTop (𝓝 0) :=
+  Proofs.lemma_backward_error_proof hα1 hα2 hbase hχ hR S hS D
 
 /-- Lemma 7 (`lem:backward`) of `Coulomb-subcritical-rev1.tex`,
 TeX 507–521: the backward operator equation, the kernel-integrability and

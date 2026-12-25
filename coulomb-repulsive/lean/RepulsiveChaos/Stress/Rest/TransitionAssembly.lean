@@ -4,6 +4,9 @@ public import RepulsiveChaos.Stress.Rest.Assemble
 public import RepulsiveChaos.Stress.Chord.CorrectionAssemble
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -348,10 +351,11 @@ theorem transition_correction_bound_assembly (sigma B alpha : ℝ)
         C * (p.lam * (p.k : ℝ) ^ 2 + budgetW p a s + budgetT p a s +
           p.lam * budgetB p a s + chordBudgetU p a P H s c + (excursionBudget p a s).toReal) +
         alpha * (actionFamily p a P H s c).toReal := by
+  have hCg0 : 0 < ProfileFamily.Cg := lt_of_lt_of_le one_pos ProfileFamily.one_le
   obtain ⟨Cθ,hCθ,hθsmooth,hθ,_,_⟩ := theta_facts
   obtain ⟨CI,CR,CF,CB,hCI,hCR,hCF,hCB,hcomp⟩ := complete_level_budget
-  obtain ⟨CS,hCS,hshell⟩ := shell_derivative_budget (alpha/(2*Cθ)) (div_pos halpha (by positivity)) sigma B hB
-  refine ⟨2*Cθ*(CS+2*CI*CF+CR*(1+CB*(1+B))+2*CI),by positivity,?_⟩
+  obtain ⟨CS,hCS,hshell⟩ := shell_derivative_budget (alpha/(ProfileFamily.Cg*(2*Cθ))) (div_pos halpha (by have := hCg0; positivity)) sigma B hB
+  refine ⟨2*ProfileFamily.Cg*Cθ*(CS+2*CI*CF+CR*(1+CB*(1+B))+2*CI),by positivity,?_⟩
   intro n d p a hpσ hpB ha P H s hd hH hs c hc
   obtain ⟨hCap,hLI,hLbudget⟩ := hcomp p a ha P hd hH hs c hc
   have hH1 : 1 ≤ H := by obtain ⟨_,_,hh,_⟩ := hH; exact hh
@@ -410,7 +414,7 @@ theorem transition_correction_bound_assembly (sigma B alpha : ℝ)
     exact (((hdθ.comp_continuousOn hR).mul (hW.inner hN)).mul
       (ciSum_cont p a ha hH hs P c hc i j hij)).integrableOn_Icc
   have htrans : transitionIntegral p a P H s c =
-      (1+1/(2-p.sigma))*ell p H * ∑ i,∑ j ∈ Finset.Ioi i,Z i j := by
+      (corrC0 p)*ell p H * ∑ i,∑ j ∈ Finset.Ioi i,Z i j := by
     unfold transitionIntegral Z
     congr 1
     have heq (t : ℝ) : (∑ b ∈ c.frames,∑ i,∑ j ∈ Finset.Ioi i,
@@ -455,19 +459,16 @@ theorem transition_correction_bound_assembly (sigma B alpha : ℝ)
     nlinarith [mul_le_mul_of_nonneg_left hcSum hell.le,
       mul_le_mul_of_nonneg_right hell' (show 0 ≤ (p.k:ℝ)^2*(2*Cθ*CI) by positivity)]
   have hden : 0 < 2-sigma := by linarith
-  have hp0 : 0 ≤ 1+1/(2-p.sigma) := by rw [hpσ]; positivity
-  have hp2 : 1+1/(2-p.sigma) ≤ 2 := by
-    rw [hpσ]
-    have hd : 0 < 2-sigma := by linarith
-    have h := (div_le_iff₀ hd).mpr (show (1:ℝ) ≤ 1*(2-sigma) by linarith)
-    linarith
-  have htrans2 : |transitionIntegral p a P H s c| ≤ 2*(Cθ*(∫ rho,L rho ∂μ)+2*Cθ*CI*(p.lam*(p.k:ℝ)^2)) := by
+  obtain ⟨hp1, hp2⟩ := corrC0_bounds (p := p) (by rw [hpσ]; exact hsigma) (by rw [hpσ]; exact hsigma')
+  have hp0 : 0 ≤ corrC0 p := by linarith
+  have htrans2 : |transitionIntegral p a P H s c| ≤
+      (2*ProfileFamily.Cg)*(Cθ*(∫ rho,L rho ∂μ)+2*Cθ*CI*(p.lam*(p.k:ℝ)^2)) := by
     rw [htrans,abs_mul,abs_mul,abs_of_nonneg hp0,abs_of_pos hell]
     calc
-      _ ≤ 2*(ell p H * |∑ i,∑ j ∈ Finset.Ioi i,Z i j|) := by
+      _ ≤ (2*ProfileFamily.Cg)*(ell p H * |∑ i,∑ j ∈ Finset.Ioi i,Z i j|) := by
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_right hp2 (by positivity)
-      _ ≤ _ := mul_le_mul_of_nonneg_left hZsum (by norm_num)
+      _ ≤ _ := mul_le_mul_of_nonneg_left hZsum (by positivity)
   have hShell := hshell p a hpσ hpB ha P H s hd hH hs c hc
   let S := p.lam*(p.k:ℝ)^2 + budgetW p a s + budgetT p a s + p.lam*budgetB p a s + chordBudgetU p a P H s c
   let E := (excursionBudget p a s).toReal
@@ -490,7 +491,7 @@ theorem transition_correction_bound_assembly (sigma B alpha : ℝ)
       nlinarith [mul_nonneg hlam.le (sq_nonneg (p.k:ℝ))]
     nlinarith [mul_le_mul_of_nonneg_left hK2 hB]
   have hShellSum : ell p H*(∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 (H*s),shellD p a P H c i j t) ≤
-      CS*S+(alpha/(2*Cθ))*A := by
+      CS*S+(alpha/(ProfileFamily.Cg*(2*Cθ)))*A := by
     have hh : (∫ t in Icc 0 (H*s),∑ i,∑ j ∈ Finset.Ioi i,shellD p a P H c i j t) =
         ∑ i,∑ j ∈ Finset.Ioi i,∫ t in Icc 0 (H*s),shellD p a P H c i j t := by
       rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j hj => shellD_integrable p a ha hH hs P c hc i j (ne_of_lt (Finset.mem_Ioi.mp hj))))]
@@ -500,17 +501,17 @@ theorem transition_correction_bound_assembly (sigma B alpha : ℝ)
     rw [← hh]
     exact hShell
   have hL' : (∫ rho,L rho ∂μ) ≤
-      (CS+2*CI*CF+CR*(1+CB*(1+B)))*(S+E)+(alpha/(2*Cθ))*A := by
-    have h1 := hShellSum.trans (add_le_add (mul_le_mul_of_nonneg_left (show S ≤ S+E by linarith) hCS.le) (le_refl ((alpha/(2*Cθ))*A)))
+      (CS+2*CI*CF+CR*(1+CB*(1+B)))*(S+E)+(alpha/(ProfileFamily.Cg*(2*Cθ)))*A := by
+    have h1 := hShellSum.trans (add_le_add (mul_le_mul_of_nonneg_left (show S ≤ S+E by linarith) hCS.le) (le_refl ((alpha/(ProfileFamily.Cg*(2*Cθ)))*A)))
     have h2 := mul_le_mul_of_nonneg_left hW (show 0 ≤ 2*CI*CF by positivity)
     have h3 := mul_le_mul_of_nonneg_left
       (add_le_add (show E ≤ S+E by linarith) (mul_le_mul_of_nonneg_left hM hCB.le)) hCR.le
     nlinarith only [hLbudget,h1,h2,h3]
   have hlast := add_le_add (mul_le_mul_of_nonneg_left hL' hCθ.le)
     (mul_le_mul_of_nonneg_left hK2 (show 0 ≤ 2*Cθ*CI by positivity))
-  have hlast' := htrans2.trans (mul_le_mul_of_nonneg_left hlast (by norm_num : (0:ℝ) ≤ 2))
+  have hlast' := htrans2.trans (mul_le_mul_of_nonneg_left hlast (by positivity : (0:ℝ) ≤ 2*ProfileFamily.Cg))
   refine hlast'.trans_eq ?_
-  change _ = 2*Cθ*(CS+2*CI*CF+CR*(1+CB*(1+B))+2*CI)*(S+E)+alpha*A
+  change _ = 2*ProfileFamily.Cg*Cθ*(CS+2*CI*CF+CR*(1+CB*(1+B))+2*CI)*(S+E)+alpha*A
   field_simp [hCθ.ne']
   <;> ring
 

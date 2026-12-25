@@ -3,6 +3,9 @@ public import RepulsiveChaos.Long.Affine.Kappa
 public import RepulsiveChaos.Fast.Passage.Kinetic
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
@@ -20,11 +23,7 @@ theorem scaledForce_ratio_contOn {n : ℕ} {p : StressParams} {a : StressPaths n
   have hF : ContinuousOn (fun τ => scaledForce p a H τ i j) (Icc 0 (H * s)) := by
     unfold scaledForce dimForce
     refine ContinuousOn.div_const ?_ _
-    have h1 : ContinuousOn (fun τ => scaledR a H τ i j ^ (1 - p.sigma)) (Icc 0 (H * s)) :=
-      hR.rpow_const (fun τ hτ => Or.inl (hpos τ hτ).ne')
-    have h2 : ContinuousOn (fun τ => scaledR a H τ i j ^ (-2:ℝ)) (Icc 0 (H * s)) :=
-      hR.rpow_const (fun τ hτ => Or.inl (hpos τ hτ).ne')
-    exact continuousOn_const.mul (continuous_min.comp_continuousOn (h1.prodMk h2))
+    exact continuousOn_const.mul ((ProfileFamily.cont p.N p.sigma).comp hR (fun τ hτ => hpos τ hτ))
   exact hF.div hR (fun τ hτ => (hpos τ hτ).ne')
 
 /-- Each marked weight is integrable on the window. -/

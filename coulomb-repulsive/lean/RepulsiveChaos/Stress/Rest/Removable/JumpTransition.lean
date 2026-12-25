@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.TransitionGatedPair
 public import RepulsiveChaos.Stress.Rest.Growing.TransitionDensityBudget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal
@@ -20,7 +23,7 @@ theorem jump_transition (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 
   obtain ⟨CD,hCD,hDbd⟩ := growingTransitionDensity_budget hCψ0
   obtain ⟨CF,hCF,hFbd⟩ := fast_endpoint_excursions
   obtain ⟨CE,hCE,hEfin⟩ := excursionBudget_lt_top
-  refine ⟨2*Cθ*(2+CD+2*CF+4+1),by positivity,?_⟩
+  refine ⟨ProfileFamily.Cg*(2*Cθ*(2+CD+2*CF+4+1)),by have := zero_lt_one.trans_le (ProfileFamily.one_le : (1:ℝ) ≤ ProfileFamily.Cg); positivity,?_⟩
   intro n p a _ _ ha M hm m Tn c ρ β Cs Jc hρ hP
   have hT := ha.valid.2.2.1
   have hTmem : p.T ∈ Icc 0 p.T := ⟨hT,le_rfl⟩
@@ -199,20 +202,32 @@ theorem jump_transition (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 
       ENNReal.ofReal_mul (by positivity : 0 ≤ 2*Cs),ENNReal.ofReal_mul (by positivity : 0 ≤ 4*Cs)]
     exact htotal
   have hσ := ha.valid.2.2.2.2.2.2.1
-  have hc : 0 ≤ 1+1/(2-p.sigma) := add_nonneg zero_le_one (div_nonneg zero_le_one (by linarith))
-  have hc' : 1+1/(2-p.sigma) ≤ 2 := by
-    have hh : 1/(2-p.sigma) ≤ 1 := (div_le_iff₀ (by linarith : 0 < 2-p.sigma)).2 (by linarith)
-    linarith
-  change |(1+1/(2-p.sigma))*p.lam*(∫ t in Icc 0 p.T,∑ i ∈ M t,∑ j ∈ (M t).filter (fun j => i < j),K i j t)| ≤ _
+  have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le hCg1
+  have hspec := ProfileFamily.spec p.N p.sigma ha.valid.2.2.2.2.2.1 hσ
+  have hc : 0 ≤ corrC0 p := by
+    unfold corrC0 profC0
+    linarith [hspec.prim_nonneg (zero_le_one : (0:ℝ) ≤ 1)]
+  have hc' : corrC0 p ≤ 2*ProfileFamily.Cg := by
+    unfold corrC0 profC0
+    have h1 := hspec.prim_le hCg.le hσ (zero_le_one : (0:ℝ) ≤ 1)
+    have h2 : (1:ℝ)^(2-p.sigma)/(2-p.sigma) ≤ 1 := by
+      rw [Real.one_rpow]; exact (div_le_one (by linarith)).2 (by linarith)
+    nlinarith [mul_le_mul_of_nonneg_left h2 hCg.le]
+  change |(corrC0 p)*p.lam*(∫ t in Icc 0 p.T,∑ i ∈ M t,∑ j ∈ (M t).filter (fun j => i < j),K i j t)| ≤ _
   rw [hZ,abs_mul,abs_mul,abs_of_nonneg hc,abs_of_nonneg hlam.le]
   calc
-    _ ≤ 2*(p.lam*|∑ i,∑ j ∈ Finset.Ioi i,Z i j|) := by
+    _ ≤ (2*ProfileFamily.Cg)*(p.lam*|∑ i,∑ j ∈ Finset.Ioi i,Z i j|) := by
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_right hc' (by positivity)
-    _ ≤ 2*(2*Cθ*Cs*L+Cθ*(CD*Cs*(L+U+V)+2*Cs*(CF*budgetW p a p.T)+4*Cs*E+p.lam*J)) :=
-      mul_le_mul_of_nonneg_left hreal (by norm_num)
-    _ ≤ (2*Cθ*(2+CD+2*CF+4+1))*Cs*(L+U+V+E) +
-        (2*Cθ*(2+CD+2*CF+4+1))*p.lam*J := by
+    _ ≤ (2*ProfileFamily.Cg)*(2*Cθ*Cs*L+Cθ*(CD*Cs*(L+U+V)+2*Cs*(CF*budgetW p a p.T)+4*Cs*E+p.lam*J)) :=
+      mul_le_mul_of_nonneg_left hreal (by positivity)
+    _ ≤ (ProfileFamily.Cg*(2*Cθ*(2+CD+2*CF+4+1)))*Cs*(L+U+V+E) +
+        (ProfileFamily.Cg*(2*Cθ*(2+CD+2*CF+4+1)))*p.lam*J := by
+      suffices key : 2*(2*Cθ*Cs*L+Cθ*(CD*Cs*(L+U+V)+2*Cs*(CF*budgetW p a p.T)+4*Cs*E+p.lam*J)) ≤
+          (2*Cθ*(2+CD+2*CF+4+1))*Cs*(L+U+V+E) + (2*Cθ*(2+CD+2*CF+4+1))*p.lam*J by
+        have := mul_le_mul_of_nonneg_left key hCg.le
+        nlinarith [this]
       have hWU : budgetW p a p.T ≤ U := by unfold U; linarith
       have h1 := mul_le_mul_of_nonneg_left (show L ≤ L+U+V+E by linarith) (by norm_num : (0:ℝ) ≤ 2)
       have h2 := mul_le_mul_of_nonneg_left (show L+U+V ≤ L+U+V+E by linarith) hCD.le

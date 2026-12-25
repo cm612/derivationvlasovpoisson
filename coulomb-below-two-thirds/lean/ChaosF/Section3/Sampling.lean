@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.ForestTwo
 public import ChaosF.Section3.Proofs.ListCounts
 public import ChaosF.Section3.Proofs.OneList
 public import ChaosF.Section3.Proofs.GroupVisitFinal
@@ -85,8 +86,8 @@ theorem forest_counts (T pad Cf cf : ℝ) (m m₀ : ℕ) :
       ∀ φ : ℝ → ℝ → Phase → Phase, ReferenceFlow T pad f φ → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t₀ ∈ Icc 0 T,
       ∀ k : ℝ, likelihoodScale N ≤ k → k ≤ C₁ * likelihoodScale N →
         ∃ G : Set (Config N), SampleGood a 1 (productLaw f t₀ N) G ∧ ∀ Z ∈ G,
-          ForestOK₁ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) C ∧ ForestOK₂ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) γ := by
-  sorry
+          ForestOK₁ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) C ∧ ForestOK₂ φ t₀ β k Z m m₀ K (Λ₀ * logScale N ^ m) γ :=
+  ChaosF.Proofs.forest_counts_proof T pad Cf cf m m₀
 
 end S3
 

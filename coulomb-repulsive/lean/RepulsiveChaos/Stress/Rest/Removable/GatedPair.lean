@@ -11,16 +11,20 @@ Helpers: `correctionC_le_mu` (`|c(r)| ≤ 12 λ μ(r)`), `subSum_singleton`, `su
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
 open StressChord
 
-/-- `|c(r)| ≤ 12 λ μ(r)` (from `correction_le_dimStress` and `dimStress_le_mu`). -/
+/-- `|c(r)| ≤ corrM λ μ(r)` (from `correction_le_dimStress` and `dimStress_le_mu`). -/
 theorem correctionC_le_mu {p : StressParams} (hp : p.Valid) {r : ℝ} (hr : 0 < r) :
-    |correctionC p 1 r| ≤ 12 * (p.lam * stressMu r) := by
+    |correctionC p 1 r| ≤ corrM * (p.lam * stressMu r) := by
   have h1 := correction_le_dimStress hp hr
-  have h2 := dimStress_le_mu hp hr
+  have h2 := mul_le_mul_of_nonneg_left (dimStress_le_mu hp hr) corrK_pos.le
+  unfold corrM
   linarith
 
 theorem subSum_singleton {m : ℕ} (Tn : ℝ) (c : Fin m → Phase) (β : Fin m → Phase → ℝ) (α : Fin m) :
@@ -88,13 +92,13 @@ theorem removal_cost_le {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : S
     (b : RemovableBumps) (β : Fin b.m → Phase → ℝ) {A Jc : ℝ} (hρ : ∀ α, b.removal α ∈ Icc 0 p.T)
     (hP : Packed p Tn b.center β A Jc) (hJ : 0 ≤ Jc) {M : ℝ → Finset (Fin n)} (hM : GrowingList p M) :
     ∑ i, ∑ j ∈ Finset.Ioi i, |removalCost p a Tn b.center b.removal β M i j| ≤
-      12 * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
+      corrM * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
   have hterm : ∀ (α : Fin b.m) (i j : Fin n), i ≠ j →
       |(if (growingPairSet M p.T i j).Nonempty ∧ sInf (growingPairSet M p.T i j) < b.removal α then
           correctionC p 1 (relR a (b.removal α) i j) *
             scalarK (bumpIn Tn (b.center α) (β α)) a (b.removal α) i j
         else 0)| ≤
-        12 * Jc * (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) := by
+        corrM * Jc * (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) := by
     intro α i j hij
     have hW0 := removalWeight_nonneg ha.valid Tn a M b α i j
     by_cases hc : (growingPairSet M p.T i j).Nonempty ∧ sInf (growingPairSet M p.T i j) < b.removal α
@@ -107,42 +111,42 @@ theorem removal_cost_le {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : S
       have hK' : |scalarK (bumpIn Tn (b.center α) (β α)) a (b.removal α) i j| ≤
           Jc * (stressPsi (relV a (b.removal α) i j) *
             ∫ u in Icc (0 : ℝ) 1, nominalBumpAtChord Tn a b α (b.removal α) i j u) := hK
-      have hnn : 0 ≤ 12 * (p.lam * stressMu (relR a (b.removal α) i j)) := (abs_nonneg _).trans hc1
+      have hnn : 0 ≤ corrM * (p.lam * stressMu (relR a (b.removal α) i j)) := (abs_nonneg _).trans hc1
       calc |correctionC p 1 (relR a (b.removal α) i j)| *
             |scalarK (bumpIn Tn (b.center α) (β α)) a (b.removal α) i j|
-          ≤ 12 * (p.lam * stressMu (relR a (b.removal α) i j)) *
+          ≤ corrM * (p.lam * stressMu (relR a (b.removal α) i j)) *
             (Jc * (stressPsi (relV a (b.removal α) i j) *
               ∫ u in Icc (0 : ℝ) 1, nominalBumpAtChord Tn a b α (b.removal α) i j u)) :=
             mul_le_mul hc1 hK' (abs_nonneg _) hnn
-        _ = 12 * Jc * removalWeight Tn p a M b α i j := by
+        _ = corrM * Jc * removalWeight Tn p a M b α i j := by
             unfold removalWeight; ring
     · simp only [hc, ↓reduceIte, abs_zero]
       split_ifs
-      · exact mul_nonneg (mul_nonneg (by norm_num) hJ) hW0
+      · exact mul_nonneg (mul_nonneg corrM_pos.le hJ) hW0
       · simp
   calc ∑ i, ∑ j ∈ Finset.Ioi i, |removalCost p a Tn b.center b.removal β M i j|
-      ≤ ∑ i, ∑ j ∈ Finset.Ioi i, ∑ α, 12 * Jc *
+      ≤ ∑ i, ∑ j ∈ Finset.Ioi i, ∑ α, corrM * Jc *
           (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) := by
         refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j hj => ?_
         have hij : i ≠ j := ne_of_lt (Finset.mem_Ioi.1 hj)
         unfold removalCost
         exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun α _ => hterm α i j hij)
-    _ = ∑ i, ∑ α, ∑ j ∈ Finset.Ioi i, 12 * Jc *
+    _ = ∑ i, ∑ α, ∑ j ∈ Finset.Ioi i, corrM * Jc *
           (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) :=
         Finset.sum_congr rfl fun i _ => Finset.sum_comm
-    _ = ∑ α, ∑ i, ∑ j ∈ Finset.Ioi i, 12 * Jc *
+    _ = ∑ α, ∑ i, ∑ j ∈ Finset.Ioi i, corrM * Jc *
           (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) :=
         Finset.sum_comm
-    _ = ∑ α, 12 * Jc * ∑ i, ∑ j ∈ Finset.Ioi i,
+    _ = ∑ α, corrM * Jc * ∑ i, ∑ j ∈ Finset.Ioi i,
           (if i ∈ M (b.removal α) ∧ j ∈ M (b.removal α) then removalWeight Tn p a M b α i j else 0) := by
         simp only [← Finset.mul_sum]
-    _ = 12 * Jc * ∑ α, ∑ i ∈ M (b.removal α),
+    _ = corrM * Jc * ∑ α, ∑ i ∈ M (b.removal α),
           ∑ j ∈ (M (b.removal α)).filter (fun j => i < j), removalWeight Tn p a M b α i j := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun α _ => ?_
         congr 1
         exact sum_Ioi_ite _ _
-    _ = 12 * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
+    _ = corrM * Jc * ∑ α, nominalRemovalJump Tn p a M b α := by
         congr 1
         refine Finset.sum_congr rfl fun α _ => ?_
         unfold nominalRemovalJump removalWeight
@@ -176,7 +180,7 @@ theorem pair_transfer_gated {n m : ℕ} {p : StressParams} (a : StressPaths n) (
       entryCost p a Tn c ρ β M i j - removalCost p a Tn c ρ β M i j +
       (∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
         (fun t => correctionC p 1 (relR a t i j) * Kdsum p Tn c ρ β a t i j) t) +
-      (1 + 1 / (2 - p.sigma)) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
+      (corrC0 p) * p.lam * (∫ t in Icc 0 p.T, (growingPairSet M p.T i j).indicator
         (fun t => deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
           scalarK (gatedSum Tn c ρ β) a t i j) t) := by
   have hsc : ∀ α, StressScore p A (bumpIn Tn (c α) (β α)) := fun α => by
@@ -320,8 +324,9 @@ theorem gated_remainder (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 
   obtain ⟨-, -, -, -, -, Cψ, hCψ0, hCψ⟩ := StressChord.stressPsi_facts
   obtain ⟨Cc, hCc, hchord⟩ := stress_chord_bound
   have hCψ1 : 0 ≤ Cψ + 1 := by linarith
-  refine ⟨24 + 12 * (Cψ + 1) * Cc, ?_, ?_⟩
-  · have := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 12) hCψ1) hCc.le
+  refine ⟨2 * corrM + corrM * (Cψ + 1) * Cc, ?_, ?_⟩
+  · have := mul_nonneg (mul_nonneg corrM_pos.le hCψ1) hCc.le
+    have h0 := corrM_pos
     linarith
   intro n m p a _hσ _hB' ha Tn c ρ β A Jc hP
   have hT : 0 ≤ p.T := ha.valid.2.2.1
@@ -346,9 +351,9 @@ theorem gated_remainder (sigma B : ℝ) (hsigma : 0 < sigma) (hsigma' : sigma < 
   simp only [hKd]
   calc (∑ i, ∑ j ∈ Finset.Ioi i,
         |correctionC p 1 (relR a t i j) * scalarKDeriv p (subSum Tn c β (aliveAt ρ t)) a t i j|)
-      ≤ ∑ i, ∑ j ∈ Finset.Ioi i, (12 * (Cψ + 1) * A * p.lam * (stressMu (relR a t i j) *
-              (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + 12 * A * p.lam / (1 + p.T) +
-              24 * A * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) :=
+      ≤ ∑ i, ∑ j ∈ Finset.Ioi i, (corrM * (Cψ + 1) * A * p.lam * (stressMu (relR a t i j) *
+              (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + corrM * A * p.lam / (1 + p.T) +
+              (2 * corrM) * A * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j hj => by
           rw [← Real.norm_eq_abs]
           exact radial_pair_pointwise ha.valid a ha (hP.2.1 (aliveAt ρ t)) hCψ ht (Finset.mem_Ioi.1 hj).ne

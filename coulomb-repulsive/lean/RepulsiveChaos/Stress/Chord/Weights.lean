@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 the Hessian Cauchy-Schwarz and the gradient bound. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set Filter Topology
@@ -442,7 +445,7 @@ lemma rpow_neg_two_eq {r : ℝ} (hr : 0 < r) : r ^ (-2:ℝ) = (r ^ 2)⁻¹ := by
 and `ℓ ≤ λ`, `ℓ > 0` (for `1 ≤ H`). -/
 theorem force_vs_mu {p : StressParams} (hp : p.Valid) {H : ℝ} (hH : 1 ≤ H) :
     ell p H ≤ p.lam ∧ 0 < ell p H ∧
-      (∀ r : ℝ, 0 < r → dimStress p r / H ^ 2 ≤ 2 * ell p H * stressMu r) ∧
+      (∀ r : ℝ, 0 < r → dimStress p r / H ^ 2 ≤ 2 * ProfileFamily.Cg * ell p H * stressMu r) ∧
       ∀ r : ℝ, 1 ≤ r → ell p H * stressMu r ^ 2 ≤ 4 * (dimForce p r / H ^ 2) := by
   obtain ⟨-, -, -, -, -, hσ0, hσ1, hlam, -, -, -⟩ := hp
   have hH2 : 1 ≤ H ^ 2 := by nlinarith
@@ -453,15 +456,27 @@ theorem force_vs_mu {p : StressParams} (hp : p.Valid) {H : ℝ} (hH : 1 ≤ H) :
     exact div_le_self hlam.le hH2
   refine ⟨hℓle, hℓ, ?_, ?_⟩
   · intro r hr
-    have hdS : dimStress p r / H ^ 2 = ell p H * (r * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ))) := by
-      unfold dimStress dimForce ell
-      field_simp
-    rw [hdS]
-    have hμ2 : 0 ≤ 2 * ell p H * stressMu r := by
+    have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+    have hCg0 : 0 < ProfileFamily.Cg := by linarith
+    have hdS : dimStress p r / H ^ 2 ≤
+        ell p H * (ProfileFamily.Cg * (r * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)))) := by
+      have h := dimForce_le_env hσ0 hσ1 hlam.le hr
+      have : dimStress p r / H ^ 2 = ell p H * (r * dimForce p r / p.lam) := by
+        unfold dimStress ell
+        field_simp
+      rw [this]
+      refine mul_le_mul_of_nonneg_left ?_ hℓ.le
+      have h2 : dimForce p r / p.lam ≤ ProfileFamily.Cg * min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)) := by
+        rw [div_le_iff₀ hlam]; nlinarith [h]
+      rw [mul_div_assoc]
+      nlinarith [mul_le_mul_of_nonneg_left h2 hr.le]
+    refine hdS.trans ?_
+    have hμ2 : 0 ≤ 2 * ProfileFamily.Cg * ell p H * stressMu r := by
       have := stressMu_nonneg r
       positivity
-    rw [show 2 * ell p H * stressMu r = ell p H * (2 * stressMu r) by ring]
-    refine mul_le_mul_of_nonneg_left ?_ hℓ.le
+    rw [show 2 * ProfileFamily.Cg * ell p H * stressMu r =
+      ell p H * (ProfileFamily.Cg * (2 * stressMu r)) by ring]
+    refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hCg0.le) hℓ.le
     rcases le_total r 1 with h1 | h1
     · have hμ : stressMu r = 1 := stressMu_eq_one_of_le h1
       have hpow : r ^ (1 - p.sigma) ≤ 1 := Real.rpow_le_one hr.le h1 (by linarith)
@@ -484,12 +499,8 @@ theorem force_vs_mu {p : StressParams} (hp : p.Valid) {H : ℝ} (hH : 1 ≤ H) :
         _ ≤ 2 * (1 / (1 + r)) := hkey
         _ ≤ 2 * stressMu r := by linarith
   · intro r hr
-    have hmin : min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)) = r ^ (-2:ℝ) := by
-      apply min_eq_right
-      exact Real.rpow_le_rpow_of_exponent_le hr (by linarith)
     have hF : dimForce p r = p.lam * (r ^ 2)⁻¹ := by
-      unfold dimForce
-      rw [hmin, rpow_neg_two_eq (by linarith)]
+      rw [dimForce_eq_of_one_le hσ0 hσ1 hr, rpow_neg_two_eq (by linarith)]
     have hμsq : stressMu r ^ 2 ≤ 4 * (r ^ 2)⁻¹ := by
       have hr0 : 0 < r := by linarith
       have hrμ := mul_stressMu_le_two r hr0.le

@@ -15,6 +15,9 @@ Source: `harness/blueprint/lean/RemovableSplit.lean` (auditor), copied with name
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -139,7 +142,7 @@ def JumpTransition (sigma B : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → p.extBound = B →
     StressData p a → ∀ (M : ℝ → Finset (Fin n)), GrowingList p M → ∀ {m : ℕ} (Tn : ℝ) (c : Fin m → Phase)
       (ρ : Fin m → ℝ) (β : Fin m → Phase → ℝ) {A Jc : ℝ}, (∀ α, ρ α ∈ Icc 0 p.T) → Packed p Tn c β A Jc →
-      |(1 + 1 / (2 - p.sigma)) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
+      |(corrC0 p) * p.lam * ∫ t in Icc 0 p.T, ∑ i ∈ M t, ∑ j ∈ (M t).filter (fun j => i < j),
           deriv stressTheta (relR a t i j) * inner ℝ (relN a t i j) (relV a t i j) *
             scalarK (gatedSum Tn c ρ β) a t i j| ≤
         C * A * (p.lam * (p.k : ℝ) ^ 2 + budgetT p a p.T + budgetW p a p.T +
@@ -206,7 +209,7 @@ theorem work_expr_nonneg {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
 theorem entry_cost_le {n m : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) (Tn : ℝ)
     (c : Fin m → Phase) (ρ : Fin m → ℝ) (β : Fin m → Phase → ℝ) {A Jc : ℝ} (hP : Packed p Tn c β A Jc)
     {M : ℝ → Finset (Fin n)} (hM : GrowingList p M) (i j : Fin n) :
-    |entryCost p a Tn c ρ β M i j| ≤ 12 * p.lam * A := by
+    |entryCost p a Tn c ρ β M i j| ≤ 12 * ProfileFamily.Cg * p.lam * A := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hA : 0 ≤ A := le_trans (norm_nonneg _) (velHess_norm_le hT (hP.2.1 ∅) ⟨le_rfl, hT⟩ 0)
@@ -215,6 +218,7 @@ theorem entry_cost_le {n m : ℕ} {p : StressParams} (a : StressPaths n) (ha : S
   · obtain ⟨hmem, -, -⟩ := growingPairSet_structure hM i j hne
     exact growing_endpoint_cost p a ha _ (hP.2.1 _) i j hmem
   · rw [abs_zero]
+    have := ProfileFamily.one_le
     positivity
 
 

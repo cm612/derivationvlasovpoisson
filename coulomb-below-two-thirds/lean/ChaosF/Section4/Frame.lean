@@ -1,9 +1,23 @@
 module
 
+public import ChaosF.Section4.Proofs.FrameFineFinal
+public import ChaosF.Section4.Proofs.FrameFineLocalFromNodes
+public import ChaosF.Section6.RestartNodes
+public import ChaosF.Section4.Proofs.FrameStepFinal
+public import ChaosF.Section3.Mixed
+public import ChaosF.Section4.Proofs.RunFinal
+public import ChaosF.Section4.Proofs.FrameNearWork
+public import ChaosF.Section4.Proofs.FrameStopRemoved
+public import ChaosF.Section4.Proofs.FrameSmoothScale
+public import ChaosF.Section4.Proofs.FrameOuterWork
+public import ChaosF.Section4.Proofs.FrameOuterTest
+public import ChaosF.Section4.Proofs.ContactListFinal
+public import ChaosF.Section4.Proofs.ContactCountFinal
 public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedProb
 public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.StepDefs
+public import ChaosF.Section4.StepNodes
 
 /-! # Part F, Sections 4 to 9: the assembly (nodes F-H1 to F-H12)
 
@@ -42,16 +56,16 @@ theorem partition_lengths (T : ℝ) (hT : 0 < T) :
 
 /-- The smooth force `\widetilde K_ρ` exists for large `N` (when `ε ≤ ρ/2`), with uniform constants. -/
 theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :
-    ∃ (Bs : ℕ → ℝ) (N₀ : ℕ), ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt := by
-  sorry
+    ∃ (Bs : ℕ → ℝ) (N₀ : ℕ), ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt :=
+  ChaosF.Proofs.frame_smoothed_exists_proof ζ hζ
 
 /-! ## Section 3 on all blocks -/
 
 /-- **Section 3**: on all blocks there are omitted sets and histories with the conclusions of Section 3. -/
-theorem run_exists (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ r : RunConst, r.Pos ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => ∃ R : Run N, R.Valid E Z te pad Cf cf r := by
-  sorry
+theorem run_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ r : RunConst, r.Pos ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => ∃ R : Run N, R.Valid E Z te pad Cf cf r :=
+  ChaosF.Proofs.run_exists_of ζ hζ T pad Cf cf a ha (fun m₀ m₁ => S3.block_conclusion ζ hζ T pad Cf cf m₀ m₁)
 
 /-! ## Section 4 -/
 
@@ -67,16 +81,16 @@ theorem contact_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
         (∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
           (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2) ∧
         ((I.touched Z).card : ℝ) ≤ Λ * pPlus (scH N) N ∧
-        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S := by
-  sorry
+        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S :=
+  ChaosF.Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif
 
 /-- **`ag:count`** (L3352-3464): the number of labels of the physical components meeting `𝓤`, summed over the inner steps of a block. -/
 theorem contact_count (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ l < nSteps (blockLen T N) te,
         ∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nOuter T N * nInner T N) = l), (((R.inner E Z te j).touched Z).card : ℝ) ≤
-          C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) := by
-  sorry
+          C * logScale N ^ m * (likelihoodScale N * (1 + scBigH N / hc' N)) :=
+  ChaosF.Proofs.contact_count_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif
 
 /-- **Lemma `S:step`** (L3498-4169), in both directions. -/
 theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -87,8 +101,8 @@ theorem step_comparison (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
           (∃ s : Fin N → ℝ, (∀ i ∈ S, ∀ u ∈ Icc I.a I.b, ‖I.dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S, s i ^ 2 ≤ C * logScale N ^ m * scH N) ∧
           ∑ i ∈ S, I.err E Z back i ≤ C * logScale N ^ m * (scH N * CPlus (E.ε N) (scH N) (scd N) N) ∧
           ∀ S' ⊆ S, I.IsList Z (C' * logScale N ^ m') m₁ S' →
-            |I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  Proofs.frame_step_comparison_proof χ hχ T pad Cf cf a ha r hr contact_lists S4.inner_lists S4.force_difference_sum S4.work_to_signed S4.signed_to_triple S4.triple_sum_test
 
 /-! ## Section 5 -/
 
@@ -116,26 +130,22 @@ theorem fine_work (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : Run
           ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
             ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
               ∀ g : ℕ, |∑ j ∈ (Finset.range (nSteps (innerLen T N) te)).filter (fun j => j / (nAvg T N * nInner T N) = g),
-                (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) := by
-  sorry
+                (R.inner E Z te j).work E (fineK E Kt N) (S' j) ((R.inner E Z te j).ref E Z false)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scTau N) :=
+  Proofs.frame_fine_work_of_restarts Bs T pad Cf cf a ha r hr (Proofs.frame_fine_local_of_nodes S6.marker_outer S6.marker_inner S6.outer_restart S6.inner_restart S6.current_step S6.initial_sum) contact_count
 
 /-! ## Section 9 -/
 
-/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
-noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
-  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
-
 /-- **`macro:score`** (L9911-11178): on intervals of length about `N^{-0.160558}` the score work inside the fixed sets of the blocks is `≪ p` times the length. -/
-theorem macro_score (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem macro_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∀ g : ℕ, |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / ⌈powScale (-160558) N / blockLen T N⌉₊ = g), R.scoreWork E Z te l| ≤
           (N : ℝ) ^ (-c) * (likelihoodScale N * powScale (-160558) N) := by
   sorry
 
 /-- **Work on the omitted labels** (L11180-11272): the pairs with an endpoint outside the lists contribute `≪ p`; and `eq:omittedabs`. -/
-theorem omitted_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
-    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
+    ∃ C : ℝ, 0 < C ∧ ∃ m m₁ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∃ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C * logScale N ^ m) m₁ (S j)) ∧
           ∀ S' : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, S' j ⊆ S j ∧ (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S' j)) →
@@ -147,29 +157,37 @@ theorem omitted_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a :
   sorry
 
 /-- **`main`** (L11274-11310): `|∫_0^t Q_u(K^R) du| ≪ p`. -/
-theorem near_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
-    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+theorem near_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.frame_near_work_proof
+    (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
+    (fun χ hχ T pad Cf cf a ha r hr => step_comparison χ hχ T pad Cf cf a ha r hr)
+    (fun χ hχ Bs T pad Cf cf a ha r hr => mid_step χ hχ Bs T pad Cf cf a ha r hr)
+    (fun Bs T pad Cf cf a ha r hr => fine_work Bs T pad Cf cf a ha r hr)
+    (fun ζ hζ χ hχ T pad Cf cf a ha r hr => omitted_work ζ hζ χ hχ T pad Cf cf a ha r hr)
+    ζ hζ χ hχ T pad Cf cf a ha
 
 /-- **The force above `R`, at a fixed time** (L4173-4180): `|Q_t(K_ε - K^R)| ≤ C a p` with confidence `a ≥ 1`, `C` independent of `a`. -/
 theorem outer_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 1 ≤ a → ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
-      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
-  sorry
+      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
 
 /-- **`outer`** (L4180-4187): the time integral, with a constant independent of `B` in front of the last integral. -/
 theorem outer_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
           (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
-            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
-  sorry
+            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
 
 /-- **Removal of the stop** (L11312-11326): the second claim of the main theorem for large `N`. -/
 theorem stop_removed (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad Cf cf : ℝ) (hT : 0 < T) (hpad : 0 < pad) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
-  sorry
+      productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_stop_removed_proof
+    (fun ζ hζ χ hχ T pad Cf cf a ha => near_work ζ hζ χ hχ T pad Cf cf a ha)
+    (fun χ hχ T pad Cf cf => outer_work χ hχ T pad Cf cf) ζ hζ β hβ T pad Cf cf hT hpad
 
 end ChaosF

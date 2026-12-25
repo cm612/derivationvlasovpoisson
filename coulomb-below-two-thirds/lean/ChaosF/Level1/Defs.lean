@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 
 @[expose] public section

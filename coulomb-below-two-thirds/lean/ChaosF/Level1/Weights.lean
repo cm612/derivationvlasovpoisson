@@ -2,7 +2,7 @@ module
 
 public import ChaosF.Level1.Proofs.TreeRowProbability
 public import ChaosF.Level1.Proofs.ShellDerivative
-public import Mathlib
+public import ChaosF.MathlibImports
 public import RepulsiveChaos.Blocks.Impulse
 public import RepulsiveChaos.Infra.Product
 public import RepulsiveChaos.Step.Exterior.Cover

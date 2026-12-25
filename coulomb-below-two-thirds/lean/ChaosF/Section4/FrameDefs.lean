@@ -1,7 +1,8 @@
 module
 
-public import ChaosF.Section3.Mixed
+public import ChaosF.Section3.MixedDefs
 public import ChaosF.Section2.ExteriorDefs
+public import ChaosF.Setting.CutoffBound
 
 /-! # Part F, Sections 4 to 9: the common frame (nodes F-H0), definitions
 
@@ -39,6 +40,8 @@ structure Good (pad Cf cf : ℝ) : Prop where
   flow : ReferenceFlow E.T pad E.f E.φ
   cut : Cutoff E.ζ
   beta : BetaRange E.β
+  /-- `ζ` is fixed in the text; the constants depend on it through this bound (`Cutoff.exists_bound`). -/
+  core : CutoffBound Cf E.ζ
 
 noncomputable def ε (N : ℕ) : ℝ := coreRadius E.β N
 /-- The physical kernel `K_ε`. -/
@@ -230,5 +233,9 @@ structure IsSmoothed (B : ℕ → ℝ) (Kε : Pos → Pos) (ρ : ℝ) (Kt : Pos 
 noncomputable def nearK (E : Env) (χ : ℝ → ℝ) (N : ℕ) : Pos → Pos := radialForce χ (E.K N) (scTau N)
 noncomputable def midK (χ : ℝ → ℝ) (Kt : Pos → Pos) (N : ℕ) : Pos → Pos := radialForce χ Kt (scTau N)
 noncomputable def fineK (E : Env) (Kt : Pos → Pos) (N : ℕ) : Pos → Pos := fun x => E.K N x - Kt x
+
+/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
+noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
+  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
 
 end ChaosF

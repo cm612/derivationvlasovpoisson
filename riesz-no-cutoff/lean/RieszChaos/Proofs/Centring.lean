@@ -1,5 +1,6 @@
 module
 
+public import RieszChaos.Setting.C2Profile
 public import RieszChaos.Proofs.Mass
 public import RieszChaos.Setting.Linearised
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
@@ -21,13 +22,13 @@ open MeasureTheory Topology Set
 open scoped InnerProduct InnerProductSpace
 
 /-- Measurability of the density `ofReal (f_t z)`. -/
-theorem pr_density_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_density_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Measurable (fun z : Phase => ENNReal.ofReal (f t z)) :=
-  ((h.schwartz.contDiff t ht).continuous.measurable).ennreal_ofReal
+  ((h.contDiff_two t ht).continuous.measurable).ennreal_ofReal
 
 /-- Integrals against `f_t dz` are integrals of `f_t • g` (Lebesgue). -/
-theorem pr_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (g : Phase → E) :
     ∫ z, g z ∂(vlasovMeasure f t) = ∫ z, f t z • g z ∂(volume : Measure Phase) := by
@@ -39,7 +40,7 @@ theorem pr_vlasov_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
   rw [ENNReal.toReal_ofReal (h.positive t ht z).le]
 
 /-- Integrability with respect to `f_t dz` is integrability of `f_t • g`. -/
-theorem pr_vlasov_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_vlasov_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (g : Phase → E) :
     Integrable g (vlasovMeasure f t) ↔ Integrable (fun z => f t z • g z) (volume : Measure Phase) := by
@@ -58,18 +59,18 @@ theorem pr_rieszKernel_measurable (α : ℝ) : Measurable (rieszKernel α) := by
     ((measurable_norm.pow_const _).smul measurable_id)
 
 /-- The spatial density is nonnegative. -/
-theorem pr_spatialDensity_nonneg {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_spatialDensity_nonneg {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (y : Pos) :
     0 ≤ spatialDensity f t y :=
   integral_nonneg fun v => (h.positive t ht (y, v)).le
 
 /-- Integrability of `z' ↦ f_t(z') K(x - x')` on phase space, from the integrability of the
 Riesz convolution `field_integrable` (Tonelli on the velocity variable). -/
-theorem pr_riesz_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_riesz_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     Integrable (fun z : Phase => f t z • rieszKernel α (x - z.1)) (volume : Measure Phase) := by
   have hF : Measurable (fun z : Phase => f t z • rieszKernel α (x - z.1)) :=
-    ((h.schwartz.contDiff t ht).continuous.measurable).smul
+    ((h.contDiff_two t ht).continuous.measurable).smul
       ((pr_rieszKernel_measurable α).comp (measurable_const.sub measurable_fst))
   rw [Measure.volume_eq_prod, integrable_prod_iff hF.aestronglyMeasurable]
   constructor
@@ -88,7 +89,7 @@ theorem pr_riesz_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePr
           rw [norm_smul, Real.norm_of_nonneg (h.positive t ht (y, v)).le]
 
 /-- Fubini identity: `∫ f_t(z') K(x - x'_1) dz' = E_t(x)` (TeX 90, 176–180). -/
-theorem pr_riesz_fubini {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_riesz_fubini {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     ∫ z : Phase, f t z • rieszKernel α (x - z.1) = rieszField α f t x := by
   have hint := pr_riesz_integrable h ht x
@@ -101,7 +102,7 @@ theorem pr_riesz_fubini {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfil
 
 /-- Mean in the second variable of the physical linearised kernel: the `z'` integral
 against `f_t dz'` vanishes (TeX 176–180, definition `E_t = K * ρ_t`). -/
-theorem pr_linearised_mean_second {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_linearised_mean_second {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     ∫ z' : Phase, (rieszKernel α (x - z'.1) - rieszField α f t x) ∂(vlasovMeasure f t) = 0 := by
   have hK : Integrable (fun z' : Phase => rieszKernel α (x - z'.1) - rieszField α f t x)
@@ -158,11 +159,11 @@ theorem pr_jb_pow_bound (z : Phase) :
 
 /-- Score identity: `f_t(z) ⟪ψ_t(z), w⟫ = ∂_v f_t(z)[w]`, i.e. `f_t ψ_t = ∇_v f_t`
 (TeX 111–112, `ψ_t = ∇_v log f_t` with `f_t > 0`). -/
-theorem pr_score_inner {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_score_inner {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (z : Phase) (w : Pos) :
     f t z * ⟪velocityScore f t z, w⟫_ℝ = fderiv ℝ (f t) z (0, w) := by
   have hne : f t z ≠ 0 := (h.positive t ht z).ne'
-  have hd : Differentiable ℝ (f t) := (h.schwartz.contDiff t ht).differentiable (by simp)
+  have hd : Differentiable ℝ (f t) := (h.contDiff_two t ht).differentiable (by simp)
   have hφ : HasFDerivAt (fun u : Pos => (z.1, u)) (ContinuousLinearMap.inr ℝ Pos Pos) z.2 :=
     hasFDerivAt_prodMk_right z.1 z.2
   have hg : HasFDerivAt (fun u : Pos => f t (z.1, u))
@@ -273,7 +274,7 @@ theorem pr_clm_expand (L : Pos →L[ℝ] ℝ) (w : Pos) :
 
 /-- Pointwise score identity expanded in the standard velocity basis:
 `f_t(z) ⟪ψ_t(z), G(x)⟫ = ∑_i G_i(x) ∂_{v_i} f_t(z)`. -/
-theorem pr_velocity_pointwise {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_velocity_pointwise {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (G : Pos → Pos) (z : Phase) :
     f t z * ⟪velocityScore f t z, G z.1⟫_ℝ =
       ∑ i : Fin 3, (G z.1) i * fderiv ℝ (f t) z (0, EuclideanSpace.single i 1) := by
@@ -282,15 +283,15 @@ theorem pr_velocity_pointwise {α T : ℝ} {f : ℝ → Phase → ℝ} (h : Base
 
 /-- Velocity centring: for a position-dependent coefficient `G(x)` with the weighted
 integrability of `G`, `∫ ⟪ψ_t(z), G(x)⟫ f_t dz = 0` (TeX 176–180, 380–382). -/
-theorem pr_velocity_centring {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_velocity_centring {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G)
     (hG : Integrable (fun x : Pos => ‖G x‖ * (1 + ‖x‖) ^ (-(4 : ℝ)))) :
     ∫ z : Phase, ⟪velocityScore f t z, G z.1⟫_ℝ ∂(vlasovMeasure f t) = 0 := by
   rw [pr_vlasov_integral h ht]
   simp_rw [smul_eq_mul]
-  have hD : Differentiable ℝ (f t) := (h.schwartz.contDiff t ht).differentiable (by simp)
+  have hD : Differentiable ℝ (f t) := (h.contDiff_two t ht).differentiable (by simp)
   have hcD : Continuous (fderiv ℝ (f t)) :=
-    (h.schwartz.contDiff t ht).continuous_fderiv (by simp)
+    (h.contDiff_two t ht).continuous_fderiv (by simp)
   obtain ⟨C, hC0, hCf⟩ := pr_decay_value h
   obtain ⟨C1, hC10, hC1⟩ := pr_decay_fderiv h
   have hmG : ∀ i : Fin 3, Measurable (fun z : Phase => (G z.1) i) := fun i =>
@@ -298,7 +299,7 @@ theorem pr_velocity_centring {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseP
   have hint1 : ∀ i : Fin 3, Integrable (fun z : Phase => (G z.1) i * f t z) := by
     intro i
     refine pr_integrable_of_G_bound (M := C) hG ?_ hC0 ?_
-    · exact ((hmG i).mul (h.schwartz.contDiff t ht).continuous.measurable).aestronglyMeasurable
+    · exact ((hmG i).mul (h.contDiff_two t ht).continuous.measurable).aestronglyMeasurable
     · intro z
       have h1 : ‖(G z.1) i‖ ≤ ‖G z.1‖ := PiLp.norm_apply_le _ _
       calc ‖(G z.1) i * f t z‖ = ‖(G z.1) i‖ * ‖f t z‖ := norm_mul _ _
@@ -330,20 +331,20 @@ theorem pr_velocity_centring {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseP
     (dir := (0, EuclideanSpace.single i 1)) hD (fun z s => by simp) (hint1 i) (hint2 i)
 
 /-- The physical field `E_t` is measurable on `Pos`. -/
-theorem pr_field_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_field_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Measurable (fun x : Pos => rieszField α f t x) :=
   ((pr_field_continuous h ht).comp
     (continuous_id.prodMk continuous_const : Continuous fun x : Pos => (x, (0 : Pos)))).measurable
 
 /-- The field `E_t` is bounded on `Pos` (from the uniform bounded-Lipschitz field). -/
-theorem pr_field_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f) :
+theorem pr_field_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ profileTimeInterval T, ∀ x : Pos, ‖rieszField α f t x‖ ≤ C := by
   obtain ⟨C, hC0, hC⟩ := h.field_boundedLipschitz.bounded
   exact ⟨C, hC0, fun t ht x => hC t ht (x, 0)⟩
 
 /-- Integrability of `z' ↦ K(x - x'_1) - E_t(x)` against `f_t dz'`. -/
-theorem pr_force_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_force_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) (x : Pos) :
     Integrable (fun z' : Phase => rieszKernel α (x - z'.1) - rieszField α f t x)
       (vlasovMeasure f t) := by
@@ -355,7 +356,7 @@ theorem pr_force_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePr
   exact (pr_riesz_integrable h ht x).sub ((h.classical.integrable t ht).smul_const _)
 
 /-- Weighted integrability of `x ↦ ‖K(x - w) - E_t(x)‖ (1+‖x‖)^{-4}`. -/
-theorem pr_force_weight_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_force_weight_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     (hα : IsRieszExponent α) {t : ℝ} (ht : t ∈ profileTimeInterval T) (w : Pos) :
     Integrable (fun x : Pos =>
       ‖rieszKernel α (x - w) - rieszField α f t x‖ * (1 + ‖x‖) ^ (-(4 : ℝ))) := by
@@ -379,7 +380,7 @@ theorem pr_force_weight_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h :
 linearised kernel `T_t` is separately centred with respect to `f_t dz`
 (TeX 176–180, 380–382). -/
 theorem linearisedKernel_separatelyCentred_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) (hα : IsRieszExponent α) {t : ℝ}
+    (h : C2Profile α T f) (hα : IsRieszExponent α) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
     IsSeparatelyCentredKernel (vlasovMeasure f t) (linearisedKernel α f t) := by
   refine ⟨fun z => ?_, fun z' => ?_⟩
@@ -434,7 +435,7 @@ theorem pr_regKernel_bound {α : ℝ} (hα : IsRieszExponent α) {χ : ℝ → �
       _ ≤ R ^ (-α) := by rw [one_mul]; exact hK.trans hRx
 
 /-- The spatial density `ρ_t` of `f_t` has total mass one (TeX 88–92). -/
-theorem pr_spatialDensity_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_spatialDensity_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     ∫ y : Pos, spatialDensity f t y = 1 := by
   have hI := h.classical.integrable t ht
@@ -445,19 +446,19 @@ theorem pr_spatialDensity_integral {α T : ℝ} {f : ℝ → Phase → ℝ} (h :
   rw [Measure.volume_eq_prod, integral_prod _ hint]
 
 /-- Integrability of `z ↦ f_t(z) G(x - x'_1)` for bounded measurable `G`. -/
-theorem pr_bounded_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_bounded_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G) {M : ℝ}
     (hGb : ∀ y, ‖G y‖ ≤ M) (x : Pos) :
     Integrable (fun z : Phase => f t z • G (x - z.1)) (volume : Measure Phase) := by
   refine Integrable.mono' ((h.classical.integrable t ht).norm.const_mul M) ?_
     (Filter.Eventually.of_forall fun z => ?_)
-  · exact ((h.schwartz.contDiff t ht).continuous.measurable.smul
+  · exact ((h.contDiff_two t ht).continuous.measurable.smul
       (hGm.comp (measurable_const.sub measurable_fst))).aestronglyMeasurable
   · rw [norm_smul]
     exact (mul_le_mul_of_nonneg_left (hGb _) (norm_nonneg _)).trans_eq (mul_comm _ _)
 
 /-- Fubini for a bounded kernel: `∫ f_t(z') G(x - x'_1) dz' = ∫ ρ_t(y) G(x - y) dy`. -/
-theorem pr_fubini_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_fubini_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G) {M : ℝ}
     (hGb : ∀ y, ‖G y‖ ≤ M) (x : Pos) :
     ∫ z : Phase, f t z • G (x - z.1) = ∫ y : Pos, spatialDensity f t y • G (x - y) := by
@@ -472,11 +473,11 @@ theorem pr_fubini_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProf
   exact integral_smul_const _ _
 
 /-- The parametric kernel field `x ↦ ∫ ρ_t(y) G(x - y) dy` is measurable (TeX 389–393). -/
-theorem pr_kernel_field_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_kernel_field_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G) :
     Measurable (fun x : Pos => ∫ y : Pos, spatialDensity f t y • G (x - y)) := by
   have hρ : StronglyMeasurable (fun y : Pos => spatialDensity f t y) :=
-    (((h.schwartz.contDiff t ht).continuous.stronglyMeasurable :
+    (((h.contDiff_two t ht).continuous.stronglyMeasurable :
       StronglyMeasurable (f t)) : StronglyMeasurable (fun z : Pos × Pos => f t z)).integral_prod_right'
   have hF : StronglyMeasurable (fun p : Pos × Pos => spatialDensity f t p.2 • G (p.1 - p.2)) :=
     (hρ.comp_measurable measurable_snd).smul
@@ -484,7 +485,7 @@ theorem pr_kernel_field_measurable {α T : ℝ} {f : ℝ → Phase → ℝ} (h :
   exact (hF.integral_prod_right').measurable
 
 /-- The spatial density `ρ_t` is integrable on `Pos` (from integrability of `f_t`). -/
-theorem pr_spatialDensity_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_spatialDensity_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) :
     Integrable (spatialDensity f t) (volume : Measure Pos) := by
   have hint : Integrable (f t) ((volume : Measure Pos).prod (volume : Measure Pos)) := by
@@ -496,7 +497,7 @@ theorem pr_spatialDensity_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h
     Real.norm_of_nonneg (h.positive t ht (y, v)).le)
 
 /-- A bounded kernel `G` gives a bounded field `‖∫ ρ_t(y) G(x - y) dy‖ ≤ M`. -/
-theorem pr_kernel_field_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_kernel_field_bound {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} {M : ℝ}
     (hGb : ∀ y, ‖G y‖ ≤ M) (x : Pos) :
     ‖∫ y : Pos, spatialDensity f t y • G (x - y)‖ ≤ M := by
@@ -524,7 +525,7 @@ theorem pr_bounded_weight_integrable {G : Pos → Pos} (hGm : Measurable G) {M :
     exact mul_le_mul_of_nonneg_right (hGb x) hP0
 
 /-- Integrability of `z' ↦ G(x - x'_1) - E_G(x)` against `f_t dz'`. -/
-theorem pr_mean_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_mean_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G) {M : ℝ}
     (hGb : ∀ y, ‖G y‖ ≤ M) (x : Pos) :
     Integrable (fun z' : Phase => G (x - z'.1) - ∫ y : Pos, spatialDensity f t y • G (x - y))
@@ -537,7 +538,7 @@ theorem pr_mean_integrable {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BasePro
   exact (pr_bounded_integrable h ht hGm hGb x).sub ((h.classical.integrable t ht).smul_const _)
 
 /-- Separate centring in `z'` for a bounded kernel `G`: `∫ (G(x - x') - E_G(x)) f_t dz' = 0`. -/
-theorem pr_mean_second_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : BaseProfile α T f)
+theorem pr_mean_second_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : C2Profile α T f)
     {t : ℝ} (ht : t ∈ profileTimeInterval T) {G : Pos → Pos} (hGm : Measurable G) {M : ℝ}
     (hGb : ∀ y, ‖G y‖ ≤ M) (x : Pos) :
     ∫ z' : Phase, (G (x - z'.1) - ∫ y : Pos, spatialDensity f t y • G (x - y))
@@ -552,7 +553,7 @@ theorem pr_mean_second_bounded {α T : ℝ} {f : ℝ → Phase → ℝ} (h : Bas
 regularised kernel `T_t^R` is separately centred with respect to `f_t dz`, with its own
 centring field `E_t^R = K^R * ρ_t` (TeX 389–393). -/
 theorem regularisedLinearisedKernel_separatelyCentred_proof {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (h : BaseProfile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ}
+    (h : C2Profile α T f) (hα : IsRieszExponent α) {χ : ℝ → ℝ}
     (hχ : SmoothCutoff χ) {R : ℝ} (hR : 0 < R) {t : ℝ}
     (ht : t ∈ profileTimeInterval T) :
     IsSeparatelyCentredKernel (vlasovMeasure f t)

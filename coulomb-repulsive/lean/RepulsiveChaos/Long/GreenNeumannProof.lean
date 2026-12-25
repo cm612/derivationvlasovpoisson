@@ -13,6 +13,8 @@ vanishes at `±1`, satisfies `-(greenF h)'' = h` everywhere, and on `[-1,1]`
 equals the Green integral `∫_{[-1,1]} (1+min y z)(1-max y z)/2 * h z`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 
 namespace RepulsiveChaos
 

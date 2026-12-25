@@ -909,17 +909,165 @@ Checked `FutureRelative`, `FutureDwellRectangle`, `FutureJointTest`, `FutureJoin
 
 Checked `FutureOneTest`, `FutureOneMean`, `FutureOneHit`, `FutureJointShort`, `FutureMatrixCS`. Symmetric measurable 0/1 occupation-threshold kernels (both time orientations, optional velocity restriction); actual one-hit inclusion and conditional mass C H r² v (with velocity restriction C H r² v⁴). The remaining short-future same-label regime of (w:joint) reduces to the past test when y≤r and Hu≤r. The deterministic exterior Cauchy--Schwarz step is proved from exactly the weighted matrix energy in (w:square), with coefficient 2√(L X)√H. Nine new declarations compiled, all standard axioms. Root still open: conditional matrix moments and weighted tuple expectations/omission, deterministic pointwise comparison, lifting tests to both endpoint arrays and component-closed lists. No root changes.
 
+W1: coarse_fast_integral: occupation bound at radius r yields τ+8D/R for the inverse-square integral. Kernel checked; only standard axioms.
+
+W1: coarseDispForce_bound, zero_small, zero_slow, coarseDispPrimitive_meas: exact frozen Ψ cutoff with path clamp. Kernel checked; only standard axioms.
+
+W1: coarseDisp_cap: exact frozen Ψ gives qτ B[τ/Yv²+4(τ+64/(Uv Yf))] uniformly; fast occupation and slow spatial cut separated. Kernel checked; only standard axioms.
+
+W1: coarseDisp_second: q² τ³ log² N, using second occupation moment; avoids the weaker product of cap and first moment. Kernel checked; only standard axioms.
+
+W1: coarse_centered_second, coarse_signed_rows: exact centering squared-norm variance bound and all-centre Bernstein. Kernel checked; only standard axioms.
+
+W1: coarse_law_contrast: relative measure error ε gives difference ≤3 ε integral of the vector norm. Kernel checked; only standard axioms.
+
+W1: coarseKR_abs and coarseKR_bias: uniform absolute mean and O(R) reference mean error for any frozen KR. Kernel checked; only standard axioms.
+
+W1: coarsePsi_le_Xi, coarse_static_Xi: conditional small spatial mean carrying Yf+Yv Uv³. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias_point: relative-density and cutoff errors O(R), plus removed Ψ mean O(Yf+Yv Uv³). Kernel checked; only standard axioms.
+
+W1: coarse_disp_scale: large-N cap, true variance, bias, omitted mean and time-grid bounds fit frozen R N^-3ζ with explicit slack. Kernel checked; only standard axioms.
+
+W1: coarse_retained_det, coarse_retained_BC_rows: remove whole bounded enlarged components touched by fast and row omissions; all summands of frozen rows/cols bounded. Kernel checked; only standard axioms.
+### P — S5.future_visit_error: conditional matrix moments checkpoint (19:41 UTC)
+
+Checked modules `FutureMatrixTime`, `FutureMatrixDyadic`, `FutureMatrixBall`, `FutureMatrixDyadicMoments`, `FutureMatrixKernel`, `FutureMatrixIntegrate`, `FutureMatrixPointwise`, `FutureTupleCondition`. Single-time mean for the inverse-cube truncation is O(log(1/d)); double-time moment is bounded by O(log²(1/d)/(d+|t-s|)³), including the diagonal, using the two-time ball estimate against the actual Env and a finite dyadic envelope. Time integration of this smooth upper bound over a same-side interval gives ≤h/d². Thus `future_matrix_integrate_moments` and `future_matrix_pointwise_moments` establish the needed conditional matrix estimates with their explicit dyadic constants. The final log-constant parameter wrapper is being split to stay below the heartbeat limit. Also verified real-valued one-coordinate tuple conditioning and leaf integration, usable for trees, repeated edges and triangles. Fifteen new declarations compiled; all standard axioms only. Remaining: mixed visit-matrix conditional moments, weighted tuple sums, and the deterministic step-error assembly.
+
+### P — S5.future_visit_error: mixed conditional row moments (19:49 UTC)
+
+Checked `FutureMatrixMoments` (the full conditional q log and q²/(h d²) log² statements, final wrapper now below heartbeat ceiling), `FutureMatrixSpeed`, `FutureMatrixProjection`, `FutureMatrixHitCap`, `FutureMixedVelocity`, `FutureOneWitness`, `FutureVelocityBins`, `FutureMixedBin`, `FutureMixedMean`, `FutureMixedRows`. For a future hit, the co-moving velocity varies by at most a quarter of its issuing speed cap; the scalar projection integration gives the past B cap `16 q/(h d² max(d/h,|v_i-v_j|))`. The speed-bin argument proves the actual mixed conditional J B^n bounds uniformly for n=0,1,2, with only bin count and fourth power of the velocity cap. All twelve new declarations compiled and passed transitive axiom audits (standard only). Remaining: assemble weighted tree/repeated/triangle tuple tests, internal price tuples, and pointwise step comparison/omission transfer. No frozen root edited.
+
+### P — precise shared interface request for the final future_visit_error assembly
+
+The frozen `S4.InnerLists` (in `ChaosF/Section4/StepNodes.lean`) supplies square estimates, contact list, prices, missplus and a uniform small relative displacement, but not the refined **second** inequality of (S:pointwise), which is specifically needed in (w:gain). Please coordinate with W1 (Section 4 owner) to expose a checked auxiliary interface when proving the Section 4 force comparisons; do not change InnerLists or any frozen statement just for my proof. The useful interface is: under the same `Tested` quantifiers as `force_difference_sum`, for any given `InnerLists I E χ Z Λ m₁ S₀ S`, after allowed component omissions from S obtain a retained S'⊆S and, for each back, the square witness s_i on S₀ from InnerLists, such that for i∈S' the pointwise `I.err E Z back i` is at most a uniform polylog times
+
+`I.miss E Z (outForce χ E.ζ (E.ε N) I.d) back S₀ i + I.h^2 * ∑ l ∈ S₀.erase i, I.Bker E back I.d (Z (I.from' back) i) (Z (I.from' back) l) * (s i + s l) + ∑ near edges e incident to i [A_* * b_e^2 / u_e + ∑ near f∼e, I.h*b_e*b_f/r_e]`,
+
+with A_* exactly the scale of S5.aStar (can be written expanded without circular imports). It must retain the original source S₀ and include all near internal f adjacent to e, not just edges with both endpoints still in S'. Also a sum-error bound `∑ i∈S', I.err E Z back i ≤ polylog * (scH N * CPlus ...)` would give the constant m/N part immediately (or derive it from the per-target sum of force differences; same retained source/target setup). These are manuscript results, not extra assumptions in the root. I continue the independent product tuple tests while this interface is resolved; no other files edited.
+
+### P — S5.future_visit_error: full exterior weighted tuple test (20:00 UTC)
+
+Checked `FutureTuplePair`, `FutureTupleThree`, `FutureMatrixTupleData`, `FutureMatrixStar`, `FutureMatrixChain`, `FutureMatrixExpect`, `FutureMatrixIncidence`, `FutureChainIncidence`, `FutureMatrixTupleTest`, `FutureMatrixMask`, `FutureMatrixEnergy`. Complete weighted star/chain tuple test for (w:square): trees, shared/repeated edges and the unique triangle (conditional second moments suffice); explicit equality-flag count giving N⁴ j₀ b₁² + N³(2 m₁ b₁+j₀ b₂) + N²m₂ (star), and analogous chain with N³(m₁b₁+2j₀b₂). Incidences are bounded by 4 L M² for vertex degree L and matrix row/column M. The disjoint tuple test holds for all adaptive masks simultaneously. The checked energy assembly keeps both matrix sources on S₀ while requiring only the visit pair endpoints in S; no fictitious independence after omission. 37 declarations checked in an independent Lean audit; standard axioms only. Together with `FutureMatrixCS`, the only remaining exterior steps are scale specialization and transfer to actual step lists and the refined deterministic pointwise interface described immediately above. Internal price tuple weights still need their own dyadic tests.
+W1: Field primitive continuous on the horizon and field uniformly ≤Cf. Kernel checked; only standard axioms.
+
+W1: coarseDisp_bias: exact force primitive mean comparison with q times Vlasov field primitive, bounded by qτ² times coarseBiasSize. Kernel checked; only standard axioms.
+
+W1: coarseDisp_primitive_delta and coarseField_primitive_delta, with uniform time Lipschitz of the charge-scaled pair primitive. Kernel checked; only standard axioms.
+
+W1: coarseCentered_lip: uniform centered-row time Lipschitz bound 2τ B/R². Kernel checked; only standard axioms.
+
+W1: coarseGrid_cover: uniform grid on closed interval, approximation error ≤length/n. Kernel checked; only standard axioms.
+
+W1: coarse_centered_event: N³ time grid, conditional Bernstein with exact second moment, absorbed grid union, uniform centered bound R N^-3ζ/6. Kernel checked; only standard axioms.
+
+W1: coarseDispRow_bound and coarseDispRow_delta: primitive error ≤R N^-3ζ/4 after further partner deletion, exact interval integral identity. Kernel checked; only standard axioms.
+
+W1: coarse_disp_event: exact frozen signed displacement expression uniformly for all labels, both laws, and all ordered endpoints, outside e^-ap. Kernel checked; only standard axioms.
+
+W1: coarse_positive_assembly: all exact Coarse fields except disp, canonical inclusion at m0=2000, uniform constants and e^-ap probability. Kernel checked; only standard axioms.
+
+W1: COMPLETED S6.coarse_tests. Import ChaosF.Section6.Proofs.CoarseTests in Section6/PredNodes.lean and replace sorry with exact `ChaosF.Proofs.coarse_tests_proof P hP Bs T pad Cf cf A hA`. Statement copied verbatim, checked pinned Lean, #print axioms yields [propext, Classical.choice, Quot.sound] ONLY. No dependency on a preceding sorry or changed hypothesis. Pair/triple/quad, absolute rows, forest and speed tests, signed displacement all assembled, m₀=2000. Next initial_sum requires matching_sum (W2 restore_step/product still open), will prove with an explicit theorem input pending their closure. Kernel checked; only standard axioms.
+S6.initial_sum: InitialMeas establishes the actual canonical Pi event is measurable (compact-time hitting graph, finite graph fibers, zero-marker work). Kernel checked; other initial_sum ingredients in progress.
+
+S6.initial_sum: InitialMatchColour proves bounded component rank colouring, with disjoint endpoints for distinct equal-colour candidate edges. Kernel checked; colours reused across components.
+
+S6.initial_sum: InitialUnselected establishes the unselected unordered pair cost bounded by the oriented bad-row sum without double counting. Kernel checked.
+
+S6.initial_sum (W1): InitialConditional.lean: independent split and conditional tail. Kernel checked.
+
+S6.initial_sum (W1): InitialEnumeration.lean: enumeration of matching edges. Kernel checked.
+
+S6.initial_sum (W1): InitialMixed.lean: mixed moments of finite shell sums. Kernel checked.
+
+S6.initial_sum (W1): InitialDyadic.lean: sum of nested dyadic radii. Kernel checked.
+
+### P — S5.future_visit_error: internal joint-kernel, tuple omission and scale checkpoints (20:08 UTC)
+
+Checked `FutureInternalScales`, `FutureStepScales`, `FutureJointKernel`, `FutureJointTuple`, `FutureTupleOmit`, `FutureMatrixScaleAssembly`, `FutureJointSame`, `FutureJointSameHit`. The joint visit test is now a measurable three-mark kernel, with conditional mass bound in (w:joint), not just an event with fixed parameters. Same-label visits are covered by its long regime and the past-only regime when the future dwell is too long; actual hit inclusion proved in both cases. Conditional triple integrals for repeated versus other-edge joint encounters, and adaptive target-anchor omission of large weighted tuples (without changing S₀), proved. All three internal radius/scale cancellations, actual inequalities r≤d on m≤1, B₀≥1 and h³≤p d², and the exterior square-root absorption are checked. 23 named declarations, only standard axioms. Remaining independent work: dyadic price test instantiation, confidence union/step transport, then refined pointwise comparison (shared interface requested in previous report). No frozen root changes.
+S6.initial_sum (W1): InitialScales.lean: strict cap and bad-row scale savings. Kernel checked.
+
+S6.initial_sum (W1): InitialShellProduct.lean: mixed shell product by the probe theorem. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkMoments.lean: mixed absolute moments of unselected pair work. Kernel checked.
+
+S6.initial_sum (W1): InitialWorkTail.lean: absolute work tail under full offset law. Kernel checked.
+
+S6.initial_sum (W1): InitialSelected.lean: conditional signed matching tail input. Kernel checked.
+
+S6.initial_sum (W1): InitialPartition.lean: finite colour matching partition. Kernel checked.
+
+S6.initial_sum (W1): InitialColourBound.lean: unselected cost and finite union bound. Kernel checked.
+
+S6.initial_sum (W1): InitialCoarseTail.lean: conditional coarse-list tail from signed matching and absolute work. Kernel checked.
+
+S6.initial_sum (W1): InitialFinalScales.lean: strict final savings and confidence absorption. Kernel checked.
+
+S6.initial_sum complete conditional assembly. Import ChaosF.Section6.Proofs.InitialSum; exact closing term `ChaosF.Proofs.initial_sum_proof P hP Bs T pad Cf cf A hA (fun C m a ha => matching_sum P hP Bs T pad Cf cf (A+4) (by linarith) C m a ha)`. The only explicit input is the frozen matching_sum at A+4; #print axioms initial_sum_proof, initial_coarse_tail and initial_work_moments returned [propext, Classical.choice, Quot.sound] (no sorryAx). No frozen statements changed. All omitted-pair, component-color, conditional Fubini, signed/absolute product moments, tail and canonical exchange estimates are proved. Moving on to Section 4 per orders, pending W2 roots.
+
+S4.far_row (W1): FarRowMean.lean: uniform truncated inverse-square first moment. Kernel checked.
+
+S4.far_row (W1): FarRowTail.lean: independent fibre concentration and all rows. Kernel checked.
+
+S4.far_row (W1): FarRow.lean: far_row frozen statement; integrate by importing ChaosF.Section4.Proofs.FarRow and exact ChaosF.Proofs.far_row_proof T pad Cf cf a ha; axiom check propext Classical.choice Quot.sound. Kernel checked.
 ### W2 — Restoration checkpoint (20:14 UTC)
 
 `RestoreTonelli.lean` (22c2ad00) checks with only the standard axioms and turns a conditional spatial-test bound into the time-integrated expectation. The guarded pair displacement, and the arbitrary-test inverse-volume estimate, are already checked. The receiver-dependent probe map and conditional product-density wrappers are drafted; the pinned Lean checkout is rebuilding after a workspace reset. They are not claimed closed.
 
 One extra uniformity obligation in the frozen root: `Pred.Setup` supplies `Cutoff F.E.ζ` but does not fix the profile across environments. The current `restore_fine_weight` constant depends on a fixed ζ through a supremum of its derivative, so it does not by itself instantiate the frozen quantifiers. The precise target is a measurable nonnegative translation majorant of Lebesgue mass ≤ (C(Bs)d[1+\log(2\rho/\epsilon)]), with C independent of ζ. I am treating this as a missing estimate, not a false statement. A route uses the uniform total variation of the monotone cutoff: in the transition annulus, bound its change by (\zeta((r-d)_+/\epsilon)-\zeta((r+d)/\epsilon)), whose radial integral without the Jacobian is ≤ (2d); multiplication by the local (r^2\epsilon^{-2}) costs a universal constant for (d<\epsilon/4). A ball majorant handles (d\ge\epsilon/4). Alternatively, apply the inverse-volume lemma to intermediate configurations along the connecting segment and use the uniformly integrable weak gradient. No changes to the frozen statements.
 
+### P — S5.future_visit_error: actual price and visit hit interfaces
+
+Checked FuturePriceMin, FuturePriceBinHit, FutureVisitDom, FutureEndpointSpeed: the frozen core-clamped minimum is attained and positive, the actual price bin implies a measurable past single-visit test on the endpoint array, and the full future weight is dominated by its constant part plus the single-visit mask. The square witness bounds the endpoint speeds, with the reference drift controlled on the longer horizon. All nine declarations in the direct Lean import/#print axioms audit have only propext, Classical.choice, Quot.sound. Next: actual weighted tuple scale specialization. The shorter actual step kernel must be used for incidence (rather than assuming a full-horizon row bound on the unchanged source list); use adaptive weights given by the actual tuple term divided by its full-horizon dominating tuple term.
+
+### W1 — S4.free_groups: sharp forest count and free-flight mass
+
+Seven new modules kernel checked. Unlike the coarse graph omission argument (polylog loss), the union of all oversized components supplies a parent forest with at most one root per m+1 vertices. Count a subset of k labels with a canonical numbering and at most k^k possible parent maps; the parent rank supplies a valid integration order, not an extra combinatorial factor. The forest probability therefore pays per non-root edge and k^k/k!≤exp(k) absorbs enumeration. FreeForestTail gives the frozen exact p bound from the sparse edge law N^{-b}, b>1. FreeFlightMass proves the affine-time ball bound. Remaining: encounter law from occupation and final scales; then tube_count, miss_sum and ratio_bound per updated orders.
+
+### W1 — S4.free_groups (complete); S4.ratio_bound statement concern
+
+Import `ChaosF.Section4.Proofs.FreeGroups`; closing term `ChaosF.Proofs.free_groups_proof T pad Cf cf a c₀ ha hc₀` (graph definition expanded, definitionally S4.flightGraph). #print axioms free_groups_proof and free_forest_tail: propext, Classical.choice, Quot.sound; no sorryAx. Exact p (not C L^m p), by sparse forest enumeration on the original array. Affine visit probability uses uniform ball mass and occupation time even with arbitrary centre velocity; useful for tube_count next.
+
+STATEMENT_ISSUE (potential missing hypothesis; not a counterexample): the frozen S4.ratio_bound at StepNodes.lean 154–165 supplies the exterior double-integral bound only for l in {i,j}. The manuscript's proof (Coulomb-739.tex 3617ff, eq S:ratio) stops at the first ratio 1/2 **simultaneously on all near/internal pairs**; to bound the f~e terms by Ch b_f/r_e one must have the prefix half-ratio bound for every near neighbour f incident to i or j. The corresponding bootstrap needs a sufficiently small exterior double-integral bound for every retained l (e.g. per pair a1_f with h² a1_f ≤ N^-30η r_f), not just the target pair's two labels. The preceding prose derives a uniform a1 for all retained targets before this bootstrap; the pair-specific estimate can then be sharpened on that already-established common good prefix. Contact-list absolute error δ≤d/8 and Prices alone do not provide the relative (core-scale) half-ratio bound on neighbours. Please confirm whether to give a uniform global bootstrap premise (or an explicit already-proved half-ratio input) plus pair-specific exterior estimate. No statements edited. I will work on miss_sum and the geometric dwell/bootstrap helpers independently while awaiting your decision.
 ### W2 — Uniform cutoff correction and restoration price (20:30 UTC)
 
 On `dot/w2`, `17eab0d6` proves the profile-uniform unit annular translation estimate, and `dd2ce029` scales it to arbitrary ε>0: the correction between any two admissible core profiles has a measurable translation weight of Lebesgue mass at most C d. This resolves dependence on the slope of the environment's cutoff profile for the correction term. The fixed-reference-kernel combination is drafted, not yet claimed checked. `b9a408fe` verifies conversion of the finite nonnegative moment to the ordinary integral and the exact cancellation of q, R, ρ and the crossing speed in the price. `c53e697a` proves the logarithmic scale comparison. All four new modules have only standard axioms.
 
 `restore_step` remains open. The precise missing checked input is the conditional arbitrary-test bound `∫⁻ x, G (F.dz … (frozenArray … x) … t).1 ∂pairLaw ≤ ofReal(K*(2/R)^3) * ∫⁻ y, G y`, uniformly for either frozen class and t in the window. The joint anti-Lipschitz map and density wrappers are drafted; their ordinary dependency build is still running. The final assembly has also been drafted. No root or statement changes.
+### P — S5.future_visit_error: actual short-step matrix and conditional data
+
+Four new checked modules: FutureMatrixDominated, FutureActualMatrix, FutureScaleSetup, FutureMatrixActualData. The adaptive disjoint-tuple test now applies to any dominated actual weighted array, including short step matrices on the original frozen source list: each mask is the actual term divided by its full-horizon majorant (zero when the denominator is zero). Exact time reversal/translation transports Bker to the nominal past horizon and proves domination, with both reference orientations. The enlarged radius A*r≤d follows eventually uniformly from the strict power gap; U=20 logScale² requires at most 120 logScale² speed bins. The complete FutureMatrixData instance with all five conditional moments is proved for the actual visit mask and full matrix. Seven named declarations checked directly with pinned Lean and #print axioms: [propext, Classical.choice, Quot.sound] only. Next specialization is uniform polylog constants, confidence and mesh transfer; refined Section 4 pointwise interface remains as requested.
+
+### P — S4.err_le_fdiff COMPLETE; S4.pair_difference uniform-cutoff issue
+
+Import `ChaosF.Section4.Proofs.PointwiseErr` in PointwiseNodes and close the unchanged `err_le_fdiff` by `exact ChaosF.Proofs.err_le_fdiff_proof T pad Cf cf`. The stronger inequality with constant **1** is proved; the product norm is max, and the two impulse components each obey the integrated norm bound since |t-u|≤h. The Duhamel identity is oriented and valid even for a shortened or zero-length interval. Four new modules (PointwiseDuhamel, PointwiseContinuity, PointwiseDev, PointwiseErr) checked with pinned Lean against the actual updated StepDefs. Eleven named declarations, transitive #print axioms only [propext, Classical.choice, Quot.sound]. No frozen statement edited.
+
+**Urgent: pair_difference as frozen is not uniform over arbitrary E.ζ satisfying Cutoff.** The manuscript takes a fixed smooth transition; Cutoff currently has no bound on its derivative and the frozen C,m,N₀ precede E. Monotonicity alone does not cure the grazing/shortened-step case. Here is a counterexample to the uniform claim, conditional only on the intended nonvacuity of the reference data (fix any admissible reference (f,φ,T,pad,Cf,cf)). Fix β=0.7 and N sufficiently large after C,m,N₀. Take S₀ consisting of two labels, issuing relative separation r₀ e₁, r₀=7ε/8, and relative velocity e₂ (individual speeds ≤1). Other particles have distinct positions very far away, so their force contribution to these labels is bounded by 1. Choose an actual step [0,ℓ] with ℓ→0, nominal h=scH N and d=scd N. For the reference, the clamped price is ε, u=1, b=q/ε, near holds and the only nonvacuous price bounds are 2 b²≤h, b²≤h/p, b≤N^{-0.009} (all strict at large N with Cl=1, ml=0). Set α=the reference radial acceleration at launch; α=1/r₀+O(Cf)>0. Uniformly for any smooth allowed transition ζ, on sufficiently small intervals the physical radial acceleration is ≥α+κ, κ>0 fixed for this N, because the mutual repulsive force has a uniform positive lower bound c q/ε² on [0.8ε,0.95ε], and q/ε²=N^0.4≫Cf. Physical relative speeds/positions have uniform nearby bounds by bounded force on these annuli, independent of ζ'. Thus `rbar(t)=r₀+α t²/2+o(t²)` and `rphys(t)≥r₀+(α+κ)t²/2` after shrinking κ. Choose the transition of ζ_ℓ near radius r₀+(α+κ/2)ℓ²/2, width much smaller than κℓ², dividing by ε to define its dimensionless argument. This is permitted: the transition is strictly inside (3/4,1) and can be arbitrarily steep. On a subinterval [c_N ℓ,ℓ], c_N<1 fixed with strict margins, rbar is below the transition and rphys above it. There the core-profile force norm difference is ≥c ε⁻² (the two limiting values (7/8)^(1-σ*) and (7/8)^(-2) differ); hence fdiff≥c_N' q ε⁻² ℓ. Meanwhile the actual relative displacement is O_N(ℓ²), uniformly in ζ_ℓ, by integrating the uniformly bounded acceleration difference twice. Take Δ=C_N ℓ²/ε≤1/2, which satisfies the frozen relative displacement hypothesis; RHS C logScale^m b Δ=O_N(ℓ²). Contradiction as ℓ→0. The strict inequalities persist in an open neighbourhood of initial conditions for each fixed ℓ,ζ_ℓ; conull entire collision-free flow supplies a physical Z there, so exact tangency or global existence of the centre point is not required. This uses K=E.K N, hence also refutes the universally quantified kernel set statement. Even without this construction, the textbook derivative bound requires a uniform derivative constant absent from Cutoff.
+
+Recommended repair by chief (not made here): quantify a fixed ζ with Cutoff ζ before constants and constrain E.ζ=ζ, or add a quantitative transition derivative bound as part of the model data (uniform in E). This is a correction to the paper-to-Lean model quantifier, not a replacement of a proof by an assumption. The ordinary smooth cutoff derivative bound then handles the full transition, including softened core. I continue independent future-visit scale/event work and all pointwise parts not dependent on the incorrect uniform estimate; I cannot legitimately close pair_difference unchanged.
+
+### P — S5.future_visit_error: uniform matrix event and actual-contact rows
+
+Checked FutureMatrixUniformData, FutureMatrixConfidence, FutureMatrixEvent, FutureActualRows and FutureComponentOmit. Uniform C L^10 conditional moment constants for all thin shells, strict padded time margin, endpoint velocity-bin count; confidence with n=ceil((a+2)p) and union with one omission event gives exactly SampleGood a 1. The full adaptive dominated matrix energy event is now proved against the actual product law, with bound 20 exp(1) L^3 N m B₀² +64(a+3)p C logScale^k M² for any symmetric actual matrix on the unchanged source list with row cap M. The frozen contact rows give exactly M=Λ q/d³ for the shorter step Bker, not an assumed full-horizon cap. Removing entire connected components meeting the omitted labels from the target list costs at most m₁·#O and retains all other list conditions. Eight declarations checked, only standard axioms. Remaining exterior work: transfer the event to both endpoint arrays and apply Cauchy–Schwarz, then internal dyadic price tests and deterministic pointwise assembly.
+
+### W1 — S4.miss_sum (complete, standard axioms)
+
+Import `ChaosF.Section4.Proofs.MissSum`; exact closing term `ChaosF.Proofs.miss_sum_proof χ hχ T pad Cf cf Cl ml m₁`. #print axioms miss_sum_proof gives propext, Classical.choice, Quot.sound. Proof: split each omitted-source column at D on either array; near part has at most 2Λ entries bounded by 32 q/d². On the far part both kernels equal exact Coulomb; two-point secant bounded by 4 times the sum of inverse cubes, and packing gives qD^{-3}=1. The omitted velocity budget bounds the total displacement at every time by (1+Cf)hΛP, and retained δ≤d/8≤h. Integrate. The possibly unfrozen sign of Cl or P causes no issue: ball and missing-count hypotheses imply Λ>0 and P≥0. All constants uniform in ζ, statements unchanged. Working on ratio geometry and awaiting your decision on its bootstrap premise.
+
+### W1 S4.ratio_bound: verified analytic ingredients
+Seven modules close the relative velocity/time-gap and dyadic dwell estimates (including the weighted own-pair impulse), inner-force support on the retained near pairs, capped inner force under the simultaneous half bound, exact oriented Duhamel split, and generic finite simultaneous continuation. `#print axioms` for `ratio_target_duhamel`, `ratio_pair_dwell`, `ratio_inner_support`, and `ratio_inner_cap`: standard three axioms only. Frozen `ratio_bound` still open: the prior STATEMENT_ISSUE (local exterior premise restricted to i,j vs simultaneous first-exit on all near pairs) remains. No frozen statement changed. Working on the prefix sum estimate next; then the remaining independently assigned Section 4 nodes.
+
+### W1 S4.ratio_bound: exact deterministic prefix estimate
+`ChaosF.Proofs.ratio_prefix_two` is kernel-checked, standard axioms only. It yields `2 h² a₁ + 1792 L ρ_e b_e/u_e + 128∑_{l=i,j}∑_{k≠i,j;r_lk≤d} h b_lk` on each closed oriented prefix with simultaneous near-pair half bound. This is precisely the analytic RHS of S:ratio up to universal factors and ρ_e/r_e≥1. All Duhamel terms, contact closure and support, orientation, and sums checked. Only the global bootstrap premise issue remains for the frozen theorem; no root edit or hidden hypothesis. Chief may use `ratio_prefix_two` when a simultaneous half bound has been established.
+
+### W1 S4.ratio_bound: all analytic proof obligations checked, statement interface remains
+`ratio_full_half` proves the simultaneous half-bound, with explicit `ratioExteriorAll I E Z χ S back` premise: for EVERY near pair, there exists a pair-dependent exterior-displacement a₁ satisfying the normalized −30 scale bound and the exterior estimates for its endpoints. `ratio_bound_of_half χ hχ T pad Cf cf Cl ml m₁` has precisely the frozen conclusion and original hypotheses, plus `(∀ t∈Icc I.a I.b, ratioHalf I E Z S back t)` immediately after Prices. Both have standard axioms only. For the chief: either add this simultaneous half-bound to frozen ratio_bound (it is already an input to square_estimate), or add ratioExteriorAll to the frozen statement and combine the two lemmas (take max of their N₀; Cf>0 from E.Good.data.C_pos). No statement edits from W1. Local bounds for just i,j cannot run the simultaneous improvement on every neighbor; no assertion of falsity, but exact proof obligation isolated. This finishes the analytical work on ratio_bound; moving to tube_count without waiting.
+
+### W1 S4.tube_count: finite event selection verified
+`ChaosF.Proofs.tube_selection` is kernel-checked with standard axioms only: for any grid of at most N^k measurable mark events with single-label mass ≤q, after at most p deletions all mark counts are ≤ k log(2N) + exp(a+2) N q + 2, failure probability ≤exp(-a p). Uses ceil(p/s) batches and the sharper (m−1)s bound on a maximal disjoint family, so no loss even when the batch size exceeds p. Next the polynomial grid of short affine tubes and the uniform event mass.
+
+### W1 S4.tube_count COMPLETE
+Import `ChaosF.Section4.Proofs.TubeCount`; root closing term `ChaosF.Proofs.tube_count_proof T pad Cf cf a ha`. Exact frozen statement, with m=2, actually at most p deletions. Seven-coordinate grid of intercept, velocity and time uses mesh N^-6 and cardinal ≤ N^98. The variable tube length is fixed by the rounded velocity, preserving the single-label probability bound O(h L² r²) even for fast centres and zero-length original tubes. The sharp maximal batch deletion handles batch sizes exceeding p without an additional error. Direct Lean checks succeeded; `#print axioms ChaosF.Proofs.tube_count_proof` reports only propext, Classical.choice, Quot.sound. Next capped_kernel_rows.
 
 ### W2 — Conditional predictor domination (20:45 UTC)
 
@@ -932,6 +1080,31 @@ Import `ChaosF.Section6.Proofs.RestoreStep`. The exact term is `exact ChaosF.S6.
 ### W2 — `S6.restore_product` closing term (21:00 UTC)
 
 Import `ChaosF.Section6.Proofs.RestoreProduct`; exact term `exact ChaosF.S6.restore_product_proof P hP Bs T pad Cf cf A hA C m`. The proof is on `dot/w2` at `321aa3b4`; its statement is byte-identical to the frozen statement after the theorem name. The isolated pinned Lean check of the assembly gives only standard axioms, using the same earlier checked input certificates as `restore_step`. It expands the two spatial tests for each receiver, invokes the joint conditional domination at arbitrary receiver times, then applies Tonelli across the different supported time windows. Ordinary build is pending; no main edits. Continuing with `frozen_mean`.
+### P — S5.future_visit_error: exterior weighted step bound COMPLETE (per endpoint test)
+
+Checked FutureActualEnergy, FutureEndpointLaw, FutureEnergyCS, FutureMaskedSum, FutureExteriorStep, FutureStepGrid, and the stronger FutureMatrixEvent.future_matrix_event_rows (original future_matrix_event statement retained as a projection). The actual J/B masks meet the probabilistic event hypotheses, the square witness extends by zero outside the unchanged S₀, and the Cauchy–Schwarz/scale assembly gives exactly the third and fourth terms of (w:gain) for the nonconstant visit mask's exterior term, uniformly in all admissible source and target lists, all actual step lengths and both orientations. The exact weighted sum on the final target list is recovered from the masks. Product-law preservation pulls every endpoint test to the issuing marks. All possible shortened inner steps at the observation mesh form an explicit finite family of cardinality ≤N^14. Twelve named declarations (including the preserved wrapper) passed direct Lean and transitive #print axioms checks, all standard. Next: finite union into Tested and internal-price contribution; awaiting chief's answer on the cutoff uniformity issue in pair_difference.
+
+### P — S5.future_visit_error: Tested endpoint union and internal fixed-bin expectations
+
+Ten new modules (FutureTestedEndpoint, FutureInternalFresh, FutureJointSameWide, FuturePriceScales, FuturePriceBins, FutureTupleBudgetDom, FutureWeightedTest, FutureInternalIncidence, FutureInternalKernel, FutureInternalKernelFacts). The finite family of endpoint tests is now lifted into the exact Tested predicate using the existing tested_of_family_proof; both directions and the terminal shortened step are included. For inner prices: d≤d₊≤h, N⁻¹≤r_e,u_e≤4L², finite dyadic upper bin family of size ≤35L², price coefficients dominated with factor 32, and both fresh-label scale identities. Same-pair slow future dwell is covered without the extraneous r≤2u restriction. For any fixed bin, the first and wedge tuple kernels have the complete repeated/new/other-label cases, are measurable/support-local/bounded, and their expectations are respectively ≤N³ j₀ p₀+N² d₀ and ≤N⁴ j₀ p₀ q₀+N³(d₀ q₀+e₀ p₀). Actual incidence count ≤4 L M² from the existing star/chain graph incidence, and weighted + threshold-indicator disjoint tuple tests are proved for arbitrary dominated adaptive tuple weights. 21 named declarations checked against pinned Lean, standard axioms only. Remaining: specialize the conditional means to valid bins, combine bin families and actual tuple inclusion/omission, and pointwise comparison. Still awaiting chief's decision on pair_difference cutoff uniformity.
+
+### P — S5.future_visit_error: simultaneous internal-bin tests and actual hit/price domination
+
+Eleven new modules and one additive helper (FutureInternalScaleData, FutureInternalData, FutureInternalBinTest, FutureInternalHit, FutureBinConfidence, FutureInternalFamily, FuturePriceSym, FutureBinSelect, FutureActualGeometry, FutureBinActual, FutureBinInclusion; extra future_price_weight_bin_wide). The full conditional means now instantiate the actual visit, past-price, same-pair and three-mark joint kernels. All fixed bin expectations fit C L^20 A_*(hm+r), and a single SampleGood a 1 endpoint event provides both weighted and threshold-indicator budgets simultaneously over all valid bin configurations and orientations. The threshold is exactly A_*(hm+r)/p. Actual upper bins exist with velocity factor up to four (including endpoint transport; the wide weight coefficient is 256, not 32). Actual true future hits and past price bins imply each appropriate product-test kernel equals one; the actual weight bound follows with that wide coefficient. Exact near-mask degree and symmetry, strict padded time window and all endpoint/future speed caps from the square witness on S₀ are checked. 28 named declarations audited (standard axioms only; bin index type axiom-free). Remaining: deterministic union of the high-weight target omissions and summation across bins, then final assembly using the Section4 pointwise and force_difference_sum inputs. No frozen statement changed.
+### W1 S4.capped_kernel_rows partial verified
+`capped_B_mean`: measurable capped Bker kernel, [0,1], conditional mean ≤ (256 coarseMassK +8)L q, uniformly in the reference centre and both directions. `capped_grid_selection`: weighted finite-grid row selection, at most 5 L p deletions, confidence exp(-a p), row O(L²) when mean O(L/N) and grid size polynomial. Both kernel-checked, standard axioms only. Remaining: phase-tail event, grid covering of the actual bounded phase marks by reference flow stability, capped kernel comparison and frozen assembly.
+
+### W1 S4.capped_kernel_rows COMPLETE
+Import `ChaosF.Section4.Proofs.CappedKernelRows`; root closing term `ChaosF.Proofs.capped_kernel_rows_proof T pad Cf cf a ha`. Exact frozen statement, all centres including omitted labels. Bounded phase event via product tail, reference short-step Lipschitz both directions (compact maximum absorbs), polynomial grid, factor-8 capped kernel comparison and dyadic weighted selection. `#print axioms` standard three only; direct Lean checks succeed. Next far_square_rows.
+
+### W1 S4.far_square_rows COMPLETE
+Import `ChaosF.Section4.Proofs.FarSquareRows`; root closing term `ChaosF.Proofs.far_square_rows_proof T pad Cf cf a ha C' m'`. Exact frozen statement. Conditional first and second moments of B+, second via two-time occupations (actual shortened interval allowed), N h d+²=1, adaptive pair/triple disjoint tuple sums controlled via row cap A from Bbar. Includes arbitrary signed C' using max C' 0, all adaptive sublists. Direct Lean verified; #print axioms standard three only. Next price_times_impulse.
+
+### W1 S4.price_times_impulse: simpler price mean verified
+`price_impulse_majorant`: h b/r ≤64 h² [Bker at ε + q/max(ε,|X_i−X_j|)³ at launch] using the reference pair speed bound, lower occupation length when step ≥r/u, and launch distance ≤3r otherwise. Covers degenerate zero-length steps. No speed cutoff nor dyadic phase-box count needed. `price_impulse_cap_mean`: cap this symmetric measurable majorant at Ω; conditional mean ≤128(256 coarseMassK+8)L q h², cap Ω. Both standard axioms. The majorant dominates the exact price on the selected pairs. Next grid domination/omitted rows and exterior coloured test. For common exterior omissions consider the nonnegative near-remainder condition from `ImpUnionAll.iv_all` on the full array, then for every fixed colour use the far-cutoff uniform bound and the exterior square sum for that colour.
+
+### W1 S4.price_times_impulse: common price-row omission verified
+`price_impulse_rows` gives ≤5 L p discarded labels and capped majorant row ≤C L² Ω from every mark of phase norm ≤N³, including discarded centres. Exactly the conditional Y_j cap input once paired with exterior max. Standard axioms only. Uses inverse-cube temporal + launch majorant rather than near-degree estimate and works without speed filtering. Remaining exterior common absolute remainder and conditional colour test (including list union / averaged impulse).
 
 ### W2 — Ordinary restoration replay (21:14 UTC)
 
@@ -943,17 +1116,206 @@ The proof can condition on the right offset throughout. The left frozen position
 
 The root is not closed. The remaining concrete input is the uniform bound on the normalized actual/affine predictor pair on the radius-three ball: derivative distortion at most 1/8 for both maps, (O(R)) errors in value and first derivative, and uniform affine-model jets through 9, with the time integration charged to the existing coarse (B_w) row. The final application also needs the uniform score replacement and the coarse-time support bound. No frozen statement changes.
 
+### P — S5.future_visit_error: internal weighted step bound COMPLETE (per endpoint event)
+
+All remaining deterministic internal tuple omissions and summations are now checked: FutureFamilyOmit, FutureActualTuples, FutureInternalActualData, FutureInternalActualIncidence, FutureActualBinCover, FutureBinNonneg, FutureActualOmit, FutureInternalOmitScale, FutureInternalStep. Exact first and both wedge tuple families agree with the nested actual hit-filtered sums; the incidence bound comes from the masked target visit and frozen-source near graphs; every tuple fits a valid selected bin. Union of bin-dependent high-weight anchor omissions, then of the three tuple families, costs O_L(p), and each surviving sum costs O_L(A_*(hm+r)), for every further sublist without touching S₀. The uniform end-of-step statement is FutureActualData.internal_step. All 31 declarations checked with pinned Lean and transitive axioms standard only. Thus the independent exterior and internal probabilistic bounds are both complete per endpoint event, and generic Tested assembly has already been checked. The remaining task is the final combination with the constant visit part and omitted-source parts of the frozen pointwise estimate (and exact theorem inputs force_difference_sum, pointwise_difference). No frozen root changed.
+
+### P — Section 5, future visit error: visit-weight support and pointwise sum reduction
+
+Checked `FutureWeightBound.lean`, `FutureWeightAssembly.lean`, `FuturePointwiseAssembly.lean` against actual `MidDefs`. The weight is bounded by its constant m/N plus C times the genuine hit indicator on [0,τ], not the extended mask. The finite sums separate the constant, missed-source, exterior matrix, and internal price contributions; the last is exactly the sum of the first and both wedge tuple families with sources still S₀. The missed-source cost and square witnesses are nonnegative. Direct pinned Lean checks of all three modules and `#print axioms` of all nine declarations (including the definition) succeeded with only propext, Classical.choice, Quot.sound. Remaining: intersect the endpoint tests and assemble the common retained list, then apply these inequalities and absorb the log powers. No frozen statement changed.
+
+### P — Section 5, future visit error: common tested endpoint family and full orientation costs
+
+Seven new modules checked with pinned Lean 4.37: `FutureWeightedStep`, `FutureEndpointTests`, `FutureOrientationCosts`, `FutureFinalScale`, `FutureRetained`, `FutureRootInputs`, `FutureRootTime`. The common endpoint event now contains both the exterior and internal tests at all shortened steps and both issuing orientations, including the physical-solution and observation-mesh facts. `future_orientation_costs` proves all three hit-cost bounds on any further retained sublist after an omission of size O_L(p); `future_final_scale` produces exactly the frozen combination of powers, with the additional missed-source term absorbed once. `future_retained` intersects input lists and removes components touching either orientation's new omission. `FuturePointwiseInput` and `FutureForceSumInput` are the exact open Section 4 statements used as explicit theorem inputs (no new axioms). `future_run_inner` checks actual shortened step geometry and P≥p. Direct Lean checks and transitive #print axioms of all 16 new definitions/theorems gave standard axioms only. The final root proof is being checked; no frozen file changed.
+
+### P — S5.future_visit_error: complete proof assembly (conditional on the two exact S4 nodes)
+
+`ChaosF/Section5/Proofs/FutureVisitError.lean` now proves `ChaosF.Proofs.future_visit_error_proof` with the **exact frozen conclusion**, including the vacuous parameter cases. The only explicit theorem inputs are the frozen `S4.pointwise_difference` and `S4.force_difference_sum` at confidence `a+2`. The pointwise error-to-force-difference theorem is proved and imported, not assumed. The actual endpoint tests combine these inputs with both orientations at confidence a, the two target lists are intersected, and the components meeting omitted exterior/internal tuples are deleted. All source sums remain on S₀. No statement edits or new sorry/axiom.
+
+Chief: after importing `ChaosF.Section5.Proofs.FutureVisitError` and `ChaosF.Section4.PointwiseNodes` (plus the existing `StepNodes` providing `force_difference_sum`), the closing term is:
+
+```lean
+exact ChaosF.Proofs.future_visit_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+  (S4.pointwise_difference χ hχ T pad Cf cf (a+2) (by linarith) r hr Cl ml m₁)
+  (S4.force_difference_sum χ hχ T pad Cf cf (a+2) (by linarith) r hr Cl ml m₁)
+```
+
+The alias `aStar` is definitionally `S4.aStep`; `bStar` is definitionally `charge N/scd N^3`. Direct pinned Lean compilation of `FutureVisitError.lean` succeeded with warnings only (deprecated simp names). Separately compiled a fresh theorem with the copied frozen declaration, both exact explicit theorem inputs and the above proof method, under pinned `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/future-root-exact.lean`: exit 0. Transitive `#print axioms` for `future_visit_error_positive`, `future_visit_error_proof`, `FutureVisitConclusion`, and the copied frozen theorem gave only `[propext, Classical.choice, Quot.sound]` (Lean prints choice with Classical open). The root on main will inherit the existing open S4 nodes until they are proved. In particular the earlier uniform-profile grazing-pair counterexample to the frozen `pair_difference` remains unresolved; this checkpoint neither assumes an extra cutoff hypothesis nor pretends the two Section 4 inputs are closed.
+
+### W1 S4.price_times_impulse: probabilistic and colour tools checked
+`price_conditional_tail` conditional Fubini+clipped Chernoff with coefficients depending only on conditioned marks; `price_colour_vector` exact factor 8 for the vector leaving j out; `price_union_colours` union over all small omission lists and Markov over colours; `price_dyad_s` explicit dyadic impulse envelope, square bound and measurability (`price_dyad_meas`). These five main lemmas all have standard axioms only. The remaining task is the concrete Part 2 exterior row interface (common full-array absolute near remainder from iv_all; per-colour dyadic bounds and far-cutoff uniform rows), scalar constants and assembly.
+
+### W1 S4.price_times_impulse: concrete exterior deterministic adapters verified
+`price_colour_sum` exact weighted sum identity; `price_ext_s_meas`, `price_ext_s_dep` (coefficient depends only on conditioned marks); `price_dyad_compare`, `price_ext_near_compare` (same full-array omitted near bound for all source lists); profile independence at d≥16ε; `price_ext_uniform` (all arrays, actual extImp ≤ explicit measurable envelope, s≤2N⁵h). Standard axioms only. `PriceExteriorTests` in progress; use fixed-profile `iv_all`, uniform dyadic square & far envelope, common near remainder. Chief's corrected ratio statement confirmed merged. No new frozen changes.
+
+### W1 — price product test, further checked inputs
+`price_exterior_tests`, `price_omega_range`, `price_sum_envelope`, `price_inner_large`, `price_list_cost`, `price_colour_test`, `price_ext_linear`, `price_ext_colour_bound`, `price_colour_shift` all kernel checked on pinned Lean, standard axioms only. The exterior fixed-list square test, all-centre far bound, common near omission across all source sublists, conditional colour test, and exact leave-one-out domination are now available. Remaining work: probability and scalar assembly of the frozen node.
+
+### W1 — price product assembly inputs
+`price_colour_selection`, `price_cross_polynomial`, `price_exterior_fraction`, `price_five_events`, `price_colour_good`, `price_small_bad_fraction`, and `price_final_scalar` all kernel checked, standard axioms only. The frozen price_times_impulse assembly is now being checked separately.
+
+### W1 — price_times_impulse CLOSED
+Exact frozen `ChaosF.Proofs.price_times_impulse_proof` in `Section4/Proofs/PriceTimesImpulse.lean` (closing term for `S4.price_times_impulse`), pinned Lean kernel-checked; #print axioms `[propext, Classical.choice, Quot.sound]`. No extra hypotheses. The positive price is bounded by a symmetric capped majorant with uniformly small conditional mean; a common near-omission and the all-centre far tests control conditional columns; the leave-one-out two-colour identity and a union over small omission lists yield the required bound. Explicit two-colour H uses square sum, capped columns, likelihood confidence; rare colours absorbed by a polynomial cap. This avoids implementing the paper's more elaborate time/phase boxes. Also checked `square_dev_prefix` with fixed original h (same standard axioms). Next square_estimate.
 ### W2 — `S6.frozen_mean` closing term (22:12 UTC)
 
 Import `ChaosF.Section6.Proofs.FrozenMean`, then close the frozen theorem with
 `exact ChaosF.S6.frozen_mean_proof P hP Bs T pad Cf cf A hA C m`.
 The proof and all its helpers are on `dot/w2` at `c8274d15`. The statement after the name is byte-identical to `PredNodes.lean`. The pinned ordinary `lake build +ChaosF.Section6.Proofs.FrozenMean` completed successfully (20,914 jobs). A separate Lean replay of the exact import and closing term in a scratch copy of `PredNodes.lean` printed only propext, Classical.choice and Quot.sound for `ChaosF.S6.frozen_mean`. The proof conditions on the right offset, approximates the left predictor by the row-controlled affine-flow model, cancels eight fine-force moments, and integrates the resulting signed conditional estimate on exactly the coarse gate of `Jw`. Main was not edited. Continuing with `sign_matchings`.
+### P — S5.weighted_error: complete assembly with exponent c=1/60
 
+Four new modules `WeightedScales`, `WeightedPieceScales`, `WeightedFinalAssembly`, `WeightedError` prove `w:all` from the exact future-visit theorem and the exact unweighted force-sum theorem. The existing checked `visit_rows_proof` is imported and used in the large-m regime with the common endpoint tests. In the small-m regime, `future_enlarged_radius` gives r≤h and the previously checked `w:gain` is used. Uniformly for the whole β range, CPlus≤7N^(1/8), A_*≤6N^(1/4); the four weighted scales are bounded by 44ph N^(-1/30), the large-m row scale by 28ph N^(-1/30), before logarithmic coefficients. Log absorption gives c=1/60. In the large-m case both orientations' row omissions are removed componentwise from the input retained list. Direct pinned Lean builds of all four modules (and existing VisitRows) succeeded; separate exact frozen-copy check `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 /tmp/weighted-root-exact.lean` exited 0. All ten new/copy declarations audited with #print axioms: standard only.
+
+Chief closing term (after importing `ChaosF.Section5.Proofs.WeightedError`):
+
+```lean
+exact ChaosF.Proofs.weighted_error_proof χ Bs T pad Cf cf a A ha hA r Cl ml m₁
+  (future_visit_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+  (S4.force_difference_sum χ hχ T pad Cf cf (a+1) (by linarith) r hr Cl ml m₁)
+```
+
+The exact theorem inputs are not new axioms; main's theorem will inherit only the still-open Section 4 dependencies of these inputs. No frozen statement changed.
+
+### P — S4.pair_difference: closed proof under corrected Env.Good.core
+
+After merging the chief's corrected main b1c201db, `ChaosF/Section4/Proofs/PairDifference.lean` now proves the exact frozen `S4.pair_difference` statement, with m=0 (no logarithms needed). The new derivative bound `hE.core` is used to obtain a quantitative core secant uniformly over ζ. Near zero the deliberately weaker square-root envelope is valid even when the secant crosses the origin; there is no derivative assumption at zero. When r≤2ε, the actual individual price-square cap forces u to be the issuing relative speed (uniform β), so the projected coordinate has strictly positive derivative, its zero-time set is null, and the compact square-root singularity is integrable by the monotone change-of-variables theorem. The far term uses the price minimum and a time-gap estimate, covering even slow and shortened steps. The final bound is 56 L(1+Cf) b_e Δ for both K_ε and K^R.
+
+New modules: PairRadial, PairUnitSecant, PairKernelSecant, PairProjectionIntegral, PairFarIntegral, PairReference, PairInnerScales, PairEnvelopeIntegral, PairDifference. Direct pinned Lean checks (with actual corrected StepDefs) all succeeded. `/tmp/pair-difference-axioms.lean` printed standard axioms only for 19 declarations, including `pair_difference_proof`; no sorryAx. Chief: import `ChaosF.Section4.Proofs.PairDifference` and close the frozen theorem by
+```lean
+exact ChaosF.Proofs.pair_difference_proof χ hχ T pad Cf cf Cl ml
+```
+Next: pointwise_difference using the corrected ratio bound. No shared or frozen files edited.
+
+### P — S4.pointwise_difference: all deterministic and test interfaces checked
+
+Twelve new modules in Section4/Proofs: PointwiseCutoff, PointwiseExteriorSecant, PointwisePairCosts, PointwiseDisplacement, PointwiseOmissions, PointwiseScales, PointwiseExteriorTests, PointwiseFDiff, PointwiseNearCost, PointwiseSumAssembly, PointwiseRatioInput, PointwiseNearBound. The fixed outer cutoff is Lipschitz in the Coulomb force itself, so the identical missed-source cost works for the full force and K^R even for unbounded omitted-source displacement. Exterior secants on S₀, all-source reference impulse tests at both issuing times on every shortened interval, and the uniform exterior displacement O_L(h² a₁) on the good endpoints are checked. Component omissions use the symmetric near graph only for expanding the bad set; they leave S₀ unchanged. In particular the existing relative bound in InnerLists provides the simultaneous half-bound, so the checked pair-specific ratio_bound_of_half suffices without altering source-list hypotheses. The near-price algebra and the far/miss/internal sum reductions are checked. `/tmp/pointwise-all-helpers.lean` checks all the new public declarations (standard axioms only). The final copied root assembly is under elaboration; the exact ratio theorem will be used from its checked proof module (no frozen-root import).
+
+### P — S4.pointwise_difference: exact frozen root proof assembled
+
+`PointwiseDifference.lean` now proves `ChaosF.Proofs.pointwise_difference_of_ratio`, with the exact unchanged frozen conclusion and `PointwiseRatioInput` as its only explicit theorem input. This input is the exact, already-checked `ratio_bound_of_half` theorem from Section4/Proofs/RatioBound (with ratioHalf and ratioRho definitionally expanded); it is not an extra model assumption. The simultaneous half-bound follows directly from InnerLists.relative, so no new source-list restriction is needed. Both target and all near neighbours are exterior-good after bounded omissions. The proof uses the full fixed S₀ for every near and matrix sum and the identical omitted-source term for both kernels. Direct pinned Lean compilation and `#print axioms` of the root proof succeeded with only [propext, Classical.choice, Quot.sound].
+
+Chief closing term after importing `ChaosF.Section4.Proofs.PointwiseDifference` and the existing `ChaosF.Section4.Proofs.RatioBound`:
+
+```lean
+exact ChaosF.Proofs.pointwise_difference_of_ratio χ hχ T pad Cf cf a ha r hr Cl ml m₁
+  (ChaosF.Proofs.ratio_bound_of_half χ hχ T pad Cf cf Cl ml m₁)
+```
+
+The local rebuild of the long RatioBound dependency chain (after main's Env.Good update) is still running; the local closing-term check with that actual theorem will follow. The 34 helper declarations and the assembled root are checked; no new axioms, sorry, or frozen statement changes.
+
+### P — S4.pointwise_difference unconditional replay
+
+The entire RatioBound dependency chain has now rebuilt locally after the correction on main. `PointwiseDifferenceFinal.lean` imports the actual checked `RatioBound` theorem and the previous assembly, and the exact frozen statement is closed by `ChaosF.Proofs.pointwise_difference_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁`. Pinned Lean direct build and `/tmp/pointwise-final-axioms.lean` exited 0; both `ratio_bound_of_half` and `pointwise_difference_proof` print exactly [propext, Classical.choice, Quot.sound]. **No remaining proof input for this node.** The chief should import PointwiseDifferenceFinal and use the one-line term above. In future_visit_error and weighted_error the only still-open Section 4 dependency is W1's force_difference_sum. Go on with S5.coef_lists.
+
+### W1 — square_estimate inputs
+Checked `square_exterior_secant` by equality with Part E exterior kernel for ε≤d/16, `square_impulse_prefix_norm`, `square_schur` (4K² retained matrix bound), `square_basic_scales`, `square_scalar_scales` (feedback ≤N^-0.2; h p_+²(q/d²+h)² ≤36N^-0.18). Each standard axioms only. Working on the pointwise split and assembly.
+
+### W1 — square_estimate analytic inputs
+All checked and axiom-clean: `square_pointwise`, `square_near_price_sum`, `square_near_force`, symmetric `squareKernel` with uniform row/column control, `square_exterior_pair`, `square_exterior_row`, and `square_absorb`. The exact frozen node is in final verification.
+
+### W1 — square_estimate CLOSED
+`ChaosF.Proofs.square_estimate_proof` in `Section4/Proofs/SquareEstimate.lean` is the exact frozen statement; pinned Lean kernel check and #print axioms give only `[propext, Classical.choice, Quot.sound]`. For both directions, choose compact supremum s_i of physical deviation, split into reference exterior impulse, near forces, retained exterior matrix and missed sources. Weighted Cauchy–Schwarz gives matrix square bound, using row/column symmetry. All scalar absorption is uniform on the three step scales; omitted-source square controlled by `miss_sum_proof`. Next force_difference_sum; begin far/near refined estimates while P closes pair_difference.
+### P — S5.coef_lists: absolute-impulse and pair-budget checkpoint
+
+Five new self-contained proof modules (CoefDyadicCap, CoefAbsImpulse, CoefScales, CoefLocation, CoefPairBudget). The dyadic second moment is checked for arbitrary fixed marked path and the full soft core (including the transition). The absolute envelope on the full nominal past interval is symmetric, measurable and dominates the actual signed impulse on every shortened step; bounded endpoint speeds give spatial localization for large impulses. The strict threshold margins and cap tStar² ≤ h/p are checked. The generic threshold mean bound and adaptive pair disjoint-tuple test are proved for any measurable bounded nonnegative kernel. Direct pinned Lean compilation and the two axiom audit files `/tmp/CoefCheckpointAxioms.lean` and `/tmp/CoefPairAxioms.lean` exited 0; all 15 declarations depend only on the standard axioms (propext, Classical.choice, Quot.sound, or a subset).
+
+Next: specialize the conditional second moment to the absolute envelope, then combine the all-centre omit_rows test, speed tails, and the pair budgets. The frozen coef_lists statement is still open; no frozen files changed and no new axioms or placeholders.
+
+### W1 — force_difference_sum inputs
+All checked, standard axioms only: far secant for both kernels, far pair and far sum, contact Bker row and far aggregate; own full-force weighted dwell, other inner source terms, and exact refined near position identity with pair-excluded reference exterior and remaining mean share. This is the setup of manuscript S:refined, not yet the final probability/list assembly.
+
+### W1 — force_difference_sum further checked inputs
+Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
+
+### W1 — all scalar and test inputs for force_difference_sum
+Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
+
+### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
+`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
 ### W2 — `S7.sign_matchings` probability checkpoint (22:34 UTC)
 
 The deterministic part is checked on `dot/w2`: `ChaosF.S7.signed_assign_cover` turns four whole-list bounds into the exact `SignMatch` cover, with restricted induced edge colouring and unique coverage. The remaining input is not just graph colouring: it is the high-probability weighted impulse bound in each of the four rows of L9130–9416, with no source labels deleted.
 
 The branch now checks the fixed-mark suffix mean and diagonal second moment `q τ² g`, all four tuple mass normalizations, root-restricted tree means, finite-tree row/column incidence, simultaneous disjoint tuple tests, and weighted placement trimming. Source replacement has a product Bernstein bound with the integrated squared two-sided envelope, proved by averaging out one independent source at a time; the associated Huber penalty replacement inequality and the colour-cylinder probabilities are checked. The repeated-source geometry has the two-ball estimate for different centres and its adjacent-interval integral (smaller radius cubed times larger radius squared). These modules build with standard axioms. The final weighted-impulse assembly, including the near/far split, the retained placement measure and the repeated-source summation, remains open. The frozen statement was not edited.
+### P — S5.coef_lists: exact frozen statement proved unconditionally
+
+The remaining ten modules (CoefAbsBound, CoefAbsMoment, CoefDegree, CoefRowEvent, CoefBudgetEvents, CoefSelect, CoefTransfer, CoefConstants, CoefEnvelopeEvent, CoefLists) assemble the absolute-envelope estimate, all-centre indicator rows, speed-tail deletions, symmetric expansion and adaptive pair weighted/indicator budgets. Both endpoints of every large retained pair have bounded speed, giving the localization; the individual square cap and all-source sum retain the prescribed original source labels. No strengthening of the statement, and no use of other open nodes. All 14 new declarations pass the pinned Lean direct compile and `/tmp/CoefAssemblyAxioms.lean`, `/tmp/CoefRootAxioms.lean`; every declaration prints exactly [propext, Classical.choice, Quot.sound]. The 15 declarations of the preceding checkpoint also passed. All proof heartbeat limits below 800000.
+
+Chief: import `ChaosF.Section5.Proofs.CoefLists` and close the frozen theorem with
+
+```lean
+exact ChaosF.Proofs.coef_lists_proof T pad Cf cf a CM ha
+```
+
+Next: coef_class.
+
+### W1 — regular_components inputs
+Kernel checked with only standard axioms: exact nested partition alignment, velocity variation ≤8 d_s+Cf h from the block regular estimate, free/Vlasov position control, generic graph exceptions, fast flight tube subdivision (≤2(1+|v|) chunks), narrow free-group scales, seed count and physical-to-free contact graph transfer, speed variation ≤1. Fixed test lift and frozen node assembly in verification.
+
+### W1 — regular_components CLOSED
+Exact frozen `ChaosF.Proofs.regular_components_proof T pad Cf cf a ha r hr` in `Section4/Proofs/RegularComponents.lean`, pinned Lean kernel checked, standard axioms only. Four product tests at deterministic left endpoints (speed tail, free groups, narrow tube counts, polynomial box); regular velocity and position from the block estimates; fast flight covers and bounded ordinary components give the exception count. Main now includes P's closed `pair_difference`, so W1 is preparing direct unconditional `force_difference_sum_proof` wrapper; the exact conditional assembly was already pushed 4697481. Replaced `import Mathlib` in W1 FdiffEdges, rechecked. No new imports of all Mathlib.
+### W1 — force_difference_sum further checked inputs
+Refined relative displacement (`fdiff_near_ratio`), deterministic test lift and inner grid, component pruning, near edge symmetry/Cauchy–Schwarz, price square and incident missed-source estimates all verified with only standard axioms. Finite launch grid uses at most N^16 keys before merging tests at equal times. No dependence on a path-specific random choice of tests.
+
+### W1 — all scalar and test inputs for force_difference_sum
+Pinned Lean and #print axioms check: `fdiff_near_weights`, `fdiff_inner_tests`, omitted-source kernel comparison and rows, `fdiff_near_aggregate` conditional exactly on the local pair inequality already assigned to P, inner feedback scale estimate, both-direction pruning, final scalar sum, and smallness of regular/relative errors. All use standard axioms only. Final deterministic direction and exact frozen `force_difference_sum_of_pair` assembly being checked.
+
+### W1 — force_difference_sum assembly CLOSED conditional on P's exact frozen node
+`ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ hPair` kernel checked with only `[propext, Classical.choice, Quot.sound]`, as is `fdiff_directional`. `FdiffPairInput χ T pad Cf cf Cl ml` is definitionally the exact statement of `S4.pair_difference`, not a stronger analytic assumption. Closing term once P's proof is integrated: `ChaosF.Proofs.force_difference_sum_of_pair χ hχ T pad Cf cf a ha r hr Cl ml m₁ (S4.pair_difference χ hχ T pad Cf cf Cl ml)`. All probability/test lifting, fixed source/list pruning, refined displacement, near prices, far Cauchy-Schwarz, retained feedback, omitted terms, scalar bounds are complete. Do NOT claim headline axiom-clean until pair_difference is closed. W1 proceeds to regular_components rather than waiting for review.
+
+### P — S5.coef_class: near/exterior and weighted triple checkpoint
+
+Seven new proof modules: CoefClassExterior, CoefNearMass, CoefNearImpulse, CoefWeightedRows, CoefTripleBudget, CoefRowSquare, CoefClassScales. Checked exterior tests sampled at the actual terminal time, uniform in the soft-core profile, and the factor-two reversal of the impulse on the same paths. The near absolute envelope is measurable, symmetric, dominated by the full envelope and has conditional mean (O(qhd)) on the nominal interval. The weighted row expansion removes at most twice the original bad count without deleting sources. The disjoint triple test handles repeated sources by the conditional second moment, distinct sources by the first-moment product. The deterministic triple incidence is bounded by three times the row-cap square. The strict scale margins and (p b_0^2le h) are checked. All 18 declarations build and pass /tmp/CoefClassHelpersAxioms.lean with standard axioms only. Next: capped near event and deterministic clipped row assembly. Frozen root remains unchanged/open.
+
+### P — S5.coef_class: exact frozen statement proved unconditionally
+
+Eleven additional modules (CoefCappedRows, CoefClassDefs, CoefNearArith, CoefNearMoments, CoefNearEvent, CoefClassPair, CoefClipAlgebra, CoefClassExteriorRows, CoefClassAssembly, CoefEnvelopeList, CoefClass). The near capped-row test, conditional moment absorption, exterior class row estimate, exact cancellation of the full reference mean in the near difference, and deterministic clipping inequalities are checked. Large pairs selected using the common symmetric absolute envelope control both exterior and full impulses with the same square-sum budget; no extra large-pair moment hypothesis is needed. All sources are kept after receiving-label omissions, and the event/list is simultaneous over every clipping level and clipping map. The tighter second row bound follows using the individual cap. The frozen statement was compared ignoring whitespace and is identical.
+
+All 13 new declarations compile and print only [propext, Classical.choice, Quot.sound] in /tmp/CoefClassAssemblyAxioms.lean and /tmp/CoefClassRootAxioms.lean. Together with the preceding 18 declarations, no new axioms/placeholders or frozen-file changes. All proof heartbeat limits strictly below 800000.
+
+Chief: import `ChaosF.Section5.Proofs.CoefClass` and close the frozen theorem with
+
+```lean
+exact ChaosF.Proofs.coef_class_proof T pad Cf cf a CM ha Bs
+```
+
+Next: light_rows.
+
+### W1 — S4 force_difference_sum now unconditional
+`ChaosF.Proofs.force_difference_sum_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁` is the exact frozen node. `ForceDifferenceFinal.lean` imports P's PairDifference and W1's ForceDifferenceSum; pinned Lean checked and `#print axioms` reports only propext, Classical.choice, Quot.sound. The earlier explicit pair input is now discharged. The regular_components closing term is `ChaosF.Proofs.regular_components_proof T pad Cf cf a ha r hr` (also axiom-clean). Next: contacts_with_fixed_set.
+
+### W1 — contact counts and list closure
+`contact_remove_components` is kernel-checked, standard axioms only. It removes J, the exceptional set, and all bounded regular components meeting a contact seed or arbitrary deletion; it proves physical closure and bounded cardinality of survivors. The contact work estimate will need the **uniform cutoff interface** in `ChaosF/Section3/WorkBounds.lean`: `Work.signed_scalar` currently chooses its C and N₀ after ζ, whereas S4 contacts choose their constants before Env; `Env.Good.core : CutoffBound Cf E.ζ` supplies the intended quantitative bound. Please arrange a uniform version (or provide the proof from Part D with constants depending only on Cf). The current signed_scalar theorem remains open and using it would inherit sorryAx. I will continue with deterministic work-data and scalar contact-test lemmas; no change to the frozen nodes.
+
+### W1 — contact test regularity
+`contact_test_regular` proves the exact `Work.Test` interface for a finite sum of smooth jointly time/phase functions gated by intervals, including simultaneous switches. On a jump-free open interval the active set is constant; `contact_joint_deriv` provides the C¹ joint extension of all phase derivatives from the closed interval. Both verified with standard axioms. Continuing quantitative derivative and jump bounds.
+### P — S5.light_rows: actual clipped slow near cover and geometry
+
+Eleven new modules: LightGrid, LightNearConfidence, LightPath, LightScales, LightNearKernel, LightNearBounds, LightNearCover, LightNearMoments, LightNearEvent, LightPositionTail, LightPathCover. The frozen grid has a polynomial finite subgrid with rounding for the polynomial box; path arclength covers use at most H+2 centres for endpoint-speed Lipschitz constant H. Position-tail count is controlled by the product test. All actual near-kernel measurability, localization, conditional first/second moments and clipping facts are checked. The checked Level1 near-cover probability theorem is now instantiated for both components of the actual clipped slow-source impulse, conditional on the terminal law: one good event under productLaw, at most 4p marked cover centres, and the centred clipped slow-source near row is O(L t*) away from the cover. No frozen files changed.
+
+Direct pinned Lean compilation and `/tmp/LightFirstAxioms.lean`, `/tmp/LightMomentsAxioms.lean`, `/tmp/LightNearEventAxioms.lean`, `/tmp/LightTailAxioms.lean` exit 0 (28 declarations, only standard axioms). Next: fast-source arclength union and mean bias; the far dyadic shell cover using the checked Level1 far-cover theorem, polynomial space/time interpolation and fast-source counting. Frozen light_rows itself remains open.
+
+### W1 — positive exponential test factors
+`ContactBeta1.lean` verifies for b(x)=exp(-sqrt(1+x²)) positivity, exponential decay, smoothness and |b'|≤b, |b''|≤2b, |b'''|≤7b, with explicit derivatives. All standard axioms only. These relative bounds support the multinomial derivative and Hessian jump estimates of the contact test.
+
+### W1 — fixed-set data and quantitative contact test
+`contact_run_data` supplies Work.Data on a whole block with the terminal set and entry identically zero, from the actual Run.Valid regular bounds (no use of open Section 3 theorems). `cb_relative_mul`, `cb_relative_sum`, `cbBetaVec_affine`, `cbBetaVec_lower`, `contact_gamma_vel`, and `contact_test_vel` establish derivative bounds through order three relative to the values of each summand and their sum, using positive products of scalar exponential factors; these satisfy the same radial exponential upper bound and uniform lower bound on bounded balls as the manuscript bump. All verified, standard axioms only. Next: exact one-sided jump formula and transport derivative bound, then tube and speed tests.
+
+### W1 — simultaneous jump and Hessian formulas
+`contact_jump_eq` computes the one-sided limits for the gated smooth sums in precisely `Work.jump`; `contact_jump_bound` cancels all common summands and bounds by the sum of inserted/removed values even for simultaneous opposite switches. `contact_hess_mul`, `contact_hess_affine`, `contact_fderiv_affine` are the explicit pointwise derivative formulas. All checked, standard axioms only. Working on transported Hessian derivative.
+### P — S5.light_rows: complete near cover and far shell moments
+
+Seven additional modules (LightBox, LightFastCover, LightGridTransfer, LightNearFullCover, LightFarShells, LightFarMoments, LightFarRates). The actual slow-source stochastic cover and the arclength cover of every fast source now combine into one grid-ball event. O(p) centres, O(p) receiving omissions; outside the near cover each fast-source near impulse vanishes exactly and the centred slow clipped row is O(L tStar). The dyadic family with final cutoff exactly h telescopes to the full exterior force plus its bounded outer tail. Each compact shell is supported on y/2 to 2y, bounded by 4/y², and satisfies the transported conditional first and second moments O(q y), O(q²/y), uniformly in the spatial centre. The two far-cover Bernstein exponent margins and the volume/mean bound p q(y²/B²+y/B) ≪1 are checked. All 14 declarations in /tmp/LightNextAxioms.lean print exactly the standard axioms. Main 5fb164a2 merged on dot/p before these additions; no import Mathlib in new files.
+
+Remaining light_rows: combine full light-row splitting and centring bias with the space-time shell tests (fixed grid far_cover_probability, dyadic threshold sizes with rounding, interpolation, fast-source incidence bound). Then the Frame assignments as directed on main at 23:06.
+
+### W1 — contact transport and tube summation
+`contact_factor_ftc` is the exact free-transport cancellation and acceleration balance on each active window, including shortened intervals. `contact_factor_DHg` is the precise transported Hessian derivative: along free motion the centre stays fixed and only the coefficient `r⁻¹(t-u)` changes. `contact_tube_sum_bound` bounds the positive spatial test by `27 M H³ + n exp(-20H)` for any H≥1 from the ContactTubes hypothesis, allowing H=L². All three pinned Lean checked, standard axioms only. No conditional signed_scalar or other open node used yet.
+
+### W1 — contact analytic estimates
+`contact_speed_scaled_vel` supplies a positive velocity multiplier with derivative length scale B (separated lattice instead of convolution) and `contact_speed_gamma_lower`/`contact_speed_gamma_bound`/tail give its pointwise bounds. `contact_factor_DHg_bound` and `contact_factor_XAg_bound` give quantitative transported Hessian and mixed spatial/velocity derivatives. `contact_gain_small`, `contact_jump_small` verify the 66.5η and 133η margins at β=.739; `contact_absorb` handles the mixed gate jumps. `contact_full_work_split` separates the exact velocity part matching Work.Zv, spatial remainder and exterior force. `contact_window_balance` sums the exact FTC over all labels/windows, even repeated labels and simultaneous starts/stops. All are standard-axiom-only. Next integrate the split and apply the signed scalar estimate; for class_contacts use the smooth time activation and the scaled B envelope.
+
+### W1 — deterministic gated contact count assembled
+`contact_gate_count` is a complete deterministic proof for a single speed class and gated contact window choices. It explicitly takes the signed-scalar conclusion `ContactScalarInput ζ P U γ tf C δ` (not an axiom; no use of the still-open `Work.signed_scalar` node). The numerical absorption condition is exposed for the prescribed scales. It composes all previous derivative, FTC, jump, price, and envelope arguments; the final bound contains only initial insertion values, the signed gain, integrated pair price and exterior. `contact_tubes_from_free` converts a narrow/wide tube count on a free-flight array into ContactTubes for injectively selected contacts, with quantitative box/time hypotheses; `contact_gate_endpoint_lower` charges every actual contact at least exp(-18). All files checked with standard axioms only. For `contacts_with_fixed_set`, the remaining parts are the deterministic speed/window choices and the probability event plus scalar absorption and uniform signed interface. Class contacts require smooth activation (activation calculus now checked), which avoids a jump charge at the start of high-speed windows. Scope and frozen statements unchanged.
 
 ### W2 — Retained-list placement and concentration checkpoint (23:27 UTC)
 
@@ -962,18 +1324,187 @@ The exact conditional assembly is checked in `SignedMatchingAssembly` (ea06008b)
 ### W2 — Repeated-source and conditional-colour estimates (23:48 UTC)
 
 The three actual repeated-source estimates now build: near impulse times suffix edge (`SignedNearSuffixCost`), visit edge with right-end extension only (`SignedNearVisitCost`), and full restoration edge (`SignedNearFullCost`, 128c5925). The last proof splits at both step endpoints; on the overlapping piece only the projection cap is used, and the first moment pays the actual short length. The fixed near source law and its three conditional tail estimates are verified through `SignedNearFibreTails` (14e574fc). The grouped colour Jensen and exact projection-flag mean are checked on the actual injective tuple index; `SignedColourPlacementFibre` proves the restricted weights depend only on first-colour marks for prescribed cuts. The linear budget reduction to the two actual rooted triple sums also builds. Axiom audits are standard-only. The root still needs the four simultaneous list bounds: instantiate the fibre replacement envelopes at frozen rates, integrate the weighted repeated-source products over their remaining tree edges, and combine the resulting events. No frozen statement changes.
+### P — S5.light_rows: separated-tuple far confidence arithmetic
+
+New independently checked module `LightFarParameters`. `light_far_threshold` chooses the parameter min(N y B²,N y² B)/(1000 C), with both the variance and cap contributions at most B/6. `light_far_confidence` selects n = ceil(2(a+2)p/lam), giving 6(6|Γ|)^n exp(-n lam) ≤ exp(-a p) under 6|Γ| ≤ exp(lam/2). Crucially `light_far_centres` removes the ceiling cost because the far-cover theorem gives card M < n, not ≤ n; when n=1 its conclusion is that every bad point is absent. This yields the required unrounded reciprocal-count bound even at very high thresholds. `light_far_tuple_mean` absorbs the tuple mean whenever 2(a+2)p y³/lam ≤ 1; `light_far_reciprocal` converts the min exponent into the sum of the two manuscript reciprocals. Pinned Lean direct build and /tmp/LightFarParametersAxioms.lean exit 0, all five declarations depend solely on [propext, Classical.choice, Quot.sound]. No frozen statement or shared file changed. Cloud workspace reset during the continuation; restored exact branch and pinned Lean/Mathlib. Next: instantiate the abstract cover on the slow-source space-time grid, then fast incidence and centring.
+
+### P — S5.light_rows: deterministic fast far cover and temporal grid
+
+Two fresh independently checked modules, LightFarIncidence and LightTimeGrid. The abstract fast-row theorem `light_fast_row_cover` covers every bad receiver of the whole fast-source sum uniformly over the entire time interval. Its proof takes a maximal separated subfamily, bounds the number of its incidences with each fast path by that path's arclength sample count (injective selection in the path's sample balls), and double-counts receiver/source incidences. Quantitatively, with individual cap b and threshold B the number of selected centres is at most b/B times the sum of the fast-path sample counts, exactly the second reciprocal contribution of the manuscript. No absolute speed cap on fast sources and no probabilistic independence of the moving receiver are required. `lightTimeGrid`, `light_time_grid_mem`, `light_time_grid_cover` provide a uniform nominal time mesh of m+1 keys and error ≤ h/m; `light_far_grid_transfer` extends the signed grid estimate to moving positions with separate field and geometric error. All eight definitions/theorems pass direct pinned Lean builds and /tmp/LightFarGeometryAxioms.lean (only standard axioms). Remaining: instantiate these results and the fixed-grid probability bound with actual shell responses; assemble signed near/exterior rows and clip bias.
+
+### P — S5.light_rows: signed far-grid probability test checked
+
+LightFarEventCore and LightFarGridProbability now instantiate the actual checked Level1 theorem `far_cover_probability_proof` for a finite grid of fixed spatial/time keys, with measurable bounded shell responses. Under the explicit cap C/(N y²), variance C/(N y), conditional mean C y/(2N), and locality conditions, `light_far_grid_probability` gives a measurable product-law good event of failure ≤ exp(-a p), and all its bad points are covered by a separated set of card ≤ 2000 C(a+2)p*(1/(N y B²)+1/(N y² B)). Both necessary asymptotic conditions are explicit (grid cardinal vs lam, and p y³/lam); the latter is already controlled by `light_far_rates`. Checked independently against the existing Level1 source without any open-node hypotheses; /tmp/LightFarProbabilityAxioms.lean: both declarations depend only on [propext, Classical.choice, Quot.sound]. The actual shell law and slow truncation instantiation remains, followed by interpolation and centring.
+
+### P — S5.light_rows: exact light-pair threshold, centring, dyadic reconstruction
+
+LightFarTruncation, LightRowAlgebra, LightFarLevels and the top exponent lemma in LightFarParameters are checked. The slow-source truncation preserves the cap and absolute moments; a uniform kernel interpolation error e incurs at most 2N e for the centred row, including its conditional mean. The clipping mean error is bounded by the original, unclipped second moment divided by the clip threshold, plus a separately charged fast absolute first moment. The algebraic `light_row_small_algebra` takes the threshold on the actual full coefficient (not on a near proxy), restores the clipped-near and far rows on every omitted large pair at a cost at most 3tStar per large pair, and explicitly displays the remaining bias of the two conditional means. `light_far_levels` reconstructs the signed field from the dyadic bad covers and a top uniform cap; `light_far_top_exponent` gives the latter at B=D(sqrt(p/(N y))+p/(N y²)), since both exponents exceed Dp. All seven new declarations pass pinned direct Lean and /tmp/LightFarAssemblyAxioms.lean, standard axioms only. Actual shell instantiation and the mean-field bias estimate still remain. The cloud machine was reset and the dependency build from the pinned cache is running again; the independent probability/geometry/algebra lemmas above do not need to wait for it.
+
+### W1 — 2026-12-25 00:12 UTC — S4 contact assembly
+Verified on the pinned kernel: `ChaosF.Proofs.contacts_with_fixed_set_of_uniform` has exactly the frozen conclusion of `S4.contacts_with_fixed_set`, conditional solely on `ContactUniformScalar Cf (2*r.C)`, defined in ContactFixedSet.lean. The latter is the uniform signed-scalar estimate (constants chosen before N, ζ with CutoffBound Cf, and Work.Data), with the step's fixed data k, ε, W. This is a proof interface, not a new axiom or an amendment to the frozen theorem. The frozen Work.signed_scalar quantifier order currently supplies constants AFTER ζ, so cannot close the unconditional statement as written; the independent uniform stress rescaling announced by the chief is the only outstanding input. When it is available, the closing term is `ChaosF.Proofs.contacts_with_fixed_set_of_uniform T pad Cf cf a ha r hr <uniform signed proof>`. The assembly restores fast and deleted labels, combines four Tested events, and uses the exact contact cardinality. `#print axioms` for this theorem, contact_step_count, contact_all_classes_bound, contact_step_data, contact_select_marks, contact_window_card, and contact_step_insertion_budget returned only propext, Classical.choice, Quot.sound. Continuing class_contacts.
+
+### W1 — 2026-12-25 00:17 UTC — Requested closing term
+In response to the chief's new WorkUnif interface, import `ChaosF.Section4.Proofs.ContactUniformAssembly` and close the frozen `S4.contacts_with_fixed_set` by the explicit term `ChaosF.Proofs.contacts_with_fixed_set_proof T pad Cf cf a ha r hr Work.signed_scalar_unif`. The intermediate theorem takes `Work.SignedUnif` and has the unchanged frozen conclusion. `#print axioms` on `contacts_with_fixed_set_proof` and `contact_selection_bound_asym` is standard only (propext, Classical.choice, Quot.sound). No WorkBounds imported by these proof files. The asymmetrical selection inequality allows the block removal coefficient (speed scale only) to be absorbed separately from the larger insertion coefficient. Working on class_contacts.
+
+### W1 — 2026-12-25 00:23 UTC — Block contact test
+The smooth block activation, velocity and spatial derivative estimates, separate insertion/removal Hessian costs, positive terminal charge, initial charge and free transport charge are verified. The key distinction from the inner-step test is the removal coefficient (6/B)^2, while the initial insertion may carry K^2; the latter is paid using the spare scale (W/w)^3 <= H/h_c'. contact_block_cost also proves the required integrated price and gain estimates after the scalar and fixed-work inputs. contact_block_selection supplies the quantitative deterministic bound with no other theorem dependency. All nine principal new lemmas checked with #print axioms, standard only. Final class_contacts assembly is in progress.
+
+### W1 — 2026-12-25 00:28 UTC — class_contacts fully assembled
+Import `ChaosF.Section4.Proofs.ContactClassAssembly`; closing term for the exact frozen `S4.class_contacts` is `ChaosF.Proofs.class_contacts_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif`. The proof theorem takes precisely Work.SignedUnif and Work.FixedUnif, no other open nodes, and combines the uniform speed test with the full signed block selection and price/gain scales. All seven principal lemmas in this batch return only propext, Classical.choice, Quot.sound with #print axioms. Also ready for block_contacts: narrow tube grid, extraction with radius 3rc', and the three-grid-step overlap counting lemma with repeated physical labels allowed across steps. Working on final block class catalogue and collection of step/label pairs.
+
+### W1 — 2026-12-25 00:35 UTC — block_contacts and Frame contact_count completed
+Import `ChaosF.Section4.Proofs.ContactBlockFinal`, closing term `ChaosF.Proofs.block_contacts_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif` for S4.block_contacts. Import `ChaosF.Section4.Proofs.ContactCountFinal`, closing term `ChaosF.Proofs.contact_count_proof T pad Cf cf a ha r hr Work.signed_scalar_unif Work.fixed_bounds_unif` for Frame.contact_count. The latter controls whole physical components, not just incident contact labels: it uses the regular-component size and exceptional label set, the fixed-set cardinality on each step, and the block seed count. Exact frozen conclusions, with explicit Work.SignedUnif and Work.FixedUnif inputs only. #print axioms for contact_block_all_classes, contact_block_collection, contact_block_floor, contact_block_step_card, contact_step_pairs_card, contact_block_det, block_contacts_proof, contact_touched_bound, contact_touched_sum, contact_count_proof: standard only. No statement changes, no WorkBounds import. Next examining contact_lists / inner_lists dependencies as ordered.
+
+### W1 — 2026-12-25 00:49 UTC — contact_lists deterministic ingredients
+The both-endpoint tests, D-ball packing (use h=r=D and zero-length tubes, N D³=1), reverse-time narrow tube counting, uniform reference/free-flight error, speed-weighted omissions including the time integral, closure-preserving component removal, initial list at actual P, elimination of reference visits to omitted sources, and integrated bad-row bound by reversing the column sum are all kernel-checked. #print axioms on all 12 principal lemmas returns standard only. Working on the final deterministic and probabilistic contact_lists assembly, then inner_lists as assigned in the chief's 00:41 orders. No changes to frozen definitions.
 
 ### W2 — Literal impulse and selected-fibre checkpoint (00:48 UTC)
 
 `SignedOuterFarGood` gives the simultaneous far-impulse event at the actual split radius and confidence. The near argument now has the actual logarithmic dyadic catalogue, all-class receiver trimming, measurable continuum tube conditions on the compact phase box, and the transfer of geometric bounds to first-colour fibres. `signed_near_colour_tails_from_geometry` (102614a6) gives the linear, Huber-square, and projection-flag tails using the physical near kernel and the original product source law. The measurable selected test need not assert `F.Coarse`: `signed_every_selection` (5f708a78) keeps *every* certified list and cut on its good event.
 
 `signed_actual_placement_impulse_glue` (30aabcf1) supplies the deterministic first and second weighted decompositions of the exact `Jhat`, with box restriction only in the clipped source variable and its mean. The raw near mean, the true far-plus-centre error, and the full physical source list remain intact. `SignedNearMeanCorrection` (62ded1a2) and `SignedActualNearBernstein` (69b09da7) check the two mean corrections and the frozen-rate concentration arithmetic, respectively. These declarations replay with only standard axioms. The frozen `S7.sign_matchings` is not yet closed: the four list-bound events have not been instantiated from the selected tube and repeated-source estimates. The deterministic assembly term remains `signed_matchings_of_list_events`; no frozen statements have been edited.
+### W1 — 2026-12-25 00:56 UTC — Frame.contact_lists complete
+Import `ChaosF.Section4.Proofs.ContactListFinal` and close the exact frozen `Frame.contact_lists` with `ChaosF.Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif`. It uses only Work.SignedUnif as the explicit outstanding analytic input, via contacts_with_fixed_set. All three stages contact_list_det, contact_list_step, contact_lists_proof are verified with #print axioms, standard only; the final list has all IsContactList fields (both radii, all three arrays' rows, visit and component closure, missing and weighted omitted labels). The proof uses the actual P=p+|touched| rather than the coarser pPlus for the list loss. Continuing inner_lists as instructed.
+
+### W1 — inner-list preparatory estimates
+All listed lemmas checked with standard axioms only. `ContactInnerInputs` reproduces the exact price tests as explicit inputs (not axioms). Capped omitted-column lemma separates regular omitted labels from exceptional ones; `ContactMissSubset` provides integrated bound for any weighted exceptional source subset. Remaining: combine ordinary/inner prices, exterior impulse, capped rows and speed tests on canonical grid, use miss and ratio/square estimates on the retained source list, then prune target near-neighbour closures.
 
 ### W2 — Uniform selected near event (01:20 UTC)
 
 `signed_kernel_second_uniform` and its uniform near-law successors choose both constants before the datum, configuration size, restart, or prescribed list. The earlier theorem statements are unchanged. `signed_selected_near_events` (f9a99a9d) checks all three actual costs (linear, Huber square, and source flags) on one event for every certified list and cut, without measurable selection of the coarse witness.
 
 `signed_adaptive_near_placement_event` (7b4a394e) now joins those costs to the actual retained-tree incidence event: it constructs a measurable mark cut, bounds the total removed receiver weight, and proves the three literal clipped near estimates for each coarse survivor witness, with explicit finite-catalogue probability. `SignedFirstRootPlacements` (3549f982) implements the two exact orientations of the first visit–suffix tree, and `SignedActualNearMesh` (7905f8c4) works at all actual dyadic classes. These proofs replay with only the standard axioms. Still to instantiate the numeric choices, attach the repeated-source mixed tests and deterministic bias bounds in the four whole-list budgets, then use `signed_matchings_of_list_events`. The frozen `sign_matchings` declaration is untouched and remains open.
+### P — S5.light_rows: actual slow shell and fast incidence specialised
+
+The cloud workspace was reset a second time; restored the pinned Lean/Mathlib cache, fast-forwarded from the accepted checkpoint to main 61ca295d, and rebuilt the 1436-module dependency closure (including the earlier near cover and actual shell moments). Three new independently checked modules:
+- LightFarShellEvent: actual slow-source response on the deterministic space/time catalogue (at most N^56 keys), conditional mean/variance/cap and endpoint locality at radius (2+L²+Cf)y; `light_far_shell_event` instantiates the actual Level1 far-cover probability on productLaw with the exact two reciprocal costs, no other open-node hypothesis.
+- LightFarFastActual: `light_far_fast_actual` applies the deterministic incidence cover to the actual reference shell paths, with selected *slow receiver labels* within the logarithmic box. The count is at most 4(Cf+3)q/(y²B) times the fast-source speed sum, with coverage radius 2(L²+Cf+4)y. It does not require a speed bound on fast source marks.
+- LightFarShellLip: `light_far_shell_lip` uses the accepted `out_far_lip` from Section7/Proofs/OutFarLip twice. Uniform in ζ, for ε≤h/4, h≤y and |x−x'|≤y/4, the shell difference is ≤C|x−x'|/y³.
+All seven definitions/theorems pass pinned direct Lean and /tmp/LightFarActualAxioms.lean with exactly [propext, Classical.choice, Quot.sound]. No frozen statement or shared proof changed. Remaining: eventual grid probability conditions from LightFarRates; interpolate the slow signed test from fixed keys and charge the fast conditional mean; dyadic joint event and mean-field centring/row assembly.
+
+### P — S5.light_rows: all actual one-shell rows combined
+
+The actual-shell modules in the previous report are now followed by LightFarEventRates, LightFarInterpolate, LightFarSlowRows, LightFastMean and LightFarCombine. The asymptotic two conditions of the grid test hold uniformly for h≤y≤1 and B≥aTh (including all dyadic levels), from LightFarRates. Slow-source response interpolation uses the actual source path on the slow support and charges both the empirical sum and the conditional mean, with error at most 2 D(1+L²+Cf)N^(-10)/y³. Every such grid event transfers to every slow receiver in the logarithmic box, all times, and the spatial grid radius (7+4L²+4Cf)y. The fast terminal reference mass is ≤K N^(-10) by the exponential tail moment, uniformly over the allowed laws. The combined theorem `light_far_combined_rows` proves the full signed shell field ≤4B outside the single union of the slow stochastic and fast deterministic grid balls (radius (10+4L²+4Cf)y), with the required two-term cardinal bound once the fast speed sum is bounded by Cp. No deletion of source labels. All seven declarations print only standard axioms (/tmp/LightFarCombinedAxioms.lean). Remaining: absorb the explicit interpolation and fast-mean error inequalities via scale margins, select the finite dyadic threshold catalogue with sufficiently high empty top cover, take its joint event, bound the bounded outer tail, and integrate the signed shell sum into the frozen full light-impulse row with the verified clipping algebra. No mathematical counterexample found. The earlier delay was the fresh machine dependency rebuild; it completed, and the new proofs now check.
+
+### P — S5.light_rows: complete compact far-shell catalogue event
+
+Five further modules LightFarMeshRates, LightFarThresholds, LightFarCatalogueRates, LightFarOneTest and LightFarCatalogue. The explicit interpolation and fast mean errors are absorbed at aTh; ε≤h/4 holds uniformly for the full β range. The catalogue uses J≤5L radius shells and m≤11L dyadic thresholds plus one top threshold, and the simultaneous event has the prescribed likelihood confidence (its cardinal is ≤N² eventually). The top threshold C bStar' forces a strictly subunit cover count and hence an empty top set; the lower thresholds obey exactly the frozen cap, and the reconstruction yields a pointwise bound 4 aTh+8 times the sum of active B levels on each compact shell, uniformly over all times and slow receiving paths. `light_far_catalogue` is now the complete compact exterior field event, using the checked actual shell probability, fast-source incidence, conditional mean and interpolation. The near cover was already checked. All eight new declarations print only [propext, Classical.choice, Quot.sound] (/tmp/LightFarCatalogueAxioms.lean). Remaining for frozen light_rows: bounded outer-tail signed impulse (radius ≥1); mean-field bias and near clip bias, integration of the catalogue and final deterministic row algebra. No false statement found.
+
+### P — S5.light_rows: bounded outer tail, actual compact impulse and full conditional mean
+
+New checked modules LightKernelImpulse, LightBoundedRows, LightTailRates, LightTailEvent, LightImpulseMean, LightMeanBias, LightFarImpulse. The outer tail (radius ≥1) is tested as the actual centred phase impulse, with the signed conditional-row probability at the likelihood scale and uniform row norm ≤tStar. No velocity truncation is used there. Fubini for bounded continuous kernels is checked on the oriented, possibly shortened step; the centred sum of impulses is exactly the impulse of the centred instantaneous field of the same source list. The sum of compact exterior shells from the catalogue now bounds the actual compact impulse row by 4J tStar + 8h times the sum of active B levels + 2q/h (the self-label conditional mean correction). The full true conditional mean differs from the field subtracted in endImp by at most C q h(ε²+q), using lk_rb_bias and the exact N/(N−1) correction. All 16 declarations check with standard axioms only (/tmp/LightImpulseAxioms.lean). At this point all far probability/geometry and actual impulse integration, and the full mean-field cutoff bias, are checked. Remaining: near clipping mean error and deterministic receiving-map/full-pair split, then the joint event and single frozen root. No counterexample found.
+
+### P — S5.light_rows: exact frozen statement CLOSED unconditionally
+
+The remaining seven modules LightPairSplit, LightNearMeanBias, LightPairBudget, LightReceiveFar, LightActualRow, LightFinalRates and LightRows close the actual frozen statement. The full pair coefficient splits exactly into the original uncentred near part plus the far part minus the reference mean. The far-plus-mean cap is eventually ≤tStar, so the actual full-coefficient threshold leaves every retained near impulse genuinely unclipped; all fast near terms vanish outside the prescribed near cover. The slow clipping and fast restriction change the true near conditional mean by at most C L³ tStar/N, using the original second moment and deterministic fast mass (no clipping of the moment itself). The complete compact shell catalogue and outer tail give the received exterior signed impulse, the full field bias is absorbed, and the large-pair degree pays at most three thresholds per omitted pair. The joint product-law event retains all source labels, admits both orientations and every bounded measurable receiving linear map, and yields exactly the prescribed grid, dyadic radii and threshold bounds. The frozen theorem header was compared ignoring whitespace and matches exactly.
+
+Pinned Lean direct build of LightRows.lean exits 0; /tmp/LightRowsRootAxioms.lean exits 0 with 18 new declarations all printing exactly [propext, Classical.choice, Quot.sound], including the full root. No open-node hypotheses, no sorryAx, no frozen statement edits or new axioms. All heartbeat settings <800000; no import Mathlib.
+
+Chief: import `ChaosF.Section5.Proofs.LightRows`, then close the frozen theorem in MidNodes.lean with
+
+```lean
+exact ChaosF.Proofs.light_rows_proof T pad Cf cf a CM ha
+```
+
+Next (per 23:06/21:53 orders): Frame.lean outer_test, outer_work, smoothed_exists, stop_removed, near_work.
+
+### P — Frame.outer_test CLOSED unconditionally
+
+FrameOuterKernel and FrameOuterTest build under pinned Lean; /tmp/FrameOuterTestAxioms.lean prints exactly the three standard axioms for all four declarations, including `frame_outer_test_proof`. The actual F exterior kernel equals the Part D exterior kernel with auxiliary averaging exponent δ=1−6·100194η and σ=1/2, solely to match its averaging radius to scTau N: both core profiles agree with the Coulomb kernel where the outer radial factor is nonzero. The physical cutoff and F likelihood scale are not altered. The checked Part D centred moment bounds are reused, while the GLZ tail uses the actual Part F p (q=2ap in the moment estimate) and its strict scale margins pτ≥1, 2ap≤Nτ² eventually. Uniform leading constant chosen before a. Frozen statement compared exactly (modulo binder spelling/whitespace).
+
+Chief: import `ChaosF.Section4.Proofs.FrameOuterTest` and close with
+```lean
+exact ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
+```
+Next: outer_work.
+
+### P — Frame.outer_work CLOSED unconditionally
+
+Five independently checked modules FrameSliceTransfer, FrameOuterPaths, FrameOuterLayer, FrameOuterExceptional, FrameOuterWork. All 11 declarations print exactly [propext, Classical.choice, Quot.sound] (/tmp/FrameOuterWorkAxioms.lean), including the full frozen root with identical header. The slice density transfer needs no stopping-time or random-time change of measure. Partition max(0,likelihood)/p into integer layers i≤ceil B, test each with confidence i+4, pay e^{(i+1)p}, and absorb the finite layer count into e^p. The joint bad-time set is measurable; Fubini and Markov give length ≤ e^{-p} and initial failure ≤ T e^{-p}. On that set the polynomial score cap 8 Cf N⁴ is paid by the confidence exponential; elsewhere the pointwise bound is 4 C_0(p+likelihood_+). The integral is uniform on the whole stopped interval, with leading constant independent of B and c=1/2. No open-node inputs or new axioms.
+
+Chief: import `ChaosF.Section4.Proofs.FrameOuterWork` and close with
+```lean
+exact ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
+```
+Next: smoothed_exists, then stop_removed, near_work.
+
+### P — Frame.smoothed_exists CLOSED unconditionally
+
+Seven new independently buildable files FrameSmoothMoments, FrameSmoothRange, FrameSmoothBounds, FrameSmoothDefect, FrameSmoothComplete, FrameSmoothUnit, FrameSmoothScale. Proof uses the finite vector of moments against products of coordinate forms of degrees j<8. Smooth radial unit-ball corrections form a linear space. Its moment-map range in a finite-dimensional vector space is closed; cutting out a shrinking neighbourhood of zero yields smooth corrections converging in every moment to the actual normalized soft-core defect. A fixed basis of this range and fixed smooth preimages give a bounded linear lifting, with every derivative bounded uniformly in the normalized core radius and ζ (only the integrable Coulomb majorant is used for its moment norm). Add the lifted correction to the checked trK1 base. Expand arbitrary linear-form products in coordinate products, then dilate exactly to ε/ρ and ρ. This proves every moment, all derivative orders, radial smoothness and equality outside ρ. In fact ε≤ρ suffices and N₀=2 works. No extra assumptions, no polar-coordinate formula needed.
+
+All 29 new declarations build and print standard axioms only (FrameMomentIndex has none; /tmp/FrameSmoothAxioms.lean). Exact frozen header match, no sorryAx, no frozen edits, all heartbeat limits below 800000.
+
+Chief: import `ChaosF.Section4.Proofs.FrameSmoothScale` and close with
+```lean
+exact ChaosF.Proofs.frame_smoothed_exists_proof ζ hζ
+```
+Next: stop_removed with the exact near_work and outer_work inputs.
+
+### P — Frame.stop_removed proved from exactly near_work and outer_work
+
+Six modules FrameStopKernels, FrameStopMesh, FrameStopGronwall, FrameStopPath, FrameStopDeterministic, FrameStopRemoved. Exact centred score splitting with genuine integrable rows; polynomial near-score cap extends from each left observation mesh point to every time before the stop. Integrate the bounded likelihood-rate error and apply scalar integral Gronwall on the stopped interval. Enlarge Cf to max(Cf,Cz) for the fixed ζ's three-derivative bound (so no additional data hypothesis). The leading outer constant C is chosen before the stop B; B=(4+RT)exp(CT)+1 where R bounds the rate error. Thus the stopped likelihood is strictly smaller than Bp, forcing the stop to be T. Combine the two failure probabilities via tested_prob and the fixed-time exponential scale. The proof uses exactly the frozen near_work and outer_work as explicit theorem inputs, no additional open dependencies. All 14 declarations including the two input propositions and the root build and have only [propext, Classical.choice, Quot.sound] (/tmp/FrameStopRemovedAxioms.lean); the header after the two inputs matches the frozen statement exactly.
+
+Chief: import `ChaosF.Section4.Proofs.FrameStopRemoved` and close with
+```lean
+exact ChaosF.Proofs.frame_stop_removed_proof
+  (fun ζ hζ χ hχ T pad Cf cf a ha => near_work ζ hζ χ hχ T pad Cf cf a ha)
+  (fun χ hχ T pad Cf cf => outer_work χ hχ T pad Cf cf)
+  ζ hζ β hβ T pad Cf cf hT hpad
+```
+The outer input is already proved unconditionally (c9ca78d). Near_work is the only remaining open mathematical input for this root. Next: near_work interface assembly.
+
+### P — Frame.near_work assembly COMPLETE from five exact frozen inputs
+
+Ten new independently checked modules FrameNearLists, FrameNearPartition, FrameNearKernels, FrameNearWorkSplit, FrameNearSum, FrameNearTested, FrameNearAssembly, FrameNearInputs, FrameNearFinish, FrameNearWork. The common list on each inner step is the intersection of the four certified lists: component closure and avoidance are inherited, each original component-size cap is retained separately (use the minimum for the intersection), and missing budgets add. The common C',m' are selected before the sublist-dependent onsets. The near kernel splits exactly into mid+fine because the fine difference vanishes beyond ρ≤τ. Its centred work splits exactly by genuine integrals. The middle primitive telescopes on the actual clipped partition including the last shortened step, and the fine groups with index j/(nAvg*nInner) cover the inner steps. The two partition-count bounds are m*h≤2(T+1) and g*τ≤2T+3; no unproved equality of step lengths. The five Tested events are taken at confidence a+4 and combined. All rates are absorbed with half the least of the four positive powers; 6T+10 is the fixed factor. The unit smoothed force is the proved result, not a new hypothesis.
+
+All 29 new declarations (including the five exact input propositions) build and pass transitive #print axioms (/tmp/FrameNearWorkAxioms.lean); only [propext, Classical.choice, Quot.sound] (frameFiveMt has none). Exact text match verified for each of run_exists, step_comparison, mid_step, fine_work, omitted_work and the output near_work after the five theorem inputs. The root also checks against FrameNearWorkStatement of stop_removed, and frame_outer_work_proof checks against FrameOuterWorkStatement. No interface mismatch, no frozen edits, no sorryAx introduced, no import Mathlib, heartbeat limit strictly <800000.
+
+Chief: import `ChaosF.Section4.Proofs.FrameNearWork` and close:
+```lean
+exact ChaosF.Proofs.frame_near_work_proof
+  (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
+  (fun χ hχ T pad Cf cf a ha r hr => step_comparison χ hχ T pad Cf cf a ha r hr)
+  (fun χ hχ Bs T pad Cf cf a ha r hr => mid_step χ hχ Bs T pad Cf cf a ha r hr)
+  (fun Bs T pad Cf cf a ha r hr => fine_work Bs T pad Cf cf a ha r hr)
+  (fun ζ hζ χ hχ T pad Cf cf a ha r hr => omitted_work ζ hζ χ hχ T pad Cf cf a ha r hr)
+  ζ hζ χ hχ T pad Cf cf a ha
+```
+
+All five Frame nodes assigned to P have now been proved (outer_test, outer_work, smoothed_exists unconditionally; stop_removed from near/outer; near_work from the five preceding work/run nodes). The exact remaining inputs of the assembled likelihood bound are run_exists, step_comparison, mid_step, fine_work and omitted_work. No contact or macro score node is needed separately, since its role is already in these five frozen outputs. Next: the open MidNodes per the 21:53 UTC orders, unless reassigned on main.
+
+### P — S5.backward_transfer CLOSED unconditionally
+
+Three modules BackTransferScaled, BackTransferLinear, BackTransfer. The scaled field `(v,h E(t+hu,hx))` has second derivative bounded by Cf h³ (not merely a uniform bound), using exact composition with the h-scaled spatial projection. The existing checked C² time-dependent flow theorem then gives the sharp h³ Hessian bound of the scaled characteristic on a unit time interval. The forward and inverse Lipschitz constants are uniform, even at unbounded absolute velocities. The derivative conjugation is precisely recvBack; its continuity, linearity and norm bound are established. Taylor at the inverse image of the actual final mark, followed by the inverse Lipschitz bound, converts the quadratic error from the backward deviation to the forward one. The backward end impulses equal the original step impulses exactly, and the sum commutes with recvBack. All 11 declarations including the full root independently built and pass #print axioms (only [propext, Classical.choice, Quot.sound], /tmp/BackTransferAxioms.lean). Frozen header identical. No open inputs or frozen edits.
+
+Chief: import `ChaosF.Section5.Proofs.BackTransfer` and close with
+```lean
+exact ChaosF.Proofs.backward_transfer_proof T pad Cf cf
+```
+
+Next: the deterministic noncentral/central shell interfaces and remaining probability nodes of MidNodes.
+
+### P — S5.ball_visits: first two conclusions proved; central scale margin checked
+
+Seven modules BallVisitCatalogue, BallVisitFamilyTest, BallVisitOccupancy, BallVisitPairTest, BallVisitIncidence, BallVisitFirstTwo, BallVisitCentralScales. The finite grid now contains all of the frozen posGrid, including its full N⁴ radius. The number of allowed families of ≤K centres is at most (K+1)N^{48K}; one confidence n=ceil(a p+100(K+1)L) pays their union, with n bounded by a fixed multiple of L^{m'+1}p. The occupancy and ordered pair tests are on the original product law, with adaptive masks only after the tuple test. The uniform spatial ball-mass and true conditional future-visit weight give the sharp volume factor |Cs|y³. The existing all-centre visit-row deletion bound pays incidences. `ball_visit_first_two` establishes precisely the first two conclusions (indeed for any positive y and any deterministic t in [0,T]), with one deletion list for all permitted families. In the central regime with r≤r_c, checked `ball_visit_central_scales` gives ell>0, tStar≤tc and qh/ell²≤1, crucial for the triple edge-weight estimate. All 23 declarations build and print only standard axioms (/tmp/BallVisitFirstTwoAxioms.lean).
+
+Remaining for frozen ball_visits: the distinct three-label tuple test for I_ij D_ik when the receiver or partner lies in the prescribed union. Need symmetric bounded quadratic envelope for D_ik from coef_abs_moment, all-centre retained-target row bound for it, and the all-source large-edge degree of coef_lists (tc≥tStar). No statement change. Next: that triple assembly.
+
+### P — S5.ball_visits CLOSED unconditionally
+
+Seven additional modules BallVisitTripleMean, BallVisitTripleTest, BallVisitTripleIncidence, BallVisitTripleApply, BallVisitEdgeEnvelope, BallVisitThird, BallVisits. The distinct three-label product expectation is bounded by 2 times the ball mass times the two conditional kernel means, conditioning first on the shared receiver and, for the ball at the second label, using symmetry of the visit weight. The catalogue test has a simultaneous adaptive-mask output; the three possible incidence positions each cost at most J times the edge row/column bound. The symmetric envelope of the actual edge square is min(1,(max(1,CM)*coefAbsImpulse/ell)^2). Its conditional mean is at most C L^3 q^2 h/ell², hence the all-centre retained-target row bound applies since qh/ell²≤1. Actual edge degree from coef_lists controls retained receivers against **all** original sources, not just remaining sources; the same envelope controls the opposite incidence. Deletion union and confidence union preserve the desired estimate for all prescribed ball families, with the third label never incorrectly deleted. The root combines the first two conclusions with the central estimate, including the noncentral case.
+
+All 16 additional declarations independently build with pinned Lean and the transitive #print axioms audit (/tmp/BallVisitsAxioms.lean) gives only standard axioms [propext, Classical.choice, Quot.sound] or subsets. Exact frozen header match. No open inputs, no frozen edits.
+
+Chief: import `ChaosF.Section5.Proofs.BallVisits` and close:
+```lean
+exact ChaosF.Proofs.ball_visits_proof Bs T pad Cf cf a A CM C' m' ha hA
+```
+
+### P — central_edges: central row budget, scale margins and diagonal expectation checked
+
+Ten modules CentralEdgeRows, CentralEdgeScales, CentralDiagArith, CentralDiagMass, CentralDiagForce, CentralDiagFubini, CentralDiagLag, CentralDiagTime, CentralDiagMeanArith, CentralDiagMean. Central implies r≤rc≤h and ell=r/v (no saturation); hence tc≥tStar. The first two conclusions of central_edges follow deterministically from coef_lists: retained row degree ≤K and total rowD≤K*h/ell², stronger than the required K*(h/ell²+p). The costs U*(1+m), Qr*kappa, Qr*qh/(ell*tc), and Qr*(h/tau)^3 have the strictly positive explicit scale margins checked in central_edge_scales.
+
+The actual full-core repeated-source expectation (central:diag) is proved conditionally and uniformly in the issuing mark: N²*(U/ell)*∫ I(z,w)*coefEnvelope(z,w) dμ(w)≤C L² h. This includes the mean-field term, core transition, and both actual lag cases. It uses ie_pair_real from Part F S2, the sharp elementary weighted mixed minimum min(y³,r³,y³r³/d³)/y²≤4r³/(r+d)², and preserves the opposite-time integration instead of applying a global Cauchy-Schwarz loss. The initial lag contributes log((r+h)/r) and the dyadic lag ≤4h/v; N^-5 lower radius gives the required log bound. All 19 declarations build and pass #print axioms (/tmp/CentralDiagAxioms.lean) with only [propext, Classical.choice, Quot.sound]. No new assumptions or frozen edits. The remaining central_edges steps are the sampled bounded diagonal test and the weighted three-/four-label terms (including shared-source positional restriction).
 
 ### W2 — First signed weighted list closed (02:07 UTC)
 
@@ -986,6 +1517,184 @@ The ordinary build of `SignedFirstListPhysical` passed. Its axiom audit, includi
 The second weighted list is closed at `4f3d28ed9` (`SignedSecondListPhysical`), and the exact cross restoration price at `6683b5127` (`SignedCrossListPhysical`). Both passed the pinned ordinary build and print only propext, Classical.choice and Quot.sound. The second combines both diagonal-root and all three distinct-source placements, with budget `C * logScale N ^ 15`. The cross proof keeps the actual directed cross suffix and the disjoint four-label condition, with budget `C * logScale N ^ 12`.
 
 For either input replace `signed_first_list_physical` in the preceding closing-term recipe by `signed_second_list_physical` or `signed_cross_list_physical`, respectively, with exactly the same arguments and event application. These give fields `second` and `price₁` of `SignedListBudgets`. The remaining `price₂` retains the exterior-source exclusion defining `D-C`; its five-label tuple expansion, re-rooting, and ordinary mass are already checked. The mixed full edge has an additional overlap term priced by its actual step length. The fourth event and joint assembly are still being checked. No frozen statement edits.
+### P — S5.central_edges CLOSED unconditionally
+
+The sampled diagonal test uses the bounded kernel U I min(1,coefEnvelope/ell), with the full conditional estimate from CentralDiagMean and true visit-row cap. The second edge's amplitude uses min(1,coefEnvelope²/(ell tc)), hence its conditional mean is C L³ q²h/(ell tc). The central receiving list pays incoming edge degrees for every source anchor, not just the retained anchors. The union of the edge, diagonal and visit lists controls both orientations and still uses all original sources.
+
+The near-receiver conditional visit mass has the precise bound C r² H³/v² for H≥h; the first lag uses h rather than tau and the separated lags use the two-time positional estimate. The exact rare-term decomposition accounts for k=j by the bounded diagonal test, the three other repeated-label cases by the near-position triple test, and the two distinct quadruple families (two edges at the same receiver or at opposite receivers) by independent conditional leaves. All tuple estimates are adaptive-mask estimates on the original product sample. The star and cross incidences are controlled by symmetrising just the receiving edge mask; this never removes a source. The explicit power margins imply the claimed strictly positive saving after absorbing logarithms.
+
+All 42 new declarations (41 supporting declarations and the root) in 18 modules build and pass transitive #print axioms (CentralRareAxioms.lean plus CentralEdgesAxioms.lean); standard axioms only, with centralDistinct axiom-free. The frozen central_edges header matches exactly. Neither an open theorem nor a new assumption is used.
+
+Chief: import `ChaosF.Section5.Proofs.CentralEdges` and close:
+```lean
+exact ChaosF.Proofs.central_edges_proof Bs T pad Cf cf a A CM ha hA
+```
+
+Next: the remaining central cubes/defect and linear tests of MidNodes. The noncentral_shell statement permits signed ez; its use of an error budget as a nonnegative remainder needs separate care.
+
+### P — referee obstruction: frozen noncentral_shell is false with signed ez (mathematical counterexample, not yet Lean-encoded)
+
+The backward error assumption is only |e_i|≤CD (|sum az_ik|+ez_i). Unlike the forward error assumption, this does not imply ez_i≥0. This is not merely a missing step in the proof. Here is an asymptotic counterexample with an admissible datum; the spatial scale r=h and lag [0,h] make ell=1.
+
+Use the example datum of main_example at time 0, with any of its reference flows and an admissible core profile (enlarge Cf to include the profile bound). Fix A=12. Take a smooth radial compactly supported shell K_r(x)=r⁻² psi(|x/r|)(x/r), with psi=1 on [1/2,3/2] and psi=0 for |x/r|≥2, smooth as a vector field at zero. The sequence Bs can be fixed to bound all derivatives of that rescaled bump; r=h exceeds rho for large N. Choose a fixed CD>0 from the already proved piece_derivative_parameters, so the derivative premise of noncentral_shell is valid for every large N. All scales and coefficients are those of the frozen statement.
+
+Take S={1,2,3}, writing b for a unit spatial vector and choosing a fixed speed s=1/8. At y, take positions 3b,0,6b and velocities sb,-sb,0; at z, move only the first position to h b and keep all velocities unchanged. Thus e_1=((h-3)b/h,0), e_2=e_3=0. All pairs in y and all pairs involving label 3 in z have distance bounded below by a fixed positive constant throughout the lag, so their I weights are exactly tau*r². The other N-3 marks are irrelevant. Put ay_12=e_1 and every other ay entry zero, and ey=0. Since ell=1 and tStar→0, clipN(e_1)=(0,1), all clipped first components vanish, and the forward positive cost is exactly 2 U tau*r². Set delta=2 U tau*r².
+
+For the backward array put one single large impulse az_31=M b (in the scaled phase space, e.g. position component), all others zero, ez_1=|e_1|/CD, ez_2=0, ez_3=-M. Choose M>1 large enough that M*2*tau*r²≥ez_1*(I_12(z)+I_13(z)). This gives the backward displacement inequalities (e_3=0, the bound at label 3 is exactly zero), and the signed backward error budget is ≤0. The backward clipped positive cost is exactly 2 U tau*r² because only the third row has clipN=(0,1) and it has only far pairs. Thus every frozen hypothesis is satisfied.
+
+But at z the uncentred score for pair (1,2) has magnitude bounded below by c/r², with fixed sign, throughout [0,h], for all sufficiently large N. Indeed the relative position divided by h is (1+2s u/h)b+O(h) by bounded acceleration, within the selected plateau; the velocity scores of the example converge uniformly to -sb/sqrt(1+s²) and +sb/sqrt(1+s²), respectively. The one-mark conditional mean score corrections and the double mean correction are O(r) uniformly: support has spatial volume O(r³), kernel norm O(r⁻²), with bounded scores and spatial density. The far uncentred pairs vanish, so their centred primitive costs only O(q h r). Also h/tau→0. Consequently |pairSum(P,z)-pairSum(P,y)|≥c' q h/r²=c' U for large N, whereas C delta=2 C U tau h²=o(U) for every fixed C. This is a contradiction.
+
+The exact missing hypothesis is nonnegativity of the backward remainder on S (e.g. add `∀ i∈S, 0≤ez i`); alternatively use the stronger natural first-variation error bound `∀ i∈S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i`. The actual backward_transfer theorem supplies such a nonnegative remainder. No frozen file changed. Please correct the interface on main before I attempt the deterministic noncentral proof. Meanwhile I continue independent central/linear work.
+
+Merged latest main 9fa89e880929f6eeabf19855e372f2767b913ad4 (Team A 03:14 order) into dot/p; the Part D stress refactor invalidates a large transitive Lean closure, so a clean replay of those affected dependencies is underway. The previous full central_edges and ball_visits checkpoints were verified before the merge.
+
+### P — corrected S5.noncentral_shell CLOSED unconditionally
+
+The correction on main edd648e7 is merged. The proof uses the nonnegative scalar discarded-coordinate of clipN: either every source is unclipped, or the coefficient norm is at least ell. The rescaled minimum of the actual displacement square is bounded by 2(max(1,CD))² times F0(clipped norm/ell)+error/ell at each endpoint. Small pairs use local quadratic Taylor and the two clipped first-variation replacements; large pairs pay the two endpoint primitive bounds and the clipped linear term. The centred kernel is symmetric at every time, which also identifies the second derivative slot with the reversed first slot. The existing Part D pair_endpoint_from_rows converts the directed error budgets to the unordered pair sum. All corrected premises are used, no new assumptions.
+
+Six noncentral modules NoncentralScalar, NoncentralClip, NoncentralTaylor, NoncentralPairScalar, NoncentralPairTaylor, NoncentralShell; all declarations independently build, with standard axiom checks. Corrected frozen header matches exactly. The root was recompiled after the latest merge (MidDefs now rebuilt), and #print axioms noncentral_shell_proof gives only [propext, Classical.choice, Quot.sound].
+
+Chief: import `ChaosF.Section5.Proofs.NoncentralShell` and close:
+```lean
+exact ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
+```
+
+Also included five isolated preparatory modules for subsequent linear tests: MidColour, MidColourPositive, MidPositiveTail, MidFibre, MidFibreTails. These prove the exact distinct triple colouring factor eight, the complementary-colour nonlinear positive comparison, the relative-mean nonnegative sample-capped fibre tail (threshold 2 mean+extra), the two-sided signed polynomial tail, and uniform fibre-to-product probability transfer. Together with the six noncentral files, 27 declarations pass the separate transitive axiom audits (/tmp/NoncentralAndColourAxioms.lean and /tmp/NoncentralShellAxioms.lean).
+
+Regarding the rebuild: no stress theorem is used by the noncentral proof. The dependency is inherited through MidDefs → StepDefs → FrameDefs → MixedDefs → WorkBounds → WkRescale → RepulsiveChaos.Long.Endgame. This is why the merge required replaying a large transitive closure. Follow-up: central_shell first as ordered.
+
+### P — 2026-12-25 03:54 UTC: central-shell endpoint algebra and normalized row replacements
+
+Checked six new isolated modules `CentralEndpointIdentity`, `CentralClipScalar`,
+`CentralClipRow`, `CentralClipError`, `CentralClipConcrete`, and
+`CentralClipDataConcrete` in `Section5/Proofs`. The exact trapezoid endpoint
+identity retains the mixed cross terms; their absolute estimate retains
+the sum of the two endpoint weights. The normalized row replacements hold
+with constants 514 C Λ² and 1030 C Λ³ for the clipped weight and first
+variation, plus the capped norm bound. The row error is
+min(1,R)+F1(u)+min(1,u)D+B. The concrete smooth cutoff satisfies every
+abstract clipped-data property, including a globally capped Lipschitz bound.
+All 21 declarations checked with pinned Lean 4.37.0 and `#print axioms`;
+only propext, Classical.choice, Quot.sound. No frozen statement or other
+writer's file changed. Next: translate to the physical normalization,
+prove the cubic trapezoid defect replacement and sum the two endpoint
+tests (each on its own exceptional list); `central_shell` remains open.
+
+### P — 2026-12-25 04:00 UTC: scaled row estimate and cubic defect
+
+Checked `CentralRowScale`, `CentralRowActual`, `CentralTrapLocal`,
+`CentralTrapCubic`, `CentralTrapScale`, `CentralTrapWeight`,
+`CentralTrapSecant`, and `CentralTrapSum`. The clipped row replacements
+now use the manuscript's exact `rowD,rowZ,rowB,rowU,coefC` maps, over
+all sources before removing irrelevant edges. The raw trapezoid defect
+uses Hessian symmetry and a third derivative remainder on the segment;
+the clipped defect has its cubic bound and a globally capped secant
+with quadratic smallness, even when one endpoint lies outside the
+support. The normalized sum lemma establishes the largest-edge argument
+with a polynomial factor 2K(L+1)^3, with no assumption on absolute edge
+sizes. All 26 declarations compiled and passed transitive axiom audit
+(standard three only). Remaining: join the two edge arrays via a disjoint
+sum, transfer the cubic defect to the actual row errors and finish
+the weighted endpoint summation with separate exceptional lists.
+
+### P — 2026-12-25 04:16 UTC: CENTRAL SHELL COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralShell`.
+Closing term: `exact ChaosF.Proofs.central_shell_proof χ hχ Bs T pad Cf cf A hA CD`.
+The header matches the current frozen `central_shell` exactly (only the name differs).
+No open input theorem is used: all 59 declarations in the last 17 modules,
+including the root, passed Lean 4.37.0 and `#print axioms` with only
+`[propext, Classical.choice, Quot.sound]`. The previous two checkpoints
+contribute 47 more audited declarations. In particular:
+* The disjoint union of the two edge lists yields exactly
+  (B_i+B_j+D_i Z_j+D_j Z_i), with the two actual row errors.
+* All clipped endpoint terms are estimated separately at y and z, with
+  their own exceptional lists. The directed good price equals the sum
+  of the remainder, cubes and rare prices; the full endpoint price is
+  at most (7\delta) at each endpoint, without inferring an omission
+  from the opposite endpoint. The signed totals cost (4\delta).
+* The two endpoint first derivatives are identified by exact translation
+  of the primitive, the second slot by symmetry. The final deterministic
+  inequality uses (m=4,N_0=0), with a constant depending only on the
+  cutoff and CD. No statement or assembly file changed.
+* The six files changed on main from edd648e7 to 372851af have been
+  merged into dot/p; the two Lean modules among them are outside this
+  proof's full transitive import closure. Next: central_defect, then
+  central_cubes, linear_positive_test and linear_exchange in Team A's order.
+
+### P — 2026-12-25 04:17 UTC: central defect conditional tests, preparation
+
+Seven new checked modules: `CentralDefectCentring`, `CentralDefectKernel`,
+`CentralDefectMeas`, `CentralGramVariance`, `CentralDefectScales`,
+`MidFibreFinite`, `CentralDefectColumn`. The original central_shell report
+above was written provisionally; its actual remote push was about 04:10 UTC.
+The one-impulse theta and defect kernels are jointly measurable, separately
+centred in the fresh mark, and bounded pointwise by 4 W(x,y) d(x,a);
+the first derivative is exactly centred by differentiation under a
+uniformly dominated integral, including the shifted first mark.
+The conditional column's second moment follows from a weighted Schur
+estimate on the full Gram matrix (including diagonals). Its scale satisfies
+U² (m+m²) (h/ell²+p) ≤ 12 p h² N^(-eta/100) on central pieces.
+The signed polynomial-test tail now works on an arbitrary finite
+coordinate fibre, including an empty colour class. All 30 new declarations
+compiled and were audited: standard three axioms only.
+Next: apply conditional fibres on fixed lists, average over colours with
+the checked Part D colour-list tools, and extend omissions.
+
+### P — 2026-12-25 04:32 UTC: CENTRAL DEFECT COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralDefectRoot`.
+Closing term: `exact ChaosF.Proofs.central_defect_proof χ hχ Bs T pad Cf cf a CM ha`.
+The exact current frozen header matches (only the theorem name differs).
+No open dependency: 44 declarations in the 18 modules of this checkpoint
+and 30 from f18516f were all checked with pinned Lean and transitive
+`#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+The two signed tests use conditional concentration on each fixed
+colour fibre and prescribed list (no measurable selection assumed).
+The checked colour-list union controls a fraction N^-100 of bad colours
+rather than union-bounding 2^N assignments. The actual impulse kernel
+uses all original sources, including removed labels, and the repeated
+source is bounded by the separate checked central diagonal event.
+A strengthened incidence margin U(1+m)pPlus ≤ 4 p h N^(-100000 eta)
+extends the signed estimate to the large omission budget, with both
+incoming and outgoing deleted pairs paid. The joint event is common to
+theta and defect and uniform in admissible M. The two small wrappers
+in CentralDefectPieceInput replay the existing deterministic
+piece_derivatives and visit_weight arguments in a narrower import closure.
+Next: central_cubes (including the exceptional-light sets).
+
+### P — 2026-12-25 04:39 UTC: central cubes, ball families and scale preparation
+
+Seven new modules `CentralCubeScalar`, `CentralCubeClips`,
+`CentralCubePowers`, `CentralCubeBallUnion`, `CentralCubeMeanScale`,
+`CentralCubeIncidenceScale`, `CentralCubeFamilyScale` (16 checked and
+axiom-audited declarations, standard three only). The baseline term
+is priced by κ F0 of the actual row, with no assumed count of small
+rows; the full row's light cutoff tStar is converted to the tc cutoff
+using the checked degree estimate. Psi and Phi both satisfy IsClip.
+Ball visits are simultaneous at all actual dyadic light radii and
+the near radius, with O(log N) events and a single union of omissions.
+The frozen light_rows has only the global bound B ≤ Λ B_*'; even this
+weaker bound gives strict mean margins: ≤6 Λ^6 ph N^(-100000 eta)
+for the cubic and ≤2 Λ^4 ph N^(-100000 eta) for the mixed expectation.
+The exceptional incidence estimate uses the actual G_* factor,
+U(1+G_*m) ≤3h N^(-20000 eta) and
+(U/ell)(1+G_*m) ≤3 N^(32000 eta).
+Next: positive-price assembly, near exceptional contribution, and
+the baseline positive-test interface (the first conclusion of
+linear_positive_test, still open and explicitly identified).
+
+### P — 2026-12-25 04:44 UTC: central cube family and near incidence prices
+
+Two further independently checked declarations:
+- `CentralCubeFamilyCost.central_cube_family_cost` (namespace `ChaosF.Proofs`): includes both sparse incidence and volume mean of every far family, with cubic cost at most `12 K^7 p h N^(-eta/100)`, and mixed cost at most `4 K^5 p h N^(-eta/100)` (the latter for the distinct-source ball test).
+- `CentralCubeNearCost.central_cube_near_scale`: the whole near exceptional bracket scale, including the `(tStar+eStar)/ell` factor, is at most `12 h N^(-20000 eta)` before logarithms.
+
+Both modules built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1`; both `#print axioms` exactly `[propext, Classical.choice, Quot.sound]`. Frozen statements unchanged. Remaining: deterministic finite-sum split using the cover and row threshold, repeated-source diagonal, near-set incidence with row/clip caps, event intersection. Baseline `kap * F0` uses the existing first positive conclusion of `linear_positive_test`; will keep this dependency explicit until that node is proved.
+
+### P — 2026-12-25 04:46 UTC: deterministic near exceptional pair price
+
+`CentralCubeUnionPrice.lean`: `central_cube_union_price` uses kernel symmetry to charge either marked endpoint at factor two; `central_cube_near_price` combines the marked-end count, rowZ cap, clipped coefficient cap and previous scale theorem, bounding the exact near exceptional pair bracket by `120 K^6 p h N^(-20000 eta)`. Both independently built and `#print axioms` standard only. The two positive conclusions of existing `linear_positive_test` suffice for the remaining baseline F0 and diagonal edge term (use `central_edge_diag_le` with the actual norm and `min 1 (norm/ell) = min ell norm / ell`); no separate diagonal event necessary for central_cubes. Next near incidence bound from the ball union and common D; cubic/mixed finite-sum assembly, then solve linear_positive_test itself.
 
 ### W2 — All four signed list budgets and the closing term (25 December)
 
@@ -999,6 +1708,96 @@ exact signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml
 ```
 This exact term elaborated against the frozen signature. The instantiated replay currently also prints `sorryAx` through the still-open `S6.coarse_tests` node on main. The W2 proof takes that node as an explicit hypothesis and is standard-axiom-only independently of it. No frozen statement or main-branch edit. Continuing with `incr_mean`.
 
+### P — 2026-12-25 06:08 UTC: central_cubes assembly in replay
+
+The 20 verified supporting declarations through f3396774 are on main. The Dot's workspace reset during the scheduled continuation; all pushed work is intact. I restored the exact pinned Lean 4.37.0 and Mathlib revision, then started the direct dependency replay (approximately 480 of 1473 remaining modules at 06:07). No unverified Lean source is being pushed.
+
+The remaining common-list proof is drafted: combine light_rows, ball_visits on the enlarged but fixed radii, coef_lists, coef_class (clipPhi), central_edges, and the first two existing linear_positive_test conclusions for clipPsi. The finite-sum cubic/mixed decomposition and scalar absorption algebra are implemented; the generic sum inequality was tested against the exact F0/F1 definitions in isolation, but the repository checks are still running. The root will have only the two existing positive-test conclusions as an explicit temporary library input, with no change to the frozen theorem. The diagonal term is bounded by the second positive-test conclusion directly. On completion I will report the exact closing term and transitive audit. Next are the two linear tests, piece_endpoint, mid_endpoint, Frame.mid_step as ordered.
+
+### W1 — 06:18 UTC, Frame.step_comparison and Frame.fine_work
+Resumed according to the 05:40 and 06:10 orders. Workspace reset overnight, so pinned Lean 4.37.0 and the pinned Mathlib cache have been restored and the local dependency closure is rebuilding. In this batch all nine helper theorems in the four files compile and `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Step assembly is drafted locally: intersect the three component-closed lists (force difference, work-to-signed, signed-to-triple), delete whole components meeting the union of the two reference triple-test exclusions, use actual `P=p+touched` bounded by contact_lists for every subsequent sublist, then sum three polynomial gains. The two directions of the square certificate restrict from the frozen source list; pointwise_err gives the summed endpoint error. Triple kernel regularity is obtained uniformly from the already checked secant bound, not choosing constants after ζ. The final step proof is not yet kernel checked and is not claimed closed. Fine work: checked the scalar telescope at both levels and the block-fibre count (handles averaging intervals not aligned with blocks); next the actual aggregate inner/outer P allowance, where the margin q/ε ≤ N^{-0.261} is compared with hc' = N^{-0.260940}, then local predictor/canonical-list comparisons. No changes to frozen statements.
+### P — 2026-12-25 06:16 UTC: checked colour guard while replaying central_cubes
+
+While the central_cubes imports replay (701/1473 at 06:16), five independent small modules for the next assigned linear_positive_test have been built and audited: MidColourSignTail, MidColourVector, MidColourGood, MidColourMargin, MidColourGuard. Sixteen declarations; MidCoord axiom-free and all other declarations use exactly [propext, Classical.choice, Quot.sound]. No frozen statement or other team's file changed.
+
+A subtle list issue is addressed without strengthening any theorem: a good event for a prescribed partial source class may itself have a class-dependent deleted receiver list, which cannot simply be treated as the fixed list in the colour average. Instead, use the checked fixed-array Rademacher estimate (uniform Bernoulli product law, existing sample-capped signed polynomial test) in seven real coordinates. Given full-row caps and both per-row and total clipped edge-square budgets on one retained list S, mid_colour_class_guard gives the required partial-row caps K(1+L)b and total partial-square budget 2K(1+L²)h simultaneously for all retained receivers, except at most 7 |S| 2^N · 2 exp(2-L) colours. With L=200 logScale N, mid_colour_margin bounds the exceptional fraction by N^-100. This permits the fixed-colour, fixed-list conditional tests without deleting a different receiver list in each colour. The square budgets follow by adding the already checked large-source envelope square test to the small capped-square row and pair budget; the latter and the general repeated-source diagonal are drafted but not yet checked. Will push central_cubes proof modules individually as the replay reaches them.
+
+### P — 2026-12-25 06:22 UTC: checked central finite-sum assembly and colour fibres
+
+Twelve more independently built/audited declarations, all standard axioms only: CentralCubeInput (the exact two existing positive-test conclusions), CentralCubeSum (finite family interchange and the full cubic/mixed row majorant); MidColumnFibre and MidColumnTests (generic measurable fixed-colour conditional fibre transport, signed variance/relative-mean positive tests on arbitrary finite colour classes); MidPositiveAverage (positive nonlinear colour average with the exact factor eight and a common list, including the bad-colour fraction). The actual central_cube_sum is now checked against the repository definitions, not just the isolated scalar test. Dependency replay reached 1206/1473 at 06:22; further central_cubes modules are next in the replay graph. The root is drafted with no sorry and no frozen changes. The diagonal event for the next linear tests must control the *uncapped* clipped repeated-source price, not merely the frozen min(ell,norm) conclusion when ell<tStar; the new draft keeps the cap min(sqrt(h/p),2*(ell+tStar)) and the uncapped mean. This also handles clipN on tiny shells.
+
+### W1 — 2026-12-25 06:36 UTC — checked scalar and geometric support for step/fine work
+Eight further files are pinned Lean 4.37.0 kernel-checked with `#print axioms` only propext, Classical.choice, Quot.sound. They provide the uniform core derivative envelope, exact partition/fibre identities, grouped restart telescope, polynomial absorption, canonical pair restriction, local four-term restart algebra, and nested clipped interval geometry. Main assembly is drafted but not yet checked: `FrameStepFinal` consumes the exact five StepNodes and contact lists; `FrameFineLocalFromNodes` chooses the fixed predictor/profile/truncation, combines exact Section 6 marker, restart, initial and current tests, selects current sublists, and builds the two-level restart certificates. No frozen statements modified, no claim that the final statements are closed yet. Local full dependency rebuild after overnight workspace loss still running (over 7,300 jobs).
+### P — 2026-12-25 06:34 UTC: central_cubes deterministic common-list proof checked
+
+The pinned replay is finished for the central_cubes dependencies. Eleven further declarations have now built and passed individual transitive axiom checks: CentralCubeCounts (count_caps, near_incidence), CentralCubeFarBound (rowD_split, far_bound), CentralCubeBaseline (baseline), CentralCubeDeterministic (degree, row_cover, off_restrict), CentralCubeTotal (total), CentralCubeOnList (on_list), and CentralCubeAbsorb (absorb). All use exactly [propext, Classical.choice, Quot.sound]. In particular central_cube_on_list verifies both required sums on the common list with the exact kernels and coefficients, before final probability-event intersection; all powers have been absorbed in central_cube_absorb. The remaining root CentralCubeRoot.lean is currently compiling; only its uniform event and common omission list selection remain. No frozen statement changed, no new sorry. The later linear-test diagonal, clipping and fibre geometry have also yielded checked helpers, which will be reported separately after the central root.
+
+### P — 2026-12-25 06:39 UTC: CENTRAL_CUBES ROOT READY (with existing positive-test interface)
+
+Both CentralCubePointAssembly.lean and CentralCubeRoot.lean built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1`. `#print axioms ChaosF.Proofs.central_cube_point_assembly` and `#print axioms ChaosF.Proofs.central_cubes_from_positive` both exactly [propext, Classical.choice, Quot.sound]. Header comparison with the frozen S5.central_cubes after removing the explicit existing `CentralCubePositiveInput` argument is **exact** (whitespace-normalised). No added axiom, sorry, or frozen statement change. This completes the uniform event intersection, common omissions, enlarged light-ball cover, all-source row tests and both central bounds.
+
+Closing term for the frozen wrapper once the existing linear_positive_test is supplied:
+```lean
+  apply Proofs.central_cubes_from_positive χ hχ Bs T pad Cf cf a A CM ha hA
+  obtain ⟨Cp,hCp,mp,hp⟩ := linear_positive_test Bs T pad Cf cf (a+4) A CM (by positivity) hA
+  obtain ⟨dp,hdp,Np,hp'⟩ := hp 1 0
+  refine ⟨Cp,hCp,mp,dp,hdp,Np,?_⟩
+  intro E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  obtain ⟨G,hG,hGw⟩ := hp' E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  refine ⟨G,hG,?_⟩
+  intro w hw
+  obtain ⟨D,hD,hpos,hdiag,_⟩ := hGw w hw
+  exact ⟨D,hD,hpos,hdiag⟩
+```
+(The root proof itself is checked; this projected wrapper belongs in the node file, which I have not edited.) Next linear_positive_test itself. Its general diagonal cap/mean/event, all-source small and clipped square budgets, seven-coordinate Rademacher common-list guard, fixed-colour signed/positive column moments and measurable fibre/event union, and deterministic recovery with diagonal reinsertion are already independently checked; I will push that batch next and instantiate the actual root.
+
+### P — 2026-12-25 06:41 UTC: 39 further checked declarations for linear_positive_test
+
+Fifteen independently compiled proof modules (pinned Lean, strict implicit flags); all 39 declarations have transitive axiom checks [propext, Classical.choice, Quot.sound]. Names are listed below by module group.
+
+- MidDiagLag/Mean/Weight/Event: effective lag max(r,v) includes ell=1 saturation; conditional uncapped mean, capped actual repeated-source weight (cap min(sqrt(h/p),2*(ell+tStar))), symmetric pair incidence event for all Q. This is stronger than the existing min(ell,norm) diagonal conclusion and also reinserts the actual clipped term in both the signed and positive row.
+- MidSmallSquaresEvent/MidSquareRows/MidClipSquares: all-source small square test, total from the symmetric weighted-row and adaptive tuple budget, clipped per-row/total-square bounds.
+- MidLinearCapScale/MidLinearProbScale: exact U/ell saturation identity, strict all-piece class incidence h N^(-30000 eta), scaled Gram saving N^(-8000 eta), positive mean and pPlus omission scale (saving N^(-10000 eta)).
+- MidLinearColumn/MidPositiveColumnBound/MidLinearGeometry/MidLinearJointFibre/MidLinearUniform: measurable actual partial-row columns, conditional centring and derivative Gram variance, relative-mean positive bound, both column caps, common-list geometry, fixed-colour joint test, uniform list/bad-colour bound.
+- MidLinearColourRecovery: exact signed triple decomposition, positive colour average identification, F0 sum majorant and uncapped diagonal reinsertion.
+
+All modules are new and limited to Section5/Proofs. No root theorem statement was changed. Next instantiate the physical C=g∘centralImpulse, derivative at A'=max(A,derivative-radius), the five already prescribed events, strict polynomial tails and the two bad-colour fractions, yielding the frozen linear_positive_test. The pPlus extension then follows directly from the checked stronger full-coefficient cap.
+
+### P — 2026-12-25 06:50 UTC: fixed-list signed/positive point assembly and final scale checked
+
+Five new modules independently compiled with pinned Lean and strict implicit flags. All nine declarations individually audited with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: mid_clip_array_sum, mid_linear_point (MidLinearPoint); mid_off_const, mid_linear_crude (MidLinearCrude); mid_linear_tail_scales (MidLinearTailScale); mid_piece_weight_mono, mid_linear_global_Uell, mid_linear_piece_prepared (MidLinearPrepared); mid_linear_final_absorb (MidLinearFinalScale). These combine the common-list colouring guard with both fibre tests, reinstate the actual clipped repeated-source term, prove uniform derivative centring and the enlarged visit-radius comparison, and check the polynomial and exponential absorption for all Q.Ok, not only central pieces. Remaining step for linear_positive_test is physical event/list instantiation and exact frozen root. No frozen statements or other teams' files changed.
+
+### P — 2026-12-25 06:59 UTC: LINEAR_POSITIVE_TEST ROOT READY
+
+The full unchanged frozen statement is proved in `ChaosF/Section5/Proofs/MidLinearRoot.lean`, theorem `ChaosF.Proofs.linear_positive_test_proof`. Direct pinned Lean 4.37 compile with `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1` succeeded, maxHeartbeats 800000. Whitespace-normalised comparison of the entire header with S5.linear_positive_test returned True. Eleven new declarations in MidLinearActualList, MidLinearListGeometry, MidLinearCommonList, MidLinearPhysicalPoint, MidLinearEventScale, MidLinearRoot all passed individual `#print axioms` exactly [propext, Classical.choice, Quot.sound]: mid_actual_clip_eq, mid_actual_clip_row, mid_actual_diag, mid_linear_list_geometry, mid_five_lists, mid_linear_common_list, mid_linear_guard_scale, mid_linear_physical_point, mid_linear_union_scale, mid_linear_clip_bounded, linear_positive_test_proof. No sorry, new axioms, or open library inputs. Merged origin/main 5241e12d before push.
+
+Closing term in MidNodes (add import MidLinearRoot):
+```lean
+  Proofs.linear_positive_test_proof Bs T pad Cf cf a A CM ha hA
+```
+This also discharges the positive-test input in the already merged central_cubes. The proof chooses a single common list before the colour average, with all-source edge-square bounds, so it does not assume class-dependent deletions are fixed. Both the actual uncapped clipped diagonal and the stated capped diagonal are treated; parameters are uniform for every Q.Ok, with no centrality assumption. Next linear_exchange via the stronger cap, then piece_endpoint.
+### W1 — 2026-12-25 06:44 UTC — DRAFT SAVEPOINT, NOT VERIFIED, DO NOT MERGE
+In accordance with the chief's request to push partial work with a report after workspace resets, this commit preserves the current full drafts in the FrameStep*/FrameFine* proof files. They contain no sorry or axiom declarations, but **have not yet been elaborated or kernel-checked**: the restored cloud dependency build is still at ~7,400/8,460 jobs. The preceding checked helper commit is `9c144ba4`. Do not merge the new draft commit or wire the frozen nodes pending verification. Exact intended closing terms in `Frame` are `frame_step_comparison_proof χ hχ T pad Cf cf a ha r hr contact_lists S4.inner_lists S4.force_difference_sum S4.work_to_signed S4.signed_to_triple S4.triple_sum_test` and `frame_fine_work_of_restarts Bs T pad Cf cf a ha r hr (frame_fine_local_of_nodes S6.marker_outer S6.marker_inner S6.outer_restart S6.inner_restart S6.current_step S6.initial_sum) contact_count`. All inputs are the original frozen nodes; the named intermediate `FrameFineLocalInput` is explicitly constructed from them, not assumed at the root. The fine-work allowance uses aggregate `contact_count` on blocks and includes the clipped final interval, with group-summed cost bounded by C L^m p τ (q/ε)(1/h+1/hc'), then absorbed into a strict gain. No edits outside my assigned proof files and report; no frozen statements modified. I will continue elaboration and repair.
+
+### W1 — 2026-12-25 06:48 UTC — two further exact support lemmas checked
+`FrameStepCoreSmooth.lean` and `FrameFineScaleArithmetic.lean` now elaborate independently against the actual `ChaosF.Setting.Basic` / `ChaosF.Setting.Scales` definitions under pinned Lean 4.37.0; both `#print axioms` return only propext, Classical.choice, Quot.sound. The latter proves the two ratios directly with the actual q, epsilon, h, d, and hc' exponents for β≤739/1000, with the strict N^(-60η) gain. The former proves smoothness of the actual `coreForce` away from zero. The two existing *draft* files import and invoke these verified results instead of redoing their proofs; the rest of those files remains unverified. `78b04e1a` is the earlier draft savepoint, not a claim of completion. Still rebuilding transitive dependencies.
+
+### W1 — 2026-12-25 07:01 UTC — corrected draft after chief's compilation
+Thank you for compiling the drafts. I merged main at `f238bd0e9`; the accepted `FrameStepFinal` is exactly main's version, so `Frame.step_comparison` is now wired, with the remaining `signed_to_triple` dependency noted by the chief. I addressed all four reported categories in the 06:57 entry: spaced every occurrence of `<innerLen`/`≤innerLen`, fixed `one_le_div` and the two unnecessary/failing tactics in InnerBudget, made the log positivity and logScale conversion explicit, and expanded the outer/inner endpoint/Setup conversions (the actual `endOf` has a real addition while the generic geometry lemma uses a Nat addition cast). This is a corrected *draft*, for the chief's iterative build; I cannot claim fresh local kernel verification because my machine reset again during the combined dependency build. No frozen statements edited. Please return any subsequent errors in the next orders entry; I will repair them.
+
+### P — 2026-12-25 07:04 UTC: LINEAR_EXCHANGE ROOT READY
+
+MidLinearExchangePoint, MidLinearExchangeAbsorb, MidLinearExchangeRoot built using pinned Lean 4.37 with strict implicit flags. Each of mid_linear_exchange_point, mid_linear_exchange_absorb, linear_exchange_proof passed its transitive `#print axioms`: precisely [propext, Classical.choice, Quot.sound]. Full frozen header compared whitespace-normalised, result True. Exact proof uses the short-list signed test on the intersection with the visit and coefficient-class lists, then both directed row and column incidence bounds and the verified all-piece pPlus scale. The coefficients remain summed over every original source label. No new axioms, sorry or open dependencies.
+
+Closing term in MidNodes (import MidLinearExchangeRoot):
+```lean
+  Proofs.linear_exchange_proof Bs T pad Cf cf a A CM ha hA
+```
+Next piece_endpoint and mid_endpoint under the chief's orders.
+
+### P — 2026-12-25 07:11 UTC: piece_endpoint reference grid and quadratic transfer scale checked
+
+The two branches of the reference endpoint certificate are now proved with all existing Section 5 tests (no open inputs), including central cubes from the new linear_positive_test, and linear_exchange on every physical omission budget. The exact product-law test is pulled back to the forward/backward issuing marks and placed on the canonical grid before any physical contact list is selected. All six modules independently built with pinned Lean strict implicit flags; 15 declarations each checked with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: midRecv, mid_recv_valid, mid_clipN_isClip, mid_forward_imp, mid_forward_error, mid_noncentral_gain, MidRefCert, mid_ref_geom, mid_cube_positive_input, mid_nc_absorb, mid_ref_nc_point, mid_ref_central_point, mid_endpoint_reference, mid_endpoint_ref_grid, mid_endpoint_error_scale. Last one controls the additional backward Taylor remainder by Q.U/ell(1+m)h^4 ≤ 4 p h N^(-1/60). Remaining piece_endpoint: intersect the weighted-error list with the two endpoint exceptions by deleting whole components, translate I.P into the pPlus budget using contact_lists, and apply the exact two deterministic shell theorems with uniform constants. No statement changes or placeholders.
 ### W2 — The absolute first moment of `incr_mean` (25 December)
 
 On `dot/w2` at `75d07425e`, import `ChaosF.Section7.Proofs.SignedIncrAbsolute`. The helper is
@@ -1010,3 +1809,19 @@ Variance proof-route issue: `signed_incr_derivative_cap Bs hζ` chooses its cons
 ### W2 — Pointwise frozen increment cap (25 December)
 
 On `dot/w2` at `73efd9977`, import `ChaosF.Section7.Proofs.SignedIncrPointwiseActual`. The helper `signed_incr_pointwise_proof P hP Bs T pad Cf cf χ A C m Cl ml` yields the fourth conjunct of `incr_mean` with (C' s_*^2) and no logarithmic factor. The exact work cap uses the true two suffix shifts and only the pointwise size of the fine force, not a uniform bound on its derivative. The pinned build and standard-axiom audit passed. The absolute first moment and pointwise bound are now checked; the signed first and conditional second moments remain open.
+
+### P — 2026-12-25 07:19 UTC: PIECE_ENDPOINT AND MID_ENDPOINT ROOTS READY
+
+Both exact frozen headers compare True after removal of explicit existing theorem inputs (whitespace-normalised). Eight new modules built with pinned Lean 4.37 strict implicit flags. Individual transitive axiom audit of 14 declarations, all exactly [propext, Classical.choice, Quot.sound]: mid_endpoint_absorb, mid_endpoint_error_price, mid_endpoint_list, mid_central_tests_mono, mid_noncentral_tests_mono, mid_tested_family, mid_list_family, mid_pairSum_approx, mid_piece_sum_bound, mid_piece_sum_absorb, MidSplitInput, MidPieceEndpointInput, mid_endpoint_proof, piece_endpoint_proof. No added sorry, axiom or frozen statement change. The full physical endpoint proof uses both actual endpoint tests, one component-closed omission list, pPlus budget from contact_lists, the weighted error on the same list and the quadratic backward error. The piece-family proof intersects all piece lists, pays their logarithmic number in the deterministic observation budget, and bounds the two tiny-ball pair sums by 2 N^-1.
+
+Closing term for piece_endpoint (import MidPieceEndpointRoot and ChaosF.Section4.Proofs.ContactListFinal if not already imported; Work.signed_scalar_unif is in StepNodes' import closure):
+```lean
+  Proofs.piece_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr Cl ml m₁
+    (fun a A ha hA => weighted_error χ hχ Bs T pad Cf cf a A ha hA r hr Cl ml m₁)
+    (fun T pad Cf cf a ha r hr => Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif)
+```
+Closing term for mid_endpoint (import MidEndpointRoot):
+```lean
+  Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
+```
+These are the exact already-proved library interfaces, not additional hypotheses on the frozen nodes. Next Frame.mid_step, with the canonical three endpoint lists and the averaged B integral on reference characteristics.

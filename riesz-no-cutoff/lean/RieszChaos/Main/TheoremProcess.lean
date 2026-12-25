@@ -2,6 +2,8 @@ module
 public import RieszChaos.Main.ProcessData
 public import RieszChaos.Main.CovarianceDefect
 public import RieszChaos.Main.FieldPath
+public import RieszChaos.ProofsB.AdjointRepDefs
+public import RieszChaos.ProofsB.AdjointRep
 
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.ParticleFlow
@@ -176,18 +178,6 @@ theorem processJointPath_of_mem_collisionSet {α T : ℝ} {f : ℝ → Phase →
   have hnot : ¬ IsCollisionFree Z := fun hfree =>
     (isCollisionFree_iff_not_mem_collisionSet Z).mp hfree hZ
   classical simp [processJointPath, hnot]
-/-- A jointly continuous bounded representative of `U_t^*φ_t` for every
-`t ∈ [0,T]`, used to make the residual well-defined pointwise. -/
-structure AdjointRepresentative {α T : ℝ} {f : ℝ → Phase → ℝ}
-    (D : LinearisedData α T f) (φ : ProcessTest f T) where
-  ψ : ℝ → Phase → ℝ
-  continuousOn : ContinuousOn (Function.uncurry ψ)
-    ((processTimeInterval T) ×ˢ (Set.univ : Set Phase))
-  bounded : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ processTimeInterval T, ∀ z : Phase,
-    |ψ t z| ≤ C
-  ae_eq : ∀ t ∈ processTimeInterval T,
-    ψ t =ᵐ[vlasovMeasure f 0] adjointTestClass D φ t
-
 /-- **Open existence node (continuous adjoint representative).** Under the
 hypotheses of `theo:main`, the adjoint integral equation gives a jointly
 continuous bounded representative of `U_t^*φ_t`. -/
@@ -196,8 +186,8 @@ theorem exists_adjointRepresentative {α T : ℝ} {f : ℝ → Phase → ℝ}
     (hbase : BaseProfile α T f)
     (hstrong : shortProofThreshold ≤ α → StrongProfile α T f)
     (D : LinearisedData α T f) (φ : ProcessTest f T) :
-    Nonempty (AdjointRepresentative D φ) := by
-  sorry
+    Nonempty (AdjointRepresentative D φ) :=
+  ProofsB.exists_adjointRepresentative_proof hα1 hαmax hbase hstrong D φ
 
 /-- The uniform-in-probability residual at time `t`, evaluated with an
 explicit jointly continuous adjoint representative (TeX 207–208). -/

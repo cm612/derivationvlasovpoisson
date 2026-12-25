@@ -11,6 +11,9 @@ and `Y = ⟨n, ∫_u D²g(z_u) relV⟩ = r' H + P`, the pointwise identity is
 `F ⟨n, Δ velGrad⟩ = F ⟨n, ∫ D_x D_vg[relX]⟩ + F r' K + F ψ P + F (1-ψ) Y`, with `K = scalarK = ψ H`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

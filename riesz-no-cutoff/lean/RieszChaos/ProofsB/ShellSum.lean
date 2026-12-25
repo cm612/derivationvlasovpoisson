@@ -519,7 +519,7 @@ lemma continuousOn_score_comp (hbase : BaseProfile α T f)
     ContinuousOn (fun r : ℝ => velocityScore f r (Φ r 0 z)) (profileTimeInterval T) := by
   have h1 : ContinuousOn (fun r : ℝ => (r, Φ r 0 z)) (profileTimeInterval T) :=
     continuousOn_id.prodMk (pr_flow_time_continuousOn hframe z)
-  exact (pr_score_continuousOn hbase).comp h1 (fun r hr => ⟨hr, mem_univ _⟩)
+  exact (pr_score_continuousOn hbase.toC2).comp h1 (fun r hr => ⟨hr, mem_univ _⟩)
 
 lemma continuousOn_field_comp (hbase : BaseProfile α T f) (hα : IsRieszExponent α)
     (hframe : IsVlasovFrame α T f Φ) (z : Phase) :
@@ -748,7 +748,7 @@ lemma aeStronglyMeasurable_pulledBackFieldKernel_joint
     continuousOn_fst.prodMk hΦzC
   have hvelC : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => velocityScore f q.1 (Φ q.1 0 q.2.1)) S3 :=
-    (pr_score_continuousOn hbase).comp hmapVel
+    (pr_score_continuousOn hbase.toC2).comp hmapVel
       (fun q hq => ⟨hq.1, mem_univ _⟩)
   have hmapField : ContinuousOn
       (fun q : ℝ × (Phase × Phase) => (q.1, (Φ q.1 0 q.2.1).1)) S3 :=
@@ -795,8 +795,8 @@ lemma integrable_pulledBackFieldKernel
     constructor
     rw [Measure.restrict_apply_univ, Real.volume_uIoc]
     exact ENNReal.ofReal_lt_top
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨C, hC0, hC⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨C, hC0, hC⟩ := pr_field_bounded hbase.toC2
   have hAE := aeStronglyMeasurable_pulledBackFieldKernel_joint
     (α := α) (T := T) (f := f) (Φ := Φ) hbase hα hframe ha hb
   have hq_prof : ∀ᵐ q ∂((volume.restrict (Set.uIoc a b)).prod ρ),
@@ -1537,8 +1537,8 @@ theorem pulledBackFarKernel_timeIntegrated_bound
           (timeIntegratedKernel (pulledBackFarKernel α f Φ χ) 0 s) ∧
         kernelHSNorm (vlasovMeasure f 0)
             (timeIntegratedKernel (pulledBackFarKernel α f Φ χ) 0 s) ≤ C * s := by
-  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase
-  obtain ⟨C, hC0, hC⟩ := pr_field_bounded hbase
+  obtain ⟨B, hB0, hB⟩ := pr_score_bound hbase.toC2
+  obtain ⟨C, hC0, hC⟩ := pr_field_bounded hbase.toC2
   refine ⟨B * (1 + C), by positivity, fun s hs => ?_⟩
   have h0 : (0 : ℝ) ∈ profileTimeInterval T :=
     ⟨le_rfl, by linarith [ht.1, ht.2]⟩

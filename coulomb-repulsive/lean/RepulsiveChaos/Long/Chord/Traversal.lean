@@ -10,6 +10,8 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Order.Monotone
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

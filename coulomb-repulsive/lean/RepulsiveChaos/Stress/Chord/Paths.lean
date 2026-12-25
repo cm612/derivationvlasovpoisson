@@ -7,6 +7,9 @@ public import RepulsiveChaos.Stress.Chord.Weights
 /-! # Part C. Regularity of the scaled paths (blueprint items C1 to C6). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set
@@ -33,10 +36,7 @@ theorem intervalIntegrable_const_smul_real {E : Type*} [NormedAddCommGroup E] [N
 theorem dimForce_continuousOn (p : StressParams) :
     ContinuousOn (fun r => dimForce p r) (Ioi 0) := by
   unfold dimForce
-  refine continuousOn_const.mul (Continuous.comp_continuousOn continuous_min
-    (ContinuousOn.prodMk ?_ ?_))
-  · exact ContinuousOn.rpow_const continuousOn_id (fun x hx => Or.inl (ne_of_gt (mem_Ioi.mp hx)))
-  · exact ContinuousOn.rpow_const continuousOn_id (fun x hx => Or.inl (ne_of_gt (mem_Ioi.mp hx)))
+  exact continuousOn_const.mul (ProfileFamily.cont p.N p.sigma)
 
 /-- The non-self force terms of `dimAccel` are continuous on `[0, s] ⊆ [0, T]`, and the external
 force is integrable, so `t ↦ dimAccel p a t i` is interval integrable on `[0, s]`. -/

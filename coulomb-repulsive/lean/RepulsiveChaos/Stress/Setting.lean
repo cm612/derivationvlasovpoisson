@@ -3,6 +3,8 @@ module
 public import RepulsiveChaos.Infra.Convex
 public import RepulsiveChaos.Infra.Coarea
 public import RepulsiveChaos.Infra.Scales
+public import RepulsiveChaos.Infra.Profile
+public import RepulsiveChaos.Infra.ProfilePrimitive
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section
@@ -34,8 +36,15 @@ def StressParams.Valid (p : StressParams) : Prop :=
   0 ≤ p.extBound ∧ (p.k : ℝ) + p.T ≤ (p.N:ℝ)^p.D ∧
   (p.k : ℝ)*p.lam ≤ (p.N:ℝ)^(-p.delta)
 
+section Profile
+variable [ProfileFamily]
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+
+/-- The dimensionless pair force `lam * g(r)`; `g` is the radial profile of the ambient `ProfileFamily`
+(Part D: `min (r^(1-sigma)) (r^(-2))`, see `RepulsiveChaos.minFamily`). -/
 noncomputable def dimForce (p : StressParams) (r : ℝ) : ℝ :=
-  p.lam * min (r^(1-p.sigma)) (r^(-2:ℝ))
+  p.lam * ProfileFamily.g p.N p.sigma r
 
 noncomputable def dimStress (p : StressParams) (r : ℝ) : ℝ := r * dimForce p r
 
@@ -344,15 +353,123 @@ theorem velocityWeight_continuous : Continuous velocityWeight := by
 theorem dimForce_nonneg {p : StressParams} (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 ≤ r) :
     0 ≤ dimForce p r := by
   unfold dimForce
-  exact mul_nonneg hlam (le_min (Real.rpow_nonneg hr _) (Real.rpow_nonneg hr _))
+  exact mul_nonneg hlam (ProfileFamily.nonneg _ _ _ hr)
 
 theorem dimForce_continuousOn (p : StressParams) : ContinuousOn (dimForce p) (Ioi 0) := by
   unfold dimForce
-  have h1 : ContinuousOn (fun r : ℝ => r ^ (1 - p.sigma)) (Ioi 0) :=
-    continuousOn_id.rpow_const (fun x hx => Or.inl (ne_of_gt hx))
-  have h2 : ContinuousOn (fun r : ℝ => r ^ (-2 : ℝ)) (Ioi 0) :=
-    continuousOn_id.rpow_const (fun x hx => Or.inl (ne_of_gt hx))
-  exact continuousOn_const.mul ((continuous_fst.min continuous_snd).comp_continuousOn (h1.prodMk h2))
+  exact continuousOn_const.mul (ProfileFamily.cont p.N p.sigma)
+
+theorem dimForce_clamp_measurable (p : StressParams) : Measurable fun r : ℝ => dimForce p (max 0 r) := by
+  refine measurable_of_continuousOn_compl_singleton (0 : ℝ) ?_
+  intro r hr
+  have hr' : r ≠ 0 := hr
+  rcases lt_or_gt_of_ne hr' with h | h
+  · have : (fun r : ℝ => dimForce p (max 0 r)) =ᶠ[nhds r] fun _ => dimForce p 0 := by
+      filter_upwards [Iio_mem_nhds h] with x hx
+      simp [max_eq_left (le_of_lt (show x < 0 from hx))]
+    exact (continuousAt_const.congr this.symm).continuousWithinAt
+  · have hc : ContinuousAt (dimForce p) (max 0 r) := by
+      rw [max_eq_right h.le]
+      exact (dimForce_continuousOn p).continuousAt (Ioi_mem_nhds h)
+    exact (hc.comp (continuousAt_const.max continuousAt_id)).continuousWithinAt
+
+/-- `G(r) = ∫_0^r g` for the profile of `p` (Part D: `r^(2-σ)/(2-σ)` for `r ≤ 1`). -/
+noncomputable def corrG (p : StressParams) (r : ℝ) : ℝ := profPrim (ProfileFamily.g p.N p.sigma) r
+
+/-- `c₀ = 1 + ∫_0^1 g` (Part D: `1 + 1/(2-σ)`). -/
+noncomputable def corrC0 (p : StressParams) : ℝ := profC0 (ProfileFamily.g p.N p.sigma)
+
+/-! ### Consequences of the profile contracts (used instead of the explicit `min`) -/
+
+theorem dimForce_eq_of_le {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1) {r : ℝ}
+    (hr0 : 0 < r) (hr : r ≤ 3 / 4) : dimForce p r = p.lam * r ^ (1 - p.sigma) := by
+  unfold dimForce
+  rw [(ProfileFamily.spec p.N p.sigma hσ0 hσ1).inner r hr0 hr]
+
+theorem dimForce_eq_of_one_le {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1) {r : ℝ}
+    (hr : 1 ≤ r) : dimForce p r = p.lam * r ^ (-2 : ℝ) := by
+  unfold dimForce
+  rw [(ProfileFamily.spec p.N p.sigma hσ0 hσ1).outer r hr]
+
+theorem dimForce_pos {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 < p.lam) {r : ℝ} (hr : 0 < r) : 0 < dimForce p r := by
+  unfold dimForce
+  exact mul_pos hlam ((ProfileFamily.spec p.N p.sigma hσ0 hσ1).pos r hr)
+
+/-- Upper comparability with the envelope `min (r^(1-σ)) (r^(-2))`. -/
+theorem dimForce_le_env {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 < r) :
+    dimForce p r ≤ ProfileFamily.Cg * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ))) := by
+  unfold dimForce
+  have := (ProfileFamily.spec p.N p.sigma hσ0 hσ1).le_env r hr
+  nlinarith [mul_le_mul_of_nonneg_left this hlam]
+
+/-- Lower comparability with the envelope. -/
+theorem env_le_dimForce {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 < r) :
+    (ProfileFamily.Cg)⁻¹ * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ))) ≤ dimForce p r := by
+  unfold dimForce
+  have := (ProfileFamily.spec p.N p.sigma hσ0 hσ1).env_le r hr
+  nlinarith [mul_le_mul_of_nonneg_left this hlam]
+
+theorem dimForce_le_pow {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 < r) :
+    dimForce p r ≤ ProfileFamily.Cg * (p.lam * r ^ (1 - p.sigma)) :=
+  (dimForce_le_env hσ0 hσ1 hlam hr).trans
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (min_le_left _ _) hlam)
+      (zero_le_one.trans ProfileFamily.one_le))
+
+theorem dimForce_le_inv_sq {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 < r) :
+    dimForce p r ≤ ProfileFamily.Cg * (p.lam * r ^ (-2 : ℝ)) :=
+  (dimForce_le_env hσ0 hσ1 hlam hr).trans
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (min_le_right _ _) hlam)
+      (zero_le_one.trans ProfileFamily.one_le))
+
+theorem dimForce_le_Cg_lam {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 ≤ r) : dimForce p r ≤ ProfileFamily.Cg * p.lam := by
+  rcases hr.eq_or_lt with h | h
+  · subst h
+    unfold dimForce
+    rw [ProfileFamily.zero _ _ hσ1.ne]
+    have := ProfileFamily.one_le
+    nlinarith [mul_nonneg hlam (zero_le_one.trans this)]
+  · refine (dimForce_le_env hσ0 hσ1 hlam h).trans ?_
+    have hC := zero_le_one.trans ProfileFamily.one_le
+    have hm : min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)) ≤ 1 := by
+      by_cases h1 : r ≤ 1
+      · exact (min_le_left _ _).trans (Real.rpow_le_one h.le h1 (by linarith))
+      · exact (min_le_right _ _).trans (Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num))
+    nlinarith [mul_le_mul_of_nonneg_left hm hlam, mul_nonneg hC hlam]
+
+/-- `r * dimForce p r ≤ Cg * lam`: the stress is bounded. -/
+theorem dimForce_mul_le_Cg {p : StressParams} (hσ0 : 0 < p.sigma) (hσ1 : p.sigma < 1)
+    (hlam : 0 ≤ p.lam) {r : ℝ} (hr : 0 < r) :
+    r * dimForce p r ≤ ProfileFamily.Cg * p.lam := by
+  have hC : 0 ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
+  rcases le_total r 1 with h | h
+  · have h1 := dimForce_le_pow hσ0 hσ1 hlam hr
+    have h2 : r * r ^ (1 - p.sigma) ≤ 1 := by
+      have : r ^ (1 - p.sigma) ≤ 1 := Real.rpow_le_one hr.le h (by linarith)
+      nlinarith [Real.rpow_nonneg hr.le (1 - p.sigma)]
+    calc r * dimForce p r ≤ r * (ProfileFamily.Cg * (p.lam * r ^ (1 - p.sigma))) :=
+          mul_le_mul_of_nonneg_left h1 hr.le
+      _ = ProfileFamily.Cg * p.lam * (r * r ^ (1 - p.sigma)) := by ring
+      _ ≤ ProfileFamily.Cg * p.lam * 1 :=
+          mul_le_mul_of_nonneg_left h2 (mul_nonneg hC hlam)
+      _ = ProfileFamily.Cg * p.lam := by ring
+  · have h1 := dimForce_le_inv_sq hσ0 hσ1 hlam hr
+    have h2 : r * r ^ (-2 : ℝ) ≤ 1 := by
+      rw [show (-2 : ℝ) = -1 + -1 by norm_num, Real.rpow_add hr, Real.rpow_neg_one]
+      field_simp
+      nlinarith
+    calc r * dimForce p r ≤ r * (ProfileFamily.Cg * (p.lam * r ^ (-2 : ℝ))) :=
+          mul_le_mul_of_nonneg_left h1 hr.le
+      _ = ProfileFamily.Cg * p.lam * (r * r ^ (-2 : ℝ)) := by ring
+      _ ≤ ProfileFamily.Cg * p.lam * 1 :=
+          mul_le_mul_of_nonneg_left h2 (mul_nonneg hC hlam)
+      _ = ProfileFamily.Cg * p.lam := by ring
+
 
 theorem spaceTimeVector_continuous {d : ℕ} :
     Continuous (fun q : ℝ × Space d => spaceTimeVector q.1 q.2) := by
@@ -670,5 +787,7 @@ theorem action_facts {n d : ℕ} (p : StressParams) (a : StressPaths n) (ha : St
     ae_restrict_of_forall_mem measurableSet_Icc (fun τ hτ => hnn b hb τ)
   rw [← ofReal_integral_eq_lintegral_ofReal hint hnn']
   exact ENNReal.ofReal_lt_top
+
+end Profile
 
 end RepulsiveChaos
