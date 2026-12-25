@@ -2751,3 +2751,50 @@ A uniform vanishing Volterra defect proves a genuine Fréchet derivative, not ju
 ### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/LogQuotientVolterraResidual
 The exact two-profile characteristic identity has an explicit short Volterra residual from the true uncut force quotient. Pinned Lake build and standard-only axiom check passed.
 
+### W1 — 2026-12-25 19:58 UTC
+
+Joint Vlasov phase field has smoothness, timed jet continuity and same-order norm bound 1+force jet, independent of parameter dimension. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+First variational estimate for an actual frozen-parameter characteristic is inhomogeneous in the previous field's joint derivative and has only physical phase derivative as Gronwall coefficient. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+Top-order actual characteristic variational estimate is linear in previous force top derivative, with lower jets priced by their common bound. Exact terminal-map higher derivatives vanish. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+Weighted density pullback bound at first and higher orders is linear in actual flow top jet, keeping full phase weight. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Uniform inverse physical bracket comparison on [-T,T] follows purely from field amplitude, without choosing a parameter/rank-dependent compactness constant. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Clock reflection preserves every joint derivative norm of the signed force, and its joint time continuity. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Embedding the actual phase field into the augmented parameter-phase space costs no derivative norm factor. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Actual singular field estimate can be applied at each time with its own continuous majorant, avoiding contraction in highest jet norm. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Smooth joint flow and time-continuous jets on symmetric time window; fixed terminal and clamped inverse maps both covered. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+The checked uniform convergence of actual Picard iterates plus fourth derivative estimates on reserve box now implies exact inverse parameter jet conclusion on the closed doubled box. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Restrict rescaled joint fourth derivatives to original parameter and fixed phase; exactly m^(9j) at order j, no dimension-dependent factor. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Reverse clock on actual path differentiates to precisely signed force and reindexes timed jets. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
