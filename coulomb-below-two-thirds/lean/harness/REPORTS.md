@@ -1551,3 +1551,20 @@ exact ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
 Also included five isolated preparatory modules for subsequent linear tests: MidColour, MidColourPositive, MidPositiveTail, MidFibre, MidFibreTails. These prove the exact distinct triple colouring factor eight, the complementary-colour nonlinear positive comparison, the relative-mean nonnegative sample-capped fibre tail (threshold 2 mean+extra), the two-sided signed polynomial tail, and uniform fibre-to-product probability transfer. Together with the six noncentral files, 27 declarations pass the separate transitive axiom audits (/tmp/NoncentralAndColourAxioms.lean and /tmp/NoncentralShellAxioms.lean).
 
 Regarding the rebuild: no stress theorem is used by the noncentral proof. The dependency is inherited through MidDefs → StepDefs → FrameDefs → MixedDefs → WorkBounds → WkRescale → RepulsiveChaos.Long.Endgame. This is why the merge required replaying a large transitive closure. Follow-up: central_shell first as ordered.
+
+### P — 2026-12-25 03:54 UTC: central-shell endpoint algebra and normalized row replacements
+
+Checked six new isolated modules `CentralEndpointIdentity`, `CentralClipScalar`,
+`CentralClipRow`, `CentralClipError`, `CentralClipConcrete`, and
+`CentralClipDataConcrete` in `Section5/Proofs`. The exact trapezoid endpoint
+identity retains the mixed cross terms; their absolute estimate retains
+the sum of the two endpoint weights. The normalized row replacements hold
+with constants 514 C Λ² and 1030 C Λ³ for the clipped weight and first
+variation, plus the capped norm bound. The row error is
+min(1,R)+F1(u)+min(1,u)D+B. The concrete smooth cutoff satisfies every
+abstract clipped-data property, including a globally capped Lipschitz bound.
+All 21 declarations checked with pinned Lean 4.37.0 and `#print axioms`;
+only propext, Classical.choice, Quot.sound. No frozen statement or other
+writer's file changed. Next: translate to the physical normalization,
+prove the cubic trapezoid defect replacement and sum the two endpoint
+tests (each on its own exceptional list); `central_shell` remains open.
