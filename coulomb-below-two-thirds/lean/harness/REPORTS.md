@@ -2711,3 +2711,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_split` keeps the positive Ww factor and separates light row mass from heavy columns at τ². Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — bound direct pair incidence on the hatted array
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_pair_degree` uses hatted components for the degree while the exact hit and pair weight live on the reconstructed array. Pinned build and transitive standard-axiom audit passed.
+
