@@ -2918,3 +2918,7 @@ Translated three-label event `w2_hat_near_triple_class` with unchanged exponents
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearEvent
 
 Joint translated near event `w2_hat_near_event_all`; one union, confidence and only logarithmic rescaling. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearPointwise
+
+Exact translated weighted near reduction `w2_hat_near_pointwise`; frozen past prices and physical graph on reconstructed configurations. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
