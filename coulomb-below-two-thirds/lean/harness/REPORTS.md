@@ -1433,3 +1433,22 @@ exact ChaosF.Proofs.frame_stop_removed_proof
   ζ hζ β hβ T pad Cf cf hT hpad
 ```
 The outer input is already proved unconditionally (c9ca78d). Near_work is the only remaining open mathematical input for this root. Next: near_work interface assembly.
+
+### P — Frame.near_work assembly COMPLETE from five exact frozen inputs
+
+Ten new independently checked modules FrameNearLists, FrameNearPartition, FrameNearKernels, FrameNearWorkSplit, FrameNearSum, FrameNearTested, FrameNearAssembly, FrameNearInputs, FrameNearFinish, FrameNearWork. The common list on each inner step is the intersection of the four certified lists: component closure and avoidance are inherited, each original component-size cap is retained separately (use the minimum for the intersection), and missing budgets add. The common C',m' are selected before the sublist-dependent onsets. The near kernel splits exactly into mid+fine because the fine difference vanishes beyond ρ≤τ. Its centred work splits exactly by genuine integrals. The middle primitive telescopes on the actual clipped partition including the last shortened step, and the fine groups with index j/(nAvg*nInner) cover the inner steps. The two partition-count bounds are m*h≤2(T+1) and g*τ≤2T+3; no unproved equality of step lengths. The five Tested events are taken at confidence a+4 and combined. All rates are absorbed with half the least of the four positive powers; 6T+10 is the fixed factor. The unit smoothed force is the proved result, not a new hypothesis.
+
+All 29 new declarations (including the five exact input propositions) build and pass transitive #print axioms (/tmp/FrameNearWorkAxioms.lean); only [propext, Classical.choice, Quot.sound] (frameFiveMt has none). Exact text match verified for each of run_exists, step_comparison, mid_step, fine_work, omitted_work and the output near_work after the five theorem inputs. The root also checks against FrameNearWorkStatement of stop_removed, and frame_outer_work_proof checks against FrameOuterWorkStatement. No interface mismatch, no frozen edits, no sorryAx introduced, no import Mathlib, heartbeat limit strictly <800000.
+
+Chief: import `ChaosF.Section4.Proofs.FrameNearWork` and close:
+```lean
+exact ChaosF.Proofs.frame_near_work_proof
+  (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
+  (fun χ hχ T pad Cf cf a ha r hr => step_comparison χ hχ T pad Cf cf a ha r hr)
+  (fun χ hχ Bs T pad Cf cf a ha r hr => mid_step χ hχ Bs T pad Cf cf a ha r hr)
+  (fun Bs T pad Cf cf a ha r hr => fine_work Bs T pad Cf cf a ha r hr)
+  (fun ζ hζ χ hχ T pad Cf cf a ha r hr => omitted_work ζ hζ χ hχ T pad Cf cf a ha r hr)
+  ζ hζ χ hχ T pad Cf cf a ha
+```
+
+All five Frame nodes assigned to P have now been proved (outer_test, outer_work, smoothed_exists unconditionally; stop_removed from near/outer; near_work from the five preceding work/run nodes). The exact remaining inputs of the assembled likelihood bound are run_exists, step_comparison, mid_step, fine_work and omitted_work. No contact or macro score node is needed separately, since its role is already in these five frozen outputs. Next: the open MidNodes per the 21:53 UTC orders, unless reassigned on main.
