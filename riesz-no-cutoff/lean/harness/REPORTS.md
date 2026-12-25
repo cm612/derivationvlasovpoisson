@@ -1092,3 +1092,20 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Ported Part D `JetDefs/Jet/FlowJet` by copying with provenance references, without a `RepulsiveChaos` dependency; mechanically split `Jet` and `SPJetSchwartz`, qualified imports, and integrated ten modules under `ProofsB/StrongProfile/{Jet,Short}/`.
 - Checks: the ten files match the mechanical source transformation modulo two trailing-space removals; strict production build and full `lake build RieszChaos`: 20009 jobs. All 88 explicit declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Strong/flat profile existence remains open and needs a non-Gaussian datum/local-existence route. Proving `SpFieldJetAll` alone cannot repair the Gaussian score obstruction. Accepted `smy385yor/m1`; continuation `smy3ageoj`.
+
+
+## 2026-12-25 — S5 part (i) `h/u` position refinement CLOSED conditionally
+
+- Branch/code: `team-b/main` `942fa327625018106e2192613ee91761053034fe`.
+- Proved `prediction_update_step_close_hu`, `backgroundPath_coarse_close_hu`, `backgroundPath_final_close_hu`, and `testedPath_close_hu`. The position component carries exactly `h/u` for `0 < u ≤ h`; the accepted constants, exponents, good event, first-order force, continuity and closure hypotheses are unchanged.
+- The generic position identity needs only coinciding starting positions. Exact path equalities handle `u = 0` separately; no `h/0` expression is used.
+- Integrated three modules under `ProofsB/S5/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20023 jobs. All 22 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy39tf1n/m1`. S5 part (ii) remains with `smy39tf1n/m2`; S5 and S7 are not claimed unconditional.
+
+## 2026-12-25 — S9 deterministic comparison and first expectation bound; weighted estimate conditional
+
+- Branch/code: `team-b/main` `942fa327625018106e2192613ee91761053034fe`.
+- Proved the actual zero-diagonal symmetric `predictionJ`, `predictionJ_le_predictionH` (`J ≤ 65 C H`), and the unconditional first estimate `predictionJExpectation_le` (`E_k J ≲_* h²/N`). Proved `predictionJWeightedExpectation_le` (`E_k J|K| ≲_* 1/N`) conditional exactly on `MicJSpatialShellBound` and `MicJVelocityShellBound`.
+- Integrated four modules under `ProofsB/S9/`. Two helper lemmas were renamed `continuousOn_independentPath_s9` and `predictionH_nonneg_s9` solely to avoid collisions with different S5 statements; no theorem was weakened.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20023 jobs. All 35 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Full `eq:J` is not closed: replacement `smy3b7wuk` has two members on the spatial-shell and velocity-coordinate-change inputs. The first S10 submission was returned before integration because its `predictionJ` omitted the zero-diagonal exception while `B_l^*` includes `p=k`; it is being corrected and is not claimed.
