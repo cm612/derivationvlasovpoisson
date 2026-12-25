@@ -1340,3 +1340,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:48 UTC — N9 actual triangular correction first norm
 
 `mid_P_first_fixed` in MidPFirst.lean proves the actual P_r first norm C sqrt(h) r^d, with no inverse-moment term: integrates the checked M1 row, proves pair-square integrability, uses separate centering and exact ordered-pair variance, then Cauchy. The actual clamped observable is matched exactly. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 17:40 UTC — N9 uniform actual first norm of P
+
+`mid_uniform_P_first` in MidUniformPFirst.lean is exactly the actual P_r component of the desired UniformShellTimeStarBound with scale sqrt(h)r^{d(z)}. Uses the proved fixed-d first norm and arbitrary η loss lemma; all constants and thresholds are compact-uniform. Strict build and standard axioms.
