@@ -2788,3 +2788,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_ext_class` has the confidence and incidence estimates on OffGood for colour-dependent classes, using the exact conditional mass. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the fixed-colour translated exterior weight test
+
+`w2_hat_ext_test` sums the exact exterior weight bins with the same leading budget, and a single deletion set on the translated law. Next: cap/select, palette and exact final field. Pinned Lean build and standard-only transitive axiom audit passed.
+
