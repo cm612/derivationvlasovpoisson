@@ -2480,3 +2480,9 @@ The exact short uncut propagator and generator preserve constants in both adjoin
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortJActualGrid
 Identifies the actual short uncut operator pairing with its centered lattice kernel entry. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortFisherComparison
+Bounds the true pure finite-dimensional Fisher gap against the negative first-order kernel, with dimension-free Schatten remainder and explicit population factor. The canonical parameter score identities remain separate inputs. Pinned Lake build and standard-only axiom check passed.
+
