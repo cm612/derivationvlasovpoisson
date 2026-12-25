@@ -4325,3 +4325,7 @@ actual force derivative row identity for zero-mass density variation. Pinned Lea
 ### W1 — 2026-12-25 22:18 UTC
 
 conditional exact finite-variant effective ensemble from genuine block certificate. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:18 UTC
+
+same actual particle/profile datum, joint flow and score, weighted derivative bounds and reserve density. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
