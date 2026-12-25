@@ -1652,3 +1652,6 @@ Across-scale sums stay in the cross-group entries, with no diagonal terms counte
 ### W1 — 2026-12-25 17:49 UTC — nonlinear parameter stability input
 
 `w1_field_log_stability` gives exact linear Coulomb force stability from a uniform log-density difference P: force difference ≤(8πR+2)P for mass-one profiles and spatial density bound R. `w1_initial_log_parameter_lipschitz` proves uniform initial log parameter Lipschitz constant D m³ by the exact operator jets and convex box mean value theorem. Strict Lean, three standard axioms. These inputs permit actual nonlinear parameter stability without a dimension or exponential-in-parameter factor.
+
+### 2026-12-25 17:54 UTC — W2 Dense: SparseWindows
+Exact next dyadic scale in the marginal window, satisfying the parameter width, frequency and projection constraints and log m≥(j+1)^2 r_N. Pinned Lake build and standard-only axiom check passed.
