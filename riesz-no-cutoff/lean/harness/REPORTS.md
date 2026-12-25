@@ -3772,3 +3772,9 @@ Exact file source replayed on pinned Lean, scanned for placeholders, and audited
 Exact file source replayed on pinned Lean, scanned for placeholders, and audited separately for standard axioms. Supports the finite-order short-time obstruction without modifying any frozen statement.
 
 
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FiniteGridTransfer
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
