@@ -4349,3 +4349,7 @@ uniform derivative Lipschitz bound and inner active box. Pinned Lean kernel chec
 ### W1 — 2026-12-25 22:30 UTC
 
 uniform quotient continuity of parameter derivative. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+joint continuity of actual time-phase parameter score. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
