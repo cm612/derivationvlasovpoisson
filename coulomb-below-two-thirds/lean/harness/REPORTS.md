@@ -1398,3 +1398,13 @@ Chief: import `ChaosF.Section4.Proofs.FrameOuterTest` and close with
 exact ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
 ```
 Next: outer_work.
+
+### P — Frame.outer_work CLOSED unconditionally
+
+Five independently checked modules FrameSliceTransfer, FrameOuterPaths, FrameOuterLayer, FrameOuterExceptional, FrameOuterWork. All 11 declarations print exactly [propext, Classical.choice, Quot.sound] (/tmp/FrameOuterWorkAxioms.lean), including the full frozen root with identical header. The slice density transfer needs no stopping-time or random-time change of measure. Partition max(0,likelihood)/p into integer layers i≤ceil B, test each with confidence i+4, pay e^{(i+1)p}, and absorb the finite layer count into e^p. The joint bad-time set is measurable; Fubini and Markov give length ≤ e^{-p} and initial failure ≤ T e^{-p}. On that set the polynomial score cap 8 Cf N⁴ is paid by the confidence exponential; elsewhere the pointwise bound is 4 C_0(p+likelihood_+). The integral is uniform on the whole stopped interval, with leading constant independent of B and c=1/2. No open-node inputs or new axioms.
+
+Chief: import `ChaosF.Section4.Proofs.FrameOuterWork` and close with
+```lean
+exact ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
+```
+Next: smoothed_exists, then stop_removed, near_work.
