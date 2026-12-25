@@ -4399,3 +4399,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantActualFrobenius.lean` — actual logarithmic crossing gain uniform before frequency. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantPhaseGradientLip.lean` — global gradient Lipschitz from bounded Hessian. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantParameterLineLip.lean` — uniform parameter line Lipschitz. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
