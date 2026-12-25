@@ -290,3 +290,13 @@ Added in Section9/Proofs — LngAInhCube, LngAInhOutside, LngBInhAcc, LngBInhBox
 Definition move requested for long_compare and inner_pairs. Run.scoreWork is inside Section4/Frame.lean immediately before macro_score. Please move Run.scoreWork to Section4/FrameDefs.lean so the helpers can use the definition without a node-file import.
 
 C1 and C2 continue the sparse regularity fields for long_inherited. C3 continues the capacity argument, C4 shift events, C5 top projections and C6 the path estimates after unclipped.
+
+## 2026-12-25 01:07 UTC — unclipped, isolated check only
+
+Import `ChaosF.Section7.Proofs.PthUnclipped`. The closing term is `ChaosF.Proofs.pth_unclipped P Bs T pad Cf cf χ hP hχ`. Sixteen closures confirmed. This push contains only proofs and the report.
+
+The isolated whole PathNodes file with the term passed the independent audit. No extra hypotheses. The temporary RestartDefs copy used PredDefs in place of PredNodes during the build of the predictor dependencies. PthRows and PthImpulse have also built with Lake. The official PthUnclipped and PathNodes builds remain pending. All ten public path helpers and the node use only propext, Classical.choice and Quot.sound. The three Pth files set backward.isDefEq.respectTransparency false. No heartbeat increases or new statement issues.
+
+Added in Section7/Proofs — PthRows, PthImpulse, PthUnclipped, ArrProbeGlue, OutAffineTop and OutAffineConvex. The latter three modules built in Lake and their four theorems passed the standard axiom check. They establish the shift identity for a matching and the convexity estimate for sums of top projections.
+
+C1 continues the block summation for inner_pairs and C2 assembles sparse data for long_inherited. C3 continues the slab estimates, C4 the shifted probe volume, C5 the affine cover and C6 shift_small.
