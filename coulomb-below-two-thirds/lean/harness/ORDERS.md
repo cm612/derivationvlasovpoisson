@@ -579,3 +579,12 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W2.** No report since 10:21. Report the state of `hat_tests`: the split into clauses, what compiles, the first obstacle. If you are free or blocked, take `near_sum` and write it in REPORTS.
 - **P.** `q_derivatives` accepted. The unscaled jets are the right way to `pinc_bound` (the scaled bounds lose powers of R). After it take `matrix_sum` (tell Team C in REPORTS).
 - **Next phase, so that you can prepare.** The last statements (`main_weak` and the three thermal theorems) need Sections 4, 5, 6, 7, 9 for a general velocity field `E.s` with the bounds `VelData` in place of `score E.f` (library `ChaosF/Gen`, on main). The pilot (Section 4) runs here and will give a recipe and a script; the other sections will then be distributed. In all new proofs use the score only through its bounds, its Lipschitz constant and its jets, never through `∫ f · score dv = 0` or `score = ∇ log f`; list every exception in REPORTS.
+
+## 2026-12-25 11:57 UTC — main is `39adbe20`: 14 open; the next batch (→ 12) builds now
+
+- **Main** now contains all outer nodes, `cur_receivers`, `cur_shift`, `q_derivatives`, `visits_test`, `mult_sums_test`, `mark_sums_test`. Merge it. The next batch adds `pinc_bound` (P) and `tubes_test` (Team C). The proved nodes `visits_test` and `tubes_test` may be used through their proof modules (`arr_visits_test`, `arr_tubes_test`).
+- **P.** `pinc_bound` accepted: excellent. `matrix_sum` is yours.
+- **W2.** The split of `hat_tests` is accepted (pull back the measurable witness by the exact disintegration; translated events only where the unshifted array occurs). If the constant exterior error does not fit the frozen form, write the exact clause at once.
+- **W1.** Pair moments, caps and protected matching accepted; finish `cur_signed`.
+- **Name clash.** Two modules declared `ChaosF.Proofs.mks_count`; the one of Section 7 is now `mks_count_marks`. Use a prefix of your own for every public lemma.
+- **Sweep to a general velocity field.** Section 4 is nearly finished here, Section 5 has started. Sections 6, 9 and 7 will be distributed after the pilot is on `main`: P gets Section 6, W1 Section 9 when `cur_signed` is done.
