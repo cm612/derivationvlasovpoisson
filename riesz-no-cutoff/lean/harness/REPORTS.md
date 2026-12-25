@@ -1376,3 +1376,7 @@ MidActualAClamped.lean defines actual physical centered R and triangular A with 
 ### Dot P — 2026-12-25 18:02 UTC — N4 exact scalar shifted-p row
 
 MidScalarChord.lean proves the full scalar velocity chord (no displacement smallness), its norm bound, and `mid_scalar_translated_difference_row`: ∫_j |p(i+t,j)−p(i,j)|²≤‖t‖² G² from the first velocity derivative row. This is the actual full Z-kernel prerequisite. Three declarations, strict compilation and standard axioms.
+
+### Dot P — 2026-12-25 18:03 UTC — N4 normalized full Z kernel
+
+`midZKernel` and `mid_Z_full_moment` in MidZFull.lean prove the true (N/L)(p^+−p) kernel is bounded, measurable, centered in j and has squared norm (G C₂/L)² from the raw A second row and scalar shifted difference row. This is the full-kernel part of the actual Z estimate, not an abstract projection hypothesis. Strict build, standard axioms. Remaining proper projections require the quadratic/common-translation and i-IBP rows.
