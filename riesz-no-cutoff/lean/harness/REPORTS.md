@@ -1124,3 +1124,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:02 UTC — N4 exact scale assembly
 
 `mid_N4_of_rows` in MidN4Assembly.lean states and proves N4's normalized distinct-triple second moment ≤480 (C midU)^2 from the four exact row scales in TeX: GC₂/L; sqrt(h) r^d L B^d+M₂ B^(2d)/N; M₂ B^(2d)/N; M₁ B^(2d)/N. C is any nonnegative allowed loss (including arbitrary N^η). Strict Lean and standard axioms. The first analytic input already proved for actual g⁺·U, and the others have checked weighted/chord/IBP/double-translation primitives; the N2 derivative and enlarged pair-weight rows remain required. Team B N2 merge c9f1902c is in dot/p.
+
+### Dot P — 2026-12-25 16:04 UTC — N3 exact N2 adapter
+
+`mid_N2_A_eq` (MidN2Adapter.lean) identifies N2.n2A exactly with actual N3 centered triangular impulse. Helpers mid_N2_raw_eq, mid_N2_mean_eq (launch-law vs physical-law centering by shifted pushforward), mid_N2_mean_time_integrable (actual mean time integrability; no extra hypothesis). N2Main dependency DAG rebuilt 101 modules, zero failures; all four adapter declarations strict Lean and standard transitive axioms only. This removes N3's abstract identification/time-integrability gap; first instantaneous absolute-row bound still to specialize from N2.
