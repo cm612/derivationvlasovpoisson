@@ -991,3 +991,7 @@ Part B, VarSup/Generator. C4 proved varSup_generator_bound hf Φ, with D given b
 ### 2026-12-25 17:06 UTC — Dominate the signed ordered terms by integrated powers
 
 Part B, VarSup/SignedDyson. C1 proved varSupSignedDyson_meas μ A hA n and varSupSignedDyson_le h A D hD hA n ht x z. The signed generator is explicit, allowing the choice of its negative for the evolution. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Check the smooth dyadic block against posterior scale constraints
+
+Part B, VarSup/Dyadic. C3 proved varSup_dyadic D for any fixed D with ε=1/100000. It supplies m=2^j comparable to exp(ε L_N), verifies m≤N^(1/10000) and the smooth amplitude m^(−D−log(2+j))≥N^(−1/100). Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
