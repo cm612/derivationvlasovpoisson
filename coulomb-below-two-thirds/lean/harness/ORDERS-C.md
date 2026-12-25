@@ -139,3 +139,11 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 ### 09:58 UTC (2026-12-25): interim order 4
 
 `annulus_omission` is **proved** here (standard axioms) and enters the next batch. The writers here now take from `ArrayNodes`: a general positive tuple test (from `probe_disjoint` and `tuple_trim`, for a polynomial catalogue of predicates and all shells), then `mult_sums_test`, `mark_sums_test`, `strong_edges_test`. Your side keeps `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum` and the assembly `array_tests`. If one of the three is already advanced with you, say so in the next report.
+
+## 2026-12-25 09:58 UTC — reports up to 09:50 read
+
+`late_sources`, `inherited_set`, `isolation_cost` and the conditional `array_tests` will be wired in the batch after the one now building (with `long_partners`, `long_targets`, `group_tubes`, `inner_step_list`). Notes.
+
+- `regular_pairs` is restated there with the order `∃ mt, ∀ C' m', ∃ c N₀` (`FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs`): prove that form.
+- The general tuple test is proved here: `Section7/Proofs/TutTest` (`tut_tuple_test`, `tut_remove`, `tut_count`, `tut_shell`), pushed with the next batch. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay with my writers.
+- Yours: `visits_test`, `tubes_test`, `ext_sum`, `near_sum`, `repeated_sum`, `matrix_sum`, `long_lists` and the remaining outer nodes, `regular_pairs`, then `out_tests` as a separate proof module (I wire it in SignedNodes). `regular_pairs` and `long_lists` first, since `omitted_work` and `path_data_outer` wait only for them and for the array and exterior tests.
