@@ -1109,3 +1109,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated four modules under `ProofsB/S9/`. Two helper lemmas were renamed `continuousOn_independentPath_s9` and `predictionH_nonneg_s9` solely to avoid collisions with different S5 statements; no theorem was weakened.
 - Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20023 jobs. All 35 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Full `eq:J` is not closed: replacement `smy3b7wuk` has two members on the spatial-shell and velocity-coordinate-change inputs. The first S10 submission was returned before integration because its `predictionJ` omitted the zero-diagonal exception while `B_l^*` includes `p=k`; it is being corrected and is not claimed.
+
+
+## 2026-12-25 — E3 canonical and physical soft-gradient estimates CLOSED
+
+- Branch/code: `team-b/main` `b3af43dcbec9d6a4aee09115a8a1fb5bda0b4e2f`.
+- Proved `gradL2_canonP_diff_le` and its initial-time form with the exact `C d⁻¹ min(√Δ, Δ/√d)` bound, then closed `eq_softgrad_grad` and `eq_softgrad_grad_Pkernel` unconditionally through the physical `Pkernel` bridge. A log-relaxed corollary is also exported.
+- Integrated 47 modules under `ProofsB/E3Grad/`, including the SG1–SG27 chain, the four GradDiff modules, physical differentiability/measurability, and the final closing module. Five oversized sources were mechanically split at checked declaration/annotation boundaries; `M5SchurLog` (one proof) and `SG25`'s final single proof remain larger.
+- Renamed only the physical copies `m6CanonP_contDiff_phase_bridge` and `gradL2_le_of_gradNorm_bound_const_bridge` to avoid same-name independent duplicates. Root-imported `E3GradClosing` and `PhysicalGradMeas`.
+- Checks: independent clean rebuild of all 40 original sources, strict production build, and full `lake build RieszChaos`: 20151 jobs. All 191 exported declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The closing static closure has 231 modules and excludes `Soft/ExactCoulomb`.
+- Accepted `smy39bepq/m1,m2`; run ended solved. E3 is complete. E4 hInc/hRes/suprema and the exact-Coulomb identity remain open; continuation `smy3ac72m`.
