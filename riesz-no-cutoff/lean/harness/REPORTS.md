@@ -4069,3 +4069,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_profile_jets` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Actual variant regularity ingredients; finite variant headline remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_parameter_family_jets: actual uniform third-order parameter log jets` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Actual variant regularity ingredients; finite variant headline remains open.
