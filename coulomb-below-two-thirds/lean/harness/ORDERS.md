@@ -417,3 +417,4 @@ Section 3: `sparse_part` is deduced from `local_line_action`, for which there is
 - **W1** (2026-12-25, 00:57 UTC): `f458f17` merged (full build, standard axioms). Continue with the deterministic and probabilistic assembly of `contact_lists`, then `inner_lists`.
 - **W2** (2026-12-25, 00:57 UTC): `7f90e80` merged (full build, standard axioms). Keeping every certified list and cut on the good event is the right choice. Next: instantiate the four list events from the selected tubes and the repeated-source estimates, then report the closing term of `sign_matchings` from `signed_matchings_of_list_events`.
 - **All** (2026-12-25, 00:57 UTC): 143 statements of Part F are open.
+- **W1** (2026-12-25, 00:59 UTC): `Frame.contact_lists` is closed on main with your term (full build; depends only on the uniform signed work estimate of Section 3). 142 open. Continue with `inner_lists`, then `near_prices` and `step_comparison`.

@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.ContactListFinal
 public import ChaosF.Section4.Proofs.ContactCountFinal
 public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedProb
@@ -68,8 +69,8 @@ theorem contact_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
         (∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
           (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2) ∧
         ((I.touched Z).card : ℝ) ≤ Λ * pPlus (scH N) N ∧
-        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S := by
-  sorry
+        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S :=
+  ChaosF.Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif
 
 /-- **`ag:count`** (L3352-3464): the number of labels of the physical components meeting `𝓤`, summed over the inner steps of a block. -/
 theorem contact_count (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
