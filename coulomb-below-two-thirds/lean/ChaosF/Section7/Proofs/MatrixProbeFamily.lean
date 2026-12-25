@@ -43,11 +43,11 @@ set_option maxHeartbeats 800000 in
 is retained, and the arbitrary local weight Q can use every slot except
 the fine endpoint 1. The tuple's coarse envelope and Q are integrated
 under the independent original marks, not a conditional law. -/
-theorem matrix_probe_weighted_family (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ) (hκ : 0<κ) (n : ℕ) :
+theorem matrix_probe_weighted_family_pos (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ) (hκ : 0<κ) (n : ℕ) :
     ∃ C : ℝ,0<C ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (back : Bool),
       N₀≤N→F.Setup (L.I.from' back) P Bs T pad Cf cf N→L.I.a≤L.I.b→L.T'≤F.θ→
       ∀ Q : (Fin (n+2)→Phase)→ℝ≥0∞,Measurable Q→
-      (∀ w (x : Phase),Q (Function.update w 1 x)=Q w)→
+      (∀ w (x : Pos),Q (Function.update w 1 (x,(w 1).2))=Q w)→
       ∀ z∈Icc (F.E.ε N) (scRho N),∀ k : ℕ,∀ M : Fin k→Fin (n+2)→Fin N,
       Function.Injective (Function.uncurry M)→
       let s := L.I.from' back
@@ -167,5 +167,24 @@ theorem matrix_probe_weighted_family (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ
     rw [mul_assoc (K*C),ENNReal.ofReal_mul (mul_nonneg hK.le hC.le),ENNReal.ofReal_mul hK.le]
   simp only [he,mul_pow,ENNReal.ofReal_pow hC.le,ENNReal.ofReal_pow (show 0≤D' by unfold D'; positivity)]
   ac_rfl
+
+/-- The fully frozen-slot version, retained for callers. -/
+theorem matrix_probe_weighted_family (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ) (hκ : 0<κ) (n : ℕ) :
+    ∃ C : ℝ,0<C ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (back : Bool),
+      N₀≤N→F.Setup (L.I.from' back) P Bs T pad Cf cf N→L.I.a≤L.I.b→L.T'≤F.θ→
+      ∀ Q : (Fin (n+2)→Phase)→ℝ≥0∞,Measurable Q→
+      (∀ w (x : Phase),Q (Function.update w 1 x)=Q w)→
+      ∀ z∈Icc (F.E.ε N) (scRho N),∀ k : ℕ,∀ M : Fin k→Fin (n+2)→Fin N,
+      Function.Injective (Function.uncurry M)→
+      let s := L.I.from' back
+      let A := arr_probe_coarse N F s L.I.b L.T' (fun _ : Fin (n+2)→Phase=>True)
+      let U := A.indicator Q
+      (∫⁻ Z,∏ e,if Z∈arr_probe_fine F s L.I.b L.T' κ z (M e 1) (M e 0)
+        then Q (fun r=>Z (M e r)) else 0 ∂productLaw F.E.f s N)≤
+      (ENNReal.ofReal (C*(z/scRf N)^2)*
+        (∫⁻ w,U w ∂(Measure.pi fun _ : Fin (n+2)=>RepulsiveChaos.markLaw F.E.f s)))^k := by
+  obtain ⟨C,hC,N₀,h⟩ := matrix_probe_weighted_family_pos P Bs T pad Cf cf κ hκ n
+  exact ⟨C,hC,N₀,fun F N L back hN hF hab ht Q hQ hQ' =>
+    h F N L back hN hF hab ht Q hQ (fun w x=>hQ' w (x,(w 1).2))⟩
 
 end ChaosF.Proofs

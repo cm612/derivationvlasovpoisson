@@ -21,12 +21,12 @@ set_option maxHeartbeats 750000 in
 lists, arbitrary nonnegative weights, and only the corresponding
 incidence estimate. In contrast to a cardinal test, its leading term
 is the weighted mean, not the mean times the maximal degree. -/
-theorem matrix_probe_weighted_test (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ)
+theorem matrix_probe_weighted_test_pos (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ)
     (hκ : 0<κ) (d : ℕ) :
     ∃ C : ℝ,0<C ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (back : Bool),
       N₀≤N→F.Setup (L.I.from' back) P Bs T pad Cf cf N→L.I.a≤L.I.b→L.T'≤F.θ→
       ∀ Q : (Fin (d+2)→Phase)→ℝ,Measurable Q→(∀ w,0≤Q w)→
-      (∀ w (x : Phase),Q (Function.update w 1 x)=Q w)→
+      (∀ w (x : Pos),Q (Function.update w 1 (x,(w 1).2))=Q w)→
       ∀ m : ℝ,0≤m→(∫⁻ w,(arr_probe_coarse N F (L.I.from' back) L.I.b L.T'
         (fun _ : Fin (d+2)→Phase=>True)).indicator (fun w=>ENNReal.ofReal (Q w)) w
         ∂(Measure.pi fun _ : Fin (d+2)=>RepulsiveChaos.markLaw F.E.f (L.I.from' back)))≤ENNReal.ofReal m→
@@ -38,7 +38,7 @@ theorem matrix_probe_weighted_test (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
           ∀ J : ℝ,0≤J→
           (∀ i,∑ a∈Finset.univ.filter (fun a=>i∈Finset.univ.image a),w a*U a Z≤J)→
           ∑ a,w a*U a Z≤2*Real.exp 1*((N:ℝ)^(d+2)*(C*(z/scRf N)^2*m))+2*(k:ℝ)*(d+2)*J := by
-  obtain ⟨C,hC,N₀,hfam⟩ := matrix_probe_weighted_family P Bs T pad Cf cf κ hκ d
+  obtain ⟨C,hC,N₀,hfam⟩ := matrix_probe_weighted_family_pos P Bs T pad Cf cf κ hκ d
   refine ⟨C,hC,N₀,?_⟩
   intro F N L back hN hF hab hT Q hQ hQ₀ hQ' m hm hmean z hz k hk μ U
   let s := L.I.from' back
@@ -88,7 +88,7 @@ theorem matrix_probe_weighted_test (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
           ((show M e r=M f r' from he).symm ▸ Finset.mem_image_of_mem _ (Finset.mem_univ r')))
     let Q' := fun w=>ENNReal.ofReal (Q w)
     have hQ'm : Measurable Q' := hQ.ennreal_ofReal
-    have hQ'f (w : Fin (d+2)→Phase) (x : Phase) : Q' (Function.update w 1 x)=Q' w := congrArg ENNReal.ofReal (hQ' w x)
+    have hQ'f (w : Fin (d+2)→Phase) (x : Pos) : Q' (Function.update w 1 (x,(w 1).2))=Q' w := congrArg ENNReal.ofReal (hQ' w x)
     have hf := hfam F N L back hN hF hab hT Q' hQ'm hQ'f z hz k M hM
     have he (Z : Config N) (e : Fin k) : ENNReal.ofReal (U (M e) Z)=
         if Z∈arr_probe_fine F s b t κ z (M e 1) (M e 0) then Q' (fun r=>Z (M e r)) else 0 := by
@@ -121,5 +121,27 @@ theorem matrix_probe_weighted_test (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ :
   simp only [Fintype.card_fin,Nat.cast_add,Nat.cast_ofNat]
   unfold M₀
   ring
+
+/-- The original fully frozen-slot confidence interface. -/
+theorem matrix_probe_weighted_test (P : Prof) (Bs : ℕ→ℝ) (T pad Cf cf κ : ℝ)
+    (hκ : 0<κ) (d : ℕ) :
+    ∃ C : ℝ,0<C ∧ ∃ N₀ : ℕ,∀ (F : Pred) (N : ℕ) (L : Restart N) (back : Bool),
+      N₀≤N→F.Setup (L.I.from' back) P Bs T pad Cf cf N→L.I.a≤L.I.b→L.T'≤F.θ→
+      ∀ Q : (Fin (d+2)→Phase)→ℝ,Measurable Q→(∀ w,0≤Q w)→
+      (∀ w (x : Phase),Q (Function.update w 1 x)=Q w)→
+      ∀ m : ℝ,0≤m→(∫⁻ w,(arr_probe_coarse N F (L.I.from' back) L.I.b L.T'
+        (fun _ : Fin (d+2)→Phase=>True)).indicator (fun w=>ENNReal.ofReal (Q w)) w
+        ∂(Measure.pi fun _ : Fin (d+2)=>RepulsiveChaos.markLaw F.E.f (L.I.from' back)))≤ENNReal.ofReal m→
+      ∀ z∈Icc (F.E.ε N) (scRho N),∀ k : ℕ,1≤k→
+      let μ := productLaw F.E.f (L.I.from' back) N
+      let U := matrixProbeTuple F L back κ z Q
+      ∃ G : Set (Config N),MeasurableSet G ∧ μ Gᶜ≤ENNReal.ofReal (Real.exp (-(k:ℝ))) ∧
+        ∀ Z∈G,∀ w : (Fin (d+2)→Fin N)→ℝ,(∀ a,0≤w a ∧ w a≤1)→
+          ∀ J : ℝ,0≤J→
+          (∀ i,∑ a∈Finset.univ.filter (fun a=>i∈Finset.univ.image a),w a*U a Z≤J)→
+          ∑ a,w a*U a Z≤2*Real.exp 1*((N:ℝ)^(d+2)*(C*(z/scRf N)^2*m))+2*(k:ℝ)*(d+2)*J := by
+  obtain ⟨C,hC,N₀,h⟩ := matrix_probe_weighted_test_pos P Bs T pad Cf cf κ hκ d
+  exact ⟨C,hC,N₀,fun F N L back hN hF hab ht Q hQ hQ₀ hQ' =>
+    h F N L back hN hF hab ht Q hQ hQ₀ (fun w x=>hQ' w (x,(w 1).2))⟩
 
 end ChaosF.Proofs
