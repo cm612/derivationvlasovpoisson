@@ -2216,3 +2216,8 @@ The bump mass lower bound uses only the actual initial density cap and no long-t
 ### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortEntryLower
 A stable separated crossing contributes a signed raw grid entry using only the short-time field and score bounds. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortEncounterCount
+An exact short-strip crossing region yields its one-scale raw grid Frobenius bound. Pinned Lake build and standard-only axiom check passed.
+
