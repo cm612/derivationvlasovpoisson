@@ -1369,3 +1369,7 @@ verify both exact corollary_short conclusions from the analytic block certificat
 ### W2 — 2026-12-25 17:03 UTC — ShortBlocks
 
 choose the next sparse smooth dyadic block with the required width, cutoff, and quadratic information gain. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
+
+### W2 — 2026-12-25 17:03 UTC — ShortSubsequence
+
+select strictly increasing observation counts and strictly increasing active blocks simultaneously. Normal pinned build and transitive compilation audit pass with only propext, Classical.choice, Quot.sound. No frozen statement changed. 
