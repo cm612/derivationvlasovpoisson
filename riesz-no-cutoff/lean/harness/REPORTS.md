@@ -1664,3 +1664,7 @@ Strict Lean, standard axioms: `mid_velocity_transfer_measurable` follows from jo
 ### Dot P — 2026-12-25 19:49 UTC — N4/N7 transferred coefficient first row
 
 Strict Lean and standard axioms: `mid_velocity_transfer_row` obtains the exact C(M+D) rate and integrability of the physical score/divergence coefficient using only first rows of U and its derivative.
+
+### Dot P — 2026-12-25 19:50 UTC — N4 actual transferred A/LU rows
+
+Strict Lean, standard axioms: `mid_actual_transfer_rows` establishes C(J+1)L²B^d for both true A and LU transferred coefficients. Division by L now supplies the exact C(J+1)LB^d i-projection input, without invoking unproved derivative rows.
