@@ -94,7 +94,7 @@ theorem dense_canonical_uniform_conclusions
       hdata' hdec
 
 /-- On the observation window the exact time measurability is automatic. -/
-theorem dense_canonical_uniform_conclusions_on_window
+theorem dense_canonical_uniform_conclusions_from_scaled
     {A T : ℝ} {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw}
     (hA : 0 ≤ A) (k : ℕ → ℕ) (r : ℕ → ℝ) (hk : ∀ N, k N ≤ N)
     (hr : ∀ᶠ N in atTop, 1 ≤ r N)
@@ -102,7 +102,7 @@ theorem dense_canonical_uniform_conclusions_on_window
     (hdata : ∀ u∈profileOA (A+1), IsSmoothFixedDatum T (X u))
     (hinit : ∀ u∈profileOA A, fixedDatumInitial (X u) = normalizedExpDensity u)
     (B : DenseCommonFrameBounds A T X)
-    (hlocal : DenseLocalAffinityInput A T k r D (denseCanonicalDatum ∘ X)) :
+    (hdec : DenseLocalScaledDecay A T k r D (denseCanonicalDatum ∘ X)) :
     CorDenseDenseGdelta T k r D X A ∧ CorDenseRandomPerturbation T k r D X A := by
   let Y := denseCanonicalDatum ∘ X
   have hd (u : CbSmoothProfile) (hu : u∈profileOA A) : IsSmoothFixedDatum T (X u) :=
@@ -124,7 +124,6 @@ theorem dense_canonical_uniform_conclusions_on_window
     have hM : AEMeasurable (denseProfileAffinity k Y u N c) (volume.restrict (fixedTimeInterval T)) :=
       aemeasurable_restrict_of_measurable_subtype measurableSet_Icc hm
     exact hM.mono_measure (Measure.restrict_mono Ioc_subset_Icc_self le_rfl)
-  have hdec := dense_scaled_decay_from_affinity_averages hcD hlocal
   refine dense_canonical_conclusions_transfer hdata ?_ ?_
   · apply dense_category_from_affinity_decay_on_times_ae τ hτ hD hk hr hdata'
       (fun N c i=>hpoint N c (τ i) (hD (hτ ▸ mem_range_self i))) ?_ hmeas hdec
@@ -134,5 +133,18 @@ theorem dense_canonical_uniform_conclusions_on_window
       (fun u hu=>hmeas u hu N c) (hpoint N c)
   · exact dense_random_from_affinity_decay hD hk (hr.mono fun _ h=>lt_of_lt_of_le zero_lt_one h)
       hdata' hdec
+
+theorem dense_canonical_uniform_conclusions_on_window
+    {A T : ℝ} {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw}
+    (hA : 0 ≤ A) (k : ℕ → ℕ) (r : ℕ → ℝ) (hk : ∀ N, k N ≤ N)
+    (hr : ∀ᶠ N in atTop, 1 ≤ r N)
+    (τ : ℕ → ℝ) (hτ : range τ = D) (hD : D⊆Ioc (0:ℝ) T) (hcD : D.Countable)
+    (hdata : ∀ u∈profileOA (A+1), IsSmoothFixedDatum T (X u))
+    (hinit : ∀ u∈profileOA A, fixedDatumInitial (X u) = normalizedExpDensity u)
+    (B : DenseCommonFrameBounds A T X)
+    (hlocal : DenseLocalAffinityInput A T k r D (denseCanonicalDatum ∘ X)) :
+    CorDenseDenseGdelta T k r D X A ∧ CorDenseRandomPerturbation T k r D X A :=
+  dense_canonical_uniform_conclusions_from_scaled hA k r hk hr τ hτ hD hcD hdata hinit B
+    (dense_scaled_decay_from_affinity_averages hcD hlocal)
 
 end RieszChaos.ProofsB

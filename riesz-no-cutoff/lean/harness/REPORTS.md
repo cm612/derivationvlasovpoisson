@@ -1953,3 +1953,6 @@ The physical omitted-core kernel has a linear cutoff Schur bound on both rows an
 
 ### 2026-12-25 18:50 UTC — W2 Dense: SupportedPositiveBlocks
 Summability from one supported continuous block series using the exact posterior theorem; the measured parameter family follows from the actual Φ, joint log-profile continuity, and marginalization rather than an extra measurability premise. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:51 UTC — W2 Dense: CanonicalUniformConclusion
+Allow the checked category and random assembly to take scaled decay directly. Prior measured-local-affinity adapter retained unchanged. Pinned Lake build and standard-only axiom check passed.
