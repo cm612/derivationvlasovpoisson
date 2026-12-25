@@ -1718,3 +1718,7 @@ Exact derivative of polynomial reference weight W along Newtonian paths, with |r
 ### W1 — 2026-12-25 — exact affinity pullback
 
 `w1_affinity_pullback` proves the exact Hellinger integral in initial coordinates using collision-free modification and measure preservation. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference factor and product derivatives
+
+Exact product relative derivative and actual pure/mixture reference path rate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
