@@ -2938,3 +2938,7 @@ Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary ge
 ### W2 — 2026-12-25 16:28 UTC — all four translated marker fields on one witness
 
 `w2_hat_tests_with_all_markers` plugs in Team C/C6's `arr_hat_marker_partner` (9b046d2b), in addition to slow, fourth and third, with one common deletion witness. Pinned ordinary Lake finished 12936 jobs; axiom check is propext, Classical.choice, Quot.sound only. Exact remaining inputs at this layer: translated propagation near and repeated, and translated OutTests. Continue finishing those without a frozen edit.
+
+### W2 — 2026-12-25 16:32 UTC — translated propagation near is closed
+
+`w2_hat_prop_near` proves the exact `arr_hat_On` field with the genuine hatted predictor and frozen past list. One deletion union, ordinary position control pulled through the joint law; only logarithmic loss. Pinned Lake and transitive axioms check passed with propext, Classical.choice, Quot.sound only. The W1 handoff was also repaired independently: both `w1_hat_prop_near` and `w1_hat_prop_repeated` now pass the ordinary integrated build (12236 jobs) and the same transitive axiom audit. Next: repeated integration and exact `OutTests` inputs.
