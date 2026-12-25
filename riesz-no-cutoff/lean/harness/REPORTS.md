@@ -1296,3 +1296,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:21 UTC — N9 exact tail inequalities
 
 `mid_tail_cs`, `mid_tail_second` in MidTailCS.lean prove the exceptional event Cauchy–Schwarz bound B√δ and quadratic Markov bound B²/λ² on any probability law without pointwise boundedness of the test. These are the two truncation estimates with no loss besides the inverse threshold. Strict build and both audits standard axioms.
+
+### Dot P — 2026-12-25 17:23 UTC — N9 separate truncation residual inequality
+
+`mid_separate_trunc` in MidSeparateTrunc.lean proves the exact residual bound e₁+e₂+b√δP+t(√δP+√δZ) for the two truncated observables. In particular B, the large shell source, multiplies only the P-event, not the Z-event; the difference of cutoff derivatives multiplies T on the two exceptional sets. Integrability of the residual is proved. Strict build and standard axioms.
