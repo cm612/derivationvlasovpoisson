@@ -1284,3 +1284,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:15 UTC — N8 exact outer centering variance
 
 `mid_centered_vector_row` in MidN8CenteredRow.lean proves the real vector variance identity ∫‖F−EF‖²=∫‖F‖²−‖EF‖², from integrability and second moment. Hence the centered outer row inherits the actual radial bound without any factor. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:17 UTC — N8 actual conditional Riesz discrepancy closed
+
+`mid_N8_force_actual` in MidN8ForceActual.lean proves the manuscript's conditional discrepancy C N^(-(1+d)/3) for the actual centered singular Riesz kernel and Vlasov product law, uniform in time, frozen source position, N, and any subset of surviving marks. Uses existing BaseProfile/IsVlasovFrame, checked sharp radial rows, exact variance and exact exponent identities. Includes d=0; no additional hypotheses beyond the profile and exponent range. Strict compile and standard transitive axioms.
