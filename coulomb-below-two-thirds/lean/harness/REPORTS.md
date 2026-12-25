@@ -2746,3 +2746,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_part_far_class` uses the exact joint law and an arbitrary conditional `arr_DFactor`, with no independence of the translated fine indicators. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — sum the translated far partner classes
+
+`w2_hat_part_far_sum` retains the original radius/velocity/positive-factor bin prices and pays only powers of the logarithm. Pinned Lean build and standard-only transitive axiom audit passed.
+
