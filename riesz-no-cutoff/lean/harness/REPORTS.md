@@ -1028,3 +1028,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:28 UTC — N3 relative density variation for centering
 
 `mid_density_difference` in MidDensityDifference.lean proves |f_s(z')−f_s(z)|≤C f_s(z)|z'−z| on unit phase shifts, using the strong log derivative bound, independently of the density's magnitude or absolute velocity. Strict compile and standard transitive axioms. This supplies the density term in the common-shift estimate for the centered impulse.
+
+### Dot P — 2026-12-25 15:30 UTC — N3 centering convolution estimate
+
+`mid_center_convolution_lip` in MidCenterLip.lean: any measurable relative-phase kernel with integrable first absolute rows ≤M has centered term F(z)=∫ f_s(q)R(z−q)dq satisfying |F(z)|≤M and |F(z')−F(z)|≤C M|z'−z| on shifts ≤1, by exact Lebesgue translation and the strong density-bound lemma. N2's row bound is the explicit input (no derivative of R needed). Strict compile and standard transitive axioms. This closes the centering-specific analytic argument modulo the first actual row and correct time integration.
