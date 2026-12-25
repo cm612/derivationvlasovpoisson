@@ -894,3 +894,7 @@ Part B, VarSup/Square. `varSupSquare_HS h hα hT hR` gives both finiteness of th
 ### 2026-12-25 16:45 UTC — Bound the singular velocity integral by inverse time separation
 
 Part B, VarSup/Velocity. `varSup_velocity α hα` gives a constant uniform for 0 < h ≤ 1 under the explicit lower distance bound h/2, density ≤ 1 and mass ≤ 1. It includes the case of zero distance from the image. Strict slot and axiom checks passed with only propext, Classical.choice and Quot.sound. Default heartbeats. C4 finished the velocity integral, C2 the separation estimate, C1 and C5 handle densities and rows. C3 translated five labels.
+
+### 2026-12-25 16:48 UTC — Separate velocities over short Vlasov time intervals
+
+Part B, VarSup/VelocitySeparation. C2 proved varSup_velocity_separation hf hΦ for the given BaseProfile and IsVlasovFrame. The conclusion holds for every pair of times in a common short interval with lower bound |s−t|/2 times the velocity difference. Local 350000 heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). No open lemma used. C1 on physical estimates, C3 finished the translated five-label test, C5 on the density envelope. Coordinator checking the translated matrix, then assembling the physical estimates with the cycle bound. No additional node claimed.
