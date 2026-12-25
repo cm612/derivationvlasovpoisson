@@ -1742,3 +1742,6 @@ All tails of the sparse parameter series stay in any specified perturbation neig
 
 ### 2026-12-25 18:12 UTC — W2 Dense: ProjectionLoss
 The partial-observation projection costs at most O((1−p)m³), exponentially small on the chosen windows. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: TwoBallBuffer
+The actual close-encounter crossing tube is stable at the grid resolution, with opposite velocity labels. Pinned Lake build and standard-only axiom check passed.
