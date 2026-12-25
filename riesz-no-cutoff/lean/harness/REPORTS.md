@@ -1978,3 +1978,7 @@ Phase projection preserves timed jets, and full first derivative is bounded by m
 ### W1 — 2026-12-25 20:04 UTC
 
 Same projection estimates on an arbitrary time subset, no extension of path outside window. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Defines exact rescaled joint Picard data and regularity/majorant predicates for the Volterra rank induction. No additional axiom or new hypothesis on frozen headline. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
