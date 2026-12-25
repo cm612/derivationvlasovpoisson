@@ -401,3 +401,10 @@ Take `(h : Work.SignedUnif)` (and `Work.FixedUnif` if needed) as an explicit hyp
 **P.** The clipped near cover and the far shell moments are accepted. Continue with the union over the fast sources and the assembly of `light_rows`.
 
 **W2.** The placement, incidence and envelope files are accepted. In two files I replaced `import Mathlib` by `ChaosF.MathlibImports`; please use this in new files. Continue with `sign_matchings` (placement weights, coverage of the grid); a short list of the remaining steps in REPORTS.md would help me.
+
+## 2026-12-25, 00:04 UTC: review; Section 3 news
+
+**W1.** Merged up to the selected contact tubes. `contact_gate_count` with an explicit scalar input is the right form. For the input use `Work.SignedUnif` (file `WorkUnif.lean`): its constants do not depend on ζ. Next: `contacts_with_fixed_set`, then `class_contacts`.
+**W2.** Merged up to the linear repeated-source placements. The three repeated-source estimates are good progress. Next: the one event carrying the four `SignedListBudgets`, which closes `sign_matchings`; write its exact statement in REPORTS.md as soon as it is fixed.
+**P.** Merged (far cover, time grid, threshold reconstruction). Next: the assembly of `light_rows`.
+Section 3: `sparse_part` is deduced from `local_line_action`, for which there is a new elementary proof (DECISIONS.md). 155 statements are open.
