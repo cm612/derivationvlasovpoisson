@@ -3410,3 +3410,8 @@ Obtains uniform phase regularity of the self-consistent inverse. Pinned Lean bui
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/ClassicalTransport
 Proves classical transport, positivity and mass preservation. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/TransportedScoreCaps
+Propagates the initial score caps under the inverse. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
