@@ -2398,3 +2398,8 @@ The singular zero-cutoff Coulomb-product convolution is bounded by inverse endpo
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/BoundedSpatialPotential
 The inverse-square potential of a bounded spatial probability is controlled by its cap and mass. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/BoundedSpatialPair
+The bounded spatial probability yields the inverse-distance composition majorant for two singular Coulomb factors. Pinned Lake build and standard-only axiom check passed.
+
