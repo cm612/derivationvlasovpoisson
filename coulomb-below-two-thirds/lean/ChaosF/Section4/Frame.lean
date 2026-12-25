@@ -1,5 +1,9 @@
 module
 
+public import ChaosF.Section4.Proofs.FrameOmitFinal
+public import ChaosF.Section9.OmittedNodes
+public import ChaosF.Section9.Proofs.MacC
+public import ChaosF.Section9.LongNodes
 public import ChaosF.Section5.MidNodes
 public import ChaosF.Section5.Proofs.MidFrameRoot
 public import ChaosF.Section4.Proofs.FrameFineFinal
@@ -142,8 +146,8 @@ theorem macro_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∀ g : ℕ, |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / ⌈powScale (-160558) N / blockLen T N⌉₊ = g), R.scoreWork E Z te l| ≤
-          (N : ℝ) ^ (-c) * (likelihoodScale N * powScale (-160558) N) := by
-  sorry
+          (N : ℝ) ^ (-c) * (likelihoodScale N * powScale (-160558) N) :=
+  Proofs.mac_macro_score S9.ready_tested S9.exists_long_history S9.long_conclusion S9.long_score S9.long_compare ζ hζ T pad Cf cf a ha r hr
 
 /-- **Work on the omitted labels** (L11180-11272): the pairs with an endpoint outside the lists contribute `≪ p`; and `eq:omittedabs`. -/
 theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -155,8 +159,9 @@ theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (h�
               (N : ℝ) ^ (-c) * likelihoodScale N ∧
             ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
               ∫ u in I.a..I.b, ∑ i ∈ (S' j)ᶜ, ∑ i' ∈ (S' j)ᶜ.filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < I.d ∧ ¬ (i ∈ I.J ∧ i' ∈ I.J)),
-                charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖ * min 1 (‖(Z u i).1 - (Z u i').1‖ + ‖(Z u i).2 - (Z u i').2‖)) ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+                charge N * ‖E.K N ((Z u i).1 - (Z u i').1)‖ * min 1 (‖(Z u i).1 - (Z u i').1‖ + ‖(Z u i).2 - (Z u i').2‖)) ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  Proofs.frame_omitted_work_proof contact_lists S9.near_projections S9.far_rows
+    S9.mixed_pairs S9.regular_pairs S9.inner_pairs ζ hζ χ hχ T pad Cf cf a ha r hr
 
 /-- **`main`** (L11274-11310): `|∫_0^t Q_u(K^R) du| ≪ p`. -/
 theorem near_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :

@@ -1,12 +1,15 @@
 module
 
+public import ChaosF.Section9.Proofs.OmiRegularPairs
+public import ChaosF.Section9.Proofs.MacC
 public import ChaosF.Section9.Proofs.OmiInnerPairs
 public import ChaosF.Section9.Proofs.OmiBounded
 public import ChaosF.Section9.Proofs.OmiMixed
 public import ChaosF.Section9.Proofs.OmiFar
 public import ChaosF.Section9.Proofs.OmiProjection
 public import ChaosF.Section9.LongDefs
-public import ChaosF.Section4.Frame
+public import ChaosF.Section4.StepNodes
+public import ChaosF.Section9.LongNodes
 
 /-! # Part F, Section 9.2: the work on the omitted labels (L11180-11300), statements
 
@@ -57,13 +60,13 @@ theorem bounded_set (m₁ : ℕ) :
 
 /-- **Pairs outside `𝓤`** (L11240-11276): for lists missing `≤ Λ P_I` labels, the sum over all steps of `F ω` over the omitted pairs at distance `< d_-` without a label in `𝓤`: bounded omitted components (their number is counted by
 `contact_count`), and the exceptional regular components, `≤ Λ p` labels on each step, with the regular crossings of Section 3. -/
-theorem regular_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (C' : ℝ) (m' m₁ : ℕ) :
-    ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+theorem regular_pairs (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (m₁ : ℕ) :
+    ∃ mt : ℕ, ∀ (C' : ℝ) (m' : ℕ), ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         ∀ S : ℕ → Finset (Fin N), (∀ j < nSteps (innerLen T N) te, (R.inner E Z te j).IsList Z (C' * logScale N ^ m') m₁ (S j)) →
           ∑ j ∈ Finset.range (nSteps (innerLen T N) te), (let I := R.inner E Z te j
-            ∫ u in I.a..I.b, ∑ i ∈ (S j)ᶜ \ I.J, ∑ i' ∈ ((S j)ᶜ \ I.J).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), Fω E (Z u) i i') ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+            ∫ u in I.a..I.b, ∑ i ∈ (S j)ᶜ \ I.J, ∑ i' ∈ ((S j)ᶜ \ I.J).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), Fω E (Z u) i i') ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.omi_regular_uniform T pad Cf cf a ha r hr m₁
 
 /-- **Pairs inside `𝓤`** (L11212-11218): `macro_score` summed over the longer intervals, with the distances above `d_-` restored. -/
 theorem inner_pairs (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -71,7 +74,7 @@ theorem inner_pairs (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r →
         |∑ l ∈ Finset.range (nSteps (blockLen T N) te), ∫ u in (startOf (blockLen T N) l)..(endOf (blockLen T N) te l),
           charge N * ∑ i ∈ R.U E Z te l, ∑ i' ∈ (R.U E Z te l).filter (fun i' => i < i' ∧ ‖(Z u i).1 - (Z u i').1‖ < dm N), pairScore E.f (E.K N) u (Z u i) (Z u i')| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
-  ChaosF.Proofs.omi_inner_pairs ζ hζ T pad Cf cf a ha r hr (ChaosF.macro_score ζ hζ T pad Cf cf a ha r hr)
+  ChaosF.Proofs.omi_inner_pairs ζ hζ T pad Cf cf a ha r hr (ChaosF.Proofs.mac_macro_score S9.ready_tested S9.exists_long_history S9.long_conclusion S9.long_score S9.long_compare ζ hζ T pad Cf cf a ha r hr)
 
 end S9
 

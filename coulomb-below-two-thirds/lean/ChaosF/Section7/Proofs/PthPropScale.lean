@@ -13,7 +13,7 @@ open S7
 theorem pth_prop_scale {N : ℕ} (hN : 2 ≤ N) (L : Restart N) (h : L.Outer ∨ L.InnerL) :
     L.Ltime * (N * scTau N ^ 3 * L.sq) ≤ tiny L (1/100) ∧
     L.Ltime * scTau N ^ 2 ≤ tiny L (1/100) ∧
-    L.Ltime * (N * scTau N * (charge N * scTau N + charge N * L.I.h ^ 2 / scRf N)) ≤
+    L.Ltime * (N * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N)) ≤
       2 * tiny L (1/100) := by
   have hn : (1:ℝ) ≤ N := by exact_mod_cast (show 1 ≤ N by omega)
   have hp := zero_lt_one.trans_le hn
@@ -46,11 +46,11 @@ theorem pth_prop_scale {N : ℕ} (hN : 2 ≤ N) (L : Restart N) (h : L.Outer ∨
       rw [show (N:ℝ)*scTau N*(charge N*scTau N) = (N:ℝ)*charge N*scTau N^2 by ring, hi, one_mul]
       exact hs
     · refine (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hh.le hh₁ 2) hq.le) hr.le)
+        (mul_le_mul_of_nonneg_left hh₁ (mul_nonneg hq.le hτ.le)) hr.le)
         (by positivity : 0 ≤ (N:ℝ) * scTau N)).trans ?_
       have hi : (N:ℝ) * charge N = 1 := by unfold charge; exact mul_inv_cancel₀ hp.ne'
-      rw [show (N:ℝ)*scTau N*(charge N*sch1 N^2/scRf N) =
-        (N:ℝ)*charge N*(scTau N * sch1 N^2 / scRf N) by ring,hi,one_mul]
+      rw [show (N:ℝ)*scTau N*(charge N*scTau N*sch1 N/scRf N) =
+        (N:ℝ)*charge N*(scTau N ^ 2 * sch1 N / scRf N) by ring,hi,one_mul]
       unfold a likelihoodScale sch1 scTau scRf powScale
       rw [← Real.rpow_mul_natCast hp.le, ← Real.rpow_add hp,
         ← Real.rpow_sub hp, ← Real.rpow_add hp]
