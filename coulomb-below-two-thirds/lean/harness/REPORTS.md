@@ -1882,3 +1882,6 @@ Wire S6.current_step by importing CurrentStepFinal and using:
       S7.cur_slow S7.annulus_omission S7.cur_cap P hP Bs T pad Cf cf a₀ ha₀ r hr)
 ```
 Here hProtectedSigned : CurrentProtectedSignedInput is the accepted companion target, not an extra frozen premise. The existing cur_projection is proved via cur_projection_env_proof. The current test is selected before choosing Run, with nominal p and same time/scales; late physical omissions are charged at P_I. The proof never differentiates score or unfolds log f, per 09:40 rule. Next protected cur_signed.
+
+### W1 — 09:57 UTC — protected signed comparison: matching tail and scales CHECKED
+`current_signed_matching_tail` (heterogeneous product law, first absolute moment times displacement-sensitive cap gives variance, ordinary pair cap in Bernstein linear term, signed means separately) and `current_signed_bernstein_scale` both compile with exactly propext, Classical.choice, Quot.sound. The latter absorbs a unified fixed logarithmic factor for constants, confidence and number of matchings and yields the explicit N^(-0.000060) p h bound from the raw rates. Next physical eighth-moment cancellation (affine tangent of the Vlasov position, shifting only the right centre), then current-interval hatted weighted impulse and coarse list events. No unfolding of score or log f.
