@@ -1465,3 +1465,6 @@ The manuscript’s effective minimum tends to infinity for every diverging log m
 
 ### 2026-12-25 17:25 UTC — W2: VariantSub/AffinityTV
 For both variant reference choices, 1−affinity ≤ TV on the actual finite-regularity laws. Vanishing affinity yields TV→1. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/TVFromAverages
+The exact variant-TV conclusion follows from one smooth variant-data construction with jointly usable measurable terminal affinities and both means tending to zero. One common strictly increasing subsequence and one fixed datum are selected; cutoff/variable-power information and common measurable parameter-law construction remain analytic inputs. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
