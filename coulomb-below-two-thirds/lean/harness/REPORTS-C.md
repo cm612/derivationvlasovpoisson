@@ -252,3 +252,15 @@ The group bound is 40000. The omission constant precedes κ and CR. The ordinary
 Added in Section9/Proofs — LngABallMean, LngABallScale, LngABatch, LngABatchCount, LngABatchProb, LngABatchSum, LngABatchTuple, LngACentreLine, LngAClassify, LngAColourAll, LngAColourBoth, LngAColourGrid, LngAColourMass, LngAColourTest, LngALaunchMain, LngALaunchSpeed, LngALaunchTests, LngALineMass, LngALineRound, LngAMarkExp, LngAMarkField, LngAMarkGrid, LngAMarks, LngASources, LngAWitness, LngAWitnessChain, LngAWitnessCount, LngAWitnessEdge, LngAWitnessEmbed, LngAWitnessGrid, LngAWitnessMass, LngAWitnessPack, LngAWitnessRaw, LngAWitnessScale, LngAWitnessSec, LngAWitnessSupport, LngAWitnessTypes, LngCBallRanges, LngCBatchDet, LngCColourTube, LngCLaunchAbsorb, LngCLaunchBall, LngCLaunchBalls, LngCLaunchCentre, LngCLaunchFibre, LngCLaunchLineScale, LngCLaunchLinear, LngCLaunchNear, LngCLaunchOne, LngCStrongMass.
 
 C1 is combining the list events for ready_tested. C2 is integrating the old-block regular-pair terms for long_exterior. C3 is bounding the catalogue of slab starts before returning to capacities. C4 continues shift events, C5 top projection convexity and C6 the predictor estimates. The Section 7 dependency build is still in progress.
+
+## 2026-12-25 00:37 UTC — ready_tested, isolated check only
+
+Import `ChaosF.Section9.Proofs.LngAReadyTested`. The one-line closing term is `ChaosF.Proofs.lngA_ready_tested T pad Cf cf a ha m₁ κ₀ hκ₀ 𝒵₀ h𝒵`. Proof files only for the chief to compile and wire. Thirteen closures confirmed so far. The local Lake rebuild of LongNodes and OmittedNodes at 7c097ce7 passed with standard axioms on the eleven completed Section 9 nodes.
+
+Added in Section9/Proofs — LngAReadyBox, LngAReadyGrid, LngAReadyLen, LngAReadyLists, LngAReadyPhysical, LngAReadySample, LngAReadyTested, LngCReadySlabs. The isolated whole-file check and independent audit passed. The node and all 11 helper declarations report only propext, Classical.choice and Quot.sound. This check used the actual Part D Cap with the launch dependency rebuild still in progress. Official Lake build pending. No extra hypotheses, heartbeat increases or new statement issues.
+
+The proof uses real k = P.CR * likelihoodScale N as permitted by the statement. The finite catalogue covers each long start and every slab start up to its endpoint. Each event supplies the launch tube bound there. Force events and the all-label box are intersected with the required confidence losses.
+
+C1 handles the deferred integral and C2 the old-block envelope for long_exterior. C3 continues capacity estimates, C4 shift events, C5 top projections and C6 the predictor estimate.
+
+The chief confirmed launch_tests on main at 00:35 UTC as this report was being prepared. Fourteen Team C closures confirmed.
