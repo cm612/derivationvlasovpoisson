@@ -1748,3 +1748,7 @@ Strict Lean; standard axioms: `mid_actual_translated_full_of_rows` instantiates 
 ### Dot P — 2026-12-25 20:23 UTC — N4 actual arbitrary-clock impulse second rows
 
 Strict Lean and standard axioms: `mid_impulse_second_row` establishes both real squared rows and integrability of true weighted impulses at (C sqrt(L) J B^d)², from the physical enlarged majorant at zero translation. No extra derivative or measurability input.
+
+### Dot P — 2026-12-25 20:24 UTC — N4 actual full translated kernel with N2 discharged
+
+Strict Lean and standard axioms: `mid_shell_translated_full` proves full translated p-gradient times true A/LU squared moment (C G sqrt(L) J B^d)² with exact j-centering. Only remaining quantitative input is M3 real gradient second row G, for which chief retains ownership. Offset arbitrary measurable, including physical A/N.
