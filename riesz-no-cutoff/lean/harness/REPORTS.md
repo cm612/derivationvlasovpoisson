@@ -1456,3 +1456,6 @@ General dominated-law likelihood-event bound using the genuine RN affinity (not 
 
 ### 2026-12-25 17:25 UTC — W2: Dense/ActualMarginalAffinity
 Actual first-k marginals now satisfy the event/affinity bound under the smooth/finite datum interface, with no analytic density hypotheses. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+
+### 2026-12-25 17:25 UTC — W2: VariantSub/LawDensity
+W2 moves to the subcritical TV variant while Dense kinetic inputs stay explicit; Team C supercritical remains untouched. Exact density in both positive-cutoff and zero-cutoff regimes. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
