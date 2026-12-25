@@ -346,3 +346,11 @@ Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthSuffixRegular`. Th
 Added Section7/Proofs/PthRegularFlow, PthRegularGeometry, PthRegularIntegral, PthRegularKernel, PthRegularWeight, PthSuffixError, PthSuffixPoint, PthSuffixRegular, OutAffineVariation and Section9/Proofs/LngBInhEncounter. OutAffineVariation also built with Lake. All nineteen public helpers and the isolated node use only propext, Classical.choice and Quot.sound. No heartbeat changes. PthSuffixError sets backward.isDefEq.respectTransparency false.
 
 C1 handles step integrals, C2 encounter separation, C3 local capacities, C4 probe probabilities, C5 variation estimates and C6 the step marker.
+
+## 2026-12-25 01:46 UTC — step_regular, isolated check only
+
+Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthStepRegular`. The closing term is `ChaosF.Proofs.pth_step_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The marker gives strict separation above 3R and c′ ≤ 1/8 keeps the physical separation above R. The combined bound has constant 32 max(1, Bs 1). Current references are L8058–8075, L8295–8303 and L8353–8357. No new statement issue.
+
+Added Section7/Proofs/PthStepIntegral, PthStepJoin, PthStepMarker, PthStepPhysical, PthStepPoint, PthStepRegular, PthStepSmall and PthStepTwo. The node and all twelve public helpers use only propext, Classical.choice and Quot.sound. PthStepMarker sets backward.isDefEq.respectTransparency false and sets maxHeartbeats 500000 locally for pth_step_marker.
+
+C1 handles projected visit durations, C2 encounter geometry, C3 slab capacities, C4 matching probes, C5 variation estimates and C6 shell coverage for work_diff.
