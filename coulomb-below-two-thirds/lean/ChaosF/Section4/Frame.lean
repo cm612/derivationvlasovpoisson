@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section4.Proofs.FrameNearWork
+public import ChaosF.Section4.Proofs.FrameStopRemoved
+public import ChaosF.Section4.Proofs.FrameSmoothScale
+public import ChaosF.Section4.Proofs.FrameOuterWork
+public import ChaosF.Section4.Proofs.FrameOuterTest
 public import ChaosF.Section4.Proofs.ContactListFinal
 public import ChaosF.Section4.Proofs.ContactCountFinal
 public import ChaosF.Section4.Proofs.PartitionLengths
@@ -44,8 +49,8 @@ theorem partition_lengths (T : ℝ) (hT : 0 < T) :
 
 /-- The smooth force `\widetilde K_ρ` exists for large `N` (when `ε ≤ ρ/2`), with uniform constants. -/
 theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :
-    ∃ (Bs : ℕ → ℝ) (N₀ : ℕ), ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt := by
-  sorry
+    ∃ (Bs : ℕ → ℝ) (N₀ : ℕ), ∀ β, BetaRange β → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∃ Kt : Pos → Pos, IsSmoothed Bs (coreForce ζ (coreRadius β N)) (scRho N) Kt :=
+  ChaosF.Proofs.frame_smoothed_exists_proof ζ hζ
 
 /-! ## Section 3 on all blocks -/
 
@@ -147,27 +152,35 @@ theorem omitted_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (h�
 /-- **`main`** (L11274-11310): `|∫_0^t Q_u(K^R) du| ≪ p`. -/
 theorem near_work (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N := by
-  sorry
+      Tested (N := N) E a mt fun Z te => |∫ u in (0 : ℝ)..te, scoreSum E.f (nearK E χ N) u (Z u)| ≤ (N : ℝ) ^ (-c) * likelihoodScale N :=
+  ChaosF.Proofs.frame_near_work_proof
+    (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
+    (fun χ hχ T pad Cf cf a ha r hr => step_comparison χ hχ T pad Cf cf a ha r hr)
+    (fun χ hχ Bs T pad Cf cf a ha r hr => mid_step χ hχ Bs T pad Cf cf a ha r hr)
+    (fun Bs T pad Cf cf a ha r hr => fine_work Bs T pad Cf cf a ha r hr)
+    (fun ζ hζ χ hχ T pad Cf cf a ha r hr => omitted_work ζ hζ χ hχ T pad Cf cf a ha r hr)
+    ζ hζ χ hχ T pad Cf cf a ha
 
 /-- **The force above `R`, at a fixed time** (L4173-4180): `|Q_t(K_ε - K^R)| ≤ C a p` with confidence `a ≥ 1`, `C` independent of `a`. -/
 theorem outer_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 1 ≤ a → ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ t ∈ Icc 0 T,
-      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) := by
-  sorry
+      productLaw E.f t N {Z | C * a * likelihoodScale N < |scoreSum E.f (fun x => E.K N x - nearK E χ N x) t Z|} ≤ ENNReal.ofReal (Real.exp (-a * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
 
 /-- **`outer`** (L4180-4187): the time integral, with a constant independent of `B` in front of the last integral. -/
 theorem outer_work (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ B : ℝ, 0 < B → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       productLaw E.f 0 N {Z₀ | ∃ t ∈ Icc 0 (General.stopTime (E.K N) E.f T (B * likelihoodScale N) Z₀),
           (N : ℝ) ^ (-c) * likelihoodScale N + C * (∫ u in (0 : ℝ)..t, (likelihoodScale N + max 0 (likelihood E.ζ E.β E.f u Z₀))) <
-            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
-  sorry
+            |∫ u in (0 : ℝ)..t, scoreSum E.f (fun x => E.K N x - nearK E χ N x) u (particleFlow E.ζ E.β u Z₀)|} ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_outer_work_proof χ hχ T pad Cf cf
 
 /-- **Removal of the stop** (L11312-11326): the second claim of the main theorem for large `N`. -/
 theorem stop_removed (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad Cf cf : ℝ) (hT : 0 < T) (hpad : 0 < pad) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ f : ℝ → Phase → ℝ, ChaosData T pad Cf cf f → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) := by
-  sorry
+      productLaw f 0 N (likelihoodBad ζ β T C f) ≤ ENNReal.ofReal (Real.exp (-c * likelihoodScale N)) :=
+  ChaosF.Proofs.frame_stop_removed_proof
+    (fun ζ hζ χ hχ T pad Cf cf a ha => near_work ζ hζ χ hχ T pad Cf cf a ha)
+    (fun χ hχ T pad Cf cf => outer_work χ hχ T pad Cf cf) ζ hζ β hβ T pad Cf cf hT hpad
 
 end ChaosF

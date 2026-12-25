@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section9.Proofs.LngBLongCompare
+public import ChaosF.Section9.Proofs.LngCLongConclusion
+public import ChaosF.Section9.Proofs.LngBLongInherited
 public import ChaosF.Section3.WorkBounds
 public import ChaosF.Section9.Proofs.LngBLongScore
 public import ChaosF.Section9.Proofs.LngBLongExterior
@@ -168,8 +171,8 @@ theorem long_inherited (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) 
               (∃ q ∈ Q, ‖(D.γ u i).2 - q‖ ≤ 100 * V) ∨ ∃ l ∈ before D H n, entry D H l ≤ u ∧ ‖(D.γ u i).2 - (D.γ 0 l).2‖ ≤ 100 * V) ∧
           ∃ Q : Finset Phase, (Q.card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧ (∀ q ∈ Q, ‖q‖ ≤ (N : ℝ) ^ m) ∧ ∀ u ∈ Icc 0 t, ∀ i ∈ before D H n, entry D H i ≤ u →
             let z := Sparse.mark (sc xT N) 0 u (D.γ u i)
-            (∃ q ∈ Q, ‖z - q‖ ≤ 300 * sc eW N) ∨ ∃ l ∈ before D H n, entry D H l ≤ u ∧ ‖z - Sparse.mark (sc xT N) 0 0 (D.γ 0 l)‖ ≤ 300 * sc eW N := by
-  sorry
+            (∃ q ∈ Q, ‖z - q‖ ≤ 300 * sc eW N) ∨ ∃ l ∈ before D H n, entry D H l ≤ u ∧ ‖z - Sparse.mark (sc xT N) 0 0 (D.γ 0 l)‖ ≤ 300 * sc eW N :=
+  ChaosF.Proofs.lngB_long_inherited Work.fixed_bounds_unif Work.signed_score_bumps_unif ζ hζ T pad Cf cf r hr mf c₁ hc₁
 
 /-! ## Regular partners -/
 
@@ -260,8 +263,8 @@ theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ)
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k ∧ extB D H D.tf + extU D H H.len D.tf ≤ C * (D.k * sc xT N) ∧
-          deferred R E Z te D H D.tf ≤ (N : ℝ) ^ (-c) * (D.k * sc xT N) := by
-  sorry
+          deferred R E Z te D H D.tf ≤ (N : ℝ) ^ (-c) * (D.k * sc xT N) :=
+  ChaosF.Proofs.lngC_long_conclusion long_inherited long_push long_moderate ζ hζ T pad Cf cf r hr
 
 /-! ## The score -/
 
@@ -277,8 +280,8 @@ theorem long_compare (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H →
-          |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / longN T N = g), R.scoreWork E Z te l - setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) := by
-  sorry
+          |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / longN T N = g), R.scoreWork E Z te l - setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) :=
+  ChaosF.Proofs.lngB_long_compare long_conclusion ζ hζ T pad Cf cf r hr
 
 end S9
 
