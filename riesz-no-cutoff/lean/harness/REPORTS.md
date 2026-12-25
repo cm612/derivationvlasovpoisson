@@ -3636,3 +3636,8 @@ Keep the actual t^4 squared-HS remainder at full population. Source d172c9a9 pas
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullCrossBudget
 Use only cross entries for a full-norm lower bound; no diagonal budget. Source cdb06028 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperClosure
+Exact unconditional second half of corollary_short for t log N unbounded. Source a8c5cb37 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
