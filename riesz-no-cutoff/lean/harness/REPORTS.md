@@ -998,3 +998,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:11 UTC — exact fixedQ/posterior reduction
 
 `w1_fixedQ_parameter_from_jets`, `w1_perturb_posterior_from_jets` compile with only the three standard axioms. The actual `fixedQ` choices (including N=1) satisfy the exact `PosteriorDerivativeBounds` from initial `paramLogDerivativeBound` and nonlinear `W1ParameterLogJets` on the doubled box, with the uniform constant K₀+6K³ when D=K m⁹. Thus the remaining parameter estimate is precisely the nonlinear propagated log-jet input, not mixture regularity, initial normalization, dimensions or coordinate conversion.
+
+### W1 — 2026-12-25 17:12 UTC — exact conditional finite-datum assembly
+
+`w1_perturb_existence_of_phase_bootstrap` closes `W1PerturbExistence M C` from the precisely stated `W1PhaseBootstrap M C`: spatial C^M propagation, uniform rapid derivative decay, and Lipschitz score for the actual short-time solution. This is an explicit hypothesis, not an axiom or proof of the missing bootstrap. All remaining assembly (choice of solutions over box, exact particle flow, field Lipschitz, positivity/mass and score bounds) compiles with standard axioms only. The existing Part A chain reaches C² for a globally classical solution, while Part D's example ladder reaches C⁴ for its specific initial datum; neither gives the required arbitrary M for the clamped local solution, so the remaining step must be an order-uniform ladder.
