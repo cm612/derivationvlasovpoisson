@@ -3626,3 +3626,8 @@ Retain the actual Fisher bound at the variable observing time. Source 6e768ccc p
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperSelection
 Select one datum by summability for both reference choices. Source 63bdf828 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullFisherRemainder
+Keep the actual t^4 squared-HS remainder at full population. Source d172c9a9 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
