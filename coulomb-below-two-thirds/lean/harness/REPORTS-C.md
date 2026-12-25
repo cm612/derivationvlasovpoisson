@@ -1111,3 +1111,7 @@ Part B, VarSup/SeriesHS. C5 varSup_series_HS h hT A hm D hD hA hfin B ha hu hr u
 ### 2026-12-25 17:31 UTC — Establish Schur control for the represented generator
 
 Part B, VarSup/GeneratorRep. C4 varSup_generator_rep hf D hα A heq from the profile, propagator and continuous extension agreement. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
+
+### 2026-12-25 17:31 UTC — Identify the supercritical Hilbert–Schmidt covariance remainder
+
+Part B, VarSup/OperatorHS. Coordinator varSup_operator_HS hf D hα. With BaseProfile, LinearisedPropagatorData and 2 < α < 3, U†U−1+J_t is Hilbert–Schmidt for every positive time up to a common δ. No extra coefficient or kernel inputs. Independent statement / build / axioms audit passed. Uniform norm estimate follows separately. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
