@@ -32,6 +32,8 @@ public import RieszChaos.ProofsB.ECTruncMeas
 public import RieszChaos.ProofsB.I1ContinuousModel
 public import RieszChaos.ProofsB.I1Compare.Comparison
 public import RieszChaos.ProofsB.I1Continuous.KCSq
+public import RieszChaos.ProofsB.N1.N1FTC
+public import RieszChaos.ProofsB.N1.N1Sum
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
