@@ -1714,3 +1714,7 @@ Exact derivative of polynomial reference weight W along Newtonian paths, with |r
 ### W1 — 2026-12-25 — reference law force row
 
 `w1_fixedQ_force_row` gives a uniform one-coordinate force moment for both actual reference choices using rapid decay and mass. No product-wide enlargement factor. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — exact affinity pullback
+
+`w1_affinity_pullback` proves the exact Hellinger integral in initial coordinates using collision-free modification and measure preservation. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
