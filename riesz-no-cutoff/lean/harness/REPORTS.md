@@ -1128,3 +1128,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:04 UTC — N3 exact N2 adapter
 
 `mid_N2_A_eq` (MidN2Adapter.lean) identifies N2.n2A exactly with actual N3 centered triangular impulse. Helpers mid_N2_raw_eq, mid_N2_mean_eq (launch-law vs physical-law centering by shifted pushforward), mid_N2_mean_time_integrable (actual mean time integrability; no extra hypothesis). N2Main dependency DAG rebuilt 101 modules, zero failures; all four adapter declarations strict Lean and standard transitive axioms only. This removes N3's abstract identification/time-integrability gap; first instantaneous absolute-row bound still to specialize from N2.
+
+### Dot P — 2026-12-25 16:06 UTC — N3 instantaneous row uniform in inner radius
+
+`mid_N2_raw_row_uniform` in MidN2RowUniform.lean sharpens Team B's instantaneous raw shell sum: row L¹≤C B^(1+d), with no shell-count/log loss, using the geometric sum mid_shell_cube_sum_uniform (≤16 B^(1+d)). Applies at all launched and actual times. Both declarations strict compile and standard transitive axioms. Removes the explicit first-row hypothesis from N3 after converting physical-law integration.
