@@ -2312,3 +2312,7 @@ mid_shifted_triple_transport proves the exact formula along the actual particle 
 ### Dot P — 2026-12-25 23:43 UTC — N9: exact normalization of shifted path triple derivative
 
 mid_raw_correction_sum_derivative transfers the individual derivatives through the genuine distinct triple sum, including endpoints, without approximation. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:47 UTC — N9: full physical shifted transport residual identity
+
+mid_raw_shifted_residual now proves the exact D_N Z+T identity for the actual clamped primitive and impulse, actual characteristic and particle flows, with all regularity and derivative computations discharged. The theorem is unconditional under the existing frozen profile/frame/flow hypotheses. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
