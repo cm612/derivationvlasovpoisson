@@ -1388,3 +1388,13 @@ exact ChaosF.Proofs.light_rows_proof T pad Cf cf a CM ha
 ```
 
 Next (per 23:06/21:53 orders): Frame.lean outer_test, outer_work, smoothed_exists, stop_removed, near_work.
+
+### P — Frame.outer_test CLOSED unconditionally
+
+FrameOuterKernel and FrameOuterTest build under pinned Lean; /tmp/FrameOuterTestAxioms.lean prints exactly the three standard axioms for all four declarations, including `frame_outer_test_proof`. The actual F exterior kernel equals the Part D exterior kernel with auxiliary averaging exponent δ=1−6·100194η and σ=1/2, solely to match its averaging radius to scTau N: both core profiles agree with the Coulomb kernel where the outer radial factor is nonzero. The physical cutoff and F likelihood scale are not altered. The checked Part D centred moment bounds are reused, while the GLZ tail uses the actual Part F p (q=2ap in the moment estimate) and its strict scale margins pτ≥1, 2ap≤Nτ² eventually. Uniform leading constant chosen before a. Frozen statement compared exactly (modulo binder spelling/whitespace).
+
+Chief: import `ChaosF.Section4.Proofs.FrameOuterTest` and close with
+```lean
+exact ChaosF.Proofs.frame_outer_test_proof χ hχ T pad Cf cf
+```
+Next: outer_work.
