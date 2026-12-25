@@ -964,3 +964,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Combined this with the integrated second-chaos comparison and scalar KC theorem to prove `exists_continuous_modification_scalar_limit_of_HS_modulus` and the local-copy `exists_continuousLimitModel_of_HS_modulus`. This reduces the continuous-model problem to the single HS modulus already assigned to `smy33y0yy`; it does **not** close the frozen `exists_continuousLimitModel`.
 - Checks — independently rebuilt all three modules with both strict options, then compiled the production copies under `ProofsB/I1TraceLog/`; all are below 450 lines. Full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19619 jobs. All 24 public declarations use only standard axioms; the six principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
 - `smy32tjjn/m1` accepted and its run ended. Replacement `smy34oeyh` takes S3 (`eq:good`), using exact S1/S2 inputs as hypotheses where necessary.
+
+
+## 2026-12-25 — Local Lagrangian Riesz solution; strong/flat profiles still open
+
+- Branch/code: `team-b/main` `5db4b6a35f77f1297df806e80a7b40d9f62357e3`.
+- Proved `sp_exists_field_transport` (given-field C¹ characteristics, measure preservation, transported positive C¹ probability density and transport identity), the short-time contraction and `sp_exists_fixedField`, and `sp_exists_lagrangianSolution` for every `1 < α < 2`: a nonzero positive local probability density with the Lagrangian identity and self-consistent Riesz field on `[0,spTau]`.
+- Integrated all 13 modules under `ProofsB/StrongProfile/`, each below 450 lines. Independent strict rebuild and production build passed; full `lake build RieszChaos` succeeded with 19645 jobs. All 87 public declarations use only standard axioms; the six principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- This is partial support, not `exists_strongProfile` or `exists_flatProfile`. Open: classical C¹ regularity of the fixed field, extension from `spTau ≤ 1/4` to the required time strip, all-order Schwartz/log-derivative bounds, and the Coulomb endpoint `α = 2`.
+- `smy32832y/m8` accepted as verified support. Replacement `smy34upmq` takes the first regularity gap: joint C¹/derivative bounds for the fixed field via the Gaussian-decaying convolution bootstrap.
