@@ -509,3 +509,33 @@ The induction takes m = n and handles every smaller subsystem with the same cons
 **Isolated check only** for `long_allowance`. Import `ChaosF.Section7.Proofs.OutAllowance` and use `ChaosF.Proofs.out_long_allowance_of ChaosF.Proofs.ws_signed_all T pad Cf cf a ha r hr`. No remaining hypotheses. Coordinator and independent auditor verified the whole temporary OuterNodes file with this term and the signed work proof from Section 3. Other open nodes retain their warnings. This theorem and all 69 public declarations checked below used only propext, Classical.choice and Quot.sound. Local 600000 heartbeats in LngCTargetCross and LngCTargetFirstShell. No new statement issues. Forty-five closures confirmed on main. The ongoing local full build missed imports of ArrProbeDisjoint and PthOmittedThird added after the build started.
 
 The inner touched count is summed with a factor two from the time partition. The auxiliary and outer indexing bounds give the same coefficient 3 + 4C. Added Section7/Proofs/OutAllowance, OutAllowanceCard, OutAllowanceSum, OutAllowanceTime, ArrWeightedConvolution, ArrWeightedInstant, ArrWeightedLaw, ArrWeightedVariance. The latter four establish both instantaneous bounds for the weighted impulse. Added Section9/Proofs/LngCShellCapList, LngCShellMax, LngCShellPiece, LngCTargetAtt, LngCTargetCarrier, LngCTargetCollect, LngCTargetCross, LngCTargetEnlarge, LngCTargetFirstShell, LngCTargetFirstSlab, LngCTargetGap, LngCTargetList, LngCTargetMass, LngCTargetMean, LngCTargetMesh, LngCTargetOne, LngCTargetPartition, LngCTargetPortion, LngCTargetRare, LngCTargetSample, LngCTargetSampleCost, LngCTargetShell, LngCTargetSlab, LngCTargetSpeeds, LngCTargetTrack, LngCTargetUnion, LngCTargetWidth, LngCTargetWindow. These include shell selection, time partition, sampling and the separation of final and exceptional lists. The sampling still assumes the weighted tube estimate with a smaller loss. No closure claimed for long_targets, long_tubes or weighted_impulse. C1 and C6 continue the first list width and cardinality, C2 the earlier contact split, C3 the shell capacity, C4 the time-integrated second moment and C5 outer estimates using the affine cover.
+
+### 2026-12-25 06:59 UTC
+
+**Helper batch only.** 46 of 75 confirmed on main. No new node claimed. `ChaosF.Proofs.lngC_target_assembly` in LngCTargetAssembly gives the full conclusion of `long_targets` from Work.ScoreBumpsUnif, the exact statements of `long_partners` and `late_sources`, and the following auxiliary estimate still to prove. For every cutoff ζ, T pad Cf cf and positive run constants r we need `lngC_TargetTubes ζ T pad Cf cf r`.
+
+```lean
+def lngC_TargetTubes (ζ : ℝ → ℝ) (T pad Cf cf : ℝ) (r : RunConst) : Prop :=
+  ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∀ Cs : ℝ, 0 < Cs →
+    ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N),
+      Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
+      ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
+        ∃ Q : Pm, Q.Lv N = sc (P.κ/1000) N ∧ lngC_GridTubes D H t Q m₁
+
+def lngC_GridTubes {N : ℕ} (D : Block N) (H : Entries N) (t : ℝ) (Q : Pm) (m : ℕ) : Prop :=
+  ∀ z ∈ Icc (1 / 100 : ℝ) (261 / 1000 + xD), ∀ l : ℕ, let U := 2 ^ l * (sc xr N / 4)
+    U ≤ (N : ℝ) ^ (5 : ℝ) → lngC_Tubes Q m D H t z U
+
+def lngC_Tubes {N : ℕ} (Q : Pm) (m : ℕ) (D : Block N) (H : Entries N) (t z U : ℝ) : Prop :=
+  ∃ (k : ℕ) (τ : Fin k → VisitTest) (ω : Fin k → ℝ),
+    (∀ e, 0 ≤ ω e ∧ lngC_ShellTubeOk (N := N) Q z U m (τ e)) ∧
+    ∑ e, ω e ≤ Q.Lv N * (D.k * (charge N / D.ε) * sc z N / min 1 U) ∧
+    ∀ i, i ∉ D.O → ∀ a ∈ Icc 0 t, ∀ b ∈ Icc a t, b ≤ entry D H i →
+      shellB D H U a b i ≤
+        ∑ e ∈ Finset.univ.filter (fun e => ∃ u ∈ Icc a b, lngC_ShellTubeHit Q D U i (τ e) u), ω e
+```
+
+The smaller loss is needed in all three occurrences of Lv for the weighted construction, including the weight sum. Sampling incurs a logarithmic factor, and multiplying the cardinality by the slab length and enlarged speed cancels the z factor. The original Lv already spends the full allowance in FinalList.mass. We plan to prove both estimates from one construction allowing Q.Lv between N^(κ/1000) and P.Lv, while keeping Ready P throughout. The available tube_count and ball_visits count random launch points after deletion. Here we need deterministic weighted coverage of shellB on every subinterval before entry on the actual growing history. Section 3 capacity and weighted_tubes have the related construction on the shorter horizon. No frozen change requested.
+
+Added Section9/Proofs/LngCShellFloor, LngCTargetAssembly, LngCTargetBin, LngCTargetBins, LngCTargetBlock, LngCTargetCentres, LngCTargetEarlier, LngCTargetFirstLevel, LngCTargetFirstOne, LngCTargetFirstWidth, LngCTargetHeavy, LngCTargetLarge, LngCTargetLast, LngCTargetLevel, LngCTargetPairCost, LngCTargetPairPool, LngCTargetPairs, LngCTargetParent, LngCTargetPrior, LngCTargetRegularCases, LngCTargetSlow, LngCTargetWitness and Section7/Proofs/ArrWeightedTime. Strengthened LngCTargetCollect to preserve a spare factor N^(-κ) in separation for pooling adjacent levels. The first sampling list stops at attainment, the second starts after the required gap. The proof counts both visits in a fixed finite set of bins. All 47 public declaration checks used only propext, Classical.choice and Quot.sound. No heartbeat changes. Preliminary slot checks only. C1 and C2 next handle large and small speed capacity estimates, C3 the floor boxes, C4 the weighted impulse, C5 the outer tests and C6 the target geometry for capacity.

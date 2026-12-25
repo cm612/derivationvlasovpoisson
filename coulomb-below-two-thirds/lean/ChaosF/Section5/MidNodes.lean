@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.MidLinearRoot
 public import ChaosF.Section5.Proofs.CentralCubeRoot
 public import ChaosF.Section5.Proofs.CentralDefectRoot
 public import ChaosF.Section5.Proofs.CentralShell
@@ -296,8 +297,8 @@ theorem linear_positive_test (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha :
               C * logScale N ^ m * (scH N * scTau N ^ 3 * Q.r / Q.ar N ^ 2) + (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             (∑ i ∈ Dᶜ, ∑ j ∈ Dᶜ.erase i, Q.U N / Q.ell * Q.I E N A I.b (w i) (w j) * min Q.ell ‖coefA I E back M w i j‖ ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N)) ∧
             ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * likelihoodScale N →
-              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.linear_positive_test_proof Bs T pad Cf cf a A CM ha hA
 
 /-- **Extension to `O_L(p_+)` omissions** (L4928-4972). -/
 theorem linear_exchange (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < a) (hA : 1 ≤ A) :

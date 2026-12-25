@@ -1766,3 +1766,13 @@ All modules are new and limited to Section5/Proofs. No root theorem statement wa
 ### P — 2026-12-25 06:50 UTC: fixed-list signed/positive point assembly and final scale checked
 
 Five new modules independently compiled with pinned Lean and strict implicit flags. All nine declarations individually audited with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: mid_clip_array_sum, mid_linear_point (MidLinearPoint); mid_off_const, mid_linear_crude (MidLinearCrude); mid_linear_tail_scales (MidLinearTailScale); mid_piece_weight_mono, mid_linear_global_Uell, mid_linear_piece_prepared (MidLinearPrepared); mid_linear_final_absorb (MidLinearFinalScale). These combine the common-list colouring guard with both fibre tests, reinstate the actual clipped repeated-source term, prove uniform derivative centring and the enlarged visit-radius comparison, and check the polynomial and exponential absorption for all Q.Ok, not only central pieces. Remaining step for linear_positive_test is physical event/list instantiation and exact frozen root. No frozen statements or other teams' files changed.
+
+### P — 2026-12-25 06:59 UTC: LINEAR_POSITIVE_TEST ROOT READY
+
+The full unchanged frozen statement is proved in `ChaosF/Section5/Proofs/MidLinearRoot.lean`, theorem `ChaosF.Proofs.linear_positive_test_proof`. Direct pinned Lean 4.37 compile with `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1` succeeded, maxHeartbeats 800000. Whitespace-normalised comparison of the entire header with S5.linear_positive_test returned True. Eleven new declarations in MidLinearActualList, MidLinearListGeometry, MidLinearCommonList, MidLinearPhysicalPoint, MidLinearEventScale, MidLinearRoot all passed individual `#print axioms` exactly [propext, Classical.choice, Quot.sound]: mid_actual_clip_eq, mid_actual_clip_row, mid_actual_diag, mid_linear_list_geometry, mid_five_lists, mid_linear_common_list, mid_linear_guard_scale, mid_linear_physical_point, mid_linear_union_scale, mid_linear_clip_bounded, linear_positive_test_proof. No sorry, new axioms, or open library inputs. Merged origin/main 5241e12d before push.
+
+Closing term in MidNodes (add import MidLinearRoot):
+```lean
+  Proofs.linear_positive_test_proof Bs T pad Cf cf a A CM ha hA
+```
+This also discharges the positive-test input in the already merged central_cubes. The proof chooses a single common list before the colour average, with all-source edge-square bounds, so it does not assume class-dependent deletions are fixed. Both the actual uncapped clipped diagonal and the stated capped diagonal are treated; parameters are uniform for every Q.Ok, with no centrality assumption. Next linear_exchange via the stronger cap, then piece_endpoint.
