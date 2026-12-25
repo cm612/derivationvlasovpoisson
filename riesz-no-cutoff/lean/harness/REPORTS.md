@@ -4369,3 +4369,5 @@ exact dominated reference log quotient derivative. Pinned Lean kernel check and 
 ### W1 — 2026-12-25 22:30 UTC
 
 true variant pointwise linearised parameter-score equation. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+- 2026-12-25 22:40 UTC W1: `VariantOperatorCentring.lean` — integrated generator and adjoint covariance remainder both kill constants. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
