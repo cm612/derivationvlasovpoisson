@@ -1164,3 +1164,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:20 UTC — N6 square-root row estimate
 
 `mid_vector_subset_l1` in MidVectorL1.lean proves E‖Σ_{k∈S} A(Z_k)‖≤sqrt(|S|) R from centered rows of second norm ≤R. Strict compile and standard axioms. This isolates the exact conditional estimate required before integrating the fixed labels.
+
+### Dot P — 2026-12-25 16:22 UTC — N6/N8 finite L¹ tuple counting
+
+`mid_tuple_sum_l1` in MidFiniteL1.lean proves the triangle estimate for all n-tuples of finite N, including extensions by zero on coincidences: ∫|Σ F|≤N^n M given each individual L¹≤M. Exact combinatorial coefficient, strict module and standard axioms. Conditional inner-force proof in nonnegative-integral formulation in progress.
