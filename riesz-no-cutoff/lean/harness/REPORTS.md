@@ -1756,3 +1756,7 @@ Strict Lean and standard axioms: `mid_shell_translated_full` proves full transla
 ### Dot P — 2026-12-25 20:27 UTC — N4 translated-difference both single projections
 
 Strict Lean, standard axioms: `mid_difference_single_projection` proves both proper single projections of any signed kernel dominated by a(i,k) times D(i,j,k), using both first rows of a and the uniform j-second row of D. Exact squared bound (R M)², no max over N labels.
+
+### Dot P — 2026-12-25 20:28 UTC — N4 CLM gradient chord calculus
+
+Strict Lean and standard axioms: `mid_clm_velocity_chord`, `mid_clm_chord_norm_le`, `mid_clm_translated_difference_row` give exact chord and M2 second-row difference estimates for the genuine CLM derivative representation, at arbitrary offset without smallness.
