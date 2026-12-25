@@ -1083,3 +1083,7 @@ Part B, VarSup/Joint. C6 varSup_joint for Schur or HS majorants. Slot build and 
 ### 2026-12-25 17:24 UTC — Identify the linearised flow and the first degree term
 
 Part B, VarSup/OpFlow. C4 varSup_op_flow hf D and varSup_op_first with continuous extension. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:26 UTC — Represent each covariance coefficient by its kernel
+
+Part B, VarSup/DegreeRep. C1 varSup_degree_rep B A hu hr n. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
