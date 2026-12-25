@@ -1784,3 +1784,7 @@ Strict Lean and standard axioms: `mid_physical_common_majorant` chooses the same
 ### Dot P — 2026-12-25 20:39 UTC — N4 double-projection absolute-row adapter
 
 Strict Lean, standard axioms: `mid_double_projection_of_abs_integral` transfers pointwise-in-j ENNReal absolute pair bound into real double-projection second norm, preserving exact exponent.
+
+### Dot P — 2026-12-25 20:40 UTC — N4 Tonelli for absolute chord row
+
+Strict Lean and standard axioms: `mid_chord_lintegral_bound` integrates nonnegative chord with a measurable weight, preserving the uniform per-parameter lintegral bound exactly. No power from the unit interval.
