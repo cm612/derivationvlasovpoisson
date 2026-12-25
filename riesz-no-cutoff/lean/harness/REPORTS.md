@@ -1236,3 +1236,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:54 UTC — N7 first table column
 
 `mid_N7_empty` in MidN7Empty.lean proves the exact full-kernel bound (κ C₂ M₂/N)² of the unintegrated four-label squared norm, for the true A/N velocity shift and outer force at either source. Inputs are the N2 checked A row, the uniform derivative chord row (proved last checkpoint) and the outer force row κ. Strict compile and standard transitive axioms. No fixed N loss.
+
+### Dot P — 2026-12-25 16:56 UTC — N7 k-column cancellation and weighted remainder
+
+`mid_N7_k` in MidN7K.lean proves the projected bound C₂² M/N² in L² at each fixed i, given the actual centered A, linear response depending only on remaining marks, and second-chord envelope A²/N² times Q with row M. Taking Y=(j,m), M=κ(h/r)M₂ yields κ X M₂/N, exactly the k column. The checked second chord gives this envelope; analytic second derivative row / outer-force integration still must be instantiated. Strict build, standard axioms.
