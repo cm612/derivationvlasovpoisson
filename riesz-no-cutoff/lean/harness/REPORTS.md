@@ -1796,3 +1796,7 @@ Strict Lean and standard axioms: `mid_common_weight_row` factors a translated po
 ### Dot P — 2026-12-25 20:42 UTC — N4 double shifted-difference projection assembly
 
 Strict Lean and standard axioms: `mid_shifted_difference_double_of_majorant` gives exact (E R P/N)² for double projection of A/N shift, with synchronized common measure cost E, squared absolute impulse majorant row R, first Hessian row P. Chord Tonelli and absolute joint pair integration fully checked.
+
+### Dot P — 2026-12-25 20:43 UTC — N4 actual double common-translation projection
+
+Strict Lean and standard axioms: `mid_shell_shifted_double` proves true shlP/A/N shifted difference double projection at C L J² B^(2d) P/N (before division by L). All physical N3 translation cost, synchronized majorant, impulse, and primitive measurability/finite bounds discharged. Remaining explicit input is only M3 first Hessian row in i for fixed j and its derivative regularity.
