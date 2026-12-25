@@ -1672,3 +1672,7 @@ Strict Lean, standard axioms: `mid_actual_transfer_rows` establishes C(J+1)L²B^
 ### Dot P — 2026-12-25 19:52 UTC — N4/N7 fixed-cutoff IBP legitimacy
 
 Strict Lean, standard axioms: `mid_bounded_vector_ibp` discharges all three coordinate integrability conditions from measurable fixed-cutoff bounds on p,U and velocity derivatives under the probability profile law. These bounds do not enter the quantitative projection rate.
+
+### Dot P — 2026-12-25 19:53 UTC — N4 fixed-cutoff impulse uniform bounds
+
+Strict Lean and standard axioms: `mid_impulse_uniform` yields finite uniform bounds for true A/LU and their derivative solely for Fubini and IBP integrability, not used in the rates.
