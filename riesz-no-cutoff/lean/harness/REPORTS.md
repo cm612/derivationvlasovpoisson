@@ -1854,3 +1854,6 @@ Summable dyadic time tests need only almost-everywhere measurability under the c
 
 ### 2026-12-25 18:35 UTC — W2 Dense: GoodSetsFromDecay
 Dense good-set tests use only measurability under the restricted time measure. Existing API unchanged. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: ClippedContinuity
+Clipped time-test continuity from exact pointwise profile continuity on the observation interval and restricted-time measurability. Existing API unchanged. Pinned Lake build and standard-only axiom check passed.
