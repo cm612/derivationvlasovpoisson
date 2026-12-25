@@ -2423,3 +2423,8 @@ The physical endpoint majorant is uniformly Hilbert–Schmidt on the short profi
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortUniformGenerator
 The actual short-time uncut generator has uniform two-sided Schur bounds and a uniform operator norm. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortSchattenDuhamelExplicit
+The short-time propagator defect has the explicit Schatten-4 constant C4 times the uniform propagator norm. Pinned Lake build and standard-only axiom check passed.
+
