@@ -1730,3 +1730,6 @@ Uniform global Lipschitz bound for the initial log-density. Pinned Lake build an
 
 ### 2026-12-25 18:12 UTC — W2 Dense: AffinityContinuityFromLogs
 Pointwise profile continuity for the actual marginal affinity from transported log-density bounds. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: UniformProfileContinuity
+True canonical affinity continuity at each time from uniform short-time frame and density bounds. Pinned Lake build and standard-only axiom check passed.
