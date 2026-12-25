@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.MatrixSumFinal
 public import ChaosF.Section7.Proofs.W1NearFinal
 public import ChaosF.Section7.Proofs.ArrExtSum
 public import ChaosF.Section7.Proofs.ArrRepeatedSum
@@ -114,8 +115,8 @@ theorem repeated_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a
 
 /-- The matrix terms (L7762-7955), light and heavy entries of the step matrix.  It uses the previous sums, applied to the same `S₀`. -/
 theorem matrix_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => PropSums F L χ back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S (Icc F.α F.θ) := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => PropSums F L χ back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S (Icc F.α F.θ) :=
+  ChaosF.Proofs.matrix_sum_final P hP Bs T pad Cf cf κ a χ hχ hκ ha
 
 /-- Strong edges, direct visits and the sources of large displacement (L7225-7300, 7342-7440, 8330-8352). -/
 theorem strong_edges_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
