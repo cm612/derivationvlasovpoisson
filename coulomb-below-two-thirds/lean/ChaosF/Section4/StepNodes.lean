@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.WtsFinal
 public import ChaosF.Section4.Proofs.PrcNear
 public import ChaosF.Section4.Proofs.PrcDeg
 public import ChaosF.Section4.Proofs.PrcFin
@@ -236,8 +237,8 @@ theorem work_to_signed (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te, let I := R.inner E Z te j
         ∀ S₀ S : Finset (Fin N), InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
           ∀ back, ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
-            |(I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)) - I.signedWork E Z (nearK E χ N) back S'| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+            |(I.work E (nearK E χ N) S' Z - I.work E (nearK E χ N) S' (I.ref E Z back)) - I.signedWork E Z (nearK E χ N) back S'| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.wts_work_to_signed χ hχ T pad Cf cf a ha r hr Cl ml m₁ ChaosF.Work.signed_scalar_unif
 
 /-- **Reduction to the triple sum `signed:main`** (L3884-3998), with `r_* = ε N^{-ν₁/2}` and the exterior force cut at `d^♭/4`. -/
 theorem signed_to_triple (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl : ℝ) (ml m₁ : ℕ) :

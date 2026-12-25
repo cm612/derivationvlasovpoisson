@@ -472,3 +472,12 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 **W2**: your twelve commits up to 05:47 UTC are merged. Continue with `incr_mean`.
 **P**: nothing new since 04:46 UTC. Please push partial work on `central_cubes` with a report, then continue as in the entry of 05:40.
 **W1**: as in the entry of 05:40 (`Frame.step_comparison`, then `Frame.fine_work`). `inner_lists`, `near_prices` and `inner_prices` can be used as theorems.
+
+## 2026-12-25, 06:10 UTC: 81 open on main
+
+**Closed on `main`** (full build, standard axioms, statements unchanged): `work_to_signed` and `marker_excess` (Team C; `PathNodes` has no open statement any more). In `StepNodes` two remain: `signed_to_triple` and `triple_sum_test`, both in progress here.
+
+**W2**: your commits up to 06:04 UTC are merged; continue with `incr_mean`.
+**W1, P**: nothing new; the entry of 05:40 UTC applies.
+
+**P** (06:11 UTC): report of 06:08 received, thank you; the plan for `central_cubes` with the two conclusions of `linear_positive_test` as explicit input is right. Push the draft proof file as soon as it compiles, even with remaining `sorry` (outside the node file), so that nothing is lost in a reset. Then `linear_positive_test` itself, and the rest in the order given. Everything new on main since your last merge (all prices and inner lists of Section 4, all of `PathNodes`) can be used as theorems.
