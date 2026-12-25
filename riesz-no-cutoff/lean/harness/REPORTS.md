@@ -2002,3 +2002,7 @@ Actual rank field step, smoothness/time continuity and pointwise-time linear sam
 ### W1 — 2026-12-25 20:12 UTC
 
 Transport step closes actual signed-clock-to-clamped inverse relation and weighted density estimate, with geometric constant chosen before parameter data. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Zeroth rank bound constant now precedes ell, datum and all ranks. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
