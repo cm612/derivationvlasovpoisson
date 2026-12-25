@@ -2894,3 +2894,9 @@ Both the positive cross coefficient and the mesh cutoff are explicit and indepen
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortRetainedOffDiagonalExplicit
 The buffered retained off-diagonal estimates use a common coefficient and deterministic mesh threshold across the parameter box. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortEncounterMassCaps
+Compact physical crossing cells have uniformly bounded initial labels and inherit the initial lower density bound by exact transport. Pinned Lake build and standard-only axiom check passed.
+
