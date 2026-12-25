@@ -2108,3 +2108,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:50 UTC — N7 actual outer kernel legitimacy and centering
 
 `MidOuterKernelRegular`: midOuterKernel and mid_outer_kernel_regular give genuine bounded measurable four-mark kernel and exact fourth-mark centering, both force sources. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:51 UTC — N7 full N7 moment with exact per-column rate coefficients
+
+`MidN7TotalConditionalRates`: full N7 moment with exact per-column rate coefficients; strict Lean and standard transitive axioms.
