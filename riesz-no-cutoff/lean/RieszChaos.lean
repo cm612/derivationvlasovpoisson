@@ -52,6 +52,7 @@ public import RieszChaos.ProofsB.S5.S5TestedHu
 public import RieszChaos.ProofsB.S5.S5DerivPropagate
 public import RieszChaos.ProofsB.S5.Base.S5BaseUpdate
 public import RieszChaos.ProofsB.S5.Base.S5RegularityReduction
+public import RieszChaos.ProofsB.S5.Limit.S5LimitDetBound
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
 public import RieszChaos.ProofsB.S9.MicJWeighted
