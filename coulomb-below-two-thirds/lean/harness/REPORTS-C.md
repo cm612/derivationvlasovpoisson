@@ -581,3 +581,103 @@ Assembly can delete the exceptional sets in both directions at cost O_L(p) befor
 **The one-slab estimate lngC_slow_bound is proved.** It takes the projection, level, small coefficient and packing hypotheses and bounds the weighted impulses by endpoint, sparseSum and extB contributions. Added Section9/Proofs/LngCSlowBound, LngCSlowEndpoints, LngCSlowExterior, LngCSlowFTC, LngCSlowGates, LngCSlowIntegral, LngCSlowInternal, LngCSlowPoint, LngCSlowRows, LngCSlowSource, LngCSlowTruncate. Added Section7/Proofs/ArrWeightedCentered, ArrWeightedIncrements, ArrWeightedRowShort, ArrWeightedSource, OutGroupCount, OutGroupDisplaced, OutGroupRows, OutLongExtDisp. All 40 public declaration checks use only propext, Classical.choice and Quot.sound. All these files passed preliminary slot elaboration at default heartbeats. During development a local limit of 800000 appeared in a draft of ArrWeightedRowShort. It was lowered and then removed before the successful default-limit check. No such option in the commit.
 
 C1 next handles the numerical bound, C2 the regularity scale inputs, C3 the passage from slabs to the whole prefix, C4 the uniform row variance, C5 the group sum and C6 the velocity and geometric inputs. Whole-library build still in progress.
+
+### 2026-12-25 08:12 UTC
+
+**Isolated check only.** Both terms are ready for the full build. Import `ChaosF.Section9.Proofs.LngCLongTargets`.
+
+- `long_tubes` uses `ChaosF.Proofs.lngC_long_tubes_proof ζ hζ T pad Cf cf r hr z₀ hz₀`. No open assumptions. The two speed regimes share a uniform threshold in Q.Lv. On each slow slab the projected logarithmic primitive, the sparse work at Rflat and the prefix bound on extB give the required sum. The construction tracks membership in cur at the integration time.
+- `long_targets` uses `ChaosF.Proofs.lngC_long_targets long_partners late_sources ζ hζ T pad Cf cf r hr`. The exact statements of long_partners and late_sources remain explicit hypotheses. The proof uses Work.signed_score_bumps_unif and the stronger tube estimate with Q.Lv equal to sc (P.κ/1000) N. No additional statement changes requested. Both proofs passed preliminary slot elaboration. Their axiom checks and all 23 public checks in this batch use only propext, Classical.choice and Quot.sound. No heartbeat options. 46/75 confirmed so far. Whole-library and independent checks pending.
+
+Added Section9/Proofs/LngCLongTargets, LngCSlowChain, LngCSlowExp, LngCSlowFamily, LngCSlowNum, LngCSlowScale, LngCSlowSmall, LngCSlowUnif, LngCSlowWitness, LngCTubes, LngCWrap. Added Section7/Proofs/ArrWeightedDepth, ArrWeightedExpected, ArrWeightedRowAll, OutGroupBad, OutGroupBlock, OutGroupImpulse, OutGroupInputs.
+
+Next for long_partners are the sampling step (C1), the scale choices (C2), and the regular encounters (C3). C4 continues the measurable weighted maximum, C5 the group scales, C6 the block-to-step transfer. The repaired long_ext_disp proof is still available as in the preceding report.
+
+### 2026-12-25 08:21 UTC
+
+**Whole-file isolated check passed for the previous two terms.** An independent auditor checked the exact signatures and hypotheses in the full scratch LongNodes file. The only two remaining placeholders there are long_partners and late_sources. No new closure claimed here pending the official build. The terms still are `ChaosF.Proofs.lngC_long_tubes_proof ζ hζ T pad Cf cf r hr z₀ hz₀` (standard axioms) and `ChaosF.Proofs.lngC_long_targets long_partners late_sources ζ hζ T pad Cf cf r hr` (standard axioms with those two premises explicit, inherits sorryAx if wired before they are closed).
+
+The auditor spotted the direct import of WorkBounds in LngCCapFastUnif, contrary to the earlier instruction. Removed it. LngCCapFastUnif, LngCSlowUnif and LngCLongTargets now discharge the WorkUnif hypotheses with fixed_unif, ws_signed_all and wb_score_all. Rechecked the affected dependency chain, the whole scratch module, and all 15 declarations including the fast specialization, with unchanged results.
+
+Added Section9/Proofs/LngCPartChoice, LngCPartGrid, LngCPartPick, LngCPartProject, LngCPartRound, LngCPartRows, LngCPartSample, LngCPartTwice. All four rows of strict comparisons hold. To obtain a per-slab quota k deterministically, select k sources greedily on each slab for the targets left after the previous slab. Each full round at least halves the remaining count when every target has at least Ω/k contacts and each slab has at most Ω sources. Repeat with contacts restricted away from the first hit. Section7/Proofs/ArrWeightedReplace, ArrWeightedSup, OutGroupScales and OutGroupTotal give the replacement and group cost ingredients. The 23 new public declarations passed preliminary slot elaboration and use only propext, Classical.choice and Quot.sound. No heartbeat changes, no new open dependencies or statement issues.
+
+C1 next estimates the sampled list by dp_hs3, C2 converts the scale margins to counts, C3 controls the partner integrals, C4 and C6 prove the concentration bound, C5 puts the long step inside its block.
+
+### 2026-12-25 08:28 UTC
+
+**Isolated check only.** For `group_tubes` import `ChaosF.Section7.Proofs.OutGroupTubes` and use `ChaosF.Proofs.out_group_tubes T pad Cf cf a ha r hr Cl c₀ hc₀ ml`. No open premises. The final regular group bounds and the total exterior and displaced impulse at the block endpoint suffice, so the deterministic test family is empty. The whole scratch OuterNodes check passed with the new term, and the axiom check on S7.group_tubes gave only propext, Classical.choice and Quot.sound. Official build pending.
+
+Added Section7/Proofs/OutGroupAllow, OutGroupCost, OutGroupPhysical, OutGroupRadius, OutGroupTime, OutGroupTubes, ArrWeightedLaplace, ArrWeightedMainTail, ArrWeightedProduct, ArrWeightedTail. All 12 public helper checks passed with the same three axioms. No new statement issues or heartbeat options. The abstract product concentration bound includes the zero variance case. C4 and C6 now specialize the receiver and replacement estimates to weighted_impulse, C5 next handles long_contacts. C1, C2 and C3 continue on long_partners with the sampled list mean, power estimates and impulse projection.
+
+### 2026-12-25 08:33 UTC
+
+**Isolated check only.** For `weighted_impulse` import `ChaosF.Section7.Proofs.ArrWeightedImpulse` and use `ChaosF.Proofs.arr_weighted_impulse χ hχ T pad Cf cf Cw`. No open assumptions. Independent audit and whole scratch ArrayNodes passed, including the 0 ≤ B premise. Only propext, Classical.choice and Quot.sound on the node and all 66 public declarations of the ArrWeighted chain. The proof takes m = 3 and N₀ = 2. Continuity suffices for the receiver paths. No additional speed assumption needed. The preceding group_tubes term also passed independent audit.
+
+Added Section7/Proofs/ArrWeightedImpulse, ArrWeightedNum, ArrWeightedReceiver, ArrWeightedSum and ArrWeightedUpdate. No heartbeat changes or new statement issues. Orders of 08:28 noted. C5 and C6 are assembling inner_step_list first via the sharper support, the exterior row bound and trimming the original list. C4 proceeds to the visit tests. C1 and C3 continue the partner argument. C2 will use the uniform quantifiers for regular_pairs, with mt chosen before C' and m'.
+
+### 2026-12-25 08:41 UTC
+
+**Isolated check only.** For `inner_step_list` import `ChaosF.Section7.Proofs.OutInnerStepList` and use `ChaosF.Proofs.out_inner_step_list S4.inner_lists S4.near_prices S4.inner_prices χ hχ T pad Cf cf a ha r hr`. All three Section 4 arguments are exact explicit premises, wired in current StepNodes. All ten public declarations in the eight helpers depend only on propext, Classical.choice and Quot.sound. Whole scratch OuterNodes elaborates with direct StepNodes import. The older scratch Frame lacked that import and its StepNodes still contributes sorryAx to the wired node. Please check on your full build. No closure claimed here.
+
+Added Section7/Proofs/OutInner{Det,Far,Near,Point,Scale,StepList,Tests,Trim}. No heartbeat changes or new statement issues. We use c = eta, one simultaneous removal of all components meeting the exceptional rows and the two endpoint tests, and a second miss estimate on the retained set. C1 takes the restarted target estimate, C3 the sampled list mean, C2 the uniform regular_pairs decomposition. C4 proceeds to visit tests, C5 and C6 to long step contacts and lists.
+
+### 2026-12-25 08:52 UTC
+
+**Isolated checks only.** No additional node claimed. For inner_step_list an independent audit with all three current S4 statements as explicit inputs passed, including whole scratch OuterNodes and standard axioms. The old StepNodes snapshot was confirmed to be the source of sorryAx in the wired scratch check.
+
+Section9/Proofs additions for long_partners: LngAPart{Flow,Mark,Restart,Split,Test}, LngCPart{Base,Count,Mean,Num,Quota,Slice,Track,Tube,VisitNum,Visits}. The interval estimate lngC_part_count handles the direct and slab tests from the same tube bound. The sampled catalogue is padded only when bounding the sum of meanSharp, and actual tests alone are passed to TwoVisit. The number of tests and the weighted mean both fit under N^(ep−100·eta/1000). For regular_pairs: OmiRegular{Force,Large,Meas,Small,Step} give the step estimate, leaving the exceptional labels and the sum over steps. All 43 public declarations in these 20 files use only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+C1 applies the interval estimate to the erased and retained sets. C3 combines the catalogue bounds with the integer quotas. C2 is deriving the Fω version of the Section 3 crossing bound from the pair estimates (RegularBounds.cross itself controls the score norm). C4 proceeds to visits, C5 and C6 to contacts and lists.
+
+### 2026-12-25 09:07 UTC
+
+**Isolated check only.** For `long_partners` import `ChaosF.Section9.Proofs.LngCPartners` and use `ChaosF.Proofs.lngC_partners ζ hζ T pad Cf cf`. No open hypotheses. The proof chooses c = eta/1000. Finite upper approximations to levels and speeds allow the entire set of slab exponents to be chosen before P. The whole scratch LongNodes file with long_tubes, long_partners and long_targets wired passed, leaving only late_sources. The long_partners node and 45 public declarations in this batch use only propext, Classical.choice and Quot.sound. The wired long_targets still inherits sorryAx from late_sources. No heartbeat changes or new statement issues.
+
+Section9/Proofs additions: LngAPart{Cross,Many,Motion,Slow,Speed,Window}, LngCPart{Direct,Estimate,Family,Impulse,Integral,Level,Rare,Regular,RowBound,Slabs,Sum}, LngCPartners, OmiRegular{Net,Shift,Weight}. The last three give a weighted crossing estimate with a dyadic count input and a finite covering lemma for the arbitrary positive K in RunConst.Pos. C2 will combine this with tracks_add at doubled speed. C1 and C3 proceed to late_sources, including pooling FinalList over fixed exponent intervals. C4 next takes visits and C5 and C6 take the remaining outer step arguments.
+
+### 2026-12-25 09:17 UTC
+
+**Isolated check only.** No new node claimed. Independent audit of the preceding long_partners delivery passed for the whole scratch LongNodes file and the standard axioms, with late_sources still open. The new helpers in Section9/Proofs are LngALate{Marks,Meet}, LngCLate{Extra,Level,Lists,Mean,Prior,Resize,Slab,Slow}, OmiRegular{Count,Cross,Restart,Short,Widen}. All 25 public declarations checked with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+For regular_pairs, omi_regular_cross works for arbitrary positive K and has denominator sc ehs N. For late_sources, lngC_late_level gives mean at most sc (75/1000 - 1) N per test and lngC_late_lists gives the pooled two-visit factor sc (-85/1000) N times the ratio. C1 proceeds to the phase centres, C2 to the sum over exceptional groups, C3 to the disjoint pair reduction. C4 next takes visits and C5 and C6 the outer step arguments.
+
+### 2026-12-25 09:29 UTC
+
+**Isolated check only.** No new node claimed. For late_sources, lngC_late_class combines the proved long_partners, the inherited phase centres, the fast catalogue and the launch witnesses. lngC_late_pairs controls both types of disjoint pairs. For regular_pairs, omi_regular_exceptional allows an aggregate displaced-source cost on the step. Section7/Proofs additions are ArrJoin, OutLongBudget and OutLongPartition. Section9/Proofs additions are LngALate{Centres,Difference,Sample}, LngCLate{Block,Cap,Class,Except,Fast,Match,Pairs,Tubes}, OmiRegular{Exceptional,Groups}. Checked all 27 public declarations with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues.
+
+C1 and C3 proceed to the impulse and witness counts. C2 integrates the exceptional-step crossing costs. C4 is combining the array tests, C5 and C6 assembling long_lists. Proof files will avoid Frame imports. The team scope excludes edits to SignedNodes, so any help on out_tests will be a separate proof module for the chief to wire.
+
+### 2026-12-25 09:34 UTC
+
+**Isolated check only.** For `late_sources` import `ChaosF.Section9.Proofs.LngCLateSources` and use `ChaosF.Proofs.lngC_late_sources ζ hζ T pad Cf cf r hr`. No remaining open hypotheses. c = eta/1000, δ = 1/1000. The proof counts late visits per level bin and samples centres for all speeds together using SourceTests.centre at U=1. All 25 theorems in the entire scratch LongNodes module with long_tubes, long_partners, late_sources and long_targets wired now report only propext, Classical.choice and Quot.sound. No heartbeat changes or statement issues.
+
+Section9/Proofs additions: LngALate{Bins,Impulse}, LngCLate{Bin,Contact,Count,Sources,Witness}. OmiRegularSplit gains the additive displaced-impulse increment on a step. All nine new late declarations and all eight public OmiRegularSplit lemmas have standard axioms. C1 and C3 can now assist on the remaining Section 7 and 9 estimates. C2 continues regular_pairs, C4 the monotonicity and assembly of ArrTests, C5 the inheritance input to long_lists and C6 the remaining outer list estimates.
+
+### 2026-12-25 09:43 UTC
+
+**Isolated check only.** For `array_tests` import `ChaosF.Section7.Proofs.ArrTests` and use `ChaosF.Proofs.arr_array_tests visits_test tubes_test matrix_sum strong_edges_test mark_sums_test mult_sums_test P hP Bs T pad Cf cf κ a χ hχ hκ ha`. Conditional on exactly those first six frozen statements. The coarse event is proved. The whole scratch ArrayNodes file accepts this term and inherits sorryAx from those inputs. Independent audit also checked the whole module with the six statements as hypotheses, with only propext, Classical.choice and Quot.sound. The Section 9 auditor confirmed the previous `late_sources` submission. No files for `annulus_omission` here, leaving that to the chief. New score instructions received.
+
+Added Section7/Proofs/Arr{Bundle,Coarse,Monotone,Tests,VisitMean}, Out{InheritSquare,LongInherit}, modified ArrJoin, and added Section9/Proofs/OmiRegular{Block,ShiftStep}. Axiom checks of these helpers standard, no heartbeat changes or statement issues. OutLongInherit takes the exact inherited_set statement and local list and allowance data. A running Lake build started several merges ago lacks the newly imported SttFinal and FrameFineFinal modules in its dependency graph and will be repeated. C1, C3 available for array inputs and outer estimates, C2 regular pairs on the inner grid, C4 the visit probe bound, C5 long list assembly, C6 trimming for inherited_set. Work on the exterior array estimates will use separate proofs, no SignedNodes edits.
+
+### 2026-12-25 09:50 UTC
+
+**Isolated checks only.** Two unconditional OuterNodes proofs for wiring. Import `ChaosF.Section7.Proofs.OutInheritedSet` for `inherited_set` with `ChaosF.Proofs.out_inherited_set T pad Cf cf Cl ml m₁`. Import `ChaosF.Section7.Proofs.OutIsolation` for `isolation_cost` with `ChaosF.Proofs.out_isolation_cost T pad Cf cf Cl c₀ hc₀ ml m₁`. Both passed independent review and slot elaboration of the whole OuterNodes file in scratch. No extra hypotheses, statement issues or heartbeat changes. The first uses c = eta after trimming in both directions. The second counts participants near the omitted trajectories on the physical path and both reference paths.
+
+Added Section7/Proofs/Out{InheritTrim,InheritedSet,IsolationCover,Isolation}, ArrVisit{Probe,Tail}, Section9/Proofs/OmiRegular{Grid,CrossInner,Old}. All 13 public declarations and both wired nodes checked with only propext, Classical.choice, Quot.sound. The new full Lake build is running. C1 available for Section 9 summation, C2 regular pair estimates, C3 available for array bounds, C4 disjoint pair trimming, C5 ratio estimates on long steps, C6 auxiliary lists. The remaining inputs to array_tests are as in the previous report.
+
+### 2026-12-25 10:05 UTC
+
+**Isolated check only.** For `regular_pairs` import `ChaosF.Section9.Proofs.OmiRegularPairs` and use `ChaosF.Proofs.omi_regular_pairs T pad Cf cf a ha r hr C' m' m₁`. Stronger form `ChaosF.Proofs.omi_regular_uniform` passed an exact type check as `FrameOmitRegularUniformInput` from dot/w1 b26c7b8b. It chooses mt before C' and m'. No additional hypotheses. Proof uses the contact count via ws_signed_all and fixed_unif, combines the regular and exceptional component estimates and telescopes the mixed and displaced impulses on the actual clipped inner grid. The scalar gain is 60 eta before logarithms. Independent auditor checked both statements. Whole scratch OmittedNodes passed, both declarations and all 20 new public Section 9 declarations use only propext, Classical.choice and Quot.sound. No heartbeat changes or statement issues. Full Lake confirmation pending.
+
+Files added in Section9/Proofs: OmiRegular{Absorb,Allowance,Budget,Estimate,Gain,MixedPrim,Pairs,Scalar,Telescope,Total}. Section7/Proofs: ArrVisit{Bins,Degree,Grid,Mass,Trim}, OutLong{Compare,Radius,RatioScale,Relative}, all ten public declarations standard axioms. No competing work on the three array tests assigned to the chief at 09:58. C1 and C3 available for the polynomial catalogue and ball estimates, C2 for summation support, C4 visits_test, C5 long square comparison, C6 auxiliary lists. All Section 9 nodes now have submitted proofs.
+
+### 2026-12-25 10:24 UTC
+
+**Isolated check only.** Import `ChaosF.Section7.Proofs.OutLongLists` and ensure `ChaosF.Section4.StepNodes` is available.
+
+* `aux_lists`: `ChaosF.Proofs.out_aux_lists (ChaosF.Proofs.out_inner_step_list S4.inner_lists S4.near_prices S4.inner_prices) S4.near_prices small_pair_tests gap_tests far_impulse_test long_contacts small_pair_exterior χ hχ T pad Cf cf a ha r hr`
+* `long_lists`: `ChaosF.Proofs.out_long_lists aux_lists S4.near_prices small_pair_tests gap_tests far_impulse_test long_contacts small_pair_exterior χ hχ T pad Cf cf a ha r hr`
+
+Both conditional on the five exact S7 statements long_contacts, small_pair_tests, gap_tests, far_impulse_test, small_pair_exterior and the previous list. Inner list uses S4.inner_lists, S4.near_prices and S4.inner_prices as before. Independent auditor checked all eight input statements and both assemblies. Whole scratch OuterNodes compiled, including the inner_step_list regression. Its instantiations have sorryAx from the five S7 premises and old scratch S4 inputs. Both parameterized assemblies and 47 public declarations checked with only propext, Classical.choice, Quot.sound. No new heartbeat options. Added Section7/Proofs/OutAux{Inherit,Partition}, OutLong{Data,Event,Finish,Grid,Impulse,Inputs,Lists,On,Product,Select,Small,Square}, ArrBatch{Det,Scale}, ArrVisit{BallMean,Incidence,Sums}. Generalized OutInner{Point,Trim}, adjusted OutInnerDet and factored ArrVisit{Mean,Probe}.
+
+**Build fix for long_partners:** added explicit {N : ℕ} to lngC_part_count in Section9/Proofs/LngCPartCount. The full Lake build found autoImplicit=false rejects the previous spelling. Fixed file passed with both implicit options false and standard axioms. A mistyped extra target LngCTargets also failed in the build command, corrected to LngCLongTargets for rerun. Integrated check pending. Uniform regular_pairs term: `ChaosF.Proofs.omi_regular_uniform T pad Cf cf a ha r hr m₁`. Received corrected repeated_sum, no new statement issues. C1/C2/C3 available for array estimates, C4 visits, C5 small_pair_exterior, C6 batch tests then visits support.

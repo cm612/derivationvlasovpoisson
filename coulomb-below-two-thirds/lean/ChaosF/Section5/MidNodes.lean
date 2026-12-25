@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.MidLinearExchangeRoot
 public import ChaosF.Section5.Proofs.MidEndpointRoot
 public import ChaosF.Section4.Proofs.ContactListFinal
 public import ChaosF.Section5.Proofs.MidPieceEndpointRoot
@@ -310,8 +311,8 @@ theorem linear_exchange (Bs : ℕ → ℝ) (T pad Cf cf a A CM : ℝ) (ha : 0 < 
         ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f I.b N) G ∧ ∀ w ∈ G, let ci := coefC g (coefA I E back M w)
           ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
             ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
-              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              |∑ i ∈ S, ∑ j ∈ S.erase i, Q.G E N I.b (w i) (w j) (ci i).1| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.linear_exchange_proof Bs T pad Cf cf a A CM ha hA
 
 /-! ## The non-central shells -/
 

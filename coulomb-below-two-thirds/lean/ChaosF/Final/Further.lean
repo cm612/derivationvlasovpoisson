@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Final.Proofs.TheExample
 public import ChaosF.Final.Statement
 public import ChaosF.Final.Extras
 public import ChaosF.Final.Proofs.AdjOp
@@ -164,7 +165,7 @@ noncomputable def thermalWeight (γ : ℝ) (ψ : Phase → ℝ) (z : Phase) : �
 theorem main_thermal_example (γ : ℝ) (hγ : 0 < γ) (ψ : Phase → ℝ) (hψ : ContDiff ℝ ∞ ψ)
     (hψ' : ∀ j : ℕ, ∃ B : ℝ, ∀ z, ‖iteratedFDeriv ℝ j ψ z‖ ≤ B) :
     ∃ (T pad C₀ c₀ : ℝ) (f : ℝ → Phase → ℝ), ThermalData γ T pad C₀ c₀ f ∧
-      ∀ z, f 0 z = (∫ w, thermalWeight γ ψ w)⁻¹ * thermalWeight γ ψ z := by
-  sorry
+      ∀ z, f 0 z = (∫ w, thermalWeight γ ψ w)⁻¹ * thermalWeight γ ψ z :=
+  ChaosF.Proofs.the_example γ hγ ψ hψ hψ'
 
 end ChaosF
