@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.OutOFinal
+
 public import ChaosF.Section6.Proofs.CurrentSignedFromNodes
 public import ChaosF.Section7.Proofs.PincFinal
 public import ChaosF.Section7.Proofs.CurReceiverRoot
@@ -177,8 +179,8 @@ theorem signed_sum (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A)
 
 /-- **`OutTests` on one array** (L8480-8890) with the actual predictors. -/
 theorem out_tests (hP : P.Ok) (hχ : RadialCutoff χ) (κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ _ c S₀ S => L.Outer → RList F L back Z Λ S₀ → OutTests F L χ back Z (ypos F L back Z) κ Λ c S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ _ c S₀ S => L.Outer → RList F L back Z Λ S₀ → OutTests F L χ back Z (ypos F L back Z) κ Λ c S₀ S :=
+  ChaosF.Proofs.out_o_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha
 
 /-- **Translated visits** (L9548-9580): all tests for the visits of `z^a + Q`, with the same coarse marks and offsets as in `\hat J`. -/
 theorem hat_tests (hP : P.Ok) (hχ : RadialCutoff χ) (κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) (Ct : ℝ) (mt : ℕ) :

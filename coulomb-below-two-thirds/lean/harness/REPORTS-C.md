@@ -1139,3 +1139,113 @@ Part B, VarSup/TimeL1. C2 varSup_time_L1 assumes measurable derivative, pointwis
 ### 2026-12-25 17:35 UTC — Bound the product density distance by the one particle distance
 
 Part B, VarSup/TensorDist. C1 varSup_product_prob N hf hm and varSup_tensor_dist N hf hg hm hn under positive measurable probability densities. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:38 UTC — Bound density transport using the initial directional derivative
+
+Part B, VarSup/Transport. Coordinator varSup_transport hS F hf G hm he s t hst by volume preservation and FTC. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C2 C4 pair and product bounds, coordinator time modulus, C1 C3 C5 C6 reference and information estimates. Independent uniform operator audit passed for a single profile.
+
+### 2026-12-25 17:38 UTC — Control the variation of an affinity by square root distance
+
+Part B, VarSup/Hellinger. C3 varSup_hellinger uses nonnegative integrable densities and unit mass for the common factor. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C2 C4 pair and product bounds, coordinator time modulus, C1 C3 C5 C6 reference and information estimates. Independent uniform operator audit passed for a single profile.
+
+### 2026-12-25 17:38 UTC — Express the affinity by the transported density
+
+Part B, VarSup/AffinityFormula. C6 varSup_joint_prob and varSup_affinity_formula for measurable positive probability densities and a particle flow. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C2 C4 pair and product bounds, coordinator time modulus, C1 C3 C5 C6 reference and information estimates. Independent uniform operator audit passed for a single profile.
+
+### 2026-12-25 17:40 UTC — Integrate the weighted ordered pair sum under the product law
+
+Part B, VarSup/PairRate. C2 varSup_pair_rate with measurable weights, uniform row bound and N ≥ 2. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
+
+### 2026-12-25 17:40 UTC — Differentiate the initial product density along the particle field
+
+Part B, VarSup/ProductRate. C4 varSup_rate_le α hf hp Z assumes positive C¹ initial density. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
+
+### 2026-12-25 17:40 UTC — Deduce the square root time modulus from two integrated rates
+
+Part B, VarSup/Modulus. Coordinator varSup_affinity_modulus hS hf hd hq hr hmq hmr hc hD hb t s hl, given initial integrated rate ≤ CN and one-particle reference L¹ distance ≤ D|t−s|. No time derivative of the transported singular measure is assumed. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
+
+### 2026-12-25 17:40 UTC — Close the frozen ordinary out_tests declaration
+
+Closed ChaosF.S7.out_tests with the term
+`ChaosF.Proofs.out_o_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha`.
+Only the public import of OutOFinal and the body of out_tests changed. No extra hypotheses, default heartbeats. Slot build of the entire SignedNodes file passed, 740/740 modules in the dependency run. Independent comparison to origin/main, whole-file build review and exact-type Lean check passed; #print axioms ChaosF.S7.out_tests gives [propext, Classical.choice, Quot.sound]. The separate hat_tests assembly remains with W2. All four markers and the four translated inputs are already pushed. C1 and C3 now work on the initial rate, coordinator on the reference rate, C2 C4 C5 C6 next family and information estimates. No closure claimed for Part B.
+
+### 2026-12-25 17:43 UTC — Integrate the initial product rate against the singular field
+
+Part B, VarSup/RateIntegral. C1 varSup_rate_integral hα hf hd N hN C hr, given positive C¹ density and spatial row control. Local 450000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Obtain a common product envelope from zeroth order decay
+
+Part B, VarSup/DecayEnvelope. Coordinator varSup_decay_envelope C hC for all positive functions with the given decay constant. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Derive integrability of the first derivative and velocity moment
+
+Part B, VarSup/RapidMoment. C3 varSup_rapid_moment hf hc h from tenth-power decay of the first derivative. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Control the time variation of the Vlasov density on the closed interval
+
+Part B, VarSup/ReferenceRate. Coordinator varSup_reference_deriv and varSup_reference_dist use the classical equation, spatial derivative decay and a field bound. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:46 UTC — Control the field and spatial row by a common decay constant
+
+Part B, VarSup/FieldRow. C5 varSup_field_row hα C hc for any positive measurable density obeying the chosen decay bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–6 and coordinator next family and information gap. No closure of theorem_variant_supercritical.
+
+### 2026-12-25 17:46 UTC — Choose the two integrated rate constants before the particle number
+
+Part B, VarSup/UniformRates. Coordinator varSup_uniform_rates hα hf hd g hzero hT hreg he hp hdec from the initial datum, zero-cutoff classical equation, positive probability densities, uniform rapid decay. The scratch exact specialization to the VariantPower target now derives the time modulus and affinity measurability for both choices; all axioms standard. Still assumes a smooth family, measurable initial and profile densities (nonnegative initial family), and VarSupInformation on doubled boxes. Definitions remain in the frozen VariantPower and Fixed nodes; extraction still needed for a direct import. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1–6 and coordinator next family and information gap. No closure of theorem_variant_supercritical.
+
+### 2026-12-25 17:49 UTC — Quantify the square moment bound for the majorant series
+
+Part B, VarSup/CommonSeries. C3 varSupMajorant_bound under row smallness and a finite square moment. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the square bound before the probability measure
+
+Part B, VarSup/CommonSquare. Coordinator varSup_common_square hα hT hR with shared two-edge and row bounds. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the endpoint majorant bound before the kernel
+
+Part B, VarSup/CommonMajorant. Coordinator varSup_common_majorant hα hτ D R hD hR. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the generator bound before the Vlasov profile
+
+Part B, VarSup/CommonGenerator. C5 varSup_common_generator hα E S hE hS from common field and score bounds. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:49 UTC — Choose the uniform row bound before the Vlasov frame
+
+Part B, VarSup/CommonRows. C4 varSup_common_rows hα hT L C hL hC given common field Lipschitz and density decay bounds. Local 350000 and 480000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:50 UTC — Bound the supercritical covariance remainder uniformly over profiles
+
+Part B, VarSup/CommonOperator. Coordinator varSup_common_operator hα hT L H E S hL hH hE hS. δ and squared HS norm bound M are fixed before the profile, propagator and t ∈ [0,δ]. Assumes BaseProfile, LinearisedPropagatorData and the four common bounds (field Lipschitz, density decay, field size, score size). Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Part B next C1–C6 and coordinator family construction and information estimates. Full theorem still open.
+
+### 2026-12-25 17:53 UTC — Derive a frame bound from the initial Gram matrix
+
+Part B, VarSup/GramFrame. C6 varSup_gram_frame v B hb hv x. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Separate the reference and covariance errors
+
+Part B, VarSup/GramError. Coordinator varSup_gram_error v U J H K M hk hm compares the Fisher difference to the compression of −J. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Compress a Hilbert–Schmidt operator without dimension loss
+
+Part B, VarSup/Compression. C4 varSup_compression v B hb hv R hR, cost B² for the squared norm. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Convert the smallest-scale entry bounds into the supercritical power
+
+Part B, VarSup/ScaleGap. C2 varSup_scale_gap hα a b M ha hb with ≥ a m^10 entries of size ≥ b m^(α−7) and fixed squared error. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Derive the full Fisher gap from the encounter and score estimates
+
+Part B, VarSup/FisherGap. Coordinator varSup_fisher_gap hα hT L H E S hL hH hE hS a b B K ha hb hB. Shared δ and m₀ fixed before profiles and parameters. Under common operator profile bounds, initial score Gram identity with upper spectral bound, bounded reference Gram error and the explicit smallest-scale entries, obtains posteriorFullHSSq ≥ (a b²/4) m^(2(α−2)). These are hypotheses, not an unconditional information estimate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:55 UTC — Choose the time window before the encounter constants
+
+Part B, VarSup/FisherGap. Coordinator strengthened the quantifier order in varSup_gap_window hα hτ L H E S hL hH hE hS. The encounter constants a and b can now depend on the observation slab after δ is chosen. The original varSup_fisher_gap signature remains available. Same analytic and geometric inputs as reported before. Default heartbeats, slot build and axioms [propext, Classical.choice, Quot.sound]. Independent audit of the scale gap, Gram error and compression passed. Next coordinator information assembly; C1–6 family, derivative and encounter work still required.
+
+### 2026-12-25 17:56 UTC — Deduce the uniform information bound on all doubled parameter boxes
+
+Part B, VarSup/Information. Coordinator varSup_information_window hα hτ L H E S hL hH hE hS converts VarSupBlockData to VarSupInformation on every admissible dyadic block, raising the mesh threshold by max. The count and entry constants a,b may depend on the observation slab. One common gap coefficient a*b^2/4 works for all inactive parameters, doubled active parameters, times, N and reference choices. Default heartbeats. Aggregate slot import and #print axioms audit passed across 92 VarSup modules and 172 public declarations, only propext, Classical.choice, Quot.sound.
+
+theorem_variant_supercritical remains OPEN. In a scratch overlay ending VariantPower just before the headline statements, both varSup_specialize and varSup_from_family compiled with the exact frozen conclusion and only the three standard axioms. Independent audit passed. The second combines this window, the uniform modulus, resampling, posterior, grid and final event. It requires a jointly measurable smooth family and common flow with VarSupBlockData. The analytic input includes uniform field, score and decay control for profiles and frames, and the actual score transport and mixture comparison. The geometric input is at least a*m^10 distinct entries of absolute size at least b*m^(α−7) on the smallest scale. Dimension, Fisher spectral, log-derivative and density hypotheses on doubled boxes also remain. No frozen statement changed. The request to extract definition-only modules for VariantPower and Fixed stands.
+
+Remaining division for C1/C2 is the profile and score family, C3/C4 the encounters and C5/C6 the derivative and Fisher assumptions. W2 owns the separate hat_tests assembly. The four markers, four translated fields, and full ordinary out_tests have passed the independent checks.

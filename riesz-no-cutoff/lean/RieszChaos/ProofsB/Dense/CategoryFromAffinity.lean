@@ -12,25 +12,25 @@ open scoped ENNReal Topology
 
 /-- Both continuity assumptions are on affinities, not threshold events.
 In particular the moving threshold does not need a no-atom argument. -/
-theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ→ℝ}
+theorem dense_category_from_affinity_decay_on_times_ae {A T : ℝ} {k : ℕ→ℕ} {r : ℕ→ℝ}
     {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw} (τ : ℕ→ℝ)
     (hτ : range τ = D) (hD : D ⊆ Ioc (0:ℝ) T) (hk : ∀ N, k N≤N)
     (hr₁ : ∀ᶠ N in atTop, 1 ≤ r N)
     (hdata : ∀ u ∈ profileOA (A+1), IsSmoothFixedDatum T (X u))
-    (hpoint : ∀ N choice t, ContinuousOn (fun u=>denseProfileAffinity k X u N choice t)
+    (hpoint : ∀ N choice i, ContinuousOn (fun u=>denseProfileAffinity k X u N choice (τ i))
       (profileOA A))
     (htime : ∀ j N choice, ContinuousOn (fun u=>
       ∫ t in Ioc (0:ℝ) T, min 1 (Real.exp (j*r N)*denseProfileAffinity k X u N choice t))
       (profileOA A))
     (hmeas : ∀ u ∈ profileOA A, ∀ N choice,
-      Measurable (denseProfileAffinity k X u N choice))
+      AEMeasurable (denseProfileAffinity k X u N choice) (volume.restrict (Ioc (0:ℝ) T)))
     (h : DenseLocalScaledDecay A T k r D X) : CorDenseDenseGdelta T k r D X A := by
   have hr : ∀ᶠ N in atTop, 0 < r N := hr₁.mono fun _ h => lt_of_lt_of_le zero_lt_one h
   let a := denseProfileAffinity k X
   let G := dense_affinity_good A T r τ a
   letI : BaireSpace CbSmoothProfile := dense_profile_baire
   have hp (j N : ℕ) : IsOpen (G j N) :=
-    dense_affinity_good_open A T r τ a j N (fun i c=>hpoint N c (τ i)) (htime j N)
+    dense_affinity_good_open A T r τ a j N (fun i c=>hpoint N c i) (htime j N)
   have hSub (j N : ℕ) : G j N ⊆ profileOA A :=
     dense_affinity_good_subset A T r τ a j N
   have hDens : ∀ j, IsDenseSubset (⋃ N > j, G j N) (profileOA A) := by
@@ -44,7 +44,7 @@ theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ�
     obtain ⟨v,hv,hvdec⟩ := (hνW.and hde).exists
     have hmem : u+v ∈ V∩profileOA A := hWW hv
     refine ⟨u+v,hmem.1,s,hs,?_⟩
-    apply dense_good_sets_from_scaled_decay A T r τ a (u+v) hmem.2 s
+    apply dense_good_sets_from_scaled_decay_ae A T r τ a (u+v) hmem.2 s
       ((hs.tendsto_atTop.eventually hr).mono fun _ hh=>hh.le)
       (dense_profile_affinity_nonneg _ _ _) (fun j c=>hmeas (u+v) hmem.2 (s j) c)
       (fun i c=>hvdec.1 (τ i) (hτ ▸ mem_range_self i) c)
@@ -60,8 +60,8 @@ theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ�
     (Real.exp ((j q:ℝ)*r (s q))*a u (s q) c t)
   have hn (c q t) : 0 ≤ clip c q t :=
     le_min zero_le_one (mul_nonneg (Real.exp_nonneg _) (dense_profile_affinity_nonneg _ _ _ _ _ _))
-  have hClm (c q) : Measurable (clip c q) :=
-    measurable_const.min ((hmeas u hU (s q) c).const_mul _)
+  have hClm (c q) : AEMeasurable (clip c q) (volume.restrict (Ioc (0:ℝ) T)) :=
+    aemeasurable_const.min ((hmeas u hU (s q) c).const_mul _)
   have hGeo : Tendsto (fun q : ℕ => ((1:ℝ)/2)^(j q)) atTop (𝓝 0) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp hj.tendsto_atTop
   have hAt (i : ℕ) (c : FixedQChoice) : Tendsto (fun q=>clip c q (τ i)) atTop (𝓝 0) := by
@@ -87,7 +87,7 @@ theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ�
   have hAE (c : FixedQChoice) :
       ∀ᵐ t ∂(volume.restrict (Ioc (0:ℝ) T)), Tendsto (fun q=>clip c q t) atTop (𝓝 0) := by
     let μ := volume.restrict (Ioc (0:ℝ) T)
-    have hh := dense_ae_tendsto_of_dyadic_budget μ (fun q t=>ENNReal.ofReal (clip c q t)) j hj
+    have hh := dense_ae_tendsto_of_dyadic_budget_ae μ (fun q t=>ENNReal.ofReal (clip c q t)) j hj
       (fun q=>(hClm c q).ennreal_ofReal) (fun q=>by
         have H := (Set.mem_iInter.mp (hG q).2.2 c).2
         have hI : Integrable (clip c q) μ := (integrable_const (1:ℝ)).mono' (hClm c q).aestronglyMeasurable
@@ -104,5 +104,37 @@ theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ�
     exact dense_events_tendsto_from_clips k r X u hx s j hs hj hk hr c ⟨htt.1.le,htt.2⟩ (hAt i c) b
   · filter_upwards [ae_restrict_mem measurableSet_Ioc, ae_all_iff.mpr hAE] with t ht ha c b
     exact dense_events_tendsto_from_clips k r X u hx s j hs hj hk hr c ⟨ht.1.le,ht.2⟩ (ha c) b
+
+theorem dense_category_from_affinity_decay_on_times {A T : ℝ} {k : ℕ→ℕ} {r : ℕ→ℝ}
+    {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw} (τ : ℕ→ℝ)
+    (hτ : range τ = D) (hD : D ⊆ Ioc (0:ℝ) T) (hk : ∀ N, k N≤N)
+    (hr₁ : ∀ᶠ N in atTop, 1 ≤ r N)
+    (hdata : ∀ u ∈ profileOA (A+1), IsSmoothFixedDatum T (X u))
+    (hpoint : ∀ N choice i, ContinuousOn (fun u=>denseProfileAffinity k X u N choice (τ i))
+      (profileOA A))
+    (htime : ∀ j N choice, ContinuousOn (fun u=>
+      ∫ t in Ioc (0:ℝ) T, min 1 (Real.exp (j*r N)*denseProfileAffinity k X u N choice t))
+      (profileOA A))
+    (hmeas : ∀ u ∈ profileOA A, ∀ N choice,
+      Measurable (denseProfileAffinity k X u N choice))
+    (h : DenseLocalScaledDecay A T k r D X) : CorDenseDenseGdelta T k r D X A :=
+  dense_category_from_affinity_decay_on_times_ae τ hτ hD hk hr₁ hdata hpoint htime
+    (fun u hu N c=>(hmeas u hu N c).aemeasurable) h
+
+theorem dense_category_from_affinity_decay {A T : ℝ} {k : ℕ→ℕ} {r : ℕ→ℝ}
+    {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw} (τ : ℕ→ℝ)
+    (hτ : range τ = D) (hD : D ⊆ Ioc (0:ℝ) T) (hk : ∀ N, k N≤N)
+    (hr₁ : ∀ᶠ N in atTop, 1 ≤ r N)
+    (hdata : ∀ u ∈ profileOA (A+1), IsSmoothFixedDatum T (X u))
+    (hpoint : ∀ N choice t, ContinuousOn (fun u=>denseProfileAffinity k X u N choice t)
+      (profileOA A))
+    (htime : ∀ j N choice, ContinuousOn (fun u=>
+      ∫ t in Ioc (0:ℝ) T, min 1 (Real.exp (j*r N)*denseProfileAffinity k X u N choice t))
+      (profileOA A))
+    (hmeas : ∀ u ∈ profileOA A, ∀ N choice,
+      Measurable (denseProfileAffinity k X u N choice))
+    (h : DenseLocalScaledDecay A T k r D X) : CorDenseDenseGdelta T k r D X A :=
+  dense_category_from_affinity_decay_on_times τ hτ hD hk hr₁ hdata
+    (fun N c i=>hpoint N c (τ i)) htime hmeas h
 
 end RieszChaos

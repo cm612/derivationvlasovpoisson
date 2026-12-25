@@ -10,7 +10,7 @@ open MeasureTheory Filter
 open scoped ENNReal
 
 private theorem dense_two_factor_envelope {d R a b : ℝ}
-    (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) (hR : 0 < R)
+    (hd : 0 ≤ d) (ha : 0 < a) (hb : 0 < b) (hR : 0 < R)
     (hsep : R ≤ (d+a)+(d+b)) :
     ((d+a)^2 * (d+b)^2)⁻¹ ≤
       9 * (denseRadialEnvelope R a + denseRadialEnvelope R b) := by
@@ -73,7 +73,7 @@ theorem dense_two_time_convolution (G : Pos → Pos) (hG : Measurable G)
       apply lintegral_mono_ae
       filter_upwards [hZ,hGZ,hsep] with z hz hgz hs
       rw [← ENNReal.ofReal_add (hnn z) (hnn (G z)), ← ENNReal.ofReal_mul (by norm_num)]
-      exact ENNReal.ofReal_le_ofReal (dense_two_factor_envelope hd
+      exact ENNReal.ofReal_le_ofReal (dense_two_factor_envelope hd.le
         (norm_pos_iff.mpr hz) (norm_pos_iff.mpr hgz) hR hs)
     _ = ENNReal.ofReal 9 * ((∫⁻ z : Pos, ENNReal.ofReal (A z)) +
         (∫⁻ z : Pos, ENNReal.ofReal (A (G z)))) := by
@@ -88,6 +88,47 @@ theorem dense_two_time_convolution (G : Pos → Pos) (hG : Measurable G)
     _ = _ := by
       rw [← ENNReal.ofReal_mul hC, ← ENNReal.ofReal_add (by positivity) (by positivity),
         ← ENNReal.ofReal_mul (by norm_num)]
+      congr 1
+      ring
+
+/-- Unregularized Coulomb-product integral at two distinct endpoints.
+The values at the two singular points are irrelevant to the integral. -/
+theorem dense_uncut_double_coulomb (x y : Pos) (hxy : x≠y) :
+    (∫⁻ z : Pos, ENNReal.ofReal ((‖z-x‖^2*‖z-y‖^2)⁻¹)) ≤
+      ENNReal.ofReal (72*Real.pi/‖x-y‖) := by
+  let R := ‖x-y‖
+  have hR : 0<R := norm_pos_iff.mpr (sub_ne_zero.mpr hxy)
+  let H (z : Pos) := ENNReal.ofReal (denseRadialEnvelope R ‖z‖)
+  have hH : Measurable H := by unfold H denseRadialEnvelope; fun_prop
+  have hnonneg (r : ℝ) : 0≤denseRadialEnvelope R r := by unfold denseRadialEnvelope; positivity
+  obtain ⟨hI,hInt⟩ := dense_radial_envelope R hR
+  have hEval : (∫⁻ z : Pos,H z)=ENNReal.ofReal (4*Real.pi/R) := by
+    unfold H
+    rw [← ofReal_integral_eq_lintegral_ofReal hI (Filter.Eventually.of_forall fun z=>hnonneg _),hInt]
+  have hne (a : Pos) : ∀ᵐ z ∂(volume : Measure Pos),z≠a := by
+    rw [ae_iff]
+    rw [show {z : Pos | ¬ z≠a} = {a} by ext z; simp]
+    exact measure_singleton a
+  calc
+    _ ≤ ∫⁻ z : Pos,ENNReal.ofReal 9*(H (z-x)+H (z-y)) := by
+      apply lintegral_mono_ae
+      filter_upwards [hne x,hne y] with z hx hy
+      dsimp only [H]
+      rw [← ENNReal.ofReal_add (hnonneg _) (hnonneg _),← ENNReal.ofReal_mul (by norm_num)]
+      apply ENNReal.ofReal_le_ofReal
+      have hs : R≤‖z-x‖+‖z-y‖ := by
+        have h := norm_add_le (x-z) (z-y)
+        simpa only [sub_add_sub_cancel,norm_sub_rev x z] using h
+      simpa only [zero_add] using dense_two_factor_envelope (d:=0) le_rfl
+        (norm_pos_iff.mpr (sub_ne_zero.mpr hx)) (norm_pos_iff.mpr (sub_ne_zero.mpr hy))
+        hR (by simpa only [zero_add] using hs)
+    _ = _ := by
+      have hM (a : Pos) : Measurable (fun z : Pos=>H (z-a)) :=
+        hH.comp (measurable_id.sub measurable_const)
+      have hSum : Measurable (fun z : Pos=>H (z-x)+H (z-y)) := (hM x).add (hM y)
+      rw [lintegral_const_mul _ hSum,lintegral_add_left (hM x)]
+      rw [lintegral_sub_right_eq_self H x,lintegral_sub_right_eq_self H y,hEval]
+      rw [← ENNReal.ofReal_add (by positivity) (by positivity),← ENNReal.ofReal_mul (by norm_num)]
       congr 1
       ring
 

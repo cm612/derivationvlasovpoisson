@@ -1671,6 +1671,114 @@ Across-scale sums stay in the cross-group entries, with no diagonal terms counte
 ### 2026-12-25 17:54 UTC — W2 Dense: SparseWindows
 Exact next dyadic scale in the marginal window, satisfying the parameter width, frequency and projection constraints and log m≥(j+1)^2 r_N. Pinned Lake build and standard-only axiom check passed.
 
+### 2026-12-25 17:54 UTC — W2 Dense: SparseSubsequence
+Independent strict increase of observation counts and active dyadic scales along the same subsequence. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: DiagonalBessel
+Dimension-free squared HS control for an orthonormal tensor bump compression. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: CrossEntryLower
+Actual cross-group grid entries have the t ξ⁶ log m lower bound from stable counted crossings; the box measure/count constants are explicit. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: MarginalAffinityBound
+The actual observed probability-law affinity is at most 1. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ScaledSummability
+Quadratic sparse-window information yields fixed-time rescaled summability, with no uniform lower bound on observation time. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: PositiveProductRate
+Uniform positive-part posterior transfer under the actual infinite product parameter law, without assuming an averaged-affinity bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: LocalFromPositiveBlocks
+Exact local summability certificate from the one-law positive-part blocks. Still open: supply all analytic block fields (in particular the Fisher score comparison), pointwise transport continuity and joint measurability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ProfileSeries
+Absolute summability at every derivative order yields an actual convergent smooth perturbation series via the closed jet embedding. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ContinuousBlockSeries
+Uniform summable bounds on every derivative norm give a continuous common profile perturbation map. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: CanonicalFlow
+Riesz paths agree off collisions, so actual particle and marginal laws are invariant under the allowed totalisations. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: CanonicalDatum
+Use one canonical Newton flow for every parameter without changing subsequential likelihood events for the original datum. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: ClippedContinuity
+Pointwise affinity continuity implies clipped time-test continuity by dominated convergence in the actual profile topology. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: CanonicalConclusion
+Both actual dense conclusions follow using only the canonical Newton family, pointwise affinity continuity, and local posterior blocks through their checked summability adapter. Frozen corollary remains open; no unconditional close claimed. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: ShortFrame
+Short-time Vlasov frame on the observed interval, including the clamped-flow adapter. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: LogCharacteristic
+Exact logarithmic density derivative along the other Vlasov flow. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: LogStabilityBootstrap
+Supremum estimate for log transport from the field’s log-density stability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InverseBallistic
+Uniform backward characteristic error relative to free transport, including unbounded velocities. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: FiniteLogDistance
+Conservation of log-density on its own flow and global finiteness of the log-distance. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: VlasovLogStability
+Exact Coulomb short-time stability of the evolved log-density with constant two. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: AffinityDomination
+Monotonicity under common positive measure domination for the actual Hellinger affinity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: MarginalMeasureDomination
+Log-density ratio bounds pass to the observed particle, product, and original-N mixture laws. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: AffinityLogModulus
+Exact observed-law affinity modulus exp(Nδ)−1 from bounds on initial and evolved log differences. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InitialLogModulus
+Normalized exponential data satisfy a uniform global log continuity estimate in the zeroth seminorm. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InitialLogLipschitz
+Uniform global Lipschitz bound for the initial log-density. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: AffinityContinuityFromLogs
+Pointwise profile continuity for the actual marginal affinity from transported log-density bounds. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: UniformProfileContinuity
+True canonical affinity continuity at each time from uniform short-time frame and density bounds. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: CategoryFromAffinity
+The category argument needs continuity only at times in the enumerated observation set. The previous support theorem and all frozen statements retain their types. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: SeriesNeighbourhood
+All tails of the sparse parameter series stay in any specified perturbation neighbourhood after a uniform starting index. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: ProjectionLoss
+The partial-observation projection costs at most O((1−p)m³), exponentially small on the chosen windows. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: TwoBallBuffer
+The actual close-encounter crossing tube is stable at the grid resolution, with opposite velocity labels. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: StableCrossingRegion
+Stable encounter region with mass cξ⁶tr² under the actual initial tensor law. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:18 UTC — W2 Dense: CanonicalUniformConclusion
+Both dense conclusions now follow from short-time frame bounds and local posterior blocks, with actual profile continuity proved on the observation interval. W2 continues corollary_dense and the TV subsequence variant; W1 owns theorem_variant_finite, so no duplicate finite-variant submission. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:18 UTC — W2 Dense: OffDiagonalFrame
+Actual grid cross-group Frobenius lower bound c t ξ⁶ log m from the stable encounter regions, with explicit uniform frame inputs. This is the uncentred compressed-J bound, not yet the Fisher positive-part bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: DiagonalKernelEnvelope
+The genuine symmetrised cutoff Coulomb kernel has a score difference multiplying the radial force. On a retained velocity group the near force costs one power of ξ, while the centring and far terms have a bounded envelope. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: TimeOrderedSquare
+Exact time-ordering and the positive-lag bound for a squared integral under the Lebesgue time measure, excluding the null equal-time diagonal. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: DiagonalTimeIntegral
+The actual time-integrated kernel envelope reduces its squared value to the ordered product of radial envelopes, with bounded far and centring error. Pinned Lake build and standard-only axiom check passed.
+
 ### W1 — 2026-12-25 18:09 UTC — finite variant, exact event-affinity closure
 
 Taking `theorem_variant_finite` (W2 is working on dense and the subsequence variant). `w1_variant_event_affinity` proves the exact likelihood event comparison for both cutoff regimes and both reference choices, using collision-free modification only in the singular regime and genuine global inverse-flow density in the regular regime. `w1_variant_finite_of_uniform_affinity` proves the full frozen conclusion from a uniform affinity bound C N^{-3P/2}. Both strictly checked with standard axioms. W2 work exchanged by actual nonforce merge daac7a7c; no main merge. Next adapt the exact averaged-affinity/grid selection to the variant, then the analytic exponent/regularity input.
@@ -1698,6 +1806,72 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — evolved log jets from inverse characteristic jets
 
 `w1_param_log_from_inverse_jets`: exact evolved log-jet estimate from the three inverse-characteristic parameter jets, with uniform K_L and no extra m exponent. The inverse-flow parameter jet estimate remains an explicit analytic input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### 2026-12-25 18:25 UTC — W2 Dense: DiagonalTransport
+Product Vlasov transport of retained states, with the square of the physical one-particle density bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:25 UTC — W2 Dense: DiagonalRelative
+Exact measure-preserving shear and Fubini for the physical pair, with a retained anchor and relative velocity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:25 UTC — W2 Dense: PositiveFromDiagonalBudget
+Positive-part gain from the ξ⁶ cross block, a ξ⁷ diagonal budget, and a bounded Fisher comparison error. The exact missing Fisher identification remains explicit, including for the original-N mixture. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:25 UTC — W2 Dense: CutoffRows
+Uniform one-sided force-core bounds for the genuine Coulomb minus smooth-cutoff force, including its reflected column. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:28 UTC — W2 Dense: ProfilePicardInput
+Put every normalized exponential profile in the exact constructive Vlasov input, by cancelling the artificial sine and using zero active parameters. The 16 fixed seminorms suffice. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:28 UTC — W2 Dense: ProfilePicardFamily
+Uniform classical existence, short-time actual characteristics and field, spatial density and score bounds for every dense-ball datum. Transfer to the arbitrary compatible family of the frozen statement still requires uniqueness. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: LogTransportUniqueness
+The logarithmic transport metric propagates zero difference over any common finite window by slabs, without a continuity assumption on a supremum over velocity. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: SmoothDatumFrame
+Every smooth fixed datum gives the genuine short-time Coulomb frame through the existing soft-frame construction, on the identical physical interval. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: CutoffCompression
+Bessel bounds the squared HS compression by dimension times squared operator norm; a six-dimensional grid and cutoff m⁻⁴ therefore cost O(m⁻²) in the squared norm. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: ProfileTransfer
+The constructed and any compatible supplied smooth Coulomb profile agree throughout their common observation window. Backward ballistic cancellation gives finite log-distance before applying uniqueness. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: CommonFrameFromExistence
+Choose the common T_A and the uniform field, density and score bounds in the exact quantifier order of corollary_dense. Actual marginal-affinity continuity on that window is no longer a missing analytic input. The local Fisher and posterior comparison still needs closing. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: JointNewton
+Exact collision-free modification of the Newton flow is jointly measurable in time and configuration, from time continuity and fixed-time Borel measurability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: JointObservedAffinity
+Jointly measurable input/reference densities yield joint measurability of the actual observed marginal affinity, with the true Newton inverse density and exact integrated unobserved coordinates. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: ObservedTimeMeasurable
+Actual observed affinity is measurable on the fixed classical time interval for both reference choices, without claims outside the interval. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: SummableTimes
+Summable dyadic time tests need only almost-everywhere measurability under the chosen time measure. Earlier support theorem unchanged. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: GoodSetsFromDecay
+Dense good-set tests use only measurability under the restricted time measure. Existing API unchanged. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: ClippedContinuity
+Clipped time-test continuity from exact pointwise profile continuity on the observation interval and restricted-time measurability. Existing API unchanged. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: CategoryFromAffinity
+The category proof uses actual observation-time measurability only. Earlier category support statements preserved as wrappers. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: CanonicalUniformConclusion
+Both category and random conclusions now require no extra time-measurability premise. The measured local positive-information block remains to be constructed. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: DiagonalRadialDefs
+Isolate the measurable radial envelope and two-particle frame map to separate the cutoff L² estimate from the Fubini assembly. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:39 UTC — W2 Dense: DiagonalCutoffL2
+Bound the square of the genuine regularised J kernel on a retained block by the ordered radial integral and a bounded far/centring term. The geometric two-time integral transfer is explicit. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:39 UTC — W2 Dense: ClosureFromLocalBlocks
+Exact frozen dense conclusion over the user’s k, r and D is reduced to one measured local affinity certificate. Uniform profile frame bounds and time measurability are proved, not assumed. No frozen node edited. Pinned Lake build and standard-only axiom check passed.
 
 ### W1 — 2026-12-25 — exact inverse parameter reduction
 
@@ -1746,6 +1920,110 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 — uniform variant force moment
 
 `w1_variant_force_row` proves a single first-force moment bound for the actual Q_t of any finite variant datum, uniform in N, α∈(1,2], ρ≥0, both reference choices and time. Includes Borel norm and the Coulomb+1 pointwise majorant, no assumption of uniform score or field constants. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### 2026-12-25 18:43 UTC — W2 Dense: JointProfileDensity
+Uniform evolved log-density continuity and joint continuity on the actual profile/time/phase product, with no second-countability assumption on the Fréchet profile space. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: JointProfileAffinity
+Joint Borel affinity for the actual canonical observed Newton laws on the supported profile ball and time strip; both reference choices use the original population. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: SupportedAffinityFubini
+Fubini and summability require only the true profile support and the true observation interval; the proof extends a measurable representative without constraining any out-of-domain values. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: OrderedPairTonelli
+Move the ordered time pair through the retained product-phase integral, including a sectional domination inequality. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: RelativeLagTonelli
+Reorder the actual time lag and relative velocity integrals for the two-time convolution. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:43 UTC — W2 Dense: RadialSection
+Transport the exact radial product to the earlier physical time and put the subsequent actual characteristic into the relative coordinates. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:45 UTC — W2 Dense: outer-ball frame bounds
+The same verified window and caps apply on the whole supplied outer ball, including all doubled local parameter boxes that stay there. The earlier inner-ball statement is preserved. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: EncounterMatrix
+The actual signed encounter matrix is self-adjoint, and the filtered grid sum is exactly the squared Frobenius norm of its off-diagonal block. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: EncounterFisher
+The real geometric grid, with exact restricted indices, yields the positive Fisher exponent from the diagonal budget and bounded Fisher-to-kernel error, without a cardinality loss. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: CutoffSchur
+The physical omitted-core kernel has a linear cutoff Schur bound on both rows and columns, including the exact change in the centring field. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:50 UTC — W2 Dense: SupportedPositiveBlocks
+Summability from one supported continuous block series using the exact posterior theorem; the measured parameter family follows from the actual Φ, joint log-profile continuity, and marginalization rather than an extra measurability premise. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:51 UTC — W2 Dense: CanonicalUniformConclusion
+Allow the checked category and random assembly to take scaled decay directly. Prior measured-local-affinity adapter retained unchanged. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:51 UTC — W2 Dense: SupportedBlockSelection
+Derive local scaled decay of the actual marginal affinities from one supported product law. Joint Fubini and fixed enumerated times use no out-of-domain profile assumptions. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:51 UTC — W2 Dense: ClosureFromSupportedBlocks
+The exact frozen output now follows from the explicit DenseSupportedPositiveBlocks construction only. Missing: uniform actual local perturbation/Fisher certificates, especially actual nonlinear score evolution and the bounded Fisher-to-J comparison. No theorem or frozen statement altered. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: CutoffPulledSchur
+Pulling back the omitted Coulomb core along the actual measure-preserving Vlasov characteristics keeps both Schur budgets. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: IntegratedSchur
+A jointly measurable instantaneous Schur kernel acquires only a factor t in the two row bounds after the genuine time integral. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: SchurCompressionBound
+The time-integrated kernel is represented by a bounded L² operator with its exact Schur scale, ready for the checked grid compression. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: GridBumpJets
+All actual bump derivatives are supported in the open phase balls. Pointwise disjointness gives a uniform m^(3+r) sum of rth jet norms, with no factor from the number of centres. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: ActivePicardInput
+The actual finite lattice perturbation on every admissible frozen background meets the exact existence input and has exactly the normalized exponential initial density. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: ProfileDensityCaps
+Uniform upper and strictly positive lower bounds for the exact initial normalized exponential on any fixed nonempty compact phase box. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: Dense/DiagonalRadialFrame
+The retained initial pair integral in the actual Vlasov frame is bounded by the ξ⁷ two-time convolution estimate. The full physical transport, density loss, relative shear and Fubini steps are now verified, not hypotheses. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: Dense/ClippedGridBlock
+The actual lattice parameter block is globally continuous after coordinate clipping and agrees with the true affine perturbation on the whole doubled cube. Its pointwise jet bound pays no grid cardinality. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: Dense/GridAmplitudeSeries
+The exact sparse powers m^(-D−j) give geometric summability of each lattice derivative order. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ShortFramePullback
+Exact time Fisher Gram pullback on the actual physical observation interval, with no artificial extension of the profile through T+1. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ScoreIntegralEvolution
+An actual pulled-back parameter score satisfying the integral equation is the linearised propagator applied to its initial score. No extra L² derivative premise is needed once the integral equation is verified. Pinned Lake build and standard-only axiom check passed.
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/SparseWindowSequence
+Strict sparse observation populations enforce the exact separation and budget exponents. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/DiagonalActualBound
+Physical Vlasov regularized same-group kernel has an aperture-seven L² bound, plus bounded remainder. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/ActualCutoffOperator
+The actual regularized-minus-singular pulled-back operator obeys the linear cutoff-loss norm bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/ContinuousGridSeries
+The geometric lattice perturbation series converges continuously and equals the exact affine family in its active block. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:08 UTC — W2 Part B: Dense/CellDiagonalL2
+A local Cauchy–Schwarz estimate summed on disjoint measurable cells loses no cardinality. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:08 UTC — W2 Part B: Dense/GridDiagonalCompression
+The actual product bump cells have exact squared test norm given by the two bump denominators, yielding the dimension-free retained diagonal estimate. Pinned Lake build and standard-only axiom check passed.
 
 ### W1 — 2026-12-25 — heterogeneous reference product law
 
@@ -1819,6 +2097,250 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 
 `w1_perturb_parameter_picard_data` constructs the actual Picard iterates, with uniform convergence jointly in the full enlarged active parameter box, time and unbounded phase points, to the true classical characteristic. The initial datum is exactly eq:perturb on the reserve box after rescaling bumps, not a surrogate. Pinned Lean and #print axioms only propext, Classical.choice, Quot.sound. Together with `w1_third_jet_limit`, the remaining nonlinear upgrade is now the uniform fourth parameter jet regularity/bounds of these actual approximants.
 
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/GridRawOrthonormal
+The true uncentered grid becomes orthonormal after normalization by its positive bump denominators. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/RawKernelEntry
+The exact raw L² operator entry equals the product bump integral via Fubini and almost-everywhere representatives. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/RawCutoffCompression
+The cutoff operator norm produces the stated O(m⁻²) squared Hilbert–Schmidt grid error without a second cardinality factor. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/RelativePosition
+The uniform free-transport error now holds for characteristics on the exact physical closed interval, with the existing long-interval statement preserved. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/LocalGridConstruction
+A single exact local perturbation series has appropriate support and all sparse frequency, population and amplitude bounds. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/FrameConvolution
+Expose the verified two-time convolution on an exact interval from the free-transport error. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalFrameIntegral
+Derive the exact logarithmic anchor budget on any interval with the checked convolution. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalSevenPower
+Integrate the same-group velocity volume without requiring a long-horizon profile. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalTransport
+Move the pair to the earlier time using only measure preservation on the observation interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalRadialFrame
+Use only short-interval composition and pushforward in the weighted radial estimate. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalActualBound
+The actual regularized symmetrized kernel bound now only needs the score Lipschitz estimate on the observed interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/ShortDiagonalFrame
+The physical Coulomb same-group aperture-seven estimate now checks on the genuine short-time soft Vlasov frame. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/GridDiagonalCompression
+Compress only the retained subgrid, retaining the exact bump denominators and no cardinality loss. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/CrossEntryLower
+The cross-group logarithmic sum survives restriction to a finite subgrid containing all buffered centres. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/GridCertificateReduction
+The supported positive-block input reduces to exact Fisher and posterior certificates on the single constructed sparse grid, with no extra support or mesh input. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/LocalActiveBlock
+Freezing all other scales yields an admissible background and the exact normalized active family throughout the doubled parameter cube. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedGridIndex
+The retained lattice is the exact principal submatrix of the original grid, via an injective index map. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedVelocityCells
+A buffered encounter centre is retained at radius 3ξ/2; its full transported support stays inside radius 2ξ. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/ShortFrameVelocity
+The actual short frame has velocity drift at most the field bound times elapsed time. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/ShortEncounterMotion
+The transverse encounter kinematic and trajectory estimates use the true observation interval alone. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/UniformEncounterCore
+The uniform positive Coulomb encounter theorem now applies directly on the physical short strip; the old interface is preserved. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/InitialGridCount
+The geometric cube count uses only the initial measure and not a positive long-time profile horizon. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/InitialGridMass
+The bump mass lower bound uses only the actual initial density cap and no long-time hypothesis. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortEntryLower
+A stable separated crossing contributes a signed raw grid entry using only the short-time field and score bounds. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortEncounterCount
+An exact short-strip crossing region yields its one-scale raw grid Frobenius bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ShortFieldParameter
+A dominated parameter derivative passes through the actual singular Coulomb field without any force regularization. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/LogParameterIntegral
+Differentiating the exact characteristic log identity leaves only the derivative of the field at the reference parameter. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ParameterMassZero
+A dominated derivative of a normalized density family has zero mass, as required for centring the linearized kernel. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/RetainedMatrixParts
+The actual retained matrix has exactly the off-diagonal and same-group phase-centre square sums. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/ShortRetainedFisher
+Transfer the two exact short-strip grid budgets and a bounded Fisher comparison to the positive posterior part in the original coordinates. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/ActualGridCutoffBudget
+The genuine omitted-core correction has squared raw-grid norm O(m⁻²), with exact phase-pair entries. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/LogCharacteristicIntegral
+The two-profile Vlasov log identity integrates on the actual observation strip. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/ShortCenteredParameterRow
+The zero-mass parameter field derivative and the actual centred pulled-back kernel row agree exactly. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/LogParameterSlope
+Dominated convergence for the reference difference quotient avoids mixed score differentiability in the linearized-score identification. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEq
+The true parameterized Vlasov log score satisfies the pointwise unregularized linearized equation under the displayed local parameter regularity and domination inputs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: Dense/RawHSCompression
+The exact uncentered grid compresses a Hilbert–Schmidt operator without cardinality loss. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: Dense/ShortCenteredCompression
+Two-sided centering transfers the dimension-free Hilbert–Schmidt bound to the actual centered Fisher scores. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortOperatorCutoff
+The genuine uncut generator differs from the regularized generator by the omitted-core Schur cost. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortOperatorContinuity
+The uncut short-strip generator is operator-norm continuous by uniform regularized approximation. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortPropagatorData
+The full uncut generator, propagator, frame, kernel centering and Schur conditions hold on the genuine short strip. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ScoreBochnerBridge
+Dual testing and Fubini identify the pointwise row integral with the L² Bochner integral. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ScoreBridgeIntegrable
+Joint row measurability and time-integrable L² action give the exact Fubini integrability via Hölder. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortScoreEvolutionFromRows
+An almost-everywhere pointwise parameter score equation identifies the score with the exact short-time linearized propagator. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortPropagatorNorm
+The short-interval propagator has the uniform exponential bound from a uniform generator norm. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenRiemann
+The Schatten-4 Duhamel Riemann sums require only the true short-interval bounds. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenDuhamel
+The propagator defect inherits the generator's Schatten-4 bound on the exact physical interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenIntegral
+The double Duhamel integral is Hilbert–Schmidt at order t² on the short strip from the exact Schatten-4 inputs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenRemainder
+The adjoint covariance error has order t² in Hilbert–Schmidt norm on the short strip from the checked Schatten inputs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenFromComposition
+The physical composition kernel majorant gives the uniform Schatten-4 generator bound with only the initial probability measure. Pinned Lake build and standard-only axiom check passed.
+
 ### W1 — 2026-12-25 — first variation with fixed parameter
 
 `w1_fixed_parameter_first_comp` isolates the large parameter derivative of the previous field on the fixed identity/projection, while the unknown first flow derivative is multiplied only by the spatial derivative. `w1_fixed_parameter_partial_deriv` identifies that coefficient as the actual phase derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. This is the first-order case of the nonlinear ODE-first jet ladder.
@@ -1866,6 +2388,187 @@ Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a 
 ### W1 — 2026-12-25 — open-domain timed jet composition
 
 `w1_open_jet_precomp_zero` handles time-dependent joint jets on open domains by composition with a smooth map landing inside, suitable for local fixed-parameter flow regularity. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: Dense/TwoTimeConvolution
+The singular zero-cutoff Coulomb-product convolution is bounded by inverse endpoint separation. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/BoundedSpatialPotential
+The inverse-square potential of a bounded spatial probability is controlled by its cap and mass. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/BoundedSpatialPair
+The bounded spatial probability yields the inverse-distance composition majorant for two singular Coulomb factors. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortSpatialMarginal
+The exact short-time phase measure gives the true spatial marginal for every measurable nonnegative test. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4PhysicalComp
+The actual short Coulomb kernel composition has the uniform physical inverse-distance majorant. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4Endpoint
+The physical endpoint majorant is uniformly Hilbert–Schmidt on the short profile. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortUniformGenerator
+The actual short-time uncut generator has uniform two-sided Schur bounds and a uniform operator norm. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortSchattenDuhamelExplicit
+The short-time propagator defect has the explicit Schatten-4 constant C4 times the uniform propagator norm. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4Assembly
+The actual short-time uncut Coulomb adjoint remainder has the complete uniform Hilbert–Schmidt O(t²) bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/InitialGridSquare
+The exact initial bump denominators are bounded above and below from local density caps alone. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortGridSpectral
+Both Gram matrices have common spectral bounds without an extended profile horizon. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortPropagatorSmall
+The exact short propagator differs from identity by a uniform linear-time operator bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortObservationFactor
+The observed-population correction has the exact finite-grid squared Hilbert–Schmidt cost. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortPulledJointMeasurable
+The actual singular short-time pulled-back kernel is jointly measurable on the physical time strip. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortJTimeIntegrable
+Measurability and the short-strip Schur bounds give joint integrability against bounded lattice tests. Pinned Lake build and standard-only axiom check passed.
+
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortJTestPairing
+The genuine integrated short generator has the exact time-integrated kernel pairing against bounded tests. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortRemainderCentring
+The exact short uncut propagator and generator preserve constants in both adjoint orientations, so the Schatten remainder is centered. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortJActualGrid
+Identifies the actual short uncut operator pairing with its centered lattice kernel entry. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortFisherComparison
+Bounds the true pure finite-dimensional Fisher gap against the negative first-order kernel, with dimension-free Schatten remainder and explicit population factor. The canonical parameter score identities remain separate inputs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortEncounterPullback
+Transfers crossing-set volume to an initial-law probability lower bound under the actual measure-preserving flow. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortTwoBallCrossings
+The physical short interval suffices for the two-velocity-ball crossing probability. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortStableCrossingRegion
+The physical short interval gives a measurable robust crossing event of the required mass. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortRetainedCrossLower
+Converts a crossing cutoff lower bound into the actual uncut retained cross-entry squared bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortRetainedOffDiagonal
+Sums the true two-velocity-group cross entries and proves the short retained-grid logarithmic lower bound. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedSameGroups
+The retained same-side filter is exactly the union of the two same-group products. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortPositiveMixture
+Quantifies robustness of a positive spectral gain against a full-grid Frobenius perturbation. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedCellEnvelope
+The two groups' exact pair-cell supports are contained in the required physical velocity and position regions. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/SingleGroupCompression
+Transfers one same-group integrated L2 envelope budget to a Frobenius sum without a dimension factor. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedDiagonalTransfer
+Transfers both regularized group budgets to the uncut retained diagonal with a full-grid core-error cost. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortRegPulledJointMeasurable
+The exact positive-cutoff kernel restricted to the physical short strip is jointly measurable. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientRemainder
+A uniformly Lipschitz logarithm gives a first density-quotient error linear in the parameter increment. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientContraction
+A bounded difference between two approximate linear score trajectories is controlled by its residual on a short interval. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientCauchy
+Vanishing Volterra residual forces scalar directional log-quotient convergence; deriving the uniform residual for the supported actual Vlasov family remains separate. Pinned Lake build and standard-only axiom check passed.
 
 ### W1 — 2026-12-25 19:42 UTC
 
@@ -1922,6 +2625,131 @@ Linear norm-one pre/postcomposition on open domains preserves same-order bounds;
 ### W1 — 2026-12-25 19:54 UTC
 
 Actual selfField (the unsmoothed Coulomb field) has all joint parameter-position derivatives and their joint time continuity with global same-order estimate whose constant precedes P. The density hypothesis is weighted same-order jets. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: InfoGram/FieldQuotientRemainder
+Controls the genuine singular field difference quotient by the reference-density weighted log quotient, with an explicit vanishing row error. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: InfoGram/LogQuotientForceError
+Only continuity of the velocity score is needed for the first force quotient; the field quotient contributes the derivative. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortIntegratedEntryDifference
+Splits the actual time-integrated entry a.e. using joint L1 bounds, without assuming unconditional pairwise time integrability at collisions. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortRegularisedGroupBudget
+Proves the ξ⁷ logarithmic diagonal coefficient for each exact regularized retained group. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortSymKernelL1
+A physical-strip Schur row bound gives joint L1 for the symmetrized kernel, with the transpose handled by swapping the initial-law factors. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortEncounterKernelMeas
+The actual uncut time-integrated crossing kernel is measurable, without changing it on exceptional pairs. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/ShortPureRetainedGain
+Compresses the full-grid pure Fisher error to precisely the retained encounter coordinates and transfers the positive gain back to the full matrix. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/ShortFrameCompact
+The physical positions of all lattice support cells stay in one compact ball, using the actual bounded field and short time. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseLogAtTop
+Along the exact supported sparse sequence, t log m diverges for every fixed positive observation time. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseFisherErrorBudget
+The chosen original-N mesh keeps both the m⁶ population error and the m²⁴/N mixture error bounded. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseAperture
+One fixed aperture separates the ξ⁶ and ξ⁷ coefficients; every bounded remainder is eventually negligible on the same grid. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: Dense/ShortActualEntrySplit
+Proves the exact split of the physical uncut grid entry and bounds the genuine omitted-core squared Frobenius cost by O(m⁻²). Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: Dense/ShortRetainedDiagonal
+The two genuine uncut retained same-group sums have a ξ⁷ times t log m bound plus a mesh-independent constant, with the ξ⁷ coefficient uniform in the aperture. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: Dense/SparsePhysicalGrid
+The same supported sparse grid eventually resolves any fixed positive time and aperture. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: InfoGram/LogQuotientMass
+The reference-density mean of the finite log quotient is O(|h|), using the exact equal mass rather than incorrectly setting this mean to zero. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: InfoGram/LogQuotientVelocityContinuity
+Phase derivative interpolation gives uniform velocity-score continuity from a small log difference and a common Hessian bound, without differentiating the nonlinear score in the parameter. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: Dense/CanonicalBlockDensity
+Defines the canonical active-block law at the original particle count and checks positive probability densities for both reference choices. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: Dense/SparseMixtureVanishes
+The genuine N-scale mixture cost tends to zero on the same sparse sequence, as needed for strict spectral stability. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/ActiveInitialScore
+Differentiates the actual normalizing partition and gives the centered bump score, valid throughout the closed doubled box. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/LogQuotientFrechet
+A uniform vanishing Volterra defect proves a genuine Fréchet derivative, not just convergence for fixed directions. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/LogQuotientVolterraResidual
+The exact two-profile characteristic identity has an explicit short Volterra residual from the true uncut force quotient. Pinned Lake build and standard-only axiom check passed.
 
 ### W1 — 2026-12-25 19:58 UTC
 
@@ -2034,3 +2862,1058 @@ Exact actual classical parametric Picard family now has three parameter log jets
 ### W1 — 2026-12-25 20:17 UTC
 
 CLOSED exact eq:param-der: `RieszChaos.ProofsB.w1_perturb_parameter_regularity (M : ℕ) (C : ℕ → ℝ) : W1PerturbParameterRegularity M C`. Kernel-checked unconditional theorem, #print axioms exactly propext, Classical.choice, Quot.sound: NO sorryAx. This supplies the full actual selected finite-regularity classical perturbed family, common τ/L, score/field bounds, and PosteriorDerivativeBounds for both Q choices all N and all times. No statement changes, no extra hypotheses. W2/chief may import `RieszChaos.ProofsB.InfoData.PerturbCompleteParameters` and use `w1_perturb_parameter_regularity M C` directly. eq:perturb and fixed affinity modulus were already closed; moving on to the finite variant.
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveInitialGram
+Identifies the normalized lattice initial Fisher matrix with the same centered L2 bump Gram used by the uncut comparison. Pinned Lake build and standard-only axiom check passed.
+
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/FixedMixtureScore
+Differentiates the actual original-N mixed density, giving exact scalar weighting of the pure parameter score. Pinned Lake build and standard-only axiom check passed.
+
+
+### Dot P — 2026-12-25 14:53 UTC — N3 product-law change of variables
+
+`RieszChaos.ProofsB.mid_common_translation_product` in MidShiftProduct.lean: exact joint two-phase reference measure `(vlasovMeasure f s).prod (vlasovMeasure f s)` under a common bounded velocity shift, depending on both phase marks, with Lipschitz smallness only on the common-velocity fibre at fixed positions and relative velocity. The result bounds all nonnegative measurable tests at constant cost, uniform in the reference time. Helpers `mid_velocity_shear_integral`, `mid_common_translation_pair`, `mid_phase_pair_integral`. Four axioms audits standard only, strict module checks pass; source data unchanged. Next the actual impulse bounds/variation and majorant.
+
+### Dot P — 2026-12-25 15:00 UTC — N3 co-moving variations
+
+`mid_common_velocity_variation` in MidVariation.lean, with `mid_flow_lip` and `mid_single_velocity_variation`: for every launch time, common increment a changes the relative positions by at most C u³‖a‖ and relative velocities by C u²‖a‖. Absolute velocities unrestricted; free part cancels exactly. Strict Lean compile and all three transitive axiom checks pass, standard axioms only.
+
+### Dot P — 2026-12-25 15:02 UTC — N3 active residence
+
+`mid_active_residence` (MidResidence.lean): on sufficiently short L, the time measure of relative separation ≤r and speed ≥ν along any two reference characteristics is at most 10r/ν. Uses the Lipschitz force and restart at the first of any two active visits; no L/ν restriction, no absolute velocity bound. Strict module build and transitive axiom audit pass (standard three only).
+
+## 2026-12-25 — Clamped truncated measurability; identity reduced to 10 inputs
+
+- Branch/code commit: `team-b/main` `23dc2b185ae0e930d17b5aa090b27e6b86dc1242`.
+- Applied the 11:34 ruling to the auxiliary `ExactCoulombTruncatedMeasurable`: it now quantifies `t ∈ Set.Icc s T`, not every real `t`. Added `dyadic_terminalSup_l2_le_clamped`, which applies chaining to the clamped process and preserves the restricted error on `[s,T]`. No frozen theorem or operator record changed.
+- Proved `exactCoulombTruncatedMeasurable_restricted_soft` and `exactCoulombTruncatedMeasurable_of_soft`, and used the existing full `exactCoulombTruncatedMeasurable_soft` to discharge `hTMeas`. The new `exactCoulomb_identity_of_explicit_inputs_clamped` has exactly ten inputs: `hFTC`, `hQint`, `hCont`, `hInc`, `hRes`, both quadratic suprema, `hInts`, `hJointMeas`, and `hTermMeas`.
+- Checks — independently rebuilt the candidate and both new modules with both strict options, then full `lake build RieszChaos` succeeded with 19551 jobs. All five audited declarations have exactly `[propext, Classical.choice, Quot.sound]`.
+- Replacement swarm `smy311qmr` is running E1–E4/I2 from the previous endpoints. The clamp was completed by the prior E1 member and integrated by the coordinator; it is not represented as a proof of `exactCoulomb_identity`.
+
+
+## 2026-12-25 — E3 row, dyadic, Schur and shell estimates CLOSED
+
+- Branch/code commit: `team-b/main` `a58dccd55dc0eebc140942b0fec64f2f5ed59b70`.
+- Proved `RieszChaos.ProofsB.E3.eq_softgrad_row` and `eq_softgrad_row_Pkernel` (TeX 3146(i)), `eq_softgrad_dyadic` (step 2), `eq_softgrad_schur` (step 3), and conditional `eq_softgrad_shell_short` (step 1 with the position Taylor/measurability/continuity hypotheses).
+- Integrated the complete dependency closure in 30 `ProofsB/E3/` modules. Split `SoftGrad` into six declaration-boundary modules and `SchurProof` into prelude/main modules; the previous `RowBound` module-path collision is avoided by the `E3/` directory.
+- Checks — independently rebuilt all 30 modules with both strict options, then full `lake build RieszChaos` succeeded with 19611 jobs. All 144 declarations have exactly `[propext, Classical.choice, Quot.sound]` through the root import. Only style/deprecation warnings remain; heartbeat overrides are declaration-local at 790000.
+- Remaining E3 work: instantiate the actual pointwise shell bound and its measurability inputs, prove the source-gradient estimate, and assemble `eq_softgrad_grad` / `eq_softgrad_grad_Pkernel`. The conditional shell theorem is not represented as the final gradient estimate.
+- Replacement swarm `smy318qih` is running E3/E4 and PLAN-MICRO S1/S2/S8. The chief has taken the other E1/E2 inputs, so those are not duplicated here.
+
+
+## 2026-12-25 — Zero-offset sign estimates CLOSED; general `lemma_sign` still open
+
+- Branch/code: `team-b/main` `e256006e40b7a8f0a9aa218daee0ff010bb13ecd`; main-merge/root-import sync `40e433dd048d74c4dc53bb542a5b70fa61c91395`.
+- Proved `lemma_sign_at_zero_offsets` and its absolute-value core for arbitrary `r ≤ 64` and arbitrary disjoint valid pair/triple families, plus `lemma_sign_single_pair_zero`, `initial_triple_integral_le`, both switch/product-law visit bounds, and `relative_visit_curve_bound`. The volume form correctly retains `1 + ‖velocity zi‖`; the product-law bound is uniform after profile integration.
+- Split the structural prefix of `Estimates/Sign` into `SignDefsPart1`, `SignDefsPart2` and an umbrella. All 1040 nonblank moved lines are preserved exactly; the complete Lemma 9/later-node suffix is byte-identical to its pre-split text. No frozen statement changed.
+- The arbitrary-offset frozen `lemma_sign` remains open: the probabilistic good set and the general-offset forest/Jacobian/visit estimates are not claimed. The zero-offset corollary is support, not a proof of that theorem.
+- Checks — rebuilt all three definition modules and all 15 proof modules from source with both strict options. After merging `omm/main` and correcting the root-import merge result, full `lake build RieszChaos` succeeded with 19583 jobs. All 145 new public declarations use only standard axioms; the 12 principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- Replaced the superseded M1–M3/S8 allocation per the 13:52 orders. Current `smy32832y` has eight members on E3, E4, S1, S2, N1, N2, scalar KC `p=4,q=2`, and strong-profile local existence.
+
+
+## 2026-12-25 — Second-chaos comparison and scalar KC support CLOSED
+
+- Branch/code: `team-b/main` comparison `de587bf18e64a0fb0d061983c04fb479481759df`; scalar KC `61525735c5c6239d2329c3bfc4f908da6c68ea05`.
+- Proved `RieszChaos.I1.secondChaos_l2_sub_le` and `secondChaos_l4_sub_le` uniformly over arbitrary spectral resolutions of HS operators `A,B`, with bounds by `hsNorm (A-B)^2` and its square. The proof uses a common finite orthonormal envelope, symmetric-matrix diagonalization, threshold truncations, and L²/Fatou limits.
+- Split the two accepted comparison sources into seven `ProofsB/I1Compare/` modules, all below 450 lines. Every declaration/comment line is preserved exactly once, apart from removing one trailing space. All 78 declarations use only standard axioms; the five principal comparison declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- Proved `exists_continuous_modification_scalar_sq` and its `AEMeasurable` form for `E|X_s-X_t|^4 ≤ C|s-t|²` on `[0,T]`. The 328-line production source is byte-identical to the independently reviewed copy; all five KC declarations print exactly the three standard axioms.
+- Checks — independent strict rebuilds of all submissions, strict production compilation, and full `lake build RieszChaos` after the latest `omm/main` merge: 19599 jobs. No frozen statement changed.
+- These are support results, not closure of `exists_continuousLimitModel`. Its remaining analytic inputs are a uniform two-endpoint HS modulus for `A_t` and time regularity of `m(A_t)`; the comparison and KC layers then supply the required scalar continuous modification.
+- `smy32832y/m7` accepted for KC; the other seven members continue E3/E4/S1/S2/N1/N2/strong-profile work.
+
+
+## 2026-12-25 — N1 midpoint transport algebra CLOSED
+
+- Branch/code: `team-b/main` `be38187260fa75077112c5c0c89e434049101d10`.
+- Proved the moving weighted-interval FTC and `D0P_impulseA_eq(_on) : D_0 A = U - R_{ik}`, the Newton/Vlasov pair-kernel chain rules, the shifted-velocity decomposition with the `-t·∇_{x_i}p^+` term, `mid_algebra_identity`, and `mid_algebra_identity_sum` over ordered distinct triples (TeX 1051–1066). The seven modules are under `ProofsB/N1/`, all below 450 lines.
+- Checks — independent clean rebuild with both strict options, production compilation after qualifying only the import paths, and full `lake build RieszChaos` after the latest `omm/main` merge: 19613 jobs. All 49 public declarations use only standard axioms; the root algebra/FTC declarations print exactly `[propext, Classical.choice, Quot.sound]`. No forbidden declarations and no frozen statement change.
+- N1 is closed; N2 and the later midpoint estimates remain separate, and `lemma_mid` is not claimed. The remaining regularity inputs are explicit differentiability/continuity hypotheses, not new analytic bounds.
+- `smy32832y/m1` accepted. Its replacement `smy33y0yy` takes the 14:22 priority of a uniform two-endpoint HS modulus for `A_t`; the trace-log job `smy32tjjn` continues separately.
+
+### Dot P — 2026-12-25 15:03 UTC — N3 shell-time integral
+
+`mid_active_shell_integral` (MidShellDuration.lean) upgrades the active residence estimate to a nonnegative Lebesgue integral bound M·10r/ν for every contribution bounded by M on the active shell and zero off it, without needing measurability of the active set. Strict module build and standard transitive axioms. N1 from Team B merged at 02c2053c; will use N1's exact impulseA/impulseU signatures.
+
+### Dot P — 2026-12-25 15:04 UTC — N3 dyadic residence summation
+
+`mid_dyadic_active_integral` in MidDyadicDuration.lean gives the full dyadic time integral at order p>1 with bound (10M c^(1-p)/ν)/(1−2^(1-p)). At p=2−d and 3−d these give the exact c^(-1+d)/ν and c^(-2+d)/ν powers, uniform geometric constant for d<1/2; no N loss. Strict Lean build, standard axiom audit. Next apply to actual annular and common-velocity derivative kernels.
+
+### Dot P — 2026-12-25 15:05 UTC — N3 singular active integral
+
+`mid_singular_active_integral` in MidSingularDuration.lean eliminates the dyadic decomposition hypothesis: for any contribution supported where c≤|Y| and ν≤|W| and dominated by M|Y|^{-p}, the full integral is at most (10M·2^p c^(1-p)/ν)/(1−2^(1-p)). The geometric covers are proved measurable via actual reference paths. Strict module checks pass, standard three transitive axioms only.
+
+### Dot P — 2026-12-25 15:08 UTC — N3 actual annular impulse
+
+`mid_annulus_raw_impulse` (MidAnnulusImpulse.lean) proves the actual pre-centering Riesz annular impulse with exact smooth cutoffs and any time weight |w|≤1, including the triangular and unit weights. Bound is (10·2^α c^(1−α)/ν)/(1−2^(1−α)); for α≤2−d, c≤1, this costs C c^(-1+d)/ν. `midAnnulusRaw`, `mid_annulus_raw_bound` and the root compile strictly and audit to standard three axioms. To center, use the N2 first row of raw R, of size B^(1+d); next close common-velocity Lipschitz bound.
+
+### Dot P — 2026-12-25 15:11 UTC — N3 translate scale packaging
+
+`mid_translation_scale_small` (MidTranslateSmall.lean) proves algebraically from the first actual midpoint smallness and C L/N≤1/4, assuming the stated analytic impulse size and common-fibre Lipschitz bounds, that δ=λA/N is measurable, 1/2-Lipschitz on every common velocity fibre, bounded by one, and K L³|δ|≤c/2. Exact powers, no loss. The last two hypotheses are the actual N3 analytic targets, not axioms; raw size already proved, centering and raw Lipschitz remain. Strict build and axiom audit standard only.
+
+### Dot P — 2026-12-25 15:12 UTC — N3 exact shell enlargement
+
+`mid_enlarge_shell` (MidEnlargeShell.lean) applies the co-moving variation to every visit, with arbitrary absolute velocities. A common shift satisfying K L³|a|≤c/2 sends r≤|Y|≤2r (r≥c) into r/2≤|Y'|≤4r and |Y|^{-p}≤2^p |Y'|^{-p} for p≥0. This is the needed spatial majorant after dropping the velocity restriction. Strict module build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:13 UTC — N3 normalized cutoff derivative
+
+`mid_regKernel_deriv_scaled` in MidKernelDeriv.lean proves ||DK^r||≤D r^(-(1+α)), same D for all radii, with checked actual Riesz homogeneity and exact regularised scaling identities. Strict build and all three transitive axiom checks standard only. Next combine with local equality to K outside 2r and zero inside r, then use active singular duration for spatial common variation.
+
+### Dot P — 2026-12-25 15:14 UTC — N3 localized cutoff gradient
+
+`mid_regKernel_deriv_local` in MidKernelLocal.lean: for every cutoff radius r, the true smooth regularised Riesz kernel gradient vanishes when |x|<r and is bounded by D |x|^{-(1+α)} otherwise, with uniform D. Handles both the transition and outer regions. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:15 UTC — N3 local finite difference
+
+`mid_regKernel_local_difference` in MidKernelDifference.lean controls the true regularised kernel finite difference at any radius r≥c by D |x|^{-1−α}|y−x| when |y−x|≤c/2, supported on |x|≥c/2. The cutoff transition is included, and constants are uniform. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:17 UTC — N3 velocity cutoff variation
+
+`mid_velocity_cutoff_difference` in MidVelocityCutoff.lean proves |χ(|W'|/ν)−χ(|W|/ν)|≤M|W'−W|/ν uniformly in ν, using the derivative on the compact transition interval and nonexpansive clipping. Strict Lean build and standard transitive axioms. The spatial and velocity finite-difference ingredients are now available separately.
+
+### Dot P — 2026-12-25 15:19 UTC — N3 full annulus finite difference
+
+`mid_annulus_raw_difference` (MidAnnulusDifference.lean) proves the exact raw kernel finite-difference estimate at spatial increments ≤c/2: spatial term C|Y|^{-1−α}|δY| supported on |Y|≥c/2 and original |W|≥ν; velocity term C c^{-α}|δW|/ν without any support restriction. Helpers midAnnulusSpace, mid_annulus_space_eq, mid_annulus_space_norm, mid_annulus_raw_factor. All five audited declarations have standard axioms only, strict build passes. Combined with checked co-moving u³/u² and singular duration, this gives the precise common-velocity impulse Lipschitz scale.
+
+### Dot P — 2026-12-25 15:20 UTC — N3 local-to-global fibre bound
+
+`mid_local_global_lip` in MidLocalGlobal.lean upgrades finite differences bounded within any fixed positive local radius to a global Lipschitz estimate on the common-velocity fibre with exactly the same constant. Arbitrarily subdivide the affine segment; no N-power loss. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:26 UTC — N3 true raw common impulse Lipschitz bound
+
+`mid_raw_impulse_common_lip` in MidImpulseLip.lean: the actual raw Riesz annular impulse with continuous clock |w|≤1 has global common-fibre Lipschitz constant C L³ c^{-α}/ν. Spatial term uses active residence and c/2 inner enlargement; velocity term uses length L and u² variation. Local-to-global segment subdivision has exactly unit cost. This is stronger than the required raw C(L+L³c^{-2+d}/ν) for α≤2−d and c≤1. Both helpers mid_annulus_raw_continuous and midRawImpulse and the root have standard three transitive axioms only; strict module build passes. Remaining N3: centered contribution, then instantiate product change of variables.
+
+### Dot P — 2026-12-25 15:28 UTC — N3 relative density variation for centering
+
+`mid_density_difference` in MidDensityDifference.lean proves |f_s(z')−f_s(z)|≤C f_s(z)|z'−z| on unit phase shifts, using the strong log derivative bound, independently of the density's magnitude or absolute velocity. Strict compile and standard transitive axioms. This supplies the density term in the common-shift estimate for the centered impulse.
+
+### Dot P — 2026-12-25 15:30 UTC — N3 centering convolution estimate
+
+`mid_center_convolution_lip` in MidCenterLip.lean: any measurable relative-phase kernel with integrable first absolute rows ≤M has centered term F(z)=∫ f_s(q)R(z−q)dq satisfying |F(z)|≤M and |F(z')−F(z)|≤C M|z'−z| on shifts ≤1, by exact Lebesgue translation and the strong density-bound lemma. N2's row bound is the explicit input (no derivative of R needed). Strict compile and standard transitive axioms. This closes the centering-specific analytic argument modulo the first actual row and correct time integration.
+
+### Dot P — 2026-12-25 15:34 UTC — N3 integrated centering bound
+
+`mid_annulus_mean_impulse` in MidCenterImpulse.lean proves the centered mean term along the reference trajectory has size ML and global velocity Lipschitz constant CML whenever the instantaneous raw annular first absolute row is integrable and ≤M and the mean path integrals are interval-integrable (precise N2 interfaces). The actual mean is midAnnulusMean, also mid_annulus_mean_bounds. All three declarations compile strictly and audit standard three axioms only. With M=O(1) (N2 stronger B^(1+d)), this provides the missing CL in the centered displacement Lipschitz estimate. Preparing final N3 adapter.
+
+### Dot P — 2026-12-25 15:36 UTC — N3 centered size and Lipschitz assembly
+
+`mid_centered_impulse_bounds` in MidCenteredBounds.lean proves exactly |A|≤C c^(-1+d)/ν and common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν) for actual centered raw-minus-mean impulse, provided the N2 instantaneous absolute row bound and interval integrability of the mean hold. Constants uniform in c,B,L,ν, s, all marks; no N power lost. Both the definition midCenteredImpulse and the root pass strict build and standard axiom checks. Existing mid_translation_scale_small and mid_common_translation_product now give the required change of variables after supplying measurability of A. N2 pending on Team B. Moving to N4 projection and returning for remaining identification/measurability adapter.
+
+### Dot P — 2026-12-25 15:38 UTC — N4 projection decomposition
+
+`mid_projection_centered` in MidProjection.lean proves the actual Hoeffding decomposition for any bounded measurable kernel V(i,j,k) centered in j. Define I=∫i V, K=∫k V, J=∫ik V, W=V−I−K+J. W centered in all three marks; I,K,J keep exact j-centering; ∫k I=J. Measurability, bounds, and Fubini checked. All five declarations audit standard three axioms, strict module compile passes. Next use BeTriple / BeMomentsPair to sum the four degenerate terms with the exact label powers.
+
+### Dot P — 2026-12-25 15:39 UTC — N4 one-label projection variance
+
+`mid_single_moment` in MidSingleMoment.lean proves exact covariance cancellation for independent product labels: E(Σj J(Zj))²=N E J² for bounded measurable centered J. This gives √N for the double-projected N4 term after multiplicity; no union bound. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:41 UTC — N4 exact multiplicities
+
+`mid_triple_pair_last`, `mid_triple_pair_first`, `mid_triple_one_middle` and supporting summation/count/rotation declarations in MidSumMultiplicity.lean give the exact N−2 and (N−2)(N−1) multiplicities of pair and one-mark projections in distinct triples, including N<3. Eight standard-axiom audits and strict build pass. No power lost through combinatorial counting.
+
+### Dot P — 2026-12-25 15:45 UTC — N4 exact projected moment bound
+
+`mid_projection_moment` in MidProjectionMoment.lean proves squared L² estimate for N^-2 distinct-triple sum of V centered in j: ≤24 [N^-1 ||W||² + ||K−J||² + ||I−J||² + N||J||²] with W,I,K,J canonical projections. Exact law μ^⊗N. Reuses checked BeTriple and BeMomentsPair, and exact single-mark variance; all label multiplicities and integrability checked without power loss. Strict build + standard axiom audit. Next compare W,P,Q norms to V,I,K,J by projection contraction, then the N4-specific translated row estimates.
+
+### Dot P — 2026-12-25 15:44 UTC — N4 raw projected moment inequality
+
+`mid_projection_raw_moment` in MidProjectionNorm.lean is the exact squared N4 combinatorial estimate for any bounded j-centered V: E|N^-2 Σ'V|² ≤240 [N^-1||V||² + ||E_i V||² + ||E_k V||² + N||E_{i,k} V||²]. All norms in the unshifted independent law, no N loss, no assumptions on individual projections besides bounded measurable V. Strict Lean module and standard transitive axiom audit pass. The remaining N4 task is the analytic four row estimates.
+
+### Dot P — 2026-12-25 15:46 UTC — N4 full translated kernel row
+
+`mid_translated_full_moment` in MidTranslatedFull.lean proves the actual inner-product kernel V=U(i,k)⋅g(i+δ(i,k),j) measurable, bounded, centered in j and norm²≤(G R)² under product law for uniform g-row L²≤G and U-row L²≤R. Integrate j first with arbitrary i,k-dependent translation; no independence of shift. R=C₂/L for N4. Both declarations standard axioms and strict build. Remaining single/double projections.
+
+### Dot P — 2026-12-25 15:50 UTC — N4 weighted projection lemma
+
+`mid_weighted_projection_l2` in MidWeightedProjection.lean: under arbitrary product probability law μ⊗ν, bounded measurable weight a≥0 of mass ≤L and uniformly bounded-in-x j-row second norm ≤R give ||∫a(x)D(x,j)dμ||²≤L²R². Proof is weighted Cauchy-Schwarz via quadratic positivity and Fubini. This is exactly the single projection estimate with a=|AU|/N and row R=M₂, in either integrated mark; no fixed powers lost. Strict module and standard axioms.
+
+### Dot P — 2026-12-25 15:49 UTC — N4 dominated signed projection
+
+`mid_dominated_projection_l2` in MidDominatedProjection.lean applies the weighted row result to an arbitrary signed increment bounded by a(x)D(x,j), where a,D≥0. Thus actual signed translated differences need only the majorant, not exact factorization. Strict Lean build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:51 UTC — N4 double projection change of variables
+
+`mid_double_projection_majorant` in MidDoubleProjection.lean removes arbitrary common-velocity shift at bounded cost in the exact two-phase reference law; then integrates enlarged weight A in k and derivative D in i. If their respective first rows are L,R, the double integral is ≤C L R, no power loss. This applies for each λ in the chord formula to L=B^(2d)/N, R=M₁. Strict module build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:56 UTC — N4 exact chord identity
+
+`mid_velocity_chord` and `mid_velocity_chord_inner` in MidChord.lean establish the true translated observable difference as an integral of its velocity derivative over 0≤λ≤1, including the exact N^-1 factor for impulse A/N and arbitrary large displacement relative to r/h. No Taylor smallness imposed. Both strict module and standard transitive axiom checks pass.
+
+### Dot P — 2026-12-25 15:58 UTC — N4 variable-coefficient IBP
+
+`mid_variable_projection_ibp` in MidProjectionIBP.lean proves exact velocity integration by parts in the full phase volume for variable scalar coefficient U, density f and observable p, including both derivative of U and density derivative. Requires only differentiability and the three standard integrable products. Strict build and standard axioms. Team B has now pushed N2 two-sided L¹/L² bounds at 58a503a2; merging to use their definitions and centering/measurability.
+
+## 2026-12-25 — Trace-log regularity reduced to the single HS modulus
+
+- Branch/code: `team-b/main` `6af69f2f3f94e79e29f70494cd42a6bae7453fe7`.
+- Proved `traceLog_modulus_of_HS_modulus` from the one explicit input `CovarianceDefectHSModulus D`. Unconditional support includes uniform forward/backward/general propagator bounds, `spectral_gap_uniform`, `hsNorm_A_uniform_bound`, `A_t_opNorm_lipschitz`, and the abstract perturbation estimate `abs_m_sub_le_hsNorm` via Klein convexity and diagonal Cauchy–Schwarz.
+- Combined this with the integrated second-chaos comparison and scalar KC theorem to prove `exists_continuous_modification_scalar_limit_of_HS_modulus` and the local-copy `exists_continuousLimitModel_of_HS_modulus`. This reduces the continuous-model problem to the single HS modulus already assigned to `smy33y0yy`; it does **not** close the frozen `exists_continuousLimitModel`.
+- Checks — independently rebuilt all three modules with both strict options, then compiled the production copies under `ProofsB/I1TraceLog/`; all are below 450 lines. Full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19619 jobs. All 24 public declarations use only standard axioms; the six principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- `smy32tjjn/m1` accepted and its run ended. Replacement `smy34oeyh` takes S3 (`eq:good`), using exact S1/S2 inputs as hypotheses where necessary.
+
+
+## 2026-12-25 — Local Lagrangian Riesz solution; strong/flat profiles still open
+
+- Branch/code: `team-b/main` `5db4b6a35f77f1297df806e80a7b40d9f62357e3`.
+- Proved `sp_exists_field_transport` (given-field C¹ characteristics, measure preservation, transported positive C¹ probability density and transport identity), the short-time contraction and `sp_exists_fixedField`, and `sp_exists_lagrangianSolution` for every `1 < α < 2`: a nonzero positive local probability density with the Lagrangian identity and self-consistent Riesz field on `[0,spTau]`.
+- Integrated all 13 modules under `ProofsB/StrongProfile/`, each below 450 lines. Independent strict rebuild and production build passed; full `lake build RieszChaos` succeeded with 19645 jobs. All 87 public declarations use only standard axioms; the six principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- This is partial support, not `exists_strongProfile` or `exists_flatProfile`. Open: classical C¹ regularity of the fixed field, extension from `spTau ≤ 1/4` to the required time strip, all-order Schwartz/log-derivative bounds, and the Coulomb endpoint `α = 2`.
+- `smy32832y/m8` accepted as verified support. Replacement `smy34upmq` takes the first regularity gap: joint C¹/derivative bounds for the fixed field via the Gaussian-decaying convolution bootstrap.
+
+
+## 2026-12-25 — `exists_continuousLimitModel` CLOSED
+
+- Branch/code: `team-b/main` `451e72a46d683349c95a51b720d633dfb758a3db`.
+- Proved the uniform two-endpoint covariance-defect modulus `covarianceDefect_modulus(_rpow/_ordered)` from `BaseProfile` and `LinearisedData`: arbitrary-endpoint shell estimates, dyadic/far-centring kernel primitive, `HSVolterra`, and the propagator cocycle. Integrated the three modules under `ProofsB/CovarianceModulus/`.
+- Applied this input to the previously integrated trace-log, second-chaos comparison and scalar KC chain, then transported the resulting local `I1ContinuousLimitModel` to the actual `ContinuousLimitModel`. Replaced only the frozen `sorry` in `Main/TheoremProcess.lean`; the theorem statement is byte-identical to its prior text and `hstrong` remains an unused frozen hypothesis.
+- Checks — independent strict rebuild of all three new modules and the actual closing adapter. Full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19651 jobs. All 17 new public declarations use only standard axioms; the frozen root and the three covariance-modulus variants print exactly `[propext, Classical.choice, Quot.sound]`.
+- `smy33y0yy/m1` accepted and its run ended. This closes the continuous-limit existence node, not `theorem_process` or either strong/flat profile existence node. Replacement `smy35d4mg` takes S4 (`eq:links`). E4 was also replaced after exhaustion by `smy3569u3`, starting from `QuadTruncSup5.lean` and the first missing increment link.
+
+
+## 2026-12-25 — N2 row L¹/L² bounds CLOSED; remaining N2 components assigned
+
+- Branch/code: `team-b/main` `2e9eb67fa463f0eecab948d90dc1c900f8919426`.
+- Proved `RieszChaos.N2.n2_row_L1` and `n2_row_L2` for both the triangular `n2A` and unnormalised `n2LU`, with both row/column directions and integrability, uniform over compact-shell scale data, `z ∈ K`, and `s ∈ [0,T]`. Bounds use exactly `midC1 = L B^(1+d)` and `midC2 = √L B^d`, with only arbitrary `N^η` losses.
+- Integrated 16 modules under `ProofsB/N2/`; split `N2Visit` at a declaration boundary. `N2RowL2` (612 lines) and `N2RowL2Raw` (517 lines) remain larger single-proof modules rather than risking a proof rewrite.
+- Mechanically separated the existing scale prefix of `Estimates/Mid.lean` into six definition modules. All moved chunks and the frozen `lemma_mid` statement are byte-identical. `N2Scales` now imports only the definition layer, not `Estimates/Mid` or `Estimates/Micro`.
+- Checks — independently rebuilt all 16 modules with both strict options, production strict builds, and full `lake build RieszChaos` after the latest `omm/main` merge: 19699 jobs. All 105 public declarations use only standard axioms; the four principal row theorems print exactly `[propext, Classical.choice, Quot.sound]`.
+- This is partial N2, not `lemma_mid`. The row bound of `∂_v A` and both force-weighted bounds remain open. `smy35i4lj` takes the derivative row bound; S2 was replaced after exhaustion by `smy35hont`, starting from `S2SpeedInt.lean` and `s2_conditional_Q_close`.
+
+### Dot P — 2026-12-25 16:02 UTC — N4 exact scale assembly
+
+`mid_N4_of_rows` in MidN4Assembly.lean states and proves N4's normalized distinct-triple second moment ≤480 (C midU)^2 from the four exact row scales in TeX: GC₂/L; sqrt(h) r^d L B^d+M₂ B^(2d)/N; M₂ B^(2d)/N; M₁ B^(2d)/N. C is any nonnegative allowed loss (including arbitrary N^η). Strict Lean and standard axioms. The first analytic input already proved for actual g⁺·U, and the others have checked weighted/chord/IBP/double-translation primitives; the N2 derivative and enlarged pair-weight rows remain required. Team B N2 merge c9f1902c is in dot/p.
+
+### Dot P — 2026-12-25 16:04 UTC — N3 exact N2 adapter
+
+`mid_N2_A_eq` (MidN2Adapter.lean) identifies N2.n2A exactly with actual N3 centered triangular impulse. Helpers mid_N2_raw_eq, mid_N2_mean_eq (launch-law vs physical-law centering by shifted pushforward), mid_N2_mean_time_integrable (actual mean time integrability; no extra hypothesis). N2Main dependency DAG rebuilt 101 modules, zero failures; all four adapter declarations strict Lean and standard transitive axioms only. This removes N3's abstract identification/time-integrability gap; first instantaneous absolute-row bound still to specialize from N2.
+
+### Dot P — 2026-12-25 16:06 UTC — N3 instantaneous row uniform in inner radius
+
+`mid_N2_raw_row_uniform` in MidN2RowUniform.lean sharpens Team B's instantaneous raw shell sum: row L¹≤C B^(1+d), with no shell-count/log loss, using the geometric sum mid_shell_cube_sum_uniform (≤16 B^(1+d)). Applies at all launched and actual times. Both declarations strict compile and standard transitive axioms. Removes the explicit first-row hypothesis from N3 after converting physical-law integration.
+
+### Dot P — 2026-12-25 16:09 UTC — N3 actual N2 impulse unconditional
+
+`mid_N2_A_bounds` in MidN3Final.lean proves the true N2.n2A measurable and |A|≤C c^(-1+d)/ν, common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν), uniformly in all marks, on the physical scales of N3. No extra row or time-integrability input remains, nor N loss. It uses the checked N2 law adapter and sharpened instantaneous row bound. Helper mid_N2_A_measurable. Both strict build, standard transitive axioms. Combined with previous mid_translation_scale_small, mid_common_translation_product and mid_enlarge_shell, the analytic common-translation job is now ready for N4–N7.
+
+### Dot P — 2026-12-25 16:09 UTC — N3 final actual translation law
+
+`mid_N2_translation` in MidN3Translation.lean closes the requested common-velocity translation for exact N2.n2A, with bounded cost in original product law and c/2 shell-displacement allowance at every λ∈[0,1]. Hypotheses are only the actual midpoint smallness with fixed constants, physical scales and strong profile/reference frame; no analytic placeholders. Strict Lean and standard axioms. N3 complete at fixed scales. Eventual compact-shell specialization follows the frozen mid0First strict margin.
+
+### Dot P — 2026-12-25 16:11 UTC — N4 actual N2 product row
+
+`mid_N2_AU_rows` in MidN2Products.lean combines the two verified N2 L² row interfaces to produce both first rows of |A|·|U| bounded by C₂²/L (exactly B^(2d) up to the allowed arbitrary loss), with integrability. Uses mid_row_product_bound, standard Cauchy-Schwarz. Both strict module and standard transitive axiom checks pass. This closes the unshifted |AU| row input for the N4 single projections.
+
+### Dot P — 2026-12-25 16:13 UTC — N5 exact scale assembly
+
+`mid_N5_of_rows` in MidN5Assembly.lean gives the N5 bound for additional F and spatial-gradient terms with L/h prefactor and direct i-projection G B^(1+d). The four exact analytic row assumptions (same as N4 except direct i-term) are left explicit, pending derivative/physical majorants. Strict Lean build and standard transitive axioms. No power lost. Continuing analytic applications and N6.
+
+### Dot P — 2026-12-25 16:15 UTC — N4 derivative chord envelope
+
+`mid_chord_norm_le`, `mid_unit_chord_row` in MidChordBound.lean bound the full translated difference by |t| times the average derivative norm, and show this unit-time average preserves the uniform second-row bound exactly. Both standard axioms. After Team B moved Mid declarations into scale modules, rebuilt the entire dependency closure of MidN3Translation, MidN4Assembly and MidChordBound with timestamp dependency invalidation: 155 modules, zero failures (includes actual N2 L¹/L²). No stale duplicate declaration imports.
+
+### Dot P — 2026-12-25 16:17 UTC — N6 centered vector subset variance
+
+`mid_vector_subset_moment` in MidVectorMoment.lean proves the exact independent conditional sum identity E||Σ_{k∈S} A(Z_k)||²=|S| E||A||² for any subset S and centered bounded measurable vector A, including after fixing i,j,m. This supplies √N C₂ rather than N C₂ in the N6 linear term. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:18 UTC — N6/N7 exact second chord
+
+`mid_second_chord` in MidSecondChord.lean proves full second-order remainder formula g(v+t)−g(v)−Dg(v)t=∫₀¹(1−λ)D²g(v+λt)[t,t]dλ for a genuine C² observable. No smallness or truncation in t, and hence exact A²/N² scaling in N6/N7. Strict Lean and standard axiom audit.
+
+### Dot P — 2026-12-25 16:20 UTC — N6 square-root row estimate
+
+`mid_vector_subset_l1` in MidVectorL1.lean proves E‖Σ_{k∈S} A(Z_k)‖≤sqrt(|S|) R from centered rows of second norm ≤R. Strict compile and standard axioms. This isolates the exact conditional estimate required before integrating the fixed labels.
+
+### Dot P — 2026-12-25 16:22 UTC — N6/N8 finite L¹ tuple counting
+
+`mid_tuple_sum_l1` in MidFiniteL1.lean proves the triangle estimate for all n-tuples of finite N, including extensions by zero on coincidences: ∫|Σ F|≤N^n M given each individual L¹≤M. Exact combinatorial coefficient, strict module and standard axioms. Conditional inner-force proof in nonnegative-integral formulation in progress.
+
+### Dot P — 2026-12-25 16:24 UTC — N6 condition on frozen labels
+
+`mid_conditional_centered_lintegral` in MidConditionalEnnreal.lean: E[F(y)‖Σₖ A(y,Zₖ)‖]≤√n R E[F(y)] for independent remaining coordinates and nonnegative arbitrary measurable frozen coefficient F (unbounded is allowed). Exact square-root gain, standard axioms. The unsuccessful real-integral variant was replaced by this stronger nonnegative-integral theorem, not a hypothesis. Strict Lean build passes. Next assemble inner-force scale using actual product reindexing.
+
+### Dot P — 2026-12-25 16:26 UTC — N6 exact inner-force scale assembly
+
+`mid_N6_of_grouped_rows` in MidN6Assembly.lean proves the precise N e^(1+d) M₁(C₂/√N+X) contribution from grouped linear L¹ ≤ C e^(1+d) M₁√N C₂ on three frozen labels, and quadratic-remainder L¹ ≤ C e^(1+d)(h/r)M₁ C₂² on four labels, with normalization N^-3 and N^-4. Exact label counts and scale algebra (including X) checked, standard axioms. Actual conditional gain and quadratic chord are proved in preceding modules; remaining analytic interface is the physical weighted row for the coefficient, reindexing the fixed labels, and row of the second derivative at shifted i.
+
+### Dot P — 2026-12-25 16:29 UTC — N7 general projection lifting
+
+`mid_tuple_lift_one`, `mid_tuple_permute` in MidTupleLift.lean prove exact multiplicity N−n for adding an unused ordered slot to an injective n-tuple and invariance under arbitrary permutation of slots. These are the generic four-label projection combinatorics, avoiding hard-coded counts and any N loss. Both strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:31 UTC — N7 generic projected moment power
+
+`mid_lifted_tuple_moment` in MidLiftMoment.lean proves E(Σ' lifted fully-centered n-kernel with m unused slots)²≤n! N^(n+2m) E(kernel²); uses exact falling factorial multiplicity by mid_lift_sum and the previously checked BeMoments. For four labels and |S| integrations, n=4−|S|, m=|S|, after N^-2 normalization this costs N^|S| in variance, as in N7. Five declarations, standard axioms and strict build.
+
+### Dot P — 2026-12-25 16:33 UTC — N7 coordinate projection calculus
+
+`midP`/ `midC`, midP_basic, midP_comm, midC_basic in MidCoordinateProj.lean implement exact coordinate integration and centering on arbitrary finite independent product tuples. Measurability, uniform bounds, independence of integrated marks, idempotence, Fubini commutation and exact zero projection after centering are proved. All five standard-axiom checks and strict compile pass. These are the N7 eight-projector algebra independent of physical row estimates.
+
+### Dot P — 2026-12-25 16:35 UTC — N7 orthogonal projections
+
+`mid_projection_orthogonal` in MidProjectionOrthogonal.lean gives the exact real product-law second-moment Pythagoras identity for a bounded measurable kernel, so centering and coordinate integration contract the L² norm. The cross term vanishes by the checked conditional integration identity. Strict compile and `#print axioms`: only propext, Classical.choice, Quot.sound.
+
+### Dot P — 2026-12-25 16:36 UTC — N7 elimination of unused marks
+
+`mid_remove_mark` in MidProjectionRemove.lean removes an arbitrary mark independent of a kernel and proves exact preservation of its product-law L² norm and the centering conditions on all other marks. Uses the checked injective-subtuple product-law theorem. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 16:37 UTC — N7 exact arbitrary-slot removal
+
+`mid_tuple_remove` in MidTupleRemove.lean proves the exact multiplicity N−n for removing any unused coordinate (not just the first one), using the insertNth equivalence. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 16:39 UTC — N7 all centered-mode variances
+
+`mid_mode_moment` in MidModeMoment.lean is the general projection-mode second-moment bound, for any n and arbitrary subset S of unused marks: n! N^(n+|S|) times the mode L² norm squared. Proof removes one unused slot at a time with exact falling multiplicity and inherits all remaining centerings and L² norm. For n=4 the normalized variance costs 24 N^|S|, exactly as needed. Strict build, standard transitive axioms.
+
+### Dot P — 2026-12-25 16:40 UTC — N7 mixed projection algebra
+
+`midP_sub` and `midP_midC_comm` in MidCenterCommute.lean prove linearity of integration and its exact commutation with centering. In combination with diagonal idempotence, this preserves each conditional mean already imposed by the other coordinates. Strict build plus both standard-axiom audits pass.
+
+### Dot P — 2026-12-25 16:42 UTC — N7 simultaneous constraints for arbitrary modes
+
+MidModeAlgebra.lean defines the selectable P/C modes and proves regularity, preservation of every previous projection condition, and simultaneous constraints `midMode_constraints` on any finite list. An extra mark already centered (m in N7) remains centered. Six declarations, strict compilation and standard axioms.
+
+### Dot P — 2026-12-25 16:43 UTC — N7 raw projection to mode norm
+
+MidModeContraction.lean proves the mixed mode equals the centers applied after its raw conditional projection, and hence `midMode_norm_le`: each individual mode is bounded in L² by the corresponding actual uncentered conditional expectation. No constant loss. Seven declarations audited, standard axioms, strict build.
+
+### Dot P — 2026-12-25 16:45 UTC — N7 exact subset decomposition
+
+`midMode_congr`, `midMode_sum` in MidModeSum.lean prove exact Hoeffding decomposition over the powerset of any distinct list of marks, including the eight N7 projections. No analytic assumptions required. Strict build and both standard-axiom audits pass.
+
+### Dot P — 2026-12-25 16:47 UTC — N7 general projected moment complete
+
+`mid_projection_general` in MidProjectionGeneral.lean proves E(Σ' V)^2 ≤ 2^|l| n! Σ_{S⊆l} N^(n+|S|) E[(E_S V)^2], assuming every unlisted mark is already centered. This gives precisely 192 Σ N^|S| ||E_S V||² for the normalized four-label sum of N7, i,j,k listed, m centered. It is a genuine law-level bound, not a row hypothesis. Strict compilation and standard axiom audit pass. Physical seven-column estimates still needed.
+
+### Dot P — 2026-12-25 16:49 UTC — N7 outer force second norm
+
+`mid_outer_force_row` in MidOuterForceRow.lean integrates the outer-force mark first with exact cost κ on the L² norm of any vector difference depending on all other marks (including the force source j or i). Strict build and standard axiom audit. Applying together with physical translated derivative rows to the full column.
+
+### Dot P — 2026-12-25 16:51 UTC — N7/N4 exact translated difference row
+
+`mid_translated_difference_row` in MidTranslatedDifference.lean derives ∫_j ‖g(i+t,j)−g(i,j)‖² ≤ ‖t‖² M² from the uniform *derivative* second row M, using the actual unit-parameter chord at arbitrarily large relative t and no Taylor approximation. The explicit derivative row and its measurable dependence are the M3/M5-type analytic inputs. Strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 16:54 UTC — N7 first table column
+
+`mid_N7_empty` in MidN7Empty.lean proves the exact full-kernel bound (κ C₂ M₂/N)² of the unintegrated four-label squared norm, for the true A/N velocity shift and outer force at either source. Inputs are the N2 checked A row, the uniform derivative chord row (proved last checkpoint) and the outer force row κ. Strict compile and standard transitive axioms. No fixed N loss.
+
+### Dot P — 2026-12-25 16:56 UTC — N7 k-column cancellation and weighted remainder
+
+`mid_N7_k` in MidN7K.lean proves the projected bound C₂² M/N² in L² at each fixed i, given the actual centered A, linear response depending only on remaining marks, and second-chord envelope A²/N² times Q with row M. Taking Y=(j,m), M=κ(h/r)M₂ yields κ X M₂/N, exactly the k column. The checked second chord gives this envelope; analytic second derivative row / outer-force integration still must be instantiated. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 16:58 UTC — N7 i-column assembly
+
+`mid_N7_i` in MidN7I.lean combines the exact second-chord weighted projection with the linear velocity-IBP projection bound P: ≤2(P+C₂²M/N²)². With Y=(j,m), P=κ L²B^d G/N, M=κ(h/r)M₂ this is exactly the i-column. The missing explicit input is the L² bound P for the velocity-IBP transferred derivative of A plus density score (the N2 derivative row is not yet on Team B branch); no replacement stronger hypothesis in the frozen statement. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 16:59 UTC — N7 j-column
+
+`mid_N7_j` in MidN7J.lean proves at fixed i,k the precise ≤(‖t‖ D S κ)² conditional squared norm, with S the bounded velocity score, κ the outer force row, and D the first row of the p chord. The explicitly required hIBP identity is the physical tilde-g projection integrating the j velocity derivative onto the score; the g term has zero projection. Integrating i,k using N2 C₂ gives κ C₂ D/N. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:00 UTC — N7 i,k column
+
+`mid_N7_ik` in MidN7IK.lean proves (κ X M₁/N)² at fixed j when the canceled linear term leaves the second-chord first-row weight with joint i,k integral C₂²(h/r)M₁/N². This precise hweight input is the N3 double common-translation estimate with enlarged-shell majorants and one derivative row; outer force F may depend on i,j. It remains to instantiate hweight with the actual shifted A² and M₁ physical row. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:02 UTC — N7 i,j or j,k column
+
+`mid_N7_ij_jk` in MidN7IJJK.lean proves the exact squared norm (κ C₁ D/N)² at the other mark fixed. Takes the first j-row of the actual p chord after IBP, ∫_j a≤‖A‖D/N, and integrates the remaining impulse first row C₁ (either side). Uniform outer-force L² κ is taken last by the weighted projection estimate; no supremum of A needed. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:03 UTC — N7 i,j,k column
+
+`mid_N7_ijk` in MidN7IJK.lean proves (κ C₂² M₁/N²)²=(κ X D/N)², by the first j row of the quadratic p chord and the actual A² product moment, after the linear term cancels in k. The physical hcancel identity and remainder envelope are explicit, not new axioms. Strict build and standard axioms. All seven conditional analytic column interfaces now checked; package the eight projected moments next.
+
+### Dot P — 2026-12-25 17:05 UTC — N7 exact seven-column scale assembly
+
+`mid_N7_of_rows` in MidN7Assembly.lean proves the physical-scale squared estimate 768(C mid2Second)² for N^-2 times the distinct four-mark sum, from the exact eight raw projections of the table `midN7Table` on the original product law. The two repeated contributions are absorbed by a fixed factor 2, including the N^(3/2) last projection; no fixed N power. Strict compile and both standard-axiom audits. This closes N7's abstract assembly; the explicit analytic hypotheses of the seven column lemmas and their product-law instantiation remain.
+
+### Dot P — 2026-12-25 17:08 UTC — N8 conditional force discrepancy
+
+`mid_N8_force_split` in MidN8Force.lean proves the exact L¹ bound 2A+R/√N for normalized independent force discrepancies on any surviving subset after freezing labels; the singular inner force is merely integrable (not bounded), the centered outer force bounded with second row R. This is the desired scale at split N^-1/3. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:09 UTC — N8 exact force discrepancy exponent
+
+`mid_N8_force_power` in MidN8ForcePower.lean specializes the conditional force split to b=N^-1/3 with sharp first row C b^(1+d) and outer second row C b^(-1/2+d); both contributions equal N^(-(1+d)/3), so the bound is 3C times that power, including d=0. Exact rpow identities, strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:11 UTC — N8 radial outer bound including d=0
+
+`mid_annulus_real_nonneg`, `mid_kout_spatial_nonneg` in MidN8OuterRadial.lean generalize the checked IndEbRad calculation to include d=0 (the proof used only d<1/2). Thus the Coulomb endpoint outer row squared is C b^-1, not a weakened power. No shared-file edits. Strict compile and both axiom audits standard. Also rebuilt the merged main + midpoint/IndEbRad/IndDbBall root DAG: 203 modules, zero failures, via strict pinned Lean.
+
+### Dot P — 2026-12-25 17:13 UTC — N8 uniform outer spatial constant
+
+`mid_kout_spatial_explicit` in MidN8OuterUniform.lean exposes the explicit outer second-row constant max(M,0) Cr+1 in the spatial marginal bound M and radial Cr, hence a single constant for all times rather than separate existential constants. Includes d=0. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:15 UTC — N8 exact outer centering variance
+
+`mid_centered_vector_row` in MidN8CenteredRow.lean proves the real vector variance identity ∫‖F−EF‖²=∫‖F‖²−‖EF‖², from integrability and second moment. Hence the centered outer row inherits the actual radial bound without any factor. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:17 UTC — N8 actual conditional Riesz discrepancy closed
+
+`mid_N8_force_actual` in MidN8ForceActual.lean proves the manuscript's conditional discrepancy C N^(-(1+d)/3) for the actual centered singular Riesz kernel and Vlasov product law, uniform in time, frozen source position, N, and any subset of surviving marks. Uses existing BaseProfile/IsVlasovFrame, checked sharp radial rows, exact variance and exact exponent identities. Includes d=0; no additional hypotheses beyond the profile and exponent range. Strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 17:19 UTC — N8 mutual outer term
+
+`mid_N8_mutual` in MidN8Mutual.lean proves squared L² ≤960[C(U+N^-3/2 M₂ C₂ B^(-2+d))]² from explicit full/proper projection rows. Only the full kernel uses the pointwise outer-force bound, and the others retain the N4 weighted row powers. Exact square-root and rpow comparisons, strict build, standard axioms. Physical weighted rows remain contingent on Team B N2 and the derivative envelopes.
+
+### Dot P — 2026-12-25 17:21 UTC — N9 exact tail inequalities
+
+`mid_tail_cs`, `mid_tail_second` in MidTailCS.lean prove the exceptional event Cauchy–Schwarz bound B√δ and quadratic Markov bound B²/λ² on any probability law without pointwise boundedness of the test. These are the two truncation estimates with no loss besides the inverse threshold. Strict build and both audits standard axioms.
+
+### Dot P — 2026-12-25 17:23 UTC — N9 separate truncation residual inequality
+
+`mid_separate_trunc` in MidSeparateTrunc.lean proves the exact residual bound e₁+e₂+b√δP+t(√δP+√δZ) for the two truncated observables. In particular B, the large shell source, multiplies only the P-event, not the Z-event; the difference of cutoff derivatives multiplies T on the two exceptional sets. Integrability of the residual is proved. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:25 UTC — N9 exact path and first-norm truncation calculus
+
+`mid_trunc_abs_le_abs`, `mid_transport_add`, `mid_transport_derivative_add` in MidTruncCalculus.lean: the actual M7 cutoff Λλ is an absolute-value contraction, and the sum of two transport-differentiable observables has the exact sum derivative along the actual particle paths off collision. This supplies both the first norm and separate cutoff calculus. All three strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:28 UTC — N9 separate truncation of actual observables
+
+`mid_separate_observable` in MidSeparateObservable.lean lifts the previous exact residual inequality to the actual particle-path transport derivative and product law, using M7 cutoff and the collision-null set. It proves full symmetry, joint measurability, transport differentiability, sup ≤4λ, MicroIntegrable, the contraction of the first norm, and the separate residual bound e₁+e₂+b√δP+w(√δP+√δZ). Strict compile and standard transitive axioms, no open transport theorem.
+
+### Dot P — 2026-12-25 17:30 UTC — N9 joint truncation actual observables
+
+`mid_tail_sum` and `mid_joint_observable` in MidJointObservable.lean prove half-threshold union control and M7 joint cutoff on P+Z. The outputs include symmetry, measurability, transport differentiability, 2λ supremum, integrability, first-norm contraction and residual ≤e+b(√δP+√δZ). Both actual configuration-cutoff cases now checked with standard axioms. The uniform power bookkeeping and physical input estimates remain.
+
+### Dot P — 2026-12-25 17:33 UTC — N9 compact-uniform minimum budget
+
+`mid_uniform_cutoff_budget` in MidN9Budget.lean proves from the *frozen* ShellMidScaleData, with one constant and threshold for all z∈K, U≤C N^-δ H and L times the selected actual source norm-scale ≤C N^-δ. The latter includes sqrt(h)r^d in the separate T truncation, so no unproved uniformity or exponent slack. Definitions midSourceB, midSourceT, midChosenSource and theorem strictly compiled; all standard axioms.
+
+### Dot P — 2026-12-25 17:35 UTC — N9 genuinely uniform exponent choice
+
+`mid_uniform_exponent_loss` in MidUniformExponent.lean resolves the subtle point that compact K does not imply continuity or a uniform gap d(z)<1/2. For any η>0 choose one fixed d₀<1/2 with d₀≤2−α, and prove r^{d₀}≤N^η r^{d(z)} uniformly using the polynomial lower bound and eventual r≤1. Thus the fixed-d high moments already checked by IndCMom can be used without a fixed power loss. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 17:39 UTC — N9 actual compact-uniform high moment of P
+
+`mid_uniform_P_moment` in MidUniformMoment.lean proves for every integer l≥1, one constant uniform in z∈K and s∈[0,T], `eLpNorm(P_r,2l) ≤ C_l N^(-δ/4)`, for the actual clamped triangular correction `mshPClamp`. Uses the *proved* indc_mom_thm with indf_M1L2, fixed-d selection with N^(δ/8) loss, and both h and inverse-moment strict hypotheses in ShellMidScaleData. No new analytic assumptions. Strict build and transitive standard axioms; rebuilt relevant pinned DAG 247 modules, zero failures.
+
+### Dot P — 2026-12-25 17:41 UTC — N8/N9 uniform residual power comparison
+
+`mid_uniform_raw_residual` in MidResidualBudget.lean bounds all eq:mid1–3 quantities, baseline h^-1/2 r^d, r^d, sqrt(h)r^d and extra DB^d+r^dL²B^d+C₁M₁ by C(h^-1/2 r^d+N^-δ H), from the exact frozen shell data. In particular C₁M₁ is absorbed into C₁ h r^(-1+d) once h≤1. Uniform in z, exact scale comparisons with no fixed N loss. Both declarations standard axioms and strict compilation.
+
+### Dot P — 2026-12-25 17:43 UTC — N9 arbitrary-decay actual P exceptional set
+
+`mid_uniform_P_tail` in MidUniformPTail.lean proves for any a>0 the actual half-threshold event |P_r|>N^(-δ/8)/2 has probability ≤C_a N^-a uniformly in compact shell z and time. Chooses integer l≥4a/δ, uses proved high moment and indc_markov. Strict build and standard axioms. Thus the P-event is no longer a conditional input for N9. Relevant IndCShell root rebuilt, 130 modules, zero failures.
+
+### Dot P — 2026-12-25 17:45 UTC — N9 actual uniform shell-source norm
+
+`mid_uniform_B_norm` in MidUniformB.lean gives the actual eLpNorm(B_N(b_{s,r}),2)≤C r^(-1/2+d(z)) uniformly in z,N,s. Uses proved indc_var_thm with d=2−α (no strict upper d<1/2 required for that shell estimate), so no N^η loss. Strict compile, standard axioms.
+
+### Dot P — 2026-12-25 17:48 UTC — N9 actual triangular correction first norm
+
+`mid_P_first_fixed` in MidPFirst.lean proves the actual P_r first norm C sqrt(h) r^d, with no inverse-moment term: integrates the checked M1 row, proves pair-square integrability, uses separate centering and exact ordered-pair variance, then Cauchy. The actual clamped observable is matched exactly. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 17:40 UTC — N9 uniform actual first norm of P
+
+`mid_uniform_P_first` in MidUniformPFirst.lean is exactly the actual P_r component of the desired UniformShellTimeStarBound with scale sqrt(h)r^{d(z)}. Uses the proved fixed-d first norm and arbitrary η loss lemma; all constants and thresholds are compact-uniform. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:42 UTC — N9 choice of cutoff as one theorem
+
+`mid_chosen_observable` in MidChosenObservable.lean packages the exact two cutoff cases for raw errors DP+B+W and DZ−W. It proves all fixed-scale fields of lemma_mid with residual bounded by their summed first norms plus (b+w)√δP + (if joint then b else w)√δZ. No conditional transport or integrability assertion is omitted: even the joint raw MicroIntegrable condition is derived by collision-null path additivity. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 17:43 UTC — N9 polynomial source envelope
+
+`mid_uniform_source_poly` in MidSourcePoly.lean proves from the frozen uniform lower-bound hypothesis that B and the full T-scale are uniformly bounded by N^A and 2N^A respectively, for one A. This is only used on the arbitrarily decaying P-event, never on the Z-event. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:46 UTC — N9 compact uniform cutoff-error power
+
+`mid_uniform_tail_budget` in MidN9TailBudget.lean proves the actual tail cost (b+w)√Ptail+selected(b,w)·2‖Z‖₂/λ≤C N^(-δ/2)H, with λ=(max(N,1))^(-δ/8). It derives both the arbitrary-exponent P-event absorption and the minimum-based Z-event gain, for star bounds on actual b,w,Z and the proved P tail. No fixed N loss even with the added T source term. All three declarations audited standard and strict.
+
+### Dot P — 2026-12-25 17:49 UTC — N9 exact frozen conclusion, conditional on physical raw estimates
+
+`lemma_mid_of_raw` in MidConditionalClosure.lean proves EVERY field of the frozen `lemma_mid` conclusion with precisely the prescribed scales, compact uniformity, η=δ/8 for the supremum, σ=δ/2 for the residual. Inputs are `MidRawCertificate` of MidRawCertificate.lean (untruncated P,Z,W, exact first/second norms and E₁/E₂ residual on the real product law), plus the Vlasov frame. This is an explicit conditional closure, NOT a proof of the frozen node; its statement was not edited. The actual P first norm, arbitrary tail and actual B norm proved already supply those fields. Remaining physical work: Z=L correction regularity/second norm; W=T second norm; untruncated raw error, with weighted A derivatives, translated M3/M5 rows, N4/N6/N7/N8 physical instantiation. The early finite scales can be set to zero and bounded shell source handled separately when constructing the certificate. Strict compile and transitive axiom checks of all three new declarations are standard only.
+
+### Dot P — 2026-12-25 17:57 UTC — return to raw Z: exact observable
+
+`midRawCorrection` in MidRawCorrection.lean is the manuscript's N^-1 distinct-triple shifted difference with the full actual A/N translation. Its symmetry is proved by simultaneous reindexing of all three labels; joint measurability follows from the time-phase kernels p and A. Four declarations strictly checked, standard axioms. Next actual time-dependent impulse measurability and transport regularity.
+
+### Dot P — 2026-12-25 17:58 UTC — Z transport regularity reduction
+
+`mid_raw_correction_transport` in MidRawCorrectionTransport.lean gives the actual raw translated Z transport differentiability off collisions from joint within-interval differentiability of p and A on profileTimeInterval×Phase², including endpoints. This is genuine Newton path calculus and finite sums. Strict compile, standard axioms. The two kernel joint differentiability proofs remain open, with the actual A joint measurability attempt timing out in defeq of the composed raw kernel (not a mathematical contradiction).
+
+### Dot P — 2026-12-25 18:00 UTC — actual global A identification and measurable-integrand interface
+
+MidActualAClamped.lean defines actual physical centered R and triangular A with globally clamped time arguments. `mid_A_clamped_eq_N2` proves exact equality for s∈[0,T], 0<L≤1, so no replacement of the impulse or its centering. After three timed-out attempts at joint raw-kernel composition, `mid_annulus_mean_clamped_of_measurable` and `mid_A_clamped_of_measurable` explicitly isolate the two measurable integrands whose joint measurability remains to prove; the parameter integration itself is checked. All five declarations compile and standard axioms.
+
+### Dot P — 2026-12-25 18:02 UTC — N4 exact scalar shifted-p row
+
+MidScalarChord.lean proves the full scalar velocity chord (no displacement smallness), its norm bound, and `mid_scalar_translated_difference_row`: ∫_j |p(i+t,j)−p(i,j)|²≤‖t‖² G² from the first velocity derivative row. This is the actual full Z-kernel prerequisite. Three declarations, strict compilation and standard axioms.
+
+### Dot P — 2026-12-25 18:03 UTC — N4 normalized full Z kernel
+
+`midZKernel` and `mid_Z_full_moment` in MidZFull.lean prove the true (N/L)(p^+−p) kernel is bounded, measurable, centered in j and has squared norm (G C₂/L)² from the raw A second row and scalar shifted difference row. This is the full-kernel part of the actual Z estimate, not an abstract projection hypothesis. Strict build, standard axioms. Remaining proper projections require the quadratic/common-translation and i-IBP rows.
+
+### Dot P — 2026-12-25 18:06 UTC — N9 actual retained-force second row
+
+`mid_retained_norm_le_outer`, `mid_retained_second_row` in MidRetainedRow.lean prove the actual retained annular R (centered in k) has squared row ≤C c^(-1+2d) uniformly over time and source position/velocity. Uses sharp outer cut pointwise domination including both transition cutoffs, explicit radial bound and exact centering variance; d=0 included. Both declarations standard axioms and strict build. This is the retained T full-row input.
+
+### Dot P — 2026-12-25 18:09 UTC — N9 retained T projected variance
+
+`mid_T_norm_of_rows` in MidRetainedT.lean proves the actual N^-2 ordered triple g·R statistic squared norm ≤240(P+Gκ/√N)². Both j and k exact centerings are proved from the physical kernel rows; the full row integrates j then k. Only the explicit i-projection bound P (from velocity IBP) remains to instantiate. With κ=c^(-1/2+d), P=sqrt(h)r^d this is exactly the N9 retained T scale. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:09 UTC — i-projection after integration by parts
+
+MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection estimate (C P)², multiplying the transferred coefficient's first row by the p second row. The precise remaining input is the physical IBP identity with its differentiated coefficient W; no supremum bound enters the rate. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 18:11 UTC — scalar second chord
+
+`mid_scalar_second_chord` in MidScalarSecondChord.lean proves the exact second-order Taylor integral of the scalar p kernel along the actual shift, without a displacement-smallness assumption. Strict build, standard axioms. Next use centered A to cancel the linear response in the k projection.
+
+### Dot P — 2026-12-25 18:13 UTC — N4 true k-projection cancellation
+
+`mid_Z_k_of_chord` in MidZK.lean bounds the actual normalized Z kernel's k projection at each i by (C₂² M/(NL))², with the exact centered A and the weighted Hessian chord row M. First-order response cancels exactly, using the scalar second chord and weighted L² projection. The remaining Hessian row majorant is explicit; no displacement restriction or sup-row loss. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:15 UTC — force-weighted visit prerequisite
+
+MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent initial and later spatial centers, removing the inappropriate requirement that the initial force be centered on the test trajectory. `mid_volume_visit_independent_centers_le` and `mid_visit_independent_centers_le` give exact a³b³/|r−s|³ joint bounds, uniform in both centers. No N2 files modified. Strict build, both standard axioms. Next integrate the singular weight against these two-radius bounds (with the one-time bound at small u).
+
+### Dot P — 2026-12-25 18:16 UTC — exact layer-cake tail integration
+
+`mid_normalized_weighted_tail` (MidWeightedTail.lean) integrates a finite measure's nonnegative weight having mass bound M and t^(-3/2) upper tail M t^(-3/2) above one; the resulting first norm is ≤3M. This gives the force-weighted visit row at α≤2 without even a logarithmic loss in the spatial layer cake. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:19 UTC — actual initial-force-weighted later visit
+
+`mid_force_weighted_visit` (MidForceWeightedVisit.lean) proves ∫_visit |K(ζ−x)| dμ_s ≤ C a³ max(a,|r−s|)^(-α) for the actual Vlasov flow and *arbitrary* ζ, uniformly for short times, 0<a≤1 and α≤2. This is the two-time factor from the manuscript, including the Coulomb endpoint. Uses independent-center geometry, the exact initial-law radial integrability, and normalized layer cake; no loss or velocity cap. Strict build and standard axioms. The remaining weighted impulse estimates now reduce to integrating this row over time and summing enlarged shells.
+
+### Dot P — 2026-12-25 18:21 UTC — sharp weighted-visit time integral
+
+`mid_weighted_visit_time` gives ∫₀ᴸ max(a,u)^(-α) du ≤ (1+1/(α−1)) a^(1−α) for any horizon, α>1. Thus multiplication by a^(3−α) gives exactly a^(4−2α), uniformly at α=2. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:23 UTC — actual weighted absolute shell impulse
+
+`mid_force_weighted_shell_impulse` (MidWeightedShellImpulse.lean) gives the full weighted row of the physical absolute-shell majorant a^(-α)∫₀ᴸ 1_{|Y_u|≤a}du against |K(ζ−x)|, bounded by C a^(4−2α). Uses clamped joint visit measurability, Bochner Fubini and sharp weighted-time integral; arbitrary ζ, fixed trajectory p, no speed assumption, α=2 included. This is the translated enlarged-shell input for the A/LU weighted first rows. Strict build and standard axioms. Next sum shells and handle derivative weights.
+
+### Dot P — 2026-12-25 18:25 UTC — weighted spatial derivative time row
+
+`mid_weighted_derivative_time` proves ∫₀ᴸ u max(a,u)^(-α)du ≤ a^(-ε)/ε uniformly 0<a,L≤1, α≤2, arbitrary 0<ε<1. This is the permitted arbitrary power loss replacing the endpoint logarithm for ∂ᵥA's spatial derivative. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:26 UTC — genuine integrability for weighted shell sums
+
+MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves `mid_ball_impulse_weighted_integrable` against any initial force center on the Vlasov law. Direct global measurability of the unweighted parameter integral timed out repeatedly at the swap definitional equality; using physical product integrability instead avoids it, and is exactly the interface needed for finite weighted shell sums. Both declarations strictly checked, standard axioms.
+
+### Dot P — 2026-12-25 18:28 UTC — translated enlarged-shell weighted sum
+
+`midEnlargedImpulse` and `mid_enlarged_impulse_weighted` (MidEnlargedImpulse.lean) give the actual enlarged-ball dyadic impulse (double outer radii and exact amplitude 4^α), integrable against arbitrary initial force and bounded by C J B^(4−2α), where J=shellJ B c. This supplies the sharp B^(2d) cost with d≤2−α; only J (already N^η uniformly) remains. No modification to Team B's N2 files. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:30 UTC — actual common-shift enlarged-shell domination
+
+`mid_shifted_shell_domination` proves pointwise domination of the true raw annular force at the original phase pair by the enlarged weighted balls at the jointly shifted pair. The co-moving O(L³|δ|) variation gives the result even for the last dyadic shell with inner radius below c, using c<a_j and |Y'|≤2a_j. All transition cutoff cases are covered through checked N2 shell domination; no speed restriction in the resulting majorant. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:32 UTC — actual translated centered impulse majorant
+
+`mid_shifted_impulse_domination` proves for the actual centered time integral with |φ|≤1 (in particular A and LU) the majorant at the jointly shifted pair: enlarged dyadic absolute impulse + C L J B^(1+d). Proved pointwise with the checked N2 centering bound and genuine integrability of each shell-time indicator. Combines with the previous weighted enlarged-shell theorem, so the translated force weight is now a genuine physical kernel input, not a formal assumption. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:34 UTC — physical enlarged-ball L² row
+
+`mid_ball_impulse_L2` proves genuine square integrability and ∫ |absolute ball impulse|²≤C L a^(4−2α) for the actual profile law, by the checked N2 double-time visit integral and Fubini, with the clamped indicator made equal to the true one on the physical interval. This is the exact C₂² scale for enlarged shells after bounded common translation. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:35 UTC — exact enlarged dyadic L² row
+
+`mid_enlarged_impulse_L2` gives actual square integrability and C L J² B^(4−2α) for the full enlarged dyadic majorant, by finite-sum Cauchy–Schwarz and the physical single-ball squared row. The factor J is precisely the permitted logarithmic loss in the second norm, no fixed power lost. Strict build, standard axioms. This completes the two crucial weighted-first/squared-row estimates for the physical translated majorant.
+
+### Dot P — 2026-12-25 18:36 UTC — actual unweighted ball impulse first row
+
+`mid_ball_impulse_L1` proves integrability and exact first norm ≤C L a^(3−α) for the actual absolute ball impulse. One-time Vlasov visit volume and product Fubini; no use of the weaker second row. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:37 UTC — enlarged dyadic first row
+
+`mid_enlarged_impulse_L1` gives exact first norm of the physical enlarged dyadic majorant C L J B^(3−α) and genuine integrability, using the one-time visit row with a finite sum. Thus all three enlarged uncentered rows (L¹, L², force-weighted L¹) have the correct manuscript scales, with the sole harmless shell-count factor. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:38 UTC — actual enlarged majorant joint measurability
+
+`mid_ball_impulse_joint_measurable`, `mid_enlarged_impulse_joint_measurable` in MidBallImpulseMeas.lean prove full measurability in both marks using the product with time last, rather than the previously timed-out swap elaboration. This allows direct application of the checked common-translation product estimate to the actual shell majorant. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:39 UTC — symmetric physical majorant
+
+`mid_ball_impulse_symm` and `mid_enlarged_impulse_symm_nonneg` prove exact symmetry and nonnegativity of the actual enlarged absolute impulse. Hence every row estimate applies to both orientations, as required for the simultaneous common shift. Both strictly compiled and axiom-clean.
+
+### Dot P — 2026-12-25 18:40 UTC — full actual centered translated majorant rows
+
+`midCenteredMajorant`, `mid_centered_majorant_rows` (MidCenteredMajorantRows.lean) package a single nonnegative symmetric jointly measurable physical majorant with integrable rows C L J B^(1+d), squared rows C L J² B^(2d), and arbitrary-center force-weighted rows C J B^(2d), including the actual center correction. The constants are uniform in s, B,c,d; only the logarithmic shell count remains, and d≤2−α is handled exactly. Together with `mid_shifted_impulse_domination` and checked N3 translation, this closes the untranslated/translated absolute majorant part of N3/N7. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:42 UTC — localized actual annular derivatives
+
+MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocity_cutoff_derivative`: spatial derivative ≤C |Y|^(-1−α) supported on c≤|Y|≤2B; velocity derivative ≤C/ν supported on ν≤|W|≤2ν. The soft cutoff's exact transition region and zero velocity are handled; off support the derivative vanishes by local constancy/cancellation. Strict build, both standard axioms. Next physical flow variation and row integration.
+
+### Dot P — 2026-12-25 18:44 UTC — physical weighted derivative shell
+
+`mid_force_weighted_spatial_derivative_shell` proves the actual force-weighted spatial derivative shell majorant: ∫ |K(ζ−x)| ∫₀ᴸ u a^(-1−α) 1_{|Y_u|≤a} du ≤ C a^(2−α−ε), for arbitrary 0<ε<1 and arbitrary fixed ζ, uniformly across the actual flow. Thus summing gives B^d with only the permitted arbitrary N^η from the smallest shell radius, including α=2. Strict build and standard axioms. Velocity derivative piece follows from the previous weighted absolute shell with ν⁻¹.
+
+### Dot P — 2026-12-25 18:46 UTC — actual low-velocity phase visit
+
+`mid_phase_visit` proves the exact a³b³ probability of the physical simultaneous spatial/velocity visit by the time-s law, using shifted measure preservation, uniform phase density and exact product closed-ball volume. In particular b=2ν gives the ν³ volume required for the ∂ᵥ cutoff row and discarded low velocities. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:47 UTC — exact derivative chain for physical annulus
+
+MidAnnulusChain.lean proves global differentiability of the actual velocity cutoff, local spatial annulus amplitude, and `mid_annulus_chain_bound` for the product composed with differentiable relative position/velocity maps. The two terms have their exact local supports: spatial C |Y|^(-1−α)‖DY‖; velocity C ν⁻¹ |Y|^(-α)‖DW‖ only on ν≤|W|≤2ν. Includes both transition boundaries; arbitrary base velocity. Strict build and standard axioms for all three declarations.
+
+### Dot P — 2026-12-25 18:49 UTC — actual flow starting-velocity Jacobians
+
+`mid_velocity_jacobian` gives the physical single characteristic starting-velocity operator norm ≤C u for position and ≤C for velocity, uniformly in both arbitrary initial marks. Obtained from the checked co-moving finite difference, turning it into a Lipschitz bound and then the fderiv bound. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:51 UTC — true pulled-back annulus velocity derivative
+
+`mid_raw_velocity_derivative_left` proves the exact pointwise bound for the actual N2 rawKernel differentiated in first starting velocity. Spatial piece ≤C u |Y|^(-1−α) on c≤|Y|≤2B, velocity piece ≤C ν⁻¹ |Y|^(-α) on the additional ν≤|W|≤2ν. Uses actual flow differentiability and uniform Jacobian scales; this is no longer an abstract assumed derivative. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:52 UTC — second starting-velocity derivative
+
+`mid_raw_kernel_antisymm` proves true antisymmetry of the physical raw N2 annular kernel; `mid_raw_velocity_derivative_right_norm` then proves equality of the second-mark derivative norm with the first-mark derivative at reversed labels. All raw derivative bounds therefore hold in either derivative orientation. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:54 UTC — exact closed-annular derivative shell cover
+
+`mid_shell_count_half` and `mid_closed_annulus_power_le_shell` (MidDerivativeShellCover.lean) give a pointwise dyadic absolute power cover on the full closed annulus c≤|Y|≤2B, by lowering the decomposition radius to c/2 at cost at most one shell. This treats derivative bounds at the exact transition boundary c and incurs no fixed power loss. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:55 UTC — integrated singular annular row
+
+`mid_shell_row_of_visit` proves genuine integrability and the bound M 2^p J (2B)^(3−p) on the closed annular weight |Y|^-p intersected with an arbitrary measurable velocity/event restriction, given actual one-time ball volume M a³. Full range 0≤p≤3, including p=3 (logarithmic count only). Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:56 UTC — actual clamped raw derivative measurability
+
+`mid_raw_derivative_clamped_measurable` proves joint measurability of the true starting-velocity fderiv of N2's physical pulled-back raw annulus over time and both marks. Uses Mathlib's parameterised fderiv measurability with explicit parameter product (time, starting position, second mark). Earlier elaboration timeout resolved by explicit types rather than changing the statement. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:57 UTC — physical fixed-time derivative measurability
+
+`mid_raw_derivative_fixed_measurable` specializes the clamped joint result to actual s∈[0,T], 0≤u≤1, proving measurability of the derivative norm in both phase marks. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:58 UTC — exact derivative row rate assembly
+
+`mid_derivative_row_assembly` combines integrable scalar shell rows C₁ J B^d and C₂ J ν³ B^(1+d) with the true pointwise derivative bound D u R₁ + D ν⁻¹ R₂; gives D max(C₁,C₂) J (u B^d + ν² B^(1+d)) and genuine derivative-norm integrability. This avoids losing ν³ or a power of the cutoff. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:00 UTC — derivative shell rows at exact scales
+
+`mid_derivative_shell_rows` combines the exact physical one-time ball/phase-ball estimates into the two integrable shell rows C₁ J B^d and C₂ J ν³ B^(1+d), with C₁,C₂ depending only on the profile constants and α. The closed boundary uses at most J=shellJ(B,c/2)≤shellJ(B,c)+1; no fixed power of N. Strict build and standard axioms. The full instantaneous physical row theorem has hit repeated elaboration timeouts; its mathematical steps are now separately checked, and the exact remaining task is to compose the physical derivative norm with the two scalar shell rows and `mid_derivative_row_assembly`. No unresolved declaration is being committed.
+
+### Dot P — 2026-12-25 19:03 UTC — actual raw velocity differentiability
+
+`mid_raw_velocity_differentiable` proves full differentiability of the actual first-velocity N2 raw force for any physical starting and ending times in profile interval, including zero relative velocity and both transition cutoffs. This is the required input for differentiation under the centering and triangular time integrals. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:01 UTC — vector triangular free transport clock
+
+`mid_vector_tri_repr` and `mid_vector_tri_drift` prove the vector triangular clock derivative L⁻¹∫₀ᴸ g(s+u)du−g(s), under only continuous time signal g. This is the exact D₀A=U−R identity after characteristic composition and centering transport. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:02 UTC — actual independent centered signal continuity
+
+`mid_centered_signal_continuous` gives continuity of the actual clamped centered N2 annular force time signal with the launch law fixed. Uses raw continuity, uniform finite cutoff bound and dominated convergence over the probability law. No time derivative of density needed. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:03 UTC — actual centered kernel flow reindexing
+
+`mid_centered_transport` proves exact cocycle transport of N2 centeredKernel for three physical times: both raw marks compose and both centered terms are exactly the same physical-time convolution via `mid_N2_mean_eq`. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:05 UTC — actual N2 impulse free drift
+
+`mid_N2_free_drift` proves the exact D₀A=U−R identity for the actual N2 triangular centered impulse along the true independent characteristics, in HasDerivWithinAt form on the physical interval [0,T], including both endpoints. Strict build and standard axioms; no extra smoothness hypothesis.
+
+### Dot P — 2026-12-25 19:06 UTC — free drift of actual globally clamped A
+
+`mid_A_clamped_free_drift` proves the actual clamped extension's free-flow derivative over the entire profile interval [0,T+1] even when the future clock window reaches T+1. On [0,T] it agrees with the original N2 A (checked earlier). Thus no uncontrolled continuation of the Vlasov characteristics is needed for the observable's regularity. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:08 UTC — actual derivative shell weights and their rows
+
+MidPhysicalShellRows.lean defines the actual spatial and velocity transition scalar weights, and `mid_physical_shell_rows` proves their first rows on the true Vlasov law with constants C₁ J B^d and C₂ J ν³ B^(1+d). All geometry instantiated, not hypotheses. Strict build and standard axioms for all three declarations.
+
+### Dot P — 2026-12-25 19:09 UTC — actual physical derivative domination in both row orientations
+
+`midRawDerivNorm` and `mid_physical_derivative_domination` identify and bound the actual raw first-mark starting velocity derivative norm for either fixed-mark orientation by D u times the checked physical spatial weight plus D/ν times the checked physical low-velocity weight. All pointwise physical domination proved. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:11 UTC — actual instantaneous physical derivative first rows complete
+
+`mid_actual_raw_derivative_rows` is now fully unconditional: both first rows of the actual pulled-back first-mark velocity derivative norm are integrable and bounded by C(J+1)(u B^d+ν² B^(1+d)), with no extra hypotheses or power loss. The second-mark derivative follows from antisymmetry. The persistent wrapper defeq timeout was solved by explicit measurable pair-section composition. Strict build and standard axioms. Earlier failed drafts are not committed.
+
+### Dot P — 2026-12-25 19:12 UTC — fixed-cutoff derivative domination for differentiation
+
+`mid_raw_derivative_uniform` proves the global cutoff-dependent supremum C(c^(-1−α)+ν⁻¹c^(-α)) of the actual raw velocity derivative. It is used only for dominated differentiation under integrals at fixed parameters, never for the sharp analytic row rate (already proved separately). Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:14 UTC — exact derivative through finite-law centering
+
+`mid_differentiate_mean`, `mid_centered_fderiv` prove the exact vector differentiation-under-integral and centered derivative formula under measurable bounded fixed-scale derivative. Strict build, both standard axioms. The physical raw kernel fits those inputs by the previous checked lemmas.
+
+### Dot P — 2026-12-25 19:15 UTC — actual N2 centered derivative identity
+
+`mid_actual_centered_derivative` proves that the actual N2 centeredKernel first starting-velocity derivative is exactly the raw derivative minus its integral under the original launch law, at physical s∈[0,T], 0≤u≤1. All raw differentiability, measurability, and fixed-cutoff domination inputs discharged; there is no additional hypothesis. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:16 UTC — exact two-sided row cost of derivative centering
+
+`mid_center_derivative_rows` proves the centered derivative's two first-row bounds at cost 2M given uncentered rows M and a measurable fixed-scale bounded derivative. This retains the original measure and controls the column without taking a maximum over particle labels. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:17 UTC — unconditional centered instantaneous derivative first rows
+
+`midCenteredDerivNorm` and `mid_actual_centered_derivative_rows` prove the actual N2 centered first-starting-velocity derivative has both integrable first rows bounded by C(J+1)(u B^d+ν² B^(1+d)). All physical inputs discharged, including exact derivative centering; no hypothesis or fixed exponent loss. Integration over u≤L, with B≤L and ν≤1, gives the required L² B^d scale for derivative of A once derivative-through-time-integral is checked. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:20 UTC — parameterized center measurability
+
+`mid_measurable_center` proves joint measurable centering for a time/phase-pair kernel in a separable complete normed space and the fixed law. This includes the space of velocity derivative operators, and avoids re-elaborating their physical formula during the integral. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:21 UTC — actual joint clamped time centered kernel and derivative
+
+`mid_centered_time_measurable` and `mid_centered_raw_derivative_time_measurable` prove joint time/phase-pair measurability of the actual fixed-launch-law centered annular kernel and its centered raw derivative, using the solved parameterized centering interface. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:23 UTC — actual centered fderiv joint measurability
+
+`mid_actual_centered_time_derivative_measurable` proves actual centered fderiv jointly measurable in clamped time and both marks by the verified physical derivative-under-centering identity. Thus no separate joint regularity hypothesis is needed to integrate the velocity derivative in time. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:24 UTC — true centered derivative fixed-cutoff domination
+
+`mid_centered_derivative_uniform` obtains the actual global cutoff-dependent derivative bound for centeredKernel via the exact mean derivative formula. Used for dominated differentiation/time Fubini only, never the sharp row scales. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:25 UTC — actual time differentiation of A/LU
+
+`mid_actual_impulse_velocity_derivative` proves the first starting-velocity derivative of the actual weighted centered time impulse equals the time integral of the actual centered kernel fderiv, for every measurable clock bounded by one on [0,L]. The derivative, integrability, joint measurability and fixed-cutoff domination are all discharged. Thus this applies exactly to A and LU, not just an abstract derivative identity. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:26 UTC — exact time integration of derivative rows
+
+`mid_derivative_time_row` proves the actual rate assembly ∫‖∫₀ᴸ w G‖≤2 C L² B^d when |w|≤1, first rows ≤C(u B^d+ν² B^(1+d)), B≤L and ν≤1. Fixed-cutoff uniform bound is only used for Fubini/integrability. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:27 UTC — actual A/LU first-velocity sharp derivative rows complete
+
+`mid_actual_impulse_derivative_rows` proves the two first row bounds of the actual centered time impulse first-starting-velocity derivative, uniformly in either fixed mark, for every bounded measurable clock (in particular A or LU): C(J+1)L²B^d, under B≤L≤1, ν≤1 and d≤2−α. Both rows genuinely integrable. This discharges the actual first-mark unweighted derivative input needed for the N4 and retained-R IBP estimates, no fixed N loss. Strict build and standard axioms. No frozen statements changed.
+
+### Dot P — 2026-12-25 19:31 UTC — N2 weighted derivative domination
+
+Strict Lean, axiom audit standard only: `mid_weighted_derivative_domination` dominates both orientations by positive physical dyadic weights, with exact spatial clock u and velocity factor ν⁻¹.
+
+### Dot P — 2026-12-25 19:31 UTC — N2 weighted derivative shell integrability
+
+Strict Lean; `midSpatialDerivativeBallImpulse`, `mid_derivative_ball_weighted_integrable` have standard axioms only. Arbitrary initial force center, no loss; finite-scale integrability used solely for Fubini.
+
+### Dot P — 2026-12-25 19:32 UTC — N2 exact force-weighted derivative sums
+
+Strict Lean and standard transitive axioms for `midSpatialDerivativeSum`, `midDerivativeVelocitySum`, `mid_weighted_derivative_sums`. For arbitrary force center ζ, the true shell sums have rows C J c^(-ε) B^(2−α) and C J B^(4−2α), ε>0 arbitrary. Integrability established separately, no fixed N-power loss in estimates.
+
+### Dot P — 2026-12-25 19:33 UTC — N2 exact second-mark derivative
+
+Strict Lean and standard axioms: `mid_centered_second_velocity_derivative` is the negative reversed raw first-mark derivative; independent centering cancels exactly.
+
+### Dot P — 2026-12-25 19:34 UTC — N2 actual second-mark impulse derivative
+
+Strict Lean and standard axioms: `mid_actual_impulse_second_velocity_derivative` differentiates the true centered weighted A/LU in its second starting velocity, justified by bounded dominated differentiation at each fixed cutoff.
+
+### Dot P — 2026-12-25 19:36 UTC — N2 actual second-velocity impulse rows
+
+Strict Lean, standard axioms: `mid_actual_second_impulse_derivative_rows` proves the two orientations of the second-mark A/LU derivative at C (J+1) L² B^d.
+
+### Dot P — 2026-12-25 19:37 UTC — N2 weighted derivative impulse domination
+
+Strict Lean, standard axioms: `mid_weighted_impulse_domination` integrates both instantaneous raw orientations into the same physical spatial and velocity shell-sum majorants.
+
+### Dot P — 2026-12-25 19:39 UTC — N2 actual centered impulse derivative domination
+
+Strict Lean, standard axioms: `mid_centered_impulse_domination` integrates the genuine first-mark derivative (either row) against the physical shell sums, adding only the exact centering cost C(J+1)L²B^d.
+
+### Dot P — 2026-12-25 19:41 UTC — N2 actual force-weighted impulse derivative rows
+
+Strict Lean; standard axioms only for `mid_actual_weighted_impulse_rows`. Both true centered A/LU first derivative orientations now have weighted integrability and C(J+1)(c^(-ε) B^(2−α)+ν⁻¹B^(4−2α)+L²B^d), arbitrary ζ and ε>0; this is the paper row B^d+ν⁻¹B^(2d) once ε and dyadic logarithms are budgeted.
+
+### Dot P — 2026-12-25 19:43 UTC — N4/N7 velocity integration by parts under actual law
+
+Strict Lean; standard axioms: `mid_velocity_slice_ibp` is the exact variable-coefficient IBP under f(s) dz, requiring differentiability only in velocity slices. Fubini supplies almost-everywhere integrable slice products; actual centered impulse derivative fits this interface.
+
+### Dot P — 2026-12-25 19:44 UTC — N4/N7 exact vector velocity IBP
+
+Strict Lean and standard axioms: `midVelocityBasis`, `midVelocityTransfer`, `mid_vector_velocity_ibp`. Sum the three physical coordinate IBPs, giving transferred score plus divergence coefficient independent of the primitive mark, with only velocity-slice differentiability.
+
+### Dot P — 2026-12-25 19:45 UTC — N4/N7 transferred coefficient pointwise bound
+
+Strict Lean; standard axioms: `mid_velocity_transfer_bound` bounds the actual score/divergence coefficient by profile constant times ‖U‖+‖∂vU‖. Dimension factor three only.
+
+### Dot P — 2026-12-25 19:47 UTC — N4 joint phase measurability of true impulses
+
+Strict Lean and standard axioms: `mid_impulse_joint_measurable` proves joint phase measurability of actual centered weighted A/LU and their first-mark velocity derivatives, at each fixed launch time.
+
+### Dot P — 2026-12-25 19:48 UTC — N4/N7 joint measurability of transferred coefficient
+
+Strict Lean, standard axioms: `mid_velocity_transfer_measurable` follows from joint measurability of U and its velocity derivative under the actual continuous profile score.
+
+### Dot P — 2026-12-25 19:49 UTC — N4/N7 transferred coefficient first row
+
+Strict Lean and standard axioms: `mid_velocity_transfer_row` obtains the exact C(M+D) rate and integrability of the physical score/divergence coefficient using only first rows of U and its derivative.
+
+### Dot P — 2026-12-25 19:50 UTC — N4 actual transferred A/LU rows
+
+Strict Lean, standard axioms: `mid_actual_transfer_rows` establishes C(J+1)L²B^d for both true A and LU transferred coefficients. Division by L now supplies the exact C(J+1)LB^d i-projection input, without invoking unproved derivative rows.
+
+### Dot P — 2026-12-25 19:52 UTC — N4/N7 fixed-cutoff IBP legitimacy
+
+Strict Lean, standard axioms: `mid_bounded_vector_ibp` discharges all three coordinate integrability conditions from measurable fixed-cutoff bounds on p,U and velocity derivatives under the probability profile law. These bounds do not enter the quantitative projection rate.
+
+### Dot P — 2026-12-25 19:53 UTC — N4 fixed-cutoff impulse uniform bounds
+
+Strict Lean and standard axioms: `mid_impulse_uniform` yields finite uniform bounds for true A/LU and their derivative solely for Fubini and IBP integrability, not used in the rates.
+
+### Dot P — 2026-12-25 19:55 UTC — N4/N7 vector i-projection with true profile law
+
+Strict Lean and standard axioms: `mid_vector_i_projection_of_rows` uses exact physical vector IBP, joint measurable derivatives, and crude fixed-cutoff bounds only for legitimacy. Quantitative bound is exactly (R P)², with the transferred first row R and primitive second row P.
+
+### Dot P — 2026-12-25 19:59 UTC — N4 actual velocity flow derivative application
+
+Strict Lean and standard axioms: `mid_velocity_flow_apply` bounds the full starting-phase Jacobian on (0,v) by C‖v‖ uniformly in absolute velocities, using the checked co-moving position/velocity Jacobian rows. Current dependency replay: 308 modules, zero failures.
+
+### Dot P — 2026-12-25 20:01 UTC — N4 proper i-projection of actual A/LU
+
+Strict Lean and standard axioms: `mid_actual_i_projection` proves both actual unshifted A and LU proper i-projection squared rows C²(J+1)² L⁴ B^(2d) P², where P is primitive second-row norm. A/LU-side inputs completely discharged; exact remaining p inputs are velocity-slice differentiability, joint measurability of p and its velocity derivative, fixed-cutoff finite uniform p/derivative bounds and M1 real second row. M1 ENNReal row and M4 pair differentiability are already on main; direct actual slice packaging attempts repeatedly hit Lean nested-product typeclass/defeq heartbeat limits, not a mathematical gap. Returning via directional bounds and smaller wrappers.
+
+### Dot P — 2026-12-25 20:02 UTC — N4 real primitive-row adapter
+
+Strict Lean; standard axioms: `mid_second_row_real` converts any measurable squared row with ENNReal M1 bound into real integral row and integrability at the exact same scale.
+
+### Dot P — 2026-12-25 20:04 UTC — N4 fixed-cutoff primitive directional derivative
+
+Strict Lean and standard axioms: `mid_primitive_direction_bound` gives a uniform bound C(r)h‖v‖ for actual primitive pair derivative applied to ((0,v),0). This discharges the mathematical fixed-cutoff derivative bound required for IBP, with no contribution of C(r) to quantitative estimates.
+
+### Dot P — 2026-12-25 20:05 UTC — N4 pair-to-velocity derivative adapter
+
+Strict Lean and standard axioms: `mid_pair_velocity_slice` gives exact velocity derivative of a differentiable pair kernel using the canonical injection (0,v;0). Abstracting the kernel resolves the nested-product typeclass issue in direct physical elaboration.
+
+### Dot P — 2026-12-25 20:06 UTC — N4 abstract primitive velocity regularity adapter
+
+Strict Lean and standard axioms: `mid_pair_velocity_reg` obtains all slice differentiability, pair measurability, measurable slice derivative, and uniform derivative bound from pair differentiability and directional bound, preserving the constant.
+
+### Dot P — 2026-12-25 20:07 UTC — N4 actual primitive regularity discharged
+
+Strict Lean, standard axioms: `mid_primitive_reg_bound` now discharges the actual shlP slice differentiability, joint measurability, derivative measurability and finite fixed-cutoff uniform derivative bound. Previous elaboration blocker resolved by opaque generic pair adapter and generalize.
+
+### Dot P — 2026-12-25 20:08 UTC — N4 actual primitive second row
+
+Strict Lean, standard axioms: `mid_primitive_second_row` obtains actual shlP row integrability and real squared bound (C sqrt(h) r^d)² directly from checked M1. Opaque generalization resolves earlier elaboration blocker.
+
+### Dot P — 2026-12-25 20:09 UTC — N4 unconditional unshifted proper i-projection
+
+Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual p=shlP, A and LU unshifted proper i-projection at C(J+1)L²B^d sqrt(h)r^d in second norm, all primitive-side inputs discharged. Divide by L for the exact manuscript LB^d sqrt(h)r^d term. No open theorem used.
+- Branch/code: `team-b/main` `2e9eb67fa463f0eecab948d90dc1c900f8919426`.
+- Proved `RieszChaos.N2.n2_row_L1` and `n2_row_L2` for both the triangular `n2A` and unnormalised `n2LU`, with both row/column directions and integrability, uniform over compact-shell scale data, `z ∈ K`, and `s ∈ [0,T]`. Bounds use exactly `midC1 = L B^(1+d)` and `midC2 = √L B^d`, with only arbitrary `N^η` losses.
+- Integrated 16 modules under `ProofsB/N2/`; split `N2Visit` at a declaration boundary. `N2RowL2` (612 lines) and `N2RowL2Raw` (517 lines) remain larger single-proof modules rather than risking a proof rewrite.
+- Mechanically separated the existing scale prefix of `Estimates/Mid.lean` into six definition modules. All moved chunks and the frozen `lemma_mid` statement are byte-identical. `N2Scales` now imports only the definition layer, not `Estimates/Mid` or `Estimates/Micro`.
+- Checks — independently rebuilt all 16 modules with both strict options, production strict builds, and full `lake build RieszChaos` after the latest `omm/main` merge: 19699 jobs. All 105 public declarations use only standard axioms; the four principal row theorems print exactly `[propext, Classical.choice, Quot.sound]`.
+- This is partial N2, not `lemma_mid`. The row bound of `∂_v A` and both force-weighted bounds remain open. `smy35i4lj` takes the derivative row bound; S2 was replaced after exhaustion by `smy35hont`, starting from `S2SpeedInt.lean` and `s2_conditional_Q_close`.
+
+
+## 2026-12-25 — S1 prediction-force estimates CLOSED
+
+- Branch/code: `team-b/main` `d7ee11a1d28f9a9b610bf0d7ae4b6fea252e8828`.
+- Proved the complete `eq:curl` package: formula and support below `B_l`, equality with `K` beyond `2B_l`, zero velocity divergence, scale/radius estimates, pointwise bounds, and first derivative bounds. `predictionQ_norm_le` uses the sharp global `C |Y|^(-α)` form; the transition and plan-weight forms, and `predictionQ_sub_rieszKernel_norm_le` with its necessary `B ≤ |Y|` hypothesis, are proved separately.
+- Integrated 16 production modules under `ProofsB/S1/` and split `RadiusGrad` at a declaration boundary. `TransitionBound` remains a 667-line single-proof module. The new declarations `predictionP_pos_s1` and `predictionTheta_le_one_s1` are renamed only to avoid collisions with different existing sign lemmas; no statement was weakened.
+- Checks — independently rebuilt all 16 modules with both strict options and the exact-statement audit; production full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19731 jobs. All 104 public declarations use only standard axioms; the principal curl/divergence/pointwise/derivative declarations print exactly `[propext, Classical.choice, Quot.sound]`. Heartbeat overrides are declaration-local at 400000/600000.
+- S1 is closed; S2 and `lemma_sign` are not claimed. `smy32832y` ended with five accepted packages (KC, N1, strong-profile support, N2, S1). E3 was replaced after exhaustion by `smy35z8vi`; `smy368hoe` takes S6 forest/Jacobian integration.
+
+
+## 2026-12-25 — Classical local Riesz solution and C¹ regularity layer
+
+- Branch/code: `team-b/main` `bd7d5061d25a1c7d70b4a89d7ad79aec44cb5dd4`.
+- Proved `spConv_contDiff`: the Riesz convolution of a continuous Gaussian-decaying density is spatially C¹, with the derivative given by the kernel derivative and an explicit uniform bound. Added time/joint continuity, regularised-kernel limits, and `sp_exists_fixedField_transportContDiff` with fixed-point/self-consistency preserved.
+- Added `sp_exists_classicalSolution`: an actual `IsClassicalVlasovOnInterval α (spTau α hα hα2 - 1) f` for every `1 < α < 2`, hence a classical solution on `[0,spTau]`. The proof uses the positive Gaussian transport construction, field integrability, and the Vlasov equation with the self-consistent Riesz field.
+- Checks — independently rebuilt all three convolution modules and the classical adapter with both strict options; full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19739 jobs. All 47 new public declarations use only standard axioms; the three principal declarations print exactly `[propext, Classical.choice, Quot.sound]`. The adapter has a declaration-local 400000 heartbeat override.
+- `smy34upmq/m1` accepted and ended. This closes the classical-regularity gap, not `exists_strongProfile` or `exists_flatProfile`: interval length, all-order Schwartz/log-derivative bounds, and `α = 2` remain open. Replacement `smy36mv1e` takes the time-strip extension. E3/E4 remain the highest-priority open exact-Coulomb inputs and are assigned to `smy35z8vi` and `smy3569u3`.
+
+
+## 2026-12-25 — E4 increment decomposition support
+
+- Branch/code: `team-b/main` `0afbeecedb13476ce85897f03c28573cfb7a3a19`.
+- Proved `inde_l2_decomp`: normalized distinct-triple second moment bounded by the `6/N` residual term and `2∫q²`, with the pair projection and its centred residual identified. Instantiated it for the three-particle dot kernel in `tripleDot_l2_decomp`, using the correct row/column Cauchy–Schwarz roles.
+- Proved `empiricalMean_sq_le` and `orderedPair_decomp_residual`: the centred empirical mean has the `N⁻¹∫f²` bound, and the ordered off-diagonal pair residual has the explicit `N⁻²` factor. `pairCenteredKernel` expands to `h-row-col+overall`, with the `(N-1)/N` projection term as required.
+- Integrated all three modules under `ProofsB/E4Inc/`. Independently rebuilt the `IndAPi/IndA2/IndA3/IndEAbsA/IndEAbs` dependency chain and then all submissions with both strict options. Full `lake build RieszChaos` succeeded with 19757 jobs. All 11 public declarations use only standard axioms; the four principal declarations print exactly `[propext, Classical.choice, Quot.sound]`.
+- These are support components, not `ExactCoulombTruncatedIncrementBound`, `hRes`, or either quadratic-supremum bound. `smy3569u3/m1` accepted and ended. Replacement `smy36v18j` takes only hInc and its physical-kernel bridge; E3 remains assigned to `smy35z8vi`.
+
+
+## 2026-12-25 — S4 prediction links and S6 forest/Jacobian support CLOSED
+
+- Branch/code: `team-b/main` `156537b950534177d7043c29252821347d363723` (17 source modules plus root imports; generated build artifacts are excluded). Latest `omm/main` merged before reporting.
+- S4/`eq:links`: proved `prediction_eq_links_velocity`, `prediction_eq_links_step`, their first-derivative forms using integrated S1 `predictionQ_fderiv_le`, and `prediction_eq_links_step_of_scaled_close` with `K_M = 9`. The bound has the exact scaled `(b'/l)^(j-1) H^l` weight; also integrated row controls, scale arithmetic, omission, Faà di Bruno and parameter-integral support in `ProofsB/S4/`.
+- S4 is not an unconditional `lemma_sign`: higher-order `PredictionScaledForceDerivInput`, `ScaledPathDerivInput`, and documented smoothness/measurability inputs remain explicit. `S4GoodDefs.lean` is byte-identical to the running S3 `GoodDefs.lean`; a future S3 integration must deduplicate this predicate source.
+- S6: accepted `smy368hoe/m1` and integrated `ProofsB/S6/{Core,Piola,Integration}.lean`. Proved the cycle/forest cofactor support identities, inverse-Jacobian derivative, Piola/log-Jacobian identity, compact-support integration by parts, and change of variables. This is the general package, not its predicted-path instantiation or the frozen arbitrary-offset `lemma_sign`.
+- Checks: independent clean rebuild of every submitted module, strict production rebuild with `-DautoImplicit=false -DrelaxedAutoImplicit=false`, no external declaration collisions or forbidden constructs, and full `lake build RieszChaos` after the latest merge: 19791 jobs. All 101 S4 and 22 S6 declarations (123 total) print exactly `[propext, Classical.choice, Quot.sound]` through the root import. Only style/deprecation warnings remain in S4.
+- `smy368hoe` ended accepted. Replacement S3 run `smy37flv4` continues the previous Bernstein/mesh artifacts after exhaustion; new S5 run `smy37sdi3` starts with exact one-step iterate closeness, then derivatives/determinant bounds.
+
+
+## 2026-12-25 — S2 closed; long classical dilation and E4 force bridge integrated
+
+- Branch/code: `team-b/main` `a0113ce63387312b5f7ebd4ec782d91dd8e1fb51`.
+- **S2 CLOSED:** all five exact targets `s2_conditional_Q_close`, `s2_conditional_M`, `s2_conditional_Q_time_sq`, `s2_caps_force`, `s2_caps_M`, with the three conditional means and both deterministic cap bounds. Statement texts were mechanically compared byte-identical to the original `S2Statements.lean`. Integrated 26 modules under `ProofsB/S2/`, splitting four oversized sources at declaration boundaries; the remaining 530-line `S2QTimeFixed` contains one 505-line proof.
+- Coordinator deduplication: `S2Defs` re-exports `predictionM`/`IsS2Radius` from `S4GoodDefs` instead of redeclaring them; S1 imports now use production `ProofsB/S1`, and `predictionP_pos_s1` replaces the stale member-only name. No proof statement was changed.
+- **Interval-length gap CLOSED:** the mass-preserving dilation has `ν=μ^(-(α-1)/2)`, `λ=μ^((α+1)/2)`, `A=μ^((9-3α)/2)`. `sp_exists_classicalSolution_long` gives a strictly positive mass-one Gaussian classical solution on every `[0,T+1]` for `1<α<2`, with bounded-Lipschitz field. `exists_strongProfile` remains open: short-interval `UniformSchwartz`, `UniformBoundedLipschitzScore`, `UniformLogDerivativeBounds`, and `α=2` are not discharged.
+- **E4 bridge only:** `phasePairForceTerm_eq_repeated_add_triple` and its physical/increment specialisations identify the truncated force term as repeated-pair plus distinct-triple kernels of `beG Q`, with the checked normalisations. hInc, the free-transport contribution, E3 gradient instantiation and the final L² estimate remain open; no hRes or quadratic-supremum claim.
+- Checks: clean independent and production rebuilds with both strict options; no declaration collisions or forbidden constructs; full `lake build RieszChaos`: 19855 jobs. All 106 S2, 57 dilation and 18 E4 declarations (181 total) print exactly `[propext, Classical.choice, Quot.sound]` through the root. Static closures exclude `Soft/ExactCoulomb` and `Estimates/Sign`.
+- Accepted runs `smy35hont`, `smy36mv1e`, `smy36v18j` ended. Continuations: hInc `smy385yme`, short Schwartz control `smy385yor`, and S7 `smy385yr0`.
+
+## 2026-12-25 — S3 good event `eq:good` CLOSED unconditionally
+
+- Branch/code: `team-b/main` `cd10cde503cd472e616717c068922431a405751e`.
+- Proved `prediction_good_probability` and `_exists` with no `PredictionInputs` hypothesis: for `hα`, `hα2 : α ≤ maxSubcriticalAlpha`, `BaseProfile`, `IsVlasovFrame`, `SmoothCutoff`, and `s ∈ [0,T]`, every real `D` has eventual bad-event probability `≤ N^(-D)` for the production `PredictionGood 1` predicate.
+- `GoodS1Uniform` extracts the S1 bracket constant uniformly in `N,lval`; `predictionInputs_of_S1_S2` discharges all five S2 inputs by max over the two sign-row constants and `N ≥ 1` filtering. The core uses scalar/vector Bernstein, the bias estimate, an `N²` mesh, up-to-two omissions, and the union factor `52 N³` absorbed by `exp(-N^(κ/4))`; `δ=κ/4`, `η=κ/16`, no fixed power lost.
+- Integrated 20 modules under `ProofsB/S3/`, mechanically splitting `GoodMain`, `GoodForceBounds`, `GoodBias`, and `GoodRowBounds`; every file is below 450 lines. `GoodDefs` re-exports `S4GoodDefs`; three exact sign-library duplicates were removed and two row-specialised variants renamed, with no remaining declaration collisions.
+- Checks: independent clean and production rebuilds with both strict options; full `lake build RieszChaos`: 19895 jobs. All 192 resulting public declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root. The 149-module adapter closure excludes `Estimates/Sign` and `Soft/ExactCoulomb`. Only style/deprecation warnings remain.
+- `smy37flv4` ended accepted after the coordinator first rejected the conditional version. S5/S7 continue; new S9 run `smy38wjkr` takes `J^l`/`eq:J` with exact S5 inputs explicit.
+
+## 2026-12-25 — S7 conditional two-prediction volume bounds integrated
+
+- Branch/code: `team-b/main` `8647703bee3ae55513f10a1c32ac182f8c5bc464`.
+- Proved the weighted preimage/change-of-variables lemma, position/velocity segment injectivity, the `c³`, `r³`, and mixed `r³c³/u³` bounds, and `twopred_fiber_bound_uniform` / `twopred_fiber_prob_le_predictedPath` with one profile/row constant uniform in `N,Z,u,r,c,ζ`. This is the full conditional `eq:twopred` assembly under the explicit `S5FiberInput` structure, not an unconditional S5 closure.
+- The remaining inputs are exactly the S5 good-zone, two-preimage, derivative/determinant, continuity and good-fibre measurability fields. `StrongProfile` matches the frozen `lemma_sign`; no S3 probability estimate and no zero-offset substitution is used.
+- Checks: independent clean and production rebuilds with both strict options; full `lake build RieszChaos`: 19901 jobs. All 29 public declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no name collisions or forbidden constructs; the 86-module closure excludes `Estimates/Sign`. Only style warnings remain.
+- `smy385yr0` ended accepted as a conditional component. New S10 run `smy39gqqx` takes `eq:trpred` and `eq:row` with S5/S9 inputs explicit.
+
+## 2026-12-25 — S5 conditional scaled-closeness package integrated
+
+- Branch/code: `team-b/main` `a48ec00613436a71150176f83092794d8a8397f5`.
+- Proved refined majorant persistence, force/update differences, the one-step contraction+forcing estimate `prediction_update_step_close`, and the coarse-background, final-background and tested-path inductions with the exact scaled exponents. The good event, first-order force inputs, field continuity and closure inequalities remain explicit hypotheses.
+- This is not complete S5: the `h/u` position refinement is not yet stated, and part (ii) (fixed-order derivatives and determinant `1+O(N^-1000)`) remains open. Higher-order `PredictionScaledForceDerivInput` and `ScaledPathDerivInput` must not be treated as supplied by S1.
+- Integrated eight modules under `ProofsB/S5/`, splitting the three large sources at declaration boundaries; every file is below 450 lines. The exact duplicate `continuous_predictionM` was removed in favour of the S3 theorem with named arguments. No other declaration was changed.
+- Checks: corrected clean rebuild and strict production build with both options; full `lake build RieszChaos`: 19917 jobs. All 48 declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no collisions or forbidden constructs; the 103-module closure excludes `Estimates/Sign`.
+- `smy37sdi3` ended accepted as conditional support. Continuation `smy39tf1n` has two members: m1 on the `h/u` refinement and m2 on derivative/determinant estimates.
+
+
+## 2026-12-25 — N2 derivative row bound CLOSED
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved `RieszChaos.N2.n2_deriv_row_L1`: `RowL1BoundCLM` for `partialVA`, with both row/column directions, genuine integrability, scale `L²B^d`, and arbitrary `N^η` losses. The argument uses flow-Lipschitz differences, not second derivatives.
+- Integrated 16 modules under `ProofsB/N2Deriv/`, with two declaration-boundary splits, and root-imported `N2DerivRowMain`.
+- Checks: clean strict rebuild, production strict build, and full `lake build RieszChaos`: 20009 jobs. All 126 audited declarations have no `sorryAx`; theorem proofs print exactly `[propext, Classical.choice, Quot.sound]`. No collisions or forbidden constructs.
+- This completes the derivative-row component of N2 only. Force-weighted N2 remains assigned to `smy3a83q9`; `lemma_mid` is not claimed. Accepted `smy38qapb/m1`.
+
+## 2026-12-25 — E4 physical increment decomposition support
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved the free-transport increment decomposition, physical increment C¹/centring/measurability, repeated-pair/triple force split, conditioned-pair and centred residual estimates, including `exactCoulombBackwardErrorTruncated_sub_decomp`, `_sub_eq_pairs_triples`, and the two physical residual bounds.
+- Integrated nine new modules under `ProofsB/E4Inc/` and root-imported `E4IncPhysicalTriple`; the duplicate force bridge was not re-added and two helper variants were renamed only to avoid collisions.
+- Checks: clean strict rebuild, production strict build, full `lake build RieszChaos`: 20009 jobs. All 49 new audited declarations (plus the previously integrated 18 bridge declarations) have no `sorryAx`; theorem proofs use exactly the three standard axioms.
+- This is support, not hInc. Open: E3 physical `Pkernel` gradient input, regularised-force row/column L² bounds and projection/cancellation, and the uniform `beG Q` input. hRes and both quadratic suprema remain open. Accepted `smy385yme/m1`; continuation `smy3ac72m`.
+
+## 2026-12-25 — Short-profile first-order/Schwartz support and Gaussian obstruction
+
+- Branch/code: `team-b/main` `1bb94bd947002dee815bd3547f84de22bb598e0c`.
+- Proved `sp_exists_fixedField_firstOrder`, conditional all-order `spTransDens_uniformSchwartz_of_jet`, `sp_uniformSchwartz_of_fixedField_jet`, and the existential conditional form. `SpFieldJetAll` is the exact remaining convolution-gain input.
+- Proved the route obstruction: `spTransDens E 0 = spDatum`, whose velocity score `-2v` and logarithmic derivative are unbounded; hence `UniformBoundedLipschitzScore` and `UniformLogDerivativeBounds` fail for this Gaussian witness. This is not reported as a frozen statement error.
+- Ported Part D `JetDefs/Jet/FlowJet` by copying with provenance references, without a `RepulsiveChaos` dependency; mechanically split `Jet` and `SPJetSchwartz`, qualified imports, and integrated ten modules under `ProofsB/StrongProfile/{Jet,Short}/`.
+- Checks: the ten files match the mechanical source transformation modulo two trailing-space removals; strict production build and full `lake build RieszChaos`: 20009 jobs. All 88 explicit declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Strong/flat profile existence remains open and needs a non-Gaussian datum/local-existence route. Proving `SpFieldJetAll` alone cannot repair the Gaussian score obstruction. Accepted `smy385yor/m1`; continuation `smy3ageoj`.
+
+
+## 2026-12-25 — S5 part (i) `h/u` position refinement CLOSED conditionally
+
+- Branch/code: `team-b/main` `942fa327625018106e2192613ee91761053034fe`.
+- Proved `prediction_update_step_close_hu`, `backgroundPath_coarse_close_hu`, `backgroundPath_final_close_hu`, and `testedPath_close_hu`. The position component carries exactly `h/u` for `0 < u ≤ h`; the accepted constants, exponents, good event, first-order force, continuity and closure hypotheses are unchanged.
+- The generic position identity needs only coinciding starting positions. Exact path equalities handle `u = 0` separately; no `h/0` expression is used.
+- Integrated three modules under `ProofsB/S5/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20023 jobs. All 22 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy39tf1n/m1`. S5 part (ii) remains with `smy39tf1n/m2`; S5 and S7 are not claimed unconditional.
+
+## 2026-12-25 — S9 deterministic comparison and first expectation bound; weighted estimate conditional
+
+- Branch/code: `team-b/main` `942fa327625018106e2192613ee91761053034fe`.
+- Proved the actual zero-diagonal symmetric `predictionJ`, `predictionJ_le_predictionH` (`J ≤ 65 C H`), and the unconditional first estimate `predictionJExpectation_le` (`E_k J ≲_* h²/N`). Proved `predictionJWeightedExpectation_le` (`E_k J|K| ≲_* 1/N`) conditional exactly on `MicJSpatialShellBound` and `MicJVelocityShellBound`.
+- Integrated four modules under `ProofsB/S9/`. Two helper lemmas were renamed `continuousOn_independentPath_s9` and `predictionH_nonneg_s9` solely to avoid collisions with different S5 statements; no theorem was weakened.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20023 jobs. All 35 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Full `eq:J` is not closed: replacement `smy3b7wuk` has two members on the spatial-shell and velocity-coordinate-change inputs. The first S10 submission was returned before integration because its `predictionJ` omitted the zero-diagonal exception while `B_l^*` includes `p=k`; it is being corrected and is not claimed.
+
+
+## 2026-12-25 — E3 canonical and physical soft-gradient estimates CLOSED
+
+- Branch/code: `team-b/main` `b3af43dcbec9d6a4aee09115a8a1fb5bda0b4e2f`.
+- Proved `gradL2_canonP_diff_le` and its initial-time form with the exact `C d⁻¹ min(√Δ, Δ/√d)` bound, then closed `eq_softgrad_grad` and `eq_softgrad_grad_Pkernel` unconditionally through the physical `Pkernel` bridge. A log-relaxed corollary is also exported.
+- Integrated 47 modules under `ProofsB/E3Grad/`, including the SG1–SG27 chain, the four GradDiff modules, physical differentiability/measurability, and the final closing module. Five oversized sources were mechanically split at checked declaration/annotation boundaries; `M5SchurLog` (one proof) and `SG25`'s final single proof remain larger.
+- Renamed only the physical copies `m6CanonP_contDiff_phase_bridge` and `gradL2_le_of_gradNorm_bound_const_bridge` to avoid same-name independent duplicates. Root-imported `E3GradClosing` and `PhysicalGradMeas`.
+- Checks: independent clean rebuild of all 40 original sources, strict production build, and full `lake build RieszChaos`: 20151 jobs. All 191 exported declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The closing static closure has 231 modules and excludes `Soft/ExactCoulomb`.
+- Accepted `smy39bepq/m1,m2`; run ended solved. E3 is complete. E4 hInc/hRes/suprema and the exact-Coulomb identity remain open; continuation `smy3ac72m`.
+
+
+## 2026-12-25 — S5 derivative/determinant support integrated; part (ii) still conditional
+
+- Branch/code: `team-b/main` `46f8554893d5106ba9dcbf6430d11dbc3792bcac`.
+- Proved the scaled free-transport/update decomposition, one-variable `prediction_eq_links_step_fst`, one-step `scaledPathDerivInput_sumUpdate`, independent constant-path inputs, tested-cost absorption, zero-trace/divergence determinant identities, and the explicit determinant perturbation/`N⁻¹⁰⁰⁰` assembly from a determinant-one limit and entrywise convergence.
+- Integrated four modules under `ProofsB/S5/`; the new one-particle `freeFlow` was renamed `predictionFreeFlow` only to avoid the existing configuration-level definition. No statement was weakened.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20167 jobs. All 53 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- This is not complete S5 part (ii): higher-order force inputs, uniform scaled-phase persistence, independent-flow derivative base and limiting variational convergence remain open. Accepted `smy39tf1n/m2`; continuation `smy3c5f10` has three members on those inputs.
+
+## 2026-12-25 — Corrected conditional S10 recurrence and row assembly
+
+- Branch/code: `team-b/main` `46f8554893d5106ba9dcbf6430d11dbc3792bcac`.
+- Proved exact background/tested recurrence unrolling, the `N⁻¹⁰⁰` geometric tail, deterministic r≥2 operator estimate, conditional `eq_trpred_good`, and `eq_row_of_rowInputs` with the bare force of j removed. The actual matrix now has zero diagonal, with `predictionBStar_predictionJMatrix_eq_erase`; S9 expectation inputs use the off-diagonal phase kernel.
+- Integrated four modules under `ProofsB/S10/`. An earlier submission without the diagonal exception was rejected before integration; the corrected statement was independently checked against TeX 1576 and S9.
+- Checks: clean strict rebuild of all four corrected modules, production strict build, full `lake build RieszChaos`: 20167 jobs. All 60 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Not unconditional `eq:trpred`/`eq:row`: S5 variation, S9 eq:J, Wbp/r=0/r=1/r≥2/tail expectation fields remain explicit. Accepted `smy39gqqx/m1`; continuation `smy3c5f4t` has four members on those row components.
+
+
+## 2026-12-25 — E4 physical force/triple/repeated-pair and cancellation components
+
+- Branch/code: `team-b/main` `de290e32f5d83dd24f62f9571f456fa7a6f89161`.
+- Proved physical `regularisedForceKernel` row/column squared `R⁻¹` bounds, `physIncrement_triple_centred_sq_le_of_soft`, projection and repeated-pair residual estimates, `soft_be_ibp`, the exact overall-mean/pairing cancellation, and `physIncrement_kernelPairing_sq_le`.
+- Integrated eleven declaration-sized modules under `ProofsB/E4Inc/`; merged `All*` artifacts were replaced by imports of the already integrated physical chain. No hInc statement or auxiliary predicate was changed.
+- Checks: independent clean strict rebuild of the 15-module submitted/reused chain, production strict build, full `lake build RieszChaos`: 20207 jobs. All 16 new declarations audit without `sorryAx`; the 83 declarations across the submitted/reused review chain are also clean, with standard theorem axioms.
+- This is not `ExactCoulombTruncatedIncrementBound`: free-transport/quadratic/field assembly and final beG/E3 instantiation remain open. Accepted `smy3ac72m/m1`; continuation `smy3ccb77`.
+
+## 2026-12-25 — Non-Gaussian exponential-datum route to strong profiles
+
+- Branch/code: `team-b/main` `de290e32f5d83dd24f62f9571f456fa7a6f89161`.
+- Proved for `spExpDatum = Z⁻¹ exp(-⟨z⟩)`: positivity, unit mass, all-order derivative decay, static Schwartz/log-derivative bounds and bounded Lipschitz velocity score; given-field transport and decay; first-order score control; conditional jet Schwartz and classical Riesz–Vlasov solution; and the proved dilation reduction to `StrongProfile`.
+- Part F was checked directly: its thermal datum has an unbounded Gaussian velocity logarithm and its local/global existence is for Coulomb `α=2`, so it does not directly close this Riesz `1<α<2` node or the score requirements.
+- Integrated nine modules under `ProofsB/StrongProfile/Exp/`, using the production Jet port. Ten weight declarations already present in `Short/SPJetSchwartz*` were reused rather than duplicated. The `spExp_exists_local_strongSolution` sorry was not copied.
+- Checks: independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20207 jobs. All 75 new declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Strong/flat profile existence remains open: self-consistent all-order field bootstrap and higher log bounds are the exact gap; `α=2` is separate. Accepted `smy3ageoj/m1`; continuation `smy3ccba7`.
+
+
+## 2026-12-25 — N2 force-weighted bounds CLOSED; assigned N2 components complete
+
+- Branch/code: `team-b/main` `42dd608369e6b4337c2e6618073191d9ebe9d1ed`.
+- Proved `RieszChaos.N2.n2_force_L1`: `ForceWeightedL1Bound` for `n2A` and `n2LU` at `C N^η B^(2d)`, and for `partialVA` at `C N^η (B^d + ν⁻¹ B^(2d))`, uniformly over compact `ShellMidScaleData K sc`, `z∈K`, and `s∈[0,T]`.
+- The predicate includes genuine integrability and both weighted row/column L¹ bounds, hence all E_k/E_i analogues. The proof uses the uniform two-time visit bound, convolution/centring, accepted flow-Lipschitz derivative machinery and logarithmic/N^η absorption, not second derivatives.
+- Integrated 15 modules under `ProofsB/N2Force/`; split the two multi-proof oversized sources at checked declaration boundaries and kept the final single-proof assembly intact.
+- Checks: independent clean strict rebuild of all 13 new sources, production strict build, and full `lake build RieszChaos`: 20243 jobs. All 54 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The 116-module final closure excludes `Estimates/Mid`.
+- Accepted `smy3a83q9/m1`; run ended solved. N2's assigned row/derivative/force-weighted components are now complete. This does not prove `lemma_mid`; N3–N9 remain reserved and were not started.
+
+
+## 2026-12-25 — S9 spatial-shell input CLOSED
+
+- Branch/code: `team-b/main` `e2311686368bd3a567420c0804015d297c4880f6`.
+- Proved `micJSpatialShellBound_proved`, constructing exactly `MicJSpatialShellBound` uniformly over both sign rows/radii, `s∈[0,T]`, `z`, `ζ`, with arbitrary `N^η` loss. Also proved `micJSpatialShellBound_proved_of_maxSubcriticalAlpha` for the paper range.
+- The argument uses `shl_M2_weighted`, the inner-ball/dyadic-shell/far-tail cover, explicit offset integral bounds for `d>0` and `d=0`, and shellJ/log absorption without a fixed power loss.
+- Integrated five modules under `ProofsB/S9/`. Independent clean strict rebuild, production strict build, and full `lake build RieszChaos`: 20259 jobs. All 19 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The only heartbeat override is declaration-local 600000.
+- Accepted `smy3b7wuk/m1`. Full `eq:J` remains conditional only on `MicJVelocityShellBound`; `smy3b7wuk/m2` continues that coordinate-change estimate.
+
+## 2026-12-25 — Non-Gaussian higher-log/score control and profile assembly CLOSED conditionally
+
+- Branch/code: `team-b/main` `e2311686368bd3a567420c0804015d297c4880f6`.
+- Proved positive-order jet composition, `spExpTransDens_uniformLogDerivativeBounds_of_jet`, `spExpTransDens_uniformBoundedLipschitzScore_of_jet`, the four-local-bound assembly, and the dilation theorems `spExp_strongProfile_of_fieldJet`, `spExp_strongProfile_of_fieldHyp`, and `spExp_exists_strongProfile_of_existsFieldHyp`.
+- `SPExpFieldHyp` is the exact remaining interface: short-time bounded Lipschitz C¹ self-consistency plus `SpExpFieldJetAll`. Helper lemmas derive the transport continuity/differentiability inputs from that jet. No Gaussian witness or `spExp_exists_local_strongSolution` sorry is used.
+- Integrated three modules under `ProofsB/StrongProfile/Exp/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20259 jobs. All 15 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3ccba7/m2`. Strong-profile existence now waits only on `smy3ccba7/m1`'s self-consistent all-order field bootstrap (and separately `α=2`).
+
+
+## 2026-12-25 — S10 Wbp row component CLOSED
+
+- Branch/code: `team-b/main` `1dabb44dcbc2a617b4caaca97601972e55e039a1`.
+- Proved `S10RowInputs_wbp_mean`: for every `η≥0`, eventually in `N`, uniformly over profile times and labels, the expected mean row of `W^{b',-j}` is at most `C N^η ((b')^(1+d)+N⁻¹)`. Also proved the exact unconditional integrability field `S10RowInputs_int_wbp`.
+- The proof uses pair-evaluation Fubini under product laws, S2 conditional Q-closeness, and a uniform bare Riesz-kernel moment. It requires no flow, S5 or S9 hypothesis.
+- Integrated three modules under `ProofsB/S10/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20265 jobs. All 22 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3c5f4t/m1`. Still open and assigned: B1W/B0W (`m2`), B1B0W (`m3`), all_r/tail (`m4`), plus S5 variation and S9 velocity-shell input.
+
+
+## 2026-12-25 — S5 order-one independent base and neighbourhood persistence
+
+- Branch/code: `team-b/main` `9a4afc83d8ab84e63910a82d0a998c6dc037e526`.
+- Proved `scaledPathDerivInput_independent_one` from `StrongProfile` and the frozen characteristic family, plus shifted-characteristic C¹/fderivative bounds. Proved `scaledPathDerivInput_independent_of_regularity`, reducing the order-j base exactly to `CharacteristicHigherRegularity`; no C¹-only frame hypothesis is used as a substitute for higher regularity.
+- Discharged substantial `scaledPathDerivInput_sumUpdate` smoothness/measurability/continuity inputs, derived majorant comparison uniformly from background closeness, and proved good-row/ball persistence and an explicit global row bound. Closed the formal order-one base step and its first tested-family instantiation.
+- Integrated eight modules under `ProofsB/S5/Base/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20281 jobs. All 37 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Not complete S5 part (ii): `CharacteristicHigherRegularity` for j≥2 and the local small-constant neighbourhood estimate remain open; the crude global row constant is not presented as the paper's small constant. Accepted `smy3c5f10/m2`; replacement `smy3dm8w0` takes those two inputs.
+
+
+## 2026-12-25 — S10 higher-r and tail components CLOSED conditionally
+
+- Branch/code: `team-b/main` `ed34264b73db44c17a8a2e202886c1d32f0a2fb8`.
+- Proved `all_r_mean_S10RowInputs_field` for every `r≥2` up to `n-2`, with exact `(C0+1)N^η(h²b^(1+d)+N⁻¹)` bound, plus `int_pow_S10RowInputs_ge_two`. Proved `tail_mean_S10RowInputs_field` and `int_tail_S10RowInputs`, preserving the actual `N⁻¹⁰⁰` geometric factor and supplying the profile-based adapter without a separate tail-integrability hypothesis.
+- The good/bad split uses the deterministic operator estimate, S9 zero-diagonal comparison, and Hölder cancellation on the bad event. Eventual scalar smallness is proved; `hB0`, Wb mean/discrepancy L¹/Lᵖ moments and good-event data remain explicit inputs, not claimed from other jobs.
+- Integrated six modules under `ProofsB/S10/AllR/`, splitting two multi-proof files at checked declaration boundaries. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20293 jobs. All 61 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3c5f4t/m4`. Remaining: r=0 (`m2`) and r=1 (`m3`) mean rows, their moment inputs, S5 variation and S9 velocity-shell expectation.
+
+
+## 2026-12-25 — S10 r=0 mean rows CLOSED conditionally
+
+- Branch/code: `team-b/main` `44b647fe99a7986bb231b6a9548a0163753a6398`.
+- Proved `predictionBStar_W_mean_le` uniformly for both S2 radii, with the exact `C N^η(h²b^(1+d)+N⁻¹)` bound in lintegral and Bochner-integral forms. Specialised to `B1W_mean_proved` and `B0W_mean_proved`, and packaged the four exact fields in `S10RowInputsR0`.
+- Proved `predictionBStar_W_mean_integrable` unconditionally for every `N≥1` and admissible radius. The asymptotic estimate uses `S9JInput` explicitly; no S5 hypothesis is needed at r=0.
+- Integrated twelve modules under `ProofsB/S10/R0/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20317 jobs. All 77 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Five heartbeat overrides are declaration-local 700000.
+- Accepted `smy3c5f4t/m2`. Remaining S10 gap: `B1B0W_mean` (`m3`) and its integrability, moment inputs, S5 variation and S9 velocity-shell expectation.
+
+
+## 2026-12-25 — E4 triple projection, sharp residual and scale ledger recovered
+
+- Branch/code: `team-b/main` `da1745394bdc6b5d0bacc36a2f7bae29d03f9c1a`.
+- Independently rebuilt the exhausted member's artifacts and proved `physIncrement_triplePairProj_eq_neg_kernelComposition`, `physIncrement_indeT_triplePairProj_eq_neg_pairKernelAverage`, and the identities `pairKernelAverage_symmetrized_eq_indeT` and `tripleDotSum_eq_indeA_residual_add_indeT`.
+- Proved generic `indeA_sub_proj_sq_le`, `tripleDot_integral_sq_le`, and physical `physIncrement_tripleResidual_sq_le`: after subtracting the pair projection, squared residual L² is bounded by `6*C0*N⁻¹*a⁻¹*Rg`. Integrated the completed exact-Coulomb scale/exponent ledger as support.
+- Integrated three modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20323 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 400000/790000.
+- These are recovered support results, not hInc. Replacement `smy3egyp6` continues from the projection/cancellation identity to the remaining free-transport/quadratic assembly; `smy3ccb77/m2` retains the independent hInc adapter. S9 velocity-shell replacement `smy3egymg` starts from the compiling coordinate-change bound.

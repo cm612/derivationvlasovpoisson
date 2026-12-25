@@ -22,10 +22,14 @@ noncomputable def denseFrameHorizon (T L : ℝ) : ℝ := min T (1 / (16 * max 1 
 set_option maxHeartbeats 350000 in
 /-- A common Lipschitz bound gives an explicit common interval and a
 small free-transport error for any two characteristics. -/
-theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
-    {Φ : ℝ → ℝ → Phase → Phase} (hT : 0 < T) (hΦ : IsVlasovFrame α T f Φ)
+theorem dense_frame_relative_position_error_on {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase} (hT : 0 < T)
+    (hId : ∀ s ∈ Icc 0 T, ∀ z : Phase, Φ s s z = z)
+    (hDeriv : ∀ t ∈ Icc 0 T, ∀ s ∈ Icc 0 T, ∀ z : Phase,
+      HasDerivWithinAt (fun r : ℝ => Φ r s z)
+        (vlasovField α f t (Φ t s z)) (Icc 0 T) t)
     (L : ℝ) (hL : 0 ≤ L)
-    (hlip : ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
+    (hlip : ∀ t ∈ Icc 0 T, ∀ z z' : Phase,
       ‖rieszField α f t z.1-rieszField α f t z'.1‖ ≤ L*phaseDist z z') :
     let δ := denseFrameHorizon T L
     0 < δ ∧ δ ≤ T ∧ δ ≤ 1 ∧
@@ -45,7 +49,7 @@ theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Ph
     have H := mul_le_mul_of_nonneg_left hK hδ.le
     linarith
   let I := Icc 0 δ
-  have hI : I ⊆ profileTimeInterval T := fun _ hx => ⟨hx.1, by linarith [hx.2]⟩
+  have hI : I ⊆ Icc 0 T := Icc_subset_Icc_right hδT
   change 0 < δ ∧ δ ≤ T ∧ δ ≤ 1 ∧ _
   refine ⟨hδ,hδT,hδ1,?_⟩
   intro s hs t ht x y v w
@@ -55,8 +59,8 @@ theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Ph
   let A := fun r => vlasovField α f r (Φ r s (x,v)) -
     vlasovField α f r (Φ r s (y,w))
   have hDer (r : ℝ) (hr : r ∈ I) : HasDerivWithinAt D (A r) I r :=
-    (((hΦ.characteristics.deriv r (hI hr) s (hI hs) (x,v)).sub
-      (hΦ.characteristics.deriv r (hI hr) s (hI hs) (y,w))).mono hI)
+    (((hDeriv r (hI hr) s (hI hs) (x,v)).sub
+      (hDeriv r (hI hr) s (hI hs) (y,w))).mono hI)
   have hAn (r : ℝ) (hr : r ∈ I) : ‖A r‖ ≤ K * ‖D r‖ := by
     have hv : ‖(D r).2‖ ≤ ‖D r‖ := by rw [Prod.norm_def]; exact le_max_right _ _
     change ‖((D r).2, rieszField α f r (Φ r s (x,v)).1 -
@@ -83,7 +87,7 @@ theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Ph
       (fun r hr => (hAn r hr).trans (mul_le_mul_of_nonneg_left (hM r hr) hK₀.le)) hs hr
   have hDs : D s = (x-y, v-w) := by
     unfold D
-    rw [hΦ.characteristics.identity s (hI hs), hΦ.characteristics.identity s (hI hs)]
+    rw [hId s (hI hs), hId s (hI hs)]
     rfl
   have hDn : ‖D s‖ = max ‖x-y‖ ‖v-w‖ := by rw [hDs,Prod.norm_def]
   have hsmall (r : ℝ) (hr : r ∈ I) : ‖D r - D s‖ ≤ M/16 := by
@@ -112,6 +116,22 @@ theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Ph
   have hPs : P s = 0 := by simp [P,hDs]
   rw [hPs, sub_zero, Real.norm_eq_abs,hDn] at hPdiff
   exact hPdiff.trans_eq (by ring)
+
+theorem dense_frame_relative_position_error_uniform {α T : ℝ} {f : ℝ → Phase → ℝ}
+    {Φ : ℝ → ℝ → Phase → Phase} (hT : 0 < T) (hΦ : IsVlasovFrame α T f Φ)
+    (L : ℝ) (hL : 0 ≤ L)
+    (hlip : ∀ t ∈ profileTimeInterval T, ∀ z z' : Phase,
+      ‖rieszField α f t z.1-rieszField α f t z'.1‖ ≤ L*phaseDist z z') :
+    let δ := denseFrameHorizon T L
+    0 < δ ∧ δ ≤ T ∧ δ ≤ 1 ∧
+      ∀ s ∈ Icc 0 δ, ∀ t ∈ Icc 0 δ, ∀ x y v w : Pos,
+        ‖(Φ t s (x,v)).1 - (Φ t s (y,w)).1 - ((x-y)+(t-s) • (v-w))‖ ≤
+          |t-s| * max ‖x-y‖ ‖v-w‖ / 8 := by
+  have hs : Icc 0 T ⊆ profileTimeInterval T := fun _ hx => ⟨hx.1,by linarith [hx.2]⟩
+  exact dense_frame_relative_position_error_on hT
+    (fun s h=>hΦ.characteristics.identity s (hs h))
+    (fun t ht s hₛ z=>(hΦ.characteristics.deriv t (hs ht) s (hs hₛ) z).mono hs)
+    L hL (fun t ht=>hlip t (hs ht))
 
 theorem dense_frame_relative_position_error {α T : ℝ} {f : ℝ → Phase → ℝ}
     {Φ : ℝ → ℝ → Phase → Phase} (hf : BaseProfile α T f) (hΦ : IsVlasovFrame α T f Φ) :

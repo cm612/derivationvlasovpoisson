@@ -4,6 +4,8 @@ public import RieszChaos.Main.CovarianceDefect
 public import RieszChaos.Main.FieldPath
 public import RieszChaos.ProofsB.AdjointRepDefs
 public import RieszChaos.ProofsB.AdjointRep
+public import RieszChaos.ProofsB.CovarianceModulus.CovarianceModulus
+public import RieszChaos.ProofsB.I1TraceLog.TraceLogModulus
 
 public import RieszChaos.Setting.Profile
 public import RieszChaos.Setting.ParticleFlow
@@ -254,7 +256,16 @@ theorem exists_continuousLimitModel {α T : ℝ} {f : ℝ → Phase → ℝ}
       HasSpectralResolution (A_t D.Ufam t))
     {m : ℕ} (φ : Fin m → ProcessTest f T) :
     Nonempty (ContinuousLimitModel D W res φ) := by
-  sorry
+  have hmod : I1.CovarianceDefectHSModulus D := by
+    obtain ⟨C, hC0, hC⟩ := ProofsB.covarianceDefect_modulus_rpow hα1 hαmax hbase D
+    refine ⟨C, hC0, fun s t hs ht => ?_⟩
+    obtain ⟨h, hbound⟩ := hC s hs t ht
+    exact ⟨h, hbound⟩
+  obtain ⟨L⟩ := I1.exists_continuousLimitModel_of_HS_modulus hα1 hαmax hbase D W res φ hmod
+  refine ⟨{ path := L.path, measurable := L.measurable, ae_eq := ?_ }⟩
+  intro t
+  filter_upwards [L.ae_eq t] with ω hω
+  exact hω
 
 /-- The limiting path-valued random variable determined by an arbitrary
 continuous modification `L` (TeX 196–209, 202–206). -/

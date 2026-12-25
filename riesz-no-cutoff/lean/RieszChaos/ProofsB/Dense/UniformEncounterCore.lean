@@ -1,5 +1,7 @@
 module
 
+public import RieszChaos.ProofsB.Dense.ShortEncounterMotion
+
 public import RieszChaos.Proofs.TbEnc
 public import RieszChaos.ProofsB.InfoGram.EncounterModel
 
@@ -16,22 +18,26 @@ set_option maxHeartbeats 550000 in
 /-- The encounter constants can be chosen uniformly on any class with
 common field/score bounds, a common local score modulus, and common
 upper and lower bounds on the initial transverse pair. -/
-theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
+theorem dense_uniform_encounter_core_on (T κ Cψ CE Wmax Vmax : ℝ)
     (hT0 : 0<T) (hκ : 0<κ) (hCψ0 : 0≤Cψ) (hCE0 : 0≤CE)
     (hmax : 1≤Wmax) (hVmax₀ : 0≤Vmax) :
     ∃ θ : ℝ, 0<θ ∧ θ<1/100 ∧ ∀ ε : ℝ, 0<ε →
     ∃ δ t₁ c₀ c₁ : ℝ, 0 < δ ∧ δ ≤ 1/100 ∧ 0 < t₁ ∧ t₁ ≤ T ∧ t₁ ≤ 1 ∧
       0 < c₀ ∧ 0 < c₁ ∧ c₁ ≤ 1 ∧
       ∀ (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase),
-        IsVlasovFrame 2 T f Φ → PathLossProfile T f →
+        (∀ z : Phase, ∀ s∈Icc 0 T,
+          HasDerivWithinAt (fun r=>Φ r 0 z) (vlasovField 2 f s (Φ s 0 z)) (Icc 0 T) s) →
+        (∀ z : Phase,ContinuousOn (fun s=>velocityScore f s (Φ s 0 z)) (Icc 0 T)) →
+        (∀ z : Phase,∀ t∈Icc 0 T,IntervalIntegrable (fun s =>
+          ⟪velocityScore f s (Φ s 0 z),rieszField 2 f s ((Φ s 0 z).1)⟫_ℝ) volume 0 t) →
         ∀ (x₀ v v' e : Pos), ‖e‖=1 → ⟪e,v-v'⟫_ℝ=0 →
         1≤‖v-v'‖ → ‖v-v'‖≤Wmax → ‖v‖+‖v'‖≤Vmax →
         κ ≤ ⟪velocityScore f 0 (x₀,v)-velocityScore f 0 (x₀,v'),e⟫_ℝ →
-        (∀ s ∈ profileTimeInterval T, ∀ q : Phase, ‖velocityScore f s q‖≤Cψ) →
-        (∀ s ∈ profileTimeInterval T, ∀ x : Pos, ‖rieszField 2 f s x‖≤CE) →
-        (∀ s : ℝ, ∀ q : Phase, s∈profileTimeInterval T → |s|<ε → ‖q-(x₀,v)‖<ε →
+        (∀ s ∈ Icc 0 T, ∀ q : Phase, ‖velocityScore f s q‖≤Cψ) →
+        (∀ s ∈ Icc 0 T, ∀ x : Pos, ‖rieszField 2 f s x‖≤CE) →
+        (∀ s : ℝ, ∀ q : Phase, s∈Icc 0 T → |s|<ε → ‖q-(x₀,v)‖<ε →
           ‖velocityScore f s q-velocityScore f 0 (x₀,v)‖<θ/2) →
-        (∀ s : ℝ, ∀ q : Phase, s∈profileTimeInterval T → |s|<ε → ‖q-(x₀,v')‖<ε →
+        (∀ s : ℝ, ∀ q : Phase, s∈Icc 0 T → |s|<ε → ‖q-(x₀,v')‖<ε →
           ‖velocityScore f s q-velocityScore f 0 (x₀,v')‖<θ/2) →
         ∀ t ∈ Ioc 0 t₁, ∀ σ ∈ Icc (t/4) (3*t/4), ∀ r ∈ Ioc 0 (c₁*t),
         ∀ z z' : Phase, (Φ σ 0 z, Φ σ 0 z') ∈ tbStates x₀ v v' e δ r →
@@ -90,15 +96,21 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
     rwa [le_div_iff₀ hpCE] at h'
   have hc₁1 : c₁ ≤ 1 := by linarith
   refine ⟨δ, t₁, c₀, c₁, hδpos, hδ1, ht₁pos, ht₁T, ht₁1, hc₀pos, hc₁pos, hc₁1, ?_⟩
-  intro f Φ hΦ h x₀ v v' e he hor hW hWmax hVmax hκe hCψ hCE hnearA hnearB
-  have hS0 : (0:ℝ) ∈ profileTimeInterval T := tb_zero_mem hT0
+  intro f Φ hΦ hΨ hField x₀ v v' e he hor hW hWmax hVmax hκe hCψ hCE hnearA hnearB
+  have hS0 : (0:ℝ) ∈ Icc 0 T := ⟨le_rfl,hT0.le⟩
   intro t ht σ hσ r hr z z' hst
   obtain ⟨ht0, htt₁⟩ := ht
   obtain ⟨hσ1, hσ2⟩ := hσ
   obtain ⟨hr0, hr1⟩ := hr
   have htT : t ≤ T := le_trans htt₁ ht₁T
   have ht1 : t ≤ 1 := le_trans htt₁ ht₁1
-  have hsubI : Icc 0 t ⊆ profileTimeInterval T := Icc_subset_Icc_right (by linarith)
+  have hsubI : Icc 0 t ⊆ Icc 0 T := Icc_subset_Icc_right htT
+  have hDer (z : Phase) (s : ℝ) (hs : s∈Icc 0 t) :
+      HasDerivWithinAt (fun r=>Φ r 0 z) (vlasovField 2 f s (Φ s 0 z)) (Icc 0 t) s :=
+    (hΦ z s (hsubI hs)).mono hsubI
+  have hcont (z : Phase) : ContinuousOn (fun s=>Φ s 0 z) (Icc 0 t) :=
+    fun s hs=>(hDer z s hs).continuousWithinAt
+  have hCE' (s : ℝ) (hs : s∈Icc 0 t) := hCE s (hsubI hs)
   have hσI : σ ∈ Icc 0 t := ⟨by linarith, by linarith⟩
   have hrt : r ≤ t := by
     have : c₁ * t ≤ 1 * t := mul_le_mul_of_nonneg_right hc₁1 ht0.le
@@ -128,7 +140,7 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
   have hflowZ : ∀ s ∈ Icc 0 t, ‖Φ s 0 z - (x₀, v)‖ < ε := by
     intro s hs
     have h1 : ‖Φ s 0 z - Φ σ 0 z‖ ≤ K * t := by
-      rw [hK]; exact tb_traj_dist hΦ h htT ht1 hCE0 hCE z hRv0 hR1 hs hσI
+      rw [hK]; exact dense_encounter_traj_dist_on hDer ht1 hCE0 hCE' z hRv0 hR1 hs hσI
     have e : Φ s 0 z - (x₀, v) = (Φ s 0 z - Φ σ 0 z) + (Φ σ 0 z - (x₀, v)) := by abel
     rw [e]
     have := norm_add_le (Φ s 0 z - Φ σ 0 z) (Φ σ 0 z - (x₀, v))
@@ -136,7 +148,7 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
   have hflowZ' : ∀ s ∈ Icc 0 t, ‖Φ s 0 z' - (x₀, v')‖ < ε := by
     intro s hs
     have h1 : ‖Φ s 0 z' - Φ σ 0 z'‖ ≤ K * t := by
-      rw [hK]; exact tb_traj_dist hΦ h htT ht1 hCE0 hCE z' hRv0 hR2 hs hσI
+      rw [hK]; exact dense_encounter_traj_dist_on hDer ht1 hCE0 hCE' z' hRv0 hR2 hs hσI
     have e : Φ s 0 z' - (x₀, v') = (Φ s 0 z' - Φ σ 0 z') + (Φ σ 0 z' - (x₀, v')) := by abel
     rw [e]
     have := norm_add_le (Φ s 0 z' - Φ σ 0 z') (Φ σ 0 z' - (x₀, v'))
@@ -148,7 +160,7 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
       ‖(velocityScore f s (Φ s 0 z) - velocityScore f s (Φ s 0 z')) -
         (velocityScore f 0 (x₀, v) - velocityScore f 0 (x₀, v'))‖ ≤ θ := by
     intro s hs
-    have hsI : s ∈ profileTimeInterval T := hsubI hs
+    have hsI : s ∈ Icc 0 T := hsubI hs
     have hsε : |s| < ε := by
       rw [abs_of_nonneg hs.1]; linarith [hs.2]
     have e1 := hnearA s (Φ s 0 z) hsI hsε (hflowZ s hs)
@@ -170,13 +182,12 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
     have e : Ath = fun s => velocityScore f s (Φ s 0 z) - velocityScore f s (Φ s 0 z') :=
       funext hAth
     rw [e]
-    exact (tb_score_path_continuousOn hΦ h htT z).sub
-      (tb_score_path_continuousOn hΦ h htT z')
+    exact ((hΨ z).mono hsubI).sub ((hΨ z').mono hsubI)
   have hYthc : ContinuousOn Yth (Icc 0 t) := by
     have e : Yth = fun s => (Φ s 0 z).1 - (Φ s 0 z').1 := funext hYth
     rw [e]
-    exact (continuous_fst.comp_continuousOn (tb_flow_continuousOn hΦ h htT z)).sub
-      (continuous_fst.comp_continuousOn (tb_flow_continuousOn hΦ h htT z'))
+    exact (continuous_fst.comp_continuousOn (hcont z)).sub
+      (continuous_fst.comp_continuousOn (hcont z'))
   have hA0 : ‖velocityScore f 0 (x₀, v) - velocityScore f 0 (x₀, v')‖ ≤ 2 * Cψ := by
     have h0 := norm_sub_le (velocityScore f 0 (x₀, v)) (velocityScore f 0 (x₀, v'))
     have h1 := hCψ 0 hS0 (x₀, v)
@@ -190,7 +201,7 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
   have hYclose : ∀ s ∈ Icc 0 t,
       ‖Yth s - (r • e + (s - σ) • (v - v'))‖ ≤ θ * (r + |s - σ|) := by
     intro s hs
-    have h1 := tb_Y_bound hΦ h htT hCE0 hCE z z' v v' e hs1 hs2 hsY hs hσI
+    have h1 := dense_encounter_model_error_on hDer hCE0 hCE' z z' v v' e hs1 hs2 hsY hs hσI
     rw [hYth, ← Real.norm_eq_abs]
     have hc1 : 2 * δ + 2 * CE * t ≤ θ := by linarith
     have h2 : δ * r ≤ θ * r := mul_le_mul_of_nonneg_right (by linarith) hr0.le
@@ -258,8 +269,8 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le ht0.le]
     exact hMc
-  have hE1i := tb_E_integrable hΦ h htT ht0.le hCψ hCE z
-  have hE2i := tb_E_integrable hΦ h htT ht0.le hCψ hCE z'
+  have hE1i := hField z t ⟨ht0.le,htT⟩
+  have hE2i := hField z' t ⟨ht0.le,htT⟩
   have hsplit : ∫ s in (0:ℝ)..t, bKernel (pulledBackKernel 2 f Φ) s z z' =
       (∫ s in (0:ℝ)..t, ⟪Ath s, rieszKernel 2 (Yth s)⟫_ℝ)
         - (∫ s in (0:ℝ)..t, ⟪velocityScore f s (Φ s 0 z), rieszField 2 f s ((Φ s 0 z).1)⟫_ℝ)
@@ -276,15 +287,20 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
     rw [intervalIntegral.integral_sub (hMi.sub hE1i) hE2i,
       intervalIntegral.integral_sub hMi hE1i]
   -- bounds on the field terms
+  have hFieldBound (s : ℝ) (hs : s∈Icc 0 T) (q : Phase) :
+      ‖⟪velocityScore f s q,rieszField 2 f s q.1⟫_ℝ‖ ≤ Cψ*CE := by
+    rw [Real.norm_eq_abs]
+    exact (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul (hCψ s hs q) (hCE s hs q.1) (norm_nonneg _) hCψ0)
   have hI1 : ‖∫ s in (0:ℝ)..t,
       ⟪velocityScore f s (Φ s 0 z), rieszField 2 f s ((Φ s 0 z).1)⟫_ℝ‖ ≤ Cψ * CE * |t - 0| :=
     intervalIntegral.norm_integral_le_of_norm_le_const (fun s hs =>
-      tb_field_term_bound hCψ hCE (hsubI (Ioc_subset_Icc_self (by rwa [uIoc_of_le ht0.le] at hs)))
+      hFieldBound s (hsubI (Ioc_subset_Icc_self (by rwa [uIoc_of_le ht0.le] at hs)))
         (Φ s 0 z))
   have hI2 : ‖∫ s in (0:ℝ)..t,
       ⟪velocityScore f s (Φ s 0 z'), rieszField 2 f s ((Φ s 0 z').1)⟫_ℝ‖ ≤ Cψ * CE * |t - 0| :=
     intervalIntegral.norm_integral_le_of_norm_le_const (fun s hs =>
-      tb_field_term_bound hCψ hCE (hsubI (Ioc_subset_Icc_self (by rwa [uIoc_of_le ht0.le] at hs)))
+      hFieldBound s (hsubI (Ioc_subset_Icc_self (by rwa [uIoc_of_le ht0.le] at hs)))
         (Φ s 0 z'))
   rw [Real.norm_eq_abs, sub_zero, abs_of_pos ht0] at hI1 hI2
   have hI1' := abs_le.mp hI1
@@ -325,5 +341,43 @@ theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
     have hc : θ*r ≤ r := mul_le_of_le_one_left hr0.le (by linarith)
     linarith
 
+
+set_option maxHeartbeats 550000 in
+theorem dense_uniform_encounter_core (T κ Cψ CE Wmax Vmax : ℝ)
+    (hT0 : 0<T) (hκ : 0<κ) (hCψ0 : 0≤Cψ) (hCE0 : 0≤CE)
+    (hmax : 1≤Wmax) (hVmax₀ : 0≤Vmax) :
+    ∃ θ : ℝ, 0<θ ∧ θ<1/100 ∧ ∀ ε : ℝ, 0<ε →
+    ∃ δ t₁ c₀ c₁ : ℝ, 0 < δ ∧ δ ≤ 1/100 ∧ 0 < t₁ ∧ t₁ ≤ T ∧ t₁ ≤ 1 ∧
+      0 < c₀ ∧ 0 < c₁ ∧ c₁ ≤ 1 ∧
+      ∀ (f : ℝ → Phase → ℝ) (Φ : ℝ → ℝ → Phase → Phase),
+        IsVlasovFrame 2 T f Φ → PathLossProfile T f →
+        ∀ (x₀ v v' e : Pos), ‖e‖=1 → ⟪e,v-v'⟫_ℝ=0 →
+        1≤‖v-v'‖ → ‖v-v'‖≤Wmax → ‖v‖+‖v'‖≤Vmax →
+        κ ≤ ⟪velocityScore f 0 (x₀,v)-velocityScore f 0 (x₀,v'),e⟫_ℝ →
+        (∀ s ∈ profileTimeInterval T, ∀ q : Phase, ‖velocityScore f s q‖≤Cψ) →
+        (∀ s ∈ profileTimeInterval T, ∀ x : Pos, ‖rieszField 2 f s x‖≤CE) →
+        (∀ s : ℝ, ∀ q : Phase, s∈profileTimeInterval T → |s|<ε → ‖q-(x₀,v)‖<ε →
+          ‖velocityScore f s q-velocityScore f 0 (x₀,v)‖<θ/2) →
+        (∀ s : ℝ, ∀ q : Phase, s∈profileTimeInterval T → |s|<ε → ‖q-(x₀,v')‖<ε →
+          ‖velocityScore f s q-velocityScore f 0 (x₀,v')‖<θ/2) →
+        ∀ t ∈ Ioc 0 t₁, ∀ σ ∈ Icc (t/4) (3*t/4), ∀ r ∈ Ioc 0 (c₁*t),
+        ∀ z z' : Phase, (Φ σ 0 z, Φ σ 0 z') ∈ tbStates x₀ v v' e δ r →
+          c₀ / r ≤ ∫ s in (0:ℝ)..t, bKernel (pulledBackKernel 2 f Φ) s z z' ∧
+          (∀ s ∈ Icc 0 t, (r + |s-σ|)/4 ≤ ‖(Φ s 0 z).1-(Φ s 0 z').1‖) ∧
+          ‖(Φ σ 0 z).1-(Φ σ 0 z').1‖ ≤ 2*r := by
+  obtain ⟨θ,hθ,hθmax,H⟩ := dense_uniform_encounter_core_on T κ Cψ CE Wmax Vmax
+    hT0 hκ hCψ0 hCE0 hmax hVmax₀
+  refine ⟨θ,hθ,hθmax,?_⟩
+  intro ε hε
+  obtain ⟨δ,t₁,c₀,c₁,hδ,hδmax,ht₁,ht₁T,ht₁max,hc₀,hc₁,hc₁max,H'⟩ := H ε hε
+  refine ⟨δ,t₁,c₀,c₁,hδ,hδmax,ht₁,ht₁T,ht₁max,hc₀,hc₁,hc₁max,?_⟩
+  intro f Φ hΦ hf x₀ v v' e he hor hW hWmax hv hgain hCψ hCE hA hB
+  have hsub : Icc (0:ℝ) T ⊆ profileTimeInterval T := fun _ h=>⟨h.1,by linarith [h.2]⟩
+  have hField (z : Phase) (t : ℝ) (ht : t∈Icc 0 T) :=
+    tb_E_integrable hΦ hf ht.2 ht.1 hCψ hCE z
+  exact H' f Φ (fun z s hs=>tb_flow_deriv hΦ hf le_rfl z s hs)
+    (fun z=>tb_score_path_continuousOn hΦ hf le_rfl z) hField x₀ v v' e he hor hW hWmax hv hgain
+    (fun s hs=>hCψ s (hsub hs)) (fun s hs=>hCE s (hsub hs))
+    (fun s z hs=>hA s z (hsub hs)) (fun s z hs=>hB s z (hsub hs))
 
 end RieszChaos.ProofsB

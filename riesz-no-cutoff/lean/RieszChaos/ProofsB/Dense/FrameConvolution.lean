@@ -10,7 +10,7 @@ namespace RieszChaos.ProofsB
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
-private theorem dense_frame_convolution_of_error {τ : ℝ} {Φ : ℝ → ℝ → Phase → Phase}
+theorem dense_frame_convolution_of_error {τ : ℝ} {Φ : ℝ → ℝ → Phase → Phase}
     (hτ₁ : τ ≤ 1) (herr : ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x y v w : Pos,
       ‖(Φ t s (x,v)).1 - (Φ t s (y,w)).1 - ((x-y)+(t-s) • (v-w))‖ ≤
         |t-s| * max ‖x-y‖ ‖v-w‖ / 8) :

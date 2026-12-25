@@ -14,13 +14,14 @@ open scoped Topology
 zero. Pointwise decay at the listed times and almost everywhere decay
 of the scaled affinity suffice for all good-set tests by clipping the
 time integrand and applying dominated convergence. -/
-theorem dense_good_sets_from_scaled_decay
+theorem dense_good_sets_from_scaled_decay_ae
     (A T : ℝ) (r : ℕ→ℝ) (τ : ℕ→ℝ)
     (a : CbSmoothProfile → ℕ → FixedQChoice → ℝ → ℝ)
     (u : CbSmoothProfile) (hu : u∈profileOA A) (s : ℕ→ℕ)
     (hr : ∀ᶠ q in atTop, 0≤r (s q))
     (hn : ∀ N choice t, 0≤a u N choice t)
-    (hm : ∀ q choice, Measurable (fun t=>a u (s q) choice t))
+    (hm : ∀ q choice, AEMeasurable (fun t=>a u (s q) choice t)
+      (volume.restrict (Ioc (0:ℝ) T)))
     (hpoint : ∀ i choice, Tendsto (fun q : ℕ=>Real.exp (q*r (s q))*a u (s q) choice (τ i))
       atTop (𝓝 0))
     (htime : ∀ choice, ∀ᵐ t ∂(volume.restrict (Ioc (0:ℝ) T)),
@@ -47,7 +48,7 @@ theorem dense_good_sets_from_scaled_decay
     le_min zero_le_one (mul_nonneg (Real.exp_pos _).le (hn _ _ _))
   have hLim (choice : FixedQChoice) : Tendsto (fun q=>∫ t,F choice q t ∂μ) atTop (𝓝 0) := by
     have B : ∀ q, AEStronglyMeasurable (F choice q) μ :=
-      fun q=>(measurable_const.min ((hm q choice).const_mul _)).aestronglyMeasurable
+      fun q=>(aemeasurable_const.min ((hm q choice).const_mul _)).aestronglyMeasurable
     suffices H : Tendsto (fun q=>∫ t,F choice q t ∂μ) atTop (𝓝 (∫ _t : ℝ, (0:ℝ) ∂μ)) by
       simpa only [integral_zero] using H
     refine tendsto_integral_of_dominated_convergence (fun _=>1) B (integrable_const _) ?_ ?_
@@ -66,5 +67,20 @@ theorem dense_good_sets_from_scaled_decay
   filter_upwards [hf,hI] with q hq hb
   refine ⟨mem_iInter.mpr (fun i=> mem_iInter.mpr (fun choice=>⟨hu,hq i choice⟩)),?_⟩
   exact mem_iInter.mpr (fun choice=>⟨hu,hb choice⟩)
+
+theorem dense_good_sets_from_scaled_decay
+    (A T : ℝ) (r : ℕ→ℝ) (τ : ℕ→ℝ)
+    (a : CbSmoothProfile → ℕ → FixedQChoice → ℝ → ℝ)
+    (u : CbSmoothProfile) (hu : u∈profileOA A) (s : ℕ→ℕ)
+    (hr : ∀ᶠ q in atTop, 0≤r (s q))
+    (hn : ∀ N choice t, 0≤a u N choice t)
+    (hm : ∀ q choice, Measurable (fun t=>a u (s q) choice t))
+    (hpoint : ∀ i choice, Tendsto (fun q : ℕ=>Real.exp (q*r (s q))*a u (s q) choice (τ i))
+      atTop (𝓝 0))
+    (htime : ∀ choice, ∀ᵐ t ∂(volume.restrict (Ioc (0:ℝ) T)),
+      Tendsto (fun q : ℕ=>Real.exp (q*r (s q))*a u (s q) choice t) atTop (𝓝 0)) :
+    ∀ j, ∀ᶠ q in atTop, u∈dense_affinity_good A T r τ a j (s q) :=
+  dense_good_sets_from_scaled_decay_ae A T r τ a u hu s hr hn
+    (fun q c=>(hm q c).aemeasurable) hpoint htime
 
 end RieszChaos
