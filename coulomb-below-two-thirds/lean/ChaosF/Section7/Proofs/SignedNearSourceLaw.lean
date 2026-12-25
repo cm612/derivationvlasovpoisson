@@ -16,13 +16,14 @@ set_option maxHeartbeats 600000 in
 /-- The raw near source and its radial projection on one fixed receiver.
 The conditional source law may be any dominated probability law,
 including the coarse mark law restricted to the phase box. -/
-theorem signed_near_source_law {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
-    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+theorem signed_near_source_law_uniform (T pad Cf cf : ℝ) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) 
     (h : F.Setup L.I.a P Bs T pad Cf cf N) {Λ : ℝ} (hL : L.Ok F Λ)
     (b : ℝ) (hb : 2*rr L ≤ b) (he : 0 < F.E.ε N) (hd : 0 < rr L)
     (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)
-    (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw F.E.f L.I.a) :
-    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+    (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw F.E.f L.I.a),
       ∀ (ha : L.I.a ∈ paddedWindow F.E.T pad)
         (hc : L.I.a+L.I.h ∈ paddedWindow F.E.T pad),
       rr L ≤ 1 → rr L ≤ L.I.h → L.I.h ≤ u₀ → L.I.h ≤ 1 →
@@ -35,10 +36,12 @@ theorem signed_near_source_law {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ �
       (∀ w, ‖Y w‖ = min p ‖X w‖) ∧
       (∫ w, ‖X w‖^2 ∂μ) ≤ M ∧
       (∫ w, ‖Y w‖^2 ∂μ) ≤ M := by
+  obtain ⟨C,u₀,hC,hu₀,hSecond⟩ := signed_kernel_second_uniform T pad Cf cf
+  refine ⟨C,u₀,hC,hu₀,?_⟩
+  intro F N L χ hχ P Bs h Λ hL b hb he hd μ hProb K hK hμ
   let B := fun x => outForce χ F.E.ζ (F.E.ε N) (rr L) x-outForce χ F.E.ζ (F.E.ε N) b x
   have hB (x : Pos) := (signed_near_kernel hχ h.env.cut he hd hb x).1
-  obtain ⟨C,u₀,hC,hu₀,hvar⟩ := signed_kernel_second L χ hχ B hB P Bs T pad Cf cf h
-  refine ⟨C,u₀,hC,hu₀,?_⟩
+  have hvar := hSecond L χ hχ B hB P Bs h
   intro ha hc hd₁ hdh hh₀ hh₁ z p hp
   let X := signedKernelImpulse F L B z
   let Y := fun w => rproj p (X w)
@@ -90,5 +93,28 @@ theorem signed_near_source_law {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ �
   refine ⟨hXm,hYm,hμi,hy,hBound,(integral_mono hμy hμi (fun w => ?_)).trans hBound⟩
   rw [hy]
   exact pow_le_pow_left₀ (le_min hp.le (norm_nonneg _)) (min_le_right _ _) _
+
+/-- Specialization of the uniform estimate to the given restart. -/
+theorem signed_near_source_law {F : Pred} {N : ℕ} (L : Restart N) (χ : ℝ → ℝ)
+    (hχ : RepulsiveChaos.RadialCutoff χ) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) {Λ : ℝ} (hL : L.Ok F Λ)
+    (b : ℝ) (hb : 2*rr L ≤ b) (he : 0 < F.E.ε N) (hd : 0 < rr L)
+    (μ : Measure Phase) [IsProbabilityMeasure μ] (K : ℝ) (hK : 0 ≤ K)
+    (hμ : μ ≤ ENNReal.ofReal K • RepulsiveChaos.markLaw F.E.f L.I.a) :
+    ∃ C u₀ : ℝ, 0 ≤ C ∧ 0 < u₀ ∧
+      ∀ (ha : L.I.a ∈ paddedWindow F.E.T pad)
+        (hc : L.I.a+L.I.h ∈ paddedWindow F.E.T pad),
+      rr L ≤ 1 → rr L ≤ L.I.h → L.I.h ≤ u₀ → L.I.h ≤ 1 →
+      ∀ (z : Phase) (p : ℝ), 0 < p →
+      let B := fun x => outForce χ F.E.ζ (F.E.ε N) (rr L) x-outForce χ F.E.ζ (F.E.ε N) b x
+      let X := signedKernelImpulse F L B z
+      let Y := fun w => rproj p (X w)
+      let M := K*C*charge N^2*L.I.h*(1+|Real.log (rr L)|)^3
+      Measurable X ∧ Measurable Y ∧ Integrable (fun w => ‖X w‖^2) μ ∧
+      (∀ w, ‖Y w‖ = min p ‖X w‖) ∧
+      (∫ w, ‖X w‖^2 ∂μ) ≤ M ∧
+      (∫ w, ‖Y w‖^2 ∂μ) ≤ M := by
+  obtain ⟨C,u₀,hC,hu₀,hUniform⟩ := signed_near_source_law_uniform T pad Cf cf
+  exact ⟨C,u₀,hC,hu₀,hUniform L χ hχ P Bs h hL b hb he hd μ K hK hμ⟩
 
 end ChaosF.S7
