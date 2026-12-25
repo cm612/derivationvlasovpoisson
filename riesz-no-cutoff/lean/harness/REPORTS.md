@@ -1552,3 +1552,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:09 UTC — actual physical derivative domination in both row orientations
 
 `midRawDerivNorm` and `mid_physical_derivative_domination` identify and bound the actual raw first-mark starting velocity derivative norm for either fixed-mark orientation by D u times the checked physical spatial weight plus D/ν times the checked physical low-velocity weight. All pointwise physical domination proved. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:11 UTC — actual instantaneous physical derivative first rows complete
+
+`mid_actual_raw_derivative_rows` is now fully unconditional: both first rows of the actual pulled-back first-mark velocity derivative norm are integrable and bounded by C(J+1)(u B^d+ν² B^(1+d)), with no extra hypotheses or power loss. The second-mark derivative follows from antisymmetry. The persistent wrapper defeq timeout was solved by explicit measurable pair-section composition. Strict build and standard axioms. Earlier failed drafts are not committed.
