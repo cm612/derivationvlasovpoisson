@@ -1934,3 +1934,7 @@ First variational estimate for an actual frozen-parameter characteristic is inho
 ### W1 — 2026-12-25 19:58 UTC
 
 Top-order actual characteristic variational estimate is linear in previous force top derivative, with lower jets priced by their common bound. Exact terminal-map higher derivatives vanish. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+Weighted density pullback bound at first and higher orders is linear in actual flow top jet, keeping full phase weight. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
