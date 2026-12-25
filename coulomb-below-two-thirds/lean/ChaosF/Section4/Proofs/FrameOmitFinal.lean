@@ -5,7 +5,7 @@ public import ChaosF.Section4.Proofs.FrameOmitProjectionBudget
 public import ChaosF.Section4.Proofs.FrameOmitSums
 public import ChaosF.Section4.Proofs.FrameOmitBudget
 public import ChaosF.Section4.Proofs.FrameStepInputs
-public import ChaosF.Section4.Proofs.FdiffInnerGrid
+public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedAnd
 public import ChaosF.Section4.Proofs.FrameFinePower
 
@@ -56,7 +56,7 @@ theorem frame_omitted_work_proof
   intro E hE hEζ hET N hN h2
   have hp : 1≤likelihoodScale N := Real.one_le_rpow (by exact_mod_cast (show 1≤N by omega)) (by norm_num [eta])
   have hp0 : 0≤likelihoodScale N := by linarith
-  have hL := mid_logScale_one_le N h2
+  have hL : 1≤logScale N := RepulsiveChaos.StepRest.step_logScale_one_le h2
   have hL0 : 0≤logScale N := by linarith
   obtain ⟨hno,hni,hna,hBlen,hOlen,hIlen,hAlen,hpart₁,hpart₂⟩ := hpart N (by omega)
   obtain ⟨hdm,hdmτ,hdτ,hmesh,hsmall₁,hsmall₂⟩ := frame_omit_scales N h2
@@ -75,9 +75,9 @@ theorem frame_omitted_work_proof
   refine ⟨𝒯,G,hcard,hGood,?_⟩
   intro te hte Z hZ hPass R hRun
   obtain ⟨⟨hContact',hFar'⟩,⟨hInner',hRegular'⟩⟩ := hAll te hte Z hZ hPass
-  let S := fun j=>if hj : j<nSteps (innerLen T N) te then Classical.choose (hContact' R hRun j hj).2.2.2 else ∅
+  let S := fun j=>if hj : j<nSteps (innerLen T N) te then Classical.choose ((hContact' R hRun j hj).2.2.2) else ∅
   have hS₀ (j : ℕ) (hj : j<nSteps (innerLen T N) te) :=
-    Classical.choose_spec (hContact' R hRun j hj).2.2.2
+    Classical.choose_spec ((hContact' R hRun j hj).2.2.2)
   have hS (j : ℕ) (hj : j<nSteps (innerLen T N) te) : (R.inner E Z te j).IsContactList E Z (Step.regErr C N) (C*logScale N^m) m₁ (S j) := by
     simp only [S,dif_pos hj]
     exact hS₀ j hj
@@ -93,14 +93,20 @@ theorem frame_omitted_work_proof
   let Mix := fun j=>∫ u in (I j).a..(I j).b,frameOmitMixedRow E (Z u) (I j).J
   let Reg := fun j=>∫ u in (I j).a..(I j).b,frameOmitRegular E (Z u) (S' j) (I j).J
   let Abs := fun j=>∫ u in (I j).a..(I j).b,frameOmitAbs (I j) E (Z u) (S' j)
-  have hte' : te∈Icc 0 T := fdiff_obs_inTime T h2 hT te (fdiff_obs_mem T h2 hT te (by simpa only [hET] using hte))
+  have hObs : te∈obsMesh T N := by simpa only [hET] using hte
+  have hte' : te∈Icc 0 T := by
+    obtain ⟨l,hl⟩ := hObs
+    rw [hl]
+    exact ⟨le_min hT.le (by positivity),min_le_left _ _⟩
   have htime (j : ℕ) (hj : j<n) : (I j).InTime E.T := by
-    have ht := fdiff_canon_time T hlen hIlen.2 te hte' j hj
+    have ht := frame_fine_interval (innerLen T N) te hlen hte'.1 j hj
     refine ⟨?_,?_,?_,?_⟩
-    · simpa only [I,Run.inner,Run.bare,fdiffCanon,hET] using ht.start
-    · simpa only [I,Run.inner,Run.bare,fdiffCanon,hET] using ht.order
-    · simpa only [I,Run.inner,Run.bare,fdiffCanon,hET] using ht.stop
-    · simpa only [I,Run.inner,Run.bare,fdiffCanon,hET] using ht.length
+    · simpa only [I,Run.inner,Run.bare,hET,startOf] using ht.1
+    · simpa only [I,Run.inner,Run.bare,hET,startOf,endOf,Nat.cast_add,Nat.cast_one] using ht.2.1
+    · have hb := ht.2.2.1.trans hte'.2
+      simpa only [I,Run.inner,Run.bare,hET,endOf,Nat.cast_add,Nat.cast_one] using hb
+    · have hl := ht.2.2.2.trans hIlen.2
+      simpa only [I,Run.inner,Run.bare,hET,startOf,endOf,Nat.cast_add,Nat.cast_one] using hl
   have hbefore (j : ℕ) : (I j).b≤te := by unfold I Run.inner Run.bare endOf; exact min_le_right _ _
   have hAllow (j : ℕ) (hj : j<n) : (I j).P≤(1+C)*logScale N^m*pPlus (scH N) N := by
     have hTouch := (hContact' R hRun j hj).2.2.1
@@ -112,15 +118,19 @@ theorem frame_omitted_work_proof
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right (one_le_pow₀ hL (n:=m)) (hp0.trans hpp)
         nlinarith only [h]
-  have hP0 (j : ℕ) : 0≤(I j).P := by change 0≤likelihoodScale N+((I j).touched Z).card; positivity
+  have hP0 (j : ℕ) : 0≤(I j).P := by
+    change 0≤likelihoodScale N+((I j).touched Z).card
+    exact add_nonneg hp0 (Nat.cast_nonneg _)
   have hStep (j : ℕ) (hj : j<n) :
       |Full j-Kept j-Inside j|≤Cp*scTau N*Proj j+Cs*(Far j+Mix j+Reg j) ∧
       Abs j≤Far j+Mix j+Reg j := by
     have ht := htime j hj
     exact frame_omit_step_integral (I j) E χ Z (S' j) hE h2 hχ hZ ht (hsub j hj).2 hdm hdτ hdmτ Cp Cs hCp.le (by linarith)
       (fun u hu=>hP E hE hET N (by omega) h2 u (by rw [←hET]; exact ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩))
-      (fun u hu z z'=> (hScore E.f (by rw [←hET]; exact hE.data.toRepulsive) u
-        (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩) z z').trans
+      (fun u hu z z'=>by
+        have hwin : u∈paddedWindow T pad := by
+          simpa only [hET] using (RepulsiveChaos.stop_padded hE.data.toRepulsive ⟨ht.start.trans hu.1,hu.2.trans ht.stop⟩)
+        exact (hScore E.f (by rw [←hET]; exact hE.data.toRepulsive) u hwin z z').trans
           (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)))
   have hStepBud (j : ℕ) (hj : j<n) : Cp*scTau N*Proj j+Cs*Far j≤
       K*logScale N^M*scH N*(likelihoodScale N*powScale (-80000) N) := by
@@ -133,7 +143,8 @@ theorem frame_omitted_work_proof
     have hfar' : Far j≤(C'*logScale N^m'*(I j).P)*(Cfar*logScale N^mfar)*(2*scH N)*
         (scTau N+likelihoodScale N*charge N/dm N^2) := by
       refine hfar.trans ?_
-      have hB : 0≤scTau N+likelihoodScale N*charge N/dm N^2 := by unfold scTau powScale charge likelihoodScale; positivity
+      have hB : 0≤scTau N+likelihoodScale N*charge N/dm N^2 :=
+        add_nonneg hτ.le (div_nonneg (mul_nonneg hp0 (by unfold charge; positivity)) (sq_nonneg _))
       have hlen' : (I j).b-(I j).a+(N:ℝ)^(-10:ℝ)≤2*scH N := by
         have hl := ht.length
         change (I j).b-(I j).a≤scH N at hl
@@ -148,7 +159,7 @@ theorem frame_omitted_work_proof
       (hP0 j) m mfar m' (hAllow j hj) hproj hfar'
   have hNom := frame_omit_nominal_count hh hh1 hIlen hte'
   have hProjFar : Cp*scTau N*(∑ j∈range n,Proj j)+Cs*(∑ j∈range n,Far j)≤likelihoodScale N*powScale (-40000) N := by
-    rw [mul_sum,mul_sum,←sum_add_distrib]
+    rw [Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
     calc
       _ ≤ ∑ _j∈range n,K*logScale N^M*scH N*(likelihoodScale N*powScale (-80000) N) := sum_le_sum fun j hj=>hStepBud j (mem_range.mp hj)
       _ = (n:ℝ)*scH N*(K*logScale N^M*(likelihoodScale N*powScale (-80000) N)) := by rw [sum_const,nsmul_eq_mul,card_range]; ring
@@ -218,7 +229,11 @@ theorem frame_omitted_work_proof
     have h₂ := hProjFar.trans (mul_le_mul_of_nonneg_left (show powScale (-40000) N≤(N:ℝ)^(-d) from by
       unfold powScale
       exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (show 1≤N by omega))
-        (by have h := min_le_left (40000*eta) (min cm (min cr ci)); dsimp [d]; norm_num at *; linarith)) hp0)
+        (by
+          have h := min_le_left (40000*eta) (min cm (min cr ci))
+          change (-40000:ℝ)*eta≤-d
+          dsimp only [d]
+          linarith)) hp0)
     have h₃ := hMixedSum.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
       (hweak cm ((min_le_right _ _).trans (min_le_left _ _))) (by positivity : 0≤2*(T+1))) hp0)
     have h₄ := hRegSum.trans (mul_le_mul_of_nonneg_right (hweak cr ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))) hp0)

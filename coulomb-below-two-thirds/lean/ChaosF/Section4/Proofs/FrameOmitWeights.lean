@@ -1,4 +1,5 @@
 module
+public import ChaosF.Section4.Proofs.FrameOmitProjectionCore
 public import ChaosF.Section4.Proofs.FrameOmitPairs
 public import ChaosF.Section9.Proofs.OmiProjection
 public import RepulsiveChaos.Blocks.Score
@@ -11,12 +12,8 @@ open scoped RealInnerProductSpace
 noncomputable def frameOmitDist {N : ℕ} (Z : Config N) (i j : Fin N) : ℝ := ‖(Z i).1-(Z j).1‖
 noncomputable def frameOmitForce {N : ℕ} (E : Env) (Z : Config N) (i j : Fin N) : ℝ :=
   charge N*‖E.K N ((Z i).1-(Z j).1)‖
-noncomputable def frameOmitProjW {N : ℕ} (Z : Config N) (i j : Fin N) : ℝ :=
-  charge N*(1+‖(Z i).2‖+‖(Z j).2‖)
 noncomputable def frameOmitFarW {N : ℕ} (E : Env) (Z : Config N) (i j : Fin N) : ℝ :=
   if dm N≤frameOmitDist Z i j ∧ frameOmitDist Z i j≤2*scTau N then frameOmitForce E Z i j else 0
-noncomputable def frameOmitProjRow {N : ℕ} (Z : Config N) (S : Finset (Fin N)) : ℝ :=
-  ∑ i∈Sᶜ,∑ j∈Finset.univ.erase i,frameOmitProjW Z i j
 noncomputable def frameOmitFarRow {N : ℕ} (E : Env) (Z : Config N) (S : Finset (Fin N)) : ℝ :=
   ∑ i∈Sᶜ,∑ j∈Finset.univ.erase i,frameOmitFarW E Z i j
 noncomputable def frameOmitMixedRow {N : ℕ} (E : Env) (Z : Config N) (J : Finset (Fin N)) : ℝ :=

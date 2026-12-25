@@ -1,32 +1,13 @@
 module
+public import ChaosF.Section4.Proofs.FrameOmitIntegralCore
 public import ChaosF.Section4.Proofs.FrameOmitPointwise
-public import ChaosF.Section4.Proofs.FrameNearKernels
-public import ChaosF.Section4.Proofs.SttA
-public import ChaosF.Section6.Proofs.PairCapKernel
+public import ChaosF.Section4.Proofs.PointwiseContinuity
 public import RepulsiveChaos.Likelihood.PrimitiveProof
 
 @[expose] public section
 namespace ChaosF.Proofs
 open Set Finset Classical MeasureTheory ChaosF.S9
 open scoped RealInnerProductSpace
-
-theorem frame_omit_int_sum {ι : Type*} [DecidableEq ι] (S : Finset ι) (a b : ℝ) (hab : a≤b)
-    (f : ι→ℝ→ℝ) (hf : ∀ i∈S,IntervalIntegrable (f i) volume a b) :
-    IntervalIntegrable (fun u=>∑ i∈S,f i u) volume a b := by
-  apply (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mpr
-  exact integrable_finsetSum _ fun i hi=>(intervalIntegrable_iff_integrableOn_Icc_of_le hab).mp (hf i hi)
-
-theorem frame_omit_int_filter {ι : Type*} [DecidableEq ι] (S : Finset ι) (a b : ℝ) (hab : a≤b)
-    (f : ι→ℝ→ℝ) (P : ι→ℝ→Prop)
-    (hf : ∀ i∈S,IntervalIntegrable (f i) volume a b) (hP : ∀ i∈S,MeasurableSet {u | P i u}) :
-    IntervalIntegrable (fun u=>∑ i∈S.filter (fun i=>P i u),f i u) volume a b := by
-  classical
-  simp_rw [sum_filter]
-  apply frame_omit_int_sum S a b hab
-  intro i hi
-  apply (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mpr
-  simpa only [Set.indicator,Set.mem_setOf_eq] using
-    ((intervalIntegrable_iff_integrableOn_Icc_of_le hab).mp (hf i hi)).indicator (hP i)
 
 structure FrameOmitIntData {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z : ℝ→Config N) (S : Finset (Fin N)) : Prop where
   full : IntervalIntegrable (fun u=>scoreSum E.f (nearK E χ N) u (Z u)) volume I.a I.b
@@ -46,7 +27,9 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
   have hz (i : Fin N) : Continuous (fun u=>Z u i) := (continuous_apply i).comp hZc
   have he : 0<E.ε N := Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _
   have hcore : Continuous (E.K N) := pointwise_core_cont hE.cut he
-  have hnear : Continuous (nearK E χ N) := stt_nearK_cont hE hχ he
+  have hnear : Continuous (nearK E χ N) := by
+    unfold nearK radialForce
+    exact (hχ.smooth.continuous.comp (continuous_norm.div_const _)).smul hcore
   have hodd (x : Pos) : nearK E χ N (-x)= -nearK E χ N x := by
     unfold nearK radialForce Env.K
     rw [norm_neg,coreForce_neg,smul_neg]
@@ -68,9 +51,21 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     continuous_const.mul (hcore.comp ((hz i).fst.sub (hz j).fst)).norm
   have hω (i j : Fin N) : Continuous (fun u=>Fω E (Z u) i j) :=
     (hforce i j).mul (continuous_const.min ((hdist i j).add (((hz i).snd.sub (hz j).snd).norm)))
+  have hc := RepulsiveChaos.tp_centredScore_jointCont hE.data.toRepulsive hnear hodd hMb (by positivity)
+  have hcent (i j : Fin N) : ContinuousOn
+      (fun u=>centredScore E.f (nearK E χ N) u (Z u i) (Z u j)) (Icc I.a I.b) := by
+    let g : ℝ→ℝ×Phase×Phase := fun u=>(u,Z u i,Z u j)
+    have hg : ContinuousOn g (Icc I.a I.b) :=
+      continuousOn_id.prodMk ((hz i).continuousOn.prodMk (hz j).continuousOn)
+    have hmaps : MapsTo g (Icc I.a I.b) (paddedWindow E.T pad ×ˢ (univ ×ˢ univ : Set (Phase×Phase))) :=
+      fun u hu=>⟨hpad hu,Set.mem_univ _,Set.mem_univ _⟩
+    change ContinuousOn ((fun q : ℝ×Phase×Phase=>centredScore E.f (nearK E χ N) q.1 q.2.1 q.2.2) ∘ g) (Icc I.a I.b)
+    exact hc.comp hg hmaps
   have hbase (R : Finset (Fin N)) : IntervalIntegrable
-      (fun u=>charge N*pairSum R (centredScore E.f (nearK E χ N) u) (Z u)) volume I.a I.b :=
-    (frame_near_list_score_cont hE.data hnear hodd (by positivity) hMb hsub R hZc.continuousOn).intervalIntegrable_of_Icc ht.order
+      (fun u=>charge N*pairSum R (centredScore E.f (nearK E χ N) u) (Z u)) volume I.a I.b := by
+    apply ContinuousOn.intervalIntegrable_of_Icc _ ht.order
+    unfold pairSum
+    exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _=>continuousOn_finsetSum _ fun j _=>hcent i j)
   refine ⟨by simpa only [scoreSum] using hbase Finset.univ,hbase S,?_,?_,?_,?_,?_,?_⟩
   · unfold frameOmitInner
     apply IntervalIntegrable.const_mul
