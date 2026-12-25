@@ -2388,3 +2388,8 @@ Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a 
 ### W1 — 2026-12-25 — open-domain timed jet composition
 
 `w1_open_jet_precomp_zero` handles time-dependent joint jets on open domains by composition with a smooth map landing inside, suitable for local fixed-parameter flow regularity. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: Dense/TwoTimeConvolution
+The singular zero-cutoff Coulomb-product convolution is bounded by inverse endpoint separation. Pinned Lake build and standard-only axiom check passed.
+
