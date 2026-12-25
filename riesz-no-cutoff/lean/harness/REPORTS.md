@@ -1056,3 +1056,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_cosine_period` identifies one subinterval for each sign, with the prescribed threshold. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the cosine slices have uniformly positive volume
+
+`infoGram_cosine_mass` retains at least 1/48 of any interval spanning four periods, uniformly over translates and frequency. Pinned Lean build and transitive standard-axiom audit passed.
+
