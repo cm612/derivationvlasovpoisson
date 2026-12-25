@@ -1760,3 +1760,7 @@ Strict Lean, standard axioms: `mid_difference_single_projection` proves both pro
 ### Dot P — 2026-12-25 20:28 UTC — N4 CLM gradient chord calculus
 
 Strict Lean and standard axioms: `mid_clm_velocity_chord`, `mid_clm_chord_norm_le`, `mid_clm_translated_difference_row` give exact chord and M2 second-row difference estimates for the genuine CLM derivative representation, at arbitrary offset without smallness.
+
+### Dot P — 2026-12-25 20:30 UTC — N4 actual impulse product first rows
+
+Strict Lean; standard axioms: `mid_impulse_product_rows` proves both true weighted impulse product first rows and integrability at C L J² B^(2d). For A·LU/L this is exactly C J² B^(2d), the physical translated difference single-projection weight.
