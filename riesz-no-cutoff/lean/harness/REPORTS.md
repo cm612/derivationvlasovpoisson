@@ -4393,3 +4393,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantOscillatoryGeometryUniform.lean` — uniform encounter geometry. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantRetainedFrobenius.lean` — retained dyadic logarithmic sum. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantJMeasurable.lean` — integrated pulled kernel measurable. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
