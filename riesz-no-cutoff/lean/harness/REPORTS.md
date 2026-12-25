@@ -1261,3 +1261,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - These results give the exact residual `−Q T^d + (2/N) Q T^a` decomposition. The report identifies the remaining analytic gap as a sharper projection-structure estimate for `Q ∘ T^d`, not a beG bound; the weaker generic pair-block estimate alone is insufficient.
 - Integrated four modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20383 jobs. The 32 reviewed quadratic/ledger declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Recovered from the exhausted `smy3egyp6` run and accepted as support, not as `ExactCoulombPhysFreeQuadBound` or hInc. Replacement `smy3g2vac` takes that projection/free-transport estimate only.
+
+
+## 2026-12-25 — S9 velocity shell and full `eq:J` CLOSED
+
+- Branch/code: `team-b/main` `aa4f806d7bdaf728624ec0b290005e0643cab24a`.
+- Proved both force bounds, `micJVel_shell_term_bound`, dyadic summability/interchange including `d=0`, `micJVel_row_bound`, and full `MicJVelocityShellBound` with its maxSubcriticalAlpha form. `micJVel_coord_change_bound` is unchanged from the recovered artifact.
+- Proved `predictionJWeightedExpectation_proved_of_maxSubcriticalAlpha`, instantiating the spatial and velocity structures to close the weighted `eq:J` estimate unconditionally for `1 < α ≤ maxSubcriticalAlpha`.
+- Integrated thirteen modules under `ProofsB/S9/Velocity/`, all below 450 lines. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20409 jobs. All 78 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 790000.
+- Accepted `smy3egymg/m1`; run ended solved. S9 is complete: deterministic comparison, first expectation, spatial shell, velocity shell and weighted expectation. Downstream conditional packages can now discharge their S9 input from these theorems.
