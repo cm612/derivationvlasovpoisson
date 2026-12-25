@@ -4009,3 +4009,7 @@ Actual variant density pullback on clamped inverse path costs linear top derivat
 ### W1 — 2026-12-25 20:41 UTC
 
 Zeroth weighted rank bound uniform in ell, α,ρ and cutoff. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+Extend weighted and path majorants pointwise without taking a phase supremum. Lean checked with three standard axioms. Actual finite variant ensemble still open.
