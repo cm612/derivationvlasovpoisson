@@ -1237,3 +1237,7 @@ Part B, VarSup/ScaleGap. C2 varSup_scale_gap hα a b M ha hb with ≥ a m^10 ent
 ### 2026-12-25 17:53 UTC — Derive the full Fisher gap from the encounter and score estimates
 
 Part B, VarSup/FisherGap. Coordinator varSup_fisher_gap hα hT L H E S hL hH hE hS a b B K ha hb hB. Shared δ and m₀ fixed before profiles and parameters. Under common operator profile bounds, initial score Gram identity with upper spectral bound, bounded reference Gram error and the explicit smallest-scale entries, obtains posteriorFullHSSq ≥ (a b²/4) m^(2(α−2)). These are hypotheses, not an unconditional information estimate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:55 UTC — Choose the time window before the encounter constants
+
+Part B, VarSup/FisherGap. Coordinator strengthened the quantifier order in varSup_gap_window hα hτ L H E S hL hH hE hS. The encounter constants a and b can now depend on the observation slab after δ is chosen. The original varSup_fisher_gap signature remains available. Same analytic and geometric inputs as reported before. Default heartbeats, slot build and axioms [propext, Classical.choice, Quot.sound]. Independent audit of the scale gap, Gram error and compression passed. Next coordinator information assembly; C1–6 family, derivative and encounter work still required.
