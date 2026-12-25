@@ -1992,3 +1992,6 @@ The exact sparse powers m^(-D−j) give geometric summability of each lattice de
 
 ### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ShortFramePullback
 Exact time Fisher Gram pullback on the actual physical observation interval, with no artificial extension of the profile through T+1. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 19:01 UTC — W2 Part B: InfoGram/ScoreIntegralEvolution
+An actual pulled-back parameter score satisfying the integral equation is the linearised propagator applied to its initial score. No extra L² derivative premise is needed once the integral equation is verified. Pinned Lake build and standard-only axiom check passed.
