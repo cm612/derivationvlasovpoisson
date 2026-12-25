@@ -979,3 +979,7 @@ Part B, VarSup/FrameMajorant. C6 proved varSup_frame_majorant hf hΦ hα D hD fo
 ### 2026-12-25 17:04 UTC — Compose integrated powers and prove symmetry
 
 Part B, VarSup/PowerProduct. C2 proved varSupPower_mul μ P hp n m x z and varSupPower_symm μ P hp hs n x z without any open input. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Dominate the ordered time integrals by kernel powers
+
+Part B, VarSup/Dyson. C1 proved varSupDyson_meas h n and varSupDyson_le h n ht x z by ordered time integration and Tonelli from VarSupRows. Default heartbeats. Slot build and axiom check passed with propext, Classical.choice, Quot.sound. C1 signed recursion, C3 dyadic scale, C4 generator, coordinator on degree products and posterior.
