@@ -1768,3 +1768,7 @@ Strict Lean; standard axioms: `mid_impulse_product_rows` proves both true weight
 ### Dot P — 2026-12-25 20:31 UTC — N4 measurable CLM chord envelope
 
 Strict Lean, standard axioms: `mid_clm_chord_envelope` constructs the exact joint measurable chord norm envelope for arbitrary measurable offsets, retaining the uniform j-second row M² and actual difference domination.
+
+### Dot P — 2026-12-25 20:32 UTC — N4 shifted difference single projection assembly
+
+Strict Lean, standard axioms: `mid_shifted_difference_single_of_rows` gives exact (R M/N)² for both single projections with actual-shaped A/N shift, product rows R, and Hessian norm M2 row M.
