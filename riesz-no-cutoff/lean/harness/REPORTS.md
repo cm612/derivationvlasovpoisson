@@ -1754,3 +1754,6 @@ Both dense conclusions now follow from short-time frame bounds and local posteri
 
 ### 2026-12-25 18:18 UTC — W2 Dense: OffDiagonalFrame
 Actual grid cross-group Frobenius lower bound c t ξ⁶ log m from the stable encounter regions, with explicit uniform frame inputs. This is the uncentred compressed-J bound, not yet the Fisher positive-part bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: DiagonalKernelEnvelope
+The genuine symmetrised cutoff Coulomb kernel has a score difference multiplying the radial force. On a retained velocity group the near force costs one power of ξ, while the centring and far terms have a bounded envelope. Pinned Lake build and standard-only axiom check passed.
