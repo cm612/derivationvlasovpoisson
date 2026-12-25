@@ -1954,3 +1954,7 @@ Embedding the actual phase field into the augmented parameter-phase space costs 
 ### W1 — 2026-12-25 20:01 UTC
 
 Actual singular field estimate can be applied at each time with its own continuous majorant, avoiding contraction in highest jet norm. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Smooth joint flow and time-continuous jets on symmetric time window; fixed terminal and clamped inverse maps both covered. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
