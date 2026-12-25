@@ -1084,3 +1084,18 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_scale_sum` gives the c L² t log m gap from the uniform per-scale entry mass and sufficient disjoint scales. The crossing-to-cube assembly remains next. Pinned Lean build and transitive standard-axiom audit passed.
 
+### W1 — 2026-12-25 14:55 UTC — eq:param-der, scalar logarithmic mixture jets
+
+`InfoData/MixtureJets.lean`: `w1_mix_log_deriv`, `w1_mix_weight_deriv`, `w1_mix_coeff_bounds` and their two domain lemmas compile with pinned Lean 4.37.0/Mathlib, all standard axioms only. For log(a exp(x)+b), the multiplying weight θ lies in [0,1], θ'=θ(1−θ), and the three coefficients θ, θ(1−θ), θ(1−θ)(1−2θ) are all bounded by one, even when the fixed density dominates the moving one. This isolates the mixture step in eq:param-der without a small-density denominator. The exact perturbation-family interface is drafted using the existing `PosteriorDerivativeBounds`; source module build is pending. The translated near and repeated assemblies and short boundary probability comparison are still awaiting the cold project rebuild; no headline claim.
+
+### W1 — 2026-12-25 15:03 UTC — eq:aff-mod, exact two-coordinate force moment
+
+`w1_lintegral_pair_pi`, `w1_pair_pi_sum_le` in `InfoData/PairMoment.lean` compile with the pinned toolchain and only the three standard axioms. The pair identity holds for any nonnegative measurable kernel, without a bounded-kernel assumption; the ordered-pair sum has the exact N(N−1) prefactor. This supports the true Coulomb force in the O(N) transport-rate bound after its 1/N normalization. No frozen statement changes. `Fixed.lean` is now actually compiled from main (the three known open nodes remain); the exact pullback, one-particle derivative identities, and parameter-family interface are next in the checker.
+
+### W1 — 2026-12-25 15:12 UTC — eq:aff-mod, Vlasov cancellation at the frozen regularity
+
+`AffinityRate.lean` compiled against the actual `RieszChaos.Information.Fixed` module: `w1_fixed_score_inner`, `w1_fixed_space_deriv` and `w1_fixed_vlasov_rate` have exactly the three standard axioms. The closed-strip transport derivative for f along a Newton velocity (v,A) is f times the velocity score paired with A−E, so the full spatial streaming term cancels by the frozen Vlasov equation, at the prescribed C¹ regularity including endpoints. This removes a separate derivative-tail estimate for the moving density and leaves the uniform force moment and the explicit fixed-weight derivative. The statement and assumptions are unchanged.
+
+### W1 — 2026-12-25 15:14 UTC — exact eq:perturb / eq:param-der statements for W2
+
+`InfoData/PerturbInterface.lean` was successfully elaborated with the actual Fixed and PosteriorDefs imports on pinned Lean. #print axioms for `w1PerturbDatum`, `W1PerturbInput`, `W1PerturbExistence`, `w1PerturbLaw`, `W1PerturbParameterRegularity` is standard three only. These are typed proof obligations/explicit hypothesis interfaces, NOT claims of existence yet. `W1PerturbParameterRegularity M C` gives the exact normalized perturbation family and the existing `PosteriorDerivativeBounds` for the actual fixedQ with both choices, uniform over m, ell, N and other frozen block values, on [0, τ/L]. `W1PerturbExistence M C` isolates the first iteration result and score bound. W2 can use these as explicit hypotheses now. This interface was compiled before the 15:08 reprioritization; no further Part B proofs until the translated near and repeated clauses are delivered.
