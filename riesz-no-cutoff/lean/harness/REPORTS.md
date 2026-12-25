@@ -2010,3 +2010,8 @@ Physical Vlasov regularized same-group kernel has an aperture-seven L² bound, p
 ### 2026-12-25 19:05 UTC — W2 Part B: Dense/ActualCutoffOperator
 The actual regularized-minus-singular pulled-back operator obeys the linear cutoff-loss norm bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:05 UTC — W2 Part B: Dense/ContinuousGridSeries
+The geometric lattice perturbation series converges continuously and equals the exact affine family in its active block. Pinned Lake build and standard-only axiom check passed.
+
