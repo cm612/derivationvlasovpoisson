@@ -3949,3 +3949,7 @@ Straight crossing with unit orthogonal transverse/longitudinal directions yields
 ### W1 — 2026-12-25 20:27 UTC
 
 Under quantitative alpha/rho approach and polynomial mesoscopic range, c log N dyadic radii satisfy both cutoff/mesh restrictions and exponent condition. Each retains r^(4-2alpha)≥exp(-2); constant chosen before fixed geometry cutoffs. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
+
+### W1 — 2026-12-25 20:30 UTC
+
+Actual dyadic retained-scale sum, no log loss: weights L² t r^(4-2alpha) sum to c L² t logN uniformly in allowed quantitative approach. Lean checked with standard axioms only; actual variant ensemble still open.
