@@ -866,3 +866,7 @@ W2 can use `w2_hat_on_to_assembly (out_o_hat_constant P hP Bs T pad Cf cf κ a �
 ### 2026-12-25 16:36 UTC — Bound the four-edge integral for the supercritical Hilbert–Schmidt estimate
 
 Part B, ProofsB/VarSup/Cycle.lean. `varSupCycle_le μ A B C D ha hb hc hd U R hab hC hD` bounds the cycle by U R², with the two-edge integral bounded by U and the remaining two rows by R. Also proved the rotation and splitting formulas. The intended use is to integrate first at the vertex with the largest of three successive time separations, then majorise by three powers with exponent −α/3. No open-node hypotheses. Strict slot build and all four axiom checks passed, only propext, Classical.choice and Quot.sound, default heartbeats. No claim yet about the complete P² norm. C6 time integrals, C1–C5 translated estimates and then velocity bounds. Full SignedNodes build ongoing.
+
+### 2026-12-25 16:40 UTC — Integrate the three consecutive time singularities
+
+Part B, VarSup/Weight and TimeWeight. `varSupWeight_chain α T hα hT` gives finiteness on [0,T]⁴ for the three consecutive factors of exponent −α/3. The proof uses α/3 < 1, uniformly bounds the integral at one time and iterates. No open inputs, default heartbeats. Strict slot compilation and axioms passed with propext, Classical.choice and Quot.sound. C6 next Tonelli expansion, C4 velocity estimate, C3 translated five-label test. No statement issue.
