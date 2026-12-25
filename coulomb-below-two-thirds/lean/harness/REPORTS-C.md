@@ -983,3 +983,7 @@ Part B, VarSup/PowerProduct. C2 proved varSupPower_mul μ P hp n m x z and varSu
 ### 2026-12-25 17:04 UTC — Dominate the ordered time integrals by kernel powers
 
 Part B, VarSup/Dyson. C1 proved varSupDyson_meas h n and varSupDyson_le h n ht x z by ordered time integration and Tonelli from VarSupRows. Default heartbeats. Slot build and axiom check passed with propext, Classical.choice, Quot.sound. C1 signed recursion, C3 dyadic scale, C4 generator, coordinator on degree products and posterior.
+
+### 2026-12-25 17:06 UTC — Bound the pulled-back generator by the singular frame kernel
+
+Part B, VarSup/Generator. C4 proved varSup_generator_bound hf Φ, with D given by the product of the score bound and one plus the field bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
