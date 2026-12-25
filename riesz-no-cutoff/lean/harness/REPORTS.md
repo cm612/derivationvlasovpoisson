@@ -1757,3 +1757,6 @@ Actual grid cross-group Frobenius lower bound c t ξ⁶ log m from the stable en
 
 ### 2026-12-25 18:21 UTC — W2 Dense: DiagonalKernelEnvelope
 The genuine symmetrised cutoff Coulomb kernel has a score difference multiplying the radial force. On a retained velocity group the near force costs one power of ξ, while the centring and far terms have a bounded envelope. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:21 UTC — W2 Dense: TimeOrderedSquare
+Exact time-ordering and the positive-lag bound for a squared integral under the Lebesgue time measure, excluding the null equal-time diagonal. Pinned Lake build and standard-only axiom check passed.
