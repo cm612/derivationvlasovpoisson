@@ -338,3 +338,11 @@ Import `ChaosF.Section7.Proofs.PthSuffixInner` for the conditional term `ChaosF.
 Added Section7/Proofs/PthPathOrientation, PthPathCompare, PthInnerTw, PthInnerGain, PthInnerTransfer and PthSuffixInner. Both whole PathNodes copies passed independent audit using the isolated RestartDefs with PredDefs in place of PredNodes. All ten public declarations and both isolated nodes use only propext, Classical.choice and Quot.sound. Official build pending. The first two files set backward.isDefEq.respectTransparency false. No heartbeat changes or new statement issues.
 
 C1 works on integrating the suffix bound, C2 on encounter entries, C3 on slab capacities, C4 on probes, C5 on the affine partition and C6 on suffix errors.
+
+## 2026-12-25 01:43 UTC — suffix_regular, isolated check only
+
+Sixteen closures confirmed. Import `ChaosF.Section7.Proofs.PthSuffixRegular`. The closing term is `ChaosF.Proofs.pth_suffix_regular P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. The independently audited whole PathNodes file passed with PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. The common ball uses c₂ = 1/(8(1+exp(max 1 Cf))) and 8ρ ≤ R. The resulting scale is ℓ²/τ on each level. The current inner argument is at L8337–8357. No new statement issue.
+
+Added Section7/Proofs/PthRegularFlow, PthRegularGeometry, PthRegularIntegral, PthRegularKernel, PthRegularWeight, PthSuffixError, PthSuffixPoint, PthSuffixRegular, OutAffineVariation and Section9/Proofs/LngBInhEncounter. OutAffineVariation also built with Lake. All nineteen public helpers and the isolated node use only propext, Classical.choice and Quot.sound. No heartbeat changes. PthSuffixError sets backward.isDefEq.respectTransparency false.
+
+C1 handles step integrals, C2 encounter separation, C3 local capacities, C4 probe probabilities, C5 variation estimates and C6 the step marker.
