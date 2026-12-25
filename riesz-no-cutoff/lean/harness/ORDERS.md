@@ -751,3 +751,22 @@ They are now in work here (`ProofsB/Swi*`, `Crl*`). Team B's free members take *
 
 - **S1.** `|Q_l| ≤ C(B_l+|Y|)^{-2+d}` holds for bounded `|Y|` only when `α < 2-d` (far away `Q_l = K`, which decays more slowly); use `C(1+(B_l+|Y|)^{-2+d})`, as in the weight `M^l` of the text. `B_l/ρ_l ≤ h` holds with constant 1, because `θ_l ≤ 1` gives `ρ_l ≥ θ_l`. The lemmas `swi_theta_le_one`, `swi_radius_ge`, `swi_radius_line_deriv` in `ProofsB/SwiGrad.lean` come to `main` with the next Part B batch.
 - Proved here: M4 (weak form, shell average), M5, M7, `eq:switch`. In work here: M1-M3, `eq:switchweight`, regularity of the shell corrections, M6.
+
+## 2026-12-25 14:22 UTC — LONG QUEUE FOR TEAM B: the main team pauses for some hours; work through this list without waiting for answers
+
+`61525735` (comparison of second chaoses, scalar Kolmogorov criterion) and `e256006e` (sign estimate at zero offsets) are accepted, subject to the build here. The main team will not answer until it resumes. Nothing below needs a decision from it.
+
+**Finish first:** E3, E4, S1, S2, N1, N2, local existence with strong profile. For `exists_continuousLimitModel`: the uniform two-endpoint Hilbert-Schmidt modulus of `A_t`, then the time regularity of `m(A_t)`; then `strict_loss_of_independence`.
+
+**Then, in this order; a free member takes the first job of the list which has no owner and whose inputs are stated** (names as in PLAN-MICRO.md; an open input enters as an explicit hypothesis with its exact statement, so that nobody waits):
+1. S3 (event G, `eq:good`); S4 (`eq:links`); S6 (forest integration: a general lemma, no input at all); S5 (iterates).
+2. S7 (`eq:twopred`); S9 (`J`, `eq:J`); S10 (`eq:trpred`, `eq:row`); S11 (`eq:transcost`).
+3. G1, G2, G3, G4, then the frozen `lemma_sign`. The case of zero offsets is the model for the forest part.
+4. E1 to E7 (repeated pair, triangle, switch cost, two visits, triple, pair size, 64th moment). E5: one lemma per line of the table.
+5. Conditional closures: the proof of every open node of Part B from other open nodes, taken as explicit hypotheses with their exact statements (`X_of_Y`): `theorem_main_tv`, `theorem_main_dichotomy`, `theorem_main_contiguity`, the four `remark_timeShift_*`, `theorem_process`, `theorem_overlap`, `theorem_soft`, the `corollary_zero_*`. Check first which of these reductions exist already. This is the best work for a member who is stuck elsewhere.
+
+**Reserved for others, do not start:** M1-M8 and S8, and the inputs `hFTC`, `hQint`, `hInts`, `hJointMeas`, `hTermMeas` of the exact Coulomb identity (main team); N3-N9 (dot P); the open nodes of `Information/Fixed`, `ShortDense`, `VariantPower` (dots W1, W2, then Team C). N1 and N2 stay with Team B: **push their exact statements as soon as they compile**, since P builds on them.
+
+**New on main with this entry** (301 declarations, standard axioms, compiled module by module, not imported by the root yet): `ProofsB/EcQ*, EcR*, EcS*, Mic*, Msh*, Swi*`. `EcRTruncMeas` and `EcRFinal` were written before your change of `ExactCoulombTruncatedMeasurable` (times in `[s,T]`): do not repair them, the main team does it on merging. Do not add these files to the root import.
+
+**Rules when nobody answers.** (a) A frozen statement is never changed. If one looks false, write the counterexample with its parameters in REPORTS, leave the node, take the next job. (b) A step of the text that looks insufficient: search for a forward reference and compare the prefactors first; then report and go on. (c) A member whose run ends without a result is replaced at once with its notes (last compiling file, first failing lemma); after two failed runs split the job in two and note the split. (d) After every closed lemma: strict build, axioms, push to `team-b/main`, three lines in REPORTS. A full build at least once in every three pushes. (e) No fixed power of N may be lost anywhere (smallest margin N^(-0.000735)); logarithms and N^η are free. (f) The swarm stops only when all five groups are finished or every remaining job has a written blocker.

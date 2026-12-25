@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""c1a.py [--root LEANDIR] [--apply] : step C1a of orch/envplan.md (s, h become fields of Env; Good gets `pot`).
+
+Default is a DRY RUN which prints every replacement.  Nothing is written unless --apply is given AND every expected old
+text is found exactly the expected number of times (otherwise all mismatches are listed and nothing is changed).
+The generator of the file Gen/EnvGood.lean is at the bottom.  --dry-run may be given explicitly."""
+import re, sys, os, argparse, collections
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--root', default='/tmp/claude-0/s/147997387005/scratchpad/swp/coulomb-below-two-thirds/lean')
+g = ap.add_mutually_exclusive_group()
+g.add_argument('--apply', action='store_true')
+g.add_argument('--dry-run', action='store_true')
+A = ap.parse_args()
+R = A.root + '/ChaosF/'
+
+# --- part 1: node statements and definitions (envplan sections 2 and 3): (file, declaration, old, count)
+TABLE = [
+    ('Section4/FrameDefs', 'work', 'centredScore E.f', 1),
+    ('Section4/FrameDefs', 'Run.scoreWork', 'pairScore E.f', 1),
+    ('Section4/StepDefs', 'signedWork', 'score E.f', 1),
+    ('Section4/StepDefs', 'Hform', 'score E.f', 2),
+    ('Section4/Proofs/TrpDefs', 'trpM', 'score E.f', 2),
+    ('Section5/MidDefs', 'P', 'centredScore E.f', 1),
+    ('Section6/PredDefs', 'coef', 'score F.E.f', 2),
+    ('Section9/LongDefs', 'setWork', 'pairScore E.f', 1),
+    ('Section4/Frame', 'mid_step', 'primitiveP E.f', 1),
+    ('Section4/Frame', 'omitted_work', 'scoreSum E.f', 1),
+    ('Section4/Frame', 'near_work', 'scoreSum E.f', 1),
+    ('Section4/Frame', 'outer_test', 'scoreSum E.f', 1),
+    ('Section4/Frame', 'outer_work', 'scoreSum E.f', 1),
+    ('Section5/MidNodes', 'mid_split', 'primitiveP E.f', 1),
+    ('Section5/MidNodes', 'mid_split', 'centredScore E.f', 2),
+    ('Section5/MidNodes', 'avg_sums', 'primitiveP E.f', 1),
+    ('Section5/MidNodes', 'avg_sums', 'primitiveB E.f', 1),
+    ('Section5/MidNodes', 'canon_rows', 'primitiveP E.f', 1),
+    ('Section5/MidNodes', 'canon_rows', 'primitiveB E.f', 1),
+    ('Section5/MidNodes', 'canon_lists', 'primitiveP E.f', 1),
+    ('Section5/MidNodes', 'canon_lists', 'primitiveB E.f', 1),
+    ('Section5/MidNodes', 'mid_transport', 'primitiveP E.f', 2),
+    ('Section5/MidNodes', 'mid_transport', 'primitiveB E.f', 1),
+    ('Section5/MidNodes', 'mid_endpoint', 'primitiveP E.f', 2),
+    ('Section7/SignedNodes', 'cur_slow', 'score F.E.f', 2),
+    ('Section7/SignedNodes', 'cur_projection', 'centredScore F.E.f', 1),
+    ('Section7/SignedNodes', 'cur_projection', 'score F.E.f', 2),
+    ('Section9/OmittedNodes', 'near_projections', 'centredScore E.f', 1),
+    ('Section9/OmittedNodes', 'near_projections', 'pairScore E.f', 1),
+    ('Section9/OmittedNodes', 'inner_pairs', 'pairScore E.f', 1),
+    # FrameStopRemoved: the two Props follow near_work / outer_work; the proof body keeps the true score (E has the default s).
+    ('Section4/Proofs/FrameStopRemoved', 'FrameNearWorkStatement', 'scoreSum E.f', 1),
+    ('Section4/Proofs/FrameStopRemoved', 'FrameOuterWorkStatement', 'scoreSum E.f', 1),
+]
+
+def newexpr(old):
+    head, obj = old.split(' ')
+    E = obj[:-2]
+    return {'score': f'{E}.s', 'scoreSum': f'scoreSumS {E}.s {E}.f', 'centredScore': f'centredS {E}.s {E}.f',
+            'pairScore': f'pairS {E}.s', 'primitiveP': f'primitivePS {E}.s {E}.f',
+            'primitiveB': f'primitiveBS {E}.s {E}.f'}[head]
+
+# --- part 2: structures, abbrev, constructions (envplan section 4): (file, old, new, count)
+IMPORT_NEW = 'public import ChaosF.Gen.EnvGood\n'
+EDITS = [
+    # structure Env
+    ('Section4/FrameDefs', '  β : ℝ\n  T : ℝ\n',
+     '  β : ℝ\n  T : ℝ\n  /-- The velocity field of the pair weight. -/\n  s : ℝ → Phase → Pos := score f\n'
+     '  /-- Its potential: `s = grad_v h`. -/\n  h : ℝ → Phase → ℝ := fun t z => -Real.log (f t z)\n', 1),
+    ('Section4/FrameDefs', '  core : CutoffBound Cf E.ζ\n',
+     '  core : CutoffBound Cf E.ζ\n  pot : PotData E.T pad Cf E.h E.s\n', 1),
+    # Gen/EnvVel: the abbrev goes, `vel` comes from `pot`
+    ('Gen/EnvVel', '/-- The velocity field of the environment. -/\nnoncomputable abbrev Env.s (E : Env) : ℝ → Phase → Pos := score E.f\n\n', '', 1),
+    ('Gen/EnvVel', 'VelData.of_chaos hE.data', 'hE.pot.toVelData', 1),
+    # FrameStopRemoved
+    ('Section4/Proofs/FrameStopRemoved', '  let Cdata := max Cf Cz\n', '  let Cdata := max (envPotC Cf) Cz\n', 1),
+    ('Section4/Proofs/FrameStopRemoved', '(show Cf≤Cdata from le_max_left _ _)',
+     '(show Cf≤Cdata from (le_envPotC _).trans (le_max_left _ _))', 1),
+    ('Section4/Proofs/FrameStopRemoved', "⟨hf',hφ,hζ,hβ,hZb.mono (le_max_right _ _)⟩",
+     'env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ (hZb.mono (le_max_right _ _))', 1),
+    ('Section4/Proofs/FrameStopRemoved', 'public import ChaosF.Section4.Proofs.FrameStopDeterministic\n',
+     'public import ChaosF.Section4.Proofs.FrameStopDeterministic\n' + IMPORT_NEW, 1),
+    # TrjTransfer: trt_transfer keeps its statement; only the environment inside uses the larger constant
+    ('Final/Proofs/TrjTransfer', 'tested_prob_proof pad Cf cf (Cs + 1) (Cs + 1 + 2)',
+     'tested_prob_proof pad (envPotC Cf) cf (Cs + 1) (Cs + 1 + 2)', 1),
+    ('Final/Proofs/TrjTransfer', 'have hE : E.Good pad Cf cf := ⟨hf, hφ, hζ, hβ, hCb⟩',
+     'have hE : E.Good pad (envPotC Cf) cf := env_good_of_chaos hf le_rfl hφ hζ hβ (hCb.mono (le_envPotC _))', 1),
+    ('Final/Proofs/TrjTransfer', 'public import ChaosF.Section4.Proofs.TestedProb\n',
+     'public import ChaosF.Section4.Proofs.TestedProb\n' + IMPORT_NEW, 1),
+    # CrwTop
+    ('Final/Proofs/CrwTop',
+     '  obtain ⟨Cf, hCf0, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ CutoffBound Cf ζ :=\n'
+     '    ⟨max C₀ Cb, le_max_left _ _, fun j hj r hr => (hCb j hj r hr).trans (le_max_right _ _)⟩\n',
+     '  obtain ⟨Cf, hCf0, hpotC, hCfb⟩ : ∃ Cf : ℝ, C₀ ≤ Cf ∧ envPotC C₀ ≤ Cf ∧ CutoffBound Cf ζ :=\n'
+     '    ⟨max (envPotC C₀) Cb, (le_envPotC _).trans (le_max_left _ _), le_max_left _ _,\n'
+     '      fun j hj r hr => (hCb j hj r hr).trans (le_max_right _ _)⟩\n', 1),
+    ('Final/Proofs/CrwTop', 'have hE : E.Good pad Cf c₀ := ⟨hfCf, hφ, hζ, hβ, hCfb⟩',
+     'have hE : E.Good pad Cf c₀ := env_good_of_chaos hf hpotC hφ hζ hβ hCfb', 1),
+    ('Final/Proofs/CrwTop', 'public import ChaosF.Final.Proofs.CrwDefs\n',
+     'public import ChaosF.Final.Proofs.CrwDefs\n' + IMPORT_NEW, 1),
+]
+# TrjTop, FluxIntg: the constant max C₀ Kz becomes max (envPotC C₀) Kz everywhere
+for f, imp, n in [('Final/Proofs/TrjTop', 'public import ChaosF.Final.Proofs.TrjTransfer\n', None),
+                  ('Final/Proofs/FluxIntg', 'public import ChaosF.Final.Proofs.FluxDefs\n', None)]:
+    EDITS += [
+        (f, 'have hCf0 : C₀ ≤ max C₀ Kz := le_max_left _ _',
+         'have hCf0 : C₀ ≤ max C₀ Kz := (le_envPotC _).trans (le_max_left _ _)', 1),
+        (f, '⟨hfC, hφ, hζ, hβ, hCb⟩', 'env_good_of_chaos hf (le_max_left _ _) hφ hζ hβ hCb', 1),
+        (f, imp, imp + IMPORT_NEW, 1),
+        (f, 'max C₀ Kz', 'max (envPotC C₀) Kz', 'ALL'),   # applied last in this file
+    ]
+# removal of the bridge which becomes false
+S_EQ = ('Section6/Proofs/VelBridge',
+        r'/-- Bridge for unswept callers[^\n]*-/\ntheorem Env\.s_eq_score \(E : Env\) : E\.s = score E\.f := rfl\n+')
+
+NEWFILE = ('Gen/EnvGood', '''module
+
+public import ChaosF.Section4.FrameDefs
+public import ChaosF.Gen.PotScoreC
+
+/-! # Part F, C1a: an `Env.Good` with the default velocity field `s = score f` from `ChaosData`.
+
+`Good` has one constant for the data, the cutoff and the potential; `envPotC C0` is large enough for data of constant `C0`. -/
+
+@[expose] public section
+
+namespace ChaosF
+
+open MeasureTheory Set RepulsiveChaos
+
+/-- The constant which the potential `-log f` of data with constant `C` needs. -/
+noncomputable def envPotC (C : ℝ) : ℝ := max C (pts_C C C)
+
+theorem le_envPotC (C : ℝ) : C ≤ envPotC C := le_max_left _ _
+
+theorem env_chaos_mono {T pad C C' c : ℝ} {f : ℝ → Phase → ℝ} (h : ChaosData T pad C c f) (hC : C ≤ C') :
+    ChaosData T pad C' c f :=
+  { h with
+    C_pos := h.C_pos.trans_le hC
+    density_derivatives := fun t ht z j hj =>
+      (h.density_derivatives t ht z j hj).trans (mul_le_mul_of_nonneg_right hC (Real.exp_pos _).le)
+    field_score_derivatives := fun t ht z j hj => (h.field_score_derivatives t ht z j hj).trans hC }
+
+theorem env_good_of_chaos {T pad C0 C cf β : ℝ} {f : ℝ → Phase → ℝ} {φ : ℝ → ℝ → Phase → Phase} {ζ : ℝ → ℝ}
+    (hf : ChaosData T pad C0 cf f) (hC : envPotC C0 ≤ C) (flow : ReferenceFlow T pad f φ) (cut : Cutoff ζ)
+    (beta : BetaRange β) (core : CutoffBound C ζ) :
+    ({ f := f, φ := φ, ζ := ζ, β := β, T := T } : Env).Good pad C cf :=
+  { data := env_chaos_mono hf ((le_envPotC _).trans hC)
+    flow := flow
+    cut := cut
+    beta := beta
+    core := core
+    pot := pts_pot_mono (pts_pot_of_chaos hf) ((le_max_right _ _).trans hC) }
+
+end ChaosF
+''')
+
+# ------------------------------------------------------------------------------------------------------------------
+files, errors, log = {}, [], []
+def read(f):
+    if f not in files: files[f] = open(R + f + '.lean').read()
+    return files[f]
+declre = re.compile(r'(?m)^(?:@\[[^\]]*\]\s*)?(?:noncomputable |private |protected )*(?:def|theorem|lemma|structure|abbrev|instance)\s+([\w.\']+)')
+def line(t, pos): return t.count('\n', 0, pos) + 1
+
+def spans(t, name):
+    ms = list(declre.finditer(t))
+    return [(m.start(), ms[i + 1].start() if i + 1 < len(ms) else len(t)) for i, m in enumerate(ms) if m.group(1) == name]
+
+# part 1: collect all matches of a file first, then check counts
+for f, d, old, n in TABLE:
+    t = read(f)
+    sp = spans(t, d)
+    pat = re.compile(r'(?<![\w.])' + re.escape(old) + r'(?![\w\'])')
+    hits = [m for a, b in sp for m in pat.finditer(t, a, b)]
+    if len(sp) != 1 or len(hits) != n:
+        errors.append(f'{f}: {d}: expected {n} of `{old}` in one declaration, found {len(hits)} in {len(sp)}'); continue
+    new = newexpr(old)
+    for m in reversed(hits):
+        t = t[:m.start()] + new + t[m.end():]
+    for m in hits: log.append(f'{f}.lean:{line(files[f], m.start())} [{d}] {old} -> {new}')
+    files[f] = t
+# part 2
+for f, old, new, n in EDITS:
+    t = read(f)
+    c = t.count(old)
+    if (n == 'ALL' and c == 0) or (n != 'ALL' and c != n):
+        errors.append(f'{f}: expected {n} of {old!r}, found {c}'); continue
+    pos = 0
+    while (pos := t.find(old, pos)) >= 0:
+        log.append(f'{f}.lean:{line(t, pos)} {old.strip()!r} -> {new.strip()!r}'); pos += len(old)
+    files[f] = t.replace(old, new)
+# s_eq_score
+f, pat = S_EQ
+users = []
+for d, _, fs in os.walk(R):
+    for x in fs:
+        p = os.path.join(d, x)
+        if x.endswith('.lean') and p != R + f + '.lean' and re.search(r'\bs_eq_score\b', open(p).read()):
+            users.append(p[len(R):])
+if users: errors.append('Env.s_eq_score is still used by: ' + ', '.join(users))
+t = read(f)
+ms = list(re.finditer(pat, t))
+if len(ms) != 1: errors.append(f'{f}: the theorem s_eq_score was found {len(ms)} times')
+else:
+    log.append(f'{f}.lean:{line(t, ms[0].start())} delete theorem Env.s_eq_score')
+    files[f] = t[:ms[0].start()] + t[ms[0].end():]
+nf, text = NEWFILE
+if os.path.exists(R + nf + '.lean'): errors.append(f'{nf}.lean exists already')
+for need in ['Gen/PotScoreC', 'Gen/EnvVel']:
+    if not os.path.exists(R + need + '.lean'): errors.append(f'{need}.lean is missing')
+
+for l in log: print(l)
+print(f'new file {nf}.lean ({text.count(chr(10))} lines)')
+print(f'-- {len(log)} replacements in {len([f for f in files if files[f] != open(R + f + ".lean").read()])} files')
+if errors:
+    print('REFUSED:' if A.apply else 'WOULD REFUSE:'); print('\n'.join('  ' + e for e in errors)); sys.exit(1)
+if A.apply:
+    for f, t in files.items():
+        if t != open(R + f + '.lean').read(): open(R + f + '.lean', 'w').write(t)
+    open(R + nf + '.lean', 'w').write(text)
+    print('applied')
+else:
+    print('dry run: nothing written')

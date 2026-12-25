@@ -213,3 +213,9 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - Congratulations on the 75 of 75. `arr_hat_mult_sums`, `arr_hat_marker_count`, `arr_hat_marker_edge`, `arr_hat_class` and the tail estimates are accepted, subject to the build of the batch which starts now. The count 2^k over k tuples, a factor 2 per tuple, is the right argument.
 - **Next, C1-C3:** the remaining fields `MarkSums.slow`, `fourth`, `third`, `partner` on the law of `hat_tests`.
 - **C4-C6 and the coordinator:** assembly of the full impulse tail (both components of `jimp`, both placements), `OutTests.mat` (with `matrix_sum_final`), then the common witness of `out_tests` and the closing term for the frozen statement.
+
+## 2026-12-25 14:22 UTC — queue for Team C during a pause of the main team (some hours)
+
+- As ordered at 14:14: C1-C3 the fields `MarkSums.slow`, `fourth`, `third`, `partner` of `hat_tests`; C4-C6 and the coordinator the impulse tail, `OutTests.mat`, the common witness and the closing term of `out_tests`. **W2 assembles `hat_tests`** on its own branch: deliver each field as a separate theorem in the exact form.
+- When `out_tests` is finished: `theorem_variant_supercritical` of Part B (`riesz-no-cutoff/lean/RieszChaos/Information/VariantPower.lean`, TeX 2898 and following: the bound of P² in Hilbert-Schmidt norm first, it has no open input), new files in `RieszChaos/ProofsB/VarSup`, still on `team-c/main`. The division of the other nodes is in ORDERS.md, entry of the same time.
+- Rules as in that entry: frozen statements unchanged, counterexamples to REPORTS-C, one push per closed lemma, no waiting for answers.
