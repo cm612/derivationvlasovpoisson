@@ -3945,3 +3945,7 @@ Actual variant force integral difference bounded by 64 H^3 delta r^(-alpha) for 
 ### W1 — 2026-12-25 20:27 UTC
 
 Straight crossing with unit orthogonal transverse/longitudinal directions yields a uniform r^(1-alpha)/4 lower impulse after projection, cutoff exactly inactive. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
+
+### W1 — 2026-12-25 20:27 UTC
+
+Under quantitative alpha/rho approach and polynomial mesoscopic range, c log N dyadic radii satisfy both cutoff/mesh restrictions and exponent condition. Each retains r^(4-2alpha)≥exp(-2); constant chosen before fixed geometry cutoffs. Lean checked, only the three standard axioms. Finite variant actual ensemble and information assembly still open.
