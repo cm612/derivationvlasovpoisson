@@ -2356,3 +2356,7 @@ mid_triple_lintegral_normalized gains the exact N normalization for marked force
 ### Dot P — 2026-12-25 23:53 UTC — N8: normalized D A discrepancy summation from exact rows
 
 mid_N8_DA_from_rows completes the exact marked force coefficient and normalized triple assembly, retaining N^(2-d)/3 after conditioning. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:54 UTC — N8: complete physical discrepancy derivative contribution
+
+mid_N8_DA_actual specializes the full D A discrepancy assembly to the ACTUAL impulse derivatives and particle force. All analytic inputs other than uniform ordinary and weighted M3 g rows are discharged, with no fixed N-power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
