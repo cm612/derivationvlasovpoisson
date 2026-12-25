@@ -1774,3 +1774,7 @@ Both regimes of actual K_N flow: globally invertible modification, joint measura
 ### W1 — 2026-12-25 — variant affinity pullback
 
 Exact variant affinity pullback for zero and positive cutoffs using globally invertible flow; no likelihood surrogate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — CLOSED full uniform variant affinity modulus
+
+`w1_variant_affinity_transport` and `w1_variant_affinity_modulus` prove the actual finite variant reference modulus on [0,T], for N≥2, 1<α_N≤2, all nonnegative cutoff radii, and both Q choices. No uniform score assumption or additional hypothesis beyond finite datum with at least one phase derivative and the stated kernel range. Proof uses the one-factor W replacement, heterogeneous pair marginals and the true K_N flow volume preservation (regular/singular regimes). Pinned Lean, #print axioms only propext, Classical.choice, Quot.sound. Thus the finite-variant grid selection needs only the actual measurable ensemble and averaged affinity gain, with no extra time-modulus proof obligation.
