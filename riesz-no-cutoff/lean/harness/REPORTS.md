@@ -1550,3 +1550,6 @@ Averaging inactive coordinates transfers the genuine marginal posterior bound to
 
 ### 2026-12-25 17:35 UTC — W2: Dense/MarginalProduct
 The bound after averaging is under a single infinite product of parameter blocks. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/PosteriorPositiveRate
+Invoke the checked marginal posterior theorem with the exact positive-part Fisher-gap lower bound, retaining constants uniform across inactive coordinates. Pinned Lake build and standard-only axiom checks passed.
