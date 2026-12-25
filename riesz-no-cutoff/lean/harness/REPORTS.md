@@ -1577,3 +1577,6 @@ Principal compression contracts squared positive-part Frobenius norm by the nega
 
 ### 2026-12-25 17:43 UTC — W2 Dense: FisherCompression
 Actual Fisher matrices are self-adjoint, and the two retained groups’ off-diagonal gain transfers to the full posterior positive-part exponent. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalVolumeIntegral
+Tonelli form of the inverse separation integral retaining exactly ξ² log m. Pinned Lake and standard-only axiom audit passed.
