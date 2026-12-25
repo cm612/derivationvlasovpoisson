@@ -2810,3 +2810,9 @@ Identifies the normalized lattice initial Fisher matrix with the same centered L
 ### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/FixedMixtureScore
 Differentiates the actual original-N mixed density, giving exact scalar weighting of the pure parameter score. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveTimeGram
+The a.e. transported score representatives give the exact time Fisher Gram identity. Pinned Lake build and standard-only axiom check passed.
+
