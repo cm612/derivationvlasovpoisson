@@ -2160,3 +2160,7 @@ mid_shifted_difference_double_of_weighted_majorant extends the checked common-tr
 ### Dot P — 2026-12-25 23:07 UTC — N8: conditional singular force on the genuine independent complement
 
 mid_N8_conditional_complement transports the normalized subset moment bound to the complement via exact product-measure splitting, allowing unbounded integrable force rows and arbitrary measurable nonnegative coefficient on the frozen marks. No fixed N power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:08 UTC — N8 full mutual-force projection
+
+`mid_N8_mutual_full` retains the sharp M₂ C₂ K/N second norm of the shifted difference, with the bounded mutual outer force K only in this full-kernel contribution. Exact centering in j, measurability and boundedness checked. Lean exit 0 and #print axioms [propext, Classical.choice, Quot.sound].
