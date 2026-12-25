@@ -972,3 +972,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_fixed_event` gives the likelihood-event comparison on the actual fixed-data laws, with density formulas and a collision-free representative. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — reduce the frozen fixed-finite theorem to time-uniform affinity
+
+`infoGram_fixed_finite_of_uniform_affinity` has the exact frozen conclusion, under the explicit uniform affinity input O(N^(-3P/2)). Pinned Lean checked; transitive axioms standard only.
+
