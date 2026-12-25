@@ -1018,3 +1018,7 @@ Ported the checked generic Part D kernel-jet lemmas to Part B without importing 
 ### W1 — 2026-12-25 17:19 UTC — exact X_r-to-field estimate
 
 `w1_weighted_field_jets` proves the actual `rieszField 2 f` is C^r, with every derivative through r bounded linearly by the manuscript X_r derivative bound, and a 1/2-Hölder top derivative. The constants are independent of L, parameters, m and dimension. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Next: generic arbitrary-order flow jet and gain-one ladder.
+
+### W1 — 2026-12-25 17:21 UTC — generic higher jet interface
+
+Ported the existing Part D `JetH`, `SlowW` and augmented field definitions into InfoData (Mathlib only), preserving their generic arbitrary finite-order form. Strict Lean check; JetH uses only propext, Classical.choice, Quot.sound. This is the support module for the higher-order characteristic proof, already checked locally.
