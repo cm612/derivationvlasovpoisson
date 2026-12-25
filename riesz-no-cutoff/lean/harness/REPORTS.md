@@ -2360,3 +2360,7 @@ mid_N8_DA_from_rows completes the exact marked force coefficient and normalized 
 ### Dot P — 2026-12-25 23:54 UTC — N8: complete physical discrepancy derivative contribution
 
 mid_N8_DA_actual specializes the full D A discrepancy assembly to the ACTUAL impulse derivatives and particle force. All analytic inputs other than uniform ordinary and weighted M3 g rows are discharged, with no fixed N-power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:54 UTC — N8: true weighted shifted difference first row
+
+mid_N8_weighted_difference_row integrates the actual covector difference along its complete velocity chord against an arbitrary measurable nonnegative force weight. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
