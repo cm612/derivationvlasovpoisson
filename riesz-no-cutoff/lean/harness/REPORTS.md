@@ -1864,3 +1864,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:13 UTC — N5 primitive center
 
 `mid_primitive_center_exact`: actual shell primitive is centered against the reference launch law. Strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:14 UTC — N5 slice derivative center
+
+`mid_pair_slice_center`: exact centering of scaled position/velocity slice derivatives from the centered primitive or drift, with uniform fixed-cutoff derivative bound for differentiation under the reference law. Strict Lean and #print axioms passed (standard three).
