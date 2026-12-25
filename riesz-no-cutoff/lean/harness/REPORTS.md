@@ -3380,3 +3380,8 @@ Uniformly controls the zeroth density rank. Pinned Lean build and fresh axiom au
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardFirstRank
 Uniformly controls the first path and density ranks. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardHigherRank
+Inducts over arbitrary finite ranks on the same horizon. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
