@@ -1710,3 +1710,7 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — reference weight path rate
 
 Exact derivative of polynomial reference weight W along Newtonian paths, with |rate|≤8(1+|acceleration|). Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference law force row
+
+`w1_fixedQ_force_row` gives a uniform one-coordinate force moment for both actual reference choices using rapid decay and mass. No product-wide enlargement factor. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
