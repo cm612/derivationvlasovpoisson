@@ -151,3 +151,15 @@ Lean statement only; nothing changes in the text.
 ## 2026-12-25: definitions of `Final/Extras.lean` in their own file
 
 The definitions used by `main_weak`, `main_flux` and `main_core_work` are now in `Final/ExtrasDefs.lean`, so that proof files can import them without the statements. No definition and no statement is changed.
+
+## `S9.long_conclusion`: order of the constants (2026-12-25)
+
+Frozen form: `∃ m₁ κ₀ 𝒵₀, ∀ P big, ∃ C c, …`. The constant `C` of the exterior impulse is an input of `S9.long_score`, whose thresholds `m₁, κ₀` depend on it, and `P` has to satisfy these thresholds: with `C` after `P` the assembly of `macro_score` is circular. In the text (L11012-11032) `C` depends only on the fixed constants, not on the parameters of the interval, and the proof gives this. New form: `∃ C, ∃ m₁ κ₀ 𝒵₀, ∀ P big, ∃ c, …` (stronger). No change in the TeX file is needed.
+
+## `S7.cur_signed` and `S9.regular_pairs`: stronger forms (2026-12-25)
+
+`cur_signed`: the conclusion contains in addition the absolute rows of the same weights on the same set `S` (`≤ Λ s_*²`). They are imposed before the colouring in the text, and `current_step` needs them for the later deletions. `regular_pairs`: the exponent `mt` of the tests is chosen before the constants `C', m'` of the lists, since the tests refer only to the canonical catalogue; `omitted_work` needs this order. Both forms imply the former ones. No change in the TeX file is needed.
+
+## `PropSums.repeated` and the second conjunct of `repeated_sum`: corrected bound (2026-12-25)
+
+The matrix entry `Tw` integrates over the whole interval `[α,θ]` with the prefactor `q τ`, including the step. The text keeps the prefactor `q h` on the step for the coincidence terms. With the prefactor `q τ`, the past edge `ik` and the entry `Θ_{ik}` may come from the same encounter during the step, and the sum is of order `N τ (q τ + q τ h / R)`, not `N τ (q τ + q h² / R)`: the former statement was false on outer and on inner steps (factor `min(h/R, τ/h)`). The bound is now `Λ N τ (q τ + q τ h / R)`. The only user, `pth_prop_scale`, needs `τ² h₁ / R ≤ N^{-1/100} p`, which holds. No change in the TeX file is needed.

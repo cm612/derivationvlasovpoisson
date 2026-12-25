@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section7.Proofs.ArrTests
+public import ChaosF.Section7.Proofs.AnnOmission
+public import ChaosF.Section7.Proofs.ArrWeightedImpulse
 public import ChaosF.Section7.Proofs.ArrProbeDisjoint
 public import ChaosF.Section7.Proofs.TwoVisit
 public import ChaosF.Section7.Proofs.OverlapVisit
@@ -67,8 +70,8 @@ theorem weighted_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
         (∀ r, ∀ u ∈ Icc a b, ∀ u' ∈ Icc a b, ‖x r u - x r u'‖ ≤ Cw * logScale N ^ 2 * |u - u'|) → ∀ (J : Finset (Fin N)) (t : ℝ), 1 ≤ t →
           productLaw E.f s N {Z | C * logScale N ^ m * (W₀ * Real.sqrt (charge N * h) + Real.sqrt (t * (charge N * h ^ 2 * W₀ * (W₀ + B / r₀))) + t * (charge N * h * (W₀ + B / r₀ ^ 2))) <
             ∑ r, w r * sSup ((fun τ' => ‖∫ u in a..τ', ∑ l ∈ J, (charge N • outForce χ E.ζ (E.ε N) r₀ (x r u - (E.φ u s (Z l)).1) - ∫ ζ, charge N • outForce χ E.ζ (E.ε N) r₀ (x r u - (E.φ u s ζ).1) ∂(RepulsiveChaos.markLaw E.f s))‖) '' Icc a b)} ≤
-          ENNReal.ofReal (2 * Real.exp (-t)) := by
-  sorry
+          ENNReal.ofReal (2 * Real.exp (-t)) :=
+  ChaosF.Proofs.arr_weighted_impulse χ hχ T pad Cf cf Cw
 
 /-! ## The groups of tests -/
 
@@ -98,7 +101,7 @@ theorem repeated_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a
     OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => ∀ z ∈ Icc (F.E.ε L.nn) (scRho L.nn),
       ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir L.nn ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k ≤ Λ₁ * scTau L.nn ^ 2 ∧
       ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
-        Λ₁ * (scTau L.nn * (scTau L.nn + L.I.h ^ 2 / scRf L.nn)) := by
+        Λ₁ * (scTau L.nn * (scTau L.nn + scTau L.nn * L.I.h / scRf L.nn)) := by
   sorry
 
 /-- The matrix terms (L7762-7955), light and heavy entries of the step matrix.  It uses the previous sums, applied to the same `S₀`. -/
@@ -123,15 +126,15 @@ theorem mult_sums_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ
 
 /-- **All tests on one array** (assembly, with `coarse_tests` for the array itself). -/
 theorem array_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => ArrTests F L χ back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => ArrTests F L χ back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S :=
+  ChaosF.Proofs.arr_array_tests visits_test tubes_test matrix_sum strong_edges_test mark_sums_test mult_sums_test P hP Bs T pad Cf cf κ a χ hχ hκ ha
 
 /-- **The annulus** (L7600-7622): on either array, a set of `M` arbitrary labels has at most `Λ (M + p + total scaled length)` other labels within `d_+` of their reference paths on the step. -/
 theorem annulus_omission (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∀ D : Finset (Fin N),
-        ((Dᶜ.filter fun i => ∃ k ∈ D, ∃ u ∈ Icc I.a I.b, ‖(I.path E back u (Z i)).1 - (I.path E back u (Z k)).1‖ < dPlus I.h N).card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N + ∑ k ∈ D, (1 + ‖(Z k).2‖)) := by
-  sorry
+        ((Dᶜ.filter fun i => ∃ k ∈ D, ∃ u ∈ Icc I.a I.b, ‖(I.path E back u (Z i)).1 - (I.path E back u (Z k)).1‖ < dPlus I.h N).card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N + ∑ k ∈ D, (1 + ‖(Z k).2‖)) :=
+  ChaosF.Proofs.ann_annulus_omission T pad Cf cf a ha
 
 end S7
 

@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section9.Proofs.LngCLateSources
+public import ChaosF.Section9.Proofs.LngCPartners
+public import ChaosF.Section9.Proofs.LngCLongTargets
 public import ChaosF.Section9.Proofs.LngCLongModerate
 public import ChaosF.Section9.Proofs.LngCLongPush
 public import ChaosF.Section9.Proofs.LngBLongCompare
@@ -25,7 +28,8 @@ public import ChaosF.Level0.Proofs.DisjointWitness
 public import ChaosF.Section9.Proofs.WeightedSampling
 public import ChaosF.Section9.Proofs.LongParams
 public import ChaosF.Section9.LongDefs
-public import ChaosF.Section4.Frame
+public import ChaosF.Section4.StepNodes
+public import ChaosF.Section9.Proofs.MacB
 
 /-! # Part F, Section 9.1: the signed work on several consecutive blocks (L9912-11178), statements
 
@@ -186,8 +190,8 @@ theorem long_partners (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) :
       ∀ D : Block N, D.ζ = ζ → Ready P D T pad Cf cf f → ∀ H : Entries N, IsHistory D H →
         ((live D.O fun i => (¬ Sec D i ∧ ∃ x, IsLvl N x ∧ (N : ℝ) ^ (-c) * sc x N < partI D H (stopD D H) (sc (xVp x) N / logScale N) (min D.tf (att D H (sc x N) i)) i) ∨
           (¬ Sec D i ∧ (N : ℝ) ^ (-c) * sc xDd N < partI D H (fun _ => D.tf + 1) (sc xVd N / logScale N) (min D.tf (att D H (sc xDd N) i)) i) ∨
-          (N : ℝ) ^ (-c) * sc eH N < crossP D H D.tf i).card : ℝ) ≤ θ * D.k := by
-  sorry
+          (N : ℝ) ^ (-c) * sc eH N < crossP D H D.tf i).card : ℝ) ≤ θ * D.k :=
+  ChaosF.Proofs.lngC_partners ζ hζ T pad Cf cf
 
 /-! ## Contributions of the growing set -/
 
@@ -211,8 +215,8 @@ theorem long_tubes (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r :
             ∑ e, ω e ≤ P.Lv N * (D.k * (charge N / D.ε) * sc z N / min 1 U) ∧
             ∀ i, i ∉ D.O → ∀ t₁ ∈ Icc 0 t, ∀ t₂ ∈ Icc t₁ t, t₂ ≤ entry D H i →
               shellB D H U t₁ t₂ i ≤ ∑ e ∈ Finset.univ.filter (fun e => ∃ u ∈ Icc t₁ t₂, u ∈ Icc (τ e).start ((τ e).start + (τ e).len) ∧
-                ‖((τ e).path u).1 - (D.γ u i).1‖ ≤ (τ e).B ∧ ‖((τ e).path u).2 - (D.γ u i).2‖ ≤ P.Lv N * U), ω e := by
-  sorry
+                ‖((τ e).path u).1 - (D.γ u i).1‖ ≤ (τ e).B ∧ ‖((τ e).path u).2 - (D.γ u i).2‖ ≤ P.Lv N * U), ω e :=
+  ChaosF.Proofs.lngC_long_tubes_proof ζ hζ T pad Cf cf r hr z₀ hz₀
 
 /-! ## The targets of a given impulse -/
 
@@ -225,8 +229,8 @@ theorem late_sources (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r
           ((live D.O fun i => ¬ Sec D i ∧ ∃ x, IsLvl N x ∧ x < xD ∧ att D H (sc x N) i ≤ min t (entry D H i) ∧
               (∃ τ ∈ Lst x, ∃ u, att D H (sc x N) i + sc (xT + x - xD) N ≤ u ∧ Hits P D τ u i) ∧
               (N : ℝ) ^ (-c) * sc x N < partI D H (fun _ => D.tf + 1) (sc (xVp x) N / logScale N) (att D H (sc x N) i) i -
-                partI D H (stopD D H) (sc (xVp x) N / logScale N) (att D H (sc x N) i) i).card : ℝ) ≤ θ * (D.k * (sc xD N / D')) := by
-  sorry
+                partI D H (stopD D H) (sc (xVp x) N / logScale N) (att D H (sc x N) i) i).card : ℝ) ≤ θ * (D.k * (sc xD N / D')) :=
+  ChaosF.Proofs.lngC_late_sources ζ hζ T pad Cf cf r hr
 
 /-- **The targets of the impulse `D'`** (L10692-10742, L10962-11006, L11042-11064), `D' = D` for the entries.  Outside `θ k D/D'` labels, a label `i` whose impulse from other groups reaches `D'` is ordinary, and for some level `x` it visits a test of the
 final list at least `T' D_j/D` after its attainment `u_j` of `D_j`; before `u_j` it had a contact with a label of `𝓑` at speed `≲ V_j^*`, so that its launch velocity is near a launch velocity of `𝓑` or an auxiliary one, or with a regular partner at speed `≲ V'_j`.
@@ -240,8 +244,8 @@ theorem long_targets (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r
             ∀ i, i ∉ D.O → i ∉ Ex → D' ≤ imp D H t i → ¬ Sec D i ∧ ∃ x, IsLvl N x ∧ x < xD ∧ ∃ τ ∈ Lst x, ∃ u₂, Hits P D τ u₂ i ∧ ∃ u₁ ∈ Icc 0 D.tf, u₁ < trg D H D' i ∧ u₁ + sc (xT + x - xD) N ≤ u₂ ∧
               (((∃ v ∈ Aux, ‖(D.γ 0 i).2 - v‖ ≤ P.Lv N * sc (xVs x) N) ∨ ∃ l, l ∈ cur D H u₁ ∧ ‖(D.γ 0 i).2 - (D.γ 0 l).2‖ ≤ P.Lv N * sc (xVs x) N) ∨
                 ∃ l, l ∉ cur D H u₁ ∧ l ≠ i ∧ ‖(D.bar u₁ i).2 - (D.bar u₁ l).2‖ ≤ P.Lv N * sc (xVp x) N ∧
-                  ‖(D.bar u₁ i).1 - (D.bar u₁ l).1‖ ≤ P.Lv N * (if Sec D l then sc (xT + xf) N else sc (xT + xD) N)) := by
-  sorry
+                  ‖(D.bar u₁ i).1 - (D.bar u₁ l).1‖ ≤ P.Lv N * (if Sec D l then sc (xT + xf) N else sc (xT + xD) N)) :=
+  ChaosF.Proofs.lngC_long_targets long_partners late_sources ζ hζ T pad Cf cf r hr
 
 /-- **The entries by the impulse rule** (L10966-11012): `long_targets` with `D' = D`, and a maximal matching of the slow contacts with regular partners, counted by `PartnerVisit`. -/
 theorem long_push (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
@@ -262,11 +266,11 @@ theorem long_moderate (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (
 
 /-- **Conclusion on a long interval** (L11012-11032, L11122-11150): the stop is not reached, the final set has at most `k` labels, its exterior impulse is `O(k T')`, and the deferred terms are smaller by a power. -/
 theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
-    ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k ∧ extB D H D.tf + extU D H H.len D.tf ≤ C * (D.k * sc xT N) ∧
           deferred R E Z te D H D.tf ≤ (N : ℝ) ^ (-c) * (D.k * sc xT N) :=
-  ChaosF.Proofs.lngC_long_conclusion long_inherited long_push long_moderate ζ hζ T pad Cf cf r hr
+  ChaosF.Proofs.mac_long_conc_uniform long_inherited long_push long_moderate ζ hζ T pad Cf cf r hr
 
 /-! ## The score -/
 
@@ -283,7 +287,9 @@ theorem long_compare (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f → (D.O.card : ℝ) ≤ P.γ / 4 * D.k →
         ∀ H : Entries N, IsHistory D H →
           |∑ l ∈ (Finset.range (nSteps (blockLen T N) te)).filter (fun l => l / longN T N = g), R.scoreWork E Z te l - setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) :=
-  ChaosF.Proofs.lngB_long_compare long_conclusion ζ hζ T pad Cf cf r hr
+  ChaosF.Proofs.lngB_long_compare (fun ζ hζ T pad Cf cf r hr =>
+    let ⟨C, hC, m₁, κ₀, hκ, 𝒵, h𝒵, k⟩ := long_conclusion ζ hζ T pad Cf cf r hr
+    ⟨m₁, κ₀, hκ, 𝒵, h𝒵, fun P hP => let ⟨c, hc, q⟩ := k P hP; ⟨C, c, hC, hc, q⟩⟩) ζ hζ T pad Cf cf r hr
 
 end S9
 

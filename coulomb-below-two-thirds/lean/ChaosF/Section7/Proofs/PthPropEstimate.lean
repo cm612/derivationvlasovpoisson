@@ -106,7 +106,7 @@ theorem pth_prop_estimate {Λ₁ C D d : ℝ} (hN : 2 ≤ N) (ht : L.I.InTime F.
       unfold charge a0 scD likelihoodScale
       unfold charge
       positivity
-    have hB₀ : 0 ≤ (N:ℝ) * scTau N * (charge N * scTau N + charge N * L.I.h ^ 2 / scRf N) := by
+    have hB₀ : 0 ≤ (N:ℝ) * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N) := by
       unfold charge scRf powScale
       positivity
     refine pth_prop_gain hl₀.le hls hlt hτ hc hr htiny (hx.trans hcost)
