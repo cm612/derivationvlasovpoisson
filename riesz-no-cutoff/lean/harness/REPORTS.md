@@ -2076,3 +2076,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:38 UTC — N7 exact raw projection coordinate order
 
 `mid_quad_projection_shapes`: all eight midRaw expressions reduce exactly to physical i,j,k,m coordinate integrals for the frozen active list [0,1,2]. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:40 UTC — N7 exact four-mark integral under arbitrary injective ordering
+
+`MidQuadIntegralOrder`: exact four-mark integral under arbitrary injective ordering; strict Lean and standard transitive axioms.
