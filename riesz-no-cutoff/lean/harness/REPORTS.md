@@ -1090,3 +1090,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:46 UTC — initial density relative parameter jets
 
 `w1_perturb_initial_density_param` proves all finite-order parameter derivative bounds for the actual normalized f₀, relative to f₀ itself: C_n m^{3j} f₀. The normalized exponential composition proof avoids any lower bound on the density in the tails. Includes j=4, uniform in dimension and frozen blocks. Strict Lean and #print axioms: standard three only.
+
+### W1 — 2026-12-25 17:48 UTC — exact uniform Picard-stage Gronwall
+
+`w1_picard_uniform_gronwall`: nonnegative continuous iterate bounds u_{n+1}≤A+K∫(u_n+u_{n+1}) and u₀≤A imply u_n≤A exp(2Kt) uniformly in n. The finite running maximum argument is kernel-checked (standard axioms only); no shrinking time interval with differentiation order. This isolates the manuscript's high-order and parameter linear-at-the-top recurrence; the differentiated nonlinear characteristic recurrence itself remains to be proved.
