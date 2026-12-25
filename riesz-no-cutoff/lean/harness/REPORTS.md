@@ -1379,3 +1379,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated eight generic affine/geometric iteration, normed-group telescoping and finite-product perturbation lemmas in `FiniteStep/S5FiniteStepTelescoping.lean`.
 - Checks: both strict options, production module builds, and full `lake build RieszChaos`: 20825 jobs. All 16 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat overrides are declaration-local 400000. No frozen statement changed.
 - Status: supporting results only. The canonical force C1 bound remains with `smy3m5o5y/m1`; S5(ii) and `lemma_sign` are not closed. No new blocker or question for the chief.
+
+## 2026-12-25 — good-event measurability and determinant interfaces CLOSED
+
+- Branch/code: `team-b/main` `5be9f44ff28635b62758068f6aca020ae09543b3`.
+- Accepted and integrated `smy3m5o5y/m4`: rational-density reduction and offset continuity prove `measurableSet_predictionRowGoodAt`, `measurableSet_predictionGood` for every N (including N=0), and the exact `S11Input.good_meas` / `S5FiberInput.measurable_good` shapes. `IndependentVlasovFlow.measurable` supplies the required joint measurability; no extra hypothesis remains.
+- Recovered and independently reviewed the completed artifacts of exhausted `smy3mcd6x/m1`: `final_one_particle_det_bound_at` and generic `det_ge_half_of_norm_sub_id_le_twenty` / `det_ge_cube_half_of_norm_sub_smul_id_le_twenty`, preserving the exact 1/2 and u³/2 S5 fibre constants. The arbitrary-offset theorem retains its explicit geometric/rate hypotheses and is not an unconditional S5(ii) assembly.
+- Checks: independent source rebuilds with both strict options; exact target examples elaborated; full `lake build RieszChaos`: 20831 jobs. All 16 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; the arbitrary-offset heartbeat override is declaration-local 790000. No frozen statement changed.
+- Status: good-event measurability and the determinant lower-bound adapter are closed; full `S5FiberInput`, S5VariationInput, S5(ii) and `lemma_sign` remain open. `smy3mcd6x/m2` continues two-preimage estimates; E4 was split into `smy3mp6fb` support salvage and final third-term/four-term assembly after `smy3j3xoy` exhausted with a sorry in `E4FreeQuadMain`.
+- Blocked: none new. Questions for chief: none.
