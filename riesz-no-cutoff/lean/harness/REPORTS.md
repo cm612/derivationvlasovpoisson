@@ -2673,3 +2673,9 @@ Compresses the full-grid pure Fisher error to precisely the retained encounter c
 ### 2026-12-25 19:59 UTC — W2 Part B: Dense/ShortFrameCompact
 The physical positions of all lattice support cells stay in one compact ball, using the actual bounded field and short time. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseLogAtTop
+Along the exact supported sparse sequence, t log m diverges for every fixed positive observation time. Pinned Lake build and standard-only axiom check passed.
+
