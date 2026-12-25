@@ -2271,3 +2271,8 @@ Dominated convergence for the reference difference quotient avoids mixed score d
 ### 2026-12-25 19:26 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEq
 The true parameterized Vlasov log score satisfies the pointwise unregularized linearized equation under the displayed local parameter regularity and domination inputs. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: Dense/RawHSCompression
+The exact uncentered grid compresses a Hilbert–Schmidt operator without cardinality loss. Pinned Lake build and standard-only axiom check passed.
+
