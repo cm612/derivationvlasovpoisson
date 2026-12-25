@@ -2413,3 +2413,8 @@ The exact short-time phase measure gives the true spatial marginal for every mea
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4PhysicalComp
 The actual short Coulomb kernel composition has the uniform physical inverse-distance majorant. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4Endpoint
+The physical endpoint majorant is uniformly Hilbert–Schmidt on the short profile. Pinned Lake build and standard-only axiom check passed.
+
