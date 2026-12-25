@@ -3370,3 +3370,8 @@ Estimates transport of the first and top derivatives. Pinned Lean build and fres
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/PicardMajorants
 Solves scalar majorants for iterative derivative bounds. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/UniformZeroBound
+Uniformly controls the zeroth density rank. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
