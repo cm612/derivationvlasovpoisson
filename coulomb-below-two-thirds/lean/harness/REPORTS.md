@@ -1486,3 +1486,18 @@ exact ChaosF.Proofs.ball_visits_proof Bs T pad Cf cf a A CM C' m' ha hA
 Ten modules CentralEdgeRows, CentralEdgeScales, CentralDiagArith, CentralDiagMass, CentralDiagForce, CentralDiagFubini, CentralDiagLag, CentralDiagTime, CentralDiagMeanArith, CentralDiagMean. Central implies r≤rc≤h and ell=r/v (no saturation); hence tc≥tStar. The first two conclusions of central_edges follow deterministically from coef_lists: retained row degree ≤K and total rowD≤K*h/ell², stronger than the required K*(h/ell²+p). The costs U*(1+m), Qr*kappa, Qr*qh/(ell*tc), and Qr*(h/tau)^3 have the strictly positive explicit scale margins checked in central_edge_scales.
 
 The actual full-core repeated-source expectation (central:diag) is proved conditionally and uniformly in the issuing mark: N²*(U/ell)*∫ I(z,w)*coefEnvelope(z,w) dμ(w)≤C L² h. This includes the mean-field term, core transition, and both actual lag cases. It uses ie_pair_real from Part F S2, the sharp elementary weighted mixed minimum min(y³,r³,y³r³/d³)/y²≤4r³/(r+d)², and preserves the opposite-time integration instead of applying a global Cauchy-Schwarz loss. The initial lag contributes log((r+h)/r) and the dyadic lag ≤4h/v; N^-5 lower radius gives the required log bound. All 19 declarations build and pass #print axioms (/tmp/CentralDiagAxioms.lean) with only [propext, Classical.choice, Quot.sound]. No new assumptions or frozen edits. The remaining central_edges steps are the sampled bounded diagonal test and the weighted three-/four-label terms (including shared-source positional restriction).
+
+### P — S5.central_edges CLOSED unconditionally
+
+The sampled diagonal test uses the bounded kernel U I min(1,coefEnvelope/ell), with the full conditional estimate from CentralDiagMean and true visit-row cap. The second edge's amplitude uses min(1,coefEnvelope²/(ell tc)), hence its conditional mean is C L³ q²h/(ell tc). The central receiving list pays incoming edge degrees for every source anchor, not just the retained anchors. The union of the edge, diagonal and visit lists controls both orientations and still uses all original sources.
+
+The near-receiver conditional visit mass has the precise bound C r² H³/v² for H≥h; the first lag uses h rather than tau and the separated lags use the two-time positional estimate. The exact rare-term decomposition accounts for k=j by the bounded diagonal test, the three other repeated-label cases by the near-position triple test, and the two distinct quadruple families (two edges at the same receiver or at opposite receivers) by independent conditional leaves. All tuple estimates are adaptive-mask estimates on the original product sample. The star and cross incidences are controlled by symmetrising just the receiving edge mask; this never removes a source. The explicit power margins imply the claimed strictly positive saving after absorbing logarithms.
+
+All 42 new declarations (41 supporting declarations and the root) in 18 modules build and pass transitive #print axioms (CentralRareAxioms.lean plus CentralEdgesAxioms.lean); standard axioms only, with centralDistinct axiom-free. The frozen central_edges header matches exactly. Neither an open theorem nor a new assumption is used.
+
+Chief: import `ChaosF.Section5.Proofs.CentralEdges` and close:
+```lean
+exact ChaosF.Proofs.central_edges_proof Bs T pad Cf cf a A CM ha hA
+```
+
+Next: the remaining central cubes/defect and linear tests of MidNodes. The noncentral_shell statement permits signed ez; its use of an error budget as a nonnegative remainder needs separate care.
