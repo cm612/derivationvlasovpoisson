@@ -1725,3 +1725,44 @@ A subtle list issue is addressed without strengthening any theorem: a good event
 ### P — 2026-12-25 06:22 UTC: checked central finite-sum assembly and colour fibres
 
 Twelve more independently built/audited declarations, all standard axioms only: CentralCubeInput (the exact two existing positive-test conclusions), CentralCubeSum (finite family interchange and the full cubic/mixed row majorant); MidColumnFibre and MidColumnTests (generic measurable fixed-colour conditional fibre transport, signed variance/relative-mean positive tests on arbitrary finite colour classes); MidPositiveAverage (positive nonlinear colour average with the exact factor eight and a common list, including the bad-colour fraction). The actual central_cube_sum is now checked against the repository definitions, not just the isolated scalar test. Dependency replay reached 1206/1473 at 06:22; further central_cubes modules are next in the replay graph. The root is drafted with no sorry and no frozen changes. The diagonal event for the next linear tests must control the *uncapped* clipped repeated-source price, not merely the frozen min(ell,norm) conclusion when ell<tStar; the new draft keeps the cap min(sqrt(h/p),2*(ell+tStar)) and the uncapped mean. This also handles clipN on tiny shells.
+
+### W1 — 2026-12-25 06:36 UTC — checked scalar and geometric support for step/fine work
+Eight further files are pinned Lean 4.37.0 kernel-checked with `#print axioms` only propext, Classical.choice, Quot.sound. They provide the uniform core derivative envelope, exact partition/fibre identities, grouped restart telescope, polynomial absorption, canonical pair restriction, local four-term restart algebra, and nested clipped interval geometry. Main assembly is drafted but not yet checked: `FrameStepFinal` consumes the exact five StepNodes and contact lists; `FrameFineLocalFromNodes` chooses the fixed predictor/profile/truncation, combines exact Section 6 marker, restart, initial and current tests, selects current sublists, and builds the two-level restart certificates. No frozen statements modified, no claim that the final statements are closed yet. Local full dependency rebuild after overnight workspace loss still running (over 7,300 jobs).
+### P — 2026-12-25 06:34 UTC: central_cubes deterministic common-list proof checked
+
+The pinned replay is finished for the central_cubes dependencies. Eleven further declarations have now built and passed individual transitive axiom checks: CentralCubeCounts (count_caps, near_incidence), CentralCubeFarBound (rowD_split, far_bound), CentralCubeBaseline (baseline), CentralCubeDeterministic (degree, row_cover, off_restrict), CentralCubeTotal (total), CentralCubeOnList (on_list), and CentralCubeAbsorb (absorb). All use exactly [propext, Classical.choice, Quot.sound]. In particular central_cube_on_list verifies both required sums on the common list with the exact kernels and coefficients, before final probability-event intersection; all powers have been absorbed in central_cube_absorb. The remaining root CentralCubeRoot.lean is currently compiling; only its uniform event and common omission list selection remain. No frozen statement changed, no new sorry. The later linear-test diagonal, clipping and fibre geometry have also yielded checked helpers, which will be reported separately after the central root.
+
+### P — 2026-12-25 06:39 UTC: CENTRAL_CUBES ROOT READY (with existing positive-test interface)
+
+Both CentralCubePointAssembly.lean and CentralCubeRoot.lean built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1`. `#print axioms ChaosF.Proofs.central_cube_point_assembly` and `#print axioms ChaosF.Proofs.central_cubes_from_positive` both exactly [propext, Classical.choice, Quot.sound]. Header comparison with the frozen S5.central_cubes after removing the explicit existing `CentralCubePositiveInput` argument is **exact** (whitespace-normalised). No added axiom, sorry, or frozen statement change. This completes the uniform event intersection, common omissions, enlarged light-ball cover, all-source row tests and both central bounds.
+
+Closing term for the frozen wrapper once the existing linear_positive_test is supplied:
+```lean
+  apply Proofs.central_cubes_from_positive χ hχ Bs T pad Cf cf a A CM ha hA
+  obtain ⟨Cp,hCp,mp,hp⟩ := linear_positive_test Bs T pad Cf cf (a+4) A CM (by positivity) hA
+  obtain ⟨dp,hdp,Np,hp'⟩ := hp 1 0
+  refine ⟨Cp,hCp,mp,dp,hdp,Np,?_⟩
+  intro E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  obtain ⟨G,hG,hGw⟩ := hp' E hE hET N hNN hN I hI ht back M hM Q hQ g hg
+  refine ⟨G,hG,?_⟩
+  intro w hw
+  obtain ⟨D,hD,hpos,hdiag,_⟩ := hGw w hw
+  exact ⟨D,hD,hpos,hdiag⟩
+```
+(The root proof itself is checked; this projected wrapper belongs in the node file, which I have not edited.) Next linear_positive_test itself. Its general diagonal cap/mean/event, all-source small and clipped square budgets, seven-coordinate Rademacher common-list guard, fixed-colour signed/positive column moments and measurable fibre/event union, and deterministic recovery with diagonal reinsertion are already independently checked; I will push that batch next and instantiate the actual root.
+
+### P — 2026-12-25 06:41 UTC: 39 further checked declarations for linear_positive_test
+
+Fifteen independently compiled proof modules (pinned Lean, strict implicit flags); all 39 declarations have transitive axiom checks [propext, Classical.choice, Quot.sound]. Names are listed below by module group.
+
+- MidDiagLag/Mean/Weight/Event: effective lag max(r,v) includes ell=1 saturation; conditional uncapped mean, capped actual repeated-source weight (cap min(sqrt(h/p),2*(ell+tStar))), symmetric pair incidence event for all Q. This is stronger than the existing min(ell,norm) diagonal conclusion and also reinserts the actual clipped term in both the signed and positive row.
+- MidSmallSquaresEvent/MidSquareRows/MidClipSquares: all-source small square test, total from the symmetric weighted-row and adaptive tuple budget, clipped per-row/total-square bounds.
+- MidLinearCapScale/MidLinearProbScale: exact U/ell saturation identity, strict all-piece class incidence h N^(-30000 eta), scaled Gram saving N^(-8000 eta), positive mean and pPlus omission scale (saving N^(-10000 eta)).
+- MidLinearColumn/MidPositiveColumnBound/MidLinearGeometry/MidLinearJointFibre/MidLinearUniform: measurable actual partial-row columns, conditional centring and derivative Gram variance, relative-mean positive bound, both column caps, common-list geometry, fixed-colour joint test, uniform list/bad-colour bound.
+- MidLinearColourRecovery: exact signed triple decomposition, positive colour average identification, F0 sum majorant and uncapped diagonal reinsertion.
+
+All modules are new and limited to Section5/Proofs. No root theorem statement was changed. Next instantiate the physical C=g∘centralImpulse, derivative at A'=max(A,derivative-radius), the five already prescribed events, strict polynomial tails and the two bad-colour fractions, yielding the frozen linear_positive_test. The pPlus extension then follows directly from the checked stronger full-coefficient cap.
+
+### P — 2026-12-25 06:50 UTC: fixed-list signed/positive point assembly and final scale checked
+
+Five new modules independently compiled with pinned Lean and strict implicit flags. All nine declarations individually audited with `#print axioms`, exactly [propext, Classical.choice, Quot.sound]: mid_clip_array_sum, mid_linear_point (MidLinearPoint); mid_off_const, mid_linear_crude (MidLinearCrude); mid_linear_tail_scales (MidLinearTailScale); mid_piece_weight_mono, mid_linear_global_Uell, mid_linear_piece_prepared (MidLinearPrepared); mid_linear_final_absorb (MidLinearFinalScale). These combine the common-list colouring guard with both fibre tests, reinstate the actual clipped repeated-source term, prove uniform derivative centring and the enlarged visit-radius comparison, and check the polynomial and exponential absorption for all Q.Ok, not only central pieces. Remaining step for linear_positive_test is physical event/list instantiation and exact frozen root. No frozen statements or other teams' files changed.

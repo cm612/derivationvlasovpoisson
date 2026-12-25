@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.TrpFinal
 public import ChaosF.Section4.Proofs.WtsFinal
 public import ChaosF.Section4.Proofs.PrcNear
 public import ChaosF.Section4.Proofs.PrcDeg
@@ -258,8 +259,8 @@ theorem triple_sum_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf 
       ∀ g : Phase → Phase → ℝ, Measurable (Function.uncurry g) → (∀ z z', g z z' = g z' z) → (∀ z z', |g z z'| ≤ 1) →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N), (D.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∀ S ⊆ Dᶜ, (Sᶜ.card : ℝ) ≤ C' * logScale N ^ m' * pPlus (scH N) N →
-          |I.tripleSum E χ K (E.ε N * powScale (-10350) N) (Step.dFlat N) back g Z S| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+          |I.tripleSum E χ K (E.ε N * powScale (-10350) N) (Step.dFlat N) back g Z S| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.triple_sum_test_proof χ hχ T pad Cf cf a CK ha
 
 end S4
 
