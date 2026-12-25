@@ -2839,3 +2839,10 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 
 `w2_hat_ext_event` uses the exact hatted-offset law to average colours, then transfers the verified joint witness back to the two-stage confidence event. Pinned Lean build and transitive standard-only axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:34 UTC — recover the separated exterior triple sum
+
+`w2_hat_ext_bound` bounds each eligible colour sum using the translated fine-pair test and original physical remainder. The N τ³ sq scaling is exactly the same. Pinned Lean build and transitive standard-only axiom audit passed.
+
