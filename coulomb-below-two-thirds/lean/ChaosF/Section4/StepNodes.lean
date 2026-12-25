@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.PrcNear
 public import ChaosF.Section4.Proofs.PrcDeg
 public import ChaosF.Section4.Proofs.PrcFin
 public import ChaosF.Section4.Proofs.PrcInner
@@ -138,8 +139,8 @@ theorem block_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r
 theorem near_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.InTime T → ∀ back,
       ∃ G : Set (Config N), SampleGood a 1 (productLaw E.f (I.from' back) N) G ∧ ∀ Z ∈ G, ∃ D : Finset (Fin N),
-        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ I.Prices E back (C * logScale N ^ m) Dᶜ Z := by
-  sorry
+        (D.card : ℝ) ≤ C * logScale N ^ m * (likelihoodScale N * (I.h / scH N)) ∧ I.Prices E back (C * logScale N ^ m) Dᶜ Z :=
+  ChaosF.Proofs.near_prices_of T pad Cf cf a ha (ChaosF.Proofs.prc_pairCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_tripleCover T pad Cf cf (a + 1) (by linarith)) (ChaosF.Proofs.prc_degree T pad Cf cf (a + 1) (by linarith))
 
 /-- The strengthened prices on inner steps (L3569-3600). -/
 theorem inner_prices (T pad Cf cf a : ℝ) (ha : 0 < a) :
