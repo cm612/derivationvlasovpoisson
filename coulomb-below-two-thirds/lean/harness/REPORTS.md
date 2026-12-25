@@ -998,3 +998,11 @@ exact signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml
     (S6.coarse_tests P hP Bs T pad Cf cf A hA))
 ```
 This exact term elaborated against the frozen signature. The instantiated replay currently also prints `sorryAx` through the still-open `S6.coarse_tests` node on main. The W2 proof takes that node as an explicit hypothesis and is standard-axiom-only independently of it. No frozen statement or main-branch edit. Continuing with `incr_mean`.
+
+### W2 — The absolute first moment of `incr_mean` (25 December)
+
+On `dot/w2` at `75d07425e`, import `ChaosF.Section7.Proofs.SignedIncrAbsolute`. The helper is
+`signed_incr_absolute_proof P hP Bs T pad Cf cf χ A C m Cl ml`.
+It yields a positive constant and a threshold for the exact first conjunct, with factor `C' * logScale N` and the original conditional pair law. It takes no open node as a hypothesis. The pinned ordinary build of this module passed; the proof prints only `propext`, `Classical.choice`, and `Quot.sound`. The proof distinguishes the restart budget `Cl * logScale N ^ ml` from the coarse budget `C * logScale N ^ m`. The other conjuncts and frozen declaration remain open.
+
+Variance proof-route issue: `signed_incr_derivative_cap Bs hζ` chooses its constant after the core profile ζ, whereas the frozen `incr_mean` chooses its constant before `F` and hence before `F.E.ζ`. The hypotheses do not give a uniform bound on the derivatives of ζ. A uniform version of that auxiliary pointwise projection estimate is false: fix ε=1, a tangential trajectory `Y(t) = (t,r₀,0)` with fixed `r₀ ∈ (3/4,1)`, and smooth monotone cutoffs dropping in a layer of thickness δ just above `r₀`. On a sublayer where the cutoff slope is of order 1/δ, the radial force derivative is of that order, and the trajectory remains in the sublayer for time of order √δ, despite constant unit projection speed. This obstructs the stated proof route, not by itself the actual conditional second-moment statement. No change to the frozen statement.
