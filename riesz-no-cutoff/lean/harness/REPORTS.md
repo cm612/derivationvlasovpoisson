@@ -1312,3 +1312,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:30 UTC — N9 joint truncation actual observables
 
 `mid_tail_sum` and `mid_joint_observable` in MidJointObservable.lean prove half-threshold union control and M7 joint cutoff on P+Z. The outputs include symmetry, measurability, transport differentiability, 2λ supremum, integrability, first-norm contraction and residual ≤e+b(√δP+√δZ). Both actual configuration-cutoff cases now checked with standard axioms. The uniform power bookkeeping and physical input estimates remain.
+
+### Dot P — 2026-12-25 17:33 UTC — N9 compact-uniform minimum budget
+
+`mid_uniform_cutoff_budget` in MidN9Budget.lean proves from the *frozen* ShellMidScaleData, with one constant and threshold for all z∈K, U≤C N^-δ H and L times the selected actual source norm-scale ≤C N^-δ. The latter includes sqrt(h)r^d in the separate T truncation, so no unproved uniformity or exponent slack. Definitions midSourceB, midSourceT, midChosenSource and theorem strictly compiled; all standard axioms.
