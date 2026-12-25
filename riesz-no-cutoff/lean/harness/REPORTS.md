@@ -1512,3 +1512,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:57 UTC — physical fixed-time derivative measurability
 
 `mid_raw_derivative_fixed_measurable` specializes the clamped joint result to actual s∈[0,T], 0≤u≤1, proving measurability of the derivative norm in both phase marks. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:58 UTC — exact derivative row rate assembly
+
+`mid_derivative_row_assembly` combines integrable scalar shell rows C₁ J B^d and C₂ J ν³ B^(1+d) with the true pointwise derivative bound D u R₁ + D ν⁻¹ R₂; gives D max(C₁,C₂) J (u B^d + ν² B^(1+d)) and genuine derivative-norm integrability. This avoids losing ν³ or a power of the cutoff. Strict build and standard axioms.
