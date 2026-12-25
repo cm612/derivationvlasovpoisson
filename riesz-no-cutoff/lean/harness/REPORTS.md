@@ -2025,3 +2025,74 @@ A local Cauchy–Schwarz estimate summed on disjoint measurable cells loses no c
 ### 2026-12-25 19:08 UTC — W2 Part B: Dense/GridDiagonalCompression
 The actual product bump cells have exact squared test norm given by the two bump denominators, yielding the dimension-free retained diagonal estimate. Pinned Lake build and standard-only axiom check passed.
 
+### W1 — 2026-12-25 — heterogeneous reference product law
+
+Exact heterogeneous product density, pair marginals, one-coordinate W replacement; standard axioms. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — uniform variant field and gradient
+
+`w1_variant_field_uniform` and `w1_variant_gradient_dom` prove the actual Vlasov field and one-factor derivative bounds uniform over N, without relying on a uniform score. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant reference factor derivative
+
+`w1_variantQ_path_rate` proves uniform absolute derivative of actual q_t factor along Newton paths bounded by C W(z)(1+|A|), with no uniform score hypothesis. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant replacement force moment
+
+`w1_variant_replacement_moment` proves O(1) for each replacement-weighted actual Newton row budget. This avoids the incorrect population-dependent product comparison factor. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant full product path budget
+
+Actual full-product variant derivative and its O(N) replacement-budget expectation, with no uniform score assumption. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant Newton flow modification
+
+Both regimes of actual K_N flow: globally invertible modification, joint measurability, volume preservation, unchanged law, norm continuity on actual good trajectories. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant affinity pullback
+
+Exact variant affinity pullback for zero and positive cutoffs using globally invertible flow; no likelihood surrogate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — CLOSED full uniform variant affinity modulus
+
+`w1_variant_affinity_transport` and `w1_variant_affinity_modulus` prove the actual finite variant reference modulus on [0,T], for N≥2, 1<α_N≤2, all nonnegative cutoff radii, and both Q choices. No uniform score assumption or additional hypothesis beyond finite datum with at least one phase derivative and the stated kernel range. Proof uses the one-factor W replacement, heterogeneous pair marginals and the true K_N flow volume preservation (regular/singular regimes). Pinned Lean, #print axioms only propext, Classical.choice, Quot.sound. Thus the finite-variant grid selection needs only the actual measurable ensemble and averaged affinity gain, with no extra time-modulus proof obligation.
+
+### W1 — 2026-12-25 — grid selection with local constants
+
+Grid selection allows each realization its own time-modulus constant, avoiding an unwarranted uniform-in-ensemble requirement. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — finite variant selection without modulus hypothesis
+
+`w1_variant_finite_of_polynomial_mean_no_modulus` proves the exact frozen conclusion from a measurable common admissible ensemble and its polynomial averaged gain; no time modulus input remains. Actual averaged gain and construction remain open. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — finite variant effective ensemble reduction
+
+`W1VariantEffectiveEnsemble` states the exact missing analytic common-law effective posterior gain with constants c,c₀ independent of L. `w1_variant_finite_of_effective_ensemble` proves the exact frozen conclusion from it. The entire remainder (regularity, measurability, posterior gain) is explicit, no extra time modulus input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — derivative interpolation for parameter limits
+
+Dimension-free first derivative interpolation from uniform value and Lipschitz derivative, to pass bounded fourth jets to third derivatives of the nonlinear Picard limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — buffered derivative convergence
+
+Dimension-independent derivative Cauchy and derivative-limit estimates on buffered domains from uniform convergence and Lipschitz derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — iterated jet compactness step
+
+One-step iterated derivative convergence from bounded next-next jets on a convex open domain. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — third parameter jets from fourth-jet approximants
+
+`w1_third_jet_limit` proves C³ and preserved first-to-third jet bounds from uniform convergence and bounded fourth jets, on nested buffered boxes. This removes the limiting argument as an analytic obligation; actual parameter-dependent Picard regularity/bounds remain. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — buffered parameter reserve boxes
+
+Fixed bump rescaling preserves the actual datum and gives reserve boxes with dimension-free Euclidean buffer for the third-jet limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — actual Picard approximants and uniform majorant
+
+`CoulombCutoff.w1_exists_leFixedPoint_picard_data` exposes actual Picard density and characteristic iterates, their summable inverse-flow increments and true uniform limit. Crucially the common summable majorant is chosen before the initial datum, given the common envelope and gradient constant. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 19:06 UTC — actual common parameter Picard convergence
+
+`w1_perturb_parameter_picard_data` constructs the actual Picard iterates, with uniform convergence jointly in the full enlarged active parameter box, time and unbounded phase points, to the true classical characteristic. The initial datum is exactly eq:perturb on the reserve box after rescaling bumps, not a surrogate. Pinned Lean and #print axioms only propext, Classical.choice, Quot.sound. Together with `w1_third_jet_limit`, the remaining nonlinear upgrade is now the uniform fourth parameter jet regularity/bounds of these actual approximants.
