@@ -210,3 +210,17 @@ Six nodes closed so far, no new closure. Added Section9/Proofs/LngAApart.lean, L
 The two secondary witness classes give disjoint triples and disjoint quadruples separately. The two tolerances cost K^10 = N^(κ/2), leaving κ/4 for constants after counting. The source estimate uses width K*y, hence K^4, under K*y ≤ D'/4. Occupation on each short interval still takes tracking, displacement, velocity variation and the far bound. C1 is proving source measurability. C2 is partitioning at high speed. C3 needs slab capacities, C4 shifted events, C5 the affine cover, C6 the predictor imports. Full build in progress.
 
 Merged 79c0144b. No umbrella Mathlib imports remain among the Team C proofs. In response to the new orders, the two independently signature-checked OuterNodes terms ready for whole-file testing by the chief are `ChaosF.Proofs.out_far_centred_row χ hχ T pad Cf cf a ha` (OutFarRow) and `ChaosF.Proofs.out_far_centred_ref χ hχ T pad Cf cf a ha` (OutFarRef). The projected virial term for long_regular is `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf` with LngBRegular, LngBStrong and Section3/Proofs/RegSystemVirial. The latter has been checked here only with the exact virial signature as an input. Both predictor and virial dependencies are still building locally. None of these three is counted in the six.
+
+## 2026-12-24 23:45 UTC — centre estimates, occupation loss and affine chord
+
+Six nodes counted. No new node in this push. Added Section9/Proofs/LngACentreGrid, LngACentreMass, LngBOccLoss, LngCBoxHit and Section7/Proofs/OutAffineChord. These five modules built and all nine declarations checked with #print axioms have only propext, Classical.choice and Quot.sound. No open-node hypotheses or local heartbeat increases in this batch. The affine chord argument assumes a touching branch with nonnegative second derivative. The occupation error fits within N^(-3/5). No new statement issue.
+
+Five more closures passed independent comparison and a separate complete-file Lean build with the following terms. The isolated path reused some prior Section 3 and Level 0 objects, so these are pending the current Lake rebuild and are not included here.
+
+* list_pairs uses `ChaosF.Proofs.lngA_list_pairs T pad Cf cf a ha m₀ m κ hκ`.
+* list_forest uses `ChaosF.Proofs.lngA_list_forest T pad Cf cf a ha m₀ m κ hκ`.
+* long_regular uses `ChaosF.Proofs.lngB_regular (ChaosF.Proofs.lngB_strong ChaosF.Proofs.sv_projected_virial) ζ hζ T pad Cf cf`.
+* long_occupation uses `ChaosF.Proofs.lngB_occupation long_regular ζ hζ T pad Cf cf`.
+* bounded_set uses `ChaosF.Proofs.omi_bounded_set m₁` uniformly in the cutoff.
+
+All five had only the three standard axioms in the isolated check. The current build flagged edits during compilation of OmiBounded and LngABoxCost. A second pass is queued. C1 is bounding simultaneous disjoint tuples for the launch tests. C2 is comparing the two exterior cutoffs using pointwise ball counts in the annulus. C3 is proving the strong-group mass bound, then returning to capacities. C4 needs the shift events, C5 the convexity of the sums of top projections, C6 the predictor dependencies. The Section 7 dependency build is still running.
