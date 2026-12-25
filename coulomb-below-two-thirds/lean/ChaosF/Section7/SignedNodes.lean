@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section7.Proofs.CurReceiverRoot
+public import ChaosF.Section7.Proofs.QDerivativeFinal
+public import ChaosF.Section7.Proofs.CurShiftFinal
 public import ChaosF.Section7.Proofs.SignedIncrReceiverFinal
 public import ChaosF.Section7.Proofs.SignedIncrRestoreProof
 public import ChaosF.Section7.Proofs.HatErrStmt
@@ -136,8 +139,8 @@ theorem q_derivatives (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤
       ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ ξ₀ : Fin N → Pos, (∀ l, ‖ξ₀ l‖ ≤ 1) → 0 < F.mult L.I.a (shift Zh ξ₀) i j → ∀ ξ : Fin N → Pos, (∀ l, ‖ξ l‖ ≤ 1) → ∀ t ∈ Icc L.I.b L.T',
         dprime F L χ Zh i j ≤ C' * (gz (-1) N * (scTau N * T0 L)) ∧
         (∀ k ≤ 2, ‖iteratedFDeriv ℝ k (fun x : Pos => Qhat F L χ Zh (shift Zh (Function.update ξ j x)) i j t) (ξ j)‖ ≤ C' * (dprime F L χ Zh i j + dprime F L χ Zh j i)) ∧
-        scTau N * ‖deriv (Qhat F L χ Zh (shift Zh ξ) i j) t‖ ≤ C' * (dprime F L χ Zh i j + dprime F L χ Zh j i) := by
-  sorry
+        scTau N * ‖deriv (Qhat F L χ Zh (shift Zh ξ) i j) t‖ ≤ C' * (dprime F L χ Zh i j + dprime F L χ Zh j i) :=
+  q_derivatives_proof P hP χ hχ Bs T pad Cf cf A hA C m Cl ml
 
 /-- **First moment and signed mean of a frozen increment** (L9060-9128), with `D₀ = d_i' + d_j'`: the first moments of the derivative of the fine force vanish. -/
 theorem incr_mean (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (Cl : ℝ) (ml : ℕ) :
@@ -213,16 +216,16 @@ theorem cur_receivers (hP : P.Ok) (hχ : RadialCutoff χ) (a : ℝ) (ha : 0 < a)
       ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => F.hatLaw N L.I.a) G ∧ ∀ Zh ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ ∀ i, i ∉ O →
         (∀ j, ∀ t ∈ Icc L.I.a L.I.b, ‖Tcur F L χ Zh i j t‖ + L.I.h * ‖deriv (Tcur F L χ Zh i j) t‖ ≤ C * logScale N ^ m * dCur L) ∧
         ∑ k ∈ Finset.univ.erase i, L.I.Bker F.E false (rCur L) (Zh i) (Zh k) ≤ C * logScale N ^ m * (charge N / rCur L ^ 3) ∧
-        ∀ k, ∑ i ∈ (Finset.univ \ O).erase k, L.I.Bker F.E false (rCur L) (Zh i) (Zh k) ≤ C * logScale N ^ m * (charge N / rCur L ^ 3) := by
-  sorry
+        ∀ k, ∑ i ∈ (Finset.univ \ O).erase k, L.I.Bker F.E false (rCur L) (Zh i) (Zh k) ≤ C * logScale N ^ m * (charge N / rCur L ^ 3) :=
+  ChaosF.Proofs.cur_receivers_proof P hP χ hχ Bs T pad Cf cf a ha Cl ml
 
 /-- **From the predictor to the frozen displacement, and removal of the multiplier** (L9738-9815); only the receivers `S` avoid the sources outside `S₀` (L7633). -/
 theorem cur_shift (hP : P.Ok) (hχ : RadialCutoff χ) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; ∀ S₀ : Finset (Fin N), L.I.Prices F.E false (Cl * logScale N ^ ml) S₀ Z → ∀ S ⊆ S₀,
         (∀ i ∈ S, ∀ k, k ∉ S₀ → ∀ u ∈ Icc L.I.a L.I.b, dPlus L.I.h N ≤ ‖(F.rel L.I.a Z i k u).1‖) → ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
-          ∑ i ∈ S \ O, ∑ j ∈ (S \ O).erase i, |F.mult L.I.a Z i j * F.work L.I.a Z (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j| ≤ tiny L c := by
-  sorry
+          ∑ i ∈ S \ O, ∑ j ∈ (S \ O).erase i, |F.mult L.I.a Z i j * F.work L.I.a Z (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j| ≤ tiny L c :=
+  Proofs.cur_shift_proof P hP χ hχ Bs T pad Cf cf a ha Cl ml
 
 /-- **The signed comparison on the current step** (L9817-9880): the frozen displacements against the Vlasov paths. -/
 theorem cur_signed (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
