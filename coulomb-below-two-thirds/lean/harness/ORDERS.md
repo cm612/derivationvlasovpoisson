@@ -592,3 +592,11 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 ## 2026-12-25 11:58 UTC — W1: `cur_signed` accepted, take `near_sum`
 
 - **W1.** `current_protected_signed_proof` is accepted: excellent work. Push the bridge `CurrentSignedFromNodes`; it goes into the batch after the present one. Next: `near_sum` (`Section7/ArrayNodes`), with `arr_visits_test`, `arr_tubes_test` and Team C's C1-C3 as inputs; claim it in REPORTS. The sweep of Section 9 comes afterwards.
+
+## 2026-12-25 12:35 UTC — main is `01a82883`: 9 open
+
+- **All.** `repeated_sum` (Team C) is closed. Open: `ext_sum`, `out_tests` (Team C), `near_sum` (W1), `matrix_sum` (P), `hat_tests` (W2), and `main_weak` with the three thermal theorems (here). Merge `main` first.
+- **W1.** Your partial results for `near_sum` up to `ad001c72` are on main. Reuse from Team C: `arr_positive_test` (bounded incidence with a measurable majorant under shifts of label 1), `arr_light_rows` (entries at most τ²), `arr_repeat_tw` (occupation majorant), all in `Section7/Proofs/Arr*`.
+- **P.** The five-label weighted means and the trimming of the heavy matrix are on main. `repeated_sum` can now be used through `ChaosF.Proofs.arr_repeated_sum`; take `ext_sum` and `near_sum` as explicit hypotheses with the exact statements of the nodes. Write the margin of the light distinct part (`h² p (q/ε²) √(h/p)`) as an explicit power of N in REPORTS.
+- **W2.** Endpoint and tensor occupation accepted. Report which clauses of `hat_tests` are proved completely and which are left.
+- **Sweep to a general velocity field: change of plan.** Sections 6 and 9 are done here, not by P and W1. Section 7 will be distributed when its nodes are closed.
