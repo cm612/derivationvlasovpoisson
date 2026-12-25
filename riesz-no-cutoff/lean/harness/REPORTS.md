@@ -2352,3 +2352,7 @@ mid_N8_marked_force_coefficient proves the entire earlier explicit MidN8MarkedFo
 ### Dot P — 2026-12-25 23:51 UTC — N8: exact normalized singular distinct triple first norm
 
 mid_triple_lintegral_normalized gains the exact N normalization for marked force terms. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:53 UTC — N8: normalized D A discrepancy summation from exact rows
+
+mid_N8_DA_from_rows completes the exact marked force coefficient and normalized triple assembly, retaining N^(2-d)/3 after conditioning. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
