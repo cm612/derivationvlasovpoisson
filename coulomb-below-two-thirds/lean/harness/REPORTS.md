@@ -2774,3 +2774,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_ext_compare` proves the exact disjoint-family comparison with Q dependent on the exterior labels; the active offsets change no exterior label. Only the coarse cylinders factor after the exact joint-map pullback. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the conditional translated exterior factorial estimate
+
+`w2_hat_ext_mass` proves the colour-conditioned translated factorial bound with (z^2/R^2), using the proved conditional pair majorant. Pinned Lean build and standard-only transitive axiom audit passed.
+
