@@ -1958,3 +1958,7 @@ Actual singular field estimate can be applied at each time with its own continuo
 ### W1 — 2026-12-25 20:01 UTC
 
 Smooth joint flow and time-continuous jets on symmetric time window; fixed terminal and clamped inverse maps both covered. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
+
+### W1 — 2026-12-25 20:01 UTC
+
+The checked uniform convergence of actual Picard iterates plus fourth derivative estimates on reserve box now implies exact inverse parameter jet conclusion on the closed doubled box. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
