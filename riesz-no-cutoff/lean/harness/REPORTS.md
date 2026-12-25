@@ -1616,3 +1616,7 @@ Strict Lean; `midSpatialDerivativeBallImpulse`, `mid_derivative_ball_weighted_in
 ### Dot P — 2026-12-25 19:32 UTC — N2 exact force-weighted derivative sums
 
 Strict Lean and standard transitive axioms for `midSpatialDerivativeSum`, `midDerivativeVelocitySum`, `mid_weighted_derivative_sums`. For arbitrary force center ζ, the true shell sums have rows C J c^(-ε) B^(2−α) and C J B^(4−2α), ε>0 arbitrary. Integrability established separately, no fixed N-power loss in estimates.
+
+### Dot P — 2026-12-25 19:33 UTC — N2 exact second-mark derivative
+
+Strict Lean and standard axioms: `mid_centered_second_velocity_derivative` is the negative reversed raw first-mark derivative; independent centering cancels exactly.
