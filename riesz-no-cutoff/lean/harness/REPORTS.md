@@ -2308,3 +2308,7 @@ mid_riesz_observable_rows preserves measurability, C2, all three derivative norm
 ### Dot P — 2026-12-25 23:43 UTC — N9: true particle-path exact single triple cancellation
 
 mid_shifted_triple_transport proves the exact formula along the actual particle flow given joint derivatives and free drift identities, which have separately been discharged for both physical kernels. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:43 UTC — N9: exact normalization of shifted path triple derivative
+
+mid_raw_correction_sum_derivative transfers the individual derivatives through the genuine distinct triple sum, including endpoints, without approximation. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
