@@ -1396,3 +1396,7 @@ MidIProjectionNorm.lean, `mid_i_projection_of_ibp`: exact weighted projection es
 ### Dot P — 2026-12-25 18:11 UTC — scalar second chord
 
 `mid_scalar_second_chord` in MidScalarSecondChord.lean proves the exact second-order Taylor integral of the scalar p kernel along the actual shift, without a displacement-smallness assumption. Strict build, standard axioms. Next use centered A to cancel the linear response in the k projection.
+
+### Dot P — 2026-12-25 18:13 UTC — N4 true k-projection cancellation
+
+`mid_Z_k_of_chord` in MidZK.lean bounds the actual normalized Z kernel's k projection at each i by (C₂² M/(NL))², with the exact centered A and the weighted Hessian chord row M. First-order response cancels exactly, using the scalar second chord and weighted L² projection. The remaining Hessian row majorant is explicit; no displacement restriction or sup-row loss. Strict build and standard axioms.
