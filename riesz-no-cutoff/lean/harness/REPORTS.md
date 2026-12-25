@@ -1932,3 +1932,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:38 UTC — N6 exact nonlinear four-mark row
 
 `mid_N6_remainder_of_rows`: true translated vector Taylor remainder paired with force, under genuine N-fold law, bound E M R²/N² with first Hessian row, squared impulse and force first row; either i or j source. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 21:39 UTC — N6 actual nonlinear remainder
+
+`mid_N6_remainder_actual`: exact true shift A/N and centered inner force, bound C e^(1+d) M L J² B^(2d)/N² per distinct quadruple, where M=(h/r)M₁ is the third primitive derivative row. Only M3 legitimacy and Hessian first row explicit. Both physical N6 pieces now checked; next exact total regrouping. Strict Lean and standard transitive axioms.
