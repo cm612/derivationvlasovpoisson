@@ -2112,3 +2112,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:51 UTC — N7 full N7 moment with exact per-column rate coefficients
 
 `MidN7TotalConditionalRates`: full N7 moment with exact per-column rate coefficients; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:52 UTC — N7 exact associated four-mark product integral
+
+`MidQuadAssocIntegral`: exact associated four-mark product integral; strict Lean and standard transitive axioms.
