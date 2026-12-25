@@ -1920,3 +1920,6 @@ Integrated continuous majorant without assuming continuous derivative. Pinned Le
 ### W1 — 2026-12-25 — uniform variant force moment
 
 `w1_variant_force_row` proves a single first-force moment bound for the actual Q_t of any finite variant datum, uniform in N, α∈(1,2], ρ≥0, both reference choices and time. Includes Borel norm and the Coulomb+1 pointwise majorant, no assumption of uniform score or field constants. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### 2026-12-25 18:43 UTC — W2 Dense: JointProfileDensity
+Uniform evolved log-density continuity and joint continuity on the actual profile/time/phase product, with no second-countability assumption on the Fréchet profile space. Pinned Lake build and standard-only axiom check passed.
