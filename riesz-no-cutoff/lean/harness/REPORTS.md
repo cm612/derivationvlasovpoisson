@@ -1441,3 +1441,6 @@ Uniform initial normalized score pair on the entire bounded CbSmoothProfile fami
 
 ### 2026-12-25 17:43 UTC — W2 Dense: Scale
 Actual R_N bounds and grid projection cost at log m <= R_N/6. Pinned Lake build passed; all public declarations audited with only standard axioms.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallGain
+Dimension-free positive-part gain from the exact missing kinetic premises: off-diagonal HS-square >= c*t*xi^6*log m and diagonal/error HS-square <= C*t*xi^7*log m+K; no t-dependent choice of xi. Pinned Lake build passed; all public declarations audited with only standard axioms.
