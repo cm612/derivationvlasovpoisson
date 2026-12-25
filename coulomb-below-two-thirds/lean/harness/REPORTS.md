@@ -2704,3 +2704,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_index` records an exact equality with the three-label test and unchanged physical price. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — split the translated direct term at the matrix threshold
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_split` keeps the positive Ww factor and separates light row mass from heavy columns at τ². Pinned build and transitive standard-axiom audit passed.
+
