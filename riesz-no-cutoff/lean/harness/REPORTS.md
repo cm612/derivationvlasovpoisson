@@ -1292,3 +1292,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:19 UTC — N8 mutual outer term
 
 `mid_N8_mutual` in MidN8Mutual.lean proves squared L² ≤960[C(U+N^-3/2 M₂ C₂ B^(-2+d))]² from explicit full/proper projection rows. Only the full kernel uses the pointwise outer-force bound, and the others retain the N4 weighted row powers. Exact square-root and rpow comparisons, strict build, standard axioms. Physical weighted rows remain contingent on Team B N2 and the derivative envelopes.
+
+### Dot P — 2026-12-25 17:21 UTC — N9 exact tail inequalities
+
+`mid_tail_cs`, `mid_tail_second` in MidTailCS.lean prove the exceptional event Cauchy–Schwarz bound B√δ and quadratic Markov bound B²/λ² on any probability law without pointwise boundedness of the test. These are the two truncation estimates with no loss besides the inverse threshold. Strict build and both audits standard axioms.
