@@ -61,6 +61,8 @@ public import RieszChaos.ProofsB.S5.Local.S5LocalGoodChain
 public import RieszChaos.ProofsB.S5.Local.S5LocalRateArith
 public import RieszChaos.ProofsB.S5.Local.S5LocalSmallness
 public import RieszChaos.ProofsB.S5.Local.S5LocalDiffStep
+public import RieszChaos.ProofsB.S5.Local.S5IndependentDerivExplicit
+public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepTelescoping
 public import RieszChaos.ProofsB.S5.S5InverseToolkit
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
