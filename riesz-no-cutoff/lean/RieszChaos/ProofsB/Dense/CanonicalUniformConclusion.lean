@@ -2,6 +2,7 @@ module
 
 public import RieszChaos.ProofsB.Dense.CanonicalConclusion
 public import RieszChaos.ProofsB.Dense.UniformProfileContinuity
+public import RieszChaos.ProofsB.Dense.ObservedTimeMeasurable
 
 /-! # Dense category and random conclusions with dynamical a priori bounds -/
 
@@ -87,6 +88,48 @@ theorem dense_canonical_uniform_conclusions
       (fun N c i=>hpoint N c (τ i) (hD (hτ ▸ mem_range_self i))) ?_ hmeas hdec
     intro j N c
     exact dense_clipped_time_continuity A T _ (Real.exp_nonneg _)
+      (fun u t=>denseProfileAffinity k Y u N c t) (fun u _=>dense_profile_affinity_nonneg k Y u N c)
+      (fun u hu=>hmeas u hu N c) (hpoint N c)
+  · exact dense_random_from_affinity_decay hD hk (hr.mono fun _ h=>lt_of_lt_of_le zero_lt_one h)
+      hdata' hdec
+
+/-- On the observation window the exact time measurability is automatic. -/
+theorem dense_canonical_uniform_conclusions_on_window
+    {A T : ℝ} {D : Set ℝ} {X : CbSmoothProfile → FixedDatumRaw}
+    (hA : 0 ≤ A) (k : ℕ → ℕ) (r : ℕ → ℝ) (hk : ∀ N, k N ≤ N)
+    (hr : ∀ᶠ N in atTop, 1 ≤ r N)
+    (τ : ℕ → ℝ) (hτ : range τ = D) (hD : D⊆Ioc (0:ℝ) T) (hcD : D.Countable)
+    (hdata : ∀ u∈profileOA (A+1), IsSmoothFixedDatum T (X u))
+    (hinit : ∀ u∈profileOA A, fixedDatumInitial (X u) = normalizedExpDensity u)
+    (B : DenseCommonFrameBounds A T X)
+    (hlocal : DenseLocalAffinityInput A T k r D (denseCanonicalDatum ∘ X)) :
+    CorDenseDenseGdelta T k r D X A ∧ CorDenseRandomPerturbation T k r D X A := by
+  let Y := denseCanonicalDatum ∘ X
+  have hd (u : CbSmoothProfile) (hu : u∈profileOA A) : IsSmoothFixedDatum T (X u) :=
+    hdata u ((show cbNorm16 u < A from hu).trans (by linarith))
+  have hdata' : ∀ u∈profileOA (A+1), IsSmoothFixedDatum T (Y u) :=
+    fun u hu=>dense_canonical_datum_smooth (hdata u hu)
+  have hpoint (N : ℕ) (c : FixedQChoice) (t : ℝ) (ht : t∈Ioc (0:ℝ) T) :
+      ContinuousOn (fun u=>denseProfileAffinity k Y u N c t) (profileOA A) := by
+    by_cases hN : 1 ≤ N
+    · exact dense_canonical_affinity_continuity_of_uniform_frame hA hN ⟨ht.1.le,ht.2⟩
+        k (hk N) X hd hinit B c
+    · have hN' : N=0 := by omega
+      subst N
+      exact dense_canonical_affinity_zero_cont ⟨ht.1.le,ht.2⟩ k (hk 0) X hd c
+  have hmeas (u : CbSmoothProfile) (hu : u∈profileOA A) (N : ℕ) (c : FixedQChoice) :
+      AEMeasurable (denseProfileAffinity k Y u N c) (volume.restrict (Ioc (0:ℝ) T)) := by
+    have hx := dense_canonical_datum_smooth (hd u hu)
+    have hm := dense_observed_affinity_measurableOn hx N (k N) c
+    have hM : AEMeasurable (denseProfileAffinity k Y u N c) (volume.restrict (fixedTimeInterval T)) :=
+      aemeasurable_restrict_of_measurable_subtype measurableSet_Icc hm
+    exact hM.mono_measure (Measure.restrict_mono Ioc_subset_Icc_self le_rfl)
+  have hdec := dense_scaled_decay_from_affinity_averages hcD hlocal
+  refine dense_canonical_conclusions_transfer hdata ?_ ?_
+  · apply dense_category_from_affinity_decay_on_times_ae τ hτ hD hk hr hdata'
+      (fun N c i=>hpoint N c (τ i) (hD (hτ ▸ mem_range_self i))) ?_ hmeas hdec
+    intro j N c
+    exact dense_clipped_time_continuity_ae A T _ (Real.exp_nonneg _)
       (fun u t=>denseProfileAffinity k Y u N c t) (fun u _=>dense_profile_affinity_nonneg k Y u N c)
       (fun u hu=>hmeas u hu N c) (hpoint N c)
   · exact dense_random_from_affinity_decay hD hk (hr.mono fun _ h=>lt_of_lt_of_le zero_lt_one h)
