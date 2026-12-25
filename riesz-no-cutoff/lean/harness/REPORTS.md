@@ -1898,3 +1898,7 @@ Actual velocity integrated marginal has jointly time-continuous parameter-positi
 ### W1 — 2026-12-25 19:50 UTC
 
 Actual singular Coulomb convolution has jointly time-continuous parameter-position jets at same order, locally dominated using translated spatial weight. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Local compact time/phase-neighbourhood dominance supplies exact backward variational inequality without entering the numerical estimates. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
