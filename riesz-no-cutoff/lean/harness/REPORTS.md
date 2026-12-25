@@ -1168,3 +1168,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:22 UTC — N6/N8 finite L¹ tuple counting
 
 `mid_tuple_sum_l1` in MidFiniteL1.lean proves the triangle estimate for all n-tuples of finite N, including extensions by zero on coincidences: ∫|Σ F|≤N^n M given each individual L¹≤M. Exact combinatorial coefficient, strict module and standard axioms. Conditional inner-force proof in nonnegative-integral formulation in progress.
+
+### Dot P — 2026-12-25 16:24 UTC — N6 condition on frozen labels
+
+`mid_conditional_centered_lintegral` in MidConditionalEnnreal.lean: E[F(y)‖Σₖ A(y,Zₖ)‖]≤√n R E[F(y)] for independent remaining coordinates and nonnegative arbitrary measurable frozen coefficient F (unbounded is allowed). Exact square-root gain, standard axioms. The unsuccessful real-integral variant was replaced by this stronger nonnegative-integral theorem, not a hypothesis. Strict Lean build passes. Next assemble inner-force scale using actual product reindexing.
