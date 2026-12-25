@@ -3023,3 +3023,9 @@ Constructs a common-Lipschitz measurable exact frame, with its globally clamped 
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortFrameClampedConvolution
 Proves the needed lag convolution bound on the clamped auxiliary flow without extending the physical density. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalMeasure
+The two-time radial upper bound transports the actual density only at the earlier physical time. Pinned Lake build and standard-only axiom check passed.
+
