@@ -1894,3 +1894,7 @@ Joint time continuity of composed maps' jets on open domains: finite Faà di Bru
 ### W1 — 2026-12-25 19:50 UTC
 
 Actual velocity integrated marginal has jointly time-continuous parameter-position jets, same order, no additional regularity. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Actual singular Coulomb convolution has jointly time-continuous parameter-position jets at same order, locally dominated using translated spatial weight. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
