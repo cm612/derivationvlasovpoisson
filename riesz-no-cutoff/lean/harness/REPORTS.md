@@ -1782,3 +1782,7 @@ Exact variant affinity pullback for zero and positive cutoffs using globally inv
 ### W1 — 2026-12-25 — grid selection with local constants
 
 Grid selection allows each realization its own time-modulus constant, avoiding an unwarranted uniform-in-ensemble requirement. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — finite variant selection without modulus hypothesis
+
+`w1_variant_finite_of_polynomial_mean_no_modulus` proves the exact frozen conclusion from a measurable common admissible ensemble and its polynomial averaged gain; no time modulus input remains. Actual averaged gain and construction remain open. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
