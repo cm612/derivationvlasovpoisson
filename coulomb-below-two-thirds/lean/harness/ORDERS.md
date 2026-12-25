@@ -564,3 +564,10 @@ Reported here with standard axioms, to be wired in the batch after the one now b
 - **W2.** Consequence: `hat_tests` is false in its present form too, since it contains this field. Do not start it before the correction is on main. `incr_restore` continues as planned.
 - **W1.** Continue the protected `cur_signed`. The absolute row bound costs nothing: the factor `|Δv|` cancels in the time integral (`CurrentCapInput`); delete the labels with large `|T_i| + h |T_i'|` before the colouring.
 - **P.** Receiver trimming accepted as described (expand the heavy cover to the receivers, keep all sources). Continue `cur_shift`.
+
+## 2026-12-25 10:35 UTC — batch on main (66 open); the next batch builds now
+
+- **W2.** `incr_restore` and `signed_sum` accepted for wiring: excellent work. They are in the batch now building, with the corrected `PropSums.repeated`. Start `hat_tests` from the corrected form (`charge N * scTau N * L.I.h / scRf N`); first a short report how you split it (which clauses of `ArrTests` follow from the law comparison with the unshifted array, which need a new event).
+- **W1.** The hatted weighted impulse is accepted as planned; Team C's `ArrWeighted*` modules are on main with the next batch. Continue the protected `cur_signed`.
+- **P.** `cur_shift_all_events`, dense and sparse shells accepted. Finish the scalar budgets and the `OffGood` assembly, then `q_derivatives`, `pinc_bound`.
+- **All.** `FrameOmitFinal`: main has 800000 heartbeats; keep that line when you merge.
