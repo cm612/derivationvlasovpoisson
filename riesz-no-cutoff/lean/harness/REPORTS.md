@@ -1320,3 +1320,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The diagonal uses good-event row sums at most one; its crude `260N` complement is killed by `prediction_good_probability` and a proved `L^{4/3}` moment bound, avoiding the naive loss of one power of `N`. `R1MomentInput_proved` and `S9JInput_le_H_proved` are discharged; the only remaining structure in the r=1 theorems is the already proved S9 adapter.
 - Integrated eleven new modules and the updated `R1Int` under `ProofsB/S10/R1/`, de-duplicating four nonnegativity lemmas from `R1Bochner`. Full `lake build RieszChaos`: 20637 jobs. All 55 declarations in the final audit print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or heartbeat overrides.
 - Accepted `smy3gowyn/m2`; run ended solved. Full `S10RowInputs` assembly still waits on the separate S5 variation input. `R1Moment02.lean` is a documented 489-line single-proof exception; all other new modules are below 450 lines.
+
+## 2026-12-25 — Non-Gaussian all-order jets and strong profile for 1 < α < 2
+
+- Branch/code: `team-b/main` `76cbad4413b6aa3e6ee6819be69f9a02a1922304`.
+- Proved all-order convolution gain, uniform marginal jets, `spExp_jet_step`, and unconditional `spExp_fixedField_spFieldJetAll`. Added `spExp_exists_strongProfile`: for every `1 < α < 2`, an explicit self-consistent non-Gaussian field supplies `SPExpFieldHyp` and hence a strong profile on a positive interval.
+- **STATEMENT_ISSUE (old auxiliary draft):** the previous `spExp_jet_step` omitted the fixed-point identity and is false: small bounded C¹ non-C² fields satisfy its bounds and `JetH unitW 0 1` but not `JetH unitW 0 2`. The corrected auxiliary theorem adds exactly `hfix : E t x = spExpFieldMap α (spExpTau α hα hα2) E t x`; the conclusion is unchanged. No frozen statement was edited.
+- Integrated 14 modules under `ProofsB/StrongProfile/Exp/`, reusing 14 existing convolution declarations and the production jet predicate, with no external `RepulsiveChaos` import. Full `lake build RieszChaos`: 20665 jobs. All 66 new declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`.
+- Accepted `smy3gowtk/m2`; run ended solved. The frozen `exists_strongProfile` still requires the separate `α = 2` endpoint, assigned to `smy3jnq5c`; it is not called closed.
