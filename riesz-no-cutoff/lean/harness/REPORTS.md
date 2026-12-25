@@ -1685,3 +1685,6 @@ Uniform summable bounds on every derivative norm give a continuous common profil
 
 ### 2026-12-25 17:54 UTC — W2 Dense: CanonicalFlow
 Riesz paths agree off collisions, so actual particle and marginal laws are invariant under the allowed totalisations. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: CanonicalDatum
+Use one canonical Newton flow for every parameter without changing subsequential likelihood events for the original datum. Pinned Lake build and standard-only axiom check passed.
