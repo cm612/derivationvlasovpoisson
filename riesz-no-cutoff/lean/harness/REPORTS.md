@@ -1930,3 +1930,7 @@ Joint Vlasov phase field has smoothness, timed jet continuity and same-order nor
 ### W1 — 2026-12-25 19:58 UTC
 
 First variational estimate for an actual frozen-parameter characteristic is inhomogeneous in the previous field's joint derivative and has only physical phase derivative as Gronwall coefficient. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 19:58 UTC
+
+Top-order actual characteristic variational estimate is linear in previous force top derivative, with lower jets priced by their common bound. Exact terminal-map higher derivatives vanish. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
