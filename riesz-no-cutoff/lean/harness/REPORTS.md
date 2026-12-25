@@ -1730,3 +1730,7 @@ Exact product relative derivative and actual pure/mixture reference path rate. P
 ### W1 — 2026-12-25 — derivative occupation majorant
 
 Integrated continuous majorant without assuming continuous derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — linear N reference force budget
+
+`w1_forceBudget_reference` proves the actual ordered force-budget expectation at most C N, by the iid pair marginal and uniform force row. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
