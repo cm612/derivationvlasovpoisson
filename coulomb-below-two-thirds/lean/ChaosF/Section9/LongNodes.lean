@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section9.Proofs.LngCLongModerate
+public import ChaosF.Section9.Proofs.LngCLongPush
 public import ChaosF.Section9.Proofs.LngBLongCompare
 public import ChaosF.Section9.Proofs.LngCLongConclusion
 public import ChaosF.Section9.Proofs.LngBLongInherited
@@ -247,16 +249,16 @@ theorem long_push (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : 
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
           ∃ (Ex : Finset (Fin N)) (Aux : Finset Pos) (lists : Finset (VisitTest × ℝ)), (Ex.card : ℝ) ≤ θ * D.k ∧ (Aux.card : ℝ) ≤ θ * D.k ∧ (∀ v ∈ Aux, ‖v‖ ≤ (N : ℝ) ^ P.m) ∧ ForestLists P D lists ∧
-            ∀ i < H.len, i < n → ByTrigger D H i → grp D (H.rep i) ⊆ Ex ∨ ∃ j ∈ grp D (H.rep i), ∃ v, Qual P D lists j v ∧ (v ∈ Aux ∨ ∃ l ∈ before D H i, v = (D.γ 0 l).2) := by
-  sorry
+            ∀ i < H.len, i < n → ByTrigger D H i → grp D (H.rep i) ⊆ Ex ∨ ∃ j ∈ grp D (H.rep i), ∃ v, Qual P D lists j v ∧ (v ∈ Aux ∨ ∃ l ∈ before D H i, v = (D.γ 0 l).2) :=
+  ChaosF.Proofs.lngC_long_push long_targets ζ hζ T pad Cf cf r hr
 
 /-- **`macro:moderate`** (L11034-11120): the number of labels whose impulse from other groups reaches `D'`, for `N^{-δ} H ≤ D' ≤ D`. -/
 theorem long_moderate (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ 𝒵₀ : Finset ℝ, (∀ x ∈ 𝒵₀, 0 < x) ∧ ∀ P : Pm, P.Big m₁ κ₀ 𝒵₀ → ∃ δ : ℝ, 0 < δ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t → ∀ D' ∈ Icc (sc (eH - δ) N) (sc xD N),
-          ((live D.O fun i => D' ≤ imp D H t i).card : ℝ) ≤ C * (D.k * (sc xD N / D')) := by
-  sorry
+          ((live D.O fun i => D' ≤ imp D H t i).card : ℝ) ≤ C * (D.k * (sc xD N / D')) :=
+  ChaosF.Proofs.lngC_long_moderate long_targets ζ hζ T pad Cf cf r hr
 
 /-- **Conclusion on a long interval** (L11012-11032, L11122-11150): the stop is not reached, the final set has at most `k` labels, its exterior impulse is `O(k T')`, and the deferred terms are smaller by a power. -/
 theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :

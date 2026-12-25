@@ -1,6 +1,7 @@
 module
 
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
+public import RieszChaos.ProofsB.ECM1OperatorsClosed
 public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.Soft.ExactCoulombDefs
 public import RieszChaos.Soft.Setup
@@ -83,8 +84,8 @@ exact profile and the interval `[0,T0]`; it is not proved here. -/
 theorem exists_exactCoulombOperators {σ T0 : ℝ} {χ : ℝ → ℝ}
     {f : ℝ → Phase → ℝ} (hb : ExactCoulombBase σ T0 χ f)
     {Φ : ℝ → ℝ → Phase → Phase} (hΦ : IsSoftVlasovFrameOn T0 f Φ) :
-    Nonempty (ExactCoulombOperators T0 f χ σ Φ) := by
-  sorry
+    Nonempty (ExactCoulombOperators T0 f χ σ Φ) :=
+  RieszChaos.exists_exactCoulombOperators_proof hb hΦ
 
 /-- **OPEN analytic node (exact-Coulomb identity, TeX 3356–3366).**  For
 every fixed horizon `T ∈ (0,T0]` (in particular the `T` of `theorem_soft`),

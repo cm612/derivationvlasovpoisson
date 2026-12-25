@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.Mixed
+public import ChaosF.Section4.Proofs.RunFinal
 public import ChaosF.Section4.Proofs.FrameNearWork
 public import ChaosF.Section4.Proofs.FrameStopRemoved
 public import ChaosF.Section4.Proofs.FrameSmoothScale
@@ -57,8 +59,8 @@ theorem smoothed_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) :
 /-- **Section 3**: on all blocks there are omitted sets and histories with the conclusions of Section 3. -/
 theorem run_exists (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) :
     ∃ r : RunConst, r.Pos ∧ ∃ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
-      Tested (N := N) E a mt fun Z te => ∃ R : Run N, R.Valid E Z te pad Cf cf r := by
-  sorry
+      Tested (N := N) E a mt fun Z te => ∃ R : Run N, R.Valid E Z te pad Cf cf r :=
+  ChaosF.Proofs.run_exists_of ζ hζ T pad Cf cf a ha (fun m₀ m₁ => S3.block_conclusion ζ hζ T pad Cf cf m₀ m₁)
 
 /-! ## Section 4 -/
 

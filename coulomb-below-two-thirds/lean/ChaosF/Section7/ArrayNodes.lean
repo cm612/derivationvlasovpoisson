@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.ArrProbeDisjoint
 public import ChaosF.Section7.Proofs.TwoVisit
 public import ChaosF.Section7.Proofs.OverlapVisit
 public import ChaosF.Section7.Proofs.TupleTrim
@@ -39,8 +40,8 @@ theorem probe_disjoint (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ
             ‖(F.E.φ t (L.I.from' back) (w 0) - F.E.φ t (L.I.from' back) (w 1)).1‖ ≤ 20 * scRf N} ≤ ENNReal.ofReal m →
       ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ k : ℕ,
         productLaw F.E.f (L.I.from' back) N {Z | ∃ M : Fin k → Fin (n + 2) → Fin N, Function.Injective (Function.uncurry M) ∧
-          ∀ e, Fine F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') (M e 0) (M e 1) ∧ Q fun r => Z (M e r)} ≤ ENNReal.ofReal ((C * (z / scRf N) ^ 2 * m) ^ k / k.factorial) := by
-  sorry
+          ∀ e, Fine F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') (M e 0) (M e 1) ∧ Q fun r => Z (M e r)} ≤ ENNReal.ofReal ((C * (z / scRf N) ^ 2 * m) ^ k / k.factorial) :=
+  ChaosF.Proofs.arr_probe_disjoint P hP Bs T pad Cf cf κ hκ n
 
 /-- **Visits to two given paths on the two sides of an end of the step** (L7690-7760): for `v ≤ h w` and `y ≤ τ u`, the mark `k` passes a given path `w₁` within `v` at relative speed `≤ w` during the step and a given path `w₂` within `y`
 at relative speed `≤ u` during the rest of `[α, θ]` with probability `≤ C min(y,v)² max(y,v) w² u`. -/

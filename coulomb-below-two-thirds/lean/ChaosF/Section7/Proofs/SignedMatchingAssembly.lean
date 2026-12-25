@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Section7.SignedNodes
+public import ChaosF.Section7.OuterRestartDefs
 public import ChaosF.Section7.Proofs.SignedCoverScale
 public import ChaosF.Section7.Proofs.SignedSuffixEncounter
 
