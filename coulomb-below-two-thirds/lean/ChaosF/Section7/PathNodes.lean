@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.PthOmittedThird
 public import ChaosF.Section7.Proofs.PthMultExcess
 public import ChaosF.Section7.Proofs.PthOmittedStep
 public import ChaosF.Section7.Proofs.PthSuffixCompare
@@ -101,8 +102,8 @@ theorem omitted_miss (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad 
 /-- **Omitted sources at the third label, inside `δ_k`** (L7955-7998), with `L₀ = N^{0.02}`: dense shells by the columns and `missplus`; on sparse shells the pairs adjacent to a source `k` within `2h` of an omitted path are dropped. -/
 theorem omitted_third (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c S₀ S =>
     SmallUpTo F L Z U κ K c' Λ₂ c S fun back _ i j => scTau N * ∑ k ∈ (S.erase i).erase j, Tw F L back (Z (L.I.from' back)) (Icc F.α F.θ) i k *
-      ∑ back' : Bool, L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back' S₀ k := by
-  sorry
+      ∑ back' : Bool, L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back' S₀ k :=
+  ChaosF.Proofs.pth_omitted_third P Bs T pad Cf cf χ hP hχ
 
 /-! ## Propagation of the step errors -/
 
