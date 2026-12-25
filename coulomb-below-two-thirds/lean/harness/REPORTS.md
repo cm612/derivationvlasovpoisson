@@ -2655,3 +2655,10 @@ W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their com
 
 `w2_hat_assemble_conditional` now takes the matrix field on the exact frozen `RList` and retained-set premises. This permits the direct use of P's matrix theorem without assuming a stronger array statement. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — StrongEdges integrated
+
+`w2_hat_tests_with_strong` has the frozen `hat_tests` conclusion with the outstanding propagation, marker and exterior inputs explicit. It uses the completed unconditional `w2_hat_strong_edges`, including the small-partner margin; no change to SignedNodes. Pinned Lean and standard axioms checked.
+
