@@ -2676,3 +2676,10 @@ W2: after W1's fields are available, call `hat_matrix_mat_of_prior` on their com
 
 `w2_hat_tests_with_matrix` obtains the exact frozen conclusion from W1's four propagation clauses, Team C's four remaining MarkSums fields and the translated OutTests. Both the StrongEdges and distinct PropSums.mat premises have been eliminated. No SignedNodes edit. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the constant-error scale arithmetic
+
+`hat_tests_constant_clause` obtains the exact exterior constant error from the translated positive weighted pair/row budget, with exponent 1000 eta in tiny. The weighted pair/row budget is explicit; this is not an OutTests witness. Pinned Lean build and transitive standard-axiom audit passed.
+
