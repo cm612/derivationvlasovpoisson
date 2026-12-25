@@ -1164,3 +1164,20 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated 15 modules under `ProofsB/N2Force/`; split the two multi-proof oversized sources at checked declaration boundaries and kept the final single-proof assembly intact.
 - Checks: independent clean strict rebuild of all 13 new sources, production strict build, and full `lake build RieszChaos`: 20243 jobs. All 54 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The 116-module final closure excludes `Estimates/Mid`.
 - Accepted `smy3a83q9/m1`; run ended solved. N2's assigned row/derivative/force-weighted components are now complete. This does not prove `lemma_mid`; N3–N9 remain reserved and were not started.
+
+
+## 2026-12-25 — S9 spatial-shell input CLOSED
+
+- Branch/code: `team-b/main` `e2311686368bd3a567420c0804015d297c4880f6`.
+- Proved `micJSpatialShellBound_proved`, constructing exactly `MicJSpatialShellBound` uniformly over both sign rows/radii, `s∈[0,T]`, `z`, `ζ`, with arbitrary `N^η` loss. Also proved `micJSpatialShellBound_proved_of_maxSubcriticalAlpha` for the paper range.
+- The argument uses `shl_M2_weighted`, the inner-ball/dyadic-shell/far-tail cover, explicit offset integral bounds for `d>0` and `d=0`, and shellJ/log absorption without a fixed power loss.
+- Integrated five modules under `ProofsB/S9/`. Independent clean strict rebuild, production strict build, and full `lake build RieszChaos`: 20259 jobs. All 19 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. The only heartbeat override is declaration-local 600000.
+- Accepted `smy3b7wuk/m1`. Full `eq:J` remains conditional only on `MicJVelocityShellBound`; `smy3b7wuk/m2` continues that coordinate-change estimate.
+
+## 2026-12-25 — Non-Gaussian higher-log/score control and profile assembly CLOSED conditionally
+
+- Branch/code: `team-b/main` `e2311686368bd3a567420c0804015d297c4880f6`.
+- Proved positive-order jet composition, `spExpTransDens_uniformLogDerivativeBounds_of_jet`, `spExpTransDens_uniformBoundedLipschitzScore_of_jet`, the four-local-bound assembly, and the dilation theorems `spExp_strongProfile_of_fieldJet`, `spExp_strongProfile_of_fieldHyp`, and `spExp_exists_strongProfile_of_existsFieldHyp`.
+- `SPExpFieldHyp` is the exact remaining interface: short-time bounded Lipschitz C¹ self-consistency plus `SpExpFieldJetAll`. Helper lemmas derive the transport continuity/differentiability inputs from that jet. No Gaussian witness or `spExp_exists_local_strongSolution` sorry is used.
+- Integrated three modules under `ProofsB/StrongProfile/Exp/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20259 jobs. All 15 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3ccba7/m2`. Strong-profile existence now waits only on `smy3ccba7/m1`'s self-consistent all-order field bootstrap (and separately `α=2`).
