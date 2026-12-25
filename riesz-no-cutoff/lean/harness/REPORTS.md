@@ -1179,3 +1179,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:53 UTC — information matrices: EncounterRadii
 
 `infoGram_encounter_radii` counts at least log(m)/(4 log 16) admissible geometric scales and `infoGram_log_time_cutoff` handles the required inverse-logarithmic time cutoff. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
+
+### W2 — 2026-12-25 15:53 UTC — information matrices: EncounterAggregate
+
+`infoGram_encounter_aggregate` sums disjoint lattice-entry contributions at all admissible scales. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only.
