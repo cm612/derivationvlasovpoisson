@@ -2316,3 +2316,7 @@ mid_raw_correction_sum_derivative transfers the individual derivatives through t
 ### Dot P — 2026-12-25 23:47 UTC — N9: full physical shifted transport residual identity
 
 mid_raw_shifted_residual now proves the exact D_N Z+T identity for the actual clamped primitive and impulse, actual characteristic and particle flows, with all regularity and derivative computations discharged. The theorem is unconditional under the existing frozen profile/frame/flow hypotheses. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:48 UTC — N8: true soft outer force including transition
+
+mid_mutual_soft_outer_facts retains the soft cutoff transition in K^B, with the same exact pointwise and weighted-force bounds. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
