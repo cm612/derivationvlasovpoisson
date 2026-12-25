@@ -3065,3 +3065,8 @@ Uniform parameter curvature turns actual one-sided difference quotients into joi
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/PhaseJetFromJointRank
 Uniform rescaled joint Picard jets yield actual phase-only limit jets without a power of the lattice frequency. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: Dense/PerturbFamilyWithPhaseJets
+The nonlinear perturbation family retains uniform phase-only inverse jets without a lattice-frequency loss. Pinned Lake build and standard-only axiom check passed.
+
