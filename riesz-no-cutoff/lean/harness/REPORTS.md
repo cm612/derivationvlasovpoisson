@@ -4379,3 +4379,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantJGridEntry.lean` — exact true integrated generator grid entry. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantFisherGap.lean` — matrix lower bound from the covariance remainder. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantInitialGram.lean` — centered grid initial Fisher spectral comparison. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
