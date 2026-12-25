@@ -1538,3 +1538,6 @@ Single local perturbation law: fixed-time summability of expected rescaled actua
 
 ### 2026-12-25 17:35 UTC — W2: Dense/CategoryFromAffinity
 The residual conclusion follows directly from affinity continuity and local scaled decay by open tests and Baire, no time-continuity/atom condition on event probabilities. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/FromAffinityInputs
+Exact corollary_dense conclusion from `DenseAffinityAnalyticInput`, replacing separate probability-event certificates by the common actual marginal affinity package. Analytic continuity and posterior-family construction remain hypotheses. Pinned Lake build and standard-only axiom checks passed.
