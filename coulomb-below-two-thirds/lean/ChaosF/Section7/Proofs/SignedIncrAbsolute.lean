@@ -9,7 +9,8 @@ public import ChaosF.Section7.Proofs.SignedCoverBudgets
 public import ChaosF.Section7.Proofs.SignedIncrOffsetDensity
 public import ChaosF.Section6.Proofs.RestoreLogScale
 public import ChaosF.Section6.Proofs.FrozenMeanConcreteJets
-public import ChaosF.Section7.SignedNodes
+public import ChaosF.Section7.Proofs.SignedWeights
+public import ChaosF.Section7.OuterRestartDefs
 
 @[expose] public section
 namespace ChaosF.S7

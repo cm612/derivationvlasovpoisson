@@ -1868,3 +1868,271 @@ Three additional independent modules checked in pinned Lean 4.37.0 with strict `
 - `CurReceiverCubeMass.lean`: `curCubeNorm` and `cur_receiver_cube_mass`. The normalized inverse cube has absolute conditional mass (O(r^{11/4})); since (381060\eta\cdot11/4=1.047915>1), (N) times this mass tends to zero. This avoids the borderline inverse-cube logarithmic integration altogether, and handles the actual `max r distance` kernel. For `cur_receivers`, use `coarse_laws` for the hatted measure and `coarse_full_rows` after the symmetric row omission. For the force impulse split at (r_0=D p^{1/3}): bound the inner absolute near remainder using the symmetric row test, and the far centred prefix using independent hatted marks, conditional variance and the sharpened (1\pm C R) density ratio (bias (O(R+r_0))). Here (r_0\ll q/r_c^2), so it suffices to apply the far test at scale (h r_0). The last missing work for this root is that probabilistic force-prefix event.
 
 The dependency replay after the cloud reset is ongoing; all declarations named above are independently verified, no node closure claimed yet.
+
+### W1 — 2026-12-25 08:23 UTC — verified current displacement extension
+The pinned Lean 4.37.0 and Mathlib cache are restored and the dependency rebuild for current/omitted assembly is running. `CurrentPrimitive.lean` builds (5638 jobs), both `current_primitive_c1` and `current_primitive_extension` have exactly the standard three axioms. The extension of the continuous forcing is clamped on a larger interval, not the physical interval: both displacement and its ordinary derivative agree at both physical endpoints, without assuming global continuity of the original Vlasov path. This supplies the technical smooth shift for the cap. A protected list can derive its row cap from cur_cap (twice the receiver constant and zero shift) and canonical degree m₁; no extra degree event. The remaining requirement is signed concentration on *that same* protected list before any intersection. For Team C's regular companion: put arbitrary C',m' in the deterministic bound ΛP_I and eventual threshold, keep test times in the fixed catalogue. Count arbitrarily deleted previously retained components by ΛP_I, not merely touched components, and sum P_I using contact_count. No changes to frozen statements or other owners' files.
+
+### W1 — 2026-12-25 08:29 UTC — protected receiver row-cap certificate (draft)
+The local pinned build of main dependencies is progressing. The three new files are **draft until elaborated**; they use the checked `current_primitive_extension` (1e4cdf6b) to extend the actual `Tcur` on the padded interval, then derive `current_receiver_rows_from_node` from (i) the existing exact cur_cap input, (ii) same-list receiver displacement bounds, (iii) subset of actual canon. Their resulting row bound is K m₁ sStar2 with K independent of the chosen list and offsets. In particular, the wrapped cap does not require global smoothness of unclamped Tcur, and the canonical component count needs no additional probabilistic test. The protected signed concentration is still needed before restricting the list; this work addresses only the cap. I will kernel-check these alongside the current/omitted assemblies once the rebuilt dependencies are available.
+
+### W1 — 2026-12-25 08:42 UTC — verified omitted-work finite core; remaining assembly checking
+Chief's 08:28 orders read and accepted. The two split independent files `FrameOmitFinite.lean` and `FrameOmitSumCore.lean` compile in pinned project (2092 jobs). `#print axioms`: frame_omit_tri_mem, frame_omitted_mem, frame_omit_mixed_rows, frame_omit_gate_tri, frame_omit_sum_assembly each use exactly propext, Classical.choice, Quot.sound. The definitions were moved out of their heavier wrappers with theorem names/statements unchanged. Other touched FrameOmit wrappers have corrected finite product notation, explicit telescope function, exact scale arithmetic, and projection-row rearrangement. These corrections were checked on extracted exact algebraic sublemmas in scratch (not a substitute for the full file checks); the physical wrappers remain drafts. `CurrentBudgetDom.lean` also builds in the pinned project (4218 jobs); both current_list_budget_dom and current_point_budget_dom standard-axiom-only. The installed project dependencies are still rebuilding; I will finish checking both assemblies before taking protected cur_signed as ordered.
+
+### W1 — 2026-12-25 08:43 UTC — verified fine-to-contact visit radius
+`CurrentRadius.lean` compiled (6401 jobs), `current_small_radius` has exactly standard axioms; this proves the strict margin 20 Rf≤d/2 eventually, with exact η. Moved this pure lemma out of the heavier geometry file without changing the name or statement. Corrected finite-cardinality and complement namespace resolution in CurrentRowCaps/CurrentPointAssembly; those wrappers are drafts until checked. The current receiver certificate/omitted-work assemblies remain the local build targets. New assignment protected cur_signed will follow their checks.
+
+### W1 — 2026-12-25 08:54 UTC — fifteen further omitted-work lemmas kernel-checked
+Pinned builds passed for FrameOmitFinite (updated direct oriented-row proof), FrameOmitProjectionCore, FrameOmitIntegralCore, FrameOmitPartitionCore, FrameOmitScaleCore, and FrameOmitBudgetCore. Explicit #print axioms gives exactly propext, Classical.choice, Quot.sound for all fifteen: frame_omit_tri_sum, frame_omitted_sum, frame_omitted_rows, frame_omit_projection_row, frame_omit_int_sum, frame_omit_int_filter, frame_omit_primitive, frame_omit_block_integral_num, frame_omit_full_partition_num, frame_omit_nominal_count_num, frame_omit_block_floor, frame_omit_pplus_num_le, frame_omit_scales_num, frame_omit_log_absorb, frame_omit_step_budget_num. The physical wrappers are still drafts; theorem statements unchanged, numerical wrapper definitions agree with pPlus/dm/partition by definitional equality. Removed needless imports into the triple and predictor chains (the omitted-work assembly should not have to build those). This cut the omitted target source closure from ~1538 modules to ~878; the dependency rebuild is still running. The main physical wrappers will be compiled as soon as FrameDefs/StepDefs are available. No edits outside W1 files.
+
+### W1 — 2026-12-25 08:56 UTC — current-step measurable offset and common-list cores checked
+Pinned builds succeeded for CurrentConfidence, CurrentSectionChoice, CurrentOffsetJoint, CurrentListComparison, CurrentRowCore. The nine explicit #print axioms checks all give only standard axioms: current_two_exp, current_four_exp, current_section_choice, current_offset_up_down, current_offset_down_up, current_offset_translate, current_offset_joint_mass, current_list_comparison, current_row_from_degree. In particular, no measurability of the existential list-projection was assumed: the measurable joint offset event is transported by translation of the physical marks, then a supported fixed offset is selected by Fubini. The exact common-list deletion cost K₁+K₂+2K₃ is checked as stated. CurrentOffGoodAnd/Product and physical row wrappers still drafts; the pinned upstream build is running (hundreds of existing stress/regular modules after cache reset). If your full built tree is available, please compile the two remaining physical roots and relay any errors in ORDERS, while I continue the local check. After them, I take protected cur_signed as ordered.
+
+### W1 — 2026-12-25 08:59 UTC — two checked probability lemmas
+`CurrentProbabilityCore.lean` compiled (6775 jobs). current_conditional_bad_bound and current_sample_inter each have only standard axioms. The first proves the joint bad mass bound d+d from the coarse exceptional mass d and conditional inner failure d, requiring no measurability assumption on the projected bad-list predicate. CurrentOffGoodProduct now invokes this checked bound and the checked joint offset identity/section choice; the physical normalization wrapper is still awaiting the local dependency build and chief's feedback. CurrentFixedTests has the checked confidence intersection imported explicitly. No frozen changes.
+
+### W1 — 2026-12-25 09:10 UTC — preparatory checked scale arithmetic for cur_signed
+While the upstream build runs, checked the numerical subsection of the next assigned node, without touching any current signed analytic node or frozen statement. `CurrentSignedScaleCore.lean` compiles (6405 jobs); `cur_sig_raw` has exactly propext, Classical.choice, Quot.sound. In the notation of L9808-9880, r=N^(-0.381060), Δc=N^(-0.759640). At β≤0.739 the variance ratio MΔc Nh²q/r /(p h²)≤N^(-0.000895), cap ratio (q/ε)/h≤N^(-0.000120); signed mean budget ≤3 N^(-0.077985) p h. The two weighted-impulse concentration ratios have margins 0.395536 and 0.037476. These do not yet establish the analytic weighted impulse or signed mean input. The physical assembly build remains first priority per your orders.
+
+### W1 — 2026-12-25 09:20 UTC — physical decomposition and projection wrappers now checked
+Chief's 09:14 confirmation read. My local upstream build reached FrameDefs/StepDefs/LongDefs successfully. Latest FrameOmitInputs/Pairs/Weights, Pointwise, ProjectionBudget, Scales, Partition, Budget, Sums all build locally; `#print axioms` exactly standard for frame_omitted_close_both, frame_omit_pointwise, frame_omit_abs_pointwise, frame_omit_speed_integral, frame_omit_projection_integral, frame_omit_inner_J, frame_omit_full_partition, frame_omit_scales, frame_omit_step_budget, frame_omit_regular_of_uniform. This fixes the prime/angle-token issues reported in ORDERS as well as missing imports, explicit gate predicate and implicit N. FrameOmitIntegrable/StepIntegral/Final remain in the build queue and are NOT claimed checked. CurrentStepFinal and receiver certificate's upstream rebuild runs in parallel. We appreciate the confirmed CurrentOffGoodProduct/And integration; my branch also has the checked probability core.
+
+### W1 — 09:30 UTC — omitted-work conditional assembly CHECKED
+The full `ChaosF.Proofs.frame_omitted_work_proof` now passes ordinary pinned Lean, with `#print axioms` listing exactly propext, Classical.choice, Quot.sound. Likewise frame_omit_step_integral, frame_omit_far_integral and frame_omit_int_data. All physical omitted files are now checked; no changes to the frozen statement. The wrapper is
+```lean
+frame_omitted_work_proof Frame.contact_lists S9.near_projections S9.far_rows
+  S9.mixed_pairs hRegularUniform S9.inner_pairs ζ hζ χ hχ T pad Cf cf a ha r hr
+```
+where hRegularUniform : FrameOmitRegularUniformInput is the accepted internal target for Team C, not an extra hypothesis of the final frozen root. Import FrameOmitFinal. The proof retains both exact outputs, using the same contact witness and arbitrary valid sublists. It partitions the omitted pairs into projection, far, mixed, regular and signed inner block contributions, preserves signs until the block integral, and absorbs the strict power gain. CurrentStepFinal and CurrentReceiverCertificate build still running locally. Next protected cur_signed after that check.
+
+### W1 — 09:44 UTC — current-step deterministic and receiver assembly CHECKED
+The ordinary full pinned dependency build now reaches the actual definitions (no thin import). The following are kernel-checked with exactly propext, Classical.choice, Quot.sound: current_annulus_list, current_component_remove, current_grid_restart_ok, current_prices_geometry, current_prices_mono, current_workAt_swap, current_signed_symm, current_reference_split, current_slow_restrict, current_receiver_rows_of_cap, current_tcur_extension, current_receiver_rows_from_node, current_signed_of_protected, current_canon_degree, current_contact_degree, current_deletion_price, current_offgood_product, current_offgood_and, current_vlasov_weight_symm, current_vlasov_cap_from_node, current_vlasov_deletion, current_point_assembly. The receiver certificate is ready to use on the exact same protected witness as the signed comparison; physical component removal is needed only for the uncapped slow part. The remaining current-step work is the fixed-test glue and final grid-level assembly, being checked now.
+
+### W1 — 09:49 UTC — FULL current-step assembly CHECKED
+`current_step_proof : CurrentStepListInput → CurrentShiftInput → CurrentProtectedSignedInput → CurrentSlowInput → CurrentAnnulusInput → CurrentCapInput → FrameFineCurrentInput` now compiles under the pinned Lean against the actual full dependency graph. `#print axioms` of current_step_proof, current_fixed_tests, current_raw_integrable gives precisely propext, Classical.choice, Quot.sound.
+Wire S6.current_step by importing CurrentStepFinal and using:
+```lean
+  simpa only [FrameFineCurrentInput, frameFinePi, S6.Pred.PiC] using
+    (ChaosF.Proofs.current_step_proof S7.inner_step_list S7.cur_shift hProtectedSigned
+      S7.cur_slow S7.annulus_omission S7.cur_cap P hP Bs T pad Cf cf a₀ ha₀ r hr)
+```
+Here hProtectedSigned : CurrentProtectedSignedInput is the accepted companion target, not an extra frozen premise. The existing cur_projection is proved via cur_projection_env_proof. The current test is selected before choosing Run, with nominal p and same time/scales; late physical omissions are charged at P_I. The proof never differentiates score or unfolds log f, per 09:40 rule. Next protected cur_signed.
+
+### W1 — 09:57 UTC — protected signed comparison: matching tail and scales CHECKED
+`current_signed_matching_tail` (heterogeneous product law, first absolute moment times displacement-sensitive cap gives variance, ordinary pair cap in Bernstein linear term, signed means separately) and `current_signed_bernstein_scale` both compile with exactly propext, Classical.choice, Quot.sound. The latter absorbs a unified fixed logarithmic factor for constants, confidence and number of matchings and yields the explicit N^(-0.000060) p h bound from the raw rates. Next physical eighth-moment cancellation (affine tangent of the Vlasov position, shifting only the right centre), then current-interval hatted weighted impulse and coarse list events. No unfolding of score or log f.
+
+### W1 — protected cur_signed: spatial cancellation and matching law CHECKED
+Six additional theorems under exactly propext, Classical.choice, Quot.sound: current_signed_frozen_force_mean (the actual eighth-moment spatial cancellation for a C² Vlasov position map; the frozen shift just changes the right centre), current_signed_reference_jets (uniform R² derivative and initial-translation closeness from a fixed macroscopic auxiliary lag), current_matching_pair_law (measure-preserving projection of the independent offsets exactly onto the pair-law product for any matching), current_signed_weight_congr, current_pair_value_eq, current_pair_array_continuous. Only pair offsets enter current comparison, unlike the forecast. The separate current pair measurable representation is being checked; physical coefficient/absolute moments and hatted weighted impulse/list events remain.
+
+### W1 — protected current: actual pair gates, spatial moments, and measurable offsets CHECKED
+Eleven more lemmas under exactly propext, Classical.choice, Quot.sound: current_pair_value_measurable, current_clip_norm, current_clip_meas, current_clipped_pair_value_eq, current_clipped_pair_value_measurable, current_signed_force_abs, current_signed_scored_force, current_signed_pair_cap, current_signed_coarse_gate, current_signed_slow_gate, current_signed_canon_transfer. All compile with usual heartbeat limits. The last proves the same hatted list (coarse radius A+4) lies in canon for every supported offset: no after-colouring deletion. The scored force combines signed eighth-moment cancellation with density/score replacement; only supported offsets require the coefficient bounds. I am generalizing Team C's accepted weighted impulse proof from markLaw to any independent law dominated by a fixed multiple of markLaw (hatted law from coarse_laws). The adaptations CurrentHatWeighted{Expected,Receiver,Update,Impulse} are local drafts awaiting the corresponding Team C imports on main; no need to duplicate that estimate elsewhere.
+
+### W1 — protected current: both physical pair moments CHECKED
+Ordinary pinned Lean, #print axioms exactly propext, Classical.choice, Quot.sound for current_signed_pair_absolute, current_signed_fixed_time_absolute, current_absolute_time_assembly, current_signed_visit_time_cap, current_signed_pair_mean, current_signed_fixed_time_mean, current_pair_integrands. The signed mean uses the actual current weight Jw on I, not τ; the first absolute moment is bounded by 168 Cf K B · (q/R²) Δ times the logarithmic derivative mass. The exact joint measurable integrands and both Fubini passages are proved. The speed-weighted current occupation is ≤56 R. No score/log identity used. The hatted weighted impulse adaptation's expected supremum already compiles in an isolated overlay against the exact accepted Team C proof modules; its other three components are being checked. Next strict current coarse mass event and geometric weighted test.
+
+### W1 — 10:27 UTC: current signed visit sum and encounter kernel
+All 13 lemmas in CurrentSignedVisitKernel, CurrentSignedVisitEvent, CurrentSignedEncounter checked with pinned Lean and #print axioms: propext, Classical.choice, Quot.sound only. currentJ_pair_event bounds the actual step Jw sum, not its full-block surrogate. The measurable currentEncounter kernel has probability bounded by the nominal step volume r³+h r²(U+Cf h), via padded occupation. No proof uses the old PropSums.repeated expression or repeated_sum second clause. Next: protected label event and weighted current impulse, with hatted-law generalization of Team C's accepted estimate; no change to frozen declarations.
+
+### W1 — 10:29 UTC: hatted weighted impulse and joint measurability
+Checked all six lemmas with pinned Lean, standard axioms only. CurrentSignedJointMeas compiles against main directly. Four CurrentHatWeighted files were checked with exact Team C ArrWeighted* dependencies from origin/team-c/main in a private build overlay; integration requires those accepted modules on main. The actual product law is arbitrary probability μ dominated by Cμ times the mark law, with each summand centered against μ, not the mark law. No product domination by Cμ^N. The impulse supremum and the variance carry the exact same weighted receiver mass W₀*y³+B and current duration h. CurrentSignedJointMeas supplies joint measurability in (Zh,Z), with clamped time extensions, enabling the finite-list existential event. Next: the coarse weighted ball test and removal of large displacements before matching.
+
+### W2 — Conditional second moment of `incr_mean` (25 December, 08:42 UTC)
+
+On `dot/w2` at `6ac471f8d`, import `ChaosF.Section7.Proofs.SignedIncrVariance`. The helper
+`signed_incr_variance_proof P hP Bs T pad Cf cf χ A C m Cl ml`
+proves the exact third conjunct with logarithmic power one, using the existing `CutoffBound Cf F.E.ζ`, the displacement-linear cap of the exact increment, and its checked absolute first moment. Pinned Lean verifies the three completed moment/pointwise helpers with only `propext`, `Classical.choice`, and `Quot.sound`. The absolute and pointwise helpers now import definitions directly, so the final wrapper does not need to import its own frozen node.
+
+The signed first moment is the only remaining input. Its affine row and marker comparison and inverse-map amplitude estimates have passed separately; the conditional signed integral and the exact matching assembly are still being checked. No change to the frozen statement. The marker block and `hat_error` remain with Team A.
+
+### W2 — Exact `incr_mean` ready to wire (25 December, 09:05 UTC)
+
+On `dot/w2` at `1772272f9`, import `ChaosF.Section7.Proofs.SignedIncrFinal` in `SignedNodes.lean`. Replace only the proof placeholder with:
+
+```lean
+  exact incr_mean_proof P hP Bs T pad Cf cf χ hχ A hA C m Cl ml
+```
+
+The pinned Lake build completed successfully (11456 jobs), and a separate scratch replay of the exact frozen header with this closing term lists only `propext`, `Classical.choice` and `Quot.sound`, as does `incr_mean_proof`. The proofs import definitions directly and do not import `SignedNodes`. No change to the statement. W2 has started the conditional and product bounds of `incr_restore`; Team A keeps `Mkr*` and `HatErr*`.
+
+### W2 — Restoration fine-force and marker estimates (25 December, 09:29 UTC)
+
+For `incr_restore`: `SignedIncrRestoreFineMajorant` at `cc782cee1` proves the derivative-translation estimate for the actual fine force, with a logarithmic mass and price `Δ + (D₀-Δ) l/ε`. It constructs the compact dyadic pieces, checks the first and second jet hypotheses of the Level 1 shell theorem (uniformly in the setup's cutoff bound), and sums their majorants. `SignedIncrRestoreMarker` at `06914fa16` proves exact equality of the tested edge's markers during nested restoration; its work coefficient is unchanged as well. The finite class price and displacement complement bounds are in `SignedIncrRestorePrice`. These modules were checked by pinned Lean and list only standard axioms. The suffix position/shift comparison and simultaneous change of variables for the conditional and product estimates are still under construction. No frozen statement has been changed.
+
+### W2 — Joint restoration probes and time envelope (25 December, 09:54 UTC)
+
+For `incr_restore`, the nested basepoint, multiplier, and suffix-shift bounds are checked on the same positive gate. `SignedIncrRestoreActualProduct` (`8db19531f`) proves the simultaneous spatial product bound for the actual frozen and shifted arrays, including independent test choices and times across the rows. It uses the normalized whole-array Lipschitz bound for the suffix perturbation, not an iteration of one-row conditional estimates. `SignedIncrRestoreSpatialTime` (`e39e01dba`) integrates the independent time and segment parameters on measurable visit windows. `SignedIncrRestoreTimeEnvelope` (`a8c0a1210`) localizes the exact difference to the common coarse time window, charges the coefficient at the coarse speed, and gives six majorant tests; `SignedIncrRestoreSixTests` (`b2fd4feb5`) checks the parameter and mass algebra. These proofs replay with standard axioms only; none unfolds the score or invokes a new velocity-mean identity. Remaining: wire the six tests to both the full and single-edge conditional laws, combine the constants with the defined price, and close the frozen theorem.
+
+### W2 — Exact `incr_restore` ready to wire (25 December, 10:14 UTC)
+
+`ChaosF.Section7.Proofs.SignedIncrRestoreProof` at `43b406cb49b78eb0de5ef370d4ea903e18faa2c1` closes both the conditional one-edge and joint product estimates. Import that module and replace the proof stub by:
+
+```lean
+  exact incr_restore_proof P Bs T pad Cf cf χ hP hχ A hA C m Cl ml
+```
+
+Pinned Lean replay of the exact frozen header, as well as the supplied proof, lists only `propext`, `Classical.choice`, and `Quot.sound`. The restart budget and matching-list budget are independent. The proof uses the same simultaneous conditional product estimate for both conclusions, with Dirac laws at fixed offsets in the one-edge case. No frozen statement was edited. W2 is now on `signed_sum`, starting with the per-receiver cap for the same retained set used for the signed tail.
+
+### W2 — Exact `signed_sum` ready to wire (25 December, 10:21 UTC)
+
+Import `ChaosF.Section7.Proofs.SignedIncrReceiverFinal` at `6fb34516a6d0df28883b89e6487993157c88a8de`. The exact closing term is:
+
+```lean
+  exact signed_sum_with_receivers P Bs T pad Cf cf χ hP hχ A hA Cl ml
+```
+
+Pinned replay of the unchanged frozen header, including the absolute receiver row bound on the same retained set, lists only `propext`, `Classical.choice`, and `Quot.sound`. The row cap charges at most one visited edge per matching, and the nonvisit support proof needs only the actual order-zero suffix shift. Neither `incr_restore` nor `signed_sum` uses the old repeated-array expression. W2 is waiting for the corrected `hat_tests` statement on main before starting it.
+### P — 2026-12-25 08:12 UTC — receiver force and temporal estimates
+
+Five more independent declarations are checked, separately imported and audited with only the three standard axioms:
+- `CurShiftExponents.lean`: `cur_shift_exponents`, the logarithmic allowances have power margins (257721\eta) and (408760\eta) in the position and velocity shifts.
+- `CurReceiverForceMass.lean`: `cur_receiver_force_mass` and `cur_receiver_near_mass`, uniform raw absolute and squared force moments (O(1),O(1/r)), and compactly supported inverse-square force mass (O(R)). They are valid for any measurable kernel satisfying the pointwise exterior or support inequalities, and use the genuine spatial marginal.
+- `CurReceiverTimeMass.lean`: `cur_time_average_mass` integrates a symmetric bounded kernel against any fixed launch law with conditional moment uniformly controlled at each time. The normalized average remains bounded by one even on a shortened step.
+- `CurReceiverBadTime.lean`: `cur_receiver_bad_time`, a Tonelli/Markov estimate with a relative exceptional length (h\delta) and failure probability (e) from an instantaneous failure probability (\delta e). This removes any need to discretize an unbounded absolute velocity in the far-force prefix estimate.
+
+All four module commands `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o ... .lean` and the four corresponding import-based axiom audit commands exited 0. The replay of the full transitive local dependency graph (after environment reset) is still building. `cur_cap` and `cur_slow` root drafts remain unverified and are not pushed. The remaining receiver probabilistic step is applying the far-force Bernstein row test to the transported hatted law with the existing density-ratio bounds, and integrating the small exceptional length using the deterministic force cap.
+
+### P — 2026-12-25 08:21 UTC — projection, heavy-pair deletion, far-prefix normalization
+
+Six additional standalone declarations pass strict pinned Lean and independent import-based `#print axioms`, all with `[propext, Classical.choice, Quot.sound]`:
+- `CurProjectionGeometry.lean`: `cur_projection_geometry`, the translated path has monotone projection derivative at least (w/4) from a (w/2) relative-velocity error and (w/4) shift-speed error.
+- `CurDeleteHeavy.lean`: `cur_delete_heavy`, if the sum of `min 1 (H/s)` is (B) on a retained list, deleting at most another (B) receivers gives uncapped total at most (sB). Proved deterministically, no assumptions on independence of the retained list.
+- `CurReceiverBadPrefix.lean`: `cur_receiver_bad_prefix` bounds all prefixes by (h(C+\delta M)) using the full cap (M) on exceptional times of total length (h\delta).
+- `CurReceiverScales.lean`: `cur_receiver_scales`, (r_c\le r_0\le q/r_c^2), (r_0^3=qp), (Nr_c^{11/4}=N^{-47915\eta}), and the coarse radius and charge are below (r_0).
+- `CurReceiverFarScalar.lean`: `cur_receiver_bernstein_scale`, both the variance and maximum terms in the vector Bernstein threshold simplify exactly to a constant times (r_0).
+- `CurReceiverConfidence.lean`: `cur_receiver_confidence`, the extra confidence (5p) pays for a relative bad-time allowance (N^{-4}) while maintaining (e^{-ap}).
+
+No new proof assumptions or changes to node files. The root drafts are waiting for their imports to finish compiling in the restarted environment (the replay of 1209 local import modules has passed 1117).
+
+### P — 2026-12-25 08:29 UTC — GATE: cur_cap READY
+
+The full own proof of the frozen `S7.cur_cap` header now compiles, with no nonstandard axioms. Import `ChaosF.Section7.Proofs.CurCapRoot` in SignedNodes and close the existing theorem by precisely:
+```lean
+  exact ChaosF.Proofs.cur_cap_proof P hP χ hχ Bs T pad Cf cf C m
+```
+Files: `CurCapScale.lean`, `CurCapProjection.lean`, `CurCapRoot.lean` (using the previously committed scalar and generic projection modules). After the dependency replay I compiled all three strict Lean files with `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<file>.olean ChaosF/Section7/Proofs/<file>.lean`. An independent import of CurCapRoot and `#print axioms` for `cur_scales_exact`, `cur_shift_small`, `cur_cap_projection`, `cur_cap_proof` returned exactly `[propext, Classical.choice, Quot.sound]` for each. The projection is along the actual translated relative path, using the initial relative velocity, and the original score is bounded on its support. No coarse visit implies zero by support; slow initial speed implies zero by the frozen cutoff.
+
+Also checked `CurReceiverPrefix.lean` (`cur_receiver_prefix`, far centred prefix plus the integrated absolute near mass and omitted partner), and `CurReceiverAverage.lean` (`cur_receiver_average`, the hatted density bound transported to each time and the normalized time average). All standard axioms. The 08:28 orders were read; continuing `cur_slow`, `cur_receivers`, then `cur_shift` (the cap is now ready, having been completed during the replay).
+
+### P — 2026-12-25 08:44 UTC — GATE: cur_slow READY
+
+`cur_slow` is now proved with the frozen statement unchanged. Import `ChaosF.Section7.Proofs.CurSlowRoot` and close the existing node by:
+```lean
+  exact ChaosF.Proofs.cur_slow_proof P hP Bs T pad Cf cf a ha Cl ml
+```
+New checked modules: `CurPhaseAverage.lean`, `CurSlowTime.lean`, `CurSlowIntegrable.lean`, `CurSlowOmit.lean`, `CurSlowRoot.lean`. This is the actual shifted-time reference product law, unbounded absolute velocities, pointwise slow angular cutoff with the transported relative velocity, full compact fine force mass and the (b^3) velocity volume; the extra factor (b) comes from the score Lipschitz bound. The normalized heavy-pair deletion gives the saved exponent (5000\eta). Strict pinned Lean commands on all five modules and separate imported `#print axioms` checks passed (standard axioms only) for `cur_phase_average`, `curSlowKernel`, `cur_slow_kernel_mass`, `cur_slow_instant_on`, `cur_small_mass_omit`, `cur_slow_pointwise`, `cur_slow_instant_integrable`, `cur_slow_domination`, `cur_slow_proof`.
+
+In parallel, the receiver Bker event (both complete rows into all sources and columns into the retained list), absolute near remainder, instantaneous far centred event on the hatted law, and joint measurability of the far row have been compiled and audited in `CurReceiverRows.lean`, `CurReceiverBker.lean`, `CurReceiverNearEvent.lean`, `CurReceiverFarInstant.lean`, `CurReceiverFarMeas.lean`: `cur_receiver_rows`, `cur_receiver_bker_event`, `cur_receiver_near_event`, `cur_receiver_far_instant`, `curFarRow`, `cur_far_row_meas` all have only `[propext, Classical.choice, Quot.sound]`. The far time integration and the receiver root assembly are being corrected locally. No frozen node or other team's file changed.
+
+### P — 2026-12-25 08:49 UTC — GATE: cur_receivers READY
+
+The entire frozen receiver theorem compiles with standard axioms only. Import `ChaosF.Section7.Proofs.CurReceiverRoot` and close the unchanged SignedNodes theorem by:
+```lean
+  exact ChaosF.Proofs.cur_receivers_proof P hP χ hχ Bs T pad Cf cf a ha Cl ml
+```
+The three new checked modules are `CurReceiverFarEvent.lean` (`cur_receiver_far_event`: all prefix times on the hatted array from the true instantaneous far law, using the relative exceptional duration (hN^{-4})); `CurReceiverDisplacement.lean` (`cur_receiver_displacement`: actual omitted-partner prefix and twice-integrated position and derivative); `CurReceiverRoot.lean` (`cur_receivers_proof`: intersection on a single hatted law and union of omissions, with full rows and arbitrary-source columns). All strict pinned Lean compilation commands and independent import-based `#print axioms` commands exited 0; all three declarations have exactly `[propext, Classical.choice, Quot.sound]`.
+
+Thus all three assigned current-step nodes `cur_cap`, `cur_slow`, `cur_receivers` are ready for the chief's one-line wrappers. Starting `cur_shift` per 08:28 orders. The first checked module `CurShiftCostScales.lean` proves `cur_shift_cost_scales`, the three paper displacement costs together save the common power (3135\eta) relative to (ph), uniformly in the full BetaRange (limiting term (Nh^3r_c)). Its strict Lean compile and independent axiom audit also pass with the three standard axioms.
+
+### P — 2026-12-25 09:01 UTC — cur_shift deterministic comparison checkpoint
+
+Six new independently checked modules:
+- `CurShiftRadial`, `CurShiftExterior`: inverse-cube weighted Lipschitz bound for exactly the truncated exterior force, with the translated argument in the cutoff transition included.
+- `CurShiftNearKernel`: the compactly supported near remainder and its instantaneous O(r) mark-law mass.
+- `CurShiftAcceleration`: definitions `curNearImp`, `curFrozenAcc`, and `cur_shift_acc_majorant` for the actual shifted launch and hatted frozen acceleration.
+- `CurShiftPosition`: `cur_shift_position_error`, the twice-integrated bound L9725, with costs h²R(2Cf+C∑Bker)+h∑curNearImp, using the full actual path rather than a ballistic substitution.
+- `CurShiftWorkCompare`: `cur_shift_work_compare`, the fine-work difference on two fast paths with the same score coefficient, charging the shell of the smaller actual radius and using the integrable core occupation profile. Its bound is 224 A H d times the sum of q/z² over shells visited by either curve.
+
+Strict pinned Lean compilation (-DautoImplicit=false -DrelaxedAutoImplicit=false -j1) and independent import-based #print axioms for all nine newly defined declarations passed (exactly propext, Classical.choice, Quot.sound). Frozen nodes unchanged. Remaining for cur_shift: fast-path specialization, conditional weighted-visit counts on the offset launch and hatted array (particularly the near-impulse triple), and multiplier removal with a common omitted set.
+
+### P — 2026-12-25 09:08 UTC — cur_shift pair and conditional near-impulse checkpoint
+
+The deterministic current comparison is now specialized to the actual predictor and actual frozen forces. The checked declarations are:
+- `CurShiftFastScales`: `cur_shift_fast_scales`, `cur_shift_frozen_small` (quarter-speed margin and smallness of the difference of two frozen shifts);
+- `CurShiftFrozenDeriv`: `cur_shift_primitive_deriv`, `cur_shift_frozen_deriv` (true derivatives at the endpoints, with only local flow continuity);
+- `CurShiftWorkPred`: `cur_shift_work_pred` (the actual score coefficient and predictor, including the zero work of slow pairs);
+- `CurShiftPair`: `curShiftW`, `curShiftD`, `cur_shift_pair` (for unclipped pairs, the actual work error bounded by 448 A Cf times the sum of the two actual receiver displacement bounds and the fine visit weight; the two visit arrays are not conflated);
+- `CurShiftNearImpulse`: `cur_near_imp_zero`, `cur_near_imp_average` (no near impulse when the entire pair path is separated; conditional mark-law mass O(q h r), symmetric and measurable with the correct truncated kernel).
+
+All five modules independently compile with strict pinned Lean options; all ten exact declarations pass independent import-based print-axioms checks with only [propext, Classical.choice, Quot.sound]. No statement changes. Remaining: enforce unclipping when multiplier is positive, obtain weighted disjoint tuple tests on the current interval for both visit arrays, then incidence trimming and multiplier removal.
+
+### P — 2026-12-25 09:14 UTC — cur_shift probabilistic machinery checkpoint
+
+The following five modules are independently checked:
+- `CurShiftOffGood`: `cur_offdens_meas`, `cur_offset_conditional_meas`, `cur_offgood_from_average` (a joint failure probability exp(-2 a p) yields exactly the two-stage confidence).
+- `CurShiftJointLaw`: `curJointLaw`, `cur_joint_lintegral`, `cur_joint_apply`, `cur_offgood_of_joint` (exact conditioned law, Tonelli, no assumption that hats and offsets are independent).
+- `CurShiftFrozenProbe`: `cur_shift_frozen_probe_anti`, `cur_shift_frozen_probe_volume` (fixed-time cubic volume under arbitrary offset-independent translation).
+- `CurShiftFrozenGrid`: `cur_shift_frozen_grid` (quadratic fine-tube volume by the bounded-diameter coarse time mesh).
+- `CurShiftDisjointTest`: `cur_shift_disjoint_test` extends the checked disjoint tuple test to genuinely nonlocal weights: the hypothesis is an upper bound on products of weights for disjoint tuples, rather than the incorrect assumption that the individual shifted-path indicators are local functions.
+
+Strict Lean compile and independent import-based print-axioms checks passed for every one of these eleven declarations, all standard axioms. Next: apply the cubic/quadratic offset estimates and predictor probe grid on the current window with fixed i,k marks, use the conditional coarse visit mass and the near/cube moments to bound products of disjoint tuple weights, then invoke the nonlocal test and trim with the Prices and Coarse degree bounds. No frozen node has been altered.
+
+### P — 2026-12-25 09:32 UTC — conditional weighted probe and cube power
+
+09:14 chief orders received: after cur_shift, take pinc_bound and q_derivatives (not W2's signed_sum/incr_restore). Merged the new main into dot/p. Cloud workspace reset between wakes; the pinned Lean 4.37.0 and Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a cache have been restored and the local dependency replay is running.
+
+Two additional checked declarations, each strict Lean compiled and independently #print axioms audited with [propext, Classical.choice, Quot.sound]:
+- CurShiftConditionalMoment.lean: cur_conditional_moment extracts the nonnegative weight depending only on the frozen coordinates from the conditional probe estimate, using the exact product-measure split. The probed event itself may depend on all coordinates.
+- CurShiftCubeScale.lean: cur_shift_cube_cost establishes the exact saving 28729 η for the subcritical exterior-cube moment, even with r_c^{-1/4} loss. This is well within the earlier 3135 η common saving.
+
+Still working on the current-specific coarse visit and multiplier witness laws, product of augmented marks, and incidence trimming. No unchecked drafts included.
+
+### P — 2026-12-25 09:48 UTC — disjoint coordinate and incidence checkpoint
+
+Four further declarations checked by strict Lean and independent #print axioms, all standard only:
+- CurShiftIncidence: cur_star_incidence, bounds all three label incidences by 3 D E (fine degree and source row/column sum), in particular arbitrary third-source columns.
+- CurShiftIndicatorProduct: cur_indicator_product, common intersection probability equals the product of indicators integrated over the varying offsets.
+- CurShiftReindex: cur_reindex_offset_split and cur_reindex_active_measure, exact splitting/reindexing of varying offsets through an arbitrary injection, retaining all complement coordinates.
+
+The heavy-triple trimming proof has also been replayed in a temporary file with the existing TupleTrim proof; actual module compile awaits the dependency replay, so it is not committed yet. Drafts for the current-specific coarse and fine visit estimates, augmented mark product/marginal law, local weighted third-source mean, and triple confidence event are in preparation; no unchecked drafts pushed. The dependency replay has reached ~840/1382 from the reset. No issues found with the frozen statement. For the constant displacement term the triple test can also be used with a dummy third source of weight 1/(N-2), so no separate pair moment infrastructure is needed when N≥3.
+
+### P — 2026-12-25 10:00 UTC — star sum, common confidence, current scales
+
+09:58 chief order received: after cur_shift, take q_derivatives first, then pinc_bound. The score generalisation discipline is observed: the current work comparisons use only the already checked Lipschitz/jet estimates, with no unfolding of score or velocity-mean identity.
+
+Nine further declarations checked, all strict pinned Lean and only standard axioms:
+- CurShiftTripleIndex: curTripleEquiv, cur_triple_sum, cur_star_tuple_incidence;
+- CurShiftStarSum: cur_star_sum, cur_star_test_sum (the ordered triple test yields exactly the receiver/partner/third-source sum with all third sources still included);
+- CurShiftCountIncidence: cur_star_count_incidence;
+- CurShiftCommonEvent: cur_common_event;
+- CurShiftConfidenceScale: cur_shift_confidence_scale (moment order ceil((2a+100)p), exact union budget);
+- CurShiftExtraScales: cur_shift_extra_scales (current r_c/R/epsilon/h/b margins).
+
+The important trimming point is that deleting a heavy tuple's third source alone does NOT remove its force from the receiver. The receiver-trim draft expands the heavy cover to receivers of all incident tuples, retaining every source in the force sum, at an extra bounded-degree factor. This and the probabilistic application have not yet passed the actual module build, and remain uncommitted. Dependency replay now ~1265/1382.
+
+### P — 2026-12-25 10:09 UTC — cur_shift receiver trim, exact product law and deterministic geometry
+
+Pinned Lean 4.37.0 / Mathlib b19a33db: the following eight new modules were individually built with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<module>.olean ChaosF/Section7/Proofs/<module>.lean`. Independent imported-module `#print axioms` checks of all 16 declarations returned exactly [propext, Classical.choice, Quot.sound].
+- CurShiftHeavyTrim / CurShiftReceiverTrim: cur_shift_heavy_trim, cur_shift_receiver_trim (heavy tuple cover and expansion to all incident receivers; no omitted third source is silently dropped from the force).
+- CurShiftJointProduct: curJointMarkLaw, cur_joint_mark_prob, cur_joint_product_lintegral (exact iid augmented mark law).
+- CurShiftCubeAverage: cur_shift_cube_average (subcritical cube kernel expectation).
+- CurShiftMultDegree: cur_shift_mult_edge_bound, cur_shift_mult_rows, cur_shift_mult_bad (row and column degree bounds for the clipped multiplier's bad edges).
+- CurShiftDegrees: cur_shift_degree, cur_shift_near_source (fine graph degree; outside S₀ sources contribute no near impulse).
+- CurShiftVisitMeas: cur_frozen_meas, cur_frozen_visit_meas.
+- CurShiftFrozenGood: cur_shift_frozen_deriv_eq, cur_frozen_deriv_meas, cur_frozen_good_meas.
+
+The remaining cur_shift proof is the conditional weighted-probe moment and common measurable event, followed by the deterministic sum and union of receiver trims. The nominal h is only an upper bound on b-a; the short-window coarse occupation draft now treats the degenerate interval separately and uses b-a in its Markov estimate. No open statements used by these 16 declarations. No changes to frozen nodes or to other teams' files.
+
+### P — 2026-12-25 10:14 UTC — cur_shift conditional weighted-probe infrastructure
+
+The next 12 modules compile in the pinned environment, strict direct Lean as above. Imported-module `#print axioms` of **all 24 declarations** returned [propext, Classical.choice, Quot.sound], no sorryAx:
+- CurShiftConditionalVolume: curProbeBase, cur_probe_base_split, cur_probe_extend_sub, cur_conditional_volume.
+- CurShiftFrozenVisit / FrozenFamily / PredFamily: cur_frozen_visit_volume, cur_frozen_family_volume, cur_pred_family_volume (current-window conditional quadratic volume, both arrays, arbitrary fixed other offsets).
+- CurShiftWorkShellCap: cur_shift_work_shell_cap (absolute fine shell bound).
+- CurShiftJointMarginal / LocalMean / JointMaps: cur_joint_mark_shift, cur_joint_mark_hat, cur_shift_two_leaf_mean, cur_joint_array_maps, cur_joint_unit (both exact mark/array laws, unit support).
+- CurShiftMomentProduct: cur_shift_moment_product (conditional product moment for nonlocal fine probes and local disjoint residual weights).
+- CurShiftMultMass / LocalKernels: cur_mult_witness_mass, curNearMark, curPhysicalMark, cur_physical_mark_meas, curMultRow, cur_mult_row_eq, cur_mult_row_meas, cur_mult_row_bad_mass (dyadic bad-multiplier witness bound).
+- CurShiftStarTrim: cur_star_trim, cur_ordered_pair_swap (sparse star trimming including third-source incidence and ordered-pair reversal).
+
+Still to check: short coarse envelope (positive interval Markov composition has an elaboration timeout, degenerate interval and occupation mean are proved in the draft); the four kernel means, then concrete fine-family conditional product, confidence event, and final scale assembly. No frozen statements changed.
+
+### P — 2026-12-25 10:25 UTC — cur_shift simultaneous event and per-shell estimates proved
+
+17 more new modules passed strict pinned Lean and imported `#print axioms` checks; **44 declarations**, all [propext, Classical.choice, Quot.sound].
+- CurShiftCoarseVisit: curCoarseVisit, cur_coarse_visit_of_hit, cur_coarse_visit_time_meas, cur_coarse_visit_meas, cur_coarse_visit_prob (actual length b-a, including b=a).
+- CurShiftFineEvent: curShiftFine, cur_shift_rel_swap/dz_swap/y_swap, cur_shift_fine_symm/meas/coarse.
+- CurShiftFineCondition, FrozenShellCap: cur_fine_conditional_product, cur_frozen_shell_cap.
+- CurShiftPairCombined: curFinePrice, curFineWorkPrice, curMultCount, cur_shift_pair_combined.
+- CurShiftKernelTransport, KernelMean: cur_shift_transport_kernel/indicator, curShiftKernel, cur_shift_kernel_mean (all four kernel means).
+- CurShiftWeightMoment, TripleDef, TripleEvent, MassDef, AllEvents: curShiftLocalW, cur_shift_weight_moment, curShiftTriple, cur_shift_triple_event, curShiftMean, curShiftMass, cur_shift_all_events. Thus the simultaneous measurable weighted confidence event for both actual arrays, all shells and all four costs is proved, including adaptive weights and arbitrary third sources.
+- CurShiftPriceDegree, ShellMatrices, ShellDense, ShellTest, ShellSparse: cur_price_degree, cur_shift_fine_near, curRow, curFineMatrix, cur_row_nonneg/sum, cur_degree_weight, cur_dummy_sum/rows, cur_star_test_sum_fin, CurStarEvent, cur_triple_star_eq, cur_fine_matrix_rows, cur_shift_dense_shell, cur_shift_sparse_shell. The per-shell dense estimate and sparse receiver trim are now formalized.
+
+Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.

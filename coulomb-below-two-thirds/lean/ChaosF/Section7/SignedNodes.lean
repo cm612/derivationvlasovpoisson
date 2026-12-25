@@ -1,5 +1,25 @@
 module
 
+public import ChaosF.Section7.Proofs.SignedIncrReceiverFinal
+public import ChaosF.Section7.Proofs.SignedIncrRestoreProof
+public import ChaosF.Section7.Proofs.HatErrStmt
+public import ChaosF.Section7.Proofs.PdoOuter
+public import ChaosF.Section4.Proofs.ContactListFinal
+public import ChaosF.Section7.ArrayNodes
+public import ChaosF.Section7.OuterNodes
+public import ChaosF.Section7.PathNodes
+public import ChaosF.Section7.Proofs.PdtInner
+public import ChaosF.Section7.Proofs.SufOuter
+public import ChaosF.Section7.Proofs.ErsB
+public import ChaosF.Section7.Proofs.SignedIncrFinal
+public import ChaosF.Section7.Proofs.CurSlowRoot
+public import ChaosF.Section7.Proofs.CurCapRoot
+public import ChaosF.Section7.Proofs.MkrCase
+public import ChaosF.Section7.Proofs.MkrMatchings
+public import ChaosF.Section7.Proofs.MkrRestoreProd
+public import ChaosF.Section7.Proofs.MkrSecond
+public import ChaosF.Section7.Proofs.MkrMean
+public import ChaosF.Section7.Proofs.MkrFactor
 public import ChaosF.Section7.Proofs.SignedListEventsPhysical
 public import ChaosF.Section7.Proofs.SignedAssembly
 public import ChaosF.Section7.Proofs.CurProjectionEnv
@@ -7,7 +27,8 @@ public import ChaosF.Section6.Proofs.PairCapKernel
 public import ChaosF.Section7.Proofs.MarkerMatching
 public import ChaosF.Section7.SignedDefs
 public import ChaosF.Section7.OuterRestartDefs
-public import ChaosF.Section6.RestartNodes
+public import ChaosF.Section6.CanonDefs
+public import ChaosF.Section6.PredNodes
 
 /-! # Part F, Sections 6-8: the signed sums: change of the marker (L6912-7205), outer displacement (L8414-9650), current step (L9660-9907)
 
@@ -36,16 +57,16 @@ theorem marker_factor (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) 
       ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S → ∀ (n : ℕ) (M : Fin n → Fin N × Fin N) (w : Fin n → Fin N), MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' M w →
         ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)) (e : Fin n) (ω : Fin n → Pos × Pos), let Z := shift Zh (glue M ξ ω); let Z' := shift Zh (freeze M C₁ e (glue M ξ ω))
           (∀ E ∈ ({E₁, E₂} : Set (ℝ → ℝ)), F.mark s Z' E (M e).1 (M e).2 = F.mark s Z E (M e).1 (M e).2) ∧
-          |F.mark s Z E₁ (M e).1 (M e).2 - F.mark s Z E₂ (M e).1 (M e).2| ≤ C' * logScale N ^ m' * α := by
-  sorry
+          |F.mark s Z E₁ (M e).1 (M e).2 - F.mark s Z E₂ (M e).1 (M e).2| ≤ C' * logScale N ^ m' * α :=
+  S7.marker_factor_proof P Bs T pad Cf cf hP A hA C m
 
 /-- **The conditional mean with a marker** (L7060-7165), for one profile: replacement of the reference path of `j` in the marker by a translation costs `(h')²`; the approximating density has eight derivatives bounded by `N^{16ζ}` in units `R`. -/
 theorem marker_mean (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ m' N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N → ∀ (E₁ E₂ : ℝ → ℝ) (t₁ t₂ a' h' α h₀ : ℝ), MarkCase P N F.α F.θ s E₁ E₂ t₁ t₂ a' h' α h₀ →
       ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S → ∀ (n : ℕ) (M : Fin n → Fin N × Fin N) (w : Fin n → Fin N), MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' M w →
         ∀ (ξ : Fin N → Pos) (C₁ : Finset (Fin n)), ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
-          |∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * logScale N ^ m' * (jStar N * (gz 16 N * (scRho N / scRf N) ^ 8 + scRf N / scBf N + h' ^ 2)) := by
-  sorry
+          |∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw s Zh M e)| ≤ C' * logScale N ^ m' * (jStar N * (gz 16 N * (scRho N / scRf N) ^ 8 + scRf N / scBf N + h' ^ 2)) :=
+  S7.marker_mean_proof P Bs T pad Cf cf hP A hA C m
 
 /-- **The conditional second moment** (L7166-7180), and the cap `Λ α q/ε` for one pair (the factors differ by at most `Λ α`). -/
 theorem marker_second (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
@@ -53,8 +74,8 @@ theorem marker_second (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) 
       ∀ (Zh : Config N) (S : Finset (Fin N)), F.Coarse s Zh A (C * logScale N ^ m) S → ∀ (n : ℕ) (M : Fin n → Fin N × Fin N) (w : Fin n → Fin N), MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' M w →
         ∀ (ξ : Fin N → Pos) (e : Fin n) (ω : Fin n → Pos × Pos),
           ∫ x, Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ Finset.univ (Function.update ω e x) e ^ 2 ∂(F.pairLaw s Zh M e) ≤ C' * logScale N ^ m' * (α ^ 2 * (charge N ^ 2 / scRf N ^ 2)) ∧
-          ∀ C₁ : Finset (Fin n), |Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ ω e| ≤ C' * logScale N ^ m' * (α * sStar2 F.E N) := by
-  sorry
+          ∀ C₁ : Finset (Fin n), |Xmk F s E₁ E₂ Zh (Icc t₁ t₂) M ξ C₁ ω e| ≤ C' * logScale N ^ m' * (α * sStar2 F.E N) :=
+  S7.marker_second_proof P Bs T pad Cf cf hP A hA C m
 
 /-- **Restoration of the other offsets** (L7181-7202): conditional price of a change of class, and the product bound. -/
 theorem marker_restore (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) :
@@ -64,8 +85,8 @@ theorem marker_restore (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ)
           (∀ C₁ C₂ : Finset (Fin n), C₁ ⊆ C₂ → ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
             ∫ x, |X C₁ (Function.update ω e x) e - X C₂ (Function.update ω e x) e| ∂(F.pairLaw s Zh M e) ≤ ∑ d ∈ C₂.erase e, w' e d) ∧
           ∀ (κ : Fin n → ℕ) (S₁ : Finset (Fin n)), ∫ ω, ∏ e ∈ S₁, |X {e} ω e - X (Finset.univ.filter fun d => κ d = κ e) ω e| ∂(Measure.pi (F.pairLaw s Zh M)) ≤
-            ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, w' e d := by
-  sorry
+            ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, w' e d :=
+  S7.marker_restore_proof P hP Bs T pad Cf cf A hA C m
 
 /-- **One matching** (from `staged_sum`; exponents `new:movingpowers`). -/
 theorem marker_matching (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (a : ℝ) (ha : 0 < a) :
@@ -80,14 +101,16 @@ theorem marker_matchings (hP : P.Ok) (A : ℝ) (hA : 20 ≤ A) :
       ∃ G : Set (Config N), SampleGood a 1 (Measure.pi fun _ : Fin N => F.hatLaw N s) G ∧ ∀ Zh ∈ G, ∃ S ⊆ F.canon s Zh A m₁, F.Coarse s Zh A (C * logScale N ^ m) S ∧
         ∃ K : ℕ, (K : ℝ) ≤ C * logScale N ^ m ∧ ∃ (n : Fin K → ℕ) (M : ∀ r, Fin (n r) → Fin N × Fin N) (w : ∀ r, Fin (n r) → Fin N), (∀ r, MarkMatch F s A (C * logScale N ^ m) Zh S t₁ t₂ a' h' (M r) (w r)) ∧
           ∀ i ∈ S, ∀ j ∈ S, i < j → F.Cand s Zh A (Icc t₁ t₂) i j → (∃ k, k ≠ i ∧ k ≠ j ∧ (MarkEnc F s Zh h' i k ∨ MarkEnc F s Zh h' j k)) →
-            ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) := by
-  sorry
+            ∃! p : (r : Fin K) × Fin (n r), M p.1 p.2 = (i, j) ∨ M p.1 p.2 = (j, i) :=
+  S7.marker_matchings_proof P Bs T pad Cf cf hP A hA
 
 /-- **The three marker estimates on one array**: `marker_outer` and `marker_inner` are the instances of this statement for the cases of `MarkCase`. -/
 theorem marker_case (hP : P.Ok) : ∃ A₀ : ℝ, 20 ≤ A₀ ∧ ∀ A ≥ A₀, ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a₀ : ℝ, 0 < a₀ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (s : ℝ), N₀ ≤ N → F.Setup s P Bs T pad Cf cf N →
     ∀ (E₁ E₂ : ℝ → ℝ) (t₁ t₂ a' h' α h₀ : ℝ), MarkCase P N F.α F.θ s E₁ E₂ t₁ t₂ a' h' α h₀ → ∃ G : Set (Config N), SampleGood a₀ 1 (productLaw F.E.f s N) G ∧ ∀ Z ∈ G,
-      |F.PiC A m₁ s Z E₁ (Icc t₁ t₂) - F.PiC A m₁ s Z E₂ (Icc t₁ t₂)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * h₀) := by
-  sorry
+      |F.PiC A m₁ s Z E₁ (Icc t₁ t₂) - F.PiC A m₁ s Z E₂ (Icc t₁ t₂)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * h₀) :=
+  S7.marker_case_proof P Bs T pad Cf cf hP
+    ⟨fun A hA C m => S7.marker_mean_proof P Bs T pad Cf cf hP A hA C m, fun A hA C m => S7.marker_restore_proof P hP Bs T pad Cf cf A hA C m,
+    fun A hA => S7.marker_matchings_proof P Bs T pad Cf cf hP A hA⟩
 
 /-! ## The signed displacement on outer steps -/
 
@@ -123,8 +146,8 @@ theorem incr_mean (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) 
         ∫ x, |Xinc F L χ Zh M ξ C₁ (Function.update ω e x) e| ∂(F.pairLaw L.I.a Zh M e) ≤ Λ * (charge N / scRf N ^ 2 * D₀) ∧
         |∫ x, Xinc F L χ Zh M ξ C₁ (Function.update ω e x) e ∂(F.pairLaw L.I.a Zh M e)| ≤ Λ * (charge N / scRf N ^ 2 * D₀ * (gz 4 N * (scRho N / scRf N) ^ 2 + D₀ / scRf N)) ∧
         ∫ x, Xinc F L χ Zh M ξ C₁ (Function.update ω e x) e ^ 2 ∂(F.pairLaw L.I.a Zh M e) ≤ Λ * (charge N / F.E.ε N ^ 2 * (charge N / scRf N ^ 2) * D₀ ^ 2) ∧
-        ∀ ω, |Xinc F L χ Zh M ξ C₁ ω e| ≤ Λ * sStar2 F.E N := by
-  sorry
+        ∀ ω, |Xinc F L χ Zh M ξ C₁ ω e| ≤ Λ * sStar2 F.E N :=
+  ChaosF.S7.incr_mean_proof P hP Bs T pad Cf cf χ hχ A hA C m Cl ml
 
 /-- **Restoration for the increments** (L9405-9545), with the price `w_{ed} = Λ B (N^{2ζ} c_{ed} + (R/ε)(D₀ - c_{ed}) b_{ed})`. -/
 theorem incr_restore (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (C : ℝ) (m : ℕ) (Cl : ℝ) (ml : ℕ) :
@@ -134,16 +157,16 @@ theorem incr_restore (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ 
         (∀ C₁ C₂ : Finset (Fin n), C₁ ⊆ C₂ → ∀ e ∈ C₁, ∀ ω : Fin n → Pos × Pos,
           ∫ x, |X C₁ (Function.update ω e x) e - X C₂ (Function.update ω e x) e| ∂(F.pairLaw L.I.a Zh M e) ≤ ∑ d ∈ C₂.erase e, w e d) ∧
         ∀ (κ : Fin n → ℕ) (S₁ : Finset (Fin n)), ∫ ω, ∏ e ∈ S₁, |X {e} ω e - X (Finset.univ.filter fun d => κ d = κ e) ω e| ∂(Measure.pi (F.pairLaw L.I.a Zh M)) ≤
-          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, w e d := by
-  sorry
+          ∏ e ∈ S₁, ∑ d ∈ (Finset.univ.filter fun d => κ d = κ e).erase e, w e d :=
+  incr_restore_proof P Bs T pad Cf cf χ hP hχ A hA C m Cl ml
 
 /-- **`sg:sum`** (L8918-8925), and the cap `O_L(s_*²)` of the increments of one label of the list (projection, L9020), for the coarse marks and the offsets: from `sign_matchings`, `incr_mean`, `incr_restore` and `staged_sum`. -/
 theorem signed_sum (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (Cl : ℝ) (ml : ℕ) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∀ a : ℝ, 0 < a → ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → OutRestart P F L (Cl * logScale N ^ ml) →
       F.OffGood N L.I.a a fun Zh ξ => ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ S ⊆ F.canon L.I.a (shift Zh ξ) A m₁ ∧
         |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (shift Zh ξ) i j| ≤ tiny L c ∧
-        ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (shift Zh ξ) i j| ≤ C * logScale N ^ m * sStar2 F.E N := by
-  sorry
+        ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (shift Zh ξ) i j| ≤ C * logScale N ^ m * sStar2 F.E N :=
+  signed_sum_with_receivers P Bs T pad Cf cf χ hP hχ A hA Cl ml
 
 /-! ## The tests for the outer step error -/
 
@@ -165,22 +188,22 @@ theorem hat_tests (hP : P.Ok) (hχ : RadialCutoff χ) (κ a : ℝ) (hκ : 1 ≤ 
 theorem hat_error (hP : P.Ok) (hχ : RadialCutoff χ) : AlongList P Bs T pad Cf cf χ fun {N} F L Z U Λ₂ S₀ S => L.Outer →
     ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) → Z L.I.a = shift Zh ξ → U = Uhat F L χ Zh (Z L.I.a) → ∀ i ∈ S, ∀ back, let Zs := Z (L.I.from' back)
       err F L Z U i ≤ Λ₂ * (max 0 (‖jimp F L χ (L.I.from' back) Zs i‖ - T0 L) + Drow F L back Zs i + L.I.h * scRf N + ∑ l ∈ (S₀.erase i).filter (fun l => L.I.pr F.E back (Zs i) (Zs l) ≤ Λ₂ * rr L), bn F L back Zs S₀ i l +
-        matT F L back Zs (rr L) S₀ (dvv F L Z) i + ∑ back' : Bool, L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back' S₀ i) := by
-  sorry
+        matT F L back Zs (rr L) S₀ (dvv F L Z) i + ∑ back' : Bool, L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back' S₀ i) :=
+  hat_error_proof P Bs T pad Cf cf χ hP hχ
 
 /-- **`sg:error`** (L8450-8875): the propagated errors are small in the weighted norm; from `hat_error`, `OutTests`, `refined_pointwise`, `omitted_miss`, `omitted_third`. -/
 theorem err_sum (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c S₀ S => L.Outer →
     ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) → Z L.I.a = shift Zh ξ → U = Uhat F L χ Zh (Z L.I.a) →
       SmallUpTo F L Z U κ K c' Λ₂ c S fun back _ i j => L.ℓ ^ 2 / scTau N * ∑ k ∈ (S.erase i).erase j,
-        (Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') i k * (err F L Z U i + err F L Z U k) + Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') j k * (err F L Z U j + err F L Z U k)) := by
-  sorry
+        (Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') i k * (err F L Z U i + err F L Z U k) + Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') j k * (err F L Z U j + err F L Z U k)) :=
+  ChaosF.Proofs.ers_err_sum P Bs T pad Cf cf χ hP hχ (hat_error P Bs T pad Cf cf χ hP hχ)
 
 /-- **Outer level**: the comparison of the translated works from `a` with the works from `b₁`. -/
 theorem suffix_outer (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ _ _ Λ₂ c _ S => L.Outer →
     ∀ (Zh : Config N) (ξ : Fin N → Pos), (∀ l, ‖ξ l‖ ≤ 1) → Z L.I.a = shift Zh ξ → U = Uhat F L χ Zh (Z L.I.a) →
       ∑ i ∈ S, ∑ j ∈ S.erase i, |mu F L Z false i j * mk F L Z false i j * pairWork F L Z U false i j - mu F L Z true i j * mk F L Z true i j * pairWork F L Z U true i j| ≤
-        Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c := by
-  sorry
+        Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c :=
+  ChaosF.Proofs.sfo_suffix_outer P Bs T pad Cf cf χ (err_sum P Bs T pad Cf cf χ hP hχ) (suffix_compare P Bs T pad Cf cf χ hP hχ)
 
 /-! ## The current step (inner level) -/
 
@@ -205,7 +228,8 @@ theorem cur_shift (hP : P.Ok) (hχ : RadialCutoff χ) (a : ℝ) (ha : 0 < a) (Cl
 theorem cur_signed (hP : P.Ok) (hχ : RadialCutoff χ) (A : ℝ) (hA : 20 ≤ A) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
     ∃ m₀ : ℕ, ∀ m₁ ≥ m₀, ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       F.OffGood N L.I.a a fun Zh ξ => let Z := shift Zh ξ; ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧ S ⊆ F.canon L.I.a Z A m₁ ∧
-        |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), (F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j)| ≤ tiny L c := by
+        |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), (F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j)| ≤ tiny L c ∧
+        ∀ i ∈ S, ∑ j ∈ S.erase i, |F.workAt L.I.a Z (ycur F L χ Zh Z i j) (Icc L.I.a L.I.b) i j - F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1) (Icc L.I.a L.I.b) i j| ≤ C * logScale N ^ m * sStar2 F.E N := by
   sorry
 
 /-- The cap for one pair with frozen displacements, and with none: `≤ C q/ε` for fast pairs, zero without a coarse visit (deterministic, for labels with small displacement). -/
@@ -213,16 +237,16 @@ theorem cur_cap (hP : P.Ok) (hχ : RadialCutoff χ) (C : ℝ) (m : ℕ) :
     ∃ C' : ℝ, 0 < C' ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.InnerL → ∀ (Z : Config N) (i j : Fin N) (y : ℝ → Pos), ContDiff ℝ 1 y →
       (∀ t ∈ Icc L.I.a L.I.b, ‖y t‖ + L.I.h * ‖deriv y t‖ ≤ C * logScale N ^ m * dCur L) →
         |F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1 + y t) (Icc L.I.a L.I.b) i j| ≤ C' * sStar2 F.E N ∧
-        ((∀ t ∈ Icc L.I.a L.I.b, 20 * scRf N < ‖(F.rel L.I.a Z i j t).1‖) → F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1 + y t) (Icc L.I.a L.I.b) i j = 0) := by
-  sorry
+        ((∀ t ∈ Icc L.I.a L.I.b, 20 * scRf N < ‖(F.rel L.I.a Z i j t).1‖) → F.workAt L.I.a Z (fun t => (F.rel L.I.a Z i j t).1 + y t) (Icc L.I.a L.I.b) i j = 0) :=
+  ChaosF.Proofs.cur_cap_proof P hP χ hχ Bs T pad Cf cf C m
 
 /-- **The slow pairs** (L9882-9890), which the cutoff `ω` leaves out: `N h ρ b⁴ ≪ p h`. -/
 theorem cur_slow (hP : P.Ok) (a : ℝ) (ha : 0 < a) (Cl : ℝ) (ml : ℕ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ m N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F (Cl * logScale N ^ ml) → L.InnerL →
       ∃ G : Set (Config N), SampleGood a 1 (productLaw F.E.f L.I.a N) G ∧ ∀ Z ∈ G, ∃ O : Finset (Fin N), (O.card : ℝ) ≤ C * logScale N ^ m * likelihoodScale N ∧
         ∑ i ∈ Finset.univ \ O, ∑ j ∈ (Finset.univ \ O).erase i, charge N * |∫ t in L.I.a..L.I.b, (1 - P.ω (‖(F.rel L.I.a Z i j F.α).2‖ / scBf N)) *
-          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c := by
-  sorry
+          inner ℝ (fineK F.E F.Kt N (F.rel L.I.a Z i j t).1) (score F.E.f t (F.path L.I.a Z i t) - score F.E.f t (F.path L.I.a Z j t))| ≤ tiny L c :=
+  ChaosF.Proofs.cur_slow_proof P hP Bs T pad Cf cf a ha Cl ml
 
 /-- **The one-variable projections of the fine kernel** (L9901-9906): `N² q ρ² h ≪ p h`; deterministic. -/
 theorem cur_projection (hP : P.Ok) : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ (F : Pred) (N : ℕ) (L : Restart N) (Λ : ℝ), N₀ ≤ N → F.Setup L.I.a P Bs T pad Cf cf N → L.Ok F Λ → L.InnerL → ∀ (Z : Config N) (S : Finset (Fin N)), (∀ i ∈ S, ‖(Z i).2‖ ≤ logScale N ^ 2) →
@@ -254,8 +278,16 @@ theorem path_data_inner (hP : P.Ok) (hχ : RadialCutoff χ) (a₀ : ℝ) (ha₀ 
       ∀ Kt KR : Pos → Pos, IsSmoothed Bs (E.K N) (scRho N) Kt → IsTrunc Bs (scRf N) KR → Tested (N := N) E a₀ k fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
         let F := (innerRe P R E Kt KR Z te j).1; let L := (innerRe P R E Kt KR Z te j).2
         (∀ back, F.Setup (L.I.from' back) P Bs T pad Cf cf N) ∧ L.InnerL ∧
-          ∃ S₀ S : Finset (Fin N), PathData F L Z (fun _ _ => 0) χ κ c₀ c₁ (Cl * logScale N ^ ml) (Ct * logScale N ^ mt) (C₁ * logScale N ^ m₂) m₁ S₀ S := by
-  sorry
+          ∃ S₀ S : Finset (Fin N), PathData F L Z (fun _ _ => 0) χ κ c₀ c₁ (Cl * logScale N ^ ml) (Ct * logScale N ^ mt) (C₁ * logScale N ^ m₂) m₁ S₀ S :=
+  ChaosF.Proofs.pdt_path_data_inner P Bs T pad Cf cf χ a₀ ha₀ r
+      (fun a ha => inner_step_list χ hχ T pad Cf cf a ha r hr)
+      (fun κ a hκ ha => array_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha)
+      (fun a ha => annulus_omission T pad Cf cf a ha)
+      (fun a ha => by
+        obtain ⟨C, hC, m, m₁, mt, N₀, h⟩ := ChaosF.Proofs.contact_lists_proof T pad Cf cf a ha r hr ChaosF.Work.signed_scalar_unif
+        refine ⟨C, hC, m, mt, N₀, fun E hE hET N hN hN2 => ?_⟩
+        refine ChaosF.Proofs.pdt_tested_mono (h E hE hET N hN hN2) (fun te _ Z _ h' R hR j hj => ?_)
+        exact (h' R hR j hj).2.2.1)
 
 /-- **Outer steps**: from `long_lists`, `hat_tests` at `a` (with `offsets_to_product`), `array_tests`, `out_tests` at `b₁`, `annulus_omission`; the variation is `Uhat`, and the signed sum is small for the same coarse marks and offsets. -/
 theorem path_data_outer (hP : P.Ok) (hχ : RadialCutoff χ) (a₀ : ℝ) (ha₀ : 0 < a₀) (r : RunConst) (hr : r.Pos) (A : ℝ) (hA : 20 ≤ A) :
@@ -266,8 +298,14 @@ theorem path_data_outer (hP : P.Ok) (hχ : RadialCutoff χ) (a₀ : ℝ) (ha₀ 
           (∃ S₀ S : Finset (Fin N), PathData F L Z U χ κ c₀ c₁ (Cl * logScale N ^ ml) (Ct * logScale N ^ mt) (C₁ * logScale N ^ m₂) m₁ S₀ S) ∧
           ∃ S : Finset (Fin N), (Sᶜ.card : ℝ) ≤ C₁ * logScale N ^ m₂ * likelihoodScale N ∧ S ⊆ F.canon L.I.a (Z L.I.a) A mc ∧
             |∑ i ∈ S, ∑ j ∈ S.filter (fun j => i < j), incr F L χ Zh (Z L.I.a) i j| ≤ tiny L c₁ ∧
-            ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (Z L.I.a) i j| ≤ C₁ * logScale N ^ m₂ * sStar2 E N := by
-  sorry
+            ∀ i ∈ S, ∑ j ∈ S.erase i, |incr F L χ Zh (Z L.I.a) i j| ≤ C₁ * logScale N ^ m₂ * sStar2 E N :=
+  ChaosF.Proofs.pdo_path_data_outer P Bs T pad Cf cf χ hP a₀ ha₀ r hr A
+      (fun a ha => long_lists χ hχ T pad Cf cf a ha r hr)
+      (fun κ a hκ ha Cl ml Ct mt => hat_tests P Bs T pad Cf cf χ hP hχ κ a hκ ha Cl ml Ct mt)
+      (fun κ a hκ ha => array_tests P hP Bs T pad Cf cf κ a χ hχ hκ ha)
+      (fun κ a hκ ha => out_tests P Bs T pad Cf cf χ hP hχ κ a hκ ha)
+      (fun Cl ml => signed_sum P Bs T pad Cf cf χ hP hχ A hA Cl ml)
+      (fun a ha => annulus_omission T pad Cf cf a ha)
 
 end S7
 

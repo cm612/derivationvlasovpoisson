@@ -1,5 +1,11 @@
 module
 
+public import ChaosF.Section7.Proofs.OutLongLists
+public import ChaosF.Section7.Proofs.OutIsolation
+public import ChaosF.Section7.Proofs.OutInheritedSet
+public import ChaosF.Section4.StepNodes
+public import ChaosF.Section7.Proofs.OutInnerStepList
+public import ChaosF.Section7.Proofs.OutGroupTubes
 public import ChaosF.Section7.Proofs.OutLongExtDisp
 public import ChaosF.Section7.Proofs.OutAllowance
 public import ChaosF.Section3.Proofs.WsAll
@@ -8,7 +14,6 @@ public import ChaosF.Section7.Proofs.OutFarRef
 public import ChaosF.Section7.Proofs.OutFarRow
 public import ChaosF.Section7.Proofs.SquareInherit
 public import ChaosF.Section7.OuterDefs
-public import ChaosF.Section4.Frame
 
 /-! # Part F, Section 7: contacts and the square estimate on outer steps (L6060-6480), statements
 
@@ -44,8 +49,8 @@ theorem inherited_set (T pad Cf cf Cl : ℝ) (ml m₁ : ℕ) :
         ∑ k ∈ Finset.range n, (sub k).P ≤ Cl * logScale N ^ ml * I.P →
         (∀ k < n, (sub k).h = l' ∧ scd1 N ≤ (sub k).d ∧ (sub k).InTime T ∧ U ⊆ (sub k).J ∧ (sub k).IsList Z (Cl * logScale N ^ ml) m₁ (S k) ∧
           ∀ back, ∃ s : Fin N → ℝ, (∀ i ∈ S k, ∀ u ∈ Icc (sub k).a (sub k).b, ‖(sub k).dev E Z back u i‖ ≤ s i) ∧ ∑ i ∈ S k, s i ^ 2 ≤ Cl * logScale N ^ ml * l') →
-        ∃ J : Finset (Fin N), (∀ k < n, (S k)ᶜ ⊆ J) ∧ Inherited E Z { I with J := J } U c (C * logScale N ^ m) := by
-  sorry
+        ∃ J : Finset (Fin N), (∀ k < n, (S k)ᶜ ⊆ J) ∧ Inherited E Z { I with J := J } U c (C * logScale N ^ m) :=
+  ChaosF.Proofs.out_inherited_set T pad Cf cf Cl ml m₁
 
 /-! ## True trajectories of the regular labels of `J` -/
 
@@ -64,8 +69,8 @@ of the labels of `J ∖ 𝓤` within `C d`. -/
 theorem group_tubes (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ (jo : ℕ) (J : Finset (Fin N)) (I : Step N), IsLong R E Z te J jo I → Inherited E Z I (outU R E Z te jo) c₀ (Cl * logScale N ^ ml) →
-        ∃ 𝒮 : Finset Seg, ∑ σ ∈ 𝒮, (1 + ‖σ.v‖) ≤ C * logScale N ^ m * I.P ∧ ∀ i ∈ J \ outU R E Z te jo, ∀ u ∈ Icc I.a I.b, ∃ σ ∈ 𝒮, σ.Near (C * I.d) u (Z u i).1 := by
-  sorry
+        ∃ 𝒮 : Finset Seg, ∑ σ ∈ 𝒮, (1 + ‖σ.v‖) ≤ C * logScale N ^ m * I.P ∧ ∀ i ∈ J \ outU R E Z te jo, ∀ u ∈ Icc I.a I.b, ∃ σ ∈ 𝒮, σ.Near (C * I.d) u (Z u i).1 :=
+  ChaosF.Proofs.out_group_tubes T pad Cf cf a ha r hr Cl c₀ hc₀ ml
 
 /-- **The contact lemma on longer steps** (L6136-6146, 6256-6272): the bounded components avoiding `J` and the tubes; packing and column sums give the rows as in `C:contact`. -/
 theorem long_contacts (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) (Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml : ℕ) :
@@ -127,8 +132,8 @@ theorem small_pair_exterior (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf
 theorem isolation_cost (T pad Cf cf Cl c₀ : ℝ) (hc₀ : 0 < c₀) (ml m₁ : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → ∀ I : Step N, I.Scales → I.d = scd1 N → I.InTime T →
       ∀ Z : ℝ → Config N, E.Solution Z → ∀ S₀ : Finset (Fin N), I.IsContactList E Z ((N : ℝ) ^ (-c₀) * I.d) (Cl * logScale N ^ ml) m₁ S₀ → ∀ back, SmallTests E I back (Cl * logScale N ^ ml) S₀ (Z (I.from' back)) →
-        ((S₀.filter fun i => (∃ j ∈ S₀, j ≠ i ∧ Small E I back (Z (I.from' back) i) (Z (I.from' back) j)) ∧ ¬ Isolated E I Z S₀ i).card : ℝ) ≤ C * logScale N ^ m * I.P := by
-  sorry
+        ((S₀.filter fun i => (∃ j ∈ S₀, j ≠ i ∧ Small E I back (Z (I.from' back) i) (Z (I.from' back) j)) ∧ ¬ Isolated E I Z S₀ i).card : ℝ) ≤ C * logScale N ^ m * I.P :=
+  ChaosF.Proofs.out_isolation_cost T pad Cf cf Cl c₀ hc₀ ml m₁
 
 /-- The bounds `P_I ≤ Λ p_+` for the allowances of the longer steps, from `contact_lists`, (2). -/
 theorem long_allowance (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -150,22 +155,22 @@ with their components (`S₀`); `long_ext_disp`, `small_pair_exterior`, `ratio_b
 theorem aux_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ jo < nSteps (outerLen T N) te, ∀ k : ℕ, (auxStep R E Z te ∅ jo k).a < (auxStep R E Z te ∅ jo k).b →
-        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (auxStep R E Z te J jo k) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (auxStep R E Z te J jo k) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ := by
-  sorry
+        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (auxStep R E Z te J jo k) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (auxStep R E Z te J jo k) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ :=
+  ChaosF.Proofs.out_aux_lists (ChaosF.Proofs.out_inner_step_list S4.inner_lists S4.near_prices S4.inner_prices) S4.near_prices small_pair_tests gap_tests far_impulse_test long_contacts small_pair_exterior χ hχ T pad Cf cf a ha r hr
 
 /-- **The lists on the outer steps** (assembly): as for `aux_lists`, with the auxiliary intervals as the shorter steps, and in addition `gap_tests` and `far_impulse_test`. -/
 theorem long_lists (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ jo < nSteps (outerLen T N) te,
-        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (outStep R E Z te J jo) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (outStep R E Z te J jo) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ := by
-  sorry
+        ∃ J S₁ S₀ : Finset (Fin N), Inherited E Z (outStep R E Z te J jo) (outU R E Z te jo) c (C * logScale N ^ m) ∧ LongLists (outStep R E Z te J jo) E χ Z c (C * logScale N ^ m) m₁ S₁ S₀ :=
+  ChaosF.Proofs.out_long_lists aux_lists S4.near_prices small_pair_tests gap_tests far_impulse_test long_contacts small_pair_exterior χ hχ T pad Cf cf a ha r hr
 
 /-- **The frozen list of an inner step** (L3617-3640, 6100): from `inner_lists`, a closed sublist on which all labels outside are treated as omitted; `ratio_bound`, `miss_sum`, `square_estimate` and `S:pointwise`. -/
 theorem inner_step_list (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       Tested (N := N) E a mt fun Z te => ∀ R : Run N, R.Valid E Z te pad Cf cf r → ∀ j < nSteps (innerLen T N) te,
-        ∃ S₀ : Finset (Fin N), StepList (R.inner E Z te j) E χ Z c (C * logScale N ^ m) m₁ S₀ := by
-  sorry
+        ∃ S₀ : Finset (Fin N), StepList (R.inner E Z te j) E χ Z c (C * logScale N ^ m) m₁ S₀ :=
+  ChaosF.Proofs.out_inner_step_list S4.inner_lists S4.near_prices S4.inner_prices χ hχ T pad Cf cf a ha r hr
 
 end S7
 
