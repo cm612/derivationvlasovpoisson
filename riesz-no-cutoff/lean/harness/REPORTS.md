@@ -1228,3 +1228,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 16:49 UTC — N7 outer force second norm
 
 `mid_outer_force_row` in MidOuterForceRow.lean integrates the outer-force mark first with exact cost κ on the L² norm of any vector difference depending on all other marks (including the force source j or i). Strict build and standard axiom audit. Applying together with physical translated derivative rows to the full column.
+
+### Dot P — 2026-12-25 16:51 UTC — N7/N4 exact translated difference row
+
+`mid_translated_difference_row` in MidTranslatedDifference.lean derives ∫_j ‖g(i+t,j)−g(i,j)‖² ≤ ‖t‖² M² from the uniform *derivative* second row M, using the actual unit-parameter chord at arbitrarily large relative t and no Taylor approximation. The explicit derivative row and its measurable dependence are the M3/M5-type analytic inputs. Strict compile and standard transitive axioms.
