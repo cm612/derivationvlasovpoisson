@@ -1583,3 +1583,6 @@ Tonelli form of the inverse separation integral retaining exactly ξ² log m. Pi
 
 ### 2026-12-25 17:43 UTC — W2 Dense: DiagonalFrameIntegral
 Actual time/time/velocity/relative-position diagonal integral at each anchor phase point costs t ξ² log m. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: DiagonalSevenPower
+Actual dominating same-ball frame integral gains t ξ⁷ log m after anchor-velocity volume and squared score factor. Transferring the clipped kernel to this integral and controlling the compressed near/far remainders remain to be wired. Pinned Lake and standard-only axiom audit passed.
