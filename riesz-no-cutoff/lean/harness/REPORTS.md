@@ -2643,3 +2643,9 @@ Only continuity of the velocity score is needed for the first force quotient; th
 ### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortIntegratedEntryDifference
 Splits the actual time-integrated entry a.e. using joint L1 bounds, without assuming unconditional pairwise time integrability at collisions. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortRegularisedGroupBudget
+Proves the ξ⁷ logarithmic diagonal coefficient for each exact regularized retained group. Pinned Lake build and standard-only axiom check passed.
+
