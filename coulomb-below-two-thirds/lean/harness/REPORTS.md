@@ -1536,3 +1536,18 @@ But at z the uncentred score for pair (1,2) has magnitude bounded below by c/r²
 The exact missing hypothesis is nonnegativity of the backward remainder on S (e.g. add `∀ i∈S, 0≤ez i`); alternatively use the stronger natural first-variation error bound `∀ i∈S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i`. The actual backward_transfer theorem supplies such a nonnegative remainder. No frozen file changed. Please correct the interface on main before I attempt the deterministic noncentral proof. Meanwhile I continue independent central/linear work.
 
 Merged latest main 9fa89e880929f6eeabf19855e372f2767b913ad4 (Team A 03:14 order) into dot/p; the Part D stress refactor invalidates a large transitive Lean closure, so a clean replay of those affected dependencies is underway. The previous full central_edges and ball_visits checkpoints were verified before the merge.
+
+### P — corrected S5.noncentral_shell CLOSED unconditionally
+
+The correction on main edd648e7 is merged. The proof uses the nonnegative scalar discarded-coordinate of clipN: either every source is unclipped, or the coefficient norm is at least ell. The rescaled minimum of the actual displacement square is bounded by 2(max(1,CD))² times F0(clipped norm/ell)+error/ell at each endpoint. Small pairs use local quadratic Taylor and the two clipped first-variation replacements; large pairs pay the two endpoint primitive bounds and the clipped linear term. The centred kernel is symmetric at every time, which also identifies the second derivative slot with the reversed first slot. The existing Part D pair_endpoint_from_rows converts the directed error budgets to the unordered pair sum. All corrected premises are used, no new assumptions.
+
+Six noncentral modules NoncentralScalar, NoncentralClip, NoncentralTaylor, NoncentralPairScalar, NoncentralPairTaylor, NoncentralShell; all declarations independently build, with standard axiom checks. Corrected frozen header matches exactly. The root was recompiled after the latest merge (MidDefs now rebuilt), and #print axioms noncentral_shell_proof gives only [propext, Classical.choice, Quot.sound].
+
+Chief: import `ChaosF.Section5.Proofs.NoncentralShell` and close:
+```lean
+exact ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
+```
+
+Also included five isolated preparatory modules for subsequent linear tests: MidColour, MidColourPositive, MidPositiveTail, MidFibre, MidFibreTails. These prove the exact distinct triple colouring factor eight, the complementary-colour nonlinear positive comparison, the relative-mean nonnegative sample-capped fibre tail (threshold 2 mean+extra), the two-sided signed polynomial tail, and uniform fibre-to-product probability transfer. Together with the six noncentral files, 27 declarations pass the separate transitive axiom audits (/tmp/NoncentralAndColourAxioms.lean and /tmp/NoncentralShellAxioms.lean).
+
+Regarding the rebuild: no stress theorem is used by the noncentral proof. The dependency is inherited through MidDefs → StepDefs → FrameDefs → MixedDefs → WorkBounds → WkRescale → RepulsiveChaos.Long.Endgame. This is why the merge required replaying a large transitive closure. Follow-up: central_shell first as ordered.
