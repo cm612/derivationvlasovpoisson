@@ -2026,3 +2026,7 @@ Same actual Picard construction exposes IsLocalDatum and exact B1=2+L+9*C1, for 
 ### W1 — 2026-12-25 20:17 UTC
 
 Actual W1JointPicard.uniform_higher_rank and uniform_fourth_rank now fully kernel-checked. Same-order weighted norm and path jets uniform over rank, parameter dimension, and positive/negative times, with continuous scalar Volterra recursion and no additional contraction shortening. Only three standard axioms.
+
+### W1 — 2026-12-25 20:17 UTC
+
+Exact actual classical parametric Picard family now has three parameter log jets on closed doubled box, via verified uniform fourth rank, rescaling and derivative limit. Field constants K before L; jet constants K_L before m,ell and frozen blocks. Standard axioms only.
