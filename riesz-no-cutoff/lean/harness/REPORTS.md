@@ -1006,3 +1006,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:14 UTC — weighted transport at arbitrary finite order
 
 `w1_weighted_transport` proves propagation of every polynomial weight and all derivatives through M from bounded positive-order inverse-flow jets. `w1_flow_weight_comparison` obtains the needed bracket ratio from the actual ODE using Gronwall and the compact zero trajectory. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This reduces phase rapid decay to flow jets, without an extra decay assumption on the evolved density.
+
+### W1 — 2026-12-25 17:16 UTC — arbitrary-order Coulomb convolution
+
+Ported the checked generic Part D kernel-jet lemmas to Part B without importing Part D. `kernelConv_holder_top` and `kernelConv_next` give arbitrary finite-order bounded Coulomb field jets and the one-derivative gain from Hölder density jets. Strict build and axiom check use only propext, Classical.choice, Quot.sound. This supplies the field step of an order-uniform phase regularity ladder; next combine with the manuscript's polynomial weight velocity integration.
