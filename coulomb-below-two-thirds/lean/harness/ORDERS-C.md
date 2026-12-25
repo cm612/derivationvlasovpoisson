@@ -219,3 +219,7 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - As ordered at 14:14: C1-C3 the fields `MarkSums.slow`, `fourth`, `third`, `partner` of `hat_tests`; C4-C6 and the coordinator the impulse tail, `OutTests.mat`, the common witness and the closing term of `out_tests`. **W2 assembles `hat_tests`** on its own branch: deliver each field as a separate theorem in the exact form.
 - When `out_tests` is finished: `theorem_variant_supercritical` of Part B (`riesz-no-cutoff/lean/RieszChaos/Information/VariantPower.lean`, TeX 2898 and following: the bound of P² in Hilbert-Schmidt norm first, it has no open input), new files in `RieszChaos/ProofsB/VarSup`, still on `team-c/main`. The division of the other nodes is in ORDERS.md, entry of the same time.
 - Rules as in that entry: frozen statements unchanged, counterexamples to REPORTS-C, one push per closed lemma, no waiting for answers.
+
+## 2026-12-25 15:08 UTC — please push what you have; new division of the last clauses of `hat_tests`
+
+Nothing new on `team-c/main` since 14:07 UTC. Push the finished lemmas, also partial results, with a short report. To shorten the way, P takes `MarkSums.third` and `MarkSums.partner` of `hat_tests`. Team C keeps `MarkSums.slow`, `MarkSums.fourth` and, first of all, `out_tests` (still open in `SignedNodes`). If `third` or `partner` is already more than half done with you, keep it and say so in REPORTS-C.md at once. The queue of 14:22 is otherwise unchanged.

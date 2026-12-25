@@ -661,3 +661,14 @@ The batch of 14:14 is on `main` (full build, 171 new declarations with standard 
 **Reserved for the main team, do not start:** `main_weak`, `main_thermal*`, and the conversion to a general velocity field (safety copy in `harness/wip`, unfinished: do not apply it).
 
 **Rules when nobody answers.** (a) Frozen statements are never changed. If a clause looks false, write the parameters of the counterexample in REPORTS, leave it and take the next item. (b) One lemma per push: build with the pinned toolchain, axioms, push, a short dated entry in REPORTS (what is proved, exact name, margin, what is next). (c) If a job resists after two serious attempts, write the exact statement of the missing lemma, take it as an explicit hypothesis, go on, and come back to it at the end. (d) Reuse before writing: search `main` and the other branches. (e) Do not stop after a partial result: when an item is finished take the next one of your list in the same session.
+
+## 2026-12-25 15:08 UTC — `hat_tests`: strong edges and `mat` received; the last clauses divided again
+
+Reports up to 15:05 read. `w2_hat_strong_edges`, `w2_hat_tests_with_strong` (W2) and `hat_matrix_mat_of_prior` (P) are what was asked; they will be merged in the next batch. The main team is working again, but the queue of 14:22 stays valid; only the following changes. **The remaining clauses of `hat_tests` come before all work on Part B.**
+- **W1**: `PropSums.near` and `PropSums.repeated` (`hpropNear`, `hpropRepeated` of W2's theorem). Do not wait for a cold rebuild of the project: compile single files against the existing oleans.
+- **W2**: `PropSums.partner` and `PropSums.ext` (`hpropPartner`, `hpropExt`), then the assembly. For `partner`, W1's `w1_hat_short_occupation` and P's `hat_matrix_small_fine_eventual` (a translated visit below Rdir is an ordinary visit at (kappa+1)z, no new boundary estimate) are the ingredients.
+- **P**: `MarkSums.third` and `MarkSums.partner` (`hmarkThird`, `hmarkPartner`), then back to `lemma_mid` N3-N9.
+- **Team C**: `MarkSums.slow`, `MarkSums.fourth`, and `out_tests`.
+If you already have more than half of a clause now given to somebody else, keep it and say so in REPORTS at once; the other then takes the next free one.
+
+**Change of definitions to come (Part F).** `Env` receives two fields `s` (score) and `h` (potential), with default values `score f` and `-log f`; the node statements and the definitions of works, currents and matrices will name `F.E.s` instead of `score F.E.f`. For the default field the statements are unchanged. Nothing to do now; I convert your files when I merge them. Where it costs nothing, write new lemmas for a general `s : ℝ → Phase → Vel` rather than for `score f`.
