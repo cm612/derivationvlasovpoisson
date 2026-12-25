@@ -1077,3 +1077,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_average_independent_block` applies the product-law Fubini step with a.e. agreement, so the averaged posterior bound passes to the full data law. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — sum all disjoint scales in the information matrix
+
+`infoGram_scale_sum` gives the c L² t log m gap from the uniform per-scale entry mass and sufficient disjoint scales. The crossing-to-cube assembly remains next. Pinned Lean build and transitive standard-axiom audit passed.
+
