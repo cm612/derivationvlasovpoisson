@@ -975,3 +975,7 @@ Part B, VarSup/PosteriorGood. varSup_hoeffding_goodPoint_P0_proof (postα := α)
 ### 2026-12-25 17:04 UTC — Sum the kernel majorant on a common short interval
 
 Part B, VarSup/FrameMajorant. C6 proved varSup_frame_majorant hf hΦ hα D hD for any fixed finite coefficient D. The short interval is chosen before t. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Compose integrated powers and prove symmetry
+
+Part B, VarSup/PowerProduct. C2 proved varSupPower_mul μ P hp n m x z and varSupPower_symm μ P hp hs n x z without any open input. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
