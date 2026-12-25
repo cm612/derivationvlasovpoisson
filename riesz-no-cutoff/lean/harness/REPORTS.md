@@ -4427,3 +4427,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantPosteriorDensity.lean` — posterior density and Fisher integrability. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantPosteriorJetRestrict.lean` — posterior log jets on smaller cube. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantPosteriorJointContinuity.lean` — posterior joint continuity. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
