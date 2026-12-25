@@ -1644,3 +1644,7 @@ Strict Lean; standard axioms only for `mid_actual_weighted_impulse_rows`. Both t
 ### Dot P — 2026-12-25 19:43 UTC — N4/N7 velocity integration by parts under actual law
 
 Strict Lean; standard axioms: `mid_velocity_slice_ibp` is the exact variable-coefficient IBP under f(s) dz, requiring differentiability only in velocity slices. Fubini supplies almost-everywhere integrable slice products; actual centered impulse derivative fits this interface.
+
+### Dot P — 2026-12-25 19:44 UTC — N4/N7 exact vector velocity IBP
+
+Strict Lean and standard axioms: `midVelocityBasis`, `midVelocityTransfer`, `mid_vector_velocity_ibp`. Sum the three physical coordinate IBPs, giving transferred score plus divergence coefficient independent of the primitive mark, with only velocity-slice differentiability.
