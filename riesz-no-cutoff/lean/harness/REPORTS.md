@@ -1698,3 +1698,7 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — evolved log jets from inverse characteristic jets
 
 `w1_param_log_from_inverse_jets`: exact evolved log-jet estimate from the three inverse-characteristic parameter jets, with uniform K_L and no extra m exponent. The inverse-flow parameter jet estimate remains an explicit analytic input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — exact inverse parameter reduction
+
+`w1_parameter_upgrade_of_inverse_upgrade` and `w1_perturb_parameter_regularity_of_inverse_upgrade` reduce exact posterior parameter regularity to inverse-characteristic C³ and the three uniform jets on the doubled box, for the actual common-time Lipschitz classical family. No other nonlinear parameter upgrade needed. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
