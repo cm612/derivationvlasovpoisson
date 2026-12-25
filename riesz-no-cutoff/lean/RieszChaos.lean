@@ -17,6 +17,8 @@ public import RieszChaos.ProofsB.GaussianLossAssembly
 public import RieszChaos.ProofsB.GaussianCLTInstantiation
 public import RieszChaos.ProofsB.GaussianCLTBackwardMoment
 public import RieszChaos.ProofsB.GaussianHeadline
+public import RieszChaos.ProofsB.MixtureFiniteBound
+public import RieszChaos.ProofsB.MixtureLiminfDefs
 public import RieszChaos.ProofsB.ECM1TimeIntegral
 public import RieszChaos.ProofsB.ECM1PboundAssembly
 public import RieszChaos.ProofsB.ECM1OperatorsClosed
