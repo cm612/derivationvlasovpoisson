@@ -1420,3 +1420,7 @@ MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent i
 ### Dot P — 2026-12-25 18:23 UTC — actual weighted absolute shell impulse
 
 `mid_force_weighted_shell_impulse` (MidWeightedShellImpulse.lean) gives the full weighted row of the physical absolute-shell majorant a^(-α)∫₀ᴸ 1_{|Y_u|≤a}du against |K(ζ−x)|, bounded by C a^(4−2α). Uses clamped joint visit measurability, Bochner Fubini and sharp weighted-time integral; arbitrary ζ, fixed trajectory p, no speed assumption, α=2 included. This is the translated enlarged-shell input for the A/LU weighted first rows. Strict build and standard axioms. Next sum shells and handle derivative weights.
+
+### Dot P — 2026-12-25 18:25 UTC — weighted spatial derivative time row
+
+`mid_weighted_derivative_time` proves ∫₀ᴸ u max(a,u)^(-α)du ≤ a^(-ε)/ε uniformly 0<a,L≤1, α≤2, arbitrary 0<ε<1. This is the permitted arbitrary power loss replacing the endpoint logarithm for ∂ᵥA's spatial derivative. Strict build and standard axioms.
