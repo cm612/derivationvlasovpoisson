@@ -3425,3 +3425,8 @@ Controls the difference of inverse flows by the kernel field defect. Pinned Lean
 ### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/WeightedTransportUniform
 Propagates all rapid-decay weights through transport. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
 
+
+
+### 2026-12-25 21:25 UTC — W2 Part B: VariantSub/CoulombReferenceBlocks
+Extracts pure Coulomb Fisher blocks on an arbitrary short horizon. Pinned Lean build and fresh axiom audit passed (propext, Classical.choice, Quot.sound only). No frozen statement changed.
+
