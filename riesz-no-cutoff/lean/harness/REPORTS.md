@@ -1828,3 +1828,7 @@ Strict Lean and standard axioms: `mid_shell_shifted_double_param` extends true d
 ### Dot P — 2026-12-25 20:54 UTC — N4/Z full actual estimate uniformly over chord
 
 Strict Lean, standard axioms: `mid_N4_shell_actual_param` extends the entire four-term actual triple-sum estimate to λA/N for every λ∈[0,1], with the same bound and same M3-only inputs. Enables raw translated correction Z by integration in λ.
+
+### Dot P — 2026-12-25 20:57 UTC — exact raw Z chord identity
+
+Strict Lean and standard axioms: `mid_Z_chord_identity` identifies N⁻¹ distinct-triple sum of true primitive translated differences with the unit chord integral of N⁻² true derivative triple sum applied to A. Exact normalization, no Taylor truncation.
