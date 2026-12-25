@@ -3631,3 +3631,8 @@ Select one datum by summability for both reference choices. Source 63bdf828 pass
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullFisherRemainder
 Keep the actual t^4 squared-HS remainder at full population. Source d172c9a9 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortFullCrossBudget
+Use only cross entries for a full-norm lower bound; no diagonal budget. Source cdb06028 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
