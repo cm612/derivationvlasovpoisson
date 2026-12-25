@@ -1127,3 +1127,7 @@ Part B, VarSup/KernelBound. C5 varSup_kernel_bound hK hT ht. The preceding three
 ### 2026-12-25 17:35 UTC — Bound every earlier propagator remainder by one endpoint kernel
 
 Part B, VarSup/SeriesBound. Coordinator varSup_series_bound under the represented series and endpoint majorant hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Prove a uniform bound for the supercritical covariance remainder
+
+Part B, VarSup/OperatorBound. Coordinator varSup_operator_bound hf D hα. For any BaseProfile, LinearisedPropagatorData and 2 < α < 3 there are δ ∈ (0,T] and M ≥ 0 such that the squared Hilbert–Schmidt norm of U†U−I+J_t is at most M for all t ∈ [0,δ], including zero. Uses no extra kernel inputs. Not yet uniform over the family of profiles. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
