@@ -2101,3 +2101,8 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### 2026-12-25 19:11 UTC — W2 Part B: Dense/GridRawOrthonormal
 The true uncentered grid becomes orthonormal after normalization by its positive bump denominators. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:11 UTC — W2 Part B: Dense/RawKernelEntry
+The exact raw L² operator entry equals the product bump integral via Fubini and almost-everywhere representatives. Pinned Lake build and standard-only axiom check passed.
+
