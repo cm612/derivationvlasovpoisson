@@ -1918,3 +1918,7 @@ The quantitative same-jet Coulomb bound now chooses its constant before the para
 ### W1 — 2026-12-25 19:54 UTC
 
 Linear norm-one pre/postcomposition on open domains preserves same-order bounds; adding a norm-one kinetic velocity term costs at most one in positive jets. Both lemmas checked. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:54 UTC
+
+Actual selfField (the unsmoothed Coulomb field) has all joint parameter-position derivatives and their joint time continuity with global same-order estimate whose constant precedes P. The density hypothesis is weighted same-order jets. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
