@@ -1872,3 +1872,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:14 UTC — N6/N7 force split rows
 
 `mid_force_split_rows` for actual centered inner/outer forces, with L1 inner bound C e^(1+d), outer L2 squared bound (C e^(-1/2+d))². Definitions `midInnerForce`, `midOuterForce`. Strict Lean and transitive #print axioms passed on all three (standard).
+
+### Dot P — 2026-12-25 21:15 UTC — N6/N7 force split measurability
+
+`mid_force_split_measurable`: joint measurable physical centered split kernels; strict Lean and #print axioms passed (standard three).
