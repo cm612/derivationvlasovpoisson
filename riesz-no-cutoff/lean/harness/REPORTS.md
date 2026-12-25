@@ -1548,3 +1548,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:08 UTC — actual derivative shell weights and their rows
 
 MidPhysicalShellRows.lean defines the actual spatial and velocity transition scalar weights, and `mid_physical_shell_rows` proves their first rows on the true Vlasov law with constants C₁ J B^d and C₂ J ν³ B^(1+d). All geometry instantiated, not hypotheses. Strict build and standard axioms for all three declarations.
+
+### Dot P — 2026-12-25 19:09 UTC — actual physical derivative domination in both row orientations
+
+`midRawDerivNorm` and `mid_physical_derivative_domination` identify and bound the actual raw first-mark starting velocity derivative norm for either fixed-mark orientation by D u times the checked physical spatial weight plus D/ν times the checked physical low-velocity weight. All pointwise physical domination proved. Strict build, standard axioms.
