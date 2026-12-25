@@ -1648,3 +1648,7 @@ Strict Lean; standard axioms: `mid_velocity_slice_ibp` is the exact variable-coe
 ### Dot P — 2026-12-25 19:44 UTC — N4/N7 exact vector velocity IBP
 
 Strict Lean and standard axioms: `midVelocityBasis`, `midVelocityTransfer`, `mid_vector_velocity_ibp`. Sum the three physical coordinate IBPs, giving transferred score plus divergence coefficient independent of the primitive mark, with only velocity-slice differentiability.
+
+### Dot P — 2026-12-25 19:45 UTC — N4/N7 transferred coefficient pointwise bound
+
+Strict Lean; standard axioms: `mid_velocity_transfer_bound` bounds the actual score/divergence coefficient by profile constant times ‖U‖+‖∂vU‖. Dimension factor three only.
