@@ -1806,3 +1806,7 @@ One-step iterated derivative convergence from bounded next-next jets on a convex
 ### W1 — 2026-12-25 — third parameter jets from fourth-jet approximants
 
 `w1_third_jet_limit` proves C³ and preserved first-to-third jet bounds from uniform convergence and bounded fourth jets, on nested buffered boxes. This removes the limiting argument as an analytic obligation; actual parameter-dependent Picard regularity/bounds remain. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — buffered parameter reserve boxes
+
+Fixed bump rescaling preserves the actual datum and gives reserve boxes with dimension-free Euclidean buffer for the third-jet limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
