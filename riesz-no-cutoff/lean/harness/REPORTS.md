@@ -2291,3 +2291,8 @@ The genuine uncut generator differs from the regularized generator by the omitte
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortOperatorContinuity
 The uncut short-strip generator is operator-norm continuous by uniform regularized approximation. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortPropagatorData
+The full uncut generator, propagator, frame, kernel centering and Schur conditions hold on the genuine short strip. Pinned Lake build and standard-only axiom check passed.
+
