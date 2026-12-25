@@ -1119,3 +1119,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterFlowCompare
 
 `infoGram_encounter_flow_compare` and `infoGram_encounter_separation` control deviation from free crossing and give the full trajectory separation with explicit small-time conditions. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterKernelPath
+
+`infoGram_encounter_kernel_path` proves the quantitative full-kernel lower bound L/(64r) for stable crossings under explicit field and score bounds; it includes the mean-field centering terms. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
