@@ -2902,3 +2902,7 @@ Generic translated visit, degree and shell reduction (`w2_near_fine_degree`, `w2
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearTuple
 
 Translated tube and tuple applications (`w2_near_tree_apply`, `w2_near_triple_apply`, `w2_near_tube_apply`); all probabilistic inputs are stated with translated Fine. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearCost
+
+Class and far deterministic prices and the class-grid bound (`w2_near_class_cost`, `w2_near_far_cost`, `w2_near_sumclass_card`); only logarithmic loss. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
