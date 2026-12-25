@@ -1058,3 +1058,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:34 UTC — bounded second phase jet of the Japanese bracket
 
 `w1_jb_fderiv_formula` and `w1_jb_fderiv_lipschitz`: the bracket gradient is the normalized linear phase covector, with global Lipschitz constant 6. This removes the only unbounded-potential contribution when deriving the score Lipschitz property. Strict Lean and axioms: standard three only.
+
+### W1 — 2026-12-25 17:35 UTC — actual initial logarithmic gradient Lipschitz bound
+
+`w1_perturb_log_gradient_lipschitz`: the actual normalized datum has phase log-gradient Lipschitz constant 6+L²+3C(2), uniform in m, parameter dimension and frozen blocks; uses exact sine covector Hessian, bracket bound and dyadic summed amplitude. Strict Lean and axioms: only the three standard axioms. This supplies the last initial analytic input of the finite-datum interface.
