@@ -1000,3 +1000,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:13 UTC — N3 normalized cutoff derivative
 
 `mid_regKernel_deriv_scaled` in MidKernelDeriv.lean proves ||DK^r||≤D r^(-(1+α)), same D for all radii, with checked actual Riesz homogeneity and exact regularised scaling identities. Strict build and all three transitive axiom checks standard only. Next combine with local equality to K outside 2r and zero inside r, then use active singular duration for spatial common variation.
+
+### Dot P — 2026-12-25 15:14 UTC — N3 localized cutoff gradient
+
+`mid_regKernel_deriv_local` in MidKernelLocal.lean: for every cutoff radius r, the true smooth regularised Riesz kernel gradient vanishes when |x|<r and is bounded by D |x|^{-(1+α)} otherwise, with uniform D. Handles both the transition and outer regions. Strict build and standard transitive axioms.
