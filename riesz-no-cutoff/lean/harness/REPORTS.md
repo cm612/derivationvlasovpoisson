@@ -1680,3 +1680,7 @@ Strict Lean and standard axioms: `mid_impulse_uniform` yields finite uniform bou
 ### Dot P — 2026-12-25 19:55 UTC — N4/N7 vector i-projection with true profile law
 
 Strict Lean and standard axioms: `mid_vector_i_projection_of_rows` uses exact physical vector IBP, joint measurable derivatives, and crude fixed-cutoff bounds only for legitimacy. Quantitative bound is exactly (R P)², with the transferred first row R and primitive second row P.
+
+### Dot P — 2026-12-25 19:59 UTC — N4 actual velocity flow derivative application
+
+Strict Lean and standard axioms: `mid_velocity_flow_apply` bounds the full starting-phase Jacobian on (0,v) by C‖v‖ uniformly in absolute velocities, using the checked co-moving position/velocity Jacobian rows. Current dependency replay: 308 modules, zero failures.
