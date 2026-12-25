@@ -4473,3 +4473,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 23:03 UTC W1: `VariantActiveInformation.lean` — actual posterior information certificate for both reference choices. Pinned Lean source and olean checked; #print axioms standard only.
 
 - 2026-12-25 23:03 UTC W1: `VariantCommonBlockAssembly.lean` — exact common measurable product law and local-block identification. Pinned Lean source and olean checked; #print axioms standard only.
+
+- 2026-12-25 23:03 UTC W1: `VariantUniformScales.lean` — frequency-independent constants, short horizon and common selection stability. Pinned Lean source and olean checked; #print axioms standard only.
