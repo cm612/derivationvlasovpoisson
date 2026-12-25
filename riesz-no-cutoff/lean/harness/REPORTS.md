@@ -1541,3 +1541,6 @@ The residual conclusion follows directly from affinity continuity and local scal
 
 ### 2026-12-25 17:35 UTC — W2: Dense/FromAffinityInputs
 Exact corollary_dense conclusion from `DenseAffinityAnalyticInput`, replacing separate probability-event certificates by the common actual marginal affinity package. Analytic continuity and posterior-family construction remain hypotheses. Pinned Lake build and standard-only axiom checks passed.
+
+### 2026-12-25 17:35 UTC — W2: Dense/MarginalPosterior
+Exact equality between the posterior marginal affinity and the observed fixed-datum RN affinity. Keeps the original N in the mixed reference. Pinned Lake build and standard-only axiom checks passed.
