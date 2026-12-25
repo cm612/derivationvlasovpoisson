@@ -1722,3 +1722,7 @@ Exact derivative of polynomial reference weight W along Newtonian paths, with |r
 ### W1 — 2026-12-25 — reference factor and product derivatives
 
 Exact product relative derivative and actual pure/mixture reference path rate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — affinity modulus from L1 transport
+
+`w1_fixed_affinity_modulus_of_transport` gives the exact frozen conclusion from the named transport L¹ input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
