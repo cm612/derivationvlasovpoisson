@@ -1020,3 +1020,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:20 UTC — N3 local-to-global fibre bound
 
 `mid_local_global_lip` in MidLocalGlobal.lean upgrades finite differences bounded within any fixed positive local radius to a global Lipschitz estimate on the common-velocity fibre with exactly the same constant. Arbitrarily subdivide the affine segment; no N-power loss. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:26 UTC — N3 true raw common impulse Lipschitz bound
+
+`mid_raw_impulse_common_lip` in MidImpulseLip.lean: the actual raw Riesz annular impulse with continuous clock |w|≤1 has global common-fibre Lipschitz constant C L³ c^{-α}/ν. Spatial term uses active residence and c/2 inner enlargement; velocity term uses length L and u² variation. Local-to-global segment subdivision has exactly unit cost. This is stronger than the required raw C(L+L³c^{-2+d}/ν) for α≤2−d and c≤1. Both helpers mid_annulus_raw_continuous and midRawImpulse and the root have standard three transitive axioms only; strict module build passes. Remaining N3: centered contribution, then instantiate product change of variables.
