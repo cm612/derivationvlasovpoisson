@@ -1882,3 +1882,7 @@ Smooth saturation/linear phase embedding has bounded positive jets; the position
 ### W1 — 2026-12-25 19:45 UTC
 
 Timed differentiated-integral formula and joint time continuity on open domains, with locally uniform integrable envelopes, Lean checked; standard axioms only. This supplies the time-continuous marginal/field jet induction; headline remains open.
+
+### W1 — 2026-12-25 19:47 UTC
+
+Actual parameter/phase joint characteristic C^k regularity and joint continuity of all jets in both times, on bounded time windows and an open convex parameter domain. Uses a local saturation exactly equal to the identity near each point and the checked ODE jet theorem, not any assumed nonlinear differentiability. Lean checked; standard axioms only. Uniform-in-rank quantitative fourth jet estimates remain the next assembly.
