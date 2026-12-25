@@ -1050,3 +1050,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:30 UTC — gain-one Coulomb field step
 
 `w1_field_gain` converts a C^r profile with the manuscript's weighted derivatives and top half-Hölder bound to joint-in-time C^{r+1} Hölder jets of the actual Coulomb field on the physical window. This uses `kernelConv_next`, the explicit velocity integral bounds and `jet_of_holder_uniform`. Checked with three standard axioms. It is the final dependency of the complete phase ladder already verified locally.
+
+### W1 — 2026-12-25 17:31 UTC — complete arbitrary-order phase regularity ladder
+
+`w1_perturb_phase_ladder` now proves actual transported density weighted C^r and half-Hölder jets for every r≤M, and C^M bounded positive-order jets of the physical inverse characteristic. The induction alternates composition and one-derivative field gain, starting at r=0 via the Lipschitz flow. This is an unconditional proof for the actual short-window solution given its previously established field continuity/Lipschitz and transport. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Remaining W1PhaseBootstrap assembly: arbitrary higher polynomial weights via `w1_weighted_transport`, uniform score Lipschitz from a bounded initial log Hessian; no more missing high-order flow theory.
