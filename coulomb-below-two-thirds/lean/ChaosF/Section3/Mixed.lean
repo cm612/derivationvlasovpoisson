@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section3.Proofs.RbFinal
 public import ChaosF.Section3.Sparse
 public import ChaosF.Section3.Proofs.MkRepsD
 public import ChaosF.Section3.Proofs.VelC6
@@ -83,8 +84,8 @@ theorem reach_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m�
       ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → D.Ready T pad Cf cf m₀ m₁ K CR f → SampleTests D m m₀ Ks c₁ (Λ₀ * logScale N ^ m) Cs γ 𝒦 ∅ →
       ∀ H : Entries N, H.IsHistory D → ∀ n t, H.Prefix D n t →
         (∀ g, IsLevel N g → ((H.reach D t g).card : ℝ) ≤ C * logScale N ^ m' * D.k * sc (max (2 * cStar - g) 0 * eP) N) ∧
-        H.Y D t ≤ C * logScale N ^ m' * D.k * sc (eD EStar) N ∧ H.Y D t ≤ (N : ℝ) ^ (-c) * D.k * min (sc eH N) (sc eds N) := by
-  sorry
+        H.Y D t ≤ C * logScale N ^ m' * D.k * sc (eD EStar) N ∧ H.Y D t ≤ (N : ℝ) ^ (-c) * D.k * min (sc eH N) (sc eds N) :=
+  ChaosF.Proofs.reach_bound_of ζ hζ T pad Cf cf m₀ m₁ (mixed_impulse ζ hζ T pad Cf cf m₀ m₁) (velocity_centres ζ hζ T pad Cf cf m₀ m₁) (weighted_tubes ζ hζ T pad Cf cf m₀ m₁)
 
 /-- **Recipients of impulse from displaced labels, `gg:partners`** (L2874-3082): the primary and medium labels with `C_j ≥ δ°_j + 𝒜_j` at some time before their entry are `o(k)`. -/
 theorem displaced_recipients (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) :
