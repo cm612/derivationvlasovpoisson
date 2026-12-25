@@ -910,3 +910,232 @@ OutOHatFive{Confidence,Event,Heavy,Index,Light,Local,Mean,Rows,Selected,Shell,Te
 ### 2026-12-25 16:50 UTC — Control single and paired singular kernels in physical variables
 
 Part B, VarSup/PhysicalBound. C1 proved varSup_physical_bound α hα hD g hg hg1 hgm, providing one finite positive row constant for one and two kernels given a product envelope and the velocity separation inequality. Envelope and separation already proved. C4 working on the real convolution, C2 grid completed, C3 scale, C5 Markov. Slot and independent audit passed with propext, Classical.choice, Quot.sound. Local 650000 heartbeats. No added statement assumption or node closure.
+
+### 2026-12-25 16:51 UTC — Construct a finite supercritical time grid
+
+Part B, VarSup/Grid. C2 proved varSup_grid T hT N hN u hu. Grid points lie in [T/2,T], the cardinal is at most (T+2)N exp(8u) and N times the distance to the grid is at most exp(−8u). Slot build and axiom check passed (propext, Classical.choice, Quot.sound). Default heartbeats, no open input. C3 and C5 on the summable bound, C4 real square, coordinator on frame estimates. No headline claim.
+
+### 2026-12-25 16:53 UTC — Identify the real convolution and integrated Schur bound
+
+Part B, VarSup/RealSquare. C4 proved varSupP_row h hT and varSup_real_square_HS h hα hT hR. The latter gives the Hilbert–Schmidt property for the actual real integral in the intermediate variable. Inputs are VarSupRows, the exponent range, positive time and finite row bound. Standard axioms only (propext, Classical.choice, Quot.sound), default heartbeats. Next the frame specialization and higher-order terms. Definition request for the final assembly: please extract the definitions and supporting non-node lemmas of Information/VariantPower, in particular IsSmoothVariantDatum and variantDatumEventSupProbability, for use in ProofsB without importing the frozen node. Until extracted, working with generic types and explicit hypotheses.
+
+### 2026-12-25 16:53 UTC — Apply Markov to the affinity on a finite grid
+
+Part B, VarSup/BadGrid. C5 proved varSup_bad_grid μ g A u b hb h for a measurable family and a common upper bound on its mean positive part. Slot build and axiom check passed with propext, Classical.choice, Quot.sound. Default heartbeats. C1 on Borel–Cantelli, C2 grid finished, C3 scale, C4 real convolution finished, C6 interpolation. No claim on the averaged affinity input.
+
+### 2026-12-25 16:54 UTC — Bound supercritical grid losses by an inverse square
+
+Part B, VarSup/Scale. C3 proved varSup_scale hc hd hA hB and the growth limits for L_N and log N. For 0<c<d the N exp(11 exp(c L_N)) loss with a constant is absorbed by exp(−B exp(d L_N)), leaving N⁻². Default heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). C1 Borel–Cantelli, C2 series, C4 Schur, C6 interpolation done, coordinator on the physical and grid assemblies.
+
+### 2026-12-25 16:55 UTC — Prove both kernel estimates in the initial Vlasov frame
+
+Part B, VarSup/Physical. varSup_frame_rows hf hΦ hα supplies VarSupRows for every time in a common short interval with finite R. Only BaseProfile, IsVlasovFrame and 2 < α < 3 are needed. Used pushforward and two-time composition, with the diagonal times handled separately. Local 480000 heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
+
+### 2026-12-25 16:55 UTC — Interpolate the affinity bound between grid points
+
+Part B, VarSup/Interpolate. C6 proved varSup_interpolate hC hu N g hg hclose A E hmod hgood he. The modulus, grid-point bound and event-to-affinity comparison enter explicitly. Default heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
+
+### 2026-12-25 16:55 UTC — Extract eventual simultaneous success for all reference choices
+
+Part B, VarSup/Eventually. C1 proved varSup_eventually μ B h for any finite choice type from an eventual inverse-square estimate on the exceptional sets. Default heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
+
+### 2026-12-25 16:56 UTC — Control convolution on squared kernel integrals by the Schur bound
+
+Part B, VarSup/Schur. C4 proved varSup_schur μ P Q hp hq hs R hr with the exact R² factor via Hölder and Tonelli. Default heartbeats. Slot and axiom check passed with propext, Classical.choice, Quot.sound. C3 on higher powers, C2 series, coordinator assembling the real-square statement and fixed-data extraction.
+
+### 2026-12-25 16:57 UTC — Prove the Hilbert–Schmidt square of the integrated Vlasov kernel
+
+Part B, VarSup/FrameSquare. varSup_frame_square_HS hf hΦ hα uses only BaseProfile α T f, IsVlasovFrame α T f Φ and 2 < α < 3. For some δ ∈ (0,T] and every 0 < t ≤ δ the ordinary real convolution of the TeX P against f₀ is a Hilbert–Schmidt kernel. Independent audit checked the exact two real time integrals and intermediate phase integral. This closes the P² estimate of TeX 2917–2954. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 16:58 UTC — Sum a family with geometrically decaying second moments
+
+Part B, VarSup/Series. C2 proved varSup_series ν F hm B hB hb using an increasing family of partial sums with uniformly bounded second moments. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 16:58 UTC — Iterate the Schur bound from the Hilbert–Schmidt square
+
+Part B, VarSup/Powers. C3 proved varSupPower_meas μ P hp n and varSupPower_bound μ P hp hs R hr n. Power index n+1 represents the kernel of degree n+2. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 17:00 UTC — Extract one sample for all large N and all reference laws
+
+Part F integration: in a separate scratch build against dot/w2 at 7849003b, w2_hat_out_assemble accepted all four fields with no open clause. Apply w2_hat_on_to_assembly to out_o_hat_tail, out_o_hat_constant and out_o_hat_near and pass out_o_hat_matrix directly, all at a+1+1. The latter two take w2_hat_prop_partner P hP Bs T pad Cf cf κ _ hκ (by linarith) χ hχ at a+4 and a+8 (successive additions of 1). Axioms propext, Classical.choice, Quot.sound. No W2 file changed. Scratch limit 600000. Whole SignedNodes build in progress.
+Part B, VarSup/Selection. varSup_select μ good hg F E hT hc hd hA hB hmean hmod he proves the event supremum for one sample, both reference laws and all large N. Explicit inputs are smooth-data support, a measurable mean affinity estimate A exp(−B exp(d L_N)), modulus and event comparison. Default heartbeats and standard axioms only. Next generalize the posterior bound, whose current theorem assumes IsRieszParticleFlow 2, and specialize the kernel series.
+
+### 2026-12-25 17:00 UTC — Sum the supercritical kernel majorant from degree two
+
+Part B, VarSup/Majorant. C5 proved varSupMajorant_finite μ P hp hs R hr D hD hsmall hsq. The degree n+2 term has factor (n+3)D^(n+2), and 2DR ≤ 1/2 suffices for the squared integral of the sum to be finite. Slot build and axiom check passed (propext, Classical.choice, Quot.sound), default heartbeats. No identification of the operator remainder claimed. Next specialize to the frame and generalize the posterior estimate.
+
+### 2026-12-25 17:02 UTC — Extend the posterior density identities to Riesz flows
+
+Part B, VarSup/PosteriorMeasure. varSup_posteriorPointwiseAffinity_eq_densityIntegral hS hf0dens hqtdens hf0meas hqtmeas and the supporting density identities now use IsRieszParticleFlow postα S for arbitrary postα. Adapted the proofs from Information/PosteriorMeasure, without changing any existing file or definition. Slot and axiom checks passed, default heartbeats, propext, Classical.choice, Quot.sound. C1 and C2 on the expansion, C6 frame majorant, coordinator on posterior generalization.
+
+### 2026-12-25 17:03 UTC — Extend the initial likelihood concentration to arbitrary Riesz flows
+
+Part B, VarSup/PosteriorGood. varSup_hoeffding_goodPoint_P0_proof (postα := α) uses the inverse flow on collision-free configurations. The exceptional collision set is null by absolute continuity. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Sum the kernel majorant on a common short interval
+
+Part B, VarSup/FrameMajorant. C6 proved varSup_frame_majorant hf hΦ hα D hD for any fixed finite coefficient D. The short interval is chosen before t. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Compose integrated powers and prove symmetry
+
+Part B, VarSup/PowerProduct. C2 proved varSupPower_mul μ P hp n m x z and varSupPower_symm μ P hp hs n x z without any open input. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 signed Dyson terms, C3 smooth dyadic scale, C4 generator estimate, coordinator on posterior and remainder assembly.
+
+### 2026-12-25 17:04 UTC — Dominate the ordered time integrals by kernel powers
+
+Part B, VarSup/Dyson. C1 proved varSupDyson_meas h n and varSupDyson_le h n ht x z by ordered time integration and Tonelli from VarSupRows. Default heartbeats. Slot build and axiom check passed with propext, Classical.choice, Quot.sound. C1 signed recursion, C3 dyadic scale, C4 generator, coordinator on degree products and posterior.
+
+### 2026-12-25 17:06 UTC — Bound the pulled-back generator by the singular frame kernel
+
+Part B, VarSup/Generator. C4 proved varSup_generator_bound hf Φ, with D given by the product of the score bound and one plus the field bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Dominate the signed ordered terms by integrated powers
+
+Part B, VarSup/SignedDyson. C1 proved varSupSignedDyson_meas μ A hA n and varSupSignedDyson_le h A D hD hA n ht x z. The signed generator is explicit, allowing the choice of its negative for the evolution. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Check the smooth dyadic block against posterior scale constraints
+
+Part B, VarSup/Dyadic. C3 proved varSup_dyadic D for any fixed D with ε=1/100000. It supplies m=2^j comparable to exp(ε L_N), verifies m≤N^(1/10000) and the smooth amplitude m^(−D−log(2+j))≥N^(−1/100). Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Bound every coefficient of the product series from degree two
+
+Part B, VarSup/Degree. varSupDegree_le μ P hp hs D B hb n x z gives the factor (n+3)D^(n+2) at degree n+2, counting the two endpoint coefficients and n+1 products. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:11 UTC — Identify the global likelihood and affinity for Riesz flows
+
+Part B, VarSup/PosteriorGlobal. varSup_affinityGlobal_agree hk S D a t ha x hx hS hD and supporting mass and measurability statements extend the proofs from PosteriorGlobalDensity, PosteriorDensityMass and PosteriorLikelihoodMeasurable to any Riesz exponent. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Prove the posterior cube bound for Riesz flows
+
+Part B, VarSup/PosteriorCube. varSup_posteriorCubeBound hk S D a t ha hS hD with the derivative, cube, spectral and rate parameters of PosteriorCubeData. The flow exponent is now arbitrary. Local 750000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Prove joint measurability of the signed pulled-back generator
+
+Part B, VarSup/FrameGenerator. varSupGenerator_meas hf hΦ hα for the clamped representative. varSupGenerator_eq hs x z removes the clamp on the profile interval. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Prove convergence and the Hilbert–Schmidt property under a square majorant
+
+Part B, VarSup/SumHS. C2 proved varSup_sum_HS μ B hb G hg hfin hle. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:11 UTC — Choose a smooth dyadic block above the encounter cutoff
+
+Part B, VarSup/Block. varSup_block hα D m₀ and varSup_posterior_lower ha hb hm h combine the smooth amplitude and scale selection with the infimum on the doubled box. The lower bound on the information matrix still enters explicitly. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Coordinator on the two assemblies, C6 on exact parameter resampling. No headline closure claimed.
+
+### 2026-12-25 17:12 UTC — Sum the signed kernel expansion from degree two
+
+Part B, VarSup/Remainder. varSup_remainder h hT A hm D hD hA hfin proves absolute summability almost everywhere and the Hilbert–Schmidt property of the sum under the explicit majorant bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
+
+### 2026-12-25 17:12 UTC — Specialize the signed kernel series to the Vlasov frame
+
+Part B, VarSup/FrameRemainder. varSup_frame_remainder hf hΦ hα has only the profile, frame and 2 < α < 3 as inputs. This is the kernel series. Its identification with the propagator remainder remains separate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
+
+### 2026-12-25 17:13 UTC — Prove the uniform large-N posterior estimate for Riesz flows
+
+Part B, VarSup/PosteriorLarge. varSup_posterior_largeN (postα := α) c C Cstar hc hC hCs generalizes the two k regimes of PosteriorLargeN with all derivative, spectral, density, parameter and particle count hypotheses preserved. Local 750000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
+
+### 2026-12-25 17:13 UTC — Extend the full posterior lemma to general Riesz exponents
+
+Part B, VarSup/Posterior. varSup_posterior (postα := α) c C hc hC proves both branches of the posterior lemma with IsRieszParticleFlow α S in place of the Coulomb specialization. Adapted PosteriorHeadline without editing the frozen lemma. Local 550000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
+
+### 2026-12-25 17:13 UTC — Resample one coordinate in the infinite parameter law
+
+Part B, VarSup/Resample. C6 proved varSup_update μ j by finite cylinders. The background remains the full product space. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
+
+### 2026-12-25 17:14 UTC — Lift an active-block estimate to the fixed infinite law
+
+Part B, VarSup/BlockLaw. varSup_law_bound ell D j F hF b h lifts a uniform conditional bound with a fixed background to the entire product law. varSup_law_box ell D gives simultaneous support. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
+
+### 2026-12-25 17:14 UTC — Prove absolute continuity and the volume affinity identity
+
+Part B, VarSup/Domination. C4 proved varSup_domination hS hf hq hmf hmq t and varSup_product_affinity hS hf hq hmf hmq t for positive measurable probability densities and any Riesz flow. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
+
+### 2026-12-25 17:15 UTC — Compare log-likelihood events with the affinity
+
+Part B, VarSup/Event. C5 proved varSup_event F Q hac u for probability laws with F absolutely continuous with respect to Q. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
+
+### 2026-12-25 17:16 UTC — Derive the supercritical mean affinity from block information
+
+Part B, VarSup/Average. varSup_average S f q m₀ hα hT hc hC hb hCs hS hm hI gives 2 exp(−B exp(d L_N)) for fixed positive B,d, uniformly on [T/2,T]. hI is VarSupInformation: dimension, spectra, parameter derivatives, density hypotheses and the m^(2(α−2)) information lower bound on doubled boxes after resampling. hS and hm require Riesz flows and measurable affinity. No averaged affinity estimate assumed. Local 450000 heartbeats, slot and standard axiom checks passed (propext, Classical.choice, Quot.sound). Next selection and application to the frozen statement with the missing family explicit.
+
+### 2026-12-25 17:16 UTC — Derive the uniform supercritical event bound for a single parameter
+
+Part B, VarSup/Conclusion. varSup_conclusion S f q m₀ hα hT hc hC hb hCs hS hf hq hm hmod hI now gives the supremum over [T/2,T] with one parameter, one threshold N₀, one positive exponent and one prefactor for all reference choices. Explicit inputs are the analytic family, probability densities, flow, measurable affinity and its modulus, and VarSupInformation. No assumption on the mean affinity or the event bound. Default heartbeats, slot and axiom check passed (propext, Classical.choice, Quot.sound). Next check the exact frozen conclusion in a scratch copy of its definitions, then work on the information and regularity inputs. Node remains open.
+
+### 2026-12-25 17:24 UTC — Compose represented Schur kernels
+
+Part B, VarSup/Compose. C1 varSup_rep_comp under Schur and representation hypotheses. Conditional specialization of varSup_conclusion to the exact frozen target also compiled against a scratch copy of the definitions, pending extraction. It uses the smooth family, parameter measurability, time modulus and VarSupInformation, all still open. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Integrate represented operators by duality
+
+Part B, VarSup/Integrate. Coordinator varSup_integral_rep assuming integrability, joint pairings and Schur or HS bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Identify the higher operator coefficients
+
+Part B, VarSup/OperatorSeries. C3 varSupOpDegree_sum for absolutely convergent operator series. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Control rows and columns under kernel operations
+
+Part B, VarSup/Uniform. C3 VarSupUniform.schur, flip, add, comp. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Bound joint kernel pairings by an integrable envelope
+
+Part B, VarSup/Joint. C6 varSup_joint for Schur or HS majorants. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Identify the linearised flow and the first degree term
+
+Part B, VarSup/OpFlow. C4 varSup_op_flow hf D and varSup_op_first with continuous extension. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:26 UTC — Represent each covariance coefficient by its kernel
+
+Part B, VarSup/DegreeRep. C1 varSup_degree_rep B A hu hr n. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
+
+### 2026-12-25 17:26 UTC — Sum the norms of the covariance coefficients
+
+Part B, VarSup/OpNorm. C3 varSupOpDegree_norm B hs. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
+
+### 2026-12-25 17:26 UTC — Pass from absolute convergence to a represented operator sum
+
+Part B, VarSup/CountRep. C2 varSup_count_rep A K ha hr hm G hg hfin hle. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Inputs are represented coefficients with uniform Schur bounds, absolute norm convergence and square-integrable envelope as applicable. C4 generator representation, C5 operator sum, coordinator time integration, C1–3 and C6 next analytic estimates.
+
+### 2026-12-25 17:28 UTC — Preserve uniform Schur control under time integration
+
+Part B, VarSup/TimeRep. Coordinator varSup_time_rep A K ha hm ht h hr. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:28 UTC — Represent the positive degree propagator terms
+
+Part B, VarSup/DysonRep. Coordinator varSup_dyson_rep A K ha hm h n from a continuous family whose negative has a uniform kernel. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:28 UTC — Transfer the square integrable kernel expansion to the operator
+
+Part B, VarSup/SeriesHS. C5 varSup_series_HS h hT A hm D hD hA hfin B ha hu hr under the majorant and coefficient hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and coordinator specializing to the frame and propagator, C6 affinity measurability, C1–3 and C5 next time modulus.
+
+### 2026-12-25 17:31 UTC — Establish Schur control for the represented generator
+
+Part B, VarSup/GeneratorRep. C4 varSup_generator_rep hf D hα A heq from the profile, propagator and continuous extension agreement. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
+
+### 2026-12-25 17:31 UTC — Identify the supercritical Hilbert–Schmidt covariance remainder
+
+Part B, VarSup/OperatorHS. Coordinator varSup_operator_HS hf D hα. With BaseProfile, LinearisedPropagatorData and 2 < α < 3, U†U−1+J_t is Hilbert–Schmidt for every positive time up to a common δ. No extra coefficient or kernel inputs. Independent statement / build / axioms audit passed. Uniform norm estimate follows separately. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
+
+### 2026-12-25 17:31 UTC — Derive affinity measurability from joint density measurability
+
+Part B, VarSup/ParamMeas. C6 varSup_affinity_meas S f q N i t hS hf hq hp assumes particle flow, joint measurability and nonnegative initial family. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C5 and coordinator uniform norm, C1 and C2 time modulus, C3 C4 C6 next density and transport estimates. Smooth family and information estimates remain open.
+
+### 2026-12-25 17:35 UTC — Control the selected basis sum by the kernel norm
+
+Part B, VarSup/KernelBound. C5 varSup_kernel_bound hK hT ht. The preceding three commits were published via the connector during a CLI credential outage. The identical local and remote trees have been merged. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Bound every earlier propagator remainder by one endpoint kernel
+
+Part B, VarSup/SeriesBound. Coordinator varSup_series_bound under the represented series and endpoint majorant hypotheses. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Prove a uniform bound for the supercritical covariance remainder
+
+Part B, VarSup/OperatorBound. Coordinator varSup_operator_bound hf D hα. For any BaseProfile, LinearisedPropagatorData and 2 < α < 3 there are δ ∈ (0,T] and M ≥ 0 such that the squared Hilbert–Schmidt norm of U†U−I+J_t is at most M for all t ∈ [0,δ], including zero. Uses no extra kernel inputs. Not yet uniform over the family of profiles. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Integrate a pointwise density derivative in time and space
+
+Part B, VarSup/TimeL1. C2 varSup_time_L1 assumes measurable derivative, pointwise FTC hypotheses and integrated derivative bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Bound the product density distance by the one particle distance
+
+Part B, VarSup/TensorDist. C1 varSup_product_prob N hf hm and varSup_tensor_dist N hf hg hm hn under positive measurable probability densities. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
