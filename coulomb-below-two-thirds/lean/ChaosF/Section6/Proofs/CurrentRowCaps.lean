@@ -17,7 +17,7 @@ theorem current_row_from_degree {ι : Type*} [DecidableEq ι]
   intro i hi
   have h := pi_deleted_rows S {i} w m K hK hdegree hcap
   have he : S∩{i}={i} := Finset.inter_eq_right.mpr (Finset.singleton_subset_iff.mpr hi)
-  simpa only [he,sum_singleton,card_singleton,Nat.cast_one,mul_one] using h
+  simpa only [he,sum_singleton,Finset.card_singleton,Nat.cast_one,mul_one] using h
 
 theorem current_canon_degree {N : ℕ} (F : Pred) (s : ℝ) (Z : Config N)
     (A : ℝ) (m : ℕ) (S : Finset (Fin N)) (w : Fin N→Fin N→ℝ)

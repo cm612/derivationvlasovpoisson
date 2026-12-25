@@ -89,7 +89,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
     have hsub : Rᶜ⊆Rannᶜ∪Osh := by
       intro i hi
       simp only [R,Finset.mem_compl,Finset.mem_sdiff,not_and_or,not_not] at hi
-      simpa only [mem_union,Finset.mem_compl] using hi
+      simpa only [Finset.mem_union,Finset.mem_compl] using hi
     have hcard : (Rᶜ.card:ℝ)≤(Rannᶜ.card:ℝ)+Osh.card := by
       exact_mod_cast (card_le_card hsub).trans (card_union_le Rannᶜ Osh)
     exact (hcard.trans (add_le_add hRannCard (hOsh.trans (mul_le_mul_of_nonneg_left hp hBsh)))).trans_eq (by ring)
@@ -124,7 +124,7 @@ theorem current_point_assembly {N : ℕ} (F : Pred) (L : Restart N) (I : Step N)
     exact (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hbudget (by positivity)) le_rfl) le_rfl).trans_eq (by ring)
   have hBslow : B⊆Finset.univ\Oslow := by
     intro i hi
-    exact mem_sdiff.mpr ⟨mem_univ _,fun ho=>Finset.disjoint_left.mp hSslow (hB hi) ho⟩
+    exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,fun ho=>Finset.disjoint_left.mp hSslow (hB hi) ho⟩
   have hslow := current_slow_restrict F L (Z I.a) B (Finset.univ\Oslow) hBslow eSlow
     (by simpa only [ha,hb] using ht) hRaw hSlow
   have hproj := hProj B
