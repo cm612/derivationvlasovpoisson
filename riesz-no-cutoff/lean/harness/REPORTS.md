@@ -910,3 +910,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### 2026-12-25 14:34 UTC — W2: Fisher–Gram transport
 
 `RieszChaos.infoGram_fisher_pullback` identifies the exact Fisher matrix on the doubled-box score convention with the Gram matrix of scores pulled back by the measure-preserving characteristics. It applies equally at time zero (identity) and at time t; the score evolution itself remains a separate input. Pinned Lean build and transitive standard-axiom check passed. Next: common frame bounds and the posterior specialization for `eq:average`.
+
+### 2026-12-25 14:42 UTC — W2: Fisher spectral comparison
+
+`infoGram_quad_integral` and `infoGram_spectral_of_frame` give the integral of the squared score combination and its exact Loewner sandwich. Build and standard-axiom check passed. Next: actual centered frame and information estimate.
