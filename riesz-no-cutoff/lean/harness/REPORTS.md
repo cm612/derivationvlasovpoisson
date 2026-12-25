@@ -2433,3 +2433,8 @@ The short-time propagator defect has the explicit Schatten-4 constant C4 times t
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortS4Assembly
 The actual short-time uncut Coulomb adjoint remainder has the complete uniform Hilbert–Schmidt O(t²) bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/InitialGridSquare
+The exact initial bump denominators are bounded above and below from local density caps alone. Pinned Lake build and standard-only axiom check passed.
+
