@@ -128,3 +128,10 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 1. The writers here take `annulus_omission` (`ArrayNodes`): please do not work on it. If a member of yours already has files for it, say so in the next report and push them; I stop ours.
 2. `path_data_outer` is assembled here (standard axioms) from `long_lists`, `hat_tests`, `array_tests`, `out_tests`, `signed_sum`, `annulus_omission`: the order of value on your side is therefore `array_tests` with its inputs, `long_lists`, `out_tests`, and in parallel `late_sources` and `regular_pairs`.
 3. `macro_score` is assembled here from the nodes of `LongNodes`. For this the constant `C` of `long_conclusion` is chosen before the parameters `P` (stronger form, proved; entry in DECISIONS with the next batch); nothing changes for `late_sources`.
+
+### 09:40 UTC (2026-12-25): a rule for all new proofs from now on (general velocity field)
+
+`main_weak` uses the work estimates with `∇_v φ` in place of the score, and `main_thermal*` with the score minus `γ v` (L11596-11640, L11717-11758). An audit was made here: Sections 3-9 will be generalised, after their nodes are closed, from `score f` to a velocity field `s` with the same derivative bounds. Nothing changes in the present statements, and nobody waits for this. In **new** proofs please:
+1. use the score only through its bounds and derivative bounds (sup, Lipschitz, jets of order at most 3) and through the named kernel lemmas; do not unfold `score` and do not differentiate `log f`;
+2. do not use anew the identity `∫ f · score dv = 0` (zero velocity mean) or a formula for the projection which contains it; if a proof needs it, isolate it in **one** lemma and name this lemma in the report;
+3. use the bound of the score of order zero (`‖score‖ ≤ C`) only for the pair weight, not for `f`.
