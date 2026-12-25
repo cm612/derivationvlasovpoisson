@@ -1810,3 +1810,7 @@ One-step iterated derivative convergence from bounded next-next jets on a convex
 ### W1 — 2026-12-25 — buffered parameter reserve boxes
 
 Fixed bump rescaling preserves the actual datum and gives reserve boxes with dimension-free Euclidean buffer for the third-jet limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — actual Picard approximants and uniform majorant
+
+`CoulombCutoff.w1_exists_leFixedPoint_picard_data` exposes actual Picard density and characteristic iterates, their summable inverse-flow increments and true uniform limit. Crucially the common summable majorant is chosen before the initial datum, given the common envelope and gradient constant. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
