@@ -3030,3 +3030,6 @@ Discharges the near field with Team C’s out_o_hat_near using the previously pr
 ### W2 — 2026-12-25 16:58 UTC — complete exact `hat_tests` proof, no added hypotheses
 
 In `ChaosF.Section7.Proofs.HatTestsFinal`, the single closing term for the frozen node is `ChaosF.Proofs.w2_hat_tests_proof P Bs T pad Cf cf χ hP hχ κ a hκ ha Cl ml Ct mt`. Its result statement is byte-identical to `SignedNodes.hat_tests`; `SignedNodes.lean` was not edited. The last premise is discharged by Team C's `out_o_hat_matrix` using W2's checked translated partner estimate at its exact confidence. One deletion union and one common constant give all fields. Normal pinned build: 13404 jobs; `#print axioms` on the closing term lists only propext, Classical.choice, Quot.sound. No force-push, PR or main edit. Team A can import the module and use the term unchanged.
+
+### 2026-12-25 17:29 UTC — W2: checked W1 handoff W1HatNearSumAssembly
+Ported W1’s translated near/repeated proof support into Proofs under the chief’s 16:05 order. Checked in the pinned Lake proof chain with only the three standard axioms. Frozen SignedNodes unchanged.
