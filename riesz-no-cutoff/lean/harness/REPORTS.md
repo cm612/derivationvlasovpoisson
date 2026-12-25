@@ -4365,3 +4365,7 @@ velocity parameter continuity from uniform density and Hessian bounds. Pinned Le
 ### W1 — 2026-12-25 22:30 UTC
 
 exact dominated reference log quotient derivative. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+true variant pointwise linearised parameter-score equation. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
