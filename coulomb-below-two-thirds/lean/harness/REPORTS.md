@@ -2832,3 +2832,10 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 
 `w2_hat_ext_fixed` combines the original cap/selection and the translated class test on a measurable joint good event. The actual external cost remains unchanged. Pinned Lean build and transitive standard-only axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:34 UTC — assemble the exterior colour event on OffGood
+
+`w2_hat_ext_event` uses the exact hatted-offset law to average colours, then transfers the verified joint witness back to the two-stage confidence event. Pinned Lean build and transitive standard-only axiom audit passed.
+
