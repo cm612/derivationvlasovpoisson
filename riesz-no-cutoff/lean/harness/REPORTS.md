@@ -1528,3 +1528,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 19:01 UTC — vector triangular free transport clock
 
 `mid_vector_tri_repr` and `mid_vector_tri_drift` prove the vector triangular clock derivative L⁻¹∫₀ᴸ g(s+u)du−g(s), under only continuous time signal g. This is the exact D₀A=U−R identity after characteristic composition and centering transport. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:02 UTC — actual independent centered signal continuity
+
+`mid_centered_signal_continuous` gives continuity of the actual clamped centered N2 annular force time signal with the launch law fixed. Uses raw continuity, uniform finite cutoff bound and dominated convergence over the probability law. No time derivative of density needed. Strict build, standard axioms.
