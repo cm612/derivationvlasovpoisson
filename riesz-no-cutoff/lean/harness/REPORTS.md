@@ -1876,3 +1876,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:15 UTC — N6/N7 force split measurability
 
 `mid_force_split_measurable`: joint measurable physical centered split kernels; strict Lean and #print axioms passed (standard three).
+
+### Dot P — 2026-12-25 21:16 UTC — N5 actual drift difference
+
+`mid_N5_drift_actual` controls the actual N^{-1} distinct triple sum of F^+-F by the four N5 terms, including the direct i-projection. Uses exact drift centering and derivative centering, and exact unit chord, with unscaled derivatives; substitution G/h, M₂/h, M₁/h gives L/h. The fixed-cutoff regularity and quantitative M3 rows remain explicit. Strict Lean and transitive #print axioms passed (standard three).
