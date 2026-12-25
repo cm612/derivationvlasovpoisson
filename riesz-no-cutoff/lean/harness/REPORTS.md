@@ -2292,3 +2292,7 @@ mid_N8_marked_complement completes the conditional estimate weighted by the thre
 ### Dot P — 2026-12-25 23:41 UTC — N8: exact remaining marked force assembly interface
 
 MidN8MarkedForceStatement is a definition of the precise remaining claim, not a proved theorem or new axiom. Multiple serious attempts at the one-piece proof time out at kernel elaboration; the complement, marked coefficient, pointwise force budget, and nonnegative integral budget are already independently proved. Take this statement explicitly in downstream assembly while revisiting. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:42 UTC — N9: actual retained impulse instantaneous velocity transfer
+
+mid_retained_transfer combines the checked instantaneous first rows and derivative rows with IBP transfer; only the harmless shell count remains. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
