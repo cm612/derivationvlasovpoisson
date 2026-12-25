@@ -1344,3 +1344,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:40 UTC — N9 uniform actual first norm of P
 
 `mid_uniform_P_first` in MidUniformPFirst.lean is exactly the actual P_r component of the desired UniformShellTimeStarBound with scale sqrt(h)r^{d(z)}. Uses the proved fixed-d first norm and arbitrary η loss lemma; all constants and thresholds are compact-uniform. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:42 UTC — N9 choice of cutoff as one theorem
+
+`mid_chosen_observable` in MidChosenObservable.lean packages the exact two cutoff cases for raw errors DP+B+W and DZ−W. It proves all fixed-scale fields of lemma_mid with residual bounded by their summed first norms plus (b+w)√δP + (if joint then b else w)√δZ. No conditional transport or integrability assertion is omitted: even the joint raw MicroIntegrable condition is derived by collision-null path additivity. Strict compile and standard axioms.
