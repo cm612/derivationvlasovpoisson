@@ -1036,3 +1036,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:34 UTC — N3 integrated centering bound
 
 `mid_annulus_mean_impulse` in MidCenterImpulse.lean proves the centered mean term along the reference trajectory has size ML and global velocity Lipschitz constant CML whenever the instantaneous raw annular first absolute row is integrable and ≤M and the mean path integrals are interval-integrable (precise N2 interfaces). The actual mean is midAnnulusMean, also mid_annulus_mean_bounds. All three declarations compile strictly and audit standard three axioms only. With M=O(1) (N2 stronger B^(1+d)), this provides the missing CL in the centered displacement Lipschitz estimate. Preparing final N3 adapter.
+
+### Dot P — 2026-12-25 15:36 UTC — N3 centered size and Lipschitz assembly
+
+`mid_centered_impulse_bounds` in MidCenteredBounds.lean proves exactly |A|≤C c^(-1+d)/ν and common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν) for actual centered raw-minus-mean impulse, provided the N2 instantaneous absolute row bound and interval integrability of the mean hold. Constants uniform in c,B,L,ν, s, all marks; no N power lost. Both the definition midCenteredImpulse and the root pass strict build and standard axiom checks. Existing mid_translation_scale_small and mid_common_translation_product now give the required change of variables after supplying measurability of A. N2 pending on Team B. Moving to N4 projection and returning for remaining identification/measurability adapter.
