@@ -4093,3 +4093,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_posterior_regularity: exact PosteriorDerivativeBounds on genuine N-dependent profiles` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Genuine variant profiles and parameter regularity now closed. The effective ensemble information estimate and headline remain open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_perturb_score_on_flow: actual variant oscillatory score comparison` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Genuine variant profiles and parameter regularity now closed. The effective ensemble information estimate and headline remain open.
