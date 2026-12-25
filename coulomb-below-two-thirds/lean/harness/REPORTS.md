@@ -3014,3 +3014,7 @@ Repaired and rebuilt W1's translated near/repeated handoff, preserving its state
 ### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatNearSumCard
 
 Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
+
+### W2 — 2026-12-25 16:53 UTC — translated exterior constant
+
+Integrates Team C’s exact out_o_hat_constant with the common witness. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
