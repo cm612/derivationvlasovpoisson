@@ -4221,3 +4221,7 @@ uniform transported compact density lower bound and weighted upper bound. Pinned
 ### W1 — 2026-12-25 21:46 UTC
 
 retained scales for any fixed base greater than one. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:46 UTC
+
+norm continuity for the true singular linearised operator, using continuous cutoff approximations. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
