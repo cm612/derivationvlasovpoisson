@@ -992,3 +992,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Mechanically separated the existing scale prefix of `Estimates/Mid.lean` into six definition modules. All moved chunks and the frozen `lemma_mid` statement are byte-identical. `N2Scales` now imports only the definition layer, not `Estimates/Mid` or `Estimates/Micro`.
 - Checks — independently rebuilt all 16 modules with both strict options, production strict builds, and full `lake build RieszChaos` after the latest `omm/main` merge: 19699 jobs. All 105 public declarations use only standard axioms; the four principal row theorems print exactly `[propext, Classical.choice, Quot.sound]`.
 - This is partial N2, not `lemma_mid`. The row bound of `∂_v A` and both force-weighted bounds remain open. `smy35i4lj` takes the derivative row bound; S2 was replaced after exhaustion by `smy35hont`, starting from `S2SpeedInt.lean` and `s2_conditional_Q_close`.
+
+
+## 2026-12-25 — S1 prediction-force estimates CLOSED
+
+- Branch/code: `team-b/main` `d7ee11a1d28f9a9b610bf0d7ae4b6fea252e8828`.
+- Proved the complete `eq:curl` package: formula and support below `B_l`, equality with `K` beyond `2B_l`, zero velocity divergence, scale/radius estimates, pointwise bounds, and first derivative bounds. `predictionQ_norm_le` uses the sharp global `C |Y|^(-α)` form; the transition and plan-weight forms, and `predictionQ_sub_rieszKernel_norm_le` with its necessary `B ≤ |Y|` hypothesis, are proved separately.
+- Integrated 16 production modules under `ProofsB/S1/` and split `RadiusGrad` at a declaration boundary. `TransitionBound` remains a 667-line single-proof module. The new declarations `predictionP_pos_s1` and `predictionTheta_le_one_s1` are renamed only to avoid collisions with different existing sign lemmas; no statement was weakened.
+- Checks — independently rebuilt all 16 modules with both strict options and the exact-statement audit; production full `lake build RieszChaos` after the latest `omm/main` merge succeeded with 19731 jobs. All 104 public declarations use only standard axioms; the principal curl/divergence/pointwise/derivative declarations print exactly `[propext, Classical.choice, Quot.sound]`. Heartbeat overrides are declaration-local at 400000/600000.
+- S1 is closed; S2 and `lemma_sign` are not claimed. `smy32832y` ended with five accepted packages (KC, N1, strong-profile support, N2, S1). E3 was replaced after exhaustion by `smy35z8vi`; `smy368hoe` takes S6 forest/Jacobian integration.
