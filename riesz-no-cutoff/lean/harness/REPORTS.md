@@ -1226,3 +1226,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved generic `indeA_sub_proj_sq_le`, `tripleDot_integral_sq_le`, and physical `physIncrement_tripleResidual_sq_le`: after subtracting the pair projection, squared residual L² is bounded by `6*C0*N⁻¹*a⁻¹*Rg`. Integrated the completed exact-Coulomb scale/exponent ledger as support.
 - Integrated three modules under `ProofsB/E4Inc/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20323 jobs. All 32 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 400000/790000.
 - These are recovered support results, not hInc. Replacement `smy3egyp6` continues from the projection/cancellation identity to the remaining free-transport/quadratic assembly; `smy3ccb77/m2` retains the independent hInc adapter. S9 velocity-shell replacement `smy3egymg` starts from the compiling coordinate-change bound.
+
+
+## 2026-12-25 — S5 limiting flow, variational equation and determinant assembly recovered
+
+- Branch/code: `team-b/main` `90f090eeae18036c6986222cd74c4540c3e8c48d`.
+- Independently rebuilt all eight recovered modules. Proved the hdet-free determinant layer, exact scaled-summand derivatives and zero divergence, finite-geometric limit construction, limit integral/variational equations, and `final_one_particle_limit` with entrywise tail bound and determinant one.
+- Proved `final_one_particle_det_bound`: the exact `N⁻¹⁰⁰⁰` estimate from finite-step regularity/geometric inputs, without assuming Jlim, its determinant or closeness to a limit. The only remaining inputs are the finite-step order-one derivative bounds, time regularity, initial normalization, geometric contraction and rate/small-base conditions.
+- Integrated eight modules under `ProofsB/S5/Limit/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20339 jobs. All 71 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms, with declaration-local heartbeats below 800000.
+- The exhausted member left no formal submission, so this is recovered conditional support, not complete S5 part (ii). Replacement `smy3fhvku` takes the finite-step geometric estimates only. Higher force and higher characteristic regularity remain with their separate runs.
