@@ -2914,3 +2914,7 @@ Translated four-label tree event `w2_hat_near_tree_class`, using Team C's `arr_h
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearTriple
 
 Translated three-label event `w2_hat_near_triple_class` with unchanged exponents. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearEvent
+
+Joint translated near event `w2_hat_near_event_all`; one union, confidence and only logarithmic rescaling. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
