@@ -2340,3 +2340,7 @@ mid_mutual_small_rows instantiates the exact inner and slow c^(1+d) and nu^3 B^(
 ### Dot P — 2026-12-25 23:49 UTC — N7: identify vector kernel with primitive covector
 
 mid_N7_covector_kernel is the exact Riesz identification of the physical N7 vector kernel with scalar covector difference. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:50 UTC — N8: measurable physical force components on three marks
+
+mid_N8_marked_components isolates exact pointwise split and measurability, resolving the earlier elaboration obstacle. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
