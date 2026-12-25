@@ -1826,3 +1826,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — differentiated backward flow integral
 
 `w1_parametric_integral_jets` is the exact dominated-derivative formula for any measure, and `w1_backward_jet_integral_le` differentiates the backward integral equation and bounds the actual kth jet before taking a phase/terminal supremum. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint scaled initial potential jets
+
+`w1_perturb_joint_potential_jets` proves uniform joint phase and parameter positive jets through order four on the enlarged reserve box, in p=m^9 η coordinates, independent of m and parameter dimension. Anchoring the phase potential at the base parameter makes the mixed affine term cost only the small scaled covector norm. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
