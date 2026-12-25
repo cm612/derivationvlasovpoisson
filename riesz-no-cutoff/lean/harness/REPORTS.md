@@ -1049,3 +1049,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_encounter_gain` gives L/(16 Wmax r) for the kernel with the bounded additive field error explicit. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — find a fixed width in each cosine period
+
+`infoGram_cosine_period` identifies one subinterval for each sign, with the prescribed threshold. Pinned Lean build and transitive standard-axiom audit passed.
+
