@@ -2733,3 +2733,9 @@ Defines the canonical active-block law at the original particle count and checks
 ### 2026-12-25 20:06 UTC — W2 Part B: Dense/SparseMixtureVanishes
 The genuine N-scale mixture cost tends to zero on the same sparse sequence, as needed for strict spectral stability. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/ActiveInitialScore
+Differentiates the actual normalizing partition and gives the centered bump score, valid throughout the closed doubled box. Pinned Lake build and standard-only axiom check passed.
+
