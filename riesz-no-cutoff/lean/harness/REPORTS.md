@@ -4018,3 +4018,9 @@ Pinned replay and separate axiom audit of the exact candidate; no placeholders. 
 Pinned replay and separate axiom audit of the exact candidate; no placeholders. The quantitative finite-data inputs are on the actual short horizon. No frozen edit.
 
 
+
+
+### 2026-12-25 22:57 UTC — W2 Part B: InfoGram/FiniteOscillatoryEnsembleCertificate
+Passes the physical smooth-block Fisher gain to the genuinely finite ensemble and corrects the reference mixture. Pinned replay and independent standard-axiom check; no placeholders or frozen edit.
+
+
