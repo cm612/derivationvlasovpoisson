@@ -1192,3 +1192,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:35 UTC — N7 orthogonal projections
 
 `mid_projection_orthogonal` in MidProjectionOrthogonal.lean gives the exact real product-law second-moment Pythagoras identity for a bounded measurable kernel, so centering and coordinate integration contract the L² norm. The cross term vanishes by the checked conditional integration identity. Strict compile and `#print axioms`: only propext, Classical.choice, Quot.sound.
+
+### Dot P — 2026-12-25 16:36 UTC — N7 elimination of unused marks
+
+`mid_remove_mark` in MidProjectionRemove.lean removes an arbitrary mark independent of a kernel and proves exact preservation of its product-law L² norm and the centering conditions on all other marks. Uses the checked injective-subtuple product-law theorem. Strict compile and standard axioms.
