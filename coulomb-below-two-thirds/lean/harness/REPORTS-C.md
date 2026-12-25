@@ -308,3 +308,13 @@ Sixteen confirmed closures. No new closing term. Added Section9/Proofs/LngAInhCr
 `ChaosF.Proofs.lngB_inh_sparse_data hfixed ζ hζ T pad Cf cf r hr` supplies Sparse.Given under the explicit hypothesis `hfixed : Work.FixedUnif`. The slab assembly lemma takes the individual capacity and weight bounds explicitly.
 
 C1 continues the omitted-pair bounds, C2 applies the sparse estimate, C3 specializes slab assembly to shellB, C4 continues the shifted probe volume, C5 the affine cover and C6 shift_small.
+
+## 2026-12-25 01:18 UTC — shift_small and conditional inner_pairs, isolated check only
+
+Sixteen closures confirmed. The independently audited import for shift_small is `ChaosF.Section7.Proofs.PthShiftSmall`. The closing term is `ChaosF.Proofs.pth_shift_small P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Whole PathNodes checked with the isolated RestartDefs copy importing PredDefs in place of PredNodes. The file sets backward.isDefEq.respectTransparency false.
+
+The independently audited import for inner_pairs is `ChaosF.Section9.Proofs.OmiInnerPairs`. The term is `ChaosF.Proofs.omi_inner_pairs ζ hζ T pad Cf cf a ha r hr (ChaosF.macro_score ζ hζ T pad Cf cf a ha r hr)`. Conditional on macro_score, still open. Whole OmittedNodes checked with its exact instantiated statement as hmacro, using hmacro as the last argument. Run.scoreWork is unfolded in the helper. The relative cutoff error is of order N^(-117239/1000000).
+
+Added Section7/Proofs/PthShiftSmall and Section9/Proofs/OmiInnerPair, OmiInnerCap, OmiInnerIntegral, OmiInnerSum, OmiInnerPartition, OmiInnerGain, OmiInnerPairs and LngCShellAssemble. The latter specializes assembly to shellB given local slab estimates and a weight budget. All sixteen public declarations and both isolated node checks use only propext, Classical.choice and Quot.sound. Full Lake checks pending. No heartbeat increase or new statement issue.
+
+C1 splits regular components, C2 continues the sparse estimate, C3 the local shell capacities, C4 the matching probe, C5 the corrected top projections and C6 path_diff.
