@@ -2739,3 +2739,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_partner_bound_small` transfers both weighted tests via the κ+1 Fine inclusion with the physical price held fixed. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — prove the translated weighted far tuple class
+
+`w2_hat_part_far_class` uses the exact joint law and an arbitrary conditional `arr_DFactor`, with no independence of the translated fine indicators. Pinned Lean build and standard-only transitive axiom audit passed.
+
