@@ -2869,3 +2869,6 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W2 — 2026-12-25 15:41 UTC — integrate exterior-error clauses independently
 
 `w2_hat_out_assemble` puts the four exact translated `OutTests` fields into the assembly interface, allowing separate confidence, deletion sets and decay constants. This is only witness plumbing, not a claim that the four analytic inputs are proved. Pinned `lake build` (11886 jobs), exact structure-field check, and transitive standard-only axiom audit passed.
+### W1 — 2026-12-25 15:40 UTC — near: frozen-slot class and exact radius shrink
+
+`W1HatFrozenSlot.lean` checked on pinned Lean 4.37.0: `w1_hat_near_frozen_four` and `w1_hat_near_frozen_three` have only propext; `w1_hat_near_shrink_scale` has only the three standard axioms. The conditional resampling changes slot 1's position only, leaving every velocity and both past physical edges exactly fixed (the remaining tree edge starts at slot 0 or 2). The scalar normalization transports τR² to τz² by the exact factor (z/R)², with no exponent loss. Both draft class wrappers now use the generic frozen-slot predicates. No project-specific clause yet certified: still awaiting actual SignedDefs/RestartDefs oleans.
