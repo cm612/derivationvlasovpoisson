@@ -906,3 +906,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — full `lake build RieszChaos` succeeded with 19547 jobs. All 50 support declarations and the frozen root have exactly `[propext, Classical.choice, Quot.sound]`; the proof closure excludes `Variants/ZeroDensity`. A separate production-only audit confirmed no stale pre-closure `.olean` was used. Only style/deprecation warnings remain.
 - Replacement `smy2zjslh` is running. Remaining I1 inputs: local strong-profile existence (also closes flat by the proved implication), the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`. The newest orders point to the proved local classical thermal example in Part F for the existence argument.
 - Last compiling submitted file: `StatementCheck.lean`. The small-time HS-only strict-loss route was not repeated.
+
+
+## 2026-12-25 — Clamped truncated measurability; identity reduced to 10 inputs
+
+- Branch/code commit: `team-b/main` `23dc2b185ae0e930d17b5aa090b27e6b86dc1242`.
+- Applied the 11:34 ruling to the auxiliary `ExactCoulombTruncatedMeasurable`: it now quantifies `t ∈ Set.Icc s T`, not every real `t`. Added `dyadic_terminalSup_l2_le_clamped`, which applies chaining to the clamped process and preserves the restricted error on `[s,T]`. No frozen theorem or operator record changed.
+- Proved `exactCoulombTruncatedMeasurable_restricted_soft` and `exactCoulombTruncatedMeasurable_of_soft`, and used the existing full `exactCoulombTruncatedMeasurable_soft` to discharge `hTMeas`. The new `exactCoulomb_identity_of_explicit_inputs_clamped` has exactly ten inputs: `hFTC`, `hQint`, `hCont`, `hInc`, `hRes`, both quadratic suprema, `hInts`, `hJointMeas`, and `hTermMeas`.
+- Checks — independently rebuilt the candidate and both new modules with both strict options, then full `lake build RieszChaos` succeeded with 19551 jobs. All five audited declarations have exactly `[propext, Classical.choice, Quot.sound]`.
+- Replacement swarm `smy311qmr` is running E1–E4/I2 from the previous endpoints. The clamp was completed by the prior E1 member and integrated by the coordinator; it is not represented as a proof of `exactCoulomb_identity`.
