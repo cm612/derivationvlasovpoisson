@@ -1559,3 +1559,6 @@ The exact variant-TV conclusion now follows from the effective-window exponentia
 
 ### 2026-12-25 17:43 UTC — W2 Dense: UniformEncounterCore
 Uniform two-ball signed kernel lower bound for the actual Vlasov encounter; constants depend only on explicit common field/score bounds, local score modulus, and bounded transverse pair. No profile-dependent compactness choice. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallVolume
+Exact crossing-box volume with independent small velocity balls and fixed position aperture; gives the ξ⁶ factor. Pinned Lake and standard-only axiom audit passed.
