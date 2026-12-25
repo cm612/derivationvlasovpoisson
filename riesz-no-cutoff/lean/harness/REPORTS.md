@@ -1144,3 +1144,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:11 UTC — N4 actual N2 product row
 
 `mid_N2_AU_rows` in MidN2Products.lean combines the two verified N2 L² row interfaces to produce both first rows of |A|·|U| bounded by C₂²/L (exactly B^(2d) up to the allowed arbitrary loss), with integrability. Uses mid_row_product_bound, standard Cauchy-Schwarz. Both strict module and standard transitive axiom checks pass. This closes the unshifted |AU| row input for the N4 single projections.
+
+### Dot P — 2026-12-25 16:13 UTC — N5 exact scale assembly
+
+`mid_N5_of_rows` in MidN5Assembly.lean gives the N5 bound for additional F and spatial-gradient terms with L/h prefactor and direct i-projection G B^(1+d). The four exact analytic row assumptions (same as N4 except direct i-term) are left explicit, pending derivative/physical majorants. Strict Lean build and standard transitive axioms. No power lost. Continuing analytic applications and N6.
