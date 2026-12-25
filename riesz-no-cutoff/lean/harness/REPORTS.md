@@ -1854,3 +1854,7 @@ Backward variational integral Gronwall on each fixed-terminal path; continuous s
 ### W1 — 2026-12-25 — quantitative backward derivative bounds
 
 Quantitative top-order and first-order backward path jet estimates from the differentiated equation, with previous iterate jet as inhomogeneous source. First-order spatial-derivative coefficient uses constant parameter coordinate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — weighted top-order pullback bound
+
+Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a constant normalization at the image point, plus weighted first derivative composition. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
