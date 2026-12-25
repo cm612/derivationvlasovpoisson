@@ -1380,3 +1380,7 @@ MidScalarChord.lean proves the full scalar velocity chord (no displacement small
 ### Dot P — 2026-12-25 18:03 UTC — N4 normalized full Z kernel
 
 `midZKernel` and `mid_Z_full_moment` in MidZFull.lean prove the true (N/L)(p^+−p) kernel is bounded, measurable, centered in j and has squared norm (G C₂/L)² from the raw A second row and scalar shifted difference row. This is the full-kernel part of the actual Z estimate, not an abstract projection hypothesis. Strict build, standard axioms. Remaining proper projections require the quadratic/common-translation and i-IBP rows.
+
+### Dot P — 2026-12-25 18:06 UTC — N9 actual retained-force second row
+
+`mid_retained_norm_le_outer`, `mid_retained_second_row` in MidRetainedRow.lean prove the actual retained annular R (centered in k) has squared row ≤C c^(-1+2d) uniformly over time and source position/velocity. Uses sharp outer cut pointwise domination including both transition cutoffs, explicit radial bound and exact centering variance; d=0 included. Both declarations standard axioms and strict build. This is the retained T full-row input.
