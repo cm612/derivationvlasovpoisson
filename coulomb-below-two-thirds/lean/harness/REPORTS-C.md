@@ -1051,3 +1051,7 @@ Part B, VarSup/Domination. C4 proved varSup_domination hS hf hq hmf hmq t and va
 ### 2026-12-25 17:15 UTC — Compare log-likelihood events with the affinity
 
 Part B, VarSup/Event. C5 proved varSup_event F Q hac u for probability laws with F absolutely continuous with respect to Q. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next assemble the posterior, event comparison and selection for the given law. The analytic family is still a hypothesis.
+
+### 2026-12-25 17:16 UTC — Derive the supercritical mean affinity from block information
+
+Part B, VarSup/Average. varSup_average S f q m₀ hα hT hc hC hb hCs hS hm hI gives 2 exp(−B exp(d L_N)) for fixed positive B,d, uniformly on [T/2,T]. hI is VarSupInformation: dimension, spectra, parameter derivatives, density hypotheses and the m^(2(α−2)) information lower bound on doubled boxes after resampling. hS and hm require Riesz flows and measurable affinity. No averaged affinity estimate assumed. Local 450000 heartbeats, slot and standard axiom checks passed (propext, Classical.choice, Quot.sound). Next selection and application to the frozen statement with the missing family explicit.
