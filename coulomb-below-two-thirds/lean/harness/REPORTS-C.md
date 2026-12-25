@@ -681,3 +681,41 @@ Files added in Section9/Proofs: OmiRegular{Absorb,Allowance,Budget,Estimate,Gain
 Both conditional on the five exact S7 statements long_contacts, small_pair_tests, gap_tests, far_impulse_test, small_pair_exterior and the previous list. Inner list uses S4.inner_lists, S4.near_prices and S4.inner_prices as before. Independent auditor checked all eight input statements and both assemblies. Whole scratch OuterNodes compiled, including the inner_step_list regression. Its instantiations have sorryAx from the five S7 premises and old scratch S4 inputs. Both parameterized assemblies and 47 public declarations checked with only propext, Classical.choice, Quot.sound. No new heartbeat options. Added Section7/Proofs/OutAux{Inherit,Partition}, OutLong{Data,Event,Finish,Grid,Impulse,Inputs,Lists,On,Product,Select,Small,Square}, ArrBatch{Det,Scale}, ArrVisit{BallMean,Incidence,Sums}. Generalized OutInner{Point,Trim}, adjusted OutInnerDet and factored ArrVisit{Mean,Probe}.
 
 **Build fix for long_partners:** added explicit {N : ℕ} to lngC_part_count in Section9/Proofs/LngCPartCount. The full Lake build found autoImplicit=false rejects the previous spelling. Fixed file passed with both implicit options false and standard axioms. A mistyped extra target LngCTargets also failed in the build command, corrected to LngCLongTargets for rerun. Integrated check pending. Uniform regular_pairs term: `ChaosF.Proofs.omi_regular_uniform T pad Cf cf a ha r hr m₁`. Received corrected repeated_sum, no new statement issues. C1/C2/C3 available for array estimates, C4 visits, C5 small_pair_exterior, C6 batch tests then visits support.
+
+### 2026-12-25 10:36 UTC
+
+**Isolated check only for visits_test.** Import `ChaosF.Section7.Proofs.ArrVisitsTest` and use `ChaosF.Proofs.arr_visits_test P hP Bs T pad Cf cf κ a hκ ha`. No open inputs. Independent audit passed, including the quantifiers and the uniform ball bound via disjoint batches. Whole scratch ArrayNodes compiled. This theorem, all 19 new helper checks, both grid lemmas and out_small_scale depend only on propext, Classical.choice, Quot.sound. No heartbeat changes or new statement issues.
+
+Section7/Proofs files added: ArrBatchTest, ArrVisitBall{Det,Event,Tail}, ArrVisitsTest, OutContact{Grid,Seeds,Segment,Tests,Transfer,Velocity}, OutSmall{Dwell,Near,Packing,Row,Scale}. Generalized OutLongGrid for the launch tests.
+
+**Build update on a9b5543e plus the generalized grid:** Lake built ChaosF with the added proof targets including OutLongLists, LngCPartners, LngCLateSources, LngCLongTargets and OmiRegularPairs (17243 jobs). A fresh check of all 25 LongNodes with the four terms inserted passed using these artifacts. Their axioms and those of S4.inner_lists, S4.near_prices, S4.inner_prices, both conditional longer-step assemblies and omi_regular_uniform are standard. Five open S7 inputs still needed for the list assemblies. Rebuilding against 744dffb0. C1/C2/C3 available for summation support, C4 tubes, C5 small_pair_exterior, C6 gap_tests. Coordinator assembling long_contacts.
+
+### 2026-12-25 10:46 UTC
+
+**Isolated check only for long_contacts.** Added Section7/Proofs/OutContactDet and OutLongContacts. Import `ChaosF.Section7.Proofs.OutLongContacts` and use `ChaosF.Proofs.out_long_contacts group_tubes T pad Cf cf a ha r hr Cl c₀ hc₀ ml`. The only theorem input is the exact group_tubes statement, discharged in the whole scratch OuterNodes check by the previously delivered group_tubes. Both instantiated theorems and all three new declarations report only propext, Classical.choice, Quot.sound. Independent audit passed. No heartbeat changes or new statement issues.
+
+The visit clause uses free_groups_proof for whole components and contact_ref_visit_column for all retained visitors per omitted source at both endpoints. contact_list_remove_visits then removes their components. The two exponents of N h d² are −121η and −14321η, sufficient for the 60η margin. Four outer statements remain. C1/C2/C3 available for summation support, C4 small_pair_tests, C5 small_pair_exterior, C6 gap_tests, coordinator far_impulse_test. Lake rebuild continues.
+
+### 2026-12-25 10:54 UTC
+
+**Isolated check only for small_pair_exterior.** Import `ChaosF.Section7.Proofs.OutSmallExterior`, use `ChaosF.Proofs.out_small_pair_exterior χ hχ T pad Cf cf Cl c₀ hc₀ ml m₁`. No open input. Added Section7/Proofs/OutSmall{Force,Disp,Exterior}, generalized OutSmallDwell and OutSmallRow for reuse at the far cutoff, and rechecked OutSmallNear through OutSmallExterior. Whole scratch OuterNodes and independent audit passed. The node and all three new public proofs use only propext, Classical.choice, Quot.sound. No heartbeat changes or new statement issues.
+
+For pairs with minimum separation through D′, the secant error is bounded by the capped inverse square. The dyadic price sum uses yu ≥ dU(v) for both partner and third labels. The remaining pairs use D-ball packing. At β = 739/1000 the smallest margin before the 40η loss is 61η. C1–C3 available for summation support, C4 ball and C5 degree clauses of small_pair_tests, C6 gap_tests, coordinator far_impulse_test. Full library rebuild still running.
+
+### 2026-12-25 10:58 UTC
+
+**Isolated check only for gap_tests.** Import `ChaosF.Section7.Proofs.OutGapTests`, use `ChaosF.Proofs.out_gap_tests T pad Cf cf a ha`. No open inputs. Added Section7/Proofs/OutGap{Caps,Cover,Mean,Pair,Tests} and OutSmallBallTail. Exported arr_visit_fin_two from ArrVisitMean. Local maxHeartbeats 700000 on out_gap_cap_mean. Whole scratch OuterNodes and independent audit passed. The node and all ten helper checks use only propext, Classical.choice, Quot.sound.
+
+The strict violations are covered by a disjoint-pair test including the core. The power of N in N² h Z₀⁴/r² is −64110η. The second capped-kernel deletion ensures full rows for retained labels, as required. No new statement issues. C1–C3 available for summation support, C4 triple, C5 degree and C6 slow-pair clauses of small_pair_tests, coordinator far_impulse_test. Full library rebuild still running.
+
+### 2026-12-25 11:01 UTC
+
+**Isolated check only for far_impulse_test.** Import `ChaosF.Section7.Proofs.OutFarImpulse`, use `ChaosF.Proofs.out_far_impulse_test χ hχ T pad Cf cf a Cl ha ml`. No open inputs. Added Section7/Proofs/OutFarImpulse and OutImp{Bias,Discard,Fixed,Modulus,Moment,Pair,Rate,Tail,Trim}. Whole scratch OuterNodes and independent audit passed. The node and all 15 new public declarations use only propext, Classical.choice, Quot.sound. No heartbeat changes or new statement issues.
+
+The proof truncates the whole pair integral at 512 h D/p. Its second moment V controls the conditional centring error by NV/b at threshold b. Discarded terms have yu < D and are controlled by isolation and the two-variable degree bins. Interpolation is on the original untruncated integral. C1–C3 available for summation support, C4 triple, C5 degree, C6 slow-pair and coordinator combination for small_pair_tests. Full library rebuild continues.
+
+### 2026-12-25 11:15 UTC
+
+**Isolated check only for small_pair_tests.** Import `ChaosF.Section7.Proofs.OutSmallTests`, use `ChaosF.Proofs.out_small_pair_tests T pad Cf cf a ha`. No open inputs. Added Section7/Proofs/OutSmall{Assemble,BallBatch,BallDet,BallMean,Clean,DegreeGrid,DegreeMean,Degrees,Slow,Tests,Triple,TripleMean}. Exported arr_visit_first_mark_ball from ArrVisitBallMean. Local maxHeartbeats 480000 on out_small_ball_mean. All 19 helper checks passed. Independent whole scratch OuterNodes check with fresh StepNodes and isolated Frame confirmed only propext, Classical.choice, Quot.sound for all 11 pending terms and the three S4 inputs, resolving the stale S4 results of the initial run.
+
+All outer terms supplied. No new statement issues. Both orientations and both step scales are covered. C1–C3 available for summation support, C4 matching counts, C5 moderate speed transfer, C6 window setup and coordinator catalogues for tubes_test. Full library rebuild continues.
