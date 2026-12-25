@@ -1071,3 +1071,7 @@ Part B, VarSup/Integrate. Coordinator varSup_integral_rep assuming integrability
 ### 2026-12-25 17:24 UTC — Identify the higher operator coefficients
 
 Part B, VarSup/OperatorSeries. C3 varSupOpDegree_sum for absolutely convergent operator series. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
+
+### 2026-12-25 17:24 UTC — Control rows and columns under kernel operations
+
+Part B, VarSup/Uniform. C3 VarSupUniform.schur, flip, add, comp. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
