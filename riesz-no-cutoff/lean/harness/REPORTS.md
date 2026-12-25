@@ -1720,3 +1720,7 @@ Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual 
 ### Dot P — 2026-12-25 20:12 UTC — N4 scalar derivative centering
 
 Strict Lean and standard axioms: `mid_scalar_derivative_center` differentiates an exactly centered scalar kernel under the finite law and proves its actual centered derivative integral is zero.
+
+### Dot P — 2026-12-25 20:13 UTC — N4 actual primitive derivative centering
+
+Strict Lean, standard axioms: `mid_primitive_derivative_center` proves exact second-mark centering of true shlP first-velocity derivative, at every first velocity (including any j-independent translated velocity).
