@@ -4173,3 +4173,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_transport_posteriorCubeBound: exact posterior Gaussian-cube argument for globally invertible volume-preserving flows` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_generator_schur: actual linearised kernel uniform row and column bounds` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
