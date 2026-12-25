@@ -2532,3 +2532,7 @@ Merged main ba5593c7 as ordered. W2's new `hat_tests_row_mask_meas` makes it pos
 - `HatMatrixFourMajor`: `hatMatrixFourMajor`, `hat_matrix_four_major_facts`, `hat_matrix_four_major_dom`, `hat_matrix_four_concrete_mean`: the varying receiver's Θ edge is majorized by 27 times Θ at its hatted mark, while the near edge retains both physical marks. All measurability, offset invariance, domination and exact mixed mean proved.
 
 All 11 declarations compile and `#print axioms` gives only the standard axioms (matching uses propext alone). Next: instantiate the weighted confidence events using these means and the checked outer scale budgets, then exact tuple reindex/trim on translated survivors and scalar deterministic assembly.
+
+### 2026-12-25 14:42 UTC — W2: conditional hat_tests assembly
+
+`w2_hat_assemble_conditional` constructs the exact frozen witness with union deletion and common constants; five propagation fields, four marker fields, `StrongEdges`, and `OutTests` are explicit inputs. Pinned build and standard-axiom audit passed. SignedNodes unchanged. Next: close StrongEdges and substitute teammate proofs.
