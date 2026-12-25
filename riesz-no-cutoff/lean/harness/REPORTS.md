@@ -1270,3 +1270,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Proved `predictionJWeightedExpectation_proved_of_maxSubcriticalAlpha`, instantiating the spatial and velocity structures to close the weighted `eq:J` estimate unconditionally for `1 < α ≤ maxSubcriticalAlpha`.
 - Integrated thirteen modules under `ProofsB/S9/Velocity/`, all below 450 lines. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20409 jobs. All 78 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Heartbeat overrides are declaration-local 790000.
 - Accepted `smy3egymg/m1`; run ended solved. S9 is complete: deterministic comparison, first expectation, spatial shell, velocity shell and weighted expectation. Downstream conditional packages can now discharge their S9 input from these theorems.
+
+## 2026-12-25 — Non-Gaussian fixed field and marginal jets CLOSED; all-order step open
+
+- Branch/code: `team-b/main` `d8a1b7c6cb5aa4b6a99068f23c454108cb6b03d7`.
+- Proved the non-Gaussian Banach fixed field, its bounded-Lipschitz C¹ self-consistency, exponential-weight kernel/convolution gain, transported phase jets, and `spExp_exists_fixedField_C1`. These modules reuse the production datum/transport layer and the copied `StrongProfile/Jet` port; there is no external `RepulsiveChaos` import.
+- Proved `RieszChaos.I1.marginal_jets` with the exact original all-j statement by scalar dominated differentiation and finite-dimensional multilinear bounds. Added convolution-jet continuity support for the remaining all-order step.
+- Integrated seventeen modules under `ProofsB/StrongProfile/Exp/`, with three re-export umbrellas preserving module interfaces after checked declaration splits. Independent source rebuilds and full `lake build RieszChaos`: 20443 jobs. All 117 new declarations print exactly `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`; heartbeat overrides are declaration-local 600000/700000.
+- Accepted `smy3gowtk/m1`. `spExp_jet_step` remains with `smy3gowtk/m2`; `exists_strongProfile` is still open. No frozen statement changed.
+- S11 also remains open: its conditional draft was source-verified but not integrated because `S11Input.det_bound` still assumes the central derivative estimate. Replacement `smy3h3qst` takes the analytic expectation fields while `smy3cynu2/m2` repairs that deterministic gap.
