@@ -3591,3 +3591,8 @@ The exact JointFixedEvent source 6138cb72641f3200e6991f98bfe6cad81c51a254 also p
 ### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/MixtureAllSizes
 Exact source 8d114ae0 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
 
+
+
+### 2026-12-25 21:56 UTC — W2 Part B: InfoGram/FixedFullBlockCertificate
+Exact source 3ea49ea2 passed a fresh direct pinned replay (19434 jobs) and separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Fixed-distribution inputs; frozen statements unchanged.
+
