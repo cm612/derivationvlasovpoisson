@@ -4383,3 +4383,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantInitialGram.lean` — centered grid initial Fisher spectral comparison. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantActualRemainder.lean` — actual Schur and S4 covariance remainder. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantOscillatoryStableUniform.lean` — frequency-uniform oscillatory relative phase estimate. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
