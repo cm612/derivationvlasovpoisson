@@ -1684,3 +1684,7 @@ Strict Lean and standard axioms: `mid_vector_i_projection_of_rows` uses exact ph
 ### Dot P — 2026-12-25 19:59 UTC — N4 actual velocity flow derivative application
 
 Strict Lean and standard axioms: `mid_velocity_flow_apply` bounds the full starting-phase Jacobian on (0,v) by C‖v‖ uniformly in absolute velocities, using the checked co-moving position/velocity Jacobian rows. Current dependency replay: 308 modules, zero failures.
+
+### Dot P — 2026-12-25 20:01 UTC — N4 proper i-projection of actual A/LU
+
+Strict Lean and standard axioms: `mid_actual_i_projection` proves both actual unshifted A and LU proper i-projection squared rows C²(J+1)² L⁴ B^(2d) P², where P is primitive second-row norm. A/LU-side inputs completely discharged; exact remaining p inputs are velocity-slice differentiability, joint measurability of p and its velocity derivative, fixed-cutoff finite uniform p/derivative bounds and M1 real second row. M1 ENNReal row and M4 pair differentiability are already on main; direct actual slice packaging attempts repeatedly hit Lean nested-product typeclass/defeq heartbeat limits, not a mathematical gap. Returning via directional bounds and smaller wrappers.
