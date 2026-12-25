@@ -34,6 +34,11 @@ public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
 public import RieszChaos.ProofsB.M2TruncatedQuadraticAvg
+public import RieszChaos.ProofsB.E3.GronwallProof
+public import RieszChaos.ProofsB.E3.RowPkernel
+public import RieszChaos.ProofsB.E3.DyadicProof
+public import RieszChaos.ProofsB.E3.SchurProof
+public import RieszChaos.ProofsB.E3.ShellCond
 public import RieszChaos.ProofsB.M3QuadMeasurable
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
