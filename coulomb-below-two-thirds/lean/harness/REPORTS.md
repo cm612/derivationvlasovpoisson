@@ -2781,3 +2781,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_ext_mass` proves the colour-conditioned translated factorial bound with (z^2/R^2), using the proved conditional pair majorant. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — trim translated exterior classes with one deletion set
+
+`w2_hat_ext_class` has the confidence and incidence estimates on OffGood for colour-dependent classes, using the exact conditional mass. Pinned Lean build and standard-only transitive axiom audit passed.
+
