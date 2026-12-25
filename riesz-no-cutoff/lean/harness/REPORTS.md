@@ -3047,3 +3047,9 @@ The one-group bound now works through the whole physical window, not just its fi
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRetainedDiagonalExplicit
 The genuine uncut ξ⁷ diagonal budget uses explicit common constants and only the physical density on the observation interval. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: InfoGram/ShortTimeFisherFromRows
+The true bounded score row identity and a.e. representatives suffice to prove the exact time Fisher Gram. Pinned Lake build and standard-only axiom check passed.
+
