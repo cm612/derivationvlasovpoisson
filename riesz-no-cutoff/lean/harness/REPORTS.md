@@ -1352,3 +1352,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:43 UTC — N9 polynomial source envelope
 
 `mid_uniform_source_poly` in MidSourcePoly.lean proves from the frozen uniform lower-bound hypothesis that B and the full T-scale are uniformly bounded by N^A and 2N^A respectively, for one A. This is only used on the arbitrarily decaying P-event, never on the Z-event. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:46 UTC — N9 compact uniform cutoff-error power
+
+`mid_uniform_tail_budget` in MidN9TailBudget.lean proves the actual tail cost (b+w)√Ptail+selected(b,w)·2‖Z‖₂/λ≤C N^(-δ/2)H, with λ=(max(N,1))^(-δ/8). It derives both the arbitrary-exponent P-event absorption and the minimum-based Z-event gain, for star bounds on actual b,w,Z and the proved P tail. No fixed N loss even with the added T source term. All three declarations audited standard and strict.
