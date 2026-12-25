@@ -1858,3 +1858,7 @@ Quantitative top-order and first-order backward path jet estimates from the diff
 ### W1 — 2026-12-25 — weighted top-order pullback bound
 
 Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a constant normalization at the image point, plus weighted first derivative composition. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — continuous timed jets for ODE library
+
+`w1_timed_jetH_zero` converts actual joint time-continuous bounded jets into the ODE library JetH at index zero, requiring no spare derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
