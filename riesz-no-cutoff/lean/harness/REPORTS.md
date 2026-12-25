@@ -1852,3 +1852,7 @@ Strict Lean and standard axioms: `mid_direct_i_projection` bounds true-shaped un
 ### Dot P — 2026-12-25 21:05 UTC — N5 physical observable-parametric four-term estimate
 
 Strict Lean and standard axioms: `mid_N5_physical` proves actual A/N-shift triple sum with arbitrary centered CLM observable obeying M3-type rows, for every λ and bounded impulse clock. Direct unshifted i term G L J B^(1+d), all other terms identical to unnormalized N4. This packages actual physical N5 without any A/U-side hypotheses. The next instantiation uses h∂vF and h∇x p, with their exact M3 quantitative inputs.
+
+### Dot P — 2026-12-25 21:08 UTC — N5 independent drift centering theorem
+
+Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent drift is centered under launch law, via pushforward and unweighted Fubini, for bounded continuous separately centered physical kernel.
