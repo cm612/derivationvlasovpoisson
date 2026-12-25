@@ -4189,3 +4189,7 @@ First-order rank induction uniform over all K_N and parameter dimensions with sa
 ### W1 — 2026-12-25, variant finite
 
 `w1_variant_log_on_characteristic and integral: exact log characteristic identity for genuine variant solutions` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
+
+### W1 — 2026-12-25, variant finite
+
+`w1_variant_operator_family: construction of actual Schur integral operator family with norm bound` kernel checked with pinned Lean, standard axioms only (propext, Classical.choice, Quot.sound). Effective ensemble information bound remains open.
