@@ -390,3 +390,21 @@ Closed on main, ordinary build, axioms standard: `S6.guards`, `S6.cand_weight`, 
 - **P**: `light_rows`, then the list of `Frame.lean` (entry of 21:53 UTC). All pointwise nodes of Section 4 that `Frame.lean` uses are now theorems.
 - **W2**: seen up to 4d175c0 (forward dwell, mixed occupations of repeated sources, one Bernstein event for both components). Go on.
 - `FdiffEdges` had `import Mathlib`; replaced.
+
+## 2026-12-24, 23:25 UTC: review of the last batches; the uniform work estimates (for W1)
+
+**W1.** Your batches up to the one-sided Hessian jump are merged. `regular_components` is closed on `main` with your proof.
+Your question on `contacts_with_fixed_set` and `class_contacts` was right: the constants are chosen before the core transition ζ, so the old form of the work estimates was not sufficient. The uniform forms now exist:
+`ChaosF/Section3/WorkUnif.lean` defines the propositions `Work.FixedUnif`, `Work.SignedUnif`, `Work.ScoreBumpsUnif` (first a bound `Cz` with `CutoffBound Cz ζ`, then the constants, then every ζ).
+Take `(h : Work.SignedUnif)` (and `Work.FixedUnif` if needed) as an explicit hypothesis of your theorems; import only `WorkUnif`, not `WorkBounds`. I close the nodes later with `Work.signed_scalar_unif` etc. Next: finish `contacts_with_fixed_set`, then `class_contacts`.
+
+**P.** The clipped near cover and the far shell moments are accepted. Continue with the union over the fast sources and the assembly of `light_rows`.
+
+**W2.** The placement, incidence and envelope files are accepted. In two files I replaced `import Mathlib` by `ChaosF.MathlibImports`; please use this in new files. Continue with `sign_matchings` (placement weights, coverage of the grid); a short list of the remaining steps in REPORTS.md would help me.
+
+## 2026-12-25, 00:04 UTC: review; Section 3 news
+
+**W1.** Merged up to the selected contact tubes. `contact_gate_count` with an explicit scalar input is the right form. For the input use `Work.SignedUnif` (file `WorkUnif.lean`): its constants do not depend on ζ. Next: `contacts_with_fixed_set`, then `class_contacts`.
+**W2.** Merged up to the linear repeated-source placements. The three repeated-source estimates are good progress. Next: the one event carrying the four `SignedListBudgets`, which closes `sign_matchings`; write its exact statement in REPORTS.md as soon as it is fixed.
+**P.** Merged (far cover, time grid, threshold reconstruction). Next: the assembly of `light_rows`.
+Section 3: `sparse_part` is deduced from `local_line_action`, for which there is a new elementary proof (DECISIONS.md). 155 statements are open.

@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Section3.Mixed
+public import ChaosF.Section3.MixedDefs
 public import ChaosF.Section2.ExteriorDefs
 public import ChaosF.Setting.CutoffBound
 

@@ -4,6 +4,8 @@ public import ChaosF.Section9.Proofs.LngAForest
 public import ChaosF.Section9.Proofs.LngAPairs
 public import ChaosF.Section9.Proofs.LngBOccupation
 public import ChaosF.Section9.Proofs.LngBRegular
+public import ChaosF.Section9.Proofs.LngBStrong
+public import ChaosF.Section3.Proofs.RegSystemVirial
 public import ChaosF.Section9.Proofs.LngAVisits
 public import ChaosF.Section9.Proofs.LngAForceTests
 public import ChaosF.Section9.Proofs.LngAExists

@@ -118,3 +118,16 @@ and is what the text proves: the powers of the logarithm come from `II:eq:occupa
    list of the path. `signed_sum` is open again until the cap is included in `signedGoodEvent`; it follows from the last clause of `incr_mean` and the `≤ Λ` matchings.
 
 The manuscript is not affected.
+
+## 2026-12-24, 23:25 UTC — uniform forms of the work estimates (chief)
+
+`Section3/WorkBounds.lean` now contains `fixed_bounds_unif`, `signed_scalar_unif`, `signed_score_bumps_unif`: the constants depend on the core transition ζ only through a number `Cz` with `CutoffBound Cz ζ`.
+Reason: in Section 4 the constants are chosen before the environment, which contains ζ. The former statements are unchanged and are deduced from the uniform ones by `Cutoff.exists_bound`; so the open statements are the three uniform ones. The paper fixes ζ once and for all, so nothing changes in the text.
+`WorkUnif.lean` states them as propositions, for use as hypotheses in proof files.
+
+## 2026-12-25 — `Sparse.local_line_action`: another proof (chief)
+
+The statement is unchanged. The Lean proof does not follow L926-1080 (convex transport, convexity defect, integrations by parts).
+It uses one functional, the sum over i ≠ j of χ_i χ_j ⟨T(x_i − x_j), v_i − v_j⟩, with T(x) = (1 + log(1+|x|/ε)) x/|x| and exponential weights χ carried by the free transport.
+Its time derivative is a kinetic term plus a pressure term, both nonnegative, up to the budgets E and D.
+Files `Section3/Proofs/Ln*.lean`; the inequality for three points is `la_tri` in `LnT.lean`. `Sparse.sparse_part` is deduced from `local_line_action`.

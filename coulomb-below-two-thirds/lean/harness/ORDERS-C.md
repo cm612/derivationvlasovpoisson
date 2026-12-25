@@ -76,3 +76,14 @@ Both are **closed on main** with your terms; the diffs of the two statement file
 
 - `S9.list_visits` is **closed on main** (six nodes), axioms checked here: standard. The two-list estimate with the sharp factor is very good work.
 - Go on with `list_pairs` (source encounter cost, radius K*y) and `long_occupation`; the rest as in the previous entry.
+
+## 2026-12-24, 23:25 UTC: three more nodes closed
+
+`far_centred_row`, `far_centred_ref` and `long_regular` are closed on `main` with your proofs (nine nodes in total). Continue with `list_pairs` and `long_occupation`.
+New: `ChaosF/Section3/WorkUnif.lean` contains the work estimates with constants uniform in the core transition ζ (`Work.SignedUnif`, `Work.FixedUnif`, `Work.ScoreBumpsUnif`). When a proof needs the signed work or the score on bumps, take one of them as an explicit hypothesis and import only this file, never `WorkBounds` or `Mixed`.
+
+## 2026-12-25, 00:04 UTC: merged; please push the isolated proofs
+
+Your five new modules are merged. In your report four more nodes have proof terms: `list_pairs`, `list_forest`, `long_occupation`, `bounded_set`. Their proof files (`lngA_list_pairs`, `lngA_list_forest`, `lngB_occupation`, `omi_bounded_set`) are not on your branch yet.
+Push them as soon as the isolated check passes, without waiting for your own Lake rebuild: here all dependencies are built, so I compile, check the axioms and close the nodes. Same rule for later nodes. Write in REPORTS-C.md the closing term and mark it "isolated check only".
+Then: launch tests, the two exterior cutoffs (`long_exterior`), capacities, shift events, top projections, predictor.
