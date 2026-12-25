@@ -1049,3 +1049,11 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Integrated 20 modules under `ProofsB/S3/`, mechanically splitting `GoodMain`, `GoodForceBounds`, `GoodBias`, and `GoodRowBounds`; every file is below 450 lines. `GoodDefs` re-exports `S4GoodDefs`; three exact sign-library duplicates were removed and two row-specialised variants renamed, with no remaining declaration collisions.
 - Checks: independent clean and production rebuilds with both strict options; full `lake build RieszChaos`: 19895 jobs. All 192 resulting public declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root. The 149-module adapter closure excludes `Estimates/Sign` and `Soft/ExactCoulomb`. Only style/deprecation warnings remain.
 - `smy37flv4` ended accepted after the coordinator first rejected the conditional version. S5/S7 continue; new S9 run `smy38wjkr` takes `J^l`/`eq:J` with exact S5 inputs explicit.
+
+## 2026-12-25 — S7 conditional two-prediction volume bounds integrated
+
+- Branch/code: `team-b/main` `8647703bee3ae55513f10a1c32ac182f8c5bc464`.
+- Proved the weighted preimage/change-of-variables lemma, position/velocity segment injectivity, the `c³`, `r³`, and mixed `r³c³/u³` bounds, and `twopred_fiber_bound_uniform` / `twopred_fiber_prob_le_predictedPath` with one profile/row constant uniform in `N,Z,u,r,c,ζ`. This is the full conditional `eq:twopred` assembly under the explicit `S5FiberInput` structure, not an unconditional S5 closure.
+- The remaining inputs are exactly the S5 good-zone, two-preimage, derivative/determinant, continuity and good-fibre measurability fields. `StrongProfile` matches the frozen `lemma_sign`; no S3 probability estimate and no zero-offset substitution is used.
+- Checks: independent clean and production rebuilds with both strict options; full `lake build RieszChaos`: 19901 jobs. All 29 public declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no name collisions or forbidden constructs; the 86-module closure excludes `Estimates/Sign`. Only style warnings remain.
+- `smy385yr0` ended accepted as a conditional component. New S10 run `smy39gqqx` takes `eq:trpred` and `eq:row` with S5/S9 inputs explicit.
