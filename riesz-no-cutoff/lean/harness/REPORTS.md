@@ -2534,3 +2534,9 @@ Quantifies robustness of a positive spectral gain against a full-grid Frobenius 
 ### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedCellEnvelope
 The two groups' exact pair-cell supports are contained in the required physical velocity and position regions. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/SingleGroupCompression
+Transfers one same-group integrated L2 envelope budget to a Frobenius sum without a dimension factor. Pinned Lake build and standard-only axiom check passed.
+
