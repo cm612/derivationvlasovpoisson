@@ -1744,3 +1744,7 @@ Strict Lean, standard axioms: `midTranslatedDerivativeKernel`, `mid_translated_d
 ### Dot P — 2026-12-25 20:21 UTC — N4 actual translated full product
 
 Strict Lean; standard axioms: `mid_actual_translated_full_of_rows` instantiates the full CLM product estimate on actual shlP and weighted A/LU. Measurability, finite bounds, exact j-centering are unconditional; remaining quantitative inputs are only M3 primitive second row and N2 impulse second row.
+
+### Dot P — 2026-12-25 20:23 UTC — N4 actual arbitrary-clock impulse second rows
+
+Strict Lean and standard axioms: `mid_impulse_second_row` establishes both real squared rows and integrability of true weighted impulses at (C sqrt(L) J B^d)², from the physical enlarged majorant at zero translation. No extra derivative or measurability input.
