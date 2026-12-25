@@ -1846,3 +1846,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — exact weighted joint initial datum jets
 
 `w1_perturb_joint_initial_jets` proves weighted X_r derivatives of the exact normalized initial perturbation in rescaled p=m^9η joint phase/parameter variables, r≤4, all reserve parameters, uniform in m, ell and frozen blocks. All initial inputs of the ODE-first Picard joint-jet estimate are now discharged. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — backward Gronwall and primitive majorants
+
+Backward variational integral Gronwall on each fixed-terminal path; continuous scalar majorants constructed recursively and bounded uniformly in Picard rank. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
