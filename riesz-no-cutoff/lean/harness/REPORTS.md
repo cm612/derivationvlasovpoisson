@@ -2236,3 +2236,8 @@ Differentiating the exact characteristic log identity leaves only the derivative
 ### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/ParameterMassZero
 A dominated derivative of a normalized density family has zero mass, as required for centring the linearized kernel. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:26 UTC — W2 Part B: Dense/RetainedMatrixParts
+The actual retained matrix has exactly the off-diagonal and same-group phase-centre square sums. Pinned Lake build and standard-only axiom check passed.
+
