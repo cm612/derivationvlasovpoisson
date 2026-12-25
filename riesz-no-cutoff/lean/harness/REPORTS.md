@@ -2248,3 +2248,7 @@ mid_annulus_raw_grad_uniform gives the uniform rough bound needed by differentia
 ### Dot P — 2026-12-25 23:33 UTC — N9: differentiate and continuously average under fixed transported law
 
 mid_fixedlaw_reg proves continuity, phase differentiability and continuous phase derivative under a fixed finite transported law. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:33 UTC — N9: actual clamped annulus mean regularity
+
+mid_annulus_mean_reg specializes generic fixed-law regularity to the transported initial profile. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
