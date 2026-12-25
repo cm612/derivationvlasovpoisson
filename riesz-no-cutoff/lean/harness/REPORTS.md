@@ -1082,3 +1082,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:44 UTC — all finite-order relative log jets
 
 `w1_relative_partition_log_N` generalizes the dimension-free normalized partition logarithm estimate to arbitrary finite n, with explicit scalar constant n! times 1+the sum of scalar log derivative norms at 1. In particular, the fourth derivatives needed in the compactness passage cause no loss in parameter dimension. Strict Lean, standard axioms only.
+
+### W1 — 2026-12-25 17:45 UTC — all finite orders of the actual initial log parameter jets
+
+`w1_perturb_initial_param_opnorm` proves C^n and operator norm bounds K_n m^{3j} for every 1≤j≤n in the doubled parameter box, with constants independent of L, active scale, dimension and frozen blocks. In particular it gives the fourth derivative and is stronger than coordinate m^{9j}. Strict Lean and axioms: standard three only.
