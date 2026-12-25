@@ -1676,3 +1676,7 @@ Strict Lean, standard axioms: `mid_bounded_vector_ibp` discharges all three coor
 ### Dot P — 2026-12-25 19:53 UTC — N4 fixed-cutoff impulse uniform bounds
 
 Strict Lean and standard axioms: `mid_impulse_uniform` yields finite uniform bounds for true A/LU and their derivative solely for Fubini and IBP integrability, not used in the rates.
+
+### Dot P — 2026-12-25 19:55 UTC — N4/N7 vector i-projection with true profile law
+
+Strict Lean and standard axioms: `mid_vector_i_projection_of_rows` uses exact physical vector IBP, joint measurable derivatives, and crude fixed-cutoff bounds only for legitimacy. Quantitative bound is exactly (R P)², with the transferred first row R and primitive second row P.
