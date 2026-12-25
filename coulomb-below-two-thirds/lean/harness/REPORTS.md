@@ -2922,3 +2922,7 @@ Joint translated near event `w2_hat_near_event_all`; one union, confidence and o
 ### W2 — 2026-12-25 16:24 UTC — HatPropNearPointwise
 
 Exact translated weighted near reduction `w2_hat_near_pointwise`; frozen past prices and physical graph on reconstructed configurations. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
+
+### W2 — 2026-12-25 16:24 UTC — HatPropNearFinish
+
+Retained-list near finish `w2_hat_near_finish_after_tests`; deletion set is independent of the subsequent choice of retained list. Pinned ordinary Lake build and #print axioms passed; only propext, Classical.choice, Quot.sound. This compact integration uses the checked W1 supports and ordinary W1 proof skeleton; W1's parallel handoff is being rebuilt/repaired in the same checkout. No frozen statements changed. Next: exact retained-list assembly.
