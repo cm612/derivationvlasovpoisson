@@ -1160,3 +1160,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:18 UTC — N6/N7 exact second chord
 
 `mid_second_chord` in MidSecondChord.lean proves full second-order remainder formula g(v+t)−g(v)−Dg(v)t=∫₀¹(1−λ)D²g(v+λt)[t,t]dλ for a genuine C² observable. No smallness or truncation in t, and hence exact A²/N² scaling in N6/N7. Strict Lean and standard axiom audit.
+
+### Dot P — 2026-12-25 16:20 UTC — N6 square-root row estimate
+
+`mid_vector_subset_l1` in MidVectorL1.lean proves E‖Σ_{k∈S} A(Z_k)‖≤sqrt(|S|) R from centered rows of second norm ≤R. Strict compile and standard axioms. This isolates the exact conditional estimate required before integrating the fixed labels.
