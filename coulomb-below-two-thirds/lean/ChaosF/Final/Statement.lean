@@ -1,6 +1,7 @@
 module
 
 public import ChaosF.Setting.Law
+public import ChaosF.Final.Proofs.ChaosOf
 
 /-! # Part F: the headline statements (all `sorry`: the proofs are the Part F programme)
 
@@ -45,7 +46,8 @@ theorem main_chaos (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRa
     (hlim : Tendsto (fun N : ℕ => (m N : ℝ) / (N : ℝ) ^ ((899685 : ℝ) / 1000000)) atTop (𝓝 0)) :
     ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, ∀ hN : 2 ≤ N, N₀ ≤ N → ∀ t ∈ Icc 0 T,
       tvDist (marginal (particleLaw (N := N) ζ β f t) (m N) (hm N hN)) (productLaw f t (m N)) / 2 ≤ ε := by
-  sorry
+  obtain ⟨C, c, hC', _, h⟩ := main_result ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
+  exact ChaosF.Proofs.main_chaos_of ζ β T C c hC' f (h f hf) m hm₁ hm hlim
 
 /-- Trajectories and close encounters (`paths:results`, L174-191): same quantifiers as `main_result`. -/
 theorem main_trajectories (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ : BetaRange β) (T pad C₀ c₀ : ℝ)
