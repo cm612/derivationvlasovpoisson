@@ -3778,3 +3778,9 @@ Exact file source replayed on pinned Lean, scanned for placeholders, and audited
 Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
 
 
+
+
+### 2026-12-25 22:32 UTC — W2 Part B: InfoGram/FinitePureDensity
+Exact candidate replay on pinned Lean, clean source scan, standard axioms only. Finite-order short-time obstruction, with no frozen edit.
+
+
