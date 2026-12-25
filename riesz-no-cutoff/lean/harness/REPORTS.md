@@ -1702,3 +1702,7 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — exact inverse parameter reduction
 
 `w1_parameter_upgrade_of_inverse_upgrade` and `w1_perturb_parameter_regularity_of_inverse_upgrade` reduce exact posterior parameter regularity to inverse-characteristic C³ and the three uniform jets on the doubled box, for the actual common-time Lipschitz classical family. No other nonlinear parameter upgrade needed. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — effective variant polynomial exponent
+
+`w1_variant_effective_to_polynomial` converts the effective minimum (including zero cutoff and exact exponent 2) to the precise N^(-10P-10) averaged target by selecting one fixed L. The actual ensemble mean still remains. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
