@@ -2443,3 +2443,8 @@ The exact initial bump denominators are bounded above and below from local densi
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortGridSpectral
 Both Gram matrices have common spectral bounds without an extended profile horizon. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortPropagatorSmall
+The exact short propagator differs from identity by a uniform linear-time operator bound. Pinned Lake build and standard-only axiom check passed.
+
