@@ -914,3 +914,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 14:51 UTC — eq:aff-mod, transport integral reduction
 
 `TransportIntegral.lean`: `w1_transport_L1_of_occupation` and `w1_transport_pointwise_ftc` passed the pinned Lean/Mathlib build and #print axioms (three standard axioms only). The transport derivative is integrated pointwise off one null set, then Tonelli gives C|b-a| from the uniform Eulerian L¹ rate C; endpoint atoms or extra configuration-wise bounds are unnecessary. The full fixed-affinity node still needs the Eulerian product derivative estimate O(N) and the exact pullback, which are being formalized. No frozen statement or other team's file changed.
+
+### W1 — 2026-12-25 14:55 UTC — eq:param-der, scalar logarithmic mixture jets
+
+`InfoData/MixtureJets.lean`: `w1_mix_log_deriv`, `w1_mix_weight_deriv`, `w1_mix_coeff_bounds` and their two domain lemmas compile with pinned Lean 4.37.0/Mathlib, all standard axioms only. For log(a exp(x)+b), the multiplying weight θ lies in [0,1], θ'=θ(1−θ), and the three coefficients θ, θ(1−θ), θ(1−θ)(1−2θ) are all bounded by one, even when the fixed density dominates the moving one. This isolates the mixture step in eq:param-der without a small-density denominator. The exact perturbation-family interface is drafted using the existing `PosteriorDerivativeBounds`; source module build is pending. The translated near and repeated assemblies and short boundary probability comparison are still awaiting the cold project rebuild; no headline claim.
