@@ -1024,3 +1024,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:26 UTC — N3 true raw common impulse Lipschitz bound
 
 `mid_raw_impulse_common_lip` in MidImpulseLip.lean: the actual raw Riesz annular impulse with continuous clock |w|≤1 has global common-fibre Lipschitz constant C L³ c^{-α}/ν. Spatial term uses active residence and c/2 inner enlargement; velocity term uses length L and u² variation. Local-to-global segment subdivision has exactly unit cost. This is stronger than the required raw C(L+L³c^{-2+d}/ν) for α≤2−d and c≤1. Both helpers mid_annulus_raw_continuous and midRawImpulse and the root have standard three transitive axioms only; strict module build passes. Remaining N3: centered contribution, then instantiate product change of variables.
+
+### Dot P — 2026-12-25 15:28 UTC — N3 relative density variation for centering
+
+`mid_density_difference` in MidDensityDifference.lean proves |f_s(z')−f_s(z)|≤C f_s(z)|z'−z| on unit phase shifts, using the strong log derivative bound, independently of the density's magnitude or absolute velocity. Strict compile and standard transitive axioms. This supplies the density term in the common-shift estimate for the centered impulse.
