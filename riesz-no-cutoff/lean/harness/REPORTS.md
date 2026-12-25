@@ -3961,3 +3961,7 @@ Weighted initial-data difference for nearby inverse maps; integrated actual K_N 
 ### W1 — 2026-12-25 20:34 UTC
 
 Actual K_N field, all timed parameter-position derivatives through any prescribed order, dimension- and variant-uniform constants. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:34 UTC
+
+Physical phase-only version of actual variant timed jet and same-order field bound. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
