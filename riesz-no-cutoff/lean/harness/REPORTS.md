@@ -1094,3 +1094,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:48 UTC — exact uniform Picard-stage Gronwall
 
 `w1_picard_uniform_gronwall`: nonnegative continuous iterate bounds u_{n+1}≤A+K∫(u_n+u_{n+1}) and u₀≤A imply u_n≤A exp(2Kt) uniformly in n. The finite running maximum argument is kernel-checked (standard axioms only); no shrinking time interval with differentiation order. This isolates the manuscript's high-order and parameter linear-at-the-top recurrence; the differentiated nonlinear characteristic recurrence itself remains to be proved.
+
+### W1 — 2026-12-25 17:49 UTC — nonlinear parameter stability input
+
+`w1_field_log_stability` gives exact linear Coulomb force stability from a uniform log-density difference P: force difference ≤(8πR+2)P for mass-one profiles and spatial density bound R. `w1_initial_log_parameter_lipschitz` proves uniform initial log parameter Lipschitz constant D m³ by the exact operator jets and convex box mean value theorem. Strict Lean, three standard axioms. These inputs permit actual nonlinear parameter stability without a dimension or exponential-in-parameter factor.
