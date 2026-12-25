@@ -1063,3 +1063,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_cosine_mass` retains at least 1/48 of any interval spanning four periods, uniformly over translates and frequency. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — identify the full posterior affinity with the fixed-datum affinity
+
+`infoGram_posterior_pointwise_fixed` checks both definitions using the exact Radon–Nikodym densities and the identity marginal at k=N. Pinned Lean build and transitive standard-axiom audit passed.
+
