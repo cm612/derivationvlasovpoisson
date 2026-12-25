@@ -1754,3 +1754,7 @@ Exact heterogeneous product density, pair marginals, one-coordinate W replacemen
 ### W1 — 2026-12-25 — uniform variant field and gradient
 
 `w1_variant_field_uniform` and `w1_variant_gradient_dom` prove the actual Vlasov field and one-factor derivative bounds uniform over N, without relying on a uniform score. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant reference factor derivative
+
+`w1_variantQ_path_rate` proves uniform absolute derivative of actual q_t factor along Newton paths bounded by C W(z)(1+|A|), with no uniform score hypothesis. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
