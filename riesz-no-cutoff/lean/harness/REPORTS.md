@@ -958,3 +958,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 16:40 UTC — global clamped-field hypotheses for score transport
 
 `PerturbGlobalField.lean` checks on pinned actual project imports; `w1_perturb_classical_global` depends only on propext, Classical.choice, Quot.sound. Exposes the same exact uniform local C1 solution with globally clamped field, joint continuity of field and derivative, differentiability in space, and all three quantitative field bounds globally in t. Enables the inverse variation lemma with K=1+CL directly, without spurious global assumptions. Neither the frozen statement nor external files changed. Next combine with initial oscillatory remainder for velocity score.
+
+### W1 — 2026-12-25 16:44 UTC — exact covector comparison and velocity score identification
+
+`PerturbScoreAlgebra.lean` checked against pinned actual project imports, all three declarations standard axioms only: `w1_score_covector_transport`, `w1_velocity_score_dual`, `w1_velocity_coord_dual`. The exact three-term transported covector error is ≤ R U + |a|Δ + |a−b| (initial remainder times flow jet, inverse jet deviation, phase change), and the actual Riesz velocity score is the Riesz vector of the velocity restriction of the phase log derivative. This is independent of the high-order bootstrap. Combining these estimates on the actual short-time flow now under check in PerturbScore.lean.
