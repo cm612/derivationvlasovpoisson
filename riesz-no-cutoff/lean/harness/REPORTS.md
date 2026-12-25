@@ -4209,3 +4209,7 @@ joint continuity of the actual velocity score. Pinned Lean kernel check and #pri
 ### W1 — 2026-12-25 21:46 UTC
 
 joint continuity of the actual velocity score. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:46 UTC
+
+sharp 8πF d omitted singular core row. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
