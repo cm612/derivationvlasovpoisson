@@ -2184,3 +2184,7 @@ mid_marked_triple_law gives the exact three-mark product law in nonnegative-inte
 ### Dot P — 2026-12-25 23:13 UTC — N8: integrate shifted coefficient and derivative row on three marks
 
 mid_N8_marked_coefficient integrates the shifted j-row first with i,k fixed, then the impulse derivative row, with no supremum loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:14 UTC — N8: true second-mark impulse derivative domination
+
+mid_second_impulse_domination proves the actual second mark velocity derivative majorant, via negative reversed raw derivative and no mean derivative. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
