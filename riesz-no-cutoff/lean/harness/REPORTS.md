@@ -3235,3 +3235,8 @@ The exact variant self-field inherits the weighted time-continuous nonlinear par
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedTransportDifference
 Uniform inverse-map differences control transported density errors in the manuscript's phase weight. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/VariantFieldStability
+The variant self-field is uniformly Lipschitz in weighted phase-density differences. Pinned Lake build and standard-only axiom check passed.
+
