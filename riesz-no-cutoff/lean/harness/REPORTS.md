@@ -4443,3 +4443,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantDatumClamp.lean` — strip-clamped profile datum. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantAffinityFamilyMeas.lean` — common measurable affinity family. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantDatumCongr.lean` — datum congruence under strip equality and common flow. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
