@@ -1099,3 +1099,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W1 — 2026-12-25 15:14 UTC — exact eq:perturb / eq:param-der statements for W2
 
 `InfoData/PerturbInterface.lean` was successfully elaborated with the actual Fixed and PosteriorDefs imports on pinned Lean. #print axioms for `w1PerturbDatum`, `W1PerturbInput`, `W1PerturbExistence`, `w1PerturbLaw`, `W1PerturbParameterRegularity` is standard three only. These are typed proof obligations/explicit hypothesis interfaces, NOT claims of existence yet. `W1PerturbParameterRegularity M C` gives the exact normalized perturbation family and the existing `PosteriorDerivativeBounds` for the actual fixedQ with both choices, uniform over m, ell, N and other frozen block values, on [0, τ/L]. `W1PerturbExistence M C` isolates the first iteration result and score bound. W2 can use these as explicit hypotheses now. This interface was compiled before the 15:08 reprioritization; no further Part B proofs until the translated near and repeated clauses are delivered.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: EncounterVolume
+
+`infoGram_encounter_box_volume` computes the crossing volume with a transverse normal that varies with both velocities; the spatial fibre volume is exactly unchanged. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
