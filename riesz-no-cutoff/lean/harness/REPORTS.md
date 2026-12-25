@@ -1712,3 +1712,7 @@ Strict Lean, standard axioms: `mid_primitive_reg_bound` now discharges the actua
 ### Dot P — 2026-12-25 20:08 UTC — N4 actual primitive second row
 
 Strict Lean, standard axioms: `mid_primitive_second_row` obtains actual shlP row integrability and real squared bound (C sqrt(h) r^d)² directly from checked M1. Opaque generalization resolves earlier elaboration blocker.
+
+### Dot P — 2026-12-25 20:09 UTC — N4 unconditional unshifted proper i-projection
+
+Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual p=shlP, A and LU unshifted proper i-projection at C(J+1)L²B^d sqrt(h)r^d in second norm, all primitive-side inputs discharged. Divide by L for the exact manuscript LB^d sqrt(h)r^d term. No open theorem used.
