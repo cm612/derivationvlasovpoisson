@@ -70,10 +70,29 @@ theorem frame_omit_far_integral {N : ℕ} (I : Step N) (E : Env) (Z : ℝ→Conf
     ext j
     simp only [mem_filter,mem_erase,Finset.mem_univ,and_true,true_and]
   have hRi (i : Fin N) : IntervalIntegrable (R i) volume I.a I.b := by
-    simp_rw [hi]
-    exact frame_omit_int_filter Finset.univ I.a I.b ht.order _ _ (fun j _=>(hforce i j).intervalIntegrable _ _)
-      (fun j _=>by by_cases hj : j=i <;> simp [hj,Set.setOf_and,measurableSet_le measurable_const (hdist i j).measurable,
-        measurableSet_le (hdist i j).measurable measurable_const])
+    have heq : R i=fun u=>∑ j∈Finset.univ.filter (fun j=>j≠i ∧
+        S9.dm N≤frameOmitDist (Z u) i j ∧ frameOmitDist (Z u) i j≤2*scTau N),
+        frameOmitForce E (Z u) i j := funext (hi i)
+    rw [heq]
+    refine frame_omit_int_filter Finset.univ I.a I.b ht.order
+      (fun j u=>frameOmitForce E (Z u) i j)
+      (fun j u=>j≠i ∧ S9.dm N≤frameOmitDist (Z u) i j ∧ frameOmitDist (Z u) i j≤2*scTau N)
+      (fun j _=>(hforce i j).intervalIntegrable _ _) ?_
+    intro j _
+    by_cases hj : j=i
+    · simp [hj]
+    · have hm : MeasurableSet {u : ℝ | S9.dm N≤frameOmitDist (Z u) i j ∧
+          frameOmitDist (Z u) i j≤2*scTau N} :=
+        (measurableSet_le measurable_const (hdist i j).measurable).inter
+          (measurableSet_le (hdist i j).measurable measurable_const)
+      have heq : {u : ℝ | j≠i ∧ S9.dm N≤frameOmitDist (Z u) i j ∧
+          frameOmitDist (Z u) i j≤2*scTau N} =
+          {u : ℝ | S9.dm N≤frameOmitDist (Z u) i j ∧
+          frameOmitDist (Z u) i j≤2*scTau N} := by
+        ext u
+        exact ⟨fun h=>h.2,fun h=>⟨hj,h⟩⟩
+      rw [heq]
+      exact hm
   change (∫ u in I.a..I.b,∑ i∈Sᶜ,R i u)≤_
   rw [intervalIntegral.integral_finsetSum (fun i _=>hRi i)]
   calc

@@ -1861,3 +1861,11 @@ While the upstream build runs, checked the numerical subsection of the next assi
 
 ### W1 — 2026-12-25 09:20 UTC — physical decomposition and projection wrappers now checked
 Chief's 09:14 confirmation read. My local upstream build reached FrameDefs/StepDefs/LongDefs successfully. Latest FrameOmitInputs/Pairs/Weights, Pointwise, ProjectionBudget, Scales, Partition, Budget, Sums all build locally; `#print axioms` exactly standard for frame_omitted_close_both, frame_omit_pointwise, frame_omit_abs_pointwise, frame_omit_speed_integral, frame_omit_projection_integral, frame_omit_inner_J, frame_omit_full_partition, frame_omit_scales, frame_omit_step_budget, frame_omit_regular_of_uniform. This fixes the prime/angle-token issues reported in ORDERS as well as missing imports, explicit gate predicate and implicit N. FrameOmitIntegrable/StepIntegral/Final remain in the build queue and are NOT claimed checked. CurrentStepFinal and receiver certificate's upstream rebuild runs in parallel. We appreciate the confirmed CurrentOffGoodProduct/And integration; my branch also has the checked probability core.
+
+### W1 — 09:30 UTC — omitted-work conditional assembly CHECKED
+The full `ChaosF.Proofs.frame_omitted_work_proof` now passes ordinary pinned Lean, with `#print axioms` listing exactly propext, Classical.choice, Quot.sound. Likewise frame_omit_step_integral, frame_omit_far_integral and frame_omit_int_data. All physical omitted files are now checked; no changes to the frozen statement. The wrapper is
+```lean
+frame_omitted_work_proof Frame.contact_lists S9.near_projections S9.far_rows
+  S9.mixed_pairs hRegularUniform S9.inner_pairs ζ hζ χ hχ T pad Cf cf a ha r hr
+```
+where hRegularUniform : FrameOmitRegularUniformInput is the accepted internal target for Team C, not an extra hypothesis of the final frozen root. Import FrameOmitFinal. The proof retains both exact outputs, using the same contact witness and arbitrary valid sublists. It partitions the omitted pairs into projection, far, mixed, regular and signed inner block contributions, preserves signs until the block integral, and absorbs the strict power gain. CurrentStepFinal and CurrentReceiverCertificate build still running locally. Next protected cur_signed after that check.

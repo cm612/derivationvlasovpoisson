@@ -13,7 +13,8 @@ public import ChaosF.Section4.Proofs.FrameFinePower
 namespace ChaosF.Proofs
 open Finset Set Classical MeasureTheory ChaosF.S9
 
-set_option maxHeartbeats 700000 in
+set_option maxHeartbeats 1200000 in
+set_option backward.isDefEq.respectTransparency false in
 theorem frame_omitted_work_proof
     (hContact : FrameContactListsInput) (hProj : FrameOmitProjectionInput) (hFar : FrameOmitFarInput)
     (hMixed : FrameOmitMixedInput) (hReg : FrameOmitRegularUniformInput) (hInner : FrameOmitInnerInput)
@@ -138,8 +139,10 @@ theorem frame_omitted_work_proof
     have hproj := frame_omit_projection_integral h2 (I j) E Z hZ ht hh (S j) (S' j)
       (Step.regErr C N) (C*logScale N^m) (C'*logScale N^m') m₁ m₁ (hsub j hj).1 (hS j hj) (hsub j hj).2
     have hfar := frame_omit_far_integral (I j) E Z (S' j) hE h2 hZ ht (Cfar*logScale N^mfar)
-      (fun i=>by simpa only [frameOmitForce,frameOmitDist] using
-        (hFar' i (I j).a ⟨ht.start,ht.order.trans (hbefore j)⟩ (I j).b ⟨ht.order,hbefore j⟩).1)
+      (fun i=>by
+        have hf := (hFar' i (I j).a ⟨ht.start,ht.order.trans (hbefore j)⟩ (I j).b ⟨ht.order,hbefore j⟩).1
+        unfold frameOmitForce frameOmitDist
+        convert hf using 1 <;> congr)
     have hfar' : Far j≤(C'*logScale N^m'*(I j).P)*(Cfar*logScale N^mfar)*(2*scH N)*
         (scTau N+likelihoodScale N*charge N/dm N^2) := by
       refine hfar.trans ?_
@@ -154,7 +157,8 @@ theorem frame_omitted_work_proof
         (show 0≤((S' j)ᶜ.card:ℝ)*(Cfar*logScale N^mfar) by positivity)
       have h₂ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hD (show 0≤Cfar*logScale N^mfar by positivity))
         (show 0≤2*scH N by positivity)
-      exact mul_le_mul_of_nonneg_right (h₁.trans h₂) hB
+      have h₁' : ((S' j)ᶜ.card:ℝ)*(Cfar*logScale N^mfar)*((I j).b-(I j).a+(N:ℝ)^(-10:ℝ))≤((S' j)ᶜ.card:ℝ)*(Cfar*logScale N^mfar)*(2*scH N) := by nlinarith only [h₁]
+      exact mul_le_mul_of_nonneg_right (h₁'.trans h₂) hB
     exact frame_omit_step_budget N h2 C Cfar C' Cp Cs (I j).P (Proj j) (Far j) hC.le hCfar.le hCp.le hCs
       (hP0 j) m mfar m' (hAllow j hj) hproj hfar'
   have hNom := frame_omit_nominal_count hh hh1 hIlen hte'
@@ -164,7 +168,7 @@ theorem frame_omitted_work_proof
       _ ≤ ∑ _j∈range n,K*logScale N^M*scH N*(likelihoodScale N*powScale (-80000) N) := sum_le_sum fun j hj=>hStepBud j (mem_range.mp hj)
       _ = (n:ℝ)*scH N*(K*logScale N^M*(likelihoodScale N*powScale (-80000) N)) := by rw [sum_const,nsmul_eq_mul,card_range]; ring
       _ ≤ 2*(T+1)*(K*logScale N^M*(likelihoodScale N*powScale (-80000) N)) :=
-        mul_le_mul_of_nonneg_right hNom (by positivity)
+        mul_le_mul_of_nonneg_right hNom (mul_nonneg (mul_nonneg hK (pow_nonneg hL0 _)) (mul_nonneg hp0 (by unfold powScale; positivity)))
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right (hbudget N (by omega) h2) hp0
         nlinarith only [h]
@@ -203,16 +207,22 @@ theorem frame_omitted_work_proof
       _ = _ := frame_omit_block_integral _ _ _ k hlen hk hNest hte'.1 _ (fun g=>(hInt g).mixed)
   have hInnerSum : |∑ j∈range n,Inside j|≤(N:ℝ)^(-ci)*likelihoodScale N := by
     rw [hInnerEq]
-    simpa only [frameOmitInner,frameOmitDist] using hInner' R hRun
+    unfold frameOmitInner frameOmitDist
+    convert hInner' R hRun using 1 <;> congr
   have hMixedSum : ∑ j∈range n,Mix j≤2*(T+1)*(N:ℝ)^(-cm)*likelihoodScale N := by
     rw [hMixedEq]
     calc
       _ ≤ ∑ _g∈range (nSteps (blockLen T N) te),(N:ℝ)^(-cm)*(likelihoodScale N*scBigH N) :=
-        sum_le_sum fun g hg=>by simpa only [frameOmitMixedRow,frameOmitDist,frameOmitForce] using hM E hE hET N (by omega) h2 Z hZ te hte' R hRun g (mem_range.mp hg)
+        sum_le_sum fun g hg=>by
+          unfold frameOmitMixedRow frameOmitDist frameOmitForce
+          convert hM E hE hET N (by omega) h2 Z hZ te hte' R hRun g (mem_range.mp hg) using 1 <;> congr
       _ = (nSteps (blockLen T N) te:ℝ)*scBigH N*((N:ℝ)^(-cm)*likelihoodScale N) := by rw [sum_const,nsmul_eq_mul,card_range]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right (frame_omit_nominal_count hH hH1 hBlen hte') (by positivity)
+      _ ≤ _ := by
+        have he := mul_le_mul_of_nonneg_right (frame_omit_nominal_count hH hH1 hBlen hte') (mul_nonneg (by positivity : 0≤(N:ℝ)^(-cm)) hp0)
+        nlinarith only [he]
   have hRegSum : ∑ j∈range n,Reg j≤(N:ℝ)^(-cr)*likelihoodScale N := by
-    simpa only [Reg,I,n,frameOmitRegular,frameOmitDist] using hRegular' R hRun S' (fun j hj=>(hsub j hj).2)
+    unfold Reg I n frameOmitRegular frameOmitDist
+    convert hRegular' R hRun S' (fun j hj=>(hsub j hj).2) using 1 <;> congr
   have hProj0 (j : ℕ) (hj : j < n) : 0≤Proj j := by unfold Proj frameOmitProjRow frameOmitProjW; exact intervalIntegral.integral_nonneg (htime j hj).order (fun _ _=>sum_nonneg fun _ _=>sum_nonneg fun _ _=>by unfold charge; positivity)
   have hFar0 (j : ℕ) (hj : j < n) : 0≤Far j := by
     unfold Far frameOmitFarRow
@@ -231,7 +241,7 @@ theorem frame_omitted_work_proof
       exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (show 1≤N by omega))
         (by
           have h := min_le_left (40000*eta) (min cm (min cr ci))
-          change (-40000:ℝ)*eta≤-d
+          norm_num only [Int.cast_neg,Int.cast_ofNat]
           dsimp only [d]
           linarith)) hp0)
     have h₃ := hMixedSum.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left

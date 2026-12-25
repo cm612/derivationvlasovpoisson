@@ -42,7 +42,7 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     (RepulsiveChaos.tp_score_continuousOn hE.data.toRepulsive).comp
       (continuousOn_id.prodMk (hz i).continuousOn) (fun u hu=>⟨hpad hu,Set.mem_univ _⟩)
   have hraw (i j : Fin N) : IntervalIntegrable (fun u=>pairScore E.f (E.K N) u (Z u i) (Z u j)) volume I.a I.b := by
-    apply ContinuousOn.intervalIntegrable_of_Icc _ ht.order
+    apply ContinuousOn.intervalIntegrable_of_Icc ht.order
     unfold pairScore
     exact ((hscore i).sub (hscore j)).inner
       (hcore.comp_continuousOn ((hz i).fst.sub (hz j).fst).continuousOn)
@@ -57,13 +57,13 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
     let g : ℝ→ℝ×Phase×Phase := fun u=>(u,Z u i,Z u j)
     have hg : ContinuousOn g (Icc I.a I.b) :=
       continuousOn_id.prodMk ((hz i).continuousOn.prodMk (hz j).continuousOn)
-    have hmaps : MapsTo g (Icc I.a I.b) (paddedWindow E.T pad ×ˢ (univ ×ˢ univ : Set (Phase×Phase))) :=
+    have hmaps : MapsTo g (Icc I.a I.b) (paddedWindow E.T pad ×ˢ (Set.univ ×ˢ Set.univ : Set (Phase×Phase))) :=
       fun u hu=>⟨hpad hu,Set.mem_univ _,Set.mem_univ _⟩
     change ContinuousOn ((fun q : ℝ×Phase×Phase=>centredScore E.f (nearK E χ N) q.1 q.2.1 q.2.2) ∘ g) (Icc I.a I.b)
     exact hc.comp hg hmaps
   have hbase (R : Finset (Fin N)) : IntervalIntegrable
       (fun u=>charge N*pairSum R (centredScore E.f (nearK E χ N) u) (Z u)) volume I.a I.b := by
-    apply ContinuousOn.intervalIntegrable_of_Icc _ ht.order
+    apply ContinuousOn.intervalIntegrable_of_Icc ht.order
     unfold pairSum
     exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _=>continuousOn_finsetSum _ fun j _=>hcent i j)
   refine ⟨by simpa only [scoreSum] using hbase Finset.univ,hbase S,?_,?_,?_,?_,?_,?_⟩
@@ -85,23 +85,45 @@ theorem frame_omit_int_data {N : ℕ} (I : Step N) (E : Env) (χ : ℝ→ℝ) (Z
         fun u=>∑ j∈(Finset.univ.erase i).filter (fun j=>dm N≤frameOmitDist (Z u) i j ∧ frameOmitDist (Z u) i j≤2*scTau N),frameOmitForce E (Z u) i j := by
       funext u; simp only [frameOmitFarW,sum_filter]
     rw [he]
-    exact frame_omit_int_filter _ I.a I.b ht.order _ _ (fun j _=>(hforce i j).intervalIntegrable _ _)
-      (fun j _=>(measurableSet_le measurable_const (hdist i j).measurable).inter (measurableSet_le (hdist i j).measurable measurable_const))
+    refine frame_omit_int_filter (Finset.univ.erase i) I.a I.b ht.order
+      (fun j u=>frameOmitForce E (Z u) i j)
+      (fun j u=>dm N≤frameOmitDist (Z u) i j ∧ frameOmitDist (Z u) i j≤2*scTau N)
+      (fun j _=>(hforce i j).intervalIntegrable _ _) ?_
+    intro j _
+    exact (measurableSet_le measurable_const (hdist i j).measurable).inter
+      (measurableSet_le (hdist i j).measurable measurable_const)
   · unfold frameOmitMixedRow
     apply frame_omit_int_sum I.J I.a I.b ht.order
     intro i _
-    exact frame_omit_int_filter Finset.univ I.a I.b ht.order _ _ (fun j _=>(hforce i j).intervalIntegrable _ _)
-      (fun j _=>by by_cases hj : j∈I.J <;> simp [hj,measurableSet_le (hdist i j).measurable measurable_const])
+    refine frame_omit_int_filter Finset.univ I.a I.b ht.order
+      (fun j u=>frameOmitForce E (Z u) i j)
+      (fun j u=>j∉I.J ∧ frameOmitDist (Z u) i j≤dm N)
+      (fun j _=>(hforce i j).intervalIntegrable _ _) ?_
+    intro j _
+    by_cases hj : j∈I.J
+    · simp [hj]
+    · simpa only [hj,not_false_eq_true,true_and] using
+        (measurableSet_le (hdist i j).measurable (measurable_const : Measurable (fun _ : ℝ=>dm N)))
   · unfold frameOmitRegular
     apply frame_omit_int_sum (Sᶜ\I.J) I.a I.b ht.order
     intro i _
-    exact frame_omit_int_filter (Sᶜ\I.J) I.a I.b ht.order _ _ (fun j _=>(hω i j).intervalIntegrable _ _)
-      (fun j _=>by by_cases hij : i < j <;> simp [hij,measurableSet_lt (hdist i j).measurable measurable_const])
+    refine frame_omit_int_filter (Sᶜ\I.J) I.a I.b ht.order
+      (fun j u=>Fω E (Z u) i j) (fun j u=>i < j ∧ frameOmitDist (Z u) i j < dm N)
+      (fun j _=>(hω i j).intervalIntegrable _ _) ?_
+    intro j _
+    by_cases hij : i < j
+    · simpa only [hij,true_and] using
+        (measurableSet_lt (hdist i j).measurable (measurable_const : Measurable (fun _ : ℝ=>dm N)))
+    · simp [hij]
   · unfold frameOmitAbs
     apply frame_omit_int_sum Sᶜ I.a I.b ht.order
     intro i _
-    exact frame_omit_int_filter Sᶜ I.a I.b ht.order _ _ (fun j _=>(hω i j).intervalIntegrable _ _)
-      (fun j _=>by by_cases hij : i < j <;> by_cases hJ : i∈I.J ∧ j∈I.J <;>
-        simp [hij,hJ,measurableSet_lt (hdist i j).measurable measurable_const])
+    refine frame_omit_int_filter Sᶜ I.a I.b ht.order
+      (fun j u=>Fω E (Z u) i j)
+      (fun j u=>i < j ∧ frameOmitDist (Z u) i j < I.d ∧ ¬(i∈I.J ∧ j∈I.J))
+      (fun j _=>(hω i j).intervalIntegrable _ _) ?_
+    intro j _
+    by_cases hij : i < j <;> by_cases hJ : i∈I.J ∧ j∈I.J <;>
+      simp [hij,hJ,measurableSet_lt (hdist i j).measurable measurable_const]
 
 end ChaosF.Proofs
