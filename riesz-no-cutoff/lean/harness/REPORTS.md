@@ -3921,3 +3921,7 @@ Strict Lean and standard axioms: `mid_shell_i_projection` now proves the actual 
 ### W1 — 2026-12-25 20:25 UTC
 
 Uniform translated L1 bound for all allowed K_N including zero cutoff, independent of alpha and rho in 1<alpha<=2. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
+
+### W1 — 2026-12-25 20:25 UTC
+
+Actual variant kernel measurability and same-order joint convolution jets; constant independent of parameter dimension, force exponent and cutoff. Lean checked, only standard axioms. Work on finite variant actual ensemble and uniform regularity; no claim the headline is closed.
