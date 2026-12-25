@@ -1225,3 +1225,7 @@ Part B, VarSup/GramFrame. C6 varSup_gram_frame v B hb hv x. Slot build and axiom
 ### 2026-12-25 17:53 UTC — Separate the reference and covariance errors
 
 Part B, VarSup/GramError. Coordinator varSup_gram_error v U J H K M hk hm compares the Fisher difference to the compression of −J. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
+
+### 2026-12-25 17:53 UTC — Compress a Hilbert–Schmidt operator without dimension loss
+
+Part B, VarSup/Compression. C4 varSup_compression v B hb hv R hR, cost B² for the squared norm. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Remaining C1–6 and coordinator work is the smooth measurable family, parameter-score transport, derivative and spectral control, mixture error and encounters uniformly on doubled boxes.
