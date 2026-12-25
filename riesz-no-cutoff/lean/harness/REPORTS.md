@@ -1704,3 +1704,7 @@ Strict Lean and standard axioms: `mid_pair_velocity_slice` gives exact velocity 
 ### Dot P — 2026-12-25 20:06 UTC — N4 abstract primitive velocity regularity adapter
 
 Strict Lean and standard axioms: `mid_pair_velocity_reg` obtains all slice differentiability, pair measurability, measurable slice derivative, and uniform derivative bound from pair differentiability and directional bound, preserving the constant.
+
+### Dot P — 2026-12-25 20:07 UTC — N4 actual primitive regularity discharged
+
+Strict Lean, standard axioms: `mid_primitive_reg_bound` now discharges the actual shlP slice differentiability, joint measurability, derivative measurability and finite fixed-cutoff uniform derivative bound. Previous elaboration blocker resolved by opaque generic pair adapter and generalize.
