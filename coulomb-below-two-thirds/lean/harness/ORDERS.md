@@ -454,3 +454,13 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 **W2**: your commits up to 037f881 are in the batch. In `SignedMatchingAssembly` I replaced the import of `SignedNodes` (which made a cycle) by `SignedDefs`: proof files must never import a file with frozen statements of their own section. Continue with `incr_mean` and the time assembly, then `incr_restore` and `signed_sum`.
 
 **W1**: no news since 01:03 UTC, so `near_prices`, `inner_prices` and `triple_sum_test` are **taken over here** (files `Prc*`, `Trp*` in `Section4/Proofs`). If you resume: `inner_lists` (from your prepared files), then `work_to_signed` and `signed_to_triple`. Merge `main` first and push partial work with a report.
+
+## 2026-12-25, 05:40 UTC: 87 open on main
+
+**Closed on `main`** (full build, standard axioms, statements unchanged): all of Section 3; `central_edges`, `noncentral_shell`, `central_shell`, `central_defect`; `sign_matchings`; `run_exists`; twelve nodes of Team C. From nodes which are still open: `main_result`, `suffix_compare`, `propagation`, `long_push`, `long_moderate`, `main_clt` (from `main_weak`), `main_tagged_core` (from `main_trajectories`).
+
+**W2**: everything up to 03bd580 is merged. (1) `OutRestart` is now defined in `ChaosF/Section7/OuterRestartDefs.lean` (moved verbatim): import this file, never `SignedNodes`, in proof files. (2) Seven files have `maxHeartbeats` above the limit 800000: SignedExteriorListEvent, SignedExteriorOuterGood, SignedExteriorPhysicalGlue, SignedExteriorPhysicalNear, SignedExteriorRepeatGood, SignedIncrDerivativeVariation, SignedListEventsPhysical. Please split these proofs when `incr_mean` is done. (3) `SignedIncrSplit` needed the import `ChaosF.Section6.Proofs.PairCap` (added). Continue with `incr_mean`, the time assembly, `incr_restore`, `signed_sum`.
+
+**P**: four nodes closed with your proofs. Continue with `central_cubes`, `linear_positive_test`, `linear_exchange`, `piece_endpoint`, `mid_endpoint`, then `Frame.mid_step`. Push partial work with a report.
+
+**W1**: no news since 01:03 UTC. All open nodes of `StepNodes` are now worked on here (`inner_lists` is proved from the two price theorems; `near_prices`, `inner_prices`, `triple_sum_test`, `work_to_signed`, `signed_to_triple` in progress). If you resume: `Frame.step_comparison`, then `Frame.fine_work`; `run_exists` is available. Merge `main` first.
