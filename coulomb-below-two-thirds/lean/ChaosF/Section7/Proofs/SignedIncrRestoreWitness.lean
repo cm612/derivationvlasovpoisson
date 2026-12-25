@@ -8,7 +8,7 @@ open Set MeasureTheory S6 ChaosF.Proofs
 
 theorem signed_restore_witness_rows {F : Pred} {N n : ℕ} (L : Restart N) (χ : ℝ → ℝ)
     (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf A Λ : ℝ)
-    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) (hL : L.Ok F Λ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) {ΛL : ℝ} (hL : L.Ok F ΛL)
     (Zh : Config N) (S : Finset (Fin N)) (hS : F.Coarse L.I.a Zh A Λ S)
     (M : Fin n → Fin N × Fin N) (hM : SignMatch F L χ A Λ Zh S M)
     (e : Fin n) (ξ : Fin N → Pos) (hξ : ∀ k, ‖ξ k‖ ≤ 1)
