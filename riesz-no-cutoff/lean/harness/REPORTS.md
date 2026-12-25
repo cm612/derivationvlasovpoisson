@@ -1832,3 +1832,7 @@ Strict Lean, standard axioms: `mid_N4_shell_actual_param` extends the entire fou
 ### Dot P — 2026-12-25 20:57 UTC — exact raw Z chord identity
 
 Strict Lean and standard axioms: `mid_Z_chord_identity` identifies N⁻¹ distinct-triple sum of true primitive translated differences with the unit chord integral of N⁻² true derivative triple sum applied to A. Exact normalization, no Taylor truncation.
+
+### Dot P — 2026-12-25 20:58 UTC — Z moment from uniform true chord moment
+
+Strict Lean, standard axioms: `mid_Z_chord_moment` integrates true derivative triple moment over clamped λ using exact raw Z identity and unit-probability Jensen. Legitimate finite bounds used only for measurability/integrability; quantitative rate unchanged.
