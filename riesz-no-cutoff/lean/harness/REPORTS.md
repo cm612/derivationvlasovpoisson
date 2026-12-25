@@ -1800,3 +1800,7 @@ Strict Lean and standard axioms: `mid_shifted_difference_double_of_majorant` giv
 ### Dot P — 2026-12-25 20:43 UTC — N4 actual double common-translation projection
 
 Strict Lean and standard axioms: `mid_shell_shifted_double` proves true shlP/A/N shifted difference double projection at C L J² B^(2d) P/N (before division by L). All physical N3 translation cost, synchronized majorant, impulse, and primitive measurability/finite bounds discharged. Remaining explicit input is only M3 first Hessian row in i for fixed j and its derivative regularity.
+
+### Dot P — 2026-12-25 20:46 UTC — N4 shifted full and proper projection assembly
+
+Strict Lean and standard axioms: `mid_N4_projection_assembly` combines exact unshifted k-centering, the unshifted i row, both shifted single rows and shifted double row with the full shifted moment into 720(F/√N+I+S+√N J)². This is the exact combinatorial power structure.
