@@ -2504,3 +2504,9 @@ The physical short interval suffices for the two-velocity-ball crossing probabil
 ### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortStableCrossingRegion
 The physical short interval gives a measurable robust crossing event of the required mass. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortRetainedCrossLower
+Converts a crossing cutoff lower bound into the actual uncut retained cross-entry squared bound. Pinned Lake build and standard-only axiom check passed.
+
