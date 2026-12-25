@@ -1196,3 +1196,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:36 UTC — N7 elimination of unused marks
 
 `mid_remove_mark` in MidProjectionRemove.lean removes an arbitrary mark independent of a kernel and proves exact preservation of its product-law L² norm and the centering conditions on all other marks. Uses the checked injective-subtuple product-law theorem. Strict compile and standard axioms.
+
+### Dot P — 2026-12-25 16:37 UTC — N7 exact arbitrary-slot removal
+
+`mid_tuple_remove` in MidTupleRemove.lean proves the exact multiplicity N−n for removing any unused coordinate (not just the first one), using the insertNth equivalence. Strict build and standard axioms.
