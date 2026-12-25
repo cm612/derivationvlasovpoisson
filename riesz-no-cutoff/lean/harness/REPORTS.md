@@ -4373,3 +4373,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantOperatorCentring.lean` — integrated generator and adjoint covariance remainder both kill constants. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantPulledJoint.lean` — actual pulled kernel is jointly measurable. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantJPairing.lean` — true time-integrated generator pairing. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
