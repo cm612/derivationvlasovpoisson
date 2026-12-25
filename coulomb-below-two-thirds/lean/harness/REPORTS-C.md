@@ -1059,3 +1059,7 @@ Part B, VarSup/Average. varSup_average S f q m₀ hα hT hc hC hb hCs hS hm hI g
 ### 2026-12-25 17:16 UTC — Derive the uniform supercritical event bound for a single parameter
 
 Part B, VarSup/Conclusion. varSup_conclusion S f q m₀ hα hT hc hC hb hCs hS hf hq hm hmod hI now gives the supremum over [T/2,T] with one parameter, one threshold N₀, one positive exponent and one prefactor for all reference choices. Explicit inputs are the analytic family, probability densities, flow, measurable affinity and its modulus, and VarSupInformation. No assumption on the mean affinity or the event bound. Default heartbeats, slot and axiom check passed (propext, Classical.choice, Quot.sound). Next check the exact frozen conclusion in a scratch copy of its definitions, then work on the information and regularity inputs. Node remains open.
+
+### 2026-12-25 17:24 UTC — Compose represented Schur kernels
+
+Part B, VarSup/Compose. C1 varSup_rep_comp under Schur and representation hypotheses. Conditional specialization of varSup_conclusion to the exact frozen target also compiled against a scratch copy of the definitions, pending extraction. It uses the smooth family, parameter measurability, time modulus and VarSupInformation, all still open. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 degree representation, C2 counting measure, C3 norm series, coordinator time integral. C4–6 next frame and operator assembly. No node closure yet.
