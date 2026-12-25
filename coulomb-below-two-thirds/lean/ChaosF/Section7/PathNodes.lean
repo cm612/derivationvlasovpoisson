@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section7.Proofs.PthMultExcess
+public import ChaosF.Section7.Proofs.PthOmittedStep
 public import ChaosF.Section7.Proofs.PthSuffixCompare
 public import ChaosF.Section7.Proofs.PthMarkDevOuter
 public import ChaosF.Section7.Proofs.PthPropagation
@@ -88,13 +90,13 @@ theorem omitted_suffix (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pa
 
 /-- **Omitted sources on the step** (L7507-7560): the pairs with a target within `2h` of an omitted path cost `P_I F_z q/z`; for the others the column sums of the secant kernel are `≤ Λ F_z q/h³`. -/
 theorem omitted_step (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z U κ K c' Λ₂ c _ S =>
-    SmallUpTo F L Z U κ K c' Λ₂ c S fun back _ i j => L.ℓ * (stepRem F L Z back Sᶜ i j + stepRem F L Z back Sᶜ j i + pastDiff F L Z Sᶜ i j + pastDiff F L Z Sᶜ j i) := by
-  sorry
+    SmallUpTo F L Z U κ K c' Λ₂ c S fun back _ i j => L.ℓ * (stepRem F L Z back Sᶜ i j + stepRem F L Z back Sᶜ j i + pastDiff F L Z Sᶜ i j + pastDiff F L Z Sᶜ j i) :=
+  ChaosF.Proofs.pth_omitted_step P Bs T pad Cf cf χ hP hχ
 
 /-- **Omitted sources at the target, inside `δ_i`** (the same estimate for the exterior force differences `miss`). -/
 theorem omitted_miss (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c S₀ S =>
-    SmallUpTo F L Z U κ K c' Λ₂ c S fun _ _ i j => L.ℓ * ∑ back : Bool, (L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back S₀ i + L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back S₀ j) := by
-  sorry
+    SmallUpTo F L Z U κ K c' Λ₂ c S fun _ _ i j => L.ℓ * ∑ back : Bool, (L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back S₀ i + L.I.miss F.E Z (outForce χ F.E.ζ (F.E.ε N) L.I.d) back S₀ j) :=
+  ChaosF.Proofs.pth_omitted_miss P Bs T pad Cf cf χ hP hχ
 
 /-- **Omitted sources at the third label, inside `δ_k`** (L7955-7998), with `L₀ = N^{0.02}`: dense shells by the columns and `missplus`; on sparse shells the pairs adjacent to a source `k` within `2h` of an omitted path are dropped. -/
 theorem omitted_third (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ K c' Λ₂ c S₀ S =>
@@ -151,8 +153,8 @@ theorem marker_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad
 /-- **The excess of the multiplier** (L8353-8412): a changing factor changes by `O(1/D_ℓ)` if the displacements are `≤ R/D_ℓ`; otherwise there is a strong past edge (`MultSums`). -/
 theorem mult_excess (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ K c' Λ₂ c _ S =>
     ∃ Q : Fin N → Fin N → Prop, (∀ i j, Q i j → Q j i) ∧ Cheap F L Z U Λ₂ c S Q ∧ ∀ back, ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ¬ Q i j ∧ RegPair F L Z K c' S i j),
-      (mu F L Z back i j - min (mu F L Z false i j) (mu F L Z true i j)) * min (mk F L Z false i j) (mk F L Z true i j) * |pairWork F L Z U back i j| ≤ Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c := by
-  sorry
+      (mu F L Z back i j - min (mu F L Z false i j) (mu F L Z true i j)) * min (mk F L Z false i j) (mk F L Z true i j) * |pairWork F L Z U back i j| ≤ Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c :=
+  ChaosF.Proofs.pth_mult_excess P Bs T pad Cf cf χ hP hχ
 
 /-! ## Assembly -/
 
