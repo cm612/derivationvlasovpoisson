@@ -1724,3 +1724,6 @@ Exact observed-law affinity modulus exp(Nδ)−1 from bounds on initial and evol
 
 ### 2026-12-25 18:12 UTC — W2 Dense: InitialLogModulus
 Normalized exponential data satisfy a uniform global log continuity estimate in the zeroth seminorm. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InitialLogLipschitz
+Uniform global Lipschitz bound for the initial log-density. Pinned Lake build and standard-only axiom check passed.
