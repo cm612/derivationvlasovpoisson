@@ -1568,3 +1568,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:15 UTC — actual N2 centered derivative identity
 
 `mid_actual_centered_derivative` proves that the actual N2 centeredKernel first starting-velocity derivative is exactly the raw derivative minus its integral under the original launch law, at physical s∈[0,T], 0≤u≤1. All raw differentiability, measurability, and fixed-cutoff domination inputs discharged; there is no additional hypothesis. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 19:16 UTC — exact two-sided row cost of derivative centering
+
+`mid_center_derivative_rows` proves the centered derivative's two first-row bounds at cost 2M given uncentered rows M and a measurable fixed-scale bounded derivative. This retains the original measure and controls the column without taking a maximum over particle labels. Strict build and standard axioms.
