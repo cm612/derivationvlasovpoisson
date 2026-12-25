@@ -1706,3 +1706,7 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — effective variant polynomial exponent
 
 `w1_variant_effective_to_polynomial` converts the effective minimum (including zero cutoff and exact exponent 2) to the precise N^(-10P-10) averaged target by selecting one fixed L. The actual ensemble mean still remains. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — reference weight path rate
+
+Exact derivative of polynomial reference weight W along Newtonian paths, with |rate|≤8(1+|acceleration|). Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
