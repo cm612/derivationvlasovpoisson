@@ -4301,3 +4301,7 @@ sum over disjoint factor-16 encounter scales. Pinned Lean kernel check and #prin
 ### W1 — 2026-12-25 21:57 UTC
 
 sharp actual per-scale crossing estimate for oscillatory profile. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+physical inverse-distance endpoint Hilbert-Schmidt majorant. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
