@@ -1562,3 +1562,6 @@ Uniform two-ball signed kernel lower bound for the actual Vlasov encounter; cons
 
 ### 2026-12-25 17:43 UTC — W2 Dense: TwoBallVolume
 Exact crossing-box volume with independent small velocity balls and fixed position aperture; gives the ξ⁶ factor. Pinned Lake and standard-only axiom audit passed.
+
+### 2026-12-25 17:43 UTC — W2 Dense: TwoBallCrossings
+Pull back the disjoint crossing slices in the actual Vlasov frame. The weighted mass of their union is bounded below by the exact t ξ⁶ r² scale. Pinned Lake and standard-only axiom audit passed.
