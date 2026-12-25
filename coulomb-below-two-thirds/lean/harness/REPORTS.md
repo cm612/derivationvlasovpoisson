@@ -3026,3 +3026,7 @@ Integrates Team C’s exact out_o_hat_tail; this tail is no longer conditional o
 ### W2 — 2026-12-25 16:53 UTC — translated exterior near
 
 Discharges the near field with Team C’s out_o_hat_near using the previously proved exact W2 propagation partner; only the exterior matrix remains explicit in this wrapper. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
+
+### W2 — 2026-12-25 16:58 UTC — complete exact `hat_tests` proof, no added hypotheses
+
+In `ChaosF.Section7.Proofs.HatTestsFinal`, the single closing term for the frozen node is `ChaosF.Proofs.w2_hat_tests_proof P Bs T pad Cf cf χ hP hχ κ a hκ ha Cl ml Ct mt`. Its result statement is byte-identical to `SignedNodes.hat_tests`; `SignedNodes.lean` was not edited. The last premise is discharged by Team C's `out_o_hat_matrix` using W2's checked translated partner estimate at its exact confidence. One deletion union and one common constant give all fields. Normal pinned build: 13404 jobs; `#print axioms` on the closing term lists only propext, Classical.choice, Quot.sound. No force-push, PR or main edit. Team A can import the module and use the term unchanged.
