@@ -2364,3 +2364,7 @@ mid_N8_DA_actual specializes the full D A discrepancy assembly to the ACTUAL imp
 ### Dot P — 2026-12-25 23:54 UTC — N8: true weighted shifted difference first row
 
 mid_N8_weighted_difference_row integrates the actual covector difference along its complete velocity chord against an arbitrary measurable nonnegative force weight. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:55 UTC — N8: marked force and missing-means difference sum
+
+mid_N8_marked_difference_sum integrates both marked j-force and missing mean difference terms against the actual shift, exact N cancellation and first weighted row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
