@@ -2679,3 +2679,9 @@ The physical positions of all lattice support cells stay in one compact ball, us
 ### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseLogAtTop
 Along the exact supported sparse sequence, t log m diverges for every fixed positive observation time. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/SparseFisherErrorBudget
+The chosen original-N mesh keeps both the m⁶ population error and the m²⁴/N mixture error bounded. Pinned Lake build and standard-only axiom check passed.
+
