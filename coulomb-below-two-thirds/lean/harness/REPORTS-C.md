@@ -1135,3 +1135,7 @@ Part B, VarSup/OperatorBound. Coordinator varSup_operator_bound hf D hα. For an
 ### 2026-12-25 17:35 UTC — Integrate a pointwise density derivative in time and space
 
 Part B, VarSup/TimeL1. C2 varSup_time_L1 assumes measurable derivative, pointwise FTC hypotheses and integrated derivative bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
+
+### 2026-12-25 17:35 UTC — Bound the product density distance by the one particle distance
+
+Part B, VarSup/TensorDist. C1 varSup_product_prob N hf hm and varSup_tensor_dist N hf hg hm hn under positive measurable probability densities. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next C1–C6 and coordinator time modulus and information estimates. No closure of the frozen variant theorem yet.
