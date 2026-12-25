@@ -3973,3 +3973,7 @@ Actual inverse bracket ratio at most 21/20 on a common short interval under forc
 ### W1 — 2026-12-25 20:34 UTC
 
 Uniform K_N field amplitude, differentiability and time-continuous Jacobian from weighted C1 class. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:34 UTC
+
+Actual flow exists, measure-preserving, and transport closes weighted C1 ball with factors two and four, at a common time. Lean checked with only three standard axioms. Actual finite variant ensemble still open.
