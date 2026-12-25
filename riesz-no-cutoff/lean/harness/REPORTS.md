@@ -1372,3 +1372,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 18:00 UTC — actual global A identification and measurable-integrand interface
 
 MidActualAClamped.lean defines actual physical centered R and triangular A with globally clamped time arguments. `mid_A_clamped_eq_N2` proves exact equality for s∈[0,T], 0<L≤1, so no replacement of the impulse or its centering. After three timed-out attempts at joint raw-kernel composition, `mid_annulus_mean_clamped_of_measurable` and `mid_A_clamped_of_measurable` explicitly isolate the two measurable integrands whose joint measurability remains to prove; the parameter integration itself is checked. All five declarations compile and standard axioms.
+
+### Dot P — 2026-12-25 18:02 UTC — N4 exact scalar shifted-p row
+
+MidScalarChord.lean proves the full scalar velocity chord (no displacement smallness), its norm bound, and `mid_scalar_translated_difference_row`: ∫_j |p(i+t,j)−p(i,j)|²≤‖t‖² G² from the first velocity derivative row. This is the actual full Z-kernel prerequisite. Three declarations, strict compilation and standard axioms.
