@@ -2798,3 +2798,9 @@ Restrict rescaled joint fourth derivatives to original parameter and fixed phase
 ### W1 — 2026-12-25 20:04 UTC
 
 Reverse clock on actual path differentiates to precisely signed force and reindexes timed jets. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveInitialGram
+Identifies the normalized lattice initial Fisher matrix with the same centered L2 bump Gram used by the uncut comparison. Pinned Lake build and standard-only axiom check passed.
+
