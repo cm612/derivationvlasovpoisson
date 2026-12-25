@@ -1173,3 +1173,7 @@ Only the public import of OutOFinal and the body of out_tests changed. No extra 
 ### 2026-12-25 17:43 UTC — Integrate the initial product rate against the singular field
 
 Part B, VarSup/RateIntegral. C1 varSup_rate_integral hα hf hd N hN C hr, given positive C¹ density and spatial row control. Local 450000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Obtain a common product envelope from zeroth order decay
+
+Part B, VarSup/DecayEnvelope. Coordinator varSup_decay_envelope C hC for all positive functions with the given decay constant. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
