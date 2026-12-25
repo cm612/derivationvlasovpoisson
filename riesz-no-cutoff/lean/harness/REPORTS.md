@@ -1772,3 +1772,7 @@ Strict Lean, standard axioms: `mid_clm_chord_envelope` constructs the exact join
 ### Dot P — 2026-12-25 20:32 UTC — N4 shifted difference single projection assembly
 
 Strict Lean, standard axioms: `mid_shifted_difference_single_of_rows` gives exact (R M/N)² for both single projections with actual-shaped A/N shift, product rows R, and Hessian norm M2 row M.
+
+### Dot P — 2026-12-25 20:33 UTC — N4 actual shifted-difference single projections
+
+Strict Lean and standard axioms: `mid_shell_shifted_single` proves both actual shifted-difference single projections for true shlP gradient, true n2A/N, and true A or LU impulse. Rate C L J² B^(2d) M/N before division by L. Only exact M3 second-gradient derivative regularity and row remain explicit; all A/U products, measurability, finite gradient bounds are discharged.
