@@ -1246,3 +1246,7 @@ checked dyadic rounding and posterior width for polynomial and log/log-log scale
 ### W2 — 2026-12-25 16:43 UTC — FiniteDataGrid
 
 select one finite datum and both reference laws from a summable time-grid bound. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — FinitePolynomial
+
+derive the exact fixed finite conclusion from the polynomial affinity estimate and its explicit regularity input. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
