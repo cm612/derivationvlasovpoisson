@@ -1035,3 +1035,7 @@ Part B, VarSup/PosteriorLarge. varSup_posterior_largeN (postα := α) c C Cstar 
 ### 2026-12-25 17:13 UTC — Extend the full posterior lemma to general Riesz exponents
 
 Part B, VarSup/Posterior. varSup_posterior (postα := α) c C hc hC proves both branches of the posterior lemma with IsRieszParticleFlow α S in place of the Coulomb specialization. Adapted PosteriorHeadline without editing the frozen lemma. Local 550000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
+
+### 2026-12-25 17:13 UTC — Resample one coordinate in the infinite parameter law
+
+Part B, VarSup/Resample. C6 proved varSup_update μ j by finite cylinders. The background remains the full product space. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
