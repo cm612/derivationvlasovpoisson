@@ -3621,3 +3621,8 @@ Build the supported grid on a subsequence where t log N grows. Source 03423447 p
 ### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortSparseCoulombBlocks
 Retain the actual Fisher bound at the variable observing time. Source 6e768ccc passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
 
+
+
+### 2026-12-25 22:03 UTC — W2 Part B: InfoGram/ShortUpperSelection
+Select one datum by summability for both reference choices. Source 63bdf828 passed direct pinned 19954-job verification and isolated Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the source. Frozen statements unchanged.
+
