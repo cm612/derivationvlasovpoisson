@@ -3180,3 +3180,8 @@ A single physical phase-time neighborhood works for all oriented initial score p
 ### 2026-12-25 20:47 UTC — W2 Part B: Dense/PhysicalRetainedGrid
 Both crossed and same-group lattice bounds hold on the same genuine uncut propagator with explicit uniform constants. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:48 UTC — W2 Part B: Dense/CanonicalSparseMixture
+The optional mixture changes the exact Fisher matrix by a vanishing Hilbert–Schmidt error on the same original-population sparse sequence. Pinned Lake build and standard-only axiom check passed.
+
