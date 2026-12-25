@@ -2745,3 +2745,9 @@ Differentiates the actual normalizing partition and gives the centered bump scor
 ### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/LogQuotientFrechet
 A uniform vanishing Volterra defect proves a genuine Fréchet derivative, not just convergence for fixed directions. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:06 UTC — W2 Part B: InfoGram/LogQuotientVolterraResidual
+The exact two-profile characteristic identity has an explicit short Volterra residual from the true uncut force quotient. Pinned Lake build and standard-only axiom check passed.
+
