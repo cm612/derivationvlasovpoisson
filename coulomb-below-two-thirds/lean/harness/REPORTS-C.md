@@ -870,3 +870,19 @@ Part B, ProofsB/VarSup/Cycle.lean. `varSupCycle_le μ A B C D ha hb hc hd U R ha
 ### 2026-12-25 16:40 UTC — Integrate the three consecutive time singularities
 
 Part B, VarSup/Weight and TimeWeight. `varSupWeight_chain α T hα hT` gives finiteness on [0,T]⁴ for the three consecutive factors of exponent −α/3. The proof uses α/3 < 1, uniformly bounds the integral at one time and iterates. No open inputs, default heartbeats. Strict slot compilation and axioms passed with propext, Classical.choice and Quot.sound. C6 next Tonelli expansion, C4 velocity estimate, C3 translated five-label test. No statement issue.
+
+### 2026-12-25 16:41 UTC — Close the translated tail and reduce the near field to the W2 partner estimate
+
+The translated tail is unconditional via `w2_hat_on_to_assembly (out_o_hat_tail P hP Bs T pad Cf cf κ a χ hχ hκ ha)`. Near uses `w2_hat_on_to_assembly (out_o_hat_near P hP Bs T pad Cf cf κ a χ hχ hκ ha (w2_hat_prop_partner P hP Bs T pad Cf cf κ (a+1+1) hκ (by linarith) χ hχ))`. The partner input is explicit on this branch. Its exact query is out_o_hat_Partner κ. W2 integration check running separately. Files OutOHatDirectCover (600000), DirectClass (700000), DirectDegree, DirectSum, Direct, Grep, RepeatPos, RepeatBound, RepeatEvent, RepeatIndex, RepeatSecond, Near, NearField, all with OutOHat prefix. All slot builds and axiom checks passed with only propext, Classical.choice and Quot.sound. No statement issue. C3 finishes five labels, coordinator matrix assembly, C2/C4/C6 Part B velocity separation, integral and Tonelli, C1/C5 next Part B.
+
+### 2026-12-25 16:42 UTC — Bound the time-dependent cycle by a product of three singular weights
+
+Part B, VarSup/CycleBound. `varSupCycle_bound h hs ht hu hv` uses the explicit VarSupRows assumptions on a symmetric kernel. Three rotations allow the smallest of the three inverse time powers to be used. The cube identity also holds on the diagonal in the extended nonnegative reals. Default heartbeats, strict slot and axioms passed with propext, Classical.choice and Quot.sound. No open node used. C2/C4 velocity estimates, C6 expansion, coordinator checks integration.
+
+### 2026-12-25 16:42 UTC — Expand the averaged cycle into four time integrals
+
+Part B, VarSup/CycleExpansion. `varSupCycle_expand μ ν K hK` and `varSupKernel_integral_meas ν K hK` for jointly measurable nonnegative kernels with s-finite measures. No open assumptions beyond these parameters. Default heartbeats. Strict slot build and axioms passed with propext, Classical.choice and Quot.sound. C6 completed expansion, coordinator checks its application, C2/C4 velocity estimates.
+
+### 2026-12-25 16:43 UTC — Integrate the four-edge cycle on the whole time interval
+
+Part B, VarSup/CycleFinite. Under VarSupRows μ K α T R, 2 < α < 3, 0 < T and R finite, `varSupCycle_finite h hα hT hR` proves finiteness for the time-integrated kernel. The physical row and product estimates are still needed. Default heartbeats. Strict slot compilation and axiom checks passed with propext, Classical.choice and Quot.sound. Coordinator converts the bound to IsHilbertSchmidtKernel. C2/C4 velocity estimates.
