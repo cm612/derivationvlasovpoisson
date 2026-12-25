@@ -23,7 +23,7 @@ theorem signed_restore_bw_suffix_le {F : Pred} {N : ℕ} (L : Restart N) (Zh : C
 unshifted data used by every conditional spatial probe. -/
 theorem signed_restore_probe_row_sum {F : Pred} {N : ℕ} (L : Restart N) (Zh : Config N)
     (ξ : Fin N → Pos) (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf A Λ : ℝ)
-    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) (hL : L.Ok F Λ)
+    (h : F.Setup L.I.a P Bs T pad Cf cf N) (hP : F.P.Ok) {ΛL : ℝ} (hL : L.Ok F ΛL)
     (S : Finset (Fin N)) (hS : F.Coarse L.I.a Zh A Λ S) (i j : Fin N) (hi : i∈S) (hj : j∈S)
     (hexp : Real.exp (max 1 Cf*scTau N) ≤ 2) (hξ : ∀ k, ‖ξ k‖ ≤ 1)
     (hR : 0< scRf N) (hτ : 0< scTau N)
