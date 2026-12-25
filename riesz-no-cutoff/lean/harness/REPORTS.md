@@ -946,3 +946,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — independent strict rebuilds of all submissions, strict production compilation, and full `lake build RieszChaos` after the latest `omm/main` merge: 19599 jobs. No frozen statement changed.
 - These are support results, not closure of `exists_continuousLimitModel`. Its remaining analytic inputs are a uniform two-endpoint HS modulus for `A_t` and time regularity of `m(A_t)`; the comparison and KC layers then supply the required scalar continuous modification.
 - `smy32832y/m7` accepted for KC; the other seven members continue E3/E4/S1/S2/N1/N2/strong-profile work.
+
+
+## 2026-12-25 — N1 midpoint transport algebra CLOSED
+
+- Branch/code: `team-b/main` `be38187260fa75077112c5c0c89e434049101d10`.
+- Proved the moving weighted-interval FTC and `D0P_impulseA_eq(_on) : D_0 A = U - R_{ik}`, the Newton/Vlasov pair-kernel chain rules, the shifted-velocity decomposition with the `-t·∇_{x_i}p^+` term, `mid_algebra_identity`, and `mid_algebra_identity_sum` over ordered distinct triples (TeX 1051–1066). The seven modules are under `ProofsB/N1/`, all below 450 lines.
+- Checks — independent clean rebuild with both strict options, production compilation after qualifying only the import paths, and full `lake build RieszChaos` after the latest `omm/main` merge: 19613 jobs. All 49 public declarations use only standard axioms; the root algebra/FTC declarations print exactly `[propext, Classical.choice, Quot.sound]`. No forbidden declarations and no frozen statement change.
+- N1 is closed; N2 and the later midpoint estimates remain separate, and `lemma_mid` is not claimed. The remaining regularity inputs are explicit differentiability/continuity hypotheses, not new analytic bounds.
+- `smy32832y/m1` accepted. Its replacement `smy33y0yy` takes the 14:22 priority of a uniform two-endpoint HS modulus for `A_t`; the trace-log job `smy32tjjn` continues separately.
