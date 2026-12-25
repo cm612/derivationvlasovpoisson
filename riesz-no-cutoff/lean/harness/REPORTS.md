@@ -986,3 +986,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:04 UTC — dimension-free relative log jets
 
 `w1_relative_partition_log`: for a positive C³ partition, normalize by its value at the differentiated point, then apply the composition derivative bound to log at 1. The explicit constant `w1RelativeLogConstant` is a scalar independent of the parameter dimension. Strict Lean check and axiom check: only propext, Classical.choice, Quot.sound. Next: actual initial parameter-log bound.
+
+### W1 — 2026-12-25 17:07 UTC — eq:param-der for the actual initial datum
+
+`w1_perturb_initial_param` proves the exact `paramLogDerivativeBound` for `w1PerturbDatum` on the doubled closed box, including unique differentiability, parameter C³ regularity and every coordinate third-order bound, uniformly in m, ell, L and frozen parameters. The operator-norm estimate is stronger than the coordinate estimates; no dimension factor is introduced. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Nonlinear evolution and qt bounds remain open.
