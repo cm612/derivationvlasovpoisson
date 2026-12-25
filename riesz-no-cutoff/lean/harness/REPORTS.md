@@ -2232,3 +2232,7 @@ mid_primitive_joint_reg proves actual shell primitive joint C¹ by checked M4. L
 ### Dot P — 2026-12-25 23:31 UTC — N8: exact conditional force budget in nonnegative integrals
 
 mid_force_norm_budget and mid_force_lintegral_budget isolate the pointwise and integration algebra of the three missing means and complementary force. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:31 UTC — N9: physical annulus chain bound for arbitrary domain
+
+mid_annulus_chain_bound_general extends the checked cutoff chain rule to any normed real domain, including both full phase marks. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
