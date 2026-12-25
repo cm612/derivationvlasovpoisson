@@ -1002,3 +1002,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:12 UTC — exact conditional finite-datum assembly
 
 `w1_perturb_existence_of_phase_bootstrap` closes `W1PerturbExistence M C` from the precisely stated `W1PhaseBootstrap M C`: spatial C^M propagation, uniform rapid derivative decay, and Lipschitz score for the actual short-time solution. This is an explicit hypothesis, not an axiom or proof of the missing bootstrap. All remaining assembly (choice of solutions over box, exact particle flow, field Lipschitz, positivity/mass and score bounds) compiles with standard axioms only. The existing Part A chain reaches C² for a globally classical solution, while Part D's example ladder reaches C⁴ for its specific initial datum; neither gives the required arbitrary M for the clamped local solution, so the remaining step must be an order-uniform ladder.
+
+### W1 — 2026-12-25 17:14 UTC — weighted transport at arbitrary finite order
+
+`w1_weighted_transport` proves propagation of every polynomial weight and all derivatives through M from bounded positive-order inverse-flow jets. `w1_flow_weight_comparison` obtains the needed bracket ratio from the actual ODE using Gronwall and the compact zero trajectory. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This reduces phase rapid decay to flow jets, without an extra decay assumption on the evolved density.
