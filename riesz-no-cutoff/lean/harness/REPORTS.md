@@ -2206,3 +2206,8 @@ The uniform positive Coulomb encounter theorem now applies directly on the physi
 ### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/InitialGridCount
 The geometric cube count uses only the initial measure and not a positive long-time profile horizon. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: InfoGram/InitialGridMass
+The bump mass lower bound uses only the actual initial density cap and no long-time hypothesis. Pinned Lake build and standard-only axiom check passed.
+
