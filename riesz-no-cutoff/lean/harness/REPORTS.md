@@ -1708,3 +1708,7 @@ Strict Lean and standard axioms: `mid_pair_velocity_reg` obtains all slice diffe
 ### Dot P — 2026-12-25 20:07 UTC — N4 actual primitive regularity discharged
 
 Strict Lean, standard axioms: `mid_primitive_reg_bound` now discharges the actual shlP slice differentiability, joint measurability, derivative measurability and finite fixed-cutoff uniform derivative bound. Previous elaboration blocker resolved by opaque generic pair adapter and generalize.
+
+### Dot P — 2026-12-25 20:08 UTC — N4 actual primitive second row
+
+Strict Lean, standard axioms: `mid_primitive_second_row` obtains actual shlP row integrability and real squared bound (C sqrt(h) r^d)² directly from checked M1. Opaque generalization resolves earlier elaboration blocker.
