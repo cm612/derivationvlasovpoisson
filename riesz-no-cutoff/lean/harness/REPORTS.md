@@ -2316,3 +2316,8 @@ An almost-everywhere pointwise parameter score equation identifies the score wit
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortPropagatorNorm
 The short-interval propagator has the uniform exponential bound from a uniform generator norm. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenRiemann
+The Schatten-4 Duhamel Riemann sums require only the true short-interval bounds. Pinned Lake build and standard-only axiom check passed.
+
