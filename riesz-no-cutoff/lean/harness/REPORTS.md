@@ -1046,3 +1046,7 @@ Ported the checked generic Part D jet algebra into the InfoData namespace. The c
 ### W1 — 2026-12-25 17:29 UTC — weighted initial Hölder jet and transport ratio
 
 `w1_phase_weight_slow`, `w1_phase_weight_flow`, `w1_initial_weighted_holder` prove slow variation of the exact reciprocal X_r weight, its inverse-flow comparison, and all weighted half-Hölder jets of the actual initial datum up to M+9 from the existing rapid bounds. Standard axioms only. The complete arbitrary-order phase ladder now compiles locally; pushing its dependencies one file at a time.
+
+### W1 — 2026-12-25 17:30 UTC — gain-one Coulomb field step
+
+`w1_field_gain` converts a C^r profile with the manuscript's weighted derivatives and top half-Hölder bound to joint-in-time C^{r+1} Hölder jets of the actual Coulomb field on the physical window. This uses `kernelConv_next`, the explicit velocity integral bounds and `jet_of_holder_uniform`. Checked with three standard axioms. It is the final dependency of the complete phase ladder already verified locally.
