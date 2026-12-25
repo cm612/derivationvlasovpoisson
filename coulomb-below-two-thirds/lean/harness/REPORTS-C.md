@@ -946,3 +946,7 @@ Part B, VarSup/Schur. C4 proved varSup_schur μ P Q hp hq hs R hr with the exact
 ### 2026-12-25 16:57 UTC — Prove the Hilbert–Schmidt square of the integrated Vlasov kernel
 
 Part B, VarSup/FrameSquare. varSup_frame_square_HS hf hΦ hα uses only BaseProfile α T f, IsVlasovFrame α T f Φ and 2 < α < 3. For some δ ∈ (0,T] and every 0 < t ≤ δ the ordinary real convolution of the TeX P against f₀ is a Hilbert–Schmidt kernel. Independent audit checked the exact two real time integrals and intermediate phase integral. This closes the P² estimate of TeX 2917–2954. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
+
+### 2026-12-25 16:58 UTC — Sum a family with geometrically decaying second moments
+
+Part B, VarSup/Series. C2 proved varSup_series ν F hm B hB hb using an increasing family of partial sums with uniformly bounded second moments. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. Default heartbeats. Next higher-degree remainder and fixed-data extraction. No claim on the full supercritical node.
