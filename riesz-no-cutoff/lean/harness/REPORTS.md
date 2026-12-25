@@ -2131,3 +2131,8 @@ Expose the verified two-time convolution on an exact interval from the free-tran
 ### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalFrameIntegral
 Derive the exact logarithmic anchor budget on any interval with the checked convolution. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalSevenPower
+Integrate the same-group velocity volume without requiring a long-horizon profile. Pinned Lake build and standard-only axiom check passed.
+
