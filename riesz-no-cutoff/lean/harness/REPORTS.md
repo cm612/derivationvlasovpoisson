@@ -3560,3 +3560,8 @@ Exact source b557b1f9 passed the fresh isolated pinned 19366-job build and separ
 ### 2026-12-25 21:45 UTC — W2 Part B: exact theorem_variant_tv ready to wire
 Closing term: `exact RieszChaos.ProofsB.variant_tv_proof χ hχ α ρ hα_range hρ_nonneg hα_lim hρ_lim`. Lean definitionally compares the full frozen theorem type to this declaration. The exact source blob 5644e954d22a6031ef31e3716bd1ee497390dbbe passed a fresh isolated pinned Lake build (19,882 jobs, exit 0) and an independent Lean axiom audit: propext, Classical.choice, Quot.sound only. No sorry, admit, axiom or unsafe in the proof source. One common smooth initial datum, true variant Vlasov profiles and Newton flows for every N≥2, and both references on one subsequence. Uses qualitative kernel convergence by selecting a fixed Fisher block before each large N; no extra convergence-rate hypothesis. Frozen VariantPower.lean untouched; no import added to the root.
 
+
+
+### 2026-12-25 21:46 UTC — W2 Part B: fixed-distribution uniform Coulomb blocks
+Returning to the explicit inputs of `theorem_fixed_distribution`. For the same canonical grid, eventually in the mesh the spectrum and full-particle pure Fisher separation hold uniformly for all t in [T/2,T]. Choose the physical-grid and error thresholds at T/2. Exact source 9f138bbf passed pinned Lake (19688 jobs) and its separate standard-only axiom audit. Frozen statements untouched.
+
