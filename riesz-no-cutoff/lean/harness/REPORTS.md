@@ -1428,3 +1428,7 @@ MidIndependentVisit.lean generalizes the checked N2 fibre proof to independent i
 ### Dot P — 2026-12-25 18:26 UTC — genuine integrability for weighted shell sums
 
 MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves `mid_ball_impulse_weighted_integrable` against any initial force center on the Vlasov law. Direct global measurability of the unweighted parameter integral timed out repeatedly at the swap definitional equality; using physical product integrability instead avoids it, and is exactly the interface needed for finite weighted shell sums. Both declarations strictly checked, standard axioms.
+
+### Dot P — 2026-12-25 18:28 UTC — translated enlarged-shell weighted sum
+
+`midEnlargedImpulse` and `mid_enlarged_impulse_weighted` (MidEnlargedImpulse.lean) give the actual enlarged-ball dyadic impulse (double outer radii and exact amplitude 4^α), integrable against arbitrary initial force and bounded by C J B^(4−2α), where J=shellJ B c. This supplies the sharp B^(2d) cost with d≤2−α; only J (already N^η uniformly) remains. No modification to Team B's N2 files. Strict build, standard axioms.
