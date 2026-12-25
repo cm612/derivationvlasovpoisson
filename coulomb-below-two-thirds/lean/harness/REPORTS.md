@@ -2982,3 +2982,7 @@ Repaired and rebuilt W1's translated near/repeated handoff with the original imp
 ### W2 — 2026-12-25 16:38 UTC — validate W1 handoff W1HatNearEventAll
 
 Repaired and rebuilt W1's translated near/repeated handoff with the original imports and frozen definitions. This source is part of the 12236-job pinned ordinary build; the complete handoff axiom audit of 50 declarations gives standard axioms only. One source per fast-forward push. The compact common witness already awaits only translated OutTests.
+
+### W2 — 2026-12-25 16:47 UTC — validate W1 handoff W1HatWindowCounts
+
+Repaired and rebuilt W1's translated near/repeated handoff, preserving its statements and dependencies. Pinned normal build completed 12236 jobs; all 50 handoff declarations passed the standard axioms audit. The compact translated proof is already on dot/w2; the parallel handoff is being delivered in dependency order.
