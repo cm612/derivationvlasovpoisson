@@ -1008,3 +1008,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:15 UTC — N3 local finite difference
 
 `mid_regKernel_local_difference` in MidKernelDifference.lean controls the true regularised kernel finite difference at any radius r≥c by D |x|^{-1−α}|y−x| when |y−x|≤c/2, supported on |x|≥c/2. The cutoff transition is included, and constants are uniform. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:17 UTC — N3 velocity cutoff variation
+
+`mid_velocity_cutoff_difference` in MidVelocityCutoff.lean proves |χ(|W'|/ν)−χ(|W|/ν)|≤M|W'−W|/ν uniformly in ν, using the derivative on the compact transition interval and nonexpansive clipping. Strict Lean build and standard transitive axioms. The spatial and velocity finite-difference ingredients are now available separately.
