@@ -17,6 +17,7 @@ public import RieszChaos.ProofsB.RowBound
 public import RieszChaos.ProofsB.ExactCoulombLeadingLimits
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.FinalProjection
+public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.ProofsB.SoftShellClose
 public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftFlowTransport
