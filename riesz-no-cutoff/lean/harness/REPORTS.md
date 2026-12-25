@@ -3029,3 +3029,9 @@ Proves the needed lag convolution bound on the clamped auxiliary flow without ex
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalMeasure
 The two-time radial upper bound transports the actual density only at the earlier physical time. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/DiagonalPhysicalScore
+Carries the physical-measure radial upper bound into the true regularized diagonal kernel estimate. Pinned Lake build and standard-only axiom check passed.
+
