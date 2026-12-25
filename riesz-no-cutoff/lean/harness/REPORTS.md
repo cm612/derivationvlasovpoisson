@@ -3165,3 +3165,8 @@ The genuine nonlinear coordinate derivatives coincide with the uncut propagator 
 ### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalInitialScore
 The normalized canonical active lattice has precisely the centered bump score, including on the doubled-box faces. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:44 UTC — W2 Part B: Dense/CanonicalActiveGrams
+Both actual canonical pure Fisher matrices are the exact initial and evolved centered-bump Grams. Pinned Lake build and standard-only axiom check passed.
+
