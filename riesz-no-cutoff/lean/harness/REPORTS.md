@@ -1556,3 +1556,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:11 UTC — actual instantaneous physical derivative first rows complete
 
 `mid_actual_raw_derivative_rows` is now fully unconditional: both first rows of the actual pulled-back first-mark velocity derivative norm are integrable and bounded by C(J+1)(u B^d+ν² B^(1+d)), with no extra hypotheses or power loss. The second-mark derivative follows from antisymmetry. The persistent wrapper defeq timeout was solved by explicit measurable pair-section composition. Strict build and standard axioms. Earlier failed drafts are not committed.
+
+### Dot P — 2026-12-25 19:12 UTC — fixed-cutoff derivative domination for differentiation
+
+`mid_raw_derivative_uniform` proves the global cutoff-dependent supremum C(c^(-1−α)+ν⁻¹c^(-α)) of the actual raw velocity derivative. It is used only for dominated differentiation under integrals at fixed parameters, never for the sharp analytic row rate (already proved separately). Strict build, standard axioms.
