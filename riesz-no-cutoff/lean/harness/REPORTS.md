@@ -3435,3 +3435,8 @@ Extracts pure Coulomb Fisher blocks on an arbitrary short horizon. Pinned Lean b
 ### 2026-12-25 21:33 UTC — W2 Part B: VariantSub/JointFamilyParameterLimit
 The exact source blob e53f251bf7505597d2c8485608a8edaa14e50377 passed a fresh isolated pinned Lake build (exit 0, 7168 jobs); scan finds no sorry, admit, axiom or unsafe. Separate Lean audit of variant_joint_family_parameter_limit reports only propext, Classical.choice, Quot.sound. Earlier shared build logs concerned different files, not this declaration. Adds only the verified proof and report on dot/w2.
 
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/JointSmoothProfiles
+Exact source blob a9e83ea4 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
