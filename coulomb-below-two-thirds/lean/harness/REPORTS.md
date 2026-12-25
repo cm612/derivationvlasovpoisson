@@ -2760,3 +2760,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 `w2_hat_partner_far` proves the two/three-label far test with one deletion set and no fixed power loss. The descending fine shell is used at 2κ and costs only a factor four in the count. Pinned Lean build and standard-only transitive axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:22 UTC — join the translated near and far partner tests
+
+`w2_hat_partner_bound_join` combines the two weighted price bounds without changing the tuple incidence budget. Pinned Lean build and standard-only transitive axiom audit passed.
+
