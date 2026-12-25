@@ -1042,3 +1042,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_oscillatory_score` gives a positive order-one transverse component on the opposite cosine slices, with perturbation 2E+2Ld. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — restore the frequency in the local encounter gain
+
+`infoGram_encounter_gain` gives L/(16 Wmax r) for the kernel with the bounded additive field error explicit. Pinned Lean build and transitive standard-axiom audit passed.
+
