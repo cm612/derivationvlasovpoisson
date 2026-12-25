@@ -2196,3 +2196,8 @@ The actual short frame has velocity drift at most the field bound times elapsed 
 ### 2026-12-25 19:19 UTC — W2 Part B: Dense/ShortEncounterMotion
 The transverse encounter kinematic and trajectory estimates use the true observation interval alone. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/UniformEncounterCore
+The uniform positive Coulomb encounter theorem now applies directly on the physical short strip; the old interface is preserved. Pinned Lake build and standard-only axiom check passed.
+
