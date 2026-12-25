@@ -689,7 +689,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The submission was returned as incomplete so work continues on the remaining `ExactCoulombTruncatedShellHSBound`; this commit is supporting infrastructure, not a headline closure.
 
 
-## 2026-12-24 — `exists_adjointRepresentative` CLOSED
+## 2026-12-25 — `exists_adjointRepresentative` CLOSED
 
 - Branch/code commit: `team-b/main` `0115900f498433a741f13573692e4136619a70da`.
 - CLOSED the frozen root directly by `ProofsB.exists_adjointRepresentative_proof hα1 hαmax hbase hstrong D φ`. The `AdjointRepresentative` structure moved verbatim to `ProofsB/AdjointRepDefs.lean`; the frozen statement is unchanged.
