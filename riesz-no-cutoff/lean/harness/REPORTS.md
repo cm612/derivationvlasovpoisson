@@ -2341,3 +2341,50 @@ The adjoint covariance error has order t² in Hilbert–Schmidt norm on the shor
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenFromComposition
 The physical composition kernel majorant gives the uniform Schatten-4 generator bound with only the initial probability measure. Pinned Lake build and standard-only axiom check passed.
 
+### W1 — 2026-12-25 — first variation with fixed parameter
+
+`w1_fixed_parameter_first_comp` isolates the large parameter derivative of the previous field on the fixed identity/projection, while the unknown first flow derivative is multiplied only by the spatial derivative. `w1_fixed_parameter_partial_deriv` identifies that coefficient as the actual phase derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound. This is the first-order case of the nonlinear ODE-first jet ladder.
+
+### W1 — 2026-12-25 — differentiated backward flow integral
+
+`w1_parametric_integral_jets` is the exact dominated-derivative formula for any measure, and `w1_backward_jet_integral_le` differentiates the backward integral equation and bounds the actual kth jet before taking a phase/terminal supremum. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint scaled initial potential jets
+
+`w1_perturb_joint_potential_jets` proves uniform joint phase and parameter positive jets through order four on the enlarged reserve box, in p=m^9 η coordinates, independent of m and parameter dimension. Anchoring the phase potential at the base parameter makes the mixed affine term cost only the small scaled covector norm. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint weighted marginal derivative estimates
+
+`w1_joint_density_jets` integrates actual joint parameter/phase derivatives with the X_r weight and bounds each marginal jet linearly in its same-order weighted bound, uniformly in parameter dimension. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint Coulomb field derivative estimates
+
+`w1_joint_kernel_jets` differentiates the actual Coulomb convolution in joint parameter/position variables; weighted marginal bounds imply each field derivative linearly at the same order, without a derivative loss. Includes uniform weighted kernel integral and local domination. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — joint normalized initial log jets
+
+`w1_perturb_joint_log_jets` proves all positive joint phase/rescaled-parameter log derivatives through order four, including the true normalizing partition, with a constant independent of m and ell on the enlarged reserve box. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — exact weighted joint initial datum jets
+
+`w1_perturb_joint_initial_jets` proves weighted X_r derivatives of the exact normalized initial perturbation in rescaled p=m^9η joint phase/parameter variables, r≤4, all reserve parameters, uniform in m, ell and frozen blocks. All initial inputs of the ODE-first Picard joint-jet estimate are now discharged. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — backward Gronwall and primitive majorants
+
+Backward variational integral Gronwall on each fixed-terminal path; continuous scalar majorants constructed recursively and bounded uniformly in Picard rank. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — quantitative backward derivative bounds
+
+Quantitative top-order and first-order backward path jet estimates from the differentiated equation, with previous iterate jet as inhomogeneous source. First-order spatial-derivative coefficient uses constant parameter coordinate. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — weighted top-order pullback bound
+
+Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a constant normalization at the image point, plus weighted first derivative composition. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — continuous timed jets for ODE library
+
+`w1_timed_jetH_zero` converts actual joint time-continuous bounded jets into the ODE library JetH at index zero, requiring no spare derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — open-domain timed jet composition
+
+`w1_open_jet_precomp_zero` handles time-dependent joint jets on open domains by composition with a smooth map landing inside, suitable for local fixed-parameter flow regularity. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
