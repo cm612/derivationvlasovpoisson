@@ -3135,3 +3135,8 @@ Within-coordinate finite quotients of the true characteristic log identity conve
 ### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/ShortPointwiseScoreEqWithin
 The true short-time characteristic log identity differentiates even at closed parameter faces. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:42 UTC — W2 Part B: InfoGram/CoordinateForceDerivative
+The exact coordinate tangent has zero mass and produces the actual differentiated Coulomb field. Pinned Lake build and standard-only axiom check passed.
+
