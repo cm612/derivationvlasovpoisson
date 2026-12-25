@@ -4237,3 +4237,7 @@ integrability of weighted phase-space domination for actual variant. Pinned Lean
 ### W1 — 2026-12-25 21:52 UTC
 
 large-N posterior affinity for general volume-preserving flow. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:52 UTC
+
+full posterior affinity theorem, both references, for general measurable invertible volume-preserving transport. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
