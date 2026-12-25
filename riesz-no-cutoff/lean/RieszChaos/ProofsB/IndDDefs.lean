@@ -5,6 +5,7 @@ public import RieszChaos.ProofsB.IndA0
 public import RieszChaos.ProofsB.IndA3
 public import RieszChaos.ProofsB.IndS
 public import RieszChaos.ProofsB.IndAPi
+public import RieszChaos.ProofsB.ShlDefs
 
 @[expose] public section
 
@@ -17,7 +18,7 @@ Definitions used by the algebra and the bounds of the decomposition of the resid
 * `ind_g`: the velocity-gradient functional `g(z,z') : Pos →L ℝ`, `w ↦ ∂_{z} p(z,z')(0,w)`;
 * `ind_Kin`, `ind_Kout`: the sharp cut `K 1{|x| ≤ b}` and `K 1{|x| > b}` of the Riesz kernel;
 * `ind_kin`, `ind_kout`: their centred versions `κ(x,x') = K(x-x') - ∫K(x-y) dμ(y)`;
-* copies of `shlP`, `shlHint`, `shlGrad`, of the hypotheses `IndM1`, `IndM2`, `IndM3`, of the
+* the hypotheses `IndM1`, `IndM2`, `IndM3`, of the
   target `IndTarget` (with `s ∈ Icc 0 T`), and of the outer bound `IndOuter` (proved in
   `IndE*`, taken as a hypothesis by `ind_independent_thm`).
 
@@ -30,23 +31,6 @@ open scoped InnerProduct InnerProductSpace
 namespace RieszChaos.ProofsB
 
 open RieszChaos RieszChaos.Proofs
-
-/-- The triangular average `p_r` of the shell kernel, started at time `s` (TeX eq:lag). -/
-noncomputable def shlP (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
-    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) : Phase → Phase → ℝ :=
-  micTriKernel T h (shellSymmetrisedKernel α χ r f) Φ s
-
-/-- `∫_0^h b_{s+u,r}(Φ z, Φ z') du = h · b̄_r` (TeX eq:lag). -/
-noncomputable def shlHint (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
-    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) (z z' : Phase) : ℝ :=
-  ∫ u in (0 : ℝ)..h,
-    shellSymmetrisedKernel α χ r f (micClamp T (s + u))
-      (Φ (micClamp T (s + u)) s z) (Φ (micClamp T (s + u)) s z')
-
-/-- The velocity derivative of `p_r(·, zj)` in the first variable, as a norm (TeX `|g_{ij}|`). -/
-noncomputable def shlGrad (T h α : ℝ) (χ : ℝ → ℝ) (r : ℝ) (f : ℝ → Phase → ℝ)
-    (Φ : ℝ → ℝ → Phase → Phase) (s : ℝ) (zi zj : Phase) : ℝ :=
-  ‖fderiv ℝ (fun w : Pos => shlP T h α χ r f Φ s (position zi, w) zj) (velocity zi)‖
 
 /-- The force kernel `g(z,z') : Pos →L[ℝ] ℝ`, `w ↦ ∂_z p_r(z,z')(0,w)`: the derivative of
 `p_r(·,z')` at `z` in the velocity direction (TeX `g_{ij}`). -/
