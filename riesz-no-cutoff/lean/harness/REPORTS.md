@@ -4321,3 +4321,7 @@ generic actual adjoint covariance HS quadratic remainder. Pinned Lean kernel che
 ### W1 — 2026-12-25 21:57 UTC
 
 actual force derivative row identity for zero-mass density variation. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:18 UTC
+
+conditional exact finite-variant effective ensemble from genuine block certificate. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
