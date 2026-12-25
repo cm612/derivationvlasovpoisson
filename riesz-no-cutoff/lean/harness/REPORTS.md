@@ -2300,3 +2300,7 @@ mid_retained_transfer combines the checked instantaneous first rows and derivati
 ### Dot P — 2026-12-25 23:42 UTC — N9: actual retained triple second norm
 
 mid_retained_T_actual proves the true retained T second norm with the correct C sqrt(h) r^d and N^-1/2 G c^(-1/2+d) factors, modulo the precise M3 g second row. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:43 UTC — N7: exact covector to vector derivative-row conversion
+
+mid_riesz_observable_rows preserves measurability, C2, all three derivative norms and exact scalar contraction. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
