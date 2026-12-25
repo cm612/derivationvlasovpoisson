@@ -1496,3 +1496,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:52 UTC — second starting-velocity derivative
 
 `mid_raw_kernel_antisymm` proves true antisymmetry of the physical raw N2 annular kernel; `mid_raw_velocity_derivative_right_norm` then proves equality of the second-mark derivative norm with the first-mark derivative at reversed labels. All raw derivative bounds therefore hold in either derivative orientation. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:54 UTC — exact closed-annular derivative shell cover
+
+`mid_shell_count_half` and `mid_closed_annulus_power_le_shell` (MidDerivativeShellCover.lean) give a pointwise dyadic absolute power cover on the full closed annulus c≤|Y|≤2B, by lowering the decomposition radius to c/2 at cost at most one shell. This treats derivative bounds at the exact transition boundary c and incurs no fixed power loss. Strict build and standard axioms.
