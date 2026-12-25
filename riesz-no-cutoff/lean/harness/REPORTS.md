@@ -3225,3 +3225,8 @@ The general weighted convolution preserves joint time-continuity of all paramete
 ### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/WeightedVariantKernel
 The whole allowed subcritical exponent and cutoff family satisfies one weighted convolution bound. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/TimedSelfField
+The exact variant self-field inherits the weighted time-continuous nonlinear parameter and phase jets. Pinned Lake build and standard-only axiom check passed.
+
