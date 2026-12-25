@@ -1256,3 +1256,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:02 UTC — N7 i,j or j,k column
 
 `mid_N7_ij_jk` in MidN7IJJK.lean proves the exact squared norm (κ C₁ D/N)² at the other mark fixed. Takes the first j-row of the actual p chord after IBP, ∫_j a≤‖A‖D/N, and integrates the remaining impulse first row C₁ (either side). Uniform outer-force L² κ is taken last by the weighted projection estimate; no supremum of A needed. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 17:03 UTC — N7 i,j,k column
+
+`mid_N7_ijk` in MidN7IJK.lean proves (κ C₂² M₁/N²)²=(κ X D/N)², by the first j row of the quadratic p chord and the actual A² product moment, after the linear term cancels in k. The physical hcancel identity and remainder envelope are explicit, not new axioms. Strict build and standard axioms. All seven conditional analytic column interfaces now checked; package the eight projected moments next.
