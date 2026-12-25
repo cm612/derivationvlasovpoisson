@@ -2056,3 +2056,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:32 UTC — N7 exact vector ik projection
 
 `mid_N7_ik_vector`: true translated vector difference at fixed j, integrated in i,k; exact linear cancellation in k, common-shift transfer of whole Hessian chord, force m-second row, bound (E C₂² R κ/N²)². R is Hessian first row in differentiated mark i. Both force sources via velocity independence. Strict Lean and standard axioms.
+
+### Dot P — 2026-12-25 22:32 UTC — N7 physical majorant legitimacy
+
+`mid_majorant_uniform`: crude fixed-cutoff supremum for the enlarged centered physical majorant, never enters quantitative N7 scale. Strict Lean and standard transitive axioms.
