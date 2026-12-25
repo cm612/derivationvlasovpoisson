@@ -1912,3 +1912,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:29 UTC — N6 physical grouped linear term
 
 `mid_N6_linear_actual`: exact actual centered inner force and actual impulse A, grouped by i,j,m and k on their complement, for either force source. Sharp sqrt N C₂ e^(1+d) M₁ with only dyadic shell count. Only M3 operator first row and measurability remain explicit. Standard transitive axioms and strict Lean.
+
+### Dot P — 2026-12-25 21:31 UTC — N6 exact nonlinear remainder
+
+`mid_second_chord_bound`: exact vector quadratic remainder bounded by squared translation times integral of Hessian norm along whole chord, with no smallness assumption on displacement relative to r/h. Strict Lean and standard transitive axioms.
