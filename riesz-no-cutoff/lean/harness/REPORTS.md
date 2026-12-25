@@ -1364,3 +1364,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:57 UTC — return to raw Z: exact observable
 
 `midRawCorrection` in MidRawCorrection.lean is the manuscript's N^-1 distinct-triple shifted difference with the full actual A/N translation. Its symmetry is proved by simultaneous reindexing of all three labels; joint measurability follows from the time-phase kernels p and A. Four declarations strictly checked, standard axioms. Next actual time-dependent impulse measurability and transport regularity.
+
+### Dot P — 2026-12-25 17:58 UTC — Z transport regularity reduction
+
+`mid_raw_correction_transport` in MidRawCorrectionTransport.lean gives the actual raw translated Z transport differentiability off collisions from joint within-interval differentiability of p and A on profileTimeInterval×Phase², including endpoints. This is genuine Newton path calculus and finite sums. Strict compile, standard axioms. The two kernel joint differentiability proofs remain open, with the actual A joint measurability attempt timing out in defeq of the composed raw kernel (not a mathematical contradiction).
