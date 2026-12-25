@@ -944,3 +944,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_centered_frame` retains the factor 1-r in the lower bound when the bumps miss mass at least 1-r. Next: use the centered parameter scores. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 14:58 UTC — transfer frame bounds through the evolved scores
+
+`infoGram_common_frame` gives common initial/evolved frame constants c/4 and 9C/4 from the half-norm perturbation. The transport bound is explicit. Pinned Lean checked; transitive axioms standard only.
+
