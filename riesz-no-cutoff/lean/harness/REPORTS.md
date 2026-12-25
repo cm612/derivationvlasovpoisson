@@ -2948,3 +2948,66 @@ The original-N mixture Fisher matrix differs from the pure matrix entrywise by t
 ### 2026-12-25 20:21 UTC — W2 Part B: InfoGram/ShortScoreL2Continuity
 Bounded pointwise time-continuous score representatives are continuous in the fixed initial L² space by dominated convergence. Pinned Lake build and standard-only axiom check passed.
 
+### W1 — 2026-12-25 20:04 UTC
+
+Phase projection preserves timed jets, and full first derivative is bounded by max(1,phase derivative) using fixed parameter. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Same projection estimates on an arbitrary time subset, no extension of path outside window. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Defines exact rescaled joint Picard data and regularity/majorant predicates for the Volterra rank induction. No additional axiom or new hypothesis on frozen headline. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Actual rank regularity propagates with bounded same-order density jets, and order-zero weighted bound is independent of rank. Initial regularity and initial bound also closed. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Both signs in symmetric Picard horizon have identical top jet majorant. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Both time signs preserve phase-only Gronwall coefficient and inhomogeneous first parameter source. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Actual rank field step, smoothness/time continuity and pointwise-time linear same-order weighted estimate with parameter-independent constant. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Transport step closes actual signed-clock-to-clamped inverse relation and weighted density estimate, with geometric constant chosen before parameter data. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Zeroth rank bound constant now precedes ell, datum and all ranks. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Bounded primitive and first/top variational majorant algebra, uniform in rank. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Actual signed-clock first and top path estimates assembled from phase/full fields on symmetric time window. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Actual rescaled first derivative bound uniform over all ranks and active parameter dimensions, using continuous scalar Volterra primitives. Full density/path regularity through order one also proved. This is not merely a conditional scalar theorem. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Same actual Picard construction exposes IsLocalDatum and exact B1=2+L+9*C1, for classical solution/field constants. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:17 UTC
+
+Actual W1JointPicard.uniform_higher_rank and uniform_fourth_rank now fully kernel-checked. Same-order weighted norm and path jets uniform over rank, parameter dimension, and positive/negative times, with continuous scalar Volterra recursion and no additional contraction shortening. Only three standard axioms.
+
+### W1 — 2026-12-25 20:17 UTC
+
+Exact actual classical parametric Picard family now has three parameter log jets on closed doubled box, via verified uniform fourth rank, rescaling and derivative limit. Field constants K before L; jet constants K_L before m,ell and frozen blocks. Standard axioms only.
+
+### W1 — 2026-12-25 20:17 UTC
+
+CLOSED exact eq:param-der: `RieszChaos.ProofsB.w1_perturb_parameter_regularity (M : ℕ) (C : ℕ → ℝ) : W1PerturbParameterRegularity M C`. Kernel-checked unconditional theorem, #print axioms exactly propext, Classical.choice, Quot.sound: NO sorryAx. This supplies the full actual selected finite-regularity classical perturbed family, common τ/L, score/field bounds, and PosteriorDerivativeBounds for both Q choices all N and all times. No statement changes, no extra hypotheses. W2/chief may import `RieszChaos.ProofsB.InfoData.PerturbCompleteParameters` and use `w1_perturb_parameter_regularity M C` directly. eq:perturb and fixed affinity modulus were already closed; moving on to the finite variant.
