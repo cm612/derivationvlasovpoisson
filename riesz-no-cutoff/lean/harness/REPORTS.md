@@ -2088,3 +2088,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:41 UTC — N7 uniform conditional two-mark second norm on genuine finite law
 
 `MidPairConditionalL2`: uniform conditional two-mark second norm on genuine finite law; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:45 UTC — N7 exact full raw N7 table from conditional columns
+
+`MidRawTableConditional`: All eight raw projections have the corresponding conditional-row norm bound; tuple reindexing and remaining probability mark integration exact. No further analytical input. Strict Lean and standard transitive axioms.
