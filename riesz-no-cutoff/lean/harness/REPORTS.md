@@ -3041,3 +3041,9 @@ Carries the physical-measure radial upper bound into the true regularized diagon
 ### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRegularisedGroupPhysical
 The one-group bound now works through the whole physical window, not just its first half. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:29 UTC — W2 Part B: Dense/ShortRetainedDiagonalExplicit
+The genuine uncut ξ⁷ diagonal budget uses explicit common constants and only the physical density on the observation interval. Pinned Lake build and standard-only axiom check passed.
+
