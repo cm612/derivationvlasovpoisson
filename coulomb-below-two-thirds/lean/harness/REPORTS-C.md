@@ -987,3 +987,7 @@ Part B, VarSup/Dyson. C1 proved varSupDyson_meas h n and varSupDyson_le h n ht x
 ### 2026-12-25 17:06 UTC — Bound the pulled-back generator by the singular frame kernel
 
 Part B, VarSup/Generator. C4 proved varSup_generator_bound hf Φ, with D given by the product of the score bound and one plus the field bound. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
+
+### 2026-12-25 17:06 UTC — Dominate the signed ordered terms by integrated powers
+
+Part B, VarSup/SignedDyson. C1 proved varSupSignedDyson_meas μ A hA n and varSupSignedDyson_le h A D hD hA n ht x z. The signed generator is explicit, allowing the choice of its negative for the evolution. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. Next sum the signed coefficients, continue the posterior generalization and specialize the selected block.
