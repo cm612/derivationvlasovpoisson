@@ -1072,3 +1072,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:49 UTC — N4 dominated signed projection
 
 `mid_dominated_projection_l2` in MidDominatedProjection.lean applies the weighted row result to an arbitrary signed increment bounded by a(x)D(x,j), where a,D≥0. Thus actual signed translated differences need only the majorant, not exact factorization. Strict Lean build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:51 UTC — N4 double projection change of variables
+
+`mid_double_projection_majorant` in MidDoubleProjection.lean removes arbitrary common-velocity shift at bounded cost in the exact two-phase reference law; then integrates enlarged weight A in k and derivative D in i. If their respective first rows are L,R, the double integral is ≤C L R, no power loss. This applies for each λ in the chord formula to L=B^(2d)/N, R=M₁. Strict module build and standard transitive axioms.
