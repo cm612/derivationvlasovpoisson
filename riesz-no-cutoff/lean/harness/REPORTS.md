@@ -1733,3 +1733,6 @@ Pointwise profile continuity for the actual marginal affinity from transported l
 
 ### 2026-12-25 18:12 UTC — W2 Dense: UniformProfileContinuity
 True canonical affinity continuity at each time from uniform short-time frame and density bounds. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: CategoryFromAffinity
+The category argument needs continuity only at times in the enumerated observation set. The previous support theorem and all frozen statements retain their types. Pinned Lake build and standard-only axiom check passed.
