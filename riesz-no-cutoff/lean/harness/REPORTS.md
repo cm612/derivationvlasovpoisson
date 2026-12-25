@@ -993,3 +993,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_affinity_of_grid` propagates grid bounds with the exact additive price C sqrt(N δ) of the W1 modulus. Pinned Lean checked; transitive axioms standard only.
 
+
+
+
+### W2 — 2026-12-25 15:02 UTC — select eventual grid bounds by Markov and Borel–Cantelli
+
+`infoGram_grid_selection` handles a finite grid at each N and summable local failure budgets, without assuming independence. Pinned Lean checked; transitive axioms standard only.
+
