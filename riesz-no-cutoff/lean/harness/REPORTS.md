@@ -1959,3 +1959,6 @@ Allow the checked category and random assembly to take scaled decay directly. Pr
 
 ### 2026-12-25 18:51 UTC — W2 Dense: SupportedBlockSelection
 Derive local scaled decay of the actual marginal affinities from one supported product law. Joint Fubini and fixed enumerated times use no out-of-domain profile assumptions. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:51 UTC — W2 Dense: ClosureFromSupportedBlocks
+The exact frozen output now follows from the explicit DenseSupportedPositiveBlocks construction only. Missing: uniform actual local perturbation/Fisher certificates, especially actual nonlinear score evolution and the bounded Fisher-to-J comparison. No theorem or frozen statement altered. Pinned Lake build and standard-only axiom check passed.
