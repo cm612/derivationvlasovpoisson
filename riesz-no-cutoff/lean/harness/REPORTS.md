@@ -1040,3 +1040,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:36 UTC — N3 centered size and Lipschitz assembly
 
 `mid_centered_impulse_bounds` in MidCenteredBounds.lean proves exactly |A|≤C c^(-1+d)/ν and common-fibre Lipschitz ≤C(L+L³c^(-2+d)/ν) for actual centered raw-minus-mean impulse, provided the N2 instantaneous absolute row bound and interval integrability of the mean hold. Constants uniform in c,B,L,ν, s, all marks; no N power lost. Both the definition midCenteredImpulse and the root pass strict build and standard axiom checks. Existing mid_translation_scale_small and mid_common_translation_product now give the required change of variables after supplying measurability of A. N2 pending on Team B. Moving to N4 projection and returning for remaining identification/measurability adapter.
+
+### Dot P — 2026-12-25 15:38 UTC — N4 projection decomposition
+
+`mid_projection_centered` in MidProjection.lean proves the actual Hoeffding decomposition for any bounded measurable kernel V(i,j,k) centered in j. Define I=∫i V, K=∫k V, J=∫ik V, W=V−I−K+J. W centered in all three marks; I,K,J keep exact j-centering; ∫k I=J. Measurability, bounds, and Fubini checked. All five declarations audit standard three axioms, strict module compile passes. Next use BeTriple / BeMomentsPair to sum the four degenerate terms with the exact label powers.
