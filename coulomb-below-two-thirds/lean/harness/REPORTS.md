@@ -2725,3 +2725,10 @@ Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_par
 
 Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_part_degree` uses the hatted components for the fine edge and the ordinary capped coarse rows for the heavy third edge. Pinned build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:15 UTC — assemble the deterministic translated partner field
+
+Following the 15:08 assignment of PropSums.partner and PropSums.ext. `w2_hat_partner_reduce` has the exact weighted partner conclusion at budget 14(1+Cstar)^4 τ² from the pair/triple tests, with graph on Zh and weights on Z. The near tests use ordinary visits at κ+1; the far weighted conditional class test is next. Pinned build and transitive standard-axiom audit passed.
+
