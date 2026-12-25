@@ -1,0 +1,57 @@
+# W1 handoff: translated near and repeated (16:05 chief order)
+
+All .lean.txt drafts are outside the library and marked UNCHECKED for ordinary integrated build. No changed frozen definitions, no sorry or new axioms. Only existing verified helpers in normal Proofs are already tracked; merge dot/w1 and main before checking. 
+
+Install the per-module files under ChaosF/Section7/Proofs/ with the .txt suffix removed, keeping the first-line comment. Then install w1_near.lean.txt as W1HatNearFinal.lean and w1_repeated.lean.txt as W1HatRepeatedFinal.lean. They conclude w1_hat_prop_near and w1_hat_prop_repeated on exact arr_hat_On fields, respectively. Do not also install an old combined W1HatPropagation file.
+
+Modules W1HatRepeatIndex, W1HatRepeatSwap, W1HatGeometry passed a reduced-import kernel check on unchanged definition bodies, with standard axioms only. W1HatVisit and W1HatTubeWeights are already in normal Proofs, checked in that same manner; normal project import verification is still pending. No other draft should be treated as verified. 
+
+The ordinary ready/deletion test is on the reconstructed physical configuration, past sources stay fixed on S₀, and the translated fine event uses arr_hat_class with the exact slot-1 frozen Q. The generic helpers (frozen slot, weights, incidence, budget) are already independently checked and on the branch. 
+
+Topological order of W1 modules (normal checked modules are already present on branch; only .txt modules need copying):
+- W1HatGeometry (draft)
+- W1HatBudget (already tracked)
+- W1HatOn (draft)
+- W1HatJoin (draft)
+- W1HatNearEvent (draft)
+- W1HatFrozenSlot (already tracked)
+- W1HatNearTreeClass (draft)
+- W1HatNearTripleClass (draft)
+- W1HatEncEvent (draft)
+- W1HatNearEventAll (draft)
+- W1HatFiniteIndex (already tracked)
+- W1HatTubeWeights (already tracked)
+- W1HatWindowCounts (draft)
+- W1HatNearRelations (draft)
+- W1HatNearTupleApply (draft)
+- W1HatNearTubeApply (draft)
+- W1HatNearClassCost (draft)
+- W1HatNearFarCost (draft)
+- W1HatNearSumClasses (draft)
+- W1HatNearSumCard (draft)
+- W1HatVisitScale (already tracked)
+- W1HatNearSumAssembly (draft)
+- W1HatVisit (already tracked)
+- W1HatNearPriceCounts (draft)
+- W1HatNearDet (draft)
+- W1HatPropFromEvents (draft)
+- W1HatMonotone (draft)
+- W1HatNearReady (draft)
+- W1HatTubeData (draft)
+- W1HatTubeFromTests (draft)
+- W1HatSharedInputs (draft)
+- W1HatVisitTube (draft)
+- W1HatTubeReady (draft)
+- W1HatPositiveTest (draft)
+- W1HatPositiveClass (draft)
+- W1HatRepeatEvent (draft)
+- W1HatRepeatEventProof (draft)
+- W1HatRepeatCore (already tracked)
+- W1HatRepeatDegree (draft)
+- W1HatRepeatIndex (draft)
+- W1HatRepeatPoint (draft)
+- W1HatRepeatBound (draft)
+- W1HatRepeatSwap (draft)
+- W1HatRepeatedDet (draft)
+- W1HatRepeatedFromEvents (draft)
+- W1HatRepeatedReady (draft)
