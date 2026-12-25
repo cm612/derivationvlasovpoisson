@@ -1695,3 +1695,15 @@ Both modules built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImp
 ### P — 2026-12-25 04:46 UTC: deterministic near exceptional pair price
 
 `CentralCubeUnionPrice.lean`: `central_cube_union_price` uses kernel symmetry to charge either marked endpoint at factor two; `central_cube_near_price` combines the marked-end count, rowZ cap, clipped coefficient cap and previous scale theorem, bounding the exact near exceptional pair bracket by `120 K^6 p h N^(-20000 eta)`. Both independently built and `#print axioms` standard only. The two positive conclusions of existing `linear_positive_test` suffice for the remaining baseline F0 and diagonal edge term (use `central_edge_diag_le` with the actual norm and `min 1 (norm/ell) = min ell norm / ell`); no separate diagonal event necessary for central_cubes. Next near incidence bound from the ball union and common D; cubic/mixed finite-sum assembly, then solve linear_positive_test itself.
+
+### W2 — All four signed list budgets and the closing term (25 December)
+
+The ordinary build of `ChaosF.Section7.Proofs.SignedListEventsPhysical` passed (21,654 jobs). Its exterior restoration estimate is `signed_exterior_list_physical`; it uses the exact disjoint complement in `D-C` with the full capped edge and keeps both exterior attachment choices. The mixed overlap pays the short step length. The common-event proof `signed_list_events_physical` uses one survivor set and all four bounds simultaneously. Both declarations, and their exterior event and glue proofs, print only propext, Classical.choice and Quot.sound.
+
+Import `ChaosF.Section7.Proofs.SignedListEventsPhysical` using the harness closure procedure. The exact closing term for the unchanged `S7.sign_matchings` signature is:
+```lean
+exact signed_matchings_of_list_events P Bs T pad Cf cf χ A Cl ml
+  (signed_list_events_physical P hP Bs T pad Cf cf χ hχ A hA Cl ml
+    (S6.coarse_tests P hP Bs T pad Cf cf A hA))
+```
+This exact term elaborated against the frozen signature. The instantiated replay currently also prints `sorryAx` through the still-open `S6.coarse_tests` node on main. The W2 proof takes that node as an explicit hypothesis and is standard-axiom-only independently of it. No frozen statement or main-branch edit. Continuing with `incr_mean`.
