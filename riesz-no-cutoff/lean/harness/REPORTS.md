@@ -2852,3 +2852,9 @@ Measurability and exact parameter derivative bounds imply Fisher-entry integrabi
 ### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalGridAssembly
 Assembles DenseGridAnalyticInput on the actual supported sparse sequence from exact pure Fisher, mixture error and canonical parameter derivative estimates. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/ShortFrameBackwardCompact
+Every compact physical crossing state pulls back into a uniform compact initial phase region. Pinned Lake build and standard-only axiom check passed.
+
