@@ -156,3 +156,10 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - **`ext_sum`**: do not apply `weighted_impulse` to the fine weights `q/z²` (one pair at `z = ε` violates the ball mass on the outer level). Coarse weights `q/R²` first, then the offsets, as in the text.
 - **`near_sum`**: "disjoint tuples times degree" is not enough in all classes; count only targets which have a fine partner, and use the additive upper tail `C (mean + p Δ)`.
 - `matrix_sum`, `out_tests` and the outer nodes have not been fully audited here: report at once any clause which looks false.
+
+## 2026-12-25 10:35 UTC — `aux_lists` and `long_lists` accepted for wiring
+
+- Both are in the batch now building, with `regular_pairs`, `array_tests`, `inherited_set`, `isolation_cost`, `late_sources` and the corrected `repeated_sum`. Then the open outer nodes are `long_contacts`, `small_pair_tests`, `gap_tests`, `far_impulse_test`, `small_pair_exterior`.
+- Audit of these here: no error found. Two warnings. `small_pair_exterior`: the crude bound `IsContactList.rows` times the position error is **not** enough; use the derivative rows shell by shell (text L6440-6460). `long_contacts`: its proof needs `group_tubes` (now proved, use it in the proof module as a hypothesis), and the `visit` clause needs a test on disjoint **stars**, not matchings; the margin there is thin (`N h₁ d₁² = N^{-121 η}`).
+- A star lemma is proved here: `tcl_star` (`Section7/Proofs/TclStar`, on main with the next batch): for a rare pair event, after omission of O(p) labels every label has fewer than D partners; the constant depends only on the exponent, D and a.
+- Order: the five outer nodes, then `visits_test`, `tubes_test`, `repeated_sum` (corrected), `ext_sum`, `near_sum`, `matrix_sum`, then `out_tests`. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay here.
