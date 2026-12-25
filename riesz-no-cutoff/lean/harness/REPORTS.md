@@ -1010,3 +1010,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 17:16 UTC — arbitrary-order Coulomb convolution
 
 Ported the checked generic Part D kernel-jet lemmas to Part B without importing Part D. `kernelConv_holder_top` and `kernelConv_next` give arbitrary finite-order bounded Coulomb field jets and the one-derivative gain from Hölder density jets. Strict build and axiom check use only propext, Classical.choice, Quot.sound. This supplies the field step of an order-uniform phase regularity ladder; next combine with the manuscript's polynomial weight velocity integration.
+
+### W1 — 2026-12-25 17:18 UTC — velocity integration in the actual X_r weight
+
+`w1_weighted_density_jets` proves C^r regularity of the velocity integral and uniform linear L∞ and L¹ control of every derivative through r, from <z>^10 times each full-phase derivative bounded by A. Uses the separable integrable product majorant (1+|x|)^−4(1+|v|)^−4 and rigorous dominated differentiation; every order r. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Together with the previous Coulomb convolution lemma this supplies the manuscript's X_r-to-field bound.
