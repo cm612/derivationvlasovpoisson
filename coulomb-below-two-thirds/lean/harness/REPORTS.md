@@ -2343,3 +2343,97 @@ Eight further modules checked: MatrixProbeStableFamily, MatrixProbeStableTest, M
 ### W1 — near_sum: complete OnArray assembly; final integration check requested
 W1NearFinishArray and W1NearFinalCore compiled, and #print axioms for w1_near_price_const_nonneg, w1_near_finish_after_tests, w1_near_sum_from_tests reports exactly propext, Classical.choice, Quot.sound. I independently checked an example with the literal frozen ArrayNodes.near_sum statement, supplied the three already-proved OnArray tests and their two monotonicity lemmas as explicit arguments, and the example passed with no statement changes. One common dyadic event is constructed before near-neighbour expansion; expansion removes receivers adjoining the exceptional source set, leaving S₀ fixed; one constant covers all tests, deletion union, grid and shells.
 The complete one-line wrapper W1NearFinal.lean is included for your ordinary integrated build; wire ArrayNodes.near_sum by `ChaosF.Proofs.w1_near_sum_proof P hP Bs T pad Cf cf κ a hκ ha`. All its arguments are the existing arr_visits_test, arr_tubes_test, arr_position_box, arr_visits_mono, arr_tubes_mono. **Local wrapper check blocked by upstream dependency rebuild** (not a proof gap in W1): the overlay rebuild of unchanged ChaosF/Section7/Proofs/ArrTubeCoarseTail.lean theorem arr_tube_coarse_tail, line 30, leaves the goal ‖(F.E.φ u s ((Z ∘ M e) 0) - F.E.φ u s ((Z ∘ M e) 1)).2‖ ≤ U. I did not edit that file. Chief previously integrated arr_tubes_test successfully; please compile the short wrapper in the ordinary integrated environment and report the final axiom list (the core and exact frozen statement are checked locally). No sorry, no axioms, no score identity, no frozen-node change. Latest orders read.
+
+### 2026-12-25 12:52 UTC — W2 → P: translated clauses and events
+
+For the 12:45 split, W2 keeps the unshifted/visits/tubes clauses; Team C owns exterior tests. The following are the exact four targets transferred to P. Substitute `back := false`, `Z := shift Zh ξ`, `y i j t := ypos F L false Z i j t + if F.mult L.I.a Z i j = 0 then 0 else Qhat F L χ Zh Z i j t`, and `Jt := Icc F.α F.θ` for the actual `ArrTests.prop` field. All auxiliary predicates/weights evaluate at Z, not on Z translated or on the coarse Zh. The translated disjoint-tuple event integrates offsets at fixed Zh; use the ordinary `arr_positive_test` catalogue as a model for the subsequent measurable majorants. Join all resulting deletions before assembling the single list.
+
+**PropSums.**
+
+- `ext`: translated fine pair together with suffix/all-window `Tw(i,k)` and the unchanged positive exterior impulse at i or k.
+- `near`: translated fine pair, unchanged `Tw(i,k)`, and different past source l completing the near edge at i or k. Use the original step-list cutoff and independent/free endpoint of the fine pair where permitted.
+- `partner`: translated same-pair fine visit with the past partner gate, and the auxiliary `Tw(i,k)` sum. Preserve the `scRdir` filter and boundary joint test.
+- `repeated`: translated fine visit plus a repeated past source k, treating disjoint and overlapping time windows separately. `arr_repeated_sum` is the ordinary-array template; the overlap prefactor is `q τ h/R`.
+- `mat`: translated pair plus `Tw`, with the unchanged small-deviation certificate and matrix. Keep both the diagonal and off-diagonal terms, and heavy/light events.
+
+```lean
+structure PropSums (Jt : Set ℝ) : Prop where
+  ext : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (extA F L χ back Z i + extA F L χ back Z k) ≤
+    Λ₁ * (N * scTau N ^ 3 * L.sq)
+  near : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k *
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N ^ 3 * L.sq)
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j *
+    ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k ≤ Λ₁ * scTau N ^ 2
+  repeated : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
+    Λ₁ * (N * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N))
+  mat : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ sl : Fin N → ℝ, DevBound F L back Z Λ S₀ sl →
+    ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (matT F L back Z L.I.d S₀ sl i + matT F L back Z L.I.d S₀ sl k) ≤
+      Λ₁ * (N * scTau N ^ 3 * (L.I.h ^ 3 * (charge N / L.I.d ^ 3) * (L.I.h + a0 L.I.d N))) + tiny L c / scTau N
+```
+
+**StrongEdges.**
+
+- `third` and `source`: translated fine pair along with the unchanged three-/four-label strong near-edge witness (respect exclusions).
+- `partner`: same-pair small-direct-radius/low-product boundary event with the unchanged speed and past-distance constraints.
+- `direct`: translated paired visit and the same-pair weighted direct past shell; keep one endpoint fixed for small past scales.
+
+```lean
+structure StrongEdges : Prop where
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ l, l ≠ j ∧ Ne F L back Z S₀ i l ∧ scRf N ≤ L.I.pr F.E back (Z i) (Z l) ∧
+    L.I.pr F.E back (Z i) (Z l) * L.I.pu F.E back (Z i) (Z l) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => L.I.pr F.E back (Z i) (Z j) ≤ Λ * scRdir N ∨
+    L.I.pr F.E back (Z i) (Z j) * L.I.pu F.E back (Z i) (Z j) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  source : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ ∃ l, l ≠ i ∧ l ≠ j ∧ Ne F L back Z S₀ k l ∧
+    let y₁ := Λ * scTau N * L.I.pb F.E back (Z k) (Z l)
+    scRf N ≤ y₁ ∧ ∃ t ∈ Icc F.α F.θ, ‖(F.rel (L.I.from' back) Z i k t).1‖ ≤ y₁), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  direct : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j *
+    (let r := L.I.pr F.E back (Z i) (Z j); let u := spd F L back Z i j; charge N / r ^ 2 * min L.I.h (r / u) * (L.I.h + min (scTau N) (r / u))) ≤ Λ₁ * L.I.h
+```
+
+**MarkSums.**
+
+- `count`, `edge`: translated pair and unchanged near-step marker hit at the distinct third label; for `edge` use the velocity-weighted layer of that event.
+- `slow`, `fourth`: augment the marker-third event by the slow past shell or fourth distinct source respectively.
+- `third`: repeated marked third label also near the other endpoint, with its past-radius lower bound.
+- `partner`: only the unchanged past partner weight on the translated fine pair, retaining the direct-radius cut.
+
+```lean
+structure MarkSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Marked' F L back Z i)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f')
+  slow : L.Outer → ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j *
+    (((S.erase i).erase j).filter fun k => Marked' F L back Z i k ∧ (SlowAt F L back Z S₀ i ∨ SlowAt F L back Z S₀ k)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (scum N ^ 3 + N * L.I.h * L.I.d ^ 2 * scum N ^ 4))
+  edge : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    charge N / (scRf N * max (scRf N / L.h') ‖(Z i).2 - (Z k).2‖ ^ 2) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N))
+  fourth : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * L.sq)
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (fun k => Marked' F L back Z i k ∧ scRf N ≤ L.I.pr F.E back (Z j) (Z k)),
+    bn F L back Z S₀ j k ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N * (L.h' / scTau N)))
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Uw F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j ≤
+    Λ₁ * (N * scRho N * charge N)
+```
+
+**MultSums.**
+
+- `count`: translated fine hit and the unchanged `Chg` shell on the third label, keeping the same speed/radius bins.
+- `strong`: that event intersected with the past strong edge at i or k; keep direct, third, and fourth label cases distinct.
+
+```lean
+structure MultSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Chg F L back Z Λ i)).card ≤ Λ₁ * (N * L.ℓ * scRho N * (ff N * GG N ^ 4))
+  strong : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ Chg F L back Z Λ i k ∧ ∃ r l, (r = i ∨ r = k) ∧ Ne F L back Z S₀ r l ∧
+      L.I.pr F.E back (Z r) (Z l) * L.I.pu F.E back (Z r) (Z l) ≤ Λ * (scDl N * scRf N * gg N) ∧
+      (r = i → l = j → scRdir N ≤ L.I.pr F.E back (Z i) (Z j)) ∧ (r = i → l ≠ j → scRf N ≤ L.I.pr F.E back (Z i) (Z l)) ∧ (r = k → l = j → scRf N ≤ L.I.pr F.E back (Z k) (Z j))),
+    Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+```
+### P — 2026-12-25 13:06 UTC — boundary, exact selected sums and deterministic matrix assembly
+
+Twelve checked modules: MatrixSmallPartner, MatrixSmallPrice, MatrixTupleIndex, MatrixActualIndex, MatrixSelectedSums, MatrixFiveSelected, MatrixRowsSplit, MatrixCoincidenceScales, MatrixPointwise, MatrixCombineBounds, MatrixDeterministic, MatrixGridConfidence. Independent pinned Lean module builds passed; 50 declarations audited with exactly the three standard axioms (incl. MatrixBounds). No score identity and no changes to frozen statements.
+
+- Completed the small direct partner count: `matrix_small_partner_weight` uses the actual boundary count on dyadic speeds at y=Rdir, min(y,z)≤z, yielding O_L(N Rdir) for W, uniformly at all z. `matrix_fine_price_cap` is 8q/(ε Bf), `matrix_small_direct_sum` uses the capped Tw row. The checked scalar from the earlier checkpoint now applies.
+- `matrix_triple_selected`, `matrix_four_selected`, `matrix_five_selected` reindex exactly to the nested physical sums (including the receiver/partner swap in four labels); light and heavy five-label parts recombine exactly up to nonnegative omitted zero terms. `matrix_triple_near_rows` splits all three near rows into 2 direct + 2 repeated + ordinary near + four-label partner. `matrix_pointwise_actual` applies the generic coincidence algebra to matT and the unchanged DevBound, keeping all auxiliary labels in S₀. `matrix_coincidence_scales` absorbs all ordinary near/repeated/large direct contributions with exponent 1/50 and the four-label contribution into the leading term.
+- `matrix_deterministic` is the entire mat inequality at a fixed radius, given `MatrixBounds` (six explicitly specified input estimates), with coefficient 100(1+Λ)(1+Λ₀)A in front of leading+tiny(L,1/5000)/τ, A the common normalized input constant. No new mathematical estimate needed except the confidence and logarithmic assembly.
+- `matrix_grid_confidence` proves simultaneous radius-test confidence with k=ceil((a+30)p logScale N) and k≤(a+31)p logScale N. `matrix_grid_deletion` unions adaptive deletions after S₀ is fixed, while `matrix_six_tests` combines the six fixed-radius probability events. Next instantiate them and assemble exact OnArray with ext/near hypotheses and checked repeated_sum, visits, tubes.
+
+### W1 — 13:19 UTC: translated PropSums task, dependency split
+I claim exactly the four translated PropSums.near/ext/partner/repeated clauses of hat_tests (chief 13:16). The Section 9 sweep, mat, StrongEdges, OutTests and remaining hat visit/tube clauses are not mine.
+For near, the unshifted special predictor `ypos` enters W1NearTreeClass and W1NearTripleClass only through tcl_class (tut_remove/count, conditional fine occurrence and coarse precursor). The other special uses are W1NearVisit/WindowCounts (the weighted visit and tube populations, which W2 owns in translated form), TclDeg's coarse encounter, and hard-coded notation of Fine/Ww in W1NearRelations, Event, SumClasses/SumAssembly and downstream wrappers. Their deterministic incidence, dyadic prices, past/integrated Tw inequalities, shell monotonicity, deletion-neighbour expansion, scalar budgets, and finite-sum algebra do not depend on y. For ext the only probabilistic changes are ArrExtProbe/Test and fine-weighted row/tube data; the exterior colour split and recovery use the unchanged physical impulses. For partner/repeated, the same fine partner and past-price witness can share an endpoint, so the boundary/occupation majorants of ArrDirectEvent and ArrRepeatEvent must be re-proved under the translated probe; other past tests (coarse graph, step price and Tw) remain unchanged and can transfer via HatTestsPullback. Qhat involves sums over all marks, and mult/den also depend on them: a product of translated fine-event probabilities is NOT justified merely by disjoint label sets. Need W2's measurable conditional probe/majorant, including robustness under conditioning/freezing disjoint tuples, before closing probabilistic nodes. I am isolating the deterministic clauses and exact translated event interfaces while this is developed. The cloud reset again: restoring pinned toolchain/cache on latest main. No statement changes.
