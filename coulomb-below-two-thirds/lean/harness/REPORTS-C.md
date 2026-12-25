@@ -870,3 +870,7 @@ Part B, ProofsB/VarSup/Cycle.lean. `varSupCycle_le μ A B C D ha hb hc hd U R ha
 ### 2026-12-25 16:40 UTC — Integrate the three consecutive time singularities
 
 Part B, VarSup/Weight and TimeWeight. `varSupWeight_chain α T hα hT` gives finiteness on [0,T]⁴ for the three consecutive factors of exponent −α/3. The proof uses α/3 < 1, uniformly bounds the integral at one time and iterates. No open inputs, default heartbeats. Strict slot compilation and axioms passed with propext, Classical.choice and Quot.sound. C6 next Tonelli expansion, C4 velocity estimate, C3 translated five-label test. No statement issue.
+
+### 2026-12-25 16:41 UTC — Close the translated tail and reduce the near field to the W2 partner estimate
+
+The translated tail is unconditional via `w2_hat_on_to_assembly (out_o_hat_tail P hP Bs T pad Cf cf κ a χ hχ hκ ha)`. Near uses `w2_hat_on_to_assembly (out_o_hat_near P hP Bs T pad Cf cf κ a χ hχ hκ ha (w2_hat_prop_partner P hP Bs T pad Cf cf κ (a+1+1) hκ (by linarith) χ hχ))`. The partner input is explicit on this branch. Its exact query is out_o_hat_Partner κ. W2 integration check running separately. Files OutOHatDirectCover (600000), DirectClass (700000), DirectDegree, DirectSum, Direct, Grep, RepeatPos, RepeatBound, RepeatEvent, RepeatIndex, RepeatSecond, Near, NearField, all with OutOHat prefix. All slot builds and axiom checks passed with only propext, Classical.choice and Quot.sound. No statement issue. C3 finishes five labels, coordinator matrix assembly, C2/C4/C6 Part B velocity separation, integral and Tonelli, C1/C5 next Part B.
