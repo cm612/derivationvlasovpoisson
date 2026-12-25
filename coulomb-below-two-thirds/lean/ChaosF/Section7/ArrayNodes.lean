@@ -1,5 +1,10 @@
 module
 
+public import ChaosF.Section7.Proofs.StgAll
+public import ChaosF.Section7.Proofs.ArrTubesTest
+public import ChaosF.Section7.Proofs.MksAll
+public import ChaosF.Section7.Proofs.MltSMain
+public import ChaosF.Section7.Proofs.ArrVisitsTest
 public import ChaosF.Section7.Proofs.ArrTests
 public import ChaosF.Section7.Proofs.AnnOmission
 public import ChaosF.Section7.Proofs.ArrWeightedImpulse
@@ -76,13 +81,13 @@ theorem weighted_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
 /-! ## The groups of tests -/
 
 theorem visits_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Visits F L back Z (ypos F L back Z) κ Λ₁ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Visits F L back Z (ypos F L back Z) κ Λ₁ S :=
+  ChaosF.Proofs.arr_visits_test P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The tubes: overfull tubes supply disjoint witness pairs; union over a polynomial family of test paths relative to the labels. -/
 theorem tubes_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Tubes F L back Z (ypos F L back Z) κ Λ₁ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ _ S => Tubes F L back Z (ypos F L back Z) κ Λ₁ S :=
+  ChaosF.Proofs.arr_tubes_test P hP Bs T pad Cf cf κ a hκ ha
 
 /-- `new:Along` (L6657-6860): from `weighted_impulse` with two colours, `W₀ = N τ³`, `B = Λ p q/R²`, the repeated sources, and the transfer from coarse to fine visits. -/
 theorem ext_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
@@ -111,18 +116,24 @@ theorem matrix_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a :
 
 /-- Strong edges, direct visits and the sources of large displacement (L7225-7300, 7342-7440, 8330-8352). -/
 theorem strong_edges_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => StrongEdges F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => StrongEdges F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S :=
+  ChaosF.Proofs.stg_strong_edges P hP Bs T pad Cf cf κ a hκ ha (fun a' ha' Cl ml Ct mt => by
+    obtain ⟨C, c, hC, hc, m, N₀, g⟩ := tubes_test P hP Bs T pad Cf cf κ a' hκ ha' Cl ml Ct mt
+    refine ⟨C, c, hC, hc, m, N₀, fun F N L back hN hS hL => ?_⟩
+    obtain ⟨G, hG, k⟩ := g F N L back hN hS hL
+    refine ⟨G, hG, fun Z hZ S₀ hp hB => ?_⟩
+    obtain ⟨O, hO, q⟩ := k Z hZ S₀ hp hB
+    exact ⟨O, hO, fun S hS' => (q S hS').weighted⟩)
 
 /-- The sums for the marker (L8130-8260). -/
 theorem mark_sums_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => MarkSums F L back Z (ypos F L back Z) κ Λ₁ S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => MarkSums F L back Z (ypos F L back Z) κ Λ₁ S₀ S :=
+  ChaosF.Proofs.mks_mark_sums P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The sums for the multiplier (L8353-8412). -/
 theorem mult_sums_test (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (hκ : 1 ≤ κ) (ha : 0 < a) :
-    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => MultSums F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S := by
-  sorry
+    OnArray P Bs T pad Cf cf a fun F L back Z Λ Λ₁ c S₀ S => MultSums F L back Z (ypos F L back Z) κ Λ Λ₁ c S₀ S :=
+  ChaosF.Proofs.mlt_mult_sums_test P hP Bs T pad Cf cf κ a hκ ha
 
 /-- **All tests on one array** (assembly, with `coarse_tests` for the array itself). -/
 theorem array_tests (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :

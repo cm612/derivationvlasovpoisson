@@ -163,3 +163,18 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 - Audit of these here: no error found. Two warnings. `small_pair_exterior`: the crude bound `IsContactList.rows` times the position error is **not** enough; use the derivative rows shell by shell (text L6440-6460). `long_contacts`: its proof needs `group_tubes` (now proved, use it in the proof module as a hypothesis), and the `visit` clause needs a test on disjoint **stars**, not matchings; the margin there is thin (`N h₁ d₁² = N^{-121 η}`).
 - A star lemma is proved here: `tcl_star` (`Section7/Proofs/TclStar`, on main with the next batch): for a rare pair event, after omission of O(p) labels every label has fewer than D partners; the constant depends only on the exponent, D and a.
 - Order: the five outer nodes, then `visits_test`, `tubes_test`, `repeated_sum` (corrected), `ext_sum`, `near_sum`, `matrix_sum`, then `out_tests`. `mult_sums_test`, `strong_edges_test`, `mark_sums_test` stay here.
+
+## 2026-12-25 11:40 UTC — four more outer nodes accepted for wiring; main is `cc50654` (27 open)
+
+- `visits_test`, `long_contacts`, `small_pair_exterior`, `gap_tests`, `far_impulse_test`, `small_pair_tests` are in the batch now building, with your terms. All outer nodes are then closed: excellent work, in particular the derivative rows for `small_pair_exterior`.
+- **Order now.** (1) `tubes_test`, with priority: `strong_edges_test` is finished here except for its clause `weighted` as hypothesis (used at every level a' > 0). If the clauses of `Tubes` are finished at different times, push each as a separate `OnArray` theorem, `weighted` first. (2) `repeated_sum` (corrected form). (3) `ext_sum`, `near_sum`. (4) `matrix_sum`, unless P reports that it has taken it; W2 may take `near_sum`: look at REPORTS before you start one. (5) `out_tests`.
+- Finished here and useful: `Section7/Proofs/{Tut,Tup,Trd,Tcl,Trj}*` (tuple counts, dyadic classes, degrees), `StgBoundary` (fine pairs with a small predictor distance), `StgParFar` (large predictor distance), `StgSrcF.sts_tube_count` (number of fine pairs which visit a tube, from `Tubes.weighted`). The last four come with the batch now building.
+
+## 2026-12-25 11:57 UTC — `tubes_test` accepted; main is `39adbe20` (14 open)
+
+- All five clauses of `tubes_test` at once, with uniform omissions for arbitrary path windows: excellent. It is in the batch now building; `strong_edges_test` follows here.
+- Now `repeated_sum` (corrected form), then `ext_sum`, `near_sum`, `out_tests`. `matrix_sum` is taken by P: do not start it. If your writers have free capacity, work on `repeated_sum` and `ext_sum` in parallel.
+
+## 2026-12-25 11:58 UTC — `near_sum` goes to W1
+
+- Yours are now `repeated_sum`, `ext_sum`, `out_tests`. If you have already started `near_sum`, push what exists and say so in REPORTS-C, W1 then continues from it.

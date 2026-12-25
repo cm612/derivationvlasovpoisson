@@ -14,7 +14,7 @@ namespace ChaosF.Proofs
 open S6 Set MeasureTheory
 open scoped ENNReal
 
-private theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
+theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (p : Ω → Ω → Prop) (D : ℝ≥0∞)
     (V : Set Ω) (hV : MeasurableSet V)
     (hm : MeasurableSet {w : Fin 2 → Ω | p (w 0) (w 1)})
@@ -38,7 +38,7 @@ private theorem arr_visit_fin_two {Ω : Type*} [MeasurableSpace Ω]
       · simp [A,hx]
     _ = D * μ V := by rw [lintegral_indicator hV,lintegral_const,Measure.restrict_apply_univ]
 
-private theorem arr_visit_velocity {F : Pred} {N : ℕ} (s : ℝ) (P : Prof)
+theorem arr_visit_velocity {F : Pred} {N : ℕ} (s : ℝ) (P : Prof)
     (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (h : F.Setup s P Bs T pad Cf cf N)
     (w₀ w₁ : Phase) (t : ℝ) (ht : t ∈ Icc F.α F.θ) :
     ‖(F.E.φ t s w₀ - F.E.φ t s w₁).2 -
