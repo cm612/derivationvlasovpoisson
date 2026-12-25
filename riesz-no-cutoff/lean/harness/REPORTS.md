@@ -1199,3 +1199,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Discharged substantial `scaledPathDerivInput_sumUpdate` smoothness/measurability/continuity inputs, derived majorant comparison uniformly from background closeness, and proved good-row/ball persistence and an explicit global row bound. Closed the formal order-one base step and its first tested-family instantiation.
 - Integrated eight modules under `ProofsB/S5/Base/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20281 jobs. All 37 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Not complete S5 part (ii): `CharacteristicHigherRegularity` for j≥2 and the local small-constant neighbourhood estimate remain open; the crude global row constant is not presented as the paper's small constant. Accepted `smy3c5f10/m2`; replacement `smy3dm8w0` takes those two inputs.
+
+
+## 2026-12-25 — S10 higher-r and tail components CLOSED conditionally
+
+- Branch/code: `team-b/main` `ed34264b73db44c17a8a2e202886c1d32f0a2fb8`.
+- Proved `all_r_mean_S10RowInputs_field` for every `r≥2` up to `n-2`, with exact `(C0+1)N^η(h²b^(1+d)+N⁻¹)` bound, plus `int_pow_S10RowInputs_ge_two`. Proved `tail_mean_S10RowInputs_field` and `int_tail_S10RowInputs`, preserving the actual `N⁻¹⁰⁰` geometric factor and supplying the profile-based adapter without a separate tail-integrability hypothesis.
+- The good/bad split uses the deterministic operator estimate, S9 zero-diagonal comparison, and Hölder cancellation on the bad event. Eventual scalar smallness is proved; `hB0`, Wb mean/discrepancy L¹/Lᵖ moments and good-event data remain explicit inputs, not claimed from other jobs.
+- Integrated six modules under `ProofsB/S10/AllR/`, splitting two multi-proof files at checked declaration boundaries. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20293 jobs. All 61 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
+- Accepted `smy3c5f4t/m4`. Remaining: r=0 (`m2`) and r=1 (`m3`) mean rows, their moment inputs, S5 variation and S9 velocity-shell expectation.
