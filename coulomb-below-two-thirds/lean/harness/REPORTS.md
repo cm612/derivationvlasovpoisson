@@ -1517,3 +1517,181 @@ The ordinary build of `SignedFirstListPhysical` passed. Its axiom audit, includi
 The second weighted list is closed at `4f3d28ed9` (`SignedSecondListPhysical`), and the exact cross restoration price at `6683b5127` (`SignedCrossListPhysical`). Both passed the pinned ordinary build and print only propext, Classical.choice and Quot.sound. The second combines both diagonal-root and all three distinct-source placements, with budget `C * logScale N ^ 15`. The cross proof keeps the actual directed cross suffix and the disjoint four-label condition, with budget `C * logScale N ^ 12`.
 
 For either input replace `signed_first_list_physical` in the preceding closing-term recipe by `signed_second_list_physical` or `signed_cross_list_physical`, respectively, with exactly the same arguments and event application. These give fields `second` and `price₁` of `SignedListBudgets`. The remaining `price₂` retains the exterior-source exclusion defining `D-C`; its five-label tuple expansion, re-rooting, and ordinary mass are already checked. The mixed full edge has an additional overlap term priced by its actual step length. The fourth event and joint assembly are still being checked. No frozen statement edits.
+### P — S5.central_edges CLOSED unconditionally
+
+The sampled diagonal test uses the bounded kernel U I min(1,coefEnvelope/ell), with the full conditional estimate from CentralDiagMean and true visit-row cap. The second edge's amplitude uses min(1,coefEnvelope²/(ell tc)), hence its conditional mean is C L³ q²h/(ell tc). The central receiving list pays incoming edge degrees for every source anchor, not just the retained anchors. The union of the edge, diagonal and visit lists controls both orientations and still uses all original sources.
+
+The near-receiver conditional visit mass has the precise bound C r² H³/v² for H≥h; the first lag uses h rather than tau and the separated lags use the two-time positional estimate. The exact rare-term decomposition accounts for k=j by the bounded diagonal test, the three other repeated-label cases by the near-position triple test, and the two distinct quadruple families (two edges at the same receiver or at opposite receivers) by independent conditional leaves. All tuple estimates are adaptive-mask estimates on the original product sample. The star and cross incidences are controlled by symmetrising just the receiving edge mask; this never removes a source. The explicit power margins imply the claimed strictly positive saving after absorbing logarithms.
+
+All 42 new declarations (41 supporting declarations and the root) in 18 modules build and pass transitive #print axioms (CentralRareAxioms.lean plus CentralEdgesAxioms.lean); standard axioms only, with centralDistinct axiom-free. The frozen central_edges header matches exactly. Neither an open theorem nor a new assumption is used.
+
+Chief: import `ChaosF.Section5.Proofs.CentralEdges` and close:
+```lean
+exact ChaosF.Proofs.central_edges_proof Bs T pad Cf cf a A CM ha hA
+```
+
+Next: the remaining central cubes/defect and linear tests of MidNodes. The noncentral_shell statement permits signed ez; its use of an error budget as a nonnegative remainder needs separate care.
+
+### P — referee obstruction: frozen noncentral_shell is false with signed ez (mathematical counterexample, not yet Lean-encoded)
+
+The backward error assumption is only |e_i|≤CD (|sum az_ik|+ez_i). Unlike the forward error assumption, this does not imply ez_i≥0. This is not merely a missing step in the proof. Here is an asymptotic counterexample with an admissible datum; the spatial scale r=h and lag [0,h] make ell=1.
+
+Use the example datum of main_example at time 0, with any of its reference flows and an admissible core profile (enlarge Cf to include the profile bound). Fix A=12. Take a smooth radial compactly supported shell K_r(x)=r⁻² psi(|x/r|)(x/r), with psi=1 on [1/2,3/2] and psi=0 for |x/r|≥2, smooth as a vector field at zero. The sequence Bs can be fixed to bound all derivatives of that rescaled bump; r=h exceeds rho for large N. Choose a fixed CD>0 from the already proved piece_derivative_parameters, so the derivative premise of noncentral_shell is valid for every large N. All scales and coefficients are those of the frozen statement.
+
+Take S={1,2,3}, writing b for a unit spatial vector and choosing a fixed speed s=1/8. At y, take positions 3b,0,6b and velocities sb,-sb,0; at z, move only the first position to h b and keep all velocities unchanged. Thus e_1=((h-3)b/h,0), e_2=e_3=0. All pairs in y and all pairs involving label 3 in z have distance bounded below by a fixed positive constant throughout the lag, so their I weights are exactly tau*r². The other N-3 marks are irrelevant. Put ay_12=e_1 and every other ay entry zero, and ey=0. Since ell=1 and tStar→0, clipN(e_1)=(0,1), all clipped first components vanish, and the forward positive cost is exactly 2 U tau*r². Set delta=2 U tau*r².
+
+For the backward array put one single large impulse az_31=M b (in the scaled phase space, e.g. position component), all others zero, ez_1=|e_1|/CD, ez_2=0, ez_3=-M. Choose M>1 large enough that M*2*tau*r²≥ez_1*(I_12(z)+I_13(z)). This gives the backward displacement inequalities (e_3=0, the bound at label 3 is exactly zero), and the signed backward error budget is ≤0. The backward clipped positive cost is exactly 2 U tau*r² because only the third row has clipN=(0,1) and it has only far pairs. Thus every frozen hypothesis is satisfied.
+
+But at z the uncentred score for pair (1,2) has magnitude bounded below by c/r², with fixed sign, throughout [0,h], for all sufficiently large N. Indeed the relative position divided by h is (1+2s u/h)b+O(h) by bounded acceleration, within the selected plateau; the velocity scores of the example converge uniformly to -sb/sqrt(1+s²) and +sb/sqrt(1+s²), respectively. The one-mark conditional mean score corrections and the double mean correction are O(r) uniformly: support has spatial volume O(r³), kernel norm O(r⁻²), with bounded scores and spatial density. The far uncentred pairs vanish, so their centred primitive costs only O(q h r). Also h/tau→0. Consequently |pairSum(P,z)-pairSum(P,y)|≥c' q h/r²=c' U for large N, whereas C delta=2 C U tau h²=o(U) for every fixed C. This is a contradiction.
+
+The exact missing hypothesis is nonnegativity of the backward remainder on S (e.g. add `∀ i∈S, 0≤ez i`); alternatively use the stronger natural first-variation error bound `∀ i∈S, ‖e i - ∑ k ∈ Finset.univ.erase i, az i k‖ ≤ ez i`. The actual backward_transfer theorem supplies such a nonnegative remainder. No frozen file changed. Please correct the interface on main before I attempt the deterministic noncentral proof. Meanwhile I continue independent central/linear work.
+
+Merged latest main 9fa89e880929f6eeabf19855e372f2767b913ad4 (Team A 03:14 order) into dot/p; the Part D stress refactor invalidates a large transitive Lean closure, so a clean replay of those affected dependencies is underway. The previous full central_edges and ball_visits checkpoints were verified before the merge.
+
+### P — corrected S5.noncentral_shell CLOSED unconditionally
+
+The correction on main edd648e7 is merged. The proof uses the nonnegative scalar discarded-coordinate of clipN: either every source is unclipped, or the coefficient norm is at least ell. The rescaled minimum of the actual displacement square is bounded by 2(max(1,CD))² times F0(clipped norm/ell)+error/ell at each endpoint. Small pairs use local quadratic Taylor and the two clipped first-variation replacements; large pairs pay the two endpoint primitive bounds and the clipped linear term. The centred kernel is symmetric at every time, which also identifies the second derivative slot with the reversed first slot. The existing Part D pair_endpoint_from_rows converts the directed error budgets to the unordered pair sum. All corrected premises are used, no new assumptions.
+
+Six noncentral modules NoncentralScalar, NoncentralClip, NoncentralTaylor, NoncentralPairScalar, NoncentralPairTaylor, NoncentralShell; all declarations independently build, with standard axiom checks. Corrected frozen header matches exactly. The root was recompiled after the latest merge (MidDefs now rebuilt), and #print axioms noncentral_shell_proof gives only [propext, Classical.choice, Quot.sound].
+
+Chief: import `ChaosF.Section5.Proofs.NoncentralShell` and close:
+```lean
+exact ChaosF.Proofs.noncentral_shell_proof Bs T pad Cf cf A hA CD
+```
+
+Also included five isolated preparatory modules for subsequent linear tests: MidColour, MidColourPositive, MidPositiveTail, MidFibre, MidFibreTails. These prove the exact distinct triple colouring factor eight, the complementary-colour nonlinear positive comparison, the relative-mean nonnegative sample-capped fibre tail (threshold 2 mean+extra), the two-sided signed polynomial tail, and uniform fibre-to-product probability transfer. Together with the six noncentral files, 27 declarations pass the separate transitive axiom audits (/tmp/NoncentralAndColourAxioms.lean and /tmp/NoncentralShellAxioms.lean).
+
+Regarding the rebuild: no stress theorem is used by the noncentral proof. The dependency is inherited through MidDefs → StepDefs → FrameDefs → MixedDefs → WorkBounds → WkRescale → RepulsiveChaos.Long.Endgame. This is why the merge required replaying a large transitive closure. Follow-up: central_shell first as ordered.
+
+### P — 2026-12-25 03:54 UTC: central-shell endpoint algebra and normalized row replacements
+
+Checked six new isolated modules `CentralEndpointIdentity`, `CentralClipScalar`,
+`CentralClipRow`, `CentralClipError`, `CentralClipConcrete`, and
+`CentralClipDataConcrete` in `Section5/Proofs`. The exact trapezoid endpoint
+identity retains the mixed cross terms; their absolute estimate retains
+the sum of the two endpoint weights. The normalized row replacements hold
+with constants 514 C Λ² and 1030 C Λ³ for the clipped weight and first
+variation, plus the capped norm bound. The row error is
+min(1,R)+F1(u)+min(1,u)D+B. The concrete smooth cutoff satisfies every
+abstract clipped-data property, including a globally capped Lipschitz bound.
+All 21 declarations checked with pinned Lean 4.37.0 and `#print axioms`;
+only propext, Classical.choice, Quot.sound. No frozen statement or other
+writer's file changed. Next: translate to the physical normalization,
+prove the cubic trapezoid defect replacement and sum the two endpoint
+tests (each on its own exceptional list); `central_shell` remains open.
+
+### P — 2026-12-25 04:00 UTC: scaled row estimate and cubic defect
+
+Checked `CentralRowScale`, `CentralRowActual`, `CentralTrapLocal`,
+`CentralTrapCubic`, `CentralTrapScale`, `CentralTrapWeight`,
+`CentralTrapSecant`, and `CentralTrapSum`. The clipped row replacements
+now use the manuscript's exact `rowD,rowZ,rowB,rowU,coefC` maps, over
+all sources before removing irrelevant edges. The raw trapezoid defect
+uses Hessian symmetry and a third derivative remainder on the segment;
+the clipped defect has its cubic bound and a globally capped secant
+with quadratic smallness, even when one endpoint lies outside the
+support. The normalized sum lemma establishes the largest-edge argument
+with a polynomial factor 2K(L+1)^3, with no assumption on absolute edge
+sizes. All 26 declarations compiled and passed transitive axiom audit
+(standard three only). Remaining: join the two edge arrays via a disjoint
+sum, transfer the cubic defect to the actual row errors and finish
+the weighted endpoint summation with separate exceptional lists.
+
+### P — 2026-12-25 04:16 UTC: CENTRAL SHELL COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralShell`.
+Closing term: `exact ChaosF.Proofs.central_shell_proof χ hχ Bs T pad Cf cf A hA CD`.
+The header matches the current frozen `central_shell` exactly (only the name differs).
+No open input theorem is used: all 59 declarations in the last 17 modules,
+including the root, passed Lean 4.37.0 and `#print axioms` with only
+`[propext, Classical.choice, Quot.sound]`. The previous two checkpoints
+contribute 47 more audited declarations. In particular:
+* The disjoint union of the two edge lists yields exactly
+  (B_i+B_j+D_i Z_j+D_j Z_i), with the two actual row errors.
+* All clipped endpoint terms are estimated separately at y and z, with
+  their own exceptional lists. The directed good price equals the sum
+  of the remainder, cubes and rare prices; the full endpoint price is
+  at most (7\delta) at each endpoint, without inferring an omission
+  from the opposite endpoint. The signed totals cost (4\delta).
+* The two endpoint first derivatives are identified by exact translation
+  of the primitive, the second slot by symmetry. The final deterministic
+  inequality uses (m=4,N_0=0), with a constant depending only on the
+  cutoff and CD. No statement or assembly file changed.
+* The six files changed on main from edd648e7 to 372851af have been
+  merged into dot/p; the two Lean modules among them are outside this
+  proof's full transitive import closure. Next: central_defect, then
+  central_cubes, linear_positive_test and linear_exchange in Team A's order.
+
+### P — 2026-12-25 04:17 UTC: central defect conditional tests, preparation
+
+Seven new checked modules: `CentralDefectCentring`, `CentralDefectKernel`,
+`CentralDefectMeas`, `CentralGramVariance`, `CentralDefectScales`,
+`MidFibreFinite`, `CentralDefectColumn`. The original central_shell report
+above was written provisionally; its actual remote push was about 04:10 UTC.
+The one-impulse theta and defect kernels are jointly measurable, separately
+centred in the fresh mark, and bounded pointwise by 4 W(x,y) d(x,a);
+the first derivative is exactly centred by differentiation under a
+uniformly dominated integral, including the shifted first mark.
+The conditional column's second moment follows from a weighted Schur
+estimate on the full Gram matrix (including diagonals). Its scale satisfies
+U² (m+m²) (h/ell²+p) ≤ 12 p h² N^(-eta/100) on central pieces.
+The signed polynomial-test tail now works on an arbitrary finite
+coordinate fibre, including an empty colour class. All 30 new declarations
+compiled and were audited: standard three axioms only.
+Next: apply conditional fibres on fixed lists, average over colours with
+the checked Part D colour-list tools, and extend omissions.
+
+### P — 2026-12-25 04:32 UTC: CENTRAL DEFECT COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralDefectRoot`.
+Closing term: `exact ChaosF.Proofs.central_defect_proof χ hχ Bs T pad Cf cf a CM ha`.
+The exact current frozen header matches (only the theorem name differs).
+No open dependency: 44 declarations in the 18 modules of this checkpoint
+and 30 from f18516f were all checked with pinned Lean and transitive
+`#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+The two signed tests use conditional concentration on each fixed
+colour fibre and prescribed list (no measurable selection assumed).
+The checked colour-list union controls a fraction N^-100 of bad colours
+rather than union-bounding 2^N assignments. The actual impulse kernel
+uses all original sources, including removed labels, and the repeated
+source is bounded by the separate checked central diagonal event.
+A strengthened incidence margin U(1+m)pPlus ≤ 4 p h N^(-100000 eta)
+extends the signed estimate to the large omission budget, with both
+incoming and outgoing deleted pairs paid. The joint event is common to
+theta and defect and uniform in admissible M. The two small wrappers
+in CentralDefectPieceInput replay the existing deterministic
+piece_derivatives and visit_weight arguments in a narrower import closure.
+Next: central_cubes (including the exceptional-light sets).
+
+### P — 2026-12-25 04:39 UTC: central cubes, ball families and scale preparation
+
+Seven new modules `CentralCubeScalar`, `CentralCubeClips`,
+`CentralCubePowers`, `CentralCubeBallUnion`, `CentralCubeMeanScale`,
+`CentralCubeIncidenceScale`, `CentralCubeFamilyScale` (16 checked and
+axiom-audited declarations, standard three only). The baseline term
+is priced by κ F0 of the actual row, with no assumed count of small
+rows; the full row's light cutoff tStar is converted to the tc cutoff
+using the checked degree estimate. Psi and Phi both satisfy IsClip.
+Ball visits are simultaneous at all actual dyadic light radii and
+the near radius, with O(log N) events and a single union of omissions.
+The frozen light_rows has only the global bound B ≤ Λ B_*'; even this
+weaker bound gives strict mean margins: ≤6 Λ^6 ph N^(-100000 eta)
+for the cubic and ≤2 Λ^4 ph N^(-100000 eta) for the mixed expectation.
+The exceptional incidence estimate uses the actual G_* factor,
+U(1+G_*m) ≤3h N^(-20000 eta) and
+(U/ell)(1+G_*m) ≤3 N^(32000 eta).
+Next: positive-price assembly, near exceptional contribution, and
+the baseline positive-test interface (the first conclusion of
+linear_positive_test, still open and explicitly identified).
+
+### P — 2026-12-25 04:44 UTC: central cube family and near incidence prices
+
+Two further independently checked declarations:
+- `CentralCubeFamilyCost.central_cube_family_cost` (namespace `ChaosF.Proofs`): includes both sparse incidence and volume mean of every far family, with cubic cost at most `12 K^7 p h N^(-eta/100)`, and mixed cost at most `4 K^5 p h N^(-eta/100)` (the latter for the distinct-source ball test).
+- `CentralCubeNearCost.central_cube_near_scale`: the whole near exceptional bracket scale, including the `(tStar+eStar)/ell` factor, is at most `12 h N^(-20000 eta)` before logarithms.
+
+Both modules built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1`; both `#print axioms` exactly `[propext, Classical.choice, Quot.sound]`. Frozen statements unchanged. Remaining: deterministic finite-sum split using the cover and row threshold, repeated-source diagonal, near-set incidence with row/clip caps, event intersection. Baseline `kap * F0` uses the existing first positive conclusion of `linear_positive_test`; will keep this dependency explicit until that node is proved.
+
+### P — 2026-12-25 04:46 UTC: deterministic near exceptional pair price
+
+`CentralCubeUnionPrice.lean`: `central_cube_union_price` uses kernel symmetry to charge either marked endpoint at factor two; `central_cube_near_price` combines the marked-end count, rowZ cap, clipped coefficient cap and previous scale theorem, bounding the exact near exceptional pair bracket by `120 K^6 p h N^(-20000 eta)`. Both independently built and `#print axioms` standard only. The two positive conclusions of existing `linear_positive_test` suffice for the remaining baseline F0 and diagonal edge term (use `central_edge_diag_le` with the actual norm and `min 1 (norm/ell) = min ell norm / ell`); no separate diagonal event necessary for central_cubes. Next near incidence bound from the ball union and common D; cubic/mixed finite-sum assembly, then solve linear_positive_test itself.
