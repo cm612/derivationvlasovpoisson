@@ -2192,3 +2192,7 @@ mid_second_impulse_domination proves the actual second mark velocity derivative 
 ### Dot P — 2026-12-25 23:15 UTC — N8: actual weighted second-mark impulse derivative rows
 
 mid_actual_weighted_second_impulse_rows gives both force-weighted rows of the true second derivative, exact c^-epsilon B^(2-alpha)+nu^-1 B^(4-2alpha)+L²B^d scale. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:15 UTC — N8: actual second-mark impulse derivative joint measurability
+
+mid_second_impulse_joint_measurable discharges joint fixed-launch mark measurability using the negative reversed raw derivative integral. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
