@@ -40,6 +40,7 @@ public import RieszChaos.ProofsB.S1.Results
 public import RieszChaos.ProofsB.S2.S2StatementsProved
 public import RieszChaos.ProofsB.S2.S2QPointwise
 public import RieszChaos.ProofsB.S2.S2Shift
+public import RieszChaos.ProofsB.S3.GoodInputsS2
 public import RieszChaos.ProofsB.S4.S4Statements
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.I1StrongFlat
