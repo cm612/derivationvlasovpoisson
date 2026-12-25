@@ -10,6 +10,9 @@ public import RepulsiveChaos.Stress.Chord.Weights
 Upstream of `Stress/Work.lean`, which closes `growing_work_bound` from these lemmas. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter
 open scoped ENNReal
@@ -37,32 +40,15 @@ theorem perpV_norm_le_relV {n : ℕ} (a : StressPaths n) (t : ℝ) (i j : Fin n)
     ‖perpV a t i j‖ ≤ ‖relV a t i j‖ :=
   perp_norm_le_aux (relV a t i j) (relN a t i j) (relN_norm_le_one a t i j)
 
-/-- `r F(r) ≤ λ` for the dimensional force `F = dimForce p`, `r ≥ 0` (`σ < 1`, `λ ≥ 0`). -/
+/-- `r F(r) ≤ Cg λ` for the dimensional force `F = dimForce p`, `r ≥ 0` (`σ < 1`, `λ ≥ 0`). -/
 theorem dimForce_mul_le {p : StressParams} (hp : p.Valid) {r : ℝ} (hr : 0 ≤ r) :
-    r * dimForce p r ≤ p.lam := by
-  obtain ⟨-, -, -, -, -, -, hσ1, hlam, -⟩ := hp
-  unfold dimForce
-  have hm : r * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)) ≤ 1 := by
-    rcases le_total r 1 with h1 | h1
-    · have hpow : r ^ (1 - p.sigma) ≤ 1 := Real.rpow_le_one hr h1 (by linarith)
-      calc r * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)) ≤ r * r ^ (1 - p.sigma) :=
-            mul_le_mul_of_nonneg_left (min_le_left _ _) hr
-        _ ≤ r * 1 := mul_le_mul_of_nonneg_left hpow hr
-        _ ≤ 1 := by linarith
-    · have hr2 : (0 : ℝ) < r ^ 2 := pow_pos (by linarith) 2
-      have hneg : r ^ (-2 : ℝ) = (r ^ 2)⁻¹ := by
-        rw [show (-2 : ℝ) = -(2 : ℝ) by norm_num, Real.rpow_neg hr, Real.rpow_two]
-      calc r * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)) ≤ r * r ^ (-2 : ℝ) :=
-            mul_le_mul_of_nonneg_left (min_le_right _ _) hr
-        _ = r * (r ^ 2)⁻¹ := by rw [hneg]
-        _ = r / r ^ 2 := by ring
-        _ ≤ 1 := by
-            rw [div_le_one hr2]
-            nlinarith
-  calc r * (p.lam * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ)))
-      = p.lam * (r * min (r ^ (1 - p.sigma)) (r ^ (-2 : ℝ))) := by ring
-    _ ≤ p.lam * 1 := mul_le_mul_of_nonneg_left hm hlam.le
-    _ = p.lam := mul_one _
+    r * dimForce p r ≤ ProfileFamily.Cg * p.lam := by
+  obtain ⟨-, -, -, -, -, hσ0, hσ1, hlam, -⟩ := hp
+  rcases eq_or_lt_of_le hr with h | h
+  · subst h
+    have := ProfileFamily.one_le
+    nlinarith
+  · exact dimForce_mul_le_Cg hσ0 hσ1 hlam.le h
 
 /-- The operator norm of `D_v²g(t,z)` is at most the score constant (on `[0,T]`). -/
 theorem velHess_norm_le {p : StressParams} (hT : 0 ≤ p.T) {Cs : ℝ} {g : ℝ × Phase → ℝ}
@@ -287,7 +273,7 @@ theorem scalarK_abs_le {n : ℕ} {p : StressParams} (hT : 0 ≤ p.T) {Cs : ℝ} 
 /-- (G10) Endpoint costs: `|c(r)| ≤ 3λ` (`correctionC_uniform`, `H = 1`) and `|K| ≤ C_g`, so the boundary term is `≤ 12 λ C_g`. -/
 theorem growing_endpoint_cost {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a) {Cs : ℝ}
     (g : ℝ × Phase → ℝ) (hg : StressScore p Cs g) (i j : Fin n) {t₀ : ℝ} (ht₀ : t₀ ∈ Icc 0 p.T) :
-    |correctionC p 1 (relR a t₀ i j) * scalarK g a t₀ i j| ≤ 12 * p.lam * Cs := by
+    |correctionC p 1 (relR a t₀ i j) * scalarK g a t₀ i j| ≤ 12 * ProfileFamily.Cg * p.lam * Cs := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hCs : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ht₀ 0)
@@ -295,16 +281,18 @@ theorem growing_endpoint_cost {n : ℕ} (p : StressParams) (a : StressPaths n) (
   have hc := StressChord.correctionC_uniform ha.valid (le_refl (1 : ℝ)) hr
   have hK := scalarK_abs_le hT hg a ht₀ i j
   rw [abs_mul]
-  calc |correctionC p 1 (relR a t₀ i j)| * |scalarK g a t₀ i j| ≤ (3 * p.lam) * Cs :=
-        mul_le_mul hc hK (abs_nonneg _) (by linarith)
-    _ ≤ 12 * p.lam * Cs := by nlinarith
+  calc |correctionC p 1 (relR a t₀ i j)| * |scalarK g a t₀ i j| ≤ (3 * ProfileFamily.Cg * p.lam) * Cs :=
+        mul_le_mul hc hK (abs_nonneg _) (by have := ProfileFamily.one_le; positivity)
+    _ ≤ 12 * ProfileFamily.Cg * p.lam * Cs := by
+        have := ProfileFamily.one_le
+        nlinarith [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ ProfileFamily.Cg) hlam) hCs]
 
 /-- Per-pair bound of the spatial term: `F |⟨n, ∫_u D_x D_vg[relX]⟩| ≤ Cs λ/(1+T)` (`F r ≤ λ`, `‖D_x D_v g‖ ≤ Cs/(1+T)`). -/
 theorem growing_pair_bound {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : StressData p a) {Cs : ℝ} (g : ℝ × Phase → ℝ)
     (hg : StressScore p Cs g) {t : ℝ} (ht : t ∈ Icc 0 p.T) (i j : Fin n) :
     |dimForce p (relR a t i j) * inner ℝ (relN a t i j) (∫ u in Icc (0 : ℝ) 1,
         fderiv ℝ (fun x : Pos => velGrad g t (x, chord u (a.v t i) (a.v t j))) (chord u (a.x t i) (a.x t j))
-          (relX a t i j))| ≤ Cs * p.lam / (1 + p.T) := by
+          (relX a t i j))| ≤ Cs * ProfileFamily.Cg * p.lam / (1 + p.T) := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hCs : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ht 0)
@@ -343,25 +331,26 @@ theorem growing_pair_bound {n : ℕ} {p : StressParams} (a : StressPaths n) (ha 
     _ ≤ dimForce p (relR a t i j) * (Cs / (1 + p.T) * relR a t i j) :=
         mul_le_mul_of_nonneg_left (hinner.trans hI) hF
     _ = Cs / (1 + p.T) * (relR a t i j * dimForce p (relR a t i j)) := by ring
-    _ ≤ Cs / (1 + p.T) * p.lam := mul_le_mul_of_nonneg_left (dimForce_mul_le ha.valid (norm_nonneg _)) hq0
-    _ = Cs * p.lam / (1 + p.T) := by ring
+    _ ≤ Cs / (1 + p.T) * (ProfileFamily.Cg * p.lam) := mul_le_mul_of_nonneg_left (dimForce_mul_le ha.valid (norm_nonneg _)) hq0
+    _ = Cs * ProfileFamily.Cg * p.lam / (1 + p.T) := by ring
 
 /-- (G4) Spatial term: `|∫ ∑_{i<j ∈ m} F ⟨n, ∫_u D_x D_vg[relX]⟩| ≤ C_g λ k²` (`n ≤ k`, `∫_0^T dt/(1+T) ≤ 1`). -/
 theorem growing_spatial_term {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : StressData p a) (m : ℝ → Finset (Fin n))
     (hm : GrowingList p m) {Cs : ℝ} (g : ℝ × Phase → ℝ) (hg : StressScore p Cs g) :
     |∫ t in Icc 0 p.T, ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), dimForce p (relR a t i j) *
         inner ℝ (relN a t i j) (∫ u in Icc (0 : ℝ) 1, fderiv ℝ (fun x : Pos => velGrad g t (x, chord u (a.v t i) (a.v t j)))
-          (chord u (a.x t i) (a.x t j)) (relX a t i j))| ≤ Cs * p.lam * (p.k : ℝ) ^ 2 := by
+          (chord u (a.x t i) (a.x t j)) (relX a t i j))| ≤ Cs * ProfileFamily.Cg * p.lam * (p.k : ℝ) ^ 2 := by
   have hT : 0 ≤ p.T := ha.valid.2.2.1
   have hlam : 0 ≤ p.lam := (ha.valid.2.2.2.2.2.2.2.1).le
   have hCs : 0 ≤ Cs := le_trans (norm_nonneg _) (velHess_norm_le hT hg ⟨le_rfl, hT⟩ 0)
+  have hCg0 : 0 ≤ ProfileFamily.Cg := zero_le_one.trans ProfileFamily.one_le
   have hk : (n : ℝ) ≤ p.k := Nat.cast_le.2 ha.count
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have hc0 : 0 ≤ Cs * p.lam / (1 + p.T) := div_nonneg (mul_nonneg hCs hlam) (by linarith)
+  have hc0 : 0 ≤ Cs * ProfileFamily.Cg * p.lam / (1 + p.T) := div_nonneg (mul_nonneg (mul_nonneg hCs hCg0) hlam) (by linarith)
   have hbound : ∀ t ∈ Icc 0 p.T, ‖∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), dimForce p (relR a t i j) *
         inner ℝ (relN a t i j) (∫ u in Icc (0 : ℝ) 1, fderiv ℝ (fun x : Pos => velGrad g t (x, chord u (a.v t i) (a.v t j)))
           (chord u (a.x t i) (a.x t j)) (relX a t i j))‖ ≤
-      (p.k : ℝ) * ((p.k : ℝ) * (Cs * p.lam / (1 + p.T))) := by
+      (p.k : ℝ) * ((p.k : ℝ) * (Cs * ProfileFamily.Cg * p.lam / (1 + p.T))) := by
     intro t ht
     rw [Real.norm_eq_abs]
     calc |∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), dimForce p (relR a t i j) *
@@ -371,30 +360,30 @@ theorem growing_spatial_term {n : ℕ} (p : StressParams) (a : StressPaths n) (h
           inner ℝ (relN a t i j) (∫ u in Icc (0 : ℝ) 1, fderiv ℝ (fun x : Pos => velGrad g t (x, chord u (a.v t i) (a.v t j)))
           (chord u (a.x t i) (a.x t j)) (relX a t i j))| :=
           (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _)
-      _ ≤ ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), Cs * p.lam / (1 + p.T) := by
+      _ ≤ ∑ i ∈ m t, ∑ j ∈ (m t).filter (fun j => i < j), Cs * ProfileFamily.Cg * p.lam / (1 + p.T) := by
           apply Finset.sum_le_sum
           intro i _
           apply Finset.sum_le_sum
           intro j hj
           have hij : i ≠ j := ne_of_lt (Finset.mem_filter.1 hj).2
           exact growing_pair_bound a ha g hg ht i j
-      _ ≤ ∑ i : Fin n, ∑ j : Fin n, Cs * p.lam / (1 + p.T) := by
+      _ ≤ ∑ i : Fin n, ∑ j : Fin n, Cs * ProfileFamily.Cg * p.lam / (1 + p.T) := by
           refine (Finset.sum_le_sum fun i _ => Finset.sum_le_univ_sum_of_nonneg fun j => hc0).trans ?_
           exact Finset.sum_le_univ_sum_of_nonneg fun i => Finset.sum_nonneg fun j _ => hc0
-      _ = (n : ℝ) * ((n : ℝ) * (Cs * p.lam / (1 + p.T))) := by
+      _ = (n : ℝ) * ((n : ℝ) * (Cs * ProfileFamily.Cg * p.lam / (1 + p.T))) := by
           simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (Cs * p.lam / (1 + p.T))) :=
+      _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (Cs * ProfileFamily.Cg * p.lam / (1 + p.T))) :=
           mul_le_mul hk (mul_le_mul_of_nonneg_right hk hc0) (mul_nonneg hn0 hc0) (by linarith)
   have hI := norm_setIntegral_le_of_norm_le_const (μ := volume) (s := Icc 0 p.T) (by simp) hbound
   rw [Real.volume_real_Icc_of_le hT, sub_zero, Real.norm_eq_abs] at hI
-  have hcT : (Cs * p.lam / (1 + p.T)) * p.T ≤ Cs * p.lam := by
+  have hcT : (Cs * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T ≤ Cs * ProfileFamily.Cg * p.lam := by
     have hq : p.T / (1 + p.T) ≤ 1 := (div_le_one (by linarith)).2 (by linarith)
-    calc (Cs * p.lam / (1 + p.T)) * p.T = (Cs * p.lam) * (p.T / (1 + p.T)) := by ring
-      _ ≤ (Cs * p.lam) * 1 := mul_le_mul_of_nonneg_left hq (mul_nonneg hCs hlam)
-      _ = Cs * p.lam := mul_one _
-  calc _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (Cs * p.lam / (1 + p.T))) * p.T := hI
-    _ = (p.k : ℝ) ^ 2 * ((Cs * p.lam / (1 + p.T)) * p.T) := by ring
-    _ ≤ (p.k : ℝ) ^ 2 * (Cs * p.lam) := mul_le_mul_of_nonneg_left hcT (by positivity)
-    _ = Cs * p.lam * (p.k : ℝ) ^ 2 := by ring
+    calc (Cs * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T = (Cs * ProfileFamily.Cg * p.lam) * (p.T / (1 + p.T)) := by ring
+      _ ≤ (Cs * ProfileFamily.Cg * p.lam) * 1 := mul_le_mul_of_nonneg_left hq (mul_nonneg (mul_nonneg hCs hCg0) hlam)
+      _ = Cs * ProfileFamily.Cg * p.lam := mul_one _
+  calc _ ≤ (p.k : ℝ) * ((p.k : ℝ) * (Cs * ProfileFamily.Cg * p.lam / (1 + p.T))) * p.T := hI
+    _ = (p.k : ℝ) ^ 2 * ((Cs * ProfileFamily.Cg * p.lam / (1 + p.T)) * p.T) := by ring
+    _ ≤ (p.k : ℝ) ^ 2 * (Cs * ProfileFamily.Cg * p.lam) := mul_le_mul_of_nonneg_left hcT (by positivity)
+    _ = Cs * ProfileFamily.Cg * p.lam * (p.k : ℝ) ^ 2 := by ring
 
 end RepulsiveChaos

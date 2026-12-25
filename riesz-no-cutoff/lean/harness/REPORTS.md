@@ -687,3 +687,53 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Added the conditional Schatten/projection reduction, soft two-time/two-radius visit bounds, dyadic shell estimates, cross-time `C/(d+|r-r'|)` pairing bound, and Fubini/scalar logarithmic identities. `FinalProjection` discharges every record field except the shell input. Five older HS helper declarations were prefixed `m14_` to avoid collision with canonical `SchattenReduction` helpers; proofs are otherwise unchanged.
 - Checks — full `lake build RieszChaos` succeeded with 19129 jobs. All 186 declarations compiled; 185 automated axiom reports plus `kernelHSSq_nonneg'` checked separately have exactly `[propext, Classical.choice, Quot.sound]`. No forbidden constructs. Local limits are 700000 (`SoftCrossBound`) and 600000 (`SoftShellClose`), below the chief's rule.
 - The submission was returned as incomplete so work continues on the remaining `ExactCoulombTruncatedShellHSBound`; this commit is supporting infrastructure, not a headline closure.
+
+
+## 2026-12-25 — `exists_adjointRepresentative` CLOSED
+
+- Branch/code commit: `team-b/main` `0115900f498433a741f13573692e4136619a70da`.
+- CLOSED the frozen root directly by `ProofsB.exists_adjointRepresentative_proof hα1 hαmax hbase hstrong D φ`. The `AdjointRepresentative` structure moved verbatim to `ProofsB/AdjointRepDefs.lean`; the frozen statement is unchanged.
+- Construction — `GenAct` gives the general-α transposed-kernel action with uniform bounds and joint parameter continuity; `DysonRep` builds the variable-terminal backward Dyson solution. The solution is identified with the propagator adjoint through the scalar/L² backward Volterra equation, derivative formula and Grönwall uniqueness, yielding a jointly continuous bounded representative a.e.
+- Checks — production `lake build RieszChaos.Main.TheoremProcess`; full `lake build RieszChaos` succeeded with 19183 jobs. Both the frozen root and proof term print exactly `[propext, Classical.choice, Quot.sound]`. All 67 declarations in the five new modules have standard axioms, no forbidden constructs or header warnings. Only two local `maxHeartbeats 790000` options occur.
+- Import audit — `AdjointRep` imports `AdjointRepDefs`, not `Main.TheoremProcess`; an environment assertion confirms the frozen statement is absent from its closure. Only the structure move and frozen proof body changed.
+- Next active nodes: the logarithmic propagator-kernel HS bound / exact-Coulomb projection, and the two path-loss headline theorems. `lemma_tubes` is closed on main.
+
+
+## 2026-12-25 — `exactCoulomb_projection_bound` CLOSED
+
+- Branch/code commit: `team-b/main` `4c52a7af41eee212375602099b3d261775758eb3`.
+- CLOSED the frozen root directly by `ProofsB.exactCoulomb_projection_bound_of_setup_closed D hTpos hT`. The previously conditional `exactCoulomb_projection_bound_of_shell_setup` is now discharged by `exactCoulomb_truncatedShellHSBound_of_setup`; the frozen statement is unchanged.
+- Proof — short-time attraction and centring kernel HS bounds use the cross-time `C/(d+|r-r'|)` estimate and Fubini. Schur conversion gives the operator HS bound, logarithmic conversion gives `O(√ℓ_N)`, and induction over short pieces proves arbitrary intervals. `FinalShellClose` packages the frozen projection estimate.
+- Integration — the cross-time coefficient is exposed independently of `N`; five duplicate HS helpers were removed in favour of canonical `SchattenReduction`. The new proof is split into 815-line `SoftShortInterval` and 239-line `SoftIntervalAssembly`. Every heartbeat option is at most 790000 (others 700000/600000).
+- Checks — production `lake build RieszChaos.Soft.ExactCoulomb`; full `lake build RieszChaos` succeeded with 19189 jobs. The frozen projection root, closed setup theorem and shell theorem print exactly `[propext, Classical.choice, Quot.sound]`. All 197 declarations across the nine integrated modules compiled; 196 automated axiom reports plus `kernelHSSq_nonneg'` checked separately are standard. No forbidden constructs or header warnings. `FinalShellClose` does not import the frozen statement module.
+- Next: `exists_exactCoulombOperators`, then the remaining free nodes listed in ORDERS. `lemma_tubes` is closed on main.
+
+
+## 2026-12-25 — PARTIAL: path-loss analytic support and exact blockers
+
+- Branch/code commit: `team-b/main` `862c6b9c7ab0788b0d335a031e01236a7a89545d`.
+- Integrated `lemma_tubes_smallTime_proof` (threshold `smallTubeStart m = m^{-1/4}`), energy-to-frozen-separation at `E ≤ N²/2`, diagonal/Hermitian Gaussian quadratic tails for covariance `I` and explicit covariance `1+B`, product second/fourth moments, and one-coordinate Taylor replacement. `ReplacementStep` is split from `ReplacementEngine` (633 and 812 lines). No path-loss headline is closed by these support files.
+- Checks — full `lake build RieszChaos` succeeded with 19203 jobs. All 79 declarations across the seven new modules compiled with standard axioms, no forbidden constructs, header warnings or heartbeat overrides.
+- **OPEN blockers for `theorem_pathloss_gaussian` / `theorem_pathloss_mixture`:** empirical-to-Gaussian replacement/Taylor majorants (`GaussianQuadraticLossBound`), triangular CLT (`GaussianQuadraticCLTBound`), pathwise comparison (`GaussianPathwiseComparisonBound`), backward-test identification `a₀ = U_τ^*φ` in L² (`GaussianBackwardTestAdjoint`), and a sharp `N^{-3}` separation event or generalized `κN^{-3}` field estimate.
+- **STATEMENT/PROOF GAP (cutoff constants):** with the project's ordered-pair `rieszEnergy 2`, `E ≤ N²` gives only `(2N³)⁻¹` separation, not `N^{-3}`; the checked sufficient threshold is `E ≤ N²/2`. Initial-energy-tail probability is only a sufficient reformulation and is not proved from current profile constants. The report does not silently alter the frozen cutoff.
+- The exhausted two-member run supplied these inputs; it found no literal headline proof. The large `PathLossGaussianSupport` split and typed missing-inequality predicates remain in the member directory, not production. Next work must address the five blockers above rather than repeat the field estimates.
+
+
+## 2026-12-25 — Gaussian CLT and profile-conditional path-loss support
+
+- Branch/code commit: `team-b/main` `f34ce7720f49e442fe5073c9e647560606218e18`.
+- Added the nine-module triangular Gaussian CLT, Gaussian stability, and characteristic-function/CDF replacement-transfer layer. The V3 replacement chain repairs the cubic/quartic mismatch; it is not composed with the incompatible old interface. This is support, not a literal `GaussianQuadraticCLTBound` closure.
+- Proved `gaussianBackwardTestAdjoint_of_profile` / `_eq`, `gaussianInitialEnergyTail_of_profile`, and `gaussianSeparationEvent_of_profile`. The energy tail uses the checked threshold `E ≤ N²/2` and preserves the frozen `N^{-3}` separation; all three results require `PathLossProfile`, not arbitrary `f`.
+- Split Gaussian path-loss definitions and proved support verbatim out of `Loss/PathLoss.lean`; all nine retained statements/proof bodies were byte-checked unchanged. Added the typed Gaussian input predicates without strengthening them.
+- Checks — independent strict rebuilds of both submitted packages, then full `lake build RieszChaos` succeeded with 19247 jobs. All 214 parsed declarations in the 22 new modules have exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx`, forbidden constructs or heartbeat overrides. m2's report was accepted as partial and its member stopped.
+- **STATEMENT_ISSUE (literal CLT predicate):** `GaussianQuadraticCLTBound` still lacks `Φ = D.Φ` (constant `Φ` gives a deterministic counterexample), probability of `vlasovMeasure f 0`, and the test-family size bound `l ≤ C₆m⁶`. These defects were not patched silently.
+- **OPEN:** empirical law/moment identification and replacement-error arithmetic; `quadRepError → 0`; pathwise transport/Hölder and bad-separation bounds; both path-loss headline theorems. m1 ended with artifacts not yet coordinator-verified.
+- m4 continues the full-range exact-Coulomb `C/d` and `C/d³` estimates. Its short-time bounds are proved, but H1/residence time and Grönwall remain open; `exists_exactCoulombOperators` is not closed.
+
+
+## 2026-12-25 — Empirical Gaussian law and replacement support
+
+- Branch/code commit: `team-b/main` `ac2c0a1d46b1a1139a972035338349688971ee87`.
+- Ported m1's ten ended-run modules from private `*Cubic` dependencies to canonical V3 (`sumNorm_v3`, `product_replacement_v3`). Added empirical X/Y law identification, zero means and coordinate covariances, covariance-`1+B` Gaussian moments, explicit majorants, abstract upper/lower quadratic replacement inequalities, and tube-operator eigenvalue bounds.
+- Checks — clean strict rebuild of all ten modules against current production, then full `lake build RieszChaos` succeeded with 19267 jobs. All 122 production declarations have exactly `[propext, Classical.choice, Quot.sound]`; no declaration clashes, `sorryAx`, forbidden constructs or heartbeat overrides. The relevant `Loss/PathLoss` statement module is absent from the import closure.
+- **OPEN:** this package does not contain a closing term for `GaussianQuadraticLossBound` or either path-loss headline. Still required are the backward-representative sixth-moment input, test-family size bound, replacement-error arithmetic and pathwise comparison. The literal CLT statement issues in the previous report remain unchanged.

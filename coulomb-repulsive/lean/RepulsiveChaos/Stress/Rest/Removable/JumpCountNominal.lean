@@ -9,6 +9,9 @@ Helpers `positiveBump_nonneg'`, `int_Icc01_le`, `stressPsi_bounds'`, `stressMu_p
 `stressMu_le_two_div'`, `free_diff_phaseE_le` are reused from JumpCount / JumpGeom. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Finset
 open Classical

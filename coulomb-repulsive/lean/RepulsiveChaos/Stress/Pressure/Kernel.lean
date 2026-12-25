@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.Defs
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -139,8 +142,8 @@ theorem pressure_kernel_mass {d : ℕ} {R : ℝ} (hR : 0 < R) :
 theorem pressure_scaledStress_nonneg {n : ℕ} (p : StressParams) (a : StressPaths n)
     (hp : p.Valid) (H τ : ℝ) (i j : Fin n) : 0 ≤ scaledStress p a H τ i j := by
   have hl := hp.2.2.2.2.2.2.2.1
-  unfold scaledStress scaledForce dimForce scaledR relR
-  positivity
+  unfold scaledStress scaledForce scaledR relR
+  exact mul_nonneg (norm_nonneg _) (div_nonneg (dimForce_nonneg hl.le (norm_nonneg _)) (sq_nonneg _))
 
 theorem pressure_projectedStress_PSD {n d : ℕ} (p : StressParams) (a : StressPaths n)
     (hp : p.Valid) (P : CoordinateProj d) (H s R : ℝ) (b : Frame)

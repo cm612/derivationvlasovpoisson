@@ -8,6 +8,9 @@ public import RepulsiveChaos.Long.Affine.Angle
 public import RepulsiveChaos.Long.Affine.FinalSum
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.LongFinal
 open MeasureTheory Set
 open scoped ENNReal

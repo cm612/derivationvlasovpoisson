@@ -3,6 +3,7 @@ module
 public import ChaosF.Section7.Proofs.SignedImpulseSplit
 public import ChaosF.Section7.Proofs.SignedNearFar
 public import ChaosF.Section2.Proofs.ImpBias
+public import ChaosF.Section6.Proofs.PiAdd
 
 @[expose] public section
 namespace ChaosF.S7

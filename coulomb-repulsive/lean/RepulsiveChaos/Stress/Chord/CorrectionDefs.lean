@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Chord.Budget
 /-! # Part F. D5 definitions of the correction functional (blueprint items F-defs). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set
@@ -93,7 +96,7 @@ noncomputable def corrDeriv (p : StressParams) (a : StressPaths n) (P : Coordina
 /-- One summand of the integrand of `transitionIntegral`. -/
 noncomputable def transitionIntegrand (p : StressParams) (a : StressPaths n) (P : CoordinateProj d)
     (H τ : ℝ) (c : FrameTests d) (b : Frame) (i j : Fin n) : ℝ :=
-  (1 + 1 / (2 - p.sigma)) * ell p H *
+  (corrC0 p) * ell p H *
     (deriv stressTheta (scaledR a H τ i j) * inner ℝ (scaledW a H τ i j) (scaledN a H τ i j) *
       correctionIntegrand a P H τ c b i j)
 

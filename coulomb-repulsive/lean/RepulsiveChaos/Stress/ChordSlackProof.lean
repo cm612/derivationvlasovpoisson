@@ -10,6 +10,9 @@ For an admissible test `φ` (convex, `C^∞`, Lipschitz) and a support slope `ξ
 `∫₀¹ |F'| = F 0 + F 1 - 2 F u₀ ≤ F 0 + F 1`. -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set intervalIntegral
 open scoped ENNReal

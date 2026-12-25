@@ -4,6 +4,9 @@ public import RepulsiveChaos.Long.Group.Tent
 public import RepulsiveChaos.Long.Affine.Kappa
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.LongFinal
 open MeasureTheory Set
 open scoped ENNReal

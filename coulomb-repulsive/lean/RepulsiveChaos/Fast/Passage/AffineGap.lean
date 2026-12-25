@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Passage.Kinetic
 public import RepulsiveChaos.Fast.Passage.Velocity
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -43,13 +46,14 @@ theorem frameChi_compare_on_good {n : ℕ} (p : StressParams) (a : StressPaths n
     (i j : Fin n) (e : ℝ × ℝ) (hij : i ≠ j) (he : retainedExcursion a H s rho i j e)
     (hfast : fastPassage p a H c i j e) (hext : fastExteriorGood a H c i j e) (b : Frame)
     (τ : ℝ) (hτ : τ ∈ Icc e.1 e.2) :
-    min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6+2*K)*frameChi a H τ b i ∧
-    min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6+2*K)*frameChi a H τ b j := by
+    min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6*ProfileFamily.Cg+2*K)*frameChi a H τ b i ∧
+    min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6*ProfileFamily.Cg+2*K)*frameChi a H τ b j := by
   have h₁ : e.1 ∈ Icc e.1 e.2 := ⟨le_rfl,he.1.2.1.le⟩
   have hosc := (excursion_velocity_osc_at p a ha hσ H s rho c K hK hc hc1 hgeom hH hs hrho i j e hij he hfast hext τ hτ e.1 h₁).1
   have hg := (hgeom p a ha hσ H s rho hH hs hrho i j e hij he hfast hext τ hτ).2
-  have haux (l : Fin n) (hl : ‖scaledV a H τ l-scaledV a H e.1 i‖ ≤ 6+2*K) :
-      min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6+2*K)*frameChi a H τ b l := by
+  have hCg1 := (ProfileFamily.one_le : (1:ℝ) ≤ ProfileFamily.Cg)
+  have haux (l : Fin n) (hl : ‖scaledV a H τ l-scaledV a H e.1 i‖ ≤ 6*ProfileFamily.Cg+2*K) :
+      min (frameChi a H e.1 b i) (frameChi a H e.2 b i) ≤ Real.exp (6*ProfileFamily.Cg+2*K)*frameChi a H τ b l := by
     refine (min_le_left _ _).trans ?_
     unfold frameChi
     have h := velocityWeight_shift (scaledV a H e.1 i-frameVec b) (scaledV a H τ l-frameVec b)

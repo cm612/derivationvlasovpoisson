@@ -4,6 +4,17 @@ public import RieszChaos.Basic
 public import RieszChaos.ProofsB.RieszFlowAux
 public import RieszChaos.ProofsB.RieszFlowPotential
 public import RieszChaos.ProofsB.KernelGeometry
+public import RieszChaos.ProofsB.SmallTimeTubes
+public import RieszChaos.ProofsB.EnergySeparation
+public import RieszChaos.Proofs.EnergySepSharp
+public import RieszChaos.ProofsB.GaussianQuadraticTail
+public import RieszChaos.ProofsB.GaussianMatrixTail
+public import RieszChaos.ProofsB.QuadraticFormGaussian
+public import RieszChaos.ProofsB.ReplacementStep
+public import RieszChaos.ProofsB.GaussianCLTAssembly
+public import RieszChaos.ProofsB.GaussianLossMain
+public import RieszChaos.ProofsB.BackwardAdjointProof
+public import RieszChaos.ProofsB.SeparationEvent
 public import RieszChaos.ProofsB.IndependentFlowSupport
 public import RieszChaos.ProofsB.SigmaReduction
 public import RieszChaos.ProofsB.RegularisedFlowAux
@@ -17,6 +28,7 @@ public import RieszChaos.ProofsB.RowBound
 public import RieszChaos.ProofsB.ExactCoulombLeadingLimits
 public import RieszChaos.ProofsB.ExactCoulombCutoffL1
 public import RieszChaos.ProofsB.FinalProjection
+public import RieszChaos.ProofsB.FinalShellClose
 public import RieszChaos.ProofsB.SoftShellClose
 public import RieszChaos.ProofsB.SoftPositivity
 public import RieszChaos.ProofsB.SoftFlowTransport

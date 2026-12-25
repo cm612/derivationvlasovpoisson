@@ -18,6 +18,9 @@ public import RepulsiveChaos.Stress.Pressure.BudgetW
 public import RepulsiveChaos.Stress.Pressure.Continuation
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -148,8 +151,10 @@ theorem stress_line_mix (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1) :
     ∀ u > 0, dimForce p u*(∫ t in Icc 0 s, ∑ i,
       (slowShellCount a t u i:ℝ)*(slowCount a t u i:ℝ)) ≤ C*(stressJReal p a s)^2 := by
   obtain ⟨C,hC,hcube⟩ := cube_pressure_bound
-  refine ⟨768*C,by positivity,?_⟩
+  have hCg : (0:ℝ) < ProfileFamily.Cg := by linarith [ProfileFamily.one_le]
+  refine ⟨ProfileFamily.Cg^2*(768*C),by positivity,?_⟩
   intro n p a hp ha s hs hJ u hu
+  refine le_trans ?_ (le_of_eq (by ring : ProfileFamily.Cg^2*(768*C*(stressJReal p a s)^2) = ProfileFamily.Cg^2*(768*C)*(stressJReal p a s)^2))
   apply pressure_mix_actual p a ha s hs u hu C hC.le
   intro k offset
   have hh := hcube p a ha (pressureAxis k) 1 s (8*u) offset (Or.inl rfl)
@@ -173,8 +178,9 @@ theorem stress_three_budgets (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
   obtain ⟨Ca,hCa,N₀,haction⟩ := stress_action_bound D Delta sigma B hDelta hD hsigma hsigma' hB
   let K₀ := 1+Cline+Cmix
   let CB := pressureBConstant D sigma*K₀
-  let CW := 4*(4+2*D)*K₀
-  let CT := 3456*Ccube
+  let CW := ProfileFamily.Cg*(4*(4+2*D)*K₀)
+  let CT := 3456*Ccube*ProfileFamily.Cg*Real.sqrt ProfileFamily.Cg
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
   have hK₀ : 0 < K₀ := by unfold K₀; positivity
   have hCB : 0 < CB := mul_pos (pressure_BConstant_pos D sigma hD hsigma') hK₀
   have hCW : 0 < CW := by unfold CW; positivity
@@ -224,13 +230,14 @@ theorem stress_three_budgets (D Delta sigma B : ℝ) (hDelta : 0 < Delta)
       _ ≤ (CB+CW+CT)*(logScale p.N*(stressJReal p a s)^2) :=
         mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       _ = _ := by ring
-  · change 4*(4+2*D)*logScale p.N*p.lam*(K₀*(stressJReal p a s)^2) ≤ _
+  · change 4*(4+2*D)*logScale p.N*(ProfileFamily.Cg*p.lam)*(K₀*(stressJReal p a s)^2) ≤ _
     calc
       _ = CW*(logScale p.N*p.lam*(stressJReal p a s)^2) := by unfold CW; ring
       _ ≤ (CB+CW+CT)*(logScale p.N*p.lam*(stressJReal p a s)^2) :=
         mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       _ = _ := by ring
-  · change CT*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ) ≤ _
+  · change 3456*Ccube*ProfileFamily.Cg*Real.sqrt (ProfileFamily.Cg*p.lam)*(stressJReal p a s)^(3/2:ℝ) ≤ _
+    rw [Real.sqrt_mul hCg.le]
     calc
       _ = CT*(Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)) := by ring
       _ ≤ (CB+CW+CT)*(Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ)) :=

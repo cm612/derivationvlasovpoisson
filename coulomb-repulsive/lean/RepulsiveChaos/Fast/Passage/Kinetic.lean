@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Passage.AffineFrame
 public import RepulsiveChaos.Fast.Count.Exterior
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal

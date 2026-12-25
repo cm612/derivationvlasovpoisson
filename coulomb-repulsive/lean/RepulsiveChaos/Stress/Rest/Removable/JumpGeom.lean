@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.Defs
 /-! # Removable work: geometry of the jump terms (blueprint `R4`, helper lemmas). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

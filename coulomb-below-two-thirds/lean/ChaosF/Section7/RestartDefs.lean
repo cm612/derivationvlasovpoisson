@@ -1,7 +1,7 @@
 module
 
 public import ChaosF.Section7.OuterDefs
-public import ChaosF.Section6.PredNodes
+public import ChaosF.Section6.PredDefs
 
 /-! # Part F, Sections 7-8: the comparison of two predictors at a restart (L6480-9650), definitions
 

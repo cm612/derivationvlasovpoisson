@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Pressure.BudgetBScalars
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter
 open scoped ENNReal Classical Topology

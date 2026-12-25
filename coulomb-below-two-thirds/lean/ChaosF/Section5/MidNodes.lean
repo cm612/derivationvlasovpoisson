@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section5.Proofs.LightRows
 public import ChaosF.Section5.Proofs.CoefClass
 public import ChaosF.Section5.Proofs.WeightedError
 public import ChaosF.Section5.Proofs.FutureVisitError
@@ -261,8 +262,8 @@ theorem light_rows (T pad Cf cf a CM : ℝ) (ha : 0 < a) :
             ((Cs l).card : ℝ) ≤ Λ * (likelihoodScale N / (N * y l * Bv l ^ 2) + likelihoodScale N / (N * y l ^ 2 * Bv l))) ∧
           ∀ i ∈ Dᶜ, ¬ InBalls (Λ * scH N) Cs₀ (w i).1 →
             ‖∑ k ∈ (Finset.univ.erase i).filter (fun k => ‖coefA I E back M w i k‖ ≤ tStar N), coefA I E back M w i k‖ ≤
-              Λ * (tStar N + ∑ l, if InBalls (Λ * y l) (Cs l) (w i).1 then scH N * Bv l else 0) := by
-  sorry
+              Λ * (tStar N + ∑ l, if InBalls (Λ * y l) (Cs l) (w i).1 then scH N * Bv l else 0) :=
+  ChaosF.Proofs.light_rows_proof T pad Cf cf a CM ha
 
 /-- **Visits from prescribed balls** (L4744-4766, and the unions in `central:cubes`): for all families of at most `C' L^{m'} p` grid balls of radius `y` simultaneously, the visit weight from (or to) the
 marks in the balls, without and with the edges of the other mark. -/

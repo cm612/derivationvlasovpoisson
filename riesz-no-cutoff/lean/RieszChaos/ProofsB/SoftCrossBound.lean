@@ -174,7 +174,8 @@ lemma indicator_mul_indicator_one {X : Type*} {s t : Set X} (x : X) :
 
 set_option maxHeartbeats 700000 in
 /-- **Cross-time pairing bound** of the regularised attraction kernel
-(short time separation `L h² ≤ 1`). -/
+(short time separation `L h² ≤ 1`), with the coefficient exposed for use in
+uniform-in-`N` arguments. -/
 lemma regRaw_cross_integral_bound
     {σ : ℝ} (hbase : SoftProfileCoulomb T0 f) (hframe : SoftVlasovFrameFields T0 f Φ)
     (hT0 : 0 < T0) (hχ : SmoothCutoff χ) (hσ0 : 0 < σ) {N : ℕ} (hN : 1 < N)
@@ -184,24 +185,38 @@ lemma regRaw_cross_integral_bound
         ∀ x v₁ v₂ : Pos,
           ‖position (Φ r' r (x, v₁)) - position (Φ r' r (x, v₂)) -
               (r' - r) • (v₁ - v₂)‖ ≤
-            (L / 2) * |r' - r| ^ 3 * ‖v₁ - v₂‖) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ r ∈ softTimeInterval T0, ∀ r' ∈ softTimeInterval T0, r ≠ r' →
-        L * |r - r'| ^ 2 ≤ 1 →
-        ∫ p : Phase × Phase, |regRawPulledBackKernel χ (softCutoffScale σ N) f Φ r p.1 p.2 *
-            regRawPulledBackKernel χ (softCutoffScale σ N) f Φ r' p.1 p.2|
-          ∂((vlasovMeasure f 0).prod (vlasovMeasure f 0)) ≤
-          K / (softCutoffScale σ N + |r - r'|) := by
+            (L / 2) * |r' - r| ^ 3 * ‖v₁ - v₂‖)
+    (B Cb Cc Cr : ℝ) (hB0 : 0 ≤ B)
+    (hBscore : ∀ r ∈ softTimeInterval T0, ∀ z : Phase,
+      ‖velocityScore f r z‖ ≤ B)
+    (hCb0 : 0 ≤ Cb) (hCc0 : 0 ≤ Cc) (hCr0 : 0 ≤ Cr)
+    (hCb : ∀ r ∈ softTimeInterval T0, ∀ a : ℝ, 0 < a → a ≤ 1 →
+      (vlasovMeasure f 0).prod (vlasovMeasure f 0) (ballSet Φ a r) ≤
+        ENNReal.ofReal (Cb * a ^ 3))
+    (hCc : ∀ r ∈ softTimeInterval T0, ∀ r' ∈ softTimeInterval T0,
+      ∀ a : ℝ, 0 < a → a ≤ 1 → ∀ b : ℝ, 0 < b → b ≤ 1 →
+      (vlasovMeasure f 0).prod (vlasovMeasure f 0)
+          (ballSet Φ a r ∩ ballSet Φ b r') ≤
+        ENNReal.ofReal (Cc * min (a ^ 3) (b ^ 3)))
+    (hCr : ∀ r ∈ softTimeInterval T0, ∀ r' ∈ softTimeInterval T0,
+      r ≠ r' → L * |r' - r| ^ 2 ≤ 1 →
+      ∀ a : ℝ, 0 < a → a ≤ 1 → ∀ b : ℝ, 0 < b → b ≤ 1 →
+      (vlasovMeasure f 0).prod (vlasovMeasure f 0)
+          (ballSet Φ a r ∩ ballSet Φ b r') ≤
+        ENNReal.ofReal (Cr * (a ^ 3 * b ^ 3 / |r' - r| ^ 3))) :
+    ∀ r ∈ softTimeInterval T0, ∀ r' ∈ softTimeInterval T0, r ≠ r' →
+      L * |r - r'| ^ 2 ≤ 1 →
+      ∫ p : Phase × Phase, |regRawPulledBackKernel χ (softCutoffScale σ N) f Φ r p.1 p.2 *
+          regRawPulledBackKernel χ (softCutoffScale σ N) f Φ r' p.1 p.2|
+        ∂((vlasovMeasure f 0).prod (vlasovMeasure f 0)) ≤
+        B ^ 2 * (1 + T0) * (1 + 2576 * max Cb (max Cc Cr)) /
+          (softCutoffScale σ N + |r - r'|) := by
   set μ := vlasovMeasure f 0 with hμdef
   set μp := μ.prod μ with hμpdef
   haveI hμprob : IsProbabilityMeasure μ :=
     svb_soft_isProbabilityMeasure_vlasovMeasure_zero hbase hT0.le
   haveI hμpprob : IsProbabilityMeasure μp := by
     rw [hμpdef]; infer_instance
-  obtain ⟨B, hB0, hB⟩ := hbase.score_boundedLipschitz.bounded
-  obtain ⟨Cb, hCb0, hCb⟩ := pair_ballSet_bound hbase hframe
-  obtain ⟨Cc, hCc0, hCc⟩ := pair_ball_inter_cube_bound hbase hframe
-  obtain ⟨Cr, hCr0, hCr⟩ := pair_ball_inter_ratio_bound hbase hframe L hL0 hTaylor
   set Cv := max Cc Cr with hCvdef
   have hCv0 : 0 ≤ Cv := le_trans hCc0 (le_max_left _ _)
   have hCcle : Cc ≤ Cv := le_max_left _ _
@@ -216,13 +231,12 @@ lemma regRaw_cross_integral_bound
   set J := dyadCutoffIndex d hd0 with hJdef
   have hJle : dyadRadius J ≤ d := dyadCutoffIndex_le d hd0
   have hJge : d < 2 * dyadRadius J := dyadCutoffIndex_ge d hd0 hd1
-  refine ⟨B ^ 2 * (1 + T0) * (1 + 2576 * C0), by positivity, ?_⟩
   intro r hr r' hr' hne hshort
   set h := |r - r'| with hhdef
   have hhpos : 0 < h := abs_pos.mpr (sub_ne_zero.mpr hne)
   have hshort' : L * h ^ 2 ≤ 1 := by rwa [hhdef]
-  have hψr : ∀ z : Phase, ‖velocityScore f r (Φ r 0 z)‖ ≤ B := fun z => hB r hr (Φ r 0 z)
-  have hψr' : ∀ z : Phase, ‖velocityScore f r' (Φ r' 0 z)‖ ≤ B := fun z => hB r' hr' (Φ r' 0 z)
+  have hψr : ∀ z : Phase, ‖velocityScore f r (Φ r 0 z)‖ ≤ B := fun z => hBscore r hr (Φ r 0 z)
+  have hψr' : ∀ z : Phase, ‖velocityScore f r' (Φ r' 0 z)‖ ≤ B := fun z => hBscore r' hr' (Φ r' 0 z)
   -- the comparison function
   let F : ℝ → Phase × Phase → ℝ := fun t p =>
     Set.indicator {q : Phase × Phase | 1 < relDistance Φ t q} (fun _ => (1 : ℝ)) p +

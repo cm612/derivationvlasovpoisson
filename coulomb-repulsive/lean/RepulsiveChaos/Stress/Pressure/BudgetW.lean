@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetScalars
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -30,16 +33,16 @@ theorem pressure_forceWeighted_integrable {n : ℕ} (p : StressParams) (a : Stre
     (g : ℝ → ℝ) (hg : Measurable g) (A : ℝ) (hA : 0 ≤ A) (hgb : ∀ v, ‖g v‖ ≤ A) :
     IntegrableOn (pressurePairSum a (pressureForceWeighted p g)) (Icc 0 s) := by
   have hl := ha.valid.2.2.2.2.2.2.2.1
-  refine pressure_pairSum_integrable p a ha s hs _ ?_ (p.lam*A) (mul_nonneg hl.le hA) ?_
+  refine pressure_pairSum_integrable p a ha s hs _ ?_ (ProfileFamily.Cg*p.lam*A) (mul_nonneg (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hl.le) hA) ?_
   · have hf : Measurable (fun z : ℝ × ℝ => max 0 z.1) := measurable_const.max measurable_fst
-    unfold pressureForceWeighted dimForce
-    exact (measurable_const.mul ((hf.pow_const _).min (hf.pow_const _))).mul (hg.comp measurable_snd)
+    unfold pressureForceWeighted
+    exact ((dimForce_clamp_measurable p).comp measurable_fst).mul (hg.comp measurable_snd)
   · intro r v
     have hn := pressure_dimForce_nonneg p ha.valid (max 0 r) (le_max_left _ _)
     unfold pressureForceWeighted
     rw [norm_mul,Real.norm_eq_abs,abs_of_nonneg hn]
     exact mul_le_mul (pressure_dimForce_le_lam p ha.valid _ (le_max_left _ _)) (hgb v)
-      (norm_nonneg _) hl.le
+      (norm_nonneg _) (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hl.le)
 
 /-- The same finite geometric radius sum works with a bounded nonnegative
 weight depending on speed; no lower cutoff on separation is needed. -/
@@ -49,10 +52,10 @@ theorem pressure_forceWeighted_bound {n : ℕ} (p : StressParams) (a : StressPat
     (A : ℝ) (hA : 0 ≤ A) (hgb : ∀ v, ‖g v‖ ≤ A)
     (K : ℝ) (hK : 0 ≤ K)
     (hClose : ∀ u > 0, (∫ t in Icc 0 s, pressurePairSum a (pressureWeightedClose u g) t) ≤ K*u) :
-    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p g) t) ≤ 4*p.lam*K := by
+    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p g) t) ≤ 4*(ProfileFamily.Cg*p.lam)*K := by
   obtain ⟨m,hm⟩ := pressure_dyadic_cap ((p.N:ℝ)^p.D)
   have hL := ha.valid.2.2.2.2.2.2.2.1
-  let f (j : ℕ) (t : ℝ) := (p.lam*(((2:ℝ)^j)⁻¹)^2) *
+  let f (j : ℕ) (t : ℝ) := ((ProfileFamily.Cg*p.lam)*(((2:ℝ)^j)⁻¹)^2) *
     pressurePairSum a (pressureWeightedClose ((2:ℝ)^(j+1)) g) t
   have hf (j : ℕ) : IntegrableOn (f j) (Icc 0 s) :=
     (pressure_weightedClose_integrable p a ha s hs _ g hg A hA hgb).const_mul _
@@ -71,11 +74,15 @@ theorem pressure_forceWeighted_bound {n : ℕ} (p : StressParams) (a : StressPat
     apply Finset.sum_le_sum
     intro k _
     have hr0 : 0 ≤ relR a t i k := norm_nonneg _
-    have hnon (l : ℕ) : 0 ≤ (p.lam*(((2:ℝ)^l)⁻¹)^2) *
+    have hnon (l : ℕ) : 0 ≤ ((ProfileFamily.Cg*p.lam)*(((2:ℝ)^l)⁻¹)^2) *
           pressureWeightedClose ((2:ℝ)^(l+1)) g (relR a t i k) ‖relV a t i k‖ := by
         unfold pressureWeightedClose
         have hgpos := hg0 ‖relV a t i k‖
-        split <;> positivity
+        have hCl : 0 ≤ (ProfileFamily.Cg*p.lam)*(((2:ℝ)^l)⁻¹)^2 :=
+          mul_nonneg (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hL.le) (sq_nonneg _)
+        split
+        · exact mul_nonneg hCl hgpos
+        · simp
     unfold pressureForceWeighted
     rw [max_eq_right hr0]
     by_cases hr : relR a t i k ≤ 1
@@ -100,13 +107,14 @@ theorem pressure_forceWeighted_bound {n : ℕ} (p : StressParams) (a : StressPat
   refine hh.trans ?_
   rw [integral_finsetSum _ (fun j _ => hf j)]
   calc
-    _ ≤ ∑ j ∈ Finset.range (m+1), (p.lam*(((2:ℝ)^j)⁻¹)^2) * (K*2^(j+1)) := by
+    _ ≤ ∑ j ∈ Finset.range (m+1), ((ProfileFamily.Cg*p.lam)*(((2:ℝ)^j)⁻¹)^2) * (K*2^(j+1)) := by
       apply Finset.sum_le_sum
       intro j hj
       unfold f
       rw [integral_const_mul]
-      exact mul_le_mul_of_nonneg_left (hClose _ (by positivity)) (by positivity)
-    _ = ∑ j ∈ Finset.range (m+1), ((2:ℝ)^j)⁻¹*(2*p.lam*K) := by
+      exact mul_le_mul_of_nonneg_left (hClose _ (by positivity))
+        (mul_nonneg (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hL.le) (sq_nonneg _))
+    _ = ∑ j ∈ Finset.range (m+1), ((2:ℝ)^j)⁻¹*(2*(ProfileFamily.Cg*p.lam)*K) := by
       apply Finset.sum_congr rfl
       intro j hj
       rw [pow_succ]
@@ -116,7 +124,8 @@ theorem pressure_forceWeighted_bound {n : ℕ} (p : StressParams) (a : StressPat
     _ ≤ _ := by
       rw [← Finset.sum_mul]
       calc
-        _ ≤ 2*(2*p.lam*K) := mul_le_mul_of_nonneg_right (pressure_geo_sum _) (by positivity)
+        _ ≤ 2*(2*(ProfileFamily.Cg*p.lam)*K) := mul_le_mul_of_nonneg_right (pressure_geo_sum _)
+          (mul_nonneg (mul_nonneg (by norm_num) (mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hL.le)) hK)
         _ = _ := by ring
 
 noncomputable def pressureSlowSpeed (v : ℝ) : ℝ :=
@@ -169,7 +178,7 @@ theorem pressure_slowWeighted_bound {n : ℕ} (p : StressParams) (a : StressPath
     (hSlow : ∀ u > 0,
       (∫ t in Icc 0 s, ∑ i, ∑ j ∈ Finset.Ioi i,
         if relR a t i j ≤ u ∧ ‖relV a t i j‖ ≤ 1 then ‖relV a t i j‖^2 else 0) ≤ K*u) :
-    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p pressureSlowSpeed) t) ≤ 4*p.lam*K := by
+    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p pressureSlowSpeed) t) ≤ 4*(ProfileFamily.Cg*p.lam)*K := by
   apply pressure_forceWeighted_bound p a ha s hs _ pressure_slowSpeed_facts.1
     pressure_slowSpeed_facts.2.1 1 (by norm_num) pressure_slowSpeed_facts.2.2 K hK
   intro u hu
@@ -190,7 +199,7 @@ theorem pressure_fastWeighted_bound {n : ℕ} (p : StressParams) (a : StressPath
       (∫ t in Icc 0 s, ∑ i, ∑ j ∈ Finset.Ioi i,
         if relR a t i j ≤ u ∧ H/2 < ‖relV a t i j‖ ∧ ‖relV a t i j‖ ≤ H
           then ‖relV a t i j‖ else 0) ≤ K*u) :
-    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p (pressureFastSpeed H)) t) ≤ 4*p.lam*K := by
+    (∫ t in Icc 0 s, pressurePairSum a (pressureForceWeighted p (pressureFastSpeed H)) t) ≤ 4*(ProfileFamily.Cg*p.lam)*K := by
   have hH0 : 0 ≤ H := zero_le_one.trans hH.choose_spec.2.1
   have hg := pressure_fastSpeed_facts H hH0
   apply pressure_forceWeighted_bound p a ha s hs _ hg.1 hg.2.1 H hH0 hg.2.2 K hK
@@ -215,9 +224,10 @@ theorem pressure_budgetW_of_line {n : ℕ} (p : StressParams) (a : StressPaths n
       (∫ t in Icc 0 s, ∑ i, ∑ j ∈ Finset.Ioi i,
         if relR a t i j ≤ u ∧ H/2 < ‖relV a t i j‖ ∧ ‖relV a t i j‖ ≤ H
           then ‖relV a t i j‖ else 0) ≤ K*u) :
-    budgetW p a s ≤ 4*(4+2*p.D)*logScale p.N*p.lam*K := by
+    budgetW p a s ≤ 4*(4+2*p.D)*logScale p.N*(ProfileFamily.Cg*p.lam)*K := by
   obtain ⟨m,hm,hm'⟩ := pressure_dyadic_logCap p ha.valid
   have hL := ha.valid.2.2.2.2.2.2.2.1
+  have hCl : 0 ≤ ProfileFamily.Cg*p.lam := mul_nonneg (zero_le_one.trans ProfileFamily.one_le) hL.le
   let L := (Finset.range m).filter fun j => speedScale p ((2:ℝ)^(j+1))
   let f (j : ℕ) (t : ℝ) := pressurePairSum a (pressureForceWeighted p (pressureFastSpeed ((2:ℝ)^(j+1)))) t
   let f₀ (t : ℝ) := pressurePairSum a (pressureForceWeighted p pressureSlowSpeed) t
@@ -278,17 +288,17 @@ theorem pressure_budgetW_of_line {n : ℕ} (p : StressParams) (a : StressPaths n
   unfold budgetW
   refine hmono.trans ?_
   rw [integral_add hi₀ (integrable_finsetSum _ fun j _ => hi j),integral_finsetSum L (fun j _ => hi j)]
-  have hsumB : (∑ j ∈ L, ∫ t in Icc 0 s, f j t) ≤ (m:ℝ)*(4*p.lam*K) := by
+  have hsumB : (∑ j ∈ L, ∫ t in Icc 0 s, f j t) ≤ (m:ℝ)*(4*(ProfileFamily.Cg*p.lam)*K) := by
     calc
-      _ ≤ ∑ j ∈ L, 4*p.lam*K := Finset.sum_le_sum fun j hj =>
+      _ ≤ ∑ j ∈ L, 4*(ProfileFamily.Cg*p.lam)*K := Finset.sum_le_sum fun j hj =>
         pressure_fastWeighted_bound p a ha s hs _ (Finset.mem_filter.mp hj).2 K hK (hFast _ (Finset.mem_filter.mp hj).2)
-      _ ≤ ∑ j ∈ Finset.range m, 4*p.lam*K :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (by intros; positivity)
+      _ ≤ ∑ j ∈ Finset.range m, 4*(ProfileFamily.Cg*p.lam)*K :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (by intros; exact mul_nonneg (mul_nonneg (by norm_num) hCl) hK)
       _ = _ := by simp
   have hslow := pressure_slowWeighted_bound p a ha s hs K hK hSlow
   have hlog := pressure_logScale_one_le p ha.valid
   have hh : 1+(m:ℝ) ≤ (4+2*p.D)*logScale p.N := by nlinarith
-  have hmul := mul_le_mul_of_nonneg_right hh (show 0 ≤ 4*p.lam*K by positivity)
+  have hmul := mul_le_mul_of_nonneg_right hh (show 0 ≤ 4*(ProfileFamily.Cg*p.lam)*K from mul_nonneg (mul_nonneg (by norm_num) hCl) hK)
   dsimp [f₀]
   linarith
 

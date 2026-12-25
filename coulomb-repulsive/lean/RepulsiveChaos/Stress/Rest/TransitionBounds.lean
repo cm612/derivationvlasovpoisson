@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.FastEnds
 public import RepulsiveChaos.Stress.Rest.ShellDerivative
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology Classical
 open scoped ENNReal

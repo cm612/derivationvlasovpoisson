@@ -2,41 +2,55 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetT
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
 
 theorem pressure_dimForce_pos (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 < r) :
-    0 < dimForce p r := by
-  have hl := hp.2.2.2.2.2.2.2.1
-  unfold dimForce
-  positivity
+    0 < dimForce p r :=
+  dimForce_pos hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1 hr
 
-theorem pressure_dimForce_core (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 < r) (h : r ≤ 1) :
-    dimForce p r = p.lam*r^(1-p.sigma) := by
-  unfold dimForce
-  rw [min_eq_left]
-  have he : 0 ≤ 1-p.sigma := by linarith [hp.2.2.2.2.2.2.1]
-  apply le_trans (b:=1)
-  · simpa using Real.rpow_le_rpow hr.le h he
-  · simpa using Real.rpow_le_rpow_of_nonpos hr h (by norm_num : (-2:ℝ)≤0)
+theorem pressure_dimForce_core (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 < r) (h : r ≤ 3/4) :
+    dimForce p r = p.lam*r^(1-p.sigma) :=
+  dimForce_eq_of_le hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hr h
 
 theorem pressure_dimForce_far (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 1 ≤ r) :
-    dimForce p r = p.lam*r^(-2:ℝ) := by
-  unfold dimForce
-  rw [min_eq_right]
-  have he : 0 ≤ 1-p.sigma := by linarith [hp.2.2.2.2.2.2.1]
-  apply le_trans (b:=1)
-  · simpa using Real.rpow_le_rpow_of_nonpos (by norm_num : (0:ℝ)<1) hr (by norm_num : (-2:ℝ)≤0)
-  · simpa using Real.rpow_le_rpow (by norm_num : (0:ℝ)≤1) hr he
+    dimForce p r = p.lam*r^(-2:ℝ) :=
+  dimForce_eq_of_one_le hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hr
+
+/-- On `(0,1]` the force is comparable to the power `lam r^(1-σ)` (for a general profile the exact power is only known on `(0,3/4]`). -/
+theorem pressure_dimForce_core_le (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 < r) :
+    dimForce p r ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma)) :=
+  dimForce_le_pow hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1.le hr
+
+theorem pressure_dimForce_core_ge (p : StressParams) (hp : p.Valid) (r : ℝ) (hr : 0 < r) (h : r ≤ 1) :
+    (ProfileFamily.Cg)⁻¹*(p.lam*r^(1-p.sigma)) ≤ dimForce p r := by
+  refine le_trans (le_of_eq ?_) (env_le_dimForce hp.2.2.2.2.2.1 hp.2.2.2.2.2.2.1 hp.2.2.2.2.2.2.2.1.le hr)
+  have he : r ^ (1-p.sigma) ≤ r ^ (-2:ℝ) := by
+    apply Real.rpow_le_rpow_of_exponent_ge hr h
+    linarith [hp.2.2.2.2.2.2.1]
+  rw [min_eq_left he]
 
 theorem pressure_dimForce_core_mono (p : StressParams) (hp : p.Valid) (r u : ℝ)
     (hr : 0 < r) (hru : r ≤ u) (hu : u ≤ 1) :
-    dimForce p r ≤ dimForce p u := by
-  rw [pressure_dimForce_core p hp r hr (hru.trans hu),
-    pressure_dimForce_core p hp u (hr.trans_le hru) hu]
-  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hr.le hru (by linarith [hp.2.2.2.2.2.2.1]))
-    hp.2.2.2.2.2.2.2.1.le
+    dimForce p r ≤ ProfileFamily.Cg^2*dimForce p u := by
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  have h1 := pressure_dimForce_core_le p hp r hr
+  have h2 := pressure_dimForce_core_ge p hp u (hr.trans_le hru) hu
+  have h3 : r^(1-p.sigma) ≤ u^(1-p.sigma) :=
+    Real.rpow_le_rpow hr.le hru (by linarith [hp.2.2.2.2.2.2.1])
+  have hl := hp.2.2.2.2.2.2.2.1
+  have h4 : p.lam*r^(1-p.sigma) ≤ p.lam*u^(1-p.sigma) := mul_le_mul_of_nonneg_left h3 hl.le
+  have h5 : p.lam*u^(1-p.sigma) ≤ ProfileFamily.Cg*dimForce p u := by
+    have := mul_le_mul_of_nonneg_left h2 hCg.le
+    rwa [← mul_assoc, mul_inv_cancel₀ hCg.ne', one_mul] at this
+  calc dimForce p r ≤ ProfileFamily.Cg*(p.lam*r^(1-p.sigma)) := h1
+    _ ≤ ProfileFamily.Cg*(ProfileFamily.Cg*dimForce p u) :=
+        mul_le_mul_of_nonneg_left (h4.trans h5) hCg.le
+    _ = ProfileFamily.Cg^2*dimForce p u := by ring
 
 /-- A logarithmic cap with an arbitrary nonnegative exponent. -/
 theorem pressure_dyadic_logCap_general (p : StressParams) (hp : p.Valid) (E : ℝ) (hE : p.D ≤ E) :
@@ -85,7 +99,12 @@ theorem pressure_sqrt_force_small (p : StressParams) (hp : p.Valid) (j : ℕ) :
   have hL := hp.2.2.2.2.2.2.2.1
   have hU : 0 < ((2:ℝ)^j)⁻¹ := by positivity
   have hU' : ((2:ℝ)^j)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
-  rw [pressure_dimForce_core p hp _ hU hU',Real.sqrt_mul hL.le]
+  rw [show dimForce p ((2:ℝ)^j)⁻¹ = p.lam*(((2:ℝ)^j)⁻¹)^(1-p.sigma) from by
+    rcases Nat.eq_zero_or_pos j with rfl | hj
+    · simp [pressure_dimForce_far p hp 1 le_rfl]
+    · exact pressure_dimForce_core p hp _ hU (by
+        calc ((2:ℝ)^j)⁻¹ ≤ ((2:ℝ)^1)⁻¹ := inv_anti₀ (by norm_num) (pow_le_pow_right₀ (by norm_num) hj)
+          _ ≤ 3/4 := by norm_num),Real.sqrt_mul hL.le]
   congr 1
   unfold pressureForceRatio
   rw [Real.sqrt_eq_rpow,← Real.rpow_mul hU.le,Real.inv_rpow (by positivity : 0 ≤ (2:ℝ)^j),← Real.rpow_neg (by positivity : 0 ≤ (2:ℝ)^j),

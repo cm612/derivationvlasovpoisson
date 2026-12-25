@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.ImpulseSeries
 /-! # Removable work: packing of the positive bumps (blueprint `R1`, `bump_packing`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Metric Finset
 

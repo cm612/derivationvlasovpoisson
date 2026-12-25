@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Metric.LevelSet
 public import Mathlib.Analysis.SpecificLimits.Normed
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical Topology

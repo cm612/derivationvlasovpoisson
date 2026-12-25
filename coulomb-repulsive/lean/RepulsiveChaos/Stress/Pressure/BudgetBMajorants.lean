@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Stress.Pressure.BudgetBRows
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
@@ -9,7 +12,7 @@ open scoped ENNReal Classical
 noncomputable def pressureForceMajorant {n : ℕ} (p : StressParams) (a : StressPaths n)
     (m : ℕ) (t : ℝ) (i : Fin n) : ℝ :=
   ∑ q ∈ (Finset.univ : Finset Bool).product (Finset.range m),
-    4*dimForce p (pressureTransverseRadius q)*pressureShellRow a (pressureTransverseRadius q) t i
+    4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*pressureShellRow a (pressureTransverseRadius q) t i
 
 noncomputable def pressureFarMuMajorant {n : ℕ} (a : StressPaths n) (m : ℕ)
     (t : ℝ) (i : Fin n) : ℝ :=
@@ -32,7 +35,7 @@ theorem pressure_forceMajorant_admissible {n : ℕ} (p : StressParams) (a : Stre
   intro q _
   exact pressure_row_admissible_mul_const
     (pressure_shellRow_admissible p a ha s hs (pressureTransverseRadius q)) _
-    (mul_nonneg (by norm_num) (pressure_dimForce_nonneg p ha.valid _ (pressure_transverseRadius_pos q).le))
+    (mul_nonneg (by positivity) (pressure_dimForce_nonneg p ha.valid _ (pressure_transverseRadius_pos q).le))
 
 theorem pressure_farMuMajorant_admissible {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) (m : ℕ) :
@@ -45,18 +48,19 @@ theorem pressure_forceMajorant_energy {n : ℕ} (p : StressParams) (a : StressPa
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) (m : ℕ) (K : ℝ) (hK : 0 < K)
     (hMix : ∀ u > 0, dimForce p u*pressureRowCross s (pressureShellRow a u) (pressureCountRow a u) ≤ K) :
     pressureRowEnergy s (pressureForceMajorant p a m) ≤
-      (4*Real.sqrt K*Real.sqrt p.lam*pressureForceGeomConstant p.sigma)^2 := by
+      (4*ProfileFamily.Cg^2*Real.sqrt K*Real.sqrt p.lam*pressureForceGeomConstant p.sigma)^2 := by
   let L := (Finset.univ : Finset Bool).product (Finset.range m)
   let f (q : Bool × ℕ) (t : ℝ) (i : Fin n) :=
-    4*dimForce p (pressureTransverseRadius q)*pressureShellRow a (pressureTransverseRadius q) t i
-  let A (q : Bool × ℕ) := 4*Real.sqrt K*Real.sqrt (dimForce p (pressureTransverseRadius q))
+    4*ProfileFamily.Cg^2*dimForce p (pressureTransverseRadius q)*pressureShellRow a (pressureTransverseRadius q) t i
+  let A (q : Bool × ℕ) := 4*ProfileFamily.Cg^2*Real.sqrt K*Real.sqrt (dimForce p (pressureTransverseRadius q))
+  have hCg : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
   have hF (q : Bool × ℕ) := pressure_dimForce_pos p ha.valid _ (pressure_transverseRadius_pos q)
   have hA (q : Bool × ℕ) : 0 < A q := by
     have h := hF q
     unfold A
     positivity
   have hf (q : Bool × ℕ) : PressureRowAdmissible s (f q) :=
-    pressure_row_admissible_mul_const (pressure_shellRow_admissible p a ha s hs _) _ (mul_nonneg (by norm_num) (hF q).le)
+    pressure_row_admissible_mul_const (pressure_shellRow_admissible p a ha s hs _) _ (mul_nonneg (by positivity) (hF q).le)
   have he (q : Bool × ℕ) : pressureRowEnergy s (f q) ≤ (A q)^2 := by
     unfold f A
     rw [pressure_row_energy_scale]
@@ -72,7 +76,7 @@ theorem pressure_forceMajorant_energy {n : ℕ} (p : StressParams) (a : StressPa
   rw [← Finset.mul_sum]
   have h : (∑ q ∈ L, Real.sqrt (dimForce p (pressureTransverseRadius q))) ≤
       pressureForceGeomConstant p.sigma*Real.sqrt p.lam := pressure_sqrt_force_sum p ha.valid m
-  exact (mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ 4*Real.sqrt K)).trans_eq (by ring)
+  exact (mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ 4*ProfileFamily.Cg^2*Real.sqrt K)).trans_eq (by ring)
 
 theorem pressure_farMuMajorant_energy {n : ℕ} (p : StressParams) (a : StressPaths n)
     (ha : StressData p a) (s : ℝ) (hs : s ∈ Icc 0 p.T) (m : ℕ) (K : ℝ) (hK : 0 < K)

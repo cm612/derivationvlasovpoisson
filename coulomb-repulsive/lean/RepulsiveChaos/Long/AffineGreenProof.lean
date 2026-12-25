@@ -14,6 +14,9 @@ For `u` with `u b = u d = 0` and continuous second derivative `w`,
 The proof uses the integral Taylor formula at `b` (integration by parts). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 
 namespace RepulsiveChaos
 

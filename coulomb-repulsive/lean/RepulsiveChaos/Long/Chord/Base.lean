@@ -5,6 +5,9 @@ public import RepulsiveChaos.Long.Chord.Traversal
 public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal

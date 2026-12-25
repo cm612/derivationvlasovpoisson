@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Chord.Primitive
 /-! # Part F-III. Splitting of the velocity term and the `Φ_b` derivative (F8–F12). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressChord
 
 open MeasureTheory Set Filter Topology

@@ -5,6 +5,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.AffineBump
 /-! # Removable work: closed forms for the active sum of bumps (R2 helper). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Metric Finset Filter Topology
 

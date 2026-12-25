@@ -1,5 +1,8 @@
 module
 
+public import ChaosF.Section3.WorkBounds
+public import ChaosF.Section9.Proofs.LngBLongScore
+public import ChaosF.Section9.Proofs.LngBLongExterior
 public import ChaosF.Section9.Proofs.LngAReadyTested
 public import ChaosF.Section9.Proofs.LngALaunchTests
 public import ChaosF.Section9.Proofs.LngAForest
@@ -149,8 +152,8 @@ theorem long_exterior (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ Cs : ℝ, 0 < Cs → ∃ N₀ : ℕ, ∀ E : Env, E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ (R : Run N) (Z : ℝ → Config N) (te : ℝ) (g : ℕ) (D : Block N), Over pad Cf cf r E R Z te g D → Ready P D T pad Cf cf E.f →
         ∀ H : Entries N, IsHistory D H → ∀ n t, Prefix D H Cs n t →
-          extB D H t + extU D H n t ≤ C₁ * (D.k * sc xT N) + 4 * deferred R E Z te D H t ∧ extU D H n t ≤ 2 * extB D H t + C₁ * (D.k * sc xT N) := by
-  sorry
+          extB D H t + extU D H n t ≤ C₁ * (D.k * sc xT N) + 4 * deferred R E Z te D H t ∧ extU D H n t ≤ 2 * extB D H t + C₁ * (D.k * sc xT N) :=
+  ChaosF.Proofs.lngB_long_exterior ζ hζ T pad Cf cf r hr
 
 /-- **The inherited estimates** (L10258-10272): the sparse part of the force integral, the marked labels, the entries by encounters, and the velocity and phase centres, on prefixes before the stop. -/
 theorem long_inherited (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) (mf : ℕ) (c₁ : ℝ) (hc₁ : 0 < c₁) :
@@ -266,8 +269,8 @@ theorem long_conclusion (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ)
 theorem long_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (Ce : ℝ) (hCe : 0 < Ce) :
     ∃ m₁ : ℕ, ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ P : Pm, P.Big m₁ κ₀ ∅ → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.ζ = ζ → E.T = T → ∀ N : ℕ, N₀ ≤ N → 2 ≤ N →
       ∀ D : Block N, D.ζ = E.ζ → D.β = E.β → D.φ = E.φ → Ready P D T pad Cf cf E.f → ∀ H : Entries N, IsHistory D H → ((before D H H.len).card : ℝ) ≤ D.k →
-        extB D H D.tf + extU D H H.len D.tf ≤ Ce * (D.k * sc xT N) → |setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) := by
-  sorry
+        extB D H D.tf + extU D H H.len D.tf ≤ Ce * (D.k * sc xT N) → |setWork E D (before D H H.len)| ≤ (N : ℝ) ^ (-c) * (likelihoodScale N * sc xT N) :=
+  ChaosF.Proofs.lngB_long_score Work.signed_score_bumps_unif ζ hζ T pad Cf cf Ce hCe
 
 /-- **Comparison with the blocks** (L11156-11178): the pairs of the `𝓤_I` missing from `𝓤`, and the pairs of `𝓤` missing from the `𝓤_I`. -/
 theorem long_compare (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (r : RunConst) (hr : r.Pos) :

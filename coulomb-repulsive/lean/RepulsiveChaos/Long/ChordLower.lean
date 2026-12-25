@@ -3,6 +3,9 @@ public import RepulsiveChaos.Long.ChordLength
 public import RepulsiveChaos.Long.Chord.Assemble
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Finset Filter Topology
 open scoped ENNReal
@@ -66,91 +69,41 @@ theorem deriv_deriv_affine_gen (g : ℝ → ℝ) (t h y : ℝ) :
   rw [deriv_affine_gen (deriv g) t h y]
   ring
 
-set_option maxHeartbeats 4000000 in
-/-- G5: length of chords, using the actual all-label repulsive force and
-the tent negative budget. -/
-theorem long_chord_lower (D Delta sigma B : ℝ)
-    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
-    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
-    fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a →
+/-- G6, the tent lemma. For a tent `[t-h,t+h]` inside `(0,Hs)` with tent budget `δ₀` for the
+full configuration and local mass at most one (weight `A(1-|y|)(1+r)^{-3}`, `A = ℓh²/η`),
+the mass of companions within radius `ρ` is at most `128(ρ+C_F δ₀)` times the mass of the
+companions that leave the ball `1/4`, plus `4 C_v ρ^{σ/2}/√(αη) + 2α` if some companion stays
+inside it throughout; each such companion carries mass at least `A/4`. -/
+theorem tent_chord (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1/2) :
+    ∃ Cr CF Cv : ℝ, 0 < Cr ∧ 0 < CF ∧ 0 < Cv ∧
+    ∀ {n : ℕ} (p : StressParams) (a : StressPaths n), p.sigma = sigma → StressData p a →
     ∀ full : FullStress p a, full.Valid p a →
-    ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
-    negativeTentBudget p a full H s rho →
-    ∀ i j e, i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
-      cleanLong p a H s i j e → ∀ t ∈ Icc e.1 e.2,
-      observations p a H s t i {z | scaledR a H z.1 i z.2 ≤ observationRadius p c} ≤
-        ENNReal.ofReal obsKappa := by
-  -- radial and force constants (uniform over the family)
+    ∀ H s t h : ℝ, speedScale p H → s ∈ Set.Icc 0 p.T → 0 < h → Set.Icc (t-h) (t+h) ⊆ Set.Ioo 0 (H*s) →
+    ∀ (i : Fin n) (δ₀ η α ρ : ℝ), 0 ≤ δ₀ → 0 < η → 0 < α → 0 < ρ → Cr * δ₀ ≤ 1/2 →
+    ρ + CF * δ₀ ≤ 1/8 →
+    ∫ y in Icc (-1:ℝ) 1, (1-|y|) * (ell p H * h^2 * prefixFullM p a full H s (t+h*y) i) ≤ δ₀ →
+    ∀ w : Fin n → ℝ → ENNReal, (∀ k y, w k y = if k = i then 0 else
+      ENNReal.ofReal (ell p H * h^2 / η * (1-|y|) * (1+scaledR a H (t+h*y) i k)^(-3:ℝ))) →
+    ∑ k, ∫⁻ y, w k y ≤ 1 →
+    ∀ G : Finset (Fin n), (∀ k, k ∈ G ↔
+      (k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, scaledR a H (t+h*y) i k ≤ 1/4)) →
+    (∑ k, ∫⁻ y, ({y | scaledR a H (t+h*y) i k ≤ ρ}).indicator (w k) y ≤
+      ENNReal.ofReal (128*(ρ + CF*δ₀)) * (∑ k ∈ Gᶜ, ∫⁻ y, w k y) +
+      (if G.Nonempty then ENNReal.ofReal (4*(Cv * ρ^(sigma/2) / √(α*η)) + 2*α) else 0)) ∧
+    ∀ k ∈ G, ENNReal.ofReal (ell p H * h^2 / η / 4) ≤ ∫⁻ y, w k y := by
   obtain ⟨cr, Cr, hcr, hCr, hrad⟩ := radial_repulsion_lower sigma hσ hσ'
   obtain ⟨CF, hCF, hforce⟩ := full_relative_force (1/4) (by norm_num)
-  have hκ : 0 < obsKappa := by unfold obsKappa longTheta; norm_num
-  set κ := obsKappa with hκdef
-  set α := κ / 16 with hαdef
-  have hα : 0 < α := by positivity
   have hσ1 : sigma < 1 := by linarith
   set C₃ := (8 + 4/cr)/(1-(1/2:ℝ)^(sigma/2)) with hC₃def
   have hhalf : (1/2:ℝ)^(sigma/2) < 1 :=
     Real.rpow_lt_one (by norm_num) (by norm_num) (by positivity)
   have hC₃ : 0 < C₃ := div_pos (by positivity) (by linarith)
-  set ε := κ * √α / (16 * C₃) with hεdef
-  have hε : 0 < ε := by positivity
-  set c := ε ^ (2/sigma) with hcdef
-  have hc : 0 < c := Real.rpow_pos_of_pos hε _
-  have hcε : c ^ (sigma/2) = ε := by
-    rw [hcdef, ← Real.rpow_mul hε.le]
-    have h21 : 2/sigma * (sigma/2) = (1:ℝ) := by field_simp
-    rw [h21, Real.rpow_one]
-  -- eventual conditions on L = logScale N
-  have hT1 : Tendsto (fun L : ℝ => Cr * L⁻¹) atTop (𝓝 0) := by
-    simpa using tendsto_inv_atTop_zero.const_mul Cr
-  have hT2 : Tendsto (fun L : ℝ => c * ((L ^ (-8:ℝ)) ^ sigma⁻¹) + CF * L⁻¹) atTop (𝓝 0) := by
-    have e1 : (fun L : ℝ => c * ((L ^ (-8:ℝ)) ^ sigma⁻¹)) =ᶠ[atTop]
-        fun L => c * L ^ (-(8/sigma)) := by
-      filter_upwards [eventually_ge_atTop 0] with L hL
-      rw [← Real.rpow_mul hL]
-      congr 2
-      ring
-    have h1 : Tendsto (fun L : ℝ => c * L ^ (-(8/sigma))) atTop (𝓝 0) := by
-      simpa using (tendsto_rpow_neg_atTop (by positivity : (0:ℝ) < 8/sigma)).const_mul c
-    have h2 : Tendsto (fun L : ℝ => CF * L⁻¹) atTop (𝓝 0) := by
-      simpa using tendsto_inv_atTop_zero.const_mul CF
-    have h3 := (h1.congr' e1.symm).add h2
-    simpa using h3
-  have hev : ∀ᶠ L in atTop, 1 ≤ L ∧ Cr * L⁻¹ ≤ 1/2 ∧
-      c * ((L ^ (-8:ℝ)) ^ sigma⁻¹) + CF * L⁻¹ ≤ κ/256 := by
-    filter_upwards [eventually_ge_atTop (1:ℝ),
-      hT1.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2)),
-      hT2.eventually (gt_mem_nhds (by positivity : (0:ℝ) < κ/256))] with L h1 h2 h3
-    exact ⟨h1, h2.le, h3.le⟩
-  have hLt : Tendsto (fun N : ℕ => logScale N) atTop atTop := by
-    unfold logScale
-    exact Real.tendsto_log_atTop.comp
-      (Tendsto.const_mul_atTop (by norm_num : (0:ℝ) < 2) tendsto_natCast_atTop_atTop)
-  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.1 (hLt.eventually hev)
-  refine ⟨c, hc, N₀, fun {n} p a hfix hN ha full hfull H s rho hSp hs hrho hbud i j e hij he hl hcl t ht => ?_⟩
-  obtain ⟨-, -, hpσ, -⟩ := hfix
-  obtain ⟨hL1, hLC, hρδ⟩ := hN₀ p.N hN
-  have hηpos : 0 < tentEta p := tentEta_pos ha
-  have hη_eq : tentEta p = (logScale p.N) ^ (-8:ℝ) := rfl
-  have hnl : negativeLimit p = (logScale p.N)⁻¹ := rfl
+  refine ⟨Cr, CF, C₃, hCr, hCF, hC₃, fun {n} p a hpσ ha full hfull H s t h hSp hs hh hbase0 i
+    δ₀ η α ρ hδ₀ hηpos hα hρpos hCrδ hsm hbudT w' hw' hmass G hG' => ?_⟩
   have hH : 0 < H := by
     obtain ⟨jj, -, hH1, -⟩ := hSp
     linarith
-  have hk : (0:ℝ) < p.k := by
-    have h1 := ha.count
-    have h2 := i.pos
-    exact_mod_cast (show 0 < p.k by omega)
-  have hh : 0 < tentHeight p a H s t i :=
-    lt_of_lt_of_le (Real.sqrt_pos.2 (div_pos hηpos (mul_pos hk (ell_pos ha H hH))))
-      ((tent_height_facts p a ha H s hSp hs i).2 t).1
-  have hE := (hcl.2 t ht).1
-  have hbase0 : Icc (t - tentHeight p a H s t i) (t + tentHeight p a H s t i) ⊆ Ioo 0 (H*s) :=
-    base_of_cell hh hE
-  have hbase : Icc (t - tentHeight p a H s t i) (t + tentHeight p a H s t i) ⊆ Icc 0 (H*s) :=
-    hbase0.trans Ioo_subset_Icc_self
-  have hbudT := tent_budget_affine p a full H s rho hbud i j e hij he hl t ht hh
-  set h := tentHeight p a H s t i with hhdef
-  have hhne : h ≠ 0 := hh.ne'
+  have hbase : Set.Icc (t - h) (t + h) ⊆ Set.Icc 0 (H*s) := hbase0.trans Ioo_subset_Icc_self
   choose Xf hXc hXv using fun k : Fin n =>
     chord_C2_extension p a ha full hfull H s t h hH hs hh hbase0 i k
   have hτI : ∀ y ∈ Icc (-1:ℝ) 1, t + h*y ∈ Icc 0 (H*s) := fun y hy =>
@@ -172,7 +125,7 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
   have hM0 : ∀ y, 0 ≤ prefixFullM p a full H s (t + h*y) i := fun y =>
     prefixFullM_nonneg p a full H s _ i
   -- names with defining equations (generalised for rewriting)
-  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = ell p H * h^2 / tentEta p := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = ell p H * h^2 / η := ⟨_, rfl⟩
   have hA0 : 0 < A := by
     rw [hA]; exact div_pos (mul_pos (ell_pos ha H hH) (pow_pos hh 2)) hηpos
   obtain ⟨N, hN'⟩ : ∃ N : Fin n → ℝ → ℝ, ∀ k y, N k y =
@@ -191,43 +144,23 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
     have : w = fun y => ENNReal.ofReal (A*(1-|y|)) := funext hw
     rw [this]
     exact Measurable.ennreal_ofReal (by fun_prop)
-  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = α * tentEta p / (ell p H * h^2) := ⟨_, rfl⟩
+  obtain ⟨m, hm⟩ : ∃ m : ℝ, m = α * η / (ell p H * h^2) := ⟨_, rfl⟩
   have hm0 : 0 ≤ m := by
     rw [hm]; exact div_nonneg (mul_nonneg hα.le hηpos.le) (mul_nonneg (ell_pos ha H hH).le (sq_nonneg _))
   obtain ⟨Q, hQ⟩ : ∃ Q : Fin n → ENNReal, ∀ k, Q k =
       ∫⁻ y, {y | k ≠ i ∧ N k y < m}.indicator w y := ⟨_, fun _ => rfl⟩
-  obtain ⟨Dv, hDv⟩ : ∃ Dv : ℝ, Dv = C₃ * (observationRadius p c)^(sigma/2) / √(α * tentEta p) :=
-    ⟨_, rfl⟩
-  have hρ_formula : observationRadius p c = c * (tentEta p)^(sigma⁻¹) := by
-    unfold observationRadius; rw [hpσ]
-  have hρpos : 0 < observationRadius p c := by
-    rw [hρ_formula]; exact mul_pos hc (Real.rpow_pos_of_pos hηpos _)
-  have hρ0 : 0 ≤ observationRadius p c := hρpos.le
-  have hδ0 : 0 ≤ CF * negativeLimit p := by
-    rw [hnl]; exact mul_nonneg hCF.le (inv_nonneg.2 (by linarith))
-  have hκ1 : κ ≤ 1 := by rw [hκdef]; unfold obsKappa longTheta; norm_num
-  have hρδ' : observationRadius p c + CF * negativeLimit p ≤ κ/256 := by
-    rw [hρ_formula, hnl, hη_eq]; exact hρδ
-  have hsm : observationRadius p c + CF * negativeLimit p ≤ 1/8 := by linarith
-  have hsη : 0 < √(tentEta p) := Real.sqrt_pos.2 hηpos
-  have hsα : 0 < √α := Real.sqrt_pos.2 hα
-  have hρ_rpow : (observationRadius p c)^(sigma/2) = c^(sigma/2) * √(tentEta p) := by
-    rw [hρ_formula, Real.mul_rpow hc.le (Real.rpow_nonneg hηpos.le _),
-      ← Real.rpow_mul hηpos.le, Real.sqrt_eq_rpow]
-    have h1 : sigma⁻¹ * (sigma/2) = 1/2 := by field_simp
-    rw [h1]
-  have hDval : Dv = C₃ * ε / √α := by
-    rw [hDv, hρ_rpow, hcε, Real.sqrt_mul hα.le]
-    field_simp
-  have hfin_real : 4 * Dv + 2 * α + 128 * (observationRadius p c + CF * negativeLimit p) ≤ κ := by
-    have h4 : 4 * (C₃ * ε / √α) = κ/4 := by
-      rw [hεdef]; field_simp; ring
-    rw [hDval, h4, hαdef]
-    linarith
-  set ρ := observationRadius p c with hρdef
-  obtain ⟨G, hG⟩ : ∃ G : Finset (Fin n), ∀ k, k ∈ G ↔
-      (k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, ‖Xf k y‖ ≤ 1/4) :=
-    ⟨univ.filter (fun k => k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, ‖Xf k y‖ ≤ 1/4), fun k => by simp⟩
+  obtain ⟨Dv, hDv⟩ : ∃ Dv : ℝ, Dv = C₃ * ρ^(sigma/2) / √(α * η) := ⟨_, rfl⟩
+  have hwk : ∀ k, w' k = fun y => if k = i then 0 else
+      ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ)) := by
+    intro k
+    funext y
+    rw [hw' k y, hA]
+  have hρ0 : 0 ≤ ρ := hρpos.le
+  have hδ0 : 0 ≤ CF * δ₀ := mul_nonneg hCF.le hδ₀
+  have hG : ∀ k, k ∈ G ↔ (k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, ‖Xf k y‖ ≤ 1/4) := by
+    intro k
+    rw [hG' k]
+    exact and_congr_right fun _ => forall₂_congr fun y hy => by rw [E1 k y hy]
   have hlink : ∀ k y, ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ)) =
       ENNReal.ofReal (A*(1-|y|)*(1+‖Xf k y‖)^(-3:ℝ)) := by
     intro k y
@@ -239,7 +172,7 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
   have hsplit : ∀ k, k ≠ i → ∀ y,
       ({y | scaledR a H (t+h*y) i k ≤ ρ}).indicator
         (fun y => ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) y ≤
-      ({y | y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧ α*tentEta p ≤ ell p H * h^2 *
+      ({y | y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧ α*η ≤ ell p H * h^2 *
           ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)}).indicator
         (fun _ => ENNReal.ofReal A) y +
       ({y | k ≠ i ∧ ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ) < m}).indicator
@@ -250,10 +183,10 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
     · have hyI := Ioo_subset_Icc_self hy
       simp only [Set.indicator_apply, Set.mem_setOf_eq, ← E1 k y hyI]
       by_cases h1 : ‖Xf k y‖ ≤ ρ
-      · by_cases h2 : α*tentEta p ≤ ell p H * h^2 *
+      · by_cases h2 : α*η ≤ ell p H * h^2 *
             ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)
         · rw [if_pos h1, if_pos (⟨hy, h1, h2⟩ : y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧
-              α*tentEta p ≤ ell p H * h^2 *
+              α*η ≤ ell p H * h^2 *
                 ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ))]
           exact le_add_right (weight_le_const hA0.le (norm_nonneg _))
         · have hNlt : ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ) < m := by
@@ -279,10 +212,8 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
       · rw [if_neg h1]
         simp
   have hne1 : ell p H * h^2 ≠ 0 := (mul_pos (ell_pos ha H hH) (pow_pos hh 2)).ne'
-  have hηne : tentEta p ≠ 0 := hηpos.ne'
+  have hηne : η ≠ 0 := hηpos.ne'
   have hell0 : ell p H ≠ 0 := (ell_pos ha H hH).ne'
-  have hDv0 : 0 ≤ Dv := by
-    rw [hDval]; exact div_nonneg (mul_nonneg hC₃.le hε.le) hsα.le
   have hXne : ∀ k, k ≠ i → ∀ y ∈ Icc (-1:ℝ) 1, Xf k y ≠ 0 := fun k hk y hy =>
     norm_ne_zero_iff.mp (hpos k hk.symm y hy).ne'
   have hMc' : ContinuousOn (fun y => ell p H * h^2 * prefixFullM p a full H s (t+h*y) i)
@@ -305,8 +236,8 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
           congr 1
           funext y
           ring
-      _ ≤ Cr * negativeLimit p := mul_le_mul_of_nonneg_left hbudT hCr.le
-      _ ≤ 1/2 := hLC
+      _ ≤ Cr * δ₀ := mul_le_mul_of_nonneg_left hbudT hCr.le
+      _ ≤ 1/2 := hCrδ
   have hwm : Measurable (fun y : ℝ => ENNReal.ofReal (A*(1-|y|))) :=
     Measurable.ennreal_ofReal (by fun_prop)
   have hk_bound : ∀ k : Fin n,
@@ -316,10 +247,9 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
       (if k ∈ G then ENNReal.ofReal (A*Dv) +
           ∫⁻ y, ({y | k ≠ i ∧ ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ) < m}).indicator
             (fun y => ENNReal.ofReal (A*(1-|y|))) y
-        else 0) +
-      ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) *
-        ∫⁻ y, (if k = i then 0 else
-          ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) := by
+        else ENNReal.ofReal (128*(ρ + CF*δ₀)) *
+          ∫⁻ y, (if k = i then 0 else
+            ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ)))) := by
     intro k
     by_cases hki : k = i
     · simp [hki]
@@ -328,15 +258,15 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
       · rw [if_pos hkG]
         have hkG' := (hG k).1 hkG
         have hTm : MeasurableSet {y : ℝ | y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧
-            α*tentEta p ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)} :=
+            α*η ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)} :=
           measurableSet_Ioo.inter ((measurableSet_le (hcont k).measurable measurable_const).inter
             (measurableSet_le measurable_const
               (measurable_const.mul (rank_measurable i (fun j y => ‖Xf j y‖) (fun j => hcont j) k))))
         have hvolT : volume {y : ℝ | y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧
-            α*tentEta p ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)}
+            α*η ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)}
             ≤ ENNReal.ofReal Dv := by
           rw [hDv]
-          exact label_good_volume sigma cr Cr (ell p H * h^2) (tentEta p) α ρ hσ hσ1 hcr
+          exact label_good_volume sigma cr Cr (ell p H * h^2) (η) α ρ hσ hσ1 hcr
             (mul_pos (ell_pos ha H hH) (pow_pos hh 2)) hηpos hα hρpos hCr.le
             (fun y => ‖Xf k y‖) (fun y => prefixFullM p a full H s (t+h*y) i)
             (fun y => ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ))
@@ -380,14 +310,14 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
               linarith [key, e1])
         have hvolT' := hvolT
         have hTint : ∫⁻ y, ({y : ℝ | y ∈ Ioo (-1:ℝ) 1 ∧ ‖Xf k y‖ ≤ ρ ∧
-            α*tentEta p ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)}).indicator
+            α*η ≤ ell p H * h^2 * ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ)}).indicator
             (fun _ => ENNReal.ofReal A) y ≤ ENNReal.ofReal (A*Dv) := by
           rw [lintegral_indicator_const hTm, ENNReal.ofReal_mul hA0.le]
           gcongr
         refine le_trans (lintegral_mono (fun y => hsplit k hki y)) ?_
         rw [lintegral_add_left (Measurable.indicator (measurable_const (a := ENNReal.ofReal A)) hTm)]
-        exact le_trans (add_le_add hTint le_rfl) le_self_add
-      · rw [if_neg hkG, zero_add]
+        exact add_le_add hTint le_rfl
+      · rw [if_neg hkG]
         have hout : ∃ y ∈ Ioo (-1:ℝ) 1, 1/4 < ‖Xf k y‖ := by
           have hc : ¬ ∀ y ∈ Icc (-1:ℝ) 1, ‖Xf k y‖ ≤ 1/4 := fun hc => hkG ((hG k).2 ⟨hki, hc⟩)
           push_neg at hc
@@ -406,24 +336,20 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
                 rw [weight_zero_outside hA0.le (scaledR_nonneg a H (t+h*y) i k) hy,
                   weight_zero_outside hA0.le (norm_nonneg (Xf k y)) hy]
                 split_ifs <;> simp
-          _ ≤ ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) *
+          _ ≤ ENNReal.ofReal (128*(ρ + CF*δ₀)) *
               ∫⁻ y, ENNReal.ofReal (A*(1-|y|)*(1+‖Xf k y‖)^(-3:ℝ)) := hLv
-          _ = ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) *
+          _ = ENNReal.ofReal (128*(ρ + CF*δ₀)) *
               ∫⁻ y, ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ)) := by
               congr 1
               apply lintegral_congr
               intro y
               rw [hlink k y]
-  have hobs : observations p a H s t i {z | scaledR a H z.1 i z.2 ≤ ρ} ≤
-      ∑ k, ∫⁻ y, ({y | scaledR a H (t+h*y) i k ≤ ρ}).indicator
-        (fun y => if k = i then 0 else
-          ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) y := by
-    rw [hA]
-    exact obs_le_sum p a ha H s t hSp hH hs i hh hbase ρ
   have hmassN : ∑ k, ∫⁻ y, (if k = i then 0 else
       ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) ≤ 1 := by
-    rw [hA]
-    exact obs_mass_le_one p a ha H s t hSp hH hs i hh hbase
+    simp only [← hwk]
+    exact hmass
+  have hDvv : 4*Dv + 2*α = 4*(C₃ * ρ^(sigma/2) / √(α*η)) + 2*α := by rw [hDv]
+  have hDv0 : 0 ≤ Dv := by rw [hDv]; exact div_nonneg (mul_nonneg hC₃.le (Real.rpow_nonneg hρ0 _)) (Real.sqrt_nonneg _)
   have hsmallQ : ∑ k, ∫⁻ y, ({y | k ≠ i ∧
       ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ) < m}).indicator
       (fun y => ENNReal.ofReal (A*(1-|y|))) y ≤ ENNReal.ofReal (2*α) := by
@@ -487,28 +413,185 @@ theorem long_chord_lower (D Delta sigma B : ℝ)
     calc (G.card : ℝ) * (A*Dv) ≤ 4/A * (A*Dv) :=
           mul_le_mul_of_nonneg_right hGc (mul_nonneg hA0.le hDv0)
       _ = 4*Dv := by field_simp
-  have hP1 : ∑ k, (if k ∈ G then ENNReal.ofReal (A*Dv) +
-      ∫⁻ y, ({y | k ≠ i ∧ ((univ.filter (fun j => j ≠ i ∧ ‖Xf j y‖ ≤ ‖Xf k y‖)).card : ℝ) < m}).indicator
-        (fun y => ENNReal.ofReal (A*(1-|y|))) y else 0) ≤
-      ENNReal.ofReal (4*Dv) + ENNReal.ofReal (2*α) := by
-    rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_add_distrib]
-    exact add_le_add hcardE (le_trans (Finset.sum_le_sum_of_subset (Finset.subset_univ G)) hsmallQ)
-  refine le_trans hobs (le_trans (Finset.sum_le_sum (fun k _ => hk_bound k)) ?_)
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-  have hP2 : ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) *
-      ∑ k, ∫⁻ y, (if k = i then 0 else
-        ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) ≤
-      ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) := by
-    calc _ ≤ ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) * 1 := by gcongr
-      _ = _ := mul_one _
-  have h1 : 0 ≤ 4*Dv := by linarith
-  have h2 : 0 ≤ 2*α := by linarith
-  have h3 : 0 ≤ 4*Dv + 2*α := by linarith
-  have h4 : 0 ≤ 128*(ρ + CF*negativeLimit p) :=
-    mul_nonneg (by norm_num) (add_nonneg hρ0 hδ0)
-  refine le_trans (add_le_add hP1 hP2) ?_
-  rw [← ENNReal.ofReal_add h1 h2, ← ENNReal.ofReal_add h3 h4]
-  exact ENNReal.ofReal_le_ofReal hfin_real
-
+  refine ⟨?_, fun k hkG => ?_⟩
+  · simp only [hwk]
+    refine le_trans (Finset.sum_le_sum (fun k _ => hk_bound k)) ?_
+    rw [Finset.sum_ite, Finset.filter_univ_mem, ← Finset.mul_sum, add_comm]
+    have hc : (univ.filter (fun k => k ∉ G)) = Gᶜ := by
+      ext k; simp
+    rw [hc]
+    refine add_le_add le_rfl ?_
+    split_ifs with hne
+    · rw [Finset.sum_add_distrib, ← hDvv,
+        ENNReal.ofReal_add (mul_nonneg (by norm_num) hDv0) (mul_nonneg (by norm_num) hα.le)]
+      exact add_le_add hcardE (le_trans (Finset.sum_le_sum_of_subset (Finset.subset_univ G)) hsmallQ)
+    · rw [Finset.not_nonempty_iff_eq_empty.1 hne]
+      simp
+  · have hkG' := (hG k).1 hkG
+    rw [hwk, ← hA]
+    have hle : ∀ y, (Icc (-(1/2):ℝ) (1/2)).indicator (fun _ => ENNReal.ofReal (A/4)) y ≤
+        (if k = i then 0 else
+          ENNReal.ofReal (A*(1-|y|)*(1+scaledR a H (t+h*y) i k)^(-3:ℝ))) := by
+      intro y
+      by_cases hy : y ∈ Set.Icc (-(1/2):ℝ) (1/2)
+      swap
+      · rw [Set.indicator_of_notMem hy]; exact bot_le
+      rw [Set.indicator_of_mem hy]
+      have hyI : y ∈ Icc (-1:ℝ) 1 := ⟨by linarith [hy.1], by linarith [hy.2]⟩
+      rw [if_neg hkG'.1, ← E1 k y hyI]
+      apply ENNReal.ofReal_le_ofReal
+      have hw := weight_factor_ge (norm_nonneg (Xf k y)) (hkG'.2 y hyI)
+      have h1 : (1/2:ℝ) ≤ 1 - |y| := by
+        have : |y| ≤ 1/2 := abs_le.2 ⟨by linarith [hy.1], by linarith [hy.2]⟩
+        linarith
+      have hprod := mul_le_mul h1 hw (by norm_num) (by linarith)
+      nlinarith [mul_le_mul_of_nonneg_left hprod hA0.le]
+    have hv := lintegral_mono (μ := volume) hle
+    rw [lintegral_indicator_const measurableSet_Icc, Real.volume_Icc] at hv
+    rw [show (1/2:ℝ) - -(1/2) = 1 by norm_num, ENNReal.ofReal_one, mul_one] at hv
+    exact hv
+/-- G5: length of chords, using the actual all-label repulsive force and
+the tent negative budget. -/
+theorem long_chord_lower (D Delta sigma B : ℝ)
+    (hD : 0 < D) (hDelta : 0 < Delta) (hσ : 0 < sigma) (hσ' : sigma < 1/2) (hB : 0 ≤ B) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D Delta sigma B → N₀ ≤ p.N → StressData p a →
+    ∀ full : FullStress p a, full.Valid p a →
+    ∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
+    negativeTentBudget p a full H s rho →
+    ∀ i j e, i < j → retainedExcursion a H s rho i j e → longPassage p a H s i e →
+      cleanLong p a H s i j e → ∀ t ∈ Icc e.1 e.2,
+      observations p a H s t i {z | scaledR a H z.1 i z.2 ≤ observationRadius p c} ≤
+        ENNReal.ofReal obsKappa := by
+  obtain ⟨Cr, CF, C₃, hCr, hCF, hC₃, htent⟩ := tent_chord sigma hσ hσ'
+  have hκ : 0 < obsKappa := by unfold obsKappa longTheta; norm_num
+  set κ := obsKappa with hκdef
+  set α := κ / 16 with hαdef
+  have hα : 0 < α := by positivity
+  set ε := κ * √α / (16 * C₃) with hεdef
+  have hε : 0 < ε := by positivity
+  set c := ε ^ (2/sigma) with hcdef
+  have hc : 0 < c := Real.rpow_pos_of_pos hε _
+  have hcε : c ^ (sigma/2) = ε := by
+    rw [hcdef, ← Real.rpow_mul hε.le]
+    have h21 : 2/sigma * (sigma/2) = (1:ℝ) := by field_simp
+    rw [h21, Real.rpow_one]
+  -- eventual conditions on L = logScale N
+  have hT1 : Tendsto (fun L : ℝ => Cr * L⁻¹) atTop (𝓝 0) := by
+    simpa using tendsto_inv_atTop_zero.const_mul Cr
+  have hT2 : Tendsto (fun L : ℝ => c * ((L ^ (-8:ℝ)) ^ sigma⁻¹) + CF * L⁻¹) atTop (𝓝 0) := by
+    have e1 : (fun L : ℝ => c * ((L ^ (-8:ℝ)) ^ sigma⁻¹)) =ᶠ[atTop]
+        fun L => c * L ^ (-(8/sigma)) := by
+      filter_upwards [eventually_ge_atTop 0] with L hL
+      rw [← Real.rpow_mul hL]
+      congr 2
+      ring
+    have h1 : Tendsto (fun L : ℝ => c * L ^ (-(8/sigma))) atTop (𝓝 0) := by
+      simpa using (tendsto_rpow_neg_atTop (by positivity : (0:ℝ) < 8/sigma)).const_mul c
+    have h2 : Tendsto (fun L : ℝ => CF * L⁻¹) atTop (𝓝 0) := by
+      simpa using tendsto_inv_atTop_zero.const_mul CF
+    have h3 := (h1.congr' e1.symm).add h2
+    simpa using h3
+  have hev : ∀ᶠ L in atTop, 1 ≤ L ∧ Cr * L⁻¹ ≤ 1/2 ∧
+      c * ((L ^ (-8:ℝ)) ^ sigma⁻¹) + CF * L⁻¹ ≤ κ/256 := by
+    filter_upwards [eventually_ge_atTop (1:ℝ),
+      hT1.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2)),
+      hT2.eventually (gt_mem_nhds (by positivity : (0:ℝ) < κ/256))] with L h1 h2 h3
+    exact ⟨h1, h2.le, h3.le⟩
+  have hLt : Tendsto (fun N : ℕ => logScale N) atTop atTop := by
+    unfold logScale
+    exact Real.tendsto_log_atTop.comp
+      (Tendsto.const_mul_atTop (by norm_num : (0:ℝ) < 2) tendsto_natCast_atTop_atTop)
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.1 (hLt.eventually hev)
+  refine ⟨c, hc, N₀, fun {n} p a hfix hN ha full hfull H s rho hSp hs hrho hbud i j e hij he hl hcl t ht => ?_⟩
+  obtain ⟨-, -, hpσ, -⟩ := hfix
+  obtain ⟨hL1, hLC, hρδ⟩ := hN₀ p.N hN
+  have hηpos : 0 < tentEta p := tentEta_pos ha
+  have hη_eq : tentEta p = (logScale p.N) ^ (-8:ℝ) := rfl
+  have hnl : negativeLimit p = (logScale p.N)⁻¹ := rfl
+  have hLC' : Cr * negativeLimit p ≤ 1/2 := hLC
+  have hH : 0 < H := by
+    obtain ⟨jj, -, hH1, -⟩ := hSp
+    linarith
+  have hk : (0:ℝ) < p.k := by
+    have h1 := ha.count
+    have h2 := i.pos
+    exact_mod_cast (show 0 < p.k by omega)
+  have hh : 0 < tentHeight p a H s t i :=
+    lt_of_lt_of_le (Real.sqrt_pos.2 (div_pos hηpos (mul_pos hk (ell_pos ha H hH))))
+      ((tent_height_facts p a ha H s hSp hs i).2 t).1
+  have hE := (hcl.2 t ht).1
+  have hbase0 : Icc (t - tentHeight p a H s t i) (t + tentHeight p a H s t i) ⊆ Ioo 0 (H*s) :=
+    base_of_cell hh hE
+  have hbase : Icc (t - tentHeight p a H s t i) (t + tentHeight p a H s t i) ⊆ Icc 0 (H*s) :=
+    hbase0.trans Ioo_subset_Icc_self
+  have hbudT := tent_budget_affine p a full H s rho hbud i j e hij he hl t ht hh
+  set h := tentHeight p a H s t i with hhdef
+  have hhne : h ≠ 0 := hh.ne'
+  set ρ := observationRadius p c with hρdef
+  have hρ_formula : ρ = c * (tentEta p)^(sigma⁻¹) := by
+    rw [hρdef]; unfold observationRadius; rw [hpσ]
+  have hρpos : 0 < ρ := by
+    rw [hρ_formula]; exact mul_pos hc (Real.rpow_pos_of_pos hηpos _)
+  have hρδ' : ρ + CF * negativeLimit p ≤ κ/256 := by
+    rw [hρ_formula, hnl, hη_eq]; exact hρδ
+  have hκ1 : κ ≤ 1 := by rw [hκdef]; unfold obsKappa longTheta; norm_num
+  have hsm : ρ + CF * negativeLimit p ≤ 1/8 := by linarith
+  have hsα : 0 < √α := Real.sqrt_pos.2 hα
+  have hsη : 0 < √(tentEta p) := Real.sqrt_pos.2 hηpos
+  have hρ_rpow : ρ^(sigma/2) = c^(sigma/2) * √(tentEta p) := by
+    rw [hρ_formula, Real.mul_rpow hc.le (Real.rpow_nonneg hηpos.le _),
+      ← Real.rpow_mul hηpos.le, Real.sqrt_eq_rpow]
+    have h1 : sigma⁻¹ * (sigma/2) = 1/2 := by field_simp
+    rw [h1]
+  have hDval : C₃ * ρ^(sigma/2) / √(α * tentEta p) = C₃ * ε / √α := by
+    rw [hρ_rpow, hcε, Real.sqrt_mul hα.le]
+    field_simp
+  have hfin_real : 128 * (ρ + CF*negativeLimit p) +
+      (4*(C₃ * ρ^(sigma/2) / √(α * tentEta p)) + 2*α) ≤ κ := by
+    have h4 : 4 * (C₃ * ε / √α) = κ/4 := by
+      rw [hεdef]; field_simp; ring
+    rw [hDval, h4, hαdef]
+    linarith
+  have hnl0 : 0 ≤ negativeLimit p := by
+    rw [hnl]; exact inv_nonneg.2 (by linarith)
+  obtain ⟨w, hw⟩ : ∃ w : Fin n → ℝ → ENNReal, ∀ k y, w k y = if k = i then 0 else
+      ENNReal.ofReal (ell p H * h^2 / tentEta p * (1-|y|) *
+        (1+scaledR a H (t+h*y) i k)^(-3:ℝ)) := ⟨_, fun _ _ => rfl⟩
+  have hwk : ∀ k, w k = fun y => if k = i then 0 else
+      ENNReal.ofReal (ell p H * h^2 / tentEta p * (1-|y|) *
+        (1+scaledR a H (t+h*y) i k)^(-3:ℝ)) := fun k => funext (hw k)
+  have hmass : ∑ k, ∫⁻ y, w k y ≤ 1 := by
+    simp only [hwk]
+    exact obs_mass_le_one p a ha H s t hSp hH hs i hh hbase
+  obtain ⟨G, hG⟩ : ∃ G : Finset (Fin n), ∀ k, k ∈ G ↔
+      (k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, scaledR a H (t+h*y) i k ≤ 1/4) :=
+    ⟨univ.filter (fun k => k ≠ i ∧ ∀ y ∈ Icc (-1:ℝ) 1, scaledR a H (t+h*y) i k ≤ 1/4),
+      fun k => by simp⟩
+  have hmain := (htent p a hpσ ha full hfull H s t h hSp hs hh hbase0 i (negativeLimit p)
+    (tentEta p) α ρ hnl0 hηpos hα hρpos hLC' hsm hbudT w hw hmass G hG).1
+  have hobs : observations p a H s t i {z | scaledR a H z.1 i z.2 ≤ ρ} ≤
+      ∑ k, ∫⁻ y, ({y | scaledR a H (t+h*y) i k ≤ ρ}).indicator (w k) y := by
+    simp only [hwk]
+    exact obs_le_sum p a ha H s t hSp hH hs i hh hbase ρ
+  refine le_trans hobs (le_trans hmain ?_)
+  have hGc : ∑ k ∈ Gᶜ, ∫⁻ y, w k y ≤ 1 :=
+    (Finset.sum_le_sum_of_subset (Finset.subset_univ _)).trans hmass
+  have h1 : 0 ≤ 128*(ρ + CF*negativeLimit p) :=
+    mul_nonneg (by norm_num) (add_nonneg hρpos.le (mul_nonneg hCF.le hnl0))
+  have h2 : 0 ≤ 4*(C₃ * ρ^(sigma/2) / √(α * tentEta p)) + 2*α := by
+    have : 0 ≤ C₃ * ρ^(sigma/2) / √(α * tentEta p) :=
+      div_nonneg (mul_nonneg hC₃.le (Real.rpow_nonneg hρpos.le _)) (Real.sqrt_nonneg _)
+    linarith
+  calc _ ≤ ENNReal.ofReal (128*(ρ + CF*negativeLimit p)) * 1 +
+        ENNReal.ofReal (4*(C₃ * ρ^(sigma/2) / √(α * tentEta p)) + 2*α) := by
+        refine add_le_add (mul_le_mul' le_rfl hGc) ?_
+        split_ifs
+        · exact le_rfl
+        · exact bot_le
+    _ = ENNReal.ofReal (128*(ρ + CF*negativeLimit p) +
+        (4*(C₃ * ρ^(sigma/2) / √(α * tentEta p)) + 2*α)) := by
+        rw [mul_one, ← ENNReal.ofReal_add h1 h2]
+    _ ≤ ENNReal.ofReal κ := ENNReal.ofReal_le_ofReal hfin_real
 
 end RepulsiveChaos

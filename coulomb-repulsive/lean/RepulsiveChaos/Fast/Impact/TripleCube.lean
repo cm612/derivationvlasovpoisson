@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Impact.TripleShell
 public import RepulsiveChaos.Stress.Pressure.Cube
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 
@@ -28,7 +31,7 @@ theorem fast_scaledStress_nonpos {n : ℕ} (p : StressParams) (a : StressPaths n
   unfold scaledStress scaledForce dimForce
   have hr : 0 ≤ scaledR a H τ i j := norm_nonneg _
   exact mul_nonpos_of_nonneg_of_nonpos hr
-    (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hlam0 (le_min (by positivity) (by positivity))) (sq_nonneg _))
+    (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hlam0 (ProfileFamily.nonneg _ _ _ hr)) (sq_nonneg _))
 
 theorem stressYVec_outer {n : ℕ} (p : StressParams) (a : StressPaths n) (hl : 0 ≤ p.lam)
     (H τ : ℝ) {i j : Fin n} (hij : i ≠ j) :

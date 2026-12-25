@@ -10,6 +10,9 @@ public import RepulsiveChaos.Stress.Rest.Growing.RadialAC
 `pair_trans_integrableOn`), so `|c(r) K'|` is integrable on `[0,T]` (`Integrable.mono'`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -33,13 +36,13 @@ theorem cKd_integrableOn {n : ℕ} {p : StressParams} (a : StressPaths n) (ha : 
     IntegrableOn (fun t => |correctionC p 1 (relR a t i j) * scalarKDeriv p g a t i j|) (Icc 0 p.T) := by
   obtain ⟨-, -, -, -, -, Cψ, hCψ0, hCψ⟩ := StressChord.stressPsi_facts
   have hT : 0 ≤ p.T := ha.valid.2.2.1
-  have hmaj : IntegrableOn (fun t => 12 * (Cψ + 1) * Cs * p.lam * (stressMu (relR a t i j) *
-      (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + 12 * Cs * p.lam / (1 + p.T) +
-      24 * Cs * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) (Icc 0 p.T) := by
-    have h1 := (pair_acc_integrableOn a ha hij).const_mul (12 * (Cψ + 1) * Cs * p.lam)
-    have h2 : IntegrableOn (fun _ : ℝ => 12 * Cs * p.lam / (1 + p.T)) (Icc 0 p.T) :=
+  have hmaj : IntegrableOn (fun t => corrM * (Cψ + 1) * Cs * p.lam * (stressMu (relR a t i j) *
+      (‖dimAccel p a t i‖ + ‖dimAccel p a t j‖)) + corrM * Cs * p.lam / (1 + p.T) +
+      2 * corrM * Cs * (dimForce p (relR a t i j) * stressPsi (relV a t i j) * ‖perpV a t i j‖)) (Icc 0 p.T) := by
+    have h1 := (pair_acc_integrableOn a ha hij).const_mul (corrM * (Cψ + 1) * Cs * p.lam)
+    have h2 : IntegrableOn (fun _ : ℝ => corrM * Cs * p.lam / (1 + p.T)) (Icc 0 p.T) :=
       (continuous_const.continuousOn).integrableOn_compact isCompact_Icc
-    have h3 := (pair_trans_integrableOn a ha hij).const_mul (24 * Cs)
+    have h3 := (pair_trans_integrableOn a ha hij).const_mul (2 * corrM * Cs)
     exact (h1.add h2).add h3
   have hcC : ContDiffOn ℝ 1 (correctionC p 1) (Ioi 0) := (correction_primitive_facts p 1 ha.valid one_pos).1
   have hR : ContinuousOn (fun t => relR a t i j) (Icc 0 p.T) :=

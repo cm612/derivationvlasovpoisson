@@ -3,9 +3,11 @@ public import RepulsiveChaos.Blocks.RescaleDefs
 public import RepulsiveChaos.Blocks.Scaling.Force
 public import RepulsiveChaos.Blocks.Scaling.Paths
 public import RepulsiveChaos.Infra.Flow
+public import RepulsiveChaos.Infra.ProfileMin
 
 @[expose] public section
 namespace RepulsiveChaos
+open scoped RepulsiveChaos.MinProfile
 
 open MeasureTheory Set
 

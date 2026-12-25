@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.ContactListFinal
 public import ChaosF.Section4.Proofs.ContactCountFinal
 public import ChaosF.Section4.Proofs.PartitionLengths
 public import ChaosF.Section4.Proofs.TestedProb
@@ -68,8 +69,8 @@ theorem contact_lists (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.
         (∃ Ex : Finset (Fin N), (Ex.card : ℝ) ≤ Λ * likelihoodScale N ∧ ∀ i, i ∉ I.J → i ∉ Ex →
           (I.regComp Z i).card ≤ m₁ ∧ ∀ u ∈ Icc I.a I.b, ‖(Z u i).2‖ ≤ 2 * logScale N ^ 2) ∧
         ((I.touched Z).card : ℝ) ≤ Λ * pPlus (scH N) N ∧
-        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S := by
-  sorry
+        ∃ S : Finset (Fin N), I.IsContactList E Z (Step.regErr C N) Λ m₁ S :=
+  ChaosF.Proofs.contact_lists_proof T pad Cf cf a ha r hr Work.signed_scalar_unif
 
 /-- **`ag:count`** (L3352-3464): the number of labels of the physical components meeting `𝓤`, summed over the inner steps of a block. -/
 theorem contact_count (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :
@@ -121,10 +122,6 @@ theorem fine_work (Bs : ℕ → ℝ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : Run
   sorry
 
 /-! ## Section 9 -/
-
-/-- The score work inside the fixed set `𝓤` of the block `l`: `∫ ∑_{i<i' ∈ 𝓤} F_{ii'} n_{ii'}·(A(Z_i) - A(Z_{i'}))`. -/
-noncomputable def Run.scoreWork {N : ℕ} (R : Run N) (E : Env) (Z : ℝ → Config N) (te : ℝ) (l : ℕ) : ℝ :=
-  ∫ u in (startOf (blockLen E.T N) l)..(endOf (blockLen E.T N) te l), charge N * pairSum (R.U E Z te l) (pairScore E.f (E.K N) u) (Z u)
 
 /-- **`macro:score`** (L9911-11178): on intervals of length about `N^{-0.160558}` the score work inside the fixed sets of the blocks is `≪ p` times the length. -/
 theorem macro_score (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos) :

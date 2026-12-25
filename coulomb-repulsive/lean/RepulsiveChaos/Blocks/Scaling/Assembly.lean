@@ -7,9 +7,11 @@ public import RepulsiveChaos.Blocks.Scaling.ImpulseChange
 public import RepulsiveChaos.Blocks.Scaling.SignedChange
 public import RepulsiveChaos.Long.Observations
 public import RepulsiveChaos.Long.Endgame
+public import RepulsiveChaos.Infra.ProfileMin
 
 @[expose] public section
 namespace RepulsiveChaos
+open scoped RepulsiveChaos.MinProfile
 open MeasureTheory Set Classical
 
 /-- Stress parameters of the rescaled block (`N` labels, budget `blockBudget b`, dimensionless time `t W/core`). -/
@@ -223,7 +225,10 @@ lemma rs_relR_cont {N : ℕ} (b : PhysicalBlock N) (hN : 2 ≤ N) (hg : b.initia
 
 lemma rs_dimForce_cont (p : StressParams) {f : ℝ → ℝ} (hf : Continuous f) (hpos : ∀ u, 0 < f u) :
     Continuous (fun u => dimForce p (f u)) := by
+  have hg : ∀ r : ℝ, ProfileFamily.g p.N p.sigma r = min (r ^ (1 - p.sigma)) (r ^ (-2:ℝ)) :=
+    fun _ => rfl
   unfold dimForce
+  simp only [hg]
   exact continuous_const.mul (Continuous.min (hf.rpow_const (fun u => Or.inl (hpos u).ne'))
     (hf.rpow_const (fun u => Or.inl (hpos u).ne')))
 

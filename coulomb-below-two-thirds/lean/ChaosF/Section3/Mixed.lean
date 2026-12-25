@@ -1,5 +1,7 @@
 module
 
+public import ChaosF.Section3.Proofs.PeFinal
+public import ChaosF.Section3.Proofs.RbFinal
 public import ChaosF.Section3.Sparse
 public import ChaosF.Section3.Proofs.MkRepsD
 public import ChaosF.Section3.Proofs.VelC6
@@ -83,8 +85,8 @@ theorem reach_bound (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m�
       ∀ (f : ℝ → Phase → ℝ) (N : ℕ), N₀ ≤ N → 2 ≤ N → ∀ D : Block N, D.ζ = ζ → D.Ready T pad Cf cf m₀ m₁ K CR f → SampleTests D m m₀ Ks c₁ (Λ₀ * logScale N ^ m) Cs γ 𝒦 ∅ →
       ∀ H : Entries N, H.IsHistory D → ∀ n t, H.Prefix D n t →
         (∀ g, IsLevel N g → ((H.reach D t g).card : ℝ) ≤ C * logScale N ^ m' * D.k * sc (max (2 * cStar - g) 0 * eP) N) ∧
-        H.Y D t ≤ C * logScale N ^ m' * D.k * sc (eD EStar) N ∧ H.Y D t ≤ (N : ℝ) ^ (-c) * D.k * min (sc eH N) (sc eds N) := by
-  sorry
+        H.Y D t ≤ C * logScale N ^ m' * D.k * sc (eD EStar) N ∧ H.Y D t ≤ (N : ℝ) ^ (-c) * D.k * min (sc eH N) (sc eds N) :=
+  ChaosF.Proofs.reach_bound_of ζ hζ T pad Cf cf m₀ m₁ (mixed_impulse ζ hζ T pad Cf cf m₀ m₁) (velocity_centres ζ hζ T pad Cf cf m₀ m₁) (weighted_tubes ζ hζ T pad Cf cf m₀ m₁)
 
 /-- **Recipients of impulse from displaced labels, `gg:partners`** (L2874-3082): the primary and medium labels with `C_j ≥ δ°_j + 𝒜_j` at some time before their entry are `o(k)`. -/
 theorem displaced_recipients (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) :
@@ -103,8 +105,8 @@ theorem push_entries (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m
         ∃ (Ex : Finset (Fin N)) (Aux : Finset Pos) (lists : ℕ → Finset VisitTest), (Ex.card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧ (Aux.card : ℝ) ≤ (N : ℝ) ^ (-c) * D.k ∧
           (∀ v ∈ Aux, ‖v‖ ≤ (N : ℝ) ^ m) ∧ ForestLists N D.β D.k m Ks (Λ₀ * logScale N ^ m) lists ∧
           ∀ i < H.len, i ≤ n → H.time i ≤ t → H.ByPush D i → D.grp (H.rep i) ⊆ Ex ∨
-            ∃ l v, Qualifies D.φ D.t₀ (D.γ 0) EStar Ks (lists l) (D.grp (H.rep i)) v ∧ (v ∈ Aux ∨ ∃ j ∈ H.before D i, v = (D.γ 0 j).2) := by
-  sorry
+            ∃ l v, Qualifies D.φ D.t₀ (D.γ 0) EStar Ks (lists l) (D.grp (H.rep i)) v ∧ (v ∈ Aux ∨ ∃ j ∈ H.before D i, v = (D.γ 0 j).2) :=
+  ChaosF.Proofs.push_entries_of ζ hζ T pad Cf cf m₀ m₁ (mixed_impulse ζ hζ T pad Cf cf m₀ m₁) (velocity_centres ζ hζ T pad Cf cf m₀ m₁) (weighted_tubes ζ hζ T pad Cf cf m₀ m₁) (displaced_recipients ζ hζ T pad Cf cf m₀ m₁)
 
 /-- **Entries by the encounter rule** (L3083-3118): `o(k)` labels. -/
 theorem encounter_entries (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (T pad Cf cf : ℝ) (m₀ m₁ : ℕ) (K CR : ℝ) (hK : RegK T pad Cf cf K) (hCR : 1 ≤ CR) :

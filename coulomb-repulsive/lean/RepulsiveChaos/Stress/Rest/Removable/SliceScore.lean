@@ -6,6 +6,9 @@ public import RepulsiveChaos.Stress.Rest.Removable.JumpCount
 /-! # Removable work: slice score bounds (blueprint `R2`, helper lemmas). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Metric Finset Filter Topology
 

@@ -5,6 +5,9 @@ public import RepulsiveChaos.Long.End.Level
 public import RepulsiveChaos.Long.End.Log
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.LongEnd
 open MeasureTheory Set Filter
 open scoped ENNReal
@@ -29,29 +32,33 @@ def LongLevelInput (D Delta sigma B : ℝ) : Prop :=
       ENNReal.ofReal (C*(logScale p.N)^A*
         (Real.sqrt (ell p H)*(stressJReal p a s)^(3/2:ℝ)+ell p H*(stressJReal p a s)^2))
 
-theorem excursion_budget_from_parts (D delta sigma B Cocc : ℝ)
+theorem horizon_le_half {n : ℕ} {p : StressParams} {a : StressPaths n} (ha : StressData p a)
+    (hT : p.T ≤ (p.N:ℝ)^(5/12:ℝ)) : p.T ≤ (p.N:ℝ)^(1/2:ℝ) := by
+  have h2 : 2 ≤ p.N := ha.valid.1
+  have hN1 : (1:ℝ) ≤ p.N := by exact_mod_cast (show 1 ≤ p.N by omega)
+  exact hT.trans (Real.rpow_le_rpow_of_exponent_le hN1 (by norm_num))
+
+theorem excursion_budget_of_negative (D delta sigma B : ℝ)
     (hD : 0 < D) (hdelta : 0 < delta) (hsigma : 0 < sigma) (hsigma' : sigma < 1/2)
-    (hB : 0 ≤ B) (hC : 0 ≤ Cocc) (hlong : LongLevelInput D delta sigma B) :
+    (hB : 0 ≤ B) (hlong : LongLevelInput D delta sigma B) :
     ∃ C A : ℝ, 0 < C ∧ 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
-    fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N:ℝ)^(5/12:ℝ) →
+    fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N:ℝ)^(1/2:ℝ) →
     ∀ full : FullStress p a, full.Valid p a →
-    (∀ t ∈ Icc 0 p.T, ∀ i : Fin n,
-      localCountM full.paths 1 t (full.embed i) - localCountM a 1 t i ≤ Cocc * logScale p.N ^ 4) →
+    (∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
+      negativeTentBudget p a full H s rho) →
     ∀ s ∈ Icc 0 p.T,
       (excursionBudget p a s).toReal ≤ C * (logScale p.N) ^ A *
         ((p.N:ℝ) ^ (p.sigma / 2) * Real.sqrt p.lam * (stressJReal p a s) ^ (3/2:ℝ) +
            p.lam * (stressJReal p a s) ^ 2) := by
   obtain ⟨c, Cf, Af, hc, -, hCf, hAf, Nf, hf⟩ :=
-    fast_passage_bound D delta sigma B hD hdelta hsigma hsigma'.le hB
+    fast_passage_bound_half D delta sigma B hD hdelta hsigma hsigma'.le hB
   obtain ⟨Cl, Al, hCl, hAl, Ng, hg⟩ := hlong
-  obtain ⟨Nn, hn⟩ := negative_from_pointwise_occupation Cocc hC
   obtain ⟨Nd, hd⟩ := long_or_fast c hc
   refine ⟨Cf + Cl, max Af Al, by positivity, hAf.trans (le_max_left _ _),
-    max (max Nf Ng) (max Nn Nd), ?_⟩
-  intro n p a hp hN ha hT full hfull hocc s hs
+    max (max Nf Ng) Nd, ?_⟩
+  intro n p a hp hN ha hT full hfull hneg s hs
   have hNf : Nf ≤ p.N := by omega
   have hNg : Ng ≤ p.N := by omega
-  have hNn : Nn ≤ p.N := by omega
   have hNd : Nd ≤ p.N := by omega
   have hN1 : (1 : ℝ) ≤ p.N := by exact_mod_cast (by have := ha.valid.1; omega : 1 ≤ p.N)
   have hlam : 0 < p.lam := ha.valid.2.2.2.2.2.2.2.1
@@ -70,7 +77,7 @@ theorem excursion_budget_from_parts (D delta sigma B Cocc : ℝ)
       (hd p a ha hNd H s rho hH hs hrho)
     have hf' := hf p a hp hNf ha hT P H s rho hdim hH hs hrho tests ht
     have hg' := hg p a hp hNg ha full hfull P H s rho hdim hH hs hrho
-      (hn p a hNn ha full hfull hocc H s rho hH hs hrho) tests ht
+      (hneg H s rho hH hs hrho) tests ht
     have hell := ell_le_lam p H hH hlam.le
     have hpow : 1 ≤ (p.N:ℝ) ^ (p.sigma / 2) := Real.one_le_rpow hN1 (by rw [hp.2.2.1]; positivity)
     have hlong_le : Real.sqrt (ell p H) * (stressJReal p a s) ^ (3/2:ℝ) +
@@ -100,21 +107,21 @@ theorem excursion_budget_from_parts (D delta sigma B Cocc : ℝ)
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hwhole).trans_eq
     (ENNReal.toReal_ofReal (by positivity))
 
-theorem prefix_input_of_long (D delta sigma B Cocc : ℝ)
+theorem prefix_input_of_negative (D delta sigma B : ℝ)
     (hD : 0 < D) (hdelta : 0 < delta) (hdelta' : delta ≤ 1/100)
-    (hsigma : 0 < sigma) (hsigma' : sigma < delta/2) (hB : 0 ≤ B) (hC : 0 ≤ Cocc)
+    (hsigma : 0 < sigma) (hsigma' : sigma < delta/2) (hB : 0 ≤ B)
     (hlong : LongLevelInput D delta sigma B) :
     ∃ Cinput : ℝ, 0 < Cinput ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
     fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a →
-    p.T ≤ (p.N:ℝ)^(5/12:ℝ) → ∀ full : FullStress p a, full.Valid p a →
-    (∀ t ∈ Icc 0 p.T, ∀ i : Fin n,
-      localCountM full.paths 1 t (full.embed i) - localCountM a 1 t i ≤ Cocc * logScale p.N ^ 4) →
+    p.T ≤ (p.N:ℝ)^(1/2:ℝ) → ∀ full : FullStress p a, full.Valid p a →
+    (∀ H s rho, speedScale p H → s ∈ Icc 0 p.T → rho ∈ Icc (1/2:ℝ) 1 →
+      negativeTentBudget p a full H s rho) →
     prefixInput p a (delta/4) Cinput := by
-  obtain ⟨C,A,hCp,_,N₁,h₁⟩ := excursion_budget_from_parts D delta sigma B Cocc
-    hD hdelta hsigma (by linarith) hB hC hlong
+  obtain ⟨C,A,hCp,_,N₁,h₁⟩ := excursion_budget_of_negative D delta sigma B
+    hD hdelta hsigma (by linarith) hB hlong
   obtain ⟨N₂,h₂⟩ := log_power_absorb A (delta/4 - sigma/2) (by linarith)
   refine ⟨C,hCp,max N₁ N₂,?_⟩
-  intro n p a hp hN ha hT full hfull hocc s hs _
+  intro n p a hp hN ha hT full hfull hneg s hs _
   have H₁ : N₁ ≤ p.N := (le_max_left _ _).trans hN
   have H₂ : N₂ ≤ p.N := (le_max_right _ _).trans hN
   have hN1 : (1 : ℝ) ≤ p.N := by exact_mod_cast (by have := ha.valid.1; omega : 1 ≤ p.N)
@@ -129,7 +136,7 @@ theorem prefix_input_of_long (D delta sigma B Cocc : ℝ)
       _ = _ := by rw [← Real.rpow_add hN0, hp.2.2.1]; congr 1; ring
   have hz₂ : logScale p.N ^ A ≤ (p.N:ℝ) ^ (delta/4) :=
     hL.trans (Real.rpow_le_rpow_of_exponent_le hN1 (by linarith))
-  refine (h₁ p a hp H₁ ha hT full hfull hocc s hs).trans ?_
+  refine (h₁ p a hp H₁ ha hT full hfull hneg s hs).trans ?_
   let U := Real.sqrt p.lam * (stressJReal p a s) ^ (3/2:ℝ)
   let V := p.lam * (stressJReal p a s) ^ 2
   have hU : 0 ≤ U := by dsimp [U]; positivity
@@ -141,5 +148,41 @@ theorem prefix_input_of_long (D delta sigma B Cocc : ℝ)
       mul_le_mul_of_nonneg_left
         (add_le_add (mul_le_mul_of_nonneg_right hz₁ hU) (mul_le_mul_of_nonneg_right hz₂ hV)) hCp.le
     _ = _ := by dsimp [U,V]; ring
+
+theorem excursion_budget_from_parts (D delta sigma B Cocc : ℝ)
+    (hD : 0 < D) (hdelta : 0 < delta) (hsigma : 0 < sigma) (hsigma' : sigma < 1/2)
+    (hB : 0 ≤ B) (hC : 0 ≤ Cocc) (hlong : LongLevelInput D delta sigma B) :
+    ∃ C A : ℝ, 0 < C ∧ 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a → p.T ≤ (p.N:ℝ)^(5/12:ℝ) →
+    ∀ full : FullStress p a, full.Valid p a →
+    (∀ t ∈ Icc 0 p.T, ∀ i : Fin n,
+      localCountM full.paths 1 t (full.embed i) - localCountM a 1 t i ≤ Cocc * logScale p.N ^ 4) →
+    ∀ s ∈ Icc 0 p.T,
+      (excursionBudget p a s).toReal ≤ C * (logScale p.N) ^ A *
+        ((p.N:ℝ) ^ (p.sigma / 2) * Real.sqrt p.lam * (stressJReal p a s) ^ (3/2:ℝ) +
+           p.lam * (stressJReal p a s) ^ 2) := by
+  obtain ⟨C, A, hCp, hA, N₁, h₁⟩ := excursion_budget_of_negative D delta sigma B
+    hD hdelta hsigma hsigma' hB hlong
+  obtain ⟨N₂, h₂⟩ := negative_from_pointwise_occupation Cocc hC
+  refine ⟨C, A, hCp, hA, max N₁ N₂, fun p a hp hN ha hT full hfull hocc s hs => ?_⟩
+  exact h₁ p a hp ((le_max_left _ _).trans hN) ha (horizon_le_half ha hT) full hfull
+    (h₂ p a ((le_max_right _ _).trans hN) ha full hfull hocc) s hs
+
+theorem prefix_input_of_long (D delta sigma B Cocc : ℝ)
+    (hD : 0 < D) (hdelta : 0 < delta) (hdelta' : delta ≤ 1/100)
+    (hsigma : 0 < sigma) (hsigma' : sigma < delta/2) (hB : 0 ≤ B) (hC : 0 ≤ Cocc)
+    (hlong : LongLevelInput D delta sigma B) :
+    ∃ Cinput : ℝ, 0 < Cinput ∧ ∃ N₀ : ℕ, ∀ {n : ℕ} (p : StressParams) (a : StressPaths n),
+    fixedStressParams p D delta sigma B → N₀ ≤ p.N → StressData p a →
+    p.T ≤ (p.N:ℝ)^(5/12:ℝ) → ∀ full : FullStress p a, full.Valid p a →
+    (∀ t ∈ Icc 0 p.T, ∀ i : Fin n,
+      localCountM full.paths 1 t (full.embed i) - localCountM a 1 t i ≤ Cocc * logScale p.N ^ 4) →
+    prefixInput p a (delta/4) Cinput := by
+  obtain ⟨C, hCp, N₁, h₁⟩ := prefix_input_of_negative D delta sigma B
+    hD hdelta hdelta' hsigma hsigma' hB hlong
+  obtain ⟨N₂, h₂⟩ := negative_from_pointwise_occupation Cocc hC
+  refine ⟨C, hCp, max N₁ N₂, fun p a hp hN ha hT full hfull hocc => ?_⟩
+  exact h₁ p a hp ((le_max_left _ _).trans hN) ha (horizon_le_half ha hT) full hfull
+    (h₂ p a ((le_max_right _ _).trans hN) ha full hfull hocc)
 
 end RepulsiveChaos.LongEnd

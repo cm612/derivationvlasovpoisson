@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Algebra.Monoid
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal
@@ -29,14 +32,14 @@ theorem dimAccel_continuousOn (p : StressParams) (hs : 0 < p.sigma) (a : StressP
     (hd : ∀ t ∈ Icc 0 p.T, ∀ i j, i ≠ j → 0 < relR a t i j) (i : Fin n) :
     ContinuousOn (fun t => dimAccel p a t i) (Icc 0 p.T) := by
   have hcongr : ∀ t ∈ Icc 0 p.T, dimAccel p a t i
-      = p.lam • ∑ j, radF p.sigma (a.x t i - a.x t j) :=
+      = p.lam • ∑ j, radF p.N p.sigma (a.x t i - a.x t j) :=
     fun t ht => dimAccel_eq_sum p hs a t i (hf t ht i)
   refine ContinuousOn.congr ?_ hcongr
-  have hterm : ∀ j, ContinuousOn (fun t => radF p.sigma (a.x t i - a.x t j)) (Icc 0 p.T) := by
+  have hterm : ∀ j, ContinuousOn (fun t => radF p.N p.sigma (a.x t i - a.x t j)) (Icc 0 p.T) := by
     intro j
     by_cases hij : i = j
     · subst hij
-      have : (fun t => radF p.sigma (a.x t i - a.x t i)) = fun _ => (0:Pos) := by
+      have : (fun t => radF p.N p.sigma (a.x t i - a.x t i)) = fun _ => (0:Pos) := by
         funext t
         simp [radF]
       rw [this]
@@ -50,11 +53,11 @@ theorem dimAccel_continuousOn (p : StressParams) (hs : 0 < p.sigma) (a : StressP
         exact lt_irrefl _ h1
       have hsub : ContinuousWithinAt (fun t => a.x t i - a.x t j) (Icc 0 p.T) t :=
         (hx i t ht).sub (hx j t ht)
-      have hg : ContinuousAt (radF p.sigma) (a.x t i - a.x t j) :=
-        radF_continuousAt p.sigma hs _ hne
+      have hg : ContinuousAt (radF p.N p.sigma) (a.x t i - a.x t j) :=
+        radF_continuousAt p.N p.sigma hs _ hne
       exact ContinuousAt.comp_continuousWithinAt (f := fun t => a.x t i - a.x t j) hg hsub
-  have hsum : ContinuousOn (fun t => ∑ j, radF p.sigma (a.x t i - a.x t j)) (Icc 0 p.T) :=
-    contOn_finset_sum_gen Finset.univ (fun j t => radF p.sigma (a.x t i - a.x t j)) _ hterm
+  have hsum : ContinuousOn (fun t => ∑ j, radF p.N p.sigma (a.x t i - a.x t j)) (Icc 0 p.T) :=
+    contOn_finset_sum_gen Finset.univ (fun j t => radF p.N p.sigma (a.x t i - a.x t j)) _ hterm
   exact hsum.const_smul p.lam
 
 theorem vel_hasDerivAt (p : StressParams) (hs : 0 < p.sigma) (a : StressPaths n) (i : Fin n)
@@ -97,7 +100,7 @@ theorem pair_second (p : StressParams) (hs : 0 < p.sigma) (F : StressPaths p.N)
     (∀ᶠ t in nhds t0, HasDerivAt (fun t => ‖F.x t I - F.x t L‖)
         (inner ℝ (F.x t I - F.x t L) (F.v t I - F.v t L) / ‖F.x t I - F.x t L‖) t) ∧
     ∃ K : ℝ, HasDerivAt (fun t => inner ℝ (F.x t I - F.x t L) (F.v t I - F.v t L) / ‖F.x t I - F.x t L‖) K t0 ∧
-      p.lam * ∑ j, radT p.sigma (F.x t0 I - F.x t0 L) (F.x t0 I - F.x t0 j) ≤ K := by
+      p.lam * ∑ j, radT p.N p.sigma (F.x t0 I - F.x t0 L) (F.x t0 I - F.x t0 j) ≤ K := by
   have hIcc : Ioo 0 p.T ⊆ Icc 0 p.T := Ioo_subset_Icc_self
   have hpos : 0 < relR F t0 I L := hd t0 (hIcc ht0) I L hIL
   have hX0 : F.x t0 I - F.x t0 L ≠ 0 := by
@@ -132,24 +135,24 @@ end Link
 
 variable {n : ℕ}
 
-theorem radial_sum_lower (s : ℝ) (hs : 0 < s) (hs1 : s < 1) {N : ℕ} (x : Fin N → E)
+theorem radial_sum_lower (ν : ℕ) (s : ℝ) (hs : 0 < s) (hs1 : s < 1) {N : ℕ} (x : Fin N → Pos)
     (I L : Fin N) (hX : 0 < ‖x I - x L‖) (hX4 : ‖x I - x L‖ ≤ 1/4)
     (hd : ∀ j, I ≠ j → 0 < ‖x I - x j‖) :
     (1 - s) * (2:ℝ) ^ (-s) * ‖x I - x L‖ ^ (1 - s) *
         ((Finset.univ.filter (fun j => ‖x I - x j‖ ≤ ‖x I - x L‖)).card : ℝ)
-      - 600000 * ‖x I - x L‖ * ∑ j ∈ Finset.univ.filter (fun j => I ≠ j),
+      - 600000 * ProfileFamily.Cg * ‖x I - x L‖ * ∑ j ∈ Finset.univ.filter (fun j => I ≠ j),
           (1 + ‖x I - x j‖) ^ (-3:ℝ)
-      ≤ ∑ j, radT s (x I - x L) (x I - x j) := by
+      ≤ ∑ j, radT ν s (x I - x L) (x I - x j) := by
   have hlow := Finset.sum_le_sum (s := Finset.univ) fun j (_ : j ∈ Finset.univ) =>
-    radT_lower s hs hs1 (x I - x L) (x I - x j) hX hX4
+    radT_lower ν s hs hs1 (x I - x L) (x I - x j) hX hX4
   have eA : ∑ j, ((1 - s) * (2:ℝ) ^ (-s) * ‖x I - x L‖ ^ (1 - s) *
         (if ‖x I - x j‖ ≤ ‖x I - x L‖ then 1 else 0))
       = (1 - s) * (2:ℝ) ^ (-s) * ‖x I - x L‖ ^ (1 - s) *
         ((Finset.univ.filter (fun j => ‖x I - x j‖ ≤ ‖x I - x L‖)).card : ℝ) := by
     rw [← Finset.mul_sum, Finset.sum_boole]
-  have eB : ∑ j, (600000 * ‖x I - x L‖ * (1 + ‖x I - x j‖) ^ (-3:ℝ) *
+  have eB : ∑ j, (600000 * ProfileFamily.Cg * ‖x I - x L‖ * (1 + ‖x I - x j‖) ^ (-3:ℝ) *
         (if x I - x j = 0 then 0 else 1))
-      = 600000 * ‖x I - x L‖ * ∑ j ∈ Finset.univ.filter (fun j => I ≠ j),
+      = 600000 * ProfileFamily.Cg * ‖x I - x L‖ * ∑ j ∈ Finset.univ.filter (fun j => I ≠ j),
           (1 + ‖x I - x j‖) ^ (-3:ℝ) := by
     rw [Finset.mul_sum, Finset.sum_filter]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -169,7 +172,7 @@ theorem radial_core (p : StressParams) (a : StressPaths n) (ha : StressData p a)
       (1 - p.sigma) * (2:ℝ) ^ (-p.sigma) * ell p H *
         ((Finset.univ.filter (fun j => j ≠ i ∧ scaledR a H τ i j ≤ scaledR a H τ i l)).card : ℝ) *
         (scaledR a H τ i l) ^ (1 - p.sigma) -
-      600000 * ell p H * prefixFullM p a full H s τ i * scaledR a H τ i l := by
+      600000 * ProfileFamily.Cg * ell p H * prefixFullM p a full H s τ i * scaledR a H τ i l := by
   obtain ⟨-, -, -, -, -, hσ, hσ1, hlam, -⟩ := ha.valid
   obtain ⟨jj, hHj, hH1, -⟩ := hH
   have hH0 : 0 < H := by linarith
@@ -225,7 +228,7 @@ theorem radial_core (p : StressParams) (a : StressPaths n) (ha : StressData p a)
     hdist t0 ht0I _ _ hIL
   have hX14 : ‖full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed l)‖ ≤ 1/4 := by
     rw [← hXr]; exact hr
-  have hS := radial_sum_lower p.sigma hσ hσ1 (fun k => full.paths.x t0 k) (full.embed i)
+  have hS := radial_sum_lower p.N p.sigma hσ hσ1 (fun k => full.paths.x t0 k) (full.embed i)
     (full.embed l) hX0pos hX14 (fun j hj => hdist t0 ht0I _ _ hj)
   beta_reduce at hS
   rw [← hXr] at hS
@@ -257,16 +260,16 @@ theorem radial_core (p : StressParams) (a : StressPaths n) (ha : StressData p a)
   have hmono := mul_le_mul_of_nonneg_left hN hcpos
   have hSlow : (1 - p.sigma) * (2:ℝ) ^ (-p.sigma) * scaledR a H τ i l ^ (1 - p.sigma) *
       ((Finset.univ.filter (fun j => j ≠ i ∧ scaledR a H τ i j ≤ scaledR a H τ i l)).card : ℝ)
-      - 600000 * scaledR a H τ i l * ∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
+      - 600000 * ProfileFamily.Cg * scaledR a H τ i l * ∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
           (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 j‖) ^ (-3:ℝ)
-      ≤ ∑ j, radT p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed l))
+      ≤ ∑ j, radT p.N p.sigma (full.paths.x t0 (full.embed i) - full.paths.x t0 (full.embed l))
           (full.paths.x t0 (full.embed i) - full.paths.x t0 j) := by
     linarith [hmono, hS]
   have hpos : 0 ≤ ell p H := by
     unfold ell
     exact div_nonneg hlam.le (sq_nonneg _)
   have hfinal := mul_le_mul_of_nonneg_left hSlow hpos
-  have hchain : ell p H * ∑ j, radT p.sigma (full.paths.x t0 (full.embed i)
+  have hchain : ell p H * ∑ j, radT p.N p.sigma (full.paths.x t0 (full.embed i)
       - full.paths.x t0 (full.embed l)) (full.paths.x t0 (full.embed i) - full.paths.x t0 j)
       ≤ K / H^2 := by
     unfold ell
@@ -275,12 +278,12 @@ theorem radial_core (p : StressParams) (a : StressPaths n) (ha : StressData p a)
   have expand : (1 - p.sigma) * (2:ℝ) ^ (-p.sigma) * ell p H *
       ((Finset.univ.filter (fun j => j ≠ i ∧ scaledR a H τ i j ≤ scaledR a H τ i l)).card : ℝ) *
       (scaledR a H τ i l) ^ (1 - p.sigma) -
-      600000 * ell p H * (∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
+      600000 * ProfileFamily.Cg * ell p H * (∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
           (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 j‖) ^ (-3:ℝ)) *
         scaledR a H τ i l
       = ell p H * ((1 - p.sigma) * (2:ℝ) ^ (-p.sigma) * scaledR a H τ i l ^ (1 - p.sigma) *
       ((Finset.univ.filter (fun j => j ≠ i ∧ scaledR a H τ i j ≤ scaledR a H τ i l)).card : ℝ)
-      - 600000 * scaledR a H τ i l * ∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
+      - 600000 * ProfileFamily.Cg * scaledR a H τ i l * ∑ j ∈ Finset.univ.filter (fun j => full.embed i ≠ j),
           (1 + ‖full.paths.x t0 (full.embed i) - full.paths.x t0 j‖) ^ (-3:ℝ)) := by
     ring
   rw [hd2, hscale, hLC, ge_iff_le, expand]

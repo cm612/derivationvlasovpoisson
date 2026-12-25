@@ -2,6 +2,8 @@ module
 
 public import ChaosF.Section3.SparseDefs
 public import ChaosF.Section3.Proofs.SparseFinal
+public import ChaosF.Section3.Proofs.LnF
+public import ChaosF.Section3.Proofs.LnE3
 
 /-! # Part F, Section 3: the sparse part of the force integral, Lemma `ad:lemma` (L795-1216; nodes F-G2 to F-G5) -/
 
@@ -35,8 +37,8 @@ theorem local_line_action (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (ν C₀ : ℝ) (
           (∫ t in t₁..t₂, ∑ i ∈ I t, ∑ j ∈ (I t).filter (fun j => i < j ∧ V / 2 ≤ ‖(γ t i).2 - (γ t j).2‖),
               pairF ζ ε (γ t) i j * ‖(γ t i).2 - (γ t j).2‖) ≤ C * logScale N ^ m' * s ^ 2 * b ^ 2 ∧
           (∫ t in t₁..t₂, ∑ i ∈ I t, ∑ j ∈ (I t).erase i, ∑ l ∈ (I t).erase i,
-              mu (‖(γ t i).1 - (γ t j).1‖ / ε) * pairF ζ ε (γ t) i l) ≤ C * logScale N ^ m' * V * b ^ 2 := by
-  sorry
+              mu (‖(γ t i).1 - (γ t j).1‖ / ε) * pairF ζ ε (γ t) i l) ≤ C * logScale N ^ m' * V * b ^ 2 :=
+  ChaosF.Proofs.la_line_action hζ (ChaosF.Proofs.la_line_total hζ hν hC₀ m)
 
 /-- **Lemma `ad:lemma`** (sparse part of the force integral): `D(L^C R_♭) ≪ k` for every fixed power `C`.
 Route: `local_line_action` on the pieces of length one budget `n(V)` (`ad:sum`), the inequality `ad:iter`, iterated a fixed number of times. -/

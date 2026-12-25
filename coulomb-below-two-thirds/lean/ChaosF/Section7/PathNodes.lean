@@ -1,5 +1,12 @@
 module
 
+public import ChaosF.Section7.Proofs.PthSuffixInner
+public import ChaosF.Section7.Proofs.PthStepRegular
+public import ChaosF.Section7.Proofs.PthSuffixRegular
+public import ChaosF.Section7.Proofs.PthCoefChange
+public import ChaosF.Section7.Proofs.PthPathCompare
+public import ChaosF.Section7.Proofs.PthShiftSmall
+public import ChaosF.Section7.Proofs.PthUnclipped
 public import ChaosF.Section7.Proofs.ErrLeDvv
 public import ChaosF.Section7.Proofs.SmallUpToAdd
 public import ChaosF.Section7.RestartDefs
@@ -28,21 +35,21 @@ variable (P : Prof) (Bs : ℕ → ℝ) (T pad Cf cf : ℝ) (χ : ℝ → ℝ)
 
 /-- **Unclipped predictors** (L8263-8300): if the multiplier is positive the denominator of the predictor is one. -/
 theorem unclipped (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z _ _ _ _ _ _ _ S =>
-    ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 < mu F L Z back i j → F.den (L.I.from' back) (Z (L.I.from' back)) i j = 1 ∧ F.den (L.I.from' back) (Z (L.I.from' back)) j i = 1 := by
-  sorry
+    ∀ back, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 < mu F L Z back i j → F.den (L.I.from' back) (Z (L.I.from' back)) i j = 1 ∧ F.den (L.I.from' back) (Z (L.I.from' back)) j i = 1 :=
+  ChaosF.Proofs.pth_unclipped P Bs T pad Cf cf χ hP hχ
 
 /-- **The variation `Q`** (L8990-9010): for a positive multiplier it is small compared to `ρ`, its velocity is small compared to `b`, and it vanishes at `b₁`. -/
 theorem shift_small (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ _ _ _ c _ S =>
     ∀ i ∈ S, ∀ j ∈ S, i ≠ j → 0 < mu F L Z false i j → dzQ F L U (Z L.I.a) i j L.I.b = 0 ∧ ∃ Q' : ℝ → Pos, Continuous Q' ∧ ∀ t ∈ Icc L.I.b L.T',
-      HasDerivWithinAt (dzQ F L U (Z L.I.a) i j) (Q' t) (Icc L.I.b L.T') t ∧ ‖dzQ F L U (Z L.I.a) i j t‖ ≤ (N : ℝ) ^ (-c) * scRho N ∧ ‖Q' t‖ ≤ (N : ℝ) ^ (-c) * scBf N := by
-  sorry
+      HasDerivWithinAt (dzQ F L U (Z L.I.a) i j) (Q' t) (Icc L.I.b L.T') t ∧ ‖dzQ F L U (Z L.I.a) i j t‖ ≤ (N : ℝ) ^ (-c) * scRho N ∧ ‖Q' t‖ ≤ (N : ℝ) ^ (-c) * scBf N :=
+  ChaosF.Proofs.pth_shift_small P Bs T pad Cf cf χ hP hχ
 
 /-- **The exact difference of two predictors** (L8263-8290).  Integrate the physical equation from `a` to `b₁` with the weight `t - u ≤ ℓ`; the free part and the mean fields cancel.  For the weights from `b₁` the reference forces from `b₁` are inserted on the step. -/
 theorem path_diff (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z U _ _ _ _ _ _ S =>
     ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Active F L Z i j → ∀ t ∈ Icc L.I.b L.T', ∀ back, ‖yv F L Z U false i j t - yv F L Z U true i j t‖ ≤
       L.ℓ * (stepRem F L Z back Finset.univ i j + stepRem F L Z back Finset.univ j i + sufDiff F L Z U Finset.univ i j + sufDiff F L Z U Finset.univ j i +
-        if back then pastDiff F L Z Finset.univ i j + pastDiff F L Z Finset.univ j i else 0) + 2 * dirImp F L Z i j t := by
-  sorry
+        if back then pastDiff F L Z Finset.univ i j + pastDiff F L Z Finset.univ j i else 0) + 2 * dirImp F L Z i j t :=
+  ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ
 
 /-- **The difference of the works** (L8290-8330 and `translation` majorants): on each shell `z` the difference of the kernels is bounded by two majorants, each supported on a visit in its own array; projection on the relative velocity; the coefficient changes
 by `≤ Λ (δ_i + δ_j)`, also through the speed cutoff at speeds comparable to `b`. -/
@@ -55,8 +62,8 @@ theorem work_diff (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf 
 
 /-- **The change of the coefficient** (L8330-8352): Cauchy-Schwarz with the square estimates of the visits and of the step list, `√(τ h) ≪ p h`. -/
 theorem coef_change (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U κ _ _ _ c _ S => ∀ back, ∀ z ∈ Icc (F.E.ε N) (scRho N),
-    ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back (Z (L.I.from' back)) (yv F L Z U back) κ z (Icc L.I.b L.T') i j / min 1 (spd F L back (Z (L.I.from' back)) i j) * (dvv F L Z i + dvv F L Z j) ≤ tiny L c := by
-  sorry
+    ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back (Z (L.I.from' back)) (yv F L Z U back) κ z (Icc L.I.b L.T') i j / min 1 (spd F L back (Z (L.I.from' back)) i j) * (dvv F L Z i + dvv F L Z j) ≤ tiny L c :=
+  ChaosF.Proofs.pth_coef_change P Bs T pad Cf cf χ hP hχ
 
 /-! ## Exclusions -/
 
@@ -105,14 +112,14 @@ theorem propagation (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad C
 /-- **Regular sources on the step** (L8006-8030): the marker keeps them outside `2R`, where `K_ε = K_R`; derivative bound or size bounds; the entries are uncapped where the multiplier is positive. -/
 theorem step_regular (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z _ _ K c' Λ₂ _ _ S =>
     ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Kept F L Z K c' S (fun _ _ => False) i j → ∀ back, L.ℓ * (stepRem F L Z back S i j + pastDiff F L Z S i j) ≤
-      Λ₂ * (L.Ltime * ∑ k ∈ (S.erase i).erase j, Tw F L back (Z (L.I.from' back)) (Icc F.α F.θ) i k * (dvv F L Z i + dvv F L Z k)) := by
-  sorry
+      Λ₂ * (L.Ltime * ∑ k ∈ (S.erase i).erase j, Tw F L back (Z (L.I.from' back)) (Icc F.α F.θ) i k * (dvv F L Z i + dvv F L Z k)) :=
+  ChaosF.Proofs.pth_step_regular P Bs T pad Cf cf χ hP hχ
 
 /-- **Regular sources on the suffix** (L8300-8312, 9632-9645). -/
 theorem suffix_regular (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ K c' Λ₂ _ _ S =>
     ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Kept F L Z K c' S (fun _ _ => False) i j → ∀ back, L.ℓ * sufDiff F L Z U S i j ≤
-      Λ₂ * (L.ℓ ^ 2 / scTau N * ∑ k ∈ (S.erase i).erase j, Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') i k * (err F L Z U i + err F L Z U k)) := by
-  sorry
+      Λ₂ * (L.ℓ ^ 2 / scTau N * ∑ k ∈ (S.erase i).erase j, Tw F L back (Z (L.I.from' back)) (Icc L.I.b L.T') i k * (err F L Z U i + err F L Z U k)) :=
+  ChaosF.Proofs.pth_suffix_regular P Bs T pad Cf cf χ hP hχ
 
 /-- **The direct force of the partner** (L8300-8330), at the times of a visit in the array of the weight. -/
 theorem direct_pair (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun F L Z U κ K c' Λ₂ c _ S =>
@@ -163,8 +170,8 @@ theorem suffix_compare (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pa
 /-- **Inner level**: `U = 0`, `err_le_dvv`, and `ℓ²/τ = L_time`, so `propagation` applies. -/
 theorem suffix_inner (hP : P.Ok) (hχ : RadialCutoff χ) : AlongPath P Bs T pad Cf cf χ fun {N} F L Z U _ _ _ Λ₂ c _ S => L.InnerL → (∀ i t, U i t = 0) →
     ∑ i ∈ S, ∑ j ∈ S.erase i, |mu F L Z false i j * mk F L Z false i j * pairWork F L Z U false i j - mu F L Z true i j * mk F L Z true i j * pairWork F L Z U true i j| ≤
-      Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c := by
-  sorry
+      Λ₂ * (L.I.P * sStar2 F.E N) + tiny L c :=
+  ChaosF.Proofs.pth_suffix_inner P Bs T pad Cf cf χ hP hχ (propagation P Bs T pad Cf cf χ hP hχ) (suffix_compare P Bs T pad Cf cf χ hP hχ)
 
 end S7
 

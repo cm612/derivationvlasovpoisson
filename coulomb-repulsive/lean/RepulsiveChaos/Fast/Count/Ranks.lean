@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Count.RankThreshold
 public import RepulsiveChaos.Fast.Count.RankSums
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 

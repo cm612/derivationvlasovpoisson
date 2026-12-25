@@ -4,6 +4,9 @@ public import RepulsiveChaos.Stress.Rest.Budgets
 public import RepulsiveChaos.Stress.Chord.Budget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -85,7 +88,7 @@ theorem fast_pair_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
         (∑' e : ℝ × ℝ, if DeepExcursion (fun τ => scaledR a H τ i j) (H*s) ρ e ∧
           (1 < ‖scaledW a H e.1 i j‖ ∨ 1 < ‖scaledW a H e.2 i j‖) then (1 : ℝ≥0∞) else 0) ≤ F ρ) ∧
       ENNReal.ofReal (ell p H) * (∫⁻ ρ, F ρ) ≤
-        ENNReal.ofReal (2 * ∫ t in Icc 0 s,
+        ENNReal.ofReal ((2*ProfileFamily.Cg) * ∫ t in Icc 0 s,
           dimForce p (relR a t i j)*‖relV a t i j‖* min 1 ‖relV a t i j‖) := by
   obtain ⟨g,hg,heq,hd,_⟩ := scaledR_c1_extension p a ha hH hs hij
   have hH0 := StressChord.speedScale_pos hH
@@ -136,11 +139,11 @@ theorem fast_pair_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
       (le_min zero_le_one (norm_nonneg _))
     obtain ⟨hFc,_,hVc,_⟩ := budget_pair_cont p a ha i j hij
     have hkc : ContinuousOn k (Icc 0 p.T) := (hFc.mul hVc.norm).mul (continuous_min.comp_continuousOn (continuousOn_const.prodMk hVc.norm))
-    have hkc' : ContinuousOn (fun τ => (2/H)*k (τ/H)) (Icc 0 (H*s)) := continuousOn_const.mul
+    have hkc' : ContinuousOn (fun τ => (2*ProfileFamily.Cg/H)*k (τ/H)) (Icc 0 (H*s)) := continuousOn_const.mul
       (hkc.comp (continuous_id.div_const H).continuousOn (map_time_mem hH1 hs))
-    have hK : IntegrableOn (fun τ => (2/H)*k (τ/H)) (Icc 0 (H*s)) volume := hkc'.integrableOn_Icc
+    have hK : IntegrableOn (fun τ => (2*ProfileFamily.Cg/H)*k (τ/H)) (Icc 0 (H*s)) volume := hkc'.integrableOn_Icc
     have hpt : ∀ᵐ τ ∂volume.restrict (Ioo 0 (H*s)),
-        ENNReal.ofReal (ell p H) * (w τ * ENNReal.ofReal |deriv g τ|) ≤ ENNReal.ofReal ((2/H)*k (τ/H)) := by
+        ENNReal.ofReal (ell p H) * (w τ * ENNReal.ofReal |deriv g τ|) ≤ ENNReal.ofReal ((2*ProfileFamily.Cg/H)*k (τ/H)) := by
       filter_upwards [ae_restrict_mem (μ:=volume) measurableSet_Ioo] with τ hτ
       have hm : τ ∈ Icc 0 (H*s) := Ioo_subset_Icc_self hτ
       by_cases hq : Q τ
@@ -154,13 +157,21 @@ theorem fast_pair_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
           rw [StressChord.scaledW_norm_eq a hH0] at hv
           have h := (lt_div_iff₀ hH0).mp hv
           linarith
-        have hFmin : p.lam/2 ≤ dimForce p (relR a (τ/H) i j) := by
+        have hCg1 : 1 ≤ ProfileFamily.Cg := ProfileFamily.one_le
+        have hCg0 : 0 < ProfileFamily.Cg := by linarith
+        have hFmin : p.lam ≤ 2*ProfileFamily.Cg*dimForce p (relR a (τ/H) i j) := by
           have hr0 : 0 < relR a (τ/H) i j := by linarith [hr.1]
-          rw [dimForce_eq_of_le hσ hr0 hr.2]
-          have hpw : relR a (τ/H) i j ≤ relR a (τ/H) i j ^ (1-p.sigma) := by
-            conv_lhs => rw [← Real.rpow_one (relR a (τ/H) i j)]
-            exact Real.rpow_le_rpow_of_exponent_ge hr0 hr.2 (by linarith)
-          nlinarith [mul_le_mul_of_nonneg_left (hr.1.trans hpw) hlam]
+          have henv := env_le_dimForce hσ0 hσ hlam hr0
+          have hpw : relR a (τ/H) i j ≤ min (relR a (τ/H) i j ^ (1-p.sigma)) (relR a (τ/H) i j ^ (-2:ℝ)) := by
+            refine le_min ?_ ?_
+            · conv_lhs => rw [← Real.rpow_one (relR a (τ/H) i j)]
+              exact Real.rpow_le_rpow_of_exponent_ge hr0 hr.2 (by linarith)
+            · calc relR a (τ/H) i j ≤ 1 := hr.2
+                _ ≤ relR a (τ/H) i j ^ (-2:ℝ) := Real.one_le_rpow_of_pos_of_le_one_of_nonpos hr0 hr.2 (by norm_num)
+          have h1 := mul_le_mul_of_nonneg_left hpw hlam
+          have h2 := mul_le_mul_of_nonneg_left henv hCg0.le
+          rw [← mul_assoc, mul_inv_cancel₀ hCg0.ne', one_mul] at h2
+          nlinarith [mul_le_mul_of_nonneg_left hr.1 hlam]
         have hn : ‖scaledN a H τ i j‖ = 1 :=
           norm_relN_eq_one a (τ/H) i j (ha.distinct _ (map_time_mem hH1 hs hm) i j hij).ne'
         have hder : |deriv g τ| ≤ ‖scaledW a H τ i j‖ := by
@@ -178,18 +189,18 @@ theorem fast_pair_budget {n : ℕ} (p : StressParams) (a : StressPaths n) (ha : 
         rw [min_eq_left hvp.le]
         calc
           _ ≤ p.lam * (‖relV a (τ/H) i j‖/H) := h1.trans h2
-          _ ≤ 2*(dimForce p (relR a (τ/H) i j)*(‖relV a (τ/H) i j‖/H)) := by linarith [h3]
+          _ ≤ 2*ProfileFamily.Cg*(dimForce p (relR a (τ/H) i j)*(‖relV a (τ/H) i j‖/H)) := by linarith [h3]
           _ = _ := by ring
       · simp [w,hq]
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     calc
-      _ ≤ ∫⁻ τ in Ioo 0 (H*s), ENNReal.ofReal ((2/H)*k (τ/H)) := lintegral_mono_ae hpt
-      _ = ENNReal.ofReal (∫ τ in Icc 0 (H*s), (2/H)*k (τ/H)) := by
+      _ ≤ ∫⁻ τ in Ioo 0 (H*s), ENNReal.ofReal ((2*ProfileFamily.Cg/H)*k (τ/H)) := lintegral_mono_ae hpt
+      _ = ENNReal.ofReal (∫ τ in Icc 0 (H*s), (2*ProfileFamily.Cg/H)*k (τ/H)) := by
         rw [← ofReal_integral_eq_lintegral_ofReal (hK.mono_set Ioo_subset_Icc_self)
-          (Eventually.of_forall (fun τ => mul_nonneg (by positivity) (hkn _))),integral_Icc_eq_integral_Ioo]
+          (Eventually.of_forall (fun τ => mul_nonneg (div_nonneg (by have := ProfileFamily.one_le; linarith) hH0.le) (hkn _))),integral_Icc_eq_integral_Ioo]
       _ = _ := by
         apply congrArg ENNReal.ofReal
-        change (∫ τ in Icc 0 (H*s), (2/H)*k (τ/H)) = 2*(∫ t in Icc 0 s,k t)
+        change (∫ τ in Icc 0 (H*s), (2*ProfileFamily.Cg/H)*k (τ/H)) = (2*ProfileFamily.Cg)*(∫ t in Icc 0 s,k t)
         rw [integral_const_mul,integral_scale_div k hH0 hs.1]
         field_simp
 
@@ -201,7 +212,7 @@ theorem fast_endpoint_excursions :
         if DeepExcursion (fun τ => scaledR a H τ i j) (H * s) ρ e ∧
             (1 < ‖scaledW a H e.1 i j‖ ∨ 1 < ‖scaledW a H e.2 i j‖) then (1 : ℝ≥0∞) else 0) ≤
       ENNReal.ofReal (C * budgetW p a s) := by
-  refine ⟨2,by norm_num,?_⟩
+  refine ⟨2*ProfileFamily.Cg,by have := ProfileFamily.one_le; linarith,?_⟩
   intro n p a ha H s hH hs
   classical
   let μ := volume.restrict (Icc (1/2:ℝ) 1)
@@ -212,7 +223,7 @@ theorem fast_endpoint_excursions :
     Classical.choose (fast_pair_budget p a ha hH hs i j hij) else 0
   have hG (i j : Fin n) (hij : i ≠ j) : AEMeasurable (G i j) volume ∧
       (∀ᵐ ρ ∂μ, X i j ρ ≤ G i j ρ) ∧
-      ENNReal.ofReal (ell p H) * (∫⁻ ρ,G i j ρ) ≤ ENNReal.ofReal (2*∫ t in Icc 0 s,k i j t) := by
+      ENNReal.ofReal (ell p H) * (∫⁻ ρ,G i j ρ) ≤ ENNReal.ofReal ((2*ProfileFamily.Cg)*∫ t in Icc 0 s,k i j t) := by
     unfold G
     rw [dif_pos hij]
     exact Classical.choose_spec (fast_pair_budget p a ha hH hs i j hij)
@@ -253,7 +264,7 @@ theorem fast_endpoint_excursions :
       mul_le_mul_of_nonneg_left (lintegral_mono_ae hh) bot_le
     _ = ∑ i,∑ j ∈ Finset.Ioi i, ENNReal.ofReal (ell p H)*(∫⁻ ρ,G i j ρ ∂μ) := by
       rw [hlin]; simp_rw [Finset.mul_sum]
-    _ ≤ ∑ i,∑ j ∈ Finset.Ioi i,ENNReal.ofReal (2*∫ t in Icc 0 s,k i j t) := by
+    _ ≤ ∑ i,∑ j ∈ Finset.Ioi i,ENNReal.ofReal ((2*ProfileFamily.Cg)*∫ t in Icc 0 s,k i j t) := by
       apply Finset.sum_le_sum
       intro i hi
       apply Finset.sum_le_sum
@@ -265,7 +276,7 @@ theorem fast_endpoint_excursions :
       · apply Finset.sum_congr rfl
         intro i hi
         rw [Finset.mul_sum,ENNReal.ofReal_sum_of_nonneg]
-        exact fun j hj => mul_nonneg (by norm_num) (integral_nonneg (hk0 i j))
-      · exact fun i hi => mul_nonneg (by norm_num) (Finset.sum_nonneg (fun j hj => integral_nonneg (hk0 i j)))
+        exact fun j hj => mul_nonneg (by have := ProfileFamily.one_le; linarith) (integral_nonneg (hk0 i j))
+      · exact fun i hi => mul_nonneg (by have := ProfileFamily.one_le; linarith) (Finset.sum_nonneg (fun j hj => integral_nonneg (hk0 i j)))
 
 end RepulsiveChaos.StressRest

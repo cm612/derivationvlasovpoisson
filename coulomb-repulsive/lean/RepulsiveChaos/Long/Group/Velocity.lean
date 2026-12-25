@@ -3,6 +3,9 @@ public import RepulsiveChaos.Long.Group.Mass
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
@@ -67,11 +70,12 @@ theorem anchor_window_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     (hEcl : ∫ τ in E, ‖a.f (τ / H) A‖ / H ^ 2 ≤ negativeLimit p)
     {t u : ℝ} (ht : t ∈ Icc (lo + L2) (hi - L2)) (hu : u ∈ Icc (lo + L2) (hi - L2)) (htu : t ≤ u) :
     ‖scaledV a H u A - scaledV a H t A‖ ≤
-      2 * (X * tentEta p) + 2 * ell p H * ((p.k : ℝ) * (2 * (Real.log ((hi - lo) / L2) + 1)))
+      2 * ProfileFamily.Cg * (X * tentEta p) + 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (2 * (Real.log ((hi - lo) / L2) + 1)))
         + negativeLimit p := by
   have hH0 : 0 < H := speed_pos hH
   have hH1 : 1 ≤ H := by obtain ⟨j, -, h1, -⟩ := hH; exact h1
   have hL : 0 < ell p H := ell_pos ha H hH0
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
   have hD : ∀ σ ∈ Icc (lo + L2) (hi - L2), 0 < min (σ - lo) (hi - σ) :=
     fun σ hσ => lt_min (by linarith [hσ.1]) (by linarith [hσ.2])
   have hsubI : Icc t u ⊆ Icc (lo + L2) (hi - L2) := Set.Icc_subset_Icc ht.1 hu.2
@@ -96,27 +100,27 @@ theorem anchor_window_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     exact ((ext_norm_integrableOn p a ha hH hs A).mono_set hsubHs).div_const _
   -- pointwise majorant of the acceleration
   have hbnd : ∀ σ ∈ Icc t u, ‖scaledAccel p a H σ A‖ ≤
-      2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
-        + 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2 := by
+      2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
+        + 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2 := by
     intro σ hσ
     have h := accel_localCount_young p a ha H σ (min (σ - lo) (hi - σ)) hH1 (hD σ (hsubI hσ))
       (div_mem_Tw hH0 hs (hsubHs hσ)) A
     exact le_of_le_of_eq h (by ring)
   have hvel := scaledV_sub_norm_le p a ha hH hs A ht0 hu0 htu
-    (fun σ => 2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
-        + 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2)
+    (fun σ => 2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
+        + 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2)
     (((hi1.const_mul _).add ((hi2.const_mul _).const_mul _)).add hi3) hbnd
-  have e1 : (∫ σ in t..u, (2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
-        + 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2))
-      = (∫ σ in t..u, 2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A))
-        + (∫ σ in t..u, 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹))
+  have e1 : (∫ σ in t..u, (2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
+        + 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2))
+      = (∫ σ in t..u, 2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A))
+        + (∫ σ in t..u, 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹))
         + ∫ σ in t..u, ‖a.f (σ / H) A‖ / H ^ 2 := by
     rw [intervalIntegral.integral_add (((hi1.const_mul _).add ((hi2.const_mul _).const_mul _)))
       hi3, intervalIntegral.integral_add (hi1.const_mul _) ((hi2.const_mul _).const_mul _)]
   have hnnD : ∀ σ ∈ Icc lo hi, 0 ≤ min (σ - lo) (hi - σ) * (1 + localCountM a H σ A) :=
     fun σ hσ => mul_nonneg (hDnn σ hσ) (by linarith [localCountM_nonneg' a H σ A])
-  have hMass : ∫ σ in t..u, 2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
-      ≤ 2 * (X * tentEta p) := by
+  have hMass : ∫ σ in t..u, 2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
+      ≤ 2 * ProfileFamily.Cg * (X * tentEta p) := by
     rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le htu,
       ← integral_Icc_eq_integral_Ioc]
     have h1 : ∫ σ in Icc t u, min (σ - lo) (hi - σ) * localCountM a H σ A
@@ -132,10 +136,10 @@ theorem anchor_window_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       · exact (hDc.continuousOn.mul (continuousOn_const.add (hMc.mono hbase))).integrableOn_Icc
       · exact (ae_restrict_iff' measurableSet_Icc).2
           (Filter.Eventually.of_forall fun σ hσ => hnnD σ hσ)
-    have h4 := mul_le_mul_of_nonneg_left (h1.trans h2) (by linarith : (0:ℝ) ≤ 2 * ell p H)
-    linarith [h4, hmass]
-  have hInv : ∫ σ in t..u, 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹)
-      ≤ 2 * ell p H * ((p.k : ℝ) * (2 * (Real.log ((hi - lo) / L2) + 1))) := by
+    have h4 := mul_le_mul_of_nonneg_left (h1.trans h2) (by positivity : (0:ℝ) ≤ 2 * ProfileFamily.Cg * ell p H)
+    linarith [h4, mul_le_mul_of_nonneg_left hmass (by positivity : (0:ℝ) ≤ 2 * ProfileFamily.Cg)]
+  have hInv : ∫ σ in t..u, 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹)
+      ≤ 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (2 * (Real.log ((hi - lo) / L2) + 1))) := by
     rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
       intervalIntegral.integral_of_le htu, ← integral_Icc_eq_integral_Ioc]
     have hlen : lo + L2 ≤ hi - L2 := le_trans ht.1 (le_trans htu hu.2)
@@ -147,7 +151,7 @@ theorem anchor_window_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
           inv_nonneg.2 (hD σ hσ).le)
     have hinv := inverse_depth_integral (lo := lo) (hi := hi) hL2 hlen
     have hk := mul_le_mul_of_nonneg_left (hsetI.trans hinv) (Nat.cast_nonneg (α := ℝ) p.k)
-    have h2ell := mul_le_mul_of_nonneg_left hk (by linarith : (0:ℝ) ≤ 2 * ell p H)
+    have h2ell := mul_le_mul_of_nonneg_left hk (by positivity : (0:ℝ) ≤ 2 * ProfileFamily.Cg * ell p H)
     linarith [h2ell]
   have hExt : ∫ σ in t..u, ‖a.f (σ / H) A‖ / H ^ 2 ≤ negativeLimit p := by
     rw [intervalIntegral.integral_of_le htu, ← integral_Icc_eq_integral_Ioc]
@@ -155,8 +159,8 @@ theorem anchor_window_bound {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       (Filter.Eventually.of_forall fun σ hσ => hsubB.trans hEcov hσ)) hEcl
     · exact ((ext_norm_integrableOn p a ha hH hs A).mono_set hEsub).div_const _
     · exact Filter.Eventually.of_forall fun σ => div_nonneg (norm_nonneg _) (by positivity)
-  have hvel' : ‖scaledV a H u A - scaledV a H t A‖ ≤ ∫ σ in t..u, (2 * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
-        + 2 * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2) := hvel
+  have hvel' : ‖scaledV a H u A - scaledV a H t A‖ ≤ ∫ σ in t..u, (2 * ProfileFamily.Cg * ell p H * (min (σ - lo) (hi - σ) * localCountM a H σ A)
+        + 2 * ProfileFamily.Cg * ell p H * ((p.k : ℝ) * (min (σ - lo) (hi - σ))⁻¹) + ‖a.f (σ / H) A‖ / H ^ 2) := hvel
   rw [e1] at hvel'
   linarith [hvel', hMass, hInv, hExt]
 
@@ -276,15 +280,15 @@ theorem vel_log_bound (D : ℝ) (hD : 0 ≤ D) (N : ℝ) (hN : 0 < N) (x : ℝ) 
   have h4 := mul_le_mul_of_nonneg_left h3 hD
   linarith
 
-theorem vel_rhs_arith (Cm tent ell k X Y Q K1 nl : ℝ) (hCm : 0 ≤ Cm) (ht1 : tent ≤ 1)
+theorem vel_rhs_arith (Cg Cm tent ell k X Y Q K1 nl : ℝ) (hCg : 0 ≤ Cg) (hCm : 0 ≤ Cm) (ht1 : tent ≤ 1)
     (ht0 : 0 ≤ tent) (hnl : nl ≤ 1) (hek : ell * k ≤ Q) (hX0 : 0 ≤ X) (hXY : X ≤ Y)
     (hQ0 : 0 ≤ Q) (hQY : Q * Y ≤ K1) :
-    2 * (Cm * tent) + 2 * ell * (k * X) + nl ≤ 2 * Cm + 2 * K1 + 1 := by
+    2 * Cg * (Cm * tent) + 2 * Cg * ell * (k * X) + nl ≤ 2 * Cg * Cm + 2 * Cg * K1 + 1 := by
   have h1 : ell * k * X ≤ Q * Y := mul_le_mul hek hXY hX0 hQ0
   have h2 : Cm * tent ≤ Cm * 1 := mul_le_mul_of_nonneg_left ht1 hCm
-  have e : 2 * ell * (k * X) = 2 * (ell * k * X) := by ring
-  rw [e]
-  linarith
+  have h1' := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 2 * Cg)
+  have h2' := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * Cg)
+  nlinarith [h1', h2']
 
 /-- (GT12) Velocity variation over the interior of a group: uniform in `n`, `N ≥ N₀`. -/
 theorem group_velocity_facts (D Delta sigma B : ℝ)
@@ -301,7 +305,8 @@ theorem group_velocity_facts (D Delta sigma B : ℝ)
   obtain ⟨Ni, hi⟩ := group_inner_contains D Delta sigma B hD hDelta hσ hσ' hB
   obtain ⟨Ns, hsm⟩ := power_small Delta hDelta
   obtain ⟨K1, hK1, hK1'⟩ := log_term_bound D Delta hD hDelta
-  refine ⟨2 * Cp + 2 * Cm + 2 * K1 + 1, by linarith, max (max (max Np Nm) Ni) (max Ns 2), ?_⟩
+  have hCg0 : (0:ℝ) < ProfileFamily.Cg := zero_lt_one.trans_le ProfileFamily.one_le
+  refine ⟨2 * Cp + 2 * ProfileFamily.Cg * Cm + 2 * ProfileFamily.Cg * K1 + 1, by positivity, max (max (max Np Nm) Ni) (max Ns 2), ?_⟩
   intro n p a hfix hN hsd full hfv H s rho hspeed hs0 hrho hNTB fam hfam K hK i hiL u hu
   simp only [max_le_iff] at hN
   obtain ⟨⟨⟨hNp, hNm⟩, hNi⟩, hNs, hN2⟩ := hN
@@ -403,7 +408,7 @@ theorem group_velocity_facts (D Delta sigma B : ℝ)
   have hL2' : (logScale p.N)^2 = (logScale p.N)^2 := rfl
   have hWin : ∀ x ∈ groupInterior p a H s fam K, ∀ y ∈ groupInterior p a H s fam K, y ≤ x →
       ‖scaledV a H x (fam.centre q0).anchor - scaledV a H y (fam.centre q0).anchor‖ ≤
-        2 * (Cm * tentEta p) + 2 * ell p H * ((p.k:ℝ) * (2 * (Real.log ((hiG - lo) / (logScale p.N)^2) + 1)))
+        2 * ProfileFamily.Cg * (Cm * tentEta p) + 2 * ProfileFamily.Cg * ell p H * ((p.k:ℝ) * (2 * (Real.log ((hiG - lo) / (logScale p.N)^2) + 1)))
           + negativeLimit p := fun x hx y hy h =>
     anchor_window_bound p a hsd hspeed hs0 (fam.centre q0).anchor lo hiG ((logScale p.N)^2) Cm
       (longCellExtended (heightUnit K.scale) K.cell) hL2pos hsub0 hEcov hEsub hmass hE hy hx h
@@ -434,12 +439,12 @@ theorem group_velocity_facts (D Delta sigma B : ℝ)
       exact div_le_self hlam.le (one_le_pow₀ hH1)
     have := mul_le_mul_of_nonneg_right hell (by positivity : (0:ℝ) ≤ p.k)
     linarith [hkl]
-  have hRHS : 2 * (Cm * tentEta p) + 2 * ell p H * ((p.k:ℝ) * (2 * (Real.log ((hiG - lo) / (logScale p.N)^2) + 1)))
-      + negativeLimit p ≤ 2 * Cm + 2 * K1 + 1 :=
-    vel_rhs_arith Cm (tentEta p) (ell p H) (p.k:ℝ) _ _ ((p.N:ℝ)^(-Delta)) K1 (negativeLimit p)
-      hCm.le htE htE0 hnl hek hX0 hXY (by positivity) (hK1' p.N hN2)
+  have hRHS : 2 * ProfileFamily.Cg * (Cm * tentEta p) + 2 * ProfileFamily.Cg * ell p H * ((p.k:ℝ) * (2 * (Real.log ((hiG - lo) / (logScale p.N)^2) + 1)))
+      + negativeLimit p ≤ 2 * ProfileFamily.Cg * Cm + 2 * ProfileFamily.Cg * K1 + 1 :=
+    vel_rhs_arith ProfileFamily.Cg Cm (tentEta p) (ell p H) (p.k:ℝ) _ _ ((p.N:ℝ)^(-Delta)) K1 (negativeLimit p)
+      (zero_le_one.trans ProfileFamily.one_le) hCm.le htE htE0 hnl hek hX0 hXY (by positivity) (hK1' p.N hN2)
   have hAb : ∀ x ∈ groupInterior p a H s fam K, ∀ y ∈ groupInterior p a H s fam K,
-      ‖scaledV a H x (fam.centre q0).anchor - scaledV a H y (fam.centre q0).anchor‖ ≤ 2 * Cm + 2 * K1 + 1 := by
+      ‖scaledV a H x (fam.centre q0).anchor - scaledV a H y (fam.centre q0).anchor‖ ≤ 2 * ProfileFamily.Cg * Cm + 2 * ProfileFamily.Cg * K1 + 1 := by
     intro x hx y hy
     rcases le_total y x with h | h
     · exact (hWin x hx y hy h).trans hRHS

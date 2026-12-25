@@ -3,6 +3,9 @@ public import RepulsiveChaos.Fast.Impact.RotationBudget
 public import RepulsiveChaos.Fast.Impact.CrossBudget
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -16,7 +19,7 @@ theorem impact_charge_split {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
     ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e : ℝ × ℝ,
       if retainedExcursion a H s rho i j e ∧ fastPassage p a H c i j e ∧ fastExteriorGood a H c i j e then
         ENNReal.ofReal (impactParameter a H i j e+excursionDirection a H i j e) else 0) ≤
-    ENNReal.ofReal (12*K)*(ENNReal.ofReal ((budgetT p a s+budgetW p a s)/H^2) +
+    ENNReal.ofReal (12*K)*(ENNReal.ofReal (ProfileFamily.Cg*(budgetT p a s+budgetW p a s)/H^2) +
       ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e : ℝ × ℝ,
         if retainedExcursion a H s rho i j e ∧ fastPassage p a H c i j e ∧ fastExteriorGood a H c i j e then
           ENNReal.ofReal (∫ τ in Icc e.1 e.2, ‖deriv (fun u => fastDirection a H u i j) τ‖) else 0)) := by
@@ -41,7 +44,7 @@ theorem impact_charge_split {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       exact (ENNReal.ofReal_le_ofReal h).trans (by rw [ENNReal.ofReal_mul (by positivity)]; exact mul_le_mul_right ENNReal.ofReal_add_le _)
     · simp [P,Q,R,he]
   have hcross : ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e,Q i j e) ≤
-      ENNReal.ofReal ((budgetT p a s+budgetW p a s)/H^2) := by
+      ENNReal.ofReal (ProfileFamily.Cg*(budgetT p a s+budgetW p a s)/H^2) := by
     refine le_trans ?_ (impact_cross_budget p a ha hσ H s rho c hH hs hrho)
     apply mul_le_mul_right
     apply Finset.sum_le_sum
@@ -57,7 +60,7 @@ theorem impact_charge_split {n : ℕ} (p : StressParams) (a : StressPaths n) (ha
       rw [if_pos ⟨he.1,he.2.1,he.2.2,hv⟩]
     · simp [Q,he]
   change ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e,P i j e) ≤
-    ENNReal.ofReal (12*K)*(ENNReal.ofReal ((budgetT p a s+budgetW p a s)/H^2)+
+    ENNReal.ofReal (12*K)*(ENNReal.ofReal (ProfileFamily.Cg*(budgetT p a s+budgetW p a s)/H^2)+
       ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e,R i j e))
   calc
     _ ≤ ENNReal.ofReal (ell p H)*(∑ i,∑ j ∈ Finset.Ioi i,∑' e,ENNReal.ofReal (12*K)*(Q i j e+R i j e)) := by

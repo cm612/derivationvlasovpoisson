@@ -2,6 +2,9 @@ module
 public import RepulsiveChaos.Fast.Impact.ShellSeries
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Classical
 open scoped ENNReal
@@ -21,7 +24,7 @@ theorem shell_budget_of_geometry {n : ℕ} (p : StressParams) (a : StressPaths n
     (∫⁻ τ in Icc 0 (H*s), forceDirPart p a H s rho c
       (fun τ i l => (1/(p.N:ℝ) ≤ scaledR a H τ i l ∧ scaledR a H τ i l < 1 ∨
         1 ≤ scaledR a H τ i l) ∧ ‖scaledW a H τ i l‖ ≤ 1) τ) ≤
-      ENNReal.ofReal (20736*L*C*K*((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ))) := by
+      ENNReal.ofReal (20736*ProfileFamily.Cg*L*C*K*((p.N:ℝ)^(p.sigma/2)*Real.sqrt p.lam*(stressJReal p a s)^(3/2:ℝ))) := by
   have hH1 := hH.choose_spec.2.1
   have hJ : 0 ≤ stressJReal p a s := ENNReal.toReal_nonneg
   have hconst : 0 ≤ 2304*L*C*K*(stressJReal p a s)^(3/2:ℝ) := by positivity
@@ -46,18 +49,24 @@ theorem shell_budget_of_geometry {n : ℕ} (p : StressParams) (a : StressPaths n
     _ ≤ ∑' m : ℕ, ENNReal.ofReal (2304*L*C*K*(stressJReal p a s)^(3/2:ℝ))*
           ENNReal.ofReal (shellWeight p H m*shellRadius m) := ENNReal.tsum_le_tsum hterm
     _ ≤ ENNReal.ofReal (2304*L*C*K*(stressJReal p a s)^(3/2:ℝ))*
-          ENNReal.ofReal (9*Real.sqrt (ell p H)*(p.N:ℝ)^(p.sigma/2)) := by
+          ENNReal.ofReal (9*Real.sqrt (ProfileFamily.Cg*ell p H)*(p.N:ℝ)^(p.sigma/2)) := by
       rw [ENNReal.tsum_mul_left]
       exact mul_le_mul_right (shellWeight_sum p H ha.valid) _
     _ ≤ _ := by
       rw [← ENNReal.ofReal_mul hconst]
       apply ENNReal.ofReal_le_ofReal
-      have hle : Real.sqrt (ell p H) ≤ Real.sqrt p.lam := by
-        apply Real.sqrt_le_sqrt
-        unfold ell
-        exact div_le_self ha.valid.2.2.2.2.2.2.2.1.le (by nlinarith)
+      have hCg1 : (1:ℝ) ≤ ProfileFamily.Cg := ProfileFamily.one_le
+      have hle : Real.sqrt (ProfileFamily.Cg * ell p H) ≤ ProfileFamily.Cg * Real.sqrt p.lam := by
+        have h1 : Real.sqrt (ProfileFamily.Cg * ell p H) ≤ Real.sqrt (ProfileFamily.Cg ^ 2 * p.lam) := by
+          apply Real.sqrt_le_sqrt
+          have hl : ell p H ≤ p.lam := by
+            unfold ell
+            exact div_le_self ha.valid.2.2.2.2.2.2.2.1.le (by nlinarith)
+          have hl0 : 0 ≤ ell p H := by unfold ell; have := ha.valid.2.2.2.2.2.2.2.1; positivity
+          nlinarith [mul_le_mul_of_nonneg_left hl (by linarith : (0:ℝ) ≤ ProfileFamily.Cg), mul_nonneg (by linarith : (0:ℝ) ≤ ProfileFamily.Cg) hl0, mul_nonneg (sub_nonneg.2 hCg1) (by linarith : (0:ℝ) ≤ ProfileFamily.Cg), mul_nonneg (mul_nonneg (sub_nonneg.2 hCg1) (by linarith : (0:ℝ) ≤ ProfileFamily.Cg)) ha.valid.2.2.2.2.2.2.2.1.le]
+        rwa [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by linarith)] at h1
       calc
-        _ ≤ (2304*L*C*K*(stressJReal p a s)^(3/2:ℝ))*(9*Real.sqrt p.lam*(p.N:ℝ)^(p.sigma/2)) :=
+        _ ≤ (2304*L*C*K*(stressJReal p a s)^(3/2:ℝ))*(9*(ProfileFamily.Cg*Real.sqrt p.lam)*(p.N:ℝ)^(p.sigma/2)) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle (by norm_num)) (by positivity)) hconst
         _ = _ := by ring
 

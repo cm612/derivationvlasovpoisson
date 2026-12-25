@@ -7,6 +7,9 @@ public import RepulsiveChaos.Stress.Pressure.Defs
 /-! # Growing impulse: one dyadic shell of slow pairs (blueprint `G2(b)`). -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set Filter
 
@@ -181,9 +184,10 @@ theorem shell_slow_bound (sigma : ℝ) (hσ : 0 < sigma) (hσ' : sigma < 1) :
   refine ⟨Cm + Cf, by positivity, ?_⟩
   intro n p a hsig ha s hs hJ u hu
   have hlam : 0 < p.lam := ha.valid.2.2.2.2.2.2.2.1
+  have hσ0' : 0 < p.sigma := hsig ▸ hσ
+  have hσ1' : p.sigma < 1 := hsig ▸ hσ'
   have hF : 0 < dimForce p u := by
-    unfold dimForce
-    exact mul_pos hlam (lt_min (Real.rpow_pos_of_pos hu _) (Real.rpow_pos_of_pos hu _))
+    exact dimForce_pos hσ0' hσ1' hlam hu
   obtain ⟨q, hq⟩ : ∃ q, q = Real.sqrt (u / dimForce p u) := ⟨_, rfl⟩
   rw [← hq]
   have hq0 : 0 ≤ q := hq ▸ Real.sqrt_nonneg _

@@ -9,6 +9,9 @@ Source: `harness/blueprint/lean/RemovableSplit.lean`, Part I.
 -/
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos.StressRest
 open MeasureTheory Set Filter Topology
 open Classical
@@ -21,6 +24,7 @@ noncomputable def velL3 : Pos →L[ℝ] (ℝ × Phase) :=
 noncomputable def velVec (g : ℝ × Phase → ℝ) (q : ℝ × Phase) : Pos :=
   (InnerProductSpace.toDual ℝ Pos).symm ((fderiv ℝ g q).comp velL3)
 
+omit [RepulsiveChaos.ProfileFamily] in
 /-- (RS1) One bump in free coordinates is `C³` jointly in `(t,z)` (composition of `β` with the affine map `freeCoordinate Tn`). -/
 theorem bumpIn_contDiff (Tn : ℝ) (c : Phase) (β : Phase → ℝ) (hβ : ContDiff ℝ 3 β) :
     ContDiff ℝ 3 (bumpIn Tn c β) := by
@@ -29,6 +33,7 @@ theorem bumpIn_contDiff (Tn : ℝ) (c : Phase) (β : Phase → ℝ) (hβ : ContD
     fun_prop
   exact hβ.comp hf
 
+omit [RepulsiveChaos.ProfileFamily] in
 /-- The slice derivative formula: `fderiv (v ↦ g (t,(z₁,v))) z₂ w = fderiv g (t,(z₁,z₂)) (0,(0,w))`. -/
 theorem fderiv_slice_eq {g : ℝ × Phase → ℝ} (hg : ContDiff ℝ 3 g) (t : ℝ) (z : Phase) (w : Pos) :
     fderiv ℝ (fun v : Pos => g (t, (z.1, v))) z.2 w = fderiv ℝ g (t, z) (0, (0, w)) := by
@@ -41,6 +46,7 @@ theorem fderiv_slice_eq {g : ℝ × Phase → ℝ} (hg : ContDiff ℝ 3 g) (t : 
   rw [hc']
   simp [velL3]
 
+omit [RepulsiveChaos.ProfileFamily] in
 /-- `velGrad` is `velVec` (the vector field of the gradient). -/
 theorem velGrad_eq_velVec (g : ℝ × Phase → ℝ) (hg : ContDiff ℝ 3 g) (t : ℝ) (z : Phase) :
     velGrad g t z = velVec g (t, z) := by
@@ -48,6 +54,7 @@ theorem velGrad_eq_velVec (g : ℝ × Phase → ℝ) (hg : ContDiff ℝ 3 g) (t 
   congr 1
   exact ContinuousLinearMap.ext fun w => fderiv_slice_eq hg t z w
 
+omit [RepulsiveChaos.ProfileFamily] in
 /-- (RS2) For `g` of class `C³` in `(t,z)`: `velGrad` is `C²` and `velHess` is `C¹` jointly (needed for `pair_split_pointwise`, which asks `C¹` of both). -/
 theorem velDerivs_contDiff {g : ℝ × Phase → ℝ} (hg : ContDiff ℝ 3 g) :
     ContDiff ℝ 2 (fun z : ℝ × Phase => velGrad g z.1 z.2) ∧

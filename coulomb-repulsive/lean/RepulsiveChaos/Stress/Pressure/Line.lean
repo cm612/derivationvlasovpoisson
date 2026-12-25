@@ -3,6 +3,9 @@ public import RepulsiveChaos.Stress.Pressure.Plane
 public import RepulsiveChaos.Stress.Pressure.GridJoint
 
 @[expose] public section
+set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false
+variable [RepulsiveChaos.ProfileFamily]
 namespace RepulsiveChaos
 open MeasureTheory Set
 open scoped ENNReal Classical
