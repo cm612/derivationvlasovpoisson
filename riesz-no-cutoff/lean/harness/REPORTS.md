@@ -3989,3 +3989,7 @@ General order-M version of the C³ buffered limit, with uniform convergence of d
 ### W1 — 2026-12-25 20:41 UTC
 
 Actual K_N parametric Picard data, with arbitrary prescribed derivative order J rather than fixed order four. Lean checked with three standard axioms. Actual finite variant ensemble still open.
+
+### W1 — 2026-12-25 20:41 UTC
+
+Actual variant rank regularity and initial/zero weighted bounds propagate with same-order derivative estimates. Lean checked with three standard axioms. Actual finite variant ensemble still open.
