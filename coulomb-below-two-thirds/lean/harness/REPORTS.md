@@ -2865,3 +2865,7 @@ The translated near and repeated proofs are drafted end-to-end, but this Dot’s
 ### W1 — 2026-12-25 15:36 UTC — repeated: generic symmetry and incidence
 
 `W1HatRepeatCore.lean`: `w1_hat_repeated_swap_generic` and `w1_hat_repeated_degree_generic` checked with pinned Lean/Mathlib, using the exact unchanged Mathlib-only source of `MktTupDeg.lean` compiled directly; both axiom lists are the three standard axioms. The weighted source swap uses only symmetry of the fine weight, and the tuple incidence is bounded by 3(d₁+d₂)² for symmetric coarse/past relations with the two row counts. The active repeated draft now instantiates these helpers and the checked finite reindexing; no use of the old Fine/ypos formula in the generic deterministic algebra. This is another verified support, not closure of the actual translated field. Targeted definition build still in progress. The public Reservoir cache lookup for the current repository revision returned no outputs.
+
+### W2 — 2026-12-25 15:41 UTC — integrate exterior-error clauses independently
+
+`w2_hat_out_assemble` puts the four exact translated `OutTests` fields into the assembly interface, allowing separate confidence, deletion sets and decay constants. This is only witness plumbing, not a claim that the four analytic inputs are proved. Pinned `lake build` (11886 jobs), exact structure-field check, and transitive standard-only axiom audit passed.
