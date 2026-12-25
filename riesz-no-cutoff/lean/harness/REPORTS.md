@@ -2552,3 +2552,9 @@ Transfers both regularized group budgets to the uncut retained diagonal with a f
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortRegPulledJointMeasurable
 The exact positive-cutoff kernel restricted to the physical short strip is jointly measurable. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientRemainder
+A uniformly Lipschitz logarithm gives a first density-quotient error linear in the parameter increment. Pinned Lake build and standard-only axiom check passed.
+
