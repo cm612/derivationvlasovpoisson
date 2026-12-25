@@ -62,7 +62,7 @@ theorem overlap_visit (T pad Cf cf : ℝ) :
 Proof: `E sup ≤ C L √(q h)` for each receiver (two-time estimate, dyadic partial intervals); replacement of one source changes the sum by `≤ D(z) + D(z')`, `sup D ≤ C L q h (W₀ + B/r₀²)`, `N E D² ≤ C L q h² W₀ (W₀ + B/r₀)`; Bernstein for martingales. -/
 theorem weighted_impulse (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf Cw : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ m N₀ : ℕ, ∀ E : Env, E.Good pad Cf cf → E.T = T → ∀ N : ℕ, N₀ ≤ N → ∀ (s a b h r₀ : ℝ), 0 ≤ a → a ≤ b → b ≤ T → b - a ≤ h → s ∈ Icc a b → (N : ℝ)⁻¹ ≤ h → h ≤ 1 → charge N ≤ r₀ → r₀ ≤ 1 →
-      ∀ (n : ℕ) (x : Fin n → ℝ → Pos) (w : Fin n → ℝ) (W₀ B : ℝ), (∀ r, Continuous (x r)) → (∀ r, 0 ≤ w r) → ∑ r, w r ≤ W₀ → (∀ u ∈ Icc a b, ∀ y ≥ r₀, ∀ X : Pos, ∑ r ∈ Finset.univ.filter (fun r => ‖x r u - X‖ ≤ y), w r ≤ W₀ * y ^ 3 + B) →
+      ∀ (n : ℕ) (x : Fin n → ℝ → Pos) (w : Fin n → ℝ) (W₀ B : ℝ), (∀ r, Continuous (x r)) → (∀ r, 0 ≤ w r) → 0 ≤ B → ∑ r, w r ≤ W₀ → (∀ u ∈ Icc a b, ∀ y ≥ r₀, ∀ X : Pos, ∑ r ∈ Finset.univ.filter (fun r => ‖x r u - X‖ ≤ y), w r ≤ W₀ * y ^ 3 + B) →
         (∀ r, ∀ u ∈ Icc a b, ∀ u' ∈ Icc a b, ‖x r u - x r u'‖ ≤ Cw * logScale N ^ 2 * |u - u'|) → ∀ (J : Finset (Fin N)) (t : ℝ), 1 ≤ t →
           productLaw E.f s N {Z | C * logScale N ^ m * (W₀ * Real.sqrt (charge N * h) + Real.sqrt (t * (charge N * h ^ 2 * W₀ * (W₀ + B / r₀))) + t * (charge N * h * (W₀ + B / r₀ ^ 2))) <
             ∑ r, w r * sSup ((fun τ' => ‖∫ u in a..τ', ∑ l ∈ J, (charge N • outForce χ E.ζ (E.ε N) r₀ (x r u - (E.φ u s (Z l)).1) - ∫ ζ, charge N • outForce χ E.ζ (E.ε N) r₀ (x r u - (E.φ u s ζ).1) ∂(RepulsiveChaos.markLaw E.f s))‖) '' Icc a b)} ≤

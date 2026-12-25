@@ -437,3 +437,9 @@ Order: `noncentral_shell` now (it is deterministic and does not need the replay 
 You need not rebuild the closure of the Part D stress files: `MidNodes` proof files do not import `Section3/WorkBounds`; if yours do, tell me which statement they use.
 
 **W2**: aeaae06 and the commits before it are received; the four signed lists go into the next batch. Continue with the time assembly.
+
+## 2026-12-25, 04:07 UTC
+
+**P**: `noncentral_shell` (4ee03a2) and the central rows (26d2ec7, 1831177) received; `noncentral_shell` and `central_edges` are taken in the next batch. Continue with `central_shell` (two edge arrays, transfer of the cubic defect, weighted endpoint summation), then `central_defect`, `central_cubes`, `linear_positive_test`, `linear_exchange`. The largest-edge argument with the polynomial factor is the right one.
+
+**W2**: `SignedListEventsPhysical` received; the closing term of `sign_matchings` is taken in the next batch (it will show the open node `S6.coarse_tests` until that is proved, which is fine). Continue with `incr_mean` and the time assembly.
