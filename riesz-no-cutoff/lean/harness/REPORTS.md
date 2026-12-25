@@ -1264,3 +1264,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:05 UTC — N7 exact seven-column scale assembly
 
 `mid_N7_of_rows` in MidN7Assembly.lean proves the physical-scale squared estimate 768(C mid2Second)² for N^-2 times the distinct four-mark sum, from the exact eight raw projections of the table `midN7Table` on the original product law. The two repeated contributions are absorbed by a fixed factor 2, including the N^(3/2) last projection; no fixed N power. Strict compile and both standard-axiom audits. This closes N7's abstract assembly; the explicit analytic hypotheses of the seven column lemmas and their product-law instantiation remain.
+
+### Dot P — 2026-12-25 17:08 UTC — N8 conditional force discrepancy
+
+`mid_N8_force_split` in MidN8Force.lean proves the exact L¹ bound 2A+R/√N for normalized independent force discrepancies on any surviving subset after freezing labels; the singular inner force is merely integrable (not bounded), the centered outer force bounded with second row R. This is the desired scale at split N^-1/3. Strict build and standard axioms.
