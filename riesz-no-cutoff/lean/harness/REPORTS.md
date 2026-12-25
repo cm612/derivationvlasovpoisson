@@ -1824,3 +1824,6 @@ Put every normalized exponential profile in the exact constructive Vlasov input,
 
 ### 2026-12-25 18:28 UTC — W2 Dense: ProfilePicardFamily
 Uniform classical existence, short-time actual characteristics and field, spatial density and score bounds for every dense-ball datum. Transfer to the arbitrary compatible family of the frozen statement still requires uniqueness. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: LogTransportUniqueness
+The logarithmic transport metric propagates zero difference over any common finite window by slabs, without a continuity assumption on a supremum over velocity. Pinned Lake build and standard-only axiom check passed.
