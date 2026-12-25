@@ -1027,3 +1027,7 @@ Part B, VarSup/Remainder. varSup_remainder h hT A hm D hD hA hfin proves absolut
 ### 2026-12-25 17:12 UTC — Specialize the signed kernel series to the Vlasov frame
 
 Part B, VarSup/FrameRemainder. varSup_frame_remainder hf hΦ hα has only the profile, frame and 2 < α < 3 as inputs. This is the kernel series. Its identification with the propagator remainder remains separate. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C4 and C5 on the reference-law comparison, C6 resampling done, coordinator on posterior and product assembly.
+
+### 2026-12-25 17:13 UTC — Prove the uniform large-N posterior estimate for Riesz flows
+
+Part B, VarSup/PosteriorLarge. varSup_posterior_largeN (postα := α) c C Cstar hc hC hCs generalizes the two k regimes of PosteriorLargeN with all derivative, spectral, density, parameter and particle count hypotheses preserved. Local 750000 heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next apply the posterior bound to one dyadic block, use the event comparison from C4 and C5 and apply the simultaneous selection proof. Regularity and the information lower bound remain outstanding.
