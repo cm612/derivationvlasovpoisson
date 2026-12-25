@@ -1177,3 +1177,7 @@ Part B, VarSup/RateIntegral. C1 varSup_rate_integral hα hf hd N hN C hr, given 
 ### 2026-12-25 17:43 UTC — Obtain a common product envelope from zeroth order decay
 
 Part B, VarSup/DecayEnvelope. Coordinator varSup_decay_envelope C hC for all positive functions with the given decay constant. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
+
+### 2026-12-25 17:43 UTC — Derive integrability of the first derivative and velocity moment
+
+Part B, VarSup/RapidMoment. C3 varSup_rapid_moment hf hc h from tenth-power decay of the first derivative. Default heartbeats. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Next C5 spatial row, coordinator time modulus assembly. C1–4 C6 next analytic family and information estimates. The independent translated assembly audit passed, separate from the W2 hat_tests node.
