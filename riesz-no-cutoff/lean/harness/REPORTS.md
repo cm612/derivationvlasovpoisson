@@ -2151,3 +2151,8 @@ Use only short-interval composition and pushforward in the weighted radial estim
 ### 2026-12-25 19:14 UTC — W2 Part B: Dense/DiagonalActualBound
 The actual regularized symmetrized kernel bound now only needs the score Lipschitz estimate on the observed interval. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:14 UTC — W2 Part B: Dense/ShortDiagonalFrame
+The physical Coulomb same-group aperture-seven estimate now checks on the genuine short-time soft Vlasov frame. Pinned Lake build and standard-only axiom check passed.
+
