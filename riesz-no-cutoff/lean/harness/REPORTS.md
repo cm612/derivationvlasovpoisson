@@ -1388,3 +1388,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks: independent source rebuilds with both strict options; exact target examples elaborated; full `lake build RieszChaos`: 20831 jobs. All 16 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; the arbitrary-offset heartbeat override is declaration-local 790000. No frozen statement changed.
 - Status: good-event measurability and the determinant lower-bound adapter are closed; full `S5FiberInput`, S5VariationInput, S5(ii) and `lemma_sign` remain open. `smy3mcd6x/m2` continues two-preimage estimates; E4 was split into `smy3mp6fb` support salvage and final third-term/four-term assembly after `smy3j3xoy` exhausted with a sorry in `E4FreeQuadMain`.
 - Blocked: none new. Questions for chief: none.
+
+## 2026-12-25 — explicit uniform S5 C1 and local smallness CLOSED
+
+- Branch/code: `team-b/main` `ad7cb88ba61c615cc05cff262307da34a28afa22`.
+- Accepted and integrated `smy3m5o5y/m1`: explicit cutoff-only derivative constants, `lineTransitionMajorant`, and `forceOrderOneMajorant = max ((2*Ctr)*3^(3-d)) ((2+α)*max 1 ((3/2)^(3-d)))`, matching the k=1 transition/outer Cmax without any N- or lval-dependent choice.
+- Proved `scaledPredictionQ_fderiv_bound_uniform_explicit` and constructed actual order-one inputs at both `signB` and `signBPrime`, with the same explicit `C 1`; no `Nonempty` or N-dependent `Classical.choose` witness is used.
+- Applied the integrated smallness bundle: all eight `LocalSmallnessCore` conditions hold eventually for the actual structures, including `eventually_Kloc_lt_one_explicit`. This closes the explicit-C1/local-smallness input, not S5(ii) or `lemma_sign`.
+- Checks: independent source rebuild with both strict options and production build; full `lake build RieszChaos`: 20837 jobs. All 20 new declarations print exactly `[propext, Classical.choice, Quot.sound]`; heartbeat override is declaration-local 790000. No frozen statement changed and no fixed power of N is lost.
+- The 721-line single-proof transition module is recorded as a size exception in `DEVLOG.md`; the other two modules are below 450 lines.
+- Open/assigned: `smy3m5o5y/m3` continues only the S5 variation initial values, `smy3mcd6x/m2` the two-preimage estimates, and `smy3mp6fb` the E4 support/final assembly. Full geometric S5FiberInput assembly remains open. Questions for chief: none.
