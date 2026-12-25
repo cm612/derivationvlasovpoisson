@@ -1825,3 +1825,7 @@ Closing term for mid_endpoint (import MidEndpointRoot):
   Proofs.mid_endpoint_proof χ hχ Bs T pad Cf cf a ha r hr mid_split piece_endpoint S4.inner_lists
 ```
 These are the exact already-proved library interfaces, not additional hypotheses on the frozen nodes. Next Frame.mid_step, with the canonical three endpoint lists and the averaged B integral on reference characteristics.
+
+### W2 — Cutoff-uniform variance route (25 December)
+
+The 07:37 main entry supersedes the earlier variance concern for the frozen theorem: its existing setup provides `h.env.core : CutoffBound Cf F.E.ζ`. The thin-layer example only concerns the unrestricted auxiliary cap. On `dot/w2` at `1c46c8559`, `signed_incr_unit_core_sub_deriv` in `SignedIncrUniformCore` gives the uniform unit-scale correction against a fixed reference profile. The pinned Lean check lists exactly `propext`, `Classical.choice`, and `Quot.sound`. The projection and conditional variance assemblies are still being checked. W2 is not taking the marker block.
