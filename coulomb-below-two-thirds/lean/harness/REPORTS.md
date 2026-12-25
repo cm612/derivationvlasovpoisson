@@ -3018,3 +3018,7 @@ Repaired and rebuilt W1's translated near/repeated handoff, preserving its state
 ### W2 — 2026-12-25 16:53 UTC — translated exterior constant
 
 Integrates Team C’s exact out_o_hat_constant with the common witness. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
+
+### W2 — 2026-12-25 16:53 UTC — translated exterior tail
+
+Integrates Team C’s exact out_o_hat_tail; this tail is no longer conditional on a repeated-price input. Pinned normal Lake build of the chain completed (13312 jobs); each transitive axiom audit lists propext, Classical.choice and Quot.sound only. Frozen statements unchanged.
