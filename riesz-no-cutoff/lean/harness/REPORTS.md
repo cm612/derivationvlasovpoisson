@@ -1111,3 +1111,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: VelocitySlices
 
 `infoGram_velocity_slice_mass` gives frequency-uniform volume for each of the two opposite cosine-sign slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: VelocityGeometry
+
+`infoGram_velocity_geometry` supplies relative speed in [1,4], a unit transverse normal, and the two exact opposite cosine constraints on these slices. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
