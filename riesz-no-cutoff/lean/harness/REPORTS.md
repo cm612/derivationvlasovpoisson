@@ -1922,3 +1922,7 @@ Linear norm-one pre/postcomposition on open domains preserves same-order bounds;
 ### W1 — 2026-12-25 19:54 UTC
 
 Actual selfField (the unsmoothed Coulomb field) has all joint parameter-position derivatives and their joint time continuity with global same-order estimate whose constant precedes P. The density hypothesis is weighted same-order jets. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:58 UTC
+
+Joint Vlasov phase field has smoothness, timed jet continuity and same-order norm bound 1+force jet, independent of parameter dimension. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
