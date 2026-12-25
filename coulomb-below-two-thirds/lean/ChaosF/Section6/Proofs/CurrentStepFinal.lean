@@ -16,9 +16,9 @@ open scoped RealInnerProductSpace
 
 /-- Exact inner_step_list input, used before the further list constants. -/
 def CurrentStepListInput : Prop :=
-  ∀ (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0<a) (r : RunConst) (hr : r.Pos),
-    ∃ c C : ℝ,0<c ∧ 0<C ∧ ∃ m m₁ mt N₀ : ℕ,∀ E : Env,E.Good pad Cf cf→E.T=T→∀ N≥N₀,2≤N→
-      Tested (N:=N) E a mt fun Z te=>∀ R : Run N,R.Valid E Z te pad Cf cf r→∀ j<nSteps (innerLen T N) te,
+  ∀ (χ : ℝ→ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a : ℝ) (ha : 0 < a) (r : RunConst) (hr : r.Pos),
+    ∃ c C : ℝ,0 < c ∧ 0 < C ∧ ∃ m m₁ mt N₀ : ℕ,∀ E : Env,E.Good pad Cf cf→E.T=T→∀ N≥N₀,2≤N→
+      Tested (N:=N) E a mt fun Z te=>∀ R : Run N,R.Valid E Z te pad Cf cf r→∀ j < nSteps (innerLen T N) te,
         ∃ S₀ : Finset (Fin N),StepList (R.inner E Z te j) E χ Z c (C*logScale N^m) m₁ S₀
 
 /-- Continuity of the unweighted reference integrand along the
@@ -59,7 +59,7 @@ theorem current_step_proof
     (hAnn : CurrentAnnulusInput) (hCap : CurrentCapInput) :
     FrameFineCurrentInput := by
   intro P hP Bs T pad Cf cf a ha r hr
-  by_cases hT : 0<T
+  by_cases hT : 0 < T
   swap
   · exact ⟨20,le_rfl,fun _ _=>⟨0,fun _ _=>⟨1,one_pos,0,0,0,fun _ _=>⟨1,1,one_pos,one_pos,
         0,0,fun E hE hET=>(hT (hET ▸ hE.data.T_pos)).elim⟩⟩⟩⟩
@@ -91,7 +91,7 @@ theorem current_step_proof
   let B := max 0 C'+C₀+3*Ct+Ct*C₀+1
   let C₁ := K*B
   let m₃ := mt+(m'+m₀+mt)
-  have hC₁ : 0<C₁ := by dsimp [C₁,K,B]; positivity
+  have hC₁ : 0 < C₁ := by dsimp [C₁,K,B]; positivity
   obtain ⟨c,hc,nPow,hPow⟩ := frame_fine_two_power 3 1 ct cp (by norm_num) one_pos.le hct hcp
   refine ⟨C₁,c,hC₁,hc,m₃,n₀+nt+np+nv+nproj+nr+nl+ng+nPow,?_⟩
   intro E hE hET N hN h2 Kt KR hKt hKR
@@ -105,16 +105,17 @@ theorem current_step_proof
   let Q := fun te j X=>CurrentPointData (F te j) (L te j) χ X A mc (Cl*logScale N^m₀)
     (Ct*logScale N^mt) (Ct*logScale N^mt) (Ct*logScale N^mt) (Ct*logScale N^mt)
     (tiny (L te j) ct) (tiny (L te j) ct) (tiny (L te j) ct)
-  have hGeom (te : ℝ) (hte : te∈Icc 0 T) (j : ℕ) (hj : j<nSteps (innerLen T N) te) :
+  have hGeom (te : ℝ) (hte : te∈Icc 0 T) (j : ℕ) (hj : j < nSteps (innerLen T N) te) :
       (F te j).Setup (L te j).I.a P Bs T pad Cf cf N ∧ (L te j).InnerL ∧ (L te j).Ok (F te j) (Cl*logScale N^m₀) :=
     current_grid_restart_ok E Kt KR P Bs T pad Cf cf te (Cl*logScale N^m₀) hE hET h2 hte hΛ hKt hKR
       hni hna hIlen hOlen hAlen hpart₂ j hj
-  have hFixed (te : ℝ) (hte : te∈Icc 0 T) (j : ℕ) (hj : j<nSteps (innerLen T N) te) :
+  have hFixed (te : ℝ) (hte : te∈Icc 0 T) (j : ℕ) (hj : j < nSteps (innerLen T N) te) :
       (L te j).I.a∈Icc 0 te ∧ ∃ G : Set (Config N),SampleGood ((a+1)+1) 1 (productLaw E.f (L te j).I.a N) G ∧ ∀ X∈G,Q te j X := by
     obtain ⟨hs,hi,ho⟩ := hGeom te hte j hj
     have hθ : (F te j).θ≤te := by unfold F frameFinePred endOf; exact min_le_right _ _
     refine ⟨⟨hs.ok.start.trans hs.mem.1,hs.mem.2.trans hθ⟩,?_⟩
-    simpa only [Q,show (a+1)+1=a+2 from by ring] using hTest (F te j) N (L te j) (by omega) h2 hs ho hi
+    have hEnv : (F te j).E=E := rfl
+    simpa only [Q,hEnv,show (a+1)+1=a+2 from by ring] using hTest (F te j) N (L te j) (by omega) h2 hs ho hi
   have hTests := hGrid E hET N (by omega) h2 hIlen.1 (fun te j=>(L te j).I.a) Q hFixed
   obtain ⟨𝒯,G,hcard,hGood,hAll⟩ := tested_and_proof h2 (a:=a) (a':=a+1) (by linarith)
     (hList E hE hET N (by omega) h2) hTests hp
@@ -126,11 +127,13 @@ theorem current_step_proof
   obtain ⟨hs,hInner,hOk⟩ := hGeom te hte' j hj
   let L' := L te j
   have hFa : F'=F te j := rfl
+  have hFEnv : F'.E=E := rfl
+  have hFKt : F'.Kt=Kt := rfl
   have ha' : I.a=L'.I.a := by simp [I,L',L,currentGridRestart,Run.inner,Run.bare,hET]
   have hb' : I.b=L'.I.b := by simp [I,L',L,currentGridRestart,Run.inner,Run.bare,hET]
   have hh' : I.h=L'.I.h := rfl
   have hd' : I.d=L'.I.d := rfl
-  have hh : 0<I.h := by change 0<scH N; unfold scH powScale; positivity
+  have hh : 0 < I.h := by change 0 < scH N; unfold scH powScale; positivity
   have ht : I.a≤I.b := by rw [ha',hb']; exact hOk.order
   have hP : likelihoodScale N≤I.P := by
     change likelihoodScale N≤likelihoodScale N+((I.touched Z).card:ℝ)
@@ -160,8 +163,12 @@ theorem current_step_proof
       (hF'.ok.start.trans (ha'.symm ▸ hOk'.start)) ht
       (hb'.symm ▸ (hOk'.suffix.trans (hOk'.stop.trans hF'.ok.stop)))
       (by rw [ha',hb',hh']; exact hOk'.len) (Z I.a) B'
-    simpa only [Step.work,Step.ref,Step.from',if_false,Env.bar,ha',hb',hh',F',frameFinePairs,
-      currentFullWeight,currentRaw,Pred.rel,Pred.path,Prod.fst_sub,tiny] using h
+    have href : I.ref E Z false=(fun u i=>E.φ u I.a (Z I.a i)) := by
+      funext u i
+      rfl
+    simp only [hFEnv,hFKt,Step.work,href,ha',hb',hh',frameFinePairs,
+      currentFullWeight,currentRaw,Pred.rel,Pred.path,Prod.fst_sub,tiny]
+    simpa only [ha',hb',hh'] using h
   obtain ⟨S,hS,hSList,hComp⟩ := current_point_assembly F' L' I χ Z A mc mPhys c₀
     (C₀*logScale N^m₀) (Cl*logScale N^m₀)
     (Ct*logScale N^mt) (Ct*logScale N^mt) (Ct*logScale N^mt) (Ct*logScale N^mt)
@@ -183,12 +190,13 @@ theorem current_step_proof
     nlinarith only [h]
   -- The charges share the factor P*s_*²; the three local tests and
   -- the deterministic projection estimate share the factor p*h.
-  exact hcmp.trans (by
+  have hFinal := hcmp.trans (by
     change _ ≤ (C₁*logScale N^m₃)*(I.P*sStar2 E N)+(N:ℝ)^(-c)*(likelihoodScale N*scH N)
     have hbudget' : (Kp+(mPhys:ℝ)*Kv+2*(Ct*logScale N^mt))*
         (C'*logScale N^m'+Ct*logScale N^mt+C₀*logScale N^m₀+
           Ct*logScale N^mt*(1+C₀*logScale N^m₀)+Ct*logScale N^mt)*I.P*sStar2 E N ≤
       (C₁*logScale N^m₃)*(I.P*sStar2 E N) := hbudget
     nlinarith only [hbudget',herr])
+  simpa only [frameFinePi,hFEnv,hFKt,ha',hb'] using hFinal
 
 end ChaosF.Proofs

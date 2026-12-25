@@ -1872,3 +1872,13 @@ where hRegularUniform : FrameOmitRegularUniformInput is the accepted internal ta
 
 ### W1 — 09:44 UTC — current-step deterministic and receiver assembly CHECKED
 The ordinary full pinned dependency build now reaches the actual definitions (no thin import). The following are kernel-checked with exactly propext, Classical.choice, Quot.sound: current_annulus_list, current_component_remove, current_grid_restart_ok, current_prices_geometry, current_prices_mono, current_workAt_swap, current_signed_symm, current_reference_split, current_slow_restrict, current_receiver_rows_of_cap, current_tcur_extension, current_receiver_rows_from_node, current_signed_of_protected, current_canon_degree, current_contact_degree, current_deletion_price, current_offgood_product, current_offgood_and, current_vlasov_weight_symm, current_vlasov_cap_from_node, current_vlasov_deletion, current_point_assembly. The receiver certificate is ready to use on the exact same protected witness as the signed comparison; physical component removal is needed only for the uncapped slow part. The remaining current-step work is the fixed-test glue and final grid-level assembly, being checked now.
+
+### W1 — 09:49 UTC — FULL current-step assembly CHECKED
+`current_step_proof : CurrentStepListInput → CurrentShiftInput → CurrentProtectedSignedInput → CurrentSlowInput → CurrentAnnulusInput → CurrentCapInput → FrameFineCurrentInput` now compiles under the pinned Lean against the actual full dependency graph. `#print axioms` of current_step_proof, current_fixed_tests, current_raw_integrable gives precisely propext, Classical.choice, Quot.sound.
+Wire S6.current_step by importing CurrentStepFinal and using:
+```lean
+  simpa only [FrameFineCurrentInput, frameFinePi, S6.Pred.PiC] using
+    (ChaosF.Proofs.current_step_proof S7.inner_step_list S7.cur_shift hProtectedSigned
+      S7.cur_slow S7.annulus_omission S7.cur_cap P hP Bs T pad Cf cf a₀ ha₀ r hr)
+```
+Here hProtectedSigned : CurrentProtectedSignedInput is the accepted companion target, not an extra frozen premise. The existing cur_projection is proved via cur_projection_env_proof. The current test is selected before choosing Run, with nominal p and same time/scales; late physical omissions are charged at P_I. The proof never differentiates score or unfolds log f, per 09:40 rule. Next protected cur_signed.
