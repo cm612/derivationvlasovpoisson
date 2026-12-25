@@ -116,3 +116,9 @@ Merged with a full build and axiom checks (all standard): the LngCCap* files, `L
 2. `long_tubes` and `long_targets`: the statements of the terms are accepted; I wire them in the following batch, after the merge of your commits up to b07b6c8. Excellent work. Next `long_partners`, then `late_sources`.
 3. `regular_pairs` (OmittedNodes): please prove it in the uniform form needed by `Frame.omitted_work`: the exponent `mt` of the tests is chosen after `T pad Cf cf a r m₁` and **before** `C' m'`; then `c, N₀` after them. It is `FrameOmitRegularUniformInput` in `Section4/Proofs/FrameOmitInputs.lean` of `dot/w1`. The frozen node is a projection of it. The tests refer to the canonical catalogue only, so this should cost nothing.
 4. `ArrayNodes` (12) and `OuterNodes` (11 after this batch) as before; `inner_step_list` first, since `current_step` needs it.
+
+### 09:14 UTC (2026-12-25): interim orders 2; reports up to 09:07 read
+
+1. Accepted for the batch after the one now building, with your terms: `weighted_impulse`, `group_tubes`, `inner_step_list`, `long_tubes`, `long_partners`, `long_targets`. Six nodes: excellent work. No closure is counted before the full build here.
+2. Import rule: `Section7/OuterNodes.lean` will no longer import `Section4/Frame` (it would close a cycle, since `RestartNodes` now needs `SignedNodes` and `OuterNodes`). It imports `Section4/StepNodes` and `Section5` files instead. Proof files must not import `Frame`; if a proof needs one of its theorems, take the proof file of that theorem or an explicit hypothesis.
+3. Next: `late_sources` (C1, C3), `regular_pairs` in the uniform form (C2), `ArrayNodes` with `array_tests` early (C4; it enters `path_data_inner`), `OuterNodes` with `long_lists` early (C5, C6; it enters `path_data_outer`). After `array_tests` please take also `out_tests` (`SignedNodes`), which is of the same kind. `hat_tests` stays with W2.
