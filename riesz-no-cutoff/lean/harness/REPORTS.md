@@ -1721,3 +1721,6 @@ Log-density ratio bounds pass to the observed particle, product, and original-N 
 
 ### 2026-12-25 18:12 UTC — W2 Dense: AffinityLogModulus
 Exact observed-law affinity modulus exp(Nδ)−1 from bounds on initial and evolved log differences. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: InitialLogModulus
+Normalized exponential data satisfy a uniform global log continuity estimate in the zeroth seminorm. Pinned Lake build and standard-only axiom check passed.
