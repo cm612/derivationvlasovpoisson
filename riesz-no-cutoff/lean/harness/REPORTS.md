@@ -2912,3 +2912,9 @@ Connects true compact crossing mass, physical velocity drift and uncut kernel me
 ### 2026-12-25 20:21 UTC — W2 Part B: Dense/ShortUniformRegularisedField
 Bounds the exact regularized field uniformly from the physical density cap and probability mass. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:21 UTC — W2 Part B: Dense/UniformPureFisherComparison
+The actual uncut pure Fisher error is uniformly bounded across the family by the common Schur, Schatten and original-N mesh budgets. Pinned Lake build and standard-only axiom check passed.
+
