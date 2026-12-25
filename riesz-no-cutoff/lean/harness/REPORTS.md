@@ -4273,3 +4273,7 @@ separate centering of actual physical singular kernel. Pinned Lean kernel check 
 ### W1 — 2026-12-25 21:57 UTC
 
 same actual profile family with compact lower and weighted upper, joint flow-score continuity and parameter jets. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+cell counts and mass estimate for positive bounded initial profile. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
