@@ -1814,3 +1814,7 @@ Fixed bump rescaling preserves the actual datum and gives reserve boxes with dim
 ### W1 — 2026-12-25 — actual Picard approximants and uniform majorant
 
 `CoulombCutoff.w1_exists_leFixedPoint_picard_data` exposes actual Picard density and characteristic iterates, their summable inverse-flow increments and true uniform limit. Crucially the common summable majorant is chosen before the initial datum, given the common envelope and gradient constant. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 19:06 UTC — actual common parameter Picard convergence
+
+`w1_perturb_parameter_picard_data` constructs the actual Picard iterates, with uniform convergence jointly in the full enlarged active parameter box, time and unbounded phase points, to the true classical characteristic. The initial datum is exactly eq:perturb on the reserve box after rescaling bumps, not a surrogate. Pinned Lean and #print axioms only propext, Classical.choice, Quot.sound. Together with `w1_third_jet_limit`, the remaining nonlinear upgrade is now the uniform fourth parameter jet regularity/bounds of these actual approximants.
