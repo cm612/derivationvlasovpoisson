@@ -1686,3 +1686,7 @@ Taking `theorem_variant_finite` (W2 is working on dense and the subsequence vari
 ### W1 — 2026-12-25 — anchored affine parameter composition
 
 Anchored affine parameter composition: uniform positive-order chain-rule estimate without paying a second m^9 scale. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — positive bracket derivative bounds
+
+Uniform bounds on all positive-order Japanese-bracket derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
