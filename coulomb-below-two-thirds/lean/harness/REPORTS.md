@@ -1859,3 +1859,15 @@ Five more independent declarations are checked, separately imported and audited 
 - `CurReceiverBadTime.lean`: `cur_receiver_bad_time`, a Tonelli/Markov estimate with a relative exceptional length (h\delta) and failure probability (e) from an instantaneous failure probability (\delta e). This removes any need to discretize an unbounded absolute velocity in the far-force prefix estimate.
 
 All four module commands `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o ... .lean` and the four corresponding import-based axiom audit commands exited 0. The replay of the full transitive local dependency graph (after environment reset) is still building. `cur_cap` and `cur_slow` root drafts remain unverified and are not pushed. The remaining receiver probabilistic step is applying the far-force Bernstein row test to the transported hatted law with the existing density-ratio bounds, and integrating the small exceptional length using the deterministic force cap.
+
+### P — 2026-12-25 08:21 UTC — projection, heavy-pair deletion, far-prefix normalization
+
+Six additional standalone declarations pass strict pinned Lean and independent import-based `#print axioms`, all with `[propext, Classical.choice, Quot.sound]`:
+- `CurProjectionGeometry.lean`: `cur_projection_geometry`, the translated path has monotone projection derivative at least (w/4) from a (w/2) relative-velocity error and (w/4) shift-speed error.
+- `CurDeleteHeavy.lean`: `cur_delete_heavy`, if the sum of `min 1 (H/s)` is (B) on a retained list, deleting at most another (B) receivers gives uncapped total at most (sB). Proved deterministically, no assumptions on independence of the retained list.
+- `CurReceiverBadPrefix.lean`: `cur_receiver_bad_prefix` bounds all prefixes by (h(C+\delta M)) using the full cap (M) on exceptional times of total length (h\delta).
+- `CurReceiverScales.lean`: `cur_receiver_scales`, (r_c\le r_0\le q/r_c^2), (r_0^3=qp), (Nr_c^{11/4}=N^{-47915\eta}), and the coarse radius and charge are below (r_0).
+- `CurReceiverFarScalar.lean`: `cur_receiver_bernstein_scale`, both the variance and maximum terms in the vector Bernstein threshold simplify exactly to a constant times (r_0).
+- `CurReceiverConfidence.lean`: `cur_receiver_confidence`, the extra confidence (5p) pays for a relative bad-time allowance (N^{-4}) while maintaining (e^{-ap}).
+
+No new proof assumptions or changes to node files. The root drafts are waiting for their imports to finish compiling in the restarted environment (the replay of 1209 local import modules has passed 1117).
