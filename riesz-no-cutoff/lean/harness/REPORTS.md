@@ -1120,3 +1120,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 - Mechanically separated the existing scale prefix of `Estimates/Mid.lean` into six definition modules. All moved chunks and the frozen `lemma_mid` statement are byte-identical. `N2Scales` now imports only the definition layer, not `Estimates/Mid` or `Estimates/Micro`.
 - Checks — independently rebuilt all 16 modules with both strict options, production strict builds, and full `lake build RieszChaos` after the latest `omm/main` merge: 19699 jobs. All 105 public declarations use only standard axioms; the four principal row theorems print exactly `[propext, Classical.choice, Quot.sound]`.
 - This is partial N2, not `lemma_mid`. The row bound of `∂_v A` and both force-weighted bounds remain open. `smy35i4lj` takes the derivative row bound; S2 was replaced after exhaustion by `smy35hont`, starting from `S2SpeedInt.lean` and `s2_conditional_Q_close`.
+
+### Dot P — 2026-12-25 16:02 UTC — N4 exact scale assembly
+
+`mid_N4_of_rows` in MidN4Assembly.lean states and proves N4's normalized distinct-triple second moment ≤480 (C midU)^2 from the four exact row scales in TeX: GC₂/L; sqrt(h) r^d L B^d+M₂ B^(2d)/N; M₂ B^(2d)/N; M₁ B^(2d)/N. C is any nonnegative allowed loss (including arbitrary N^η). Strict Lean and standard axioms. The first analytic input already proved for actual g⁺·U, and the others have checked weighted/chord/IBP/double-translation primitives; the N2 derivative and enlarged pair-weight rows remain required. Team B N2 merge c9f1902c is in dot/p.
