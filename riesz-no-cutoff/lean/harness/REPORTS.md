@@ -2522,3 +2522,9 @@ Sums the true two-velocity-group cross entries and proves the short retained-gri
 ### 2026-12-25 19:49 UTC — W2 Part B: Dense/RetainedSameGroups
 The retained same-side filter is exactly the union of the two same-group products. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: Dense/ShortPositiveMixture
+Quantifies robustness of a positive spectral gain against a full-grid Frobenius perturbation. Pinned Lake build and standard-only axiom check passed.
+
