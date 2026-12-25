@@ -1184,3 +1184,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 16:31 UTC — N7 generic projected moment power
 
 `mid_lifted_tuple_moment` in MidLiftMoment.lean proves E(Σ' lifted fully-centered n-kernel with m unused slots)²≤n! N^(n+2m) E(kernel²); uses exact falling factorial multiplicity by mid_lift_sum and the previously checked BeMoments. For four labels and |S| integrations, n=4−|S|, m=|S|, after N^-2 normalization this costs N^|S| in variance, as in N7. Five declarations, standard axioms and strict build.
+
+### Dot P — 2026-12-25 16:33 UTC — N7 coordinate projection calculus
+
+`midP`/ `midC`, midP_basic, midP_comm, midC_basic in MidCoordinateProj.lean implement exact coordinate integration and centering on arbitrary finite independent product tuples. Measurability, uniform bounds, independence of integrated marks, idempotence, Fubini commutation and exact zero projection after centering are proved. All five standard-axiom checks and strict compile pass. These are the N7 eight-projector algebra independent of physical row estimates.
