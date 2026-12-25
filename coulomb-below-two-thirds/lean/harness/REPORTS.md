@@ -1585,3 +1585,28 @@ sizes. All 26 declarations compiled and passed transitive axiom audit
 (standard three only). Remaining: join the two edge arrays via a disjoint
 sum, transfer the cubic defect to the actual row errors and finish
 the weighted endpoint summation with separate exceptional lists.
+
+### P — 2026-12-25 04:16 UTC: CENTRAL SHELL COMPLETE
+
+Closing import: `ChaosF.Section5.Proofs.CentralShell`.
+Closing term: `exact ChaosF.Proofs.central_shell_proof χ hχ Bs T pad Cf cf A hA CD`.
+The header matches the current frozen `central_shell` exactly (only the name differs).
+No open input theorem is used: all 59 declarations in the last 17 modules,
+including the root, passed Lean 4.37.0 and `#print axioms` with only
+`[propext, Classical.choice, Quot.sound]`. The previous two checkpoints
+contribute 47 more audited declarations. In particular:
+* The disjoint union of the two edge lists yields exactly
+  (B_i+B_j+D_i Z_j+D_j Z_i), with the two actual row errors.
+* All clipped endpoint terms are estimated separately at y and z, with
+  their own exceptional lists. The directed good price equals the sum
+  of the remainder, cubes and rare prices; the full endpoint price is
+  at most (7\delta) at each endpoint, without inferring an omission
+  from the opposite endpoint. The signed totals cost (4\delta).
+* The two endpoint first derivatives are identified by exact translation
+  of the primitive, the second slot by symmetry. The final deterministic
+  inequality uses (m=4,N_0=0), with a constant depending only on the
+  cutoff and CD. No statement or assembly file changed.
+* The six files changed on main from edd648e7 to 372851af have been
+  merged into dot/p; the two Lean modules among them are outside this
+  proof's full transitive import closure. Next: central_defect, then
+  central_cubes, linear_positive_test and linear_exchange in Team A's order.
