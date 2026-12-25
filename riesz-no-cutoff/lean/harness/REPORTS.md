@@ -1980,3 +1980,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:01 UTC — N7 k true vector projection
 
 `mid_N7_k_vector`: exact translated vector kernel at fixed i, zeroth k projection using centered A and exact second chord, with actual force row in m. Bound (R² M κ/N²)² where M is the Hessian second row (h/r)M₂. Only row inputs; no assumption on shift vs velocity width. Strict Lean and transitive standard axioms.
+
+### Dot P — 2026-12-25 22:01 UTC — N7 physical velocity IBP interface
+
+`mid_N7_linear_ibp` transfers the derivative of g to A in the linear i-projection under the physical phase law, for arbitrary velocity-independent force (both sources i/j). Exact score and divergence coefficient, no bound on absolute velocity. Strict Lean and standard transitive axioms.
