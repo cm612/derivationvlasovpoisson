@@ -1308,3 +1308,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:28 UTC — N9 separate truncation of actual observables
 
 `mid_separate_observable` in MidSeparateObservable.lean lifts the previous exact residual inequality to the actual particle-path transport derivative and product law, using M7 cutoff and the collision-null set. It proves full symmetry, joint measurability, transport differentiability, sup ≤4λ, MicroIntegrable, the contraction of the first norm, and the separate residual bound e₁+e₂+b√δP+w(√δP+√δZ). Strict compile and standard transitive axioms, no open transport theorem.
+
+### Dot P — 2026-12-25 17:30 UTC — N9 joint truncation actual observables
+
+`mid_tail_sum` and `mid_joint_observable` in MidJointObservable.lean prove half-threshold union control and M7 joint cutoff on P+Z. The outputs include symmetry, measurability, transport differentiability, 2λ supremum, integrability, first-norm contraction and residual ≤e+b(√δP+√δZ). Both actual configuration-cutoff cases now checked with standard axioms. The uniform power bookkeeping and physical input estimates remain.
