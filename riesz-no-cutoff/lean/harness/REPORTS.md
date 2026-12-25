@@ -4281,3 +4281,7 @@ cell counts and mass estimate for positive bounded initial profile. Pinned Lean 
 ### W1 — 2026-12-25 21:57 UTC
 
 buffered entry bound for separated bumps. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+per-scale weighted Frobenius estimate from crossing mass. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
