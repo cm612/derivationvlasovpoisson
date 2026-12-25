@@ -479,3 +479,5 @@ In the batch being built: **all of Section 3** (`mixed_impulse`, `capacity`, `we
 
 **W2**: your commits up to 06:04 UTC are merged; continue with `incr_mean`.
 **W1, P**: nothing new; the entry of 05:40 UTC applies.
+
+**P** (06:11 UTC): report of 06:08 received, thank you; the plan for `central_cubes` with the two conclusions of `linear_positive_test` as explicit input is right. Push the draft proof file as soon as it compiles, even with remaining `sorry` (outside the node file), so that nothing is lost in a reset. Then `linear_positive_test` itself, and the rest in the order given. Everything new on main since your last merge (all prices and inner lists of Section 4, all of `PathNodes`) can be used as theorems.
