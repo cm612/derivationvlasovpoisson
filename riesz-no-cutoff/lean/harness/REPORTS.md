@@ -1258,3 +1258,7 @@ split the active block of a dependent infinite product without changing the meas
 ### W2 — 2026-12-25 16:43 UTC — BlockAveraging
 
 lift the conditional posterior affinity to the common infinite product law, with all identifications explicit. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — AffinityBounds
+
+probability bound for the fixed affinity on the actual datum. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
