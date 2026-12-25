@@ -1806,3 +1806,6 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 ### W1 — 2026-12-25 — evolved log jets from inverse characteristic jets
 
 `w1_param_log_from_inverse_jets`: exact evolved log-jet estimate from the three inverse-characteristic parameter jets, with uniform K_L and no extra m exponent. The inverse-flow parameter jet estimate remains an explicit analytic input. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### 2026-12-25 18:25 UTC — W2 Dense: DiagonalTransport
+Product Vlasov transport of retained states, with the square of the physical one-particle density bound. Pinned Lake build and standard-only axiom check passed.
