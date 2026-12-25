@@ -1938,3 +1938,7 @@ Top-order actual characteristic variational estimate is linear in previous force
 ### W1 — 2026-12-25 19:58 UTC
 
 Weighted density pullback bound at first and higher orders is linear in actual flow top jet, keeping full phase weight. Lean checked with only three standard axioms; final eq:param-der requires rank/time assembly, not a new derivative assumption.
+
+### W1 — 2026-12-25 20:01 UTC
+
+Uniform inverse physical bracket comparison on [-T,T] follows purely from field amplitude, without choosing a parameter/rank-dependent compactness constant. Lean checked with only the three standard axioms. Exact eq:param-der not yet closed.
