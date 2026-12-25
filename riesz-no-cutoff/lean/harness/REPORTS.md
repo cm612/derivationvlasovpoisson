@@ -1758,3 +1758,7 @@ Exact heterogeneous product density, pair marginals, one-coordinate W replacemen
 ### W1 — 2026-12-25 — variant reference factor derivative
 
 `w1_variantQ_path_rate` proves uniform absolute derivative of actual q_t factor along Newton paths bounded by C W(z)(1+|A|), with no uniform score hypothesis. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — variant replacement force moment
+
+`w1_variant_replacement_moment` proves O(1) for each replacement-weighted actual Newton row budget. This avoids the incorrect population-dependent product comparison factor. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
