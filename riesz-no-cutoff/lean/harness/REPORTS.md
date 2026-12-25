@@ -1965,3 +1965,6 @@ The exact frozen output now follows from the explicit DenseSupportedPositiveBloc
 
 ### 2026-12-25 18:54 UTC — W2 Dense: CutoffPulledSchur
 Pulling back the omitted Coulomb core along the actual measure-preserving Vlasov characteristics keeps both Schur budgets. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: IntegratedSchur
+A jointly measurable instantaneous Schur kernel acquires only a factor t in the two row bounds after the genuine time integral. Pinned Lake build and standard-only axiom check passed.
