@@ -1934,3 +1934,13 @@ The following five modules are independently checked:
 - `CurShiftDisjointTest`: `cur_shift_disjoint_test` extends the checked disjoint tuple test to genuinely nonlocal weights: the hypothesis is an upper bound on products of weights for disjoint tuples, rather than the incorrect assumption that the individual shifted-path indicators are local functions.
 
 Strict Lean compile and independent import-based print-axioms checks passed for every one of these eleven declarations, all standard axioms. Next: apply the cubic/quadratic offset estimates and predictor probe grid on the current window with fixed i,k marks, use the conditional coarse visit mass and the near/cube moments to bound products of disjoint tuple weights, then invoke the nonlocal test and trim with the Prices and Coarse degree bounds. No frozen node has been altered.
+
+### P — 2026-12-25 09:32 UTC — conditional weighted probe and cube power
+
+09:14 chief orders received: after cur_shift, take pinc_bound and q_derivatives (not W2's signed_sum/incr_restore). Merged the new main into dot/p. Cloud workspace reset between wakes; the pinned Lean 4.37.0 and Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a cache have been restored and the local dependency replay is running.
+
+Two additional checked declarations, each strict Lean compiled and independently #print axioms audited with [propext, Classical.choice, Quot.sound]:
+- CurShiftConditionalMoment.lean: cur_conditional_moment extracts the nonnegative weight depending only on the frozen coordinates from the conditional probe estimate, using the exact product-measure split. The probed event itself may depend on all coordinates.
+- CurShiftCubeScale.lean: cur_shift_cube_cost establishes the exact saving 28729 η for the subcritical exterior-cube moment, even with r_c^{-1/4} loss. This is well within the earlier 3135 η common saving.
+
+Still working on the current-specific coarse visit and multiplier witness laws, product of augmented marks, and incidence trimming. No unchecked drafts included.
