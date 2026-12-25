@@ -1836,3 +1836,6 @@ Bessel bounds the squared HS compression by dimension times squared operator nor
 
 ### 2026-12-25 18:31 UTC — W2 Dense: ProfileTransfer
 The constructed and any compatible supplied smooth Coulomb profile agree throughout their common observation window. Backward ballistic cancellation gives finite log-distance before applying uniqueness. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:31 UTC — W2 Dense: CommonFrameFromExistence
+Choose the common T_A and the uniform field, density and score bounds in the exact quantifier order of corollary_dense. Actual marginal-affinity continuity on that window is no longer a missing analytic input. The local Fisher and posterior comparison still needs closing. Pinned Lake build and standard-only axiom check passed.
