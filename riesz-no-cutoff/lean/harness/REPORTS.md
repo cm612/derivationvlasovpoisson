@@ -1464,3 +1464,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:39 UTC — symmetric physical majorant
 
 `mid_ball_impulse_symm` and `mid_enlarged_impulse_symm_nonneg` prove exact symmetry and nonnegativity of the actual enlarged absolute impulse. Hence every row estimate applies to both orientations, as required for the simultaneous common shift. Both strictly compiled and axiom-clean.
+
+### Dot P — 2026-12-25 18:40 UTC — full actual centered translated majorant rows
+
+`midCenteredMajorant`, `mid_centered_majorant_rows` (MidCenteredMajorantRows.lean) package a single nonnegative symmetric jointly measurable physical majorant with integrable rows C L J B^(1+d), squared rows C L J² B^(2d), and arbitrary-center force-weighted rows C J B^(2d), including the actual center correction. The constants are uniform in s, B,c,d; only the logarithmic shell count remains, and d≤2−α is handled exactly. Together with `mid_shifted_impulse_domination` and checked N3 translation, this closes the untranslated/translated absolute majorant part of N3/N7. Strict build, both standard axioms.
