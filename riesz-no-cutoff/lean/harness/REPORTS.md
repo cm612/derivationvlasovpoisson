@@ -988,3 +988,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:08 UTC — N3 actual annular impulse
 
 `mid_annulus_raw_impulse` (MidAnnulusImpulse.lean) proves the actual pre-centering Riesz annular impulse with exact smooth cutoffs and any time weight |w|≤1, including the triangular and unit weights. Bound is (10·2^α c^(1−α)/ν)/(1−2^(1−α)); for α≤2−d, c≤1, this costs C c^(-1+d)/ν. `midAnnulusRaw`, `mid_annulus_raw_bound` and the root compile strictly and audit to standard three axioms. To center, use the N2 first row of raw R, of size B^(1+d); next close common-velocity Lipschitz bound.
+
+### Dot P — 2026-12-25 15:11 UTC — N3 translate scale packaging
+
+`mid_translation_scale_small` (MidTranslateSmall.lean) proves algebraically from the first actual midpoint smallness and C L/N≤1/4, assuming the stated analytic impulse size and common-fibre Lipschitz bounds, that δ=λA/N is measurable, 1/2-Lipschitz on every common velocity fibre, bounded by one, and K L³|δ|≤c/2. Exact powers, no loss. The last two hypotheses are the actual N3 analytic targets, not axioms; raw size already proved, centering and raw Lipschitz remain. Strict build and axiom audit standard only.
