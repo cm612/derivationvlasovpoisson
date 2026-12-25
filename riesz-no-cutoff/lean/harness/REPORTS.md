@@ -2840,3 +2840,9 @@ Assembles the true posterior block, its pure and mixed spectra, positive gain, a
 ### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalBlockMeasurable
 The actual clipped supported parameter grid gives jointly measurable canonical densities for both reference choices. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: InfoGram/ActiveFisherIntegrable
+Measurability and exact parameter derivative bounds imply Fisher-entry integrability throughout the doubled box. Pinned Lake build and standard-only axiom check passed.
+
