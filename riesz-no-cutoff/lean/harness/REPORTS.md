@@ -4233,3 +4233,7 @@ exact phase-space force integral and integrability for actual variant. Pinned Le
 ### W1 — 2026-12-25 21:46 UTC
 
 integrability of weighted phase-space domination for actual variant. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:52 UTC
+
+large-N posterior affinity for general volume-preserving flow. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
