@@ -982,3 +982,7 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 ### W1 — 2026-12-25 16:57 UTC — exact parameter partition Taylor series CLOSED
 
 `PerturbPartition.lean` passes pinned actual Part B imports; `w1_partition_taylor` and `w1ParamLinear_norm` have standard axioms only. On an actual open neighbourhood of the doubled box the normalising integral Z(η) is C³ with exact integrated affine-exponential Taylor tensors. Relative norm bound ||D^j Z|| ≤ (C(0)m³)^j Z for j≤3, with no dimension loss; integrable domination is uniform via exp(1+4 C(0)) exp(−⟨z⟩). This gives the hard differentiation-under-integral step for initial param-der. Next positive partition log composition and doubled-box coordinate derivatives, then mixture transport and nonlinear differentiated iteration.
+
+### W1 — 2026-12-25 17:04 UTC — dimension-free relative log jets
+
+`w1_relative_partition_log`: for a positive C³ partition, normalize by its value at the differentiated point, then apply the composition derivative bound to log at 1. The explicit constant `w1RelativeLogConstant` is a scalar independent of the parameter dimension. Strict Lean check and axiom check: only propext, Classical.choice, Quot.sound. Next: actual initial parameter-log bound.
