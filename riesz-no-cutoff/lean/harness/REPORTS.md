@@ -2570,3 +2570,58 @@ A bounded difference between two approximate linear score trajectories is contro
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/LogQuotientCauchy
 Vanishing Volterra residual forces scalar directional log-quotient convergence; deriving the uniform residual for the supported actual Vlasov family remains separate. Pinned Lake build and standard-only axiom check passed.
 
+### W1 — 2026-12-25 19:42 UTC
+
+Smooth parameter saturation into any convex open parameter domain, exactly identity near the centre and bounded positive jets. The saturation is used only for existence of local regularity, not quantitative estimates. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:42 UTC
+
+The recursive JetH package implies ordinary C^m regularity and joint continuity of all derivatives. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:42 UTC
+
+Smooth saturation/linear phase embedding has bounded positive jets; the position coordinate itself need not be bounded. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:45 UTC
+
+Timed differentiated-integral formula and joint time continuity on open domains, with locally uniform integrable envelopes, Lean checked; standard axioms only. This supplies the time-continuous marginal/field jet induction; headline remains open.
+
+### W1 — 2026-12-25 19:47 UTC
+
+Actual parameter/phase joint characteristic C^k regularity and joint continuity of all jets in both times, on bounded time windows and an open convex parameter domain. Uses a local saturation exactly equal to the identity near each point and the checked ODE jet theorem, not any assumed nonlinear differentiability. Lean checked; standard axioms only. Uniform-in-rank quantitative fourth jet estimates remain the next assembly.
+
+### W1 — 2026-12-25 19:49 UTC
+
+Joint time continuity of composed maps' jets on open domains: finite Faà di Bruno sum. Lean checked, only standard axioms. No extra derivative to obtain time continuity.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Actual velocity integrated marginal has jointly time-continuous parameter-position jets, same order, no additional regularity. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Actual singular Coulomb convolution has jointly time-continuous parameter-position jets at same order, locally dominated using translated spatial weight. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:50 UTC
+
+Local compact time/phase-neighbourhood dominance supplies exact backward variational inequality without entering the numerical estimates. Lean checked: three standard axioms, no sorryAx; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:52 UTC
+
+Actual path ODE gives the integrated variational equation and its derivative inequality, via joint time-continuity, local compactness and FTC. Applies to projected phase and full parameter-phase paths. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:52 UTC
+
+The existential norm constant now precedes the quantified parameter space itself. This is essential for the uniform m,ell statement, rather than choosing constants after ell. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:52 UTC
+
+The quantitative same-jet Coulomb bound now chooses its constant before the parameter space. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:54 UTC
+
+Linear norm-one pre/postcomposition on open domains preserves same-order bounds; adding a norm-one kinetic velocity term costs at most one in positive jets. Both lemmas checked. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:54 UTC
+
+Actual selfField (the unsmoothed Coulomb field) has all joint parameter-position derivatives and their joint time continuity with global same-order estimate whose constant precedes P. The density hypothesis is weighted same-order jets. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
