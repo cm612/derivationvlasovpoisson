@@ -895,3 +895,14 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — full `lake build RieszChaos` succeeded with 19539 jobs. All 33 new public declarations have standard axioms and no external name clashes; the 164-module proof closure excludes `Variants/ZeroDensity`. Only style/deprecation warnings remain.
 - Replacement `smy2yl7t9` is running for the remaining I1 chain: nonzero local strong/flat profile existence, flat weighted Dyson machinery, the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`.
 - Last compiling submitted file: `StatementCheck.lean`. First open analytic input: a nonzero classical `IsClassicalVlasovOnInterval` solution with smooth Schwartz/log-derivative bounds. The small-time HS-only route to `strict_loss_of_independence` was not repeated.
+
+
+## 2026-12-25 — `exists_adjointRepresentative_flat` CLOSED; next I1 replacement running
+
+- Branch/code commit: `team-b/main` `8046fc00212be860a9c2a713e5c6ecb4f5f8819b`.
+- Accepted `smy2yl7t9/m1` after independently rebuilding its flat `genAct`, backward Dyson and adjoint-identification modules and checking the exact production adapter. Closed the frozen root by `RieszChaos.I1.exists_adjointRepresentative_flat_I1 hα1 hαmax hf D φ`; statement bytes unchanged and the actual root prints standard axioms.
+- The proof uses flat `velGrad`/`fc_linearisedKernel_lintegral_bound` and `fc_linKernel_prod_integrable`, the backward Dyson series, `flat_inner_genAct_eq`, and Grönwall uniqueness against the adjoint propagator. No `BaseProfile`, positivity or unbounded-score assumption is introduced.
+- Split the 1131-line submission into `FlatAdjointCore.lean` (908 lines) and `FlatAdjoint.lean` (251 lines), preserving every declaration. The two Dyson heartbeat overrides remain declaration-local at 790000.
+- Checks — full `lake build RieszChaos` succeeded with 19547 jobs. All 50 support declarations and the frozen root have exactly `[propext, Classical.choice, Quot.sound]`; the proof closure excludes `Variants/ZeroDensity`. A separate production-only audit confirmed no stale pre-closure `.olean` was used. Only style/deprecation warnings remain.
+- Replacement `smy2zjslh` is running. Remaining I1 inputs: local strong-profile existence (also closes flat by the proved implication), the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`. The newest orders point to the proved local classical thermal example in Part F for the existence argument.
+- Last compiling submitted file: `StatementCheck.lean`. The small-time HS-only strict-loss route was not repeated.
