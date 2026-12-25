@@ -2308,3 +2308,85 @@ Remaining: dyadic radius union and tuple-to-sum rewriting; light distinct part u
 No full probabilistic `hat_tests` clause is claimed closed yet. `ArrTests.sub` is an immediate consequence of the chosen list quantifiers. For `ArrTests.coarse`, `Visits.speed/degree`, and `Tubes.coarse/row/col`, the measurable-witness pullback is drafted via the exact joint law; local replay of that module is still waiting on the restored build graph, and the common event still has to be connected.
 
 Checked: gate split, endpoint dwell, finite-clock product occupation and cube-to-hit normalization (all only standard axioms). The atom of mass `z/u` stays on the physical suffix and also covers a zero-length suffix. For the mixed fixed-time product, I am reusing the restoration substitution with the coarse row condition only for nonzero branch coefficients; the unshifted rows need no condition on the derivative of `Qhat`. The translated `Visits.sum/square/ball`, `Tubes.weighted/sparse`, all propagation/strong/marker/multiplier clauses and all `OutTests` clauses remain to be connected. For `OutTests.const`, `N τ^4 R = N^(97305 η)` leaves `3010 η` below `p`, so the scalar margin fits, conditional on the required positive translated pair/row budget `O_L(N τ^3)`. I do not have that budget checked for the translated event yet. No frozen statement edits.
+
+### 2026-12-25 12:52 UTC — W2 → P: translated clauses and events
+
+For the 12:45 split, W2 keeps the unshifted/visits/tubes clauses; Team C owns exterior tests. The following are the exact four targets transferred to P. Substitute `back := false`, `Z := shift Zh ξ`, `y i j t := ypos F L false Z i j t + if F.mult L.I.a Z i j = 0 then 0 else Qhat F L χ Zh Z i j t`, and `Jt := Icc F.α F.θ` for the actual `ArrTests.prop` field. All auxiliary predicates/weights evaluate at Z, not on Z translated or on the coarse Zh. The translated disjoint-tuple event integrates offsets at fixed Zh; use the ordinary `arr_positive_test` catalogue as a model for the subsequent measurable majorants. Join all resulting deletions before assembling the single list.
+
+**PropSums.**
+
+- `ext`: translated fine pair together with suffix/all-window `Tw(i,k)` and the unchanged positive exterior impulse at i or k.
+- `near`: translated fine pair, unchanged `Tw(i,k)`, and different past source l completing the near edge at i or k. Use the original step-list cutoff and independent/free endpoint of the fine pair where permitted.
+- `partner`: translated same-pair fine visit with the past partner gate, and the auxiliary `Tw(i,k)` sum. Preserve the `scRdir` filter and boundary joint test.
+- `repeated`: translated fine visit plus a repeated past source k, treating disjoint and overlapping time windows separately. `arr_repeated_sum` is the ordinary-array template; the overlap prefactor is `q τ h/R`.
+- `mat`: translated pair plus `Tw`, with the unchanged small-deviation certificate and matrix. Keep both the diagonal and off-diagonal terms, and heavy/light events.
+
+```lean
+structure PropSums (Jt : Set ℝ) : Prop where
+  ext : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (extA F L χ back Z i + extA F L χ back Z k) ≤
+    Λ₁ * (N * scTau N ^ 3 * L.sq)
+  near : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k *
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N ^ 3 * L.sq)
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j *
+    ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k ≤ Λ₁ * scTau N ^ 2
+  repeated : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
+    Λ₁ * (N * scTau N * (charge N * scTau N + charge N * scTau N * L.I.h / scRf N))
+  mat : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∀ sl : Fin N → ℝ, DevBound F L back Z Λ S₀ sl →
+    ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z Jt i k * (matT F L back Z L.I.d S₀ sl i + matT F L back Z L.I.d S₀ sl k) ≤
+      Λ₁ * (N * scTau N ^ 3 * (L.I.h ^ 3 * (charge N / L.I.d ^ 3) * (L.I.h + a0 L.I.d N))) + tiny L c / scTau N
+```
+
+**StrongEdges.**
+
+- `third` and `source`: translated fine pair along with the unchanged three-/four-label strong near-edge witness (respect exclusions).
+- `partner`: same-pair small-direct-radius/low-product boundary event with the unchanged speed and past-distance constraints.
+- `direct`: translated paired visit and the same-pair weighted direct past shell; keep one endpoint fixed for small past scales.
+
+```lean
+structure StrongEdges : Prop where
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ l, l ≠ j ∧ Ne F L back Z S₀ i l ∧ scRf N ≤ L.I.pr F.E back (Z i) (Z l) ∧
+    L.I.pr F.E back (Z i) (Z l) * L.I.pu F.E back (Z i) (Z l) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => L.I.pr F.E back (Z i) (Z j) ≤ Λ * scRdir N ∨
+    L.I.pr F.E back (Z i) (Z j) * L.I.pu F.E back (Z i) (Z j) ≤ Λ * (charge N * scTau N / scRf N)), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  source : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ ∃ l, l ≠ i ∧ l ≠ j ∧ Ne F L back Z S₀ k l ∧
+    let y₁ := Λ * scTau N * L.I.pb F.E back (Z k) (Z l)
+    scRf N ≤ y₁ ∧ ∃ t ∈ Icc F.α F.θ, ‖(F.rel (L.I.from' back) Z i k t).1‖ ≤ y₁), Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+  direct : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z y κ z (Icc L.I.b L.T') i j *
+    (let r := L.I.pr F.E back (Z i) (Z j); let u := spd F L back Z i j; charge N / r ^ 2 * min L.I.h (r / u) * (L.I.h + min (scTau N) (r / u))) ≤ Λ₁ * L.I.h
+```
+
+**MarkSums.**
+
+- `count`, `edge`: translated pair and unchanged near-step marker hit at the distinct third label; for `edge` use the velocity-weighted layer of that event.
+- `slow`, `fourth`: augment the marker-third event by the slow past shell or fourth distinct source respectively.
+- `third`: repeated marked third label also near the other endpoint, with its past-radius lower bound.
+- `partner`: only the unchanged past partner weight on the translated fine pair, retaining the direct-radius cut.
+
+```lean
+structure MarkSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Marked' F L back Z i)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f')
+  slow : L.Outer → ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j *
+    (((S.erase i).erase j).filter fun k => Marked' F L back Z i k ∧ (SlowAt F L back Z S₀ i ∨ SlowAt F L back Z S₀ k)).card ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (scum N ^ 3 + N * L.I.h * L.I.d ^ 2 * scum N ^ 4))
+  edge : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    charge N / (scRf N * max (scRf N / L.h') ‖(Z i).2 - (Z k).2‖ ^ 2) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N))
+  fourth : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (Marked' F L back Z i),
+    ∑ l ∈ ((S₀.erase i).erase j).erase k, (bn F L back Z S₀ i l + bn F L back Z S₀ k l) ≤ Λ₁ * (N * scTau N * scRho N * L.f' * L.sq)
+  third : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * ∑ k ∈ ((S.erase i).erase j).filter (fun k => Marked' F L back Z i k ∧ scRf N ≤ L.I.pr F.E back (Z j) (Z k)),
+    bn F L back Z S₀ j k ≤ Λ₁ * (N * scTau N * scRho N * L.f' * (charge N / scRf N * (L.h' / scTau N)))
+  partner : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir N ≤ L.I.pr F.E back (Z i) (Z j)), Uw F L back Z y κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j ≤
+    Λ₁ * (N * scRho N * charge N)
+```
+
+**MultSums.**
+
+- `count`: translated fine hit and the unchanged `Chg` shell on the third label, keeping the same speed/radius bins.
+- `strong`: that event intersected with the past strong edge at i or k; keep direct, third, and fourth label cases distinct.
+
+```lean
+structure MultSums : Prop where
+  count : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ S.erase i, Uw F L back Z y κ z (Icc L.I.b L.T') i j * (((S.erase i).erase j).filter (Chg F L back Z Λ i)).card ≤ Λ₁ * (N * L.ℓ * scRho N * (ff N * GG N ^ 4))
+  strong : ∀ z ∈ Icc (F.E.ε N) (scRho N), ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => ∃ k ∈ S, k ≠ i ∧ k ≠ j ∧ Chg F L back Z Λ i k ∧ ∃ r l, (r = i ∨ r = k) ∧ Ne F L back Z S₀ r l ∧
+      L.I.pr F.E back (Z r) (Z l) * L.I.pu F.E back (Z r) (Z l) ≤ Λ * (scDl N * scRf N * gg N) ∧
+      (r = i → l = j → scRdir N ≤ L.I.pr F.E back (Z i) (Z j)) ∧ (r = i → l ≠ j → scRf N ≤ L.I.pr F.E back (Z i) (Z l)) ∧ (r = k → l = j → scRf N ≤ L.I.pr F.E back (Z k) (Z j))),
+    Uw F L back Z y κ z (Icc L.I.b L.T') i j ≤ tiny L c
+```
