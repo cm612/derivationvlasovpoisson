@@ -1866,3 +1866,6 @@ Both category and random conclusions now require no extra time-measurability pre
 
 ### 2026-12-25 18:35 UTC — W2 Dense: DiagonalRadialDefs
 Isolate the measurable radial envelope and two-particle frame map to separate the cutoff L² estimate from the Fubini assembly. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:39 UTC — W2 Dense: DiagonalCutoffL2
+Bound the square of the genuine regularised J kernel on a retained block by the ordered radial integral and a bounded far/centring term. The geometric two-time integral transfer is explicit. Pinned Lake build and standard-only axiom check passed.
