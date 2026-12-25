@@ -1914,3 +1914,7 @@ The existential norm constant now precedes the quantified parameter space itself
 ### W1 — 2026-12-25 19:52 UTC
 
 The quantitative same-jet Coulomb bound now chooses its constant before the parameter space. Lean checked with only the three standard axioms; nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:54 UTC
+
+Linear norm-one pre/postcomposition on open domains preserves same-order bounds; adding a norm-one kinetic velocity term costs at most one in positive jets. Both lemmas checked. Lean checked with only three standard axioms. Nonlinear parameter headline remains open.
