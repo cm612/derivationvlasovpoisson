@@ -1516,3 +1516,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:58 UTC — exact derivative row rate assembly
 
 `mid_derivative_row_assembly` combines integrable scalar shell rows C₁ J B^d and C₂ J ν³ B^(1+d) with the true pointwise derivative bound D u R₁ + D ν⁻¹ R₂; gives D max(C₁,C₂) J (u B^d + ν² B^(1+d)) and genuine derivative-norm integrability. This avoids losing ν³ or a power of the cutoff. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:00 UTC — derivative shell rows at exact scales
+
+`mid_derivative_shell_rows` combines the exact physical one-time ball/phase-ball estimates into the two integrable shell rows C₁ J B^d and C₂ J ν³ B^(1+d), with C₁,C₂ depending only on the profile constants and α. The closed boundary uses at most J=shellJ(B,c/2)≤shellJ(B,c)+1; no fixed power of N. Strict build and standard axioms. The full instantaneous physical row theorem has hit repeated elaboration timeouts; its mathematical steps are now separately checked, and the exact remaining task is to compose the physical derivative norm with the two scalar shell rows and `mid_derivative_row_assembly`. No unresolved declaration is being committed.
