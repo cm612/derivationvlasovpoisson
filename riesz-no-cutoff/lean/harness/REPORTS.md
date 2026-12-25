@@ -1870,3 +1870,7 @@ Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a 
 ### W1 — 2026-12-25 19:42 UTC
 
 Smooth parameter saturation into any convex open parameter domain, exactly identity near the centre and bounded positive jets. The saturation is used only for existence of local regularity, not quantitative estimates. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
+
+### W1 — 2026-12-25 19:42 UTC
+
+The recursive JetH package implies ordinary C^m regularity and joint continuity of all derivatives. Lean checked; only propext, Classical.choice, Quot.sound. Nonlinear parameter headline remains open.
