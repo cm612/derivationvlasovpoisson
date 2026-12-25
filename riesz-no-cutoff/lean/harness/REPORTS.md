@@ -3210,3 +3210,8 @@ The local L¹ and exterior L∞ errors control the convolution difference agains
 ### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/TVFromSparseAverages
 Summable affinity averages at original sparse counts select a single smooth datum for both total-variation conclusions. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:59 UTC — W2 Part B: VariantSub/JointKernelJets
+A measurable force with weighted convolution bounds gives joint phase-position jets without derivative loss. Pinned Lake build and standard-only axiom check passed.
+
