@@ -1862,3 +1862,7 @@ Weighted Faà di Bruno top-order linear bound preserves exact phase decay via a 
 ### W1 — 2026-12-25 — continuous timed jets for ODE library
 
 `w1_timed_jetH_zero` converts actual joint time-continuous bounded jets into the ODE library JetH at index zero, requiring no spare derivative. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — open-domain timed jet composition
+
+`w1_open_jet_precomp_zero` handles time-dependent joint jets on open domains by composition with a smooth map landing inside, suitable for local fixed-parameter flow regularity. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
