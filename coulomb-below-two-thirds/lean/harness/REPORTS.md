@@ -1980,3 +1980,16 @@ Pinned Lean 4.37.0 / Mathlib b19a33db: the following eight new modules were indi
 - CurShiftFrozenGood: cur_shift_frozen_deriv_eq, cur_frozen_deriv_meas, cur_frozen_good_meas.
 
 The remaining cur_shift proof is the conditional weighted-probe moment and common measurable event, followed by the deterministic sum and union of receiver trims. The nominal h is only an upper bound on b-a; the short-window coarse occupation draft now treats the degenerate interval separately and uses b-a in its Markov estimate. No open statements used by these 16 declarations. No changes to frozen nodes or to other teams' files.
+
+### P — 2026-12-25 10:14 UTC — cur_shift conditional weighted-probe infrastructure
+
+The next 12 modules compile in the pinned environment, strict direct Lean as above. Imported-module `#print axioms` of **all 24 declarations** returned [propext, Classical.choice, Quot.sound], no sorryAx:
+- CurShiftConditionalVolume: curProbeBase, cur_probe_base_split, cur_probe_extend_sub, cur_conditional_volume.
+- CurShiftFrozenVisit / FrozenFamily / PredFamily: cur_frozen_visit_volume, cur_frozen_family_volume, cur_pred_family_volume (current-window conditional quadratic volume, both arrays, arbitrary fixed other offsets).
+- CurShiftWorkShellCap: cur_shift_work_shell_cap (absolute fine shell bound).
+- CurShiftJointMarginal / LocalMean / JointMaps: cur_joint_mark_shift, cur_joint_mark_hat, cur_shift_two_leaf_mean, cur_joint_array_maps, cur_joint_unit (both exact mark/array laws, unit support).
+- CurShiftMomentProduct: cur_shift_moment_product (conditional product moment for nonlocal fine probes and local disjoint residual weights).
+- CurShiftMultMass / LocalKernels: cur_mult_witness_mass, curNearMark, curPhysicalMark, cur_physical_mark_meas, curMultRow, cur_mult_row_eq, cur_mult_row_meas, cur_mult_row_bad_mass (dyadic bad-multiplier witness bound).
+- CurShiftStarTrim: cur_star_trim, cur_ordered_pair_swap (sparse star trimming including third-source incidence and ordered-pair reversal).
+
+Still to check: short coarse envelope (positive interval Markov composition has an elaboration timeout, degenerate interval and occupation mean are proved in the draft); the four kernel means, then concrete fine-family conditional product, confidence event, and final scale assembly. No frozen statements changed.
