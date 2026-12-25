@@ -1316,3 +1316,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:33 UTC — N9 compact-uniform minimum budget
 
 `mid_uniform_cutoff_budget` in MidN9Budget.lean proves from the *frozen* ShellMidScaleData, with one constant and threshold for all z∈K, U≤C N^-δ H and L times the selected actual source norm-scale ≤C N^-δ. The latter includes sqrt(h)r^d in the separate T truncation, so no unproved uniformity or exponent slack. Definitions midSourceB, midSourceT, midChosenSource and theorem strictly compiled; all standard axioms.
+
+### Dot P — 2026-12-25 17:35 UTC — N9 genuinely uniform exponent choice
+
+`mid_uniform_exponent_loss` in MidUniformExponent.lean resolves the subtle point that compact K does not imply continuity or a uniform gap d(z)<1/2. For any η>0 choose one fixed d₀<1/2 with d₀≤2−α, and prove r^{d₀}≤N^η r^{d(z)} uniformly using the polynomial lower bound and eventual r≤1. Thus the fixed-d high moments already checked by IndCMom can be used without a fixed power loss. Strict build, standard axioms.
