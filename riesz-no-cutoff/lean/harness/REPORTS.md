@@ -1584,3 +1584,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:21 UTC — actual joint clamped time centered kernel and derivative
 
 `mid_centered_time_measurable` and `mid_centered_raw_derivative_time_measurable` prove joint time/phase-pair measurability of the actual fixed-launch-law centered annular kernel and its centered raw derivative, using the solved parameterized centering interface. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:23 UTC — actual centered fderiv joint measurability
+
+`mid_actual_centered_time_derivative_measurable` proves actual centered fderiv jointly measurable in clamped time and both marks by the verified physical derivative-under-centering identity. Thus no separate joint regularity hypothesis is needed to integrate the velocity derivative in time. Strict build and standard axioms.
