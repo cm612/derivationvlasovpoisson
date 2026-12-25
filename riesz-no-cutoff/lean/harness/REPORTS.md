@@ -2168,3 +2168,7 @@ mid_N8_conditional_complement transports the normalized subset moment bound to t
 ### Dot P — 2026-12-25 23:09 UTC — N8: physical conditional Riesz discrepancy from all remaining labels
 
 mid_N8_conditional_force_actual specializes the complement estimate to the genuine singular Riesz kernel at any measurable center of the frozen marks. Exact N^(-(1+d)/3) and arbitrary nonnegative coefficient. Uniform in s and centers. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:10 UTC — N8: actual mutual outer force legitimacy and translation invariance
+
+mid_mutual_outer_facts proves measurable, symmetric norm and velocity-translation invariance of the actual sharp outer force, pointwise B^(-2+d) and domination by full Riesz norm. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
