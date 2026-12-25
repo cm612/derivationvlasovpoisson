@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section7.Proofs.ArrRepeatedSum
 public import ChaosF.Section7.Proofs.StgAll
 public import ChaosF.Section7.Proofs.ArrTubesTest
 public import ChaosF.Section7.Proofs.MksAll
@@ -106,8 +107,8 @@ theorem repeated_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a
     OnArray P Bs T pad Cf cf a fun F L back Z _ Λ₁ _ S₀ S => ∀ z ∈ Icc (F.E.ε L.nn) (scRho L.nn),
       ∑ i ∈ S, ∑ j ∈ (S.erase i).filter (fun j => scRdir L.nn ≤ L.I.pr F.E back (Z i) (Z j)), Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * bn F L back Z S₀ i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k ≤ Λ₁ * scTau L.nn ^ 2 ∧
       ∑ i ∈ S, ∑ j ∈ S.erase i, Ww F L back Z (ypos F L back Z) κ z (Icc L.I.b L.T') i j * ∑ k ∈ (S.erase i).erase j, Tw F L back Z (Icc F.α F.θ) i k * (bn F L back Z S₀ i k + bn F L back Z S₀ j k) ≤
-        Λ₁ * (scTau L.nn * (scTau L.nn + scTau L.nn * L.I.h / scRf L.nn)) := by
-  sorry
+        Λ₁ * (scTau L.nn * (scTau L.nn + scTau L.nn * L.I.h / scRf L.nn)) :=
+  ChaosF.Proofs.arr_repeated_sum P hP Bs T pad Cf cf κ a hκ ha
 
 /-- The matrix terms (L7762-7955), light and heavy entries of the step matrix.  It uses the previous sums, applied to the same `S₀`. -/
 theorem matrix_sum (P : Prof) (hP : P.Ok) (Bs : ℕ → ℝ) (T pad Cf cf κ a : ℝ) (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (hκ : 1 ≤ κ) (ha : 0 < a) :
