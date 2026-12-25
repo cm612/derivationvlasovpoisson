@@ -2709,3 +2709,9 @@ The two genuine uncut retained same-group sums have a ξ⁷ times t log m bound 
 ### 2026-12-25 20:02 UTC — W2 Part B: Dense/SparsePhysicalGrid
 The same supported sparse grid eventually resolves any fixed positive time and aperture. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:02 UTC — W2 Part B: InfoGram/LogQuotientMass
+The reference-density mean of the finite log quotient is O(|h|), using the exact equal mass rather than incorrectly setting this mean to zero. Pinned Lake build and standard-only axiom check passed.
+
