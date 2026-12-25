@@ -1208,3 +1208,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The good/bad split uses the deterministic operator estimate, S9 zero-diagonal comparison, and Hölder cancellation on the bad event. Eventual scalar smallness is proved; `hB0`, Wb mean/discrepancy L¹/Lᵖ moments and good-event data remain explicit inputs, not claimed from other jobs.
 - Integrated six modules under `ProofsB/S10/AllR/`, splitting two multi-proof files at checked declaration boundaries. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20293 jobs. All 61 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms.
 - Accepted `smy3c5f4t/m4`. Remaining: r=0 (`m2`) and r=1 (`m3`) mean rows, their moment inputs, S5 variation and S9 velocity-shell expectation.
+
+
+## 2026-12-25 — S10 r=0 mean rows CLOSED conditionally
+
+- Branch/code: `team-b/main` `44b647fe99a7986bb231b6a9548a0163753a6398`.
+- Proved `predictionBStar_W_mean_le` uniformly for both S2 radii, with the exact `C N^η(h²b^(1+d)+N⁻¹)` bound in lintegral and Bochner-integral forms. Specialised to `B1W_mean_proved` and `B0W_mean_proved`, and packaged the four exact fields in `S10RowInputsR0`.
+- Proved `predictionBStar_W_mean_integrable` unconditionally for every `N≥1` and admissible radius. The asymptotic estimate uses `S9JInput` explicitly; no S5 hypothesis is needed at r=0.
+- Integrated twelve modules under `ProofsB/S10/R0/`. Independent clean strict rebuild, production strict build, full `lake build RieszChaos`: 20317 jobs. All 77 declarations audit without `sorryAx`; theorem proofs use exactly the three standard axioms. Five heartbeat overrides are declaration-local 700000.
+- Accepted `smy3c5f4t/m2`. Remaining S10 gap: `B1B0W_mean` (`m3`) and its integrability, moment inputs, S5 variation and S9 velocity-shell expectation.
