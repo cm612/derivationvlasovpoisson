@@ -2116,3 +2116,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:52 UTC — N7 exact associated four-mark product integral
 
 `MidQuadAssocIntegral`: exact associated four-mark product integral; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:53 UTC — N7 all containing-j projections vanish by actual centering
+
+`MidJZeroProjections`: all containing-j projections vanish by actual centering; strict Lean and standard transitive axioms.
