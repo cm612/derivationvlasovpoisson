@@ -360,3 +360,55 @@ C1 handles projected visit durations, C2 encounter geometry, C3 slab capacities,
 Sixteen closures confirmed. No new node closing term. Added Section7/Proofs/PthWorkCore, PthWorkFine, PthWorkKernel, PthWorkMajorant, PthWorkOccupation, PthWorkProfile, PthWorkShell, PthWorkVelocity, PthWorkVisit and Section9/Proofs/LngBInhEncData, LngBInhEncIntegral, LngBInhEncSep. All 31 public declarations checked with only propext, Classical.choice and Quot.sound. No heartbeat changes. The Section 7 check uses the scratch RestartDefs import adjustment as before.
 
 For work_diff the one-sided comparison uses the closer endpoint and the profile integral on a shell is at most 28z/w. For long_inherited each encounter contributes at least one to the signed test integral. No additional open assumptions on these lemmas. The sparse argument still needs Work.FixedUnif. No new statement issue. C1 handles the coefficient comparison, C2 the encounter sum, C3 slab capacities, C4 probe probabilities, C5 variation estimates and C6 the speed scales.
+
+## 2026-12-25 02:06 UTC — work_diff, isolated check only
+
+Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthWorkDiff`. The closing term is `ChaosF.Proofs.pth_work_diff P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. An independent audit checked the frozen signature and the whole scratch PathNodes build. Scratch RestartDefs imports PredDefs in place of PredNodes, and scratch FrozenMeanSwitch imports PredDefs in place of FrozenMeanScoreError. Official build pending. The targeted Lake build stopped at a missing ContactListFinal object in Frame and the ongoing full build also reported a missing Frame object in LongNodes.
+
+Added Section7/Proofs/PthWorkCoef, PthWorkDiff, PthWorkFlow, PthWorkJoin, PthWorkPoint, PthWorkScales, PthWorkScore, PthWorkSlow, PthWorkSum and PthWorkWeight. The work bound has constant 28(8A+4B)H. The two launch margins are 10194η and 311725η. All 44 public work declarations across both batches and the isolated node use only propext, Classical.choice and Quot.sound. PthWorkFlow and PthWorkSlow set backward.isDefEq.respectTransparency false. No heartbeat changes.
+
+Also added Section7/Proofs/ArrProbeDirect applying probe_event_volume directly, and Section9/Proofs/LngBInhEncCentre, LngBInhEncExt, LngBInhEncLevel, LngBInhEncSum. The thirteen public declarations passed the isolated axiom check with the same three axioms. No new statement issue. C1 handles reference projection, C2 encounter pair sums, C3 slab capacities, C4 matching probabilities, C5 variation and C6 the direct force integral.
+
+Orders at 01:58 received before push. Updated total is eighteen nodes wired on main including unclipped and long_score, with long_score still depending on the open uniform work estimate. The path_diff proof is already on this branch, isolated check only. Import `ChaosF.Section7.Proofs.PthPathCompare` and use `ChaosF.Proofs.pth_path_diff P Bs T pad Cf cf χ hP hχ`. The terms for shift_small, coef_change, suffix_regular, step_regular and work_diff are ready for the same check.
+
+## 2026-12-25 02:13 UTC — direct_pair, isolated check only
+
+Eighteen nodes on main per the latest orders. Import `ChaosF.Section7.Proofs.PthDirectPair`. The closing term is `ChaosF.Proofs.pth_direct_pair P Bs T pad Cf cf χ hP hχ`. No extra hypotheses. Independent audit passed for the whole isolated PathNodes file, using PredDefs in place of PredNodes in scratch RestartDefs. Official build pending. At L8300–8334 projection costs 64, the visit window costs 9, and StrongEdges.direct absorbs 576 with c = 1/100. No exceptional pairs are needed.
+
+Added Section7/Proofs/PthDirectForce, PthDirectImpact, PthDirectIntegral, PthDirectPair, PthDirectPoint, PthDirectProjection, PthDirectSum, PthDirectVisit and PthDirectWindow. The 15 public declarations and node use only propext, Classical.choice and Quot.sound. PthDirectIntegral and PthDirectVisit set backward.isDefEq.respectTransparency false. No heartbeat changes.
+
+Added Section9/Proofs/LngBInhSparse, LngBInhEncCount, LngBInhEncPair and LngBInhEncPoint. Nine public declarations passed isolated checks with the same three axioms. The first conjunct of long_inherited takes Work.FixedUnif explicitly. All line-action helpers required here now passed isolated compilation. The full Lake build also reported a missing LnF object in Sparse. No new statement issue. C1 handles long_compare block integration, C2 velocity centres, C3 tube construction, C4 matching probabilities, C5 variation and C6 marking estimates.
+
+## 2026-12-25 02:23 UTC — long_inherited components, isolated check only
+
+No additional node closure. Eighteen on main per orders. The third conclusion follows from `ChaosF.Proofs.lngB_inh_enc_bound hfixed ζ hζ T pad Cf cf r hr` with hfixed of type Work.FixedUnif. The fourth follows from `ChaosF.Proofs.lngB_inh_vel_bound hB ζ hζ T pad Cf cf r hr c₁ hc₁` with hB of type Work.ScoreBumpsUnif. The window estimate retains the nonzero occupation allowance, multiplying κ by the ratio of speeds when changing scale.
+
+Added Section9/Proofs/LngBCompareBlocks, LngBInhEncBound, LngBInhMarkClasses, LngBInhMarkCrowd, LngBInhMarkData, LngBInhMarkFirst, LngBInhMarkScales, LngBInhMarkSetup, LngBInhMarkSmall, LngBInhMarkWindow, LngBInhVelBound, LngBInhVelClaim and LngCShellBox. All 35 public declarations passed the isolated axiom check with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues. C1 handles maximal phase families, C2 phase separation, C3 slab capacities, C4 matching probabilities, C5 variation and C6 the marked count.
+
+## 2026-12-25 02:35 UTC — long_inherited, isolated check only
+
+Eighteen nodes confirmed on main per the latest orders. Import `ChaosF.Section9.Proofs.LngBLongInherited`. The closing term is `ChaosF.Proofs.lngB_long_inherited Work.fixed_bounds_unif Work.signed_score_bumps_unif ζ hζ T pad Cf cf r hr mf c₁ hc₁`. Both uniform work estimates are explicit hypotheses, still open in this checkout. The independent audit passed for all five conclusions and the whole isolated LongNodes file with the two hypotheses. The phase work horizon uses exponent β − 0.240834, at most 0.498166, and the phase count saves N^(-1/80000). The import path via EncCountC and MixedDefs reaches WorkBounds transitively. The proof uses no open result from it implicitly.
+
+Added Section9/Proofs/LngBInhMarkLarge1, LngBInhMarkLarge2, LngBInhMarkTotal, LngBInhPhaseBound, LngBInhPhaseClaim and LngBLongInherited. All ten public declarations and the conditional node use only propext, Classical.choice and Quot.sound. LngBInhMarkLarge2 sets maxHeartbeats locally to 480000. No other heartbeat changes.
+
+Also added Section9/Proofs/LngBCompareAlign, LngBCompareGroup, LngBComparePair, LngBCompareRows and Section7/Proofs/ArrProbeGrid, OutAffineLabelVariation, PthLargeEdge, PthLargeRadius. Seventeen public declarations checked with the same three axioms. PthLargeEdge sets backward.isDefEq.respectTransparency false. No new statement issue. C1 continues the long group bounds, C2 the short-block comparison, C3 shell targets, C4 shifted probes, C5 labelled projections and C6 impact comparison. The full Lake build encountered changed StepNodes and missing PthUnclipped after merging upstream. A fresh build is pending.
+
+A second isolated build with the exact frozen statement and the closing term above passed. Its axiom output contains sorryAx from the two open WorkBounds theorems. With those estimates passed as hypotheses the axiom output is clean.
+
+## 2026-12-25 02:48 UTC — crossing and group contributions, isolated checks only
+
+No additional node closure. Eighteen confirmed on main. Added Section9/Proofs/LngBCompareBlock, LngBCompareCross, LngBCompareExterior, LngBCompareFarCap, LngBCompareLift, LngBCompareLongInside, LngBCompareOldNear, LngBCompareScale, LngBCompareSplit, LngCShellTargets and Section7/Proofs/OutAffineGap, OutAffineRanks, PthLargeSpeed. The 31 public declarations passed isolated compilation and axiom checks with only propext, Classical.choice and Quot.sound. No heartbeat changes or new open hypotheses. No new statement issues. Full build restarted after the dependency changes.
+
+For the reverse comparison the bounded-group virial can use the whole crossing bound per old group since sqrt(q/ε) p ≤ N^(-0.030185). C1 handles that comparison, C2 the forward block bounds, C3 the local tube capacities, C4 shifted probes, C5 convex rank sums and C6 the two-launch price comparison.
+
+### 2026-12-25 02:59 UTC
+
+**Isolated check only** for `long_compare`, conditional on `long_conclusion`. Import `ChaosF.Section9.Proofs.LngBLongCompare` and use `ChaosF.Proofs.lngB_long_compare long_conclusion ζ hζ T pad Cf cf r hr`. An independent auditor checked the statement, the exact universally quantified premise, both estimates, and the whole temporary LongNodes file with that premise explicit. The proof compiled against the refreshed FrameDefs. The whole-file scratch build used the earlier Frame dependency. Full Lake verification pending. Eighteen closures confirmed on main.
+
+Added Section9/Proofs/LngBCompareForward, LngBCompareGain, LngBCompareIntegral, LngBCompareOldInside, LngBComparePoint, LngBCompareReverse, LngBCompareReverseBlock, LngBLongCompare, LngCConclusionBuild, LngCConclusionCore, LngCConclusionDyadic, LngCConclusionHigh, LngCConclusionMarks, and Section7/Proofs/OutAffineConvexRanks. All 18 public declarations and the conditional node checked with only propext, Classical.choice and Quot.sound. No heartbeat changes or new statement issues. C1 bounds the deferred integral by the sum of stopped impulses, C2 counts selected labels on aligned blocks, C3 proves the stopping argument, C4 continues the shifted probe cover, C5 affine variation, C6 the two-launch price comparison.
+
+### 2026-12-25 03:05 UTC
+
+**Isolated check only** for `long_conclusion`. Import `ChaosF.Section9.Proofs.LngCLongConclusion` and use `ChaosF.Proofs.lngC_long_conclusion long_inherited long_push long_moderate ζ hζ T pad Cf cf r hr`. The three indicated statements are explicit hypotheses. The independent auditor checked the exact signatures, the whole temporary LongNodes file, the forest and stopping argument including ties, and the deferred saving min(δ, 1/1000)/2. The conditional node and all 13 public declarations in this batch passed isolated axiom checks with only propext, Classical.choice and Quot.sound. Full Lake build pending. Eighteen closures confirmed on main.
+
+Added Section9/Proofs/LngCConclusionDeferred, LngCConclusionGain, LngCConclusionLow, LngCConclusionScales, LngCConclusionStop, LngCConclusionSum, LngCLongConclusion, LngCPushLevels, LngCPushTime, LngCPushMatch and LngCPushCost. No heartbeat changes or new statement issues. C1 bounds the cost for ForestLists, C2 transfers the partner velocity to launch, C3 groups speeds in a fixed number of intervals to sum the p/logScale cost of PartnerVisit. C4 continues shifted probes, C5 affine variation and C6 the two-launch price comparison.
