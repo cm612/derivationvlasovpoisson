@@ -2256,3 +2256,7 @@ mid_annulus_mean_reg specializes generic fixed-law regularity to the transported
 ### Dot P — 2026-12-25 23:34 UTC — N9: centered annulus regularity for M4
 
 mid_centered_annulus_reg verifies the centered annulus continuity and joint phase derivative continuity. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:34 UTC — N9: vector triangular primitive C1 by scalar components
+
+mid_vector_tri_reg generalizes the checked M4 scalar time integral to Euclidean vector kernels without time differentiability of the integrand. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
