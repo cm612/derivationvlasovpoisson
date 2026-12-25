@@ -1,5 +1,8 @@
 module
 
+public import RieszChaos.ProofsB.GenSupport
+public import RieszChaos.ProofsB.GenPathwise2
+public import RieszChaos.ProofsB.GenSlice
 public import RieszChaos.ProofsB.GaussianFinite
 public import RieszChaos.ProofsB.GaussianLawIdentities
 public import RieszChaos.ProofsB.BackwardAdjointProof
@@ -22,7 +25,7 @@ noncomputable section
 
 /-- A convenient asymptotic fact: `MB * N^{-1/25} (2 N^{1/50} + N^{-1/25})`
 tends to zero. -/
-lemma eventually_close_MB_rho_Y (MB : ℝ) :
+lemma eventually_close_MB_rho_Y_gen (MB : ℝ) :
     ∀ᶠ N : ℕ in atTop,
       MB * (N : ℝ) ^ (-(1 / 25 : ℝ)) *
           (2 * (N : ℝ) ^ (1 / 50 : ℝ) + (N : ℝ) ^ (-(1 / 25 : ℝ))) < 1 / 3 := by
@@ -68,40 +71,108 @@ lemma eventually_close_MB_rho_Y (MB : ℝ) :
   exact htend.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 3))
 
 
-lemma exp_neg_mul_log_eq_rpow {N : ℕ} (hNpos : 0 < (N : ℝ)) (x : ℝ) :
+lemma exp_neg_mul_log_eq_rpow_gen {N : ℕ} (hNpos : 0 < (N : ℝ)) (x : ℝ) :
     Real.exp (-(x * Real.log (N : ℝ))) = (N : ℝ) ^ (-x) := by
   rw [show -(x * Real.log (N : ℝ)) = (-x) * Real.log (N : ℝ) by ring]
   rw [← rpow_eq_exp_log hNpos (-x)]
 
-lemma exp_mul_log_eq_rpow {N : ℕ} (hNpos : 0 < (N : ℝ)) (x : ℝ) :
+lemma exp_mul_log_eq_rpow_gen {N : ℕ} (hNpos : 0 < (N : ℝ)) (x : ℝ) :
     Real.exp (x * Real.log (N : ℝ)) = (N : ℝ) ^ x := by
   rw [← rpow_eq_exp_log hNpos x]
 
+
+lemma eventually_close_MB_rho_Y_quarter_gen (MB : ℝ) :
+    ∀ᶠ N : ℕ in atTop,
+      MB * (N : ℝ) ^ (-(1 / 25 : ℝ)) *
+          (2 * (N : ℝ) ^ (1 / 50 : ℝ) + (N : ℝ) ^ (-(1 / 25 : ℝ))) < 1 / 4 := by
+  have hpow1 : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(1 / 50 : ℝ))) atTop (𝓝 0) := by
+    have h : Tendsto (fun x : ℝ => x ^ (-(1 / 50 : ℝ))) atTop (𝓝 0) := by
+      simpa using tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 50)
+    exact h.comp tendsto_natCast_atTop_atTop
+  have hpow2 : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(2 / 25 : ℝ))) atTop (𝓝 0) := by
+    have h : Tendsto (fun x : ℝ => x ^ (-(2 / 25 : ℝ))) atTop (𝓝 0) := by
+      simpa using tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 2 / 25)
+    exact h.comp tendsto_natCast_atTop_atTop
+  have heq : ∀ᶠ N : ℕ in atTop,
+      MB * (N : ℝ) ^ (-(1 / 25 : ℝ)) *
+          (2 * (N : ℝ) ^ (1 / 50 : ℝ) + (N : ℝ) ^ (-(1 / 25 : ℝ))) =
+        2 * MB * (N : ℝ) ^ (-(1 / 50 : ℝ)) + MB * (N : ℝ) ^ (-(2 / 25 : ℝ)) := by
+    filter_upwards [eventually_ge_atTop (1 : ℕ)] with N hN
+    have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+    have h1 : (N : ℝ) ^ (-(1 / 25 : ℝ)) * (N : ℝ) ^ (1 / 50 : ℝ) =
+        (N : ℝ) ^ (-(1 / 50 : ℝ)) := by
+      rw [← Real.rpow_add hNpos]
+      congr 1; norm_num
+    have h2 : (N : ℝ) ^ (-(1 / 25 : ℝ)) * (N : ℝ) ^ (-(1 / 25 : ℝ)) =
+        (N : ℝ) ^ (-(2 / 25 : ℝ)) := by
+      rw [← Real.rpow_add hNpos]
+      congr 1; norm_num
+    calc MB * (N : ℝ) ^ (-(1 / 25 : ℝ)) *
+          (2 * (N : ℝ) ^ (1 / 50 : ℝ) + (N : ℝ) ^ (-(1 / 25 : ℝ)))
+        = MB * (2 * ((N : ℝ) ^ (-(1 / 25 : ℝ)) * (N : ℝ) ^ (1 / 50 : ℝ)) +
+            ((N : ℝ) ^ (-(1 / 25 : ℝ)) * (N : ℝ) ^ (-(1 / 25 : ℝ)))) := by ring
+      _ = MB * (2 * (N : ℝ) ^ (-(1 / 50 : ℝ)) + (N : ℝ) ^ (-(2 / 25 : ℝ))) := by
+          rw [h1, h2]
+      _ = 2 * MB * (N : ℝ) ^ (-(1 / 50 : ℝ)) + MB * (N : ℝ) ^ (-(2 / 25 : ℝ)) := by ring
+  have htend : Tendsto (fun N : ℕ =>
+      MB * (N : ℝ) ^ (-(1 / 25 : ℝ)) *
+        (2 * (N : ℝ) ^ (1 / 50 : ℝ) + (N : ℝ) ^ (-(1 / 25 : ℝ)))) atTop (𝓝 0) := by
+    have hlim : Tendsto (fun N : ℕ =>
+        2 * MB * (N : ℝ) ^ (-(1 / 50 : ℝ)) + MB * (N : ℝ) ^ (-(2 / 25 : ℝ)))
+        atTop (𝓝 0) := by
+      have h1 := hpow1.const_mul (2 * MB)
+      have h2 := hpow2.const_mul MB
+      simpa using h1.add h2
+    exact hlim.congr' (heq.mono fun N h => h.symm)
+  exact htend.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 4))
+
+
+
 set_option maxHeartbeats 700000 in
-/-- Existence of the finite-horizon constants for the Gaussian headline. -/
-theorem pathLossFiniteBound_gaussian_exists
-    {T : ℝ} {f : ℝ → Phase → ℝ} (hbase : PathLossProfile T f) :
-    ∃ c C tStar : ℝ,
-      0 < c ∧ 0 < C ∧ 0 < tStar ∧ tStar ≤ T ∧
-      ∀ (S : (N : ℕ) → ℝ → Config N → Config N),
-        (∀ N : ℕ, IsRieszParticleFlow 2 (S N)) →
-          PathLossFiniteBound f (fun _ => 0) .gaussian S c C tStar := by
+/-- Generic finite-horizon constant selection: fixed reference law `ref` with
+mixture marginal bound `Mref`, and fixed quadratic-loss constants
+`(cq, Cq, η, Cerr, N0q)` uniform in the one-particle density `W`.
+The returned `(tStar, c, C)` depend only on the non-`W` data. -/
+theorem pathLossFiniteBound_gen_aux
+    {T : ℝ} {f : ℝ → Phase → ℝ} (hbase : PathLossProfile T f)
+    (D : LinearisedPropagatorData 2 T f)
+    [IsProbabilityMeasure (vlasovMeasure f 0)]
+    (Gd : GaussianTubeData D)
+    (ref : PathLossReference) (Mref : ℝ) (hMref : 0 < Mref)
+    (cq Cq η Cerr : ℝ) (N0q : ℕ)
+    (hcq : 0 < cq) (hCq : 0 ≤ Cq) (hη : 0 < η) (hCerr : 0 ≤ Cerr)
+    (hQuad : ∀ W : Phase → ℝ,
+        (ref = .mixture → IsReferenceMixtureDensity W Mref) →
+        Continuous W → (∀ z : Phase, 0 ≤ W z) →
+        ∀ N : ℕ, N0q ≤ N → ∀ τ : ℝ, 0 < τ → τ ≤ min T Gd.tStar →
+        ∀ (l : ℕ) (φ : Fin l → Phase → ℝ)
+          (hφ : ∀ a : Fin l, IsCentredTest (vlasovMeasure f 0) (φ a)),
+          Orthonormal ℝ
+            (fun a : Fin l => centredTestClass (vlasovMeasure f 0) (φ a) (hφ a)) →
+          (∀ a : Fin l, IsCbBound 3 (φ a) (Gd.Cj 3 * (gaussianHeadlineM N : ℝ) ^ 6)) →
+          (l : ℝ) ≤ Gd.C6 * (gaussianHeadlineM N : ℝ) ^ 6 →
+          let B := gaussPLTubeCovMatrix D τ φ hφ
+          let S := gaussPLMatrixEnergy B
+          Gd.c * τ * Real.log (gaussianHeadlineM N : ℝ) ≤ S → 1 ≤ S →
+          (gaussianHeadlineM N : ℝ) ≤ max 2 ((N : ℝ) ^ (1 / 500 : ℝ)) →
+            (referenceLaw f W N ref τ).real
+                {Z : Config N |
+                  gaussPLQuadraticForm B (gaussPLVectorX D.Φ τ φ Z) > 5 * S / 12} +
+              (initialProductLaw (f 0) N).real
+                {Z0 : Config N |
+                  gaussPLQuadraticForm B (gaussPLVectorY D τ φ hφ Z0) < 2 * S / 3} ≤
+            Cq * Real.exp (-(cq * S)) + Cerr * (N : ℝ) ^ (-η)) :
+    ∃ tStar c C : ℝ,
+        0 < tStar ∧ tStar ≤ T ∧ 0 < c ∧ 0 < C ∧
+        ∀ (W : Phase → ℝ),
+          (ref = .mixture → IsReferenceMixtureDensity W Mref) →
+          Continuous W → (∀ z : Phase, 0 ≤ W z) →
+          ∀ (S : (N : ℕ) → ℝ → Config N → Config N),
+            (∀ N : ℕ, IsRieszParticleFlow 2 (S N)) →
+            PathLossFiniteBound f W ref S c C tStar := by
   classical
-  have hα : IsRieszExponent 2 := by
-    unfold IsRieszExponent
-    norm_num
-  obtain ⟨D⟩ := Proofs.exists_linearisedPropagatorData_proof hα hbase.toC2
-  letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
-  have hprobv : IsProbabilityMeasure (vlasovMeasure f 0) :=
-    ProofsB.m3_probabilityMeasure_vlasov_zero hbase
-  letI : IsProbabilityMeasure (vlasovMeasure f 0) := hprobv
-  obtain ⟨Gd⟩ := exists_gaussianTubeData hbase D
   obtain ⟨MT, hMT0, hMT⟩ := Tfam_uniform_bound_gauss D hbase.hT
   obtain ⟨MU, hMU0, hMU⟩ := Ufam_norm_bound_gauss D hbase.hT
-  -- corrected quadratic-loss predicate
-  have hloss := gaussianQuadraticLossBoundCorrected_of_profile hbase D
-    gaussianHeadlineM (Gd.Cj 3) Gd.c Gd.C6
-  rcases hloss with ⟨hprob', hΦeq, cq, Cq, hcq, hCq, hlossbound⟩
   -- backward-test adjoint and pathwise-comparison constant
   let hback0 : GaussianBackwardTestAdjoint D.Φ D :=
     ProofsB.gaussianBackwardTestAdjoint_of_profile hbase D
@@ -115,8 +186,9 @@ theorem pathLossFiniteBound_gaussian_exists
     dsimp [CbPath]
     positivity
   obtain ⟨Cpath, hCpath0, hCpath⟩ :=
-    ProofsB.gaussianPathwiseComparison_pointwise_of_profile
-      (T := T) (f := f) (Φ := D.Φ) hbase D.frame gaussianHeadlineM
+    ProofsB.pathwiseComparison_pointwise_gen
+      (T := T) (f := f) (Φ := D.Φ) hbase D.frame
+      (M0 := Mref) hMref ref gaussianHeadlineM
       (Gd.Cj 3) (1 / 1000 : ℝ) CbPath Gd.C6 hCbPathpos
   let tStar : ℝ := min T Gd.tStar
   have htStar_pos : 0 < tStar := lt_min hbase.hT Gd.htStar
@@ -130,15 +202,22 @@ theorem pathLossFiniteBound_gaussian_exists
     dsimp [MB]
     have := Gd.hc
     positivity
-  let c : ℝ := min (cq * Gd.c / 8000) (1 / (2000 * tStar))
+  let c : ℝ := min (min (cq * Gd.c / 8000) (1 / (2000 * tStar)))
+    (η / (2 * tStar))
   have hcpos : 0 < c := by
     refine lt_min ?_ ?_
-    · have := Gd.hc
-      positivity
+    · refine lt_min ?_ ?_
+      · have := Gd.hc
+        positivity
+      · have := htStar_pos
+        positivity
     · have := htStar_pos
       positivity
-  have hc_le_loss : c ≤ cq * Gd.c / 8000 := min_le_left _ _
-  have hc_le_t : c ≤ 1 / (2000 * tStar) := min_le_right _ _
+  have hc_le_loss : c ≤ cq * Gd.c / 8000 :=
+    le_trans (min_le_left _ _) (min_le_left _ _)
+  have hc_le_t : c ≤ 1 / (2000 * tStar) :=
+    le_trans (min_le_left _ _) (min_le_right _ _)
+  have hc_le_eta : c ≤ η / (2 * tStar) := min_le_right _ _
   have hctStar : c * tStar ≤ 1 / 2000 := by
     have hmul := mul_le_mul_of_nonneg_right hc_le_t htStar_pos.le
     have hsimp : (1 / (2000 * tStar)) * tStar = 1 / 2000 := by
@@ -154,7 +233,7 @@ theorem pathLossFiniteBound_gaussian_exists
   have hSmallArith := eventually_smallTime_arith_headline (K0 := K0) hK0pos
   have hSmallTube := eventually_smallTubeStart_gaussianHeadlineM_le
     (K := K0 / 2) (c := 1) (by positivity) one_pos
-  have hCloseEv := eventually_close_MB_rho_Y MB
+  have hCloseEv := eventually_close_MB_rho_Y_quarter_gen MB
   have hRabsEv := eventually_rpow_mul_log_le_one (δ := δR) hδRpos htStar_pos.le
   have hAllEv : ∀ᶠ N : ℕ in atTop,
       2 ≤ N ∧ Gd.m0 ≤ gaussianHeadlineM N ∧
@@ -166,21 +245,23 @@ theorem pathLossFiniteBound_gaussian_exists
             t * (N : ℝ) ^ (-(1 / 6 : ℝ) + 2 * (1 / 1000 : ℝ) / 3) *
               (Real.log (N : ℝ)) ^ (2 / 3 : ℝ))) ∧
         smallTubeStart (gaussianHeadlineM N) ≤ (K0 / 2) / Real.log (N : ℝ) ∧
-        MB * ρf N * (2 * Yf N + ρf N) < 1 / 3 ∧
+        MB * ρf N * (2 * Yf N + ρf N) < 1 / 4 ∧
         tStar * (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) * (N : ℝ) ^ (-δR) ≤ 1 := by
     filter_upwards [hMfacts, hSmallArith, hSmallTube, hCloseEv, hRabsEv] with N h1 h2 h3 h4 h5
     exact ⟨h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2, by simpa using h3, h4, h5⟩
   obtain ⟨N0, hN0⟩ := Filter.eventually_atTop.mp hAllEv
-  let Ncut : ℕ := max 2 N0
-  have hNcut2 : 2 ≤ Ncut := le_max_left _ _
-  have hNcut0 : N0 ≤ Ncut := le_max_right _ _
+  let Ncut : ℕ := max (max 2 N0) N0q
+  have hNcut2 : 2 ≤ Ncut := by omega
+  have hNcut0 : N0 ≤ Ncut := by omega
+  have hNcutN0q : N0q ≤ Ncut := by omega
   let CY : ℝ := max (PathLossMixture.gaussPLYPolyConst Cb0 (Gd.Cj 3) Gd.C6) 0
   have hCY0 : 0 ≤ CY := le_max_right _ _
-  let C0 : ℝ := 1 + 2 * Cpath + 2 * CY + 4 * Cq + 4
+  let C0 : ℝ := 1 + 2 * Cpath + 2 * CY + 4 * Cq + 4 * Cerr
   have hC0pos : 0 < C0 := by
     have h1 : 0 ≤ 2 * Cpath := by positivity
     have h2 : 0 ≤ 2 * CY := by positivity
     have h3 : 0 ≤ 4 * Cq := by positivity
+    have h4 : 0 ≤ 4 * Cerr := by positivity
     dsimp [C0]
     linarith
   let Csmall : ℝ := Real.exp (c * K0)
@@ -190,8 +271,8 @@ theorem pathLossFiniteBound_gaussian_exists
   have hCgeCsmall : Csmall ≤ C := le_trans (le_max_right _ _) (le_max_left _ _)
   have hCgeCinit : Cinit ≤ C := le_max_right _ _
   have hCpos : 0 < C := lt_of_lt_of_le hC0pos hCgeC0
-  refine ⟨c, C, tStar, hcpos, hCpos, htStar_pos, htStar_le_T, ?_⟩
-  intro S hS N hN t ht0 ht_tStar
+  refine ⟨tStar, c, C, htStar_pos, htStar_le_T, hcpos, hCpos, ?_⟩
+  intro W hW hWc hWnn S hS N hN t ht0 ht_tStar
   let μ0 : Measure (Config N) := initialProductLaw (f 0) N
   haveI hprob0 : IsProbabilityMeasure μ0 :=
     isProbabilityMeasure_initialProductLaw_of_pathLossProfile hbase N
@@ -201,7 +282,7 @@ theorem pathLossFiniteBound_gaussian_exists
     exact_mod_cast (show 1 < N by omega)
   have hlogN_nonneg : 0 ≤ Real.log (N : ℝ) := le_of_lt hlogN_pos
   have hprob_le_one : μ0.real
-      {Z0 : Config N | pathVN (S N) f (fun _ => 0) .gaussian t Z0 <
+      {Z0 : Config N | pathVN (S N) f W ref t Z0 <
         c * t * Real.log (N : ℝ)} ≤ 1 := measureReal_le_one
   by_cases hNlt : N < Ncut
   · -- small `N`: absorb the trivial bound in `C`
@@ -285,17 +366,17 @@ theorem pathLossFiniteBound_gaussian_exists
         have h1 : c * t ≤ c * tStar := mul_le_mul_of_nonneg_left ht_tStar hcpos.le
         linarith [hctStar]
       have htT : t ≤ T := le_trans ht_tStar htStar_le_T
-      have hAvg := pathVN_average_slice_bound (T := T) (f := f) hbase hN
-        (S := S N) (hS N) ht0 htT hcpos hctγ
+      have hAvg := pathVN_average_slice_bound_gen (T := T) (f := f) hbase hN
+        (S := S N) (hS N) hWc hWnn (ref := ref) ht0 htT hcpos hctγ
       let Hset : Set (Config N) :=
         {Z0 : Config N |
-          pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤ (1 / 1000 : ℝ) * Real.log (N : ℝ)}
+          pathVN (S N) f W ref t Z0 ≤ (1 / 1000 : ℝ) * Real.log (N : ℝ)}
       let Slice : ℝ → Set (Config N) := fun τ =>
         {Z0 : Config N |
-          pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤ (1 / 1000 : ℝ) * Real.log (N : ℝ) ∧
-            (pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0) ^ 2 ≤ Mval ^ 2}
+          pathVN (S N) f W ref t Z0 ≤ (1 / 1000 : ℝ) * Real.log (N : ℝ) ∧
+            (pathReferenceRatio (S N) f W ref τ Z0) ^ 2 ≤ Mval ^ 2}
       have hAvg' : μ0.real {Z0 : Config N |
-            pathVN (S N) f (fun _ => 0) .gaussian t Z0 < c * t * Real.log (N : ℝ)} ≤
+            pathVN (S N) f W ref t Z0 < c * t * Real.log (N : ℝ)} ≤
           (4 / t) * ∫ τ in Set.Ioc (t / 2) t, μ0.real (Slice τ) := by
         simpa [μ0, Slice, Mval] using hAvg
       have hρpos : 0 < ρf N := Real.rpow_pos_of_pos hNpos _
@@ -311,7 +392,7 @@ theorem pathLossFiniteBound_gaussian_exists
             (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) / (ρf N) +
           (CY * (gaussianHeadlineM N : ℝ) ^ 18) / (Yf N) ^ 2 +
           Mval * (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-            (N : ℝ) ^ (-(1 / 4 : ℝ)))
+            Cerr * (N : ℝ) ^ (-η))
       have hslice_pointwise : ∀ τ ∈ Set.Ioc (t / 2) t, μ0.real (Slice τ) ≤ Bcommon := by
         intro τ hτ
         have hτpos : 0 < τ := by linarith [ht0, hτ.1]
@@ -383,9 +464,9 @@ theorem pathLossFiniteBound_gaussian_exists
           simpa [MB] using this
         have hclose : MB * ρf N * (2 * Yf N + ρf N) <
             gaussPLMatrixEnergy (gaussPLTubeCovMatrix D τ
-              (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ) / 3 := by
-          have h1 : (1 : ℝ) / 3 ≤ gaussPLMatrixEnergy (gaussPLTubeCovMatrix D τ
-              (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ) / 3 := by
+              (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ) / 4 := by
+          have h1 : (1 : ℝ) / 4 ≤ gaussPLMatrixEnergy (gaussPLTubeCovMatrix D τ
+              (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ) / 4 := by
             linarith [hSge1]
           linarith [hcloseFact]
         -- pathwise integral bound for the chosen backward tests
@@ -426,7 +507,7 @@ theorem pathLossFiniteBound_gaussian_exists
         have hm1nat : 1 ≤ gaussianHeadlineM N := by
           have := gaussianHeadlineM_ge_two N
           omega
-        have hpath_emp := hCpath (S := S) hS N hN t ht0 htT τ hτhalf hτt
+        have hpath_emp := hCpath W hW hWc hWnn (S := S) hS N hN t ht0 htT τ hτhalf hτt
           (gaussianHeadlineFamily Gd N).l (gaussianHeadlineTestFamily Gd N)
           atest hbackatest (gaussianHeadlineFamily Gd N).hl hm1nat hsmallN_arith
         have hae_vec := jointChosenEmpiricalVector_ae_eq_gaussPLVectorY (T := T) (f := f)
@@ -460,7 +541,7 @@ theorem pathLossFiniteBound_gaussian_exists
           rw [hcoord']
         have hPathIntY :
             (∫ Z0 : Config N,
-              (if pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+              (if pathVN (S N) f W ref t Z0 ≤
                   (1 / 1000 : ℝ) * Real.log (N : ℝ)
                 then ∑ b : Fin (gaussianHeadlineFamily Gd N).l,
                   |gaussPLVectorX D.Φ τ (gaussianHeadlineFamily Gd N).φ (S N τ Z0) b -
@@ -472,14 +553,14 @@ theorem pathLossFiniteBound_gaussian_exists
                 (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) := by
           have hcongr_ae :
               (fun Z0 : Config N =>
-                (if pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+                (if pathVN (S N) f W ref t Z0 ≤
                     (1 / 1000 : ℝ) * Real.log (N : ℝ)
                   then ∑ b : Fin (gaussianHeadlineFamily Gd N).l,
                     |gaussPLVectorX D.Φ τ (gaussianHeadlineFamily Gd N).φ (S N τ Z0) b -
                       empiricalField (fun z : Phase => atest b 0 z) Z0|
                   else 0))
               =ᵐ[μ0] fun Z0 : Config N =>
-                (if pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+                (if pathVN (S N) f W ref t Z0 ≤
                     (1 / 1000 : ℝ) * Real.log (N : ℝ)
                   then ∑ b : Fin (gaussianHeadlineFamily Gd N).l,
                     |gaussPLVectorX D.Φ τ (gaussianHeadlineFamily Gd N).φ (S N τ Z0) b -
@@ -487,11 +568,11 @@ theorem pathLossFiniteBound_gaussian_exists
                         (gaussianHeadlineFamily Gd N).hφ Z0 b|
                   else 0) := by
             filter_upwards [hae_sum] with Z0 hZ
-            by_cases hH : pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+            by_cases hH : pathVN (S N) f W ref t Z0 ≤
                 (1 / 1000 : ℝ) * Real.log (N : ℝ) <;> simp [hH, hZ]
           have hEq := integral_congr_ae (μ := μ0) hcongr_ae
           have hEq' : (∫ Z0 : Config N,
-                (if pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+                (if pathVN (S N) f W ref t Z0 ≤
                     (1 / 1000 : ℝ) * Real.log (N : ℝ)
                   then ∑ b : Fin (gaussianHeadlineFamily Gd N).l,
                     |gaussPLVectorX D.Φ τ (gaussianHeadlineFamily Gd N).φ (S N τ Z0) b -
@@ -499,7 +580,7 @@ theorem pathLossFiniteBound_gaussian_exists
                         (gaussianHeadlineFamily Gd N).hφ Z0 b|
                   else 0) ∂(initialProductLaw (f 0) N)) =
               ∫ Z0 : Config N,
-                (if pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+                (if pathVN (S N) f W ref t Z0 ≤
                     (1 / 1000 : ℝ) * Real.log (N : ℝ)
                   then ∑ b : Fin (gaussianHeadlineFamily Gd N).l,
                     |gaussPLVectorX D.Φ τ (gaussianHeadlineFamily Gd N).φ (S N τ Z0) b -
@@ -511,16 +592,18 @@ theorem pathLossFiniteBound_gaussian_exists
         -- corrected quadratic-loss bound at this `τ`
         have hmMax' : (gaussianHeadlineM N : ℝ) ≤ max 2 ((N : ℝ) ^ (1 / 500 : ℝ)) :=
           le_trans hmMax (le_max_right _ _)
-        have hQuad := hlossbound N hN τ hτpos hτT
+        have hQuadτ := hQuad W hW hWc hWnn N (le_trans hNcutN0q hNge) τ hτpos (le_trans hτt ht_tStar)
           (gaussianHeadlineFamily Gd N).l (gaussianHeadlineFamily Gd N).φ
           (gaussianHeadlineFamily Gd N).hφ (gaussianHeadlineFamily Gd N).horth
           (gaussianHeadlineFamily Gd N).hCb3 (gaussianHeadlineFamily Gd N).hl
           hlowτ' hSge1 hmMax'
-        have hslice_bound := finite_slice_bound (T := T) (f := f) hbase D (Gd := Gd)
-          hback0 hN (S := S N) (hS N) (t := t) (τ := τ) (M := Mval)
+        have hslice_bound := pathLoss_finiteSliceBound_gen (T := T) (f := f) hbase D (Gd := Gd)
+          hback0 hN (S := S N) (hS N) hWc hWnn (ref := ref) (Mref := Mref) hW
+          (t := t) (τ := τ) (M := Mval)
           (ρ := ρf N) (Yb := Yf N) (Cpath := Cpath) (Cq := Cq) (cq := cq) (MB := MB)
+          (err := Cerr * (N : ℝ) ^ (-η))
           ht0 htT hτhalf hτt hMpos hMge1 hρpos hYbpos hMB0 hCpath0 hCq hcq
-          hSge1 hBnorm hclose hPathIntY hQuad
+          hSge1 hBnorm hclose hPathIntY hQuadτ
         have hExpLe : Real.exp (-(cq * gaussPLMatrixEnergy (gaussPLTubeCovMatrix D τ
               (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ))) ≤
             Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) := by
@@ -529,9 +612,9 @@ theorem pathLossFiniteBound_gaussian_exists
           linarith
         have hthird_le : Mval * (Cq * Real.exp (-(cq * gaussPLMatrixEnergy
               (gaussPLTubeCovMatrix D τ (gaussianHeadlineFamily Gd N).φ
-                (gaussianHeadlineFamily Gd N).hφ))) + (N : ℝ) ^ (-(1 / 4 : ℝ))) ≤
+                (gaussianHeadlineFamily Gd N).hφ))) + Cerr * (N : ℝ) ^ (-η)) ≤
             Mval * (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-              (N : ℝ) ^ (-(1 / 4 : ℝ))) := by
+              Cerr * (N : ℝ) ^ (-η)) := by
           refine mul_le_mul_of_nonneg_left ?_ (le_of_lt hMpos)
           have h1 : Cq * Real.exp (-(cq * gaussPLMatrixEnergy (gaussPLTubeCovMatrix D τ
                 (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ))) ≤
@@ -551,23 +634,22 @@ theorem pathLossFiniteBound_gaussian_exists
       haveI : IsFiniteMeasure μI := by infer_instance
       let Gmfun : ℝ → Config N → ℝ := fun τ Z0 =>
         if Z0 ∈ Hset ∧
-            (ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) (τ, Z0)) ^ 2 ≤ Mval ^ 2
+            (ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref (τ, Z0)) ^ 2 ≤ Mval ^ 2
         then (1 : ℝ) else 0
       have hHmeas : MeasurableSet Hset := by
         have hle : MeasurableSet {Z0 : Config N |
-            pathVN (S N) f (fun _ => 0) .gaussian t Z0 ≤
+            pathVN (S N) f W ref t Z0 ≤
               (1 / 1000 : ℝ) * Real.log (N : ℝ)} :=
-          measurableSet_le (measurable_pathVN_of_profile hbase continuous_const
-            (fun _ => le_rfl) hN (hS N) htT) measurable_const
+          measurableSet_le (measurable_pathVN_of_profile hbase hWc hWnn hN (hS N) htT) measurable_const
         simpa [Hset] using hle
       have hg_meas : Measurable (fun p : ℝ × Config N =>
-          ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) p) :=
-        ProofsB.m3p_measurable_pathReferenceRatio_gaussian_joint (T := T) (f := f) hbase (hS N)
+          ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref p) :=
+        ProofsB.measurable_refPathRatioJoint (T := T) (f := f) hbase hWc (hS N) ref
       have hGm_joint : Measurable (fun p : ℝ × Config N => Gmfun p.1 p.2) := by
         have hHcomp : MeasurableSet {p : ℝ × Config N | p.2 ∈ Hset} :=
           hHmeas.preimage measurable_snd
         have hcond : MeasurableSet {p : ℝ × Config N |
-            p.2 ∈ Hset ∧ (ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) p) ^ 2 ≤ Mval ^ 2} :=
+            p.2 ∈ Hset ∧ (ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref p) ^ 2 ≤ Mval ^ 2} :=
           hHcomp.inter (measurableSet_le (hg_meas.pow measurable_const) measurable_const)
         exact Measurable.ite hcond measurable_const measurable_const
       have hGm_int : Integrable (Function.uncurry (fun (Z0 : Config N) (τ : ℝ) => Gmfun τ Z0))
@@ -592,8 +674,8 @@ theorem pathLossFiniteBound_gaussian_exists
         intro s hs
         exact ⟨by linarith [ht0, hs.1], by linarith [hs.2, htT, hbase.hT]⟩
       have hgm_eq : ∀ᵐ Z0 ∂μ0, ∀ τ ∈ Set.Ioc (t / 2) t,
-          ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) (τ, Z0) =
-            pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0 := by
+          ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref (τ, Z0) =
+            pathReferenceRatio (S N) f W ref τ Z0 := by
         have hae : ∀ᵐ Z0 ∂μ0, Z0 ∉ collisionSet N := by
           rw [ae_iff]
           simpa using hnull
@@ -601,7 +683,7 @@ theorem pathLossFiniteBound_gaussian_exists
         have hτIoc : τ ∈ Set.Ioc (0 : ℝ) (T + 1) := hIoc_sub hτ
         have hmod : ProofsB.m3pFlowMod (S N) τ Z0 = S N τ Z0 := by
           simp [ProofsB.m3pFlowMod, hZ0]
-        dsimp [ProofsB.m3pPathRatioJoint]
+        dsimp [ProofsB.refPathRatioJoint]
         rw [if_pos hτIoc]
         unfold pathReferenceRatio
         rw [hmod]
@@ -615,18 +697,18 @@ theorem pathLossFiniteBound_gaussian_exists
           refine ⟨le_rfl, ?_⟩
           linarith [hbase.hT]
         have hfτmeas : Measurable (f τ) := hbase.measurable_of_mem hτprof
-        have hqmeas : Measurable (referenceOneParticleDensity f (fun _ => 0) N .gaussian τ) :=
-          measurable_referenceOneParticleDensity hfτmeas continuous_const
+        have hqmeas : Measurable (referenceOneParticleDensity f W N ref τ) :=
+          measurable_referenceOneParticleDensity hfτmeas hWc
         have hRmeas : Measurable (fun Z0 : Config N =>
-            pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0) :=
+            pathReferenceRatio (S N) f W ref τ Z0) :=
           measurable_pathReferenceRatio (hS N)
             (hbase.measurable_of_mem h0mem) hqmeas
         have hBmeas : MeasurableSet (Slice τ) := by
           have hcond : MeasurableSet {Z0 : Config N |
-              (pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0) ^ 2 ≤ Mval ^ 2} :=
+              (pathReferenceRatio (S N) f W ref τ Z0) ^ 2 ≤ Mval ^ 2} :=
             measurableSet_le (hRmeas.pow measurable_const) measurable_const
           have hset : Slice τ = Hset ∩ {Z0 : Config N |
-              (pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0) ^ 2 ≤ Mval ^ 2} := by
+              (pathReferenceRatio (S N) f W ref τ Z0) ^ 2 ≤ Mval ^ 2} := by
             ext Z0
             simp [Slice, Hset]
           rw [hset]
@@ -637,14 +719,14 @@ theorem pathLossFiniteBound_gaussian_exists
           have hτ_eq := hZ τ hτ
           dsimp [Gmfun]
           by_cases hc : Z0 ∈ Hset ∧
-              (pathReferenceRatio (S N) f (fun _ => 0) .gaussian τ Z0) ^ 2 ≤ Mval ^ 2
+              (pathReferenceRatio (S N) f W ref τ Z0) ^ 2 ≤ Mval ^ 2
           · have hc' : Z0 ∈ Hset ∧
-                (ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) (τ, Z0)) ^ 2 ≤ Mval ^ 2 := by
+                (ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref (τ, Z0)) ^ 2 ≤ Mval ^ 2 := by
               rwa [hτ_eq]
             have hmem : Z0 ∈ Slice τ := by simpa [Slice, Hset] using hc
             simp [hc, hc', Set.indicator, hmem]
           · have hc' : ¬ (Z0 ∈ Hset ∧
-                (ProofsB.m3pPathRatioJoint (T := T) (f := f) (S N) (τ, Z0)) ^ 2 ≤ Mval ^ 2) := by
+                (ProofsB.refPathRatioJoint (T := T) (f := f) (S N) W ref (τ, Z0)) ^ 2 ≤ Mval ^ 2) := by
               rwa [hτ_eq]
             have hmem : Z0 ∉ Slice τ := by simpa [Slice, Hset] using hc
             simp [hc, hc', Set.indicator, hmem]
@@ -684,10 +766,10 @@ theorem pathLossFiniteBound_gaussian_exists
             ≤ ∫ τ in Set.Ioc (t / 2) t, Bcommon := hInt_le
           _ = (t / 2) * Bcommon := hInt_const
       have hMainBound : μ0.real {Z0 : Config N |
-            pathVN (S N) f (fun _ => 0) .gaussian t Z0 < c * t * Real.log (N : ℝ)} ≤
+            pathVN (S N) f W ref t Z0 < c * t * Real.log (N : ℝ)} ≤
           2 * Bcommon := by
         calc μ0.real {Z0 : Config N |
-              pathVN (S N) f (fun _ => 0) .gaussian t Z0 < c * t * Real.log (N : ℝ)}
+              pathVN (S N) f W ref t Z0 < c * t * Real.log (N : ℝ)}
             ≤ (4 / t) * ∫ τ in Set.Ioc (t / 2) t, μ0.real (Slice τ) := hAvg'
           _ ≤ (4 / t) * ((t / 2) * Bcommon) :=
               mul_le_mul_of_nonneg_left hInt_slice_bound (by positivity)
@@ -700,6 +782,14 @@ theorem pathLossFiniteBound_gaussian_exists
       have hct_le : c * t ≤ 1 / 2000 :=
         le_trans (mul_le_mul_of_nonneg_left ht_tStar hcpos.le) hctStar
       have hct_le_gamma : c * t ≤ 1 / 1000 := by linarith
+      have hct_le_eta : 2 * (c * t) ≤ η := by
+        have h1 : c * t ≤ (η / (2 * tStar)) * t :=
+          mul_le_mul_of_nonneg_right hc_le_eta ht0.le
+        have h2 : (η / (2 * tStar)) * t ≤ (η / (2 * tStar)) * tStar :=
+          mul_le_mul_of_nonneg_left ht_tStar (by positivity)
+        have h3 : (η / (2 * tStar)) * tStar = η / 2 := by
+          field_simp [htStar_pos.ne']
+        linarith
       have hm10_le : ((gaussianHeadlineM N : ℝ)) ^ 10 ≤ (N : ℝ) ^ (1 / 50 : ℝ) := by
         have hbase_nn : 0 ≤ (gaussianHeadlineM N : ℝ) := Nat.cast_nonneg _
         have hpow := pow_le_pow_left₀ hbase_nn hmMax 10
@@ -837,14 +927,14 @@ theorem pathLossFiniteBound_gaussian_exists
         exact mul_le_mul_of_nonneg_left (hprod_le.trans hsmall_le) hCY0
       have hT3_le :
           Mval * (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-              (N : ℝ) ^ (-(1 / 4 : ℝ))) ≤
-            (2 * Cq + 2) * (N : ℝ) ^ (-(c * t)) := by
+              Cerr * (N : ℝ) ^ (-η)) ≤
+            (2 * Cq + 2 * Cerr) * (N : ℝ) ^ (-(c * t)) := by
         let D : ℝ := cq * Gd.c / 2000
         have hDge : 4 * c ≤ D := by
           dsimp [D]
           linarith [hc_le_loss]
         have hexp1 : Real.exp (c * t * Real.log (N : ℝ)) =
-            (N : ℝ) ^ (c * t) := exp_mul_log_eq_rpow hNpos (c * t)
+            (N : ℝ) ^ (c * t) := exp_mul_log_eq_rpow_gen hNpos (c * t)
         have hloss_exp :
             Real.exp (c * t * Real.log (N : ℝ)) *
                 Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) ≤
@@ -863,65 +953,66 @@ theorem pathLossFiniteBound_gaussian_exists
           have := Real.exp_le_exp.mpr hExpLe
           calc Real.exp (c * t * Real.log (N : ℝ) + -(D * (t * Real.log (N : ℝ))))
               ≤ Real.exp (-(c * t * Real.log (N : ℝ))) := this
-            _ = (N : ℝ) ^ (-(c * t)) := exp_neg_mul_log_eq_rpow hNpos (c * t)
+            _ = (N : ℝ) ^ (-(c * t)) := exp_neg_mul_log_eq_rpow_gen hNpos (c * t)
         have hNterm :
-            Real.exp (c * t * Real.log (N : ℝ)) * (N : ℝ) ^ (-(1 / 4 : ℝ)) ≤
+            Real.exp (c * t * Real.log (N : ℝ)) * (N : ℝ) ^ (-η) ≤
               (N : ℝ) ^ (-(c * t)) := by
           rw [hexp1]
-          calc (N : ℝ) ^ (c * t) * (N : ℝ) ^ (-(1 / 4 : ℝ))
-              = (N : ℝ) ^ (c * t + -(1 / 4 : ℝ)) := by rw [Real.rpow_add hNpos]
+          calc (N : ℝ) ^ (c * t) * (N : ℝ) ^ (-η)
+              = (N : ℝ) ^ (c * t + -η) := by rw [Real.rpow_add hNpos]
             _ ≤ (N : ℝ) ^ (-(c * t)) := by
                 refine Real.rpow_le_rpow_of_exponent_le hNge1 ?_
-                have hct := hct_le
+                have hct := hct_le_eta
                 linarith
         have hMval_eq : Mval = 2 * Real.exp (c * t * Real.log (N : ℝ)) := rfl
         rw [hMval_eq]
         have hdist : 2 * Real.exp (c * t * Real.log (N : ℝ)) *
               (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-                (N : ℝ) ^ (-(1 / 4 : ℝ))) =
+                Cerr * (N : ℝ) ^ (-η)) =
             (2 * Cq) * (Real.exp (c * t * Real.log (N : ℝ)) *
                 Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000)))) +
-              (2 : ℝ) * (Real.exp (c * t * Real.log (N : ℝ)) *
-                (N : ℝ) ^ (-(1 / 4 : ℝ))) := by ring
+              (2 * Cerr) * (Real.exp (c * t * Real.log (N : ℝ)) *
+                (N : ℝ) ^ (-η)) := by ring
         rw [hdist]
         calc (2 * Cq) * (Real.exp (c * t * Real.log (N : ℝ)) *
                 Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000)))) +
-              (2 : ℝ) * (Real.exp (c * t * Real.log (N : ℝ)) *
-                (N : ℝ) ^ (-(1 / 4 : ℝ)))
-            ≤ (2 * Cq) * (N : ℝ) ^ (-(c * t)) + (2 : ℝ) * (N : ℝ) ^ (-(c * t)) := by
+              (2 * Cerr) * (Real.exp (c * t * Real.log (N : ℝ)) *
+                (N : ℝ) ^ (-η))
+            ≤ (2 * Cq) * (N : ℝ) ^ (-(c * t)) + (2 * Cerr) * (N : ℝ) ^ (-(c * t)) := by
               have h2Cq : 0 ≤ 2 * Cq := by positivity
+              have h2Cerr : 0 ≤ 2 * Cerr := by positivity
               exact add_le_add (mul_le_mul_of_nonneg_left hloss_exp h2Cq)
-                (mul_le_mul_of_nonneg_left hNterm (by norm_num))
-          _ = (2 * Cq + 2) * (N : ℝ) ^ (-(c * t)) := by ring
+                (mul_le_mul_of_nonneg_left hNterm h2Cerr)
+          _ = (2 * Cq + 2 * Cerr) * (N : ℝ) ^ (-(c * t)) := by ring
       have hTwoB : 2 * Bcommon ≤ C * Real.exp (-(c * t * Real.log (N : ℝ))) := by
         have hExpEq : Real.exp (-(c * t * Real.log (N : ℝ))) = (N : ℝ) ^ (-(c * t)) :=
-          exp_neg_mul_log_eq_rpow hNpos (c * t)
+          exp_neg_mul_log_eq_rpow_gen hNpos (c * t)
         rw [hExpEq]
         dsimp [Bcommon]
-        have hC0le : 2 * Cpath + 2 * CY + (4 * Cq + 4) ≤ C0 := by
+        have hC0le : 2 * Cpath + 2 * CY + (4 * Cq + 4 * Cerr) ≤ C0 := by
           dsimp [C0]
           linarith
         have h1 := mul_le_mul_of_nonneg_left hT1_le (by norm_num : (0 : ℝ) ≤ 2)
         have h2 := mul_le_mul_of_nonneg_left hT2_le (by norm_num : (0 : ℝ) ≤ 2)
         have h3 := mul_le_mul_of_nonneg_left hT3_le (by norm_num : (0 : ℝ) ≤ 2)
-        have h3' : 2 * ((2 * Cq + 2) * (N : ℝ) ^ (-(c * t))) =
-            (4 * Cq + 4) * (N : ℝ) ^ (-(c * t)) := by ring
+        have h3' : 2 * ((2 * Cq + 2 * Cerr) * (N : ℝ) ^ (-(c * t))) =
+            (4 * Cq + 4 * Cerr) * (N : ℝ) ^ (-(c * t)) := by ring
         calc 2 * (Cpath * t * (gaussianHeadlineM N : ℝ) ^ 10 *
               (N : ℝ) ^ (-(1 / 6 : ℝ) + 2 * (1 / 1000 : ℝ) / 3) *
               (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) / (ρf N) +
             (CY * (gaussianHeadlineM N : ℝ) ^ 18) / (Yf N) ^ 2 +
             Mval * (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-              (N : ℝ) ^ (-(1 / 4 : ℝ))))
+              Cerr * (N : ℝ) ^ (-η)))
             = 2 * (Cpath * t * (gaussianHeadlineM N : ℝ) ^ 10 *
                 (N : ℝ) ^ (-(1 / 6 : ℝ) + 2 * (1 / 1000 : ℝ) / 3) *
                 (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) / (ρf N)) +
               2 * ((CY * (gaussianHeadlineM N : ℝ) ^ 18) / (Yf N) ^ 2) +
               2 * (Mval * (Cq * Real.exp (-(cq * (Gd.c * t * Real.log (N : ℝ) / 2000))) +
-                (N : ℝ) ^ (-(1 / 4 : ℝ)))) := by ring
+                Cerr * (N : ℝ) ^ (-η))) := by ring
           _ ≤ 2 * (Cpath * (N : ℝ) ^ (-(c * t))) + 2 * (CY * (N : ℝ) ^ (-(c * t))) +
-              (4 * Cq + 4) * (N : ℝ) ^ (-(c * t)) := by
+              (4 * Cq + 4 * Cerr) * (N : ℝ) ^ (-(c * t)) := by
               linarith [h1, h2, h3, h3']
-          _ = (2 * Cpath + 2 * CY + (4 * Cq + 4)) * (N : ℝ) ^ (-(c * t)) := by ring
+          _ = (2 * Cpath + 2 * CY + (4 * Cq + 4 * Cerr)) * (N : ℝ) ^ (-(c * t)) := by ring
           _ ≤ C0 * (N : ℝ) ^ (-(c * t)) := by
               exact mul_le_mul_of_nonneg_right hC0le (Real.rpow_nonneg hNpos.le _)
           _ ≤ C * (N : ℝ) ^ (-(c * t)) := by

@@ -1,9 +1,14 @@
 module
 
-public import RieszChaos.ProofsB.GaussianLiminfDefs
+public import RieszChaos.ProofsB.GenLiminfDefs
+public import RieszChaos.ProofsB.GenGaussCLT
+public import RieszChaos.ProofsB.CLTGeneral
 
 /-!
-# Common finite-scale liminf analysis for the Gaussian path-loss theorem
+# Generic common finite-scale `liminf` analysis
+
+Reference-law generic version of `GaussianLiminfCommon.gaussian_liminf_common_gen`.
+The `genLimDX` limit is taken as the explicit M4 input `hCLT`.
 -/
 
 set_option linter.style.haveILetI false
@@ -18,16 +23,19 @@ namespace RieszChaos
 noncomputable section
 
 set_option maxHeartbeats 700000 in
-/-- Common `liminf` data at a finite scale `L > 0`: CLT limits at the fixed
-thresholds `xp = A + u/(2A)` and `ym = A - u/(2A)`, together with a
-vanishing bad-probability bound which transfers `E_Y` to `D_X` on the good
-path event. -/
-lemma gaussian_liminf_common
+/-- Generic common `liminf` data at a finite scale `L > 0`, for an arbitrary
+reference law and one-particle density `W`, taking the M4 CLT-transfer input
+as an explicit hypothesis. -/
+lemma liminfCommon_gen
     {T : ℝ} {f : ℝ → Phase → ℝ} (hbase : PathLossProfile T f)
     (D : LinearisedPropagatorData 2 T f)
     [IsProbabilityMeasure (vlasovMeasure f 0)]
     (Gd : GaussianTubeData D)
     (hback0 : GaussianBackwardTestAdjoint D.Φ D)
+    {W : Phase → ℝ} (hWc : Continuous W) (hWnn : ∀ z : Phase, 0 ≤ W z)
+    {ref : PathLossReference} {Mref : ℝ} (hMref : 0 < Mref)
+    (hW : ref = .mixture → IsReferenceMixtureDensity W Mref)
+    (hCLT : RefLiminfCLTInput (f := f) D Gd ref W)
     {S : (N : ℕ) → ℝ → Config N → Config N}
     (hS : ∀ N : ℕ, IsRieszParticleFlow 2 (S N))
     {tSeq : ℕ → ℝ} (htpos : ∀ N : ℕ, 0 < tSeq N)
@@ -35,35 +43,35 @@ lemma gaussian_liminf_common
     {L : ℝ} (hL : 0 < L)
     (hLt : ∀ᶠ N : ℕ in atTop, L / 2 ≤ tSeq N * Real.log (N : ℝ))
     {u : ℝ} (hu : 0 ≤ u) :
-    let A : ℝ := gaussLimThr Gd.c L
+    let A : ℝ := genLimThr Gd.c L
     let xp : ℝ := A + u / (2 * A)
     let ym : ℝ := A - u / (2 * A)
     ∃ bad : ℕ → ℝ, Tendsto bad atTop (𝓝 0) ∧
       Tendsto (fun N : ℕ =>
-        (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
-          (gaussLimDX D Gd tSeq xp N))
+        (referenceLaw f W N ref (tSeq N)).real
+          (genLimDX D Gd tSeq xp N))
         atTop (𝓝 (standardNormalCDF (-xp))) ∧
       Tendsto (fun N : ℕ =>
         (initialProductLaw (f 0) N).real
-          (gaussLimEY D Gd tSeq ym N))
+          (genLimEY D Gd tSeq ym N))
         atTop (𝓝 (standardNormalCDF ym)) ∧
       ∀ᶠ N : ℕ in atTop,
         (initialProductLaw (f 0) N).real
-          (gaussLimEY D Gd tSeq ym N ∩ (gaussLimH (f := f) S tSeq N) ∩
-            {Z0 : Config N | S N (tSeq N) Z0 ∉ gaussLimDX D Gd tSeq xp N}) ≤
+          (genLimEY D Gd tSeq ym N ∩ (liminfH f W ref S tSeq N) ∩
+            {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N}) ≤
           bad N := by
   classical
   letI : IsFiniteMeasure (vlasovMeasure f 0) := D.finiteMeasure
   intro A xp ym
-  let a : ℝ := gaussLimA Gd.c
+  let a : ℝ := genLimA Gd.c
   have hapos : 0 < a := by
-    dsimp [a, gaussLimA]
+    dsimp [a, genLimA]
     exact Real.sqrt_pos.mpr (by have := Gd.hc; positivity)
   have hApos : 0 < A := by
-    dsimp [A, gaussLimThr]
+    dsimp [A, genLimThr]
     exact mul_pos hapos (Real.sqrt_pos.mpr hL)
   have hA2 : A ^ 2 = Gd.c * L / 64000 := by
-    dsimp [A, gaussLimThr, gaussLimA]
+    dsimp [A, genLimThr, genLimA]
     rw [mul_pow, Real.sq_sqrt (by have := Gd.hc; positivity : 0 ≤ Gd.c / 64000),
       Real.sq_sqrt hL.le]
     ring
@@ -107,8 +115,9 @@ lemma gaussian_liminf_common
     have h1 : 0 < Gd.Cj 1 := Gd.hCj 1
     dsimp [CbPath]; positivity
   obtain ⟨Cpath, hCpath0, hCpath⟩ :=
-    ProofsB.gaussianPathwiseComparison_pointwise_of_profile
-      (T := T) (f := f) (Φ := D.Φ) hbase D.frame gaussianHeadlineM
+    ProofsB.pathwiseComparison_pointwise_gen
+      (T := T) (f := f) (Φ := D.Φ) hbase D.frame
+      (M0 := Mref) hMref ref gaussianHeadlineM
       (Gd.Cj 3) (1 / 1000 : ℝ) CbPath Gd.C6 hCbPathpos
   let CY : ℝ := max (PathLossMixture.gaussPLYPolyConst Cb0 (Gd.Cj 3) Gd.C6) 0
   have hCY0 : 0 ≤ CY := le_max_right _ _
@@ -132,7 +141,7 @@ lemma gaussian_liminf_common
     filter_upwards [h] with N hN
     exact hN
   have hA2pos8 : 0 < 8 * A ^ 2 := by positivity
-  have hCloseScaled := eventually_close_MB_rho_Y (MB / (8 * A ^ 2))
+  have hCloseScaled := eventually_close_MB_rho_Y_gen (MB / (8 * A ^ 2))
   let δ0 : ℝ := 1 / 6 - 2 * (1 / 1000 : ℝ) / 3 - 1 / 50 - 1 / 25
   have hδ0pos : 0 < δ0 := by dsimp [δ0]; norm_num
   have hAllEv : ∀ᶠ N : ℕ in atTop,
@@ -171,7 +180,7 @@ lemma gaussian_liminf_common
       by simpa [mN] using h2.2, by simpa [mN] using h3, hstart, h5, h6, h7, hclose'⟩
   obtain ⟨N0, hN0⟩ := Filter.eventually_atTop.mp hAllEv
   -- tube lower bound
-  have hS0le : ∀ᶠ N : ℕ in atTop, Gd.c * L / 2000 ≤ gaussLimS D Gd tSeq N := by
+  have hS0le : ∀ᶠ N : ℕ in atTop, Gd.c * L / 2000 ≤ genLimS D Gd tSeq N := by
     filter_upwards [hAllEv] with N hN
     rcases hN with ⟨hN2, hm0, hlogm, hmMax, hlogpos, htge, hsmallTime,
       hsmallTube, hstart, hτT, hτGd, hτStar, hclose⟩
@@ -210,7 +219,7 @@ lemma gaussian_liminf_common
           (gaussianHeadlineFamily Gd N).hφ) := by
       refine le_trans h3 ?_
       simpa [mul_assoc] using hlow'
-    have hEqS : gaussLimS D Gd tSeq N = gaussPLMatrixEnergy
+    have hEqS : genLimS D Gd tSeq N = gaussPLMatrixEnergy
         (gaussPLTubeCovMatrix D (tSeq N) (gaussianHeadlineFamily Gd N).φ
           (gaussianHeadlineFamily Gd N).hφ) := rfl
     rw [hEqS]
@@ -238,94 +247,36 @@ lemma gaussian_liminf_common
       nlinarith [hmMax, hpow1]
     exact ⟨by linarith, hle⟩
   -- CLT limits
-  have hS0le' : ∀ᶠ N : ℕ in atTop, S0 ≤ gaussLimS D Gd tSeq N := by
+  have hS0le' : ∀ᶠ N : ℕ in atTop, S0 ≤ genLimS D Gd tSeq N := by
     have hS0small : S0 ≤ Gd.c * L / 2000 := by
       dsimp [S0]
       have hc := Gd.hc
       nlinarith [hL]
     filter_upwards [hS0le] with N hN
     exact le_trans hS0small hN
-  have hCLTX := PathLossMixture.gaussianQuadraticCLTX_general (D := D) hbase.hT
-    (m := mN) (C3 := Gd.Cj 3) (C6 := Gd.C6) (le_of_lt (Gd.hCj 3))
-    (le_of_lt Gd.hC6) tSeq l φ hφ horth hCb hml hτ_event htend hm_event
-    S0 hS0pos hS0le' xp
   have hCLTY := PathLossMixture.gaussianQuadraticCLTY_general (D := D) hbase.hT
     (Φ := D.Φ) (hback := hback0) (m := mN) (C3 := Gd.Cj 3) (C6 := Gd.C6)
     (le_of_lt (Gd.hCj 3)) (le_of_lt Gd.hC6) tSeq l φ hφ horth hCb hml
     hτ_event htend hm_event S0 hS0pos hS0le' (-ym)
   -- limit of `Q(D_X)`
   have hDX_lim : Tendsto (fun N : ℕ =>
-      (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
-        (gaussLimDX D Gd tSeq xp N))
-      atTop (𝓝 (standardNormalCDF (-xp))) := by
-    have hXsets : ∀ᶠ N : ℕ in atTop,
-        (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
-            (gaussLimDX D Gd tSeq xp N) =
-          1 - (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
-            {Z : Config N |
-              gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
-                  (gaussPLVectorX D.Φ (tSeq N) (gaussianHeadlineFamily Gd N).φ Z) /
-                Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ xp} := by
-      filter_upwards [hAllEv, hS0le] with N hN hSlow
-      rcases hN with ⟨hN2, hm0, hlogm, hmMax, hlogpos, htge, hsmallTime,
-        hsmallTube, hstart, hτT', hτGd', hτStar', hclose'⟩
-      have hNpos : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-      have hSpos : 0 < gaussLimS D Gd tSeq N := by
-        have hSn0 : 0 < Gd.c * L / 2000 := by have := Gd.hc; positivity
-        linarith
-      have hsqrtpos : 0 < Real.sqrt (2 * gaussLimS D Gd tSeq N) :=
-        Real.sqrt_pos.mpr (by linarith)
-      have hτprof : tSeq N ∈ profileTimeInterval T :=
-        ⟨le_of_lt (htpos N), by linarith [hτT', hbase.hT]⟩
-      have hXmeas : Measurable (fun Z : Config N => gaussPLVectorX D.Φ (tSeq N)
-          (gaussianHeadlineFamily Gd N).φ Z) :=
-        measurable_gaussPLVectorX_any D hτprof N
-          (gaussianHeadlineFamily Gd N).φ (gaussianHeadlineFamily Gd N).hφ
-      have hPXmeas : Measurable (fun Z : Config N =>
-          gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
-            (gaussPLVectorX D.Φ (tSeq N) (gaussianHeadlineFamily Gd N).φ Z)) :=
-        measurable_gaussPLQuadraticForm (gaussLimB D Gd tSeq N) hXmeas
-      have hX_meas_set : MeasurableSet {Z : Config N |
-          gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
-              (gaussPLVectorX D.Φ (tSeq N) (gaussianHeadlineFamily Gd N).φ Z) /
-            Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ xp} :=
-        measurableSet_le (hPXmeas.div measurable_const) measurable_const
-      haveI hprobQ : IsProbabilityMeasure
-          (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)) :=
-        isProbabilityMeasure_referenceLaw_gaussian_of_pathLossProfile hbase hτprof N
-      have hseteq : gaussLimDX D Gd tSeq xp N =
-          ({Z : Config N |
-            gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
-                (gaussPLVectorX D.Φ (tSeq N) (gaussianHeadlineFamily Gd N).φ Z) /
-              Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ xp} : Set (Config N))ᶜ := by
-        ext Z
-        simp only [gaussLimDX, Set.mem_setOf_eq, Set.mem_compl_iff, not_le, gt_iff_lt]
-        rw [lt_div_iff₀ hsqrtpos]
-      rw [hseteq]
-      exact probReal_compl_eq_one_sub hX_meas_set
-    have hlim1 : Tendsto (fun N : ℕ =>
-        1 - (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
-          {Z : Config N |
-            gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
-                (gaussPLVectorX D.Φ (tSeq N) (gaussianHeadlineFamily Gd N).φ Z) /
-              Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ xp}) atTop
-        (𝓝 (1 - standardNormalCDF xp)) :=
-      tendsto_const_nhds.sub hCLTX
-    have hfinal := hlim1.congr' (hXsets.mono fun N h => h.symm)
-    simpa [standardNormalCDF_neg xp] using hfinal
+      (referenceLaw f W N ref (tSeq N)).real
+        (genLimDX D Gd tSeq xp N))
+      atTop (𝓝 (standardNormalCDF (-xp))) :=
+    hCLT tSeq L hL htpos htend hLt xp
   -- limit of `G0(E_Y)`
   have hEY_lim : Tendsto (fun N : ℕ =>
-      (initialProductLaw (f 0) N).real (gaussLimEY D Gd tSeq ym N))
+      (initialProductLaw (f 0) N).real (genLimEY D Gd tSeq ym N))
       atTop (𝓝 (standardNormalCDF ym)) := by
     have hYsets : ∀ᶠ N : ℕ in atTop,
-        (initialProductLaw (f 0) N).real (gaussLimEY D Gd tSeq ym N) =
+        (initialProductLaw (f 0) N).real (genLimEY D Gd tSeq ym N) =
           1 - (initialProductLaw (f 0) N).real
             {Z0 : Config N |
-              (gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
+              (gaussPLQuadraticForm (genLimB D Gd tSeq N)
                     (gaussPLVectorY D (tSeq N) (gaussianHeadlineFamily Gd N).φ
                       (gaussianHeadlineFamily Gd N).hφ Z0) -
-                  gaussLimS D Gd tSeq N) /
-                Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ -ym} := by
+                  genLimS D Gd tSeq N) /
+                Real.sqrt (2 * genLimS D Gd tSeq N) ≤ -ym} := by
       filter_upwards [hAllEv, hS0le] with N hN hSlow
       rcases hN with ⟨hN2, hm0, hlogm, hmMax, hlogpos, htge, hsmallTime,
         hsmallTube, hstart, hτT', hτGd', hτStar', hclose'⟩
@@ -335,44 +286,44 @@ lemma gaussian_liminf_common
         measurable_gaussPLVectorY_any D N (gaussianHeadlineFamily Gd N).φ
           (gaussianHeadlineFamily Gd N).hφ
       have hPYmeas : Measurable (fun Z0 : Config N =>
-          gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
+          gaussPLQuadraticForm (genLimB D Gd tSeq N)
             (gaussPLVectorY D (tSeq N) (gaussianHeadlineFamily Gd N).φ
               (gaussianHeadlineFamily Gd N).hφ Z0)) :=
-        measurable_gaussPLQuadraticForm (gaussLimB D Gd tSeq N) hYmeas
+        measurable_gaussPLQuadraticForm (genLimB D Gd tSeq N) hYmeas
       have hY_meas_set : MeasurableSet {Z0 : Config N |
-          (gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
+          (gaussPLQuadraticForm (genLimB D Gd tSeq N)
                 (gaussPLVectorY D (tSeq N) (gaussianHeadlineFamily Gd N).φ
                   (gaussianHeadlineFamily Gd N).hφ Z0) -
-              gaussLimS D Gd tSeq N) /
-            Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ -ym} :=
+              genLimS D Gd tSeq N) /
+            Real.sqrt (2 * genLimS D Gd tSeq N) ≤ -ym} :=
         measurableSet_le ((hPYmeas.sub measurable_const).div measurable_const)
           measurable_const
       haveI hprob0 : IsProbabilityMeasure (initialProductLaw (f 0) N) :=
         isProbabilityMeasure_initialProductLaw_of_pathLossProfile hbase N
-      have hseteq : gaussLimEY D Gd tSeq ym N =
+      have hseteq : genLimEY D Gd tSeq ym N =
           ({Z0 : Config N |
-            (gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
+            (gaussPLQuadraticForm (genLimB D Gd tSeq N)
                   (gaussPLVectorY D (tSeq N) (gaussianHeadlineFamily Gd N).φ
                     (gaussianHeadlineFamily Gd N).hφ Z0) -
-                gaussLimS D Gd tSeq N) /
-              Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ -ym} : Set (Config N))ᶜ := by
+                genLimS D Gd tSeq N) /
+              Real.sqrt (2 * genLimS D Gd tSeq N) ≤ -ym} : Set (Config N))ᶜ := by
         ext Z0
-        simp only [gaussLimEY, Set.mem_setOf_eq, Set.mem_compl_iff, not_le, gt_iff_lt]
+        simp only [genLimEY, Set.mem_setOf_eq, Set.mem_compl_iff, not_le, gt_iff_lt]
       rw [hseteq]
       exact probReal_compl_eq_one_sub hY_meas_set
     have hlim1 : Tendsto (fun N : ℕ =>
         1 - (initialProductLaw (f 0) N).real
           {Z0 : Config N |
-            (gaussPLQuadraticForm (gaussLimB D Gd tSeq N)
+            (gaussPLQuadraticForm (genLimB D Gd tSeq N)
                   (gaussPLVectorY D (tSeq N) (gaussianHeadlineFamily Gd N).φ
                     (gaussianHeadlineFamily Gd N).hφ Z0) -
-                gaussLimS D Gd tSeq N) /
-              Real.sqrt (2 * gaussLimS D Gd tSeq N) ≤ -ym}) atTop
+                genLimS D Gd tSeq N) /
+              Real.sqrt (2 * genLimS D Gd tSeq N) ≤ -ym}) atTop
         (𝓝 (1 - standardNormalCDF (-ym))) :=
       tendsto_const_nhds.sub hCLTY
     have hfinal := hlim1.congr' (hYsets.mono fun N h => h.symm)
     have hPhi : 1 - standardNormalCDF (-ym) = standardNormalCDF ym := by
-      rw [standardNormalCDF_neg ym]
+      rw [standardNormalCDF_neg_gen ym]
       ring
     simpa [hPhi] using hfinal
   -- bad sequences
@@ -466,7 +417,7 @@ lemma gaussian_liminf_common
     have hupper : Tendsto (fun N : ℕ =>
         Cpath * tStar * ((Real.log (N : ℝ)) ^ (2 / 3 : ℝ) * (N : ℝ) ^ (-δ0)))
         atTop (𝓝 0) := by
-      have h := (tendsto_rpow_neg_mul_log23 hδ0pos).const_mul (Cpath * tStar)
+      have h := (tendsto_rpow_neg_mul_log23_gen hδ0pos).const_mul (Cpath * tStar)
       simpa [mul_assoc, mul_comm, mul_left_comm] using h
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hupper ?_ hbadSum_dom
     filter_upwards [hAllEv] with N hN
@@ -549,8 +500,8 @@ lemma gaussian_liminf_common
   refine ⟨bad, hbad_lim, hDX_lim, hEY_lim, ?_⟩
   have hTransfer : ∀ᶠ N : ℕ in atTop,
       (initialProductLaw (f 0) N).real
-        (gaussLimEY D Gd tSeq ym N ∩ gaussLimH (f := f) S tSeq N ∩
-          {Z0 : Config N | S N (tSeq N) Z0 ∉ gaussLimDX D Gd tSeq xp N}) ≤
+        (genLimEY D Gd tSeq ym N ∩ liminfH f W ref S tSeq N ∩
+          {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N}) ≤
         bad N := by
     filter_upwards [hAllEv, hS0le, eventually_ge_atTop (1 : ℕ)] with N hN hSlow hN1
     rcases hN with ⟨hN2, hm0, hlogm, hmMax, hlogpos, htge, hsmallTime,
@@ -559,8 +510,8 @@ lemma gaussian_liminf_common
     let μ0 : Measure (Config N) := initialProductLaw (f 0) N
     haveI hprob0 : IsProbabilityMeasure μ0 :=
       isProbabilityMeasure_initialProductLaw_of_pathLossProfile hbase N
-    let Bn : Matrix (Fin (l N)) (Fin (l N)) ℝ := gaussLimB D Gd tSeq N
-    let Sn : ℝ := gaussLimS D Gd tSeq N
+    let Bn : Matrix (Fin (l N)) (Fin (l N)) ℝ := genLimB D Gd tSeq N
+    let Sn : ℝ := genLimS D Gd tSeq N
     have hτprof : tSeq N ∈ profileTimeInterval T :=
       ⟨le_of_lt (htpos N), by linarith [hτT', hbase.hT]⟩
     have hm1nat : 1 ≤ gaussianHeadlineM N := by
@@ -607,7 +558,7 @@ lemma gaussian_liminf_common
             (hsmoothN b) (tSeq N) hτprof)) s = atest b s := rfl
         rw [hfun] at hb
         simpa [heqcoef] using hb
-    have hpath_emp := hCpath (S := S) hS N hN2 (tSeq N) (htpos N) hτT'
+    have hpath_emp := hCpath W hW hWc hWnn (S := S) hS N hN2 (tSeq N) (htpos N) hτT'
       (tSeq N) (by linarith [htpos N]) le_rfl (l N)
       (gaussianHeadlineTestFamily Gd N) atest hbackatest
       (gaussianHeadlineFamily Gd N).hl hm1nat (hsmallTime (tSeq N) htge (htpos N))
@@ -639,7 +590,7 @@ lemma gaussian_liminf_common
       rw [hcoord']
     have hPathIntY :
         (∫ Z0 : Config N,
-          (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+          (if pathVN (S N) f W ref (tSeq N) Z0 ≤
               (1 / 1000 : ℝ) * Real.log (N : ℝ)
             then ∑ b : Fin (l N),
               |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
@@ -650,32 +601,32 @@ lemma gaussian_liminf_common
             (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) := by
       have hcongr_ae :
           (fun Z0 : Config N =>
-            (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+            (if pathVN (S N) f W ref (tSeq N) Z0 ≤
                 (1 / 1000 : ℝ) * Real.log (N : ℝ)
               then ∑ b : Fin (l N),
                 |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
                   empiricalField (fun z : Phase => atest b 0 z) Z0|
               else 0))
           =ᵐ[μ0] fun Z0 : Config N =>
-            (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+            (if pathVN (S N) f W ref (tSeq N) Z0 ≤
                 (1 / 1000 : ℝ) * Real.log (N : ℝ)
               then ∑ b : Fin (l N),
                 |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
                   gaussPLVectorY D (tSeq N) (φ N) (hφ N) Z0 b|
               else 0) := by
         filter_upwards [hae_sum] with Z0 hZ
-        by_cases hH : pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+        by_cases hH : pathVN (S N) f W ref (tSeq N) Z0 ≤
             (1 / 1000 : ℝ) * Real.log (N : ℝ) <;> simp [hH, hZ]
       have hEq := integral_congr_ae (μ := μ0) hcongr_ae
       have hEq' : (∫ Z0 : Config N,
-            (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+            (if pathVN (S N) f W ref (tSeq N) Z0 ≤
                 (1 / 1000 : ℝ) * Real.log (N : ℝ)
               then ∑ b : Fin (l N),
                 |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
                   gaussPLVectorY D (tSeq N) (φ N) (hφ N) Z0 b|
               else 0) ∂(initialProductLaw (f 0) N)) =
           ∫ Z0 : Config N,
-            (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+            (if pathVN (S N) f W ref (tSeq N) Z0 ≤
                 (1 / 1000 : ℝ) * Real.log (N : ℝ)
               then ∑ b : Fin (l N),
                 |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
@@ -685,14 +636,14 @@ lemma gaussian_liminf_common
       rw [hEq']
       simpa [μ0, mN, gaussianHeadlineTestFamily] using hpath_emp
     -- Markov bounds for the two bad events
-    let Hset : Set (Config N) := gaussLimH (f := f) S tSeq N
+    let Hset : Set (Config N) := liminfH f W ref S tSeq N
     have hHmeas : MeasurableSet Hset := by
       have hle : MeasurableSet {Z0 : Config N |
-          pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+          pathVN (S N) f W ref (tSeq N) Z0 ≤
             (1 / 1000 : ℝ) * Real.log (N : ℝ)} :=
-        measurableSet_le (measurable_pathVN_of_profile hbase continuous_const
-          (fun _ => le_rfl) hN2 (hS N) hτT') measurable_const
-      simpa [Hset, gaussLimH] using hle
+        measurableSet_le (measurable_pathVN_of_profile hbase hWc
+          hWnn hN2 (hS N) hτT') measurable_const
+      simpa [Hset, liminfH] using hle
     let AbsSumY : Config N → ℝ := fun Z0 =>
       ∑ b : Fin (l N),
         |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
@@ -729,14 +680,14 @@ lemma gaussian_liminf_common
             refine div_le_div_of_nonneg_right ?_ hρpos.le
             have h1 : (∫ Z0 : Config N, Gsum Z0 ∂μ0) =
                 ∫ Z0 : Config N,
-                  (if pathVN (S N) f (fun _ => 0) .gaussian (tSeq N) Z0 ≤
+                  (if pathVN (S N) f W ref (tSeq N) Z0 ≤
                       (1 / 1000 : ℝ) * Real.log (N : ℝ)
                     then ∑ b : Fin (l N),
                       |gaussPLVectorX D.Φ (tSeq N) (φ N) (S N (tSeq N) Z0) b -
                         gaussPLVectorY D (tSeq N) (φ N) (hφ N) Z0 b|
                     else 0) ∂(initialProductLaw (f 0) N) := by
               refine integral_congr_ae (Filter.Eventually.of_forall fun Z0 => ?_)
-              simp [Gsum, Hset, AbsSumY, gaussLimH, μ0]
+              simp [Gsum, Hset, AbsSumY, liminfH, μ0]
             rw [h1]
             exact hPathIntY
         _ = badSumBound N := by rfl
@@ -778,8 +729,8 @@ lemma gaussian_liminf_common
         _ = badYBound N := by rfl
     -- inclusion of the transfer exception into the two bad events
     have hsubset :
-        gaussLimEY D Gd tSeq ym N ∩ gaussLimH (f := f) S tSeq N ∩
-          {Z0 : Config N | S N (tSeq N) Z0 ∉ gaussLimDX D Gd tSeq xp N} ⊆
+        genLimEY D Gd tSeq ym N ∩ liminfH f W ref S tSeq N ∩
+          {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N} ⊆
           {Z0 : Config N | ρf N < Gsum Z0} ∪ BadY := by
       intro Z0 hZ0
       rcases hZ0 with ⟨⟨hEY, hHmem⟩, hNotDX⟩
@@ -791,7 +742,7 @@ lemma gaussian_liminf_common
         have hAbs_le : AbsSumY Z0 ≤ ρf N := by
           have hG : Gsum Z0 = AbsSumY Z0 := by
             dsimp [Gsum]
-            rw [if_pos (by simpa [Hset, gaussLimH] using hHmem)]
+            rw [if_pos (by simpa [Hset, liminfH] using hHmem)]
           have hle : ¬ (ρf N < AbsSumY Z0) := by
             intro h; exact hNotBad1 (by simpa [← hG] using h)
           exact le_of_not_gt hle
@@ -835,7 +786,7 @@ lemma gaussian_liminf_common
             (MT := MT) (MU := MU) (tStar := tStar) (τ := tSeq N)
             hMT0 hMU0 hMT hMU (le_of_lt (htpos N)) hτStar' htStar_le_T
             (φ := φ N) (hφ := hφ N) (horth := horth N)
-          simpa [Bn, gaussLimB, MB] using this
+          simpa [Bn, genLimB, MB] using this
         have hquad_close :
             |gaussPLQuadraticForm Bn xv - gaussPLQuadraticForm Bn yv| ≤
               MB * ρf N * (2 * Yf N + ρf N) := by
@@ -889,7 +840,7 @@ lemma gaussian_liminf_common
           linarith
         have hPY_lower : Sn - ym * r < gaussPLQuadraticForm Bn yv := by
           have hEY' : (gaussPLQuadraticForm Bn yv - Sn) / Real.sqrt (2 * Sn) > -ym := by
-            simpa [gaussLimEY, Bn, Sn, yv, r] using hEY
+            simpa [genLimEY, Bn, Sn, yv, r] using hEY
           have hmul := mul_lt_mul_of_pos_right hEY' hsqrtpos
           have hleft : ((gaussPLQuadraticForm Bn yv - Sn) / Real.sqrt (2 * Sn)) *
               Real.sqrt (2 * Sn) = gaussPLQuadraticForm Bn yv - Sn := by
@@ -903,25 +854,63 @@ lemma gaussian_liminf_common
           have h2 : gaussPLQuadraticForm Bn xv >
               gaussPLQuadraticForm Bn yv - 8 * A ^ 2 := by linarith [h1.1]
           linarith [h2, hPY_lower, hgap]
-        have hmemDX : S N (tSeq N) Z0 ∈ gaussLimDX D Gd tSeq xp N := by
-          dsimp [gaussLimDX, gaussLimB, gaussLimS, Bn, Sn, r] at hPX_gt ⊢
+        have hmemDX : S N (tSeq N) Z0 ∈ genLimDX D Gd tSeq xp N := by
+          dsimp [genLimDX, genLimB, genLimS, Bn, Sn, r] at hPX_gt ⊢
           exact hPX_gt
         exact (hNotDX hmemDX).elim
     have hreal_le : μ0.real
-        (gaussLimEY D Gd tSeq ym N ∩ gaussLimH (f := f) S tSeq N ∩
-          {Z0 : Config N | S N (tSeq N) Z0 ∉ gaussLimDX D Gd tSeq xp N}) ≤
+        (genLimEY D Gd tSeq ym N ∩ liminfH f W ref S tSeq N ∩
+          {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N}) ≤
         μ0.real ({Z0 : Config N | ρf N < Gsum Z0} ∪ BadY) :=
       measureReal_mono hsubset
     have hunion_le := measureReal_union_le (μ := μ0)
       {Z0 : Config N | ρf N < Gsum Z0} BadY
     have hfin : μ0.real
-        (gaussLimEY D Gd tSeq ym N ∩ gaussLimH (f := f) S tSeq N ∩
-          {Z0 : Config N | S N (tSeq N) Z0 ∉ gaussLimDX D Gd tSeq xp N}) ≤
+        (genLimEY D Gd tSeq ym N ∩ liminfH f W ref S tSeq N ∩
+          {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N}) ≤
         bad N := by
       have hdef : bad N = badSumBound N + badYBound N := rfl
       linarith [hreal_le, hunion_le, hBadSumBound, hBadYBound]
     exact hfin
   exact hTransfer
+
+/-- Gaussian specialization of `liminfCommon_gen` under the production name. -/
+lemma gaussian_liminf_common_gen
+    {T : ℝ} {f : ℝ → Phase → ℝ} (hbase : PathLossProfile T f)
+    (D : LinearisedPropagatorData 2 T f)
+    [IsProbabilityMeasure (vlasovMeasure f 0)]
+    (Gd : GaussianTubeData D)
+    (hback0 : GaussianBackwardTestAdjoint D.Φ D)
+    {S : (N : ℕ) → ℝ → Config N → Config N}
+    (hS : ∀ N : ℕ, IsRieszParticleFlow 2 (S N))
+    {tSeq : ℕ → ℝ} (htpos : ∀ N : ℕ, 0 < tSeq N)
+    (htend : Tendsto tSeq atTop (𝓝 0))
+    {L : ℝ} (hL : 0 < L)
+    (hLt : ∀ᶠ N : ℕ in atTop, L / 2 ≤ tSeq N * Real.log (N : ℝ))
+    {u : ℝ} (hu : 0 ≤ u) :
+    let A : ℝ := genLimThr Gd.c L
+    let xp : ℝ := A + u / (2 * A)
+    let ym : ℝ := A - u / (2 * A)
+    ∃ bad : ℕ → ℝ, Tendsto bad atTop (𝓝 0) ∧
+      Tendsto (fun N : ℕ =>
+        (referenceLaw f (fun _ => 0) N .gaussian (tSeq N)).real
+          (genLimDX D Gd tSeq xp N))
+        atTop (𝓝 (standardNormalCDF (-xp))) ∧
+      Tendsto (fun N : ℕ =>
+        (initialProductLaw (f 0) N).real
+          (genLimEY D Gd tSeq ym N))
+        atTop (𝓝 (standardNormalCDF ym)) ∧
+      ∀ᶠ N : ℕ in atTop,
+        (initialProductLaw (f 0) N).real
+          (genLimEY D Gd tSeq ym N ∩ (genLimH (f := f) S tSeq N) ∩
+            {Z0 : Config N | S N (tSeq N) Z0 ∉ genLimDX D Gd tSeq xp N}) ≤
+          bad N := by
+  have h := liminfCommon_gen (T := T) (f := f) hbase D Gd hback0
+    (W := fun _ => 0) (hWc := continuous_const) (hWnn := fun _ => le_rfl)
+    (ref := .gaussian) (Mref := 1) one_pos
+    (hW := fun hmix => absurd hmix (by decide))
+    (hCLT := gaussianRefLiminfCLTInput hbase D Gd) hS htpos htend hL hLt hu
+  simpa [liminfH, genLimH] using h
 
 end
 
