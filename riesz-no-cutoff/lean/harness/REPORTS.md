@@ -2311,3 +2311,8 @@ Joint row measurability and time-integrable L² action give the exact Fubini int
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortScoreEvolutionFromRows
 An almost-everywhere pointwise parameter score equation identifies the score with the exact short-time linearized propagator. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortPropagatorNorm
+The short-interval propagator has the uniform exponential bound from a uniform generator norm. Pinned Lake build and standard-only axiom check passed.
+
