@@ -2560,3 +2560,7 @@ All 11 declarations compile and `#print axioms` gives only the standard axioms (
 ### 2026-12-25 14:47 UTC — W2: uniform boundary transfer
 
 `w2_hat_strong_boundary_eventual`: Hatted coarse survivors supply the uniformly small Q jets for every boundary bin. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
+
+### 2026-12-25 14:47 UTC — W2: exact translated boundary event
+
+`w2_hat_strong_boundary`: Pushes the ordinary (κ+1) boundary event through the unchanged physical law, with the original y z min(y,z) u³ count. Pinned Lean build and standard axioms only; no frozen statement changed. Next: complete the common StrongEdges witness.
