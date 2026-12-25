@@ -1700,3 +1700,6 @@ Short-time Vlasov frame on the observed interval, including the clamped-flow ada
 
 ### 2026-12-25 18:12 UTC — W2 Dense: LogCharacteristic
 Exact logarithmic density derivative along the other Vlasov flow. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:12 UTC — W2 Dense: LogStabilityBootstrap
+Supremum estimate for log transport from the field’s log-density stability. Pinned Lake build and standard-only axiom check passed.
