@@ -56,6 +56,7 @@ public import RieszChaos.ProofsB.S5.Regularity.S5TwoExplicit
 public import RieszChaos.ProofsB.S5.Regularity.S5LocalPropagate
 public import RieszChaos.ProofsB.S5.Limit.S5LimitDetBound
 public import RieszChaos.ProofsB.S5.ForceDeriv.S5ForceDerivTarget
+public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepGeom
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
 public import RieszChaos.ProofsB.S9.MicJWeighted
