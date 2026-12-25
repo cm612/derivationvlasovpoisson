@@ -1842,3 +1842,6 @@ Choose the common T_A and the uniform field, density and score bounds in the exa
 
 ### 2026-12-25 18:35 UTC — W2 Dense: JointNewton
 Exact collision-free modification of the Newton flow is jointly measurable in time and configuration, from time continuity and fixed-time Borel measurability. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:35 UTC — W2 Dense: JointObservedAffinity
+Jointly measurable input/reference densities yield joint measurability of the actual observed marginal affinity, with the true Newton inverse density and exact integrated unobserved coordinates. Pinned Lake build and standard-only axiom check passed.
