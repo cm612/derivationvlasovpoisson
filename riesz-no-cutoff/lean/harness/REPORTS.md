@@ -2667,3 +2667,9 @@ The actual uncut time-integrated crossing kernel is measurable, without changing
 ### 2026-12-25 19:59 UTC — W2 Part B: Dense/ShortPureRetainedGain
 Compresses the full-grid pure Fisher error to precisely the retained encounter coordinates and transfers the positive gain back to the full matrix. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:59 UTC — W2 Part B: Dense/ShortFrameCompact
+The physical positions of all lattice support cells stay in one compact ball, using the actual bounded field and short time. Pinned Lake build and standard-only axiom check passed.
+
