@@ -4309,3 +4309,7 @@ physical inverse-distance endpoint Hilbert-Schmidt majorant. Pinned Lean kernel 
 ### W1 — 2026-12-25 21:57 UTC
 
 actual singular generator Schatten-4 with true physical composition. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+generic variant propagator continuity, norm and Schatten-four Duhamel estimates. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
