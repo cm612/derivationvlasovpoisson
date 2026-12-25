@@ -1923,3 +1923,14 @@ The deterministic current comparison is now specialized to the actual predictor 
 - `CurShiftNearImpulse`: `cur_near_imp_zero`, `cur_near_imp_average` (no near impulse when the entire pair path is separated; conditional mark-law mass O(q h r), symmetric and measurable with the correct truncated kernel).
 
 All five modules independently compile with strict pinned Lean options; all ten exact declarations pass independent import-based print-axioms checks with only [propext, Classical.choice, Quot.sound]. No statement changes. Remaining: enforce unclipping when multiplier is positive, obtain weighted disjoint tuple tests on the current interval for both visit arrays, then incidence trimming and multiplier removal.
+
+### P — 2026-12-25 09:14 UTC — cur_shift probabilistic machinery checkpoint
+
+The following five modules are independently checked:
+- `CurShiftOffGood`: `cur_offdens_meas`, `cur_offset_conditional_meas`, `cur_offgood_from_average` (a joint failure probability exp(-2 a p) yields exactly the two-stage confidence).
+- `CurShiftJointLaw`: `curJointLaw`, `cur_joint_lintegral`, `cur_joint_apply`, `cur_offgood_of_joint` (exact conditioned law, Tonelli, no assumption that hats and offsets are independent).
+- `CurShiftFrozenProbe`: `cur_shift_frozen_probe_anti`, `cur_shift_frozen_probe_volume` (fixed-time cubic volume under arbitrary offset-independent translation).
+- `CurShiftFrozenGrid`: `cur_shift_frozen_grid` (quadratic fine-tube volume by the bounded-diameter coarse time mesh).
+- `CurShiftDisjointTest`: `cur_shift_disjoint_test` extends the checked disjoint tuple test to genuinely nonlocal weights: the hypothesis is an upper bound on products of weights for disjoint tuples, rather than the incorrect assumption that the individual shifted-path indicators are local functions.
+
+Strict Lean compile and independent import-based print-axioms checks passed for every one of these eleven declarations, all standard axioms. Next: apply the cubic/quadratic offset estimates and predictor probe grid on the current window with fixed i,k marks, use the conditional coarse visit mass and the near/cube moments to bound products of disjoint tuple weights, then invoke the nonlocal test and trim with the Prices and Coarse degree bounds. No frozen node has been altered.
