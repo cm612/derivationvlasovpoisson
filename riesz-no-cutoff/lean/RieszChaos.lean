@@ -39,6 +39,7 @@ public import RieszChaos.ProofsB.N1.N1FTC
 public import RieszChaos.ProofsB.N1.N1Sum
 public import RieszChaos.ProofsB.N2.N2Main
 public import RieszChaos.ProofsB.N2Deriv.N2DerivRowMain
+public import RieszChaos.ProofsB.N2Force.N2ForceFinal
 public import RieszChaos.ProofsB.S1.Results
 public import RieszChaos.ProofsB.S2.S2StatementsProved
 public import RieszChaos.ProofsB.S2.S2QPointwise
