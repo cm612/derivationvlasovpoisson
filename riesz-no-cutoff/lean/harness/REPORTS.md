@@ -3260,3 +3260,8 @@ The general flow interface gives the exact posterior density and affinity identi
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorGood
 The configuration good-point bound uses only the almost-everywhere inverse identity and hence also holds with positive cutoff. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorGlobal
+The cutoff-valid posterior densities are jointly measurable and produce the exact global affinity. Pinned Lake build and standard-only axiom check passed.
+
