@@ -2136,3 +2136,11 @@ Still to check: short coarse envelope (positive interval Markov composition has 
 - CurShiftPriceDegree, ShellMatrices, ShellDense, ShellTest, ShellSparse: cur_price_degree, cur_shift_fine_near, curRow, curFineMatrix, cur_row_nonneg/sum, cur_degree_weight, cur_dummy_sum/rows, cur_star_test_sum_fin, CurStarEvent, cur_triple_star_eq, cur_fine_matrix_rows, cur_shift_dense_shell, cur_shift_sparse_shell. The per-shell dense estimate and sparse receiver trim are now formalized.
 
 Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.
+Remaining: polynomial scalar budgets and common union of trims, then `OffGood` assembly. The false repeated-sum prefactor reported by A at 10:14 is not used in these proofs; the receiver kernel here is the exact Bker and its own checked mean. No edits to shared statements or scores.
+
+### 2026-12-25 11:38 UTC — W2 takes corrected `hat_tests`
+
+Merged main `cc50654dd` and verified the repeated-source factor `charge N * scTau N * L.I.h / scRf N`.
+
+- Pull back the ordinary measurable witness under the law of `shift Zh ξ`: `ArrTests.coarse`, `Visits.speed/degree`, and `Tubes.coarse/row/col`. The `sub` field is deterministic. Use the disintegration equality behind `offsets_to_product`, not its one-way event estimate; apply Markov to the conditional failure mass, starting from a higher confidence exponent.
+- Use translated visit events for `Visits.sum/square/ball`, `Tubes.weighted/sparse`, and the propagation, strong-edge, marker, multiplier and exterior-weighted sums. The auxiliary marks and kernels still use the actual unshifted array. Split the hard multiplier switch into rowwise branch choices, not a derivative of that switch; freeze the added displacement on the suffix extension for boundary hits. Keep the repeated-source overlap separate from disjoint windows. The constant exterior error can be assembled from translated bounds if they suffice. Combine the omissions into one set for each original list, with all clauses holding on every retained subset.
