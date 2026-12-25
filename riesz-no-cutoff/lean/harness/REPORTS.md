@@ -2655,3 +2655,9 @@ Proves the ξ⁷ logarithmic diagonal coefficient for each exact regularized ret
 ### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortSymKernelL1
 A physical-strip Schur row bound gives joint L1 for the symmetrized kernel, with the transpose handled by swapping the initial-law factors. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:56 UTC — W2 Part B: Dense/ShortEncounterKernelMeas
+The actual uncut time-integrated crossing kernel is measurable, without changing it on exceptional pairs. Pinned Lake build and standard-only axiom check passed.
+
