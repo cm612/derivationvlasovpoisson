@@ -1966,3 +1966,7 @@ The checked uniform convergence of actual Picard iterates plus fourth derivative
 ### W1 — 2026-12-25 20:04 UTC
 
 Restrict rescaled joint fourth derivatives to original parameter and fixed phase; exactly m^(9j) at order j, no dimension-dependent factor. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
+
+### W1 — 2026-12-25 20:04 UTC
+
+Reverse clock on actual path differentiates to precisely signed force and reindexes timed jets. Lean checked with only three standard axioms. Nonlinear eq:param-der remains open at rank assembly.
