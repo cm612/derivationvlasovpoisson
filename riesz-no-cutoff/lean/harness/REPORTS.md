@@ -1580,3 +1580,7 @@ MidPhysicalShellRows.lean defines the actual spatial and velocity transition sca
 ### Dot P — 2026-12-25 19:20 UTC — parameterized center measurability
 
 `mid_measurable_center` proves joint measurable centering for a time/phase-pair kernel in a separable complete normed space and the fixed law. This includes the space of velocity derivative operators, and avoids re-elaborating their physical formula during the integral. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 19:21 UTC — actual joint clamped time centered kernel and derivative
+
+`mid_centered_time_measurable` and `mid_centered_raw_derivative_time_measurable` prove joint time/phase-pair measurability of the actual fixed-launch-law centered annular kernel and its centered raw derivative, using the solved parameterized centering interface. Strict build and standard axioms.
