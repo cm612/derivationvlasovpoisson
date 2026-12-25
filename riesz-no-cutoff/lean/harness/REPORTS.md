@@ -2326,3 +2326,8 @@ The Schatten-4 Duhamel Riemann sums require only the true short-interval bounds.
 ### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenDuhamel
 The propagator defect inherits the generator's Schatten-4 bound on the exact physical interval. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:34 UTC — W2 Part B: InfoGram/ShortSchattenIntegral
+The double Duhamel integral is Hilbert–Schmidt at order t² on the short strip from the exact Schatten-4 inputs. Pinned Lake build and standard-only axiom check passed.
+
