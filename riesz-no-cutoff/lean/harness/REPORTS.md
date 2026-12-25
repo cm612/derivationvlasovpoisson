@@ -2186,3 +2186,8 @@ The retained lattice is the exact principal submatrix of the original grid, via 
 ### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedVelocityCells
 A buffered encounter centre is retained at radius 3ξ/2; its full transported support stays inside radius 2ξ. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/ShortFrameVelocity
+The actual short frame has velocity drift at most the field bound times elapsed time. Pinned Lake build and standard-only axiom check passed.
+
