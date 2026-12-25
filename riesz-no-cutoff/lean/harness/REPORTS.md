@@ -1432,3 +1432,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:28 UTC — translated enlarged-shell weighted sum
 
 `midEnlargedImpulse` and `mid_enlarged_impulse_weighted` (MidEnlargedImpulse.lean) give the actual enlarged-ball dyadic impulse (double outer radii and exact amplitude 4^α), integrable against arbitrary initial force and bounded by C J B^(4−2α), where J=shellJ B c. This supplies the sharp B^(2d) cost with d≤2−α; only J (already N^η uniformly) remains. No modification to Team B's N2 files. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:30 UTC — actual common-shift enlarged-shell domination
+
+`mid_shifted_shell_domination` proves pointwise domination of the true raw annular force at the original phase pair by the enlarged weighted balls at the jointly shifted pair. The co-moving O(L³|δ|) variation gives the result even for the last dyadic shell with inner radius below c, using c<a_j and |Y'|≤2a_j. All transition cutoff cases are covered through checked N2 shell domination; no speed restriction in the resulting majorant. Strict build, standard axioms.
