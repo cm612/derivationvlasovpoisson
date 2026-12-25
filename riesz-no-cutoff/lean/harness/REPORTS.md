@@ -1282,3 +1282,7 @@ derive the exact posterior mean under one infinite parameter law from analytic b
 ### W2 — 2026-12-25 16:56 UTC — ProductDatum
 
 construct the finite and smooth data laws on the common product parameter space. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
+
+### W2 — 2026-12-25 16:56 UTC — PosteriorRate
+
+turn the common Gram certificate into a uniform middle-interval posterior rate. Pinned ordinary Lake build and transitive checks passed (propext, Classical.choice, Quot.sound only). No frozen statement changed. 
