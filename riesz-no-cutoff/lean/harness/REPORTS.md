@@ -2120,3 +2120,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:53 UTC — N7 all containing-j projections vanish by actual centering
 
 `MidJZeroProjections`: all containing-j projections vanish by actual centering; strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:58 UTC — N7 physical four-mark joint measurability and bound
+
+`MidOuterKernelJoint`: physical four-mark joint measurability and bound; strict Lean and standard transitive axioms.
