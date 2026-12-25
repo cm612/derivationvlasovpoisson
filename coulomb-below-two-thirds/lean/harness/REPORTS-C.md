@@ -354,3 +354,9 @@ Sixteen confirmed closures. Import `ChaosF.Section7.Proofs.PthStepRegular`. The 
 Added Section7/Proofs/PthStepIntegral, PthStepJoin, PthStepMarker, PthStepPhysical, PthStepPoint, PthStepRegular, PthStepSmall and PthStepTwo. The node and all twelve public helpers use only propext, Classical.choice and Quot.sound. PthStepMarker sets backward.isDefEq.respectTransparency false and sets maxHeartbeats 500000 locally for pth_step_marker.
 
 C1 handles projected visit durations, C2 encounter geometry, C3 slab capacities, C4 matching probes, C5 variation estimates and C6 shell coverage for work_diff.
+
+## 2026-12-25 01:56 UTC — work and encounter integrals, isolated check only
+
+Sixteen closures confirmed. No new node closing term. Added Section7/Proofs/PthWorkCore, PthWorkFine, PthWorkKernel, PthWorkMajorant, PthWorkOccupation, PthWorkProfile, PthWorkShell, PthWorkVelocity, PthWorkVisit and Section9/Proofs/LngBInhEncData, LngBInhEncIntegral, LngBInhEncSep. All 31 public declarations checked with only propext, Classical.choice and Quot.sound. No heartbeat changes. The Section 7 check uses the scratch RestartDefs import adjustment as before.
+
+For work_diff the one-sided comparison uses the closer endpoint and the profile integral on a shell is at most 28z/w. For long_inherited each encounter contributes at least one to the signed test integral. No additional open assumptions on these lemmas. The sparse argument still needs Work.FixedUnif. No new statement issue. C1 handles the coefficient comparison, C2 the encounter sum, C3 slab capacities, C4 probe probabilities, C5 variation estimates and C6 the speed scales.
