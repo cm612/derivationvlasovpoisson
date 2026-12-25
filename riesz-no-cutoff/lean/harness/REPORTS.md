@@ -1440,3 +1440,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:32 UTC — actual translated centered impulse majorant
 
 `mid_shifted_impulse_domination` proves for the actual centered time integral with |φ|≤1 (in particular A and LU) the majorant at the jointly shifted pair: enlarged dyadic absolute impulse + C L J B^(1+d). Proved pointwise with the checked N2 centering bound and genuine integrability of each shell-time indicator. Combines with the previous weighted enlarged-shell theorem, so the translated force weight is now a genuine physical kernel input, not a formal assumption. Strict build and standard axioms.
+
+### Dot P — 2026-12-25 18:34 UTC — physical enlarged-ball L² row
+
+`mid_ball_impulse_L2` proves genuine square integrability and ∫ |absolute ball impulse|²≤C L a^(4−2α) for the actual profile law, by the checked N2 double-time visit integral and Fubini, with the clamped indicator made equal to the true one on the physical interval. This is the exact C₂² scale for enlarged shells after bounded common translation. Strict build and standard axioms.
