@@ -886,3 +886,27 @@ Part B, VarSup/CycleExpansion. `varSupCycle_expand μ ν K hK` and `varSupKernel
 ### 2026-12-25 16:43 UTC — Integrate the four-edge cycle on the whole time interval
 
 Part B, VarSup/CycleFinite. Under VarSupRows μ K α T R, 2 < α < 3, 0 < T and R finite, `varSupCycle_finite h hα hT hR` proves finiteness for the time-integrated kernel. The physical row and product estimates are still needed. Default heartbeats. Strict slot compilation and axiom checks passed with propext, Classical.choice and Quot.sound. Coordinator converts the bound to IsHilbertSchmidtKernel. C2/C4 velocity estimates.
+
+### 2026-12-25 16:44 UTC — Derive the Hilbert–Schmidt square from the two row estimates
+
+Part B, VarSup/Square. `varSupSquare_HS h hα hT hR` gives both finiteness of the nonnegative square integral and IsHilbertSchmidtKernel of the real convolution. The hypothesis h is VarSupRows μ K α T R. Application to the physical frame is in progress. All four declarations compiled and #print axioms passed with only propext, Classical.choice and Quot.sound. No heartbeat override. C2 velocity separation, C4 velocity integral, C5 density envelope, C3 translated five labels.
+
+### 2026-12-25 16:45 UTC — Bound the singular velocity integral by inverse time separation
+
+Part B, VarSup/Velocity. `varSup_velocity α hα` gives a constant uniform for 0 < h ≤ 1 under the explicit lower distance bound h/2, density ≤ 1 and mass ≤ 1. It includes the case of zero distance from the image. Strict slot and axiom checks passed with only propext, Classical.choice and Quot.sound. Default heartbeats. C4 finished the velocity integral, C2 the separation estimate, C1 and C5 handle densities and rows. C3 translated five labels.
+
+### 2026-12-25 16:48 UTC — Separate velocities over short Vlasov time intervals
+
+Part B, VarSup/VelocitySeparation. C2 proved varSup_velocity_separation hf hΦ for the given BaseProfile and IsVlasovFrame. The conclusion holds for every pair of times in a common short interval with lower bound |s−t|/2 times the velocity difference. Local 350000 heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). No open lemma used. C1 on physical estimates, C3 finished the translated five-label test, C5 on the density envelope. Coordinator checking the translated matrix, then assembling the physical estimates with the cycle bound. No additional node claimed.
+
+### 2026-12-25 16:48 UTC — Normalize the spatial and velocity density envelope
+
+Part B, VarSup/Envelope. C5 proved varSup_envelope hf by uniform Schwartz decay of order eight. The same measurable weight in position and velocity is bounded by one and has mass at most one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound), no override or open input. C1 finishing physical estimates, C2 and C4 separation and velocity bounds available, C6 cycle expansion complete. Next combine with the frame and check the translated matrix and the whole SignedNodes build.
+
+### 2026-12-25 16:49 UTC — Complete the translated five-label estimate and exterior matrix clause
+
+OutOHatFive{Confidence,Event,Heavy,Index,Light,Local,Mean,Rows,Selected,Shell,Test}, OutOHatMatInputs. C3 proved out_o_hat_five_test P hP Bs T pad Cf cf κ a χ hχ hκ ha. The last translated field is out_o_hat_matrix P hP Bs T pad Cf cf κ a χ hχ hκ ha hf, with hf : arr_hat_On P Bs T pad Cf cf (a+1+1+1+1+1+1) χ (out_o_hat_Partner κ). Supply w2_hat_prop_partner P hP Bs T pad Cf cf κ _ hκ (by linarith) χ hχ from W2. This matrix theorem returns the list-aware form directly. Use w2_hat_on_to_assembly on tail, constant and near. Checking all four in a separate W2 build. Slot checks and standard axioms only (propext, Classical.choice, Quot.sound). Local heartbeats 600000, 650000, 750000. SignedNodes whole-file build continues. C1 on physical estimates, C2 on the grid, C3–C6 preparing further Part B work. No new statement issue.
+
+### 2026-12-25 16:50 UTC — Control single and paired singular kernels in physical variables
+
+Part B, VarSup/PhysicalBound. C1 proved varSup_physical_bound α hα hD g hg hg1 hgm, providing one finite positive row constant for one and two kernels given a product envelope and the velocity separation inequality. Envelope and separation already proved. C4 working on the real convolution, C2 grid completed, C3 scale, C5 Markov. Slot and independent audit passed with propext, Classical.choice, Quot.sound. Local 650000 heartbeats. No added statement assumption or node closure.
