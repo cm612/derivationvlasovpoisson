@@ -2463,3 +2463,8 @@ The actual singular short-time pulled-back kernel is jointly measurable on the p
 ### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortJTimeIntegrable
 Measurability and the short-strip Schur bounds give joint integrability against bounded lattice tests. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:42 UTC — W2 Part B: InfoGram/ShortJTestPairing
+The genuine integrated short generator has the exact time-integrated kernel pairing against bounded tests. Pinned Lake build and standard-only axiom check passed.
+
