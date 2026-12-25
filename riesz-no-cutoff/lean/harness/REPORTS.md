@@ -4257,3 +4257,7 @@ summable dyadic amplitude derivative budgets up to M+10. Pinned Lean kernel chec
 ### W1 — 2026-12-25 21:57 UTC
 
 actual singular variant propagator existence. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 21:57 UTC
+
+differentiation of true physical field via integral domination. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
