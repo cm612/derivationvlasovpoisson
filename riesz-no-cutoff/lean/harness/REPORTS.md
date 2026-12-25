@@ -1238,3 +1238,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W1 — 2026-12-25 16:33 UTC — initial log-gradient with oscillatory leading term
 
 `PerturbLog.lean` compiles on pinned actual Part B imports. Five lemmas `w1_jb_smooth`, `w1_jb_component_le`, `w1_jb_fderiv_bound`, `w1_perturb_log_bounds`, `w1_perturb_log_deriv` have only propext, Classical.choice, Quot.sound. The actual log derivative is bounded by 2+|L|+3 C(1), and subtracting the exact L cos(L v₁) directional covector leaves a uniformly bounded remainder 2+3 C(1), independent of the block dimension and all parameters. This now combines with the quantitative fixed point and linear field estimate, with no N-loss. Next the local-existence bridge and score propagation, then high derivative/param-der iteration.
+
+### W2 — 2026-12-25 16:43 UTC — BlockScale
+
+checked dyadic rounding and posterior width for polynomial and log/log-log scales. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
