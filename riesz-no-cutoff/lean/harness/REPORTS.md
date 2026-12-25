@@ -3195,3 +3195,8 @@ The optional mixture changes the exact Fisher matrix by a vanishing Hilbert–Sc
 ### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelTailConvergence
 Outside the unit ball, the actual uncut or cutoff subcritical kernel differs from Coulomb by at most 2−α once ρ≤1/2. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 20:52 UTC — W2 Part B: VariantSub/KernelLocalConvergence
+The actual singular kernels converge to Coulomb in local L¹ on the unit ball as α→2 and ρ→0. Pinned Lake build and standard-only axiom check passed.
+
