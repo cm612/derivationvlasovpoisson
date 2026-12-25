@@ -1,6 +1,6 @@
 module
 
-public import ChaosF.Final.Extras
+public import ChaosF.Final.ExtrasDefs
 
 /-! # Part F, flux correction (`flux:eq`): inputs, auxiliary terms and the intermediate statements.
 

@@ -13,7 +13,7 @@ public import ChaosF.Section4.Proofs.FrameFinePower
 namespace ChaosF.Proofs
 open Finset Set Classical MeasureTheory ChaosF.S9
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in
 theorem frame_omitted_work_proof
     (hContact : FrameContactListsInput) (hProj : FrameOmitProjectionInput) (hFar : FrameOmitFarInput)

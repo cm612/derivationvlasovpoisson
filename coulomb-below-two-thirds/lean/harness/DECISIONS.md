@@ -141,3 +141,13 @@ In the paper (L4974-5005) the remainder R_i is a nonnegative quantity (`w:all`).
 
 The mass bound for balls of radius `y ≥ r₀` allowed a negative `B`, for which the shell estimate of the difference `D` fails (REPORTS-C, 25 December).
 In the paper (L6690-6800) this constant is `p B`, a nonnegative quantity. The hypothesis `0 ≤ B` is added. Lean statement only; nothing changes in the text.
+
+## 2026-12-25, 08:52 UTC: the reference impulse bound in `S7.long_ext_disp` (counterexample of Team C)
+
+The hypothesis was the package `ExteriorImpulseBounds`, which controls the reference impulse only outside an exceptional set of labels; for an exceptional target in `S₁` the conclusion fails (REPORTS-C, 25 December).
+In the paper (L6268-6275) the maximal bound `ext:max` is imposed on every target of the list. The hypothesis is now exactly this: for each `i ∈ S₁` and each `t` of the step, the reference impulse of the exterior force is at most `Cl L^ml h a_0(d)`.
+Lean statement only; nothing changes in the text.
+
+## 2026-12-25: definitions of `Final/Extras.lean` in their own file
+
+The definitions used by `main_weak`, `main_flux` and `main_core_work` are now in `Final/ExtrasDefs.lean`, so that proof files can import them without the statements. No definition and no statement is changed.

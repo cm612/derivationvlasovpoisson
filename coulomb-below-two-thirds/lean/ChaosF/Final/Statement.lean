@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Final.Proofs.TrjWire
 public import ChaosF.Section4.Frame
 public import ChaosF.Final.Proofs.FinMain
 public import ChaosF.Setting.Law
@@ -56,8 +57,11 @@ theorem main_trajectories (ζ : ℝ → ℝ) (hζ : Cutoff ζ) (β : ℝ) (hβ :
     (hT : 0 < T) (hpad : 0 < pad) (hC : 0 < C₀) (hc : 0 < c₀) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ f : ℝ → Phase → ℝ, ChaosData T pad C₀ c₀ f →
-      ∀ N : ℕ, 2 ≤ N → TrajectoryConclusion ζ β T pad C c f N := by
-  sorry
+      ∀ N : ℕ, 2 ≤ N → TrajectoryConclusion ζ β T pad C c f N :=
+  by
+  obtain ⟨χ, hχ⟩ := RepulsiveChaos.radialCutoff_exists
+  exact ChaosF.Proofs.trw_main stop_removed (fun ζ hζ T pad Cf cf a ha => run_exists ζ hζ T pad Cf cf a ha)
+    (fun χ hχ T pad Cf cf a ha r hr => S4.inner_lists χ hχ T pad Cf cf a ha r hr) χ hχ ζ hζ β hβ T pad C₀ c₀ hT hpad hC hc
 
 /-- Corollary `I:thermal` (with Remark `rem:tail`): the same conclusions with the thermal score condition; the constants depend
 also on `γ`. -/

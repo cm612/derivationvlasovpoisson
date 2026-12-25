@@ -3,6 +3,7 @@ import ChaosF.Setting.CutoffBound
 import ChaosF.Setting.Law
 import ChaosF.Setting.Sanity
 import ChaosF.Final.Statement
+import ChaosF.Final.ExtrasDefs
 import ChaosF.Final.Extras
 import ChaosF.Level0.Tools
 import ChaosF.Level0.FiniteLemmasA
