@@ -890,3 +890,7 @@ Part B, VarSup/CycleFinite. Under VarSupRows μ K α T R, 2 < α < 3, 0 < T and 
 ### 2026-12-25 16:44 UTC — Derive the Hilbert–Schmidt square from the two row estimates
 
 Part B, VarSup/Square. `varSupSquare_HS h hα hT hR` gives both finiteness of the nonnegative square integral and IsHilbertSchmidtKernel of the real convolution. The hypothesis h is VarSupRows μ K α T R. Application to the physical frame is in progress. All four declarations compiled and #print axioms passed with only propext, Classical.choice and Quot.sound. No heartbeat override. C2 velocity separation, C4 velocity integral, C5 density envelope, C3 translated five labels.
+
+### 2026-12-25 16:45 UTC — Bound the singular velocity integral by inverse time separation
+
+Part B, VarSup/Velocity. `varSup_velocity α hα` gives a constant uniform for 0 < h ≤ 1 under the explicit lower distance bound h/2, density ≤ 1 and mass ≤ 1. It includes the case of zero distance from the image. Strict slot and axiom checks passed with only propext, Classical.choice and Quot.sound. Default heartbeats. C4 finished the velocity integral, C2 the separation estimate, C1 and C5 handle densities and rows. C3 translated five labels.
