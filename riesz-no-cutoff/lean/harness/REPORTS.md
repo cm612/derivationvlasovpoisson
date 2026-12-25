@@ -1048,3 +1048,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:39 UTC — N4 one-label projection variance
 
 `mid_single_moment` in MidSingleMoment.lean proves exact covariance cancellation for independent product labels: E(Σj J(Zj))²=N E J² for bounded measurable centered J. This gives √N for the double-projected N4 term after multiplicity; no union bound. Strict build and standard transitive axioms.
+
+### Dot P — 2026-12-25 15:41 UTC — N4 exact multiplicities
+
+`mid_triple_pair_last`, `mid_triple_pair_first`, `mid_triple_one_middle` and supporting summation/count/rotation declarations in MidSumMultiplicity.lean give the exact N−2 and (N−2)(N−1) multiplicities of pair and one-mark projections in distinct triples, including N<3. Eight standard-axiom audits and strict build pass. No power lost through combinatorial counting.
