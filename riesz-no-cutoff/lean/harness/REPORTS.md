@@ -1288,3 +1288,7 @@ MidModeContraction.lean proves the mixed mode equals the centers applied after i
 ### Dot P — 2026-12-25 17:17 UTC — N8 actual conditional Riesz discrepancy closed
 
 `mid_N8_force_actual` in MidN8ForceActual.lean proves the manuscript's conditional discrepancy C N^(-(1+d)/3) for the actual centered singular Riesz kernel and Vlasov product law, uniform in time, frozen source position, N, and any subset of surviving marks. Uses existing BaseProfile/IsVlasovFrame, checked sharp radial rows, exact variance and exact exponent identities. Includes d=0; no additional hypotheses beyond the profile and exponent range. Strict compile and standard transitive axioms.
+
+### Dot P — 2026-12-25 17:19 UTC — N8 mutual outer term
+
+`mid_N8_mutual` in MidN8Mutual.lean proves squared L² ≤960[C(U+N^-3/2 M₂ C₂ B^(-2+d))]² from explicit full/proper projection rows. Only the full kernel uses the pointwise outer-force bound, and the others retain the N4 weighted row powers. Exact square-root and rpow comparisons, strict build, standard axioms. Physical weighted rows remain contingent on Team B N2 and the derivative envelopes.
