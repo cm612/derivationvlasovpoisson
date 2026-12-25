@@ -1,5 +1,6 @@
 module
 
+public import ChaosF.Section4.Proofs.SttFinal
 public import ChaosF.Section4.Proofs.TrpFinal
 public import ChaosF.Section4.Proofs.WtsFinal
 public import ChaosF.Section4.Proofs.PrcNear
@@ -248,8 +249,8 @@ theorem signed_to_triple (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf
         ∀ S₀ S : Finset (Fin N), InnerLists I E χ Z (Cl * logScale N ^ ml) m₁ S₀ S → ∃ S₁ ⊆ S, I.IsList Z (C * logScale N ^ m) m₂ S₁ ∧
           ∀ back, ∀ S' ⊆ S₁, I.IsList Z (C' * logScale N ^ m') m₂ S' →
             |I.signedWork E Z (nearK E χ N) back S' - I.tripleSum E χ (nearK E χ N) (E.ε N * powScale (-10350) N) (Step.dFlat N) back (fun _ _ => 1) (Z (I.from' back)) S'| ≤
-              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) := by
-  sorry
+              (N : ℝ) ^ (-c) * (likelihoodScale N * scH N) :=
+  ChaosF.Proofs.signed_to_triple_proof χ hχ T pad Cf cf a ha r hr Cl ml m₁
 
 /-- **`signed:main` for independent marks** (L4001-4128): a pure product test; `K` is `K^R` or a coarser smooth radial truncation with the same derivative bounds. -/
 theorem triple_sum_test (χ : ℝ → ℝ) (hχ : RadialCutoff χ) (T pad Cf cf a CK : ℝ) (ha : 0 < a) :
