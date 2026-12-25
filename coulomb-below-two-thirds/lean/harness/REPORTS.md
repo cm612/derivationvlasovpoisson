@@ -1463,3 +1463,9 @@ exact ChaosF.Proofs.backward_transfer_proof T pad Cf cf
 ```
 
 Next: the deterministic noncentral/central shell interfaces and remaining probability nodes of MidNodes.
+
+### P — S5.ball_visits: first two conclusions proved; central scale margin checked
+
+Seven modules BallVisitCatalogue, BallVisitFamilyTest, BallVisitOccupancy, BallVisitPairTest, BallVisitIncidence, BallVisitFirstTwo, BallVisitCentralScales. The finite grid now contains all of the frozen posGrid, including its full N⁴ radius. The number of allowed families of ≤K centres is at most (K+1)N^{48K}; one confidence n=ceil(a p+100(K+1)L) pays their union, with n bounded by a fixed multiple of L^{m'+1}p. The occupancy and ordered pair tests are on the original product law, with adaptive masks only after the tuple test. The uniform spatial ball-mass and true conditional future-visit weight give the sharp volume factor |Cs|y³. The existing all-centre visit-row deletion bound pays incidences. `ball_visit_first_two` establishes precisely the first two conclusions (indeed for any positive y and any deterministic t in [0,T]), with one deletion list for all permitted families. In the central regime with r≤r_c, checked `ball_visit_central_scales` gives ell>0, tStar≤tc and qh/ell²≤1, crucial for the triple edge-weight estimate. All 23 declarations build and print only standard axioms (/tmp/BallVisitFirstTwoAxioms.lean).
+
+Remaining for frozen ball_visits: the distinct three-label tuple test for I_ij D_ik when the receiver or partner lies in the prescribed union. Need symmetric bounded quadratic envelope for D_ik from coef_abs_moment, all-centre retained-target row bound for it, and the all-source large-edge degree of coef_lists (tc≥tStar). No statement change. Next: that triple assembly.
