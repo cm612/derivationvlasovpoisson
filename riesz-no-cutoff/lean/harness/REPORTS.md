@@ -3440,3 +3440,8 @@ The exact source blob e53f251bf7505597d2c8485608a8edaa14e50377 passed a fresh is
 ### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/JointSmoothProfiles
 Exact source blob a9e83ea4 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
 
+
+
+### 2026-12-25 21:34 UTC — W2 Part B: VariantSub/ClosedBoxScoreStability
+Exact source blob 934febe7 passed a fresh direct pinned 8570-job build of the twelve modules and the separate Lean axiom audit (propext, Classical.choice, Quot.sound only). Source scan found no sorry, admit, axiom, or unsafe. Frozen statements untouched.
+
