@@ -1794,3 +1794,7 @@ Grid selection allows each realization its own time-modulus constant, avoiding a
 ### W1 — 2026-12-25 — derivative interpolation for parameter limits
 
 Dimension-free first derivative interpolation from uniform value and Lipschitz derivative, to pass bounded fourth jets to third derivatives of the nonlinear Picard limit. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
+
+### W1 — 2026-12-25 — buffered derivative convergence
+
+Dimension-independent derivative Cauchy and derivative-limit estimates on buffered domains from uniform convergence and Lipschitz derivatives. Pinned Lean checked; #print axioms only propext, Classical.choice, Quot.sound.
