@@ -1847,3 +1847,7 @@ On `dot/w2` at `1772272f9`, import `ChaosF.Section7.Proofs.SignedIncrFinal` in `
 ```
 
 The pinned Lake build completed successfully (11456 jobs), and a separate scratch replay of the exact frozen header with this closing term lists only `propext`, `Classical.choice` and `Quot.sound`, as does `incr_mean_proof`. The proofs import definitions directly and do not import `SignedNodes`. No change to the statement. W2 has started the conditional and product bounds of `incr_restore`; Team A keeps `Mkr*` and `HatErr*`.
+
+### W2 — Restoration fine-force and marker estimates (25 December, 09:29 UTC)
+
+For `incr_restore`: `SignedIncrRestoreFineMajorant` at `cc782cee1` proves the derivative-translation estimate for the actual fine force, with a logarithmic mass and price `Δ + (D₀-Δ) l/ε`. It constructs the compact dyadic pieces, checks the first and second jet hypotheses of the Level 1 shell theorem (uniformly in the setup's cutoff bound), and sums their majorants. `SignedIncrRestoreMarker` at `06914fa16` proves exact equality of the tested edge's markers during nested restoration; its work coefficient is unchanged as well. The finite class price and displacement complement bounds are in `SignedIncrRestorePrice`. These modules were checked by pinned Lean and list only standard axioms. The suffix position/shift comparison and simultaneous change of variables for the conditional and product estimates are still under construction. No frozen statement has been changed.
