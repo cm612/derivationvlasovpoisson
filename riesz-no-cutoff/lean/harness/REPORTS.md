@@ -2012,3 +2012,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:14 UTC — N7 actual j-column (second derivative mark)
 
 `mid_N7_j_actual`: for actual centered outer force on second mark, exact IBP of the translated scalar difference, bounded by (C |t| D κ)² uniformly for arbitrary t. Primitive-side M3 first row and legitimacy explicit; score and force physical. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:17 UTC — N7 first mark exact j cancellation
+
+`mid_N7_j_centered`: first-mark vector derivative centered in j, so translated difference paired with force from i cancels exactly, uniformly in shift. Strict Lean and standard axioms.
