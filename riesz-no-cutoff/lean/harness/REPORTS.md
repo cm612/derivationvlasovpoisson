@@ -1996,3 +1996,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:10 UTC — N7 scalar primitive chord L1
 
 `mid_scalar_chord_first_row`: true shifted primitive difference first partner row ≤ |t| D, no small shift assumption. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:11 UTC — N7 j exact score IBP
+
+`mid_N7_j_ibp`: derivative of a scalar observable paired with a velocity-independent force transfers exactly to the velocity score, divergence zero. Strict Lean and standard transitive axioms.
