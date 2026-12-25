@@ -1673,3 +1673,6 @@ Quadratic sparse-window information yields fixed-time rescaled summability, with
 
 ### 2026-12-25 17:54 UTC — W2 Dense: PositiveProductRate
 Uniform positive-part posterior transfer under the actual infinite product parameter law, without assuming an averaged-affinity bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 17:54 UTC — W2 Dense: LocalFromPositiveBlocks
+Exact local summability certificate from the one-law positive-part blocks. Still open: supply all analytic block fields (in particular the Fisher score comparison), pointwise transport continuity and joint measurability. Pinned Lake build and standard-only axiom check passed.
