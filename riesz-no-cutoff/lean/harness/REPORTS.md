@@ -1484,3 +1484,7 @@ MidAnnulusDerivative.lean proves `mid_annulus_space_derivative` and `mid_velocit
 ### Dot P — 2026-12-25 18:47 UTC — exact derivative chain for physical annulus
 
 MidAnnulusChain.lean proves global differentiability of the actual velocity cutoff, local spatial annulus amplitude, and `mid_annulus_chain_bound` for the product composed with differentiable relative position/velocity maps. The two terms have their exact local supports: spatial C |Y|^(-1−α)‖DY‖; velocity C ν⁻¹ |Y|^(-α)‖DW‖ only on ν≤|W|≤2ν. Includes both transition boundaries; arbitrary base velocity. Strict build and standard axioms for all three declarations.
+
+### Dot P — 2026-12-25 18:49 UTC — actual flow starting-velocity Jacobians
+
+`mid_velocity_jacobian` gives the physical single characteristic starting-velocity operator norm ≤C u for position and ≤C for velocity, uniformly in both arbitrary initial marks. Obtained from the checked co-moving finite difference, turning it into a Lipschitz bound and then the fderiv bound. Strict build and standard axioms.
