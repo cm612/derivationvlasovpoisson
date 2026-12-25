@@ -934,3 +934,7 @@ Part B, VarSup/Physical. varSup_frame_rows hf hΦ hα supplies VarSupRows for ev
 ### 2026-12-25 16:55 UTC — Interpolate the affinity bound between grid points
 
 Part B, VarSup/Interpolate. C6 proved varSup_interpolate hC hu N g hg hclose A E hmod hgood he. The modulus, grid-point bound and event-to-affinity comparison enter explicitly. Default heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
+
+### 2026-12-25 16:55 UTC — Extract eventual simultaneous success for all reference choices
+
+Part B, VarSup/Eventually. C1 proved varSup_eventually μ B h for any finite choice type from an eventual inverse-square estimate on the exceptional sets. Default heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
