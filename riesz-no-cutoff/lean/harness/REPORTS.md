@@ -4353,3 +4353,7 @@ uniform quotient continuity of parameter derivative. Pinned Lean kernel check an
 ### W1 — 2026-12-25 22:30 UTC
 
 joint continuity of actual time-phase parameter score. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+integrable genuine parameter density derivative and exact mass-zero and field derivative. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
