@@ -3285,3 +3285,8 @@ The full posterior affinity lemma holds for the actual subcritical variants, inc
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PosteriorProduct
 The cutoff-valid posterior bound integrates over an active block of one common positive product prior. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/FisherEntryStability
+Fisher entries are stable under uniform score and L¹ density perturbations. Pinned Lake build and standard-only axiom check passed.
+
