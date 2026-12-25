@@ -980,3 +980,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:04 UTC — N3 dyadic residence summation
 
 `mid_dyadic_active_integral` in MidDyadicDuration.lean gives the full dyadic time integral at order p>1 with bound (10M c^(1-p)/ν)/(1−2^(1-p)). At p=2−d and 3−d these give the exact c^(-1+d)/ν and c^(-2+d)/ν powers, uniform geometric constant for d<1/2; no N loss. Strict Lean build, standard axiom audit. Next apply to actual annular and common-velocity derivative kernels.
+
+### Dot P — 2026-12-25 15:05 UTC — N3 singular active integral
+
+`mid_singular_active_integral` in MidSingularDuration.lean eliminates the dyadic decomposition hypothesis: for any contribution supported where c≤|Y| and ν≤|W| and dominated by M|Y|^{-p}, the full integral is at most (10M·2^p c^(1-p)/ν)/(1−2^(1-p)). The geometric covers are proved measurable via actual reference paths. Strict module checks pass, standard three transitive axioms only.
