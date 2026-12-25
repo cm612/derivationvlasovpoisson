@@ -46,6 +46,7 @@ public import RieszChaos.ProofsB.S2.S2QPointwise
 public import RieszChaos.ProofsB.S2.S2Shift
 public import RieszChaos.ProofsB.S3.GoodInputsS2
 public import RieszChaos.ProofsB.S4.S4Statements
+public import RieszChaos.ProofsB.S4.S4GoodMeas
 public import RieszChaos.ProofsB.S5.S5Induction
 public import RieszChaos.ProofsB.S5.S5BackgroundHu
 public import RieszChaos.ProofsB.S5.S5TestedHu
@@ -64,6 +65,8 @@ public import RieszChaos.ProofsB.S5.Local.S5LocalDiffStep
 public import RieszChaos.ProofsB.S5.Local.S5IndependentDerivExplicit
 public import RieszChaos.ProofsB.S5.FiniteStep.S5FiniteStepTelescoping
 public import RieszChaos.ProofsB.S5.S5InverseToolkit
+public import RieszChaos.ProofsB.S5.Limit.S5DetAllOffset
+public import RieszChaos.ProofsB.S5.Limit.S5DetLower
 public import RieszChaos.ProofsB.S6.Integration
 public import RieszChaos.ProofsB.S7.S7Main
 public import RieszChaos.ProofsB.S9.MicJWeighted
