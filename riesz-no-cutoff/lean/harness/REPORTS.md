@@ -2156,3 +2156,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 23:06 UTC — N8: weighted common-translation double projection
 
 mid_shifted_difference_double_of_weighted_majorant extends the checked common-translation argument from squared impulse to arbitrary measurable nonnegative product majorant, needed for |AK^B|. No sup force in the proper projection. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
+
+### Dot P — 2026-12-25 23:07 UTC — N8: conditional singular force on the genuine independent complement
+
+mid_N8_conditional_complement transports the normalized subset moment bound to the complement via exact product-measure splitting, allowing unbounded integrable force rows and arbitrary measurable nonnegative coefficient on the frozen marks. No fixed N power loss. Lean exit 0; #print axioms [propext, Classical.choice, Quot.sound].
