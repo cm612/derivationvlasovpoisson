@@ -1672,3 +1672,11 @@ U(1+G_*m) ≤3h N^(-20000 eta) and
 Next: positive-price assembly, near exceptional contribution, and
 the baseline positive-test interface (the first conclusion of
 linear_positive_test, still open and explicitly identified).
+
+### P — 2026-12-25 04:44 UTC: central cube family and near incidence prices
+
+Two further independently checked declarations:
+- `CentralCubeFamilyCost.central_cube_family_cost` (namespace `ChaosF.Proofs`): includes both sparse incidence and volume mean of every far family, with cubic cost at most `12 K^7 p h N^(-eta/100)`, and mixed cost at most `4 K^5 p h N^(-eta/100)` (the latter for the distinct-source ball test).
+- `CentralCubeNearCost.central_cube_near_scale`: the whole near exceptional bracket scale, including the `(tStar+eStar)/ell` factor, is at most `12 h N^(-20000 eta)` before logarithms.
+
+Both modules built with pinned Lean 4.37, `-DautoImplicit=false -DrelaxedAutoImplicit=false -j1`; both `#print axioms` exactly `[propext, Classical.choice, Quot.sound]`. Frozen statements unchanged. Remaining: deterministic finite-sum split using the cover and row threshold, repeated-source diagonal, near-set incidence with row/clip caps, event intersection. Baseline `kap * F0` uses the existing first positive conclusion of `linear_positive_test`; will keep this dependency explicit until that node is proved.
