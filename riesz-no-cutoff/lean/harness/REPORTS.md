@@ -1508,3 +1508,7 @@ MidAnnulusChain.lean proves global differentiability of the actual velocity cuto
 ### Dot P — 2026-12-25 18:56 UTC — actual clamped raw derivative measurability
 
 `mid_raw_derivative_clamped_measurable` proves joint measurability of the true starting-velocity fderiv of N2's physical pulled-back raw annulus over time and both marks. Uses Mathlib's parameterised fderiv measurability with explicit parameter product (time, starting position, second mark). Earlier elaboration timeout resolved by explicit types rather than changing the statement. Strict build, standard axioms.
+
+### Dot P — 2026-12-25 18:57 UTC — physical fixed-time derivative measurability
+
+`mid_raw_derivative_fixed_measurable` specializes the clamped joint result to actual s∈[0,T], 0≤u≤1, proving measurability of the derivative norm in both phase marks. Strict build and standard axioms.
