@@ -3295,3 +3295,8 @@ Fisher entries are stable under uniform score and L¹ density perturbations. Pin
 ### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/ShortFlowWeights
 A short inverse characteristic preserves a common phase-decay weight with an absolute constant. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 21:02 UTC — W2 Part B: VariantSub/PicardInverseStep
+The weighted variant force estimates give one uniform inverse-characteristic Picard difference bound. Pinned Lake build and standard-only axiom check passed.
+
