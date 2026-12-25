@@ -1736,3 +1736,7 @@ Strict Lean, standard axioms for `mid_linear_center_apply` and `mid_centered_vec
 ### Dot P — 2026-12-25 20:18 UTC — N4 actual projection centering
 
 Strict Lean and standard axioms: `mid_shell_projection_center` establishes true shifted product centered in j for every j-independent offset, and actual unshifted product centered in k, for both A/LU clocks.
+
+### Dot P — 2026-12-25 20:19 UTC — N4 translated actual-derivative-shaped full row
+
+Strict Lean, standard axioms: `midTranslatedDerivativeKernel`, `mid_translated_derivative_full_moment` give centered full kernel and exact (G R)² bound for CLM-valued primitive derivative applied to vector impulse at arbitrary measurable j-independent shift, without converting to gradient coordinates.
