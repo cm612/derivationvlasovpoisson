@@ -4341,3 +4341,7 @@ normalized initial log-density Lipschitz in common total perturbation. Pinned Le
 ### W1 — 2026-12-25 22:30 UTC
 
 honest active-direction derivatives from nonlinear log jets. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
+
+### W1 — 2026-12-25 22:30 UTC
+
+uniform derivative Lipschitz bound and inner active box. Pinned Lean kernel check and #print axioms: standard axioms only. Exact finite variant remains open.
