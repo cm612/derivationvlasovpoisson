@@ -1460,3 +1460,7 @@ MidBallImpulse.lean defines the actual absolute visited-ball impulse and proves 
 ### Dot P — 2026-12-25 18:38 UTC — actual enlarged majorant joint measurability
 
 `mid_ball_impulse_joint_measurable`, `mid_enlarged_impulse_joint_measurable` in MidBallImpulseMeas.lean prove full measurability in both marks using the product with time last, rather than the previously timed-out swap elaboration. This allows direct application of the checked common-translation product estimate to the actual shell majorant. Strict build, both standard axioms.
+
+### Dot P — 2026-12-25 18:39 UTC — symmetric physical majorant
+
+`mid_ball_impulse_symm` and `mid_enlarged_impulse_symm_nonneg` prove exact symmetry and nonnegativity of the actual enlarged absolute impulse. Hence every row estimate applies to both orientations, as required for the simultaneous common shift. Both strictly compiled and axiom-clean.
