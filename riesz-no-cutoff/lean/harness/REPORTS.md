@@ -1820,3 +1820,7 @@ Strict Lean and standard axioms: `mid_N4_shell_normalized` proves the manuscript
 ### Dot P — 2026-12-25 20:51 UTC — N4/Z single projections uniform in chord parameter
 
 Strict Lean and standard axioms: `mid_shell_shifted_single_param` extends both actual single projections to λA/N, λ∈[0,1], without any extra rate; apply product row to λA. Required for true Z chord.
+
+### Dot P — 2026-12-25 20:52 UTC — N4/Z double projection uniform chord parameter
+
+Strict Lean and standard axioms: `mid_shell_shifted_double_param` extends true double common-translation projection to λA/N, λ∈[0,1], using common-shift geometry at λ times the inner chord parameter. No additional factor.
