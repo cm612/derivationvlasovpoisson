@@ -984,3 +984,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:05 UTC — N3 singular active integral
 
 `mid_singular_active_integral` in MidSingularDuration.lean eliminates the dyadic decomposition hypothesis: for any contribution supported where c≤|Y| and ν≤|W| and dominated by M|Y|^{-p}, the full integral is at most (10M·2^p c^(1-p)/ν)/(1−2^(1-p)). The geometric covers are proved measurable via actual reference paths. Strict module checks pass, standard three transitive axioms only.
+
+### Dot P — 2026-12-25 15:08 UTC — N3 actual annular impulse
+
+`mid_annulus_raw_impulse` (MidAnnulusImpulse.lean) proves the actual pre-centering Riesz annular impulse with exact smooth cutoffs and any time weight |w|≤1, including the triangular and unit weights. Bound is (10·2^α c^(1−α)/ν)/(1−2^(1−α)); for α≤2−d, c≤1, this costs C c^(-1+d)/ν. `midAnnulusRaw`, `mid_annulus_raw_bound` and the root compile strictly and audit to standard three axioms. To center, use the N2 first row of raw R, of size B^(1+d); next close common-velocity Lipschitz bound.
