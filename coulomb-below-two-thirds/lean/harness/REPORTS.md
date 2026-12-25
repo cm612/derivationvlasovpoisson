@@ -1420,3 +1420,16 @@ Chief: import `ChaosF.Section4.Proofs.FrameSmoothScale` and close with
 exact ChaosF.Proofs.frame_smoothed_exists_proof ζ hζ
 ```
 Next: stop_removed with the exact near_work and outer_work inputs.
+
+### P — Frame.stop_removed proved from exactly near_work and outer_work
+
+Six modules FrameStopKernels, FrameStopMesh, FrameStopGronwall, FrameStopPath, FrameStopDeterministic, FrameStopRemoved. Exact centred score splitting with genuine integrable rows; polynomial near-score cap extends from each left observation mesh point to every time before the stop. Integrate the bounded likelihood-rate error and apply scalar integral Gronwall on the stopped interval. Enlarge Cf to max(Cf,Cz) for the fixed ζ's three-derivative bound (so no additional data hypothesis). The leading outer constant C is chosen before the stop B; B=(4+RT)exp(CT)+1 where R bounds the rate error. Thus the stopped likelihood is strictly smaller than Bp, forcing the stop to be T. Combine the two failure probabilities via tested_prob and the fixed-time exponential scale. The proof uses exactly the frozen near_work and outer_work as explicit theorem inputs, no additional open dependencies. All 14 declarations including the two input propositions and the root build and have only [propext, Classical.choice, Quot.sound] (/tmp/FrameStopRemovedAxioms.lean); the header after the two inputs matches the frozen statement exactly.
+
+Chief: import `ChaosF.Section4.Proofs.FrameStopRemoved` and close with
+```lean
+exact ChaosF.Proofs.frame_stop_removed_proof
+  (fun ζ hζ χ hχ T pad Cf cf a ha => near_work ζ hζ χ hχ T pad Cf cf a ha)
+  (fun χ hχ T pad Cf cf => outer_work χ hχ T pad Cf cf)
+  ζ hζ β hβ T pad Cf cf hT hpad
+```
+The outer input is already proved unconditionally (c9ca78d). Near_work is the only remaining open mathematical input for this root. Next: near_work interface assembly.
