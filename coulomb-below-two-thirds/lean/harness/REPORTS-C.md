@@ -1155,3 +1155,7 @@ Part B, VarSup/AffinityFormula. C6 varSup_joint_prob and varSup_affinity_formula
 ### 2026-12-25 17:40 UTC — Integrate the weighted ordered pair sum under the product law
 
 Part B, VarSup/PairRate. C2 varSup_pair_rate with measurable weights, uniform row bound and N ≥ 2. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
+
+### 2026-12-25 17:40 UTC — Differentiate the initial product density along the particle field
+
+Part B, VarSup/ProductRate. C4 varSup_rate_le α hf hp Z assumes positive C¹ initial density. Slot build and axiom checks passed (propext, Classical.choice, Quot.sound). Default heartbeats. C1 product rate integration, coordinator reduction of the analytic inputs, auditor full SignedNodes, C2–6 next reference and information estimates.
