@@ -1990,3 +1990,7 @@ Actual rank regularity propagates with bounded same-order density jets, and orde
 ### W1 — 2026-12-25 20:12 UTC
 
 Both signs in symmetric Picard horizon have identical top jet majorant. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
+
+### W1 — 2026-12-25 20:12 UTC
+
+Both time signs preserve phase-only Gronwall coefficient and inhomogeneous first parameter source. Lean checked with only three standard axioms; no sorryAx. Exact eq:param-der in progress.
