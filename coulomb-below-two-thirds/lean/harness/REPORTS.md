@@ -2942,3 +2942,7 @@ Deterministic translated repeated-cost estimate `w2_rep_bound`, with ordinary ge
 ### W2 — 2026-12-25 16:32 UTC — translated propagation near is closed
 
 `w2_hat_prop_near` proves the exact `arr_hat_On` field with the genuine hatted predictor and frozen past list. One deletion union, ordinary position control pulled through the joint law; only logarithmic loss. Pinned Lake and transitive axioms check passed with propext, Classical.choice, Quot.sound only. The W1 handoff was also repaired independently: both `w1_hat_prop_near` and `w1_hat_prop_repeated` now pass the ordinary integrated build (12236 jobs) and the same transitive axiom audit. Next: repeated integration and exact `OutTests` inputs.
+
+### W2 — 2026-12-25 16:36 UTC — prove the exact translated repeated field
+
+`w2_hat_prop_repeated` proves the exact translated `arr_hat_On` field. The two ordered source placements are handled by the checked W1 symmetry/reindexing identities; the tube/degree and positive-class bounds are taken on one union. The scale is unchanged up to logarithms. Pinned ordinary Lake verification completed 13102 jobs, and the precise axiom check lists only propext, Classical.choice, Quot.sound. Next: plug in exact Team C exterior inputs, and advance Part B while they are built.
