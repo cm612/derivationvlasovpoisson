@@ -1035,3 +1035,10 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 
 `infoGram_model_uniform` uses the relative-speed change of clock to make all encounter tolerances uniform for speeds in [1,Wmax]. Pinned Lean build and transitive standard-axiom audit passed.
 
+
+
+
+### W2 — 2026-12-25 15:06 UTC — prove the normalized transverse score contrast
+
+`infoGram_oscillatory_score` gives a positive order-one transverse component on the opposite cosine slices, with perturbation 2E+2Ld. Pinned Lean build and transitive standard-axiom audit passed.
+
