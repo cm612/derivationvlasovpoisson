@@ -1057,3 +1057,12 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - The remaining inputs are exactly the S5 good-zone, two-preimage, derivative/determinant, continuity and good-fibre measurability fields. `StrongProfile` matches the frozen `lemma_sign`; no S3 probability estimate and no zero-offset substitution is used.
 - Checks: independent clean and production rebuilds with both strict options; full `lake build RieszChaos`: 19901 jobs. All 29 public declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no name collisions or forbidden constructs; the 86-module closure excludes `Estimates/Sign`. Only style warnings remain.
 - `smy385yr0` ended accepted as a conditional component. New S10 run `smy39gqqx` takes `eq:trpred` and `eq:row` with S5/S9 inputs explicit.
+
+## 2026-12-25 — S5 conditional scaled-closeness package integrated
+
+- Branch/code: `team-b/main` `a48ec00613436a71150176f83092794d8a8397f5`.
+- Proved refined majorant persistence, force/update differences, the one-step contraction+forcing estimate `prediction_update_step_close`, and the coarse-background, final-background and tested-path inductions with the exact scaled exponents. The good event, first-order force inputs, field continuity and closure inequalities remain explicit hypotheses.
+- This is not complete S5: the `h/u` position refinement is not yet stated, and part (ii) (fixed-order derivatives and determinant `1+O(N^-1000)`) remains open. Higher-order `PredictionScaledForceDerivInput` and `ScaledPathDerivInput` must not be treated as supplied by S1.
+- Integrated eight modules under `ProofsB/S5/`, splitting the three large sources at declaration boundaries; every file is below 450 lines. The exact duplicate `continuous_predictionM` was removed in favour of the S3 theorem with named arguments. No other declaration was changed.
+- Checks: corrected clean rebuild and strict production build with both options; full `lake build RieszChaos`: 19917 jobs. All 48 declarations print exactly `[propext, Classical.choice, Quot.sound]` through the root; no collisions or forbidden constructs; the 103-module closure excludes `Estimates/Sign`.
+- `smy37sdi3` ended accepted as conditional support. Continuation `smy39tf1n` has two members: m1 on the `h/u` refinement and m2 on derivative/determinant estimates.
