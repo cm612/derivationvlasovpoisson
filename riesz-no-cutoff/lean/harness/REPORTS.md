@@ -885,3 +885,13 @@ GATE 2b PART 2 READY d5299765f302680c0fc224b542f75f50db600ef1
 - Checks — rebuilt all 20 submitted modules from source, then all nine new production modules with both strict options; full `lake build RieszChaos` succeeded with 19529 jobs. All 38 new public declarations have exactly `[propext, Classical.choice, Quot.sound]` through the root import, with no external name clashes; their 172-module closure excludes `Soft/ExactCoulomb`.
 - `eq:softgrad` remains unproved: the member left row/shell/Volterra estimates and `DiffRow.lean`, but no target increment theorem and no coordinator-verified final package. `lemma_sign` remains open after the verified integrability, `r=0`, reduction, and single-pair `r=1,u=0` support; the forest/Jacobian and switch/visit estimates are missing.
 - `smy2pmnh6` ended with M1–M4 and M5 accepted. The exact-Coulomb identity was not accepted, and no replacement swarm was started after the run ended.
+
+
+## 2026-12-25 — `exists_zeroEmpiricalLimitModel` CLOSED; I1 replacement running
+
+- Branch/code commit: `team-b/main` `1981c3edfbdf3d3c98093f56fceb8ffb76deda44`.
+- Accepted `smy2x23d0/m5` for this node after independently rebuilding its five modules and checking the exact production adapter. Added a scalar fourth-moment Kolmogorov–Chentsov theorem, isonormal/adjoint L² estimates and the measurable continuous empirical model. Replaced only the frozen `sorry` in `Variants/ZeroDensity.lean`; the statement bytes are unchanged and the actual root prints `[propext, Classical.choice, Quot.sound]`.
+- Supporting reductions (not headline closure): `exists_continuousLimitModel_of_scalar` leaves the scalar second-chaos/trace-log continuity input, and `strongProfile_to_flatProfile` / `exists_flatProfile_of_exists_strongProfile` reduce the two profile nodes to one local existence problem.
+- Checks — full `lake build RieszChaos` succeeded with 19539 jobs. All 33 new public declarations have standard axioms and no external name clashes; the 164-module proof closure excludes `Variants/ZeroDensity`. Only style/deprecation warnings remain.
+- Replacement `smy2yl7t9` is running for the remaining I1 chain: nonzero local strong/flat profile existence, flat weighted Dyson machinery, the general-alpha strict-loss layer, and scalar HS time regularity for `exists_continuousLimitModel`; then `lemma_mid` and `lemma_micro_*`.
+- Last compiling submitted file: `StatementCheck.lean`. First open analytic input: a nonzero classical `IsClassicalVlasovOnInterval` solution with smooth Schwartz/log-derivative bounds. The small-time HS-only route to `strict_loss_of_independence` was not repeated.
