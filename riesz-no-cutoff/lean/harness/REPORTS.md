@@ -1155,3 +1155,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:49 UTC — information matrices: EncounterKernelUniform
 
 `infoGram_encounter_kernel_uniform` proves the exact L/(64r) bound with the independent tolerances. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
+
+### W2 — 2026-12-25 15:49 UTC — information matrices: OscillatoryStable
+
+`infoGram_oscillatory_stable` extends the oscillatory crossing gain to nearby points in initial coordinates; its velocity error is O(r), while its relative spatial tolerance remains fixed. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. The remaining Part F team inputs are not yet available to insert.
