@@ -1809,3 +1809,6 @@ Uniform positive-order phase jets of the actual perturbed log-weight. Pinned Lea
 
 ### 2026-12-25 18:25 UTC — W2 Dense: DiagonalTransport
 Product Vlasov transport of retained states, with the square of the physical one-particle density bound. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:25 UTC — W2 Dense: DiagonalRelative
+Exact measure-preserving shear and Fubini for the physical pair, with a retained anchor and relative velocity. Pinned Lake build and standard-only axiom check passed.
