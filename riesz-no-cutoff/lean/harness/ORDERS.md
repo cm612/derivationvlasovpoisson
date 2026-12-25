@@ -727,3 +727,7 @@ To avoid double work: the inputs `hTMeas`, `hCont`, `hFTC`, `hQint`, `hInts`, `h
 ## 2026-12-25 13:20 UTC — plan for `lem:micro`, `lem:mid`, `lem:sign`
 
 The plan is in `harness/PLAN-MICRO.md`: about 40 jobs with their statements in the notation of the text, dependencies, and the exponents of all comparisons, recomputed here from the tables (all hold; the smallest margin is N^(-0.000735), so no fixed power of N may be lost). Priority for Team B: I1 as running, then E3, E4 (`eq:softgrad`). Every further free member takes one job of the first group: **M1, M2, M3, M4, M5, S1, S2, S8** have no open input. `lemma_sign` (I2) follows after S4-S7: do not start its general case before; the member on I2 takes S1 and S2 instead. Write in REPORTS which job is taken before starting. First milestone: M8, the subcritical lemma below 9 - √51.
+
+## 2026-12-25 13:24 UTC — M4, M5, M7 of PLAN-MICRO are done here
+
+Files `ProofsB/Mic*.lean`. Free for Team B from the first group: **M1, M2, M3, S1, S2, S8**.
