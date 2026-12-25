@@ -39,6 +39,8 @@ public import RieszChaos.ProofsB.N2.N2Main
 public import RieszChaos.ProofsB.S1.Results
 public import RieszChaos.ProofsB.I1StrongFlat
 public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
+public import RieszChaos.ProofsB.StrongProfile.SFConvMain
+public import RieszChaos.ProofsB.StrongProfile.SFClassical
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
 public import RieszChaos.ProofsB.M2TruncatedQuadraticAvg
