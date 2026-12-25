@@ -2181,3 +2181,8 @@ Freezing all other scales yields an admissible background and the exact normaliz
 ### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedGridIndex
 The retained lattice is the exact principal submatrix of the original grid, via an injective index map. Pinned Lake build and standard-only axiom check passed.
 
+
+
+### 2026-12-25 19:19 UTC — W2 Part B: Dense/RetainedVelocityCells
+A buffered encounter centre is retained at radius 3ξ/2; its full transported support stays inside radius 2ξ. Pinned Lake build and standard-only axiom check passed.
+
