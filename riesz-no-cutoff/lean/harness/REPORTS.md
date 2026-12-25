@@ -1984,3 +1984,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 22:01 UTC — N7 physical velocity IBP interface
 
 `mid_N7_linear_ibp` transfers the derivative of g to A in the linear i-projection under the physical phase law, for arbitrary velocity-independent force (both sources i/j). Exact score and divergence coefficient, no bound on absolute velocity. Strict Lean and standard transitive axioms.
+
+### Dot P — 2026-12-25 22:04 UTC — N7 transferred i row
+
+`mid_N7_i_linear_row` bounds the true transferred linear scalar kernel in second norm by R G κ, from transfer first row R, g second row G and force second row κ. Conditional m integrated first; force can depend on i or j. Strict Lean and standard transitive axioms.
