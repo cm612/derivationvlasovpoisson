@@ -1967,3 +1967,16 @@ Nine further declarations checked, all strict pinned Lean and only standard axio
 - CurShiftExtraScales: cur_shift_extra_scales (current r_c/R/epsilon/h/b margins).
 
 The important trimming point is that deleting a heavy tuple's third source alone does NOT remove its force from the receiver. The receiver-trim draft expands the heavy cover to receivers of all incident tuples, retaining every source in the force sum, at an extra bounded-degree factor. This and the probabilistic application have not yet passed the actual module build, and remain uncommitted. Dependency replay now ~1265/1382.
+
+### P — 2026-12-25 10:09 UTC — cur_shift receiver trim, exact product law and deterministic geometry
+
+Pinned Lean 4.37.0 / Mathlib b19a33db: the following eight new modules were individually built with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -j1 -o .lake/build/lib/lean/ChaosF/Section7/Proofs/<module>.olean ChaosF/Section7/Proofs/<module>.lean`. Independent imported-module `#print axioms` checks of all 16 declarations returned exactly [propext, Classical.choice, Quot.sound].
+- CurShiftHeavyTrim / CurShiftReceiverTrim: cur_shift_heavy_trim, cur_shift_receiver_trim (heavy tuple cover and expansion to all incident receivers; no omitted third source is silently dropped from the force).
+- CurShiftJointProduct: curJointMarkLaw, cur_joint_mark_prob, cur_joint_product_lintegral (exact iid augmented mark law).
+- CurShiftCubeAverage: cur_shift_cube_average (subcritical cube kernel expectation).
+- CurShiftMultDegree: cur_shift_mult_edge_bound, cur_shift_mult_rows, cur_shift_mult_bad (row and column degree bounds for the clipped multiplier's bad edges).
+- CurShiftDegrees: cur_shift_degree, cur_shift_near_source (fine graph degree; outside S₀ sources contribute no near impulse).
+- CurShiftVisitMeas: cur_frozen_meas, cur_frozen_visit_meas.
+- CurShiftFrozenGood: cur_shift_frozen_deriv_eq, cur_frozen_deriv_meas, cur_frozen_good_meas.
+
+The remaining cur_shift proof is the conditional weighted-probe moment and common measurable event, followed by the deterministic sum and union of receiver trims. The nominal h is only an upper bound on b-a; the short-window coarse occupation draft now treats the degenerate interval separately and uses b-a in its Markov estimate. No open statements used by these 16 declarations. No changes to frozen nodes or to other teams' files.
