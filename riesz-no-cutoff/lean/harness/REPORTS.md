@@ -1962,3 +1962,6 @@ Derive local scaled decay of the actual marginal affinities from one supported p
 
 ### 2026-12-25 18:51 UTC — W2 Dense: ClosureFromSupportedBlocks
 The exact frozen output now follows from the explicit DenseSupportedPositiveBlocks construction only. Missing: uniform actual local perturbation/Fisher certificates, especially actual nonlinear score evolution and the bounded Fisher-to-J comparison. No theorem or frozen statement altered. Pinned Lake build and standard-only axiom check passed.
+
+### 2026-12-25 18:54 UTC — W2 Dense: CutoffPulledSchur
+Pulling back the omitted Coulomb core along the actual measure-preserving Vlasov characteristics keeps both Schur budgets. Pinned Lake build and standard-only axiom check passed.
