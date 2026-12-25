@@ -2474,3 +2474,9 @@ The genuine integrated short generator has the exact time-integrated kernel pair
 ### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortRemainderCentring
 The exact short uncut propagator and generator preserve constants in both adjoint orientations, so the Schatten remainder is centered. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 19:49 UTC — W2 Part B: InfoGram/ShortJActualGrid
+Identifies the actual short uncut operator pairing with its centered lattice kernel entry. Pinned Lake build and standard-only axiom check passed.
+
