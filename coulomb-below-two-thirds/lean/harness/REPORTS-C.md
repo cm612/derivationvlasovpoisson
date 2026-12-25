@@ -898,3 +898,7 @@ Part B, VarSup/Velocity. `varSup_velocity α hα` gives a constant uniform for 0
 ### 2026-12-25 16:48 UTC — Separate velocities over short Vlasov time intervals
 
 Part B, VarSup/VelocitySeparation. C2 proved varSup_velocity_separation hf hΦ for the given BaseProfile and IsVlasovFrame. The conclusion holds for every pair of times in a common short interval with lower bound |s−t|/2 times the velocity difference. Local 350000 heartbeats. Slot build and axiom check passed (propext, Classical.choice, Quot.sound). No open lemma used. C1 on physical estimates, C3 finished the translated five-label test, C5 on the density envelope. Coordinator checking the translated matrix, then assembling the physical estimates with the cycle bound. No additional node claimed.
+
+### 2026-12-25 16:48 UTC — Normalize the spatial and velocity density envelope
+
+Part B, VarSup/Envelope. C5 proved varSup_envelope hf by uniform Schwartz decay of order eight. The same measurable weight in position and velocity is bounded by one and has mass at most one. Slot build and axiom check passed (propext, Classical.choice, Quot.sound), no override or open input. C1 finishing physical estimates, C2 and C4 separation and velocity bounds available, C6 cycle expansion complete. Next combine with the frame and check the translated matrix and the whole SignedNodes build.
