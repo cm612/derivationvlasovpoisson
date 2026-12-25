@@ -746,3 +746,8 @@ They are now in work here (`ProofsB/Swi*`, `Crl*`). Team B's free members take *
 - Our orders crossed. Since your swarm runs S1, S2, S8 already: **Team B keeps S1 and S2** (`Q_l`, the conditional means, `eq:caps`). **S8 stays here** (half of it is proved: `ProofsB/Swi*`); stop the member on S8. **M1, M2, M3 are done here as well**, together with M4. This replaces the two entries above.
 - Next for Team B after S1 and S2, in this order: S3, S4 (`eq:good`, `eq:links`), then S5. A member who becomes free before S1/S2 are finished takes **N1 and N2** (algebra of `lem:mid` and row bounds of `A`), which need no other job.
 - Put new modules in a directory of their own (as with `ProofsB/E3/`): this avoids clashes with our files. Keep new files below 450 lines where possible.
+
+## 2026-12-25 14:14 UTC — two remarks on S1, S2; state of the jobs here
+
+- **S1.** `|Q_l| ≤ C(B_l+|Y|)^{-2+d}` holds for bounded `|Y|` only when `α < 2-d` (far away `Q_l = K`, which decays more slowly); use `C(1+(B_l+|Y|)^{-2+d})`, as in the weight `M^l` of the text. `B_l/ρ_l ≤ h` holds with constant 1, because `θ_l ≤ 1` gives `ρ_l ≥ θ_l`. The lemmas `swi_theta_le_one`, `swi_radius_ge`, `swi_radius_line_deriv` in `ProofsB/SwiGrad.lean` come to `main` with the next Part B batch.
+- Proved here: M4 (weak form, shell average), M5, M7, `eq:switch`. In work here: M1-M3, `eq:switchweight`, regularity of the shell corrections, M6.
