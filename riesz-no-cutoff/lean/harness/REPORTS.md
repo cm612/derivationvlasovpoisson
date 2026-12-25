@@ -3868,3 +3868,9 @@ Finite fixed-data theorem: confined to the true short interval, with frequency-u
 Finite fixed-data theorem: confined to the true short interval, with frequency-uniform geometry and a fixed short horizon for each frequency. Exact candidate source, build and standard-axiom checks.
 
 
+
+
+### 2026-12-25 22:46 UTC — W2 Part B: InfoGram/OscillatoryScaleOn
+Exact source rechecked with the pinned build and standard-axiom audit. This prepares the all-size polynomial estimate on a fixed, inverse-frequency physical horizon. Frozen statements untouched.
+
+
