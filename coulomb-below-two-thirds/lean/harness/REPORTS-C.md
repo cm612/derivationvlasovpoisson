@@ -930,3 +930,7 @@ Part B, VarSup/Scale. C3 proved varSup_scale hc hd hA hB and the growth limits f
 ### 2026-12-25 16:55 UTC — Prove both kernel estimates in the initial Vlasov frame
 
 Part B, VarSup/Physical. varSup_frame_rows hf hΦ hα supplies VarSupRows for every time in a common short interval with finite R. Only BaseProfile, IsVlasovFrame and 2 < α < 3 are needed. Used pushforward and two-time composition, with the diagonal times handled separately. Local 480000 heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
+
+### 2026-12-25 16:55 UTC — Interpolate the affinity bound between grid points
+
+Part B, VarSup/Interpolate. C6 proved varSup_interpolate hC hu N g hg hclose A E hmod hgood he. The modulus, grid-point bound and event-to-affinity comparison enter explicitly. Default heartbeats. Slot build and axiom checks passed with propext, Classical.choice, Quot.sound. C2 series, C4 Schur, coordinator on the physical square and the probabilistic assembly. No additional headline closure.
