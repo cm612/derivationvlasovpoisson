@@ -1127,3 +1127,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### W2 — 2026-12-25 15:43 UTC — information matrices: EntryLower
 
 `infoGram_entry_lower` transfers positive lower bounds for the exact kernel to full bump-pair entries without fixing the crossing velocities. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
+
+### W2 — 2026-12-25 15:43 UTC — information matrices: GapStable
+
+`infoGram_gap_stable` and `infoGram_gap_error_split` pass a Frobenius lower bound through operator and optional-mixture errors. Pinned `lake build` and transitive `#print axioms` passed with standard axioms only. Part F remains first for insertion of the remaining team clauses; these Part B proofs are independent of them.
