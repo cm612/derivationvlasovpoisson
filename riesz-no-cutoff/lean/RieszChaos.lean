@@ -58,6 +58,8 @@ public import RieszChaos.ProofsB.StrongProfile.SFLagrangian
 public import RieszChaos.ProofsB.StrongProfile.SFConvMain
 public import RieszChaos.ProofsB.StrongProfile.SFClassical
 public import RieszChaos.ProofsB.StrongProfile.Short.SPUniformSchwartz
+public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpJet
+public import RieszChaos.ProofsB.StrongProfile.Exp.SPExpDilation
 public import RieszChaos.ProofsB.StrongProfile.Dilation.SPDilationMain
 public import RieszChaos.ProofsB.FlatAdjoint
 public import RieszChaos.ProofsB.M2TruncatedL2Reduction
@@ -66,6 +68,7 @@ public import RieszChaos.ProofsB.E4Inc.E4IncTripleKernel
 public import RieszChaos.ProofsB.E4Inc.E4IncPair
 public import RieszChaos.ProofsB.E4Inc.E4IncForceBridge
 public import RieszChaos.ProofsB.E4Inc.E4IncPhysicalTriple
+public import RieszChaos.ProofsB.E4Inc.E4IncClosureAll
 public import RieszChaos.ProofsB.M3QuadMeasurable
 public import RieszChaos.ProofsB.BackwardAdjointProof
 public import RieszChaos.ProofsB.SeparationEvent
