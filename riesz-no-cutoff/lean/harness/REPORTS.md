@@ -1052,3 +1052,7 @@ First root `RieszChaos.ProofsB.mid_common_translation_fibre` in MidShiftDensity.
 ### Dot P — 2026-12-25 15:41 UTC — N4 exact multiplicities
 
 `mid_triple_pair_last`, `mid_triple_pair_first`, `mid_triple_one_middle` and supporting summation/count/rotation declarations in MidSumMultiplicity.lean give the exact N−2 and (N−2)(N−1) multiplicities of pair and one-mark projections in distinct triples, including N<3. Eight standard-axiom audits and strict build pass. No power lost through combinatorial counting.
+
+### Dot P — 2026-12-25 15:45 UTC — N4 exact projected moment bound
+
+`mid_projection_moment` in MidProjectionMoment.lean proves squared L² estimate for N^-2 distinct-triple sum of V centered in j: ≤24 [N^-1 ||W||² + ||K−J||² + ||I−J||² + N||J||²] with W,I,K,J canonical projections. Exact law μ^⊗N. Reuses checked BeTriple and BeMomentsPair, and exact single-mark variance; all label multiplicities and integrability checked without power loss. Strict build + standard axiom audit. Next compare W,P,Q norms to V,I,K,J by projection contraction, then the N4-specific translated row estimates.
