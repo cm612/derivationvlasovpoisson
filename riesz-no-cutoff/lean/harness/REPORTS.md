@@ -2828,3 +2828,9 @@ One vanishing optional mixture error retains both common spectrum and positive F
 ### 2026-12-25 20:11 UTC — W2 Part B: Dense/ShortScoreModulus
 The encounter score modulus is controlled by inverse characteristic movement and the first inverse-flow jet. Pinned Lake build and standard-only axiom check passed.
 
+
+
+
+### 2026-12-25 20:11 UTC — W2 Part B: Dense/CanonicalBlockCertificate
+Assembles the true posterior block, its pure and mixed spectra, positive gain, and exact original-N Newton flow from the stated derivative and Fisher inputs. Pinned Lake build and standard-only axiom check passed.
+
