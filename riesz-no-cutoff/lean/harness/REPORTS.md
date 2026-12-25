@@ -4409,3 +4409,5 @@ true variant pointwise linearised parameter-score equation. Pinned Lean kernel c
 - 2026-12-25 22:40 UTC W1: `VariantScoreLpContinuity.lean` — actual score L2 continuity. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
 
 - 2026-12-25 22:40 UTC W1: `VariantScoreEvolution.lean` — exact score propagator evolution. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
+
+- 2026-12-25 22:40 UTC W1: `VariantTimeGram.lean` — exact time Fisher Gram. Pinned Lean source and olean checked; #print axioms standard only. Finite headline not yet asserted.
