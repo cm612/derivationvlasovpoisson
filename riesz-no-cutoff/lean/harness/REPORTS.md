@@ -1972,3 +1972,7 @@ Strict Lean and standard axioms: `mid_drift_center_of_kernel` proves independent
 ### Dot P — 2026-12-25 21:56 UTC — N6 distinct physical quadruple
 
 `mid_quad_injective`: complementary label gives injective four-tuple, exact proof of distinctness for the physical nonlinear row adapter. Strict Lean and standard transitive axioms. Dependency replay for N4 Z, N5 actual both terms, N6 linear and remainder and grouped total, N7 empty and chord-force: 408 modules, 0 failures (pinned toolchain).
+
+### Dot P — 2026-12-25 21:57 UTC — N6 complete physical inner force estimate
+
+`mid_N6_total_actual`: full N^{-2} distinct four-mark translated difference against the physical centered inner force, either source i or j, at the exact rate C e^(1+d) [H sqrt N sqrt L J B^d + M L J² B^(2d)]. Substitute H=M₁ and M=(h/r)M₁; matches N6 with no N-power loss. Only M3 first derivative and second derivative of vector g rows and legitimacy explicitly required. Strict Lean and transitive #print axioms standard three.
