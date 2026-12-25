@@ -1468,3 +1468,46 @@ For both variant reference choices, 1−affinity ≤ TV on the actual finite-reg
 
 ### 2026-12-25 17:25 UTC — W2: VariantSub/TVFromAverages
 The exact variant-TV conclusion follows from one smooth variant-data construction with jointly usable measurable terminal affinities and both means tending to zero. One common strictly increasing subsequence and one fixed datum are selected; cutoff/variable-power information and common measurable parameter-law construction remain analytic inputs. Pinned build and standard axioms passed. (The preceding Dense batch timestamp 17:43 was a clock-label error; built and published before this entry.)
+### W1 — 2026-12-25 17:09 UTC — exact third-order log mixture bound
+
+`w1_mix_log_jets` and `w1_mix_param_opnorm`: the first three scalar derivatives of log(A exp u+B) have norm ≤1, uniformly over positive mixtures; after subtracting the scalar log at the base point, the composition estimate gives operator norm ≤6 D^j for log-jet input D^j. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This eliminates the mixture-specific part of eq:param-der; nonlinear parameter jets remain.
+
+### W1 — 2026-12-25 17:11 UTC — exact fixedQ/posterior reduction
+
+`w1_fixedQ_parameter_from_jets`, `w1_perturb_posterior_from_jets` compile with only the three standard axioms. The actual `fixedQ` choices (including N=1) satisfy the exact `PosteriorDerivativeBounds` from initial `paramLogDerivativeBound` and nonlinear `W1ParameterLogJets` on the doubled box, with the uniform constant K₀+6K³ when D=K m⁹. Thus the remaining parameter estimate is precisely the nonlinear propagated log-jet input, not mixture regularity, initial normalization, dimensions or coordinate conversion.
+
+### W1 — 2026-12-25 17:12 UTC — exact conditional finite-datum assembly
+
+`w1_perturb_existence_of_phase_bootstrap` closes `W1PerturbExistence M C` from the precisely stated `W1PhaseBootstrap M C`: spatial C^M propagation, uniform rapid derivative decay, and Lipschitz score for the actual short-time solution. This is an explicit hypothesis, not an axiom or proof of the missing bootstrap. All remaining assembly (choice of solutions over box, exact particle flow, field Lipschitz, positivity/mass and score bounds) compiles with standard axioms only. The existing Part A chain reaches C² for a globally classical solution, while Part D's example ladder reaches C⁴ for its specific initial datum; neither gives the required arbitrary M for the clamped local solution, so the remaining step must be an order-uniform ladder.
+
+### W1 — 2026-12-25 17:14 UTC — weighted transport at arbitrary finite order
+
+`w1_weighted_transport` proves propagation of every polynomial weight and all derivatives through M from bounded positive-order inverse-flow jets. `w1_flow_weight_comparison` obtains the needed bracket ratio from the actual ODE using Gronwall and the compact zero trajectory. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This reduces phase rapid decay to flow jets, without an extra decay assumption on the evolved density.
+
+### W1 — 2026-12-25 17:16 UTC — arbitrary-order Coulomb convolution
+
+Ported the checked generic Part D kernel-jet lemmas to Part B without importing Part D. `kernelConv_holder_top` and `kernelConv_next` give arbitrary finite-order bounded Coulomb field jets and the one-derivative gain from Hölder density jets. Strict build and axiom check use only propext, Classical.choice, Quot.sound. This supplies the field step of an order-uniform phase regularity ladder; next combine with the manuscript's polynomial weight velocity integration.
+
+### W1 — 2026-12-25 17:18 UTC — velocity integration in the actual X_r weight
+
+`w1_weighted_density_jets` proves C^r regularity of the velocity integral and uniform linear L∞ and L¹ control of every derivative through r, from <z>^10 times each full-phase derivative bounded by A. Uses the separable integrable product majorant (1+|x|)^−4(1+|v|)^−4 and rigorous dominated differentiation; every order r. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Together with the previous Coulomb convolution lemma this supplies the manuscript's X_r-to-field bound.
+
+### W1 — 2026-12-25 17:19 UTC — exact X_r-to-field estimate
+
+`w1_weighted_field_jets` proves the actual `rieszField 2 f` is C^r, with every derivative through r bounded linearly by the manuscript X_r derivative bound, and a 1/2-Hölder top derivative. The constants are independent of L, parameters, m and dimension. Strict Lean and axioms: propext, Classical.choice, Quot.sound. Next: generic arbitrary-order flow jet and gain-one ladder.
+
+### W1 — 2026-12-25 17:21 UTC — generic higher jet interface
+
+Ported the existing Part D `JetH`, `SlowW` and augmented field definitions into InfoData (Mathlib only), preserving their generic arbitrary finite-order form. Strict Lean check; JetH uses only propext, Classical.choice, Quot.sound. This is the support module for the higher-order characteristic proof, already checked locally.
+
+### W1 — 2026-12-25 17:22 UTC — arbitrary-order weighted jet calculus
+
+Ported the checked generic Part D jet algebra into the InfoData namespace. The composition, bilinear product, and extraction of C^r and weighted derivative/Hölder bounds (`jet_comp`, `jet_prod`, `jet_to_contDiff`) compile with only the three standard axioms. This preserves weighted Hölder regularity through transport for arbitrary r, rather than the example-specific r≤4 ladder.
+
+### W1 — 2026-12-25 17:23 UTC — arbitrary finite-order characteristic jets
+
+`flow_jet` ported from the generic Part D augmented-flow proof, checked with only Mathlib and Part A dependencies: bounded Hölder spatial derivatives through arbitrary m for the field imply bounded Hölder jets of its flow on a bounded time square, using cutoff in the derivative variable and induction. The earlier `PerturbFlowJet` file is unchanged. Strict Lean and #print axioms: only the three standard axioms. The prior C²-only flow bottleneck is removed.
+
+### W1 — 2026-12-25 17:24 UTC — time-joint jet lifting
+
+`jet_of_holder_uniform` ported from the generic Part D proof: uniform spatial C^r, bounds and positive Hölder exponent on a compact time window, together with joint continuity of the order-zero map, give joint continuity at all jet orders. Strict Lean and axioms: propext, Classical.choice, Quot.sound. This is the bridge from Coulomb gain-one estimates to the characteristic jet theorem.
