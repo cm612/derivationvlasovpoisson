@@ -4,6 +4,7 @@ public import RieszChaos.ProofsB.BackwardTerminal
 public import RieszChaos.Proofs.GaussianMGF
 public import RieszChaos.ProofsB.MassPathLoss
 public import RieszChaos.ProofsB.Target1Proof
+public import RieszChaos.ProofsB.Target2Closing
 public import RieszChaos.Loss.PathLossBackwardDefs
 public import RieszChaos.Loss.PathLossFieldDefs
 public import RieszChaos.Setting.Prelude
@@ -1489,8 +1490,8 @@ theorem pathLoss_eq_field_truncated_p32 {T : ℝ} {f : ℝ → Phase → ℝ}
               (fun Z : Config N =>
                 pathLossTruncatedTransportField T S Φ a m s Z)
             ≤ C * (m : ℝ) ^ 4 * (N : ℝ) ^ (-(1 / 6 : ℝ)) *
-                (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) := by
-  sorry
+                (Real.log (N : ℝ)) ^ (2 / 3 : ℝ) :=
+  ProofsB.pathLoss_eq_field_truncated_p32_closed hbase hframe
 
 
 /-- The Jensen/average inequality of TeX 2286–2288:
