@@ -1254,3 +1254,7 @@ derive the exact fixed finite conclusion from the polynomial affinity estimate a
 ### W2 — 2026-12-25 16:43 UTC — ProductBlocks
 
 split the active block of a dependent infinite product without changing the measure. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
+
+### W2 — 2026-12-25 16:43 UTC — BlockAveraging
+
+lift the conditional posterior affinity to the common infinite product law, with all identifications explicit. Pinned ordinary build and transitive axiom check passed (propext, Classical.choice, Quot.sound only). Analytic regularity and parameter measurability not proved here are exposed as explicit hypotheses. No frozen statement changed.
